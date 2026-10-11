@@ -253,7 +253,7 @@ An ordinal that belongs to the stage `Lset α`{.Agda} is an element of `α`{.Agd
 <!--ja-->
 ## 段階の中の順序数はその添字より下にある
 
-段階 `Lset α`{.Agda} に属する順序数は `α`{.Agda} の要素である。理由はランクにある。段階の各要素のランクは `α`{.Agda} に属し、順序数のランクはそれ自身である。
+段階 `Lset α`{.Agda} に属する順序数は `α`{.Agda} の要素である。理由は階数にある。段階の各要素の階数は `α`{.Agda} に属し、順序数の階数はそれ自身である。
 
 **補題** (`rank-Lset`{.Agda}) `α`{.Agda} を順序数とする。段階 `Lset α`{.Agda} の各要素 `x`{.Agda} について `rank x ∈ᵗ α`{.Agda} である。
 <!--/-->
@@ -335,7 +335,7 @@ Fix such a `β`{.Agda}. We bound the rank of `x`{.Agda} by `β`{.Agda}: the rank
 <!--zh-->
 固定这样的 `β`{.Agda}。我们用 `β`{.Agda} 界住 `x`{.Agda} 的秩：`x`{.Agda} 的秩包含于 `β`{.Agda}，因而属于 `β`{.Agda} 的后继，因而属于 `β`{.Agda} 或等于 `β`{.Agda}，两种情形下它都属于 `α`{.Agda}。
 <!--ja-->
-そのような `β`{.Agda} を固定する。`x`{.Agda} のランクを `β`{.Agda} で抑える。`x`{.Agda} のランクは `β`{.Agda} に含まれ、したがって `β`{.Agda} の後者に属し、したがって `β`{.Agda} に属するか `β`{.Agda} に等しく、どちらの場合も `α`{.Agda} に属する。
+そのような `β`{.Agda} を固定する。`x`{.Agda} の階数を `β`{.Agda} で抑える。`x`{.Agda} の階数は `β`{.Agda} に含まれ、したがって `β`{.Agda} の後者に属し、したがって `β`{.Agda} に属するか `β`{.Agda} に等しく、どちらの場合も `α`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -364,7 +364,7 @@ By the induction hypothesis at `β`{.Agda}, the rank of each element of `x`{.Agd
 <!--zh-->
 由 `β`{.Agda} 处的归纳假设，`x`{.Agda} 的每个元素的秩都属于 `β`{.Agda} (`ry∈β`{.Agda})。于是 `rank-upper`{.Agda} 给出 `rank x`{.Agda} 包含于 `β`{.Agda} (`rankx⊆β`{.Agda})。
 <!--ja-->
-`β`{.Agda} での帰納仮定により、`x`{.Agda} の各要素のランクは `β`{.Agda} に属する (`ry∈β`{.Agda})。すると `rank-upper`{.Agda} が `rank x`{.Agda} の `β`{.Agda} への包含を与える (`rankx⊆β`{.Agda})。
+`β`{.Agda} での帰納仮定により、`x`{.Agda} の各要素の階数は `β`{.Agda} に属する (`ry∈β`{.Agda})。すると `rank-upper`{.Agda} が `rank x`{.Agda} の `β`{.Agda} への包含を与える (`rankx⊆β`{.Agda})。
 <!--/-->
 
 ```agda
@@ -379,7 +379,7 @@ The rank of `x`{.Agda} is an ordinal, by `rank-ord`{.Agda}, so `⊆→∈suc`{.A
 <!--zh-->
 由 `rank-ord`{.Agda}，`x`{.Agda} 的秩是序数，所以 `⊆→∈suc`{.Agda} 把它放进 `β`{.Agda} 的后继。属于后继是两种情形的层化存在量化。若 `rank x ∈ᵗ β`{.Agda}，则因 `β ∈ᵗ α`{.Agda}，由 `α`{.Agda} 的传递性得 `rank x ∈ᵗ α`{.Agda}。若 `rank x ≡ β`{.Agda}，则 `β ∈ᵗ α`{.Agda} 沿等式传输。因此两种情形下都有 `rank x ∈ᵗ α`{.Agda}。
 <!--ja-->
-`rank-ord`{.Agda} により `x`{.Agda} のランクは順序数なので、`⊆→∈suc`{.Agda} がそれを `β`{.Agda} の後者に入れる。後者への所属は二つの場合の層化存在量化である。`rank x ∈ᵗ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} と `α`{.Agda} の推移性から `rank x ∈ᵗ α`{.Agda} である。`rank x ≡ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} を等式に沿って輸送する。したがってどちらの場合も `rank x ∈ᵗ α`{.Agda} である。
+`rank-ord`{.Agda} により `x`{.Agda} の階数は順序数なので、`⊆→∈suc`{.Agda} がそれを `β`{.Agda} の後者に入れる。後者への所属は二つの場合の層化存在量化である。`rank x ∈ᵗ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} と `α`{.Agda} の推移性から `rank x ∈ᵗ α`{.Agda} である。`rank x ≡ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} を等式に沿って輸送する。したがってどちらの場合も `rank x ∈ᵗ α`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -395,7 +395,7 @@ The rank of `x`{.Agda} is an ordinal, by `rank-ord`{.Agda}, so `⊆→∈suc`{.A
 <!--zh-->
 **定理** (`ord∈Lset→∈`{.Agda}) 若序数 `x`{.Agda} 属于序数 `α`{.Agda} 的[层]{.term-ref #stage} `Lset α`{.Agda}，则 `x ∈ᵗ α`{.Agda}。由 `rank-Lset`{.Agda}，`x`{.Agda} 的秩属于 `α`{.Agda}；由 `rank-fix`{.Agda}，序数 `x`{.Agda} 的秩就是 `x`{.Agda}。
 <!--ja-->
-**定理** (`ord∈Lset→∈`{.Agda}) 順序数 `x`{.Agda} が順序数 `α`{.Agda} の段階 `Lset α`{.Agda} に属するなら、`x ∈ᵗ α`{.Agda} である。`rank-Lset`{.Agda} により `x`{.Agda} のランクは `α`{.Agda} に属し、`rank-fix`{.Agda} により順序数 `x`{.Agda} のランクは `x`{.Agda} である。
+**定理** (`ord∈Lset→∈`{.Agda}) 順序数 `x`{.Agda} が順序数 `α`{.Agda} の段階 `Lset α`{.Agda} に属するなら、`x ∈ᵗ α`{.Agda} である。`rank-Lset`{.Agda} により `x`{.Agda} の階数は `α`{.Agda} に属し、`rank-fix`{.Agda} により順序数 `x`{.Agda} の階数は `x`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -928,5 +928,5 @@ An ordinal in a stage lies below the stage's index (`ord∈Lset→∈`{.Agda}), 
 <!--ja-->
 ## まとめ
 
-段階の中の順序数はその[段階の添字]{.term-ref #stage-index}より下にあり (`ord∈Lset→∈`{.Agda})、これはランクから従う。すべての順序数はその後者の段階に現れる (`ord∈Lset-suc`{.Agda})。有界な論理式 `φ-ord`{.Agda} が、一つ前の段階の上でそれを定義するからである。したがってすべての順序数は構成可能宇宙に属し (`isL-ord`{.Agda})、段階 `Lset α`{.Agda} の中に見つかる順序数はすべて `α`{.Agda} の要素である。
+段階の中の順序数はその[段階の添字]{.term-ref #stage-index}より下にあり (`ord∈Lset→∈`{.Agda})、これは階数から従う。すべての順序数はその後者の段階に現れる (`ord∈Lset-suc`{.Agda})。有界な論理式 `φ-ord`{.Agda} が、一つ前の段階の上でそれを定義するからである。したがってすべての順序数は構成可能宇宙に属し (`isL-ord`{.Agda})、段階 `Lset α`{.Agda} の中に見つかる順序数はすべて `α`{.Agda} の要素である。
 <!--/-->

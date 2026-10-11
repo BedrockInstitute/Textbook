@@ -123,7 +123,7 @@ The module `TermAlgebra`{.Agda} works in this generality, with a structure `𝒮
 
 模块 `TermAlgebra`{.Agda} 在这个一般性之下工作，以结构 `𝒮`{.Agda} 代替[层]{.term-ref #stage}。它的参数是：结构本身；把载体送入 `V♯`{.Agda} 的映射 `toSet`{.Agda}；载体上的严格良序 `wo`{.Agda}；载体是[层]{.term-ref #sheaf}的证明 `sheafS`{.Agda}；默认元素 `junk`{.Agda}；生成元的类型 `K`{.Agda} 及其到载体的映射 `emb`{.Agda}；与载体等价的小类型 `J`{.Agda}；以及 `small₀`{.Agda}，它说每个无参公式在每个环境中的真值都有小副本。
 <!--ja-->
-## 最小の証人による閉包
+## 最小の証人について集合を閉じる
 
 構造の Skolem 包は、存在論理式の証人を、足りないものがなくなるまで付け加えて得られる。通常の定義は、各論理式と各パラメータの組に証人を一つずつ選ぶ。本書のメタ理論には選択公理も排中律もないので、定義はこの二つを避けなければならない。代わりに二つの事実を使う。第一に、台に整列順序があるので、充足可能な論理式には最小の証人があり、それを選ぶのに選択は要らない。第二に、論理式が充足可能かどうかは判定のない命題だが、その最小の証人の仕様、すなわち「あれば最小の証人、なければ既定の要素」は解がちょうど一つの零化命題であり、[層]{.term-ref #sheaf}の一意な解は層化存在量化から取り出せる。
 
@@ -177,7 +177,7 @@ Inside the module, the carrier of `𝒮`{.Agda} is renamed `S𝒮`{.Agda}, so th
 <!--zh-->
 **定义** (`Code`{.Agda}) 码是命名壳中一个元素的有限树。它或者是 `base k`{.Agda}，对 `k : K`{.Agda} 命名生成元 `emb k`{.Agda}；或者是 `wit k ψ cs`{.Agda}，命名一个见证。在后一种情形中，`ψ`{.Agda} 是含 `suc k`{.Agda} 个自由变元的无参公式，其中第一个是要求见证的变元，`cs`{.Agda} 是 `k`{.Agda} 个参数码组成的向量。码的所有数据都是 `ℓ`{.Agda} 大小的，所以 `Code`{.Agda} 位于 `Type ℓ`{.Agda}，这使壳可以由一个小族呈现。
 <!--ja-->
-**定義** (`Code`{.Agda}) 符号は、包の一つの要素を指す有限の木である。それは `base k`{.Agda} で、`k : K`{.Agda} に対して生成元 `emb k`{.Agda} を指すか、`wit k ψ cs`{.Agda} で、一つの証人を指す。後者では、`ψ`{.Agda} は自由変数を `suc k`{.Agda} 個もつパラメータなしの論理式で、その最初が証人を求める変数であり、`cs`{.Agda} は `k`{.Agda} 個のパラメータの符号のベクトルである。符号のデータはすべて大きさ `ℓ`{.Agda} なので、`Code`{.Agda} は `Type ℓ`{.Agda} にあり、そのおかげで包を小さな族で提示できる。
+**定義** (`Code`{.Agda}) 符号は、包の一つの要素を指す有限の木である。それは `base k`{.Agda} で、`k : K`{.Agda} に対して生成元 `emb k`{.Agda} を指すか、`wit k ψ cs`{.Agda} で、一つの証人を指す。`wit k ψ cs`{.Agda} の場合、`ψ`{.Agda} は自由変数を `suc k`{.Agda} 個もつパラメータなしの論理式で、その最初が証人を求める変数であり、`cs`{.Agda} は `k`{.Agda} 個のパラメータの符号のベクトルである。符号のデータはすべて大きさ `ℓ`{.Agda} なので、`Code`{.Agda} は `Type ℓ`{.Agda} にあり、そのおかげで包を小さな族で提示できる。
 <!--/-->
 
 ```agda
@@ -706,7 +706,7 @@ The membership relations of the two restricted structures, as truth values in `�
 <!--en-->
 A bounded quantifier binds a new variable at the head of the environment. The bound term `t`{.Agda} must then be read in the extended context, and the weakening `wkₜ`{.Agda} of the hyperdoctrine chapter does this: it renames every variable of a term of arity `n`{.Agda} by `suc`{.Agda} and leaves the constants alone.
 <!--zh-->
-有界量词在环境的头部约束一个新变元，于是约束词项 `t`{.Agda} 必须在扩张后的语境中读取，语境谓词预层那一章的弱化 `wkₜ`{.Agda} 完成这件事：它把元数为 `n`{.Agda} 的词项的每个变元用 `suc`{.Agda} 改名，常元保持不变。
+有界量词在环境的头部约束一个新变元，于是作为界的词项 `t`{.Agda} 必须在扩张后的语境中读取，语境谓词预层那一章的弱化 `wkₜ`{.Agda} 完成这件事：它把元数为 `n`{.Agda} 的词项的每个变元用 `suc`{.Agda} 改名，常元保持不变。
 <!--ja-->
 有界量化子は環境の先頭に新しい変数を束縛する。そこで束縛項 `t`{.Agda} は拡張した文脈で読まれなければならず、それを行うのがハイパードクトリンの章の弱化 `wkₜ`{.Agda} である。アリティ `n`{.Agda} の項のすべての変数を `suc`{.Agda} で改名し、定数はそのままにする。
 <!--/-->
@@ -2992,7 +2992,7 @@ The comparison is the trichotomy of the two ordinals `α`{.Agda} and `ω`{.Agda}
 <!--zh-->
 **引理** (`∅∈λ`{.Agda}) 空集属于序数 `lam`{.Agda} 本身。**证明** [层]{.term-ref #stage} `Lset lam`{.Agda} 的成员的秩属于 `lam`{.Agda} (`rank-Lset`{.Agda})，而空集的秩就是空集 (`rank-fix`{.Agda})。
 <!--ja-->
-**補題** (`∅∈λ`{.Agda}) 空集合は順序数 `lam`{.Agda} 自身に属する。**証明** 段階 `Lset lam`{.Agda} の要素のランクは `lam`{.Agda} に属し (`rank-Lset`{.Agda})、空集合のランクは空集合である (`rank-fix`{.Agda})。
+**補題** (`∅∈λ`{.Agda}) 空集合は順序数 `lam`{.Agda} 自身に属する。**証明** 段階 `Lset lam`{.Agda} の要素の階数は `lam`{.Agda} に属し (`rank-Lset`{.Agda})、空集合の階数は空集合である (`rank-fix`{.Agda})。
 <!--/-->
 
 ```agda

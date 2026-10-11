@@ -74,7 +74,7 @@ record ZFStructure (ℓ : Level) {ℓΩ : Level} (Ω : Type ℓΩ)
 ```
 
 <!--en-->
-The remaining fields give a truth value for each ordered pair of carrier elements. The value `x ∈ˢ y`{.Agda} belongs to `Ω`; `t ∈̇ u`{.Agda} from the previous chapter is still a piece of syntax. The `record`{.Agda} does not yet say how [terms]{.term-ref #object-term} denote elements, nor whether either relation obeys a set-theoretic axiom.
+The remaining fields give a truth value for each [ordered pair]{.term-ref #ordered-pair} of carrier elements. The value `x ∈ˢ y`{.Agda} belongs to `Ω`; `t ∈̇ u`{.Agda} from the previous chapter is still a piece of syntax. The `record`{.Agda} does not yet say how [terms]{.term-ref #object-term} denote elements, nor whether either relation obeys a set-theoretic axiom.
 <!--zh-->
 余下两个字段各自接收两个载体元素，并返回一个真值。因此，`x ∈ˢ y`{.Agda} 是 `Ω` 中的一个值，而上一章的 `t ∈̇ u`{.Agda} 只是一段语法。这个 `record`{.Agda} 只提供载体和关系，不规定[词项]{.term-ref #object-term}怎样指代载体元素，也不要求两种关系满足集合论公理。
 <!--ja-->

@@ -7,7 +7,7 @@
 <!--zh-->
 # Von Neumann 秩
 <!--ja-->
-# von Neumann ランク
+# von Neumann 階数
 <!--/-->
 
 ```agda
@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter defines the von Neumann rank `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter defines the von Neumann [rank]{.term-intro #rank} `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章沿成员关系递归地定义集合的冯·诺伊曼秩 `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章沿成员关系递归地定义集合的冯·诺伊曼[秩]{.term-intro #rank} `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は、集合のフォン・ノイマン・ランク `rank`{.Agda} を、各要素のランクの後者の和集合として、帰属関係に沿った再帰で定義する。ランクが帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべてのランクが順序数であること (`rank-ord`{.Agda})、ランクが全要素のランクを含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数のランクがそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、集合のフォン・ノイマンの[階数]{.term-intro #rank} `rank`{.Agda} を、各要素の階数の後者の和集合として、帰属関係に沿った再帰で定義する。階数が帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべての階数が順序数であること (`rank-ord`{.Agda})、階数が全要素の階数を含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数の階数がそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -47,9 +47,9 @@ The rank of a set measures how deeply its membership tree reaches. The cumulativ
 
 集合的秩衡量它的成员关系树有多深。累积层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}；打开它，其载体 `S`{.Agda} (即 `V♯`{.Agda} 本身) 便可使用。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系真值的底层类型，它是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。
 <!--ja-->
-## 帰属関係に沿った再帰によるランク
+## 帰属関係に沿った再帰による階数
 
-集合のランクは、その帰属関係の木がどれだけ深くまで届くかを測る。累積階層 `V♯`{.Agda} は構造 `𝒮ᵥ`{.Agda} をもち、これを開くとその台 `S`{.Agda} (すなわち `V♯`{.Agda} 自身) が使えるようになる。`x ∈ᵗ y`{.Agda} は帰属関係の真理値の基礎型を表し、レベル `ℓ-suc ℓ`{.Agda} の零化命題である。
+集合の階数は、その帰属関係の木がどれだけ深くまで届くかを測る。累積階層 `V♯`{.Agda} は構造 `𝒮ᵥ`{.Agda} をもち、これを開くとその台 `S`{.Agda} (すなわち `V♯`{.Agda} 自身) が使えるようになる。`x ∈ᵗ y`{.Agda} は帰属関係の真理値の基礎型を表し、レベル `ℓ-suc ℓ`{.Agda} の零化命題である。
 <!--/-->
 
 ```agda
@@ -89,7 +89,7 @@ opaque
 <!--zh-->
 **引理** (`rank-compute`{.Agda}) `x`{.Agda} 的秩等于 `rankStep`{.Agda} 作用于其各元素之秩的结果。这是递归子针对这一步的方程 `∈-rec-eq`{.Agda}。
 <!--ja-->
-**補題** (`rank-compute`{.Agda}) `x`{.Agda} のランクは、その各要素のランクに `rankStep`{.Agda} を適用したものに等しい。これはこのステップに対する再帰子の方程式 `∈-rec-eq`{.Agda} である。
+**補題** (`rank-compute`{.Agda}) `x`{.Agda} の階数は、その各要素の階数に `rankStep`{.Agda} を適用したものに等しい。これはこのステップに対する再帰子の方程式 `∈-rec-eq`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -110,9 +110,9 @@ An element has smaller rank than the set containing it. The rank of `y`{.Agda} i
 
 **引理** (`rank-mono`{.Agda}) 若 `x ∈ᵗ y`{.Agda}，则 `rank x ∈ᵗ rank y`{.Agda}。
 <!--ja-->
-## ランクは帰属関係に沿って増大する
+## 階数は帰属関係に沿って増大する
 
-要素のランクは、それを含む集合のランクより小さい。`y`{.Agda} のランクは後者 `sucV (rank w)`{.Agda} の族の和集合であり、`y`{.Agda} の各要素 `w`{.Agda} に一つずつ対応する。帰属 `x ∈ᵗ y`{.Agda} により `w = x`{.Agda} と取れる。
+要素の階数は、それを含む集合の階数より小さい。`y`{.Agda} の階数は後者 `sucV (rank w)`{.Agda} の族の和集合であり、`y`{.Agda} の各要素 `w`{.Agda} に一つずつ対応する。帰属 `x ∈ᵗ y`{.Agda} により `w = x`{.Agda} と取れる。
 
 **補題** (`rank-mono`{.Agda}) `x ∈ᵗ y`{.Agda} ならば `rank x ∈ᵗ rank y`{.Agda} である。
 <!--/-->
@@ -163,11 +163,11 @@ Rank takes values among the ordinals. The proof is an induction along membership
 
 **引理** (`rank-ord`{.Agda}) 每个集合的秩都是序数。
 <!--ja-->
-## ランクは順序数である
+## 階数は順序数である
 
-ランクの値は常に順序数である。証明は帰属関係に沿った帰納による。`A`{.Agda} のランクは各要素のランクの後者の和集合であり、順序数は後者と小さな和集合について閉じている。
+階数の値は常に順序数である。証明は帰属関係に沿った帰納による。`A`{.Agda} の階数は各要素の階数の後者の和集合であり、順序数は後者と小さな和集合について閉じている。
 
-**補題** (`rank-ord`{.Agda}) すべての集合のランクは順序数である。
+**補題** (`rank-ord`{.Agda}) すべての集合の階数は順序数である。
 <!--/-->
 
 ```agda
@@ -192,7 +192,7 @@ Suppose that the rank of every element of `A`{.Agda} is an ordinal. Rewriting by
 <!--zh-->
 设 `A`{.Agda} 的每个元素的秩都是序数。用 `rank-compute`{.Agda} 改写之后，目标是一族后继之并为序数。每一项 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} 由 `suc-ord`{.Agda} 是序数，所需的前提是归纳假设 `IH`{.Agda} 在元素 `⟪ A ⟫↪ m`{.Agda} 处的实例；`setUnion-ord`{.Agda} 则说小的序数族之并仍是序数。
 <!--ja-->
-`A`{.Agda} の各要素のランクが順序数であると仮定する。`rank-compute`{.Agda} で書き換えると、ゴールは後者の族の和集合が順序数であることになる。各項 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} は、要素 `⟪ A ⟫↪ m`{.Agda} での帰納仮定 `IH`{.Agda} を使って `suc-ord`{.Agda} により順序数であり、`setUnion-ord`{.Agda} が小さな順序数の族の和集合は順序数であることを述べる。
+`A`{.Agda} の各要素の階数が順序数であると仮定する。`rank-compute`{.Agda} で書き換えると、ゴールは後者の族の和集合が順序数であることになる。各項 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} は、要素 `⟪ A ⟫↪ m`{.Agda} での帰納仮定 `IH`{.Agda} を使って `suc-ord`{.Agda} により順序数であり、`setUnion-ord`{.Agda} が小さな順序数の族の和集合は順序数であることを述べる。
 <!--/-->
 
 ```agda
@@ -215,9 +215,9 @@ An ordinal that exceeds the ranks of all elements of a set also exceeds every el
 
 **引理** (`rank-upper`{.Agda}) 设 `β`{.Agda} 是序数，且对每个满足 `y ∈ᵗ A`{.Agda} 的 `y`{.Agda} 都有 `rank y ∈ᵗ β`{.Agda}。则每个满足 `x ∈ᵗ rank A`{.Agda} 的 `x`{.Agda} 都满足 `x ∈ᵗ β`{.Agda}。
 <!--ja-->
-## 順序数はランクの上界を与える
+## 順序数は階数の上界を与える
 
-集合の各要素のランクを超える順序数は、その集合のランクの各要素も超える。
+集合の各要素の階数を超える順序数は、その集合の階数の各要素も超える。
 
 **補題** (`rank-upper`{.Agda}) `β`{.Agda} を順序数とし、`y ∈ᵗ A`{.Agda} を満たす任意の `y`{.Agda} について `rank y ∈ᵗ β`{.Agda} であるとする。このとき `x ∈ᵗ rank A`{.Agda} を満たす任意の `x`{.Agda} は `x ∈ᵗ β`{.Agda} を満たす。
 <!--/-->
@@ -233,7 +233,7 @@ rank-upper : (A β : S) → IsOrd β
 <!--zh-->
 **证明** 设 `x ∈ᵗ rank A`{.Agda}。用 `rank-compute`{.Agda} 改写并应用 `⋃ᶠ→`{.Agda}，得到一个下标 `m`{.Agda} 的层化存在量化，对该下标 `x`{.Agda} 落在第 `m`{.Agda} 个元素之秩的后继中。目标 `x ∈ᵗ β`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 能把层化存在量化消去到它之中，使我们可以把 `m`{.Agda} 当作已给定的下标来用。这就是函数 `inSuc`{.Agda}。
 <!--ja-->
-**証明** `x ∈ᵗ rank A`{.Agda} とする。`rank-compute`{.Agda} で書き換えて `⋃ᶠ→`{.Agda} を適用すると、`x`{.Agda} が `m`{.Agda} 番目の要素のランクの後者に属するような添字 `m`{.Agda} の層化存在量化が得られる。ゴール `x ∈ᵗ β`{.Agda} は零化命題なので、`rec♯`{.Agda} が層化存在量化をそこへ除去し、`m`{.Agda} を与えられたものとして使える。これが関数 `inSuc`{.Agda} である。
+**証明** `x ∈ᵗ rank A`{.Agda} とする。`rank-compute`{.Agda} で書き換えて `⋃ᶠ→`{.Agda} を適用すると、`x`{.Agda} が `m`{.Agda} 番目の要素の階数の後者に属するような添字 `m`{.Agda} の層化存在量化が得られる。ゴール `x ∈ᵗ β`{.Agda} は零化命題なので、`rec♯`{.Agda} が層化存在量化をそこへ除去し、`m`{.Agda} を与えられたものとして使える。これが関数 `inSuc`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -247,7 +247,7 @@ The hypothesis `bound`{.Agda} applies to the `m`{.Agda}-th element of `A`{.Agda}
 <!--zh-->
 假设 `bound`{.Agda} 可作用于 `A`{.Agda} 的第 `m`{.Agda} 个元素，它由 `member`{.Agda} 确是 `A`{.Agda} 的元素。由此得到 `below m`{.Agda}：该元素的秩属于 `β`{.Agda}。
 <!--ja-->
-仮定 `bound`{.Agda} は `A`{.Agda} の `m`{.Agda} 番目の要素に適用できる。それが `A`{.Agda} の要素であることは `member`{.Agda} による。これにより、その要素のランクが `β`{.Agda} に属するという `below m`{.Agda} が得られる。
+仮定 `bound`{.Agda} は `A`{.Agda} の `m`{.Agda} 番目の要素に適用できる。それが `A`{.Agda} の要素であることは `member`{.Agda} による。これにより、その要素の階数が `β`{.Agda} に属するという `below m`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -260,7 +260,7 @@ Membership in the successor `sucV (rank (⟪ A ⟫↪ m))`{.Agda} is again a she
 <!--zh-->
 属于后继 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} 同样是两种情形的层化存在量化，由 `∈sucV→`{.Agda} 给出。若 `x`{.Agda} 属于那个秩，序数 `β`{.Agda} 的传递性作用于 `below m`{.Agda}，得到 `x ∈ᵗ β`{.Agda}。若 `x`{.Agda} 等于那个秩，沿这个等式传输 `below m`{.Agda}，同样得到 `x ∈ᵗ β`{.Agda}。因此在两种情形下都有 `x ∈ᵗ β`{.Agda}。
 <!--ja-->
-後者 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} への所属も、`∈sucV→`{.Agda} により二つの場合の層化存在量化である。`x`{.Agda} がそのランクに属するなら、順序数 `β`{.Agda} の推移性を `below m`{.Agda} に適用して `x ∈ᵗ β`{.Agda} を得る。`x`{.Agda} がそのランクに等しいなら、等式に沿って `below m`{.Agda} を輸送して `x ∈ᵗ β`{.Agda} を得る。したがってどちらの場合も `x ∈ᵗ β`{.Agda} である。
+後者 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} への所属も、`∈sucV→`{.Agda} により二つの場合の層化存在量化である。`x`{.Agda} がその階数に属するなら、順序数 `β`{.Agda} の推移性を `below m`{.Agda} に適用して `x ∈ᵗ β`{.Agda} を得る。`x`{.Agda} がその階数に等しいなら、等式に沿って `below m`{.Agda} を輸送して `x ∈ᵗ β`{.Agda} を得る。したがってどちらの場合も `x ∈ᵗ β`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -283,9 +283,9 @@ Rank does not move an ordinal. The elements of an ordinal `A`{.Agda} are ordinal
 
 **定理** (`rank-fix`{.Agda}) 对每个序数 `A`{.Agda}，`rank A ≡ A`{.Agda}。
 <!--ja-->
-## 順序数のランクはそれ自身である
+## 順序数の階数はそれ自身である
 
-ランクは順序数を動かさない。順序数 `A`{.Agda} の要素は順序数であり、帰納によりそのランクはそれ自身で、それらの後者の和集合は再び `A`{.Agda} になる。累積階層の二つの集合は要素が同じなら等しいので、証明は `rank A`{.Agda} と `A`{.Agda} の要素を比較する。
+階数は順序数を動かさない。順序数 `A`{.Agda} の要素は順序数であり、帰納によりその階数はそれ自身で、それらの後者の和集合は再び `A`{.Agda} になる。累積階層の二つの集合は要素が同じなら等しいので、証明は `rank A`{.Agda} と `A`{.Agda} の要素を比較する。
 
 **定理** (`rank-fix`{.Agda}) すべての順序数 `A`{.Agda} について `rank A ≡ A`{.Agda} である。
 <!--/-->
@@ -387,5 +387,5 @@ Rank sends a set to the union of the successors of the ranks of its elements (`r
 <!--ja-->
 ## まとめ
 
-ランクは集合を、その各要素のランクの後者の和集合に送る (`rank-compute`{.Agda})。ランクは帰属関係に沿って増大し (`rank-mono`{.Agda})、順序数の値をとり (`rank-ord`{.Agda})、各要素のランクより上にある任意の順序数で抑えられ (`rank-upper`{.Agda})、すべての順序数を固定する (`rank-fix`{.Agda})。したがって順序数のランクはその順序数自身であり、任意の集合のランクは、その各要素のランクを含む順序数のうち、包含関係について最小のものである。
+階数は集合を、その各要素の階数の後者の和集合に送る (`rank-compute`{.Agda})。階数は帰属関係に沿って増大し (`rank-mono`{.Agda})、順序数の値をとり (`rank-ord`{.Agda})、各要素の階数より上にある任意の順序数で抑えられ (`rank-upper`{.Agda})、すべての順序数を固定する (`rank-fix`{.Agda})。したがって順序数の階数はその順序数自身であり、任意の集合の階数は、その各要素の階数を含む順序数のうち、包含関係について最小のものである。
 <!--/-->

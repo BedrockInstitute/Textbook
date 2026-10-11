@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter supplies the two injective operations that the generic coding of syntax requires over the carrier of the cumulative hierarchy: the numerals `#_`{.Agda}, injective by `#-inj`{.Agda}, and the Kuratowski ordered pair `pr`{.Agda}, injective by `pr-inj`{.Agda}. Feeding them to the generic construction yields `VCode`{.Agda}, the coding of terms and formulas as elements of `V♯`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter supplies the two injective operations that the generic coding of syntax requires over the carrier of the cumulative hierarchy: the [numerals]{.term-ref #numeral} `#_`{.Agda}, injective by `#-inj`{.Agda}, and the Kuratowski [ordered pair]{.term-intro #ordered-pair} `pr`{.Agda}, injective by `pr-inj`{.Agda}. Feeding them to the generic construction yields `VCode`{.Agda}, the coding of terms and formulas as elements of `V♯`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章在累积层级的载体上提供通用语法编码所需的两个单射运算：数码 `#_`{.Agda}，其单射性为 `#-inj`{.Agda}；以及 Kuratowski 有序对 `pr`{.Agda}，其单射性为 `pr-inj`{.Agda}。把它们交给通用构造，便得到 `VCode`{.Agda}，即把词项与公式编码为 `V♯`{.Agda} 的元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在累积层级的载体上提供通用语法编码所需的两个单射运算：[数码]{.term-ref #numeral} `#_`{.Agda}，其单射性为 `#-inj`{.Agda}；以及 Kuratowski [有序对]{.term-intro #ordered-pair} `pr`{.Agda}，其单射性为 `pr-inj`{.Agda}。把它们交给通用构造，便得到 `VCode`{.Agda}，即把词项与公式编码为 `V♯`{.Agda} 的元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は累積階層の台の上に、構文の一般的な符号化が要求する二つの単射な操作を与える。すなわち、単射性が `#-inj`{.Agda} で示される数項 `#_`{.Agda} と、単射性が `pr-inj`{.Agda} で示される Kuratowski の順序対 `pr`{.Agda} である。これらを一般的な構成に渡して、項と論理式を `V♯`{.Agda} の元として符号化する `VCode`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は累積階層の台の上に、構文の一般的な符号化が要求する二つの単射な操作を与える。すなわち、単射性が `#-inj`{.Agda} で示される[数項]{.term-ref #numeral} `#_`{.Agda} と、単射性が `pr-inj`{.Agda} で示される Kuratowski の[順序対]{.term-intro #ordered-pair} `pr`{.Agda} である。これらを一般的な構成に渡して、項と論理式を `V♯`{.Agda} の元として符号化する `VCode`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -37,17 +37,17 @@ open import V.Constructions {ℓ} Ω♯r
 ```
 
 <!--en-->
-## Numerals are injective
+## [Numerals]{.term-ref #numeral} are injective
 
-The generic coding of `FOL.Coding`{.Agda} needs two operations on the carrier. One is an injective pairing, and the other is an injective map from the natural numbers. If two pieces of syntax received the same set, the coding could not be inverted. The hierarchy supplies the numerals `#_`{.Agda} for the second operation. A smaller numeral belongs to a larger one and no set belongs to itself, so distinct numerals are distinct sets. We write `z ∈ᵗ x`{.Agda} for the type of proofs that `z`{.Agda} belongs to `x`{.Agda}.
+The generic coding of `FOL.Coding`{.Agda} needs two operations on the carrier. One is an injective pairing, and the other is an injective map from the natural numbers. If two pieces of syntax received the same set, the coding could not be inverted. The hierarchy supplies the [numerals]{.term-ref #numeral} `#_`{.Agda} for the second operation. A smaller [numeral]{.term-ref #numeral} belongs to a larger one and no set belongs to itself, so distinct [numerals]{.term-ref #numeral} are distinct sets. We write `z ∈ᵗ x`{.Agda} for the type of proofs that `z`{.Agda} belongs to `x`{.Agda}.
 <!--zh-->
-## 数码是单射的
+## [数码]{.term-ref #numeral}是单射的
 
-`FOL.Coding`{.Agda} 的通用编码需要载体上的两个操作：一个是单射的配对，另一个是从自然数出发的单射映射。若两段语法得到同一个集合，编码就无法还原。第二个操作由数码 `#_`{.Agda} 提供：较小的数码属于较大的数码，而没有集合属于自身，所以相异的数码是相异的集合。我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
+`FOL.Coding`{.Agda} 的通用编码需要载体上的两个操作：一个是单射的配对，另一个是从自然数出发的单射映射。若两段语法得到同一个集合，编码就无法还原。第二个操作由[数码]{.term-ref #numeral} `#_`{.Agda} 提供：较小的[数码]{.term-ref #numeral}属于较大的[数码]{.term-ref #numeral}，而没有集合属于自身，所以相异的[数码]{.term-ref #numeral}是相异的集合。我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
 <!--ja-->
-## 数項は単射である
+## [数項]{.term-ref #numeral}は単射である
 
-`FOL.Coding`{.Agda} の一般的な符号化は台の上の二つの操作を必要とする。一つは単射な対の操作、もう一つは自然数からの単射な写像である。二つの構文が同じ集合に対応してしまうと、符号化は逆にたどれない。後者には数項 `#_`{.Agda} を用いる。小さい数項は大きい数項に属し、どの集合も自分自身には属さないので、異なる数項は異なる集合である。`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
+`FOL.Coding`{.Agda} の一般的な符号化は台の上の二つの操作を必要とする。一つは単射な対の操作、もう一つは自然数からの単射な写像である。二つの構文が同じ集合に対応してしまうと、符号化は逆にたどれない。後者には[数項]{.term-ref #numeral} `#_`{.Agda} を用いる。小さい[数項]{.term-ref #numeral}は大きい[数項]{.term-ref #numeral}に属し、どの集合も自分自身には属さないので、異なる[数項]{.term-ref #numeral}は異なる集合である。`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
 <!--/-->
 
 ```agda
@@ -55,11 +55,11 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Comparing two numerals compares their indices in the order of the natural numbers. The function `<-split`{.Agda} splits `m < suc n`{.Agda} into `m < n`{.Agda} or `m ≡ n`{.Agda}, `¬-<-zero`{.Agda} refutes `m < 0`{.Agda}, and the trichotomy `m ≟ n`{.Agda} yields one of `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}.
+Comparing two [numerals]{.term-ref #numeral} compares their indices in the order of the natural numbers. The function `<-split`{.Agda} splits `m < suc n`{.Agda} into `m < n`{.Agda} or `m ≡ n`{.Agda}, `¬-<-zero`{.Agda} refutes `m < 0`{.Agda}, and the [trichotomy]{.term-intro #trichotomy} `m ≟ n`{.Agda} yields one of `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}.
 <!--zh-->
-比较两个数码，就是在自然数的序上比较它们的序号。函数 `<-split`{.Agda} 把 `m < suc n`{.Agda} 分成 `m < n`{.Agda} 或 `m ≡ n`{.Agda}，`¬-<-zero`{.Agda} 反驳 `m < 0`{.Agda}，三歧比较 `m ≟ n`{.Agda} 给出 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} 之一。
+比较两个[数码]{.term-ref #numeral}，就是在自然数的序上比较它们的序号。函数 `<-split`{.Agda} 把 `m < suc n`{.Agda} 分成 `m < n`{.Agda} 或 `m ≡ n`{.Agda}，`¬-<-zero`{.Agda} 反驳 `m < 0`{.Agda}，三歧比较 `m ≟ n`{.Agda} 给出 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} 之一。
 <!--ja-->
-二つの数項を比べることは、自然数の順序で添字を比べることである。関数 `<-split`{.Agda} は `m < suc n`{.Agda} を `m < n`{.Agda} または `m ≡ n`{.Agda} に分け、`¬-<-zero`{.Agda} は `m < 0`{.Agda} を反駁し、三分律 `m ≟ n`{.Agda} は `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} のいずれかを与える。
+二つの[数項]{.term-ref #numeral}を比べることは、自然数の順序で添字を比べることである。関数 `<-split`{.Agda} は `m < suc n`{.Agda} を `m < n`{.Agda} または `m ≡ n`{.Agda} に分け、`¬-<-zero`{.Agda} は `m < 0`{.Agda} を反駁し、[三分律]{.term-intro #trichotomy} `m ≟ n`{.Agda} は `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} のいずれかを与える。
 <!--/-->
 
 ```agda
@@ -67,15 +67,15 @@ open import Cubical.Data.Nat.Order using ( _<_; <-split; ¬-<-zero; _≟_; lt; e
 ```
 
 <!--en-->
-**Lemma** (`#mono`{.Agda}) A smaller numeral belongs to a larger one.
+**Lemma** (`#mono`{.Agda}) A smaller [numeral]{.term-ref #numeral} belongs to a larger one.
 
 **Proof** By induction on the larger index `n`{.Agda}, so that every step is a successor and no arithmetic on indices is needed. If `n`{.Agda} is zero, the hypothesis `m < 0`{.Agda} is refuted by `¬-<-zero`{.Agda}.
 <!--zh-->
-**引理** (`#mono`{.Agda}) 较小的数码属于较大的数码。
+**引理** (`#mono`{.Agda}) 较小的[数码]{.term-ref #numeral}属于较大的[数码]{.term-ref #numeral}。
 
 **证明** 沿较大的序号 `n`{.Agda} 归纳，这样每一步都是后继，序号上不需要任何算术。若 `n`{.Agda} 为零，假设 `m < 0`{.Agda} 被 `¬-<-zero`{.Agda} 反驳。
 <!--ja-->
-**補題** (`#mono`{.Agda}) 小さい数項は大きい数項に属する。
+**補題** (`#mono`{.Agda}) 小さい[数項]{.term-ref #numeral}は大きい[数項]{.term-ref #numeral}に属する。
 
 **証明** 大きいほうの添字 `n`{.Agda} についての帰納法による。各ステップが後者になるので、添字の算術は要らない。`n`{.Agda} が零のとき、仮定 `m < 0`{.Agda} は `¬-<-zero`{.Agda} によって反駁される。
 <!--/-->
@@ -90,7 +90,7 @@ If `n`{.Agda} is a successor, `<-split`{.Agda} splits the hypothesis `m < suc n`
 <!--zh-->
 若 `n`{.Agda} 是后继，`<-split`{.Agda} 把假设 `m < suc n`{.Agda} 分成 `m < n`{.Agda} 与 `m ≡ n`{.Agda}。第一种情形，归纳假设把 `# m`{.Agda} 放进 `# n`{.Agda}，`∈sucV-inl`{.Agda} 再把它保留在后继之中。第二种情形，经传输后 `# m`{.Agda} 就是 `# n`{.Agda}，而 `# n`{.Agda} 由 `self∈sucV`{.Agda} 属于它自己的后继。目标是普通类型，所以 `⊎-rec`{.Agda} 就够了。
 <!--ja-->
-`n`{.Agda} が後者のときは、`<-split`{.Agda} が仮定 `m < suc n`{.Agda} を `m < n`{.Agda} と `m ≡ n`{.Agda} に分ける。前者の場合、帰納法の仮定が `# m`{.Agda} を `# n`{.Agda} に属させ、`∈sucV-inl`{.Agda} がそれを後者の中に保つ。後者の場合、輸送によって `# m`{.Agda} は `# n`{.Agda} となり、`# n`{.Agda} は `self∈sucV`{.Agda} により自身の後者に属する。目標は普通の型なので `⊎-rec`{.Agda} で足りる。
+`n`{.Agda} が後者のときは、`<-split`{.Agda} が仮定 `m < suc n`{.Agda} を `m < n`{.Agda} と `m ≡ n`{.Agda} に分ける。`m < n`{.Agda} の場合、帰納法の仮定が `# m`{.Agda} を `# n`{.Agda} に属させ、`∈sucV-inl`{.Agda} がそれを後者の中に保つ。`m ≡ n`{.Agda} の場合、輸送によって `# m`{.Agda} は `# n`{.Agda} となり、`# n`{.Agda} は `self∈sucV`{.Agda} により自身の後者に属する。目標は普通の型なので `⊎-rec`{.Agda} で足りる。
 <!--/-->
 
 ```agda
@@ -101,15 +101,15 @@ If `n`{.Agda} is a successor, `<-split`{.Agda} splits the hypothesis `m < suc n`
 ```
 
 <!--en-->
-**Lemma** (`#-inj`{.Agda}) The numerals of distinct indices are distinct sets.
+**Lemma** (`#-inj`{.Agda}) The [numerals]{.term-ref #numeral} of distinct indices are distinct sets.
 
 **Proof** Compare `m`{.Agda} and `n`{.Agda} by trichotomy. If they are equal, there is nothing to prove. If `m < n`{.Agda}, monotonicity gives `# m ∈ᵗ # n`{.Agda}, and transporting along `#m≡#n`{.Agda} gives `# n ∈ᵗ # n`{.Agda}, which `∈-irrefl`{.Agda} refutes. The case `n < m`{.Agda} is symmetric. Thus in every case that is not an equality we reach a contradiction.
 <!--zh-->
-**引理** (`#-inj`{.Agda}) 序号相异的数码是相异的集合。
+**引理** (`#-inj`{.Agda}) 序号相异的[数码]{.term-ref #numeral}是相异的集合。
 
-**证明** 用三分律比较 `m`{.Agda} 与 `n`{.Agda}。若二者相等，无需证明。若 `m < n`{.Agda}，单调性给出 `# m ∈ᵗ # n`{.Agda}，沿 `#m≡#n`{.Agda} 传输得到 `# n ∈ᵗ # n`{.Agda}，这被 `∈-irrefl`{.Agda} 反驳。情形 `n < m`{.Agda} 对称。因此凡不是相等的情形都导出矛盾。
+**证明** 用[三分律]{.term-intro #trichotomy}比较 `m`{.Agda} 与 `n`{.Agda}。若二者相等，无需证明。若 `m < n`{.Agda}，单调性给出 `# m ∈ᵗ # n`{.Agda}，沿 `#m≡#n`{.Agda} 传输得到 `# n ∈ᵗ # n`{.Agda}，这被 `∈-irrefl`{.Agda} 反驳。情形 `n < m`{.Agda} 对称。因此凡不是相等的情形都导出矛盾。
 <!--ja-->
-**補題** (`#-inj`{.Agda}) 添字の異なる数項は異なる集合である。
+**補題** (`#-inj`{.Agda}) 添字の異なる[数項]{.term-ref #numeral}は異なる集合である。
 
 **証明** `m`{.Agda} と `n`{.Agda} を三分律で比べる。等しければ示すことはない。`m < n`{.Agda} なら、単調性が `# m ∈ᵗ # n`{.Agda} を与え、`#m≡#n`{.Agda} に沿って輸送すると `# n ∈ᵗ # n`{.Agda} となり、`∈-irrefl`{.Agda} がこれを反駁する。`n < m`{.Agda} の場合も対称である。したがって等しくないどの場合も矛盾に至る。
 <!--/-->
@@ -123,11 +123,11 @@ If `n`{.Agda} is a successor, `<-split`{.Agda} splits the hypothesis `m < suc n`
 ```
 
 <!--en-->
-**Lemma** (`#-inj′`{.Agda}) The generic coding takes the injectivity of the numerals with implicit arguments, so we restate `#-inj`{.Agda} in that form.
+**Lemma** (`#-inj′`{.Agda}) The generic coding takes the injectivity of the [numerals]{.term-ref #numeral} with implicit arguments, so we restate `#-inj`{.Agda} in that form.
 <!--zh-->
-**引理** (`#-inj′`{.Agda}) 通用编码以隐式参数的形式接收数码的单射性，所以我们把 `#-inj`{.Agda} 改写成这种形式。
+**引理** (`#-inj′`{.Agda}) 通用编码以隐式参数的形式接收[数码]{.term-ref #numeral}的单射性，所以我们把 `#-inj`{.Agda} 改写成这种形式。
 <!--ja-->
-**補題** (`#-inj′`{.Agda}) 一般的な符号化は数項の単射性を暗黙引数の形で受け取るので、`#-inj`{.Agda} をその形に言い換える。
+**補題** (`#-inj′`{.Agda}) 一般的な符号化は[数項]{.term-ref #numeral}の単射性を暗黙引数の形で受け取るので、`#-inj`{.Agda} をその形に言い換える。
 <!--/-->
 
 ```agda
@@ -290,19 +290,19 @@ For the general case, the unordered pair `⁅ a , b ⁆`{.Agda} belongs to `pr a
 <!--en-->
 ## The coding
 
-The generic construction takes the structure `𝒮ᵥ`{.Agda}, the Kuratowski pair `pr`{.Agda} with its injectivity `pr-inj`{.Agda}, and the numerals `#_`{.Agda} with `#-inj′`{.Agda}. It codes the terms and formulas of the object language as elements of `V♯`{.Agda} and proves that the codes are injective.
+The generic construction takes the structure `𝒮ᵥ`{.Agda}, the Kuratowski pair `pr`{.Agda} with its injectivity `pr-inj`{.Agda}, and the [numerals]{.term-ref #numeral} `#_`{.Agda} with `#-inj′`{.Agda}. It codes the terms and formulas of the object language as elements of `V♯`{.Agda} and proves that the codes are injective.
 
 **Construction** (`VCode`{.Agda}) The coding of the cumulative hierarchy is the instance of `FOL.Coding`{.Agda} at these data.
 <!--zh-->
 ## 编码
 
-通用构造接收结构 `𝒮ᵥ`{.Agda}、Kuratowski 对 `pr`{.Agda} 及其单射性 `pr-inj`{.Agda}，以及数码 `#_`{.Agda} 及其单射性 `#-inj′`{.Agda}。它把对象语言的词项与公式编码为 `V♯`{.Agda} 的元素，并证明编码是单射的。
+通用构造接收结构 `𝒮ᵥ`{.Agda}、Kuratowski 对 `pr`{.Agda} 及其单射性 `pr-inj`{.Agda}，以及[数码]{.term-ref #numeral} `#_`{.Agda} 及其单射性 `#-inj′`{.Agda}。它把对象语言的词项与公式编码为 `V♯`{.Agda} 的元素，并证明编码是单射的。
 
 **构造** (`VCode`{.Agda}) 累积层级的编码，就是 `FOL.Coding`{.Agda} 在这些数据上的实例。
 <!--ja-->
 ## 符号化
 
-一般的な構成は、構造 `𝒮ᵥ`{.Agda}、Kuratowski 対 `pr`{.Agda} とその単射性 `pr-inj`{.Agda}、数項 `#_`{.Agda} とその単射性 `#-inj′`{.Agda} を受け取る。それは対象言語の項と論理式を `V♯`{.Agda} の元として符号化し、符号が単射であることを証明する。
+一般的な構成は、構造 `𝒮ᵥ`{.Agda}、Kuratowski 対 `pr`{.Agda} とその単射性 `pr-inj`{.Agda}、[数項]{.term-ref #numeral} `#_`{.Agda} とその単射性 `#-inj′`{.Agda} を受け取る。それは対象言語の項と論理式を `V♯`{.Agda} の元として符号化し、符号が単射であることを証明する。
 
 **構成** (`VCode`{.Agda}) 累積階層の符号化は、これらのデータでの `FOL.Coding`{.Agda} の実例である。
 <!--/-->
@@ -314,13 +314,13 @@ module VCode = FOL.Coding {ℓ} 𝒮ᵥ pr pr-inj #_ #-inj′
 <!--en-->
 ## Recap
 
-The numerals are injective (`#-inj`{.Agda}), by monotonicity (`#mono`{.Agda}) and the irreflexivity of membership. The Kuratowski pair is injective (`pr-inj`{.Agda}), by the membership facts about singletons and unordered pairs and a separate treatment of the case `a ≡ b`{.Agda}. Both proofs eliminate the sheaf existentials of `pair→`{.Agda} with `rec♯`{.Agda}, into null propositions only. Thus the generic coding applies to the cumulative hierarchy (`VCode`{.Agda}), and the terms and formulas of the object language become sets of `V♯`{.Agda} with injective codes.
+The [numerals]{.term-ref #numeral} are injective (`#-inj`{.Agda}), by monotonicity (`#mono`{.Agda}) and the irreflexivity of membership. The Kuratowski pair is injective (`pr-inj`{.Agda}), by the membership facts about singletons and unordered pairs and a separate treatment of the case `a ≡ b`{.Agda}. Both proofs eliminate the sheaf existentials of `pair→`{.Agda} with `rec♯`{.Agda}, into null propositions only. Thus the generic coding applies to the cumulative hierarchy (`VCode`{.Agda}), and the terms and formulas of the object language become sets of `V♯`{.Agda} with injective codes.
 <!--zh-->
 ## 小结
 
-数码是单射的 (`#-inj`{.Agda})，这由单调性 (`#mono`{.Agda}) 与成员关系的无自环性得到。Kuratowski 对是单射的 (`pr-inj`{.Agda})，这由关于单元素集与无序对的成员关系事实，以及对 `a ≡ b`{.Agda} 这一情形的单独处理得到。两个证明都用 `rec♯`{.Agda} 消去 `pair→`{.Agda} 给出的层化存在量化，目标始终是零化命题。因此通用编码适用于累积层级 (`VCode`{.Agda})，对象语言的词项与公式成为 `V♯`{.Agda} 中带单射编码的集合。
+[数码]{.term-ref #numeral}是单射的 (`#-inj`{.Agda})，这由单调性 (`#mono`{.Agda}) 与成员关系的无自环性得到。Kuratowski 对是单射的 (`pr-inj`{.Agda})，这由关于单元素集与无序对的成员关系事实，以及对 `a ≡ b`{.Agda} 这一情形的单独处理得到。两个证明都用 `rec♯`{.Agda} 消去 `pair→`{.Agda} 给出的层化存在量化，目标始终是零化命题。因此通用编码适用于累积层级 (`VCode`{.Agda})，对象语言的词项与公式成为 `V♯`{.Agda} 中带单射编码的集合。
 <!--ja-->
 ## まとめ
 
-数項は単射であり (`#-inj`{.Agda})、それは単調性 (`#mono`{.Agda}) と帰属関係の反射なし性による。Kuratowski 対は単射であり (`pr-inj`{.Agda})、それは一元集合と非順序対についての帰属関係の事実と、`a ≡ b`{.Agda} の場合の別扱いによる。どちらの証明も、`pair→`{.Agda} が与える層化存在量化を `rec♯`{.Agda} で、零化命題へだけ除去する。したがって一般的な符号化は累積階層に適用でき (`VCode`{.Agda})、対象言語の項と論理式は、単射な符号をもつ `V♯`{.Agda} の集合になる。
+[数項]{.term-ref #numeral}は単射であり (`#-inj`{.Agda})、それは単調性 (`#mono`{.Agda}) と帰属関係の反射なし性による。Kuratowski 対は単射であり (`pr-inj`{.Agda})、それは一元集合と非順序対についての帰属関係の事実と、`a ≡ b`{.Agda} の場合の別扱いによる。どちらの証明も、`pair→`{.Agda} が与える層化存在量化を `rec♯`{.Agda} で、零化命題へだけ除去する。したがって一般的な符号化は累積階層に適用でき (`VCode`{.Agda})、対象言語の項と論理式は、単射な符号をもつ `V♯`{.Agda} の集合になる。
 <!--/-->

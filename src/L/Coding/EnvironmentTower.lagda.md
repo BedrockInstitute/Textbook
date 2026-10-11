@@ -16,11 +16,11 @@ open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter constructs the environment tower, the set of pairs of each numeral with the set of all environments of that length over a fixed constructible set, and describes it by the bounded formula `towerAt`{.Agda}. It reads the zero and successor entries of the tower and proves that satisfying `towerAt`{.Agda} agrees with the construction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter constructs the [environment tower]{.term-intro #environment-tower}, the set of pairs of each numeral with the set of all environments of that length over a fixed constructible set, and describes it by the bounded formula `towerAt`{.Agda}. It reads the zero and successor entries of the tower and proves that satisfying `towerAt`{.Agda} agrees with the construction. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章构造环境塔，即对每个数码，把它与固定可构造集合上该长度的全体环境之集配成对而得的集合，并用有界公式 `towerAt`{.Agda} 描述它。本章读取塔的零项与后继项，并证明满足 `towerAt`{.Agda} 与该构造相一致。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章构造[环境塔]{.term-intro #environment-tower}，即对每个数码，把它与固定可构造集合上该长度的全体环境之集配成对而得的集合，并用有界公式 `towerAt`{.Agda} 描述它。本章读取塔的零项与后继项，并证明满足 `towerAt`{.Agda} 与该构造相一致。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は環境の塔を構成する。これは、各数項について、それと固定した構成可能集合上のその長さの全環境の集合との対を集めた集合であり、有界な論理式 `towerAt`{.Agda} で記述する。塔の零の項目と後者の項目を読み取り、`towerAt`{.Agda} を満たすことがこの構成と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は[環境の塔]{.term-intro #environment-tower}を構成する。これは、各数項について、それと固定した構成可能集合上のその長さの全環境の集合との対を集めた集合であり、有界な論理式 `towerAt`{.Agda} で記述する。塔の零の項目と後者の項目を読み取り、`towerAt`{.Agda} を満たすことがこの構成と一致することを証明する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
@@ -102,11 +102,11 @@ The module `Tower`{.Agda} fixes the set `W`{.Agda} of values. Its `n`{.Agda}-th 
 <!--zh-->
 ## 作为可构造集合的塔
 
-模块 `Tower`{.Agda} 固定取值集合 `W`{.Agda}。它的第 `n`{.Agda} 个条目是可构造数码 `n`{.Agda} 与 `envSet W n`{.Agda} 的有序对：第一坐标记录长度，第二坐标收集恰好这一长度的所有环境。这些条目先由小论域原理 `smallDom`{.Agda} 放入一个共同的界，随后用一条识别条目的公式把塔从界中切出。
+模块 `Tower`{.Agda} 固定取值集合 `W`{.Agda}。它的第 `n`{.Agda} 个条目是可构造数码 `n`{.Agda} 与 `envSet W n`{.Agda} 的有序对：第一坐标记录长度，第二坐标收集恰好这一长度的所有环境。这些条目先由小定义域原理 `smallDom`{.Agda} 放入一个共同的界，随后用一条识别条目的公式把塔从界中切出。
 <!--ja-->
 ## 構成可能集合としての塔
 
-モジュール `Tower`{.Agda} は値の集合 `W`{.Agda} を固定する。その第 `n`{.Agda} 項目は、構成可能な数項 `n`{.Agda} と `envSet W n`{.Agda} の順序対である。第一座標は長さを記録し、第二座標はちょうどその長さのすべての環境を集める。項目はまず小さな論域の原理 `smallDom`{.Agda} で共通の上界に入れられ、次に項目を認識する論理式で塔がその上界から切り出される。
+モジュール `Tower`{.Agda} は値の集合 `W`{.Agda} を固定する。その第 `n`{.Agda} 項目は、構成可能な数項 `n`{.Agda} と `envSet W n`{.Agda} の順序対である。第一座標は長さを記録し、第二座標はちょうどその長さのすべての環境を集める。項目はまず小さな定義域の原理 `smallDom`{.Agda} で共通の上界に入れられ、次に項目を認識する論理式で塔がその上界から切り出される。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -444,7 +444,7 @@ A formula whose quantifiers are all bounded can describe the tower, because each
 <!--ja-->
 ## 有界な記述
 
-量化子がすべて有界な論理式で塔を記述できる。各項目が、すでに名指された集合から到達されるからである。この記述は、集合 `E`{.Agda} に属する対に三つの要求を課す。基底の項目が存在する。数項の零と空集合の一元集合との対であり、後者は長さ 0 の唯一の環境集合である。各項目は `E`{.Agda} に上向きの後続をもち、それは次の数項と、その環境集合の cons 像を運ぶ。そして各項目は基底の項目であるか、それが後続となる前者を `E`{.Agda} にもつ。本節は、集合が空であることから完全な記述まで、これらの部品の論理式を書く。
+量化子がすべて有界な論理式で塔を記述できる。各項目が、すでに名指された集合から到達されるからである。この記述は、集合 `E`{.Agda} に属する対に三つの要求を課す。基底の項目が存在する。数項の零と空集合の一元集合との対であり、この一元集合は長さ 0 の唯一の環境集合である。各項目は `E`{.Agda} に上向きの後続をもち、それは次の数項と、その環境集合の cons 像を運ぶ。そして各項目は基底の項目であるか、それが後続となる前者を `E`{.Agda} にもつ。本節は、集合が空であることから完全な記述まで、これらの部品の論理式を書く。
 
 **構成** (`emptyAll`{.Agda}) 論理式 `emptyAll x`{.Agda} は、`x`{.Agda} の集合が要素をもたないことを述べる。その要素についての有界全称量化で、各要素は偽によって反駁される。
 <!--/-->

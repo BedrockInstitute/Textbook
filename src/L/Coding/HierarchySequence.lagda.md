@@ -188,7 +188,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 <!--en-->
 **Proof** The four conjuncts supply the membership of `c`{.Agda}, the entry of `f`{.Agda}, the description of `d`{.Agda} and the membership of `z`{.Agda}. The result starts with the witnesses `c`{.Agda} and `w`{.Agda}.
 <!--zh-->
-**证明** 四个合取支依次给出 `c`{.Agda} 的成员关系、`f`{.Agda} 的表项、`d`{.Agda} 的描述以及 `z`{.Agda} 的成员关系。结果以见证 `c`{.Agda} 与 `w`{.Agda} 开头。
+**证明** 四个合取支依次给出 `c`{.Agda} 的成员关系、`f`{.Agda} 的条目、`d`{.Agda} 的描述以及 `z`{.Agda} 的成员关系。结果以见证 `c`{.Agda} 与 `w`{.Agda} 开头。
 <!--ja-->
 **証明** 四つの連言の項は、`c`{.Agda} の所属、`f`{.Agda} の項目、`d`{.Agda} の記述、`z`{.Agda} の所属を与える。結果は証人 `c`{.Agda} と `w`{.Agda} から始まる。
 <!--/-->
@@ -202,7 +202,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 <!--en-->
 The record `rec`{.Agda} consists of the membership of `c`{.Agda} and the entry of `f`{.Agda}, after the adequacy theorem `appAt-adequate`{.Agda} converts the entry.
 <!--zh-->
-记录 `rec`{.Agda} 由 `c`{.Agda} 的成员关系和 `f`{.Agda} 的表项组成，其中表项经充分性定理 `appAt-adequate`{.Agda} 转换。
+记录 `rec`{.Agda} 由 `c`{.Agda} 的成员关系和 `f`{.Agda} 的条目组成，其中条目经充分性定理 `appAt-adequate`{.Agda} 转换。
 <!--ja-->
 記録 `rec`{.Agda} は、`c`{.Agda} の所属と `f`{.Agda} の項目からなる。項目は妥当性定理 `appAt-adequate`{.Agda} で変換される。
 <!--/-->
@@ -312,7 +312,7 @@ The step `viaArg`{.Agda} opens the existential for the value and hands the rest 
 <!--en-->
 **Proof** The witnesses are the index `c`{.Agda}, the value `w`{.Agda} and the power set, introduced by `∣_∣♯`{.Agda}. The conjuncts of the body are then the membership of `c`{.Agda}, the entry, the description of the power set, and the membership of `z`{.Agda}.
 <!--zh-->
-**证明** 见证是下标 `c`{.Agda}、值 `w`{.Agda} 和幂集，由 `∣_∣♯`{.Agda} 引入。主体的各个合取支依次是 `c`{.Agda} 的成员关系、表项、幂集的描述，以及 `z`{.Agda} 的成员关系。
+**证明** 见证是下标 `c`{.Agda}、值 `w`{.Agda} 和幂集，由 `∣_∣♯`{.Agda} 引入。主体的各个合取支依次是 `c`{.Agda} 的成员关系、条目、幂集的描述，以及 `z`{.Agda} 的成员关系。
 <!--ja-->
 **証明** 証人は添字 `c`{.Agda}、値 `w`{.Agda}、冪集合で、`∣_∣♯`{.Agda} で導入する。本体の連言の項は、`c`{.Agda} の所属、項目、冪集合の記述、`z`{.Agda} の所属である。
 <!--/-->
@@ -339,7 +339,7 @@ The power set is an element of `S`{.Agda}, by the constructibility that `PowOK`{
 <!--en-->
 The entry is converted back into a satisfaction of the application reader by `appAt-adequate`{.Agda}.
 <!--zh-->
-表项由 `appAt-adequate`{.Agda} 转换回应用读式的满足。
+条目由 `appAt-adequate`{.Agda} 转换回应用读式的满足。
 <!--ja-->
 項目は `appAt-adequate`{.Agda} により、適用の読解式の充足に戻される。
 <!--/-->
@@ -555,7 +555,7 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--en-->
 **Lemma** (`ApproxAt-step`{.Agda}) If `ApproxAt f a`{.Agda} is satisfied and the pair of `c`{.Agda} and `z`{.Agda} belongs to the set at `f`{.Agda}, then the step holds at the environment `z ∷ c ∷ γ`{.Agda}. The second conjunct gives it after `appAt-adequate`{.Agda} converts the entry into a satisfaction of the application reader.
 <!--zh-->
-**引理** (`ApproxAt-step`{.Agda}) 若 `ApproxAt f a`{.Agda} 得到满足，且 `c`{.Agda} 与 `z`{.Agda} 的对属于 `f`{.Agda} 处的集合，则步在环境 `z ∷ c ∷ γ`{.Agda} 中成立。在 `appAt-adequate`{.Agda} 把表项转换为应用读式的满足之后，由第二个合取支给出。
+**引理** (`ApproxAt-step`{.Agda}) 若 `ApproxAt f a`{.Agda} 得到满足，且 `c`{.Agda} 与 `z`{.Agda} 的对属于 `f`{.Agda} 处的集合，则步在环境 `z ∷ c ∷ γ`{.Agda} 中成立。在 `appAt-adequate`{.Agda} 把条目转换为应用读式的满足之后，由第二个合取支给出。
 <!--ja-->
 **補題** (`ApproxAt-step`{.Agda}) `ApproxAt f a`{.Agda} が充足され、`c`{.Agda} と `z`{.Agda} の対が `f`{.Agda} の集合に属するなら、環境 `z ∷ c ∷ γ`{.Agda} で一歩が成り立つ。`appAt-adequate`{.Agda} が項目を適用の読解式の充足に変換した後、第二の連言の項がこれを与える。
 <!--/-->
@@ -571,7 +571,7 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--en-->
 **Lemma** (`ApproxAt-in`{.Agda}) Conversely, the domain condition together with the step at every recorded entry gives `ApproxAt f a`{.Agda}.
 <!--zh-->
-**引理** (`ApproxAt-in`{.Agda}) 反过来，定义域条件加上每个被记录的表项处的步，给出 `ApproxAt f a`{.Agda}。
+**引理** (`ApproxAt-in`{.Agda}) 反过来，定义域条件加上每个被记录的条目处的步，给出 `ApproxAt f a`{.Agda}。
 <!--ja-->
 **補題** (`ApproxAt-in`{.Agda}) 逆に、定義域の条件と、記録された各項目での一歩から、`ApproxAt f a`{.Agda} が得られる。
 <!--/-->
@@ -586,7 +586,7 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--en-->
 **Proof** The pair of the two conditions is the satisfaction. For the entries, the hypothesis is applied after `appAt-adequate`{.Agda} converts the satisfaction of the application reader back into membership.
 <!--zh-->
-**证明** 两个条件配成的对就是满足。对于表项，在 `appAt-adequate`{.Agda} 把应用读式的满足转换回成员关系之后，应用该假设。
+**证明** 两个条件配成的对就是满足。对于条目，在 `appAt-adequate`{.Agda} 把应用读式的满足转换回成员关系之后，应用该假设。
 <!--ja-->
 **証明** 二つの条件の対が充足である。項目については、`appAt-adequate`{.Agda} が適用の読解式の充足を所属に戻した後、仮定を適用する。
 <!--/-->
@@ -706,7 +706,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 <!--en-->
 **Lemma** (`PairGraph-in`{.Agda}) A set `z`{.Agda} with the equation of the entry as a pair and the satisfaction of `GraphAt`{.Agda} gives a satisfaction of `φ`{.Agda}.
 <!--zh-->
-**引理** (`PairGraph-in`{.Agda}) 一个集合 `z`{.Agda}，连同表项是对的等式以及 `GraphAt`{.Agda} 的满足，给出 `φ`{.Agda} 的满足。
+**引理** (`PairGraph-in`{.Agda}) 一个集合 `z`{.Agda}，连同条目是对的等式以及 `GraphAt`{.Agda} 的满足，给出 `φ`{.Agda} 的满足。
 <!--ja-->
 **補題** (`PairGraph-in`{.Agda}) 集合 `z`{.Agda} と、項目が対であるという等式、`GraphAt`{.Agda} の充足から、`φ`{.Agda} の充足が得られる。
 <!--/-->
@@ -719,7 +719,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 <!--en-->
 **Proof** The equation `qφ`{.Agda} replaces `φ`{.Agda} by `PairGraphAt e c`{.Agda}. The witness `z`{.Agda} is introduced by `∣_∣♯`{.Agda}, and the equation of the entry is converted into a satisfaction of `prAtL`{.Agda} by `prAtL-adequate`{.Agda}.
 <!--zh-->
-**证明** 等式 `qφ`{.Agda} 把 `φ`{.Agda} 换成 `PairGraphAt e c`{.Agda}。见证 `z`{.Agda} 由 `∣_∣♯`{.Agda} 引入，表项的等式由 `prAtL-adequate`{.Agda} 转换为 `prAtL`{.Agda} 的满足。
+**证明** 等式 `qφ`{.Agda} 把 `φ`{.Agda} 换成 `PairGraphAt e c`{.Agda}。见证 `z`{.Agda} 由 `∣_∣♯`{.Agda} 引入，条目的等式由 `prAtL-adequate`{.Agda} 转换为 `prAtL`{.Agda} 的满足。
 <!--ja-->
 **証明** 等式 `qφ`{.Agda} が `φ`{.Agda} を `PairGraphAt e c`{.Agda} に置き換える。証人 `z`{.Agda} は `∣_∣♯`{.Agda} で導入し、項目の等式は `prAtL-adequate`{.Agda} により `prAtL`{.Agda} の充足に変換する。
 <!--/-->

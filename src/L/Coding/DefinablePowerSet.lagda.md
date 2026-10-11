@@ -81,11 +81,11 @@ open Connectives {ℓ}
 
 A formula with one free variable is evaluated at an environment that assigns a set to that variable. In the coding, an environment is a set of pairs, each pairing the numeral of a variable with its value, so the environment of a single variable assigned the set `y`{.Agda} has exactly one member, the pair of the numeral 0 and `y`{.Agda}. This section defines that environment and a formula that recognizes it.
 <!--zh-->
-## 单项环境
+## 单条目环境
 
 只有一个自由变元的公式，在给该变元指派一个集合的环境中求值。在编码里，环境是由对组成的集合，每个对把一个变元的数码与它的取值配对，所以把集合 `y`{.Agda} 指派给单个变元的环境恰有一个成员，即数码 0 与 `y`{.Agda} 的对。本节定义这个环境，以及识别它的一条公式。
 <!--ja-->
-## 単項の環境
+## 一項目の環境
 
 自由変数を一つもつ論理式は、その変数に集合を割り当てる環境で評価される。符号化では、環境は対の集合であり、各対は変数の数項とその値を組にするので、単一の変数に集合 `y`{.Agda} を割り当てる環境は、数項 0 と `y`{.Agda} の対というただ一つの要素をもつ。本節ではこの環境と、それを認識する論理式を定義する。
 <!--/-->
@@ -93,9 +93,9 @@ A formula with one free variable is evaluated at an environment that assigns a s
 <!--en-->
 **Construction** (`envOne`{.Agda}) The one-entry environment of the set `y`{.Agda} is the environment of the constant assignment on one variable.
 <!--zh-->
-**构造** (`envOne`{.Agda}) 集合 `y`{.Agda} 的单项环境，是一个变元上常值指派的环境。
+**构造** (`envOne`{.Agda}) 集合 `y`{.Agda} 的单条目环境，是一个变元上常值指派的环境。
 <!--ja-->
-**構成** (`envOne`{.Agda}) 集合 `y`{.Agda} の単項の環境は、一つの変数上の定値の割当ての環境である。
+**構成** (`envOne`{.Agda}) 集合 `y`{.Agda} の一項目の環境は、一つの変数上の定値の割当ての環境である。
 <!--/-->
 
 ```agda
@@ -106,9 +106,9 @@ envOne y = env {1} (λ _ → y)
 <!--en-->
 **Construction** (`envOneAt`{.Agda}) The formula `envOneAt e y`{.Agda} says that the set at position `e`{.Agda} is the one-entry environment of the set at position `y`{.Agda}. It describes the set by extension, through `extAt`{.Agda}: a set has exactly the members that are the pair of the numeral 0 with the entry at `y`{.Agda}, as the tag reader `tagAtL`{.Agda} expresses.
 <!--zh-->
-**构造** (`envOneAt`{.Agda}) 公式 `envOneAt e y`{.Agda} 说位置 `e`{.Agda} 处的集合是位置 `y`{.Agda} 处集合的单项环境。它通过 `extAt`{.Agda} 按外延描述这个集合：该集合恰以数码 0 与 `y`{.Agda} 处元素的对为成员，这一条件由标签读式 `tagAtL`{.Agda} 表达。
+**构造** (`envOneAt`{.Agda}) 公式 `envOneAt e y`{.Agda} 说位置 `e`{.Agda} 处的集合是位置 `y`{.Agda} 处集合的单条目环境。它通过 `extAt`{.Agda} 按外延描述这个集合：该集合恰以数码 0 与 `y`{.Agda} 处元素的对为成员，这一条件由标签读式 `tagAtL`{.Agda} 表达。
 <!--ja-->
-**構成** (`envOneAt`{.Agda}) 論理式 `envOneAt e y`{.Agda} は、位置 `e`{.Agda} の集合が位置 `y`{.Agda} の集合の単項の環境であることを述べる。それは `extAt`{.Agda} を通して集合を外延で記述する。集合の要素は、数項 0 と `y`{.Agda} の要素の対だけであり、これをタグの読解式 `tagAtL`{.Agda} が表現する。
+**構成** (`envOneAt`{.Agda}) 論理式 `envOneAt e y`{.Agda} は、位置 `e`{.Agda} の集合が位置 `y`{.Agda} の集合の一項目の環境であることを述べる。それは `extAt`{.Agda} を通して集合を外延で記述する。集合の要素は、数項 0 と `y`{.Agda} の要素の対だけであり、これをタグの読解式 `tagAtL`{.Agda} が表現する。
 <!--/-->
 
 ```agda
@@ -345,19 +345,19 @@ The subset of a set `w`{.Agda} cut out by a formula consists of the members `z`{
 <!--zh-->
 ## 由取值定义的集合
 
-公式从集合 `w`{.Agda} 截出的子集，由 `w`{.Agda} 中那些单项环境属于该公式满足集的成员 `z`{.Agda} 组成。公式 `DefinesAt`{.Agda} 对三个位置说出这一点：候选子集 `x`{.Agda}、载体 `w`{.Agda} 和取值 `v`{.Agda} (将被读作满足集)。
+公式从集合 `w`{.Agda} 截出的子集，由 `w`{.Agda} 中那些单条目环境属于该公式满足集的成员 `z`{.Agda} 组成。公式 `DefinesAt`{.Agda} 对三个位置说出这一点：候选子集 `x`{.Agda}、载体 `w`{.Agda} 和取值 `v`{.Agda} (将被读作满足集)。
 <!--ja-->
 ## 値が定義する集合
 
-集合 `w`{.Agda} から論理式が切り出す部分集合は、単項の環境がその論理式の充足集合に属する `w`{.Agda} の要素 `z`{.Agda} からなる。論理式 `DefinesAt`{.Agda} は、候補の部分集合 `x`{.Agda}、台 `w`{.Agda}、値 `v`{.Agda} (充足集合として読まれる) の三つの位置についてこれを述べる。
+集合 `w`{.Agda} から論理式が切り出す部分集合は、一項目の環境がその論理式の充足集合に属する `w`{.Agda} の要素 `z`{.Agda} からなる。論理式 `DefinesAt`{.Agda} は、候補の部分集合 `x`{.Agda}、台 `w`{.Agda}、値 `v`{.Agda} (充足集合として読まれる) の三つの位置についてこれを述べる。
 <!--/-->
 
 <!--en-->
 **Definition** (`DefinesAt`{.Agda}) The formula `DefinesAt x w v`{.Agda} describes the set at `x`{.Agda} by extension. A set `z`{.Agda} is a member when `z`{.Agda} belongs to the set at `w`{.Agda}, and some set that satisfies `envOneAt`{.Agda} for `z`{.Agda}, that is, the one-entry environment of `z`{.Agda}, belongs to the set at `v`{.Agda}.
 <!--zh-->
-**定义** (`DefinesAt`{.Agda}) 公式 `DefinesAt x w v`{.Agda} 按外延描述 `x`{.Agda} 处的集合。集合 `z`{.Agda} 是成员，当且仅当 `z`{.Agda} 属于 `w`{.Agda} 处的集合，并且某个对 `z`{.Agda} 满足 `envOneAt`{.Agda} 的集合，即 `z`{.Agda} 的单项环境，属于 `v`{.Agda} 处的集合。
+**定义** (`DefinesAt`{.Agda}) 公式 `DefinesAt x w v`{.Agda} 按外延描述 `x`{.Agda} 处的集合。集合 `z`{.Agda} 是成员，当且仅当 `z`{.Agda} 属于 `w`{.Agda} 处的集合，并且某个对 `z`{.Agda} 满足 `envOneAt`{.Agda} 的集合，即 `z`{.Agda} 的单条目环境，属于 `v`{.Agda} 处的集合。
 <!--ja-->
-**定義** (`DefinesAt`{.Agda}) 論理式 `DefinesAt x w v`{.Agda} は、`x`{.Agda} の集合を外延で記述する。集合 `z`{.Agda} が要素であるのは、`z`{.Agda} が `w`{.Agda} の集合に属し、かつ `z`{.Agda} について `envOneAt`{.Agda} を満たす集合、すなわち `z`{.Agda} の単項の環境が `v`{.Agda} の集合に属するときである。
+**定義** (`DefinesAt`{.Agda}) 論理式 `DefinesAt x w v`{.Agda} は、`x`{.Agda} の集合を外延で記述する。集合 `z`{.Agda} が要素であるのは、`z`{.Agda} が `w`{.Agda} の集合に属し、かつ `z`{.Agda} について `envOneAt`{.Agda} を満たす集合、すなわち `z`{.Agda} の一項目の環境が `v`{.Agda} の集合に属するときである。
 <!--/-->
 
 ```agda
@@ -391,12 +391,12 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--zh-->
 **构造** (`inner`{.Agda} `body`{.Agda}) 外延式 `DefinesAt`{.Agda} 对每个成员所施加的两个条件。
 
-- `inner`{.Agda} 候选元素的某个单项环境属于 `v`{.Agda} 处的集合。
+- `inner`{.Agda} 候选元素的某个单条目环境属于 `v`{.Agda} 处的集合。
 - `body`{.Agda} 候选元素属于 `w`{.Agda} 处的集合，并且 `inner`{.Agda} 成立。
 <!--ja-->
 **構成** (`inner`{.Agda} `body`{.Agda}) 外延式 `DefinesAt`{.Agda} が各要素に課す二つの条件。
 
-- `inner`{.Agda} 候補の単項の環境の一つが `v`{.Agda} の集合に属する。
+- `inner`{.Agda} 候補の一項目の環境の一つが `v`{.Agda} の集合に属する。
 - `body`{.Agda} 候補が `w`{.Agda} の集合に属し、かつ `inner`{.Agda} が成り立つ。
 <!--/-->
 
@@ -412,9 +412,9 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--en-->
 **Definition** (`Holds`{.Agda}) The host-level condition on `z`{.Agda}: it belongs to the set at `w`{.Agda}, and its one-entry environment belongs to the set at `v`{.Agda}.
 <!--zh-->
-**定义** (`Holds`{.Agda}) `z`{.Agda} 的宿主一侧条件：它属于 `w`{.Agda} 处的集合，并且它的单项环境属于 `v`{.Agda} 处的集合。
+**定义** (`Holds`{.Agda}) `z`{.Agda} 的宿主一侧条件：它属于 `w`{.Agda} 处的集合，并且它的单条目环境属于 `v`{.Agda} 处的集合。
 <!--ja-->
-**定義** (`Holds`{.Agda}) `z`{.Agda} についてのホスト側の条件。`z`{.Agda} は `w`{.Agda} の集合に属し、その単項の環境は `v`{.Agda} の集合に属する。
+**定義** (`Holds`{.Agda}) `z`{.Agda} についてのホスト側の条件。`z`{.Agda} は `w`{.Agda} の集合に属し、その一項目の環境は `v`{.Agda} の集合に属する。
 <!--/-->
 
 ```agda
@@ -426,9 +426,9 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`readInner`{.Agda}) A satisfaction of `inner`{.Agda} at `z`{.Agda} gives the membership of the one-entry environment of `z`{.Agda} in the set at `v`{.Agda}.
 <!--zh-->
-**引理** (`readInner`{.Agda}) `inner`{.Agda} 在 `z`{.Agda} 处的满足，给出 `z`{.Agda} 的单项环境属于 `v`{.Agda} 处的集合。
+**引理** (`readInner`{.Agda}) `inner`{.Agda} 在 `z`{.Agda} 处的满足，给出 `z`{.Agda} 的单条目环境属于 `v`{.Agda} 处的集合。
 <!--ja-->
-**補題** (`readInner`{.Agda}) `z`{.Agda} での `inner`{.Agda} の充足は、`z`{.Agda} の単項の環境が `v`{.Agda} の集合に属することを与える。
+**補題** (`readInner`{.Agda}) `z`{.Agda} での `inner`{.Agda} の充足は、`z`{.Agda} の一項目の環境が `v`{.Agda} の集合に属することを与える。
 <!--/-->
 
 ```agda
@@ -452,9 +452,9 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--en-->
 For a witness `E`{.Agda}, the lemma `envOneAt-out`{.Agda} identifies `E`{.Agda} with the one-entry environment of `z`{.Agda}, and we transport the membership of `E`{.Agda}.
 <!--zh-->
-对见证 `E`{.Agda}，引理 `envOneAt-out`{.Agda} 把 `E`{.Agda} 等同于 `z`{.Agda} 的单项环境，我们沿它传输 `E`{.Agda} 的成员关系。
+对见证 `E`{.Agda}，引理 `envOneAt-out`{.Agda} 把 `E`{.Agda} 等同于 `z`{.Agda} 的单条目环境，我们沿它传输 `E`{.Agda} 的成员关系。
 <!--ja-->
-証人 `E`{.Agda} について、補題 `envOneAt-out`{.Agda} が `E`{.Agda} を `z`{.Agda} の単項の環境と同一視し、それに沿って `E`{.Agda} の所属を輸送する。
+証人 `E`{.Agda} について、補題 `envOneAt-out`{.Agda} が `E`{.Agda} を `z`{.Agda} の一項目の環境と同一視し、それに沿って `E`{.Agda} の所属を輸送する。
 <!--/-->
 
 ```agda
@@ -468,9 +468,9 @@ For a witness `E`{.Agda}, the lemma `envOneAt-out`{.Agda} identifies `E`{.Agda} 
 <!--en-->
 **Lemma** (`fillInner`{.Agda}) Conversely, the membership of the one-entry environment of `z`{.Agda} in the set at `v`{.Agda} gives a satisfaction of `inner`{.Agda} at `z`{.Agda}.
 <!--zh-->
-**引理** (`fillInner`{.Agda}) 反过来，`z`{.Agda} 的单项环境属于 `v`{.Agda} 处的集合，给出 `inner`{.Agda} 在 `z`{.Agda} 处的满足。
+**引理** (`fillInner`{.Agda}) 反过来，`z`{.Agda} 的单条目环境属于 `v`{.Agda} 处的集合，给出 `inner`{.Agda} 在 `z`{.Agda} 处的满足。
 <!--ja-->
-**補題** (`fillInner`{.Agda}) 逆に、`z`{.Agda} の単項の環境が `v`{.Agda} の集合に属するなら、`z`{.Agda} での `inner`{.Agda} の充足が得られる。
+**補題** (`fillInner`{.Agda}) 逆に、`z`{.Agda} の一項目の環境が `v`{.Agda} の集合に属するなら、`z`{.Agda} での `inner`{.Agda} の充足が得られる。
 <!--/-->
 
 ```agda
@@ -481,9 +481,9 @@ For a witness `E`{.Agda}, the lemma `envOneAt-out`{.Agda} identifies `E`{.Agda} 
 <!--en-->
 **Proof** The witness is the one-entry environment itself, with `envOneAt-in`{.Agda} and the hypothesis as its conditions.
 <!--zh-->
-**证明** 见证是单项环境本身，条件由 `envOneAt-in`{.Agda} 和假设给出。
+**证明** 见证是单条目环境本身，条件由 `envOneAt-in`{.Agda} 和假设给出。
 <!--ja-->
-**証明** 証人は単項の環境そのものであり、その条件は `envOneAt-in`{.Agda} と仮定が与える。
+**証明** 証人は一項目の環境そのものであり、その条件は `envOneAt-in`{.Agda} と仮定が与える。
 <!--/-->
 
 ```agda
@@ -766,7 +766,7 @@ module _ (B : S) where
 <!--en-->
 **Proof** We apply `graphAt-in`{.Agda} to the canonical frame of `toB ψ`{.Agda} over the environment `γ`{.Agda}, built exactly as for the constant carrier: the numerals as tags, the tower over `B`{.Agda}, the slot and the satisfaction table of `toB ψ`{.Agda}, and then the certificates `frTags`{.Agda}, `frTow`{.Agda}, `slotClosed`{.Agda} and `frDom`{.Agda}. Two components differ. The carrier equation is the reverse of the hypothesis on the position `w`{.Agda}, and the query entry is the entry of `toB ψ`{.Agda} transported along the equations on the positions `c`{.Agda} and `v`{.Agda}. The last component is the table specification `SlotHolds.holds`{.Agda}.
 <!--zh-->
-**证明** 我们把 `graphAt-in`{.Agda} 用于环境 `γ`{.Agda} 之上 `toB ψ`{.Agda} 的典范框架，其构造与常元载体的情形完全相同：标签为数码，塔是 `B`{.Agda} 上的塔，另有 `toB ψ`{.Agda} 的槽与满足关系表，然后是证书 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda} 和 `frDom`{.Agda}。有两个分量不同：载体等式是位置 `w`{.Agda} 上假设的反向，查询的表项则是 `toB ψ`{.Agda} 的条目沿位置 `c`{.Agda} 与 `v`{.Agda} 上的等式传输所得。最后一个分量是表规格 `SlotHolds.holds`{.Agda}。
+**证明** 我们把 `graphAt-in`{.Agda} 用于环境 `γ`{.Agda} 之上 `toB ψ`{.Agda} 的典范框架，其构造与常元载体的情形完全相同：标签为数码，塔是 `B`{.Agda} 上的塔，另有 `toB ψ`{.Agda} 的槽与满足关系表，然后是证书 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda} 和 `frDom`{.Agda}。有两个分量不同：载体等式是位置 `w`{.Agda} 上假设的反向，查询的条目则是 `toB ψ`{.Agda} 的条目沿位置 `c`{.Agda} 与 `v`{.Agda} 上的等式传输所得。最后一个分量是表规格 `SlotHolds.holds`{.Agda}。
 <!--ja-->
 **証明** 環境 `γ`{.Agda} の上の `toB ψ`{.Agda} の標準的なフレームに `graphAt-in`{.Agda} を適用する。フレームは定数の台の場合とまったく同じに作る。タグは数項、塔は `B`{.Agda} 上の塔、それに `toB ψ`{.Agda} のスロットと充足関係表、続いて証明書 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda}、`frDom`{.Agda} である。二つの成分が異なる。台の等式は位置 `w`{.Agda} についての仮定の逆であり、問い合わせの項目は、`toB ψ`{.Agda} の項目を位置 `c`{.Agda} と `v`{.Agda} の等式に沿って輸送したものである。最後の成分は表の仕様 `SlotHolds.holds`{.Agda} である。
 <!--/-->
@@ -840,7 +840,7 @@ The formula `φ`{.Agda} is the translation of `ψ`{.Agda}, and `entry`{.Agda} is
 <!--en-->
 For a witness, the theorem `SatSoundC.pinned`{.Agda} says that the table it carries records `Sat B (toB ψ)`{.Agda} at the key of `ψ`{.Agda}, provided that this key lies in the key set and the entry of the key and the value lies in the table. Both follow from the query entry, with `domAt-out`{.Agda} for the key set, after converting between the two codings of the key by `keyBridge`{.Agda}.
 <!--zh-->
-对一个见证，定理 `SatSoundC.pinned`{.Agda} 说：只要这个键属于键集，并且键与取值所成的对属于表，则它所携带的表在 `ψ`{.Agda} 的键处记录的就是 `Sat B (toB ψ)`{.Agda}。这两点都来自查询的表项，键集的部分用 `domAt-out`{.Agda}，并先用 `keyBridge`{.Agda} 在键的两种编码之间转换。
+对一个见证，定理 `SatSoundC.pinned`{.Agda} 说：只要这个键属于键集，并且键与取值所成的对属于表，则它所携带的表在 `ψ`{.Agda} 的键处记录的就是 `Sat B (toB ψ)`{.Agda}。这两点都来自查询的条目，键集的部分用 `domAt-out`{.Agda}，并先用 `keyBridge`{.Agda} 在键的两种编码之间转换。
 <!--ja-->
 証人については、定理 `SatSoundC.pinned`{.Agda} が、その鍵が鍵集合に属し、鍵と値の対が表に属するなら、それが運ぶ表は `ψ`{.Agda} の鍵で `Sat B (toB ψ)`{.Agda} を記録すると述べる。どちらも問い合わせの項目から従い、鍵集合については `domAt-out`{.Agda} を用いる。その前に `keyBridge`{.Agda} で鍵の二つの符号化の間を変換する。
 <!--/-->
@@ -958,9 +958,9 @@ module _ (A : S) where
 <!--en-->
 **Lemma** (`defined-membership`{.Agda}) For a formula `ψ`{.Agda} over `A`{.Agda} with one free variable, a set `y`{.Agda} belongs to the subset `DA.defSet ψ`{.Agda} exactly when it belongs to `A`{.Agda} and its one-entry environment belongs to `Sat A (toS ψ)`{.Agda}.
 <!--zh-->
-**引理** (`defined-membership`{.Agda}) 对 `A`{.Agda} 上的一元公式 `ψ`{.Agda}，集合 `y`{.Agda} 属于子集 `DA.defSet ψ`{.Agda}，当且仅当它属于 `A`{.Agda} 且它的单项环境属于 `Sat A (toS ψ)`{.Agda}。
+**引理** (`defined-membership`{.Agda}) 对 `A`{.Agda} 上的一元公式 `ψ`{.Agda}，集合 `y`{.Agda} 属于子集 `DA.defSet ψ`{.Agda}，当且仅当它属于 `A`{.Agda} 且它的单条目环境属于 `Sat A (toS ψ)`{.Agda}。
 <!--ja-->
-**補題** (`defined-membership`{.Agda}) `A`{.Agda} 上の一変数の論理式 `ψ`{.Agda} について、集合 `y`{.Agda} が部分集合 `DA.defSet ψ`{.Agda} に属するのは、それが `A`{.Agda} に属し、その単項の環境が `Sat A (toS ψ)`{.Agda} に属するときであり、かつそのときに限る。
+**補題** (`defined-membership`{.Agda}) `A`{.Agda} 上の一変数の論理式 `ψ`{.Agda} について、集合 `y`{.Agda} が部分集合 `DA.defSet ψ`{.Agda} に属するのは、それが `A`{.Agda} に属し、その一項目の環境が `Sat A (toS ψ)`{.Agda} に属するときであり、かつそのときに限る。
 <!--/-->
 
 ```agda
@@ -985,9 +985,9 @@ module _ (A : S) where
 <!--en-->
 The comparison itself is done for a `y`{.Agda} that belongs to `A`{.Agda}. Then `y`{.Agda} is the member of `A`{.Agda} with some index `m`{.Agda} in its presentation, by `∈-asFiber`{.Agda}, and the theorem `defSet-Sat`{.Agda} at `m`{.Agda} compares membership in the defined subset with membership of the one-entry environment in the satisfaction set.
 <!--zh-->
-比较本身对属于 `A`{.Agda} 的 `y`{.Agda} 进行。由 `∈-asFiber`{.Agda}，这时 `y`{.Agda} 是 `A`{.Agda} 的呈现中某个下标 `m`{.Agda} 所指的成员，而 `m`{.Agda} 处的定理 `defSet-Sat`{.Agda} 把属于所定义子集与单项环境属于满足集作了比较。
+比较本身对属于 `A`{.Agda} 的 `y`{.Agda} 进行。由 `∈-asFiber`{.Agda}，这时 `y`{.Agda} 是 `A`{.Agda} 的呈现中某个下标 `m`{.Agda} 所指的成员，而 `m`{.Agda} 处的定理 `defSet-Sat`{.Agda} 把属于所定义子集与单条目环境属于满足集作了比较。
 <!--ja-->
-比較そのものは、`A`{.Agda} に属する `y`{.Agda} について行う。このとき `∈-asFiber`{.Agda} により、`y`{.Agda} は `A`{.Agda} の提示のある添字 `m`{.Agda} が指す要素であり、`m`{.Agda} での定理 `defSet-Sat`{.Agda} が、定義された部分集合への所属と、単項の環境の充足集合への所属を比べる。
+比較そのものは、`A`{.Agda} に属する `y`{.Agda} について行う。このとき `∈-asFiber`{.Agda} により、`y`{.Agda} は `A`{.Agda} の提示のある添字 `m`{.Agda} が指す要素であり、`m`{.Agda} での定理 `defSet-Sat`{.Agda} が、定義された部分集合への所属と、一項目の環境の充足集合への所属を比べる。
 <!--/-->
 
 ```agda
@@ -1246,9 +1246,9 @@ The inclusion `into`{.Agda} takes a member of the defined subset to a member of 
 <!--en-->
 A member of the defined subset belongs to `A`{.Agda} and has its one-entry environment in `Sat A (toS ψ)`{.Agda} by `defined-membership`{.Agda}. After rewriting along the hypotheses on `w`{.Agda} and on the value, `DefinesAt-in`{.Agda} puts it in `z`{.Agda}.
 <!--zh-->
-所定义子集的成员，由 `defined-membership`{.Agda} 属于 `A`{.Agda}，且它的单项环境在 `Sat A (toS ψ)`{.Agda} 中。沿对 `w`{.Agda} 和对取值的假设改写之后，`DefinesAt-in`{.Agda} 把它放进 `z`{.Agda}。
+所定义子集的成员，由 `defined-membership`{.Agda} 属于 `A`{.Agda}，且它的单条目环境在 `Sat A (toS ψ)`{.Agda} 中。沿对 `w`{.Agda} 和对取值的假设改写之后，`DefinesAt-in`{.Agda} 把它放进 `z`{.Agda}。
 <!--ja-->
-定義された部分集合の要素は、`defined-membership`{.Agda} により `A`{.Agda} に属し、その単項の環境は `Sat A (toS ψ)`{.Agda} に属する。`w`{.Agda} と値についての仮定に沿って書き換えた後、`DefinesAt-in`{.Agda} がそれを `z`{.Agda} に入れる。
+定義された部分集合の要素は、`defined-membership`{.Agda} により `A`{.Agda} に属し、その一項目の環境は `Sat A (toS ψ)`{.Agda} に属する。`w`{.Agda} と値についての仮定に沿って書き換えた後、`DefinesAt-in`{.Agda} がそれを `z`{.Agda} に入れる。
 <!--/-->
 
 ```agda

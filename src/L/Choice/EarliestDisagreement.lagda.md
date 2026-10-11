@@ -1136,7 +1136,7 @@ Maximality is a function into falsity: no `d`{.Agda} in the index contains `c`{.
 <!--en-->
 Given the data from the outer quantifiers, namely the membership of `c`{.Agda} in the index, its maximality, the entry of `c`{.Agda} and `r`{.Agda} in the approximation and the identifications of `A`{.Agda} and `A'`{.Agda} with the stages `Lset c`{.Agda} and `Lset b`{.Agda}, the helper `atY`{.Agda} turns a witness of `AtY`{.Agda} into the type `StepOf`{.Agda}.
 <!--zh-->
-给定外侧量词提供的数据，即 `c`{.Agda} 属于下标、它的极大性、`c`{.Agda} 与 `r`{.Agda} 在逼近中的表项，以及 `A`{.Agda} 与 `A'`{.Agda} 与[层]{.term-ref #stage} `Lset c`{.Agda} 和 `Lset b`{.Agda} 的等同，辅助函数 `atY`{.Agda} 把 `AtY`{.Agda} 的一个见证变成类型 `StepOf`{.Agda}。
+给定外侧量词提供的数据，即 `c`{.Agda} 属于下标、它的极大性、`c`{.Agda} 与 `r`{.Agda} 在逼近中的条目，以及 `A`{.Agda} 与 `A'`{.Agda} 与[层]{.term-ref #stage} `Lset c`{.Agda} 和 `Lset b`{.Agda} 的等同，辅助函数 `atY`{.Agda} 把 `AtY`{.Agda} 的一个见证变成类型 `StepOf`{.Agda}。
 <!--ja-->
 外側の量化子から与えられるデータ、すなわち `c`{.Agda} が添字に属すること、その極大性、近似の中の `c`{.Agda} と `r`{.Agda} の項目、そして `A`{.Agda} と `A'`{.Agda} が段階 `Lset c`{.Agda} と `Lset b`{.Agda} に等しいという同定が与えられたとき、補助関数 `atY`{.Agda} は `AtY`{.Agda} の証人を型 `StepOf`{.Agda} に変える。
 <!--/-->
@@ -1565,7 +1565,7 @@ The stage graph clauses for `A`{.Agda} and `A'`{.Agda} hold because the graph fo
 <!--zh-->
 `A`{.Agda} 与 `A'`{.Agda} 的[层]{.term-ref #stage}图子句成立，因为图公式在序数处描述 `Lset`{.Agda}，这由 `Lset-defines`{.Agda} 给出。`A`{.Agda} 所用的序数是 `c`{.Agda}，`A'`{.Agda} 所用的是下标，后者由假设 `ob`{.Agda} 得到。
 <!--ja-->
-`A`{.Agda} と `A'`{.Agda} の段階のグラフの節が成り立つのは、グラフ論理式が順序数での `Lset`{.Agda} を記述するからであり、これは `Lset-defines`{.Agda} による。`A`{.Agda} では順序数は `c`{.Agda}、`A'`{.Agda} では添字であり、後者は仮定 `ob`{.Agda} による。
+`A`{.Agda} と `A'`{.Agda} の段階のグラフの節が成り立つのは、グラフ論理式が順序数での `Lset`{.Agda} を記述するからであり、これは `Lset-defines`{.Agda} による。`A`{.Agda} では順序数は `c`{.Agda}、`A'`{.Agda} では仮定 `ob`{.Agda} により添字である。
 <!--/-->
 
 ```agda
@@ -1782,7 +1782,7 @@ module A = RecShape RelStepAt
 <!--en-->
 From the instance we use the approximation formula `ApproxAt`{.Agda} with its readings. A value is recorded for every member of the domain (`ApproxAt-value`{.Agda}), under a sheaf existential. A recorded entry satisfies the step (`ApproxAt-step`{.Agda}), and the converse (`ApproxAt-in`{.Agda}) builds the approximation formula. The host-level data of a graph and of a pair graph are `GraphOf`{.Agda} and `PairOf`{.Agda}.
 <!--zh-->
-从这个实例中我们用到逼近公式 `ApproxAt`{.Agda} 及其读取引理。定义域的每个元素都有一个被记录的取值 (`ApproxAt-value`{.Agda})，它处于层化存在量化之下。被记录的表项满足步 (`ApproxAt-step`{.Agda})，反过来 `ApproxAt-in`{.Agda} 构造逼近公式。图与对子图在元理论一侧的数据是 `GraphOf`{.Agda} 与 `PairOf`{.Agda}。
+从这个实例中我们用到逼近公式 `ApproxAt`{.Agda} 及其读取引理。定义域的每个元素都有一个被记录的取值 (`ApproxAt-value`{.Agda})，它处于层化存在量化之下。被记录的条目满足步 (`ApproxAt-step`{.Agda})，反过来 `ApproxAt-in`{.Agda} 构造逼近公式。图与对子图在元理论一侧的数据是 `GraphOf`{.Agda} 与 `PairOf`{.Agda}。
 <!--ja-->
 この具体化から、近似の論理式 `ApproxAt`{.Agda} とその読解を使う。定義域の各要素には記録された値があり (`ApproxAt-value`{.Agda})、それは層化存在量化の下にある。記録された項目は一段階を満たし (`ApproxAt-step`{.Agda})、逆に `ApproxAt-in`{.Agda} は近似の論理式を構成する。グラフと対のグラフのメタ理論側のデータは `GraphOf`{.Agda} と `PairOf`{.Agda} である。
 <!--/-->
@@ -2217,7 +2217,7 @@ The inequality `m < j`{.Agda} comes from the correspondence between membership o
 <!--en-->
 Completeness of the table gives the entry of `# m`{.Agda} and `relAt m`{.Agda}, with `numS-fst`{.Agda} rewriting the first coordinate.
 <!--zh-->
-表的完全性给出 `# m`{.Agda} 与 `relAt m`{.Agda} 的表项，其第一坐标由 `numS-fst`{.Agda} 改写。
+表的完全性给出 `# m`{.Agda} 与 `relAt m`{.Agda} 的条目，其第一坐标由 `numS-fst`{.Agda} 改写。
 <!--ja-->
 表の完全性が `# m`{.Agda} と `relAt m`{.Agda} の項目を与え、第一座標は `numS-fst`{.Agda} で書き換えられる。
 <!--/-->

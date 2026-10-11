@@ -2310,7 +2310,7 @@ Every numeral belongs to `K`{.Agda}. The numeral as a constructible set has the 
 <!--zh-->
 每个数码都属于 `K`{.Agda}。作为可构造集合的数码，与层级的数码有相同的底层集合 (`numeralL-fst`{.Agda})，而后者属于 `lam`{.Agda}。
 <!--ja-->
-すべての数項は `K`{.Agda} に属する。構成可能集合としての数項は、階層の数項と同じ基礎となる集合をもち (`numeralL-fst`{.Agda})、後者は `lam`{.Agda} に属する。
+すべての数項は `K`{.Agda} に属する。構成可能集合としての数項は、階層の数項と同じ基礎となる集合をもち (`numeralL-fst`{.Agda})、階層の数項は `lam`{.Agda} に属する。
 <!--/-->
 
 ```agda

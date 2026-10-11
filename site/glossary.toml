@@ -15,22 +15,6 @@
 
 [[term]]
 category = "Set theory"
-en = "producer"
-zh = "生产者"
-ja = "生成者"
-avoid = ["zh:生成者"]
-notes = "owner-ruled 2026-08-03; the book's name for SZ p. 11's nameless minimal triple (i, u, v); ja tentative pending a literature check"
-
-[[term]]
-category = "Set theory"
-en = "stage-bounded"
-zh = "循阶的"
-ja = "段階有界"
-avoid = ["zh:扎根的", "grounded"]
-notes = "owner-ruled 2026-08-03; the producer-tree argument bound; renamed from grounded to avoid both the geology ground-family and the logic tradition where grounded means well-founded; ja tentative"
-
-[[term]]
-category = "Set theory"
 en = "coherence"
 zh = "相容"
 ja = "整合"
@@ -156,7 +140,7 @@ en = "foundation"
 zh = "基础公理"
 ja = "基礎の公理"
 avoid = ["zh:正则公理", "ja:正則性公理"]
-notes = "The axiom of well-founded membership (owner decision, 2026-10-08). The ZF field is foundation : WellFounded♯, sheafified well-foundedness of membership. zh Wikipedia: 正则公理（也叫做基础公理）, https://zh.wikipedia.org/wiki/正则性公理 ; ja Wikipedia: 正則性公理…または基礎の公理, https://ja.wikipedia.org/wiki/正則性公理 . Bare 基础 / 基礎 have many other senses (数学基础, 基礎型), so only the full names are canonical; the ledger tables in V.Model abbreviate them. Distinguish regularity of a cardinal, which keeps its own name."
+notes = "The axiom of well-founded membership (owner decision, 2026-10-08). The ZF field is foundation : WellFounded♯, sheafified well-foundedness of membership. zh Wikipedia: 正则公理（也叫做基础公理）, https://zh.wikipedia.org/wiki/正则性公理 ; ja Wikipedia: 正則性公理…または基礎の公理, https://ja.wikipedia.org/wiki/正則性公理 . Bare 基础 / 基礎 have many other senses (数学基础, 基礎型), so only the full names are canonical; the ledger tables in V.Model and L.Model and the axiom lists in L.Model and FOL.ZFModel abbreviate them as 基础 / 基礎, as English writes bare foundation, because the column header or the list frame names the category (owner decision 2026-10-11, D10). Distinguish regularity of a cardinal, which keeps its own name."
 
 [[term]]
 category = "Set theory"
@@ -1444,11 +1428,12 @@ zh = "论域"
 ja = "論域"
 introduced_in = "Base.Prelude"
 matching = "auto"
+auto_languages = ["zh", "ja"]
 forms_en = ["domains"]
 recap_en = "The type over which variables range; calling it a domain adds no relation, operation or other structure."
 recap_zh = "变量在其中取值的类型；称它为论域，并不为它添加关系、运算或其他结构。"
 recap_ja = "変数が動く型。論域と呼ぶだけでは、関係、演算、その他の構造は加わらない。"
-notes = "Model-theoretic use. The Stanford Encyclopedia of Philosophy calls the common range of all quantifiers the domain or universe of a structure: https://plato.stanford.edu/entries/model-theory/ . Automatic matching also covers the same English word in other contexts, such as function domain and code domain."
+notes = "Model-theoretic use: the domain of a structure or of quantification. The Stanford Encyclopedia of Philosophy calls the common range of all quantifiers the domain or universe of a structure: https://plato.stanford.edu/entries/model-theory/ . Owner decision 2026-10-11 (D2): zh 论域 and ja 論域 are reserved for this sense and match automatically; the domain of a function, recursion or graph is 定义域 / 定義域 (the separate entry domain of a function). English matching is explicit, because English domain also names function domains and the code domain of L.Coding."
 
 [[term]]
 category = "Logic and philosophy"
@@ -1590,17 +1575,25 @@ notes = "the von Neumann step a ⁺ = a ∪ {a}"
 
 [[term]]
 category = "Set theory"
+id = "numeral"
+audience = "reader"
 en = "numeral"
 zh = "数码"
 ja = "数項"
-notes = "The von Neumann naturals inside a model; ZF field numeral, axiom type Infinity. Japanese 数項 (numeral) is directly attested for arithmetic syntax in Terui’s notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf . Here the finite ordinal supplies the set-theoretic interpretation of that numeral."
+forms_en = ["numerals"]
+introduced_in = "FOL.ZFModel"
+matching = "auto"
+recap_en = "A von Neumann natural number inside a model: `∅`{.Agda}, its successor, the successor of that, and so on. In the hierarchy the numeral of `n`{.Agda} is `# n`{.Agda}."
+recap_zh = "模型内部的冯·诺伊曼自然数：`∅`{.Agda}、它的后继、后继的后继，如此继续。在层级中，`n`{.Agda} 的数码是 `# n`{.Agda}。"
+recap_ja = "モデルの内部のフォン・ノイマンの自然数。`∅`{.Agda}、その後者、さらにその後者と続く。階層では `n`{.Agda} の数項は `# n`{.Agda} である。"
+notes = "The von Neumann naturals inside a model; ZF field numeral, axiom type Infinity. Japanese 数項 (numeral) is directly attested for arithmetic syntax in Terui’s notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf . Here the finite ordinal supplies the set-theoretic interpretation of that numeral. Also the abstract numeral map encℕ of FOL.Coding, which V.Coding instantiates with #_ (D6, 2026-10-11). Chapters that use numerals without FOL.ZFModel in their prerequisites (FOL.Coding, V.Constructions, V.Coding, L.Ordinal, L.Ordinal.SquareLaw, L.Coding.Environment, L.Coding.Descent) link them with explicit term-ref markers."
 
 [[term]]
 category = "Set theory"
 en = "choice set"
 zh = "选择集"
 ja = "選択集合"
-notes = "the form of hasChoice: one point in each member of a disjoint family"
+notes = "the form of hasChoice: one point in each member of a disjoint family The transversal of L.Choice.Transversal (横截集 / 横断集合) is a choice set (D12, 2026-10-11)."
 
 [[term]]
 category = "Set theory"
@@ -1698,13 +1691,6 @@ avoid = ["zh:末端扩张"]
 notes = "Owner ruling 2026-08-05. 尾节扩张 is the rendering of this project's own school (郝兆宽 et al., 递归论); 末端扩张 has no model-theoretic attestation."
 
 [[term]]
-category = "Set theory"
-en = "layer"
-zh = "层"
-ja = "層"
-notes = "The isLayer predicate. Chinese 层 is also used for stage; this shared rendering does not identify isLayer with the ordinal returned by stage. See dev/literature/stage-level-hierarchy.md."
-
-[[term]]
 category = "Other"
 en = "frontier"
 zh = "前沿"
@@ -1754,10 +1740,18 @@ notes = "Canonical book labels for the segment below an element of an ordered se
 
 [[term]]
 category = "Type theory"
+id = "presentation"
+audience = "reader"
 en = "presentation"
 zh = "呈现"
 ja = "提示"
-notes = "A set presented by an index type and an indexing map, as in the cumulative-hierarchy HIT. Retain 呈现 / 提示 as editorial contextual renderings distinct from representation. Exact CJK usage for this particular HIT data was not established by the searches; no claim of direct attestation is made."
+forms_en = ["presentations"]
+introduced_in = "V.Hierarchy"
+matching = "explicit"
+recap_en = "A way of giving a set of `V♯`{.Agda} by an index type and an indexing map, as in the constructor `sett X ix`{.Agda}. Two presentations give the same set when they have the same members."
+recap_zh = "以索引类型与索引映射给出 `V♯`{.Agda} 中集合的方式，如构造子 `sett X ix`{.Agda}。两个呈现在有相同元素时给出同一个集合。"
+recap_ja = "添字型と添字付けの写像によって `V♯`{.Agda} の集合を与える方法。構成子 `sett X ix`{.Agda} がその例である。二つの提示は、同じ要素をもつとき同じ集合を与える。"
+notes = "A set presented by an index type and an indexing map, as in the cumulative-hierarchy HIT. Retain 呈现 / 提示 as editorial contextual renderings distinct from representation. Exact CJK usage for this particular HIT data was not established by the searches; no claim of direct attestation is made. FOL.Semantics: a formula presentation of a predicate (FormulaPredicate, constructor presented) is Japanese 提示 as well, since ja 表示 renders denotation (D7, 2026-10-11). Matching is explicit: zh 呈现 is also an ordinary verb, and English presented is ordinary in Base."
 
 [[term]]
 category = "Logic"
@@ -2056,10 +2050,18 @@ notes = "HoTT Book section 3.10 explicitly defines the adverb merely as a signal
 
 [[term]]
 category = "Logic"
+id = "arity"
+audience = "reader"
 en = "arity"
 zh = "元数"
 ja = "アリティ"
-notes = "Japanese logical usage: Aoto, definition 10.4, https://www.nue.ie.niigata-u.ac.jp/~aoto/lecture/21Logic.done/lecture10.pdf . Chinese 元数 follows n 元 predicate/function terminology; searches for exact bilingual primary sources did not identify a stronger variant. For Formula K n in this project n counts available variable positions, not necessarily the number of variables occurring in a formula."
+forms_en = ["arities"]
+introduced_in = "FOL.Hyperdoctrine"
+matching = "auto"
+recap_en = "The number `n`{.Agda} of variable positions available to a term or formula in context `n`{.Agda}. It counts positions, not the variables that actually occur."
+recap_zh = "语境 `n`{.Agda} 中的词项或公式可用的变元位置个数 `n`{.Agda}。它计的是位置，而不是实际出现的变元。"
+recap_ja = "文脈 `n`{.Agda} の項や論理式が使える変数位置の個数 `n`{.Agda}。位置を数えるのであり、実際に現れる変数を数えるのではない。"
+notes = "Japanese logical usage: Aoto, definition 10.4, https://www.nue.ie.niigata-u.ac.jp/~aoto/lecture/21Logic.done/lecture10.pdf . Chinese 元数 follows n 元 predicate/function terminology; searches for exact bilingual primary sources did not identify a stronger variant. For Formula K n in this project n counts available variable positions, not necessarily the number of variables occurring in a formula. Chapters that use arity without FOL.Hyperdoctrine in their prerequisites (FOL.LevyHierarchy, FOL.Manipulation.ConstantMapping, FOL.Manipulation.ConstantOccurrences) link it with explicit term-ref markers."
 
 [[term]]
 category = "Logic and philosophy"
@@ -2527,81 +2529,159 @@ notes = "zh composed from 塔斯基 (glossary Tarski universe) and Fudan's 判�
 
 [[term]]
 category = "Logic"
+id = "accessibility"
+audience = "reader"
 en = "accessibility"
 zh = "可及性"
 ja = "到達可能性"
 avoid = ["zh:可访问", "ja:アクセス可能"]
-notes = "The accessibility predicate Acc and its sheafified form Acc♯ (Base.SheafAccessibility); accessible = 可及 / 到達可能. Attested for the accessibility relation: zh 可及关系 (zh Wikipedia 克里普克语义), ja 到達可能性関係 (ja Wikipedia). Its use for Acc is composed. TPIL translations use 可访问 / アクセス可能; avoided for consistency. Pitfall: ja 到達可能性 is also graph reachability."
+introduced_in = "Base.SheafAccessibility"
+matching = "auto"
+recap_en = "The inductive predicate `Acc`{.Agda} of a relation: an element is accessible when every element below it is. Induction over accessibility needs no least elements. Its sheafified form is `Acc♯`{.Agda}."
+recap_zh = "关系的归纳谓词 `Acc`{.Agda}：当一个元素之下的每个元素都可及时，它就是可及的。对可及性的归纳不需要最小元。它的层化形式是 `Acc♯`{.Agda}。"
+recap_ja = "関係についての帰納的な述語 `Acc`{.Agda}。元は、それより下のすべての元が到達可能であるとき到達可能である。到達可能性についての帰納法には最小元が要らない。層化した形は `Acc♯`{.Agda} である。"
+notes = "The accessibility predicate Acc and its sheafified form Acc♯ (Base.SheafAccessibility); accessible = 可及 / 到達可能. Attested for the accessibility relation: zh 可及关系 (zh Wikipedia 克里普克语义), ja 到達可能性関係 (ja Wikipedia). Its use for Acc is composed. TPIL translations use 可访问 / アクセス可能; avoided for consistency. Pitfall: ja 到達可能性 is also graph reachability. Reader term from 2026-10-11 (D13); the longer 层化可及性 / 層化された到達可能性 is the separate sheafified-accessibility entry."
 
 [[term]]
 category = "Set theory"
+id = "bisimulation"
+audience = "reader"
 en = "bisimulation"
 zh = "互模拟"
 ja = "双模倣"
 avoid = ["zh:双模拟", "ja:双模擬"]
+forms_en = ["bisimulations"]
+introduced_in = "V.Hierarchy"
+matching = "auto"
+recap_en = "The relation `_~_`{.Agda} on `V♯`{.Agda} that compares two sets through their members: each member of either set is bisimilar to some member of the other. It takes small truth values and agrees with equality, so the hierarchy is locally small."
+recap_zh = "`V♯`{.Agda} 上通过元素比较两个集合的关系 `_~_`{.Agda}：任一集合的每个元素都与另一集合的某个元素互模拟。它取小真值且与相等一致，因此[层级]{.term-ref #hierarchy}是局部小的。"
+recap_ja = "要素を通じて二つの集合を比べる `V♯`{.Agda} 上の関係 `_~_`{.Agda}。どちらの集合の各要素も、他方のある要素と双模倣の関係にある。小さな真理値をとり、等しさと一致するので、階層は局所的に小さい。"
 notes = "Extensional identification of sets in V♯ (V.Hierarchy). zh Wikipedia (Π演算, 进程演算): 互模拟（英语：Bisimulation）; ja Wikipedia title 双模倣性."
 
 [[term]]
 category = "Type theory"
+id = "gluing"
+audience = "reader"
 en = "gluing"
 zh = "粘合"
 ja = "貼り合わせ"
 avoid = ["zh:黏合"]
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "auto"
+recap_en = "Producing, from a family indexed by an irrefutable proposition, the unique element that agrees with every member of the family. Sheaves are the types that admit gluing; the higher inductive types of the book add it as a constructor `glue`{.Agda}."
+recap_zh = "从以不可反驳命题为索引的族得到与族中每个成员一致的唯一元素。[层]{.term-ref #sheaf}正是允许粘合的类型；本书的高阶归纳类型以构造子 `glue`{.Agda} 加入粘合。"
+recap_ja = "反論不能な命題で添字付けられた族から、族の各成員と一致するただ一つの元を得ること。層は貼り合わせを許す型であり、本書の高階帰納型は構成子 `glue`{.Agda} として貼り合わせを加える。"
 notes = "The sheaf glue constructor and its gluing of local data. zh Wikipedia 层 (数学): 截面 s_i 的粘合（gluing）; ja Wikipedia 層 (数学): 局所的なデータの貼り合わせ."
 
 [[term]]
 category = "Type theory"
+id = "eliminator"
+audience = "reader"
 en = "eliminator"
 zh = "消去子"
 ja = "除去子"
 avoid = ["ja:消去子", "ja:エリミネータ"]
+forms_en = ["eliminators"]
+introduced_in = "Base.Prelude"
+matching = "auto"
+recap_en = "A function that consumes the values of an inductive type by giving one branch for each constructor, such as `⊎-rec`{.Agda} for sum types."
+recap_zh = "为归纳类型的每个构造子各给一个分支、从而消耗该类型之值的函数，例如和类型的 `⊎-rec`{.Agda}。"
+recap_ja = "帰納型の各構成子に一つずつ枝を与えて、その型の値を消費する関数。たとえば和型の `⊎-rec`{.Agda} である。"
 notes = "Composed from the elimination-rule stems (zh 消去规则, ja 除去規則, ja Wikipedia 自然演繹) and the book's 构造子 / 構成子 pattern. TPIL uses zh 消去器 and ja エリミネータ; not adopted. Match only the compound with 子; the verb eliminate stays 消去 / 除去."
 
 [[term]]
 category = "Set theory"
+id = "ordered-pair"
+audience = "reader"
 en = "ordered pair"
 zh = "有序对"
 ja = "順序対"
-notes = "Kuratowski pairs are written with the Latin name in all three languages (Kuratowski 对 / Kuratowski の順序対 are not used). zh Wikipedia 有序对: 有序对(a,b)通常定义为库拉托夫斯基对; ja Wikipedia 順序対. zh 序对 / 依值对 render host Σ pairs (dependent-pair), not this."
+forms_en = ["ordered pairs"]
+introduced_in = "V.Coding"
+matching = "auto"
+recap_en = "The Kuratowski pair `pr a b`{.Agda}, whose members are the singleton of `a`{.Agda} and the pair of `a`{.Agda} and `b`{.Agda}. Equal ordered pairs have equal coordinates (`pr-inj`{.Agda}). It is a set, unlike a dependent pair of the host."
+recap_zh = "Kuratowski 有序对 `pr a b`{.Agda}，其元素是 `a`{.Agda} 的单元素集以及 `a`{.Agda} 与 `b`{.Agda} 的配对。相等的有序对坐标也相等 (`pr-inj`{.Agda})。它是集合，不同于宿主的依值对。"
+recap_ja = "Kuratowski の順序対 `pr a b`{.Agda}。その要素は `a`{.Agda} の一元集合と、`a`{.Agda} と `b`{.Agda} の対である。等しい順序対は座標も等しい (`pr-inj`{.Agda})。ホストの依存対とは異なり、集合である。"
+notes = "Kuratowski pairs are written with the Latin name in all three languages (Kuratowski 对 / Kuratowski の順序対 are not used). zh Wikipedia 有序对: 有序对(a,b)通常定义为库拉托夫斯基对; ja Wikipedia 順序対. zh 序对 / 依值对 render host Σ pairs (dependent-pair), not this. Earlier uses in FOL.ZFStructure (en) and FOL.Coding (zh) link it explicitly."
 
 [[term]]
 category = "Set theory"
+id = "singleton"
+audience = "reader"
 en = "singleton"
 zh = "单元素集"
 ja = "一元集合"
 avoid = ["zh:单点集", "ja:単集合", "ja:単元集合"]
-notes = "zh Wikipedia 单元素集合; ja Wikipedia 単集合 lists 単元集合、単項集合、一元集合 as synonyms. The book's majority forms are kept (2026-10-08). zh 单点集 is topological usage. ja 単項 means unary; avoid it here."
+forms_en = ["singletons"]
+introduced_in = "V.Constructions"
+matching = "auto"
+recap_en = "A set with exactly one member `a`{.Agda}. In the hierarchy it is `⁅ a ⁆s`{.Agda}, presented by the one-point index type."
+recap_zh = "恰有一个元素 `a`{.Agda} 的集合。在层级中它是 `⁅ a ⁆s`{.Agda}，由单点索引类型呈现。"
+recap_ja = "ただ一つの要素 `a`{.Agda} をもつ集合。階層では `⁅ a ⁆s`{.Agda} であり、一点の添字型で提示される。"
+notes = "zh Wikipedia 单元素集合; ja Wikipedia 単集合 lists 単元集合、単項集合、一元集合 as synonyms. The book's majority forms are kept (2026-10-08). zh 单点集 is topological usage. ja 単項 means unary; avoid it here. The earlier passing use in FOL.ZFModel links it explicitly."
 
 [[term]]
 category = "Set theory"
+id = "realizer"
+audience = "reader"
 en = "realizer"
 zh = "实现者"
 ja = "実現者"
 avoid = ["zh:实现子", "ja:実現子"]
+forms_en = ["realizers"]
+introduced_in = "FOL.ZFModel"
+matching = "auto"
+recap_en = "A set whose members are exactly the elements of a class `Q`{.Agda}: a set `b`{.Agda} with a path from `x ∈ˢ b`{.Agda} to `Q x`{.Agda} for every `x`{.Agda}. Under extensionality a class has at most one realizer."
+recap_zh = "元素恰好是类 `Q`{.Agda} 的元素的集合：对每个 `x`{.Agda} 都有从 `x ∈ˢ b`{.Agda} 到 `Q x`{.Agda} 的路径的集合 `b`{.Agda}。在外延性之下，一个类至多有一个实现者。"
+recap_ja = "要素がちょうどクラス `Q`{.Agda} の元であるような集合。すなわち、各 `x`{.Agda} について `x ∈ˢ b`{.Agda} から `Q x`{.Agda} へのパスをもつ集合 `b`{.Agda} である。外延性のもとで、クラスの実現者は高々一つである。"
 notes = "A set realizing a class (FOL.ZFModel). Composed and deliberately distinct from realizability's realizer, 实现子 / 実現子 (ja Wikipedia 実現可能性 (論理学))."
 
 [[term]]
 category = "Set theory"
+id = "trichotomy"
+audience = "reader"
 en = "trichotomy"
 zh = "三分律"
 ja = "三分律"
 avoid = ["zh:三歧性", "ja:三分性"]
-notes = "zh Wikipedia 三分律 (Trichotomy (mathematics)); ja Wikipedia 全順序: 三分律. Unified 2026-10-08."
+introduced_in = "V.Coding"
+matching = "auto"
+recap_en = "The property of an order that any two elements are comparable: one lies below the other, or they are equal. For ordinals the book obtains it in the sense of the sheaf existential (`ord-tri`{.Agda})."
+recap_zh = "序的一条性质：任意两个元素可以比较，即一个在另一个之下，或二者相等。对序数，本书在层化存在量化的意义下得到它 (`ord-tri`{.Agda})。"
+recap_ja = "任意の二元が比較できるという順序の性質。すなわち一方が他方の下にあるか、両者が等しい。順序数については、本書はこれを層化存在量化の意味で得る (`ord-tri`{.Agda})。"
+notes = "zh Wikipedia 三分律 (Trichotomy (mathematics)); ja Wikipedia 全順序: 三分律. Unified 2026-10-08. L.WellOrder.Base, which does not import V.Coding, links it with explicit term-ref markers."
 
 [[term]]
 category = "Set theory"
+id = "predecessor"
+audience = "reader"
 en = "predecessor"
 zh = "前驱"
 ja = "前者"
 avoid = ["ja:先行元"]
-notes = "Both the relational sense (y < x, accessibility) and the ordinal sense (σ = δ⁺). zh Wikipedia 良序关系 (前驱元), TPIL-zh (它的所有前驱); ja Wikipedia 原始再帰関数 (前者関数), TPIL-ja (x の全ての前者). Pitfall: ja 前者 also means the former; write so the context is unambiguous. Opposite of successor 后继 / 後者."
+forms_en = ["predecessors"]
+introduced_in = "Base.SheafAccessibility"
+matching = "auto"
+auto_languages = ["en", "zh"]
+recap_en = "An element `y`{.Agda} below `x`{.Agda} in a relation, as in accessibility and in recursion along a relation. For an ordinal or a numeral, the element whose successor it is."
+recap_zh = "关系中位于 `x`{.Agda} 之下的元素 `y`{.Agda}，用于可及性与沿关系的递归。对序数或数码而言，指以它为后继的那个元素。"
+recap_ja = "関係において `x`{.Agda} の下にある元 `y`{.Agda}。到達可能性や関係に沿った再帰で用いる。順序数や数項については、その後者がもとの元になるような元を指す。"
+notes = "Both the relational sense (y < x, accessibility) and the ordinal sense (σ = δ⁺). zh Wikipedia 良序关系 (前驱元), TPIL-zh (它的所有前驱); ja Wikipedia 原始再帰関数 (前者関数), TPIL-ja (x の全ての前者). Japanese matching is explicit because 前者 also means the former; site/STYLE-i18n.md forbids 前者 / 後者 as anaphora where predecessor or successor can be read (owner decision 2026-10-11, D3). Opposite of successor 后继 / 後者."
 
 [[term]]
 category = "Logic"
+id = "witness"
+audience = "reader"
 en = "witness"
 zh = "见证"
 ja = "証人"
-notes = "Existential witness. TPIL-zh 断言主体的见证; Keio notes 証人 (witness), http://web.sfc.keio.ac.jp/~mukai/modular/completeness.pdf . Distinct from evidence, 证据 / 証拠."
+forms_en = ["witnesses"]
+introduced_in = "Base.Prelude"
+matching = "auto"
+recap_en = "An element that makes an existential statement true, given together with the proof of its property, as the first component `x`{.Agda} of a dependent pair `(x , p)`{.Agda}. For a Lévy class, a witness is inductive data certifying that a formula belongs to the class."
+recap_zh = "使存在陈述成立的元素，与其性质的证明一同给出，即依值对 `(x , p)`{.Agda} 的第一分量 `x`{.Agda}。对 Lévy 类而言，见证是证明公式属于该类的归纳数据。"
+recap_ja = "存在の主張を成り立たせる元。その性質の証明とともに、依存対 `(x , p)`{.Agda} の第一成分 `x`{.Agda} として与えられる。"
+notes = "Existential witness. TPIL-zh 断言主体的见证; Keio notes 証人 (witness), http://web.sfc.keio.ac.jp/~mukai/modular/completeness.pdf . Distinct from evidence, 证据 / 証拠. Owner decision 2026-10-11 (D4): Japanese 証人 for existential witnesses; a Lévy-class or definability witness, inductive data certifying a property of a formula, keeps 証拠 (FOL.LevyHierarchy, FOL.Absoluteness, FOL.Manipulation chapters, FOL.Hyperdoctrine), as the levy-hierarchy recap already says. Chinese 见证 throughout."
 
 [[term]]
 category = "Logic"
@@ -2612,11 +2692,20 @@ notes = "The closure property (closedness): zh 对…封闭 / 封闭性, ja …�
 
 [[term]]
 category = "Logic"
+id = "closure"
+audience = "reader"
 en = "closure"
 zh = "闭包"
 ja = "閉包"
 avoid = ["ja:閉包性"]
-notes = "The smallest closed superset, e.g. subformula closure (zh Wikipedia 闭包 (数学); ja 閉包作用素, 推移閉包). The property is closed under, 封闭性 / 閉性."
+forms_en = ["closures"]
+introduced_in = "L.Coding.CodeConstructibility"
+matching = "auto"
+auto_languages = ["zh", "ja"]
+recap_en = "The smallest collection that contains given data and is closed under given operations. The subformula closure of a formula collects the data on all its subformulas into a constructible tree. Being closed is a property, not a closure."
+recap_zh = "包含给定数据并对给定运算封闭的最小汇集。一条公式的子公式闭包把其全部子公式上的数据汇集为一棵可构造的树。封闭是一种性质，而不是闭包。"
+recap_ja = "与えられたデータを含み、与えられた演算について閉じている最小のまとまり。論理式の部分式の閉包は、そのすべての部分式にわたるデータを構成可能な木にまとめる。閉じていること (閉性) は性質であり、閉包ではない。"
+notes = "The smallest closed superset, e.g. subformula closure (zh Wikipedia 闭包 (数学); ja 閉包作用素, 推移閉包). The property is closed under, 封闭性 / 閉性. Japanese 閉包 names only the object; closedness is 閉性 / 閉じている (F7, 2026-10-11). English matching is explicit, because English closure mostly means closedness (closure principles)."
 
 [[term]]
 category = "Set theory"
@@ -2628,10 +2717,18 @@ notes = "Relations and functional graphs: zh 单值函数 (zh Wikipedia 多值�
 
 [[term]]
 category = "Type theory"
+id = "univalence"
+audience = "reader"
 en = "univalence"
 zh = "泛等性"
 ja = "一価性"
-notes = "zh 泛等 follows the HoTT literature (zh Wikipedia 同伦类型论: 泛等基础, 泛等公理); ja 一価性公理 (ja Wikipedia Lean (証明アシスタント)). Not zh 单值性, which is single-valuedness and also monodromy."
+introduced_in = "Base.DoubleNegationSheaf"
+matching = "auto"
+auto_languages = ["en", "zh"]
+recap_en = "The principle of Cubical Agda that turns an equivalence of types into a path between them (`ua`{.Agda}), so that paths between types correspond to equivalences."
+recap_zh = "Cubical Agda 中把类型之间的等价变为二者之间路径的原理 (`ua`{.Agda})，因此类型之间的路径与等价相对应。"
+recap_ja = "型の間の同値を型の間のパスに変える Cubical Agda の原理 (`ua`{.Agda})。これにより、型の間のパスは同値に対応する。"
+notes = "zh 泛等 follows the HoTT literature (zh Wikipedia 同伦类型论: 泛等基础, 泛等公理); ja 一価性公理 (ja Wikipedia Lean (証明アシスタント)). Not zh 单值性, which is single-valuedness and also monodromy. Japanese matching is explicit, because 一価性 also renders single-valuedness in L chapters."
 
 [[term]]
 category = "Set theory"
@@ -2690,3 +2787,141 @@ recap_en = "Ω♭-resizing says that the outer parts `Ω♭ ℓ`{.Agda} at level
 recap_zh = "Ω♭ 降级说等级 `ℓ`{.Agda} 上的层外部分 `Ω♭ ℓ`{.Agda}，即不可反驳命题，构成本质上小的类型。它与 Ω♯ 降级合起来就是 Ω 降级。"
 recap_ja = "Ω♭ リサイズは、レベル `ℓ`{.Agda} の層外部分 `Ω♭ ℓ`{.Agda}、すなわち反論不能な命題が本質的に小さな型をなすことを述べる。Ω♯ リサイズと合わせると Ω リサイズになる。"
 notes = "New 2026-10-10 (atoms restructure; code Ω♭Resizing ℓ = isEssSmall (Ω♭ ℓ), Ω♭ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable Q, defined in Base.Resizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles (Ω 降级, Ω♯ 降级). Owner decision 2026-10-10: the superscript is ♭, renamed from ⁱʳʳ (Ωⁱʳʳ, Ωⁱʳʳ-resizing, id omega-irr-resizing), because the abbreviation of irrefutable read as a notion inside the sheaf. Ω♭ ℓ is the fibre over truth of the inner part hProp ℓ → Ω♯ ℓ, so ♭ pairs with the sheaf's ♯; the chapter states that it is not the flat modality of cohesive type theory. The equivalence ΩResizing ↔ Ω♯Resizing × Ω♭Resizing was proved in a probe outside the book (under a retired name; never 'dense')."
+
+# ---- Owner terminology decisions, 2026-10-11 ------------------------------------
+
+[[term]]
+category = "Set theory"
+en = "domain of a function"
+zh = "定义域"
+ja = "定義域"
+notes = "The set or type on which a function, a recursion or a graph is defined, as the domain dom of a Recursion (L.Recursion) and the exact-domain property dm of a graph (L.Recursion.Graph, L.GCH.OrderType); also the small-domain principle smallDom, 小定义域原理 / 小さな定義域の原理. en Wikipedia interlanguage links: Domain of a function / 定义域 / 定義域. Distinct from the domain of a structure (论域 / 論域, entry domain). Owner decision 2026-10-11 (D2)."
+
+[[term]]
+category = "Type theory"
+id = "small-copy"
+audience = "reader"
+en = "small copy"
+forms_en = ["small copies"]
+zh = "小副本"
+ja = "小さな複製"
+introduced_in = "Base.InternalLEM"
+matching = "auto"
+recap_en = "A type at a smaller level `ℓ`{.Agda} that is equivalent to a given proposition or type at a higher level. A higher-level proposition with a small copy can be decided through the copy, with no assumption."
+recap_zh = "与更高等级上给定的命题或类型等价、而位于较小等级 `ℓ`{.Agda} 的类型。有小副本的高等级命题可以借副本来判定，无需任何假设。"
+recap_ja = "より高いレベルの命題や型と同値で、より小さなレベル `ℓ`{.Agda} にある型。小さな複製をもつ高いレベルの命題は、仮定なしにその複製を通じて判定できる。"
+notes = "Composed (2026-10-11, D12). Base.InternalLEM, Reasoning with small copies. F6 rewrote the drift zh 小的副本 in L.Axioms.Power."
+
+[[term]]
+category = "Set theory"
+id = "payload"
+audience = "reader"
+en = "payload"
+forms_en = ["payloads"]
+zh = "载荷"
+ja = "ペイロード"
+introduced_in = "FOL.Coding"
+matching = "auto"
+recap_en = "The second component of a tagged pair in the coding of syntax. A set constant is its own payload; a variable carries the [numeral]{.term-ref #numeral} of its index, and a compound formula carries the codes of its immediate parts."
+recap_zh = "语法编码中带标签对的第二分量。集合常元以自身为载荷；变元携带其序号的[数码]{.term-ref #numeral}，复合公式携带各直接组成部分的码。"
+recap_ja = "構文の符号化におけるタグ付き対の第二成分。集合定数はそれ自身がペイロードであり、変数はその添字の[数項]{.term-ref #numeral}を、複合的な論理式は直下の部分の符号を運ぶ。"
+notes = "FOL.Coding, mkTag k x = pr (encℕ k) x. zh Wikipedia uses 负载 as the headword for payload; the book keeps its established 载荷; ja ペイロード is attested (D12, 2026-10-11)."
+
+[[term]]
+category = "Set theory"
+id = "tag"
+audience = "reader"
+en = "tag"
+forms_en = ["tags"]
+zh = "标签"
+ja = "タグ"
+introduced_in = "FOL.Coding"
+matching = "auto"
+recap_en = "The first component of a tagged pair in the coding of syntax: a [numeral]{.term-ref #numeral} that identifies the outermost constructor of a term or formula. Codes with different tags are never equal."
+recap_zh = "语法编码中带标签对的第一分量：识别词项或公式最外层构造子的[数码]{.term-ref #numeral}。标签不同的两个码决不相等。"
+recap_ja = "構文の符号化におけるタグ付き対の第一成分。項や論理式の最も外側の構成子を識別する[数項]{.term-ref #numeral}である。タグの異なる符号は決して等しくない。"
+notes = "FOL.Coding. zh 标签联合 (tagged union) is attested. Ordinary uses of tag outside coding were reworded (zh 标记 for the Bool labels of Base.Prelude; constructors and flag in L.WellOrder.Base), and F6 unified 标记 / ラベル drifts in L.Coding.Environment and L.Coding.SatisfactionTable (D12, 2026-10-11)."
+
+[[term]]
+category = "Set theory"
+id = "environment-tower"
+audience = "reader"
+en = "environment tower"
+forms_en = ["environment towers"]
+zh = "环境塔"
+ja = "環境の塔"
+introduced_in = "L.Coding.EnvironmentTower"
+matching = "auto"
+recap_en = "The constructible set of the pairs of each [numeral]{.term-ref #numeral} `n`{.Agda} with the set of all environments of length `n`{.Agda} over a fixed constructible set. The bounded formula `towerAt`{.Agda} describes it."
+recap_zh = "由每个[数码]{.term-ref #numeral} `n`{.Agda} 与固定可构造集合上长度为 `n`{.Agda} 的全体环境之集配成的对所组成的可构造集合。有界公式 `towerAt`{.Agda} 描述它。"
+recap_ja = "各[数項]{.term-ref #numeral} `n`{.Agda} と、固定した構成可能集合上の長さ `n`{.Agda} の全環境の集合との対からなる構成可能集合。有界な論理式 `towerAt`{.Agda} がこれを記述する。"
+notes = "Composed; L.Coding.EnvironmentTower (D12, 2026-10-11). Already cited by the adequate-stage recap."
+
+[[term]]
+category = "Logic"
+en = "least witness"
+zh = "最小见证"
+ja = "最小の証人"
+avoid = ["zh:极小见证"]
+notes = "Composed: the least element satisfying a predicate, for a well-order (L.WellOrder.Base, L.Choice.FiniteStageOrders). zh 极小 is minimal; F1 rewrote 极小见证 / 极小元 where English says least (D12, 2026-10-11)."
+
+[[term]]
+category = "Set theory"
+en = "pigeonhole principle"
+zh = "鸽笼原理"
+ja = "鳩の巣原理"
+avoid = ["zh:抽屉原理"]
+notes = "zh Wikipedia headword 鴿巢原理, with 鸽笼原理 redirecting there; ja 鳩の巣原理. The argument form is 鸽笼论证 / 鳩の巣の議論 (D12, 2026-10-11)."
+
+[[term]]
+category = "Set theory"
+en = "Hartogs ordinal"
+zh = "Hartogs 序数"
+ja = "Hartogs 順序数"
+notes = "The book keeps surnames in Latin script (Hartogs, Kuratowski, Mostowski, Lévy), so not zh 哈特格斯数 or ja ハルトークス数 (the Wikipedia headwords) (D12, 2026-10-11)."
+
+[[term]]
+category = "Set theory"
+id = "canonical-name"
+audience = "reader"
+en = "name"
+forms_en = ["names"]
+zh = "名字"
+ja = "名前"
+introduced_in = "L.Choice.CanonicalNames"
+matching = "explicit"
+recap_en = "The data that determine a member of a successor stage: a number `k`{.Agda}, a parameter-free formula with `suc k`{.Agda} variable positions, and `k`{.Agda} parameters from the preceding stage. Names are well-ordered (`nameOrder`{.Agda}), so a least name can be chosen."
+recap_zh = "确定后继层中一个元素的数据：一个数 `k`{.Agda}、一条有 `suc k`{.Agda} 个变元位置的无参数公式，以及前一[层]{.term-ref #stage}中的 `k`{.Agda} 个参数。名字是良序的 (`nameOrder`{.Agda})，因此可以选出最小的名字。"
+recap_ja = "後者段階の要素を定めるデータ。数 `k`{.Agda}、変数位置が `suc k`{.Agda} 個のパラメータなしの論理式、前の段階からの `k`{.Agda} 個のパラメータからなる。名前は整列されているので (`nameOrder`{.Agda})、最小の名前を選べる。"
+notes = "L.Choice.CanonicalNames. Explicit matching, because zh 名字 and ja 名前 mostly refer to Agda names (D14, 2026-10-11)."
+
+[[term]]
+category = "Logic"
+en = "binder"
+zh = "约束子"
+ja = "束縛子"
+avoid = ["zh:约束词"]
+notes = "A quantifier or other construct that binds a variable. F4 rewrote the drift 约束词; the bounding term of a bounded quantifier is 作为界的词项, not 约束词项 (D14, 2026-10-11)."
+
+[[term]]
+category = "Set theory"
+en = "tally"
+zh = "清单"
+ja = "一覧"
+avoid = ["ja:タリー"]
+notes = "A finite list of all members of a stage, repetitions allowed (record Tally, L.Choice.FiniteStageOrders; also L.GCH.StageCountingTools). The definition gives the English word in parentheses. D8 replaced the Latin word in ja prose (2026-10-11)."
+
+[[term]]
+category = "Set theory"
+id = "rank"
+audience = "reader"
+en = "rank"
+forms_en = ["ranks"]
+zh = "秩"
+ja = "階数"
+introduced_in = "L.Rank"
+matching = "explicit"
+recap_en = "The ordinal `rank x`{.Agda} of a set `x`{.Agda}, defined by recursion on membership as the union of the successors of the ranks of its members. The L-rank of the literature is not a stage but what this book calls the [birth stage]{.term-ref #birth-stage}."
+recap_zh = "集合 `x`{.Agda} 的序数 `rank x`{.Agda}，沿成员关系递归地定义为其各元素之秩的后继的并。文献中的 L-秩不是[层]{.term-ref #stage}，而是本书的[诞生层]{.term-ref #birth-stage}。"
+recap_ja = "集合 `x`{.Agda} の順序数 `rank x`{.Agda}。帰属関係に沿った再帰で、各要素の階数の後者の和集合として定義される。文献の L-階数は段階ではなく、本書の[誕生段階]{.term-ref #birth-stage}にあたる。"
+notes = "Von Neumann rank (L.Rank), an ordinal assigned to a set. ja 階数 per F10 (2026-10-11), as in ja Wikipedia フォン・ノイマン宇宙 (整礎集合の階数 (rank)) and 構成可能集合 (L-階数 (L-rank)); zh 秩 (zh Wikipedia 叠 (数学), 集合的秩), zh Wikipedia 冯·诺伊曼全集 also writes 階. The L-rank ρ(x) of the literature (Kunen VI 1.7 via Paulson, arXiv:2104.12674: the least α with x ∈ L_{α+1}) is the birth stage birth x p of this book, not the set Lset α; a stage is never called a rank. Explicit matching, because L.Choice.FiniteStageOrders also uses rank for the position count of a table entry."

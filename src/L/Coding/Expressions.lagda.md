@@ -62,7 +62,7 @@ The formulas speak of membership in the hierarchy, whose underlying type is writ
 <!--ja-->
 ## モデルの内部で複合的な値を認識する
 
-符号化された充足関係の再帰は、構成可能宇宙の内部で、ある集合が鍵や符号の形、すなわちアリティとタグ付きのペイロードの対の形をしているかどうかを問わなければならない。`S`{.Agda} 上の論理式の量化子はモデルの要素を走る。したがって Kuratowski 順序対 `q = pr u v`{.Agda} を論理式で認識するには、それ自体がモデルの要素である証拠が要る。`s`{.Agda} が `q`{.Agda} に属し、`u`{.Agda} と `v`{.Agda} が `s`{.Agda} に属するような構成可能集合 `s`{.Agda} である。本章は、スロット、構成可能なリテラル、数項、対からなる小さな式の言語に対して、このような複合的な値の読解式を一度だけ作り、それが両方向に妥当であることを証明する。本章のほかの論理式は、その特殊化か、それに添える小さな式である。タグ、鍵、成員による集合の記述、後者、環境の拡張がそれにあたる。
+符号化された充足関係の再帰は、構成可能宇宙の内部で、ある集合が鍵や符号の形、すなわちアリティとタグ付きのペイロードの対の形をしているかどうかを問わなければならない。`S`{.Agda} 上の論理式の量化子はモデルの要素を走る。したがって Kuratowski 順序対 `q = pr u v`{.Agda} を論理式で認識するには、それ自体がモデルの要素である証人が要る。`s`{.Agda} が `q`{.Agda} に属し、`u`{.Agda} と `v`{.Agda} が `s`{.Agda} に属するような構成可能集合 `s`{.Agda} である。本章は、スロット、構成可能なリテラル、数項、対からなる小さな式の言語に対して、このような複合的な値の読解式を一度だけ作り、それが両方向に妥当であることを証明する。本章のほかの論理式は、その特殊化か、それに添える小さな式である。タグ、鍵、成員による集合の記述、後者、環境の拡張がそれにあたる。
 
 論理式が語るのは階層の帰属関係であり、その基礎型を `x ∈ᵗ y`{.Agda} と書く。
 <!--/-->
@@ -253,7 +253,7 @@ A formula that recognizes a compound value needs one bounded witness for each la
 <!--ja-->
 ## 対の式のための読解式
 
-複合的な値を認識する論理式は、対の段ごとに一つの有界な証拠を必要とする。複合的な値を小さな式の言語で記述し、この言語に三通りの読み方を与える。階層では、`value`{.Agda} が式の表す集合を計算する。モデルの内部では、`element`{.Agda} が `S`{.Agda} の要素を計算する。そして `read`{.Agda} は、式を、与えられた要素がこの値をもつと述べる論理式に変える。妥当性定理は、この論理式の充足を集合の間の等式と同一視する。モジュール `PairExpression`{.Agda} は、この言語とその読解式をまとめる。
+複合的な値を認識する論理式は、対の段ごとに一つの有界な証人を必要とする。複合的な値を小さな式の言語で記述し、この言語に三通りの読み方を与える。階層では、`value`{.Agda} が式の表す集合を計算する。モデルの内部では、`element`{.Agda} が `S`{.Agda} の要素を計算する。そして `read`{.Agda} は、式を、与えられた要素がこの値をもつと述べる論理式に変える。妥当性定理は、この論理式の充足を集合の間の等式と同一視する。モジュール `PairExpression`{.Agda} は、この言語とその読解式をまとめる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -426,7 +426,7 @@ For a pair, the hypothesis is a sheaf existential with three layers. The goal is
 <!--zh-->
 对于对，假设是三重的层化存在量化。目标是集合之间的等式，它是零化命题，所以 `recΩ`{.Agda} 可以逐重消去而无须选出见证。
 <!--ja-->
-対の場合、仮定は三重の層化存在量化である。ゴールは集合の間の等式で、零化命題なので、`recΩ`{.Agda} は証拠を選ばずに一重ずつ除去できる。
+対の場合、仮定は三重の層化存在量化である。ゴールは集合の間の等式で、零化命題なので、`recΩ`{.Agda} は証人を選ばずに一重ずつ除去できる。
 <!--/-->
 
 ```agda
@@ -439,7 +439,7 @@ The first elimination receives the witness `t₁`{.Agda}, the set `s`{.Agda}, an
 <!--zh-->
 第一次消去得到见证 `t₁`{.Agda}，即集合 `s`{.Agda}，并继续处理下一重。
 <!--ja-->
-最初の除去は証拠 `t₁`{.Agda}、すなわち集合 `s`{.Agda} を受け取り、次の段に進む。
+最初の除去は証人 `t₁`{.Agda}、すなわち集合 `s`{.Agda} を受け取り、次の段に進む。
 <!--/-->
 
 ```agda
@@ -465,7 +465,7 @@ The third yields `t₃`{.Agda}, the element `v`{.Agda}. In the environment exten
 <!--zh-->
 第三次得到 `t₃`{.Agda}，即元素 `v`{.Agda}。在被三个见证扩张后的环境中，`prAtL`{.Agda} 的充分性把配对断言变成「`q`{.Agda} 处的元素是 `pr u v`{.Agda}」这一等式。
 <!--ja-->
-三番目は `t₃`{.Agda}、すなわち要素 `v`{.Agda} を与える。三つの証拠で拡張された環境で、`prAtL`{.Agda} の妥当性が対の主張を、`q`{.Agda} の要素が `pr u v`{.Agda} であるという等式に変える。
+三番目は `t₃`{.Agda}、すなわち要素 `v`{.Agda} を与える。三つの証人で拡張された環境で、`prAtL`{.Agda} の妥当性が対の主張を、`q`{.Agda} の要素が `pr u v`{.Agda} であるという等式に変える。
 <!--/-->
 
 ```agda
@@ -535,7 +535,7 @@ For a pair, all three layers of the existential must be supplied, and nothing is
 <!--zh-->
 对于对，存在量化的三重都必须给出，而且不从任何假设中取出东西，因为见证是直接构造的。集合 `s`{.Agda} 来自 `container`{.Agda}，元素 `u`{.Agda} 与 `v`{.Agda} 是两个分量的内部元素。
 <!--ja-->
-対の場合、存在量化の三つの段をすべて与えなければならず、証拠は直接構成されるので、仮定から何かを取り出すことはない。集合 `s`{.Agda} は `container`{.Agda} から来て、要素 `u`{.Agda} と `v`{.Agda} は二つの成分の内部の要素である。
+対の場合、存在量化の三つの段をすべて与えなければならず、証人は直接構成されるので、仮定から何かを取り出すことはない。集合 `s`{.Agda} は `container`{.Agda} から来て、要素 `u`{.Agda} と `v`{.Agda} は二つの成分の内部の要素である。
 <!--/-->
 
 ```agda
@@ -548,7 +548,7 @@ In the environment `δ`{.Agda} extended by the three witnesses, the pairing asse
 <!--zh-->
 在被三个见证扩张后的环境 `δ`{.Agda} 中，配对断言由等式 `e`{.Agda} 经 `prAtL-adequate`{.Agda} 得到，方向是从等式到满足关系。两个分量由递归调用得到，喂给它们的是投影律 `element-fst`{.Agda}。
 <!--ja-->
-三つの証拠で拡張された環境 `δ`{.Agda} で、対の主張は等式 `e`{.Agda} から `prAtL-adequate`{.Agda} を等式から充足への向きに使って得られる。二つの成分は再帰呼び出しから得られ、そこへ射影の法則 `element-fst`{.Agda} を渡す。
+三つの証人で拡張された環境 `δ`{.Agda} で、対の主張は等式 `e`{.Agda} から `prAtL-adequate`{.Agda} を等式から充足への向きに使って得られる。二つの成分は再帰呼び出しから得られ、そこへ射影の法則 `element-fst`{.Agda} を渡す。
 <!--/-->
 
 ```agda
@@ -682,7 +682,7 @@ The set `s`{.Agda} is the first component of `c`{.Agda}, and `δ`{.Agda} is the 
 <!--zh-->
 **引理** (`member-out`{.Agda}) 若 `member e C`{.Agda} 被满足，则 `e`{.Agda} 的值属于 `C`{.Agda} 的解释。证明用 `recΩ`{.Agda} 消去存在量化，因为目标是成员关系，因而是零化命题。见证 `t`{.Agda} 带着它的成员关系和读式的证明。由 `out`{.Agda}，读式给出关于 `t`{.Agda} 的[底层]{.gloss}集合的等式，沿它传输就把成员关系移到这个值上。
 <!--ja-->
-**補題** (`member-out`{.Agda}) `member e C`{.Agda} が充足されるなら、`e`{.Agda} の値は `C`{.Agda} の解釈に属する。証明は `recΩ`{.Agda} で存在量化を除去する。ゴールは帰属関係なので零化命題だからである。証拠 `t`{.Agda} はその帰属関係と読解式の証明を伴う。`out`{.Agda} により読解式は `t`{.Agda} の基礎となる集合についての等式を与え、それに沿って輸送すると帰属関係が値へ移る。
+**補題** (`member-out`{.Agda}) `member e C`{.Agda} が充足されるなら、`e`{.Agda} の値は `C`{.Agda} の解釈に属する。証明は `recΩ`{.Agda} で存在量化を除去する。ゴールは帰属関係なので零化命題だからである。証人 `t`{.Agda} はその帰属関係と読解式の証明を伴う。`out`{.Agda} により読解式は `t`{.Agda} の基礎となる集合についての等式を与え、それに沿って輸送すると帰属関係が値へ移る。
 <!--/-->
 
 ```agda
@@ -697,7 +697,7 @@ The set `s`{.Agda} is the first component of `c`{.Agda}, and `δ`{.Agda} is the 
 <!--zh-->
 **引理** (`member-in`{.Agda}) 反过来，若 `e`{.Agda} 的值属于 `C`{.Agda} 的解释，则 `member e C`{.Agda} 被满足。见证就是这个值本身，把它做成模型的元素，读式由取 `refl`{.Agda} 的 `into`{.Agda} 给出。
 <!--ja-->
-**補題** (`member-in`{.Agda}) 逆に、`e`{.Agda} の値が `C`{.Agda} の解釈に属するなら、`member e C`{.Agda} は充足される。証拠は値そのものをモデルの要素にしたものであり、読解式は `refl`{.Agda} を取った `into`{.Agda} が与える。
+**補題** (`member-in`{.Agda}) 逆に、`e`{.Agda} の値が `C`{.Agda} の解釈に属するなら、`member e C`{.Agda} は充足される。証人は値そのものをモデルの要素にしたものであり、読解式は `refl`{.Agda} を取った `into`{.Agda} が与える。
 <!--/-->
 
 ```agda
@@ -907,7 +907,7 @@ arityTagPairAtL-adequate : ∀ {n} (c ar : Fin n) (k : ℕ) (a b : Fin n) (γ : 
 <!--zh-->
 **证明** 这是 `PairExpression.adequate`{.Agda} 在同一表达式和位置处的实例。有界的见证以及存在量化的消去，已经在表达式读式的定理中一次性处理完毕。
 <!--ja-->
-**証明** これは `PairExpression.adequate`{.Agda} を同じ式と位置で具体化したものである。有界な証拠と存在量化の除去は、式の読解式の定理の中で一度だけ処理されている。
+**証明** これは `PairExpression.adequate`{.Agda} を同じ式と位置で具体化したものである。有界な証人と存在量化の除去は、式の読解式の定理の中で一度だけ処理されている。
 <!--/-->
 
 ```agda

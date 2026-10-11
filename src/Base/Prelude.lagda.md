@@ -435,7 +435,7 @@ The sum type `A ⊎ B`{.Agda} is an [inductive type]{.term-intro #inductive-type
 
 $$\frac{a:A}{\operatorname{inl}\,a:A\mathbin{\uplus}B}\qquad\frac{b:B}{\operatorname{inr}\,b:A\mathbin{\uplus}B}$$
 
-Thus a sum value records both which side was chosen and the element supplied on that side. Pattern matching can recover both pieces of information. The eliminator `⊎-rec`{.Agda} handles the two constructors separately: one branch consumes an `A`{.Agda}, the other consumes a `B`{.Agda}, and both branches must produce the same target type.
+Thus a sum value records both which side was chosen and the element supplied on that side. Pattern matching can recover both pieces of information. The [eliminator]{.term-intro #eliminator} `⊎-rec`{.Agda} handles the two constructors separately: one branch consumes an `A`{.Agda}, the other consumes a `B`{.Agda}, and both branches must produce the same target type.
 
 $$\mathsf{\uplus\text{-}rec}:(A\to C)\to(B\to C)\to A\mathbin{\uplus}B\to C$$
 
@@ -449,7 +449,7 @@ g(b), & x=\operatorname{inr}\,b
 
 $$\frac{a:A}{\operatorname{inl}\,a:A\mathbin{\uplus}B}\qquad\frac{b:B}{\operatorname{inr}\,b:A\mathbin{\uplus}B}$$
 
-这里的 `inl`{.Agda} 与 `inr`{.Agda} 称为**[构造子]{.term-intro #constructor}**。因此，和类型的元素同时记录选中了哪一侧，以及该侧所给出的元素；模式匹配可以恢复这两项信息。消去子 `⊎-rec`{.Agda} 分别处理两个构造子：一个分支接收 `A`{.Agda}，另一个分支接收 `B`{.Agda}，两个分支必须产生相同的目标类型。
+这里的 `inl`{.Agda} 与 `inr`{.Agda} 称为**[构造子]{.term-intro #constructor}**。因此，和类型的元素同时记录选中了哪一侧，以及该侧所给出的元素；模式匹配可以恢复这两项信息。[消去子]{.term-intro #eliminator} `⊎-rec`{.Agda} 分别处理两个构造子：一个分支接收 `A`{.Agda}，另一个分支接收 `B`{.Agda}，两个分支必须产生相同的目标类型。
 
 $$\mathsf{\uplus\text{-}rec}:(A\to C)\to(B\to C)\to A\mathbin{\uplus}B\to C$$
 
@@ -463,7 +463,7 @@ g(b), & x=\operatorname{inr}\,b
 
 $$\frac{a:A}{\operatorname{inl}\,a:A\mathbin{\uplus}B}\qquad\frac{b:B}{\operatorname{inr}\,b:A\mathbin{\uplus}B}$$
 
-ここで `inl`{.Agda} と `inr`{.Agda} を**[構成子]{.term-intro #constructor}**と呼ぶ。したがって直和の元は、どちら側が選ばれたかと、その側で与えられた元の両方を記録する。パターンマッチによって、その二つの情報を取り出せる。除去子 `⊎-rec`{.Agda} は二つの構成子を別々に扱う。一方の枝は `A`{.Agda} を、他方の枝は `B`{.Agda} を受け取り、どちらも同じ目的の型を作らなければならない。
+ここで `inl`{.Agda} と `inr`{.Agda} を**[構成子]{.term-intro #constructor}**と呼ぶ。したがって直和の元は、どちら側が選ばれたかと、その側で与えられた元の両方を記録する。パターンマッチによって、その二つの情報を取り出せる。[除去子]{.term-intro #eliminator} `⊎-rec`{.Agda} は二つの構成子を別々に扱う。一方の枝は `A`{.Agda} を、他方の枝は `B`{.Agda} を受け取り、どちらも同じ目的の型を作らなければならない。
 
 $$\mathsf{\uplus\text{-}rec}:(A\to C)\to(B\to C)\to A\mathbin{\uplus}B\to C$$
 
@@ -2073,11 +2073,11 @@ open import Cubical.Functions.Logic public using ( ⇔toPath )
 <!--/-->
 
 <!--en-->
-Existential quantification begins with the Σ type introduced above. Its dependent pairs contain both a witness `x : A`{.Agda} and a proof of `P x`{.Agda}. Even though every `P x`{.Agda} is a proposition, the witnesses in `A`{.Agda} may be distinguishable, so this Σ type need not be a proposition. The notation therefore applies propositional truncation: `∃[ x ] P x`{.Agda} lets Agda infer the type of the witness, while `∃[ x ∶ A ] P x`{.Agda} states it explicitly, and both forget which witness was chosen while retaining that some witness exists. Existential quantification therefore needs truncation because its untruncated evidence contains an arbitrary element of `A`{.Agda}, whereas the preceding universal quantification and implication do not.
+Existential quantification begins with the Σ type introduced above. Its dependent pairs contain both a [witness]{.term-intro #witness} `x : A`{.Agda} and a proof of `P x`{.Agda}. Even though every `P x`{.Agda} is a proposition, the witnesses in `A`{.Agda} may be distinguishable, so this Σ type need not be a proposition. The notation therefore applies propositional truncation: `∃[ x ] P x`{.Agda} lets Agda infer the type of the witness, while `∃[ x ∶ A ] P x`{.Agda} states it explicitly, and both forget which witness was chosen while retaining that some witness exists. Existential quantification therefore needs truncation because its untruncated evidence contains an arbitrary element of `A`{.Agda}, whereas the preceding universal quantification and implication do not.
 <!--zh-->
-存在量化从前文介绍的 Σ 类型出发，其依值对同时包含见证 `x : A`{.Agda} 与 `P x`{.Agda} 的证明。即使每个 `P x`{.Agda} 都是命题，`A`{.Agda} 中的见证仍可能彼此不同，所以这个 Σ 类型未必是命题。因此，这套记法还要加上命题截断：`∃[ x ] P x`{.Agda} 让 Agda 推断见证的类型，`∃[ x ∶ A ] P x`{.Agda} 则明确写出这个类型；二者都忘掉具体选中了哪个见证，只保留某个见证存在。因此，存在量化需要截断，因为未经截断的证据含有 `A`{.Agda} 中的任意元素；前面的全称量化与蕴涵则没有这种额外资料。
+存在量化从前文介绍的 Σ 类型出发，其依值对同时包含[见证]{.term-intro #witness} `x : A`{.Agda} 与 `P x`{.Agda} 的证明。即使每个 `P x`{.Agda} 都是命题，`A`{.Agda} 中的见证仍可能彼此不同，所以这个 Σ 类型未必是命题。因此，这套记法还要加上命题截断：`∃[ x ] P x`{.Agda} 让 Agda 推断见证的类型，`∃[ x ∶ A ] P x`{.Agda} 则明确写出这个类型；二者都忘掉具体选中了哪个见证，只保留某个见证存在。因此，存在量化需要截断，因为未经截断的证据含有 `A`{.Agda} 中的任意元素；前面的全称量化与蕴涵则没有这种额外资料。
 <!--ja-->
-存在量化は、先に導入した Σ 型から始まる。その依存対は、証人 `x : A`{.Agda} と `P x`{.Agda} の証明をともに含む。各 `P x`{.Agda} が命題でも、`A`{.Agda} の証人どうしは区別できるかもしれないため、この Σ 型は命題とは限らない。そこで、この記法はさらに命題的切り詰めを施す。`∃[ x ] P x`{.Agda} は証人の型を Agda に推論させ、`∃[ x ∶ A ] P x`{.Agda} はその型を明示するが、どちらも選ばれた証人を忘れ、何らかの証人が存在することだけを残す。したがって、切り詰める前の証拠が `A`{.Agda} の任意の要素を含むため、存在量化には切り詰めが必要である。先に見た全称量化と含意には、このような余分なデータはない。
+存在量化は、先に導入した Σ 型から始まる。その依存対は、[証人]{.term-intro #witness} `x : A`{.Agda} と `P x`{.Agda} の証明をともに含む。各 `P x`{.Agda} が命題でも、`A`{.Agda} の証人どうしは区別できるかもしれないため、この Σ 型は命題とは限らない。そこで、この記法はさらに命題的切り詰めを施す。`∃[ x ] P x`{.Agda} は証人の型を Agda に推論させ、`∃[ x ∶ A ] P x`{.Agda} はその型を明示するが、どちらも選ばれた証人を忘れ、何らかの証人が存在することだけを残す。したがって、切り詰める前の証拠が `A`{.Agda} の任意の要素を含むため、存在量化には切り詰めが必要である。先に見た全称量化と含意には、このような余分なデータはない。
 <!--/-->
 
 ```agda
@@ -2227,7 +2227,7 @@ The remaining basic data types illustrate several forms of induction. Booleans p
 <!--zh-->
 ## 更多归纳类型
 
-余下的基础数据类型展示了几种归纳构造：布尔类型提供两个不携带数据的标签，自然数支持递归，而带索引的族 `Fin`{.Agda} 与 `Vec`{.Agda} 则把数值界限记录在类型中。
+余下的基础数据类型展示了几种归纳构造：布尔类型提供两个不携带数据的标记，自然数支持递归，而带索引的族 `Fin`{.Agda} 与 `Vec`{.Agda} 则把数值界限记录在类型中。
 <!--ja-->
 ## その他の帰納型
 
@@ -2249,7 +2249,7 @@ Consequently, defining a function out of `Bool`{.Agda} amounts to giving one res
 
 $$\frac{}{\mathsf{true}:\operatorname{Bool}}\qquad\frac{}{\mathsf{false}:\operatorname{Bool}}$$
 
-因此，要定义一个以 `Bool`{.Agda} 为输入的函数，只需分别给出输入为 `true`{.Agda} 和 `false`{.Agda} 时的结果。当计算需要返回两个可区分的标签之一时，例如有限测试或掩码，布尔值便很有用。它们不应与上文引入的真命题和假命题混淆：`true`{.Agda} 与 `false`{.Agda} 是普通数据类型 `Bool`{.Agda} 的两个值，而不是命题的证明。
+因此，要定义一个以 `Bool`{.Agda} 为输入的函数，只需分别给出输入为 `true`{.Agda} 和 `false`{.Agda} 时的结果。当计算需要返回两个可区分的标记之一时，例如有限测试或掩码，布尔值便很有用。它们不应与上文引入的真命题和假命题混淆：`true`{.Agda} 与 `false`{.Agda} 是普通数据类型 `Bool`{.Agda} 的两个值，而不是命题的证明。
 <!--ja-->
 ### ブール型
 
@@ -2604,7 +2604,7 @@ Together these notions form the basic formal language adopted in this book.
 - 命题截断 `∥ A ∥₁`{.Agda} 保留 `A`{.Agda} 是否有元素，却忘去具体见证；`rec₁`{.Agda} 把它消去到命题，`map₁`{.Agda} 则把它映射到另一个截断；
 - 真与假、合取与析取、蕴涵与否定、全称量化与存在量化，构成命题宇宙上的逻辑运算；命题外延性把两个方向的蕴涵变成命题相等；
 - 类是取值于命题宇宙的谓词，`_∈ᶜ_`{.Agda} 表示类的成员关系；
-- `Bool`{.Agda} 是二元素数据类型，其构造子 `true`{.Agda} 与 `false`{.Agda} 提供两个可区分的计算标签；
+- `Bool`{.Agda} 是二元素数据类型，其构造子 `true`{.Agda} 与 `false`{.Agda} 提供两个可区分的计算标记；
 - `ℕ`{.Agda} 提供自然数及其加法，`Fin n`{.Agda} 提供小于 `n`{.Agda} 的索引，`Vec A n`{.Agda} 提供带长度索引、不会越界查找且映射后长度不变的序列；
 
 这些概念共同组成了本书所采用的基本形式语言。

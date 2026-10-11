@@ -142,7 +142,7 @@ A formula can only mention elements of `S`{.Agda}, so two sets are needed in tha
 - `towerS`{.Agda} 序数 `β`{.Agda} 的[层]{.term-ref #stage} `Lset β`{.Agda}，作为 `S`{.Agda} 的元素。
 - `towerS-fst`{.Agda} 它的[底层]{.gloss}集合是 `Lset β`{.Agda}。
 <!--ja-->
-論理式が言及できるのは `S`{.Agda} の要素だけなので、二つの集合をその形で用意する必要がある。順序数 `β`{.Agda} の段階 `Lset β`{.Agda} と、その定義可能な冪集合 `𝒟ₒ (Lset β)`{.Agda} であり、後者が次の段階である。これらは `LsetS`{.Agda} と `𝒟ₒS`{.Agda} によって、構成可能であることの証明とともにまとめられる。この二つのまとめは opaque であり、後の変換がそれらを展開することはない。基礎の集合はブロックの内部で `refl`{.Agda} により成り立つ補題で読み戻される。
+論理式が言及できるのは `S`{.Agda} の要素だけなので、二つの集合をその形で用意する必要がある。順序数 `β`{.Agda} の段階 `Lset β`{.Agda} と、その定義可能な冪集合 `𝒟ₒ (Lset β)`{.Agda} であり、この冪集合が次の段階である。これらは `LsetS`{.Agda} と `𝒟ₒS`{.Agda} によって、構成可能であることの証明とともにまとめられる。この二つのまとめは opaque であり、後の変換がそれらを展開することはない。基礎の集合はブロックの内部で `refl`{.Agda} により成り立つ補題で読み戻される。
 
 **構成** (`towerS`{.Agda} `towerS-fst`{.Agda})
 
@@ -316,7 +316,7 @@ The sheaf existential that we eliminate is the trichotomy of ordinals (`ord-tri`
 <!--zh-->
 被消去的层化存在量化，是序数的三分律 (`ord-tri`{.Agda})，它作用于后继 `sucV β`{.Agda} 与包含 `z`{.Agda} 的最早[层]{.term-ref #stage} `stage (z .fst) (z .snd)`{.Agda}。后者由 `stage-ord`{.Agda} 是序数。
 <!--ja-->
-除去する層化存在量化は、順序数の三分律 (`ord-tri`{.Agda}) である。これは後者 `sucV β`{.Agda} と、`z`{.Agda} を含む最初の段階 `stage (z .fst) (z .snd)`{.Agda} に適用される。後者は `stage-ord`{.Agda} により順序数である。
+除去する層化存在量化は、順序数の三分律 (`ord-tri`{.Agda}) である。これは後者 `sucV β`{.Agda} と、`z`{.Agda} を含む最初の段階 `stage (z .fst) (z .snd)`{.Agda} に適用される。`stage (z .fst) (z .snd)`{.Agda} は `stage-ord`{.Agda} により順序数である。
 <!--/-->
 
 ```agda

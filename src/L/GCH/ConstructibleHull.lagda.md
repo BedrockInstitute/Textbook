@@ -727,11 +727,11 @@ The tables built below are indexed by a slice of `M`{.Agda}: the elements of `M`
 <!--zh-->
 ### `M`{.Agda} 的切片
 
-下面构造的表以 `M`{.Agda} 的切片为索引：切片由 `M`{.Agda} 中属于给定可构造集合 `K`{.Agda} 的元素组成。切片本身必须是 `L` 的元素，才能充当内部递归的论域，而分离提供了这一点。模块 `Cut`{.Agda} 固定 `K`{.Agda}。
+下面构造的表以 `M`{.Agda} 的切片为索引：切片由 `M`{.Agda} 中属于给定可构造集合 `K`{.Agda} 的元素组成。切片本身必须是 `L` 的元素，才能充当内部递归的定义域，而分离提供了这一点。模块 `Cut`{.Agda} 固定 `K`{.Agda}。
 <!--ja-->
 ### `M`{.Agda} のスライス
 
-以下で作る表は `M`{.Agda} のスライスで添字づけられる。スライスとは、`M`{.Agda} の要素のうち、与えられた構成可能集合 `K`{.Agda} に属するものである。スライス自身が `L` の要素でなければ内部の再帰の論域になれないが、分出がそれを与える。モジュール `Cut`{.Agda} は `K`{.Agda} を固定する。
+以下で作る表は `M`{.Agda} のスライスで添字づけられる。スライスとは、`M`{.Agda} の要素のうち、与えられた構成可能集合 `K`{.Agda} に属するものである。スライス自身が `L` の要素でなければ内部の再帰の定義域になれないが、分出がそれを与える。モジュール `Cut`{.Agda} は `K`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -998,9 +998,9 @@ The membership `my`{.Agda} of `y`{.Agda} in `M`{.Agda} is the first component of
 <!--en-->
 **Construction** (`Rπ`{.Agda}) The collapse values over the slice form an internal recursion, in the sense of the chapter on recursions: the domain is the slice, and the graph is `piFo`{.Agda}.
 <!--zh-->
-**构造** (`Rπ`{.Agda}) 切片上的塌缩值构成一个内部递归，即递归那一章所说的递归：论域是切片，图是 `piFo`{.Agda}。
+**构造** (`Rπ`{.Agda}) 切片上的塌缩值构成一个内部递归，即递归那一章所说的递归：定义域是切片，图是 `piFo`{.Agda}。
 <!--ja-->
-**構成** (`Rπ`{.Agda}) スライス上の崩壊値は、再帰の章の意味での内部の再帰をなす。論域はスライスで、グラフは `piFo`{.Agda} である。
+**構成** (`Rπ`{.Agda}) スライス上の崩壊値は、再帰の章の意味での内部の再帰をなす。定義域はスライスで、グラフは `piFo`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -1013,9 +1013,9 @@ The membership `my`{.Agda} of `y`{.Agda} in `M`{.Agda} is the first component of
 <!--en-->
 Functionality asks for exactly one value at each index of the domain. The centre is `πʟ y hy`{.Agda} with its proof `πʟ-graph y hy`{.Agda}. Any other value `v`{.Agda} satisfying `piFo`{.Agda} at `y`{.Agda} has the underlying set `π y`{.Agda} by `piFo-val`{.Agda}, so it equals the centre; the remaining component is a proof of a proposition, and `Σ≡Prop`{.Agda} lifts the equality of underlying sets to an equality of pairs.
 <!--zh-->
-函数性要求在论域的每个索引上恰有一个值。中心是 `πʟ y hy`{.Agda} 及其证明 `πʟ-graph y hy`{.Agda}。在 `y`{.Agda} 处满足 `piFo`{.Agda} 的任何其他值 `v`{.Agda}，其底层集合由 `piFo-val`{.Agda} 是 `π y`{.Agda}，所以它等于中心；其余分量是命题的证明，`Σ≡Prop`{.Agda} 把底层集合的等式提升为对的等式。
+函数性要求在定义域的每个索引上恰有一个值。中心是 `πʟ y hy`{.Agda} 及其证明 `πʟ-graph y hy`{.Agda}。在 `y`{.Agda} 处满足 `piFo`{.Agda} 的任何其他值 `v`{.Agda}，其底层集合由 `piFo-val`{.Agda} 是 `π y`{.Agda}，所以它等于中心；其余分量是命题的证明，`Σ≡Prop`{.Agda} 把底层集合的等式提升为对的等式。
 <!--ja-->
-関数性は、論域の各添字でちょうど一つの値があることを求める。中心は `πʟ y hy`{.Agda} とその証明 `πʟ-graph y hy`{.Agda} である。`y`{.Agda} で `piFo`{.Agda} を充足する他の値 `v`{.Agda} は、`piFo-val`{.Agda} により基礎となる集合が `π y`{.Agda} なので中心に等しい。残りの成分は命題の証明であり、`Σ≡Prop`{.Agda} が基礎となる集合の等式を対の等式に持ち上げる。
+関数性は、定義域の各添字でちょうど一つの値があることを求める。中心は `πʟ y hy`{.Agda} とその証明 `πʟ-graph y hy`{.Agda} である。`y`{.Agda} で `piFo`{.Agda} を充足する他の値 `v`{.Agda} は、`piFo-val`{.Agda} により基礎となる集合が `π y`{.Agda} なので中心に等しい。残りの成分は命題の証明であり、`Σ≡Prop`{.Agda} が基礎となる集合の等式を対の等式に持ち上げる。
 <!--/-->
 
 ```agda
@@ -1027,9 +1027,9 @@ Functionality asks for exactly one value at each index of the domain. The centre
 <!--en-->
 The graph of a recursion, the set of ordered pairs of an index with its value, is built by the chapter on the graphs of recursions. We use its set `F`{.Agda}, the rule `F-in`{.Agda} that the pair of an index of the domain with its value belongs to `F`{.Agda}, and `pair-out`{.Agda}, which recovers the coordinates of a pair of `F`{.Agda}.
 <!--zh-->
-递归的图，即索引与其取值的有序对所成的集合，由讲递归之图的那一章构造。我们用到它的集合 `F`{.Agda}、规则 `F-in`{.Agda} (论域的索引与其取值的有序对属于 `F`{.Agda})，以及 `pair-out`{.Agda} (它从 `F`{.Agda} 的一个有序对恢复出两个坐标)。
+递归的图，即索引与其取值的有序对所成的集合，由讲递归之图的那一章构造。我们用到它的集合 `F`{.Agda}、规则 `F-in`{.Agda} (定义域的索引与其取值的有序对属于 `F`{.Agda})，以及 `pair-out`{.Agda} (它从 `F`{.Agda} 的一个有序对恢复出两个坐标)。
 <!--ja-->
-再帰のグラフ、すなわち添字とその値の順序対の集合は、再帰のグラフの章が作る。その集合 `F`{.Agda}、論域の添字とその値の順序対が `F`{.Agda} に属するという規則 `F-in`{.Agda}、そして `F`{.Agda} の順序対から二つの座標を復元する `pair-out`{.Agda} を使う。
+再帰のグラフ、すなわち添字とその値の順序対の集合は、再帰のグラフの章が作る。その集合 `F`{.Agda}、定義域の添字とその値の順序対が `F`{.Agda} に属するという規則 `F-in`{.Agda}、そして `F`{.Agda} の順序対から二つの座標を復元する `pair-out`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -1291,9 +1291,9 @@ To show that `π q`{.Agda} is constructible, we collect its members. The slice `
 <!--en-->
 **Construction** (`valR`{.Agda}) The recursion has the slice `Mq`{.Agda} as domain and `piFo`{.Agda} as graph.
 <!--zh-->
-**构造** (`valR`{.Agda}) 这个递归以切片 `Mq`{.Agda} 为论域，以 `piFo`{.Agda} 为图。
+**构造** (`valR`{.Agda}) 这个递归以切片 `Mq`{.Agda} 为定义域，以 `piFo`{.Agda} 为图。
 <!--ja-->
-**構成** (`valR`{.Agda}) この再帰は、スライス `Mq`{.Agda} を論域、`piFo`{.Agda} をグラフとする。
+**構成** (`valR`{.Agda}) この再帰は、スライス `Mq`{.Agda} を定義域、`piFo`{.Agda} をグラフとする。
 <!--/-->
 
 ```agda
@@ -2650,9 +2650,9 @@ The hull is built from formulas over the empty alphabet `⊥*`{.Agda}, whereas t
 <!--en-->
 **Lemma** (`keyOf∈`{.Agda}) The key of `χ`{.Agda} belongs to `AllCodes A`{.Agda}, the domain of the satisfaction table.
 <!--zh-->
-**引理** (`keyOf∈`{.Agda}) `χ`{.Agda} 的键属于 `AllCodes A`{.Agda}，即满足关系表的论域。
+**引理** (`keyOf∈`{.Agda}) `χ`{.Agda} 的键属于 `AllCodes A`{.Agda}，即满足关系表的定义域。
 <!--ja-->
-**補題** (`keyOf∈`{.Agda}) `χ`{.Agda} の鍵は `AllCodes A`{.Agda}、すなわち充足関係の表の論域に属する。
+**補題** (`keyOf∈`{.Agda}) `χ`{.Agda} の鍵は `AllCodes A`{.Agda}、すなわち充足関係の表の定義域に属する。
 <!--/-->
 
 ```agda
@@ -2676,7 +2676,7 @@ The hull is built from formulas over the empty alphabet `⊥*`{.Agda}, whereas t
 <!--en-->
 **Lemma** (`keyOf-fst`{.Agda}) The set underlying the key is the ordered pair of the numeral `# k`{.Agda} and the canonical code `limitCode χ`{.Agda} of the formula. In particular it does not depend on the constants of the stage `A`{.Agda}. **Proof** The key is built from the code of the relabelled formula after its constants are embedded into `V♯`{.Agda}. Relabelling along `ε′`{.Agda} and then along the embedding `⟪ Lset lam ⟫↪`{.Agda} is relabelling along the composite, by `mapFo-comp`{.Agda}, and the composite is the empty map again, since its domain is empty.
 <!--zh-->
-**引理** (`keyOf-fst`{.Agda}) 键的底层集合是数码 `# k`{.Agda} 与公式的典范码 `limitCode χ`{.Agda} 的有序对。特别地，它不依赖[层]{.term-ref #stage} `A`{.Agda} 的常元。**证明** 键由改名后的公式在其常元嵌入 `V♯`{.Agda} 之后的码构造。先沿 `ε′`{.Agda} 再沿嵌入 `⟪ Lset lam ⟫↪`{.Agda} 改名，由 `mapFo-comp`{.Agda} 就是沿复合映射改名，而复合映射的论域为空，所以它仍是空映射。
+**引理** (`keyOf-fst`{.Agda}) 键的底层集合是数码 `# k`{.Agda} 与公式的典范码 `limitCode χ`{.Agda} 的有序对。特别地，它不依赖[层]{.term-ref #stage} `A`{.Agda} 的常元。**证明** 键由改名后的公式在其常元嵌入 `V♯`{.Agda} 之后的码构造。先沿 `ε′`{.Agda} 再沿嵌入 `⟪ Lset lam ⟫↪`{.Agda} 改名，由 `mapFo-comp`{.Agda} 就是沿复合映射改名，而复合映射的定义域为空，所以它仍是空映射。
 <!--ja-->
 **補題** (`keyOf-fst`{.Agda}) 鍵の基礎となる集合は、数項 `# k`{.Agda} と論理式の正準な符号 `limitCode χ`{.Agda} の順序対である。特に、それは段階 `A`{.Agda} の定数に依存しない。**証明** 鍵は、改名された論理式の、定数を `V♯`{.Agda} に埋め込んだ後の符号から作られる。`ε′`{.Agda} に沿い、続いて埋め込み `⟪ Lset lam ⟫↪`{.Agda} に沿って改名することは、`mapFo-comp`{.Agda} により合成写像に沿って改名することであり、合成写像は定義域が空なので、やはり空写像である。
 <!--/-->
@@ -2719,9 +2719,9 @@ The hull is built from formulas over the empty alphabet `⊥*`{.Agda}, whereas t
 <!--en-->
 **Lemma** (`valOf-same`{.Agda}) The value of the table at a code `x`{.Agda} whose underlying set equals the key of `χ`{.Agda} is `Tof k χ`{.Agda}, whatever proof `m`{.Agda} of the membership of `x`{.Agda} in the domain is used.
 <!--zh-->
-**引理** (`valOf-same`{.Agda}) 对底层集合等于 `χ`{.Agda} 的键的码 `x`{.Agda}，表在 `x`{.Agda} 处的值就是 `Tof k χ`{.Agda}，无论用 `x`{.Agda} 属于论域的哪个证明 `m`{.Agda}。
+**引理** (`valOf-same`{.Agda}) 对底层集合等于 `χ`{.Agda} 的键的码 `x`{.Agda}，表在 `x`{.Agda} 处的值就是 `Tof k χ`{.Agda}，无论用 `x`{.Agda} 属于定义域的哪个证明 `m`{.Agda}。
 <!--ja-->
-**補題** (`valOf-same`{.Agda}) 基礎となる集合が `χ`{.Agda} の鍵に等しい符号 `x`{.Agda} での表の値は、`x`{.Agda} が論域に属することのどの証明 `m`{.Agda} を使っても `Tof k χ`{.Agda} である。
+**補題** (`valOf-same`{.Agda}) 基礎となる集合が `χ`{.Agda} の鍵に等しい符号 `x`{.Agda} での表の値は、`x`{.Agda} が定義域に属することのどの証明 `m`{.Agda} を使っても `Tof k χ`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -3998,9 +3998,9 @@ Both extensions `e'`{.Agda} and `e'₂`{.Agda} are graphs of the tuple that begi
 <!--en-->
 The two memberships of the pairs in `pairs`{.Agda} give the values as `p`{.Agda} and `q`{.Agda}, and the two proofs of the membership of `s`{.Agda} in the domain are equal, because the membership is a proposition.
 <!--zh-->
-`pairs`{.Agda} 中两个有序对的成员关系把值给作 `p`{.Agda} 与 `q`{.Agda}，而 `s`{.Agda} 属于论域的两个证明相等，因为成员关系是命题。
+`pairs`{.Agda} 中两个有序对的成员关系把值给作 `p`{.Agda} 与 `q`{.Agda}，而 `s`{.Agda} 属于定义域的两个证明相等，因为成员关系是命题。
 <!--ja-->
-`pairs`{.Agda} の中の二つの順序対への所属は、値を `p`{.Agda} と `q`{.Agda} として与え、`s`{.Agda} が論域に属することの二つの証明は、所属が命題なので等しい。
+`pairs`{.Agda} の中の二つの順序対への所属は、値を `p`{.Agda} と `q`{.Agda} として与え、`s`{.Agda} が定義域に属することの二つの証明は、所属が命題なので等しい。
 <!--/-->
 
 ```agda

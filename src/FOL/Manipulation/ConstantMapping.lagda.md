@@ -59,7 +59,7 @@ The syntax is functorial in its constant domain: a map `K → K'` pushes through
 <!--/-->
 
 <!--en-->
-On terms the action leaves no room for choice. `mapTm` takes the relabelling function `f : K → K'` and a term of free-variable arity `n`, and returns a term of the same arity `n`: the constant `con k` becomes `con (f k)` and the variable `var i` is returned unchanged. This is a relabelling of constant symbols only; it is not substitution and has no effect on variables.
+On terms the action leaves no room for choice. `mapTm` takes the relabelling function `f : K → K'` and a term of free-variable [arity]{.term-ref #arity} `n`, and returns a term of the same [arity]{.term-ref #arity} `n`: the constant `con k` becomes `con (f k)` and the variable `var i` is returned unchanged. This is a relabelling of constant symbols only; it is not substitution and has no effect on variables.
 <!--zh-->
 在词项上，这个作用没有别的选择。`mapTm` 取改名函数 `f : K → K'` 和自由变元个数为 `n` 的词项，返回的词项仍有同样的个数 `n`：常元 `con k` 变为 `con (f k)`，变元 `var i` 原样返回。这只是对常元符号的改名，不是代入，对变元也没有任何作用。
 <!--ja-->
@@ -76,7 +76,7 @@ mapFo : ∀ {ℓ ℓ'} {K : Type ℓ} {K' : Type ℓ'} {n}
 ```
 
 <!--en-->
-An atomic formula shows how the action extends to formulas. The image of `t ∈̇ u` under `mapFo` is `mapTm f t ∈̇ mapTm f u`: the same relation applied to the two mapped terms, over the same arity `n`. So the running example `var 0 ∈̇ con k` maps to `var 0 ∈̇ con (f k)`, in which only the constant has moved.
+An atomic formula shows how the action extends to formulas. The image of `t ∈̇ u` under `mapFo` is `mapTm f t ∈̇ mapTm f u`: the same relation applied to the two mapped terms, over the same [arity]{.term-ref #arity} `n`. So the running example `var 0 ∈̇ con k` maps to `var 0 ∈̇ con (f k)`, in which only the constant has moved.
 <!--zh-->
 原子公式显示了这一作用如何扩展到公式。`t ∈̇ u` 在 `mapFo` 下的像是 `mapTm f t ∈̇ mapTm f u`：同一关系施加于映射后的两个词项，自由变元个数仍是 `n`。于是我们的例子 `var 0 ∈̇ con k` 映为 `var 0 ∈̇ con (f k)`，其中只有常元移动了。
 <!--ja-->
@@ -92,9 +92,9 @@ mapFo f (φ ∨̇ ψ)  = mapFo f φ ∨̇ mapFo f ψ
 ```
 
 <!--en-->
-A quantified formula shows that logical structure is untouched. Under `mapFo`, a quantifier prefix is kept and its body, of arity `suc n`, is mapped recursively and returned with the same arity; each connective is rebuilt on the mapped subformulas. The operation neither adds nor removes a binder, and no constructor ever changes shape; falsity `⊥̇`, which carries no constant, maps to itself.
+A quantified formula shows that logical structure is untouched. Under `mapFo`, a quantifier prefix is kept and its body, of [arity]{.term-ref #arity} `suc n`, is mapped recursively and returned with the same [arity]{.term-ref #arity}; each connective is rebuilt on the mapped subformulas. The operation neither adds nor removes a binder, and no constructor ever changes shape; falsity `⊥̇`, which carries no constant, maps to itself.
 <!--zh-->
-量化公式表明逻辑结构不受影响。在 `mapFo` 下，量词前缀保持不变，其自由变元个数为 `suc n` 的主体被递归映射，个数仍是 `suc n`；每个联结词在映射后的子公式上重建。该操作既不增加也不删除约束词，任何构造子的形状都不会改变；不含常元的假 `⊥̇` 映到自身。
+量化公式表明逻辑结构不受影响。在 `mapFo` 下，量词前缀保持不变，其自由变元个数为 `suc n` 的主体被递归映射，个数仍是 `suc n`；每个联结词在映射后的子公式上重建。该操作既不增加也不删除约束子，任何构造子的形状都不会改变；不含常元的假 `⊥̇` 映到自身。
 <!--ja-->
 量化された論理式は、論理構造が損なわれないことを示す。`mapFo` の下で、量化子の前置きはそのまま保たれ、自由変数の個数 `suc n` の本体は再帰的に写像されて同じ個数で返る。各論理結合子は写像後の部分式の上で再構成される。この操作は束縛子を増やしも減らしもせず、どの構成子も形を変えない。定数を含まない偽 `⊥̇` はそのまま写る。
 <!--/-->
@@ -110,7 +110,7 @@ mapFo f (∀̇∈ t φ) = ∀̇∈ (mapTm f t) (mapFo f φ)
 <!--en-->
 The bounded quantifiers `∀̇∈` and `∃̇∈` are the case where both operations meet, since they combine a term with a formula: the bounding term `t` is relabelled by `mapTm` and the body by `mapFo`. With this, `mapFo` transforms syntax only; it never interprets a formula or touches an environment.
 <!--zh-->
-有界量词 `∀̇∈` 与 `∃̇∈` 是两种操作相遇的情形，因为它们同时结合词项与公式：约束词项 `t` 用 `mapTm` 改名，主体用 `mapFo` 映射。至此，`mapFo` 只变换语法，从不解释公式，也不触及环境。
+有界量词 `∀̇∈` 与 `∃̇∈` 是两种操作相遇的情形，因为它们同时结合词项与公式：作为界的词项 `t` 用 `mapTm` 改名，主体用 `mapFo` 映射。至此，`mapFo` 只变换语法，从不解释公式，也不触及环境。
 <!--ja-->
 有界量化子 `∀̇∈` と `∃̇∈` は、項と論理式を併せ持つため、両方の操作が一度に現れる場合である。束縛する項 `t` は `mapTm` で改名され、本体は `mapFo` で写像される。これにより `mapFo` は構文だけを変換し、論理式を解釈したり環境に触れたりすることは決してない。
 <!--/-->
@@ -200,7 +200,7 @@ The most frequently used instance of the map enters a constant domain from **no*
 <!--en-->
 `embed` is exactly `mapFo ⊥*-rec`: the unique function `⊥* → K` from the empty constant alphabet is used as the relabelling, so every constant position, of which there are none, is sent somewhere. What changes is the constant domain alone: the free-variable context of length `n` and the binders are untouched, so `embed` neither closes the formula nor supplies an environment for its variables.
 <!--zh-->
-`embed` 正是 `mapFo ⊥*-rec`：从空常元字母表出发的函数 `⊥* → K` 是唯一的，直接取它作改名，于是所有常元位置 (其实一个也没有) 都被送往某处。改变的只是常元域：长度为 `n` 的自由变元上下文与约束词都不变，因此 `embed` 既不封闭公式，也不为其中的变元提供环境。
+`embed` 正是 `mapFo ⊥*-rec`：从空常元字母表出发的函数 `⊥* → K` 是唯一的，直接取它作改名，于是所有常元位置 (其实一个也没有) 都被送往某处。改变的只是常元域：长度为 `n` 的自由变元上下文与约束子都不变，因此 `embed` 既不封闭公式，也不为其中的变元提供环境。
 <!--ja-->
 `embed` はまさに `mapFo ⊥*-rec` である。空の定数アルファベットからの関数 `⊥* → K` は唯一なので、それをそのまま改名に用いる。するとすべての定数の位置 (実際には一つもない) がどこかに送られる。変わるのは定数域だけである。長さ `n` の自由変数の文脈と束縛子はそのままなので、`embed` は論理式を閉じたり変数への環境を与えたりするものではない。
 <!--/-->
@@ -213,11 +213,11 @@ embed = mapFo ⊥*-rec
 <!--en-->
 ## Recap
 
-`mapTm` and `mapFo` express the syntax-level action of a map of constant domains: constants are relabelled, variables, binders and arities are untouched. `mapFo-comp` proves this action is functorial under composition, and `embed` is the parameter-free instance, the basis for later constant relabelling and parameter abstraction.
+`mapTm` and `mapFo` express the syntax-level action of a map of constant domains: constants are relabelled, variables, binders and [arities]{.term-ref #arity} are untouched. `mapFo-comp` proves this action is functorial under composition, and `embed` is the parameter-free instance, the basis for later constant relabelling and parameter abstraction.
 <!--zh-->
 ## 小结
 
-`mapTm` 与 `mapFo` 表达常元域映射在语法层面的作用：常元被改名，变元、约束词与个数均不变。`mapFo-comp` 证明该作用对复合是函子性的；`embed` 是无参实例，是后续常元改名与参数抽象的基础。
+`mapTm` 与 `mapFo` 表达常元域映射在语法层面的作用：常元被改名，变元、约束子与个数均不变。`mapFo-comp` 证明该作用对复合是函子性的；`embed` 是无参实例，是后续常元改名与参数抽象的基础。
 <!--ja-->
 ## まとめ
 

@@ -40,23 +40,23 @@ open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
 
 <!--en-->
 
-A bare structure becomes a model of set theory by supplying witnesses for the ZF axioms. This chapter develops that road in stages: it says what it means for a set to realize a class, proves realizers unique from an explicit extensionality argument, introduces a description operator that reads a set back off its unique existence, states each axiom once as a named type, and collects the named axioms into a record. It then extends a ZF model to ZFC with the axiom of choice, and closes by splitting the record into ledger records that reuse the same named axioms.
+A bare structure becomes a model of set theory by supplying witnesses for the ZF axioms. This chapter develops that road in stages: it says what it means for a set to realize a class, proves [realizers]{.term-intro #realizer} unique from an explicit extensionality argument, introduces a description operator that reads a set back off its unique existence, states each axiom once as a named type, and collects the named axioms into a record. It then extends a ZF model to ZFC with the axiom of choice, and closes by splitting the record into ledger records that reuse the same named axioms.
 
 Nothing in a bare structure yet deserves the name set theory. Its membership relation need not admit an empty set, need not pair two elements, and need not gather the subsets of anything. What a universe of sets must provide is exactly what the **axioms of ZF** say, and this chapter states them. A **model of ZF** is a structure whose fields supply the axioms, so "`𝒮` satisfies ZF" means precisely that such a witness exists at `𝒮`.
 
 The setting is fixed once here: equality and membership in `𝒮` take values in `Ω♯⁺ ℓ`, so every such assertion is a null proposition, and the module runs entirely at one universe level `ℓ` with its axioms living in `Type (ℓ-suc (ℓ-suc ℓ))`.
 <!--zh-->
 
-一个裸结构通过为 ZF 公理提供见证而成为集合论模型。本章分几步走完这条路：先说明集合何时实现一个类，再由显式的外延性论证证明实现者的唯一性，引入一个从唯一存在读出集合的摹状词算子，然后把每条公理各自陈述一次，写成具名类型，再把这些具名公理汇成一个 record。随后加入选择公理，把 ZF 模型扩展为 ZFC 模型；最后把这个 record 拆成记录账目的几个 record，它们沿用同样的具名公理。
+一个裸结构通过为 ZF 公理提供见证而成为集合论模型。本章分几步走完这条路：先说明集合何时实现一个类，再由显式的外延性论证证明[实现者]{.term-intro #realizer}的唯一性，引入一个从唯一存在读出集合的摹状词算子，然后把每条公理各自陈述一次，写成具名类型，再把这些具名公理汇成一个 record。随后加入选择公理，把 ZF 模型扩展为 ZFC 模型；最后把这个 record 拆成记录账目的几个 record，它们沿用同样的具名公理。
 
 裸结构中还没有任何东西配得上「集合论」之名。它的成员关系未必容纳空集，未必能配对两个元素，也未必能聚出子集。一个集合宇宙必须提供什么，正是 **ZF 公理**所陈述的内容，本章把它们一一写出。**ZF 模型**是其字段供给这些公理的结构，因此「`𝒮` 满足 ZF」恰是说：这样的见证在 `𝒮` 处存在。
 
 设定在此一次确定：`𝒮` 的等词与成员关系取值于 `Ω♯⁺ ℓ`，所以每条这样的断言都是零化命题；整个模块在同一个宇宙等级 `ℓ` 上运行，而它的公理住在 `Type (ℓ-suc (ℓ-suc ℓ))` 中。
 <!--ja-->
 
-公理を持たない構造は、ZF の各公理の証拠を与えることで集合論のモデルになる。本章ではこの道を段階を追って進める。まず集合がいつクラスを実現するかを定め、明示的な外延性の議論から実現者の一意性を証明し、一意存在から集合を読み出す確定記述の演算子を導入し、各公理を名前つきの型として一度だけ述べ、それらを record にまとめる。続いて選択公理を加えて ZF モデルを ZFC モデルへ拡張し、最後にこの record を帳簿の record に分割する。分割した record も同じ名前つきの公理を使う。
+公理を持たない構造は、ZF の各公理の証人を与えることで集合論のモデルになる。本章ではこの道を段階を追って進める。まず集合がいつクラスを実現するかを定め、明示的な外延性の議論から[実現者]{.term-intro #realizer}の一意性を証明し、一意存在から集合を読み出す確定記述の演算子を導入し、各公理を名前つきの型として一度だけ述べ、それらを record にまとめる。続いて選択公理を加えて ZF モデルを ZFC モデルへ拡張し、最後にこの record を帳簿の record に分割する。分割した record も同じ名前つきの公理を使う。
 
-裸の構造には、集合論の名に値するものはまだ何もない。その所属関係が空集合を許すとは限らず、二つの要素を対にできるとも、何かの部分集合を集められるとも限らない。集合の宇宙が何を提供しなければならないかは、まさに **ZF 公理**の述べる通りであり、本章はそれを書き下ろす。**ZF モデル**とは、そのフィールドが公理を供給する構造であり、「`𝒮` が ZF を満たす」とは、そのような証拠が `𝒮` で存在することを意味するにすぎない。
+裸の構造には、集合論の名に値するものはまだ何もない。その所属関係が空集合を許すとは限らず、二つの要素を対にできるとも、何かの部分集合を集められるとも限らない。集合の宇宙が何を提供しなければならないかは、まさに **ZF 公理**の述べる通りであり、本章はそれを書き下ろす。**ZF モデル**とは、そのフィールドが公理を供給する構造であり、「`𝒮` が ZF を満たす」とは、そのような証人が `𝒮` で存在することを意味するにすぎない。
 
 設定はここで一度だけ確定する。`𝒮` の等号と所属は `Ω♯⁺ ℓ` に値を取るので、その主張はすべて零化命題である。モジュール全体が同じ宇宙レベル `ℓ` で動作し、公理は `Type (ℓ-suc (ℓ-suc ℓ))` に住む。
 <!--/-->
@@ -185,7 +185,7 @@ setOf-unique ext Q (b , sp) = (b , sp) , λ { (b' , sp') →
 <!--ja-->
 ## 確定記述の演算子
 
-`isContr`{.Agda} はホストの**一意存在**である。中心と、すべての要素をその中心へ収縮させるデータを組にしたものである。したがって `isContr (SetOf Q)` は「`Q` なるものからなる集合がちょうど一つ存在する」と読め、中心がそのまま正準な証拠を供給する。以降の存在公理はすべてこの形を取り、その見返りはすぐに現れる。一意存在があれば、「条件を満たすあの集合」は射影になる。収縮の中心がすでにデータであるため、別の古典的な記述公理は要らない。
+`isContr`{.Agda} はホストの**一意存在**である。中心と、すべての要素をその中心へ収縮させるデータを組にしたものである。したがって `isContr (SetOf Q)` は「`Q` なるものからなる集合がちょうど一つ存在する」と読め、中心がそのまま正準な証人を供給する。以降の存在公理はすべてこの形を取り、その見返りはすぐに現れる。一意存在があれば、「条件を満たすあの集合」は射影になる。収縮の中心がすでにデータであるため、別の古典的な記述公理は要らない。
 <!--/-->
 
 <!--en-->
@@ -193,7 +193,7 @@ The operator `℩` takes a contraction proof of `SetOf Q` and returns its center
 <!--zh-->
 算子 `℩` 接受 `SetOf Q` 的收缩证明，返回其中心的第一个分量，即 `S` 的一个元素：`isContr A`{.Agda} 打包为一个中心连同收缩，`c .fst`{.Agda} 是中心，再投影一次就到达集合本身。经典处理在这里会调用描述公理；此处从唯一存在到见证的过渡是纯粹的数据提取，这也是下面每条公理都以 `isContr`{.Agda} 而非截断存在陈述的原因。
 <!--ja-->
-演算子 `℩` は `SetOf Q` の収縮の証拠を受け取り、その中心の第一成分、つまり `S` の要素を返す。`isContr A`{.Agda} は中心と収縮を組にしたものなので、`c .fst`{.Agda} が中心であり、もう一度射影すれば集合そのものに届く。古典的な扱いならここで記述公理を持ち出すところであるが、ここでは一意存在から証拠への移行が純粋なデータの取り出しである。以下の公理が截断された存在ではなく `isContr`{.Agda} で述べられているのは、まさにこのためである。
+演算子 `℩` は `SetOf Q` の収縮の証拠を受け取り、その中心の第一成分、つまり `S` の要素を返す。`isContr A`{.Agda} は中心と収縮を組にしたものなので、`c .fst`{.Agda} が中心であり、もう一度射影すれば集合そのものに届く。古典的な扱いならここで記述公理を持ち出すところであるが、ここでは一意存在から証人への移行が純粋なデータの取り出しである。以下の公理が截断された存在ではなく `isContr`{.Agda} で述べられているのは、まさにこのためである。
 <!--/-->
 
 ```agda
@@ -354,15 +354,15 @@ PowerSet = (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
 <!--en-->
 ## Infinity
 
-One axiom remains, the one that forces a genuinely infinite set into existence. The **numerals** are the von Neumann naturals: `∅`, `∅ ⁺`, `(∅ ⁺) ⁺`, and so on. The axiom is stated about a chain `numeral : ℕ → S` given as data. The record will take the chain as a field, pinned down by two propositional equations phrased in raw membership and equality: the zeroth numeral has no members, and the members of a successor numeral are exactly the previous numeral and its members. By extensionality the two equations yield precisely `numeral zero ≡ ∅` and `numeral (suc n) ≡ numeral n ⁺`, so this is exactly as strong as defining the chain outright. What is gained is latitude: the equations never mention the empty set that the record derives, so a concrete model may present the chain in whatever form is most convenient to compute with on its carrier and discharge them without ever unfolding the description operator.
+One axiom remains, the one that forces a genuinely infinite set into existence. The **[numerals]{.term-intro #numeral}** are the von Neumann naturals: `∅`, `∅ ⁺`, `(∅ ⁺) ⁺`, and so on. The axiom is stated about a chain `numeral : ℕ → S` given as data. The record will take the chain as a field, pinned down by two propositional equations phrased in raw membership and equality: the zeroth numeral has no members, and the members of a successor numeral are exactly the previous numeral and its members. By extensionality the two equations yield precisely `numeral zero ≡ ∅` and `numeral (suc n) ≡ numeral n ⁺`, so this is exactly as strong as defining the chain outright. What is gained is latitude: the equations never mention the empty set that the record derives, so a concrete model may present the chain in whatever form is most convenient to compute with on its carrier and discharge them without ever unfolding the description operator.
 <!--zh-->
 ## 无穷
 
-只剩无穷公理，它要求一个真正无穷的集合存在。**数码**是冯·诺伊曼自然数：`∅`、`∅ ⁺`、`(∅ ⁺) ⁺`，如此继续。这条公理针对作为数据给出的数码链 `numeral : ℕ → S` 陈述。record 将把数码链作为字段，并用两条以裸元素与裸等词表述的命题方程确定它：第零个数码没有元素，后继数码的元素恰是前一个数码及其元素。由外延公理，这两条方程分别给出 `numeral zero ≡ ∅` 与 `numeral (suc n) ≡ numeral n ⁺`，所以其强度与直接定义数码链相同。方程不提及 record 派生出的空集，因此具体模型可以采用最便于载体计算的数码链定义，并在证明方程时避免展开摹状词算子。
+只剩无穷公理，它要求一个真正无穷的集合存在。**[数码]{.term-intro #numeral}**是冯·诺伊曼自然数：`∅`、`∅ ⁺`、`(∅ ⁺) ⁺`，如此继续。这条公理针对作为数据给出的数码链 `numeral : ℕ → S` 陈述。record 将把数码链作为字段，并用两条以裸元素与裸等词表述的命题方程确定它：第零个数码没有元素，后继数码的元素恰是前一个数码及其元素。由外延公理，这两条方程分别给出 `numeral zero ≡ ∅` 与 `numeral (suc n) ≡ numeral n ⁺`，所以其强度与直接定义数码链相同。方程不提及 record 派生出的空集，因此具体模型可以采用最便于载体计算的数码链定义，并在证明方程时避免展开摹状词算子。
 <!--ja-->
 ## 無限
 
-残る公理は一つ、真に無限な集合の存在を強制するものである。**数項**とはフォン・ノイマンの自然数、すなわち `∅`、`∅ ⁺`、`(∅ ⁺) ⁺`、… のことである。この公理は、データとして与えられた列 `numeral : ℕ → S` について述べられる。record はこの列をフィールドとして受け取り、生の所属と等号で述べた二つの命題的等式で固定する。第零の数項は要素をひとつももたず、後者の数項の要素はちょうど直前の数項とその要素である。外延性により、この二つの等式からそれぞれ `numeral zero ≡ ∅` と `numeral (suc n) ≡ numeral n ⁺` が正確に得られるので、列を直接定義するのとちょうど同じ強さである。得られるのは自由度である。等式は record が導く空集合をまったく言及しないため、具体的なモデルは台の上で計算に最も都合のよい形で列を提示し、確定記述の演算子を一切展開せずに等式を満たせる。
+残る公理は一つ、真に無限な集合の存在を強制するものである。**[数項]{.term-intro #numeral}**とはフォン・ノイマンの自然数、すなわち `∅`、`∅ ⁺`、`(∅ ⁺) ⁺`、… のことである。この公理は、データとして与えられた列 `numeral : ℕ → S` について述べられる。record はこの列をフィールドとして受け取り、生の所属と等号で述べた二つの命題的等式で固定する。第零の数項は要素をひとつももたず、後者の数項の要素はちょうど直前の数項とその要素である。外延性により、この二つの等式からそれぞれ `numeral zero ≡ ∅` と `numeral (suc n) ≡ numeral n ⁺` が正確に得られるので、列を直接定義するのとちょうど同じ強さである。得られるのは自由度である。等式は record が導く空集合をまったく言及しないため、具体的なモデルは台の上で計算に最も都合のよい形で列を提示し、確定記述の演算子を一切展開せずに等式を満たせる。
 <!--/-->
 
 <!--en-->
@@ -466,7 +466,7 @@ Every other axiom speaks either the object language or plain membership; foundat
 
 ## The derived operations
 
-Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} turns it into its specification; every specification below is literally one projection. The union of a pair gives binary union, and binary union gives the **successor** `a ⁺ = a ∪ {a}` (the pair of `a` with itself is the singleton): this is von Neumann's step from one set to the next, the step that the equations of the numeral chain describe.
+Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} turns it into its specification; every specification below is literally one projection. The union of a pair gives binary union, and binary union gives the **successor** `a ⁺ = a ∪ {a}` (the pair of `a` with itself is the [singleton]{.term-ref #singleton}): this is von Neumann's step from one set to the next, the step that the equations of the numeral chain describe.
 <!--zh-->
 ## 基础公理为何置于元层面
 
@@ -474,7 +474,7 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 
 ## 派生运算
 
-现在用 `℩` 把每个唯一存在实现为运算，并用 `℩-spec`{.Agda} 给出规格；下面每条规格都是一次投影。配对之并给出二元并，二元并又给出**后继** `a ⁺ = a ∪ {a}` (`a` 与自身的配对即单元素集)：这是从一个集合到下一个集合的冯·诺伊曼后继步骤，也是数码链的方程所描述的那一步。
+现在用 `℩` 把每个唯一存在实现为运算，并用 `℩-spec`{.Agda} 给出规格；下面每条规格都是一次投影。配对之并给出二元并，二元并又给出**后继** `a ⁺ = a ∪ {a}` (`a` 与自身的配对即[单元素集]{.term-ref #singleton})：这是从一个集合到下一个集合的冯·诺伊曼后继步骤，也是数码链的方程所描述的那一步。
 <!--ja-->
 ## 基礎の公理をメタレベルに置く理由
 
@@ -482,7 +482,7 @@ Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} t
 
 ## 公理から得られる演算
 
-いまや `℩` がそれぞれの一意存在を演算に変え、`℩-spec`{.Agda} がそれを仕様に変える。以下の仕様はすべて文字通り一つの射影である。対の和集合が二項の和集合を与え、二項の和集合から**後者** `a ⁺ = a ∪ {a}` が得られる (`a` と自分自身の対が一元集合である)。これは一つの集合から次の集合へ進むフォン・ノイマンの一歩であり、数項の列の等式が記述する一歩である。
+いまや `℩` がそれぞれの一意存在を演算に変え、`℩-spec`{.Agda} がそれを仕様に変える。以下の仕様はすべて文字通り一つの射影である。対の和集合が二項の和集合を与え、二項の和集合から**後者** `a ⁺ = a ∪ {a}` が得られる (`a` と自分自身の対が[一元集合]{.term-ref #singleton}である)。これは一つの集合から次の集合へ進むフォン・ノイマンの一歩であり、数項の列の等式が記述する一歩である。
 <!--/-->
 
 <!--en-->
@@ -616,7 +616,7 @@ The **axiom of choice** is taken in choice-set form: given a set `a` whose membe
 
 ## ZFC：選択公理による拡張
 
-**選択公理**は選択集合の形で採る。集合 `a` の要素が空でなく互いに素であるとき、`a` の各要素とちょうど一点で交わる集合が存在する、というものである。この形は所属と派生した共通部分だけで述べられる。他の定式化との同値性はモデル内部の数学であり、必要になるまで先送りする。層化存在量化 `∥_∥♯[_]`{.Agda} は、空でないこと、共有点の証拠、選択集合の存在をそれぞれ包む。したがって公理は存在を主張するが、証拠を大域的に選ばない。これを基礎の record のフィールドにせず独立した拡張として保つことで、ZF が証明することと選択公理が追加することの区別が保たれる。
+**選択公理**は選択集合の形で採る。集合 `a` の要素が空でなく互いに素であるとき、`a` の各要素とちょうど一点で交わる集合が存在する、というものである。この形は所属と派生した共通部分だけで述べられる。他の定式化との同値性はモデル内部の数学であり、必要になるまで先送りする。層化存在量化 `∥_∥♯[_]`{.Agda} は、空でないこと、共有点の証拠、選択集合の存在をそれぞれ包む。したがって公理は存在を主張するが、証人を大域的に選ばない。これを基礎の record のフィールドにせず独立した拡張として保つことで、ZF が証明することと選択公理が追加することの区別が保たれる。
 <!--/-->
 
 <!--en-->
@@ -640,7 +640,7 @@ The two hypotheses of `hasChoice` say that `a` is a family of nonempty, pairwise
 <!--zh-->
 `hasChoice` 的两条前提说 `a` 是由非空、两两不交的集合组成的族，各自按此处可用的读法理解。非空性用层化存在量化：对 `a` 的每个元素 `x`，**仅仅**存在其中的 `y`，即 `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]`，没有被选定的见证。两两不交同样如此：若 `a` 的两个元素 `x` 与 `y` **仅仅**共享一点 `z`，则 `x ≡ y` 在其外侧成立。注意不交前提的形状：其结论是宿主中的路径，正是共享点证据的层化存在量化在为它之外的相等供料。
 <!--ja-->
-`hasChoice` の二つの仮定は、`a` が空でなく互いに素な集合の族であることを、ここで使える読み方で述べる。空でないことは層化存在量化で述べられる。`a` の各要素 `x` に対してその中に `y` が**単に**存在する、つまり `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]` であり、選ばれた証拠はない。互いに素なことも同様である。`a` の二つの要素 `x` と `y` が点 `z` を**単に**共有するなら、`x ≡ y` はその外側で成る。素であるという前提の形に注意してほしい。その結論はホストのパスであり、共有点の証拠の層化存在量化こそが、その外側の相等に材料を供しているのである。
+`hasChoice` の二つの仮定は、`a` が空でなく互いに素な集合の族であることを、ここで使える読み方で述べる。空でないことは層化存在量化で述べられる。`a` の各要素 `x` に対してその中に `y` が**単に**存在する、つまり `∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]` であり、選ばれた証人はない。互いに素なことも同様である。`a` の二つの要素 `x` と `y` が点 `z` を**単に**共有するなら、`x ≡ y` はその外側で成る。素であるという前提の形に注意してほしい。その結論はホストのパスであり、共有点の証拠の層化存在量化こそが、その外側の相等に材料を供しているのである。
 <!--/-->
 
 ```agda

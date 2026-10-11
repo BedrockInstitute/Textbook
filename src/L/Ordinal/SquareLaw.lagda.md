@@ -969,15 +969,15 @@ open OnOrdinal public
 <!--en-->
 ## Finite indices
 
-The counting arguments that come later compare a set with the squares of finite numerals. For this the members of the numeral `# n`{.Agda} must be identified with the finite type `Fin n`{.Agda}. The module `FiniteBase`{.Agda} does that, packages a pair of elements of `Fin n`{.Agda} into a single element of `Fin (n · n)`{.Agda}, and proves a pigeonhole principle for types that contain images of finite types of every size.
+The counting arguments that come later compare a set with the squares of finite [numerals]{.term-ref #numeral}. For this the members of the [numeral]{.term-ref #numeral} `# n`{.Agda} must be identified with the finite type `Fin n`{.Agda}. The module `FiniteBase`{.Agda} does that, packages a pair of elements of `Fin n`{.Agda} into a single element of `Fin (n · n)`{.Agda}, and proves a pigeonhole principle for types that contain images of finite types of every size.
 <!--zh-->
 ## 有穷指标
 
-后面的计数论证把一个集合与有穷数码的平方作比较。为此必须把数码 `# n`{.Agda} 的元素与有穷类型 `Fin n`{.Agda} 等同起来。模块 `FiniteBase`{.Agda} 做这件事，把 `Fin n`{.Agda} 的一对元素打包成 `Fin (n · n)`{.Agda} 的单个元素，并对包含任意大小有穷类型的像的类型证明一个鸽笼原理。
+后面的计数论证把一个集合与有穷[数码]{.term-ref #numeral}的平方作比较。为此必须把[数码]{.term-ref #numeral} `# n`{.Agda} 的元素与有穷类型 `Fin n`{.Agda} 等同起来。模块 `FiniteBase`{.Agda} 做这件事，把 `Fin n`{.Agda} 的一对元素打包成 `Fin (n · n)`{.Agda} 的单个元素，并对包含任意大小有穷类型的像的类型证明一个鸽笼原理。
 <!--ja-->
 ## 有限の添字
 
-後の数え上げの議論は、集合を有限の数項の平方と比べる。そのためには、数項 `# n`{.Agda} の成員を有限型 `Fin n`{.Agda} と同一視しなければならない。モジュール `FiniteBase`{.Agda} はそれを行い、`Fin n`{.Agda} の要素の対を `Fin (n · n)`{.Agda} の一つの要素にまとめ、あらゆる大きさの有限型の像を含む型に対する鳩の巣原理を証明する。
+後の数え上げの議論は、集合を有限の[数項]{.term-ref #numeral}の平方と比べる。そのためには、[数項]{.term-ref #numeral} `# n`{.Agda} の成員を有限型 `Fin n`{.Agda} と同一視しなければならない。モジュール `FiniteBase`{.Agda} はそれを行い、`Fin n`{.Agda} の要素の対を `Fin (n · n)`{.Agda} の一つの要素にまとめ、あらゆる大きさの有限型の像を含む型に対する鳩の巣原理を証明する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -989,11 +989,11 @@ module FiniteBase where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Lemma** (`ω-mem→numeral`{.Agda}) A member of `ω`{.Agda} is merely a numeral. This is the elimination `ω→`{.Agda} of `ω`{.Agda}.
+**Lemma** (`ω-mem→numeral`{.Agda}) A member of `ω`{.Agda} is merely a [numeral]{.term-ref #numeral}. This is the elimination `ω→`{.Agda} of `ω`{.Agda}.
 <!--zh-->
-**引理** (`ω-mem→numeral`{.Agda}) `ω`{.Agda} 的元素仅仅是一个数码。这是 `ω`{.Agda} 的消去 `ω→`{.Agda}。
+**引理** (`ω-mem→numeral`{.Agda}) `ω`{.Agda} 的元素仅仅是一个[数码]{.term-ref #numeral}。这是 `ω`{.Agda} 的消去 `ω→`{.Agda}。
 <!--ja-->
-**補題** (`ω-mem→numeral`{.Agda}) `ω`{.Agda} の成員は単に数項である。これは `ω`{.Agda} の除去 `ω→`{.Agda} である。
+**補題** (`ω-mem→numeral`{.Agda}) `ω`{.Agda} の成員は単に[数項]{.term-ref #numeral}である。これは `ω`{.Agda} の除去 `ω→`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -1002,11 +1002,11 @@ module FiniteBase where
 ```
 
 <!--en-->
-**Construction** (`fromFin`{.Agda}) The numeral `# n`{.Agda} has the members `# k`{.Agda} for `k < n`{.Agda}, by `#mono`{.Agda}. The membership of `# k`{.Agda} in `# n`{.Agda} gives an index of the presentation `⟪ # n ⟫`{.Agda} without any truncation (`∈-asFiber`{.Agda}). So an element of `Fin n`{.Agda} determines an index.
+**Construction** (`fromFin`{.Agda}) The [numeral]{.term-ref #numeral} `# n`{.Agda} has the members `# k`{.Agda} for `k < n`{.Agda}, by `#mono`{.Agda}. The membership of `# k`{.Agda} in `# n`{.Agda} gives an index of the presentation `⟪ # n ⟫`{.Agda} without any truncation (`∈-asFiber`{.Agda}). So an element of `Fin n`{.Agda} determines an index.
 <!--zh-->
-**构造** (`fromFin`{.Agda}) 数码 `# n`{.Agda} 有成员 `# k`{.Agda} (`k < n`{.Agda})，这是 `#mono`{.Agda}。`# k`{.Agda} 属于 `# n`{.Agda} 的成员关系给出呈现 `⟪ # n ⟫`{.Agda} 的一个指标，而不需要任何截断 (`∈-asFiber`{.Agda})。于是 `Fin n`{.Agda} 的每个元素都决定一个指标。
+**构造** (`fromFin`{.Agda}) [数码]{.term-ref #numeral} `# n`{.Agda} 有成员 `# k`{.Agda} (`k < n`{.Agda})，这是 `#mono`{.Agda}。`# k`{.Agda} 属于 `# n`{.Agda} 的成员关系给出呈现 `⟪ # n ⟫`{.Agda} 的一个指标，而不需要任何截断 (`∈-asFiber`{.Agda})。于是 `Fin n`{.Agda} 的每个元素都决定一个指标。
 <!--ja-->
-**構成** (`fromFin`{.Agda}) 数項 `# n`{.Agda} は `k < n`{.Agda} となる `# k`{.Agda} を成員にもつ (`#mono`{.Agda})。`# k`{.Agda} が `# n`{.Agda} に属することから、切り詰めなしに提示 `⟪ # n ⟫`{.Agda} の添字が得られる (`∈-asFiber`{.Agda})。こうして `Fin n`{.Agda} の各要素が添字を一つ決める。
+**構成** (`fromFin`{.Agda}) [数項]{.term-ref #numeral} `# n`{.Agda} は `k < n`{.Agda} となる `# k`{.Agda} を成員にもつ (`#mono`{.Agda})。`# k`{.Agda} が `# n`{.Agda} に属することから、切り詰めなしに提示 `⟪ # n ⟫`{.Agda} の添字が得られる (`∈-asFiber`{.Agda})。こうして `Fin n`{.Agda} の各要素が添字を一つ決める。
 <!--/-->
 
 ```agda
@@ -1015,11 +1015,11 @@ module FiniteBase where
 ```
 
 <!--en-->
-**Lemma** (`fromFin-spec`{.Agda}) The index `fromFin n i`{.Agda} names the numeral `# k`{.Agda}, where `k`{.Agda} is the number of `i`{.Agda}. This is the second component of `∈-asFiber`{.Agda}.
+**Lemma** (`fromFin-spec`{.Agda}) The index `fromFin n i`{.Agda} names the [numeral]{.term-ref #numeral} `# k`{.Agda}, where `k`{.Agda} is the number of `i`{.Agda}. This is the second component of `∈-asFiber`{.Agda}.
 <!--zh-->
-**引理** (`fromFin-spec`{.Agda}) 指标 `fromFin n i`{.Agda} 命名数码 `# k`{.Agda}，其中 `k`{.Agda} 是 `i`{.Agda} 的数。这是 `∈-asFiber`{.Agda} 的第二个分量。
+**引理** (`fromFin-spec`{.Agda}) 指标 `fromFin n i`{.Agda} 命名[数码]{.term-ref #numeral} `# k`{.Agda}，其中 `k`{.Agda} 是 `i`{.Agda} 的数。这是 `∈-asFiber`{.Agda} 的第二个分量。
 <!--ja-->
-**補題** (`fromFin-spec`{.Agda}) 添字 `fromFin n i`{.Agda} は数項 `# k`{.Agda} を名指す。ここで `k`{.Agda} は `i`{.Agda} の数である。これは `∈-asFiber`{.Agda} の第二成分である。
+**補題** (`fromFin-spec`{.Agda}) 添字 `fromFin n i`{.Agda} は[数項]{.term-ref #numeral} `# k`{.Agda} を名指す。ここで `k`{.Agda} は `i`{.Agda} の数である。これは `∈-asFiber`{.Agda} の第二成分である。
 <!--/-->
 
 ```agda
@@ -1028,11 +1028,11 @@ module FiniteBase where
 ```
 
 <!--en-->
-**Lemma** (`fromFin-inj`{.Agda}) The map is injective. Equal indices name equal numerals, so by the injectivity of numerals `#-inj′`{.Agda} the numbers are equal. Two elements of `Fin n`{.Agda} with equal numbers are equal, since `≤`{.Agda} is a proposition (`Σ≡Prop`{.Agda} and `isProp≤`{.Agda}).
+**Lemma** (`fromFin-inj`{.Agda}) The map is injective. Equal indices name equal [numerals]{.term-ref #numeral}, so by the injectivity of [numerals]{.term-ref #numeral} `#-inj′`{.Agda} the numbers are equal. Two elements of `Fin n`{.Agda} with equal numbers are equal, since `≤`{.Agda} is a proposition (`Σ≡Prop`{.Agda} and `isProp≤`{.Agda}).
 <!--zh-->
-**引理** (`fromFin-inj`{.Agda}) 这个映射是单射。相等的指标命名相等的数码，所以由数码的单射性 `#-inj′`{.Agda}，两个数相等。`Fin n`{.Agda} 的两个元素，数相等则相等，因为 `≤`{.Agda} 是命题 (`Σ≡Prop`{.Agda} 与 `isProp≤`{.Agda})。
+**引理** (`fromFin-inj`{.Agda}) 这个映射是单射。相等的指标命名相等的[数码]{.term-ref #numeral}，所以由[数码]{.term-ref #numeral}的单射性 `#-inj′`{.Agda}，两个数相等。`Fin n`{.Agda} 的两个元素，数相等则相等，因为 `≤`{.Agda} 是命题 (`Σ≡Prop`{.Agda} 与 `isProp≤`{.Agda})。
 <!--ja-->
-**補題** (`fromFin-inj`{.Agda}) この写像は単射である。等しい添字は等しい数項を名指すので、数項の単射性 `#-inj′`{.Agda} により数が等しい。`≤`{.Agda} は命題なので、数が等しい `Fin n`{.Agda} の二つの要素は等しい (`Σ≡Prop`{.Agda} と `isProp≤`{.Agda})。
+**補題** (`fromFin-inj`{.Agda}) この写像は単射である。等しい添字は等しい[数項]{.term-ref #numeral}を名指すので、[数項]{.term-ref #numeral}の単射性 `#-inj′`{.Agda} により数が等しい。`≤`{.Agda} は命題なので、数が等しい `Fin n`{.Agda} の二つの要素は等しい (`Σ≡Prop`{.Agda} と `isProp≤`{.Agda})。
 <!--/-->
 
 ```agda
@@ -1056,11 +1056,11 @@ module FiniteBase where
 ```
 
 <!--en-->
-Given such a `k`{.Agda}, the index named by `fromFin n`{.Agda} at `k`{.Agda} and the original index name the same numeral, so they are equal by the injectivity `↪-inj`{.Agda} of the naming function.
+Given such a `k`{.Agda}, the index named by `fromFin n`{.Agda} at `k`{.Agda} and the original index name the same [numeral]{.term-ref #numeral}, so they are equal by the injectivity `↪-inj`{.Agda} of the naming function.
 <!--zh-->
-给定这样的 `k`{.Agda}，`fromFin n`{.Agda} 在 `k`{.Agda} 处的指标与原来的指标命名同一个数码，所以由命名函数的单射性 `↪-inj`{.Agda} 它们相等。
+给定这样的 `k`{.Agda}，`fromFin n`{.Agda} 在 `k`{.Agda} 处的指标与原来的指标命名同一个[数码]{.term-ref #numeral}，所以由命名函数的单射性 `↪-inj`{.Agda} 它们相等。
 <!--ja-->
-そのような `k`{.Agda} が与えられたとき、`fromFin n`{.Agda} の `k`{.Agda} における添字と元の添字は同じ数項を名指すので、名指しの関数の単射性 `↪-inj`{.Agda} により等しい。
+そのような `k`{.Agda} が与えられたとき、`fromFin n`{.Agda} の `k`{.Agda} における添字と元の添字は同じ[数項]{.term-ref #numeral}を名指すので、名指しの関数の単射性 `↪-inj`{.Agda} により等しい。
 <!--/-->
 
 ```agda
@@ -1189,7 +1189,7 @@ The definition splits `k < suc N`{.Agda} by `<-split`{.Agda}, into `k < N`{.Agda
 <!--zh-->
 定义由 `<-split`{.Agda} 把 `k < suc N`{.Agda} 分成 `k < N`{.Agda} 与 `k`{.Agda} 等于 `N`{.Agda}。第一种情形用 `N`{.Agda} 以下的选取，界的证明作相应调整，这无关紧要，因为 `≤`{.Agda} 是命题。第二种情形把最顶端的元素沿等式传输。
 <!--ja-->
-定義は `<-split`{.Agda} により `k < suc N`{.Agda} を `k < N`{.Agda} と `k`{.Agda} が `N`{.Agda} に等しい場合に分ける。前者では `N`{.Agda} 未満の選択を、上限の証明を調整して使う。`≤`{.Agda} は命題なのでこれは問題にならない。後者では最上段の要素を等式に沿って輸送する。
+定義は `<-split`{.Agda} により `k < suc N`{.Agda} を `k < N`{.Agda} と `k`{.Agda} が `N`{.Agda} に等しい場合に分ける。第一の場合は `N`{.Agda} 未満の選択を、上限の証明を調整して使う。`≤`{.Agda} は命題なのでこれは問題にならない。第二の場合は最上段の要素を等式に沿って輸送する。
 <!--/-->
 
 ```agda

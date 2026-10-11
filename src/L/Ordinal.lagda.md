@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter shows that the empty set, successors and unions of small families of ordinals are ordinals (`∅-ord`{.Agda}, `suc-ord`{.Agda}, `setUnion-ord`{.Agda}), and that every small family of ordinals lies below a single ordinal, `boundingOrd`{.Agda}. It also shows that the numerals and `ω`{.Agda} are ordinals, and reads the order of the natural numbers back from membership between numerals. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter shows that the empty set, successors and unions of small families of ordinals are ordinals (`∅-ord`{.Agda}, `suc-ord`{.Agda}, `setUnion-ord`{.Agda}), and that every small family of ordinals lies below a single ordinal, `boundingOrd`{.Agda}. It also shows that the [numerals]{.term-ref #numeral} and `ω`{.Agda} are ordinals, and reads the order of the natural numbers back from membership between [numerals]{.term-ref #numeral}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章证明空集、序数的后继以及小序数族的并都是序数 (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})，并证明每个小的序数族都落在同一个序数之下，即 `boundingOrd`{.Agda}。本章还证明数码与 `ω`{.Agda} 都是序数，并从数码之间的成员关系读回自然数的序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章证明空集、序数的后继以及小序数族的并都是序数 (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})，并证明每个小的序数族都落在同一个序数之下，即 `boundingOrd`{.Agda}。本章还证明[数码]{.term-ref #numeral}与 `ω`{.Agda} 都是序数，并从[数码]{.term-ref #numeral}之间的成员关系读回自然数的序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は、空集合、順序数の後者、および小さい順序数の族の和集合が順序数であること (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda}) と、小さい順序数の族がすべて一つの順序数の下にあること `boundingOrd`{.Agda} を示す。数項と `ω`{.Agda} が順序数であることも示し、数項の間の帰属関係から自然数の順序を読み戻す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、空集合、順序数の後者、および小さい順序数の族の和集合が順序数であること (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda}) と、小さい順序数の族がすべて一つの順序数の下にあること `boundingOrd`{.Agda} を示す。[数項]{.term-ref #numeral}と `ω`{.Agda} が順序数であることも示し、[数項]{.term-ref #numeral}の間の帰属関係から自然数の順序を読み戻す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -61,11 +61,11 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Indices of numerals are compared in the order of the natural numbers. We use the strict order `_<_`{.Agda}, the step `≤-suc`{.Agda}, and the trichotomy `_≟_`{.Agda} with its three outcomes `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}, in the last section.
+Indices of [numerals]{.term-ref #numeral} are compared in the order of the natural numbers. We use the strict order `_<_`{.Agda}, the step `≤-suc`{.Agda}, and the trichotomy `_≟_`{.Agda} with its three outcomes `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}, in the last section.
 <!--zh-->
-数码的序号按自然数的序比较。我们在最后一节中使用严格序 `_<_`{.Agda}、一步 `≤-suc`{.Agda}，以及带有三种结果 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} 的三歧比较 `_≟_`{.Agda}。
+[数码]{.term-ref #numeral}的序号按自然数的序比较。我们在最后一节中使用严格序 `_<_`{.Agda}、一步 `≤-suc`{.Agda}，以及带有三种结果 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} 的三歧比较 `_≟_`{.Agda}。
 <!--ja-->
-数項の添字は自然数の順序で比べる。最後の節で、狭義の順序 `_<_`{.Agda}、一歩 `≤-suc`{.Agda}、そして三つの結果 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} をもつ三分律 `_≟_`{.Agda} を使う。
+[数項]{.term-ref #numeral}の添字は自然数の順序で比べる。最後の節で、狭義の順序 `_<_`{.Agda}、一歩 `≤-suc`{.Agda}、そして三つの結果 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} をもつ三分律 `_≟_`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -299,19 +299,19 @@ The result `r`{.Agda} of `boundingOrd`{.Agda} supplies the bound, its ordinality
 <!--en-->
 ## Finite ordinals and ω
 
-The numerals and the set `ω`{.Agda} of natural numbers are built from the empty set, successors and unions, so they are ordinals. We first record that the members of an ordinal are ordinals.
+The [numerals]{.term-ref #numeral} and the set `ω`{.Agda} of natural numbers are built from the empty set, successors and unions, so they are ordinals. We first record that the members of an ordinal are ordinals.
 
 **Lemma** (`mem-ord`{.Agda}) A member `x`{.Agda} of an ordinal `A`{.Agda} is an ordinal. It is transitive by the second component of `A`{.Agda}. A member `y`{.Agda} of `x`{.Agda} belongs to `A`{.Agda} by the transitivity `Atr`{.Agda}, so `y`{.Agda} is transitive as well.
 <!--zh-->
 ## 有限序数与 ω
 
-数码与自然数集 `ω`{.Agda} 由空集、后继与并构造，所以它们是序数。我们先记下：序数的成员是序数。
+[数码]{.term-ref #numeral}与自然数集 `ω`{.Agda} 由空集、后继与并构造，所以它们是序数。我们先记下：序数的成员是序数。
 
 **引理** (`mem-ord`{.Agda}) 序数 `A`{.Agda} 的成员 `x`{.Agda} 是序数。它由 `A`{.Agda} 的第二分量是传递的。`x`{.Agda} 的成员 `y`{.Agda} 由传递性 `Atr`{.Agda} 属于 `A`{.Agda}，所以 `y`{.Agda} 也是传递的。
 <!--ja-->
 ## 有限順序数と ω
 
-数項と自然数の集合 `ω`{.Agda} は、空集合、後者、和集合から作られるので、順序数である。まず、順序数の成員が順序数であることを記しておく。
+[数項]{.term-ref #numeral}と自然数の集合 `ω`{.Agda} は、空集合、後者、和集合から作られるので、順序数である。まず、順序数の成員が順序数であることを記しておく。
 
 **補題** (`mem-ord`{.Agda}) 順序数 `A`{.Agda} の成員 `x`{.Agda} は順序数である。`x`{.Agda} は `A`{.Agda} の第二成分により推移的である。`x`{.Agda} の成員 `y`{.Agda} は推移性 `Atr`{.Agda} により `A`{.Agda} に属するので、`y`{.Agda} も推移的である。
 <!--/-->
@@ -323,11 +323,11 @@ mem-ord {A} (Atr , Amem) x x∈A =
 ```
 
 <!--en-->
-**Lemma** (`numeral-ord`{.Agda}) Every numeral is an ordinal, by induction on the index: `# 0`{.Agda} is `∅`{.Agda}, an ordinal by `∅-ord`{.Agda}, and `# (suc n)`{.Agda} is a successor, an ordinal by `suc-ord`{.Agda}.
+**Lemma** (`numeral-ord`{.Agda}) Every [numeral]{.term-ref #numeral} is an ordinal, by induction on the index: `# 0`{.Agda} is `∅`{.Agda}, an ordinal by `∅-ord`{.Agda}, and `# (suc n)`{.Agda} is a successor, an ordinal by `suc-ord`{.Agda}.
 <!--zh-->
-**引理** (`numeral-ord`{.Agda}) 每个数码都是序数，对序号归纳：`# 0`{.Agda} 是 `∅`{.Agda}，由 `∅-ord`{.Agda} 是序数；`# (suc n)`{.Agda} 是后继，由 `suc-ord`{.Agda} 是序数。
+**引理** (`numeral-ord`{.Agda}) 每个[数码]{.term-ref #numeral}都是序数，对序号归纳：`# 0`{.Agda} 是 `∅`{.Agda}，由 `∅-ord`{.Agda} 是序数；`# (suc n)`{.Agda} 是后继，由 `suc-ord`{.Agda} 是序数。
 <!--ja-->
-**補題** (`numeral-ord`{.Agda}) どの数項も順序数である。添字についての帰納法による。`# 0`{.Agda} は `∅`{.Agda} で `∅-ord`{.Agda} により順序数であり、`# (suc n)`{.Agda} は後者で `suc-ord`{.Agda} により順序数である。
+**補題** (`numeral-ord`{.Agda}) どの[数項]{.term-ref #numeral}も順序数である。添字についての帰納法による。`# 0`{.Agda} は `∅`{.Agda} で `∅-ord`{.Agda} により順序数であり、`# (suc n)`{.Agda} は後者で `suc-ord`{.Agda} により順序数である。
 <!--/-->
 
 ```agda
@@ -337,11 +337,11 @@ numeral-ord (suc n) = suc-ord (numeral-ord n)
 ```
 
 <!--en-->
-**Lemma** (`#∈ω`{.Agda}) Each numeral belongs to `ω`{.Agda}, which is `#-in-ω`{.Agda} under the name used here.
+**Lemma** (`#∈ω`{.Agda}) Each [numeral]{.term-ref #numeral} belongs to `ω`{.Agda}, which is `#-in-ω`{.Agda} under the name used here.
 <!--zh-->
-**引理** (`#∈ω`{.Agda}) 每个数码都属于 `ω`{.Agda}，这就是 `#-in-ω`{.Agda}，只是在此处换了名字。
+**引理** (`#∈ω`{.Agda}) 每个[数码]{.term-ref #numeral}都属于 `ω`{.Agda}，这就是 `#-in-ω`{.Agda}，只是在此处换了名字。
 <!--ja-->
-**補題** (`#∈ω`{.Agda}) 各数項は `ω`{.Agda} に属する。これはここで使う名前での `#-in-ω`{.Agda} である。
+**補題** (`#∈ω`{.Agda}) 各[数項]{.term-ref #numeral}は `ω`{.Agda} に属する。これはここで使う名前での `#-in-ω`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -350,11 +350,11 @@ numeral-ord (suc n) = suc-ord (numeral-ord n)
 ```
 
 <!--en-->
-**Lemma** (`numeral-mem`{.Agda}) A member of a numeral belongs to `ω`{.Agda}. The proof is by induction on the numeral. Nothing belongs to `# 0`{.Agda}.
+**Lemma** (`numeral-mem`{.Agda}) A member of a [numeral]{.term-ref #numeral} belongs to `ω`{.Agda}. The proof is by induction on the [numeral]{.term-ref #numeral}. Nothing belongs to `# 0`{.Agda}.
 <!--zh-->
-**引理** (`numeral-mem`{.Agda}) 数码的成员属于 `ω`{.Agda}。证明对数码归纳。没有任何东西属于 `# 0`{.Agda}。
+**引理** (`numeral-mem`{.Agda}) [数码]{.term-ref #numeral}的成员属于 `ω`{.Agda}。证明对[数码]{.term-ref #numeral}归纳。没有任何东西属于 `# 0`{.Agda}。
 <!--ja-->
-**補題** (`numeral-mem`{.Agda}) 数項の成員は `ω`{.Agda} に属する。証明は数項についての帰納法による。`# 0`{.Agda} には何も属さない。
+**補題** (`numeral-mem`{.Agda}) [数項]{.term-ref #numeral}の成員は `ω`{.Agda} に属する。証明は[数項]{.term-ref #numeral}についての帰納法による。`# 0`{.Agda} には何も属さない。
 <!--/-->
 
 ```agda
@@ -367,7 +367,7 @@ A member of `# (suc k)`{.Agda} belongs to `# k`{.Agda} or equals `# k`{.Agda}, b
 <!--zh-->
 `# (suc k)`{.Agda} 的成员由 `∈sucV→`{.Agda} 属于 `# k`{.Agda} 或等于 `# k`{.Agda}。目标是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化。第一种情形用归纳假设，第二种情形传输后用 `#∈ω`{.Agda}。
 <!--ja-->
-`# (suc k)`{.Agda} の成員は、`∈sucV→`{.Agda} により `# k`{.Agda} に属するか `# k`{.Agda} に等しい。目標は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去する。前者の場合は帰納法の仮定を使い、後者の場合は輸送した後で `#∈ω`{.Agda} を使う。
+`# (suc k)`{.Agda} の成員は、`∈sucV→`{.Agda} により `# k`{.Agda} に属するか `# k`{.Agda} に等しい。目標は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去する。第一の場合は帰納法の仮定を使い、第二の場合は輸送した後で `#∈ω`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -378,11 +378,11 @@ numeral-mem (suc k) y y∈ = rec♯ ((y ∈ˢ ω) .fst) ((y ∈ˢ ω) .snd)
 ```
 
 <!--en-->
-**Lemma** (`ω-mem-ord`{.Agda}) A member of `ω`{.Agda} is an ordinal. By `ω→`{.Agda} it is merely a numeral. The goal `IsOrd y`{.Agda} is null by `nullIsOrd`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential, and a numeral is an ordinal by `numeral-ord`{.Agda}.
+**Lemma** (`ω-mem-ord`{.Agda}) A member of `ω`{.Agda} is an ordinal. By `ω→`{.Agda} it is merely a [numeral]{.term-ref #numeral}. The goal `IsOrd y`{.Agda} is null by `nullIsOrd`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential, and a [numeral]{.term-ref #numeral} is an ordinal by `numeral-ord`{.Agda}.
 <!--zh-->
-**引理** (`ω-mem-ord`{.Agda}) `ω`{.Agda} 的成员是序数。由 `ω→`{.Agda}，它仅仅是某个数码。目标 `IsOrd y`{.Agda} 由 `nullIsOrd`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化，而数码由 `numeral-ord`{.Agda} 是序数。
+**引理** (`ω-mem-ord`{.Agda}) `ω`{.Agda} 的成员是序数。由 `ω→`{.Agda}，它仅仅是某个[数码]{.term-ref #numeral}。目标 `IsOrd y`{.Agda} 由 `nullIsOrd`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化，而[数码]{.term-ref #numeral}由 `numeral-ord`{.Agda} 是序数。
 <!--ja-->
-**補題** (`ω-mem-ord`{.Agda}) `ω`{.Agda} の成員は順序数である。`ω→`{.Agda} により、それは単にある数項である。目標 `IsOrd y`{.Agda} は `nullIsOrd`{.Agda} により零化命題なので、`rec♯`{.Agda} が層化存在量化を除去し、数項は `numeral-ord`{.Agda} により順序数である。
+**補題** (`ω-mem-ord`{.Agda}) `ω`{.Agda} の成員は順序数である。`ω→`{.Agda} により、それは単にある[数項]{.term-ref #numeral}である。目標 `IsOrd y`{.Agda} は `nullIsOrd`{.Agda} により零化命題なので、`rec♯`{.Agda} が層化存在量化を除去し、[数項]{.term-ref #numeral}は `numeral-ord`{.Agda} により順序数である。
 <!--/-->
 
 ```agda
@@ -408,11 +408,11 @@ numeral-mem (suc k) y y∈ = rec♯ ((y ∈ˢ ω) .fst) ((y ∈ˢ ω) .snd)
 ```
 
 <!--en-->
-By `ω→`{.Agda}, `x`{.Agda} is merely a numeral `# k`{.Agda}. The goal is null, so `rec♯`{.Agda} eliminates the sheaf existential, and `y`{.Agda} belongs to `# k`{.Agda} after transport, hence to `ω`{.Agda} by `numeral-mem`{.Agda}.
+By `ω→`{.Agda}, `x`{.Agda} is merely a [numeral]{.term-ref #numeral} `# k`{.Agda}. The goal is null, so `rec♯`{.Agda} eliminates the sheaf existential, and `y`{.Agda} belongs to `# k`{.Agda} after transport, hence to `ω`{.Agda} by `numeral-mem`{.Agda}.
 <!--zh-->
-由 `ω→`{.Agda}，`x`{.Agda} 仅仅是某个数码 `# k`{.Agda}。目标是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化，`y`{.Agda} 经传输属于 `# k`{.Agda}，因而由 `numeral-mem`{.Agda} 属于 `ω`{.Agda}。
+由 `ω→`{.Agda}，`x`{.Agda} 仅仅是某个[数码]{.term-ref #numeral} `# k`{.Agda}。目标是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化，`y`{.Agda} 经传输属于 `# k`{.Agda}，因而由 `numeral-mem`{.Agda} 属于 `ω`{.Agda}。
 <!--ja-->
-`ω→`{.Agda} により、`x`{.Agda} は単にある数項 `# k`{.Agda} である。目標は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去し、`y`{.Agda} は輸送によって `# k`{.Agda} に属し、したがって `numeral-mem`{.Agda} により `ω`{.Agda} に属する。
+`ω→`{.Agda} により、`x`{.Agda} は単にある[数項]{.term-ref #numeral} `# k`{.Agda} である。目標は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去し、`y`{.Agda} は輸送によって `# k`{.Agda} に属し、したがって `numeral-mem`{.Agda} により `ω`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -422,23 +422,23 @@ By `ω→`{.Agda}, `x`{.Agda} is merely a numeral `# k`{.Agda}. The goal is null
 ```
 
 <!--en-->
-## Membership between numerals
+## Membership between [numerals]{.term-ref #numeral}
 
-Membership between numerals reflects the order of the indices. Smaller numerals belong to larger ones by `#mono`{.Agda}, and the converse is read off from the members of a numeral.
+Membership between [numerals]{.term-ref #numeral} reflects the order of the indices. Smaller [numerals]{.term-ref #numeral} belong to larger ones by `#mono`{.Agda}, and the converse is read off from the members of a [numeral]{.term-ref #numeral}.
 
-**Lemma** (`∈#-elim`{.Agda}) A member of the numeral `# n`{.Agda} is merely a numeral `# m`{.Agda} with `m < n`{.Agda}. The proof is by induction on `n`{.Agda}, and nothing belongs to `# 0`{.Agda}.
+**Lemma** (`∈#-elim`{.Agda}) A member of the [numeral]{.term-ref #numeral} `# n`{.Agda} is merely a [numeral]{.term-ref #numeral} `# m`{.Agda} with `m < n`{.Agda}. The proof is by induction on `n`{.Agda}, and nothing belongs to `# 0`{.Agda}.
 <!--zh-->
-## 数码之间的成员关系
+## [数码]{.term-ref #numeral}之间的成员关系
 
-数码之间的成员关系反映序号的次序。由 `#mono`{.Agda}，较小的数码属于较大的数码，反方向则从数码的成员读出。
+[数码]{.term-ref #numeral}之间的成员关系反映序号的次序。由 `#mono`{.Agda}，较小的[数码]{.term-ref #numeral}属于较大的[数码]{.term-ref #numeral}，反方向则从[数码]{.term-ref #numeral}的成员读出。
 
-**引理** (`∈#-elim`{.Agda}) 数码 `# n`{.Agda} 的成员仅仅是某个满足 `m < n`{.Agda} 的数码 `# m`{.Agda}。证明对 `n`{.Agda} 归纳，没有任何东西属于 `# 0`{.Agda}。
+**引理** (`∈#-elim`{.Agda}) [数码]{.term-ref #numeral} `# n`{.Agda} 的成员仅仅是某个满足 `m < n`{.Agda} 的[数码]{.term-ref #numeral} `# m`{.Agda}。证明对 `n`{.Agda} 归纳，没有任何东西属于 `# 0`{.Agda}。
 <!--ja-->
-## 数項の間の帰属関係
+## [数項]{.term-ref #numeral}の間の帰属関係
 
-数項の間の帰属関係は、添字の順序を反映する。小さい数項は `#mono`{.Agda} により大きい数項に属し、逆向きは数項の成員から読み取る。
+[数項]{.term-ref #numeral}の間の帰属関係は、添字の順序を反映する。小さい[数項]{.term-ref #numeral}は `#mono`{.Agda} により大きい[数項]{.term-ref #numeral}に属し、逆向きは[数項]{.term-ref #numeral}の成員から読み取る。
 
-**補題** (`∈#-elim`{.Agda}) 数項 `# n`{.Agda} の成員は、単に `m < n`{.Agda} を満たすある数項 `# m`{.Agda} である。証明は `n`{.Agda} についての帰納法による。`# 0`{.Agda} には何も属さない。
+**補題** (`∈#-elim`{.Agda}) [数項]{.term-ref #numeral} `# n`{.Agda} の成員は、単に `m < n`{.Agda} を満たすある[数項]{.term-ref #numeral} `# m`{.Agda} である。証明は `n`{.Agda} についての帰納法による。`# 0`{.Agda} には何も属さない。
 <!--/-->
 
 ```agda
@@ -452,7 +452,7 @@ A member of `# (suc n)`{.Agda} belongs to `# n`{.Agda} or equals `# n`{.Agda}. T
 <!--zh-->
 `# (suc n)`{.Agda} 的成员属于 `# n`{.Agda} 或等于 `# n`{.Agda}。目标是层化存在量化，由 `null∥∥♯`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 消去 `∈sucV→`{.Agda} 给出的层化存在量化。第一种情形，归纳假设给出 `m < n`{.Agda}，`≤-suc`{.Agda} 给出 `m < suc n`{.Agda}。第二种情形，`m`{.Agda} 就是 `n`{.Agda}，`n < suc n`{.Agda} 由序对 `0 , refl`{.Agda} 成立。
 <!--ja-->
-`# (suc n)`{.Agda} の成員は `# n`{.Agda} に属するか `# n`{.Agda} に等しい。目標は層化存在量化で、`null∥∥♯`{.Agda} により零化命題なので、`rec♯`{.Agda} が `∈sucV→`{.Agda} の与える層化存在量化を除去する。前者の場合、帰納法の仮定が `m < n`{.Agda} を与え、`≤-suc`{.Agda} が `m < suc n`{.Agda} を与える。後者の場合、`m`{.Agda} は `n`{.Agda} であり、`n < suc n`{.Agda} は対 `0 , refl`{.Agda} で成り立つ。
+`# (suc n)`{.Agda} の成員は `# n`{.Agda} に属するか `# n`{.Agda} に等しい。目標は層化存在量化で、`null∥∥♯`{.Agda} により零化命題なので、`rec♯`{.Agda} が `∈sucV→`{.Agda} の与える層化存在量化を除去する。第一の場合、帰納法の仮定が `m < n`{.Agda} を与え、`≤-suc`{.Agda} が `m < suc n`{.Agda} を与える。第二の場合、`m`{.Agda} は `n`{.Agda} であり、`n < suc n`{.Agda} は対 `0 , refl`{.Agda} で成り立つ。
 <!--/-->
 
 ```agda
@@ -463,11 +463,11 @@ A member of `# (suc n)`{.Agda} belongs to `# n`{.Agda} or equals `# n`{.Agda}. T
 ```
 
 <!--en-->
-**Lemma** (`#∈#-elim`{.Agda}) If the numeral `# a`{.Agda} belongs to `# b`{.Agda}, then `a < b`{.Agda}. We compare `a`{.Agda} and `b`{.Agda} by trichotomy.
+**Lemma** (`#∈#-elim`{.Agda}) If the [numeral]{.term-ref #numeral} `# a`{.Agda} belongs to `# b`{.Agda}, then `a < b`{.Agda}. We compare `a`{.Agda} and `b`{.Agda} by trichotomy.
 <!--zh-->
-**引理** (`#∈#-elim`{.Agda}) 若数码 `# a`{.Agda} 属于 `# b`{.Agda}，则 `a < b`{.Agda}。我们用三分律比较 `a`{.Agda} 与 `b`{.Agda}。
+**引理** (`#∈#-elim`{.Agda}) 若[数码]{.term-ref #numeral} `# a`{.Agda} 属于 `# b`{.Agda}，则 `a < b`{.Agda}。我们用三分律比较 `a`{.Agda} 与 `b`{.Agda}。
 <!--ja-->
-**補題** (`#∈#-elim`{.Agda}) 数項 `# a`{.Agda} が `# b`{.Agda} に属するなら `a < b`{.Agda} である。`a`{.Agda} と `b`{.Agda} を三分律で比べる。
+**補題** (`#∈#-elim`{.Agda}) [数項]{.term-ref #numeral} `# a`{.Agda} が `# b`{.Agda} に属するなら `a < b`{.Agda} である。`a`{.Agda} と `b`{.Agda} を三分律で比べる。
 <!--/-->
 
 ```agda
@@ -494,13 +494,13 @@ If `a < b`{.Agda}, there is nothing to prove. If `a`{.Agda} equals `b`{.Agda}, t
 <!--en-->
 ## Recap
 
-The empty set (`∅-ord`{.Agda}), successors (`suc-ord`{.Agda}) and unions of small families (`setUnion-ord`{.Agda}) are ordinals, and every small family of ordinals lies below a single ordinal (`boundingOrd`{.Agda}, `bound2`{.Agda}). The members of an ordinal are ordinals (`mem-ord`{.Agda}), so the numerals (`numeral-ord`{.Agda}) and `ω`{.Agda} (`ω-ord`{.Agda}) are ordinals. Membership between numerals reflects the order of the indices (`∈#-elim`{.Agda}, `#∈#-elim`{.Agda}). Wherever a proof eliminates a sheaf existential, its target is a null proposition (`isTransVₚ`{.Agda}, `nullIsOrd`{.Agda}). Thus the closure properties on which bounding rests hold for the ordinals of the cumulative hierarchy.
+The empty set (`∅-ord`{.Agda}), successors (`suc-ord`{.Agda}) and unions of small families (`setUnion-ord`{.Agda}) are ordinals, and every small family of ordinals lies below a single ordinal (`boundingOrd`{.Agda}, `bound2`{.Agda}). The members of an ordinal are ordinals (`mem-ord`{.Agda}), so the [numerals]{.term-ref #numeral} (`numeral-ord`{.Agda}) and `ω`{.Agda} (`ω-ord`{.Agda}) are ordinals. Membership between [numerals]{.term-ref #numeral} reflects the order of the indices (`∈#-elim`{.Agda}, `#∈#-elim`{.Agda}). Wherever a proof eliminates a sheaf existential, its target is a null proposition (`isTransVₚ`{.Agda}, `nullIsOrd`{.Agda}). Thus the closure properties on which bounding rests hold for the ordinals of the cumulative hierarchy.
 <!--zh-->
 ## 小结
 
-空集 (`∅-ord`{.Agda})、后继 (`suc-ord`{.Agda}) 与小族之并 (`setUnion-ord`{.Agda}) 都是序数，每个小的序数族都落在同一个序数之下 (`boundingOrd`{.Agda}、`bound2`{.Agda})。序数的成员是序数 (`mem-ord`{.Agda})，所以数码 (`numeral-ord`{.Agda}) 与 `ω`{.Agda} (`ω-ord`{.Agda}) 是序数。数码之间的成员关系反映序号的次序 (`∈#-elim`{.Agda}、`#∈#-elim`{.Agda})。凡证明消去层化存在量化之处，目标都是零化命题 (`isTransVₚ`{.Agda}、`nullIsOrd`{.Agda})。因此，取界所依赖的封闭性质对累积层级的序数成立。
+空集 (`∅-ord`{.Agda})、后继 (`suc-ord`{.Agda}) 与小族之并 (`setUnion-ord`{.Agda}) 都是序数，每个小的序数族都落在同一个序数之下 (`boundingOrd`{.Agda}、`bound2`{.Agda})。序数的成员是序数 (`mem-ord`{.Agda})，所以[数码]{.term-ref #numeral} (`numeral-ord`{.Agda}) 与 `ω`{.Agda} (`ω-ord`{.Agda}) 是序数。[数码]{.term-ref #numeral}之间的成员关系反映序号的次序 (`∈#-elim`{.Agda}、`#∈#-elim`{.Agda})。凡证明消去层化存在量化之处，目标都是零化命题 (`isTransVₚ`{.Agda}、`nullIsOrd`{.Agda})。因此，取界所依赖的封闭性质对累积层级的序数成立。
 <!--ja-->
 ## まとめ
 
-空集合 (`∅-ord`{.Agda})、後者 (`suc-ord`{.Agda})、小さな族の和集合 (`setUnion-ord`{.Agda}) は順序数であり、小さな順序数の族はすべて一つの順序数の下にある (`boundingOrd`{.Agda}、`bound2`{.Agda})。順序数の成員は順序数なので (`mem-ord`{.Agda})、数項 (`numeral-ord`{.Agda}) と `ω`{.Agda} (`ω-ord`{.Agda}) は順序数である。数項の間の帰属関係は添字の順序を反映する (`∈#-elim`{.Agda}、`#∈#-elim`{.Agda})。証明が層化存在量化を除去する箇所では、目標はいつも零化命題である (`isTransVₚ`{.Agda}、`nullIsOrd`{.Agda})。したがって、上界の構成が依拠する閉性は、累積階層の順序数について成り立つ。
+空集合 (`∅-ord`{.Agda})、後者 (`suc-ord`{.Agda})、小さな族の和集合 (`setUnion-ord`{.Agda}) は順序数であり、小さな順序数の族はすべて一つの順序数の下にある (`boundingOrd`{.Agda}、`bound2`{.Agda})。順序数の成員は順序数なので (`mem-ord`{.Agda})、[数項]{.term-ref #numeral} (`numeral-ord`{.Agda}) と `ω`{.Agda} (`ω-ord`{.Agda}) は順序数である。[数項]{.term-ref #numeral}の間の帰属関係は添字の順序を反映する (`∈#-elim`{.Agda}、`#∈#-elim`{.Agda})。証明が層化存在量化を除去する箇所では、目標はいつも零化命題である (`isTransVₚ`{.Agda}、`nullIsOrd`{.Agda})。したがって、上界の構成が依拠する閉性は、累積階層の順序数について成り立つ。
 <!--/-->

@@ -18,9 +18,9 @@ open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 <!--en-->
 This chapter turns the value relation of a recursion into a set. For a `Recursion`{.Agda}, the module `Graph`{.Agda} collects the ordered pairs of an input and its value into the set `F`{.Agda} (`F-in`{.Agda}, `F-out`{.Agda}), and recovers the coordinates of a pair from membership in it (`pair-out`{.Agda}), so that `F`{.Agda} is a function on the original domain. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章把递归的取值关系转化为集合。对 `Recursion`{.Agda}，模块 `Graph`{.Agda} 把输入与其值构成的有序对收集为集合 `F`{.Agda}(`F-in`{.Agda}、`F-out`{.Agda})，并由属于该集合恢复有序对的两个坐标 (`pair-out`{.Agda})，从而 `F`{.Agda} 是原论域上的函数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章把递归的取值关系转化为集合。对 `Recursion`{.Agda}，模块 `Graph`{.Agda} 把输入与其值构成的有序对收集为集合 `F`{.Agda}(`F-in`{.Agda}、`F-out`{.Agda})，并由属于该集合恢复有序对的两个坐标 (`pair-out`{.Agda})，从而 `F`{.Agda} 是原定义域上的函数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は再帰の値の関係を集合に変える。`Recursion`{.Agda} に対して、モジュール `Graph`{.Agda} は入力とその値の順序対を集合 `F`{.Agda} に集め (`F-in`{.Agda}、`F-out`{.Agda})、その集合への所属から順序対の座標を復元し (`pair-out`{.Agda})、こうして `F`{.Agda} は元の論域上の関数になる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は再帰の値の関係を集合に変える。`Recursion`{.Agda} に対して、モジュール `Graph`{.Agda} は入力とその値の順序対を集合 `F`{.Agda} に集め (`F-in`{.Agda}、`F-out`{.Agda})、その集合への所属から順序対の座標を復元し (`pair-out`{.Agda})、こうして `F`{.Agda} は元の定義域上の関数になる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
@@ -48,11 +48,11 @@ A recursion in the constructible universe gives a unique value at every point of
 <!--zh-->
 ## 在可构造宇宙中读取公式
 
-可构造宇宙中的递归在内部论域的每一点给出唯一取值，但取值关系还不是集合。集合论中的函数就是它的图，即输入与其输出的有序对所成的集合；本章从递归构造这个集合，并检验它具有函数应有的性质。递归的取值关系是一条含两个变元的公式，取值位于零号变元位置，输入位于一号变元位置，它在可构造宇宙中通过满足关系读出：`S`{.Agda} 的元素是可构造集合，来自 `L.Constructible`{.Agda} 的共用满足关系 `_⊨_`{.Agda} 取零化命题为值，`Ren`{.Agda} 则提供改名 `skip`{.Agda} 的读法 `⊨-skip`{.Agda}，使公式可以移到新的量词之下。
+可构造宇宙中的递归在内部定义域的每一点给出唯一取值，但取值关系还不是集合。集合论中的函数就是它的图，即输入与其输出的有序对所成的集合；本章从递归构造这个集合，并检验它具有函数应有的性质。递归的取值关系是一条含两个变元的公式，取值位于零号变元位置，输入位于一号变元位置，它在可构造宇宙中通过满足关系读出：`S`{.Agda} 的元素是可构造集合，来自 `L.Constructible`{.Agda} 的共用满足关系 `_⊨_`{.Agda} 取零化命题为值，`Ren`{.Agda} 则提供改名 `skip`{.Agda} 的读法 `⊨-skip`{.Agda}，使公式可以移到新的量词之下。
 <!--ja-->
 ## 構成可能宇宙で論理式を読む
 
-構成可能宇宙の再帰は内部の論域の各点で一意な値を与えるが、値の関係はまだ集合ではない。集合論では関数はそのグラフ、すなわち入力とその出力の順序対の集合であり、本章は再帰からこの集合を作り、それが関数に期待される性質をもつことを確かめる。再帰の値の関係は二つの変数をもつ論理式で、値が変数位置 0、入力が変数位置 1 にある。それは構成可能宇宙で充足関係によって読まれる。`S`{.Agda} の要素は構成可能集合であり、`L.Constructible`{.Agda} から来る共有の充足関係 `_⊨_`{.Agda} は零化命題を値にとり、`Ren`{.Agda} は論理式を新しい量化子の下へ移すための改名 `skip`{.Agda} の読み `⊨-skip`{.Agda} を与える。
+構成可能宇宙の再帰は内部の定義域の各点で一意な値を与えるが、値の関係はまだ集合ではない。集合論では関数はそのグラフ、すなわち入力とその出力の順序対の集合であり、本章は再帰からこの集合を作り、それが関数に期待される性質をもつことを確かめる。再帰の値の関係は二つの変数をもつ論理式で、値が変数位置 0、入力が変数位置 1 にある。それは構成可能宇宙で充足関係によって読まれる。`S`{.Agda} の要素は構成可能集合であり、`L.Constructible`{.Agda} から来る共有の充足関係 `_⊨_`{.Agda} は零化命題を値にとり、`Ren`{.Agda} は論理式を新しい量化子の下へ移すための改名 `skip`{.Agda} の読み `⊨-skip`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -189,11 +189,11 @@ From now on `R₀`{.Agda} is a fixed recursion: a domain `dom`{.Agda}, a value r
 <!--zh-->
 ## 递归与它的有序对
 
-此后 `R₀`{.Agda} 是一个固定的递归：一个论域 `dom`{.Agda}、一条取值关系 `graph`{.Agda}，以及一个证明 `funct`{.Agda}，说明论域中每个输入恰有一个取值。把 `PairFo`{.Agda} 作用于 `graph`{.Agda}，得到同一论域上的第二个递归 `R`{.Agda}，它在 `x`{.Agda} 处的取值是 `x`{.Agda} 与它在 `R₀`{.Agda} 下的取值所成的有序对。对 `R`{.Agda} 应用替换，就把这些有序对收集为集合 `F`{.Agda}。本模块余下的部分证明：`F`{.Agda} 含有 `R₀`{.Agda} 的那些有序对，且仅含这些；并且 `F`{.Agda} 是论域为 `dom`{.Agda} 的函数。
+此后 `R₀`{.Agda} 是一个固定的递归：一个定义域 `dom`{.Agda}、一条取值关系 `graph`{.Agda}，以及一个证明 `funct`{.Agda}，说明定义域中每个输入恰有一个取值。把 `PairFo`{.Agda} 作用于 `graph`{.Agda}，得到同一定义域上的第二个递归 `R`{.Agda}，它在 `x`{.Agda} 处的取值是 `x`{.Agda} 与它在 `R₀`{.Agda} 下的取值所成的有序对。对 `R`{.Agda} 应用替换，就把这些有序对收集为集合 `F`{.Agda}。本模块余下的部分证明：`F`{.Agda} 含有 `R₀`{.Agda} 的那些有序对，且仅含这些；并且 `F`{.Agda} 是定义域为 `dom`{.Agda} 的函数。
 <!--ja-->
 ## 再帰とその順序対
 
-以後 `R₀`{.Agda} は固定された再帰である。論域 `dom`{.Agda}、値の関係 `graph`{.Agda}、そして論域の各入力がちょうど一つの値をもつことの証明 `funct`{.Agda} からなる。`PairFo`{.Agda} を `graph`{.Agda} に適用すると、同じ論域上の第二の再帰 `R`{.Agda} が得られ、その `x`{.Agda} での値は `x`{.Agda} と `R₀`{.Agda} でのその値との順序対である。`R`{.Agda} に置換を適用すると、これらの順序対が集合 `F`{.Agda} に集められる。このモジュールの残りは、`F`{.Agda} が `R₀`{.Agda} の順序対を含み、それ以外を含まないこと、そして `F`{.Agda} が論域 `dom`{.Agda} をもつ関数であることを示す。
+以後 `R₀`{.Agda} は固定された再帰である。定義域 `dom`{.Agda}、値の関係 `graph`{.Agda}、そして定義域の各入力がちょうど一つの値をもつことの証明 `funct`{.Agda} からなる。`PairFo`{.Agda} を `graph`{.Agda} に適用すると、同じ定義域上の第二の再帰 `R`{.Agda} が得られ、その `x`{.Agda} での値は `x`{.Agda} と `R₀`{.Agda} でのその値との順序対である。`R`{.Agda} に置換を適用すると、これらの順序対が集合 `F`{.Agda} に集められる。このモジュールの残りは、`F`{.Agda} が `R₀`{.Agda} の順序対を含み、それ以外を含まないこと、そして `F`{.Agda} が定義域 `dom`{.Agda} をもつ関数であることを示す。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -207,9 +207,9 @@ module Graph (R₀ : Recursion) where
 <!--en-->
 The module `Of`{.Agda} exposes the data of a recursion together with its value function `val`{.Agda}, which takes the centre of the contractible type of values. We rename it `fn`{.Agda}. For an input `x`{.Agda} and a proof `m`{.Agda} that `x`{.Agda} lies in the domain, `fn x m`{.Agda} is the value of the recursion at `x`{.Agda}.
 <!--zh-->
-模块 `Of`{.Agda} 暴露递归的数据，以及它的取值函数 `val`{.Agda}，后者取值的可缩类型的中心。我们把它改名为 `fn`{.Agda}。对输入 `x`{.Agda} 和 `x`{.Agda} 属于论域的证明 `m`{.Agda}，`fn x m`{.Agda} 就是递归在 `x`{.Agda} 处的取值。
+模块 `Of`{.Agda} 暴露递归的数据，以及它的取值函数 `val`{.Agda}，后者取值的可缩类型的中心。我们把它改名为 `fn`{.Agda}。对输入 `x`{.Agda} 和 `x`{.Agda} 属于定义域的证明 `m`{.Agda}，`fn x m`{.Agda} 就是递归在 `x`{.Agda} 处的取值。
 <!--ja-->
-モジュール `Of`{.Agda} は再帰のデータと、値の可縮型の中心を取る値の関数 `val`{.Agda} を公開する。これを `fn`{.Agda} と改名する。入力 `x`{.Agda} と、`x`{.Agda} が論域に属することの証明 `m`{.Agda} に対して、`fn x m`{.Agda} は再帰の `x`{.Agda} での値である。
+モジュール `Of`{.Agda} は再帰のデータと、値の可縮型の中心を取る値の関数 `val`{.Agda} を公開する。これを `fn`{.Agda} と改名する。入力 `x`{.Agda} と、`x`{.Agda} が定義域に属することの証明 `m`{.Agda} に対して、`fn x m`{.Agda} は再帰の `x`{.Agda} での値である。
 <!--/-->
 
 ```agda
@@ -219,9 +219,9 @@ The module `Of`{.Agda} exposes the data of a recursion together with its value f
 <!--en-->
 **Definition** (`Mem`{.Agda}) The type `Mem x`{.Agda} says that `x`{.Agda} lies in the domain. It is the underlying type of the membership `x ∈ dom`{.Agda} in the hierarchy, and it lives one universe level above `ℓ`{.Agda}.
 <!--zh-->
-**定义** (`Mem`{.Agda}) 类型 `Mem x`{.Agda} 说 `x`{.Agda} 属于论域。它是[层级]{.term-ref #hierarchy}中成员关系 `x ∈ dom`{.Agda} 的底层类型，位于 `ℓ`{.Agda} 之上一个宇宙等级。
+**定义** (`Mem`{.Agda}) 类型 `Mem x`{.Agda} 说 `x`{.Agda} 属于定义域。它是[层级]{.term-ref #hierarchy}中成员关系 `x ∈ dom`{.Agda} 的底层类型，位于 `ℓ`{.Agda} 之上一个宇宙等级。
 <!--ja-->
-**定義** (`Mem`{.Agda}) 型 `Mem x`{.Agda} は `x`{.Agda} が論域に属することを述べる。これは階層での所属 `x ∈ dom`{.Agda} の基礎型であり、`ℓ`{.Agda} より一つ上の宇宙レベルにある。
+**定義** (`Mem`{.Agda}) 型 `Mem x`{.Agda} は `x`{.Agda} が定義域に属することを述べる。これは階層での所属 `x ∈ dom`{.Agda} の基礎型であり、`ℓ`{.Agda} より一つ上の宇宙レベルにある。
 <!--/-->
 
 ```agda
@@ -232,9 +232,9 @@ The module `Of`{.Agda} exposes the data of a recursion together with its value f
 <!--en-->
 **Fact** (`isPropMem`{.Agda}) Membership is proposition-valued, so `Mem x`{.Agda} is a proposition and any two proofs that `x`{.Agda} lies in the domain are equal. This is what lets `fn x m`{.Agda} ignore which proof `m`{.Agda} was used.
 <!--zh-->
-**事实** (`isPropMem`{.Agda}) 成员关系取值于命题，因此 `Mem x`{.Agda} 是命题，`x`{.Agda} 属于论域的任意两个证明都相等。正因如此，`fn x m`{.Agda} 不依赖所用的证明 `m`{.Agda}。
+**事实** (`isPropMem`{.Agda}) 成员关系取值于命题，因此 `Mem x`{.Agda} 是命题，`x`{.Agda} 属于定义域的任意两个证明都相等。正因如此，`fn x m`{.Agda} 不依赖所用的证明 `m`{.Agda}。
 <!--ja-->
-**事実** (`isPropMem`{.Agda}) 所属は命題値なので、`Mem x`{.Agda} は命題であり、`x`{.Agda} が論域に属することの任意の二つの証明は等しい。このため `fn x m`{.Agda} はどの証明 `m`{.Agda} を使うかによらない。
+**事実** (`isPropMem`{.Agda}) 所属は命題値なので、`Mem x`{.Agda} は命題であり、`x`{.Agda} が定義域に属することの任意の二つの証明は等しい。このため `fn x m`{.Agda} はどの証明 `m`{.Agda} を使うかによらない。
 <!--/-->
 
 ```agda
@@ -343,11 +343,11 @@ The new recursion has the same domain and the pair formula as its value relation
 <!--zh-->
 ## 收集函数图
 
-新递归具有同一个论域，并以有序对公式作为取值关系。在带有成员关系证明 `m`{.Agda} 的输入 `x`{.Agda} 处，中心是 `pairOf x m`{.Agda}：引理 `Fo.into`{.Agda} 说明它满足有序对公式，因为它的[底层]{.gloss}集合是 `x`{.Agda} 与 `fn x m`{.Agda} 的有序对，而 `fn x m`{.Agda} 由 `defines`{.Agda} 满足 `graph`{.Agda}。收缩把任意候选成员连同它的满足关系证明与这个中心比较。第一分量的相等就是 `uniq`{.Agda}，而满足关系的分量是命题，所以 `Σ≡Prop`{.Agda} 完成论证。
+新递归具有同一个定义域，并以有序对公式作为取值关系。在带有成员关系证明 `m`{.Agda} 的输入 `x`{.Agda} 处，中心是 `pairOf x m`{.Agda}：引理 `Fo.into`{.Agda} 说明它满足有序对公式，因为它的[底层]{.gloss}集合是 `x`{.Agda} 与 `fn x m`{.Agda} 的有序对，而 `fn x m`{.Agda} 由 `defines`{.Agda} 满足 `graph`{.Agda}。收缩把任意候选成员连同它的满足关系证明与这个中心比较。第一分量的相等就是 `uniq`{.Agda}，而满足关系的分量是命题，所以 `Σ≡Prop`{.Agda} 完成论证。
 <!--ja-->
 ## グラフを集める
 
-新しい再帰は同じ論域をもち、順序対の論理式を値の関係とする。所属の証明 `m`{.Agda} をもつ入力 `x`{.Agda} での中心は `pairOf x m`{.Agda} である。補題 `Fo.into`{.Agda} が、これが順序対の論理式を満たすことを示す。その基礎集合が `x`{.Agda} と `fn x m`{.Agda} の順序対であり、`fn x m`{.Agda} が `defines`{.Agda} により `graph`{.Agda} を満たすからである。収縮は、任意の候補をその充足の証明とともにこの中心と比較する。第一成分の等式が `uniq`{.Agda} であり、充足の成分は命題なので、`Σ≡Prop`{.Agda} が議論を完成させる。
+新しい再帰は同じ定義域をもち、順序対の論理式を値の関係とする。所属の証明 `m`{.Agda} をもつ入力 `x`{.Agda} での中心は `pairOf x m`{.Agda} である。補題 `Fo.into`{.Agda} が、これが順序対の論理式を満たすことを示す。その基礎集合が `x`{.Agda} と `fn x m`{.Agda} の順序対であり、`fn x m`{.Agda} が `defines`{.Agda} により `graph`{.Agda} を満たすからである。収縮は、任意の候補をその充足の証明とともにこの中心と比較する。第一成分の等式が `uniq`{.Agda} であり、充足の成分は命題なので、`Σ≡Prop`{.Agda} が議論を完成させる。
 <!--/-->
 
 ```agda
@@ -389,9 +389,9 @@ Replacement applied to this recursion produces its table: the constructible set 
 <!--en-->
 **Lemma** (`F-in`{.Agda}) For every input `x`{.Agda} in the domain, the ambient ordered pair of `x`{.Agda} and its value belongs to `F`{.Agda}.
 <!--zh-->
-**引理** (`F-in`{.Agda}) 对论域中的每个输入 `x`{.Agda}，`x`{.Agda} 与其取值的外围有序对属于 `F`{.Agda}。
+**引理** (`F-in`{.Agda}) 对定义域中的每个输入 `x`{.Agda}，`x`{.Agda} 与其取值的外围有序对属于 `F`{.Agda}。
 <!--ja-->
-**補題** (`F-in`{.Agda}) 論域の各入力 `x`{.Agda} について、`x`{.Agda} とその値の周囲の順序対は `F`{.Agda} に属する。
+**補題** (`F-in`{.Agda}) 定義域の各入力 `x`{.Agda} について、`x`{.Agda} とその値の周囲の順序対は `F`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -464,11 +464,11 @@ The lemma `F-out`{.Agda} describes the members of `F`{.Agda} only up to a sheaf 
 <!--zh-->
 ## 恢复两个坐标
 
-引理 `F-out`{.Agda} 只在层化存在量化的意义下描述 `F`{.Agda} 的成员。为了从一个已知属于 `F`{.Agda} 的有序对读出两个坐标，我们引入坐标对必须携带的资料所构成的类型：输入属于论域的证明，以及输出与该输入处的取值相等的等式。把层化存在量化消去到这个类型，要求它是零化命题，我们先证明这一点。
+引理 `F-out`{.Agda} 只在层化存在量化的意义下描述 `F`{.Agda} 的成员。为了从一个已知属于 `F`{.Agda} 的有序对读出两个坐标，我们引入坐标对必须携带的资料所构成的类型：输入属于定义域的证明，以及输出与该输入处的取值相等的等式。把层化存在量化消去到这个类型，要求它是零化命题，我们先证明这一点。
 <!--ja-->
 ## 二つの座標を復元する
 
-補題 `F-out`{.Agda} は `F`{.Agda} の要素を層化存在量化の範囲でしか記述しない。すでに `F`{.Agda} に属すると分かっている順序対から二つの座標を読み取るために、座標の対が担うべきデータの型を導入する。入力が論域に属することの証明と、出力がその入力での値に等しいという等式である。層化存在量化をこの型へ除去するには、それが零化命題であることが要るので、まずそれを示す。
+補題 `F-out`{.Agda} は `F`{.Agda} の要素を層化存在量化の範囲でしか記述しない。すでに `F`{.Agda} に属すると分かっている順序対から二つの座標を読み取るために、座標の対が担うべきデータの型を導入する。入力が定義域に属することの証明と、出力がその入力での値に等しいという等式である。層化存在量化をこの型へ除去するには、それが零化命題であることが要るので、まずそれを示す。
 <!--/-->
 
 ```agda
@@ -521,9 +521,9 @@ The local definition `m`{.Agda} is the membership part: the membership `x ∈ do
 <!--en-->
 **Lemma** (`pair-out`{.Agda}) If the ambient pair of `x`{.Agda} and `y`{.Agda} lies in `F`{.Agda}, then `y`{.Agda} is the value at `x`{.Agda}: there is a proof that `x`{.Agda} lies in the domain, and `y`{.Agda} has the same underlying set as `fn x m`{.Agda}.
 <!--zh-->
-**引理** (`pair-out`{.Agda}) 若 `x`{.Agda} 与 `y`{.Agda} 的外围有序对属于 `F`{.Agda}，则 `y`{.Agda} 是 `x`{.Agda} 处的取值：存在 `x`{.Agda} 属于论域的证明，并且 `y`{.Agda} 与 `fn x m`{.Agda} 有相同的[底层]{.gloss}集合。
+**引理** (`pair-out`{.Agda}) 若 `x`{.Agda} 与 `y`{.Agda} 的外围有序对属于 `F`{.Agda}，则 `y`{.Agda} 是 `x`{.Agda} 处的取值：存在 `x`{.Agda} 属于定义域的证明，并且 `y`{.Agda} 与 `fn x m`{.Agda} 有相同的[底层]{.gloss}集合。
 <!--ja-->
-**補題** (`pair-out`{.Agda}) `x`{.Agda} と `y`{.Agda} の周囲の順序対が `F`{.Agda} に属するなら、`y`{.Agda} は `x`{.Agda} での値である。`x`{.Agda} が論域に属することの証明が存在し、`y`{.Agda} は `fn x m`{.Agda} と同じ基礎集合をもつ。
+**補題** (`pair-out`{.Agda}) `x`{.Agda} と `y`{.Agda} の周囲の順序対が `F`{.Agda} に属するなら、`y`{.Agda} は `x`{.Agda} での値である。`x`{.Agda} が定義域に属することの証明が存在し、`y`{.Agda} は `fn x m`{.Agda} と同じ基礎集合をもつ。
 <!--/-->
 
 ```agda
@@ -561,9 +561,9 @@ Injectivity of the ordered pair, `pr-inj`{.Agda}, splits the equation into an eq
 <!--en-->
 The two facts that make `F`{.Agda} a function with the right domain are statements about formulas, so they are read in an environment: `γ`{.Agda} assigns `F`{.Agda} to position zero and the domain to position one.
 <!--zh-->
-使 `F`{.Agda} 成为具有正确论域的函数的两个事实是关于公式的陈述，所以要在环境中读出：`γ`{.Agda} 把 `F`{.Agda} 指派给零号位置，把论域指派给一号位置。
+使 `F`{.Agda} 成为具有正确定义域的函数的两个事实是关于公式的陈述，所以要在环境中读出：`γ`{.Agda} 把 `F`{.Agda} 指派给零号位置，把定义域指派给一号位置。
 <!--ja-->
-`F`{.Agda} を正しい論域をもつ関数にする二つの事実は論理式についての主張なので、環境で読む。`γ`{.Agda} は位置 0 に `F`{.Agda} を、位置 1 に論域を割り当てる。
+`F`{.Agda} を正しい定義域をもつ関数にする二つの事実は論理式についての主張なので、環境で読む。`γ`{.Agda} は位置 0 に `F`{.Agda} を、位置 1 に定義域を割り当てる。
 <!--/-->
 
 ```agda
@@ -600,9 +600,9 @@ The two facts that make `F`{.Agda} a function with the right domain are statemen
 <!--en-->
 **Lemma** (`dm`{.Agda}) The domain of `F`{.Agda} is exactly `dom`{.Agda}: the formula `domAt`{.Agda} holds for `F`{.Agda} at position zero and the domain at position one. By `domAt-intro`{.Agda} we prove, for every `x`{.Agda}, the two implications between "some pair with first coordinate `x`{.Agda} lies in `F`{.Agda}" and "`x`{.Agda} lies in the domain".
 <!--zh-->
-**引理** (`dm`{.Agda}) `F`{.Agda} 的论域恰是 `dom`{.Agda}：公式 `domAt`{.Agda} 对零号位置的 `F`{.Agda} 与一号位置的论域成立。由 `domAt-intro`{.Agda}，对每个 `x`{.Agda} 证明两个蕴涵，它们联系「`F`{.Agda} 中有第一坐标为 `x`{.Agda} 的有序对」与「`x`{.Agda} 属于论域」。
+**引理** (`dm`{.Agda}) `F`{.Agda} 的定义域恰是 `dom`{.Agda}：公式 `domAt`{.Agda} 对零号位置的 `F`{.Agda} 与一号位置的定义域成立。由 `domAt-intro`{.Agda}，对每个 `x`{.Agda} 证明两个蕴涵，它们联系「`F`{.Agda} 中有第一坐标为 `x`{.Agda} 的有序对」与「`x`{.Agda} 属于定义域」。
 <!--ja-->
-**補題** (`dm`{.Agda}) `F`{.Agda} の論域はちょうど `dom`{.Agda} である。論理式 `domAt`{.Agda} が位置 0 の `F`{.Agda} と位置 1 の論域について成り立つ。`domAt-intro`{.Agda} により、各 `x`{.Agda} について、「第一座標が `x`{.Agda} の対が `F`{.Agda} に属する」と「`x`{.Agda} が論域に属する」の間の二つの含意を示す。
+**補題** (`dm`{.Agda}) `F`{.Agda} の定義域はちょうど `dom`{.Agda} である。論理式 `domAt`{.Agda} が位置 0 の `F`{.Agda} と位置 1 の定義域について成り立つ。`domAt-intro`{.Agda} により、各 `x`{.Agda} について、「第一座標が `x`{.Agda} の対が `F`{.Agda} に属する」と「`x`{.Agda} が定義域に属する」の間の二つの含意を示す。
 <!--/-->
 
 ```agda
@@ -628,9 +628,9 @@ The two facts that make `F`{.Agda} a function with the right domain are statemen
 <!--en-->
 In the backward direction, a proof `m`{.Agda} that `x`{.Agda} lies in the domain gives the witness `fn x m`{.Agda}, and `F-in`{.Agda} shows that the pair of `x`{.Agda} with this value lies in `F`{.Agda}. Thus the first coordinates of the members of `F`{.Agda} are exactly the members of the domain, and `F`{.Agda} is a function on the original domain.
 <!--zh-->
-反向时，`x`{.Agda} 属于论域的证明 `m`{.Agda} 给出见证 `fn x m`{.Agda}，`F-in`{.Agda} 说明 `x`{.Agda} 与该取值的有序对属于 `F`{.Agda}。因此，`F`{.Agda} 的成员的第一坐标恰是论域的成员，`F`{.Agda} 是原论域上的函数。
+反向时，`x`{.Agda} 属于定义域的证明 `m`{.Agda} 给出见证 `fn x m`{.Agda}，`F-in`{.Agda} 说明 `x`{.Agda} 与该取值的有序对属于 `F`{.Agda}。因此，`F`{.Agda} 的成员的第一坐标恰是定义域的成员，`F`{.Agda} 是原定义域上的函数。
 <!--ja-->
-逆方向では、`x`{.Agda} が論域に属することの証明 `m`{.Agda} が証人 `fn x m`{.Agda} を与え、`F-in`{.Agda} は `x`{.Agda} とこの値の対が `F`{.Agda} に属することを示す。したがって `F`{.Agda} の要素の第一座標はちょうど論域の要素であり、`F`{.Agda} はもとの論域上の関数である。
+逆方向では、`x`{.Agda} が定義域に属することの証明 `m`{.Agda} が証人 `fn x m`{.Agda} を与え、`F-in`{.Agda} は `x`{.Agda} とこの値の対が `F`{.Agda} に属することを示す。したがって `F`{.Agda} の要素の第一座標はちょうど定義域の要素であり、`F`{.Agda} はもとの定義域上の関数である。
 <!--/-->
 
 ```agda
@@ -648,9 +648,9 @@ The graph of a recursion is a constructible set. Replacement applied to the pair
 <!--zh-->
 ## 小结
 
-递归的图是一个可构造集合。对有序对递归应用替换，为论域中的每个输入收集输入与其取值的有序对 (`F-in`{.Agda})，而该集合的每个成员都在层化存在量化的意义下具有这种形式 (`F-out`{.Agda})。从一个已知属于该集合的有序对出发，`pair-out`{.Agda} 恢复成员关系证明与取值。由此得到函数的两条性质：集合是单值的 (`sv`{.Agda})，且它的论域恰是原来的论域 (`dm`{.Agda})。下一章构造环境集之塔。
+递归的图是一个可构造集合。对有序对递归应用替换，为定义域中的每个输入收集输入与其取值的有序对 (`F-in`{.Agda})，而该集合的每个成员都在层化存在量化的意义下具有这种形式 (`F-out`{.Agda})。从一个已知属于该集合的有序对出发，`pair-out`{.Agda} 恢复成员关系证明与取值。由此得到函数的两条性质：集合是单值的 (`sv`{.Agda})，且它的定义域恰是原来的定义域 (`dm`{.Agda})。下一章构造环境集之塔。
 <!--ja-->
 ## まとめ
 
-再帰のグラフは構成可能集合である。順序対の再帰に置換を適用すると、論域の各入力について、入力とその値の順序対が集められ (`F-in`{.Agda})、集合の各要素は層化存在量化の意味でこの形をもつ (`F-out`{.Agda})。集合に属すと分かっている順序対から、`pair-out`{.Agda} は所属の証明と値を復元する。これにより関数の二つの性質、すなわち集合が一価であること (`sv`{.Agda}) と、その論域がちょうどもとの論域であること (`dm`{.Agda}) が得られる。次の章は環境集合の塔を構成する。
+再帰のグラフは構成可能集合である。順序対の再帰に置換を適用すると、定義域の各入力について、入力とその値の順序対が集められ (`F-in`{.Agda})、集合の各要素は層化存在量化の意味でこの形をもつ (`F-out`{.Agda})。集合に属すと分かっている順序対から、`pair-out`{.Agda} は所属の証明と値を復元する。これにより関数の二つの性質、すなわち集合が一価であること (`sv`{.Agda}) と、その定義域がちょうどもとの定義域であること (`dm`{.Agda}) が得られる。次の章は環境集合の塔を構成する。
 <!--/-->

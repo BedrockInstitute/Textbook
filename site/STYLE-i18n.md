@@ -100,6 +100,14 @@ CJK prose (zh and ja) follows the repository's house style enforced by
 CJK characters. Japanese prose consistently uses plain style (である体). It does not use polite
 です・ます forms. Agda code blocks are English-only. See the gate commands in `Makefile`.
 
+Japanese renders predecessor as `前者` and successor as `後者`, which are also
+the ordinary words for "the former" and "the latter". Where a passage can read
+either word as predecessor or successor (accessibility, recursion along a
+relation, ordinals, numerals, stages, or a case split on `sucV`), do not use
+`前者` / `後者` as anaphora: name the referent, or write `第一の場合` / `第二の場合`
+for a two-way case split. The fixed parameter sentence `後者は、本書が…` stays,
+because the next words name a principle (owner decision, 2026-10-11).
+
 In Chinese first-order syntax, pair **`变元`** with **`常元`**: use `变元位置`,
 `自由变元`, `约束变元`, `常元名` and `常元域` consistently. This distinguishes
 object-language symbols from a general mathematical or Agda `变量` and from a fixed quantity

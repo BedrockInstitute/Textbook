@@ -207,11 +207,11 @@ How can a formula single out the pair of `n`{.Agda} and the `n`{.Agda}-th iterat
 
 **Definition** (`Zero`{.Agda}) Every value that the table `F`{.Agda} records at the numeral zero is the starting set.
 <!--zh-->
-一个公式如何挑出 `n`{.Agda} 与第 `n`{.Agda} 次迭代所成的对？这个对由递归的有限历史决定，所以我们用一张表描述历史：它从 `a`{.Agda} 出发，并把每个条目传给它的后继。当表满足下面三个子句时，称它为*正确*的。这些子句有意取得很弱：如果某个索引处记录了值，它们就确定该值；但它们既不要求一定记录了值，也不确定表的论域。
+一个公式如何挑出 `n`{.Agda} 与第 `n`{.Agda} 次迭代所成的对？这个对由递归的有限历史决定，所以我们用一张表描述历史：它从 `a`{.Agda} 出发，并把每个条目传给它的后继。当表满足下面三个子句时，称它为*正确*的。这些子句有意取得很弱：如果某个索引处记录了值，它们就确定该值；但它们既不要求一定记录了值，也不确定表的定义域。
 
 **定义** (`Zero`{.Agda}) 表 `F`{.Agda} 在数码零处记录的每个值都是起始集合。
 <!--ja-->
-論理式は、`n`{.Agda} と第 `n`{.Agda} 反復の対をどのようにして取り出せるのか。この対は再帰の有限な履歴で決まるので、履歴を表で記述する。表は `a`{.Agda} から始まり、各項目をその後者へ受け渡す。表が次の三つの節を満たすとき、その表は*正しい*という。これらの節は意図的に弱く、ある添字に値が記録されていればその値を定めるが、値が記録されていることを要求せず、表の論域も定めない。
+論理式は、`n`{.Agda} と第 `n`{.Agda} 反復の対をどのようにして取り出せるのか。この対は再帰の有限な履歴で決まるので、履歴を表で記述する。表は `a`{.Agda} から始まり、各項目をその後者へ受け渡す。表が次の三つの節を満たすとき、その表は*正しい*という。これらの節は意図的に弱く、ある添字に値が記録されていればその値を定めるが、値が記録されていることを要求せず、表の定義域も定めない。
 
 **定義** (`Zero`{.Agda}) 表 `F`{.Agda} が数項零に記録する値は、どれも始集合である。
 <!--/-->
@@ -238,9 +238,9 @@ How can a formula single out the pair of `n`{.Agda} and the `n`{.Agda}-th iterat
 <!--en-->
 **Definition** (`Down`{.Agda}) If `F`{.Agda} records a value at `x'`{.Agda} and `x`{.Agda} is a member of `x'`{.Agda}, then `F`{.Agda} records some value at `x`{.Agda}. The conclusion is a sheaf existential: the clause asserts that a value is recorded and does not choose one. It makes the domain of the table closed downward along membership.
 <!--zh-->
-**定义** (`Down`{.Agda}) 若 `F`{.Agda} 在 `x'`{.Agda} 处记录了一个值，并且 `x`{.Agda} 是 `x'`{.Agda} 的元素，则 `F`{.Agda} 在 `x`{.Agda} 处也记录了某个值。结论是层化存在量化：子句断言记录了某个值，而不选取它。它使表的论域沿成员关系向下封闭。
+**定义** (`Down`{.Agda}) 若 `F`{.Agda} 在 `x'`{.Agda} 处记录了一个值，并且 `x`{.Agda} 是 `x'`{.Agda} 的元素，则 `F`{.Agda} 在 `x`{.Agda} 处也记录了某个值。结论是层化存在量化：子句断言记录了某个值，而不选取它。它使表的定义域沿成员关系向下封闭。
 <!--ja-->
-**定義** (`Down`{.Agda}) `F`{.Agda} が `x'`{.Agda} に値を記録し、`x`{.Agda} が `x'`{.Agda} の要素であるなら、`F`{.Agda} は `x`{.Agda} にもある値を記録している。結論は層化存在量化であり、この節は値が記録されていると主張するだけで、値を選びはしない。この節により、表の論域は帰属に沿って下に閉じる。
+**定義** (`Down`{.Agda}) `F`{.Agda} が `x'`{.Agda} に値を記録し、`x`{.Agda} が `x'`{.Agda} の要素であるなら、`F`{.Agda} は `x`{.Agda} にもある値を記録している。結論は層化存在量化であり、この節は値が記録されていると主張するだけで、値を選びはしない。この節により、表の定義域は帰属に沿って下に閉じる。
 <!--/-->
 
 ```agda
@@ -431,7 +431,7 @@ The domain clause quantifies over `x'`{.Agda}, `v'`{.Agda} and `x`{.Agda}. Its p
 <!--zh-->
 域子句对 `x'`{.Agda}、`v'`{.Agda}、`x`{.Agda} 量化。它的前提说，表在 `x'`{.Agda} 处记录 `v'`{.Agda}，并且位置零的 `x`{.Agda} 是位置二的 `x'`{.Agda} 的元素。在这些绑定之下，表在 `f`{.Agda} 之后第三个位置。
 <!--ja-->
-論域の節は `x'`{.Agda}、`v'`{.Agda}、`x`{.Agda} を量化する。その前提は、表が `x'`{.Agda} に `v'`{.Agda} を記録していること、および位置零の `x`{.Agda} が位置二の `x'`{.Agda} の要素であることである。これらの束縛の下で、表は `f`{.Agda} から三つ先にある。
+定義域の節は `x'`{.Agda}、`v'`{.Agda}、`x`{.Agda} を量化する。その前提は、表が `x'`{.Agda} に `v'`{.Agda} を記録していること、および位置零の `x`{.Agda} が位置二の `x'`{.Agda} の要素であることである。これらの束縛の下で、表は `f`{.Agda} から三つ先にある。
 <!--/-->
 
 ```agda
@@ -980,13 +980,13 @@ The formula `itFo`{.Agda} is now a total and single-valued relation on the inter
 
 公式 `itFo`{.Agda} 现在是内部自然数 `ωʟ`{.Agda} 上的全域单值关系，这正是 `Recursion`{.Agda} 所要求的。我们把它打包成一个递归，即私有记录 `valR`{.Agda}。
 
-**构造** (`valR`{.Agda}) 递归的论域是 `ωʟ`{.Agda}，图是 `itFo`{.Agda}。
+**构造** (`valR`{.Agda}) 递归的定义域是 `ωʟ`{.Agda}，图是 `itFo`{.Agda}。
 <!--ja-->
 ## ω 上の再帰
 
 論理式 `itFo`{.Agda} は、内部の自然数 `ωʟ`{.Agda} の上で全域的かつ一価な関係になった。これはまさに `Recursion`{.Agda} が要求するものである。そこで、これを再帰として、非公開のレコード `valR`{.Agda} にまとめる。
 
-**構成** (`valR`{.Agda}) 再帰の論域は `ωʟ`{.Agda} であり、グラフは `itFo`{.Agda} である。
+**構成** (`valR`{.Agda}) 再帰の定義域は `ωʟ`{.Agda} であり、グラフは `itFo`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -1000,9 +1000,9 @@ The formula `itFo`{.Agda} is now a total and single-valued relation on the inter
 <!--en-->
 The third field, functionality, asks that at each `q`{.Agda} in the domain the type of values be contractible. The lemma `mereFunct`{.Agda} gives contractibility from a unique value known only in the sense of the sheaf existential, and that is what we have, since `q`{.Agda} is a numeral only in that sense by `ω-num`{.Agda}. So it suffices to provide a unique value for each numeral representation of `q`{.Agda}, which is the function `wit`{.Agda}.
 <!--zh-->
-第三个字段是函数性，要求在论域的每个 `q`{.Agda} 处，值的类型是可缩的。引理 `mereFunct`{.Agda} 能由仅在层化存在量化意义下已知的唯一值得到可缩性，而这正是我们手中所有的，因为由 `ω-num`{.Agda}，`q`{.Agda} 只在这个意义下是数码。所以只需对 `q`{.Agda} 的每个数码表示给出一个唯一的值，这就是函数 `wit`{.Agda}。
+第三个字段是函数性，要求在定义域的每个 `q`{.Agda} 处，值的类型是可缩的。引理 `mereFunct`{.Agda} 能由仅在层化存在量化意义下已知的唯一值得到可缩性，而这正是我们手中所有的，因为由 `ω-num`{.Agda}，`q`{.Agda} 只在这个意义下是数码。所以只需对 `q`{.Agda} 的每个数码表示给出一个唯一的值，这就是函数 `wit`{.Agda}。
 <!--ja-->
-第三のフィールドである関数性は、論域の各 `q`{.Agda} で値の型が可縮であることを求める。補題 `mereFunct`{.Agda} は、層化存在量化の意味でしか知られていない一意な値から可縮性を与え、手元にあるのはまさにそれである。`ω-num`{.Agda} により、`q`{.Agda} はその意味でしか数項ではないからだ。そこで、`q`{.Agda} の各数項表示に対して一意な値を与えれば十分であり、それが関数 `wit`{.Agda} である。
+第三のフィールドである関数性は、定義域の各 `q`{.Agda} で値の型が可縮であることを求める。補題 `mereFunct`{.Agda} は、層化存在量化の意味でしか知られていない一意な値から可縮性を与え、手元にあるのはまさにそれである。`ω-num`{.Agda} により、`q`{.Agda} はその意味でしか数項ではないからだ。そこで、`q`{.Agda} の各数項表示に対して一意な値を与えれば十分であり、それが関数 `wit`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -1079,9 +1079,9 @@ Replacement for the recursion `valR`{.Agda} is available through the module `Of`
 <!--en-->
 **Lemma** (`values-out`{.Agda}) Conversely, every member of `values`{.Agda} is, in the sense of the sheaf existential, the underlying set of some iterate. The rule `table-out`{.Agda} gives a numeral `q`{.Agda} in the domain at which the member satisfies the formula, `ω-num`{.Agda} reads `q`{.Agda} as `nn k`{.Agda}, and `itFo-val`{.Agda} identifies the member with `it k`{.Agda}.
 <!--zh-->
-**引理** (`values-out`{.Agda}) 反过来，`values`{.Agda} 的每个元素在层化存在量化的意义下都是某个迭代的底层集合。规则 `table-out`{.Agda} 给出论域中的数码 `q`{.Agda}，该元素在 `q`{.Agda} 处满足公式；`ω-num`{.Agda} 把 `q`{.Agda} 读作 `nn k`{.Agda}；`itFo-val`{.Agda} 把该元素与 `it k`{.Agda} 等同。
+**引理** (`values-out`{.Agda}) 反过来，`values`{.Agda} 的每个元素在层化存在量化的意义下都是某个迭代的底层集合。规则 `table-out`{.Agda} 给出定义域中的数码 `q`{.Agda}，该元素在 `q`{.Agda} 处满足公式；`ω-num`{.Agda} 把 `q`{.Agda} 读作 `nn k`{.Agda}；`itFo-val`{.Agda} 把该元素与 `it k`{.Agda} 等同。
 <!--ja-->
-**補題** (`values-out`{.Agda}) 逆に、`values`{.Agda} のどの要素も、層化存在量化の意味で、ある反復の基礎となる集合である。規則 `table-out`{.Agda} は、その要素が論理式を満たす論域の数項 `q`{.Agda} を与え、`ω-num`{.Agda} が `q`{.Agda} を `nn k`{.Agda} として読み、`itFo-val`{.Agda} がその要素を `it k`{.Agda} と同一視する。
+**補題** (`values-out`{.Agda}) 逆に、`values`{.Agda} のどの要素も、層化存在量化の意味で、ある反復の基礎となる集合である。規則 `table-out`{.Agda} は、その要素が論理式を満たす定義域の数項 `q`{.Agda} を与え、`ω-num`{.Agda} が `q`{.Agda} を `nn k`{.Agda} として読み、`itFo-val`{.Agda} がその要素を `it k`{.Agda} と同一視する。
 <!--/-->
 
 ```agda

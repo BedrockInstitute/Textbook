@@ -870,9 +870,9 @@ The recursion has to carry two things at each index: the table of the values bel
 
 递归在每个索引处必须携带两样东西：其下各取值的表，以及该处的取值。`α`{.Agda} 处的束由 `α`{.Agda} 上的表、与 `α`{.Agda} 有 `Entry`{.Agda} 关系的集合，以及这两件事的证明组成。束由沿成员关系的归纳产生，而这种归纳需要零化的动机，所以它们只以层化存在量化的形式出现。尽管如此，束仍可作为数据取回，因为表与取值各自唯一，且载体是[层]{.term-ref #sheaf}。
 <!--ja-->
-## 束
+## バンドル
 
-再帰は各添字で二つのものを運ばなければならない。その下の値の表と、そこでの値である。`α`{.Agda} での束は、`α`{.Agda} 上の表、`α`{.Agda} と `Entry`{.Agda} で結ばれる集合、そしてこの二つの事実の証明からなる。束は所属に沿った帰納で作られるが、その帰納は零化命題の動機を要求するので、束は層化存在量化としてしか現れない。それでも束はデータとして取り戻せる。表と値はそれぞれ一意であり、台は層だからである。
+再帰は各添字で二つのものを運ばなければならない。その下の値の表と、そこでの値である。`α`{.Agda} でのバンドルは、`α`{.Agda} 上の表、`α`{.Agda} と `Entry`{.Agda} で結ばれる集合、そしてこの二つの事実の証明からなる。バンドルは所属に沿った帰納で作られるが、その帰納は零化命題の動機を要求するので、バンドルは層化存在量化としてしか現れない。それでもバンドルはデータとして取り戻せる。表と値はそれぞれ一意であり、台は層だからである。
 <!--/-->
 
 <!--en-->
@@ -880,7 +880,7 @@ The recursion has to carry two things at each index: the table of the values bel
 <!--zh-->
 **定义** (`Bundle`{.Agda}) `α`{.Agda} 处的束是 `α`{.Agda} 上的表 `h`{.Agda}，连同使 `Entry α r`{.Agda} 成立的集合 `r`{.Agda}。
 <!--ja-->
-**定義** (`Bundle`{.Agda}) `α`{.Agda} での束とは、`α`{.Agda} 上の表 `h`{.Agda} と、`Entry α r`{.Agda} が成り立つ集合 `r`{.Agda} の組である。
+**定義** (`Bundle`{.Agda}) `α`{.Agda} でのバンドルとは、`α`{.Agda} 上の表 `h`{.Agda} と、`Entry α r`{.Agda} が成り立つ集合 `r`{.Agda} の組である。
 <!--/-->
 
 ```agda
@@ -893,7 +893,7 @@ The recursion has to carry two things at each index: the table of the values bel
 <!--zh-->
 **引理** (`extractBundle`{.Agda}) 仅仅存在的束就是一个实际的束。表与取值分别从层化存在量化的相应部分取出。
 <!--ja-->
-**補題** (`extractBundle`{.Agda}) 単に存在する束は実際の束である。表と値は、層化存在量化の対応する部分からそれぞれ取り出される。
+**補題** (`extractBundle`{.Agda}) 単に存在するバンドルは実際のバンドルである。表と値は、層化存在量化の対応する部分からそれぞれ取り出される。
 <!--/-->
 
 ```agda
@@ -942,7 +942,7 @@ We now prove the recursion step: if every member of an ordinal `α`{.Agda} merel
 <!--ja-->
 ## 順序数についての再帰
 
-ここで再帰のステップを証明する。順序数 `α`{.Agda} のすべての要素が単に束をもつなら、`α`{.Agda} も単に束をもつ。`α`{.Agda} での表は、`α`{.Agda} の要素での値から置換によって得られる。それは、`α`{.Agda} の要素 `c`{.Agda} と、`c`{.Agda} での束が記録する値 `z`{.Agda} の対 `pr c z`{.Agda} からなる。置換にはこれらの対を記述する論理式が要り、それが `PairGraphAt`{.Agda} である。それは、集合が `c`{.Agda} と、`c`{.Agda} でグラフを満たすある `z`{.Agda} との対であることを述べる。論理式はその定義の等式とともにパラメータ `φ`{.Agda} として渡され、読み `PairGraph-in`{.Agda} と `PairGraph-out`{.Agda} がそれに適用できる。
+ここで再帰のステップを証明する。順序数 `α`{.Agda} のすべての要素が単にバンドルをもつなら、`α`{.Agda} も単にバンドルをもつ。`α`{.Agda} での表は、`α`{.Agda} の要素での値から置換によって得られる。それは、`α`{.Agda} の要素 `c`{.Agda} と、`c`{.Agda} でのバンドルが記録する値 `z`{.Agda} の対 `pr c z`{.Agda} からなる。置換にはこれらの対を記述する論理式が要り、それが `PairGraphAt`{.Agda} である。それは、集合が `c`{.Agda} と、`c`{.Agda} でグラフを満たすある `z`{.Agda} との対であることを述べる。論理式はその定義の等式とともにパラメータ `φ`{.Agda} として渡され、読み `PairGraph-in`{.Agda} と `PairGraph-out`{.Agda} がそれに適用できる。
 <!--/-->
 
 <!--en-->
@@ -950,7 +950,7 @@ We now prove the recursion step: if every member of an ordinal `α`{.Agda} merel
 <!--zh-->
 **定理** (`tableBuild`{.Agda}) 设 `φ`{.Agda} 是等于 `PairGraphAt zero (suc zero)`{.Agda} 的公式，`α`{.Agda} 是可构造序数，且 `α`{.Agda} 的每个是可构造序数的元素 `δ`{.Agda} 都仅仅有一个束。则 `α`{.Agda} 仅仅有一个束。该定义是不透明的。
 <!--ja-->
-**定理** (`tableBuild`{.Agda}) `φ`{.Agda} を `PairGraphAt zero (suc zero)`{.Agda} に等しい論理式、`α`{.Agda} を構成可能な順序数とし、`α`{.Agda} の要素 `δ`{.Agda} で構成可能な順序数であるものがすべて単に束をもつとする。このとき `α`{.Agda} も単に束をもつ。この定義は不透明である。
+**定理** (`tableBuild`{.Agda}) `φ`{.Agda} を `PairGraphAt zero (suc zero)`{.Agda} に等しい論理式、`α`{.Agda} を構成可能な順序数とし、`α`{.Agda} の要素 `δ`{.Agda} で構成可能な順序数であるものがすべて単にバンドルをもつとする。このとき `α`{.Agda} も単にバンドルをもつ。この定義は不透明である。
 <!--/-->
 
 ```agda
@@ -966,7 +966,7 @@ We now prove the recursion step: if every member of an ordinal `α`{.Agda} merel
 <!--zh-->
 **证明** 束由替换得到的表 `H`{.Agda}、`α`{.Agda} 处的取值 `top`{.Agda}，以及关于它们的证明 `spec`{.Agda} 与 `top .snd`{.Agda} 组装而成，再由 `∣_∣♯`{.Agda} 包装。下面的局部定义构造 `H`{.Agda} 并证明这些事实。
 <!--ja-->
-**証明** 束は、置換で得られた表 `H`{.Agda}、`α`{.Agda} での項目 `top`{.Agda}、それらについての証明 `spec`{.Agda} と `top .snd`{.Agda} から組み立てられ、`∣_∣♯`{.Agda} で包まれる。以下の局所定義が `H`{.Agda} を構成し、これらの事実を証明する。
+**証明** バンドルは、置換で得られた表 `H`{.Agda}、`α`{.Agda} での項目 `top`{.Agda}、それらについての証明 `spec`{.Agda} と `top .snd`{.Agda} から組み立てられ、`∣_∣♯`{.Agda} で包まれる。以下の局所定義が `H`{.Agda} を構成し、これらの事実を証明する。
 <!--/-->
 
 ```agda
@@ -1005,7 +1005,7 @@ By the induction hypothesis every member `c`{.Agda} of `α`{.Agda} merely has a 
 <!--zh-->
 由归纳假设，`α`{.Agda} 的每个元素 `c`{.Agda} 都仅仅有一个束，而 `extractBundle`{.Agda} 把它变成一个实际的束。
 <!--ja-->
-帰納法の仮定により、`α`{.Agda} の各要素 `c`{.Agda} は単に束をもち、`extractBundle`{.Agda} がそれを実際の束に変える。
+帰納法の仮定により、`α`{.Agda} の各要素 `c`{.Agda} は単にバンドルをもち、`extractBundle`{.Agda} がそれを実際のバンドルに変える。
 <!--/-->
 
 ```agda
@@ -1018,7 +1018,7 @@ The value of this bundle at `c`{.Agda} is `value c c∈`{.Agda}, and `valueOK`{.
 <!--zh-->
 这个束在 `c`{.Agda} 处的取值是 `value c c∈`{.Agda}，而 `valueOK`{.Agda} 证明 `Entry`{.Agda} 把 `c`{.Agda} 与它联系起来。
 <!--ja-->
-この束の `c`{.Agda} での値は `value c c∈`{.Agda} であり、`valueOK`{.Agda} は `Entry`{.Agda} が `c`{.Agda} とそれを結ぶことの証明である。
+このバンドルの `c`{.Agda} での値は `value c c∈`{.Agda} であり、`valueOK`{.Agda} は `Entry`{.Agda} が `c`{.Agda} とそれを結ぶことの証明である。
 <!--/-->
 
 ```agda
@@ -1047,7 +1047,7 @@ The next claim is that the value at `c`{.Agda} satisfies the graph of the recurs
 <!--zh-->
 下一个断言是：`c`{.Agda} 处的取值在 `c`{.Agda} 处满足递归的图。环境依次放着取值、集合 `k`{.Agda} 与 `c`{.Agda}；`k`{.Agda} 的位置正是在 `φ`{.Agda} 之内对所占的位置，图并不提及它。该断言由 `graph-table`{.Agda} 应用于 `c`{.Agda} 处束中的表而得。
 <!--ja-->
-次の主張は、`c`{.Agda} での値が `c`{.Agda} で再帰のグラフを満たすことである。環境には値、集合 `k`{.Agda}、`c`{.Agda} がこの順に入る。`k`{.Agda} の位置は `φ`{.Agda} の内側で対が占める位置であり、グラフはそれに触れない。主張は、`c`{.Agda} での束の表に `graph-table`{.Agda} を適用して得られる。
+次の主張は、`c`{.Agda} での値が `c`{.Agda} で再帰のグラフを満たすことである。環境には値、集合 `k`{.Agda}、`c`{.Agda} がこの順に入る。`k`{.Agda} の位置は `φ`{.Agda} の内側で対が占める位置であり、グラフはそれに触れない。主張は、`c`{.Agda} でのバンドルの表に `graph-table`{.Agda} を適用して得られる。
 <!--/-->
 
 ```agda
@@ -1344,7 +1344,7 @@ The induction along membership into null propositions, `∈-induction`{.Agda}, p
 <!--zh-->
 沿成员关系向零化命题的归纳 `∈-induction`{.Agda} 证明每个可构造序数都仅仅有一个束。它的动机 `Mot α`{.Agda} 说：若 `α`{.Agda} 是可构造序数，则 `α`{.Agda} 仅仅有一个束。
 <!--ja-->
-零化命題への所属に沿った帰納 `∈-induction`{.Agda} が、すべての構成可能な順序数は単に束をもつことを証明する。その動機 `Mot α`{.Agda} は、`α`{.Agda} が構成可能な順序数ならば `α`{.Agda} は単に束をもつ、というものである。
+零化命題への所属に沿った帰納 `∈-induction`{.Agda} が、すべての構成可能な順序数は単にバンドルをもつことを証明する。その動機 `Mot α`{.Agda} は、`α`{.Agda} が構成可能な順序数ならば `α`{.Agda} は単にバンドルをもつ、というものである。
 <!--/-->
 
 ```agda
@@ -1372,7 +1372,7 @@ The motive is null, since a sheaf existential is, which is what the induction re
 <!--zh-->
 **引理** (`tableAt♯`{.Agda}) 每个可构造序数都仅仅有一个束。归纳步是 `tableBuild`{.Agda}，其中 `φ`{.Agda} 由 `refl`{.Agda} 取为公式 `PairGraphAt zero (suc zero)`{.Agda}。
 <!--ja-->
-**補題** (`tableAt♯`{.Agda}) すべての構成可能な順序数は単に束をもつ。帰納のステップは `tableBuild`{.Agda} であり、`φ`{.Agda} は `refl`{.Agda} によって論理式 `PairGraphAt zero (suc zero)`{.Agda} に取られる。
+**補題** (`tableAt♯`{.Agda}) すべての構成可能な順序数は単にバンドルをもつ。帰納のステップは `tableBuild`{.Agda} であり、`φ`{.Agda} は `refl`{.Agda} によって論理式 `PairGraphAt zero (suc zero)`{.Agda} に取られる。
 <!--/-->
 
 ```agda
@@ -1387,7 +1387,7 @@ The motive is null, since a sheaf existential is, which is what the induction re
 <!--zh-->
 **定理** (`tableAt`{.Agda}) 每个可构造序数都有一个束：其上的表和该处的取值。`tableAt♯`{.Agda} 的层化存在量化由 `extractBundle`{.Agda} 取出。
 <!--ja-->
-**定理** (`tableAt`{.Agda}) すべての構成可能な順序数は束をもつ。その上の表と、そこでの値である。`tableAt♯`{.Agda} の層化存在量化は `extractBundle`{.Agda} で取り出される。
+**定理** (`tableAt`{.Agda}) すべての構成可能な順序数はバンドルをもつ。その上の表と、そこでの値である。`tableAt♯`{.Agda} の層化存在量化は `extractBundle`{.Agda} で取り出される。
 <!--/-->
 
 ```agda
@@ -1429,7 +1429,7 @@ With a table at every ordinal, the converse of `graph-only`{.Agda} holds without
 <!--zh-->
 **证明** 把 `graph-table`{.Agda} 应用于 `tableAt`{.Agda} 给出的、`b`{.Agda} 处序数的束中的表。
 <!--ja-->
-**証明** `tableAt`{.Agda} が与える、`b`{.Agda} にある順序数の束の表に `graph-table`{.Agda} を適用する。
+**証明** `tableAt`{.Agda} が与える、`b`{.Agda} にある順序数のバンドルの表に `graph-table`{.Agda} を適用する。
 <!--/-->
 
 ```agda
@@ -1442,7 +1442,7 @@ The set at `b`{.Agda} is named `B`{.Agda}, and `T`{.Agda} is its bundle.
 <!--zh-->
 `b`{.Agda} 处的集合记为 `B`{.Agda}，`T`{.Agda} 是它的束。
 <!--ja-->
-`b`{.Agda} にある集合を `B`{.Agda} と名づけ、`T`{.Agda} をその束とする。
+`b`{.Agda} にある集合を `B`{.Agda} と名づけ、`T`{.Agda} をそのバンドルとする。
 <!--/-->
 
 ```agda
@@ -1470,7 +1470,7 @@ Completeness uses the bundles at the members of `B`{.Agda}. For a member `c`{.Ag
 <!--zh-->
 完备性使用 `B`{.Agda} 的元素处的束。对元素 `c`{.Agda}，束 `U`{.Agda} 给出一个取值，而 `table-in`{.Agda} 把它记录在 `B`{.Agda} 处的表中。
 <!--ja-->
-完備さは `B`{.Agda} の要素での束を使う。要素 `c`{.Agda} について、束 `U`{.Agda} が値を与え、`table-in`{.Agda} がそれを `B`{.Agda} での表に記録する。
+完備さは `B`{.Agda} の要素でのバンドルを使う。要素 `c`{.Agda} について、バンドル `U`{.Agda} が値を与え、`table-in`{.Agda} がそれを `B`{.Agda} での表に記録する。
 <!--/-->
 
 ```agda
@@ -1485,7 +1485,7 @@ The bundle at `c`{.Agda} comes from `tableAt`{.Agda}, and `c`{.Agda} is an ordin
 <!--zh-->
 `c`{.Agda} 处的束来自 `tableAt`{.Agda}，而 `c`{.Agda} 是序数，因为 `B`{.Agda} 是序数。
 <!--ja-->
-`c`{.Agda} での束は `tableAt`{.Agda} から来る。`B`{.Agda} が順序数なので `c`{.Agda} も順序数である。
+`c`{.Agda} でのバンドルは `tableAt`{.Agda} から来る。`B`{.Agda} が順序数なので `c`{.Agda} も順序数である。
 <!--/-->
 
 ```agda
@@ -1896,7 +1896,7 @@ For a constructible ordinal `α`{.Agda}, the bundle at `α`{.Agda} contains a ta
 <!--ja-->
 ## 諸段階の表
 
-構成可能な順序数 `α`{.Agda} に対し、`α`{.Agda} での束は `α`{.Agda} までの階層の表を含む。これを `hierL`{.Agda} と呼ぶ。その要素は、`α`{.Agda} の下の添字 `c`{.Agda} と段階 `Lset c`{.Agda} の対ちょうどである。
+構成可能な順序数 `α`{.Agda} に対し、`α`{.Agda} でのバンドルは `α`{.Agda} までの階層の表を含む。これを `hierL`{.Agda} と呼ぶ。その要素は、`α`{.Agda} の下の添字 `c`{.Agda} と段階 `Lset c`{.Agda} の対ちょうどである。
 <!--/-->
 
 <!--en-->
@@ -1904,7 +1904,7 @@ For a constructible ordinal `α`{.Agda}, the bundle at `α`{.Agda} contains a ta
 <!--zh-->
 **构造** (`hierL`{.Agda}) 这个表是 `tableAt`{.Agda} 所给出的束的第一分量。
 <!--ja-->
-**構成** (`hierL`{.Agda}) この表は、`tableAt`{.Agda} が与える束の第一成分である。
+**構成** (`hierL`{.Agda}) この表は、`tableAt`{.Agda} が与えるバンドルの第一成分である。
 <!--/-->
 
 ```agda
@@ -1917,7 +1917,7 @@ hierL α hα oα = LB.tableAt α hα oα .fst
 <!--zh-->
 **引理** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} 是 `α`{.Agda} 上的[层级]{.term-ref #hierarchy}之表，正如束所记录的那样。
 <!--ja-->
-**補題** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} は、束が記録する通り、`α`{.Agda} 上の階層の表である。
+**補題** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} は、バンドルが記録する通り、`α`{.Agda} 上の階層の表である。
 <!--/-->
 
 ```agda

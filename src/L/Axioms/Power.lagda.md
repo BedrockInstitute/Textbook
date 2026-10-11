@@ -109,7 +109,7 @@ To obtain the power set by separation we need one stage of the constructible hie
 <!--zh-->
 ## 界定可构造子集
 
-要通过分离得到幂集，需要可构造层级中的一个[层]{.term-ref #stage}，使它包含 `a`{.Agda} 的每个可构造子集。`a`{.Agda} 在外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的子集是集合 `𝒫V A`{.Agda} 的元素，这些元素由一个小类型编号。可构造子集就是这样的元素，并落在一个最小的[层]{.term-ref #stage}中，而小的序数族有上界序数。然而，`𝒫V A`{.Agda} 的可构造元素所成的族本身并不由小类型编号，因为可构造性 `isL v`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。它是零化命题，而零化命题降级，即 Ω♯⁺ 降级中供逻辑使用的那一半，给它一个小的副本。模块 `Bound`{.Agda} 对固定的 `a`{.Agda} 完成这一论证。在其中，`A`{.Agda} 是 `a`{.Agda} 的[底层]{.gloss}集合，`P`{.Agda} 是它在 `V♯`{.Agda} 中的幂集 `𝒫V A`{.Agda}。
+要通过分离得到幂集，需要可构造层级中的一个[层]{.term-ref #stage}，使它包含 `a`{.Agda} 的每个可构造子集。`a`{.Agda} 在外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的子集是集合 `𝒫V A`{.Agda} 的元素，这些元素由一个小类型编号。可构造子集就是这样的元素，并落在一个最小的[层]{.term-ref #stage}中，而小的序数族有上界序数。然而，`𝒫V A`{.Agda} 的可构造元素所成的族本身并不由小类型编号，因为可构造性 `isL v`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。它是零化命题，而零化命题降级，即 Ω♯⁺ 降级中供逻辑使用的那一半，给它一个小副本。模块 `Bound`{.Agda} 对固定的 `a`{.Agda} 完成这一论证。在其中，`A`{.Agda} 是 `a`{.Agda} 的[底层]{.gloss}集合，`P`{.Agda} 是它在 `V♯`{.Agda} 中的幂集 `𝒫V A`{.Agda}。
 <!--ja-->
 ## 構成可能部分集合の上界
 

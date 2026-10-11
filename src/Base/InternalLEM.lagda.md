@@ -21,17 +21,17 @@ open import Base.DoubleNegationSheaf
 ```
 
 <!--en-->
-Excluded middle would decide every proposition from outside, and the choice principles of classical set theory already imply it (Diaconescu's theorem), so this book assumes neither. Classical reasoning is recovered inside instead: within the logic of null propositions, a proposition either holds or is refuted, although nothing outside that logic learns which. This chapter shows that when a proposition is tested at its own level, this costs nothing. We show that an irrefutable existence then holds in the sheaf existential, that every small truth value satisfies [internal excluded middle]{.term-ref #internal-excluded-middle}, and that the small truth values are exactly the sheafified Booleans. We then measure the size of propositions and types, and show that a proposition at a higher level is decided for free as soon as it has a small copy. The preceding chapter leaves two questions:
+Excluded middle would decide every proposition from outside, and the choice principles of classical set theory already imply it (Diaconescu's theorem), so this book assumes neither. Classical reasoning is recovered inside instead: within the logic of null propositions, a proposition either holds or is refuted, although nothing outside that logic learns which. This chapter shows that when a proposition is tested at its own level, this costs nothing. We show that an irrefutable existence then holds in the sheaf existential, that every small truth value satisfies [internal excluded middle]{.term-ref #internal-excluded-middle}, and that the small truth values are exactly the sheafified Booleans. We then measure the size of propositions and types, and show that a proposition at a higher level is decided for free as soon as it has a [small copy]{.term-intro #small-copy}. The preceding chapter leaves two questions:
 
 - A case distinction on an undecided proposition produces data in a sheaf. Can it also prove a null goal?
 - Which classical principles hold among the small truth values `Ω♯ ℓ`{.Agda}, with no assumption, and which propositions at a higher level share them?
 <!--zh-->
-排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章说明，当命题在自身的等级上接受检验时，这一切不需要任何代价。我们证明，这时不可反驳的存在在层化存在量化中成立，每个小真值都满足[内部排中律]{.term-ref #internal-excluded-middle}，并且小真值恰好就是层化的布尔值。随后我们度量命题与类型的尺寸，并说明更高等级的命题只要有小副本，也可以免费判定。上一章留下两个问题：
+排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章说明，当命题在自身的等级上接受检验时，这一切不需要任何代价。我们证明，这时不可反驳的存在在层化存在量化中成立，每个小真值都满足[内部排中律]{.term-ref #internal-excluded-middle}，并且小真值恰好就是层化的布尔值。随后我们度量命题与类型的尺寸，并说明更高等级的命题只要有[小副本]{.term-intro #small-copy}，也可以免费判定。上一章留下两个问题：
 
 - 对未被判定的命题分情形，能在[层]{.term-ref #sheaf}中产生数据。它能否也证明零化的目标？
 - 不加任何假设，小真值 `Ω♯ ℓ`{.Agda} 之间有哪些经典原理成立？更高等级上的哪些命题也享有它们？
 <!--ja-->
-排中律は外部からすべての命題を判定するものであり、古典集合論の選択原理はすでにそれを含意する (Diaconescu の定理)。そのため本書はどちらも仮定しない。古典的推論は代わりに内部で回復される。零化命題の論理の中では、命題は成り立つか反駁されるかのどちらかであるが、その論理の外にあるものはどちらであるかを知らない。本章は、命題が自分自身のレベルで検査されるとき、これに何の代価も要らないことを示す。そのとき反論不能な存在が層化存在量化の中で成り立つこと、すべての小さな真理値が[内部排中律]{.term-ref #internal-excluded-middle}を満たすこと、小さな真理値がちょうど層化したブール値であることを示す。続いて命題と型の大きさを測り、より高いレベルの命題も、小さな複製をもちさえすれば無償で判定できることを示す。前章から二つの問いが残っている。
+排中律は外部からすべての命題を判定するものであり、古典集合論の選択原理はすでにそれを含意する (Diaconescu の定理)。そのため本書はどちらも仮定しない。古典的推論は代わりに内部で回復される。零化命題の論理の中では、命題は成り立つか反駁されるかのどちらかであるが、その論理の外にあるものはどちらであるかを知らない。本章は、命題が自分自身のレベルで検査されるとき、これに何の代価も要らないことを示す。そのとき反論不能な存在が層化存在量化の中で成り立つこと、すべての小さな真理値が[内部排中律]{.term-ref #internal-excluded-middle}を満たすこと、小さな真理値がちょうど層化したブール値であることを示す。続いて命題と型の大きさを測り、より高いレベルの命題も、[小さな複製]{.term-intro #small-copy}をもちさえすれば無償で判定できることを示す。前章から二つの問いが残っている。
 
 - 判定されていない命題についての場合分けは、層の中にデータを作る。零化命題であるゴールも証明できるか。
 - 仮定なしに、小さな真理値 `Ω♯ ℓ`{.Agda} の間でどの古典的原理が成り立つか。より高いレベルのどの命題がそれを共有するか。
@@ -654,7 +654,7 @@ isEssSmall {ℓ} A = Σ[ X ∶ Type ℓ ] (X ≃ A)
 <!--zh-->
 **引理** (`isPropIsEssSmall`{.Agda}) 本质上是小的这一性质是命题。两个小副本经由 `A`{.Agda} 等价；泛等性把这个等价变成路径，`ua→`{.Agda} 则说明两个到 `A`{.Agda} 的等价沿这条路径一致。
 <!--ja-->
-**補題** (`isPropIsEssSmall`{.Agda}) 本質的に小さいことは命題である。二つの小さな複製は `A`{.Agda} を通して同値である。一価性がその同値をパスに変え、`ua→`{.Agda} は `A`{.Agda} への二つの同値がそのパスに沿って一致することを示す。
+**補題** (`isPropIsEssSmall`{.Agda}) 本質的に小さいことは命題である。二つの小さな複製は `A`{.Agda} を通して同値である。[一価性]{.term-ref #univalence}がその同値をパスに変え、`ua→`{.Agda} は `A`{.Agda} への二つの同値がそのパスに沿って一致することを示す。
 <!--/-->
 
 ```agda

@@ -22,15 +22,15 @@ A relation coded in `L` is a constructible set of ordered pairs whose endpoints 
 
 Replacement for formulas of this kind consumes null resizing, and the chapters on recursion, on graphs of recursions and on definable injections that supply it take both atoms as parameters. The one case distinction in the existence proof for correct tables is decided differently, by a small copy of membership in a set of the hierarchy, so it spends no further resizing.
 <!--zh-->
-本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分律成立时，这张图便是从原论域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分律成立时，这张图便是从原定义域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
-在 `L` 中编码的关系，是端点落在某个可构造论域中的有序对所构成的可构造集合。塌缩给论域的每个点指派一个序数，它记录该点在关系中的位置，这些序数所成的集合就是关系的序型。问题在于，`L` 本身是否把这个集合，连同从论域到它的指派，当作可构造集合包含在内。我们分三步回答。首先沿关系递归，把关系塌缩到序数上，递归在论域的一个小呈现上进行。然后用一阶集合论语言的公式描述这个塌缩，使替换把它的取值和它的图收集为 `L` 的集合。最后，关系的三分律使图成为单射，从而成为编码单射；一个逆向构造则把这个单射反过来用在任何有原像的塌缩值的集合上。
+在 `L` 中编码的关系，是端点落在某个可构造定义域中的有序对所构成的可构造集合。塌缩给定义域的每个点指派一个序数，它记录该点在关系中的位置，这些序数所成的集合就是关系的序型。问题在于，`L` 本身是否把这个集合，连同从定义域到它的指派，当作可构造集合包含在内。我们分三步回答。首先沿关系递归，把关系塌缩到序数上，递归在定义域的一个小呈现上进行。然后用一阶集合论语言的公式描述这个塌缩，使替换把它的取值和它的图收集为 `L` 的集合。最后，关系的三分律使图成为单射，从而成为编码单射；一个逆向构造则把这个单射反过来用在任何有原像的塌缩值的集合上。
 
 这类公式的替换要用到零化命题降级，提供替换的递归、递归的图和可定义单射这几章都取两个原子为参数。在证明正确表存在时，唯一的一次情形区分是另行判定的，用的是层级中集合的成员关系的小副本，所以不再花费降级。
 <!--ja-->
-本章は、構成可能宇宙の内部で順序型を構成する。そこで符号化された整礎関係を順序数へ崩壊させ、崩壊の正確な値域 (`otL`{.Agda}) と崩壊のグラフ (`colTable`{.Agda}) をそれぞれ集合として集める。三分律が成り立つとき、このグラフは元の論域からその値域への符号化された単射になる (`Code`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙の内部で順序型を構成する。そこで符号化された整礎関係を順序数へ崩壊させ、崩壊の正確な値域 (`otL`{.Agda}) と崩壊のグラフ (`colTable`{.Agda}) をそれぞれ集合として集める。三分律が成り立つとき、このグラフは元の定義域からその値域への符号化された単射になる (`Code`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
-`L` で符号化された関係は、両端が構成可能な論域に属する順序対からなる構成可能集合である。崩壊は論域の各点に、関係の中でのその点の位置を記録する順序数を割り当て、これらの順序数の集合が関係の順序型である。問いは、`L` 自身がこの集合と、論域からそこへの割り当てを、構成可能集合として含むかどうかである。三段階で答える。まず関係に沿った再帰で関係を順序数へ崩壊させる。この再帰は論域の小さな提示の上で行う。次に崩壊を一階の集合論の言語の論理式で記述し、置換によってその値とグラフが `L` の集合に集められるようにする。最後に、関係の三分律によってグラフは単射になり、符号化された単射になる。逆向きの構成は、この単射を、原像をもつ崩壊値の任意の集合の上で逆に走らせる。
+`L` で符号化された関係は、両端が構成可能な定義域に属する順序対からなる構成可能集合である。崩壊は定義域の各点に、関係の中でのその点の位置を記録する順序数を割り当て、これらの順序数の集合が関係の順序型である。問いは、`L` 自身がこの集合と、定義域からそこへの割り当てを、構成可能集合として含むかどうかである。三段階で答える。まず関係に沿った再帰で関係を順序数へ崩壊させる。この再帰は定義域の小さな提示の上で行う。次に崩壊を一階の集合論の言語の論理式で記述し、置換によってその値とグラフが `L` の集合に集められるようにする。最後に、関係の三分律によってグラフは単射になり、符号化された単射になる。逆向きの構成は、この単射を、原像をもつ崩壊値の任意の集合の上で逆に走らせる。
 
 この種の論理式についての置換は零化命題リサイズを消費し、それを供給する再帰、再帰のグラフ、定義可能な単射の各章は、二つの原子を引数にとる。正しい表の存在証明に現れる唯一の場合分けは別の仕方で判定され、階層の集合への帰属の小さな複製を使うので、リサイズをさらに消費することはない。
 <!--/-->
@@ -104,13 +104,13 @@ To recurse along `R`{.Agda} in the metatheory, the points of `D`{.Agda} must for
 <!--zh-->
 ## 塌缩一个编码的关系
 
-固定可构造集合 `D`{.Agda}，即论域，以及由有序对构成的可构造集合 `R`{.Agda}，即关系。假设 `Rsub`{.Agda} 只说 `R`{.Agda} 中记录的每个有序对的两个端点都属于 `D`{.Agda}。形成塌缩时才加入良基性和传递性，证明单射性时更晚才加入三分律，而全章不对关系假设任何外延性。
+固定可构造集合 `D`{.Agda}，即定义域，以及由有序对构成的可构造集合 `R`{.Agda}，即关系。假设 `Rsub`{.Agda} 只说 `R`{.Agda} 中记录的每个有序对的两个端点都属于 `D`{.Agda}。形成塌缩时才加入良基性和传递性，证明单射性时更晚才加入三分律，而全章不对关系假设任何外延性。
 
 要在元理论中沿 `R`{.Agda} 递归，`D`{.Agda} 的点必须构成一个小类型。`D`{.Agda} 的典范呈现提供了这样的类型，`R`{.Agda} 所编码的关系则以小的形式搬到它上面。模块 `Collapse`{.Agda} 构造这个小关系，对它作 Mostowski 塌缩，并把塌缩值作为可构造集合交回。
 <!--ja-->
 ## 符号化された関係を崩壊させる
 
-構成可能集合 `D`{.Agda} (論域) と、順序対からなる構成可能集合 `R`{.Agda} (関係) を固定する。仮定 `Rsub`{.Agda} が述べるのは、`R`{.Agda} に記録された各対の両端が `D`{.Agda} に属することだけである。整礎性と推移性は崩壊を作る段階で、三分律は単射性を示す段階でさらに後に加え、関係についての外延性の仮定は章全体を通して置かない。
+構成可能集合 `D`{.Agda} (定義域) と、順序対からなる構成可能集合 `R`{.Agda} (関係) を固定する。仮定 `Rsub`{.Agda} が述べるのは、`R`{.Agda} に記録された各対の両端が `D`{.Agda} に属することだけである。整礎性と推移性は崩壊を作る段階で、三分律は単射性を示す段階でさらに後に加え、関係についての外延性の仮定は章全体を通して置かない。
 
 メタ理論で `R`{.Agda} に沿って再帰するには、`D`{.Agda} の点が小さな型をなす必要がある。`D`{.Agda} の正準な提示がそのような型を与え、`R`{.Agda} が符号化する関係はその上に小さな形で移される。モジュール `Collapse`{.Agda} はこの小さな関係を作り、それに Mostowski 崩壊を適用して、崩壊値を構成可能集合として返す。
 <!--/-->
@@ -130,11 +130,11 @@ Membership in the domain is a one-place predicate on the carrier.
 
 **Definition** (`Mem`{.Agda}) The type `Mem x`{.Agda} is the underlying type of the membership of `x`{.Agda} in `D`{.Agda}. It lives one level above `ℓ`{.Agda}.
 <!--zh-->
-论域中的成员关系是载体上的一元谓词。
+定义域中的成员关系是载体上的一元谓词。
 
 **定义** (`Mem`{.Agda}) 类型 `Mem x`{.Agda} 是 `x`{.Agda} 属于 `D`{.Agda} 的底层类型。它位于 `ℓ`{.Agda} 之上一个等级。
 <!--ja-->
-論域への帰属は台の上の一項述語である。
+定義域への帰属は台の上の一項述語である。
 
 **定義** (`Mem`{.Agda}) 型 `Mem x`{.Agda} は、`x`{.Agda} が `D`{.Agda} に属することの基礎型である。それは `ℓ`{.Agda} より一つ上のレベルにある。
 <!--/-->
@@ -400,7 +400,7 @@ Fix a table `F`{.Agda}, a relation `R`{.Agda} and an input `x`{.Agda}. The four 
 
 塌缩是在元理论中递归定义的，`L` 看不见这个递归。要把塌缩值收集成 `L` 的集合，就必须用一阶集合论语言的公式描述塌缩，并以关系 `R`{.Agda} 为常元。标准的描述是：当某个有序对的集合，即表，记录了所需的全部前驱的取值时，`z`{.Agda} 就是 `p`{.Agda} 的塌缩值。我们先在元理论中陈述对表的条件，再把同样的条件写成公式。
 
-固定表 `F`{.Agda}、关系 `R`{.Agda} 和输入 `x`{.Agda}。这四个条件不涉及论域，所以它们谈论的是任意的可构造集合。
+固定表 `F`{.Agda}、关系 `R`{.Agda} 和输入 `x`{.Agda}。这四个条件不涉及定义域，所以它们谈论的是任意的可构造集合。
 
 **定义** (`Complete`{.Agda}) 当 `x`{.Agda} 在 `R`{.Agda} 下的每个前驱 `y`{.Agda} 都有记录的取值时，表 `F`{.Agda} 在 `x`{.Agda} 处是完整的：即存在某个 `u`{.Agda} 使 `F`{.Agda} 对 `y`{.Agda} 与 `u`{.Agda} 成立，这一存在是层化存在量化。完整性记住有一个条目存在，而不选定它，也不断言取值唯一。
 <!--ja-->
@@ -408,7 +408,7 @@ Fix a table `F`{.Agda}, a relation `R`{.Agda} and an input `x`{.Agda}. The four 
 
 崩壊はメタ理論での再帰によって定義されており、`L` はその再帰を見ることができない。崩壊値を `L` の集合に集めるには、関係 `R`{.Agda} を定数として、一階の集合論の言語の論理式で崩壊を記述しなければならない。標準的な記述は次のとおりである。順序対の集合、すなわち表が、必要なすべての前者の値を記録しているとき、`z`{.Agda} は `p`{.Agda} の崩壊値である。まずメタ理論で表についての条件を述べ、次に同じ条件を論理式として書く。
 
-表 `F`{.Agda}、関係 `R`{.Agda}、入力 `x`{.Agda} を固定する。四つの条件は論域に言及しないので、任意の構成可能集合について語る。
+表 `F`{.Agda}、関係 `R`{.Agda}、入力 `x`{.Agda} を固定する。四つの条件は定義域に言及しないので、任意の構成可能集合について語る。
 
 **定義** (`Complete`{.Agda}) `x`{.Agda} の `R`{.Agda} に関するすべての前者 `y`{.Agda} が記録された値をもつとき、表 `F`{.Agda} は `x`{.Agda} で完全である。すなわち、`F`{.Agda} が `y`{.Agda} と `u`{.Agda} について成り立つ `u`{.Agda} が存在し、この存在は層化存在量化である。完全性は、項目が存在することを覚えているだけで、一つを選ぶわけではなく、値が一意であるとも主張しない。
 <!--/-->
@@ -448,9 +448,9 @@ ValueIs F R x v = (w : S) → ((w .fst ∈ᵗ v .fst) → Src F R x w)
 <!--en-->
 **Definition** (`Correct`{.Agda}) A table is correct when each pair it contains is complete at its input and has exactly the predecessor values as its output. The condition names no domain: it requires no entries outside the table and forbids none. The uniqueness lemma below ties a recorded value to the collapse only for inputs that belong to `D`{.Agda}.
 <!--zh-->
-**定义** (`Correct`{.Agda}) 当表所含的每个有序对在其输入处完整，且其输出恰是各前驱的取值时，这张表是正确的。该条件不指名论域：它不要求表之外的条目，也不禁止它们。下面的唯一性引理只对属于 `D`{.Agda} 的输入，把记录的取值与塌缩联系起来。
+**定义** (`Correct`{.Agda}) 当表所含的每个有序对在其输入处完整，且其输出恰是各前驱的取值时，这张表是正确的。该条件不指名定义域：它不要求表之外的条目，也不禁止它们。下面的唯一性引理只对属于 `D`{.Agda} 的输入，把记录的取值与塌缩联系起来。
 <!--ja-->
-**定義** (`Correct`{.Agda}) 表が正しいとは、それが含む各対について、その入力で完全であり、出力がちょうど前者の値であることをいう。この条件は論域を指定しない。表の外の項目を要求することも、禁じることもない。後の一意性の補題が、記録された値と崩壊を結びつけるのは、`D`{.Agda} に属する入力についてだけである。
+**定義** (`Correct`{.Agda}) 表が正しいとは、それが含む各対について、その入力で完全であり、出力がちょうど前者の値であることをいう。この条件は定義域を指定しない。表の外の項目を要求することも、禁じることもない。後の一意性の補題が、記録された値と崩壊を結びつけるのは、`D`{.Agda} に属する入力についてだけである。
 <!--/-->
 
 ```agda
@@ -1484,9 +1484,9 @@ Uniqueness again opens `ψ-out`{.Agda}. A solution in the first case contradicts
 <!--en-->
 By `fc`{.Agda}, the domain `D`{.Agda} with the graph `ψ`{.Agda} is a `Recursion`{.Agda} of the recursion chapter. Replacement collects its values into the table `T.table`{.Agda}, with the introduction law `table-in`{.Agda} and the elimination law `table-out`{.Agda}. Replacement for an arbitrary formula is where null resizing enters this existence proof, through the parameters of `Of`{.Agda}.
 <!--zh-->
-由 `fc`{.Agda}，论域 `D`{.Agda} 连同图 `ψ`{.Agda} 构成递归那一章的一个 `Recursion`{.Agda}。替换把它的取值收集到表 `T.table`{.Agda}，并带有引入律 `table-in`{.Agda} 与消去律 `table-out`{.Agda}。对任意公式的替换，正是零化命题降级通过 `Of`{.Agda} 的参数进入这一存在性证明之处。
+由 `fc`{.Agda}，定义域 `D`{.Agda} 连同图 `ψ`{.Agda} 构成递归那一章的一个 `Recursion`{.Agda}。替换把它的取值收集到表 `T.table`{.Agda}，并带有引入律 `table-in`{.Agda} 与消去律 `table-out`{.Agda}。对任意公式的替换，正是零化命题降级通过 `Of`{.Agda} 的参数进入这一存在性证明之处。
 <!--ja-->
-`fc`{.Agda} により、論域 `D`{.Agda} とグラフ `ψ`{.Agda} は、再帰の章の `Recursion`{.Agda} をなす。置換はその値を表 `T.table`{.Agda} に集め、導入の法則 `table-in`{.Agda} と除去の法則 `table-out`{.Agda} が付く。任意の論理式についての置換が、`Of`{.Agda} の引数を通して、この存在証明に零化命題リサイズが入る場所である。
+`fc`{.Agda} により、定義域 `D`{.Agda} とグラフ `ψ`{.Agda} は、再帰の章の `Recursion`{.Agda} をなす。置換はその値を表 `T.table`{.Agda} に集め、導入の法則 `table-in`{.Agda} と除去の法則 `table-out`{.Agda} が付く。任意の論理式についての置換が、`Of`{.Agda} の引数を通して、この存在証明に零化命題リサイズが入る場所である。
 <!--/-->
 
 ```agda
@@ -1957,11 +1957,11 @@ Uniqueness (`colFo-val`{.Agda}) and existence (`approx-at`{.Agda}) together say 
 <!--zh-->
 唯一性 (`colFo-val`{.Agda}) 与存在性 (`approx-at`{.Agda}) 合起来说明 `colFo`{.Agda} 在 `D`{.Agda} 上定义了塌缩。我们把它打包为 `L` 中的递归。
 
-**构造** (`otR`{.Agda}) 递归 `otR`{.Agda} 的论域是 `D`{.Agda}，图是 `colFo`{.Agda}。它是私有的，因为它的用处是为下面的替换提供输入。
+**构造** (`otR`{.Agda}) 递归 `otR`{.Agda} 的定义域是 `D`{.Agda}，图是 `colFo`{.Agda}。它是私有的，因为它的用处是为下面的替换提供输入。
 <!--ja-->
 一意性 (`colFo-val`{.Agda}) と存在 (`approx-at`{.Agda}) を合わせると、`colFo`{.Agda} が `D`{.Agda} 上で崩壊を定義することが分かる。これを `L` の中の再帰としてまとめる。
 
-**構成** (`otR`{.Agda}) 再帰 `otR`{.Agda} は論域 `D`{.Agda} とグラフ `colFo`{.Agda} をもつ。これは私的であり、その用途は下の置換に入力を渡すことである。
+**構成** (`otR`{.Agda}) 再帰 `otR`{.Agda} は定義域 `D`{.Agda} とグラフ `colFo`{.Agda} をもつ。これは私的であり、その用途は下の置換に入力を渡すことである。
 <!--/-->
 
 ```agda
@@ -2055,9 +2055,9 @@ To apply `table-out`{.Agda}, the set `y`{.Agda} must be a constructible set. Thi
 <!--en-->
 The same recursion has a graph, the set of the ordered pairs of an input with its value. It is built by the module `RecursionGraph`{.Agda} of the recursion-graph chapter. We use its set `F`{.Agda} with its introduction law `F-in`{.Agda} and elimination law `F-out`{.Agda}, the recovery of coordinates `pair-out`{.Agda}, and the two properties of a function, single-valuedness `sv`{.Agda} and the exact domain `dm`{.Agda}.
 <!--zh-->
-同一个递归还有它的图，即输入与其取值的有序对所成的集合，由递归的图那一章的模块 `RecursionGraph`{.Agda} 构造。我们使用它的集合 `F`{.Agda} 及引入律 `F-in`{.Agda} 与消去律 `F-out`{.Agda}，恢复坐标的 `pair-out`{.Agda}，以及函数的两条性质：单值性 `sv`{.Agda} 与恰好的论域 `dm`{.Agda}。
+同一个递归还有它的图，即输入与其取值的有序对所成的集合，由递归的图那一章的模块 `RecursionGraph`{.Agda} 构造。我们使用它的集合 `F`{.Agda} 及引入律 `F-in`{.Agda} 与消去律 `F-out`{.Agda}，恢复坐标的 `pair-out`{.Agda}，以及函数的两条性质：单值性 `sv`{.Agda} 与恰好的定义域 `dm`{.Agda}。
 <!--ja-->
-同じ再帰にはグラフ、すなわち入力とその値の順序対の集合がある。それは再帰のグラフの章のモジュール `RecursionGraph`{.Agda} によって作られる。その集合 `F`{.Agda} と導入の法則 `F-in`{.Agda}、除去の法則 `F-out`{.Agda}、座標を復元する `pair-out`{.Agda}、そして関数の二つの性質、すなわち一価性 `sv`{.Agda} と正確な論域 `dm`{.Agda} を使う。
+同じ再帰にはグラフ、すなわち入力とその値の順序対の集合がある。それは再帰のグラフの章のモジュール `RecursionGraph`{.Agda} によって作られる。その集合 `F`{.Agda} と導入の法則 `F-in`{.Agda}、除去の法則 `F-out`{.Agda}、座標を復元する `pair-out`{.Agda}、そして関数の二つの性質、すなわち一価性 `sv`{.Agda} と正確な定義域 `dm`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -2132,13 +2132,13 @@ The module `Code`{.Agda} fixes `D`{.Agda}, `R`{.Agda} and `Rsub`{.Agda}, as `Int
 <!--zh-->
 ## 作为编码单射的图
 
-从 `D`{.Agda} 到序型的编码单射，是具有四条性质的可构造图：它是单值的，它的论域恰好是 `D`{.Agda}，它是单射，它的取值落在 `otL`{.Agda} 中。塌缩的图 `colTable`{.Agda} 已经具有第一、第二和第四条性质。单射性不是自动的：没有关系的外延性时，前驱相同的两个点有相同的塌缩值。三分律排除了这种情形，因为这时任意两点可以比较，而可比较的两点除非相等，否则塌缩值不同。
+从 `D`{.Agda} 到序型的编码单射，是具有四条性质的可构造图：它是单值的，它的定义域恰好是 `D`{.Agda}，它是单射，它的取值落在 `otL`{.Agda} 中。塌缩的图 `colTable`{.Agda} 已经具有第一、第二和第四条性质。单射性不是自动的：没有关系的外延性时，前驱相同的两个点有相同的塌缩值。三分律排除了这种情形，因为这时任意两点可以比较，而可比较的两点除非相等，否则塌缩值不同。
 
 模块 `Code`{.Agda} 像 `Internal`{.Agda} 那样固定 `D`{.Agda}、`R`{.Agda} 与 `Rsub`{.Agda}，并分两个阶段收集这四条性质。子模块 `Conjuncts`{.Agda} 证明只需要良基性和传递性的那几条，子模块 `Inj`{.Agda} 再加入三分律。
 <!--ja-->
 ## 符号化された単射としてのグラフ
 
-`D`{.Agda} から順序型への符号化された単射は、四つの性質をもつ構成可能グラフである。一価であり、その論域がちょうど `D`{.Agda} であり、単射であり、値が `otL`{.Agda} に入る。崩壊のグラフ `colTable`{.Agda} は、第一、第二、第四の性質をすでにもつ。単射性は自動的ではない。関係の外延性がなければ、前者が同じ二点は同じ崩壊値をもつからである。三分律はこれを排除する。このとき任意の二点が比較でき、比較できる二点は、等しくない限り異なる崩壊値をもつからである。
+`D`{.Agda} から順序型への符号化された単射は、四つの性質をもつ構成可能グラフである。一価であり、その定義域がちょうど `D`{.Agda} であり、単射であり、値が `otL`{.Agda} に入る。崩壊のグラフ `colTable`{.Agda} は、第一、第二、第四の性質をすでにもつ。単射性は自動的ではない。関係の外延性がなければ、前者が同じ二点は同じ崩壊値をもつからである。三分律はこれを排除する。このとき任意の二点が比較でき、比較できる二点は、等しくない限り異なる崩壊値をもつからである。
 
 モジュール `Code`{.Agda} は `Internal`{.Agda} と同じく `D`{.Agda}、`R`{.Agda}、`Rsub`{.Agda} を固定し、四つの性質を二段階で集める。部分モジュール `Conjuncts`{.Agda} は整礎性と推移性だけを必要とする性質を証明し、部分モジュール `Inj`{.Agda} が三分律を加える。
 <!--/-->
@@ -2197,9 +2197,9 @@ We open the previous construction publicly.
 <!--en-->
 **Construction** (`γ`{.Agda}) The environment for the properties of a coded injection lists the graph at position zero and the domain at position one, as `InjCode`{.Agda} requires. Here the graph is `colTable`{.Agda} and the domain is `D`{.Agda}.
 <!--zh-->
-**构造** (`γ`{.Agda}) 编码单射的各性质所用的环境，如 `InjCode`{.Agda} 所要求的，把图放在位置零，把论域放在位置一。这里图是 `colTable`{.Agda}，论域是 `D`{.Agda}。
+**构造** (`γ`{.Agda}) 编码单射的各性质所用的环境，如 `InjCode`{.Agda} 所要求的，把图放在位置零，把定义域放在位置一。这里图是 `colTable`{.Agda}，定义域是 `D`{.Agda}。
 <!--ja-->
-**構成** (`γ`{.Agda}) 符号化された単射の性質のための環境は、`InjCode`{.Agda} が求めるとおり、グラフを位置 0 に、論域を位置 1 に並べる。ここでグラフは `colTable`{.Agda}、論域は `D`{.Agda} である。
+**構成** (`γ`{.Agda}) 符号化された単射の性質のための環境は、`InjCode`{.Agda} が求めるとおり、グラフを位置 0 に、定義域を位置 1 に並べる。ここでグラフは `colTable`{.Agda}、定義域は `D`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -2216,12 +2216,12 @@ We open the previous construction publicly.
 **构造** (`sv`{.Agda} `dm`{.Agda})
 
 - `sv`{.Agda} 说图是单值的，即 `svAt zero`{.Agda} 的满足。它是递归的图的性质 `CT.sv`{.Agda}。
-- `dm`{.Agda} 说图的论域恰好是 `D`{.Agda}，即 `domAt zero (suc zero)`{.Agda} 的满足。它是性质 `CT.dm`{.Agda}。
+- `dm`{.Agda} 说图的定义域恰好是 `D`{.Agda}，即 `domAt zero (suc zero)`{.Agda} 的满足。它是性质 `CT.dm`{.Agda}。
 <!--ja-->
 **構成** (`sv`{.Agda} `dm`{.Agda})
 
 - `sv`{.Agda} はグラフが一価であること、すなわち `svAt zero`{.Agda} の充足を述べる。それは再帰のグラフの性質 `CT.sv`{.Agda} である。
-- `dm`{.Agda} はグラフの論域がちょうど `D`{.Agda} であること、すなわち `domAt zero (suc zero)`{.Agda} の充足を述べる。それは性質 `CT.dm`{.Agda} である。
+- `dm`{.Agda} はグラフの定義域がちょうど `D`{.Agda} であること、すなわち `domAt zero (suc zero)`{.Agda} の充足を述べる。それは性質 `CT.dm`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -2343,9 +2343,9 @@ The two collapse values are equal, so `col-inj`{.Agda} identifies the indices `t
 <!--en-->
 **Construction** (`code`{.Agda}) All four properties are now proved. The single-valuedness `sv`{.Agda}, the exact domain `dm`{.Agda}, the injectivity `ij`{.Agda} and the range bound `ran`{.Agda} together form `InjCode colTable D otL`{.Agda}: the graph of the collapse is a coded injection of `D`{.Agda} into its order type. This record is available only inside the module that carries `tri`{.Agda}.
 <!--zh-->
-**构造** (`code`{.Agda}) 四条性质现在都已证明。单值性 `sv`{.Agda}、恰好的论域 `dm`{.Agda}、单射性 `ij`{.Agda} 与值域的界 `ran`{.Agda} 合起来构成 `InjCode colTable D otL`{.Agda}：塌缩的图是 `D`{.Agda} 到它的序型的编码单射。这个记录只在携带 `tri`{.Agda} 的模块内部可用。
+**构造** (`code`{.Agda}) 四条性质现在都已证明。单值性 `sv`{.Agda}、恰好的定义域 `dm`{.Agda}、单射性 `ij`{.Agda} 与值域的界 `ran`{.Agda} 合起来构成 `InjCode colTable D otL`{.Agda}：塌缩的图是 `D`{.Agda} 到它的序型的编码单射。这个记录只在携带 `tri`{.Agda} 的模块内部可用。
 <!--ja-->
-**構成** (`code`{.Agda}) 四つの性質がすべて証明された。一価性 `sv`{.Agda}、正確な論域 `dm`{.Agda}、単射性 `ij`{.Agda}、値域の上界 `ran`{.Agda} が合わさって `InjCode colTable D otL`{.Agda} をなす。崩壊のグラフは、`D`{.Agda} からその順序型への符号化された単射である。この記録は `tri`{.Agda} を運ぶモジュールの内部でだけ使える。
+**構成** (`code`{.Agda}) 四つの性質がすべて証明された。一価性 `sv`{.Agda}、正確な定義域 `dm`{.Agda}、単射性 `ij`{.Agda}、値域の上界 `ran`{.Agda} が合わさって `InjCode colTable D otL`{.Agda} をなす。崩壊のグラフは、`D`{.Agda} からその順序型への符号化された単射である。この記録は `tri`{.Agda} を運ぶモジュールの内部でだけ使える。
 <!--/-->
 
 ```agda
@@ -2356,9 +2356,9 @@ The two collapse values are equal, so `col-inj`{.Agda} identifies the indices `t
 <!--en-->
 The graph `colTable`{.Agda} runs from the domain to the order type. The converse construction runs from a set `X`{.Agda} of collapse values back to a set `Y`{.Agda} that contains members of the domain. It needs data at each use: for every `x`{.Agda} in `X`{.Agda} a preimage `pre`{.Agda}, an index `b`{.Agda} with `col b ≡ x .fst`{.Agda}, and a bound `bound`{.Agda} saying that the represented member `↪ b`{.Agda} lies in `Y`{.Agda}. These obligations do not follow from `otL-out`{.Agda} alone, which keeps a sheaf existential.
 <!--zh-->
-图 `colTable`{.Agda} 从论域通向序型。逆向的构造则从塌缩值的集合 `X`{.Agda} 回到含有论域成员的集合 `Y`{.Agda}。每次使用都需要数据：对 `X`{.Agda} 中的每个 `x`{.Agda}，一个原像 `pre`{.Agda}，即满足 `col b ≡ x .fst`{.Agda} 的指标 `b`{.Agda}；以及一个界 `bound`{.Agda}，说所表示的成员 `↪ b`{.Agda} 落在 `Y`{.Agda} 中。这些义务不能单从 `otL-out`{.Agda} 推出，后者保留的是层化存在量化。
+图 `colTable`{.Agda} 从定义域通向序型。逆向的构造则从塌缩值的集合 `X`{.Agda} 回到含有定义域成员的集合 `Y`{.Agda}。每次使用都需要数据：对 `X`{.Agda} 中的每个 `x`{.Agda}，一个原像 `pre`{.Agda}，即满足 `col b ≡ x .fst`{.Agda} 的指标 `b`{.Agda}；以及一个界 `bound`{.Agda}，说所表示的成员 `↪ b`{.Agda} 落在 `Y`{.Agda} 中。这些义务不能单从 `otL-out`{.Agda} 推出，后者保留的是层化存在量化。
 <!--ja-->
-グラフ `colTable`{.Agda} は論域から順序型へ向かう。逆向きの構成は、崩壊値の集合 `X`{.Agda} から、論域の要素を含む集合 `Y`{.Agda} へ戻る。使うたびにデータが要る。`X`{.Agda} の各 `x`{.Agda} について、`col b ≡ x .fst`{.Agda} をみたす添字 `b`{.Agda} である原像 `pre`{.Agda} と、表される要素 `↪ b`{.Agda} が `Y`{.Agda} にあるという上界 `bound`{.Agda} である。これらの義務は、層化存在量化を保つだけの `otL-out`{.Agda} からは従わず。
+グラフ `colTable`{.Agda} は定義域から順序型へ向かう。逆向きの構成は、崩壊値の集合 `X`{.Agda} から、定義域の要素を含む集合 `Y`{.Agda} へ戻る。使うたびにデータが要る。`X`{.Agda} の各 `x`{.Agda} について、`col b ≡ x .fst`{.Agda} をみたす添字 `b`{.Agda} である原像 `pre`{.Agda} と、表される要素 `↪ b`{.Agda} が `Y`{.Agda} にあるという上界 `bound`{.Agda} である。これらの義務は、層化存在量化を保つだけの `otL-out`{.Agda} からは従わず。
 <!--/-->
 
 ```agda
@@ -2383,9 +2383,9 @@ The graph `colTable`{.Agda} runs from the domain to the order type. The converse
 <!--en-->
 **Construction** (`fn`{.Agda}) For `x`{.Agda} in `X`{.Agda}, let `b`{.Agda} be the preimage chosen by `pre`{.Agda}. The inverse returns `up b`{.Agda}, the constructible set whose underlying set is the member `↪ b`{.Agda} of the domain. The proof `mx`{.Agda} is an argument because the chosen preimage depends on it.
 <!--zh-->
-**构造** (`fn`{.Agda}) 对 `X`{.Agda} 中的 `x`{.Agda}，设 `b`{.Agda} 是 `pre`{.Agda} 选出的原像。逆映射返回 `up b`{.Agda}，即底层集合是论域成员 `↪ b`{.Agda} 的可构造集合。证明 `mx`{.Agda} 是参数，因为选出的原像依赖于它。
+**构造** (`fn`{.Agda}) 对 `X`{.Agda} 中的 `x`{.Agda}，设 `b`{.Agda} 是 `pre`{.Agda} 选出的原像。逆映射返回 `up b`{.Agda}，即底层集合是定义域成员 `↪ b`{.Agda} 的可构造集合。证明 `mx`{.Agda} 是参数，因为选出的原像依赖于它。
 <!--ja-->
-**構成** (`fn`{.Agda}) `X`{.Agda} の `x`{.Agda} について、`pre`{.Agda} が選ぶ原像を `b`{.Agda} とする。逆写像は `up b`{.Agda}、すなわち基礎となる集合が論域の要素 `↪ b`{.Agda} である構成可能集合を返す。選ばれる原像が証明 `mx`{.Agda} に依存するので、それは引数になる。
+**構成** (`fn`{.Agda}) `X`{.Agda} の `x`{.Agda} について、`pre`{.Agda} が選ぶ原像を `b`{.Agda} とする。逆写像は `up b`{.Agda}、すなわち基礎となる集合が定義域の要素 `↪ b`{.Agda} である構成可能集合を返す。選ばれる原像が証明 `mx`{.Agda} に依存するので、それは引数になる。
 <!--/-->
 
 ```agda
@@ -2529,11 +2529,11 @@ The chapter collapsed a relation coded in `L` and put the collapse inside `L`. T
 <!--zh-->
 ## 小结
 
-本章塌缩了在 `L` 中编码的关系，并把塌缩放进 `L` 内部。模块 `Collapse`{.Agda} 把关系变成呈现 `Dom`{.Agda} 上的小关系 `_≺_`{.Agda}，用 `col`{.Agda} 塌缩它，并使每个塌缩值成为可构造集合 `colʟ`{.Agda}。公式 `colFo`{.Agda} 通过正确表描述塌缩。引理 `correct-val`{.Agda} 表明正确表与 `col`{.Agda} 一致，`approx`{.Agda} 表明正确表存在，其中唯一的情形区分由 `byCasesˢ`{.Agda} 判定。随后替换把取值收集为序型 `otL`{.Agda}，把有序对收集为图 `colTable`{.Agda}。在三分律之下，`code`{.Agda} 使 `colTable`{.Agda} 成为 `D`{.Agda} 到 `otL`{.Agda} 的编码单射，`injL`{.Agda} 则交回从塌缩值的集合回到论域的单射。因此，在 `L` 中编码的关系的序型本身就是可构造集合，从论域到它并返回的过程在 `L` 内部完成。
+本章塌缩了在 `L` 中编码的关系，并把塌缩放进 `L` 内部。模块 `Collapse`{.Agda} 把关系变成呈现 `Dom`{.Agda} 上的小关系 `_≺_`{.Agda}，用 `col`{.Agda} 塌缩它，并使每个塌缩值成为可构造集合 `colʟ`{.Agda}。公式 `colFo`{.Agda} 通过正确表描述塌缩。引理 `correct-val`{.Agda} 表明正确表与 `col`{.Agda} 一致，`approx`{.Agda} 表明正确表存在，其中唯一的情形区分由 `byCasesˢ`{.Agda} 判定。随后替换把取值收集为序型 `otL`{.Agda}，把有序对收集为图 `colTable`{.Agda}。在三分律之下，`code`{.Agda} 使 `colTable`{.Agda} 成为 `D`{.Agda} 到 `otL`{.Agda} 的编码单射，`injL`{.Agda} 则交回从塌缩值的集合回到定义域的单射。因此，在 `L` 中编码的关系的序型本身就是可构造集合，从定义域到它并返回的过程在 `L` 内部完成。
 <!--ja-->
 ## まとめ
 
-本章は `L` で符号化された関係を崩壊させ、その崩壊を `L` の内部に置いた。モジュール `Collapse`{.Agda} は関係を提示 `Dom`{.Agda} の上の小さな関係 `_≺_`{.Agda} にし、`col`{.Agda} で崩壊させ、各崩壊値を構成可能集合 `colʟ`{.Agda} にした。論理式 `colFo`{.Agda} は崩壊を正しい表を通して記述した。補題 `correct-val`{.Agda} は正しい表が `col`{.Agda} と一致することを示し、`approx`{.Agda} は正しい表が存在することを示した。そこでの唯一の場合分けは `byCasesˢ`{.Agda} が判定した。そのあと置換が値を順序型 `otL`{.Agda} に、順序対をグラフ `colTable`{.Agda} に集めた。三分律のもとで、`code`{.Agda} は `colTable`{.Agda} を `D`{.Agda} から `otL`{.Agda} への符号化された単射にし、`injL`{.Agda} は崩壊値の集合から論域へ戻る単射を返した。したがって、`L` で符号化された関係の順序型はそれ自身が構成可能集合であり、論域からそこへ、またそこから戻る道筋は `L` の内部にある。
+本章は `L` で符号化された関係を崩壊させ、その崩壊を `L` の内部に置いた。モジュール `Collapse`{.Agda} は関係を提示 `Dom`{.Agda} の上の小さな関係 `_≺_`{.Agda} にし、`col`{.Agda} で崩壊させ、各崩壊値を構成可能集合 `colʟ`{.Agda} にした。論理式 `colFo`{.Agda} は崩壊を正しい表を通して記述した。補題 `correct-val`{.Agda} は正しい表が `col`{.Agda} と一致することを示し、`approx`{.Agda} は正しい表が存在することを示した。そこでの唯一の場合分けは `byCasesˢ`{.Agda} が判定した。そのあと置換が値を順序型 `otL`{.Agda} に、順序対をグラフ `colTable`{.Agda} に集めた。三分律のもとで、`code`{.Agda} は `colTable`{.Agda} を `D`{.Agda} から `otL`{.Agda} への符号化された単射にし、`injL`{.Agda} は崩壊値の集合から定義域へ戻る単射を返した。したがって、`L` で符号化された関係の順序型はそれ自身が構成可能集合であり、定義域からそこへ、またそこから戻る道筋は `L` の内部にある。
 <!--/-->
 
 

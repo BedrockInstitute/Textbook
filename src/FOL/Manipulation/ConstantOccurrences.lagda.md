@@ -36,11 +36,11 @@ A formula's constants form an ordered list of occurrences. This chapter counts a
 <!--/-->
 
 <!--en-->
-Parameter abstraction rewrites a formula that mentions constants as a parameter-free formula of higher arity, together with the list of constants that the new variables will stand for. The construction needs that list to be finite, but it may not assume that equality on the constant domain is decidable, so it cannot merge or deduplicate entries. Two occurrences of the same constant therefore stay two separate positions, each later receiving its own replacement variable. The work divides into three steps: count the occurrences, enumerate them in order, and develop the index arithmetic that places the new variables after the existing free variables.
+Parameter abstraction rewrites a formula that mentions constants as a parameter-free formula of higher [arity]{.term-ref #arity}, together with the list of constants that the new variables will stand for. The construction needs that list to be finite, but it may not assume that equality on the constant domain is decidable, so it cannot merge or deduplicate entries. Two occurrences of the same constant therefore stay two separate positions, each later receiving its own replacement variable. The work divides into three steps: count the occurrences, enumerate them in order, and develop the index arithmetic that places the new variables after the existing free variables.
 <!--zh-->
-参数抽象把一条提及常元的公式改写为一条元数更高的无参公式，同时给出常元的列表，让新的变元逐个对应这些常元。构造需要这个列表是有限的，但不能假设常元域上的相等可判定，因此不能合并或去重条目。同一常元的两次出现因此保持为两个独立的位置，日后各自获得自己的替代变元。工作分三步：计数出现，按序枚举出现，再建立把新变元放在已有自由变元之后的序号算术。
+参数抽象把一条提及常元的公式改写为一条[元数]{.term-ref #arity}更高的无参公式，同时给出常元的列表，让新的变元逐个对应这些常元。构造需要这个列表是有限的，但不能假设常元域上的相等可判定，因此不能合并或去重条目。同一常元的两次出现因此保持为两个独立的位置，日后各自获得自己的替代变元。工作分三步：计数出现，按序枚举出现，再建立把新变元放在已有自由变元之后的序号算术。
 <!--ja-->
-パラメータの抽象化は、定数に言及する論理式を、より高いアリティの無パラメータ論理式へと組み替え、新しい変数が代わりを務める定数のリストを同時に与える。このリストは有限でなければならないが、定数域の等号が判定可能であるとは仮定できないため、項目を統合したり重複を取り除いたりすることはできない。同じ定数の二つの出現は二つの独立した位置のままであり、後でそれぞれが専用の置換変数を受け取る。仕事は三段階に分かれる。出現を数えること、出現を順に列挙すること、そして新しい変数を既存の自由変数の後ろへ置く添字計算を整えることである。
+パラメータの抽象化は、定数に言及する論理式を、より高い[アリティ]{.term-ref #arity}の無パラメータ論理式へと組み替え、新しい変数が代わりを務める定数のリストを同時に与える。このリストは有限でなければならないが、定数域の等号が判定可能であるとは仮定できないため、項目を統合したり重複を取り除いたりすることはできない。同じ定数の二つの出現は二つの独立した位置のままであり、後でそれぞれが専用の置換変数を受け取る。仕事は三段階に分かれる。出現を数えること、出現を順に列挙すること、そして新しい変数を既存の自由変数の後ろへ置く添字計算を整えることである。
 <!--/-->
 
 ```agda
@@ -63,7 +63,7 @@ Concretely, a formula's constants are read off as an ordered list of occurrences
 
 The design point of the chapter is decided here, before any syntax moves. A formula's constants are counted **by occurrence, not by value**: a formula with `k` constant-occurrences yields a vector of length `k`, and two occurrences of the same constant are two entries of that vector, holding the same set twice.
 
-A reader who expects the *set* of constants a formula mentions will look for the decidable equality that would let two occurrences of one constant be recognized as one, and will not find it. There is none to find: the constant domain is an arbitrary type, nothing obliges its equality to be decidable, and no decidable equality on the intended carrier is assumed. Counting by occurrence is what frees the whole chapter from that demand. The cost is an abstraction of higher arity than strictly necessary, in the form of variables that receive a value twice over, and nothing downstream can tell the difference: a vector of parameters is a vector of parameters.
+A reader who expects the *set* of constants a formula mentions will look for the decidable equality that would let two occurrences of one constant be recognized as one, and will not find it. There is none to find: the constant domain is an arbitrary type, nothing obliges its equality to be decidable, and no decidable equality on the intended carrier is assumed. Counting by occurrence is what frees the whole chapter from that demand. The cost is an abstraction of higher [arity]{.term-ref #arity} than strictly necessary, in the form of variables that receive a value twice over, and nothing downstream can tell the difference: a vector of parameters is a vector of parameters.
 
 The count is a structural recursion over the ten constructors, with a term's count as its input: a constant is one occurrence, a variable is none. Where a constructor has two parts, the counts add, left part first.
 <!--zh-->
@@ -73,7 +73,7 @@ The count is a structural recursion over the ten constructors, with a term's cou
 
 本章的设计要点在此定下，先于任何语法上的挪动。一条公式的常元**按出现计数，而非按取值**：带 `k` 次常元出现的公式给出长度为 `k` 的向量，同一常元的两次出现就是该向量的两个条目，两处写的是同一个集合。
 
-若读者期待的是公式所提及的常元之**集**，他会寻找一个可判定的相等关系，把同一常元的两次出现认作一次，却找不到这样的相等。本来就没有可找的：常元域是任意类型，其相等未必可判定；本书也不对预期使用的集合载体假设可判定相等。逐次出现地计数，正是使整章避开这一要求的关键。代价是抽象所得的元数高于严格必要的元数，多出的部分对应于同一取值被当作两个不同变元重复处理；下游分辨不出其中差别：参数向量仍是参数向量。
+若读者期待的是公式所提及的常元之**集**，他会寻找一个可判定的相等关系，把同一常元的两次出现认作一次，却找不到这样的相等。本来就没有可找的：常元域是任意类型，其相等未必可判定；本书也不对预期使用的集合载体假设可判定相等。逐次出现地计数，正是使整章避开这一要求的关键。代价是抽象所得的[元数]{.term-ref #arity}高于严格必要的[元数]{.term-ref #arity}，多出的部分对应于同一取值被当作两个不同变元重复处理；下游分辨不出其中差别：参数向量仍是参数向量。
 
 计数是对十个构造子的一次结构递归，其输入是词项各部分的计数：常元算作一次出现，变元算作零次。复合构造子的计数取其两部分之和，左部在先。
 <!--ja-->
@@ -83,7 +83,7 @@ The count is a structural recursion over the ten constructors, with a term's cou
 
 本章の設計上の要点は、構文を動かす前にここで決まる。論理式の定数は**値ごとではなく出現ごとに**数える。定数が `k` 回現れる論理式は長さ `k` のベクトルを与え、同じ定数の二つの出現はそのベクトルの二つの項目であり、同じ集合を二度保持する。
 
-論理式が言及する定数の**集合**を期待する読者は、同じ定数の二つの出現を一つと認めるための判定可能な等号を探すであろうが、見つからない。そもそも存在しないのである。定数域は任意の型であり、その等号が判定可能である必然性はなく、想定する集合の台にも判定可能な等号を仮定しない。出現ごとの数え上げこそが、この章全体をその要求から解放する。代償は、抽象のアリティが厳密に必要なものより高くなること、つまり同じ値を二度受ける変数が現れることであるが、下流でそれを区別するものはない。パラメータのベクトルはパラメータのベクトルである。
+論理式が言及する定数の**集合**を期待する読者は、同じ定数の二つの出現を一つと認めるための判定可能な等号を探すであろうが、見つからない。そもそも存在しないのである。定数域は任意の型であり、その等号が判定可能である必然性はなく、想定する集合の台にも判定可能な等号を仮定しない。出現ごとの数え上げこそが、この章全体をその要求から解放する。代償は、抽象の[アリティ]{.term-ref #arity}が厳密に必要なものより高くなること、つまり同じ値を二度受ける変数が現れることであるが、下流でそれを区別するものはない。パラメータのベクトルはパラメータのベクトルである。
 
 数え上げは十個の構成子に対する構造的再帰で、入力は各部分の数である。定数は一回の出現、変数は零回。二つの部分を持つ構成子では数を足し、左の部分が先である。
 <!--/-->
@@ -195,19 +195,19 @@ constantsFo (∃̇∈ t φ) = constantsTm t ++ constantsFo φ
 <!--en-->
 ## Placing the new parameter variables
 
-Parameter abstraction extends an environment of arity n with k positions for constant occurrences. The original variables occupy the first n positions and the parameters the following k positions. The two index embeddings and their lookup laws show that both parts keep their values in the concatenated environment.
+Parameter abstraction extends an environment of [arity]{.term-ref #arity} `n`{.Agda} with `k`{.Agda} positions for constant occurrences. The original variables occupy the first `n`{.Agda} positions and the parameters the following `k`{.Agda} positions. The two index embeddings and their lookup laws show that both parts keep their values in the concatenated environment.
 
 Two placements do the index arithmetic, and each is three lines. `padRight b` reads an index of the first `a` slots of `a + b`; `padLeft a` reads an index of the last `b`. They are one another's mirror, and the asymmetry in their arguments is the asymmetry of the recursion: `padRight` recurses on the index, `padLeft` on the number of slots it steps over.
 <!--zh-->
 ## 安置新的参数变元
 
-参数抽象在元数为 n 的环境后增加 k 个位置，分别对应常元的出现。原有变元占据前 n 个位置，参数占据随后的 k 个位置。两个索引嵌入及其查值定律保证，环境连接后，两部分都保持原有的值。
+参数抽象在[元数]{.term-ref #arity}为 `n`{.Agda} 的环境后增加 `k`{.Agda} 个位置，分别对应常元的出现。原有变元占据前 `n`{.Agda} 个位置，参数占据随后的 `k`{.Agda} 个位置。两个索引嵌入及其查值定律保证，环境连接后，两部分都保持原有的值。
 
 两件安置装置承担序号算术，各占三行。`padRight b` 读 `a + b` 中头 `a` 个位的序号，`padLeft a` 读末 `b` 个位的序号。二者互为镜像，参数的不对称正是递归的不对称：`padRight` 对序号递归，`padLeft` 对它跨过的位数递归。
 <!--ja-->
 ## 新しいパラメータ変数の配置
 
-パラメータの抽象化では、アリティ n の環境に定数の出現に対応する k 個の位置を追加する。元の変数は先頭の n 個、パラメータは続く k 個の位置を占める。二つの添字の埋め込みと参照の法則により、連結した環境でも両部分の値が保たれることを示す。
+パラメータの抽象化では、[アリティ]{.term-ref #arity} `n`{.Agda} の環境に定数の出現に対応する `k`{.Agda} 個の位置を追加する。元の変数は先頭の `n`{.Agda} 個、パラメータは続く `k`{.Agda} 個の位置を占める。二つの添字の埋め込みと参照の法則により、連結した環境でも両部分の値が保たれることを示す。
 
 二つの配置関数が添字計算を担い、それぞれ三行である。`padRight b` は `a + b` の先頭 `a` 個の位置の添字を読み、`padLeft a` は末尾 `b` 個の位置の添字を読む。両者は互いの鏡像であり、引数の非対称性は再帰の非対称性そのものである。`padRight` は添字について再帰し、`padLeft` はまたぐ位置の個数について再帰する。
 <!--/-->
@@ -301,15 +301,15 @@ lookup-map f (x ∷ v) (suc j) = lookup-map f v j
 <!--en-->
 ## Formulas with no constant occurrences
 
-The counting and collecting machinery attaches a finite occurrence data to every formula. This section develops the boundary case of that interface: when the count is zero, no constant occurs anywhere in the formula, so every term it contains is a variable. Such a formula can be expressed over the empty constant alphabet `⊥*`{.Agda}, that is, as a parameter-free formula of the same arity. The module `ZeroOccurrences`{.Agda} is parameterised by the original constant domain `K` and contains, first, the arithmetic that lets a proof of `countFo φ ≡ 0` be split between the two sides of a sum, and then the two maps: `erase`{.Agda}, which removes the constant domain, and `erase-inv`{.Agda}, which shows that mapping back into `K` recovers the original formula exactly.
+The counting and collecting machinery attaches a finite occurrence data to every formula. This section develops the boundary case of that interface: when the count is zero, no constant occurs anywhere in the formula, so every term it contains is a variable. Such a formula can be expressed over the empty constant alphabet `⊥*`{.Agda}, that is, as a parameter-free formula of the same [arity]{.term-ref #arity}. The module `ZeroOccurrences`{.Agda} is parameterised by the original constant domain `K` and contains, first, the arithmetic that lets a proof of `countFo φ ≡ 0` be split between the two sides of a sum, and then the two maps: `erase`{.Agda}, which removes the constant domain, and `erase-inv`{.Agda}, which shows that mapping back into `K` recovers the original formula exactly.
 <!--zh-->
 ## 无常元出现的公式
 
-计数与收集装置为每条公式附上一份有限的出现数据。本节发展这一接口的边界情形：当计数为零时，公式中任何地方都不出现常元，于是它所含的每个词项都是变元。这样的公式可以在空的常元字母表 `⊥*`{.Agda} 上表达，也就是写成同一元数的无参公式。模块 `ZeroOccurrences`{.Agda} 以原常元域 `K` 为参数，其中首先给出把 `countFo φ ≡ 0` 的证明按和式两侧拆开的算术，然后是两个映射：消去常元域的 `erase`{.Agda}，以及证明映回 `K` 后恰好恢复原公式的 `erase-inv`{.Agda}。
+计数与收集装置为每条公式附上一份有限的出现数据。本节发展这一接口的边界情形：当计数为零时，公式中任何地方都不出现常元，于是它所含的每个词项都是变元。这样的公式可以在空的常元字母表 `⊥*`{.Agda} 上表达，也就是写成同一[元数]{.term-ref #arity}的无参公式。模块 `ZeroOccurrences`{.Agda} 以原常元域 `K` 为参数，其中首先给出把 `countFo φ ≡ 0` 的证明按和式两侧拆开的算术，然后是两个映射：消去常元域的 `erase`{.Agda}，以及证明映回 `K` 后恰好恢复原公式的 `erase-inv`{.Agda}。
 <!--ja-->
 ## 定数が出現しない論理式
 
-数え上げと収集の仕組みは、すべての論理式に有限な出現のデータを添付する。この節はそのインターフェースの境界場合を扱う。個数が零なら論理式のどこにも定数が現れず、したがって含まれる項はすべて変数である。そのような論理式は空の定数アルファベット `⊥*`{.Agda} の上で、同じアリティの無パラメータ論理式として表せる。モジュール `ZeroOccurrences`{.Agda} は元の定数域 `K` をパラメータとし、まず `countFo φ ≡ 0` の証明を和の両側に分けるための算術を整え、次に二つの写像、つまり定数域を消す `erase`{.Agda} と、`K` へ写し戻すと元の論理式がちょうど復元されることを示す `erase-inv`{.Agda} を与える。
+数え上げと収集の仕組みは、すべての論理式に有限な出現のデータを添付する。この節はそのインターフェースの境界場合を扱う。個数が零なら論理式のどこにも定数が現れず、したがって含まれる項はすべて変数である。そのような論理式は空の定数アルファベット `⊥*`{.Agda} の上で、同じ[アリティ]{.term-ref #arity}の無パラメータ論理式として表せる。モジュール `ZeroOccurrences`{.Agda} は元の定数域 `K` をパラメータとし、まず `countFo φ ≡ 0` の証明を和の両側に分けるための算術を整え、次に二つの写像、つまり定数域を消す `erase`{.Agda} と、`K` へ写し戻すと元の論理式がちょうど復元されることを示す `erase-inv`{.Agda} を与える。
 <!--/-->
 
 <!--en-->
@@ -354,11 +354,11 @@ The first ingredient is arithmetical: a sum is zero only when both summands are.
 ```
 
 <!--en-->
-Count zero is a theorem about syntax: no constant constructor can occur. For terms this is outright. A term has count zero precisely when it is a variable, and `eraseTm` turns this into a map: from `t` together with `p : countTm t ≡ 0` it produces a term over the empty alphabet `⊥*` at the same arity `n`. The constant case is excluded because `countTm (con a)` computes to `1`, making `p` a proof of `suc _ ≡ 0`; the contradiction supplies the required term. The variable case keeps the index, giving `var i`: free variables are untouched, the empty alphabet forbids only constants.
+Count zero is a theorem about syntax: no constant constructor can occur. For terms this is outright. A term has count zero precisely when it is a variable, and `eraseTm` turns this into a map: from `t` together with `p : countTm t ≡ 0` it produces a term over the empty alphabet `⊥*` at the same [arity]{.term-ref #arity} `n`. The constant case is excluded because `countTm (con a)` computes to `1`, making `p` a proof of `suc _ ≡ 0`; the contradiction supplies the required term. The variable case keeps the index, giving `var i`: free variables are untouched, the empty alphabet forbids only constants.
 <!--zh-->
-计数为零是关于语法的一条定理：常元构造子不可能出现。对词项而言，这已是直接的陈述。词项的计数为零恰当它是变元，`eraseTm` 把这一点变成一个映射：从 `t` 连同 `p : countTm t ≡ 0` 出发，得到空字母表 `⊥*` 上同一元数 `n` 的词项。常元情形被排除，因为 `countTm (con a)` 计算为 `1`，使 `p` 成为 `suc _ ≡ 0` 的证明；这一矛盾给出所需的词项。变元情形保留序号，给出 `var i`：自由变元原样不动，空字母表只禁绝常元。
+计数为零是关于语法的一条定理：常元构造子不可能出现。对词项而言，这已是直接的陈述。词项的计数为零恰当它是变元，`eraseTm` 把这一点变成一个映射：从 `t` 连同 `p : countTm t ≡ 0` 出发，得到空字母表 `⊥*` 上同一[元数]{.term-ref #arity} `n` 的词项。常元情形被排除，因为 `countTm (con a)` 计算为 `1`，使 `p` 成为 `suc _ ≡ 0` 的证明；这一矛盾给出所需的词项。变元情形保留序号，给出 `var i`：自由变元原样不动，空字母表只禁绝常元。
 <!--ja-->
-個数が零であることは構文についての定理である。定数の構成子は現れえない、という主張である。項についてはこれは直接に述べられる。項の数が零であるのは、それが変数であるときちょうどであり、`eraseTm` はこれを一つの写像にする。`t` と証明 `p : countTm t ≡ 0` から、空のアルファベット `⊥*` の上の同じアリティ `n` の項を得る。定数の場合は排除される。`countTm (con a)` は `1` に計算され、`p` は `suc _ ≡ 0` の証明になるからである。この矛盾が必要な項を供給する。変数の場合は添字をそのまま保ち `var i` を返す。自由変数は触られず、空のアルファベットが禁じるのは定数だけである。
+個数が零であることは構文についての定理である。定数の構成子は現れえない、という主張である。項についてはこれは直接に述べられる。項の数が零であるのは、それが変数であるときちょうどであり、`eraseTm` はこれを一つの写像にする。`t` と証明 `p : countTm t ≡ 0` から、空のアルファベット `⊥*` の上の同じ[アリティ]{.term-ref #arity} `n` の項を得る。定数の場合は排除される。`countTm (con a)` は `1` に計算され、`p` は `suc _ ≡ 0` の証明になるからである。この矛盾が必要な項を供給する。変数の場合は添字をそのまま保ち `var i` を返す。自由変数は触られず、空のアルファベットが禁じるのは定数だけである。
 <!--/-->
 
 ```agda
@@ -372,11 +372,11 @@ Count zero is a theorem about syntax: no constant constructor can occur. For ter
 ```
 
 <!--en-->
-The same rebuild runs through the whole of `erase`, and the atoms show the pattern in its simplest form. For `t ∈̇ u`, the count is `countTm t + countTm u`, so `plus-zero-l` and `plus-zero-r` split `p` into zero-count proofs for `t` and `u`, and `erase` recurses on each side, rebuilding the relation over `⊥*`. The equality atom `≐` behaves identically. Throughout, the arity `n` of free variables is never touched: erasing constants changes only the constant domain, not the free-variable structure.
+The same rebuild runs through the whole of `erase`, and the atoms show the pattern in its simplest form. For `t ∈̇ u`, the count is `countTm t + countTm u`, so `plus-zero-l` and `plus-zero-r` split `p` into zero-count proofs for `t` and `u`, and `erase` recurses on each side, rebuilding the relation over `⊥*`. The equality atom `≐` behaves identically. Throughout, the [arity]{.term-ref #arity} `n` of free variables is never touched: erasing constants changes only the constant domain, not the free-variable structure.
 <!--zh-->
-同一重建贯穿整个 `erase`，原子关系以其最简形式展示该模式。取 `t ∈̇ u`：其计数是 `countTm t + countTm u`，于是 `plus-zero-l` 与 `plus-zero-r` 把 `p` 拆成 `t` 与 `u` 各自计数为零的证明，`erase` 对两侧各自递归，在 `⊥*` 上重建该关系。相等原子 `≐` 的处理完全相同。全程中自由变元的元数 `n` 从未被改动：消去常元只改变常元域，不改变自由变元的结构。
+同一重建贯穿整个 `erase`，原子关系以其最简形式展示该模式。取 `t ∈̇ u`：其计数是 `countTm t + countTm u`，于是 `plus-zero-l` 与 `plus-zero-r` 把 `p` 拆成 `t` 与 `u` 各自计数为零的证明，`erase` 对两侧各自递归，在 `⊥*` 上重建该关系。相等原子 `≐` 的处理完全相同。全程中自由变元的[元数]{.term-ref #arity} `n` 从未被改动：消去常元只改变常元域，不改变自由变元的结构。
 <!--ja-->
-同じ組み立て直しが `erase` 全体を貫き、原子関係がその最も単純な形で型を示す。`t ∈̇ u` を取ると、その数は `countTm t + countTm u` なので、`plus-zero-l` と `plus-zero-r` が `p` を `t` と `u` それぞれの数が零である証明に分け、`erase` は両側で再帰して `⊥*` の上に関係を組み立て直す。等号原子 `≐` もまったく同じように扱われる。全体を通して、自由変数のアリティ `n` は決して触られない。定数を消すのは定数域だけを変え、自由変数の構造は変えないからである。
+同じ組み立て直しが `erase` 全体を貫き、原子関係がその最も単純な形で型を示す。`t ∈̇ u` を取ると、その数は `countTm t + countTm u` なので、`plus-zero-l` と `plus-zero-r` が `p` を `t` と `u` それぞれの数が零である証明に分け、`erase` は両側で再帰して `⊥*` の上に関係を組み立て直す。等号原子 `≐` もまったく同じように扱われる。全体を通して、自由変数の[アリティ]{.term-ref #arity} `n` は決して触られない。定数を消すのは定数域だけを変え、自由変数の構造は変えないからである。
 <!--/-->
 
 ```agda

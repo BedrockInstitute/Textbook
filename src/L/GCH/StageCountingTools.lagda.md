@@ -1083,9 +1083,9 @@ With the module `AtSeq`{.Agda} in place, we define the lifting on all members of
 <!--en-->
 **Construction** (`R`{.Agda}) The recursion that defines the lifting has the domain `seqL A`{.Agda} and the graph `fo`{.Agda}. The record also requires functionality: at every member of the domain, the type of values satisfying the graph is contractible.
 <!--zh-->
-**构造** (`R`{.Agda}) 定义这一提升的递归以 `seqL A`{.Agda} 为论域，以 `fo`{.Agda} 为图。这个记录还要求函数性：在论域的每个元素处，满足图的值所成的类型是可缩的。
+**构造** (`R`{.Agda}) 定义这一提升的递归以 `seqL A`{.Agda} 为定义域，以 `fo`{.Agda} 为图。这个记录还要求函数性：在定义域的每个元素处，满足图的值所成的类型是可缩的。
 <!--ja-->
-**構成** (`R`{.Agda}) 持ち上げを定義する再帰は、論域 `seqL A`{.Agda} とグラフ `fo`{.Agda} をもつ。レコードは関数性も要求する。論域のすべての要素で、グラフを満たす値の型は可縮でなければならない。
+**構成** (`R`{.Agda}) 持ち上げを定義する再帰は、定義域 `seqL A`{.Agda} とグラフ `fo`{.Agda} をもつ。レコードは関数性も要求する。定義域のすべての要素で、グラフを満たす値の型は可縮でなければならない。
 <!--/-->
 
 ```agda
@@ -1214,7 +1214,7 @@ The recursion `R`{.Agda} provides its table of values, and from it the value fun
 <!--en-->
 **Construction** (`D`{.Agda}) The function, its codomain statement and the graph form a definable map from `seqL A`{.Agda} to `seqL B`{.Agda}. The record names the domain, the codomain, the function `fn`{.Agda}, the proof `into`{.Agda} that values land in the codomain, and the graph formula `fo`{.Agda}.
 <!--zh-->
-**构造** (`D`{.Agda}) 函数、关于值域的陈述与图一起，构成从 `seqL A`{.Agda} 到 `seqL B`{.Agda} 的可定义映射。该记录给出论域、值域、函数 `fn`{.Agda}、取值落在值域中的证明 `into`{.Agda}，以及图公式 `fo`{.Agda}。
+**构造** (`D`{.Agda}) 函数、关于值域的陈述与图一起，构成从 `seqL A`{.Agda} 到 `seqL B`{.Agda} 的可定义映射。该记录给出定义域、值域、函数 `fn`{.Agda}、取值落在值域中的证明 `into`{.Agda}，以及图公式 `fo`{.Agda}。
 <!--ja-->
 **構成** (`D`{.Agda}) 関数、終域についての主張、グラフが合わさって、`seqL A`{.Agda} から `seqL B`{.Agda} への定義可能な写像になる。レコードは定義域、終域、関数 `fn`{.Agda}、値が終域に入ることの証明 `into`{.Agda}、グラフの論理式 `fo`{.Agda} を与える。
 <!--/-->
@@ -1721,7 +1721,7 @@ The base case of counting is the limit stage. The stage `Lset ω`{.Agda}, with i
 <!--ja-->
 ## 数え上げを極限段階に帰着する
 
-数え上げの基底の場合は極限段階である。段階 `Lset ω`{.Agda} は、`ω`{.Agda} が順序数であることの証明とともに、台 `S`{.Agda} の要素であり、内部の `ω`{.Agda} は要素 `ωʟ`{.Agda} である。極限段階を数えるとは、前者から後者への符号化された単射を与えることである。
+数え上げの基底の場合は極限段階である。段階 `Lset ω`{.Agda} は、`ω`{.Agda} が順序数であることの証明とともに、台 `S`{.Agda} の要素であり、内部の `ω`{.Agda} は要素 `ωʟ`{.Agda} である。極限段階を数えるとは、段階 `Lset ω`{.Agda} から `ωʟ`{.Agda} への符号化された単射を与えることである。
 
 **定義** (`Lω`{.Agda}) [極限段階]{.term-ref #limit-stage} `Lω`{.Agda} は、`ω`{.Agda} での段階を構成可能性の証明書とともに包んだものである。
 <!--/-->
@@ -2404,7 +2404,7 @@ private module F = Family ω (λ δ _ → orderData δ) ω-ord using ( Before; f
 <!--en-->
 **Lemma** (`unfoldω`{.Agda}) At `ω`{.Agda}, the host order of the stage is the relation `famRel`{.Agda} of the family: the underlying types of the comparison are equal. The proof unfolds the order data at `ω`{.Agda}, by `orderData-step`{.Agda}, and then unfolds the step relation of the family, by `famStep-rel`{.Agda}.
 <!--zh-->
-**引理** (`unfoldω`{.Agda}) 在 `ω`{.Agda} 处，该层的宿主序就是族的关系 `famRel`{.Agda}：比较的底层类型相等。证明先由 `orderData-step`{.Agda} 展开 `ω`{.Agda} 处的序数据，再由 `famStep-rel`{.Agda} 展开族的步骤关系。
+**引理** (`unfoldω`{.Agda}) 在 `ω`{.Agda} 处，该层的宿主序就是族的关系 `famRel`{.Agda}：比较的底层类型相等。证明先由 `orderData-step`{.Agda} 展开 `ω`{.Agda} 处的次序数据，再由 `famStep-rel`{.Agda} 展开族的步骤关系。
 <!--ja-->
 **補題** (`unfoldω`{.Agda}) `ω`{.Agda} では、段階のホストの順序は族の関係 `famRel`{.Agda} である。比較の基礎型が等しい。証明は、まず `orderData-step`{.Agda} で `ω`{.Agda} での順序のデータを展開し、次に `famStep-rel`{.Agda} で族の段階の関係を展開する。
 <!--/-->

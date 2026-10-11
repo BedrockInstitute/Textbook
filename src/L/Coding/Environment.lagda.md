@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter represents a finite environment as a set, the graph of pairs of a numeral index with its value, and proves with `lookup-spec`{.Agda} that lookup in this graph is exact. It then writes bounded formulas `sucAt`{.Agda}, `shiftPairAt`{.Agda} and `consAt`{.Agda} saying that one index is the successor of another, that one entry is the shift of another, and that one graph is an environment extended by a new value, each with an adequacy theorem. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter represents a finite environment as a set, the graph of pairs of a [numeral]{.term-ref #numeral} index with its value, and proves with `lookup-spec`{.Agda} that lookup in this graph is exact. It then writes bounded formulas `sucAt`{.Agda}, `shiftPairAt`{.Agda} and `consAt`{.Agda} saying that one index is the successor of another, that one entry is the shift of another, and that one graph is an environment extended by a new value, each with an adequacy theorem. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
 <!--zh-->
-本章把有穷环境表示为一个集合，即「数码下标与取值」之对的图，并用 `lookup-spec`{.Agda} 证明在这张图中的查值是精确的。随后写出有界公式 `sucAt`{.Agda}、`shiftPairAt`{.Agda} 和 `consAt`{.Agda}，分别说出一个下标是另一个的后继、一个条目是另一个移位的结果、一张图是环境添加一个新值后的扩张，每条都附有充分性定理。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章把有穷环境表示为一个集合，即「[数码]{.term-ref #numeral}下标与取值」之对的图，并用 `lookup-spec`{.Agda} 证明在这张图中的查值是精确的。随后写出有界公式 `sucAt`{.Agda}、`shiftPairAt`{.Agda} 和 `consAt`{.Agda}，分别说出一个下标是另一个的后继、一个条目是另一个移位的结果、一张图是环境添加一个新值后的扩张，每条都附有充分性定理。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
 <!--ja-->
-本章は有限環境を集合として、すなわち「数項の添字とその値」の対のグラフとして表し、`lookup-spec`{.Agda} によってこのグラフでの参照が正確であることを示す。続いて有界な論理式 `sucAt`{.Agda}、`shiftPairAt`{.Agda}、`consAt`{.Agda} を書き下す。これらはそれぞれ、ある添字が別の添字の後者であること、ある項目が別の項目の移動であること、あるグラフが環境に新しい値を加えた拡張であることを述べ、各々に妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は有限環境を集合として、すなわち「[数項]{.term-ref #numeral}の添字とその値」の対のグラフとして表し、`lookup-spec`{.Agda} によってこのグラフでの参照が正確であることを示す。続いて有界な論理式 `sucAt`{.Agda}、`shiftPairAt`{.Agda}、`consAt`{.Agda} を書き下す。これらはそれぞれ、ある添字が別の添字の後者であること、ある項目が別の項目の移動であること、あるグラフが環境に新しい値を加えた拡張であることを述べ、各々に妥当性定理を伴う。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
 <!--/-->
 
 ```agda
@@ -46,15 +46,15 @@ open import L.Coding.PairFormulas {ℓ} Ω♯r
 <!--en-->
 ## Environments as graphs
 
-A formula with `n`{.Agda} free variables is evaluated in an environment, an assignment of `n`{.Agda} sets to its positions. To reason about environments inside the object language, an environment must itself be a set of the hierarchy. We encode a function `g : Fin n → V♯`{.Agda} by its graph, the set of Kuratowski pairs of a numeral index with the value at that index. The formula `prAt`{.Agda} of the preceding chapter recognizes such pairs by membership alone, and this chapter builds the formulas that recognize the operations on graphs. The membership of the hierarchy is written `_∈ᵗ_`{.Agda}.
+A formula with `n`{.Agda} free variables is evaluated in an environment, an assignment of `n`{.Agda} sets to its positions. To reason about environments inside the object language, an environment must itself be a set of the hierarchy. We encode a function `g : Fin n → V♯`{.Agda} by its graph, the set of Kuratowski pairs of a [numeral]{.term-ref #numeral} index with the value at that index. The formula `prAt`{.Agda} of the preceding chapter recognizes such pairs by membership alone, and this chapter builds the formulas that recognize the operations on graphs. The membership of the hierarchy is written `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## 作为图的环境
 
-带 `n`{.Agda} 个自由变元的公式在环境中求值，环境把 `n`{.Agda} 个集合分配给各个位置。要在对象语言内部谈论环境，环境本身必须是[层级]{.term-ref #hierarchy}中的一个集合。我们用图来编码函数 `g : Fin n → V♯`{.Agda}：图是「数码下标与该下标处的取值」所成的 Kuratowski 有序对的集合。上一章的公式 `prAt`{.Agda} 仅凭成员关系就能识别这样的对，本章则构造识别图上各种运算的公式。[层级]{.term-ref #hierarchy}的成员关系记作 `_∈ᵗ_`{.Agda}。
+带 `n`{.Agda} 个自由变元的公式在环境中求值，环境把 `n`{.Agda} 个集合分配给各个位置。要在对象语言内部谈论环境，环境本身必须是[层级]{.term-ref #hierarchy}中的一个集合。我们用图来编码函数 `g : Fin n → V♯`{.Agda}：图是「[数码]{.term-ref #numeral}下标与该下标处的取值」所成的 Kuratowski 有序对的集合。上一章的公式 `prAt`{.Agda} 仅凭成员关系就能识别这样的对，本章则构造识别图上各种运算的公式。[层级]{.term-ref #hierarchy}的成员关系记作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## グラフとしての環境
 
-`n`{.Agda} 個の自由変数をもつ論理式は、`n`{.Agda} 個の集合を各位置に割り当てる環境で評価される。対象言語の内部で環境について論じるには、環境自体が階層の集合でなければならない。関数 `g : Fin n → V♯`{.Agda} を、そのグラフ、すなわち数項の添字とその添字での値の Kuratowski 順序対の集合で符号化する。前章の論理式 `prAt`{.Agda} は、所属だけでそのような対を認識する。本章では、グラフ上の演算を認識する論理式を作る。階層の所属関係は `_∈ᵗ_`{.Agda} と書く。
+`n`{.Agda} 個の自由変数をもつ論理式は、`n`{.Agda} 個の集合を各位置に割り当てる環境で評価される。対象言語の内部で環境について論じるには、環境自体が階層の集合でなければならない。関数 `g : Fin n → V♯`{.Agda} を、そのグラフ、すなわち[数項]{.term-ref #numeral}の添字とその添字での値の Kuratowski 順序対の集合で符号化する。前章の論理式 `prAt`{.Agda} は、所属だけでそのような対を認識する。本章では、グラフ上の演算を認識する論理式を作る。階層の所属関係は `_∈ᵗ_`{.Agda} と書く。
 <!--/-->
 
 ```agda
@@ -137,11 +137,11 @@ lookup-spec {n} g i v = Ω♯⁺≡ fwd bwd
 ```
 
 <!--en-->
-The injectivity `pr-inj`{.Agda} of the pair splits the equation of pairs into an equation of numerals and an equation of values. The numerals give equal positions by `#-inj′`{.Agda} and `inj-toℕ`{.Agda}, so the value `g (lower lj)`{.Agda} is `g i`{.Agda}, and it equals `v`{.Agda} by the second equation.
+The injectivity `pr-inj`{.Agda} of the pair splits the equation of pairs into an equation of [numerals]{.term-ref #numeral} and an equation of values. The [numerals]{.term-ref #numeral} give equal positions by `#-inj′`{.Agda} and `inj-toℕ`{.Agda}, so the value `g (lower lj)`{.Agda} is `g i`{.Agda}, and it equals `v`{.Agda} by the second equation.
 <!--zh-->
-有序对的单射性 `pr-inj`{.Agda} 把有序对的等式拆成数码的等式和取值的等式。数码的等式经 `#-inj′`{.Agda} 与 `inj-toℕ`{.Agda} 给出位置相等，所以取值 `g (lower lj)`{.Agda} 就是 `g i`{.Agda}，并由第二个等式等于 `v`{.Agda}。
+有序对的单射性 `pr-inj`{.Agda} 把有序对的等式拆成[数码]{.term-ref #numeral}的等式和取值的等式。[数码]{.term-ref #numeral}的等式经 `#-inj′`{.Agda} 与 `inj-toℕ`{.Agda} 给出位置相等，所以取值 `g (lower lj)`{.Agda} 就是 `g i`{.Agda}，并由第二个等式等于 `v`{.Agda}。
 <!--ja-->
-対の単射性 `pr-inj`{.Agda} は、対の等式を数項の等式と値の等式に分ける。数項の等式から `#-inj′`{.Agda} と `inj-toℕ`{.Agda} により位置が等しいことが分かり、したがって値 `g (lower lj)`{.Agda} は `g i`{.Agda} であり、第二の等式により `v`{.Agda} に等しい。
+対の単射性 `pr-inj`{.Agda} は、対の等式を[数項]{.term-ref #numeral}の等式と値の等式に分ける。[数項]{.term-ref #numeral}の等式から `#-inj′`{.Agda} と `inj-toℕ`{.Agda} により位置が等しいことが分かり、したがって値 `g (lower lj)`{.Agda} は `g i`{.Agda} であり、第二の等式により `v`{.Agda} に等しい。
 <!--/-->
 
 ```agda
@@ -281,7 +281,7 @@ Conversely, `∈sucV→`{.Agda} splits a member `z`{.Agda} of `sucV I`{.Agda} in
 <!--zh-->
 反过来，`∈sucV→`{.Agda} 把 `sucV I`{.Agda} 的成员 `z`{.Agda} 分成属于 `I`{.Agda} 与等于 `I`{.Agda} 两种情形。第一种情形用第二个假设 `mono`{.Agda}，第二种情形沿等式改写后由 `hIJ`{.Agda} 得出属于。
 <!--ja-->
-逆に、`∈sucV→`{.Agda} は `sucV I`{.Agda} の成員 `z`{.Agda} を、`I`{.Agda} に属する場合と `I`{.Agda} に等しい場合に分ける。前者では第二の仮定 `mono`{.Agda} を使い、後者では書き換えたうえで `hIJ`{.Agda} が所属を与える。
+逆に、`∈sucV→`{.Agda} は `sucV I`{.Agda} の成員 `z`{.Agda} を、`I`{.Agda} に属する場合と `I`{.Agda} に等しい場合に分ける。第一の場合は第二の仮定 `mono`{.Agda} を使い、第二の場合は書き換えたうえで `hIJ`{.Agda} が所属を与える。
 <!--/-->
 
 ```agda
@@ -378,19 +378,19 @@ sucAt-adequate i j γ = Ω♯⁺≡
 <!--en-->
 ## Shifting an entry
 
-An entry of the graph `env (cons m g)`{.Agda} at a positive index is an entry of `env g`{.Agda} whose numeral index has been replaced by its successor. So we need a formula that relates two entries: `p`{.Agda} is a pair `pr i v`{.Agda}, and `p'`{.Agda} is the pair `pr (sucV i) v`{.Agda} with the same value and the shifted index.
+An entry of the graph `env (cons m g)`{.Agda} at a positive index is an entry of `env g`{.Agda} whose [numeral]{.term-ref #numeral} index has been replaced by its successor. So we need a formula that relates two entries: `p`{.Agda} is a pair `pr i v`{.Agda}, and `p'`{.Agda} is the pair `pr (sucV i) v`{.Agda} with the same value and the shifted index.
 
 **Construction** (`shiftPairAt`{.Agda}) The formula `shiftPairAt p' p`{.Agda} says that the entry at `p'`{.Agda} is the shift of the entry at `p`{.Agda}.
 <!--zh-->
 ## 移位一个条目
 
-图 `env (cons m g)`{.Agda} 在正下标处的条目，是 `env g`{.Agda} 的条目，其数码下标被换成了它的后继。所以我们需要一个联系两个条目的公式：`p`{.Agda} 是有序对 `pr i v`{.Agda}，`p'`{.Agda} 是有序对 `pr (sucV i) v`{.Agda}，取值相同而下标被移位。
+图 `env (cons m g)`{.Agda} 在正下标处的条目，是 `env g`{.Agda} 的条目，其[数码]{.term-ref #numeral}下标被换成了它的后继。所以我们需要一个联系两个条目的公式：`p`{.Agda} 是有序对 `pr i v`{.Agda}，`p'`{.Agda} 是有序对 `pr (sucV i) v`{.Agda}，取值相同而下标被移位。
 
 **构造** (`shiftPairAt`{.Agda}) 公式 `shiftPairAt p' p`{.Agda} 说：位置 `p'`{.Agda} 处的条目是位置 `p`{.Agda} 处条目的移位。
 <!--ja-->
 ## 項目の移動
 
-グラフ `env (cons m g)`{.Agda} の正の添字での項目は、`env g`{.Agda} の項目で数項の添字をその後者に置き換えたものである。そこで二つの項目を結びつける論理式が必要になる。`p`{.Agda} は対 `pr i v`{.Agda} であり、`p'`{.Agda} は値が同じで添字が移動した対 `pr (sucV i) v`{.Agda} である。
+グラフ `env (cons m g)`{.Agda} の正の添字での項目は、`env g`{.Agda} の項目で[数項]{.term-ref #numeral}の添字をその後者に置き換えたものである。そこで二つの項目を結びつける論理式が必要になる。`p`{.Agda} は対 `pr i v`{.Agda} であり、`p'`{.Agda} は値が同じで添字が移動した対 `pr (sucV i) v`{.Agda} である。
 
 **構成** (`shiftPairAt`{.Agda}) 論理式 `shiftPairAt p' p`{.Agda} は、位置 `p'`{.Agda} の項目が位置 `p`{.Agda} の項目の移動であることを述べる。
 <!--/-->
@@ -1190,7 +1190,7 @@ The forward direction has two halves, one for each inclusion of extensionality. 
 
 **Lemma** (`classify`{.Agda}) If every member `y`{.Agda} of `E'`{.Agda} satisfies `tag0At zero (suc m)`{.Agda} or has an entry of `E`{.Agda} which `shiftPairAt`{.Agda} relates to it, in the sense of the sheaf existential, then every member of `E'`{.Agda} belongs to `env G'`{.Agda}.
 <!--zh-->
-正向有两半，对应外延性的两个包含。对于进入扩展图的包含，公式的第三个合取项说：`E'`{.Agda} 的每个条目 `y`{.Agda}，或者标记为零，或者是 `E`{.Agda} 的某个条目的移位。函数 `classify`{.Agda} 把这一点变成属于 `env G'`{.Agda}。
+正向有两半，对应外延性的两个包含。对于进入扩展图的包含，公式的第三个合取项说：`E'`{.Agda} 的每个条目 `y`{.Agda}，或者标签为零，或者是 `E`{.Agda} 的某个条目的移位。函数 `classify`{.Agda} 把这一点变成属于 `env G'`{.Agda}。
 
 **引理** (`classify`{.Agda}) 若 `E'`{.Agda} 的每个成员 `y`{.Agda} 满足 `tag0At zero (suc m)`{.Agda}，或者在层化存在量化的意义下有 `E`{.Agda} 的一个条目与它由 `shiftPairAt`{.Agda} 相联系，则 `E'`{.Agda} 的每个成员都属于 `env G'`{.Agda}。
 <!--ja-->
@@ -1209,7 +1209,7 @@ The forward direction has two halves, one for each inclusion of extensionality. 
 <!--en-->
 **Proof** The goal is membership in `env G'`{.Agda}, a null proposition, so `recΩ`{.Agda} eliminates each sheaf existential. In the tagged case, `tag0At-adequate`{.Agda} says that `y`{.Agda} equals `pr ∅ M`{.Agda}, and the index `lift zero`{.Agda} witnesses membership in the graph of the extension. In the shifted case, the witness `p`{.Agda} of the bounded existential belongs to `E`{.Agda}, so by the hypothesis `hE`{.Agda} it is an entry `pr (# (toℕ j)) (g j)`{.Agda}. By `shiftPairAt-adequate`{.Agda}, `p`{.Agda} equals some `pr i v`{.Agda} and `y`{.Agda} equals `pr (sucV i) v`{.Agda}. Then `shift-path`{.Agda} identifies `y`{.Agda} with the entry of `G'`{.Agda} at the index `suc j`{.Agda}.
 <!--zh-->
-**证明** 目标是属于 `env G'`{.Agda}，它是零化命题，所以 `recΩ`{.Agda} 可以消去每一个层化存在量化。在标记为零的情形，`tag0At-adequate`{.Agda} 说 `y`{.Agda} 等于 `pr ∅ M`{.Agda}，下标 `lift zero`{.Agda} 见证了它属于扩展的图。在移位的情形，有界存在量词的见证 `p`{.Agda} 属于 `E`{.Agda}，所以由假设 `hE`{.Agda}，它是某个条目 `pr (# (toℕ j)) (g j)`{.Agda}。由 `shiftPairAt-adequate`{.Agda}，`p`{.Agda} 等于某个 `pr i v`{.Agda}，且 `y`{.Agda} 等于 `pr (sucV i) v`{.Agda}。于是 `shift-path`{.Agda} 把 `y`{.Agda} 等同于 `G'`{.Agda} 在下标 `suc j`{.Agda} 处的条目。
+**证明** 目标是属于 `env G'`{.Agda}，它是零化命题，所以 `recΩ`{.Agda} 可以消去每一个层化存在量化。在标签为零的情形，`tag0At-adequate`{.Agda} 说 `y`{.Agda} 等于 `pr ∅ M`{.Agda}，下标 `lift zero`{.Agda} 见证了它属于扩展的图。在移位的情形，有界存在量词的见证 `p`{.Agda} 属于 `E`{.Agda}，所以由假设 `hE`{.Agda}，它是某个条目 `pr (# (toℕ j)) (g j)`{.Agda}。由 `shiftPairAt-adequate`{.Agda}，`p`{.Agda} 等于某个 `pr i v`{.Agda}，且 `y`{.Agda} 等于 `pr (sucV i) v`{.Agda}。于是 `shift-path`{.Agda} 把 `y`{.Agda} 等同于 `G'`{.Agda} 在下标 `suc j`{.Agda} 处的条目。
 <!--ja-->
 **証明** 目標は `env G'`{.Agda} への所属で、これは零化命題なので、`recΩ`{.Agda} で各層化存在量化を消去できる。零でタグ付けされた場合、`tag0At-adequate`{.Agda} により `y`{.Agda} は `pr ∅ M`{.Agda} に等しく、添字 `lift zero`{.Agda} が拡張のグラフへの所属を保証する。移動の場合、有界存在量化の証人 `p`{.Agda} は `E`{.Agda} に属するので、仮定 `hE`{.Agda} によりある項目 `pr (# (toℕ j)) (g j)`{.Agda} である。`shiftPairAt-adequate`{.Agda} により、`p`{.Agda} はある `pr i v`{.Agda} に等しく、`y`{.Agda} は `pr (sucV i) v`{.Agda} に等しい。すると `shift-path`{.Agda} が `y`{.Agda} を、`G'`{.Agda} の添字 `suc j`{.Agda} での項目と同一視する。
 <!--/-->
@@ -1347,9 +1347,9 @@ For the backward direction, suppose that `E'`{.Agda} equals `env G'`{.Agda}. The
 <!--zh-->
 反向时，设 `E'`{.Agda} 等于 `env G'`{.Agda}。证明要为公式的三个合取项各给出一个见证，用到的条目如下。
 
-- 标记条目 `pr (# 0) M`{.Agda} 经下标 `lift zero`{.Agda} 属于 `E'`{.Agda}，并由 `tag0At-adequate`{.Agda} 满足 `tag0At`{.Agda}。
+- 带标签的条目 `pr (# 0) M`{.Agda} 经下标 `lift zero`{.Agda} 属于 `E'`{.Agda}，并由 `tag0At-adequate`{.Agda} 满足 `tag0At`{.Agda}。
 - 对 `E`{.Agda} 的条目 `p`{.Agda}，其下标为 `lower (t .fst)`{.Agda}，见证是 `E'`{.Agda} 在后继下标处的条目，而 `shiftPairAt-adequate`{.Agda} 以有序对 `# (toℕ (lower (t .fst))) , g (lower (t .fst))`{.Agda} 担保这个关系。
-- 对 `E'`{.Agda} 的条目，局部函数 `byKey'`{.Agda} 考察它的下标：下标为零给出标记选项，后继下标给出 `E`{.Agda} 某个条目的移位。
+- 对 `E'`{.Agda} 的条目，局部函数 `byKey'`{.Agda} 考察它的下标：下标为零给出带标签的选项，后继下标给出 `E`{.Agda} 某个条目的移位。
 
 **引理** (`byKey'`{.Agda}) `E'`{.Agda} 中下标为 `j`{.Agda} 的条目 `p'`{.Agda}，或者满足 `tag0At`{.Agda}，或者在层化存在量化的意义下是 `E`{.Agda} 某个条目的移位。
 <!--ja-->
@@ -1403,7 +1403,7 @@ The remaining local function `byKey'`{.Agda} has the following statement.
 <!--en-->
 At index zero, the entry is the tagged pair, and the left alternative follows from `tag0At-adequate`{.Agda}.
 <!--zh-->
-在下标零处，条目是标记的有序对，左选项由 `tag0At-adequate`{.Agda} 得出。
+在下标零处，条目是带标签的有序对，左选项由 `tag0At-adequate`{.Agda} 得出。
 <!--ja-->
 添字零では、項目はタグ付きの対であり、左の選択肢は `tag0At-adequate`{.Agda} から従う。
 <!--/-->

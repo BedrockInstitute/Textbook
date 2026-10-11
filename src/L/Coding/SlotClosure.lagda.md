@@ -20,7 +20,7 @@ This chapter proves that the slot of a formula, the set of keys of the formula a
 <!--zh-->
 本章证明一条公式的槽位，即该公式及其所有子公式的键所成之集，满足 `closedAt`{.Agda}；对带有子公式的七种构造子各有一条子句。这是在这些键上定义递归所需的封闭性前提。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、論理式のスロット、すなわちその論理式とそのすべての部分式の鍵からなる集合が `closedAt`{.Agda} を満たすことを証明する。部分式を持つ七つの構成子のそれぞれに一つの節がある。これは、それらの鍵の上で再帰を定義するために必要な閉包の前提である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、論理式のスロット、すなわちその論理式とそのすべての部分式の鍵からなる集合が `closedAt`{.Agda} を満たすことを証明する。部分式を持つ七つの構成子のそれぞれに一つの節がある。これは、それらの鍵の上で再帰を定義するために必要な閉性の前提である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
@@ -53,7 +53,7 @@ The slot of a formula `φ`{.Agda} lists the key of `φ`{.Agda} and the keys of a
 
 公式 `φ`{.Agda} 的槽位列出 `φ`{.Agda} 的键以及它所有子公式的键。公式 `closedAt`{.Agda} 对一个键集断言：对复合公式的每个键，其构造子所要求的直接子公式的键也在其中。槽位应当满足它，因为它含有所有子公式的键。我们证明这一点，使槽位可以充当键上递归的定义域。命题 `slotClosed`{.Agda} 是可构造宇宙中的满足关系，所在环境的各项依次是基集 `B`{.Agda}、表、槽位和一个外围环境 `γ`{.Agda}。与前面各章一样，`S`{.Agda} 是该宇宙的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系，`_⊨_`{.Agda} 是可构造宇宙中的满足关系。真值上的联结词 `_∧̃_`{.Agda} 取自 `Connectives`{.Agda}。
 <!--ja-->
-## スロットへの閉包の要求
+## スロットへの閉性の要求
 
 論理式 `φ`{.Agda} のスロットは、`φ`{.Agda} の鍵とそのすべての部分式の鍵を並べる。論理式 `closedAt`{.Agda} は鍵の集合について、複合論理式の各鍵に対し、その構成子が要求する直接の部分式の鍵が含まれることを述べる。スロットはすべての部分式の鍵を含むので、これを満たすはずである。これを証明し、スロットを鍵の上の再帰の定義域として使えるようにする。命題 `slotClosed`{.Agda} は構成可能宇宙での充足であり、環境の項は順に基底集合 `B`{.Agda}、表、スロット、周囲の環境 `γ`{.Agda} である。これまでの章と同様に、`S`{.Agda} はその宇宙の台、`x ∈ᵗ y`{.Agda} は階層での帰属関係、`_⊨_`{.Agda} は構成可能宇宙での充足関係である。真理値の上の結合子 `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
@@ -75,7 +75,7 @@ From here on a base set `B : S`{.Agda} is fixed. The closure demand speaks of ke
 <!--ja-->
 ## 符号から鍵を組み直す
 
-ここから基底集合 `B : S`{.Agda} を固定する。閉包の要求は `pr ar p`{.Agda} の形の鍵について語る。ここで `p`{.Agda} は鍵から取り出した符号である。一方、スロットは鍵 `keyʟ χ`{.Agda} から作られる。二つの小さな等式がこれらを結ぶ。論理式のスロットを `Sl`{.Agda} と略記する。
+ここから基底集合 `B : S`{.Agda} を固定する。閉性の要求は `pr ar p`{.Agda} の形の鍵について語る。ここで `p`{.Agda} は鍵から取り出した符号である。一方、スロットは鍵 `keyʟ χ`{.Agda} から作られる。二つの小さな等式がこれらを結ぶ。論理式のスロットを `Sl`{.Agda} と略記する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -165,7 +165,7 @@ Now fix a formula `φ`{.Agda} and an ambient environment `γ`{.Agda}. The seven 
 
 现在固定一条公式 `φ`{.Agda} 和一个外围环境 `γ`{.Agda}。带有子公式的七个构造子按它们的码的载荷形状分成三类，每一类有一条一般的引理。二元联结词带两个同元数的子公式。无界量词带一个后继元数的子公式。有界量词带一个词项和一个后继元数的子公式，其中只有子公式被要求。每条引理取构造子、带该标签的公式被拆开的方式、载荷等式，以及子公式的槽位包含于复合公式的槽位这一事实。七条子句就是这三条引理的实例。
 <!--ja-->
-## 構成子の形ごとの閉包
+## 構成子の形ごとの閉性
 
 ここで論理式 `φ`{.Agda} と周囲の環境 `γ`{.Agda} を固定する。部分式をもつ七つの構成子は、符号のペイロードの形によって三つの型に分かれ、各型に一般の補題が一つある。二項結合子は同じアリティの二つの部分式をもつ。非有界の量化子は後者のアリティの部分式を一つもつ。有界量化子は項と後者のアリティの部分式をもち、要求されるのは部分式だけである。各補題は、構成子、そのタグをもつ論理式の分解の仕方、ペイロードの等式、部分式のスロットが複合論理式のスロットに含まれることを引数にとる。七つの節はこれら三つの補題の具体例である。
 <!--/-->
@@ -214,7 +214,7 @@ Both are private.
 <!--zh-->
 **引理** (`binSame`{.Agda}) 对标签为 `k'`{.Agda} 的二元联结词 `op`{.Agda}，`φ`{.Agda} 的槽位满足该标签的封闭性要求：元数 `ar`{.Agda}、标签 `k'`{.Agda}、载荷 `a`{.Agda}、`b`{.Agda} 的键，带来键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}。假设是：每个与标签 `k'`{.Agda} 匹配的公式都是 `op a' b'`{.Agda}；`op a' b'`{.Agda} 的载荷是 `a'`{.Agda} 与 `b'`{.Agda} 的码所成的对；`a'`{.Agda} 的槽位与 `b'`{.Agda} 的槽位都包含于 `op a' b'`{.Agda} 的槽位。
 <!--ja-->
-**補題** (`binSame`{.Agda}) タグ `k'`{.Agda} の二項結合子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉包の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda}、`b`{.Agda} の鍵は、鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} を伴う。仮定は、タグ `k'`{.Agda} に適合する論理式はすべて `op a' b'`{.Agda} であること、`op a' b'`{.Agda} のペイロードが `a'`{.Agda} と `b'`{.Agda} の符号の対であること、`a'`{.Agda} のスロットと `b'`{.Agda} のスロットが `op a' b'`{.Agda} のスロットに含まれることである。
+**補題** (`binSame`{.Agda}) タグ `k'`{.Agda} の二項結合子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉性の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda}、`b`{.Agda} の鍵は、鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} を伴う。仮定は、タグ `k'`{.Agda} に適合する論理式はすべて `op a' b'`{.Agda} であること、`op a' b'`{.Agda} のペイロードが `a'`{.Agda} と `b'`{.Agda} の符号の対であること、`a'`{.Agda} のスロットと `b'`{.Agda} のスロットが `op a' b'`{.Agda} のスロットに含まれることである。
 <!--/-->
 
 ```agda
@@ -284,9 +284,9 @@ Each is `binSame`{.Agda} at the constructor with its tag. The matching data is t
 <!--ja-->
 **構成** (`andC`{.Agda} `orC`{.Agda} `impC`{.Agda})
 
-- `andC`{.Agda} 連言についての閉包の節で、タグは 2。
-- `orC`{.Agda} 選言についての閉包の節で、タグは 3。
-- `impC`{.Agda} 含意についての閉包の節で、タグは 4。
+- `andC`{.Agda} 連言についての閉性の節で、タグは 2。
+- `orC`{.Agda} 選言についての閉性の節で、タグは 3。
+- `impC`{.Agda} 含意についての閉性の節で、タグは 4。
 
 それぞれ、構成子とそのタグでの `binSame`{.Agda} である。タグの適合は初めから等式 `ψ ≡ a' ∧̇ b'`{.Agda} なので、分解のデータは恒等写像であり、ペイロードの等式は `refl`{.Agda} で成り立つ。スロットの包含は `Parts.left`{.Agda} と `Parts.right`{.Agda} である。
 <!--/-->
@@ -333,7 +333,7 @@ The clause for implication uses the constructor `_⇒̇_`{.Agda}.
 <!--zh-->
 **引理** (`unSucc`{.Agda}) 对标签为 `k'`{.Agda} 的无界量词 `op`{.Agda}，`φ`{.Agda} 的槽位满足该标签的封闭性要求：元数 `ar`{.Agda}、标签 `k'`{.Agda}、载荷 `a`{.Agda} 的键，带来其主体的键 `pr (sucV ar) a`{.Agda}。假设与 `binSame`{.Agda} 相同，只是改成一个后继元数的子公式：每个与 `k'`{.Agda} 匹配的公式都是 `op a'`{.Agda}；`op a'`{.Agda} 的载荷是 `a'`{.Agda} 的码；`a'`{.Agda} 的槽位包含于 `op a'`{.Agda} 的槽位。
 <!--ja-->
-**補題** (`unSucc`{.Agda}) タグ `k'`{.Agda} の非有界量化子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉包の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda} の鍵は、その本体の鍵 `pr (sucV ar) a`{.Agda} を伴う。仮定は `binSame`{.Agda} と同様だが、後者のアリティの部分式一つに合わせてある。`k'`{.Agda} に適合する論理式はすべて `op a'`{.Agda} であり、`op a'`{.Agda} のペイロードは `a'`{.Agda} の符号であり、`a'`{.Agda} のスロットは `op a'`{.Agda} のスロットに含まれる。
+**補題** (`unSucc`{.Agda}) タグ `k'`{.Agda} の非有界量化子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉性の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda} の鍵は、その本体の鍵 `pr (sucV ar) a`{.Agda} を伴う。仮定は `binSame`{.Agda} と同様だが、後者のアリティの部分式一つに合わせてある。`k'`{.Agda} に適合する論理式はすべて `op a'`{.Agda} であり、`op a'`{.Agda} のペイロードは `a'`{.Agda} の符号であり、`a'`{.Agda} のスロットは `op a'`{.Agda} のスロットに含まれる。
 <!--/-->
 
 ```agda
@@ -377,7 +377,7 @@ The clause for implication uses the constructor `_⇒̇_`{.Agda}.
 <!--zh-->
 **引理** (`binSucc`{.Agda}) 对标签为 `k'`{.Agda} 的有界量词 `op`{.Agda}，`φ`{.Agda} 的槽位满足该标签的封闭性要求：元数 `ar`{.Agda}、标签 `k'`{.Agda}、载荷 `a`{.Agda}、`b`{.Agda} 的键，带来其主体的键 `pr (sucV ar) b`{.Agda}。只有载荷的第二分量被要求，因为第一分量是词项而不是子公式。假设是：每个与 `k'`{.Agda} 匹配的公式都是 `op t a'`{.Agda}；`op t a'`{.Agda} 的载荷是 `t`{.Agda} 与 `a'`{.Agda} 的码所成的对；`a'`{.Agda} 的槽位包含于 `op t a'`{.Agda} 的槽位。
 <!--ja-->
-**補題** (`binSucc`{.Agda}) タグ `k'`{.Agda} の有界量化子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉包の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda}、`b`{.Agda} の鍵は、その本体の鍵 `pr (sucV ar) b`{.Agda} を伴う。要求されるのはペイロードの第二成分だけである。第一成分は項であって部分式ではないからである。仮定は、`k'`{.Agda} に適合する論理式はすべて `op t a'`{.Agda} であること、`op t a'`{.Agda} のペイロードが `t`{.Agda} と `a'`{.Agda} の符号の対であること、`a'`{.Agda} のスロットが `op t a'`{.Agda} のスロットに含まれることである。
+**補題** (`binSucc`{.Agda}) タグ `k'`{.Agda} の有界量化子 `op`{.Agda} に対し、`φ`{.Agda} のスロットはそのタグの閉性の要求を満たす。すなわち、アリティ `ar`{.Agda}、タグ `k'`{.Agda}、ペイロード `a`{.Agda}、`b`{.Agda} の鍵は、その本体の鍵 `pr (sucV ar) b`{.Agda} を伴う。要求されるのはペイロードの第二成分だけである。第一成分は項であって部分式ではないからである。仮定は、`k'`{.Agda} に適合する論理式はすべて `op t a'`{.Agda} であること、`op t a'`{.Agda} のペイロードが `t`{.Agda} と `a'`{.Agda} の符号の対であること、`a'`{.Agda} のスロットが `op t a'`{.Agda} のスロットに含まれることである。
 <!--/-->
 
 ```agda
@@ -442,10 +442,10 @@ The unbounded quantifiers are instances of `unSucc`{.Agda}, with the slot inclus
 <!--ja-->
 **構成** (`exC`{.Agda} `allC`{.Agda} `allInC`{.Agda} `exInC`{.Agda})
 
-- `exC`{.Agda} 非有界存在量化子についての閉包の節で、タグは 6。
-- `allC`{.Agda} 非有界全称量化子についての閉包の節で、タグは 7。
-- `allInC`{.Agda} 有界全称量化子についての閉包の節で、タグは 8。
-- `exInC`{.Agda} 有界存在量化子についての閉包の節で、タグは 9。
+- `exC`{.Agda} 非有界存在量化子についての閉性の節で、タグは 6。
+- `allC`{.Agda} 非有界全称量化子についての閉性の節で、タグは 7。
+- `allInC`{.Agda} 有界全称量化子についての閉性の節で、タグは 8。
+- `exInC`{.Agda} 有界存在量化子についての閉性の節で、タグは 9。
 
 非有界の量化子は `unSucc`{.Agda} の具体例で、スロットの包含は `Parts.only`{.Agda} である。有界の量化子は `binSucc`{.Agda} の具体例で、本体について同じ包含を使う。
 <!--/-->
@@ -503,7 +503,7 @@ The bounded existential is the instance with the constructor `∃̇∈`{.Agda}.
 <!--zh-->
 **定理** (`slotClosed`{.Agda}) `φ`{.Agda} 的槽位满足 `closedAt`{.Agda}。公式 `closedAt`{.Agda} 是它的七条子句按标签顺序的合取，这个合取由上面的七个实例证明，`closedAt-in`{.Agda} 再把它变成 `closedAt`{.Agda} 的满足。满足 `closedAt`{.Agda} 等价于槽位对直接子公式的键封闭，这正是在这些键上做递归所需的封闭性前提。
 <!--ja-->
-**定理** (`slotClosed`{.Agda}) `φ`{.Agda} のスロットは `closedAt`{.Agda} を満たす。論理式 `closedAt`{.Agda} は七つの節のタグの順の連言であり、その連言は上の七つの具体例で証明され、`closedAt-in`{.Agda} がそれを `closedAt`{.Agda} の充足に変える。`closedAt`{.Agda} を満たすことは、スロットが直接の部分式の鍵について閉じていることと同値であり、これはこれらの鍵の上の再帰が必要とする閉包の前提である。
+**定理** (`slotClosed`{.Agda}) `φ`{.Agda} のスロットは `closedAt`{.Agda} を満たす。論理式 `closedAt`{.Agda} は七つの節のタグの順の連言であり、その連言は上の七つの具体例で証明され、`closedAt-in`{.Agda} がそれを `closedAt`{.Agda} の充足に変える。`closedAt`{.Agda} を満たすことは、スロットが直接の部分式の鍵について閉じていることと同値であり、これはこれらの鍵の上の再帰が必要とする閉性の前提である。
 <!--/-->
 
 ```agda

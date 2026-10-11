@@ -3548,7 +3548,7 @@ The truth value `FinWit p z`{.Agda} is the sheaf existential of `FinW p z`{.Agda
 <!--en-->
 The type `Inner n v`{.Agda} collects what remains after the first two quantifiers: the pair atom, the membership of `n`{.Agda} in `ωʟ`{.Agda}, and, under a truncation, a table entry `F`{.Agda} with `inner₆`{.Agda}.
 <!--zh-->
-类型 `Inner n v`{.Agda} 汇集前两个量词之后剩下的内容：对原子、`n`{.Agda} 属于 `ωʟ`{.Agda}，以及在截断之下的、带有 `inner₆`{.Agda} 的表项 `F`{.Agda}。
+类型 `Inner n v`{.Agda} 汇集前两个量词之后剩下的内容：对原子、`n`{.Agda} 属于 `ωʟ`{.Agda}，以及在截断之下的、带有 `inner₆`{.Agda} 的条目 `F`{.Agda}。
 <!--ja-->
 型 `Inner n v`{.Agda} は、最初の二つの量化子の後に残るものを集める。対原子、`n`{.Agda} が `ωʟ`{.Agda} に属すること、そして切り詰めの下にある、`inner₆`{.Agda} を満たす表の項目 `F`{.Agda} である。
 <!--/-->
@@ -3755,7 +3755,7 @@ The function `val`{.Agda} builds the code from a value `v`{.Agda}. The code is t
 <!--en-->
 The code lies in `prodL κ`{.Agda}, because the tag `nn n`{.Agda} lies in `κ`{.Agda} (`num∈κ`{.Agda}) and the value lies in `κ`{.Agda} by the range clause of `e-code n`{.Agda}. The remaining arguments of `Gf-in`{.Agda} are the membership of `z`{.Agda} in the hull, the equation of the pair, the number `n`{.Agda} in `ωʟ`{.Agda}, the table entry `Te-in`{.Agda} and the relation `hv`{.Agda}.
 <!--zh-->
-码属于 `prodL κ`{.Agda}，因为标签 `nn n`{.Agda} 属于 `κ`{.Agda} (`num∈κ`{.Agda})，而值由 `e-code n`{.Agda} 的值域条件属于 `κ`{.Agda}。`Gf-in`{.Agda} 的其余自变量是 `z`{.Agda} 属于壳、有序对的等式、`n`{.Agda} 属于 `ωʟ`{.Agda}、表项 `Te-in`{.Agda}，以及关系 `hv`{.Agda}。
+码属于 `prodL κ`{.Agda}，因为标签 `nn n`{.Agda} 属于 `κ`{.Agda} (`num∈κ`{.Agda})，而值由 `e-code n`{.Agda} 的值域条件属于 `κ`{.Agda}。`Gf-in`{.Agda} 的其余自变量是 `z`{.Agda} 属于壳、有序对的等式、`n`{.Agda} 属于 `ωʟ`{.Agda}、条目 `Te-in`{.Agda}，以及关系 `hv`{.Agda}。
 <!--ja-->
 符号は `prodL κ`{.Agda} に属する。タグ `nn n`{.Agda} は `κ`{.Agda} に属し (`num∈κ`{.Agda})、値は `e-code n`{.Agda} の値域の条件により `κ`{.Agda} に属するからである。`Gf-in`{.Agda} の残りの引数は、`z`{.Agda} が包に属すること、対の等式、`n`{.Agda} が `ωʟ`{.Agda} に属すること、表の項目 `Te-in`{.Agda}、関係 `hv`{.Agda} である。
 <!--/-->
@@ -3803,7 +3803,7 @@ The second `recPath`{.Agda} opens the relation of `p`{.Agda} to `z'`{.Agda}.
 <!--en-->
 The helper `read`{.Agda} compares two sets of data for the same code `p`{.Agda}. Both consist of a number, a value, a table entry and the relations; the first has `n`{.Agda}, `v`{.Agda} and `F`{.Agda}, the second `n'`{.Agda}, `v'`{.Agda} and `F'`{.Agda}. The goal is again a null proposition.
 <!--zh-->
-辅助函数 `read`{.Agda} 比较同一个码 `p`{.Agda} 的两组数据。每组都含有一个数、一个值、一个表项和相应的关系；第一组是 `n`{.Agda}、`v`{.Agda}、`F`{.Agda}，第二组是 `n'`{.Agda}、`v'`{.Agda}、`F'`{.Agda}。目标仍是零化命题。
+辅助函数 `read`{.Agda} 比较同一个码 `p`{.Agda} 的两组数据。每组都含有一个数、一个值、一个条目和相应的关系；第一组是 `n`{.Agda}、`v`{.Agda}、`F`{.Agda}，第二组是 `n'`{.Agda}、`v'`{.Agda}、`F'`{.Agda}。目标仍是零化命题。
 <!--ja-->
 補助関数 `read`{.Agda} は、同じ符号 `p`{.Agda} についての二組のデータを比べる。どちらも数、値、表の項目、および関係からなり、一つ目は `n`{.Agda}、`v`{.Agda}、`F`{.Agda}、二つ目は `n'`{.Agda}、`v'`{.Agda}、`F'`{.Agda} である。目標はここでも零化命題である。
 <!--/-->
@@ -3849,7 +3849,7 @@ The equation `ee`{.Agda} comes from `pr-inj`{.Agda}, since both pairs equal `p`{
 <!--en-->
 The second table entry `F'`{.Agda} must be identified with the selected code of `n`{.Agda}. By `Te-out`{.Agda} it is the selected code of `n'`{.Agda}, so the two elements of `ωʟ`{.Agda}, `n'`{.Agda} and `n`{.Agda}, are compared. Since membership in `ωʟ`{.Agda} is a proposition, equal underlying sets give equal pairs of an element and a proof.
 <!--zh-->
-第二个表项 `F'`{.Agda} 必须与 `n`{.Agda} 被选出的码认同。由 `Te-out`{.Agda}，它是 `n'`{.Agda} 被选出的码，所以要比较 `ωʟ`{.Agda} 的两个元素 `n'`{.Agda} 与 `n`{.Agda}。由于属于 `ωʟ`{.Agda} 是命题，底层集合相等就给出由元素与证明组成的对相等。
+第二个条目 `F'`{.Agda} 必须与 `n`{.Agda} 被选出的码认同。由 `Te-out`{.Agda}，它是 `n'`{.Agda} 被选出的码，所以要比较 `ωʟ`{.Agda} 的两个元素 `n'`{.Agda} 与 `n`{.Agda}。由于属于 `ωʟ`{.Agda} 是命题，底层集合相等就给出由元素与证明组成的对相等。
 <!--ja-->
 二つ目の表の項目 `F'`{.Agda} を、`n`{.Agda} の選ばれた符号と同一視しなければならない。`Te-out`{.Agda} により、それは `n'`{.Agda} の選ばれた符号なので、`ωʟ`{.Agda} の二つの要素 `n'`{.Agda} と `n`{.Agda} を比べる。`ωʟ`{.Agda} への帰属は命題なので、基礎となる集合が等しければ、要素と証明の対は等しい。
 <!--/-->
@@ -3878,7 +3878,7 @@ The path `pth`{.Agda} is built from `Σ≡Prop`{.Agda} and `L≡`{.Agda}, using 
 <!--en-->
 Applying the selection to the path `pth`{.Agda} gives `qF`{.Agda}: the second table entry has the same underlying set as the selected code of `n`{.Agda}.
 <!--zh-->
-把选取作用于路径 `pth`{.Agda}，得到 `qF`{.Agda}：第二个表项与 `n`{.Agda} 被选出的码有相同的底层集合。
+把选取作用于路径 `pth`{.Agda}，得到 `qF`{.Agda}：第二个条目与 `n`{.Agda} 被选出的码有相同的底层集合。
 <!--ja-->
 選択をパス `pth`{.Agda} に沿って動かすと `qF`{.Agda} が得られる。二つ目の表の項目は、`n`{.Agda} の選ばれた符号と基礎となる集合が等しい。
 <!--/-->

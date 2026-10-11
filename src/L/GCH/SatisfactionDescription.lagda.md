@@ -140,7 +140,7 @@ The tower is read first. The module `TowerRead`{.Agda} turns `hE`{.Agda} into tw
 <!--zh-->
 先读取塔。模块 `TowerRead`{.Agda} 把 `hE`{.Agda} 变成两条规则：`Ev`{.Agda} 中的有序对仅仅是一个标准条目，而每个标准条目都在 `Ev`{.Agda} 中。忘掉环境集合，向外的规则给出 `arity`{.Agda}：若 `n`{.Agda} 与 `F`{.Agda} 的有序对在塔中，则 `n`{.Agda} 仅仅是某个数码 `# k`{.Agda}。键的描述从塔那里需要的就只有这些。它的形状部分，即 `hC`{.Agda} 的第一分量，给出 `CS`{.Agda}，使 `Cv`{.Agda} 的每个成员都仅仅是某条公式的键 (`CodesSound`{.Agda})。它的封闭部分，即第二分量，连同向内的塔规则给出 `CC`{.Agda}，把每条公式的键放进 `Cv`{.Agda} (`CodesComplete`{.Agda})。
 <!--ja-->
-まず塔を読む。モジュール `TowerRead`{.Agda} は `hE`{.Agda} を二つの規則に変える。`Ev`{.Agda} の中の対は単に標準項目であり、すべての標準項目は `Ev`{.Agda} に属する。環境集合を忘れると、外向きの規則から `arity`{.Agda} が得られる。`n`{.Agda} と `F`{.Agda} の対が塔にあるなら、`n`{.Agda} は単にある数項 `# k`{.Agda} である。鍵の記述が塔から必要とするのは、これだけである。その形の部分、すなわち `hC`{.Agda} の第一成分は `CS`{.Agda} を与え、`Cv`{.Agda} のすべての要素を、単にある論理式の鍵にする (`CodesSound`{.Agda})。閉包の部分、すなわち第二成分は、内向きの塔の規則とあわせて `CC`{.Agda} を与え、すべての論理式の鍵を `Cv`{.Agda} に入れる (`CodesComplete`{.Agda})。
+まず塔を読む。モジュール `TowerRead`{.Agda} は `hE`{.Agda} を二つの規則に変える。`Ev`{.Agda} の中の対は単に標準項目であり、すべての標準項目は `Ev`{.Agda} に属する。環境集合を忘れると、外向きの規則から `arity`{.Agda} が得られる。`n`{.Agda} と `F`{.Agda} の対が塔にあるなら、`n`{.Agda} は単にある数項 `# k`{.Agda} である。鍵の記述が塔から必要とするのは、これだけである。その形の部分、すなわち `hC`{.Agda} の第一成分は `CS`{.Agda} を与え、`Cv`{.Agda} のすべての要素を、単にある論理式の鍵にする (`CodesSound`{.Agda})。閉性の部分、すなわち第二成分は、内向きの塔の規則とあわせて `CC`{.Agda} を与え、すべての論理式の鍵を `Cv`{.Agda} に入れる (`CodesComplete`{.Agda})。
 <!--/-->
 
 ```agda

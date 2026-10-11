@@ -78,7 +78,7 @@ Satisfaction in the constructible universe comes from the absoluteness machinery
 <!--zh-->
 可构造宇宙中的满足关系来自绝对性的一般设施，它在 `L.Constructible`{.Agda} 中于[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上实例化一次，并为后续各章共用。我们用 `γ ⊨ φ`{.Agda} 表示公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，用 `⟦ t ⟧ γ`{.Agda} 表示项 `t`{.Agda} 所指的 `S`{.Agda} 的元素。传递性也使可构造集合的成员仍是可构造的，这将在模型内部提供见证。
 <!--ja-->
-構成可能宇宙での充足関係は絶対性の一般的な仕組みから得られる。それは `L.Constructible`{.Agda} で階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} によって一度だけ具体化され、後の章が共有する。`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値を `γ ⊨ φ`{.Agda} と書き、項 `t`{.Agda} が指す `S`{.Agda} の要素を `⟦ t ⟧ γ`{.Agda} と書く。推移性は、構成可能集合の成員が構成可能であることも保証し、これがモデルの内部で証拠を与える。
+構成可能宇宙での充足関係は絶対性の一般的な仕組みから得られる。それは `L.Constructible`{.Agda} で階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} によって一度だけ具体化され、後の章が共有する。`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値を `γ ⊨ φ`{.Agda} と書き、項 `t`{.Agda} が指す `S`{.Agda} の要素を `⟦ t ⟧ γ`{.Agda} と書く。推移性は、構成可能集合の成員が構成可能であることも保証し、これがモデルの内部で証人を与える。
 <!--/-->
 
 <!--en-->
@@ -289,7 +289,7 @@ The helper `read`{.Agda} unpacks one witness. For an element `z`{.Agda} of the m
 <!--zh-->
 辅助函数 `read`{.Agda} 拆开一个见证。对模型的元素 `z`{.Agda}，若扩张后的环境满足对的读式，则由 `prAtL`{.Agda} 的充分性，`z`{.Agda} 的[底层]{.gloss}集合就是 `a`{.Agda} 与 `b`{.Agda} 的对。
 <!--ja-->
-補助関数 `read`{.Agda} は一つの証拠を開く。モデルの要素 `z`{.Agda} について、拡張された環境が対の読解式を充足するなら、`prAtL`{.Agda} の妥当性により、`z`{.Agda} の基礎となる集合は `a`{.Agda} と `b`{.Agda} の対である。
+補助関数 `read`{.Agda} は一つの証人を開く。モデルの要素 `z`{.Agda} について、拡張された環境が対の読解式を充足するなら、`prAtL`{.Agda} の妥当性により、`z`{.Agda} の基礎となる集合は `a`{.Agda} と `b`{.Agda} の対である。
 <!--/-->
 
 ```agda
@@ -302,7 +302,7 @@ The forward direction receives a sheaf existential. Its goal is a membership, wh
 <!--zh-->
 正向的假设是一个层化存在量化。它的目标是成员关系，即零化命题，所以 `recΩ`{.Agda} 可以消去它。在见证 `t`{.Agda} 的分支里，`t .fst`{.Agda} 属于 `G`{.Agda} 的成员关系沿 `read`{.Agda} 给出的等式传输。
 <!--ja-->
-順方向は層化存在量化を受け取る。ゴールは帰属関係、すなわち零化命題なので、`recΩ`{.Agda} がそれを除去する。証拠 `t`{.Agda} の枝では、`t .fst`{.Agda} の `G`{.Agda} への帰属を、`read`{.Agda} が与える等式に沿って輸送する。
+順方向は層化存在量化を受け取る。ゴールは帰属関係、すなわち零化命題なので、`recΩ`{.Agda} がそれを除去する。証人 `t`{.Agda} の枝では、`t .fst`{.Agda} の `G`{.Agda} への帰属を、`read`{.Agda} が与える等式に沿って輸送する。
 <!--/-->
 
 ```agda
@@ -329,7 +329,7 @@ With the element `zS h`{.Agda} in hand, the membership is `h`{.Agda} itself. The
 <!--zh-->
 有了元素 `zS h`{.Agda}，成员关系就是 `h`{.Agda} 本身。读式成立，是因为 `zS h`{.Agda} 的[底层]{.gloss}集合按构造就是 `pr a b`{.Agda}，所以把 `refl`{.Agda} 沿 `prAtL`{.Agda} 的充分性反向传输即可证明。见证由 `∣_∣♯`{.Agda} 放进存在量化。
 <!--ja-->
-要素 `zS h`{.Agda} が得られれば、帰属関係は `h`{.Agda} 自身である。読解式が成り立つのは、`zS h`{.Agda} の基礎となる集合が構成により `pr a b`{.Agda} だからで、`refl`{.Agda} を `prAtL`{.Agda} の妥当性に沿って逆向きに輸送すれば証明できる。証拠は `∣_∣♯`{.Agda} で存在量化に入れられる。
+要素 `zS h`{.Agda} が得られれば、帰属関係は `h`{.Agda} 自身である。読解式が成り立つのは、`zS h`{.Agda} の基礎となる集合が構成により `pr a b`{.Agda} だからで、`refl`{.Agda} を `prAtL`{.Agda} の妥当性に沿って逆向きに輸送すれば証明できる。証人は `∣_∣♯`{.Agda} で存在量化に入れられる。
 <!--/-->
 
 ```agda
@@ -1088,7 +1088,7 @@ pairsInAt e d B =
 <!--zh-->
 **引理** (`pairsIn-out`{.Agda}) 若 `pairsInAt e d B`{.Agda} 被满足，且 `s`{.Agda} 属于 `e`{.Agda} 处的图，则仅仅存在 `d`{.Agda} 处集合中的 `u`{.Agda} 与 `B`{.Agda} 处集合中的 `v`{.Agda}，使 `s`{.Agda} 的[底层]{.gloss}集合是它们的[底层]{.gloss}集合所成的对。结论是层化存在量化，因为公式只是仅仅断言有见证。
 <!--ja-->
-**補題** (`pairsIn-out`{.Agda}) `pairsInAt e d B`{.Agda} が充足され、`s`{.Agda} が `e`{.Agda} のグラフに属するなら、`d`{.Agda} の集合の `u`{.Agda} と `B`{.Agda} の集合の `v`{.Agda} で、`s`{.Agda} の基礎となる集合がそれらの基礎となる集合の対であるものが、単に存在する。この論理式は証拠を単に存在すると主張するだけなので、結論は層化存在量化である。
+**補題** (`pairsIn-out`{.Agda}) `pairsInAt e d B`{.Agda} が充足され、`s`{.Agda} が `e`{.Agda} のグラフに属するなら、`d`{.Agda} の集合の `u`{.Agda} と `B`{.Agda} の集合の `v`{.Agda} で、`s`{.Agda} の基礎となる集合がそれらの基礎となる集合の対であるものが、単に存在する。この論理式は証人を単に存在すると主張するだけなので、結論は層化存在量化である。
 <!--/-->
 
 ```agda
@@ -1101,7 +1101,7 @@ The conclusion lists the two witnesses with their memberships and the equation, 
 <!--zh-->
 结论在层化存在量化之下列出两个见证、它们的成员关系以及那条等式。
 <!--ja-->
-結論は、層化存在量化の下で、二つの証拠とそれらの帰属関係、そして等式を並べる。
+結論は、層化存在量化の下で、二つの証人とそれらの帰属関係、そして等式を並べる。
 <!--/-->
 
 ```agda
@@ -1116,7 +1116,7 @@ The conclusion lists the two witnesses with their memberships and the equation, 
 <!--zh-->
 **证明** 假设作用于 `s`{.Agda} 得到关于 `u`{.Agda} 的层化存在量化，见证为 `t`{.Agda}，它的主体是关于 `v`{.Agda} 的另一个。运算 `bind♯`{.Agda} 与 `map♯`{.Agda} 把两重剥开，得到结果的层化存在量化。
 <!--ja-->
-**証明** 仮定を `s`{.Agda} に適用すると `u`{.Agda} についての層化存在量化が得られ、その証拠が `t`{.Agda} で、本体は `v`{.Agda} についてのもう一つの層化存在量化である。演算 `bind♯`{.Agda} と `map♯`{.Agda} が二つの段を剥がして、結果の層化存在量化にする。
+**証明** 仮定を `s`{.Agda} に適用すると `u`{.Agda} についての層化存在量化が得られ、その証人が `t`{.Agda} で、本体は `v`{.Agda} についてのもう一つの層化存在量化である。演算 `bind♯`{.Agda} と `map♯`{.Agda} が二つの段を剥がして、結果の層化存在量化にする。
 <!--/-->
 
 ```agda
@@ -1154,7 +1154,7 @@ The last argument is the proof for the inner layer.
 <!--zh-->
 **引理** (`pairsIn-in`{.Agda}) 反过来，设有一个函数，对 `e`{.Agda} 处的图的每个成员 `s`{.Agda}，给出如上所述仅仅存在的见证 `u`{.Agda} 与 `v`{.Agda}
 <!--ja-->
-**補題** (`pairsIn-in`{.Agda}) 逆に、関数が、`e`{.Agda} のグラフの各成員 `s`{.Agda} に対して、上のように単に存在する証拠 `u`{.Agda} と `v`{.Agda} を与えるとする
+**補題** (`pairsIn-in`{.Agda}) 逆に、関数が、`e`{.Agda} のグラフの各成員 `s`{.Agda} に対して、上のように単に存在する証人 `u`{.Agda} と `v`{.Agda} を与えるとする
 <!--/-->
 
 ```agda
@@ -1183,7 +1183,7 @@ with their memberships and the equation. Then `pairsInAt e d B`{.Agda} is satisf
 <!--zh-->
 **证明** 假设中的数据在层化存在量化之下由 `map♯`{.Agda} 重新排列，所以存在量化是围绕重排后的数据重建的，而不是被消去。见证连同它们的成员关系原样通过。
 <!--ja-->
-**証明** 仮定のデータは、層化存在量化の下で `map♯`{.Agda} によって並べ替えられる。したがって存在量化は除去されるのではなく、並べ替えられたデータの周りに作り直される。証拠はその帰属関係とともにそのまま通る。
+**証明** 仮定のデータは、層化存在量化の下で `map♯`{.Agda} によって並べ替えられる。したがって存在量化は除去されるのではなく、並べ替えられたデータの周りに作り直される。証人はその帰属関係とともにそのまま通る。
 <!--/-->
 
 ```agda
@@ -1196,7 +1196,7 @@ The pair equation is carried to the satisfaction of the body of `pairsInAt`{.Agd
 <!--zh-->
 对的等式沿 `prAtL-adequate`{.Agda} 在被见证扩张的环境中反向传输，变成 `pairsInAt`{.Agda} 的主体的满足关系。
 <!--ja-->
-対の等式は、証拠で拡張された環境で `prAtL-adequate`{.Agda} に沿って逆向きに輸送されて、`pairsInAt`{.Agda} の本体の充足になる。
+対の等式は、証人で拡張された環境で `prAtL-adequate`{.Agda} に沿って逆向きに輸送されて、`pairsInAt`{.Agda} の本体の充足になる。
 <!--/-->
 
 ```agda
@@ -1439,7 +1439,7 @@ The pairs clause is the last to move, and the transports stay inside the sheaf e
 <!--zh-->
 成员皆为对的子句最后移动，传输都留在层化存在量化之内。通过 `pairsIn-out`{.Agda} 读出 `γ`{.Agda} 处的子句，仅仅得到图的成员作为对的见证，`γ'`{.Agda} 处的 `pairsIn-in`{.Agda} 再把子句重建出来。
 <!--ja-->
-対の節が最後に移され、輸送は層化存在量化の内側にとどまる。`pairsIn-out`{.Agda} で `γ`{.Agda} の節を読むと、グラフの成員が対であることの証拠が単に得られ、`γ'`{.Agda} での `pairsIn-in`{.Agda} が節を作り直す。
+対の節が最後に移され、輸送は層化存在量化の内側にとどまる。`pairsIn-out`{.Agda} で `γ`{.Agda} の節を読むと、グラフの成員が対であることの証人が単に得られ、`γ'`{.Agda} での `pairsIn-in`{.Agda} が節を作り直す。
 <!--/-->
 
 ```agda
@@ -1452,7 +1452,7 @@ The two memberships of the witnesses are carried to the sets at `d'`{.Agda} and 
 <!--zh-->
 两个见证的成员关系分别由 `qd`{.Agda} 与 `qb`{.Agda} 搬到 `d'`{.Agda} 与 `B'`{.Agda} 处的集合。对的等式完全不需要传输：它谈的是[底层]{.gloss}集合，而假设说的正是这些集合一致。
 <!--ja-->
-二つの証拠の帰属関係は、`qd`{.Agda} と `qb`{.Agda} によって `d'`{.Agda} と `B'`{.Agda} の集合へ運ばれる。対の等式には輸送がまったく要らない。それは基礎となる集合についてのもので、仮定はまさにそれらが一致することを述べているからである。
+二つの証人の帰属関係は、`qd`{.Agda} と `qb`{.Agda} によって `d'`{.Agda} と `B'`{.Agda} の集合へ運ばれる。対の等式には輸送がまったく要らない。それは基礎となる集合についてのもので、仮定はまさにそれらが一致することを述べているからである。
 <!--/-->
 
 ```agda
@@ -1521,7 +1521,7 @@ Container x u v =
 <!--zh-->
 **构造** (`container`{.Agda}) 给定「`x`{.Agda} 的[底层]{.gloss}集合是 `u`{.Agda} 与 `v`{.Agda} 的[底层]{.gloss}集合所成的对」这一等式，见证就是这两个[底层]{.gloss}集合的无序对。这个定义是不透明的，所以后面的论证只使用它的类型。
 <!--ja-->
-**構成** (`container`{.Agda}) `x`{.Agda} の基礎となる集合が `u`{.Agda} と `v`{.Agda} の基礎となる集合の対であるという等式が与えられたとき、証拠はその二つの基礎となる集合の非順序対である。この定義は opaque なので、後の議論は型だけを使う。
+**構成** (`container`{.Agda}) `x`{.Agda} の基礎となる集合が `u`{.Agda} と `v`{.Agda} の基礎となる集合の対であるという等式が与えられたとき、証人はその二つの基礎となる集合の非順序対である。この定義は opaque なので、後の議論は型だけを使う。
 <!--/-->
 
 ```agda
@@ -1568,5 +1568,5 @@ The chapter closes the gap between the two sides of the semantics. Formulas are 
 <!--ja-->
 ## まとめ
 
-本章は意味論の二つの側の隙間を埋める。論理式は構成可能宇宙で構成可能な要素の環境において充足されるのに対し、それが表す事実は基礎となる集合についてのものであり、妥当性定理が両者を真理値のパスで結ぶ。対の認識 `prAtL-adequate`{.Agda} は絶対的であり、適用 `appAt-adequate`{.Agda} のモデルでの証拠は `isL`{.Agda} の推移性から得られ、一価性 `svAt`{.Agda} と定義域 `domAt`{.Agda} はそれぞれ二つの向きをもつ。これらは値の条件と対の条件とともに `envOverAt`{.Agda} をなし、`envOverAt-transport`{.Agda} が示すとおり、これは環境に三つの射影された集合を通してだけ依存する。モデルの内部では、`prʟ`{.Agda} と `numeralL`{.Agda} が符号化 `LCode`{.Agda} を具体化し、`codeBridge`{.Agda} は内部の符号が射影された論理式の外側の符号に射影されることを示す。最後に `container`{.Agda} は、対の形をした集合に対して、二つの成分を収める一つの構成可能集合を与える。こうして、階層側の読解式が表す事実を、モデルが作る集合と符号に適用できる。
+本章は意味論の二つの側の隙間を埋める。論理式は構成可能宇宙で構成可能な要素の環境において充足されるのに対し、それが表す事実は基礎となる集合についてのものであり、妥当性定理が両者を真理値のパスで結ぶ。対の認識 `prAtL-adequate`{.Agda} は絶対的であり、適用 `appAt-adequate`{.Agda} のモデルでの証人は `isL`{.Agda} の推移性から得られ、一価性 `svAt`{.Agda} と定義域 `domAt`{.Agda} はそれぞれ二つの向きをもつ。これらは値の条件と対の条件とともに `envOverAt`{.Agda} をなし、`envOverAt-transport`{.Agda} が示すとおり、これは環境に三つの射影された集合を通してだけ依存する。モデルの内部では、`prʟ`{.Agda} と `numeralL`{.Agda} が符号化 `LCode`{.Agda} を具体化し、`codeBridge`{.Agda} は内部の符号が射影された論理式の外側の符号に射影されることを示す。最後に `container`{.Agda} は、対の形をした集合に対して、二つの成分を収める一つの構成可能集合を与える。こうして、階層側の読解式が表す事実を、モデルが作る集合と符号に適用できる。
 <!--/-->

@@ -18,9 +18,9 @@ open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 <!--en-->
 This chapter internalizes recursive definitions in the constructible universe. A `Recursion`{.Agda} is a domain together with a formula that has exactly one value at each point of the domain; replacement collects the values into the set `table`{.Agda}, from which the value function `val`{.Agda} is read off, with `val-uniq`{.Agda}. The chapter also covers a family indexed by a small type (`smallDom`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章在可构造宇宙中把递归定义内部化。`Recursion`{.Agda} 由一个论域和一个公式组成，该公式在论域的每一点上恰有一个值；替换把这些值收集成集合 `table`{.Agda}，由它读出取值函数 `val`{.Agda}，并有 `val-uniq`{.Agda}。本章还处理以小类型为索引的族 (`smallDom`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章在可构造宇宙中把递归定义内部化。`Recursion`{.Agda} 由一个定义域和一个公式组成，该公式在定义域的每一点上恰有一个值；替换把这些值收集成集合 `table`{.Agda}，由它读出取值函数 `val`{.Agda}，并有 `val-uniq`{.Agda}。本章还处理以小类型为索引的族 (`smallDom`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は構成可能宇宙において再帰的定義を内部化する。`Recursion`{.Agda} は論域と、論域の各点でちょうど一つの値をもつ論理式の組であり、置換によってそれらの値が集合 `table`{.Agda} に集められ、そこから値の関数 `val`{.Agda} が読み取られ、`val-uniq`{.Agda} が成り立つ。小さい型で添字づけられた族 (`smallDom`{.Agda}) も扱う。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は構成可能宇宙において再帰的定義を内部化する。`Recursion`{.Agda} は定義域と、定義域の各点でちょうど一つの値をもつ論理式の組であり、置換によってそれらの値が集合 `table`{.Agda} に集められ、そこから値の関数 `val`{.Agda} が読み取られ、`val-uniq`{.Agda} が成り立つ。小さい型で添字づけられた族 (`smallDom`{.Agda}) も扱う。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
@@ -48,11 +48,11 @@ A recursion lives inside `L`, so its formulas, its domain and its values are all
 <!--zh-->
 ## 可构造结构
 
-递归在 `L` 之内，所以它的公式、论域与取值都在结构 `𝒮ʟ`{.Agda} 中解读。打开该结构就得到可构造集合的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题；`⟨_⟩♯`{.Agda} 取这样的真值的底层类型。外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的成员关系用来比较[层]{.term-ref #stage}，写作 `_∈ᵗ_`{.Agda}。模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧̃_`{.Agda} 和层化存在量化 `∃̃[_]`{.Agda}。
+递归在 `L` 之内，所以它的公式、定义域与取值都在结构 `𝒮ʟ`{.Agda} 中解读。打开该结构就得到可构造集合的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题；`⟨_⟩♯`{.Agda} 取这样的真值的底层类型。外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的成员关系用来比较[层]{.term-ref #stage}，写作 `_∈ᵗ_`{.Agda}。模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧̃_`{.Agda} 和层化存在量化 `∃̃[_]`{.Agda}。
 <!--ja-->
 ## 構成可能構造
 
-再帰は `L` の内部にあるので、その論理式、論域、値はすべて構造 `𝒮ʟ`{.Agda} で読む。この構造を開くと、構成可能集合の台 `S`{.Agda} と、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} が得られる。`⟨_⟩♯`{.Agda} はそのような真理値の基礎型をとる。段階を比べる周囲の階層 `V♯`{.Agda} の帰属関係は `_∈ᵗ_`{.Agda} と書く。モジュール `Connectives`{.Agda} は零化命題の上の論理演算を与え、その中に連言 `_∧̃_`{.Agda} と層化存在量化 `∃̃[_]`{.Agda} がある。
+再帰は `L` の内部にあるので、その論理式、定義域、値はすべて構造 `𝒮ʟ`{.Agda} で読む。この構造を開くと、構成可能集合の台 `S`{.Agda} と、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} が得られる。`⟨_⟩♯`{.Agda} はそのような真理値の基礎型をとる。段階を比べる周囲の階層 `V♯`{.Agda} の帰属関係は `_∈ᵗ_`{.Agda} と書く。モジュール `Connectives`{.Agda} は零化命題の上の論理演算を与え、その中に連言 `_∧̃_`{.Agda} と層化存在量化 `∃̃[_]`{.Agda} がある。
 <!--/-->
 
 ```agda
@@ -91,15 +91,15 @@ The third field, functionality, asks for exactly one value at every index of the
 <!--zh-->
 ## 递归须提供什么
 
-递归定义是从外部以一条规则给出的，它在论域的每一点产生一个值。要把这些值收集成 `L` 中的集合，规则必须在 `L` 之内写出，而递归记录的正是这件事。论域 `dom`{.Agda} 是由索引组成的可构造集合。图 `graph`{.Agda} 是带两个自由变元的公式，先值后索引。它的常元可以是 `L` 的任意元素，所以读取先前一张表的递归，会在图中指名那张表。
+递归定义是从外部以一条规则给出的，它在定义域的每一点产生一个值。要把这些值收集成 `L` 中的集合，规则必须在 `L` 之内写出，而递归记录的正是这件事。定义域 `dom`{.Agda} 是由索引组成的可构造集合。图 `graph`{.Agda} 是带两个自由变元的公式，先值后索引。它的常元可以是 `L` 的任意元素，所以读取先前一张表的递归，会在图中指名那张表。
 
-第三个字段是函数性，要求在论域的每个索引上恰有一个值。对 `dom`{.Agda} 中的 `x`{.Agda}，由值 `y`{.Agda} 与「图在 `y ∷ x ∷ []`{.Agda} 处成立」的证明配成的类型必须是[可缩]{.term-ref #contractible}的：中心给出取值，收缩则说明任何其他满足图的值都与它相等。
+第三个字段是函数性，要求在定义域的每个索引上恰有一个值。对 `dom`{.Agda} 中的 `x`{.Agda}，由值 `y`{.Agda} 与「图在 `y ∷ x ∷ []`{.Agda} 处成立」的证明配成的类型必须是[可缩]{.term-ref #contractible}的：中心给出取值，收缩则说明任何其他满足图的值都与它相等。
 <!--ja-->
 ## 再帰が与えるもの
 
-再帰的定義は外側から、論域の各点で値を生む規則として与えられる。その値を `L` の集合に集めるには、規則を `L` の内部で書かなければならず、再帰はまさにそれを記録する。論域 `dom`{.Agda} は添字からなる構成可能集合である。グラフ `graph`{.Agda} は自由変数を二つもつ論理式で、値を先に、添字を後に読む。その定数は `L` の任意の要素でよいので、先に作った表を読む再帰は、グラフの中でその表を名指す。
+再帰的定義は外側から、定義域の各点で値を生む規則として与えられる。その値を `L` の集合に集めるには、規則を `L` の内部で書かなければならず、再帰はまさにそれを記録する。定義域 `dom`{.Agda} は添字からなる構成可能集合である。グラフ `graph`{.Agda} は自由変数を二つもつ論理式で、値を先に、添字を後に読む。その定数は `L` の任意の要素でよいので、先に作った表を読む再帰は、グラフの中でその表を名指す。
 
-第三のフィールドである関数性は、論域の各添字でちょうど一つの値があることを求める。`dom`{.Agda} の `x`{.Agda} について、値 `y`{.Agda} と「グラフが `y ∷ x ∷ []`{.Agda} で成り立つ」ことの証明との対の型は[可縮]{.term-ref #contractible}でなければならない。その中心が値を与え、収縮が、グラフを満たす他の値はそれに等しいことを述べる。
+第三のフィールドである関数性は、定義域の各添字でちょうど一つの値があることを求める。`dom`{.Agda} の `x`{.Agda} について、値 `y`{.Agda} と「グラフが `y ∷ x ∷ []`{.Agda} で成り立つ」ことの証明との対の型は[可縮]{.term-ref #contractible}でなければならない。その中心が値を与え、収縮が、グラフを満たす他の値はそれに等しいことを述べる。
 <!--/-->
 
 ```agda
@@ -117,13 +117,13 @@ Indices often come from a small type `X : Type ℓ` rather than from a set. A fa
 
 **Lemma** (`smallDom`{.Agda}) For every small type `X`{.Agda} and every family `f : X → S`{.Agda}, there is a constructible set `d`{.Agda} such that `f x`{.Agda} belongs to `d`{.Agda} for every `x`{.Agda}.
 <!--zh-->
-## 小族的论域
+## 小族的定义域
 
 索引常常来自小类型 `X : Type ℓ`，而不是来自某个集合。由这样的类型索引的族 `f : X → S` 还不是 `L` 中的集合，所以对它做递归，首先需要一个包含每个 `f x`{.Agda} 的可构造集合。下面的引理给出这样的集合。它给出的是一个公共容器，而不是 `f` 的像，也不判定函数性是否在它的全部元素上成立。
 
 **引理** (`smallDom`{.Agda}) 对每个小类型 `X`{.Agda} 和每个族 `f : X → S`{.Agda}，存在可构造集合 `d`{.Agda}，使每个 `f x`{.Agda} 都属于 `d`{.Agda}。
 <!--ja-->
-## 小さな族の論域
+## 小さな族の定義域
 
 添字はしばしば集合ではなく、小さな型 `X : Type ℓ` から来る。そのような型で添字づけられた族 `f : X → S` はまだ `L` の集合ではないので、それについての再帰には、まずすべての `f x`{.Agda} を含む構成可能集合が必要になる。次の補題がそのような集合を見つける。これは共通の容器を与えるだけで、`f` の像ではなく、その全体で関数性が成り立つかどうかも決めない。
 
@@ -197,11 +197,11 @@ Replacement turns a recursion into the set of its values. For a recursion `R`{.A
 <!--zh-->
 ## 值域
 
-替换把递归变成其取值的集合。对递归 `R`{.Agda}，当论域中某个索引 `x`{.Agda} 使图把 `x`{.Agda} 与 `y`{.Agda} 联系起来时，集合 `y`{.Agda} 属于类 `Image`{.Agda}。这里的存在是层化存在量化，所以只记录 `y`{.Agda} 作为取值出现。实现这个类的集合是 `table`{.Agda}。它是取值的值域，而不是索引与取值之对的集合，所以不同索引上相同的取值只出现一次。下面的模块固定 `R`{.Agda}。
+替换把递归变成其取值的集合。对递归 `R`{.Agda}，当定义域中某个索引 `x`{.Agda} 使图把 `x`{.Agda} 与 `y`{.Agda} 联系起来时，集合 `y`{.Agda} 属于类 `Image`{.Agda}。这里的存在是层化存在量化，所以只记录 `y`{.Agda} 作为取值出现。实现这个类的集合是 `table`{.Agda}。它是取值的值域，而不是索引与取值之对的集合，所以不同索引上相同的取值只出现一次。下面的模块固定 `R`{.Agda}。
 <!--ja-->
 ## 値域
 
-置換は再帰をその値の集合に変える。再帰 `R`{.Agda} について、論域のある添字 `x`{.Agda} でグラフが `x`{.Agda} と `y`{.Agda} を関係づけるとき、集合 `y`{.Agda} はクラス `Image`{.Agda} に属する。この存在は層化存在量化なので、`y`{.Agda} が値として現れることだけを記録する。このクラスを実現する集合が `table`{.Agda} である。これは値域であって、添字と値の対の集合ではないので、異なる添字での同じ値は一度だけ現れる。次のモジュールは `R`{.Agda} を固定する。
+置換は再帰をその値の集合に変える。再帰 `R`{.Agda} について、定義域のある添字 `x`{.Agda} でグラフが `x`{.Agda} と `y`{.Agda} を関係づけるとき、集合 `y`{.Agda} はクラス `Image`{.Agda} に属する。この存在は層化存在量化なので、`y`{.Agda} が値として現れることだけを記録する。このクラスを実現する集合が `table`{.Agda} である。これは値域であって、添字と値の対の集合ではないので、異なる添字での同じ値は一度だけ現れる。次のモジュールは `R`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -227,9 +227,9 @@ Opening the record `Recursion`{.Agda} publicly makes its fields `dom`{.Agda}, `g
 <!--en-->
 The class `Image`{.Agda} is private, since users need only the set that realizes it. A set `y`{.Agda} satisfies it when there is an `x`{.Agda} that is a member of the domain and for which the graph holds at the environment `y ∷ x ∷ []`{.Agda}. The two conditions are joined by `_∧̃_`{.Agda} and quantified by `∃̃[_]`{.Agda}, so the result is again a null proposition.
 <!--zh-->
-类 `Image`{.Agda} 是私有的，因为使用者只需要实现它的集合。集合 `y`{.Agda} 满足它，当且仅当存在 `x`{.Agda}，它是论域的成员，并且图在环境 `y ∷ x ∷ []`{.Agda} 处成立。这两个条件由 `_∧̃_`{.Agda} 连接，由 `∃̃[_]`{.Agda} 量化，所以结果仍是零化命题。
+类 `Image`{.Agda} 是私有的，因为使用者只需要实现它的集合。集合 `y`{.Agda} 满足它，当且仅当存在 `x`{.Agda}，它是定义域的成员，并且图在环境 `y ∷ x ∷ []`{.Agda} 处成立。这两个条件由 `_∧̃_`{.Agda} 连接，由 `∃̃[_]`{.Agda} 量化，所以结果仍是零化命题。
 <!--ja-->
-クラス `Image`{.Agda} は非公開である。利用者に必要なのはそれを実現する集合だけだからである。集合 `y`{.Agda} がこれを満たすのは、論域の成員である `x`{.Agda} が存在し、グラフが環境 `y ∷ x ∷ []`{.Agda} で成り立つときである。二つの条件は `_∧̃_`{.Agda} で結ばれ、`∃̃[_]`{.Agda} で量化されるので、結果はやはり零化命題である。
+クラス `Image`{.Agda} は非公開である。利用者に必要なのはそれを実現する集合だけだからである。集合 `y`{.Agda} がこれを満たすのは、定義域の成員である `x`{.Agda} が存在し、グラフが環境 `y ∷ x ∷ []`{.Agda} で成り立つときである。二つの条件は `_∧̃_`{.Agda} で結ばれ、`∃̃[_]`{.Agda} で量化されるので、結果はやはり零化命題である。
 <!--/-->
 
 ```agda
@@ -241,9 +241,9 @@ The class `Image`{.Agda} is private, since users need only the set that realizes
 <!--en-->
 Replacement, `hasReplacementL`{.Agda}, applies to the domain, the graph and functionality, and returns that exactly one set realizes `Image`{.Agda}. We take the centre of that contractible type.
 <!--zh-->
-替换 `hasReplacementL`{.Agda} 作用于论域、图和函数性，并返回恰有一个集合实现 `Image`{.Agda}。我们取这个可缩类型的中心。
+替换 `hasReplacementL`{.Agda} 作用于定义域、图和函数性，并返回恰有一个集合实现 `Image`{.Agda}。我们取这个可缩类型的中心。
 <!--ja-->
-置換 `hasReplacementL`{.Agda} は論域、グラフ、関数性に作用して、`Image`{.Agda} を実現する集合がちょうど一つあることを返す。その可縮な型の中心をとる。
+置換 `hasReplacementL`{.Agda} は定義域、グラフ、関数性に作用して、`Image`{.Agda} を実現する集合がちょうど一つあることを返す。その可縮な型の中心をとる。
 <!--/-->
 
 ```agda
@@ -280,9 +280,9 @@ Replacement, `hasReplacementL`{.Agda}, applies to the domain, the graph and func
 <!--en-->
 **Lemma** (`table-in`{.Agda}) If `x`{.Agda} is in the domain and the graph holds at `y ∷ x ∷ []`{.Agda}, then `y`{.Agda} belongs to `table`{.Agda}. The sheaf existential is introduced by `∣_∣♯`{.Agda} from the index and the two facts, and we transport along the inverse of `table-mem`{.Agda}.
 <!--zh-->
-**引理** (`table-in`{.Agda}) 若 `x`{.Agda} 在论域中，且图在 `y ∷ x ∷ []`{.Agda} 处成立，则 `y`{.Agda} 属于 `table`{.Agda}。由索引和这两个事实，用 `∣_∣♯`{.Agda} 引入层化存在量化，再沿 `table-mem`{.Agda} 的逆传输。
+**引理** (`table-in`{.Agda}) 若 `x`{.Agda} 在定义域中，且图在 `y ∷ x ∷ []`{.Agda} 处成立，则 `y`{.Agda} 属于 `table`{.Agda}。由索引和这两个事实，用 `∣_∣♯`{.Agda} 引入层化存在量化，再沿 `table-mem`{.Agda} 的逆传输。
 <!--ja-->
-**補題** (`table-in`{.Agda}) `x`{.Agda} が論域にあり、グラフが `y ∷ x ∷ []`{.Agda} で成り立つなら、`y`{.Agda} は `table`{.Agda} に属する。添字と二つの事実から `∣_∣♯`{.Agda} で層化存在量化を導入し、`table-mem`{.Agda} の逆に沿って輸送する。
+**補題** (`table-in`{.Agda}) `x`{.Agda} が定義域にあり、グラフが `y ∷ x ∷ []`{.Agda} で成り立つなら、`y`{.Agda} は `table`{.Agda} に属する。添字と二つの事実から `∣_∣♯`{.Agda} で層化存在量化を導入し、`table-mem`{.Agda} の逆に沿って輸送する。
 <!--/-->
 
 ```agda
@@ -306,9 +306,9 @@ Replacement, `hasReplacementL`{.Agda}, applies to the domain, the graph and func
 <!--en-->
 **Construction** (`val`{.Agda}) The value of the recursion at an index `x`{.Agda} of the domain is the first component of the centre given by `funct`{.Agda}. It depends on the proof `x∈`{.Agda} that `x`{.Agda} lies in the domain.
 <!--zh-->
-**构造** (`val`{.Agda}) 递归在论域的索引 `x`{.Agda} 处的值，是 `funct`{.Agda} 所给中心的第一分量。它依赖于「`x`{.Agda} 在论域中」的证明 `x∈`{.Agda}。
+**构造** (`val`{.Agda}) 递归在定义域的索引 `x`{.Agda} 处的值，是 `funct`{.Agda} 所给中心的第一分量。它依赖于「`x`{.Agda} 在定义域中」的证明 `x∈`{.Agda}。
 <!--ja-->
-**構成** (`val`{.Agda}) 論域の添字 `x`{.Agda} における再帰の値は、`funct`{.Agda} が与える中心の第一成分である。それは `x`{.Agda} が論域にあることの証明 `x∈`{.Agda} に依存する。
+**構成** (`val`{.Agda}) 定義域の添字 `x`{.Agda} における再帰の値は、`funct`{.Agda} が与える中心の第一成分である。それは `x`{.Agda} が定義域にあることの証明 `x∈`{.Agda} に依存する。
 <!--/-->
 
 ```agda
@@ -460,9 +460,9 @@ A `Recursion`{.Agda} is a domain and a graph formula that has exactly one value 
 <!--zh-->
 ## 回顾
 
-`Recursion`{.Agda} 是一个论域加上一个在论域每个索引上恰有一个值的图公式，这以可缩性陈述。替换把取值收集成集合 `table`{.Agda}，而 `table-in`{.Agda}、`table-out`{.Agda}、`val`{.Agda} 与 `val-uniq`{.Agda} 把它与图联系起来。函数性可以由唯一取值的层化存在量化经 `mereFunct`{.Agda} 得到。因此，一个递归定义一旦写成 `L` 中某个论域上的图公式，就在 `L` 中产生其取值的集合。
+`Recursion`{.Agda} 是一个定义域加上一个在定义域每个索引上恰有一个值的图公式，这以可缩性陈述。替换把取值收集成集合 `table`{.Agda}，而 `table-in`{.Agda}、`table-out`{.Agda}、`val`{.Agda} 与 `val-uniq`{.Agda} 把它与图联系起来。函数性可以由唯一取值的层化存在量化经 `mereFunct`{.Agda} 得到。因此，一个递归定义一旦写成 `L` 中某个定义域上的图公式，就在 `L` 中产生其取值的集合。
 <!--ja-->
 ## まとめ
 
-`Recursion`{.Agda} は論域と、論域の各添字でちょうど一つの値をもつグラフの論理式の組であり、それは可縮性として述べられる。置換は値を集合 `table`{.Agda} に集め、`table-in`{.Agda}、`table-out`{.Agda}、`val`{.Agda}、`val-uniq`{.Agda} がそれをグラフに結びつける。関数性は、一意な値の層化存在量化から `mereFunct`{.Agda} によって得られる。こうして、再帰的定義は、`L` の論域の上のグラフの論理式として書かれれば、`L` の中でその値の集合を生む。
+`Recursion`{.Agda} は定義域と、定義域の各添字でちょうど一つの値をもつグラフの論理式の組であり、それは可縮性として述べられる。置換は値を集合 `table`{.Agda} に集め、`table-in`{.Agda}、`table-out`{.Agda}、`val`{.Agda}、`val-uniq`{.Agda} がそれをグラフに結びつける。関数性は、一意な値の層化存在量化から `mereFunct`{.Agda} によって得られる。こうして、再帰的定義は、`L` の定義域の上のグラフの論理式として書かれれば、`L` の中でその値の集合を生む。
 <!--/-->

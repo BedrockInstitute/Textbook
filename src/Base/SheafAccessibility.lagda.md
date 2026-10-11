@@ -18,7 +18,7 @@ open import Base.DoubleNegationSheaf
 ```
 
 <!--en-->
-Accessibility is the standard route to well-foundedness: an element is accessible when every element below it is, and induction over accessibility needs no minimal elements. When elements can also be produced by gluing along an [irrefutable proposition]{.term-ref #irrefutable-proposition}, accessibility evidence has to be glued as well. This chapter defines an accessibility whose evidence glues, the [sheafified accessibility]{.term-intro #sheafified-accessibility}, and derives the tools that well-foundedness is used for. We define `Acc♯`{.Agda} and `WellFounded♯`{.Agda}, construct recursion into [sheaf]{.term-ref #sheaf}-valued families, prove induction into [null propositions]{.term-ref #null-proposition}, and show that such a well-founded relation admits no infinite descent. Three questions guide the chapter:
+[Accessibility]{.term-intro #accessibility} is the standard route to well-foundedness: an element is accessible when every element below it is, and induction over accessibility needs no minimal elements. When elements can also be produced by gluing along an [irrefutable proposition]{.term-ref #irrefutable-proposition}, accessibility evidence has to be glued as well. This chapter defines an accessibility whose evidence glues, the [sheafified accessibility]{.term-intro #sheafified-accessibility}, and derives the tools that well-foundedness is used for. We define `Acc♯`{.Agda} and `WellFounded♯`{.Agda}, construct recursion into [sheaf]{.term-ref #sheaf}-valued families, prove induction into [null propositions]{.term-ref #null-proposition}, and show that such a well-founded relation admits no infinite descent. Three questions guide the chapter:
 
 - Can accessibility evidence glue along irrefutable propositions and still be a proposition?
 - Which recursion and induction principles does it support?
@@ -26,7 +26,7 @@ Accessibility is the standard route to well-foundedness: an element is accessibl
 
 The irrefutable propositions range over a fixed level `ℓ₀`{.Agda}, and no resizing assumption is needed.
 <!--zh-->
-可及性是通向良基性的标准途径：当一个元素之下的每个元素都可及时，它就是可及的，对可及性的归纳不需要极小元。当元素还可以通过沿[不可反驳命题]{.term-ref #irrefutable-proposition}粘合而产生时，可及性的证据也必须能够粘合。本章定义证据可粘合的可及性，即[层化可及性]{.term-intro #sheafified-accessibility}，并推出良基性通常用到的工具。我们定义 `Acc♯`{.Agda} 与 `WellFounded♯`{.Agda}，构造到[层]{.term-ref #sheaf}族的递归，证明到[零化命题]{.term-ref #null-proposition}的归纳，并证明这种良基关系不允许无穷下降。贯穿本章的有三个问题：
+[可及性]{.term-intro #accessibility}是通向良基性的标准途径：当一个元素之下的每个元素都可及时，它就是可及的，对可及性的归纳不需要极小元。当元素还可以通过沿[不可反驳命题]{.term-ref #irrefutable-proposition}粘合而产生时，可及性的证据也必须能够粘合。本章定义证据可粘合的可及性，即[层化可及性]{.term-intro #sheafified-accessibility}，并推出良基性通常用到的工具。我们定义 `Acc♯`{.Agda} 与 `WellFounded♯`{.Agda}，构造到[层]{.term-ref #sheaf}族的递归，证明到[零化命题]{.term-ref #null-proposition}的归纳，并证明这种良基关系不允许无穷下降。贯穿本章的有三个问题：
 
 - 可及性的证据能否沿不可反驳命题粘合而仍是命题？
 - 它支持哪些递归与归纳原理？
@@ -34,7 +34,7 @@ The irrefutable propositions range over a fixed level `ℓ₀`{.Agda}, and no re
 
 不可反驳命题取在一个固定等级 `ℓ₀`{.Agda} 上，不需要任何降级假设。
 <!--ja-->
-到達可能性は整礎性へ至る標準的な道筋である。元は、それより下のすべての元が到達可能であるとき到達可能であり、到達可能性に関する帰納法は極小元を必要としない。元が[反論不能な命題]{.term-ref #irrefutable-proposition}に沿った貼り合わせによっても作られるなら、到達可能性の証拠も貼り合わせられなければならない。本章は証拠が貼り合わされる到達可能性、すなわち[層化された到達可能性]{.term-intro #sheafified-accessibility}を定義し、整礎性が通常用いられる道具を導く。`Acc♯`{.Agda} と `WellFounded♯`{.Agda} を定義し、[層]{.term-ref #sheaf}の族への再帰を構成し、[零化命題]{.term-ref #null-proposition}への帰納を証明し、この種の整礎関係が無限降下を許さないことを示す。本章を導く問いは三つである。
+[到達可能性]{.term-intro #accessibility}は整礎性へ至る標準的な道筋である。元は、それより下のすべての元が到達可能であるとき到達可能であり、到達可能性に関する帰納法は極小元を必要としない。元が[反論不能な命題]{.term-ref #irrefutable-proposition}に沿った貼り合わせによっても作られるなら、到達可能性の証拠も貼り合わせられなければならない。本章は証拠が貼り合わされる到達可能性、すなわち[層化された到達可能性]{.term-intro #sheafified-accessibility}を定義し、整礎性が通常用いられる道具を導く。`Acc♯`{.Agda} と `WellFounded♯`{.Agda} を定義し、[層]{.term-ref #sheaf}の族への再帰を構成し、[零化命題]{.term-ref #null-proposition}への帰納を証明し、この種の整礎関係が無限降下を許さないことを示す。本章を導く問いは三つである。
 
 - 到達可能性の証拠は、反論不能な命題に沿って貼り合わせられ、しかも命題のままでいられるか。
 - どのような再帰と帰納の原理を支えるか。
@@ -163,11 +163,11 @@ Recursion defines a function on `Acc♯ x`{.Agda} by saying what it does at each
 ```
 
 <!--en-->
-**Proof** On `acc f`{.Agda}, apply `step`{.Agda} to the values of `rec`{.Agda} on the predecessors' evidence `f y r`{.Agda}. On `glue P d h`{.Agda}, glue the values `rec (h p)`{.Agda} in the sheaf `Y x`{.Agda} with `glueSheaf`{.Agda}.
+**Proof** On `acc f`{.Agda}, apply `step`{.Agda} to the values of `rec`{.Agda} on the [predecessors]{.term-intro #predecessor}' evidence `f y r`{.Agda}. On `glue P d h`{.Agda}, glue the values `rec (h p)`{.Agda} in the sheaf `Y x`{.Agda} with `glueSheaf`{.Agda}.
 <!--zh-->
-**证明** 对 `acc f`{.Agda}，把 `step`{.Agda} 作用于 `rec`{.Agda} 在前驱证据 `f y r`{.Agda} 上的值。对 `glue P d h`{.Agda}，用 `glueSheaf`{.Agda} 在[层]{.term-ref #sheaf} `Y x`{.Agda} 中粘合各个值 `rec (h p)`{.Agda}。
+**证明** 对 `acc f`{.Agda}，把 `step`{.Agda} 作用于 `rec`{.Agda} 在[前驱]{.term-intro #predecessor}证据 `f y r`{.Agda} 上的值。对 `glue P d h`{.Agda}，用 `glueSheaf`{.Agda} 在[层]{.term-ref #sheaf} `Y x`{.Agda} 中粘合各个值 `rec (h p)`{.Agda}。
 <!--ja-->
-**証明** `acc f`{.Agda} では、前者の証拠 `f y r`{.Agda} での `rec`{.Agda} の値に `step`{.Agda} を適用する。`glue P d h`{.Agda} では、層 `Y x`{.Agda} の中で値 `rec (h p)`{.Agda} を `glueSheaf`{.Agda} によって貼り合わせる。
+**証明** `acc f`{.Agda} では、各[前者]{.term-intro #predecessor} `y`{.Agda} についての証拠 `f y r`{.Agda} での `rec`{.Agda} の値に `step`{.Agda} を適用する。`glue P d h`{.Agda} では、層 `Y x`{.Agda} の中で値 `rec (h p)`{.Agda} を `glueSheaf`{.Agda} によって貼り合わせる。
 <!--/-->
 
 ```agda
@@ -180,7 +180,7 @@ The three path constructors remain. The law `glue-β`{.Agda} goes to `glueSheaf-
 <!--zh-->
 还剩三个路径构造子。规律 `glue-β`{.Agda} 对应 `glueSheaf-β`{.Agda}，构造子 `sep`{.Agda} 对应 `sepSheaf`{.Agda}，`trunc`{.Agda} 对应 `Y x`{.Agda} 是集合这一事实，它填满两条路径之间的方块。
 <!--ja-->
-残るのは三つのパスの構成子である。法則 `glue-β`{.Agda} は `glueSheaf-β`{.Agda} に、構成子 `sep`{.Agda} は `sepSheaf`{.Agda} に、`trunc`{.Agda} は `Y x`{.Agda} が集合であるという事実に対応し、後者は二つのパスの間の正方形を埋める。
+残るのは三つのパスの構成子である。法則 `glue-β`{.Agda} は `glueSheaf-β`{.Agda} に、構成子 `sep`{.Agda} は `sepSheaf`{.Agda} に、`trunc`{.Agda} は `Y x`{.Agda} が集合であるという事実に対応し、この事実が二つのパスの間の正方形を埋める。
 <!--/-->
 
 ```agda
@@ -282,7 +282,7 @@ Ordinary accessibility is a proposition, and so is the sheafified one. The const
 <!--ja-->
 ## 到達可能性は命題である
 
-通常の到達可能性は命題であり、層化した到達可能性もそうである。構成子 `sep`{.Agda} が要となる。貼り合わせで与えられた証拠は反論不能な仮定のもとでのその断片で定まり、`acc`{.Agda} で与えられた証拠は前者の証拠で定まる。証明は、ほかのすべての証拠が与えられた証拠に等しいという主張へ除去することで行う。
+通常の到達可能性は命題であり、層化した到達可能性もそうである。構成子 `sep`{.Agda} が要となる。貼り合わせで与えられた証拠は反論不能な仮定のもとでのその断片で定まり、`acc`{.Agda} で与えられた証拠は前者たちについての証拠で定まる。証明は、ほかのすべての証拠が与えられた証拠に等しいという主張へ除去することで行う。
 
 **補題** (`isPropAcc♯`{.Agda}) 各 `x`{.Agda} について、型 `Acc♯ x`{.Agda} は命題である。
 <!--/-->
@@ -310,7 +310,7 @@ In the first case the induction hypothesis `ihf`{.Agda} says that the evidence `
 <!--zh-->
 在第一种情形中，归纳假设 `ihf`{.Agda} 说每个前驱的证据 `f y r`{.Agda} 等于 `y`{.Agda} 的每个证据。我们要证明 `acc f`{.Agda} 等于每个 `b`{.Agda}。
 <!--ja-->
-第一の場合、帰納法の仮定 `ihf`{.Agda} は、各前者の証拠 `f y r`{.Agda} が `y`{.Agda} のすべての証拠に等しいと述べる。示すべきことは、`acc f`{.Agda} がすべての `b`{.Agda} に等しいことである。
+第一の場合、帰納法の仮定 `ihf`{.Agda} は、各前者 `y`{.Agda} についての証拠 `f y r`{.Agda} が `y`{.Agda} のすべての証拠に等しいと述べる。示すべきことは、`acc f`{.Agda} がすべての `b`{.Agda} に等しいことである。
 <!--/-->
 
 ```agda
@@ -337,7 +337,7 @@ If `b`{.Agda} is `acc g`{.Agda}, the two families of predecessor evidence are eq
 <!--zh-->
 若 `b`{.Agda} 是 `acc g`{.Agda}，则由 `ihf`{.Agda}，两族前驱证据逐点相等，再由 `cong acc`{.Agda} 得出结论。若 `b`{.Agda} 是 `glue P d k`{.Agda}，则用分离性：只需在每个证明 `p`{.Agda} 下证明 `acc f ≡ glue P d k`{.Agda}，这就是 `go (k p)`{.Agda} 后接粘合律的逆。
 <!--ja-->
-`b`{.Agda} が `acc g`{.Agda} なら、`ihf`{.Agda} により二つの前者の証拠の族は各点で等しく、`cong acc`{.Agda} で結論が出る。`b`{.Agda} が `glue P d k`{.Agda} なら分離性を使う。各証明 `p`{.Agda} のもとで `acc f ≡ glue P d k`{.Agda} を示せばよく、それは `go (k p)`{.Agda} に貼り合わせ則の逆を続けたものである。
+`b`{.Agda} が `acc g`{.Agda} なら、前者についての証拠の二つの族は、`ihf`{.Agda} により各点で等しく、`cong acc`{.Agda} で結論が出る。`b`{.Agda} が `glue P d k`{.Agda} なら分離性を使う。各証明 `p`{.Agda} のもとで `acc f ≡ glue P d k`{.Agda} を示せばよく、それは `go (k p)`{.Agda} に貼り合わせ則の逆を続けたものである。
 <!--/-->
 
 ```agda
@@ -403,7 +403,7 @@ The recursion `rec`{.Agda} computes by `step`{.Agda} on evidence built with `acc
 <!--ja-->
 ## 再帰の等式
 
-再帰 `rec`{.Agda} は、`acc`{.Agda} で作られた証拠に対しては `step`{.Agda} によって計算するが、任意の証拠はそのような形に等しいだけである。すべての証拠についてこの等式を述べるために、まず任意の `a`{.Agda} から前者の証拠を取り出す。
+再帰 `rec`{.Agda} は、`acc`{.Agda} で作られた証拠に対しては `step`{.Agda} によって計算するが、任意の証拠はそのような形に等しいだけである。すべての証拠についてこの等式を述べるために、まず任意の `a`{.Agda} から、前者たちについての証拠を取り出す。
 
 **構成** (`access`{.Agda}) `x`{.Agda} の証拠 `a`{.Agda} と `r : y < x`{.Agda} に対し、証拠 `access a y r`{.Agda} は `y`{.Agda} の証拠である。これは `a`{.Agda} についての再帰で定義される。`acc f`{.Agda} では `f y r`{.Agda} を返し、`glue`{.Agda} では結果を貼り合わせる。
 <!--/-->
@@ -537,7 +537,7 @@ Ordinary accessibility is included. Evidence for the usual predicate gives evide
 <!--zh-->
 **构造** (`fromAcc`{.Agda}) 普通可及性的证据 `Acc _<_ x`{.Agda} 变成证据 `Acc♯ x`{.Agda}：把 `acc`{.Agda} 作用于转换后的前驱证据。
 <!--ja-->
-**構成** (`fromAcc`{.Agda}) 通常の到達可能性の証拠 `Acc _<_ x`{.Agda} は、証拠 `Acc♯ x`{.Agda} になる。変換した前者の証拠に `acc`{.Agda} を適用すればよい。
+**構成** (`fromAcc`{.Agda}) 通常の到達可能性の証拠 `Acc _<_ x`{.Agda} は、証拠 `Acc♯ x`{.Agda} になる。前者たちについての証拠を変換し、それに `acc`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda

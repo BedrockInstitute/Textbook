@@ -96,19 +96,19 @@ sett-out Q n f = rec♯ Q n λ u → f (u .fst) (u .snd)
 ```
 
 <!--en-->
-## The empty set, singletons and pairs
+## The empty set, [singletons]{.term-intro #singleton} and pairs
 
 The first sets have the smallest index types. For each of them we characterize membership, and by `extensionality`{.Agda} this characterization determines the set.
 
 **Construction** (`∅`{.Agda}) The empty set is indexed by the lift `⊥* {ℓ}`{.Agda} of the empty type to level `ℓ`{.Agda}, with the empty function as indexing map.
 <!--zh-->
-## 空集、单元素集与配对
+## 空集、[单元素集]{.term-intro #singleton}与配对
 
 最先的几个集合所用的索引类型最小。对其中每一个，我们刻画它的成员关系，并由 `extensionality`{.Agda} 知这一刻画确定该集合。
 
 **构造** (`∅`{.Agda}) 空集以空类型提升到等级 `ℓ`{.Agda} 所得的 `⊥* {ℓ}`{.Agda} 为索引，索引映射是空函数。
 <!--ja-->
-## 空集合、一元集合、対
+## 空集合、[一元集合]{.term-intro #singleton}、対
 
 最初の集合は最も小さな添字型をもつ。それぞれについて帰属関係を特徴づけ、`extensionality`{.Agda} によりこの特徴づけが集合を決定する。
 
@@ -485,11 +485,11 @@ self∈sucV x = sett-in (inr tt*) refl
 ```
 
 <!--en-->
-**Construction** (`#_`{.Agda}) The numerals are defined by recursion on the natural numbers: `# 0`{.Agda} is `∅`{.Agda}, and `# (suc n)`{.Agda} is the successor of `# n`{.Agda}.
+**Construction** (`#_`{.Agda}) The [numerals]{.term-ref #numeral} are defined by recursion on the natural numbers: `# 0`{.Agda} is `∅`{.Agda}, and `# (suc n)`{.Agda} is the successor of `# n`{.Agda}.
 <!--zh-->
-**构造** (`#_`{.Agda}) 数码按自然数递归定义：`# 0`{.Agda} 是 `∅`{.Agda}，`# (suc n)`{.Agda} 是 `# n`{.Agda} 的后继。
+**构造** (`#_`{.Agda}) [数码]{.term-ref #numeral}按自然数递归定义：`# 0`{.Agda} 是 `∅`{.Agda}，`# (suc n)`{.Agda} 是 `# n`{.Agda} 的后继。
 <!--ja-->
-**構成** (`#_`{.Agda}) 数項は自然数についての再帰で定義される。`# 0`{.Agda} は `∅`{.Agda} であり、`# (suc n)`{.Agda} は `# n`{.Agda} の後者である。
+**構成** (`#_`{.Agda}) [数項]{.term-ref #numeral}は自然数についての再帰で定義される。`# 0`{.Agda} は `∅`{.Agda} であり、`# (suc n)`{.Agda} は `# n`{.Agda} の後者である。
 <!--/-->
 
 ```agda
@@ -500,11 +500,11 @@ infix 30 #_
 ```
 
 <!--en-->
-**Construction** (`ω`{.Agda}) The set of natural numbers is indexed by the lift of `ℕ`{.Agda} to level `ℓ`{.Agda}, and sends `n`{.Agda} to the numeral `# n`{.Agda}; `lower`{.Agda} returns from the lift.
+**Construction** (`ω`{.Agda}) The set of natural numbers is indexed by the lift of `ℕ`{.Agda} to level `ℓ`{.Agda}, and sends `n`{.Agda} to the [numeral]{.term-ref #numeral} `# n`{.Agda}; `lower`{.Agda} returns from the lift.
 <!--zh-->
-**构造** (`ω`{.Agda}) 自然数集以 `ℕ`{.Agda} 提升到等级 `ℓ`{.Agda} 所得的类型为索引，并把 `n`{.Agda} 送到数码 `# n`{.Agda}；`lower`{.Agda} 从提升中取回。
+**构造** (`ω`{.Agda}) 自然数集以 `ℕ`{.Agda} 提升到等级 `ℓ`{.Agda} 所得的类型为索引，并把 `n`{.Agda} 送到[数码]{.term-ref #numeral} `# n`{.Agda}；`lower`{.Agda} 从提升中取回。
 <!--ja-->
-**構成** (`ω`{.Agda}) 自然数の集合は `ℕ`{.Agda} をレベル `ℓ`{.Agda} へ持ち上げた型で添字づけられ、`n`{.Agda} を数項 `# n`{.Agda} へ送る。`lower`{.Agda} は持ち上げから戻す。
+**構成** (`ω`{.Agda}) 自然数の集合は `ℕ`{.Agda} をレベル `ℓ`{.Agda} へ持ち上げた型で添字づけられ、`n`{.Agda} を[数項]{.term-ref #numeral} `# n`{.Agda} へ送る。`lower`{.Agda} は持ち上げから戻す。
 <!--/-->
 
 ```agda
@@ -513,11 +513,11 @@ infix 30 #_
 ```
 
 <!--en-->
-**Lemma** (`ω→`{.Agda}) A member of `ω`{.Agda} is a numeral, in the sense of the sheaf existential. The index loses its lift by `lower`{.Agda}, and the path is reversed.
+**Lemma** (`ω→`{.Agda}) A member of `ω`{.Agda} is a [numeral]{.term-ref #numeral}, in the sense of the sheaf existential. The index loses its lift by `lower`{.Agda}, and the path is reversed.
 <!--zh-->
-**引理** (`ω→`{.Agda}) `ω`{.Agda} 的成员是某个数码，这是在层化存在量化的意义下说的。索引由 `lower`{.Agda} 去掉提升，路径则反转。
+**引理** (`ω→`{.Agda}) `ω`{.Agda} 的成员是某个[数码]{.term-ref #numeral}，这是在层化存在量化的意义下说的。索引由 `lower`{.Agda} 去掉提升，路径则反转。
 <!--ja-->
-**補題** (`ω→`{.Agda}) `ω`{.Agda} の成員は、層化存在量化の意味で、ある数項である。添字は `lower`{.Agda} で持ち上げを外し、パスは反転する。
+**補題** (`ω→`{.Agda}) `ω`{.Agda} の成員は、層化存在量化の意味で、ある[数項]{.term-ref #numeral}である。添字は `lower`{.Agda} で持ち上げを外し、パスは反転する。
 <!--/-->
 
 ```agda
@@ -526,11 +526,11 @@ infix 30 #_
 ```
 
 <!--en-->
-**Lemma** (`ω←`{.Agda}) Conversely, a set that is merely a numeral belongs to `ω`{.Agda}: the index is lifted by `lift`{.Agda}, and the path is reversed.
+**Lemma** (`ω←`{.Agda}) Conversely, a set that is merely a [numeral]{.term-ref #numeral} belongs to `ω`{.Agda}: the index is lifted by `lift`{.Agda}, and the path is reversed.
 <!--zh-->
-**引理** (`ω←`{.Agda}) 反过来，仅仅是某个数码的集合属于 `ω`{.Agda}：索引由 `lift`{.Agda} 提升，路径反转。
+**引理** (`ω←`{.Agda}) 反过来，仅仅是某个[数码]{.term-ref #numeral}的集合属于 `ω`{.Agda}：索引由 `lift`{.Agda} 提升，路径反转。
 <!--ja-->
-**補題** (`ω←`{.Agda}) 逆に、単にある数項であるような集合は `ω`{.Agda} に属する。添字は `lift`{.Agda} で持ち上げ、パスは反転する。
+**補題** (`ω←`{.Agda}) 逆に、単にある[数項]{.term-ref #numeral}であるような集合は `ω`{.Agda} に属する。添字は `lift`{.Agda} で持ち上げ、パスは反転する。
 <!--/-->
 
 ```agda
@@ -539,11 +539,11 @@ infix 30 #_
 ```
 
 <!--en-->
-**Lemma** (`#-in-ω`{.Agda}) Each numeral belongs to `ω`{.Agda}, by `sett-in`{.Agda} at the index `lift n`{.Agda} with the trivial path.
+**Lemma** (`#-in-ω`{.Agda}) Each [numeral]{.term-ref #numeral} belongs to `ω`{.Agda}, by `sett-in`{.Agda} at the index `lift n`{.Agda} with the trivial path.
 <!--zh-->
-**引理** (`#-in-ω`{.Agda}) 每个数码都属于 `ω`{.Agda}：在索引 `lift n`{.Agda} 处取平凡路径，用 `sett-in`{.Agda} 即得。
+**引理** (`#-in-ω`{.Agda}) 每个[数码]{.term-ref #numeral}都属于 `ω`{.Agda}：在索引 `lift n`{.Agda} 处取平凡路径，用 `sett-in`{.Agda} 即得。
 <!--ja-->
-**補題** (`#-in-ω`{.Agda}) 各数項は `ω`{.Agda} に属する。添字 `lift n`{.Agda} で自明なパスをとり、`sett-in`{.Agda} を適用すればよい。
+**補題** (`#-in-ω`{.Agda}) 各[数項]{.term-ref #numeral}は `ω`{.Agda} に属する。添字 `lift n`{.Agda} で自明なパスをとり、`sett-in`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda
@@ -849,13 +849,13 @@ Since `z`{.Agda} belongs to `v`{.Agda} by `sub`{.Agda}, the function `∈-asFibe
 <!--en-->
 ## Recap
 
-The standard sets of the hierarchy are families `sett X ix`{.Agda} with a chosen index type, and their membership is characterized through `sett-in`{.Agda} and `sett-out`{.Agda}: the empty set (`∅-empty`{.Agda}), singletons and pairs (`singl→`{.Agda}, `pair→`{.Agda}, `pair←`{.Agda}), unions (`⋃→`{.Agda}, `⋃←`{.Agda}), successors (`∈sucV→`{.Agda}, `∈sucV←`{.Agda}), the numerals and `ω`{.Agda} (`ω→`{.Agda}, `ω←`{.Agda}), separation (`separateˢ→`{.Agda}, `separateˢ←`{.Agda}) and power sets (`power→`{.Agda}, `power←`{.Agda}). Wherever a disjunction or an existence occurs, it is a sheaf existential, which is eliminated only into null propositions. Resizing enters in two places: through the presentations of sets for unions, successors, separation and power sets, and through the small codes of truth values for power sets. Separation by a condition at level `ℓ-suc ℓ`{.Agda} asks for small copies of the condition, which its caller supplies. Thus the sets that the axioms of ZF ask for exist in `V♯`{.Agda}, each with exactly its expected members.
+The standard sets of the hierarchy are families `sett X ix`{.Agda} with a chosen index type, and their membership is characterized through `sett-in`{.Agda} and `sett-out`{.Agda}: the empty set (`∅-empty`{.Agda}), singletons and pairs (`singl→`{.Agda}, `pair→`{.Agda}, `pair←`{.Agda}), unions (`⋃→`{.Agda}, `⋃←`{.Agda}), successors (`∈sucV→`{.Agda}, `∈sucV←`{.Agda}), the [numerals]{.term-ref #numeral} and `ω`{.Agda} (`ω→`{.Agda}, `ω←`{.Agda}), separation (`separateˢ→`{.Agda}, `separateˢ←`{.Agda}) and power sets (`power→`{.Agda}, `power←`{.Agda}). Wherever a disjunction or an existence occurs, it is a sheaf existential, which is eliminated only into null propositions. Resizing enters in two places: through the presentations of sets for unions, successors, separation and power sets, and through the small codes of truth values for power sets. Separation by a condition at level `ℓ-suc ℓ`{.Agda} asks for small copies of the condition, which its caller supplies. Thus the sets that the axioms of ZF ask for exist in `V♯`{.Agda}, each with exactly its expected members.
 <!--zh-->
 ## 小结
 
-累积层级的标准集合都是选定了索引类型的族 `sett X ix`{.Agda}，它们的成员关系经由 `sett-in`{.Agda} 与 `sett-out`{.Agda} 得到刻画：空集 (`∅-empty`{.Agda})、单元素集与配对 (`singl→`{.Agda}、`pair→`{.Agda}、`pair←`{.Agda})、并集 (`⋃→`{.Agda}、`⋃←`{.Agda})、后继 (`∈sucV→`{.Agda}、`∈sucV←`{.Agda})、数码与 `ω`{.Agda} (`ω→`{.Agda}、`ω←`{.Agda})、分离 (`separateˢ→`{.Agda}、`separateˢ←`{.Agda}) 以及幂集 (`power→`{.Agda}、`power←`{.Agda})。凡出现析取或存在之处，它都是层化存在量化，只能消去到零化命题中。降级在两处进入：并集、后继、分离与幂集通过集合的呈现，幂集通过真值的小编码。对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离要求条件的小副本，由调用者提供。因此 ZF 的公理所要求的集合都存在于 `V♯`{.Agda} 中，每个都恰好具有预期的成员。
+累积层级的标准集合都是选定了索引类型的族 `sett X ix`{.Agda}，它们的成员关系经由 `sett-in`{.Agda} 与 `sett-out`{.Agda} 得到刻画：空集 (`∅-empty`{.Agda})、单元素集与配对 (`singl→`{.Agda}、`pair→`{.Agda}、`pair←`{.Agda})、并集 (`⋃→`{.Agda}、`⋃←`{.Agda})、后继 (`∈sucV→`{.Agda}、`∈sucV←`{.Agda})、[数码]{.term-ref #numeral}与 `ω`{.Agda} (`ω→`{.Agda}、`ω←`{.Agda})、分离 (`separateˢ→`{.Agda}、`separateˢ←`{.Agda}) 以及幂集 (`power→`{.Agda}、`power←`{.Agda})。凡出现析取或存在之处，它都是层化存在量化，只能消去到零化命题中。降级在两处进入：并集、后继、分离与幂集通过集合的呈现，幂集通过真值的小编码。对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离要求条件的小副本，由调用者提供。因此 ZF 的公理所要求的集合都存在于 `V♯`{.Agda} 中，每个都恰好具有预期的成员。
 <!--ja-->
 ## まとめ
 
-階層の標準的な集合は、添字型を選んだ族 `sett X ix`{.Agda} であり、その帰属関係は `sett-in`{.Agda} と `sett-out`{.Agda} を通して特徴づけられる。空集合 (`∅-empty`{.Agda})、一元集合と対 (`singl→`{.Agda}、`pair→`{.Agda}、`pair←`{.Agda})、和集合 (`⋃→`{.Agda}、`⋃←`{.Agda})、後者 (`∈sucV→`{.Agda}、`∈sucV←`{.Agda})、数項と `ω`{.Agda} (`ω→`{.Agda}、`ω←`{.Agda})、分出 (`separateˢ→`{.Agda}、`separateˢ←`{.Agda})、冪集合 (`power→`{.Agda}、`power←`{.Agda}) がそれである。選言や存在が現れる箇所はすべて層化存在量化であり、それは零化命題へしか除去できない。リサイズは二か所で入る。和集合、後者、分出、冪集合では集合の提示を通して、冪集合では真理値の小さな符号を通してである。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は条件の小さな複製を求め、それは呼び出す側が与える。したがって ZF の公理が求める集合は `V♯`{.Agda} に存在し、いずれもちょうど期待される成員をもつ。
+階層の標準的な集合は、添字型を選んだ族 `sett X ix`{.Agda} であり、その帰属関係は `sett-in`{.Agda} と `sett-out`{.Agda} を通して特徴づけられる。空集合 (`∅-empty`{.Agda})、一元集合と対 (`singl→`{.Agda}、`pair→`{.Agda}、`pair←`{.Agda})、和集合 (`⋃→`{.Agda}、`⋃←`{.Agda})、後者 (`∈sucV→`{.Agda}、`∈sucV←`{.Agda})、[数項]{.term-ref #numeral}と `ω`{.Agda} (`ω→`{.Agda}、`ω←`{.Agda})、分出 (`separateˢ→`{.Agda}、`separateˢ←`{.Agda})、冪集合 (`power→`{.Agda}、`power←`{.Agda}) がそれである。選言や存在が現れる箇所はすべて層化存在量化であり、それは零化命題へしか除去できない。リサイズは二か所で入る。和集合、後者、分出、冪集合では集合の提示を通して、冪集合では真理値の小さな符号を通してである。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は条件の小さな複製を求め、それは呼び出す側が与える。したがって ZF の公理が求める集合は `V♯`{.Agda} に存在し、いずれもちょうど期待される成員をもつ。
 <!--/-->

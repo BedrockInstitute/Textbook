@@ -93,7 +93,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 <!--en-->
 Order data will be shown to form an h-set, and this uses that h-sets are closed under dependent functions (`isSetΠ`{.Agda}, `isSetΠ2`{.Agda}).
 <!--zh-->
-下面要证明序的数据构成 h-集合，这用到 h-集合对依值函数封闭 (`isSetΠ`{.Agda}、`isSetΠ2`{.Agda})。
+下面要证明次序数据构成 h-集合，这用到 h-集合对依值函数封闭 (`isSetΠ`{.Agda}、`isSetΠ2`{.Agda})。
 <!--ja-->
 順序のデータが h-集合をなすことを後で示すが、これは h-集合が依存関数について閉じていること (`isSetΠ`{.Agda}、`isSetΠ2`{.Agda}) を用いる。
 <!--/-->
@@ -234,9 +234,9 @@ The order of a stage will be defined by recursion along membership, and the recu
 
 The module below fixes a type `A`{.Agda} and a relation `R`{.Agda} valued in `Ω♯⁺ ℓ`{.Agda}; inside it, `a < b`{.Agda} abbreviates the type underlying `R a b`{.Agda}.
 <!--zh-->
-## 取值于[层]{.term-ref #sheaf}的序数据
+## 取值于[层]{.term-ref #sheaf}的次序数据
 
-[层]{.term-ref #stage}的序将由沿成员关系的递归定义，而 `V♯`{.Agda} 的递归子 (`∈-rec`{.Agda}) 只在既是 h-集合又是[层]{.term-ref #sheaf}的类型中取值。`SWO♯`{.Agda} 意义下的严格良序，其关系取值于 `Type (ℓ-suc ℓ)`{.Agda} 中的任意类型，这两条都不满足。因此我们让关系取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，并把四条定律收集成一个命题 `IsSWO`{.Agda}。这个命题是零化的，所以关系与 `IsSWO`{.Agda} 的证明所成的对，即序数据，构成 h-集合与[层]{.term-ref #sheaf}，而 `toSWO`{.Agda} 把序数据变回记录 `SWO♯`{.Agda}。
+[层]{.term-ref #stage}的序将由沿成员关系的递归定义，而 `V♯`{.Agda} 的递归子 (`∈-rec`{.Agda}) 只在既是 h-集合又是[层]{.term-ref #sheaf}的类型中取值。`SWO♯`{.Agda} 意义下的严格良序，其关系取值于 `Type (ℓ-suc ℓ)`{.Agda} 中的任意类型，这两条都不满足。因此我们让关系取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，并把四条定律收集成一个命题 `IsSWO`{.Agda}。这个命题是零化的，所以关系与 `IsSWO`{.Agda} 的证明所成的对，即次序数据，构成 h-集合与[层]{.term-ref #sheaf}，而 `toSWO`{.Agda} 把次序数据变回记录 `SWO♯`{.Agda}。
 
 下面的模块固定一个类型 `A`{.Agda} 和一个取值于 `Ω♯⁺ ℓ`{.Agda} 的关系 `R`{.Agda}；在其中，`a < b`{.Agda} 是 `R a b`{.Agda} 的底层类型的缩写。
 <!--ja-->
@@ -357,7 +357,7 @@ The abbreviation `squash♯′`{.Agda}, for any type `X`{.Agda}.
 <!--en-->
 **Construction** (`toSWO`{.Agda}) Order data satisfying `IsSWO`{.Agda} is a record `SWO♯`{.Agda}: the relation is `_<_`{.Agda} and the four fields are the four components of the proof.
 <!--zh-->
-**构造** (`toSWO`{.Agda}) 满足 `IsSWO`{.Agda} 的序数据就是一个记录 `SWO♯`{.Agda}：关系是 `_<_`{.Agda}，四个字段是证明的四个分量。
+**构造** (`toSWO`{.Agda}) 满足 `IsSWO`{.Agda} 的次序数据就是一个记录 `SWO♯`{.Agda}：关系是 `_<_`{.Agda}，四个字段是证明的四个分量。
 <!--ja-->
 **構成** (`toSWO`{.Agda}) `IsSWO`{.Agda} を満たす順序のデータはレコード `SWO♯`{.Agda} である。関係は `_<_`{.Agda} であり、四つのフィールドは証明の四つの成分である。
 <!--/-->
@@ -389,7 +389,7 @@ The record has the relation `_<_`{.Agda} and one field for each component of the
 <!--en-->
 **Definition** (`OrderData`{.Agda}) Order data on a type `A`{.Agda} is a relation valued in `Ω♯⁺ ℓ`{.Agda} together with a proof of `IsSWO`{.Agda}.
 <!--zh-->
-**定义** (`OrderData`{.Agda}) 类型 `A`{.Agda} 上的序数据，是一个取值于 `Ω♯⁺ ℓ`{.Agda} 的关系，连同 `IsSWO`{.Agda} 的证明。
+**定义** (`OrderData`{.Agda}) 类型 `A`{.Agda} 上的次序数据，是一个取值于 `Ω♯⁺ ℓ`{.Agda} 的关系，连同 `IsSWO`{.Agda} 的证明。
 <!--ja-->
 **定義** (`OrderData`{.Agda}) 型 `A`{.Agda} 上の順序のデータは、`Ω♯⁺ ℓ`{.Agda} に値をとる関係と、`IsSWO`{.Agda} の証明の組である。
 <!--/-->
@@ -402,7 +402,7 @@ OrderData A = Σ[ R ∶ (A → A → Ω♯⁺ ℓ) ] IsSWO R
 <!--en-->
 **Construction** (`order`{.Agda}) Order data yields the strict well-order of the record `SWO♯`{.Agda}, by `toSWO`{.Agda} applied to its two components.
 <!--zh-->
-**构造** (`order`{.Agda}) 序数据给出记录 `SWO♯`{.Agda} 的严格良序，办法是把 `toSWO`{.Agda} 作用于它的两个分量。
+**构造** (`order`{.Agda}) 次序数据给出记录 `SWO♯`{.Agda} 的严格良序，办法是把 `toSWO`{.Agda} 作用于它的两个分量。
 <!--ja-->
 **構成** (`order`{.Agda}) 順序のデータは、その二つの成分に `toSWO`{.Agda} を適用して、レコード `SWO♯`{.Agda} の狭義整列順序を与える。
 <!--/-->
@@ -415,7 +415,7 @@ order o = toSWO (o .fst) (o .snd)
 <!--en-->
 **Lemma** (`isSetOrderData`{.Agda}) Order data is an h-set. The relations are functions into the set `Ω♯⁺ ℓ`{.Agda} (`isSetHProp♯`{.Agda}, `isSetΠ2`{.Agda}), and `IsSWO`{.Agda} is a proposition, hence a set.
 <!--zh-->
-**引理** (`isSetOrderData`{.Agda}) 序数据是 h-集合。关系是到集合 `Ω♯⁺ ℓ`{.Agda} 的函数 (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})，而 `IsSWO`{.Agda} 是命题，因而是集合。
+**引理** (`isSetOrderData`{.Agda}) 次序数据是 h-集合。关系是到集合 `Ω♯⁺ ℓ`{.Agda} 的函数 (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})，而 `IsSWO`{.Agda} 是命题，因而是集合。
 <!--ja-->
 **補題** (`isSetOrderData`{.Agda}) 順序のデータは h-集合である。関係は集合 `Ω♯⁺ ℓ`{.Agda} への関数であり (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})、`IsSWO`{.Agda} は命題なので集合である。
 <!--/-->
@@ -428,7 +428,7 @@ isSetOrderData = isSetΣ (isSetΠ2 λ _ _ → isSetHProp♯ ℓ (ℓ-suc ℓ)) (
 <!--en-->
 **Lemma** (`isSheafOrderData`{.Agda}) Order data is a sheaf. The relations form a sheaf, as functions into the sheaf of null propositions (`isSheafΠ`{.Agda}, `isSheafHProp♯`{.Agda}), and a null family of propositions over a sheaf has a sheaf of pairs (`isSheafΣnull`{.Agda}); the family `IsSWO`{.Agda} is null by `nullIsSWO`{.Agda}.
 <!--zh-->
-**引理** (`isSheafOrderData`{.Agda}) 序数据是[层]{.term-ref #sheaf}。关系构成[层]{.term-ref #sheaf}，因为它们是到零化命题[层]{.term-ref #sheaf}的函数 (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})；而[层]{.term-ref #sheaf}上的零化命题族所成的对类型是[层]{.term-ref #sheaf} (`isSheafΣnull`{.Agda})，族 `IsSWO`{.Agda} 由 `nullIsSWO`{.Agda} 是零化的。
+**引理** (`isSheafOrderData`{.Agda}) 次序数据是[层]{.term-ref #sheaf}。关系构成[层]{.term-ref #sheaf}，因为它们是到零化命题[层]{.term-ref #sheaf}的函数 (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})；而[层]{.term-ref #sheaf}上的零化命题族所成的对类型是[层]{.term-ref #sheaf} (`isSheafΣnull`{.Agda})，族 `IsSWO`{.Agda} 由 `nullIsSWO`{.Agda} 是零化的。
 <!--ja-->
 **補題** (`isSheafOrderData`{.Agda}) 順序のデータは層である。関係は零化命題の層への関数として層をなし (`isSheafΠ`{.Agda}、`isSheafHProp♯`{.Agda})、層の上の零化的な命題の族の対の型は層である (`isSheafΣnull`{.Agda})。族 `IsSWO`{.Agda} は `nullIsSWO`{.Agda} により零化的である。
 <!--/-->
@@ -690,7 +690,7 @@ Fix an ordinal `δ`{.Agda} and a strict well-order `w`{.Agda} of the presentatio
 <!--zh-->
 ## 一个[层]{.term-ref #stage}上新元素的序
 
-固定序数 `δ`{.Agda} 和呈现 `⟪ Lset δ ⟫`{.Agda} 上的严格良序 `w`{.Agda}。`Lset (sucV δ)`{.Agda} 的元素是 `Lset δ`{.Agda} 的带参数可定义子集，上一章相对于 `w`{.Agda} 给它们命名，并给出名字上的严格良序。一个子集可以有许多名字，但指称它的名字之中有一个最小的。我们通过比较最小名字来比较两个元素。由于序必须取值于零化命题，这个关系说的是：仅仅存在这两个元素的最小名字，且前者在后者之下。结果是序数据 `stepAt`{.Agda}。
+固定序数 `δ`{.Agda} 和呈现 `⟪ Lset δ ⟫`{.Agda} 上的严格良序 `w`{.Agda}。`Lset (sucV δ)`{.Agda} 的元素是 `Lset δ`{.Agda} 的带参数可定义子集，上一章相对于 `w`{.Agda} 给它们命名，并给出名字上的严格良序。一个子集可以有许多名字，但指称它的名字之中有一个最小的。我们通过比较最小名字来比较两个元素。由于序必须取值于零化命题，这个关系说的是：仅仅存在这两个元素的最小名字，且前者在后者之下。结果是次序数据 `stepAt`{.Agda}。
 <!--ja-->
 ## 段階の新しい要素の上の順序
 
@@ -991,7 +991,7 @@ At the induction step, let `c`{.Agda} have least name `t`{.Agda}. Accessibility 
 <!--en-->
 **Definition** (`stepAt`{.Agda}) The order data of the new members of `Lset (sucV δ)`{.Agda}: the relation `R`{.Agda} with the four laws `tri`{.Agda}, `irr`{.Agda}, `trans`{.Agda} and `wf`{.Agda}. It has the same least-name form at every `δ`{.Agda}. The definition is sealed with `opaque`{.Agda}, so later arguments see it through the two lemmas below and not through the search that produced the names.
 <!--zh-->
-**定义** (`stepAt`{.Agda}) `Lset (sucV δ)`{.Agda} 的新元素的序数据：关系 `R`{.Agda} 加上四条定律 `tri`{.Agda}、`irr`{.Agda}、`trans`{.Agda} 与 `wf`{.Agda}。它在每个 `δ`{.Agda} 处都是同一种按最小名字比较的形式。定义用 `opaque`{.Agda} 封装，使得后面的论证通过下面两个引理来使用它，而不通过产生名字的那个搜索。
+**定义** (`stepAt`{.Agda}) `Lset (sucV δ)`{.Agda} 的新元素的次序数据：关系 `R`{.Agda} 加上四条定律 `tri`{.Agda}、`irr`{.Agda}、`trans`{.Agda} 与 `wf`{.Agda}。它在每个 `δ`{.Agda} 处都是同一种按最小名字比较的形式。定义用 `opaque`{.Agda} 封装，使得后面的论证通过下面两个引理来使用它，而不通过产生名字的那个搜索。
 <!--ja-->
 **定義** (`stepAt`{.Agda}) `Lset (sucV δ)`{.Agda} の新しい要素の順序のデータであり、関係 `R`{.Agda} と四つの法則 `tri`{.Agda}、`irr`{.Agda}、`trans`{.Agda}、`wf`{.Agda} からなる。これはどの `δ`{.Agda} でも同じ、最小の名前による比較の形をしている。定義は `opaque`{.Agda} で封じてあり、後の議論は、名前を生み出した探索ではなく、以下の二つの補題を通してこれを使う。
 <!--/-->
@@ -1069,7 +1069,7 @@ In the recursion below, the same set will appear with membership certificates ob
 <!--zh-->
 ## 比较带证明的元素
 
-在下面的递归中，同一个集合会带着用不同方式得到的成员关系证明出现，例如一个来自某个元素的诞生，另一个是沿诞生层的相等传输而来。序数据 `stepAt`{.Agda} 比较的是「集合与证明」的对。为了比较集合而不预先固定证明，`Under`{.Agda} 把比较连同证明一起记录下来。
+在下面的递归中，同一个集合会带着用不同方式得到的成员关系证明出现，例如一个来自某个元素的诞生，另一个是沿诞生层的相等传输而来。次序数据 `stepAt`{.Agda} 比较的是「集合与证明」的对。为了比较集合而不预先固定证明，`Under`{.Agda} 把比较连同证明一起记录下来。
 <!--ja-->
 ## 証明つきの要素の比較
 
@@ -1079,7 +1079,7 @@ In the recursion below, the same set will appear with membership certificates ob
 <!--en-->
 **Definition** (`Under`{.Agda}) `Under δ v x y`{.Agda} consists of two certificates placing `x`{.Agda} and `y`{.Agda} in `Lset (sucV δ)`{.Agda}, together with the comparison of the resulting members by the order data `v`{.Agda}. It is an ordinary Σ-type and not a truncation; only the certificates themselves are unique.
 <!--zh-->
-**定义** (`Under`{.Agda}) `Under δ v x y`{.Agda} 由两个证明和比较组成，证明把 `x`{.Agda} 与 `y`{.Agda} 放进 `Lset (sucV δ)`{.Agda}，比较则是序数据 `v`{.Agda} 对所得两个元素的比较。它是普通的 Σ 类型，不是截断；唯一的只是证明本身。
+**定义** (`Under`{.Agda}) `Under δ v x y`{.Agda} 由两个证明和比较组成，证明把 `x`{.Agda} 与 `y`{.Agda} 放进 `Lset (sucV δ)`{.Agda}，比较则是次序数据 `v`{.Agda} 对所得两个元素的比较。它是普通的 Σ 类型，不是截断；唯一的只是证明本身。
 <!--ja-->
 **定義** (`Under`{.Agda}) `Under δ v x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} を `Lset (sucV δ)`{.Agda} に置く二つの証明と、得られた二つの要素の順序のデータ `v`{.Agda} による比較からなる。これは通常の Σ 型であり、切り詰めではない。一意なのは証明そのものだけである。
 <!--/-->
@@ -1125,7 +1125,7 @@ Fix an ordinal `γ`{.Agda}, and suppose that every ordinal `δ`{.Agda} in `γ`{.
 <!--zh-->
 ## 一个序数处的序
 
-固定序数 `γ`{.Agda}，并假设 `γ`{.Agda} 中的每个序数 `δ`{.Agda} 已经在 `Lset δ`{.Agda} 的带证明元素上带有序数据；把这个假设记作 `IH`{.Agda}。模块 `Family`{.Agda} 把这些更小的序变成 `Lset γ`{.Agda} 的带证明元素上的序数据。元素 `a`{.Agda} 小于 `b`{.Agda}，当且仅当 `a`{.Agda} 的诞生层属于 `b`{.Agda} 的诞生层，或者两个诞生层相等，且 `a`{.Agda} 在这个共同的[层]{.term-ref #stage}之上新元素的局部序中位于 `b`{.Agda} 之下。局部序是 `stepAt`{.Agda}，作用于 `IH`{.Agda} 在诞生层处提供的序。
+固定序数 `γ`{.Agda}，并假设 `γ`{.Agda} 中的每个序数 `δ`{.Agda} 已经在 `Lset δ`{.Agda} 的带证明元素上带有次序数据；把这个假设记作 `IH`{.Agda}。模块 `Family`{.Agda} 把这些更小的序变成 `Lset γ`{.Agda} 的带证明元素上的次序数据。元素 `a`{.Agda} 小于 `b`{.Agda}，当且仅当 `a`{.Agda} 的诞生层属于 `b`{.Agda} 的诞生层，或者两个诞生层相等，且 `a`{.Agda} 在这个共同的[层]{.term-ref #stage}之上新元素的局部序中位于 `b`{.Agda} 之下。局部序是 `stepAt`{.Agda}，作用于 `IH`{.Agda} 在诞生层处提供的序。
 <!--ja-->
 ## 順序数での順序
 
@@ -1212,7 +1212,7 @@ Each member of `Lset γ`{.Agda} has a birth stage, and the birth stage is packag
 <!--en-->
 **Construction** (`stepIn`{.Agda}) For a packaged birth stage `d`{.Agda}, the hypothesis `IH`{.Agda} supplies order data on the certified members of `Lset (d .fst)`{.Agda}. The function `order`{.Agda} turns it into a strict well-order, `carry`{.Agda} moves that to the small presentation on which names are written, and `stepAt`{.Agda} orders by least names the new members of `Lset (sucV (d .fst))`{.Agda}. This is the local order for the sets born over `d .fst`{.Agda}.
 <!--zh-->
-**构造** (`stepIn`{.Agda}) 对包装后的诞生层 `d`{.Agda}，假设 `IH`{.Agda} 在 `Lset (d .fst)`{.Agda} 的带证明元素上给出序数据。函数 `order`{.Agda} 把它变成严格良序，`carry`{.Agda} 把它搬到写名字所用的小呈现上，`stepAt`{.Agda} 再按最小名字给 `Lset (sucV (d .fst))`{.Agda} 的新元素排序。这就是在 `d .fst`{.Agda} 之上诞生的集合的局部序。
+**构造** (`stepIn`{.Agda}) 对包装后的诞生层 `d`{.Agda}，假设 `IH`{.Agda} 在 `Lset (d .fst)`{.Agda} 的带证明元素上给出次序数据。函数 `order`{.Agda} 把它变成严格良序，`carry`{.Agda} 把它搬到写名字所用的小呈现上，`stepAt`{.Agda} 再按最小名字给 `Lset (sucV (d .fst))`{.Agda} 的新元素排序。这就是在 `d .fst`{.Agda} 之上诞生的集合的局部序。
 <!--ja-->
 **構成** (`stepIn`{.Agda}) 包まれた誕生段階 `d`{.Agda} について、仮定 `IH`{.Agda} は `Lset (d .fst)`{.Agda} の証明つきの要素の上の順序のデータを与える。関数 `order`{.Agda} がそれを狭義整列順序にし、`carry`{.Agda} が名前を書く小さな提示へ移し、`stepAt`{.Agda} が `Lset (sucV (d .fst))`{.Agda} の新しい要素を最小の名前で順序づける。これが `d .fst`{.Agda} の上で誕生した集合の局所的な順序である。
 <!--/-->
@@ -1252,7 +1252,7 @@ Each member of `Lset γ`{.Agda} has a birth stage, and the birth stage is packag
 <!--en-->
 **Construction** (`famRel`{.Agda}) The relation of the order data is the sheaf existential of `Before a b`{.Agda}, a null proposition.
 <!--zh-->
-**构造** (`famRel`{.Agda}) 序数据的关系是 `Before a b`{.Agda} 的层化存在量化，是零化命题。
+**构造** (`famRel`{.Agda}) 次序数据的关系是 `Before a b`{.Agda} 的层化存在量化，是零化命题。
 <!--ja-->
 **構成** (`famRel`{.Agda}) 順序のデータの関係は `Before a b`{.Agda} の層化存在量化であり、零化命題である。
 <!--/-->
@@ -1306,7 +1306,7 @@ We write `a ≺ b`{.Agda} for the type underlying `famRel a b`{.Agda}. It is pri
 <!--en-->
 **Construction** (`stepTrans`{.Agda}) The transitivity field of the local order at `d`{.Agda}, selected from the order data.
 <!--zh-->
-**构造** (`stepTrans`{.Agda}) 局部序在 `d`{.Agda} 处的传递性字段，从序数据中取出。
+**构造** (`stepTrans`{.Agda}) 局部序在 `d`{.Agda} 处的传递性字段，从次序数据中取出。
 <!--ja-->
 **構成** (`stepTrans`{.Agda}) `d`{.Agda} での局所的な順序の推移性のフィールドであり、順序のデータから取り出す。
 <!--/-->
@@ -1779,7 +1779,7 @@ The inner induction itself is the sheafified induction on the local order at `d`
 <!--en-->
 **Construction** (`famOrder`{.Agda}) The relation `famRel`{.Agda} and the four laws proved above are order data on the certified members of `Lset γ`{.Agda}. Birth stages give the primary comparison, and the least-name order of the new members resolves equal births.
 <!--zh-->
-**构造** (`famOrder`{.Agda}) 关系 `famRel`{.Agda} 与上面证明的四条定律，构成 `Lset γ`{.Agda} 的带证明元素上的序数据。诞生层给出主要的比较，新元素的最小名字序解决诞生层相等的情形。
+**构造** (`famOrder`{.Agda}) 关系 `famRel`{.Agda} 与上面证明的四条定律，构成 `Lset γ`{.Agda} 的带证明元素上的次序数据。诞生层给出主要的比较，新元素的最小名字序解决诞生层相等的情形。
 <!--ja-->
 **構成** (`famOrder`{.Agda}) 関係 `famRel`{.Agda} と、上で証明した四つの法則は、`Lset γ`{.Agda} の証明つきの要素の上の順序のデータをなす。誕生段階が主な比較を与え、新しい要素の最小の名前による順序が、誕生段階の等しい場合を解決する。
 <!--/-->
@@ -1809,7 +1809,7 @@ The module `Family`{.Agda} is a single recursion step: from the orders at all sm
 <!--en-->
 **Definition** (`famStep`{.Agda}) At `γ`{.Agda}, `famStep`{.Agda} takes the orders already constructed at every ordinal `δ`{.Agda} in `γ`{.Agda} and returns the order data of `Family.famOrder`{.Agda}. The definition is sealed with `opaque`{.Agda}.
 <!--zh-->
-**定义** (`famStep`{.Agda}) 在 `γ`{.Agda} 处，`famStep`{.Agda} 接收 `γ`{.Agda} 中每个序数 `δ`{.Agda} 处已构造的序，返回 `Family.famOrder`{.Agda} 的序数据。定义用 `opaque`{.Agda} 封装。
+**定义** (`famStep`{.Agda}) 在 `γ`{.Agda} 处，`famStep`{.Agda} 接收 `γ`{.Agda} 中每个序数 `δ`{.Agda} 处已构造的序，返回 `Family.famOrder`{.Agda} 的次序数据。定义用 `opaque`{.Agda} 封装。
 <!--ja-->
 **定義** (`famStep`{.Agda}) `γ`{.Agda} で、`famStep`{.Agda} は `γ`{.Agda} に属するすべての順序数 `δ`{.Agda} ですでに構成された順序を受け取り、`Family.famOrder`{.Agda} の順序のデータを返す。定義は `opaque`{.Agda} で封じてある。
 <!--/-->
@@ -1840,7 +1840,7 @@ The recursion produces, at each ordinal `γ`{.Agda}, a function from the proof t
 
 `-- perf:` `famStep`{.Agda} is sealed with its read lemma `famStep-rel`{.Agda}, and `Y`{.Agda} is passed explicitly: otherwise comparing the two sides of `orderData-step`{.Agda} unfolds the whole family order (3.7 s).
 <!--zh-->
-递归在每个序数 `γ`{.Agda} 处产生一个函数：从「`γ`{.Agda} 是序数」的证明到 `Lset γ`{.Agda} 的带证明元素上的序数据；这些类型构成的族是 `Y`{.Agda}。序数据是 h-集合，也是[层]{.term-ref #sheaf}，所以 `Y γ`{.Agda} 也是，这是 `∈-rec`{.Agda} 所要求的，由 `isSetΠ`{.Agda} 与 `isSheafΠ`{.Agda} 得出。
+递归在每个序数 `γ`{.Agda} 处产生一个函数：从「`γ`{.Agda} 是序数」的证明到 `Lset γ`{.Agda} 的带证明元素上的次序数据；这些类型构成的族是 `Y`{.Agda}。次序数据是 h-集合，也是[层]{.term-ref #sheaf}，所以 `Y γ`{.Agda} 也是，这是 `∈-rec`{.Agda} 所要求的，由 `isSetΠ`{.Agda} 与 `isSheafΠ`{.Agda} 得出。
 
 `-- perf:` `famStep`{.Agda} 连同它的读取引理 `famStep-rel`{.Agda} 一起封装，`Y`{.Agda} 显式传入：否则比较 `orderData-step`{.Agda} 的两边会展开整个族的序 (3.7 秒)。
 <!--ja-->
@@ -1858,7 +1858,7 @@ private
 <!--en-->
 Order data is an h-set, so the type of functions into it is.
 <!--zh-->
-序数据是 h-集合，所以指向它的函数类型也是。
+次序数据是 h-集合，所以指向它的函数类型也是。
 <!--ja-->
 順序のデータは h-集合なので、それへの関数の型も h-集合である。
 <!--/-->
@@ -1871,7 +1871,7 @@ Order data is an h-set, so the type of functions into it is.
 <!--en-->
 Order data is a sheaf, so the type of functions into it is.
 <!--zh-->
-序数据是[层]{.term-ref #sheaf}，所以指向它的函数类型也是。
+次序数据是[层]{.term-ref #sheaf}，所以指向它的函数类型也是。
 <!--ja-->
 順序のデータは層なので、それへの関数の型も層である。
 <!--/-->
@@ -1884,7 +1884,7 @@ Order data is a sheaf, so the type of functions into it is.
 <!--en-->
 **Construction** (`orderData`{.Agda}) The order data at every ordinal, by membership recursion with the step `famStep`{.Agda}.
 <!--zh-->
-**构造** (`orderData`{.Agda}) 每个序数处的序数据，由以 `famStep`{.Agda} 为步的成员关系递归给出。
+**构造** (`orderData`{.Agda}) 每个序数处的次序数据，由以 `famStep`{.Agda} 为步的成员关系递归给出。
 <!--ja-->
 **構成** (`orderData`{.Agda}) すべての順序数での順序のデータであり、段 `famStep`{.Agda} による帰属に沿った再帰で与えられる。
 <!--/-->
@@ -1898,7 +1898,7 @@ opaque
 <!--en-->
 **Lemma** (`orderData-step`{.Agda}) The recursion equation: the order data at `γ`{.Agda} is `famStep`{.Agda} applied to the order data at the members of `γ`{.Agda}. It lets later arguments use the birth-first description of the order without unfolding the whole recursion.
 <!--zh-->
-**引理** (`orderData-step`{.Agda}) 递归方程：`γ`{.Agda} 处的序数据是 `famStep`{.Agda} 作用于 `γ`{.Agda} 的元素处的序数据。它使后面的论证可以使用「诞生层优先」的描述，而不必展开整个递归。
+**引理** (`orderData-step`{.Agda}) 递归方程：`γ`{.Agda} 处的次序数据是 `famStep`{.Agda} 作用于 `γ`{.Agda} 的元素处的次序数据。它使后面的论证可以使用「诞生层优先」的描述，而不必展开整个递归。
 <!--ja-->
 **補題** (`orderData-step`{.Agda}) 再帰の等式。`γ`{.Agda} での順序のデータは、`γ`{.Agda} の要素での順序のデータに `famStep`{.Agda} を適用したものである。これにより後の議論は、再帰全体を展開せずに、誕生段階を先にする順序の記述を使える。
 <!--/-->
@@ -1913,7 +1913,7 @@ opaque
 <!--en-->
 **Theorem** (`orderAt`{.Agda}) For every ordinal `γ`{.Agda}, the certified members of `Lset γ`{.Agda} carry a strict well-order. It is the strict well-order of the order data `orderData γ oγ`{.Agda}. It compares birth stages first and, only for equal births, the least names over the common earlier stage. It is a relation on the members of the single stage `Lset γ`{.Agda} in the metatheory, neither a formula of the object language nor one relation on all of `L`{.Agda}.
 <!--zh-->
-**定理** (`orderAt`{.Agda}) 对每个序数 `γ`{.Agda}，`Lset γ`{.Agda} 的带证明元素带有严格良序。它是序数据 `orderData γ oγ`{.Agda} 的严格良序。它先比较诞生层，只在诞生层相等时才比较共同前[层]{.term-ref #stage}之上的最小名字。它是元理论中单个[层]{.term-ref #stage} `Lset γ`{.Agda} 的元素上的关系，既不是对象语言的公式，也不是 `L`{.Agda} 整体上的一个关系。
+**定理** (`orderAt`{.Agda}) 对每个序数 `γ`{.Agda}，`Lset γ`{.Agda} 的带证明元素带有严格良序。它是次序数据 `orderData γ oγ`{.Agda} 的严格良序。它先比较诞生层，只在诞生层相等时才比较共同前[层]{.term-ref #stage}之上的最小名字。它是元理论中单个[层]{.term-ref #stage} `Lset γ`{.Agda} 的元素上的关系，既不是对象语言的公式，也不是 `L`{.Agda} 整体上的一个关系。
 <!--ja-->
 **定理** (`orderAt`{.Agda}) すべての順序数 `γ`{.Agda} について、`Lset γ`{.Agda} の証明つきの要素は狭義整列順序をもつ。それは順序のデータ `orderData γ oγ`{.Agda} の狭義整列順序である。まず誕生段階を比較し、誕生段階が等しいときにだけ、共通の前の段階の上での最小の名前を比較する。これはメタ理論における一つの段階 `Lset γ`{.Agda} の要素の上の関係であり、対象言語の論理式でも、`L`{.Agda} 全体の上の一つの関係でもない。
 <!--/-->
@@ -1930,7 +1930,7 @@ For every ordinal `γ`{.Agda}, `orderAt γ`{.Agda} is a strict well-order of the
 <!--zh-->
 ## 小结
 
-对每个序数 `γ`{.Agda}，`orderAt γ`{.Agda} 是 `Lset γ`{.Agda} 的带证明元素上的严格良序。可构造集合的诞生层是包含它的最早的[层]{.term-ref #stage}的前驱 (`birth`{.Agda})，并且低于每个包含该集合的序数[层]{.term-ref #stage} (`birth-in`{.Agda})。序数据，即取值于零化命题的关系连同零化命题 `IsSWO`{.Agda}，是 h-集合，也是[层]{.term-ref #sheaf}，所以可以由成员关系递归定义。单射把序拉回 (`pullOrder`{.Agda})，`stepAt`{.Agda} 按最小名字给一个[层]{.term-ref #stage}的新元素排序。`Family`{.Agda} 的族序先比较诞生层，诞生层相等时按 `stepAt`{.Agda} 比较，它的良基性把诞生层的下降与局部序的下降结合起来。于是第一个问题由 `birth`{.Agda} 回答，第二个由 `pullOrder`{.Agda} 与 `stepAt`{.Agda} 回答，第三个由 `famStep`{.Agda} 与递归 `orderData`{.Agda} 回答。
+对每个序数 `γ`{.Agda}，`orderAt γ`{.Agda} 是 `Lset γ`{.Agda} 的带证明元素上的严格良序。可构造集合的诞生层是包含它的最早的[层]{.term-ref #stage}的前驱 (`birth`{.Agda})，并且低于每个包含该集合的序数[层]{.term-ref #stage} (`birth-in`{.Agda})。次序数据，即取值于零化命题的关系连同零化命题 `IsSWO`{.Agda}，是 h-集合，也是[层]{.term-ref #sheaf}，所以可以由成员关系递归定义。单射把序拉回 (`pullOrder`{.Agda})，`stepAt`{.Agda} 按最小名字给一个[层]{.term-ref #stage}的新元素排序。`Family`{.Agda} 的族序先比较诞生层，诞生层相等时按 `stepAt`{.Agda} 比较，它的良基性把诞生层的下降与局部序的下降结合起来。于是第一个问题由 `birth`{.Agda} 回答，第二个由 `pullOrder`{.Agda} 与 `stepAt`{.Agda} 回答，第三个由 `famStep`{.Agda} 与递归 `orderData`{.Agda} 回答。
 <!--ja-->
 ## まとめ
 

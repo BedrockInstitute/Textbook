@@ -20,7 +20,7 @@ This chapter proves the reflection step for a single existential formula: parame
 <!--zh-->
 本章证明单个存在公式的反射步骤：取自某个序数[层]{.term-ref #stage}的参数获得一个应答[层]{.term-ref #stage}，即含有见证的最小[层]{.term-ref #stage}；沿一列序数梯子迭代这一步骤，得到对见证封闭的[极限层]{.term-ref #limit-stage} `top`{.Agda}。对该[层]{.term-ref #stage}中的参数，存在公式在可构造宇宙中成立，当且仅当它在该[层]{.term-ref #stage}中有见证 (`reflect`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は単一の存在論理式に対する反映の段階を証明する。順序数の段階から取ったパラメータには、証拠を含む最小の段階である応答段階が定まり、この手順を順序数の梯子に沿って反復すると、証拠について閉じた[極限段階]{.term-ref #limit-stage} `top`{.Agda} が得られる。その段階のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、その段階に証拠があることと同値である (`reflect`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は単一の存在論理式に対する反映の段階を証明する。順序数の段階から取ったパラメータには、証人を含む最小の段階である応答段階が定まり、この手順を順序数の梯子に沿って反復すると、証人について閉じた[極限段階]{.term-ref #limit-stage} `top`{.Agda} が得られる。その段階のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、その段階に証人があることと同値である (`reflect`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
@@ -242,9 +242,9 @@ Let `ψ`{.Agda} be a formula with parameters `ρ`{.Agda}. Three truth values con
 
 设 `ψ`{.Agda} 是带参数 `ρ`{.Agda} 的公式。有三个真值与它相关：`ψ`{.Agda} 在候选见证 `q`{.Agda} 处的满足、见证的存在，以及在给定[层]{.term-ref #stage}内见证的存在。第一个是 `Sat ψ ρ q`{.Agda}，即 `ψ`{.Agda} 在环境 `q ∷ ρ`{.Agda} 处的满足。
 <!--ja-->
-## 証拠と応答段階
+## 証人と応答段階
 
-`ψ`{.Agda} をパラメータ `ρ`{.Agda} をもつ論理式とする。これに関わる真理値は三つある。候補の証拠 `q`{.Agda} での `ψ`{.Agda} の充足、証拠の存在、そして与えられた段階の中での証拠の存在である。一つ目は `Sat ψ ρ q`{.Agda}、すなわち環境 `q ∷ ρ`{.Agda} での `ψ`{.Agda} の充足である。
+`ψ`{.Agda} をパラメータ `ρ`{.Agda} をもつ論理式とする。これに関わる真理値は三つある。候補の証人 `q`{.Agda} での `ψ`{.Agda} の充足、証人の存在、そして与えられた段階の中での証人の存在である。一つ目は `Sat ψ ρ q`{.Agda}、すなわち環境 `q ∷ ρ`{.Agda} での `ψ`{.Agda} の充足である。
 <!--/-->
 
 ```agda
@@ -257,7 +257,7 @@ The existence of a witness is the sheaf existential of these satisfactions. By d
 <!--zh-->
 见证的存在是这些满足的层化存在量化。按定义，它就是 `∃̇ ψ`{.Agda} 在 `ρ`{.Agda} 处的满足。
 <!--ja-->
-証拠の存在は、これらの充足の層化存在量化である。定義により、それは `∃̇ ψ`{.Agda} の `ρ`{.Agda} での充足にほかならない。
+証人の存在は、これらの充足の層化存在量化である。定義により、それは `∃̇ ψ`{.Agda} の `ρ`{.Agda} での充足にほかならない。
 <!--/-->
 
 ```agda
@@ -270,7 +270,7 @@ The existence of a witness inside the stage `σ`{.Agda} also requires the underl
 <!--zh-->
 在[层]{.term-ref #stage} `σ`{.Agda} 内存在见证，还要求见证的[底层]{.gloss}集合属于 `Lset σ`{.Agda}。
 <!--ja-->
-段階 `σ`{.Agda} の中に証拠が存在するには、さらに証拠の基礎集合が `Lset σ`{.Agda} に属することが要る。
+段階 `σ`{.Agda} の中に証人が存在するには、さらに証人の基礎集合が `Lset σ`{.Agda} に属することが要る。
 <!--/-->
 
 ```agda
@@ -283,7 +283,7 @@ Wit ψ ρ σ = ∃̃[ q ∶ S ] ((q .fst ∈ Lset σ) ∧̃ Sat ψ ρ q)
 <!--zh-->
 **引理** (`witnessed`{.Agda}) 若见证存在，则某个序数 `α`{.Agda} 在 `Lset α`{.Agda} 中有见证。结论是截断存在，因为我们只知道这样的 `α`{.Agda} 存在，而不知道是哪一个。目标是零化命题，所以 `rec♯`{.Agda} 消去见证 `u`{.Agda} 的存在。`u`{.Agda} 的可构造性本身就是某个[层]{.term-ref #stage}的截断存在，`map♯`{.Agda} 把那个[层]{.term-ref #stage}与其中的见证配成一对。
 <!--ja-->
-**補題** (`witnessed`{.Agda}) 証拠が存在するなら、ある順序数 `α`{.Agda} について `Lset α`{.Agda} の中に証拠がある。結論は切り詰められた存在である。そのような `α`{.Agda} が存在することは分かるが、どれであるかは分からないからである。ゴールは零化命題なので、`rec♯`{.Agda} が証拠 `u`{.Agda} の存在を除去する。`u`{.Agda} の構成可能性自体がある段階の切り詰められた存在であり、`map♯`{.Agda} がその段階と、その中の証拠を対にする。
+**補題** (`witnessed`{.Agda}) 証人が存在するなら、ある順序数 `α`{.Agda} について `Lset α`{.Agda} の中に証人がある。結論は切り詰められた存在である。そのような `α`{.Agda} が存在することは分かるが、どれであるかは分からないからである。ゴールは零化命題なので、`rec♯`{.Agda} が証人 `u`{.Agda} の存在を除去する。`u`{.Agda} の構成可能性自体がある段階の切り詰められた存在であり、`map♯`{.Agda} がその段階と、その中の証人を対にする。
 <!--/-->
 
 ```agda
@@ -298,7 +298,7 @@ witnessed ψ ρ = rec♯ ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩
 <!--zh-->
 **定义** (`Answers`{.Agda}) [层]{.term-ref #stage} `σ`{.Agda} 对 `ψ`{.Agda} 与 `ρ`{.Agda} 的问题作出应答，是指见证的存在蕴涵 `Lset σ`{.Agda} 中见证的存在。这是零化命题之间的蕴涵，不要求判定见证是否存在。
 <!--ja-->
-**定義** (`Answers`{.Agda}) 段階 `σ`{.Agda} が `ψ`{.Agda} と `ρ`{.Agda} の問いに応答するとは、証拠の存在が `Lset σ`{.Agda} の中の証拠の存在を含意することである。これは零化命題の間の含意であり、証拠が存在するかどうかを判定する必要はない。
+**定義** (`Answers`{.Agda}) 段階 `σ`{.Agda} が `ψ`{.Agda} と `ρ`{.Agda} の問いに応答するとは、証人の存在が `Lset σ`{.Agda} の中の証人の存在を含意することである。これは零化命題の間の含意であり、証人が存在するかどうかを判定する必要はない。
 <!--/-->
 
 ```agda
@@ -324,7 +324,7 @@ answered : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k)
 <!--zh-->
 **证明** 目标是截断存在，它是零化命题，所以可以用 `byCases`{.Agda} 对见证是否存在分情形。若见证存在，`witnessed`{.Agda} 给出含有一个见证的序数，该见证证明了这个蕴涵。若不存在，则空序数 `∅`{.Agda} 作出应答，因为这个蕴涵的前提被反驳。这一分情形并不从外部判定任何事情，它只产生一个截断存在。
 <!--ja-->
-**証明** ゴールは切り詰められた存在であり、零化命題なので、`byCases`{.Agda} によって証拠が存在するかどうかで場合分けできる。証拠が存在するなら、`witnessed`{.Agda} が証拠を含む順序数を与え、その証拠が含意を証明する。存在しないなら、含意の前提が反駁されるので、空の順序数 `∅`{.Agda} が応答する。この場合分けは外部から何も判定せず、切り詰められた存在を作るだけである。
+**証明** ゴールは切り詰められた存在であり、零化命題なので、`byCases`{.Agda} によって証人が存在するかどうかで場合分けできる。証人が存在するなら、`witnessed`{.Agda} が証人を含む順序数を与え、その証人が含意を証明する。存在しないなら、含意の前提が反駁されるので、空の順序数 `∅`{.Agda} が応答する。この場合分けは外部から何も判定せず、切り詰められた存在を作るだけである。
 <!--/-->
 
 ```agda
@@ -392,7 +392,7 @@ pickStage-ord ψ ρ = pick ψ ρ .snd .fst
 <!--zh-->
 **引理** (`pickWitness`{.Agda}) 若见证存在，则应答[层]{.term-ref #stage}中有一个见证。这就是把应答蕴涵作用于见证的存在。
 <!--ja-->
-**補題** (`pickWitness`{.Agda}) 証拠が存在するなら、応答段階の中に証拠がある。これは応答の含意を証拠の存在に適用したものである。
+**補題** (`pickWitness`{.Agda}) 証人が存在するなら、応答段階の中に証人がある。これは応答の含意を証人の存在に適用したものである。
 <!--/-->
 
 ```agda
@@ -406,7 +406,7 @@ pickWitness ψ ρ = pick ψ ρ .snd .snd .fst
 <!--zh-->
 **定义** (`ClosedFor`{.Agda}) [层]{.term-ref #stage} `β`{.Agda} 对 `ψ`{.Agda} 的见证封闭，是指在 `β`{.Agda} 之下且有见证的每个环境，在 `Lset β`{.Agda} 内也有见证。
 <!--ja-->
-**定義** (`ClosedFor`{.Agda}) 段階 `β`{.Agda} が `ψ`{.Agda} の証拠について閉じているとは、`β`{.Agda} の下にある環境で証拠をもつものすべてが、`Lset β`{.Agda} の中にも証拠をもつことである。
+**定義** (`ClosedFor`{.Agda}) 段階 `β`{.Agda} が `ψ`{.Agda} の証人について閉じているとは、`β`{.Agda} の下にある環境で証人をもつものすべてが、`Lset β`{.Agda} の中にも証人をもつことである。
 <!--/-->
 
 ```agda
@@ -425,7 +425,7 @@ An answering stage serves one environment, but a closed stage must answer for al
 <!--ja-->
 ## 段階の梯子
 
-応答段階は一つの環境に対応するだけだが、閉じた段階はその下にあるすべての環境に応答しなければならず、大きな段階には環境がより多くあり、より大きな応答が要る。そこで反復する。ある段階の下にあるすべての環境の応答段階は、より大きな段階の下にあり、その段階の環境が次に応答され、これが続く。モジュール `Ladder`{.Agda} は、こうして得られる順序数の列 `G n`{.Agda} を取る。各 `G n`{.Agda} は次の要素である。`G n`{.Agda} の下の環境の応答がすべて `G (suc n)`{.Agda} に属するなら、その和集合 `top`{.Agda} が証拠について閉じた段階であることを示す。
+応答段階は一つの環境に対応するだけだが、閉じた段階はその下にあるすべての環境に応答しなければならず、大きな段階には環境がより多くあり、より大きな応答が要る。そこで反復する。ある段階の下にあるすべての環境の応答段階は、より大きな段階の下にあり、その段階の環境が次に応答され、これが続く。モジュール `Ladder`{.Agda} は、こうして得られる順序数の列 `G n`{.Agda} を取る。各 `G n`{.Agda} は次の要素である。`G n`{.Agda} の下の環境の応答がすべて `G (suc n)`{.Agda} に属するなら、その和集合 `top`{.Agda} が証人について閉じた段階であることを示す。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -644,9 +644,9 @@ The remaining hypothesis concerns the answers. Fix the formula `ψ`{.Agda}. Supp
 
 **证明** 设 `ρ`{.Agda} 是 `top`{.Agda} 之下且有见证的环境。由 `localize`{.Agda}，它在某个 `G N`{.Agda} 之下，剩下要在 `Lset top`{.Agda} 中找到一个见证。目标是零化命题，所以 `rec♯`{.Agda} 消去 `N`{.Agda} 的截断存在。
 <!--ja-->
-**補題** (`closure`{.Agda}) 段階 `top`{.Agda} は `ψ`{.Agda} の証拠について閉じている。
+**補題** (`closure`{.Agda}) 段階 `top`{.Agda} は `ψ`{.Agda} の証人について閉じている。
 
-**証明** `ρ`{.Agda} を `top`{.Agda} の下にあり、証拠をもつ環境とする。`localize`{.Agda} により、それはある `G N`{.Agda} の下にあり、あとは `Lset top`{.Agda} の中に証拠を見つければよい。ゴールは零化命題なので、`rec♯`{.Agda} が `N`{.Agda} の切り詰められた存在を除去する。
+**証明** `ρ`{.Agda} を `top`{.Agda} の下にあり、証人をもつ環境とする。`localize`{.Agda} により、それはある `G N`{.Agda} の下にあり、あとは `Lset top`{.Agda} の中に証人を見つければよい。ゴールは零化命題なので、`rec♯`{.Agda} が `N`{.Agda} の切り詰められた存在を除去する。
 <!--/-->
 
 ```agda
@@ -660,7 +660,7 @@ For a fixed `N`{.Agda} with `ρ`{.Agda} below `G N`{.Agda}, we use the answering
 <!--zh-->
 对固定的 `N`{.Agda}，当 `ρ`{.Agda} 在 `G N`{.Agda} 之下时，我们使用呈现 `ρ`{.Agda} 的下标环境的应答[层]{.term-ref #stage}，`pickWitness`{.Agda} 在其中给出一个见证。截断存在在 `map♯`{.Agda} 之下处理。
 <!--ja-->
-`ρ`{.Agda} が `G N`{.Agda} の下にあるような `N`{.Agda} を固定し、`ρ`{.Agda} を提示する添字の環境の応答段階を使う。`pickWitness`{.Agda} がその中の証拠を与える。切り詰められた存在は `map♯`{.Agda} の下で扱う。
+`ρ`{.Agda} が `G N`{.Agda} の下にあるような `N`{.Agda} を固定し、`ρ`{.Agda} を提示する添字の環境の応答段階を使う。`pickWitness`{.Agda} がその中の証人を与える。切り詰められた存在は `map♯`{.Agda} の下で扱う。
 <!--/-->
 
 ```agda
@@ -702,7 +702,7 @@ The existence of a witness for `ρ`{.Agda} transports along `e`{.Agda} to the ex
 <!--zh-->
 `ρ`{.Agda} 有见证这一事实沿 `e`{.Agda} 传输为 `ρₘ`{.Agda} 有见证。
 <!--ja-->
-`ρ`{.Agda} に証拠があることは、`e`{.Agda} に沿って `ρₘ`{.Agda} に証拠があることに輸送される。
+`ρ`{.Agda} に証人があることは、`e`{.Agda} に沿って `ρₘ`{.Agda} に証人があることに輸送される。
 <!--/-->
 
 ```agda
@@ -715,7 +715,7 @@ It remains to move a witness from the answering stage of `ρₘ`{.Agda} to `Lset
 <!--zh-->
 剩下要把见证从 `ρₘ`{.Agda} 的应答[层]{.term-ref #stage}移到 `Lset top`{.Agda}，并把 `ρₘ`{.Agda} 换回 `ρ`{.Agda}。
 <!--ja-->
-あとは、証拠を `ρₘ`{.Agda} の応答段階から `Lset top`{.Agda} へ移し、`ρₘ`{.Agda} を `ρ`{.Agda} に戻すだけである。
+あとは、証人を `ρₘ`{.Agda} の応答段階から `Lset top`{.Agda} へ移し、`ρₘ`{.Agda} を `ρ`{.Agda} に戻すだけである。
 <!--/-->
 
 ```agda
@@ -728,7 +728,7 @@ The witness `q`{.Agda} lies in `Lset (pickStage ψ ρₘ)`{.Agda}. By the hypoth
 <!--zh-->
 见证 `q`{.Agda} 属于 `Lset (pickStage ψ ρₘ)`{.Agda}。由假设 `answers`{.Agda}，这个应答[层]{.term-ref #stage}属于 `G (suc N)`{.Agda}，而 `G (suc N)`{.Agda} 属于 `top`{.Agda}，所以 `land`{.Agda} 把 `q`{.Agda} 放入 `Lset top`{.Agda}。`ψ`{.Agda} 在 `q ∷ ρₘ`{.Agda} 处的满足沿 `e`{.Agda} 传输回 `q ∷ ρ`{.Agda}。
 <!--ja-->
-証拠 `q`{.Agda} は `Lset (pickStage ψ ρₘ)`{.Agda} に属する。仮定 `answers`{.Agda} により、この応答段階は `G (suc N)`{.Agda} に属し、`G (suc N)`{.Agda} は `top`{.Agda} に属するので、`land`{.Agda} が `q`{.Agda} を `Lset top`{.Agda} に入れる。`q ∷ ρₘ`{.Agda} での `ψ`{.Agda} の充足は、`e`{.Agda} に沿って `q ∷ ρ`{.Agda} に輸送して戻される。
+証人 `q`{.Agda} は `Lset (pickStage ψ ρₘ)`{.Agda} に属する。仮定 `answers`{.Agda} により、この応答段階は `G (suc N)`{.Agda} に属し、`G (suc N)`{.Agda} は `top`{.Agda} に属するので、`land`{.Agda} が `q`{.Agda} を `Lset top`{.Agda} に入れる。`q ∷ ρₘ`{.Agda} での `ψ`{.Agda} の充足は、`e`{.Agda} に沿って `q ∷ ρ`{.Agda} に輸送して戻される。
 <!--/-->
 
 ```agda
@@ -743,7 +743,7 @@ The witness `q`{.Agda} lies in `Lset (pickStage ψ ρₘ)`{.Agda}. By the hypoth
 <!--zh-->
 **引理** (`reflect-bwd`{.Agda}) `Lset top`{.Agda} 内的见证当然是见证：它的存在给出 `∃̇ ψ`{.Agda} 在 `ρ`{.Agda} 处的满足，只需忘掉见证位于该[层]{.term-ref #stage}这一点。
 <!--ja-->
-**補題** (`reflect-bwd`{.Agda}) `Lset top`{.Agda} の中の証拠はもちろん証拠である。その存在は、証拠が段階にあることを忘れることで、`ρ`{.Agda} での `∃̇ ψ`{.Agda} の充足を与える。
+**補題** (`reflect-bwd`{.Agda}) `Lset top`{.Agda} の中の証人はもちろん証人である。その存在は、証人が段階にあることを忘れることで、`ρ`{.Agda} での `∃̇ ψ`{.Agda} の充足を与える。
 <!--/-->
 
 ```agda
@@ -756,7 +756,7 @@ The witness `q`{.Agda} lies in `Lset (pickStage ψ ρₘ)`{.Agda}. By the hypoth
 <!--zh-->
 **定理** (`reflect`{.Agda}) 对 `top`{.Agda} 之下的环境 `ρ`{.Agda}，`∃̇ ψ`{.Agda} 在可构造宇宙中的满足，就是 `Lset top`{.Agda} 中见证的存在。由 `Ω♯⁺≡`{.Agda}，这个等式是两个蕴涵，即 `closure`{.Agda} 与 `reflect-bwd`{.Agda}。
 <!--ja-->
-**定理** (`reflect`{.Agda}) `top`{.Agda} の下にある環境 `ρ`{.Agda} について、`∃̇ ψ`{.Agda} の構成可能宇宙での充足は、`Lset top`{.Agda} の中の証拠の存在にほかならない。`Ω♯⁺≡`{.Agda} により、この等式は二つの含意、すなわち `closure`{.Agda} と `reflect-bwd`{.Agda} である。
+**定理** (`reflect`{.Agda}) `top`{.Agda} の下にある環境 `ρ`{.Agda} について、`∃̇ ψ`{.Agda} の構成可能宇宙での充足は、`Lset top`{.Agda} の中の証人の存在にほかならない。`Ω♯⁺≡`{.Agda} により、この等式は二つの含意、すなわち `closure`{.Agda} と `reflect-bwd`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -893,5 +893,5 @@ Existential reflection is `reflect`{.Agda}. The answering stage `pickStage`{.Agd
 <!--ja-->
 ## まとめ
 
-存在反映が `reflect`{.Agda} である。論理式と環境の応答段階 `pickStage`{.Agda} は、証拠が存在するときそれを含む最小の順序数であり、その存在は `byCases`{.Agda} による場合分けを一度だけ使う。各順序数が前の順序数から取った環境の応答を収める梯子では、`closure`{.Agda} により、その和集合 `top`{.Agda} が証拠について閉じている。一段 `Fstep`{.Agda} は、各順序数に対してそのような梯子の次の順序数を与える。段階の下にある環境が小さな型で添字付けられるからである。したがって `Lset top`{.Agda} のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、`Lset top`{.Agda} の中に証拠があることと同値である。
+存在反映が `reflect`{.Agda} である。論理式と環境の応答段階 `pickStage`{.Agda} は、証人が存在するときそれを含む最小の順序数であり、その存在は `byCases`{.Agda} による場合分けを一度だけ使う。各順序数が前の順序数から取った環境の応答を収める梯子では、`closure`{.Agda} により、その和集合 `top`{.Agda} が証人について閉じている。一段 `Fstep`{.Agda} は、各順序数に対してそのような梯子の次の順序数を与える。段階の下にある環境が小さな型で添字付けられるからである。したがって `Lset top`{.Agda} のパラメータについて、存在論理式が構成可能宇宙で成り立つことは、`Lset top`{.Agda} の中に証人があることと同値である。
 <!--/-->

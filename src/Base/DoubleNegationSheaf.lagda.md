@@ -297,9 +297,9 @@ A truncated disjunction can fail to be null even for null components: `∥ ⟨ Q
 <!--en-->
 Null propositions can themselves be glued along an irrefutable proposition. A family of null propositions indexed by an irrefutable `⟨ P ⟩`{.Agda} has a single null proposition that agrees with each member, and two null propositions that agree under such a hypothesis are equal. The following module fixes the two levels.
 <!--zh-->
-零化命题本身也可以沿不可反驳命题粘合。以不可反驳的 `⟨ P ⟩`{.Agda} 为索引的零化命题族，有唯一一个与每个成员一致的零化命题；在这样的假设下一致的两个零化命题相等。下面的模块固定两个等级。
+零化命题本身也可以沿不可反驳命题[粘合]{.term-ref #gluing}。以不可反驳的 `⟨ P ⟩`{.Agda} 为索引的零化命题族，有唯一一个与每个成员一致的零化命题；在这样的假设下一致的两个零化命题相等。下面的模块固定两个等级。
 <!--ja-->
-零化命題そのものも、反論不能な命題に沿って貼り合わせられる。反論不能な `⟨ P ⟩`{.Agda} で添字付けられた零化命題の族には、各成員と一致する零化命題がただ一つあり、そのような仮定のもとで一致する二つの零化命題は等しい。次のモジュールは二つのレベルを固定する。
+零化命題そのものも、反論不能な命題に沿って[貼り合わせ]{.term-ref #gluing}られる。反論不能な `⟨ P ⟩`{.Agda} で添字付けられた零化命題の族には、各成員と一致する零化命題がただ一つあり、そのような仮定のもとで一致する二つの零化命題は等しい。次のモジュールは二つのレベルを固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -313,9 +313,9 @@ module _ {ℓ₀ ℓ : Level} where
 <!--en-->
 **Construction** (`glueHProp♯`{.Agda}) Given an irrefutable `P`{.Agda} and a family `h`{.Agda} of null propositions over `⟨ P ⟩`{.Agda}, the glued proposition is the universal quantification over `⟨ P ⟩`{.Agda}, which is null by `nullΠ`{.Agda}.
 <!--zh-->
-**构造** (`glueHProp♯`{.Agda}) 给定不可反驳的 `P`{.Agda} 和 `⟨ P ⟩`{.Agda} 上的零化命题族 `h`{.Agda}，粘合所得的命题是对 `⟨ P ⟩`{.Agda} 的全称量化，由 `nullΠ`{.Agda} 知它是零化命题。
+**构造** (`glueHProp♯`{.Agda}) 给定不可反驳的 `P`{.Agda} 和 `⟨ P ⟩`{.Agda} 上的零化命题族 `h`{.Agda}，[粘合]{.term-ref #gluing}所得的命题是对 `⟨ P ⟩`{.Agda} 的全称量化，由 `nullΠ`{.Agda} 知它是零化命题。
 <!--ja-->
-**構成** (`glueHProp♯`{.Agda}) 反論不能な `P`{.Agda} と `⟨ P ⟩`{.Agda} 上の零化命題の族 `h`{.Agda} が与えられたとき、貼り合わせた命題は `⟨ P ⟩`{.Agda} についての全称量化であり、`nullΠ`{.Agda} によって零化命題である。
+**構成** (`glueHProp♯`{.Agda}) 反論不能な `P`{.Agda} と `⟨ P ⟩`{.Agda} 上の零化命題の族 `h`{.Agda} が与えられたとき、[貼り合わせ]{.term-ref #gluing}た命題は `⟨ P ⟩`{.Agda} についての全称量化であり、`nullΠ`{.Agda} によって零化命題である。
 <!--/-->
 
 ```agda
@@ -326,9 +326,9 @@ module _ {ℓ₀ ℓ : Level} where
 <!--en-->
 **Lemma** (`glueHProp♯-β`{.Agda}) Once a proof `p`{.Agda} of `P`{.Agda} is given, the glued proposition equals `h p`{.Agda}. The domain `⟨ P ⟩`{.Agda} is then contractible, and `Π-contractDom`{.Agda} identifies a dependent function on a contractible domain with its value at the centre; its two directions are the implications required by `hProp♯≡`{.Agda}.
 <!--zh-->
-**引理** (`glueHProp♯-β`{.Agda}) 一旦给出 `P`{.Agda} 的证明 `p`{.Agda}，粘合所得的命题就等于 `h p`{.Agda}。此时定义域 `⟨ P ⟩`{.Agda} 可缩，`Π-contractDom`{.Agda} 把可缩定义域上的依值函数等同于它在中心处的值；这个等价的两个方向正是 `hProp♯≡`{.Agda} 所需的两个蕴涵。
+**引理** (`glueHProp♯-β`{.Agda}) 一旦给出 `P`{.Agda} 的证明 `p`{.Agda}，[粘合]{.term-ref #gluing}所得的命题就等于 `h p`{.Agda}。此时定义域 `⟨ P ⟩`{.Agda} 可缩，`Π-contractDom`{.Agda} 把可缩定义域上的依值函数等同于它在中心处的值；这个等价的两个方向正是 `hProp♯≡`{.Agda} 所需的两个蕴涵。
 <!--ja-->
-**補題** (`glueHProp♯-β`{.Agda}) `P`{.Agda} の証明 `p`{.Agda} が与えられれば、貼り合わせた命題は `h p`{.Agda} に等しい。このとき定義域 `⟨ P ⟩`{.Agda} は可縮であり、`Π-contractDom`{.Agda} は可縮な定義域上の依存関数をその中心での値と同一視する。この同値の二つの向きが、`hProp♯≡`{.Agda} に必要な二つの含意である。
+**補題** (`glueHProp♯-β`{.Agda}) `P`{.Agda} の証明 `p`{.Agda} が与えられれば、[貼り合わせ]{.term-ref #gluing}た命題は `h p`{.Agda} に等しい。このとき定義域 `⟨ P ⟩`{.Agda} は可縮であり、`Π-contractDom`{.Agda} は可縮な定義域上の依存関数をその中心での値と同一視する。この同値の二つの向きが、`hProp♯≡`{.Agda} に必要な二つの含意である。
 <!--/-->
 
 ```agda
@@ -359,19 +359,19 @@ module _ {ℓ₀ ℓ : Level} where
 <!--en-->
 ## Sheaves
 
-Gluing and separation make sense for every type, not only for propositions. A type behaves like a null proposition when every family indexed by an irrefutable proposition is constant at exactly one element.
+[Gluing]{.term-intro #gluing} and separation make sense for every type, not only for propositions. A type behaves like a null proposition when every family indexed by an irrefutable proposition is constant at exactly one element.
 
 **Definition** (`isSheaf`{.Agda}) A type `Y`{.Agda} is a [sheaf]{.term-intro #sheaf} for `ℓ₀`{.Agda} when, for every irrefutable `P : hProp ℓ₀`{.Agda}, the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence. In topos theory these are the sheaves for the double-negation topology.
 <!--zh-->
 ## [层]{.term-ref #sheaf}
 
-粘合与分离对每个类型都有意义，而不只是对命题。当以不可反驳命题为索引的每个族都恰好在一个元素处为常值时，类型的行为就与零化命题相似。
+[粘合]{.term-intro #gluing}与分离对每个类型都有意义，而不只是对命题。当以不可反驳命题为索引的每个族都恰好在一个元素处为常值时，类型的行为就与零化命题相似。
 
 **定义** (`isSheaf`{.Agda}) 若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射都是等价，就称类型 `Y`{.Agda} 是相对于 `ℓ₀`{.Agda} 的[层]{.term-intro #sheaf}。在拓扑斯理论中，它们就是双重否定拓扑的[层]{.term-ref #sheaf}。
 <!--ja-->
 ## [層]{.term-intro #sheaf}
 
-貼り合わせと分離は、命題に限らずすべての型について意味をもつ。反論不能な命題で添字付けられたどの族もちょうど一つの元で定値になるとき、型は零化命題と同じように振る舞う。
+[貼り合わせ]{.term-intro #gluing}と分離は、命題に限らずすべての型について意味をもつ。反論不能な命題で添字付けられたどの族もちょうど一つの元で定値になるとき、型は零化命題と同じように振る舞う。
 
 **定義** (`isSheaf`{.Agda}) 各反論不能な `P : hProp ℓ₀`{.Agda} について、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像が同値であるとき、型 `Y`{.Agda} を `ℓ₀`{.Agda} に関する層と呼ぶ。トポス理論では、これは二重否定位相に関する層である。
 <!--/-->
@@ -953,11 +953,11 @@ Case distinction can also produce types and structures, because the sheaves them
 ```
 
 <!--en-->
-The gluing in `𝔅`{.Agda} is the dependent function type over the irrefutable proposition, and univalence turns the required equivalences of types into paths. The module below fixes the two levels.
+The gluing in `𝔅`{.Agda} is the dependent function type over the irrefutable proposition, and [univalence]{.term-intro #univalence} turns the required equivalences of types into paths. The module below fixes the two levels.
 <!--zh-->
-`𝔅`{.Agda} 中的粘合就是不可反驳命题上的依值函数类型，泛等性把所需的类型等价变成路径。下面的模块固定两个等级。
+`𝔅`{.Agda} 中的粘合就是不可反驳命题上的依值函数类型，[泛等性]{.term-intro #univalence}把所需的类型等价变成路径。下面的模块固定两个等级。
 <!--ja-->
-`𝔅`{.Agda} での貼り合わせは反論不能な命題上の依存関数型であり、一価性が必要な型同値をパスに変える。次のモジュールは二つのレベルを固定する。
+`𝔅`{.Agda} での貼り合わせは反論不能な命題上の依存関数型であり、[一価性]{.term-intro #univalence}が必要な型同値をパスに変える。次のモジュールは二つのレベルを固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -986,7 +986,7 @@ module _ (ℓ₀ ℓ : Level) where
 <!--zh-->
 **引理** (`glue𝔅-β`{.Agda}) 先粘合再限制，得回原来的族。在证明 `p`{.Agda} 处，定义域 `⟨ P ⟩`{.Agda} 可缩，所以 `Π-contractDom`{.Agda} 给出从粘合所得类型到 `F p .fst`{.Agda} 的等价；泛等性把它变成路径，`Σ≡Prop`{.Agda} 则忽略[层]{.term-ref #sheaf}性的证明。
 <!--ja-->
-**補題** (`glue𝔅-β`{.Agda}) 貼り合わせてから制限すると、元の族に戻る。証明 `p`{.Agda} では定義域 `⟨ P ⟩`{.Agda} が可縮なので、`Π-contractDom`{.Agda} が貼り合わせた型から `F p .fst`{.Agda} への同値を与える。一価性がそれをパスに変え、`Σ≡Prop`{.Agda} が層であることの証明を無視する。
+**補題** (`glue𝔅-β`{.Agda}) 貼り合わせてから制限すると、元の族に戻る。証明 `p`{.Agda} では定義域 `⟨ P ⟩`{.Agda} が可縮なので、`Π-contractDom`{.Agda} が貼り合わせた型から `F p .fst`{.Agda} への同値を与える。[一価性]{.term-ref #univalence}がそれをパスに変え、`Σ≡Prop`{.Agda} が層であることの証明を無視する。
 <!--/-->
 
 ```agda
@@ -1002,7 +1002,7 @@ module _ (ℓ₀ ℓ : Level) where
 <!--zh-->
 **引理** (`glue𝔅-const`{.Agda}) 粘合常值族得回其值。对[层]{.term-ref #sheaf} `Y`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射按假设是等价，它的逆经泛等性成为路径，把粘合所得类型等同于 `Y`{.Agda}。
 <!--ja-->
-**補題** (`glue𝔅-const`{.Agda}) 定値の族を貼り合わせると、その値に戻る。層 `Y`{.Agda} では、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像は仮定により同値であり、その逆を一価性でパスにすると、貼り合わせた型が `Y`{.Agda} と同一視される。
+**補題** (`glue𝔅-const`{.Agda}) 定値の族を貼り合わせると、その値に戻る。層 `Y`{.Agda} では、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像は仮定により同値であり、その逆を[一価性]{.term-ref #univalence}でパスにすると、貼り合わせた型が `Y`{.Agda} と同一視される。
 <!--/-->
 
 ```agda

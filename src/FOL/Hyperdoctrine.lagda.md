@@ -1134,19 +1134,19 @@ For the converse, introduce the universal; after weakening, `¬ ∃[ ¬ a ]`{.Ag
 
 A translation between two notions of truth acts on predicates. If it respects reindexing, the connectives and the atoms, it carries the interpretation of a quantifier-free formula to the interpretation of the same formula. Quantifiers are a different matter: a translation from truth in a substructure to truth in the whole structure, for instance, need not preserve existence. The theorem below therefore asks for commutation with the quantifiers only where they occur in the formula, and the obligation can be discharged for a whole class of formulas at once.
 
-**Definition** (`FormulaClass`{.Agda}) A class of formulas is a family of types over formulas of every arity; its elements are the reasons a formula belongs to the class.
+**Definition** (`FormulaClass`{.Agda}) A class of formulas is a family of types over formulas of every [arity]{.term-intro #arity}; its elements are the reasons a formula belongs to the class.
 <!--zh-->
 ## 态射与保持
 
 两种真的概念之间的翻译作用在谓词上。若它尊重重新索引、联结词与原子，就把无量词公式的解释送到同一公式的解释。量词则不同：例如，从子结构中的真到整个结构中的真的翻译，不必保持存在。因此下面的定理只在公式中出现量词之处要求与量化交换，而这些义务可以对一整类公式一次性满足。
 
-**定义** (`FormulaClass`{.Agda}) 公式类是在各元数的公式上的类型族；它的元素是公式属于该类的理由。
+**定义** (`FormulaClass`{.Agda}) 公式类是在各[元数]{.term-intro #arity}的公式上的类型族；它的元素是公式属于该类的理由。
 <!--ja-->
 ## 射と保存
 
 二つの真の概念の間の翻訳は述語に作用する。再添字付け、結合子、原子を尊重するなら、量化子のない論理式の解釈を同じ論理式の解釈へ運ぶ。量化子は事情が異なる。たとえば部分構造での真から構造全体での真への翻訳は、存在を保つとは限らない。そこで下の定理は、論理式に量化子が現れる箇所でだけ量化との可換性を求め、この義務は論理式のクラス全体について一度に果たせるようにする。
 
-**定義** (`FormulaClass`{.Agda}) 論理式のクラスとは、各アリティの論理式の上の型の族であり、その元は論理式がそのクラスに属する理由である。
+**定義** (`FormulaClass`{.Agda}) 論理式のクラスとは、各[アリティ]{.term-intro #arity}の論理式の上の型の族であり、その元は論理式がそのクラスに属する理由である。
 <!--/-->
 
 ```agda

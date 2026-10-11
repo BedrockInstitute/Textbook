@@ -89,7 +89,7 @@ To represent the order of the stage `Lset α`{.Agda} by a set, we first need it 
 <!--zh-->
 ## 作为由对组成的类的比较
 
-要用集合表示[层]{.term-ref #stage} `Lset α`{.Agda} 上的序，首先要把它看成一个类，也就是可以检验成员关系的东西。该[层]{.term-ref #stage}的序数据中的关系本来就取值于零化命题，所以它直接给出一个真值。
+要用集合表示[层]{.term-ref #stage} `Lset α`{.Agda} 上的序，首先要把它看成一个类，也就是可以检验成员关系的东西。该[层]{.term-ref #stage}的次序数据中的关系本来就取值于零化命题，所以它直接给出一个真值。
 
 **定义** (`Ordering`{.Agda}) 设 `α`{.Agda} 是带证书 `oα`{.Agda} 的序数，`a`{.Agda}、`b`{.Agda} 是 `Lset α`{.Agda} 的元素。真值 `Ordering α oα a b`{.Agda} 是 `orderData α oα`{.Agda} 的关系在 `a`{.Agda} 与 `b`{.Agda} 处的值。
 <!--ja-->

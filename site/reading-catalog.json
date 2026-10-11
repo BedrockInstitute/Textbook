@@ -853,7 +853,7 @@
       "title": {
         "en": "Von Neumann rank",
         "zh": "Von Neumann 秩",
-        "ja": "von Neumann ランク"
+        "ja": "von Neumann 階数"
       },
       "stage": {
         "en": "Constructible stages and the axioms",
@@ -863,7 +863,7 @@
       "description": {
         "en": "Von Neumann rank",
         "zh": "Von Neumann 秩",
-        "ja": "von Neumann ランク"
+        "ja": "von Neumann 階数"
       },
       "human_reviewed": false
     },
@@ -1233,7 +1233,7 @@
       "title": {
         "en": "Closure under subformulas",
         "zh": "对子公式封闭",
-        "ja": "部分式についての閉包"
+        "ja": "部分式について閉じていること"
       },
       "stage": {
         "en": "Internal coding: expressions and domains",
@@ -1243,7 +1243,7 @@
       "description": {
         "en": "Closure under subformulas",
         "zh": "对子公式封闭",
-        "ja": "部分式についての閉包"
+        "ja": "部分式について閉じていること"
       },
       "human_reviewed": false
     },

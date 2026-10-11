@@ -105,9 +105,9 @@ singleOf e N0 z = ∀̇∈ (var e) (prAtL i0 (sh 1 N0) (sh 1 z)) ∧̇ ∃̇∈ 
 <!--en-->
 **Construction** (`definesB`{.Agda}) The formula `definesB x w y N0`{.Agda} says that the set at `x`{.Agda} is cut out of the set at `w`{.Agda} by the set at `y`{.Agda}. The set `y`{.Agda} plays the role of a satisfaction set of a formula of one variable, whose members are environments, so a member `z`{.Agda} of `w`{.Agda} is selected when its one-entry environment is in `y`{.Agda}, which is the bounded existential over `y`{.Agda} with `singleOf`{.Agda}. The first conjunct says that every member of `x`{.Agda} lies in `w`{.Agda} and is selected. The second says that every member of `w`{.Agda} that is selected lies in `x`{.Agda}. Each bounded quantifier shifts the positions of the outer sets by `sh`{.Agda}.
 <!--zh-->
-**构造** (`definesB`{.Agda}) 公式 `definesB x w y N0`{.Agda} 说 `x`{.Agda} 处的集合由 `y`{.Agda} 处的集合从 `w`{.Agda} 处的集合中截出。集合 `y`{.Agda} 扮演一个单变元公式的满足关系集的角色，它的成员是环境，所以当 `w`{.Agda} 的成员 `z`{.Agda} 的单项环境属于 `y`{.Agda} 时，`z`{.Agda} 被选中，这就是借助 `singleOf`{.Agda} 对 `y`{.Agda} 所作的有界存在量词。第一个合取项说 `x`{.Agda} 的每个成员都属于 `w`{.Agda} 且被选中，第二个说 `w`{.Agda} 中每个被选中的成员都属于 `x`{.Agda}。每个有界量词都用 `sh`{.Agda} 移动外层集合的位置。
+**构造** (`definesB`{.Agda}) 公式 `definesB x w y N0`{.Agda} 说 `x`{.Agda} 处的集合由 `y`{.Agda} 处的集合从 `w`{.Agda} 处的集合中截出。集合 `y`{.Agda} 扮演一个单变元公式的满足关系集的角色，它的成员是环境，所以当 `w`{.Agda} 的成员 `z`{.Agda} 的单条目环境属于 `y`{.Agda} 时，`z`{.Agda} 被选中，这就是借助 `singleOf`{.Agda} 对 `y`{.Agda} 所作的有界存在量词。第一个合取项说 `x`{.Agda} 的每个成员都属于 `w`{.Agda} 且被选中，第二个说 `w`{.Agda} 中每个被选中的成员都属于 `x`{.Agda}。每个有界量词都用 `sh`{.Agda} 移动外层集合的位置。
 <!--ja-->
-**構成** (`definesB`{.Agda}) 論理式 `definesB x w y N0`{.Agda} は、`x`{.Agda} の集合が `y`{.Agda} の集合によって `w`{.Agda} の集合から切り出されることを述べる。集合 `y`{.Agda} は一変数の論理式の充足集合の役を果たし、その要素は環境である。そこで `w`{.Agda} の要素 `z`{.Agda} は、その単項の環境が `y`{.Agda} に属するときに選ばれる。これは `singleOf`{.Agda} による `y`{.Agda} 上の有界存在量化子である。第一の連言肢は、`x`{.Agda} のどの要素も `w`{.Agda} に属して選ばれることを述べ、第二の連言肢は、`w`{.Agda} の要素で選ばれるものはどれも `x`{.Agda} に属することを述べる。各有界量化子は、外側の集合の位置を `sh`{.Agda} でずらす。
+**構成** (`definesB`{.Agda}) 論理式 `definesB x w y N0`{.Agda} は、`x`{.Agda} の集合が `y`{.Agda} の集合によって `w`{.Agda} の集合から切り出されることを述べる。集合 `y`{.Agda} は一変数の論理式の充足集合の役を果たし、その要素は環境である。そこで `w`{.Agda} の要素 `z`{.Agda} は、その一項目の環境が `y`{.Agda} に属するときに選ばれる。これは `singleOf`{.Agda} による `y`{.Agda} 上の有界存在量化子である。第一の連言肢は、`x`{.Agda} のどの要素も `w`{.Agda} に属して選ばれることを述べ、第二の連言肢は、`w`{.Agda} の要素で選ばれるものはどれも `x`{.Agda} に属することを述べる。各有界量化子は、外側の集合の位置を `sh`{.Agda} でずらす。
 <!--/-->
 
 ```agda
@@ -203,11 +203,11 @@ opaque
 
 The first building block is `singleOf`{.Agda}. Fix the positions `e`{.Agda}, `N0`{.Agda}, `z`{.Agda} of an environment `δ`{.Agda}, and assume that the position `N0`{.Agda} holds the numeral zero. Then the formula should say that the set at `e`{.Agda} is `envOne`{.Agda} of the set at `z`{.Agda}, and the assumption `q0`{.Agda} is what makes the pair in `singleOf`{.Agda} the pair of zero and the value. The two directions are proved in the fold below.
 <!--zh-->
-## 单项环境
+## 单条目环境
 
 第一个构件是 `singleOf`{.Agda}。固定环境 `δ`{.Agda} 的位置 `e`{.Agda}、`N0`{.Agda}、`z`{.Agda}，并假设位置 `N0`{.Agda} 保存数码零。于是这条公式应当说：`e`{.Agda} 处的集合是 `z`{.Agda} 处集合的 `envOne`{.Agda}，而假设 `q0`{.Agda} 使 `singleOf`{.Agda} 中的有序对成为零与取值的有序对。两个方向在下面的折叠中证明。
 <!--ja-->
-## 単項の環境
+## 一項目の環境
 
 最初の部品は `singleOf`{.Agda} である。環境 `δ`{.Agda} の位置 `e`{.Agda}、`N0`{.Agda}、`z`{.Agda} を固定し、位置 `N0`{.Agda} が数項零を保持すると仮定する。すると、この論理式は `e`{.Agda} の集合が `z`{.Agda} の集合の `envOne`{.Agda} であることを述べるはずであり、仮定 `q0`{.Agda} は、`singleOf`{.Agda} の中の対を零と値の対にする。二つの方向は、以下の折りたたみの中で証明する。
 <!--/-->
@@ -265,9 +265,9 @@ Let `y`{.Agda} be a member of `E`{.Agda}. By `hall`{.Agda}, `y`{.Agda} is the pa
 <!--en-->
 Conversely, let `y`{.Agda} be a member of `envOne Z`{.Agda}. This membership is a sheaf existential of an index of the one-entry environment together with an equation `qy`{.Agda}. The goal is a membership proposition, so `recΩ`{.Agda} eliminates it, and an index other than zero is impossible, which is the last case. For the index zero, `hex`{.Agda} supplies a member `y'`{.Agda} of `E`{.Agda} that is the pair of the numeral at `N0`{.Agda} and `Z`{.Agda}.
 <!--zh-->
-反过来，设 `y`{.Agda} 是 `envOne Z`{.Agda} 的成员。这一成员关系是单项环境的某个下标与等式 `qy`{.Agda} 的层化存在量化。目标是成员关系命题，所以 `recΩ`{.Agda} 消去它，而零以外的下标是不可能的，这就是最后一种情形。对下标零，`hex`{.Agda} 给出 `E`{.Agda} 的一个成员 `y'`{.Agda}，它是 `N0`{.Agda} 处的数码与 `Z`{.Agda} 的有序对。
+反过来，设 `y`{.Agda} 是 `envOne Z`{.Agda} 的成员。这一成员关系是单条目环境的某个下标与等式 `qy`{.Agda} 的层化存在量化。目标是成员关系命题，所以 `recΩ`{.Agda} 消去它，而零以外的下标是不可能的，这就是最后一种情形。对下标零，`hex`{.Agda} 给出 `E`{.Agda} 的一个成员 `y'`{.Agda}，它是 `N0`{.Agda} 处的数码与 `Z`{.Agda} 的有序对。
 <!--ja-->
-逆に、`y`{.Agda} を `envOne Z`{.Agda} の要素とする。この帰属は、単項の環境の添字と等式 `qy`{.Agda} についての層化存在量化である。ゴールは帰属の命題なので `recΩ`{.Agda} がそれを除去し、零以外の添字は不可能であり、これが最後の場合である。添字が零のとき、`hex`{.Agda} は `E`{.Agda} の要素 `y'`{.Agda} で、`N0`{.Agda} の数項と `Z`{.Agda} の対であるものを与える。
+逆に、`y`{.Agda} を `envOne Z`{.Agda} の要素とする。この帰属は、一項目の環境の添字と等式 `qy`{.Agda} についての層化存在量化である。ゴールは帰属の命題なので `recΩ`{.Agda} がそれを除去し、零以外の添字は不可能であり、これが最後の場合である。添字が零のとき、`hex`{.Agda} は `E`{.Agda} の要素 `y'`{.Agda} で、`N0`{.Agda} の数項と `Z`{.Agda} の対であるものを与える。
 <!--/-->
 
 ```agda
@@ -368,11 +368,11 @@ The cut relation says in the language of the hierarchy that a set is cut out by 
 <!--zh-->
 ## 语义上的截出
 
-截出关系用层级的语言说出一个集合被一个取值截出。对层级的集合 `X`{.Agda}、`Wv`{.Agda} 与 `Y`{.Agda}，**定义** (`Cuts`{.Agda}) `Cuts X Wv Y`{.Agda} 是关于 `S`{.Agda} 的元素 `z`{.Agda} 的两个条件的有序对。`X`{.Agda} 的每个成员都属于 `Wv`{.Agda}，且它的单项环境属于 `Y`{.Agda}；`Wv`{.Agda} 中单项环境属于 `Y`{.Agda} 的每个成员都属于 `X`{.Agda}。所以 `X`{.Agda} 由 `Wv`{.Agda} 中被 `Y`{.Agda} 选中的成员组成。量化取遍可构造集合，因为公式谈论的是 `S`{.Agda} 的元素。
+截出关系用层级的语言说出一个集合被一个取值截出。对层级的集合 `X`{.Agda}、`Wv`{.Agda} 与 `Y`{.Agda}，**定义** (`Cuts`{.Agda}) `Cuts X Wv Y`{.Agda} 是关于 `S`{.Agda} 的元素 `z`{.Agda} 的两个条件的有序对。`X`{.Agda} 的每个成员都属于 `Wv`{.Agda}，且它的单条目环境属于 `Y`{.Agda}；`Wv`{.Agda} 中单条目环境属于 `Y`{.Agda} 的每个成员都属于 `X`{.Agda}。所以 `X`{.Agda} 由 `Wv`{.Agda} 中被 `Y`{.Agda} 选中的成员组成。量化取遍可构造集合，因为公式谈论的是 `S`{.Agda} 的元素。
 <!--ja-->
 ## 意味論的に切り出す
 
-切り出しの関係は、集合が値によって切り出されることを階層の言葉で述べる。階層の集合 `X`{.Agda}、`Wv`{.Agda}、`Y`{.Agda} について、**定義** (`Cuts`{.Agda}) `Cuts X Wv Y`{.Agda} は、`S`{.Agda} の要素 `z`{.Agda} についての二つの条件の対である。`X`{.Agda} のどの要素も `Wv`{.Agda} に属してその単項の環境が `Y`{.Agda} に属し、`Wv`{.Agda} の要素でその単項の環境が `Y`{.Agda} に属するものはどれも `X`{.Agda} に属する。したがって `X`{.Agda} は、`Wv`{.Agda} の要素のうち `Y`{.Agda} が選ぶものからなる。論理式は `S`{.Agda} の要素について語るので、量化は構成可能集合の上を走る。
+切り出しの関係は、集合が値によって切り出されることを階層の言葉で述べる。階層の集合 `X`{.Agda}、`Wv`{.Agda}、`Y`{.Agda} について、**定義** (`Cuts`{.Agda}) `Cuts X Wv Y`{.Agda} は、`S`{.Agda} の要素 `z`{.Agda} についての二つの条件の対である。`X`{.Agda} のどの要素も `Wv`{.Agda} に属してその一項目の環境が `Y`{.Agda} に属し、`Wv`{.Agda} の要素でその一項目の環境が `Y`{.Agda} に属するものはどれも `X`{.Agda} に属する。したがって `X`{.Agda} は、`Wv`{.Agda} の要素のうち `Y`{.Agda} が選ぶものからなる。論理式は `S`{.Agda} の要素について語るので、量化は構成可能集合の上を走る。
 <!--/-->
 
 ```agda
@@ -417,9 +417,9 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--en-->
 **Lemma** (`one-out`{.Agda}) If the bounded existential over `y`{.Agda} with `singleOf`{.Agda} is satisfied after adding a member `z`{.Agda}, then the one-entry environment of `z`{.Agda} lies in `Y`{.Agda}. **Proof** The witness is a member `e`{.Agda} of `Y`{.Agda} with `singleOf`{.Agda} satisfied, and `singleOf-out`{.Agda} identifies `e`{.Agda} with the one-entry environment of `z`{.Agda}. The goal is a membership proposition, so `recΩ`{.Agda} eliminates the witness and the membership of `e`{.Agda} is transported along that identification.
 <!--zh-->
-**引理** (`one-out`{.Agda}) 若加入成员 `z`{.Agda} 之后，对 `y`{.Agda} 带 `singleOf`{.Agda} 的有界存在量词被满足，则 `z`{.Agda} 的单项环境属于 `Y`{.Agda}。**证明** 见证是 `Y`{.Agda} 的一个成员 `e`{.Agda}，它使 `singleOf`{.Agda} 被满足，`singleOf-out`{.Agda} 把 `e`{.Agda} 等同于 `z`{.Agda} 的单项环境。目标是成员关系命题，所以 `recΩ`{.Agda} 消去见证，`e`{.Agda} 的成员关系沿这一等同传输。
+**引理** (`one-out`{.Agda}) 若加入成员 `z`{.Agda} 之后，对 `y`{.Agda} 带 `singleOf`{.Agda} 的有界存在量词被满足，则 `z`{.Agda} 的单条目环境属于 `Y`{.Agda}。**证明** 见证是 `Y`{.Agda} 的一个成员 `e`{.Agda}，它使 `singleOf`{.Agda} 被满足，`singleOf-out`{.Agda} 把 `e`{.Agda} 等同于 `z`{.Agda} 的单条目环境。目标是成员关系命题，所以 `recΩ`{.Agda} 消去见证，`e`{.Agda} 的成员关系沿这一等同传输。
 <!--ja-->
-**補題** (`one-out`{.Agda}) 要素 `z`{.Agda} を加えたとき、`y`{.Agda} 上の `singleOf`{.Agda} をもつ有界存在量化子が充足されるなら、`z`{.Agda} の単項の環境は `Y`{.Agda} に属する。**証明** 証人は `Y`{.Agda} の要素 `e`{.Agda} で `singleOf`{.Agda} を充足するものであり、`singleOf-out`{.Agda} が `e`{.Agda} を `z`{.Agda} の単項の環境と同一視する。ゴールは帰属の命題なので、`recΩ`{.Agda} が証人を除去し、`e`{.Agda} の帰属はこの同一視に沿って輸送される。
+**補題** (`one-out`{.Agda}) 要素 `z`{.Agda} を加えたとき、`y`{.Agda} 上の `singleOf`{.Agda} をもつ有界存在量化子が充足されるなら、`z`{.Agda} の一項目の環境は `Y`{.Agda} に属する。**証明** 証人は `Y`{.Agda} の要素 `e`{.Agda} で `singleOf`{.Agda} を充足するものであり、`singleOf-out`{.Agda} が `e`{.Agda} を `z`{.Agda} の一項目の環境と同一視する。ゴールは帰属の命題なので、`recΩ`{.Agda} が証人を除去し、`e`{.Agda} の帰属はこの同一視に沿って輸送される。
 <!--/-->
 
 ```agda
@@ -431,9 +431,9 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--en-->
 **Lemma** (`one-in`{.Agda}) Conversely, if the one-entry environment of `z`{.Agda} lies in `Y`{.Agda}, the bounded existential is satisfied. **Proof** The witness is that environment, presented as an element of `S`{.Agda} through `YS`{.Agda}, and `singleOf-in`{.Agda} verifies `singleOf`{.Agda} for it by `refl`{.Agda}.
 <!--zh-->
-**引理** (`one-in`{.Agda}) 反过来，若 `z`{.Agda} 的单项环境属于 `Y`{.Agda}，则该有界存在量词被满足。**证明** 见证就是这个环境，经 `YS`{.Agda} 呈现为 `S`{.Agda} 的元素，`singleOf-in`{.Agda} 以 `refl`{.Agda} 为它验证 `singleOf`{.Agda}。
+**引理** (`one-in`{.Agda}) 反过来，若 `z`{.Agda} 的单条目环境属于 `Y`{.Agda}，则该有界存在量词被满足。**证明** 见证就是这个环境，经 `YS`{.Agda} 呈现为 `S`{.Agda} 的元素，`singleOf-in`{.Agda} 以 `refl`{.Agda} 为它验证 `singleOf`{.Agda}。
 <!--ja-->
-**補題** (`one-in`{.Agda}) 逆に、`z`{.Agda} の単項の環境が `Y`{.Agda} に属するなら、その有界存在量化子は充足される。**証明** 証人はその環境であり、`YS`{.Agda} を通して `S`{.Agda} の要素として提示される。`singleOf-in`{.Agda} が `refl`{.Agda} によってそれについて `singleOf`{.Agda} を検証する。
+**補題** (`one-in`{.Agda}) 逆に、`z`{.Agda} の一項目の環境が `Y`{.Agda} に属するなら、その有界存在量化子は充足される。**証明** 証人はその環境であり、`YS`{.Agda} を通して `S`{.Agda} の要素として提示される。`singleOf-in`{.Agda} が `refl`{.Agda} によってそれについて `singleOf`{.Agda} を検証する。
 <!--/-->
 
 ```agda
@@ -444,9 +444,9 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--en-->
 **Lemma** (`definesB-out`{.Agda}) If `definesB`{.Agda} is satisfied, the sets at the positions are related by `Cuts`{.Agda}. **Proof** The satisfaction of `definesB`{.Agda} is a pair `h1`{.Agda}, `h2`{.Agda}. The first conjunct gives, for a member `z`{.Agda} of `X`{.Agda}, its membership in `Wv`{.Agda} and the bounded existential, which `one-out`{.Agda} turns into membership of the one-entry environment in `Y`{.Agda}. The second conjunct is used on a member of `Wv`{.Agda} whose environment is in `Y`{.Agda}, with the existential supplied by `one-in`{.Agda}.
 <!--zh-->
-**引理** (`definesB-out`{.Agda}) 若 `definesB`{.Agda} 被满足，则这些位置上的集合满足关系 `Cuts`{.Agda}。**证明** `definesB`{.Agda} 的满足是有序对 `h1`{.Agda}、`h2`{.Agda}。第一个合取项对 `X`{.Agda} 的成员 `z`{.Agda} 给出它属于 `Wv`{.Agda} 以及有界存在量词，`one-out`{.Agda} 把后者变成单项环境属于 `Y`{.Agda}。第二个合取项用于 `Wv`{.Agda} 的这样一个成员：它的环境属于 `Y`{.Agda}，存在量词由 `one-in`{.Agda} 供给。
+**引理** (`definesB-out`{.Agda}) 若 `definesB`{.Agda} 被满足，则这些位置上的集合满足关系 `Cuts`{.Agda}。**证明** `definesB`{.Agda} 的满足是有序对 `h1`{.Agda}、`h2`{.Agda}。第一个合取项对 `X`{.Agda} 的成员 `z`{.Agda} 给出它属于 `Wv`{.Agda} 以及有界存在量词，`one-out`{.Agda} 把后者变成单条目环境属于 `Y`{.Agda}。第二个合取项用于 `Wv`{.Agda} 的这样一个成员：它的环境属于 `Y`{.Agda}，存在量词由 `one-in`{.Agda} 供给。
 <!--ja-->
-**補題** (`definesB-out`{.Agda}) `definesB`{.Agda} が充足されるなら、これらの位置の集合は `Cuts`{.Agda} で関係づけられる。**証明** `definesB`{.Agda} の充足は対 `h1`{.Agda}、`h2`{.Agda} である。第一の連言肢は、`X`{.Agda} の要素 `z`{.Agda} について、それが `Wv`{.Agda} に属することと有界存在量化子を与え、`one-out`{.Agda} が後者を単項の環境が `Y`{.Agda} に属することに変える。第二の連言肢は、環境が `Y`{.Agda} に属する `Wv`{.Agda} の要素に使い、存在量化子は `one-in`{.Agda} が供給する。
+**補題** (`definesB-out`{.Agda}) `definesB`{.Agda} が充足されるなら、これらの位置の集合は `Cuts`{.Agda} で関係づけられる。**証明** `definesB`{.Agda} の充足は対 `h1`{.Agda}、`h2`{.Agda} である。第一の連言肢は、`X`{.Agda} の要素 `z`{.Agda} について、それが `Wv`{.Agda} に属することと有界存在量化子を与え、`one-out`{.Agda} が後者を一項目の環境が `Y`{.Agda} に属することに変える。第二の連言肢は、環境が `Y`{.Agda} に属する `Wv`{.Agda} の要素に使い、存在量化子は `one-in`{.Agda} が供給する。
 <!--/-->
 
 ```agda
@@ -945,9 +945,9 @@ The cut relation compares sets of the hierarchy with a satisfaction set, which i
 <!--en-->
 **Lemma** (`inSat`{.Agda}) If a formula `ψ`{.Agda} of one variable holds at the name `q`{.Agda}, the one-entry environment of the member `ι q`{.Agda} lies in the satisfaction set of `ψ`{.Agda}. **Proof** The bridge theorem `defSet-Sat`{.Agda} identifies membership of `ι q`{.Agda} in `defSet ψ`{.Agda} with membership of its one-entry environment in the satisfaction set. The former membership holds with the witness `q`{.Agda} and `hq`{.Agda}.
 <!--zh-->
-**引理** (`inSat`{.Agda}) 若单变元公式 `ψ`{.Agda} 在名字 `q`{.Agda} 处成立，则成员 `ι q`{.Agda} 的单项环境属于 `ψ`{.Agda} 的满足关系集。**证明** 桥接定理 `defSet-Sat`{.Agda} 把 `ι q`{.Agda} 属于 `defSet ψ`{.Agda} 等同于它的单项环境属于满足关系集。前一个成员关系由见证 `q`{.Agda} 与 `hq`{.Agda} 成立。
+**引理** (`inSat`{.Agda}) 若单变元公式 `ψ`{.Agda} 在名字 `q`{.Agda} 处成立，则成员 `ι q`{.Agda} 的单条目环境属于 `ψ`{.Agda} 的满足关系集。**证明** 桥接定理 `defSet-Sat`{.Agda} 把 `ι q`{.Agda} 属于 `defSet ψ`{.Agda} 等同于它的单条目环境属于满足关系集。前一个成员关系由见证 `q`{.Agda} 与 `hq`{.Agda} 成立。
 <!--ja-->
-**補題** (`inSat`{.Agda}) 一変数の論理式 `ψ`{.Agda} が名前 `q`{.Agda} で成り立つなら、要素 `ι q`{.Agda} の単項の環境は `ψ`{.Agda} の充足集合に属する。**証明** 橋渡しの定理 `defSet-Sat`{.Agda} は、`ι q`{.Agda} が `defSet ψ`{.Agda} に属することを、その単項の環境が充足集合に属することと同一視する。前者の帰属は、証人 `q`{.Agda} と `hq`{.Agda} により成り立つ。
+**補題** (`inSat`{.Agda}) 一変数の論理式 `ψ`{.Agda} が名前 `q`{.Agda} で成り立つなら、要素 `ι q`{.Agda} の一項目の環境は `ψ`{.Agda} の充足集合に属する。**証明** 橋渡しの定理 `defSet-Sat`{.Agda} は、`ι q`{.Agda} が `defSet ψ`{.Agda} に属することを、その一項目の環境が充足集合に属することと同一視する。前者の帰属は、証人 `q`{.Agda} と `hq`{.Agda} により成り立つ。
 <!--/-->
 
 ```agda
@@ -987,9 +987,9 @@ Let `z`{.Agda} be a member of `defSet ψ`{.Agda}. This membership is a sheaf exi
 <!--en-->
 The member `z`{.Agda} belongs to the carrier, because `ι q`{.Agda} does by `ι∈`{.Agda}, and its one-entry environment is in the satisfaction set by `inSat`{.Agda}, transported along `e`{.Agda}. The second half `i`{.Agda} of the relation then puts `z`{.Agda} in `x`{.Agda}.
 <!--zh-->
-成员 `z`{.Agda} 属于载体，因为 `ι q`{.Agda} 由 `ι∈`{.Agda} 属于载体；它的单项环境由 `inSat`{.Agda} 沿 `e`{.Agda} 传输后属于满足关系集。关系的后一半 `i`{.Agda} 于是把 `z`{.Agda} 放进 `x`{.Agda}。
+成员 `z`{.Agda} 属于载体，因为 `ι q`{.Agda} 由 `ι∈`{.Agda} 属于载体；它的单条目环境由 `inSat`{.Agda} 沿 `e`{.Agda} 传输后属于满足关系集。关系的后一半 `i`{.Agda} 于是把 `z`{.Agda} 放进 `x`{.Agda}。
 <!--ja-->
-要素 `z`{.Agda} は台に属する。`ι q`{.Agda} が `ι∈`{.Agda} により台に属するからである。その単項の環境は、`inSat`{.Agda} を `e`{.Agda} に沿って輸送することで充足集合に属する。すると関係の後半 `i`{.Agda} が `z`{.Agda} を `x`{.Agda} に入れる。
+要素 `z`{.Agda} は台に属する。`ι q`{.Agda} が `ι∈`{.Agda} により台に属するからである。その一項目の環境は、`inSat`{.Agda} を `e`{.Agda} に沿って輸送することで充足集合に属する。すると関係の後半 `i`{.Agda} が `z`{.Agda} を `x`{.Agda} に入れる。
 <!--/-->
 
 ```agda
