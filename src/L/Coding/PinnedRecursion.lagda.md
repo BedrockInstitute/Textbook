@@ -44,7 +44,7 @@ open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ-fst; codeBrid
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( consAtL; sh; i0; i1; i2; i3; i4; i7; i8; nn )
 open import L.Coding.Closure {ℓ} Ω♯r using
-  ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt
+  ( closedAt; closedAt-out; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt
   ; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( sglʟ; cupʟ; tree; tree-inv )
@@ -58,7 +58,7 @@ open import L.Coding.Quantification {ℓ} Ω♯r using
 open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module TowerRead )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags )
 open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
-open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tmIs; tableAt; module Clause; module Rel )
+open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tmIs; tableAt; tableAt-out; tableAt-in; module Clause; module Rel )
 open import L.Coding.SatisfactionClauseSemantics {ℓ} nr Ω♯r using
   ( extB-out; extB-in; ExtFact; ext-unique; module Frame; module RelRead; module Bridge )
 ```
@@ -438,17 +438,17 @@ Four submodules package the machinery of the earlier chapters at these positions
 ```
 
 <!--en-->
-The specification is a conjunction of three parts: totality (every key of the index set has an entry), the condition `onC`{.Agda} (every entry has its key in the index set), and the ten clauses. Only the first and the third are used here, under the names `hTot`{.Agda} and `hTen`{.Agda}. Pinning the values does not need the second.
+The specification is a conjunction of three parts: totality (every key of the index set has an entry), the condition `onC`{.Agda} (every entry has its key in the index set), and the ten clauses. The reading `tableAt-out`{.Agda} gives the three parts. Only the first and the third are used here, under the names `hTot`{.Agda} and `hTen`{.Agda}. Pinning the values does not need the second.
 <!--zh-->
-规格是三部分的合取：全定义性 (索引集的每个键都有表项)、条件 `onC`{.Agda} (每个表项的键都在索引集中)，以及十条子句。这里只用到第一与第三部分，分别记为 `hTot`{.Agda} 与 `hTen`{.Agda}。固定取值不需要第二部分。
+规格是三部分的合取：全定义性 (索引集的每个键都有表项)、条件 `onC`{.Agda} (每个表项的键都在索引集中)，以及十条子句。读法 `tableAt-out`{.Agda} 给出这三部分。这里只用到第一与第三部分，分别记为 `hTot`{.Agda} 与 `hTen`{.Agda}。固定取值不需要第二部分。
 <!--ja-->
-仕様は三つの部分の連言である。全域性 (添字集合の各鍵に項目がある)、条件 `onC`{.Agda} (各項目の鍵が添字集合にある)、そして十個の節である。ここで使うのは一つ目と三つ目で、それぞれ `hTot`{.Agda}、`hTen`{.Agda} と名付ける。値を固定するのに二つ目は要らない。
+仕様は三つの部分の連言である。全域性 (添字集合の各鍵に項目がある)、条件 `onC`{.Agda} (各項目の鍵が添字集合にある)、そして十個の節である。読み方 `tableAt-out`{.Agda} がこの三つの部分を与える。ここで使うのは一つ目と三つ目で、それぞれ `hTot`{.Agda}、`hTen`{.Agda} と名付ける。値を固定するのに二つ目は要らない。
 <!--/-->
 
 
 ```agda
-    hTot = hT .fst
-    hTen = hT .snd .snd
+    hTot = tableAt-out T w C E N γ hT .fst
+    hTen = tableAt-out T w C E N γ hT .snd .snd
 ```
 
 <!--en-->
@@ -1003,15 +1003,15 @@ The payload of the code of an atom is the pair of the two term codes. The elemen
 ```
 
 <!--en-->
-The closure hypothesis `hcl`{.Agda} is a conjunction of seven conditions, one for each constructor that has subformulas. Four short lemmas unpack the shapes that occur.
+The closure hypothesis `hcl`{.Agda} is a conjunction of seven conditions, one for each constructor that has subformulas, and `closedAt-out`{.Agda} reads it as that conjunction. Four short lemmas unpack the shapes that occur.
 
 **Lemma** (`clSame`{.Agda}) Three of the conditions, for the tags 2, 3 and 4, are instances of `binShapeAt C k (bothSameAt C)`{.Agda}. If a formula `ψ`{.Agda} has code equal to the pair of `# k`{.Agda} with the pair of the codes of `a`{.Agda} and `b`{.Agda} and its key is in the index set, then so are the keys of `a`{.Agda} and `b`{.Agda}, both of the same arity. The lemma applies `binSameClosed-out`{.Agda} to the key of `ψ`{.Agda}.
 <!--zh-->
-封闭性假设 `hcl`{.Agda} 是七个条件的合取，每个有子公式的构造子对应一个。四条短引理拆开出现的形状。
+封闭性假设 `hcl`{.Agda} 是七个条件的合取，每个有子公式的构造子对应一个，`closedAt-out`{.Agda} 把它读作这个合取。四条短引理拆开出现的形状。
 
 **引理** (`clSame`{.Agda}) 标签 2、3、4 的三个条件是 `binShapeAt C k (bothSameAt C)`{.Agda} 的实例。若公式 `ψ`{.Agda} 的码等于 `# k`{.Agda} 与 `a`{.Agda}、`b`{.Agda} 的码之对所成的对，且它的键在索引集中，则 `a`{.Agda} 与 `b`{.Agda} 的键也在索引集中，二者元数相同。引理把 `binSameClosed-out`{.Agda} 应用于 `ψ`{.Agda} 的键。
 <!--ja-->
-閉性の仮定 `hcl`{.Agda} は七つの条件の連言であり、部分式をもつ各構成子に一つずつ対応する。四つの短い補題が、現れる形を展開する。
+閉性の仮定 `hcl`{.Agda} は七つの条件の連言であり、部分式をもつ各構成子に一つずつ対応する。`closedAt-out`{.Agda} がそれをこの連言として読む。四つの短い補題が、現れる形を展開する。
 
 **補題** (`clSame`{.Agda}) タグ 2、3、4 の三つの条件は `binShapeAt C k (bothSameAt C)`{.Agda} の具体例である。論理式 `ψ`{.Agda} の符号が `# k`{.Agda} と `a`{.Agda}、`b`{.Agda} の符号の対との対に等しく、その鍵が添字集合にあるなら、`a`{.Agda} と `b`{.Agda} の鍵も添字集合にあり、両者のアリティは等しい。補題は `binSameClosed-out`{.Agda} を `ψ`{.Agda} の鍵に適用する。
 <!--/-->
@@ -1111,11 +1111,11 @@ The payload `pS`{.Agda} of the code of `ψ`{.Agda}, and its first component `tS`
 ```
 
 <!--en-->
-Equality is the same, with tag 1, `eqAgree`{.Agda} and the relation `v .fst ≡ x .fst`{.Agda}. For conjunction, tag 2, `binCase`{.Agda} is applied to `_∧̇_`{.Agda} at both levels, with the bridge `andBridge`{.Agda}, the first component `hcl .fst`{.Agda} of the closure hypothesis and the induction hypotheses `pinned a`{.Agda} and `pinned b`{.Agda}. The code equation and the relation equation hold by `refl`{.Agda}.
+Equality is the same, with tag 1, `eqAgree`{.Agda} and the relation `v .fst ≡ x .fst`{.Agda}. For conjunction, tag 2, `binCase`{.Agda} is applied to `_∧̇_`{.Agda} at both levels, with the bridge `andBridge`{.Agda}, the first component `closedAt-out C γ hcl .fst`{.Agda} of the closure hypothesis and the induction hypotheses `pinned a`{.Agda} and `pinned b`{.Agda}. The code equation and the relation equation hold by `refl`{.Agda}.
 <!--zh-->
-相等原子公式同理，标签是 1，用 `eqAgree`{.Agda} 与关系 `v .fst ≡ x .fst`{.Agda}。合取的标签是 2，`binCase`{.Agda} 在两个层面上都取 `_∧̇_`{.Agda}，并取桥接 `andBridge`{.Agda}、封闭性假设的第一个分量 `hcl .fst`{.Agda}，以及归纳假设 `pinned a`{.Agda} 与 `pinned b`{.Agda}。码等式与关系等式由 `refl`{.Agda} 给出。
+相等原子公式同理，标签是 1，用 `eqAgree`{.Agda} 与关系 `v .fst ≡ x .fst`{.Agda}。合取的标签是 2，`binCase`{.Agda} 在两个层面上都取 `_∧̇_`{.Agda}，并取桥接 `andBridge`{.Agda}、封闭性假设的第一个分量 `closedAt-out C γ hcl .fst`{.Agda}，以及归纳假设 `pinned a`{.Agda} 与 `pinned b`{.Agda}。码等式与关系等式由 `refl`{.Agda} 给出。
 <!--ja-->
-等号の原子論理式も同様で、タグは 1 であり、`eqAgree`{.Agda} と関係 `v .fst ≡ x .fst`{.Agda} を用いる。連言はタグ 2 で、`binCase`{.Agda} を両方の水準で `_∧̇_`{.Agda} に適用し、橋渡し `andBridge`{.Agda}、閉性の仮定の第一成分 `hcl .fst`{.Agda}、帰納法の仮定 `pinned a`{.Agda} と `pinned b`{.Agda} を与える。符号の等式と関係の等式は `refl`{.Agda} で与えられる。
+等号の原子論理式も同様で、タグは 1 であり、`eqAgree`{.Agda} と関係 `v .fst ≡ x .fst`{.Agda} を用いる。連言はタグ 2 で、`binCase`{.Agda} を両方の水準で `_∧̇_`{.Agda} に適用し、橋渡し `andBridge`{.Agda}、閉性の仮定の第一成分 `closedAt-out C γ hcl .fst`{.Agda}、帰納法の仮定 `pinned a`{.Agda} と `pinned b`{.Agda} を与える。符号の等式と関係の等式は `refl`{.Agda} で与えられる。
 <!--/-->
 
 
@@ -1124,7 +1124,7 @@ Equality is the same, with tag 1, `eqAgree`{.Agda} and the relation `v .fst ≡ 
     (λ env wi ti ui N0i N1i qw' qt qu q0 q1 →
       AtomBridge.atomBridge t u env wi ti ui N0i N1i qw' qt qu q0 q1 _≐_ (λ v x → v ≡ x)
         (var i1 ≐ var i0) (eqAgree env) (λ δ h → h) (λ δ h → h))
-  pinned {n} (a ∧̇ b) = binCase _∧̇_ _∧̇_ f2 a b refl refl (andBridge a b) (clBin n 2 a b (hcl .fst) (a ∧̇ b) refl) (pinned a) (pinned b)
+  pinned {n} (a ∧̇ b) = binCase _∧̇_ _∧̇_ f2 a b refl refl (andBridge a b) (clBin n 2 a b (closedAt-out C γ hcl .fst) (a ∧̇ b) refl) (pinned a) (pinned b)
 ```
 
 <!--en-->
@@ -1137,8 +1137,8 @@ Disjunction and implication are the same with tags 3 and 4, the bridges `orBridg
 
 
 ```agda
-  pinned {n} (a ∨̇ b) = binCase _∨̇_ _∨̇_ f3 a b refl refl (orBridge a b) (clBin n 3 a b (hcl .snd .fst) (a ∨̇ b) refl) (pinned a) (pinned b)
-  pinned {n} (a ⇒̇ b) = binCase _⇒̇_ _⇒̇_ f4 a b refl refl (impBridge a b) (clBin n 4 a b (hcl .snd .snd .fst) (a ⇒̇ b) refl) (pinned a) (pinned b)
+  pinned {n} (a ∨̇ b) = binCase _∨̇_ _∨̇_ f3 a b refl refl (orBridge a b) (clBin n 3 a b (closedAt-out C γ hcl .snd .fst) (a ∨̇ b) refl) (pinned a) (pinned b)
+  pinned {n} (a ⇒̇ b) = binCase _⇒̇_ _⇒̇_ f4 a b refl refl (impBridge a b) (clBin n 4 a b (closedAt-out C γ hcl .snd .snd .fst) (a ⇒̇ b) refl) (pinned a) (pinned b)
   pinned {n} ⊥̇ c∈ y mem = ext-unique y (SatW ⊥̇) (envSet W n) (λ z → ⟨ (z ∷ K.δ12) ⊨ ⊥̇ ⟩♯) (extB-out i0 i8 ⊥̇ K.δ12 K.rel) (botBridge n K.δ12)
     where
     module K = Case ⊥̇ f5 (nn 0) refl c∈ y mem
@@ -1154,11 +1154,11 @@ The unbounded existential and universal quantifiers, tags 6 and 7, are instances
 
 
 ```agda
-  pinned {n} (∃̇ a) = quCase ∃̇∈ ∃̇_ f6 a refl refl (exBridge a) (clQu n 6 a (∃̇ a) (hcl .snd .snd .snd .fst) refl) (pinned a)
-  pinned {n} (∀̇ a) = quCase ∀̇∈ ∀̇_ f7 a refl refl (allBridge a) (clQu n 7 a (∀̇ a) (hcl .snd .snd .snd .snd .fst) refl) (pinned a)
+  pinned {n} (∃̇ a) = quCase ∃̇∈ ∃̇_ f6 a refl refl (exBridge a) (clQu n 6 a (∃̇ a) (closedAt-out C γ hcl .snd .snd .snd .fst) refl) (pinned a)
+  pinned {n} (∀̇ a) = quCase ∀̇∈ ∀̇_ f7 a refl refl (allBridge a) (clQu n 7 a (∀̇ a) (closedAt-out C γ hcl .snd .snd .snd .snd .fst) refl) (pinned a)
   pinned {n} (∀̇∈ t a) = bqCase ∀̇∈ _⇒̇_ ∀̇∈ f8 t a refl refl bqAll (λ _ _ _ _ _ → refl)
     (λ env wi ti yai N0i N1i qw' qt qa q0 q1 → BqBridge.allInBridge t a env wi ti yai N0i N1i qw' qt qa q0 q1)
-    (clBq n 8 t a (∀̇∈ t a) (hcl .snd .snd .snd .snd .snd .fst) refl) (pinned a)
+    (clBq n 8 t a (∀̇∈ t a) (closedAt-out C γ hcl .snd .snd .snd .snd .snd .fst) refl) (pinned a)
 ```
 
 <!--en-->
@@ -1173,7 +1173,7 @@ The bounded existential quantifier, tag 9, is the same with the connective `_∧
 ```agda
   pinned {n} (∃̇∈ t a) = bqCase ∃̇∈ _∧̇_ ∃̇∈ f9 t a refl refl bqEx (λ _ _ _ _ _ → refl)
     (λ env wi ti yai N0i N1i qw' qt qa q0 q1 → BqBridge.exInBridge t a env wi ti yai N0i N1i qw' qt qa q0 q1)
-    (clBq n 9 t a (∃̇∈ t a) (hcl .snd .snd .snd .snd .snd .snd) refl) (pinned a)
+    (clBq n 9 t a (∃̇∈ t a) (closedAt-out C γ hcl .snd .snd .snd .snd .snd .snd) refl) (pinned a)
 ```
 </div>
 </details>
@@ -1948,17 +1948,17 @@ The goal `Fill.GoalΩ k A`{.Agda} is a truth value of the sheaf logic, so `recΩ
 ```
 
 <!--en-->
-**Theorem** (`holds`{.Agda}) The table satisfies the specification. Its three parts are `total`{.Agda}, `onC`{.Agda} and `ten`{.Agda}.
+**Theorem** (`holds`{.Agda}) The table satisfies the specification. Its three parts are `total`{.Agda}, `onC`{.Agda} and `ten`{.Agda}, combined by `tableAt-in`{.Agda}.
 <!--zh-->
-**定理** (`holds`{.Agda}) 表满足规格。它的三部分是 `total`{.Agda}、`onC`{.Agda} 与 `ten`{.Agda}。
+**定理** (`holds`{.Agda}) 表满足规格。它的三部分是 `total`{.Agda}、`onC`{.Agda} 与 `ten`{.Agda}，由 `tableAt-in`{.Agda} 合成。
 <!--ja-->
-**定理** (`holds`{.Agda}) 表は仕様を満たす。その三つの部分は `total`{.Agda}、`onC`{.Agda}、`ten`{.Agda} である。
+**定理** (`holds`{.Agda}) 表は仕様を満たす。その三つの部分は `total`{.Agda}、`onC`{.Agda}、`ten`{.Agda} であり、`tableAt-in`{.Agda} で合わせる。
 <!--/-->
 
 
 ```agda
     holds : ⟨ γ ⊨ tableAt T w C E N ⟩♯
-    holds = total , (onC , ten)
+    holds = tableAt-in T w C E N γ total onC ten
 ```
 </div>
 </details>

@@ -664,18 +664,85 @@ The unbounded quantifiers use the unary frame with `oneSuccAt`{.Agda}, and the b
 ```
 
 <!--en-->
-**Definition** (`closedAt`{.Agda}) The formula `closedAt C`{.Agda} conjoins the seven clauses. A set at `C`{.Agda} is closed under subcodes when it holds.
+**Definition** (`closedAt`{.Agda}) The formula `closedAt C`{.Agda} conjoins the seven clauses. A set at `C`{.Agda} is closed under subcodes when it holds. The definition is opaque, so satisfying the formula at a concrete environment does not evaluate its body; only the readings below unfold it.
 <!--zh-->
-**定义** (`closedAt`{.Agda}) 公式 `closedAt C`{.Agda} 是七条子句的合取。当它成立时，`C`{.Agda} 处的集合对子码封闭。
+**定义** (`closedAt`{.Agda}) 公式 `closedAt C`{.Agda} 是七条子句的合取。当它成立时，`C`{.Agda} 处的集合对子码封闭。该定义是不透明的，所以在具体环境中满足这条公式时不会求值其主体；只有下面的读法展开它。
 <!--ja-->
-**定義** (`closedAt`{.Agda}) 論理式 `closedAt C`{.Agda} は七つの節の連言である。それが成り立つとき、`C`{.Agda} の集合は部分符号について閉じている。
+**定義** (`closedAt`{.Agda}) 論理式 `closedAt C`{.Agda} は七つの節の連言である。それが成り立つとき、`C`{.Agda} の集合は部分符号について閉じている。この定義は不透明なので、具体的な環境で論理式を充足するときに本体は評価されない。それを展開するのは以下の読み方だけである。
 <!--/-->
 
 ```agda
-  closedAt : Fin n → Formula S n
-  closedAt C =
-    andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
-      ∧̇ (forallClosedAt C ∧̇ (allInClosedAt C ∧̇ exInClosedAt C)))))
+  opaque
+    closedAt : Fin n → Formula S n
+    closedAt C =
+      andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
+        ∧̇ (forallClosedAt C ∧̇ (allInClosedAt C ∧̇ exInClosedAt C)))))
+```
+
+<!--en-->
+The readings below unfold the opaque definition of `closedAt`{.Agda}. Both state the satisfaction of the conjunction of the seven clauses, so a proof can take the clauses apart by projections or assemble them as a tuple.
+<!--zh-->
+下面的读法展开 `closedAt`{.Agda} 的不透明定义。两者都陈述七条子句之合取的满足，所以证明可以用投影把子句拆开，或把它们组成元组。
+<!--ja-->
+以下の読み方は `closedAt`{.Agda} の不透明な定義を展開する。どちらも七つの節の連言の充足を述べるので、証明は射影で節を取り出すことも、組として節をまとめることもできる。
+<!--/-->
+
+```agda
+  opaque
+    unfolding closedAt
+```
+
+<!--en-->
+**Theorem** (`closedAt-out`{.Agda}) A satisfaction of `closedAt C`{.Agda} in an environment `γ`{.Agda} is a satisfaction of the conjunction of the seven clauses in `γ`{.Agda}.
+<!--zh-->
+**定理** (`closedAt-out`{.Agda}) 环境 `γ`{.Agda} 中 `closedAt C`{.Agda} 的满足，就是 `γ`{.Agda} 中七条子句之合取的满足。
+<!--ja-->
+**定理** (`closedAt-out`{.Agda}) 環境 `γ`{.Agda} での `closedAt C`{.Agda} の充足は、`γ`{.Agda} での七つの節の連言の充足である。
+<!--/-->
+
+```agda
+    closedAt-out : (C : Fin n) (γ : Vec S n) → ⟨ γ ⊨ closedAt C ⟩♯
+                 → ⟨ γ ⊨ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
+                     ∧̇ (forallClosedAt C ∧̇ (allInClosedAt C ∧̇ exInClosedAt C))))) ⟩♯
+```
+
+<!--en-->
+**Proof** Unfolded, the two satisfactions are the same type, so the hypothesis is the conclusion.
+<!--zh-->
+**证明** 展开之后两个满足是同一个类型，所以假设就是结论。
+<!--ja-->
+**証明** 展開すると二つの充足は同じ型なので、仮定がそのまま結論である。
+<!--/-->
+
+```agda
+    closedAt-out C γ h = h
+```
+
+<!--en-->
+**Theorem** (`closedAt-in`{.Agda}) Conversely, a satisfaction of the conjunction of the seven clauses in `γ`{.Agda} is a satisfaction of `closedAt C`{.Agda} in `γ`{.Agda}.
+<!--zh-->
+**定理** (`closedAt-in`{.Agda}) 反过来，`γ`{.Agda} 中七条子句之合取的满足，就是 `γ`{.Agda} 中 `closedAt C`{.Agda} 的满足。
+<!--ja-->
+**定理** (`closedAt-in`{.Agda}) 逆に、`γ`{.Agda} での七つの節の連言の充足は、`γ`{.Agda} での `closedAt C`{.Agda} の充足である。
+<!--/-->
+
+```agda
+    closedAt-in : (C : Fin n) (γ : Vec S n)
+                → ⟨ γ ⊨ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
+                    ∧̇ (forallClosedAt C ∧̇ (allInClosedAt C ∧̇ exInClosedAt C))))) ⟩♯
+                → ⟨ γ ⊨ closedAt C ⟩♯
+```
+
+<!--en-->
+**Proof** The same identity, in the other direction.
+<!--zh-->
+**证明** 同一个恒等映射，方向相反。
+<!--ja-->
+**証明** 同じ恒等写像を逆向きに使う。
+<!--/-->
+
+```agda
+    closedAt-in C γ h = h
 ```
 
 <!--en-->

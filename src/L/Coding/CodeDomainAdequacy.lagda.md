@@ -54,7 +54,7 @@ open import L.Coding.CodeDomain {ℓ} Ω♯r using
   ; unKey; binKey; atomKey; bndKey
   ; Tags; shN; module Shape; shapeAt; module Close; closeAt; codesAt )
 open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
-open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
+open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt; closedAt-in; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
 open import L.Coding.CodeShape {ℓ} Ω♯r using
   ( shapedAt; shaped-in; ShapeWit; BinWit; bothTm; fstTm; noneB; isTmAt )
 open import L.Coding.CodeSet {ℓ} nr Ω♯r using
@@ -2318,23 +2318,23 @@ The body component of the payload is identified with `b`{.Agda} by pair injectiv
 ```
 
 <!--en-->
-**Lemma** (`hcl`{.Agda}) For every `c`{.Agda} in `S`{.Agda}, the candidate set is closed under subcodes, in the environment `δ'`{.Agda} that places the candidate set at the position zero. This is the closure formula `closedAt`{.Agda} of its seven clauses, assembled from the lemmas that build a clause out of closure data.
+**Lemma** (`hcl`{.Agda}) For every `c`{.Agda} in `S`{.Agda}, the candidate set is closed under subcodes, in the environment `δ'`{.Agda} that places the candidate set at the position zero. This is the closure formula `closedAt`{.Agda} of its seven clauses, assembled from the lemmas that build a clause out of closure data and passed to `closedAt-in`{.Agda}.
 
 **Proof** The three binary connectives, with the tags two, three and four, use `binSameClosed-in`{.Agda} with `binAt`{.Agda}.
 <!--zh-->
-**引理** (`hcl`{.Agda}) 对 `S`{.Agda} 的每个元素 `c`{.Agda}，候选集合在把它置于位置零的环境 `δ'`{.Agda} 中对子码封闭。这就是由七条子句组成的封闭公式 `closedAt`{.Agda}，它由「由封闭数据造出子句」的那几条引理装配而成。
+**引理** (`hcl`{.Agda}) 对 `S`{.Agda} 的每个元素 `c`{.Agda}，候选集合在把它置于位置零的环境 `δ'`{.Agda} 中对子码封闭。这就是由七条子句组成的封闭公式 `closedAt`{.Agda}，它由「由封闭数据造出子句」的那几条引理装配而成，再交给 `closedAt-in`{.Agda}。
 
 **证明** 三个二元联结词，标签为二、三、四，用 `binSameClosed-in`{.Agda} 配合 `binAt`{.Agda}。
 <!--ja-->
-**補題** (`hcl`{.Agda}) `S`{.Agda} の各要素 `c`{.Agda} について、候補の集合は、それを位置零に置く環境 `δ'`{.Agda} で部分符号について閉じている。これは七つの節からなる閉包の論理式 `closedAt`{.Agda} であり、閉包のデータから節を作る補題から組み立てられる。
+**補題** (`hcl`{.Agda}) `S`{.Agda} の各要素 `c`{.Agda} について、候補の集合は、それを位置零に置く環境 `δ'`{.Agda} で部分符号について閉じている。これは七つの節からなる閉包の論理式 `closedAt`{.Agda} であり、閉包のデータから節を作る補題から組み立てられ、`closedAt-in`{.Agda} に渡される。
 
 **証明** タグ二、三、四の三つの二項結合子は、`binAt`{.Agda} とともに `binSameClosed-in`{.Agda} を用いる。
 <!--/-->
 
 ```agda
     hcl : (c : S) → ⟨ δ' c ⊨ closedAt zero ⟩♯
-    hcl c =
-        binSameClosed-in zero 2 (δ' c) (binAt 2 refl)
+    hcl c = closedAt-in zero (δ' c)
+      ( binSameClosed-in zero 2 (δ' c) (binAt 2 refl)
       , ( binSameClosed-in zero 3 (δ' c) (binAt 3 refl)
       , ( binSameClosed-in zero 4 (δ' c) (binAt 4 refl)
 ```
@@ -2351,7 +2351,7 @@ The two unbounded quantifiers, with the tags six and seven, use `unSuccClosed-in
       , ( unSuccClosed-in zero 6 (δ' c) (λ c' ar a c'∈ e → at c' c'∈ 6 (ar .fst) (a .fst) e)
       , ( unSuccClosed-in zero 7 (δ' c) (λ c' ar a c'∈ e → at c' c'∈ 7 (ar .fst) (a .fst) e)
       , ( binSuccClosed-in zero 8 (δ' c) (bqAt 8 refl)
-      ,   binSuccClosed-in zero 9 (δ' c) (bqAt 9 refl) )))))
+      ,   binSuccClosed-in zero 9 (δ' c) (bqAt 9 refl) ))))))
 ```
 
 <!--en-->
@@ -2632,8 +2632,8 @@ The bounded existential quantifier has the same payload shape and takes the last
 
 ```agda
   closed : ⟨ γ ⊨ closedAt C ⟩♯
-  closed =
-      binSameClosed-in C 2 γ (binAt 2 refl)
+  closed = closedAt-in C γ
+    ( binSameClosed-in C 2 γ (binAt 2 refl)
     , ( binSameClosed-in C 3 γ (binAt 3 refl)
     , ( binSameClosed-in C 4 γ (binAt 4 refl)
 ```
@@ -2650,7 +2650,7 @@ The unbounded quantifiers use `unSuccClosed-in`{.Agda} with `at`{.Agda}, and the
     , ( unSuccClosed-in C 6 γ (λ c' ar a c'∈ e → at c' c'∈ 6 (ar .fst) (a .fst) e)
     , ( unSuccClosed-in C 7 γ (λ c' ar a c'∈ e → at c' c'∈ 7 (ar .fst) (a .fst) e)
     , ( binSuccClosed-in C 8 γ (bqAt 8 refl)
-    ,   binSuccClosed-in C 9 γ (bqAt 9 refl) )))))
+    ,   binSuccClosed-in C 9 γ (bqAt 9 refl) ))))))
 ```
 
 <!--en-->

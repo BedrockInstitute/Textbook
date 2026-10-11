@@ -40,7 +40,7 @@ open import V.Coding {ℓ} Ω♯r using ( pr; #mono; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; _⊨_ )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; nn )
 open import L.Coding.Closure {ℓ} Ω♯r
-  using ( closedAt; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
+  using ( closedAt; closedAt-out; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( key; codeL; codeTmL; closure-inv )
 open import L.Coding.SubformulaClosure {ℓ} Ω♯r using ( clo )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
@@ -1085,11 +1085,11 @@ The tags are listed in order, as in `ShapeWit`{.Agda}.
 ```
 
 <!--en-->
-The hypothesis `hcl`{.Agda} is a conjunction of seven demands, one for each constructor that has a formula part: the tags 2, 3, 4, 6, 7, 8 and 9. Its projections feed the three adapters below, which turn a shape witness into a peeled one. The first handles the binary connectives. Closure supplies the memberships of both subkeys, by `binSameClosed-out`{.Agda}, from the key equation `e`{.Agda} and the membership `c∈`{.Agda}.
+The hypothesis `hcl`{.Agda} is a conjunction of seven demands, one for each constructor that has a formula part: the tags 2, 3, 4, 6, 7, 8 and 9. Read by `closedAt-out`{.Agda}, its projections feed the three adapters below, which turn a shape witness into a peeled one. The first handles the binary connectives. Closure supplies the memberships of both subkeys, by `binSameClosed-out`{.Agda}, from the key equation `e`{.Agda} and the membership `c∈`{.Agda}.
 <!--zh-->
-假设 `hcl`{.Agda} 是七条要求的合取，每个带有公式部分的构造子一条：标签 2、3、4、6、7、8 和 9。它的各个投影供给下面三个适配器，把形状见证转为剥离后的见证。第一个处理二元联结词。封闭性借 `binSameClosed-out`{.Agda}，从键的等式 `e`{.Agda} 与成员关系 `c∈`{.Agda} 提供两个子键的成员关系。
+假设 `hcl`{.Agda} 是七条要求的合取，每个带有公式部分的构造子一条：标签 2、3、4、6、7、8 和 9。经 `closedAt-out`{.Agda} 读出后，它的各个投影供给下面三个适配器，把形状见证转为剥离后的见证。第一个处理二元联结词。封闭性借 `binSameClosed-out`{.Agda}，从键的等式 `e`{.Agda} 与成员关系 `c∈`{.Agda} 提供两个子键的成员关系。
 <!--ja-->
-仮定 `hcl`{.Agda} は七つの要求の連言であり、論理式の部分をもつ構成子ごとに一つある。タグ 2、3、4、6、7、8、9 である。その射影が次の三つのアダプタに渡され、それらは形の証人を剥がした後の証人に変える。最初は二項の結合子を扱う。閉性が、鍵の等式 `e`{.Agda} と所属 `c∈`{.Agda} から、`binSameClosed-out`{.Agda} によって二つの部分鍵の所属を与える。
+仮定 `hcl`{.Agda} は七つの要求の連言であり、論理式の部分をもつ構成子ごとに一つある。タグ 2、3、4、6、7、8、9 である。`closedAt-out`{.Agda} で読み出すと、その射影が次の三つのアダプタに渡され、それらは形の証人を剥がした後の証人に変える。最初は二項の結合子を扱う。閉性が、鍵の等式 `e`{.Agda} と所属 `c∈`{.Agda} から、`binSameClosed-out`{.Agda} によって二つの部分鍵の所属を与える。
 <!--/-->
 
 ```agda
@@ -1130,11 +1130,11 @@ The third adapter handles the bounded quantifiers. It keeps the relation `hr`{.A
 ```
 
 <!--en-->
-The map `fill`{.Agda} applies the right adapter at each tag, by the same ten-fold nesting. It uses `sumMap id`{.Agda} for the tags that keep their witness, and the projection of `hcl`{.Agda} that belongs to the tag for the others.
+The map `fill`{.Agda} applies the right adapter at each tag, by the same ten-fold nesting. It uses `sumMap id`{.Agda} for the tags that keep their witness, and the projection of `closedAt-out C γ hcl`{.Agda} that belongs to the tag for the others.
 <!--zh-->
-映射 `fill`{.Agda} 以同样的十重嵌套，在每个标签处应用合适的适配器。对保持见证的标签用 `sumMap id`{.Agda}，对其他标签用 `hcl`{.Agda} 中属于该标签的投影。
+映射 `fill`{.Agda} 以同样的十重嵌套，在每个标签处应用合适的适配器。对保持见证的标签用 `sumMap id`{.Agda}，对其他标签用 `closedAt-out C γ hcl`{.Agda} 中属于该标签的投影。
 <!--ja-->
-写像 `fill`{.Agda} は、同じ十重の入れ子で各タグに適切なアダプタを適用する。証人を保つタグには `sumMap id`{.Agda} を、ほかのタグにはそのタグに属する `hcl`{.Agda} の射影を用いる。
+写像 `fill`{.Agda} は、同じ十重の入れ子で各タグに適切なアダプタを適用する。証人を保つタグには `sumMap id`{.Agda} を、ほかのタグにはそのタグに属する `closedAt-out C γ hcl`{.Agda} の射影を用いる。
 <!--/-->
 
 ```agda
@@ -1142,14 +1142,14 @@ The map `fill`{.Agda} applies the right adapter at each tag, by the same ten-fol
     fill =
       sumMap id
       (sumMap id
-      (sumMap (bs 2 (hcl .fst))
-      (sumMap (bs 3 (hcl .snd .fst))
-      (sumMap (bs 4 (hcl .snd .snd .fst))
+      (sumMap (bs 2 (closedAt-out C γ hcl .fst))
+      (sumMap (bs 3 (closedAt-out C γ hcl .snd .fst))
+      (sumMap (bs 4 (closedAt-out C γ hcl .snd .snd .fst))
       (sumMap id
-      (sumMap (uz 6 (hcl .snd .snd .snd .fst))
-      (sumMap (uz 7 (hcl .snd .snd .snd .snd .fst))
-      (sumMap (bz 8 (hcl .snd .snd .snd .snd .snd .fst))
-      (bz 9 (hcl .snd .snd .snd .snd .snd .snd))))))))))
+      (sumMap (uz 6 (closedAt-out C γ hcl .snd .snd .snd .fst))
+      (sumMap (uz 7 (closedAt-out C γ hcl .snd .snd .snd .snd .fst))
+      (sumMap (bz 8 (closedAt-out C γ hcl .snd .snd .snd .snd .snd .fst))
+      (bz 9 (closedAt-out C γ hcl .snd .snd .snd .snd .snd .snd))))))))))
 ```
 
 </div>

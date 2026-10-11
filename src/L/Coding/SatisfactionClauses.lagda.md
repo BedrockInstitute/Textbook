@@ -28,11 +28,12 @@ module L.Coding.SatisfactionClauses {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) w
 ```
 
 ```agda
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL )
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
@@ -560,16 +561,85 @@ Together they say that the keys of `T`{.Agda} are exactly the members of `C`{.Ag
 </details>
 
 <!--en-->
-**Definition** (`tableAt`{.Agda}) The table formula conjoins the two domain conditions with the ten clauses: every key of `C`{.Agda} has an entry, every entry has its key in `C`{.Agda}, and every entry obeys the clause of its constructor. These are conditions on the table alone. The key set, the tower and the tags are parameters, and the formula uses them as given.
+**Definition** (`tableAt`{.Agda}) The table formula conjoins the two domain conditions with the ten clauses: every key of `C`{.Agda} has an entry, every entry has its key in `C`{.Agda}, and every entry obeys the clause of its constructor. These are conditions on the table alone. The key set, the tower and the tags are parameters, and the formula uses them as given. The definition is opaque, so satisfying the formula at a concrete environment does not evaluate its body; only the readings below unfold it.
 <!--zh-->
-**定义** (`tableAt`{.Agda}) 表公式把两个定义域条件与十条子句合取起来：`C`{.Agda} 的每个键都有条目，每个条目的键都在 `C`{.Agda} 中，每个条目都服从其构造子的子句。这些只是关于表本身的条件。键的集合、塔与标签是参数，公式把它们当作已给的东西来用。
+**定义** (`tableAt`{.Agda}) 表公式把两个定义域条件与十条子句合取起来：`C`{.Agda} 的每个键都有条目，每个条目的键都在 `C`{.Agda} 中，每个条目都服从其构造子的子句。这些只是关于表本身的条件。键的集合、塔与标签是参数，公式把它们当作已给的东西来用。该定义是不透明的，所以在具体环境中满足这条公式时不会求值其主体；只有下面的读法展开它。
 <!--ja-->
-**定義** (`tableAt`{.Agda}) 表の論理式は、二つの定義域の条件と十個の節を連言で結ぶ。すなわち、`C`{.Agda} のすべての鍵に項目があり、すべての項目の鍵は `C`{.Agda} にあり、すべての項目はその構成子の節に従う。これらは表だけについての条件である。鍵の集合、塔、タグは引数であり、論理式はそれらを与えられたものとして用いる。
+**定義** (`tableAt`{.Agda}) 表の論理式は、二つの定義域の条件と十個の節を連言で結ぶ。すなわち、`C`{.Agda} のすべての鍵に項目があり、すべての項目の鍵は `C`{.Agda} にあり、すべての項目はその構成子の節に従う。これらは表だけについての条件である。鍵の集合、塔、タグは引数であり、論理式はそれらを与えられたものとして用いる。この定義は不透明なので、具体的な環境で論理式を充足するときに本体は評価されない。それを展開するのは以下の読み方だけである。
 <!--/-->
 
 ```agda
-tableAt : ∀ {m} → Fin m → Fin m → Fin m → Fin m → (Fin 10 → Fin m) → Formula S m
-tableAt T w C E N = Clause.total T w C E N ∧̇ (Clause.onC T w C E N ∧̇ Clause.ten T w C E N)
+opaque
+  tableAt : ∀ {m} → Fin m → Fin m → Fin m → Fin m → (Fin 10 → Fin m) → Formula S m
+  tableAt T w C E N = Clause.total T w C E N ∧̇ (Clause.onC T w C E N ∧̇ Clause.ten T w C E N)
+```
+
+<!--en-->
+The readings below unfold the opaque definition of `tableAt`{.Agda}. They pass between a satisfaction of the table formula in an environment `γ`{.Agda} and the satisfactions of its three parts in `γ`{.Agda}: the totality `Clause.total`{.Agda}, the condition `Clause.onC`{.Agda} and the ten clauses `Clause.ten`{.Agda}. Here `_⊨_`{.Agda} is the satisfaction relation of the constructible universe, imported from `L.Constructible`{.Agda}.
+<!--zh-->
+下面的读法展开 `tableAt`{.Agda} 的不透明定义。它们在环境 `γ`{.Agda} 中表公式的满足与它的三部分在 `γ`{.Agda} 中的满足之间来回：全定义性 `Clause.total`{.Agda}、条件 `Clause.onC`{.Agda} 与十条子句 `Clause.ten`{.Agda}。这里的 `_⊨_`{.Agda} 是可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
+<!--ja-->
+以下の読み方は `tableAt`{.Agda} の不透明な定義を展開する。それらは、環境 `γ`{.Agda} での表の論理式の充足と、`γ`{.Agda} でのその三つの部分の充足の間を行き来する。三つの部分とは、全域性 `Clause.total`{.Agda}、条件 `Clause.onC`{.Agda}、十個の節 `Clause.ten`{.Agda} である。ここで `_⊨_`{.Agda} は構成可能宇宙の充足関係で、`L.Constructible`{.Agda} から取り込む。
+<!--/-->
+
+```agda
+opaque
+  unfolding tableAt
+```
+
+<!--en-->
+**Theorem** (`tableAt-out`{.Agda}) A satisfaction of `tableAt T w C E N`{.Agda} in an environment `γ`{.Agda} gives the satisfactions of its three parts in `γ`{.Agda}.
+<!--zh-->
+**定理** (`tableAt-out`{.Agda}) 环境 `γ`{.Agda} 中 `tableAt T w C E N`{.Agda} 的满足给出它的三部分在 `γ`{.Agda} 中的满足。
+<!--ja-->
+**定理** (`tableAt-out`{.Agda}) 環境 `γ`{.Agda} での `tableAt T w C E N`{.Agda} の充足は、`γ`{.Agda} でのその三つの部分の充足を与える。
+<!--/-->
+
+```agda
+  tableAt-out : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
+              → ⟨ γ ⊨ tableAt T w C E N ⟩♯
+              → ⟨ γ ⊨ Clause.total T w C E N ⟩♯
+              × (⟨ γ ⊨ Clause.onC T w C E N ⟩♯ × ⟨ γ ⊨ Clause.ten T w C E N ⟩♯)
+```
+
+<!--en-->
+**Proof** Satisfaction of a conjunction is the product of the satisfactions of its conjuncts, so the hypothesis already is the triple.
+<!--zh-->
+**证明** 合取的满足就是各合取项的满足之积，所以假设本身就是这个三元组。
+<!--ja-->
+**証明** 連言の充足は各連言項の充足の積なので、仮定がそのままこの三つ組である。
+<!--/-->
+
+```agda
+  tableAt-out T w C E N γ h = h
+```
+
+<!--en-->
+**Theorem** (`tableAt-in`{.Agda}) Conversely, satisfactions of the three parts in `γ`{.Agda} give a satisfaction of `tableAt T w C E N`{.Agda} in `γ`{.Agda}.
+<!--zh-->
+**定理** (`tableAt-in`{.Agda}) 反过来，三部分在 `γ`{.Agda} 中的满足给出 `γ`{.Agda} 中 `tableAt T w C E N`{.Agda} 的满足。
+<!--ja-->
+**定理** (`tableAt-in`{.Agda}) 逆に、`γ`{.Agda} での三つの部分の充足は、`γ`{.Agda} での `tableAt T w C E N`{.Agda} の充足を与える。
+<!--/-->
+
+```agda
+  tableAt-in : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
+             → ⟨ γ ⊨ Clause.total T w C E N ⟩♯
+             → ⟨ γ ⊨ Clause.onC T w C E N ⟩♯
+             → ⟨ γ ⊨ Clause.ten T w C E N ⟩♯
+             → ⟨ γ ⊨ tableAt T w C E N ⟩♯
+```
+
+<!--en-->
+**Proof** The triple of the three satisfactions is the satisfaction of the conjunction.
+<!--zh-->
+**证明** 三个满足组成的三元组就是合取的满足。
+<!--ja-->
+**証明** 三つの充足の三つ組が、そのまま連言の充足である。
+<!--/-->
+
+```agda
+  tableAt-in T w C E N γ ht ho hc = ht , (ho , hc)
 ```
 
 <!--en-->
@@ -581,21 +651,21 @@ tableAt T w C E N = Clause.total T w C E N ∧̇ (Clause.onC T w C E N ∧̇ Cla
 <!--/-->
 
 ```agda
-Δ₀-tableAt : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) → Δ₀ (tableAt T w C E N)
-Δ₀-tableAt T w C E N = checkΔ₀ (tableAt T w C E N) tt
+  Δ₀-tableAt : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) → Δ₀ (tableAt T w C E N)
+  Δ₀-tableAt T w C E N = checkΔ₀ (tableAt T w C E N) tt
 ```
 
 
 <!--en-->
 ## Recap
 
-The table formula `tableAt`{.Agda} conjoins the conditions `total`{.Agda} and `onC`{.Agda} on the domain of `T`{.Agda} with the ten clauses collected by `ten`{.Agda}. Each clause quantifies over the tower, the keys, the tagged codes and the table entries, and demands the relation of its constructor. These relations are built from the extensional description `extB`{.Agda}, the lookups `subAt`{.Agda} and `subSucAt`{.Agda} for subformulas, and `tmIs`{.Agda} for terms. The theorem `Δ₀-tableAt`{.Agda} shows that the whole description is bounded.
+The table formula `tableAt`{.Agda} conjoins the conditions `total`{.Agda} and `onC`{.Agda} on the domain of `T`{.Agda} with the ten clauses collected by `ten`{.Agda}. Each clause quantifies over the tower, the keys, the tagged codes and the table entries, and demands the relation of its constructor. These relations are built from the extensional description `extB`{.Agda}, the lookups `subAt`{.Agda} and `subSucAt`{.Agda} for subformulas, and `tmIs`{.Agda} for terms. The theorem `Δ₀-tableAt`{.Agda} shows that the whole description is bounded. The formula is opaque, and `tableAt-out`{.Agda} and `tableAt-in`{.Agda} read its satisfaction as the satisfactions of its three parts.
 <!--zh-->
 ## 小结
 
-表公式 `tableAt`{.Agda} 把关于 `T`{.Agda} 的定义域的条件 `total`{.Agda} 与 `onC`{.Agda}，同由 `ten`{.Agda} 收集的十条子句合取起来。每条子句对塔、键、带标签的码和表的条目量化，并要求其构造子的关系。这些关系由外延描述 `extB`{.Agda}、对子公式的查找 `subAt`{.Agda} 与 `subSucAt`{.Agda}，以及对词项的 `tmIs`{.Agda} 搭成。定理 `Δ₀-tableAt`{.Agda} 说明整个描述是有界的。
+表公式 `tableAt`{.Agda} 把关于 `T`{.Agda} 的定义域的条件 `total`{.Agda} 与 `onC`{.Agda}，同由 `ten`{.Agda} 收集的十条子句合取起来。每条子句对塔、键、带标签的码和表的条目量化，并要求其构造子的关系。这些关系由外延描述 `extB`{.Agda}、对子公式的查找 `subAt`{.Agda} 与 `subSucAt`{.Agda}，以及对词项的 `tmIs`{.Agda} 搭成。定理 `Δ₀-tableAt`{.Agda} 说明整个描述是有界的。这条公式是不透明的，`tableAt-out`{.Agda} 与 `tableAt-in`{.Agda} 把它的满足读作三部分的满足。
 <!--ja-->
 ## まとめ
 
-表の論理式 `tableAt`{.Agda} は、`T`{.Agda} の定義域についての条件 `total`{.Agda} と `onC`{.Agda} を、`ten`{.Agda} が集める十個の節と連言で結ぶ。各節は塔、鍵、タグ付きの符号、表の項目について量化し、その構成子の関係を要求する。これらの関係は、外延的記述 `extB`{.Agda}、部分論理式のための参照 `subAt`{.Agda} と `subSucAt`{.Agda}、項のための `tmIs`{.Agda} から組み立てられる。定理 `Δ₀-tableAt`{.Agda} は、記述全体が有界であることを示す。
+表の論理式 `tableAt`{.Agda} は、`T`{.Agda} の定義域についての条件 `total`{.Agda} と `onC`{.Agda} を、`ten`{.Agda} が集める十個の節と連言で結ぶ。各節は塔、鍵、タグ付きの符号、表の項目について量化し、その構成子の関係を要求する。これらの関係は、外延的記述 `extB`{.Agda}、部分論理式のための参照 `subAt`{.Agda} と `subSucAt`{.Agda}、項のための `tmIs`{.Agda} から組み立てられる。定理 `Δ₀-tableAt`{.Agda} は、記述全体が有界であることを示す。この論理式は不透明であり、`tableAt-out`{.Agda} と `tableAt-in`{.Agda} がその充足を三つの部分の充足として読む。
 <!--/-->

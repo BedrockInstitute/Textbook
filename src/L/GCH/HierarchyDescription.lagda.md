@@ -52,7 +52,8 @@ open import L.Coding.Model {ℓ} Ω♯r using ( container )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; down; suc-out; suc-in; sndEx; sndAll; bothAll; sndEx-out; sndAll-in; bothAll-in; fillSnd; useSnd; useBoth; sndS )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; shN )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower )
+open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module Tower )
+open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt )
 open import L.Hierarchy {ℓ} nr Ω♯r using ( hierL-spec; IsHier; hier-out; hier-in; Values; Entries )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module Cnt; erase-Δ₀; isOrd-at-p; Δ₀-isOrd-at-p; _⊨ₚ_ )
 open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
@@ -1634,16 +1635,16 @@ The formula `inner`{.Agda} conjoins the pinning of the numerals with the hierarc
 ```
 
 <!--en-->
-The formula is bounded. Once `inner`{.Agda}, `satAt`{.Agda} and `defAt`{.Agda} are unfolded, the decision procedure `checkΔ₀`{.Agda} verifies this by computation.
+The formula is bounded. Once `inner`{.Agda}, `satAt`{.Agda}, `defAt`{.Agda}, `towerAt`{.Agda} and `tableAt`{.Agda} are unfolded, the decision procedure `checkΔ₀`{.Agda} verifies this by computation.
 <!--zh-->
-这条公式是有界的。展开 `inner`{.Agda}、`satAt`{.Agda} 与 `defAt`{.Agda} 之后，判定过程 `checkΔ₀`{.Agda} 通过计算验证这一点。
+这条公式是有界的。展开 `inner`{.Agda}、`satAt`{.Agda}、`defAt`{.Agda}、`towerAt`{.Agda} 与 `tableAt`{.Agda} 之后，判定过程 `checkΔ₀`{.Agda} 通过计算验证这一点。
 <!--ja-->
-この論理式は有界である。`inner`{.Agda}、`satAt`{.Agda}、`defAt`{.Agda} を展開すると、判定手続き `checkΔ₀`{.Agda} が計算によってこれを検証する。
+この論理式は有界である。`inner`{.Agda}、`satAt`{.Agda}、`defAt`{.Agda}、`towerAt`{.Agda}、`tableAt`{.Agda} を展開すると、判定手続き `checkΔ₀`{.Agda} が計算によってこれを検証する。
 <!--/-->
 
 ```agda
   opaque
-    unfolding inner satAt defAt
+    unfolding inner satAt defAt towerAt tableAt
     Δ₀-inner : Δ₀ inner
     Δ₀-inner = checkΔ₀ inner tt
 ```
@@ -1777,16 +1778,16 @@ Each wrapping preserves boundedness, so `three`{.Agda} is bounded.
 ```
 
 <!--en-->
-The formula `three`{.Agda} mentions no constants, since its quantifiers bind variables only. The count of constants is zero by computation.
+The formula `three`{.Agda} mentions no constants, since its quantifiers bind variables only. With the same definitions unfolded as for `Δ₀-inner`{.Agda}, the count of constants is zero by computation.
 <!--zh-->
-公式 `three`{.Agda} 不含常元，因为它的量词只约束变元。常元的个数通过计算为零。
+公式 `three`{.Agda} 不含常元，因为它的量词只约束变元。在与 `Δ₀-inner`{.Agda} 相同的展开之下，常元的个数通过计算为零。
 <!--ja-->
-論理式 `three`{.Agda} は定数に言及しない。その量化子は変数しか束縛しないからである。定数の個数が零であることは、計算によって分かる。
+論理式 `three`{.Agda} は定数に言及しない。その量化子は変数しか束縛しないからである。`Δ₀-inner`{.Agda} と同じ定義を展開すると、定数の個数が零であることは計算によって分かる。
 <!--/-->
 
 ```agda
   opaque
-    unfolding inner satAt defAt
+    unfolding inner satAt defAt towerAt tableAt
     count-three : countFo three ≡ 0
     count-three = refl
 ```

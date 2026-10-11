@@ -549,11 +549,91 @@ towerDown E w N0 =
 <!--/-->
 
 ```agda
-towerAt : ∀ {m} → Fin m → Fin m → Fin m → Formula S m
-towerAt E w N0 =
-    ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0))
-  ∧̇ ( ∀̇∈ (var E) (bothAll i0 (towerUp E w))
-    ∧̇ ∀̇∈ (var E) (bothAll i0 (towerDown E w N0)) )
+opaque
+  towerAt : ∀ {m} → Fin m → Fin m → Fin m → Formula S m
+```
+
+<!--en-->
+The definition is opaque, so satisfying the formula at a concrete environment does not evaluate its body; only the readings below unfold it.
+<!--zh-->
+该定义是不透明的，所以在具体环境中满足这条公式时不会求值其主体；只有下面的读法展开它。
+<!--ja-->
+この定義は不透明なので、具体的な環境で論理式を充足するときに本体は評価されない。それを展開するのは以下の読み方だけである。
+<!--/-->
+
+```agda
+  towerAt E w N0 =
+      ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0))
+    ∧̇ ( ∀̇∈ (var E) (bothAll i0 (towerUp E w))
+      ∧̇ ∀̇∈ (var E) (bothAll i0 (towerDown E w N0)) )
+```
+
+<!--en-->
+The readings below unfold the opaque definition of `towerAt`{.Agda}. They state the three conditions as they are used later: the base clause, the upward clause and the downward clause, each a satisfaction in the same environment.
+<!--zh-->
+下面的读法展开 `towerAt`{.Agda} 的不透明定义。它们按后面使用的形式陈述三个条件：基子句、向上子句与向下子句，每一个都是同一环境中的满足关系。
+<!--ja-->
+以下の読み方は `towerAt`{.Agda} の不透明な定義を展開する。それらは三つの条件を後で使われる形で述べる。基底の節、上向きの節、下向きの節であり、どれも同じ環境での充足である。
+<!--/-->
+
+```agda
+opaque
+  unfolding towerAt
+```
+
+<!--en-->
+**Theorem** (`towerAt-out`{.Agda}) A satisfaction of `towerAt E w N0`{.Agda} in an environment `γ`{.Agda} gives the three clauses in `γ`{.Agda}: the base clause, the upward clause and the downward clause.
+<!--zh-->
+**定理** (`towerAt-out`{.Agda}) 环境 `γ`{.Agda} 中 `towerAt E w N0`{.Agda} 的满足给出 `γ`{.Agda} 中的三个子句：基子句、向上子句与向下子句。
+<!--ja-->
+**定理** (`towerAt-out`{.Agda}) 環境 `γ`{.Agda} での `towerAt E w N0`{.Agda} の充足は、`γ`{.Agda} での三つの節、すなわち基底の節、上向きの節、下向きの節を与える。
+<!--/-->
+
+```agda
+  towerAt-out : ∀ {m} (E w N0 : Fin m) (γ : Vec S m) → ⟨ γ ⊨ towerAt E w N0 ⟩♯
+              → ⟨ γ ⊨ ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0)) ⟩♯
+              × (⟨ γ ⊨ ∀̇∈ (var E) (bothAll i0 (towerUp E w)) ⟩♯
+              × ⟨ γ ⊨ ∀̇∈ (var E) (bothAll i0 (towerDown E w N0)) ⟩♯)
+```
+
+<!--en-->
+**Proof** Satisfaction of a conjunction is the product of the satisfactions of its conjuncts, so the hypothesis already is the triple.
+<!--zh-->
+**证明** 合取的满足就是各合取项的满足之积，所以假设本身就是这个三元组。
+<!--ja-->
+**証明** 連言の充足は各連言項の充足の積なので、仮定がそのままこの三つ組である。
+<!--/-->
+
+```agda
+  towerAt-out E w N0 γ h = h
+```
+
+<!--en-->
+**Theorem** (`towerAt-in`{.Agda}) Conversely, the three clauses in an environment `γ`{.Agda} give a satisfaction of `towerAt E w N0`{.Agda} in `γ`{.Agda}.
+<!--zh-->
+**定理** (`towerAt-in`{.Agda}) 反过来，环境 `γ`{.Agda} 中的三个子句给出 `γ`{.Agda} 中 `towerAt E w N0`{.Agda} 的满足。
+<!--ja-->
+**定理** (`towerAt-in`{.Agda}) 逆に、環境 `γ`{.Agda} での三つの節は、`γ`{.Agda} での `towerAt E w N0`{.Agda} の充足を与える。
+<!--/-->
+
+```agda
+  towerAt-in : ∀ {m} (E w N0 : Fin m) (γ : Vec S m)
+             → ⟨ γ ⊨ ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0)) ⟩♯
+             → ⟨ γ ⊨ ∀̇∈ (var E) (bothAll i0 (towerUp E w)) ⟩♯
+             → ⟨ γ ⊨ ∀̇∈ (var E) (bothAll i0 (towerDown E w N0)) ⟩♯
+             → ⟨ γ ⊨ towerAt E w N0 ⟩♯
+```
+
+<!--en-->
+**Proof** The triple of the three clauses is the satisfaction of the conjunction.
+<!--zh-->
+**证明** 三个子句组成的三元组就是合取的满足。
+<!--ja-->
+**証明** 三つの節の三つ組が、そのまま連言の充足である。
+<!--/-->
+
+```agda
+  towerAt-in E w N0 γ hb hu hd = hb , (hu , hd)
 ```
 
 <!--en-->
@@ -565,8 +645,8 @@ towerAt E w N0 =
 <!--/-->
 
 ```agda
-Δ₀-towerAt : ∀ {m} (E w N0 : Fin m) → Δ₀ (towerAt E w N0)
-Δ₀-towerAt E w N0 = checkΔ₀ (towerAt E w N0) tt
+  Δ₀-towerAt : ∀ {m} (E w N0 : Fin m) → Δ₀ (towerAt E w N0)
+  Δ₀-towerAt E w N0 = checkΔ₀ (towerAt E w N0) tt
 ```
 
 <!--en-->
@@ -1273,20 +1353,20 @@ module TowerRead {m : ℕ} (E w N0 : Fin m) (γ : Vec S m) (W : S)
 <div class="submodule-fold-content">
 
 <!--en-->
-We abbreviate the set at the position `E`{.Agda} by `Ev`{.Agda}, and name the three conjuncts of the hypothesis `h`{.Agda}: the base clause `hbase`{.Agda}, the upward clause `hup`{.Agda}, and the downward clause `hdown`{.Agda}.
+We abbreviate the set at the position `E`{.Agda} by `Ev`{.Agda}, and name the three conjuncts of the hypothesis `h`{.Agda}, which `towerAt-out`{.Agda} reads off: the base clause `hbase`{.Agda}, the upward clause `hup`{.Agda}, and the downward clause `hdown`{.Agda}.
 <!--zh-->
-我们把位置 `E`{.Agda} 处的集合简记为 `Ev`{.Agda}，并为假设 `h`{.Agda} 的三个合取项命名：基子句 `hbase`{.Agda}、向上子句 `hup`{.Agda} 与向下子句 `hdown`{.Agda}。
+我们把位置 `E`{.Agda} 处的集合简记为 `Ev`{.Agda}，并为假设 `h`{.Agda} 的三个合取项命名，它们由 `towerAt-out`{.Agda} 读出：基子句 `hbase`{.Agda}、向上子句 `hup`{.Agda} 与向下子句 `hdown`{.Agda}。
 <!--ja-->
-位置 `E`{.Agda} の集合を `Ev`{.Agda} と略記し、仮定 `h`{.Agda} の三つの連言項に名前を付ける。基底の節 `hbase`{.Agda}、上向きの節 `hup`{.Agda}、下向きの節 `hdown`{.Agda} である。
+位置 `E`{.Agda} の集合を `Ev`{.Agda} と略記し、仮定 `h`{.Agda} の三つの連言項に名前を付ける。それらは `towerAt-out`{.Agda} で読み出す。基底の節 `hbase`{.Agda}、上向きの節 `hup`{.Agda}、下向きの節 `hdown`{.Agda} である。
 <!--/-->
 
 ```agda
   private
     Ev = (lookup E γ) .fst
 
-    hbase = h .fst
-    hup = h .snd .fst
-    hdown = h .snd .snd
+    hbase = towerAt-out E w N0 γ h .fst
+    hup = towerAt-out E w N0 γ h .snd .fst
+    hdown = towerAt-out E w N0 γ h .snd .snd
 ```
 
 <!--en-->
@@ -1611,16 +1691,16 @@ Conversely, every member of `E`{.Agda} is merely a standard entry, by `tower-out
 ```
 
 <!--en-->
-**Theorem** (`holds`{.Agda}) Under these hypotheses the environment satisfies `towerAt E w N0`{.Agda}. The satisfaction is the triple of the base clause, the upward clause and the downward clause, which we prove separately as `hbase`{.Agda}, `hup`{.Agda} and `hdown`{.Agda}.
+**Theorem** (`holds`{.Agda}) Under these hypotheses the environment satisfies `towerAt E w N0`{.Agda}. The satisfaction is the triple of the base clause, the upward clause and the downward clause, which we prove separately as `hbase`{.Agda}, `hup`{.Agda} and `hdown`{.Agda} and combine by `towerAt-in`{.Agda}.
 <!--zh-->
-**定理** (`holds`{.Agda}) 在这些假设下，环境满足 `towerAt E w N0`{.Agda}。满足关系是基子句、向上子句与向下子句的三元组，我们分别证明为 `hbase`{.Agda}、`hup`{.Agda} 与 `hdown`{.Agda}。
+**定理** (`holds`{.Agda}) 在这些假设下，环境满足 `towerAt E w N0`{.Agda}。满足关系是基子句、向上子句与向下子句的三元组，我们分别证明为 `hbase`{.Agda}、`hup`{.Agda} 与 `hdown`{.Agda}，再由 `towerAt-in`{.Agda} 合成。
 <!--ja-->
-**定理** (`holds`{.Agda}) これらの仮定のもとで、環境は `towerAt E w N0`{.Agda} を満たす。充足は、基底の節、上向きの節、下向きの節の三つ組であり、それらを `hbase`{.Agda}、`hup`{.Agda}、`hdown`{.Agda} として別々に証明する。
+**定理** (`holds`{.Agda}) これらの仮定のもとで、環境は `towerAt E w N0`{.Agda} を満たす。充足は、基底の節、上向きの節、下向きの節の三つ組であり、それらを `hbase`{.Agda}、`hup`{.Agda}、`hdown`{.Agda} として別々に証明し、`towerAt-in`{.Agda} で合わせる。
 <!--/-->
 
 ```agda
   holds : ⟨ γ ⊨ towerAt E w N0 ⟩♯
-  holds = hbase , (hup , hdown)
+  holds = towerAt-in E w N0 γ hbase hup hdown
     where
 ```
 

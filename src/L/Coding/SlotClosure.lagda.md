@@ -38,7 +38,7 @@ open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ; prʟ-fst )
 open import L.Coding.Closure {ℓ} Ω♯r
-  using ( closedAt; binSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt )
+  using ( closedAt; closedAt-in; binSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.SatisfactionTable {ℓ} nr Ω♯r
   using ( keyʟ; keyʟ-shape; slot; satTable; slot-inv; module Parts )
@@ -499,17 +499,17 @@ The bounded existential is the instance with the constructor `∃̇∈`{.Agda}.
 ```
 
 <!--en-->
-**Theorem** (`slotClosed`{.Agda}) The slot of `φ`{.Agda} satisfies `closedAt`{.Agda}. The formula `closedAt`{.Agda} is the conjunction of its seven clauses, in the order of the tags, and the conjunction is proved by the seven instances above. Satisfying `closedAt`{.Agda} is equivalent to closure of the slot under the keys of immediate subformulas, which is the closure premise that a recursion over these keys needs.
+**Theorem** (`slotClosed`{.Agda}) The slot of `φ`{.Agda} satisfies `closedAt`{.Agda}. The formula `closedAt`{.Agda} is the conjunction of its seven clauses, in the order of the tags, and the conjunction is proved by the seven instances above, which `closedAt-in`{.Agda} turns into a satisfaction of `closedAt`{.Agda}. Satisfying `closedAt`{.Agda} is equivalent to closure of the slot under the keys of immediate subformulas, which is the closure premise that a recursion over these keys needs.
 <!--zh-->
-**定理** (`slotClosed`{.Agda}) `φ`{.Agda} 的槽位满足 `closedAt`{.Agda}。公式 `closedAt`{.Agda} 是它的七条子句按标签顺序的合取，这个合取由上面的七个实例证明。满足 `closedAt`{.Agda} 等价于槽位对直接子公式的键封闭，这正是在这些键上做递归所需的封闭性前提。
+**定理** (`slotClosed`{.Agda}) `φ`{.Agda} 的槽位满足 `closedAt`{.Agda}。公式 `closedAt`{.Agda} 是它的七条子句按标签顺序的合取，这个合取由上面的七个实例证明，`closedAt-in`{.Agda} 再把它变成 `closedAt`{.Agda} 的满足。满足 `closedAt`{.Agda} 等价于槽位对直接子公式的键封闭，这正是在这些键上做递归所需的封闭性前提。
 <!--ja-->
-**定理** (`slotClosed`{.Agda}) `φ`{.Agda} のスロットは `closedAt`{.Agda} を満たす。論理式 `closedAt`{.Agda} は七つの節のタグの順の連言であり、その連言は上の七つの具体例で証明される。`closedAt`{.Agda} を満たすことは、スロットが直接の部分式の鍵について閉じていることと同値であり、これはこれらの鍵の上の再帰が必要とする閉包の前提である。
+**定理** (`slotClosed`{.Agda}) `φ`{.Agda} のスロットは `closedAt`{.Agda} を満たす。論理式 `closedAt`{.Agda} は七つの節のタグの順の連言であり、その連言は上の七つの具体例で証明され、`closedAt-in`{.Agda} がそれを `closedAt`{.Agda} の充足に変える。`closedAt`{.Agda} を満たすことは、スロットが直接の部分式の鍵について閉じていることと同値であり、これはこれらの鍵の上の再帰が必要とする閉包の前提である。
 <!--/-->
 
 ```agda
     slotClosed : ⟨ δ ⊨ closedAt Ci ⟩♯
-    slotClosed = andC , (orC , (impC
-               , (exC , (allC , (allInC , exInC)))))
+    slotClosed = closedAt-in Ci δ (andC , (orC , (impC
+               , (exC , (allC , (allInC , exInC))))))
 ```
 
 </div>

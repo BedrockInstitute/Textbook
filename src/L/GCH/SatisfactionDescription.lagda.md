@@ -46,7 +46,7 @@ open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; codesAt )
 open import L.Coding.CodeDomainAdequacy {ℓ} nr Ω♯r
   using ( module CodesSound; module CodesComplete; module CodesHolds )
 open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module Tower; module TowerRead; module TowerHolds )
-open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt )
+open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt; tableAt-out )
 open import L.Coding.SatisfactionClauseSemantics {ℓ} nr Ω♯r using ( module Frame; module Bridge )
 open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
 ```
@@ -165,16 +165,16 @@ Two more modules put the machinery of the preceding chapters at these positions.
 ```
 
 <!--en-->
-The table description is a conjunction of totality, the on-domain condition and the ten clauses. Totality says that every key in the set of keys has an entry, and the on-domain condition says that every entry has its key in the set of keys. The two conditions are named `hTot`{.Agda} and `hOn`{.Agda}, and the clauses stay inside `SC`{.Agda}.
+The table description is a conjunction of totality, the on-domain condition and the ten clauses. Totality says that every key in the set of keys has an entry, and the on-domain condition says that every entry has its key in the set of keys. The reading `tableAt-out`{.Agda} takes the conjunction apart. The two conditions are named `hTot`{.Agda} and `hOn`{.Agda}, and the clauses stay inside `SC`{.Agda}.
 <!--zh-->
-表的描述是全定义性、定义域条件与十条子句的合取。全定义性说键集中的每个键都有条目，定义域条件说每个条目的键都在键集中。这两个条件分别命名为 `hTot`{.Agda} 与 `hOn`{.Agda}，子句则留在 `SC`{.Agda} 之内。
+表的描述是全定义性、定义域条件与十条子句的合取。全定义性说键集中的每个键都有条目，定义域条件说每个条目的键都在键集中。读法 `tableAt-out`{.Agda} 把合取拆开。这两个条件分别命名为 `hTot`{.Agda} 与 `hOn`{.Agda}，子句则留在 `SC`{.Agda} 之内。
 <!--ja-->
-表の記述は、全域性、定義域の条件、十個の節の連言である。全域性は鍵の集合の各鍵に項目があることを述べ、定義域の条件は各項目の鍵が鍵の集合にあることを述べる。この二つの条件を `hTot`{.Agda}、`hOn`{.Agda} と名付け、節は `SC`{.Agda} の中に留める。
+表の記述は、全域性、定義域の条件、十個の節の連言である。全域性は鍵の集合の各鍵に項目があることを述べ、定義域の条件は各項目の鍵が鍵の集合にあることを述べる。読み方 `tableAt-out`{.Agda} が連言を分解する。この二つの条件を `hTot`{.Agda}、`hOn`{.Agda} と名付け、節は `SC`{.Agda} の中に留める。
 <!--/-->
 
 ```agda
-    hTot = hT .fst
-    hOn = hT .snd .fst
+    hTot = tableAt-out T w C E N γ hT .fst
+    hOn = tableAt-out T w C E N γ hT .snd .fst
 ```
 
 <!--en-->
