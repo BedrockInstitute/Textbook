@@ -393,15 +393,15 @@ module _ {k : ℕ} (C ar r : Fin k) (δ : Vec S k) where
 <!--en-->
 **Lemma** (`keyUp-out`{.Agda}) If `keyUp C ar r`{.Agda} is satisfied, the key of the successor arity with code `R`{.Agda} belongs to `Cv`{.Agda}.
 
-**Proof** The goal is a membership, hence a null proposition, so `recΩ`{.Agda} eliminates the three sheaf existentials of the formula one after another. The first gives a member `c'`{.Agda} of the candidate set together with the satisfaction of the rest, the second a container `s`{.Agda} in `c'`{.Agda}, and the third a coordinate `ar'`{.Agda} in `s`{.Agda}, together with the two atoms.
+**Proof** The goal is a membership, hence a null proposition, so `recΩ`{.Agda} eliminates the three sheaf existentials of the formula one after another. The first gives a member `c'`{.Agda} of the candidate set together with the satisfaction of the rest, the second a container `s`{.Agda} in `c'`{.Agda}, and the third a coordinate `ar₊`{.Agda} in `s`{.Agda}, together with the two atoms.
 <!--zh-->
 **引理** (`keyUp-out`{.Agda}) 若 `keyUp C ar r`{.Agda} 被满足，则后继元数处、以 `R`{.Agda} 为码的键属于 `Cv`{.Agda}。
 
-**证明** 目标是成员关系，因而是零化命题，所以用 `recΩ`{.Agda} 依次消去公式中的三个层化存在量化。第一个给出候选集合的一个成员 `c'`{.Agda} 以及其余部分的满足关系，第二个给出 `c'`{.Agda} 中的一个容器 `s`{.Agda}，第三个给出 `s`{.Agda} 中的一个坐标 `ar'`{.Agda} 以及两个原子。
+**证明** 目标是成员关系，因而是零化命题，所以用 `recΩ`{.Agda} 依次消去公式中的三个层化存在量化。第一个给出候选集合的一个成员 `c'`{.Agda} 以及其余部分的满足关系，第二个给出 `c'`{.Agda} 中的一个容器 `s`{.Agda}，第三个给出 `s`{.Agda} 中的一个坐标 `ar₊`{.Agda} 以及两个原子。
 <!--ja-->
 **補題** (`keyUp-out`{.Agda}) `keyUp C ar r`{.Agda} が充足されるなら、後者のアリティで符号が `R`{.Agda} の鍵は `Cv`{.Agda} に属する。
 
-**証明** 目標は所属であり、したがって零化命題なので、`recΩ`{.Agda} が論理式の三つの層化存在量化を順に除去する。一つ目は候補の集合の要素 `c'`{.Agda} と残りの充足を与え、二つ目は `c'`{.Agda} の中の容器 `s`{.Agda} を、三つ目は `s`{.Agda} の中の座標 `ar'`{.Agda} と二つの原子を与える。
+**証明** 目標は所属であり、したがって零化命題なので、`recΩ`{.Agda} が論理式の三つの層化存在量化を順に除去する。一つ目は候補の集合の要素 `c'`{.Agda} と残りの充足を与え、二つ目は `c'`{.Agda} の中の容器 `s`{.Agda} を、三つ目は `s`{.Agda} の中の座標 `ar₊`{.Agda} と二つの原子を与える。
 <!--/-->
 
 ```agda
@@ -412,18 +412,18 @@ module _ {k : ℕ} (C ar r : Fin k) (δ : Vec S k) where
 ```
 
 <!--en-->
-In the innermost body, `pr-out`{.Agda} turns the pair atom into the equation of `c'`{.Agda} with the pair of `ar'`{.Agda} and `R`{.Agda}, and `suc-out`{.Agda} turns the successor atom into the equation of `ar'`{.Agda} with the successor of `A`{.Agda}. Transport of the membership `c'∈`{.Agda} along these two equations is the conclusion.
+In the innermost body, `pr-out`{.Agda} turns the pair atom into the equation of `c'`{.Agda} with the pair of `ar₊`{.Agda} and `R`{.Agda}, and `suc-out`{.Agda} turns the successor atom into the equation of `ar₊`{.Agda} with the successor of `A`{.Agda}. Transport of the membership `c'∈`{.Agda} along these two equations is the conclusion.
 <!--zh-->
-在最内层的主体中，`pr-out`{.Agda} 把对原子变成 `c'`{.Agda} 等于 `ar'`{.Agda} 与 `R`{.Agda} 的有序对这一等式，`suc-out`{.Agda} 把后继原子变成 `ar'`{.Agda} 等于 `A`{.Agda} 的后继这一等式。把成员关系 `c'∈`{.Agda} 沿这两个等式传输，就是结论。
+在最内层的主体中，`pr-out`{.Agda} 把对原子变成 `c'`{.Agda} 等于 `ar₊`{.Agda} 与 `R`{.Agda} 的有序对这一等式，`suc-out`{.Agda} 把后继原子变成 `ar₊`{.Agda} 等于 `A`{.Agda} 的后继这一等式。把成员关系 `c'∈`{.Agda} 沿这两个等式传输，就是结论。
 <!--ja-->
-最も内側の本体では、`pr-out`{.Agda} が対原子を `c'`{.Agda} が `ar'`{.Agda} と `R`{.Agda} の順序対に等しいという等式に変え、`suc-out`{.Agda} が後者の原子を `ar'`{.Agda} が `A`{.Agda} の後者に等しいという等式に変える。所属 `c'∈`{.Agda} をこの二つの等式に沿って輸送したものが結論である。
+最も内側の本体では、`pr-out`{.Agda} が対原子を `c'`{.Agda} が `ar₊`{.Agda} と `R`{.Agda} の順序対に等しいという等式に変え、`suc-out`{.Agda} が後者の原子を `ar₊`{.Agda} が `A`{.Agda} の後者に等しいという等式に変える。所属 `c'∈`{.Agda} をこの二つの等式に沿って輸送したものが結論である。
 <!--/-->
 
 ```agda
-        (λ { (ar' , (ar'∈ , (e , hs))) →
+        (λ { (ar₊ , (ar₊∈ , (e , hs))) →
           subst (λ u → u ∈ᵗ (lookup C δ) .fst)
-            (pr-out i2 i0 (sh 3 r) (ar' ∷ s ∷ c' ∷ δ) e
-             ∙ cong (λ a → pr a ((lookup r δ) .fst)) (suc-out (sh 3 ar) i0 (ar' ∷ s ∷ c' ∷ δ) hs))
+            (pr-out i2 i0 (sh 3 r) (ar₊ ∷ s ∷ c' ∷ δ) e
+             ∙ cong (λ a → pr a ((lookup r δ) .fst)) (suc-out (sh 3 ar) i0 (ar₊ ∷ s ∷ c' ∷ δ) hs))
             c'∈ })
 ```
 
@@ -456,26 +456,26 @@ The remaining arguments feed the inner existentials to the eliminators: `h'`{.Ag
 
 ```agda
   keyUp-in : pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst → ⟨ δ ⊨ keyUp C ar r ⟩♯
-  keyUp-in h = ∣ c' , (h , ∣ c .fst , (c .snd .fst , ∣ ar' , (c .snd .snd .fst
-    , ( pr-in i2 i0 (sh 3 r) (ar' ∷ c .fst ∷ c' ∷ δ) (sym (cong (λ a → pr a ((lookup r δ) .fst)) (sucʟ-fst (lookup ar δ))))
-      , suc-in (sh 3 ar) i0 (ar' ∷ c .fst ∷ c' ∷ δ) (sucʟ-fst (lookup ar δ)) )) ∣♯) ∣♯) ∣♯
+  keyUp-in h = ∣ c' , (h , ∣ c .fst , (c .snd .fst , ∣ ar₊ , (c .snd .snd .fst
+    , ( pr-in i2 i0 (sh 3 r) (ar₊ ∷ c .fst ∷ c' ∷ δ) (sym (cong (λ a → pr a ((lookup r δ) .fst)) (sucʟ-fst (lookup ar δ))))
+      , suc-in (sh 3 ar) i0 (ar₊ ∷ c .fst ∷ c' ∷ δ) (sucʟ-fst (lookup ar δ)) )) ∣♯) ∣♯) ∣♯
     where
 ```
 
 <!--en-->
-The three local definitions name these witnesses. The successor `ar'`{.Agda} is `sucʟ`{.Agda} applied to the arity, the key `c'`{.Agda} is the given membership presented as an element of `S`{.Agda}, and the container `c`{.Agda} comes from `container`{.Agda}, with the equation `sucʟ-fst`{.Agda} giving the underlying set of the successor.
+The three local definitions name these witnesses. The successor `ar₊`{.Agda} is `sucʟ`{.Agda} applied to the arity, the key `c'`{.Agda} is the given membership presented as an element of `S`{.Agda}, and the container `c`{.Agda} comes from `container`{.Agda}, with the equation `sucʟ-fst`{.Agda} giving the underlying set of the successor.
 <!--zh-->
-三个局部定义为这些见证命名。后继 `ar'`{.Agda} 是对元数作用 `sucʟ`{.Agda}，键 `c'`{.Agda} 是被呈现为 `S`{.Agda} 元素的那个成员关系证明，容器 `c`{.Agda} 来自 `container`{.Agda}，等式 `sucʟ-fst`{.Agda} 给出后继的底层集合。
+三个局部定义为这些见证命名。后继 `ar₊`{.Agda} 是对元数作用 `sucʟ`{.Agda}，键 `c'`{.Agda} 是被呈现为 `S`{.Agda} 元素的那个成员关系证明，容器 `c`{.Agda} 来自 `container`{.Agda}，等式 `sucʟ-fst`{.Agda} 给出后继的底层集合。
 <!--ja-->
-三つの局所定義がこれらの証人に名前を与える。後者 `ar'`{.Agda} はアリティに `sucʟ`{.Agda} を適用したもの、鍵 `c'`{.Agda} は与えられた所属を `S`{.Agda} の要素として提示したもの、容器 `c`{.Agda} は `container`{.Agda} から得られ、等式 `sucʟ-fst`{.Agda} が後者の基礎となる集合を与える。
+三つの局所定義がこれらの証人に名前を与える。後者 `ar₊`{.Agda} はアリティに `sucʟ`{.Agda} を適用したもの、鍵 `c'`{.Agda} は与えられた所属を `S`{.Agda} の要素として提示したもの、容器 `c`{.Agda} は `container`{.Agda} から得られ、等式 `sucʟ-fst`{.Agda} が後者の基礎となる集合を与える。
 <!--/-->
 
 ```agda
-    ar' : S
-    ar' = sucʟ (lookup ar δ)
+    ar₊ : S
+    ar₊ = sucʟ (lookup ar δ)
     c' : S
     c' = down (lookup C δ) (pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst)) h
-    c = container c' ar' (lookup r δ) (cong (λ a → pr a ((lookup r δ) .fst)) (sym (sucʟ-fst (lookup ar δ))))
+    c = container c' ar₊ (lookup r δ) (cong (λ a → pr a ((lookup r δ) .fst)) (sym (sucʟ-fst (lookup ar δ))))
 ```
 </div>
 </details>
@@ -1720,18 +1720,18 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 ```
 
 <!--en-->
-**Lemma** (`quClose-out`{.Agda}) The unbounded quantifier clause goes from a body to the quantifier. If it is satisfied, then for every member `c₁`{.Agda} of `Cv`{.Agda} that is a key `(ar' , a)`{.Agda} whose arity `ar'`{.Agda} is the successor of `A`{.Agda}, the quantifier key of the arity `A`{.Agda}, the tag numeral of `k`{.Agda} and the payload `a`{.Agda} belongs to `Cv`{.Agda}.
+**Lemma** (`quClose-out`{.Agda}) The unbounded quantifier clause goes from a body to the quantifier. If it is satisfied, then for every member `c₁`{.Agda} of `Cv`{.Agda} that is a key `(ar₊ , a)`{.Agda} whose arity `ar₊`{.Agda} is the successor of `A`{.Agda}, the quantifier key of the arity `A`{.Agda}, the tag numeral of `k`{.Agda} and the payload `a`{.Agda} belongs to `Cv`{.Agda}.
 <!--zh-->
-**引理** (`quClose-out`{.Agda}) 无界量词子句从主体走向量词。若它被满足，则对 `Cv`{.Agda} 的每个成员 `c₁`{.Agda}，只要它是键 `(ar' , a)`{.Agda} 且元数 `ar'`{.Agda} 是 `A`{.Agda} 的后继，那么元数为 `A`{.Agda}、标签为 `k`{.Agda} 的数码、载荷为 `a`{.Agda} 的量词键就属于 `Cv`{.Agda}。
+**引理** (`quClose-out`{.Agda}) 无界量词子句从主体走向量词。若它被满足，则对 `Cv`{.Agda} 的每个成员 `c₁`{.Agda}，只要它是键 `(ar₊ , a)`{.Agda} 且元数 `ar₊`{.Agda} 是 `A`{.Agda} 的后继，那么元数为 `A`{.Agda}、标签为 `k`{.Agda} 的数码、载荷为 `a`{.Agda} 的量词键就属于 `Cv`{.Agda}。
 <!--ja-->
-**補題** (`quClose-out`{.Agda}) 非有界量化子の節は、本体から量化子へ進む。それが充足されるなら、`Cv`{.Agda} の各要素 `c₁`{.Agda} が鍵 `(ar' , a)`{.Agda} であり、そのアリティ `ar'`{.Agda} が `A`{.Agda} の後者であるとき、アリティ `A`{.Agda}、`k`{.Agda} のタグの数項、ペイロード `a`{.Agda} の量化子の鍵が `Cv`{.Agda} に属する。
+**補題** (`quClose-out`{.Agda}) 非有界量化子の節は、本体から量化子へ進む。それが充足されるなら、`Cv`{.Agda} の各要素 `c₁`{.Agda} が鍵 `(ar₊ , a)`{.Agda} であり、そのアリティ `ar₊`{.Agda} が `A`{.Agda} の後者であるとき、アリティ `A`{.Agda}、`k`{.Agda} のタグの数項、ペイロード `a`{.Agda} の量化子の鍵が `Cv`{.Agda} に属する。
 <!--/-->
 
 ```agda
   quClose-out : (k : Fin 10) → ⟨ δ ⊨ Cl.quClose k ⟩♯
-              → (c₁ ar' a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar' .fst) (a .fst) → ar' .fst ≡ sucV A
+              → (c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
               → pr A (pr (# (toℕ k)) (a .fst)) ∈ᵗ Cv
-  quClose-out k h c₁ ar' a c₁∈ e₁ es =
+  quClose-out k h c₁ ar₊ a c₁∈ e₁ es =
     subst (λ u → u ∈ᵗ Cv) (cong (pr A) (cong (λ v → pr v (a .fst)) (tg k)))
 ```
 
@@ -1745,22 +1745,22 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 
 ```agda
       (unKey-out (sh 8 C) i5 (sh 8 (N k)) i0 δ8
-        (useBoth i0 (c₁ ∷ δ) ar' a e₁ (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (h c₁ c₁∈)
+        (useBoth i0 (c₁ ∷ δ) ar₊ a e₁ (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (h c₁ c₁∈)
           (suc-in i5 i1 δ8 es)))
     where
     δ8 : Vec S (8 + m)
 ```
 
 <!--en-->
-The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda}, their container and the member `c₁`{.Agda} in the order in which the formula reads them.
+The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar₊`{.Agda}, their container and the member `c₁`{.Agda} in the order in which the formula reads them.
 <!--zh-->
-环境 `δ8`{.Agda} 按公式读取的顺序，打包了码 `a`{.Agda}、元数 `ar'`{.Agda}、二者的容器以及成员 `c₁`{.Agda}。
+环境 `δ8`{.Agda} 按公式读取的顺序，打包了码 `a`{.Agda}、元数 `ar₊`{.Agda}、二者的容器以及成员 `c₁`{.Agda}。
 <!--ja-->
-環境 `δ8`{.Agda} は、符号 `a`{.Agda}、アリティ `ar'`{.Agda}、その二つの容器、要素 `c₁`{.Agda} を、論理式が読む順にまとめる。
+環境 `δ8`{.Agda} は、符号 `a`{.Agda}、アリティ `ar₊`{.Agda}、その二つの容器、要素 `c₁`{.Agda} を、論理式が読む順にまとめる。
 <!--/-->
 
 ```agda
-    δ8 = a ∷ ar' ∷ container c₁ ar' a e₁ .fst ∷ c₁ ∷ δ
+    δ8 = a ∷ ar₊ ∷ container c₁ ar₊ a e₁ .fst ∷ c₁ ∷ δ
 ```
 
 <!--en-->
@@ -1773,10 +1773,10 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda
 
 ```agda
   quClose-in : (k : Fin 10)
-             → ((c₁ ar' a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar' .fst) (a .fst) → ar' .fst ≡ sucV A
+             → ((c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
                 → pr A (pr (# (toℕ k)) (a .fst)) ∈ᵗ Cv)
              → ⟨ δ ⊨ Cl.quClose k ⟩♯
-  quClose-in k g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (c₁ ∷ δ) (λ ar' a s s∈ ar'∈ a∈ e₁ hs →
+  quClose-in k g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (c₁ ∷ δ) (λ ar₊ a s s∈ ar₊∈ a∈ e₁ hs →
 ```
 
 <!--en-->
@@ -1788,9 +1788,9 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda
 <!--/-->
 
 ```agda
-    unKey-in (sh 8 C) i5 (sh 8 (N k)) i0 (a ∷ ar' ∷ s ∷ c₁ ∷ δ)
+    unKey-in (sh 8 C) i5 (sh 8 (N k)) i0 (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ)
       (subst (λ u → u ∈ᵗ Cv) (sym (cong (pr A) (cong (λ v → pr v (a .fst)) (tg k))))
-        (g c₁ ar' a c₁∈ e₁ (suc-out i5 i1 (a ∷ ar' ∷ s ∷ c₁ ∷ δ) hs))))
+        (g c₁ ar₊ a c₁∈ e₁ (suc-out i5 i1 (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ) hs))))
 ```
 
 <!--en-->
@@ -1803,10 +1803,10 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda
 
 ```agda
   bqClose-out : (k Nx : Fin 10) (X : Fin (8 + m)) → ⟨ δ ⊨ Cl.bqClose k Nx X ⟩♯
-              → (c₁ ar' a : S) → c₁ .fst ∈ᵗ Cv → (e₁ : c₁ .fst ≡ pr (ar' .fst) (a .fst)) → ar' .fst ≡ sucV A
-              → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar' ∷ container c₁ ar' a e₁ .fst ∷ c₁ ∷ δ)) .fst
+              → (c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → (e₁ : c₁ .fst ≡ pr (ar₊ .fst) (a .fst)) → ar₊ .fst ≡ sucV A
+              → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar₊ ∷ container c₁ ar₊ a e₁ .fst ∷ c₁ ∷ δ)) .fst
               → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (a .fst))) ∈ᵗ Cv
-  bqClose-out k Nx X h c₁ ar' a c₁∈ e₁ es x x∈ =
+  bqClose-out k Nx X h c₁ ar₊ a c₁∈ e₁ es x x∈ =
 ```
 
 <!--en-->
@@ -1821,7 +1821,7 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda
     subst (λ u → u ∈ᵗ Cv)
       (cong (pr A) (cong₂ pr (tg k) (cong (λ v → pr v (a .fst)) (cong (λ v → pr v (x .fst)) (tg Nx)))))
       (bndKey-out (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1 (x ∷ δ8)
-        (useBoth i0 (c₁ ∷ δ) ar' a e₁ (sucAtL i5 i1 ⇒̇ ∀̇∈ (var X) (bndKey (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1))
+        (useBoth i0 (c₁ ∷ δ) ar₊ a e₁ (sucAtL i5 i1 ⇒̇ ∀̇∈ (var X) (bndKey (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1))
           (h c₁ c₁∈) (suc-in i5 i1 δ8 es) x x∈))
 ```
 
@@ -1836,7 +1836,7 @@ The environment `δ8`{.Agda} is the one of the unbounded case, and the bound is 
 ```agda
     where
     δ8 : Vec S (8 + m)
-    δ8 = a ∷ ar' ∷ container c₁ ar' a e₁ .fst ∷ c₁ ∷ δ
+    δ8 = a ∷ ar₊ ∷ container c₁ ar₊ a e₁ .fst ∷ c₁ ∷ δ
 ```
 
 <!--en-->
@@ -1849,8 +1849,8 @@ The environment `δ8`{.Agda} is the one of the unbounded case, and the bound is 
 
 ```agda
   bqClose-in : (k Nx : Fin 10) (X : Fin (8 + m))
-             → ((c₁ ar' a s : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar' .fst) (a .fst) → ar' .fst ≡ sucV A
-                → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar' ∷ s ∷ c₁ ∷ δ)) .fst
+             → ((c₁ ar₊ a s : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
+                → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ)) .fst
                 → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (a .fst))) ∈ᵗ Cv)
              → ⟨ δ ⊨ Cl.bqClose k Nx X ⟩♯
 ```
@@ -1864,11 +1864,11 @@ The environment `δ8`{.Agda} is the one of the unbounded case, and the bound is 
 <!--/-->
 
 ```agda
-  bqClose-in k Nx X g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ ∀̇∈ (var X) (bndKey (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1)) (c₁ ∷ δ) (λ ar' a s s∈ ar'∈ a∈ e₁ hs x x∈ →
-    bndKey-in (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1 (x ∷ a ∷ ar' ∷ s ∷ c₁ ∷ δ)
+  bqClose-in k Nx X g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ ∀̇∈ (var X) (bndKey (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1)) (c₁ ∷ δ) (λ ar₊ a s s∈ ar₊∈ a∈ e₁ hs x x∈ →
+    bndKey-in (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1 (x ∷ a ∷ ar₊ ∷ s ∷ c₁ ∷ δ)
       (subst (λ u → u ∈ᵗ Cv)
         (sym (cong (pr A) (cong₂ pr (tg k) (cong (λ v → pr v (a .fst)) (cong (λ v → pr v (x .fst)) (tg Nx))))))
-        (g c₁ ar' a s c₁∈ e₁ (suc-out i5 i1 (a ∷ ar' ∷ s ∷ c₁ ∷ δ) hs) x x∈)))
+        (g c₁ ar₊ a s c₁∈ e₁ (suc-out i5 i1 (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ) hs) x x∈)))
 ```
 </div>
 </details>
@@ -3424,7 +3424,7 @@ The outer elimination takes the first decoding `d1`{.Agda}, and the inner one is
         quIn : (k : Fin 10) (op : Formula Ab (suc n) → Formula Ab n)
              → ((a : Formula Ab (suc n)) → cd (op a) ≡ pr (# (toℕ k)) (cd a))
              → ⟨ δ4 ⊨ Cl.quClose k ⟩♯
-        quIn k op code = CR.quClose-in k (λ c₁ ar' a c₁∈ e₁ es →
+        quIn k op code = CR.quClose-in k (λ c₁ ar₊ a c₁∈ e₁ es →
           let d1 : ∥ FoAt (suc n) (a .fst) ∥♯[ ℓ ]
 ```
 
@@ -3468,7 +3468,7 @@ The remaining argument is the decoding `d1`{.Agda} that `recΩ`{.Agda} eliminate
         bqIn : (k Nx : Fin 10) (X : Fin (8 + m))
              → (op : Term Ab n → Formula Ab (suc n) → Formula Ab n)
              → ((t : Term Ab n) (a : Formula Ab (suc n)) → cd (op t a) ≡ pr (# (toℕ k)) (pr (ct t) (cd a)))
-             → ((ar' a s' c₁ : S) → TmDec Nx ((lookup X (a ∷ ar' ∷ s' ∷ c₁ ∷ δ4)) .fst))
+             → ((ar₊ a s' c₁ : S) → TmDec Nx ((lookup X (a ∷ ar₊ ∷ s' ∷ c₁ ∷ δ4)) .fst))
              → ⟨ δ4 ⊨ Cl.bqClose k Nx X ⟩♯
 ```
 
@@ -3481,9 +3481,9 @@ The remaining argument is the decoding `d1`{.Agda} that `recΩ`{.Agda} eliminate
 <!--/-->
 
 ```agda
-        bqIn k Nx X op code dx = CR.bqClose-in k Nx X (λ c₁ ar' a s' c₁∈ e₁ es x x∈ →
+        bqIn k Nx X op code dx = CR.bqClose-in k Nx X (λ c₁ ar₊ a s' c₁∈ e₁ es x x∈ →
           let d1 : ∥ TmAt Nx (x .fst) ∥♯[ ℓ ]
-              d1 = dx ar' a s' c₁ (x .fst) x∈
+              d1 = dx ar₊ a s' c₁ (x .fst) x∈
               d2 : ∥ FoAt (suc n) (a .fst) ∥♯[ ℓ ]
               d2 = decodeAt c₁ c₁∈ (suc n) (a .fst) (e₁ ∙ cong (λ v → pr v (a .fst)) (es ∙ cong sucV qa))
 ```

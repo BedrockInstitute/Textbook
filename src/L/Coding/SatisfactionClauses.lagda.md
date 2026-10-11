@@ -123,11 +123,11 @@ fstAll x v body = ∀̇∈ (var x) (∀̇∈ (var i0) (prAtL (sh 2 x) i0 (sh 2 v
 ```
 
 <!--en-->
-**Definition** (`subAt`{.Agda}) For positions `T`{.Agda}, `ar`{.Agda} and `a`{.Agda}, the lookup `subAt T ar a body`{.Agda} quantifies over every entry `e`{.Agda} of `T`{.Agda} that is a pair `(c₁ , y₁)`{.Agda} whose key `c₁`{.Agda} is the pair of `ar`{.Agda} and `a`{.Agda}, and demands `body`{.Agda}. In `body`{.Agda}, position 0 is the value `y₁`{.Agda}, position 1 the key `c₁`{.Agda}, position 2 the container of the pair, and position 3 the entry `e`{.Agda}. The lookup is universal: it selects no entry, and when no entry has the key it holds vacuously.
+**Definition** (`subAt`{.Agda}) For positions `T`{.Agda}, `ar`{.Agda} and `a`{.Agda}, the lookup `subAt T ar a body`{.Agda} quantifies over every entry `e`{.Agda} of `T`{.Agda} that is a pair `(c₁ , y₁)`{.Agda} whose key `c₁`{.Agda} is the pair of `ar`{.Agda} and `a`{.Agda}, and demands `body`{.Agda}. In `body`{.Agda}, position 0 is the value `y₁`{.Agda}, position 1 the key `c₁`{.Agda}, position 2 the container of the pair, and position 3 the entry `e`{.Agda}. The subscript 1 marks the value of a subformula, the first one if there are two: the payload position `a`{.Agda} holds the code of that subformula, and a second subformula `b`{.Agda} has its key `c₂`{.Agda} and value `y₂`{.Agda}. The plain names `c`{.Agda} and `y`{.Agda} remain for the key and the value of the formula itself. The lookup is universal: it selects no entry, and when no entry has the key it holds vacuously.
 <!--zh-->
-**定义** (`subAt`{.Agda}) 对位置 `T`{.Agda}、`ar`{.Agda} 与 `a`{.Agda}，查找 `subAt T ar a body`{.Agda} 对 `T`{.Agda} 中每个形如 `(c₁ , y₁)`{.Agda} 的条目 `e`{.Agda} 量化，其键 `c₁`{.Agda} 是 `ar`{.Agda} 与 `a`{.Agda} 的有序对，并要求 `body`{.Agda}。在 `body`{.Agda} 中，位置 0 是值 `y₁`{.Agda}，位置 1 是键 `c₁`{.Agda}，位置 2 是这个有序对的容器，位置 3 是条目 `e`{.Agda}。这种查找是全称的：它不挑选任何条目，没有条目具有该键时，它平凡地成立。
+**定义** (`subAt`{.Agda}) 对位置 `T`{.Agda}、`ar`{.Agda} 与 `a`{.Agda}，查找 `subAt T ar a body`{.Agda} 对 `T`{.Agda} 中每个形如 `(c₁ , y₁)`{.Agda} 的条目 `e`{.Agda} 量化，其键 `c₁`{.Agda} 是 `ar`{.Agda} 与 `a`{.Agda} 的有序对，并要求 `body`{.Agda}。在 `body`{.Agda} 中，位置 0 是值 `y₁`{.Agda}，位置 1 是键 `c₁`{.Agda}，位置 2 是这个有序对的容器，位置 3 是条目 `e`{.Agda}。下标 1 标记子公式的值，有两个子公式时标记第一个：载荷位置 `a`{.Agda} 存放这个子公式的码，第二个子公式 `b`{.Agda} 则有键 `c₂`{.Agda} 与值 `y₂`{.Agda}。不带下标的 `c`{.Agda} 与 `y`{.Agda} 留给公式本身的键与值。这种查找是全称的：它不挑选任何条目，没有条目具有该键时，它平凡地成立。
 <!--ja-->
-**定義** (`subAt`{.Agda}) 位置 `T`{.Agda}、`ar`{.Agda}、`a`{.Agda} に対し、参照 `subAt T ar a body`{.Agda} は `T`{.Agda} の項目 `e`{.Agda} で `(c₁ , y₁)`{.Agda} の形をもち、鍵 `c₁`{.Agda} が `ar`{.Agda} と `a`{.Agda} の対であるもののすべてについて量化し、`body`{.Agda} を要求する。`body`{.Agda} では、位置 0 が値 `y₁`{.Agda}、位置 1 が鍵 `c₁`{.Agda}、位置 2 がその対の容器、位置 3 が項目 `e`{.Agda} である。この参照は全称的であり、どの項目も選ばず、その鍵をもつ項目がなければ空虚に成り立つ。
+**定義** (`subAt`{.Agda}) 位置 `T`{.Agda}、`ar`{.Agda}、`a`{.Agda} に対し、参照 `subAt T ar a body`{.Agda} は `T`{.Agda} の項目 `e`{.Agda} で `(c₁ , y₁)`{.Agda} の形をもち、鍵 `c₁`{.Agda} が `ar`{.Agda} と `a`{.Agda} の対であるもののすべてについて量化し、`body`{.Agda} を要求する。`body`{.Agda} では、位置 0 が値 `y₁`{.Agda}、位置 1 が鍵 `c₁`{.Agda}、位置 2 がその対の容器、位置 3 が項目 `e`{.Agda} である。添字 1 は部分論理式の値を表し、部分論理式が二つあるときはその一つ目を表す。ペイロードの位置 `a`{.Agda} がその部分論理式の符号を保持し、二つ目の部分論理式 `b`{.Agda} は鍵 `c₂`{.Agda} と値 `y₂`{.Agda} をもつ。添字のない `c`{.Agda} と `y`{.Agda} は、論理式自身の鍵と値のために残しておく。この参照は全称的であり、どの項目も選ばず、その鍵をもつ項目がなければ空虚に成り立つ。
 <!--/-->
 
 ```agda
@@ -136,11 +136,11 @@ subAt T ar a body = ∀̇∈ (var T) (bothAll i0 (prAtL i1 (sh 4 ar) (sh 4 a) �
 ```
 
 <!--en-->
-**Definition** (`subSucAt`{.Agda}) The body of a quantified formula has one more free variable, so its value stands in the table at the next arity. The lookup `subSucAt T ar a body`{.Agda} makes the same universal statement for entries `(c₁ , y₁)`{.Agda} whose key `c₁`{.Agda} is a pair `(s , a)`{.Agda}, and adds the requirement, written with `sucAtL`{.Agda}, that `s`{.Agda} is the successor of `ar`{.Agda}. Six new positions are available in `body`{.Agda}: the successor arity `s`{.Agda} and its container, then `y₁`{.Agda}, `c₁`{.Agda}, the container and `e`{.Agda} as before. Here too nothing is selected, and no entry is required to exist.
+**Definition** (`subSucAt`{.Agda}) The body of a quantified formula has one more free variable, so its value stands in the table at the next arity. The lookup `subSucAt T ar a body`{.Agda} makes the same universal statement for entries `(c₁ , y₁)`{.Agda} whose key `c₁`{.Agda} is the pair of some arity and `a`{.Agda}, and adds the requirement, written with `sucAtL`{.Agda}, that this arity is the successor of `ar`{.Agda}. Six new positions are available in `body`{.Agda}: the successor arity and its container, then `y₁`{.Agda}, `c₁`{.Agda}, the container and `e`{.Agda} as before. Here too nothing is selected, and no entry is required to exist.
 <!--zh-->
-**定义** (`subSucAt`{.Agda}) 量化公式的主体多含一个自由变元，所以主体的值在表中位于下一个元数处。查找 `subSucAt T ar a body`{.Agda} 对键 `c₁`{.Agda} 是有序对 `(s , a)`{.Agda} 的条目 `(c₁ , y₁)`{.Agda} 作同样的全称陈述，另加一条用 `sucAtL`{.Agda} 写出的要求：`s`{.Agda} 是 `ar`{.Agda} 的后继。`body`{.Agda} 里有六个新位置：后继元数 `s`{.Agda} 与它的容器，然后是和前面一样的 `y₁`{.Agda}、`c₁`{.Agda}、容器与 `e`{.Agda}。这里同样不挑选任何条目，也不要求条目存在。
+**定义** (`subSucAt`{.Agda}) 量化公式的主体多含一个自由变元，所以主体的值在表中位于下一个元数处。查找 `subSucAt T ar a body`{.Agda} 对键 `c₁`{.Agda} 是某个元数与 `a`{.Agda} 的有序对的条目 `(c₁ , y₁)`{.Agda} 作同样的全称陈述，另加一条用 `sucAtL`{.Agda} 写出的要求：这个元数是 `ar`{.Agda} 的后继。`body`{.Agda} 里有六个新位置：后继元数与它的容器，然后是和前面一样的 `y₁`{.Agda}、`c₁`{.Agda}、容器与 `e`{.Agda}。这里同样不挑选任何条目，也不要求条目存在。
 <!--ja-->
-**定義** (`subSucAt`{.Agda}) 量化された論理式の本体は自由変数が一つ多いので、本体の値は表の中で次のアリティの所にある。参照 `subSucAt T ar a body`{.Agda} は、鍵 `c₁`{.Agda} が対 `(s , a)`{.Agda} である項目 `(c₁ , y₁)`{.Agda} について同じ全称的な主張を行い、さらに `sucAtL`{.Agda} で書かれた、`s`{.Agda} が `ar`{.Agda} の後者であるという要求を加える。`body`{.Agda} には六つの新しい位置がある。後者のアリティ `s`{.Agda} とその容器、続いて先と同じ `y₁`{.Agda}、`c₁`{.Agda}、容器、`e`{.Agda} である。ここでも何も選ばれず、項目の存在も要求されない。
+**定義** (`subSucAt`{.Agda}) 量化された論理式の本体は自由変数が一つ多いので、本体の値は表の中で次のアリティの所にある。参照 `subSucAt T ar a body`{.Agda} は、鍵 `c₁`{.Agda} があるアリティと `a`{.Agda} の対である項目 `(c₁ , y₁)`{.Agda} について同じ全称的な主張を行い、さらに `sucAtL`{.Agda} で書かれた、そのアリティが `ar`{.Agda} の後者であるという要求を加える。`body`{.Agda} には六つの新しい位置がある。後者のアリティとその容器、続いて先と同じ `y₁`{.Agda}、`c₁`{.Agda}、容器、`e`{.Agda} である。ここでも何も選ばれず、項目の存在も要求されない。
 <!--/-->
 
 ```agda
@@ -299,19 +299,19 @@ We begin with the bodies of the extensional descriptions, since the relations on
 ```
 
 <!--en-->
-**Definition** (`bqBody`{.Agda}) A bounded quantifier evaluates its bounding term before it quantifies. The body first quantifies, with `q`{.Agda}, over a candidate value `v`{.Agda} in `w`{.Agda}, and combines with `c`{.Agda} the statement `tmIs`{.Agda} that `v`{.Agda} is the value in `z`{.Agda} of the term coded at position 9 with a second quantification over an element `x`{.Agda} of `w`{.Agda} that belongs to `v`{.Agda}. For such an `x`{.Agda}, a member `e'`{.Agda} of `y₁`{.Agda} must again be the extension of `z`{.Agda} by `x`{.Agda}. With `∀̇∈`{.Agda} and implication this says that every element of the bounding set extends to a member of `y₁`{.Agda}, and with `∃̇∈`{.Agda} and conjunction that some element does.
+**Definition** (`bqBody`{.Agda}) A bounded quantifier evaluates its bounding term before it quantifies. The body first quantifies, with `q`{.Agda}, over a candidate value `v`{.Agda} in `w`{.Agda}, and combines with the connective `op`{.Agda} the statement `tmIs`{.Agda} that `v`{.Agda} is the value in `z`{.Agda} of the term coded at position 9 with a second quantification over an element `x`{.Agda} of `w`{.Agda} that belongs to `v`{.Agda}. For such an `x`{.Agda}, a member `e'`{.Agda} of `y₁`{.Agda} must again be the extension of `z`{.Agda} by `x`{.Agda}. With `∀̇∈`{.Agda} and implication this says that every element of the bounding set extends to a member of `y₁`{.Agda}, and with `∃̇∈`{.Agda} and conjunction that some element does.
 <!--zh-->
-**定义** (`bqBody`{.Agda}) 有界量词在量化之前先对它的界词项求值。主体先用 `q`{.Agda} 对 `w`{.Agda} 中的候选值 `v`{.Agda} 量化，并用 `c`{.Agda} 把陈述 `tmIs`{.Agda} 与对属于 `v`{.Agda} 的 `w`{.Agda} 中元素 `x`{.Agda} 的第二次量化连接起来，该陈述说 `v`{.Agda} 是位置 9 处编码的词项在 `z`{.Agda} 中的值。对这样的 `x`{.Agda}，`y₁`{.Agda} 的某个元素 `e'`{.Agda} 同样必须是 `z`{.Agda} 加上 `x`{.Agda} 所得的扩展。取 `∀̇∈`{.Agda} 与蕴涵时，这说界集的每个元素的扩展都是 `y₁`{.Agda} 的元素；取 `∃̇∈`{.Agda} 与合取时，这说某个元素的扩展是 `y₁`{.Agda} 的元素。
+**定义** (`bqBody`{.Agda}) 有界量词在量化之前先对它的界词项求值。主体先用 `q`{.Agda} 对 `w`{.Agda} 中的候选值 `v`{.Agda} 量化，并用联结词 `op`{.Agda} 把陈述 `tmIs`{.Agda} 与对属于 `v`{.Agda} 的 `w`{.Agda} 中元素 `x`{.Agda} 的第二次量化连接起来，该陈述说 `v`{.Agda} 是位置 9 处编码的词项在 `z`{.Agda} 中的值。对这样的 `x`{.Agda}，`y₁`{.Agda} 的某个元素 `e'`{.Agda} 同样必须是 `z`{.Agda} 加上 `x`{.Agda} 所得的扩展。取 `∀̇∈`{.Agda} 与蕴涵时，这说界集的每个元素的扩展都是 `y₁`{.Agda} 的元素；取 `∃̇∈`{.Agda} 与合取时，这说某个元素的扩展是 `y₁`{.Agda} 的元素。
 <!--ja-->
-**定義** (`bqBody`{.Agda}) 有界量化子は量化の前に上限の項を評価する。本体はまず `q`{.Agda} で `w`{.Agda} の候補の値 `v`{.Agda} について量化し、`c`{.Agda} によって、`v`{.Agda} が位置 9 で符号化された項の `z`{.Agda} での値であるという主張 `tmIs`{.Agda} と、`v`{.Agda} に属する `w`{.Agda} の要素 `x`{.Agda} についての二度目の量化とを結ぶ。そのような `x`{.Agda} について、`y₁`{.Agda} のある要素 `e'`{.Agda} がやはり `z`{.Agda} を `x`{.Agda} で拡張したものでなければならない。`∀̇∈`{.Agda} と含意の場合は、上限の集合のすべての要素の拡張が `y₁`{.Agda} の要素であることを、`∃̇∈`{.Agda} と連言の場合は、ある要素の拡張が `y₁`{.Agda} の要素であることを述べる。
+**定義** (`bqBody`{.Agda}) 有界量化子は量化の前に上限の項を評価する。本体はまず `q`{.Agda} で `w`{.Agda} の候補の値 `v`{.Agda} について量化し、結合子 `op`{.Agda} によって、`v`{.Agda} が位置 9 で符号化された項の `z`{.Agda} での値であるという主張 `tmIs`{.Agda} と、`v`{.Agda} に属する `w`{.Agda} の要素 `x`{.Agda} についての二度目の量化とを結ぶ。そのような `x`{.Agda} について、`y₁`{.Agda} のある要素 `e'`{.Agda} がやはり `z`{.Agda} を `x`{.Agda} で拡張したものでなければならない。`∀̇∈`{.Agda} と含意の場合は、上限の集合のすべての要素の拡張が `y₁`{.Agda} の要素であることを、`∃̇∈`{.Agda} と連言の場合は、ある要素の拡張が `y₁`{.Agda} の要素であることを述べる。
 <!--/-->
 
 ```agda
   bqBody : (∀ {j} → Term S j → Formula S (suc j) → Formula S j)
          → (∀ {j} → Formula S j → Formula S j → Formula S j) → Formula S (22 + m)
-  bqBody q c =
-    q (var (sh 22 w)) (c (tmIs i9 i1 i0 N0 N1)
-      (q (var (sh 23 w)) (c (var i0 ∈̇ var i1) (∃̇∈ (var i5) (consAtL i0 i1 i3)))))
+  bqBody q op =
+    q (var (sh 22 w)) (op (tmIs i9 i1 i0 N0 N1)
+      (q (var (sh 23 w)) (op (var i0 ∈̇ var i1) (∃̇∈ (var i5) (consAtL i0 i1 i3)))))
 ```
 
 <!--en-->
@@ -343,11 +343,11 @@ We begin with the bodies of the extensional descriptions, since the relations on
 ```
 
 <!--en-->
-**Definition** (`binRel`{.Agda}) The payload of a binary connective is the pair `(a , b)`{.Agda} of the codes of its two subformulas. The relation opens this pair with `bothAll`{.Agda}, looks up the value of the key `(ar , a)`{.Agda} with `subAt`{.Agda}, then the value of `(ar , b)`{.Agda} with a second `subAt`{.Agda}, and describes `y`{.Agda} by `extB`{.Agda} with the body `binBody op`{.Agda}.
+**Definition** (`binRel`{.Agda}) The payload of a binary connective is the pair `(a , b)`{.Agda} of the codes of its two subformulas. The relation opens this pair with `bothAll`{.Agda}, looks up the value `y₁`{.Agda} of the key `(ar , a)`{.Agda} with `subAt`{.Agda}, then the value `y₂`{.Agda} of `(ar , b)`{.Agda} with a second `subAt`{.Agda}, and describes `y`{.Agda} by `extB`{.Agda} with the body `binBody op`{.Agda}.
 <!--zh-->
-**定义** (`binRel`{.Agda}) 二元联结词的载荷是两个子公式的码的有序对 `(a , b)`{.Agda}。这条关系用 `bothAll`{.Agda} 拆开这个有序对，用 `subAt`{.Agda} 查找键 `(ar , a)`{.Agda} 的值，再用第二个 `subAt`{.Agda} 查找 `(ar , b)`{.Agda} 的值，最后用 `extB`{.Agda} 与主体 `binBody op`{.Agda} 描述 `y`{.Agda}。
+**定义** (`binRel`{.Agda}) 二元联结词的载荷是两个子公式的码的有序对 `(a , b)`{.Agda}。这条关系用 `bothAll`{.Agda} 拆开这个有序对，用 `subAt`{.Agda} 查找键 `(ar , a)`{.Agda} 的值 `y₁`{.Agda}，再用第二个 `subAt`{.Agda} 查找 `(ar , b)`{.Agda} 的值 `y₂`{.Agda}，最后用 `extB`{.Agda} 与主体 `binBody op`{.Agda} 描述 `y`{.Agda}。
 <!--ja-->
-**定義** (`binRel`{.Agda}) 二項結合子のペイロードは、二つの部分論理式の符号の対 `(a , b)`{.Agda} である。この関係は `bothAll`{.Agda} でこの対を開き、`subAt`{.Agda} で鍵 `(ar , a)`{.Agda} の値を参照し、二つ目の `subAt`{.Agda} で `(ar , b)`{.Agda} の値を参照して、`extB`{.Agda} と本体 `binBody op`{.Agda} で `y`{.Agda} を記述する。
+**定義** (`binRel`{.Agda}) 二項結合子のペイロードは、二つの部分論理式の符号の対 `(a , b)`{.Agda} である。この関係は `bothAll`{.Agda} でこの対を開き、`subAt`{.Agda} で鍵 `(ar , a)`{.Agda} の値 `y₁`{.Agda} を参照し、二つ目の `subAt`{.Agda} で `(ar , b)`{.Agda} の値 `y₂`{.Agda} を参照して、`extB`{.Agda} と本体 `binBody op`{.Agda} で `y`{.Agda} を記述する。
 <!--/-->
 
 ```agda
@@ -380,7 +380,7 @@ We begin with the bodies of the extensional descriptions, since the relations on
 ```agda
   bqRel : (∀ {j} → Term S j → Formula S (suc j) → Formula S j)
         → (∀ {j} → Formula S j → Formula S j → Formula S j) → Formula S (12 + m)
-  bqRel q c = bothAll i3 (subSucAt (sh 15 T) i12 i0 (extB i9 i17 (bqBody q c)))
+  bqRel q op = bothAll i3 (subSucAt (sh 15 T) i12 i0 (extB i9 i17 (bqBody q op)))
 ```
 
 <!--en-->

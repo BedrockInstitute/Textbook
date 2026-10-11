@@ -187,7 +187,7 @@ Totality at the key of a formula `a`{.Agda} gives some value paired with that ke
 <!--/-->
 
 ```agda
-    sub : ∀ {n} (a : Formula Ab n) → ∥ Σ[ ya ∶ S ] pr ((keyS W a) .fst) (ya .fst) ∈ᵗ Tv ∥♯[ ℓ ]
+    sub : ∀ {n} (a : Formula Ab n) → ∥ Σ[ y₁ ∶ S ] pr ((keyS W a) .fst) (y₁ .fst) ∈ᵗ Tv ∥♯[ ℓ ]
     sub a = Fr.total-out hTot (keyS W a) (CC.key-in a)
 ```
 
@@ -303,17 +303,17 @@ The record is a formula `ψ`{.Agda} of some arity `k`{.Agda}, with `x`{.Agda} th
 ```
 
 <!--en-->
-Suppose the pair `pr x y`{.Agda} equals `pr c yc`{.Agda} for a key `c`{.Agda} in `Cv`{.Agda}. By the shape half, `c`{.Agda} is merely the key of some formula, so the record is obtained under the sheaf existential by `map♯`{.Agda}, applying the function `atKey`{.Agda} to that formula.
+Suppose the pair `pr x y`{.Agda} equals `pr c y'`{.Agda} for a key `c`{.Agda} in `Cv`{.Agda}. By the shape half, `c`{.Agda} is merely the key of some formula, so the record is obtained under the sheaf existential by `map♯`{.Agda}, applying the function `atKey`{.Agda} to that formula.
 <!--zh-->
-设有序对 `pr x y`{.Agda} 等于 `pr c yc`{.Agda}，其中 `c`{.Agda} 是 `Cv`{.Agda} 中的键。由形状部分，`c`{.Agda} 仅仅是某条公式的键，所以用 `map♯`{.Agda} 在层化存在量化之下取得这份记录，即把函数 `atKey`{.Agda} 作用于那条公式。
+设有序对 `pr x y`{.Agda} 等于 `pr c y'`{.Agda}，其中 `c`{.Agda} 是 `Cv`{.Agda} 中的键。由形状部分，`c`{.Agda} 仅仅是某条公式的键，所以用 `map♯`{.Agda} 在层化存在量化之下取得这份记录，即把函数 `atKey`{.Agda} 作用于那条公式。
 <!--ja-->
-対 `pr x y`{.Agda} が、`Cv`{.Agda} の鍵 `c`{.Agda} についての `pr c yc`{.Agda} に等しいとする。形の部分により、`c`{.Agda} は単にある論理式の鍵なので、`map♯`{.Agda} によって層化存在量化の下で記録を得る。すなわち関数 `atKey`{.Agda} をその論理式に適用する。
+対 `pr x y`{.Agda} が、`Cv`{.Agda} の鍵 `c`{.Agda} についての `pr c y'`{.Agda} に等しいとする。形の部分により、`c`{.Agda} は単にある論理式の鍵なので、`map♯`{.Agda} によって層化存在量化の下で記録を得る。すなわち関数 `atKey`{.Agda} をその論理式に適用する。
 <!--/-->
 
 ```agda
-    fromCode : (c yc : S) → pr (x .fst) (y .fst) ≡ pr (c .fst) (yc .fst)
+    fromCode : (c y' : S) → pr (x .fst) (y .fst) ≡ pr (c .fst) (y' .fst)
              → c .fst ∈ᵗ Cv → ∥ Info ∥♯[ ℓ ]
-    fromCode c yc ee' c∈ = map♯ atKey (CS.key-out c c∈)
+    fromCode c y' ee' c∈ = map♯ atKey (CS.key-out c c∈)
 ```
 
 <!--en-->
@@ -345,17 +345,17 @@ The equation `qx`{.Agda} that `x`{.Agda} is the key of `ψ`{.Agda} is the first 
 ```
 
 <!--en-->
-It remains to find the key set member behind the entry. The on-domain condition `hOn`{.Agda} applies to the entry itself, which is an element of `S`{.Agda} by `down`{.Agda}. It gives merely a pair `c`{.Agda}, `yc`{.Agda} equal to the entry, with `c`{.Agda} in `Cv`{.Agda}, and `bind♯`{.Agda} continues with `fromCode`{.Agda}. The result `info`{.Agda} is the record under a sheaf existential.
+It remains to find the key set member behind the entry. The on-domain condition `hOn`{.Agda} applies to the entry itself, which is an element of `S`{.Agda} by `down`{.Agda}. It gives merely a pair `c`{.Agda}, `y'`{.Agda} equal to the entry, with `c`{.Agda} in `Cv`{.Agda}, and `bind♯`{.Agda} continues with `fromCode`{.Agda}. The result `info`{.Agda} is the record under a sheaf existential.
 <!--zh-->
-还要找到这个条目背后的键集成员。定义域条件 `hOn`{.Agda} 适用于条目本身，它由 `down`{.Agda} 成为 `S`{.Agda} 的元素。它给出：仅仅存在与该条目相等的有序对 `c`{.Agda}、`yc`{.Agda}，且 `c`{.Agda} 在 `Cv`{.Agda} 中，`bind♯`{.Agda} 再以 `fromCode`{.Agda} 接续。结果 `info`{.Agda} 是层化存在量化之下的记录。
+还要找到这个条目背后的键集成员。定义域条件 `hOn`{.Agda} 适用于条目本身，它由 `down`{.Agda} 成为 `S`{.Agda} 的元素。它给出：仅仅存在与该条目相等的有序对 `c`{.Agda}、`y'`{.Agda}，且 `c`{.Agda} 在 `Cv`{.Agda} 中，`bind♯`{.Agda} 再以 `fromCode`{.Agda} 接续。结果 `info`{.Agda} 是层化存在量化之下的记录。
 <!--ja-->
-残るのは、この項目の背後にある鍵の集合の要素を見つけることである。定義域の条件 `hOn`{.Agda} は項目自身に適用でき、項目は `down`{.Agda} により `S`{.Agda} の要素になる。それは、項目に等しい対 `c`{.Agda}、`yc`{.Agda} で `c`{.Agda} が `Cv`{.Agda} にあるものが単に存在することを与え、`bind♯`{.Agda} が `fromCode`{.Agda} で継続する。結果 `info`{.Agda} は、層化存在量化の下にある記録である。
+残るのは、この項目の背後にある鍵の集合の要素を見つけることである。定義域の条件 `hOn`{.Agda} は項目自身に適用でき、項目は `down`{.Agda} により `S`{.Agda} の要素になる。それは、項目に等しい対 `c`{.Agda}、`y'`{.Agda} で `c`{.Agda} が `Cv`{.Agda} にあるものが単に存在することを与え、`bind♯`{.Agda} が `fromCode`{.Agda} で継続する。結果 `info`{.Agda} は、層化存在量化の下にある記録である。
 <!--/-->
 
 ```agda
     info : ∥ Info ∥♯[ ℓ ]
     info = bind♯ (Fr.onC-out hOn (down (lookup T γ) (pr (x .fst) (y .fst)) h) h)
-      (λ { (c , yc , (ee , c∈)) → fromCode c yc ee c∈ })
+      (λ { (c , y' , (ee , c∈)) → fromCode c y' ee c∈ })
 ```
 
 <!--en-->
@@ -489,10 +489,10 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 <!--/-->
 
 ```agda
-    val≡ : ∀ {n} (ψ : Formula Ab n) (c yc : S) → c .fst ≡ (keyS W ψ) .fst
-         → pr (c .fst) (yc .fst) ∈ᵗ Tv → yc .fst ≡ (SatW ψ) .fst
-    val≡ ψ c yc qc h =
-      let p = SatGraph.pairs-out W c yc (subst (λ u → pr (c .fst) (yc .fst) ∈ᵗ u) qT h)
+    val≡ : ∀ {n} (ψ : Formula Ab n) (c y : S) → c .fst ≡ (keyS W ψ) .fst
+         → pr (c .fst) (y .fst) ∈ᵗ Tv → y .fst ≡ (SatW ψ) .fst
+    val≡ ψ c y qc h =
+      let p = SatGraph.pairs-out W c y (subst (λ u → pr (c .fst) (y .fst) ∈ᵗ u) qT h)
       in p .snd ∙ cong (λ p → p .fst) (SatGraph.valOf≡ W c (p .fst)) ∙ cong (λ p → p .fst) (val-at W W ψ c (p .fst) qc)
 ```
 
@@ -519,7 +519,7 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 <!--/-->
 
 ```agda
-    tot : (c : S) → c .fst ∈ᵗ Cv → ∥ Σ[ yc ∶ S ] pr (c .fst) (yc .fst) ∈ᵗ Tv ∥♯[ ℓ ]
+    tot : (c : S) → c .fst ∈ᵗ Cv → ∥ Σ[ y ∶ S ] pr (c .fst) (y .fst) ∈ᵗ Tv ∥♯[ ℓ ]
     tot c c∈ =
       let mx = subst (λ u → c .fst ∈ᵗ u) qC c∈
       in ∣ SatGraph.valOf W c mx , subst (λ u → pr (c .fst) ((SatGraph.valOf W c mx) .fst) ∈ᵗ u) (sym qT) (SatGraph.pairs-in W c mx) ∣♯
@@ -535,7 +535,7 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 
 ```agda
     onc : (e : S) → e .fst ∈ᵗ Tv
-        → ∥ Σ[ c ∶ S ] Σ[ yc ∶ S ] ((e .fst ≡ pr (c .fst) (yc .fst)) × c .fst ∈ᵗ Cv) ∥♯[ ℓ ]
+        → ∥ Σ[ c ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (c .fst) (y .fst)) × c .fst ∈ᵗ Cv) ∥♯[ ℓ ]
     onc e e∈ = map♯
       (λ { (x , mx , ee) → x , SatGraph.valOf W x mx , (ee , subst (λ u → x .fst ∈ᵗ u) (sym qC) mx) })
       (SatGraph.pairs-shape W e (subst (λ u → e .fst ∈ᵗ u) qT e∈))
