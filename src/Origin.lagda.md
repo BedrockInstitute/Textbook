@@ -55,11 +55,11 @@ Bedrock は Cubical Agda で機械検証された集合論を展開し、集合�
 <!--/-->
 
 <!--en-->
-**Theorem 0** The cumulative hierarchy [V♯](V.Hierarchy.html#V♯){.Agda}, built from double-negation sheaves, is a model of [ZF](FOL.ZFModel.html#isZFModel).
+**Theorem 0** The cumulative hierarchy [V♯](V.Hierarchy.html#V♯){.Agda}, built from double-negation sheaves, is a model of ZF.
 <!--zh-->
-**定理0** 由双重否定[层]{.term-ref #sheaf}搭建的累积层级 [V♯](V.Hierarchy.html#V♯){.Agda} 是 [ZF](FOL.ZFModel.html#isZFModel) 的模型。
+**定理0** 由双重否定[层]{.term-ref #sheaf}搭建的累积层级 [V♯](V.Hierarchy.html#V♯){.Agda} 是 ZF 的模型。
 <!--ja-->
-**定理0** 二重否定層から組み立てられた累積階層 [V♯](V.Hierarchy.html#V♯){.Agda} は [ZF](FOL.ZFModel.html#isZFModel) のモデルである。
+**定理0** 二重否定層から組み立てられた累積階層 [V♯](V.Hierarchy.html#V♯){.Agda} は ZF のモデルである。
 <!--/-->
 
 ```agda
@@ -67,11 +67,11 @@ open import V.Model public using ( V⊨ZF )
 ```
 
 <!--en-->
-**Theorem 1** The constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda} is a model of [ZFC](FOL.ZFModel.html#isZFCModel).
+**Theorem 1** The constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda}, an inner model of [V♯](V.Hierarchy.html#V♯){.Agda}, is a model of ZFC.
 <!--zh-->
-**定理1** 可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 是 [ZFC](FOL.ZFModel.html#isZFCModel) 的模型。
+**定理1** 作为 [V♯](V.Hierarchy.html#V♯){.Agda} 内模型的可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 是 ZFC 的模型。
 <!--ja-->
-**定理1** 構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は [ZFC](FOL.ZFModel.html#isZFCModel) のモデルである。
+**定理1** [V♯](V.Hierarchy.html#V♯){.Agda} の内部モデルである構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は ZFC のモデルである。
 <!--/-->
 
 ```agda
@@ -79,11 +79,11 @@ open import L.Model public using ( L⊨ZFC )
 ```
 
 <!--en-->
-**Theorem 2** The constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda} satisfies the [generalized continuum hypothesis](L.GCH.html#GCHStatement) internally.
+**Theorem 2** The constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda}, an inner model of [V♯](V.Hierarchy.html#V♯){.Agda}, satisfies the generalized continuum hypothesis internally.
 <!--zh-->
-**定理2** 可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 在内部满足[广义连续统假设](L.GCH.html#GCHStatement)。
+**定理2** 作为 [V♯](V.Hierarchy.html#V♯){.Agda} 内模型的可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 在内部满足广义连续统假设。
 <!--ja-->
-**定理2** 構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は内部的に[一般連続体仮説](L.GCH.html#GCHStatement)を満たす。
+**定理2** [V♯](V.Hierarchy.html#V♯){.Agda} の内部モデルである構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は、内部的に一般連続体仮説を満たす。
 <!--/-->
 
 ```agda
