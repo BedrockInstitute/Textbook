@@ -35,7 +35,6 @@ import Forcing.ProductBounds
 import Forcing.CCCCardinals
 import Forcing.NoNewOrdinals
 import Geology.Hessenberg
-import Geology.GroundTransfer
 import Geology.GroundReflect
 import Geology.Regularity
 import Geology.SimultaneousCover
@@ -61,7 +60,6 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
   private module Squares = Geology.Hessenberg.FromZFC 𝒮 model sheafS nr using ( hessenberg )
   private module Preservations = Forcing.CCCCardinals.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
   private module Novelty = Forcing.NoNewOrdinals.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
-  private module Transfers = Geology.GroundTransfer.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
   private module Reflections = Geology.GroundReflect.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
   open Naturals using ( ω )
 
@@ -102,33 +100,32 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
     private module Preserve = Preservations.AtGeneric B R z order U generic using ( module AtBase )
     private module NoNew = Novelty.AtGeneric B R z order U generic using ( module Extension; target-model; module AtBase )
-    private module Transfer = Transfers.AtGeneric B R z order U generic using ( module Truth )
-    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module AtBase )
-    module V = ZFStructure Transfer.Truth.structure using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-    module VOrdinals = Forcing.OrdinalSyntax Transfer.Truth.structure using ( Ordinal )
-    module VHartogsSyntax = Forcing.HartogsSyntax Transfer.Truth.structure using ( Hartogs )
-    module VCardinalSyntax = Forcing.CardinalSyntax Transfer.Truth.structure using ( Cardinal; SuccessorCardinal )
-    module VFunctions = Forcing.FunctionSyntax Transfer.Truth.structure using ( CardinalLE )
-    module VSets = FOL.ZFModel Transfer.Truth.structure using ( _⊆ˢ_ )
-    module VCover = Geology.SimultaneousCover Transfer.Truth.structure using ( Regular )
+    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module AtBase; module Truth; 𝒱 )
+    module V = ZFStructure Reflection.𝒱 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
+    module VOrdinals = Forcing.OrdinalSyntax Reflection.𝒱 using ( Ordinal )
+    module VHartogsSyntax = Forcing.HartogsSyntax Reflection.𝒱 using ( Hartogs )
+    module VCardinalSyntax = Forcing.CardinalSyntax Reflection.𝒱 using ( Cardinal; SuccessorCardinal )
+    module VFunctions = Forcing.FunctionSyntax Reflection.𝒱 using ( CardinalLE )
+    module VSets = FOL.ZFModel Reflection.𝒱 using ( _⊆ˢ_ )
+    module VCover = Geology.SimultaneousCover Reflection.𝒱 using ( Regular )
 
     private
       member-bridge : (x y : V.S) → NoNew.Extension.membership x y ≡ (x V.∈ˢ y)
       member-bridge x y = refl
 
-    bridge : _≡_ {A = ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)} NoNew.Extension.structure Transfer.Truth.structure
+    bridge : _≡_ {A = ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)} NoNew.Extension.structure Reflection.𝒱
     bridge = structure-path _ (ZFStructure.isSetS NoNew.Extension.structure) (ZFStructure._≈ˢ_ NoNew.Extension.structure)
       NoNew.Extension.membership (V._∈ˢ_) member-bridge
 
     abstract
-      Vmodel : Forcing.OrdinaryTheory.OrdinaryZFC Transfer.Truth.structure
-      Vmodel = Transfer.Truth.WithChoice.ordinaryZFC WellOrders.hasWellOrder
+      Vmodel : Forcing.OrdinaryTheory.OrdinaryZFC Reflection.𝒱
+      Vmodel = Reflection.Truth.WithChoice.ordinaryZFC WellOrders.hasWellOrder
 
-    private module VHart = Forcing.OrdinaryHartogs.FromZFC Transfer.Truth.structure Vmodel Transfer.Truth.sheafQ nr using ( hartogs-cardinal; hartogs-unique; hartogs )
-    private module VCards = Forcing.OrdinaryCardinals.FromZFC Transfer.Truth.structure Vmodel Transfer.Truth.sheafQ nr using ( hartogs-successor )
-    private module VOrds = Forcing.OrdinaryOrdinals.FromZFC Transfer.Truth.structure Vmodel Transfer.Truth.sheafQ nr using ( member-ordinal )
-    private module VNaturals = Forcing.OrdinaryNaturals.FromZFC Transfer.Truth.structure Vmodel Transfer.Truth.sheafQ using ( ω; omega-natural; natural-unique )
-    private module VRegular = Geology.Regularity.FromZFC Transfer.Truth.structure Vmodel Transfer.Truth.sheafQ nr using ( regular )
+    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr using ( hartogs-cardinal; hartogs-unique; hartogs )
+    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr using ( hartogs-successor )
+    private module VOrds = Forcing.OrdinaryOrdinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr using ( member-ordinal )
+    private module VNaturals = Forcing.OrdinaryNaturals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( ω; omega-natural; natural-unique )
+    private module VRegular = Geology.Regularity.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr using ( regular )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
@@ -176,5 +173,5 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         successor : ⟨ VCardinalSyntax.SuccessorCardinal (embed D) (embed δ) ⟩♯
         successor = subst (λ w → ⟨ VCardinalSyntax.SuccessorCardinal w (embed δ) ⟩♯)
           (VHart.hartogs-unique (VHart.hartogs (embed δ)) (embed D) (embed δ)
-            (Forcing.OrdinaryHartogs.FromZFC.hartogs-law Transfer.Truth.structure Vmodel Transfer.Truth.sheafQ nr (embed δ)) Dᵛ-law)
+            (Forcing.OrdinaryHartogs.FromZFC.hartogs-law Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr (embed δ)) Dᵛ-law)
           (VCards.hartogs-successor (embed δ) (fst δᵛ-law))

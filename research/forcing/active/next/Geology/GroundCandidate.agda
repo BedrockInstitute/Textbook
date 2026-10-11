@@ -105,28 +105,28 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
 
-    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module V; module VC; module AtBase; module Truth )
+    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module V; module VC; module AtBase; module Truth; 𝒱 )
     private module Closure = Closures.AtGeneric B R z order U generic using ( module AtBase; module VR; module VP )
     private module Small = Smalls.AtGeneric B R z order U generic using ( module AtBase; Vmodel )
     private module Cover = Covers.AtGeneric B R z order U generic using ( module AtBase )
     private module Approximation = Approximations.AtGeneric B R z order U generic using ( module AtBase )
     open Reflection using ( module V; module VC )
-    module VB = Geology.BoundedSets Reflection.Truth.structure using ( Base )
-    module VRel = Geology.Relations Reflection.Truth.structure using ( Closed; PairsOver; SubsetAgreement; SuccessorWitnesses; CollapseClosed )
-    module VPair = Geology.PairProperties Reflection.Truth.structure using ( Cover; Approximation; Small; SmallIn; Bounded; Intersection )
-    module VF = Forcing.FunctionSyntax Reflection.Truth.structure using ( Injection; CardinalLE )
-    module VW = Forcing.WellOrder Reflection.Truth.structure using ( WellOrder )
-    module VT = Forcing.OrderTypeSyntax Reflection.Truth.structure using ( Collapse; Body )
-    module VS = FOL.ZFModel Reflection.Truth.structure using ( _⊆ˢ_ )
-    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.Truth.structure Small.Vmodel Reflection.Truth.sheafQ nr using ( compose-le )
-    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.Truth.structure Small.Vmodel Reflection.Truth.sheafQ nr using ( not-injection )
+    module VB = Geology.BoundedSets Reflection.𝒱 using ( Base )
+    module VRel = Geology.Relations Reflection.𝒱 using ( Closed; PairsOver; SubsetAgreement; SuccessorWitnesses; CollapseClosed )
+    module VPair = Geology.PairProperties Reflection.𝒱 using ( Cover; Approximation; Small; SmallIn; Bounded; Intersection )
+    module VF = Forcing.FunctionSyntax Reflection.𝒱 using ( Injection; CardinalLE )
+    module VW = Forcing.WellOrder Reflection.𝒱 using ( WellOrder )
+    module VT = Forcing.OrderTypeSyntax Reflection.𝒱 using ( Collapse; Body )
+    module VS = FOL.ZFModel Reflection.𝒱 using ( _⊆ˢ_ )
+    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ nr using ( compose-le )
+    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ nr using ( not-injection )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
       private module Reflected = Reflection.AtBase b hb using ( module Ground; membership; ground-membership; image-member; entry-transfer; kpair-transfer; entry-reflect; kpair-reflect; subset-transfer )
       open Reflected using ( membership; image-member; entry-reflect; kpair-reflect )
       open Reflected.Ground using ( embed )
-      private module Images = Forcing.GroundFunctions.WithEmbedding 𝒮 Reflection.Truth.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) embed Reflected.Ground.injective Reflected.Ground.membership-reading Reflected.Ground.image-kpair using ( image-injection )
+      private module Images = Forcing.GroundFunctions.WithEmbedding 𝒮 Reflection.𝒱 equality-reflects (λ x y equal → equal) (λ x y equal → equal) embed Reflected.Ground.injective Reflected.Ground.membership-reading Reflected.Ground.image-kpair using ( image-injection )
 
       private
         same : {v w : V.S} → ⟨ v V.≈ˢ w ⟩♯ → v ≡ w

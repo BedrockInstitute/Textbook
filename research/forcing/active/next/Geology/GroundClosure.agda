@@ -41,11 +41,11 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
 
-    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module V; module VC; module AtBase; module Truth )
+    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module V; module VC; module AtBase; 𝒱 )
     open Reflection using ( module V; module VC )
-    module VR = Geology.Relations Reflection.Truth.structure using ( Pairs; Image; Converse; Composite; MembershipOn; ImageClosed; ConverseClosed; CompositeClosed; MembershipClosed )
-    module VP = Geology.PairProperties Reflection.Truth.structure using ( Intersection; Restriction; Starts; IntersectionClosed; RestrictionClosed )
-    module VT = Forcing.OrderTypeSyntax Reflection.Truth.structure using ( Collapse; Body )
+    module VR = Geology.Relations Reflection.𝒱 using ( Pairs; Image; Converse; Composite; MembershipOn; ImageClosed; ConverseClosed; CompositeClosed; MembershipClosed )
+    module VP = Geology.PairProperties Reflection.𝒱 using ( Intersection; Restriction; Starts; IntersectionClosed; RestrictionClosed )
+    module VT = Forcing.OrderTypeSyntax Reflection.𝒱 using ( Collapse; Body )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
@@ -207,7 +207,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       collapse-up : (X W c : S) → ⟨ Collapse X W c ⟩♯ → ⟨ VT.Collapse (embed X) (embed W) (embed c) ⟩♯
       collapse-up X W c (bounded , coverage , steps) = bounded′ , coverage′ , steps′
         where
-        bounded′ : ⟨ Forcing.OrderTypeSyntax.Bounded Reflection.Truth.structure (embed X) (embed c) ⟩♯
+        bounded′ : ⟨ Forcing.OrderTypeSyntax.Bounded Reflection.𝒱 (embed X) (embed c) ⟩♯
         bounded′ p′ hp′ = recΩ (Pair p′) (λ { (p , hp , e) → at p hp e }) (membership c p′ hp′)
           where
           Pair : V.S → Ω♯⁺ ℓ
@@ -216,7 +216,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           lifted p = map♯ (λ { (x , rest) → embed x , map♯ (λ { (t , hx , pair) → embed t , image-member x X hx , kpair-up p x t pair }) rest })
           at : (p : S) → ⟨ p ∈ˢ c ⟩♯ → ⟨ embed p V.≈ˢ p′ ⟩♯ → ⟨ Pair p′ ⟩♯
           at p hp e = subst (λ w → ⟨ Pair w ⟩♯) (same e) (lifted p (bounded p hp))
-        coverage′ : ⟨ Forcing.RecursionSyntax.Coverage Reflection.Truth.structure (embed c) (embed X) ⟩♯
+        coverage′ : ⟨ Forcing.RecursionSyntax.Coverage Reflection.𝒱 (embed c) (embed X) ⟩♯
         coverage′ x′ hx′ = recΩ (Value x′) (λ { (x , hx , e) → at x hx e }) (membership X x′ hx′)
           where
           Value : V.S → Ω♯⁺ ℓ
@@ -242,7 +242,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           where
           target : Ω♯⁺ ℓ
           target = ∃̃[ z ∶ S ] (embed z V.≈ˢ z′) ∧̃ Forcing.OrderTypeSyntax.Body 𝒮 X W c x z
-        steps′ : ⟨ Forcing.OrderTypeSyntax.Steps Reflection.Truth.structure (embed X) (embed W) (embed c) ⟩♯
+        steps′ : ⟨ Forcing.OrderTypeSyntax.Steps Reflection.𝒱 (embed X) (embed W) (embed c) ⟩♯
         steps′ x′ t′ entry = recΩ Goal
           (λ { (x , rest) → recΩ Goal
             (λ { (t , ex , et , old) → subst (λ w → ⟨ Goal′ w t′ ⟩♯) (same ex) (subst (λ w → ⟨ Goal′ (embed x) w ⟩♯) (same et) (at x t old)) })

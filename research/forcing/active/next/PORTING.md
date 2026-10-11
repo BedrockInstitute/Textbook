@@ -766,3 +766,50 @@ file records the interface decisions that later waves must follow.
   `RegularOpenRelation`. No `fullness` parameter anywhere.
 - Landed in `next/` by the coordinator (the agent's write into `next/` was denied by the permission
   system; the owner approved landing it).
+
+## Hygiene log
+
+- Scope: the three modules above their gate after wave 3 (`Geology.GroundCodes`, `Geology.Definability`,
+  `Forcing.CohenFamily`); behavior-preserving, no statement, export name or assumption changed except one
+  added export (`GroundReflect.FromZFC.AtGeneric.𝒱`, decision 41) and the respelling of `SmallForcing`'s
+  `bridge`/`Vmodel` types to `Reflection.𝒱` (definitionally the same structure). Originals and the
+  working tree are in the session scratch `sheafify/hygiene/` (`orig/`, `control/`, `work/`, logs).
+- Mechanism common to all three (C-31, measured with `refl` probes in `Definability`): module-application
+  arguments are stored in body (inlined) form, while a qualified copy name written in a signature stays a
+  copy. When the two meet under a heavy head (`GroundPredicate`, `Fiber`, an evaluator), the checker does not
+  compare the arguments first: it unfolds the whole proposition, and every atom projects the extension
+  structure. `VCand.GroundPredicate x p ≡ Geology.Candidate.GroundPredicate Reflection.𝒱 x p` by `refl`
+  costs 2.2 s; the same with the inlined `GroundReflect.FromZFC.AtGeneric.𝒱 …` argument below 10 ms.
+- `GroundCodes`: `matrix-transfer` (1,061 ms) is `Ω♯⁺≡ (λ h → h) (λ h → h) ∙ transfer … ∙ Ω♯⁺≡ (λ h → h)
+  (λ h → h)` (decision 14), 103 ms. Decision 41 for geology: `GroundReflect.AtGeneric` defines
+  `𝒱 = Transfer.Truth.structure` once; `V`, `VC`, `_⊆ᵛ_` and every `Reflection.Truth.structure` in
+  `GroundClosure`, `GroundCandidate`, `GroundCodes`, `Definability`, `SmallForcing` use `Reflection.𝒱`;
+  `SmallForcing` takes `Truth` from `GroundReflect` (its own `GroundTransfer` application deleted, one chain).
+- `Definability`: `formula-reading` (2,192 ms, the "floor" of wave 3b) now reuses the abstract
+  `CandidateSyntax.ground-reading` at `Reflection.𝒱` (inlined argument, so it matches `VSem`/`VCand`),
+  carried along `uniform 𝒯 : groundFormula 𝒯 ≡ groundFormula 𝒮` and along a where-lemma
+  `at : (p q : V.S) → p ≡ q → …` applied to `parameter-path : embed parameter ≡ embed parameter`, whose
+  signature supplies the copy-form `embed parameter` of the statement (a body argument would be inlined
+  and unfold the whole reading again: 3.2 s). Cost about 110 ms (`uniform` 61, `at` 50).
+- `CohenFamily`: wave 3a's guess (`At (ZFStructure.S structure)` against `At Carrier`) is worth about
+  0.1 s per definition; `Semantics` is respelled to Fibers' form anyway. The rest: `law` restated `Fiber`
+  in its signature (copy names) against `RowFiber`'s body (inlined), 616 ms even at variables. Cure: one
+  private `member-at (o F W x y z D)` at variables, with the fiber law typed through a module application
+  `Fibered = Forcing.Fibers Extension.structure using ( Fiber )`; `row-member` applies it once (317 ms for
+  the copy/inlined boundary). `law`+`forward`+`backward` 1,762 ms to 468 ms with `row-member`. Tried and
+  rejected: a named `RowLaw` (law 1,252 ms), metas for `x y z` (2.3 s).
+- Gate (`measure.py`, two cold runs, minimum, module ms of `--profile=modules`, same session; legacy is
+  the wave 3b legacy tree; one other Agda process in some runs; seconds legacy / committed / new):
+  `GroundCodes` 4.57 / 5.66 / 4.24, `Definability` 1.85 / 4.48 / 2.19 (bound 2.15, 0.04 over; with
+  `GroundDefinability` 13.50 / 4.58 / 2.30), `CohenFamily` 5.01 / 4.97 / 3.58; changed consumers
+  `GroundReflect` 1.73 / 0.77 / 0.75, `SmallForcing` 0.87 / 0.70 / 1.17 (at the +0.3 s allowance),
+  `GroundClosure` 2.54 / 2.62 / 2.29, `GroundCandidate` 3.39 / 3.63 / 3.42; unchanged consumers within
+  0.03 s of committed (`CohenNotCH` 2.59, `CohenGenericConsequences` 0.99 (legacy 0.69, at the allowance
+  before and after), `K11.LCohen` 7.48, the rest below 0.8). Sum of the 19 measured modules 36.92 s
+  committed, 31.79 s new. `SmallForcing` pays `δᵛ-law`/`Dᵛ-law` (+0.65 s profile: `CCCCardinals`' fact over
+  the original structure against `Hartogs` at `𝒱`); keeping it on its own `GroundTransfer` chain with only
+  `Vmodel` at `𝒱` measured `SmallForcing` 0.69 but `Definability` 3.16, `GroundCandidate` 3.64 (worse in sum).
+  Files: `sheafify/hygiene/g-{work,control,legacy}.json`, `g-v2.json`.
+- Rechecked in `next/` with `check.py` (exit 0 each): the seven changed modules and every consumer:
+  `GroundDefinability`, `CohenGround`, `Geology.LCohenGround`, `CohenNotCH`, `CohenGenericConsequences`,
+  `CohenOrdinals`, `CohenGroundBoundary`, `K11.{LGroundOperations,LGroundTheory,LGeneric,LCohen,LCohenGroundBoundary}`.

@@ -8,7 +8,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Geology.Definability {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
 
 open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
 open import FOL.ZFStructure using ( sheafTruth )
 open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
@@ -52,6 +52,10 @@ import Geology.CandidateSyntax
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open Connectives {ℓ} {ℓ-suc ℓ}
+
+private
+  uniform : (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) → Geology.CandidateSyntax.groundFormula 𝒯 ≡ Geology.CandidateSyntax.groundFormula 𝒮
+  uniform 𝒯 = refl
 
 module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
 
@@ -131,24 +135,24 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
 
-    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module V; module VC; module AtBase; module Truth )
+    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module V; module VC; module AtBase; module Truth; 𝒱 )
     private module Small = Smalls.AtGeneric B R z order U generic using ( module AtBase; Vmodel )
     private module Candidate = Candidates.AtGeneric B R z order U generic using ( module AtBase )
     private module Coding = CodesN.AtGeneric B R z order U generic using ( module AtBase )
     private module Closure = Closures.AtGeneric B R z order U generic using ( module AtBase )
     open Reflection using ( module V; module VC )
-    module VCand = Geology.Candidate Reflection.Truth.structure using ( GroundPredicate; Candidate; BaseP; Limit; base-record; base-predicate )
-    private module VOrd = Forcing.OrdinalSyntax Reflection.Truth.structure using ( Ordinal; ordinal-transitive )
-    private module VInf = Forcing.Infinity Reflection.Truth.structure using ( Successor )
-    private module VSets = Forcing.OrdinaryOperations.FromZFC Reflection.Truth.structure Small.Vmodel Reflection.Truth.sheafQ using ( hasFoundation )
-    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.Truth.structure Small.Vmodel Reflection.Truth.sheafQ nr using ( successor-unique )
-    private module VBounded = Geology.BoundedSets.FromZFC Reflection.Truth.structure Small.Vmodel Reflection.Truth.sheafQ nr using ( inclusion )
-    private module VPairs = Forcing.PairProperties.WithEquality Reflection.Truth.structure (λ x y e → e) (λ x y e → e) using ( kPair-injective )
-    private module VCodes = Geology.Codes Reflection.Truth.structure using ( Codes )
+    module VCand = Geology.Candidate Reflection.𝒱 using ( GroundPredicate; Candidate; BaseP; Limit; base-record; base-predicate )
+    private module VOrd = Forcing.OrdinalSyntax Reflection.𝒱 using ( Ordinal; ordinal-transitive )
+    private module VInf = Forcing.Infinity Reflection.𝒱 using ( Successor )
+    private module VSets = Forcing.OrdinaryOperations.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( hasFoundation )
+    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ nr using ( successor-unique )
+    private module VBounded = Geology.BoundedSets.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ nr using ( inclusion )
+    private module VPairs = Forcing.PairProperties.WithEquality Reflection.𝒱 (λ x y e → e) (λ x y e → e) using ( kPair-injective )
+    private module VCodes = Geology.Codes Reflection.𝒱 using ( Codes )
     private
       emptyV : ⊥₀ → V.S
       emptyV ()
-    private module VSem = FOL.Semantics.At Reflection.Truth.structure (sheafTruth (ZFStructure.S Reflection.Truth.structure)) ⊥₀ emptyV using ( _⊨_ )
+    private module VSem = FOL.Semantics.At Reflection.𝒱 (sheafTruth (ZFStructure.S Reflection.𝒱)) ⊥₀ emptyV using ( _⊨_ )
     open VSem public using () renaming ( _⊨_ to _⊨ⱽ_ )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
@@ -156,7 +160,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       private module Reflected = Reflection.AtBase b hb using ( module Ground; membership; ground-membership; image-member; kpair-transfer )
       open Reflected using ( membership; image-member )
       open Reflected.Ground public using ( embed )
-      private module Images = Forcing.GroundOrdinals.WithFoundation 𝒮 Reflection.Truth.structure equality-reflects (λ x y e → e) (λ x y e → e) VSets.hasFoundation embed Reflected.Ground.injective Reflected.Ground.membership-reading using ( image-ordinal )
+      private module Images = Forcing.GroundOrdinals.WithFoundation 𝒮 Reflection.𝒱 equality-reflects (λ x y e → e) (λ x y e → e) VSets.hasFoundation embed Reflected.Ground.injective Reflected.Ground.membership-reading using ( image-ordinal )
       private module Settled = Small.AtBase b hb using ( no-new-ordinals; module Setting )
       private module Setting = Settled.Setting (κ₀ B) (κ₀-ordinal B) (κ₀-infinite B) (κ₀-size B) using ( δ; D; regular; successor; δ∈D )
 
@@ -230,7 +234,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           Codes′.WithClosure.coded closure
 
         N-includes : (M : V.S) → ⟨ VCand.BaseP M (embed δ) (embed θ) (embed r₀) (embed D) ⟩♯
-          → ⟨ Geology.BoundedSets.Coded Reflection.Truth.structure VCodes.Codes M (embed θ) ⟩♯
+          → ⟨ Geology.BoundedSets.Coded Reflection.𝒱 VCodes.Codes M (embed θ) ⟩♯
           → (x : V.S) → ⟨ x V.∈ˢ M ⟩♯ → ⟨ ∃̃[ a ∶ S ] (embed a V.≈ˢ x) ⟩♯
         N-includes M baseM codedM x hx = map♯ (λ { (y , _ , e) → y , e })
           (from-N x (VBounded.inclusion VCodes.Codes M N (embed δ) (embed θ) (embed r₀) (embed D) ordinalᵛ
@@ -291,7 +295,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           rr′ = snd sides
           DD′ : embed D ≡ D′
           DD′ = VCards.successor-unique (embed D) D′ (embed δ) Setting.successor
-            (subst (λ w → ⟨ Forcing.CardinalSyntax.SuccessorCardinal Reflection.Truth.structure D′ w ⟩♯) (sym δδ′) successor′)
+            (subst (λ w → ⟨ Forcing.CardinalSyntax.SuccessorCardinal Reflection.𝒱 D′ w ⟩♯) (sym δδ′) successor′)
           with-height : (θ : S) → ⟨ Ordinal θ ⟩♯ → embed θ ≡ θ′ → ⟨ Goal ⟩♯
           with-height θ ordθ θθ′ = recΩ Goal
             (λ { (F , graph , coverage) → H.N-includes F (graph , coverage) M baseM′ codedM′ x hx })
@@ -312,8 +316,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
               (subst (λ w → ⟨ VCand.BaseP M (embed δ) (embed θ) w D′ ⟩♯) (sym rr′)
               (subst (λ w → ⟨ VCand.BaseP M (embed δ) w r′ D′ ⟩♯) (sym θθ′)
               (subst (λ w → ⟨ VCand.BaseP M w θ′ r′ D′ ⟩♯) (sym δδ′) baseM)))
-            codedM′ : ⟨ Geology.BoundedSets.Coded Reflection.Truth.structure VCodes.Codes M (embed θ) ⟩♯
-            codedM′ = subst (λ w → ⟨ Geology.BoundedSets.Coded Reflection.Truth.structure VCodes.Codes M w ⟩♯) (sym θθ′) codedM
+            codedM′ : ⟨ Geology.BoundedSets.Coded Reflection.𝒱 VCodes.Codes M (embed θ) ⟩♯
+            codedM′ = subst (λ w → ⟨ Geology.BoundedSets.Coded Reflection.𝒱 VCodes.Codes M w ⟩♯) (sym θθ′) codedM
 
       ground-definable : (x : V.S)
         → (⟨ ∃̃[ a ∶ S ] (embed a V.≈ˢ x) ⟩♯ → ⟨ VCand.GroundPredicate x (embed parameter) ⟩♯)
@@ -328,7 +332,14 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
       formula-reading : (x : V.S) → ((x ∷ embed parameter ∷ []) ⊨ⱽ Geology.CandidateSyntax.groundFormula 𝒮)
         ≡ VCand.GroundPredicate x (embed parameter)
-      formula-reading x = Ω♯⁺≡ (λ h → h) (λ h → h)
+      formula-reading x = at _ _ parameter-path
+        where
+        at : (p q : V.S) → p ≡ q → ((x ∷ q ∷ []) ⊨ⱽ Geology.CandidateSyntax.groundFormula 𝒮) ≡ VCand.GroundPredicate x q
+        at p q e = subst (λ w → ((x ∷ w ∷ []) ⊨ⱽ Geology.CandidateSyntax.groundFormula 𝒮) ≡ VCand.GroundPredicate x w) e
+          (subst (λ φ → ((x ∷ p ∷ []) ⊨ⱽ φ) ≡ VCand.GroundPredicate x p) (uniform Reflection.𝒱)
+            (Geology.CandidateSyntax.ground-reading Reflection.𝒱 emptyV x p))
+        parameter-path : embed parameter ≡ embed parameter
+        parameter-path = refl
 
       ground-definable-formula : Σ[ r ∶ S ] ((x : V.S)
         → (⟨ Ground x ⟩♯ → ⟨ (x ∷ embed r ∷ []) ⊨ⱽ Geology.CandidateSyntax.groundFormula 𝒮 ⟩♯)

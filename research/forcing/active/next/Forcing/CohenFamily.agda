@@ -57,8 +57,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       private module Model = ZFStructure Extension.structure using ( _≈ˢ_ ) renaming ( _∈ˢ_ to _∈ᴱ_ )
       private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair; binary; binary-reading; entryAt; kPairAt )
       private module FunctionSyntax = Forcing.FunctionSyntax Extension.structure using ( Function; Injection; Injective )
-      private module Semantics = FOL.Semantics.At Extension.structure (sheafTruth _) Extension.Carrier id using ( _⊨_ )
+      private module Semantics = FOL.Semantics.At Extension.structure (sheafTruth (ZFStructure.S Extension.structure)) (ZFStructure.S Extension.structure) id using ( _⊨_ )
       private module Fibers = Forcing.Fibers.FromZFC Extension.structure Choice.ordinaryZFC Extension.sheafQ using ( module Family )
+      private module Fibered = Forcing.Fibers Extension.structure using ( Fiber )
       private module Equality = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal) using ( module WithPairing )
       private module Pairing = Equality.WithPairing Extension.hasPair using ( module WithExtensionality )
       private module Unique = Pairing.WithExtensionality (λ {s} {t} agree → Extension.extensional s t agree) using ( kpair-unique )
@@ -129,35 +130,27 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
       private
         RowFiber : Extension.Carrier → Extension.Carrier → Ω♯⁺ ℓ
-        RowFiber x D = Model._∈ᴱ_ x (embed κ) ∧̃ Forcing.Fibers.Fiber Extension.structure
-          (rowFormula (embed Application.one-bit) Function.graph) (embed Naturals.ω) x D
+        RowFiber x D = Model._∈ᴱ_ x (embed κ) ∧̃ Fibered.Fiber (rowFormula (embed Application.one-bit) Function.graph) (embed Naturals.ω) x D
 
         entry-law : (x D : Extension.Carrier) → ⟨ Codes.Entry x D Family.graph ⟩♯ → ⟨ RowFiber x D ⟩♯
         entry-law x D = subst {x = Codes.Entry x D Family.graph} {y = RowFiber x D} ⟨_⟩♯ (Family.entry-reading x D)
 
+        member-at : (o F W x y z D : Extension.Carrier) → ⟨ Fibered.Fiber (rowFormula o F) W x D ⟩♯
+          → ⟨ Model._∈ᴱ_ y W ⟩♯ → ⟨ Codes.KPair z x y ⟩♯ → Extension.membership y D ≡ Codes.Entry z o F
+        member-at o F W x y z D law hy pair = Ω♯⁺≡ forward backward
+          where
+          forward : ⟨ Extension.membership y D ⟩♯ → ⟨ Codes.Entry z o F ⟩♯
+          forward member = recΩ (Codes.Entry z o F)
+            (λ { (q , hq , edge) → subst (λ w → ⟨ Codes.Entry w o F ⟩♯) (Unique.kpair-unique q z x y hq pair) edge })
+            (subst ⟨_⟩♯ (row-reading o F x y) (snd (fst (law y) member)))
+          backward : ⟨ Codes.Entry z o F ⟩♯ → ⟨ Extension.membership y D ⟩♯
+          backward edge = snd (law y) (hy , subst ⟨_⟩♯ (sym (row-reading o F x y)) ∣ z , pair , edge ∣♯)
+
       row-member : (i n a : S) → ⟨ n ∈ˢ Naturals.ω ⟩♯ → ⟨ KPair a i n ⟩♯
         → (D : Extension.Carrier) → ⟨ Codes.Entry (embed i) D Family.graph ⟩♯
         → Extension.membership (embed n) D ≡ Codes.Entry (embed a) (embed Application.one-bit) Function.graph
-      row-member i n a hn pair D entry = Ω♯⁺≡ forward backward
-        where
-        law : ⟨ Forcing.Fibers.Fiber Extension.structure
-          (rowFormula (embed Application.one-bit) Function.graph) (embed Naturals.ω) (embed i) D ⟩♯
-        law = snd (entry-law (embed i) D entry)
-
-        forward : ⟨ Extension.membership (embed n) D ⟩♯
-          → ⟨ Codes.Entry (embed a) (embed Application.one-bit) Function.graph ⟩♯
-        forward member = recΩ (Codes.Entry (embed a) (embed Application.one-bit) Function.graph)
-          (λ { (q , hq , edge) → subst
-            (λ x → ⟨ Codes.Entry x (embed Application.one-bit) Function.graph ⟩♯)
-            (Unique.kpair-unique q (embed a) (embed i) (embed n) hq (image-kpair a i n pair)) edge })
-          (subst ⟨_⟩♯ (row-reading (embed Application.one-bit) Function.graph (embed i) (embed n)) (snd (fst (law (embed n)) member)))
-
-        backward : ⟨ Codes.Entry (embed a) (embed Application.one-bit) Function.graph ⟩♯
-          → ⟨ Extension.membership (embed n) D ⟩♯
-        backward edge = snd (law (embed n))
-          (subst ⟨_⟩♯ (sym (ground-membership n Naturals.ω)) hn ,
-            subst ⟨_⟩♯ (sym (row-reading (embed Application.one-bit) Function.graph (embed i) (embed n)))
-              ∣ embed a , image-kpair a i n pair , edge ∣♯)
+      row-member i n a hn pair D entry = member-at (embed Application.one-bit) Function.graph (embed Naturals.ω) (embed i) (embed n) (embed a) D
+        (snd (entry-law (embed i) D entry)) (subst ⟨_⟩♯ (sym (ground-membership n Naturals.ω)) hn) (image-kpair a i n pair)
 
       edge : (p a c : S) → ⟨ U p ⟩♯ → ⟨ Entry a c p ⟩♯ → ⟨ Codes.Entry (embed a) (embed c) Function.graph ⟩♯
       edge p a c hp entry = subst ⟨_⟩♯ (sym (Function.entry-reading (embed a) (embed c)))

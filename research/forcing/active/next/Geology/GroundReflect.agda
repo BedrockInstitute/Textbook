@@ -33,9 +33,13 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
     private module Transfer = Transfers.AtGeneric B R z order U generic using ( module Truth; module AtBase )
     open Transfer public using ( module Truth )
-    module V = ZFStructure Transfer.Truth.structure using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-    module VC = Forcing.Coding Transfer.Truth.structure using ( Entry; KPair; Singleton; Pair )
-    open FOL.ZFModel Transfer.Truth.structure using () renaming ( _⊆ˢ_ to _⊆ᵛ_ )
+
+    𝒱 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
+    𝒱 = Transfer.Truth.structure
+
+    module V = ZFStructure 𝒱 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
+    module VC = Forcing.Coding 𝒱 using ( Entry; KPair; Singleton; Pair )
+    open FOL.ZFModel 𝒱 using () renaming ( _⊆ˢ_ to _⊆ᵛ_ )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 

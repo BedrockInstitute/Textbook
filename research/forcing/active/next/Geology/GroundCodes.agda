@@ -8,7 +8,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Geology.GroundCodes {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
 
 open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_ )
 open import FOL.LevyHierarchy using ( checkΔ₀ )
 open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
@@ -116,22 +116,22 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
 
-    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module V; module VC; module AtBase; module Truth )
+    private module Reflection = Reflections.AtGeneric B R z order U generic using ( module V; module VC; module AtBase; module Truth; 𝒱 )
     private module Small = Smalls.AtGeneric B R z order U generic using ( Vmodel )
     open Reflection using ( module V; module VC )
-    module VPr = Forcing.Products Reflection.Truth.structure using ( Product; Cartesian )
-    module VPS = Forcing.OrdinalPairSyntax Reflection.Truth.structure using ( CanonicalLess; Maximum; Lex )
-    module VCodes = Geology.Codes Reflection.Truth.structure using ( Mark; DecodeStep; DecodingGraph; CanonicalOn; Codes )
-    module VRel = Geology.Relations Reflection.Truth.structure using ( Pairs )
-    private module VSets = Forcing.OrdinaryOperations.FromZFC Reflection.Truth.structure Small.Vmodel Reflection.Truth.sheafQ using ( hasPair; extensional )
-    private module VEquality = Forcing.PairProperties.WithEquality Reflection.Truth.structure (λ x y e → e) (λ x y e → e) using ( module WithPairing )
+    module VPr = Forcing.Products Reflection.𝒱 using ( Product; Cartesian )
+    module VPS = Forcing.OrdinalPairSyntax Reflection.𝒱 using ( CanonicalLess; Maximum; Lex )
+    module VCodes = Geology.Codes Reflection.𝒱 using ( Mark; DecodeStep; DecodingGraph; CanonicalOn; Codes )
+    module VRel = Geology.Relations Reflection.𝒱 using ( Pairs )
+    private module VSets = Forcing.OrdinaryOperations.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( hasPair; extensional )
+    private module VEquality = Forcing.PairProperties.WithEquality Reflection.𝒱 (λ x y e → e) (λ x y e → e) using ( module WithPairing )
     private module VUnique = VEquality.WithPairing.WithExtensionality VSets.hasPair VSets.extensional using ( kpair-unique )
-    private module VUniqueness = Geology.CodeUniqueness.FromZFC Reflection.Truth.structure Small.Vmodel Reflection.Truth.sheafQ nr using ( codes-agree )
-    private module VOrdinals = Forcing.OrdinaryOrdinals.FromZFC Reflection.Truth.structure Small.Vmodel Reflection.Truth.sheafQ nr using ( member-ordinal )
-    module VOrd = Forcing.OrdinalSyntax Reflection.Truth.structure using ( Ordinal )
-    module VB = Geology.BoundedSets Reflection.Truth.structure using ( Decodes; Coded )
-    module VPair = Geology.PairProperties Reflection.Truth.structure using ( Bounded )
-    module VS = FOL.ZFModel Reflection.Truth.structure using ( _⊆ˢ_ )
+    private module VUniqueness = Geology.CodeUniqueness.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ nr using ( codes-agree )
+    private module VOrdinals = Forcing.OrdinaryOrdinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ nr using ( member-ordinal )
+    module VOrd = Forcing.OrdinalSyntax Reflection.𝒱 using ( Ordinal )
+    module VB = Geology.BoundedSets Reflection.𝒱 using ( Decodes; Coded )
+    module VPair = Geology.PairProperties Reflection.𝒱 using ( Bounded )
+    module VS = FOL.ZFModel Reflection.𝒱 using ( _⊆ˢ_ )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
@@ -194,7 +194,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
         matrix-transfer : (p q a b c d m n : S) → Matrixᵛ (embed p) (embed q) (embed a) (embed b) (embed c) (embed d) (embed m) (embed n)
           ≡ Matrix p q a b c d m n
-        matrix-transfer p q a b c d m n = Reflected.transfer matrixAt (checkΔ₀ _ tt) (p ∷ q ∷ a ∷ b ∷ c ∷ d ∷ m ∷ n ∷ [])
+        matrix-transfer p q a b c d m n = Ω♯⁺≡ (λ h → h) (λ h → h) ∙ Reflected.transfer matrixAt (checkΔ₀ _ tt) (p ∷ q ∷ a ∷ b ∷ c ∷ d ∷ m ∷ n ∷ []) ∙ Ω♯⁺≡ (λ h → h) (λ h → h)
 
         maximum-ground : (a b : S) (m′ : V.S) → ⟨ VPS.Maximum (embed a) (embed b) m′ ⟩♯ → ⟨ ∃̃[ m ∶ S ] (embed m V.≈ˢ m′) ⟩♯
         maximum-ground a b m′ = map♯ (λ { (inl (e , _)) → a , sym (same e) ; (inr (e , _)) → b , sym (same e) })
@@ -377,7 +377,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
               code
               where
               at : (P′ Wc′ c′ G′ β₀′ : V.S) → ⟨ VCodes.CanonicalOn (embed κ) P′ Wc′ ⟩♯
-                → ⟨ Forcing.OrderTypeSyntax.Collapse Reflection.Truth.structure P′ Wc′ c′ ⟩♯
+                → ⟨ Forcing.OrderTypeSyntax.Collapse Reflection.𝒱 P′ Wc′ c′ ⟩♯
                 → ⟨ VCodes.DecodingGraph (embed κ) c′ (embed A) G′ ⟩♯ → ⟨ β₀′ V.∈ˢ embed κ ⟩♯
                 → ⟨ VC.Entry β₀′ x G′ ⟩♯ → ⟨ x V.∈ˢ N ⟩♯
               at P′ Wc′ c′ G′ β₀′ canon′ collapse′ graph′ hβ₀′ ex′ = recΩ (x V.∈ˢ N)
