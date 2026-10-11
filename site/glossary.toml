@@ -206,9 +206,9 @@ introduced_in = "V.Hierarchy"
 matching = "auto"
 show_original = ["zh"]
 forms_en = ["cumulative hierarchies"]
-recap_en = "In set theory, the universe of well-founded sets. Following HoTT, the book constructs it as the higher inductive type `V♯`{.Agda} of sets, with one more construction: sets given under an irrefutable hypothesis glue into a single set of `V♯`{.Agda}."
-recap_zh = "集合论中的良基集合宇宙。本书沿用 HoTT 的做法，把它构造为集合的高阶归纳类型 `V♯`{.Agda}，并增加一种构造：在一个不可反驳的假设下给出的集合，可以粘合成 `V♯`{.Agda} 中的一个集合。"
-recap_ja = "集合論における整礎的な集合の宇宙。本書は HoTT にならい、それを集合の高階帰納型 `V♯`{.Agda} として構成し、構成を一つ加える。反論不能な仮定のもとで与えられた集合は、`V♯`{.Agda} の一つの集合に貼り合わされる。"
+recap_en = "In set theory, the universe of well-founded sets. Following HoTT, the book constructs it as a higher inductive type of sets, with one more construction: sets given under an irrefutable hypothesis glue into a single set. The resulting type is `V♯`{.Agda}."
+recap_zh = "集合论中的良基集合宇宙。本书沿用 HoTT 的做法，把它构造为集合的高阶归纳类型，并增加一种构造：在一个不可反驳的假设下给出的集合，可以粘合成一个集合。这样得到的类型就是 `V♯`{.Agda}。"
+recap_ja = "集合論における整礎的な集合の宇宙。本書は HoTT にならい、それを集合の高階帰納型として構成し、さらに構成を一つ加える。反論不能な仮定のもとで与えられた集合は、一つの集合に貼り合わされる。こうして得られる型が `V♯`{.Agda} である。"
 presence = true
 notes = "V; the zh rendering is already in use in site/reading-catalog.json"
 
