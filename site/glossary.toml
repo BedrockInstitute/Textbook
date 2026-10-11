@@ -255,11 +255,20 @@ presence = true
 
 [[term]]
 category = "Set theory"
+id = "inner-model"
+audience = "reader"
 en = "inner model"
+forms_en = ["inner models"]
 zh = "内模型"
 ja = "内部モデル"
+introduced_in = "L.Model"
+matching = "auto"
+show_original = ["zh"]
+recap_en = "A transitive class of the cumulative hierarchy `V♯`{.Agda} that contains every ordinal and whose restricted structure is a model of ZF. The constructible universe is one."
+recap_zh = "累积层级 `V♯`{.Agda} 中的一个传递类：它包含所有序数，并且其限制结构是 ZF 的模型。可构造宇宙就是这样的类。"
+recap_ja = "累積階層 `V♯`{.Agda} の推移的クラスで、すべての順序数を含み、その制限された構造が ZF のモデルであるもの。構成可能宇宙はその一つである。"
 presence = true
-notes = "the zh rendering is already in use in the README trio"
+notes = "the zh rendering is already in use in the README trio. Reader term since 2026-10-11: defined as isInnerModel in L.Model (a transitive class containing every ordinal whose restriction is a ZF model, after Jech's definition of an inner model of ZF), and isInnerModelL proves that the constructible universe is one. Established renderings: zh 内模型 (as in 内模型理论), ja 内部モデル (as in 内部モデル理論); see dev/literature/glossary-review-2026-08.md. Origin's preface (forcing, inner models) and Theorems 1 and 2 (an inner model of V♯) link automatically, since Origin is a preview chapter."
 
 # ---- Type theory -------------------------------------------------------------
 
