@@ -22,17 +22,21 @@ forcing, inner models, and the structure of V.
 
 The first, self-contained target was a full mechanization of
 
-> **`L` ⊨ GCH**, where `L` is the constructible hierarchy built over the
-> cumulative hierarchy `V♯`, a higher inductive type of double-negation sheaves.
-> This is a semantic theorem internal to the host.
+> **`L` ⊨ GCH**, where `L` is the constructible universe built inside the
+> cumulative hierarchy `V♯`, a higher inductive type that is itself a
+> double-negation sheaf. This is a semantic theorem internal to the host.
 
 **It is proved.** `L⊨GCH` and `L⊨ZFC` are both stated in
 [src/Origin.lagda.md](src/Origin.lagda.md), each on two resizing atoms and
 nothing else: the metatheory assumes no excluded middle and no choice principle.
 Null resizing `NullResizing ℓ` gives every null proposition one level up a copy
-at the level below; Ω♯-resizing `Ω♯Resizing ℓ` says that the truth values of the
-logic of null propositions form a small type. Both follow from the familiar
-Ω⁺-resizing.
+at the level below; Ω♯-resizing `Ω♯Resizing ℓ` says that the small truth values
+`Ω♯ ℓ`, the stable propositions of a level, form a small type. Both follow from
+the familiar Ω⁺-resizing.
+Each model theorem keeps a per-axiom assumption ledger: in `V♯` most axioms of ZF
+consume neither atom, and in `L` Ω♯-resizing builds the stages, while null
+resizing pays for separation and replacement for every formula, power set and
+choice.
 GCH itself is stated internally: internal cardinals, internal injections, the
 model's own power set.
 The proof term is `L⊨GCH` in `src/L/GCH/Theorem.lagda.md`.
