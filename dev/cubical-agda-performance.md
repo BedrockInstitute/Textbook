@@ -20,7 +20,8 @@ measurement records, its archived source trees, its batch logs, and the reports 
 1,240 investigation tasks. Duplicate findings were merged, and every distinct finding maps to at
 least one rule; nothing was excluded. Each Evidence field cites where the figure was recorded, in
 the form `archive: <path> <entry>`. The archive itself is not published; the citations show that
-each figure has a recorded source.
+each figure has a recorded source. Evidence from later optimization rounds cites the round's
+report in the same form.
 
 ## How to read a rule
 
@@ -116,6 +117,7 @@ explodes (H-5).
 | Statement about a concrete stage is slow; same at a variable is fast | C-9, C-10, S-1 |
 | Cost appears in every consumer of one lemma | S-6, S-8 |
 | Seal applied, nothing moved | S-15, Q-5, Q-7 |
+| A seal that once paid measures flat after a refactor | S-16, Q-20 |
 | `with` or inline branch hangs or exhausts heap | E-1, E-2, E-3, E-4 |
 | Truncation eliminator slow | E-8, E-9, E-11 |
 | Unsolved metas, or success depends on clause order | I-1, I-2, I-6 |
@@ -127,6 +129,7 @@ explodes (H-5).
 | Heap wall only inside a large file | M-15, H-7 |
 | Whole-tree check walls after a small edit | H-8, M-17, T-5 |
 | Timing differs between days or sessions | Q-11, Q-13, Q-14 |
+| Peak RSS rose or fell with no heavy definition changed | H-14 |
 | Warm check is fast, cold check is slow | Q-8, A-10 |
 | Deep iterate (`iter n`) costs grow by ~40x per level | C-2, C-12 |
 
@@ -405,7 +408,9 @@ syntactic.
   direction of a respelled lemma often stays flat (residual content). Spelling a big evaluator
   output as its definitionally equal truncated Σ in a type regressed (profile 56,117 to 57,631 ms;
   one definition 353 to 946 ms) while helping a small one. A census by one token misses sites: sweep
-  by class (Q-28).
+  by class (Q-28). One spelling removes only the cost of comparing two spellings. When a statement
+  evaluates a transparent built formula under an evaluator by itself, the cost stays until the
+  formula is sealed (C-15, S-3); a seal that paid only for the mismatch then stops paying (S-16).
 - **Evidence:** Identical theorem 29,415 ms against 59 ms (499x), reproduced 72.21 s against 1.57 s;
   a block's rate 0.436 against 0.0079 s/line (55x). `refl : step 4 a ≡ step 3 (suc a)` alone took
   417.18 s and walled at 8 GB in a larger file. One name throughout 11.76 s against more than 5 min
@@ -414,10 +419,14 @@ syntactic.
   instantiated module took more than 443.62 s against 8.56 s for the module's own name. Two readings
   took 98 s of a 130 s chapter; with one spelling the chapter took under 2 s. One-spelling hot row
   883 to 87 ms. A comparison of a generic instantiation's copy with the delivered copy by `refl`
-  walled at 134 s. (archive: pod-2026-09-04/dev/LESSONS.md P-v, R-41, R-42; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-34; archive: agents-2026-09-05/tasks/archive/LJ-1-44;
-  archive: agents-2026-09-05/tasks/LJ-1-536; archive: agents-2026-09-05/tasks/LJ-1-547; archive:
-  agents-2026-09-05/tasks/LJ-1-570.)
+  walled at 134 s. Replacing 56 per-module applications of one satisfaction relation by a single
+  shared spelling gave a diffuse whole-tree gain of 2.6 % to 5.1 % (M-6), while the five hottest
+  rows, each evaluating built formulas inside one statement, moved by under 2 % (5,014 to 4,926 ms;
+  5,028 to 4,981 ms; 4,772 to 4,786 ms; 2,078 to 2,068 ms; 2,024 to 2,006 ms). (archive:
+  pod-2026-09-04/dev/LESSONS.md P-v, R-41, R-42; archive: agents-2026-09-05/tasks/archive/LJ-1-34;
+  archive: agents-2026-09-05/tasks/archive/LJ-1-44; archive: agents-2026-09-05/tasks/LJ-1-536;
+  archive: agents-2026-09-05/tasks/LJ-1-547; archive: agents-2026-09-05/tasks/LJ-1-570; archive:
+  dev/resizing/stage3/reports/shared-satisfaction.md.)
 
 ### C-2. Never compare an explicit successor chain against a numeral iterate
 
@@ -784,9 +793,13 @@ syntactic.
   concrete-tree statement 11 to 13 s each and RSS 380 to 715 MB, against +0.04 s generic. A goal
   with a hole body took about 26 s to elaborate at a concrete tree against about 1 s at a variable.
   A template route below profiler threshold where the direct route cost 150 s. A consumer restating
-  a delivered concrete type exhausted 8 GB after 6:57. (archive: pod-2026-09-04/dev/LESSONS.md P-t,
-  P-u; archive: agents-2026-09-05/tasks/archive/L3-31-IVPROBE; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-66; archive: agents-2026-09-05/tasks/archive/L3-32-T255.)
+  a delivered concrete type exhausted 8 GB after 6:57. Witness tuples restating the satisfaction of
+  three transparent built formulas at a 14-slot concrete environment cost 2.0 to 4.9 s per row in
+  five rows; unifying the relation's spelling did not move them (C-1), and sealing the three
+  formulas brought every row to 57-162 ms (S-3). (archive: pod-2026-09-04/dev/LESSONS.md P-t, P-u;
+  archive: agents-2026-09-05/tasks/archive/L3-31-IVPROBE; archive:
+  agents-2026-09-05/tasks/archive/LJ-1-66; archive: agents-2026-09-05/tasks/archive/L3-32-T255;
+  archive: dev/resizing/stage3/reports/formula-seals.md.)
 
 ### C-16. Do not apply structurally recursive syntax lemmas to a huge concrete tree
 
@@ -1162,14 +1175,31 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   step.
 - **Detect:** Reading one composite tree at a concrete environment costs hundreds of seconds.
 - **Do:** `opaque φ₀ : Syntax n; φ₀ = …`, then one `⟷` row in an unfolding block and derive
-  `in`/`out` as projections.
+  `in`/`out` as projections. State `out` in the shape consumers project (for a conjunction, the
+  tuple of its conjuncts) and `in` in the shape they assemble (S-6). The same applies to a formula
+  builder (a function from parameters to a built tree) whose satisfaction a consumer states at a
+  concrete environment: seal the builder and state both lemmas at a variable environment.
 - **Limits:** No benefit when the tree holds no large embedded subterm (2.3 s either way). `opaque`
   does not help when the proof itself needs the unfolding (a deep evaluator wall stayed sealed and
-  walled past 240-360 s). Prefer a variable tree when the consumer can supply it (C-15).
+  walled past 240-360 s). Prefer a variable tree when the consumer can supply it (C-15). When one
+  statement reads several built formulas, the cost splits unevenly between them: seal and measure
+  one at a time, then re-check the earlier seals with the last one in place (S-16). A consumer that
+  computes over a larger formula containing the sealed one needs an `unfolding` clause (S-7).
 - **Evidence:** 376 s unsealed against 3.8 s sealed (99x, no change to the mathematics); more than
   280 s when a tree was hit twelve times by wrappers; readings at constants 160-163 s each against
-  2-3.5 s; more than 300 s against 2.7 s. (archive: pod-2026-09-04/dev/LESSONS.md P-t; archive:
-  src/2026-08-09-rud-route source comments; archive: src-2026-09-05 source comments.)
+  2-3.5 s; more than 300 s against 2.7 s. Four formula builders whose satisfaction consumers
+  restated at a concrete environment, each sealed at birth with its read lemmas: the worst module
+  went from 38.5 s to 10.9 s after the first seal (its hot row 14.6 s to 36 ms) and to 1.22 s after
+  three seals in its chain; a second module from 16.0 s to 5.0 s (two rows of 5.3 s each fell below
+  the profile threshold); producers stayed flat, and the cold whole-tree check went from 194.6 s to
+  147.8 s for 12 added code lines. Three more builders, read together in one witness tuple: paired
+  per-module sums fell by 2.78 s, 3.44 s and 14.44 s as each seal landed, five hot rows went from
+  2.0-4.9 s to 57-162 ms, and the whole tree from about 143 s to about 123 s (one same-session pair
+  143.07 s against 121.94 s; three runs with the seals 121.94-124.96 s) for 42 added code lines.
+  (archive: pod-2026-09-04/dev/LESSONS.md P-t; archive: src/2026-08-09-rud-route source comments;
+  archive: src-2026-09-05 source comments; archive: dev/resizing/stage3/reports/perf-baseline.md;
+  archive: dev/resizing/stage3/reports/formula-seals.md; archive: resizing verification logs of
+  2026-10-11.)
 
 ### S-4. Seal the conclusion type of a generic frame, and each description, where it is built
 
@@ -1268,17 +1298,29 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   itself opaque so only its type escapes. For an opaque index family, publish one unfolding equation
   per constructor as its official interface. Export a "compute law" whose type is usable without
   `unfolding`. Consumers may take the object as two reader functions and keep their own seal. When a
-  new consumer must compute through the seal, give it another read lemma rather than unsealing.
+  new consumer must compute through the seal, give it another read lemma rather than unsealing. The
+  exception is a consumer that computes by evaluation over a larger term containing the sealed name,
+  such as a decision procedure applied as `decide φ tt` or a constant count proved by `refl`. No
+  read lemma can feed such a computation, so name the sealed definitions in that consumer's own
+  `opaque unfolding` clause, at that site only.
 - **Limits:** The read lemma can itself become where the cost lands (S-15, case 3). The direction of
-  a read is an interface choice; a consumer needing the reverse must ask for it.
+  a read is an interface choice; a consumer needing the reverse must ask for it. A consumer that
+  projects a component of the sealed object directly (`h .fst`) stops checking when the seal lands;
+  route it through the out lemma.
 - **Evidence:** Five reverse cells walled, all closed by adding write lemmas. Of five modules naming
   a sealed formula, three needed no `unfolding`; the one unfolding block went 8,057 to 7,861 ms (no
   extra cost); the diagnosed site 9,833 to 1,306 ms; its 77-definition family 35.9 to 23.7 s; two
   downstream modules -60 % and -63 %; sixteen modules 267.2 to 228.4 s. A candidate with 30 namers
   and 1 insider cost only 12 ms. A compute law let a consumer use a sealed operation in 1.97 s
-  without opening it. (archive: pod-2026-09-04/dev/LESSONS.md R-36, P-y, D-27; archive:
-  agents-2026-09-05/tasks/LJ-1-145; LJ-1-147; LJ-1-420; archive: src/2026-08-09-rud-route source
-  comments.)
+  without opening it. Three formula builders sealed with one out and one in lemma each: projecting
+  consumers used the out lemma, assembling consumers the in lemma, and seven modules that only
+  passed the satisfaction on needed no edit. One module computed a syntactic-class certificate and
+  a constant count by `refl` over a large formula containing two of the builders; its first staged
+  check failed with the certificate stuck on a sealed builder, and naming both in its existing
+  `unfolding` clause fixed it at no measurable cost (+0.06 s, -0.02 s). (archive:
+  pod-2026-09-04/dev/LESSONS.md R-36, P-y, D-27; archive: agents-2026-09-05/tasks/LJ-1-145;
+  LJ-1-147; LJ-1-420; archive: src/2026-08-09-rud-route source comments; archive:
+  dev/resizing/stage3/reports/formula-seals.md.)
 
 ### S-8. Invoke an expensive transparent operation once, through a sealed equation upstream
 
@@ -1408,7 +1450,8 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   mathematical shape (build a fiber at a variable rather than at a transparent built order).
 - **Limits:** A definition that downstream code destructures cannot be postulated, so its cost stays
   inside the floor. Moving once-paid cost elsewhere regressed (seal +1.61 s, shared frames +17.23 s,
-  alias +3.29 s).
+  alias +3.29 s). The repeats a seal buys can disappear for another reason: a seal whose repeats
+  came only from a spelling mismatch stopped paying once the mismatch was removed (S-16).
 - **Evidence:** A seal plateau at 199 s (14x a benchmark) after 939 s; the floor 149.5 s, later 78.8
   s (155.8 s before a rebuild). Gutting the once-pair took a module 238.6 s to 42.9 s. Seal neutral
   202.7 against 201.9 s. Sealing a built order type changed nothing (20.23 s, "no effect" warning),
@@ -1438,9 +1481,9 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   11. the sealed name is the invoked lemma rather than the operation whose argument is normalized:
       invoking a sealed lemma still normalizes its argument's presentation.
 - **Detect:** A seal is applied and nothing moves, or the sign of the change flips between runs.
-- **Do:** Profile first (Q-1). Measure an unsealed control before you keep a seal. When a seal does
-  not move a wall, stop sealing and bisect (Q-7). Seals are cheap to add later (one landed in 18
-  lines, 14 of them comments).
+- **Do:** Profile first (Q-1). Measure an unsealed control before you keep a seal, and again after
+  a structural change in its cone (S-16). When a seal does not move a wall, stop sealing and bisect
+  (Q-7). Seals are cheap to add later (one landed in 18 lines, 14 of them comments).
 - **Limits:** Seals that are not load-bearing are harmless for time but hide the real cause. Sealing
   shared upstream code can make a ratio metric worse (Q-18).
 - **Evidence:** Case 1: 247.60 s sealed against 254.22-270.53 s unsealed (inside a 6.4 % spread); a
@@ -1455,6 +1498,38 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   x8 against x11 at the original. (archive: agents-2026-09-05/tasks/LJ-1-283; LJ-1-152; LJ-1-209;
   LJ-1-287; LJ-1-656; LJ-1-521; LJ-1-154; LJ-1-214; LJ-1-581; LJ-1-662; archive:
   dev/JOURNAL-archived.md.)
+
+### S-16. Re-evaluate seals after a structural change, and remove one that no longer pays
+
+- **Rule:** After a change that may remove the mechanism a seal works against (one spelling for a
+  shared relation, a moved definition, a new seal on a neighbouring formula), measure each affected
+  seal again against an unsealed arm, and remove a seal that measures flat.
+- **Why:** A seal buys only the repeated normalization that consumers would otherwise perform
+  (S-14). If the repeats came from a spelling mismatch (C-1), unifying the spelling removes them,
+  and the seal then costs only its read interface, its `unfolding` block and their explanation. A
+  seal that prevents the evaluation of a built formula inside one statement (C-15) keeps paying
+  whatever the spelling.
+- **Detect:** A structural change lands in the import cone of a seal whose justification was
+  measured on the old tree.
+- **Do:** On a staged copy, make the sealed definition transparent and leave its read lemmas in
+  their `opaque` block under an `unfolding` clause that names a dummy opaque constant, so that only
+  the seal changes. Measure the producer and every consumer in paired A, B, B, A runs (Q-11) and
+  judge each module against max(0.5 s, 5 %) (Q-10). Keep the seal if any consumer pays beyond that
+  floor; otherwise remove it and re-measure on the landed source. After adding several seals in
+  sequence, re-check each earlier one with the later ones in place.
+- **Limits:** A removal can leave a consistent cost below the floor: one consumer moved by +0.10 s
+  (+3.7 %) in both run orders. Whether to keep every consistent sign is a judgment; keep the sealed
+  version so that the removal stays a one-file revert. Re-checking can also confirm a seal: two
+  earlier seals still paid after a later seal on a neighbouring formula.
+- **Evidence:** After 56 per-module applications of a satisfaction relation were replaced by one
+  shared spelling, one of four formula seals measured 18.22 s sealed against 18.25 s unsealed over
+  seven modules (18.22 s against 18.31 s on the landed source) and was removed. On the earlier tree
+  the same seal had taken its worst consumer from 38.5 s to 10.9 s. The other three still prevented
+  4.8 s, 4.8 s and 10.7 s of evaluation inside single statements and stayed. In the next round,
+  removing each of the first two of three new seals on the final tree cost +2.71 s and +3.53 s, so
+  both stayed. (archive: dev/resizing/stage3/reports/perf-baseline.md; archive:
+  dev/resizing/stage3/reports/shared-satisfaction.md; archive:
+  dev/resizing/stage3/reports/formula-seals.md.)
 
 ---
 
@@ -1833,12 +1908,16 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   such as `isProp⊥* {ℓ-suc ℓ}` inside `PT.rec`. Define finite index types directly in `Type ℓ`
   instead of `Lift (Fin n)`. Name levels in big-operator applications and interpretations.
 - **Limits:** Mostly correctness. The original wall measurement lives in a sibling task and is
-  quoted by briefs.
+  quoted by briefs. The shape alone is not a cost: an unpinned open of a two-level module, whose
+  second level appears only inside a maximum, measured the same as the pinned open at its heaviest
+  site, so the pin was not applied tree-wide (X-15).
 - **Evidence:** A level-meta wall fixed with no other change; after pinning, hypotheses checked in
   2.1 s and the whole file in 1.19 s; a wrapped probe 339 lines at 2.9 s cold; a cured file 1.6 s.
-  (archive: pod-2026-09-04/dev/LESSONS.md R-34, C-21, I-2, I-7, I-8; archive:
+  Unpinned 10.68 s and 10.82 s against pinned 10.52 s, 11.09 s and 10.94 s (alternating arms, first
+  run discarded). (archive: pod-2026-09-04/dev/LESSONS.md R-34, C-21, I-2, I-7, I-8; archive:
   agents-2026-09-05/tasks/LJ-1-234; LJ-1-237; LJ-1-238; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T59; R2C; R1A.)
+  agents-2026-09-05/tasks/archive/L3-32-T59; R2C; R1A; archive:
+  dev/resizing/stage3/reports/perf-baseline.md.)
 
 ### I-5. Eta-expand a hypothesis whose type ignores its own implicits before passing it to a module
 
@@ -2167,9 +2246,17 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   570 MiB. Of a 3.6 s row module, the used surface was about 0.12 s and 3.5 s was a seventeen-fact
   telescope whose four facts evaluated built trees. 18 applications 18.29 s. Two applications of an
   unsealed module exhausted 8 GB in 138.52 s; one took 2.01 s; with the argument sealed both fit in
-  1.27 s. An empty-body 69-argument application about 105 s. (archive: pod-2026-09-04/dev/LESSONS.md
-  P-w; archive: agents-2026-09-05/tasks/archive/LJ-1-66; LJ-1-69; archive:
-  agents-2026-09-05/tasks/LJ-1-136; LJ-1-144; archive: src-2026-09-05 source comments.)
+  1.27 s. An empty-body 69-argument application about 105 s. Class (a) at scale: 56 identical
+  per-module applications of one satisfaction module became one application, narrowed with `using`
+  to three names, in an existing module that all 56 consumers already imported (M-7, M-17). A
+  paired pilot over 16 modules summed 64.71 s to 63.41 s (-2.0 %; each delta below its floor, 15 of
+  16 with one sign in both run orders); the cold whole-tree profile went from 149.59 s to 142.02 s
+  (-5.1 %) and plain cold runs about 2.6 % faster; the host stayed at 0.81 s against 0.80 s and no
+  module rose by more than 0.06 s. The gain was probably small because module-level applications
+  are lazy and each consumer used only one to three names (A-5; inferred). (archive:
+  pod-2026-09-04/dev/LESSONS.md P-w; archive: agents-2026-09-05/tasks/archive/LJ-1-66; LJ-1-69;
+  archive: agents-2026-09-05/tasks/LJ-1-136; LJ-1-144; archive: src-2026-09-05 source comments;
+  archive: dev/resizing/stage3/reports/shared-satisfaction.md.)
 
 ### M-7. Never interpose a module that re-exports its target
 
@@ -2180,15 +2267,23 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   each instantiation too.
 - **Detect:** Every refactor that adds a layer regresses.
 - **Do:** Prefer one generic frame (M-13), a record bundle (M-11), or deleting unconsumed content
-  (M-14). A narrowing module (exports 3 of 15 definitions to 18 sites) is class (b) and can win.
+  (M-14). A narrowing module (exports 3 of 15 definitions to 18 sites) is class (b) and can win. To
+  share one application among many consumers, place it in an existing module that every consumer
+  already imports, preferably the one where its arguments are defined, narrow it with `using`, and
+  export the names with `open … public`. Consumers add the names to an import they already have:
+  no new module (M-16), no per-site application and no new import edge.
 - **Limits:** Narrowing is not automatic: splitting a module so sites copied 10 instead of 11
   definitions (the dead export moved to an unapplied remainder with the same telescope) regressed
   +3.18 s.
 - **Evidence:** Shared frames with abstract arguments +17.23 s; a hoisted frame layer +10.88 s
   (about 100.4 s to about 111.0 s, three runs each); an alias of a byte-identical duplicate tree
   +3.29 s; an abstract-stack inner module at concrete stacks +2.82 s. Wins: record bundle -30 s;
-  lift kit 4.28x; a dead cluster removed -9.85 s. (archive: pod-2026-09-04/dev/LESSONS.md P-w;
-  archive: agents-2026-09-05/tasks/archive/LJ-1-66; LJ-1-63; LJ-1-67; LJ-1-68.)
+  lift kit 4.28x; a dead cluster removed -9.85 s. One application hosted in an existing,
+  already-imported module replaced 56 per-module applications with no regression beyond 0.06 s in
+  any module (M-6); the other candidate homes either came after five consumers in the import order
+  or would have added an import edge to most of them. (archive: pod-2026-09-04/dev/LESSONS.md P-w;
+  archive: agents-2026-09-05/tasks/archive/LJ-1-66; LJ-1-63; LJ-1-67; LJ-1-68; archive:
+  dev/resizing/stage3/reports/shared-satisfaction.md.)
 
 ### M-8. Use qualified projections and one top-level generic helper instead of per-site module applications
 
@@ -2348,9 +2443,12 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   1,278 lines / 43.26 s to 744 lines / 7.94 s (5.45x, with a construction change). Two byte-mirror
   pairs were 87.8 % of a module (about 387 s proving one theorem twice). Deleting 613 dead lines
   60.57 s to 55.77 s. In contrast, 240 dead lines -0.50 s (noise), 315 lines -11.8 s of 186.43 s, a
-  123-line deletion -0.09 s. (archive: pod-2026-09-04/dev/LESSONS.md D-30, C-34; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T144; LJ-1-63; LJ-1-64; LJ-1-47; GCH-COMPRESSION-AUDIT;
-  archive: dev/JOURNAL-archived.md.)
+  123-line deletion -0.09 s. Two later rounds of cheap deletions were also inside noise: about 130
+  dead lines (147.83 s with the round's seals alone against 146.91 s and 147.10 s with the
+  deletions too) and 78 duplicated lines (145.79 s against 144.18 s and 144.56 s). (archive:
+  pod-2026-09-04/dev/LESSONS.md D-30, C-34; archive: agents-2026-09-05/tasks/archive/L3-32-T144;
+  LJ-1-63; LJ-1-64; LJ-1-47; GCH-COMPRESSION-AUDIT; archive: dev/JOURNAL-archived.md; archive:
+  dev/resizing/stage3/reports/perf-baseline.md; archive: dev/resizing/stage3/reports/redundancy.md.)
 
 ### M-15. Put heavy new content in a new module; split heavy compositions across files
 
@@ -2409,7 +2507,9 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
 - **Do:** `grep -rl "import <host>" src | wc -l`. Measure the new module alone before the whole-tree
   check.
 - **Limits:** One comparison of four hosts. The number of import edges added predicted nothing. In
-  one later case an attributed wall came from the tree's build state, not the edit (H-8).
+  one later case an attributed wall came from the tree's build state, not the edit (H-8). A
+  high fan-out host is acceptable when the edit touches its consumers anyway: hosting a shared
+  instance for 56 consumers re-elaborated only about 35 further dependents once (M-7).
 - **Evidence:** A host with 71 dependents walled at `-M4g` with warm interfaces (166.5 s, 4.38 GiB,
   confirmed not a stale interface) and needed an 8 GB run (192.31 s); a host with 2 dependents
   landed at 21.9 % of a 2 GB cap. (archive: pod-2026-09-04/dev/pod/queue.toml; archive:
@@ -2967,16 +3067,32 @@ its endpoints. Both turn paths into normalization requests.
 - **Detect:** RSS differs between nearly identical files; part-wise deltas are inside the spread.
 - **Do:** Report wall deltas as measurements and RSS deltas as bounds on a shared machine. Label a
   single `/usr/bin/time` figure as a peak, not a median. Use `+RTS -s` style statistics for
-  allocation and residency.
-- **Limits:** Mechanisms inferred.
+  allocation and residency. Compare peak RSS only between runs of the same invocation (the same
+  wrapper and the same tree layout), and record the maximum over runs.
+- **Limits:** Mechanisms inferred. Readings above 1 GB cluster at a few discrete values: runs of one
+  tree often agree to the byte, and a change can move the reading from one value to another. A cure
+  for time may raise peak RSS; this is recorded below as an observation, not a rule.
 - **Evidence:** Healthy probes peaked at 290-420 MB, one heavy file at 601-717 MiB. A normal check
   allocated 3.76 GB with 195 MB maximum residency, 0.59 s GC, 61.8 % productivity. Byte-identical
   normalized code landed in different bands; the floor spread was 635-766 MB (20 %). Above 1 GB,
   eight runs spanned 1.45-1.71 GB (17.7 %) and were bimodal (faster runs used more memory); ten runs
   of another file spanned 1.05-1.74 GB; nine green runs on a shared machine 0.95-1.57 GB while wall
   time stayed within 0.3 s. Below 1 GB, rounds agreed within 16-98 KB; two attempts read the same
-  bytes exactly. (archive: agents-2026-09-05/tasks/LJ-1-551; LJ-1-622; LJ-1-722; LJ-1-660; LJ-1-626;
-  archive: agents-2026-09-05/tasks/archive/L3-32-T22.)
+  bytes exactly. Discrete values above 1 GB: one tree read 1,632,485,376 B in three whole-tree runs
+  across two sessions; other trees read 1,707,163,648 B and 1,663,909,888 B in both of their runs.
+  The same tree read 1,619,296,256 B through the build's make target and 1,791,016,960 B as a
+  direct invocation on a staged snapshot. Seals that cut a whole-tree check from 143.07 s to 121.94
+  s in one same-session pair raised its peak from 1,632,485,376 B to 1,804,451,840 B (1.52 to 1.68
+  GiB, +10.5 %), and all three runs with the seals read 1,803,091,968-1,804,451,840 B. In another
+  session the unsealed control (a direct staged invocation) read 1,773,010,944 B against
+  1,796,112,384 B and 1,803,386,880 B with the seals (+1.3 % to +1.7 %), so the size of the rise is
+  unresolved. In an earlier round, seals that took 24 % off the time left GHC's maximum residency
+  at 681-701 MB while total allocation fell from 917-926 GB to 658 GB. (archive:
+  agents-2026-09-05/tasks/LJ-1-551; LJ-1-622; LJ-1-722; LJ-1-660; LJ-1-626; archive:
+  agents-2026-09-05/tasks/archive/L3-32-T22; archive: dev/resizing/stage3/reports/perf-baseline.md;
+  archive: dev/resizing/stage3/reports/redundancy.md; archive:
+  dev/resizing/stage3/reports/shared-satisfaction.md; archive:
+  dev/resizing/stage3/reports/formula-seals.md; archive: resizing verification logs of 2026-10-11.)
 
 ### H-15. External memory-pressure kills are not evidence about the term
 
@@ -3222,9 +3338,12 @@ its endpoints. Both turn paths into normalization requests.
 - **Evidence:** A candidate at 0.86 s against a control at 0.85 s; an empty file 0.82 s at one site
   and 0.48 s at another; floors 0.78-0.81, 1.02-1.04, 1.46 and 3.08 s. One edit's +0.71 s was below
   both the floor and a 1.33 s spread. A file's wall time 6.2 s cold with only 1.28 s attributed by
-  its profile. (archive: pod-2026-09-04/dev/LESSONS.md C-53, C-30; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T2; L3-32-T15; G2; archive:
-  agents-2026-09-05/tasks/LJ-1-346; LJ-1-392.)
+  its profile. Under the max(0.5 s, 5 %) rule, a -0.47 s (4.7 %) delta on a 10 s module was recorded
+  as flat, and so was a seal removal that cost +0.10 s (+3.7 %) in both run orders (S-16). (archive:
+  pod-2026-09-04/dev/LESSONS.md C-53, C-30; archive: agents-2026-09-05/tasks/archive/L3-32-T2;
+  L3-32-T15; G2; archive: agents-2026-09-05/tasks/LJ-1-346; LJ-1-392; archive:
+  dev/resizing/stage3/reports/shared-satisfaction.md; archive:
+  dev/resizing/stage3/reports/formula-seals.md.)
 
 ### Q-11. Use paired, order-reversed designs; the between-series band is about ten times the within-series spread
 
@@ -3237,7 +3356,12 @@ its endpoints. Both turn paths into normalization requests.
   one session and under it hours later.
 - **Do:** Record `uptime` before each run. Compare a cure's maximum possible effect to the band
   before funding it. Mark single-series absolute comparisons as within about ±13 %. Discard
-  first-ever cold runs that also generated dependency interfaces.
+  first-ever cold runs that also generated dependency interfaces. A design that worked for
+  per-module arms: stage a code-only snapshot of each arm, give each a copy-on-write clone of the
+  interface cache (T-1), run the arms in the order A, B, B, A with each module cold and its
+  dependencies warm (Q-8), and afterwards check that the landed source stages to the same bytes as
+  the measured arm. When every per-module delta is below its floor, count how many keep one sign in
+  both orders.
 - **Limits:** The 12.8 % band is a lower bound from one module on one machine. Some controls were
   load-sensitive (97-101 s) while treated arms were not; one control was not (482.20 s at load 6
   against 479.31 s in a spike). A heap exhaustion at a fixed cap is an allocation event, not a load
@@ -3249,9 +3373,15 @@ its endpoints. Both turn paths into normalization requests.
   drift. Recorded spreads: 0.06 s on 2.8 s, 0.22 s on 7.6 s, 0.71 s on 175 s, 1.65 s on 60 s, 5.86 s
   on a 171-177 s cold tree, 8.2 s on a 140 s module (so a "+8 s" telescope edit was noise). Twelve
   cold runs 57.22-60.41 s (5.4 %). Untouched files moved -4.25 s between before and after series (10
-  % of a claimed saving). A 17.8 s term was smaller than its file's band (±16.7 s). (archive:
-  agents-2026-09-05/tasks/LJ-1-148; LJ-1-209; LJ-1-147; LJ-1-173; LJ-1-108; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-45; LJ-1-66; L3-32-T180.)
+  % of a claimed saving). A 17.8 s term was smaller than its file's band (±16.7 s). With the staged
+  A, B, B, A design, a same-tree control over 20 modules summed 96.15 s and 96.26 s, at most 0.14 s
+  apart per module; a 16-module pilot resolved a -2.0 % sum in which every delta was below its floor
+  but 15 of 16 kept one sign in both orders. The same change measured -5.1 % between two
+  whole-tree profiles taken an hour apart and about -2.6 % in plain runs beside a same-session
+  control. (archive: agents-2026-09-05/tasks/LJ-1-148; LJ-1-209; LJ-1-147; LJ-1-173; LJ-1-108;
+  archive: agents-2026-09-05/tasks/archive/LJ-1-45; LJ-1-66; L3-32-T180; archive:
+  dev/resizing/stage3/reports/shared-satisfaction.md; archive:
+  dev/resizing/stage3/reports/formula-seals.md.)
 
 ### Q-12. Handle the first run of a series deliberately
 
@@ -3309,8 +3439,12 @@ its endpoints. Both turn paths into normalization requests.
 - **Evidence:** An identical tree 133.45 s on one day and 148.46 s on another (+11.2 %); clock
   4.02-4.05 GHz both days; IPC 3.20-3.25 against an implied 3.57. 179 added lines cost +2.65 s wall
   (inside a 5.55 s spread) but +0.62 % instructions for +1.05 % lines (1.940e12 against 1.928e12).
-  An old commit re-measured in its own worktree was +6.9 % slower than two days earlier. (archive:
-  agents-2026-09-05/tasks/LJ-1-128; LJ-1-135; archive: pod-2026-09-04/dev/ledger.toml.)
+  An old commit re-measured in its own worktree was +6.9 % slower than two days earlier. A recorded
+  +5.5 s between two commits, from single runs on different days, vanished when both were measured
+  on one day (194.76 s against 194.59-194.67 s). A 24.5 % wall-time gain came with a 24 % fall in
+  retired instructions (2.811e12 to 2.135e12-2.150e12), so it was not drift. (archive:
+  agents-2026-09-05/tasks/LJ-1-128; LJ-1-135; archive: pod-2026-09-04/dev/ledger.toml; archive:
+  dev/resizing/stage3/reports/perf-baseline.md.)
 
 ### Q-15. Compare like with like: one caliber, and the import cone of the target
 
@@ -3425,10 +3559,13 @@ its endpoints. Both turn paths into normalization requests.
   measured ones upheld; an inferred attribution was wrong by about 500x. A seal x8 at a new site
   against x11 at the original; record-telescope collapse re-measured at three sites (x105, x106,
   x138). An archived wall did not transfer to a rebuilt construction (1.19 s). The one transplant
-  guided by diagnosis turned a 26-minute heap wall into 1.28 s. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-l, C-34; archive: dev/JOURNAL-archived.md; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-RETROSPECTIVE; archive: agents-2026-09-05/tasks/LJ-1-331;
-  LJ-1-526; LJ-1-234; archive: src/2026-08-09-rud-route README.)
+  guided by diagnosis turned a 26-minute heap wall into 1.28 s. A diagnosed cure repeated on three
+  formulas of the same shape had the predicted sign at each, but the paired gains were 2.78 s, 3.44
+  s and 14.44 s, and only the per-seal measurement showed that most of the cost sat in the last
+  formula. (archive: pod-2026-09-04/dev/LESSONS.md P-l, C-34; archive: dev/JOURNAL-archived.md;
+  archive: agents-2026-09-05/tasks/archive/LJ-1-RETROSPECTIVE; archive:
+  agents-2026-09-05/tasks/LJ-1-331; LJ-1-526; LJ-1-234; archive: src/2026-08-09-rud-route README;
+  archive: dev/resizing/stage3/reports/formula-seals.md.)
 
 ### Q-20. Re-measure every downstream figure after any upstream change, and re-check consumers
 
@@ -3447,9 +3584,11 @@ its endpoints. Both turn paths into normalization requests.
   to 14.09 s. A term priced at 8.2 s re-measured at 1.1 s after an unrelated upstream change. A
   blocked route's probe was green in 2.6 s on re-run. A recorded 1,037 s projection did not
   reproduce (1,088-1,122 s). Three commits green on the edited module left three importers failing
-  with exit 42; a full check found it in 4 s. (archive: pod-2026-09-04/dev/LESSONS.md C-32, C-40;
-  archive: dev/LJ-dispatch-index.md; archive: agents-2026-09-05/tasks/archive/LJ-1-32; LJ-1-17;
-  LJ-1-6.)
+  with exit 42; a full check found it in 4 s. A seal that had taken a module from 38.5 s to 10.9 s
+  measured flat after an upstream spelling change and was removed (S-16). (archive:
+  pod-2026-09-04/dev/LESSONS.md C-32, C-40; archive: dev/LJ-dispatch-index.md; archive:
+  agents-2026-09-05/tasks/archive/LJ-1-32; LJ-1-17; LJ-1-6; archive:
+  dev/resizing/stage3/reports/shared-satisfaction.md.)
 
 ### Q-21. Verify that a performance edit changed no statement, and that a green is not vacuous
 
@@ -4148,6 +4287,7 @@ When something is slow:
 - [ ] Gut test bounds the cure; one change; paired order-reversed runs; floor reported (Q-6, Q-10,
       Q-11).
 - [ ] Consumers and downstream gates re-measured; `-- perf:` comment left (Q-20, T-15).
+- [ ] After a structural change, seals in its cone re-tested against an unsealed arm (S-16).
 
 Process:
 
@@ -4183,6 +4323,8 @@ figure was a non-completion bound.
 | S-1 | Numeral family and projections sealed | >600 s | 0.3 s | >2,000x |
 | S-2 | Certificate sealed | >600 s | 0.259 s | >2,300x |
 | S-3 | Built tree sealed | 376 s | 3.8 s | ~100x |
+| S-3 | Three formula builders read under satisfaction sealed | 38.55 s | 1.22 s | ~30x |
+| S-3 | Three builders in one witness tuple sealed (hot row) | 4,867 ms | 68 ms | ~70x |
 | S-5 | Well-order sealed with one read lemma | 99.78 s | 9.31 s | ~11x |
 | S-5 | Least-element search over opaque Σ carrier | 100.64 s | 1.14 s | ~90x |
 | S-6 | Read lemma restated at consumers' form | 939 s | 199 s | ~5x |
@@ -4203,6 +4345,7 @@ figure was a non-completion bound.
 | M-3 | Concrete body applications lifted into parameters | 374.3 s | 82 ms | ~4,500x |
 | M-4 | Walk as a function against as a module | >4 min | ~13 s | >18x |
 | M-5 | Data reached from another module | 221-225 s | 2.4 s | ~90x |
+| M-6 | 56 identical module applications to one (tree profile) | 149.59 s | 142.02 s | 1.05x |
 | M-11 | Telescope bundled into a record (DeadCode) | 13,018 ms | 95 ms | ~140x |
 | M-12 | Frame trimmed to used facts | 209.82 s | 122.45 s | 1.7x |
 | M-14 | Unconsumed section deleted | 150.2 s | 11.5 s | ~13x |
