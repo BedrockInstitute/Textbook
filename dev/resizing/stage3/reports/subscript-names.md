@@ -172,3 +172,68 @@ All commands ran from the worktree root after the last source edit, with
   exit 0.
 - `make check LOCAL_PARALLEL=0`: exit 0.
 - `make milestone-lint`: exit 0 (122 source modules consumed by Origin).
+
+## Second round: the remaining clashes
+
+The owner approved fixing the clashes listed above. The same rules applied:
+bound variables and private names only.
+
+### New names
+
+| Old | New | Role | Where |
+| --- | --- | --- | --- |
+| `q`, `q∈`, `eq` | `τ`, `τ∈`, `eτ` | tower entry, its membership, its pair equation | `clause-in`, `At` parameters, `clause-out` (SatisfactionClauseSemantics); `Case`, `arity`, `Args`, `data'`, `clause` (PinnedRecursion); `arity` (SatisfactionDescription) |
+| `s`, `s1`, `s2`, `s3` (and `∈` forms) | `sτ`, `sc`, `sp`, `se` | containers of the tower entry `τ`, key `c`, code `p`, table entry `e` | `clause-in`, fields of `Args`, `frame`, `clause` |
+| `q`, `q∈`, `qS`, `viaQ` | `pz`, `pz∈`, `pzS`, `viaPz` | element of the graph `z` of an environment | private helpers of the `tmIs` readers |
+| `q` (pair-injectivity result) | `pq` | equation of two pairs | `decodeAll`, `decode`, `go` of `BinFill`, `BqFill` (was `q''`), `AtomFill` (was `q'`) |
+| `q` | `eχ` | equation of an entry with the pair of `χ` | `onc` (PinnedRecursion) |
+| `q` | `qz` | equation of `z` with the graph of an inner environment, as `qz` elsewhere | `direct-extension` |
+| `q` | `d` | constant of a term | `term-out`, `term-in` |
+| `q'`, `op'` | `q`, `op` | quantifier and connective, unprimed since `τ` frees `q` | `QuFill`, `BqFill` |
+| `δ` (inner environment) | `ρ` | vector of members of `W` | module `Bridge` (SatisfactionClauseSemantics); `cnd-out`, `cnd-in` arguments in PinnedRecursion |
+| `x`, `v` (`fstAll`) | `d`, `d₂` | pair being opened and its given second component; prose `u` became `d₁` | SatisfactionClauses |
+| `x ∈ᵗ y` | `x ∈ᵗ X` | generic membership, as `X` in the code lambdas | setting paragraphs; the lambda `λ y → x ∈ᵗ y .fst` in `slotAb` became `λ u → ...` |
+| `ar'` (in `at`) | `arₛ` | arity supplied by the shape witness | CodeDomainAdequacy |
+: Second-round renamings
+
+The quantifier keeps `q` everywhere, as in `quBody q` and `qA`. The prose of
+`clause-in` and `Args` now explains the container names in all three
+languages, and the introduction of `Bridge` explains `ρ`.
+
+Not renamed: `Frame.At.qS`, the tower entry as an element of `S`, is a
+definition of the public module `At`, so it is an exported name and stays.
+CodeDomainAdequacy has its own `q`, `qS` and `q∈`, outside the scope of this
+change.
+
+A token comparison against commit `c1dfd6a8` finds equal code line counts and
+only the renamings above (SatisfactionClauses 5 tokens,
+SatisfactionClauseSemantics 201, PinnedRecursion 98, CodeDomainAdequacy 2,
+SatisfactionDescription 2).
+
+### Timing
+
+Same protocol as before. Arm A is `c1dfd6a8`, arm B the second-round
+sources. Order A B B A B A A B after one discarded warm-up, 21:24 to 21:26,
+one-minute load 4.1 to 4.3. Every run exited 0.
+
+| Module | A (ms) | B (ms) | Median A | Median B | Delta |
+| --- | --- | --- | --- | --- | --- |
+| SatisfactionClauseSemantics | 4281, 4206, 4182, 4221 | 4206, 4213, 4191, 4201 | 4213.5 | 4203.5 | -10 ms (-0.2 %) |
+| PinnedRecursion | 5007, 4968, 4971, 4979 | 4980, 5034, 4955, 4976 | 4975 | 4978 | +3 ms (+0.06 %) |
+| SatisfactionClauses | 206, 205, 204, 204 | 205, 204, 208, 204 | 204.5 | 204.5 | 0 ms |
+: Profile time per module, second round
+
+The floor was 32 ms. Both deltas are below max(0.5 s, 5 %) and the spread:
+no regression.
+
+### Verification
+
+With `inline_agda_scope` now in `error` mode:
+
+- `make typecheck LOCAL_PARALLEL=0`: exit 0.
+- `make site-backend LOCAL_PARALLEL=0`: exit 0, 424 s.
+- `outcrop lint`: exit 0, 0 errors, 0 warnings; the scope inventory shows all
+  123 chapters `fresh` and only ignored `placeholder` rows.
+- Literary audit: 0 errors book-wide; `--check` and `lint-prose.py --check`
+  pass on the five changed chapters and this report.
+- `make check LOCAL_PARALLEL=0`: exit 0. `make milestone-lint`: exit 0.

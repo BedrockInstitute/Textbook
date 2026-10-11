@@ -147,7 +147,7 @@ The tower is read first. The module `TowerRead`{.Agda} turns `hE`{.Agda} into tw
 ```agda
     module TR = TowerRead E w (N f0) γ W qw (tg f0) hE
     arity : (n F : S) → pr (n .fst) (F .fst) ∈ᵗ Ev → ∥ Σ[ k ∶ ℕ ] (n .fst ≡ # k) ∥♯[ ℓ ]
-    arity n F q∈ = map♯ (λ { (k , (qk , _)) → k , qk }) (TR.entry-out n F q∈)
+    arity n F τ∈ = map♯ (λ { (k , (qk , _)) → k , qk }) (TR.entry-out n F τ∈)
     module CS = CodesSound C w E N γ W qw tg arity (hC .fst)
     module CC = CodesComplete C w E N γ W qw tg TR.entry-in (hC .snd)
 ```

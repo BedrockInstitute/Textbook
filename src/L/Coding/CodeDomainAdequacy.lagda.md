@@ -2213,22 +2213,22 @@ For an element `c`{.Agda} of `S`{.Agda}, the environment `δ'`{.Agda} puts the c
 <!--en-->
 **Lemma** (`at`{.Agda}) If a member `c`{.Agda} of the candidate set is the key of an arity `ar`{.Agda}, a tag number `n`{.Agda} and a payload `r`{.Agda}, then the condition `PayN n ar r`{.Agda} holds.
 
-**Proof** The goal is a truth value `PayΩ`{.Agda}, so `recΩ`{.Agda} eliminates the sheaf existential in `Shaped c`{.Agda}, which `shape-out`{.Agda} provides from the hypothesis. It supplies an arity `ar'`{.Agda}, a payload `p`{.Agda}, and the equation of `c`{.Agda} with the pair of `ar'`{.Agda} and `p`{.Agda}. Comparing the two decompositions of `c`{.Agda} by pair injectivity gives equations for the arity and the payload.
+**Proof** The goal is a truth value `PayΩ`{.Agda}, so `recΩ`{.Agda} eliminates the sheaf existential in `Shaped c`{.Agda}, which `shape-out`{.Agda} provides from the hypothesis. It supplies an arity `arₛ`{.Agda}, a payload `p`{.Agda}, and the equation of `c`{.Agda} with the pair of `arₛ`{.Agda} and `p`{.Agda}. Comparing the two decompositions of `c`{.Agda} by pair injectivity gives equations for the arity and the payload.
 <!--zh-->
 **引理** (`at`{.Agda}) 若候选集合的成员 `c`{.Agda} 是元数 `ar`{.Agda}、标签编号 `n`{.Agda}、载荷 `r`{.Agda} 的键，则条件 `PayN n ar r`{.Agda} 成立。
 
-**证明** 目标是真值 `PayΩ`{.Agda}，所以用 `recΩ`{.Agda} 消去 `Shaped c`{.Agda} 中的层化存在量化，而它由 `shape-out`{.Agda} 从假设得出。它提供元数 `ar'`{.Agda}、载荷 `p`{.Agda}，以及 `c`{.Agda} 等于 `ar'`{.Agda} 与 `p`{.Agda} 之有序对的等式。用有序对的单射性比较 `c`{.Agda} 的两种分解，得到元数与载荷的等式。
+**证明** 目标是真值 `PayΩ`{.Agda}，所以用 `recΩ`{.Agda} 消去 `Shaped c`{.Agda} 中的层化存在量化，而它由 `shape-out`{.Agda} 从假设得出。它提供元数 `arₛ`{.Agda}、载荷 `p`{.Agda}，以及 `c`{.Agda} 等于 `arₛ`{.Agda} 与 `p`{.Agda} 之有序对的等式。用有序对的单射性比较 `c`{.Agda} 的两种分解，得到元数与载荷的等式。
 <!--ja-->
 **補題** (`at`{.Agda}) 候補の集合の要素 `c`{.Agda} がアリティ `ar`{.Agda}、タグの番号 `n`{.Agda}、ペイロード `r`{.Agda} の鍵であるなら、条件 `PayN n ar r`{.Agda} が成り立つ。
 
-**証明** 目標は真理値 `PayΩ`{.Agda} なので、`recΩ`{.Agda} が `Shaped c`{.Agda} の層化存在量化を除去する。これは仮定から `shape-out`{.Agda} が与える。そこからアリティ `ar'`{.Agda}、ペイロード `p`{.Agda}、`c`{.Agda} が `ar'`{.Agda} と `p`{.Agda} の順序対に等しいという等式が得られる。順序対の単射性で `c`{.Agda} の二つの分解を比べると、アリティとペイロードの等式が得られる。
+**証明** 目標は真理値 `PayΩ`{.Agda} なので、`recΩ`{.Agda} が `Shaped c`{.Agda} の層化存在量化を除去する。これは仮定から `shape-out`{.Agda} が与える。そこからアリティ `arₛ`{.Agda}、ペイロード `p`{.Agda}、`c`{.Agda} が `arₛ`{.Agda} と `p`{.Agda} の順序対に等しいという等式が得られる。順序対の単射性で `c`{.Agda} の二つの分解を比べると、アリティとペイロードの等式が得られる。
 <!--/-->
 
 ```agda
     at : (c : S) → c .fst ∈ᵗ Cv → (n : ℕ) (ar r : V♯) → c .fst ≡ pr ar (pr (# n) r)
        → PayN n ar r
     at c c∈ n ar r e = recΩ (PayΩ Wv Cv n ar r)
-      (λ { (ar' , F , p , (q∈ , (ec , key))) →
+      (λ { (arₛ , F , p , (q∈ , (ec , key))) →
         let q = pr-inj (sym ec ∙ e)
 ```
 
@@ -2241,7 +2241,7 @@ The payload equation lets `keyAt`{.Agda} move the condition to the numbered deco
 <!--/-->
 
 ```agda
-        in subst (λ a → PayN n a r) (q .fst) (keyAt Wv Cv ar' p key n r (q .snd)) })
+        in subst (λ a → PayN n a r) (q .fst) (keyAt Wv Cv arₛ p key n r (q .snd)) })
       (SR.shape-out hs c c∈)
 ```
 

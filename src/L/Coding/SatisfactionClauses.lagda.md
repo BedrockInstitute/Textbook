@@ -102,24 +102,24 @@ extB y F φ = ∀̇∈ (var y) ((var i0 ∈̇ var (sh 1 F)) ∧̇ φ)
 
 The value of a compound formula is computed from the values of its immediate subformulas, and these are entries of the table, found through pairs. A bounded quantifier ranges over the members of a set, whereas the two components of a Kuratowski pair are members of its members, so a reader of pairs has to quantify twice.
 
-**Definition** (`fstAll`{.Agda}) The reader `fstAll x v body`{.Agda} quantifies over a member `s`{.Agda} of `x`{.Agda} and a member `u`{.Agda} of `s`{.Agda}, and under the hypothesis, recognized by `prAtL`{.Agda}, that `x`{.Agda} is the pair of `u`{.Agda} and the given `v`{.Agda}, it demands `body`{.Agda}. In `body`{.Agda}, position 0 is the first component `u`{.Agda} and position 1 is the container `s`{.Agda}. The formula therefore demands `body`{.Agda} for every way of taking `x`{.Agda} apart with second component `v`{.Agda}.
+**Definition** (`fstAll`{.Agda}) The reader `fstAll d d₂ body`{.Agda} quantifies over a member `s`{.Agda} of `d`{.Agda} and a member `d₁`{.Agda} of `s`{.Agda}, and under the hypothesis, recognized by `prAtL`{.Agda}, that `d`{.Agda} is the pair of `d₁`{.Agda} and the given `d₂`{.Agda}, it demands `body`{.Agda}. In `body`{.Agda}, position 0 is the first component `d₁`{.Agda} and position 1 is the container `s`{.Agda}. The formula therefore demands `body`{.Agda} for every way of taking `d`{.Agda} apart with second component `d₂`{.Agda}.
 <!--zh-->
 ## 在表中查找值
 
 复合公式的值由它的直接子公式的值算出，这些值是表的条目，要通过有序对去找。有界量词只取遍一个集合的元素，而 Kuratowski 有序对的两个分量却是它的元素的元素，所以读取有序对的公式要量化两次。
 
-**定义** (`fstAll`{.Agda}) 读取式 `fstAll x v body`{.Agda} 对 `x`{.Agda} 的一个元素 `s`{.Agda} 和 `s`{.Agda} 的一个元素 `u`{.Agda} 量化，并在由 `prAtL`{.Agda} 识别的假设「`x`{.Agda} 是 `u`{.Agda} 与给定的 `v`{.Agda} 的有序对」之下，要求 `body`{.Agda}。在 `body`{.Agda} 中，位置 0 是第一分量 `u`{.Agda}，位置 1 是容器 `s`{.Agda}。因此公式对 `x`{.Agda} 以 `v`{.Agda} 为第二分量的每一种拆法，都要求 `body`{.Agda}。
+**定义** (`fstAll`{.Agda}) 读取式 `fstAll d d₂ body`{.Agda} 对 `d`{.Agda} 的一个元素 `s`{.Agda} 和 `s`{.Agda} 的一个元素 `d₁`{.Agda} 量化，并在由 `prAtL`{.Agda} 识别的假设「`d`{.Agda} 是 `d₁`{.Agda} 与给定的 `d₂`{.Agda} 的有序对」之下，要求 `body`{.Agda}。在 `body`{.Agda} 中，位置 0 是第一分量 `d₁`{.Agda}，位置 1 是容器 `s`{.Agda}。因此公式对 `d`{.Agda} 以 `d₂`{.Agda} 为第二分量的每一种拆法，都要求 `body`{.Agda}。
 <!--ja-->
 ## 表の中の値を参照する
 
 複合論理式の値は直接の部分論理式の値から計算され、それらは表の項目であり、対を通して見つかる。有界量化子は集合の要素の上を走るが、Kuratowski 対の二つの成分はその要素の要素なので、対を読む論理式は二重に量化しなければならない。
 
-**定義** (`fstAll`{.Agda}) 読み取り式 `fstAll x v body`{.Agda} は、`x`{.Agda} の要素 `s`{.Agda} と `s`{.Agda} の要素 `u`{.Agda} について量化し、`prAtL`{.Agda} が認識する「`x`{.Agda} は `u`{.Agda} と与えられた `v`{.Agda} の対である」という仮定の下で `body`{.Agda} を要求する。`body`{.Agda} では、位置 0 が第一成分 `u`{.Agda}、位置 1 が容器 `s`{.Agda} である。したがってこの論理式は、`x`{.Agda} を第二成分 `v`{.Agda} で分解するあらゆる仕方について `body`{.Agda} を要求する。
+**定義** (`fstAll`{.Agda}) 読み取り式 `fstAll d d₂ body`{.Agda} は、`d`{.Agda} の要素 `s`{.Agda} と `s`{.Agda} の要素 `d₁`{.Agda} について量化し、`prAtL`{.Agda} が認識する「`d`{.Agda} は `d₁`{.Agda} と与えられた `d₂`{.Agda} の対である」という仮定の下で `body`{.Agda} を要求する。`body`{.Agda} では、位置 0 が第一成分 `d₁`{.Agda}、位置 1 が容器 `s`{.Agda} である。したがってこの論理式は、`d`{.Agda} を第二成分 `d₂`{.Agda} で分解するあらゆる仕方について `body`{.Agda} を要求する。
 <!--/-->
 
 ```agda
 fstAll : ∀ {j} → Fin j → Fin j → Formula S (2 + j) → Formula S j
-fstAll x v body = ∀̇∈ (var x) (∀̇∈ (var i0) (prAtL (sh 2 x) i0 (sh 2 v) ⇒̇ body))
+fstAll d d₂ body = ∀̇∈ (var d) (∀̇∈ (var i0) (prAtL (sh 2 d) i0 (sh 2 d₂) ⇒̇ body))
 ```
 
 <!--en-->
