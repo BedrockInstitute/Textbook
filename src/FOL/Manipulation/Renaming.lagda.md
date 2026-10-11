@@ -81,6 +81,20 @@ renameFo ρ φ = φ ⟪ ren ρ ⟫
 ```
 
 <!--en-->
+**Construction** (`skip`{.Agda}) A common renaming carries a formula with two variables under new quantifiers. Suppose that `φ`{.Agda} reads its variables at positions zero and one, and that it is to be read in a longer context where one new variable sits between these two. The map `skip`{.Agda} keeps position zero and sends position one to position two, so the new variable at position one is skipped. Positions beyond two are never hit, so the longer context may have any length of at least three.
+<!--zh-->
+**构造** (`skip`{.Agda}) 一种常见的改名把含两个变元的公式带到新的量词之下。设 `φ`{.Agda} 在位置零与位置一读取它的变元，而它要在一个更长的语境中解读，在那里这两个变元之间多出一个新变元。映射 `skip`{.Agda} 保持位置零，并把位置一送到位置二，于是位置一上的新变元被跳过。位置二之后的位置不会被取到，所以更长的语境可以是任意不小于三的长度。
+<!--ja-->
+**構成** (`skip`{.Agda}) よく使う改名の一つは、変数を二つもつ論理式を新しい量化子の下へ運ぶ。`φ`{.Agda} が位置 0 と位置 1 で変数を読み、この二つの間に新しい変数が一つ入ったより長い文脈で読まれるとする。写像 `skip`{.Agda} は位置 0 を保ち、位置 1 を位置 2 へ送るので、位置 1 の新しい変数は飛ばされる。位置 2 より先には写らないので、より長い文脈の長さは 3 以上なら何でもよい。
+<!--/-->
+
+```agda
+skip : ∀ {n} → Fin 2 → Fin (suc (suc (suc n)))
+skip zero       = zero
+skip (suc zero) = suc (suc zero)
+```
+
+<!--en-->
 ## Satisfaction under renaming
 
 Does renaming preserve meaning? The formula `φ` lives in a context of `n` variables and is read in an environment `δ` of length `n`. The renamed formula lives in a context of `m` variables and is read in an environment `γ` of length `m`. The two readings should coincide when each variable of `φ` receives the same value in both: the variable at position `i` receives `lookup i δ` in the original, and after renaming it sits at position `ρ i` and receives `lookup (ρ i) γ`. The module `Sat`{.Agda} below fixes a structure whose truth values are the null propositions `Ω♯⁺ ℓ`{.Agda}, together with an interpretation `ι` of the constants in its carrier.
@@ -163,19 +177,48 @@ The proof passes through the semantic hyperdoctrine of the structure. Satisfacti
     ∙ A.agree φ δ
 ```
 
+<!--en-->
+**Corollary** (`⊨-skip`{.Agda}) Renaming along `skip`{.Agda} changes nothing in the meaning of a formula with two variables. In the long environment `x ∷ y ∷ z ∷ γ`{.Agda}, the formula renamed along `skip`{.Agda} is satisfied exactly as `φ`{.Agda} is in the short environment `x ∷ z ∷ []`{.Agda}, whatever the skipped entry `y`{.Agda} and the tail `γ`{.Agda} are.
+<!--zh-->
+**推论** (`⊨-skip`{.Agda}) 沿 `skip`{.Agda} 改名，不改变含两个变元的公式的含义。在长环境 `x ∷ y ∷ z ∷ γ`{.Agda} 中，沿 `skip`{.Agda} 改名后的公式被满足的方式，恰如 `φ`{.Agda} 在短环境 `x ∷ z ∷ []`{.Agda} 中，无论被跳过的项 `y`{.Agda} 与尾部 `γ`{.Agda} 是什么。
+<!--ja-->
+**系** (`⊨-skip`{.Agda}) `skip`{.Agda} に沿った改名は、変数を二つもつ論理式の意味を何も変えない。長い環境 `x ∷ y ∷ z ∷ γ`{.Agda} で `skip`{.Agda} に沿って改名された論理式が充足されるさまは、短い環境 `x ∷ z ∷ []`{.Agda} で `φ`{.Agda} が充足されるさまに等しい。飛ばされる項目 `y`{.Agda} と末尾 `γ`{.Agda} が何であってもよい。
+<!--/-->
+
+```agda
+  ⊨-skip : ∀ {n} (φ : Formula K 2) (x y z : S) (γ : Vec S n)
+         → ((x ∷ y ∷ z ∷ γ) ⊨ renameFo skip φ) ≡ ((x ∷ z ∷ []) ⊨ φ)
+```
+
+<!--en-->
+**Proof** It is `⊨-rename`{.Agda} at the map `skip`{.Agda}. The agreement `ag`{.Agda} holds by computation: position zero of the long environment holds `x`{.Agda}, and position two holds `z`{.Agda}, which are the two entries of the short environment.
+<!--zh-->
+**证明** 这是 `⊨-rename`{.Agda} 在映射 `skip`{.Agda} 处的实例。相符性 `ag`{.Agda} 按计算成立：长环境的位置零放着 `x`{.Agda}，位置二放着 `z`{.Agda}，它们正是短环境的两个项。
+<!--ja-->
+**証明** これは写像 `skip`{.Agda} での `⊨-rename`{.Agda} である。一致 `ag`{.Agda} は計算で成り立つ。長い環境の位置 0 には `x`{.Agda} が、位置 2 には `z`{.Agda} があり、これらは短い環境の二つの項目である。
+<!--/-->
+
+```agda
+  ⊨-skip φ x y z γ = ⊨-rename skip φ (x ∷ y ∷ z ∷ γ) (x ∷ z ∷ []) ag
+    where
+    ag : Agrees skip (x ∷ y ∷ z ∷ γ) (x ∷ z ∷ [])
+    ag zero       = refl
+    ag (suc zero) = refl
+```
+
 </div>
 </details>
 
 <!--en-->
 ## Recap
 
-Renaming is substitution along variables: `ren`{.Agda} turns a map of positions into a substitution, and `renameTm`{.Agda} and `renameFo`{.Agda} apply it to terms and formulas. In a structure with null truth values, `⊨-rename`{.Agda} shows that a renamed formula is satisfied in an environment exactly as the original is in any environment that agrees with it along the map. Thus the semantic content of renaming is the substitution lemma of hyperdoctrines read through satisfaction. Particular maps give the usual structural moves of a context: shifting every position by one adds an unused variable, permuting positions exchanges variables, and sending two positions to one identifies two variables.
+Renaming is substitution along variables: `ren`{.Agda} turns a map of positions into a substitution, and `renameTm`{.Agda} and `renameFo`{.Agda} apply it to terms and formulas. In a structure with null truth values, `⊨-rename`{.Agda} shows that a renamed formula is satisfied in an environment exactly as the original is in any environment that agrees with it along the map. Thus the semantic content of renaming is the substitution lemma of hyperdoctrines read through satisfaction. Particular maps give the usual structural moves of a context: shifting every position by one adds an unused variable, permuting positions exchanges variables, and sending two positions to one identifies two variables. One such map, `skip`{.Agda}, comes with its own reading `⊨-skip`{.Agda}: a formula with two variables keeps its meaning when a new variable is placed between them.
 <!--zh-->
 ## 小结
 
-改名是沿变元的代入：`ren`{.Agda} 把位置之间的映射变为代入，`renameTm`{.Agda} 与 `renameFo`{.Agda} 再把它作用于词项与公式。在真值为零化命题的结构中，`⊨-rename`{.Agda} 表明：改名后的公式在某个环境中被满足的方式，恰如原公式在任何沿该映射与之相符的环境中。因此改名的语义内容就是语境谓词预层的代入引理经由满足关系读出的结果。取特定的映射，便得到语境的常见结构操作：把每个位置移动一位，就加入一个未使用的变元；置换位置，就交换变元；把两个位置送到同一位置，就等同两个变元。
+改名是沿变元的代入：`ren`{.Agda} 把位置之间的映射变为代入，`renameTm`{.Agda} 与 `renameFo`{.Agda} 再把它作用于词项与公式。在真值为零化命题的结构中，`⊨-rename`{.Agda} 表明：改名后的公式在某个环境中被满足的方式，恰如原公式在任何沿该映射与之相符的环境中。因此改名的语义内容就是语境谓词预层的代入引理经由满足关系读出的结果。取特定的映射，便得到语境的常见结构操作：把每个位置移动一位，就加入一个未使用的变元；置换位置，就交换变元；把两个位置送到同一位置，就等同两个变元。其中的映射 `skip`{.Agda} 带有自己的读法 `⊨-skip`{.Agda}：在含两个变元的公式的两个变元之间插入一个新变元，公式的含义不变。
 <!--ja-->
 ## まとめ
 
-改名は変数に沿った代入である。`ren`{.Agda} は位置の写像を代入に変え、`renameTm`{.Agda} と `renameFo`{.Agda} がそれを項と論理式に適用する。真理値が零化命題である構造において、`⊨-rename`{.Agda} は、改名された論理式がある環境で充足されるさまが、その写像に沿ってそれと一致する任意の環境で元の論理式が充足されるさまに等しいことを示す。したがって改名の意味論的内容は、ハイパードクトリンの代入補題を充足関係を通して読んだものにほかならない。特定の写像を取れば、文脈の通常の構造的操作が得られる。すべての位置を一つずらせば使われない変数が加わり、位置を置換すれば変数が交換され、二つの位置を一つへ送れば二つの変数が同一視される。
+改名は変数に沿った代入である。`ren`{.Agda} は位置の写像を代入に変え、`renameTm`{.Agda} と `renameFo`{.Agda} がそれを項と論理式に適用する。真理値が零化命題である構造において、`⊨-rename`{.Agda} は、改名された論理式がある環境で充足されるさまが、その写像に沿ってそれと一致する任意の環境で元の論理式が充足されるさまに等しいことを示す。したがって改名の意味論的内容は、ハイパードクトリンの代入補題を充足関係を通して読んだものにほかならない。特定の写像を取れば、文脈の通常の構造的操作が得られる。すべての位置を一つずらせば使われない変数が加わり、位置を置換すれば変数が交換され、二つの位置を一つへ送れば二つの変数が同一視される。そのような写像の一つ `skip`{.Agda} には専用の読み `⊨-skip`{.Agda} がある。変数を二つもつ論理式は、その二つの変数の間に新しい変数を置いても意味を変えない。
 <!--/-->

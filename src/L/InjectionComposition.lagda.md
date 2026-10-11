@@ -260,15 +260,15 @@ no-inj-finite-ω n f finj =
 ```
 
 <!--en-->
-**Lemma** (`finite-excl-ω`{.Agda}) The exclusion extends to an arbitrary finite ordinal. Let `β`{.Agda} be an ordinal that belongs to `ω`{.Agda}, and let `f`{.Agda} be an injective function from the presentation of `ω`{.Agda} to the square of the presentation of `β`{.Agda}. The claim is a contradiction.
+**Lemma** (`finite-excl-ω`{.Agda}) The exclusion extends to an arbitrary finite ordinal. Let `β`{.Agda} be a member of `ω`{.Agda}, which is a finite ordinal, and let `f`{.Agda} be an injective function from the presentation of `ω`{.Agda} to the square of the presentation of `β`{.Agda}. The claim is a contradiction.
 <!--zh-->
-**引理** (`finite-excl-ω`{.Agda}) 排除结论推广到任意有限序数。设 `β`{.Agda} 是属于 `ω`{.Agda} 的序数，`f`{.Agda} 是从 `ω`{.Agda} 的呈现到 `β`{.Agda} 的呈现之平方的单射函数。要证的是矛盾。
+**引理** (`finite-excl-ω`{.Agda}) 排除结论推广到任意有限序数。设 `β`{.Agda} 是 `ω`{.Agda} 的成员，即一个有限序数，`f`{.Agda} 是从 `ω`{.Agda} 的呈现到 `β`{.Agda} 的呈现之平方的单射函数。要证的是矛盾。
 <!--ja-->
-**補題** (`finite-excl-ω`{.Agda}) 排除は任意の有限順序数に拡張される。`β`{.Agda} を `ω`{.Agda} に属する順序数とし、`f`{.Agda} を `ω`{.Agda} の提示から `β`{.Agda} の提示の平方への単射な関数とする。主張は矛盾である。
+**補題** (`finite-excl-ω`{.Agda}) 排除は任意の有限順序数に拡張される。`β`{.Agda} を `ω`{.Agda} の要素、すなわち有限順序数とし、`f`{.Agda} を `ω`{.Agda} の提示から `β`{.Agda} の提示の平方への単射な関数とする。主張は矛盾である。
 <!--/-->
 
 ```agda
-finite-excl-ω : (β : V♯) → IsOrd β → β ∈ᵗ ω
+finite-excl-ω : (β : V♯) → β ∈ᵗ ω
               → (f : ⟪ ω ⟫ → ⟪ β ⟫ × ⟪ β ⟫)
               → ((x y : ⟪ ω ⟫) → f x ≡ f y → x ≡ y) → ⊥₀
 ```
@@ -282,7 +282,7 @@ finite-excl-ω : (β : V♯) → IsOrd β → β ∈ᵗ ω
 <!--/-->
 
 ```agda
-finite-excl-ω β oβ β∈ω f finj =
+finite-excl-ω β β∈ω f finj =
   rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (go t)) (ω-mem→numeral β β∈ω) .lower
   where
 ```

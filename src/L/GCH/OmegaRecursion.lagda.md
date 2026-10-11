@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣�
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
-open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
+open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→ )
@@ -45,7 +45,7 @@ open import L.Axioms.Numerals {ℓ} Ω♯r
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
 open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
-open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; prʟ; prʟ-fst )
+open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; prʟ; prʟ-fst; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; nn )
 ```
 
@@ -97,29 +97,24 @@ A formula is evaluated in the universe by the shared satisfaction relation of `L
 <!--/-->
 
 <!--en-->
-The formulas below place a table in a longer environment than the one a given step formula expects. The renaming theorem `Ren.⊨-rename`{.Agda} bridges the two: if two environments agree along a renaming of positions, as `Ren.Agrees`{.Agda} states, then a renamed formula holds in the longer environment exactly when the original holds in the shorter one.
+The formulas below place a table in a longer environment than the one a given step formula expects. The renaming `skip`{.Agda} of the chapter on variable renaming bridges the two. It keeps position zero and sends position one to position two, and its reading `Ren.⊨-skip`{.Agda} says that the renamed formula holds in the longer environment exactly when the original holds in the shorter one, whatever stands at position one and after position two.
 <!--zh-->
-下面的公式把表放进比给定步骤公式所期望的更长的环境。改名定理 `Ren.⊨-rename`{.Agda} 连接了二者：若两个环境沿位置的改名一致，即 `Ren.Agrees`{.Agda} 所陈述的，则改名后的公式在较长环境中成立，当且仅当原公式在较短环境中成立。
+下面的公式把表放进比给定步骤公式所期望的更长的环境。变元改名一章的改名 `skip`{.Agda} 连接了二者。它保持位置零，并把位置一送到位置二；它的读法 `Ren.⊨-skip`{.Agda} 说，无论位置一与位置二之后放着什么，改名后的公式在较长环境中成立，当且仅当原公式在较短环境中成立。
 <!--ja-->
-以下の論理式は、与えられた操作の論理式が想定するよりも長い環境に表を置く。改名定理 `Ren.⊨-rename`{.Agda} が両者をつなぐ。位置の改名に沿って二つの環境が一致する (`Ren.Agrees`{.Agda} が述べる) なら、改名された論理式が長い環境で成り立つことと、もとの論理式が短い環境で成り立つことは同値である。
+以下の論理式は、与えられた操作の論理式が想定するよりも長い環境に表を置く。変数の改名の章の改名 `skip`{.Agda} が両者をつなぐ。それは位置零を保ち、位置一を位置二へ送る。その読み `Ren.⊨-skip`{.Agda} によれば、位置一と位置二より後に何があっても、改名された論理式が長い環境で成り立つことと、もとの論理式が短い環境で成り立つことは同値である。
 <!--/-->
 
 ```agda
-module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
+module Ren = Sat 𝒮ʟ id using ( ⊨-skip )
 ```
 
 <!--en-->
-**Definition** (`Holds`{.Agda}) A table is a set of ordered pairs. We write `Holds F x y`{.Agda} for the statement that the Kuratowski pair of the underlying sets of `x`{.Agda} and `y`{.Agda} belongs to `F`{.Agda}: the table `F`{.Agda} records the value `y`{.Agda} at the index `x`{.Agda}. The statement lives in `Type (ℓ-suc ℓ)`{.Agda}, as membership in the hierarchy does.
+A table is a set of ordered pairs, read through the type `Holds`{.Agda} of the chapter on coding formulas over the constructible model. The statement `Holds F x y`{.Agda} says that the Kuratowski pair of the underlying sets of `x`{.Agda} and `y`{.Agda} belongs to `F`{.Agda}: the table `F`{.Agda} records the value `y`{.Agda} at the index `x`{.Agda}. The statement lives in `Type (ℓ-suc ℓ)`{.Agda}, as membership in the hierarchy does.
 <!--zh-->
-**定义** (`Holds`{.Agda}) 表是有序对的集合。我们用 `Holds F x y`{.Agda} 表示 `x`{.Agda} 与 `y`{.Agda} 的底层集合所成的 Kuratowski 有序对属于 `F`{.Agda}：表 `F`{.Agda} 在索引 `x`{.Agda} 处记录了值 `y`{.Agda}。这个陈述位于 `Type (ℓ-suc ℓ)`{.Agda}，正如[层级]{.term-ref #hierarchy}中的成员关系那样。
+表是有序对的集合，通过可构造模型上的公式符号化一章的类型 `Holds`{.Agda} 读出。陈述 `Holds F x y`{.Agda} 表示 `x`{.Agda} 与 `y`{.Agda} 的底层集合所成的 Kuratowski 有序对属于 `F`{.Agda}：表 `F`{.Agda} 在索引 `x`{.Agda} 处记录了值 `y`{.Agda}。这个陈述位于 `Type (ℓ-suc ℓ)`{.Agda}，正如[层级]{.term-ref #hierarchy}中的成员关系那样。
 <!--ja-->
-**定義** (`Holds`{.Agda}) 表は順序対の集合である。`x`{.Agda} と `y`{.Agda} の基礎となる集合の Kuratowski 順序対が `F`{.Agda} に属することを `Holds F x y`{.Agda} と書く。表 `F`{.Agda} が添字 `x`{.Agda} に値 `y`{.Agda} を記録している、という意味である。この主張は、[階層]{.term-ref #hierarchy}の帰属と同じく `Type (ℓ-suc ℓ)`{.Agda} にある。
+表は順序対の集合であり、構成可能モデル上の論理式の符号化の章の型 `Holds`{.Agda} を通して読まれる。主張 `Holds F x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の基礎となる集合の Kuratowski 順序対が `F`{.Agda} に属することを述べる。表 `F`{.Agda} が添字 `x`{.Agda} に値 `y`{.Agda} を記録している、という意味である。この主張は、[階層]{.term-ref #hierarchy}の帰属と同じく `Type (ℓ-suc ℓ)`{.Agda} にある。
 <!--/-->
-
-```agda
-Holds : S → S → S → Type (ℓ-suc ℓ)
-Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
-```
 
 <!--en-->
 The indices of a table are numerals. For a natural number `k`{.Agda}, the element `nn k`{.Agda} of `S`{.Agda}, from the chapter on formula expressions, is the numeral `# k`{.Agda} of the hierarchy together with its proof of constructibility.
@@ -324,34 +319,12 @@ The zero clause says that for every `z`{.Agda} equal to the numeral `nn 0`{.Agda
 ```
 
 <!--en-->
-The step clause quantifies over four entries `x`{.Agda}, `v`{.Agda}, `x'`{.Agda} and `v'`{.Agda}, from the outside in. Counted from the innermost binder, `v'`{.Agda} sits at position zero, `x'`{.Agda} at one, `v`{.Agda} at two, `x`{.Agda} at three, and the table four places beyond `f`{.Agda}. Its conclusion is the step formula, whose two variables mean output and input. Here the output is `v'`{.Agda} and the input is `v`{.Agda}, at positions zero and two, so the formula has to be moved to these positions. The renaming `ρ`{.Agda} records the move.
+The step clause quantifies over four entries `x`{.Agda}, `v`{.Agda}, `x'`{.Agda} and `v'`{.Agda}, from the outside in. Counted from the innermost binder, `v'`{.Agda} sits at position zero, `x'`{.Agda} at one, `v`{.Agda} at two, `x`{.Agda} at three, and the table four places beyond `f`{.Agda}. Its conclusion is the step formula, whose two variables mean output and input. Here the output is `v'`{.Agda} and the input is `v`{.Agda}, at positions zero and two, so the formula has to be moved to these positions, which is what the renaming `skip`{.Agda} does.
 <!--zh-->
-步骤子句对四个条目 `x`{.Agda}、`v`{.Agda}、`x'`{.Agda}、`v'`{.Agda} 由外向内量化。从最内层的绑定算起，`v'`{.Agda} 在位置零，`x'`{.Agda} 在一，`v`{.Agda} 在二，`x`{.Agda} 在三，而表在 `f`{.Agda} 之后第四个位置。它的结论是步骤公式，其两个变元分别表示输出与输入。这里输出是 `v'`{.Agda}，输入是 `v`{.Agda}，位于位置零与二，所以公式必须移到这两个位置。改名 `ρ`{.Agda} 记录这一移动。
+步骤子句对四个条目 `x`{.Agda}、`v`{.Agda}、`x'`{.Agda}、`v'`{.Agda} 由外向内量化。从最内层的绑定算起，`v'`{.Agda} 在位置零，`x'`{.Agda} 在一，`v`{.Agda} 在二，`x`{.Agda} 在三，而表在 `f`{.Agda} 之后第四个位置。它的结论是步骤公式，其两个变元分别表示输出与输入。这里输出是 `v'`{.Agda}，输入是 `v`{.Agda}，位于位置零与二，所以公式必须移到这两个位置，改名 `skip`{.Agda} 正是做这件事。
 <!--ja-->
-操作の節は、四つの項目 `x`{.Agda}、`v`{.Agda}、`x'`{.Agda}、`v'`{.Agda} を外側から内側へ量化する。最も内側の束縛から数えると、`v'`{.Agda} が位置零、`x'`{.Agda} が一、`v`{.Agda} が二、`x`{.Agda} が三にあり、表は `f`{.Agda} から四つ先にある。その結論は操作の論理式であり、二つの変数は出力と入力を表す。ここでは出力が `v'`{.Agda}、入力が `v`{.Agda} で、位置は零と二なので、論理式をこの二つの位置へ移さなければならない。改名 `ρ`{.Agda} がこの移動を記録する。
+操作の節は、四つの項目 `x`{.Agda}、`v`{.Agda}、`x'`{.Agda}、`v'`{.Agda} を外側から内側へ量化する。最も内側の束縛から数えると、`v'`{.Agda} が位置零、`x'`{.Agda} が一、`v`{.Agda} が二、`x`{.Agda} が三にあり、表は `f`{.Agda} から四つ先にある。その結論は操作の論理式であり、二つの変数は出力と入力を表す。ここでは出力が `v'`{.Agda}、入力が `v`{.Agda} で、位置は零と二なので、論理式をこの二つの位置へ移さなければならない。改名 `skip`{.Agda} がこれを行う。
 <!--/-->
-
-```agda
-  private
-    ρ : ∀ {n} → Fin 2 → Fin (suc (suc (suc (suc n))))
-    ρ zero       = zero
-    ρ (suc zero) = suc (suc zero)
-```
-
-<!--en-->
-The function `ag`{.Agda} checks that the long environment `v' ∷ x' ∷ v ∷ x ∷ γ`{.Agda} and the short environment `v' ∷ v ∷ []`{.Agda} agree along `ρ`{.Agda}. Both positions hold by `refl`{.Agda}.
-<!--zh-->
-函数 `ag`{.Agda} 检验较长的环境 `v' ∷ x' ∷ v ∷ x ∷ γ`{.Agda} 与较短的环境 `v' ∷ v ∷ []`{.Agda} 沿 `ρ`{.Agda} 一致。两个位置都由 `refl`{.Agda} 成立。
-<!--ja-->
-関数 `ag`{.Agda} は、長い環境 `v' ∷ x' ∷ v ∷ x ∷ γ`{.Agda} と短い環境 `v' ∷ v ∷ []`{.Agda} が `ρ`{.Agda} に沿って一致することを確かめる。どちらの位置も `refl`{.Agda} で成り立つ。
-<!--/-->
-
-```agda
-    ag : ∀ {n} (γ : Vec S n) (x v x' v' : S)
-       → Ren.Agrees ρ (v' ∷ x' ∷ v ∷ x ∷ γ) (v' ∷ v ∷ [])
-    ag γ x v x' v' zero       = refl
-    ag γ x v x' v' (suc zero) = refl
-```
 
 <!--en-->
 The formula `stepAt f`{.Agda} opens the four quantifiers. Its first two premises say that the table records `v`{.Agda} at `x`{.Agda} and `v'`{.Agda} at `x'`{.Agda}.
@@ -370,32 +343,31 @@ The formula `stepAt f`{.Agda} opens the four quantifiers. Its first two premises
 ```
 
 <!--en-->
-The third premise says that `x'`{.Agda} is the successor of `x`{.Agda}: `sucAtL`{.Agda} at positions three and one. The conclusion is the step formula renamed along `ρ`{.Agda}.
+The third premise says that `x'`{.Agda} is the successor of `x`{.Agda}: `sucAtL`{.Agda} at positions three and one. The conclusion is the step formula renamed along `skip`{.Agda}.
 <!--zh-->
-第三个前提说 `x'`{.Agda} 是 `x`{.Agda} 的后继：即位置三与一处的 `sucAtL`{.Agda}。结论是沿 `ρ`{.Agda} 改名后的步骤公式。
+第三个前提说 `x'`{.Agda} 是 `x`{.Agda} 的后继：即位置三与一处的 `sucAtL`{.Agda}。结论是沿 `skip`{.Agda} 改名后的步骤公式。
 <!--ja-->
-第三の前提は、`x'`{.Agda} が `x`{.Agda} の後者であること、すなわち位置三と一での `sucAtL`{.Agda} である。結論は `ρ`{.Agda} に沿って改名された操作の論理式である。
+第三の前提は、`x'`{.Agda} が `x`{.Agda} の後者であること、すなわち位置三と一での `sucAtL`{.Agda} である。結論は `skip`{.Agda} に沿って改名された操作の論理式である。
 <!--/-->
 
 ```agda
       ⇒̇ ( sucAtL (suc (suc (suc zero))) (suc zero)
-      ⇒̇ renameFo ρ stepFo ) ) ))))
+      ⇒̇ renameFo skip stepFo ) ) ))))
 ```
 
 <!--en-->
-The renaming theorem converts the conclusion. The renamed formula, read in the long environment, has the same underlying type as the step formula read at `v' ∷ v ∷ []`{.Agda}. This equation of types is the private lemma `gr`{.Agda}.
+The corollary `Ren.⊨-skip`{.Agda} converts the conclusion. The renamed formula, read in the long environment, has the same underlying type as the step formula read at `v' ∷ v ∷ []`{.Agda}. This equation of types is the private lemma `gr`{.Agda}.
 <!--zh-->
-改名定理转换这个结论。改名后的公式在较长环境中的读法，与步骤公式在 `v' ∷ v ∷ []`{.Agda} 处的读法具有相同的底层类型。这条类型等式就是私有引理 `gr`{.Agda}。
+推论 `Ren.⊨-skip`{.Agda} 转换这个结论。改名后的公式在较长环境中的读法，与步骤公式在 `v' ∷ v ∷ []`{.Agda} 处的读法具有相同的底层类型。这条类型等式就是私有引理 `gr`{.Agda}。
 <!--ja-->
-改名定理が結論を変換する。改名された論理式を長い環境で読んだものは、操作の論理式を `v' ∷ v ∷ []`{.Agda} で読んだものと同じ基礎型をもつ。この型の等式が、非公開の補題 `gr`{.Agda} である。
+系 `Ren.⊨-skip`{.Agda} が結論を変換する。改名された論理式を長い環境で読んだものは、操作の論理式を `v' ∷ v ∷ []`{.Agda} で読んだものと同じ基礎型をもつ。この型の等式が、非公開の補題 `gr`{.Agda} である。
 <!--/-->
 
 ```agda
     private
       gr : ∀ {n} (γ : Vec S n) (x v x' v' : S)
-         → ⟨ (v' ∷ x' ∷ v ∷ x ∷ γ) ⊨ renameFo ρ stepFo ⟩♯ ≡ ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩♯
-      gr γ x v x' v' = cong ⟨_⟩♯
-        (Ren.⊨-rename ρ stepFo (v' ∷ x' ∷ v ∷ x ∷ γ) (v' ∷ v ∷ []) (ag γ x v x' v'))
+         → ⟨ (v' ∷ x' ∷ v ∷ x ∷ γ) ⊨ renameFo skip stepFo ⟩♯ ≡ ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩♯
+      gr γ x v x' v' = cong ⟨_⟩♯ (Ren.⊨-skip stepFo v' x' v (x ∷ γ))
 ```
 
 <!--en-->

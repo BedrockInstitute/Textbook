@@ -47,7 +47,7 @@ open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ; unionʟ )
 open import L.Coding.Model {ℓ} Ω♯r
-  using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; svAt; svAt-out
+  using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; svAt; svAt-out; Holds
         ; domAt; domAt-in )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; tagAtL; tagAtL-adequate; i0; i1; i2; i3 )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r
@@ -62,7 +62,7 @@ open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( prodL; prodL-in; pro
 open import L.Stage {ℓ} Ω♯r using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet; envSet-in )
 open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Superadequate )
-open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module Frame; module HullStage )
+open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module Frame )
 open import L.GCH.ConstructibleHull {ℓ} nr Ω♯r using ( module Condense′; module Telescope )
 open import L.GCH.StageCountingTools {ℓ} nr Ω♯r
   using ( isPropInjCode; injcode-resp; injFo; module InjFo; pinAt; pin-in; pin-out; seq-map; Lω
@@ -141,17 +141,12 @@ open import Cubical.Data.Nat using ( znots; snotz )
 ```
 
 <!--en-->
-**Definition** (`Holds`{.Agda}) A constructible set `F`{.Agda} acts as a graph when its members are read as ordered pairs. For `F`{.Agda}, `x`{.Agda} and `y`{.Agda} in `S`{.Agda}, the type `Holds F x y`{.Agda} says that the ordered pair of the underlying sets of `x`{.Agda} and `y`{.Agda} is a member of `F`{.Agda}. Every use of the application atom `appC`{.Agda} below states this relation in the object language, as the adequacy lemma `appC-adequate`{.Agda} shows.
+A constructible set `F`{.Agda} acts as a graph when its members are read as ordered pairs. For `F`{.Agda}, `x`{.Agda} and `y`{.Agda} in `S`{.Agda}, the type `Holds F x y`{.Agda} of the chapter on coding formulas over the constructible model says that the ordered pair of the underlying sets of `x`{.Agda} and `y`{.Agda} is a member of `F`{.Agda}. Every use of the application atom `appC`{.Agda} below states this relation in the object language, as the adequacy lemma `appC-adequate`{.Agda} shows.
 <!--zh-->
-**定义** (`Holds`{.Agda}) 把可构造集合 `F`{.Agda} 的成员读作有序对时，`F`{.Agda} 就充当一张图。对 `S`{.Agda} 中的 `F`{.Agda}、`x`{.Agda}、`y`{.Agda}，类型 `Holds F x y`{.Agda} 说：`x`{.Agda} 与 `y`{.Agda} 的底层集合所成的有序对是 `F`{.Agda} 的成员。下面每次出现作用原子 `appC`{.Agda}，它在对象语言中表达的都是这个关系，充分性引理 `appC-adequate`{.Agda} 保证了这一点。
+把可构造集合 `F`{.Agda} 的成员读作有序对时，`F`{.Agda} 就充当一张图。对 `S`{.Agda} 中的 `F`{.Agda}、`x`{.Agda}、`y`{.Agda}，可构造模型上的公式符号化一章的类型 `Holds F x y`{.Agda} 说：`x`{.Agda} 与 `y`{.Agda} 的底层集合所成的有序对是 `F`{.Agda} 的成员。下面每次出现作用原子 `appC`{.Agda}，它在对象语言中表达的都是这个关系，充分性引理 `appC-adequate`{.Agda} 保证了这一点。
 <!--ja-->
-**定義** (`Holds`{.Agda}) 構成可能集合 `F`{.Agda} の要素を順序対と読むとき、`F`{.Agda} はグラフとして働く。`S`{.Agda} の `F`{.Agda}、`x`{.Agda}、`y`{.Agda} について、型 `Holds F x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の基礎となる集合の順序対が `F`{.Agda} の要素であることを述べる。以下で適用原子 `appC`{.Agda} が現れるたびに、それは対象言語でこの関係を述べており、妥当性の補題 `appC-adequate`{.Agda} がそれを保証する。
+構成可能集合 `F`{.Agda} の要素を順序対と読むとき、`F`{.Agda} はグラフとして働く。`S`{.Agda} の `F`{.Agda}、`x`{.Agda}、`y`{.Agda} について、構成可能モデル上の論理式の符号化の章の型 `Holds F x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の基礎となる集合の順序対が `F`{.Agda} の要素であることを述べる。以下で適用原子 `appC`{.Agda} が現れるたびに、それは対象言語でこの関係を述べており、妥当性の補題 `appC-adequate`{.Agda} がそれを保証する。
 <!--/-->
-
-```agda
-Holds : S → S → S → Type (ℓ-suc ℓ)
-Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
-```
 
 <!--en-->
 The numeral `# k`{.Agda} as an element of `S`{.Agda} is `nn k`{.Agda}, from the chapter on formula expressions. The elements `nn 0`{.Agda} and `nn 1`{.Agda} serve as the two tags below.
@@ -1733,20 +1728,20 @@ module Count (lam : V♯) (ordλ : IsOrd lam)
 <!--en-->
 ### The hull and its steps
 
-The imported construction `Condense′`{.Agda} presents the Skolem hull of `X`{.Agda} in the stage `Lset lam`{.Agda} as a set of `L`. The set `hullL`{.Agda} is the hull, `hullStep`{.Agda} lists the steps of the iteration whose union is `hullL`{.Agda}, and `hullStep⊆Hull`{.Agda} places each step in the hull.
+The imported construction `Condense′`{.Agda} presents the Skolem hull of `X`{.Agda} in the stage `Lset lam`{.Agda} as a set of `L`. The set `hullL`{.Agda} is the hull, and `hullStep`{.Agda} lists the steps of the iteration whose union is `hullL`{.Agda}.
 <!--zh-->
 ### 壳及其各步
 
-导入的构造 `Condense′`{.Agda} 把 `X`{.Agda} 在层 `Lset lam`{.Agda} 中的 Skolem 壳表示为 `L` 的集合。集合 `hullL`{.Agda} 是壳，`hullStep`{.Agda} 列出迭代的各步，其并为 `hullL`{.Agda}，而 `hullStep⊆Hull`{.Agda} 把每一步放入壳中。
+导入的构造 `Condense′`{.Agda} 把 `X`{.Agda} 在层 `Lset lam`{.Agda} 中的 Skolem 壳表示为 `L` 的集合。集合 `hullL`{.Agda} 是壳，`hullStep`{.Agda} 列出迭代的各步，其并为 `hullL`{.Agda}。
 <!--ja-->
 ### 包とその各ステップ
 
-輸入された構成 `Condense′`{.Agda} は、`X`{.Agda} の段階 `Lset lam`{.Agda} における Skolem 包を `L` の集合として表す。集合 `hullL`{.Agda} が包であり、`hullStep`{.Agda} は和集合が `hullL`{.Agda} となる反復の各ステップを列挙し、`hullStep⊆Hull`{.Agda} は各ステップを包に入れる。
+輸入された構成 `Condense′`{.Agda} は、`X`{.Agda} の段階 `Lset lam`{.Agda} における Skolem 包を `L` の集合として表す。集合 `hullL`{.Agda} が包であり、`hullStep`{.Agda} は和集合が `hullL`{.Agda} となる反復の各ステップを列挙する。
 <!--/-->
 
 ```agda
   module Cn = Condense′ lam ordλ succλ X X⊆L ∅∈λ elem sup X-isL
-    using ( hullStep; hullL; hullStep⊆Hull )
+    using ( hullStep; hullL )
 ```
 
 <!--en-->
@@ -1765,17 +1760,16 @@ The module `Telescope.Build`{.Agda} describes one closure step. The set `B.Φ Z`
 ```
 
 <!--en-->
-The iteration of the step is the module `It`{.Agda}. The set `It.iter`{.Agda} consists of the pairs of a natural number `n`{.Agda} and the step `hullStep n`{.Agda}, with the membership readings `It.iter-in`{.Agda} and `It.iter-out`{.Agda}. The fact `It.iterUnion-out`{.Agda} says that an element of the union lies in some step, and `It.Num`{.Agda} with `It.ω-num`{.Agda} identifies an element of `ω`{.Agda} with a numeral. The lemma `Hull⊆L`{.Agda} places the hull in the stage `Lset lam`{.Agda}.
+The iteration of the step is the module `It`{.Agda}. The set `It.iter`{.Agda} consists of the pairs of a natural number `n`{.Agda} and the step `hullStep n`{.Agda}, with the membership readings `It.iter-in`{.Agda} and `It.iter-out`{.Agda}. The fact `It.iterUnion-out`{.Agda} says that an element of the union lies in some step, and `It.Num`{.Agda} with `It.ω-num`{.Agda} identifies an element of `ω`{.Agda} with a numeral.
 <!--zh-->
-步骤的迭代是模块 `It`{.Agda}。集合 `It.iter`{.Agda} 由自然数 `n`{.Agda} 与第 `n`{.Agda} 步 `hullStep n`{.Agda} 所成的有序对组成，其成员关系的读法是 `It.iter-in`{.Agda} 与 `It.iter-out`{.Agda}。事实 `It.iterUnion-out`{.Agda} 说并的元素属于某一步，`It.Num`{.Agda} 与 `It.ω-num`{.Agda} 把 `ω`{.Agda} 的元素认同为数码。引理 `Hull⊆L`{.Agda} 把壳放进层 `Lset lam`{.Agda}。
+步骤的迭代是模块 `It`{.Agda}。集合 `It.iter`{.Agda} 由自然数 `n`{.Agda} 与第 `n`{.Agda} 步 `hullStep n`{.Agda} 所成的有序对组成，其成员关系的读法是 `It.iter-in`{.Agda} 与 `It.iter-out`{.Agda}。事实 `It.iterUnion-out`{.Agda} 说并的元素属于某一步，`It.Num`{.Agda} 与 `It.ω-num`{.Agda} 把 `ω`{.Agda} 的元素认同为数码。
 <!--ja-->
-ステップの反復はモジュール `It`{.Agda} である。集合 `It.iter`{.Agda} は、自然数 `n`{.Agda} とステップ `hullStep n`{.Agda} の順序対からなり、帰属の読みは `It.iter-in`{.Agda} と `It.iter-out`{.Agda} である。事実 `It.iterUnion-out`{.Agda} は和集合の要素があるステップに属することを述べ、`It.Num`{.Agda} と `It.ω-num`{.Agda} は `ω`{.Agda} の要素を数項と同一視する。補題 `Hull⊆L`{.Agda} は包を段階 `Lset lam`{.Agda} に入れる。
+ステップの反復はモジュール `It`{.Agda} である。集合 `It.iter`{.Agda} は、自然数 `n`{.Agda} とステップ `hullStep n`{.Agda} の順序対からなり、帰属の読みは `It.iter-in`{.Agda} と `It.iter-out`{.Agda} である。事実 `It.iterUnion-out`{.Agda} は和集合の要素があるステップに属することを述べ、`It.Num`{.Agda} と `It.ω-num`{.Agda} は `ω`{.Agda} の要素を数項と同一視する。
 <!--/-->
 
 ```agda
   module It = Telescope.HullIter.It lam ordλ succλ X X⊆L ∅∈λ X-isL B.pack
     using ( Num; iter; iter-in; iter-out; iterUnion-out; ω-num )
-  module HSH = HullStage.H lam ordλ succλ X X⊆L ∅∈λ using ( Hull⊆L )
   open Cn using ( hullStep; hullL )
 ```
 
@@ -1828,22 +1822,21 @@ The iteration of the step is the module `It`{.Agda}. The set `It.iter`{.Agda} co
 <!--en-->
 ### One closure step
 
-Fix a set `Z`{.Agda} and a code `E`{.Agda} of an injection of `Z`{.Agda} into `κ`{.Agda}; the hypothesis `Z⊆`{.Agda} keeps `Z`{.Agda} inside the stage `Lset lam`{.Agda}. The module `OneStep`{.Agda} shows that `B.Φ Z`{.Agda} injects into `κ`{.Agda}. An element of `B.Φ Z`{.Agda} is in `Z`{.Agda}, or is the empty set, or is a least witness. We cut `B.Φ Z`{.Agda} into pieces and count each: `Z`{.Agda} itself, the new elements, and within the new elements the possible empty set and the proper least witnesses. The pieces are carved out by separation, because membership of an element of `B.Φ Z`{.Agda} in `Z`{.Agda}, or its equality with the empty set, is not decided in advance.
+Fix a set `Z`{.Agda} and a code `E`{.Agda} of an injection of `Z`{.Agda} into `κ`{.Agda}. The module `OneStep`{.Agda} shows that `B.Φ Z`{.Agda} injects into `κ`{.Agda}. An element of `B.Φ Z`{.Agda} is in `Z`{.Agda}, or is the empty set, or is a least witness. We cut `B.Φ Z`{.Agda} into pieces and count each: `Z`{.Agda} itself, the new elements, and within the new elements the possible empty set and the proper least witnesses. The pieces are carved out by separation, because membership of an element of `B.Φ Z`{.Agda} in `Z`{.Agda}, or its equality with the empty set, is not decided in advance.
 <!--zh-->
 ### 闭包步骤
 
-固定集合 `Z`{.Agda} 和 `Z`{.Agda} 到 `κ`{.Agda} 的单射的码 `E`{.Agda}；假设 `Z⊆`{.Agda} 使 `Z`{.Agda} 保持在层 `Lset lam`{.Agda} 之内。模块 `OneStep`{.Agda} 证明 `B.Φ Z`{.Agda} 单射到 `κ`{.Agda}。`B.Φ Z`{.Agda} 的元素或者属于 `Z`{.Agda}，或者是空集，或者是最小见证。我们把 `B.Φ Z`{.Agda} 切成几块，分别计数：`Z`{.Agda} 本身、新元素，以及新元素中可能出现的空集和真正的最小见证。这些块由分离截出，因为 `B.Φ Z`{.Agda} 的元素是否属于 `Z`{.Agda}、是否等于空集，事先并没有判定。
+固定集合 `Z`{.Agda} 和 `Z`{.Agda} 到 `κ`{.Agda} 的单射的码 `E`{.Agda}。模块 `OneStep`{.Agda} 证明 `B.Φ Z`{.Agda} 单射到 `κ`{.Agda}。`B.Φ Z`{.Agda} 的元素或者属于 `Z`{.Agda}，或者是空集，或者是最小见证。我们把 `B.Φ Z`{.Agda} 切成几块，分别计数：`Z`{.Agda} 本身、新元素，以及新元素中可能出现的空集和真正的最小见证。这些块由分离截出，因为 `B.Φ Z`{.Agda} 的元素是否属于 `Z`{.Agda}、是否等于空集，事先并没有判定。
 <!--ja-->
 ### 閉包の一ステップ
 
-集合 `Z`{.Agda} と、`Z`{.Agda} から `κ`{.Agda} への単射の符号 `E`{.Agda} を固定する。仮定 `Z⊆`{.Agda} は `Z`{.Agda} を段階 `Lset lam`{.Agda} の内に保つ。モジュール `OneStep`{.Agda} は `B.Φ Z`{.Agda} が `κ`{.Agda} へ単射することを示す。`B.Φ Z`{.Agda} の要素は、`Z`{.Agda} に属するか、空集合であるか、最小の証人である。そこで `B.Φ Z`{.Agda} をいくつかの部分に切り分けて、それぞれ数える。`Z`{.Agda} 自身、新しい要素、そして新しい要素のうちの空集合かもしれないものと本当の最小の証人である。部分は分出によって切り出す。`B.Φ Z`{.Agda} の要素が `Z`{.Agda} に属するか、空集合に等しいかは、あらかじめ判定されていないからである。
+集合 `Z`{.Agda} と、`Z`{.Agda} から `κ`{.Agda} への単射の符号 `E`{.Agda} を固定する。モジュール `OneStep`{.Agda} は `B.Φ Z`{.Agda} が `κ`{.Agda} へ単射することを示す。`B.Φ Z`{.Agda} の要素は、`Z`{.Agda} に属するか、空集合であるか、最小の証人である。そこで `B.Φ Z`{.Agda} をいくつかの部分に切り分けて、それぞれ数える。`Z`{.Agda} 自身、新しい要素、そして新しい要素のうちの空集合かもしれないものと本当の最小の証人である。部分は分出によって切り出す。`B.Φ Z`{.Agda} の要素が `Z`{.Agda} に属するか、空集合に等しいかは、あらかじめ判定されていないからである。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module OneStep (Z : S) (Z⊆ : (z : V♯) → z ∈ᵗ Z .fst → z ∈ᵗ Lset lam)
-                 (E : S) (cE : InjCode E Z κ) where
+  module OneStep (Z : S) (E : S) (cE : InjCode E Z κ) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -2773,41 +2766,27 @@ The set `PB`{.Agda} is constructible, so it lies in a stage, and `LeastPre`{.Agd
 <!--en-->
 ### Counting every step
 
-**Lemma** (`step-count`{.Agda}) If a set `Z`{.Agda} of the stage injects into `κ`{.Agda}, then so does its closure step `B.Φ Z`{.Agda}.
+**Lemma** (`step-count`{.Agda}) If a set `Z`{.Agda} injects into `κ`{.Agda}, then so does its closure step `B.Φ Z`{.Agda}.
 
 **Proof** The hypothesis is a sheaf existential of codes and the conclusion is again one, a null proposition. So `rec♯`{.Agda} opens the hypothesis, and `OneStep.result`{.Agda} applies to the code that it gives.
 <!--zh-->
 ### 计数每一步
 
-**引理** (`step-count`{.Agda}) 若层中的集合 `Z`{.Agda} 单射到 `κ`{.Agda}，则它的闭包步骤 `B.Φ Z`{.Agda} 也单射到 `κ`{.Agda}。
+**引理** (`step-count`{.Agda}) 若集合 `Z`{.Agda} 单射到 `κ`{.Agda}，则它的闭包步骤 `B.Φ Z`{.Agda} 也单射到 `κ`{.Agda}。
 
 **证明** 假设是码的层化存在量化，结论也是，因而是零化命题。所以 `rec♯`{.Agda} 打开假设，再把 `OneStep.result`{.Agda} 用于它给出的码。
 <!--ja-->
 ### 各ステップを数える
 
-**補題** (`step-count`{.Agda}) 段階の集合 `Z`{.Agda} が `κ`{.Agda} へ単射するなら、その閉包の一ステップ `B.Φ Z`{.Agda} も `κ`{.Agda} へ単射する。
+**補題** (`step-count`{.Agda}) 集合 `Z`{.Agda} が `κ`{.Agda} へ単射するなら、その閉包の一ステップ `B.Φ Z`{.Agda} も `κ`{.Agda} へ単射する。
 
 **証明** 仮定は符号の層化存在量化であり、結論もそうなので、零化命題である。そこで `rec♯`{.Agda} が仮定を開き、得られた符号に `OneStep.result`{.Agda} を適用する。
 <!--/-->
 
 ```agda
-  step-count : (Z : S) → ((z : V♯) → z ∈ᵗ Z .fst → z ∈ᵗ Lset lam)
-             → InjL Z κ → InjL (B.Φ Z) κ
-  step-count Z Z⊆ = rec♯ ∥ Σ[ F ∶ S ] InjCode F (B.Φ Z) κ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-    (λ { (E , cE) → OneStep.result Z Z⊆ E cE })
-```
-
-<!--en-->
-**Lemma** (`iter⊆L`{.Agda}) Each step lies in the stage `Lset lam`{.Agda}. The step `hullStep n`{.Agda} is part of the hull (`hullStep⊆Hull`{.Agda}), and the hull lies in the stage (`Hull⊆L`{.Agda}). This is the hypothesis `Z⊆`{.Agda} of `step-count`{.Agda} for `Z`{.Agda} the step `hullStep n`{.Agda}.
-<!--zh-->
-**引理** (`iter⊆L`{.Agda}) 每一步都含于层 `Lset lam`{.Agda}。第 `n`{.Agda} 步 `hullStep n`{.Agda} 是壳的一部分 (`hullStep⊆Hull`{.Agda})，而壳含于这一层 (`Hull⊆L`{.Agda})。这就是对 `Z`{.Agda} 取第 `n`{.Agda} 步 `hullStep n`{.Agda} 时 `step-count`{.Agda} 的假设 `Z⊆`{.Agda}。
-<!--ja-->
-**補題** (`iter⊆L`{.Agda}) 各ステップは段階 `Lset lam`{.Agda} に含まれる。ステップ `hullStep n`{.Agda} は包の一部であり (`hullStep⊆Hull`{.Agda})、包は段階に含まれる (`Hull⊆L`{.Agda})。これは、`Z`{.Agda} をステップ `hullStep n`{.Agda} とした `step-count`{.Agda} の仮定 `Z⊆`{.Agda} である。
-<!--/-->
-
-```agda
-  iter⊆L : (n : ℕ) (z : V♯) → z ∈ᵗ (hullStep n) .fst → z ∈ᵗ Lset lam
-  iter⊆L n z hz = HSH.Hull⊆L z (Cn.hullStep⊆Hull n z hz)
+  step-count : (Z : S) → InjL Z κ → InjL (B.Φ Z) κ
+  step-count Z = rec♯ ∥ Σ[ F ∶ S ] InjCode F (B.Φ Z) κ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+    (λ { (E , cE) → OneStep.result Z E cE })
 ```
 
 <!--en-->
@@ -2821,7 +2800,7 @@ The set `PB`{.Agda} is constructible, so it lies in a stage, and `LeastPre`{.Agd
 ```agda
   counted : (n : ℕ) → InjL (hullStep n) κ
   counted 0    = base
-  counted (suc n) = step-count (hullStep n) (iter⊆L n) (counted n)
+  counted (suc n) = step-count (hullStep n) (counted n)
 ```
 
 <!--en-->

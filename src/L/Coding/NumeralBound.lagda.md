@@ -61,19 +61,19 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 Let `lam`{.Agda} be an ordinal that contains `∅`{.Agda} and is closed under successors. For a family of stages `T`{.Agda} with two properties, every finite von Neumann numeral `# k`{.Agda} lies in `T lam`{.Agda}. The proof has two halves. Induction on `k`{.Agda} puts `# k`{.Agda} in `lam`{.Agda}, using only the two closure facts. To pass from the index to the stage, note that a numeral is an ordinal, so it lies in the stage indexed by its own successor; monotonicity of `T`{.Agda} then carries that membership up to `T lam`{.Agda}, because the successor of `# k`{.Agda} lies in `lam`{.Agda}.
 
-The module below fixes the family `T`{.Agda} and the two properties. The first, `T-mono`{.Agda}, says that if `β ∈ᵗ α`{.Agda}, every member of `T β`{.Agda} is a member of `T α`{.Agda}. The second, `T-ord`{.Agda}, says that an ordinal `δ`{.Agda} belongs to `T (sucV δ)`{.Agda}. The remaining parameters describe the index: a set `lam`{.Agda}, a certificate `ordλ`{.Agda} that it is an ordinal, its closure `succλ`{.Agda} under `sucV`{.Agda}, and the membership `∅∈λ`{.Agda}. The two lemmas below do not consume `ordλ`{.Agda}; it is carried for the instances that need it.
+The module below fixes the family `T`{.Agda} and the two properties. The first, `T-mono`{.Agda}, says that if `β ∈ᵗ α`{.Agda}, every member of `T β`{.Agda} is a member of `T α`{.Agda}. The second, `T-ord`{.Agda}, says that an ordinal `δ`{.Agda} belongs to `T (sucV δ)`{.Agda}. The remaining parameters describe the index: a set `lam`{.Agda}, its closure `succλ`{.Agda} under `sucV`{.Agda}, and the membership `∅∈λ`{.Agda}. The two lemmas below use only these two facts about `lam`{.Agda}, so the module does not ask for a certificate that `lam`{.Agda} is an ordinal.
 <!--zh-->
 ## 单调[层]{.term-ref #stage}族的界
 
 设 `lam`{.Agda} 是包含 `∅`{.Agda} 且对后继封闭的序数。对于满足两条性质的[层]{.term-ref #stage}族 `T`{.Agda}，每个有穷冯·诺伊曼数码 `# k`{.Agda} 都属于 `T lam`{.Agda}。证明分两半。对 `k`{.Agda} 归纳，只用两条封闭性，把 `# k`{.Agda} 放入 `lam`{.Agda}。要从指标走到[层]{.term-ref #stage}：数码是序数，所以它属于以自身后继为指标的[层]{.term-ref #stage}；又因为 `# k`{.Agda} 的后继属于 `lam`{.Agda}，`T`{.Agda} 的单调性便把这一成员关系提升到 `T lam`{.Agda}。
 
-下面的模块固定[层]{.term-ref #stage}族 `T`{.Agda} 和这两条性质。第一条 `T-mono`{.Agda} 说：若 `β ∈ᵗ α`{.Agda}，则 `T β`{.Agda} 的每个成员都是 `T α`{.Agda} 的成员。第二条 `T-ord`{.Agda} 说：序数 `δ`{.Agda} 属于 `T (sucV δ)`{.Agda}。其余参数刻画指标：集合 `lam`{.Agda}、它是序数的证书 `ordλ`{.Agda}、它对 `sucV`{.Agda} 的封闭性 `succλ`{.Agda}，以及成员关系 `∅∈λ`{.Agda}。下面的两个引理并不消耗 `ordλ`{.Agda}；保留它是为了需要它的实例。
+下面的模块固定[层]{.term-ref #stage}族 `T`{.Agda} 和这两条性质。第一条 `T-mono`{.Agda} 说：若 `β ∈ᵗ α`{.Agda}，则 `T β`{.Agda} 的每个成员都是 `T α`{.Agda} 的成员。第二条 `T-ord`{.Agda} 说：序数 `δ`{.Agda} 属于 `T (sucV δ)`{.Agda}。其余参数刻画指标：集合 `lam`{.Agda}、它对 `sucV`{.Agda} 的封闭性 `succλ`{.Agda}，以及成员关系 `∅∈λ`{.Agda}。下面的两个引理只用到关于 `lam`{.Agda} 的这两个事实，所以模块不要求 `lam`{.Agda} 是序数的证书。
 <!--ja-->
 ## 単調な段階の族に対する上界
 
 `lam`{.Agda} を `∅`{.Agda} を含み後者演算について閉じた順序数とする。二つの性質をもつ段階の族 `T`{.Agda} に対して、有限のフォン・ノイマン数項 `# k`{.Agda} はすべて `T lam`{.Agda} に属する。証明は二つの半分からなる。`k`{.Agda} についての帰納法により、二つの閉包の事実だけを用いて `# k`{.Agda} を `lam`{.Agda} に入れる。添字から段階へ移るには、数項が順序数であることから、それが自身の後者を添字とする段階に属することを使う。`# k`{.Agda} の後者は `lam`{.Agda} に属するので、`T`{.Agda} の単調性がその所属を `T lam`{.Agda} まで引き上げる。
 
-次のモジュールは族 `T`{.Agda} と二つの性質を固定する。第一の `T-mono`{.Agda} は、`β ∈ᵗ α`{.Agda} ならば `T β`{.Agda} の各成員が `T α`{.Agda} の成員であることを述べる。第二の `T-ord`{.Agda} は、順序数 `δ`{.Agda} が `T (sucV δ)`{.Agda} に属することを述べる。残りのパラメータは添字を記述する。集合 `lam`{.Agda}、それが順序数であることの証明書 `ordλ`{.Agda}、`sucV`{.Agda} についての閉包 `succλ`{.Agda}、所属 `∅∈λ`{.Agda} である。以下の二つの補題は `ordλ`{.Agda} を消費しない。これはそれを必要とする実例のために持ち回られる。
+次のモジュールは族 `T`{.Agda} と二つの性質を固定する。第一の `T-mono`{.Agda} は、`β ∈ᵗ α`{.Agda} ならば `T β`{.Agda} の各成員が `T α`{.Agda} の成員であることを述べる。第二の `T-ord`{.Agda} は、順序数 `δ`{.Agda} が `T (sucV δ)`{.Agda} に属することを述べる。残りのパラメータは添字を記述する。集合 `lam`{.Agda}、`sucV`{.Agda} についての閉包 `succλ`{.Agda}、所属 `∅∈λ`{.Agda} である。以下の二つの補題は `lam`{.Agda} についてこの二つの事実しか使わないので、モジュールは `lam`{.Agda} が順序数であることの証明書を求めない。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -83,7 +83,7 @@ module BoundOver
   (T : S → S)
   (T-mono : {α β : S} → β ∈ᵗ α → {x : S} → x ∈ᵗ T β → x ∈ᵗ T α)
   (T-ord : (δ : S) → IsOrd δ → δ ∈ᵗ T (sucV δ))
-  (lam : S) (ordλ : IsOrd lam)
+  (lam : S)
   (succλ : (d : S) → d ∈ᵗ lam → sucV d ∈ᵗ lam)
   (∅∈λ : ∅ ∈ᵗ lam) where
 ```
@@ -160,7 +160,7 @@ The constructible stages `Lset`{.Agda} are monotone along membership of indices 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Bound (lam : S) (ordλ : IsOrd lam)
+module Bound (lam : S)
              (succλ : (d : S) → d ∈ᵗ lam → sucV d ∈ᵗ lam)
              (∅∈λ : ∅ ∈ᵗ lam) where
 ```
@@ -176,7 +176,7 @@ Opening `BoundOver`{.Agda} at `Lset`{.Agda}, `Lset-mono`{.Agda} and `ord∈Lset-
 <!--/-->
 
 ```agda
-  open BoundOver Lset Lset-mono ord∈Lset-suc lam ordλ succλ ∅∈λ public
+  open BoundOver Lset Lset-mono ord∈Lset-suc lam succλ ∅∈λ public
 ```
 
 <!--en-->

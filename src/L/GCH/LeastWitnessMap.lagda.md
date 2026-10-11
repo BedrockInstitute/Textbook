@@ -37,7 +37,7 @@ module L.GCH.LeastWitnessMap {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω�
 open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
-open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
+open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; IsOrd; Lset; Lset→isL; L≡; _⊨_ )
@@ -80,15 +80,15 @@ The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `
 <!--/-->
 
 <!--en-->
-Leastness will be tested in an environment with one more entry than the one in which `P`{.Agda} is given. Renaming the variable positions of a formula along a map `ρ`{.Agda} (`renameFo`{.Agda}) does not change what the formula says, provided the new environment agrees with the old one along `ρ`{.Agda}. The type `Agrees`{.Agda} states this agreement, and `⊨-rename`{.Agda} concludes that the renamed formula and the original have the same satisfaction. We open both through the module `Ren`{.Agda}.
+Leastness will be tested in an environment with one more entry than the one in which `P`{.Agda} is given, and the extra entry sits between the two variables of `P`{.Agda}. Renaming the variable positions of a formula (`renameFo`{.Agda}) along the map `skip`{.Agda}, which keeps position 0 and sends position 1 to position 2, moves `P`{.Agda} into such an environment, and `⊨-skip`{.Agda} concludes that the renamed formula and the original have the same satisfaction. We open the latter through the module `Ren`{.Agda}.
 <!--zh-->
-最小性要在比给出 `P`{.Agda} 的环境多一项的环境里检验。沿映射 `ρ`{.Agda} 改名公式的变元位置 (`renameFo`{.Agda}) 不改变公式的含义，只要新环境沿 `ρ`{.Agda} 与旧环境相符。类型 `Agrees`{.Agda} 陈述这种相符，而 `⊨-rename`{.Agda} 得出：改名后的公式与原公式的满足关系相同。我们通过模块 `Ren`{.Agda} 打开这两者。
+最小性要在比给出 `P`{.Agda} 的环境多一项的环境里检验，多出的一项位于 `P`{.Agda} 的两个变元之间。沿映射 `skip`{.Agda} 改名公式的变元位置 (`renameFo`{.Agda})，即保持位置 0 并把位置 1 送到位置 2，就把 `P`{.Agda} 移入这样的环境，而 `⊨-skip`{.Agda} 得出：改名后的公式与原公式的满足关系相同。我们通过模块 `Ren`{.Agda} 打开后者。
 <!--ja-->
-最小性は、`P`{.Agda} が与えられた環境より項目が一つ多い環境で検査される。写像 `ρ`{.Agda} に沿って論理式の変数位置を改名しても (`renameFo`{.Agda})、新しい環境が `ρ`{.Agda} に沿って古い環境と一致するなら、論理式の意味は変わらない。型 `Agrees`{.Agda} がこの一致を述べ、`⊨-rename`{.Agda} が、改名された論理式ともとの論理式の充足が同じであることを結論する。両者をモジュール `Ren`{.Agda} を通して開く。
+最小性は、`P`{.Agda} が与えられた環境より項目が一つ多い環境で検査され、余分な項目は `P`{.Agda} の二つの変数の間にある。位置 0 を保ち位置 1 を位置 2 へ送る写像 `skip`{.Agda} に沿って論理式の変数位置を改名すると (`renameFo`{.Agda})、`P`{.Agda} はそのような環境へ移り、`⊨-skip`{.Agda} が、改名された論理式ともとの論理式の充足が同じであることを結論する。後者をモジュール `Ren`{.Agda} を通して開く。
 <!--/-->
 
 ```agda
-module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
+module Ren = Sat 𝒮ʟ id using ( ⊨-skip )
 ```
 
 <!--en-->
@@ -632,71 +632,44 @@ If the selected element is below `c'`{.Agda}, then `relL-fill`{.Agda} turns the 
 <!--en-->
 ## The graph as a formula
 
-The specification `TWit`{.Agda} now has to be written as a formula with two free variables, the value and the input. The first two conditions are `P`{.Agda} and membership in the constant `Lγ`{.Agda}. The third is a bounded universal statement over `Lγ`{.Agda}: no `w'`{.Agda} of the stage has its coded pair with `w`{.Agda} in `Rγ`{.Agda} while also satisfying `P`{.Agda} at the input. Inside the bounded quantifier the environment is `w' ∷ w ∷ x ∷ []`{.Agda}, whereas `P`{.Agda} expects a candidate and an input. A renaming reconciles the two.
-
-**Construction** (`ρ`{.Agda}) The renaming `ρ`{.Agda} sends variable position 0 of `P`{.Agda} to position 0, which holds the competitor `w'`{.Agda}, and variable position 1 to position 2, which holds the input `x`{.Agda}. Position 1 is skipped: it holds the proposed value `w`{.Agda}, against which `w'`{.Agda} is compared.
+The specification `TWit`{.Agda} now has to be written as a formula with two free variables, the value and the input. The first two conditions are `P`{.Agda} and membership in the constant `Lγ`{.Agda}. The third is a bounded universal statement over `Lγ`{.Agda}: no `w'`{.Agda} of the stage has its coded pair with `w`{.Agda} in `Rγ`{.Agda} while also satisfying `P`{.Agda} at the input. Inside the bounded quantifier the environment is `w' ∷ w ∷ x ∷ []`{.Agda}, whereas `P`{.Agda} expects a candidate and an input. The renaming `skip`{.Agda} reconciles the two. It sends variable position 0 of `P`{.Agda} to position 0, which holds the competitor `w'`{.Agda}, and variable position 1 to position 2, which holds the input `x`{.Agda}. Position 1 is skipped: it holds the proposed value `w`{.Agda}, against which `w'`{.Agda} is compared.
 <!--zh-->
 ## 作为公式的图
 
-现在要把规格 `TWit`{.Agda} 写成带两个自由变元的公式，两个变元分别是取值与输入。前两个条件是 `P`{.Agda} 以及属于常元 `Lγ`{.Agda}。第三个是对 `Lγ`{.Agda} 的有界全称陈述：该[层]{.term-ref #stage}中没有 `w'`{.Agda}，使得它与 `w`{.Agda} 的编码有序对在 `Rγ`{.Agda} 中，同时它在该输入处又满足 `P`{.Agda}。在有界量词之内，环境是 `w' ∷ w ∷ x ∷ []`{.Agda}，而 `P`{.Agda} 期待的是一个候选与一个输入。改名使二者相合。
-
-**构造** (`ρ`{.Agda}) 改名 `ρ`{.Agda} 把 `P`{.Agda} 的变元位置 0 送到位置 0，那里放着竞争者 `w'`{.Agda}；把变元位置 1 送到位置 2，那里放着输入 `x`{.Agda}。位置 1 被跳过：它放着被提议的取值 `w`{.Agda}，`w'`{.Agda} 要与它比较。
+现在要把规格 `TWit`{.Agda} 写成带两个自由变元的公式，两个变元分别是取值与输入。前两个条件是 `P`{.Agda} 以及属于常元 `Lγ`{.Agda}。第三个是对 `Lγ`{.Agda} 的有界全称陈述：该[层]{.term-ref #stage}中没有 `w'`{.Agda}，使得它与 `w`{.Agda} 的编码有序对在 `Rγ`{.Agda} 中，同时它在该输入处又满足 `P`{.Agda}。在有界量词之内，环境是 `w' ∷ w ∷ x ∷ []`{.Agda}，而 `P`{.Agda} 期待的是一个候选与一个输入。改名 `skip`{.Agda} 使二者相合。它把 `P`{.Agda} 的变元位置 0 送到位置 0，那里放着竞争者 `w'`{.Agda}；把变元位置 1 送到位置 2，那里放着输入 `x`{.Agda}。位置 1 被跳过：它放着被提议的取值 `w`{.Agda}，`w'`{.Agda} 要与它比较。
 <!--ja-->
 ## 論理式としてのグラフ
 
-仕様 `TWit`{.Agda} を、値と入力という二つの自由変数をもつ論理式として書かなければならない。最初の二つの条件は `P`{.Agda} と定数 `Lγ`{.Agda} への所属である。第三は `Lγ`{.Agda} 上の有界な全称の主張である。段階の `w'`{.Agda} で、`w`{.Agda} との符号化された順序対が `Rγ`{.Agda} に属し、かつ入力で `P`{.Agda} も満たすものはない。有界量化子の内側の環境は `w' ∷ w ∷ x ∷ []`{.Agda} であるが、`P`{.Agda} が期待するのは候補と入力である。改名が両者を合わせる。
-
-**構成** (`ρ`{.Agda}) 改名 `ρ`{.Agda} は、`P`{.Agda} の変数位置 0 を、比較候補 `w'`{.Agda} のある位置 0 へ、変数位置 1 を、入力 `x`{.Agda} のある位置 2 へ送る。位置 1 は飛ばされる。そこには値の候補 `w`{.Agda} があり、`w'`{.Agda} はそれと比較されるからである。
+仕様 `TWit`{.Agda} を、値と入力という二つの自由変数をもつ論理式として書かなければならない。最初の二つの条件は `P`{.Agda} と定数 `Lγ`{.Agda} への所属である。第三は `Lγ`{.Agda} 上の有界な全称の主張である。段階の `w'`{.Agda} で、`w`{.Agda} との符号化された順序対が `Rγ`{.Agda} に属し、かつ入力で `P`{.Agda} も満たすものはない。有界量化子の内側の環境は `w' ∷ w ∷ x ∷ []`{.Agda} であるが、`P`{.Agda} が期待するのは候補と入力である。改名 `skip`{.Agda} が両者を合わせる。それは `P`{.Agda} の変数位置 0 を、比較候補 `w'`{.Agda} のある位置 0 へ、変数位置 1 を、入力 `x`{.Agda} のある位置 2 へ送る。位置 1 は飛ばされる。そこには値の候補 `w`{.Agda} があり、`w'`{.Agda} はそれと比較されるからである。
 <!--/-->
 
-```agda
-  private
-    ρ : Fin 2 → Fin 3
-    ρ zero       = zero
-    ρ (suc zero) = suc (suc zero)
-```
-
 <!--en-->
-**Lemma** (`ag`{.Agda}) The environments `w' ∷ w ∷ x ∷ []`{.Agda} and `w' ∷ x ∷ []`{.Agda} agree along `ρ`{.Agda}. Position 0 reads `w'`{.Agda} in both, and position 1 of the second environment, `x`{.Agda}, is position 2 of the first. Both equations hold by `refl`{.Agda}.
+**Construction** (`leastFo`{.Agda}) The leastness clause is a bounded universal quantifier over the constant `Lγ`{.Agda}, applied to the negation of a conjunction of two statements. The first says that the coded pair of `w'`{.Agda} and `w`{.Agda} belongs to `Rγ`{.Agda} (`appC`{.Agda}); the second says that `P`{.Agda} holds of `w'`{.Agda} and the input, which is `renameFo skip P`{.Agda}. The definition is sealed in an `opaque`{.Agda} block, so the formula is used only through the readings proved below.
 <!--zh-->
-**引理** (`ag`{.Agda}) 环境 `w' ∷ w ∷ x ∷ []`{.Agda} 与 `w' ∷ x ∷ []`{.Agda} 沿 `ρ`{.Agda} 相符。位置 0 在两个环境中读出的都是 `w'`{.Agda}；第二个环境的位置 1，即 `x`{.Agda}，是第一个环境的位置 2。两个等式都由 `refl`{.Agda} 成立。
+**构造** (`leastFo`{.Agda}) 最小性子句是对常元 `Lγ`{.Agda} 的有界全称量词，作用于两个陈述的合取的否定。第一个陈述说 `w'`{.Agda} 与 `w`{.Agda} 的编码有序对属于 `Rγ`{.Agda} (`appC`{.Agda})；第二个说 `P`{.Agda} 对 `w'`{.Agda} 与输入成立，即 `renameFo skip P`{.Agda}。该定义封装在 `opaque`{.Agda} 块中，所以这条公式只通过下面证明的读法使用。
 <!--ja-->
-**補題** (`ag`{.Agda}) 環境 `w' ∷ w ∷ x ∷ []`{.Agda} と `w' ∷ x ∷ []`{.Agda} は `ρ`{.Agda} に沿って一致する。位置 0 はどちらの環境でも `w'`{.Agda} を読み、第二の環境の位置 1、すなわち `x`{.Agda} は、第一の環境の位置 2 である。どちらの等式も `refl`{.Agda} で成り立つ。
-<!--/-->
-
-```agda
-    ag : (w' w x : S) → Ren.Agrees ρ (w' ∷ w ∷ x ∷ []) (w' ∷ x ∷ [])
-    ag w' w x zero       = refl
-    ag w' w x (suc zero) = refl
-```
-
-<!--en-->
-**Construction** (`leastFo`{.Agda}) The leastness clause is a bounded universal quantifier over the constant `Lγ`{.Agda}, applied to the negation of a conjunction of two statements. The first says that the coded pair of `w'`{.Agda} and `w`{.Agda} belongs to `Rγ`{.Agda} (`appC`{.Agda}); the second says that `P`{.Agda} holds of `w'`{.Agda} and the input, which is `renameFo ρ P`{.Agda}. The definition is sealed in an `opaque`{.Agda} block, so the formula is used only through the readings proved below.
-<!--zh-->
-**构造** (`leastFo`{.Agda}) 最小性子句是对常元 `Lγ`{.Agda} 的有界全称量词，作用于两个陈述的合取的否定。第一个陈述说 `w'`{.Agda} 与 `w`{.Agda} 的编码有序对属于 `Rγ`{.Agda} (`appC`{.Agda})；第二个说 `P`{.Agda} 对 `w'`{.Agda} 与输入成立，即 `renameFo ρ P`{.Agda}。该定义封装在 `opaque`{.Agda} 块中，所以这条公式只通过下面证明的读法使用。
-<!--ja-->
-**構成** (`leastFo`{.Agda}) 最小性の節は、定数 `Lγ`{.Agda} 上の有界な全称量化子であり、二つの主張の連言の否定に作用する。第一は `w'`{.Agda} と `w`{.Agda} の符号化された順序対が `Rγ`{.Agda} に属すること (`appC`{.Agda}) を述べ、第二は `P`{.Agda} が `w'`{.Agda} と入力について成り立つこと、すなわち `renameFo ρ P`{.Agda} を述べる。定義は `opaque`{.Agda} のブロックに封じられるので、この論理式は以下で証明する読みを通してだけ使われる。
+**構成** (`leastFo`{.Agda}) 最小性の節は、定数 `Lγ`{.Agda} 上の有界な全称量化子であり、二つの主張の連言の否定に作用する。第一は `w'`{.Agda} と `w`{.Agda} の符号化された順序対が `Rγ`{.Agda} に属すること (`appC`{.Agda}) を述べ、第二は `P`{.Agda} が `w'`{.Agda} と入力について成り立つこと、すなわち `renameFo skip P`{.Agda} を述べる。定義は `opaque`{.Agda} のブロックに封じられるので、この論理式は以下で証明する読みを通してだけ使われる。
 <!--/-->
 
 ```agda
   opaque
     private
       leastFo : Formula S 2
-      leastFo = ∀̇∈ (con Lγ) (¬̇ (appC Rγ i0 i1 ∧̇ renameFo ρ P))
+      leastFo = ∀̇∈ (con Lγ) (¬̇ (appC Rγ i0 i1 ∧̇ renameFo skip P))
 ```
 
 <!--en-->
-**Lemma** (`ren`{.Agda}) Satisfaction of the renamed formula in `w' ∷ w ∷ x ∷ []`{.Agda} equals satisfaction of `P`{.Agda} in `w' ∷ x ∷ []`{.Agda}. This is the theorem `⊨-rename`{.Agda} for the renaming `ρ`{.Agda} and the agreement `ag`{.Agda}. The proposed value `w`{.Agda} occurs only in the order comparison, never in the test of `P`{.Agda} on the competitor.
+**Lemma** (`ren`{.Agda}) Satisfaction of the renamed formula in `w' ∷ w ∷ x ∷ []`{.Agda} equals satisfaction of `P`{.Agda} in `w' ∷ x ∷ []`{.Agda}. This is the corollary `⊨-skip`{.Agda} of the renaming theorem. The proposed value `w`{.Agda} occurs only in the order comparison, never in the test of `P`{.Agda} on the competitor.
 <!--zh-->
-**引理** (`ren`{.Agda}) 改名后的公式在 `w' ∷ w ∷ x ∷ []`{.Agda} 中的满足关系，等于 `P`{.Agda} 在 `w' ∷ x ∷ []`{.Agda} 中的满足关系。这是定理 `⊨-rename`{.Agda} 用于改名 `ρ`{.Agda} 与相符性 `ag`{.Agda}。被提议的取值 `w`{.Agda} 只出现在序的比较中，从不出现在对竞争者检验 `P`{.Agda} 之处。
+**引理** (`ren`{.Agda}) 改名后的公式在 `w' ∷ w ∷ x ∷ []`{.Agda} 中的满足关系，等于 `P`{.Agda} 在 `w' ∷ x ∷ []`{.Agda} 中的满足关系。这是改名定理的推论 `⊨-skip`{.Agda}。被提议的取值 `w`{.Agda} 只出现在序的比较中，从不出现在对竞争者检验 `P`{.Agda} 之处。
 <!--ja-->
-**補題** (`ren`{.Agda}) 改名された論理式の `w' ∷ w ∷ x ∷ []`{.Agda} における充足は、`P`{.Agda} の `w' ∷ x ∷ []`{.Agda} における充足に等しい。これは改名 `ρ`{.Agda} と一致 `ag`{.Agda} に対する定理 `⊨-rename`{.Agda} である。値の候補 `w`{.Agda} は順序の比較にだけ現れ、比較候補についての `P`{.Agda} の検査には現れない。
+**補題** (`ren`{.Agda}) 改名された論理式の `w' ∷ w ∷ x ∷ []`{.Agda} における充足は、`P`{.Agda} の `w' ∷ x ∷ []`{.Agda} における充足に等しい。これは改名定理の系 `⊨-skip`{.Agda} である。値の候補 `w`{.Agda} は順序の比較にだけ現れ、比較候補についての `P`{.Agda} の検査には現れない。
 <!--/-->
 
 ```agda
       ren : (w' w x : S)
-          → ((w' ∷ w ∷ x ∷ []) ⊨ renameFo ρ P) ≡ ((w' ∷ x ∷ []) ⊨ P)
-      ren w' w x = Ren.⊨-rename ρ P (w' ∷ w ∷ x ∷ []) (w' ∷ x ∷ []) (ag w' w x)
+          → ((w' ∷ w ∷ x ∷ []) ⊨ renameFo skip P) ≡ ((w' ∷ x ∷ []) ⊨ P)
+      ren w' w x = Ren.⊨-skip P w' w x []
 ```
 
 <!--en-->

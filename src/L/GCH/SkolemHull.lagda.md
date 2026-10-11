@@ -45,7 +45,7 @@ open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm; mapFo-comp; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀; ⊨-map )
 open import V.Hierarchy {ℓ}
-  using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionality; ∈-small; locallySmall )
+  using ( V♯; _∈_; sett; 𝒮ᵥ; isSheafV♯; extensionality; ∈-small )
 open import V.Model {ℓ} using ( Δ₀-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫≃; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; singl←; sucV; ω; separateˢ; separateˢ→; separateˢ← )
@@ -2471,9 +2471,8 @@ The stage module and the hull module are instantiated at these data.
 <!--/-->
 
 ```agda
-  module ASt = AtStage lam ordλ using ( module AbsL; module AtM; module Hull; Ltr; SL; wL )
-  module H = ASt.Hull X X⊆L ∅∈λ
-    using ( module T; module XInM; Hull⊆L; X⊆M; hull-member; val-in-Hull; ∅∈Lsetα; inStg )
+  module ASt = AtStage lam ordλ using ( module AbsL; module AtM; module Hull; Ltr; SL )
+  module H = ASt.Hull X X⊆L ∅∈λ using ( module T; Hull⊆L; X⊆M; hull-member; ∅∈Lsetα )
 ```
 
 <!--en-->
@@ -3146,30 +3145,27 @@ Paired with this membership, `z`{.Agda} is an element of the carrier of the stag
 ```
 
 <!--en-->
-**Lemma** (`refute`{.Agda}) Two members `x`{.Agda} and `y`{.Agda} of the hull that have the same members among the members of the hull cannot be unequal: the agreements `ag1`{.Agda} and `ag2`{.Agda} and the assumption that `x ≡ y`{.Agda} fails lead to a contradiction. **Proof** By the extensionality of `V♯`{.Agda}, the equality `x ≡ y`{.Agda} follows from the two inclusions over all sets, and these are proved below.
+**Theorem** (`hullExt`{.Agda}) The hull is extensional: two members `x`{.Agda} and `y`{.Agda} of the hull that have the same members among the members of the hull, as the agreements `ag1`{.Agda} and `ag2`{.Agda} say, are equal.
 <!--zh-->
-**引理** (`refute`{.Agda}) 壳的两个成员 `x`{.Agda} 与 `y`{.Agda} 若在壳的成员之间成员相同，就不可能不相等：由一致性 `ag1`{.Agda} 与 `ag2`{.Agda} 以及 `x ≡ y`{.Agda} 不成立的假设，可推出矛盾。**证明** 由 `V♯`{.Agda} 的外延性，等式 `x ≡ y`{.Agda} 由对全体集合的两个包含得出，这两个包含在下面证明。
+**定理** (`hullExt`{.Agda}) 壳是外延的：壳的两个成员 `x`{.Agda} 与 `y`{.Agda} 若在壳的成员之间成员相同，即一致性 `ag1`{.Agda} 与 `ag2`{.Agda} 所说的，则二者相等。
 <!--ja-->
-**補題** (`refute`{.Agda}) 包の二つの要素 `x`{.Agda} と `y`{.Agda} が包の要素の間で同じ要素をもつなら、それらが等しくないことはあり得ない。一致 `ag1`{.Agda} と `ag2`{.Agda}、および `x ≡ y`{.Agda} が成り立たないという仮定から、矛盾が導かれる。**証明** `V♯`{.Agda} の外延性により、等式 `x ≡ y`{.Agda} はすべての集合にわたる二つの包含から従い、この二つは以下で証明する。
+**定理** (`hullExt`{.Agda}) 包は外延的である。包の二つの要素 `x`{.Agda} と `y`{.Agda} が、一致 `ag1`{.Agda} と `ag2`{.Agda} の述べるとおり包の要素の間で同じ要素をもつなら、両者は等しい。
 <!--/-->
 
 ```agda
-  refute : (x y : S) (x∈M : x ∈ᵗ M) (y∈M : y ∈ᵗ M)
-         → (ag1 : (z : S) → z ∈ᵗ M → z ∈ᵗ x → z ∈ᵗ y)
-         → (ag2 : (z : S) → z ∈ᵗ M → z ∈ᵗ y → z ∈ᵗ x)
-         → (x ≡ y → ⊥₀) → ⊥₀
+  hullExt : isExt M
 ```
 
 <!--en-->
-The extensionality of `V♯`{.Agda} is applied to the inclusions `fwd`{.Agda} and `bwd`{.Agda}, and the contradiction is obtained from the assumed difference.
+**Proof** By the extensionality of `V♯`{.Agda}, the equality `x ≡ y`{.Agda} follows from the two inclusions `fwd`{.Agda} and `bwd`{.Agda} over all sets, which are proved below.
 <!--zh-->
-`V♯`{.Agda} 的外延性被用于包含 `fwd`{.Agda} 与 `bwd`{.Agda}，矛盾则来自假设的不同。
+**证明** 由 `V♯`{.Agda} 的外延性，等式 `x ≡ y`{.Agda} 由对全体集合的两个包含 `fwd`{.Agda} 与 `bwd`{.Agda} 得出，这两个包含在下面证明。
 <!--ja-->
-`V♯`{.Agda} の外延性を包含 `fwd`{.Agda} と `bwd`{.Agda} に適用し、矛盾は仮定した相違から得られる。
+**証明** `V♯`{.Agda} の外延性により、等式 `x ≡ y`{.Agda} はすべての集合にわたる二つの包含 `fwd`{.Agda} と `bwd`{.Agda} から従う。この二つは以下で証明する。
 <!--/-->
 
 ```agda
-  refute x y x∈M y∈M ag1 ag2 nxy = nxy (extensionality x y fwd bwd)
+  hullExt x y x∈M y∈M ag1 ag2 = extensionality x y fwd bwd
     where
 ```
 
@@ -3267,20 +3263,6 @@ If `b`{.Agda} belongs to `x`{.Agda} and not to `y`{.Agda}, the agreement `ag1`{.
 ```agda
     bwd : (z : S) → z ∈ᵗ y → z ∈ᵗ x
     bwd z zy = null→stableˢ ((z ∈ x) .fst) (∈-small z x) ((z ∈ x) .snd) λ nzx → diff (z , inr (zy , nzx))
-```
-
-<!--en-->
-**Theorem** (`hullExt`{.Agda}) The hull is extensional. **Proof** The goal `x ≡ y`{.Agda} is a proposition, it has a small copy (`locallySmall`{.Agda}), and it is null because `V♯`{.Agda} is a sheaf (`sep`{.Agda}). So `null→stableˢ`{.Agda} reduces it to the refutation of the assumption `x ≢ y`{.Agda}, which is `refute`{.Agda}.
-<!--zh-->
-**定理** (`hullExt`{.Agda}) 壳是外延的。**证明** 目标 `x ≡ y`{.Agda} 是命题，它有小副本 (`locallySmall`{.Agda})，并且因为 `V♯`{.Agda} 是[层]{.term-ref #sheaf}而是零化命题 (`sep`{.Agda})。所以 `null→stableˢ`{.Agda} 把它归结为反驳假设 `x ≢ y`{.Agda}，这就是 `refute`{.Agda}。
-<!--ja-->
-**定理** (`hullExt`{.Agda}) 包は外延的である。**証明** 目標 `x ≡ y`{.Agda} は命題であり、小さな複製をもち (`locallySmall`{.Agda})、`V♯`{.Agda} が[層]{.term-ref #sheaf}なので零化命題である (`sep`{.Agda})。したがって `null→stableˢ`{.Agda} がそれを仮定 `x ≢ y`{.Agda} の反駁に帰着させ、それが `refute`{.Agda} である。
-<!--/-->
-
-```agda
-  hullExt : isExt M
-  hullExt x y x∈M y∈M ag1 ag2 =
-    null→stableˢ ((x ≡ y) , trunc x y) (locallySmall x y) (λ P d f → sep P d x y f) (refute x y x∈M y∈M ag1 ag2)
 ```
 
 </div>

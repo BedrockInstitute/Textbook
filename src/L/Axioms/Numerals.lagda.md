@@ -42,15 +42,15 @@ open import L.Axioms.Basic {ℓ} Ω♯r
 <!--en-->
 ## Underlying sets of constructible sets
 
-An element of the carrier of `𝒮ʟ`{.Agda} is a set of the hierarchy together with a certificate that it is constructible, so every constructible set has an underlying set in `V♯`{.Agda}, read off by `.fst`{.Agda}. The model of `L` provides its own empty set, pairs and unions only through specifications. For pairs, `hasPairL`{.Agda} says that the constructible sets with exactly the two required members form a contractible type, and the description operator `℩`{.Agda} selects its centre. Nothing in this selection says which set of the hierarchy underlies the centre. We open the vocabulary needed to state the answer: the structure of `L`, the membership of the hierarchy, the connectives of null propositions, and the types `SetOf`{.Agda} and `℩`{.Agda} of the model.
+An element of the carrier of `𝒮ʟ`{.Agda} is a set of the hierarchy together with a certificate that it is constructible, so every constructible set has an underlying set in `V♯`{.Agda}, read off by `.fst`{.Agda}. The model of `L` provides its own empty set, pairs and unions only through specifications. For pairs, `hasPairL`{.Agda} says that the constructible sets with exactly the two required members form a contractible type, and the description operator `℩`{.Agda} selects its centre. Nothing in this selection says which set of the hierarchy underlies the centre. We open the vocabulary needed to state the answer: the structure of `L`, the membership of the hierarchy, the connectives of null propositions, the types `SetOf`{.Agda} and `℩`{.Agda} of the model, and the named equations `NumeralZero`{.Agda} and `NumeralSuc`{.Agda} of a numeral chain, which the two lemmas on `numeralL`{.Agda} below prove.
 <!--zh-->
 ## 可构造集合的[底层]{.gloss}集合
 
-`𝒮ʟ`{.Agda} 的载体元素是[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证书，所以每个可构造集合在 `V♯`{.Agda} 中都有[底层]{.gloss}集合，由 `.fst`{.Agda} 读出。`L` 的模型只通过规格提供它自己的空集、配对与并集。以配对为例，`hasPairL`{.Agda} 说：恰以两个给定集合为成员的可构造集合构成一个可缩类型，而描述算子 `℩`{.Agda} 选出它的中心。这一选择并没有说明中心对应[层级]{.term-ref #hierarchy}中的哪个集合。我们打开陈述答案所需的词汇：`L` 的结构、[层级]{.term-ref #hierarchy}的成员关系、零化命题的联结词，以及模型的类型 `SetOf`{.Agda} 与 `℩`{.Agda}。
+`𝒮ʟ`{.Agda} 的载体元素是[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证书，所以每个可构造集合在 `V♯`{.Agda} 中都有[底层]{.gloss}集合，由 `.fst`{.Agda} 读出。`L` 的模型只通过规格提供它自己的空集、配对与并集。以配对为例，`hasPairL`{.Agda} 说：恰以两个给定集合为成员的可构造集合构成一个可缩类型，而描述算子 `℩`{.Agda} 选出它的中心。这一选择并没有说明中心对应[层级]{.term-ref #hierarchy}中的哪个集合。我们打开陈述答案所需的词汇：`L` 的结构、[层级]{.term-ref #hierarchy}的成员关系、零化命题的联结词，模型的类型 `SetOf`{.Agda} 与 `℩`{.Agda}，以及数码链的具名方程 `NumeralZero`{.Agda} 与 `NumeralSuc`{.Agda}，下面关于 `numeralL`{.Agda} 的两条引理证明它们。
 <!--ja-->
 ## 構成可能集合の基礎となる集合
 
-`𝒮ʟ`{.Agda} の台の要素は、階層の集合とそれが構成可能である証明書の対であり、したがってすべての構成可能集合は `V♯`{.Agda} に基礎となる集合をもつ。それは `.fst`{.Agda} で読み取られる。`L` のモデルは、自身の空集合、対、和集合を仕様を通してのみ与える。対については、`hasPairL`{.Agda} が、与えられた二つの集合をちょうど成員とする構成可能集合が可縮な型をなすことを述べ、記述演算子 `℩`{.Agda} がその中心を選ぶ。この選択は、中心の基礎となる集合が階層のどの集合であるかを何も語らない。答えを述べるのに必要な語彙、すなわち `L` の構造、階層の所属関係、零化命題の結合子、モデルの型 `SetOf`{.Agda} と `℩`{.Agda} を開く。
+`𝒮ʟ`{.Agda} の台の要素は、階層の集合とそれが構成可能である証明書の対であり、したがってすべての構成可能集合は `V♯`{.Agda} に基礎となる集合をもつ。それは `.fst`{.Agda} で読み取られる。`L` のモデルは、自身の空集合、対、和集合を仕様を通してのみ与える。対については、`hasPairL`{.Agda} が、与えられた二つの集合をちょうど成員とする構成可能集合が可縮な型をなすことを述べ、記述演算子 `℩`{.Agda} がその中心を選ぶ。この選択は、中心の基礎となる集合が階層のどの集合であるかを何も語らない。答えを述べるのに必要な語彙、すなわち `L` の構造、階層の所属関係、零化命題の結合子、モデルの型 `SetOf`{.Agda} と `℩`{.Agda}、数項の列についての名前つきの等式 `NumeralZero`{.Agda} と `NumeralSuc`{.Agda} を開く。後の `numeralL`{.Agda} についての二つの補題がこれらを証明する。
 <!--/-->
 
 ```agda
@@ -59,7 +59,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ ) renaming ( _∈ˢ_ t
 open Connectives {ℓ}
 
 module ModelL = FOL.ZFModel 𝒮ʟ
-open ModelL using ( SetOf; ℩ )
+open ModelL using ( SetOf; ℩; NumeralZero; NumeralSuc )
 ```
 
 <!--en-->
@@ -370,7 +370,7 @@ The projection equation gives the members of each numeral in terms of the hierar
 <!--/-->
 
 ```agda
-numeralL-zero : (z : S) → ⟨ z ∈ˢ numeralL zero ⟩♯ → ⊥₀
+numeralL-zero : NumeralZero numeralL
 numeralL-zero z h = ∅-empty (z .fst) (subst (z .fst ∈ᵗ_) (numeralL-fst zero) h)
 ```
 
@@ -383,9 +383,7 @@ numeralL-zero z h = ∅-empty (z .fst) (subst (z .fst ∈ᵗ_) (numeralL-fst zer
 <!--/-->
 
 ```agda
-numeralL-suc : (n : ℕ) (z : S)
-             → (⟨ z ∈ˢ numeralL (suc n) ⟩♯ → ⟨ (z ∈ˢ numeralL n) ∨̃ (z ≈ˢ numeralL n) ⟩♯)
-             × (⟨ (z ∈ˢ numeralL n) ∨̃ (z ≈ˢ numeralL n) ⟩♯ → ⟨ z ∈ˢ numeralL (suc n) ⟩♯)
+numeralL-suc : NumeralSuc numeralL
 ```
 
 <!--en-->

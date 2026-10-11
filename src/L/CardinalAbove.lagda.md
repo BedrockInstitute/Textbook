@@ -16,15 +16,15 @@ open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that above every infinite cardinal of the constructible universe that is an ordinal there is a larger one that is also an ordinal (`CardAboveL`{.Agda}), stated with the sheaf existential. The larger cardinal is built from the Hartogs ordinal of the given one, an ordinal that does not inject into it, by separating the smaller cardinals, and ambient cardinals are transferred to internal ones (`ambient→internal`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves that above every ordinal of the constructible universe there is a cardinal that is also an ordinal (`CardAboveL`{.Agda}), stated with the sheaf existential. In the application the given ordinal is an infinite cardinal, but the proof does not use this. The larger cardinal is built from the Hartogs ordinal of the given one, an ordinal that does not inject into it, by separating the smaller cardinals, and ambient cardinals are transferred to internal ones (`ambient→internal`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
 No choice principle is available, so a set need not be well-ordered, and a larger cardinal cannot be found by well-ordering a power set. Hartogs' construction works for every set. It collects the transitive well-founded relations on the presentation of the set, collapses each of them to an ordinal, and bounds all the collapses by one ordinal. If that ordinal injected into the set, the injection would pull its membership relation back to one of the collected relations, and the bound would contain itself.
 <!--zh-->
-本章证明：在可构造宇宙中，任何作为序数的无穷基数之上，都有一个更大的、同样是序数的基数 (`CardAboveL`{.Agda})，该结论以层化存在量化陈述。较大的基数由给定序数的 Hartogs 序数构造，即不能单射到给定序数中的序数，并通过分离较小的基数得到；累积层级中的基数则被转移为内部的基数 (`ambient→internal`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明：在可构造宇宙中，任何序数之上都有一个同样是序数的基数 (`CardAboveL`{.Agda})，该结论以层化存在量化陈述。在应用中，给定的序数是无穷基数，但证明不用到这一点。较大的基数由给定序数的 Hartogs 序数构造，即不能单射到给定序数中的序数，并通过分离较小的基数得到；累积层级中的基数则被转移为内部的基数 (`ambient→internal`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 没有选择原理可用，集合不一定能被良序化，所以不能靠给幂集配上良序来找到更大的基数。Hartogs 的构造对每个集合都有效。它收集集合的呈现上的传递良基关系，把每个关系塌缩成序数，再取一个序数作为所有塌缩的上界。若这个序数能单射到该集合中，这个单射就会把它的成员关系拉回成被收集的某个关系，于是这个界会属于它自己。
 <!--ja-->
-本章は、構成可能宇宙において、順序数である任意の無限基数の上に、同じく順序数であるより大きい基数が存在すること (`CardAboveL`{.Agda}) を、層化存在量化で述べて証明する。より大きい基数は、与えられた順序数の Hartogs 順序数、すなわちそれへ単射に入らない順序数から、より小さい基数を分出して作られ、累積階層の基数は内部の基数へ移される (`ambient→internal`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙において、任意の順序数の上に、同じく順序数である基数が存在すること (`CardAboveL`{.Agda}) を、層化存在量化で述べて証明する。応用では与えられた順序数は無限基数であるが、証明はこのことを使わない。より大きい基数は、与えられた順序数の Hartogs 順序数、すなわちそれへ単射に入らない順序数から、より小さい基数を分出して作られ、累積階層の基数は内部の基数へ移される (`ambient→internal`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 選択原理は使えないので、集合が整列可能とは限らず、冪集合を整列して大きい基数を見つけることはできない。Hartogs の構成はすべての集合に対して働く。集合の提示の上の推移的で整礎な関係を集め、それぞれを順序数に崩壊させ、すべての崩壊の上界として一つの順序数をとる。その順序数が集合へ単射に入るなら、その単射は帰属関係を、集められた関係の一つへ引き戻し、上界は自分自身に属することになる。
 <!--/-->
@@ -45,7 +45,7 @@ open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sep; sett; trunc; 𝒮ᵥ; ∈-irrefl; foundationV; extensionality; ∈-smallNull )
 open import V.Presentation {ℓ} Ω♯r
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSet⟪⟫; isSheaf⟪⟫ )
-open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV; ω; separateˢ; separateˢ→; separateˢ← )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV; separateˢ; separateˢ→; separateˢ← )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; isTransV; isTransVₚ; nullIsTransV )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; boundingOrd )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
@@ -159,28 +159,27 @@ For injectivity, let `f m ≡ f n`{.Agda}. The fibre equations give `⟪ a ⟫�
 <!--en-->
 ## The statement and the transfer to the constructible universe
 
-The goal fixes what a larger cardinal means inside the constructible universe. For a constructible ordinal `κ`{.Agda} that is an internal cardinal and does not belong to `ω`{.Agda}, we ask for a constructible ordinal `θ`{.Agda} that is an internal cardinal with `κ`{.Agda} below it. Below means membership, as for von Neumann ordinals.
+The goal fixes what a larger cardinal means inside the constructible universe. For a constructible ordinal `κ`{.Agda}, we ask for a constructible ordinal `θ`{.Agda} that is an internal cardinal with `κ`{.Agda} below it. Below means membership, as for von Neumann ordinals. In the application `κ`{.Agda} is an internal cardinal that does not belong to `ω`{.Agda}, but the construction uses neither fact, so the statement does not assume them.
 
-**Definition** (`CardAboveLᵀ`{.Agda}) The conclusion is a sheaf existential. It says that such a `θ`{.Agda} exists, and no particular one can be extracted from it. The proof below consumes only the ordinality of `κ`{.Agda}; the other two hypotheses are part of the statement.
+**Definition** (`CardAboveLᵀ`{.Agda}) The conclusion is a sheaf existential. It says that such a `θ`{.Agda} exists, and no particular one can be extracted from it.
 <!--zh-->
 ## 陈述与向可构造宇宙的转移
 
-目标确定了在可构造宇宙内部，更大的基数意味着什么。对一个可构造的序数 `κ`{.Agda}，若它是内部基数且不属于 `ω`{.Agda}，我们要求一个可构造的序数 `θ`{.Agda}，它是内部基数，并且 `κ`{.Agda} 在它之下。这里的「在……之下」指成员关系，如同冯·诺伊曼序数那样。
+目标确定了在可构造宇宙内部，更大的基数意味着什么。对一个可构造的序数 `κ`{.Agda}，我们要求一个可构造的序数 `θ`{.Agda}，它是内部基数，并且 `κ`{.Agda} 在它之下。这里的「在……之下」指成员关系，如同冯·诺伊曼序数那样。在应用中，`κ`{.Agda} 是不属于 `ω`{.Agda} 的内部基数，但构造用不到这两个事实，所以陈述不假设它们。
 
-**定义** (`CardAboveLᵀ`{.Agda}) 结论是层化存在量化。它说这样的 `θ`{.Agda} 存在，并不能从中抽取任何特定的 `θ`{.Agda}。下面的证明只用到 `κ`{.Agda} 的序数性；另外两个假设属于陈述的一部分。
+**定义** (`CardAboveLᵀ`{.Agda}) 结论是层化存在量化。它说这样的 `θ`{.Agda} 存在，并不能从中抽取任何特定的 `θ`{.Agda}。
 <!--ja-->
 ## 主張と構成可能宇宙への移送
 
-目標は、構成可能宇宙の内部で「より大きい基数」が何を意味するかを定める。構成可能な順序数 `κ`{.Agda} が内部の基数であり `ω`{.Agda} に属さないとき、内部の基数である構成可能な順序数 `θ`{.Agda} で、`κ`{.Agda} がその下にあるものを求める。ここで「下にある」とは、フォン・ノイマン順序数のように帰属関係を指す。
+目標は、構成可能宇宙の内部で「より大きい基数」が何を意味するかを定める。構成可能な順序数 `κ`{.Agda} に対して、内部の基数である構成可能な順序数 `θ`{.Agda} で、`κ`{.Agda} がその下にあるものを求める。ここで「下にある」とは、フォン・ノイマン順序数のように帰属関係を指す。応用では `κ`{.Agda} は `ω`{.Agda} に属さない内部の基数であるが、構成はこの二つの事実をどちらも使わないので、主張はそれらを仮定しない。
 
-**定義** (`CardAboveLᵀ`{.Agda}) 結論は層化存在量化である。そのような `θ`{.Agda} が存在することを述べるだけで、特定の `θ`{.Agda} をそこから取り出すことはできない。以下の証明が使うのは `κ`{.Agda} の順序数性だけであり、他の二つの仮定は主張の一部である。
+**定義** (`CardAboveLᵀ`{.Agda}) 結論は層化存在量化である。そのような `θ`{.Agda} が存在することを述べるだけで、特定の `θ`{.Agda} をそこから取り出すことはできない。
 <!--/-->
 
 ```agda
 CardAboveLᵀ : Type (ℓ-suc ℓ)
 CardAboveLᵀ =
-    (κ : SL.S) → IsOrd (κ .fst) → IsCardinalL κ
-  → (κ .fst ∈ᵗ ω → ⊥₀)
+    (κ : SL.S) → IsOrd (κ .fst)
   → ∥ Σ[ θ ∶ SL.S ] (IsOrd (θ .fst) × IsCardinalL θ × (κ .fst ∈ᵗ θ .fst)) ∥♯[ ℓ ]
 ```
 
@@ -595,7 +594,7 @@ ambientCardAbove ni a oa = map♯ (cardAboveAt a oa) (ni a oa)
 
 ```agda
 noInjOrd→CardAboveLᵀ : NoInjOrd → CardAboveLᵀ
-noInjOrd→CardAboveLᵀ ni κ oκ cκ κ∉ω = map♯ build (ambientCardAbove ni (κ .fst) oκ)
+noInjOrd→CardAboveLᵀ ni κ oκ = map♯ build (ambientCardAbove ni (κ .fst) oκ)
   where
 ```
 
@@ -1736,11 +1735,11 @@ noInjOrd x ox = ∣ Hartogs.μ x , Hartogs.μ-ord x , Hartogs.noInj x ∣♯
 ```
 
 <!--en-->
-**Theorem** (`CardAboveL`{.Agda}) Above every infinite internal ordinal cardinal there is, in the sense of the sheaf existential, a larger one that is also an ordinal. It is the target statement, obtained from the Hartogs input by `noInjOrd→CardAboveLᵀ`{.Agda}.
+**Theorem** (`CardAboveL`{.Agda}) Above every constructible ordinal there is, in the sense of the sheaf existential, an internal cardinal that is also an ordinal. It is the target statement, obtained from the Hartogs input by `noInjOrd→CardAboveLᵀ`{.Agda}.
 <!--zh-->
-**定理** (`CardAboveL`{.Agda}) 在每个无穷的内部序数基数之上，在层化存在量化的意义下，都有一个更大的、同样是序数的基数。它就是目标陈述，由 `noInjOrd→CardAboveLᵀ`{.Agda} 从 Hartogs 输入得到。
+**定理** (`CardAboveL`{.Agda}) 在每个可构造序数之上，在层化存在量化的意义下，都有一个同样是序数的内部基数。它就是目标陈述，由 `noInjOrd→CardAboveLᵀ`{.Agda} 从 Hartogs 输入得到。
 <!--ja-->
-**定理** (`CardAboveL`{.Agda}) すべての無限な内部の順序数の基数の上には、層化存在量化の意味で、同じく順序数であるより大きい基数がある。これは目標の主張であり、`noInjOrd→CardAboveLᵀ`{.Agda} によって Hartogs の入力から得られる。
+**定理** (`CardAboveL`{.Agda}) すべての構成可能な順序数の上には、層化存在量化の意味で、同じく順序数である内部の基数がある。これは目標の主張であり、`noInjOrd→CardAboveLᵀ`{.Agda} によって Hartogs の入力から得られる。
 <!--/-->
 
 ```agda
@@ -1751,13 +1750,13 @@ CardAboveL = noInjOrd→CardAboveLᵀ noInjOrd
 <!--en-->
 ## Recap
 
-The chapter proved `CardAboveL`{.Agda}: above every infinite internal ordinal cardinal there is, in the sheaf-existential sense, a larger one that is also an ordinal. The proof uses only the ordinality of the given cardinal. The ambient cardinal comes from separation in the successor of a non-injectable ordinal (`cardAboveAt`{.Agda}), and `ambient→internal`{.Agda} moves it into the model. The non-injectable ordinal is the Hartogs ordinal `Hartogs.μ`{.Agda}: the bound of the collapses of all well-founded relations, which cannot inject because an injection would make its bound a member of itself. Thus the construction needs neither well-ordering of the set nor choice. It uses Ω♯-resizing for the presentations of sets and the small codes of relations, and it uses null resizing only in `small`{.Agda}, to make the type of well-founded relations small. The next chapter assembles the generalized continuum hypothesis for the constructible universe from four internal estimates and uses this chapter's `CardAboveL`{.Agda} for the existence of successor cardinals.
+The chapter proved `CardAboveL`{.Agda}: above every constructible ordinal there is, in the sheaf-existential sense, an internal cardinal that is also an ordinal. The given ordinal need not be a cardinal or infinite; the proof uses only its ordinality. The ambient cardinal comes from separation in the successor of a non-injectable ordinal (`cardAboveAt`{.Agda}), and `ambient→internal`{.Agda} moves it into the model. The non-injectable ordinal is the Hartogs ordinal `Hartogs.μ`{.Agda}: the bound of the collapses of all well-founded relations, which cannot inject because an injection would make its bound a member of itself. Thus the construction needs neither well-ordering of the set nor choice. It uses Ω♯-resizing for the presentations of sets and the small codes of relations, and it uses null resizing only in `small`{.Agda}, to make the type of well-founded relations small. The next chapter assembles the generalized continuum hypothesis for the constructible universe from four internal estimates and uses this chapter's `CardAboveL`{.Agda} for the existence of successor cardinals.
 <!--zh-->
 ## 回顾
 
-本章证明了 `CardAboveL`{.Agda}：在每个无穷的内部序数基数之上，在层化存在量化的意义下，都有一个更大的、同样是序数的基数。证明只用到给定基数的序数性。环境基数来自在不可单射序数的后继中作分离 (`cardAboveAt`{.Agda})，`ambient→internal`{.Agda} 再把它移入模型。不可单射的序数是 Hartogs 序数 `Hartogs.μ`{.Agda}：所有良基关系的塌缩的界，它不能单射，因为单射会使它的界属于它自己。因此这一构造既不需要给集合配上良序，也不需要选择。它用 Ω♯ 降级来得到集合的呈现和关系的小编码，只在 `small`{.Agda} 中使用零化命题降级，使良基关系的类型变小。下一章由四条内部估计装配可构造宇宙的广义连续统假设，其中后继基数的存在用到本章的 `CardAboveL`{.Agda}。
+本章证明了 `CardAboveL`{.Agda}：在每个可构造序数之上，在层化存在量化的意义下，都有一个同样是序数的内部基数。给定的序数不必是基数，也不必无穷；证明只用到它的序数性。环境基数来自在不可单射序数的后继中作分离 (`cardAboveAt`{.Agda})，`ambient→internal`{.Agda} 再把它移入模型。不可单射的序数是 Hartogs 序数 `Hartogs.μ`{.Agda}：所有良基关系的塌缩的界，它不能单射，因为单射会使它的界属于它自己。因此这一构造既不需要给集合配上良序，也不需要选择。它用 Ω♯ 降级来得到集合的呈现和关系的小编码，只在 `small`{.Agda} 中使用零化命题降级，使良基关系的类型变小。下一章由四条内部估计装配可构造宇宙的广义连续统假设，其中后继基数的存在用到本章的 `CardAboveL`{.Agda}。
 <!--ja-->
 ## まとめ
 
-本章は `CardAboveL`{.Agda} を証明した。すなわち、すべての無限な内部の順序数の基数の上には、層化存在量化の意味で、同じく順序数であるより大きい基数がある。証明が使うのは、与えられた基数の順序数性だけである。周囲の基数は、単射に入らない順序数の後者での分出から得られ (`cardAboveAt`{.Agda})、`ambient→internal`{.Agda} がそれをモデルへ移す。単射に入らない順序数が Hartogs 順序数 `Hartogs.μ`{.Agda} であり、これはすべての整礎な関係の崩壊の上界である。単射があればその上界が自分自身に属してしまうので、単射には入れない。したがってこの構成は、集合の整列も選択も必要としない。Ω♯ リサイズは集合の提示と関係の小さな符号に使われ、零化命題リサイズは `small`{.Agda} の中だけで、整礎な関係の型を小さくするために使われる。次章は、構成可能宇宙の一般連続体仮説を四つの内部評価から組み立て、後続基数の存在に本章の `CardAboveL`{.Agda} を使う。
+本章は `CardAboveL`{.Agda} を証明した。すなわち、すべての構成可能な順序数の上には、層化存在量化の意味で、同じく順序数である内部の基数がある。与えられた順序数は基数である必要も無限である必要もなく、証明が使うのはその順序数性だけである。周囲の基数は、単射に入らない順序数の後者での分出から得られ (`cardAboveAt`{.Agda})、`ambient→internal`{.Agda} がそれをモデルへ移す。単射に入らない順序数が Hartogs 順序数 `Hartogs.μ`{.Agda} であり、これはすべての整礎な関係の崩壊の上界である。単射があればその上界が自分自身に属してしまうので、単射には入れない。したがってこの構成は、集合の整列も選択も必要としない。Ω♯ リサイズは集合の提示と関係の小さな符号に使われ、零化命題リサイズは `small`{.Agda} の中だけで、整礎な関係の型を小さくするために使われる。次章は、構成可能宇宙の一般連続体仮説を四つの内部評価から組み立て、後続基数の存在に本章の `CardAboveL`{.Agda} を使う。
 <!--/-->

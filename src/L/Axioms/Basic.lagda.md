@@ -79,18 +79,18 @@ private module LT = TruthView 𝒮ʟ (sheafTruth _)
 ```
 
 <!--en-->
-The axioms are stated with the connectives and quantifiers on null propositions, from the module `Connectives`{.Agda}. The module `ModelL`{.Agda} instantiates the vocabulary of models of set theory at `𝒮ʟ`{.Agda}. Its type `SetOf Q`{.Agda} consists of the sets `b`{.Agda} whose elements are exactly the `x`{.Agda} satisfying `Q x`{.Agda}, and `setOf-unique`{.Agda} says that, given extensionality, such a set is unique once it exists.
+The axioms are stated with the connectives and quantifiers on null propositions, from the module `Connectives`{.Agda}. The module `ModelL`{.Agda} instantiates the vocabulary of models of set theory at `𝒮ʟ`{.Agda}. Its type `SetOf Q`{.Agda} consists of the sets `b`{.Agda} whose elements are exactly the `x`{.Agda} satisfying `Q x`{.Agda}, and `setOf-unique`{.Agda} says that, given extensionality, such a set is unique once it exists. The same module names each axiom; the theorems of this chapter are stated as the named axioms `Extensionality`{.Agda}, `Foundation`{.Agda}, `EmptySet`{.Agda}, `Pairing`{.Agda} and `Union`{.Agda}.
 <!--zh-->
-公理用零化命题上的联结词与量词来陈述，它们来自模块 `Connectives`{.Agda}。模块 `ModelL`{.Agda} 在 `𝒮ʟ`{.Agda} 处实例化集合论模型的词汇。它的类型 `SetOf Q`{.Agda} 由这样的集合 `b`{.Agda} 组成：其元素恰是满足 `Q x`{.Agda} 的那些 `x`{.Agda}；而 `setOf-unique`{.Agda} 说，给定外延性，这样的集合一旦存在就是唯一的。
+公理用零化命题上的联结词与量词来陈述，它们来自模块 `Connectives`{.Agda}。模块 `ModelL`{.Agda} 在 `𝒮ʟ`{.Agda} 处实例化集合论模型的词汇。它的类型 `SetOf Q`{.Agda} 由这样的集合 `b`{.Agda} 组成：其元素恰是满足 `Q x`{.Agda} 的那些 `x`{.Agda}；而 `setOf-unique`{.Agda} 说，给定外延性，这样的集合一旦存在就是唯一的。同一个模块给每条公理起了名字；本章的定理就陈述为具名公理 `Extensionality`{.Agda}、`Foundation`{.Agda}、`EmptySet`{.Agda}、`Pairing`{.Agda} 与 `Union`{.Agda}。
 <!--ja-->
-公理は、モジュール `Connectives`{.Agda} にある零化命題上の結合子と量化子で述べられる。モジュール `ModelL`{.Agda} は、集合論のモデルの語彙を `𝒮ʟ`{.Agda} で具体化したものである。その型 `SetOf Q`{.Agda} は、要素がちょうど `Q x`{.Agda} を満たす `x`{.Agda} であるような集合 `b`{.Agda} からなり、`setOf-unique`{.Agda} は、外延性のもとでそのような集合は存在すれば一意であることを述べる。
+公理は、モジュール `Connectives`{.Agda} にある零化命題上の結合子と量化子で述べられる。モジュール `ModelL`{.Agda} は、集合論のモデルの語彙を `𝒮ʟ`{.Agda} で具体化したものである。その型 `SetOf Q`{.Agda} は、要素がちょうど `Q x`{.Agda} を満たす `x`{.Agda} であるような集合 `b`{.Agda} からなり、`setOf-unique`{.Agda} は、外延性のもとでそのような集合は存在すれば一意であることを述べる。同じモジュールは各公理に名前を与えており、本章の定理は名前つきの公理 `Extensionality`{.Agda}、`Foundation`{.Agda}、`EmptySet`{.Agda}、`Pairing`{.Agda}、`Union`{.Agda} として述べられる。
 <!--/-->
 
 ```agda
 open Connectives {ℓ}
 
 module ModelL = FOL.ZFModel 𝒮ʟ
-open ModelL using ( SetOf; setOf-unique )
+open ModelL using ( SetOf; setOf-unique; Extensionality; Foundation; EmptySet; Pairing; Union )
 ```
 
 <!--en-->
@@ -693,7 +693,7 @@ Two axioms pass from the hierarchy to the constructible universe. Constructible 
 <!--/-->
 
 ```agda
-extensionalL : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b
+extensionalL : Extensionality
 ```
 
 <!--en-->
@@ -760,7 +760,7 @@ private module WL = Sheafified LT._∈ᵗ_ ℓ
 <!--/-->
 
 ```agda
-foundationL : WL.WellFounded♯
+foundationL : Foundation
 ```
 
 <!--en-->
@@ -1054,7 +1054,7 @@ Both inclusions are vacuous. An element of the defined subset would satisfy `⊥
 <!--/-->
 
 ```agda
-hasEmptyL : isContr (SetOf (λ _ → ⊥̃))
+hasEmptyL : EmptySet
 hasEmptyL = realizeL _ ∅ʟ (λ x m → ⊥₀-rec (∅-empty (x .fst) m)) λ x ()
 ```
 
@@ -1353,7 +1353,7 @@ The pair is an element of `S`{.Agda} because it is constructible. By `pair∈�
 <!--/-->
 
 ```agda
-hasPairL : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
+hasPairL : Pairing
 hasPairL a b = mere→uniqueL (PairOf.Q a b) (PairOf.build a b)
 ```
 
@@ -1691,7 +1691,7 @@ Conversely, `Q z`{.Agda} gives a sheaf existential of an element of `a`{.Agda} c
 <!--/-->
 
 ```agda
-hasUnionL : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
+hasUnionL : Union
 hasUnionL a = mere→uniqueL (UnionOf.Q a) (UnionOf.build a)
 ```
 

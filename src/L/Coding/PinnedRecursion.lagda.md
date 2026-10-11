@@ -256,9 +256,9 @@ Tag 9 is the bounded existential quantifier `∃̇∈ t a`{.Agda}, with the same
 
 ```agda
   private
-    at : ∀ {n} (ψ : Formula Ab n) (j k : ℕ) (r : V♯) → pr (# j) (cd ψ) ≡ pr (# j) (cd ψ)
+    at : ∀ {n} (ψ : Formula Ab n) (j k : ℕ) (r : V♯)
        → MatchN j ψ r → (r' : V♯) → pr (# j) r ≡ pr (# k) r' → MatchN k ψ r'
-    at ψ j k r _ mj r' e =
+    at ψ j k r mj r' e =
       subst2 (λ i x → MatchN i ψ x) (#-inj′ (pr-inj e .fst)) (pr-inj e .snd) mj
 ```
 
@@ -273,10 +273,10 @@ Tag 9 is the bounded existential quantifier `∃̇∈ t a`{.Agda}, with the same
 
 ```agda
   matchAt : ∀ {n} (ψ : Formula Ab n) (k : ℕ) (r : V♯) → cd ψ ≡ pr (# k) r → MatchN k ψ r
-  matchAt (t ∈̇ u) k r e = at (t ∈̇ u) 0 k _ refl (t , u , (refl , refl)) r e
-  matchAt (t ≐ u) k r e = at (t ≐ u) 1 k _ refl (t , u , (refl , refl)) r e
-  matchAt (a ∧̇ b) k r e = at (a ∧̇ b) 2 k _ refl (a , b , (refl , refl)) r e
-  matchAt (a ∨̇ b) k r e = at (a ∨̇ b) 3 k _ refl (a , b , (refl , refl)) r e
+  matchAt (t ∈̇ u) k r e = at (t ∈̇ u) 0 k _ (t , u , (refl , refl)) r e
+  matchAt (t ≐ u) k r e = at (t ≐ u) 1 k _ (t , u , (refl , refl)) r e
+  matchAt (a ∧̇ b) k r e = at (a ∧̇ b) 2 k _ (a , b , (refl , refl)) r e
+  matchAt (a ∨̇ b) k r e = at (a ∨̇ b) 3 k _ (a , b , (refl , refl)) r e
 ```
 
 <!--en-->
@@ -289,11 +289,11 @@ The remaining constructors are treated in the same way. Implication has canonica
 
 
 ```agda
-  matchAt (a ⇒̇ b) k r e = at (a ⇒̇ b) 4 k _ refl (a , b , (refl , refl)) r e
-  matchAt ⊥̇ k r e = at ⊥̇ 5 k _ refl (refl , refl) r e
-  matchAt (∃̇ a) k r e = at (∃̇ a) 6 k _ refl (a , (refl , refl)) r e
-  matchAt (∀̇ a) k r e = at (∀̇ a) 7 k _ refl (a , (refl , refl)) r e
-  matchAt (∀̇∈ t a) k r e = at (∀̇∈ t a) 8 k _ refl (t , a , (refl , refl)) r e
+  matchAt (a ⇒̇ b) k r e = at (a ⇒̇ b) 4 k _ (a , b , (refl , refl)) r e
+  matchAt ⊥̇ k r e = at ⊥̇ 5 k _ (refl , refl) r e
+  matchAt (∃̇ a) k r e = at (∃̇ a) 6 k _ (a , (refl , refl)) r e
+  matchAt (∀̇ a) k r e = at (∀̇ a) 7 k _ (a , (refl , refl)) r e
+  matchAt (∀̇∈ t a) k r e = at (∀̇∈ t a) 8 k _ (t , a , (refl , refl)) r e
 ```
 
 <!--en-->
@@ -306,7 +306,7 @@ The bounded existential quantifier has canonical tag 9, with the term and the bo
 
 
 ```agda
-  matchAt (∃̇∈ t a) k r e = at (∃̇∈ t a) 9 k _ refl (t , a , (refl , refl)) r e
+  matchAt (∃̇∈ t a) k r e = at (∃̇∈ t a) 9 k _ (t , a , (refl , refl)) r e
 ```
 
 <!--en-->

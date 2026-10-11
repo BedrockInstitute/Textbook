@@ -2276,7 +2276,7 @@ The module `B`{.Agda} of the numeral bound shows that every numeral lies in `lam
 <!--/-->
 
 ```agda
-    module B = Bound lam ord succ ∅∈λ using ( num∈λ )
+    module B = Bound lam succ ∅∈λ using ( num∈λ )
 ```
 
 <!--en-->

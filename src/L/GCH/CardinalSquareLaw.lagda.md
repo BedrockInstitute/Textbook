@@ -43,7 +43,7 @@ open import V.Constructions {ℓ} Ω♯r
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( ord-suc-inj )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; isSheafL; nullPathL; L≡; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord; #∈ω; ω-mem-ord )
+open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord; #∈ω )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
@@ -52,7 +52,7 @@ open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r
-  using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; appC; appC-adequate )
+  using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; appC; appC-adequate; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; sh6 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract; module Small )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; IsCardinalL; _↪_ )
@@ -60,7 +60,7 @@ open import L.InjectionComposition {ℓ} nr Ω♯r
   using ( inclusion-coded; injl-trans; ω-limit; finite-excl-ω )
 open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
 open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
-open import L.GCH.OrderType {ℓ} nr Ω♯r using ( Holds; module Code )
+open import L.GCH.OrderType {ℓ} nr Ω♯r using ( module Code )
 open import L.InjectionComposition {ℓ} nr Ω♯r public using ( module Relation )
 ```
 
@@ -1932,7 +1932,7 @@ no-fin : (a b : S) → IsOrd (a .fst) → (a .fst ∈ᵗ ω → ⊥₀)
 
 ```agda
 no-fin a b oa a∉ω ob b∈ω = absurd♯ (λ c →
-  finite-excl-ω (b .fst) ob b∈ω (λ x → h c x , h c x)
+  finite-excl-ω (b .fst) b∈ω (λ x → h c x , h c x)
 ```
 
 <!--en-->
@@ -3696,20 +3696,17 @@ Let `mx p`{.Agda} be the larger of the two coordinates of the pair presented by 
 ```
 
 <!--en-->
-**Proof** The set `g`{.Agda} is the successor of the finite ordinal `mV p`{.Agda}, so it is an ordinal as well.
+**Proof** Let `g`{.Agda} be the successor of the finite ordinal `mV p`{.Agda}.
 <!--zh-->
-**证明** 集合 `g`{.Agda} 是有限序数 `mV p`{.Agda} 的后继，所以也是序数。
+**证明** 设 `g`{.Agda} 是有限序数 `mV p`{.Agda} 的后继。
 <!--ja-->
-**証明** 集合 `g`{.Agda} は有限順序数 `mV p`{.Agda} の後者なので、やはり順序数である。
+**証明** `g`{.Agda} を有限順序数 `mV p`{.Agda} の後者とする。
 <!--/-->
 
 ```agda
     where
     g : V♯
     g = sucV (mV p)
-
-    og : IsOrd g
-    og = suc-ord (ω-mem-ord (mV p) m∈ω)
 ```
 
 <!--en-->
@@ -3735,7 +3732,7 @@ The collapse value cannot contain `ω`{.Agda}. Assume it does. Then every index 
 
 ```agda
     refute : ((z : V♯) → z ∈ᵗ ω → z ∈ᵗ C.col p) → ⊥₀
-    refute sub = finite-excl-ω g og g∈ω f f-inj
+    refute sub = finite-excl-ω g g∈ω f f-inj
       where
 ```
 

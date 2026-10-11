@@ -63,16 +63,16 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The vocabulary of a set-theoretic structure is collected in `ModelL`{.Agda}. From it we use `SetOf Q`{.Agda}, the type of sets whose members are exactly the elements satisfying `Q`{.Agda}, and the inclusion `a ⊆ˢ b`{.Agda}. The axiom for `a`{.Agda} states that `SetOf (λ x → x ⊆ˢ a)`{.Agda} is contractible, so there is exactly one set of subsets of `a`{.Agda}.
+The vocabulary of a set-theoretic structure is collected in `ModelL`{.Agda}. From it we use `SetOf Q`{.Agda}, the type of sets whose members are exactly the elements satisfying `Q`{.Agda}, and the inclusion `a ⊆ˢ b`{.Agda}. The axiom for `a`{.Agda} states that `SetOf (λ x → x ⊆ˢ a)`{.Agda} is contractible, so there is exactly one set of subsets of `a`{.Agda}. Over all `a`{.Agda}, this is the named axiom `PowerSet`{.Agda}.
 <!--zh-->
-集合论结构的词汇集中在 `ModelL`{.Agda} 中。我们取用其中的 `SetOf Q`{.Agda}，即元素恰是满足 `Q`{.Agda} 者的集合所成的类型，以及包含关系 `a ⊆ˢ b`{.Agda}。`a`{.Agda} 的幂集公理断言 `SetOf (λ x → x ⊆ˢ a)`{.Agda} 可缩，即恰有一个由 `a`{.Agda} 的子集组成的集合。
+集合论结构的词汇集中在 `ModelL`{.Agda} 中。我们取用其中的 `SetOf Q`{.Agda}，即元素恰是满足 `Q`{.Agda} 者的集合所成的类型，以及包含关系 `a ⊆ˢ b`{.Agda}。`a`{.Agda} 的幂集公理断言 `SetOf (λ x → x ⊆ˢ a)`{.Agda} 可缩，即恰有一个由 `a`{.Agda} 的子集组成的集合。对所有 `a`{.Agda} 而言，这就是具名公理 `PowerSet`{.Agda}。
 <!--ja-->
-集合論的構造の語彙は `ModelL`{.Agda} にまとめられている。ここからは、`Q`{.Agda} を満たす要素だけを要素とする集合の型 `SetOf Q`{.Agda} と、包含関係 `a ⊆ˢ b`{.Agda} を使う。`a`{.Agda} の冪集合の公理は、`SetOf (λ x → x ⊆ˢ a)`{.Agda} が可縮であること、すなわち `a`{.Agda} の部分集合からなる集合がちょうど一つ存在することを述べる。
+集合論的構造の語彙は `ModelL`{.Agda} にまとめられている。ここからは、`Q`{.Agda} を満たす要素だけを要素とする集合の型 `SetOf Q`{.Agda} と、包含関係 `a ⊆ˢ b`{.Agda} を使う。`a`{.Agda} の冪集合の公理は、`SetOf (λ x → x ⊆ˢ a)`{.Agda} が可縮であること、すなわち `a`{.Agda} の部分集合からなる集合がちょうど一つ存在することを述べる。すべての `a`{.Agda} についてまとめたものが名前つきの公理 `PowerSet`{.Agda} である。
 <!--/-->
 
 ```agda
 module ModelL = FOL.ZFModel 𝒮ʟ
-open ModelL using ( SetOf; _⊆ˢ_ )
+open ModelL using ( SetOf; _⊆ˢ_; PowerSet )
 ```
 
 <!--en-->
@@ -304,7 +304,7 @@ The stage `Lset β`{.Agda} is the constructible set `LsetS β oβ`{.Agda}, becau
 <!--/-->
 
 ```agda
-hasPowerL : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
+hasPowerL : PowerSet
 ```
 
 <!--en-->

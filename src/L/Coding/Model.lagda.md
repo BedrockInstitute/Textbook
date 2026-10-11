@@ -417,6 +417,19 @@ appC-adequate F = appTerm-adequate (con F)
 ```
 
 <!--en-->
+**Definition** (`Holds`{.Agda}) Both adequacy theorems end in the same membership statement, which later chapters use on its own. For constructible sets `F`{.Agda}, `x`{.Agda} and `y`{.Agda}, the type `Holds F x y`{.Agda} says that the Kuratowski pair of the underlying sets of `x`{.Agda} and `y`{.Agda} belongs to the underlying set of `F`{.Agda}: read as a graph, `F`{.Agda} sends `x`{.Agda} to `y`{.Agda}. It is what `appAt f x y`{.Agda} says of the graph at position `f`{.Agda}, and what `appC F x y`{.Agda} says of the constant `F`{.Agda}.
+<!--zh-->
+**定义** (`Holds`{.Agda}) 两条充分性定理都落到同一个成员关系陈述上，后面的章节会单独使用它。对可构造集合 `F`{.Agda}、`x`{.Agda}、`y`{.Agda}，类型 `Holds F x y`{.Agda} 说 `x`{.Agda} 与 `y`{.Agda} 的[底层]{.gloss}集合所成的 Kuratowski 有序对属于 `F`{.Agda} 的[底层]{.gloss}集合：把 `F`{.Agda} 读作图，它把 `x`{.Agda} 送到 `y`{.Agda}。这正是 `appAt f x y`{.Agda} 对位置 `f`{.Agda} 处的图所说的，也是 `appC F x y`{.Agda} 对常元 `F`{.Agda} 所说的。
+<!--ja-->
+**定義** (`Holds`{.Agda}) 二つの妥当性定理はどちらも同じ帰属の主張に行き着き、後の章はこの主張を単独で使う。構成可能集合 `F`{.Agda}、`x`{.Agda}、`y`{.Agda} について、型 `Holds F x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の基礎となる集合の Kuratowski 順序対が `F`{.Agda} の基礎となる集合に属することを述べる。`F`{.Agda} をグラフと読めば、`F`{.Agda} は `x`{.Agda} を `y`{.Agda} に送る。これは `appAt f x y`{.Agda} が位置 `f`{.Agda} のグラフについて述べることであり、`appC F x y`{.Agda} が定数 `F`{.Agda} について述べることである。
+<!--/-->
+
+```agda
+Holds : S → S → S → Type (ℓ-suc ℓ)
+Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
+```
+
+<!--en-->
 ## Single-valuedness
 
 A graph is single-valued when any two pairs in it with the same first component have the same second component. For all `x`{.Agda}, `y`{.Agda} and `y'`{.Agda}, if the pair of `x`{.Agda} and `y`{.Agda} belongs to the graph and the pair of `x`{.Agda} and `y'`{.Agda} also belongs to it, then `y`{.Agda} equals `y'`{.Agda}. This says nothing about which arguments occur in the graph, which is the business of the domain condition below.
@@ -461,31 +474,29 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Definition** (`Holds`{.Agda}) The proposition `Holds x y`{.Agda} says that the Kuratowski pair of the projections of `x`{.Agda} and `y`{.Agda} belongs to the underlying set of the graph at `f`{.Agda}. This is exactly the shape that one application of `appAt-adequate`{.Agda} produces.
+**Lemma** (`at`{.Agda}) In the environment extended by `x`{.Agda}, `y`{.Agda} and `y'`{.Agda}, the first application is satisfied exactly when the pair of `x`{.Agda} and `y`{.Agda} belongs to the graph.
 <!--zh-->
-**定义** (`Holds`{.Agda}) 命题 `Holds x y`{.Agda} 说 `x`{.Agda}、`y`{.Agda} 的投影所成的 Kuratowski 有序对属于 `f`{.Agda} 处的图的[底层]{.gloss}集合。这正是一次 `appAt-adequate`{.Agda} 所产生的形状。
+**引理** (`at`{.Agda}) 在被 `x`{.Agda}、`y`{.Agda}、`y'`{.Agda} 扩张后的环境中，第一个作用被满足，当且仅当 `x`{.Agda} 与 `y`{.Agda} 的对属于该图。
 <!--ja-->
-**定義** (`Holds`{.Agda}) 命題 `Holds x y`{.Agda} は、`x`{.Agda} と `y`{.Agda} の射影の Kuratowski 順序対が `f`{.Agda} のグラフの基礎となる集合に属することを述べる。これは `appAt-adequate`{.Agda} を一度適用して得られる形そのものである。
+**補題** (`at`{.Agda}) `x`{.Agda}、`y`{.Agda}、`y'`{.Agda} で拡張された環境で、第一の適用が充足されるのは、`x`{.Agda} と `y`{.Agda} の対がグラフに属するときに限る。
 <!--/-->
 
 ```agda
   private
-    Holds : S → S → Type (ℓ-suc ℓ)
-    Holds x y = pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst
-```
-
-<!--en-->
-**Lemma** (`at`{.Agda}) In the environment extended by `x`{.Agda}, `y`{.Agda} and `y'`{.Agda}, the first application is satisfied exactly when the pair of `x`{.Agda} and `y`{.Agda} belongs to the graph. It is `appAt-adequate`{.Agda} at the shifted positions.
-<!--zh-->
-**引理** (`at`{.Agda}) 在被 `x`{.Agda}、`y`{.Agda}、`y'`{.Agda} 扩张后的环境中，第一个作用被满足，当且仅当 `x`{.Agda} 与 `y`{.Agda} 的对属于该图。这是 `appAt-adequate`{.Agda} 在位移后的位置处的实例。
-<!--ja-->
-**補題** (`at`{.Agda}) `x`{.Agda}、`y`{.Agda}、`y'`{.Agda} で拡張された環境で、第一の適用が充足されるのは、`x`{.Agda} と `y`{.Agda} の対がグラフに属するときに限る。これはずらされた位置での `appAt-adequate`{.Agda} である。
-<!--/-->
-
-```agda
     at : (x y y' : S)
        → ((y' ∷ y ∷ x ∷ γ) ⊨ appAt (suc (suc (suc f))) (suc (suc zero)) (suc zero))
        ≡ (pr (x .fst) (y .fst) ∈ (lookup f γ) .fst)
+```
+
+<!--en-->
+**Proof** It is `appAt-adequate`{.Agda} at the shifted positions.
+<!--zh-->
+**证明** 这是 `appAt-adequate`{.Agda} 在位移后的位置处的实例。
+<!--ja-->
+**証明** これはずらされた位置での `appAt-adequate`{.Agda} である。
+<!--/-->
+
+```agda
     at x y y' = appAt-adequate (suc (suc (suc f))) (suc (suc zero)) (suc zero)
                   (y' ∷ y ∷ x ∷ γ)
 ```
@@ -516,7 +527,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 
 ```agda
   svAt-out : ⟨ γ ⊨ svAt f ⟩♯
-           → (x y y' : S) → Holds x y → Holds x y' → y .fst ≡ y' .fst
+           → (x y y' : S) → Holds (lookup f γ) x y → Holds (lookup f γ) x y' → y .fst ≡ y' .fst
 ```
 
 <!--en-->
@@ -541,7 +552,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  svAt-in : ((x y y' : S) → Holds x y → Holds x y' → y .fst ≡ y' .fst)
+  svAt-in : ((x y y' : S) → Holds (lookup f γ) x y → Holds (lookup f γ) x y' → y .fst ≡ y' .fst)
           → ⟨ γ ⊨ svAt f ⟩♯
 ```
 

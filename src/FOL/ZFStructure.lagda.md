@@ -385,9 +385,9 @@ Second, a weakened term ignores the value of the new variable.
 <!--/-->
 
 ```agda
-    ev-wk : {n : ℕ} (t : Term K n) (x : S) (ρ : Env n) → ⟦ wkₜ t ⟧ₜ (cons x ρ) ≡ ⟦ t ⟧ₜ ρ
-    ev-wk (con c) x ρ = refl
-    ev-wk (var i) x ρ = refl
+  ev-wk : {n : ℕ} (t : Term K n) (x : S) (ρ : Env n) → ⟦ wkₜ t ⟧ₜ (cons x ρ) ≡ ⟦ t ⟧ₜ ρ
+  ev-wk (con c) x ρ = refl
+  ev-wk (var i) x ρ = refl
 ```
 
 <!--en-->
@@ -399,6 +399,7 @@ Third, the environment of a lifted substitution is the extended environment of t
 <!--/-->
 
 ```agda
+  private
     env-⇑ : {n m : ℕ} (σ : Subst n m) (x : S) (ρ : Env m) → env (⇑ σ) (cons x ρ) ≡ cons x (env σ ρ)
     env-⇑ σ x ρ = funExt λ { zero → refl ; (suc i) → ev-wk (σ i) x ρ }
     env-wk : {n : ℕ} (ρ : Env (suc n)) → cons (ρ zero) (env wk ρ) ≡ ρ

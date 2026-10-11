@@ -52,12 +52,12 @@ open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; SuccCardL )
 open import L.InjectionComposition {ℓ} nr Ω♯r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
-open import L.Coding.Model {ℓ} Ω♯r using ( svAt-out; domAt-in )
+open import L.Coding.Model {ℓ} Ω♯r using ( svAt-out; domAt-in; Holds )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt-out )
 open import L.GCH.BelowSuccessorCardinal {ℓ} nr Ω♯r using ( below-succ-injects )
 open import L.GCH.Assembly {ℓ} nr Ω♯r using ( SuccIntoPower )
 open import L.DefinableInjection {ℓ} nr Ω♯r using ( module Inj )
-open import L.GCH.OrderType {ℓ} nr Ω♯r using ( Holds; module Code )
+open import L.GCH.OrderType {ℓ} nr Ω♯r using ( module Code )
 ```
 
 <!--en-->
@@ -1440,15 +1440,15 @@ If `δ`{.Agda} belongs to `otL`{.Agda}, then the transitivity of the ordinal `ot
 <!--en-->
 ## The successor cardinal reaches the power set
 
-**Theorem** (`succ-into-power`{.Agda}) For every model `zf`{.Agda} of ZF on the constructible structure, the statement `SuccIntoPower zf`{.Agda} holds: if `δ`{.Agda} is a successor cardinal of `κ`{.Agda} and `pis`{.Agda} is an injection of `𝒫 κ`{.Agda} into `δ`{.Agda}, then `δ`{.Agda} injects into `𝒫 κ`{.Agda}. The hypothesis `κ∉ω`{.Agda}, which the statement `SuccIntoPower`{.Agda} carries, is not used.
+**Theorem** (`succ-into-power`{.Agda}) For every model `zf`{.Agda} of ZF on the constructible structure, the statement `SuccIntoPower zf`{.Agda} holds: if `δ`{.Agda} is a successor cardinal of `κ`{.Agda} and `pis`{.Agda} is an injection of `𝒫 κ`{.Agda} into `δ`{.Agda}, then `δ`{.Agda} injects into `𝒫 κ`{.Agda}.
 <!--zh-->
 ## 后继基数到达幂集
 
-**定理** (`succ-into-power`{.Agda}) 对可构造结构上 ZF 的每个模型 `zf`{.Agda}，陈述 `SuccIntoPower zf`{.Agda} 成立：若 `δ`{.Agda} 是 `κ`{.Agda} 的后继基数，`pis`{.Agda} 是 `𝒫 κ`{.Agda} 到 `δ`{.Agda} 的单射，则 `δ`{.Agda} 单射到 `𝒫 κ`{.Agda}。陈述 `SuccIntoPower`{.Agda} 带有的假设 `κ∉ω`{.Agda} 没有被用到。
+**定理** (`succ-into-power`{.Agda}) 对可构造结构上 ZF 的每个模型 `zf`{.Agda}，陈述 `SuccIntoPower zf`{.Agda} 成立：若 `δ`{.Agda} 是 `κ`{.Agda} 的后继基数，`pis`{.Agda} 是 `𝒫 κ`{.Agda} 到 `δ`{.Agda} 的单射，则 `δ`{.Agda} 单射到 `𝒫 κ`{.Agda}。
 <!--ja-->
 ## 後続基数は冪集合に届く
 
-**定理** (`succ-into-power`{.Agda}) 構成可能構造の上の ZF の任意のモデル `zf`{.Agda} について、主張 `SuccIntoPower zf`{.Agda} が成り立つ。`δ`{.Agda} が `κ`{.Agda} の後続基数であり、`pis`{.Agda} が `𝒫 κ`{.Agda} から `δ`{.Agda} への単射なら、`δ`{.Agda} は `𝒫 κ`{.Agda} へ単射に入る。主張 `SuccIntoPower`{.Agda} がもつ仮定 `κ∉ω`{.Agda} は使われない。
+**定理** (`succ-into-power`{.Agda}) 構成可能構造の上の ZF の任意のモデル `zf`{.Agda} について、主張 `SuccIntoPower zf`{.Agda} が成り立つ。`δ`{.Agda} が `κ`{.Agda} の後続基数であり、`pis`{.Agda} が `𝒫 κ`{.Agda} から `δ`{.Agda} への単射なら、`δ`{.Agda} は `𝒫 κ`{.Agda} へ単射に入る。
 <!--/-->
 
 ```agda
@@ -1464,7 +1464,7 @@ succ-into-power : (zf : ModelL.isZFModel) → SuccIntoPower zf
 <!--/-->
 
 ```agda
-succ-into-power zf κ δ κ∉ω sc pis =
+succ-into-power zf κ δ sc pis =
   bind♯ pis (λ { (G , code) → Build.result zf κ δ sc G code })
 ```
 

@@ -78,16 +78,17 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The axioms are stated once each, as named types, in `FOL.ZFModel`{.Agda}, and the records that collect them are taken at the structure `𝒮ᵥ`{.Agda}. The type `SetOf Q`{.Agda} collects the sets whose members are exactly the elements satisfying a condition `Q`{.Agda}, and `setOf-unique`{.Agda} shows that such a set is unique once extensionality holds. The record `isZFModel`{.Agda} lists the axioms of ZF. The record `isZF₀Model`{.Agda} lists those that need no assumption, `ZFLift`{.Agda} lists the others, and `assemble`{.Agda} joins the two; all three use the same named axioms. The inclusion `_⊆ˢ_`{.Agda} is the condition of the power set.
+The axioms are stated once each, as named types, in `FOL.ZFModel`{.Agda}, and the records that collect them are taken at the structure `𝒮ᵥ`{.Agda}. The type `SetOf Q`{.Agda} collects the sets whose members are exactly the elements satisfying a condition `Q`{.Agda}, and `setOf-unique`{.Agda} shows that such a set is unique once extensionality holds. The record `isZFModel`{.Agda} lists the axioms of ZF. The record `isZF₀Model`{.Agda} lists those that need no assumption, `ZFLift`{.Agda} lists the others, and `assemble`{.Agda} joins the two; all three use the same named axioms. A lemma below that proves one axiom states it by its name, for example `pairZ : Pairing`{.Agda}.
 <!--zh-->
-公理在 `FOL.ZFModel`{.Agda} 中各自只陈述一次，写成具名类型；汇集它们的 record 在结构 `𝒮ᵥ`{.Agda} 处取用。类型 `SetOf Q`{.Agda} 收集其成员恰是满足条件 `Q`{.Agda} 的元素的那些集合，`setOf-unique`{.Agda} 说明只要外延性成立，这样的集合是唯一的。record `isZFModel`{.Agda} 列出 ZF 的公理；`isZF₀Model`{.Agda} 列出不需要假设的那些，`ZFLift`{.Agda} 列出其余的，`assemble`{.Agda} 把两者合成；三者用的是同样的具名公理。包含 `_⊆ˢ_`{.Agda} 是幂集的条件。
+公理在 `FOL.ZFModel`{.Agda} 中各自只陈述一次，写成具名类型；汇集它们的 record 在结构 `𝒮ᵥ`{.Agda} 处取用。类型 `SetOf Q`{.Agda} 收集其成员恰是满足条件 `Q`{.Agda} 的元素的那些集合，`setOf-unique`{.Agda} 说明只要外延性成立，这样的集合是唯一的。record `isZFModel`{.Agda} 列出 ZF 的公理；`isZF₀Model`{.Agda} 列出不需要假设的那些，`ZFLift`{.Agda} 列出其余的，`assemble`{.Agda} 把两者合成；三者用的是同样的具名公理。下面证明某一条公理的引理用该公理的名字陈述，例如 `pairZ : Pairing`{.Agda}。
 <!--ja-->
-公理は `FOL.ZFModel`{.Agda} で名前つきの型として一度ずつ述べられ、それらを集める record をここでは構造 `𝒮ᵥ`{.Agda} でとる。型 `SetOf Q`{.Agda} は、成員がちょうど条件 `Q`{.Agda} を満たす要素であるような集合を集め、`setOf-unique`{.Agda} は外延性が成り立てばそのような集合が一意であることを示す。record `isZFModel`{.Agda} は ZF の公理を並べ、`isZF₀Model`{.Agda} は仮定を要しない公理を、`ZFLift`{.Agda} は残りを並べ、`assemble`{.Agda} が両者を組み上げる。三つとも同じ名前つきの公理を使う。包含 `_⊆ˢ_`{.Agda} は冪集合の条件である。
+公理は `FOL.ZFModel`{.Agda} で名前つきの型として一度ずつ述べられ、それらを集める record をここでは構造 `𝒮ᵥ`{.Agda} でとる。型 `SetOf Q`{.Agda} は、成員がちょうど条件 `Q`{.Agda} を満たす要素であるような集合を集め、`setOf-unique`{.Agda} は外延性が成り立てばそのような集合が一意であることを示す。record `isZFModel`{.Agda} は ZF の公理を並べ、`isZF₀Model`{.Agda} は仮定を要しない公理を、`ZFLift`{.Agda} は残りを並べ、`assemble`{.Agda} が両者を組み上げる。三つとも同じ名前つきの公理を使う。以下で一つの公理を証明する補題は、その公理を名前で述べる。たとえば `pairZ : Pairing`{.Agda} である。
 <!--/-->
 
 ```agda
 module Model = FOL.ZFModel 𝒮ᵥ
-open Model using ( SetOf; setOf-unique; isZFModel; _⊆ˢ_; isZF₀Model; ZFLift; assemble )
+open Model using ( SetOf; setOf-unique; isZFModel; isZF₀Model; ZFLift; assemble
+                  ; EmptySet; Pairing; Union; Separation; SeparationΔ₀; PowerSet; NumeralZero; Infinity )
 ```
 
 <!--en-->
@@ -229,7 +230,7 @@ private
 <!--/-->
 
 ```agda
-emptyZ : isContr (SetOf (λ _ → ⊥̃))
+emptyZ : EmptySet
 emptyZ = realize _ ∅ (λ x m → ⊥₀-rec (absurd♯ (λ u → ⊥*-rec (u .fst)) m)) λ x ()
 ```
 
@@ -242,7 +243,7 @@ emptyZ = realize _ ∅ (λ x m → ⊥₀-rec (absurd♯ (λ u → ⊥*-rec (u .
 <!--/-->
 
 ```agda
-pairZ : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
+pairZ : Pairing
 pairZ a b = realize _ ⁅ a , b ⁆ (λ x → map♯ which) (λ x → map♯ back)
   where
   which : {x : S} → fiber (⊎-rec (λ _ → a) (λ _ → b)) x → (x ≡ a) ⊎ (x ≡ b)
@@ -284,7 +285,7 @@ The function `back`{.Agda} goes the other way: the left alternative uses the ind
 <!--/-->
 
 ```agda
-numeral-zero : (z : S) → z ∈ᵗ # zero → ⊥₀
+numeral-zero : NumeralZero #_
 numeral-zero z = sett-out (⊥₀ , isProp⊥) (λ P d f → d f) λ { (lift ()) }
 ```
 
@@ -353,7 +354,7 @@ A member of `# n`{.Agda} has its index shifted by one, which `map♯`{.Agda} app
 <!--/-->
 
 ```agda
-infinityZ : isContr (SetOf (λ x → ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ # (lower n)))
+infinityZ : Infinity #_
 infinityZ = realize _ ω
   (λ x → map♯ (λ u → lift (lower (u .fst)) , sym (u .snd)))
   (λ x → map♯ (λ u → lift (lower (u .fst)) , sym (u .snd)))
@@ -626,8 +627,7 @@ The condition `Q x`{.Agda} is the small truth value of `(x ∷ []) ⊨ φ`{.Agda
 <!--/-->
 
 ```agda
-separationΔ₀ : (a : S) (φ : Formula S 1) → Δ₀ φ
-             → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+separationΔ₀ : SeparationΔ₀
 separationΔ₀ a φ dφ = separationBy a φ λ x → Δ₀-small dφ (x ∷ [])
 ```
 
@@ -943,10 +943,10 @@ module Lift₀ (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
   open import V.Constructions {ℓ} Ω♯r using ( ⋃_; ⋃→; ⋃←; 𝒫V; power→; power← )
 
-  unionZ : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
+  unionZ : Union
   unionZ a = realize _ (⋃ a) (λ x → ⋃→) (λ x → ⋃←)
 
-  powerZ : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
+  powerZ : PowerSet
   powerZ a = realize _ (𝒫V a) (λ x → power→) (λ x → power←)
 ```
 
@@ -962,8 +962,7 @@ Separation for an arbitrary formula needs a small copy of a truth value with unb
 <!--/-->
 
 ```agda
-separationNullResizing : NullResizing ℓ → (a : S) (φ : Formula S 1)
-             → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+separationNullResizing : NullResizing ℓ → Separation
 separationNullResizing nr a φ = separationBy a φ λ x → nr (((x ∷ []) ⊨ φ) .fst) (((x ∷ []) ⊨ φ) .snd)
 ```
 
@@ -976,7 +975,7 @@ separationNullResizing nr a φ = separationBy a φ λ x → nr (((x ∷ []) ⊨ 
 <!--/-->
 
 ```agda
-liftV : NullResizing ℓ → Ω♯Resizing ℓ → ZFLift V⊨ZF₀
+liftV : NullResizing ℓ → Ω♯Resizing ℓ → ZFLift
 liftV nr Ω♯r = record
   { hasUnion      = Lift₀.unionZ Ω♯r
   ; hasSeparation = separationNullResizing nr

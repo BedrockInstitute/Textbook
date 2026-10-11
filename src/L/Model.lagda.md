@@ -205,7 +205,7 @@ The chapters of the lift take both assumptions, null resizing `nr`{.Agda} and Ω
 <!--/-->
 
 ```agda
-  liftL : BasicLift (L⊨Basic Ω♯r)
+  liftL : BasicLift
   liftL = record
     { hasSeparation  = AF.hasSeparationL
     ; hasReplacement = AF.hasReplacementL

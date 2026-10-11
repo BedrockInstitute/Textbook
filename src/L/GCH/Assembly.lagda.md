@@ -133,7 +133,7 @@ The conclusion is a sheaf existential of an ordinal `β`{.Agda} such that `y`{.A
 ```agda
 SuccIntoPower : ModelL.isZFModel → Type (ℓ-suc ℓ)
 SuccIntoPower zf =
-    (κ δ : SL.S) → (κ .fst ∈ᵗ ω → ⊥₀) → SuccCardL δ κ
+    (κ δ : SL.S) → SuccCardL δ κ
   → InjL (𝒫 κ) δ → InjL δ (𝒫 κ)
   where open ModelL.isZFModel zf using ( 𝒫 )
 ```
@@ -159,19 +159,19 @@ SuccCardExists =
 
 Let `κ`{.Agda} be an infinite ordinal internal cardinal, and let `θ`{.Agda} be an ordinal internal cardinal with `κ ∈ᵗ θ`{.Agda}, which `CardAboveL`{.Agda} provides. The module `Reduce`{.Agda} below turns this into a least cardinal above `κ`{.Agda}. The search space is the small presentation of the ordinal `sucV (θ .fst)`{.Agda}. Its indices stand for the ordinals up to `θ`{.Agda}, and `θ`{.Agda} itself is among them, so the family of candidates is nonempty. The strict well-order of this presentation by membership lets the search find the least candidate.
 
-The least-element search asks, at each element, whether a smaller candidate exists. That question lives one level above the presentation, so the search needs internal excluded middle one level up. This is the corollary `byCases`{.Agda} of Theorem 0, and null resizing is what lets us use it.
+The least-element search asks, at each element, whether a smaller candidate exists. That question lives one level above the presentation, so the search needs internal excluded middle one level up. This is the corollary `byCases`{.Agda} of internal excluded middle one level up, and null resizing is what lets us use it.
 <!--zh-->
 ## 更大的内部基数存在
 
 设 `κ`{.Agda} 是无穷的序数内部基数，设 `θ`{.Agda} 是满足 `κ ∈ᵗ θ`{.Agda} 的序数内部基数，它由 `CardAboveL`{.Agda} 提供。下面的模块 `Reduce`{.Agda} 把它化为 `κ`{.Agda} 之上的最小基数。搜索空间是序数 `sucV (θ .fst)`{.Agda} 的小呈现。它的索引代表不超过 `θ`{.Agda} 的序数，`θ`{.Agda} 本身也在其中，所以候选族非空。这个呈现按成员关系构成的严格良序，让搜索得以找到最小的候选。
 
-最小元的搜索在每个元素处问是否存在更小的候选。这个问题位于呈现之上一级，所以搜索需要高一级的内部排中律。这就是定理 0 的推论 `byCases`{.Agda}，而零化命题降级使我们能够使用它。
+最小元的搜索在每个元素处问是否存在更小的候选。这个问题位于呈现之上一级，所以搜索需要高一级的内部排中律。这就是高一级内部排中律的推论 `byCases`{.Agda}，而零化命题降级使我们能够使用它。
 <!--ja-->
 ## より大きい内部の基数が存在する
 
 `κ`{.Agda} を無限な順序数の内部の基数とし、`θ`{.Agda} を `κ ∈ᵗ θ`{.Agda} を満たす順序数の内部の基数とする。これは `CardAboveL`{.Agda} が与える。以下のモジュール `Reduce`{.Agda} は、これを `κ`{.Agda} より上の最小の基数に変える。探索空間は順序数 `sucV (θ .fst)`{.Agda} の小さな提示である。その添字は `θ`{.Agda} までの順序数を表し、`θ`{.Agda} 自身もその中にあるので、候補の族は空でない。この提示の帰属による狭義の整列順序が、最小の候補の探索を可能にする。
 
-最小要素の探索は、各要素で、より小さい候補が存在するかを問う。この問いは提示より一つ上のレベルにあるので、探索には一つ上のレベルの内部排中律が要る。これが定理 0 の系 `byCases`{.Agda} であり、それを使えるようにするのが零化命題リサイズである。
+最小要素の探索は、各要素で、より小さい候補が存在するかを問う。この問いは提示より一つ上のレベルにあるので、探索には一つ上のレベルの内部排中律が要る。これが一つ上のレベルの内部排中律の系 `byCases`{.Agda} であり、それを使えるようにするのが零化命題リサイズである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -579,7 +579,7 @@ Finally, the membership of `c`{.Agda} in `δ`{.Agda} is converted into the stric
 
 ```agda
 succCardExists : SuccCardExists
-succCardExists κ oκ cκ κ∉ω = bind♯ (CardAboveL κ oκ cκ κ∉ω) build
+succCardExists κ oκ cκ κ∉ω = bind♯ (CardAboveL κ oκ) build
   where
 ```
 
@@ -1038,7 +1038,7 @@ For the pair `(δ , sc)`{.Agda}, the first injection is `pis`{.Agda}, and the co
 <!--/-->
 
 ```agda
-  step (δ , sc) = δ , sc , pis , sip κ δ κ∉ω sc pis
+  step (δ , sc) = δ , sc , pis , sip κ δ sc pis
     where
 ```
 

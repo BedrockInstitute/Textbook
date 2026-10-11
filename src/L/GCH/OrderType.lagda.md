@@ -59,7 +59,7 @@ open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct 
 open import L.Recursion.Graph {ℓ} nr Ω♯r
   using () renaming ( module Graph to RecursionGraph )
 open import L.Coding.Model {ℓ} Ω♯r
-  using ( appAt; appAt-adequate; appC; appC-adequate; prʟ; prʟ-fst; svAt; domAt )
+  using ( appAt; appAt-adequate; appC; appC-adequate; prʟ; prʟ-fst; svAt; domAt; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( module PairExpression )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-in )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
@@ -88,17 +88,12 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-**Definition** (`Holds`{.Agda}) A constructible set `F`{.Agda} codes a binary relation by the ordered pairs it contains. We say that `F`{.Agda} holds of `x`{.Agda} and `y`{.Agda} when the ordered pair `pr (x .fst) (y .fst)`{.Agda} of their underlying sets belongs to the underlying set of `F`{.Agda}. Every graph, relation and table below is read in this way.
+A constructible set `F`{.Agda} codes a binary relation by the ordered pairs it contains. The type `Holds F x y`{.Agda} of the chapter on coding formulas over the constructible model says that `F`{.Agda} holds of `x`{.Agda} and `y`{.Agda}: the ordered pair `pr (x .fst) (y .fst)`{.Agda} of their underlying sets belongs to the underlying set of `F`{.Agda}. Every graph, relation and table below is read in this way.
 <!--zh-->
-**定义** (`Holds`{.Agda}) 可构造集合 `F`{.Agda} 通过它所含的有序对编码一个二元关系。当 `x`{.Agda} 与 `y`{.Agda} 的底层集合所成的有序对 `pr (x .fst) (y .fst)`{.Agda} 属于 `F`{.Agda} 的底层集合时，我们说 `F`{.Agda} 对 `x`{.Agda} 与 `y`{.Agda} 成立。下面的每个图、关系和表都按这种方式解读。
+可构造集合 `F`{.Agda} 通过它所含的有序对编码一个二元关系。可构造模型上的公式符号化一章的类型 `Holds F x y`{.Agda} 说 `F`{.Agda} 对 `x`{.Agda} 与 `y`{.Agda} 成立：它们的底层集合所成的有序对 `pr (x .fst) (y .fst)`{.Agda} 属于 `F`{.Agda} 的底层集合。下面的每个图、关系和表都按这种方式解读。
 <!--ja-->
-**定義** (`Holds`{.Agda}) 構成可能集合 `F`{.Agda} は、それに含まれる順序対によって二項関係を符号化する。`x`{.Agda} と `y`{.Agda} の基礎となる集合の順序対 `pr (x .fst) (y .fst)`{.Agda} が `F`{.Agda} の基礎となる集合に属するとき、`F`{.Agda} は `x`{.Agda} と `y`{.Agda} について成り立つという。以下のグラフ、関係、表はすべてこの仕方で読まれる。
+構成可能集合 `F`{.Agda} は、それに含まれる順序対によって二項関係を符号化する。構成可能モデル上の論理式の符号化の章の型 `Holds F x y`{.Agda} は、`F`{.Agda} が `x`{.Agda} と `y`{.Agda} について成り立つこと、すなわちそれらの基礎となる集合の順序対 `pr (x .fst) (y .fst)`{.Agda} が `F`{.Agda} の基礎となる集合に属することを述べる。以下のグラフ、関係、表はすべてこの仕方で読まれる。
 <!--/-->
-
-```agda
-Holds : S → S → S → Type (ℓ-suc ℓ)
-Holds F x y = pr (x .fst) (y .fst) ∈ᵗ F .fst
-```
 
 <!--en-->
 ## Collapsing a coded relation

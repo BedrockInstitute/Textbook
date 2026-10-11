@@ -723,15 +723,15 @@ The remaining fields describe infinity as in `isZFModel`{.Agda}: the chain `nume
 ```
 
 <!--en-->
-**Definition** (`ZFLift`{.Agda}) A lift of a weak model supplies the three remaining axioms: union, separation for every formula, and power set.
+**Definition** (`ZFLift`{.Agda}) A lift of a weak model supplies the three remaining axioms: union, separation for every formula, and power set. These axioms do not refer to the weak model, so the record takes no parameter; the weak model and its lift meet only in `assemble`{.Agda} below.
 <!--zh-->
-**定义** (`ZFLift`{.Agda}) 弱模型的提升提供其余三条公理：并、对任意公式的分离，以及幂集。
+**定义** (`ZFLift`{.Agda}) 弱模型的提升提供其余三条公理：并、对任意公式的分离，以及幂集。这些公理不涉及弱模型，所以这个 record 不带参数；弱模型与它的提升只在下面的 `assemble`{.Agda} 中相遇。
 <!--ja-->
-**定義** (`ZFLift`{.Agda}) 弱いモデルの持ち上げは、残る三つの公理、すなわち和集合、任意の論理式による分出、冪集合を与える。
+**定義** (`ZFLift`{.Agda}) 弱いモデルの持ち上げは、残る三つの公理、すなわち和集合、任意の論理式による分出、冪集合を与える。これらの公理は弱いモデルに言及しないので、この record はパラメータをとらない。弱いモデルとその持ち上げは、以下の `assemble`{.Agda} で初めて出会う。
 <!--/-->
 
 ```agda
-record ZFLift (zf₀ : isZF₀Model) : Type (ℓ-suc (ℓ-suc ℓ)) where
+record ZFLift : Type (ℓ-suc (ℓ-suc ℓ)) where
   field
     hasUnion      : Union
     hasSeparation : Separation
@@ -747,7 +747,7 @@ record ZFLift (zf₀ : isZF₀Model) : Type (ℓ-suc (ℓ-suc ℓ)) where
 <!--/-->
 
 ```agda
-assemble : (zf₀ : isZF₀Model) → ZFLift zf₀ → isZFModel
+assemble : isZF₀Model → ZFLift → isZFModel
 assemble zf₀ lf = record { isZF₀Model zf₀ hiding ( hasSeparation₀; hasSeparationΔ₀ ) ; ZFLift lf }
 ```
 
@@ -817,15 +817,15 @@ The numerals and infinity are the same four fields as in `isZFModel`{.Agda}.
 ```
 
 <!--en-->
-**Definition** (`BasicLift`{.Agda}) A lift of a basic model supplies separation for every formula, replacement and power set.
+**Definition** (`BasicLift`{.Agda}) A lift of a basic model supplies separation for every formula, replacement and power set. Like `ZFLift`{.Agda}, it takes no parameter.
 <!--zh-->
-**定义** (`BasicLift`{.Agda}) 基本模型的提升提供对任意公式的分离、替换与幂集。
+**定义** (`BasicLift`{.Agda}) 基本模型的提升提供对任意公式的分离、替换与幂集。与 `ZFLift`{.Agda} 一样，它不带参数。
 <!--ja-->
-**定義** (`BasicLift`{.Agda}) 基本モデルの持ち上げは、任意の論理式による分出、置換、冪集合を与える。
+**定義** (`BasicLift`{.Agda}) 基本モデルの持ち上げは、任意の論理式による分出、置換、冪集合を与える。`ZFLift`{.Agda} と同じく、パラメータをとらない。
 <!--/-->
 
 ```agda
-record BasicLift (zb : isBasicModel) : Type (ℓ-suc (ℓ-suc ℓ)) where
+record BasicLift : Type (ℓ-suc (ℓ-suc ℓ)) where
   field
     hasSeparation  : Separation
     hasReplacement : Replacement
@@ -841,7 +841,7 @@ record BasicLift (zb : isBasicModel) : Type (ℓ-suc (ℓ-suc ℓ)) where
 <!--/-->
 
 ```agda
-assembleBasic : (zb : isBasicModel) → BasicLift zb → isZFModel
+assembleBasic : isBasicModel → BasicLift → isZFModel
 assembleBasic zb lf = record { isBasicModel zb hiding ( hasSeparationΔ₀ ) ; BasicLift lf }
 ```
 

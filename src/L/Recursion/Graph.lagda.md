@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; sepSheaf )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
-open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
+open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL; _⊨_ )
@@ -44,22 +44,22 @@ open import L.Coding.Model {ℓ} Ω♯r
 <!--en-->
 ## Reading formulas in the constructible universe
 
-A recursion in the constructible universe gives a unique value at every point of an internal domain, but a value relation is not yet a set. In set theory a function is its graph, the set of ordered pairs of an input with its output, and this chapter builds that set from a recursion and checks that it behaves as the function should. The value relation of a recursion is a formula in two variables, with the value in position zero and the input in position one. It is read by satisfaction in the constructible universe: the elements of `S`{.Agda} are constructible sets, the shared satisfaction relation `_⊨_`{.Agda} of `L.Constructible`{.Agda} takes null propositions as values, and `Ren`{.Agda} supplies the renaming theorem, which lets a formula be moved under a new quantifier.
+A recursion in the constructible universe gives a unique value at every point of an internal domain, but a value relation is not yet a set. In set theory a function is its graph, the set of ordered pairs of an input with its output, and this chapter builds that set from a recursion and checks that it behaves as the function should. The value relation of a recursion is a formula in two variables, with the value in position zero and the input in position one. It is read by satisfaction in the constructible universe: the elements of `S`{.Agda} are constructible sets, the shared satisfaction relation `_⊨_`{.Agda} of `L.Constructible`{.Agda} takes null propositions as values, and `Ren`{.Agda} supplies the reading `⊨-skip`{.Agda} of the renaming `skip`{.Agda}, which lets a formula be moved under a new quantifier.
 <!--zh-->
 ## 在可构造宇宙中读取公式
 
-可构造宇宙中的递归在内部论域的每一点给出唯一取值，但取值关系还不是集合。集合论中的函数就是它的图，即输入与其输出的有序对所成的集合；本章从递归构造这个集合，并检验它具有函数应有的性质。递归的取值关系是一条含两个变元的公式，取值位于零号变元位置，输入位于一号变元位置，它在可构造宇宙中通过满足关系读出：`S`{.Agda} 的元素是可构造集合，来自 `L.Constructible`{.Agda} 的共用满足关系 `_⊨_`{.Agda} 取零化命题为值，`Ren`{.Agda} 则提供改名定理，使公式可以移到新的量词之下。
+可构造宇宙中的递归在内部论域的每一点给出唯一取值，但取值关系还不是集合。集合论中的函数就是它的图，即输入与其输出的有序对所成的集合；本章从递归构造这个集合，并检验它具有函数应有的性质。递归的取值关系是一条含两个变元的公式，取值位于零号变元位置，输入位于一号变元位置，它在可构造宇宙中通过满足关系读出：`S`{.Agda} 的元素是可构造集合，来自 `L.Constructible`{.Agda} 的共用满足关系 `_⊨_`{.Agda} 取零化命题为值，`Ren`{.Agda} 则提供改名 `skip`{.Agda} 的读法 `⊨-skip`{.Agda}，使公式可以移到新的量词之下。
 <!--ja-->
 ## 構成可能宇宙で論理式を読む
 
-構成可能宇宙の再帰は内部の論域の各点で一意な値を与えるが、値の関係はまだ集合ではない。集合論では関数はそのグラフ、すなわち入力とその出力の順序対の集合であり、本章は再帰からこの集合を作り、それが関数に期待される性質をもつことを確かめる。再帰の値の関係は二つの変数をもつ論理式で、値が変数位置 0、入力が変数位置 1 にある。それは構成可能宇宙で充足関係によって読まれる。`S`{.Agda} の要素は構成可能集合であり、`L.Constructible`{.Agda} から来る共有の充足関係 `_⊨_`{.Agda} は零化命題を値にとり、`Ren`{.Agda} は論理式を新しい量化子の下へ移すための改名定理を与える。
+構成可能宇宙の再帰は内部の論域の各点で一意な値を与えるが、値の関係はまだ集合ではない。集合論では関数はそのグラフ、すなわち入力とその出力の順序対の集合であり、本章は再帰からこの集合を作り、それが関数に期待される性質をもつことを確かめる。再帰の値の関係は二つの変数をもつ論理式で、値が変数位置 0、入力が変数位置 1 にある。それは構成可能宇宙で充足関係によって読まれる。`S`{.Agda} の要素は構成可能集合であり、`L.Constructible`{.Agda} から来る共有の充足関係 `_⊨_`{.Agda} は零化命題を値にとり、`Ren`{.Agda} は論理式を新しい量化子の下へ移すための改名 `skip`{.Agda} の読み `⊨-skip`{.Agda} を与える。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
+module Ren = Sat 𝒮ʟ id using ( ⊨-skip )
 ```
 
 <!--en-->
@@ -85,57 +85,29 @@ module PairFo (φ : Formula S 2) where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`ρ`{.Agda}) Under the existential quantifier of the new formula the context has three variables: the bound witness `z`{.Agda}, the candidate `e`{.Agda} and the input `p`{.Agda}. The witness plays the part of the value, so `φ`{.Agda} must still read the value from position zero, and it finds its input at position two. The map `ρ`{.Agda} records this move of the two variable positions of `φ`{.Agda}.
+**Construction** (`pairFo`{.Agda}) The formula binds a witness `z`{.Agda} by an existential quantifier. Under the quantifier the context has three variables: the bound witness `z`{.Agda} in position zero, the candidate `e`{.Agda} in position one and the input `p`{.Agda} in position two. The body conjoins two conditions: the pair atom `prAtL`{.Agda}, which says that the candidate is the ordered pair of the input with the witness, and the renamed formula `renameFo skip φ`{.Agda}, which says that the witness satisfies `φ`{.Agda} at the input. The witness plays the part of the value, so `φ`{.Agda} still reads it from position zero, and the renaming `skip`{.Agda} of the chapter on variable renaming sends the input variable of `φ`{.Agda} to position two. The definition is opaque, so outside this block the formula is known only through the characterization proved below.
 <!--zh-->
-**构造** (`ρ`{.Agda}) 在新公式的存在量词之下，语境有三个变元：被约束的见证 `z`{.Agda}、候选成员 `e`{.Agda} 和输入 `p`{.Agda}。见证扮演取值的角色，所以 `φ`{.Agda} 仍从零号位置读取取值，而它的输入在二号位置。映射 `ρ`{.Agda} 记录 `φ`{.Agda} 的两个变元位置的这一移动。
+**构造** (`pairFo`{.Agda}) 这条公式用存在量词约束一个见证 `z`{.Agda}。在量词之下，语境有三个变元：零号位置是被约束的见证 `z`{.Agda}，一号位置是候选成员 `e`{.Agda}，二号位置是输入 `p`{.Agda}。主体合取两个条件：对原子 `prAtL`{.Agda} 说候选成员是输入与见证所成的有序对；改名后的公式 `renameFo skip φ`{.Agda} 说见证在该输入处满足 `φ`{.Agda}。见证扮演取值的角色，所以 `φ`{.Agda} 仍从零号位置读取它，而变元改名一章的改名 `skip`{.Agda} 把 `φ`{.Agda} 的输入变元送到二号位置。该定义是不透明的，所以在这个块之外，这条公式只通过下面证明的刻画被认识。
 <!--ja-->
-**構成** (`ρ`{.Agda}) 新しい論理式の存在量化子の下では、文脈は三つの変数、すなわち束縛された証人 `z`{.Agda}、候補 `e`{.Agda}、入力 `p`{.Agda} をもつ。証人が値の役を担うので、`φ`{.Agda} は値を位置 0 から読み続け、入力は位置 2 に見つかる。写像 `ρ`{.Agda} は、`φ`{.Agda} の二つの変数位置のこの移動を記録する。
-<!--/-->
-
-```agda
-  ρ : Fin 2 → Fin 3
-  ρ zero       = zero
-  ρ (suc zero) = suc (suc zero)
-```
-
-<!--en-->
-**Construction** (`pairFo`{.Agda}) The formula binds a witness `z`{.Agda} by an existential quantifier. Its body conjoins two conditions: the pair atom `prAtL`{.Agda}, which says that the candidate in position one is the ordered pair of the input in position two with the witness in position zero, and the renamed formula `renameFo ρ φ`{.Agda}, which says that the witness satisfies `φ`{.Agda} at the input. The definition is opaque, so outside this block the formula is known only through the characterization proved below.
-<!--zh-->
-**构造** (`pairFo`{.Agda}) 这条公式用存在量词约束一个见证 `z`{.Agda}。它的主体合取两个条件：对原子 `prAtL`{.Agda} 说一号位置的候选成员是二号位置的输入与零号位置的见证所成的有序对；改名后的公式 `renameFo ρ φ`{.Agda} 说见证在该输入处满足 `φ`{.Agda}。该定义是不透明的，所以在这个块之外，这条公式只通过下面证明的刻画被认识。
-<!--ja-->
-**構成** (`pairFo`{.Agda}) この論理式は存在量化子で証人 `z`{.Agda} を束縛する。本体は二つの条件の連言である。一つは対原子 `prAtL`{.Agda} で、位置 1 の候補が、位置 2 の入力と位置 0 の証人の順序対であることを述べる。もう一つは改名された論理式 `renameFo ρ φ`{.Agda} で、証人が入力で `φ`{.Agda} を満たすことを述べる。定義は不透明なので、このブロックの外では、論理式は以下で証明する特徴づけを通してのみ知られる。
+**構成** (`pairFo`{.Agda}) この論理式は存在量化子で証人 `z`{.Agda} を束縛する。量化子の下で文脈は三つの変数をもつ。位置 0 に束縛された証人 `z`{.Agda}、位置 1 に候補 `e`{.Agda}、位置 2 に入力 `p`{.Agda} がある。本体は二つの条件の連言である。一つは対原子 `prAtL`{.Agda} で、候補が入力と証人の順序対であることを述べる。もう一つは改名された論理式 `renameFo skip φ`{.Agda} で、証人が入力で `φ`{.Agda} を満たすことを述べる。証人が値の役を担うので、`φ`{.Agda} は値を位置 0 から読み続け、変数の改名の章の改名 `skip`{.Agda} が `φ`{.Agda} の入力の変数を位置 2 へ送る。定義は不透明なので、このブロックの外では、論理式は以下で証明する特徴づけを通してのみ知られる。
 <!--/-->
 
 ```agda
   opaque
     pairFo : Formula S 2
-    pairFo = ∃̇ (prAtL (suc zero) (suc (suc zero)) zero ∧̇ renameFo ρ φ)
+    pairFo = ∃̇ (prAtL (suc zero) (suc (suc zero)) zero ∧̇ renameFo skip φ)
 ```
 
 <!--en-->
-Three auxiliary facts translate satisfaction in the three-variable context back to the two-variable one. The first says that the environment `(z ∷ e ∷ p ∷ [])`{.Agda} agrees with `(z ∷ p ∷ [])`{.Agda} along `ρ`{.Agda}: position zero holds `z`{.Agda} in both, and the input `p`{.Agda}, which sits at position one of the short environment, is found at position two of the long one. Both cases hold by computation.
+Two auxiliary facts translate satisfaction in the three-variable context back to the two-variable one. The first is the adequacy of the pair atom. By `prAtL-adequate`{.Agda}, satisfaction of the atom in the long environment is the proposition that the underlying set of `e`{.Agda} is the ordered pair `pr (p .fst) (z .fst)`{.Agda}. Applying `⟨_⟩♯`{.Agda} to this equality of truth values gives an equality of the underlying types.
 <!--zh-->
-下面三个辅助事实把三变元语境中的满足关系翻译回两变元语境。第一个事实说，环境 `(z ∷ e ∷ p ∷ [])`{.Agda} 沿 `ρ`{.Agda} 与 `(z ∷ p ∷ [])`{.Agda} 相符：零号位置在两者中都是 `z`{.Agda}，位于短环境一号位置的输入 `p`{.Agda}，在长环境中处于二号位置。两种情形都按计算成立。
+下面两个辅助事实把三变元语境中的满足关系翻译回两变元语境。第一个事实是对原子的充分性。由 `prAtL-adequate`{.Agda}，该原子在长环境中的满足关系，就是 `e`{.Agda} 的[底层]{.gloss}集合等于有序对 `pr (p .fst) (z .fst)`{.Agda} 这一命题。对这个真值之间的等式作用 `⟨_⟩♯`{.Agda}，便得到底层类型之间的等式。
 <!--ja-->
-三つの補助的な事実が、三変数の文脈での充足を二変数の文脈へ翻訳する。第一は、環境 `(z ∷ e ∷ p ∷ [])`{.Agda} が `ρ`{.Agda} に沿って `(z ∷ p ∷ [])`{.Agda} と一致することである。位置 0 はどちらでも `z`{.Agda} であり、短い環境の位置 1 にある入力 `p`{.Agda} は、長い環境では位置 2 に見つかる。どちらの場合も計算によって成り立つ。
+二つの補助的な事実が、三変数の文脈での充足を二変数の文脈へ翻訳する。第一は対原子の妥当性である。`prAtL-adequate`{.Agda} により、長い環境でのこの原子の充足は、`e`{.Agda} の基礎集合が順序対 `pr (p .fst) (z .fst)`{.Agda} に等しいという命題である。この真理値の間の等式に `⟨_⟩♯`{.Agda} を適用すると、基礎型の間の等式が得られる。
 <!--/-->
 
 ```agda
     private
-      ag : (z e p : S) → Ren.Agrees ρ (z ∷ e ∷ p ∷ []) (z ∷ p ∷ [])
-      ag z e p zero       = refl
-      ag z e p (suc zero) = refl
-```
-
-<!--en-->
-The second fact is the adequacy of the pair atom. By `prAtL-adequate`{.Agda}, satisfaction of the atom in the long environment is the proposition that the underlying set of `e`{.Agda} is the ordered pair `pr (p .fst) (z .fst)`{.Agda}. Applying `⟨_⟩♯`{.Agda} to this equality of truth values gives an equality of the underlying types.
-<!--zh-->
-第二个事实是对原子的充分性。由 `prAtL-adequate`{.Agda}，该原子在长环境中的满足关系，就是 `e`{.Agda} 的[底层]{.gloss}集合等于有序对 `pr (p .fst) (z .fst)`{.Agda} 这一命题。对这个真值之间的等式作用 `⟨_⟩♯`{.Agda}，便得到底层类型之间的等式。
-<!--ja-->
-第二は対原子の妥当性である。`prAtL-adequate`{.Agda} により、長い環境でのこの原子の充足は、`e`{.Agda} の基礎集合が順序対 `pr (p .fst) (z .fst)`{.Agda} に等しいという命題である。この真理値の間の等式に `⟨_⟩♯`{.Agda} を適用すると、基礎型の間の等式が得られる。
-<!--/-->
-
-```agda
       at : (z e p : S)
          → ⟨ (z ∷ e ∷ p ∷ []) ⊨ prAtL (suc zero) (suc (suc zero)) zero ⟩♯
          ≡ (e .fst ≡ pr (p .fst) (z .fst))
@@ -143,17 +115,17 @@ The second fact is the adequacy of the pair atom. By `prAtL-adequate`{.Agda}, sa
 ```
 
 <!--en-->
-The third fact applies the renaming theorem `Ren.⊨-rename`{.Agda}. Because the two environments agree along `ρ`{.Agda}, satisfaction of `renameFo ρ φ`{.Agda} in the long environment equals satisfaction of `φ`{.Agda} in `(z ∷ p ∷ [])`{.Agda}, again as an equality of underlying types.
+The second fact is the corollary `Ren.⊨-skip`{.Agda} of the renaming theorem: satisfaction of `renameFo skip φ`{.Agda} in the long environment equals satisfaction of `φ`{.Agda} in `(z ∷ p ∷ [])`{.Agda}, again taken as an equality of underlying types.
 <!--zh-->
-第三个事实应用改名定理 `Ren.⊨-rename`{.Agda}。由于两个环境沿 `ρ`{.Agda} 相符，`renameFo ρ φ`{.Agda} 在长环境中的满足关系等于 `φ`{.Agda} 在 `(z ∷ p ∷ [])`{.Agda} 中的满足关系，同样是底层类型之间的等式。
+第二个事实是改名定理的推论 `Ren.⊨-skip`{.Agda}：`renameFo skip φ`{.Agda} 在长环境中的满足关系等于 `φ`{.Agda} 在 `(z ∷ p ∷ [])`{.Agda} 中的满足关系，同样取为底层类型之间的等式。
 <!--ja-->
-第三は改名定理 `Ren.⊨-rename`{.Agda} の適用である。二つの環境が `ρ`{.Agda} に沿って一致するので、`renameFo ρ φ`{.Agda} の長い環境での充足は `φ`{.Agda} の `(z ∷ p ∷ [])`{.Agda} での充足に等しく、これも基礎型の間の等式である。
+第二は改名定理の系 `Ren.⊨-skip`{.Agda} である。`renameFo skip φ`{.Agda} の長い環境での充足は `φ`{.Agda} の `(z ∷ p ∷ [])`{.Agda} での充足に等しく、これも基礎型の間の等式として使う。
 <!--/-->
 
 ```agda
       gr : (z e p : S)
-         → ⟨ (z ∷ e ∷ p ∷ []) ⊨ renameFo ρ φ ⟩♯ ≡ ⟨ (z ∷ p ∷ []) ⊨ φ ⟩♯
-      gr z e p = cong ⟨_⟩♯ (Ren.⊨-rename ρ φ (z ∷ e ∷ p ∷ []) (z ∷ p ∷ []) (ag z e p))
+         → ⟨ (z ∷ e ∷ p ∷ []) ⊨ renameFo skip φ ⟩♯ ≡ ⟨ (z ∷ p ∷ []) ⊨ φ ⟩♯
+      gr z e p = cong ⟨_⟩♯ (Ren.⊨-skip φ z e p [])
 ```
 
 <!--en-->

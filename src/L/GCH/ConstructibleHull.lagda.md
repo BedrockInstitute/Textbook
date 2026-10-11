@@ -43,7 +43,7 @@ open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ⊥̇ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
-open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
+open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
 open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
@@ -61,7 +61,7 @@ open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
 open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
 open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
-open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport )
+open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
 open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envS; Ix; envOver; module Recover )
@@ -77,7 +77,7 @@ open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; isPro
   renaming ( Tri to Tri∙; lt to tri-lt; eq to tri-eq; gt to tri-gt )
 open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( module Relation )
 open import L.GCH.OrderType {ℓ} nr Ω♯r
-  using ( Holds; Complete; Src; ValueIs; Correct; completeAt; complete-in; complete-out; valueAt
+  using ( Complete; Src; ValueIs; Correct; completeAt; complete-in; complete-out; valueAt
         ; value-in; value-out; correctAt; correct-in; correct-out )
 open import L.GCH.OmegaRecursion {ℓ} nr Ω♯r using ( module Iterate )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module HullStage; module Frame )
@@ -132,7 +132,7 @@ Two aliases name the structures in which formulas are read. The structure `𝒮�
 ```agda
 module CS = ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
 
-module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
+module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename; ⊨-skip )
 ```
 
 <!--en-->
@@ -167,31 +167,17 @@ private
 ```
 
 <!--en-->
-The formula `witFo`{.Agda}, defined later in the chapter, has two free variables: a candidate witness first and a set second. Two renamings of variable positions let it be used in environments of other shapes. **Construction** (`ρs`{.Agda}) The renaming `ρs`{.Agda} swaps the two positions. It serves where a variable bound by an existential quantifier takes position zero and the candidate moves to position one.
+The formula `witFo`{.Agda}, defined later in the chapter, has two free variables: a candidate witness first and a set second. Renamings of variable positions let it be used in environments of other shapes. In an environment with one extra position between the candidate and the set, the renaming `skip`{.Agda} of the chapter on variable renaming serves, with its reading `⊨-skip`{.Agda}. One more renaming is needed here. **Construction** (`ρs`{.Agda}) The renaming `ρs`{.Agda} swaps the two positions. It serves where a variable bound by an existential quantifier takes position zero and the candidate moves to position one.
 <!--zh-->
-公式 `witFo`{.Agda} 在本章后文中定义，它有两个自由变元：先是候选见证，后是一个集合。两个变元位置的改名使它可以用在其他形状的环境中。**构造** (`ρs`{.Agda}) 改名 `ρs`{.Agda} 交换两个位置。当存在量词所约束的变元占据位置零、候选见证移到位置一时，用到它。
+公式 `witFo`{.Agda} 在本章后文中定义，它有两个自由变元：先是候选见证，后是一个集合。变元位置的改名使它可以用在其他形状的环境中。当环境在候选见证与集合之间多出一个位置时，用变元改名一章的改名 `skip`{.Agda} 及其读法 `⊨-skip`{.Agda}。这里还需要另一个改名。**构造** (`ρs`{.Agda}) 改名 `ρs`{.Agda} 交换两个位置。当存在量词所约束的变元占据位置零、候选见证移到位置一时，用到它。
 <!--ja-->
-論理式 `witFo`{.Agda} は本章の後で定義され、二つの自由変数をもつ。最初が候補の証人で、次が集合である。変数位置の二つの改名により、これを別の形の環境で使えるようになる。**構成** (`ρs`{.Agda}) 改名 `ρs`{.Agda} は二つの位置を入れ替える。存在量化子に束縛された変数が位置 0 を占め、候補が位置 1 に移るときに使う。
+論理式 `witFo`{.Agda} は本章の後で定義され、二つの自由変数をもつ。最初が候補の証人で、次が集合である。変数位置の改名により、これを別の形の環境で使えるようになる。候補と集合の間に位置が一つ余分にある環境では、変数の改名の章の改名 `skip`{.Agda} とその読み `⊨-skip`{.Agda} を使う。ここではもう一つの改名が必要である。**構成** (`ρs`{.Agda}) 改名 `ρs`{.Agda} は二つの位置を入れ替える。存在量化子に束縛された変数が位置 0 を占め、候補が位置 1 に移るときに使う。
 <!--/-->
 
 ```agda
   ρs : Fin 2 → Fin 2
   ρs zero = suc zero
   ρs (suc zero) = zero
-```
-
-<!--en-->
-**Construction** (`ρf`{.Agda}) The renaming `ρf`{.Agda} keeps position zero and sends position one to position two. It serves in an environment with one extra position between the candidate and the set.
-<!--zh-->
-**构造** (`ρf`{.Agda}) 改名 `ρf`{.Agda} 保持位置零，并把位置一送到位置二。当环境在候选见证与集合之间多出一个位置时，用到它。
-<!--ja-->
-**構成** (`ρf`{.Agda}) 改名 `ρf`{.Agda} は位置 0 を保ち、位置 1 を位置 2 に送る。候補と集合の間に位置が一つ余分にある環境で使う。
-<!--/-->
-
-```agda
-  ρf : Fin 2 → Fin 3
-  ρf zero = zero
-  ρf (suc zero) = suc (suc zero)
 ```
 
 <!--en-->
@@ -206,20 +192,6 @@ The formula `witFo`{.Agda}, defined later in the chapter, has two free variables
   ags : (Z'' w : CS.S) → Ren.Agrees ρs (Z'' ∷ w ∷ []) (w ∷ Z'' ∷ [])
   ags Z'' w zero = refl
   ags Z'' w (suc zero) = refl
-```
-
-<!--en-->
-**Lemma** (`agf`{.Agda}) In the same way, the environments `w ∷ Z' ∷ Z ∷ []`{.Agda} and `w ∷ Z ∷ []`{.Agda} agree along `ρf`{.Agda}, and again both positions hold by `refl`{.Agda}.
-<!--zh-->
-**引理** (`agf`{.Agda}) 同样，环境 `w ∷ Z' ∷ Z ∷ []`{.Agda} 与 `w ∷ Z ∷ []`{.Agda} 沿 `ρf`{.Agda} 相符，两个位置同样由 `refl`{.Agda} 成立。
-<!--ja-->
-**補題** (`agf`{.Agda}) 同様に、環境 `w ∷ Z' ∷ Z ∷ []`{.Agda} と `w ∷ Z ∷ []`{.Agda} は `ρf`{.Agda} に沿って一致し、二つの位置はやはり `refl`{.Agda} で成り立つ。
-<!--/-->
-
-```agda
-  agf : (w Z' Z : CS.S) → Ren.Agrees ρf (w ∷ Z' ∷ Z ∷ []) (w ∷ Z ∷ [])
-  agf w Z' Z zero = refl
-  agf w Z' Z (suc zero) = refl
 ```
 
 <!--en-->
@@ -5197,21 +5169,21 @@ The membership in the bound is checked case by case. An element of `Z`{.Agda} li
 <!--en-->
 ### The formula that defines the step
 
-The record `StepPack`{.Agda} asks for a formula `ΦFo`{.Agda} that defines `Φ`{.Agda} inside `L`. It says that the second variable is exactly the set of the `w`{.Agda} that satisfy `bodyF`{.Agda}. **Construction** (`bodyF`{.Agda}) The formula `bodyF`{.Agda} has three variables, the candidate, the new set and `Z`{.Agda}. It says that the candidate belongs to `Z`{.Agda}, or equals `∅ʟ`{.Agda}, or satisfies `witFo`{.Agda} with `Z`{.Agda}. The renaming `ρf`{.Agda} moves `witFo`{.Agda} to this environment.
+The record `StepPack`{.Agda} asks for a formula `ΦFo`{.Agda} that defines `Φ`{.Agda} inside `L`. It says that the second variable is exactly the set of the `w`{.Agda} that satisfy `bodyF`{.Agda}. **Construction** (`bodyF`{.Agda}) The formula `bodyF`{.Agda} has three variables, the candidate, the new set and `Z`{.Agda}. It says that the candidate belongs to `Z`{.Agda}, or equals `∅ʟ`{.Agda}, or satisfies `witFo`{.Agda} with `Z`{.Agda}. The renaming `skip`{.Agda} moves `witFo`{.Agda} to this environment.
 <!--zh-->
 ### 定义步骤的公式
 
-记录 `StepPack`{.Agda} 要求一条在 `L` 内部定义 `Φ`{.Agda} 的公式 `ΦFo`{.Agda}。它说第二个变元恰是满足 `bodyF`{.Agda} 的 `w`{.Agda} 所成的集合。**构造** (`bodyF`{.Agda}) 公式 `bodyF`{.Agda} 有三个变元：候选元素、新集合与 `Z`{.Agda}。它说候选元素属于 `Z`{.Agda}，或等于 `∅ʟ`{.Agda}，或与 `Z`{.Agda} 满足 `witFo`{.Agda}。改名 `ρf`{.Agda} 把 `witFo`{.Agda} 移到这个环境。
+记录 `StepPack`{.Agda} 要求一条在 `L` 内部定义 `Φ`{.Agda} 的公式 `ΦFo`{.Agda}。它说第二个变元恰是满足 `bodyF`{.Agda} 的 `w`{.Agda} 所成的集合。**构造** (`bodyF`{.Agda}) 公式 `bodyF`{.Agda} 有三个变元：候选元素、新集合与 `Z`{.Agda}。它说候选元素属于 `Z`{.Agda}，或等于 `∅ʟ`{.Agda}，或与 `Z`{.Agda} 满足 `witFo`{.Agda}。改名 `skip`{.Agda} 把 `witFo`{.Agda} 移到这个环境。
 <!--ja-->
 ### 操作を定義する論理式
 
-レコード `StepPack`{.Agda} は、`L` の内部で `Φ`{.Agda} を定義する論理式 `ΦFo`{.Agda} を求める。これは、第二の変数がちょうど `bodyF`{.Agda} を充足する `w`{.Agda} の集合であることを述べる。**構成** (`bodyF`{.Agda}) 論理式 `bodyF`{.Agda} は三つの変数、すなわち候補、新しい集合、`Z`{.Agda} をもつ。これは、候補が `Z`{.Agda} に属するか、`∅ʟ`{.Agda} に等しいか、`Z`{.Agda} とともに `witFo`{.Agda} を充足することを述べる。改名 `ρf`{.Agda} が `witFo`{.Agda} をこの環境へ移す。
+レコード `StepPack`{.Agda} は、`L` の内部で `Φ`{.Agda} を定義する論理式 `ΦFo`{.Agda} を求める。これは、第二の変数がちょうど `bodyF`{.Agda} を充足する `w`{.Agda} の集合であることを述べる。**構成** (`bodyF`{.Agda}) 論理式 `bodyF`{.Agda} は三つの変数、すなわち候補、新しい集合、`Z`{.Agda} をもつ。これは、候補が `Z`{.Agda} に属するか、`∅ʟ`{.Agda} に等しいか、`Z`{.Agda} とともに `witFo`{.Agda} を充足することを述べる。改名 `skip`{.Agda} が `witFo`{.Agda} をこの環境へ移す。
 <!--/-->
 
 ```agda
     opaque
       bodyF : Formula CS.S 3
-      bodyF = (var i0 ∈̇ var i2) ∨̇ ((var i0 ≐ con ∅ʟ) ∨̇ renameFo ρf witFo)
+      bodyF = (var i0 ∈̇ var i2) ∨̇ ((var i0 ≐ con ∅ʟ) ∨̇ renameFo skip witFo)
 ```
 
 <!--en-->
@@ -5228,18 +5200,18 @@ The record `StepPack`{.Agda} asks for a formula `ΦFo`{.Agda} that defines `Φ`{
 ```
 
 <!--en-->
-**Lemma** (`rf`{.Agda}) The renamed `witFo`{.Agda} holds at `w ∷ Z' ∷ Z ∷ []`{.Agda} exactly when `witFo`{.Agda} holds at `w ∷ Z ∷ []`{.Agda}. This is `⊨-rename`{.Agda} with the agreement `agf`{.Agda}.
+**Lemma** (`rf`{.Agda}) The renamed `witFo`{.Agda} holds at `w ∷ Z' ∷ Z ∷ []`{.Agda} exactly when `witFo`{.Agda} holds at `w ∷ Z ∷ []`{.Agda}. This is the corollary `⊨-skip`{.Agda} of the renaming theorem.
 <!--zh-->
-**引理** (`rf`{.Agda}) 改名后的 `witFo`{.Agda} 在 `w ∷ Z' ∷ Z ∷ []`{.Agda} 处成立，当且仅当 `witFo`{.Agda} 在 `w ∷ Z ∷ []`{.Agda} 处成立。这就是带相符关系 `agf`{.Agda} 的 `⊨-rename`{.Agda}。
+**引理** (`rf`{.Agda}) 改名后的 `witFo`{.Agda} 在 `w ∷ Z' ∷ Z ∷ []`{.Agda} 处成立，当且仅当 `witFo`{.Agda} 在 `w ∷ Z ∷ []`{.Agda} 处成立。这就是改名定理的推论 `⊨-skip`{.Agda}。
 <!--ja-->
-**補題** (`rf`{.Agda}) 改名された `witFo`{.Agda} が `w ∷ Z' ∷ Z ∷ []`{.Agda} で成り立つのは、`witFo`{.Agda} が `w ∷ Z ∷ []`{.Agda} で成り立つときである。これは一致 `agf`{.Agda} を伴う `⊨-rename`{.Agda} である。
+**補題** (`rf`{.Agda}) 改名された `witFo`{.Agda} が `w ∷ Z' ∷ Z ∷ []`{.Agda} で成り立つのは、`witFo`{.Agda} が `w ∷ Z ∷ []`{.Agda} で成り立つときである。これは改名定理の系 `⊨-skip`{.Agda} である。
 <!--/-->
 
 ```agda
       private
         rf : (w Z' Z : CS.S)
-           → ⟨ (w ∷ Z' ∷ Z ∷ []) ⊨ renameFo ρf witFo ⟩♯ ≡ ⟨ (w ∷ Z ∷ []) ⊨ witFo ⟩♯
-        rf w Z' Z = cong ⟨_⟩♯ (Ren.⊨-rename ρf witFo (w ∷ Z' ∷ Z ∷ []) (w ∷ Z ∷ []) (agf w Z' Z))
+           → ⟨ (w ∷ Z' ∷ Z ∷ []) ⊨ renameFo skip witFo ⟩♯ ≡ ⟨ (w ∷ Z ∷ []) ⊨ witFo ⟩♯
+        rf w Z' Z = cong ⟨_⟩♯ (Ren.⊨-skip witFo w Z' Z [])
 ```
 
 <!--en-->
@@ -5596,31 +5568,29 @@ module Condense′ (lam : S) (ordλ : IsOrd lam)
 <div class="submodule-fold-content">
 
 <!--en-->
-The closure step `pack`{.Agda} of `Build`{.Agda} and its operation `Φ`{.Agda} come from `Telescope`{.Agda}, together with the record type `StepPack`{.Agda}. The iteration `HullIter`{.Agda} is instantiated at the constructibility of `X`{.Agda} and at this step.
+The closure step `pack`{.Agda} comes from the module `Build`{.Agda} of `Telescope`{.Agda}. The iteration `HullIter`{.Agda} is instantiated at the constructibility of `X`{.Agda} and at this step.
 <!--zh-->
-`Build`{.Agda} 的闭包步骤 `pack`{.Agda} 及其运算 `Φ`{.Agda} 来自 `Telescope`{.Agda}，记录类型 `StepPack`{.Agda} 也是。迭代 `HullIter`{.Agda} 在 `X`{.Agda} 的可构造性与这个步骤上实例化。
+闭包步骤 `pack`{.Agda} 来自 `Telescope`{.Agda} 的模块 `Build`{.Agda}。迭代 `HullIter`{.Agda} 在 `X`{.Agda} 的可构造性与这个步骤上实例化。
 <!--ja-->
-`Build`{.Agda} の閉包の一ステップ `pack`{.Agda} とその演算 `Φ`{.Agda} は、レコード型 `StepPack`{.Agda} とともに `Telescope`{.Agda} から来る。反復 `HullIter`{.Agda} は `X`{.Agda} の構成可能性とこの操作で具体化される。
+閉包の一ステップ `pack`{.Agda} は `Telescope`{.Agda} のモジュール `Build`{.Agda} から来る。反復 `HullIter`{.Agda} は `X`{.Agda} の構成可能性とこの操作で具体化される。
 <!--/-->
 
 ```agda
-  module T = Telescope lam ordλ succλ X X⊆L ∅∈λ using ( Code; val; Reads; module StepPack )
-  module TB = Telescope.Build lam ordλ succλ X X⊆L ∅∈λ using ( pack; Φ )
+  module TB = Telescope.Build lam ordλ succλ X X⊆L ∅∈λ using ( pack )
   module HI = Telescope.HullIter lam ordλ succλ X X⊆L ∅∈λ X-isL TB.pack
-    using ( hullL; hullL-spec; hullStep; hullStep-suc; hullStep-in; hullStep⊆Hull; depth; M-isL )
+    using ( hullL; hullL-spec; hullStep; M-isL )
 ```
 
 <!--en-->
-The hull, its inclusion in the stage, and the image of its collapse are opened, and `Discharge`{.Agda} is instantiated at the constructibility `M-isL`{.Agda} that the iteration proved.
+The hull and the image of its collapse are opened, and `Discharge`{.Agda} is instantiated at the constructibility `M-isL`{.Agda} that the iteration proved.
 <!--zh-->
-壳、它在[层]{.term-ref #stage}中的包含以及它的塌缩像在此打开，`Discharge`{.Agda} 在迭代所证的可构造性 `M-isL`{.Agda} 上实例化。
+壳以及它的塌缩像在此打开，`Discharge`{.Agda} 在迭代所证的可构造性 `M-isL`{.Agda} 上实例化。
 <!--ja-->
-包、それが段階に含まれること、その崩壊の像を開き、`Discharge`{.Agda} を、反復が証明した構成可能性 `M-isL`{.Agda} で具体化する。
+包とその崩壊の像を開き、`Discharge`{.Agda} を、反復が証明した構成可能性 `M-isL`{.Agda} で具体化する。
 <!--/-->
 
 ```agda
   module HS = HullStage lam ordλ succλ X X⊆L ∅∈λ using ( M )
-  module HSH = HullStage.H lam ordλ succλ X X⊆L ∅∈λ using ( Hull⊆L )
   module HSC = HullStage.C lam ordλ succλ X X⊆L ∅∈λ using ( πX )
   module D = Discharge lam ordλ succλ X X⊆L ∅∈λ HI.M-isL using ( pixL )
 ```
@@ -5662,19 +5632,6 @@ The results of the iteration are restated in terms of the hull `M`{.Agda} of the
 ```agda
   hullStep : ℕ → CS.S
   hullStep = HI.hullStep
-```
-
-<!--en-->
-**Lemma** (`hullStep⊆Hull`{.Agda}) Every element of every iterate belongs to the hull `M`{.Agda}.
-<!--zh-->
-**引理** (`hullStep⊆Hull`{.Agda}) 每次迭代的每个元素都属于壳 `M`{.Agda}。
-<!--ja-->
-**補題** (`hullStep⊆Hull`{.Agda}) どの反復のどの要素も包 `M`{.Agda} に属する。
-<!--/-->
-
-```agda
-  hullStep⊆Hull : (n : ℕ) (z : S) → z ∈ᵗ (hullStep n) .fst → z ∈ᵗ HS.M
-  hullStep⊆Hull = HI.hullStep⊆Hull
 ```
 
 <!--en-->

@@ -1756,6 +1756,19 @@ Two functions convert between the data and the satisfaction. The function `cond-
 ```
 
 <!--en-->
+**Lemma** (`limitPair-fst`{.Agda}) For `u`{.Agda} and `v`{.Agda} in the limit stage, the underlying set of the internal pair `prS (limitEl u) (limitEl v)`{.Agda} is the pair of `u .fst`{.Agda} and `v .fst`{.Agda}. It follows from `prS-fst`{.Agda}, `limitEl-fst`{.Agda} and the congruence of `pr`{.Agda}. The two proofs below read the internal pair through this equation.
+<!--zh-->
+**引理** (`limitPair-fst`{.Agda}) 对极限[层]{.term-ref #stage}中的 `u`{.Agda} 与 `v`{.Agda}，内部有序对 `prS (limitEl u) (limitEl v)`{.Agda} 的[底层]{.gloss}集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。它由 `prS-fst`{.Agda}、`limitEl-fst`{.Agda} 以及 `pr`{.Agda} 的同余性得到。下面两个证明都通过这个等式读取内部有序对。
+<!--ja-->
+**補題** (`limitPair-fst`{.Agda}) 極限段階の `u`{.Agda} と `v`{.Agda} について、内部の順序対 `prS (limitEl u) (limitEl v)`{.Agda} の基礎集合は `u .fst`{.Agda} と `v .fst`{.Agda} の順序対である。これは `prS-fst`{.Agda}、`limitEl-fst`{.Agda} と `pr`{.Agda} の合同性から従う。以下の二つの証明は、この等式を通して内部の順序対を読む。
+<!--/-->
+
+```agda
+    limitPair-fst : (u v : Limit) → (prS (limitEl u) (limitEl v)) .fst ≡ pr (u .fst) (v .fst)
+    limitPair-fst u v = prS-fst (limitEl u) (limitEl v) ∙ cong₂ pr (limitEl-fst u) (limitEl-fst v)
+```
+
+<!--en-->
 **Lemma** (`codeOrder-fill`{.Agda}) If `u ≺ˡ v`{.Agda}, then the ordered pair of `u .fst`{.Agda} and `v .fst`{.Agda} belongs to `codeOrder`{.Agda}.
 <!--zh-->
 **引理** (`codeOrder-fill`{.Agda}) 如果 `u ≺ˡ v`{.Agda}，则 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对属于 `codeOrder`{.Agda}。
@@ -1783,30 +1796,16 @@ Two functions convert between the data and the satisfaction. The function `cond-
 ```
 
 <!--en-->
-Let `p` be the internal pair `prS (limitEl u) (limitEl v)`{.Agda}. By `prS-fst`{.Agda}, `limitEl-fst`{.Agda} and the congruence of `pr`{.Agda}, the equation `qz` says that its underlying set is the pair of `u .fst`{.Agda} and `v .fst`{.Agda}.
+Let `p` be the internal pair `prS (limitEl u) (limitEl v)`{.Agda}. It belongs to the container, because `pairsBound`{.Agda} puts the pair of `u` and `v` there, and `limitPair-fst`{.Agda} is used in the reverse direction.
 <!--zh-->
-设 `p` 是内部有序对 `prS (limitEl u) (limitEl v)`{.Agda}。由 `prS-fst`{.Agda}、`limitEl-fst`{.Agda} 以及 `pr`{.Agda} 的同余性，等式 `qz` 说它的[底层]{.gloss}集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。
+设 `p` 是内部有序对 `prS (limitEl u) (limitEl v)`{.Agda}。它属于容器，因为 `pairsBound`{.Agda} 把 `u` 与 `v` 的有序对放在那里，并且 `limitPair-fst`{.Agda} 反向使用。
 <!--ja-->
-`p` を内部の順序対 `prS (limitEl u) (limitEl v)`{.Agda} とする。`prS-fst`{.Agda}、`limitEl-fst`{.Agda} と `pr`{.Agda} の合同性により、等式 `qz` は、その基礎集合が `u .fst`{.Agda} と `v .fst`{.Agda} の順序対であることを述べる。
-<!--/-->
-
-```agda
-    qz : (prS (limitEl u) (limitEl v)) .fst ≡ pr (u .fst) (v .fst)
-    qz = prS-fst (limitEl u) (limitEl v)
-       ∙ cong₂ pr (limitEl-fst u) (limitEl-fst v)
-```
-
-<!--en-->
-The pair `p` belongs to the container, because `pairsBound`{.Agda} puts the pair of `u` and `v` there, and `qz` is used in the reverse direction.
-<!--zh-->
-`p` 属于容器，因为 `pairsBound`{.Agda} 把 `u` 与 `v` 的有序对放在那里，并且 `qz` 反向使用。
-<!--ja-->
-`p` は容器に属する。`pairsBound`{.Agda} が `u` と `v` の順序対をそこに入れており、`qz` を逆向きに使うからである。
+`p` を内部の順序対 `prS (limitEl u) (limitEl v)`{.Agda} とする。`p` は容器に属する。`pairsBound`{.Agda} が `u` と `v` の順序対をそこに入れており、`limitPair-fst`{.Agda} を逆向きに使うからである。
 <!--/-->
 
 ```agda
     inBound : (prS (limitEl u) (limitEl v)) .fst ∈ᵗ (pairsBound .fst) .fst
-    inBound = subst (λ t → t ∈ᵗ (pairsBound .fst) .fst) (sym qz)
+    inBound = subst (λ t → t ∈ᵗ (pairsBound .fst) .fst) (sym (limitPair-fst u v))
       (pairsBound .snd u v)
 ```
 
@@ -1869,15 +1868,15 @@ With both first-appearance stages at hand, the membership in `codeOrder`{.Agda} 
 ```
 
 <!--en-->
-By `codeOrder-mem`{.Agda}, the membership of `p` in `codeOrder`{.Agda} is the conjunction of two facts. The first is its membership in the container, `inBound`. The second is the satisfaction of `Cond₀`{.Agda}, which `cond-in`{.Agda} builds from the witnesses `limitEl u` and `limitEl v`, the pair clause `hpr` and the order clause `hord`. Transport along `qz` then replaces `p` by the pair of `u .fst`{.Agda} and `v .fst`{.Agda}.
+By `codeOrder-mem`{.Agda}, the membership of `p` in `codeOrder`{.Agda} is the conjunction of two facts. The first is its membership in the container, `inBound`. The second is the satisfaction of `Cond₀`{.Agda}, which `cond-in`{.Agda} builds from the witnesses `limitEl u` and `limitEl v`, the pair clause `hpr` and the order clause `hord`. Transport along `limitPair-fst`{.Agda} then replaces `p` by the pair of `u .fst`{.Agda} and `v .fst`{.Agda}.
 <!--zh-->
-由 `codeOrder-mem`{.Agda}，`p` 属于 `codeOrder`{.Agda} 是两个事实的合取。第一个是它属于容器，即 `inBound`。第二个是 `Cond₀`{.Agda} 的满足，由 `cond-in`{.Agda} 以见证 `limitEl u` 与 `limitEl v`、对子句 `hpr` 和序子句 `hord` 构造。再沿 `qz` 搬运，就把 `p` 换成 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。
+由 `codeOrder-mem`{.Agda}，`p` 属于 `codeOrder`{.Agda} 是两个事实的合取。第一个是它属于容器，即 `inBound`。第二个是 `Cond₀`{.Agda} 的满足，由 `cond-in`{.Agda} 以见证 `limitEl u` 与 `limitEl v`、对子句 `hpr` 和序子句 `hord` 构造。再沿 `limitPair-fst`{.Agda} 搬运，就把 `p` 换成 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。
 <!--ja-->
-`codeOrder-mem`{.Agda} により、`p` が `codeOrder`{.Agda} に属することは二つの事実の論理積である。第一は容器への所属 `inBound` である。第二は `Cond₀`{.Agda} の充足であり、証人 `limitEl u` と `limitEl v`、対の節 `hpr`、順序の節 `hord` から `cond-in`{.Agda} が作る。続いて `qz` に沿って運ぶと、`p` が `u .fst`{.Agda} と `v .fst`{.Agda} の順序対に置き換わる。
+`codeOrder-mem`{.Agda} により、`p` が `codeOrder`{.Agda} に属することは二つの事実の論理積である。第一は容器への所属 `inBound` である。第二は `Cond₀`{.Agda} の充足であり、証人 `limitEl u` と `limitEl v`、対の節 `hpr`、順序の節 `hord` から `cond-in`{.Agda} が作る。続いて `limitPair-fst`{.Agda} に沿って運ぶと、`p` が `u .fst`{.Agda} と `v .fst`{.Agda} の順序対に置き換わる。
 <!--/-->
 
 ```agda
-      subst (λ t → t ∈ᵗ codeOrder .fst) qz
+      subst (λ t → t ∈ᵗ codeOrder .fst) (limitPair-fst u v)
         (subst ⟨_⟩♯ (sym (codeOrder-mem (prS (limitEl u) (limitEl v))))
           (inBound , cond-in (prS (limitEl u) (limitEl v))
                        (limitEl u) (limitEl v) (hpr , hord ku kv lu lv)))
@@ -1926,30 +1925,16 @@ The function `atU` obtains the first-appearance stage of `u` and then, by `recΩ
 ```
 
 <!--en-->
-The equation `qz` is the same as in the previous proof: the underlying set of `p` is the pair of `u .fst`{.Agda} and `v .fst`{.Agda}.
+The hypothesis `h` is about the pair of `u .fst`{.Agda} and `v .fst`{.Agda}. Transported along the reversed `limitPair-fst`{.Agda}, it is the membership of `p` in `codeOrder`{.Agda}, which the name `inSet` records.
 <!--zh-->
-等式 `qz` 与上一个证明中的相同：`p` 的[底层]{.gloss}集合是 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对。
+假设 `h` 是关于 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对的。沿反向的 `limitPair-fst`{.Agda} 搬运，它就是 `p` 属于 `codeOrder`{.Agda}，名字 `inSet` 记录了这一点。
 <!--ja-->
-等式 `qz` は前の証明のものと同じである。`p` の基礎集合は `u .fst`{.Agda} と `v .fst`{.Agda} の順序対である。
-<!--/-->
-
-```agda
-    qz : (prS (limitEl u) (limitEl v)) .fst ≡ pr (u .fst) (v .fst)
-    qz = prS-fst (limitEl u) (limitEl v)
-       ∙ cong₂ pr (limitEl-fst u) (limitEl-fst v)
-```
-
-<!--en-->
-The hypothesis `h` is about the pair of `u .fst`{.Agda} and `v .fst`{.Agda}. Transported along the reversed `qz`, it is the membership of `p` in `codeOrder`{.Agda}, which the name `inSet` records.
-<!--zh-->
-假设 `h` 是关于 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对的。沿反向的 `qz` 搬运，它就是 `p` 属于 `codeOrder`{.Agda}，名字 `inSet` 记录了这一点。
-<!--ja-->
-仮定 `h` は `u .fst`{.Agda} と `v .fst`{.Agda} の順序対についてのものである。逆向きの `qz` に沿って運ぶと、`p` が `codeOrder`{.Agda} に属するという主張になり、名前 `inSet` がそれを記録する。
+仮定 `h` は `u .fst`{.Agda} と `v .fst`{.Agda} の順序対についてのものである。逆向きの `limitPair-fst`{.Agda} に沿って運ぶと、`p` が `codeOrder`{.Agda} に属するという主張になり、名前 `inSet` がそれを記録する。
 <!--/-->
 
 ```agda
     inSet : (prS (limitEl u) (limitEl v)) .fst ∈ᵗ codeOrder .fst
-    inSet = subst (λ t → t ∈ᵗ codeOrder .fst) (sym qz) h
+    inSet = subst (λ t → t ∈ᵗ codeOrder .fst) (sym (limitPair-fst u v)) h
 ```
 
 <!--en-->
@@ -1994,16 +1979,16 @@ The last line closes the two uses of `recL`{.Agda} with the first-appearance sta
 ```
 
 <!--en-->
-The equations come from the pair clause. The adequacy theorem `prAtL-adequate`{.Agda} turns `hpr` into the equation that `p` has the pair of `c .fst`{.Agda} and `d .fst`{.Agda} as underlying set. Composing it with the reversed `qz` gives that the pair of `u .fst`{.Agda} and `v .fst`{.Agda} equals the pair of `c .fst`{.Agda} and `d .fst`{.Agda}.
+The equations come from the pair clause. The adequacy theorem `prAtL-adequate`{.Agda} turns `hpr` into the equation that `p` has the pair of `c .fst`{.Agda} and `d .fst`{.Agda} as underlying set. Composing it with the reversed `limitPair-fst`{.Agda} gives that the pair of `u .fst`{.Agda} and `v .fst`{.Agda} equals the pair of `c .fst`{.Agda} and `d .fst`{.Agda}.
 <!--zh-->
-这些等式来自对子句。充分性定理 `prAtL-adequate`{.Agda} 把 `hpr` 化为等式：`p` 的[底层]{.gloss}集合是 `c .fst`{.Agda} 与 `d .fst`{.Agda} 的有序对。把它与反向的 `qz` 复合，得到 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对等于 `c .fst`{.Agda} 与 `d .fst`{.Agda} 的有序对。
+这些等式来自对子句。充分性定理 `prAtL-adequate`{.Agda} 把 `hpr` 化为等式：`p` 的[底层]{.gloss}集合是 `c .fst`{.Agda} 与 `d .fst`{.Agda} 的有序对。把它与反向的 `limitPair-fst`{.Agda} 复合，得到 `u .fst`{.Agda} 与 `v .fst`{.Agda} 的有序对等于 `c .fst`{.Agda} 与 `d .fst`{.Agda} 的有序对。
 <!--ja-->
-これらの等式は対の節から来る。妥当性定理 `prAtL-adequate`{.Agda} は `hpr` を、`p` の基礎集合が `c .fst`{.Agda} と `d .fst`{.Agda} の順序対であるという等式にする。それを逆向きの `qz` と合成すると、`u .fst`{.Agda} と `v .fst`{.Agda} の順序対が `c .fst`{.Agda} と `d .fst`{.Agda} の順序対に等しいことが得られる。
+これらの等式は対の節から来る。妥当性定理 `prAtL-adequate`{.Agda} は `hpr` を、`p` の基礎集合が `c .fst`{.Agda} と `d .fst`{.Agda} の順序対であるという等式にする。それを逆向きの `limitPair-fst`{.Agda} と合成すると、`u .fst`{.Agda} と `v .fst`{.Agda} の順序対が `c .fst`{.Agda} と `d .fst`{.Agda} の順序対に等しいことが得られる。
 <!--/-->
 
 ```agda
       qcd : pr (u .fst) (v .fst) ≡ pr (c .fst) (d .fst)
-      qcd = sym qz
+      qcd = sym (limitPair-fst u v)
         ∙ subst ⟨_⟩♯ (prAtL-adequate (sh2 zero) (suc zero) zero
             (d ∷ c ∷ prS (limitEl u) (limitEl v) ∷ [])) hpr
 ```

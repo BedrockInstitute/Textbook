@@ -58,7 +58,7 @@ open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡; isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Coding.Model {ℓ} Ω♯r
-  using ( prʟ; prʟ-fst; svAt; svAt-in; svAt-out; domAt; domAt-in; domAt-out
+  using ( prʟ; prʟ-fst; svAt; svAt-in; svAt-out; domAt; domAt-in; domAt-out; Holds
         ; domAt-intro; appAt; appAt-adequate; envOverAt; envOverAt-transport )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; i0; i1; i2; i5; i6 )
 open import L.Coding.Injection {ℓ} Ω♯r
@@ -83,7 +83,7 @@ open import L.GCH.FiniteSequenceCoding {ℓ} nr Ω♯r using ( seqL; seqL-in; se
 open import L.Ordinal.SquareLaw {ℓ} Ω♯r using ( module FiniteBase )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r
   using ( Tally; StageOrder; stageOrder; finiteStage )  -- lint-agda: keep (StageOrder used as the projection qualifier)
-open import L.GCH.OrderType {ℓ} nr Ω♯r using ( Holds; module Code )
+open import L.GCH.OrderType {ℓ} nr Ω♯r using ( module Code )
 ```
 
 <!--en-->

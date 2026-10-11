@@ -196,15 +196,15 @@ The projection `fsts`{.Agda} sends an inner environment to the outer one by proj
 ```
 
 <!--en-->
-Four small lemmas connect the term evaluation on the two sides.
+Four small lemmas connect the term evaluation on the two sides. One of them, that a weakened term ignores the new variable, is the lemma `ev-wk`{.Agda} of the chapter on structures, which the outer hyperdoctrine provides as `HV.ev-wk`{.Agda}. The other three are proved here.
 
 **Lemma** (`tm-fst`{.Agda}) A constant evaluates to its own first projection on both sides, and a variable is a lookup in both worlds, so the outer value of a term at the projected environment is the first projection of its inner value. Both cases hold by `refl`{.Agda}.
 <!--zh-->
-四条小引理连接两侧的词项求值。
+四条小引理连接两侧的词项求值。其中一条说弱化后的项不理会新变元，它就是结构一章的引理 `ev-wk`{.Agda}，外层语境谓词预层以 `HV.ev-wk`{.Agda} 提供它。其余三条在这里证明。
 
 **引理** (`tm-fst`{.Agda}) 常元在两侧都取自己的第一投影为值，变元在两个世界都只是一次查表，所以词项在投影后环境处的外层取值，就是它内层取值的第一投影。两种情形都由 `refl`{.Agda} 成立。
 <!--ja-->
-四つの小さな補題が両側の項の評価を結ぶ。
+四つの小さな補題が両側の項の評価を結ぶ。そのうち、弱めた項が新しい変数を無視するという一つは構造の章の補題 `ev-wk`{.Agda} であり、外側のハイパードクトリンが `HV.ev-wk`{.Agda} として与える。残りの三つをここで証明する。
 
 **補題** (`tm-fst`{.Agda}) 定数はどちらの側でも自分の第一射影を値とし、変数はどちらの世界でも一回の参照にすぎない。したがって、項の射影後の環境での外側の値は、その内側の値の第一射影である。どちらの場合も `refl`{.Agda} で成り立つ。
 <!--/-->
@@ -213,20 +213,6 @@ Four small lemmas connect the term evaluation on the two sides.
     tm-fst : ∀ {n} (t : Term SM n) (δ : HM.Env n) → HV.⟦ t ⟧ₜ (fsts δ) ≡ HM.⟦ t ⟧ₜ δ .fst
     tm-fst (con c) δ = refl
     tm-fst (var i) δ = refl
-```
-
-<!--en-->
-**Lemma** (`wk-ev`{.Agda}) A weakened term ignores the new variable: its outer value in an extended environment is the value of the original term in the old environment. Both cases hold by `refl`{.Agda}.
-<!--zh-->
-**引理** (`wk-ev`{.Agda}) 弱化后的项不理会新变元：它在扩展环境中的外层取值，就是原来的项在旧环境中的取值。两种情形都由 `refl`{.Agda} 成立。
-<!--ja-->
-**補題** (`wk-ev`{.Agda}) 弱めた項は新しい変数を無視する。拡張した環境でのその外側の値は、元の項の古い環境での値である。どちらの場合も `refl`{.Agda} で成り立つ。
-<!--/-->
-
-```agda
-    wk-ev : ∀ {n} (t : Term SM n) (x : S) (ρ : HV.Env n) → HV.⟦ wkₜ t ⟧ₜ (HV.cons x ρ) ≡ HV.⟦ t ⟧ₜ ρ
-    wk-ev (con c) x ρ = refl
-    wk-ev (var i) x ρ = refl
 ```
 
 <!--en-->
@@ -243,17 +229,17 @@ Four small lemmas connect the term evaluation on the two sides.
 ```
 
 <!--en-->
-**Lemma** (`inM`{.Agda}) The fourth lemma is where transitivity enters. If `x`{.Agda} is a member of the outer value of the weakened bound `t`{.Agda} in the extended environment, then `x`{.Agda} lies in `M`{.Agda}. By `wk-ev`{.Agda} and `tm-fst`{.Agda} that value is the first projection of an inner element, which lies in `M`{.Agda}, and `trans`{.Agda} carries membership from the bound to its member.
+**Lemma** (`inM`{.Agda}) The fourth lemma is where transitivity enters. If `x`{.Agda} is a member of the outer value of the weakened bound `t`{.Agda} in the extended environment, then `x`{.Agda} lies in `M`{.Agda}. By `HV.ev-wk`{.Agda} and `tm-fst`{.Agda} that value is the first projection of an inner element, which lies in `M`{.Agda}, and `trans`{.Agda} carries membership from the bound to its member.
 <!--zh-->
-**引理** (`inM`{.Agda}) 第四条引理是传递性进入之处。若 `x`{.Agda} 属于弱化后的界 `t`{.Agda} 在扩展环境中的外层取值，则 `x`{.Agda} 属于 `M`{.Agda}。由 `wk-ev`{.Agda} 与 `tm-fst`{.Agda}，这个取值是某个内层元素的第一投影，而该元素属于 `M`{.Agda}；`trans`{.Agda} 再把属于关系从界传到它的元素。
+**引理** (`inM`{.Agda}) 第四条引理是传递性进入之处。若 `x`{.Agda} 属于弱化后的界 `t`{.Agda} 在扩展环境中的外层取值，则 `x`{.Agda} 属于 `M`{.Agda}。由 `HV.ev-wk`{.Agda} 与 `tm-fst`{.Agda}，这个取值是某个内层元素的第一投影，而该元素属于 `M`{.Agda}；`trans`{.Agda} 再把属于关系从界传到它的元素。
 <!--ja-->
-**補題** (`inM`{.Agda}) 四つ目の補題が推移性の入る箇所である。`x`{.Agda} が弱めた界 `t`{.Agda} の拡張した環境での外側の値の要素であれば、`x`{.Agda} は `M`{.Agda} に属する。`wk-ev`{.Agda} と `tm-fst`{.Agda} により、この値はある内側の要素の第一射影であり、その要素が `M`{.Agda} に属する。そして `trans`{.Agda} が所属を界からその要素へ運ぶ。
+**補題** (`inM`{.Agda}) 四つ目の補題が推移性の入る箇所である。`x`{.Agda} が弱めた界 `t`{.Agda} の拡張した環境での外側の値の要素であれば、`x`{.Agda} は `M`{.Agda} に属する。`HV.ev-wk`{.Agda} と `tm-fst`{.Agda} により、この値はある内側の要素の第一射影であり、その要素が `M`{.Agda} に属する。そして `trans`{.Agda} が所属を界からその要素へ運ぶ。
 <!--/-->
 
 ```agda
     inM : ∀ {n} (t : Term SM n) (δ : HM.Env n) (x : S)
         → ⟨ x ∈ˢ HV.⟦ wkₜ t ⟧ₜ (HV.cons x (fsts δ)) ⟩♯ → x ∈ᶜ M
-    inM t δ x hx = trans (subst (λ s → ⟨ x ∈ˢ s ⟩♯) (wk-ev t x (fsts δ) ∙ tm-fst t δ) hx)
+    inM t δ x hx = trans (subst (λ s → ⟨ x ∈ˢ s ⟩♯) (HV.ev-wk t x (fsts δ) ∙ tm-fst t δ) hx)
                          (HM.⟦ t ⟧ₜ δ .snd)
 ```
 

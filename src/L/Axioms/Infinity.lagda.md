@@ -42,22 +42,22 @@ open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 <!--en-->
 ## Collecting the numerals
 
-The preceding chapter produced the numerals of `L` one at a time, each as a constructible set. The axiom of infinity asks for more: a single set whose members are exactly these numerals. The hierarchy already has such a set, `ω`{.Agda}, so the task is to show that `ω`{.Agda} is constructible and that its members, read in `L`, are the numerals of `L`. We open the structure of `L`, the connectives of null propositions and the type `SetOf`{.Agda} of sets that realize a given class.
+The preceding chapter produced the numerals of `L` one at a time, each as a constructible set. The axiom of infinity asks for more: a single set whose members are exactly these numerals. The hierarchy already has such a set, `ω`{.Agda}, so the task is to show that `ω`{.Agda} is constructible and that its members, read in `L`, are the numerals of `L`. We open the structure of `L`, the connectives of null propositions, and the named axiom `Infinity`{.Agda}, which asks that the class of the numerals of a chain be realized by a unique set.
 <!--zh-->
 ## 收集数码
 
-上一章逐个产生了 `L` 的数码，每个都是可构造集合。无穷公理要求更多：存在一个集合，其成员恰是这些数码。[层级]{.term-ref #hierarchy}中已经有这样的集合 `ω`{.Agda}，所以任务是证明 `ω`{.Agda} 是可构造的，并证明它的成员在 `L` 中读出时就是 `L` 的数码。我们打开 `L` 的结构、零化命题的联结词，以及给定类的实现集合所属的类型 `SetOf`{.Agda}。
+上一章逐个产生了 `L` 的数码，每个都是可构造集合。无穷公理要求更多：存在一个集合，其成员恰是这些数码。[层级]{.term-ref #hierarchy}中已经有这样的集合 `ω`{.Agda}，所以任务是证明 `ω`{.Agda} 是可构造的，并证明它的成员在 `L` 中读出时就是 `L` 的数码。我们打开 `L` 的结构、零化命题的联结词，以及具名公理 `Infinity`{.Agda}：它要求一条链的数码所成的类由唯一的集合实现。
 <!--ja-->
 ## 数項を集める
 
-前章は `L` の数項を一つずつ、それぞれ構成可能集合として作った。無限公理が求めるのはそれ以上である。成員がちょうどこれらの数項であるような一つの集合が要る。階層にはすでにそのような集合 `ω`{.Agda} があるので、課題は、`ω`{.Agda} が構成可能であること、およびその成員を `L` で読むと `L` の数項になることを示すことである。`L` の構造、零化命題の結合子、与えられたクラスを実現する集合の型 `SetOf`{.Agda} を開く。
+前章は `L` の数項を一つずつ、それぞれ構成可能集合として作った。無限公理が求めるのはそれ以上である。成員がちょうどこれらの数項であるような一つの集合が要る。階層にはすでにそのような集合 `ω`{.Agda} があるので、課題は、`ω`{.Agda} が構成可能であること、およびその成員を `L` で読むと `L` の数項になることを示すことである。`L` の構造、零化命題の結合子、名前つきの公理 `Infinity`{.Agda} を開く。`Infinity`{.Agda} は、列の数項からなるクラスがただ一つの集合で実現されることを求める。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ
 open Connectives {ℓ}
 module ModelL = FOL.ZFModel 𝒮ʟ
-open ModelL using ( SetOf )
+open ModelL using ( Infinity )
 ```
 
 <!--en-->
@@ -170,6 +170,6 @@ The pair `ωʟ`{.Agda} with `ω-specL`{.Agda} realizes the class `isNumeralL`{.A
 <!--/-->
 
 ```agda
-hasInfinityL : isContr (SetOf isNumeralL)
+hasInfinityL : Infinity numeralL
 hasInfinityL = uniqueL isNumeralL (ωʟ , ω-specL)
 ```
