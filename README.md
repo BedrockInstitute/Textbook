@@ -48,9 +48,9 @@ language, the cumulative hierarchy, `L`, and the dual-semantics machinery. And i
 commits from line one to the host-language-maximalist approach described below.
 Getting it right calibrated the infrastructure everything else will stand on.
 
-As of 2026-10-11: **26,975 nonblank Agda code lines · 123.35 s fresh project typecheck (Cubical cache retained) · 1.68 GiB peak RSS.**
+As of 2026-10-11: **26,921 nonblank Agda code lines · 127.73 s fresh project typecheck (Cubical cache retained) · 1.49 GiB peak RSS.**
 
-As of 2026-10-11, the source dependency graph has 123 chapters, 1,693 unique direct imports, 231 transitively reduced edges and a longest chain of 33 modules, before website hub/preview filtering.
+As of 2026-10-11, the source dependency graph has 123 chapters, 1,692 unique direct imports, 231 transitively reduced edges and a longest chain of 33 modules, before website hub/preview filtering.
 
 These are dated measurements, not a benchmark or verification result for the
 current checkout. Use `make typecheck-cold` and the source metrics command in the
