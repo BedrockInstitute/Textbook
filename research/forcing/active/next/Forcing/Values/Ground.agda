@@ -8,6 +8,7 @@ module Forcing.Values.Ground {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ �
 
 open import FOL.ZFStructure using ( sheafTruth )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
+open import Base.Resizing using ( NullResizing )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
@@ -15,12 +16,14 @@ open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Generic 𝒮 using ( Positive; positiveFormula; positiveFormula-reading )
-open import Forcing.BooleanAlgebra 𝒮 using ( Pt )
+open import Forcing.BooleanAlgebra 𝒮 using ( Pt; _≤ᴮ_ )
 open import Forcing.Doctrine.Frame using ( Env )
 import Forcing.Logic
 import Forcing.Values
 import Forcing.Doctrine.Regular
 import Forcing.RegularOpen
+import Forcing.RegularOpenCompletion
+import Forcing.Truth
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open Connectives {ℓ} {ℓ-suc ℓ}
@@ -94,3 +97,20 @@ module AtOrder
       ; code-adm = λ u → ∣ var zero ∈̇ con (fst u) , (λ σ c → Ω♯⁺≡ (λ h → h) (λ h → h)) ∣₁ ; coded = coded }
 
     open V.AtCodes algebra public
+
+    module WithTruth (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y) (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
+      (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+      (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))) (nr : NullResizing ℓ) where
+
+      private
+        module Agree = Forcing.Truth.WithOperations.AtOrder.WithConstants 𝒮 reflect realize pairing separate unite power nr B R z order K ν using ( ⟦_⟧ᴾ; agree; module Compiled )
+        module Completion = Forcing.RegularOpenCompletion.WithOperations.AtOrder 𝒮 extensional separate power B R z order using ( principal; principal-bound )
+      open Agree public using ( ⟦_⟧ᴾ; module Compiled )
+      open Completion public using ( principal )
+
+      forcing-member : ∀ {n} (φ : Formula K n) (ρ : Env ν n) (c : Cond) → Compiled.Forces φ (vec ρ) (fst c) ≡ value ⟦ φ ⟧ᴾ ρ ∋ c
+      forcing-member φ ρ c = Agree.agree φ ρ c ∙ (λ i → reads ⟦ φ ⟧ᴾ ρ i c)
+
+      forcing-value : ∀ {n} (φ : Formula K n) (ρ : Env ν n) (c : Cond)
+        → Compiled.Forces φ (vec ρ) (fst c) ≡ (principal (fst c) ≤ᴮ value ⟦ φ ⟧ᴾ ρ)
+      forcing-value φ ρ c = forcing-member φ ρ c ∙ sym (Completion.principal-bound (fst c) (snd c) (value ⟦ φ ⟧ᴾ ρ))

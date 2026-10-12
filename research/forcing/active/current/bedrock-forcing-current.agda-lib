@@ -1,4 +1,0 @@
-name: bedrock-forcing-current
-include: . ../../../../src
-depend: cubical
-flags: -WnoUnsupportedIndexedMatch

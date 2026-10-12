@@ -2,8 +2,12 @@
 
 This directory is the forcing research workspace on branch `research/forcing`. Read
 `STATUS.md`, `reports/VALIDATION.md`, and `notes/cohen-implementation-roadmap-2026-09.md`
-before making completion claims. K10-K15 are accepted at the 417-source
-research gate; production integration and geology remain open.
+before making completion claims. K10-K15 are accepted; since 2026-10-12 the
+research tree is `active/next/` on the LEM-free foundation (two resizing atoms,
+forcing as the D3 doctrine), accepted at the 341-source gate recorded in
+`dev/forcing-acceptance/acceptance.json`; production integration and geology
+remain open. The legacy LEM tree `active/current/` was retired; Git history
+retains it, and historical reports may still link to it.
 Run `python3 dev/forcing-acceptance/acceptance.py verify` from the repository
 root before a completion claim; that temporary record is removed after merge.
 

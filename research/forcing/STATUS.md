@@ -1,5 +1,13 @@
 # Research inventory and acceptance audit
 
+On 2026-10-12 the research tree moved to `active/next/`: every module was ported onto the
+LEM-free foundation (null resizing and Ω♯-resizing as the only atoms) with forcing defined as
+the D3 doctrine, in categorical layers. All 341 sources pass the safe regression and the 37
+acceptance requirements verify, eight of them remapped with the owner's approval. The plan, the
+measured gains and the decisions are in `dev/forcing-sheafification-assessment-2026-10.md`,
+`dev/forcing-categorical-architecture-2026-10.md` and `active/next/PORTING.md`. The legacy tree
+`active/current/` was retired; the text below describes it as of 2026-10-07.
+
 The original K10-K15 research interfaces are complete. On 2026-10-06 the
 branch merged main and adapted every research source to its generalized
 structures, Vec environments and Sigma notation. All 417 current modules,

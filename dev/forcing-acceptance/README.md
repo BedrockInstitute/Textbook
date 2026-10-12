@@ -4,7 +4,8 @@ Status: active on branch `research/forcing`; temporary.
 
 ## Purpose
 
-The forcing research tree `research/forcing/active/current` is not part of
+The forcing research tree (`tree` in `acceptance.json`, now
+`research/forcing/active/next` on the LEM-free foundation) is not part of
 `src/`, so `make check`, `make milestone-lint` and CI do not typecheck it.
 Until it is merged, this directory records what its acceptance means and how
 to reproduce it:
@@ -16,8 +17,11 @@ to reproduce it:
 - `acceptance.py verify` checks the exact safe header and forbidden constructs
   in every research source, the presence of every listed module, witness and
   input, and whether the recorded gate matches the current source set.
-- `acceptance.py regress` typechecks every research source through
-  `research/forcing/active/current/check.py`, then records the gate.
+  Forbidden constructs include `Base.Classical`, `LEM` and `lem`.
+- `acceptance.py regress` typechecks every research source through the
+  tree's `check.py`, then records the gate. `next/check.py` reads the new
+  `src` interfaces from `_build/next-typecheck/` (see `next/PORTING.md`,
+  section Build).
 
 The typecheck is the proof evidence. The witness check only confirms that the
 named declarations exist. Logs stay under ignored `_build/forcing-validation/`.

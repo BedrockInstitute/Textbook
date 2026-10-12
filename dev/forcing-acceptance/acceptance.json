@@ -1,15 +1,16 @@
 {
   "schema": 1,
   "subject": "Trophies 3 and T1-T3 package: an ordinary model of ZFC plus not CH constructed from L, and semantic CH independence",
-  "tree": "research/forcing/active/current",
+  "tree": "research/forcing/active/next",
   "roadmap": "research/forcing/notes/cohen-implementation-roadmap-2026-09.md",
   "final_instance": {
     "module": "K14.LCohenModel",
     "compatibility": "K14.LCohenCompatibility",
     "parameters": [
-      "LEM (ℓ-suc ℓ)"
+      "nr : NullResizing ℓ",
+      "Ω♯r : Ω♯Resizing ℓ"
     ],
-    "host": "Cubical Agda with --safe; no postulates, host choice or supplied ground, generic or ultrafilter",
+    "host": "Cubical Agda with --safe; no postulates, excluded middle, host choice or supplied ground, generic or ultrafilter",
     "properties": [
       "inhabited ordinary first-order structure",
       "all ordinary ZFC axioms and finite schemas",
@@ -49,7 +50,8 @@
     "An L-generic over the ambient proper class",
     "External well-foundedness of the ordinary-ultrafilter quotient",
     "Unconditional arbitrary host-family image/join preservation",
-    "A wholesale port of every legacy implementation dependency"
+    "A wholesale port of every legacy implementation dependency",
+    "The name-level P to RO(P) translation and the quotient isomorphism (dropped with the forcing doctrine)"
   ],
   "requirements": [
     {
@@ -99,41 +101,39 @@
         "K2",
         "K6"
       ],
-      "module": "Forcing.TrivialForcingExamples",
+      "module": "Forcing.NonseparativeExamples",
       "witnesses": [
         "distinct",
         "identified",
         "BooleanQuotient"
       ],
-      "scope": "Actual single-point and distinct nonseparative conditions with generic/Boolean quotient consumers."
+      "scope": "Actual single-point and distinct nonseparative conditions with generic and Boolean quotient consumers; the Boolean quotient is the extension at the point pushed to the regular-open completion."
     },
     {
       "id": "compiler",
       "packages": [
         "K4"
       ],
-      "module": "Forcing.FormulaCompilerAlignment",
+      "module": "Forcing.ValueLaws",
       "witnesses": [
-        "interp",
-        "describes",
-        "codeOf",
+        "codes",
         "laws"
       ],
-      "scope": "Finite internal code/value/reading interface and fourteen original laws; no global internal truth function."
+      "scope": "Finite value-code interface (values are the closed fibre of the forcing doctrine) and the fourteen original laws; no definable graph of the value map and no global internal truth function."
     },
     {
       "id": "poset-clauses",
       "packages": [
         "K5"
       ],
-      "module": "Forcing.FormulaForcingClauses",
+      "module": "Forcing.FormulaCode",
       "witnesses": [
-        "AtParameters",
+        "Parameters",
         "WithConstants",
         "existential-reading",
         "universal-reading"
       ],
-      "scope": "General direct poset clauses, finite formulas, arbitrary valid constants/environments."
+      "scope": "General direct poset clauses in the forcing doctrine, finite formulas, arbitrary valid constants/environments."
     },
     {
       "id": "boolean-values",
@@ -141,50 +141,51 @@
         "K4",
         "K5"
       ],
-      "module": "Forcing.RegularOpenValues",
+      "module": "Forcing.Values.Ground",
       "witnesses": [
         "AtOrder",
-        "WithConstants"
+        "RegularOpen",
+        "forcing-value"
       ],
-      "scope": "Principal forcing/Boolean value comparison on translated names."
+      "scope": "Principal forcing/Boolean value comparison through the layer-4 value map on the regular-open site."
     },
     {
       "id": "generic-correspondence",
       "packages": [
         "K5"
       ],
-      "module": "Forcing.RegularOpenGenericCorrespondence",
+      "module": "Forcing.PushPoint",
       "witnesses": [
+        "pushPoint",
+        "pullPoint",
         "source-roundtrip",
         "target-roundtrip"
       ],
-      "scope": "Both generic transports and roundtrips over all coded dense sets."
+      "scope": "Both generic transports between the poset and its regular-open completion, as points, and both roundtrips over all coded dense sets."
     },
     {
       "id": "quotient-correspondence",
       "packages": [
         "K5"
       ],
-      "module": "Forcing.RegularOpenQuotient",
+      "module": "Forcing.PushPoint",
       "witnesses": [
-        "source-roundtrip",
-        "target-roundtrip",
-        "membership-agreement",
-        "Semantics"
+        "generic-value"
       ],
-      "scope": "Quotient isomorphism, equality/membership and all finite-formula semantic agreement."
+      "scope": "Truth at a generic point equals membership of the formula's value in the pushed filter, for all finite formulas; the name-level quotient isomorphism is not claimed."
     },
     {
       "id": "extension-zfc",
       "packages": [
         "K6"
       ],
-      "module": "Forcing.ExtensionTheory",
+      "module": "Forcing.ExtensionModel",
       "witnesses": [
+        "modelsZF",
         "modelsZFC",
         "ordinaryZFC"
       ],
-      "scope": "Actual extension ZFC from explicit operation suppliers; ordinary-ZFC ground facades discharge them. Choice remains a separate module."
+      "scope": "Actual extension ZF from explicit operation suppliers through one generic transfer; choice is the nested WithChoice layer; ordinary-ZFC ground facades discharge the suppliers."
     },
     {
       "id": "ordinal-coverage",
@@ -354,7 +355,7 @@
         "enumeration",
         "covers"
       ],
-      "scope": "Concrete enumeration with truncated coverage supplies its own generic; distinct from an arbitrary ground or ambient proper-class L."
+      "scope": "Concrete enumeration with truncated coverage supplies its own generics (the Boolean one built on the regular-open completion from the enumeration); distinct from an arbitrary ground or ambient proper-class L."
     },
     {
       "id": "l-countable-client",
@@ -385,12 +386,13 @@
       "packages": [
         "K12a"
       ],
-      "module": "Forcing.FormulaFullness",
+      "module": "Forcing.FormulaFullnessConstruction",
       "witnesses": [
         "WithConstants",
+        "Fullness",
         "fullness"
       ],
-      "scope": "General formula-indexed truncated fullness supplied by actual internal Collection/well-order/mixing; no raw-name selector and no generic input."
+      "scope": "General formula-indexed truncated fullness supplied by actual internal Collection (OrdinaryOperations.hasCollection), well-order (hasWellOrder) and mixing; no raw-name selector and no generic input."
     },
     {
       "id": "ultrafilter-extension",
@@ -429,7 +431,7 @@
         "modelsZFC",
         "ordinaryZFC"
       ],
-      "scope": "Generic ordinary-ultrafilter quotient, all-formula and finite literal truth; fullness handles exists and no preservation of arbitrary joins is assumed."
+      "scope": "Generic ordinary-ultrafilter quotient, all-formula and finite literal truth with Boolean values at valid-name environments; fullness handles exists and no preservation of arbitrary joins is assumed."
     },
     {
       "id": "l-algebra",
@@ -442,7 +444,7 @@
         "not-continuum-top",
         "second"
       ],
-      "scope": "Actual L second-Hartogs Cohen completion and native not-CH top value."
+      "scope": "Actual L second-Hartogs Cohen completion and native not-CH top value of the layer-4 value map."
     },
     {
       "id": "l-certificate",
@@ -470,7 +472,7 @@
         "ordinaryZFC",
         "models-not-continuum"
       ],
-      "scope": "Actual ordinary model from L, with its own internal ultrafilter and justified unique/canonical L witness extraction; only original LEM, no supplied ground/G/U/countability/host choice."
+      "scope": "Actual ordinary model from L, with its own internal ultrafilter and justified unique/canonical L witness extraction; only the two resizing atoms, no supplied ground/G/U/countability/host choice."
     },
     {
       "id": "historical-sentences",
@@ -543,17 +545,17 @@
     }
   ],
   "gate": {
-    "date": "2026-10-07",
-    "sources": 417,
-    "source_set_sha256": "81aa36e5e89a5b3e7f61a58d87b971d12c54d61a499dcf282ed968779220c3c2",
+    "date": "2026-10-12",
+    "sources": 341,
+    "source_set_sha256": "a25a2e2a564c3ce7f371060c22d51c7fdc7cb8368d0fe0499b7332eef6f91682",
     "compiler": "Agda version 2.8.0-6b3b944-dirty",
     "libraries": {
       "cubical": "0.9"
     },
-    "flags": "--safe --cubical --guardedness --no-import-sorts",
+    "flags": "--safe --cubical --guardedness --no-import-sorts -WnoUnsupportedIndexedMatch",
     "ghcrts": "-A64m -I0 -M8g",
     "interfaces": "retained",
-    "elapsed_seconds": 568.4,
+    "elapsed_seconds": 439.0,
     "exit_code": 0
   }
 }

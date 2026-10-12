@@ -4,7 +4,7 @@
 verify   Static checks: exact safe headers, forbidden constructs, required
          modules and witness declarations, and whether the recorded gate
          matches the current source set.
-regress  Typecheck every source with active/current/check.py, then record the
+regress  Typecheck every source with the tree's check.py, then record the
          gate: date, source count, source-set digest, compiler and result.
 
 The typecheck is the proof evidence. The witness check only confirms that each
@@ -24,11 +24,13 @@ import time
 here = Path(__file__).resolve().parent
 root = here.parents[1]
 manifest_path = here / "acceptance.json"
-tree = root / "research/forcing/active/current"
+manifest = json.loads(manifest_path.read_text())
+tree = root / manifest["tree"]
 header = "{-# OPTIONS --cubical --safe --guardedness #-}"
 forbidden = re.compile(
     r"\bpostulate\b|TERMINATING|NO_POSITIVITY_CHECK|NO_UNIVERSE_CHECK"
     r"|INJECTIVE|trustMe|\{!|--rewriting|--type-in-type|--allow-unsolved"
+    r"|Base\.Classical|\bLEM\b|\blem\b"
 )
 
 
@@ -137,7 +139,7 @@ def regress(manifest):
         "source_set_sha256": before,
         "compiler": version,
         "libraries": {lib["name"]: lib["version"] for lib in libraries},
-        "flags": "--safe --cubical --guardedness --no-import-sorts",
+        "flags": "--safe --cubical --guardedness --no-import-sorts -WnoUnsupportedIndexedMatch",
         "ghcrts": "-A64m -I0 -M8g",
         "interfaces": "retained",
         "elapsed_seconds": elapsed,
@@ -151,7 +153,6 @@ def regress(manifest):
 def main():
     if len(sys.argv) != 2 or sys.argv[1] not in ("verify", "regress"):
         raise SystemExit("Usage: acceptance.py verify|regress")
-    manifest = json.loads(manifest_path.read_text())
     if sys.argv[1] == "verify":
         return verify(manifest)
     status = verify(manifest)
