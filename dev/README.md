@@ -46,13 +46,24 @@ glossary or an active investigation must not be removed until their necessary
 evidence is preserved in the consuming document or an authoritative source
 reference.
 
+## Research findings
+
+[findings/](findings/README.md) keeps the project's own research results that
+the book does not teach: how principles relate, models that separate them,
+obstructions and open questions, with the Agda probes that check them. These are
+neither external literature (`literature/`) nor the working material of one line
+of work, and they outlive every active investigation. Read its README before
+adding a finding; mark every claim as checked in Agda, estimated, or quoted from
+the literature, and recheck the probes after a change to the chapters they import.
+
 ## Active investigations
 
 A subdirectory holds the working material of one line of work while it is
 active: prototypes, probes, reports, task lists and delegation briefs. At
 present this is [resizing/](resizing/), for the `research/resizing` refactor.
 When the line of work ends, promote its lasting decisions to `AGENTS.md`,
-`site/` or the book, and then delete the subdirectory.
+`site/` or the book, move its research results of lasting value to `findings/`,
+and then delete the subdirectory.
 
 ## Lifecycle
 
