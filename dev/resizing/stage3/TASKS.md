@@ -273,6 +273,9 @@ These items are working material for this refactor. Delete them once their lasti
 
 - **`dev/resizing/`, the whole directory.** It holds `stage3/` (this task list, the prose brief, the batch tooling and the reports), the baseline measurements, surveys and the route-2 handoff. The prototypes, probes, research reports and open problems moved to `dev/findings/resizing/` on 2026-10-12, and the literature survey to `dev/literature/resizing-free-set-theory-2026-10-08.md`.
   - Remove the `dev/resizing/` mention from the `research/resizing` entry in `AGENTS.md`. The ledger rule and the proved ledgers stay in `AGENTS.md`.
+  - Owner decisions deferred to the merge into `main` (2026-10-12):
+    - `surjective-obligation-deferred.md`, a trilingual draft of a `FOL.Hyperdoctrine` lemma that is not in the book: insert it into the chapter or drop it.
+    - Dangling references after the deletion: about 25 "archive:" citations of `stage3/reports/{perf-baseline,shared-satisfaction,formula-seals,redundancy}.md` in `dev/cubical-agda-performance.md`, the `aec30f8a` record in `baseline/README.md`, and 10 historical notes in `site/glossary.toml` citing `stage3/RENAME.md` and two stage-3 reports. Decide whether the handbook keeps the evidence inline and how the notes cite it.
 - **Session scratchpad.** It is not in Git and needs no action.
 
 These items are not temporary and stay:
