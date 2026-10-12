@@ -936,12 +936,12 @@ In the figure, the left column holds the external principles at level $\ell$, th
 <span class="path-label" style="left:50%;top:9.1%">$\operatorname{LEM}\,(\ell+1)$</span>
 <span class="path-label" style="left:50%;top:21.8%">$\times$</span>
 <span class="path-label" style="left:17%;top:39.4%">$\operatorname{LEM}\,\ell$</span>
-<span class="path-label" style="left:83%;top:39.4%">$\operatorname{LEM}^{\sharp+}\,\ell$</span>
+<span class="path-label" style="left:83%;top:39.4%">$\operatorname{LEM}_{\sharp}{}^{+}\,\ell$</span>
 <span class="path-label" style="left:83%;top:51.5%">$\Leftrightarrow \operatorname{NullResizing}\,\ell$</span>
 <span class="path-label" style="left:50%;top:57.6%">$\operatorname{WLEM}\,(\ell+1)$</span>
 <span class="path-label" style="left:50%;top:70.3%">$\times$</span>
 <span class="path-label" style="left:17%;top:87.9%">$\operatorname{WLEM}\,\ell$</span>
-<span class="path-label" style="left:83%;top:87.9%">$\operatorname{WLEM}^{\sharp+}\,\ell$</span>
+<span class="path-label" style="left:83%;top:87.9%">$\operatorname{WLEM}_{\sharp}{}^{+}\,\ell$</span>
 <span class="path-label" style="left:83%;top:97%">$\Leftrightarrow \operatorname{StableResizing}\,\ell$</span>
 </div>
 </div>
@@ -1055,11 +1055,11 @@ isEquivΩ⁺♯→Ω♯⁺↔NullResizing = isEquivΩ⁺♯→Ω♯⁺→NullRes
 ```
 
 <!--en-->
-So null resizing is the collapse of the whole lift [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} and also the collapse of its last link alone: the collapse of the last link already implies that of the first. This is why null resizing does not split into stable resizing and a further atom. In the figure, the top row is the chain, with the name of each map; $\uparrow^{+}$ is the composite of $\operatorname{lift}\Omega^{\sharp}$ and the inclusion. Below each map stands the atom that makes it an equivalence.
+So null resizing is the collapse of the whole lift [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} and also the collapse of its last link alone: the collapse of the last link already implies that of the first. This is why null resizing does not split into stable resizing and a further atom. In the figure, the top row is the chain, with the name of each map; $\uparrow^{+}$ is the composite of $\operatorname{lift}\Omega_{\sharp}$ and the inclusion. Below each map stands the atom that makes it an equivalence.
 <!--zh-->
-所以零化命题降级既是整段抬升 [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} 的坍缩，也是它最后一环单独的坍缩：最后一环的坍缩已经推出第一环的坍缩。这就是零化命题降级不能拆成稳定命题降级与另一个原子的原因。图中的顶行是这条链，箭头上标着映射的名字；$\uparrow^{+}$ 是 $\operatorname{lift}\Omega^{\sharp}$ 与包含映射的复合。每个映射下方是使它成为等价的原子。
+所以零化命题降级既是整段抬升 [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} 的坍缩，也是它最后一环单独的坍缩：最后一环的坍缩已经推出第一环的坍缩。这就是零化命题降级不能拆成稳定命题降级与另一个原子的原因。图中的顶行是这条链，箭头上标着映射的名字；$\uparrow^{+}$ 是 $\operatorname{lift}\Omega_{\sharp}$ 与包含映射的复合。每个映射下方是使它成为等价的原子。
 <!--ja-->
-したがって零化命題リサイズは、持ち上げ [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} 全体の崩壊であると同時に、その最後の環だけの崩壊でもある。最後の環の崩壊は、すでに最初の環の崩壊を含意する。零化命題リサイズが安定命題リサイズと別の原子とに分かれないのは、このためである。図中の上の行がこの鎖であり、矢印には写像の名前を記す。$\uparrow^{+}$ は $\operatorname{lift}\Omega^{\sharp}$ と包含写像の合成である。各写像の下には、それを同値にする原子を記す。
+したがって零化命題リサイズは、持ち上げ [↑⁺](Base.DoubleNegationSheaf.html#↑⁺){.Agda} 全体の崩壊であると同時に、その最後の環だけの崩壊でもある。最後の環の崩壊は、すでに最初の環の崩壊を含意する。零化命題リサイズが安定命題リサイズと別の原子とに分かれないのは、このためである。図中の上の行がこの鎖であり、矢印には写像の名前を記す。$\uparrow^{+}$ は $\operatorname{lift}\Omega_{\sharp}$ と包含写像の合成である。各写像の下には、それを同値にする原子を記す。
 <!--/-->
 
 <figure class="book-diagram" id="fig-chain-atoms" aria-describedby="fig-chain-atoms-caption">
@@ -1077,11 +1077,11 @@ So null resizing is the collapse of the whole lift [↑⁺](Base.DoubleNegationS
 <path class="diagram-guide" d="M125 96 V122 M275 96 V122 M425 96 V122"/>
 </svg>
 <span class="path-label" style="left:8.9%;top:46.7%">$\operatorname{Bool}$</span>
-<span class="path-label" style="left:35.7%;top:46.7%">$\Omega^{\sharp}\,\ell$</span>
-<span class="path-label" style="left:62.5%;top:46.7%">$\Omega^{\sharp}\,(\ell+1)$</span>
-<span class="path-label" style="left:89.3%;top:46.7%">$\Omega^{\sharp+}\,\ell$</span>
-<span class="path-label" style="left:22.3%;top:57%">$\operatorname{bit}^{\sharp}$</span>
-<span class="path-label" style="left:49.1%;top:57%">$\operatorname{lift}\Omega^{\sharp}$</span>
+<span class="path-label" style="left:35.7%;top:46.7%">$\Omega_{\sharp}\,\ell$</span>
+<span class="path-label" style="left:62.5%;top:46.7%">$\Omega_{\sharp}\,(\ell+1)$</span>
+<span class="path-label" style="left:89.3%;top:46.7%">$\Omega_{\sharp}{}^{+}\,\ell$</span>
+<span class="path-label" style="left:22.3%;top:57%">$\operatorname{bit}_{\sharp}$</span>
+<span class="path-label" style="left:49.1%;top:57%">$\operatorname{lift}\Omega_{\sharp}$</span>
 <span class="path-label" style="left:75.9%;top:57%">$\subseteq$</span>
 <span class="path-label" style="left:62.5%;top:12%">$\uparrow^{+}$</span>
 <span class="path-label" style="left:22.3%;top:92%">$\operatorname{WLEM}\,\ell$</span>

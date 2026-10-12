@@ -449,15 +449,15 @@ The second question asks for a size, not for copies: a type at level `ℓ`{.Agda
 <!--en-->
 The small truth values are the stable propositions at level `ℓ`{.Agda}, and the preceding chapter identified them with the sheafified Booleans. So Ω♯-resizing says that the sheafified Booleans are small; de Jong and Escardó call it Ω¬¬-resizing. The statement is itself a null proposition: if a small copy of `Ω♯ ℓ`{.Agda} exists under every proof of an irrefutable proposition, gluing those copies gives one outright. Its internal form therefore says nothing less than the external one.
 
-The two answers ask for different data. In the figure, null resizing `nr`{.Agda} sends each truth value $(P_i, n_i)$ of $\Omega^{\sharp+}\,\ell$, a proposition with its proof of nullness, to a small proposition $Q_i$ and an equivalence $e_i$; Ω♯-resizing gives one type $\Omega$ at level $\ell$ and one equivalence $e$, under which each small truth value $T_i$ has a code $c_i$.
+The two answers ask for different data. In the figure, null resizing `nr`{.Agda} sends each truth value $(P_i, n_i)$ of $\Omega_{\sharp}{}^{+}\,\ell$, a proposition with its proof of nullness, to a small proposition $Q_i$ and an equivalence $e_i$; Ω♯-resizing gives one type $\Omega$ at level $\ell$ and one equivalence $e$, under which each small truth value $T_i$ has a code $c_i$.
 <!--zh-->
 小真值就是等级 `ℓ`{.Agda} 上的稳定命题，上一章把它们等同于层化的布尔值。所以 Ω♯ 降级说的是层化的布尔值是小的；de Jong 与 Escardó 称之为 Ω¬¬ 降级。这个陈述本身是零化命题：如果在某个不可反驳命题的每个证明之下，`Ω♯ ℓ`{.Agda} 都有小副本，那么把这些副本粘合起来就直接得到一个。因此它的内部形式说的并不比外部形式少。
 
-两个回答要求的是不同的数据。图中的零化命题降级 `nr`{.Agda} 把 $\Omega^{\sharp+}\,\ell$ 的每个真值 $(P_i, n_i)$ (一个命题连同它的零化性证明) 送到小命题 $Q_i$ 与等价 $e_i$；Ω♯ 降级则给出等级 $\ell$ 上的一个类型 $\Omega$ 与一个等价 $e$，在它之下每个小真值 $T_i$ 都有编码 $c_i$。
+两个回答要求的是不同的数据。图中的零化命题降级 `nr`{.Agda} 把 $\Omega_{\sharp}{}^{+}\,\ell$ 的每个真值 $(P_i, n_i)$ (一个命题连同它的零化性证明) 送到小命题 $Q_i$ 与等价 $e_i$；Ω♯ 降级则给出等级 $\ell$ 上的一个类型 $\Omega$ 与一个等价 $e$，在它之下每个小真值 $T_i$ 都有编码 $c_i$。
 <!--ja-->
 小さな真理値はレベル `ℓ`{.Agda} の安定な命題であり、前章ではそれを層化したブール値と同一視した。したがって Ω♯ リサイズは、層化したブール値が小さいことを述べる。de Jong と Escardó はこれを Ω¬¬ リサイズと呼ぶ。この主張はそれ自体が零化命題である。反論不能な命題のどの証明のもとでも `Ω♯ ℓ`{.Agda} に小さな複製があるなら、それらを貼り合わせると直接一つ得られる。したがってその内部の形は外部の形より少ないことを述べてはいない。
 
-二つの答えは異なるデータを求める。図中の零化命題リサイズ `nr`{.Agda} は、$\Omega^{\sharp+}\,\ell$ の各真理値 $(P_i, n_i)$、すなわち命題とその零化性の証明を、小さな命題 $Q_i$ と同値 $e_i$ に送る。Ω♯ リサイズは、レベル $\ell$ の一つの型 $\Omega$ と一つの同値 $e$ を与え、そのもとで各小さな真理値 $T_i$ は符号 $c_i$ をもつ。
+二つの答えは異なるデータを求める。図中の零化命題リサイズ `nr`{.Agda} は、$\Omega_{\sharp}{}^{+}\,\ell$ の各真理値 $(P_i, n_i)$、すなわち命題とその零化性の証明を、小さな命題 $Q_i$ と同値 $e_i$ に送る。Ω♯ リサイズは、レベル $\ell$ の一つの型 $\Omega$ と一つの同値 $e$ を与え、そのもとで各小さな真理値 $T_i$ は符号 $c_i$ をもつ。
 <!--/-->
 
 <figure class="book-diagram type-comparison resizing-comparison" id="fig-pointwise-and-size" aria-describedby="fig-pointwise-and-size-caption">
@@ -482,7 +482,7 @@ $$\mathit{nr} : \operatorname{NullResizing}\,\ell$$
 <div class="resizing-scene">
 <div class="resizing-label">
 
-$$(P_i,n_i) : \Omega^{\sharp+}\,\ell$$
+$$(P_i,n_i) : \Omega_{\sharp}{}^{+}\,\ell$$
 
 </div>
 <div></div>
@@ -553,12 +553,12 @@ $$\mathit{nr}\,P_i\,n_i = (Q_i,e_i)$$
 <p class="resizing-note">Ω♯ リサイズは、小さな真理値の型全体を一つ下の宇宙レベルの型で提示する。</p>
 <!--/-->
 
-$$(\Omega,e) : \Omega^{\sharp}\operatorname{Resizing}\,\ell$$
+$$(\Omega,e) : \Omega_{\sharp}\operatorname{Resizing}\,\ell$$
 
 <div class="resizing-scene resizing-whole">
 <div class="diagram-space resizing-universe">
 
-$$\Omega^{\sharp}\,\ell$$
+$$\Omega_{\sharp}\,\ell$$
 
 <div class="resizing-points">
 <div class="resizing-point">
@@ -956,11 +956,11 @@ hProp≃ΣΩ♭ = compEquiv byFibres (Σ-cong-equiv-snd fibre≃)
 ```
 
 <!--en-->
-Neither decomposition uses an assumption. In the figure, the left panel shows one proposition $A$: its inner part $\neg\neg A$ and its outer part $\neg\neg A \Rightarrow A$ are assembled, by the dashed lines, into a conjunction equivalent to $A$. The right panel shows the universe $\operatorname{hProp}\,\ell$ assembled in the same way from a small truth value $R$ and a family of outer parts in $\Omega^{\flat}\,\ell$ over the proofs of $R$.
+Neither decomposition uses an assumption. In the figure, the left panel shows one proposition $A$: its inner part $\neg\neg A$ and its outer part $\neg\neg A \Rightarrow A$ are assembled, by the dashed lines, into a conjunction equivalent to $A$. The right panel shows the universe $\operatorname{hProp}\,\ell$ assembled in the same way from a small truth value $R$ and a family of outer parts in $\Omega_{\flat}\,\ell$ over the proofs of $R$.
 <!--zh-->
-两个分解都不使用任何假设。图中的左栏是单个命题 $A$：它的层内部分 $\neg\neg A$ 与层外部分 $\neg\neg A \Rightarrow A$ 由虚线组装成一个与 $A$ 等价的合取。右栏是命题宇宙 $\operatorname{hProp}\,\ell$，它以同样的方式由一个小真值 $R$ 与 $R$ 的证明之上取值于 $\Omega^{\flat}\,\ell$ 的层外部分族组装而成。
+两个分解都不使用任何假设。图中的左栏是单个命题 $A$：它的层内部分 $\neg\neg A$ 与层外部分 $\neg\neg A \Rightarrow A$ 由虚线组装成一个与 $A$ 等价的合取。右栏是命题宇宙 $\operatorname{hProp}\,\ell$，它以同样的方式由一个小真值 $R$ 与 $R$ 的证明之上取值于 $\Omega_{\flat}\,\ell$ 的层外部分族组装而成。
 <!--ja-->
-どちらの分解も仮定を用いない。図中の左の欄は一つの命題 $A$ を示す。その層内部分 $\neg\neg A$ と層外部分 $\neg\neg A \Rightarrow A$ が、破線によって $A$ と同値な連言に組み立てられる。右の欄は命題宇宙 $\operatorname{hProp}\,\ell$ を示す。それは同じように、小さな真理値 $R$ と、$R$ の証明の上で $\Omega^{\flat}\,\ell$ に値をとる層外部分の族とから組み立てられる。
+どちらの分解も仮定を用いない。図中の左の欄は一つの命題 $A$ を示す。その層内部分 $\neg\neg A$ と層外部分 $\neg\neg A \Rightarrow A$ が、破線によって $A$ と同値な連言に組み立てられる。右の欄は命題宇宙 $\operatorname{hProp}\,\ell$ を示す。それは同じように、小さな真理値 $R$ と、$R$ の証明の上で $\Omega_{\flat}\,\ell$ に値をとる層外部分の族とから組み立てられる。
 <!--/-->
 
 <figure class="book-diagram type-comparison" id="fig-inner-outer-parts" aria-describedby="fig-inner-outer-parts-caption">
@@ -1005,8 +1005,8 @@ Neither decomposition uses an assumption. In the figure, the left panel shows on
 <span class="path-label" style="left:50%;top:14.7%">$\operatorname{hProp}\,\ell$</span>
 <span class="path-label" style="left:50%;top:38%">$\simeq$</span>
 <span class="path-label" style="left:50%;top:53%">$\Sigma$</span>
-<span class="path-label" style="left:23.4%;top:84.2%">$R : \Omega^{\sharp}\,\ell$</span>
-<span class="path-label" style="left:73.4%;top:84.2%">$\langle R\rangle^{\sharp} \to \Omega^{\flat}\,\ell$</span>
+<span class="path-label" style="left:23.4%;top:84.2%">$R : \Omega_{\sharp}\,\ell$</span>
+<span class="path-label" style="left:73.4%;top:84.2%">$\langle R\rangle_{\sharp} \to \Omega_{\flat}\,\ell$</span>
 </div>
 </div>
 </div>
@@ -1152,8 +1152,8 @@ In the figure, the columns separate the atoms inside the sheaf from those outsid
 <span class="path-label" style="left:39.2%;top:25.5%">$\operatorname{NullResizing}$</span>
 <span class="path-label" style="left:39.2%;top:55.8%">$\operatorname{StableResizing}$</span>
 <span class="path-label" style="left:79.6%;top:39.4%">$\operatorname{CoveredResizing}$</span>
-<span class="path-label" style="left:39.2%;top:81.8%">$\Omega^{\sharp}\operatorname{Resizing}$</span>
-<span class="path-label" style="left:79.6%;top:81.8%">$\Omega^{\flat}\operatorname{Resizing}$</span>
+<span class="path-label" style="left:39.2%;top:81.8%">$\Omega_{\sharp}\operatorname{Resizing}$</span>
+<span class="path-label" style="left:79.6%;top:81.8%">$\Omega_{\flat}\operatorname{Resizing}$</span>
 </div>
 </div>
 <figcaption id="fig-resizing-atoms-caption">

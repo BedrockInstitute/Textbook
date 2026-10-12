@@ -2365,9 +2365,9 @@ ja = "層化"
 introduced_in = "Base.DoubleNegationSheaf"
 matching = "auto"
 show_original = ["zh"]
-recap_en = "Marked by the superscript `♯`{.Agda}: the form of a notion that lives among null propositions and sheaves, such as the sheaf existential or sheafified accessibility. Sheafifying a type `X`{.Agda} adds the elements glued along irrefutable propositions."
-recap_zh = "以上标 `♯`{.Agda} 标记：属于零化命题与[层]{.term-ref #sheaf}这一侧的概念形式，例如层化存在量化与层化可及性。把类型 `X`{.Agda} 层化，就是添入沿不可反驳命题粘合而得的元素。"
-recap_ja = "上付きの `♯`{.Agda} で表される、零化命題と層の側に属する概念の形。層化存在量化や層化された到達可能性がその例である。型 `X`{.Agda} を層化すると、反論不能な命題に沿って貼り合わされた元が加わる。"
+recap_en = "Marked by the subscript `♯`{.Agda}: the form of a notion that lives among null propositions and sheaves, such as the sheaf existential or sheafified accessibility. Sheafifying a type `X`{.Agda} adds the elements glued along irrefutable propositions."
+recap_zh = "以下标 `♯`{.Agda} 标记：属于零化命题与[层]{.term-ref #sheaf}这一侧的概念形式，例如层化存在量化与层化可及性。把类型 `X`{.Agda} 层化，就是添入沿不可反驳命题粘合而得的元素。"
+recap_ja = "下付きの `♯`{.Agda} で表される、零化命題と層の側に属する概念の形。層化存在量化や層化された到達可能性がその例である。型 `X`{.Agda} を層化すると、反論不能な命題に沿って貼り合わされた元が加わる。"
 notes = "Attested: zh 层化 and ja 層化 for sheafification (https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). Chinese and Japanese use one word for the operation (as in the sheafified Booleans Bool♯, Base.Resizing) and for the ♯ form of a notion; the entry covers both. The longer compounds 层化存在量化 and 层化可及性 are separate terms (层化命题宇宙降级 was one until the 2026-10-08 rename to Ω♯⁺ 降级) and win the automatic match; prerequisite lint still counts the inner 层化, which is harmless because Base.DoubleNegationSheaf precedes every chapter that uses them."
 
 [[term]]
@@ -2859,7 +2859,7 @@ matching = "auto"
 recap_en = "Ω♭-resizing says that the outer parts `Ω♭ ℓ`{.Agda} at level `ℓ`{.Agda}, the irrefutable propositions, form an essentially small type. Together with Ω♯-resizing it gives Ω-resizing."
 recap_zh = "Ω♭ 降级说等级 `ℓ`{.Agda} 上的层外部分 `Ω♭ ℓ`{.Agda}，即不可反驳命题，构成本质上小的类型。它与 Ω♯ 降级合起来就是 Ω 降级。"
 recap_ja = "Ω♭ リサイズは、レベル `ℓ`{.Agda} の層外部分 `Ω♭ ℓ`{.Agda}、すなわち反論不能な命題が本質的に小さな型をなすことを述べる。Ω♯ リサイズと合わせると Ω リサイズになる。"
-notes = "New 2026-10-10 (atoms restructure; code Ω♭Resizing ℓ = isEssSmall (Ω♭ ℓ), Ω♭ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable Q, defined in Base.Resizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles (Ω 降级, Ω♯ 降级). Owner decision 2026-10-10: the superscript is ♭, renamed from ⁱʳʳ (Ωⁱʳʳ, Ωⁱʳʳ-resizing, id omega-irr-resizing), because the abbreviation of irrefutable read as a notion inside the sheaf. Ω♭ ℓ is the fibre over truth of the inner part hProp ℓ → Ω♯ ℓ, so ♭ pairs with the sheaf's ♯; the chapter states that it is not the flat modality of cohesive type theory. The equivalence ΩResizing ↔ Ω♯Resizing × Ω♭Resizing was proved in a probe outside the book (under a retired name; never 'dense')."
+notes = "New 2026-10-10 (atoms restructure; code Ω♭Resizing ℓ = isEssSmall (Ω♭ ℓ), Ω♭ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable Q, defined in Base.Resizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles (Ω 降级, Ω♯ 降级). Owner decision 2026-10-10: the suffix is ♭, renamed from ⁱʳʳ (Ωⁱʳʳ, Ωⁱʳʳ-resizing, id omega-irr-resizing), because the abbreviation of irrefutable read as a notion inside the sheaf. Ω♭ ℓ is the fibre over truth of the inner part hProp ℓ → Ω♯ ℓ, so ♭ pairs with the sheaf's ♯; the chapter states that it is not the flat modality of cohesive type theory. The equivalence ΩResizing ↔ Ω♯Resizing × Ω♭Resizing was proved in a probe outside the book (under a retired name; never 'dense')."
 
 # ---- Owner terminology decisions, 2026-10-11 ------------------------------------
 
