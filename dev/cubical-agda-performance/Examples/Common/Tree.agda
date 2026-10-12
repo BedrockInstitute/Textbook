@@ -8,6 +8,8 @@ module Examples.Common.Tree where
 
 open import Cubical.Foundations.Prelude
 open import Cubical.Data.Nat using (ℕ; zero; suc; _+_)
+open import Cubical.Data.Sigma using (_×_)
+open import Cubical.Data.Unit using (Unit)
 
 data Tree : Type where
   leaf : Tree
@@ -36,3 +38,10 @@ mirror (node l r) = node (mirror r) (mirror l)
 leaves : Tree → ℕ
 leaves leaf       = 1
 leaves (node l r) = leaves l + leaves r
+
+-- A computing family: a nested product with one factor per leaf. `Fam (full n)`
+-- normalizes to a product with 2^n factors, so it is a heavy type wherever it
+-- is normalized, while its weak head normal form is one product.
+Fam : Tree → Type
+Fam leaf       = Unit
+Fam (node l r) = Fam l × Fam r

@@ -18,7 +18,8 @@ cubical-agda-performance/
   run.sh                   runner (one Agda process, heap cap, timeout, exit code)
   Examples/Floor.agda      imports every module the examples import, nothing else
   Examples/Common/         shared vocabulary of the examples
-    Tree.agda              two spellings of the complete binary tree (full, full′)
+    Tree.agda              two spellings of the complete binary tree (full, full′) and
+                           the computing family Fam
     Formula.agda           a small object language, an evaluator and a built tree
     Kit.agda               a generic module of 24 small lemmas, for module applications
     Hierarchy.agda         HIT-presented sets: the cubical library's cumulative hierarchy

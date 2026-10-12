@@ -9,10 +9,6 @@ open import Cubical.Data.Unit
 open import Cubical.HITs.PropositionalTruncation as PT using (∥_∥₁)
 open import Examples.Common.Tree
 
-Fam : Tree → Type
-Fam leaf       = Unit
-Fam (node l r) = Fam l × Fam r
-
 size : ℕ
 size = 16
 

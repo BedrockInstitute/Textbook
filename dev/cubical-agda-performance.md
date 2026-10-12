@@ -35,7 +35,7 @@ A rule rests on two kinds of figures:
   kind and size of the code involved. The development's records are not published, and its module
   names, paths and revisions are not cited.
 
-Rules in the parts that do not have examples yet (Parts 6 to 13) still cite the record of
+Rules in the parts that do not have examples yet (Parts 7 and 9 to 13) still cite the record of
 each figure in the form `archive: <path> <entry>`. The citations show that each figure has a
 recorded source; the archive itself is not published.
 
@@ -1726,7 +1726,8 @@ replaces that conversion by a transport along `full≡full′`.
      statement, C-10, R-1, A-8);
   3. the read lemma the seal requires performs the same expensive conversion (remove the conversion,
      C-2);
-  4. the cost is a `with` abstraction (E-2, E-4);
+  4. the cost is a `with` abstraction (E-2, E-4), unless the seal covers the whole goal
+     (`E2Sealed`);
   5. a transport computes on a heavy TYPE (P-7);
   6. a dependent path forces the normal form (P-8);
   7. a proof argument is elaborated twice (C-5) or a computed witness is destructured (C-11);
@@ -1937,19 +1938,20 @@ normal form costs. The times of this part are medians of two order-reversed runs
   accessors at use sites, and write pair-valued recursion results with explicit projections.
 - **Why:** `with f … | (m , pm , _)` generalizes the goal over the scrutinee and rebuilds the clause
   telescope; the rebuilt telescope, not the scrutinee, explodes. A `let (a , b) = g x in …` form
-  made definitional-equality checks in retraction proofs not terminate. A seal is a different
-  mechanism and does not help.
+  made definitional-equality checks in retraction proofs not terminate. A seal that leaves the heavy
+  term visible in the goal does not help; only sealing the whole goal stops the normalization (E-2,
+  `E2Sealed`).
 - **Detect:** Repeated 8 GB exhaustions on a destructuring `with`.
 - **Do:** Projections and projection-driven helpers, so goal types stay definitional and proofs can
   be direct path lambdas.
 - **Limits:** The mechanism is from the manual; cures measured at two sites. Agda translates a `let`
   pattern on a record type into projections, so a plain `let` destructuring costs what projections
   cost (example); the `let` trouble of the evidence appeared in definitional-equality checks and is
-  not reproduced small. "A seal does not help" holds for the seal tried at the measured site: in the
-  examples of E-2, sealing the whole goal did stop the normalization.
+  not reproduced small.
 - **Example:** In `Examples/E/E4Bad.agda` the pair `g (full size)`, of type
   `Fam (full size) × Fam (full size)`, is destructured with `with g (full size)` and the pattern
-  `(a , b)`; `E4Good.agda` reads `fst (g (full size))`. Depth 16: 8.33 s and 2,418 MB against 0.34 s and 189 MB (2026-10-12).
+  `(a , b)`; `E4Good.agda` reads `fst (g (full size))`. Depth 16: 8.33 s and 2,418 MB against
+  0.34 s and 189 MB (2026-10-12).
   `E4Let.agda` destructures with `let (a , b) = g (full size) in a`: 0.34 s.
 - **Evidence:** Six 8 GB exhaustions at 305-315 s each (about 31 min of budget) to 3 s; the seal
   alone inert.
@@ -2364,6 +2366,12 @@ medians of two order-reversed runs (`run.sh --repeat 2 I`), with spreads of at m
 
 ## Part 6. Records, data types and Σ
 
+The examples of this part use the family `Fam` of `Examples/Common/Tree.agda`: `Fam (full n)` is a
+nested product with one factor per leaf, so it is a heavy type wherever it is normalized. Two
+mechanisms carry most of the costs: the positivity check of a record or data declaration
+normalizes the types it mentions (A-6), and a comparison at a record type with eta is decided one
+projection at a time (R-2, P-10).
+
 ### R-1. Keep heavy or presentation-indexed types out of record field types
 
 - **Rule:** Do not put a field whose type names a transparent heavy construction (a successor on a
@@ -2373,25 +2381,38 @@ medians of two order-reversed runs (`run.sh --repeat 2 I`), with spreads of at m
 - **Why:** A field type is elaborated for the record declaration, its constructor and its
   projections, and Cubical Agda derives transport and composition structure per record. A module
   parameter's type is elaborated once and then held as an atom. The trigger is the storage position,
-  not the expression size. The precise mechanism was not isolated (projections, eta and positivity
-  are candidates; Agda issue #6509 about records with many fields is a hypothesis that was not
-  tested).
+  not the expression size. In the example the cost is the record's positivity check, which
+  normalizes the field types as it does a data type's constructor arguments (A-6). In the source
+  development the mechanism was not isolated (projections, eta and positivity were candidates;
+  Agda issue #6509 about records with many fields is a hypothesis that was not tested).
 - **Detect:** Declaring the record, with no use at all, exhausts the heap. Adding one field to a
-  large record walls a module; removing exactly that field restores it.
+  large record walls a module; removing exactly that field restores it. `--profile=internal` shows
+  `Positivity`.
 - **Do:** Test each field: add it, check; remove, check. Put only name-level facts in records
-  (memberships or equalities of NAMES, numerals at free indices, opaque names). If even a Σ or
-  continuation-passing restatement fails, inline the decomposition at each use site and accept the
-  duplication. Record why a Σ is used, because readers will "clean it up" into a record.
-- **Limits:** `no-eta-equality` does NOT cure it (133 s and a wall; walls with and without). Field
-  count is refuted as the predictor. Records are not always bad: a 27-field record of cheap
-  hypotheses cost 0.7 % of a 121 s module, and bundling cheap hypotheses wins (M-11). Records whose
-  fields mention memberships at VARIABLE carriers measured fine. A nested Σ sat one universe higher
-  in one case (`Type (ℓ-suc (ℓ-suc ℓ))`), worth paying. An empty-list base case needs a
-  universe-polymorphic `Unit*` (`Unit : Type₀` fails a sort check). Because a definition does not
-  let unification recover its arguments, Σ accessors must take them explicitly. A twelve-clause tree
-  returning a Σ checked in about 2 s. Three cures failed for one nested-index field (matching
-  instead of `open`; a continuation with `with`-bound fibers, more than 600 s; deleting the
-  consumer); only inlining worked, after a bisect of about 2 hours.
+  (memberships or equalities of NAMES, numerals at free indices, opaque names), or declare the
+  record over a variable and apply it outside. If even a Σ or continuation-passing restatement
+  fails, inline the decomposition at each use site and accept the duplication. Record why a Σ is
+  used, because readers will "clean it up" into a record.
+- **Limits:** `no-eta-equality` does NOT cure it (133 s and a wall; walls with and without; in the
+  example as well). Field count is refuted as the predictor. Records are not always bad: a 27-field
+  record of cheap hypotheses cost 0.7 % of a 121 s module, and bundling cheap hypotheses wins
+  (M-11). Records whose fields mention memberships at VARIABLE carriers measured fine. A nested Σ
+  sat one universe higher in one case (`Type (ℓ-suc (ℓ-suc ℓ))`), worth paying. An empty-list base
+  case needs a universe-polymorphic `Unit*` (`Unit : Type₀` fails a sort check). Because a
+  definition does not let unification recover its arguments, Σ accessors must take them
+  explicitly. A twelve-clause tree returning a Σ checked in about 2 s. Three cures failed for one
+  nested-index field (matching instead of `open`; a continuation with `with`-bound fibers, more
+  than 600 s; deleting the consumer); only inlining worked, after a bisect of about 2 hours.
+- **Example:** Depth 18, 2026-10-12:
+  - `Examples/R/R1Bad.agda` declares a record with one field `h : Fam (full size)` and never uses
+    it: 2.08 s and 498 MB. `--profile=internal` bills 1,733 ms of 2,005 ms to `Positivity`.
+  - `R1Good.agda` takes the same type as a module parameter: 0.32 s and 186 MB.
+  - `R1NoEta.agda` is the bad record with `no-eta-equality`: 2.05 s and 498 MB.
+  - `R1Param.agda` declares the record over a variable tree, `Hyps (t : Tree)` with a field of
+    type `Fam t`, and applies it to `full size` outside: 0.33 s.
+
+  A first version with forty fields naming trees of depth up to 40 exhausted the 8 GB heap in 42 s,
+  against 1.1 s for the same forty types as module parameters (single runs, not re-run, H-6).
 - **Evidence:** A one-field record with a successor-closure field: `Heap exhausted` at 8 GB after
   101.38 s, against 1.04 s for the same imports; eight conjuncts as a Σ 1.14 s. Adding one such
   field to a 29-field record walled at about 247-256 s in every placement; without it 154-155 s; as
@@ -2404,21 +2425,25 @@ medians of two order-reversed runs (`run.sh --repeat 2 I`), with spreads of at m
   index walled in 24-28 s against 1.32 s as a Σ. A carrier-indexed field timed out at 25 s in a
   minimal reproducer. A nested small-index type was free inline and hit 12 GB at 4:37 in a record
   field. Five runs at 178-196 s, 8 GB. An imported playbook case: twelve heavy fields hung the
-  declaration; moving them to module parameters took a six-hour file to 20 s. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-x, P-o, C-55, R-35; archive: agents-2026-09-05/tasks/LJ-1-534;
-  LJ-1-109; LJ-1-155; LJ-1-331; LJ-1-643; archive: agents-2026-09-05/tasks/archive/L3-31-GLPROBE;
-  L3-32-T145; archive: src-2026-09-05 source comments.)
+  declaration; moving them to module parameters took a six-hour file to 20 s.
 
 ### R-2. State lemmas about the bundle, not about its projections
 
 - **Rule:** Quantify over a bundle and project inside proofs, instead of stating lemmas at the
   bundle's projections.
 - **Why:** A statement at `fst t`, `fst (snd t)`, … equals the statement at `t` only up to eta;
-  matching the two forced a heavy definition open.
+  matching the two forced a heavy definition open. In the example the eta comparison itself is the
+  cost: at a component whose type is a large record type, Agda compares the two sides one
+  projection at a time, down to every leaf of the type (as for an alias, P-10).
 - **Detect:** Each lemma about a triple's components costs about a minute and a half.
 - **Do:** `lemma : (t : Bundle) → P t`, with projections in the body.
 - **Limits:** The cross-module part of the mechanism was not explained (see M-5).
-- **Evidence:** 87 s per lemma. (archive: src/2026-08-09-rud-route source comments.)
+- **Example:** In `Examples/R/R2Bad.agda` a lemma about the bundle `Σ Tree Fam` is stated at its
+  projections, `(a : Tree) (x : Fam a) → Q (a , x)`, and applied to `fst big` and `snd big`, where
+  `big = full size , v`; the result `Q (fst big , snd big)` meets the goal `Q big`. In
+  `R2Good.agda` the lemma takes the bundle and is applied to `big`. Depth 18: 3.55 s and 275 MB
+  against 0.33 s and 186 MB (2026-10-12).
+- **Evidence:** 87 s per lemma.
 
 ### R-3. Price a collection of hypotheses by the family of each field, not by the field count
 
@@ -2429,12 +2454,18 @@ medians of two order-reversed runs (`run.sh --repeat 2 I`), with spreads of at m
 - **Detect:** Memory or time for a bundle does not follow the field count.
 - **Do:** Add a large bundle one family at a time and record peak RSS after each.
 - **Limits:** Measured on Σ collections under `-M8g`, not on records. "About 430 fields to the cap"
-  was an extrapolation.
+  was an extrapolation. In the example the time follows the family and the memory stays at the
+  import floor for both families: per-field memory needs fields that leave live data behind (A-11),
+  so the memory part is not reproduced small.
+- **Example:** `Examples/R/R3Heavy.agda` collects 4 hypotheses as a Σ type, each an equation stated
+  at `Fam (full size)` between two values of `Fam (full′ size)`, so each field converts the two
+  spellings once. `R3Light.agda` collects 16 hypotheses, each stated at the values' own type. Depth
+  16: 9.31 s against 0.33 s, both 186 MB (2026-10-12): about 2.2 s per heavy field above the floor,
+  and no measurable cost per light field.
 - **Evidence:** 7 fields 3.75 s / 749 MB; 12 fields 2.94 s / 680 MB; 28 fields 5.0-5.7 s / 1,070 MB
   (12.46 % of the cap); 37 fields 5.1-5.3 s / 1,068 MB. Per-field cost 9.6, 17.6 and 22.8 MB for
   three families; one 7-field family about 160 MB per field. 28 fields joined were additive within
-  +20.8 %. Two more heavy terms added 511 MB. (archive: agents-2026-09-05/tasks/LJ-1-551; LJ-1-545;
-  LJ-1-575.)
+  +20.8 %. Two more heavy terms added 511 MB.
 
 ### R-4. Declare data types at top level over an abstract type parameter; keep heavy relations out of constructors
 
@@ -2456,11 +2487,16 @@ medians of two order-reversed runs (`run.sh --repeat 2 I`), with spreads of at m
   name.
 - **Limits:** Invisible to the per-definition profile. At the same boundary, an order at a concrete
   pair of names was not derivable at all (probes killed at 90 and 100 s).
-- **Evidence:** Positivity 345.5 s; moving one declaration: whole chapter 1.4 s (about 250x). A
+- **Example:** Depth 18, 2026-10-12 (see also the A-6 pair):
+  - In `Examples/R/R4Bad.agda` a data type is declared inside a module whose parameter is
+    `v : Fam (full size)`; its constructor takes `v ≡ v`, which names only the variable, but whose
+    type carries `Fam (full size)`: 2.12 s and 649 MB.
+  - `R4Good.agda` declares `Loop (A : Type) (v : A)` at top level and applies it to
+    `Fam (full size)` outside: 0.32 s and 186 MB.
+  - `R4Sealed.agda` is the bad declaration with the heavy type sealed as an opaque `Big`: 0.32 s.
+- **Evidence:** Positivity 345.5 s; moving one declaration: whole module 1.4 s (about 250x). A
   constructor mentioning a well-order: more than 180 s killed, 1.3 s as a nested sum. A heap wall at
-  about 185 s per check became a 26 s cold, about 1 s warm file. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-e, Rule 11; archive: agents-2026-09-05/tasks/archive/R2C;
-  L3-32-T100; archive: src/2026-08-07-arm-a source comments.)
+  about 185 s per check became a 26 s cold, about 1 s warm file.
 
 ### R-5. Inline small decompositions; do not fold a clause list whose type consumers must unfold
 
@@ -2476,13 +2512,20 @@ medians of two order-reversed runs (`run.sh --repeat 2 I`), with spreads of at m
 - **Limits:** A fold whose result type is not unfolded by consumers (a carrier-generic clause)
   measured a saving. A fold changes positional type shape (a `Unit*` tail) and breaks positional
   consumers even when signatures look identical (Q-21). A heavier surrounding context made the same
-  alias content 2.5x dearer (55.0 against 22.0 s, unexplained).
+  alias content 2.5x dearer (55.0 against 22.0 s, unexplained). In the example the cost is the
+  evaluation of the built clauses (C-15), which the fold puts between the consumers and their
+  types; a fold over the consumers' own types costs no more than the hand-written conjunction.
+- **Example:** Depth 16, 2026-10-12:
+  - In `Examples/R/R5Bad.agda` the hypotheses are `All clauses ρ`, a fold over the list
+    `conj size ∷ conj size ∷ []` of built clauses under the evaluator, and two consumers read their
+    components as `Spec size ρ`: 2.54 s.
+  - `R5Good.agda` hand-writes `Spec size ρ × Spec size ρ`: 0.26 s.
+  - `R5Types.agda` folds a list of the consumers' own types, `Spec size ρ ∷ Spec size ρ ∷ []`:
+    0.34 s, the difference to the good form within its two extra imports.
 - **Evidence:** Five clauses hand-written 7,242 ms, six 7,507 ms; a fold plus aliases with six
   clauses 22,011 ms (2.9x; +0.5 s per clause against +14.5 s for the shape). +485 ms at one site;
   +0.85 s across two modules. A fused fold walled at 12 GB while the inline form ran in about 1 s. A
-  frame kit was reverted after a conversion regression ran more than 15 min. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-r, C-26; archive: agents-2026-09-05/tasks/archive/L3-32-T226;
-  L3-32-T242; LJ-0-4.)
+  frame kit was reverted after a conversion regression ran more than 15 min.
 
 ---
 
@@ -2947,13 +2990,24 @@ medians of two order-reversed runs (`run.sh --repeat 2 I`), with spreads of at m
 In Cubical Agda, `transp` computes on the structure of its motive, and a path lambda is checked at
 its endpoints. Both turn paths into normalization requests.
 
+Most examples of this part move values of `Fam (full n)` along the path `full≡full′ n`
+(`Examples/Common/Tree.agda`); P-12 uses `Examples/Common/Hierarchy.agda`. Two mechanisms recur in
+them and are often larger than the transport itself. First, implicit arguments inferred at a heavy
+type: a combinator whose types, family or endpoints are left to inference at `Fam (full n)` costs
+seconds, and giving them costs nothing (P-1, P-3, P-11, I-3). Second, comparison by eta: two terms
+of a record type that are not syntactically equal, such as an alias and its body, are compared one
+projection at a time down to every leaf of the type (P-10). A transport is computed only when
+something compares its result.
+
 ### P-1. Write a path lambda directly instead of `cong` or `subst` over a dependent motive at concrete heavy types
 
 - **Rule:** Replace `cong (λ p → …) e` and dependent `subst` at concrete heavy types by an explicit
   path lambda composed into at most one non-dependent `subst`.
 - **Why:** Cubical `transp` computes the motive's structure instead of treating a proposition
   component as a black box; `cong f p` with a function whose domain carries a heavy presentation
-  type forces that presentation.
+  type forces that presentation. In the example the cost of `cong` and of a dependent `subst` is the
+  inference of their implicit arguments at the heavy type, not the dependent motive: with the
+  implicits given, both are free.
 - **Detect:** A `subst` along an equation whose motive mentions both syntax and its interpretation
   runs for minutes; the identical code over an abstract `X : Type ℓ` takes under a second.
 - **Do:**
@@ -2967,36 +3021,56 @@ its endpoints. Both turn paths into normalization requests.
   r = subst P (λ i → pr (code (p i)) (denote (p i))) x
   ```
   Use named `let` or `where` equations instead of long `subst` megasteps. Rewrite with `cong₂ f`
-  only over a SEALED head.
-- **Limits:** A path lambda is itself a normalization request at its endpoints (P-2). Over abstract
-  types `cong` is fine. Which form is cheaper depends on what is transparent; measure.
+  only over a SEALED head. Where a combinator stays, give its implicit arguments (I-3).
+- **Limits:** A path lambda is itself a normalization request at its endpoints (P-2): in the example
+  it pays a comparison by eta at the endpoints that grows with the tree, and `cong` with every
+  implicit given is cheaper. The rule's form for `subst` (a non-dependent motive and a path lambda)
+  does not help while the implicits are still inferred. Over abstract types `cong` is fine. Which
+  form is cheaper depends on what is transparent; measure.
+- **Example:** Depth 14, 2026-10-12, with `g h : Fam (full size) → Fam (full size)` and
+  `e : a ≡ b`:
+  - `Examples/P/P1Bad.agda`: `cong (λ p → g (h p)) e`, implicits inferred: 8.71 s and 1,246 MB.
+  - `P1Good.agda`: `λ i → g (h (e i))`: 0.73 s and 186 MB.
+  - `P1Implicit.agda`: the bad `cong` with `A`, `B`, `x` and `y` given: 0.32 s.
+  - `P1Subst.agda`: `subst (λ p → P (h p)) e x`, implicits inferred: 8.97 s and 1,310 MB.
+  - `P1SubstPath.agda`: `subst P (λ i → h (e i)) x`, implicits inferred: 8.87 s.
+  - `P1SubstImplicit.agda`: the dependent motive with `A`, `x` and `y` given: 0.33 s.
+
+  Single runs: at depth 10 the bad form took 0.69 s and the path lambda 0.34 s; at depth 16 the path
+  lambda took 1.91 s.
 - **Evidence:** A `subst` past 300 s to "instant"; more than 6 min per file to about 1.7 s per file
   (well over a 180 s per-definition tripwire before); a reverse inclusion that hung past 180 s in
-  several formulations checked in seconds once the shape was fixed. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-f, P-g; archive: agents-2026-09-05/tasks/archive/M5A; B2; archive:
-  pod-2026-09-04/dev/memos/L3.28-ac-route.md.)
+  several formulations checked in seconds once the shape was fixed.
 
 ### P-2. Treat every path lambda as a normalization request; seal the operator it applies
 
 - **Rule:** When a path lambda applies a heavy operator, `λ i → op (p i) (q i)`, make `op` opaque or
   a variable.
 - **Why:** The boundary check forces `op` to weak head normal form at both endpoints. A transparent
-  projection in a `cong₂` argument normalizes the whole presentation.
+  projection in a `cong₂` argument normalizes the whole presentation. In the example the endpoint
+  `op (p i0)` differs syntactically from the stated `op (full size)`, so Agda unfolds the
+  transparent `op` on both sides before it compares arguments; sealed, `op` is stuck, and the
+  arguments agree after one reduction of the path.
 - **Detect:** Of several structurally identical clauses, one is fatal.
 - **Do:** Seal `op` (S-1); carry the path and use path composition instead of `subst` over
   presentation-indexed types.
-- **Limits:** None recorded beyond P-1.
+- **Limits:** None recorded beyond P-1 in the source development. In the example the cost is the
+  operator's weak head normal form, which has to evaluate the leaf count of the tree (as in E-12).
+- **Example:** In `Examples/P/P2Bad.agda` the path `λ i → op (p i)` at a variable path
+  `p : full size ≡ full size` applies the transparent `op t = Even (leaves t)`. In `P2Good.agda`
+  `op` is sealed. Depth 18: 2.15 s and 340 MB against 0.33 s and 188 MB (2026-10-12). A gut test of
+  the path (`run.sh --gut path`) leaves the bad module at 0.31 s, so the boundary check carries the
+  cost.
 - **Evidence:** Of ten identical clauses nine were free and one fatal; it differed only in whether
   `op` was sealed. A clause past 400 s (about 675 MB resident, no error) to 3.7 s after sealing.
-  (archive: pod-2026-09-04/dev/LESSONS.md P-j; archive: agents-2026-09-05/tasks/archive/R3C.)
 
 ### P-3. Build a path between pairs as `λ i → (p i , q i)`, not with `ΣPathP` or `cong₂ _,_`
 
 - **Rule:** Write paths between pairs as an interval lambda over the components, and derive value
   equalities from specification lemmas rather than building pair paths.
 - **Why:** `ΣPathP` and `cong₂` force unification of the dependent family and implicit type
-  arguments against large presentations (inferred). A path type between dependent pairs `(a , pa) ≡
-  (b , pb)` forces both sides to be normalized.
+  arguments against large presentations (the example measures the inference). A path type between
+  dependent pairs `(a , pa) ≡ (b , pb)` forces both sides to be normalized.
 - **Detect:** A definitions profile bills almost all of a file to one injectivity term.
 - **Do:**
 
@@ -3005,13 +3079,21 @@ its endpoints. Both turn paths into normalization requests.
   fast = λ i → (inj (fst s) i , inj (snd s) i)
   -- or read a value equality from a spec: spec .fst ∙ sym w
   ```
-  If `ΣPathP` is kept, give it its implicit family arguments (I-3).
+  If `ΣPathP` is kept, give it its implicit family arguments and endpoints (I-3).
 - **Limits:** Measured at one site; predicted, not tested, for a second file whose `ΣPathP` form
-  cost about 187 s cold.
+  cost about 187 s cold. In the example the interval lambda is not the cheapest form: it pays a
+  comparison by eta at its endpoints (P-1), and `ΣPathP` with the family and the endpoints given
+  costs less (`I3Good`, 0.34 s at the same depth). The lambda's advantage is that it has nothing to
+  infer.
+- **Example:** Depth 14, 2026-10-12, a path `x ≡ y` in `Fam (full size)` from component paths `p`
+  and `q`:
+  - `Examples/P/P3Bad.agda`: `ΣPathP (p , q)`, implicits inferred (the bad form of I-3): 8.33 s
+    and 1,199 MB.
+  - `P3Cong2.agda`: `cong₂ _,_ p q`, implicits inferred: 8.18 s and 1,308 MB.
+  - `P3Good.agda`: `λ i → (p i , q i)`: 0.73 s and 186 MB.
 - **Evidence:** `ΣPathP` 160,042 ms; `cong₂` 161,723 ms; the interval lambda below the 10 ms
   threshold (about 90x); the probe 202.45 s to 2.23 s (final form 2.03 s). A pair-path hang removed
-  by rewriting the step. (archive: agents-2026-09-05/tasks/LJ-1-581; archive:
-  agents-2026-09-05/tasks/archive/B2; DOC-SURGERY.)
+  by rewriting the step.
 
 ### P-4. Carry an equivalence of propositions as two directions, not as a path
 
@@ -3026,9 +3108,15 @@ its endpoints. Both turn paths into normalization requests.
 - **Limits:** The hazard is specific to concrete leaves. Named continuations with written payload
   types were necessary but not sufficient. A later plan predicted this shape at another site; it had
   to be re-measured there.
+- **Example:** In `Examples/P/P4Bad.agda` the propositions `Fam (full size)` and
+  `Fam (full′ size)` are related by `hPropExt` from their two directions, and a consumer transports
+  along the path; in `P4Good.agda` the consumer applies the direction it needs. Depth 16: 0.34 s
+  against 0.32 s (2026-10-12): not reproduced small, because with every implicit argument given
+  neither form compares the two propositions. A first version wrote the directions as
+  `subst Fam (full≡full′ size)` without its endpoints; both modules then ran past the 180 s cap at
+  6.9 GB, for the reason shown in P-5.
 - **Evidence:** 386 s for one atom shape against less than 2 s per direction; the whole batch 386 s+
-  to 1.9 s; semi-concrete formulas with variable leaves cost 17 ms as paths. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-d; archive: src/2026-08-07-arm-a source comments.)
+  to 1.9 s; semi-concrete formulas with variable leaves cost 17 ms as paths.
 
 ### P-5. Do not transport heavy predicates along equations at concrete sites; take the fact from its producer
 
@@ -3050,14 +3138,27 @@ its endpoints. Both turn paths into normalization requests.
   elsewhere. "State the reading directly at target coordinates" was suggested and not tested. A
   body-bound cost MOVES when the body is gutted; a transport cost VANISHES when the statement stops
   naming the construction. A sealed-alias cure from another site transplanted at exactly zero here.
+  In the example the cost is not the transport's computation but the elaboration of a `subst`
+  written as a function: its endpoints are solved by inverting the constructor-headed family
+  through the concrete tree (I-1). A transport whose result is compared at the target is computed,
+  but the comparison costs nearly as much without any transport (trials at depth 14: 4.53 s with the
+  transport, 4.10 s for the producer's value behind an alias; P-10).
+- **Example:** Depth 8, 2026-10-12:
+  - `Examples/P/P5Bad.agda` defines `there = subst Fam (full≡full′ size)`, alone in the module,
+    eta-contracted and with the endpoints of the equation inferred: 4.38 s and 347 MB.
+  - `P5Good.agda` takes the reading the producer hands over at the site, `prod (full′ size)`:
+    0.32 s.
+  - `P5Applied.agda` writes the same `subst` applied to its argument, so the endpoints are solved
+    from the equation: 0.32 s.
+
+  Single runs of the bad form took 1.33 s at depth 7 and 17.68 s at depth 9, about 4x per level.
 - **Evidence:** `subst` of a predicate at a concrete carved set: more than 240 s (and a 600 s, 2.6
   GB file wall) against 2.66 s without it and 2.81 s at a variable. A body-position `subst` redex:
   2.1 GiB wall in 80-103 s against 2.02 s neutral. One transport of an evaluator hypothesis along
   two coordinate equalities, alone in a file: 4 GB cap exhausted at 1,454.50 s (5.25 GB peak). A
   `cong fst` family walled 13 times at 199-301 s; an explicit-lambda family was green (105.82 s,
   1.96 GB). Parameterizing a transport's source: 29.1 s to 2.3 s; a limit half 0.270 to 0.014 s/line
-  (41.21 s to 11.22 s for 7 lines). (archive: agents-2026-09-05/tasks/LJ-1-644; LJ-1-691; LJ-1-765;
-  LJ-1-717; LJ-1-719; archive: dev/JOURNAL.md; archive: dev/LJ-dispatch-index.md.)
+  (41.21 s to 11.22 s for 7 lines).
 
 ### P-6. Move data along a projection path; never transport a whole statement through a heavy carrier
 
@@ -3073,9 +3174,13 @@ its endpoints. Both turn paths into normalization requests.
   every shape tried at a 4 GB cap (two `subst`s, one compound `subst` over `ΣPathP`, the assemblies;
   1,261-1,725 s, peak 5.15-5.55 GB); every cell without the transport was green. No cure was found
   at that cap; the remaining choices were architecture or a larger heap.
+- **Example:** `Examples/P/P6Bad.agda` transports a statement that reads only the first projection
+  of a pair in `Σ Tree Fam` along `ΣPathP (full≡full′ size , famPath)`, every implicit given;
+  `P6Good.agda` moves it along `full≡full′ size` in the family of the projection. Depth 18: 0.33 s
+  against 0.33 s (2026-10-12): not reproduced small, because nothing compares the transported
+  statement, so neither transport is computed.
 - **Evidence:** Killed at 9.0 GB RSS in 1 min 55 s, then 19.3 s at 1.00 GiB with the projection
-  rebuild; bisection slices 3.20, 18.53, 18.80, 18.79 s, then 9.0 GB. (archive:
-  agents-2026-09-05/tasks/LJ-1-574; LJ-1-305; LJ-1-613; LJ-1-728-SPLIT-SPLIT-SPLIT.)
+  rebuild; bisection slices 3.20, 18.53, 18.80, 18.79 s, then 9.0 GB.
 
 ### P-7. Lower the dimension when the heavy thing is a transported type
 
@@ -3087,7 +3192,11 @@ its endpoints. Both turn paths into normalization requests.
 - **Do:** Work at the level of carriers, then reassemble.
 - **Limits:** Qualitative, imported from an antecedent project's playbook. Requires a lower-level
   representation to exist.
-- **Evidence:** (archive: pod-2026-09-04/dev/LESSONS.md P-i [D].)
+- **Example:** `Examples/P/P7Bad.agda` moves `x : Fam (full size)` by a transport along the path of
+  types `cong Fam (full≡full′ size)`; `P7Good.agda` changes only the tree and rebuilds the value at
+  the target with the producer `prod`. Depth 18: 0.32 s against 0.32 s (2026-10-12): not reproduced
+  small, because a transport is computed only when something compares its result (P-8 to P-10).
+- **Evidence:** None recorded beyond the playbook.
 
 ### P-8. Keep computed paths out of type families: use `J` with a motive that does not name the path
 
@@ -3106,11 +3215,18 @@ its endpoints. Both turn paths into normalization requests.
   atSame = J Mot base      -- the remaining family sits at a fixed m, stuck on variables
   ```
 - **Limits:** The author kept the seals tried before `J` without re-measuring whether they were
-  still needed: a seal is a measurement, not a habit.
+  still needed: a seal is a measurement, not a habit. The example's bad figure equals that of a
+  comparison by eta alone at the same depth (`P10Alias`), so it does not separate the computation of
+  the transports from the comparison.
+- **Example:** In `Examples/P/P8Bad.agda` `transport-filler` builds a dependent path over the family
+  `λ i → Fam (full≡full′ size i)`, which names the computed path, and its stated endpoint
+  `subst Fam (full≡full′ size) x` is compared with the filler's transport. In `P8Good.agda` the same
+  dependent path is proved once at a variable endpoint `t` and a variable path `p`, as for `J`, and
+  applied to `full≡full′ size`. Depth 18: 3.53 s and 275 MB against 0.34 s and 186 MB (2026-10-12).
+  Single runs of the bad form: 0.37 s at depth 12, 1.10 s at depth 16.
 - **Evidence:** More than 570.93 s unsealed; one seal more than 239.41 s (2.4x, not a cure); a
   second seal more than 10 min; with `J` 2.53 s, the full file 4.78 s (median 5.30 s). Equality
-  induction replacing a mutual structural walk cured a 2 GB heap kill. (archive:
-  agents-2026-09-05/tasks/LJ-1-521; LJ-1-742.)
+  induction replacing a mutual structural walk cured a 2 GB heap kill.
 
 ### P-9. Never put a transported proof term in a compared statement; take it as a variable hypothesis
 
@@ -3124,10 +3240,15 @@ its endpoints. Both turn paths into normalization requests.
   still wall (so it is not a meta search).
 - **Do:** `(xα : ⟨ x ∈ S α ⟩) → …`. The statement gets stronger and the transport moves to call
   sites, where it is never compared. Mark the site with a `-- perf:` comment.
-- **Limits:** None recorded.
+- **Limits:** As in P-8, the example's bad figure equals that of a comparison by eta alone at the
+  same depth.
+- **Example:** In `Examples/P/P9Bad.agda` the statement `Q (subst Fam (full≡full′ size) x)` is
+  proved by a hypothesis of type `Q (transport (λ i → Fam (full≡full′ size i)) x)`, the same
+  transport in its other spelling. In `P9Good.agda` the statement takes the transported value as a
+  variable `y`, and a call site instantiates `y` with the transport. Depth 18: 3.55 s and 275 MB
+  against 0.32 s and 186 MB (2026-10-12).
 - **Evidence:** More than 600 s (killed; deletion-bisected to one lemma: 35 s, 10 s, killed at 120
-  s) to 10 s for the section and 2.56 s for the file. (archive: pod-2026-09-04/dev/LESSONS.md R-37;
-  archive: agents-2026-09-05/tasks/archive/R4; archive: src/2026-08-09-rud-route source comments.)
+  s) to 10 s for the section and 2.56 s for the file.
 
 ### P-10. Avoid transport round trips and transports along equalities between large types
 
@@ -3139,9 +3260,17 @@ its endpoints. Both turn paths into normalization requests.
 - **Detect:** A visible round trip in one line; a single `subst` at `sym (eq …)` walls.
 - **Do:** Read at the shifted index with no conversion (the file then depends on that reduction
   staying definitional).
-- **Limits:** The second case is a suspect, not a bisected cause.
-- **Evidence:** One `subst` at a `sym` plus one application died at 790.94 s at `-M4g`. (archive:
-  agents-2026-09-05/tasks/LJ-1-542; LJ-1-722.)
+- **Limits:** The second case is a suspect, not a bisected cause. In the example the round trip
+  costs nothing by itself: an alias of `x` with no transport costs the same. Two terms of a record
+  type that are not syntactically equal, here an alias and its body, are compared by eta one
+  projection at a time down to every leaf of the type before the alias is unfolded (inferred from
+  `P10Alias`); at a type with a large normal form, any alias in a compared position pays that walk.
+- **Example:** Depth 18, 2026-10-12, a consumer whose type names the reading:
+  - `Examples/P/P10Bad.agda`: the reading is `x` transported along `full≡full′ size` and back along
+    its `sym`: 3.55 s and 275 MB.
+  - `P10Good.agda`: the consumer reads `x` itself: 0.33 s and 186 MB.
+  - `P10Alias.agda`: the reading is an alias `back = x`, with no transport: 3.57 s and 275 MB.
+- **Evidence:** One `subst` at a `sym` plus one application died at 790.94 s at `-M4g`.
 
 ### P-11. Do not run injectivity inline on composite truncated witnesses; factor it into small lemmas
 
@@ -3152,11 +3281,23 @@ its endpoints. Both turn paths into normalization requests.
   composite is ill-typed it may grind instead of failing fast (C-30).
 - **Detect:** One conjunct runs for hours without heap exhaustion.
 - **Do:** Two small lemmas (`val-cong`, `val-inj`, six extra lines) composed.
-- **Limits:** A long run may hide a type error. Build incrementally.
+- **Limits:** A long run may hide a type error. Build incrementally. In the example the factoring
+  alone changes nothing: the cost is the inference of the injectivity hypothesis's implicit
+  arguments at the heavy domain, which the small lemmas pay as well when the hypothesis is passed
+  as it is; eta-expanding it before passing it (I-5) or giving its implicits inline removes the
+  cost. Truncation is not modeled.
+- **Example:** Depth 12, 2026-10-12, an embedding `e : Fam (full size) → Tree` with
+  `inj : {u v : Fam (full size)} → e u ≡ e v → u ≡ v` and two fiber witnesses `u` and `v`:
+  - `Examples/P/P11Bad.agda`: `inj (snd u ∙ sym (snd v))` inline: 2.20 s and 411 MB.
+  - `P11Good.agda`: two small lemmas at an abstract domain, applied to `inj`: 2.21 s and 412 MB.
+  - `P11Expanded.agda`: the same lemmas applied to `λ {u} {v} → inj {u} {v}`: 0.33 s and 185 MB.
+
+  Not reproduced small. Trials: the inline form with `inj {fst u} {fst v}` 0.32 s; the lemmas with
+  their domain given but `inj` passed as it is 2.19 s; at depth 18 both the bad and the good module
+  ran past a 60 s cap at 6.7 GB (single runs, not re-run, H-6).
 - **Evidence:** A 684-line probe ran 11,034 s (3.06 h) without finishing; bisection put it in one
   conjunct (1,810 s under a 30-minute cap). The 512-line file then took 15.0 s mean (14.7-15.6 s, 3
-  cold runs). A sibling whose reader returned `fst x ≡ fst y` directly took 1.72 s. (archive:
-  agents-2026-09-05/tasks/LJ-1-198; LJ-1-217; LJ-1-215.)
+  cold runs). A sibling whose reader returned `fst x ≡ fst y` directly took 1.72 s.
 
 ### P-12. Treat the member type of a HIT- or quotient-presented set as heavy
 
@@ -3164,15 +3305,31 @@ its endpoints. Both turn paths into normalization requests.
   layer) is a heavy presentation: keep it out of `with` scrutinee types, out of compared statement
   types at constructed arguments, and out of index extraction.
 - **Why:** Membership and the member type both unfold the presentation; a quotient over a Σ over
-  another quotient cannot compute indices or paths for an open term.
+  another quotient cannot compute indices or paths for an open term. The member type is heavy even
+  at a variable set: a `with` on a member of a variable set did not finish in the example
+  (inferred: the member type is defined by elimination on the set, so its normal form at a variable
+  carries the eliminator's whole methods, and `with` normalizes the scrutinee's type and the goal,
+  E-2).
 - **Detect:** Hangs at `with x` where `x` has a member type; out-of-memory on fiber extraction; cost
   proportional to construction layers.
 - **Do:** See E-2, C-10, C-20. Prove pair facts over concrete pairs, whose representation does
-  compute. Seal operations on the HIT at birth (S-1).
+  compute. Seal operations on the HIT at birth (S-1), and seal the member type where a `with` must
+  see it.
 - **Limits:** Generic: the same applies to any type whose normal form is a deep quotient tower.
+- **Example:** 2026-10-12, at a variable base `x`:
+  - `Examples/P/P12Bad.agda` reads a member of `sucV (sucV (sucV x))` as a member of
+    `iter 3 sucV x`, so the statement compares the member types of two spellings of one stage:
+    13.95 s and 281 MB (at two layers 0.90 s, single run).
+  - `P12Good.agda` states the same with the tower step sealed at birth, `sucVₛ`: 0.59 s.
+  - `P12WithSealed.agda` splits with `with m` on a member of a variable set, at a goal that names
+    the member type through the opaque `Member`: 0.60 s.
+
+  Trials, not kept (H-6): the same `with m` at the transparent goal `Pres (iter 2 sucV x)`, and at
+  `Pres y` for a variable set `y`, ran past a 90 s cap at 7.3 GB; at the goal `Unit`, with only the
+  scrutinee of type `Pres y`, it ran past a 30 s cap.
 - **Evidence:** `with` on a member-typed variable hung against 2.3 s at the plain carrier. A module
   whose types named the member type of a successor ran at 0.5-1.1 s/line against a 0.05 tree
-  average. (archive: agents-2026-09-05/tasks/archive/L3-32-T71; L3-32-T98; R1B.)
+  average.
 
 ---
 

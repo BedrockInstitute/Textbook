@@ -6,8 +6,9 @@ this example project. Delete it when every rule has been rewritten.
 ## State
 
 Rewritten with examples: the front matter, Part 0, Part 1 (A-1 to A-12), Part 2 (C-1 to C-30),
-Part 3 (S-1 to S-16), Part 4 (E-1 to E-14) and Part 5 (I-1 to I-6), 78 rules; I-7 and X-11 were
-reduced to pointers (decision 1 below). Every other rule still cites the unpublished archive
+Part 3 (S-1 to S-16), Part 4 (E-1 to E-14), Part 5 (I-1 to I-6), Part 6 (R-1 to R-5) and Part 8
+(P-1 to P-12), 95 rules; I-7 and X-11 were reduced to pointers (decision 1 below). S-15 (case 4)
+and E-4 carry the batch-2 `with` qualifier. Every other rule still cites the unpublished archive
 (`archive: <path> <entry>`). The count
 
 ```sh
@@ -15,8 +16,8 @@ grep -cE '\b(L|V|FOL|Base)\.[A-Za-z]|src/|dev/resizing|\b[0-9a-f]{7,40}\b|archiv
   dev/cubical-agda-performance.md
 ```
 
-gives 220 (252 before batch 2, 320 before batch 1), including one descriptive sentence in
-"Sources" that goes when the last citation goes. Some citations wrap onto a second line
+gives 193 (220 before batch 3, 252 before batch 2, 320 before batch 1), including one descriptive
+sentence in "Sources" that goes when the last citation goes. Some citations wrap onto a second line
 (`agents-2026-09-05/tasks/...` without `archive:`); remove the whole parenthesis.
 
 ## Owner decisions applied (2026-10-12, batch 1)
@@ -108,8 +109,8 @@ From batch 2:
   variable: `E2Variable` (a `with` on a variable `Bool` at `Fam (full 16)`) took 6.04 s against
   9.91 s for `E2Bad`. Sealing the whole goal stops it (`E2Sealed`, 0.86 s). S-15 case 4 ("the cost
   is a `with` abstraction", a seal does not help) and E-4's "the seal alone inert" hold only for a
-  seal that leaves the heavy term visible in the goal; S-15 can take a one-line pointer to
-  `E2Sealed` in a later pass, and X-rules that cite `with` should use the E-2 wording.
+  seal that leaves the heavy term visible in the goal; S-15 and E-4 took the one-line pointer to
+  `E2Sealed` in batch 3, and X-rules that cite `with` should use the E-2 wording.
 - Inversion (I-1, I-6, A-3). Inverting a constructor-headed evaluator or predicate against the
   normal form of a second spelling grows about 4x per tree level in time and memory (`I1Bad`: 1.77,
   5.51, 20.59 s at depths 10, 11, 12; a heap wall at depth 14 after 125 s; a `Fam`-valued predicate
@@ -137,6 +138,44 @@ From batch 2:
   `Examples/Floor.agda` now also imports `HLevels`, `Structure`, `Data.Bool`, `Data.Sum` and the
   propositional truncation.
 
+From batch 3:
+
+- `Fam` now lives in `Examples/Common/Tree.agda`; its 19 local copies were removed. The affected
+  examples (A-6, A-11, S-4, E-2, E-4, E-8, I-3) were re-run once on 2026-10-12 and compile; their
+  times are within single-run noise of the recorded figures (largest move `E4Bad`, 7.54 s against
+  8.33 s), so the handbook figures were kept. `Examples/Floor.agda` also imports
+  `Cubical.Foundations.Univalence` and `Agda.Builtin.List`.
+- Comparison by eta. Two terms of a record type with a large normal form that are not syntactically
+  equal (an alias and its body, `(fst b , snd b)` and `b`, two spellings of one transport) are
+  compared one projection at a time down to every leaf, before the alias is unfolded: about 3.2 s
+  above the floor at `Fam (full 18)`, the same 3.5 s and 275 MB in `R2Bad`, `P8Bad`, `P9Bad`,
+  `P10Bad` and `P10Alias` (inferred from `P10Alias`, an alias with no transport). The boundary
+  check of a path lambda at such a type pays the same walk (`P1Good`, `P3Good`, 0.73 s at depth
+  14). A-1, A-2 (the syntactic shortcut applies at the top only), C-4 and the X rules can cite it.
+- Implicit inference at a heavy type. `cong`, a dependent `subst`, `subst` with a path lambda,
+  `ΣPathP`, `cong₂` and a hypothesis with implicit binders passed as it is all cost seconds at
+  `Fam (full 12)` or `(full 14)`; giving the implicits, or eta-expanding the hypothesis (I-5,
+  `P11Expanded`), removes the cost. The mechanism was not isolated (eta-expansion of record-typed
+  metavariables is a candidate; `I3Ends`, family inferred and endpoints given, still costs 6.97 s,
+  so it is not the whole story). M-rules about module arguments with implicit binders can use it.
+- Eta-contracted `subst`. `there = subst Fam (full≡full′ size)` at a written function type
+  inverts the constructor-headed `Fam` (I-1): 1.33, 4.38, 17.68 s at depths 7, 8, 9; at depth 16
+  two modules ran past 180 s at 6.9 GB (not re-run, H-6). The applied form is free (`P5Applied`).
+- Records. R-1's cost is the record's positivity check (`Positivity` 1,733 ms of 2,005 ms), as for
+  a data type (A-6); `no-eta-equality` does not change it (`R1NoEta`). X-6 can point to `R1NoEta`
+  and M-11 to `R1Good` and `R1Param`.
+- Hierarchy members. A `with` on a member of a variable set (`Pres y`) did not finish: past 90 s
+  at 7.3 GB with the member type in the goal, past 30 s at the goal `Unit` (trials, not re-run).
+  Sealing the member type as an opaque name makes it cheap (`P12WithSealed`, 0.60 s). A conversion
+  between the member types of two spellings of a three-layer stage costs 13.95 s (`P12Bad`).
+- Not reproduced small: P-4, P-6, P-7 (nothing compares the transported value, so no transport is
+  computed), P-11 (the factoring alone changes nothing; the cost is the implicit inference).
+  Partly: R-3 (time per family yes, memory flat), R-5 (the cost is the evaluator at the built
+  clauses, C-15, reached through the fold), P-1 and P-3 (the cost is the inference; the path lambda
+  pays the eta walk and is not the cheapest form), P-5 (the cost is the inversion, not the
+  transport), P-8, P-9, P-10 (the transport computation cannot be separated from the eta walk; the
+  round trip of P-10 costs nothing by itself). No expected failures in Parts 6 and 8.
+
 ## Design of the shared HIT engine (`Examples/Common/Hierarchy.agda`)
 
 Used by C-2, C-10, C-12, C-14 and C-19 to C-21; designed once for P-12 and any later rule about
@@ -156,10 +195,9 @@ presentations, towers, unions or quotients.
   form) and `_∈ₛ_` (through the presentation: an element of `⟪ b ⟫` and a bisimilarity proof,
   `∼refl`). Quotient elements are written with `Cubical.HITs.SetQuotients.[_]`.
 - Floor: an example that imports it costs about 0.6 s (0.2 s without it); quote times against that.
-- For P-12: the natural pair is a `with` (or a statement) over `Pres (sucV (sucV (sucV x)))`
-  against the same over a variable stage, or against a sealed `sucV` (S-9). A union of a union of a
-  variable, `⋃ (⋃ x)`, gives the nested quotient of C-20 if an extraction example is needed; watch
-  the 180 s budget and do not re-run a wall (H-6).
+- P-12 (batch 3) uses it: a conversion between the member types of two spellings of a three-layer
+  stage costs 13.95 s; a `with` on a member of a variable set does not finish (see the batch-3
+  findings), so any later `with` example on `Pres` must seal the member type.
 
 ## Remaining rules
 
@@ -168,16 +206,6 @@ source development. Small: whether the cost difference can be reproduced small (
 example compiles but shows no cost; fail = the bad form is a type error, `-- EXPECT: fail`; proc =
 a procedure or measurement rule, demonstrated with the runner or with existing examples, no pair).
 Work: S under 30 min, M 30 to 90 min, L over 90 min, including runs and the rule text.
-
-### Part 6. Records, data types and Σ
-
-| Rule | Refs | Other | Example idea | Small | Work |
-| --- | --- | --- | --- | --- | --- |
-| R-1 | 4 | | Record whose field types name `full i` against the same types as telescope hypotheses (pilot finding; choose depths that stay below 180 s) | yes | S |
-| R-2 | 1 | | Lemmas at a bundle's projections against at the bundle | pattern | S |
-| R-3 | 1 | | Bundles of k fields from two families, peak RSS per family | proc | M |
-| R-4 | 3 | "chapter" | Points to the A-6 pair; add a sealed-constructor variant | yes | S |
-| R-5 | 2 | | Conjunction folded over a clause list against hand-nested (Formula) | yes | M |
 
 ### Part 7. Module structure: parameters, telescopes, applications and files
 
@@ -202,23 +230,6 @@ Work: S under 30 min, M 30 to 90 min, L over 90 min, including runs and the rule
 | M-17 | 2 | "src" in a grep | Procedure; replace `src` by `<source root>` | proc | S |
 | M-18 | 2 | | S-8 producer and consumers in separate modules, timed before and after a move | proc | M |
 | M-19 | 1 | "LEM" | Decision or excluded middle as a module parameter (S-10 engine), cost about zero | pattern | S |
-
-### Part 8. Cubical specifics: paths, transport, ΣPathP, HITs and quotients
-
-| Rule | Refs | Other | Example idea | Small | Work |
-| --- | --- | --- | --- | --- | --- |
-| P-1 | 2 | | `cong`/dependent `subst` at `Fam (full n)` against a path lambda and one `subst` | yes | M |
-| P-2 | 1 | | Path lambda applying a heavy transparent operator against a sealed one | yes | M |
-| P-3 | 1 | | `ΣPathP` or `cong₂ _,_` against `λ i → (p i , q i)` at heavy components | pattern | M |
-| P-4 | 2 | | Path between propositions built from concrete data against two directions | pattern | M |
-| P-5 | 2 | | `subst Fam` along a path between concrete trees (transport computes componentwise) against the producer's fact | yes | M |
-| P-6 | 1 | | Whole statement transported against a projection path | pattern | M |
-| P-7 | 1 | | Transport in a family of heavy types against a lower-dimension path | pattern | L |
-| P-8 | 1 | | Computed path inside a family against `J` with an abstract endpoint | pattern | M |
-| P-9 | 2 | | Transported proof term in a compared statement against a hypothesis variable | yes | M |
-| P-10 | 1 | | `subst p` then `subst (sym p)` at `Fam (full n)` against a direct read | yes | S |
-| P-11 | 1 | | Injectivity inline on composite truncated witnesses against two small lemmas | pattern | L |
-| P-12 | 1 | | `Pres` of `Hierarchy.agda` in a `with` scrutinee and a statement (see the design below) | pattern | M |
 
 ### Part 9. Termination and accessibility
 
@@ -353,19 +364,19 @@ their evidence only and say so in their Example field.
 
 ## Estimate and next batches
 
-115 rules remain, by the Work column 73 S, 37 M and 5 L: at the pilot's rates (0.3 h, 1 h, 2 h)
-about 22 + 37 + 10 = 69 hours of agent time. The Agda runs of batch 2 (49 modules, their trials,
-two `--repeat 2` sweeps and two walls) took under half an hour, as in batch 1, so runs are not the
-bottleneck; the trials that find a reproducing form are.
+98 rules remain, by the Work column 69 S, 26 M and 3 L: at the pilot's rates (0.3 h, 1 h, 2 h)
+about 21 + 26 + 6 = 53 hours of agent time. Batch 3 wrote 47 example modules after trials; its
+Agda time before the final sweeps was about 21 minutes in 258 runs, of which about 12 minutes were
+seven capped runs (two at 180 s, two at 90 s, two at 60 s, one at 30 s). Runs are not the
+bottleneck; finding a reproducing form is, and a trial should start at a small size with a cap
+well below 180 s.
 
 Proposed order:
 
-1. **Batch 3 (next): Parts 6 and 8 (R-1 to R-5, P-1 to P-12).** 17 rules. R-1 has the pilot's
-   example idea; P-12 uses the HIT engine and the `with` finding of batch 2 (a `with` normalizes
-   its goal); P-1 to P-10 need transports at `Fam (full n)`; P-3 can start from `I3Bad`. `Fam` is
-   now defined locally in 19 examples; if Part 8 needs it in more than two further rules, move it
-   into `Examples/Common/Tree.agda` (and update its importers) rather than adding a module.
-2. **Batch 4: Parts 7 and 9 (M-1 to M-19, W-1 to W-3).** Mostly the `Kit` engine; M-11 and M-12
-   take the corrected A-9 wording.
-3. **Batch 5: Parts 10 to 13 and the appendices.** Mostly procedures; the runner now implements
-   H-2, Q-11, Q-12, Q-13 and the gut tests of Q-5, Q-6 and Q-23.
+1. **Batch 4 (next): Parts 7 and 9 (M-1 to M-19, W-1 to W-3).** 22 rules, mostly the `Kit` engine.
+   M-11 and M-12 take the corrected A-9 wording; M-11 can point to `R1Good` and `R1Param` for the
+   R-1 caveat; module arguments with implicit binders meet the batch-3 inference finding (I-5).
+2. **Batch 5: Parts 10 to 13 and the appendices.** Mostly procedures; the runner now implements
+   H-2, Q-11, Q-12, Q-13 and the gut tests of Q-5, Q-6 and Q-23. X-6 points to `R1NoEta`. A-1 or
+   A-2 can take the eta-comparison finding in the same pass, and Appendix C the I-6 opaque-predicate
+   and the P-1/P-3 path-lambda refinements.

@@ -10,10 +10,6 @@ open import Cubical.Data.Sigma
 open import Cubical.Data.Unit
 open import Examples.Common.Tree
 
-Fam : Tree → Type
-Fam leaf       = Unit
-Fam (node l r) = Fam l × Fam r
-
 famAll : (t : Tree) → Fam t
 famAll leaf       = tt
 famAll (node l r) = famAll l , famAll r

@@ -11,10 +11,6 @@ open import Cubical.Data.Sigma
 open import Cubical.Data.Unit
 open import Examples.Common.Tree
 
-Fam : Tree → Type
-Fam leaf       = Unit
-Fam (node l r) = Fam l × Fam r
-
 size : ℕ
 size = 14
 
