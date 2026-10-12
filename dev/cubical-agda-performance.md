@@ -35,7 +35,7 @@ A rule rests on two kinds of figures:
   kind and size of the code involved. The development's records are not published, and its module
   names, paths and revisions are not cited.
 
-Rules in the parts that do not have examples yet (Parts 7 and 9 to 13) still cite the record of
+Rules in the parts that do not have examples yet (Parts 10 to 13) still cite the record of
 each figure in the form `archive: <path> <entry>`. The citations show that each figure has a
 recorded source; the archive itself is not published.
 
@@ -2531,6 +2531,16 @@ projection at a time (R-2, P-10).
 
 ## Part 7. Module structure: parameters, telescopes, applications and files
 
+A module parameter is a variable: nothing at it can unfold, and a parameterized body is checked once.
+A module application copies the definitions of its target at substituted types (A-5), and a module
+is a unit of checking with its own fixed cost and its own process peak (A-9, A-11). The examples of
+this part use two engines. The spelling mismatch of Part 1 (`full n` against `full′ n`, and the
+family `Fam` of `Examples/Common/Tree.agda`) prices conversions that a module structure moves,
+repeats or removes. The generic module `Kit` of `Examples/Common/Kit.agda` (24 small lemmas over
+two paths) prices module applications themselves. At the examples' small types an application of
+`Kit` costs about a millisecond, so the rules whose evidence came from heavy copied types reproduce
+only the pattern.
+
 ### M-1. Develop at abstract carriers and variable indices in a parameterized module; instantiate once
 
 - **Rule:** Put the carrier, the indices, the operations and even the semantic interface in a module
@@ -2557,15 +2567,18 @@ projection at a time (R-2, P-10).
   (203.3 against 203.5 s). An abstract environment does not help when the cost is built tree content
   (C-15). Abstracting only the carrier while the presentation stays in the telescope is worse (M-2).
   Generic pieces still pay their concrete elaboration once at instantiation.
+- **Example:** In `Examples/M/M1Bad.agda` four rows about `mirror (mirror …)` of the concrete tree
+  `full size` are proved by `refl`, and each normalizes the tree. In `M1Good.agda` the same rows are
+  proved once in a module `Rows (t : Tree)`, from a lemma proved by induction, and the module is
+  instantiated once at `full size`; the concrete statements read the instance. Depth 16: 4.13 s
+  against 0.35 s (medians of two runs, 2026-10-12).
 - **Evidence:** A retired subtree of 26,483 lines at 0.013 s/line with zero seals, zero postulates
   and zero termination pragmas, against a surviving trunk at 0.104 s/line (7.8x); its two largest
   files (3,490 lines / 102.1 s; 2,775 lines / 60.3 s) had no seals. Generic skeletons 0.0072 and
   0.0097 s/line. A 170-line agreement 71.74 s to 1.42 s (61x) through a generic leaf layer. A
   generic step at a variable 12.8 s cold where the concrete instance walled past 3 min. A generic
   port 100.64 s to 11.92 s (8.4x). Rows at a concrete graph killed after 301 s and 372 s; generic
-  12.18 s. (archive: pod-2026-09-04/dev/LESSONS.md P-k; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T86; L3-32-T93; LJ-1-50; archive:
-  agents-2026-09-05/tasks/LJ-1-646; archive: src/2026-08-05-realize-cone source comments.)
+  12.18 s.
 
 ### M-2. Abstract the source completely: no concrete presentation in a generic telescope
 
@@ -2574,7 +2587,8 @@ projection at a time (R-2, P-10).
   concrete presentation.
 - **Why:** If the telescope still mentions the concrete presentation at symbolic depth (an embedding
   `(m : ℕ) → Pres (# m) → A` with `m` a parameter), elaborating the generic body compares a
-  variable-depth quotient tower against concrete layers.
+  variable-depth quotient tower against concrete layers, and every instantiation compares the
+  telescope's spelling of the presentation with the site's.
 - **Detect:** A "generic" restatement exhausts the heap before any instantiation, while the concrete
   original checks slowly but completes.
 - **Do:**
@@ -2591,12 +2605,18 @@ projection at a time (R-2, P-10).
 - **Limits:** Any concrete term that reappears at the instantiation site keeps its cost (an
   abstract-stack inner module instantiated at each concrete stack regressed +2.82 s). The second hot
   family in the same module needed a different move (M-3).
+- **Example:** `Examples/M/M2Bad.agda` declares `Chase (n : ℕ) (e : Fam (full n) → Tree)
+  (e-inj : …)`, which abstracts the depth but names the presentation `Fam (full n)`. A site whose
+  embedding is stated at `Fam (full′ size)` applies it, and the application compares the two
+  spellings for every argument whose type names the presentation. `M2Good.agda` abstracts the
+  source type, `Chase (E : Type) (e : E → Tree) (e-inj : …)`, and the site passes its own. Depth 16:
+  4.88 s against 0.35 s (medians of two runs, 2026-10-12). Partly reproduced: here the cost is paid
+  at the application; a generic body that walls before any instantiation is not reproduced small.
 - **Evidence:** Carrier-only abstraction: 8 GB exhausted twice (10:26 wall / 621 s user; 26:10 /
   1,563 s user). Full abstraction 1.28 s; two instantiations below noise; two rows 350.8 s to about
   1.5 s (240x); the module 858,964 to 465,501 ms (-45.8 %) for net minus one line, exported
-  signatures byte-identical. Operation as a parameter 29.1 s to 2.3 s (12.8x); a master 41.21 s to
-  11.22 s. (archive: agents-2026-09-05/tasks/archive/L3-32-T101; L3-32-T88; L3-32-T99; LJ-1-24;
-  LJ-1-25; archive: pod-2026-09-04/dev/memos/L3.32-burn-the-boats.md.)
+  signatures byte-identical. Operation as a parameter 29.1 s to 2.3 s (12.8x); a top-level assembly
+  module 41.21 s to 11.22 s.
 
 ### M-3. Lift concrete applications out of proof bodies into module parameters
 
@@ -2604,13 +2624,15 @@ projection at a time (R-2, P-10).
   operations and proofs parameters of one generic module, so the concrete arguments are checked
   once, at the application, in a neutral position.
 - **Why:** Concrete applications such as a fiber of a heavy operation at a tower position force the
-  presentation's normal form in every body. A module application checks them once.
+  presentation's normal form in every body. A module application checks them once. In the example
+  the per-body cost is the inference of the machinery's implicit arguments at the heavy type (P-1,
+  I-3); in the generic module the same inference happens at an abstract type.
 - **Detect:** A gutted one-line body still costs the same (because it still passes the concrete
   arguments). Hot rows whose statements and bodies both mention a concrete tower.
 - **Do:** One generic module whose parameters include the operations (the fiber function, the
   membership proofs, the embedding and its injectivity); each body becomes a one-line application.
   Use positional application of explicit module parameters; match each binder's explicitness to the
-  definition passed in.
+  definition passed in. Pass a hypothesis with implicit binders eta-expanded (I-5).
 - **Limits:** A parameter's binder must match: an implicit `{a}` against an explicit Π gives
   `UnequalTerms`; named application of explicit parameters was rejected once
   (`WrongHidingInApplication`). This cure, transplanted to a module where the cost was a built tree
@@ -2619,12 +2641,15 @@ projection at a time (R-2, P-10).
   ms). An export-preserving wrapper re-paid the walk (69.1 against 55.2 s). Abstracting over a
   recursion's VALUE as a parameter cost more than 400 s ("abstraction is not the cure for
   non-locality", M-5). This rule is also the measured cure for the "statement-bound" class (Q-5).
+- **Example:** In `Examples/M/M3Bad.agda` four bodies apply `cong` at the concrete type
+  `Fam (full size)`, such as `cong (λ p → g (h p)) e`, and each infers its implicit arguments there.
+  In `M3Good.agda` the same bodies sit in `Rows (A : Type) (g h : A → A) (a b : A) (e : a ≡ b)`,
+  applied once by position with the type given. Depth 12: 8.16 s and 1,264 MB against 0.35 s and
+  185 MB (medians of two runs, 2026-10-12).
 - **Evidence:** An injectivity pair 360-390 s, and 190 s with a gutted body still passing concrete
   arguments; lifted: 374.3 s to 82 ms. The module 450.9 s to 64.3 s (470,612 to 64,401 ms on
   landing), with the generic body at 13 ms and the instantiation 35-48 ms; net plus one line;
-  signatures byte-identical. Module total 856 s to 64.4 s across two changes. (archive:
-  agents-2026-09-05/tasks/archive/L3-32-T102; L3-32-T103; L3-32-T106; L3-32-T104; L3-32-T107;
-  archive: pod-2026-09-04/dev/memos/L3.32-burn-the-boats.md.)
+  signatures byte-identical. Module total 856 s to 64.4 s across two changes.
 
 ### M-4. Parameterize walks by module, not by function
 
@@ -2633,20 +2658,26 @@ projection at a time (R-2, P-10).
   and equations flow but nothing unfolds.
 - **Why:** Function arguments are concrete at each call and normalize inside the walk; concrete
   bodies in the environment unfold during it. An abstract frame over an imported cone also hides
-  that cone from conversion.
+  that cone from conversion. A module application checks its arguments once; a function checks them
+  at every call.
 - **Detect:** A walk written `walk : (X : V) → …` runs past minutes cold and never finishes.
-- **Do:** Shelves, keys and stages as abstract module parameters; formulas and readers that never
+- **Do:** Inputs, indices and stages as abstract module parameters; formulas and readers that never
   mention the concrete constructions; instantiate heavy modules at abstract or sealed carriers.
 - **Limits:** The frame moves conversions into the instantiating blocks; the seconds can relocate
   (M-18). An isolated mini-probe did not reproduce the wall, so bisect this class in situ. Not a
   cure for unsolvable implicit constraints (an abstract face with proposition-level implicits still
   failed at 27 s, I-2).
+- **Example:** In `Examples/M/M4Bad.agda` four steps of a walk are functions
+  `stepᵢ : (t : Tree) → Fam t → …`, and the site calls each at `full size` with a value of type
+  `Fam (full′ size)`, so each call compares the two spellings. In `M4Good.agda` the steps sit in
+  `Walk (t : Tree) (x : Fam t)`, instantiated once, and the application pays the comparison once.
+  Depth 16: 4.93 s against 1.51 s (medians of two runs, 2026-10-12). Partly reproduced: the example
+  shows the repeated per-call conversion, not a walk that never finishes.
 - **Evidence:** More than 4 min to whole file about 13 s; more than 4 min to about 30 s. A
   1,400-line module and sixteen description modules instantiated at sealed carriers: 6 s and 14 s. A
   counting module at an abstract carrier 1.01 s where the concrete instantiation ran past 240 s. A
   frame made abstract took a consumer from 21.7 s to 2.72 s (one spot 5,413 ms to 15 ms). A generic
-  reading premium of 1.36x amortized toward 1.0x. (archive: pod-2026-09-04/dev/LESSONS.md P-h, I-4;
-  archive: agents-2026-09-05/tasks/archive/B4D; B4E; G3G4G5; archive: dev/JOURNAL.md.)
+  reading premium of 1.36x amortized toward 1.0x.
 
 ### M-5. Define data in the module whose telescope binds its parameters
 
@@ -2661,9 +2692,15 @@ projection at a time (R-2, P-10).
 - **Limits:** Abstraction alone is not the cure: taking the order as a module parameter while the
   data stayed non-local, or making the parameter implicit at top level, both cost more than 400 s.
   Sealing made no difference once the data was local.
+- **Example:** In `Examples/M/M5Bad.agda` a module `Order (t : Tree)` defines `base = node t t`, and
+  the derived `fringe = mirror O.base` and its fact `mirror fringe ≡ O.base` are defined outside,
+  through the named instance `O = Order (full size)`; the fact's `refl` unfolds the alias and
+  normalizes the tree. In `M5Good.agda` both sit in `Order`, the fact proved at the variable from an
+  induction lemma, and the instance reads it. Depth 18: 6.42 s against 0.33 s (medians of two runs,
+  2026-10-12). Partly reproduced: the cost here is the normalization at the concrete slot (A-1); a
+  unification through an alias that forces a relation open is not reproduced small.
 - **Evidence:** 221-225 s to 2.4 s (local 1.9 s). A reading at fully concrete slots 15 ms against 51
-  s through a named closed alias. (archive: pod-2026-09-04/dev/LESSONS.md Rule 9, Rule 13; archive:
-  src/2026-08-09-rud-route source comments.)
+  s through a named closed alias.
 
 ### M-6. Count what module applications cost: applications, copied definitions, and copied types
 
@@ -2673,8 +2710,9 @@ projection at a time (R-2, P-10).
 - **Why:** A module application copies its target's definitions (A-5). Usually the cost is not the
   copy but the copied telescope's types. Applications inside proof bodies are eager; unused
   top-level ones are lazy.
-- **Detect:** A probe spends most of its time on one application; `Miscellaneous` grows with
-  instantiation sites; one application with many arguments adds seconds and hundreds of MB.
+- **Detect:** A probe spends most of its time on one application; `Miscellaneous` (module-application
+  arguments and interface phases, A-9) grows with instantiation sites; one application with many
+  arguments adds seconds and hundreds of MB.
 - **Do:** Run the frame with a hole to price it first (Q-23). Keep heavy instantiations to one site
   and import the result. Move helpers that do not depend on the frame's parameters to top level (28
   lines copied per instantiation otherwise). Take values the frame does not read as function
@@ -2682,6 +2720,14 @@ projection at a time (R-2, P-10).
 - **Limits:** Removing an application cost more at one site (10 ms through the application, 23 ms by
   direct application). Per-layer costs ranged 0.604-2.82 s across sites (4.7x), so quote ranges. A
   mechanism model predicted the sign but missed the magnitude by about 3x.
+- **Example:** 48 uses of `Kit` at the same arguments, depth 16 (medians of two runs, 2026-10-12):
+  - `Examples/M/M6Bad.agda`: 48 `where` applications, each copying 24 lemmas: 0.42 s.
+  - `M6Once.agda`: one module-level application shared by the 48 uses, class (a): 0.35 s.
+  - `M6Using.agda`: the 48 `where` applications narrowed with `using` to one lemma, class (b):
+    0.38 s.
+
+  At these small types an application costs about 1.5 ms (A-5). Class (c) needs heavy copied types
+  and is not reproduced small.
 - **Evidence:** 27 s of a 30 s probe in one application; one 16-argument application about 5 s and
   570 MiB. Of a 3.6 s row module, the used surface was about 0.12 s and 3.5 s was a seventeen-fact
   telescope whose four facts evaluated built trees. 18 applications 18.29 s. Two applications of an
@@ -2693,10 +2739,7 @@ projection at a time (R-2, P-10).
   16 with one sign in both run orders); the cold whole-tree profile went from 149.59 s to 142.02 s
   (-5.1 %) and plain cold runs about 2.6 % faster; the host stayed at 0.81 s against 0.80 s and no
   module rose by more than 0.06 s. The gain was probably small because module-level applications
-  are lazy and each consumer used only one to three names (A-5; inferred). (archive:
-  pod-2026-09-04/dev/LESSONS.md P-w; archive: agents-2026-09-05/tasks/archive/LJ-1-66; LJ-1-69;
-  archive: agents-2026-09-05/tasks/LJ-1-136; LJ-1-144; archive: src-2026-09-05 source comments;
-  archive: dev/resizing/stage3/reports/shared-satisfaction.md.)
+  are lazy and each consumer used only one to three names (A-5; inferred).
 
 ### M-7. Never interpose a module that re-exports its target
 
@@ -2715,15 +2758,17 @@ projection at a time (R-2, P-10).
 - **Limits:** Narrowing is not automatic: splitting a module so sites copied 10 instead of 11
   definitions (the dead export moved to an unapplied remainder with the same telescope) regressed
   +3.18 s.
+- **Example:** In `Examples/M/M7Bad.agda` an intermediate module `Mid` opens `Kit` publicly and adds
+  two definitions, and 48 sites apply `Mid` in their `where` blocks. In `M7Good.agda` the 48 sites
+  apply `Kit` directly. 0.51 s against 0.43 s (+19 %; medians of two runs, 2026-10-12). The layer's
+  copies are paid at every site; at these small types they cost about 2 ms per site.
 - **Evidence:** Shared frames with abstract arguments +17.23 s; a hoisted frame layer +10.88 s
   (about 100.4 s to about 111.0 s, three runs each); an alias of a byte-identical duplicate tree
   +3.29 s; an abstract-stack inner module at concrete stacks +2.82 s. Wins: record bundle -30 s;
   lift kit 4.28x; a dead cluster removed -9.85 s. One application hosted in an existing,
   already-imported module replaced 56 per-module applications with no regression beyond 0.06 s in
   any module (M-6); the other candidate homes either came after five consumers in the import order
-  or would have added an import edge to most of them. (archive: pod-2026-09-04/dev/LESSONS.md P-w;
-  archive: agents-2026-09-05/tasks/archive/LJ-1-66; LJ-1-63; LJ-1-67; LJ-1-68; archive:
-  dev/resizing/stage3/reports/shared-satisfaction.md.)
+  or would have added an import edge to most of them.
 
 ### M-8. Use qualified projections and one top-level generic helper instead of per-site module applications
 
@@ -2739,21 +2784,26 @@ projection at a time (R-2, P-10).
   (C-24); instantiate once at the site.
 - **Limits:** The per-application figure (about 16 ms) is an upper bound from a large synthetic
   module with cheap types; do not reuse it as a price.
+- **Example:** The pair of A-5: `Examples/A/A5Bad.agda` makes 48 per-site applications of `Kit`
+  and `A5Good.agda` uses the qualified projection `Kit.d₃ p q`: 0.34 s against 0.27 s, interface
+  123 KB against 59 KB (2026-10-12). The memory growth and the cost of re-applying a module named in
+  a type are not reproduced small.
 - **Evidence:** A frame alone 3.23 s / 700 MB; adding one wholesale application 5.50 s / 1.29 GB.
   Three files with wholesale applications 29.17 s / 2.07 GB (variants walled at 2.3 GB); with
   projections 7.79 s / 1.18 GB. A lemma's type with the full application instead of a local alias:
-  8.2 s to 18.5 s (+10.3 s). A generic top-level helper: 1 copied line instead of 28. (archive:
-  pod-2026-09-04/dev/LESSONS.md R-25; archive: agents-2026-09-05/tasks/LJ-1-185; LJ-1-662; LJ-1-144;
-  archive: src-2026-09-05 source comments.)
+  8.2 s to 18.5 s (+10.3 s). A generic top-level helper: 1 copied line instead of 28.
 
 ### M-9. Do not instantiate a large generic body at a concrete point to state a special case
 
 - **Rule:** Obtain a special case by applying the general theorem (`theorem a₀ …`), not by
   instantiating the generic module at the concrete point; when instantiation is needed, do it once
   in one module and export the results.
-- **Why:** The module application re-checks the generic body's contents at the concrete arguments,
-  and a deep concrete carrier chain dominates the cost. A definition whose type re-elaborates a
-  large constructed tree at every module application multiplies it.
+- **Why:** The module application elaborates the copies of the generic body's definitions at the
+  concrete arguments, and a deep concrete carrier chain dominates the cost. A definition whose type
+  re-elaborates a large constructed tree at every module application multiplies it. Agda 2.8.0 does
+  not re-check the copied bodies: in a trial, four applications of a module whose body held a
+  conversion of about 0.6 s added nothing measurable (0.89 s against 0.92 s, 2026-10-12). The cost
+  is inferred to come from the copied types and the application's arguments at the concrete point.
 - **Detect:** The instantiation exhausts the heap while the general theorem checks.
 - **Do:** Apply the theorem. Lift a heavy definition type into a named top-level definition and
   refer to it by name. State results generically inside the generic module; instantiate generic
@@ -2762,40 +2812,55 @@ projection at a time (R-2, P-10).
 - **Limits:** Small instantiations at sealed stages were cheap (14-49 ms). The cost depends on the
   body's content class. A fresh consumer re-pays a cost the delivered module paid once in its own
   build.
+- **Example:** `Examples/M/M9Bad.agda` obtains one special case by instantiating `Kit` (24 lemmas)
+  at the concrete point in a `where` block; `M9Good.agda` applies the lemma `Kit.d₃` at that point.
+  Depth 16: 0.34 s against 0.33 s (medians of two runs, 2026-10-12). Not reproduced small: 24 copies
+  of small lemmas cost about a millisecond, and the example has no heavy content to copy.
 - **Evidence:** An instantiation at a concrete point exhausted 8 GB (exit 251, 696.58 s user); the
   module containing it measured 569.94 s cold for 2,632 lines, 4-5x over its projection of 100-133
   s. A module application at a deep concrete stage cost about 24 s in every frame that mentioned it.
   A generic construction instantiated at a HIT member type ran past 240 s; stated generically, the
-  file took 0.84 s. A naming fix turned a heap wall into a passing check. (archive:
-  agents-2026-09-05/tasks/archive/L3-32-T245; L3-32-T31; L3-32-T9; L3-32-T59; archive:
-  src/2026-08-09-rud-route README and source comments; archive: src-2026-09-05 source comments.)
+  file took 0.84 s. A naming fix turned a heap wall into a passing check.
 
 ### M-10. Sharing across module applications is not free
 
 - **Rule:** Keep a duplicate when the shared form needs a conversion that does not hold
   definitionally, and price the duplicate.
-- **Why:** Each seal is bound to its own module application. A point conversion may not reduce in a
-  different context. An abstract code field in a record does not reduce where `refl` clauses need a
-  concrete function.
+- **Why:** A sealed definition copied by two module applications is stuck in both copies, so the
+  copies agree by `refl` only through their arguments: at no cost when the arguments are
+  syntactically equal, after a full conversion when they are two spellings, and not at all when they
+  are distinct variables joined by a path. A point conversion may not reduce in a different context.
+  An abstract code field in a record does not reduce where `refl` clauses need a concrete function.
 - **Detect:** Deduplicating sealed constants across modules, or merging two copies of a walk, fails
   or yields nothing.
-- **Do:** Derive the concrete function from the record when deduplicating a record carrier.
+- **Do:** Derive the concrete function from the record when deduplicating a record carrier. Where
+  the shared form needs a propositional equation, carry the path or keep each site's copy.
 - **Limits:** Design constraints, not timing walls. Deduplication was blocked when duplicates had
-  different hypothesis lists and the shared generic form walled.
+  different hypothesis lists and the shared generic form walled. The source development's reading
+  that "each seal is bound to its own module application" holds only for arguments that are not
+  syntactically equal (`M10Same`).
+- **Example:** A module `Walk (t : Tree)` with a sealed `seal = mirror t`, applied twice as `A` and
+  `B`, and a shared form `A.seal ≡ B.seal` by `refl`, 2026-10-12 (medians of two runs):
+  - `Examples/M/M10Bad.agda` applies it at two variable trees joined by a path. Expected failure:
+    `UnequalTerms`, `s != t of type Tree`, exit 42, 0.32 s.
+  - `M10Same.agda` applies it twice at `full size`: 0.33 s.
+  - `M10Spelled.agda` applies it at `full size` and `full′ size`: 0.95 s at depth 16, one
+    conversion of the two trees.
 - **Evidence:** Zero measured yield from a sealed-constant dedupe; two copies of a walk kept; one
-  record-carrier dedupe 21 % faster once the code function was derived from the record. (archive:
-  agents-2026-09-05/tasks/archive/L3-32-T208; L3-32-T178; L3-32-T172.)
+  record-carrier dedupe 21 % faster once the code function was derived from the record.
 
 ### M-11. Bundle a wide hypothesis telescope into one record parameter, if every field is cheap
 
 - **Rule:** Replace a module telescope of dozens of hypotheses with one record-typed parameter
   (opened in the body so use sites are unchanged), provided no field type names a transparent heavy
   construction (R-1).
-- **Why:** The telescope is prepended to every definition's stored type and walked by the dead-code
-  pass (A-7); repeated telescopes are re-elaborated at every instantiation site. A record parameter
-  is elaborated once.
-- **Detect:** `DeadCode` dominates the internal profile; most time is in `Miscellaneous`; wrappers
-  instantiating 20-40-parameter modules run at 0.15-0.17 s/line.
+- **Why:** The telescope is prepended to every definition's stored type and walked by the
+  per-definition passes (A-7); repeated telescopes are re-elaborated at every instantiation site. A
+  record parameter is elaborated once.
+- **Detect:** In `--profile=internal`, `DeadCode` dominates (at small scale `Coverage`,
+  `Serialization` and `Typing.TypeSig` grow instead, A-7); in `--profile=definitions` most time is
+  `Miscellaneous`, the unattributed share that holds the telescope types and the interface phases
+  (A-9); wrappers instantiating 20-40-parameter modules run at 0.15-0.17 s/line.
 - **Do:**
 
   ```agda
@@ -2812,13 +2877,17 @@ projection at a time (R-2, P-10).
   more than it returns. Bundling three small restated telescopes saved 0.06-0.34 s inside a 1.5-1.7
   s spread (null). Probes predicted whole-file deltas within 1-3 points at two sites and
   under-predicted a third by 27 points.
+- **Example:** The pair of A-7: `Examples/A/A7Bad.agda` has 80 hypotheses in a module telescope
+  and 80 definitions, `A7Good.agda` bundles them into one record parameter: 1.56 s and 653 MB
+  against 0.62 s and 266 MB (2026-10-12). The field-cost caveat is the pair of R-1: a record field
+  of type `Fam (full size)` costs 2.08 s at depth 18 (`R1Bad`), the same type as a module parameter
+  0.32 s (`R1Good`), and a record declared over a variable tree and applied outside 0.33 s
+  (`R1Param`).
 - **Evidence:** DeadCode 13,018 to 95 ms, file 20,958 to 6,421 ms (-69 %); 2,689 to 26 ms, file
   7,243 to 3,726 ms (-49 %); 2,652 to 25 ms, file 5,291 to 2,521 ms (-52 %) (factors 105-138).
   Landed in three modules 62.48 s to 19.76 s (-68 %). A record bundle 99.07 s to 68.85 s and -32
-  lines, `Miscellaneous` 65,896 to 31,770 ms; elsewhere -30 s and -34.1 s of `Miscellaneous`. A wing
-  of masters 219.14 s to 172.17 s (42.72 s after drift). (archive: agents-2026-09-05/tasks/LJ-1-155;
-  LJ-1-158; LJ-1-177; LJ-1-201; archive: agents-2026-09-05/tasks/archive/LJ-1-62;
-  DIAG-DD24-RESIDUAL; archive: src-2026-09-05 source comments.)
+  lines, `Miscellaneous` 65,896 to 31,770 ms; elsewhere -30 s and -34.1 s of `Miscellaneous`. A
+  group of top-level assembly modules 219.14 s to 172.17 s (42.72 s after drift).
 
 ### M-12. Give each module only the facts its rows use, and keep elaboration frames narrow
 
@@ -2827,17 +2896,21 @@ projection at a time (R-2, P-10).
 - **Why:** Every partial pays for imported facts and telescope entries its rows never use, and the
   frame telescope is re-elaborated. Memory for a frame grows with what it binds (A-11).
 - **Detect:** Obligations time out at the same deadline at every concurrency and cap (Q-24);
-  module-header elaboration with no definition attributed is most of a block.
+  `Miscellaneous`, the share billed to no definition (module telescopes and module-application
+  arguments, A-9), is most of a block's definitions profile.
 - **Do:** Run the heavy object with a hole to measure the frame's floor (Q-23), then trim.
 - **Limits:** The restructured result of the 16-hypothesis case was not recorded; the mechanism
   there is the author's diagnosis, not a profile.
+- **Example:** `Examples/M/M12Bad.agda` is a frame with 60 hypotheses whose 32 rows use four of
+  them; `M12Good.agda` trims the frame to those four. 0.84 s against 0.38 s (medians of two runs,
+  2026-10-12). In the bad module's `--profile=internal` the excess is per row and per stored type:
+  `Typing` 231 ms against 16 ms, `Coverage` 172 ms, `Serialization` 53 ms. The timeouts and memory
+  walls of the evidence are not reproduced small.
 - **Evidence:** 69 to 43 facts: 209.82 s to 122.45 s (-41.6 % for a 37.7 % smaller telescope).
   Trimmed frames closed obligations that had timed out four times at 1,800 s, at 4.12 s and 1.67 s
   floors (7.67 s and 9.66 s whole); one of them had consumed 20,313 s across failed attempts. 63 %
   of one block's cost was module-header elaboration. A 16-hypothesis frame ran out of memory four
-  times, while families of nine and seven collected at 3.56 s and 3.49 s (722-749 MB). (archive:
-  agents-2026-09-05/tasks/archive/LJ-1-62; LJ-1-70; archive: pod-2026-09-04/dev/pod/queue.toml;
-  archive: agents-2026-09-05/tasks/POD-BATCH briefs.)
+  times, while families of nine and seven collected at 3.56 s and 3.49 s (722-749 MB).
 
 ### M-13. Write one generic frame, kit or binder block instead of per-row copies, and price it
 
@@ -2852,19 +2925,25 @@ projection at a time (R-2, P-10).
 - **Do:** A lift kit over abstract propositions; the mirror direction is one instantiation of the
   kit, not a second copy; build only the direction consumers use. Host a kit in an existing module
   (M-16). Prefer a one-parameter kit hosted where a copy already lives. Split a high-parameter kit
-  and share only its low-parameter part.
+  and share only its low-parameter part. Inside the frame, name a heavy goal type once and refer to
+  it by name.
 - **Limits:** Every parameterized kit measured net positive in lines; a kit's parameters are paid at
   every site, and savings were priced at call sites only. The assembly part of a generic kit was
   recorded as costing time. The mirror stayed 3x the other direction because its statements carried
-  extra facts.
+  extra facts. A frame also pays for every heavy type it restates: in the example, rows that each
+  wrote the goal type in their signatures cost 11.77 s against 2.63 s for rows typed by the named
+  goal (single trial run).
+- **Example:** In `Examples/M/M13Bad.agda` eight per-row frames each restate the telescope
+  `(x : Fam (full size)) (y : Fam (full′ size)) (h : x ≡ y)` and the row type `x ≡ y`; each written
+  `x ≡ y` compares the two spellings, sixteen times in all. `M13Good.agda` holds the telescope once,
+  names the goal once, and states the eight rows as lines of a body generic in a row tag. Depth 16:
+  18.70 s against 2.63 s (medians of two runs, 2026-10-12).
 - **Evidence:** Per-row frames paid a 3.6 s telescope thirteen times (about 47 s); one generic frame
   about 5 s. A lift kit 0.07553 to 0.01765 s/line (4.28x; 884 to 387 lines). A six-fold existential
   packed directly ran past 120 s; as a frame generic in its body each reading was one line, file 7.4
   s. Eleven parameters over two sites: +4 lines and +1.23 cold seconds (refused); one parameter over
-  five sites: -104 lines and the tree 0.53 s faster. A shared kit made two masters +0.85 s slower.
-  (archive: pod-2026-09-04/dev/LESSONS.md P-w, Rule 15; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-58; LJ-1-60; LJ-1-59; archive: dev/JOURNAL.md; archive:
-  src/2026-08-13-kits-to-tasks README.)
+  five sites: -104 lines and the tree 0.53 s faster. A shared kit made two top-level assembly
+  modules +0.85 s slower.
 
 ### M-14. Delete unconsumed content and expensive duplicates; price unreached generality by deleting it
 
@@ -2878,6 +2957,9 @@ projection at a time (R-2, P-10).
 - **Limits:** A consumer audit does not make consumed content cheaper (a residue of 4,752 of 6,272
   ms remained). Deleting cheap lines buys almost nothing and worsens per-line ratios (Q-18). A row
   once "blocked on interface stability" had zero consumers.
+- **Example:** `Examples/M/M14Bad.agda` holds twenty consumed rows and an unconsumed section of
+  three definitions, each a conversion between the two spellings at depth 16; `M14Good.agda`
+  deletes the section. 2.37 s against 0.34 s (medians of two runs, 2026-10-12).
 - **Evidence:** An 86-line section with no consumer held 92 % of a module: 150.2 s to 11.5-11.9 s. A
   dead cluster 8,977 of 10,797 ms; removing its 87 lines: 10,797 to 1,735 ms. General-law sections:
   1,278 lines / 43.26 s to 744 lines / 7.94 s (5.45x, with a construction change). Two byte-mirror
@@ -2885,10 +2967,7 @@ projection at a time (R-2, P-10).
   60.57 s to 55.77 s. In contrast, 240 dead lines -0.50 s (noise), 315 lines -11.8 s of 186.43 s, a
   123-line deletion -0.09 s. Two later rounds of cheap deletions were also inside noise: about 130
   dead lines (147.83 s with the round's seals alone against 146.91 s and 147.10 s with the
-  deletions too) and 78 duplicated lines (145.79 s against 144.18 s and 144.56 s). (archive:
-  pod-2026-09-04/dev/LESSONS.md D-30, C-34; archive: agents-2026-09-05/tasks/archive/L3-32-T144;
-  LJ-1-63; LJ-1-64; LJ-1-47; GCH-COMPRESSION-AUDIT; archive: dev/JOURNAL-archived.md; archive:
-  dev/resizing/stage3/reports/perf-baseline.md; archive: dev/resizing/stage3/reports/redundancy.md.)
+  deletions too) and 78 duplicated lines (145.79 s against 144.18 s and 144.56 s).
 
 ### M-15. Put heavy new content in a new module; split heavy compositions across files
 
@@ -2906,6 +2985,11 @@ projection at a time (R-2, P-10).
 - **Limits:** Splitting cannot help when one term alone walls. A split that forces an import cycle
   cannot exist. Position inside a file mattered less than 1 %. The mechanism of the in-host penalty
   was not isolated (inferred).
+- **Example:** The pair of A-11: `Examples/A/A11Bad.agda` holds three memory-heavy declarations and
+  `A11Good.agda` one of them, the split form: 5.88 s and 682 MB against 2.09 s and 658 MB per
+  module (2026-10-12). Not reproduced small: the three declarations cost about three times one, and
+  the peak rose 4 %, because the examples' conversions leave little live data behind (A-11). The
+  examples do not import one another, so a host and a leaf module are not modeled.
 - **Evidence:** A 362-line block cost 860.84 s inside a 6,718-line module (2.378 s/line) and 458.55
   s (1.267 s/line) in a new module; the full 805-line block walled at `-M8g` in place and was green
   at 465.59 s (n=3, spread 0.9 %) as a new module, the host unchanged at 137.36-137.60 s. `CheckRHS`
@@ -2914,11 +2998,8 @@ projection at a time (R-2, P-10).
   wall 265.18-274.99 s; four partials as modules in one file plus composer walled at 373.50 s; four
   separate files green at 139-162 s each, composer 28.98 s; production files 53.20 s total against
   about 274 s probe-derived. A one-file probe at 85 % of the cap split into halves at 56 % and 48 %.
-  Two partials 449 s against four partials 699 s (105 s floor each). Masters five times cheaper than
-  probes that re-copied machinery. (archive: pod-2026-09-04/dev/LESSONS.md C-49; archive:
-  agents-2026-09-05/tasks/LJ-1-275; LJ-1-276; LJ-1-266; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-72; LJ-1-73; LJ-1-74; LJ-1-76; archive:
-  dev/LJ-dispatch-index.md.)
+  Two partials 449 s against four partials 699 s (105 s floor each). Top-level assembly modules five
+  times cheaper than probes that re-copied machinery.
 
 ### M-16. Do not add or split modules for small savings
 
@@ -2930,11 +3011,14 @@ projection at a time (R-2, P-10).
 - **Do:** Split for memory or for blocks worth hundreds of seconds (M-15), not for sub-second wins.
 - **Limits:** This and M-15 are two ends of one trade: fixed per-module cost against per-process
   peak memory.
+- **Example:** A three-lemma kit and a host of twenty rows, 2026-10-12 (medians of two runs):
+  `Examples/M/M16Host.agda`, the host alone, 0.34 s; `M16Good.agda`, the kit housed in the host,
+  0.34 s; `M16Bad.agda`, the kit as a module of its own, 0.33 s, nearly all of it the loading of
+  its imports. Housing the kit adds nothing measurable; splitting it off adds a whole module check.
 - **Evidence:** An 18-line module 0.57-0.65 s. A kit as a new module +1.50 s while its fold site
   saved -0.27 s (noise): tree +1.23 s and +112 lines; the same kind of kit inside an existing module
   cost 0.00 s and the tree went -0.53 s. 73 modules timed one at a time summed 193.85 s against
-  133.70 s for the whole tree cold (1.31-1.45x). (archive: agents-2026-09-05/tasks/archive/LJ-1-63;
-  LJ-1-66; LJ-0-4F; LJ-0-4N; LJ-1-6.)
+  133.70 s for the whole tree cold (1.31-1.45x).
 
 ### M-17. Choose low fan-out homes for new code; edits are priced by dependents
 
@@ -2944,17 +3028,18 @@ projection at a time (R-2, P-10).
   are re-checked in one process, so heap tracks how many dependents re-elaborate (H-8).
 - **Detect:** A 10-line addition with no new imports to a foundational module walls the whole-tree
   check even with warm interfaces.
-- **Do:** `grep -rl "import <host>" src | wc -l`. Measure the new module alone before the whole-tree
-  check.
+- **Do:** `grep -rl "import <host>" <source root> | wc -l` counts the direct importers; the reverse
+  import closure is the real price (T-3). Measure the new module alone before the whole-tree check.
 - **Limits:** One comparison of four hosts. The number of import edges added predicted nothing. In
   one later case an attributed wall came from the tree's build state, not the edit (H-8). A
   high fan-out host is acceptable when the edit touches its consumers anyway: hosting a shared
   instance for 56 consumers re-elaborated only about 35 further dependents once (M-7).
+- **Example:** A procedure; no pair. In the example project (2026-10-12),
+  `grep -rl "import Examples.Common.Tree" Examples | wc -l` gives 187 importers and the same count
+  for `Kit` gives 12, so an edit to `Tree.agda` re-checks about fifteen times as many modules.
 - **Evidence:** A host with 71 dependents walled at `-M4g` with warm interfaces (166.5 s, 4.38 GiB,
   confirmed not a stale interface) and needed an 8 GB run (192.31 s); a host with 2 dependents
-  landed at 21.9 % of a 2 GB cap. (archive: pod-2026-09-04/dev/pod/queue.toml; archive:
-  pod-2026-09-04/scripts/pod/superheavy-check.py; archive: agents-2026-09-05/tasks/LJ-1-630;
-  LJ-1-631.)
+  landed at 21.9 % of a 2 GB cap.
 
 ### M-18. Moving code relocates its cost; time the producer and every consumer
 
@@ -2964,12 +3049,17 @@ projection at a time (R-2, P-10).
   blocks that instantiate it. A body-bound cost moves when the body is gutted; a statement-level
   transport cost vanishes when the statement stops naming the construction.
 - **Detect:** One module gets faster and another slower after a refactor.
-- **Do:** Sum seconds over the cone of the change (Q-15).
+- **Do:** Sum seconds over the cone of the change (Q-15). Gut the producer (`run.sh --gut`) to see
+  how much of the remaining cost it carries.
 - **Limits:** A split that forces an import cycle is impossible.
+- **Example:** A procedure, shown on the pair of S-8. `Examples/S/S8Bad.agda` pays one conversion
+  in each of four consumers (9.45 s); `S8Good.agda` moves it into one producer equation `same`
+  (2.53 s). `run.sh --gut same Examples/S/S8Good.agda` puts the good module at 0.34 s (exit 42,
+  2026-10-12), so the producer carries what remains. The examples do not import one another, so
+  producer and consumers share one module here; in a project, time both modules.
 - **Evidence:** Extracting shared material: one module 193.16 s to 185.01 s and another +9.9 s. A
   probe arm 21.7 s became 2.72 s in its new home while the cost moved downstream. Moving a consumer
-  off a layer cut it 55.0 s (162.80 s to 107.80 s, -34 %, -83 lines). (archive:
-  dev/JOURNAL-archived.md; archive: agents-2026-09-05/tasks/archive/L3-32-T180.)
+  off a layer cut it 55.0 s (162.80 s to 107.80 s, -34 %, -83 lines).
 
 ### M-19. Classical assumptions and principles as module parameters cost almost nothing
 
@@ -2977,11 +3067,14 @@ projection at a time (R-2, P-10).
   rather than postulates; one instance at the right level suffices.
 - **Why:** A parameter is an abstract variable and never unfolds. It also keeps `--safe`.
 - **Detect:** A worry that parameterizing heavy modules over an axiom would slow them.
-- **Do:** `(lem : LEM ℓ)` in the telescope.
+- **Do:** `(lem : (P : Type ℓ) → isProp P → Dec P)` in the telescope.
 - **Limits:** Deep clusters were not exercised in the measured spike.
+- **Example:** `Examples/M/M19Param.agda` takes excluded middle as the parameter
+  `lem : (P : Type) → isProp P → Dec P` and uses it once; `M19Plain.agda` is the same content
+  without the parameter and its one use. 0.34 s against 0.34 s (medians of two runs, 2026-10-12).
+  The bad form, a postulate, is excluded by `--safe` and is not written.
 - **Evidence:** A slice 43.3 s to 44.2 s (+1.9 %), worst module +5 %. A separation principle as a
-  parameter measured to hide no cost. (archive: dev/JOURNAL-archived.md; archive:
-  agents-2026-09-05/tasks/LJ-1-154.)
+  parameter measured to hide no cost.
 
 ---
 
@@ -3335,28 +3428,61 @@ something compares its result.
 
 ## Part 9. Termination and accessibility
 
+These rules are about shape more than cost: a recursion written in the right shape is accepted by
+the termination checker and stays cheap, and one written in the wrong shape is rejected. The
+examples use the accessibility predicate `Acc` and its projection `access` from the cubical
+library's `Cubical.Induction.WellFounded`, with the order `_<_` on ℕ or an abstract relation. The
+rejected forms are expected failures, and every example checks in well under a second.
+
 ### W-1. Do not alias accessibility constructors with at-patterns; split nested accessibility into outer and inner recursions
 
 - **Rule:** Avoid at-pattern aliases of `acc`, and write nested accessibility eliminations as an
   outer and an inner recursion.
 - **Why:** An at-pattern alias reconstructs the term and loses the equality the termination checker
-  needs.
+  needs. In the example the alias `am@(acc rm)` appears in the rejected call as `acc rm`, and the
+  checker does not reduce `access (acc rm) m′ p` to the smaller `rm m′ p`.
 - **Detect:** The termination checker rejects an otherwise structural descent.
-- **Do:** Outer recursion on one accessibility proof, inner recursion on the other.
-- **Limits:** A correctness and shape rule; the resulting code was also cheap.
-- **Evidence:** The resulting chapter: 279 lines at 1.1 s. (archive: pod-2026-09-04/dev/LESSONS.md
-  T-1.)
+- **Do:** Outer recursion on one accessibility proof, inner recursion on the other. Read smaller
+  proofs from the matched constructor's function (`rm m′ p`), never through a projection.
+- **Limits:** A correctness and shape rule; the resulting code was also cheap. Agda 2.8.0 accepts an
+  alias that is only passed on unchanged (`W1Alias`); what it rejects is a smaller proof read back
+  through the alias.
+- **Example:** A lexicographic recursion on two indices, 2026-10-12 (medians of two runs):
+  - `Examples/W/W1Bad.agda` takes both accessibility proofs in one function and reads the outer
+    one back with `access am m′ p`. Expected failure: `TerminationIssue` with the problematic call
+    `f m′ n′ (access (acc rm) m′ p) (<-wellfounded n′)`, exit 42, 0.40 s.
+  - `W1Alias.agda` uses the alias only to pass the outer proof on in the inner call: accepted,
+    0.41 s.
+  - `W1Good.agda` writes an outer recursion on the first proof and an inner recursion on the
+    second, with no alias: 0.41 s.
+- **Evidence:** The resulting module: 279 lines at 1.1 s.
 
 ### W-2. Recurse on accessibility of the transitive closure when the descent is several steps
 
 - **Rule:** When a child sits several relation steps down, build accessibility of the transitive
   closure once, with a mutual pair whose two-argument descent the checker accepts, and recurse on
   that.
-- **Why:** Composing accessibility projections is rejected by the termination checker.
+- **Why:** Composing accessibility projections is rejected by the termination checker: the
+  projection of a smaller proof is a function call, not a smaller term.
 - **Detect:** Multi-step descent rejected.
 - **Do:** A mutual `accTC` and `goTC`.
+
+  ```agda
+  accTC : Acc R x → Acc TC x
+  goTC  : ((z : A) → R z x → Acc R z) → TC y x → Acc TC y
+  accTC (acc r)     = acc (λ y t → goTC r t)
+  goTC r (one p)    = accTC (r _ p)
+  goTC r (more p t) = access (goTC r t) _ (one p)
+  ```
 - **Limits:** None recorded.
-- **Evidence:** A 1,235-line chapter at 4.8 s cold. (archive: pod-2026-09-04/dev/LESSONS.md T-2.)
+- **Example:** A recursion whose calls go to grandchildren, at an abstract relation `R`, 2026-10-12
+  (medians of two runs):
+  - `Examples/W/W2Bad.agda` recurses on `Acc R` and reaches a grandchild through
+    `access (r y q) z p`. Expected failure: `TerminationIssue`, exit 42, 0.13 s.
+  - `W2Good.agda` defines the closure `TC` with constructors `one` and `more`, builds
+    `Acc TC` from `Acc R` by the mutual pair above, and recurses on it; a grandchild is the single
+    closure step `more p (one q)`: 0.16 s.
+- **Evidence:** A 1,235-line module at 4.8 s cold.
 
 ### W-3. Write well-founded recursion by size, with nested accessibility, inside a module carrying the outer hypothesis
 
@@ -3366,9 +3492,22 @@ something compares its result.
 - **Why:** Every obligation stays local; nothing concrete enters conversion.
 - **Detect:** A design choice, measured as the cheapest module in its set.
 - **Do:** Parameterize the inner recursion by the outer induction hypothesis.
+
+  ```agda
+  module Inner (m : ℕ) (ih : (m′ : ℕ) → m′ < m → (n : ℕ) → Q m′ n) where
+    inner : (n : ℕ) → Acc _<_ n → Q m n
+    inner n (acc rn) = step m n ih (λ n′ q → inner n′ (rn n′ q))
+  ```
 - **Limits:** One module. Never compare two copies of a recursion by `refl` (C-24, E-7).
-- **Evidence:** 0.008 s per obligation (0.10x the benchmark); a tree-order chapter 279 lines at 1.1
-  s. (archive: pod-2026-09-04/dev/ARCHIVE.md; archive: dev/JOURNAL-archived.md.)
+- **Example:** A lexicographic recursion on two indices, 2026-10-12 (medians of two runs):
+  `Examples/W/W3Bad.agda` carries a fuel argument that bounds the outer index, with an arithmetic
+  obligation at every outer call and a refuted base case; `W3Good.agda` uses the library's strong
+  induction for the outer index, the module `Inner` above for the inner one, and seals the result
+  with its computation law. 0.41 s against 0.41 s. Not reproduced small: both forms are cheap at
+  this size, and the example shows the shape. The cost of an unsealed recursion that consumers
+  compute is the pair of S-5.
+- **Evidence:** 0.008 s per obligation (0.10x the benchmark); a tree-order module 279 lines at 1.1
+  s.
 
 ---
 

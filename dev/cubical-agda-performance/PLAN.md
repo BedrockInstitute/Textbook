@@ -6,19 +6,20 @@ this example project. Delete it when every rule has been rewritten.
 ## State
 
 Rewritten with examples: the front matter, Part 0, Part 1 (A-1 to A-12), Part 2 (C-1 to C-30),
-Part 3 (S-1 to S-16), Part 4 (E-1 to E-14), Part 5 (I-1 to I-6), Part 6 (R-1 to R-5) and Part 8
-(P-1 to P-12), 95 rules; I-7 and X-11 were reduced to pointers (decision 1 below). S-15 (case 4)
-and E-4 carry the batch-2 `with` qualifier. Every other rule still cites the unpublished archive
-(`archive: <path> <entry>`). The count
+Part 3 (S-1 to S-16), Part 4 (E-1 to E-14), Part 5 (I-1 to I-6), Part 6 (R-1 to R-5), Part 7 (M-1
+to M-19), Part 8 (P-1 to P-12) and Part 9 (W-1 to W-3), 117 rules; I-7 and X-11 were reduced to
+pointers (decision 1 below). S-15 (case 4) and E-4 carry the batch-2 `with` qualifier. Every other
+rule (Parts 10 to 13) still cites the unpublished archive (`archive: <path> <entry>`). The count
 
 ```sh
 grep -cE '\b(L|V|FOL|Base)\.[A-Za-z]|src/|dev/resizing|\b[0-9a-f]{7,40}\b|archive:' \
   dev/cubical-agda-performance.md
 ```
 
-gives 193 (220 before batch 3, 252 before batch 2, 320 before batch 1), including one descriptive
-sentence in "Sources" that goes when the last citation goes. Some citations wrap onto a second line
-(`agents-2026-09-05/tasks/...` without `archive:`); remove the whole parenthesis.
+gives 143 (193 before batch 4, 220 before batch 3, 252 before batch 2, 320 before batch 1),
+including one descriptive sentence in "Sources" that goes when the last citation goes. Some
+citations wrap onto a second line (`agents-2026-09-05/tasks/...` without `archive:`); remove the
+whole parenthesis.
 
 ## Owner decisions applied (2026-10-12, batch 1)
 
@@ -176,6 +177,40 @@ From batch 3:
   transport), P-8, P-9, P-10 (the transport computation cannot be separated from the eta walk; the
   round trip of P-10 costs nothing by itself). No expected failures in Parts 6 and 8.
 
+From batch 4:
+
+- Module applications do not re-check bodies. Four applications of a module whose body held a
+  conversion of about 0.6 s added nothing (trial: 0.89 s against 0.92 s without them); M-9's Why
+  now says so, and its cost is attributed (inferred) to copied types and application arguments.
+  An application at the examples' small types costs about 1.5 ms (`M6Bad` against `M6Once`), and
+  `using` on a `where` application saves part of it (`M6Using`). A re-exporting layer costs about
+  2 ms per site (`M7Bad`, +19 %).
+- Sealed copies across applications (M-10). Two applications of a module with an opaque
+  definition at syntactically equal arguments give definitionally equal copies (`M10Same`, free);
+  at two spellings `refl` holds after a conversion of the arguments (`M10Spelled`); at two variables
+  joined by a path it fails (`M10Bad`). M-10's Why and Limits were refined accordingly.
+- Restated heavy types (M-13). Every written `x ≡ y` with `x : Fam (full n)` and
+  `y : Fam (full′ n)` re-compares the two spellings, in a telescope or in a signature alike; a frame
+  that names the goal once pays it once. A trial whose generic rows each restated the goal cost
+  11.77 s against 2.63 s.
+- Profiles (M-11, M-12). `M12Bad`'s excess over `M12Good` is per row and per stored type
+  (`Typing` 231 ms against 16 ms, `Coverage` 172 ms, `Serialization` 53 ms), not module-header
+  time; the M-11 and M-12 Detect lines now use the A-9 terms.
+- Termination (W-1, W-2). Agda 2.8.0 accepts an at-pattern alias of `acc` that is passed on
+  unchanged (`W1Alias`); it rejects a smaller proof read back through the alias with `access`, and
+  reports the alias reconstructed (`access (acc rm) m′ p`). Composite `access` projections are
+  rejected (`W2Bad`); the transitive-closure pair of W-2 is accepted at an abstract relation.
+- Not reproduced small: M-9 (no heavy content to copy), M-15 (the in-host penalty; A-11's
+  finding), M-19 and W-3 (pattern; both forms cost the same). Partly: M-2 (the cost is paid at the
+  application, not in the generic body), M-4 (per-call conversions, not a runaway walk), M-5 (the
+  concrete-slot normalization, not unification through an alias), M-6 (classes a and b only), M-8
+  (points to the A-5 pair), M-11 (points to the A-7 and R-1 pairs). Procedures: M-17 (importer
+  counts of the example project), M-18 (the S-8 pair with `--gut same`). Expected failures:
+  `M10Bad`, `W1Bad`, `W2Bad`.
+- No new `Examples/Common` module was needed; `Examples/Floor.agda` is unchanged. The examples of
+  Part 7 import only `Tree` and `Kit`; Part 9 imports `Cubical.Induction.WellFounded` and the
+  order on ℕ.
+
 ## Design of the shared HIT engine (`Examples/Common/Hierarchy.agda`)
 
 Used by C-2, C-10, C-12, C-14 and C-19 to C-21; designed once for P-12 and any later rule about
@@ -206,38 +241,6 @@ source development. Small: whether the cost difference can be reproduced small (
 example compiles but shows no cost; fail = the bad form is a type error, `-- EXPECT: fail`; proc =
 a procedure or measurement rule, demonstrated with the runner or with existing examples, no pair).
 Work: S under 30 min, M 30 to 90 min, L over 90 min, including runs and the rule text.
-
-### Part 7. Module structure: parameters, telescopes, applications and files
-
-| Rule | Refs | Other | Example idea | Small | Work |
-| --- | --- | --- | --- | --- | --- |
-| M-1 | 3 | | Kit proved at abstract carriers and instantiated once against per-site concrete proofs | yes | M |
-| M-2 | 2 | | Generic telescope that still names a concrete presentation against a fully abstract source | pattern | M |
-| M-3 | 2 | | Proof bodies applying machinery at `full n` against module parameters | yes | M |
-| M-4 | 2 | | Walk parameterized by function against by module | pattern | M |
-| M-5 | 2 | "src" | Projection defined outside the module binding its parameters | pattern | S |
-| M-6 | 4 | | Kit variants: fewer applications, fewer copied definitions, cheaper copied types (extends A-5, A-8) | yes | M |
-| M-7 | 3 | | Kit behind a re-exporting module against direct | yes | S |
-| M-8 | 3 | | Points to the A-5 pair | yes | S |
-| M-9 | 3 | | Special case by instantiating a generic module at a concrete point against applying the theorem | yes | S |
-| M-10 | 1 | | Shared form needing a non-definitional conversion against a priced duplicate | pattern | M |
-| M-11 | 3 | | Points to the A-7 pair; R-1 caveat | yes | S |
-| M-12 | 3 | | Frame with many unused hypotheses against a trimmed one | yes | M |
-| M-13 | 3 | "src" | Per-row copies against one generic frame | pattern | M |
-| M-14 | 4 | | Unconsumed generality deleted (Kit with 24 against 3 definitions, A-5 engine) | yes | S |
-| M-15 | 3 | | Heavy composition in one module against split modules, peak RSS (A-11 engine) | yes | M |
-| M-16 | 1 | | One extra module re-pays the import floor (about 0.2 s here) | yes | S |
-| M-17 | 2 | "src" in a grep | Procedure; replace `src` by `<source root>` | proc | S |
-| M-18 | 2 | | S-8 producer and consumers in separate modules, timed before and after a move | proc | M |
-| M-19 | 1 | "LEM" | Decision or excluded middle as a module parameter (S-10 engine), cost about zero | pattern | S |
-
-### Part 9. Termination and accessibility
-
-| Rule | Refs | Other | Example idea | Small | Work |
-| --- | --- | --- | --- | --- | --- |
-| W-1 | 1 | | At-pattern alias of `acc` (termination or time) against outer and inner recursions | pattern or fail | M |
-| W-2 | 1 | | Multi-step descent on the transitive closure's accessibility | pattern | L |
-| W-3 | 1 | "chapter" | Well-order on finite trees by size with nested accessibility, sealed (S-5) | pattern | L |
 
 ### Part 10. Memory and the GHC runtime
 
@@ -364,19 +367,16 @@ their evidence only and say so in their Example field.
 
 ## Estimate and next batches
 
-98 rules remain, by the Work column 69 S, 26 M and 3 L: at the pilot's rates (0.3 h, 1 h, 2 h)
-about 21 + 26 + 6 = 53 hours of agent time. Batch 3 wrote 47 example modules after trials; its
-Agda time before the final sweeps was about 21 minutes in 258 runs, of which about 12 minutes were
-seven capped runs (two at 180 s, two at 90 s, two at 60 s, one at 30 s). Runs are not the
-bottleneck; finding a reproducing form is, and a trial should start at a small size with a cap
-well below 180 s.
+76 rules remain, by the Work column 60 S, 15 M and 1 L: at the pilot's rates (0.3 h, 1 h, 2 h)
+about 18 + 15 + 2 = 35 hours of agent time. Batch 4 wrote 38 example modules (including three
+expected failures) after trials; its Agda time was about 5 minutes in about 130 runs, with no
+capped run. As in batch 3, runs are not the bottleneck; finding a reproducing form is.
 
 Proposed order:
 
-1. **Batch 4 (next): Parts 7 and 9 (M-1 to M-19, W-1 to W-3).** 22 rules, mostly the `Kit` engine.
-   M-11 and M-12 take the corrected A-9 wording; M-11 can point to `R1Good` and `R1Param` for the
-   R-1 caveat; module arguments with implicit binders meet the batch-3 inference finding (I-5).
-2. **Batch 5: Parts 10 to 13 and the appendices.** Mostly procedures; the runner now implements
-   H-2, Q-11, Q-12, Q-13 and the gut tests of Q-5, Q-6 and Q-23. X-6 points to `R1NoEta`. A-1 or
-   A-2 can take the eta-comparison finding in the same pass, and Appendix C the I-6 opaque-predicate
-   and the P-1/P-3 path-lambda refinements.
+1. **Batch 5 (next): Parts 10 to 13 and the appendices.** Mostly procedures; the runner now
+   implements H-2, Q-11, Q-12, Q-13 and the gut tests of Q-5, Q-6 and Q-23, and Q-23 can reuse the
+   M-18 gut run of `S8Good`. X-4 points to the M-7 pair, X-6 to `R1NoEta`, X-14 to the A-9 residue
+   reading. A-1 or A-2 can take the eta-comparison finding in the same pass, and Appendix C the I-6
+   opaque-predicate, the P-1/P-3 path-lambda and the M-10 sealed-copy refinements. When the last
+   citation goes, remove the "Sources" sentence about `archive:` citations and this plan.
