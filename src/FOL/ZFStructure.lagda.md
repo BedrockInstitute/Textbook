@@ -888,6 +888,25 @@ sheafUniform X Y a = (λ p → p) , (λ p → p)
 ```
 
 <!--en-->
+**Lemma** (`stableUniform`{.Agda}) The stable reading is uniform.
+
+**Proof** The argument is the same: a truth value of `stableTruth`{.Agda} holds when its underlying type `⟨_⟩♯`{.Agda} is inhabited, over every carrier. Only the existential depends on the carrier, and agreement compares truth values, not quantifiers.
+<!--zh-->
+**引理** (`stableUniform`{.Agda}) 稳定读法是一致的。
+
+**证明** 论证相同：在每个载体上，`stableTruth`{.Agda} 的真值成立就是它的底层类型 `⟨_⟩♯`{.Agda} 有居民。只有存在量词依赖于载体，而相符比较的是真值，不是量词。
+<!--ja-->
+**補題** (`stableUniform`{.Agda}) 安定な読み方は一様である。
+
+**証明** 議論は同じである。どの台の上でも、`stableTruth`{.Agda} の真理値が成り立つとはその基礎型 `⟨_⟩♯`{.Agda} に元があることである。台に依存するのは存在量化子だけであり、一致が比べるのは真理値であって量化子ではない。
+<!--/-->
+
+```agda
+stableUniform : ∀ {ℓ} → Uniform (stableTruth {ℓ})
+stableUniform X Y a = (λ p → p) , (λ p → p)
+```
+
+<!--en-->
 The module below fixes the two structures, a truth-value object for each, a proof that the two objects agree, and the interpretations `ι₁`{.Agda} and `ι₂`{.Agda} of a common constant domain `K`{.Agda}.
 <!--zh-->
 下面的模块固定这两个结构、各自的真值对象、两个真值对象相符的证明，以及它们对共同常元域 `K`{.Agda} 的解释 `ι₁`{.Agda} 与 `ι₂`{.Agda}。

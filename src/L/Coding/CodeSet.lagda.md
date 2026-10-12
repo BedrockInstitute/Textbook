@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter constructs the set `AllCodes`{.Agda}, whose members are exactly the keys, at every arity, of formulas over the members of a given constructible set. Its membership theorems pass between a key, its arity numeral and the decoded formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter constructs the set `AllCodes`{.Agda}, whose members are exactly the keys, at every arity, of formulas over the members of a given constructible set. Its membership theorems pass between a key, its arity numeral and the decoded formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章构造集合 `AllCodes`{.Agda}，其成员恰是给定可构造集合的成员为常元的公式在每个元数下的键。其成员关系定理在键、其元数数码与解码所得的公式之间往返。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章构造集合 `AllCodes`{.Agda}，其成员恰是给定可构造集合的成员为常元的公式在每个元数下的键。其成员关系定理在键、其元数数码与解码所得的公式之间往返。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は集合 `AllCodes`{.Agda} を構成する。その要素は、与えられた構成可能集合の要素を定数とする論理式の、すべてのアリティにおける鍵にちょうど一致する。その所属に関する定理は、鍵、そのアリティの数項、復号された論理式の間を行き来する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は集合 `AllCodes`{.Agda} を構成する。その要素は、与えられた構成可能集合の要素を定数とする論理式の、すべてのアリティにおける鍵にちょうど一致する。その所属に関する定理は、鍵、そのアリティの数項、復号された論理式の間を行き来する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.CodeSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -39,8 +40,8 @@ open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
-open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ; ω-specL )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate )

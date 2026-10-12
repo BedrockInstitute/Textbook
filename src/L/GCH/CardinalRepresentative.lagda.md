@@ -40,6 +40,7 @@ module L.GCH.CardinalRepresentative {ℓ : Level} (nr : NullResizing ℓ) (Ω♯
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; bind♯; squash♯ )
 open import Base.ResizedLEM using ( module Classical )
@@ -52,7 +53,7 @@ open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL; module LeastCardInjL )
 open import L.WellOrder.Base {ℓ} using ( IsLeast; leastExists; module SWO♯ )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( inclusion-coded; injl-trans )
 ```
 
 <!--en-->

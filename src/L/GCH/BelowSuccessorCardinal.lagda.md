@@ -28,6 +28,7 @@ module L.GCH.BelowSuccessorCardinal {ℓ : Level} (nr : NullResizing ℓ) (Ω♯
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; null∥∥♯; ∥_∥♯ₚ[_]; squash♯; ∣_∣♯; rec♯ )
 open import Base.ResizedLEM using ( module Classical )
@@ -37,7 +38,7 @@ open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; isL )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; SuccCardL; IsCardinalL )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( inclusion-coded; injl-trans )
 ```
 
 <!--en-->

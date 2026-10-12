@@ -28,6 +28,7 @@ module L.GCH.BoundedSubset {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionalV )
@@ -41,7 +42,7 @@ open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
 open import L.GCH.Assembly {ℓ} nr Ω♯r using ( InternalBoundedSubset )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( inclusion-coded; injl-trans )
 open import L.GCH.SkolemHull {ℓ} Ω♯r
   using ( module UnionKit; module HullStage; module HullElemDown )
 open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( prodL; ω⊆; pair-law )

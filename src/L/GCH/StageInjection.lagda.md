@@ -28,6 +28,7 @@ module L.GCH.StageInjection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω�
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf using ( isNull; null∧; ⟨_⟩♯; rec♯; bind♯; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
@@ -44,9 +45,9 @@ open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
 open import L.GCH.Assembly {ℓ} nr Ω♯r using ( StageCountedCoded )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( inclusion-coded; injl-trans )
 open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
+open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.SkolemHull {ℓ} Ω♯r
   using ( module Frame; module HullStage; module HullElemDown )
 open import L.GCH.ConstructibleHull {ℓ} nr Ω♯r using ( module PiIn; module Condense′ )

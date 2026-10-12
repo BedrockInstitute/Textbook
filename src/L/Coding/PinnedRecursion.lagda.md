@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-A satisfaction table is described, not constructed: the formula `tableAt`{.Agda} lists what a set of key-value pairs must satisfy. Two questions follow. Does the description determine the table, so that every set meeting it records the recursively defined set `Sat`{.Agda} at each of its keys? And does a table built by the recursion meet the description? This chapter proves, over an index set closed under subcodes, that a table satisfying the specification records at each of its keys the recursively defined satisfaction set (`pinned`{.Agda}), so the recursion is pinned to that index set. Conversely, it derives the clauses of the specification from the canonical data for the carrier, the tags and the environment tower (`SatHoldsC`{.Agda}), and checks that the table and the slot of a formula supply that data. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+A satisfaction table is described, not constructed: the formula `tableAt`{.Agda} lists what a set of key-value pairs must satisfy. Two questions follow. Does the description determine the table, so that every set meeting it records the recursively defined set `Sat`{.Agda} at each of its keys? And does a table built by the recursion meet the description? This chapter proves, over an index set closed under subcodes, that a table satisfying the specification records at each of its keys the recursively defined satisfaction set (`pinned`{.Agda}), so the recursion is pinned to that index set. Conversely, it derives the clauses of the specification from the canonical data for the carrier, the tags and the environment tower (`SatHoldsC`{.Agda}), and checks that the table and the slot of a formula supply that data. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-满足关系表由一条公式 `tableAt`{.Agda} 描述，而不是被构造出来：这条公式列出由键与取值构成的对所组成的集合必须满足的条件。由此产生两个问题。这一描述是否确定了这张表，即满足它的每个集合是否在每个键处记录的都是递归定义的集合 `Sat`{.Agda}？反过来，由递归构造出的表是否满足该描述？本章先在对子码封闭的索引集上证明：满足表规格的表在它的每个键处记录的正是递归定义的满足关系集 (`pinned`{.Agda})，于是递归被固定在这个索引集上。反过来，本章由载体、标签与环境塔的典范数据推出该规格的各条子句 (`SatHoldsC`{.Agda})，并验证一个公式的表与槽位提供了这些数据。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+满足关系表由一条公式 `tableAt`{.Agda} 描述，而不是被构造出来：这条公式列出由键与取值构成的对所组成的集合必须满足的条件。由此产生两个问题。这一描述是否确定了这张表，即满足它的每个集合是否在每个键处记录的都是递归定义的集合 `Sat`{.Agda}？反过来，由递归构造出的表是否满足该描述？本章先在对子码封闭的索引集上证明：满足表规格的表在它的每个键处记录的正是递归定义的满足关系集 (`pinned`{.Agda})，于是递归被固定在这个索引集上。反过来，本章由载体、标签与环境塔的典范数据推出该规格的各条子句 (`SatHoldsC`{.Agda})，并验证一个公式的表与槽位提供了这些数据。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-充足関係表は構成されるのではなく、論理式 `tableAt`{.Agda} によって記述される。この論理式は、鍵と値の対からなる集合が満たすべき条件を並べたものである。そこで二つの問いが生じる。この記述は表を定めるか、すなわちそれを満たす任意の集合は、各鍵に再帰的に定義された集合 `Sat`{.Agda} を記録するか。また、再帰によって作った表はこの記述を満たすか。本章はまず、部分符号について閉じた添字集合の上で、表の仕様を満たす表が各鍵に記録するのは再帰的に定義された充足関係の集合であることを証明する (`pinned`{.Agda})。こうして再帰はその添字集合に固定される。逆に、台、タグ、環境の塔についての正準なデータから、その仕様の各節を導き (`SatHoldsC`{.Agda})、論理式の表とスロットがそのデータを与えることを確かめる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+充足関係表は構成されるのではなく、論理式 `tableAt`{.Agda} によって記述される。この論理式は、鍵と値の対からなる集合が満たすべき条件を並べたものである。そこで二つの問いが生じる。この記述は表を定めるか、すなわちそれを満たす任意の集合は、各鍵に再帰的に定義された集合 `Sat`{.Agda} を記録するか。また、再帰によって作った表はこの記述を満たすか。本章はまず、部分符号について閉じた添字集合の上で、表の仕様を満たす表が各鍵に記録するのは再帰的に定義された充足関係の集合であることを証明する (`pinned`{.Agda})。こうして再帰はその添字集合に固定される。逆に、台、タグ、環境の塔についての正準なデータから、その仕様の各節を導き (`SatHoldsC`{.Agda})、論理式の表とスロットがそのデータを与えることを確かめる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.PinnedRecursion {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.PinnedRecursion {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -46,20 +47,20 @@ open import L.Coding.Expressions {ℓ} Ω♯r using
 open import L.Coding.Closure {ℓ} Ω♯r using
   ( closedAt; closedAt-out; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt
   ; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( sglʟ; cupʟ; tree; tree-inv )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes; AllCodes-out; keyS; codeS )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
-open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( asConst )
-open import L.Coding.SatisfactionTable {ℓ} nr Ω♯r using
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( AllCodes; AllCodes-out; keyS; codeS )
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r using ( asConst )
+open import L.Coding.SatisfactionTable {ℓ} ds Ω♯r using
   ( keyʟ; slot; satTable; entry-out; inSlot; ent-slot ) renaming ( total to slotTotal )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; fstS; sndS; bigAnd-in; bigAnd-out )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module TowerRead )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( towerAt; module TowerRead )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags )
 open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
 open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tmIs; tableAt; tableAt-out; tableAt-in; module Clause; module Rel )
-open import L.Coding.SatisfactionClauseSemantics {ℓ} nr Ω♯r using
+open import L.Coding.SatisfactionClauseSemantics {ℓ} ds Ω♯r using
   ( extB-out; extB-in; ExtFact; ext-unique; module Frame; module RelRead; module Bridge )
 ```
 

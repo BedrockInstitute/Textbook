@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-The preceding chapters gave the limit stage `Lset ω`{.Agda} the well-order `limitOrder`{.Agda}. It compares two elements first by the finite stage at which each first appears, and compares elements that appear at the same stage by their earliest disagreement there. That order is a relation on a type, outside the constructible universe. This chapter says it inside. It describes the order by a formula of the language of sets (`LimitOrdAt`{.Agda}), proves that the formula holds of two elements exactly when the first precedes the second, and realizes the order as a set of the constructible universe (`codeOrder`{.Agda}) whose elements are the ordered pairs of related elements. The construction takes place in the module `Described`{.Agda}, whose parameters are a formula for the order of the finite stages and the two directions of its correctness. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+The preceding chapters gave the limit stage `Lset ω`{.Agda} the well-order `limitOrder`{.Agda}. It compares two elements first by the finite stage at which each first appears, and compares elements that appear at the same stage by their earliest disagreement there. That order is a relation on a type, outside the constructible universe. This chapter says it inside. It describes the order by a formula of the language of sets (`LimitOrdAt`{.Agda}), proves that the formula holds of two elements exactly when the first precedes the second, and realizes the order as a set of the constructible universe (`codeOrder`{.Agda}) whose elements are the ordered pairs of related elements. The construction takes place in the module `Described`{.Agda}, whose parameters are a formula for the order of the finite stages and the two directions of its correctness. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-前面的章节在极限层 `Lset ω`{.Agda} 上给出了良序 `limitOrder`{.Agda}。它先按两个元素各自首次出现的有限层比较，对在同一[层]{.term-ref #stage}出现的元素，再按它们在该[层]{.term-ref #stage}上的最早分歧比较。这条序是类型上的关系，位于可构造宇宙之外。本章把它在内部说出来：用集合论语言的公式描述这条序 (`LimitOrdAt`{.Agda})，证明该公式对两个元素成立，当且仅当前者先于后者，并把这条序实现为可构造宇宙中的集合 (`codeOrder`{.Agda})，其元素恰是相关元素的有序对。该构造在模块 `Described`{.Agda} 中进行，其参数是描述有限层之序的公式及其两个方向的正确性。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+前面的章节在极限层 `Lset ω`{.Agda} 上给出了良序 `limitOrder`{.Agda}。它先按两个元素各自首次出现的有限层比较，对在同一[层]{.term-ref #stage}出现的元素，再按它们在该[层]{.term-ref #stage}上的最早分歧比较。这条序是类型上的关系，位于可构造宇宙之外。本章把它在内部说出来：用集合论语言的公式描述这条序 (`LimitOrdAt`{.Agda})，证明该公式对两个元素成立，当且仅当前者先于后者，并把这条序实现为可构造宇宙中的集合 (`codeOrder`{.Agda})，其元素恰是相关元素的有序对。该构造在模块 `Described`{.Agda} 中进行，其参数是描述有限层之序的公式及其两个方向的正确性。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-これまでの章は、極限段階 `Lset ω`{.Agda} に整列順序 `limitOrder`{.Agda} を与えた。この順序は、二つの要素をまずそれぞれが最初に現れる有限段階で比べ、同じ段階に現れる要素は、その段階での最初の相違で比べる。この順序は型の上の関係であり、構成可能宇宙の外にある。本章はそれを内部で述べる。集合論の言語の論理式でこの順序を記述し (`LimitOrdAt`{.Agda})、その論理式が二つの要素について成り立つことと、一つ目の要素が二つ目の要素に先行することが同値であると示し、この順序を構成可能宇宙の集合 (`codeOrder`{.Agda}) として実現する。その要素は、関係にある要素の順序対である。この構成はモジュール `Described`{.Agda} の中で行われ、その引数は有限段階の順序を表す論理式と、その正しさの二つの方向である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+これまでの章は、極限段階 `Lset ω`{.Agda} に整列順序 `limitOrder`{.Agda} を与えた。この順序は、二つの要素をまずそれぞれが最初に現れる有限段階で比べ、同じ段階に現れる要素は、その段階での最初の相違で比べる。この順序は型の上の関係であり、構成可能宇宙の外にある。本章はそれを内部で述べる。集合論の言語の論理式でこの順序を記述し (`LimitOrdAt`{.Agda})、その論理式が二つの要素について成り立つことと、一つ目の要素が二つ目の要素に先行することが同値であると示し、この順序を構成可能宇宙の集合 (`codeOrder`{.Agda}) として実現する。その要素は、関係にある要素の順序対である。この構成はモジュール `Described`{.Agda} の中で行われ、その引数は有限段階の順序を表す論理式と、その正しさの二つの方向である。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.LimitStageOrder {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Choice.LimitStageOrder {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -42,17 +43,17 @@ open import L.Constructible {ℓ} Ω♯r
 open import L.Ordinal {ℓ} Ω♯r using ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; ω-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
-open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
+open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; prAtL; prAtL-adequate; prʟ; prʟ-fst )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2; numL )
-open import L.Coding.HierarchySequence {ℓ} nr Ω♯r using ( LsetGraphAt )
-open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
+open import L.Coding.HierarchySequence {ℓ} ds Ω♯r using ( LsetGraphAt )
+open import L.Hierarchy {ℓ} ds Ω♯r using ( Lset-only; Lset-defines )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r
   using ( Limit; IsFirstStage; firstStageExists; ≺-at; limitOrder
         ; before; precedes; Agrees; Witness; finiteStage )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using () renaming ( ≺ₚ to limit≺ₚ )
-open import L.Choice.NameComparison {ℓ} nr Ω♯r using ( module Adequacy )
+open import L.Choice.NameComparison {ℓ} ds Ω♯r using ( module Adequacy )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
 ```
 

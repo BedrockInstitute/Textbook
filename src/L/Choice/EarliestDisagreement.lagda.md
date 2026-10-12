@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-The relation `before n`{.Agda} of the finite stage `finiteStage n`{.Agda} compares two sets at their earliest disagreement. It is a relation of the metatheory, defined by recursion on `n`{.Agda}, so no formula of the constructible universe can mention it. This chapter makes it a set of the constructible universe. It represents the earliest-disagreement order of each finite stage by a set (`relAt`{.Agda}), gathers these sets into a family indexed by numerals and expresses lookup in the family by a formula (`BeforeAt`{.Agda}). Instantiating the description of the limit-stage order with this formula yields `codeOrder`{.Agda}, the comparison of codes, which are the elements of the limit stage. The relations are defined by recursion, so a formula can describe them only through an approximation, a finite table that records the relation of every smaller index; most of the chapter proves that such a table can only record the intended values. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+The relation `before n`{.Agda} of the finite stage `finiteStage n`{.Agda} compares two sets at their earliest disagreement. It is a relation of the metatheory, defined by recursion on `n`{.Agda}, so no formula of the constructible universe can mention it. This chapter makes it a set of the constructible universe. It represents the earliest-disagreement order of each finite stage by a set (`relAt`{.Agda}), gathers these sets into a family indexed by numerals and expresses lookup in the family by a formula (`BeforeAt`{.Agda}). Instantiating the description of the limit-stage order with this formula yields `codeOrder`{.Agda}, the comparison of codes, which are the elements of the limit stage. The relations are defined by recursion, so a formula can describe them only through an approximation, a finite table that records the relation of every smaller index; most of the chapter proves that such a table can only record the intended values. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-有限层 `finiteStage n`{.Agda} 上的关系 `before n`{.Agda} 按两个集合的最早分歧比较它们。它是元理论中的关系，对 `n`{.Agda} 递归定义，所以可构造宇宙的公式无法提到它。本章把它变成可构造宇宙中的集合：用集合表示每个有限层上的最早分歧序 (`relAt`{.Agda})，把这些集合组成以数码为索引的族，并用公式表达对该族的查找 (`BeforeAt`{.Agda})。以这条公式实例化极限层之序的描述，得到 `codeOrder`{.Agda}，即码的比较关系，这里的码就是极限层的元素。这些关系是递归定义的，所以公式只能通过逼近来描述它们，逼近是一张有限的表，记录每个更小下标处的关系；本章的大部分内容是在证明，这样的表只能记录预期的取值。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+有限层 `finiteStage n`{.Agda} 上的关系 `before n`{.Agda} 按两个集合的最早分歧比较它们。它是元理论中的关系，对 `n`{.Agda} 递归定义，所以可构造宇宙的公式无法提到它。本章把它变成可构造宇宙中的集合：用集合表示每个有限层上的最早分歧序 (`relAt`{.Agda})，把这些集合组成以数码为索引的族，并用公式表达对该族的查找 (`BeforeAt`{.Agda})。以这条公式实例化极限层之序的描述，得到 `codeOrder`{.Agda}，即码的比较关系，这里的码就是极限层的元素。这些关系是递归定义的，所以公式只能通过逼近来描述它们，逼近是一张有限的表，记录每个更小下标处的关系；本章的大部分内容是在证明，这样的表只能记录预期的取值。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-有限段階 `finiteStage n`{.Agda} 上の関係 `before n`{.Agda} は、二つの集合を最初の相違で比べる。それはメタ理論の関係であり、`n`{.Agda} についての再帰で定義されるので、構成可能宇宙の論理式はそれに言及できない。本章はこれを構成可能宇宙の集合にする。各有限段階上の最初の相違による順序を集合で表し (`relAt`{.Agda})、それらを数項で添字づけられた族にまとめ、その族での参照を論理式で表す (`BeforeAt`{.Agda})。この論理式で極限段階の順序の記述を具体化すると `codeOrder`{.Agda} が得られ、これは符号の比較関係である。ここでの符号とは極限段階の要素のことである。関係は再帰で定義されるので、論理式はそれを近似を通してしか記述できない。近似とは、各小さな添字での関係を記録する有限の表であり、本章の大部分は、そのような表が意図した値しか記録できないことの証明に当てられる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+有限段階 `finiteStage n`{.Agda} 上の関係 `before n`{.Agda} は、二つの集合を最初の相違で比べる。それはメタ理論の関係であり、`n`{.Agda} についての再帰で定義されるので、構成可能宇宙の論理式はそれに言及できない。本章はこれを構成可能宇宙の集合にする。各有限段階上の最初の相違による順序を集合で表し (`relAt`{.Agda})、それらを数項で添字づけられた族にまとめ、その族での参照を論理式で表す (`BeforeAt`{.Agda})。この論理式で極限段階の順序の記述を具体化すると `codeOrder`{.Agda} が得られ、これは符号の比較関係である。ここでの符号とは極限段階の要素のことである。関係は再帰で定義されるので、論理式はそれを近似を通してしか記述できない。近似とは、各小さな添字での関係を記録する有限の表であり、本章の大部分は、そのような表が意図した値しか記録できないことの証明に当てられる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.EarliestDisagreement {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Choice.EarliestDisagreement {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -43,15 +44,15 @@ open import L.Ordinal {ℓ} Ω♯r using
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r
   using ( extensionalL; LsetS; ∅ʟ; finSet; finSet-in; finSet-out; module FinOf )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL; hasReplacementL )
-open import L.Recursion {ℓ} nr Ω♯r using ( smallDom; mereFunct )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL; hasReplacementL )
+open import L.Recursion {ℓ} ds Ω♯r using ( smallDom; mereFunct )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r
   using ( before; nullBefore; precedes; Agrees; Witness; finiteStage )
-open import L.Choice.LimitStageOrder {ℓ} nr Ω♯r
+open import L.Choice.LimitStageOrder {ℓ} ds Ω♯r
   using ( PrecedesAt; module Precedes; module Described; numS; numS-fst; memS; memS-fst; prS; prS-fst )
-open import L.Coding.HierarchySequence {ℓ} nr Ω♯r using ( LsetGraphAt; module RecShape )
-open import L.Hierarchy {ℓ} nr Ω♯r using ( Lset-only; Lset-defines )
+open import L.Coding.HierarchySequence {ℓ} ds Ω♯r using ( LsetGraphAt; module RecShape )
+open import L.Hierarchy {ℓ} ds Ω♯r using ( Lset-only; Lset-defines )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; appAt; appAt-adequate; appC; appC-adequate; domAt-intro )
 open import L.Coding.Expressions {ℓ} Ω♯r
   using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4; sh6 )

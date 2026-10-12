@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter builds, for each formula, the table `satTable`{.Agda} whose entries pair the key of each subformula with its set `Sat`{.Agda}, together with the slot `slot`{.Agda} of keys that indexes it. It proves that a key determines the value recorded beside it and computes which subkeys each constructor tag determines. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter builds, for each formula, the table `satTable`{.Agda} whose entries pair the key of each subformula with its set `Sat`{.Agda}, together with the slot `slot`{.Agda} of keys that indexes it. It proves that a key determines the value recorded beside it and computes which subkeys each constructor tag determines. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章对每条公式构造表 `satTable`{.Agda}，其条目把各子公式的键与它的集合 `Sat`{.Agda} 配成对，并构造给它编号的键槽位 `slot`{.Agda}。本章证明一个键决定记在它旁边的取值，并算出每个构造子标签所决定的子键。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章对每条公式构造表 `satTable`{.Agda}，其条目把各子公式的键与它的集合 `Sat`{.Agda} 配成对，并构造给它编号的键槽位 `slot`{.Agda}。本章证明一个键决定记在它旁边的取值，并算出每个构造子标签所决定的子键。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は各論理式に対して表 `satTable`{.Agda} を構成する。その項目は、各部分式の鍵とその集合 `Sat`{.Agda} の対であり、これに添字を与える鍵のスロット `slot`{.Agda} も構成する。ひとつの鍵がその横に記録された値を決定することを証明し、各構成子のタグが定める部分鍵を求める。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は各論理式に対して表 `satTable`{.Agda} を構成する。その項目は、各部分式の鍵とその集合 `Sat`{.Agda} の対であり、これに添字を与える鍵のスロット `slot`{.Agda} も構成する。ひとつの鍵がその横に記録された値を決定することを証明し、各構成子のタグが定める部分鍵を求める。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionTable {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.SatisfactionTable {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -41,7 +42,7 @@ open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ; prʟ-fst )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r
   using ( tree; Of; tree-inv )
   renaming ( module Parts to TreeParts )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r using ( Sat )
 ```
 
 <!--en-->

@@ -34,6 +34,7 @@ module L.GCH.Assembly {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resiz
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; map♯; bind♯; recΩ )
 open import Base.ResizedLEM using ( module Classical )
@@ -52,7 +53,7 @@ open import L.Cardinal {ℓ} Ω♯r
   using ( InjL; SuccCardL; IsCardinalL; module LeastCardInjL )
 open import L.CardinalAbove {ℓ} nr Ω♯r using ( CardAboveL )
 open import L.GCH {ℓ} Ω♯r using ( GCHStatement )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( inclusion-coded; injl-trans )
 ```
 
 <!--en-->

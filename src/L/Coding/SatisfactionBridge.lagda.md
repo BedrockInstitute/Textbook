@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves by induction on the formula, in ten cases, that an environment belongs to `Sat`{.Agda} exactly when the corresponding assignment satisfies the formula in the structure whose elements are the members of the base set (`Sat-spec`{.Agda}). As a consequence the sets `Sat`{.Agda} cut out exactly the definable subsets of the base set (`defSet-Sat`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves by induction on the formula, in ten cases, that an environment belongs to `Sat`{.Agda} exactly when the corresponding assignment satisfies the formula in the structure whose elements are the members of the base set (`Sat-spec`{.Agda}). As a consequence the sets `Sat`{.Agda} cut out exactly the definable subsets of the base set (`defSet-Sat`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章对公式作归纳，分十种情形证明：一个环境属于 `Sat`{.Agda}，当且仅当相应的赋值在以基集的成员为元素的结构中满足该公式 (`Sat-spec`{.Agda})。由此，集合 `Sat`{.Agda} 恰好截出基集的可定义子集 (`defSet-Sat`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章对公式作归纳，分十种情形证明：一个环境属于 `Sat`{.Agda}，当且仅当相应的赋值在以基集的成员为元素的结构中满足该公式 (`Sat-spec`{.Agda})。由此，集合 `Sat`{.Agda} 恰好截出基集的可定义子集 (`defSet-Sat`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は論理式に関する帰納法により、十の場合に分けて、環境が `Sat`{.Agda} に属することは、対応する割当てが、基底集合の要素を要素とする構造で論理式を充足することとちょうど同値であると証明する (`Sat-spec`{.Agda})。その帰結として、集合 `Sat`{.Agda} は基底集合の定義可能部分集合をちょうど切り出す (`defSet-Sat`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は論理式に関する帰納法により、十の場合に分けて、環境が `Sat`{.Agda} に属することは、対応する割当てが、基底集合の要素を要素とする構造で論理式を充足することとちょうど同値であると証明する (`Sat-spec`{.Agda})。その帰結として、集合 `Sat`{.Agda} は基底集合の定義可能部分集合をちょうど切り出す (`defSet-Sat`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionBridge {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.SatisfactionBridge {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -45,9 +46,9 @@ open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; _⊨_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons; lookup-spec )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( consAtL; consAtL-adequate )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r
   using ( Ix; envS; envSet; envSet-in; envSet-out )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r
   using ( tmIs; tmIs-var-in; tmIs-var-out; cond; Sat; Sat-mem
         ; cond∈-in; cond∈-out; cond≐-in; cond≐-out
         ; cond∃-in; cond∃-out; cond∀-in; cond∀-out

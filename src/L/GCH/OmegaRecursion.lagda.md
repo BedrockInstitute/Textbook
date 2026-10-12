@@ -28,6 +28,7 @@ module L.GCH.OmegaRecursion {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω�
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
@@ -43,8 +44,8 @@ open import L.Axioms.Basic {ℓ} Ω♯r using ( finSet; finSet-in; finSet-out; m
 open import L.Axioms.Numerals {ℓ} Ω♯r
   using ( pairʟ; pairʟ-fst; unionʟ; unionʟ-fst )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
-open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
-open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
+open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct )
+open import L.Recursion.Graph {ℓ} (NullResizing→Description nr) Ω♯r using () renaming ( module Graph to RecursionGraph )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; prʟ; prʟ-fst; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; nn )
 ```

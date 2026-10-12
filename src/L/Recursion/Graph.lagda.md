@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter turns the value relation of a recursion into a set. For a `Recursion`{.Agda}, the module `Graph`{.Agda} collects the ordered pairs of an input and its value into the set `F`{.Agda} (`F-in`{.Agda}, `F-out`{.Agda}), and recovers the coordinates of a pair from membership in it (`pair-out`{.Agda}), so that `F`{.Agda} is a function on the original domain. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter turns the value relation of a recursion into a set. For a `Recursion`{.Agda}, the module `Graph`{.Agda} collects the ordered pairs of an input and its value into the set `F`{.Agda} (`F-in`{.Agda}, `F-out`{.Agda}), and recovers the coordinates of a pair from membership in it (`pair-out`{.Agda}), so that `F`{.Agda} is a function on the original domain. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章把递归的取值关系转化为集合。对 `Recursion`{.Agda}，模块 `Graph`{.Agda} 把输入与其值构成的有序对收集为集合 `F`{.Agda}(`F-in`{.Agda}、`F-out`{.Agda})，并由属于该集合恢复有序对的两个坐标 (`pair-out`{.Agda})，从而 `F`{.Agda} 是原定义域上的函数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章把递归的取值关系转化为集合。对 `Recursion`{.Agda}，模块 `Graph`{.Agda} 把输入与其值构成的有序对收集为集合 `F`{.Agda}(`F-in`{.Agda}、`F-out`{.Agda})，并由属于该集合恢复有序对的两个坐标 (`pair-out`{.Agda})，从而 `F`{.Agda} 是原定义域上的函数。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は再帰の値の関係を集合に変える。`Recursion`{.Agda} に対して、モジュール `Graph`{.Agda} は入力とその値の順序対を集合 `F`{.Agda} に集め (`F-in`{.Agda}、`F-out`{.Agda})、その集合への所属から順序対の座標を復元し (`pair-out`{.Agda})、こうして `F`{.Agda} は元の定義域上の関数になる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は再帰の値の関係を集合に変える。`Recursion`{.Agda} に対して、モジュール `Graph`{.Agda} は入力とその値の順序対を集合 `F`{.Agda} に集め (`F-in`{.Agda}、`F-out`{.Agda})、その集合への所属から順序対の座標を復元し (`pair-out`{.Agda})、こうして `F`{.Agda} は元の定義域上の関数になる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Recursion.Graph {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Recursion.Graph {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -36,7 +37,7 @@ open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL; _⊨_ )
-open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of )
+open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-in; domAt; domAt-intro )
 ```

@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-For each constructible set and each length, this chapter constructs `envSet`{.Agda}, the element of the constructible universe whose members are exactly the graphs of environments of that length with values in the set. It cuts the set out by separation from a stage that contains all such graphs (`stageFor`{.Agda}), proves that every environment belongs to it, and recovers an environment from any member. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+For each constructible set and each length, this chapter constructs `envSet`{.Agda}, the element of the constructible universe whose members are exactly the graphs of environments of that length with values in the set. It cuts the set out by separation from a stage that contains all such graphs (`stageFor`{.Agda}), proves that every environment belongs to it, and recovers an environment from any member. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章对每个可构造集合和每个长度构造 `envSet`{.Agda}，它是可构造宇宙的一个元素，其成员恰是该长度的、取值于该集合的环境的图。它用分离公理从包含全部这类图的一个[层]{.term-ref #stage}中截出 (`stageFor`{.Agda})，证明每个环境都属于它，并能从任一成员恢复出一个环境。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章对每个可构造集合和每个长度构造 `envSet`{.Agda}，它是可构造宇宙的一个元素，其成员恰是该长度的、取值于该集合的环境的图。它用分离公理从包含全部这类图的一个[层]{.term-ref #stage}中截出 (`stageFor`{.Agda})，证明每个环境都属于它，并能从任一成员恢复出一个环境。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は各構成可能集合と各長さに対して、構成可能宇宙の要素 `envSet`{.Agda} を構成する。その要素は、その長さで値がその集合にある環境のグラフにちょうど一致する。そのような全グラフを含む段階から分出公理によって切り出し (`stageFor`{.Agda})、すべての環境がこれに属することを示し、任意の要素から環境を復元する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は各構成可能集合と各長さに対して、構成可能宇宙の要素 `envSet`{.Agda} を構成する。その要素は、その長さで値がその集合にある環境のグラフにちょうど一致する。そのような全グラフを含む段階から分出公理によって切り出し (`stageFor`{.Agda})、すべての環境がこれに属することを示し、任意の要素から環境を復元する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.EnvironmentSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.EnvironmentSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -41,7 +42,7 @@ open import L.Constructible {ℓ} Ω♯r
 open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd; ∈#-elim )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( envL )

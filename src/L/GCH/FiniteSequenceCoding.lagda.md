@@ -28,6 +28,7 @@ module L.GCH.FiniteSequenceCoding {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r 
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -41,7 +42,7 @@ open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; ∈#-elim )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} (NullResizing→Description nr) Ω♯r using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; domAt-in
         ; domAt-out; domAt-intro; appAt; appAt-adequate; envOverAt; envOver-sv
@@ -49,13 +50,13 @@ open import L.Coding.Model {ℓ} Ω♯r
 open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7; i8 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract )
 open import L.Coding.Environment {ℓ} Ω♯r using ( lookup-spec )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
+open import L.Coding.EnvironmentSet {ℓ} (NullResizing→Description nr) Ω♯r
   using ( Ix; envS; envOver; envSet; envSet-in; envSet-out; module Recover )
-open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct; smallDom )
+open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct; smallDom )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( injl-trans )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( injl-trans )
 open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
+open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( prodL; prodL-in; prod-inj; no-fin; ω⊆; pair-law )
 ```
 

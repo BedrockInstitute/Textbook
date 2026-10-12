@@ -40,6 +40,7 @@ module L.GCH.OrderType {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resi
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import Base.InternalLEM using ( byCasesˢ )
@@ -55,17 +56,17 @@ open import V.Constructions {ℓ} Ω♯r using ( sucV )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
-open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
-open import L.Recursion.Graph {ℓ} nr Ω♯r
+open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct )
+open import L.Recursion.Graph {ℓ} (NullResizing→Description nr) Ω♯r
   using () renaming ( module Graph to RecursionGraph )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( appAt; appAt-adequate; appC; appC-adequate; prʟ; prʟ-fst; svAt; domAt; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( module PairExpression )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-in )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap ) renaming ( module Inj to DefinableInj )
+open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap ) renaming ( module Inj to DefinableInj )
 open import L.Mostowski {ℓ} Ω♯r using ( module Mostowski )
-open import L.Recursion.Graph {ℓ} nr Ω♯r public using ( module PairFo )
+open import L.Recursion.Graph {ℓ} (NullResizing→Description nr) Ω♯r public using ( module PairFo )
 ```
 
 <!--en-->

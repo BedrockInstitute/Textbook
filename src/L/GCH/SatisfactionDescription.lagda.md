@@ -28,6 +28,7 @@ module L.GCH.SatisfactionDescription {ℓ : Level} (nr : NullResizing ℓ) (Ω�
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
@@ -36,20 +37,20 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( module Table; val-at )
-open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module Match ) public
-open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module SatSoundC; module SatHoldsC )
+open import L.Coding.EnvironmentSet {ℓ} (NullResizing→Description nr) Ω♯r using ( envSet )
+open import L.Coding.CodeSet {ℓ} (NullResizing→Description nr) Ω♯r using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )
+open import L.Coding.UniformSatisfaction {ℓ} (NullResizing→Description nr) Ω♯r using ( module Table; val-at )
+open import L.Coding.PinnedRecursion {ℓ} (NullResizing→Description nr) Ω♯r using ( module Match ) public
+open import L.Coding.PinnedRecursion {ℓ} (NullResizing→Description nr) Ω♯r using ( module SatSoundC; module SatHoldsC )
 open import L.Coding.Quantification {ℓ} Ω♯r using ( f0; down )
 open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; codesAt; Δ₀-codesAt )
-open import L.Coding.CodeDomainAdequacy {ℓ} nr Ω♯r
+open import L.Coding.CodeDomainAdequacy {ℓ} (NullResizing→Description nr) Ω♯r
   using ( module CodesSound; module CodesComplete; module CodesHolds )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; Δ₀-towerAt; module Tower; module TowerRead; module TowerHolds )
+open import L.Coding.EnvironmentTower {ℓ} (NullResizing→Description nr) Ω♯r using ( towerAt; Δ₀-towerAt; module Tower; module TowerRead; module TowerHolds )
 open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt; tableAt-out; Δ₀-tableAt )
-open import L.Coding.SatisfactionClauseSemantics {ℓ} nr Ω♯r using ( module Frame; module Bridge )
-open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
+open import L.Coding.SatisfactionClauseSemantics {ℓ} (NullResizing→Description nr) Ω♯r using ( module Frame; module Bridge )
+open import L.Coding.SatisfactionGraphSet {ℓ} (NullResizing→Description nr) Ω♯r using ( module SatGraph )
 ```
 
 <!--en-->

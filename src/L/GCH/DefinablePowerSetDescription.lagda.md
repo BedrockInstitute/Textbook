@@ -28,6 +28,7 @@ module L.GCH.DefinablePowerSetDescription {ℓ : Level} (nr : NullResizing ℓ) 
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
@@ -40,11 +41,11 @@ open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; container )
-open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( asConst; defSet-Sat )
-open import L.Coding.DefinablePowerSet {ℓ} nr Ω♯r using ( envOne )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( keyS; key∈AllCodes )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( module Table; val-at )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} (NullResizing→Description nr) Ω♯r using ( asConst; defSet-Sat )
+open import L.Coding.DefinablePowerSet {ℓ} (NullResizing→Description nr) Ω♯r using ( envOne )
+open import L.Coding.CodeSet {ℓ} (NullResizing→Description nr) Ω♯r using ( keyS; key∈AllCodes )
+open import L.Coding.UniformSatisfaction {ℓ} (NullResizing→Description nr) Ω♯r using ( module Table; val-at )
+open import L.Coding.Satisfaction {ℓ} (NullResizing→Description nr) Ω♯r using ( Sat )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sh; i0; i1; i3; i6 )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( f0; f1; down; sndEx; sndAll; sndEx-out; sndAll-in; fillSnd; useSnd; pr-out; pr-in; sndS

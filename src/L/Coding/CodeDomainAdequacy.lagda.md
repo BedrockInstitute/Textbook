@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves that the description `codesAt`{.Agda} of the closed code domain is adequate in both directions. Sets satisfying its shape half have members that decode to formula keys (`CodesSound`{.Agda}), the key of every formula over the alphabet belongs to any set satisfying its closure half (`CodesComplete`{.Agda}), and the set `AllCodes`{.Agda} satisfies `codesAt`{.Agda} (`CodesHolds`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves that the description `codesAt`{.Agda} of the closed code domain is adequate in both directions. Sets satisfying its shape half have members that decode to formula keys (`CodesSound`{.Agda}), the key of every formula over the alphabet belongs to any set satisfying its closure half (`CodesComplete`{.Agda}), and the set `AllCodes`{.Agda} satisfies `codesAt`{.Agda} (`CodesHolds`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明描述封闭公式码定义域的 `codesAt`{.Agda} 在两个方向上都是充分的。满足其形状部分的集合，其成员都能解码为公式的键 (`CodesSound`{.Agda})；以该字母表为常元的每条公式的键都属于任何满足其封闭部分的集合 (`CodesComplete`{.Agda})；集合 `AllCodes`{.Agda} 则满足 `codesAt`{.Agda}(`CodesHolds`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明描述封闭公式码定义域的 `codesAt`{.Agda} 在两个方向上都是充分的。满足其形状部分的集合，其成员都能解码为公式的键 (`CodesSound`{.Agda})；以该字母表为常元的每条公式的键都属于任何满足其封闭部分的集合 (`CodesComplete`{.Agda})；集合 `AllCodes`{.Agda} 则满足 `codesAt`{.Agda}(`CodesHolds`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、閉じた符号の定義域を記述する `codesAt`{.Agda} が両方向で妥当であることを証明する。その形の部分を満たす集合の要素は論理式の鍵へ復号される (`CodesSound`{.Agda})。そのアルファベット上のすべての論理式の鍵は、閉性の部分を満たす任意の集合に属する (`CodesComplete`{.Agda})。そして集合 `AllCodes`{.Agda} は `codesAt`{.Agda} を満たす (`CodesHolds`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、閉じた符号の定義域を記述する `codesAt`{.Agda} が両方向で妥当であることを証明する。その形の部分を満たす集合の要素は論理式の鍵へ復号される (`CodesSound`{.Agda})。そのアルファベット上のすべての論理式の鍵は、閉性の部分を満たす任意の集合に属する (`CodesComplete`{.Agda})。そして集合 `AllCodes`{.Agda} は `codesAt`{.Agda} を満たす (`CodesHolds`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeDomainAdequacy {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.CodeDomainAdequacy {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -40,7 +41,7 @@ open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst; sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
@@ -48,7 +49,7 @@ open import L.Coding.Expressions {ℓ} Ω♯r using
 import L.Coding.Expressions {ℓ} Ω♯r as CodingExpressions
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( pr-out; pr-in; down; fstS; sndS; suc-out; suc-in; sndEx; sndAll; bothEx; sndEx-out; sndAll-in; bothEx-out; bothAll-in; fillSnd; fillBoth; useSnd; useBoth; f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; bigOr-in; bigOr-out )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( module Tower )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using
   ( isTm; keyUp; keyExpr; atomKeyExpr; bndKeyExpr
   ; unKey; binKey; atomKey; bndKey
@@ -57,7 +58,7 @@ open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
 open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt; closedAt-in; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
 open import L.Coding.CodeShape {ℓ} Ω♯r using
   ( shapedAt; shaped-in; ShapeWit; BinWit; bothTm; fstTm; noneB; isTmAt )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using
   ( AllCodes; AllCodes-out; key∈AllCodes; keyS; codeS; witnessAt-out )
 open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 ```
@@ -67,19 +68,19 @@ open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 
 The description `codesAt`{.Agda} of the closed code domain has two halves. The shape half `shapeAt`{.Agda} inspects the members of a candidate set: each must be a key, an arity taken from a tower of arities, paired with a tagged payload of one of ten forms. The closure half `closeAt`{.Agda} goes in the generating direction: whenever the legal terms and subkeys that a constructor demands are present, the key built from them is present. Taken together they should single out the keys of the formulas over the alphabet, and this chapter proves it in two directions. Soundness needs the shape half and the fact that the recorded arities are numerals, and shows that every member decodes to a formula key. Completeness needs the closure half and the fact that the tower holds the canonical entries, and shows that the key of every formula belongs to the set. The set `AllCodes`{.Agda} satisfies both halves.
 
-Every existence claim below is a sheaf existential, so no decoding of a member is ever chosen. A sheaf existential is eliminated only into a null proposition: by `recΩ`{.Agda} when the goal is given as a truth value, and by `bind♯`{.Agda} or `map♯`{.Agda} when the goal is again a sheaf existential. Null resizing enters only through the imported chapters that construct the environment sets, the environment tower and the set of all codes. Membership in the [hierarchy]{.term-ref #hierarchy} is written `_∈ᵗ_`{.Agda}.
+Every existence claim below is a sheaf existential, so no decoding of a member is ever chosen. A sheaf existential is eliminated only into a null proposition: by `recΩ`{.Agda} when the goal is given as a truth value, and by `bind♯`{.Agda} or `map♯`{.Agda} when the goal is again a sheaf existential. The description principle enters only through the imported chapters that construct the environment sets, the environment tower and the set of all codes. Membership in the [hierarchy]{.term-ref #hierarchy} is written `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## 充分性的两个方向
 
 封闭码定义域的描述 `codesAt`{.Agda} 由两部分组成。形状部分 `shapeAt`{.Agda} 检查候选集合的成员：每个成员都必须是一个键，即取自元数之塔的元数，配上十种形式之一的带标签载荷。封闭部分 `closeAt`{.Agda} 沿生成的方向陈述：只要某个构造子所要求的合法词项与子键都在，由它们造出的键也在。两部分合起来，应当恰好挑出以该字母表为常元的公式的键，本章从两个方向证明这一点。可靠性需要形状部分，以及所记录的元数都是数码这一事实，并说明每个成员都能解码为公式的键。完备性需要封闭部分，以及塔含有典范条目这一事实，并说明每条公式的键都属于该集合。集合 `AllCodes`{.Agda} 同时满足这两部分。
 
-下面的每个存在性论断都是层化存在量化，所以从不选定某个成员的解码。层化存在量化只能向零化命题消去：目标以真值给出时用 `recΩ`{.Agda}，目标仍是层化存在量化时用 `bind♯`{.Agda} 或 `map♯`{.Agda}。零化命题降级只通过被导入的几章进入，这些章构造环境集、环境塔和全体码之集。[层级]{.term-ref #hierarchy}中的成员关系写作 `_∈ᵗ_`{.Agda}。
+下面的每个存在性论断都是层化存在量化，所以从不选定某个成员的解码。层化存在量化只能向零化命题消去：目标以真值给出时用 `recΩ`{.Agda}，目标仍是层化存在量化时用 `bind♯`{.Agda} 或 `map♯`{.Agda}。描述原理只通过被导入的几章进入，这些章构造环境集、环境塔和全体码之集。[层级]{.term-ref #hierarchy}中的成员关系写作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 妥当性の二つの方向
 
 閉じた符号の定義域の記述 `codesAt`{.Agda} は二つの部分からなる。形の部分 `shapeAt`{.Agda} は候補の集合の要素を調べる。各要素は鍵、すなわちアリティの塔から取ったアリティと、十通りの形のどれかをとるタグ付きのペイロードの組でなければならない。閉性の部分 `closeAt`{.Agda} は生成する向きの主張である。構成子が要求する正当な項と部分鍵がそろっているとき、それらから作られる鍵も存在する。二つを合わせると、アルファベット上の論理式の鍵だけが選び出されるはずであり、本章はこれを二つの方向から証明する。健全性は形の部分と、記録されたアリティが数項であるという事実を必要とし、すべての要素が論理式の鍵へ復号されることを示す。完全性は閉性の部分と、塔が正準な項目をもつという事実を必要とし、すべての論理式の鍵がその集合に属することを示す。集合 `AllCodes`{.Agda} は両方の部分を満たす。
 
-以下の存在の主張はすべて層化存在量化であり、要素の復号が選ばれることはない。層化存在量化は零化命題へしか除去できない。目標が真理値として与えられるときは `recΩ`{.Agda} を、目標がふたたび層化存在量化であるときは `bind♯`{.Agda} または `map♯`{.Agda} を用いる。零化命題リサイズは、環境集合、環境の塔、すべての符号の集合を構成する、取り込んだ章を通してのみ入る。[階層]{.term-ref #hierarchy}での所属は `_∈ᵗ_`{.Agda} と書く。
+以下の存在の主張はすべて層化存在量化であり、要素の復号が選ばれることはない。層化存在量化は零化命題へしか除去できない。目標が真理値として与えられるときは `recΩ`{.Agda} を、目標がふたたび層化存在量化であるときは `bind♯`{.Agda} または `map♯`{.Agda} を用いる。記述原理は、環境集合、環境の塔、すべての符号の集合を構成する、取り込んだ章を通してのみ入る。[階層]{.term-ref #hierarchy}での所属は `_∈ᵗ_`{.Agda} と書く。
 <!--/-->
 
 ```agda

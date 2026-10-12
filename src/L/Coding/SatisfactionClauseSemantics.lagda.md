@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter reads each constructor clause of the satisfaction table as an exact extensional condition on a candidate value set, and proves a bridge for each constructor showing that the recursively defined set `Sat`{.Agda} meets that condition. These bridges turn the clauses into steps of the semantic recursion; they do not by themselves show that a whole table is a function. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter reads each constructor clause of the satisfaction table as an exact extensional condition on a candidate value set, and proves a bridge for each constructor showing that the recursively defined set `Sat`{.Agda} meets that condition. These bridges turn the clauses into steps of the semantic recursion; they do not by themselves show that a whole table is a function. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章把满足关系表的每条构造子子句读作对候选取值集的精确外延条件，并对每种构造子证明一条桥接引理，说明递归定义的集合 `Sat`{.Agda} 满足该条件。这些桥接引理把各条子句变成语义递归中的一步；它们本身并不说明整张表是一个函数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章把满足关系表的每条构造子子句读作对候选取值集的精确外延条件，并对每种构造子证明一条桥接引理，说明递归定义的集合 `Sat`{.Agda} 满足该条件。这些桥接引理把各条子句变成语义递归中的一步；它们本身并不说明整张表是一个函数。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、充足関係表の各構成子の節を、候補の値の集合に対する正確な外延的条件として読み、各構成子について、再帰的に定義された集合 `Sat`{.Agda} がその条件を満たすことを示す橋渡しを証明する。これらの橋渡しは節を意味論的再帰の一段階にするが、それだけでは表全体が関数であることは示されない。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、充足関係表の各構成子の節を、候補の値の集合に対する正確な外延的条件として読み、各構成子について、再帰的に定義された集合 `Sat`{.Agda} がその条件を満たすことを示す橋渡しを証明する。これらの橋渡しは節を意味論的再帰の一段階にするが、それだけでは表全体が関数であることは示されない。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionClauseSemantics {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.SatisfactionClauseSemantics {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -38,7 +39,7 @@ open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
@@ -50,9 +51,9 @@ open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
 open import L.Coding.SatisfactionClauses {ℓ} Ω♯r
   using ( extB; fstAll; subAt; subSucAt; tmIs; module Rel; module Clause )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat; Sat-mem; cond )
-open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( asConst )
-import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r as Semantic
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r using ( Sat; Sat-mem; cond )
+open import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r using ( asConst )
+import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r as Semantic
 ```
 
 <!--en-->

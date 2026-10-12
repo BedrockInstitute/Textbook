@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-The stage that follows a stage in the constructible hierarchy is its definable power set, the collection of subsets that formulas cut out of it. To recognize this operation from inside the constructible universe, a first-order formula has to speak about codes of formulas and about satisfaction. This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+The stage that follows a stage in the constructible hierarchy is its definable power set, the collection of subsets that formulas cut out of it. To recognize this operation from inside the constructible universe, a first-order formula has to speak about codes of formulas and about satisfaction. This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-可构造层级中，一[层]{.term-ref #stage}之后的那一[层]{.term-ref #stage}是它的可定义幂集，即由公式从它截出的子集所成的集合。要从可构造宇宙内部识别这一运算，一条一阶公式必须谈论公式的码和满足关系。本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一[层]{.term-ref #stage}上，该公式所表达的恰是这一[层]{.term-ref #stage}的可定义幂集。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+可构造层级中，一[层]{.term-ref #stage}之后的那一[层]{.term-ref #stage}是它的可定义幂集，即由公式从它截出的子集所成的集合。要从可构造宇宙内部识别这一运算，一条一阶公式必须谈论公式的码和满足关系。本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一[层]{.term-ref #stage}上，该公式所表达的恰是这一[层]{.term-ref #stage}的可定义幂集。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-構成可能階層で、ある段階の次の段階は、その定義可能な冪集合、すなわち論理式がそこから切り出す部分集合の集まりである。この操作を構成可能宇宙の内側から認識するには、一階の論理式が論理式の符号と充足関係について語らなければならない。本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+構成可能階層で、ある段階の次の段階は、その定義可能な冪集合、すなわち論理式がそこから切り出す部分集合の集まりである。この操作を構成可能宇宙の内側から認識するには、一階の論理式が論理式の符号と充足関係について語らなければならない。本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.DefinablePowerSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.DefinablePowerSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -45,21 +46,21 @@ open import L.Coding.Model {ℓ} Ω♯r using ( domAt-out )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-out; extAt-in; extAt-in-both; tagAtL; tagAtL-adequate; sh3 )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.FormulaRecovery {ℓ} Ω♯r using ( keyOf; keyOf-fst )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r
+open import L.Coding.CodeSet {ℓ} ds Ω♯r
   using ( keyArityAtL; keyArityAtL-in; keyArityAtL-out; hasWitnessAt
         ; codeS; keyS; witnessAt-in; witnessAt-out )
-open import L.Coding.SatisfactionGraph {ℓ} nr Ω♯r
+open import L.Coding.SatisfactionGraph {ℓ} ds Ω♯r
   using ( satGraphAt; GraphWitAt; graphAt-in; graphAt-out
         ; Bi; Ti; Ci; Ei; NN; ev; numν )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( module Tower )
 open import L.Coding.Quantification {ℓ} Ω♯r using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
-open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module SatSoundC; module SlotHolds )
-open import L.Coding.SatisfactionTable {ℓ} nr Ω♯r
+open import L.Coding.PinnedRecursion {ℓ} ds Ω♯r using ( module SatSoundC; module SlotHolds )
+open import L.Coding.SatisfactionTable {ℓ} ds Ω♯r
   using ( keyʟ; slot; satTable; entry-in )
-open import L.Coding.SlotClosure {ℓ} nr Ω♯r using ( slotClosed )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
-open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( asConst; defSet-Sat )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( keyBridge; fr; frTags; frTow; frDom )
+open import L.Coding.SlotClosure {ℓ} ds Ω♯r using ( slotClosed )
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r using ( asConst; defSet-Sat )
+open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( keyBridge; fr; frTags; frTow; frDom )
 ```
 
 <!--en-->

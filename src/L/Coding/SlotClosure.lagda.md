@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves that the slot of a formula, the set of keys of the formula and of all its subformulas, satisfies `closedAt`{.Agda}, with one clause for each of the seven constructors that carry subformulas. This is the closure premise needed to define a recursion over those keys. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves that the slot of a formula, the set of keys of the formula and of all its subformulas, satisfies `closedAt`{.Agda}, with one clause for each of the seven constructors that carry subformulas. This is the closure premise needed to define a recursion over those keys. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明一条公式的槽位，即该公式及其所有子公式的键所成之集，满足 `closedAt`{.Agda}；对带有子公式的七种构造子各有一条子句。这是在这些键上定义递归所需的封闭性前提。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明一条公式的槽位，即该公式及其所有子公式的键所成之集，满足 `closedAt`{.Agda}；对带有子公式的七种构造子各有一条子句。这是在这些键上定义递归所需的封闭性前提。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、論理式のスロット、すなわちその論理式とそのすべての部分式の鍵からなる集合が `closedAt`{.Agda} を満たすことを証明する。部分式を持つ七つの構成子のそれぞれに一つの節がある。これは、それらの鍵の上で再帰を定義するために必要な閉性の前提である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、論理式のスロット、すなわちその論理式とそのすべての部分式の鍵からなる集合が `closedAt`{.Agda} を満たすことを証明する。部分式を持つ七つの構成子のそれぞれに一つの節がある。これは、それらの鍵の上で再帰を定義するために必要な閉性の前提である。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SlotClosure {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.SlotClosure {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -40,7 +41,7 @@ open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ; prʟ-fst )
 open import L.Coding.Closure {ℓ} Ω♯r
   using ( closedAt; closedAt-in; binSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
-open import L.Coding.SatisfactionTable {ℓ} nr Ω♯r
+open import L.Coding.SatisfactionTable {ℓ} ds Ω♯r
   using ( keyʟ; keyʟ-shape; slot; satTable; slot-inv; module Parts )
 ```
 

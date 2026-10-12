@@ -34,6 +34,7 @@ module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
         ; absurd♯; extract )
@@ -49,14 +50,14 @@ open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮ʟ; IsOrd; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} (NullResizing→Description nr) Ω♯r using ( hasSeparationL )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; SuccCardL )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
 open import L.Coding.Model {ℓ} Ω♯r using ( svAt-out; domAt-in; Holds )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt-out )
 open import L.GCH.BelowSuccessorCardinal {ℓ} nr Ω♯r using ( below-succ-injects )
 open import L.GCH.Assembly {ℓ} nr Ω♯r using ( SuccIntoPower )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( module Inj )
+open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( module Inj )
 open import L.GCH.OrderType {ℓ} nr Ω♯r using ( module Code )
 ```
 

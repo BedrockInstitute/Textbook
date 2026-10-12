@@ -40,6 +40,7 @@ module L.GCH.StageCountingTools {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : 
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -64,21 +65,21 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; i0; i1; i2; i5; i6 )
 open import L.Coding.Injection {ℓ} Ω♯r
   using ( injAt; injAt-in; injAt-out; module Small )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
+open import L.Coding.EnvironmentSet {ℓ} (NullResizing→Description nr) Ω♯r
   using ( Ix; envS; envSet-in; envSet-out; envOver; module Recover )
-open import L.Choice.NameComparison {ℓ} nr Ω♯r using ( domAt-numeral; domAt-fill )
+open import L.Choice.NameComparison {ℓ} (NullResizing→Description nr) Ω♯r using ( domAt-numeral; domAt-fill )
 open import L.Choice.StageOrders {ℓ} Ω♯r
   using ( carry; orderData; orderData-step; famStep-rel; orderAt; relOf; birth-mem; module Family )
   renaming ( Mem to MemOf )
-open import L.Choice.OrderTable {ℓ} nr Ω♯r using ( Related; IsRel; ixRel-rep; ixRel-fill; related-elim )
-open import L.Choice.InternalWellOrder {ℓ} nr Ω♯r using ( relL; relL-spec )
+open import L.Choice.OrderTable {ℓ} (NullResizing→Description nr) Ω♯r using ( Related; IsRel; ixRel-rep; ixRel-fill; related-elim )
+open import L.Choice.InternalWellOrder {ℓ} (NullResizing→Description nr) Ω♯r using ( relL; relL-spec )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; lt; eq; gt ) renaming ( Tri to TriW )
-open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
+open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
-open import L.InjectionComposition {ℓ} nr Ω♯r
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r
   using ( inclusion-coded; injl-trans; appC; appC-adequate; ω-limit
         ; numeral-into-ω; numeral-into-ω-inj )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
+open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.FiniteSequenceCoding {ℓ} nr Ω♯r using ( seqL; seqL-in; seqL-out )
 open import L.Ordinal.SquareLaw {ℓ} Ω♯r using ( module FiniteBase )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r

@@ -12,34 +12,36 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves the power set axiom in the constructible universe (`hasPowerL`{.Agda}). The constructible subsets of a set lie among the members of its power set in the hierarchy; constructibility is a null proposition, so null resizing makes it small, so their stages are bounded below a single ordinal, and separating the subsets out of the stage above it gives the power set. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves the power set axiom in the constructible universe (`hasPowerL`{.Agda}). The constructible subsets of a set lie among the members of its power set in the hierarchy; constructibility is stable under the description principle, so stable resizing makes it small, so their stages are bounded below a single ordinal, and separating the subsets out of the stage above it gives the power set. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章在可构造宇宙中证明幂集公理 (`hasPowerL`{.Agda})。一个集合的可构造子集都是它在累积层级中的幂集的成员；可构造性是零化命题，所以零化命题降级使它成为小的，于是它们所在的[层]{.term-ref #stage}被界定在同一个序数之下，再从该序数所对应的[层]{.term-ref #stage}中分离出这些子集，便得到幂集。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章在可构造宇宙中证明幂集公理 (`hasPowerL`{.Agda})。一个集合的可构造子集都是它在累积层级中的幂集的成员；在描述原理之下可构造性是稳定的，所以稳定命题降级使它成为小的，于是它们所在的[层]{.term-ref #stage}被界定在同一个序数之下，再从该序数所对应的[层]{.term-ref #stage}中分离出这些子集，便得到幂集。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は構成可能宇宙において冪集合の公理を証明する (`hasPowerL`{.Agda})。集合の構成可能な部分集合は、累積階層における冪集合の成員の中にある。構成可能性は零化命題なので、零化命題リサイズによって小さくなり、それらの段階は一つの順序数の下に抑えられ、その順序数に対応する段階からこれらの部分集合を分出すると冪集合が得られる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は構成可能宇宙において冪集合の公理を証明する (`hasPowerL`{.Agda})。集合の構成可能な部分集合は、累積階層における冪集合の成員の中にある。記述原理のもとで構成可能性は安定なので、安定命題リサイズによって小さくなり、それらの段階は一つの順序数の下に抑えられ、その順序数に対応する段階からこれらの部分集合を分出すると冪集合が得られる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Axioms.Power {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Axioms.Power {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; stable→null; module Connectives )
+open import V.Description using ( Description→StableResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; ∀̇∈ )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( 𝒫V; power← )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-mono; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd )
-open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem; stableIsL )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 ```
 
 <!--en-->
@@ -105,15 +107,15 @@ subFo a = ∀̇∈ (var zero) (var zero ∈̇ con a)
 <!--en-->
 ## Bounding the constructible subsets
 
-To obtain the power set by separation we need one stage of the constructible hierarchy that contains every constructible subset of `a`{.Agda}. The subsets of `a`{.Agda} in the ambient hierarchy `V♯`{.Agda} are the members of a set `𝒫V A`{.Agda}, whose members are indexed by a small type. A constructible subset is such a member and lies in a least stage, and a small family of ordinals has a bounding ordinal. The family of constructible members of `𝒫V A`{.Agda} is not indexed by a small type as it stands, because constructibility `isL v`{.Agda} is a proposition of level `ℓ-suc ℓ`{.Agda}. It is a null proposition, however, and null resizing, the half of Ω♯⁺-resizing used by the logic, gives it a small copy. The module `Bound`{.Agda} carries out this argument for a fixed `a`{.Agda}. Inside it, `A`{.Agda} is the underlying set of `a`{.Agda} and `P`{.Agda} is its power set `𝒫V A`{.Agda} in `V♯`{.Agda}.
+To obtain the power set by separation we need one stage of the constructible hierarchy that contains every constructible subset of `a`{.Agda}. The subsets of `a`{.Agda} in the ambient hierarchy `V♯`{.Agda} are the members of a set `𝒫V A`{.Agda}, whose members are indexed by a small type. A constructible subset is such a member and lies in a least stage, and a small family of ordinals has a bounding ordinal. The family of constructible members of `𝒫V A`{.Agda} is not indexed by a small type as it stands, because constructibility `isL v`{.Agda} is a proposition of level `ℓ-suc ℓ`{.Agda}. Under the description principle it is stable, however (`stableIsL`{.Agda}), and stable resizing, which the description principle implies, gives it a small copy. The module `Bound`{.Agda} carries out this argument for a fixed `a`{.Agda}. Inside it, `A`{.Agda} is the underlying set of `a`{.Agda} and `P`{.Agda} is its power set `𝒫V A`{.Agda} in `V♯`{.Agda}.
 <!--zh-->
 ## 界定可构造子集
 
-要通过分离得到幂集，需要可构造层级中的一个[层]{.term-ref #stage}，使它包含 `a`{.Agda} 的每个可构造子集。`a`{.Agda} 在外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的子集是集合 `𝒫V A`{.Agda} 的元素，这些元素由一个小类型编号。可构造子集就是这样的元素，并落在一个最小的[层]{.term-ref #stage}中，而小的序数族有上界序数。然而，`𝒫V A`{.Agda} 的可构造元素所成的族本身并不由小类型编号，因为可构造性 `isL v`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。它是零化命题，而零化命题降级，即 Ω♯⁺ 降级中供逻辑使用的那一半，给它一个小副本。模块 `Bound`{.Agda} 对固定的 `a`{.Agda} 完成这一论证。在其中，`A`{.Agda} 是 `a`{.Agda} 的[底层]{.gloss}集合，`P`{.Agda} 是它在 `V♯`{.Agda} 中的幂集 `𝒫V A`{.Agda}。
+要通过分离得到幂集，需要可构造层级中的一个[层]{.term-ref #stage}，使它包含 `a`{.Agda} 的每个可构造子集。`a`{.Agda} 在外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的子集是集合 `𝒫V A`{.Agda} 的元素，这些元素由一个小类型编号。可构造子集就是这样的元素，并落在一个最小的[层]{.term-ref #stage}中，而小的序数族有上界序数。然而，`𝒫V A`{.Agda} 的可构造元素所成的族本身并不由小类型编号，因为可构造性 `isL v`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。然而在描述原理之下它是稳定的 (`stableIsL`{.Agda})，而描述原理所蕴涵的稳定命题降级给它一个小副本。模块 `Bound`{.Agda} 对固定的 `a`{.Agda} 完成这一论证。在其中，`A`{.Agda} 是 `a`{.Agda} 的[底层]{.gloss}集合，`P`{.Agda} 是它在 `V♯`{.Agda} 中的幂集 `𝒫V A`{.Agda}。
 <!--ja-->
 ## 構成可能部分集合の上界
 
-冪集合を分出によって得るには、`a`{.Agda} のすべての構成可能部分集合を含む構成可能階層の段階が一つ必要である。周囲の階層 `V♯`{.Agda} における `a`{.Agda} の部分集合は集合 `𝒫V A`{.Agda} の要素であり、これらの要素は小さな型で番号付けられる。構成可能部分集合はそのような要素であり、最小の段階に属する。また、小さい順序数の族には上界順序数がある。ところが、`𝒫V A`{.Agda} の構成可能な要素の族は、そのままでは小さな型で番号付けられない。構成可能性 `isL v`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の命題だからである。しかしこれは零化命題であり、零化命題リサイズ、すなわち Ω♯⁺ リサイズのうち論理が使う半分が、それに小さな複製を与える。モジュール `Bound`{.Agda} は固定した `a`{.Agda} についてこの議論を実行する。その中で `A`{.Agda} は `a`{.Agda} の基礎集合、`P`{.Agda} は `V♯`{.Agda} におけるその冪集合 `𝒫V A`{.Agda} である。
+冪集合を分出によって得るには、`a`{.Agda} のすべての構成可能部分集合を含む構成可能階層の段階が一つ必要である。周囲の階層 `V♯`{.Agda} における `a`{.Agda} の部分集合は集合 `𝒫V A`{.Agda} の要素であり、これらの要素は小さな型で番号付けられる。構成可能部分集合はそのような要素であり、最小の段階に属する。また、小さい順序数の族には上界順序数がある。ところが、`𝒫V A`{.Agda} の構成可能な要素の族は、そのままでは小さな型で番号付けられない。構成可能性 `isL v`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の命題だからである。しかし記述原理のもとではこれは安定であり (`stableIsL`{.Agda})、記述原理が導く安定命題リサイズがそれに小さな複製を与える。モジュール `Bound`{.Agda} は固定した `a`{.Agda} についてこの議論を実行する。その中で `A`{.Agda} は `a`{.Agda} の基礎集合、`P`{.Agda} は `V♯`{.Agda} におけるその冪集合 `𝒫V A`{.Agda} である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -132,16 +134,16 @@ module Bound (a : S) where
 ```
 
 <!--en-->
-For every set `v`{.Agda}, constructibility `isL v`{.Agda} is a null proposition by `nullIsL v`{.Agda}. Null resizing `nr`{.Agda} therefore gives a proposition of the small universe `hProp ℓ`{.Agda} together with an equivalence between its underlying type and `⟨ isL v ⟩`{.Agda}. The function `rsz`{.Agda} returns this pair.
+For every set `v`{.Agda}, constructibility `isL v`{.Agda} is stable by `stableIsL`{.Agda}, hence null at its own level. Stable resizing, obtained from `ds`{.Agda} by `Description→StableResizing`{.Agda}, therefore gives a proposition of the small universe `hProp ℓ`{.Agda} together with an equivalence between its underlying type and `⟨ isL v ⟩`{.Agda}. The function `rsz`{.Agda} returns this pair.
 <!--zh-->
-对每个集合 `v`{.Agda}，`nullIsL v`{.Agda} 说明可构造性 `isL v`{.Agda} 是零化命题。因此零化命题降级 `nr`{.Agda} 给出小宇宙 `hProp ℓ`{.Agda} 中的一个命题，以及它的底层类型与 `⟨ isL v ⟩`{.Agda} 之间的类型等价。函数 `rsz`{.Agda} 返回这一对。
+对每个集合 `v`{.Agda}，可构造性 `isL v`{.Agda} 由 `stableIsL`{.Agda} 是稳定的，因而在自身等级上是零化的。因此由 `Description→StableResizing`{.Agda} 从 `ds`{.Agda} 得到的稳定命题降级给出小宇宙 `hProp ℓ`{.Agda} 中的一个命题，以及它的底层类型与 `⟨ isL v ⟩`{.Agda} 之间的类型等价。函数 `rsz`{.Agda} 返回这一对。
 <!--ja-->
-任意の集合 `v`{.Agda} について、`nullIsL v`{.Agda} により構成可能性 `isL v`{.Agda} は零化命題である。したがって零化命題リサイズ `nr`{.Agda} は、小さな宇宙 `hProp ℓ`{.Agda} の命題と、その基礎型と `⟨ isL v ⟩`{.Agda} の間の型同値を与える。関数 `rsz`{.Agda} はこの対を返す。
+任意の集合 `v`{.Agda} について、構成可能性 `isL v`{.Agda} は `stableIsL`{.Agda} により安定であり、したがって自分のレベルで零化的である。そこで `Description→StableResizing`{.Agda} により `ds`{.Agda} から得る安定命題リサイズが、小さな宇宙 `hProp ℓ`{.Agda} の命題と、その基礎型と `⟨ isL v ⟩`{.Agda} の間の型同値を与える。関数 `rsz`{.Agda} はこの対を返す。
 <!--/-->
 
 ```agda
     rsz : (v : V♯) → Σ[ Q ∶ hProp ℓ ] (⟨ isL v ⟩ ≃ ⟨ Q ⟩)
-    rsz v = nr (isL v) (nullIsL v)
+    rsz v = Description→StableResizing ds (isL v) (stable→null (ℓ-suc ℓ) (isL v) (stableIsL ds v))
 ```
 
 <!--en-->
@@ -339,13 +341,13 @@ Both classes are functions into the null propositions, so function extensionalit
 <!--en-->
 ## Recap
 
-The power set axiom in the constructible universe is `hasPowerL`{.Agda}. The constructible subsets of `a`{.Agda} are exactly the constructible members of `𝒫V A`{.Agda}. Null resizing makes these members a small family, so `boundingOrd`{.Agda} bounds their stages below one ordinal `β`{.Agda}, and `Bound.below`{.Agda} shows that all of them lie in `Lset β`{.Agda}. Full separation of `subFo a`{.Agda} from `Lset β`{.Agda} then gives the power set.
+The power set axiom in the constructible universe is `hasPowerL`{.Agda}. The constructible subsets of `a`{.Agda} are exactly the constructible members of `𝒫V A`{.Agda}. Under the description principle constructibility is stable, and stable resizing makes these members a small family, so `boundingOrd`{.Agda} bounds their stages below one ordinal `β`{.Agda}, and `Bound.below`{.Agda} shows that all of them lie in `Lset β`{.Agda}. Full separation of `subFo a`{.Agda} from `Lset β`{.Agda} then gives the power set.
 <!--zh-->
 ## 小结
 
-可构造宇宙中的幂集公理就是 `hasPowerL`{.Agda}。`a`{.Agda} 的可构造子集恰是 `𝒫V A`{.Agda} 的可构造元素。零化命题降级使这些元素成为一个小的族，于是 `boundingOrd`{.Agda} 把它们的[层]{.term-ref #stage}界定在同一个序数 `β`{.Agda} 之下，`Bound.below`{.Agda} 说明它们都落在 `Lset β`{.Agda} 中。再从 `Lset β`{.Agda} 中对 `subFo a`{.Agda} 作完整分离，便得到幂集。
+可构造宇宙中的幂集公理就是 `hasPowerL`{.Agda}。`a`{.Agda} 的可构造子集恰是 `𝒫V A`{.Agda} 的可构造元素。在描述原理之下可构造性是稳定的，稳定命题降级使这些元素成为一个小的族，于是 `boundingOrd`{.Agda} 把它们的[层]{.term-ref #stage}界定在同一个序数 `β`{.Agda} 之下，`Bound.below`{.Agda} 说明它们都落在 `Lset β`{.Agda} 中。再从 `Lset β`{.Agda} 中对 `subFo a`{.Agda} 作完整分离，便得到幂集。
 <!--ja-->
 ## まとめ
 
-構成可能宇宙における冪集合の公理が `hasPowerL`{.Agda} である。`a`{.Agda} の構成可能部分集合は、`𝒫V A`{.Agda} の構成可能な要素にほかならない。零化命題リサイズによりこれらの要素は小さな族になり、`boundingOrd`{.Agda} がそれらの段階を一つの順序数 `β`{.Agda} の下に抑え、`Bound.below`{.Agda} がそれらがすべて `Lset β`{.Agda} に属することを示す。そして `Lset β`{.Agda} から `subFo a`{.Agda} を完全に分出すれば、冪集合が得られる。
+構成可能宇宙における冪集合の公理が `hasPowerL`{.Agda} である。`a`{.Agda} の構成可能部分集合は、`𝒫V A`{.Agda} の構成可能な要素にほかならない。記述原理のもとで構成可能性は安定であり、安定命題リサイズによりこれらの要素は小さな族になり、`boundingOrd`{.Agda} がそれらの段階を一つの順序数 `β`{.Agda} の下に抑え、`Bound.below`{.Agda} がそれらがすべて `Lset β`{.Agda} に属することを示す。そして `Lset β`{.Agda} から `subFo a`{.Agda} を完全に分出すれば、冪集合が得られる。
 <!--/-->

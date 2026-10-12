@@ -28,6 +28,7 @@ module L.GCH.HullCounting {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯R
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
         ; extract )
@@ -43,7 +44,7 @@ open import L.Constructible {ℓ} Ω♯r
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; #∈ω; boundingOrd )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( Lset-cumul; ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} (NullResizing→Description nr) Ω♯r using ( hasSeparationL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ; unionʟ )
 open import L.Coding.Model {ℓ} Ω♯r
@@ -54,13 +55,13 @@ open import L.Coding.CodeConstructibility {ℓ} Ω♯r
   using ( sglʟ; sglʟ-in; sglʟ-out; cupʟ; cupʟ-inl; cupʟ-inr; cupʟ-out )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-out; module Extract )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; IsCardinalL )
-open import L.InjectionComposition {ℓ} nr Ω♯r
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r
   using ( inclusion-coded; injl-trans; appC; appC-adequate; module Relation )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
+open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.LeastWitnessMap {ℓ} nr Ω♯r using ( module Least )
 open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( prodL; prodL-in; prod-inj; ω⊆; pair-law )
 open import L.Stage {ℓ} Ω♯r using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet; envSet-in )
+open import L.Coding.EnvironmentSet {ℓ} (NullResizing→Description nr) Ω♯r using ( envSet; envSet-in )
 open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Superadequate )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module Frame )
 open import L.GCH.ConstructibleHull {ℓ} nr Ω♯r using ( module Condense′; module Telescope )

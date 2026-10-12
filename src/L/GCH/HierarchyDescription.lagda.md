@@ -28,6 +28,7 @@ module L.GCH.HierarchyDescription {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r 
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
@@ -47,16 +48,16 @@ open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; sh; i0; i1; i2; i3; i8; nn )
 open import L.Coding.NumeralBound {ℓ} Ω♯r using ( module Bound )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
+open import L.Coding.CodeSet {ℓ} (NullResizing→Description nr) Ω♯r using ( AllCodes )
 open import L.Coding.Model {ℓ} Ω♯r using ( container )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; down; suc-out; suc-in; sndEx; sndAll; bothAll; sndEx-out; sndAll-in; bothAll-in; fillSnd; useSnd; useBoth; sndS )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; shN )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module Tower )
+open import L.Coding.EnvironmentTower {ℓ} (NullResizing→Description nr) Ω♯r using ( towerAt; module Tower )
 open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt )
-open import L.Hierarchy {ℓ} nr Ω♯r using ( hierL-spec; IsHier; hier-out; hier-in; Values; Entries )
+open import L.Hierarchy {ℓ} (NullResizing→Description nr) Ω♯r using ( hierL-spec; IsHier; hier-out; hier-in; Values; Entries )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module Cnt; erase-Δ₀; isOrd-at-p; Δ₀-isOrd-at-p; _⊨ₚ_ )
-open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
+open import L.Coding.SatisfactionGraphSet {ℓ} (NullResizing→Description nr) Ω♯r using ( module SatGraph )
 open import L.GCH.SatisfactionDescription {ℓ} nr Ω♯r using ( satAt; sat-complete )
 open import L.GCH.DefinablePowerSetDescription {ℓ} nr Ω♯r using ( defAt; def-sound; def-complete )
 open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Adequate; module Adequate; module At; Lset∈suc )

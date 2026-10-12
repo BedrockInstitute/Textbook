@@ -28,6 +28,7 @@ module L.GCH.CardinalSquareLaw {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : �
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives
         ; absurd♯; extract )
@@ -56,12 +57,12 @@ open import L.Coding.Model {ℓ} Ω♯r
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; sh6 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract; module Small )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; IsCardinalL; _↪_ )
-open import L.InjectionComposition {ℓ} nr Ω♯r
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r
   using ( inclusion-coded; injl-trans; ω-limit; finite-excl-ω )
 open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
+open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.OrderType {ℓ} nr Ω♯r using ( module Code )
-open import L.InjectionComposition {ℓ} nr Ω♯r public using ( module Relation )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r public using ( module Relation )
 ```
 
 <!--en-->

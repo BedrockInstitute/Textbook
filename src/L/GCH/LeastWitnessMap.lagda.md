@@ -34,6 +34,7 @@ module L.GCH.LeastWitnessMap {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω�
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
@@ -44,10 +45,10 @@ open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; IsOrd; Lset; Lset�
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( orderAt; relOf ) renaming ( Mem to MemOf )
-open import L.Choice.InternalWellOrder {ℓ} nr Ω♯r using ( relL; relL-fill; relL-rep )
+open import L.Choice.InternalWellOrder {ℓ} (NullResizing→Description nr) Ω♯r using ( relL; relL-fill; relL-rep )
 import L.WellOrder.Base {ℓ} as WO
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; lt; eq; gt ) renaming ( Tri to Tri∙ )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Graph )
+open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Graph )
 open import L.Coding.Model {ℓ} Ω♯r using ( appC; appC-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( i0; i1 )
 ```

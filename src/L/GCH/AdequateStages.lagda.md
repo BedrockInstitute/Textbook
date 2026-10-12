@@ -28,6 +28,7 @@ module L.GCH.AdequateStages {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω�
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -40,12 +41,12 @@ open import L.Constructible {ℓ} Ω♯r using
 open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd; bound2; setUnion-ord; mem-ord; suc-ord; ω-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
-open import L.Hierarchy {ℓ} nr Ω♯r using ( hierL )
+open import L.Hierarchy {ℓ} (NullResizing→Description nr) Ω♯r using ( hierL )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; Lset-suc )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
+open import L.Coding.CodeSet {ℓ} (NullResizing→Description nr) Ω♯r using ( AllCodes )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower )
-open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
+open import L.Coding.EnvironmentTower {ℓ} (NullResizing→Description nr) Ω♯r using ( module Tower )
+open import L.Coding.SatisfactionGraphSet {ℓ} (NullResizing→Description nr) Ω♯r using ( module SatGraph )
 ```
 
 <!--en-->

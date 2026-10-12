@@ -34,6 +34,7 @@ module L.GCH.ConstructibleHull {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : �
 ```
 
 ```agda
+open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull )
@@ -55,23 +56,23 @@ open import L.Constructible {ℓ} Ω♯r
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; #∈ω )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; extensionalL )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} (NullResizing→Description nr) Ω♯r using ( hasSeparationL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ; ω-specL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
-open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct )
-open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to RecursionGraph )
+open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct )
+open import L.Recursion.Graph {ℓ} (NullResizing→Description nr) Ω♯r using () renaming ( module Graph to RecursionGraph )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envS; Ix; envOver; module Recover )
-open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( graph; envFor; envFor-graph )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes; keyS; key∈AllCodes )
+open import L.Coding.EnvironmentSet {ℓ} (NullResizing→Description nr) Ω♯r using ( envS; Ix; envOver; module Recover )
+open import L.Coding.SatisfactionBridge {ℓ} (NullResizing→Description nr) Ω♯r using ( graph; envFor; envFor-graph )
+open import L.Coding.CodeSet {ℓ} (NullResizing→Description nr) Ω♯r using ( AllCodes; keyS; key∈AllCodes )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( cupʟ; cupʟ-inl; cupʟ-inr )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( val-sat )
+open import L.Coding.UniformSatisfaction {ℓ} (NullResizing→Description nr) Ω♯r using ( val-sat )
 open import L.Choice.CanonicalNames {ℓ} Ω♯r using ( limitCode; numeral∈limit; pr∈limit )
-open import L.Choice.NameComparison {ℓ} nr Ω♯r using ( freeCode-in; freeCode-out )
-open import L.Choice.InternalWellOrder {ℓ} nr Ω♯r using ( relL; relL-fill; relL-rep )
+open import L.Choice.NameComparison {ℓ} (NullResizing→Description nr) Ω♯r using ( freeCode-in; freeCode-out )
+open import L.Choice.InternalWellOrder {ℓ} (NullResizing→Description nr) Ω♯r using ( relL; relL-fill; relL-rep )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( orderAt; relOf )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; isPropLeastOf )
   renaming ( Tri to Tri∙; lt to tri-lt; eq to tri-eq; gt to tri-gt )
@@ -81,9 +82,9 @@ open import L.GCH.OrderType {ℓ} nr Ω♯r
         ; value-in; value-out; correctAt; correct-in; correct-out )
 open import L.GCH.OmegaRecursion {ℓ} nr Ω♯r using ( module Iterate )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module HullStage; module Frame )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( appC; appC-adequate )
+open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( appC; appC-adequate )
 open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Superadequate )
-open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
+open import L.Coding.SatisfactionGraphSet {ℓ} (NullResizing→Description nr) Ω♯r using ( module SatGraph )
 open import L.GCH.CondensationTransfer {ℓ} nr Ω♯r using ( module Condense )
 ```
 

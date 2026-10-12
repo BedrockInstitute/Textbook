@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-The recursion that defines the satisfaction set of a coded formula lives in the metatheory, so it cannot be named inside a first-order definition over `L`. What can be written in `L` is a binary formula whose witnesses are local data: a candidate table, a set of keys on which it is defined, and the tower of environments it ranges over. This chapter writes that formula, `satGraph`{.Agda}. It relates a key and a set exactly when some candidate table, with a closed domain and the canonical tags and environment tower, satisfies the table specification and records the set at the key. We prove with `graph-in`{.Agda} and `graph-out`{.Agda} that satisfying the formula is equivalent to the sheaf existence of such local data, without yet choosing a table. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+The recursion that defines the satisfaction set of a coded formula lives in the metatheory, so it cannot be named inside a first-order definition over `L`. What can be written in `L` is a binary formula whose witnesses are local data: a candidate table, a set of keys on which it is defined, and the tower of environments it ranges over. This chapter writes that formula, `satGraph`{.Agda}. It relates a key and a set exactly when some candidate table, with a closed domain and the canonical tags and environment tower, satisfies the table specification and records the set at the key. We prove with `graph-in`{.Agda} and `graph-out`{.Agda} that satisfying the formula is equivalent to the sheaf existence of such local data, without yet choosing a table. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-已编码公式的满足集由递归定义，而递归处于元理论之中，因此不能在 `L` 上的一阶定义里直接点名它。能在 `L` 中写出的是一条二元公式，它的见证是局部数据：一张候选表、该表所定义的键集，以及它所涉及的环境塔。本章写出这条公式 `satGraph`{.Agda}。它在恰好存在这样一张候选表时把一个键与一个集合联系起来：该表的定义域封闭，采用规范的标签与环境塔，满足表规格，并在该键处记录该集合。本章用 `graph-in`{.Agda} 与 `graph-out`{.Agda} 证明，满足该公式等价于这种局部数据的层化存在，但此时还不选定任何一张表。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+已编码公式的满足集由递归定义，而递归处于元理论之中，因此不能在 `L` 上的一阶定义里直接点名它。能在 `L` 中写出的是一条二元公式，它的见证是局部数据：一张候选表、该表所定义的键集，以及它所涉及的环境塔。本章写出这条公式 `satGraph`{.Agda}。它在恰好存在这样一张候选表时把一个键与一个集合联系起来：该表的定义域封闭，采用规范的标签与环境塔，满足表规格，并在该键处记录该集合。本章用 `graph-in`{.Agda} 与 `graph-out`{.Agda} 证明，满足该公式等价于这种局部数据的层化存在，但此时还不选定任何一张表。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-符号化された論理式の充足集合は再帰で定義され、その再帰はメタ理論の中にあるので、`L` 上の一階の定義の中でそれを直接名指すことはできない。`L` の中で書けるのは、証人が局所データである二項の論理式、すなわち候補の表、その表が定義される鍵の集合、表が関わる環境の塔である。本章はこの論理式 `satGraph`{.Agda} を書き下す。これは、ある候補の表が存在して、その定義域が閉じ、標準的なタグと環境の塔を用い、表の仕様を満たし、その鍵にその集合を記録するときちょうど、鍵と集合を結びつける。`graph-in`{.Agda} と `graph-out`{.Agda} により、この論理式を満たすことがそのような局所データの層化存在と同値であることを証明するが、この段階ではまだ表を選ばない。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+符号化された論理式の充足集合は再帰で定義され、その再帰はメタ理論の中にあるので、`L` 上の一階の定義の中でそれを直接名指すことはできない。`L` の中で書けるのは、証人が局所データである二項の論理式、すなわち候補の表、その表が定義される鍵の集合、表が関わる環境の塔である。本章はこの論理式 `satGraph`{.Agda} を書き下す。これは、ある候補の表が存在して、その定義域が閉じ、標準的なタグと環境の塔を用い、表の仕様を満たし、その鍵にその集合を記録するときちょうど、鍵と集合を結びつける。`graph-in`{.Agda} と `graph-out`{.Agda} により、この論理式を満たすことがそのような局所データの層化存在と同値であることを証明するが、この段階ではまだ表を選ばない。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionGraph {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.SatisfactionGraph {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -40,7 +41,7 @@ open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( i0; i1; i2; i3; i4; i5; i6; i7; i8; i9; i10; i11; sh; nn )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; i12; i13 )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( towerAt )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags )
 open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt )
 ```
