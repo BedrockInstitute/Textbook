@@ -20,7 +20,7 @@ open import Base.DoubleNegationSheaf
         ; Ω♯⁺; Ω♯; ⟨_⟩♯; Ω♯≡; Ω♯⁺≡; ↑⁺ )
 open import Base.InternalLEM
   using ( hasSize; isEssSmall; decided-small; null→stableˢ; null→stable
-        ; Stable≡; solutions; Extraction; isSheaf⁺; isSheafEquiv; extraction→sheaf )
+        ; Stable≡; solutions; Extraction; isSheafEquiv; extraction→sheaf )
 ```
 
 <!--en-->
@@ -1451,7 +1451,7 @@ The preceding chapter showed that, for a set with stable identity, the extractio
 
 ```agda
 SheafLift : (ℓ : Level) → Type (ℓ-suc (ℓ-suc ℓ))
-SheafLift ℓ = (X : Type (ℓ-suc ℓ)) → isSet X → isSheaf ℓ X → Stable≡ X → isSheaf⁺ X
+SheafLift ℓ = (X : Type (ℓ-suc ℓ)) → isSet X → isSheaf ℓ X → Stable≡ X → isSheaf (ℓ-suc ℓ) X
 ```
 
 <!--en-->
@@ -1572,7 +1572,7 @@ The sheaf lift asks for the sheaf condition on every set at once. Asked of one s
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Separated {ℓ : Level} (X : Type (ℓ-suc ℓ)) (s : isSheaf⁺ X) (a₀ a₁ : X)
+module Separated {ℓ : Level} (X : Type (ℓ-suc ℓ)) (s : isSheaf (ℓ-suc ℓ) X) (a₀ a₁ : X)
   (S : X → hProp ℓ) (s₀ : ⟨ S a₀ ⟩) (s₁ : ⟨ S a₁ ⟩ → ⊥₀) where
 ```
 </summary>
@@ -1639,42 +1639,43 @@ A proof `a`{.Agda} of `A`{.Agda} makes `x`{.Agda} equal to `a₀`{.Agda}, where 
 </details>
 
 <!--en-->
-**Lemma** (`isSheaf⁺Ω♯→StableResizing`{.Agda}) If the small truth values `Ω♯ ℓ`{.Agda} form a sheaf one level up, stable resizing holds. Truth and falsity are two points of `Ω♯ ℓ`{.Agda}, separated by the proposition of a truth value itself.
+**Lemma** (`isSheafΩ♯→StableResizing`{.Agda}) If the small truth values `Ω♯ ℓ`{.Agda} form a sheaf one level up, stable resizing holds. Truth and falsity are two points of `Ω♯ ℓ`{.Agda}, separated by the proposition of a truth value itself.
 <!--zh-->
-**引理** (`isSheaf⁺Ω♯→StableResizing`{.Agda}) 若小真值 `Ω♯ ℓ`{.Agda} 构成高一级的层，则稳定命题降级成立。真与假是 `Ω♯ ℓ`{.Agda} 的两个点，由真值自身的命题分开。
+**引理** (`isSheafΩ♯→StableResizing`{.Agda}) 若小真值 `Ω♯ ℓ`{.Agda} 构成高一级的层，则稳定命题降级成立。真与假是 `Ω♯ ℓ`{.Agda} 的两个点，由真值自身的命题分开。
 <!--ja-->
-**補題** (`isSheaf⁺Ω♯→StableResizing`{.Agda}) 小さな真理値 `Ω♯ ℓ`{.Agda} が一つ上のレベルの層をなすならば、安定命題リサイズが成り立つ。真と偽は `Ω♯ ℓ`{.Agda} の二点であり、真理値そのものの命題によって分けられる。
+**補題** (`isSheafΩ♯→StableResizing`{.Agda}) 小さな真理値 `Ω♯ ℓ`{.Agda} が一つ上のレベルの層をなすならば、安定命題リサイズが成り立つ。真と偽は `Ω♯ ℓ`{.Agda} の二点であり、真理値そのものの命題によって分けられる。
 <!--/-->
 
 ```agda
-isSheaf⁺Ω♯→StableResizing : ∀ {ℓ} → isSheaf⁺ (Ω♯ ℓ) → StableResizing ℓ
-isSheaf⁺Ω♯→StableResizing {ℓ} s = Separated.stableResizing (Ω♯ ℓ) s (⊤ , null⊤ ℓ) (⊥ , null⊥ ℓ) (λ T → T .fst) tt* ⊥*-rec
+isSheafΩ♯→StableResizing : ∀ {ℓ} → isSheaf (ℓ-suc ℓ) (Ω♯ ℓ) → StableResizing ℓ
+isSheafΩ♯→StableResizing {ℓ} s = Separated.stableResizing (Ω♯ ℓ) s (⊤ , null⊤ ℓ) (⊥ , null⊥ ℓ) (λ T → T .fst) tt* ⊥*-rec
 ```
 
 <!--en-->
-**Lemma** (`StableResizing→isSheaf⁺Ω♯`{.Agda}) Conversely, under stable resizing `Ω♯ ℓ`{.Agda} is a sheaf one level up. The stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} form a sheaf at their own level (`isSheafHProp♯`{.Agda}), stable resizing makes `liftΩ♯`{.Agda} an equivalence onto them, and `isSheafEquiv`{.Agda} carries the sheaf condition back along it.
+**Lemma** (`StableResizing→isSheafΩ♯`{.Agda}) Conversely, under stable resizing `Ω♯ ℓ`{.Agda} is a sheaf one level up. The stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} form a sheaf at their own level (`isSheafHProp♯`{.Agda}), stable resizing makes `liftΩ♯`{.Agda} an equivalence onto them, and `isSheafEquiv`{.Agda} carries the sheaf condition back along it.
 <!--zh-->
-**引理** (`StableResizing→isSheaf⁺Ω♯`{.Agda}) 反过来，在稳定命题降级之下，`Ω♯ ℓ`{.Agda} 是高一级的层。稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 在自身等级上构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，稳定命题降级使 `liftΩ♯`{.Agda} 成为到它们的等价，`isSheafEquiv`{.Agda} 再沿这个等价把[层]{.term-ref #sheaf}条件带回来。
+**引理** (`StableResizing→isSheafΩ♯`{.Agda}) 反过来，在稳定命题降级之下，`Ω♯ ℓ`{.Agda} 是高一级的层。稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 在自身等级上构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，稳定命题降级使 `liftΩ♯`{.Agda} 成为到它们的等价，`isSheafEquiv`{.Agda} 再沿这个等价把[层]{.term-ref #sheaf}条件带回来。
 <!--ja-->
-**補題** (`StableResizing→isSheaf⁺Ω♯`{.Agda}) 逆に、安定命題リサイズのもとで `Ω♯ ℓ`{.Agda} は一つ上のレベルの層である。安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} は自分のレベルで層をなし (`isSheafHProp♯`{.Agda})、安定命題リサイズは `liftΩ♯`{.Agda} をそれへの同値にし、`isSheafEquiv`{.Agda} がこの同値に沿って層条件を運び戻す。
+**補題** (`StableResizing→isSheafΩ♯`{.Agda}) 逆に、安定命題リサイズのもとで `Ω♯ ℓ`{.Agda} は一つ上のレベルの層である。安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} は自分のレベルで層をなし (`isSheafHProp♯`{.Agda})、安定命題リサイズは `liftΩ♯`{.Agda} をそれへの同値にし、`isSheafEquiv`{.Agda} がこの同値に沿って層条件を運び戻す。
 <!--/-->
 
 ```agda
-StableResizing→isSheaf⁺Ω♯ : ∀ {ℓ} → StableResizing ℓ → isSheaf⁺ (Ω♯ ℓ)
-StableResizing→isSheaf⁺Ω♯ {ℓ} sr = isSheafEquiv (liftΩ♯ , StableResizing→isEquivLiftΩ♯ sr) (isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ})
+StableResizing→isSheafΩ♯ : ∀ {ℓ} → StableResizing ℓ → isSheaf (ℓ-suc ℓ) (Ω♯ ℓ)
+StableResizing→isSheafΩ♯ {ℓ} sr = isSheafEquiv (liftΩ♯ , StableResizing→isEquivLiftΩ♯ sr) (isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ})
 ```
 
 <!--en-->
-**Corollary** (`StableResizing↔isSheaf⁺Ω♯`{.Agda}) Stable resizing holds exactly when `Ω♯ ℓ`{.Agda} is a sheaf one level up.
+**Corollary** (`StableResizing↔isSheafΩ♯`{.Agda}) Stable resizing holds exactly when `Ω♯ ℓ`{.Agda} is a sheaf one level up.
 <!--zh-->
-**推论** (`StableResizing↔isSheaf⁺Ω♯`{.Agda}) 稳定命题降级成立，恰好当 `Ω♯ ℓ`{.Agda} 是高一级的层。
+**推论** (`StableResizing↔isSheafΩ♯`{.Agda}) 稳定命题降级成立，恰好当 `Ω♯ ℓ`{.Agda} 是高一级的层。
 <!--ja-->
-**系** (`StableResizing↔isSheaf⁺Ω♯`{.Agda}) 安定命題リサイズが成り立つのは、ちょうど `Ω♯ ℓ`{.Agda} が一つ上のレベルの層であるときである。
+**系** (`StableResizing↔isSheafΩ♯`{.Agda}) 安定命題リサイズが成り立つのは、ちょうど `Ω♯ ℓ`{.Agda} が一つ上のレベルの層であるときである。
 <!--/-->
 
 ```agda
-StableResizing↔isSheaf⁺Ω♯ : ∀ {ℓ} → (StableResizing ℓ → isSheaf⁺ (Ω♯ ℓ)) × (isSheaf⁺ (Ω♯ ℓ) → StableResizing ℓ)
-StableResizing↔isSheaf⁺Ω♯ = StableResizing→isSheaf⁺Ω♯ , isSheaf⁺Ω♯→StableResizing
+StableResizing↔isSheafΩ♯ : ∀ {ℓ} → (StableResizing ℓ → isSheaf (ℓ-suc ℓ) (Ω♯ ℓ))
+                                 × (isSheaf (ℓ-suc ℓ) (Ω♯ ℓ) → StableResizing ℓ)
+StableResizing↔isSheafΩ♯ = StableResizing→isSheafΩ♯ , isSheafΩ♯→StableResizing
 ```
 
 <!--en-->
@@ -1683,7 +1684,7 @@ The two pointwise atoms inside the sheaf are thus sheaf conditions one level up,
 | Atom | Sheaves one level up | Result |
 | --- | --- | --- |
 | `NullResizing ℓ`{.Agda} | every set at level `ℓ-suc ℓ`{.Agda} with stable identity that is a sheaf for level `ℓ`{.Agda} | `NullResizing↔SheafLift`{.Agda} |
-| `StableResizing ℓ`{.Agda} | the small truth values `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheaf⁺Ω♯`{.Agda} |
+| `StableResizing ℓ`{.Agda} | the small truth values `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheafΩ♯`{.Agda} |
 : Null resizing and stable resizing as sheaf conditions one level up
 <!--zh-->
 于是，层内的两个逐点原子都是在高一级上的[层]{.term-ref #sheaf}条件，前者针对所有有稳定相等的集合，后者针对一个集合。
@@ -1691,7 +1692,7 @@ The two pointwise atoms inside the sheaf are thus sheaf conditions one level up,
 | 原子 | 成为高一级的层的类型 | 结果 |
 | --- | --- | --- |
 | `NullResizing ℓ`{.Agda} | 等级 `ℓ-suc ℓ`{.Agda} 上每个有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的集合 | `NullResizing↔SheafLift`{.Agda} |
-| `StableResizing ℓ`{.Agda} | 小真值 `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheaf⁺Ω♯`{.Agda} |
+| `StableResizing ℓ`{.Agda} | 小真值 `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheafΩ♯`{.Agda} |
 : 作为在高一级上的层条件的零化命题降级与稳定命题降级
 <!--ja-->
 こうして層の内側の二つの各点の原子は、安定な相等をもつすべての集合について、あるいは一つの集合についての、一つ上のレベルでの層条件である。
@@ -1699,7 +1700,7 @@ The two pointwise atoms inside the sheaf are thus sheaf conditions one level up,
 | 原子 | 一つ上のレベルの層となる型 | 結果 |
 | --- | --- | --- |
 | `NullResizing ℓ`{.Agda} | レベル `ℓ-suc ℓ`{.Agda} の集合で、安定な相等をもちレベル `ℓ`{.Agda} に関して層であるものすべて | `NullResizing↔SheafLift`{.Agda} |
-| `StableResizing ℓ`{.Agda} | 小さな真理値 `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheaf⁺Ω♯`{.Agda} |
+| `StableResizing ℓ`{.Agda} | 小さな真理値 `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheafΩ♯`{.Agda} |
 : 一つ上のレベルでの層条件としての零化命題リサイズと安定命題リサイズ
 <!--/-->
 
@@ -1720,13 +1721,13 @@ The book assumes the two atoms that answer the questions of this chapter: null r
 <!--en-->
 ## Recap
 
-Null resizing (`NullResizing`{.Agda}) holds exactly when the lift `↑⁺`{.Agda} is an equivalence (`NullResizing↔isEquiv↑⁺`{.Agda}). The stable propositions one level up embed into the null ones (`lowerNull`{.Agda}, `Ω⁺♯→Ω♯⁺`{.Agda}, `isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda}), and stable resizing (`StableResizing`{.Agda}) follows from null resizing (`NullResizing→StableResizing`{.Agda}) and holds exactly when `liftΩ♯`{.Agda} is an equivalence (`StableResizing↔isEquivLiftΩ♯`{.Agda}). Ω♯-resizing (`Ω♯Resizing`{.Agda}) gives the small truth values small codes (`Encoding`{.Agda}). Every proposition splits into its null inner part and its irrefutable outer part (`split`{.Agda}, `irrefutableOuter`{.Agda}), and the propositions of a level form a dependent sum of small truth values and families in `Ω♭`{.Agda} (`hProp≃ΣΩ♭`{.Agda}). Outside the sheaf, covered resizing (`CoveredResizing`{.Agda}) is free for null propositions (`coveredNull→hasSize`{.Agda}), and Ω♭-resizing (`Ω♭Resizing`{.Agda}) asks for a small type of irrefutable propositions. Propositional resizing (`PropResizing`{.Agda}) holds exactly when the lift of all propositions is an equivalence (`liftHProp`{.Agda}, `PropResizing↔isEquivLiftHProp`{.Agda}) and gives both pointwise atoms inside the sheaf (`PropResizing→NullResizing`{.Agda}, `PropResizing→StableResizing`{.Agda}); Ω-resizing (`ΩResizing`{.Agda}) gives Ω♯-resizing (`ΩResizing→Ω♯Resizing`{.Agda}). Null resizing is the sheaf lift (`SheafLift`{.Agda}, `NullResizing↔SheafLift`{.Agda}), and stable resizing is the sheaf condition one level up on the small truth values (`Separated`{.Agda}, `StableResizing↔isSheaf⁺Ω♯`{.Agda}). Thus the two questions of this chapter are answered by two atoms, null resizing and Ω♯-resizing, and these are the book's assumption. The next chapter shows that null resizing is exactly internal excluded middle one level up.
+Null resizing (`NullResizing`{.Agda}) holds exactly when the lift `↑⁺`{.Agda} is an equivalence (`NullResizing↔isEquiv↑⁺`{.Agda}). The stable propositions one level up embed into the null ones (`lowerNull`{.Agda}, `Ω⁺♯→Ω♯⁺`{.Agda}, `isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda}), and stable resizing (`StableResizing`{.Agda}) follows from null resizing (`NullResizing→StableResizing`{.Agda}) and holds exactly when `liftΩ♯`{.Agda} is an equivalence (`StableResizing↔isEquivLiftΩ♯`{.Agda}). Ω♯-resizing (`Ω♯Resizing`{.Agda}) gives the small truth values small codes (`Encoding`{.Agda}). Every proposition splits into its null inner part and its irrefutable outer part (`split`{.Agda}, `irrefutableOuter`{.Agda}), and the propositions of a level form a dependent sum of small truth values and families in `Ω♭`{.Agda} (`hProp≃ΣΩ♭`{.Agda}). Outside the sheaf, covered resizing (`CoveredResizing`{.Agda}) is free for null propositions (`coveredNull→hasSize`{.Agda}), and Ω♭-resizing (`Ω♭Resizing`{.Agda}) asks for a small type of irrefutable propositions. Propositional resizing (`PropResizing`{.Agda}) holds exactly when the lift of all propositions is an equivalence (`liftHProp`{.Agda}, `PropResizing↔isEquivLiftHProp`{.Agda}) and gives both pointwise atoms inside the sheaf (`PropResizing→NullResizing`{.Agda}, `PropResizing→StableResizing`{.Agda}); Ω-resizing (`ΩResizing`{.Agda}) gives Ω♯-resizing (`ΩResizing→Ω♯Resizing`{.Agda}). Null resizing is the sheaf lift (`SheafLift`{.Agda}, `NullResizing↔SheafLift`{.Agda}), and stable resizing is the sheaf condition one level up on the small truth values (`Separated`{.Agda}, `StableResizing↔isSheafΩ♯`{.Agda}). Thus the two questions of this chapter are answered by two atoms, null resizing and Ω♯-resizing, and these are the book's assumption. The next chapter shows that null resizing is exactly internal excluded middle one level up.
 <!--zh-->
 ## 小结
 
-零化命题降级 (`NullResizing`{.Agda}) 成立，恰好当抬升 `↑⁺`{.Agda} 是等价 (`NullResizing↔isEquiv↑⁺`{.Agda})。高一级的稳定命题嵌入零化命题之中 (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})；稳定命题降级 (`StableResizing`{.Agda}) 由零化命题降级推出 (`NullResizing→StableResizing`{.Agda})，并且恰好当 `liftΩ♯`{.Agda} 是等价时成立 (`StableResizing↔isEquivLiftΩ♯`{.Agda})。Ω♯ 降级 (`Ω♯Resizing`{.Agda}) 为小真值提供小编码 (`Encoding`{.Agda})。每个命题都拆成零化的层内部分与不可反驳的层外部分 (`split`{.Agda}、`irrefutableOuter`{.Agda})，一个等级上的命题构成小真值与 `Ω♭`{.Agda} 中的族所成的依值和 (`hProp≃ΣΩ♭`{.Agda})。在层外，覆盖命题降级 (`CoveredResizing`{.Agda}) 对零化命题是免费的 (`coveredNull→hasSize`{.Agda})，Ω♭ 降级 (`Ω♭Resizing`{.Agda}) 要求不可反驳命题构成小类型。命题降级 (`PropResizing`{.Agda}) 成立，恰好当所有命题的抬升是等价 (`liftHProp`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})，它给出层内的两个逐点原子 (`PropResizing→NullResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})；Ω 降级 (`ΩResizing`{.Agda}) 给出 Ω♯ 降级 (`ΩResizing→Ω♯Resizing`{.Agda})。零化命题降级就是层抬升 (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})，稳定命题降级就是小真值上在高一级的[层]{.term-ref #sheaf}条件 (`Separated`{.Agda}、`StableResizing↔isSheaf⁺Ω♯`{.Agda})。因此，本章的两个问题由两个原子回答，即零化命题降级与 Ω♯ 降级，它们就是本书的假设。下一章说明，零化命题降级恰好就是高一级的内部排中律。
+零化命题降级 (`NullResizing`{.Agda}) 成立，恰好当抬升 `↑⁺`{.Agda} 是等价 (`NullResizing↔isEquiv↑⁺`{.Agda})。高一级的稳定命题嵌入零化命题之中 (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})；稳定命题降级 (`StableResizing`{.Agda}) 由零化命题降级推出 (`NullResizing→StableResizing`{.Agda})，并且恰好当 `liftΩ♯`{.Agda} 是等价时成立 (`StableResizing↔isEquivLiftΩ♯`{.Agda})。Ω♯ 降级 (`Ω♯Resizing`{.Agda}) 为小真值提供小编码 (`Encoding`{.Agda})。每个命题都拆成零化的层内部分与不可反驳的层外部分 (`split`{.Agda}、`irrefutableOuter`{.Agda})，一个等级上的命题构成小真值与 `Ω♭`{.Agda} 中的族所成的依值和 (`hProp≃ΣΩ♭`{.Agda})。在层外，覆盖命题降级 (`CoveredResizing`{.Agda}) 对零化命题是免费的 (`coveredNull→hasSize`{.Agda})，Ω♭ 降级 (`Ω♭Resizing`{.Agda}) 要求不可反驳命题构成小类型。命题降级 (`PropResizing`{.Agda}) 成立，恰好当所有命题的抬升是等价 (`liftHProp`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})，它给出层内的两个逐点原子 (`PropResizing→NullResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})；Ω 降级 (`ΩResizing`{.Agda}) 给出 Ω♯ 降级 (`ΩResizing→Ω♯Resizing`{.Agda})。零化命题降级就是层抬升 (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})，稳定命题降级就是小真值上在高一级的[层]{.term-ref #sheaf}条件 (`Separated`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。因此，本章的两个问题由两个原子回答，即零化命题降级与 Ω♯ 降级，它们就是本书的假设。下一章说明，零化命题降级恰好就是高一级的内部排中律。
 <!--ja-->
 ## まとめ
 
-零化命題リサイズ (`NullResizing`{.Agda}) が成り立つのは、ちょうど持ち上げ `↑⁺`{.Agda} が同値であるときである (`NullResizing↔isEquiv↑⁺`{.Agda})。一つ上のレベルの安定な命題は零化命題に埋め込まれ (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})、安定命題リサイズ (`StableResizing`{.Agda}) は零化命題リサイズから従い (`NullResizing→StableResizing`{.Agda})、ちょうど `liftΩ♯`{.Agda} が同値であるときに成り立つ (`StableResizing↔isEquivLiftΩ♯`{.Agda})。Ω♯ リサイズ (`Ω♯Resizing`{.Agda}) は小さな真理値に小さな符号を与える (`Encoding`{.Agda})。すべての命題は零化的な層内部分と反論不能な層外部分に分かれ (`split`{.Agda}、`irrefutableOuter`{.Agda})、一つのレベルの命題は、小さな真理値と `Ω♭`{.Agda} の族との依存和をなす (`hProp≃ΣΩ♭`{.Agda})。層の外では、被覆命題リサイズ (`CoveredResizing`{.Agda}) は零化命題については無償であり (`coveredNull→hasSize`{.Agda})、Ω♭ リサイズ (`Ω♭Resizing`{.Agda}) は反論不能な命題の小さな型を求める。命題リサイズ (`PropResizing`{.Agda}) が成り立つのは、ちょうどすべての命題の持ち上げが同値であるときであり (`liftHProp`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})、それは層の内側の二つの各点の原子を与える (`PropResizing→NullResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。Ω リサイズ (`ΩResizing`{.Agda}) は Ω♯ リサイズを与える (`ΩResizing→Ω♯Resizing`{.Agda})。零化命題リサイズは層の持ち上げであり (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})、安定命題リサイズは小さな真理値についての一つ上のレベルでの層条件である (`Separated`{.Agda}、`StableResizing↔isSheaf⁺Ω♯`{.Agda})。したがって、本章の二つの問いは二つの原子、零化命題リサイズと Ω♯ リサイズによって答えられ、これらが本書の仮定である。次章では、零化命題リサイズがちょうど一つ上のレベルの内部排中律であることを示す。
+零化命題リサイズ (`NullResizing`{.Agda}) が成り立つのは、ちょうど持ち上げ `↑⁺`{.Agda} が同値であるときである (`NullResizing↔isEquiv↑⁺`{.Agda})。一つ上のレベルの安定な命題は零化命題に埋め込まれ (`lowerNull`{.Agda}、`Ω⁺♯→Ω♯⁺`{.Agda}、`isEmbeddingΩ⁺♯→Ω♯⁺`{.Agda})、安定命題リサイズ (`StableResizing`{.Agda}) は零化命題リサイズから従い (`NullResizing→StableResizing`{.Agda})、ちょうど `liftΩ♯`{.Agda} が同値であるときに成り立つ (`StableResizing↔isEquivLiftΩ♯`{.Agda})。Ω♯ リサイズ (`Ω♯Resizing`{.Agda}) は小さな真理値に小さな符号を与える (`Encoding`{.Agda})。すべての命題は零化的な層内部分と反論不能な層外部分に分かれ (`split`{.Agda}、`irrefutableOuter`{.Agda})、一つのレベルの命題は、小さな真理値と `Ω♭`{.Agda} の族との依存和をなす (`hProp≃ΣΩ♭`{.Agda})。層の外では、被覆命題リサイズ (`CoveredResizing`{.Agda}) は零化命題については無償であり (`coveredNull→hasSize`{.Agda})、Ω♭ リサイズ (`Ω♭Resizing`{.Agda}) は反論不能な命題の小さな型を求める。命題リサイズ (`PropResizing`{.Agda}) が成り立つのは、ちょうどすべての命題の持ち上げが同値であるときであり (`liftHProp`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})、それは層の内側の二つの各点の原子を与える (`PropResizing→NullResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。Ω リサイズ (`ΩResizing`{.Agda}) は Ω♯ リサイズを与える (`ΩResizing→Ω♯Resizing`{.Agda})。零化命題リサイズは層の持ち上げであり (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})、安定命題リサイズは小さな真理値についての一つ上のレベルでの層条件である (`Separated`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。したがって、本章の二つの問いは二つの原子、零化命題リサイズと Ω♯ リサイズによって答えられ、これらが本書の仮定である。次章では、零化命題リサイズがちょうど一つ上のレベルの内部排中律であることを示す。
 <!--/-->
