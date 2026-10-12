@@ -63,12 +63,15 @@ Then it prints one line per example:
 Examples/A/A1Bad.agda   size=default   exit=0   seconds=2.50   rss_mb=163
 ```
 
-`seconds` is the wall time of the whole Agda process, including about 0.2 s of loading the cubical
-interfaces (about 0.6 s for an example that imports `Hierarchy.agda`); `rss_mb` is its peak resident
-memory. The same lines are appended to `_build/perf-examples/results.tsv` with a timestamp, the
+`seconds` is the wall time of the whole Agda process, including about 0.2 to 0.3 s of loading the
+cubical interfaces (about 0.6 s for an example that imports `Hierarchy.agda`; the ladder of H-9
+measures each import list); `rss_mb` is its peak resident memory. The same lines are appended to `_build/perf-examples/results.tsv` with a timestamp, the
 `GHCRTS` value of the run and `agda_procs`, the number of Agda processes that were running on the
 machine when it started (H-2, Q-13). Each example's full output (including a profile) is kept in
-`_build/perf-examples/log/`; the log of a repeated example is that of its last run.
+`_build/perf-examples/log/`; the log of a repeated example is that of its last run. A log ends with
+two `/usr/bin/time -l` reports: the first wraps Agda alone, so its counters (instructions retired,
+cycles) are Agda's; the second wraps `timeout`, survives a timeout, and gives the recorded seconds
+and memory (Q-31).
 
 The runner follows the repository's resource rules:
 
@@ -119,6 +122,48 @@ copies compared, S-13; a mismatch found only after a long conversion, C-30), its
 to fail. A third module of a rule can also show a form that Agda rejects (`C26Stuck.agda`). Such a
 module has `-- EXPECT: fail` as its second line and quotes Agda's message in its header. The runner
 counts it as passing when Agda exits with 42, and prints `expect=42` beside the result.
+
+## Adding an example
+
+1. Keep the rule's ID, title and substance; the example illustrates the rule, it does not change it.
+2. Write the bad and the good module, and a third form only when it settles a question the rule
+   raises. Reuse the shared engines below before adding one; a new `Examples/Common` module must
+   serve two or more rules, and its imports go into `Examples/Floor.agda`.
+3. Check every new module with the runner, then take the figures from one `run.sh --repeat 2` sweep
+   of the rule or the part (medians).
+4. Add an **Example** field to the rule: the paths, one sentence on each form, the size, the times
+   (and the peak memory when memory is the point), the date. Say "not reproduced small" when the
+   example shows the pattern but not the cost, and record a partial reproduction in the Example or
+   Limits field. When the example contradicts or refines the rule, say so in Limits or Why, keep the
+   source development's figure as evidence, and add the case to Appendix C.
+5. A wall met while writing an example is recorded once and not re-run (H-6); the example is then
+   written at a smaller size.
+
+## Shared engines
+
+- `Tree.agda`: a conversion between `full n` and `full′ n` visits 2^n leaves; depth 18 (about
+  2.5 s) is the standard size, and the cost roughly quadruples per two levels. `Fam (full n)` is a
+  type with 2^n factors: heavy wherever it is normalized, cheap at its weak head. Inverting a
+  constructor-headed function or family against a second spelling grows about 4x per level, so
+  depth 11 is the working size for inversion (I-1).
+- `Formula.agda`: the conjunction `conj n` with 2^n atoms, its evaluator `⟦_⟧` and an
+  independently written `Spec n` with the same normal form (C-1, C-15, S-3, I-1).
+- `Kit.agda`: a 24-lemma module for module applications; one application at these small types
+  costs about 1.5 ms (A-5, M-6, M-7).
+- `Hierarchy.agda`: HIT-presented sets over the cubical library's cumulative hierarchy `V ℓ-zero`
+  (`𝕍`), whose constructor `sett X ix` is a set given by an index type and a family. Nothing is
+  postulated.
+  - Presentation: `Pres a`, the library's member type; at `sett X ix` it is the set quotient of `X`
+    by bisimilarity of the family. Every library construction is a `sett`, so the member type of a
+    constructed set is one quotient per construction layer.
+  - Tower: `sucV x = x ∪ ⁅ x ⁆s`, three constructions per step; `iter n f x`, recursive on the
+    count; numerals `# n` over `∅`. A conversion between `iter n sucV x` and the explicit chain at a
+    variable `x` costs about 0.2 s above the floor at depth 2, 9 s at depth 3 and more than 120 s at
+    depth 4, so depth 3 is the working size for towers (C-2, C-12).
+  - Memberships: `_∈_` (the small-index form) and `_∈ₛ_` (through the presentation). Quotient
+    elements are written with `Cubical.HITs.SetQuotients.[_]`.
+  - A `with` on a member of a variable set does not finish; seal the member type first
+    (`P12WithSealed`).
 
 ## Conventions
 

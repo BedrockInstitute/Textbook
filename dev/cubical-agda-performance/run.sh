@@ -44,7 +44,10 @@
 # Output: one line per run (exit code, wall seconds, peak RSS in MB) on standard
 # output, appended to _build/perf-examples/results.tsv with a timestamp, the
 # GHCRTS value and the number of Agda processes that were running when it
-# started. Logs: _build/perf-examples/log/.
+# started. Logs: _build/perf-examples/log/. Two `/usr/bin/time -l` reports end
+# each log: the first wraps Agda alone (its counters, such as instructions
+# retired, are Agda's), the second wraps `timeout` and survives a timeout; the
+# recorded seconds and RSS come from the second.
 set -u
 H=$(cd "$(dirname "$0")" && pwd)
 W=$(cd "$H/../.." && pwd)
@@ -142,13 +145,13 @@ check() {
   wait_for_slot
   procs=$(agda_count)
   (cd "$B/project" && AGDA_DIR="$B/agda-home" GHCRTS="$RTS" \
-    /usr/bin/time -l timeout "$limit" "$AGDA" $profile "$f") > "$log" 2>&1
+    /usr/bin/time -l timeout "$limit" /usr/bin/time -l "$AGDA" $profile "$f") > "$log" 2>&1
   rc=$?
   expect=0
   [ "$(sed -n 2p "$B/project/$f")" = "-- EXPECT: fail" ] && expect=42
   [ -n "$gut" ] && [ "$label" != floor ] && expect=42
   secs=$(awk '$2 == "real" { print $1 }' "$log" | tail -n 1)
-  rss=$(awk '/maximum resident set size/ { printf "%.0f", $1 / 1048576 }' "$log" | tail -n 1)
+  rss=$(awk '/maximum resident set size/ { printf "%.0f\n", $1 / 1048576 }' "$log" | tail -n 1)
   line="$label	size=${size:-default}	exit=$rc	seconds=${secs:-?}	rss_mb=${rss:-?}"
   [ -n "$gut" ] && [ "$label" != floor ] && line="$line	gut=$gut"
   [ "$expect" -eq 42 ] && line="$line	expect=42"

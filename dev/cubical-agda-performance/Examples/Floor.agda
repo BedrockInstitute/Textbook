@@ -19,6 +19,9 @@ open import Cubical.Data.Sum
 open import Cubical.HITs.PropositionalTruncation
 open import Cubical.Induction.WellFounded
 open import Agda.Builtin.List
+open import Agda.Builtin.Unit
+import Agda.Builtin.Reflection
+open import Cubical.Reflection.Base
 open import Cubical.Relation.Nullary
 open import Examples.Common.Tree
 open import Examples.Common.Kit

@@ -35,10 +35,6 @@ A rule rests on two kinds of figures:
   kind and size of the code involved. The development's records are not published, and its module
   names, paths and revisions are not cited.
 
-Rules in the parts that do not have examples yet (Parts 10 to 13) still cite the record of
-each figure in the form `archive: <path> <entry>`. The citations show that each figure has a
-recorded source; the archive itself is not published.
-
 ## How to read a rule
 
 Each rule has a stable ID and up to seven fields:
@@ -50,8 +46,10 @@ Each rule has a stable ID and up to seven fields:
 - **Limits:** where the rule does not apply, failed, or was refuted.
 - **Example:** the bad and good modules in the example project and their measured times, at a
   stated size. Each time is one cold check of the module with its dependencies warm, in one
-  process, and includes about 0.2 s of loading the cubical interfaces. "Not reproduced small" means
-  that the example shows the pattern but not its cost.
+  process, or the median of such checks where the field says so, and includes about 0.2 to 0.6 s
+  of loading the imported interfaces (H-9). "Not reproduced small" means that the example shows the
+  pattern but not its cost. A procedure rule's Example field says how the runner implements it or
+  demonstrates it on existing examples.
 - **Evidence:** representative before and after figures from the source development.
 
 ID prefixes: A (anatomy of cost), C (conversion and normalization), S (sealing), E (elimination,
@@ -92,7 +90,9 @@ and GHC runtime), Q (measurement), T (tooling and build), X (remedies that did n
 - **Wall:** a run that exhausted the GHC heap (exit 251) or ran past its wall-clock cap.
 - **Floor:** the cost of the same file with the hard part replaced by a hole, or of an imports-only
   file.
-- **Gut test:** in a scratch copy, replace a definition's body with a postulate and re-measure.
+- **Gut test:** replace a definition's body with a hole and re-measure the module (the runner's
+  `--gut NAME` does it in a staged copy, so the module keeps `--safe`); outside `--safe`, a
+  postulate in a scratch copy does the same.
 - **Size parameter:** the definition `size = N` in an example. The runner's `--size M` replaces it
   in a staged copy, so the same example can be timed at several sizes.
 
@@ -206,7 +206,9 @@ depth doubles its time, while the lemma `full≡full′` relates the two spellin
   because the option is neither infective nor coinfective.
 - **Limits:** `--lossy-unification` is sound but incomplete. In the measured case it failed after
   669 s with `n != suc n` in a record built field by field. Any option change invalidates that
-  module's interface.
+  module's interface. The shortcut applies to the two terms as written: two terms of a record type
+  that differ syntactically, such as an alias and its body, are compared by eta one projection at a
+  time down to every leaf of the type (R-2, P-10), although one unfolding would make them equal.
 - **Example:** `Examples/A/A2Bad.agda` and `A2Good.agda` both prove `full size ≡ full size` by
   `refl`; the bad module sets `--no-syntactic-equality` in its own pragma (accepted under `--safe`).
   Depth 18: 2.50 s against 0.23 s (2026-10-12). The two sides are the same term; without the
@@ -576,7 +578,9 @@ medians of two order-reversed runs (`run.sh --repeat 2 C`), with spreads of at m
   `iter 2 sucV x`, `iter 1 sucV x` and `iter 0 sucV x`. Depth 3: 9.67 s against 0.60 s
   (2026-10-12). `C2Shallow.agda`, the bad form at depth 2, takes 0.81 s, and the same bad form at
   depth 4 ran past a 120 s cap. Above the floor of about 0.6 s this is the ladder of the evidence:
-  about 40x from depth 2 to depth 3, and more than 12x from depth 3 to depth 4.
+  about 40x from depth 2 to depth 3, and more than 12x from depth 3 to depth 4. `C2Half.agda`, the
+  bad form with only its innermost step respelled, costs what the bad form costs: 9.48 s against
+  9.50 s (medians of two runs, 2026-10-12; X-8).
 - **Evidence:** Ladder: depth 2 219 ms, depth 3 9,214-9,286 ms, depth 4 402,034-419,218 ms; library
   numeral channel 249 ms at depth 3, 10,903 ms at depth 4. An identity bridge `p = p` between the
   two spellings cost 438,043 ms. The module went from 495.23 s (3 runs, spread 0.38 %) to 6.65 s (6
@@ -3035,8 +3039,8 @@ only the pattern.
   high fan-out host is acceptable when the edit touches its consumers anyway: hosting a shared
   instance for 56 consumers re-elaborated only about 35 further dependents once (M-7).
 - **Example:** A procedure; no pair. In the example project (2026-10-12),
-  `grep -rl "import Examples.Common.Tree" Examples | wc -l` gives 187 importers and the same count
-  for `Kit` gives 12, so an edit to `Tree.agda` re-checks about fifteen times as many modules.
+  `grep -rl "import Examples.Common.Tree" Examples | wc -l` gives 193 importers and the same count
+  for `Kit` gives 12, so an edit to `Tree.agda` re-checks about sixteen times as many modules.
 - **Evidence:** A host with 71 dependents walled at `-M4g` with warm interfaces (166.5 s, 4.38 GiB,
   confirmed not a stale interface) and needed an 8 GB run (192.31 s); a host with 2 dependents
   landed at 21.9 % of a 2 GB cap.
@@ -3513,6 +3517,11 @@ rejected forms are expected failures, and every example checks in well under a s
 
 ## Part 10. Memory and the GHC runtime
 
+The example project runs every check at the fixed cap `-M8g` and reports each process's peak
+resident memory, so the rules that compare caps (H-3, H-4, H-5) keep their evidence only. Most
+runtime rules are procedures; the runner implements several of them, and their Example fields say
+which. The heaviest examples peak at about 2 GB (`A6Bad` at depth 20, H-11), far below the cap.
+
 ### H-1. Run every Agda process under a hard GHC heap cap
 
 - **Rule:** Always set `GHCRTS` with `-M<n>g` so a runaway dies with "Heap exhausted" (exit 251)
@@ -3525,10 +3534,13 @@ rejected forms are expected failures, and every example checks in well under a s
   directory.
 - **Limits:** A cap converts a crash into a wall; it does not make the term fit. Long CPU-bound
   hangs never reach the cap (H-11): also use kill timers.
+- **Example:** A procedure; no pair. The runner starts every Agda process with
+  `GHCRTS="-A64m -I0 -M8g"`, so a runaway example ends with exit 251 instead of exhausting the
+  machine. A trial for R-1 with forty field types naming trees of depth up to 40 exhausted the 8 GB
+  heap in 42 s and exited 251 (2026-10-12, A-7); nothing else on the machine was affected.
 - **Evidence:** Four concurrent unguarded processes on a 64 GB machine; one climbed past 5.8 GB and
   the machine crashed, killing all four. A comprehension-over-union lemma drove the checker past 30
-  GB. (archive: pod-2026-09-04/dev/LESSONS.md C-12; archive: dev/JOURNAL-archived.md; archive:
-  agents-2026-09-05/tasks/archive/R1B.)
+  GB.
 
 ### H-2. Keep `-A64m -I0`, record the exact `GHCRTS`, and verify the effective value
 
@@ -3539,9 +3551,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** A cold run "regresses" after an unrelated change.
 - **Do:** `env | grep GHCRTS`; use `env -u GHCRTS` or an explicit `GHCRTS=…` in scripts.
 - **Limits:** Compare only like with like (Q-15).
+- **Example:** A procedure; no pair. The runner sets `GHCRTS` itself instead of inheriting it, and
+  appends the exact value to every line of `results.tsv`, beside `agda_procs` (Q-13), so each
+  recorded figure carries its runtime flags.
 - **Evidence:** Bare `-M16g` 163.49 s against `-A64m -I0 -M16g` 133.69 s on one tree (22.3 %). An
-  inherited `-M8g` would have replaced a Makefile's `-M16g`. (archive:
-  pod-2026-09-04/dev/ledger.toml; archive: agents-2026-09-05/tasks/archive/LJ-0-5.)
+  inherited `-M8g` would have replaced a Makefile's `-M16g`.
 
 ### H-3. Resident memory exceeds the `-M` cap; budget about 1.35x per process
 
@@ -3551,11 +3565,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** Processes capped at `-M4g` peak at 5 GB or more.
 - **Do:** Put any external RSS limit above the cap (H-10).
 - **Limits:** For healthy modules the cap never binds.
+- **Example:** None. The examples run at the fixed cap `-M8g` and peak far below it (at most about 2
+  GB), so the cap never binds and the ratio of resident memory to the cap is not reproduced.
 - **Evidence:** Under `-M8g`: 8.28-9.69 GB at walls, 10.86-11.05 GB maximum resident at "Heap
   exhausted" in nine runs (10.99 GB peak footprint). Under `-M4g`: 4.80-5.8 GB (walls at 5.19-5.55
-  GB). Under `-M2g`: 2.4-2.7 GB at walls, 0.70-0.85 GB for greens. (archive:
-  agents-2026-09-05/tasks/LJ-1-728-SPLIT-SPLIT-SPLIT; LJ-1-165; LJ-1-574; LJ-1-722; LJ-1-582;
-  LJ-1-565.)
+  GB). Under `-M2g`: 2.4-2.7 GB at walls, 0.70-0.85 GB for greens.
 
 ### H-4. The cap does not change a measurement when residency is small, but a term's need depends on the cap
 
@@ -3567,10 +3581,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** A term that walled at `-M2g` at 2.62 GB walls again at `-M4g`.
 - **Do:** Record the cap with every figure; compare across caps only for small residencies.
 - **Limits:** When residency approaches the cap, `-M` changes GC behaviour.
+- **Example:** None. The runner's cap is fixed, so all example figures come from one instrument; a
+  comparison across caps needs runs that the project does not make.
 - **Evidence:** A 17,000-line closure peaked at 1.18-1.26 GiB: `-M8g` and `-M16g` were the same
   instrument. `-M8g` against `-M16g`: 43.26 s against 41.36 s (4.6 %, cap plus drift). A term walled
-  at `-M2g` (2.62 GB) and again at `-M4g` after 868.86 s. (archive: pod-2026-09-04/dev/ledger.toml;
-  archive: agents-2026-09-05/tasks/LJ-1-722; archive: agents-2026-09-05/tasks/archive/LJ-1-47.)
+  at `-M2g` (2.62 GB) and again at `-M4g` after 868.86 s.
 
 ### H-5. A larger `-M` rarely rescues a term whose memory explodes
 
@@ -3581,10 +3596,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** Walls at every cap tried.
 - **Do:** Restructure or shelve (H-6).
 - **Limits:** One machine, one module family; no heap profile taken.
+- **Example:** None. A wall that persists across caps needs a larger cap than the project uses; the
+  walls met while writing the examples were handled by H-6 instead.
 - **Evidence:** `-M4g` walled at 217 s, three times; at `-M8g` an external watchdog killed it at
   about 7.1 GB after 59 s and 70 s (under heavy pressure and with 63 % free alike). Its split
-  successors also walled; a related task's heavy successor ran 62 minutes without closing. (archive:
-  agents-2026-09-05/tasks/POD-BATCH briefs.)
+  successors also walled; a related task's heavy successor ran 62 minutes without closing.
 
 ### H-6. A heap wall is a resource fact: never re-run the same bytes
 
@@ -3597,12 +3613,14 @@ rejected forms are expected failures, and every example checks in well under a s
   deliberately only as a last resort.
 - **Limits:** Localizing a wall does not always yield a cure at that cap (P-6). Heap walls can
   arrive fast (8 GB in 55 s).
+- **Example:** A procedure; no pair. The walls met while writing the examples were each recorded
+  once and not re-run: the forty-field record of R-1 (exit 251 after 42 s), `I1Bad` at depth 14 (a
+  heap wall after 125 s), and two modules of P-5 at depth 16 (past the 180 s cap at 6.9 GB). Each
+  rule's example was then written at a smaller size (2026-10-12).
 - **Evidence:** One task walled four times in 39 minutes before its attempt limit. Thirteen tasks
   parked on exit 251 in one week. In 1,215 acceptance records, 23 were heap walls (caps 2-8 GB) and
   30 were timeouts or kills. Three tasks used 88 % of all measured Agda seconds (45,855 s); 20 runs
-  sat at the 1,800 s cap (79 % of measured seconds). (archive: agents-2026-09-05/tasks/POD-BATCH
-  briefs; archive: pod-2026-09-04/dev/pod/replay-corpus.jsonl; archive:
-  agents-2026-09-05/tasks/POD-MATH/retrospective-2026-08-25.md.)
+  sat at the 1,800 s cap (79 % of measured seconds).
 
 ### H-7. Peak memory is a per-process high-water mark: measure the frame floor and split heavy frames into modules
 
@@ -3618,10 +3636,14 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Limits:** When the pieces' live data must coexist (a composition), splitting does not help: a
   composition whose pieces each fit alone walled with its body holed (1,581-1,673 s, 4.79 GB at
   `-M4g`).
+- **Example:** The pair of A-11: three declarations whose positivity checks each normalize a type
+  with 2^18 factors in one module, `Examples/A/A11Bad.agda`, against one of them, `A11Good.agda`:
+  5.88 s and 682 MB against 2.09 s and 658 MB (2026-10-12). The peak is set by the heaviest
+  declaration. A frame floor is measured with `run.sh --gut NAME` (Q-23). Not reproduced small: no
+  example's floor is near the cap, and the peak grew only 4 % across the three declarations.
 - **Evidence:** A frame at 1.43-1.79 GB walled at 2.55-2.68 GB in four different splits (198-337 s).
   A frame with a hole body at 1.62 GB (75.5 % of a 2 GB cap) walled in six shapes at 348-530 s with
-  the suspect holed in each. (archive: agents-2026-09-05/tasks/LJ-1-717; LJ-1-728; LJ-1-545;
-  LJ-1-722.)
+  the suspect holed in each.
 
 ### H-8. A whole-tree check in one process accumulates heap; check the new module alone first
 
@@ -3634,14 +3656,15 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** Never make a whole-tree check the first action under a tight cap.
 - **Limits:** An earlier control figure came from a machine and build state that could not be
   reproduced.
+- **Example:** Not reproduced small. The runner checks one example per process, which is this rule's
+  first step. The nearest model is the A-11 pair (three heavy declarations in one process against
+  one), whose peak rose only 4 %.
 - **Evidence:** A 33-line edit "walled" the tree at 217.07 s and 196.66 s against a 111.91 s
   control; re-measured, the pristine head also walled (256.38 s cold, 125.40 s one step warm), and
   only an almost fully warm tree closed (18.67 s): the edit's marginal cost was zero. The unmodified
   tree walled at a 2 GB cap (1.88 GB, 12.93-19.32 s) and passed with more room (2.60-2.62 GB,
   14.52-28.62 s). A cold full build held 7.23 GB resident under `-M8g`. A task whose first action
-  was a whole-tree check walled in 18.79 s; the module alone took 4.68 s at 890 MiB. (archive:
-  agents-2026-09-05/tasks/LJ-1-715-SPLIT; LJ-1-715-SPLIT-SPLIT; LJ-1-616; LJ-1-624; archive:
-  pod-2026-09-04/dev/pod/queue.toml.)
+  was a whole-tree check walled in 18.79 s; the module alone took 4.68 s at 890 MiB.
 
 ### H-9. Measure an import ladder before blaming the term; build heavy dependency chains one module per process
 
@@ -3656,13 +3679,22 @@ rejected forms are expected failures, and every example checks in well under a s
   importing a heavy chain that defines it (but see T-14 for when importing is required).
 - **Limits:** A floor that includes a cold dependency chain prices the chain too (1.76-2.56 GB and
   17-235 s in several tasks).
+- **Example:** An import ladder of three modules with no content, then the runner's floor, which
+  imports everything the examples import. Medians of two runs, 2026-10-12:
+  - `Examples/H/H9Prelude.agda`, the cubical prelude: 0.06 s and 106 MB.
+  - `H9Tree.agda`, plus the natural numbers and `Examples/Common/Tree.agda`: 0.30 s and 185 MB.
+  - `H9Hierarchy.agda`, plus `Examples/Common/Hierarchy.agda`: 0.60 s and 233 MB.
+  - `Examples/Floor.agda`: 0.62 s and 239 MB.
+
+  Each rung is the floor of an example with that import list, so a good example at 0.30 s or
+  0.60 s is at its floor (Q-10). The walls of uncompiled chains are not reproduced: the runner keeps
+  every dependency warm.
 - **Evidence:** An eleven-module warm closure peaked at 605 MiB of 2 GB (29.5 %) in about 3 s, so
   the walls lived in the modules' own elaboration. Importing a 14 s probe module plus a forced
   whole-tree check walled four landings at 14-19 s under 2 GB. A scratch chain of six modules walled
   on the frame alone (63.18 s, 1.91 GB); restating two types 3.67 s and 740 MB. One link over the
   base 5.82 s at 858 MB; one predecessor 37.28 s and 1.9 GB. A chain elaborated one module per
-  process was green at each step (1.41-2.84 s). (archive: pod-2026-09-04/dev/pod/queue.toml;
-  archive: agents-2026-09-05/tasks/LJ-1-650; LJ-1-659; LJ-1-626; LJ-1-598; LJ-1-619.)
+  process was green at each step (1.41-2.84 s).
 
 ### H-10. Keep an RSS watchdog above the heap cap, consistent with it, and keyed to swap and pressure
 
@@ -3680,14 +3712,14 @@ rejected forms are expected failures, and every example checks in well under a s
   samples); record a watchdog kill distinctly from a type error (T-8).
 - **Limits:** Threshold numbers are machine-specific. A swap-used gate can stop all work when swap
   is stale: gate on pressure level or free pages instead.
+- **Example:** A procedure; no example. The runner uses no watchdog: it relies on the heap cap and
+  its wall-clock limit.
 - **Evidence:** A 6 GB per-process backstop killed `-M8g` runs at about 6.8-7.1 GiB, 59-70 s in (13
   % over the nominal limit between samples); raised to 9 GB for the 8 GB tier; total cap 12 GB; swap
   trigger 8 GB; pressure level 3. Two writers stacked past a per-process limit without either
   crossing it and the machine seized. A swap guard killed the largest Agda every 20 s while swap sat
   stale at 8.7 GB for 17 hours with 82 % of RAM free. More than 30 consecutive dispatches stopped at
-  a swap gate. (archive: pod-2026-09-04/scripts/ops/agda-watchdog.sh; archive:
-  pod-2026-09-04/dev/pod/maintainer-backlog.md; archive: agents-2026-09-05/tasks/POD-BATCH briefs;
-  archive: agents-2026-09-05/tasks/LJ-1-709; LJ-1-724-SPLIT.)
+  a swap gate.
 
 ### H-11. Distinguish time-bound blow-ups from heap-bound ones
 
@@ -3698,11 +3730,15 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** CPU time equal to elapsed time and static RSS (`/usr/bin/time -l`).
 - **Do:** Bound every run with a clock (T-7) and bisect (Q-7).
 - **Limits:** A flat RSS near the cap can be GC thrash, not a loop.
+- **Example:** Single runs, 2026-10-12. `Examples/A/A1Bad.agda`, a conversion, at depths 16 and 20:
+  0.88 s and 9.51 s, at 186 MB both times, with user time 0.81 s and 9.43 s: time-bound, flat
+  memory, full CPU. `Examples/A/A6Bad.agda`, a positivity check that normalizes a type with 2^n
+  factors, at the same depths: 0.73 s and 284 MB, then 7.62 s and 2,086 MB: heap-bound. Both are
+  CPU-bound (user time close to wall time); only the memory curve tells them apart.
 - **Evidence:** 20 min 1 s at a flat 9.1-9.4 GB under `-M8g` with no heap message; more than 600 s
   at about 224 MB; 1,800 s at 1.5 GB; a flat 1.89 GB at 443 s; `refl` unifications that timed out at
   240 s each at 0.68-0.71 GB. GC thrash: 9.03 GB flat for 7 minutes, or pinned at 2.05 GB, with load
-  spikes up to 88. (archive: agents-2026-09-05/tasks/LJ-1-165; LJ-1-570; LJ-1-544; LJ-1-769-SPLIT;
-  LJ-1-287; LJ-1-161.)
+  spikes up to 88.
 
 ### H-12. Classify every death by exit code and diagnostic before calling it a wall
 
@@ -3726,10 +3762,13 @@ rejected forms are expected failures, and every example checks in well under a s
   file alone before believing an ambiguous death (`/usr/bin/time` can report "command terminated
   abnormally" with no Agda message).
 - **Limits:** One author attributed fourteen such deaths to "compiler crashes" without proof.
+- **Example:** A procedure; no pair. The runner prints Agda's exit code on every line and counts a
+  run as passing only at the code it expects: 0, or 42 for an expected failure (`expect=42`), or 42
+  together with the message `Unsolved interaction metas` for a gut run. The runs of 2026-10-12 met
+  exit 251 (the R-1 trial) and the runner's own `timeout` (H-6); a gut run that exits 42 for another
+  reason is reported as a failure.
 - **Evidence:** The bare string occurred on 472 log lines, only 37 of them real walls. One reported
   "heap wall" was a watchdog kill at 0.61 GB RSS, exit 1, timed to the second in the watchdog log.
-  (archive: pod-2026-09-04/dev/pod/maintainer-backlog.md; archive: agents-2026-09-05/tasks/LJ-1-662;
-  LJ-1-769-SPLIT; LJ-1-726.)
 
 ### H-13. Admit concurrent Agda processes by worst-case heap sum
 
@@ -3742,12 +3781,14 @@ rejected forms are expected failures, and every example checks in well under a s
   (`libexec…/agda`), not `ps | grep agda` lines.
 - **Limits:** Policies changed mid-campaign (8 GB to 4 GB and 2 GB tiers), so figures are not
   comparable across caps.
+- **Example:** A procedure; no pair. The runner counts live processes named `agda` or `outcrop-agda`
+  (not wrappers), waits while two or more run, and records the count as `agda_procs`. Of the 2,047
+  runs that recorded the count on 2026-10-12, 2,040 started with no other Agda process and 7 beside
+  one.
 - **Evidence:** Six processes at `-M8g` each: a 48 GB worst case on 64 GB. Tiers: four at `-M8g` or
   two at `-M12g` (sum at most 32 GB); later two at `-M2g` or one at `-M4g` (sum 6 GB) when another
   workload shared the machine; extra slots only above 25 % free. A predecessor project capped one
-  check at 20-22 GB on a 36 GB box. (archive: dev/ORCHESTRATION.md; archive:
-  pod-2026-09-04/dev/memos/LJ-4-pod-program-design.md; archive: agents-2026-09-05/tasks/LJ-1-119;
-  LJ-1-132.)
+  check at 20-22 GB on a 36 GB box.
 
 ### H-14. Measure memory as whole-file peak RSS on one machine, and know when RSS is reproducible
 
@@ -3765,6 +3806,10 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Limits:** Mechanisms inferred. Readings above 1 GB cluster at a few discrete values: runs of one
   tree often agree to the byte, and a change can move the reading from one value to another. A cure
   for time may raise peak RSS; this is recorded below as an observation, not a rule.
+- **Example:** In the A-12 series of four runs per module (2026-10-12), the peak read 182 MB in all
+  eight runs while the times spread 3.0 % and 5.8 % (Q-11). `Examples/A/A1Bad.agda` read 163 MB in
+  some sessions and 186 MB in others with no change to the module or the toolchain: two discrete
+  values, as above 1 GB in the evidence.
 - **Evidence:** Healthy probes peaked at 290-420 MB, one heavy file at 601-717 MiB. A normal check
   allocated 3.76 GB with 195 MB maximum residency, 0.59 s GC, 61.8 % productivity. Byte-identical
   normalized code landed in different bands; the floor spread was 635-766 MB (20 %). Above 1 GB,
@@ -3780,12 +3825,7 @@ rejected forms are expected failures, and every example checks in well under a s
   session the unsealed control (a direct staged invocation) read 1,773,010,944 B against
   1,796,112,384 B and 1,803,386,880 B with the seals (+1.3 % to +1.7 %), so the size of the rise is
   unresolved. In an earlier round, seals that took 24 % off the time left GHC's maximum residency
-  at 681-701 MB while total allocation fell from 917-926 GB to 658 GB. (archive:
-  agents-2026-09-05/tasks/LJ-1-551; LJ-1-622; LJ-1-722; LJ-1-660; LJ-1-626; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T22; archive: dev/resizing/stage3/reports/perf-baseline.md;
-  archive: dev/resizing/stage3/reports/redundancy.md; archive:
-  dev/resizing/stage3/reports/shared-satisfaction.md; archive:
-  dev/resizing/stage3/reports/formula-seals.md; archive: resizing verification logs of 2026-10-11.)
+  at 681-701 MB while total allocation fell from 917-926 GB to 658 GB.
 
 ### H-15. External memory-pressure kills are not evidence about the term
 
@@ -3802,17 +3842,25 @@ rejected forms are expected failures, and every example checks in well under a s
   re-dispatching into it; reproduce at one process before blaming contention.
 - **Limits:** macOS-specific behaviours (swap that does not drain, jetsam). Concurrency also
   inflates times.
+- **Example:** A procedure; no example. The runner records `agda_procs` but not free memory, swap or
+  memory pressure.
 - **Evidence:** About 30 runs in one task and five or six in others killed at 0.4-1.8 GB. A floor at
   713 MB survived the pressure while a file at 863 MB did not; a 3.5 GB control process survived
   minutes after a 2.84 GB Agda kill (the killer targeted Agda). Lifetimes equalled 20.2 s minus the
   launch offset ("window walls"). A canary was green at 110.87 s, killed at 14.93 s during
   degradation, green at 143.07 s after recovery. A claimed "3.1 s green floor" with no kept output
-  did not reproduce. (archive: agents-2026-09-05/tasks/LJ-1-656; LJ-1-769-SPLIT; LJ-1-742-SPLIT;
-  LJ-1-724-SPLIT; LJ-1-728-SPLIT; LJ-1-597; LJ-1-732.)
+  did not reproduce.
 
 ---
 
 ## Part 11. Measurement and profiling methodology
+
+Most of these rules are procedures, and the example project's runner implements several of them:
+cold checks with warm dependencies (Q-8), a floor line (Q-10), paired, order-reversed series
+(`--repeat`, Q-11, Q-12), one Agda process at a time (Q-13), Agda's own exit code (Q-22), gut tests
+and frame floors (`--gut`, Q-5, Q-6, Q-23) and a fixed time budget (Q-29). Their Example fields
+demonstrate them on existing pairs. A gut run has no interface phases, because Agda writes no
+interface for a module with a hole.
 
 ### Q-1. Profile per definition before choosing a cure, and confirm with a deletion run
 
@@ -3826,14 +3874,15 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** Profile, classify (Q-4, Q-5), bound (Q-6), cure, re-measure.
 - **Limits:** A profile is not a clock: compare runs made with the same flags. A non-completing run
   gives no profile (Q-25).
+- **Example:** `--profile definitions` on `Examples/A/A12Bad.agda` bills 2,324 of 2,631 ms (88 %) to
+  the two-line definition `hot`; the deletion run `run.sh --gut hot` puts the module at 0.34 s
+  against 2.66 s complete (medians of two runs, 2026-10-12), which confirms the attribution.
 - **Evidence:** One two-line definition carried 475,710 of 479,311 ms (99.2 %) of an 833-line,
   482.73 s module, while the structural guess was 12 ms; a seal chosen from a rate had moved 0.92 s
   (-0.19 %, inside the spread). 82,763 of 99,310 ms in one definition, confirmed at 83.7 % by
   deletion (16.33 s against a predicted 16.55 s). A profile refuted a recorded diagnosis (suspected
   cluster under 5 %; 90.6 % in two other definitions). Where the profile pointed at a transparent
-  well-order, sealing it took a module 99.78 s to 9.31 s. (archive: pod-2026-09-04/dev/LESSONS.md
-  C-50; archive: agents-2026-09-05/tasks/LJ-1-283; LJ-1-159; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T96.)
+  well-order, sealing it took a module 99.78 s to 9.31 s.
 
 ### Q-2. Use the right profile instrument and read its output raw
 
@@ -3847,43 +3896,52 @@ rejected forms are expected failures, and every example checks in well under a s
   `--profile=modules` bills per FILE, not per inner module; its rows are additive (within 0.1 % of
   Total). The definitions profile drops rows under about 10-12 ms, so sums of rows are lower bounds.
   Profiles print only when a run completes.
-- **Detect:** `Miscellaneous` at 49-61 %; positivity or `CheckRHS` costs missing from the
-  definitions profile; small files report everything as `Miscellaneous`.
+- **Detect:** `Miscellaneous` at 49-61 %; positivity costs, or the `CheckRHS` of module
+  telescopes and application arguments, missing from the definitions profile (a definition's own
+  `CheckRHS` is billed to it); small files report everything as `Miscellaneous`.
 - **Do:** Pair two profile kinds in interleaved cold runs and compute "outside definitions" as a
   difference of fractions within each run. Quote Total, the `Miscellaneous` share and a same-run
   charged control with every "not charged" verdict. Strip thousands separators before numeric
   sorting. Re-derive phase accounting from raw files (a "16 s term" was a phase subtracted twice).
-- **Limits:** Attributions are not additive across call sites. Small deltas in a single profile run
+- **Limits:** Matching the totals of two profile kinds attributes phases by inference only: inside
+  a definition every phase is billed to the definition (A-9). Attributions are not additive across
+  call sites. Small deltas in a single profile run
   (1.4 s in `Miscellaneous`) did not reproduce.
+- **Example:** The modules of A-6 and A-9 (2026-10-12). `Examples/A/A6Bad.agda`: the definitions
+  profile bills all of its time to no definition, the internal profile 1,734 ms to `Positivity`.
+  `A9Bad.agda` and `A9Good.agda` carry the same conversion in a module parameter's type and in a
+  definition's signature: `Miscellaneous` and bare `Typing` for the first, the definition
+  `inSignature` and `Typing.TypeSig` for the second. `A9Occurs.agda` and `A9Apply.agda` show an
+  occurs check billed to its definition and to `Miscellaneous` respectively.
 - **Evidence:** One file read 58.3 % unattributed under definitions and 0.04 % under internal.
   Internal profiles of large modules: Typing 61-66 % (CheckRHS about 25 %, CheckLHS 21-24 %,
   OccursCheck 9-10 %), Serialization 15-16 %, InterfaceInstantiateFull 3-9 %, Positivity and
   DeadCode 4-8 %. In one wall CheckRHS was 879 s of 1,003 s (35.1 s in the control). A sort that
   ignored separators reported every module of 1,000 ms or more as under 10 ms (the true worst
   module, 7,142 ms and 36 % of the tree, at a tenth). A "missing" 26 ms row existed in the raw file.
-  (archive: pod-2026-09-04/dev/LESSONS.md C-53, C-2; archive: agents-2026-09-05/tasks/LJ-1-185;
-  LJ-1-320; LJ-1-322; LJ-1-380; LJ-1-728.)
 
 ### Q-3. Measure profile overhead and profile-to-wall ratio back to back; do not assume one
 
 - **Rule:** Run an instrumented and a plain build back to back on the same tree once, and use that
   ratio; never multiply a profile total by an unmeasured ratio.
-- **Why:** The archive contains three incompatible claims: a memo stated that the profile clock runs
-  about 1.6x wall; a ledger used a profile-to-wall ratio of 0.6-0.7; back-to-back runs found 1.0.
-  The 0.6-0.7 figure came from comparing a profiled run with a wall record from a different tree,
-  day and load. A later probe estimated profiling overhead at about 4.6 %.
+- **Why:** The source development's records contain three incompatible claims: a memo stated that
+  the profile clock runs about 1.6x wall; a ledger used a profile-to-wall ratio of 0.6-0.7;
+  back-to-back runs found 1.0. The 0.6-0.7 figure came from comparing a profiled run with a wall
+  record from a different tree, day and load. A later probe estimated profiling overhead at about
+  4.6 %.
 - **Detect:** Projections built on a derived total miss the measured wall by tens of percent.
 - **Do:** Validate attributions by removing modules and checking the predicted wall.
 - **Limits:** `--profile=modules` and `--profile=definitions` totals differ by a few percent.
   Overhead may differ by profile kind (the 4.6 % and 1.0 measurements used different kinds and
   sites); measure for your kind.
+- **Example:** `Examples/A/A12Bad.agda` in three series of four runs, 2026-10-12: plain 2.69 s
+  (spread 3.0 %), `--profile definitions` 2.66 s (1.1 %), `--profile internal` 2.66 s (0.8 %). No
+  overhead is measurable at this size. The definitions profile's Total was 2,631 ms of a 2.68 s
+  process: a ratio of 0.98, the remainder being process start and interface loading.
 - **Evidence:** Plain 1,080.64 s, `--profile=modules` 1,074.29 s, profile Total 1,072.2 s. Single
   modules: 142.28 against 143.64 s; 21.36 against 21.69 s; 172.5 against 174.6 s; 61.6 against 61.85
   s; 100.18 and 101.79 against 99.95-101.10 s. A projection of 11.3 minutes for a tree that measured
-  18.0. Removing attributed modules predicted 722.4 s; measured 677.4 s (-6.2 %). (archive:
-  pod-2026-09-04/dev/ledger.toml; archive: pod-2026-09-04/dev/memos/L3.32-burn-the-boats.md;
-  archive: agents-2026-09-05/tasks/archive/L3-32-T139; archive: agents-2026-09-05/tasks/LJ-1-159;
-  LJ-1-185.)
+  18.0. Removing attributed modules predicted 722.4 s; measured 677.4 s (-6.2 %).
 
 ### Q-4. Classify a slow module as concentrated or diffuse before choosing a target
 
@@ -3896,46 +3954,64 @@ rejected forms are expected failures, and every example checks in well under a s
   %, the top ten 12 %.
 - **Do:** Aggregate by family; a diffuse module was concentrated by family (30 modules = 26.6 %).
 - **Limits:** Cost shapes do not transfer between files (one file 90 % in CheckRHS, another 24.8 %).
+- **Example:** Two modules of the same total, 2026-10-12 (medians of two runs):
+  - `Examples/A/A12Bad.agda`, concentrated: 2.66 s, of which `hot` carries 2,324 of 2,631 profiled
+    ms (88 %).
+  - `Examples/Q/Q4Diffuse.agda`, diffuse: 32 rows, each a conversion between the two spellings at
+    depth 13: 2.66 s; the largest row is 76 of 2,615 ms (2.9 %), the top ten 28 %. Gutting one row
+    leaves 2.65 s (single run).
+
+  The first has one lever, the definition; the second has none, only the shape that all rows share.
 - **Evidence:** A triage list carried forward from a summary pointed at definitions worth 0.19 % of
-  the run. (archive: agents-2026-09-05/tasks/LJ-1-380; LJ-1-322; LJ-1-278.)
+  the run.
 
 ### Q-5. Diagnose the mechanism with a gutted-body experiment before transplanting a cure
 
-- **Rule:** Replace the hottest body by the cheapest term that still typechecks (a one-line call or
-  a same-typed postulate, in a scratch copy) and see where the seconds go; gut the ARGUMENTS too.
+- **Rule:** Replace the hottest body by the cheapest term that still typechecks (a one-line call, a
+  hole in a staged copy with `run.sh --gut NAME`, or a same-typed postulate in a scratch copy) and
+  see where the seconds go; gut the ARGUMENTS too.
 - **Why:** Three diseases look alike: (1) consumer-bound, where consumers re-normalize what an
   exported lemma stopped short of (cure: S-6); (2) body-bound, where a body elaborates imported
   machinery at a concrete argument, and gutting MOVES the cost to wherever the concrete application
   went (cure: M-3 or C-21); (3) statement-bound, where the cost survives a properly gutted body
-  (cure: an interface change, C-10). The archive's exemplar of (3), a one-line body still costing
-  about 190 s, was confounded because that body still passed four concrete memberships; lifted into
-  parameters it cost 82 ms. After that, the statement-bound class had no confirmed member, although
-  statement-level costs from heavy terms in types (C-10, R-1, A-8) are well measured.
+  (cure: an interface change, C-10). The source development's exemplar of (3), a one-line body still
+  costing about 190 s, was confounded because that body still passed four concrete memberships;
+  lifted into parameters it cost 82 ms. After that, the statement-bound class had no confirmed
+  member, although statement-level costs from heavy terms in types (C-10, R-1, A-8) are well
+  measured.
 - **Detect:** The profile names a hot row but not whether its cost is in its type, its body, or its
   consumers.
 - **Do:** If the row collapses and the cost appears in the callee, it is body-bound; if it keeps its
   cost with a properly gutted body and arguments, suspect the statement.
 - **Limits:** A probe that postulates its way past a wall measures nothing about feasibility. A
   load-bearing definition (destructured downstream) cannot be postulated.
+- **Example:** Two gut runs, medians of two runs, 2026-10-12. Gutting `hot` in
+  `Examples/A/A12Bad.agda` takes the module from 2.66 s to 0.34 s: the cost was in the body. Gutting
+  `inSignature` in `Examples/A/A9Good.agda` leaves it at 2.62 s against 2.62 s: the cost is in the
+  definition's type, so this one is statement-bound (A-4). A consumer-bound cost is the S-6 pair.
 - **Evidence:** Body-bound: a row 128.5 s to 0 ms, the callee 131.1 s, total unchanged (205.1
   against 201.9 s); postulated hot definitions 19.27 s to 1.35 s. The confound stood as a wrong
-  diagnosis for a day. Four of five analogy transplants in one day failed (Q-19). (archive:
-  pod-2026-09-04/dev/LESSONS.md P-l, P-k, C-34; archive: agents-2026-09-05/tasks/archive/L3-32-T96;
-  L3-32-T88; L3-32-T102; LJ-1-47.)
+  diagnosis for a day. Four of five analogy transplants in one day failed (Q-19).
 
 ### Q-6. Bound a cure's value with a gut test before building it
 
-- **Rule:** In a scratch copy, postulate a hot definition's body (one family at a time, as a ladder)
-  and re-measure; the drop is the ceiling of any cure.
+- **Rule:** In a staged or scratch copy, gut a hot definition's body (one family at a time, as a
+  ladder) and re-measure; the drop is the ceiling of any cure.
 - **Why:** The profile names rows but not whether their cost is repeated or paid once.
 - **Detect:** A cure is being funded on a guess.
-- **Do:** Postulate families one at a time; compare against a renamed control.
-- **Limits:** Postulates belong only in probe copies, and the probe may need `--safe` dropped. A gut
+- **Do:** Gut families one at a time (`run.sh --gut NAME`, a hole that keeps `--safe`, or a
+  postulate where `--safe` is not required); compare against a renamed control.
+- **Limits:** Holes and postulates belong only in probe copies; a postulate needs `--safe`
+  dropped, and a hole makes the run exit 42 with no interface phases. A gut
   test that leaves expensive arguments in place is confounded (Q-5).
+- **Example:** The S-8 pair, medians of two runs, 2026-10-12. `Examples/S/S8Bad.agda` pays one
+  conversion in each of four consumers: 9.54 s. Gutting one consumer, `run.sh --gut use₁`, gives
+  7.28 s, so sealing or rewriting that consumer can buy at most 2.26 s. The cure of S-8, one
+  upstream equation, reaches 2.62 s (`S8Good.agda`), and gutting that equation leaves 0.32 s: the
+  ceiling of any further cure.
 - **Evidence:** One module 53.0 s to 1.2 s when one private proof was gutted, which located the
   lever upstream. Gut ladders 174.62, 137.62, 88.08, 64.82 s and 238.6 to 42.9 s. A gut run of three
-  repeats removed a 48 s row exactly. (archive: agents-2026-09-05/tasks/archive/L3-32-T121;
-  L3-32-T241; L3-32-T243; L3-32-T258; archive: pod-2026-09-04/dev/ledger.toml.)
+  repeats removed a 48 s row exactly.
 
 ### Q-7. Bisect walls in situ, by deletion or prefix cut, with fixed abort timers
 
@@ -3957,15 +4033,16 @@ rejected forms are expected failures, and every example checks in well under a s
   `{!!}` bisection can mislead. Bisection by deletion can misattribute interaction costs (66 s
   blamed on a fiber extraction was refuted by an opacity arm). A never-elaborated tail can carry
   latent type errors. A non-completion has no duration: do not write ratios like "6,400x".
+- **Example:** A procedure; no pair. Successive `run.sh --gut NAME` runs are a bisection by deletion
+  over definitions (Q-5, Q-6), and `--timeout` fixes each arm's abort in advance (at most 180 s).
+  The runner has no prefix cut.
 - **Evidence:** Prefix runs 41, 43, 42, 136 s, then kills at 612-615 s located one site. Prefixes
   2.6, 2.8, 3.1, 3.2, 3.2 s, then one clause hangs. Per-arm aborts of 240, 120, 120 s measured 51,
   26, 2 s. A six-way one-file bisect isolated a 438 s identity bridge. An in-situ wall over 240 s
   whose isolated copy checked in 2.9 s; a deep evaluator gate 51 s isolated against more than 240 s
   in place. A harness priced four unbuilt modules within 0.76 s of a later probe. One uncapped
   invocation used 3 h 04 min of a 5 h 50 min job and left 34 minutes for six cuts with shrinking
-  bounds. (archive: agents-2026-09-05/tasks/archive/B4E; L3-32-T154; L3-32-T22; K3; R3C; R4; R3A;
-  archive: agents-2026-09-05/tasks/LJ-1-215; LJ-1-541; LJ-1-287; archive:
-  pod-2026-09-04/dev/LESSONS.md C-16, I-3.)
+  bounds.
 
 ### Q-8. Time a module cold with its own interface removed and dependencies warm, and verify the check ran
 
@@ -3983,15 +4060,17 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Limits:** Dependencies must be warm, or the figure includes their cost. A run that errors early
   measures only the prefix before the error (1-7 s for a failing check against 92-140 s green; 11.2
   s against 638 s).
+- **Example:** A procedure; the runner implements it. It deletes the target's interface before every
+  run unless `--warm` is given, keeps the dependencies warm (the floor line checks them first), and
+  keeps the full output with the `Checking` line in its log. On `Examples/A/A1Bad.agda`: cold 2.50
+  s; `--warm` 0.22 s with no `Checking` line (A-10).
 - **Evidence:** A timing gate compared a warm 2.8 s against a cold 204 s baseline and reported OK. A
-  new chapter cold about 15 min against a 48 s baseline, warm about 1.5 s. 103.89 s cold against
+  new module cold about 15 min against a 48 s baseline, warm about 1.5 s. 103.89 s cold against
   3.11 s warm ("the warm figure bounds nothing"). No-op checks 1.58-1.69 s against re-elaboration
   57-59 s; an excluded warm figure would have read 0.012 instead of 0.085 s/line. A plain run of a
   7,000-line module returned in 2.35 s with no `Checking` line; a renamed copy took 132.93 s. A
   "mean of kept runs 2.51 s" measured a reload; the elaboration was the discarded 3.42 s run. A new
-  module name 5.49 s against 1.0 s. (archive: pod-2026-09-04/scripts/measure/check-timing.py;
-  archive: agents-2026-09-05/tasks/archive/L3-32-T178; L3-32-T35; archive:
-  agents-2026-09-05/tasks/LJ-1-616; LJ-1-152; LJ-1-345; LJ-1-297; LJ-1-544.)
+  module name 5.49 s against 1.0 s.
 
 ### Q-9. Move a suspect interface aside before believing a wall or a price; verify dependencies are warm
 
@@ -4010,13 +4089,14 @@ rejected forms are expected failures, and every example checks in well under a s
   when the tree is shared.
 - **Limits:** The protocol separates the two cases; it does not cure everything. One concrete
   instantiation wall and one foundational-file wall (4.38 GiB) survived the re-check and were real.
+- **Example:** A procedure; no pair. The runner removes the target's own interface on every run and
+  copies the sources into a staged project, so an edited example can never meet a stale interface of
+  its own; its dependencies are checked by the floor line first.
 - **Evidence:** A 2 s module took 191 s and exhausted 8 GB twice; with the stale interface aside,
   2.4 s, and its consumer 2.7-13.9 s; 583 lines about 2 s. A heap death once attributed to two
   agents editing one file was this. A file whose own check was 24.27 s measured 244.44 s user; a
   consumer 197.9 s, of which 188 s was upstream re-elaboration (clean figure 4.2 s). A cold
   whole-tree profile missed 25 modules because a second process wrote interfaces the run reused.
-  (archive: pod-2026-09-04/dev/LESSONS.md P-p, C-25; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T225; L3-32-T233; L3-32-T182; L3-31-P1; L3-32-T86.)
 
 ### Q-10. Report an empty-file floor with every figure; deltas below the floor or the spread are unmeasurable
 
@@ -4030,15 +4110,16 @@ rejected forms are expected failures, and every example checks in well under a s
   about 0.1 s as noise on small files. Sum seconds at tree level, including any new shared module's
   own check (a kit's +1.50 s was once omitted).
 - **Limits:** Floors depend on imports (0.07 to 3 s).
+- **Example:** The runner prints the floor, `Examples/Floor.agda`, as the first line of every
+  session: 0.62 to 1.02 s in the runs for this part on 2026-10-12 (the higher figures after pauses,
+  Q-12). The import ladder of H-9 gives the floor of each import list: 0.06, 0.30 and 0.60 s. A good
+  example at 0.30-0.35 s sits at its floor, so the differences between such examples are
+  unmeasurable, and the rules say "not reproduced small".
 - **Evidence:** A candidate at 0.86 s against a control at 0.85 s; an empty file 0.82 s at one site
   and 0.48 s at another; floors 0.78-0.81, 1.02-1.04, 1.46 and 3.08 s. One edit's +0.71 s was below
   both the floor and a 1.33 s spread. A file's wall time 6.2 s cold with only 1.28 s attributed by
   its profile. Under the max(0.5 s, 5 %) rule, a -0.47 s (4.7 %) delta on a 10 s module was recorded
-  as flat, and so was a seal removal that cost +0.10 s (+3.7 %) in both run orders (S-16). (archive:
-  pod-2026-09-04/dev/LESSONS.md C-53, C-30; archive: agents-2026-09-05/tasks/archive/L3-32-T2;
-  L3-32-T15; G2; archive: agents-2026-09-05/tasks/LJ-1-346; LJ-1-392; archive:
-  dev/resizing/stage3/reports/shared-satisfaction.md; archive:
-  dev/resizing/stage3/reports/formula-seals.md.)
+  as flat, and so was a seal removal that cost +0.10 s (+3.7 %) in both run orders (S-16).
 
 ### Q-11. Use paired, order-reversed designs; the between-series band is about ten times the within-series spread
 
@@ -4061,6 +4142,12 @@ rejected forms are expected failures, and every example checks in well under a s
   load-sensitive (97-101 s) while treated arms were not; one control was not (482.20 s at load 6
   against 479.31 s in a spike). A heap exhaustion at a fixed cap is an allocation event, not a load
   effect.
+- **Example:** `run.sh --repeat 4 A-12` (2026-10-12) runs the pair in the orders bad, good; good,
+  bad; bad, good; good, bad: `A12Bad` median 2.69 s (spread 3.0 %), `A12Good` 0.34 s (5.8 %).
+  Between series the band is wider: `A12Good` measured 0.28 s at 18:07 and 0.34 s at 19:38 (+21 %)
+  the same day, at load averages of 6 to 9 from other work (Q-14). The 245 two-run series recorded
+  that day had a median spread of 1.2 %; 90 % were at or below 5 %, and the largest, 18.2 %, was a
+  0.05 s against 0.06 s module at the timer's resolution.
 - **Evidence:** Within-series 0.5-4 % (sometimes up to 8 %); between-series 12.8 % range (5.2 %
   relative SD over eight series), and a 9.3 % estimate broken by the sixth series. An identical file
   254.22, 260.37, 270.53 s (6.4 %). An 8,236 ms term resolved within one series that the
@@ -4073,10 +4160,7 @@ rejected forms are expected failures, and every example checks in well under a s
   apart per module; a 16-module pilot resolved a -2.0 % sum in which every delta was below its floor
   but 15 of 16 kept one sign in both orders. The same change measured -5.1 % between two
   whole-tree profiles taken an hour apart and about -2.6 % in plain runs beside a same-session
-  control. (archive: agents-2026-09-05/tasks/LJ-1-148; LJ-1-209; LJ-1-147; LJ-1-173; LJ-1-108;
-  archive: agents-2026-09-05/tasks/archive/LJ-1-45; LJ-1-66; L3-32-T180; archive:
-  dev/resizing/stage3/reports/shared-satisfaction.md; archive:
-  dev/resizing/stage3/reports/formula-seals.md.)
+  control.
 
 ### Q-12. Handle the first run of a series deliberately
 
@@ -4084,17 +4168,20 @@ rejected forms are expected failures, and every example checks in well under a s
   baseline that single-run verdicts will be compared against, keep the first run in the mean.
 - **Why:** The first Agda invocation of a series pays a fixed penalty (inferred: page cache and
   dynamic loading of the binary and interfaces) that returns after about 30 s of idleness. Two
-  archive sources therefore give opposite advice ("discard run 1" and "keep the first run"); both
-  are right for their purpose. Per-module verdicts and batch baselines are biased differently: a
-  batch run pays the penalty once over many modules.
+  records of the source development therefore give opposite advice ("discard run 1" and "keep the
+  first run"); both are right for their purpose. Per-module verdicts and batch baselines are biased
+  differently: a batch run pays the penalty once over many modules.
 - **Detect:** Run 1 is about 0.9 s slower than the rest regardless of module size.
 - **Do:** Report run counts, which runs were kept, and the spread.
 - **Limits:** The mechanism was not profiled.
+- **Example:** The runner's floor line is the first Agda run of each session and takes the first-run
+  penalty: 1.02 s and 0.97 s after pauses of several minutes, against 0.62-0.70 s within a minute of
+  a previous run (2026-10-12). In the `--repeat 4` series of Q-11 the first round of `A12Bad` took
+  2.74 s against 2.66-2.71 s; the floor line had absorbed most of the penalty.
 - **Evidence:** A 75-line module: run 1 1.81 s, runs 2-25 mean 0.787 s; one ratio check said 78 %
   over the bar on run 1 and 23 % under on the rest. Penalties +1.02, +0.84, +0.96 s on modules 20x
   apart (125 % of a 0.8 s module, 6 % of a 15.6 s one); 0.3 % of a 79-module batch. First run after
-  a pause 1.6-1.8 s against 0.74-0.85 s. (archive: agents-2026-09-05/tasks/LJ-1-148; archive:
-  pod-2026-09-04/scripts/measure/check-ratio.py; archive: agents-2026-09-05/tasks/LJ-1-173.)
+  a pause 1.6-1.8 s against 0.74-0.85 s.
 
 ### Q-13. Take timed runs with exactly one Agda process on the machine
 
@@ -4113,41 +4200,43 @@ rejected forms are expected failures, and every example checks in well under a s
   measured elsewhere contradicts it, so treat user time as contaminated too. A strict
   concurrency-one rule starved the project's seconds gates of data. Paired arms run together inflate
   both wall times but did not turn a green into a wall.
+- **Example:** A procedure; the runner implements it: one Agda process at a time, a wait while two
+  or more Agda processes run, and `agda_procs` on every line of `results.tsv` (H-13).
 - **Evidence:** 1.5 s user in a quiet window against 64-69 s user under a concurrent sibling. 150.09
   s contended against 133.69 s quiet; 886.4 s against 810.7 s; 2.50 s against 1.56-1.69 s; two
   siblings (6.9 and 3.9 GB) inflated a figure 6.3 % (138.6 against 130.4 s). Of 265 recorded
   acceptance runs, only 64 (24 %) ran at concurrency one, and none of those had a non-zero line
-  count. (archive: agents-2026-09-05/tasks/archive/L3-31-IFIP; L3-32-T119; L3-32-T220; archive:
-  dev/ORCHESTRATION.md; archive: agents-2026-09-05/tasks/POD-BATCH briefs; archive:
-  agents-2026-09-05/tasks/LJ-1-185.)
+  count.
 
 ### Q-14. Control for machine drift with a same-day control build and retired instructions
 
-- **Rule:** Re-measure a baseline on the same day as the change (building the old commit in a
-  separate worktree), compare retired instructions as well as wall time, and never rescale old
+- **Rule:** Re-measure a baseline on the same day as the change (building the old revision in a
+  second checkout), compare retired instructions as well as wall time, and never rescale old
   figures on paper.
 - **Why:** Background load lowers instructions per cycle through memory contention with the clock
   unchanged, so identical work takes longer on another day.
 - **Detect:** An identical tree costs 7-11 % more than its recorded figure.
 - **Do:** Wrap `agda` directly in `/usr/bin/time -l` for counters (Q-31).
 - **Limits:** Counters were not recorded on the earlier day; one machine.
+- **Example:** 2026-10-12. `Examples/A/A12Good.agda` measured 0.28 s at 18:07 and 0.34 s at 19:38
+  (+21 %) with no change to the module, at load averages of 6 to 9 from other work. Three runs of
+  `Examples/A/A1Bad.agda` in one session took 2.60-2.61 s and retired 45.22e9 instructions each,
+  within 0.03 %; the runner's log holds Agda's own counters (Q-31).
 - **Evidence:** An identical tree 133.45 s on one day and 148.46 s on another (+11.2 %); clock
   4.02-4.05 GHz both days; IPC 3.20-3.25 against an implied 3.57. 179 added lines cost +2.65 s wall
   (inside a 5.55 s spread) but +0.62 % instructions for +1.05 % lines (1.940e12 against 1.928e12).
-  An old commit re-measured in its own worktree was +6.9 % slower than two days earlier. A recorded
-  +5.5 s between two commits, from single runs on different days, vanished when both were measured
-  on one day (194.76 s against 194.59-194.67 s). A 24.5 % wall-time gain came with a 24 % fall in
-  retired instructions (2.811e12 to 2.135e12-2.150e12), so it was not drift. (archive:
-  agents-2026-09-05/tasks/LJ-1-128; LJ-1-135; archive: pod-2026-09-04/dev/ledger.toml; archive:
-  dev/resizing/stage3/reports/perf-baseline.md.)
+  An old revision re-measured in its own checkout was +6.9 % slower than two days earlier. A
+  recorded +5.5 s between two revisions, from single runs on different days, vanished when both were
+  measured on one day (194.76 s against 194.59-194.67 s). A 24.5 % wall-time gain came with a 24 %
+  fall in retired instructions (2.811e12 to 2.135e12-2.150e12), so it was not drift.
 
 ### Q-15. Compare like with like: one caliber, and the import cone of the target
 
 - **Rule:** Fix one caliber (cold module, warm dependencies, stated `GHCRTS`, stated timer) for
-  every compared figure, time the import cone of the statement being measured rather than a catalog
-  root, and keep numerator and denominator on one tree.
-- **Why:** Warm compared with cold, net with gross, whole-tree profile with module-cold, or a
-  catalog that builds extra modules all distort the comparison. Per-module invocations re-pay a
+  every compared figure, time the import cone of the statement being measured rather than an
+  aggregate root, and keep numerator and denominator on one tree.
+- **Why:** Warm compared with cold, net with gross, whole-tree profile with module-cold, or an
+  aggregate that builds extra modules all distort the comparison. Per-module invocations re-pay a
   fixed per-invocation cost (chiefly re-reading dependency interfaces).
 - **Detect:** A module could triple its cost and still pass a gate; gaps look twice as wide as they
   are.
@@ -4156,15 +4245,17 @@ rejected forms are expected failures, and every example checks in well under a s
   of prefix checks with the dependency cache warm. Measure the project's full check before and after
   a landing: the first build after a landing is the real cost.
 - **Limits:** Different calibers answer different questions; keep both, labelled.
-- **Evidence:** A regression read +3.98 % through the catalog against +2.74 % through the cone
-  (138.75/135.82/133.25 s against 134.66/132.51/133.94 s). Slices summed 197.45 s against 151.11 s
-  for one cone build over the same lines (1.31x; elsewhere 193.85 against 133.70 s, 1.45x). Net 1.11
-  s against gross 33.3 s; cone controls 1.0-1.9 s per invocation. Prefix runs 1, 1, 2, 3, 3, 19, 27
-  s located a 16 s module. Marginal 4.78 − 2.52 = 2.26 s. A full check 12.11 s / 0.95 GB before a
-  landing and 22.36 s / 2.02 GB after; first run 28.3 s against 11.1 s steady. (archive:
-  dev/JOURNAL.md; archive: pod-2026-09-04/dev/ledger.toml; archive:
-  agents-2026-09-05/tasks/archive/LJ-0-1-CONSISTENCY; LJ-1-27; archive:
-  agents-2026-09-05/tasks/LJ-1-94; LJ-1-106; LJ-1-176; LJ-1-555.)
+- **Example:** The import ladder of H-9 gives each example's cone control. Above its rung,
+  `Examples/A/A1Bad.agda` (2.60 s at the 0.30 s rung of `Tree`) has 2.3 s of content and
+  `Examples/C/C2Bad.agda` (9.50 s at the 0.60 s rung of `Hierarchy`) 8.9 s; the floor line, which
+  imports everything, overstates the control of an example that imports only `Tree` by 0.3 s
+  (2026-10-12).
+- **Evidence:** A regression read +3.98 % through the aggregate root against +2.74 % through the
+  cone (138.75/135.82/133.25 s against 134.66/132.51/133.94 s). Slices summed 197.45 s against
+  151.11 s for one cone build over the same lines (1.31x; elsewhere 193.85 against 133.70 s, 1.45x).
+  Net 1.11 s against gross 33.3 s; cone controls 1.0-1.9 s per invocation. Prefix runs 1, 1, 2, 3,
+  3, 19, 27 s located a 16 s module. Marginal 4.78 − 2.52 = 2.26 s. A full check 12.11 s / 0.95 GB
+  before a landing and 22.36 s / 2.02 GB after; first run 28.3 s against 11.1 s steady.
 
 ### Q-16. Use seconds per line to classify content, not to price it
 
@@ -4180,14 +4271,15 @@ rejected forms are expected failures, and every example checks in well under a s
   profile to find the term (Q-1).
 - **Limits:** Rates are calibrations of one codebase, not constants. A whole module's rate mixes
   classes and an average hides terms. A cure that ADDS lines can still be the seconds lever.
+- **Example:** `Examples/A/A1Bad.agda` and `A1Good.agda` have 14 lines each and check in 2.60 s and
+  0.31 s: 0.19 and 0.02 s/line for the same lines, one a conversion at a concrete argument, the
+  other a lemma at a variable (2026-10-12). The rate names the class, not a price.
 - **Evidence:** Rates in this codebase: parameterized content 0.003-0.013 s/line (one module 0.0113
   over 1,343 lines; skeletons 0.0072-0.0097); wrapper instantiation 0.045-0.17; built trees at a
   concrete carrier 0.22-0.297; heavy constructions 2.4-2.6 s/line. 604 lines at 6.30 s cold (slowest
   definition 130 ms) against 948 lines at about 210 s (66 % in ten definitions). 44 lines at 2.26
   s/line carried 99 s of a 133 s file while the other 295 ran at 0.11. A rate of 0.027 s/line hid a
-  26.5 s row. A seal that added 15 lines cut a rate from 50.2x to 4.34x the bar. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-m, P-n; archive: agents-2026-09-05/tasks/archive/L3-32-T219;
-  L3-32-T222; archive: agents-2026-09-05/tasks/LJ-1-156; LJ-1-282.)
+  26.5 s row. A seal that added 15 lines cut a rate from 50.2x to 4.34x the bar.
 
 ### Q-17. A slice, an isolated probe or a one-time cost is not a content price
 
@@ -4202,6 +4294,10 @@ rejected forms are expected failures, and every example checks in well under a s
   module was concentrated). Divide a rate from a projected size by the projected size; a threshold
   derived from your own projection inherits its error.
 - **Limits:** Probe-derived estimates ran about 3x low in production lines at one point.
+- **Example:** `Examples/A/A1Good.agda`, one definition, takes 0.31 s, and `A12Good.agda`, the same
+  definition with forty cheap rows, 0.34 s (2026-10-12). A price per definition from the
+  one-definition probe would project the forty rows at about 12 s; nearly all of the probe's time is
+  its import floor, a fixed cost (H-9).
 - **Evidence:** A 126-line slice at 0.085 s/line against 0.297 over 589 lines (3.5x low; a projected
   miss of 6-14 s became 303-311 s); another slice at 0.0603 against 0.0113 (5.3x high). "12 clauses
   x 2 s" was one reading of about 1.94 s plus twelve extractions under 10 ms; the first clause about
@@ -4209,9 +4305,7 @@ rejected forms are expected failures, and every example checks in well under a s
   57.8 s probe became a 6.30 s production block; a projection of 100-133 s landed at 569.94 s. An
   isolated respelling 261 ms against 24 ms in the module; a probe delta of 476 s became 488.59 s in
   the module; a transplanted module reproduced 3,857 of 9,267 ms. A gate threshold of 1,100 s sat
-  inside its own 1,088-1,121 s error band. (archive: pod-2026-09-04/dev/LESSONS.md P-s, P-q, C-31,
-  C-28, D-6; archive: agents-2026-09-05/tasks/archive/L3-32-T242; L3-32-T249; LJ-1-36; LJ-1-37;
-  archive: agents-2026-09-05/tasks/LJ-1-311; LJ-1-622.)
+  inside its own 1,088-1,121 s error band.
 
 ### Q-18. Lines are not seconds, and ratio metrics move for reasons that are not quality
 
@@ -4226,14 +4320,16 @@ rejected forms are expected failures, and every example checks in well under a s
   baseline at a recorded moment; classify each cure as shared or local using the import cone of the
   baseline root; make sure gates can actually fire (their input tables exist).
 - **Limits:** No static count weighs difficulty.
+- **Example:** `Examples/A/A12Bad.agda` and `A12Good.agda` differ only in the body of `hot`, one
+  line of 135, and check in 2.66 s against 0.34 s; `Examples/Q/Q4Diffuse.agda` has 109 lines and
+  checks in 2.66 s (medians of two runs, 2026-10-12). `Examples/S/S11Bad.agda` needs two exported
+  equations and a two-line proof that `S11Good.agda` replaces by `refl`, at 0.25 s against 0.24 s:
+  lines without seconds.
 - **Evidence:** Deleting 315 lines bought 11.80 s of 186.43 s and raised the rate 0.206 to 0.297. A
   15.7 % line cut moved 9.26 s to 8.9 s (noise). A shared upstream cure moved a wing's ratio from
   1.56x to 1.91x. A parser fix moved the benchmark 0.063 to 0.074; missed definitions would move a
   ratio 4.20 to 4.38. Counting only top-level signatures scored a module-parameterized file at zero
-  obligations. Gate input tables dropped from a data file left both gates silently dead. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-s; archive: pod-2026-09-04/dev/ledger.toml; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-39; LJ-0-8; L3-32-T95; archive:
-  agents-2026-09-05/tasks/LJ-1-177.)
+  obligations. Gate input tables dropped from a data file left both gates silently dead.
 
 ### Q-19. Never transfer a cure, a wall, a rate or a price by analogy
 
@@ -4246,6 +4342,10 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** Change one thing per probe. State a break-even multiplier instead of a point price. Record
   negative results (a seal at 2.3 s either way). Keep the raw output for every claimed figure.
 - **Limits:** The reviews that enforced this cost about 26 % extra work.
+- **Example:** The seal of S-1 at two sites (2026-10-12). At its own site it pays:
+  `Examples/S/S1Bad.agda` 7.09 s against `S1Good.agda` 0.25 s. At the S-16 site, where every
+  consumer already uses the body's spelling, it is flat: `S16Bad.agda`, with the seal, 0.24 s
+  against `S16Good.agda`, without it, 0.25 s. Same construction, same seal, different mechanism.
 - **Evidence:** Four of five analogy transplants failed in one day: an abstract-carrier discipline
   exhausted 8 GB twice at one site and moved nothing at another (203.3 against 203.5 s); a
   read-lemma seal worth 939 to 199 s was neutral elsewhere and 1.9x slower sealed; a seal-at-birth
@@ -4253,14 +4353,11 @@ rejected forms are expected failures, and every example checks in well under a s
   module worse (204.7 to 308.8 s). Seven of seven inferred negatives were overturned and two of two
   measured ones upheld; an inferred attribution was wrong by about 500x. A seal x8 at a new site
   against x11 at the original; record-telescope collapse re-measured at three sites (x105, x106,
-  x138). An archived wall did not transfer to a rebuilt construction (1.19 s). The one transplant
-  guided by diagnosis turned a 26-minute heap wall into 1.28 s. A diagnosed cure repeated on three
-  formulas of the same shape had the predicted sign at each, but the paired gains were 2.78 s, 3.44
-  s and 14.44 s, and only the per-seal measurement showed that most of the cost sat in the last
-  formula. (archive: pod-2026-09-04/dev/LESSONS.md P-l, C-34; archive: dev/JOURNAL-archived.md;
-  archive: agents-2026-09-05/tasks/archive/LJ-1-RETROSPECTIVE; archive:
-  agents-2026-09-05/tasks/LJ-1-331; LJ-1-526; LJ-1-234; archive: src/2026-08-09-rud-route README;
-  archive: dev/resizing/stage3/reports/formula-seals.md.)
+  x138). A wall recorded earlier did not transfer to a rebuilt construction (1.19 s). The one
+  transplant guided by diagnosis turned a 26-minute heap wall into 1.28 s. A diagnosed cure repeated
+  on three formulas of the same shape had the predicted sign at each, but the paired gains were 2.78
+  s, 3.44 s and 14.44 s, and only the per-seal measurement showed that most of the cost sat in the
+  last formula.
 
 ### Q-20. Re-measure every downstream figure after any upstream change, and re-check consumers
 
@@ -4273,6 +4370,10 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** Keep the probe and its import cone beside each standing figure; mark it stale when the
   cone changes.
 - **Limits:** A cure can quietly retire a cost, so re-measure before funding a fix.
+- **Example:** The S-8 pair as a producer and its consumers: moving the conversion into one upstream
+  equation changes all four consumers at once, 9.54 s to 2.62 s (medians of two runs, 2026-10-12),
+  and `--gut same` shows how much the producer then carries (Q-23). In a project the consumers sit
+  in other modules, and each must be re-checked and re-timed (M-18).
 - **Evidence:** An unchanged gate probe fell from 32.07 s to 18.95-19.17 s after a cure in two files
   it did not name; nobody re-ran it. A 2,459 ms definition sealed to under 1 ms removed 38.78 s
   across 21 consumers (unfolding the seal cost nothing in 21 of 21). Two dependent modules 24.18 s
@@ -4280,10 +4381,7 @@ rejected forms are expected failures, and every example checks in well under a s
   blocked route's probe was green in 2.6 s on re-run. A recorded 1,037 s projection did not
   reproduce (1,088-1,122 s). Three commits green on the edited module left three importers failing
   with exit 42; a full check found it in 4 s. A seal that had taken a module from 38.5 s to 10.9 s
-  measured flat after an upstream spelling change and was removed (S-16). (archive:
-  pod-2026-09-04/dev/LESSONS.md C-32, C-40; archive: dev/LJ-dispatch-index.md; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-32; LJ-1-17; LJ-1-6; archive:
-  dev/resizing/stage3/reports/shared-satisfaction.md.)
+  measured flat after an upstream spelling change and was removed (S-16).
 
 ### Q-21. Verify that a performance edit changed no statement, and that a green is not vacuous
 
@@ -4298,10 +4396,14 @@ rejected forms are expected failures, and every example checks in well under a s
   (`UnequalTerms`). Add a warm-resolution smoke check that the tree's interfaces load from the
   scratch directory.
 - **Limits:** None recorded.
+- **Example:** The project's negative controls are its sixteen expected failures, each with
+  `-- EXPECT: fail` on its second line and Agda's message quoted in its header; the runner counts
+  one as passing only at exit 42. `Examples/M/M10Bad.agda` is a deliberate mis-instantiation: two
+  copies of a sealed definition at two variables joined by a path, rejected with `UnequalTerms`,
+  `s != t of type Tree`. A gut run that exits 42 without the hole message also fails.
 - **Evidence:** Mechanical type-line protection on a 1,036-line literal transform kept the joined
   type text identical. A negative control was rejected at the expected line; a smoke file took 2.4
-  s. (archive: agents-2026-09-05/tasks/archive/GCH-COMPRESSION-AUDIT; L3-32-T180; L3-32-T247;
-  L3-32-T124; L3-31-IFIP; L3-32-T99.)
+  s.
 
 ### Q-22. Read Agda's own exit code, never the exit status of a pipe
 
@@ -4313,9 +4415,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** `agda … > log 2>&1; rc=$?` and then inspect the log. Exclude ill-typed probe rows from
   measurements.
 - **Limits:** See H-12 for the full table of exit codes.
+- **Example:** A procedure; the runner implements it. Agda's status passes unchanged through
+  `timeout` and `/usr/bin/time`, the runner reads it before any filtering of the log, and it records
+  wall time and exit code on every line.
 - **Evidence:** A `make check | tail -40` reported exit 0 while make had printed `Error 1`; a gate
-  stayed red for 38 hours and 187 commits. (archive: pod-2026-09-04/dev/LESSONS.md C-19, C-59;
-  archive: agents-2026-09-05/tasks/archive/R1B; L3-32-T96.)
+  stayed red for 38 hours and 187 commits.
 
 ### Q-23. Price a heavy object by its frame floor before proving it
 
@@ -4328,10 +4432,12 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** One designed hole; then trim the frame (M-12) if the floor is high.
 - **Limits:** An open hole was once 3x slower than the closed term (9.29 against 2.97 s). Warm-cache
   numbers do not hold on a fresh clone.
+- **Example:** `run.sh --gut same Examples/S/S8Good.agda` replaces the proof of the one equation
+  `same` by a hole: exit 42 with `Unsolved interaction metas`, 0.32 s and 186 MB against 2.62 s
+  complete (medians of two runs, 2026-10-12). The frame, four consumers that use the equation, costs
+  its import floor; the proof is the rest.
 - **Evidence:** Per-obligation warm witness checks: median 1.3 s, p90 2.8 s, worst 49.4 s (60 runs,
-  200.5 s). (archive: pod-2026-09-04/dev/pod/instructions/coder.md; archive:
-  pod-2026-09-04/dev/pod/maintainer-backlog.md; archive: agents-2026-09-05/tasks/LJ-1-619;
-  LJ-1-380.)
+  200.5 s).
 
 ### Q-24. A timeout that does not move with contention or cap is a term problem
 
@@ -4342,9 +4448,10 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** The same deadline is hit at every concurrency and cap.
 - **Do:** Bisect (Q-7), trim the frame (M-12), and look for a spelling mismatch (C-1).
 - **Limits:** None recorded.
+- **Example:** A procedure; no example. The runner fixes both the cap and the concurrency, so the
+  invariance test needs runs outside it.
 - **Evidence:** 1,800.01-1,800.21 s in eight of ten attempts at 1-5 concurrent processes and two
-  caps; the same obligations later closed in under 10 s with a trimmed frame. (archive:
-  pod-2026-09-04/dev/pod/queue.toml.)
+  caps; the same obligations later closed in under 10 s with a trimmed frame.
 
 ### Q-25. A non-completing run gives no profile; bisect into timed harness pieces
 
@@ -4355,9 +4462,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** A long run ends with no error and no profile.
 - **Do:** Follow the bisection rules in Q-7.
 - **Limits:** Needs a decomposable file.
+- **Example:** A procedure; no pair. The runner's `timeout` ends a non-completing run with no
+  profile, as for the bad form of C-2 at depth 4 (past a 120 s cap); the same form at depth 3, a
+  smaller harness, completes in 9.50 s and profiles.
 - **Evidence:** A 46-minute contended run produced nothing; an unmodified copy ran 23:33 without
   finishing; bisection found a depth-6 witness, and the file then elaborated in 57.8 s cold.
-  (archive: dev/JOURNAL-archived.md.)
 
 ### Q-26. Force a cheap type error to print a slot's exact expected type
 
@@ -4368,8 +4477,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** For example ascribe `[]` at a vector type; or replace a suspect piece with a dummy to see
   whether the check reaches the next position.
 - **Limits:** None recorded.
-- **Evidence:** Each slot print took about 15 s (15.16 s). (archive:
-  agents-2026-09-05/tasks/LJ-1-753-SPLIT; archive: agents-2026-09-05/tasks/POD-MATH.)
+- **Example:** `Examples/Q/Q26Probe.agda` puts the tree `full 0` in the last argument of
+  `subst P (full≡full′ 2)`. Expected failure, exit 42, 0.30 s (median of two runs, 2026-10-12): Agda
+  prints `Tree !=< P (full 2)` and the expected type `P (full 2)`, with the implicit endpoints of
+  `subst` already solved.
+- **Evidence:** Each slot print took about 15 s (15.16 s).
 
 ### Q-27. Price a change's effect on consumers and the cost of its new proof separately
 
@@ -4379,8 +4491,9 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** A planned change is priced only by its consumers.
 - **Do:** Probe the new proof in isolation first.
 - **Limits:** None recorded.
+- **Example:** A procedure; no example.
 - **Evidence:** A grep predicted four changes correctly, but one walled at 482 s inside its own
-  proof while every consumer was untouched. (archive: pod-2026-09-04/dev/LESSONS.md Rule 6.)
+  proof while every consumer was untouched.
 
 ### Q-28. Classify a shape by measurement and sweep by class, not by token
 
@@ -4393,10 +4506,9 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** Confirm each flagged site with a profile.
 - **Limits:** A whole-tree census found only cheap depth-2 sites (worth 0.4-1.2 % of a gap), so that
   cure was not funded.
+- **Example:** A procedure; no example.
 - **Evidence:** A token filter missed a real site; one false positive cost a whole dispatch; four
   local aliases of one field cost four rounds of about 2 minutes each until patched by shape.
-  (archive: pod-2026-09-04/dev/LESSONS.md C-52; archive: agents-2026-09-05/tasks/LJ-1-320; LJ-1-309;
-  LJ-1-173.)
 
 ### Q-29. Measure every new module cold, with budgets fixed in advance
 
@@ -4405,16 +4517,18 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Why:** Cheap delivered code was usually cured during construction, not born cheap; a 0.010
   s/line block can be followed by a 0.22 s/line block in the same file.
 - **Detect:** A module looks effortless in its final form.
-- **Do:** Budgets used in the archive: a 180 s tripwire per definition; a 60 s defect line per new
-  module; stop at about 10 s warm per definition; "stop if the delta exceeds +15 s"; "stop if over
-  70-90 s cold"; a module over about 120 s cold treated as a conversion blow-up. After three
-  attempts at one clause, move on. A hang cannot live in a checked file: keep walls in reproducer
-  files.
+- **Do:** Budgets used in the source development: a 180 s tripwire per definition; a 60 s defect
+  line per new module; stop at about 10 s warm per definition; "stop if the delta exceeds +15 s";
+  "stop if over 70-90 s cold"; a module over about 120 s cold treated as a conversion blow-up. After
+  three attempts at one clause, move on. A hang cannot live in a checked file: keep walls in
+  reproducer files.
 - **Limits:** Thresholds are project-specific.
+- **Example:** The runner fixes the budget before every run: 180 s per example by default and at
+  most (`--timeout` can lower it, never raise it). An example that needs more than 180 s at its
+  default size is too big for the project; the larger sizes quoted in Example fields are single runs
+  within that cap, or are reported as runs past it.
 - **Evidence:** A recorded history of a dozen walls cured during construction (A-12). One probe ran
-  two hours, wrote a 17 MB log and left an empty report. (archive:
-  agents-2026-09-05/tasks/archive/L3-32-T236; L3-32-T138; L3-32-T126; L3-32-T148; archive:
-  pod-2026-09-04/dev/LESSONS.md D-1.)
+  two hours, wrote a 17 MB log and left an empty report.
 
 ### Q-30. Treat documented Agda cost mechanisms from the literature as hypotheses to test at the site
 
@@ -4430,11 +4544,14 @@ rejected forms are expected failures, and every example checks in well under a s
   `--syntactic-equality=N` (affects interface reloading, rebuild first), `--lossy-unification`
   (measurement only); `no-eta-equality` on a record. Other suggestions: split files, explicit
   arguments, `using` imports, private convenience modules, shared subexpressions named in a `where`.
-- **Limits:** In this corpus `--no-syntactic-equality` made things much slower,
+- **Limits:** In the source development `--no-syntactic-equality` made things much slower,
   `--lossy-unification` broke a module, and `no-eta-equality` did not cure record walls (X-6, X-7).
   A universe-polymorphism penalty factor of 2-3 dates from Agda 2.2.x and is stale.
-- **Evidence:** None measured beyond A-2 and R-1. (archive: agents-2026-09-05/tasks/LJ-1-317;
-  LJ-1-322.)
+- **Example:** The A-2 pair is a one-flag test in a renamed copy's pragma: `Examples/A/A2Bad.agda`
+  sets `--no-syntactic-equality` in its own OPTIONS pragma, 2.50 s against 0.23 s at depth 18, and
+  costs what `A1Bad` costs, so the flag did not re-elaborate its dependencies (2026-10-12). The
+  `no-eta-equality` test is `R1NoEta` (X-6).
+- **Evidence:** None measured beyond A-2 and R-1.
 
 ### Q-31. Use instruments that measure what you think they measure
 
@@ -4447,36 +4564,45 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** `/usr/bin/time -l agda …`; `time.time()` or monotonic within one process, or Agda's
   profile Total; check the measuring script by hash; never let a sibling rewrite it mid-series.
 - **Limits:** None recorded.
+- **Example:** The runner's log holds two `/usr/bin/time -l` reports. Wrapped around `timeout`, the
+  report of a 2.65 s check of `Examples/T/T16Refl.agda` read 19,083,850 instructions retired: the
+  counters of `timeout` alone. Wrapped around Agda in the same run, it read 45,344,635,887. Peak
+  memory and user time agreed between the two reports (2026-10-12).
 - **Evidence:** About 3.2e12 instructions for 268 s wrapping `agda` directly, against 1.4e9 for 300
   s wrapping a Python harness. A monotonic clock across processes gave 0.02 s for a 479 s run. A
   mid-measurement script rewrite lost four figures; a quoted figure drifted from 9.40 to 9.14 GB
-  through summaries. (archive: agents-2026-09-05/tasks/LJ-1-185; LJ-1-545; LJ-1-283; LJ-1-287;
-  LJ-1-565.)
+  through summaries.
 
 ---
 
 ## Part 12. Build and tooling
 
+These rules concern build tooling for any Agda project: a build directory with the interfaces, one
+or more checkouts of the source tree, and a continuous-integration check. The example project's
+runner implements several of them on a small scale, and their Example fields say where.
+
 ### T-1. Give each checkout a private copy-on-write clone of the interface cache; never share or symlink it
 
-- **Rule:** Seed a fresh worktree by cloning the main tree's build directory with a copy-on-write
-  copy, and keep each concurrent writer's interface directory private.
+- **Rule:** Seed a new checkout by cloning the build directory of an existing one with a
+  copy-on-write copy, and keep each concurrent writer's interface directory private.
 - **Why:** Interfaces are not under version control, so a new checkout starts cold, including the
   dependency library. Agda writes interfaces with no cross-checkout locking, so a shared or
   symlinked directory lets concurrent tasks write into each other's interfaces. Interfaces were
   path-portable between checkouts.
-- **Detect:** A probe that takes about a second in the main tree takes tens of seconds in a new
-  worktree.
-- **Do:** `cp -c -R _build <worktree>/` on APFS (as cheap as a link, but private).
+- **Detect:** A probe that takes about a second in the main checkout takes tens of seconds in a
+  new one.
+- **Do:** `cp -c -R <build dir> <new checkout>/` on APFS (as cheap as a link, but private).
 - **Limits:** APFS only; the fallback (a real copy or a cold build) was not measured. A task
   importing most of the tree was not measured. Preventive: no corruption incident was recorded. A
-  worktree pre-seeded with interfaces only validates them (1.58 s).
-- **Evidence:** Main tree 1.43 s; fresh worktree first run 45.79 s, second 1.53 s; with a cloned
-  build directory first run 1.58 s; main tree unchanged (1.48 s). A fresh worktree's first check of
-  a cone took 2,538.40 s cold at 2.54 GB against 3.70 s warm; another first green 421.37 s against
-  1.57 s. (archive: agents-2026-09-05/tasks/POD-BATCH briefs; archive:
-  pod-2026-09-04/dev/pod/maintainer-backlog.md; archive: agents-2026-09-05/tasks/LJ-1-727-SPLIT;
-  LJ-1-721.)
+  checkout pre-seeded with interfaces only validates them (1.58 s).
+- **Example:** The runner applies it to the cubical library: it clones the library with its
+  interfaces copy-on-write (`cp -cR`) into `_build/perf-examples/cubical-0.9/`, with its own library
+  registry in `AGDA_DIR`, and keeps the examples' interfaces in a staged project of its own, so it
+  never writes the repository's interfaces or the shared dependency cache.
+- **Evidence:** Main checkout 1.43 s; new checkout first run 45.79 s, second 1.53 s; with a cloned
+  build directory first run 1.58 s; main checkout unchanged (1.48 s). A new checkout's first check
+  of a cone took 2,538.40 s cold at 2.54 GB against 3.70 s warm; another first green 421.37 s
+  against 1.57 s.
 
 ### T-2. Estimate a task's cold cost from its import slice, not from the whole-tree build
 
@@ -4485,9 +4611,10 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** A whole-tree figure makes per-task isolation look prohibitive.
 - **Do:** Measure the slice once.
 - **Limits:** A single sample; heavy-closure tasks were not measured.
+- **Example:** The runner's floor line and the ladder of H-9 price each example's import slice (0.06
+  to 0.62 s), which is all of the cold cost of an example's dependencies once they are warm.
 - **Evidence:** A probe slice built cold in 45.79 s and left a 12 MB build directory against 345 MB
-  for the main tree (a 12-minute whole-tree cold build); about 8 % of a task's duration. (archive:
-  agents-2026-09-05/tasks/POD-BATCH briefs.)
+  for the main tree (a 12-minute whole-tree cold build); about 8 % of a task's duration.
 
 ### T-3. Price a recompile by the reverse import closure of the edited module
 
@@ -4500,14 +4627,15 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Do:** Change one comment character in one module per depth class and time the whole-tree check
   after each. Warm a fresh cone bottom-up, one module per process, before measuring anything.
 - **Limits:** One-slot prices; concurrency reads higher. Measured under load average 3.9-7.2.
+- **Example:** The A-10 demonstration: a `--size` run changes one digit in a staged copy, and the
+  next run without it re-checks the module, because freshness is decided by content. An edit to
+  `Examples/Common/Tree.agda` would re-check the 193 modules that import it (M-17).
 - **Evidence:** 97 modules and 33,078 lines: 305.70 s cold (0.00924 s/line), warm 3.25-3.27 s. One
   prose character: 16.38 s at a leaf (1 dependent), 23.92 s (6), 234.99 s (22), 271.76 s (43),
   300.81 s at the prelude (98.4 % of a cold build). `Checking` lines equalled the reverse closure
   count exactly. Model: 3.25 s + 0.01069 s per line (±20 %). Elsewhere 16-305 s by depth; a
   dependent re-elaborated 11.4 s solely because its dependency's interface changed; post-edit checks
-  33.78 s and 53.60 s re-checked six dependents. (archive: agents-2026-09-05/tasks/LJ-4-0; LJ-1-616;
-  archive: pod-2026-09-04/dev/memos/LJ-4-pod-program-design.md; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T87; LJ-0-4Q.)
+  33.78 s and 53.60 s re-checked six dependents.
 
 ### T-4. Keep one trusted serial whole-tree invocation, and audit its import closure
 
@@ -4519,24 +4647,26 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** A module outside the root's closure went unchecked.
 - **Do:** Keep a serial fallback target. Treat parallel scheduling edges as hints.
 - **Limits:** A wrong scheduling edge wastes work but cannot produce a false green.
+- **Example:** A procedure; no example. The project has no root module; every example is checked by
+  name.
 - **Evidence:** A predecessor project cut its full cold check from 157 minutes to about 8.5 minutes
   at `-j4` with per-module heap caps (it settled on `-M6g`); this project budgeted 15 minutes at
-  `-j4`. (archive: pod-2026-09-04/dev/memos/build-constraints.md; archive:
-  pod-2026-09-04/dev/memos/source-material-survey.md.)
+  `-j4`.
 
-### T-5. Gate on the whole import closure, in one process, at the cap CI uses
+### T-5. Gate on the whole import closure, in one process, at the cap of the continuous-integration check
 
-- **Rule:** Run the aggregator or closure check with one process at the same heap cap as CI, not
-  only the edited module; a "green" means nothing without its cap.
+- **Rule:** Run the aggregator or closure check with one process at the same heap cap as the
+  continuous-integration check, not only the edited module; a "green" means nothing without its cap.
 - **Why:** One process that checks the whole closure holds far more heap than any single module, and
   small upstream additions change what downstream modules elaborate (H-8).
 - **Detect:** A module green in isolation fails the whole-library check at an unrelated downstream
   module.
 - **Do:** Check the module alone first (H-8), then the closure; count dependents first (M-17).
 - **Limits:** A Makefile default (`-M16g`) differed from the per-task cap.
+- **Example:** A procedure; no example. The project's only closure check is the floor, which imports
+  every shared module.
 - **Evidence:** Two new public names (33 lines) tipped a heavy downstream module over a 4 GB cap; a
-  module green alone at 0.82 s (or 933 MB in 4.16 s) failed the closure check in 14-217 s. (archive:
-  agents-2026-09-05/tasks/LJ-1-624; LJ-1-626; LJ-1-631; archive: agents-2026-09-05/tasks/POD-MATH.)
+  module green alone at 0.82 s (or 933 MB in 4.16 s) failed the closure check in 14-217 s.
 
 ### T-6. Run full cold checks in the background, batched, and never under live edits
 
@@ -4548,9 +4678,10 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** Spurious gate failures while agents write.
 - **Do:** Bring data files current before the gate.
 - **Limits:** A warm check does not catch every downstream cost change.
+- **Example:** A procedure; no example. The runner stages a copy of the sources before it checks
+  them, so an edit made during a run does not reach that run.
 - **Evidence:** A full cold check took about 12 minutes (11:44 and 3:28.6 at two dates); a ledger
-  update during a gate run cost two 30-minute gate runs. (archive: dev/ORCHESTRATION.md; archive:
-  dev/DECISIONS-archived.md; archive: dev/JOURNAL-archived.md.)
+  update during a gate run cost two 30-minute gate runs.
 
 ### T-7. Bound every Agda run with a wall clock, and control process lifetimes
 
@@ -4569,13 +4700,14 @@ rejected forms are expected failures, and every example checks in well under a s
   live Agda processes on the system, not scheduler slots, when admitting work. Caps used: 30 minutes
   per invocation; 20 or 40 minutes by module class; 120, 300, 900 or 1,800 s by run type.
 - **Limits:** Killing a group you did not start can kill live work.
+- **Example:** The runner bounds every Agda process with GNU `timeout` (180 s by default and at
+  most), which signals the whole process group, and reads Agda's own exit status through it. macOS
+  has no `timeout` of its own; the runner uses the one of GNU coreutils.
 - **Evidence:** Runs of 3.06 h (11,034 s), 3 h 06 min and 4 h 15 min with heap caps only, the stop
   instruction queued behind them. Two orphans ran 153 and 145 minutes and stalled a scheduler for 2
   h 07 min. A deadline routine fired `killpg` on dead PIDs twice; an earlier incident killed two
-  live agents. The largest single Agda block in the corpus was 1,604,413 ms; the 3.06-hour case
-  became a priced 15.0 s route with a clock cap and a different shape. (archive:
-  pod-2026-09-04/dev/memos/LJ-4-pod-program-design.md; archive: pod-2026-09-04/scripts/pod/pod.py;
-  archive: agents-2026-09-05/tasks/POD-BATCH briefs; archive: pod-2026-09-04/dev/LESSONS.md C-61.)
+  live agents. The largest single Agda block in the source development's records was 1,604,413
+  ms; the 3.06-hour case became a priced 15.0 s route with a clock cap and a different shape.
 
 ### T-8. Record "killed" separately from "failed", resume deaths, and bound automatic retries
 
@@ -4592,13 +4724,15 @@ rejected forms are expected failures, and every example checks in well under a s
   at park time and pass them to the successor. Cap split depth; require a different exit status,
   memory figure or obligation before spawning another successor. Route on exit status only for clean
   exits.
-- **Limits:** Some fixes were proposed but not shipped in the archive; an in-memory death flag is
-  lost on restart.
+- **Limits:** Some fixes were proposed but not shipped in the source development; an in-memory death
+  flag is lost on restart.
+- **Example:** A procedure; no pair. The runner records the exit code of every run and the reason
+  for a failure (the last lines of the log); it never retries a run.
 - **Evidence:** A watchdog logged a kill 7 s after a check began while the outer process exited 0.
   One heavy check hit 1,800 s on all five attempts and its seven bisection files never reached the
   shared tree; the successor re-measured the floor from cold. Two dead workers were routed as
   failures before the fix. A heap-walling task produced two split generations, all exit 251; a
-  non-memory chain reached 38 generations. (archive: agents-2026-09-05/tasks/POD-BATCH briefs.)
+  non-memory chain reached 38 generations.
 
 ### T-9. Keep check targets honest: non-target names for walling files, and gates that really run
 
@@ -4615,25 +4749,28 @@ rejected forms are expected failures, and every example checks in well under a s
   Assert the number of checked targets is greater than 0 outside the runner's main function. Include
   `git ls-files --others --exclude-standard`. Test gates with a deliberately violating file.
 - **Limits:** A trust issue rather than a speed issue, but it decides which walls you pay for.
+- **Example:** A project convention. Examples that Agda rejects keep their `.agda` name and say
+  `-- EXPECT: fail` on their second line, and the runner requires exit 42 for them; holes exist only
+  in staged copies made by `--gut`; and a target that expands to no example stops the run with
+  `no examples match`. The two conventions solve one problem: a check target that is meant to fail
+  must not look like a failure, and a check must prove that it ran.
 - **Evidence:** One task failed on the first of seven bisection arms; another on a holed floor;
   retries cost four or more attempts each; an acceptance harness timed out at 1,800 s four to five
   times on walling files while the probe passed in 1.5-2.3 s. 21 suites existed, 4 ran, 2 stayed red
-  for hours. A new module evaded a timing gate as an untracked file. (archive:
-  agents-2026-09-05/tasks/POD-BATCH briefs; archive: agents-2026-09-05/tasks/LJ-1-541; archive:
-  pod-2026-09-04/scripts/measure/check-timing.py.)
+  for hours. A new module evaded a timing gate as an untracked file.
 
 ### T-10. Move retired modules out of the root's import closure and the library include path
 
-- **Rule:** Archive zero-consumer modules outside the source directory and the include path, so no
+- **Rule:** Move zero-consumer modules outside the source directory and the include path, so no
   gate or build reaches them, and re-measure the wall after the move.
-- **Why:** Anything reachable from the root (or wired into a catalog) is checked every time.
+- **Why:** Anything reachable from the root (or wired into an aggregate) is checked every time.
 - **Detect:** Zero-consumer modules cost hundreds of seconds per cold check.
-- **Do:** Verify with a deliberately violating file that gates no longer see the archive.
+- **Do:** Verify with a deliberately violating file that gates no longer see the retired modules.
 - **Limits:** Scripts that discover inputs through `git ls-files` need explicit filters.
+- **Example:** A procedure; no example.
 - **Evidence:** Archiving sixteen zero-consumer modules removed 320.4 s (attributed); 33 more were
   priced at 140.97 s; the measured wall after the first archival plus one seal came in 45 s better
-  than predicted (677.4 against 722.4 s). (archive: README.md; archive:
-  pod-2026-09-04/dev/ledger.toml; archive: dev/JOURNAL-archived.md.)
+  than predicted (677.4 against 722.4 s).
 
 ### T-11. Keep measurement records outside the disposable build directory
 
@@ -4644,9 +4781,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** Cited profiles live one `make clean` away from deletion.
 - **Do:** Classify build outputs (toolchain, exhaust, evidence, runtime).
 - **Limits:** None.
+- **Example:** The runner writes `results.tsv` and its logs under `_build/perf-examples/`, which is
+  disposable. Each figure this handbook cites is therefore copied into its rule with the size and
+  the date, and the examples can be re-run to reproduce it.
 - **Evidence:** A re-run of an identical tree cost 11.2 % more; deleting a 163 MB interface store
-  costs a twelve-minute cold build. (archive: pod-2026-09-04/dev/build-manifest.toml; archive:
-  pod-2026-09-04/dev/measurements/README.md.)
+  costs a twelve-minute cold build.
 
 ### T-12. Get names, include roots and fixtures right
 
@@ -4662,9 +4801,13 @@ rejected forms are expected failures, and every example checks in well under a s
   `ModuleNameUnexpected`, or `InfectiveImport` errors.
 - **Do:** Capitals, digits and dashes in scratch directory names; builtin `Set` only in fixtures.
 - **Limits:** None.
+- **Example:** A project convention. Each module's name is its path below the include root `.` of
+  `examples.agda-lib` (`Examples.S.S1Bad` in `Examples/S/S1Bad.agda`); the variant suffixes are
+  capitalized words, so no name contains a `.` or a `_` of its own; and every module carries
+  `--cubical --guardedness`, because the cubical library 0.9 is compiled with `--guardedness`, which
+  is infective.
 - **Evidence:** A builtin-only fixture checked in 0.35 s; a moved probe imported in place with both
-  roots added (1.37 s; 2.35 s cold). (archive: agents-2026-09-05/README.md; archive:
-  agents-2026-09-05/tasks/LJ-1-612; archive: agents-2026-09-05/tasks/POD-BATCH briefs.)
+  roots added (1.37 s; 2.35 s cold).
 
 ### T-13. Add a cost gate; correctness gates are blind to slow modules
 
@@ -4677,10 +4820,10 @@ rejected forms are expected failures, and every example checks in well under a s
   it out of the commit hook (it costs minutes) but run it on every source change; include untracked
   new modules; keep denominators current.
 - **Limits:** It cannot say why a module is slow.
+- **Example:** None. The project has no cost gate; `results.tsv` holds a timestamped figure for
+  every run, which a gate could compare against the figures in this handbook.
 - **Evidence:** One module reached 0.94 s/line and 44 % of the tree with no check failing. A stale
   profile denominator 2.7x too large (1,072 against 395 s) hid modules between 7.9 s and 21.4 s.
-  (archive: pod-2026-09-04/scripts/measure/check-timing.py; archive: dev/ORCHESTRATION.md; archive:
-  dev/STATUS-archived.md.)
 
 ### T-14. Iterate in small probe files; import compiled modules, restate only small terms
 
@@ -4690,18 +4833,20 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Why:** Each error cycle on a heavy file re-elaborates up to the failure. Importing a scratch
   chain re-elaborates it in the measuring process (H-9). But restating a term creates a second
   spelling (C-1), and restating a library row re-elaborates its expensive type. The two pieces of
-  advice in the archive ("restate, do not import" and "import, do not restate") are both right, for
-  different imports.
+  advice in the source development's records ("restate, do not import" and "import, do not restate")
+  are both right, for different imports.
 - **Detect:** Error cycles of many minutes; first greens that take minutes and later re-checks
   seconds.
 - **Do:** Import stable, compiled modules; restate small types from throwaway modules; copy a small
-  shape (tens of lines) instead of importing a heavy chapter.
+  shape (tens of lines) instead of importing a heavy module.
 - **Limits:** Some walls reproduce only in the real file (Q-7).
-- **Evidence:** Four cold cycles of about 15 minutes on a 14.5-minute file; a chapter at about 28
+- **Example:** The examples follow it: each is a small probe that imports compiled library modules
+  and `Examples.Common`, never another example, and the two tree spellings are defined once, in
+  `Tree.agda`, and restated nowhere.
+- **Evidence:** Four cold cycles of about 15 minutes on a 14.5-minute file; a module at about 28
   min cold with five heap deaths in development. A cross-file respelling 155 s against 1.74 s with
   one spelling; a value-equation row restated costs about 101 s. A re-typed term landed within 1 %
-  of the floor's peak RSS. (archive: agents-2026-09-05/tasks/archive/L3-32-T45; L3-32-T47; archive:
-  agents-2026-09-05/tasks/LJ-1-650; LJ-1-636; LJ-1-603; LJ-1-626.)
+  of the floor's peak RSS.
 
 ### T-15. Record each performance countermeasure at its site
 
@@ -4712,10 +4857,11 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** A seal or reshape without a nearby marker.
 - **Do:** Build a ledger from the markers to carry wall-risk history.
 - **Limits:** None.
+- **Example:** A project convention: the header comment of every example names its rule, its form
+  and what costs, so the reason for each form is written at its site.
 - **Evidence:** 134 of 155 `opaque` blocks lacked a nearby marker; a ledger built from 47 in-source
   markers carried the history; a source project carried 3,963 explicitly spelled implicits and 139
-  seals. (archive: agents-2026-09-05/tasks/archive/L3-32-T60; REVIVAL-RECON; R4; archive:
-  pod-2026-09-04/dev/STYLE-agda.md.)
+  seals.
 
 ### T-16. Reflection and macros are allowed under `--safe` but are not a speed lever by themselves
 
@@ -4725,16 +4871,21 @@ rejected forms are expected failures, and every example checks in well under a s
 - **Detect:** A proposal to replace many hand-written sites by a macro "for speed".
 - **Do:** Measure seconds separately.
 - **Limits:** Reading cost was never measured; nothing showed such a refactor would buy seconds.
+- **Example:** Medians of two runs, depth 18, 2026-10-12. `Examples/T/T16Refl.agda` proves
+  `full size ≡ full′ size` with a macro that emits `refl`: 2.62 s, as the hand-written `A1Bad` (2.60
+  s), and 45.3e9 instructions retired against 45.2e9. `T16Lemma.agda` uses a macro that emits
+  `full≡full′ size`: 0.33 s, as `A1Good` (0.31 s). The macro decides which term is written; the term
+  decides the cost.
 - **Evidence:** A macro and a data layer both typechecked under `--cubical --safe --guardedness`;
-  the macro was 54 lines against 78. (archive: pod-2026-09-04/dev/memos/2026-08-16-pause.md.)
+  the macro was 54 lines against 78.
 
 ---
 
 ## Part 13. Anti-patterns and remedies that did not work
 
 Each entry records something that was tried, measured, and failed, with the reason and what worked
-instead. They are as important as the cures: most of the archive's lost time went into repeating
-them.
+instead. They are as important as the cures: most of the source development's lost time went
+into repeating them. Each entry's Example field points to the example of the rule it cites.
 
 ### X-1. Transplanting a cure because the site looks similar
 
@@ -4744,9 +4895,11 @@ them.
   seal-at-birth and a telescope lift, each copied from a site where it had worked.
 - **Do:** Profile, classify, gut-test, then cure (Q-1, Q-5, Q-6, Q-19).
 - **Limits:** The one transplant guided by diagnosis worked (a 26-minute heap wall to 1.28 s).
+- **Example:** The seal of S-1 transplanted to the S-16 site: `Examples/S/S16Bad.agda`, with the
+  seal, 0.24 s against `S16Good.agda`, without it, 0.25 s; at its own site the same seal takes 7.09
+  s to 0.25 s (Q-19).
 - **Evidence:** Four of five transplants in one day failed: 8 GB exhausted twice; 203.3 against
-  203.5 s; a seal 1.9x slower; 52.9 to 53.2 s; a telescope lift 204.7 to 308.8 s. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-l, C-34; archive: dev/JOURNAL-archived.md.)
+  203.5 s; a seal 1.9x slower; 52.9 to 53.2 s; a telescope lift 204.7 to 308.8 s.
 
 ### X-2. Sealing the wrong component
 
@@ -4758,9 +4911,11 @@ them.
   inputs of a term whose cost was a path spelling; a definition whose cost was a `with`.
 - **Do:** Use the matching rules instead: S-2, S-8, A-8, P-3, E-4.
 - **Limits:** Seals that do nothing are harmless for time but hide the real cause.
+- **Example:** `Examples/S/S2Bad.agda` seals only the small index of a pair whose other component is
+  heavy: 7.12 s, what the unsealed `S1Bad` costs, against 0.24 s with the whole pair sealed
+  (`S2Good.agda`, depth 18, 2026-10-12).
 - **Evidence:** No measurable change (12 ms to 10 ms; 83 ms of 8,236 ms; 202.45 to 178.45 s with 173
-  s left; six walls with the seal). (archive: agents-2026-09-05/tasks/LJ-1-145; LJ-1-214; LJ-1-581;
-  LJ-1-314; archive: dev/JOURNAL-archived.md.)
+  s left; six walls with the seal).
 
 ### X-3. Re-running a heap wall, or raising the cap to get past it
 
@@ -4770,9 +4925,10 @@ them.
   `-M4g`, `-M4g` to `-M8g`.
 - **Do:** Use the matching rules instead: H-6, Q-7, M-15.
 - **Limits:** One deliberate cap increase is a legitimate test; repeated escalation is not.
+- **Example:** A procedure (H-6): the walls met while writing the examples were recorded once and
+  replaced by smaller sizes.
 - **Evidence:** The same wall each time (four times in 39 minutes); walls at every cap tried; a term
-  that walled at 2.62 GB walled again at `-M4g`. (archive: agents-2026-09-05/tasks/POD-BATCH briefs;
-  LJ-1-722.)
+  that walled at 2.62 GB walled again at `-M4g`.
 
 ### X-4. Adding module layers to share work
 
@@ -4784,8 +4940,10 @@ them.
 - **Do:** Fewer applications, fewer copied definitions, cheaper copied types: record bundles (M-11),
   one generic frame (M-13), deletion (M-14).
 - **Limits:** A narrowing module can win when measured (M-7).
-- **Evidence:** +17.23, +10.88, +3.29, +2.82 and +3.18 s; zero yield for the dedupe. (archive:
-  agents-2026-09-05/tasks/archive/LJ-1-66; LJ-1-63; LJ-1-67; LJ-1-68; L3-32-T208.)
+- **Example:** The pair of M-7: an intermediate module that re-exports `Kit`, applied at 48 sites,
+  `Examples/M/M7Bad.agda`, against `M7Good.agda`, which applies `Kit` directly: 0.51 s against 0.43
+  s (+19 %, medians of two runs, 2026-10-12).
+- **Evidence:** +17.23, +10.88, +3.29, +2.82 and +3.18 s; zero yield for the dedupe.
 
 ### X-5. Compression for seconds
 
@@ -4797,9 +4955,9 @@ them.
   re-flowing.
 - **Do:** Delete unconsumed content (M-14); compress only where measured.
 - **Limits:** Deleting unconsumed content does save seconds (M-14).
+- **Example:** A procedure; no example. The lines-against-seconds pairs are in Q-18.
 - **Evidence:** Folds 2.9x slower for consumers and a 12 GB wall; kits +0.85 s and +1.23 s; 240 dead
-  lines -0.50 s (noise); 315 lines -11.8 s of 186.43 s; a 15.7 % line cut within noise. (archive:
-  agents-2026-09-05/tasks/archive/L3-32-T226; LJ-0-4; LJ-1-39; archive: dev/JOURNAL.md.)
+  lines -0.50 s (noise); 315 lines -11.8 s of 186.43 s; a 15.7 % line cut within noise.
 
 ### X-6. `no-eta-equality` and other record-local fixes for a walling record field
 
@@ -4810,10 +4968,11 @@ them.
   qualified names.
 - **Do:** Move the field to the telescope, a Σ, or inline it at each use.
 - **Limits:** Records of cheap fields are fine and can win (M-11).
+- **Example:** `Examples/R/R1NoEta.agda` is the walling record of R-1 with `no-eta-equality`: 2.05 s
+  and 498 MB against 2.08 s and 498 MB for `R1Bad.agda`, and 0.32 s for the field as a module
+  parameter (`R1Good.agda`, depth 18, 2026-10-12).
 - **Evidence:** 133 s and a wall; walls with and without eta; more than 600 s; still walls; 116.63
-  against 132.91 s, wall uncured. (archive: pod-2026-09-04/dev/LESSONS.md P-x; archive:
-  agents-2026-09-05/tasks/LJ-1-534; LJ-1-331; archive:
-  agents-2026-09-05/tasks/archive/L3-31-GLPROBE.)
+  against 132.91 s, wall uncured.
 
 ### X-7. Global flags as cures
 
@@ -4823,9 +4982,10 @@ them.
 - **Detect:** The plan is to try this: `--no-syntactic-equality`, `--lossy-unification`.
 - **Do:** One spelling (C-1). Test flags in a renamed copy's pragma.
 - **Limits:** They remain useful as one-off diagnostics in a renamed copy (Q-30).
+- **Example:** `Examples/A/A2Bad.agda`, with `--no-syntactic-equality` in its pragma: 2.50 s against
+  0.23 s at depth 18 (A-2).
 - **Evidence:** More than 13x slower (unfinished at 1,840.76 s against 140.57 s); a failure after
   669 s with `n != suc n`. On the command line the first flag re-elaborated the whole closure.
-  (archive: agents-2026-09-05/tasks/LJ-1-322.)
 
 ### X-8. Partial fixes for a spelling mismatch
 
@@ -4836,9 +4996,11 @@ them.
   site only; an equation bridge arm; a seal on the definition.
 - **Do:** Respell the statement in the produced form, or climb one step at a time.
 - **Limits:** Below about depth 3 the mismatch is free anyway (C-2).
+- **Example:** `Examples/C/C2Half.agda` respells only the innermost of the three steps of `C2Bad`:
+  9.48 s against 9.50 s for the bad form and 0.61 s for the full respelling `C2Good` (depth 3,
+  medians of two runs, 2026-10-12).
 - **Evidence:** 454,449 ms; within 3-4 % of the bare ladder; 419,218 against 418,031 ms; the cost
-  moved to the parent (237 to 242 ms) or one level deeper (42x worse); +0.75 %; -0.19 %. (archive:
-  pod-2026-09-04/dev/LESSONS.md R-41, C-50; archive: agents-2026-09-05/tasks/LJ-1-289; LJ-1-309.)
+  moved to the parent (237 to 242 ms) or one level deeper (42x worse); +0.75 %; -0.19 %.
 
 ### X-9. Abstracting the wrong thing
 
@@ -4850,9 +5012,9 @@ them.
   frame that still parameterized a tree's text.
 - **Do:** Abstract the source completely, define data locally, parameterize on the tree itself.
 - **Limits:** Abstraction at the right place is the strongest cure (M-1 to M-3).
+- **Example:** A procedure; no example. Abstraction at the right place is the M-1 to M-3 pairs.
 - **Evidence:** Heap exhaustion at 10:26 and 26:10; more than 400 s; 204.7 to 308.8 s; readings
-  forced to stay parameters. (archive: agents-2026-09-05/tasks/archive/L3-32-T101; L3-32-T106;
-  archive: pod-2026-09-04/dev/LESSONS.md Rule 9.)
+  forced to stay parameters.
 
 ### X-10. A "cheaper" replacement built from sealed parts
 
@@ -4863,9 +5025,10 @@ them.
   pieces.
 - **Do:** Keep the expensive original behind one sealed equation alias.
 - **Limits:** Measured at one site.
+- **Example:** Not reproduced small; no example. The extensionality cost it cites is the pair of
+  C-18.
 - **Evidence:** 30 s to killed past 600 s, because its defining equation needed extensionality at
-  the very term (C-18). (archive: agents-2026-09-05/tasks/archive/R5A; archive:
-  pod-2026-09-04/dev/LESSONS.md P-i [A].)
+  the very term (C-18).
 
 ### X-11. Writing more types where inference already had the answer
 
@@ -4893,9 +5056,12 @@ them.
   next step (I-1).
 - **Do:** Change the statement or remove the comparison.
 - **Limits:** Sometimes no cure exists at the cap (P-6).
+- **Example:** The `with` examples of E-2 (depth 16, 2026-10-12). Making the scrutinee a variable
+  restructures the split without removing the normalization of the goal:
+  `Examples/E/E2Variable.agda` 6.04 s against 9.91 s for `E2Bad.agda`. Sealing the whole goal
+  removes it: `E2Sealed.agda` 0.86 s.
 - **Evidence:** No movement in each case (kills at about 20 s; walls; grinding past caps; 20 min at
-  9.4 GB). (archive: agents-2026-09-05/tasks/LJ-1-732; LJ-1-767-SPLIT; LJ-1-746;
-  LJ-1-728-SPLIT-SPLIT-SPLIT; LJ-1-165.)
+  9.4 GB).
 
 ### X-13. Trusting a measurement that measured something else
 
@@ -4906,10 +5072,10 @@ them.
   day; a stale profile denominator.
 - **Do:** One caliber, paired designs, in-situ bisection.
 - **Limits:** None recorded.
+- **Example:** A procedure; the warm figure of Q-8 (0.22 s for a module that takes 2.50 s cold) is
+  the commonest case.
 - **Evidence:** Gates that passed a 70x regression; walls that did not reproduce; projections off
-  3-5x; a 40x user-time inflation; a hidden band of 7.9-21.4 s modules. (archive:
-  pod-2026-09-04/scripts/measure/check-timing.py; archive:
-  agents-2026-09-05/tasks/archive/L3-31-IFIP; L3-32-T242.)
+  3-5x; a 40x user-time inflation; a hidden band of 7.9-21.4 s modules.
 
 ### X-14. Inferred diagnoses that measurement refuted
 
@@ -4920,12 +5086,18 @@ them.
   layers; the depth of a HIT presentation; "the cost is the recursion"; two agents editing one file;
   "the statement is expensive".
 - **Do:** Keep the measurement, kill the inference (Q-19).
-- **Limits:** Mechanism reasoning is still useful for predicting the sign of a change.
+- **Limits:** Mechanism reasoning is still useful for predicting the sign of a change. An
+  inference from matched profile totals is also an inferred diagnosis: the source development
+  split a 17.8 s unattributed residue into `OccursCheck` and `TypeSig` that way, and the examples
+  of A-9 refute it for signatures and for occurs checks inside definitions.
+- **Example:** The A-9 modules (2026-10-12): an occurs check in a definition's body is billed to
+  that definition (`Examples/A/A9Occurs.agda`, 249 ms of `Typing.OccursCheck` inside the definition
+  `solved`), the same check in a module application's argument to `Miscellaneous` (`A9Apply.agda`,
+  257 ms), and a conversion in a signature to its definition (`A9Good.agda`).
 - **Evidence:** The `refl` took 4 s; the numerals 1.51 s; an opacity arm refuted the fiber; the
   bisect refuted both structural guesses; the recursion attribution was wrong by about 500x (it was
   a spelling); the heap death was a stale interface; the statement cost was a body argument (82 ms
-  after lifting). (archive: agents-2026-09-05/tasks/LJ-1-165; LJ-1-347; LJ-1-281; LJ-1-287; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-RETROSPECTIVE; L3-32-T102.)
+  after lifting).
 
 ### X-15. Telescope and bundle edits without a measured mechanism
 
@@ -4935,15 +5107,17 @@ them.
   edits on a large module; removing a module application in favour of direct application.
 - **Do:** Fund only cures whose ceiling exceeds the band.
 - **Limits:** Paired, order-reversed designs can resolve smaller effects (Q-11).
+- **Example:** A procedure; the spreads of Q-11 (1.2 % median, 3.0 % and 5.8 % for the A-12 pair)
+  are the band against which a cure's ceiling is judged.
 - **Evidence:** 0.06-0.34 s inside a 1.5-1.7 s spread; "+8 s" inside an 8.2 s spread; 10 ms through
-  the application against 23 ms direct. (archive: agents-2026-09-05/tasks/archive/LJ-1-75; archive:
-  agents-2026-09-05/tasks/LJ-1-108; LJ-1-566.)
-
----
+  the application against 23 ms direct.
 
 ---
 
 ## Appendix A. Quick checklist
+
+Every rule named below has an Example field; `run.sh <rule ID>` in the example project runs its
+modules.
 
 Before writing a heavy module:
 
@@ -4998,63 +5172,65 @@ Process:
 ## Appendix B. Evidence summary
 
 Selected before and after figures. "Factor" is rounded to an order of magnitude where the "after"
-figure was a non-completion bound.
+figure was a non-completion bound. "Example" gives the times of the rule's bad and good example
+modules (2026-10-12) at the size stated in the rule; "not small" means that the example shows the
+pattern but not the cost, and "-" that the situation has no example of its own.
 
-| Rule | Situation | Before | After | Factor |
-| --- | --- | --- | --- | --- |
-| C-2 | Iterator against explicit chain at depth 4 | 495.23 s | 6.65 s | ~75x |
-| C-2 | Identity bridge between two spellings | 438,043 ms | 11 ms | ~40,000x |
-| C-1 | Formula identity under an evaluator | 29,415 ms | 59 ms | ~500x |
-| C-5 | Proof `refl` inline in type and body | 150,133 ms | 220 ms | ~680x |
-| C-4 | Module projection against direct application | killed 155 s | 1.74 s | ~100x |
-| C-3 | Abbreviated environment | 207 s | 2.84 s | ~70x |
-| C-9 | Expensive term at a concrete argument | 2,237 s | 1.5 s | ~1,500x |
-| C-9 | Level inlined at six sites | 144.55 s | 1.76 s | ~80x |
-| C-12 | Witness at depth 6 | killed 631 s | 59 s | >10x |
-| C-17 | Placement transform of a 651-node tree | 8 GB in 55 s | 25.6 s | wall to green |
-| C-19 | Union-based operation | >6 min, >30 GB | 7 s | >50x |
-| C-21 | Image construction against carving | 254.22 s | 1.73 s | ~150x |
-| C-23 | Decision welded into returned data | >1,200 s, 8.7 GB | ~1 s | >1,000x |
-| C-26 | Library round-trip isomorphism | 481.7 s | 2.1 s | ~230x |
-| S-1 | Numeral family and projections sealed | >600 s | 0.3 s | >2,000x |
-| S-2 | Certificate sealed | >600 s | 0.259 s | >2,300x |
-| S-3 | Built tree sealed | 376 s | 3.8 s | ~100x |
-| S-3 | Three formula builders read under satisfaction sealed | 38.55 s | 1.22 s | ~30x |
-| S-3 | Three builders in one witness tuple sealed (hot row) | 4,867 ms | 68 ms | ~70x |
-| S-5 | Well-order sealed with one read lemma | 99.78 s | 9.31 s | ~11x |
-| S-5 | Least-element search over opaque Σ carrier | 100.64 s | 1.14 s | ~90x |
-| S-6 | Read lemma restated at consumers' form | 939 s | 199 s | ~5x |
-| S-8 | Expensive import invoked once | 174.7 s | 89.3 s | ~2x |
-| S-9 | Four exposed layers sealed | 90.1 s | 43.9 s | ~2x |
-| E-1 | Trichotomy with inferred branch types | 693 s, 13 GB | 2 s | ~350x |
-| E-1 | Inline eliminator lambdas | >595 s | 27 ms | >22,000x |
-| E-4 | `with` destructuring of a record | 6 x 8 GB walls | 3 s | wall to green |
-| E-5 | Numeral split by clauses | 8 GB at 373.93 s | 1.64 s | wall to green |
-| E-8 | `PT.rec` payload inferred | >140 s | 2.1 s | >70x |
-| E-9 | Nested truncation eliminators | >400 s | 2 s | >200x |
-| I-1 | One implicit formula index | 74 min | 66-69 s | ~65x |
-| I-1 | Implicit index at a huge argument | 8 GB in 171 s | 4 s | wall to green |
-| R-1 | One heavy record field | 8 GB in 101 s | 1.04-1.14 s | wall to green |
-| R-1 | Twelve heavy fields to module parameters | 6 h | 20 s | ~1,000x |
-| R-4 | Data declared inside a parameterized module | 345.5 s | 1.4 s | ~250x |
-| M-2 | Generic restatement with source abstracted | 8 GB wall | 1.28 s | wall to green |
-| M-3 | Concrete body applications lifted into parameters | 374.3 s | 82 ms | ~4,500x |
-| M-4 | Walk as a function against as a module | >4 min | ~13 s | >18x |
-| M-5 | Data reached from another module | 221-225 s | 2.4 s | ~90x |
-| M-6 | 56 identical module applications to one (tree profile) | 149.59 s | 142.02 s | 1.05x |
-| M-11 | Telescope bundled into a record (DeadCode) | 13,018 ms | 95 ms | ~140x |
-| M-12 | Frame trimmed to used facts | 209.82 s | 122.45 s | 1.7x |
-| M-14 | Unconsumed section deleted | 150.2 s | 11.5 s | ~13x |
-| M-15 | Block moved to a new module | wall (860 s for part) | 465.59 s | wall to green |
-| P-1 | `cong` over a lambda at concrete types | >6 min per file | ~1.7 s | >200x |
-| P-3 | `ΣPathP` against an interval lambda | 160,042 ms | <10 ms | >16,000x |
-| P-4 | Path between propositions against two directions | 386 s | 1.9 s | ~200x |
-| P-8 | Computed path in a family against `J` | >570.93 s | 2.53 s | >200x |
-| P-11 | Inline injectivity against small lemmas | >11,034 s | 15.0 s | >700x |
-| H-2 | `-A64m -I0` dropped | 163.49 s | 133.69 s | 1.22x |
-| Q-15 | Slice sum against one cone build | 197.45 s | 151.11 s | 1.3x |
-| T-1 | Fresh worktree against cloned cache | 45.79 s | 1.58 s | ~30x |
-| T-3 | Prose edit at the prelude against at a leaf | 300.81 s | 16.38 s | ~18x |
+| Rule | Situation | Before | After | Factor | Example |
+| --- | --- | --- | --- | --- | --- |
+| C-2 | Iterator against explicit chain at depth 4 | 495.23 s | 6.65 s | ~75x | 9.67 s / 0.60 s (depth 3) |
+| C-2 | Identity bridge between two spellings | 438,043 ms | 11 ms | ~40,000x | - |
+| C-1 | Formula identity under an evaluator | 29,415 ms | 59 ms | ~500x | 2.99 s / 0.24 s |
+| C-5 | Proof `refl` inline in type and body | 150,133 ms | 220 ms | ~680x | 1.06 s / 0.46 s |
+| C-4 | Module projection against direct application | killed 155 s | 1.74 s | ~100x | not small |
+| C-3 | Abbreviated environment | 207 s | 2.84 s | ~70x | 5.37 s / 0.23 s |
+| C-9 | Expensive term at a concrete argument | 2,237 s | 1.5 s | ~1,500x | 3.20 s / 0.24 s |
+| C-9 | Level inlined at six sites | 144.55 s | 1.76 s | ~80x | - |
+| C-12 | Witness at depth 6 | killed 631 s | 59 s | >10x | 10.04 s / 0.59 s (depth 3) |
+| C-17 | Placement transform of a 651-node tree | 8 GB in 55 s | 25.6 s | wall to green | 1.44 s / 0.99 s |
+| C-19 | Union-based operation | >6 min, >30 GB | 7 s | >50x | not small |
+| C-21 | Image construction against carving | 254.22 s | 1.73 s | ~150x | not small |
+| C-23 | Decision welded into returned data | >1,200 s, 8.7 GB | ~1 s | >1,000x | 1.61 s / 0.23 s |
+| C-26 | Library round-trip isomorphism | 481.7 s | 2.1 s | ~230x | not small |
+| S-1 | Numeral family and projections sealed | >600 s | 0.3 s | >2,000x | 7.09 s / 0.25 s |
+| S-2 | Certificate sealed | >600 s | 0.259 s | >2,300x | 7.12 s / 0.24 s |
+| S-3 | Built tree sealed | 376 s | 3.8 s | ~100x | 1.88 s / 0.85 s |
+| S-3 | Three formula builders read under satisfaction sealed | 38.55 s | 1.22 s | ~30x | - |
+| S-3 | Three builders in one witness tuple sealed (hot row) | 4,867 ms | 68 ms | ~70x | - |
+| S-5 | Well-order sealed with one read lemma | 99.78 s | 9.31 s | ~11x | 4.01 s / 0.38 s |
+| S-5 | Least-element search over opaque Σ carrier | 100.64 s | 1.14 s | ~90x | - |
+| S-6 | Read lemma restated at consumers' form | 939 s | 199 s | ~5x | 7.15 s / 0.24 s |
+| S-8 | Expensive import invoked once | 174.7 s | 89.3 s | ~2x | 9.45 s / 2.53 s |
+| S-9 | Four exposed layers sealed | 90.1 s | 43.9 s | ~2x | 2.54 s / 0.40 s |
+| E-1 | Trichotomy with inferred branch types | 693 s, 13 GB | 2 s | ~350x | 7.03 s / 0.41 s |
+| E-1 | Inline eliminator lambdas | >595 s | 27 ms | >22,000x | - |
+| E-4 | `with` destructuring of a record | 6 x 8 GB walls | 3 s | wall to green | 8.33 s / 0.34 s |
+| E-5 | Numeral split by clauses | 8 GB at 373.93 s | 1.64 s | wall to green | not small |
+| E-8 | `PT.rec` payload inferred | >140 s | 2.1 s | >70x | not small |
+| E-9 | Nested truncation eliminators | >400 s | 2 s | >200x | not small |
+| I-1 | One implicit formula index | 74 min | 66-69 s | ~65x | 5.51 s / 0.26 s |
+| I-1 | Implicit index at a huge argument | 8 GB in 171 s | 4 s | wall to green | - |
+| R-1 | One heavy record field | 8 GB in 101 s | 1.04-1.14 s | wall to green | 2.08 s / 0.32 s |
+| R-1 | Twelve heavy fields to module parameters | 6 h | 20 s | ~1,000x | - |
+| R-4 | Data declared inside a parameterized module | 345.5 s | 1.4 s | ~250x | 2.12 s / 0.32 s |
+| M-2 | Generic restatement with source abstracted | 8 GB wall | 1.28 s | wall to green | 4.88 s / 0.35 s |
+| M-3 | Concrete body applications lifted into parameters | 374.3 s | 82 ms | ~4,500x | 8.16 s / 0.35 s |
+| M-4 | Walk as a function against as a module | >4 min | ~13 s | >18x | 4.93 s / 1.51 s |
+| M-5 | Data reached from another module | 221-225 s | 2.4 s | ~90x | 6.42 s / 0.33 s |
+| M-6 | 56 identical module applications to one (tree profile) | 149.59 s | 142.02 s | 1.05x | 0.42 s / 0.35 s |
+| M-11 | Telescope bundled into a record (DeadCode) | 13,018 ms | 95 ms | ~140x | 1.56 s / 0.62 s |
+| M-12 | Frame trimmed to used facts | 209.82 s | 122.45 s | 1.7x | 0.84 s / 0.38 s |
+| M-14 | Unconsumed section deleted | 150.2 s | 11.5 s | ~13x | 2.37 s / 0.34 s |
+| M-15 | Block moved to a new module | wall (860 s for part) | 465.59 s | wall to green | not small |
+| P-1 | `cong` over a lambda at concrete types | >6 min per file | ~1.7 s | >200x | 8.71 s / 0.73 s |
+| P-3 | `ΣPathP` against an interval lambda | 160,042 ms | <10 ms | >16,000x | 8.33 s / 0.73 s |
+| P-4 | Path between propositions against two directions | 386 s | 1.9 s | ~200x | not small |
+| P-8 | Computed path in a family against `J` | >570.93 s | 2.53 s | >200x | 3.53 s / 0.34 s |
+| P-11 | Inline injectivity against small lemmas | >11,034 s | 15.0 s | >700x | not small |
+| H-2 | `-A64m -I0` dropped | 163.49 s | 133.69 s | 1.22x | - |
+| Q-15 | Slice sum against one cone build | 197.45 s | 151.11 s | 1.3x | - |
+| T-1 | New checkout against cloned cache | 45.79 s | 1.58 s | ~30x | - |
+| T-3 | Prose edit at the prelude against at a leaf | 300.81 s | 16.38 s | ~18x | - |
 
 Orders of magnitude for orientation, from this codebase only: parameterized content about 0.01
 s/line; instantiation content 0.05-0.3 s/line; heavy constructions above 2 s/line. Within- series
@@ -5064,6 +5240,9 @@ noise 0.5-4 %; between-series about 13 %; day-to-day drift 7-11 %. Peak RSS at w
 ---
 
 ## Appendix C. Contradictions in the sources and how they are resolved here
+
+The first entries are contradictions within the source development's records. The last five are
+readings of the source development that the examples refined; each is resolved in the rule named.
 
 - **Profile overhead.** One memo: the profile clock runs about 1.6x wall. A ledger: profile to wall
   0.6-0.7. Back-to-back runs: about 1.0 (1,080.64 s plain, 1,074.29 s profiled). A later probe:
@@ -5102,3 +5281,31 @@ noise 0.5-4 %; between-series about 13 %; day-to-day drift 7-11 %. Peak RSS at w
   to folding a telescope into a record; the primary reports attribute it to lifting concrete indices
   into module parameters when the tree was built from defined functions. This handbook follows the
   primary reports (M-3, X-9).
+- **Unattributed profile time.** The source development split an unattributed residue of 17.8 s
+  into `OccursCheck` and `TypeSig` by matching the totals of a definitions and an internal profile.
+  In Agda 2.8.0 the profile kinds are exclusive, and every phase inside a definition's check, its
+  signature and its occurs checks included, is billed to that definition (`A9Good`, `A9Occurs`).
+  Resolution: the unattributed share is module telescopes, module-application arguments, the
+  positivity and termination passes, interface production and imports (A-9); matched totals are an
+  inference, not a measurement (Q-2, X-14).
+- **Opaque predicates and implicits.** I-6's mechanism says that an implicit does not solve through
+  an opaque proposition. `I6Opaque` shows that it does when the opaque predicate is applied at the
+  implicit's own spelling on both sides: the opaque name is stuck, so the unifier compares its
+  arguments (inferred). Resolution: the failure needs a defined predicate that reduces whatever its
+  argument, or a second spelling of the argument; give the implicit in both cases (I-6).
+- **Path lambdas.** P-1 and P-3 present the path lambda as the cure for `cong`, `subst` and
+  `ΣPathP` at heavy types. In the examples the cost of those combinators is the inference of their
+  implicit arguments: with the implicits given they cost nothing (`P1Implicit`, 0.32 s), while the
+  path lambda pays the eta comparison of its boundary (`P1Good`, `P3Good`, 0.73 s at depth 14).
+  Resolution: either form removes the inference; the path lambda is a cure, not the cheapest form
+  (P-1, P-3, I-3).
+- **Sealed copies across module applications.** The source development read that each seal is bound
+  to its own module application. Two applications at syntactically equal arguments give copies
+  that agree by `refl` at no cost (`M10Same`); at two spellings `refl` holds after a conversion of
+  the arguments (`M10Spelled`); only at two variables joined by a path does it fail (`M10Bad`).
+  Resolution: a sealed copy agrees with another exactly when their arguments do (M-10).
+- **`with` and seals.** S-15 (case 4) and E-4 say that a seal does not help when the cost is a
+  `with` abstraction. In Agda 2.8.0 the generalization step of `with` normalizes the whole goal,
+  whether or not it mentions the scrutinee and whether or not the scrutinee is a variable
+  (`E2Variable`). Resolution: a seal that leaves the heavy term visible in the goal does not help;
+  sealing the goal itself does (`E2Sealed`, E-2).

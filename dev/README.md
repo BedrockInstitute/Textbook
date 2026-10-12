@@ -21,11 +21,15 @@ rules, and update them when new evidence or new owner decisions arrive.
 
 - [cubical-agda-performance.md](cubical-agda-performance.md) is the Cubical Agda
   performance handbook. It covers typechecking time and memory, with measured
-  rules identified by stable IDs (for example S-1 or A-5).
+  rules identified by stable IDs (for example S-1 or A-5). It is independent of
+  the book's code: each rule points to a bad and a good module in its own
+  example project, [cubical-agda-performance/](cubical-agda-performance/README.md),
+  which depends only on the cubical library and has its own runner.
   - **Read it** before any Agda performance work, large refactor or new heavy
     module. Cite rule IDs in performance decisions and in delegation briefs.
   - **Update it** when a measurement confirms, refutes or refines a rule, and
-    record the new evidence with the rule.
+    record the new evidence with the rule. New evidence comes with an example in
+    the project, never with a reference to the book's modules.
 - [craft-base-classical-choice.md](craft-base-classical-choice.md) is the
   owner's prose-craft guide. Its Do and Don't lessons are distilled from the
   owner's own revisions of human-reviewed chapters.
