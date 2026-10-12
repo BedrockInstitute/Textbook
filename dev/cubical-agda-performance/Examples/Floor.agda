@@ -5,12 +5,17 @@
 module Examples.Floor where
 
 open import Cubical.Foundations.Prelude
+open import Cubical.Foundations.HLevels
+open import Cubical.Foundations.Structure
 open import Cubical.Data.Nat
 open import Cubical.Data.Nat.Order
 open import Cubical.Data.Sigma
 open import Cubical.Data.List
 open import Cubical.Data.Empty
 open import Cubical.Data.Unit
+open import Cubical.Data.Bool
+open import Cubical.Data.Sum
+open import Cubical.HITs.PropositionalTruncation
 open import Cubical.Induction.WellFounded
 open import Cubical.Relation.Nullary
 open import Examples.Common.Tree

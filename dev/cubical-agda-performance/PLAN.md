@@ -5,18 +5,19 @@ this example project. Delete it when every rule has been rewritten.
 
 ## State
 
-Rewritten with examples: the front matter, Part 0, Part 1 (A-1 to A-12), Part 2 (C-1 to C-30) and
-Part 3 (S-1 to S-16), 58 rules; I-7 and X-11 were reduced to pointers (decision 1 below). Every
-other rule still cites the unpublished archive (`archive: <path> <entry>`). The count
+Rewritten with examples: the front matter, Part 0, Part 1 (A-1 to A-12), Part 2 (C-1 to C-30),
+Part 3 (S-1 to S-16), Part 4 (E-1 to E-14) and Part 5 (I-1 to I-6), 78 rules; I-7 and X-11 were
+reduced to pointers (decision 1 below). Every other rule still cites the unpublished archive
+(`archive: <path> <entry>`). The count
 
 ```sh
 grep -cE '\b(L|V|FOL|Base)\.[A-Za-z]|src/|dev/resizing|\b[0-9a-f]{7,40}\b|archive:' \
   dev/cubical-agda-performance.md
 ```
 
-gives 252 (320 before batch 1), including one descriptive sentence in "Sources" that goes when the
-last citation goes. Some citations wrap onto a second line (`agents-2026-09-05/tasks/...` without
-`archive:`); remove the whole parenthesis.
+gives 220 (252 before batch 2, 320 before batch 1), including one descriptive sentence in
+"Sources" that goes when the last citation goes. Some citations wrap onto a second line
+(`agents-2026-09-05/tasks/...` without `archive:`); remove the whole parenthesis.
 
 ## Owner decisions applied (2026-10-12, batch 1)
 
@@ -100,6 +101,42 @@ From batch 1:
 - Holes and postulates stay out of the example sources; gut tests use `run.sh --gut` (Q-5, Q-6,
   Q-23). Agda writes no interface for a gutted module, so a gutted time omits the interface phases.
 
+From batch 2:
+
+- `with` (E-1, E-2, E-4). In Agda 2.8.0 the generalization step of `with` normalizes the whole
+  goal, whether or not the goal mentions the scrutinee and whether or not the scrutinee is a
+  variable: `E2Variable` (a `with` on a variable `Bool` at `Fam (full 16)`) took 6.04 s against
+  9.91 s for `E2Bad`. Sealing the whole goal stops it (`E2Sealed`, 0.86 s). S-15 case 4 ("the cost
+  is a `with` abstraction", a seal does not help) and E-4's "the seal alone inert" hold only for a
+  seal that leaves the heavy term visible in the goal; S-15 can take a one-line pointer to
+  `E2Sealed` in a later pass, and X-rules that cite `with` should use the E-2 wording.
+- Inversion (I-1, I-6, A-3). Inverting a constructor-headed evaluator or predicate against the
+  normal form of a second spelling grows about 4x per tree level in time and memory (`I1Bad`: 1.77,
+  5.51, 20.59 s at depths 10, 11, 12; a heap wall at depth 14 after 125 s; a `Fam`-valued predicate
+  ran past 180 s at 7.0 GB at depth 14). Neither wall was re-run (H-6). Depth 11 is the working
+  size.
+  `A3Bad` inverts `mirror` against `full 18` in 3 s: the steep growth needs a type-valued head.
+- Truncation (E-12). The library's `PT.rec` does not force the payload type; a definition by
+  clauses on `∣ x ∣₁` forces its weak head normal form (`E12Bad` against `E12Rec`). Only a payload
+  with an expensive weak head normal form costs: `Even (leaves (full n))` does, `Fam (full n)` does
+  not. Use this for E-10, E-11 and the HIT rules of Part 8 (P-11, P-12).
+- Library combinators (I-3, P-3). `ΣPathP` with its implicits inferred at `Fam (full 14)` costs
+  8.75 s; giving the family alone does not help (9.07 s), the endpoints alone help little (6.97 s),
+  both together cost 0.34 s. P-3's example can reuse `I3Bad` as its bad form.
+- Opaque predicates (I-6). An implicit passes through an opaque proposition-valued predicate applied
+  at the same spelling on both sides (`I6Opaque`), contrary to I-6's Why; a candidate for
+  Appendix C.
+- `let` patterns on records compile to projections (`E4Let` costs what `E4Good` costs).
+- Not reproduced small in Parts 4 and 5: E-5, E-8, E-9, E-13 (a lines lever) and E-14; E-10 (a
+  procedure) and E-11 have no pair. Partly: E-1 (its cost is the `with` of E-2; inline branches at a
+  goal fixed by the context are free, `E1Inline`), E-3 (time yes, memory flat), E-6 (the per-clause
+  cost is a conversion in each clause, not independent of the body), E-12 (the clause, not
+  `PT.rec`), I-2 and I-4 (fast failures, not the tens of seconds or the heap wall). Expected
+  failures: `E1Inferred`, `E7Bad`, `I1Blocked`, `I2Bad`, `I4Bad`, `I5Bad`, `I6Bad`.
+- No new `Examples/Common` module was needed: the truncation rules use local one-line families.
+  `Examples/Floor.agda` now also imports `HLevels`, `Structure`, `Data.Bool`, `Data.Sum` and the
+  propositional truncation.
+
 ## Design of the shared HIT engine (`Examples/Common/Hierarchy.agda`)
 
 Used by C-2, C-10, C-12, C-14 and C-19 to C-21; designed once for P-12 and any later rule about
@@ -131,37 +168,6 @@ source development. Small: whether the cost difference can be reproduced small (
 example compiles but shows no cost; fail = the bad form is a type error, `-- EXPECT: fail`; proc =
 a procedure or measurement rule, demonstrated with the runner or with existing examples, no pair).
 Work: S under 30 min, M 30 to 90 min, L over 90 min, including runs and the rule text.
-
-### Part 4. Case analysis, `with`, eliminators, helpers and truncation
-
-| Rule | Refs | Other | Example idea | Small | Work |
-| --- | --- | --- | --- | --- | --- |
-| E-1 | 3 | "chapter" | Eliminator branches inferred against the heavy goal vs named branches with written types | yes | M |
-| E-2 | 3 | | `with` over a goal that mentions `Fam (full n)` against a helper taking the decision | yes | M |
-| E-3 | 1 | "chapter" | `with` on the S-5 well-founded function's result against the sealed function and an equation | yes | M |
-| E-4 | 1 | | `let (a , b) = p` against projections, at a heavy pair type | pattern | S |
-| E-5 | 2 | | Pattern clauses on a numeral index whose later argument type computes on it vs `ℕ.elim` | pattern | M |
-| E-6 | 1 | "chapter" | Two-indexed clause grid with a heavy codomain against a tag and a cheap view | pattern | M |
-| E-7 | 1 | | Two pattern-matching copies compared by `refl` (`EXPECT: fail`) against splitting to constructors | fail | S |
-| E-8 | 1 | | `PT.rec` with an inferred payload type against a written one | pattern | S |
-| E-9 | 2 | | Double truncation against one level with an untruncated control | pattern | M |
-| E-10 | 1 | | Ladder of inductions times truncation eliminations, timed per rung | proc | L |
-| E-11 | 1 | | Packed Σ tuple under `PT.rec` binders with a real first factor | pattern | L |
-| E-12 | 1 | | `PT.rec` at `∥ Fam (full n) ∥₁` against a sealed antecedent | yes | M |
-| E-13 | 1 | | Each consumer eliminating a truncation against one elimination in the supplier | pattern | S |
-| E-14 | 2 | | Parts-input against bundled-input signatures with several callers, whole-file times | pattern | M |
-
-### Part 5. Implicit arguments, metavariables and universe levels
-
-| Rule | Refs | Other | Example idea | Small | Work |
-| --- | --- | --- | --- | --- | --- |
-| I-1 | 2 | | Reuse the A-3 engine with an evaluator head (`⟦ ?φ ⟧ ρ`) | yes | S |
-| I-2 | 2 | | Combinator over hProp records with unsolved implicits against one over carrier types | pattern | M |
-| I-3 | 1 | | `ΣPathP` without its family arguments at a heavy type against with them | pattern | S |
-| I-4 | 4 | | Level-polymorphic module opened unapplied (`EXPECT: fail` on unsolved level metas) against pinned | fail | M |
-| I-5 | 1 | | Hypothesis with ignored implicits passed to a module, eta-expanded or not | pattern | S |
-| I-6 | 1 | | Auxiliary proof through an opaque predicate with implicits left to inference against spelled | pattern | M |
-| I-7 | 0 | | Done in batch 1 (merge): reduced to the meta half, points to C-7; no example of its own | done | - |
 
 ### Part 6. Records, data types and Σ
 
@@ -347,19 +353,19 @@ their evidence only and say so in their Example field.
 
 ## Estimate and next batches
 
-135 rules remain, by the Work column 80 S, 48 M and 7 L: at the pilot's rates (0.3 h, 1 h, 2 h)
-about 24 + 48 + 14 = 86 hours of agent time. The Agda runs of batch 1 (62 modules of Part 2, a
-`--repeat 2` sweep, and the A-9 profiles) took under half an hour, so runs are not the bottleneck.
+115 rules remain, by the Work column 73 S, 37 M and 5 L: at the pilot's rates (0.3 h, 1 h, 2 h)
+about 22 + 37 + 10 = 69 hours of agent time. The Agda runs of batch 2 (49 modules, their trials,
+two `--repeat 2` sweeps and two walls) took under half an hour, as in batch 1, so runs are not the
+bottleneck; the trials that find a reproducing form are.
 
 Proposed order:
 
-1. **Batch 2: Parts 4 and 5 (E-1 to E-14, I-1 to I-6).** 20 rules, most with small examples on the
-   existing engines (E-1, E-2, E-12 on `Fam (full n)`; E-3 on the S-5 engine; I-1 on the A-3
-   engine). E-7 is an expected failure. The truncation rules (E-8 to E-13) need a small
-   `∥_∥₁`-valued family; add it to `Examples/Common` only if two rules share it.
-2. **Batch 3: Parts 6 and 8 (R-1 to R-5, P-1 to P-12).** R-1 has the pilot's example idea; P-12
-   uses the HIT engine; P-1 to P-10 need transports at `Fam (full n)`.
-3. **Batch 4: Parts 7 and 9 (M-1 to M-19, W-1 to W-3).** Mostly the `Kit` engine; M-11 and M-12
+1. **Batch 3 (next): Parts 6 and 8 (R-1 to R-5, P-1 to P-12).** 17 rules. R-1 has the pilot's
+   example idea; P-12 uses the HIT engine and the `with` finding of batch 2 (a `with` normalizes
+   its goal); P-1 to P-10 need transports at `Fam (full n)`; P-3 can start from `I3Bad`. `Fam` is
+   now defined locally in 19 examples; if Part 8 needs it in more than two further rules, move it
+   into `Examples/Common/Tree.agda` (and update its importers) rather than adding a module.
+2. **Batch 4: Parts 7 and 9 (M-1 to M-19, W-1 to W-3).** Mostly the `Kit` engine; M-11 and M-12
    take the corrected A-9 wording.
-4. **Batch 5: Parts 10 to 13 and the appendices.** Mostly procedures; the runner now implements
+3. **Batch 5: Parts 10 to 13 and the appendices.** Mostly procedures; the runner now implements
    H-2, Q-11, Q-12, Q-13 and the gut tests of Q-5, Q-6 and Q-23.

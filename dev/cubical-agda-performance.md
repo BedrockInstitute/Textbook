@@ -35,7 +35,7 @@ A rule rests on two kinds of figures:
   kind and size of the code involved. The development's records are not published, and its module
   names, paths and revisions are not cited.
 
-Rules in the parts that do not have examples yet (Parts 4 to 13) still cite the record of
+Rules in the parts that do not have examples yet (Parts 6 to 13) still cite the record of
 each figure in the form `archive: <path> <entry>`. The citations show that each figure has a
 recorded source; the archive itself is not published.
 
@@ -1797,6 +1797,15 @@ replaces that conversion by a transport along `full≡full′`.
 
 ## Part 4. Case analysis, `with`, eliminators, helpers and truncation
 
+The rules of this part concern the places where Agda abstracts, infers or splits: `with`, inline
+branches, pattern-matching clauses and truncation eliminators. Most of their examples reuse the
+engines of the earlier parts: the family `Fam` of A-6, which computes a product with one factor per
+leaf of a tree, the two tree spellings of `Examples/Common/Tree.agda`, and the well-founded function
+of S-5. One mechanism recurs: in Agda 2.8.0 the generalization step of `with` normalizes the goal,
+whether or not the goal mentions the scrutinee, so a goal that names `Fam (full n)` costs what its
+normal form costs. The times of this part are medians of two order-reversed runs
+(`run.sh --repeat 2 E`), with spreads of at most 9.8 %.
+
 ### E-1. Give every branch of a case split or eliminator a name and a written type
 
 - **Rule:** Write each branch of a case split, `Sum.rec`, `PT.rec`, `PT.map` or custom eliminator as
@@ -1831,17 +1840,27 @@ replaces that conversion by a transport along `full≡full′`.
   Explicit `PT.rec` motives on consumer-side destructures were slightly slower (59.2-59.8 s against
   57.4 s): writing types cures unsolved metas, it is not a general speedup. Writing a type that is a
   second spelling hurts (C-7, I-7). Pinning implicits was not required at one site. A "textbook"
-  seal applied first was not the cure (one rewrite and three wall events).
+  seal applied first was not the cure (one rewrite and three wall events). In the example, inline
+  branches passed to a non-dependent eliminator at a goal that the context fixes cost nothing, so
+  the long inference of the evidence is not reproduced small.
+- **Example:** Depth 16, 2026-10-12:
+  - `Examples/E/E1Bad.agda` splits on a decision `dec (full size)` with `with` and inline branches,
+    at the goal `G (dec (full size)) (full size)`: 7.03 s and 1,943 MB.
+  - `E1Good.agda` writes each branch as a named function with its conclusion type and passes both to
+    `Sum.elim` with its motive written out: 0.41 s and 190 MB.
+
+  The bad form pays the with-abstraction of E-2, which normalizes the goal and the tree inside it.
+  `E1Inferred.agda` passes inline branches to `Sum.elim` and leaves the motive to inference; it is
+  an expected failure (`UnsolvedMetaVariables`, exit 42, 0.41 s). `E1Inline.agda` passes inline
+  branches to the non-dependent `Sum.rec` at a goal fixed by the context: 0.41 s.
 - **Evidence:** A trichotomy split concluding in a membership proposition: 693 s and 13 GB to 2 s
   (45x). Two inline lambdas at an eliminator: more than 595 s to 12-27 ms (29 lines, at least
-  22,000x). Six 180 s timeouts in one chapter, one cause; probe pair 1.8 s against more than 180 s;
-  fixed chapter 9.5 s for 1,347 lines. More than 3 min inferred against 2 s written; about 340 s to
-  2.07 s cold. Nested `Sum.rec` more than 600 s against 0.94 s for a typed `go`. A witness composed
-  inline under a pattern lambda: more than 90 s at 7.7 GB, immediate when stated alone. A split into
-  an evaluator 300 s against 3.46 s. A source project kept 53 % of its lines in `where` blocks with
-  per-branch helpers. (archive: pod-2026-09-04/dev/LESSONS.md Rule 10, I-5, P-i [C]; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T143; K3; LJ-1-85; archive:
-  agents-2026-09-05/tasks/LJ-1-544; archive: src/2026-08-09-rud-route source comments.)
+  22,000x). Six 180 s timeouts in one module, one cause; probe pair 1.8 s against more than 180 s;
+  the fixed module 9.5 s for 1,347 lines. More than 3 min inferred against 2 s written; about 340 s
+  to 2.07 s cold. Nested `Sum.rec` more than 600 s against 0.94 s for a typed `go`. A witness
+  composed inline under a pattern lambda: more than 90 s at 7.7 GB, immediate when stated alone. A
+  split into an evaluator 300 s against 3.46 s. A predecessor project kept 53 % of its lines in
+  `where` blocks with per-branch helpers.
 
 ### E-2. Do not `with`-abstract over a heavy goal; pass the decision as an argument
 
@@ -1865,16 +1884,27 @@ replaces that conversion by a transport along `full≡full′`.
   ```
   Or use `Sum.rec`, or take the function as a hypothesis. Never put `with` inside nested `where`
   closures; hoist sub-proofs under a split pattern into named top-level helpers.
-- **Limits:** A `with` on a VARIABLE is instant. Measured per site; it does not transfer as a
-  general claim about decision procedures.
+- **Limits:** Measured per site; it does not transfer as a general claim about decision procedures.
+  A `with` on a VARIABLE is cheap only when the goal is light: in the example the goal is normalized
+  whether or not it mentions the scrutinee, so a `with` on a variable at the heavy goal still pays
+  most of the cost. A seal that leaves the heavy term visible in the goal does not stop the
+  abstraction; sealing the goal as one opaque name does (both in the example).
+- **Example:** Depth 16, 2026-10-12:
+  - `Examples/E/E2Bad.agda` splits with `with dec (full size)` at the goal `Fam (full size)`, which
+    does not mention the decision: 9.91 s and 2,622 MB.
+  - `E2Good.agda` passes the decision to a helper `go : Bool → Fam (full size)`: 0.57 s and 213 MB.
+  - `E2Variable.agda` splits with `with b` on a variable `b : Bool` at the same goal: 6.04 s
+    and 932 MB.
+  - `E2Sealed.agda` is the bad form with the goal sealed as an opaque `Goal`: 0.86 s and 352 MB.
+
+  Single runs of the bad pair: depth 14 2.72 s against 0.54 s; depth 18 43.5 s at 7.3 GB, near the
+  heap cap.
 - **Evidence:** `with` over two excluded-middle decisions: four walls at 8 GB (2:34-2:38) against
   1.55 s as clauses. Three walls (246-259 s) against 2 s with a helper. Three walls at 4 GB (63-67
   s) against 3.5 s at 769 MB. Twelve `with`s over an opaque tower killed at 1.91 GB (2 GB cap)
   against 2.17 s at 366 MB with projection helpers. Two `with`s in nested `where`: exit 251 at 56.29
   s / 2,436 MB against green at 707 MB. A `with` on a member-typed variable hung against 2.3 s for
-  the same shape at the plain carrier. One two-way split more than 300 s against 2.4 s. (archive:
-  agents-2026-09-05/tasks/LJ-1-392; LJ-1-305; LJ-1-596; LJ-1-317; LJ-1-629; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T71; archive: src/2026-08-09-rud-route source comments.)
+  the same shape at the plain carrier. One two-way split more than 300 s against 2.4 s.
 
 ### E-3. Never case on a transparent search result
 
@@ -1889,11 +1919,17 @@ replaces that conversion by a transport along `full≡full′`.
   alias of the search and read it through a spec lemma, after which even `with` on the sealed key
   checks; (3) eliminate the truncated search into a proposition-valued goal and never case on it.
 - **Limits:** Other shapes once recorded as walls (a concrete fiber, a telescope over a concrete
-  presentation) did not reproduce once implicits were pinned (0.84-1.85 s).
+  presentation) did not reproduce once implicits were pinned (0.84-1.85 s). In the example the time
+  grows with the search but the memory stays flat, so the climbing RSS of the evidence is not
+  reproduced small.
+- **Example:** In `Examples/E/E3Bad.agda` a definition splits with `with f size` on the result of
+  the transparent well-founded function of S-5, at the goal `P (f size)`; its branches are trivial.
+  In `E3Good.agda` a named helper `go : (t : Tree) → f size ≡ t → P (f size)` cases on its variable
+  and is applied to `f size` and `refl` (cure 1). Size 12: 10.41 s against 0.42 s (2026-10-12). At
+  size 8 the pair took 0.74 s against 0.42 s (single runs).
 - **Evidence:** Aborted at 60-150 s with RSS 6.4 to 10.5 GB; cures 0.91 s (307 MB), 0.93 s and 0.96
-  s; whole probe 2.11 s at 420 MB. Sealing a search alias took a chapter from a 5-minute hang to 2.5
-  s. A trichotomy over a transparent order ran over 25 min. (archive:
-  agents-2026-09-05/tasks/archive/L3-32-T22; L3-32-T19; L3-32-T24; L3-32-T40.)
+  s; whole probe 2.11 s at 420 MB. Sealing a search alias took a module from a 5-minute hang to 2.5
+  s. A trichotomy over a transparent order ran over 25 min.
 
 ### E-4. Take record and Σ components by projection, not by `with` or `let` patterns
 
@@ -1906,10 +1942,17 @@ replaces that conversion by a transport along `full≡full′`.
 - **Detect:** Repeated 8 GB exhaustions on a destructuring `with`.
 - **Do:** Projections and projection-driven helpers, so goal types stay definitional and proofs can
   be direct path lambdas.
-- **Limits:** The mechanism is from the manual; cures measured at two sites.
+- **Limits:** The mechanism is from the manual; cures measured at two sites. Agda translates a `let`
+  pattern on a record type into projections, so a plain `let` destructuring costs what projections
+  cost (example); the `let` trouble of the evidence appeared in definitional-equality checks and is
+  not reproduced small. "A seal does not help" holds for the seal tried at the measured site: in the
+  examples of E-2, sealing the whole goal did stop the normalization.
+- **Example:** In `Examples/E/E4Bad.agda` the pair `g (full size)`, of type
+  `Fam (full size) × Fam (full size)`, is destructured with `with g (full size)` and the pattern
+  `(a , b)`; `E4Good.agda` reads `fst (g (full size))`. Depth 16: 8.33 s and 2,418 MB against 0.34 s and 189 MB (2026-10-12).
+  `E4Let.agda` destructures with `let (a , b) = g (full size) in a`: 0.34 s.
 - **Evidence:** Six 8 GB exhaustions at 305-315 s each (about 31 min of budget) to 3 s; the seal
-  alone inert. (archive: pod-2026-09-04/dev/LESSONS.md C-51, C-9; archive:
-  agents-2026-09-05/tasks/LJ-1-314; LJ-1-729.)
+  alone inert.
 
 ### E-5. Split on a numeral index with the library eliminator when the type computes on it
 
@@ -1929,12 +1972,16 @@ replaces that conversion by a transport along `full≡full′`.
   Try this before bisecting the mathematics.
 - **Limits:** Measured for one index type and one value type. A fourteen-fold unfold written as
   numeral splits elsewhere did not wall.
+- **Example:** `Examples/E/E5Bad.agda` splits `f : (k : ℕ) (x : Pres (# k)) → Q k x` into two
+  clauses over the HIT numerals of `Examples/Common/Hierarchy.agda`; `E5Good.agda` defines it by
+  `ℕ.elim` with an explicit motive. 0.65 s against 0.64 s (2026-10-12): not reproduced small. With
+  hypotheses as clause bodies, the `suc m` clause unfolds `# (suc m)` by one step at a variable; the
+  wall of the evidence came with real clause bodies about numerals (inferred).
 - **Evidence:** Five one-variable controls: zero clause alone 1.51 s; full imports 1.70 s; both
   clauses without a split 1.73 s; plus a dispatcher: 8 GB exhausted at 373.93 s (382.95 s on another
   machine); clauses inlined into the split 406.01 s; the eliminator 1.64 s (0.69 s on another run,
   factor about 500). Four earlier runs died at 160-400 s; three proof routes all walled because the
-  split was the cost; a carried-forward diagnosis wrongly blamed concrete numerals. (archive:
-  pod-2026-09-04/dev/LESSONS.md C-58; archive: agents-2026-09-05/tasks/LJ-1-347; LJ-1-352.)
+  split was the cost; a carried-forward diagnosis wrongly blamed concrete numerals.
 
 ### E-6. Keep clause grids small and their codomains cheap
 
@@ -1943,13 +1990,20 @@ replaces that conversion by a transport along `full≡full′`.
   an n-way disjunction over ℕ with no truncation nested deeper than one.
 - **Why:** A coverage grid whose every clause carries a huge goal type pays a fixed per-clause cost
   regardless of the body.
-- **Detect:** Many-way case analyses dominate a chapter.
+- **Detect:** Many-way case analyses dominate a module.
 - **Do:** Dispatch with explicit arguments (never `with`).
 - **Limits:** The grid-dispatcher timing was inherited from an earlier project. The fold over ℕ was
-  a lines result (188 against 354 lines), not seconds.
+  a lines result (188 against 354 lines), not seconds. A per-clause cost paid regardless of the body
+  is not reproduced small: a 36-clause grid whose bodies already have the codomain's spelling cost
+  nothing at `Fam (full 16)` (0.34 s, a trial not kept). The example's per-clause cost is a
+  conversion in each clause.
+- **Example:** In `Examples/E/E6Bad.agda` a grid `Six → Six → P (full size)` has 36 clauses, each
+  returning a value stated at `P (full′ size)`, so each clause pays a conversion against the heavy
+  codomain. `E6Good.agda` dispatches the 36 cases into a two-constructor view with a cheap codomain
+  and maps the view to the heavy goal with a two-clause function. Depth 14: 5.79 s against 0.56 s
+  (2026-10-12): 36 conversions against two.
 - **Evidence:** 96 to 12, 144 to 12, 150-200 to 21 cases; 132 off-diagonal cases never written. Grid
-  dispatcher 486 s to 120 s (imported). (archive: pod-2026-09-04/dev/LESSONS.md Rule 3, P-i [C'],
-  D-20.)
+  dispatcher 486 s to 120 s (imported).
 
 ### E-7. Pattern-matching definitions are generative; do not expect two copies to convert
 
@@ -1962,7 +2016,11 @@ replaces that conversion by a transport along `full≡full′`.
 - **Do:** Split to constructors; ask the library to export needed helpers at top level; give `where`
   helpers types; hoist a `where` under a split pattern to a named top-level helper.
 - **Limits:** Correctness rather than time: the failures were fast (1.45-1.48 s, 280 MB).
-- **Evidence:** (archive: agents-2026-09-05/tasks/LJ-1-710; LJ-1-735; LJ-1-753.)
+- **Example:** `Examples/E/E7Bad.agda` is an expected failure: `swap`, defined by clauses, and
+  `swap′`, the identical pattern lambda, compared by `refl` at a variable, fail with `UnequalTerms`
+  (exit 42, 0.26 s). `E7Good.agda` splits the argument into constructors and proves the same
+  equation by two `refl` clauses: 0.24 s (2026-10-12).
+- **Evidence:** The fast failures in Limits (1.45-1.48 s, 280 MB).
 
 ### E-8. Name the payload type of every truncation eliminator
 
@@ -1974,10 +2032,14 @@ replaces that conversion by a transport along `full≡full′`.
   s.
 - **Do:** `PT.rec isPropGoal (λ (x : Payload) → …)`. Write out environments the elaborator cannot
   infer (naming one environment removed six unsolved metas).
-- **Limits:** See E-1 on writing types that are second spellings.
+- **Limits:** See E-1 on writing types that are second spellings. When the eliminated truncation and
+  the goal are known, Agda reads the payload type off the truncation's type and solves nothing
+  against a large term (inferred), so the example shows no cost.
+- **Example:** `Examples/E/E8Bad.agda` eliminates `∥ Fam (full size) ∥₁` with `PT.rec` and an
+  unannotated lambda; `E8Good.agda` passes a named helper with the payload type written. Depth 16:
+  0.53 s against 0.54 s (2026-10-12): not reproduced small.
 - **Evidence:** More than 140 s (killed) against 2.1 s for the same two lines; more than 2 min
-  against 2 s. (archive: pod-2026-09-04/dev/LESSONS.md Rule 8; archive: src/2026-08-09-rud-route
-  source comments.)
+  against 2 s.
 
 ### E-9. Structure truncated eliminations: untruncated control first, one level, no double truncation
 
@@ -1998,11 +2060,14 @@ replaces that conversion by a transport along `full≡full′`.
 - **Limits:** Nesting is not the cost by itself: a sibling file nesting the same two eliminators
   with the step as a hypothesis took 2 s. Look at what the eliminator forces. An eliminator with
   `PT.rec (snd _)` left unsolved metas under `opaque`.
+- **Example:** `Examples/E/E9Bad.agda` eliminates a doubly truncated disjunction `∥ ∥ A ⊎ B ∥₁ ∥₁`
+  with nested `PT.rec`s; `E9Good.agda` writes the untruncated control `Sum.rec f g` first and
+  eliminates one level with it. 0.50 s against 0.52 s (2026-10-12). The pair shows the structure; as
+  the Limits say, nesting with hypotheses as steps costs nothing, so the cost is not reproduced
+  small.
 - **Evidence:** A nested `PT.map` inside `PT.rec` interrupted at 400 s (another shape more than 600
   s) against 2 s untruncated (200x); a four-band assembly 1.711 s. Three ~10 s checks lost to double
-  truncation. (archive: pod-2026-09-04/dev/LESSONS.md C-56, I-6, C-54; archive:
-  agents-2026-09-05/tasks/LJ-1-332; LJ-1-333; LJ-1-337; archive:
-  agents-2026-09-05/tasks/archive/R2C; R1A.)
+  truncation.
 
 ### E-10. Predict cost from inductions times truncation eliminations, not from term size
 
@@ -2016,10 +2081,12 @@ replaces that conversion by a transport along `full≡full′`.
   form when every consumer goal is a proposition.
 - **Limits:** When the consumer's goal is data (a function), truncation does not help and the wall
   returns; measure whether the goal really is data before building an untruncation.
+- **Example:** No pair; the rule is a counting heuristic. The examples show its data half: `A1Good`
+  applies a lemma to a tree with 2^20 leaves in 0.23 s, and in `E12Bad` one elimination clause
+  carries the whole cost of its module.
 - **Evidence:** A recursion carrying about 8,830 constructor nodes: 1.34 s against 1.33 s without
   it; the shipped instance's 12.7 s was 25 lines of uniqueness proofs. 60 % of a 21.7 s probe sat in
-  two truncation branches. (archive: pod-2026-09-04/dev/LESSONS.md R-27; archive:
-  dev/JOURNAL-archived.md.)
+  two truncation branches.
 
 ### E-11. A packed Σ tuple under truncation binders walls when a real first factor meets another real component
 
@@ -2036,9 +2103,11 @@ replaces that conversion by a transport along `full≡full′`.
   projections) also walled. A green can be vacuous when `squash₁` meets a motive that unfolds to a
   truncation: add non-vacuity controls (Q-21). Changing the obligation's type is a design decision,
   not a cure.
+- **Example:** No pair; not reproduced small. The law was measured on obligations over HIT
+  membership structures, and its mechanism is inferred; building such an obligation on the HIT
+  engine (`Examples/Common/Hierarchy.agda`) and its hole grid is left open.
 - **Evidence:** Full term: 1,800 s cap at 4.64 GB (under `-M4g`); first factor holed 215 s; only the
   first factor real 112 s (floor 110.5 s); any pair walled. Reshaped obligation 210.63 s at 1.87 GB.
-  (archive: agents-2026-09-05/tasks/LJ-1-767; LJ-1-767-SPLIT; LJ-1-767-SPLIT-SPLIT.)
 
 ### E-12. Do not make a huge normal form the type of an eliminated truncation
 
@@ -2050,10 +2119,18 @@ replaces that conversion by a transport along `full≡full′`.
   splitting lambdas do not move it.
 - **Do:** Restate so the antecedent is a variable or a sealed name.
 - **Limits:** The true cost was unknown because a machine watchdog killed every run at about 20 s
-  (H-15).
+  (H-15). In the example the forcing comes from a clause that matches `∣ x ∣₁`, not from applying
+  the library's `PT.rec`. Only a payload whose weak head normal form is expensive costs: a payload
+  `Fam (full 16)`, whose weak head normal form is one product, cost nothing under either form
+  (trials, not kept).
+- **Example:** In `Examples/E/E12Bad.agda` a function on `∥ Ante ∥₁` is defined by the two clauses
+  of the truncation, where `Ante = Even (leaves (full size))` is the parity of the leaf count, a
+  unary number, so its weak head normal form needs the whole count. `E12Good.agda` seals `Ante`.
+  Depth 18: 5.19 s and 380 MB against 0.53 s and 209 MB (2026-10-12); at depth 16 the pair took
+  1.63 s against 0.50 s (single runs). `E12Rec.agda` eliminates the same transparent `Ante` with
+  `PT.rec`: 0.53 s.
 - **Evidence:** Floor 3.18 s; each synonym 3.2-4.2 s; signature with the body holed 3.44 s; the body
-  with the elimination clause holed still killed at 16.6 s. (archive:
-  agents-2026-09-05/tasks/LJ-1-732.)
+  with the elimination clause holed still killed at 16.6 s.
 
 ### E-13. Eliminate a truncation once, in the supplier, when the conclusion ignores the witness
 
@@ -2066,8 +2143,11 @@ replaces that conversion by a transport along `full≡full′`.
 - **Limits:** Only when the conclusion is a proposition independent of the witness. A lines lever,
   not measured in seconds. Note A-8: adding such a conjunct to many telescope TYPES raised
   deserialization time.
-- **Evidence:** Eleven consumer sites became one-token edits, about 22 lines saved. (archive:
-  agents-2026-09-05/tasks/LJ-1-173.)
+- **Example:** In `Examples/E/E13Bad.agda` the supplier's hypothesis takes the untruncated witness,
+  and six consumers each eliminate the truncation with `PT.rec`; in `E13Good.agda` the hypothesis
+  takes the truncation and each consumer is the hypothesis itself. 0.54 s against 0.53 s
+  (2026-10-12): a lines lever (six eliminations against none), not a time lever at this size.
+- **Evidence:** Eleven consumer sites became one-token edits, about 22 lines saved.
 
 ### E-14. Measure the whole file when choosing between parts-input and bundled-input signatures
 
@@ -2079,12 +2159,24 @@ replaces that conversion by a transport along `full≡full′`.
 - **Do:** Keep the bundled (truncated-input) form when there are several consumers; use parts input
   at single-caller sites.
 - **Limits:** Measured at sites with two and four callers.
-- **Evidence:** The whole-file effect was negative and the change was reverted. (archive:
-  src-2026-09-05 source comments; archive: agents-2026-09-05/tasks/archive/LJ-1-34.)
+- **Example:** In `Examples/E/E14Bad.agda` a lemma takes the index and the equation as parts, and
+  four callers at concrete trees destructure a truncated bundle before the call; in `E14Good.agda`
+  the lemma takes the bundle and eliminates it once. 0.53 s against 0.53 s (2026-10-12): not
+  reproduced small. The pair shows the two signatures; the bounded semantics that made each
+  destructuring expensive in the evidence is absent.
+- **Evidence:** The whole-file effect was negative and the change was reverted.
 
 ---
 
 ## Part 5. Implicit arguments, metavariables and universe levels
+
+These rules concern what the unifier must solve. Their examples use the engine of A-3 (a
+constructor-headed function inverted against a concrete term), the evaluator of
+`Examples/Common/Formula.agda` and the family `Fam` of A-6. Several bad forms are expected failures:
+the metavariable is never solved, and Agda says so quickly. Where the unifier can make progress, by
+inverting a constructor-headed function or by solving the implicit arguments of a library
+combinator, it normalizes, and its cost grows much faster than the term. The times of this part are
+medians of two order-reversed runs (`run.sh --repeat 2 I`), with spreads of at most 7.7 %.
 
 ### I-1. Pass implicit indices explicitly when a lemma meets a large concrete argument
 
@@ -2106,7 +2198,21 @@ replaces that conversion by a transport along `full≡full′`.
   without. A prophylactic application that never meets a wall proves nothing. Some of these are
   correctness failures (unsolved metas) rather than slowness. Explicit indices cost lines (186
   against 90 estimated). Implicits of a lemma reached through an unfolded Σ instead of the named
-  structure cannot be inverted.
+  structure cannot be inverted. An evaluator whose clauses are headed by type constructors is
+  inverted, at a cost that grows about 4x per level of the tree (example); one whose atom clause is
+  headed by a variable environment is not inverted, and the constraint blocks at once.
+- **Example:** Depth 11, 2026-10-12:
+  - In `Examples/I/I1Bad.agda` the lemma `{φ : Form} → ⟦ φ ⟧₀ → B` is applied, with its index left
+    implicit, to an argument of type `Spec₀ size`, a second spelling of `⟦ conj size ⟧₀`. The
+    evaluator `⟦_⟧₀` (that of `Formula.agda` at a fixed atom family) is constructor-headed, so the
+    unifier inverts it against the normal form of `Spec₀ size`: 5.51 s and 1,220 MB.
+  - In `I1Good.agda` the argument is stated at `⟦ conj size ⟧₀` and the index is passed explicitly:
+    0.26 s and 174 MB.
+  - `I1Blocked.agda` is an expected failure with `Formula.agda`'s own evaluator at a variable
+    environment: the constraint is blocked on the index (`UnsolvedConstraints`, exit 42, 0.24 s).
+
+  Single runs of the bad form: 1.77 s at depth 10, 20.59 s and 4.5 GB at depth 12; at depth 14 it
+  exhausted the 8 GB heap after 125 s (not re-run, H-6).
 - **Evidence:** An absurd clause with implicits left: 252 s and unsolved metas, against a 3.5 s
   module. An introduction helper 84.7 s to 1.2 s. One implicit formula index 74 min to 66-69 s. One
   map lemma applied at a huge concrete tree: 8 GB in 171 s, against 4 s with `{φ = t}`. One implicit
@@ -2116,9 +2222,7 @@ replaces that conversion by a transport along `full≡full′`.
   indices and fifteen named tails. 195 lines at 1.7 s cold with explicit trees and per-case named
   functions. An explicit arity dissolved a reverse-direction hang that had run past 180 s in several
   formulations; one implicit form left metas where the explicit form checked in 1.1 s (found by an
-  hour-long bisect). (archive: pod-2026-09-04/dev/LESSONS.md P-a, Rule 12, I-1; archive:
-  agents-2026-09-05/tasks/LJ-1-165; LJ-1-582; LJ-1-166; archive:
-  agents-2026-09-05/tasks/archive/R5D2; L3-32-T85; LJ-1-15.)
+  hour-long bisect).
 
 ### I-2. State combinators over carrier types so implicits are solved from Π types or paths
 
@@ -2137,11 +2241,16 @@ replaces that conversion by a transport along `full≡full′`.
   State characterizations at a restricted carrier whose index carries the certificate (a projection
   of a variable), never at an eliminator application. Write predicates out in `Σ≡Prop`. A `J` motive
   cannot bind function-level implicits.
-- **Limits:** Face abstraction was not the cure (the concrete face was green).
+- **Limits:** Face abstraction was not the cure (the concrete face was green). In the example the
+  failure is fast: the tens of seconds of the evidence came from presentation machinery normalized
+  while the constraint was blocked, which is not reproduced small.
+- **Example:** `Examples/I/I2Bad.agda` is an expected failure: a transitivity combinator over
+  `hProp` records, applied to pairs of maps between carriers. The unifier finds each carrier through
+  `⟨_⟩`, but nothing determines the records' proof components (`UnsolvedMetaVariables`, exit 42,
+  0.33 s). `I2Good.agda` states the combinator over carrier types: 0.23 s (2026-10-12).
 - **Evidence:** Byte-identical bodies: proposition-level implicits 27 s FAIL; carrier-level 18.4 s
   green; concrete face 14 s green. A protocol of checking a mandated first formulation then held a
-  1,285-line chapter through ten incremental checks with no wall. (archive:
-  pod-2026-09-04/dev/LESSONS.md I-4; archive: agents-2026-09-05/tasks/archive/R3A.)
+  1,285-line module through ten incremental checks with no wall.
 
 ### I-3. Give library combinators their implicit family arguments
 
@@ -2149,10 +2258,20 @@ replaces that conversion by a transport along `full≡full′`.
   `ΣPathP {A} {B}`) explicitly, the way the library's own call sites do.
 - **Why:** Left to inference, the family is unified against large presentations.
 - **Detect:** A single `ΣPathP` clause runs for minutes under a small cap.
-- **Do:** `ΣPathP {A = …} {B = …} (p , q)`, or avoid `ΣPathP` entirely (P-3).
-- **Limits:** One site.
-- **Evidence:** More than 300 s under a 2 GB cap (killed) against a 6.59 s file. (archive:
-  agents-2026-09-05/tasks/LJ-1-609.)
+- **Do:** `ΣPathP {A = …} {B = …} (p , q)`, or avoid `ΣPathP` entirely (P-3). Give the endpoints
+  `{x = …} {y = …}` as well.
+- **Limits:** One site in the source development. The example refines the rule: passing the family
+  alone does not help, passing the endpoints alone helps little, and only giving both removes the
+  cost.
+- **Example:** Depth 14, 2026-10-12:
+  - In `Examples/I/I3Bad.agda` a path between two elements of `Fam (full size)` is built as
+    `ΣPathP (p , q)` with every implicit argument left to inference: 8.75 s and 1,201 MB.
+  - `I3Good.agda` passes the type family (`A`, `B`) and the endpoints (`x`, `y`): 0.34 s and 188 MB.
+  - `I3Family.agda` passes only the family: 9.07 s and 1,114 MB.
+  - `I3Ends.agda` passes only the endpoints: 6.97 s and 699 MB.
+
+  At depth 16 the bad form took 36.7 s (single run).
+- **Evidence:** More than 300 s under a 2 GB cap (killed) against a 6.59 s file.
 
 ### I-4. Pin universe levels before opening a level-polymorphic module
 
@@ -2169,17 +2288,19 @@ replaces that conversion by a transport along `full≡full′`.
   sort"). Use universe-polymorphic `Unit*` and `⊥*` where a motive lives at `ℓ-suc ℓ`; spell levels
   such as `isProp⊥* {ℓ-suc ℓ}` inside `PT.rec`. Define finite index types directly in `Type ℓ`
   instead of `Lift (Fin n)`. Name levels in big-operator applications and interpretations.
-- **Limits:** Mostly correctness. The original wall measurement lives in a sibling task and is
-  quoted by briefs. The shape alone is not a cost: an unpinned open of a two-level module, whose
-  second level appears only inside a maximum, measured the same as the pinned open at its heaviest
-  site, so the pin was not applied tree-wide (X-15).
+- **Limits:** Mostly correctness. The original wall measurement was quoted second-hand in the
+  source development's records. The shape alone is not a cost: an unpinned open of a two-level
+  module, whose second level appears only inside a maximum, measured the same as the pinned open at
+  its heaviest site, so the pin was not applied tree-wide (X-15).
+- **Example:** `Examples/I/I4Bad.agda` is an expected failure: a module with two level parameters,
+  opened without applying it, is used where only the maximum of its levels is fixed, and Agda
+  reports an unsolved metavariable at the use (`UnsolvedMetaVariables`, exit 42, 0.33 s).
+  `I4Good.agda` applies the module at its levels before opening it: 0.33 s (2026-10-12). The heap
+  wall of the evidence is not reproduced small; the example shows only the unsolved level.
 - **Evidence:** A level-meta wall fixed with no other change; after pinning, hypotheses checked in
   2.1 s and the whole file in 1.19 s; a wrapped probe 339 lines at 2.9 s cold; a cured file 1.6 s.
   Unpinned 10.68 s and 10.82 s against pinned 10.52 s, 11.09 s and 10.94 s (alternating arms, first
-  run discarded). (archive: pod-2026-09-04/dev/LESSONS.md R-34, C-21, I-2, I-7, I-8; archive:
-  agents-2026-09-05/tasks/LJ-1-234; LJ-1-237; LJ-1-238; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T59; R2C; R1A; archive:
-  dev/resizing/stage3/reports/perf-baseline.md.)
+  run discarded).
 
 ### I-5. Eta-expand a hypothesis whose type ignores its own implicits before passing it to a module
 
@@ -2190,9 +2311,13 @@ replaces that conversion by a transport along `full≡full′`.
 - **Detect:** `[UnsolvedConstraints] … (blocked on _x_N) when checking the module application`.
 - **Do:** `(λ {x} {y} → trans {x} {y})`.
 - **Limits:** Correctness, not time. A non-trivial class whose type determines the metas does not
-  trigger it.
-- **Evidence:** Measured at five sites; about 10 minutes lost on the first. (archive:
-  agents-2026-09-05/tasks/LJ-1-184; LJ-1-210; LJ-1-219.)
+  trigger it. The same metas appear inside the module wherever the hypothesis is used without its
+  implicits.
+- **Example:** `Examples/I/I5Bad.agda` is an expected failure: a hypothesis
+  `t : {x y : Tree} → Full x → Full y` with `Full x = Unit` is passed to a module application as it
+  is, and Agda reports unsolved metavariables at the argument (`UnsolvedMetaVariables`, exit 42,
+  0.34 s). `I5Good.agda` passes `λ {x} {y} → t {x} {y}`: 0.34 s (2026-10-12).
+- **Evidence:** Measured at five sites; about 10 minutes lost on the first.
 
 ### I-6. Name auxiliary proofs once, with every implicit spelled, when implicits pass through defined or opaque predicates
 
@@ -2205,9 +2330,21 @@ replaces that conversion by a transport along `full≡full′`.
 - **Do:** `ord-of-mem {A = γ}`; `count-term {K = S}` named once; bind `(δ , isOrd-of δ oδ)` as a
   named definition.
 - **Limits:** Giving implicits explicitly does not cure a cost whose cause is normalization (C-11).
+  An opaque predicate applied at the implicit's own spelling on both sides is solved in Agda 2.8.0
+  (`I6Opaque`; inferred: the unifier compares the arguments of the stuck opaque name), so the opaque
+  case of the Why holds at most where the arguments on the two sides differ (not tested). A constructor-headed predicate
+  is inverted instead of blocked: with `Fam` in place of the trivial predicate, the same application
+  at depth 14 ran past the 180 s cap at 7.0 GB (2026-10-12; not kept as an example, H-6), the cost
+  of `I1Bad`.
+- **Example:** 2026-10-12:
+  - `Examples/I/I6Bad.agda` is an expected failure: the implicit of
+    `lemma : {A : Tree} → IsT A → B` must be solved through the defined predicate `IsT t = Unit`,
+    which reduces whatever its argument (`UnsolvedMetaVariables`, exit 42, 0.33 s).
+  - `I6Good.agda` spells `{A = full size}`: 0.34 s.
+  - `I6Opaque.agda` passes the implicit through an opaque proposition-valued predicate
+    `⟨ IsT A ⟩`, and Agda solves it: 0.33 s.
 - **Evidence:** The natural spelling burned about 90 s and ended blocked; named proofs made the
-  module green (90.92 s, 1.14 GB). (archive: agents-2026-09-05/tasks/LJ-1-609; LJ-1-629; LJ-1-735;
-  LJ-1-746-SPLIT.)
+  module green (90.92 s, 1.14 GB).
 
 ### I-7. Write types where Agda would otherwise create a metavariable
 
