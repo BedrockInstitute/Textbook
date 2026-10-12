@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that ordinals are linearly ordered by membership: of any two ordinals, one belongs to the other or the two are equal (`ord-tri`{.Agda}), stated with the sheaf existential. The proof reasons classically inside the logic of sheaves, by induction along membership into null propositions, together with extensionality. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter proves that ordinals are linearly ordered by membership: of any two ordinals, one belongs to the other or the two are equal (`ord-tri`{.Agda}), stated with the sheaf existential. The proof reasons classically inside the logic of sheaves, by induction along membership into null propositions, together with extensionality. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在[层]{.term-ref #sheaf}的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章证明序数按成员关系线性有序：任意两个序数中，一个属于另一个，或者二者相等 (`ord-tri`{.Agda})，该结论以层化存在量化陈述。证明在[层]{.term-ref #sheaf}的逻辑内部作经典推理，借助到零化命题的沿成员关系归纳，并使用外延性。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、順序数が帰属関係によって線型順序をなすこと、すなわち任意の二つの順序数について一方が他方に属するか二つが等しいこと (`ord-tri`{.Agda}) を示す。この結論は層化存在量化で述べられる。証明は層の論理の内部で古典的に推論し、零化命題への帰属関係に沿った帰納と外延性を用いる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、順序数が帰属関係によって線型順序をなすこと、すなわち任意の二つの順序数について一方が他方に属するか二つが等しいこと (`ord-tri`{.Agda}) を示す。この結論は層化存在量化で述べられる。証明は層の論理の内部で古典的に推論し、零化命題への帰属関係に沿った帰納と外延性を用いる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda

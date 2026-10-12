@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter supplies the two injective operations that the generic coding of syntax requires over the carrier of the cumulative hierarchy: the [numerals]{.term-ref #numeral} `#_`{.Agda}, injective by `#-inj`{.Agda}, and the Kuratowski [ordered pair]{.term-intro #ordered-pair} `pr`{.Agda}, injective by `pr-inj`{.Agda}. Feeding them to the generic construction yields `VCode`{.Agda}, the coding of terms and formulas as elements of `V♯`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter supplies the two injective operations that the generic coding of syntax requires over the carrier of the cumulative hierarchy: the [numerals]{.term-ref #numeral} `#_`{.Agda}, injective by `#-inj`{.Agda}, and the Kuratowski [ordered pair]{.term-intro #ordered-pair} `pr`{.Agda}, injective by `pr-inj`{.Agda}. Feeding them to the generic construction yields `VCode`{.Agda}, the coding of terms and formulas as elements of `V♯`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章在累积层级的载体上提供通用语法编码所需的两个单射运算：[数码]{.term-ref #numeral} `#_`{.Agda}，其单射性为 `#-inj`{.Agda}；以及 Kuratowski [有序对]{.term-intro #ordered-pair} `pr`{.Agda}，其单射性为 `pr-inj`{.Agda}。把它们交给通用构造，便得到 `VCode`{.Agda}，即把词项与公式编码为 `V♯`{.Agda} 的元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在累积层级的载体上提供通用语法编码所需的两个单射运算：[数码]{.term-ref #numeral} `#_`{.Agda}，其单射性为 `#-inj`{.Agda}；以及 Kuratowski [有序对]{.term-intro #ordered-pair} `pr`{.Agda}，其单射性为 `pr-inj`{.Agda}。把它们交给通用构造，便得到 `VCode`{.Agda}，即把词项与公式编码为 `V♯`{.Agda} 的元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は累積階層の台の上に、構文の一般的な符号化が要求する二つの単射な操作を与える。すなわち、単射性が `#-inj`{.Agda} で示される[数項]{.term-ref #numeral} `#_`{.Agda} と、単射性が `pr-inj`{.Agda} で示される Kuratowski の[順序対]{.term-intro #ordered-pair} `pr`{.Agda} である。これらを一般的な構成に渡して、項と論理式を `V♯`{.Agda} の元として符号化する `VCode`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は累積階層の台の上に、構文の一般的な符号化が要求する二つの単射な操作を与える。すなわち、単射性が `#-inj`{.Agda} で示される[数項]{.term-ref #numeral} `#_`{.Agda} と、単射性が `pr-inj`{.Agda} で示される Kuratowski の[順序対]{.term-intro #ordered-pair} `pr`{.Agda} である。これらを一般的な構成に渡して、項と論理式を `V♯`{.Agda} の元として符号化する `VCode`{.Agda} を得る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda

@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that a key of a given arity, taken from a well-shaped set closed under subcodes, is the key of a formula over the chosen alphabet of constants. The formula is recovered by induction on the rank of the code, and the conclusion is stated with the sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter proves that a key of a given arity, taken from a well-shaped set closed under subcodes, is the key of a formula over the chosen alphabet of constants. The formula is recovered by induction on the rank of the code, and the conclusion is stated with the sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章证明：取自对子码封闭的良构集合、具有给定元数的键，是某条以所选字母表为常元的公式的键。公式的恢复沿码的秩作归纳，结论用层化存在量化陈述。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章证明：取自对子码封闭的良构集合、具有给定元数的键，是某条以所选字母表为常元的公式的键。公式的恢复沿码的秩作归纳，结论用层化存在量化陈述。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、部分符号について閉じた整形式の集合から取った、与えられたアリティの鍵が、選ばれた定数のアルファベット上の論理式の鍵であることを証明する。論理式は符号の階数に関する帰納法で復元され、結論は層化存在量化で述べられる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、部分符号について閉じた整形式の集合から取った、与えられたアリティの鍵が、選ばれた定数のアルファベット上の論理式の鍵であることを証明する。論理式は符号の階数に関する帰納法で復元され、結論は層化存在量化で述べられる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda

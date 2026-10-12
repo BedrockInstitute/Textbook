@@ -12,23 +12,23 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves the stage estimate used in GCH: for an infinite constructible ordinal, the corresponding stage admits an internal coded injection into the ordinal (`stage-counted`{.Agda}). The proof combines condensation of a Skolem hull, the counting of hulls and a cardinal representative of the ordinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. It uses neither directly. Both are passed on to the chapters it imports, where null resizing is spent, for instance, on counting a Skolem hull and on finding a cardinal representative (`cardOf`{.Agda}).
+This chapter proves the stage estimate used in GCH: for an infinite constructible ordinal, the corresponding stage admits an internal coded injection into the ordinal (`stage-counted`{.Agda}). The proof combines condensation of a Skolem hull, the counting of hulls and a cardinal representative of the ordinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. It uses neither directly. Both are passed on to the chapters it imports, where the description principle is spent, for instance, on counting a Skolem hull and on finding a cardinal representative (`cardOf`{.Agda}).
 <!--zh-->
-本章证明 GCH 所用的[层]{.term-ref #stage}估计：对无穷的可构造序数，相应的[层]{.term-ref #stage}有到该序数的内部编码单射 (`stage-counted`{.Agda})。证明结合 Skolem 壳的凝聚、壳的计数与该序数的基数代表。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。本章自身不直接使用它们，而是把两者传给所导入的各章；零化命题降级在那些章中用于计数 Skolem 壳和寻找基数代表 (`cardOf`{.Agda}) 等处。
+本章证明 GCH 所用的[层]{.term-ref #stage}估计：对无穷的可构造序数，相应的[层]{.term-ref #stage}有到该序数的内部编码单射 (`stage-counted`{.Agda})。证明结合 Skolem 壳的凝聚、壳的计数与该序数的基数代表。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。本章自身不直接使用它们，而是把两者传给所导入的各章；描述原理在那些章中用于计数 Skolem 壳和寻找基数代表 (`cardOf`{.Agda}) 等处。
 <!--ja-->
-本章は GCH に用いる段階の評価を証明する。無限な構成可能順序数に対して、対応する段階からその順序数への内部の符号化された単射が存在する (`stage-counted`{.Agda})。証明は、Skolem 包の凝縮、包の計数、その順序数の基数代表を組み合わせる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。本章自身はどちらも直接には使わず、導入する各章へ渡す。それらの章では、零化命題リサイズがたとえば Skolem 包の計数や基数代表の探索 (`cardOf`{.Agda}) に使われる。
+本章は GCH に用いる段階の評価を証明する。無限な構成可能順序数に対して、対応する段階からその順序数への内部の符号化された単射が存在する (`stage-counted`{.Agda})。証明は、Skolem 包の凝縮、包の計数、その順序数の基数代表を組み合わせる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。本章自身はどちらも直接には使わず、導入する各章へ渡す。それらの章では、記述原理がたとえば Skolem 包の計数や基数代表の探索 (`cardOf`{.Agda}) に使われる。
 <!--/-->
 
 ```agda
-module L.GCH.StageInjection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.StageInjection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf using ( isNull; null∧; ⟨_⟩♯; rec♯; bind♯; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
@@ -44,17 +44,17 @@ open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
-open import L.GCH.Assembly {ℓ} nr Ω♯r using ( StageCountedCoded )
-open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( inclusion-coded; injl-trans )
-open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
+open import L.GCH.Assembly {ℓ} ds Ω♯r using ( StageCountedCoded )
+open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl-trans )
+open import L.GCH.CardinalRepresentative {ℓ} ds Ω♯r using ( cardOf )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.SkolemHull {ℓ} Ω♯r
   using ( module Frame; module HullStage; module HullElemDown )
-open import L.GCH.ConstructibleHull {ℓ} nr Ω♯r using ( module PiIn; module Condense′ )
-open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( ω⊆; no-fin; module Shift )
-open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( superadequate-above; Superadequate )
-open import L.GCH.StageCountingTools {ℓ} nr Ω♯r using ( move )
-open import L.GCH.HullCounting {ℓ} nr Ω♯r using ( ord⊆Lset; module Count )
+open import L.GCH.ConstructibleHull {ℓ} ds Ω♯r using ( module PiIn; module Condense′ )
+open import L.GCH.CardinalSquareLaw {ℓ} ds Ω♯r using ( ω⊆; no-fin; module Shift )
+open import L.GCH.AdequateStages {ℓ} ds Ω♯r using ( superadequate-above; Superadequate )
+open import L.GCH.StageCountingTools {ℓ} ds Ω♯r using ( move )
+open import L.GCH.HullCounting {ℓ} ds Ω♯r using ( ord⊆Lset; module Count )
 ```
 
 <!--en-->

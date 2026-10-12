@@ -12,23 +12,23 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves the square law for the infinite cardinals of the constructible universe: the set of ordered pairs of elements of an infinite cardinal injects into the cardinal by an internal coded injection (`square-law-L`{.Agda}). The proof orders the pairs by the Gödel order, collapses it to its order type and compares that order type with the cardinal, by induction on the cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves the square law for the infinite cardinals of the constructible universe: the set of ordered pairs of elements of an infinite cardinal injects into the cardinal by an internal coded injection (`square-law-L`{.Agda}). The proof orders the pairs by the Gödel order, collapses it to its order type and compares that order type with the cardinal, by induction on the cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明可构造宇宙中无穷基数的平方律：一个无穷基数的元素的有序对所成之集，经内部编码单射注入该基数自身 (`square-law-L`{.Agda})。证明按 Gödel 序排列这些有序对，把这条序塌缩到序型，再对基数作归纳，将序型与该基数比较。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明可构造宇宙中无穷基数的平方律：一个无穷基数的元素的有序对所成之集，经内部编码单射注入该基数自身 (`square-law-L`{.Agda})。证明按 Gödel 序排列这些有序对，把这条序塌缩到序型，再对基数作归纳，将序型与该基数比较。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能宇宙の無限基数に対する平方律を証明する。無限基数の要素の順序対からなる集合は、内部の符号化された単射によってその基数自身へ注入される (`square-law-L`{.Agda})。証明では、順序対を Gödel 順序で並べ、その順序を順序型へ崩壊させ、基数に関する帰納法によって順序型とその基数を比較する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙の無限基数に対する平方律を証明する。無限基数の要素の順序対からなる集合は、内部の符号化された単射によってその基数自身へ注入される (`square-law-L`{.Agda})。証明では、順序対を Gödel 順序で並べ、その順序を順序型へ崩壊させ、基数に関する帰納法によって順序型とその基数を比較する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.CardinalSquareLaw {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.CardinalSquareLaw {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives
         ; absurd♯; extract )
@@ -57,12 +57,12 @@ open import L.Coding.Model {ℓ} Ω♯r
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; sh6 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract; module Small )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; IsCardinalL; _↪_ )
-open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r
+open import L.InjectionComposition {ℓ} ds Ω♯r
   using ( inclusion-coded; injl-trans; ω-limit; finite-excl-ω )
-open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
-open import L.GCH.OrderType {ℓ} nr Ω♯r using ( module Code )
-open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r public using ( module Relation )
+open import L.GCH.CardinalRepresentative {ℓ} ds Ω♯r using ( cardOf )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
+open import L.GCH.OrderType {ℓ} ds Ω♯r using ( module Code )
+open import L.InjectionComposition {ℓ} ds Ω♯r public using ( module Relation )
 ```
 
 <!--en-->
@@ -162,11 +162,11 @@ opaque
 ```
 
 <!--en-->
-**Construction** (`Product`{.Agda}) The module `Relation`{.Agda} of the chapter on composing coded injections carves a relation out of a bound by separation: it collects the coded pairs of `x`{.Agda} and `y`{.Agda} for which a given formula holds. Separation for a formula of arbitrary complexity is available in `L` by null resizing, which this chapter receives as `nr`{.Agda}. For the product, both factors are the same set `K`{.Agda}, the formula says that `x`{.Agda} and `y`{.Agda} belong to `K`{.Agda}, and the predicate is the conjunction of the two memberships. The formula and the predicate agree by the identity in both directions. We call the resulting module `Product`{.Agda}.
+**Construction** (`Product`{.Agda}) The module `Relation`{.Agda} of the chapter on composing coded injections carves a relation out of a bound by separation: it collects the coded pairs of `x`{.Agda} and `y`{.Agda} for which a given formula holds. Separation for a formula of arbitrary complexity is available in `L` by the description principle, which this chapter receives as `ds`{.Agda}. For the product, both factors are the same set `K`{.Agda}, the formula says that `x`{.Agda} and `y`{.Agda} belong to `K`{.Agda}, and the predicate is the conjunction of the two memberships. The formula and the predicate agree by the identity in both directions. We call the resulting module `Product`{.Agda}.
 <!--zh-->
-**构造** (`Product`{.Agda}) 关于编码单射复合的那一章中的模块 `Relation`{.Agda} 通过分离从一个界中雕出关系：它收集使给定公式成立的 `x`{.Agda} 与 `y`{.Agda} 的编码有序对。`L` 中对任意复杂度的公式都有分离，这依赖零化命题降级，本章以 `nr`{.Agda} 接收它。对于乘积，两个因子是同一个集合 `K`{.Agda}，公式说 `x`{.Agda} 与 `y`{.Agda} 属于 `K`{.Agda}，谓词是这两个成员关系的合取。公式与谓词在两个方向上都由恒等映射对应。我们把得到的模块称为 `Product`{.Agda}。
+**构造** (`Product`{.Agda}) 关于编码单射复合的那一章中的模块 `Relation`{.Agda} 通过分离从一个界中雕出关系：它收集使给定公式成立的 `x`{.Agda} 与 `y`{.Agda} 的编码有序对。`L` 中对任意复杂度的公式都有分离，这依赖描述原理，本章以 `ds`{.Agda} 接收它。对于乘积，两个因子是同一个集合 `K`{.Agda}，公式说 `x`{.Agda} 与 `y`{.Agda} 属于 `K`{.Agda}，谓词是这两个成员关系的合取。公式与谓词在两个方向上都由恒等映射对应。我们把得到的模块称为 `Product`{.Agda}。
 <!--ja-->
-**構成** (`Product`{.Agda}) 符号化された単射の合成を扱った章のモジュール `Relation`{.Agda} は、分出によって上界から関係を切り出す。与えられた論理式が成り立つ `x`{.Agda} と `y`{.Agda} の符号化された順序対を集める。任意の複雑さの論理式に対する分出は `L` では零化命題リサイズにより使え、本章はそれを `nr`{.Agda} として受け取る。積では二つの因子は同じ集合 `K`{.Agda} であり、論理式は `x`{.Agda} と `y`{.Agda} が `K`{.Agda} に属することを述べ、述語はこの二つの帰属の連言である。論理式と述語は、両方向とも恒等写像で対応する。得られるモジュールを `Product`{.Agda} と呼ぶ。
+**構成** (`Product`{.Agda}) 符号化された単射の合成を扱った章のモジュール `Relation`{.Agda} は、分出によって上界から関係を切り出す。与えられた論理式が成り立つ `x`{.Agda} と `y`{.Agda} の符号化された順序対を集める。任意の複雑さの論理式に対する分出は `L` では記述原理により使え、本章はそれを `ds`{.Agda} として受け取る。積では二つの因子は同じ集合 `K`{.Agda} であり、論理式は `x`{.Agda} と `y`{.Agda} が `K`{.Agda} に属することを述べ、述語はこの二つの帰属の連言である。論理式と述語は、両方向とも恒等写像で対応する。得られるモジュールを `Product`{.Agda} と呼ぶ。
 <!--/-->
 
 ```agda
@@ -4142,13 +4142,13 @@ square-law-L κ oκ cκ ω∈κ = pair-law κ oκ cκ (λ κ∈ω → ∈-irrefl
 <!--en-->
 ## Recap
 
-The chapter proves the square law for the infinite cardinals of `L`. The product of a cardinal with itself is a set of `L` (`prodL`{.Agda}), whose members are read back as pairs of indices (`prodL-fst`{.Agda}). The Gödel order is written as a formula (`ltAt`{.Agda}) and separated as the set `godel`{.Agda}, and the module `Order`{.Agda} identifies it with the external Gödel order. The module `Coll`{.Agda} transfers well-foundedness, transitivity and trichotomy, and collapses the product to its order type with a coded injection (`injL-ot`{.Agda}). The counting tools (`no-fin`{.Agda}, `coded→ambient`{.Agda}), the product of injections (`prod-inj`{.Agda}) and the shift (`Shift`{.Agda}) feed the module `Step`{.Agda}, in which every collapse value is bounded below the cardinal, so the order type is contained in it. Null resizing is consumed by the separations and the replacements of arbitrary formulas that build these sets. The next chapter, on least witnesses, turns pointwise existence of witnesses into a definable map.
+The chapter proves the square law for the infinite cardinals of `L`. The product of a cardinal with itself is a set of `L` (`prodL`{.Agda}), whose members are read back as pairs of indices (`prodL-fst`{.Agda}). The Gödel order is written as a formula (`ltAt`{.Agda}) and separated as the set `godel`{.Agda}, and the module `Order`{.Agda} identifies it with the external Gödel order. The module `Coll`{.Agda} transfers well-foundedness, transitivity and trichotomy, and collapses the product to its order type with a coded injection (`injL-ot`{.Agda}). The counting tools (`no-fin`{.Agda}, `coded→ambient`{.Agda}), the product of injections (`prod-inj`{.Agda}) and the shift (`Shift`{.Agda}) feed the module `Step`{.Agda}, in which every collapse value is bounded below the cardinal, so the order type is contained in it. The description principle is consumed by the separations and the replacements of arbitrary formulas that build these sets. The next chapter, on least witnesses, turns pointwise existence of witnesses into a definable map.
 <!--zh-->
 ## 小结
 
-本章证明了 `L` 中无穷基数的平方律。基数与自身的乘积是 `L` 的集合 (`prodL`{.Agda})，它的成员可以读回为指标有序对 (`prodL-fst`{.Agda})。Gödel 序写成公式 (`ltAt`{.Agda})，并分离为集合 `godel`{.Agda}，模块 `Order`{.Agda} 把它与外部的 Gödel 序等同。模块 `Coll`{.Agda} 传递良基性、传递性与三分律，并把乘积塌缩到它的序型，同时给出编码单射 (`injL-ot`{.Agda})。计数工具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、单射的乘积 (`prod-inj`{.Agda}) 与移位 (`Shift`{.Agda}) 供给模块 `Step`{.Agda}，在其中每个塌缩值都被界在基数之下，于是序型包含在基数之中。零化命题降级用于构造这些集合所用的、对任意公式的分离与替换。下一章关于最小见证，把逐点的见证存在性转化为可定义映射。
+本章证明了 `L` 中无穷基数的平方律。基数与自身的乘积是 `L` 的集合 (`prodL`{.Agda})，它的成员可以读回为指标有序对 (`prodL-fst`{.Agda})。Gödel 序写成公式 (`ltAt`{.Agda})，并分离为集合 `godel`{.Agda}，模块 `Order`{.Agda} 把它与外部的 Gödel 序等同。模块 `Coll`{.Agda} 传递良基性、传递性与三分律，并把乘积塌缩到它的序型，同时给出编码单射 (`injL-ot`{.Agda})。计数工具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、单射的乘积 (`prod-inj`{.Agda}) 与移位 (`Shift`{.Agda}) 供给模块 `Step`{.Agda}，在其中每个塌缩值都被界在基数之下，于是序型包含在基数之中。描述原理用于构造这些集合所用的、对任意公式的分离与替换。下一章关于最小见证，把逐点的见证存在性转化为可定义映射。
 <!--ja-->
 ## まとめ
 
-本章は `L` の無限基数に対する平方律を証明した。基数とそれ自身の積は `L` の集合であり (`prodL`{.Agda})、その要素は添字の順序対として読み戻される (`prodL-fst`{.Agda})。Gödel 順序は論理式として書かれ (`ltAt`{.Agda})、集合 `godel`{.Agda} として分出され、モジュール `Order`{.Agda} がそれを外部の Gödel 順序と同一視する。モジュール `Coll`{.Agda} は整礎性、推移性、三分律を移し、積をその順序型へ崩壊させて、符号化された単射 (`injL-ot`{.Agda}) を与える。数え上げの道具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、単射の積 (`prod-inj`{.Agda})、移動 (`Shift`{.Agda}) がモジュール `Step`{.Agda} を支え、そこですべての崩壊値が基数より下に抑えられ、順序型は基数に含まれる。零化命題リサイズは、これらの集合を作る任意の論理式に対する分出と置換で消費される。次の章は最小の証人を扱い、各点での証人の存在を定義可能な写像に変える。
+本章は `L` の無限基数に対する平方律を証明した。基数とそれ自身の積は `L` の集合であり (`prodL`{.Agda})、その要素は添字の順序対として読み戻される (`prodL-fst`{.Agda})。Gödel 順序は論理式として書かれ (`ltAt`{.Agda})、集合 `godel`{.Agda} として分出され、モジュール `Order`{.Agda} がそれを外部の Gödel 順序と同一視する。モジュール `Coll`{.Agda} は整礎性、推移性、三分律を移し、積をその順序型へ崩壊させて、符号化された単射 (`injL-ot`{.Agda}) を与える。数え上げの道具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、単射の積 (`prod-inj`{.Agda})、移動 (`Shift`{.Agda}) がモジュール `Step`{.Agda} を支え、そこですべての崩壊値が基数より下に抑えられ、順序型は基数に含まれる。記述原理は、これらの集合を作る任意の論理式に対する分出と置換で消費される。次の章は最小の証人を扱い、各点での証人の存在を定義可能な写像に変える。
 <!--/-->

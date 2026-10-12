@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter supplies the shared finite-slot machinery of coded formulas: names for deeply nested variable positions, finite conjunctions and disjunctions (`bigAnd`{.Agda}, `bigOr`{.Agda}), and the bounded quantifiers `sndEx`{.Agda}, `sndAll`{.Agda}, `bothEx`{.Agda} and `bothAll`{.Agda} over the components of a coded pair. Each quantifier is built from bounded quantifiers around the pair atom `prAtL`{.Agda}, and comes with introduction and elimination lemmas; further lemmas hide the container witnesses. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter supplies the shared finite-slot machinery of coded formulas: names for deeply nested variable positions, finite conjunctions and disjunctions (`bigAnd`{.Agda}, `bigOr`{.Agda}), and the bounded quantifiers `sndEx`{.Agda}, `sndAll`{.Agda}, `bothEx`{.Agda} and `bothAll`{.Agda} over the components of a coded pair. Each quantifier is built from bounded quantifiers around the pair atom `prAtL`{.Agda}, and comes with introduction and elimination lemmas; further lemmas hide the container witnesses. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章提供码化公式共用的有穷槽位机制：深度嵌套变元位置的命名，有穷合取与有穷析取 (`bigAnd`{.Agda}、`bigOr`{.Agda})，以及对码化有序对的分量作量化的有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 和 `bothAll`{.Agda}。每个量词都由绕着有序对原子 `prAtL`{.Agda} 的有界量词构成，并附有引入与消去引理；另有引理隐藏容器见证。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章提供码化公式共用的有穷槽位机制：深度嵌套变元位置的命名，有穷合取与有穷析取 (`bigAnd`{.Agda}、`bigOr`{.Agda})，以及对码化有序对的分量作量化的有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 和 `bothAll`{.Agda}。每个量词都由绕着有序对原子 `prAtL`{.Agda} 的有界量词构成，并附有引入与消去引理；另有引理隐藏容器见证。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は符号化された論理式が共通して用いる有限スロットの仕組みを与える。深く入れ子になった変数位置の名前、有限個の連言と選言 (`bigAnd`{.Agda}、`bigOr`{.Agda})、そして符号化された順序対の成分についての有界量化子 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda}、`bothAll`{.Agda} である。各量化子は順序対の原子 `prAtL`{.Agda} を囲む有界量化子から作られ、導入補題と除去補題を伴う。さらに別の補題が容器の証人を隠す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は符号化された論理式が共通して用いる有限スロットの仕組みを与える。深く入れ子になった変数位置の名前、有限個の連言と選言 (`bigAnd`{.Agda}、`bigOr`{.Agda})、そして符号化された順序対の成分についての有界量化子 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda}、`bothAll`{.Agda} である。各量化子は順序対の原子 `prAtL`{.Agda} を囲む有界量化子から作られ、導入補題と除去補題を伴う。さらに別の補題が容器の証人を隠す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda

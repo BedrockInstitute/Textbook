@@ -12,30 +12,30 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter turns pointwise existence of witnesses into a definable map. When, for each element of a set, some member of a stage satisfying a formula exists as a sheaf existential, the least such member under the canonical well-ordering of the stage is selected, the selection is expressed by a formula, and its graph is collected as a set of the constructible universe (`Dmap`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter turns pointwise existence of witnesses into a definable map. When, for each element of a set, some member of a stage satisfying a formula exists as a sheaf existential, the least such member under the canonical well-ordering of the stage is selected, the selection is expressed by a formula, and its graph is collected as a set of the constructible universe (`Dmap`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
 A formula does not choose. If a witness of `P`{.Agda} exists at each input only as a sheaf existential, no witness is singled out, and a graph needs exactly one value per input. The stage supplies the missing choice: its canonical well-ordering has a least witness, and the order itself is represented by a set, so that "least" can be written in the language of set theory. We select this witness at each input (`fn`{.Agda}), write its specification as a formula (`fo`{.Agda}), and obtain a definable map whose graph is a set of the constructible universe.
 <!--zh-->
-本章把逐点的见证存在性转化为可定义映射。若对集合的每个元素，在层化存在量化的意义下存在该[层]{.term-ref #stage}中满足某条公式的元素，则按该[层]{.term-ref #stage}的典范良序选取其中最小者，用公式表达这一选取，并把它的图收集为可构造宇宙的集合 (`Dmap`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章把逐点的见证存在性转化为可定义映射。若对集合的每个元素，在层化存在量化的意义下存在该[层]{.term-ref #stage}中满足某条公式的元素，则按该[层]{.term-ref #stage}的典范良序选取其中最小者，用公式表达这一选取，并把它的图收集为可构造宇宙的集合 (`Dmap`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 公式本身不作选择。若每个输入处 `P`{.Agda} 的见证只以层化存在量化的方式存在，就没有哪个见证被指定，而图要求每个输入恰有一个取值。[层]{.term-ref #stage}提供了缺失的选择：它的典范良序下存在最小的见证，并且这个序本身由一个集合表示，所以「最小」可以用集合论的语言写出。我们在每个输入处选出这个见证 (`fn`{.Agda})，把它的规格写成公式 (`fo`{.Agda})，得到一个可定义映射，其图是可构造宇宙的集合。
 <!--ja-->
-本章は、各点での証人の存在を定義可能な写像に変える。集合の各要素に対し、ある論理式を満たす段階の要素が層化存在量化の意味で存在するとき、その段階の正準整列順序に関して最小のものを選び、この選択を論理式で表し、そのグラフを構成可能宇宙の集合として集める (`Dmap`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、各点での証人の存在を定義可能な写像に変える。集合の各要素に対し、ある論理式を満たす段階の要素が層化存在量化の意味で存在するとき、その段階の正準整列順序に関して最小のものを選び、この選択を論理式で表し、そのグラフを構成可能宇宙の集合として集める (`Dmap`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 論理式は選択を行わない。各入力での `P`{.Agda} の証人が層化存在量化としてしか存在しないなら、どの証人も指定されないが、グラフは入力ごとにちょうど一つの値を要求する。段階が欠けている選択を与える。その正準整列順序のもとで最小の証人が存在し、順序自体が集合で表されるので、「最小」を集合論の言語で書ける。各入力でこの証人を選び (`fn`{.Agda})、その仕様を論理式として書き (`fo`{.Agda})、グラフが構成可能宇宙の集合である定義可能な写像を得る。
 <!--/-->
 
 ```agda
-module L.GCH.LeastWitnessMap {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.LeastWitnessMap {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull; stable→null )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
@@ -45,10 +45,15 @@ open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; IsOrd; Lset; Lset�
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( orderAt; relOf ) renaming ( Mem to MemOf )
-open import L.Choice.InternalWellOrder {ℓ} (NullResizing→Description nr) Ω♯r using ( relL; relL-fill; relL-rep )
+open import L.Choice.InternalWellOrder {ℓ} ds Ω♯r using ( relL; relL-fill; relL-rep )
 import L.WellOrder.Base {ℓ} as WO
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; lt; eq; gt ) renaming ( Tri to Tri∙ )
-open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Graph )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Graph )
+open import L.ExistentialReflection {ℓ} ds Ω♯r using ( stable⊨ )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
+open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫≃ )
+open import V.Description using ( Description→StableResizing )
+open import Base.InternalLEM using ( hasSize )
 open import L.Coding.Model {ℓ} Ω♯r using ( appC; appC-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( i0; i1 )
 ```
@@ -258,38 +263,26 @@ The search for a least candidate runs along the order of the stage, which compar
 ```
 
 <!--en-->
-**Construction** (`LW`{.Agda}) The search is the module `WO.Least`{.Agda} of `L.WellOrder.Base`{.Agda}. It takes the strict well-order `orderAt γ oγ`{.Agda} of the stage, the two properties of `Mγ`{.Agda} just proved, and null resizing `nr`{.Agda}. The assumption is spent here for the following reason. The search descends along the order, and at each element it asks whether some smaller element belongs to the family being minimized. That question quantifies over `Mγ`{.Agda}, a type of level `ℓ-suc ℓ`{.Agda}, so it is a proposition one level above the irrefutable hypotheses that test the truth values, and it is decided by [internal excluded middle]{.term-ref #internal-excluded-middle} one level up. That principle is equivalent to null resizing. With `nr`{.Agda} in hand, the search returns, for every family of truth values on `Mγ`{.Agda} and every sheaf existential proof that the family is inhabited, an actual least element. Two least elements are equal by trichotomy, so the type of least elements is a proposition. It is null as well, so on a carrier that is a set and a sheaf it can be extracted from the sheaf existential.
-<!--zh-->
-**构造** (`LW`{.Agda}) 搜索就是 `L.WellOrder.Base`{.Agda} 的模块 `WO.Least`{.Agda}。它接收[层]{.term-ref #stage}的严格良序 `orderAt γ oγ`{.Agda}、刚证明的 `Mγ`{.Agda} 的两条性质，以及零化命题降级 `nr`{.Agda}。这条假设在此处被用掉，理由如下。搜索沿着序下降，在每个元素处问：是否有更小的元素属于被最小化的族。这个问题对 `Mγ`{.Agda} 量化，而 `Mγ`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 的类型，所以它是比检验真值的不可反驳假设高一个等级的命题，需要由高一级的[内部排中律]{.term-ref #internal-excluded-middle}来判定。这条原理等价于零化命题降级。有了 `nr`{.Agda}，对 `Mγ`{.Agda} 上的每个真值族，以及该族非空的每个层化存在量化证明，搜索都返回一个实际的最小元。由三分律，两个最小元相等，所以最小元的类型是命题。它同时是零化的，所以在既是集合又是[层]{.term-ref #sheaf}的载体上，可以从层化存在量化中提取出来。
-<!--ja-->
-**構成** (`LW`{.Agda}) 探索は `L.WellOrder.Base`{.Agda} のモジュール `WO.Least`{.Agda} である。それは段階の狭義整列順序 `orderAt γ oγ`{.Agda}、いま証明した `Mγ`{.Agda} の二つの性質、そして零化命題リサイズ `nr`{.Agda} を受け取る。この仮定がここで消費される理由は次のとおりである。探索は順序に沿って降下し、各要素で、最小化される族に属するより小さい要素があるかを問う。この問いは `Mγ`{.Agda} にわたって量化する。`Mγ`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の型なので、問いは真理値を検査する反論不能な仮定より一つ上のレベルの命題であり、一つ上のレベルの[内部排中律]{.term-ref #internal-excluded-middle}で判定される。この原理は零化命題リサイズと同値である。`nr`{.Agda} があれば、探索は、`Mγ`{.Agda} 上の真理値の任意の族と、その族が空でないという層化存在量化の任意の証明に対して、実際の最小要素を返す。三分律により二つの最小要素は等しいので、最小要素の型は命題である。それは零化的でもあるので、集合かつ層である台の上では、層化存在量化から取り出せる。
-<!--/-->
-
-```agda
-    module LW = WO.Least nr (orderAt γ oγ) setMγ sheafMγ
-```
-
-<!--en-->
 **Construction** (`At`{.Agda} `Good`{.Agda})
 
 - `At`{.Agda} sends a candidate `w`{.Agda} and an input `x`{.Agda} to the satisfaction of `P`{.Agda} at them.
 - `Good`{.Agda} transfers it along `memS`{.Agda} to the elements of the stage. An element `c`{.Agda} is good for the input `x`{.Agda} when its image in `S`{.Agda} satisfies `P`{.Agda} there.
 
-Both are truth values of `Ω♯⁺ ℓ`{.Agda}, as `WO.Least`{.Agda} requires of the family to be minimized.
+Both are truth values of `Ω♯⁺ ℓ`{.Agda}, the form of the families that the least-element search minimizes.
 <!--zh-->
 **构造** (`At`{.Agda} `Good`{.Agda})
 
 - `At`{.Agda} 把候选 `w`{.Agda} 与输入 `x`{.Agda} 送到 `P`{.Agda} 在它们处的满足关系。
 - `Good`{.Agda} 沿 `memS`{.Agda} 把它转到层元素上。对输入 `x`{.Agda}，元素 `c`{.Agda} 是合格的，当且仅当它在 `S`{.Agda} 中的像在那里满足 `P`{.Agda}。
 
-二者都是 `Ω♯⁺ ℓ`{.Agda} 的真值，这正是 `WO.Least`{.Agda} 对被最小化的族所要求的。
+二者都是 `Ω♯⁺ ℓ`{.Agda} 的真值，这正是最小元搜索所最小化的族的形式。
 <!--ja-->
 **構成** (`At`{.Agda} `Good`{.Agda})
 
 - `At`{.Agda} は、候補 `w`{.Agda} と入力 `x`{.Agda} に、それらにおける `P`{.Agda} の充足を対応させる。
 - `Good`{.Agda} はそれを `memS`{.Agda} に沿って段階の要素へ移す。入力 `x`{.Agda} について要素 `c`{.Agda} が良いのは、その `S`{.Agda} での像がそこで `P`{.Agda} を満たすときである。
 
-どちらも `Ω♯⁺ ℓ`{.Agda} の真理値であり、これは `WO.Least`{.Agda} が最小化される族に要求することである。
+どちらも `Ω♯⁺ ℓ`{.Agda} の真理値であり、これは最小要素の探索が最小化する族の形である。
 <!--/-->
 
 ```agda
@@ -298,6 +291,20 @@ Both are truth values of `Ω♯⁺ ℓ`{.Agda}, as `WO.Least`{.Agda} requires of
 
     Good : S → Mγ → Ω♯⁺ ℓ
     Good x c = At (memS c) x
+```
+
+<!--en-->
+**Lemma** (`goodCopy`{.Agda}) Under the description principle, every truth value `Good x c`{.Agda} has a small copy. Satisfaction in the constructible universe is stable (`stable⊨`{.Agda}), and stable resizing, which the description principle implies (`Description→StableResizing`{.Agda}), gives a stable proposition at level `ℓ-suc ℓ`{.Agda} a copy at level `ℓ`{.Agda}. This is where the chapter spends its assumption. The search below descends along the order, and at each element it asks whether some smaller element is good. The stage has the small presentation `⟪ Lset γ ⟫`{.Agda}, so with these copies the question has a small copy, and the free excluded middle for such propositions decides it.
+<!--zh-->
+**引理** (`goodCopy`{.Agda}) 在描述原理之下，每个真值 `Good x c`{.Agda} 都有小副本。可构造宇宙中的满足关系是稳定的 (`stable⊨`{.Agda})，而描述原理蕴涵的稳定命题降级 (`Description→StableResizing`{.Agda}) 为等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题提供等级 `ℓ`{.Agda} 上的副本。本章正是在这里用掉它的假设。下面的搜索沿着序下降，在每个元素处问：是否有更小的元素是合格的。[层]{.term-ref #stage}有小呈现 `⟪ Lset γ ⟫`{.Agda}，所以有了这些副本，这个问题就有小副本，于是对这类命题免费的排中律就能判定它。
+<!--ja-->
+**補題** (`goodCopy`{.Agda}) 記述原理のもとで、各真理値 `Good x c`{.Agda} は小さな複製をもつ。構成可能宇宙での充足関係は安定であり (`stable⊨`{.Agda})、記述原理が導く安定命題リサイズ (`Description→StableResizing`{.Agda}) は、レベル `ℓ-suc ℓ`{.Agda} の安定な命題にレベル `ℓ`{.Agda} の複製を与える。本章が仮定を使うのはここである。以下の探索は順序に沿って降下し、各要素で、より小さい良い要素があるかを問う。段階は小さな提示 `⟪ Lset γ ⟫`{.Agda} をもつので、これらの複製があればこの問いは小さな複製をもち、そのような命題についての無償の排中律がそれを判定する。
+<!--/-->
+
+```agda
+    goodCopy : (x : S) (c : Mγ) → hasSize ℓ (Good x c .fst)
+    goodCopy x c = Description→StableResizing ds (Good x c .fst)
+      (stable→null (ℓ-suc ℓ) (Good x c .fst) (stable⊨ P (memS c ∷ x ∷ [])))
 ```
 
 <!--en-->
@@ -350,17 +357,18 @@ Selection happens at one input `x`{.Agda}, with the evidence `m`{.Agda} that `x`
 ```
 
 <!--en-->
-**Construction** (`pick`{.Agda}) The search `LW.leastOf`{.Agda}, applied to the family `Good x`{.Agda} and to `nonempty`{.Agda}, returns an actual pair: an element `c`{.Agda} of the stage together with a proof that `c`{.Agda} is least in the sense of `IsLeast`{.Agda}. The definition is sealed with `opaque`{.Agda}, so that the rest of the chapter sees only the three consequences below.
+**Construction** (`pick`{.Agda}) The search `leastExistsˢ`{.Agda}, run on the order of the stage through the small presentation `⟪ Lset γ ⟫≃`{.Agda} with the copies `goodCopy x`{.Agda}, gives a least good element as a sheaf existential. Two least elements are equal by trichotomy, and leastness is null, so on the carrier `Mγ`{.Agda}, a set and a sheaf, `WO.extractLeast`{.Agda} turns it into an actual pair: an element `c`{.Agda} of the stage together with a proof that `c`{.Agda} is least in the sense of `IsLeast`{.Agda}. The definition is sealed with `opaque`{.Agda}, so that the rest of the chapter sees only the three consequences below.
 <!--zh-->
-**构造** (`pick`{.Agda}) 把搜索 `LW.leastOf`{.Agda} 用于族 `Good x`{.Agda} 和 `nonempty`{.Agda}，得到一个实际的序对：层的一个元素 `c`{.Agda}，连同 `c`{.Agda} 在 `IsLeast`{.Agda} 意义下最小的证明。该定义用 `opaque`{.Agda} 封装，所以本章其余部分只看到下面的三个推论。
+**构造** (`pick`{.Agda}) 搜索 `leastExistsˢ`{.Agda} 经由小呈现 `⟪ Lset γ ⟫≃`{.Agda} 在[层]{.term-ref #stage}的序上运行，并使用副本 `goodCopy x`{.Agda}，以层化存在量化的形式给出最小的合格元素。由三分律，两个最小元相等，而最小性是零化的，所以在既是集合又是[层]{.term-ref #sheaf}的载体 `Mγ`{.Agda} 上，`WO.extractLeast`{.Agda} 把它变成一个实际的序对：层的一个元素 `c`{.Agda}，连同 `c`{.Agda} 在 `IsLeast`{.Agda} 意义下最小的证明。该定义用 `opaque`{.Agda} 封装，所以本章其余部分只看到下面的三个推论。
 <!--ja-->
-**構成** (`pick`{.Agda}) 探索 `LW.leastOf`{.Agda} を族 `Good x`{.Agda} と `nonempty`{.Agda} に適用すると、実際の対が得られる。段階の要素 `c`{.Agda} と、`c`{.Agda} が `IsLeast`{.Agda} の意味で最小であるという証明である。定義は `opaque`{.Agda} で封じるので、本章の残りは次の三つの帰結だけを見る。
+**構成** (`pick`{.Agda}) 探索 `leastExistsˢ`{.Agda} を、小さな提示 `⟪ Lset γ ⟫≃`{.Agda} を通して段階の順序の上で、複製 `goodCopy x`{.Agda} とともに走らせると、最小の良い要素が層化存在量化として得られる。三分律により二つの最小要素は等しく、最小性は零化命題なので、集合かつ層である台 `Mγ`{.Agda} の上で `WO.extractLeast`{.Agda} がそれを実際の対に変える。段階の要素 `c`{.Agda} と、`c`{.Agda} が `IsLeast`{.Agda} の意味で最小であるという証明である。定義は `opaque`{.Agda} で封じるので、本章の残りは次の三つの帰結だけを見る。
 <!--/-->
 
 ```agda
     opaque
       pick : Σ[ c ∶ Mγ ] IsLeast (orderAt γ oγ) (Good x) c
-      pick = LW.leastOf (Good x) nonempty
+      pick = WO.extractLeast (orderAt γ oγ) setMγ sheafMγ (Good x)
+        (leastExistsˢ (orderAt γ oγ) ⟪ Lset γ ⟫≃ (Good x) (goodCopy x) nonempty)
 ```
 
 <!--en-->
@@ -808,11 +816,11 @@ The field `defines`{.Agda} says that the selected value satisfies `fo`{.Agda}: i
 ```
 
 <!--en-->
-**Construction** (`T`{.Agda}) The module `Graph`{.Agda} of `L.DefinableInjection`{.Agda} collects the graph of a definable map into a set of the constructible universe. This step consumes null resizing as well, because replacement for an arbitrary formula quantifies over the whole constructible universe. We open it at `Dmap`{.Agda} under the name `Gr`{.Agda}, taking the collected set `F`{.Agda}, its insertion lemma `F-in`{.Agda} and its reading `pair-out`{.Agda}.
+**Construction** (`T`{.Agda}) The module `Graph`{.Agda} of `L.DefinableInjection`{.Agda} collects the graph of a definable map into a set of the constructible universe. This step consumes the description principle as well, because replacement for an arbitrary formula quantifies over the whole constructible universe. We open it at `Dmap`{.Agda} under the name `Gr`{.Agda}, taking the collected set `F`{.Agda}, its insertion lemma `F-in`{.Agda} and its reading `pair-out`{.Agda}.
 <!--zh-->
-**构造** (`T`{.Agda}) `L.DefinableInjection`{.Agda} 的模块 `Graph`{.Agda} 把可定义映射的图收集为可构造宇宙的集合。这一步同样用到零化命题降级，因为对任意公式的替换要对整个可构造宇宙量化。我们在 `Dmap`{.Agda} 处以名字 `Gr`{.Agda} 打开它，取出收集所得的集合 `F`{.Agda}、插入引理 `F-in`{.Agda} 与读法 `pair-out`{.Agda}。
+**构造** (`T`{.Agda}) `L.DefinableInjection`{.Agda} 的模块 `Graph`{.Agda} 把可定义映射的图收集为可构造宇宙的集合。这一步同样用到描述原理，因为对任意公式的替换要对整个可构造宇宙量化。我们在 `Dmap`{.Agda} 处以名字 `Gr`{.Agda} 打开它，取出收集所得的集合 `F`{.Agda}、插入引理 `F-in`{.Agda} 与读法 `pair-out`{.Agda}。
 <!--ja-->
-**構成** (`T`{.Agda}) `L.DefinableInjection`{.Agda} のモジュール `Graph`{.Agda} は、定義可能な写像のグラフを構成可能宇宙の集合として集める。この段階も零化命題リサイズを使う。任意の論理式に対する置換は構成可能宇宙全体にわたって量化するからである。`Dmap`{.Agda} でこれを `Gr`{.Agda} という名前で開き、集められた集合 `F`{.Agda}、その挿入補題 `F-in`{.Agda}、読み `pair-out`{.Agda} を取る。
+**構成** (`T`{.Agda}) `L.DefinableInjection`{.Agda} のモジュール `Graph`{.Agda} は、定義可能な写像のグラフを構成可能宇宙の集合として集める。この段階も記述原理を使う。任意の論理式に対する置換は構成可能宇宙全体にわたって量化するからである。`Dmap`{.Agda} でこれを `Gr`{.Agda} という名前で開き、集められた集合 `F`{.Agda}、その挿入補題 `F-in`{.Agda}、読み `pair-out`{.Agda} を取る。
 <!--/-->
 
 ```agda
@@ -865,13 +873,13 @@ The entries of this set are ordered pairs of an input and its value, with the in
 <!--en-->
 ## Recap
 
-The hypothesis `have`{.Agda} gave, at each input of `X`{.Agda}, only the sheaf existence of a witness in the stage. The least-element search `LW`{.Agda} turned it into the actual element `fn`{.Agda}, which satisfies `P`{.Agda}, lies in the stage `Lγ`{.Agda} and has no satisfying element below it in the order recorded by `Rγ`{.Agda} (`fn-holds`{.Agda}, `fn-in`{.Agda}, `fn-least`{.Agda}). By trichotomy this specification determines the value (`fn-unique`{.Agda}), and the formula `fo`{.Agda} expresses it exactly (`fo-out`{.Agda}, `fo-in`{.Agda}). Thus `Dmap`{.Agda} is a definable map, and its graph is the constructible set `T`{.Agda} (`T-in`{.Agda}, `T-out`{.Agda}). Null resizing is consumed twice: in the search, to decide whether a smaller element exists, and in the collection of the graph, where replacement for the formula `fo`{.Agda} quantifies over the whole constructible universe.
+The hypothesis `have`{.Agda} gave, at each input of `X`{.Agda}, only the sheaf existence of a witness in the stage. The least-element search, with the small copies `goodCopy`{.Agda}, turned it into the actual element `fn`{.Agda}, which satisfies `P`{.Agda}, lies in the stage `Lγ`{.Agda} and has no satisfying element below it in the order recorded by `Rγ`{.Agda} (`fn-holds`{.Agda}, `fn-in`{.Agda}, `fn-least`{.Agda}). By trichotomy this specification determines the value (`fn-unique`{.Agda}), and the formula `fo`{.Agda} expresses it exactly (`fo-out`{.Agda}, `fo-in`{.Agda}). Thus `Dmap`{.Agda} is a definable map, and its graph is the constructible set `T`{.Agda} (`T-in`{.Agda}, `T-out`{.Agda}). The description principle is consumed twice: in the search, through the small copies that decide whether a smaller element exists, and in the collection of the graph, where replacement for the formula `fo`{.Agda} quantifies over the whole constructible universe.
 <!--zh-->
 ## 回顾
 
-假设 `have`{.Agda} 在 `X`{.Agda} 的每个输入处只给出该[层]{.term-ref #stage}中见证的层化存在量化。最小元搜索 `LW`{.Agda} 把它变成实际的元素 `fn`{.Agda}：它满足 `P`{.Agda}，属于[层]{.term-ref #stage} `Lγ`{.Agda}，并且在 `Rγ`{.Agda} 所记录的序中，其下没有满足谓词的元素 (`fn-holds`{.Agda}、`fn-in`{.Agda}、`fn-least`{.Agda})。由三分律，这一规格决定取值 (`fn-unique`{.Agda})，而公式 `fo`{.Agda} 恰好表达它 (`fo-out`{.Agda}、`fo-in`{.Agda})。于是 `Dmap`{.Agda} 是可定义映射，它的图是可构造集合 `T`{.Agda} (`T-in`{.Agda}、`T-out`{.Agda})。零化命题降级被用了两次：一次在搜索中，用来判定是否存在更小的元素；一次在收集图时，其中对公式 `fo`{.Agda} 的替换要对整个可构造宇宙量化。
+假设 `have`{.Agda} 在 `X`{.Agda} 的每个输入处只给出该[层]{.term-ref #stage}中见证的层化存在量化。最小元搜索借助小副本 `goodCopy`{.Agda} 把它变成实际的元素 `fn`{.Agda}：它满足 `P`{.Agda}，属于[层]{.term-ref #stage} `Lγ`{.Agda}，并且在 `Rγ`{.Agda} 所记录的序中，其下没有满足谓词的元素 (`fn-holds`{.Agda}、`fn-in`{.Agda}、`fn-least`{.Agda})。由三分律，这一规格决定取值 (`fn-unique`{.Agda})，而公式 `fo`{.Agda} 恰好表达它 (`fo-out`{.Agda}、`fo-in`{.Agda})。于是 `Dmap`{.Agda} 是可定义映射，它的图是可构造集合 `T`{.Agda} (`T-in`{.Agda}、`T-out`{.Agda})。描述原理被用了两次：一次在搜索中，经由判定是否存在更小元素的小副本；一次在收集图时，其中对公式 `fo`{.Agda} 的替换要对整个可构造宇宙量化。
 <!--ja-->
 ## まとめ
 
-仮定 `have`{.Agda} が `X`{.Agda} の各入力で与えたのは、段階の中の証人の層化存在量化だけであった。最小要素の探索 `LW`{.Agda} がそれを実際の要素 `fn`{.Agda} に変えた。それは `P`{.Agda} を満たし、段階 `Lγ`{.Agda} に属し、`Rγ`{.Agda} が記録する順序でそれより下に充足要素をもたない (`fn-holds`{.Agda}、`fn-in`{.Agda}、`fn-least`{.Agda})。三分律により、この仕様は値を定め (`fn-unique`{.Agda})、論理式 `fo`{.Agda} がそれをちょうど表す (`fo-out`{.Agda}、`fo-in`{.Agda})。こうして `Dmap`{.Agda} は定義可能な写像であり、そのグラフは構成可能集合 `T`{.Agda} である (`T-in`{.Agda}、`T-out`{.Agda})。零化命題リサイズは二度使われる。一度は探索で、より小さい要素が存在するかを判定するため、もう一度はグラフを集めるときで、論理式 `fo`{.Agda} に対する置換が構成可能宇宙全体にわたって量化するためである。
+仮定 `have`{.Agda} が `X`{.Agda} の各入力で与えたのは、段階の中の証人の層化存在量化だけであった。最小要素の探索が、小さな複製 `goodCopy`{.Agda} を使って、それを実際の要素 `fn`{.Agda} に変えた。それは `P`{.Agda} を満たし、段階 `Lγ`{.Agda} に属し、`Rγ`{.Agda} が記録する順序でそれより下に充足要素をもたない (`fn-holds`{.Agda}、`fn-in`{.Agda}、`fn-least`{.Agda})。三分律により、この仕様は値を定め (`fn-unique`{.Agda})、論理式 `fo`{.Agda} がそれをちょうど表す (`fo-out`{.Agda}、`fo-in`{.Agda})。こうして `Dmap`{.Agda} は定義可能な写像であり、そのグラフは構成可能集合 `T`{.Agda} である (`T-in`{.Agda}、`T-out`{.Agda})。記述原理は二度使われる。一度は探索で、より小さい要素が存在するかを判定する小さな複製を通して、もう一度はグラフを集めるときで、論理式 `fo`{.Agda} に対する置換が構成可能宇宙全体にわたって量化するためである。
 <!--/-->

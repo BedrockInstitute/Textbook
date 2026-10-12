@@ -12,29 +12,29 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
 Condensation turns the Mostowski collapse of an elementary Skolem hull into a stage of the constructible hierarchy, but only on the hypothesis that every element of the collapse is already known to be constructible. The counting of hulls that follows needs a second fact: the hull itself must be an element of the constructible universe, so that the process producing it can be counted from inside. Neither fact is immediate: the hull is defined in the ambient hierarchy from codes of witnesses of unbounded nesting depth, the collapse is defined by a recursion of the metatheory along membership, and neither definition is stated inside `L`. This chapter proves both facts. It describes the collapse of a constructible set by a formula and shows that every collapse value is constructible (`PiIn`{.Agda}). It presents the hull as the union of the iterates of a definable closure step through the natural numbers, which makes the hull a constructible set (`hullL`{.Agda}). Feeding these two results into condensation, it makes condensation applicable to hulls of constructible sets (`condenses′`{.Agda}).
 
-The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. No declaration of the chapter mentions either one; both are passed on to the imported chapters. Separation for every formula, internal recursion and the satisfaction table take both, whereas the chapters on presentations, constructibility and ordinals take `Ω♯r`{.Agda} alone.
+The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. No declaration of the chapter mentions either one; both are passed on to the imported chapters. Separation for every formula, internal recursion and the satisfaction table take both, whereas the chapters on presentations, constructibility and ordinals take `Ω♯r`{.Agda} alone.
 <!--zh-->
 凝聚把初等 Skolem 壳的 Mostowski 塌缩变成可构造层级的一个[层]{.term-ref #stage}，但前提是塌缩的每个元素已知是可构造的。随后对壳的计数还需要第二个事实：壳本身必须是可构造宇宙的元素，这样产生它的过程才能从内部计数。这两个事实都不是显然的：壳在外围层级中由嵌套深度没有上界的见证码定义，塌缩由元理论中沿成员关系的递归定义，这两个定义都没有在 `L` 内部陈述。本章证明这两个事实。我们用公式描述可构造集合的塌缩，并证明塌缩的每个值都是可构造的 (`PiIn`{.Agda})。我们把壳表示为一个可定义的闭包步骤经自然数的各次迭代的并，这使壳成为可构造集合 (`hullL`{.Agda})。把这两个结果交给凝聚，凝聚便适用于可构造集合的壳 (`condenses′`{.Agda})。
 
-本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。本章自身的声明都没有提到这两者，它们只是传给所导入的各章。对任意公式的分离、内部递归与满足关系表需要两者，而关于呈现、可构造性与序数的各章只需要 `Ω♯r`{.Agda}。
+本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。本章自身的声明都没有提到这两者，它们只是传给所导入的各章。对任意公式的分离、内部递归与满足关系表需要两者，而关于呈现、可构造性与序数的各章只需要 `Ω♯r`{.Agda}。
 <!--ja-->
 凝縮は、初等的な Skolem 包の Mostowski 崩壊を構成可能階層の段階に変えるが、それは崩壊のすべての要素がすでに構成可能とわかっているという仮定の下でのことである。続く包の数え上げには第二の事実が要る。包そのものが構成可能宇宙の要素でなければならず、そうでなければそれを生む過程を内部から数えられない。どちらの事実も自明ではない。包は周囲の階層の中で、入れ子の深さに上限のない証人の符号から定義され、崩壊はメタ理論で所属に沿った再帰によって定義され、どちらの定義も `L` の内部では述べられていない。本章は二つの事実を証明する。構成可能集合の崩壊を論理式で記述し、崩壊のすべての値が構成可能であることを示す (`PiIn`{.Agda})。包を、定義可能な閉包の一ステップを自然数にわたって反復した結果の和集合として表し、包が構成可能集合であることを示す (`hullL`{.Agda})。この二つの結果を凝縮に渡すと、凝縮は構成可能集合の包に適用できる (`condenses′`{.Agda})。
 
-本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。本章自身の宣言はどちらにも言及せず、二つとも導入した各章に渡されるだけである。任意の論理式に対する分出、内部の再帰、充足関係の表は両方を必要とし、提示、構成可能性、順序数の各章は `Ω♯r`{.Agda} だけを必要とする。
+本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。本章自身の宣言はどちらにも言及せず、二つとも導入した各章に渡されるだけである。任意の論理式に対する分出、内部の再帰、充足関係の表は両方を必要とし、提示、構成可能性、順序数の各章は `Ω♯r`{.Agda} だけを必要とする。
 <!--/-->
 
 ```agda
-module L.GCH.ConstructibleHull {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.ConstructibleHull {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull )
@@ -56,36 +56,36 @@ open import L.Constructible {ℓ} Ω♯r
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; #∈ω )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; extensionalL )
-open import L.Axioms.Full {ℓ} (NullResizing→Description nr) Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ; ω-specL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
-open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct )
-open import L.Recursion.Graph {ℓ} (NullResizing→Description nr) Ω♯r using () renaming ( module Graph to RecursionGraph )
+open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of; mereFunct )
+open import L.Recursion.Graph {ℓ} ds Ω♯r using () renaming ( module Graph to RecursionGraph )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; envOverAt; envOverAt-transport; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; sucAtL; sucAtL-adequate; consAtL; consAtL-adequate; i0; i1; i2; i3; i4; i5; i6 )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
-open import L.Coding.EnvironmentSet {ℓ} (NullResizing→Description nr) Ω♯r using ( envS; Ix; envOver; module Recover )
-open import L.Coding.SatisfactionBridge {ℓ} (NullResizing→Description nr) Ω♯r using ( graph; envFor; envFor-graph )
-open import L.Coding.CodeSet {ℓ} (NullResizing→Description nr) Ω♯r using ( AllCodes; keyS; key∈AllCodes )
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envS; Ix; envOver; module Recover )
+open import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r using ( graph; envFor; envFor-graph )
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( AllCodes; keyS; key∈AllCodes )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( cupʟ; cupʟ-inl; cupʟ-inr )
-open import L.Coding.UniformSatisfaction {ℓ} (NullResizing→Description nr) Ω♯r using ( val-sat )
+open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( val-sat )
 open import L.Choice.CanonicalNames {ℓ} Ω♯r using ( limitCode; numeral∈limit; pr∈limit )
-open import L.Choice.NameComparison {ℓ} (NullResizing→Description nr) Ω♯r using ( freeCode-in; freeCode-out )
-open import L.Choice.InternalWellOrder {ℓ} (NullResizing→Description nr) Ω♯r using ( relL; relL-fill; relL-rep )
+open import L.Choice.NameComparison {ℓ} ds Ω♯r using ( freeCode-in; freeCode-out )
+open import L.Choice.InternalWellOrder {ℓ} ds Ω♯r using ( relL; relL-fill; relL-rep )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( orderAt; relOf )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; IsLeast; isPropLeastOf )
   renaming ( Tri to Tri∙; lt to tri-lt; eq to tri-eq; gt to tri-gt )
-open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( module Relation )
-open import L.GCH.OrderType {ℓ} nr Ω♯r
+open import L.GCH.CardinalSquareLaw {ℓ} ds Ω♯r using ( module Relation )
+open import L.GCH.OrderType {ℓ} ds Ω♯r
   using ( Complete; Src; ValueIs; Correct; completeAt; complete-in; complete-out; valueAt
         ; value-in; value-out; correctAt; correct-in; correct-out )
-open import L.GCH.OmegaRecursion {ℓ} nr Ω♯r using ( module Iterate )
+open import L.GCH.OmegaRecursion {ℓ} ds Ω♯r using ( module Iterate )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module HullStage; module Frame )
-open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( appC; appC-adequate )
-open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Superadequate )
-open import L.Coding.SatisfactionGraphSet {ℓ} (NullResizing→Description nr) Ω♯r using ( module SatGraph )
-open import L.GCH.CondensationTransfer {ℓ} nr Ω♯r using ( module Condense )
+open import L.InjectionComposition {ℓ} ds Ω♯r using ( appC; appC-adequate )
+open import L.GCH.AdequateStages {ℓ} ds Ω♯r using ( Superadequate )
+open import L.Coding.SatisfactionGraphSet {ℓ} ds Ω♯r using ( module SatGraph )
+open import L.GCH.CondensationTransfer {ℓ} ds Ω♯r using ( module Condense )
 ```
 
 <!--en-->
@@ -337,15 +337,15 @@ The element is the one named by the index. It belongs to `x`{.Agda} by `member x
 <!--en-->
 ### The membership relation of `M`{.Agda} as a set
 
-The formula describing the collapse needs the relation of membership inside `M`{.Agda} as a constant, so that relation must itself be an element of `L`. The module `Relation`{.Agda}, from the chapter on coded injections, carves a set of ordered pairs out of a bound built from `Mʟ`{.Agda}, given three pieces of data: a formula with three free variables, a predicate on pairs with truth values in `Ω♯⁺ ℓ`{.Agda}, and the adequacy of the formula for the predicate in both directions. Here the formula says that its first coordinate and its second coordinate belong to `M`{.Agda}, and that the first belongs to the second. The predicate says the same in the hierarchy, using the conjunction of null propositions. The formula and the predicate agree literally, so both adequacy proofs are the identity. Separation for a formula of arbitrary complexity is used inside `Relation`{.Agda}, and with it null resizing.
+The formula describing the collapse needs the relation of membership inside `M`{.Agda} as a constant, so that relation must itself be an element of `L`. The module `Relation`{.Agda}, from the chapter on coded injections, carves a set of ordered pairs out of a bound built from `Mʟ`{.Agda}, given three pieces of data: a formula with three free variables, a predicate on pairs with truth values in `Ω♯⁺ ℓ`{.Agda}, and the adequacy of the formula for the predicate in both directions. Here the formula says that its first coordinate and its second coordinate belong to `M`{.Agda}, and that the first belongs to the second. The predicate says the same in the hierarchy, using the conjunction of null propositions. The formula and the predicate agree literally, so both adequacy proofs are the identity. Separation for a formula of arbitrary complexity is used inside `Relation`{.Agda}, and with it the description principle.
 <!--zh-->
 ### `M`{.Agda} 的成员关系作为集合
 
-描述塌缩的公式需要把 `M`{.Agda} 内部的成员关系取作常元，所以这个关系本身必须是 `L` 的元素。模块 `Relation`{.Agda} 来自讲编码单射的那一章，它给定三项数据，就从一个由 `Mʟ`{.Agda} 构成的界中分离出一个有序对的集合：一条含三个自由变元的公式、一个作用于有序对且取值在 `Ω♯⁺ ℓ`{.Agda} 中的谓词，以及公式对该谓词的双向充分性。这里的公式说它的第一坐标与第二坐标都属于 `M`{.Agda}，并且第一个属于第二个。谓词在层级中说同样的话，用的是零化命题的合取。公式与谓词在字面上一致，所以两个充分性证明都是恒等。`Relation`{.Agda} 内部用到对任意复杂度公式的分离，因而用到零化命题降级。
+描述塌缩的公式需要把 `M`{.Agda} 内部的成员关系取作常元，所以这个关系本身必须是 `L` 的元素。模块 `Relation`{.Agda} 来自讲编码单射的那一章，它给定三项数据，就从一个由 `Mʟ`{.Agda} 构成的界中分离出一个有序对的集合：一条含三个自由变元的公式、一个作用于有序对且取值在 `Ω♯⁺ ℓ`{.Agda} 中的谓词，以及公式对该谓词的双向充分性。这里的公式说它的第一坐标与第二坐标都属于 `M`{.Agda}，并且第一个属于第二个。谓词在层级中说同样的话，用的是零化命题的合取。公式与谓词在字面上一致，所以两个充分性证明都是恒等。`Relation`{.Agda} 内部用到对任意复杂度公式的分离，因而用到描述原理。
 <!--ja-->
 ### `M`{.Agda} の所属関係を集合として表す
 
-崩壊を記述する論理式は、`M`{.Agda} の内部の所属関係を定数として必要とするので、この関係そのものが `L` の要素でなければならない。モジュール `Relation`{.Agda} は符号化された単射の章から来て、三つのデータが与えられると、`Mʟ`{.Agda} から作った上界から順序対の集合を切り出す。三つのデータとは、自由変数を三つもつ論理式、順序対についての述語で真理値が `Ω♯⁺ ℓ`{.Agda} にあるもの、そして論理式の述語に対する両方向の妥当性である。ここでは論理式は、第一座標と第二座標がともに `M`{.Agda} に属し、第一が第二に属することを述べる。述語は同じことを階層で、零化命題の連言を使って述べる。論理式と述語は文字どおり一致するので、二つの妥当性の証明はどちらも恒等である。`Relation`{.Agda} の内部では任意の複雑さの論理式に対する分出が使われ、したがって零化命題リサイズが使われる。
+崩壊を記述する論理式は、`M`{.Agda} の内部の所属関係を定数として必要とするので、この関係そのものが `L` の要素でなければならない。モジュール `Relation`{.Agda} は符号化された単射の章から来て、三つのデータが与えられると、`Mʟ`{.Agda} から作った上界から順序対の集合を切り出す。三つのデータとは、自由変数を三つもつ論理式、順序対についての述語で真理値が `Ω♯⁺ ℓ`{.Agda} にあるもの、そして論理式の述語に対する両方向の妥当性である。ここでは論理式は、第一座標と第二座標がともに `M`{.Agda} に属し、第一が第二に属することを述べる。述語は同じことを階層で、零化命題の連言を使って述べる。論理式と述語は文字どおり一致するので、二つの妥当性の証明はどちらも恒等である。`Relation`{.Agda} の内部では任意の複雑さの論理式に対する分出が使われ、したがって記述原理が使われる。
 <!--/-->
 
 ```agda
@@ -757,11 +757,11 @@ The tables built below are indexed by a slice of `M`{.Agda}: the elements of `M`
 ```
 
 <!--en-->
-**Construction** (`cut`{.Agda}) Separation `hasSeparationL`{.Agda} applied to `Mʟ`{.Agda} and `cutFo`{.Agda} returns the slice as an element of `CS.S`{.Agda}. This is separation for a formula of arbitrary complexity, and so it consumes null resizing. The definition and the three facts about it that follow are `opaque`{.Agda}, so later proofs use the slice only through them.
+**Construction** (`cut`{.Agda}) Separation `hasSeparationL`{.Agda} applied to `Mʟ`{.Agda} and `cutFo`{.Agda} returns the slice as an element of `CS.S`{.Agda}. This is separation for a formula of arbitrary complexity, and so it consumes the description principle. The definition and the three facts about it that follow are `opaque`{.Agda}, so later proofs use the slice only through them.
 <!--zh-->
-**构造** (`cut`{.Agda}) 把分离 `hasSeparationL`{.Agda} 用于 `Mʟ`{.Agda} 与 `cutFo`{.Agda}，就得到切片，它是 `CS.S`{.Agda} 的元素。这是对任意复杂度公式的分离，因而用到零化命题降级。该定义以及随后关于它的三条事实都是 `opaque`{.Agda} 的，所以后面的证明只通过这些事实使用切片。
+**构造** (`cut`{.Agda}) 把分离 `hasSeparationL`{.Agda} 用于 `Mʟ`{.Agda} 与 `cutFo`{.Agda}，就得到切片，它是 `CS.S`{.Agda} 的元素。这是对任意复杂度公式的分离，因而用到描述原理。该定义以及随后关于它的三条事实都是 `opaque`{.Agda} 的，所以后面的证明只通过这些事实使用切片。
 <!--ja-->
-**構成** (`cut`{.Agda}) 分出 `hasSeparationL`{.Agda} を `Mʟ`{.Agda} と `cutFo`{.Agda} に適用すると、スライスが `CS.S`{.Agda} の要素として得られる。これは任意の複雑さの論理式に対する分出であり、したがって零化命題リサイズを使う。この定義と、それについての続く三つの事実は `opaque`{.Agda} であり、以後の証明はスライスをそれらを通してだけ使う。
+**構成** (`cut`{.Agda}) 分出 `hasSeparationL`{.Agda} を `Mʟ`{.Agda} と `cutFo`{.Agda} に適用すると、スライスが `CS.S`{.Agda} の要素として得られる。これは任意の複雑さの論理式に対する分出であり、したがって記述原理を使う。この定義と、それについての続く三つの事実は `opaque`{.Agda} であり、以後の証明はスライスをそれらを通してだけ使う。
 <!--/-->
 
 ```agda
@@ -5099,11 +5099,11 @@ The second disjunct gives the equation with `∅`{.Agda}. In the third, the exis
 ```
 
 <!--en-->
-**Construction** (`Φ`{.Agda}) The step is the set that separation, `hasSeparationL`{.Agda}, cuts out of the bound `Bnd Z`{.Agda} by `sepFo Z`{.Agda}. This is separation for a formula of arbitrary complexity and consumes null resizing. The definition is `opaque`{.Agda}, together with its specification.
+**Construction** (`Φ`{.Agda}) The step is the set that separation, `hasSeparationL`{.Agda}, cuts out of the bound `Bnd Z`{.Agda} by `sepFo Z`{.Agda}. This is separation for a formula of arbitrary complexity and consumes the description principle. The definition is `opaque`{.Agda}, together with its specification.
 <!--zh-->
-**构造** (`Φ`{.Agda}) 步骤是分离 `hasSeparationL`{.Agda} 用 `sepFo Z`{.Agda} 从界 `Bnd Z`{.Agda} 中分离出的集合。这是对任意复杂度公式的分离，要用零化命题降级。该定义连同它的规格都是 `opaque`{.Agda} 的。
+**构造** (`Φ`{.Agda}) 步骤是分离 `hasSeparationL`{.Agda} 用 `sepFo Z`{.Agda} 从界 `Bnd Z`{.Agda} 中分离出的集合。这是对任意复杂度公式的分离，要用描述原理。该定义连同它的规格都是 `opaque`{.Agda} 的。
 <!--ja-->
-**構成** (`Φ`{.Agda}) 操作は、分出 `hasSeparationL`{.Agda} が `sepFo Z`{.Agda} によって上界 `Bnd Z`{.Agda} から切り出す集合である。これは任意の複雑さの論理式に対する分出であり、零化命題リサイズを使う。定義はその仕様とともに `opaque`{.Agda} である。
+**構成** (`Φ`{.Agda}) 操作は、分出 `hasSeparationL`{.Agda} が `sepFo Z`{.Agda} によって上界 `Bnd Z`{.Agda} から切り出す集合である。これは任意の複雑さの論理式に対する分出であり、記述原理を使う。定義はその仕様とともに `opaque`{.Agda} である。
 <!--/-->
 
 ```agda

@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter formulates the generalized continuum hypothesis for the constructible universe (`GCHStatement`{.Agda}): for every infinite internal cardinal there is a successor cardinal, in the sense of the sheaf existential, with coded injections in both directions between it and the power set that the model supplies. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter formulates the generalized continuum hypothesis for the constructible universe (`GCHStatement`{.Agda}): for every infinite internal cardinal there is a successor cardinal, in the sense of the sheaf existential, with coded injections in both directions between it and the power set that the model supplies. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章为可构造宇宙陈述广义连续统假设 (`GCHStatement`{.Agda})：对每个无穷的内部基数，在层化存在量化的意义下存在一个后继基数，它与模型所给出的幂集之间在两个方向上都有编码单射。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章为可构造宇宙陈述广义连续统假设 (`GCHStatement`{.Agda})：对每个无穷的内部基数，在层化存在量化的意义下存在一个后继基数，它与模型所给出的幂集之间在两个方向上都有编码单射。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、構成可能宇宙に対する一般連続体仮説を述べる (`GCHStatement`{.Agda})。無限な内部基数ごとに、層化存在量化の意味で後続基数が存在し、それとモデルが与える冪集合の間に両方向の符号化された単射がある。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、構成可能宇宙に対する一般連続体仮説を述べる (`GCHStatement`{.Agda})。無限な内部基数ごとに、層化存在量化の意味で後続基数が存在し、それとモデルが与える冪集合の間に両方向の符号化された単射がある。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -29,11 +29,11 @@ module L.GCH {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ∥_∥♯[_] )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ω )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; module Stable )
 open import L.Cardinal {ℓ} Ω♯r using ( IsCardinalL; InjL; SuccCardL )
 ```
 
@@ -42,26 +42,26 @@ open import L.Cardinal {ℓ} Ω♯r using ( IsCardinalL; InjL; SuccCardL )
 
 Inside `L`, the generalized continuum hypothesis compares two sets attached to every infinite internal cardinal `κ`{.Agda}: its power set and its successor cardinal. In this development, having the same size is expressed by internal coded injections in both directions, `InjL`{.Agda}. The hypothesis therefore says that the power set of `κ`{.Agda} and the successor cardinal of `κ`{.Agda} inject into each other inside `L`. This chapter formulates that comparison, using the power set that the model itself supplies.
 
-The quantifier ranges over `S`{.Agda}, the carrier of the constructible structure, so an element is a set of the hierarchy together with a certificate that it is constructible. Membership in `ω`{.Agda} is read through the underlying type `x ∈ᵗ y`{.Agda} of the membership of the hierarchy, and its negation will say that a cardinal is infinite. The module `ModelL`{.Agda} collects the notions of a model of ZF over the constructible structure.
+The quantifier ranges over `S`{.Agda}, the carrier of the constructible structure, so an element is a set of the hierarchy together with a certificate that it is constructible. Membership in `ω`{.Agda} is read through the underlying type `x ∈ᵗ y`{.Agda} of the membership of the hierarchy, and its negation will say that a cardinal is infinite. The module `ModelL`{.Agda} collects the notions of a model of ZF over the constructible structure `Stable.𝒮ʟ`{.Agda} of the stable reading, the reading in which the model theorems of the constructible universe are stated. Its carrier is the same type `S`{.Agda}, so the internal notions of the statement, read in the sheaf reading as in the chapters on cardinals, apply to the sets of the model.
 <!--zh-->
 ## 陈述
 
 在 `L` 内部，广义连续统假设比较附属于每个无穷内部基数 `κ`{.Agda} 的两个集合：它的幂集和它的后继基数。在本书中，「大小相同」由两个方向上的内部编码单射 `InjL`{.Agda} 来表达。所以这个假设说：`κ`{.Agda} 的幂集与 `κ`{.Agda} 的后继基数在 `L` 内部互相单射。本章用模型自己提供的幂集来陈述这一比较。
 
-量词取遍 `S`{.Agda}，即可构造结构的载体，所以元素是[层级]{.term-ref #hierarchy}的一个集合连同它可构造的证书。属于 `ω`{.Agda} 通过[层级]{.term-ref #hierarchy}成员关系的底层类型 `x ∈ᵗ y`{.Agda} 来读，它的否定将表示基数是无穷的。模块 `ModelL`{.Agda} 汇集了可构造结构上 ZF 模型的各个概念。
+量词取遍 `S`{.Agda}，即可构造结构的载体，所以元素是[层级]{.term-ref #hierarchy}的一个集合连同它可构造的证书。属于 `ω`{.Agda} 通过[层级]{.term-ref #hierarchy}成员关系的底层类型 `x ∈ᵗ y`{.Agda} 来读，它的否定将表示基数是无穷的。模块 `ModelL`{.Agda} 汇集了稳定读法中的可构造结构 `Stable.𝒮ʟ`{.Agda} 上 ZF 模型的各个概念，可构造宇宙的模型定理正是在这种读法中陈述的。它的载体是同一个类型 `S`{.Agda}，所以陈述中的内部概念 (与基数各章一样按层读法来读) 适用于模型的集合。
 <!--ja-->
 ## 主張
 
 `L` の内部で、一般連続体仮説は、無限な内部基数 `κ`{.Agda} ごとに付随する二つの集合、すなわちその冪集合とその後続基数を比べる。本書では、同じ大きさをもつことは、両方向の内部の符号化された単射 `InjL`{.Agda} で表される。したがってこの仮説は、`κ`{.Agda} の冪集合と `κ`{.Agda} の後続基数が `L` の内部で互いに単射に入ることを述べる。本章は、この比較を、モデル自身が与える冪集合を用いて定式化する。
 
-量化子は `S`{.Agda}、すなわち構成可能構造の台を走るので、要素は階層の集合と、それが構成可能であることの証明書の対である。`ω`{.Agda} への帰属は階層の帰属関係の基礎型 `x ∈ᵗ y`{.Agda} を通して読まれ、その否定が基数の無限性を表す。モジュール `ModelL`{.Agda} は、構成可能構造の上の ZF のモデルの概念をまとめる。
+量化子は `S`{.Agda}、すなわち構成可能構造の台を走るので、要素は階層の集合と、それが構成可能であることの証明書の対である。`ω`{.Agda} への帰属は階層の帰属関係の基礎型 `x ∈ᵗ y`{.Agda} を通して読まれ、その否定が基数の無限性を表す。モジュール `ModelL`{.Agda} は、安定な読み方での構成可能構造 `Stable.𝒮ʟ`{.Agda} の上の ZF のモデルの概念をまとめる。構成可能宇宙のモデルの定理はこの読み方で述べられる。その台は同じ型 `S`{.Agda} なので、主張の内部の概念 (基数の章と同じく層の読み方で読む) はモデルの集合に適用できる。
 <!--/-->
 
 ```agda
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open ZFStructure 𝒮ʟ using ( S )
 
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel Stable.𝒮ʟ stableTruth
 ```
 
 <!--en-->

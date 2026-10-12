@@ -12,62 +12,65 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter reduces the generalized continuum hypothesis for the constructible universe to four internal estimates: the counting of infinite stages (`StageCountedCoded`{.Agda}), the placement of bounded subsets in controlled stages (`InternalBoundedSubset`{.Agda}), the injection of a successor cardinal into the power set (`SuccIntoPower`{.Agda}) and the existence of successor cardinals (`SuccCardExists`{.Agda}). It proves the last of them and derives `GCHStatement`{.Agda} from the four (`gch-from-internal-bill`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter reduces the generalized continuum hypothesis for the constructible universe to four internal estimates: the counting of infinite stages (`StageCountedCoded`{.Agda}), the placement of bounded subsets in controlled stages (`InternalBoundedSubset`{.Agda}), the injection of a successor cardinal into the power set (`SuccIntoPower`{.Agda}) and the existence of successor cardinals (`SuccCardExists`{.Agda}). It proves the last of them and derives `GCHStatement`{.Agda} from the four (`gch-from-internal-bill`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
-The existence of a successor cardinal is a minimization. Above the given cardinal `κ`{.Agda} there is a cardinal `θ`{.Agda}, and among the members of the successor of `θ`{.Agda} a least cardinal above `κ`{.Agda} can be searched for. At each step the search asks whether a smaller candidate exists, and that question is a proposition one level above the search space. Deciding it is internal excluded middle one level up, which null resizing supplies; this is the one place where the chapter's own code uses `nr`{.Agda}. The other uses are indirect: `nr`{.Agda} is passed to the chapters on larger cardinals and on the composition of coded injections, whose results are imported.
+The existence of a successor cardinal is a minimization. Above the given cardinal `κ`{.Agda} there is a cardinal `θ`{.Agda}, and among the members of the successor of `θ`{.Agda} a least cardinal above `κ`{.Agda} can be searched for. At each step the search asks whether a smaller candidate exists, and that question is a proposition one level above the search space. The question has no small copy of its own, but the candidates are stable, so stable resizing, which the description principle implies, gives them small copies, and with these copies the free excluded middle for propositions with small copies decides the question; this is the one place where the chapter's own code uses `ds`{.Agda}. The other uses are indirect: `ds`{.Agda} is passed to the chapters on larger cardinals and on the composition of coded injections, whose results are imported.
 <!--zh-->
-本章把可构造宇宙的广义连续统假设归结为四条内部估计：无穷[层]{.term-ref #stage}的计数 (`StageCountedCoded`{.Agda})、有界子集落在受控[层]{.term-ref #stage} (`InternalBoundedSubset`{.Agda})、后继基数单射到幂集 (`SuccIntoPower`{.Agda})、后继基数的存在 (`SuccCardExists`{.Agda})。本章证明其中最后一条，并由这四条推出 `GCHStatement`{.Agda}(`gch-from-internal-bill`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章把可构造宇宙的广义连续统假设归结为四条内部估计：无穷[层]{.term-ref #stage}的计数 (`StageCountedCoded`{.Agda})、有界子集落在受控[层]{.term-ref #stage} (`InternalBoundedSubset`{.Agda})、后继基数单射到幂集 (`SuccIntoPower`{.Agda})、后继基数的存在 (`SuccCardExists`{.Agda})。本章证明其中最后一条，并由这四条推出 `GCHStatement`{.Agda}(`gch-from-internal-bill`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
-后继基数的存在是一个求最小的问题。给定基数 `κ`{.Agda} 之上有基数 `θ`{.Agda}，在 `θ`{.Agda} 的后继的元素之中，可以搜索 `κ`{.Agda} 之上的最小基数。搜索的每一步都问是否存在更小的候选，这个问题是比搜索空间高一级的命题。判定它要用高一级的内部排中律，由零化命题降级提供；这是本章自己的代码使用 `nr`{.Agda} 的唯一一处。其余的使用是间接的：`nr`{.Agda} 被传给关于更大基数的章节和关于编码单射复合的章节，本章导入它们的结果。
+后继基数的存在是一个求最小的问题。给定基数 `κ`{.Agda} 之上有基数 `θ`{.Agda}，在 `θ`{.Agda} 的后继的元素之中，可以搜索 `κ`{.Agda} 之上的最小基数。搜索的每一步都问是否存在更小的候选，这个问题是比搜索空间高一级的命题。这个问题自身没有小副本，但候选性是稳定的，所以描述原理所蕴涵的稳定命题降级为它提供小副本，有了这些副本，对有小副本的命题免费的排中律就能判定这个问题；这是本章自己的代码使用 `ds`{.Agda} 的唯一一处。其余的使用是间接的：`ds`{.Agda} 被传给关于更大基数的章节和关于编码单射复合的章节，本章导入它们的结果。
 <!--ja-->
-本章は、構成可能宇宙に対する一般連続体仮説を四つの内部評価に帰着させる。無限段階の計数 (`StageCountedCoded`{.Agda})、有界部分集合が制御された段階に現れること (`InternalBoundedSubset`{.Agda})、後続基数の冪集合への単射 (`SuccIntoPower`{.Agda})、後続基数の存在 (`SuccCardExists`{.Agda}) である。最後の一つを本章で証明し、四つから `GCHStatement`{.Agda} を導く (`gch-from-internal-bill`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙に対する一般連続体仮説を四つの内部評価に帰着させる。無限段階の計数 (`StageCountedCoded`{.Agda})、有界部分集合が制御された段階に現れること (`InternalBoundedSubset`{.Agda})、後続基数の冪集合への単射 (`SuccIntoPower`{.Agda})、後続基数の存在 (`SuccCardExists`{.Agda}) である。最後の一つを本章で証明し、四つから `GCHStatement`{.Agda} を導く (`gch-from-internal-bill`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
-後続基数の存在は最小化の問題である。与えられた基数 `κ`{.Agda} の上に基数 `θ`{.Agda} があり、`θ`{.Agda} の後者の要素の中から、`κ`{.Agda} より上の最小の基数を探すことができる。探索の各段階では、より小さい候補が存在するかを問うが、この問いは探索空間より一つ上のレベルの命題である。それを判定するには一つ上のレベルの内部排中律が要り、零化命題リサイズがそれを与える。本章自身のコードが `nr`{.Agda} を使うのはここだけである。他の使用は間接的であり、`nr`{.Agda} はより大きい基数の章と符号化された単射の合成の章へ渡され、本章はそれらの結果を取り込む。
+後続基数の存在は最小化の問題である。与えられた基数 `κ`{.Agda} の上に基数 `θ`{.Agda} があり、`θ`{.Agda} の後者の要素の中から、`κ`{.Agda} より上の最小の基数を探すことができる。探索の各段階では、より小さい候補が存在するかを問うが、この問いは探索空間より一つ上のレベルの命題である。この問いはそれ自身では小さな複製をもたないが、候補であることは安定なので、記述原理が導く安定命題リサイズが小さな複製を与え、その複製があれば、小さな複製をもつ命題についての無償の排中律が問いを判定する。本章自身のコードが `ds`{.Agda} を使うのはここだけである。他の使用は間接的であり、`ds`{.Agda} はより大きい基数の章と符号化された単射の合成の章へ渡され、本章はそれらの結果を取り込む。
 <!--/-->
 
 ```agda
-module L.GCH.Assembly {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.Assembly {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; map♯; bind♯; recΩ )
-open import Base.ResizedLEM using ( module Classical )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+  using ( Ω♯⁺; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ; stable→null )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ω )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; IsOrd; Lset; Lset-mono; isL; isL-trans )
+  using ( 𝒮ʟ; IsOrd; Lset; Lset-mono; isL; isL-trans; module Stable )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
-open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; leastExists; module SWO♯ )
+open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; module SWO♯ )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
+open import V.Description using ( Description→StableResizing )
+import V.Description
+open import Base.InternalLEM using ( hasSize )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( isL-Lset )
 open import L.Cardinal {ℓ} Ω♯r
   using ( InjL; SuccCardL; IsCardinalL; module LeastCardInjL )
-open import L.CardinalAbove {ℓ} nr Ω♯r using ( CardAboveL )
+open import L.CardinalAbove {ℓ} ds Ω♯r using ( CardAboveL )
 open import L.GCH {ℓ} Ω♯r using ( GCHStatement )
-open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( inclusion-coded; injl-trans )
+open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl-trans )
 ```
 
 <!--en-->
 ## Four internal estimates
 
-The statement of GCH compares the power set of a cardinal with its successor cardinal, so it is about two structures at once. The ambient hierarchy carries membership `_∈ᵗ_`{.Agda}, and the structure `𝒮ʟ`{.Agda} of constructible sets carries the model-theoretic vocabulary. We open the latter as `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets. The module `ModelL`{.Agda} contains the record `ModelL.isZFModel`{.Agda}; a model `zf`{.Agda} of it supplies the power set `𝒫`{.Agda} that GCH talks about, the internal power set of the constructible universe, not the ambient one.
+The statement of GCH compares the power set of a cardinal with its successor cardinal, so it is about two structures at once. The ambient hierarchy carries membership `_∈ᵗ_`{.Agda}, and the structure `𝒮ʟ`{.Agda} of constructible sets carries the model-theoretic vocabulary. We open the latter as `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets. The module `ModelL`{.Agda} contains the record `ModelL.isZFModel`{.Agda} of models in the stable reading, the reading in which the model theorems of the constructible universe are stated; a model `zf`{.Agda} of it supplies the power set `𝒫`{.Agda} that GCH talks about, the internal power set of the constructible universe, not the ambient one. The internal notions themselves are read in the sheaf reading, as in the chapters on cardinals, and `Sh`{.Agda} supplies the inclusion of that reading. The module `SV`{.Agda} passes between the membership type and the stable membership of the models.
 <!--zh-->
 ## 四条内部估计
 
-GCH 的陈述把一个基数的幂集与它的后继基数相比较，所以同时涉及两个结构。环境层级带有成员关系 `_∈ᵗ_`{.Agda}，可构造集合的结构 `𝒮ʟ`{.Agda} 带有模型论的词汇。我们把后者打开为 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合。模块 `ModelL`{.Agda} 含有记录 `ModelL.isZFModel`{.Agda}；它的一个模型 `zf`{.Agda} 提供 GCH 所谈论的幂集 `𝒫`{.Agda}，即可构造宇宙的内部幂集，而不是环境中的幂集。
+GCH 的陈述把一个基数的幂集与它的后继基数相比较，所以同时涉及两个结构。环境层级带有成员关系 `_∈ᵗ_`{.Agda}，可构造集合的结构 `𝒮ʟ`{.Agda} 带有模型论的词汇。我们把后者打开为 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合。模块 `ModelL`{.Agda} 含有稳定读法中的模型记录 `ModelL.isZFModel`{.Agda}，可构造宇宙的模型定理正是在这种读法中陈述的；它的一个模型 `zf`{.Agda} 提供 GCH 所谈论的幂集 `𝒫`{.Agda}，即可构造宇宙的内部幂集，而不是环境中的幂集。内部概念本身按层读法来读，与基数各章一样，`Sh`{.Agda} 提供这种读法中的包含关系。模块 `SV`{.Agda} 在成员关系类型与模型的稳定成员关系之间往返。
 <!--ja-->
 ## 四つの内部評価
 
-GCH の主張は基数の冪集合とその後続基数を比べるので、二つの構造が同時に関わる。周囲の階層は帰属関係 `_∈ᵗ_`{.Agda} をもち、構成可能集合の構造 `𝒮ʟ`{.Agda} はモデル論の語彙をもつ。構造 `𝒮ʟ`{.Agda} を `SL`{.Agda} として開くと、`SL.S`{.Agda} が構成可能集合を表す。モジュール `ModelL`{.Agda} にはレコード `ModelL.isZFModel`{.Agda} があり、そのモデル `zf`{.Agda} は GCH が語る冪集合 `𝒫`{.Agda}、すなわち周囲のものではなく構成可能宇宙の内部の冪集合を与える。
+GCH の主張は基数の冪集合とその後続基数を比べるので、二つの構造が同時に関わる。周囲の階層は帰属関係 `_∈ᵗ_`{.Agda} をもち、構成可能集合の構造 `𝒮ʟ`{.Agda} はモデル論の語彙をもつ。構造 `𝒮ʟ`{.Agda} を `SL`{.Agda} として開くと、`SL.S`{.Agda} が構成可能集合を表す。モジュール `ModelL`{.Agda} には、安定な読み方、すなわち構成可能宇宙のモデルの定理が述べられる読み方でのモデルのレコード `ModelL.isZFModel`{.Agda} があり、そのモデル `zf`{.Agda} は GCH が語る冪集合 `𝒫`{.Agda}、すなわち周囲のものではなく構成可能宇宙の内部の冪集合を与える。内部の概念そのものは、基数の章と同じく層の読み方で読み、`Sh`{.Agda} がその読み方での包含を与える。モジュール `SV`{.Agda} は帰属の型とモデルの安定な帰属の間を行き来する。
 <!--/-->
 
 ```agda
@@ -76,7 +79,9 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 module SL = ZFStructure 𝒮ʟ
 
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel Stable.𝒮ʟ stableTruth
+private module Sh = FOL.ZFModel 𝒮ʟ sheafTruth using ( _⊆ˢ_ )
+private module SV = V.Description.Stable {ℓ}
 ```
 
 <!--en-->
@@ -159,19 +164,19 @@ SuccCardExists =
 
 Let `κ`{.Agda} be a constructible ordinal, and let `θ`{.Agda} be an ordinal internal cardinal with `κ ∈ᵗ θ`{.Agda}, which `CardAboveL`{.Agda} provides. The module `Reduce`{.Agda} below turns this into a least cardinal above `κ`{.Agda}. The search space is the small presentation of the ordinal `sucV (θ .fst)`{.Agda}. Its indices stand for the ordinals up to `θ`{.Agda}, and `θ`{.Agda} itself is among them, so the family of candidates is nonempty. The strict well-order of this presentation by membership lets the search find the least candidate.
 
-The least-element search asks, at each element, whether a smaller candidate exists. That question lives one level above the presentation, so the search needs internal excluded middle one level up. This is the corollary `Classical.byCases`{.Agda} of internal excluded middle one level up, and null resizing is what lets us use it.
+The least-element search asks, at each element, whether a smaller candidate exists. That question lives one level above the presentation. The candidate property is stable, so under the description principle it has small copies, and with them the question has a small copy that the free excluded middle for such propositions decides.
 <!--zh-->
 ## 更大的内部基数存在
 
 设 `κ`{.Agda} 是可构造序数，设 `θ`{.Agda} 是满足 `κ ∈ᵗ θ`{.Agda} 的序数内部基数，它由 `CardAboveL`{.Agda} 提供。下面的模块 `Reduce`{.Agda} 把它化为 `κ`{.Agda} 之上的最小基数。搜索空间是序数 `sucV (θ .fst)`{.Agda} 的小呈现。它的索引代表不超过 `θ`{.Agda} 的序数，`θ`{.Agda} 本身也在其中，所以候选族非空。这个呈现按成员关系构成的严格良序，让搜索得以找到最小的候选。
 
-最小元的搜索在每个元素处问是否存在更小的候选。这个问题位于呈现之上一级，所以搜索需要高一级的内部排中律。这就是高一级内部排中律的推论 `Classical.byCases`{.Agda}，而零化命题降级使我们能够使用它。
+最小元的搜索在每个元素处问是否存在更小的候选。这个问题位于呈现之上一级。候选性质是稳定的，所以在描述原理之下它有小副本；有了这些副本，这个问题就有小副本，由对这类命题免费的排中律判定。
 <!--ja-->
 ## より大きい内部の基数が存在する
 
 `κ`{.Agda} を構成可能な順序数とし、`θ`{.Agda} を `κ ∈ᵗ θ`{.Agda} を満たす順序数の内部の基数とする。これは `CardAboveL`{.Agda} が与える。以下のモジュール `Reduce`{.Agda} は、これを `κ`{.Agda} より上の最小の基数に変える。探索空間は順序数 `sucV (θ .fst)`{.Agda} の小さな提示である。その添字は `θ`{.Agda} までの順序数を表し、`θ`{.Agda} 自身もその中にあるので、候補の族は空でない。この提示の帰属による狭義の整列順序が、最小の候補の探索を可能にする。
 
-最小要素の探索は、各要素で、より小さい候補が存在するかを問う。この問いは提示より一つ上のレベルにあるので、探索には一つ上のレベルの内部排中律が要る。これが一つ上のレベルの内部排中律の系 `Classical.byCases`{.Agda} であり、それを使えるようにするのが零化命題リサイズである。
+最小要素の探索は、各要素で、より小さい候補が存在するかを問う。この問いは提示より一つ上のレベルにある。候補の性質は安定なので、記述原理のもとで小さな複製をもち、それがあれば問いは小さな複製をもち、そのような命題についての無償の排中律がそれを判定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -309,17 +314,46 @@ The index `self`{.Agda} presents a constructible set whose underlying set is `θ
 ```
 
 <!--en-->
-**Construction** (`least`{.Agda}) The search `leastExists w`{.Agda} returns, in the sheaf existential, a least candidate. It takes as hypothesis a decision of every question `Q`{.Agda} at level `ℓ-suc ℓ`{.Agda}, in the form `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]`{.Agda}, because the questions it asks are of this kind. We supply it by `Classical.byCases nr`{.Agda}, which proves a null goal by cases on any proposition at level `ℓ-suc ℓ`{.Agda}. The goal here is the sheaf existential `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ]`{.Agda}, which is null by `null∥∥♯`{.Agda}, and each branch is `∣ inl q ∣♯`{.Agda} or `∣ inr nq ∣♯`{.Agda}. This is the only direct use of null resizing in the chapter.
+**Lemma** (`goodCopy`{.Agda}) Under the description principle, every candidate predicate `Good b`{.Agda} has a small copy. It is stable without any assumption: internal cardinality is a negation, and membership is stable by `SV.stable∈`{.Agda}. Stable resizing, which the description principle implies (`Description→StableResizing`{.Agda}), gives the copy. This is the only direct use of the description principle in the chapter.
 <!--zh-->
-**构造** (`least`{.Agda}) 搜索 `leastExists w`{.Agda} 在层化存在量化之中返回一个最小候选。它的假设是对等级 `ℓ-suc ℓ`{.Agda} 上每个问题 `Q`{.Agda} 的判定，形式为 `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]`{.Agda}，因为它所问的问题属于这一类。我们用 `Classical.byCases nr`{.Agda} 来提供它，它对等级 `ℓ-suc ℓ`{.Agda} 上的任意命题分情形，证明零化的目标。这里的目标是层化存在量化 `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ]`{.Agda}，它由 `null∥∥♯`{.Agda} 是零化的，两个分支分别是 `∣ inl q ∣♯`{.Agda} 与 `∣ inr nq ∣♯`{.Agda}。这是本章对零化命题降级的唯一直接使用。
+**引理** (`goodCopy`{.Agda}) 在描述原理之下，每个候选谓词 `Good b`{.Agda} 都有小副本。它无需任何假设就是稳定的：内部基数性是否定，成员关系由 `SV.stable∈`{.Agda} 是稳定的。描述原理所蕴涵的稳定命题降级 (`Description→StableResizing`{.Agda}) 提供副本。这是本章对描述原理的唯一直接使用。
 <!--ja-->
-**構成** (`least`{.Agda}) 探索 `leastExists w`{.Agda} は、層化存在量化の中で最小の候補を返す。仮定として、レベル `ℓ-suc ℓ`{.Agda} の各問い `Q`{.Agda} の判定を `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]`{.Agda} の形で受け取る。探索が発する問いがこの種のものだからである。これを `Classical.byCases nr`{.Agda} で与える。これは、レベル `ℓ-suc ℓ`{.Agda} の任意の命題についての場合分けによって零化命題のゴールを証明する。ここでのゴールは層化存在量化 `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ]`{.Agda} であり、`null∥∥♯`{.Agda} により零化命題で、二つの分岐は `∣ inl q ∣♯`{.Agda} と `∣ inr nq ∣♯`{.Agda} である。本章が零化命題リサイズを直接使うのはここだけである。
+**補題** (`goodCopy`{.Agda}) 記述原理のもとで、各候補の述語 `Good b`{.Agda} は小さな複製をもつ。これは仮定なしに安定である。内部の基数性は否定であり、帰属は `SV.stable∈`{.Agda} により安定である。記述原理が導く安定命題リサイズ (`Description→StableResizing`{.Agda}) が複製を与える。本章が記述原理を直接使うのはここだけである。
 <!--/-->
 
 ```agda
+  goodCopy : (b : A) → hasSize ℓ (Good b .fst)
+  goodCopy b = Description→StableResizing ds (Good b .fst) (stable→null (ℓ-suc ℓ) (Good b .fst) stab)
+```
+
+<!--en-->
+The stability `stab`{.Agda} works component by component: a refutation of internal cardinality is refuted under the double negation, and the membership of `κ`{.Agda} is recovered by `SV.stable∈`{.Agda}.
+<!--zh-->
+稳定性 `stab`{.Agda} 逐分量成立：对内部基数性的反驳在双重否定之下被反驳，`κ`{.Agda} 的成员关系由 `SV.stable∈`{.Agda} 还原。
+<!--ja-->
+安定性 `stab`{.Agda} は成分ごとに成り立つ。内部の基数性の反駁は二重否定のもとで反駁され、`κ`{.Agda} の帰属は `SV.stable∈`{.Agda} により回復される。
+<!--/-->
+
+```agda
+    where
+    stab : ((⟨ Good b ⟩♯ → ⊥₀) → ⊥₀) → ⟨ Good b ⟩♯
+    stab nn = (λ δ δ∈ inj → nn λ g → g .fst δ δ∈ inj)
+            , SV.stable∈ (κ .fst) ((up b) .fst) (λ k → nn λ g → k (g .snd))
+```
+
+<!--en-->
+**Construction** (`least`{.Agda}) The search `leastExistsˢ w`{.Agda} returns, in the sheaf existential, a least candidate. The search space `A`{.Agda} is itself small, presented by `idEquiv`{.Agda}, and the candidate predicate has the small copies `goodCopy`{.Agda}. With them each question of the search, whether a smaller candidate exists, has a small copy, and the free excluded middle for such propositions decides it.
+<!--zh-->
+**构造** (`least`{.Agda}) 搜索 `leastExistsˢ w`{.Agda} 在层化存在量化之中返回一个最小候选。搜索空间 `A`{.Agda} 本身是小的，由 `idEquiv`{.Agda} 呈现，候选谓词有小副本 `goodCopy`{.Agda}。有了它们，搜索的每个问题，即是否存在更小的候选，都有小副本，由对这类命题免费的排中律判定。
+<!--ja-->
+**構成** (`least`{.Agda}) 探索 `leastExistsˢ w`{.Agda} は、層化存在量化の中で最小の候補を返す。探索空間 `A`{.Agda} はそれ自身小さく、`idEquiv`{.Agda} で提示され、候補の述語は小さな複製 `goodCopy`{.Agda} をもつ。それらがあれば、より小さい候補が存在するかという探索の各問いは小さな複製をもち、そのような命題についての無償の排中律がそれを判定する。
+<!--/-->
+
+```agda
+  open import Cubical.Foundations.Equiv using ( idEquiv )
+
   least : ∥ Σ[ b ∶ A ] IsLeast w Good b ∥♯[ ℓ ]
-  least = leastExists w
-    (λ Q → Classical.byCases nr Q ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ q → ∣ inl q ∣♯) (λ nq → ∣ inr nq ∣♯)) Good nonempty
+  least = leastExistsˢ w (idEquiv A) Good goodCopy nonempty
 ```
 
 <!--en-->
@@ -427,7 +461,7 @@ Fix an index `m`{.Agda} and a proof `lm`{.Agda} that `m`{.Agda} is a least candi
     leastness : (c : SL.S) → IsOrd (c .fst) → IsCardinalL c
               → κ .fst ∈ᵗ c .fst
               → (x : SL.S) → x .fst ∈ᵗ δ .fst → x .fst ∈ᵗ c .fst
-    leastness c oc cc κ∈c = recΩ (δ ModelL.⊆ˢ c) go (ord-tri (δ .fst) oδ (c .fst) oc)
+    leastness c oc cc κ∈c = recΩ (δ Sh.⊆ˢ c) go (ord-tri (δ .fst) oδ (c .fst) oc)
       where
 ```
 
@@ -441,7 +475,7 @@ The function `go`{.Agda} receives the outcome of the trichotomy and a member `x`
 
 ```agda
       go : Tri (δ .fst) (c .fst)
-         → ⟨ δ ModelL.⊆ˢ c ⟩♯
+         → ⟨ δ Sh.⊆ˢ c ⟩♯
 ```
 
 <!--en-->
@@ -715,29 +749,29 @@ First, `z`{.Agda} is constructible: it belongs to the constructible set `y`{.Agd
 ```
 
 <!--en-->
-Second, the specification of the power set identifies the truth value of `y ∈ 𝒫 κ`{.Agda} with the internal subset statement `y ModelL.⊆ˢ κ`{.Agda}, by `ModelL.℩-spec`{.Agda}, and transport turns the hypothesis `y∈𝒫κ`{.Agda} into that statement. It quantifies over elements of `SL.S`{.Agda}, so the constructibility of `z`{.Agda} established first is essential.
+Second, the specification of the power set identifies the truth value of `y ∈ 𝒫 κ`{.Agda} with the internal subset statement `y ModelL.⊆ˢ κ`{.Agda}, by `ModelL.℩-spec`{.Agda}, and transport turns the hypothesis `y∈𝒫κ`{.Agda}, read as a stable membership by `SV.∈←`{.Agda}, into that statement. It quantifies over elements of `SL.S`{.Agda}, so the constructibility of `z`{.Agda} established first is essential.
 <!--zh-->
-第二步，幂集的规格由 `ModelL.℩-spec`{.Agda} 把 `y ∈ 𝒫 κ`{.Agda} 的真值等同于内部的子集陈述 `y ModelL.⊆ˢ κ`{.Agda}，传输把假设 `y∈𝒫κ`{.Agda} 变成该陈述。它对 `SL.S`{.Agda} 的元素量化，所以先前证明的 `z`{.Agda} 的可构造性是必需的。
+第二步，幂集的规格由 `ModelL.℩-spec`{.Agda} 把 `y ∈ 𝒫 κ`{.Agda} 的真值等同于内部的子集陈述 `y ModelL.⊆ˢ κ`{.Agda}，传输把经 `SV.∈←`{.Agda} 读作稳定成员关系的假设 `y∈𝒫κ`{.Agda} 变成该陈述。它对 `SL.S`{.Agda} 的元素量化，所以先前证明的 `z`{.Agda} 的可构造性是必需的。
 <!--ja-->
-第二に、冪集合の仕様が `ModelL.℩-spec`{.Agda} により `y ∈ 𝒫 κ`{.Agda} の真理値を内部の部分集合の主張 `y ModelL.⊆ˢ κ`{.Agda} と同一視し、輸送によって仮定 `y∈𝒫κ`{.Agda} がその主張になる。それは `SL.S`{.Agda} の要素にわたって量化されるので、先に示した `z`{.Agda} の構成可能性が不可欠である。
+第二に、冪集合の仕様が `ModelL.℩-spec`{.Agda} により `y ∈ 𝒫 κ`{.Agda} の真理値を内部の部分集合の主張 `y ModelL.⊆ˢ κ`{.Agda} と同一視し、輸送によって、`SV.∈←`{.Agda} で安定な帰属として読んだ仮定 `y∈𝒫κ`{.Agda} がその主張になる。それは `SL.S`{.Agda} の要素にわたって量化されるので、先に示した `z`{.Agda} の構成可能性が不可欠である。
 <!--/-->
 
 ```agda
   y⊆κ : ⟨ y ModelL.⊆ˢ κ ⟩♯
-  y⊆κ = subst ⟨_⟩♯ (ModelL.℩-spec (hasPower κ) y) y∈𝒫κ
+  y⊆κ = subst ⟨_⟩♯ (ModelL.℩-spec (hasPower κ) y) (SV.∈← y∈𝒫κ)
 ```
 
 <!--en-->
-Third, applying the subset statement to the pair of `z`{.Agda} and its constructibility gives `z ∈ κ`{.Agda}, and the ordinality of `z`{.Agda} follows from that of `κ`{.Agda} by `mem-ord`{.Agda}, in the result of the lemma.
+Third, applying the subset statement to the pair of `z`{.Agda} and its constructibility, with the memberships converted by `SV.∈←`{.Agda} and `SV.∈→`{.Agda}, gives `z ∈ κ`{.Agda}, and the ordinality of `z`{.Agda} follows from that of `κ`{.Agda} by `mem-ord`{.Agda}, in the result of the lemma.
 <!--zh-->
-第三步，把子集陈述应用于 `z`{.Agda} 与其可构造性的序对，得到 `z ∈ κ`{.Agda}，而 `z`{.Agda} 的序数性由 `κ`{.Agda} 的序数性经 `mem-ord`{.Agda} 得出，这体现在引理的结论中。
+第三步，把子集陈述应用于 `z`{.Agda} 与其可构造性的序对，并用 `SV.∈←`{.Agda} 与 `SV.∈→`{.Agda} 转换成员关系，得到 `z ∈ κ`{.Agda}，而 `z`{.Agda} 的序数性由 `κ`{.Agda} 的序数性经 `mem-ord`{.Agda} 得出，这体现在引理的结论中。
 <!--ja-->
-第三に、部分集合の主張を `z`{.Agda} とその構成可能性の対に適用すると `z ∈ κ`{.Agda} が得られ、`z`{.Agda} の順序数性は `κ`{.Agda} の順序数性から `mem-ord`{.Agda} によって従う。これは補題の結論に現れている。
+第三に、部分集合の主張を `z`{.Agda} とその構成可能性の対に適用し、帰属を `SV.∈←`{.Agda} と `SV.∈→`{.Agda} で変換すると `z ∈ κ`{.Agda} が得られ、`z`{.Agda} の順序数性は `κ`{.Agda} の順序数性から `mem-ord`{.Agda} によって従う。これは補題の結論に現れている。
 <!--/-->
 
 ```agda
   z∈κ : z ∈ᵗ κ .fst
-  z∈κ = y⊆κ (z , isLz) z∈y
+  z∈κ = SV.∈→ (y⊆κ (z , isLz) (SV.∈← z∈y))
 ```
 
 <!--en-->
@@ -1058,13 +1092,13 @@ The injection `pis`{.Agda} is the lemma `power-into-succ`{.Agda}.
 <!--en-->
 ## Recap
 
-The chapter proved `SuccCardExists`{.Agda}: above a constructible ordinal `κ`{.Agda} there is a cardinal `θ`{.Agda}, and the least cardinal above `κ`{.Agda} is found among the members of the successor of `θ`{.Agda} by a search in a small well-ordered presentation. The search uses internal excluded middle one level up through `Classical.byCases nr`{.Agda}, which is where null resizing enters this chapter directly. The remaining ingredients are the landing of the power set in the stage `Lset δ`{.Agda} and its coded injection into `δ`{.Agda}, and `gch-from-internal-bill`{.Agda} combines them with the conditional reverse comparison to obtain `GCHStatement`{.Agda}. Thus the generalized continuum hypothesis for the constructible universe is reduced to the three internal estimates `StageCountedCoded`{.Agda}, `InternalBoundedSubset`{.Agda} and `SuccIntoPower`{.Agda}.
+The chapter proved `SuccCardExists`{.Agda}: above a constructible ordinal `κ`{.Agda} there is a cardinal `θ`{.Agda}, and the least cardinal above `κ`{.Agda} is found among the members of the successor of `θ`{.Agda} by a search in a small well-ordered presentation. The search decides its questions through small copies of the candidate property, which stable resizing supplies under the description principle (`goodCopy`{.Agda}); this is where the description principle enters this chapter directly. The remaining ingredients are the landing of the power set in the stage `Lset δ`{.Agda} and its coded injection into `δ`{.Agda}, and `gch-from-internal-bill`{.Agda} combines them with the conditional reverse comparison to obtain `GCHStatement`{.Agda}. Thus the generalized continuum hypothesis for the constructible universe is reduced to the three internal estimates `StageCountedCoded`{.Agda}, `InternalBoundedSubset`{.Agda} and `SuccIntoPower`{.Agda}.
 <!--zh-->
 ## 回顾
 
-本章证明了 `SuccCardExists`{.Agda}：在可构造序数 `κ`{.Agda} 之上有基数 `θ`{.Agda}，`κ`{.Agda} 之上的最小基数，是在 `θ`{.Agda} 的后继的元素之中，通过对一个小的良序呈现的搜索找到的。搜索通过 `Classical.byCases nr`{.Agda} 使用高一级的内部排中律，本章正是在这里直接用到零化命题降级。其余的材料是幂集落在层 `Lset δ`{.Agda} 中，以及它到 `δ`{.Agda} 的编码单射，`gch-from-internal-bill`{.Agda} 把它们与条件性的反向比较结合起来，得到 `GCHStatement`{.Agda}。因此可构造宇宙的广义连续统假设归结为三条内部估计：`StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda} 与 `SuccIntoPower`{.Agda}。
+本章证明了 `SuccCardExists`{.Agda}：在可构造序数 `κ`{.Agda} 之上有基数 `θ`{.Agda}，`κ`{.Agda} 之上的最小基数，是在 `θ`{.Agda} 的后继的元素之中，通过对一个小的良序呈现的搜索找到的。搜索经由候选性质的小副本判定它的问题，这些副本由描述原理之下的稳定命题降级提供 (`goodCopy`{.Agda})；本章正是在这里直接用到描述原理。其余的材料是幂集落在层 `Lset δ`{.Agda} 中，以及它到 `δ`{.Agda} 的编码单射，`gch-from-internal-bill`{.Agda} 把它们与条件性的反向比较结合起来，得到 `GCHStatement`{.Agda}。因此可构造宇宙的广义连续统假设归结为三条内部估计：`StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda} 与 `SuccIntoPower`{.Agda}。
 <!--ja-->
 ## まとめ
 
-本章は `SuccCardExists`{.Agda} を証明した。構成可能な順序数 `κ`{.Agda} の上には基数 `θ`{.Agda} があり、`κ`{.Agda} より上の最小の基数は、`θ`{.Agda} の後者の要素の中から、小さな整列された提示での探索によって見つかる。探索は `Classical.byCases nr`{.Agda} を通して一つ上のレベルの内部排中律を使い、本章が零化命題リサイズを直接使うのはここである。残る材料は、冪集合が段階 `Lset δ`{.Agda} に着地することと、その `δ`{.Agda} への符号化された単射であり、`gch-from-internal-bill`{.Agda} がそれらを条件つきの逆向きの比較と組み合わせて `GCHStatement`{.Agda} を得る。したがって、構成可能宇宙の一般連続体仮説は三つの内部評価 `StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda}、`SuccIntoPower`{.Agda} に帰着する。
+本章は `SuccCardExists`{.Agda} を証明した。構成可能な順序数 `κ`{.Agda} の上には基数 `θ`{.Agda} があり、`κ`{.Agda} より上の最小の基数は、`θ`{.Agda} の後者の要素の中から、小さな整列された提示での探索によって見つかる。探索は、記述原理のもとで安定命題リサイズが与える候補の性質の小さな複製 (`goodCopy`{.Agda}) を通して問いを判定し、本章が記述原理を直接使うのはここである。残る材料は、冪集合が段階 `Lset δ`{.Agda} に着地することと、その `δ`{.Agda} への符号化された単射であり、`gch-from-internal-bill`{.Agda} がそれらを条件つきの逆向きの比較と組み合わせて `GCHStatement`{.Agda} を得る。したがって、構成可能宇宙の一般連続体仮説は三つの内部評価 `StageCountedCoded`{.Agda}、`InternalBoundedSubset`{.Agda}、`SuccIntoPower`{.Agda} に帰着する。
 <!--/-->

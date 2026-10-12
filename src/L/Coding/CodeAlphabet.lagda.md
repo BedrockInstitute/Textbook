@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter takes the indices of the members of a constructible set as an alphabet of constants, with an embedding that sends each index to the member it denotes. Relabeling along the embedding gives the code `ct`{.Agda} of a term and the code `cd`{.Agda} of a formula over that alphabet, and `cd-subst`{.Agda} records that the code is unchanged when a formula is transported across an equality of arities. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter takes the indices of the members of a constructible set as an alphabet of constants, with an embedding that sends each index to the member it denotes. Relabeling along the embedding gives the code `ct`{.Agda} of a term and the code `cd`{.Agda} of a formula over that alphabet, and `cd-subst`{.Agda} records that the code is unchanged when a formula is transported across an equality of arities. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章把可构造集合的成员的下标取作常元的字母表，并给出把每个下标送到它所指成员的嵌入。沿该嵌入重新标注常元，就得到该字母表上项的码 `ct`{.Agda} 与公式的码 `cd`{.Agda}；`cd-subst`{.Agda} 记录了把公式沿元数的相等传送时，其码保持不变。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章把可构造集合的成员的下标取作常元的字母表，并给出把每个下标送到它所指成员的嵌入。沿该嵌入重新标注常元，就得到该字母表上项的码 `ct`{.Agda} 与公式的码 `cd`{.Agda}；`cd-subst`{.Agda} 记录了把公式沿元数的相等传送时，其码保持不变。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、構成可能集合の要素の添字を定数のアルファベットとして取り、各添字をそれが指す要素に送る埋め込みを与える。この埋め込みに沿って定数を付け替えると、そのアルファベット上の項の符号 `ct`{.Agda} と論理式の符号 `cd`{.Agda} が得られる。`cd-subst`{.Agda} は、論理式をアリティの等式に沿って移しても符号が変わらないことを記録する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、構成可能集合の要素の添字を定数のアルファベットとして取り、各添字をそれが指す要素に送る埋め込みを与える。この埋め込みに沿って定数を付け替えると、そのアルファベット上の項の符号 `ct`{.Agda} と論理式の符号 `cd`{.Agda} が得られる。`cd-subst`{.Agda} は、論理式をアリティの等式に沿って移しても符号が変わらないことを記録する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda

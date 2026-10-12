@@ -16,7 +16,7 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-For every ordinal, this chapter constructs a strict well-order on the members of the corresponding constructible stage (`orderAt`{.Agda}): sets born at different stages are ordered by their [birth stages]{.term-intro #birth-stage}, and sets born together by their least names over the common earlier stage. Membership induction assembles the orders of all stages at once. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+For every ordinal, this chapter constructs a strict well-order on the members of the corresponding constructible stage (`orderAt`{.Agda}): sets born at different stages are ordered by their [birth stages]{.term-intro #birth-stage}, and sets born together by their least names over the common earlier stage. Membership induction assembles the orders of all stages at once. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 
 A constructible set is a definable subset of some earlier stage, and the stage over which it is first definable is its birth stage. Two sets with different birth stages are easy to compare: the earlier birth comes first. Two sets born over the same stage `δ`{.Agda} are subsets of `Lset δ`{.Agda} defined by formulas, and the preceding chapter compares them by their least names, once `Lset δ`{.Agda} carries a well-order. So the order on a stage uses the orders on the stages below it, and it is defined by recursion along membership. Recursion along membership produces values only in sheaves that are h-sets, which forces a particular form for an order. The chapter answers three questions:
 
@@ -24,7 +24,7 @@ A constructible set is a definable subset of some earlier stage, and the stage o
 - How does a well-order of one stage induce an order on the sets born over it?
 - How do the orders of all smaller stages assemble into the order of a stage?
 <!--zh-->
-对每个序数，本章在相应可构造[层]{.term-ref #stage}的元素上构造严格良序 (`orderAt`{.Agda})：[诞生层]{.term-intro #birth-stage}不同的集合按诞生层排序，同时诞生的集合则按共同前[层]{.term-ref #stage}之上的最小名字排序。成员关系归纳同时给出各[层]{.term-ref #stage}的序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+对每个序数，本章在相应可构造[层]{.term-ref #stage}的元素上构造严格良序 (`orderAt`{.Agda})：[诞生层]{.term-intro #birth-stage}不同的集合按诞生层排序，同时诞生的集合则按共同前[层]{.term-ref #stage}之上的最小名字排序。成员关系归纳同时给出各[层]{.term-ref #stage}的序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 
 可构造集合是某个更早的[层]{.term-ref #stage}的可定义子集，它首次可定义所在的[层]{.term-ref #stage}就是它的诞生层。诞生层不同的两个集合很容易比较：诞生较早的在前。在同一[层]{.term-ref #stage} `δ`{.Agda} 之上诞生的两个集合，都是 `Lset δ`{.Agda} 的由公式定义的子集；一旦 `Lset δ`{.Agda} 带有良序，上一章就按它们的最小名字来比较。所以一个[层]{.term-ref #stage}上的序要用到它之下各[层]{.term-ref #stage}上的序，它由沿成员关系的递归定义。沿成员关系的递归只在作为 h-集合的[层]{.term-ref #sheaf}中取值，这就决定了序必须采取的形式。本章回答三个问题：
 
@@ -32,7 +32,7 @@ A constructible set is a definable subset of some earlier stage, and the stage o
 - 一个[层]{.term-ref #stage}上的良序如何诱导在它之上诞生的集合的序？
 - 所有更小[层]{.term-ref #stage}上的序如何装配成一个[层]{.term-ref #stage}的序？
 <!--ja-->
-本章は、各順序数について、対応する構成可能段階の要素上の狭義整列順序を構成する (`orderAt`{.Agda})。[誕生段階]{.term-intro #birth-stage}が異なる集合はそれによって、同時に誕生した集合は共通の前の段階の上での最小の名前によって順序づけられる。所属関係に関する帰納法によって、すべての段階の順序が一度に得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、各順序数について、対応する構成可能段階の要素上の狭義整列順序を構成する (`orderAt`{.Agda})。[誕生段階]{.term-intro #birth-stage}が異なる集合はそれによって、同時に誕生した集合は共通の前の段階の上での最小の名前によって順序づけられる。所属関係に関する帰納法によって、すべての段階の順序が一度に得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 
 構成可能集合は、ある早い段階の定義可能部分集合であり、それが最初に定義可能になる段階が誕生段階である。誕生段階が異なる二つの集合は比較しやすい。誕生が早いほうが前に来る。同じ段階 `δ`{.Agda} の上で誕生した二つの集合は、論理式で定義された `Lset δ`{.Agda} の部分集合であり、`Lset δ`{.Agda} が整列順序をもつなら、前の章がそれらを最小の名前によって比較する。したがって一つの段階の上の順序は、その下の段階の上の順序を用い、帰属に沿った再帰で定義される。帰属に沿った再帰は、h-集合である層にしか値をとれないので、順序のとるべき形が定まる。本章は三つの問いに答える。
 

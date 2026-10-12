@@ -12,35 +12,35 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter supplies two tools for counting infinite constructible stages: a coded injection of the limit stage `Lω`{.Agda} into the natural numbers of the constructible universe (`limit-stage-counted`{.Agda}), and a way to lift a coded injection to the sets of finite sequences over its domain and codomain (`seq-map`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter supplies two tools for counting infinite constructible stages: a coded injection of the limit stage `Lω`{.Agda} into the natural numbers of the constructible universe (`limit-stage-counted`{.Agda}), and a way to lift a coded injection to the sets of finite sequences over its domain and codomain (`seq-map`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
-No definition below mentions either parameter; they are passed on to the imported chapters whose constructions consume them. Null resizing reaches the chapters on environment sets, on the comparison of names and the internal stage orders, on recursion, on composition and definable injections, on finite sequences and on order types, because they apply separation and replacement to formulas that quantify over the whole constructible universe. Ω♯-resizing reaches these chapters too, and also the chapters on the presentations of sets, on the constructible universe, on ordinals and on coding.
+No definition below mentions either parameter; they are passed on to the imported chapters whose constructions consume them. The description principle reaches the chapters on environment sets, on the comparison of names and the internal stage orders, on recursion, on composition and definable injections, on finite sequences and on order types, because they apply separation and replacement to formulas that quantify over the whole constructible universe. Ω♯-resizing reaches these chapters too, and also the chapters on the presentations of sets, on the constructible universe, on ordinals and on coding.
 
 The first half lifts a coded injection from `A` to `B` to finite sequences. A finite sequence is the graph of an environment, the lifted graph applies the injection entry by entry, and the uniqueness of that graph turns the lifting into a definable map whose injectivity we prove entry by entry. The second half shows that every collapse value of the stage order of `Lω`{.Agda} lies in `ω`{.Agda}. The proof rules out an injection of `ω`{.Agda} into a finite stage, and the collapse then injects `Lω`{.Agda} into `ω`{.Agda}.
 <!--zh-->
-本章为计数无穷可构造[层]{.term-ref #stage}提供两件工具：把极限层 `Lω`{.Agda} 编码单射到可构造宇宙的自然数 (`limit-stage-counted`{.Agda})，以及把一个编码单射提升到其定义域与值域上的有限序列之集 (`seq-map`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章为计数无穷可构造[层]{.term-ref #stage}提供两件工具：把极限层 `Lω`{.Agda} 编码单射到可构造宇宙的自然数 (`limit-stage-counted`{.Agda})，以及把一个编码单射提升到其定义域与值域上的有限序列之集 (`seq-map`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
-下面的定义都不直接提到这两个参数；它们被传给所导入的、其构造要用到它们的各章。零化命题降级传给关于环境集、名称比较与内部层序、递归、单射的复合与可定义单射、有限序列以及序型的各章，因为这些章对量化整个可构造宇宙的公式使用分离与替换。Ω♯ 降级也传给这些章，此外还传给关于集合的呈现、可构造宇宙、序数与编码的各章。
+下面的定义都不直接提到这两个参数；它们被传给所导入的、其构造要用到它们的各章。描述原理传给关于环境集、名称比较与内部层序、递归、单射的复合与可定义单射、有限序列以及序型的各章，因为这些章对量化整个可构造宇宙的公式使用分离与替换。Ω♯ 降级也传给这些章，此外还传给关于集合的呈现、可构造宇宙、序数与编码的各章。
 
 前半部分把从 `A` 到 `B` 的编码单射提升到有限序列。有限序列是环境的图，提升后的图逐项施加该单射；这张图的唯一性使提升成为可定义映射，其单射性则逐项证明。后半部分证明 `Lω`{.Agda} 的层序的每个塌缩值都属于 `ω`{.Agda}。证明排除 `ω`{.Agda} 到有限层的单射，随后由塌缩得到从 `Lω`{.Agda} 到 `ω`{.Agda} 的单射。
 <!--ja-->
-本章は、無限な構成可能段階を数えるための二つの道具を与える。極限段階 `Lω`{.Agda} から構成可能宇宙の自然数への符号化された単射 (`limit-stage-counted`{.Agda}) と、符号化された単射をその定義域と値域の上の有限列の集合へ持ち上げる方法 (`seq-map`{.Agda}) である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、無限な構成可能段階を数えるための二つの道具を与える。極限段階 `Lω`{.Agda} から構成可能宇宙の自然数への符号化された単射 (`limit-stage-counted`{.Agda}) と、符号化された単射をその定義域と値域の上の有限列の集合へ持ち上げる方法 (`seq-map`{.Agda}) である。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
-以下の定義はどれもこの二つの引数に直接は触れない。引数は、それを必要とする構成をもつ、導入した各章へ渡される。零化命題リサイズは、環境集合、名前の比較と内部の段階順序、再帰、単射の合成と定義可能な単射、有限列、順序型を扱う各章に渡される。これらの章は、構成可能宇宙全体に対して量化する論理式に分出と置換を適用するからである。Ω♯ リサイズはこれらの章にも渡され、さらに集合の提示、構成可能宇宙、順序数、符号化を扱う各章にも渡される。
+以下の定義はどれもこの二つの引数に直接は触れない。引数は、それを必要とする構成をもつ、導入した各章へ渡される。記述原理は、環境集合、名前の比較と内部の段階順序、再帰、単射の合成と定義可能な単射、有限列、順序型を扱う各章に渡される。これらの章は、構成可能宇宙全体に対して量化する論理式に分出と置換を適用するからである。Ω♯ リサイズはこれらの章にも渡され、さらに集合の提示、構成可能宇宙、順序数、符号化を扱う各章にも渡される。
 
 前半では、`A` から `B` への符号化された単射を有限列へ持ち上げる。有限列は環境のグラフであり、持ち上げたグラフは単射を成分ごとに適用したものである。このグラフの一意性により持ち上げは定義可能な写像となり、その単射性は成分ごとに示す。後半では、`Lω`{.Agda} の段階順序のすべての崩壊値が `ω`{.Agda} に属することを示す。証明は `ω`{.Agda} から有限段階への単射を排除し、崩壊によって `Lω`{.Agda} から `ω`{.Agda} への単射が得られる。
 <!--/-->
 
 ```agda
-module L.GCH.StageCountingTools {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.StageCountingTools {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -65,26 +65,26 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; i0; i1; i2; i5; i6 )
 open import L.Coding.Injection {ℓ} Ω♯r
   using ( injAt; injAt-in; injAt-out; module Small )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
-open import L.Coding.EnvironmentSet {ℓ} (NullResizing→Description nr) Ω♯r
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r
   using ( Ix; envS; envSet-in; envSet-out; envOver; module Recover )
-open import L.Choice.NameComparison {ℓ} (NullResizing→Description nr) Ω♯r using ( domAt-numeral; domAt-fill )
+open import L.Choice.NameComparison {ℓ} ds Ω♯r using ( domAt-numeral; domAt-fill )
 open import L.Choice.StageOrders {ℓ} Ω♯r
   using ( carry; orderData; orderData-step; famStep-rel; orderAt; relOf; birth-mem; module Family )
   renaming ( Mem to MemOf )
-open import L.Choice.OrderTable {ℓ} (NullResizing→Description nr) Ω♯r using ( Related; IsRel; ixRel-rep; ixRel-fill; related-elim )
-open import L.Choice.InternalWellOrder {ℓ} (NullResizing→Description nr) Ω♯r using ( relL; relL-spec )
+open import L.Choice.OrderTable {ℓ} ds Ω♯r using ( Related; IsRel; ixRel-rep; ixRel-fill; related-elim )
+open import L.Choice.InternalWellOrder {ℓ} ds Ω♯r using ( relL; relL-spec )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯; lt; eq; gt ) renaming ( Tri to TriW )
-open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct )
+open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of; mereFunct )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
-open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r
+open import L.InjectionComposition {ℓ} ds Ω♯r
   using ( inclusion-coded; injl-trans; appC; appC-adequate; ω-limit
         ; numeral-into-ω; numeral-into-ω-inj )
-open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
-open import L.GCH.FiniteSequenceCoding {ℓ} nr Ω♯r using ( seqL; seqL-in; seqL-out )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
+open import L.GCH.FiniteSequenceCoding {ℓ} ds Ω♯r using ( seqL; seqL-in; seqL-out )
 open import L.Ordinal.SquareLaw {ℓ} Ω♯r using ( module FiniteBase )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r
   using ( Tally; StageOrder; stageOrder; finiteStage )  -- lint-agda: keep (StageOrder used as the projection qualifier)
-open import L.GCH.OrderType {ℓ} nr Ω♯r using ( module Code )
+open import L.GCH.OrderType {ℓ} ds Ω♯r using ( module Code )
 ```
 
 <!--en-->
@@ -129,19 +129,18 @@ The second notation is satisfaction inside `L`: for constructible sets `γ`{.Agd
 <!--en-->
 ## Finite indices and elimination of sheaf existentials
 
-Environments are indexed by the inductive family `Fin n`{.Agda}, whose elements have an underlying number `toℕ`{.Agda}; this number determines the element, which is the content of `inj-toℕ`{.Agda}. The finite combinatorics of stages, on the other hand, uses the other usual representation of a finite index set: a number together with a proof that it lies below the bound. Both representations occur below, and a few lemmas on propositionality of nested dependent functions serve the proofs that follow.
+Environments are indexed by the inductive family `Fin n`{.Agda}, whose elements have an underlying number `toℕ`{.Agda}; this number determines the element, which is the content of `inj-toℕ`{.Agda}. The finite combinatorics of stages, on the other hand, uses the other usual representation of a finite index set: a number together with a proof that it lies below the bound. Both representations occur below.
 <!--zh-->
 ## 有限指标与层化存在量化的消去
 
-环境以归纳族 `Fin n`{.Agda} 为指标，其元素有底层的数 `toℕ`{.Agda}；这个数决定该元素，这就是 `inj-toℕ`{.Agda} 的内容。另一方面，层的有限组合学使用有限指标集的另一种常见表示：一个数连同它小于界的证明。下文两种表示都会出现，此外还要用到关于嵌套依值函数的命题性的少量引理。
+环境以归纳族 `Fin n`{.Agda} 为指标，其元素有底层的数 `toℕ`{.Agda}；这个数决定该元素，这就是 `inj-toℕ`{.Agda} 的内容。另一方面，层的有限组合学使用有限指标集的另一种常见表示：一个数连同它小于界的证明。下文两种表示都会出现。
 <!--ja-->
 ## 有限の添字と層化存在量化の除去
 
-環境は帰納族 `Fin n`{.Agda} を添字にとり、その要素は基礎となる数 `toℕ`{.Agda} をもつ。この数が要素を決めることが `inj-toℕ`{.Agda} の内容である。一方、段階の有限の組合せ論は、有限の添字集合のもう一つの通常の表示、すなわち数とそれが上界より小さいことの証明の組を使う。以下では両方の表示が現れ、入れ子になった依存関数の命題性に関する補題も少し使う。
+環境は帰納族 `Fin n`{.Agda} を添字にとり、その要素は基礎となる数 `toℕ`{.Agda} をもつ。この数が要素を決めることが `inj-toℕ`{.Agda} の内容である。一方、段階の有限の組合せ論は、有限の添字集合のもう一つの通常の表示、すなわち数とそれが上界より小さいことの証明の組を使う。以下では両方の表示が現れる。
 <!--/-->
 
 ```agda
-open import Cubical.Foundations.HLevels using ( isPropΠ3 )
 open import Cubical.Data.FinData using ( inj-toℕ )
 import Cubical.Data.Fin.Base as FB
 open import Cubical.Data.Nat.Order using ( _<_ )
@@ -1478,42 +1477,16 @@ pin-out c φ γ = recΩ ((c ∷ γ) ⊨ φ)
 <!--en-->
 ## A formula for coded injections into a fixed target
 
-An `InjCode F a b`{.Agda} consists of four clauses, three of them satisfactions of formulas about the graph `F`{.Agda} and its domain `a`{.Agda}, and the last a bounded statement about its values. We first record two facts about the type, and then write the same four clauses as one formula with the target `b`{.Agda} as a constant.
-
-**Lemma** (`isPropInjCode`{.Agda}) The type `InjCode F a b`{.Agda} is a proposition.
+An `InjCode F a b`{.Agda} consists of four clauses, three of them satisfactions of formulas about the graph `F`{.Agda} and its domain `a`{.Agda}, and the last a bounded statement about its values. It is a proposition, as the chapter on composing coded injections shows. We first record one more fact about the type, and then write the same four clauses as one formula with the target `b`{.Agda} as a constant.
 <!--zh-->
 ## 到固定目标的编码单射的公式
 
-`InjCode F a b`{.Agda} 由四条条款组成：其中三条是关于图 `F`{.Agda} 及其定义域 `a`{.Agda} 的公式的满足关系，最后一条是关于它的取值的有界陈述。我们先记下这个类型的两条事实，然后把同样的四条条款写成一个公式，其中目标 `b`{.Agda} 是常元。
-
-**引理** (`isPropInjCode`{.Agda}) 类型 `InjCode F a b`{.Agda} 是命题。
+`InjCode F a b`{.Agda} 由四条条款组成：其中三条是关于图 `F`{.Agda} 及其定义域 `a`{.Agda} 的公式的满足关系，最后一条是关于它的取值的有界陈述。它是命题，这由编码单射的复合一章证明。我们先再记下这个类型的一条事实，然后把同样的四条条款写成一个公式，其中目标 `b`{.Agda} 是常元。
 <!--ja-->
 ## 固定した終域への符号化された単射の論理式
 
-`InjCode F a b`{.Agda} は四つの条項からなる。そのうち三つはグラフ `F`{.Agda} とその定義域 `a`{.Agda} についての論理式の充足であり、最後の一つは値についての有界な主張である。まずこの型についての二つの事実を記し、そのうえで同じ四つの条項を、終域 `b`{.Agda} を定数とする一つの論理式として書く。
-
-**補題** (`isPropInjCode`{.Agda}) 型 `InjCode F a b`{.Agda} は命題である。
+`InjCode F a b`{.Agda} は四つの条項からなる。そのうち三つはグラフ `F`{.Agda} とその定義域 `a`{.Agda} についての論理式の充足であり、最後の一つは値についての有界な主張である。これは命題であることが、符号化された単射の合成の章で示されている。まずこの型についてもう一つの事実を記し、そのうえで同じ四つの条項を、終域 `b`{.Agda} を定数とする一つの論理式として書く。
 <!--/-->
-
-```agda
-isPropInjCode : (F a b : S) → isProp (InjCode F a b)
-```
-
-<!--en-->
-**Proof** The type is a nested product of four propositions. The first three clauses are satisfactions of formulas, which are proofs of truth values and hence propositions. The fourth is a dependent function whose values are membership propositions, so `isPropΠ3`{.Agda} applies. The combinator `isProp×`{.Agda} assembles the product.
-<!--zh-->
-**证明** 这个类型是四个命题的嵌套积。前三条条款是公式的满足关系，即真值的证明，因而是命题。第四条是取值为成员关系命题的依值函数，所以可用 `isPropΠ3`{.Agda}。组合子 `isProp×`{.Agda} 把积装配起来。
-<!--ja-->
-**証明** この型は四つの命題の入れ子の積である。最初の三つの条項は論理式の充足、すなわち真理値の証明なので命題である。四つ目は値が帰属の命題である依存関数なので、`isPropΠ3`{.Agda} が使える。結合子 `isProp×`{.Agda} が積を組み立てる。
-<!--/-->
-
-```agda
-isPropInjCode F a b =
-  isProp× (((F ∷ a ∷ []) ⊨ svAt zero) .fst .snd)
-    (isProp× (((F ∷ a ∷ []) ⊨ domAt zero (suc zero)) .fst .snd)
-      (isProp× (((F ∷ a ∷ []) ⊨ injAt zero) .fst .snd)
-        (isPropΠ3 (λ _ y _ → (y .fst ∈ b .fst) .fst .snd))))
-```
 
 <!--en-->
 **Lemma** (`injcode-resp`{.Agda}) An injection code depends on the graph and on the domain only through their underlying sets: if `F`{.Agda} and `F'`{.Agda} have equal underlying sets, and so do `a`{.Agda} and `a'`{.Agda}, then a code from `F`{.Agda} and `a`{.Agda} to `b`{.Agda} is a code from `F'`{.Agda} and `a'`{.Agda} to `b`{.Agda}.

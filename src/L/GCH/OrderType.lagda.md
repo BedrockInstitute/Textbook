@@ -12,35 +12,35 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter constructs order types inside the constructible universe: a well-founded relation coded there is collapsed onto ordinals, the exact range of the collapse (`otL`{.Agda}) and the graph of the collapse (`colTable`{.Agda}) are collected as sets, and the graph is a coded injection of the original domain into that range once trichotomy holds (`Code`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter constructs order types inside the constructible universe: a well-founded relation coded there is collapsed onto ordinals, the exact range of the collapse (`otL`{.Agda}) and the graph of the collapse (`colTable`{.Agda}) are collected as sets, and the graph is a coded injection of the original domain into that range once trichotomy holds (`Code`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
 A relation coded in `L` is a constructible set of ordered pairs whose endpoints lie in a constructible domain. The collapse assigns to each point of the domain an ordinal that records its position in the relation, and the set of these ordinals is the order type of the relation. The question is whether `L` itself contains this set, together with the assignment from the domain to it, as constructible sets. We answer in three steps. First the relation is collapsed to ordinals by recursion along it, carried out over a small presentation of the domain. Then the collapse is described by a formula of the first-order language of sets, so that replacement collects its values and its graph into sets of `L`. Finally, trichotomy of the relation makes the graph injective, which makes it a coded injection, and a converse construction runs this injection backwards on any set of collapse values that have preimages.
 
-Replacement for formulas of this kind consumes null resizing, and the chapters on recursion, on graphs of recursions and on definable injections that supply it take both atoms as parameters. The one case distinction in the existence proof for correct tables is decided differently, by a small copy of membership in a set of the hierarchy, so it spends no further resizing.
+Replacement for formulas of this kind consumes the description principle, and the chapters on recursion, on graphs of recursions and on definable injections that supply it take both atoms as parameters. The one case distinction in the existence proof for correct tables is decided differently, by a small copy of membership in a set of the hierarchy, so it spends no further resizing.
 <!--zh-->
-本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分律成立时，这张图便是从原定义域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分律成立时，这张图便是从原定义域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 在 `L` 中编码的关系，是端点落在某个可构造定义域中的有序对所构成的可构造集合。塌缩给定义域的每个点指派一个序数，它记录该点在关系中的位置，这些序数所成的集合就是关系的序型。问题在于，`L` 本身是否把这个集合，连同从定义域到它的指派，当作可构造集合包含在内。我们分三步回答。首先沿关系递归，把关系塌缩到序数上，递归在定义域的一个小呈现上进行。然后用一阶集合论语言的公式描述这个塌缩，使替换把它的取值和它的图收集为 `L` 的集合。最后，关系的三分律使图成为单射，从而成为编码单射；一个逆向构造则把这个单射反过来用在任何有原像的塌缩值的集合上。
 
-这类公式的替换要用到零化命题降级，提供替换的递归、递归的图和可定义单射这几章都取两个原子为参数。在证明正确表存在时，唯一的一次情形区分是另行判定的，用的是层级中集合的成员关系的小副本，所以不再花费降级。
+这类公式的替换要用到描述原理，提供替换的递归、递归的图和可定义单射这几章都取两个原子为参数。在证明正确表存在时，唯一的一次情形区分是另行判定的，用的是层级中集合的成员关系的小副本，所以不再花费降级。
 <!--ja-->
-本章は、構成可能宇宙の内部で順序型を構成する。そこで符号化された整礎関係を順序数へ崩壊させ、崩壊の正確な値域 (`otL`{.Agda}) と崩壊のグラフ (`colTable`{.Agda}) をそれぞれ集合として集める。三分律が成り立つとき、このグラフは元の定義域からその値域への符号化された単射になる (`Code`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙の内部で順序型を構成する。そこで符号化された整礎関係を順序数へ崩壊させ、崩壊の正確な値域 (`otL`{.Agda}) と崩壊のグラフ (`colTable`{.Agda}) をそれぞれ集合として集める。三分律が成り立つとき、このグラフは元の定義域からその値域への符号化された単射になる (`Code`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 `L` で符号化された関係は、両端が構成可能な定義域に属する順序対からなる構成可能集合である。崩壊は定義域の各点に、関係の中でのその点の位置を記録する順序数を割り当て、これらの順序数の集合が関係の順序型である。問いは、`L` 自身がこの集合と、定義域からそこへの割り当てを、構成可能集合として含むかどうかである。三段階で答える。まず関係に沿った再帰で関係を順序数へ崩壊させる。この再帰は定義域の小さな提示の上で行う。次に崩壊を一階の集合論の言語の論理式で記述し、置換によってその値とグラフが `L` の集合に集められるようにする。最後に、関係の三分律によってグラフは単射になり、符号化された単射になる。逆向きの構成は、この単射を、原像をもつ崩壊値の任意の集合の上で逆に走らせる。
 
-この種の論理式についての置換は零化命題リサイズを消費し、それを供給する再帰、再帰のグラフ、定義可能な単射の各章は、二つの原子を引数にとる。正しい表の存在証明に現れる唯一の場合分けは別の仕方で判定され、階層の集合への帰属の小さな複製を使うので、リサイズをさらに消費することはない。
+この種の論理式についての置換は記述原理を消費し、それを供給する再帰、再帰のグラフ、定義可能な単射の各章は、二つの原子を引数にとる。正しい表の存在証明に現れる唯一の場合分けは別の仕方で判定され、階層の集合への帰属の小さな複製を使うので、リサイズをさらに消費することはない。
 <!--/-->
 
 ```agda
-module L.GCH.OrderType {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.OrderType {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( isNull; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import Base.InternalLEM using ( byCasesˢ )
@@ -56,17 +56,17 @@ open import V.Constructions {ℓ} Ω♯r using ( sucV )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL; _⊨_ )
 open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
-open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct )
-open import L.Recursion.Graph {ℓ} (NullResizing→Description nr) Ω♯r
+open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of; mereFunct )
+open import L.Recursion.Graph {ℓ} ds Ω♯r
   using () renaming ( module Graph to RecursionGraph )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( appAt; appAt-adequate; appC; appC-adequate; prʟ; prʟ-fst; svAt; domAt; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( module PairExpression )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-in )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
-open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap ) renaming ( module Inj to DefinableInj )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap ) renaming ( module Inj to DefinableInj )
 open import L.Mostowski {ℓ} Ω♯r using ( module Mostowski )
-open import L.Recursion.Graph {ℓ} (NullResizing→Description nr) Ω♯r public using ( module PairFo )
+open import L.Recursion.Graph {ℓ} ds Ω♯r public using ( module PairFo )
 ```
 
 <!--en-->
@@ -1483,11 +1483,11 @@ Uniqueness again opens `ψ-out`{.Agda}. A solution in the first case contradicts
 ```
 
 <!--en-->
-By `fc`{.Agda}, the domain `D`{.Agda} with the graph `ψ`{.Agda} is a `Recursion`{.Agda} of the recursion chapter. Replacement collects its values into the table `T.table`{.Agda}, with the introduction law `table-in`{.Agda} and the elimination law `table-out`{.Agda}. Replacement for an arbitrary formula is where null resizing enters this existence proof, through the parameters of `Of`{.Agda}.
+By `fc`{.Agda}, the domain `D`{.Agda} with the graph `ψ`{.Agda} is a `Recursion`{.Agda} of the recursion chapter. Replacement collects its values into the table `T.table`{.Agda}, with the introduction law `table-in`{.Agda} and the elimination law `table-out`{.Agda}. Replacement for an arbitrary formula is where the description principle enters this existence proof, through the parameters of `Of`{.Agda}.
 <!--zh-->
-由 `fc`{.Agda}，定义域 `D`{.Agda} 连同图 `ψ`{.Agda} 构成递归那一章的一个 `Recursion`{.Agda}。替换把它的取值收集到表 `T.table`{.Agda}，并带有引入律 `table-in`{.Agda} 与消去律 `table-out`{.Agda}。对任意公式的替换，正是零化命题降级通过 `Of`{.Agda} 的参数进入这一存在性证明之处。
+由 `fc`{.Agda}，定义域 `D`{.Agda} 连同图 `ψ`{.Agda} 构成递归那一章的一个 `Recursion`{.Agda}。替换把它的取值收集到表 `T.table`{.Agda}，并带有引入律 `table-in`{.Agda} 与消去律 `table-out`{.Agda}。对任意公式的替换，正是描述原理通过 `Of`{.Agda} 的参数进入这一存在性证明之处。
 <!--ja-->
-`fc`{.Agda} により、定義域 `D`{.Agda} とグラフ `ψ`{.Agda} は、再帰の章の `Recursion`{.Agda} をなす。置換はその値を表 `T.table`{.Agda} に集め、導入の法則 `table-in`{.Agda} と除去の法則 `table-out`{.Agda} が付く。任意の論理式についての置換が、`Of`{.Agda} の引数を通して、この存在証明に零化命題リサイズが入る場所である。
+`fc`{.Agda} により、定義域 `D`{.Agda} とグラフ `ψ`{.Agda} は、再帰の章の `Recursion`{.Agda} をなす。置換はその値を表 `T.table`{.Agda} に集め、導入の法則 `table-in`{.Agda} と除去の法則 `table-out`{.Agda} が付く。任意の論理式についての置換が、`Of`{.Agda} の引数を通して、この存在証明に記述原理が入る場所である。
 <!--/-->
 
 ```agda
@@ -1988,11 +1988,11 @@ The functionality field gives, at each member `q`{.Agda} of `D`{.Agda}, the cent
 ```
 
 <!--en-->
-**Construction** (`OT`{.Agda}) Replacement applied to `otR`{.Agda} gives its table of values, with the introduction law `table-in`{.Agda} and the elimination law `table-out`{.Agda}. This is the first use of replacement in the construction of the order type, and so a use of null resizing through the parameters of `Of`{.Agda}.
+**Construction** (`OT`{.Agda}) Replacement applied to `otR`{.Agda} gives its table of values, with the introduction law `table-in`{.Agda} and the elimination law `table-out`{.Agda}. This is the first use of replacement in the construction of the order type, and so a use of the description principle through the parameters of `Of`{.Agda}.
 <!--zh-->
-**构造** (`OT`{.Agda}) 把替换作用于 `otR`{.Agda}，得到它的取值表，并带有引入律 `table-in`{.Agda} 与消去律 `table-out`{.Agda}。这是构造序型时第一次使用替换，因而通过 `Of`{.Agda} 的参数用到了零化命题降级。
+**构造** (`OT`{.Agda}) 把替换作用于 `otR`{.Agda}，得到它的取值表，并带有引入律 `table-in`{.Agda} 与消去律 `table-out`{.Agda}。这是构造序型时第一次使用替换，因而通过 `Of`{.Agda} 的参数用到了描述原理。
 <!--ja-->
-**構成** (`OT`{.Agda}) 置換を `otR`{.Agda} に適用すると、その値の表が得られ、導入の法則 `table-in`{.Agda} と除去の法則 `table-out`{.Agda} が付く。これが順序型の構成における最初の置換の使用であり、`Of`{.Agda} の引数を通して零化命題リサイズを使う。
+**構成** (`OT`{.Agda}) 置換を `otR`{.Agda} に適用すると、その値の表が得られ、導入の法則 `table-in`{.Agda} と除去の法則 `table-out`{.Agda} が付く。これが順序型の構成における最初の置換の使用であり、`Of`{.Agda} の引数を通して記述原理を使う。
 <!--/-->
 
 ```agda
@@ -2505,11 +2505,11 @@ The field `only`{.Agda} is the uniqueness proved above.
 ```
 
 <!--en-->
-**Construction** (`injL`{.Agda}) The construction of a coded injection from a definable one, `DefinableInj.injL`{.Agda}, packages `M`{.Agda} and `inj`{.Agda} as `InjL X Y`{.Agda}, the sheaf existential of a coded injection. Its scope is exactly the supplied data: every member of `X`{.Agda} has a chosen collapse preimage, and the represented member lies in `Y`{.Agda}. No inverse is claimed on all of `otL`{.Agda}. The general construction collects the graph of the definable map by replacement, so it rests on null resizing in the same way as `OT`{.Agda} and `CT`{.Agda}.
+**Construction** (`injL`{.Agda}) The construction of a coded injection from a definable one, `DefinableInj.injL`{.Agda}, packages `M`{.Agda} and `inj`{.Agda} as `InjL X Y`{.Agda}, the sheaf existential of a coded injection. Its scope is exactly the supplied data: every member of `X`{.Agda} has a chosen collapse preimage, and the represented member lies in `Y`{.Agda}. No inverse is claimed on all of `otL`{.Agda}. The general construction collects the graph of the definable map by replacement, so it rests on the description principle in the same way as `OT`{.Agda} and `CT`{.Agda}.
 <!--zh-->
-**构造** (`injL`{.Agda}) 由可定义单射构造编码单射的 `DefinableInj.injL`{.Agda}，把 `M`{.Agda} 与 `inj`{.Agda} 打包为 `InjL X Y`{.Agda}，即编码单射的层化存在量化。它的适用范围恰是所给的数据：`X`{.Agda} 的每个成员都有选定的塌缩原像，且所表示的成员落在 `Y`{.Agda} 中。这里不声称在整个 `otL`{.Agda} 上有逆映射。这个一般构造用替换收集可定义映射的图，所以它与 `OT`{.Agda} 和 `CT`{.Agda} 一样依赖零化命题降级。
+**构造** (`injL`{.Agda}) 由可定义单射构造编码单射的 `DefinableInj.injL`{.Agda}，把 `M`{.Agda} 与 `inj`{.Agda} 打包为 `InjL X Y`{.Agda}，即编码单射的层化存在量化。它的适用范围恰是所给的数据：`X`{.Agda} 的每个成员都有选定的塌缩原像，且所表示的成员落在 `Y`{.Agda} 中。这里不声称在整个 `otL`{.Agda} 上有逆映射。这个一般构造用替换收集可定义映射的图，所以它与 `OT`{.Agda} 和 `CT`{.Agda} 一样依赖描述原理。
 <!--ja-->
-**構成** (`injL`{.Agda}) 定義可能な単射から符号化された単射を作る構成 `DefinableInj.injL`{.Agda} は、`M`{.Agda} と `inj`{.Agda} を `InjL X Y`{.Agda}、すなわち符号化された単射の層化存在量化としてまとめる。その適用範囲は与えられたデータそのものである。`X`{.Agda} のすべての要素に選ばれた崩壊の原像があり、表される要素が `Y`{.Agda} にある。`otL`{.Agda} 全体での逆写像は主張されない。この一般的な構成は定義可能な写像のグラフを置換で集めるので、`OT`{.Agda} や `CT`{.Agda} と同じように零化命題リサイズに依拠する。
+**構成** (`injL`{.Agda}) 定義可能な単射から符号化された単射を作る構成 `DefinableInj.injL`{.Agda} は、`M`{.Agda} と `inj`{.Agda} を `InjL X Y`{.Agda}、すなわち符号化された単射の層化存在量化としてまとめる。その適用範囲は与えられたデータそのものである。`X`{.Agda} のすべての要素に選ばれた崩壊の原像があり、表される要素が `Y`{.Agda} にある。`otL`{.Agda} 全体での逆写像は主張されない。この一般的な構成は定義可能な写像のグラフを置換で集めるので、`OT`{.Agda} や `CT`{.Agda} と同じように記述原理に依拠する。
 <!--/-->
 
 ```agda

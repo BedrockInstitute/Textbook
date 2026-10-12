@@ -35,8 +35,6 @@ module L.WellOrder.Base {ℓ : Level} where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; isSheaf; sepSheaf; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥_∥♯ₚ[_]; null∥∥♯; extract )
-open import Base.Resizing using ( NullResizing )
-open import Base.ResizedLEM using ( module Classical )
 open import Base.SheafAccessibility using ( module Sheafified )
 ```
 
@@ -44,21 +42,21 @@ open import Base.SheafAccessibility using ( module Sheafified )
 
 Suppose a property of natural numbers is known to hold of at least one number. Then it holds of a least number: among the witnesses there is a smallest one. For a general strict well-order, this chapter uses a descent from a known witness. If some strictly smaller element is still a witness, move down to it and repeat. If not, the current element is least. Well-foundedness of the order guarantees this descent cannot continue forever, so the process stops at a least witness.
 
-This chapter turns that argument into a theorem for any strict well-order, not just the natural numbers. Two pieces of order data carry the proof. First, a comparison of two elements has three possible outcomes, strictly below, equal, or strictly above, and representing these outcomes as explicit data lets a proof reason by cases on them; since the comparison is available only as a sheaf existential, such a case analysis is carried out into a null proposition. This is what shows a least witness, once found, is unique, since two least witnesses cannot be strictly below each other. Second, well-foundedness is presented as a sheafified accessibility certificate for every element, and it is these certificates, handed down step by step by the induction principle, that let the descent be carried out inside type theory. Classical reasoning enters at one point only: at each step the search decides whether some smaller witness still exists. The search takes these decisions as a hypothesis, made inside the logic of null propositions, which suffices because the goal is a null proposition. No excluded middle or choice principle is assumed from outside. When the questions have small copies, the free excluded middle for such propositions decides them; otherwise internal excluded middle at the level of the questions does, and the module `Least`{.Agda} obtains it from a null-resizing parameter. The search first yields a sheaf existential of a least witness, and uniqueness then extracts an actual element.
+This chapter turns that argument into a theorem for any strict well-order, not just the natural numbers. Two pieces of order data carry the proof. First, a comparison of two elements has three possible outcomes, strictly below, equal, or strictly above, and representing these outcomes as explicit data lets a proof reason by cases on them; since the comparison is available only as a sheaf existential, such a case analysis is carried out into a null proposition. This is what shows a least witness, once found, is unique, since two least witnesses cannot be strictly below each other. Second, well-foundedness is presented as a sheafified accessibility certificate for every element, and it is these certificates, handed down step by step by the induction principle, that let the descent be carried out inside type theory. Classical reasoning enters at one point only: at each step the search decides whether some smaller witness still exists. The search takes these decisions as a hypothesis, made inside the logic of null propositions, which suffices because the goal is a null proposition. No excluded middle or choice principle is assumed from outside. When the questions have [small copies]{.term-ref #small-copy}, the free excluded middle for such propositions decides them; otherwise [internal excluded middle]{.term-ref #internal-excluded-middle} at the level of the questions does, and the theorem below takes it as a hypothesis. The search first yields a sheaf existential of a least witness, and uniqueness then extracts an actual element.
 
 The chapter first defines comparison data, then states the order laws together, then proves that being least is a proposition and that least witnesses exist, and extracts an actual least element from them. It closes by assembling the strict order on the natural numbers into an instance, so the search applies there concretely.
 <!--zh-->
 
 设自然数的一个性质至少对一个数成立。那么它对一个最小的数成立：见证之中必有最小者。对于一般的严格良序，本章采用从已知见证出发的下降论证：若仍有严格更小的元素满足该性质，就移到那里重复；若没有，当前元素即为最小。序的良基性保证这样的下降不可能永远继续，因此过程会停在某个最小见证处。
 
-本章把这个论证推广成对任意严格良序成立的定理，而不只对自然数。两块次序数据承担证明。其一，两个元素的比较有三种结果：严格小于、相等、严格大于；把这三种结果表示为显式数据，证明便可按情形推理；由于比较只以层化存在量化的形式给出，这样的分情形要落到零化命题上进行。这正说明最小见证一旦找到便唯一，因为两个最小见证不可能彼此严格更小。其二，良基性表述为每个元素的层化可及性证书，正是这些证书由归纳原理逐步下传，使下降得以在类型论中执行。经典推理只在一处进入：每一步都判定是否仍存在更小的见证。搜索把这些判定作为假设接受，判定在零化命题的逻辑之内作出，由于目标是零化命题，这就足够了。外部不假设任何排中律或选择原理。若这些问题有小副本，对这类命题免费的排中律就能判定它们；否则由问题所在等级上的内部排中律判定，而模块 `Least`{.Agda} 从一个零化命题降级参数得到它。搜索先给出最小见证的层化存在量化，再由唯一性提取出真正的元素。
+本章把这个论证推广成对任意严格良序成立的定理，而不只对自然数。两块次序数据承担证明。其一，两个元素的比较有三种结果：严格小于、相等、严格大于；把这三种结果表示为显式数据，证明便可按情形推理；由于比较只以层化存在量化的形式给出，这样的分情形要落到零化命题上进行。这正说明最小见证一旦找到便唯一，因为两个最小见证不可能彼此严格更小。其二，良基性表述为每个元素的层化可及性证书，正是这些证书由归纳原理逐步下传，使下降得以在类型论中执行。经典推理只在一处进入：每一步都判定是否仍存在更小的见证。搜索把这些判定作为假设接受，判定在零化命题的逻辑之内作出，由于目标是零化命题，这就足够了。外部不假设任何排中律或选择原理。若这些问题有[小副本]{.term-ref #small-copy}，对这类命题免费的排中律就能判定它们；否则由问题所在等级上的[内部排中律]{.term-ref #internal-excluded-middle}判定，下面的定理把它作为前提。搜索先给出最小见证的层化存在量化，再由唯一性提取出真正的元素。
 
 本章先定义比较数据，再把序定律一并陈述，然后证明「是最小元」是命题且最小见证存在，再由此提取出真正的最小元，最后把自然数上的严格序组装成实例，使搜索在那里具体可用。
 <!--ja-->
 
 自然数のある性質が少なくとも一つの数で成り立つとする。すると、その性質は最小の数で成り立つ。証人のうちには最小のものがあるからである。一般の狭義整列順序に対して、本章は既知の証人からの降下を用いる。まだ真に小さい要素が性質を満たすならそこへ移って繰り返し、満たさなければ現在の要素が最小である。順序の整礎性がこの降下は永遠に続かないことを保証し、探索は最小の証人で止まる。
 
-本章は、この議論を自然数だけでなく任意の狭義整列順序に対する定理にする。証明を支えるのは二つの順序のデータである。第一に、二つの要素の比較には真に小さい・等しい・真に大きいという三つの結果があり、これらを明示的なデータとして表せば証明は場合分けで推論できる。ただし比較は層化存在量化としてしか与えられないので、この場合分けは零化命題へ向けて行う。これが最小の証人の一意性を示すもので、二つの最小の証人は互いに真に小さいことはあり得ない。第二に、整礎性は各要素への層化された到達可能性の証明書として表され、この証明書を帰納原理によって一歩ごとに受け渡すことで、降下を型理論の中で実行できる。古典的な推論が入るのは一箇所だけである。各段階で、より小さい証人がまだ存在するかどうかを判定する。探索はこれらの判定を仮定として受け取り、判定は零化命題の論理の内部で行われる。ゴールが零化命題なので、それで足りる。外部からは排中律も選択原理も仮定しない。問いが小さな複製をもてば、そのような命題についての無償の排中律が判定する。そうでなければ問いのレベルの内部排中律が判定し、モジュール `Least`{.Agda} はそれを零化命題リサイズの引数から得る。探索はまず最小の証人の層化存在量化を与え、一意性によって実際の要素を取り出す。
+本章は、この議論を自然数だけでなく任意の狭義整列順序に対する定理にする。証明を支えるのは二つの順序のデータである。第一に、二つの要素の比較には真に小さい・等しい・真に大きいという三つの結果があり、これらを明示的なデータとして表せば証明は場合分けで推論できる。ただし比較は層化存在量化としてしか与えられないので、この場合分けは零化命題へ向けて行う。これが最小の証人の一意性を示すもので、二つの最小の証人は互いに真に小さいことはあり得ない。第二に、整礎性は各要素への層化された到達可能性の証明書として表され、この証明書を帰納原理によって一歩ごとに受け渡すことで、降下を型理論の中で実行できる。古典的な推論が入るのは一箇所だけである。各段階で、より小さい証人がまだ存在するかどうかを判定する。探索はこれらの判定を仮定として受け取り、判定は零化命題の論理の内部で行われる。ゴールが零化命題なので、それで足りる。外部からは排中律も選択原理も仮定しない。問いが[小さな複製]{.term-ref #small-copy}をもてば、そのような命題についての無償の排中律が判定する。そうでなければ問いのレベルの[内部排中律]{.term-ref #internal-excluded-middle}が判定し、以下の定理はそれを仮定として受け取る。探索はまず最小の証人の層化存在量化を与え、一意性によって実際の要素を取り出す。
 
 本章はまず比較データを定義し、次に順序の法則をまとめて述べ、さらに「最小であること」が命題であることと最小の証人の存在を示し、そこから実際の最小要素を取り出し、最後に自然数上の狭義順序を実例として組み立てて、探索がそこで具体的に使えるようにする。
 <!--/-->
@@ -401,11 +399,11 @@ Finally `start`{.Agda} feeds a starting witness to `Sheafified.induction`{.Agda}
 ```
 
 <!--en-->
-**Theorem** (`leastExists`{.Agda}) With internal excluded middle `em`{.Agda} for the propositions at the level `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} where the questions are asked, every property that holds somewhere, in the sheaf existential, has a least witness, in the sheaf existential. The decisions are `em`{.Agda} applied to the questions `Smaller P a`{.Agda}.
+**Theorem** (`leastExists`{.Agda}) With [internal excluded middle]{.term-ref #internal-excluded-middle} `em`{.Agda} for the propositions at the level `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} where the questions are asked, every property that holds somewhere, in the sheaf existential, has a least witness, in the sheaf existential. The decisions are `em`{.Agda} applied to the questions `Smaller P a`{.Agda}.
 <!--zh-->
-**定理** (`leastExists`{.Agda}) 给定提出问题的等级 `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} 上命题的内部排中律 `em`{.Agda}，每个在层化存在量化之中在某处成立的性质，在层化存在量化之中都有最小见证。所需的判定就是把 `em`{.Agda} 用于问题 `Smaller P a`{.Agda}。
+**定理** (`leastExists`{.Agda}) 给定提出问题的等级 `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} 上命题的[内部排中律]{.term-ref #internal-excluded-middle} `em`{.Agda}，每个在层化存在量化之中在某处成立的性质，在层化存在量化之中都有最小见证。所需的判定就是把 `em`{.Agda} 用于问题 `Smaller P a`{.Agda}。
 <!--ja-->
-**定理** (`leastExists`{.Agda}) 問いが発せられるレベル `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} の命題についての内部排中律 `em`{.Agda} があれば、層化存在量化の中でどこかで成り立つ性質はすべて、層化存在量化の中で最小の証人をもつ。判定は `em`{.Agda} を問い `Smaller P a`{.Agda} に適用したものである。
+**定理** (`leastExists`{.Agda}) 問いが発せられるレベル `ℓ-max ℓc (ℓ-suc ℓ)`{.Agda} の命題についての[内部排中律]{.term-ref #internal-excluded-middle} `em`{.Agda} があれば、層化存在量化の中でどこかで成り立つ性質はすべて、層化存在量化の中で最小の証人をもつ。判定は `em`{.Agda} を問い `Smaller P a`{.Agda} に適用したものである。
 <!--/-->
 
 ```agda
@@ -441,39 +439,6 @@ Leastness is also null: `nullIsLeast`{.Agda} shows that `IsLeast P a`{.Agda} is 
                → ∥ Σ[ a ∶ A ] IsLeast P a ∥♯[ ℓ ] → Σ[ a ∶ A ] IsLeast P a
   extractLeast setA sA P = extract sA (λ a → IsLeast P a , isPropIsLeast P a) (nullIsLeast P)
     λ m m' lm lm' → cong (λ p → p .fst) (isPropLeastOf setA sA P (m , lm) (m' , lm'))
-```
-</div>
-</details>
-
-<!--en-->
-The search so far yields only a sheaf existential of a least witness. The module `Least`{.Agda} turns it into data. It assumes null resizing `nr : NullResizing ℓ`{.Agda} and a carrier `A : Type (ℓ-suc ℓ)`{.Agda} that is a set and a sheaf, together with a strict well-order `w`{.Agda} on it.
-<!--zh-->
-到目前为止，搜索只给出最小见证的层化存在量化。模块 `Least`{.Agda} 把它变成数据。它假设零化命题降级 `nr : NullResizing ℓ`{.Agda}，以及一个既是集合又是[层]{.term-ref #sheaf}的载体 `A : Type (ℓ-suc ℓ)`{.Agda}，并在其上取一个严格良序 `w`{.Agda}。
-<!--ja-->
-ここまでの探索は最小の証人の層化存在量化を与えるだけである。モジュール `Least`{.Agda} はそれをデータに変える。零化命題リサイズ `nr : NullResizing ℓ`{.Agda} と、集合かつ層である台 `A : Type (ℓ-suc ℓ)`{.Agda}、およびその上の狭義整列順序 `w`{.Agda} を仮定する。
-<!--/-->
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module Least (nr : NullResizing ℓ) {A : Type (ℓ-suc ℓ)} (w : SWO♯ A)
-             (setA : isSet A) (sA : isSheaf ℓ A) where
-```
-</summary>
-<div class="submodule-fold-content">
-
-<!--en-->
-The operation `leastOf`{.Agda} applies `leastExists`{.Agda} with internal excluded middle at the level `ℓ-suc ℓ`{.Agda} of the carrier, and then extracts with `extractLeast`{.Agda}. The questions need not have small copies, so the decisions come from null resizing: the decision of `Q`{.Agda} is the sheaf existential of its disjunction with its negation, a null goal, which `Classical.byCases nr`{.Agda} proves by cases on `Q`{.Agda}.
-<!--zh-->
-运算 `leastOf`{.Agda} 用载体所在等级 `ℓ-suc ℓ`{.Agda} 上的内部排中律应用 `leastExists`{.Agda}，再用 `extractLeast`{.Agda} 提取。这些问题未必有小副本，所以判定来自零化命题降级：`Q`{.Agda} 的判定是它与其否定之析取的层化存在量化，这是一个零化的目标，`Classical.byCases nr`{.Agda} 对 `Q`{.Agda} 分情形证明它。
-<!--ja-->
-演算 `leastOf`{.Agda} は、台のレベル `ℓ-suc ℓ`{.Agda} での内部排中律で `leastExists`{.Agda} を適用し、`extractLeast`{.Agda} で取り出す。問いは小さな複製をもつとは限らないので、判定は零化命題リサイズから得る。`Q`{.Agda} の判定はそれとその否定の選言の層化存在量化であり、零化命題であるこのゴールを `Classical.byCases nr`{.Agda} が `Q`{.Agda} についての場合分けで証明する。
-<!--/-->
-
-```agda
-  leastOf : (P : A → Ω♯⁺ ℓ) → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → Σ[ a ∶ A ] IsLeast w P a
-  leastOf P t = extractLeast w setA sA P (leastExists w
-    (λ Q → Classical.byCases nr Q ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ q → ∣ inl q ∣♯) (λ nq → ∣ inr nq ∣♯)) P t)
 ```
 </div>
 </details>
@@ -563,13 +528,13 @@ The three clauses of `fromNat` complete the translation. Reading them together s
 <!--en-->
 ## Recap
 
-Strict well-orders can now be passed around as a single structure, compared by [trichotomy]{.term-ref #trichotomy}, and searched for least witnesses. `SWO♯`{.Agda} gathers the relation with its four laws, stated with the sheaf existential and sheafified accessibility. `leastExistsBy`{.Agda} finds a least witness inside the sheaf existential from decisions of its questions, `leastExists`{.Agda} supplies the decisions from internal excluded middle, `extractLeast`{.Agda} turns the existential into an element, and `leastOf`{.Agda}, in the module `Least`{.Agda}, extracts an actual one when the carrier is a set and a sheaf. The natural-number instance `natOrder`{.Agda} shows how a concrete order is assembled into the bundle. Classical reasoning enters only as the decision asked at each descent step of the search; it is free when the questions have small copies, and otherwise its only cost is null resizing, never an external excluded middle. The bundle definition, its laws and the natural-number order use neither.
+Strict well-orders can now be passed around as a single structure, compared by [trichotomy]{.term-ref #trichotomy}, and searched for least witnesses. `SWO♯`{.Agda} gathers the relation with its four laws, stated with the sheaf existential and sheafified accessibility. `leastExistsBy`{.Agda} finds a least witness inside the sheaf existential from decisions of its questions, `leastExists`{.Agda} supplies the decisions from [internal excluded middle]{.term-ref #internal-excluded-middle}, and `extractLeast`{.Agda} turns the existential into an actual element when the carrier is a set and a sheaf. The natural-number instance `natOrder`{.Agda} shows how a concrete order is assembled into the bundle. Classical reasoning enters only as the decision asked at each descent step of the search; it is free when the questions have [small copies]{.term-ref #small-copy}, and otherwise it is [internal excluded middle]{.term-ref #internal-excluded-middle} at the level of the questions, never an external one. The bundle definition, its laws and the natural-number order use neither.
 <!--zh-->
 ## 小结
 
-现在，严格良序可以作为一个结构整体传递、以三歧作比较，并搜索最小见证。`SWO♯`{.Agda} 把关系连同四条定律收在一起，[三分律]{.term-ref #trichotomy}用层化存在量化陈述，良基性用层化的可及性陈述。`leastExistsBy`{.Agda} 借其问题的判定在层化存在量化之内找到最小见证，`leastExists`{.Agda} 由内部排中律提供这些判定，`extractLeast`{.Agda} 把存在量化变成元素，而当载体既是集合又是[层]{.term-ref #sheaf}时，模块 `Least`{.Agda} 中的 `leastOf`{.Agda} 提取出真正的最小见证。自然数实例 `natOrder`{.Agda} 展示了一个具体的序如何组装成这个束。经典推理只以搜索每一步下降所问的判定的形式进入；问题有小副本时它是免费的，否则它唯一的代价是零化命题降级，从不假设外部的排中律。束的定义、其定律与自然数序本身两者都不涉及。
+现在，严格良序可以作为一个结构整体传递、以三歧作比较，并搜索最小见证。`SWO♯`{.Agda} 把关系连同四条定律收在一起，[三分律]{.term-ref #trichotomy}用层化存在量化陈述，良基性用层化的可及性陈述。`leastExistsBy`{.Agda} 借其问题的判定在层化存在量化之内找到最小见证，`leastExists`{.Agda} 由[内部排中律]{.term-ref #internal-excluded-middle}提供这些判定，而当载体既是集合又是[层]{.term-ref #sheaf}时，`extractLeast`{.Agda} 把存在量化变成真正的元素。自然数实例 `natOrder`{.Agda} 展示了一个具体的序如何组装成这个束。经典推理只以搜索每一步下降所问的判定的形式进入；问题有[小副本]{.term-ref #small-copy}时它是免费的，否则它是问题所在等级上的[内部排中律]{.term-ref #internal-excluded-middle}，从不假设外部的排中律。束的定义、其定律与自然数序本身两者都不涉及。
 <!--ja-->
 ## まとめ
 
-これで狭義整列順序を一つの構造として受け渡し、[三分律]{.term-ref #trichotomy}で比較し、最小の証人を探索できるようになった。`SWO♯`{.Agda} は関係と四つの法則をまとめ、[三分律]{.term-ref #trichotomy}は層化存在量化で、整礎性は層化された到達可能性で述べる。`leastExistsBy`{.Agda} は問いの判定から層化存在量化の内部で最小の証人を見つけ、`leastExists`{.Agda} は内部排中律から判定を与え、`extractLeast`{.Agda} は存在量化を要素に変え、台が集合かつ層のとき、モジュール `Least`{.Agda} の `leastOf`{.Agda} が実際の最小の証人を取り出す。自然数の実例 `natOrder`{.Agda} は、具体的な順序をこのバンドルに組み立てる方法を示す。古典的な推論が入るのは探索の各降下段階で問われる判定としてだけである。問いが小さな複製をもてばそれは無償であり、そうでなければ代価は零化命題リサイズだけで、外部の排中律は仮定されない。バンドルの定義、その法則、そして自然数の順序は、どちらにも触れない。
+これで狭義整列順序を一つの構造として受け渡し、[三分律]{.term-ref #trichotomy}で比較し、最小の証人を探索できるようになった。`SWO♯`{.Agda} は関係と四つの法則をまとめ、[三分律]{.term-ref #trichotomy}は層化存在量化で、整礎性は層化された到達可能性で述べる。`leastExistsBy`{.Agda} は問いの判定から層化存在量化の内部で最小の証人を見つけ、`leastExists`{.Agda} は[内部排中律]{.term-ref #internal-excluded-middle}から判定を与え、台が集合かつ層のとき、`extractLeast`{.Agda} が存在量化を実際の要素に変える。自然数の実例 `natOrder`{.Agda} は、具体的な順序をこのバンドルに組み立てる方法を示す。古典的な推論が入るのは探索の各降下段階で問われる判定としてだけである。問いが[小さな複製]{.term-ref #small-copy}をもてばそれは無償であり、そうでなければそれは問いのレベルの[内部排中律]{.term-ref #internal-excluded-middle}であって、外部の排中律は仮定されない。バンドルの定義、その法則、そして自然数の順序は、どちらにも触れない。
 <!--/-->

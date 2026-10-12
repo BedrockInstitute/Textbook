@@ -12,23 +12,23 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter counts the finite sequences over a constructible set. It collects them as one constructible set (`seqL`{.Agda}) and, for an infinite ordinal, proves an internal coded injection of the set of finite sequences over the ordinal into the ordinal (`seq-count`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. Neither is used by name in the proofs below. Both are passed on to the imported chapters; `nr`{.Agda} is consumed there wherever a statement quantifies over the whole constructible universe, as in separation by an arbitrary formula (`hasSeparationL`{.Agda}), and `Ω♯r`{.Agda} supplies the small types of members on which the constructible universe is built.
+This chapter counts the finite sequences over a constructible set. It collects them as one constructible set (`seqL`{.Agda}) and, for an infinite ordinal, proves an internal coded injection of the set of finite sequences over the ordinal into the ordinal (`seq-count`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. Neither is used by name in the proofs below. Both are passed on to the imported chapters; `ds`{.Agda} is consumed there wherever a statement quantifies over the whole constructible universe, as in separation by an arbitrary formula (`hasSeparationL`{.Agda}), and `Ω♯r`{.Agda} supplies the small types of members on which the constructible universe is built.
 <!--zh-->
-本章对可构造集合上的有限序列计数。它把全部有限序列收集成一个可构造集合 (`seqL`{.Agda})，并对无穷序数证明：该序数上的有限序列之集有到该序数的内部编码单射 (`seq-count`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。下文的证明不直接使用这两个参数，而是把它们传给所导入的章节：凡是陈述对整个可构造宇宙量化的地方，例如对任意公式的分离 (`hasSeparationL`{.Agda})，所用的就是那里的 `nr`{.Agda}；`Ω♯r`{.Agda} 则提供构造可构造宇宙所依赖的小成员类型。
+本章对可构造集合上的有限序列计数。它把全部有限序列收集成一个可构造集合 (`seqL`{.Agda})，并对无穷序数证明：该序数上的有限序列之集有到该序数的内部编码单射 (`seq-count`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。下文的证明不直接使用这两个参数，而是把它们传给所导入的章节：凡是陈述对整个可构造宇宙量化的地方，例如对任意公式的分离 (`hasSeparationL`{.Agda})，所用的就是那里的 `ds`{.Agda}；`Ω♯r`{.Agda} 则提供构造可构造宇宙所依赖的小成员类型。
 <!--ja-->
-本章は、構成可能集合上の有限列を数える。すべての有限列を一つの構成可能集合にまとめ (`seqL`{.Agda})、無限順序数に対して、その順序数上の有限列の集合からその順序数への内部の符号化された単射があることを証明する (`seq-count`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。以下の証明はこの二つの引数を直接は使わず、インポートした章へ渡す。構成可能宇宙全体への量化を含む主張、たとえば任意の論理式による分出 (`hasSeparationL`{.Agda}) では、そこで `nr`{.Agda} が使われ、`Ω♯r`{.Agda} は構成可能宇宙の構築が依拠する小さな成員の型を与える。
+本章は、構成可能集合上の有限列を数える。すべての有限列を一つの構成可能集合にまとめ (`seqL`{.Agda})、無限順序数に対して、その順序数上の有限列の集合からその順序数への内部の符号化された単射があることを証明する (`seq-count`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。以下の証明はこの二つの引数を直接は使わず、インポートした章へ渡す。構成可能宇宙全体への量化を含む主張、たとえば任意の論理式による分出 (`hasSeparationL`{.Agda}) では、そこで `ds`{.Agda} が使われ、`Ω♯r`{.Agda} は構成可能宇宙の構築が依拠する小さな成員の型を与える。
 <!--/-->
 
 ```agda
-module L.GCH.FiniteSequenceCoding {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.FiniteSequenceCoding {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -42,7 +42,7 @@ open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; ∈#-elim )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
-open import L.Axioms.Full {ℓ} (NullResizing→Description nr) Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; domAt-in
         ; domAt-out; domAt-intro; appAt; appAt-adequate; envOverAt; envOver-sv
@@ -50,14 +50,14 @@ open import L.Coding.Model {ℓ} Ω♯r
 open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7; i8 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract )
 open import L.Coding.Environment {ℓ} Ω♯r using ( lookup-spec )
-open import L.Coding.EnvironmentSet {ℓ} (NullResizing→Description nr) Ω♯r
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r
   using ( Ix; envS; envOver; envSet; envSet-in; envSet-out; module Recover )
-open import L.Recursion {ℓ} (NullResizing→Description nr) Ω♯r using ( Recursion; module Of; mereFunct; smallDom )
+open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of; mereFunct; smallDom )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
-open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( injl-trans )
-open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} (NullResizing→Description nr) Ω♯r using ( DefinableMap; module Inj )
-open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( prodL; prodL-in; prod-inj; no-fin; ω⊆; pair-law )
+open import L.InjectionComposition {ℓ} ds Ω♯r using ( injl-trans )
+open import L.GCH.CardinalRepresentative {ℓ} ds Ω♯r using ( cardOf )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
+open import L.GCH.CardinalSquareLaw {ℓ} ds Ω♯r using ( prodL; prodL-in; prod-inj; no-fin; ω⊆; pair-law )
 ```
 
 <!--en-->
@@ -185,11 +185,11 @@ seqFo A = ∃̇∈ (con ωʟ) (∃̇ ( (var zero ≐ con A)
 ```
 
 <!--en-->
-**Definition** (`seqL`{.Agda}) Separation now removes the surplus elements of the container. The formula `seqFo A`{.Agda} quantifies over all of `L`{.Agda}, so this is separation for an arbitrary formula (`hasSeparationL`{.Agda}), where this chapter relies on null resizing through an imported chapter. The set `seqL A`{.Agda} contains exactly those elements of the container that satisfy the description. Keeping the definition opaque affects normalization only; the content is fixed by the membership equation that follows.
+**Definition** (`seqL`{.Agda}) Separation now removes the surplus elements of the container. The formula `seqFo A`{.Agda} quantifies over all of `L`{.Agda}, so this is separation for an arbitrary formula (`hasSeparationL`{.Agda}), where this chapter relies on the description principle through an imported chapter. The set `seqL A`{.Agda} contains exactly those elements of the container that satisfy the description. Keeping the definition opaque affects normalization only; the content is fixed by the membership equation that follows.
 <!--zh-->
-**定义** (`seqL`{.Agda}) 现在用分离去除容器中的多余元素。公式 `seqFo A`{.Agda} 对整个 `L`{.Agda} 量化，所以这是对任意公式的分离 (`hasSeparationL`{.Agda})，也是本章通过所导入的章节依赖零化命题降级的一处。集合 `seqL A`{.Agda} 恰好包含容器中满足该描述的元素。保持定义不透明只影响归一化；其内容由随后给出的成员关系等式完全确定。
+**定义** (`seqL`{.Agda}) 现在用分离去除容器中的多余元素。公式 `seqFo A`{.Agda} 对整个 `L`{.Agda} 量化，所以这是对任意公式的分离 (`hasSeparationL`{.Agda})，也是本章通过所导入的章节依赖描述原理的一处。集合 `seqL A`{.Agda} 恰好包含容器中满足该描述的元素。保持定义不透明只影响归一化；其内容由随后给出的成员关系等式完全确定。
 <!--ja-->
-**定義** (`seqL`{.Agda}) ここで分出を用いて、容器に含まれる余分な要素を除く。論理式 `seqFo A`{.Agda} は `L`{.Agda} 全体にわたって量化するので、これは任意の論理式による分出 (`hasSeparationL`{.Agda}) であり、本章がインポートした章を通じて零化命題リサイズに依拠する箇所の一つである。集合 `seqL A`{.Agda} は、容器の要素のうちこの記述を満たすものをちょうど含む。定義を不透明に保つことは正規化にだけ影響し、内容は続く所属の等式によって完全に定まる。
+**定義** (`seqL`{.Agda}) ここで分出を用いて、容器に含まれる余分な要素を除く。論理式 `seqFo A`{.Agda} は `L`{.Agda} 全体にわたって量化するので、これは任意の論理式による分出 (`hasSeparationL`{.Agda}) であり、本章がインポートした章を通じて記述原理に依拠する箇所の一つである。集合 `seqL A`{.Agda} は、容器の要素のうちこの記述を満たすものをちょうど含む。定義を不透明に保つことは正規化にだけ影響し、内容は続く所属の等式によって完全に定まる。
 <!--/-->
 
 ```agda

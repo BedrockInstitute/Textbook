@@ -12,38 +12,37 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-For each ordinal of the constructible universe, this chapter shows that a cardinal representative exists, as a sheaf existential: an internal cardinal contained in the ordinal, with internal coded injections in both directions between the two (`cardOf`{.Agda}). It is found as the least ordinal into which the given ordinal injects. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+For each ordinal of the constructible universe, this chapter shows that a cardinal representative exists, as a sheaf existential: an internal cardinal contained in the ordinal, with internal coded injections in both directions between the two (`cardOf`{.Agda}). It is found as the least ordinal into which the given ordinal injects. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
 An ordinal need not be a cardinal, because it may inject into a smaller ordinal. The ordinals into which it injects form a nonempty collection, since it injects into itself, and the least member `μ`{.Agda} of this collection is a cardinal: if `μ`{.Agda} injected into one of its members `δ`{.Agda}, composition would make `δ`{.Agda} a smaller member of the collection. The question is how to find this least member. We search over the small type of indices of the successor of the ordinal, ordered by membership, and ask of each index whether the ordinal injects into the ordinal that it names. We then show that the least such index names a cardinal, contained in the ordinal and injectable in both directions, and assemble the representative.
 
-The search must decide, at each index, whether some smaller index is good. That is a statement about coded injections, which quantify over all constructible sets, so it lives one level above `ℓ`{.Agda}, and the decision is made by internal excluded middle one level up. That principle is `Classical.excluded-middle`{.Agda} of `Base.ResizedLEM`{.Agda}, and it is the one place where null resizing is consumed directly, as `nr`{.Agda}. The imported results on composition of injections come from a chapter that is itself parameterized by both atoms.
+The search must decide, at each index, whether some smaller index is good. That is a statement about coded injections, which quantify over all constructible sets, so it lives one level above `ℓ`{.Agda}, and no tool of a single level decides it outright. Under the description principle the statement is stable (`stableInjL`{.Agda}), so stable resizing, which the description principle implies, gives it a small copy, and the free excluded middle for propositions with small copies decides it. This is the one place where the description principle `ds`{.Agda} is consumed directly. The imported results on composition of injections come from a chapter that is itself parameterized by both atoms.
 <!--zh-->
-本章对可构造宇宙的每个序数，在层化存在量化的意义下证明存在基数代表：它是包含于该序数的内部基数，并与该序数之间有两个方向的内部编码单射 (`cardOf`{.Agda})。这个代表取为该序数能够单射到的最小序数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章对可构造宇宙的每个序数，在层化存在量化的意义下证明存在基数代表：它是包含于该序数的内部基数，并与该序数之间有两个方向的内部编码单射 (`cardOf`{.Agda})。这个代表取为该序数能够单射到的最小序数。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 序数不一定是基数，因为它可能单射到更小的序数中。它所能单射到的序数构成一个非空的集合，因为它能单射到自身；这个集合的最小成员 `μ`{.Agda} 是基数：若 `μ`{.Agda} 单射到它的某个成员 `δ`{.Agda} 中，复合会使 `δ`{.Agda} 成为该集合中更小的成员。问题是如何找到这个最小成员。我们在该序数的后继的指标所成的小类型上搜索，指标按成员关系定序，并对每个指标询问：该序数是否单射到这个指标所命名的序数中。然后证明最小的这样的指标命名一个基数，它包含于该序数，并且两个方向都有单射，最后装配出代表。
 
-搜索必须在每个指标处判定是否存在更小的好指标。这是关于编码单射的陈述，而编码单射对全体可构造集合量化，所以它位于 `ℓ`{.Agda} 之上一个等级，判定由高一级的内部排中律作出。这条原理就是 `Base.ResizedLEM`{.Agda} 中的 `Classical.excluded-middle`{.Agda}，它是直接用到零化命题降级 `nr`{.Agda} 的唯一之处。所导入的关于单射复合的结果，来自一个本身以两个原子为参数的章节。
+搜索必须在每个指标处判定是否存在更小的好指标。这是关于编码单射的陈述，而编码单射对全体可构造集合量化，所以它位于 `ℓ`{.Agda} 之上一个等级，单一等级上的工具不能直接判定它。在描述原理之下这个陈述是稳定的 (`stableInjL`{.Agda})，所以描述原理所蕴涵的稳定命题降级为它提供小副本，再由对有小副本的命题免费的排中律判定它。这是直接用到描述原理 `ds`{.Agda} 的唯一之处。所导入的关于单射复合的结果，来自一个本身以两个原子为参数的章节。
 <!--ja-->
-本章は、構成可能宇宙の各順序数について、層化存在量化の意味で基数代表が存在することを示す。それはその順序数に含まれる内部基数であり、順序数との間に両方向の内部の符号化された単射がある (`cardOf`{.Agda})。この代表は、その順序数が単射する最小の順序数として得られる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙の各順序数について、層化存在量化の意味で基数代表が存在することを示す。それはその順序数に含まれる内部基数であり、順序数との間に両方向の内部の符号化された単射がある (`cardOf`{.Agda})。この代表は、その順序数が単射する最小の順序数として得られる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 順序数は基数であるとは限らない。より小さい順序数への単射をもつことがあるからである。順序数が単射する順序数は空でない集まりをなす。自分自身への単射があるからである。この集まりの最小の要素 `μ`{.Agda} は基数である。`μ`{.Agda} がその要素 `δ`{.Agda} の一つへ単射するなら、合成によって `δ`{.Agda} が集まりのより小さい要素になってしまうからである。問題は、この最小の要素をどう見つけるかである。順序数の後者の添字がなす小さな型の上で、帰属による順序に従って探索し、各添字について、その順序数がその添字の名指す順序数へ単射するかどうかを問う。次に、そのような最小の添字が、順序数に含まれ、両方向に単射をもつ基数を名指すことを示し、代表を組み立てる。
 
-探索は各添字で、より小さな良い添字があるかどうかを判定しなければならない。これは符号化された単射についての主張であり、符号化された単射はすべての構成可能集合について量化するので `ℓ`{.Agda} より一つ上のレベルにあり、判定は一つ上のレベルの内部排中律で行われる。この原理が `Base.ResizedLEM`{.Agda} の `Classical.excluded-middle`{.Agda} であり、零化命題リサイズ `nr`{.Agda} が直接消費される唯一の場所である。取り込まれる単射の合成についての結果は、それ自身が二つの原子を引数にとる章から来る。
+探索は各添字で、より小さな良い添字があるかどうかを判定しなければならない。これは符号化された単射についての主張であり、符号化された単射はすべての構成可能集合について量化するので `ℓ`{.Agda} より一つ上のレベルにあり、一つのレベルの道具だけではそのまま判定できない。記述原理のもとではこの主張は安定なので (`stableInjL`{.Agda})、記述原理が導く安定命題リサイズがその小さな複製を与え、小さな複製をもつ命題についての無償の排中律がそれを判定する。これが記述原理 `ds`{.Agda} が直接消費される唯一の場所である。取り込まれる単射の合成についての結果は、それ自身が二つの原子を引数にとる章から来る。
 <!--/-->
 
 ```agda
-module L.GCH.CardinalRepresentative {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.CardinalRepresentative {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import V.Description using ( NullResizing→Description )
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; bind♯; squash♯ )
-open import Base.ResizedLEM using ( module Classical )
+  using ( Ω♯⁺; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∣_∣♯; bind♯; squash♯; stable→null )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
@@ -52,8 +51,11 @@ open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL; module LeastCardInjL )
-open import L.WellOrder.Base {ℓ} using ( IsLeast; leastExists; module SWO♯ )
-open import L.InjectionComposition {ℓ} (NullResizing→Description nr) Ω♯r using ( inclusion-coded; injl-trans )
+open import L.WellOrder.Base {ℓ} using ( IsLeast; module SWO♯ )
+open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
+open import V.Description using ( Description→StableResizing )
+open import Base.InternalLEM using ( hasSize )
+open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl-trans; stableInjL )
 ```
 
 <!--en-->
@@ -204,28 +206,44 @@ The search space and its order come from the chapter on cardinals. The module `L
 ```
 
 <!--en-->
-**Lemma** (`least`{.Agda}) A good index that is least for the order `w`{.Agda} exists, in the sheaf existential. Least means that it is good and no good index is below it. The theorem `leastExists`{.Agda} gives this from two inputs: the nonempty collection of good indices, and a decision procedure that internal excluded middle supplies.
+**Lemma** (`goodCopy`{.Agda}) Under the description principle, goodness has small copies. An internal injection is stable (`stableInjL`{.Agda}), and stable resizing, which the description principle implies (`Description→StableResizing`{.Agda}), gives a stable proposition at level `ℓ-suc ℓ`{.Agda} a copy at level `ℓ`{.Agda}.
 <!--zh-->
-**引理** (`least`{.Agda}) 在层化存在量化的意义下，存在一个对序 `w`{.Agda} 最小的好指标。最小的意思是它是好的，并且没有好指标在它之下。定理 `leastExists`{.Agda} 由两项输入给出这一结论：好指标的非空集合，以及由内部排中律提供的判定方法。
+**引理** (`goodCopy`{.Agda}) 在描述原理之下，好性有小副本。内部单射是稳定的 (`stableInjL`{.Agda})，而描述原理所蕴涵的稳定命题降级 (`Description→StableResizing`{.Agda}) 为等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题提供等级 `ℓ`{.Agda} 上的副本。
 <!--ja-->
-**補題** (`least`{.Agda}) 層化存在量化の意味で、順序 `w`{.Agda} に関して最小の良い添字が存在する。最小とは、良く、かつそれより下に良い添字がないことである。定理 `leastExists`{.Agda} は二つの入力からこれを与える。良い添字の空でない集まりと、内部排中律が供給する判定の手続きである。
+**補題** (`goodCopy`{.Agda}) 記述原理のもとで、良さは小さな複製をもつ。内部の単射は安定であり (`stableInjL`{.Agda})、記述原理が導く安定命題リサイズ (`Description→StableResizing`{.Agda}) は、レベル `ℓ-suc ℓ`{.Agda} の安定な命題にレベル `ℓ`{.Agda} の複製を与える。
 <!--/-->
 
 ```agda
-  least : ∥ Σ[ b ∶ ⟪ T ⟫ ] IsLeast LC.w Good b ∥♯[ ℓ ]
-  least = leastExists LC.w
+  goodCopy : (b : ⟪ T ⟫) → hasSize ℓ (Good b .fst)
+  goodCopy b = Description→StableResizing ds (Good b .fst)
+    (stable→null (ℓ-suc ℓ) (Good b .fst) (stableInjL α (upL b)))
 ```
 
 <!--en-->
-The second input is the decision procedure. For every proposition `Q`{.Agda} one level above `ℓ`{.Agda}, it asks for the sheaf existential of `Q`{.Agda} or its negation, which is how the questions of the search are decided. The goal is null, by `null∥∥♯`{.Agda}, so `Classical.byCases`{.Agda} applies. It is the corollary of internal excluded middle one level up that proves a null goal by cases on any proposition `Q`{.Agda} at that level, null or not, using `nr`{.Agda}. In the first branch the proof `q`{.Agda} gives the left alternative, and in the second the refutation `nq`{.Agda} gives the right one. Null resizing is consumed here, and nowhere else in the code of this chapter. The remaining arguments are the predicate `Good`{.Agda} and the proof `nonempty`{.Agda}.
+**Lemma** (`least`{.Agda}) A good index that is least for the order `w`{.Agda} exists, in the sheaf existential. Least means that it is good and no good index is below it. The theorem `leastExistsˢ`{.Agda} gives this from three inputs: a small presentation of the search space, small copies of the predicate, and the nonempty collection of good indices. The search space `⟪ T ⟫`{.Agda} is itself small, presented by `idEquiv`{.Agda}.
 <!--zh-->
-第二项输入是判定方法。对 `ℓ`{.Agda} 之上一级的每个命题 `Q`{.Agda}，它要求 `Q`{.Agda} 或其否定的层化存在量化，搜索的各个问题就是这样判定的。目标由 `null∥∥♯`{.Agda} 是零化的，所以 `Classical.byCases`{.Agda} 适用。它是高一级的内部排中律的推论，借助 `nr`{.Agda}，对该等级上的任意命题 `Q`{.Agda} 分情形证明零化的目标，无论 `Q`{.Agda} 是否零化。在第一个分支中，证明 `q`{.Agda} 给出左边的选项；在第二个分支中，反驳 `nq`{.Agda} 给出右边的选项。零化命题降级在这里被用到，而在本章自己的代码中没有别处。其余的参数是谓词 `Good`{.Agda} 与证明 `nonempty`{.Agda}。
+**引理** (`least`{.Agda}) 在层化存在量化的意义下，存在一个对序 `w`{.Agda} 最小的好指标。最小的意思是它是好的，并且没有好指标在它之下。定理 `leastExistsˢ`{.Agda} 由三项输入给出这一结论：搜索空间的小呈现、谓词的小副本，以及好指标的非空集合。搜索空间 `⟪ T ⟫`{.Agda} 本身就是小的，由 `idEquiv`{.Agda} 呈现。
 <!--ja-->
-第二の入力は判定の手続きである。`ℓ`{.Agda} より一つ上のレベルの各命題 `Q`{.Agda} について、`Q`{.Agda} かその否定の層化存在量化を求める。探索の問いはこのようにして判定される。ゴールは `null∥∥♯`{.Agda} により零化命題なので、`Classical.byCases`{.Agda} が使える。これは一つ上のレベルの内部排中律の系であり、`nr`{.Agda} を使って、そのレベルの任意の命題 `Q`{.Agda} についての場合分けで、`Q`{.Agda} が零化命題かどうかによらず零化命題であるゴールを証明する。最初の分岐では証明 `q`{.Agda} が左の選択肢を与え、二番目の分岐では反駁 `nq`{.Agda} が右の選択肢を与える。零化命題リサイズが消費されるのはここであり、本章自身のコードにはほかにない。残りの引数は述語 `Good`{.Agda} と証明 `nonempty`{.Agda} である。
+**補題** (`least`{.Agda}) 層化存在量化の意味で、順序 `w`{.Agda} に関して最小の良い添字が存在する。最小とは、良く、かつそれより下に良い添字がないことである。定理 `leastExistsˢ`{.Agda} は三つの入力からこれを与える。探索空間の小さな提示、述語の小さな複製、良い添字の空でない集まりである。探索空間 `⟪ T ⟫`{.Agda} はそれ自身小さく、`idEquiv`{.Agda} で提示される。
 <!--/-->
 
 ```agda
-    (λ Q → Classical.byCases nr Q ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ q → ∣ inl q ∣♯) (λ nq → ∣ inr nq ∣♯)) Good nonempty
+  open import Cubical.Foundations.Equiv using ( idEquiv )
+
+  least : ∥ Σ[ b ∶ ⟪ T ⟫ ] IsLeast LC.w Good b ∥♯[ ℓ ]
+  least = leastExistsˢ LC.w (idEquiv ⟪ T ⟫)
+```
+
+<!--en-->
+The remaining inputs are the small copies `goodCopy`{.Agda} and the proof `nonempty`{.Agda}. With the copies, the question asked at each index, whether a smaller index is good, has a small copy, and the search decides it by the free excluded middle for such propositions.
+<!--zh-->
+其余的输入是小副本 `goodCopy`{.Agda} 与证明 `nonempty`{.Agda}。有了这些副本，搜索在每个指标处所问的「是否有更小的好指标」就有小副本，于是搜索用对这类命题免费的排中律判定它。
+<!--ja-->
+残りの入力は小さな複製 `goodCopy`{.Agda} と証明 `nonempty`{.Agda} である。複製があれば、各添字で問われる「より小さい良い添字があるか」という問いは小さな複製をもち、探索はそのような命題についての無償の排中律でそれを判定する。
+<!--/-->
+
+```agda
+    Good goodCopy nonempty
 ```
 
 <!--en-->
@@ -486,13 +504,13 @@ The comparison of `μ`{.Agda} with `α`{.Agda} is also only a sheaf existential,
 <!--en-->
 ## Recap
 
-The chapter showed that every ordinal of `L` has a cardinal representative. The module `Search`{.Agda} took the small type of indices of the successor of the ordinal, defined when an index is good by `Good`{.Agda}, and proved in `nonempty`{.Agda} that some index is good. The theorem `least`{.Agda} found a least good index, deciding its questions by excluded middle one level up, which is the one direct use of `nr`{.Agda}. The submodule `At`{.Agda} showed that the ordinal named by the least index is an ordinal (`oμ`{.Agda}), that the original ordinal injects into it (`α↪μ`{.Agda}), that it is a cardinal (`cardμ`{.Agda}), and that it is contained in the original ordinal with an injection back (`μ⊆α`{.Agda}, `μ↪α`{.Agda}). Finally `cardOf`{.Agda} assembled these facts under the sheaf existential. Thus an ordinal always has a cardinal representative, found as the least ordinal into which it injects.
+The chapter showed that every ordinal of `L` has a cardinal representative. The module `Search`{.Agda} took the small type of indices of the successor of the ordinal, defined when an index is good by `Good`{.Agda}, and proved in `nonempty`{.Agda} that some index is good. The theorem `least`{.Agda} found a least good index, deciding its questions through the small copies `goodCopy`{.Agda}, which stable resizing supplies under the description principle; this is the one direct use of `ds`{.Agda}. The submodule `At`{.Agda} showed that the ordinal named by the least index is an ordinal (`oμ`{.Agda}), that the original ordinal injects into it (`α↪μ`{.Agda}), that it is a cardinal (`cardμ`{.Agda}), and that it is contained in the original ordinal with an injection back (`μ⊆α`{.Agda}, `μ↪α`{.Agda}). Finally `cardOf`{.Agda} assembled these facts under the sheaf existential. Thus an ordinal always has a cardinal representative, found as the least ordinal into which it injects.
 <!--zh-->
 ## 小结
 
-本章证明了 `L` 的每个序数都有基数代表。模块 `Search`{.Agda} 取序数的后继的指标所成的小类型，用 `Good`{.Agda} 定义何时指标是好的，并在 `nonempty`{.Agda} 中证明某个指标是好的。定理 `least`{.Agda} 找到最小的好指标，它用高一级的排中律判定它的问题，这是对 `nr`{.Agda} 的唯一一次直接使用。子模块 `At`{.Agda} 证明了最小指标所命名的序数是序数 (`oμ`{.Agda})，原序数单射到它之中 (`α↪μ`{.Agda})，它是基数 (`cardμ`{.Agda})，并且它包含于原序数，还有单射回去 (`μ⊆α`{.Agda}、`μ↪α`{.Agda})。最后 `cardOf`{.Agda} 在层化存在量化之下装配这些事实。因此每个序数总有基数代表，它取为该序数能够单射到的最小序数。
+本章证明了 `L` 的每个序数都有基数代表。模块 `Search`{.Agda} 取序数的后继的指标所成的小类型，用 `Good`{.Agda} 定义何时指标是好的，并在 `nonempty`{.Agda} 中证明某个指标是好的。定理 `least`{.Agda} 找到最小的好指标，它经由小副本 `goodCopy`{.Agda} 判定它的问题，这些副本由描述原理之下的稳定命题降级提供；这是对 `ds`{.Agda} 的唯一一次直接使用。子模块 `At`{.Agda} 证明了最小指标所命名的序数是序数 (`oμ`{.Agda})，原序数单射到它之中 (`α↪μ`{.Agda})，它是基数 (`cardμ`{.Agda})，并且它包含于原序数，还有单射回去 (`μ⊆α`{.Agda}、`μ↪α`{.Agda})。最后 `cardOf`{.Agda} 在层化存在量化之下装配这些事实。因此每个序数总有基数代表，它取为该序数能够单射到的最小序数。
 <!--ja-->
 ## まとめ
 
-本章は、`L` のすべての順序数に基数代表があることを示した。モジュール `Search`{.Agda} は順序数の後者の添字がなす小さな型をとり、添字がいつ良いかを `Good`{.Agda} で定め、`nonempty`{.Agda} でいずれかの添字が良いことを示した。定理 `least`{.Agda} は最小の良い添字を見つけ、その問いを一つ上のレベルの排中律で判定した。これが `nr`{.Agda} の唯一の直接の使用である。部分モジュール `At`{.Agda} は、最小の添字が名指す順序数が順序数であること (`oμ`{.Agda})、もとの順序数がそれへ単射すること (`α↪μ`{.Agda})、それが基数であること (`cardμ`{.Agda})、もとの順序数に含まれ、逆向きの単射もあること (`μ⊆α`{.Agda}、`μ↪α`{.Agda}) を示した。最後に `cardOf`{.Agda} がこれらの事実を層化存在量化の下で組み立てた。こうして順序数には常に基数代表があり、それはその順序数が単射する最小の順序数として得られる。
+本章は、`L` のすべての順序数に基数代表があることを示した。モジュール `Search`{.Agda} は順序数の後者の添字がなす小さな型をとり、添字がいつ良いかを `Good`{.Agda} で定め、`nonempty`{.Agda} でいずれかの添字が良いことを示した。定理 `least`{.Agda} は最小の良い添字を見つけ、その問いを小さな複製 `goodCopy`{.Agda} を通して判定した。複製は記述原理のもとで安定命題リサイズが与える。これが `ds`{.Agda} の唯一の直接の使用である。部分モジュール `At`{.Agda} は、最小の添字が名指す順序数が順序数であること (`oμ`{.Agda})、もとの順序数がそれへ単射すること (`α↪μ`{.Agda})、それが基数であること (`cardμ`{.Agda})、もとの順序数に含まれ、逆向きの単射もあること (`μ⊆α`{.Agda}、`μ↪α`{.Agda}) を示した。最後に `cardOf`{.Agda} がこれらの事実を層化存在量化の下で組み立てた。こうして順序数には常に基数代表があり、それはその順序数が単射する最小の順序数として得られる。
 <!--/-->

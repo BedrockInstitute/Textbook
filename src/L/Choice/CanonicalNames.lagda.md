@@ -16,7 +16,7 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-A member of a successor stage is determined by a formula and finitely many parameters from the preceding stage. This chapter packages these data as a [name]{.term-intro #canonical-name}, proves that every definable subset of a stage has a name (`names-complete`{.Agda}), and well-orders the names (`nameOrder`{.Agda}) so that a least representative can be chosen. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+A member of a successor stage is determined by a formula and finitely many parameters from the preceding stage. This chapter packages these data as a [name]{.term-intro #canonical-name}, proves that every definable subset of a stage has a name (`names-complete`{.Agda}), and well-orders the names (`nameOrder`{.Agda}) so that a least representative can be chosen. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 
 A definable subset usually has many definitions, so choosing one canonically requires an order on definitions. A definition is a formula with constants taken from the stage. Replacing the constants by fresh variables and listing them in a vector leaves a parameter-free formula and a vector of parameters, and this pair is the name. Names are compared by three keys in turn: the code of the formula, a hereditarily finite set that the order on the limit stage already compares; the number of parameters; and the parameter vector, compared lexicographically by a given well-order of the stage. The chapter answers three questions:
 
@@ -24,7 +24,7 @@ A definable subset usually has many definitions, so choosing one canonically req
 - Do the three keys together form a strict well-order of the names?
 - Can a least name be selected among the names of a given set?
 <!--zh-->
-后继层的元素由一条公式及前一[层]{.term-ref #stage}中的有限多个参数确定。本章把这些数据封装为[名字]{.term-intro #canonical-name}，证明一个[层]{.term-ref #stage}的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+后继层的元素由一条公式及前一[层]{.term-ref #stage}中的有限多个参数确定。本章把这些数据封装为[名字]{.term-intro #canonical-name}，证明一个[层]{.term-ref #stage}的每个可定义子集都有名字 (`names-complete`{.Agda})，并把名字良序化 (`nameOrder`{.Agda})，以便选出最小代表。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 
 一个可定义子集通常有许多定义，所以要典范地选出其中一个，就需要给定义排序。定义是一条常元取自该[层]{.term-ref #stage}的公式。把常元换成新的变元，并把它们列成一个向量，就得到一条无参公式和一个参数向量，这一对就是名字。名字依次按三个键比较：公式的编码，它是一个遗传有限集，极限层上已有的序可以比较它；参数的个数；以及参数向量，后者按该[层]{.term-ref #stage}上给定的良序做字典序比较。本章回答三个问题：
 
@@ -32,7 +32,7 @@ A definable subset usually has many definitions, so choosing one canonically req
 - 三个键合起来是否构成名字上的严格良序？
 - 能否在给定集合的名字中选出一个最小的名字？
 <!--ja-->
-後者段階の要素は、論理式と前の段階の有限個のパラメータによって定まる。本章はこのデータを[名前]{.term-intro #canonical-name}としてまとめ、段階の各定義可能部分集合が名前をもつことを示し (`names-complete`{.Agda})、名前を整列して (`nameOrder`{.Agda}) 最小の代表を選べるようにする。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+後者段階の要素は、論理式と前の段階の有限個のパラメータによって定まる。本章はこのデータを[名前]{.term-intro #canonical-name}としてまとめ、段階の各定義可能部分集合が名前をもつことを示し (`names-complete`{.Agda})、名前を整列して (`nameOrder`{.Agda}) 最小の代表を選べるようにする。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 
 定義可能部分集合には通常多くの定義があるので、その一つを正準に選ぶには、定義の間に順序が必要になる。定義とは、定数を段階から取る論理式である。定数を新しい変数に置き換えてベクトルに並べると、無パラメータの論理式とパラメータのベクトルが残り、この対が名前である。名前は三つの鍵で順に比較される。論理式の符号は、極限段階上の順序がすでに比較できる遺伝的有限集合である。次にパラメータの個数、最後にパラメータのベクトルであり、ベクトルは段階上に与えられた整列順序による辞書式順序で比較する。本章は三つの問いに答える。
 
