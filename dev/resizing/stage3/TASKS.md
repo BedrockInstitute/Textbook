@@ -499,7 +499,8 @@ machine-wide):
 | M4 | L cardinal and GCH layer in the stable reading; `L⊨GCH (ds)(Ω♯r)`; Origin statements | `make check`, `make milestone-lint` |
 | M5 | Cleanup: remove `Ω♯⁺`, `↑⁺`, unused sheaf-reading pieces; dissolve `Base.ResizedLEM`; rename `Base.InternalLEM` to `Base.InternalClassical`; final Base layout; move removed material to dev/findings; assumption policy and its tests, AGENTS.md, site docs, glossary (delete and update entries), catalog, README, browser tests | `make check`, `make milestone-lint` |
 | M6 | Prose: the three Base chapters and every chapter whose statements changed, with the summary figures of the design page | literary audit, inline-LaTeX gate |
-| M7 | Full acceptance: `make typecheck-cold`, site build, links, browser regressions | recorded in this section |
+| M7 | Full acceptance: re-measure cold build time (`make typecheck-cold`, one process), non-blank Agda line count and peak RSS (maximum over runs, H-14), and update the README figures in place; site build, links, browser regressions | recorded in this section |
+| M8 | Hand-off: one final local commit (no push); then notify the session on `research/forcing` to back-merge `research/resizing` and start its own migration onto the new foundation | message sent and acknowledged |
 
 ### 21.1 Naming and the connectives (owner, 2026-10-12)
 
