@@ -153,8 +153,15 @@ Two forms of "there is a `y` with `φ y`" coexist, and a design should give each
   | `∥ X ∥` has a copy at level `ℓ` | free: glue along the copy |
   | bounded existence over a given set, for example `Σ i. f i ≡ z` with a small index | free, from small copies of identity and membership; Δ₀ formulas agree in both readings [estimate] |
   | unbounded existence over the whole carrier, unique solution | `Description` |
-  | unbounded existence over the whole carrier, several solutions | `NullResizing` in general |
+  | unbounded existence over the whole carrier, several solutions | `NullResizing` in general; over an inner model built in stages, `Description` (next item) |
 
+- **Inner models built in stages.** Over L, under `Description` and `Ω¬¬Resizing`, a sheaf
+  existential `∥ Σ y. A y ∥¬¬[ℓ]` with a stable body is itself stable [checked]: the least stage
+  `α` at which `¬¬` some member of `L_α` satisfies `A` exists as data, and over the presented stage
+  `L_α` the existential is bounded, so `StableResizing` gives small copies to glue along. Hence
+  the two readings agree on every formula over L (on Δ₀ formulas with `Ω¬¬Resizing` alone)
+  [checked], L's internal development can keep the strong form, and only the model theorems
+  change reading.
 - **Design rule.** Keep the strong form wherever the construction gives it. The member
   characterizations of the carrier (a member of a pair is one of the two, a member of a union lies
   in some member, a member of ω is some numeral) come from the gluing constructor at level `ℓ` and
@@ -182,8 +189,8 @@ lift record and an assembling step, keeps the accounting honest.
 For L and similar inner models: the construction consumes `Ω¬¬Resizing`; least stages and least
 witnesses as data, reflection, choice through a definable well-order and GCH consume
 `Description` (least elements of ¬¬-inhabited stable classes of ordinals exist as data
-[checked]); the small copy needed for the power set consumes `StableResizing` [checked for the
-pattern].
+[checked]). The power set also consumes `Description`, not only `StableResizing`: the stages of
+the subsets are needed as data [checked].
 
 ## 8. Pitfalls
 
