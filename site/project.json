@@ -127,8 +127,13 @@
     "level_name_convention": true,
     "natural_literal_default": true
   },
-  "vector_notation": ["Cubical.Data.Vec.Base.Vec", "Base.Prelude.Vec"],
-  "script_suffixes": {"subscripts": ["♯", "♭"], "superscripts": ["⁺"]},
+  "notation": {
+    "global": {"script_suffixes": {"subscripts": ["♯", "♭"], "superscripts": ["⁺"]}},
+    "code": {
+      "vectors": ["Cubical.Data.Vec.Base.Vec", "Base.Prelude.Vec"],
+      "bracket_superscripts": ["Base.DoubleNegationSheaf.∥_∥♯[_]", "Base.DoubleNegationSheaf.∥_∥♯ₚ[_]"]
+    }
+  },
   "inline_math_approvals": "site/inline-latex-approvals.json",
   "inline_agda_scope": {"mode": "error", "placeholders": "ignore"},
   "visible_import_chapters": [

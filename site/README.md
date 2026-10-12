@@ -168,6 +168,10 @@ with its supported suffixes denotes a universe-level parameter. Outcrop defaults
 this policy to false. Primitive shortening still needs semantic evidence; the
 convention does not authorize guessed AST nodes or change the original code.
 
+Deep notation is configured under `notation` in two layers. The global layer
+reaches prose as well as code and only wraps existing characters; the code layer
+reaches Agda code surfaces only.
+
 `notation.code.vectors` identifies `Cubical.Data.Vec.Base.Vec` and its
 `Base.Prelude.Vec` reexport for the shared superscript lens: `Vec A n` is displayed
 as a power with a single-letter base and a single-letter or compact natural
@@ -179,11 +183,15 @@ Long names, other compound operands and raw-notation examples retain their sourc
 Short, closed, type-certified vector constructor chains use bracket notation;
 the Prelude also introduces this with raw/compact examples. Open tails and
 patterns remain raw. Outcrop's Markdown contract defines the conservative bounds.
-`script_suffixes` lists the modal marks `♯` and `♭` as name-suffix subscripts
-and `⁺` as a superscript that may share their suffix cluster. Names such as
-`V♯`, `Acc♯`, `Ω♯Resizing` and `∥_∥♯[_]` show a lowered suffix in code, inline
-code and prose; `Ω♯⁺` and `Ω⁺♯` keep their suffixes in source order because
-they denote different objects. The characters, links and copied code are unchanged.
+`notation.global.script_suffixes` lists the modal marks `♯` and `♭` as
+name-suffix subscripts and `⁺` as a superscript that may share their suffix
+cluster. Names such as `V♯`, `Acc♯`, `Ω♯Resizing` and `∥_∥♯[_]` show a lowered
+suffix in code, inline code and prose; `Ω♯⁺` and `Ω⁺♯` keep their suffixes in
+source order because they denote different objects.
+`notation.code.bracket_superscripts` names the sheaf existentials `∥_∥♯[_]` and
+`∥_∥♯ₚ[_]`: in code, `∥ X ∥♯[ ℓ ]` shows its level argument `[ℓ]` raised after
+the lowered `♯`. Prose and display formulas keep their own spelling. In both
+layers the characters, links and copied code are unchanged.
 All deep-notation rendering and styles are maintained through Outcrop's
 [`static/deep-notation/`](../outcrop/src/outcrop/site/resources/static/deep-notation/README.md)
 entry. This instance supplies policies, not a parallel implementation.
