@@ -841,7 +841,7 @@ recap_en = "Propositional resizing replaces each proposition by a type-equivalen
 recap_zh = "命题降级为每个命题在低一个宇宙等级中选取一个类型等价的代表。它等价于零化命题降级与覆盖命题降级之合取。"
 recap_ja = "命題リサイズは、各命題を一つ下の宇宙レベルにある型同値な代表で置き換える。零化命題リサイズと被覆命題リサイズを合わせたものと同値である。"
 avoid = ["zh:换级", "zh:命题降层", "zh:命题降成"]
-notes = "Owner ruling 2026-09-16: zh reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration. Owner ruling 2026-10-08: zh 换级 is renamed 降级 in every term (命题降级, 命题宇宙降级, 层化命题宇宙降级, 零化命题降级, 稳定命题宇宙降级, 内部降级), and 换级 is now an avoid item. English and Japanese are unchanged. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the code name is PropResizing ℓ, from ℓ-suc ℓ down to ℓ, replacing the two-level Resizing; the words 命题降级 / 命題リサイズ stay for this pointwise principle, while the universe principles use symbols (Ω 降级, Ω⁺ 降级, Ω♯ 降级, Ω♯⁺ 降级). 2026-10-10 atoms restructure: PropResizing is no longer an Agda definition; prose only (Base.Resizing, composite principles)."
+notes = "Owner ruling 2026-09-16: zh reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration. Owner ruling 2026-10-08: zh 换级 is renamed 降级 in every term (命题降级, 命题宇宙降级, 层化命题宇宙降级, 零化命题降级, 稳定命题宇宙降级, 内部降级), and 换级 is now an avoid item. English and Japanese are unchanged. Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the code name is PropResizing ℓ, from ℓ-suc ℓ down to ℓ, replacing the two-level Resizing; the words 命题降级 / 命題リサイズ stay for this pointwise principle, while the universe principles use symbols (Ω 降级, Ω⁺ 降级, Ω♯ 降级, Ω♯⁺ 降级). 2026-10-10 atoms restructure: PropResizing is no longer an Agda definition; prose only (Base.Resizing, composite principles). Route-2 wave M0 (2026-10-12, owner decision): PropResizing ℓ = (A : hProp (ℓ-suc ℓ)) → hasSize ℓ A is an Agda definition again in Base.Resizing, section Resizing every proposition, with PropResizing↔isEquivLiftHProp (liftHProp : hProp ℓ → hProp (ℓ-suc ℓ); the name lift is taken by the constructor of Lift), PropResizing→NullResizing and PropResizing→StableResizing. The term is still introduced in the composite-principles paragraph."
 
 [[term]]
 category = "Type theory"
@@ -870,7 +870,7 @@ matching = "auto"
 recap_en = "Ω-resizing says that the proposition universe `hProp ℓ`{.Agda} is equivalent to a type at its own level `ℓ`{.Agda}. It is equivalent to Ω♯-resizing together with Ω♭-resizing."
 recap_zh = "Ω 降级说命题宇宙 `hProp ℓ`{.Agda} 等价于其自身等级 `ℓ`{.Agda} 上的一个类型。它等价于 Ω♯ 降级与 Ω♭ 降级之合取。"
 recap_ja = "Ω リサイズは、命題宇宙 `hProp ℓ`{.Agda} がそれ自身のレベル `ℓ`{.Agda} の型と同値であることを述べる。Ω♯ リサイズと Ω♭ リサイズを合わせたものと同値である。"
-notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the same-level principle ΩResizing ℓ, new entry. Under propositional resizing it is equivalent to Ω⁺-resizing (Ω⁺Resizing↔PropResizing×ΩResizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles. 2026-10-10 atoms restructure: ΩResizing and Ω⁺Resizing↔PropResizing×ΩResizing are no longer Agda definitions; prose only (Base.Resizing, composite principles)."
+notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): the same-level principle ΩResizing ℓ, new entry. Under propositional resizing it is equivalent to Ω⁺-resizing (Ω⁺Resizing↔PropResizing×ΩResizing). zh and ja use the symbol, following the owner's rule for universe-smallness principles. 2026-10-10 atoms restructure: ΩResizing and Ω⁺Resizing↔PropResizing×ΩResizing are no longer Agda definitions; prose only (Base.Resizing, composite principles). Route-2 wave M0 (2026-10-12, owner decision): ΩResizing ℓ = isEssSmall (hProp ℓ) is an Agda definition again in Base.Resizing, with ΩResizing→Ω♯Resizing; Ω⁺Resizing stays prose only."
 
 [[term]]
 category = "Type theory"
@@ -2872,6 +2872,20 @@ notes = "The set or type on which a function, a recursion or a graph is defined,
 
 [[term]]
 category = "Type theory"
+id = "sheaf-lift"
+audience = "reader"
+en = "sheaf lift"
+zh = "层抬升"
+ja = "層の持ち上げ"
+introduced_in = "Base.Resizing"
+matching = "auto"
+recap_en = "The principle `SheafLift ℓ`{.Agda}: every set at level `ℓ-suc ℓ`{.Agda} with stable identity that is a sheaf for level `ℓ`{.Agda} is a sheaf one level up. It is equivalent to null resizing."
+recap_zh = "原理 `SheafLift ℓ`{.Agda}：等级 `ℓ-suc ℓ`{.Agda} 上每个有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的集合，都是高一级的层。它等价于零化命题降级。"
+recap_ja = "原理 `SheafLift ℓ`{.Agda}。レベル `ℓ-suc ℓ`{.Agda} の集合で、安定な相等をもちレベル `ℓ`{.Agda} に関して層であるものは、すべて一つ上のレベルの層である。零化命題リサイズと同値である。"
+notes = "Route-2 wave M0 (2026-10-12). Agda name SheafLift with NullResizing↔SheafLift (owner decision, naming scheme 4, dev/resizing/stable-truth-2026-10-12/HANDOFF.md; probe UniformCollapse.agda, there UniformLift). Composed from the glossary's sheaf and the chapter's renderings of lift: zh 抬升 (Base.Resizing renders liftΩ♯ and ↑⁺ as 抬升), ja 持ち上げ. The sheaf condition, not a particular sheaf, is lifted from level ℓ to level ℓ-suc ℓ."
+
+[[term]]
+category = "Type theory"
 id = "small-copy"
 audience = "reader"
 en = "small copy"
@@ -2884,6 +2898,49 @@ recap_en = "A type at a smaller level `ℓ`{.Agda} that is equivalent to a given
 recap_zh = "与更高等级上给定的命题或类型等价、而位于较小等级 `ℓ`{.Agda} 的类型。有小副本的高等级命题可以借副本来判定，无需任何假设。"
 recap_ja = "より高いレベルの命題や型と同値で、より小さなレベル `ℓ`{.Agda} にある型。小さな複製をもつ高いレベルの命題は、仮定なしにその複製を通じて判定できる。"
 notes = "Composed (2026-10-11, D12). Base.InternalLEM, Reasoning with small copies. F6 rewrote the drift zh 小的副本 in L.Axioms.Power."
+
+[[term]]
+category = "Logic"
+id = "stable-reading"
+audience = "reader"
+en = "stable reading"
+zh = "稳定读法"
+ja = "安定な読み方"
+introduced_in = "Base.InternalLEM"
+matching = "auto"
+recap_en = "Logic read in the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, tested at their own level, with disjunction and existence taken as double negations so that every truth value stays at level `ℓ-suc ℓ`{.Agda}. Excluded middle holds in it with no assumption."
+recap_zh = "在稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中读逻辑：它们在自身等级上接受检验，析取与存在取双重否定的形式，使每个真值都留在等级 `ℓ-suc ℓ`{.Agda}。排中律在其中无需任何假设地成立。"
+recap_ja = "安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で論理を読むこと。それらは自分のレベルで検査され、選言と存在は二重否定の形をとるので、すべての真理値がレベル `ℓ-suc ℓ`{.Agda} にとどまる。その中で排中律は仮定なしに成り立つ。"
+notes = "Route-2 wave M0 (2026-10-12). The owner's name for the truth values of the models (dev/resizing/stage3/TASKS.md section 21; dev/findings/resizing/principles/stable-reading.md), against the present reading in Ω♯⁺ ℓ. Composed from the glossary's stable proposition (稳定命题 / 安定な命題) and the ordinary word reading; zh 读法 and ja 読み方 already render reading in the book (for example the unfolding readings of L.Coding). The clauses for ∨ and ∃ are those of the Gödel-Gentzen negative translation (https://ncatlab.org/nlab/show/double-negation+translation ); searches on 2026-10-12 for 双重否定翻译 and 二重否定翻訳 found no Wikipedia or textbook attestation, so the term does not borrow 翻译 / 翻訳."
+
+[[term]]
+category = "Logic"
+id = "extraction-principle"
+audience = "reader"
+en = "extraction principle"
+zh = "提取原理"
+ja = "抽出原理"
+introduced_in = "Base.InternalLEM"
+matching = "auto"
+recap_en = "A type `X`{.Agda} at level `ℓ-suc ℓ`{.Agda} satisfies the extraction principle (`Extraction X`{.Agda}) when every unique stable predicate whose solution exists in the stable reading has a solution as data. For a set with stable identity it is the sheaf condition one level up."
+recap_zh = "等级 `ℓ-suc ℓ`{.Agda} 上的类型 `X`{.Agda} 满足提取原理 (`Extraction X`{.Agda})，是说每个在稳定读法中有解的唯一稳定谓词都有作为数据的解。对有稳定相等的集合，它就是在高一级上的[层]{.term-ref #sheaf}条件。"
+recap_ja = "レベル `ℓ-suc ℓ`{.Agda} の型 `X`{.Agda} が抽出原理 (`Extraction X`{.Agda}) を満たすとは、安定な読み方で解が存在する一意な安定な述語がすべて、データとしての解をもつことである。安定な相等をもつ集合については、一つ上のレベルでの層条件にほかならない。"
+notes = "Route-2 wave M0 (2026-10-12). Agda name Extraction (owner decision, dev/resizing/stage3/TASKS.md section 21). Composed: it is the ¬¬-form of unique choice (the description principle; compare the glossary's definite description 限定摹状词 / 確定記述 and the sheaf-level extract of Base.DoubleNegationSheaf). The bare words extraction / 提取 / 抽出 already occur in other senses in the book (sealed extractions, 提取数码), so the term is the distinctive phrase with principle / 原理."
+
+[[term]]
+category = "Logic"
+id = "sheaf-one-level-up"
+audience = "reader"
+en = "sheaf one level up"
+forms_en = ["sheaves one level up"]
+zh = "高一级的层"
+ja = "一つ上のレベルの層"
+introduced_in = "Base.InternalLEM"
+matching = "auto"
+recap_en = "A type `X`{.Agda} at level `ℓ-suc ℓ`{.Agda} that is a sheaf for the irrefutable propositions at its own level, `isSheaf⁺ X = isSheaf (ℓ-suc ℓ) X`{.Agda}. For a set with stable identity this is the extraction principle."
+recap_zh = "等级 `ℓ-suc ℓ`{.Agda} 上相对于自身等级的不可反驳命题是[层]{.term-ref #sheaf}的类型 `X`{.Agda}，即 `isSheaf⁺ X = isSheaf (ℓ-suc ℓ) X`{.Agda}。对有稳定相等的集合，这就是提取原理。"
+recap_ja = "レベル `ℓ-suc ℓ`{.Agda} の型 `X`{.Agda} で、自分のレベルの反論不能な命題に関して層であるもの。`isSheaf⁺ X = isSheaf (ℓ-suc ℓ) X`{.Agda} である。安定な相等をもつ集合については、これは抽出原理である。"
+notes = "Route-2 wave M0 (2026-10-12). Reader name of the owner's notation isSheaf⁺ (naming scheme 4, dev/resizing/stable-truth-2026-10-12/HANDOFF.md). Composed from the glossary's sheaf (层 / 層) and the book's phrase one level up (高一级 / 一つ上のレベル, as in 高一级的真值, 一つ上のレベルの真理値). The longer zh form 高一级的层 wins over the explicit 层; ja 一つ上のレベルの層 wins over the automatic 層."
 
 [[term]]
 category = "Set theory"

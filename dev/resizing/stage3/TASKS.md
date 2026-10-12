@@ -471,7 +471,7 @@ the design page https://claude.ai/artifact/DP2aZiiZXzCALviQbUPVbP:
 - `FOL.ZFModel.Replacement`: internal hypothesis, data conclusion; ledger row "Description".
 - Base has three chapters: `Base.DoubleNegationSheaf` (minus `Ω♯⁺`, `Ω♯⁺≡`, `↑⁺`),
   `Base.InternalClassical` (renamed from `Base.InternalLEM`; en "Internal classical logic"),
-  `Base.Resizing` (en "Resizing principles"); the zh and ja titles are in the handoff.
+  `Base.Resizing` (en "Resizing principles"); the zh and ja titles are applied to the catalog in wave M5.
   `Base.ResizedLEM` is dissolved.
 - Everything not involving resizing goes to `Base.InternalClassical`: `LEM`, `WLEM`, `bit`,
   `bit♯` and their characterizations, `LEM→WLEM`, `lowerLEM`, `lowerWLEM`, `hasSize` and the
