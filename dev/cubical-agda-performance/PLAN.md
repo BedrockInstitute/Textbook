@@ -5,18 +5,33 @@ this example project. Delete it when every rule has been rewritten.
 
 ## State
 
-Rewritten with examples: the front matter, Part 0, Part 1 (A-1 to A-12) and Part 3 (S-1 to S-16),
-28 rules. Every other rule still cites the unpublished archive (`archive: <path> <entry>`): 319
-citation lines, counted with
+Rewritten with examples: the front matter, Part 0, Part 1 (A-1 to A-12), Part 2 (C-1 to C-30) and
+Part 3 (S-1 to S-16), 58 rules; I-7 and X-11 were reduced to pointers (decision 1 below). Every
+other rule still cites the unpublished archive (`archive: <path> <entry>`). The count
 
 ```sh
 grep -cE '\b(L|V|FOL|Base)\.[A-Za-z]|src/|dev/resizing|\b[0-9a-f]{7,40}\b|archive:' \
   dev/cubical-agda-performance.md
 ```
 
-which gives 320, including one descriptive sentence in "Sources" that goes when the last citation
-goes. Some citations wrap onto a second line (`agents-2026-09-05/tasks/...` without `archive:`);
-remove the whole parenthesis.
+gives 252 (320 before batch 1), including one descriptive sentence in "Sources" that goes when the
+last citation goes. Some citations wrap onto a second line (`agents-2026-09-05/tasks/...` without
+`archive:`); remove the whole parenthesis.
+
+## Owner decisions applied (2026-10-12, batch 1)
+
+1. **Merge.** C-7 holds the rule "do not restate an inferred type in a second spelling" and its
+   evidence. I-7 is reduced to "write types where Agda would otherwise create a metavariable", with
+   a pointer to C-7. X-11 points to both and to the C-7 example. All three IDs stay.
+2. **A-9.** Re-measured and corrected; see the findings below. Q-2 got one corrected sentence (the
+   profile kinds are exclusive). The readings in Q-3, M-11 and M-12 are consistent with the
+   correction and are left to their batches (notes below).
+3. **Runner features.** `--repeat N` (order-reversed rounds, a summary line with median, minimum,
+   maximum and spread), `GHCRTS` and `agda_procs` in every `results.tsv` line, and `--gut NAME` (a
+   staged copy with the definition's clauses replaced by holes, expecting exit 42 and the
+   `Unsolved interaction metas` message). All three are documented in the project README and were
+   tested on A-1 (2026-10-12: `--gut agree` exit 42 in 0.26 s for both examples; `--repeat 2`
+   spreads 0.8 % and 4.3 %). Holes exist only in the staged copy.
 
 ## How to rewrite a rule (from the pilot)
 
@@ -31,17 +46,18 @@ remove the whole parenthesis.
    source figure as evidence (see A-7, A-9, A-11).
 5. Reuse the shared engine before inventing one: `Tree.agda` (two spellings of a 2^n tree, the
    standard conversion cost), `Formula.agda` (built tree under an evaluator), `Kit.agda` (module
-   applications). Add a new `Examples/Common` module only when two or more rules need it, and add
-   its imports to `Examples/Floor.agda`.
+   applications), `Hierarchy.agda` (HIT-presented sets, below). Add a new `Examples/Common` module
+   only when two or more rules need it, and add its imports to `Examples/Floor.agda`.
+6. Write the final figures from one `run.sh --repeat 2` sweep of the whole part (medians), after
+   every module of the part compiles.
 
-## Findings of the pilot that bear on later rules
+## Findings that bear on later rules
+
+From the pilot:
 
 - R-1, M-11: a record whose 40 field types named trees of depth up to 40 exhausted the 8 GB heap in
   42 s; the same 40 types as module parameters checked in 1.1 s (2026-10-12). The wall was not
   profiled and not re-run (H-6). It is the R-1 example at a smaller depth.
-- A-9 against Q-2: on Agda 2.8.0 a definition's own signature is billed to the definition; a module
-  parameter's type is billed to no definition and shows as bare `Typing`. Re-read the rules that
-  interpret `Miscellaneous` (Q-2, Q-3, M-11, M-12) against this.
 - A-3, I-1: Agda inverts a constructor-headed function at most 49 times and then leaves the
   constraint blocked (`A3Blocked`). It also compares the arguments of a shared head before
   normalizing, so an implicit is cheap when the argument shows the lemma's head.
@@ -50,8 +66,63 @@ remove the whole parenthesis.
   live data behind (for instance solved metas or large instantiated types), not conversions.
 - A-7: the wide-telescope cost appears as `Coverage`, `Serialization` and `TypeSig`, not
   `DeadCode`, at 80 x 80.
-- Holes and postulates are not allowed in examples, so Q-5, Q-6, Q-7 and Q-23 (gut tests, hole
-  floors) cannot have a bad/good pair as written. See the runner proposal below.
+
+From batch 1:
+
+- A-9 (settled). Agda 2.8.0's source (`Agda.TypeChecking.Monad.Benchmark.benchmarking`,
+  `Agda.Benchmarking.isDefAccount`) makes the profile kinds exclusive: under
+  `--profile=definitions` only `Definition` accounts are active, so every internal phase inside a
+  definition's check (its signature, clauses, coverage, metas and occurs checks) is billed to the
+  definition. Four examples confirm it (`A9Bad`, `A9Good`, `A9Occurs`, `A9Apply`): an occurs check
+  of 249 ms is billed to its definition, the same occurs check in a module application's argument
+  (257 ms) to `Miscellaneous`. The unattributed share is module telescopes, module-application
+  arguments, positivity, termination and the interface phases; a definition that stores a large
+  solved term pays 1.3 s of unattributed serialization, instantiation, dead code and positivity for
+  it. The source development's split of its residue into `OccursCheck` and `TypeSig` matched totals
+  across two profile kinds and is refuted for signatures and for occurs checks inside definitions.
+  X-14 can cite this as a refuted inferred diagnosis.
+- Q-2 (later batch): its Detect line "positivity or `CheckRHS` costs missing from the definitions
+  profile" holds only for checks outside definitions; `CheckRHS` of a definition is billed to it.
+- Q-3, M-11, M-12 (later batches): their readings ("most time is in `Miscellaneous`" for a wide
+  telescope; "module-header elaboration with no definition attributed") agree with the corrected
+  A-9. Only wording needs the A-9 terms; no re-measurement is needed for the attribution.
+- The HIT engine reproduces the C-2 ladder at small sizes: a conversion between `iter n sucV x` and
+  the explicit chain at a variable `x` costs 0.2 s above the floor at depth 2, 9 s at depth 3, and
+  more than 120 s at depth 4. Depth 3 is the working size for any rule about towers.
+- Not reproduced small in Part 2: C-8 (a written composite costs nothing when its endpoints are
+  spelled as the factors'), C-13 (transports at a variable family are free), C-19, C-20, C-21
+  (memberships and constructions at a variable set reduce at once), C-26 (cubical's forward map is
+  itself a two-clause recursion; the univalent route does not compute at all, `C26Stuck`), C-27
+  (transport along a constant path of a data type reduces at once). Partly: C-4 (the
+  module-projection form), C-5 (two inline elaborations cost about 3.6x one named proof above the
+  floor, not 681x), C-17 (no variable-arity transform), C-28 (one cell per axis of the 2x2), C-29
+  (no second binder).
+- Holes and postulates stay out of the example sources; gut tests use `run.sh --gut` (Q-5, Q-6,
+  Q-23). Agda writes no interface for a gutted module, so a gutted time omits the interface phases.
+
+## Design of the shared HIT engine (`Examples/Common/Hierarchy.agda`)
+
+Used by C-2, C-10, C-12, C-14 and C-19 to C-21; designed once for P-12 and any later rule about
+presentations, towers, unions or quotients.
+
+- Carrier: the cubical library's cumulative hierarchy `V ℓ-zero` (`𝕍`), a HIT whose constructor
+  `sett X ix` is a set given by an index type and a family. Nothing is postulated.
+- Presentation: `Pres a = ⟪ a ⟫`, the library's member type. At `sett X ix` it is the set quotient
+  `X / Kernel`, where `Kernel x y = ix x ≊ ix y` is bisimilarity, itself a recursion on both sets.
+  Every library construction is a `sett`: `⋃ S` has index `Σ[ r ∈ ⟪ S ⟫ ] ⟪ ⟪ S ⟫↪ r ⟫`, the pair
+  `⁅ a , b ⁆` has index `Lift Bool`, separation `Σ ⟪ a ⟫ ϕ`, replacement `⟪ a ⟫`. So the member
+  type of a constructed set is one quotient per construction layer: the handbook's "presentation".
+- Tower: `sucV x = x ∪ ⁅ x ⁆s`, which is `⋃ ⁅ x , ⁅ x ⁆s ⁆`, three constructions per step;
+  `iter n f x` (recursive on the count, `f (iter n f x)`); numerals `# n` over `∅`. Two spellings of
+  the same tower meet in a conversion at the cost ladder above, even at a variable base.
+- Memberships: `_∈_` (definitionally `∥ Σ[ i ∈ X ] ix i ≡ w ∥` at `sett X ix`, the small-index
+  form) and `_∈ₛ_` (through the presentation: an element of `⟪ b ⟫` and a bisimilarity proof,
+  `∼refl`). Quotient elements are written with `Cubical.HITs.SetQuotients.[_]`.
+- Floor: an example that imports it costs about 0.6 s (0.2 s without it); quote times against that.
+- For P-12: the natural pair is a `with` (or a statement) over `Pres (sucV (sucV (sucV x)))`
+  against the same over a variable stage, or against a sealed `sucV` (S-9). A union of a union of a
+  variable, `⋃ (⋃ x)`, gives the nested quotient of C-20 if an extraction example is needed; watch
+  the 180 s budget and do not re-run a wall (H-6).
 
 ## Remaining rules
 
@@ -60,43 +131,6 @@ source development. Small: whether the cost difference can be reproduced small (
 example compiles but shows no cost; fail = the bad form is a type error, `-- EXPECT: fail`; proc =
 a procedure or measurement rule, demonstrated with the runner or with existing examples, no pair).
 Work: S under 30 min, M 30 to 90 min, L over 90 min, including runs and the rule text.
-
-### Part 2. Conversion and normalization
-
-Part intro: "in the archive" to remove.
-
-| Rule | Refs | Other | Example idea | Small | Work |
-| --- | --- | --- | --- | --- | --- |
-| C-1 | 5 | "chapter" | Consumers that state one object in two spellings against one shared name (`full`/`full′` in different signatures) | yes | S |
-| C-2 | 4 | | `P (iter 4 grow t)` against a proof that produces `grow (grow …)`; climb one step per line | yes | M |
-| C-3 | 2 | | Formula evaluator at an environment abbreviated by `where` against the literal environment | yes | M |
-| C-4 | 2 | | Object reached through a projection of an applied module against the direct application | pattern | M |
-| C-5 | 1 | | The same `refl` written inline in a type and a body (A-4 engine) against one named proof | yes | S |
-| C-6 | 2 | | Statement written as `Spec` against the evaluator's own unfolding `⟦ φ ⟧ ρ` (Formula) | yes | S |
-| C-7 | 3 | | Constructed term ascribed `full′`-spelled type against no ascription | yes | S |
-| C-8 | 2 | "CI" | `subst P (p ∙ q)` at a heavy family against two `subst`s | pattern | M |
-| C-9 | 3 | | `lemma : (x : Tree) → x ≡ full n → P x` applied to `refl` against a lemma at `full n` | yes | S |
-| C-10 | 4 | | Member type of a set quotient or cumulative-hierarchy set at a constructed argument in a statement type | pattern | L |
-| C-11 | 1 | | Consumer destructuring an induction-derived witness against taking it as a parameter | pattern | M |
-| C-12 | 2 | | Witness stated at `iter n grow` against one-step climbing | yes | M |
-| C-13 | 1 | | `Vec`-style index `n + m` against an induction where each step is `suc` | yes | M |
-| C-14 | 3 | | Numerals computing into a HIT (cumulative hierarchy) sealed against transparent | pattern | L |
-| C-15 | 4 | | Same evaluator reading at a built tree and at a variable tree, concrete and variable carriers | yes | S |
-| C-16 | 2 | | A structural renaming lemma over `Form` applied to `conj 14` inside a proof against a module hypothesis | yes | M |
-| C-17 | 2 | | Arity-raising transform of a built tree, certified after, against certify-then-place | pattern | L |
-| C-18 | 2 | | Concrete heavy value in a `Σ≡Prop` or `funExt` position against a neutral one plus one `subst` | yes | M |
-| C-19 | 1 | | Union of comprehensions against one comprehension over a sum index (cumulative hierarchy) | pattern | L |
-| C-20 | 2 | | Index extracted from a union's representation against a small-index existential | pattern | L |
-| C-21 | 3 | | Separation-style against replacement-style construction (cubical's `SeparationSet`, `ReplacementSet`) | pattern | L |
-| C-22 | 3 | | Binder-free coded syntax against a code value in a compared equation | pattern | M |
-| C-23 | 1 | "src" | A `Dec` welded into returned data against a direct term | pattern | S |
-| C-24 | 3 | | `refl` between two heavy module instantiations against a computation law | yes | M |
-| C-25 | 1 | | Eraser recursing on a proof argument; two proofs compared against an irrelevance lemma | pattern | M |
-| C-26 | 1 | "chapter" | Library `Fin n → Vec` round trip against a two-clause recursion | yes | M |
-| C-27 | 1 | "chapter" | `equivFun e m` in a compared statement against `(emb m , proof m)` | yes | S |
-| C-28 | 1 | | 2x2 route x copy experiment on a delivered reading (Formula) | pattern | L |
-| C-29 | 1 | | Stage as a slot in an evaluated tree against an ordinary term argument | yes | M |
-| C-30 | 2 | | An ill-typed term that Agda normalizes before failing, timed (`EXPECT: fail`) | fail | M |
 
 ### Part 4. Case analysis, `with`, eliminators, helpers and truncation
 
@@ -127,7 +161,7 @@ Part intro: "in the archive" to remove.
 | I-4 | 4 | | Level-polymorphic module opened unapplied (`EXPECT: fail` on unsolved level metas) against pinned | fail | M |
 | I-5 | 1 | | Hypothesis with ignored implicits passed to a module, eta-expanded or not | pattern | S |
 | I-6 | 1 | | Auxiliary proof through an opaque predicate with implicits left to inference against spelled | pattern | M |
-| I-7 | 1 | "the archive" | Annotation in a second spelling against none (shares C-7's example) | yes | S |
+| I-7 | 0 | | Done in batch 1 (merge): reduced to the meta half, points to C-7; no example of its own | done | - |
 
 ### Part 6. Records, data types and Σ
 
@@ -178,7 +212,7 @@ Part intro: "in the archive" to remove.
 | P-9 | 2 | | Transported proof term in a compared statement against a hypothesis variable | yes | M |
 | P-10 | 1 | | `subst p` then `subst (sym p)` at `Fam (full n)` against a direct read | yes | S |
 | P-11 | 1 | | Injectivity inline on composite truncated witnesses against two small lemmas | pattern | L |
-| P-12 | 1 | | Set-quotient member type in a `with` scrutinee and a statement | pattern | L |
+| P-12 | 1 | | `Pres` of `Hierarchy.agda` in a `with` scrutinee and a statement (see the design below) | pattern | M |
 
 ### Part 9. Termination and accessibility
 
@@ -196,7 +230,7 @@ evidence only. Runtime rules mostly point to the runner, which implements them.
 | Rule | Refs | Other | Example idea | Small | Work |
 | --- | --- | --- | --- | --- | --- |
 | H-1 | 1 | | Runner sets the cap; no pair | proc | S |
-| H-2 | 2 | | Runner records `GHCRTS`; consider printing it in `results.tsv` | proc | S |
+| H-2 | 2 | | Runner records `GHCRTS` and `agda_procs` in `results.tsv` (batch 1) | proc | S |
 | H-3 | 1 | | Needs RSS near the cap; evidence only | proc | S |
 | H-4 | 2 | | Needs several caps; evidence only | proc | S |
 | H-5 | 1 | | Needs a larger cap; evidence only | proc | S |
@@ -222,15 +256,15 @@ demonstrations on existing pairs.
 | Q-2 | 1 | | The three profile kinds on `A6Bad` and `A9Bad` | proc | S |
 | Q-3 | 3 | | Profile overhead: `A1Bad` with and without `--profile` | proc | S |
 | Q-4 | 1 | | `A12Bad` (concentrated) against a new diffuse module | yes | M |
-| Q-5 | 2 | | Gut test needs a postulate; see runner proposal | proc | M |
-| Q-6 | 2 | | As Q-5 | proc | S |
-| Q-7 | 2 | | Bisection by prefix cut in a staged copy (runner proposal) | proc | M |
+| Q-5 | 2 | | `run.sh --gut NAME` (batch 1); e.g. gut the hot definition of `A12Bad` | proc | M |
+| Q-6 | 2 | | `run.sh --gut NAME` on a cure's target before building the cure | proc | S |
+| Q-7 | 2 | | Bisection by successive `--gut` runs; a prefix cut is not implemented | proc | M |
 | Q-8 | 2 | "chapter" | Runner implements cold timing; no pair | proc | S |
 | Q-9 | 1 | | Runner removes the interface; no pair | proc | S |
 | Q-10 | 5 | | Runner's floor line; no pair | proc | S |
-| Q-11 | 4 | | Paired, order-reversed series: needs `--repeat` (runner proposal) | proc | M |
-| Q-12 | 2 | | First run of a series (runner proposal) | proc | S |
-| Q-13 | 2 | | Runner waits for a free slot; no pair | proc | S |
+| Q-11 | 4 | | `run.sh --repeat N` (batch 1) on a pair, with its spreads | proc | M |
+| Q-12 | 2 | | First run of a `--repeat` series | proc | S |
+| Q-13 | 2 | | Runner waits for a free slot and records `agda_procs`; no pair | proc | S |
 | Q-14 | 3 | "worktree" | Same-day control; retired instructions from `/usr/bin/time -l` | proc | S |
 | Q-15 | 3 | "catalog" | Import-cone control, `Floor` against a target | proc | S |
 | Q-16 | 3 | | Seconds per line of the examples by class | proc | M |
@@ -240,7 +274,7 @@ demonstrations on existing pairs.
 | Q-20 | 4 | | Re-measure consumers after an upstream change (S-8 split across modules) | proc | M |
 | Q-21 | 1 | | Negative controls: the `EXPECT: fail` examples | proc | S |
 | Q-22 | 2 | | Runner uses Agda's own exit code; no pair | proc | S |
-| Q-23 | 2 | | Frame floor needs a hole; see runner proposal | proc | M |
+| Q-23 | 2 | | `run.sh --gut NAME` on the heavy object of a frame | proc | M |
 | Q-24 | 1 | | Timeout invariant across contention; procedure | proc | S |
 | Q-25 | 1 | | Bisection of a non-completing run into harness modules | proc | M |
 | Q-26 | 2 | | Deliberately wrong cheap value prints the expected type (`EXPECT: fail`) | fail | S |
@@ -292,40 +326,40 @@ it cites; no new modules.
 | X-8 | 2 | | C-2 example with half the respelling | yes | S |
 | X-9 | 2 | | Procedure | proc | S |
 | X-10 | 1 | | Pattern | pattern | M |
-| X-11 | 2 | | C-7 / I-7 example | yes | S |
+| X-11 | 0 | | Done in batch 1 (merge): points to C-7 and I-7 and to `C7Bad` | done | - |
 | X-12 | 1 | | Pattern | pattern | S |
 | X-13 | 2 | | Procedure | proc | S |
-| X-14 | 1 | | `A9Bad` against the source development's residue reading | proc | S |
+| X-14 | 1 | | The A-9 residue reading, refuted in batch 1 (`A9Occurs`, `A9Apply`) | proc | S |
 | X-15 | 1 | | Procedure | proc | S |
 
 ### Appendices
 
 - Appendix A (checklist): no citations; add example references only where they help.
 - Appendix B (evidence summary): no citations; consider an "Example" column with the pilot ratios.
-- Appendix C (contradictions): add the A-9 attribution question; "lesson book" stays as the source
+- Appendix C (contradictions): add the A-9 attribution question and its resolution (batch 1:
+  internal phases inside a definition are billed to it); "lesson book" stays as the source
   development's lesson book.
 
-## Proposals (not applied in the pilot)
+## Rules for which the fixed cap leaves no cost example
 
-- Merge candidates: C-7, I-7 and X-11 state one lesson (do not restate an inferred type in a second
-  spelling). Keep C-7 as the rule, reduce I-7 to "write types where Agda would create a meta", and
-  let X-11 point to both. A-6 and R-4 are mechanism and remedy and share one example; keep both.
-- A-9 may need a split or a correction: "a definition's signature is billed to it" (measured here)
-  and "the residue is OccursCheck and TypeSig" (source development) disagree. Re-measure the source
-  reading before changing the rule.
-- Runner features for the procedural rules: `--repeat N` with order-reversed pairs and a printed
-  spread (Q-11, Q-12, H-14); printing `GHCRTS` and the process count into `results.tsv` (H-2, Q-13);
-  a staged-copy transform that replaces one named definition's body by a hole and expects exit 42,
-  for gut tests and frame floors (Q-5, Q-6, Q-23). The last one needs the owner's decision, because
-  the examples exclude holes.
-- Rules that cannot have a cost example under the fixed `-M8g` cap (H-3, H-4, H-5) keep evidence
-  only; say so in their Example field.
+H-3, H-4 and H-5 compare heap caps; the examples run at the fixed cap `-M8g`, so these rules keep
+their evidence only and say so in their Example field.
 
-## Estimate
+## Estimate and next batches
 
-167 rules remain. By the Work column: 90 S (0.3 h), 62 M (1 h), 15 L (2 h), so about
-27 + 62 + 30 = 120 hours of agent time, plus about 4 hours of runs. The S-rated procedural rules
-(Parts 10 to 13) are mostly text edits and can go in one batch per part; Parts 2, 4, 6 and 8 carry
-most of the new examples. Rules rated L that depend on a HIT presentation (C-10, C-14, C-19 to
-C-21, P-12) should share one new `Examples/Common` module built on the cubical library's cumulative
-hierarchy or set quotients, designed once before those rules.
+135 rules remain, by the Work column 80 S, 48 M and 7 L: at the pilot's rates (0.3 h, 1 h, 2 h)
+about 24 + 48 + 14 = 86 hours of agent time. The Agda runs of batch 1 (62 modules of Part 2, a
+`--repeat 2` sweep, and the A-9 profiles) took under half an hour, so runs are not the bottleneck.
+
+Proposed order:
+
+1. **Batch 2: Parts 4 and 5 (E-1 to E-14, I-1 to I-6).** 20 rules, most with small examples on the
+   existing engines (E-1, E-2, E-12 on `Fam (full n)`; E-3 on the S-5 engine; I-1 on the A-3
+   engine). E-7 is an expected failure. The truncation rules (E-8 to E-13) need a small
+   `∥_∥₁`-valued family; add it to `Examples/Common` only if two rules share it.
+2. **Batch 3: Parts 6 and 8 (R-1 to R-5, P-1 to P-12).** R-1 has the pilot's example idea; P-12
+   uses the HIT engine; P-1 to P-10 need transports at `Fam (full n)`.
+3. **Batch 4: Parts 7 and 9 (M-1 to M-19, W-1 to W-3).** Mostly the `Kit` engine; M-11 and M-12
+   take the corrected A-9 wording.
+4. **Batch 5: Parts 10 to 13 and the appendices.** Mostly procedures; the runner now implements
+   H-2, Q-11, Q-12, Q-13 and the gut tests of Q-5, Q-6 and Q-23.

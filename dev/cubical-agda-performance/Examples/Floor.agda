@@ -16,3 +16,4 @@ open import Cubical.Relation.Nullary
 open import Examples.Common.Tree
 open import Examples.Common.Kit
 open import Examples.Common.Formula
+open import Examples.Common.Hierarchy

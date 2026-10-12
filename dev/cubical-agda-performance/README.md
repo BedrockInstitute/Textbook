@@ -21,6 +21,7 @@ cubical-agda-performance/
     Tree.agda              two spellings of the complete binary tree (full, full′)
     Formula.agda           a small object language, an evaluator and a built tree
     Kit.agda               a generic module of 24 small lemmas, for module applications
+    Hierarchy.agda         HIT-presented sets: the cubical library's cumulative hierarchy
   Examples/<P>/<P><n>Bad.agda, <P><n>Good.agda
                            the pair for rule <P>-<n>, for example Examples/S/S1Bad.agda
 ```
@@ -49,6 +50,8 @@ dev/cubical-agda-performance/run.sh S                   # every example of Part 
 dev/cubical-agda-performance/run.sh --size 20 A-1       # at depth 20 instead of the default
 dev/cubical-agda-performance/run.sh --profile internal A-6
 dev/cubical-agda-performance/run.sh --warm A-1          # keep the interface (A-10)
+dev/cubical-agda-performance/run.sh --repeat 4 A-1      # paired, order-reversed series (Q-11)
+dev/cubical-agda-performance/run.sh --gut agree A-1     # gut test: `agree` replaced by a hole
 ```
 
 A target is an example path relative to this directory, a rule ID or a part letter. Each run first
@@ -60,9 +63,11 @@ Examples/A/A1Bad.agda   size=default   exit=0   seconds=2.50   rss_mb=163
 ```
 
 `seconds` is the wall time of the whole Agda process, including about 0.2 s of loading the cubical
-interfaces; `rss_mb` is its peak resident memory. The same lines are appended, with a timestamp, to
-`_build/perf-examples/results.tsv`, and each example's full output (including a profile) is kept in
-`_build/perf-examples/log/`.
+interfaces (about 0.6 s for an example that imports `Hierarchy.agda`); `rss_mb` is its peak resident
+memory. The same lines are appended to `_build/perf-examples/results.tsv` with a timestamp, the
+`GHCRTS` value of the run and `agda_procs`, the number of Agda processes that were running on the
+machine when it started (H-2, Q-13). Each example's full output (including a profile) is kept in
+`_build/perf-examples/log/`; the log of a repeated example is that of its last run.
 
 The runner follows the repository's resource rules:
 
@@ -75,6 +80,30 @@ The runner follows the repository's resource rules:
 
 An example that needs more than 180 s at its default size is too big for this project.
 
+### Repeated series
+
+`--repeat N` runs the targets N times. Odd rounds run them in the order given, even rounds in the
+reverse order, so that each pair of targets is measured in both orders (Q-11) and a first-run effect
+falls on both members of a pair (Q-12). Each line carries `round=k`. After the last round the
+runner prints, and appends to `results.tsv`, one summary line per target:
+
+```text
+summary  Examples/A/A1Bad.agda  runs=2  median=2.61  min=2.60  max=2.62  spread=0.8%
+```
+
+The spread is `(max - min) / median`. A difference between two targets that is smaller than their
+spreads is not measured (Q-10).
+
+### Gut tests and frame floors
+
+`--gut NAME` replaces, in the staged copy of each target, the right-hand side of every clause of the
+definition `NAME` by a hole `?`, and drops the clause's continuation lines (the rest of its body and
+its `where` block). The run then measures the module without that body: a gut test (Q-5, Q-6) or the
+floor of a frame (Q-23). A module with a hole cannot pass, so the runner expects exit 42 and also
+requires Agda's message `Unsolved interaction metas`; any other error fails the run. Agda writes no
+interface for such a module, so the time omits the interface phases (A-8). Clauses written with
+`with` are not supported. Holes exist only in this staged copy; the example sources stay hole-free.
+
 ### Size parameter
 
 An example whose cost grows with a size defines `size : ℕ` with a line `size = N` at column 0.
@@ -85,15 +114,17 @@ default size.
 ### Expected failures
 
 When the bad form of a rule is a type error (an opaque binding without a type, S-12; two sealed
-copies compared, S-13), its example is written to fail. Such a module has `-- EXPECT: fail` as its
-second line and quotes Agda's message in its header. The runner counts it as passing when Agda exits
-with 42, and prints `expect=42` beside the result.
+copies compared, S-13; a mismatch found only after a long conversion, C-30), its example is written
+to fail. A third module of a rule can also show a form that Agda rejects (`C26Stuck.agda`). Such a
+module has `-- EXPECT: fail` as its second line and quotes Agda's message in its header. The runner
+counts it as passing when Agda exits with 42, and prints `expect=42` beside the result.
 
 ## Conventions
 
 - Every module starts with `{-# OPTIONS --safe --cubical --guardedness #-}`. The cubical library
   0.9 is compiled with `--guardedness`, which is infective, so every importer needs it too. No
-  example uses postulates, holes, `TERMINATING` or other unsafe pragmas.
+  example uses postulates, holes, `TERMINATING` or other unsafe pragmas; a hole exists only in a
+  staged copy made by `--gut`.
 - The header comment of each example says which rule it illustrates, what form it takes and what
   costs. The handbook rule holds the measured figures; the example states no numbers except in an
   expected failure's quoted message.

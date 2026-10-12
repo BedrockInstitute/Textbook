@@ -35,7 +35,7 @@ A rule rests on two kinds of figures:
   kind and size of the code involved. The development's records are not published, and its module
   names, paths and revisions are not cited.
 
-Rules in the parts that do not have examples yet (Parts 2 and 4 to 13) still cite the record of
+Rules in the parts that do not have examples yet (Parts 4 to 13) still cite the record of
 each figure in the form `archive: <path> <entry>`. The citations show that each figure has a
 recorded source; the archive itself is not published.
 
@@ -113,7 +113,7 @@ the wrong thing.
 3. **Where does the time go?** Profile per definition (Q-1). Decide whether the module is
    concentrated or diffuse (Q-4). If no definition carries the time, use the internal profile (Q-2).
    It shows positivity (A-6), work that grows with a wide telescope (A-7), interface production and
-   deserialization (A-8), and module-header, signature or occurs-check time (A-9).
+   deserialization (A-8), and module-header and module-application time (A-9).
 4. **Which mechanism?** Classify before curing (Q-5):
    - two spellings of one object meet in a conversion (C-1 to C-5);
    - consumers re-walk a transparent body (S-1, S-6);
@@ -361,32 +361,51 @@ depth doubles its time, while the lemma `full≡full′` relates the two spellin
   transitive interface closure grew 0.85 %. Reverting the change gave 1,131 ms. Reverting the
   component recovered 96 %.
 
-### A-9. Time billed to no definition is signatures, meta solving, headers and imports
+### A-9. Time billed to no definition is module headers, whole-module passes, interfaces and imports
 
-- **Rule:** Read the unattributed share of a profile as type signatures, occurs checks, module
-  headers and instantiation, and import loading, not as noise.
-- **Why:** `--profile=definitions` bills `Typing.CheckLHS`, `Typing.CheckRHS` and a definition's own
-  type signature to that definition (within 0.25 percentage points in three paired runs).
-  Elaboration that belongs to no definition, such as the types of module parameters, is billed to
-  no definition, and so is `Typing.OccursCheck`. In Agda 2.8.0 `Miscellaneous` is the empty account
-  and is undocumented.
+- **Rule:** Read the unattributed share of a definitions profile as the work done outside every
+  definition (module telescopes and module-application arguments, the positivity and termination
+  passes, interface production, import loading), not as noise, and not as the signatures or metas of
+  the definitions.
+- **Why:** In Agda 2.8.0 the profile kinds are exclusive: `--profile=internal` takes precedence, and
+  under `--profile=definitions` only the per-definition accounts are active (Agda's
+  `isDefAccount`). Each definition's check is billed to its name. That includes its own type
+  signature, its clauses, its coverage check and every metavariable solved while it is checked,
+  occurs checks included (within 0.25 percentage points in three paired runs of the source
+  development, and within a few milliseconds in the example). Everything else falls into
+  `Miscellaneous`, the empty account, which is undocumented: the types of module parameters (bare
+  `Typing`), the arguments of module applications with the metas they solve (`Typing.OccursCheck`
+  among them), `Positivity`, `Termination`, `Serialization`, `InterfaceInstantiateFull`, `DeadCode`
+  and `Deserialization`.
 - **Detect:** `Miscellaneous` at 49 % to 61 % of a definitions profile.
-- **Do:** Read `TypeSig`, `OccursCheck` and bare `Typing` from `--profile=internal`. Write branch
-  types so fewer metas are created (suggested, not measured).
-- **Limits:** Earlier reports blamed module telescopes and applications for this residue. Module
-  applications put only 152 ms into `Typing` at one measured site. In another module, bare `Typing`
-  was billed inside definitions. The evidence below split the residue into `OccursCheck` and
-  `TypeSig` by matching the totals of the two profile kinds. The example shows that a definition's
-  own signature is billed to the definition and that a module parameter's type appears as bare
-  `Typing`, so which signatures made up the `TypeSig` share of that residue is unresolved.
-- **Example:** `Examples/A/A9Bad.agda` puts the conversion of A-4 in the type of a module parameter;
-  `A9Good.agda` puts it in a definition's own type signature. Both do the same work: 2.70 s against
-  2.70 s at depth 18. `--profile=definitions` bills all 2,554 ms of the bad module to
-  `Miscellaneous`, and 2,300 ms of the good module to its definition `inSignature`.
-  `--profile=internal` shows bare `Typing` 2,279 ms in the bad module and `Typing.TypeSig` 2,297 ms
-  in the good one (2026-10-12).
-- **Evidence:** A residue of 17.8 s (spread 2.5 %) was OccursCheck 11.75 s (66 %), TypeSig 5.14 s
-  (29 %) and bare Typing 1.2 s. TypeSig was about 4.1 ms per signature (inferred). In another module
+- **Do:** Profile the same module once with `--profile=internal` and match the phases: bare `Typing`
+  points to module telescopes or applications, `Positivity` to data declarations (A-6), and the
+  interface rows to large stored terms (A-8). Write branch types so fewer metas are created
+  (suggested, not measured).
+- **Limits:** A large `OccursCheck` row in the internal profile does not show that the occurs checks
+  were unattributed: inside a definition they are billed to it. The source development once split a
+  17.8 s residue into `OccursCheck` and `TypeSig` by matching the totals of the two profile kinds;
+  the example contradicts that reading for signatures and for occurs checks inside definitions, so
+  only occurs checks in module headers, module applications or postponed constraints can have been
+  in that residue. A definition that stores a large solved term also pays interface phases for it,
+  and those are unattributed. Earlier reports blamed module telescopes and applications for the
+  residue; module applications put only 152 ms into `Typing` at one measured site.
+- **Example:** Four modules at depth 18 (16 for the last two), 2026-10-12:
+  - `Examples/A/A9Bad.agda` puts the conversion of A-4 in the type of a module parameter: 2.73 s,
+    all of it `Miscellaneous` under `--profile=definitions` and bare `Typing` (2,407 ms) under
+    `--profile=internal`.
+  - `A9Good.agda` puts it in a definition's own signature: 2.71 s, 2,447 ms billed to the definition
+    `inSignature`, and `Typing.TypeSig` 2,444 ms.
+  - `A9Occurs.agda` solves a metavariable in a definition's body with `carry (full size) u`, where
+    `u` is out of the metavariable's scope; the occurs check normalizes the tree to remove `u`.
+    1.88 s and 641 MB: `Typing.OccursCheck` 249 ms, billed to the definition `solved` (467 ms,
+    which is its `Typing` 379 ms plus `Coverage` 89 ms). The other 1,341 ms are unattributed:
+    `Serialization` 693 ms, `InterfaceInstantiateFull` 178 ms, `DeadCode` 125 ms and `Positivity`
+    102 ms for the stored solution, plus loading.
+  - `A9Apply.agda` solves the same metavariable in the argument of a module application: 0.62 s,
+    `Typing.OccursCheck` 257 ms, all of it `Miscellaneous`.
+- **Evidence:** A residue of 17.8 s (spread 2.5 %) whose total matched OccursCheck 11.75 s (66 %),
+  TypeSig 5.14 s (29 %) and bare Typing 1.2 s of the internal profile. In another module
   OccursCheck was 11.9 s, repeatable within 1.48 %.
 
 ### A-10. Interfaces are validated by content; loading is a floor
@@ -459,9 +478,15 @@ depth doubles its time, while the lemma `full≡full′` relates the two spellin
 
 ## Part 2. Conversion and normalization
 
-The largest single costs in the archive were conversions between two spellings of one object, and
-conversions that reached heavy terms at concrete positions. The rules in this part keep conversions
-syntactic.
+The largest single costs in the source development were conversions between two spellings of one
+object, and conversions that reached heavy terms at concrete positions. The rules in this part keep
+conversions syntactic. Their examples use three engines: the two tree spellings of
+`Examples/Common/Tree.agda`, the evaluator and built formula of `Examples/Common/Formula.agda`, and
+the HIT-presented sets of `Examples/Common/Hierarchy.agda`. The last one is the cubical library's
+cumulative hierarchy, whose member type `Pres a` unfolds into one set quotient per construction
+layer; with it, a conversion between two spellings of a three-layer tower already costs seconds. The
+examples that import it have a floor of about 0.6 s instead of 0.2 s. The times of this part are
+medians of two order-reversed runs (`run.sh --repeat 2 C`), with spreads of at most 6.7 %.
 
 ### C-1. Use one spelling for each object in every compared position
 
@@ -498,22 +523,22 @@ syntactic.
   by class (Q-28). One spelling removes only the cost of comparing two spellings. When a statement
   evaluates a transparent built formula under an evaluator by itself, the cost stays until the
   formula is sealed (C-15, S-3); a seal that paid only for the mismatch then stops paying (S-16).
+- **Example:** In `Examples/C/C1Bad.agda` a lemma takes `⟦ bounded (conj size) ⟧ ρ`, where
+  `bounded` is a syntactic copy of the formula, and returns `⟦ conj size ⟧ ρ` by the identity. In
+  `C1Good.agda` the identity `bounded φ ≡ φ` is proved once at a variable formula and the lemma
+  transports along it. Depth 17: 2.99 s against 0.24 s (2026-10-12).
 - **Evidence:** Identical theorem 29,415 ms against 59 ms (499x), reproduced 72.21 s against 1.57 s;
   a block's rate 0.436 against 0.0079 s/line (55x). `refl : step 4 a ≡ step 3 (suc a)` alone took
   417.18 s and walled at 8 GB in a larger file. One name throughout 11.76 s against more than 5 min
   with the body inline in one place. A qualified name from an applied module against its body hung
   for 1,800 s (four timeouts) against a 1.45 s control. A spelling with projections out of an
   instantiated module took more than 443.62 s against 8.56 s for the module's own name. Two readings
-  took 98 s of a 130 s chapter; with one spelling the chapter took under 2 s. One-spelling hot row
-  883 to 87 ms. A comparison of a generic instantiation's copy with the delivered copy by `refl`
-  walled at 134 s. Replacing 56 per-module applications of one satisfaction relation by a single
-  shared spelling gave a diffuse whole-tree gain of 2.6 % to 5.1 % (M-6), while the five hottest
-  rows, each evaluating built formulas inside one statement, moved by under 2 % (5,014 to 4,926 ms;
-  5,028 to 4,981 ms; 4,772 to 4,786 ms; 2,078 to 2,068 ms; 2,024 to 2,006 ms). (archive:
-  pod-2026-09-04/dev/LESSONS.md P-v, R-41, R-42; archive: agents-2026-09-05/tasks/archive/LJ-1-34;
-  archive: agents-2026-09-05/tasks/archive/LJ-1-44; archive: agents-2026-09-05/tasks/LJ-1-536;
-  archive: agents-2026-09-05/tasks/LJ-1-547; archive: agents-2026-09-05/tasks/LJ-1-570; archive:
-  dev/resizing/stage3/reports/shared-satisfaction.md.)
+  took 98 s of a 130 s module; with one spelling the module took under 2 s. One-spelling hot row 883
+  to 87 ms. A comparison of a generic instantiation's copy with the delivered copy by `refl` walled
+  at 134 s. Replacing 56 per-module applications of one satisfaction relation by a single shared
+  spelling gave a diffuse whole-tree gain of 2.6 % to 5.1 % (M-6), while the five hottest rows, each
+  evaluating built formulas inside one statement, moved by under 2 % (5,014 to 4,926 ms; 5,028 to
+  4,981 ms; 4,772 to 4,786 ms; 2,078 to 2,068 ms; 2,024 to 2,006 ms).
 
 ### C-2. Never compare an explicit successor chain against a numeral iterate
 
@@ -545,15 +570,19 @@ syntactic.
   second iterator channel (a library numeral) followed the same ladder two rungs lower. Census by
   grep can flag a file, not a line. In one module a shape costing 261 ms in isolation was not
   charged at all (unresolved).
+- **Example:** In `Examples/C/C2Bad.agda` the statement is `P (iter 3 sucV x)` at a variable `x`
+  of the HIT-presented sets, and the proof climbs with `step` at the explicit chain, so it produces
+  `P (sucV (sucV (sucV x)))`. In `C2Good.agda` the same statement climbs with `step` at
+  `iter 2 sucV x`, `iter 1 sucV x` and `iter 0 sucV x`. Depth 3: 9.67 s against 0.60 s
+  (2026-10-12). `C2Shallow.agda`, the bad form at depth 2, takes 0.81 s, and the same bad form at
+  depth 4 ran past a 120 s cap. Above the floor of about 0.6 s this is the ladder of the evidence:
+  about 40x from depth 2 to depth 3, and more than 12x from depth 3 to depth 4.
 - **Evidence:** Ladder: depth 2 219 ms, depth 3 9,214-9,286 ms, depth 4 402,034-419,218 ms; library
   numeral channel 249 ms at depth 3, 10,903 ms at depth 4. An identity bridge `p = p` between the
   two spellings cost 438,043 ms. The module went from 495.23 s (3 runs, spread 0.38 %) to 6.65 s (6
   runs), -98.66 %, with five lines inserted and three deleted; the term vanished from profiles.
   Another module 480.25 s to 4.10 s (-99.15 %) for three changed lines. The only importer went from
-  about 496 s to 8.02 s. (archive: pod-2026-09-04/dev/LESSONS.md R-41, C-50, C-52; archive:
-  agents-2026-09-05/tasks/LJ-1-287; archive: agents-2026-09-05/tasks/LJ-1-289; archive:
-  agents-2026-09-05/tasks/LJ-1-292; archive: agents-2026-09-05/tasks/LJ-1-309; archive:
-  agents-2026-09-05/tasks/LJ-1-311; archive: pod-2026-09-04/dev/memos/2026-08-16-pause.md.)
+  about 496 s to 8.02 s.
 
 ### C-3. Spell environments out at every use; pass them as pieces
 
@@ -570,11 +599,14 @@ syntactic.
   t) env` stuck and the slot machinery untypeable. At fixed concrete arities spelling out cost about
   60 lines in a 1,347-line module. In the first diagnosis the cost was blamed on concrete arguments;
   an isolating probe (15 ms concrete against 51 s through the alias) corrected it.
+- **Example:** In `Examples/C/C3Bad.agda` the environment `λ _ → A` has a private alias `ρ`, and
+  two readings convert between `⟦ conj size ⟧ ρ` and `⟦ conj size ⟧ (λ _ → A)`. In `C3Good.agda`
+  the environment is written out in both places. Depth 17: 5.37 s against 0.23 s (2026-10-12): two
+  normalizations of the tree against none.
 - **Evidence:** 207 s with the abbreviation against 2.84 s spelled out (73x). 15 s per conversion
   through an abbreviated environment. One lemma did not finish in 400 s with a `where`-abbreviated
   environment; spelled out, the whole file took 20 s. A second name for the same value cost 2.3 s
-  per conversion. (archive: pod-2026-09-04/dev/LESSONS.md Rule 16, R-33; archive:
-  src/2026-08-09-rud-route source comments; archive: agents-2026-09-05/tasks/archive/L3-32-T39.)
+  per conversion.
 
 ### C-4. Bridge two spellings across at most one unfolding with syntactically identical arguments
 
@@ -594,11 +626,15 @@ syntactic.
 - **Limits:** "Give the construction one name" did not carry across files when an extra unfolding
   was needed. The cross-file pair could not later be found in the tree by one survey; a second site
   reproduced the effect independently. Long runs here are CPU-bound, not memory walls: check RSS.
+- **Example:** In `Examples/C/C4Bad.agda` a bridge relates `P (full (suc size))` to
+  `P (node (full′ size) (full′ size))`: one unfolding of `full` makes the heads agree, but the
+  arguments are still two spellings. In `C4Good.agda` the obligation is
+  `P (node (full size) (full size))`, which is what the definition produces. Depth 17: 2.60 s
+  against 0.24 s (2026-10-12). The module-projection form of the evidence is not reproduced small.
 - **Evidence:** Module projection killed at 155.02 s against 1.74 s; a second site 1.85 s against
   killed at 301 s; with arguments taken from the module itself still unfinished at 337.30 s. None of
   seven kills was a heap wall. Pure chains over one base: 48,210 ms to 192 ms (three runs 191-192
-  ms) for 4 added lines. (archive: pod-2026-09-04/dev/LESSONS.md R-42; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T258; archive: agents-2026-09-05/tasks/LJ-1-566.)
+  ms) for 4 added lines.
 
 ### C-5. Name a proof argument once and pass the name in both the type and the body
 
@@ -624,11 +660,15 @@ syntactic.
   A linter can flag an inline `refl` argument whose position in the type is spelled differently.
 - **Limits:** Measured at one site. Generality to every transparent recursion with a proof argument
   was not tested. See C-25 for the case where the recursion itself consumes the proof.
+- **Example:** In `Examples/C/C5Bad.agda` the proof `refl : count (full size) ≡ 0` is written
+  inline in the type and in the body of `t₀`; in `C5Good.agda` it is named `p` once. Depth 17:
+  1.06 s against 0.46 s (2026-10-12). Above the floor the inline form pays several times what the
+  named proof pays (each elaboration of `refl` evaluates `count` over the tree), but the two inline
+  elaborations come out equal here, so the 681x comparison of the evidence is not reproduced small.
 - **Evidence:** Inline in both 150,133 ms; named in the type but `refl` in the body 151,402 ms;
   named everywhere 220 ms (213/224/224): 681x. Whole file 154.92 s against 2.20 s. The full matrix
   was interrupted at about 520-570 s and became 811 ms. The 150 s had been recorded as an intrinsic
-  cost and made a route look infeasible. (archive: pod-2026-09-04/dev/LESSONS.md P-v; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-50.)
+  cost and made a route look infeasible.
 
 ### C-6. State facts in the shape the definition already produces
 
@@ -651,16 +691,20 @@ syntactic.
     free.
 - **Limits:** This is the static form of C-1. C-7 is the dual: do not add a hand-written type where
   none is needed.
+- **Example:** In `Examples/C/C6Bad.agda` the value `all (conj size)`, which the evaluator delivers
+  at `⟦ conj size ⟧ ρ`, is stated as `Spec size ρ`; in `C6Good.agda` it is stated as
+  `⟦ conj size ⟧ ρ`. Depth 17: 2.44 s against 0.23 s (2026-10-12).
 - **Evidence:** 16 s against about nothing; 39 s against nothing; comparing names at a computed name
-  16-17 s at two sites. (archive: pod-2026-09-04/dev/LESSONS.md R-22; archive:
-  src/2026-08-09-rud-route source comments; archive: src-2026-09-05 source comments.)
+  16-17 s at two sites.
 
 ### C-7. Do not ascribe a hand-spelled type where Agda can infer it
 
 - **Rule:** Export a constructed term without a type ascription when the written type would be a
-  second spelling of the inferred one, and let consumers read the inferred type.
+  second spelling of the inferred one, and let consumers read the inferred type. Do not restate an
+  inferred type in a second spelling anywhere (I-7, X-11).
 - **Why:** The ascription forces a comparison between the inferred type and an independently spelled
-  type, and that comparison descends into semantic structure.
+  type, and that comparison descends into semantic structure. Restating a lemma's own type and
+  filling it with itself did not finish in 400 s, while the inferred version took 2.4 s (C-8).
 - **Detect:** The same term is green with no ascription and walls with a written codomain.
 - **Do:** `conv0 = constructed-term` at top level with no signature. Downstream code consumes that
   name and does not restate the type. When a reading must be spelled, spell it literally the way the
@@ -670,12 +714,12 @@ syntactic.
   a branch type would otherwise be a metavariable (E-1, I-7). The rule is about avoiding a second
   spelling, not about avoiding types. Agda does not infer types inside `opaque` blocks at all
   (S-12).
+- **Example:** In `Examples/C/C7Bad.agda` the term `construct (full size)`, of type
+  `P (full size)`, is exported with the ascription `P (full′ size)`; in `C7Good.agda` it is exported
+  with no signature. Depth 18: 2.59 s against 0.24 s (2026-10-12).
 - **Evidence:** Bisection: no ascription 12.51 s; domain spelled and codomain inferred 140.69 s;
   codomain spelled walled at 4 GB after 1,593.73-1,617 s; both ends spelled walled after 1,525.50 s.
-  The un-ascribed export checked in 10.41-11.76 s at 1.87-1.88 GB against a 10.47 s floor. (archive:
-  agents-2026-09-05/tasks/LJ-1-728-SPLIT-SPLIT-SPLIT-SPLIT; archive:
-  agents-2026-09-05/tasks/LJ-1-728-SPLIT-SPLIT-SPLIT-SPLIT-SPLIT; archive:
-  agents-2026-09-05/tasks/LJ-1-764.)
+  The un-ascribed export checked in 10.41-11.76 s at 1.87-1.88 GB against a 10.47 s floor.
 
 ### C-8. Consume a composite equation one factor at a time
 
@@ -687,10 +731,14 @@ syntactic.
   variable arguments alike.
 - **Do:** `subst` along the first factor, then along the second.
 - **Limits:** A repository that keeps only the factor-by-factor form never re-exercises the wall in
-  CI. Keep the measurement in a commit reference. With the result type inferred the substitution
-  took 2.4 s; with it written it never returned (see C-7).
-- **Evidence:** More than 400 s against 2 x 2.4 s. (archive: pod-2026-09-04/dev/LESSONS.md Rule 20;
-  archive: src/2026-08-09-rud-route source comments.)
+  its regular checks; record the measurement at the site (T-15). With the result type inferred the
+  substitution took 2.4 s; with it written it never returned (see C-7).
+- **Example:** In `Examples/C/C8Bad.agda` the composite `mm (full size) ∙ full≡full′ size` is named
+  with its written type and consumed by one `subst`; in `C8Good.agda` the two factors are consumed
+  one at a time. Depth 18: 0.25 s against 0.24 s (2026-10-12). Not reproduced small: here the
+  written composite type spells its endpoints as the factors do, so it adds no conversion. The cost
+  of the evidence needs a written type in a second spelling (C-7).
+- **Evidence:** More than 400 s against 2 x 2.4 s.
 
 ### C-9. State lemmas at variables with defining equations, and instantiate by application
 
@@ -722,15 +770,17 @@ syntactic.
   not alternatives: one module needed both (parameter alone 376 s; plus five seals 3.79 s). A
   propositional equation between two set constructions is expensive to carry even when it is `refl`,
   while the maps it induces are free (2.4 s).
+- **Example:** In `Examples/C/C9Bad.agda` the statement `P (full size) → P (mirror (mirror (full
+  size)))` is proved by the identity, so the checker normalizes `mirror (mirror (full size))`. In
+  `C9Good.agda` a lemma at a variable `x` takes `x ≡ mirror (mirror (full size))` as a hypothesis
+  and is proved from `mirror (mirror t) ≡ t` at a variable tree; the instance applies it to `refl`.
+  Depth 18: 3.20 s against 0.24 s (2026-10-12).
 - **Evidence:** 2,237 s to 1.5 s (`refl` at twelve sites). A level inlined at six sites 144.55 s
   against 1.76 s as a variable with its equation (82x). A value at a named key past 400 s twice,
   against 4.6 s as a corollary plus a three-line opaque alias. A transfer stated at a concrete
   formula 128 s (129.4/127.6/128.3) against 2.83 s via template and one instantiation. A sentence as
   a parameter 23.5 s against 108 s with an alias everywhere and 586 s fully concrete (129.6 s
   baseline). One documented site saved 85 s. 4 s at a variable against more than 6 min at the key.
-  (archive: pod-2026-09-04/dev/LESSONS.md Rule 1, Rule 5, R-26, R-30, C-45; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-50; archive: src/2026-08-09-rud-route source comments;
-  archive: dev/JOURNAL-archived.md.)
 
 ### C-10. Keep transparent presentations out of statement types; let concrete stages be atoms
 
@@ -761,16 +811,18 @@ syntactic.
   abstractly" to existing hot theorems, one plateaued at 10x the target, one exhausted the heap
   twice, and one did not move (203.3 s against 203.5 s). Abstract-carrier modules with zero seals
   can still sit above a benchmark, and a module with twelve seals was still the worst in its set.
+- **Example:** In `Examples/C/C10Bad.agda` a statement names the member type
+  `Pres (sucV (sucV (sucV x)))` of a constructed stage, and the fact it receives names
+  `Pres (iter 3 sucV x)`. In `C10Good.agda` the statement is made in a module over a variable stage
+  `s` and instantiated once, at the spelling the fact already has. Depth 3: 14.50 s against
+  0.60 s (2026-10-12); the member types add a layer to the ladder of C-2 (9.67 s without them).
 - **Evidence:** A module proving facts about concrete stages over opaque stage values: 664 lines,
   20.0 s, 0.030 s/line, with zero local seals. A sibling naming the presentation: 3.424 s per
   obligation (46x); one module 856 s over 907 lines (0.94 s/line, 44 % of the tree). `F (suc a)` in
   a type: 100.64 s to 1.35 s at a parameter (11.92 s including the instantiation); a 405-line chain
   133.00 s to 46.15 s. A type naming three successor layers hit 8 GB; the same at a variable stage
   1.00 s at 299 MB. A file split along the rule checked in 1.77 s instead of walling. A cold curve
-  47.8, 49.9, then 108.8 s where pair projections entered statements. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-l; archive: pod-2026-09-04/dev/ARCHIVE.md; archive:
-  dev/JOURNAL-archived.md; archive: agents-2026-09-05/tasks/LJ-1-159; archive:
-  agents-2026-09-05/tasks/LJ-1-562; archive: agents-2026-09-05/tasks/archive/L3-32-T98.)
+  47.8, 49.9, then 108.8 s where pair projections entered statements.
 
 ### C-11. Take computed witnesses as parameters; never destructure an induction-derived proof in a consumer
 
@@ -787,11 +839,15 @@ syntactic.
 - **Limits:** The parameterized statement is formally weaker; the bridge shows it is equivalent in
   substance. An earlier diagnosis blamed a spelling; that cure bought nothing at the real site (0.86
   s in isolation).
+- **Example:** In `Examples/C/C11Bad.agda` a consumer states `P (fst (witness size)) → P (full′
+  size)`, where `witness` computes a tree with its specification by induction; the identity proof
+  runs the induction and compares the result. In `C11Good.agda` the consumer is proved for any
+  witness `w` from its specification `snd w`, and applied to `witness size`. Depth 17: 1.56 s
+  against 0.25 s (2026-10-12).
 - **Evidence:** Computed witness: wall at 11.05 GB after 263.6 s; witness as a parameter 2.10 s;
   bridge 1.98 s; whole probe 28.85 s. Destructuring an induction-derived property: type alone 2.70
   s, the derivation alone 2.77 s, the consumer with the property as hypothesis 2.77 s, the
   composition died at 9.08 GB after 323.98 s (8.93 GB after 377.46 s with the implicit explicit).
-  (archive: agents-2026-09-05/tasks/LJ-1-565; archive: agents-2026-09-05/tasks/LJ-1-519.)
 
 ### C-12. State deep membership witnesses at a shallow index and climb one step per line
 
@@ -809,12 +865,14 @@ syntactic.
   pure-chain cure (C-4) applied. An isolated conversion cost 14.5 s but about 48 s in the full file
   (context multiplied it about 3x, unexplained). The wall survived every postulate variant except
   postulating the witness itself.
+- **Example:** In `Examples/C/C12Bad.agda` the witness at `sucV (sucV (sucV x))` comes from a lemma
+  `deep n` about `iter n sucV x`, proved by induction on n. In `C12Good.agda` it climbs with `step`,
+  one application per level, in the spelling of the statement. Depth 3: 10.04 s against 0.59 s
+  (2026-10-12).
 - **Evidence:** Depth 1 0.655-0.7 s, depth 3 18.9 s, depth 6 over 600 s under an 8 GB cap. A
   nine-line climb took a site from killed at 631 s to 59 s; the file then elaborated whole for the
   first time (57.8 s cold, 2.5 s warm). A 17-line definition had cost 3.6 s per line (14.5 s per
   membership type). A counting lemma went 133 s to 46 s by removing a successor at a variable.
-  (archive: pod-2026-09-04/dev/LESSONS.md R-40; archive: dev/JOURNAL-archived.md; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T154; archive: agents-2026-09-05/tasks/archive/L3-32-T159.)
 
 ### C-13. Keep arithmetic out of indices: induct on the index that makes each step a plain successor
 
@@ -825,7 +883,12 @@ syntactic.
 - **Detect:** A monotonicity-style proof by induction does not finish.
 - **Do:** Induct on the larger index, so each step is a plain `suc`.
 - **Limits:** Qualitative; "does not finish" against fine.
-- **Evidence:** (archive: src/2026-08-09-rud-route source comments.)
+- **Example:** In `Examples/C/C13Bad.agda` an induction on `k` reaches the index `m + k`, so each
+  step transports along `+-suc` and `+-zero`; in `C13Good.agda` it reaches `k + m`, and each step is
+  a plain `suc` with no transport. 0.24 s against 0.24 s (2026-10-12). Not reproduced small: at a
+  variable family the transports cost nothing to check; the cost of the evidence came from reducing
+  them at a heavy concrete family.
+- **Evidence:** One module; "does not finish" against fine, no figures recorded.
 
 ### C-14. Treat numerals and literal chains as heavy when they compute into a HIT
 
@@ -848,14 +911,15 @@ syntactic.
   breaks consumers that compute it at literals. The literal-kit gain scales with how often blocks
   are instantiated; the same transform elsewhere earned 0.36 s. Splitting on a numeral is a separate
   trap (E-5).
+- **Example:** In `Examples/C/C14Bad.agda` the numerals `# n` of the HIT-presented sets are
+  transparent, and a consumer converts `P (# 3)` into `P (sucV (sucV (sucV ∅)))`. In `C14Good.agda`
+  the numerals are sealed in one block with their defining equations, and the consumer transports
+  along them. 10.33 s against 0.60 s (2026-10-12).
 - **Evidence:** One opaque block around four numerals and their projections took a module
   application from more than 600 s to 0.3 s. An unsealed numeral literal made one instantiation run
   more than 10 min against about 0.33 s sealed. Literal kit 55.77 s to 46.05 s (after a dead-code
   deletion took 60.57 s to 55.77 s; medians of 3). Refuting a concrete membership: more than 400 s,
-  more than 160 s by another route, against a one-line accessor and a file under 2 s. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-c; archive: agents-2026-09-05/tasks/archive/GCH-COMPRESSION-AUDIT;
-  archive: agents-2026-09-05/tasks/LJ-1-344; archive: agents-2026-09-05/tasks/LJ-1-90; archive:
-  agents-2026-09-05/tasks/LJ-1-489.)
+  more than 160 s by another route, against a one-line accessor and a file under 2 s.
 
 ### C-15. An evaluator applied to a built syntax tree unfolds at every use, whatever the carrier
 
@@ -875,6 +939,10 @@ syntactic.
 - **Limits:** Sealing does not help when the proof itself needs the unfolding. The variable-slot
   move can itself cost once the body is cheap (327 ms against 220 ms). A frame parameterized by a
   tree's text forces every reading of that text to stay a parameter.
+- **Example:** In `Examples/C/C15Bad.agda` three consumers read `⟦ conj size ⟧ ρ` as
+  `Spec size ρ` at a variable environment `ρ`; each reading normalizes the tree. In `C15Good.agda`
+  the reading is proved once for `conj n` at a variable depth and instantiated. Depth 16: 3.51 s
+  against 0.25 s (2026-10-12).
 - **Evidence:** Same mathematics at 0.0104 s/line with hypotheses against 0.297 s/line with built
   trees (28x); a variable carrier measured the same 0.297. Three one-line aliases 36,647 ms. A
   concrete-tree statement 11 to 13 s each and RSS 380 to 715 MB, against +0.04 s generic. A goal
@@ -883,10 +951,7 @@ syntactic.
   a delivered concrete type exhausted 8 GB after 6:57. Witness tuples restating the satisfaction of
   three transparent built formulas at a 14-slot concrete environment cost 2.0 to 4.9 s per row in
   five rows; unifying the relation's spelling did not move them (C-1), and sealing the three
-  formulas brought every row to 57-162 ms (S-3). (archive: pod-2026-09-04/dev/LESSONS.md P-t, P-u;
-  archive: agents-2026-09-05/tasks/archive/L3-31-IVPROBE; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-66; archive: agents-2026-09-05/tasks/archive/L3-32-T255;
-  archive: dev/resizing/stage3/reports/formula-seals.md.)
+  formulas brought every row to 57-162 ms (S-3).
 
 ### C-16. Do not apply structurally recursive syntax lemmas to a huge concrete tree
 
@@ -903,12 +968,15 @@ syntactic.
 - **Limits:** A fourteen-fold existential unfold written as numeral splits did not wall; the cost is
   conversion, not line count. A library structural induction applied to a concrete formula did not
   unfold (55 lines, 3.10 s).
+- **Example:** In `Examples/C/C16Bad.agda` three proofs apply the renaming lemma `ren-sound` to the
+  built tree and read its conclusion in their own spelling, `Spec size (λ k → ρ (suc k))`. In
+  `C16Good.agda` the proofs take that conclusion as a module hypothesis, and the module is
+  instantiated once with the lemma. Depth 16: 3.79 s against 1.44 s (2026-10-12): three
+  normalizations of the tree against one.
 - **Evidence:** One call stopped at 1,115.97 s and 9.38 GB, against 11.20 s without it. Opening
   three existentials under the evaluator: 1,140.95 s and 9.69 GB against 53.58 s. A concrete
   destructuring exhausted 8 GB at 784 s; abstract, the file was green. A placed-tree mutual walk
-  replaced by equality induction cured a 2 GB heap kill. (archive: agents-2026-09-05/tasks/LJ-1-582;
-  archive: agents-2026-09-05/tasks/LJ-1-381; archive: agents-2026-09-05/tasks/LJ-1-742; archive:
-  agents-2026-09-05/tasks/LJ-1-686.)
+  replaced by equality induction cured a 2 GB heap kill.
 
 ### C-17. Certify before you place; avoid generic arity-raising transforms of large trees
 
@@ -925,13 +993,16 @@ syntactic.
   route; or route through a constant-free tree.
 - **Limits:** Node count alone does not predict the turnover (a 651-node tree walled while a
   979-node flat conjunction was green). Binder depth 4 to 20 cost only 0.12 s.
+- **Example:** In `Examples/C/C17Bad.agda` the certificate `check (place (conj size)) ≡ true` is
+  checked by `refl` on the placed tree. In `C17Good.agda` it is checked on the unplaced tree and
+  composed with `check (place φ) ≡ check φ`, proved at a variable formula. Depth 18: 1.44 s and
+  544 MB against 0.99 s and 287 MB (2026-10-12). The shape-changing transform of the
+  evidence (variable arity, padded indices) is not reproduced small.
 - **Evidence:** 8 GB exhausted in 55-65 s at constant counts 0, 1, 2 and 5; the same tree at a
   concrete arity green at 30.82 s; the route without the transform 2.61-2.84 s; the composed generic
   route 25.6 s. Flat ladder at a variable arity: 244 nodes 4.18 s, 489 nodes 9.95 s, 979 nodes 46.06
   s, 1,959 nodes wall at 58.11 s. Two placed obligations held 31.0 s of a 33.3 s block (0.110
-  s/line) against 0.0053-0.0114 s/line stated directly. (archive: pod-2026-09-04/dev/LESSONS.md P-u;
-  archive: agents-2026-09-05/tasks/archive/LJ-1-32; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-27.)
+  s/line) against 0.0053-0.0114 s/line stated directly.
 
 ### C-18. Keep heavy values out of extensionality and Σ-path positions
 
@@ -945,10 +1016,13 @@ syntactic.
 - **Limits:** A "cheaper" replacement built only from cheap sealed parts was WORSE when proving its
   defining equation needed extensionality at that very term: a tower assembled from sealed parts can
   still explode.
+- **Example:** In `Examples/C/C18Bad.agda` `funExt (λ _ → refl)` proves that the constant functions
+  at `full size` and `full′ size` agree, which compares the two trees under the binder; in
+  `C18Good.agda` the pointwise proof is `full≡full′ size`. Depth 18: 2.59 s against 0.23 s
+  (2026-10-12).
 - **Evidence:** Prophylactic use: sixteen heavy modules at abstract carriers 40 s total; a
   1,200-line abstract-carrier file 47.8 s; a 1,347-line predicate at a seven-fact telescope 9.5 s
-  cold; 246 lines of set identities 1.9 s. The counter-case: 30 s to killed past 600 s. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-i [A]; archive: agents-2026-09-05/tasks/archive/R5A.)
+  cold; 246 lines of set identities 1.9 s. The counter-case: 30 s to killed past 600 s.
 
 ### C-19. Build operations union-free, as one direct former with a sum-typed index
 
@@ -964,9 +1038,14 @@ syntactic.
 - **Limits:** Stating at carrier-valued arguments looked like the cause once (1.1 s) but was refuted
   by a 250 s case; the seal was the cure there. A same-module verbatim transplant and helper
   rewrites did not change the cost.
+- **Example:** In `Examples/C/C19Bad.agda` two membership witnesses name elements of the member
+  type of the layered `sucV x = ⋃ ⁅ x , ⁅ x ⁆s ⁆`, a quotient over a Σ of two further member types.
+  In `C19Good.agda` the successor is one former, `sett (Pres x ⊎ Unit) …`, and each witness is
+  `[ inr tt ]`. 0.60 s against 0.61 s (2026-10-12). Not reproduced small: at a variable `x` both
+  witnesses reduce through their presentations at once; the cost of the evidence needs the layered
+  form at concrete formers downstream.
 - **Evidence:** More than 6 min and more than 30 GB, to 7 s as a direct former. Sealed at birth: 446
-  s and 250 s cases to 3 s and 1.0 s. (archive: pod-2026-09-04/dev/LESSONS.md P-b; archive:
-  pod-2026-09-04/dev/memos/L3.28-ac-route.md.)
+  s and 250 s cases to 3 s and 1.0 s.
 
 ### C-20. State memberships at a small index; never extract indices from the representation of a union of an open term
 
@@ -984,10 +1063,13 @@ syntactic.
   constructions at the stuck-member level.
 - **Limits:** A nested small-index type was free inline but hit a 12 GB wall when stored in a record
   field (R-1).
+- **Example:** In `Examples/C/C20Bad.agda` memberships in `sett X F` and in its union are stated
+  with `_∈ₛ_`, so their witnesses name elements of the quotient presentations. In `C20Good.agda`
+  they are stated with `_∈_`, which is definitionally `∥ Σ[ m ∈ X ] F m ≡ w ∥`, and proved by
+  `∣ m , refl ∣₁`. 0.61 s against 0.60 s (2026-10-12). Not reproduced small: the example shows the
+  two statements, not the runaway of an extraction.
 - **Evidence:** OOM, then the module at 54.6 s cold with no walls; a small-indexed comprehension
-  gave both membership directions definitionally in 45 lines. (archive:
-  pod-2026-09-04/dev/LESSONS.md R-35; archive: agents-2026-09-05/tasks/archive/R1B; archive:
-  agents-2026-09-05/tasks/LJ-1-442.)
+  gave both membership directions definitionally in 45 lines.
 
 ### C-21. Choose the cheaper construction primitive
 
@@ -1006,14 +1088,16 @@ syntactic.
 - **Limits:** Only objects with a one-place description can be carved; a back-and-forth recursion
   may not have one. Sealing the expensive output did not help (S-15). An earlier bisection blamed a
   fiber extraction for 66 s and was refuted by an opacity arm.
+- **Example:** In `Examples/C/C21Bad.agda` a subset of `a` is the image `⁅ (λ y → y) ∣ ⁅ a ∶ ϕ ⁆ ⁆`
+  (the cubical library's replacement over its separation), and a membership goes through both
+  axioms. In `C21Good.agda` it is `⁅ a ∶ ϕ ⁆` and a membership goes through the separation axiom.
+  0.60 s against 0.61 s (2026-10-12). Not reproduced small: at a variable `a` neither construction
+  is normalized.
 - **Evidence:** Image construction 254.22 s (re-runs 260.37 s and 270.53 s; 250.71 s before the
   first conjunct) against 1.73 s carved, about 550:1 net of imports; one separation under 0.1 s; the
   full composition 2.50 s. Fiber form walled at 1,810 s against 15.0 s direct. A built order type
   19.27 s against 1.31 s with the fiber at a variable. 19.35 s to 1.32 s building an injection
-  instead of an order. (archive: agents-2026-09-05/tasks/LJ-1-136; archive:
-  agents-2026-09-05/tasks/LJ-1-152; archive: agents-2026-09-05/tasks/LJ-1-154; archive:
-  agents-2026-09-05/tasks/LJ-1-229; archive: agents-2026-09-05/tasks/archive/LJ-1-47; archive:
-  pod-2026-09-04/dev/LESSONS.md D-30.)
+  instead of an order.
 
 ### C-22. Design internal syntax and codes so that nothing needs unfolding
 
@@ -1031,13 +1115,15 @@ syntactic.
 - **Limits:** A tuple-algebra probe reached 30.0 s against a 60 s abort, worst definition 14.4 s.
   The relation route was not measured as a controlled pair. A flat sequence encoding would lose
   syntactic splitting.
+- **Example:** In `Examples/C/C22Bad.agda` the code of the built formula, a nested tree, is compared
+  by `refl` with the expected code `full′ size`. In `C22Good.agda` the coding is an inductive
+  relation `Codes`, and `Codes (conj size) (code (conj size))` is an instance of a lemma at a
+  variable formula. Depth 18: 3.08 s against 0.25 s (2026-10-12).
 - **Evidence:** Binder-free probes needed no seals: 171 lines at 1.39-1.46 s; 665 lines at 3.4-3.6
   s; a reading shape that ran past 400 s elsewhere cost 0.3 s; a twelve-clause predicate 0.039
   s/obligation. One code-value equality took more than 100 s and 10 GB. A 169,683-node formula with
   2,287 unbounded existentials blocked every transfer theorem. A relation-based probe 9.94 s at 377
-  MB. (archive: pod-2026-09-04/dev/memos/L3.28-ac-route.md; archive:
-  pod-2026-09-04/dev/memos/L3.0.3-subsumption-probe.md; archive: agents-2026-09-05/tasks/LJ-1-170;
-  archive: src/2026-08-07-arm-a source comments.)
+  MB.
 
 ### C-23. Do not weld a decision procedure into returned data
 
@@ -1050,9 +1136,12 @@ syntactic.
 - **Do:** Return `suc a ∪ suc b` directly; prove facts about it by cases.
 - **Limits:** One site measured. A well-founded stage function was sealed preventively elsewhere so
   its descent never entered conversion. Opaque can play the role of a stuck guard (S-10).
+- **Example:** In `Examples/C/C23Bad.agda` the value `selected` is the first projection of a case
+  split over `discreteℕ (leaves (full size)) (leaves (full′ size))`, and a consumer that meets it
+  runs the decision first. In `C23Good.agda` `selected = full size`. Depth 18: 1.61 s and
+  543 MB against 0.23 s and 166 MB (2026-10-12).
 - **Evidence:** The probe did not finish in 1,200 s; the bisected definition reached about 8.7 GB
-  RSS at 100 % CPU; after the cure about 1 s. (archive: agents-2026-09-05/tasks/LJ-1-261; archive:
-  src-2026-09-05 source comments.)
+  RSS at 100 % CPU; after the cure about 1 s.
 
 ### C-24. Treat `refl` across instantiations or recursive equations as a potential non-terminating conversion
 
@@ -1075,6 +1164,11 @@ syntactic.
   (`UnequalTerms`, 1.19 s), which is enough to show they inhabit the same type.
 - **Limits:** Whether such a `refl` converges is site-specific (one converged at 96 s, a sibling did
   not). With different parameters the same `refl` failed fast in 6.5 s.
+- **Example:** In `Examples/C/C24Bad.agda` the step equation `f (suc size) ≡ node (f size) (f
+  size)` of a function defined by the cubical library's well-founded induction is proved by `refl`,
+  which runs the recursion through its accessibility proofs. In `C24Good.agda` it is an instance of
+  the computation law `WFI.induction-compute`. Size 11: 9.39 s against 0.39 s (2026-10-12); at size
+  12 the bad form took 22.4 s.
 - **Evidence:** A `refl` between instantiations ran 20:42 (1,236 s user) at a flat 2.07 GB against
   16.7 s without it. A step-equation `refl` killed after about 5 min at 1.15 GB against 1.22 s. A
   `refl` across a module application 104.84 s against 8.16 s. A one-step unfolding equation killed
@@ -1082,10 +1176,7 @@ syntactic.
   a compared type: 276.7 s / 2.51 GB wall with the same spelling; the frame without it 31.95 s. A
   domain reached through a module path: wall after 283.6 s; stated in a signature 7.59 s. An earlier
   report blamed `refl` on a count for a 20-minute 9.03 GB run; bisection showed that `refl` took 4
-  s. (archive: agents-2026-09-05/tasks/LJ-1-163; archive: agents-2026-09-05/tasks/LJ-1-584; archive:
-  agents-2026-09-05/tasks/LJ-1-580; archive: agents-2026-09-05/tasks/LJ-1-116; archive:
-  agents-2026-09-05/tasks/LJ-1-577; archive: agents-2026-09-05/tasks/LJ-1-746-SPLIT; archive:
-  agents-2026-09-05/tasks/LJ-1-718.)
+  s.
 
 ### C-25. A function that recurses on a proof argument needs an irrelevance lemma
 
@@ -1105,22 +1196,32 @@ syntactic.
   Name each tree once with a constructor-headed definition and anchor its count by `refl`. Spell the
   count implicits in short chains.
 - **Limits:** Four other restructurings (typed or untyped `where` names, corrected chain spellings)
-  did not help; only removing the proof comparison did.
+  did not help; only removing the proof comparison did. Agda leaves the proofs of the recursive
+  calls as metavariables when they are written `_`: write them out.
+- **Example:** In `Examples/C/C25Bad.agda` an eraser recurses on a proof of `count t ≡ 0`, and two
+  erasures of `full size` with two proof variables are compared by `refl`. In `C25Good.agda` the
+  lemma `erase-cong`, proved by induction at a variable tree, relates them. Depth 16: 2.38 s
+  against 0.25 s (2026-10-12).
 - **Evidence:** A bare `refl` ground past 120 s; the component hit a 2 GB heap at 342.78 s; a
   21-node chain reached 2.42 GB at 15 min. With the lemma: 147.28 s at 1.89 GB under a 2 GB cap,
-  warm re-check 3.25 s. (archive: agents-2026-09-05/tasks/LJ-1-746; archive:
-  agents-2026-09-05/tasks/LJ-1-753.)
+  warm re-check 3.25 s.
 
 ### C-26. Hand-write small bijections instead of library round-trip isomorphisms
 
 - **Rule:** When a proof needs one direction of a representation change (for example `Fin n → A` to
   a vector), write a two-clause recursion instead of using a library round-trip lemma.
 - **Why:** The library round-trip lemma's proof is normalized against concrete data.
-- **Detect:** A chapter stalls for minutes on one conversion step involving a library isomorphism.
+- **Detect:** A module stalls for minutes on one conversion step involving a library isomorphism.
 - **Do:** A local two-clause recursion, or prove the one-element case by hand.
 - **Limits:** Not cured by sealing.
+- **Example:** `Examples/C/C26Bad.agda` turns a `FinVec` of eight trees into a vector with the
+  forward map of the cubical library's `FinVec≃Vec`, and checks the result by `refl`;
+  `C26Good.agda` uses a two-clause recursion. Depth 14: 0.45 s against 0.44 s (2026-10-12). Not
+  reproduced small: in cubical 0.9 the forward map is itself a two-clause recursion. The univalent
+  route does not compute at all: `C26Stuck.agda`, which transports along the library's
+  `FinVec≡Vec`, is an expected failure (`UnequalTerms`, transports of the length and of each
+  element left in the term, exit 42, 0.43 s).
 - **Evidence:** 481.7 s to 2.1 s for one lemma; more than 8 min against no measurable time, twice.
-  (archive: pod-2026-09-04/dev/LESSONS.md R-24; archive: src/2026-08-09-rud-route source comments.)
 
 ### C-27. Build pairs whose first projection reduces immediately
 
@@ -1130,8 +1231,13 @@ syntactic.
   underlying embedding, so the checker normalizes the equivalence machinery.
 - **Detect:** A small-witness index written through an equivalence makes a statement slow.
 - **Do:** `toS m = (emb m , proof m)`; keep the equivalence only as an instantiation argument.
-- **Limits:** No isolated timing; the chapter checked in 2.5 s together with another fix.
-- **Evidence:** (archive: agents-2026-09-05/tasks/archive/L3-32-T40.)
+- **Limits:** No isolated timing; the module checked in 2.5 s together with another fix.
+- **Example:** In `Examples/C/C27Bad.agda` a statement reads `fst (equivFun e (full size))`, where
+  `e` composes `pathToEquiv refl` with an isomorphism; in `C27Good.agda` it reads
+  `fst (toS (full size))` with `toS t = (t , tt)`. Depth 18: 0.33 s against 0.31 s (2026-10-12).
+  Not reproduced small: Agda reduces the transport along a constant path of a data type at once, so
+  this equivalence adds no cost.
+- **Evidence:** No isolated figure.
 
 ### C-28. Reuse delivered readings and bodies instead of retyping them
 
@@ -1145,11 +1251,15 @@ syntactic.
 - **Do:** Isolate the two axes with a 2x2 experiment (route x copy) and take the cheap cell. A layer
   generic in the body made each extra clause cost 0.08 s.
 - **Limits:** Neither change alone sufficed. Needs a delivered formula-level reading.
+- **Example:** In `Examples/C/C28Bad.agda` two consumers retype the delivered value
+  `all (conj size) : ⟦ conj size ⟧ ρ` as the content type `Spec size ρ`. In `C28Good.agda` they
+  route through the reading `read`, proved once at a variable depth, and reuse the delivered value.
+  Depth 16: 2.42 s against 0.24 s (2026-10-12). The example shows one cell of each axis; the 2x2
+  experiment of the evidence is not reproduced.
 - **Evidence:** Content route plus hand body 50.13 s (0.334 s/line); content route plus reused body
   13.34 s; formula route plus hand body 30.00 s; formula route plus reused body 1.32 s (0.0108
   s/line): 38x in seconds; reproduced 49.79 s against 1.41 s. A re-written body cost 14.8 plus 14.4
-  s against 34 ms for the generic layer. (archive: pod-2026-09-04/dev/LESSONS.md C-33; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-33.)
+  s against 34 ms for the generic layer.
 
 ### C-29. Pass a stage as an ordinary term, not as a slot inside an evaluated tree
 
@@ -1159,7 +1269,12 @@ syntactic.
 - **Detect:** Adding a second binder of this kind multiplies the cost by orders of magnitude.
 - **Do:** Take the stage as a term parameter.
 - **Limits:** Single measurement.
-- **Evidence:** Two binders 163 s, one binder 3 s. (archive: pod-2026-09-04/dev/LESSONS.md R-23.)
+- **Example:** In `Examples/C/C29Bad.agda` the stage `A` sits in slot 0 of the environment
+  `slot A`, and two statements about it read `⟦ conj size ⟧ (slot A)`, so each evaluates the tree.
+  In `C29Good.agda` the statements are about `Holds A`, a family that takes `A` as an ordinary
+  argument. Depth 16: 2.51 s against 0.25 s (2026-10-12). The multiplication by a second binder is
+  not reproduced small.
+- **Evidence:** Two binders 163 s, one binder 3 s.
 
 ### C-30. A run that never finishes may be a lemma applied where its structure cannot reduce, or a type error
 
@@ -1175,11 +1290,15 @@ syntactic.
   trusting a "wall".
 - **Limits:** Acceptance re-runs that time out are the same shape, not new information. A long run
   can hide latent type errors elsewhere in the file.
+- **Example:** `Examples/C/C30Bad.agda` is an expected failure: it identifies `P (full size)` with
+  `P (almost size)`, a tree that differs only at its last leaf, and Agda fails with `UnequalTerms`
+  (exit 42) after 2.58 s, having compared almost both trees first; the time grows with the depth
+  like any conversion. `C30Good.agda` restates the claim so that it holds and proves it by
+  `full≡full′`: 0.24 s. Depth 18 (2026-10-12).
 - **Evidence:** Killed after 1,360.52 s cold (more than 300 s warm) at a static 2.31 GB; without the
   two applications 1.83 s. An inline injectivity on an ill-typed composite ran 11,034 s (3.06 h)
   without finishing; a sibling with the same mistake failed in 4.78 s; the file hid three more
-  latent errors. (archive: agents-2026-09-05/tasks/LJ-1-572; archive:
-  agents-2026-09-05/tasks/LJ-1-198; archive: agents-2026-09-05/tasks/LJ-1-217.)
+  latent errors.
 
 ---
 
@@ -2090,21 +2209,19 @@ replaces that conversion by a transport along `full≡full′`.
   module green (90.92 s, 1.14 GB). (archive: agents-2026-09-05/tasks/LJ-1-609; LJ-1-629; LJ-1-735;
   LJ-1-746-SPLIT.)
 
-### I-7. Write types where Agda would otherwise create a metavariable, not where it would create a second spelling
+### I-7. Write types where Agda would otherwise create a metavariable
 
 - **Rule:** Annotate branch types, payload types, motives and implicit indices that inference would
-  leave as metas; do not annotate a codomain that inference already determines in a different
-  spelling.
-- **Why:** This resolves an apparent contradiction in the archive. Written types cure meta problems
-  (E-1, E-8, I-1). Written types that restate an inferred type in another spelling force a
-  conversion (C-7), and restating a lemma's own type and filling it with itself did not finish in
-  400 s while the inferred version took 2.4 s.
-- **Detect:** Use the profile: metas show as `OccursCheck` or unsolved constraints; spelling
-  conflicts show as a hot conversion in one definition.
-- **Do:** Ask "would Agda have to guess this?" If yes, write it. If no, do not write it again.
-- **Limits:** A judgement rule. One measured counter-case per side.
-- **Evidence:** See E-1, C-7, C-8. (archive: pod-2026-09-04/dev/STYLE-agda.md; archive:
-  pod-2026-09-04/dev/LESSONS.md Rule 20.)
+  leave as metavariables.
+- **Why:** Written types cure meta problems (E-1, E-8, I-1). The converse, a written type that
+  restates an inferred type in another spelling, forces a conversion; that is C-7, which holds the
+  rule and its evidence.
+- **Detect:** Unsolved constraints, or a large `OccursCheck` row in the internal profile (billed to
+  the definition that solves the metavariable, A-9).
+- **Do:** Ask "would Agda have to guess this?" If yes, write it. If no, do not write it again (C-7).
+- **Limits:** A judgement rule. The measured cases are in E-1, I-1 and C-7.
+- **Evidence:** See E-1 and I-1 for written types that cured metas, and C-7 and C-8 for written
+  types that forced a conversion.
 
 ---
 
@@ -3291,7 +3408,9 @@ its endpoints. Both turn paths into normalization requests.
   rows, and `--profile=internal` when no definition carries the time; read the raw output file,
   never an excerpt.
 - **Why:** In Agda 2.8.0, `Miscellaneous` is the empty account (time owned by no definition) and is
-  undocumented. `--profile=internal` cannot be combined with `definitions` or `modules`.
+  undocumented. Only one profile kind is active in a run (`internal` takes precedence over
+  `definitions`, and `definitions` over `modules`), so internal phases such as `OccursCheck` never
+  appear in a definitions profile; inside a definition they are billed to it (A-9).
   `--profile=modules` bills per FILE, not per inner module; its rows are additive (within 0.1 % of
   Total). The definitions profile drops rows under about 10-12 ms, so sums of rows are lower bounds.
   Profiles print only when a run completes.
@@ -4318,15 +4437,16 @@ them.
 ### X-11. Writing more types where inference already had the answer
 
 - **Rule:** Do not add type annotations that restate what inference already knows.
-- **Why:** A second spelling forces a conversion (C-7, I-7).
+- **Why:** A second spelling forces a conversion. C-7 is the rule; I-7 says where a written type is
+  needed instead.
 - **Detect:** The plan is to try this: ascribing a codomain to a constructed term; restating a
   composite equation's type and filling it with itself; spelling a big evaluator output as its
   definitionally equal truncated Σ; explicit `PT.rec` motives on consumer-side destructures.
-- **Do:** Write types only where Agda would otherwise create a meta.
-- **Limits:** Annotate what would otherwise be a metavariable (I-7).
-- **Evidence:** Walls at 4 GB after 1,525-1,617 s; more than 400 s; 56,117 to 57,631 ms; 59.2-59.8
-  against 57.4 s. (archive: agents-2026-09-05/tasks/LJ-1-728-SPLIT-SPLIT-SPLIT-SPLIT; archive:
-  agents-2026-09-05/tasks/archive/LJ-1-45; archive: pod-2026-09-04/dev/LESSONS.md Rule 20.)
+- **Do:** Write types only where Agda would otherwise create a metavariable (I-7).
+- **Limits:** See C-7.
+- **Example:** `Examples/C/C7Bad.agda` against `C7Good.agda` (C-7).
+- **Evidence:** Walls at 4 GB after 1,525-1,617 s (C-7); more than 400 s (C-8); 56,117 to 57,631 ms
+  (C-1); 59.2-59.8 against 57.4 s for explicit motives.
 
 ### X-12. Restructuring around a cost without removing it
 
@@ -4529,7 +4649,7 @@ noise 0.5-4 %; between-series about 13 %; day-to-day drift 7-11 %. Peak RSS at w
 - **Records.** "Records are slow" and "bundle into a record" are both measured. Resolution: the
   field TYPE decides (R-1 against M-11).
 - **Writing types.** Written branch and payload types cure walls; written codomains and restated
-  types cause walls. Resolution: write what Agda would guess, not what it already knows (I-7).
+  types cause walls. Resolution: write what Agda would guess, not what it already knows (I-7, C-7).
 - **Import or restate.** Importing scratch chains walls; restating creates second spellings.
   Resolution: import compiled, stable modules; restate only small terms that are never compared with
   the imported spelling (T-14).
