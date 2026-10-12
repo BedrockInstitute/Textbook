@@ -160,29 +160,7 @@ pattern].
    copied through module applications can exhaust memory; sealing them where they are defined,
    with their specification inside the seal, brought one check from an 8 GB wall to one second.
 
-## 8. Suggested exposition
-
-Three chapters, each answering one question and ending with one summary figure, then one figure
-that joins the three:
-
-1. **Double-negation sheaves.** Tests (irrefutable propositions), null propositions, sheaves, the
-   sheaf existential, case distinction into sheaves, the universe of sheaves, definite
-   description at a single level. Figure: tests on top; propositions and types side by side; rows
-   for definition, construction, elimination.
-2. **Internal classical logic.** What needs no principle and what does: same-level excluded
-   middle; external `LEM`, `WLEM` and their "is Bool" characterizations (not provable, the
-   contrast); reasoning with a given copy; the stable reading one level up; extraction one level
-   up and its equivalence with `isSheaf⁺`. Figure: rows logic and extraction, columns same level,
-   with a copy, one level up; an extra row for the external principles.
-3. **Resizing principles.** Essential smallness; the chain `Bool → truth values at ℓ → truth
-   values at ℓ⁺` for all and for stable propositions; the grid of section 4 with its
-   implications; the sheaf lift of section 5 in the middle column; the assumption. Figures: the
-   chain; the middle column with copies on one side and sheaf lifts on the other; the grid with
-   the middle column expanded.
-
-The carrier-specific principle (`Description`) is stated where the carrier is defined.
-
-## 9. Open questions
+## 8. Open questions
 
 | Question | Assessment |
 | --- | --- |
