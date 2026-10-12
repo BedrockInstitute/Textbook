@@ -1,4 +1,4 @@
-# Models K and K′: Kripke frames with a constant small universe
+# Models K, K′ and F: Kripke frames with a constant small universe
 
 Status: 2026-10-12, [E] as a whole: a paper construction, not checked by a
 reviewer. The lemmas from `src/` and the probes that it uses are [C]; the
@@ -42,6 +42,8 @@ Truth values:
 | `sr` | yes | `WLEM (ℓ₀+1) → WLEM♯⁺ ℓ₀ → StableResizing ℓ₀` (`WLEM↔WLEM×WLEM♯⁺`, `WLEM♯⁺→StableResizing` in `Base.ResizedLEM`) [C for the lemmas] |
 | `Ω♯r` | yes | `WLEM→Ω♯Resizing` [C for the lemma] |
 | `nr` | no | under `LEM ℓ₀` every large proposition is null at `ℓ₀` (`SmallLEM.allNull`), so `nr` is propositional resizing (`SmallLEM.nr→propResizing`) [C, ImageShiftForms]; the sieve `{m ≥ n+1}` at stage `n` is neither `⊤` nor `⊥` and has no small copy |
+| `IrrefutableResizing` | no | the dense sieve `{m ≥ n+1}` at stage `n` is irrefutable and not constant; also `IrrefutableResizing → nr` (`irrefutableResizing→nr`) [C, DataImageShift F3a] |
+| `CoveredResizing` | yes | `LEM→CoveredResizing` in `Base.ResizedLEM` [C for the lemma] |
 | `DNS♯` | no | under `LEM ℓ₀` it is the unrestricted shift (`SmallLEM.dns♯→dns`) [C]; take `X = ℕ`, `P_k = {m ≥ k}`: each `¬¬P_k` holds and `∀k. P_k = ∅` |
 | `Description` | yes | `V♯` is the constant `ΔV`; a compatible family on a dense, hence nonempty and connected, sieve is constant and glues; separatedness is `stableV♯` [C] |
 | `ImageShift`, `RepShift`, Replacement schema | yes | from `Description` [C, see [description-and-replacement.md](../principles/description-and-replacement.md)] |
@@ -50,6 +52,11 @@ Separations witnessed by K:
 
 - `Description ⇏ nr`, so the description principle is a strict weakening of null
   resizing;
+- `Description ⇏ IrrefutableResizing`, so `Description` is strictly weaker than
+  the ♭ invariance cell of the [resizing map](../principles/resizing-map.md),
+  which is propositional resizing;
+- `CoveredResizing ⇏ IrrefutableResizing`, equivalently
+  `CoveredResizing ⇏ PropResizing`, and `CoveredResizing ⇏ nr`;
 - `Description ⇏ DNS♯` and `ImageShift ⇏ DNS♯`;
 - `sr ∧ Ω♯r ⇏ nr`;
 - `WLEM` at every level with `¬nr`. `WLEM` holds above `ℓ₀` because the large
@@ -72,6 +79,43 @@ The same construction over `C = (ℕ, ≤)`, whose slices are `{0, …, n}`.
 
 Witness: `DNS♯ ∧ sr ∧ Ω♯r ∧ Description ⇏ nr`.
 
+## Model F
+
+The same construction over the fork `F = {0 < 1, 0 < 2}`: a root with two
+incomparable successors, and a presheaf restricts from `0` to `1` and to `2`.
+This is the family `C = D × E` below with `D` trivial and `E = F`; every slice
+of the frame has a terminal object, so `Δ` is the inverse image of a locally
+connected morphism and the constant universe `U₀` is a universe with
+`V♯ = ΔV`, subject to the same review items as K.
+
+Truth values at stage `0`: the sieves `∅`, `{1}`, `{2}`, `{1,2}` and the total
+one. Negation: `¬{1} = {2}`, `¬{1,2} = ∅`. Dense (irrefutable): `{1,2}` and the
+total sieve. Stable: `∅`, `{1}`, `{2}` and the total sieve. Stages `1` and `2`
+are terminal: every proposition there is `⊤` or `⊥`, the fragment is classical,
+and `nr`, hence `Description`, holds there.
+
+| Principle | At stage `0` | Reason |
+| --- | --- | --- |
+| `LEM ℓ₀`, `Ω♯r` | hold | small propositions are constant, `Ω♯ ℓ₀ ≃ 2` |
+| `sr` | fails | `{1}` is stable and not constant, so it has no small copy |
+| `nr`, `IrrefutableResizing`, `PropResizing` | fail | each implies `sr` (`NullResizing→StableResizing` in src; `irrefutableResizing→propResizing` [C, DataImageShift F3a]) |
+| `Description` | fails | the compatible family `(x at 1, y at 2)` with `x ≠ y` on the dense sieve `{1,2}` has no gluing in the constant `ΔV` |
+| `ImageShift` | holds | its conclusion `¬¬ Coll` holds at `0` iff `Coll` holds on a dense sieve, that is at `1` and at `2`, where `Description`, hence `DataImageShift`, holds [C for `description→dataImageShift`] |
+| `RepShift`, `DNS♯` | hold | the same argument: `¬¬ ∀` holds at `0` iff `∀` holds at `1` and `2`, where the logic is classical |
+
+Separations witnessed by F:
+
+- `ImageShift ∧ Ω♯r ⇏ Description`;
+- `ImageShift ⇏ sr` and `RepShift ⇏ sr`;
+- `DNS♯ ⇏ Description` and `DNS♯ ⇏ sr`;
+- `Ω♯r ⇏ sr` (read off the table: `Ω♯r` holds and `sr` fails).
+
+`Description` fails for the single family `{1,2} → ΔV`, while every
+member-indexed family is collected after one more step of the frame. F does not
+decide the open question whether `ImageShift ∧ sr ∧ Ω♯r` gives `Description`,
+because `sr` fails in it; the next section says why every model of this kind
+must fail `sr` or validate `Description`.
+
 ## The obstruction this family reveals
 
 Generalize to `C = D × E`, with the small universe pulled back from a fibrewise
@@ -88,6 +132,15 @@ universes fibrewise on `D × E` [E]:
 
 So in this family `sr` implies `Description`, and hence `ImageShift`.
 
+Model F shows the mechanism from the other side. `{1,2} = {1} ⊎ {2}` as
+presheaves, so any small universe closed under `⊎` that contains the stable
+propositions `{1}` and `{2}` (which `sr` demands) contains the irrefutable
+`{1,2}`, along which `V♯` then glues at level `ℓ`, and `Description` becomes the
+level-`ℓ` sheaf property. The same holds for every finite frame, and for every
+frame in which an irrefutable sieve is a finite union of stable ones. Model K
+escapes only because its dense sieves `{m ≥ k}` are not finite unions of stable
+sieves; that is why its slices are directed and `Description` holds there.
+
 The same holds for sheaf models `Sh(X)` with a constant small universe:
 
 - **Local connectedness is needed.** The small universe is closed under Π only
@@ -99,10 +152,16 @@ The same holds for sheaf models `Sh(X)` with a constant small universe:
   would refute `Description`, but they are not locally connected, so their
   constant universe is not closed under Π.
 
-Consequence: a countermodel to `sr ∧ Ω♯r → ImageShift` must refute
-`Description`. It therefore cannot be a presheaf or sheaf model whose small
-universe is pulled back from a resizing level. It must be predicative at the
-small level.
+Consequence: a countermodel to `sr ∧ Ω♯r → ImageShift`, or to
+`ImageShift ∧ sr ∧ Ω♯r → Description`, must refute `Description` while keeping
+`sr`. It therefore cannot be a presheaf or sheaf model whose small universe is
+pulled back from a resizing level. It must be predicative at the small level.
+Since `Description` is equivalent to `DataImageShift` (see
+[description-and-replacement.md](../principles/description-and-replacement.md)),
+the precise target for the second question is a family `u` on a set `a₀` at
+which `Coll a₀ u` is irrefutable but not inhabited, a ¬¬-collection of
+¬¬-singletons with no actual collecting set, while every stable proposition one
+level up is small.
 
 ## Candidates beyond this family
 
@@ -129,7 +188,9 @@ small level.
 
 ## To review
 
-These steps are argued rather than quoted or checked:
+These steps are argued rather than quoted or checked. They apply to K, K′ and F
+alike, since all three are built the same way over frames whose slices have
+terminal objects:
 
 1. **`Δ` along `C` preserves what the small universe needs.** Every slice has a
    terminal object, so `Δ` is the inverse image of a locally connected geometric

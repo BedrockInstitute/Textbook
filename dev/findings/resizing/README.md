@@ -13,17 +13,17 @@ in [../README.md](../README.md).
 
 | Note | Subject |
 | --- | --- |
-| [principles/resizing-map.md](principles/resizing-map.md) | The 2x2 map of resizing (invariance and smallness, inner and outer parts), its joins, null resizing as a factorization condition, internal resizing, and the independence assessments |
+| [principles/resizing-map.md](principles/resizing-map.md) | The 2x2 map of resizing (invariance and smallness, inner and outer parts), the ♭ invariance cell as propositional resizing and the invariance row as a chain, its joins, null resizing as a factorization condition, internal resizing, and the independence assessments |
 | [principles/stable-reading.md](principles/stable-reading.md) | Truth values stable at their own level: free classical logic, the ledger of ZF on `V♯`, extraction, uniform extraction, the ¬¬-completion of a setoid, agreement of the two readings under `nr`, Scott's trick, classes, forcing in the stable reading, the mantle |
-| [principles/description-and-replacement.md](principles/description-and-replacement.md) | The description principle, ImageShift and the Replacement schema in the stable reading, and the positions of `nr`, `Description`, `DNS♯`, `sr` and `Ω♯r` |
+| [principles/description-and-replacement.md](principles/description-and-replacement.md) | The description principle, ImageShift and the Replacement schema in the stable reading, `Description` as the data form of `ImageShift`, bounded extraction, the positions of `nr`, `Description`, `DNS♯`, `sr` and `Ω♯r`, and the ImageShift-only route (question G) |
 | [principles/presentations-and-union.md](principles/presentations-and-union.md) | Presentations and Ω♯-resizing, Union as a joint-presentation principle, the exact gap between them, sheaf choice, the tier table and its placement in the literature |
 | [principles/predicative-constructible.md](principles/predicative-constructible.md) | A predicative constructible hierarchy on the name hierarchy `V₀` (`TreeL`), the argued KP-like fragment, the lifting theorem, the names route |
-| [models/kripke-constant-small-universe.md](models/kripke-constant-small-universe.md) | Models K and K′ (Kripke frames with a constant small universe) and the obstruction they reveal |
+| [models/kripke-constant-small-universe.md](models/kripke-constant-small-universe.md) | Models K, K′ and F (Kripke frames with a constant small universe) and the obstruction they reveal |
 | [models/sheaf-toposes.md](models/sheaf-toposes.md) | Sheaf toposes named as models and countermodels (the real line, `Spec ℤ`, extremally disconnected spaces), all [E] |
 | [obstructions/resizing-free-zf.md](obstructions/resizing-free-zf.md) | The conditional impossibility of ZF without resizing, the closed loopholes, the level gap and the expected-failure probes, what is provable without resizing |
 | [obstructions/host-accessibility.md](obstructions/host-accessibility.md) | Host accessibility of membership is the ¬¬-stability of `Acc`; the fusion that became `Acc♯`; leaks of host-level classical logic |
 | [prototypes/README.md](prototypes/README.md) | The standalone `V𝔅` prototype: ZF + Collection from one Ω-resizing, least ordinals as data, the accessibility spike |
-| [open-questions.md](open-questions.md) | F1 to F15, each with its assessment, what is known and its obstruction |
+| [open-questions.md](open-questions.md) | F1 to F16 (F4 settled), each with its assessment, what is known and its obstruction |
 
 ## Probes
 
@@ -56,7 +56,8 @@ Three kinds of probe:
   branch `research/forcing` (src at `ff21a89c`) and are not staged or checked
   in this tree; their headers say so.
 
-Last full check: 2026-10-12, `research/resizing` at `ffa92cf0` (the staged
-`_build/typecheck/src` has the same Agda code as `src/`), 30 top-level probes
-(22 exit 0, 8 expected failures exit 42) and the 19-module prototype exit 0;
-see the table in the migration plan of that date for seconds per probe.
+Last full check: 2026-10-12, `research/resizing` at `1940b2ad` (the staged
+`_build/typecheck/src` has the same Agda code as `src/`), 32 top-level probes
+(24 exit 0, 8 expected failures exit 42) and the 19-module prototype exit 0, in
+31 s of wall clock with interfaces kept from earlier runs; no probe took more
+than 4 s.

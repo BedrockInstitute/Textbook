@@ -5,6 +5,8 @@
 --        every irrefutable proposition one level up has a small copy (IrrefutableResizing);
 --        it implies CoveredResizing;
 --   (M2) propositional resizing ⟺ StableResizing × IrrefutableResizing (through split);
+--        the conjunct StableResizing is redundant: IrrefutableResizing alone gives
+--        propositional resizing (DataImageShift.agda, irrefutableResizing→propResizing);
 --   (M3) the factorization ↑⁺ = (Ω⁺♯→Ω♯⁺) ∘ liftΩ♯, whose three "is an equivalence"
 --        statements are StableResizing, NullResizing and NullResizing (all in src);
 --   (M4) Ω⁺♯-resizing (Ω♯ (ℓ+1) essentially ℓ-small) ⟺ StableResizing × Ω♯Resizing;
