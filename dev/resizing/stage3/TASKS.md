@@ -464,8 +464,8 @@ Owner decisions (2026-10-12), recorded in `dev/resizing/stable-truth-2026-10-12/
 the design page https://claude.ai/artifact/DP2aZiiZXzCALviQbUPVbP:
 
 - Truth values of the models: the stable reading `Ω♯ (ℓ-suc ℓ)` (∨, ∃ as ¬¬ forms).
-- The book assumes `(Description)(Ω♯Resizing)`; `Description = isSheaf⁺ V♯` with
-  `isSheaf⁺ X = isSheaf (ℓ-suc ℓ) X`, defined in `V.Description`; `StableResizing` is derived
+- The book assumes `(Description)(Ω♯Resizing)`; `Description = isSheaf (ℓ-suc ℓ) V♯`
+  (no abbreviation, see 21.1), defined in `V.Description`; `StableResizing` is derived
   (`description→sr`) and passed only to modules that use it alone; `NullResizing` leaves the
   milestones.
 - `FOL.ZFModel.Replacement`: internal hypothesis, data conclusion; ledger row "Description".
@@ -493,9 +493,37 @@ machine-wide):
 | --- | --- | --- |
 | M0 | Base, additive: new content in InternalLEM and Resizing (stable connectives, `classical`, `Stable≡`, `Extraction`, `isSheaf⁺`, `PropResizing`, `ΩResizing`, `lift`, `SheafLift`, the new equivalences) with trilingual prose | `make check` |
 | M1 | FOL generic over truth values: `stableTruth`, `FOL.ZFModel` over `TruthValues`, replacement with an internal hypothesis, `FOL.Absoluteness`, `Pullback`; present consumers keep `sheafTruth` | `make check`, cold time within +5 % |
+| M1.5 | Remove the M0 aliases (21.1, step 1) before any later wave spreads them | `make check` |
 | M2 | `V.Description`; `V.Model` in the stable reading; `V⊨ZF (ds)(Ω♯r)` with its ledger | `make check` |
 | M3 | L core in the stable reading (reflection, axioms, `L.Model`, choice), `nr` replaced by `ds`/`sr` | `make check` |
 | M4 | L cardinal and GCH layer in the stable reading; `L⊨GCH (ds)(Ω♯r)`; Origin statements | `make check`, `make milestone-lint` |
 | M5 | Cleanup: remove `Ω♯⁺`, `↑⁺`, unused sheaf-reading pieces; dissolve `Base.ResizedLEM`; rename `Base.InternalLEM` to `Base.InternalClassical`; final Base layout; move removed material to dev/findings; assumption policy and its tests, AGENTS.md, site docs, glossary (delete and update entries), catalog, README, browser tests | `make check`, `make milestone-lint` |
 | M6 | Prose: the three Base chapters and every chapter whose statements changed, with the summary figures of the design page | literary audit, inline-LaTeX gate |
 | M7 | Full acceptance: `make typecheck-cold`, site build, links, browser regressions | recorded in this section |
+
+### 21.1 Naming and the connectives (owner, 2026-10-12)
+
+- No names with a superscript plus in the book (code, prose, glossary, catalog): no `V⁺`, `∃⁺`,
+  `isSheaf⁺` and the like. Conversation and dev/findings may use them. `ˢ` is taken by the sheaf
+  reading and is not a replacement.
+- No alias families for existing vocabulary. M0's `_∧⁺_ _⇒⁺_ ¬⁺_ ∀⁺` are aliases of
+  `_∧̃_ _⇒̃_ ¬̃_ ∀̃`, and `isSheaf⁺` of `isSheaf (ℓ-suc ℓ)`.
+- One connective family on the stable propositions `Ω♯ k` of a single level, defined by one
+  principle: each connective is the reflection of its type former (`×`, `→`, `Π`, `¬`, `⊎`, `Σ`)
+  into `Ω♯ k`. At a single level the reflection is `¬¬`, packaged as one operator
+  (working name `¬¬♯ : Type k → Ω♯ k`). Stable propositions are closed under `×`, `→`, `Π`, so
+  `∧̃ ⇒̃ ∀̃ ¬̃` stay the type formers themselves (definitional); `∨̃ ∃̃` become
+  `¬¬♯ (A ⊎ B)` and `¬¬♯ (Σ x. φ)` (the negative translation). Short lemmas make the
+  uniformity visible: `¬¬♯` is the identity on stable types, and each of `∧̃ ⇒̃ ∀̃ ¬̃` equals the
+  reflection of its type former (a path in `Ω♯ k`).
+- `∥_∥♯[_]` stays as a type former with its eliminators (`rec♯`, `bind♯`, `extract`) and for
+  the membership characterizations of `V♯` (`pair→`, `⋃→`, `ω→`, ...); a lemma pair states that
+  at a single level it agrees with `¬¬`. It no longer defines connectives.
+- Steps. (1) Wave M1.5, after M1: delete `_∧⁺_ _⇒⁺_ ¬⁺_ ∀⁺` (use the tilde names) and
+  `isSheaf⁺` (write `isSheaf (ℓ-suc ℓ)`); the stable `∨`/`∃` live only as fields of
+  `stableTruth` until step 2; lemma names lose the plus. (2) Wave M5, after L has moved: verify
+  that FOL, V and L use no two-level connectives, restrict `Connectives` to one level, redefine
+  `∨̃ ∃̃` through `¬¬♯`, delete `sheafTruth` and the two-level variant (to dev/findings).
+- `Separated` (two points of a sheaf one level up, separated by a small predicate, give
+  `StableResizing`) becomes a visible named lemma in `Base.Resizing` (M5); `V.Description`
+  derives `Description → StableResizing` as its instance at `∅`, `{∅}`, `∅ ∈ _` (M2).
