@@ -13,7 +13,7 @@ in [../README.md](../README.md).
 
 | Note | Subject |
 | --- | --- |
-| [guide-classical-set-theory-in-sheaves.md](guide-classical-set-theory-in-sheaves.md) | A project-independent design guide: classical set theory over a constructive metatheory with exactly `Description` and `Ω¬¬`-resizing, the grid, the sheaf lift, the ledger, pitfalls and open questions |
+| [guide-classical-set-theory-in-sheaves.md](guide-classical-set-theory-in-sheaves.md) | A project-independent design guide: classical set theory over a constructive metatheory with exactly `Description` and `Ω¬¬`-resizing, the grid, the sheaf lift, the ledger, pitfalls and open questions; Chinese edition [guide-classical-set-theory-in-sheaves.zh.md](guide-classical-set-theory-in-sheaves.zh.md) (owner request, an exception to the English-only rule for dev documents) |
 | [principles/resizing-map.md](principles/resizing-map.md) | The 2x2 map of resizing (invariance and smallness, inner and outer parts), the ♭ invariance cell as propositional resizing and the invariance row as a chain, its joins, null resizing as a factorization condition, internal resizing, and the independence assessments |
 | [principles/stable-reading.md](principles/stable-reading.md) | Truth values stable at their own level: free classical logic, the ledger of ZF on `V♯`, extraction, uniform extraction, the ¬¬-completion of a setoid, agreement of the two readings under `nr`, Scott's trick, classes, forcing in the stable reading, the mantle |
 | [principles/sheaf-lift.md](principles/sheaf-lift.md) | The sheaf lift `isSheaf (ℓ-suc ℓ) X` on several carriers: `Ω♯ ℓ` gives exactly `StableResizing`, `V♯` gives `Description`, all stable-identity ℓ-sheaf sets give `NullResizing`; `hProp ℓ` and `Ω♭ ℓ` give only classical logic |

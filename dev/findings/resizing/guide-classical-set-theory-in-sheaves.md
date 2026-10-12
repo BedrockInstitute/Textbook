@@ -3,8 +3,8 @@
 Status: 2026-10-12. A design guide for formalization projects that build models of classical
 set theory (ZF, ZFC, an inner model such as L) inside a constructive univalent metatheory
 (homotopy type theory, Cubical Agda or similar) without assuming excluded middle or choice in
-the metatheory. It records a design that needs exactly two principles beyond the type theory,
-how to explain them, and the pitfalls met on the way. It is independent of any particular code
+the metatheory. It records a design that needs exactly two principles beyond the type theory
+and the pitfalls met on the way. It is independent of any particular code
 base; the results marked as checked were checked in Cubical Agda (`--safe`) in one such
 project, and those marked as estimates were not.
 
