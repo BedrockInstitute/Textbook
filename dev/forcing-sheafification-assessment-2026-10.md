@@ -5,9 +5,10 @@ section 7 on 2026-10-11 (D3 conditional on probes P1 to P3). The tier-1 prune is
 The port is complete in the staging root `research/forcing/active/next/` (interface decisions
 1 to 58 in its `PORTING.md`; layers 3 to 6 in
 [forcing-categorical-architecture-2026-10.md](forcing-categorical-architecture-2026-10.md)):
-every legacy module has a ported module or a named successor. The acceptance remap of eight
-requirements and the deletion of `current/` are pending (owner sign-off); see "Result" in
-section 6.
+every legacy module has a ported module or a named successor. On 2026-10-12 the acceptance
+record moved to `next/` (eight requirements remapped with the owner's approval; 341 sources,
+37 requirements, 0 problems, gate recorded) and the legacy tree `current/` was removed. See
+"Result" in section 6.
 Branch `research/forcing` after the back-merge of `research/resizing` (`1c722596`).
 Present proof status lives in [research/forcing/STATUS.md](../research/forcing/STATUS.md).
 
@@ -166,6 +167,7 @@ research modules cold against precompiled `src` interfaces (old `src` for the le
 | Baseline (before the prune) | 445 | 47,271 | 410.8 s | 7.8 GB |
 | Legacy after the prune (`current/`) | 379 | 42,981 | 361.9 s | 7.3 GB |
 | Staging tree (`next/`) | 338 | 39,804 | 183.0 s | not recorded (2.7 GB at 304 modules) |
+| Final tree (`next/`, with the wave-6 acceptance modules) | 341 | 40,239 | 187.3 s | 2.6 GB |
 
 Against the baseline: −7,467 lines (−15.8 %) and −227.8 s (−55.5 %); against the pruned
 legacy tree: −3,177 lines (−7.4 %) and −178.9 s (−49.4 %). Both the committed target (44.1 k
