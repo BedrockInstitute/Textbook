@@ -457,3 +457,45 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - Stage 4, the merge into main, waits for the owner's final manual acceptance and for human review of the first ten Base chapters.
 
 **Closed later on 2026-10-11.** Remaining ja former/latter anaphora rewritten (b1d6ea6d, beb104ec); Δ₀ certificates for SatisfactionDescription and DefinablePowerSetDescription (4533cd6b); exported Answers/Below given one meaning each (4533cd6b); PinnedRecursion title aligned; all 1,289 inline Agda scope findings fixed and the rule set to error mode (e31c7801, 312513b5, 7d44a208, c1dfd6a8); subscript names and clash removal in the satisfaction clause chapters (ebfe3db2, 6c77feed). Remaining name: the public `At.qS` (tower entry) in L.Coding.SatisfactionClauseSemantics, used by CodeDomainAdequacy and ConstructibleHull, keeps its q.
+
+## 21. Route-2 migration of the whole library (owner, 2026-10-12; authorized)
+
+Owner decisions (2026-10-12), recorded in `dev/resizing/stable-truth-2026-10-12/HANDOFF.md` and
+the design page https://claude.ai/artifact/DP2aZiiZXzCALviQbUPVbP:
+
+- Truth values of the models: the stable reading `Ω♯ (ℓ-suc ℓ)` (∨, ∃ as ¬¬ forms).
+- The book assumes `(Description)(Ω♯Resizing)`; `Description = isSheaf⁺ V♯` with
+  `isSheaf⁺ X = isSheaf (ℓ-suc ℓ) X`, defined in `V.Description`; `StableResizing` is derived
+  (`description→sr`) and passed only to modules that use it alone; `NullResizing` leaves the
+  milestones.
+- `FOL.ZFModel.Replacement`: internal hypothesis, data conclusion; ledger row "Description".
+- Base has three chapters: `Base.DoubleNegationSheaf` (minus `Ω♯⁺`, `Ω♯⁺≡`, `↑⁺`),
+  `Base.InternalClassical` (renamed from `Base.InternalLEM`; en "Internal classical logic"),
+  `Base.Resizing` (en "Resizing principles"); the zh and ja titles are in the handoff.
+  `Base.ResizedLEM` is dissolved.
+- Everything not involving resizing goes to `Base.InternalClassical`: `LEM`, `WLEM`, `bit`,
+  `bit♯` and their characterizations, `LEM→WLEM`, `lowerLEM`, `lowerWLEM`, `hasSize` and the
+  small-copy lemmas, `Stable≡`, `Extraction`, `isSheaf⁺ ⟺ Extraction`. `Bool♯` moves to
+  dev/findings.
+- `Base.Resizing`: `isEssSmall`; the truth-value chain; `PropResizing` (defined, with
+  `PropResizing↔isEquivLift`), `NullResizing`, `StableResizing`; `ΩResizing` (defined),
+  `Ω♯Resizing`, `Encoding`; the grid implications; the sheaf lift: `SheafLift` (defined),
+  `NullResizing↔SheafLift`, `StableResizing ⟺ isSheaf⁺ (Ω♯ ℓ)`; the book's assumption.
+  `CoveredResizing`, `Ω♭`, `Ω♭Resizing`, `split`, `hProp≃ΣΩ♭`, the `↑⁺` factorization,
+  `LEM♯⁺`, `WLEM♯⁺`, `module Classical` move to dev/findings.
+- Assumption gate: allowed modules become `Base.InternalClassical` and `Base.Resizing`.
+
+Waves (each: one Opus implementer, coordinator verification, one local commit; budgets and
+stop rules from `dev/cubical-agda-performance.md`, at most one Agda process per agent and two
+machine-wide):
+
+| Wave | Content | Gate |
+| --- | --- | --- |
+| M0 | Base, additive: new content in InternalLEM and Resizing (stable connectives, `classical`, `Stable≡`, `Extraction`, `isSheaf⁺`, `PropResizing`, `ΩResizing`, `lift`, `SheafLift`, the new equivalences) with trilingual prose | `make check` |
+| M1 | FOL generic over truth values: `stableTruth`, `FOL.ZFModel` over `TruthValues`, replacement with an internal hypothesis, `FOL.Absoluteness`, `Pullback`; present consumers keep `sheafTruth` | `make check`, cold time within +5 % |
+| M2 | `V.Description`; `V.Model` in the stable reading; `V⊨ZF (ds)(Ω♯r)` with its ledger | `make check` |
+| M3 | L core in the stable reading (reflection, axioms, `L.Model`, choice), `nr` replaced by `ds`/`sr` | `make check` |
+| M4 | L cardinal and GCH layer in the stable reading; `L⊨GCH (ds)(Ω♯r)`; Origin statements | `make check`, `make milestone-lint` |
+| M5 | Cleanup: remove `Ω♯⁺`, `↑⁺`, unused sheaf-reading pieces; dissolve `Base.ResizedLEM`; rename `Base.InternalLEM` to `Base.InternalClassical`; final Base layout; move removed material to dev/findings; assumption policy and its tests, AGENTS.md, site docs, glossary (delete and update entries), catalog, README, browser tests | `make check`, `make milestone-lint` |
+| M6 | Prose: the three Base chapters and every chapter whose statements changed, with the summary figures of the design page | literary audit, inline-LaTeX gate |
+| M7 | Full acceptance: `make typecheck-cold`, site build, links, browser regressions | recorded in this section |
