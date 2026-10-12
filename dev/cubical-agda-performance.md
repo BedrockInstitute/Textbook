@@ -1,39 +1,58 @@
 # Cubical Agda Performance Handbook: Typechecking Time and Memory
 
 This handbook collects measured lessons about typechecking time and memory in Cubical Agda. They
-come from a large Cubical Agda development of about a hundred modules and up to about 50,000 lines
-(including retired subtrees), checked with Agda 2.8.0 and the cubical library 0.9 on a 64 GB macOS
-machine. Most runs used `GHCRTS="-A64m -I0 -M8g"`; later runs used caps of `-M4g` and `-M2g`. Every
-rule is stated in general terms, independent of that development's code. The figures are the
-development's own measurements. Where a figure was quoted from an earlier project and never
-re-measured, the rule says so.
+come from a large Cubical Agda development of set theory, of about a hundred modules and up to about
+50,000 lines (including retired subtrees), checked with Agda 2.8.0 and the cubical library 0.9 on a
+64 GB macOS machine. Most runs used `GHCRTS="-A64m -I0 -M8g"`; later runs used caps of `-M4g` and
+`-M2g`. Every rule is stated in general terms, independent of that development's code. Where a
+figure was quoted from an earlier project and never re-measured, the rule says so.
+
+The handbook has a companion example project,
+[cubical-agda-performance/](cubical-agda-performance/README.md). It depends only on the cubical
+library. For each rule that has examples, it holds a bad and a good module: the same task in the
+form the rule warns against and in the form it recommends. Its runner checks one module per process
+with the heap cap above and reports wall time, peak memory and Agda's own exit code. Where a size
+parameter reproduces the cost difference at a small scale, the rule records the measured times, so
+that anyone with the same toolchain can re-run them.
 
 The figures show orders of magnitude and are not constants. A cure that was worth 1,000x at one site
 was often worth nothing at the next one. The most repeated lesson is this: measure at the site, and
 do not transfer a cure by analogy (Q-19). When new measurements confirm, refute or refine a rule,
-update its evidence.
+update its evidence and, where possible, its example.
 
 ## Sources
 
-The rules were extracted from the development's lesson book, design memos, journals and
+The rules were extracted from the source development's lesson book, design memos, journals and
 measurement records, its archived source trees, its batch logs, and the reports and probes of about
 1,240 investigation tasks. Duplicate findings were merged, and every distinct finding maps to at
-least one rule; nothing was excluded. Each Evidence field cites where the figure was recorded, in
-the form `archive: <path> <entry>`. The archive itself is not published; the citations show that
-each figure has a recorded source. Evidence from later optimization rounds cites the round's
-report in the same form.
+least one rule; nothing was excluded.
+
+A rule rests on two kinds of figures:
+
+- **Example** figures were measured on the example project with its runner, on the machine above,
+  on the date given. They can be reproduced.
+- **Evidence** figures were measured in the source development. They are stated anonymously, by the
+  kind and size of the code involved. The development's records are not published, and its module
+  names, paths and revisions are not cited.
+
+Rules in the parts that do not have examples yet (Parts 2 and 4 to 13) still cite the record of
+each figure in the form `archive: <path> <entry>`. The citations show that each figure has a
+recorded source; the archive itself is not published.
 
 ## How to read a rule
 
-Each rule has a stable ID and six fields:
+Each rule has a stable ID and up to seven fields:
 
 - **Rule:** one imperative sentence.
 - **Why:** the mechanism inside Agda (measured, or marked as inferred).
 - **Detect:** the symptom or profile signature that points to it.
 - **Do:** the remedy, with a small snippet where it helps.
 - **Limits:** where the rule does not apply, failed, or was refuted.
-- **Evidence:** representative before and after figures, with archive locations in relative form
-  (`archive: <path> <entry>`).
+- **Example:** the bad and good modules in the example project and their measured times, at a
+  stated size. Each time is one cold check of the module with its dependencies warm, in one
+  process, and includes about 0.2 s of loading the cubical interfaces. "Not reproduced small" means
+  that the example shows the pattern but not its cost.
+- **Evidence:** representative before and after figures from the source development.
 
 ID prefixes: A (anatomy of cost), C (conversion and normalization), S (sealing), E (elimination,
 case analysis, truncation), I (implicits, metas, levels), R (records and data), M (module
@@ -48,7 +67,11 @@ and GHC runtime), Q (measurement), T (tooling and build), X (remedies that did n
 - **Heavy term:** a term whose normal form is large or expensive to reach. Examples: an iterated
   operation on a higher inductive type (HIT), a set built by comprehension over a large index type,
   a value defined by well-founded recursion or least-element search, an evaluator applied to a
-  concrete syntax tree, or a proof of membership in such a structure.
+  concrete syntax tree, or a proof of membership in such a structure. In the example project, the
+  complete binary tree `full n` of depth n is the standard heavy term.
+- **Spelling:** one way of writing a term. Two spellings of one object are terms that are
+  definitionally equal but not syntactically equal, such as `full n` and `full′ n` in the example
+  project. A conversion between two spellings unfolds both.
 - **Presentation:** a transparent type former or operation whose normal form is a nested quotient or
   union structure. A typical case is the type of members of a HIT-presented set (`Pres a` below),
   which unfolds to one quotient per construction layer.
@@ -70,13 +93,15 @@ and GHC runtime), Q (measurement), T (tooling and build), X (remedies that did n
 - **Floor:** the cost of the same file with the hard part replaced by a hole, or of an imports-only
   file.
 - **Gut test:** in a scratch copy, replace a definition's body with a postulate and re-measure.
+- **Size parameter:** the definition `size = N` in an example. The runner's `--size M` replaces it
+  in a staged copy, so the same example can be timed at several sizes.
 
 ---
 
 ## Part 0. How to use this handbook: triage order
 
-Work through these steps in order. Most wasted effort in the archive came from curing the wrong
-thing.
+Work through these steps in order. Most wasted effort in the source development came from curing
+the wrong thing.
 
 1. **Is the failure real?** Read Agda's own exit code (Q-22). Exit 251 with `Heap exhausted` is a
    heap wall. Exit 137, 143, or `-9` with no Agda message is a kill from outside (H-12, H-15). Move
@@ -87,8 +112,8 @@ thing.
    conversion or unification loop, not a memory problem (H-11).
 3. **Where does the time go?** Profile per definition (Q-1). Decide whether the module is
    concentrated or diffuse (Q-4). If no definition carries the time, use the internal profile (Q-2).
-   It shows positivity (A-6), dead-code analysis (A-7), deserialization (A-8), and signature or
-   occurs-check time (A-9).
+   It shows positivity (A-6), work that grows with a wide telescope (A-7), interface production and
+   deserialization (A-8), and module-header, signature or occurs-check time (A-9).
 4. **Which mechanism?** Classify before curing (Q-5):
    - two spellings of one object meet in a conversion (C-1 to C-5);
    - consumers re-walk a transparent body (S-1, S-6);
@@ -138,7 +163,10 @@ explodes (H-5).
 ## Part 1. How Agda spends time and memory
 
 These entries describe the mechanisms that the later rules work against. Some mechanisms were
-measured directly. Others were inferred from measurements and are marked as such.
+measured directly. Others were inferred from measurements and are marked as such. Most examples of
+this part use one engine from `Examples/Common/Tree.agda`: a conversion between the two spellings
+`full n` and `full′ n` of the complete binary tree visits all 2^n leaves, so each extra level of
+depth doubles its time, while the lemma `full≡full′` relates the two spellings at no cost.
 
 ### A-1. Conversion unfolds what is transparent and concrete; variables stay stuck
 
@@ -159,10 +187,12 @@ measured directly. Others were inferred from measurements and are marked as such
   about 0.17 s. Normalizing to a value is cheap. Putting the term in a dependent type that is
   compared is not. The checker also shares work across definitions: a respelling cost 261 ms in an
   isolated probe and 24 ms inside its module.
+- **Example:** `Examples/A/A1Bad.agda` proves `full size ≡ full′ size` by `refl`;
+  `A1Good.agda` applies `full≡full′`, proved by induction at a variable depth, to `size`. Depth 16:
+  0.80 s against 0.23 s; depth 18: 2.50 s against 0.23 s; depth 20: 9.32 s against 0.23 s
+  (2026-10-12). The bad time grows by about 4x per two levels; the good time does not move.
 - **Evidence:** 4 s at a variable against more than 6 min at a constructed key. 15 ms concrete
-  against 51 s through an alias. (archive: pod-2026-09-04/dev/LESSONS.md Rule 1, Rule 13; archive:
-  src/2026-08-09-rud-route source comments; archive: agents-2026-09-05/tasks/archive/L3-31-IVPROBE;
-  archive: agents-2026-09-05/tasks/LJ-1-159.)
+  against 51 s through an alias.
 
 ### A-2. The syntactic-equality shortcut carries real files
 
@@ -177,12 +207,16 @@ measured directly. Others were inferred from measurements and are marked as such
 - **Limits:** `--lossy-unification` is sound but incomplete. In the measured case it failed after
   669 s with `n != suc n` in a record built field by field. Any option change invalidates that
   module's interface.
+- **Example:** `Examples/A/A2Bad.agda` and `A2Good.agda` both prove `full size ≡ full size` by
+  `refl`; the bad module sets `--no-syntactic-equality` in its own pragma (accepted under `--safe`).
+  Depth 18: 2.50 s against 0.23 s (2026-10-12). The two sides are the same term; without the
+  shortcut the checker visits every node. The bad module costs what `A1Bad` costs, so the pragma did
+  not re-elaborate its dependencies.
 - **Evidence:** A 6,718-line module, baseline 140.57 s (spread 1.35 % over 4 runs), was still
   unfinished at 1,840.76 s with the shortcut disabled (more than 13x slower). Disabling the shortcut
   on another file made it 13.1x slower. This refutes the hypothesis (from Agda issue #5801) that
   syntactic equality was going quadratic. On the command line, the flag had reached 77 library
-  modules and 6 project modules after 30 minutes. (archive: agents-2026-09-05/tasks/LJ-1-322;
-  archive: dev/LJ-dispatch-index.md.)
+  modules and 6 project modules after 30 minutes.
 
 ### A-3. Unification normalizes under non-injective heads and blocks instead of failing
 
@@ -195,10 +229,22 @@ measured directly. Others were inferred from measurements and are marked as such
   `UnsolvedConstraints` naming presentation eliminators. A large `OccursCheck` share in the internal
   profile.
 - **Do:** See Part 5.
-- **Limits:** Implicits solved from a visible equation at variable arguments were harmless.
+- **Limits:** Implicits solved from a visible equation at variable arguments were harmless. When the
+  argument's type shows the lemma's own head, the unifier compares the arguments of that head
+  without normalizing, so the implicit is cheap. Passing the index explicitly does not help when the
+  argument still has another spelling: the conversion that remains is the same work.
+- **Example:** In `Examples/A/A3Bad.agda` the implicit index of `lemma : {t : Tree} → Q (mirror t)
+  → R t` is solved from an argument of type `Q (full size)`. The unifier inverts the
+  constructor-headed `mirror` against `full size` node by node and normalizes the whole tree. In
+  `A3Good.agda` the argument has the type `Q (mirror (mirror (full size)))`, the lemma's own head,
+  and the index is passed explicitly. Depth 18: 3.11 s against 0.24 s (2026-10-12). A variant of
+  `A3Good` that passes the index explicitly but keeps the argument at `Q (full size)` took 3.07 s.
+  `A3Blocked.agda` is an expected failure that shows the blocking: inverting `map suc` against a
+  concrete list, Agda 2.8.0 inverts 49 elements and then reports the constraint as unsolved,
+  "blocked on" the meta, at sizes 60 and 200 (0.55 s); at size 40 the inversion completes and the
+  module checks.
 - **Evidence:** 252 s ending in unsolved metas, against a 3.5 s module with explicit indices. 74 min
-  against 66-69 s with one formula index made explicit. (archive: pod-2026-09-04/dev/LESSONS.md P-a,
-  P-i [F], Rule 12; archive: pod-2026-09-04/dev/STYLE-agda.md.)
+  against 66-69 s with one formula index made explicit.
 
 ### A-4. Types are elaborated wherever they are restated, instantiated or compared
 
@@ -213,10 +259,13 @@ measured directly. Others were inferred from measurements and are marked as such
   (M-11), keep heavy terms out of record fields (R-1).
 - **Limits:** A type elaborated once at a module parameter is then an atom. That is why telescope
   hypotheses are often cheaper than record fields.
+- **Example:** In `Examples/A/A4Bad.agda` three one-line definitions each restate a type whose
+  elaboration checks `refl` against `full size ≡ full′ size`; their bodies are `tt`. In
+  `A4Good.agda` the type is named once and the definitions mention the name. Depth 18: 7.20 s
+  against 2.63 s (2026-10-12): three elaborations against one.
 - **Evidence:** Widening one module hypothesis from one to four exposed layers of an iterated
   operation took a file from 44.2 s to 90.1 s. A file with all bodies holed took 118.64 s, against
-  1,350.11 s complete. (archive: agents-2026-09-05/tasks/archive/G3G4G5; archive:
-  agents-2026-09-05/tasks/LJ-1-720; archive: pod-2026-09-04/dev/LESSONS.md P-t.)
+  1,350.11 s complete.
 
 ### A-5. A module application copies its target, and the copy is paid at use
 
@@ -231,13 +280,17 @@ measured directly. Others were inferred from measurements and are marked as such
 - **Do:** See M-6 to M-10.
 - **Limits:** The eager/lazy split is inferred from Agda's semantics; the observations are measured.
   The cost per application depends entirely on what the instantiated types normalize to.
+- **Example:** In `Examples/A/A5Bad.agda` 48 definitions each apply the 24-definition module `Kit`
+  (`Examples/Common/Kit.agda`) in their own `where` block and use one of its lemmas. In
+  `A5Good.agda` they use the qualified projection `Kit.d₃ p q`, which copies nothing. 0.34 s against
+  0.27 s, interface 123 KB against 59 KB (2026-10-12). At these small types an application costs
+  about 1.4 ms; the large per-application costs in the evidence came from heavy concrete carriers
+  and are not reproduced small.
 - **Evidence:** An unused module-level application cost 0.089 s (noise, no profile rows). A
   let-bound application inside a proof body cost 1.016 s. 136 applications of a 24-parameter,
   24-definition module cost 2,151 ms (about 16 ms each): DeadCode +986 ms, Serialization +785 ms,
   InterfaceInstantiateFull +166 ms, Typing only +152 ms. One application at a concrete HIT carrier
-  took 26.9 min, against 1.77 s for the same 336-line module at an abstract carrier. (archive:
-  pod-2026-09-04/dev/LESSONS.md P-w; archive: agents-2026-09-05/tasks/archive/LJ-1-66; archive:
-  agents-2026-09-05/tasks/LJ-1-185; archive: agents-2026-09-05/tasks/LJ-1-362.)
+  took 26.9 min, against 1.77 s for the same 336-line module at an abstract carrier.
 
 ### A-6. The positivity checker normalizes constructor argument types
 
@@ -249,9 +302,13 @@ measured directly. Others were inferred from measurements and are marked as such
   `--profile=internal` shows `Positivity`.
 - **Do:** Declare the type at top level over an abstract type parameter (R-4).
 - **Limits:** Invisible to the per-definition profile.
-- **Evidence:** 345.5 s in the positivity checker for one declaration; 1.4 s for the whole chapter
-  after moving it (about 250x). (archive: pod-2026-09-04/dev/LESSONS.md P-e; archive:
-  pod-2026-09-04/dev/memos/L3.28-ac-route.md.)
+- **Example:** In `Examples/A/A6Bad.agda` a constructor takes an argument of type `Fam (full size)`,
+  where `Fam` computes a product with one factor per leaf. `A6Good.agda` declares the data type over
+  a type parameter and applies it to `Fam (full size)` outside. Depth 18: 2.10 s and 658 MB against
+  0.32 s and 189 MB (2026-10-12). In the bad module `--profile=internal` bills 1,734 ms to
+  `Positivity`, and `--profile=definitions` bills all of its time to no definition.
+- **Evidence:** 345.5 s in the positivity checker for one declaration; 1.4 s for the whole module
+  after moving it (about 250x).
 
 ### A-7. Dead-code analysis walks stored types once per definition
 
@@ -259,15 +316,23 @@ measured directly. Others were inferred from measurements and are marked as such
   parameterized module.
 - **Why:** `DeadCode.DeadCodeReachable` walks the stored type of every definition, and each stored
   type carries the module telescope. It is not an import tax: importing a 6,554-line module cost
-  about 1.0 s of deserialization and no DeadCode.
+  about 1.0 s of deserialization and no DeadCode. Other per-definition phases (coverage checking,
+  serialization, signature elaboration) also see the whole telescope.
 - **Detect:** Small modules with 36 to 62 telescope hypotheses spend more time in `DeadCode` than in
   `Typing`. Most of their time is billed to no definition.
 - **Do:** Bundle the hypotheses into one record parameter (M-11).
-- **Limits:** Where `DeadCode` is a small share (4.4 % of one module) the lever is capped.
+- **Limits:** Where `DeadCode` is a small share (4.4 % of one module) the lever is capped. Bundling
+  is safe only when every field type is cheap (R-1): a variant of the example whose 40 field types
+  named trees of depth up to 40 exhausted the 8 GB heap in 42 s as a record, while the same types as
+  telescope hypotheses checked in 1.1 s (2026-10-12; not kept as an example, H-6).
+- **Example:** `Examples/A/A7Bad.agda` has 80 hypotheses in a module telescope and 80 definitions;
+  `A7Good.agda` bundles the same hypotheses into one record parameter. 1.56 s and 653 MB against
+  0.62 s and 266 MB (2026-10-12). In this example the excess appears in the `Coverage` (479 ms),
+  `Serialization` (323 ms against 100 ms) and `Typing.TypeSig` (152 ms against 18 ms) rows of
+  `--profile=internal`; `DeadCode` stays below the profile's threshold, so the dead-code share of
+  the evidence is not reproduced small.
 - **Evidence:** A 36-hypothesis telescope: DeadCode 2,822 ms against all of Typing at 1,091 ms.
   `DeadCode` was 39.7 % (24.5 of 61.6 s) in three small modules, against 4.4 % in a large sibling.
-  (archive: agents-2026-09-05/tasks/LJ-1-155; archive: agents-2026-09-05/tasks/LJ-1-177; archive:
-  src-2026-09-05 source comments.)
 
 ### A-8. Interface production and deserialization are real phases with their own triggers
 
@@ -280,37 +345,49 @@ measured directly. Others were inferred from measurements and are marked as such
   time follows structure, not bytes.
 - **Detect:** `Deserialization` grows several-fold while the interface closure barely grows. A warm
   check (interface up to date) reads only the baseline.
-- **Do:** Bisect the commit's structure to find the trigger. Agda offers no per-import
+- **Do:** Bisect the change's structure to find the trigger. Agda offers no per-import
   deserialization account (`--profile=serialize` reports only the module's own serialization).
 - **Limits:** In the measured case the cost followed the presence of one extra conjunct in about 46
   telescope types. Its content and transparency did not matter: emptying it cost 47 ms in the wrong
   direction, and sealing it saved 83 ms. The proposed cure (move the fact into one supplier) was
   never built. The figure later fell to about 1.1 s after an unrelated upstream change, so
   re-measure before funding a fix.
+- **Example:** `Examples/A/A8Bad.agda` makes 48 module-level applications of `Kit`, which copy their
+  definitions into its interface; `A8Good.agda` makes the same 48 uses through qualified
+  projections. 0.41 s against 0.29 s, interface 249 KB against 59 KB, and a `Serialization` row of
+  44 ms in the bad module only (2026-10-12). The deserialization trigger of the evidence is not
+  reproduced small.
 - **Evidence:** `Deserialization` 1,156-1,689 ms to 9,664-9,911 ms (7.8x to 8.1x) while the
-  transitive interface closure grew 0.85 %. Reverting the commit gave 1,131 ms. Reverting the
-  component recovered 96 %. (archive: agents-2026-09-05/tasks/LJ-1-204; archive:
-  agents-2026-09-05/tasks/LJ-1-214; archive: agents-2026-09-05/tasks/LJ-1-145; archive:
-  dev/LJ-dispatch-index.md.)
+  transitive interface closure grew 0.85 %. Reverting the change gave 1,131 ms. Reverting the
+  component recovered 96 %.
 
 ### A-9. Time billed to no definition is signatures, meta solving, headers and imports
 
 - **Rule:** Read the unattributed share of a profile as type signatures, occurs checks, module
   headers and instantiation, and import loading, not as noise.
-- **Why:** `--profile=definitions` bills `Typing.CheckLHS` and `Typing.CheckRHS` to definitions
-  (within 0.25 percentage points in three paired runs). `Typing.TypeSig` and `Typing.OccursCheck`
-  are billed to no definition. In Agda 2.8.0 `Miscellaneous` is the empty account and is
-  undocumented.
+- **Why:** `--profile=definitions` bills `Typing.CheckLHS`, `Typing.CheckRHS` and a definition's own
+  type signature to that definition (within 0.25 percentage points in three paired runs).
+  Elaboration that belongs to no definition, such as the types of module parameters, is billed to
+  no definition, and so is `Typing.OccursCheck`. In Agda 2.8.0 `Miscellaneous` is the empty account
+  and is undocumented.
 - **Detect:** `Miscellaneous` at 49 % to 61 % of a definitions profile.
-- **Do:** Read `TypeSig` and `OccursCheck` from `--profile=internal`. Write branch types so fewer
-  metas are created (suggested, not measured).
+- **Do:** Read `TypeSig`, `OccursCheck` and bare `Typing` from `--profile=internal`. Write branch
+  types so fewer metas are created (suggested, not measured).
 - **Limits:** Earlier reports blamed module telescopes and applications for this residue. Module
   applications put only 152 ms into `Typing` at one measured site. In another module, bare `Typing`
-  was billed inside definitions.
+  was billed inside definitions. The evidence below split the residue into `OccursCheck` and
+  `TypeSig` by matching the totals of the two profile kinds. The example shows that a definition's
+  own signature is billed to the definition and that a module parameter's type appears as bare
+  `Typing`, so which signatures made up the `TypeSig` share of that residue is unresolved.
+- **Example:** `Examples/A/A9Bad.agda` puts the conversion of A-4 in the type of a module parameter;
+  `A9Good.agda` puts it in a definition's own type signature. Both do the same work: 2.70 s against
+  2.70 s at depth 18. `--profile=definitions` bills all 2,554 ms of the bad module to
+  `Miscellaneous`, and 2,300 ms of the good module to its definition `inSignature`.
+  `--profile=internal` shows bare `Typing` 2,279 ms in the bad module and `Typing.TypeSig` 2,297 ms
+  in the good one (2026-10-12).
 - **Evidence:** A residue of 17.8 s (spread 2.5 %) was OccursCheck 11.75 s (66 %), TypeSig 5.14 s
   (29 %) and bare Typing 1.2 s. TypeSig was about 4.1 ms per signature (inferred). In another module
-  OccursCheck was 11.9 s, repeatable within 1.48 %. (archive: agents-2026-09-05/tasks/LJ-1-185;
-  archive: pod-2026-09-04/dev/LESSONS.md C-53.)
+  OccursCheck was 11.9 s, repeatable within 1.48 %.
 
 ### A-10. Interfaces are validated by content; loading is a floor
 
@@ -319,19 +396,21 @@ measured directly. Others were inferred from measurements and are marked as such
   interface. Any byte change, including prose in a literate file, invalidates the module and its
   whole reverse-import closure. `touch` does not. Any option change invalidates the module's
   interface. A copied interface with a newer modification time is still validated against the
-  current source and rejected if stale. Interfaces live under `_build/<version>/agda/<path>`, not
-  next to the source.
+  current source and rejected if stale. Interfaces live under `_build/<version>/agda/<path>` below
+  the project root, not next to the source.
 - **Detect:** No `Checking <Module>` line in the output. A run that returns in seconds for a module
   known to take minutes.
 - **Do:** To force a re-check, delete the module's own `.agdai` (Q-8).
 - **Limits:** You cannot fake a warm pre-edit state by swapping an old interface in. Loading warm
   interfaces costs one step for the large closure, then stays flat.
+- **Example:** No separate pair; the runner demonstrates the mechanism on `Examples/A/A1Bad.agda`.
+  Cold: 2.50 s. With `run.sh --warm`: 0.22 s and no `Checking` line. After `touch` on the source,
+  `--warm` still takes 0.22 s, because the content is unchanged. A `--size` run changes one digit,
+  and the next run re-checks the module (2026-10-12).
 - **Evidence:** A swapped interface was rejected and the module re-elaborated for 200 s. Loading a
   warm import closure: first module 399 MB / 1.57 s, the second (which opens the big closure) 636 MB
   / 2.98 s, the next nine flat within 3 MB (2.65-3.01 s). An import-only file costs 0.48 to 3.08 s
-  depending on imports. (archive: agents-2026-09-05/tasks/archive/L3-32-T87; archive:
-  agents-2026-09-05/tasks/LJ-1-619; archive: agents-2026-09-05/tasks/LJ-1-562; archive:
-  agents-2026-09-05/tasks/LJ-1-345.)
+  depending on imports.
 
 ### A-11. Memory is a per-process high-water mark
 
@@ -345,11 +424,16 @@ measured directly. Others were inferred from measurements and are marked as such
   expensive in a heavy one.
 - **Do:** Split heavy content into separate modules or processes (M-15, H-7).
 - **Limits:** Splitting cannot help when one term alone walls, or when the pieces' live data must
-  coexist (a composition).
+  coexist (a composition). How much the live set grows depends on what the earlier definitions
+  leave behind: in the example it grew little.
+- **Example:** `Examples/A/A11Bad.agda` holds three declarations whose positivity checks each
+  normalize a type with 2^18 factors; `A11Good.agda` holds one of them. 5.88 s and 682 MB against
+  2.09 s and 658 MB (2026-10-12). The peak of the process is set by its heaviest declaration, and
+  any lighter definition checked in the same process reports that peak. Across the three heavy
+  declarations the peak grew only 4 %, so the seven-fold growth of the evidence is not reproduced
+  small.
 - **Evidence:** A certification term cost 98.6 MB in a light file and 701.7 MB in a file that
   already held its obligation (7.1x). Three splits inside one file peaked at 2.68, 2.62 and 2.62 GB.
-  (archive: agents-2026-09-05/tasks/LJ-1-545; archive: agents-2026-09-05/tasks/LJ-1-717; archive:
-  agents-2026-09-05/tasks/LJ-1-728.)
 
 ### A-12. Costs concentrate in a few definitions and follow the form, not the mathematics
 
@@ -362,11 +446,14 @@ measured directly. Others were inferred from measurements and are marked as such
 - **Do:** Profile before reading code (Q-1).
 - **Limits:** Some modules are diffuse: the largest definition was 2.6 % and the top ten 12 %. Then
   there is no single lever (Q-4).
-- **Evidence:** 475,710 of 479,311 ms in one two-line definition. Three worst modules carried 79 %
-  of a trunk while the median module cost 0.012 s per obligation. A source project's history
-  recorded a dozen walls cured during construction (more than 10 min to 0.3 s; 2,237 s to 1.5 s; 693
-  s and 13 GB to 2 s; past 30 GB to 7 s). (archive: pod-2026-09-04/dev/LESSONS.md C-50, C-58;
-  archive: pod-2026-09-04/dev/ledger.toml; archive: agents-2026-09-05/tasks/archive/L3-32-T236.)
+- **Example:** `Examples/A/A12Bad.agda` has forty one-line `refl` rows and one two-line definition,
+  `hot`, that compares the two spellings at depth 18; `A12Good.agda` writes `hot` in the form of
+  `A1Good`. 2.57 s against 0.27 s (2026-10-12). `--profile=definitions` bills 2,295 of 2,511 ms
+  (91 %) of the bad module to `hot`.
+- **Evidence:** 475,710 of 479,311 ms in one two-line definition. The three worst modules carried
+  79 % of a development's main line while the median module cost 0.012 s per obligation. A
+  predecessor project's history recorded a dozen walls cured during construction (more than 10 min
+  to 0.3 s; 2,237 s to 1.5 s; 693 s and 13 GB to 2 s; past 30 GB to 7 s).
 
 ---
 
@@ -1099,8 +1186,11 @@ syntactic.
 ## Part 3. Sealing with `opaque`
 
 A seal turns a heavy transparent definition into an atom for every consumer outside its `unfolding`
-blocks. It is the strongest single lever in the archive, and also the most often misapplied one. A
-seal stops consumers from re-walking one body. It does nothing else (S-15).
+blocks. It is the strongest single lever in the source development, and also the most often
+misapplied one. A seal stops consumers from re-walking one body. It does nothing else (S-15). Most
+examples of this part reuse the engine of Part 1: a consumer that meets `full size` where
+`full′ size` is expected pays a conversion over 2^size leaves, and a seal with the right read lemma
+replaces that conversion by a transport along `full≡full′`.
 
 ### S-1. Seal a heavy construction where it is born, with its specification inside the seal
 
@@ -1130,7 +1220,12 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   description checked in 2.3 s sealed and unsealed). Seal only the heavy part: a pairing function
   had to stay transparent because downstream equalities depend on it reducing, and only the
   certificate beside it was sealed. Sealing breaks any module that unfolds the old body; give it a
-  read lemma (S-7). One archived module stopped typechecking after a survivor was sealed.
+  read lemma (S-7). One module stopped typechecking after a survivor was sealed.
+- **Example:** In `Examples/S/S1Bad.agda` the construction `big = full size` is transparent, and
+  three consumers pass a value of type `P big` where `P (full′ size)` is expected. In
+  `S1Good.agda` `big` is sealed together with `big-spec : big ≡ full′ size`, proved at a variable
+  depth, and the consumers transport along it. Depth 18: 7.09 s against 0.25 s (2026-10-12): three
+  conversions against none.
 - **Evidence:** Four numerals and their projections in one block: module application from more than
   600 s to 0.3 s. A heavy operation sealed at birth: 446 s and 250 s cases to 1.0 s and 3 s (moving
   the equation into the same module or using explicit-index helpers had changed nothing). Rank
@@ -1139,10 +1234,8 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   28,769 to 4,640 ms. A shared fiber plus a function family in one block 57,985 to 20,195 ms. A
   transparent separation-built construction in an imported lemma's type: 334.97 s killed to 1.27 s.
   A frame over a library's transparent pair did not check in 3 min; over a sealed pair 2 s.
-  Prophylactic: a 731-line chapter of tower operations at 2.8 s cold where the same class walled
-  past 400 s elsewhere. (archive: pod-2026-09-04/dev/LESSONS.md P-c, R-29, R-38, D-25; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T97; archive: agents-2026-09-05/tasks/archive/L3-32-T121;
-  archive: agents-2026-09-05/tasks/LJ-1-122; archive: src/2026-08-07-arm-a source comments.)
+  Prophylactic: a 731-line module of tower operations at 2.8 s cold where the same class walled
+  past 400 s elsewhere.
 
 ### S-2. Seal the certificate and the values that reach a big type family, not only the carrier
 
@@ -1160,11 +1253,14 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   instead of the travelling certificate did nothing. Necessary but not always sufficient: in one
   case more than 10 min remained until the statement also moved to variables (C-9). Consumers that
   need the certificate to compute need read lemmas.
+- **Example:** In `Examples/S/S2Bad.agda` an element is the pair of a small index and the heavy
+  component `full size`, and only the index is sealed; three consumers read the component where
+  `full′ size` is expected. In `S2Good.agda` the whole pair is sealed with one projection equation.
+  Depth 18: 7.12 s against 0.24 s (2026-10-12). The bad module costs what the unsealed `S1Bad`
+  costs: sealing the small part bought nothing.
 - **Evidence:** 77 s to 1.6 s; pair unsealed 178 s, sealed 2.0 s; four elements more than 400 s to
   3.5 s; a module that did not finish in 10 min checked in 1.4 s, later 259 ms (at least 2,300x); a
   stage function sealed 5 min to 1 s; transparent readings about 7-9 s each at a later site.
-  (archive: pod-2026-09-04/dev/LESSONS.md Rule 14, R-29, Rule 2; archive: dev/JOURNAL-archived.md;
-  archive: src/2026-08-09-rud-route source comments.)
 
 ### S-3. Seal built syntax trees that an evaluator will interpret
 
@@ -1185,6 +1281,13 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   statement reads several built formulas, the cost splits unevenly between them: seal and measure
   one at a time, then re-check the earlier seals with the last one in place (S-16). A consumer that
   computes over a larger formula containing the sealed one needs an `unfolding` clause (S-7).
+- **Example:** `Examples/Common/Formula.agda` defines a small object language, its evaluator
+  `⟦_⟧`, the built conjunction `conj n` with 2^n atoms and an independently written `Spec n` with
+  the same normal form. In `Examples/S/S3Bad.agda` the tree `φ₀ = conj size` is transparent, and six
+  consumers read `⟦ φ₀ ⟧ ρ₀` against `Spec size ρ₀` at a concrete environment (three in each
+  direction). In `S3Good.agda` the tree is sealed and `out` and `in′` are proved once at a variable
+  environment. Depth 14: 1.88 s against 0.85 s (2026-10-12): six normalizations of the tree against
+  two.
 - **Evidence:** 376 s unsealed against 3.8 s sealed (99x, no change to the mathematics); more than
   280 s when a tree was hit twelve times by wrappers; readings at constants 160-163 s each against
   2-3.5 s; more than 300 s against 2.7 s. Four formula builders whose satisfaction consumers
@@ -1196,10 +1299,6 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   per-module sums fell by 2.78 s, 3.44 s and 14.44 s as each seal landed, five hot rows went from
   2.0-4.9 s to 57-162 ms, and the whole tree from about 143 s to about 123 s (one same-session pair
   143.07 s against 121.94 s; three runs with the seals 121.94-124.96 s) for 42 added code lines.
-  (archive: pod-2026-09-04/dev/LESSONS.md P-t; archive: src/2026-08-09-rud-route source comments;
-  archive: src-2026-09-05 source comments; archive: dev/resizing/stage3/reports/perf-baseline.md;
-  archive: dev/resizing/stage3/reports/formula-seals.md; archive: resizing verification logs of
-  2026-10-11.)
 
 ### S-4. Seal the conclusion type of a generic frame, and each description, where it is built
 
@@ -1213,10 +1312,15 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   plain defined constant blocks the runaway; `opaque` is the robust form.
 - **Limits:** On a later binder-free design the same seal made no difference (3.7 s against 3.5 s):
   it cures a mechanism, it is not a default. The same application at variable slots is free.
-- **Evidence:** Instantiation more than 200 s unsealed; whole chapter 7 s sealed. A family build
+- **Example:** In `Examples/S/S4Bad.agda` a frame over a tree `a` concludes
+  `Holds = Fam (mirror (mirror a))`, transparently, and a consumer instantiates it at `full size`
+  and states the result as `Fam (full size)`. At a variable the two types are not even
+  definitionally equal; at the concrete tree they are, and the conversion that shows it normalizes
+  both. In `S4Good.agda` `Holds` is sealed and one reading lemma, proved at a variable `a` by a
+  transport, gives the consumer its statement. Depth 18: 5.38 s against 0.32 s (2026-10-12).
+- **Evidence:** Instantiation more than 200 s unsealed; whole module 7 s sealed. A family build
   past 400 s; with the parameter remedy alone 376 s, plus sealing 3.79 s (99x). Descriptions read at
-  constants 163 s and 160 s against 3.5 s for the whole module. (archive:
-  pod-2026-09-04/dev/LESSONS.md R-21, P-i [B]; archive: dev/JOURNAL-archived.md.)
+  constants 163 s and 160 s against 3.5 s for the whole module.
 
 ### S-5. Seal anything defined by well-founded recursion or search, and export its computation law
 
@@ -1246,14 +1350,18 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   against 0.16 s/line) remained at a seal boundary crossed by membership-heavy union steps. Sealing
   a recursive function whose theory is its own defining equations breaks consumers that compute it
   at literals.
+- **Example:** In `Examples/S/S5Bad.agda` a function `f : ℕ → Tree` is defined by the cubical
+  library's `WFI.induction` over `<-wellfounded`, transparently, and a consumer proves
+  `f size ≡ full size` by `refl`, which re-runs the recursion through the accessibility proofs at
+  every node. In `S5Good.agda` `f` is sealed together with its computation law (the library's
+  `induction-compute`), and an induction at a variable argument proves `f n ≡ full n`. Size 12:
+  4.01 s and 240 MB against 0.38 s and 196 MB (2026-10-12).
 - **Evidence:** A transparent well-order plus one read lemma: 99.78 s to 9.31 s (one theorem had
   carried 83 s); a 108-line block 100.50 s to 9.16 s for 7 added lines; a least-element construction
   over an opaque order 100.64 s to 1.14 s (88x; 5 runs 1.10-1.17 s); another file 112.98 s to 14.03
   s for four lines. All five projections sealed: wall to 1.64 s. 16-17 s and 87 s per lemma
-  unsealed. Chapters built this way: 0.99 s cold, 45.6 s cold for a large one, 58 s cold for a
-  collapse with consumers about 1 s. (archive: agents-2026-09-05/tasks/LJ-1-282;
-  agents-2026-09-05/tasks/LJ-1-236; LJ-1-278; LJ-1-398; LJ-1-437; archive:
-  agents-2026-09-05/tasks/archive/G1G6; archive: src-2026-09-05 source comments.)
+  unsealed. Modules built this way: 0.99 s cold, 45.6 s cold for a large one, 58 s cold for a
+  collapse with consumers about 1 s.
 
 ### S-6. State a read lemma at the form its consumers rewrite with
 
@@ -1279,11 +1387,14 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   when every consumer writes against the body. No correctness gate catches a wrong-form read lemma;
   only a timing gate does (T-13). The residue is the once-payment (S-14). Note that 95 % was the
   share of time IN the family, 79 % the share removed; confusing them once set a wrong threshold.
+- **Example:** In `Examples/S/S6Bad.agda` the sealed `γ` has the read lemma
+  `γ-compute : γ n ≡ full n`, and three consumers that need `full′ size` transport along it and
+  leave the checker to convert `full size` into `full′ size`. In `S6Good.agda` the read lemma ends
+  at `full′ n`, absorbing `full≡full′` at a variable; the consumers are unchanged. Depth 18: 7.15 s
+  against 0.24 s (2026-10-12).
 - **Evidence:** Six lines: 939-966 s to 199 s (966,562 to 199,484 ms in place; 939 to 170 s in
   scratch), 767 s off every cold check, no consumer edited. Consumers 265.4 s to 21 ms, 159.6 s to
   20 ms, 105.8 s to 60 ms, 90.1 s to 10 ms; the two sealed lemmas then carried 94.9 + 54.6 s.
-  (archive: pod-2026-09-04/dev/LESSONS.md P-k; archive: agents-2026-09-05/tasks/archive/L3-32-T86;
-  L3-32-T87; L3-32-T93; L3-32-T219.)
 
 ### S-7. Design the read interface of a seal: both directions, one unfolding site, price by insiders
 
@@ -1307,6 +1418,11 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   a read is an interface choice; a consumer needing the reverse must ask for it. A consumer that
   projects a component of the sealed object directly (`h .fst`) stops checking when the seal lands;
   route it through the out lemma.
+- **Example:** In `Examples/S/S7Bad.agda` the sealed tree of S-3 exports only `out`, and three
+  consumers that must assemble `⟦ φ₀ ⟧ ρ₀` each open the seal in their own `unfolding` block. In
+  `S7Good.agda` the seal exports `out` and `in′`, proved in one block at a variable environment, and
+  the consumers apply `in′`. Depth 14: 1.37 s against 0.85 s (2026-10-12): three normalizations of
+  the tree against two.
 - **Evidence:** Five reverse cells walled, all closed by adding write lemmas. Of five modules naming
   a sealed formula, three needed no `unfolding`; the one unfolding block went 8,057 to 7,861 ms (no
   extra cost); the diagnosed site 9,833 to 1,306 ms; its 77-definition family 35.9 to 23.7 s; two
@@ -1317,10 +1433,7 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   passed the satisfaction on needed no edit. One module computed a syntactic-class certificate and
   a constant count by `refl` over a large formula containing two of the builders; its first staged
   check failed with the certificate stuck on a sealed builder, and naming both in its existing
-  `unfolding` clause fixed it at no measurable cost (+0.06 s, -0.02 s). (archive:
-  pod-2026-09-04/dev/LESSONS.md R-36, P-y, D-27; archive: agents-2026-09-05/tasks/LJ-1-145;
-  LJ-1-147; LJ-1-420; archive: src/2026-08-09-rud-route source comments; archive:
-  dev/resizing/stage3/reports/formula-seals.md.)
+  `unfolding` clause fixed it at no measurable cost (+0.06 s, -0.02 s).
 
 ### S-8. Invoke an expensive transparent operation once, through a sealed equation upstream
 
@@ -1339,13 +1452,15 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   types. Count the operation's own home-module sites too.
 - **Limits:** The once-payment remains (S-14). Sealing at a consumer alias did nothing at one site
   (12 ms to 10 ms) because the alias was not the repeated invocation.
+- **Example:** In `Examples/S/S8Bad.agda` four consumers each pay the conversion between the two
+  spellings inside their own sealed alias. In `S8Good.agda` one sealed equation pays it once and the
+  four consumers transport along it. Depth 18: 9.45 s against 2.53 s (2026-10-12). The good module
+  still pays one conversion: that is the once-payment.
 - **Evidence:** An imported invocation 25.7 s of a 33.6 s file even at variables (a sibling 64 ms);
   alias sealed 25.5 s before, 25.4 s after. One upstream equation: a module 174.7 s to 89.3 s (-48.9
   %) for +1.4 s upstream; a two-module pair 202.2 s to 118.2 s (sealing only in the later module
   would have left about 144 s). About 26 s per use against 64 ms. Terminal exports sealed: 662 s to
-  153 s (imported from an antecedent project, not re-measured). (archive:
-  pod-2026-09-04/dev/LESSONS.md R-38, P-i [B']; archive: agents-2026-09-05/tasks/archive/R5A;
-  archive: agents-2026-09-05/tasks/archive/POLISH2.)
+  153 s (imported from a predecessor project, not re-measured).
 
 ### S-9. Expose at most one layer of an iterated heavy operation in any conversion, including in types
 
@@ -1358,9 +1473,14 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   opened only in the one block that needs the layers. Unfolding blocks work across an import
   boundary.
 - **Limits:** Void where the layers were not the cost (S-15). State the rule after a profile.
+- **Example:** In `Examples/S/S9Bad.agda` four transparent layers of `grow t = node t t` surround
+  the spelling mismatch of A-1 at depth 14, in a module hypothesis and in the consumer's type;
+  unfolding them makes 2^4 = 16 copies of the inner comparison. In `S9Good.agda` `grow` is sealed,
+  so the conversion compares the stuck layers argument by argument and meets the inner comparison
+  once. 2.54 s against 0.40 s (2026-10-12); above the 0.23 s of loading, the bad module pays about
+  15 times what the good one pays.
 - **Evidence:** One to four exposed layers in a hypothesis type: 44.2 s to 90.1 s; an 18-line
-  per-layer seal restored 43.9 s. (archive: agents-2026-09-05/tasks/archive/G3G4G5; archive:
-  pod-2026-09-04/dev/LESSONS.md P-i [B]; archive: src/2026-08-09-rud-route source comments.)
+  per-layer seal restored 43.9 s.
 
 ### S-10. Use a seal as the normalization barrier instead of a stuck case split
 
@@ -1372,9 +1492,12 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
 - **Do:** Remove the branch and seal the definition.
 - **Limits:** Do not take the stuck decision as a reason to keep classical case splits in data
   (C-23).
+- **Example:** In `Examples/S/S10Bad.agda` a definition splits on a decision supplied as a module
+  parameter, with the same tree in both branches, and its specification needs the same split. In
+  `S10Good.agda` a seal is the barrier. 0.33 s against 0.24 s (2026-10-12); the cost of the source
+  development is not reproduced small, and the example shows the two forms.
 - **Evidence:** One-line opaque definition 3 s, same as the two-branch version. A seal was a faster
-  barrier than a stuck guard: 3.1 s to 1.7 s. (archive: src/2026-08-09-rud-route source comments;
-  archive: dev/JOURNAL-archived.md.)
+  barrier than a stuck guard: 3.1 s to 1.7 s.
 
 ### S-11. Keep syntax-directed recursion transparent; seal the heavy values it touches
 
@@ -1385,8 +1508,12 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
 - **Do:** Leave the walk transparent; seal built trees under an evaluator only when consumers do not
   need their structure (S-3).
 - **Limits:** Qualitative.
+- **Example:** In `Examples/S/S11Bad.agda` a count of atoms over the formula syntax is sealed, so a
+  consumer needs two exported equations and a two-line proof to compute it on a three-atom formula.
+  In `S11Good.agda` the count is transparent and the consumer proves the same fact by `refl`. 0.25 s
+  against 0.24 s (2026-10-12); the difference is in lines and interface, not in time.
 - **Evidence:** Dropped certificates recovered from outside in 78 lines because the walk was
-  transparent. (archive: pod-2026-09-04/dev/LESSONS.md D-23.)
+  transparent.
 
 ### S-12. Know the layout mechanics of `opaque` blocks
 
@@ -1404,12 +1531,17 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   restore-and-recheck after editing a sealed chain.
 - **Limits:** A module application placed inside an `opaque` block yields transparent definitions
   while opaque arguments stay sealed (probe). A sealed region kept its seal when its shape block
-  moved into a shared parameterized module (4.73 s to 4.20-4.24 s).
+  moved into a shared parameterized module (4.73 s to 4.20-4.24 s). A probe with an `opaque` block
+  indented inside `module _ where` exported its names, so the layout condition behind the
+  non-exporting block is narrower than indentation alone.
+- **Example:** `Examples/S/S12Bad.agda` is an expected failure: a `where` local without a type inside
+  an `opaque` block. Agda 2.8.0 warns `MissingTypeSignatureForOpaque` and fails with
+  `UnsolvedConstraints` and `UnsolvedMetaVariables` (exit 42, 0.24 s). `S12Good.agda` gives the
+  local its type: 0.23 s (2026-10-12). At this size the omission fails fast; the meta storm of the
+  evidence is not reproduced small.
 - **Evidence:** One dropped signature: 2 s to more than 600 s (killed), back to 2 s when restored;
   bisected in four minutes by staged scripted edits. Moving a seal to column 0 exported all three
-  names. (archive: pod-2026-09-04/dev/LESSONS.md I-3; archive:
-  agents-2026-09-05/tasks/archive/L3-32-T124; archive: agents-2026-09-05/tasks/archive/POLISH-R;
-  archive: agents-2026-09-05/tasks/archive/R2C.)
+  names.
 
 ### S-13. Opaque definitions are generative, and `unfolding` reaches only its own block
 
@@ -1430,11 +1562,14 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   consumers; keep the RHS names outside or inline. Sealing a family breaks definitional equations
   like `F i a b ≡ Fᵢ a b`. Re-deriving lemmas inside a conversion-critical sealed chain changes
   definitional behaviour.
+- **Example:** `Examples/S/S13Bad.agda` is an expected failure: two sealed copies with the same body,
+  compared by `refl`, fail with `UnequalTerms` (`copy₁ != copy₂ of type Tree`, exit 42).
+  `S13Good.agda` reuses one sealed name, and joins the two copies inside one block that unfolds
+  both: 0.23 s (2026-10-12).
 - **Evidence:** One `unfolding` clause joining two sealed copies: heap-safe at 1.53 s and 420 MB
   (unfolding them separately had been an 8 GB event). Rows moved inside the block: a counter
   normalized to 4,447 in 2.0 s / 523 MB. Re-derived projections inside a sealed chain: more than 15
-  min against about 1 s. (archive: agents-2026-09-05/tasks/LJ-1-714; LJ-1-531; LJ-1-521; archive:
-  pod-2026-09-04/dev/pod/audit-2026-08-20.md; archive: agents-2026-09-05/tasks/archive/R2C.)
+  min against about 1 s.
 
 ### S-14. Sealing buys the repeats, never the once: recognize a payable floor
 
@@ -1445,20 +1580,22 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   relate a stage to its body at least once. Decodes at a concrete carrier are the content itself.
 - **Detect:** After every cure, one or two named definitions still dominate while consumers of the
   sealed result pay 10-15 ms per site. A seal leaves the module's time unchanged.
-- **Do:** Bound the ceiling with a gut test (Q-6). If no repeat remains, stop. The measured removals
+- **Do:** Bound the ceiling with a gut test (Q-6). If no repeat is left, stop. The measured removals
   are deletion (M-14), a generic frame instead of concrete content (M-13), or a different
   mathematical shape (build a fiber at a variable rather than at a transparent built order).
 - **Limits:** A definition that downstream code destructures cannot be postulated, so its cost stays
   inside the floor. Moving once-paid cost elsewhere regressed (seal +1.61 s, shared frames +17.23 s,
   alias +3.29 s). The repeats a seal buys can disappear for another reason: a seal whose repeats
   came only from a spelling mismatch stopped paying once the mismatch was removed (S-16).
+- **Example:** In `Examples/S/S14Bad.agda` a sealed equation is proved by `refl` at depth 18 and is
+  used once. In `S14Good.agda` the fact is obtained from the lemma at a variable depth, with no seal.
+  2.52 s against 0.23 s (2026-10-12). The sealed bad module costs what the unsealed `A1Bad` costs
+  (2.50 s): the seal bought nothing, and changing how the fact is obtained removed the cost.
 - **Evidence:** A seal plateau at 199 s (14x a benchmark) after 939 s; the floor 149.5 s, later 78.8
   s (155.8 s before a rebuild). Gutting the once-pair took a module 238.6 s to 42.9 s. Seal neutral
   202.7 against 201.9 s. Sealing a built order type changed nothing (20.23 s, "no effect" warning),
   while building the fiber at a variable gave 19.27 s to 1.31 s. Sealing a heavy tail made an
-  out-of-memory file fit 8 GB but take about 28 min cold (was about 10). (archive:
-  pod-2026-09-04/dev/LESSONS.md P-l; archive: agents-2026-09-05/tasks/archive/L3-32-T121;
-  L3-32-T243; LJ-1-47; LJ-1-63; L3-32-T47.)
+  out-of-memory file fit 8 GB but take about 28 min cold (was about 10).
 
 ### S-15. Know what sealing cannot fix, and diagnose before you seal
 
@@ -1486,6 +1623,11 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   (Q-7). Seals are cheap to add later (one landed in 18 lines, 14 of them comments).
 - **Limits:** Seals that are not load-bearing are harmless for time but hide the real cause. Sealing
   shared upstream code can make a ratio metric worse (Q-18).
+- **Example:** Case 11. In `Examples/S/S15Bad.agda` a sealed lemma with domain `P (full′ size)` is
+  applied to an argument of type `P (full size)`; the seal does not stop the conversion of the
+  argument's type. In `S15Good.agda` the lemma is not sealed and the argument is transported along
+  `full≡full′`. Depth 18: 2.51 s against 0.24 s (2026-10-12). `S14Bad` shows case 1 in the same
+  way.
 - **Evidence:** Case 1: 247.60 s sealed against 254.22-270.53 s unsealed (inside a 6.4 % spread); a
   level alias in a one-use `where` 481.28 against 482.20 s. Case 2: 83 ms of an 8,236 ms term. Case
   3: the profiler charged 462,830 ms (99.25 %) to the read lemma the seal required. Case 4: six
@@ -1495,9 +1637,7 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   53.2 s; 28.8 s to 28.2 s. Removing every seal from a probe left it green (1.62-1.67 s against 1.73
   s). Twelve seals in one module bought the worst rate in its set. Sealing two inputs of a 199 s
   term: 202.45 s to 178.45 s; a path spelling was the cure (P-3). A seal transplanted to a new site:
-  x8 against x11 at the original. (archive: agents-2026-09-05/tasks/LJ-1-283; LJ-1-152; LJ-1-209;
-  LJ-1-287; LJ-1-656; LJ-1-521; LJ-1-154; LJ-1-214; LJ-1-581; LJ-1-662; archive:
-  dev/JOURNAL-archived.md.)
+  x8 against x11 at the original.
 
 ### S-16. Re-evaluate seals after a structural change, and remove one that no longer pays
 
@@ -1521,15 +1661,18 @@ seal stops consumers from re-walking one body. It does nothing else (S-15).
   (+3.7 %) in both run orders. Whether to keep every consistent sign is a judgment; keep the sealed
   version so that the removal stays a one-file revert. Re-checking can also confirm a seal: two
   earlier seals still paid after a later seal on a neighbouring formula.
+- **Example:** In `Examples/S/S16Bad.agda` a seal and its read lemma remain although every consumer
+  already states its fact at the body's own spelling, `full size`; `S16Good.agda` removes the seal,
+  and each conversion unfolds `big` once and then matches syntactically. 0.24 s against 0.25 s
+  (2026-10-12): flat, so by this rule the seal goes. Compare `S1Bad`, where the consumers need the
+  other spelling and the seal pays.
 - **Evidence:** After 56 per-module applications of a satisfaction relation were replaced by one
   shared spelling, one of four formula seals measured 18.22 s sealed against 18.25 s unsealed over
   seven modules (18.22 s against 18.31 s on the landed source) and was removed. On the earlier tree
   the same seal had taken its worst consumer from 38.5 s to 10.9 s. The other three still prevented
   4.8 s, 4.8 s and 10.7 s of evaluation inside single statements and stayed. In the next round,
   removing each of the first two of three new seals on the final tree cost +2.71 s and +3.53 s, so
-  both stayed. (archive: dev/resizing/stage3/reports/perf-baseline.md; archive:
-  dev/resizing/stage3/reports/shared-satisfaction.md; archive:
-  dev/resizing/stage3/reports/formula-seals.md.)
+  both stayed.
 
 ---
 

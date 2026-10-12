@@ -1,0 +1,3 @@
+name: cubical-agda-performance-examples
+include: .
+depend: cubical
