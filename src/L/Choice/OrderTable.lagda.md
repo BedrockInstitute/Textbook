@@ -76,7 +76,7 @@ A class of the model is a predicate on `S`{.Agda} valued in null propositions, a
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 

@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-This chapter proves that the structure `𝒮ᵥ`{.Agda} on the cumulative hierarchy is a model of Zermelo-Fraenkel set theory under the two assumptions of the book, null resizing and Ω♯-resizing, `V⊨ZF`{.Agda}, and records, axiom by axiom, which part of the assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, separation by small conditions and by `Δ₀`{.Agda} formulas uses the small truth values of membership and equality, and replacement reads its set through a mere presentation. The lift `liftV`{.Agda} adds union and power set from Ω♯-resizing and separation for all formulas from null resizing, and `V⊨ZF`{.Agda} assembles the two. The presentation theorem `presentation`{.Agda} shows that Ω♯-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
+This chapter proves that the structure `𝒮ᵥ`{.Agda} on the cumulative hierarchy is a model of Zermelo-Fraenkel set theory under the two assumptions of the book, null resizing and Ω♯-resizing, `V⊨ZF`{.Agda}, and records, axiom by axiom, which part of the assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, separation by `Δ₀`{.Agda} formulas uses the small truth values of membership and equality, and replacement reads its set through a mere presentation. Separation by small conditions holds as well, as a theorem beside the weak model. The lift `liftV`{.Agda} adds union and power set from Ω♯-resizing and separation for all formulas from null resizing, and `V⊨ZF`{.Agda} assembles the two. The presentation theorem `presentation`{.Agda} shows that Ω♯-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-本章证明累积层级上的结构 `𝒮ᵥ`{.Agda} 在本书的两条假设，即零化命题降级与 Ω♯ 降级之下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗了假设的哪一部分。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自[层级]{.term-ref #hierarchy}本身，空集、配对与数码由显式的索引类型给出，按小条件与按 `Δ₀`{.Agda} 公式的分离使用成员关系与等词的小真值，替换则经由一个单纯的呈现读出它的集合。提升 `liftV`{.Agda} 由 Ω♯ 降级添加并与幂集，由零化命题降级添加对所有公式的分离，`V⊨ZF`{.Agda} 把两者合成。呈现定理 `presentation`{.Agda} 说明，Ω♯ 降级恰好就是「每个集合都有小的成员类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
+本章证明累积层级上的结构 `𝒮ᵥ`{.Agda} 在本书的两条假设，即零化命题降级与 Ω♯ 降级之下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗了假设的哪一部分。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自[层级]{.term-ref #hierarchy}本身，空集、配对与数码由显式的索引类型给出，按 `Δ₀`{.Agda} 公式的分离使用成员关系与等词的小真值，替换则经由一个单纯的呈现读出它的集合。按小条件的分离也成立，它是弱模型之外的一条定理。提升 `liftV`{.Agda} 由 Ω♯ 降级添加并与幂集，由零化命题降级添加对所有公式的分离，`V⊨ZF`{.Agda} 把两者合成。呈现定理 `presentation`{.Agda} 说明，Ω♯ 降级恰好就是「每个集合都有小的成员类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
-本章は累積階層上の構造 `𝒮ᵥ`{.Agda} が本書の二つの仮定、すなわち零化命題リサイズと Ω♯ リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理が仮定のどの部分を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、小さな条件と `Δ₀`{.Agda} の論理式による分出は帰属関係と等号の小さな真理値を使い、置換は単なる提示を通してその集合を読む。持ち上げ `liftV`{.Agda} は、Ω♯ リサイズから和集合と冪集合を、零化命題リサイズからすべての論理式による分出を加え、`V⊨ZF`{.Agda} が両者を組み上げる。提示定理 `presentation`{.Agda} は、Ω♯ リサイズが、すべての集合が小さな成員の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
+本章は累積階層上の構造 `𝒮ᵥ`{.Agda} が本書の二つの仮定、すなわち零化命題リサイズと Ω♯ リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理が仮定のどの部分を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、`Δ₀`{.Agda} の論理式による分出は帰属関係と等号の小さな真理値を使い、置換は単なる提示を通してその集合を読む。小さな条件による分出も、弱いモデルとは別の定理として成り立つ。持ち上げ `liftV`{.Agda} は、Ω♯ リサイズから和集合と冪集合を、零化命題リサイズからすべての論理式による分出を加え、`V⊨ZF`{.Agda} が両者を組み上げる。提示定理 `presentation`{.Agda} は、Ω♯ リサイズが、すべての集合が小さな成員の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
 
 ```agda
@@ -34,7 +34,7 @@ open import Base.DoubleNegationSheaf
 open import Base.Resizing using ( NullResizing; Ω♯Resizing )
 open import Base.InternalLEM
   using ( hasSize; isEssSmall; isPropHasSize; nullHasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small; ¬¬→∥∥♯₀ )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafExtracts; module TruthView )
 open import FOL.Syntax using ( Formula; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
 import FOL.Semantics
@@ -78,16 +78,16 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The axioms are stated once each, as named types, in `FOL.ZFModel`{.Agda}, and the records that collect them are taken at the structure `𝒮ᵥ`{.Agda}. The type `SetOf Q`{.Agda} collects the sets whose members are exactly the elements satisfying a condition `Q`{.Agda}, and `setOf-unique`{.Agda} shows that such a set is unique once extensionality holds. The record `isZFModel`{.Agda} lists the axioms of ZF. The record `isZF₀Model`{.Agda} lists those that need no assumption, `ZFLift`{.Agda} lists the others, and `assemble`{.Agda} joins the two; all three use the same named axioms. A lemma below that proves one axiom states it by its name, for example `pairZ : Pairing`{.Agda}.
+The axioms are stated once each, as named types, in `FOL.ZFModel`{.Agda}, and the records that collect them are taken at the structure `𝒮ᵥ`{.Agda}, read in the null propositions through `sheafTruth`{.Agda}. The type `SetOf Q`{.Agda} collects the sets whose members are exactly the elements satisfying a condition `Q`{.Agda}, and `setOf-unique`{.Agda} shows that such a set is unique once extensionality holds. The record `isZFModel`{.Agda} lists the axioms of ZF. The record `isZF₀Model`{.Agda} lists those that need no assumption, `ZFLift`{.Agda} lists the others, and `assemble`{.Agda} joins the two; all three use the same named axioms. A lemma below that proves one axiom states it by its name, for example `pairZ : Pairing`{.Agda}.
 <!--zh-->
-公理在 `FOL.ZFModel`{.Agda} 中各自只陈述一次，写成具名类型；汇集它们的 record 在结构 `𝒮ᵥ`{.Agda} 处取用。类型 `SetOf Q`{.Agda} 收集其成员恰是满足条件 `Q`{.Agda} 的元素的那些集合，`setOf-unique`{.Agda} 说明只要外延性成立，这样的集合是唯一的。record `isZFModel`{.Agda} 列出 ZF 的公理；`isZF₀Model`{.Agda} 列出不需要假设的那些，`ZFLift`{.Agda} 列出其余的，`assemble`{.Agda} 把两者合成；三者用的是同样的具名公理。下面证明某一条公理的引理用该公理的名字陈述，例如 `pairZ : Pairing`{.Agda}。
+公理在 `FOL.ZFModel`{.Agda} 中各自只陈述一次，写成具名类型；汇集它们的 record 在结构 `𝒮ᵥ`{.Agda} 处取用，并经 `sheafTruth`{.Agda} 以零化命题来读。类型 `SetOf Q`{.Agda} 收集其成员恰是满足条件 `Q`{.Agda} 的元素的那些集合，`setOf-unique`{.Agda} 说明只要外延性成立，这样的集合是唯一的。record `isZFModel`{.Agda} 列出 ZF 的公理；`isZF₀Model`{.Agda} 列出不需要假设的那些，`ZFLift`{.Agda} 列出其余的，`assemble`{.Agda} 把两者合成；三者用的是同样的具名公理。下面证明某一条公理的引理用该公理的名字陈述，例如 `pairZ : Pairing`{.Agda}。
 <!--ja-->
-公理は `FOL.ZFModel`{.Agda} で名前つきの型として一度ずつ述べられ、それらを集める record をここでは構造 `𝒮ᵥ`{.Agda} でとる。型 `SetOf Q`{.Agda} は、成員がちょうど条件 `Q`{.Agda} を満たす要素であるような集合を集め、`setOf-unique`{.Agda} は外延性が成り立てばそのような集合が一意であることを示す。record `isZFModel`{.Agda} は ZF の公理を並べ、`isZF₀Model`{.Agda} は仮定を要しない公理を、`ZFLift`{.Agda} は残りを並べ、`assemble`{.Agda} が両者を組み上げる。三つとも同じ名前つきの公理を使う。以下で一つの公理を証明する補題は、その公理を名前で述べる。たとえば `pairZ : Pairing`{.Agda} である。
+公理は `FOL.ZFModel`{.Agda} で名前つきの型として一度ずつ述べられ、それらを集める record をここでは構造 `𝒮ᵥ`{.Agda} でとり、`sheafTruth`{.Agda} を通して零化命題で読む。型 `SetOf Q`{.Agda} は、成員がちょうど条件 `Q`{.Agda} を満たす要素であるような集合を集め、`setOf-unique`{.Agda} は外延性が成り立てばそのような集合が一意であることを示す。record `isZFModel`{.Agda} は ZF の公理を並べ、`isZF₀Model`{.Agda} は仮定を要しない公理を、`ZFLift`{.Agda} は残りを並べ、`assemble`{.Agda} が両者を組み上げる。三つとも同じ名前つきの公理を使う。以下で一つの公理を証明する補題は、その公理を名前で述べる。たとえば `pairZ : Pairing`{.Agda} である。
 <!--/-->
 
 ```agda
-module Model = FOL.ZFModel 𝒮ᵥ
-open Model using ( SetOf; setOf-unique; isZFModel; isZF₀Model; ZFLift; assemble
+module Model = FOL.ZFModel 𝒮ᵥ sheafTruth
+open Model using ( SetOf; setOf-unique; isZFModel; isZF₀Model; ZFLift; assemble; replacement-from-data
                   ; EmptySet; Pairing; Union; Separation; SeparationΔ₀; PowerSet; NumeralZero; Infinity )
 ```
 
@@ -361,11 +361,11 @@ infinityZ = realize _ ω
 ```
 
 <!--en-->
-Separation by a condition valued in the small truth values `Ω♯ ℓ`{.Agda} is `separate₀`{.Agda} of the hierarchy chapter.
+**Theorem** (`separationZ₀`{.Agda}) Separation by a condition valued in the small truth values `Ω♯ ℓ`{.Agda}, read in `Ω♯⁺ ℓ`{.Agda} through `↑⁺`{.Agda}, holds with no assumption. The separated set is `separate₀`{.Agda} of the hierarchy chapter. The theorem is not a field of the weak model: the axioms of `FOL.ZFModel`{.Agda} are stated for any truth values, and a small condition is a notion of the sheaf reading alone.
 <!--zh-->
-按取值于小真值 `Ω♯ ℓ`{.Agda} 的条件分离，就是[层级]{.term-ref #hierarchy}一章的 `separate₀`{.Agda}。
+**定理** (`separationZ₀`{.Agda}) 按取值于小真值 `Ω♯ ℓ`{.Agda} 的条件分离 (经 `↑⁺`{.Agda} 读作 `Ω♯⁺ ℓ`{.Agda} 中的真值) 无需任何假设即成立。分离所得的集合就是[层级]{.term-ref #hierarchy}一章的 `separate₀`{.Agda}。这条定理不是弱模型的字段：`FOL.ZFModel`{.Agda} 的公理对任意真值陈述，而小条件只是层读法中的概念。
 <!--ja-->
-小さな真理値 `Ω♯ ℓ`{.Agda} に値をとる条件による分出は、階層の章の `separate₀`{.Agda} である。
+**定理** (`separationZ₀`{.Agda}) 小さな真理値 `Ω♯ ℓ`{.Agda} に値をとる条件 (`↑⁺`{.Agda} を通して `Ω♯⁺ ℓ`{.Agda} の真理値として読む) による分出は、仮定なしに成り立つ。分出された集合は階層の章の `separate₀`{.Agda} である。この定理は弱いモデルのフィールドではない。`FOL.ZFModel`{.Agda} の公理は任意の真理値について述べられており、小さな条件は層の読み方だけの概念だからである。
 <!--/-->
 
 ```agda
@@ -922,18 +922,17 @@ V⊨ZF₀ = record
 ```
 
 <!--en-->
-The fields for pairing, the two restricted forms of separation and replacement are the lemmas `pairZ`{.Agda}, `separationZ₀`{.Agda}, `separationΔ₀`{.Agda} and `replacementZ`{.Agda}. Replacement takes its arguments in the order of the record.
+The fields for pairing, separation by `Δ₀`{.Agda} formulas and replacement are the lemmas `pairZ`{.Agda}, `separationΔ₀`{.Agda} and `replacementZ`{.Agda}. The axiom of replacement states its hypothesis in the truth values: every member of `a`{.Agda} has exactly one image. The lemma `replacementZ`{.Agda} takes the images as data, and `replacement-from-data`{.Agda} passes from the one to the other, because `V♯`{.Agda} is a [sheaf]{.term-ref #sheaf} and its sheaf reading extracts unique witnesses (`sheafExtracts`{.Agda}). Equality in `V♯`{.Agda} is read by paths, so equality in the truth values is already a path.
 <!--zh-->
-配对、两种受限形式的分离与替换的字段，依次是引理 `pairZ`{.Agda}、`separationZ₀`{.Agda}、`separationΔ₀`{.Agda} 与 `replacementZ`{.Agda}。替换按 record 的顺序接收参数。
+配对、按 `Δ₀`{.Agda} 公式的分离与替换的字段，依次是引理 `pairZ`{.Agda}、`separationΔ₀`{.Agda} 与 `replacementZ`{.Agda}。替换公理在真值中陈述它的前提：`a`{.Agda} 的每个成员恰有一个像。引理 `replacementZ`{.Agda} 把这些像作为数据接收，`replacement-from-data`{.Agda} 完成从前者到后者的过渡，因为 `V♯`{.Agda} 是[层]{.term-ref #sheaf}，它的层读法能提取唯一的见证 (`sheafExtracts`{.Agda})。`V♯`{.Agda} 中的相等就是路径，所以真值中的相等已经是路径。
 <!--ja-->
-対、二つの制限された形の分出、置換のフィールドは、補題 `pairZ`{.Agda}、`separationZ₀`{.Agda}、`separationΔ₀`{.Agda}、`replacementZ`{.Agda} である。置換は record の順に引数を受け取る。
+対、`Δ₀`{.Agda} の論理式による分出、置換のフィールドは、補題 `pairZ`{.Agda}、`separationΔ₀`{.Agda}、`replacementZ`{.Agda} である。置換公理は仮定を真理値で述べる。`a`{.Agda} の各成員がちょうど一つの像をもつ、という仮定である。補題 `replacementZ`{.Agda} は像をデータとして受け取り、`replacement-from-data`{.Agda} が前者から後者へ移る。`V♯`{.Agda} は[層]{.term-ref #sheaf}であり、その層の読み方は一意な証人を取り出せるからである (`sheafExtracts`{.Agda})。`V♯`{.Agda} での相等はパスなので、真理値での相等はすでにパスである。
 <!--/-->
 
 ```agda
   ; hasPair         = pairZ
-  ; hasSeparation₀  = separationZ₀
   ; hasSeparationΔ₀ = separationΔ₀
-  ; hasReplacement  = λ a φ → replacementZ φ a
+  ; hasReplacement  = replacement-from-data (sheafExtracts isSheafV♯) (λ p → p) (λ a φ → replacementZ φ a)
 ```
 
 <!--en-->
@@ -1037,13 +1036,15 @@ The ledger of the theorem, read off the two records:
 | foundation | none | `foundationV`{.Agda} |
 | empty set | none | `emptyZ`{.Agda} |
 | pairing | none | `pairZ`{.Agda} |
-| separation by small conditions and `Δ₀`{.Agda} formulas | none | `separationZ₀`{.Agda}, `separationΔ₀`{.Agda} |
+| separation by `Δ₀`{.Agda} formulas | none | `separationΔ₀`{.Agda} |
 | replacement | none | `replacementZ`{.Agda} |
 | infinity | none | `infinityZ`{.Agda} |
 | union | Ω♯-resizing | `Lift₀.unionZ`{.Agda} |
 | power set | Ω♯-resizing | `Lift₀.powerZ`{.Agda} |
 | separation for every formula | null resizing | `separationNullResizing`{.Agda} |
 : Which of the two assumptions each axiom of ZF consumes in the cumulative hierarchy
+
+Separation by small conditions, `separationZ₀`{.Agda}, consumes nothing either. It is a theorem beside the two records rather than a row of the ledger, because the records state their axioms for any truth values.
 <!--zh-->
 从两个 record 读出的该定理的账目：
 
@@ -1053,13 +1054,15 @@ The ledger of the theorem, read off the two records:
 | 基础 | 无 | `foundationV`{.Agda} |
 | 空集 | 无 | `emptyZ`{.Agda} |
 | 配对 | 无 | `pairZ`{.Agda} |
-| 按小条件与 `Δ₀`{.Agda} 公式分离 | 无 | `separationZ₀`{.Agda}、`separationΔ₀`{.Agda} |
+| 按 `Δ₀`{.Agda} 公式分离 | 无 | `separationΔ₀`{.Agda} |
 | 替换 | 无 | `replacementZ`{.Agda} |
 | 无穷 | 无 | `infinityZ`{.Agda} |
 | 并 | Ω♯ 降级 | `Lift₀.unionZ`{.Agda} |
 | 幂集 | Ω♯ 降级 | `Lift₀.powerZ`{.Agda} |
 | 对任意公式分离 | 零化命题降级 | `separationNullResizing`{.Agda} |
 : 在累积层级中，ZF 的每条公理消耗两条假设中的哪一条
+
+按小条件的分离 `separationZ₀`{.Agda} 同样什么也不消耗。它是两个 record 之外的一条定理，而不是账目中的一行，因为 record 对任意真值陈述它们的公理。
 <!--ja-->
 二つの record から読み取れる、この定理の帳簿は次のとおりである。
 
@@ -1069,13 +1072,15 @@ The ledger of the theorem, read off the two records:
 | 基礎 | なし | `foundationV`{.Agda} |
 | 空集合 | なし | `emptyZ`{.Agda} |
 | 対 | なし | `pairZ`{.Agda} |
-| 小さな条件と `Δ₀`{.Agda} の論理式による分出 | なし | `separationZ₀`{.Agda}、`separationΔ₀`{.Agda} |
+| `Δ₀`{.Agda} の論理式による分出 | なし | `separationΔ₀`{.Agda} |
 | 置換 | なし | `replacementZ`{.Agda} |
 | 無限 | なし | `infinityZ`{.Agda} |
 | 和集合 | Ω♯ リサイズ | `Lift₀.unionZ`{.Agda} |
 | 冪集合 | Ω♯ リサイズ | `Lift₀.powerZ`{.Agda} |
 | 任意の論理式による分出 | 零化命題リサイズ | `separationNullResizing`{.Agda} |
 : 累積階層において、ZF の各公理が二つの仮定のどちらを消費するか
+
+小さな条件による分出 `separationZ₀`{.Agda} も何も消費しない。これは帳簿の一行ではなく二つの record とは別の定理である。record は公理を任意の真理値について述べるからである。
 <!--/-->
 
 <!--en-->

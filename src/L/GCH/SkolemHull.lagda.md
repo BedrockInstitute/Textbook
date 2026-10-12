@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull; extract )
 open import Base.InternalLEM using ( hasSize; null→stableˢ; byCasesˢ )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
 open import FOL.Syntax using
   ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
@@ -1077,15 +1077,15 @@ module AtStage (α : S) (ordα : IsOrd α) where
 ```
 
 <!--en-->
-**Definition** (`AbsL`{.Agda}) The module `FOL.Absoluteness.Single`{.Agda} is applied to the class of the members of `Lset α`{.Agda}. It supplies the carrier `SM`{.Agda}, the restricted structure `𝒮M`{.Agda} with its satisfaction `_⊨ᵐ_`{.Agda} and term evaluation `⟦_⟧ᵐ`{.Agda}, and the absoluteness `abs₀`{.Agda}: for a `Δ₀`{.Agda} formula, satisfaction in the restricted structure equals satisfaction in `V♯`{.Agda} of the underlying sets.
+**Definition** (`AbsL`{.Agda}) The module `FOL.Absoluteness.Single`{.Agda} is applied, in the sheaf reading (`sheafTruth`{.Agda}, uniform by `sheafUniform`{.Agda}), to the class of the members of `Lset α`{.Agda}. It supplies the carrier `SM`{.Agda}, the restricted structure `𝒮M`{.Agda} with its satisfaction `_⊨ᵐ_`{.Agda} and term evaluation `⟦_⟧ᵐ`{.Agda}, and the absoluteness `abs₀`{.Agda}: for a `Δ₀`{.Agda} formula, satisfaction in the restricted structure equals satisfaction in `V♯`{.Agda} of the underlying sets.
 <!--zh-->
-**定义** (`AbsL`{.Agda}) 模块 `FOL.Absoluteness.Single`{.Agda} 被用于 `Lset α`{.Agda} 的成员所成的类。它给出载体 `SM`{.Agda}、限制结构 `𝒮M`{.Agda} 连同它的满足关系 `_⊨ᵐ_`{.Agda} 与词项求值 `⟦_⟧ᵐ`{.Agda}，以及绝对性 `abs₀`{.Agda}：对 `Δ₀`{.Agda} 公式，限制结构中的满足关系等于底层集合在 `V♯`{.Agda} 中的满足关系。
+**定义** (`AbsL`{.Agda}) 模块 `FOL.Absoluteness.Single`{.Agda} 在层读法 (`sheafTruth`{.Agda}，由 `sheafUniform`{.Agda} 知它是一致的) 下被用于 `Lset α`{.Agda} 的成员所成的类。它给出载体 `SM`{.Agda}、限制结构 `𝒮M`{.Agda} 连同它的满足关系 `_⊨ᵐ_`{.Agda} 与词项求值 `⟦_⟧ᵐ`{.Agda}，以及绝对性 `abs₀`{.Agda}：对 `Δ₀`{.Agda} 公式，限制结构中的满足关系等于底层集合在 `V♯`{.Agda} 中的满足关系。
 <!--ja-->
-**定義** (`AbsL`{.Agda}) モジュール `FOL.Absoluteness.Single`{.Agda} を `Lset α`{.Agda} の要素のクラスに適用する。これは台 `SM`{.Agda}、制限された構造 `𝒮M`{.Agda} とその充足関係 `_⊨ᵐ_`{.Agda} および項の評価 `⟦_⟧ᵐ`{.Agda}、そして絶対性 `abs₀`{.Agda} を与える。`Δ₀`{.Agda} 論理式については、制限された構造での充足関係が、基礎の集合の `V♯`{.Agda} での充足関係に等しい。
+**定義** (`AbsL`{.Agda}) モジュール `FOL.Absoluteness.Single`{.Agda} を、層の読み方 (`sheafTruth`{.Agda}。`sheafUniform`{.Agda} により一様である) で `Lset α`{.Agda} の要素のクラスに適用する。これは台 `SM`{.Agda}、制限された構造 `𝒮M`{.Agda} とその充足関係 `_⊨ᵐ_`{.Agda} および項の評価 `⟦_⟧ᵐ`{.Agda}、そして絶対性 `abs₀`{.Agda} を与える。`Δ₀`{.Agda} 論理式については、制限された構造での充足関係が、基礎の集合の `V♯`{.Agda} での充足関係に等しい。
 <!--/-->
 
 ```agda
-  module AbsL = FOL.Absoluteness.Single 𝒮ᵥ (λ x → (x ∈ Lset α) .fst) Ltr using ( SM; 𝒮M; _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
+  module AbsL = FOL.Absoluteness.Single 𝒮ᵥ sheafTruth sheafUniform (λ x → (x ∈ Lset α) .fst) Ltr using ( SM; 𝒮M; _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
 ```
 
 <!--en-->
@@ -3291,15 +3291,15 @@ module Unpack (U : S) (Utr : isTrans U) where
 <div class="submodule-fold-content">
 
 <!--en-->
-The absoluteness module `FOL.Absoluteness.Single`{.Agda} is applied to the transitive set `U`{.Agda}. It supplies the carrier of the restricted structure, its satisfaction, and the absoluteness `abs₀`{.Agda} of `Δ₀`{.Agda} formulas.
+The absoluteness module `FOL.Absoluteness.Single`{.Agda} is applied, in the sheaf reading, to the transitive set `U`{.Agda}. It supplies the carrier of the restricted structure, its satisfaction, and the absoluteness `abs₀`{.Agda} of `Δ₀`{.Agda} formulas.
 <!--zh-->
-绝对性模块 `FOL.Absoluteness.Single`{.Agda} 被用于传递集 `U`{.Agda}。它给出限制结构的载体、它的满足关系，以及 `Δ₀`{.Agda} 公式的绝对性 `abs₀`{.Agda}。
+绝对性模块 `FOL.Absoluteness.Single`{.Agda} 在层读法下被用于传递集 `U`{.Agda}。它给出限制结构的载体、它的满足关系，以及 `Δ₀`{.Agda} 公式的绝对性 `abs₀`{.Agda}。
 <!--ja-->
-絶対性のモジュール `FOL.Absoluteness.Single`{.Agda} を推移的集合 `U`{.Agda} に適用する。これは制限された構造の台、その充足関係、そして `Δ₀`{.Agda} 論理式の絶対性 `abs₀`{.Agda} を与える。
+絶対性のモジュール `FOL.Absoluteness.Single`{.Agda} を、層の読み方で推移的集合 `U`{.Agda} に適用する。これは制限された構造の台、その充足関係、そして `Δ₀`{.Agda} 論理式の絶対性 `abs₀`{.Agda} を与える。
 <!--/-->
 
 ```agda
-  module Ab = FOL.Absoluteness.Single 𝒮ᵥ (λ x → (x ∈ U) .fst) Utr using ( SM; abs₀; _⊨ᵐ_ )
+  module Ab = FOL.Absoluteness.Single 𝒮ᵥ sheafTruth sheafUniform (λ x → (x ∈ U) .fst) Utr using ( SM; abs₀; _⊨ᵐ_ )
 ```
 
 <!--en-->

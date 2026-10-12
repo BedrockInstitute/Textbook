@@ -75,7 +75,7 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 module SL = ZFStructure 𝒮ʟ
 
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 ```
 
 <!--en-->

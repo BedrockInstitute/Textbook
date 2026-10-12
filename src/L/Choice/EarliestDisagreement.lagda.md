@@ -103,7 +103,7 @@ The specification of a set by its members is the type `SetOf`{.Agda}: for a pred
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 

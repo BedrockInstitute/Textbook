@@ -89,7 +89,7 @@ The axioms are stated with the connectives and quantifiers on null propositions,
 ```agda
 open Connectives {ℓ}
 
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( SetOf; setOf-unique; Extensionality; Foundation; EmptySet; Pairing; Union )
 ```
 

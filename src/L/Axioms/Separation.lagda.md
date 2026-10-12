@@ -82,7 +82,7 @@ From `ModelL`{.Agda} we take `SetOf Q`{.Agda}, the type of constructible sets wh
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 

@@ -70,7 +70,7 @@ A [class]{.term-ref #class} of `L` is a function `S → Ω♯⁺ ℓ`{.Agda}. Th
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 

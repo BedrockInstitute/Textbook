@@ -71,7 +71,7 @@ The vocabulary of a set-theoretic structure is collected in `ModelL`{.Agda}. Fro
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( SetOf; _⊆ˢ_; PowerSet )
 ```
 

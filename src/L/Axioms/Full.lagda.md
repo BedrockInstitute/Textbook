@@ -72,7 +72,7 @@ Formulas are interpreted in `𝒮ʟ`{.Agda} by the satisfaction relation `γ ⊨
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( SetOf )
 module Ren = Sat 𝒮ʟ id
 ```

@@ -74,7 +74,7 @@ The module `ModelL`{.Agda} collects the vocabulary of a set-theoretic structure 
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( isZFModel )
 ```
 
@@ -758,30 +758,35 @@ The first hypothesis is the nonemptiness of the members, and the second is the d
 ```
 
 <!--en-->
-The conclusion is that a set `c`{.Agda} merely exists that meets every member of `a`{.Agda} in exactly one element. The existence of `c`{.Agda} is under the sheaf existential, so the statement does not fix a choice set.
+The conclusion is that a set `c`{.Agda} merely exists that meets every member of `a`{.Agda} in exactly one element, in the sense of the unique existence `ModelL.∃!ˢ`{.Agda} of the truth values: an element of the intersection exists, and any two are equal. The existence of `c`{.Agda} is under the sheaf existential, so the statement does not fix a choice set.
 <!--zh-->
-结论是：仅仅存在一个集合 `c`{.Agda}，它与 `a`{.Agda} 的每个元素恰交于一个元素。`c`{.Agda} 的存在位于层化存在量化之下，所以这个陈述并不固定某个选择集。
+结论是：仅仅存在一个集合 `c`{.Agda}，它与 `a`{.Agda} 的每个元素恰交于一个元素，这里的「恰一」是真值中的唯一存在 `ModelL.∃!ˢ`{.Agda}：交集中存在元素，且任意两个元素相等。`c`{.Agda} 的存在位于层化存在量化之下，所以这个陈述并不固定某个选择集。
 <!--ja-->
-結論は、`a`{.Agda} のどの成員ともちょうど一つの要素で交わる集合 `c`{.Agda} が単に存在する、ということである。`c`{.Agda} の存在は層化存在量化の下にあるので、この主張は特定の選択集合を固定しない。
+結論は、`a`{.Agda} のどの成員ともちょうど一つの要素で交わる集合 `c`{.Agda} が単に存在する、ということである。ここで「ちょうど一つ」は真理値での一意存在 `ModelL.∃!ˢ`{.Agda} の意味であり、共通部分に要素が存在し、どの二つの要素も等しい。`c`{.Agda} の存在は層化存在量化の下にあるので、この主張は特定の選択集合を固定しない。
 <!--/-->
 
 ```agda
-  → ∥ Σ[ c ∶ S ] ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ z ∶ S ] ⟨ z ∈ˢ (c ∩ x) ⟩♯)) ∥♯[ ℓ ]
+  → ∥ Σ[ c ∶ S ] ((x : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ ModelL.∃!ˢ (λ z → z ∈ˢ (c ∩ x)) ⟩♯) ∥♯[ ℓ ]
   where open ModelL.isZFModel zf using ( _∩_ )
 ```
 
 <!--en-->
-**Theorem** (`hasChoiceL`{.Agda}) Every ZF model of the constructible universe satisfies choice. Given `a`{.Agda}, `inh`{.Agda} and `disj`{.Agda}, the set `transversalSet`{.Agda} of the module `Trans`{.Agda}, with `transversal`{.Agda}, is a choice set, and `∣_∣♯`{.Agda} places it under the sheaf existential.
+**Theorem** (`hasChoiceL`{.Agda}) Every ZF model of the constructible universe satisfies choice. Given `a`{.Agda}, `inh`{.Agda} and `disj`{.Agda}, the set `transversalSet`{.Agda} of the module `Trans`{.Agda} is a choice set, and `∣_∣♯`{.Agda} places it under the sheaf existential. For a member `x`{.Agda}, `transversal`{.Agda} makes the type of elements of the intersection contractible: its centre is an element, and any two elements are equal to the centre, so their first components are equal.
 <!--zh-->
-**定理** (`hasChoiceL`{.Agda}) 可构造宇宙的每个 ZF 模型都满足选择公理。给定 `a`{.Agda}、`inh`{.Agda} 与 `disj`{.Agda}，模块 `Trans`{.Agda} 的集合 `transversalSet`{.Agda} 连同 `transversal`{.Agda} 就是选择集，`∣_∣♯`{.Agda} 把它放进层化存在量化之下。
+**定理** (`hasChoiceL`{.Agda}) 可构造宇宙的每个 ZF 模型都满足选择公理。给定 `a`{.Agda}、`inh`{.Agda} 与 `disj`{.Agda}，模块 `Trans`{.Agda} 的集合 `transversalSet`{.Agda} 就是选择集，`∣_∣♯`{.Agda} 把它放进层化存在量化之下。对成员 `x`{.Agda}，`transversal`{.Agda} 使交集元素的类型可缩：中心是一个元素，任意两个元素都等于中心，所以它们的第一分量相等。
 <!--ja-->
-**定理** (`hasChoiceL`{.Agda}) 構成可能宇宙のどの ZF モデルも選択公理を満たす。`a`{.Agda}、`inh`{.Agda}、`disj`{.Agda} が与えられたとき、モジュール `Trans`{.Agda} の集合 `transversalSet`{.Agda} と `transversal`{.Agda} が選択集合であり、`∣_∣♯`{.Agda} がそれを層化存在量化の下に置く。
+**定理** (`hasChoiceL`{.Agda}) 構成可能宇宙のどの ZF モデルも選択公理を満たす。`a`{.Agda}、`inh`{.Agda}、`disj`{.Agda} が与えられたとき、モジュール `Trans`{.Agda} の集合 `transversalSet`{.Agda} が選択集合であり、`∣_∣♯`{.Agda} がそれを層化存在量化の下に置く。成員 `x`{.Agda} について、`transversal`{.Agda} は共通部分の要素の型を可縮にする。その中心が要素であり、どの二つの要素も中心に等しいので、それらの第一成分は等しい。
 <!--/-->
 
 ```agda
 hasChoiceL : (zf : isZFModel) → ChoiceStatement zf
-hasChoiceL zf a inh disj = ∣ T.transversalSet , T.transversal ∣♯
-  where module T = Trans zf a inh disj
+hasChoiceL zf a inh disj = ∣ T.transversalSet , once ∣♯
+  where
+  module T = Trans zf a inh disj
+  open ModelL.isZFModel zf using ( _∩_ )
+  once : (x : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ ModelL.∃!ˢ (λ z → z ∈ˢ (T.transversalSet ∩ x)) ⟩♯
+  once x m = ∣ c .fst ∣♯ , λ z w h → cong (λ p → p .fst .fst) (sym (c .snd (z , h .fst)) ∙ c .snd (w , h .snd))
+    where c = T.transversal x m
 ```
 
 <!--en-->

@@ -13,9 +13,8 @@ module FOL.Absoluteness where
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; map♯; module Connectives )
-open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; wkₜ )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_; module Pullback )
+open import FOL.Hyperdoctrine using ( TruthValues; Hyperdoctrine; Morphism; wkₜ )
+open import FOL.ZFStructure using ( ZFStructure; Uniform; module TruthView; _↾_; module Pullback )
 open import FOL.Syntax using ( Term; con; var; Formula )
 open import FOL.LevyHierarchy using
   ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈
@@ -27,25 +26,25 @@ import FOL.Semantics
 
 A formula is absolute when interpreting it in a transitive substructure gives the same truth value as interpreting it in the ambient structure. Here the substructure has carrier `𝒮 ↾ M`, whose elements are pairs consisting of an ambient element and evidence that it belongs to the class `M`; the ambient interpretation uses the same syntax after projecting those pairs with `fst`. Transitivity supplies the key step: if a bound belongs to `M`, then every member of that bound belongs to `M` as well.
 
-The chapter derives from the preservation theorem of hyperdoctrines that every Δ₀ formula has equal inner and outer truth values. Restriction defines a morphism between the semantic hyperdoctrines of the two worlds, and this morphism respects atoms and connectives by definition. The only obligations left are therefore at the bounded quantifiers, and transitivity is needed exactly there, when a bounded quantifier must turn an ambient member into an element of the substructure. The final results extend this equality to one-way laws: Σ₁ truth passes upward from the substructure, by the one-sided preservation theorem, while Π₁ truth passes downward from the ambient structure, by induction.
+The chapter derives from the preservation theorem of hyperdoctrines that every Δ₀ formula has equal inner and outer truth values. Restriction defines a morphism between the semantic hyperdoctrines of the two worlds, and this morphism respects atoms by definition and connectives because the two worlds read their truth values alike. The only obligations left are therefore at the bounded quantifiers, and transitivity is needed exactly there, when a bounded quantifier must turn an ambient member into an element of the substructure. The final results extend this equality to one-way laws: Σ₁ truth passes upward from the substructure, by the one-sided preservation theorem, while Π₁ truth passes downward from the ambient structure, by induction.
 <!--zh-->
 
 若一条公式在传递子结构中的解释与在外围结构中的解释具有相同真值，就称它是绝对的。这里子结构的载体是 `𝒮 ↾ M`，其元素由一个外围元素及其属于类 `M` 的证据组成；外围解释则在用 `fst` 投影这些序对后使用同一套语法。传递性提供关键一步：若某个界属于 `M`，那么该界的每个元素也属于 `M`。
 
-本章从语境谓词预层的保持定理推出每条 Δ₀ 公式的内外真值相等。限制定义了两个世界的语义语境谓词预层之间的一个态射，这个态射按定义尊重原子与联结词。因此剩下的义务只出现在有界量词处，传递性正是在这里，即有界量词必须把外围元素变成子结构元素时才需要。最后再把这一等式推广为两个单向规律：Σ₁ 真值从子结构向上传递到外围结构，由单向保持定理得到；Π₁ 真值则从外围结构向下传递到子结构，由归纳得到。
+本章从语境谓词预层的保持定理推出每条 Δ₀ 公式的内外真值相等。限制定义了两个世界的语义语境谓词预层之间的一个态射，这个态射按定义尊重原子，又因两个世界以同样方式读真值而尊重联结词。因此剩下的义务只出现在有界量词处，传递性正是在这里，即有界量词必须把外围元素变成子结构元素时才需要。最后再把这一等式推广为两个单向规律：Σ₁ 真值从子结构向上传递到外围结构，由单向保持定理得到；Π₁ 真值则从外围结构向下传递到子结构，由归纳得到。
 <!--ja-->
 
 推移的部分構造で論理式を解釈した真理値が、周囲の構造で解釈した真理値と等しいとき、その論理式は絶対的である。ここで部分構造の台 `𝒮 ↾ M` の元は、周囲の元と、それがクラス `M` に属する証拠との対である。周囲での解釈には、それらの対を `fst` で射影したうえで同じ構文を使う。推移性が与える要点は、ある範囲が `M` に属すれば、その範囲の各要素も `M` に属するということである。
 
-本章では、ハイパードクトリンの保存定理から、すべての Δ₀ 論理式について内側と外側の真理値が等しいことを導く。制限は二つの世界の意味論的なハイパードクトリンの間の射を定め、この射は原子と結合子を定義によって尊重する。したがって残る義務は有界量化子の箇所だけであり、推移性が必要になるのは、有界量化子が周囲の元を部分構造の元に直す箇所だけである。最後にこの等式を一方向の法則へ拡張し、Σ₁ の真理は部分構造から周囲の構造へ上向きに、片側の保存定理によって保存され、Π₁ の真理は周囲の構造から部分構造へ下向きに、帰納法によって保存されることを示す。
+本章では、ハイパードクトリンの保存定理から、すべての Δ₀ 論理式について内側と外側の真理値が等しいことを導く。制限は二つの世界の意味論的なハイパードクトリンの間の射を定め、この射は原子を定義によって尊重し、二つの世界が真理値を同じように読むので結合子も尊重する。したがって残る義務は有界量化子の箇所だけであり、推移性が必要になるのは、有界量化子が周囲の元を部分構造の元に直す箇所だけである。最後にこの等式を一方向の法則へ拡張し、Σ₁ の真理は部分構造から周囲の構造へ上向きに、片側の保存定理によって保存され、Π₁ の真理は周囲の構造から部分構造へ下向きに、帰納法によって保存されることを示す。
 <!--/-->
 
 <!--en-->
-Structures here take their truth values in the null propositions: a `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} has a carrier whose equality and membership take values in `Ω♯⁺ ℓ`{.Agda}, so a satisfaction statement is a null proposition with an underlying type, and two satisfaction statements can be compared by path equality. Two further notions carry the mathematics. [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} is the closure condition `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`, where `y ∈ᵗ x` is the underlying type of the membership truth value: a member of an element of `M` is again in `M`. And `_↾_`{.Agda} restricts a structure to a class, taking as its new carrier the pairs of an element with evidence that it lies in the class; what changes is what counts as an element, while the relations are inherited along the first projection.
+Structures here take their truth values in any set `Ω`{.Agda}, read by a family `𝒯`{.Agda} of truth-value objects, one over each carrier in `Type (ℓ-suc ℓ)`{.Agda}. The inner and the outer world have different carriers, so they use different members of the family, and the family must be uniform (`Uniform`{.Agda}): a truth value holds over one carrier exactly when it holds over another. The sheaf reading has this property ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda}), since its underlying type `⟨_⟩♯`{.Agda} does not mention the carrier. Two further notions carry the mathematics. [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} is the closure condition `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`, where `y ∈ᵗ x` is the underlying type of the membership truth value: a member of an element of `M` is again in `M`. And `_↾_`{.Agda} restricts a structure to a class, taking as its new carrier the pairs of an element with evidence that it lies in the class; what changes is what counts as an element, while the relations are inherited along the first projection.
 <!--zh-->
-这里的结构以零化命题为真值：`ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} 的载体带有取值于 `Ω♯⁺ ℓ`{.Agda} 的等词与成员关系，因此一条满足陈述是带有底层类型的零化命题，两条满足陈述可以用路径相等来比较。另有两个概念承载数学内容。其一是 [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda}，即闭合条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`，其中 `y ∈ᵗ x` 是成员关系真值的底层类型：`M` 中元素的元素仍属于 `M`。其二是 `_↾_`{.Agda}，它把结构限制到一个类，新载体由「元素配上其属于该类的证据」的对组成；改变的是什么算作元素，而各关系沿第一投影继承。
+这里的结构取值于任意集合 `Ω`{.Agda}，并由一族真值对象 `𝒯`{.Agda} 来读，`Type (ℓ-suc ℓ)`{.Agda} 中的每个载体上各有一个。内层世界与外层世界的载体不同，所以用到族中不同的成员，而这个族必须是一致的 (`Uniform`{.Agda})：一个真值在一个载体上成立，当且仅当它在另一个载体上成立。层读法有这个性质 ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda})，因为它的底层类型 `⟨_⟩♯`{.Agda} 不涉及载体。另有两个概念承载数学内容。其一是 [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda}，即闭合条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`，其中 `y ∈ᵗ x` 是成员关系真值的底层类型：`M` 中元素的元素仍属于 `M`。其二是 `_↾_`{.Agda}，它把结构限制到一个类，新载体由「元素配上其属于该类的证据」的对组成；改变的是什么算作元素，而各关系沿第一投影继承。
 <!--ja-->
-ここでの構造は零化命題を真理値とする。`ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} の台の等号と所属は `Ω♯⁺ ℓ`{.Agda} に値を取るので、充足の主張は基礎型をもつ零化命題になり、二つの充足の主張はパスとしての等しさで比較できる。数学的内容を担う概念がさらに二つある。第一は [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} で、閉性の条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M` (ここで `y ∈ᵗ x` は所属の真理値の基礎型である)、すなわち `M` の要素の要素も `M` に属することを述べる。第二は `_↾_`{.Agda} で、構造をクラスへ制限し、「要素と、それがクラスに属する証拠」の対を新しい台とする。変わるのは何を要素とみなすかだけで、関係は第一射影に沿って引き継がれる。
+ここでの構造は任意の集合 `Ω`{.Agda} に値をとり、`Type (ℓ-suc ℓ)`{.Agda} の各台の上に一つずつある真理値対象の族 `𝒯`{.Agda} で読まれる。内側の世界と外側の世界は台が異なるので、族の異なる成員を使う。そのため族は一様 (`Uniform`{.Agda}) でなければならない。真理値が一つの台の上で成り立つのは、別の台の上で成り立つときちょうどである。層の読み方はこの性質をもつ ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda})。その基礎型 `⟨_⟩♯`{.Agda} が台に言及しないからである。数学的内容を担う概念がさらに二つある。第一は [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} で、閉性の条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M` (ここで `y ∈ᵗ x` は所属の真理値の基礎型である)、すなわち `M` の要素の要素も `M` に属することを述べる。第二は `_↾_`{.Agda} で、構造をクラスへ制限し、「要素と、それがクラスに属する証拠」の対を新しい台とする。変わるのは何を要素とみなすかだけで、関係は第一射影に沿って引き継がれる。
 <!--/-->
 
 <!--en-->
@@ -57,11 +56,11 @@ On the syntactic side, formulas have constants `con` and variables `var` and the
 <!--/-->
 
 <!--en-->
-The semantics is generic, so the chapter will use it twice over the same syntax, once for each world. Three pieces of notation serve the proofs to come: `map`{.Agda} applies the first projection to a whole environment, `Ω♯⁺≡`{.Agda} turns two implications between null propositions into a path of truth values, and `map♯`{.Agda} applies a function under the sheaf existential, because satisfaction of an existential is a sheaf existential, so transferring witnesses between the two worlds happens under it.
+The semantics is generic, so the chapter will use it twice over the same syntax, once for each world. Two pieces of notation serve the proofs to come: `map`{.Agda} applies the first projection to a whole environment, and the truth-value object of each world, with its laws of introduction and elimination, moves witnesses between the two worlds. A truth value proved in one world is carried to the other by uniformity.
 <!--zh-->
-语义是泛型的，因此本章将在同一套语法上使用它两次，每个世界一次。三个记号服务于后续证明：`map`{.Agda} 把第一投影作用到整个环境，`Ω♯⁺≡`{.Agda} 把两个零化命题之间的蕴涵合成真值的路径，而 `map♯`{.Agda} 在层化存在量化之下作用函数：存在量词的满足就是一个层化存在量化，因此见证在两个世界之间的转移发生在它之下。
+语义是泛型的，因此本章将在同一套语法上使用它两次，每个世界一次。两样东西服务于后续证明：`map`{.Agda} 把第一投影作用到整个环境；每个世界的真值对象连同其引入与消去规律，在两个世界之间搬运见证。在一个世界中证明的真值由一致性带到另一个世界。
 <!--ja-->
-意味論は汎用的なので、本章では同じ構文の上で世界ごとに二回使うことになる。これからの証明のために三つの記法がある。`map`{.Agda} は環境全体に第一射影を適用し、`Ω♯⁺≡`{.Agda} は零化命題の間の二つの含意を真理値のパスに合成し、`map♯`{.Agda} は層化存在量化の下で関数を適用する。存在量化子の充足は層化存在量化そのものなので、証人の二世界間の移動はその下で行われる。
+意味論は汎用的なので、本章では同じ構文の上で世界ごとに二回使うことになる。これからの証明には二つのものが役立つ。`map`{.Agda} は環境全体に第一射影を適用し、各世界の真理値対象はその導入則と除去則によって証人を二つの世界の間で移す。一方の世界で証明された真理値は、一様性によって他方の世界へ運ばれる。
 <!--/-->
 
 <!--en-->
@@ -79,44 +78,43 @@ Fix an ambient structure `𝒮` and a transitive class `M`; the inner world is t
 <!--/-->
 
 <!--en-->
-The section works under three fixed parameters: a structure `𝒮` whose carrier lives at level `ℓ-suc ℓ` and whose truth values are `Ω♯⁺ ℓ`{.Agda}, a class `M` valued in `hProp (ℓ-suc ℓ)`{.Agda} on its carrier, and a proof `trans` of transitivity for the truth-value object `sheafTruth`{.Agda}. The carrier `S` and the relations `_∈ˢ_`, `_≈ˢ_`, valued in null propositions, belong to `𝒮`; the connectives and quantifiers of that truth-value object interpret the logical symbols. Nothing about `M` is used yet except that it is a class; transitivity enters the proof of the theorem, not the definitions that state it.
+The section works under five fixed parameters: a structure `𝒮` whose carrier lives at level `ℓ-suc ℓ` and whose truth values lie in `Ω`, a family `𝒯` of truth-value objects with a proof `uniform` that it is uniform, a class `M` valued in `hProp (ℓ-suc ℓ)`{.Agda} on the carrier, and a proof `trans` of transitivity for the truth-value object over the carrier. The carrier `S` and the relations `_∈ˢ_`, `_≈ˢ_` belong to `𝒮`; the connectives and quantifiers of the truth-value objects interpret the logical symbols. Nothing about `M` is used yet except that it is a class; transitivity enters the proof of the theorem, not the definitions that state it.
 <!--zh-->
-本节在三个固定参数下工作：载体等级为 `ℓ-suc ℓ`、真值为 `Ω♯⁺ ℓ`{.Agda} 的结构 `𝒮`、其载体上取值于 `hProp (ℓ-suc ℓ)`{.Agda} 的类 `M`、以及关于真值对象 `sheafTruth`{.Agda} 的传递性证明 `trans`。载体 `S` 与取值于零化命题的关系 `_∈ˢ_`、`_≈ˢ_` 属于 `𝒮`；该真值对象的联结词与量词解释各逻辑符号。目前只用到 `M` 是一个类这一事实；传递性进入的是定理的证明，而不是陈述定理的定义。
+本节在五个固定参数下工作：载体等级为 `ℓ-suc ℓ`、真值在 `Ω` 中的结构 `𝒮`，一族真值对象 `𝒯` 连同它是一致的证明 `uniform`，载体上取值于 `hProp (ℓ-suc ℓ)`{.Agda} 的类 `M`，以及关于载体上的真值对象的传递性证明 `trans`。载体 `S` 与关系 `_∈ˢ_`、`_≈ˢ_` 属于 `𝒮`；真值对象的联结词与量词解释各逻辑符号。目前只用到 `M` 是一个类这一事实；传递性进入的是定理的证明，而不是陈述定理的定义。
 <!--ja-->
-この節は三つの固定パラメータのもとで進む。台のレベルが `ℓ-suc ℓ`、真理値が `Ω♯⁺ ℓ`{.Agda} である構造 `𝒮`、その台上で `hProp (ℓ-suc ℓ)`{.Agda} に値を取るクラス `M`、そして真理値対象 `sheafTruth`{.Agda} に関する推移性の証明 `trans` である。台 `S` と零化命題に値を取る関係 `_∈ˢ_`、`_≈ˢ_` は `𝒮` に属し、その真理値対象の結合子と量化子が論理記号を解釈する。現時点で `M` について使うのはそれがクラスであることだけである。推移性が現れるのは定理の証明であり、それを述べる定義ではない。
+この節は五つの固定パラメータのもとで進む。台のレベルが `ℓ-suc ℓ` で真理値が `Ω` にある構造 `𝒮`、真理値対象の族 `𝒯` とそれが一様であることの証明 `uniform`、台の上で `hProp (ℓ-suc ℓ)`{.Agda} に値を取るクラス `M`、そして台の上の真理値対象に関する推移性の証明 `trans` である。台 `S` と関係 `_∈ˢ_`、`_≈ˢ_` は `𝒮` に属し、真理値対象の結合子と量化子が論理記号を解釈する。現時点で `M` について使うのはそれがクラスであることだけである。推移性が現れるのは定理の証明であり、それを述べる定義ではない。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Single {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
-              (M : ZFStructure.S 𝒮 → hProp (ℓ-suc ℓ))
-              (trans : TruthView.Transitive 𝒮 (sheafTruth _) M) where
+module Worlds {ℓ ℓΩ} {Ω : Type ℓΩ} (𝒮 : ZFStructure (ℓ-suc ℓ) Ω)
+              (𝒯 : (X : Type (ℓ-suc ℓ)) → TruthValues X Ω (ℓ-suc ℓ))
+              (M : ZFStructure.S 𝒮 → hProp (ℓ-suc ℓ)) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
   open ZFStructure 𝒮
-  open Connectives {ℓ}
 ```
 
 <!--en-->
-The carrier of the inner world is the Σ-type `SM`: a pair of an element of `S` with evidence that it lies in `M`. Since `𝒮 ↾ M` interprets its relations on first projections, an inner element and its `fst`{.Agda} image name the same inhabitant of `S` as far as `𝒮` is concerned. The generic semantics is then used twice over this carrier, with the truth-value object `sheafTruth`{.Agda}: once evaluating in the outer structure `𝒮`, once in the restriction `𝒮M`. The two readings share the syntax because both take constant domain `SM`; they differ only in the structure and in the constant interpretation.
+The carrier of the inner world is the Σ-type `SM`: a pair of an element of `S` with evidence that it lies in `M`. Since `𝒮 ↾ M` interprets its relations on first projections, an inner element and its `fst`{.Agda} image name the same inhabitant of `S` as far as `𝒮` is concerned. The generic semantics is then used twice over this carrier: once evaluating in the outer structure `𝒮` with the truth-value object `𝒯 S`{.Agda}, once in the restriction `𝒮M` with `𝒯 SM`{.Agda}. The two readings share the syntax because both take constant domain `SM`; they differ only in the structure and in the constant interpretation.
 <!--zh-->
-内层世界的载体是 Σ 类型 `SM`：`S` 的一个元素配上它属于 `M` 的证据。由于 `𝒮 ↾ M` 的关系都在第一投影上解释，就 `𝒮` 而言，内层元素与其 `fst`{.Agda} 像指称 `S` 中同一个 inhabitant。泛型语义于是配合真值对象 `sheafTruth`{.Agda} 在这个载体上使用两次：一次在外层结构 `𝒮` 中求值，一次在限制结构 `𝒮M` 中求值。两种读法共享语法，因为常元域都取 `SM`；差别只在结构与常元解释。
+内层世界的载体是 Σ 类型 `SM`：`S` 的一个元素配上它属于 `M` 的证据。由于 `𝒮 ↾ M` 的关系都在第一投影上解释，就 `𝒮` 而言，内层元素与其 `fst`{.Agda} 像指称 `S` 中同一个 inhabitant。泛型语义于是在这个载体上使用两次：一次以真值对象 `𝒯 S`{.Agda} 在外层结构 `𝒮` 中求值，一次以 `𝒯 SM`{.Agda} 在限制结构 `𝒮M` 中求值。两种读法共享语法，因为常元域都取 `SM`；差别只在结构与常元解释。
 <!--ja-->
-内側の世界の台は Σ 型 `SM` である。`S` の要素に、それが `M` に属する証拠を対にしたものである。`𝒮 ↾ M` の関係は第一射影の上で解釈されるので、`𝒮` の目には、内側の要素とその `fst`{.Agda} による像は `S` の同じ inhabitant を指す。汎用の意味論は真理値対象 `sheafTruth`{.Agda} とともにこの台の上で二回使われる。一度は外側の構造 `𝒮` で評価し、一度は制限 `𝒮M` で評価する。両者の読み方が構文を共有するのは、定数域をともに `SM` とするからで、違いは構造と定数解釈にだけある。
+内側の世界の台は Σ 型 `SM` である。`S` の要素に、それが `M` に属する証拠を対にしたものである。`𝒮 ↾ M` の関係は第一射影の上で解釈されるので、`𝒮` の目には、内側の要素とその `fst`{.Agda} による像は `S` の同じ inhabitant を指す。汎用の意味論はこの台の上で二回使われる。一度は真理値対象 `𝒯 S`{.Agda} で外側の構造 `𝒮` において評価し、一度は `𝒯 SM`{.Agda} で制限 `𝒮M` において評価する。両者の読み方が構文を共有するのは、定数域をともに `SM` とするからで、違いは構造と定数解釈にだけある。
 <!--/-->
 
 ```agda
   SM : Type (ℓ-suc ℓ)
   SM = Σ[ x ∶ S ] (x ∈ᶜ M)
 
-  𝒮M : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
+  𝒮M : ZFStructure (ℓ-suc ℓ) Ω
   𝒮M = 𝒮 ↾ M
 
-  module SemV = FOL.Semantics 𝒮 (sheafTruth S)
+  module SemV = FOL.Semantics 𝒮 (𝒯 S)
 ```
 
 <!--en-->
@@ -128,7 +126,7 @@ The outer reading uses the constant interpretation `ι = (λ p → p .fst)`{.Agd
 <!--/-->
 
 ```agda
-  module SemM = FOL.Semantics 𝒮M (sheafTruth SM)
+  module SemM = FOL.Semantics 𝒮M (𝒯 SM)
 
   open module V = SemV.At SM (λ p → p .fst) public
     renaming ( _⊨_ to _⊨ᵛ_ ; ⟦_⟧ to ⟦_⟧ᵛ )
@@ -147,6 +145,47 @@ The inner reading uses `ι = id`{.Agda}: inside `𝒮 ↾ M`, a constant is the 
     renaming ( _⊨_ to _⊨ᵐ_ ; ⟦_⟧ to ⟦_⟧ᵐ )
 ```
 
+</div>
+</details>
+
+<!--en-->
+The module `Single`{.Agda} takes, besides the three parameters of `Worlds`{.Agda}, the uniformity proof `uniform`{.Agda} and the transitivity proof `trans`{.Agda}.
+<!--zh-->
+模块 `Single`{.Agda} 除了 `Worlds`{.Agda} 的三个参数之外，还接受一致性证明 `uniform`{.Agda} 与传递性证明 `trans`{.Agda}。
+<!--ja-->
+モジュール `Single`{.Agda} は、`Worlds`{.Agda} の三つのパラメータに加えて、一様性の証明 `uniform`{.Agda} と推移性の証明 `trans`{.Agda} を受け取る。
+<!--/-->
+
+<details open class="submodule-fold">
+<summary class="submodule-fold-heading">
+```agda
+module Single {ℓ ℓΩ} {Ω : Type ℓΩ} (𝒮 : ZFStructure (ℓ-suc ℓ) Ω)
+              (𝒯 : (X : Type (ℓ-suc ℓ)) → TruthValues X Ω (ℓ-suc ℓ)) (uniform : Uniform 𝒯)
+              (M : ZFStructure.S 𝒮 → hProp (ℓ-suc ℓ))
+              (trans : TruthView.Transitive 𝒮 (𝒯 (ZFStructure.S 𝒮)) M) where
+```
+</summary>
+<div class="submodule-fold-content">
+
+<!--en-->
+The two readings are those of `Worlds`{.Agda} at the same structure, family and class, and `Single`{.Agda} re-exports them.
+
+Performance note: the readings live in their own module with three parameters. Defined inside `Single`{.Agda}, with its five parameters, they made the chapters that read formulas through the satisfaction relation of the constructible universe slower by about 7 % (`L.Coding.CodeDomainAdequacy` 10.3 s against 9.7 s for the sheaf-specific version, with the same number of conversion checks); in their own module the difference is within 3 %.
+<!--zh-->
+两种读法就是 `Worlds`{.Agda} 在同一结构、同一族与同一类处的读法，`Single`{.Agda} 把它们重新导出。
+
+性能说明：两种读法放在只有三个参数的独立模块中。若在有五个参数的 `Single`{.Agda} 内定义，经由可构造宇宙的满足关系读公式的各章会慢约 7 % (`L.Coding.CodeDomainAdequacy` 为 10.3 秒，而专用于层读法的版本为 9.7 秒，转换检查的次数相同)；放在独立模块中，差别在 3 % 以内。
+<!--ja-->
+二つの読み方は、同じ構造、族、クラスでの `Worlds`{.Agda} の読み方であり、`Single`{.Agda} はそれらを再エクスポートする。
+
+性能についての注記：二つの読み方は、パラメータが三つだけの独立したモジュールに置く。パラメータが五つの `Single`{.Agda} の中で定義すると、構成可能宇宙の充足関係を通して論理式を読む章が約 7 % 遅くなった (`L.Coding.CodeDomainAdequacy` で 10.3 秒、層の読み方に特化した版では 9.7 秒であり、変換検査の回数は同じであった)。独立したモジュールに置くと、差は 3 % 以内である。
+<!--/-->
+
+```agda
+  open ZFStructure 𝒮
+  open Worlds 𝒮 𝒯 M public
+```
+
 <!--en-->
 The two worlds differ only in how environments are read: an inner environment `δ : Vec SM n`{.Agda} names outer values through `fst`{.Agda}, so `map (λ p → p .fst) δ`{.Agda} is the corresponding outer environment. The proofs below, however, work in the semantic hyperdoctrines of the two structures, whose predicates are functions on environments `Fin n → S`. The hyperdoctrine `HV` is the outer one, with constants read through `fst`{.Agda}, and `HM` is the inner one, with constants read as themselves.
 
@@ -162,23 +201,52 @@ Performance note: `HV` and `HM` are the hyperdoctrines [Sem₂](FOL.ZFStructure.
 <!--/-->
 
 ```agda
-  private module P = Pullback {K = SM} 𝒮M 𝒮 (λ m → m) (λ p → p .fst)
+  private module P = Pullback {K = SM} 𝒮M 𝒮 (𝒯 SM) (𝒯 S) (uniform SM S) (λ m → m) (λ p → p .fst)
   open P using () renaming ( module Sem₂ to HV ; module Sem₁ to HM )
 ```
 
 <!--en-->
-A vector is converted into such an environment by [look](FOL.Semantics.html#Agree.look){.Agda}, and [agree](FOL.Semantics.html#Agree.agree){.Agda} identifies the interpretation in each hyperdoctrine with satisfaction. The modules `HVd` and `HMd` open the two hyperdoctrines, and `AV` and `AM` are the agreement modules of the outer and the inner reading. `AM` writes its truth-value object as `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}, the spelling used in `HM`. With `sheafTruth SM`{.Agda}, which unfolds to the same object, the comparison of the two hyperdoctrines did not finish within 180 s.
+A vector is converted into such an environment by [look](FOL.Semantics.html#Agree.look){.Agda}, and [agree](FOL.Semantics.html#Agree.agree){.Agda} identifies the interpretation in each hyperdoctrine with satisfaction. The modules `HVd` and `HMd` open the two hyperdoctrines, and `AV` and `AM` are the agreement modules of the outer and the inner reading. `AM` writes its truth-value object as `𝒯 SM`{.Agda}, the spelling passed to `Pullback`{.Agda} for `HM`. In the sheaf reading, a spelling that only unfolds to the same object made the comparison of the two hyperdoctrines run past 180 s.
 <!--zh-->
-向量经 [look](FOL.Semantics.html#Agree.look){.Agda} 转为这样的环境，而 [agree](FOL.Semantics.html#Agree.agree){.Agda} 把各语境谓词预层中的解释与满足等同起来。模块 `HVd` 与 `HMd` 打开这两个语境谓词预层，`AV` 与 `AM` 分别是外层读法与内层读法的相符模块。`AM` 把真值对象写作 `sheafTruth (ZFStructure.S 𝒮M)`{.Agda}，与 `HM` 中的写法相同。若写作展开后相同的 `sheafTruth SM`{.Agda}，两个语境谓词预层之间的比较在 180 秒内没有完成。
+向量经 [look](FOL.Semantics.html#Agree.look){.Agda} 转为这样的环境，而 [agree](FOL.Semantics.html#Agree.agree){.Agda} 把各语境谓词预层中的解释与满足等同起来。模块 `HVd` 与 `HMd` 打开这两个语境谓词预层，`AV` 与 `AM` 分别是外层读法与内层读法的相符模块。`AM` 把真值对象写作 `𝒯 SM`{.Agda}，与为 `HM` 传给 `Pullback`{.Agda} 的写法相同。在层读法中，若写法只在展开后才是同一个对象，两个语境谓词预层之间的比较超过了 180 秒。
 <!--ja-->
-ベクトルは [look](FOL.Semantics.html#Agree.look){.Agda} によってそのような環境になり、[agree](FOL.Semantics.html#Agree.agree){.Agda} が各ハイパードクトリンでの解釈を充足と同一視する。モジュール `HVd` と `HMd` は二つのハイパードクトリンを開き、`AV` と `AM` はそれぞれ外側の読み方と内側の読み方の一致のモジュールである。`AM` は真理値対象を `HM` と同じく `sheafTruth (ZFStructure.S 𝒮M)`{.Agda} と書く。展開すれば同じ対象になる `sheafTruth SM`{.Agda} と書くと、二つのハイパードクトリンの比較が 180 秒以内に終わらなかった。
+ベクトルは [look](FOL.Semantics.html#Agree.look){.Agda} によってそのような環境になり、[agree](FOL.Semantics.html#Agree.agree){.Agda} が各ハイパードクトリンでの解釈を充足と同一視する。モジュール `HVd` と `HMd` は二つのハイパードクトリンを開き、`AV` と `AM` はそれぞれ外側の読み方と内側の読み方の一致のモジュールである。`AM` は真理値対象を、`HM` のために `Pullback`{.Agda} へ渡すのと同じく `𝒯 SM`{.Agda} と書く。層の読み方で、展開して初めて同じ対象になる書き方をすると、二つのハイパードクトリンの比較が 180 秒を超えた。
 <!--/-->
 
 ```agda
   private module HVd = Hyperdoctrine HV.hyperdoctrine
   private module HMd = Hyperdoctrine HM.hyperdoctrine
   private module AV = SemV.Agree SM (λ p → p .fst)
-  private module AM = FOL.Semantics.Agree 𝒮M (sheafTruth (ZFStructure.S 𝒮M)) SM (λ m → m)
+  private module AM = FOL.Semantics.Agree 𝒮M (𝒯 SM) SM (λ m → m)
+```
+
+<!--en-->
+The truth-value objects of the two worlds are `TV`{.Agda} and `TM`{.Agda}.
+<!--zh-->
+两个世界的真值对象是 `TV`{.Agda} 与 `TM`{.Agda}。
+<!--ja-->
+二つの世界の真理値対象は `TV`{.Agda} と `TM`{.Agda} である。
+<!--/-->
+
+```agda
+  private module TV = TruthValues (𝒯 S)
+  private module TM = TruthValues (𝒯 SM)
+```
+
+<!--en-->
+Uniformity gives the passages `toM`{.Agda} and `toV`{.Agda} between them: a truth value that holds in one world holds in the other.
+<!--zh-->
+一致性给出它们之间的过渡 `toM`{.Agda} 与 `toV`{.Agda}：在一个世界中成立的真值在另一个世界中也成立。
+<!--ja-->
+一様性がその間の移行 `toM`{.Agda} と `toV`{.Agda} を与える。一方の世界で成り立つ真理値は、他方の世界でも成り立つ。
+<!--/-->
+
+```agda
+  private
+    toM : (a : Ω) → TV.⟨ a ⟩ → TM.⟨ a ⟩
+    toM a = uniform S SM a .fst
+    toV : (a : Ω) → TM.⟨ a ⟩ → TV.⟨ a ⟩
+    toV a = uniform S SM a .snd
 ```
 
 <!--en-->
@@ -190,7 +258,6 @@ The projection `fsts`{.Agda} sends an inner environment to the outer one by proj
 <!--/-->
 
 ```agda
-  private
     fsts : ∀ {n} → HM.Env n → HV.Env n
     fsts δ i = δ i .fst
 ```
@@ -238,8 +305,8 @@ Four small lemmas connect the term evaluation on the two sides. One of them, tha
 
 ```agda
     inM : ∀ {n} (t : Term SM n) (δ : HM.Env n) (x : S)
-        → ⟨ x ∈ˢ HV.⟦ wkₜ t ⟧ₜ (HV.cons x (fsts δ)) ⟩♯ → x ∈ᶜ M
-    inM t δ x hx = trans (subst (λ s → ⟨ x ∈ˢ s ⟩♯) (HV.ev-wk t x (fsts δ) ∙ tm-fst t δ) hx)
+        → TV.⟨ x ∈ˢ HV.⟦ wkₜ t ⟧ₜ (HV.cons x (fsts δ)) ⟩ → x ∈ᶜ M
+    inM t δ x hx = trans (subst (λ s → TV.⟨ x ∈ˢ s ⟩) (HV.ev-wk t x (fsts δ) ∙ tm-fst t δ) hx)
                          (HM.⟦ t ⟧ₜ δ .snd)
 ```
 
@@ -338,15 +405,16 @@ A connective imposes the obligations of its two parts, and falsity imposes none.
 ```
 
 <!--en-->
-A bounded universal adds one equation: the outer universal over the guarded body, read at the projected environment, is the inner universal. The guarded body `B`{.Agda} says that membership in the bound implies the body, and each equation is proved by `Ω♯⁺≡`{.Agda} from two implications.
+A bounded universal adds one equation: the outer universal over the guarded body, read at the projected environment, is the inner universal. The guarded body `B`{.Agda} says that membership in the bound implies the body, and each equation is proved by the extensionality `TM.Ω-ext`{.Agda} of the inner truth values from two implications.
 <!--zh-->
-有界全称增加一个等式：外层的全称量化在投影后的环境处的取值，等于内层的全称量化。带界的公式体 `B`{.Agda} 说属于界蕴涵公式体，每个等式都由 `Ω♯⁺≡`{.Agda} 从两个蕴涵证明。
+有界全称增加一个等式：外层的全称量化在投影后的环境处的取值，等于内层的全称量化。带界的公式体 `B`{.Agda} 说属于界蕴涵公式体，每个等式都由内层真值的外延性 `TM.Ω-ext`{.Agda} 从两个蕴涵证明。
 <!--ja-->
-有界全称は等式を一つ加える。射影した環境で読んだ外側の全称量化が、内側の全称量化に等しいというものである。界を伴う本体 `B`{.Agda} は、界への所属が本体を含意することを述べ、各等式は二つの含意から `Ω♯⁺≡`{.Agda} で証明される。
+有界全称は等式を一つ加える。射影した環境で読んだ外側の全称量化が、内側の全称量化に等しいというものである。界を伴う本体 `B`{.Agda} は、界への所属が本体を含意することを述べ、各等式は内側の真理値の外延性 `TM.Ω-ext`{.Agda} により二つの含意から証明される。
 <!--/-->
 
 ```agda
-    Δ₀-obligation (δ-∀∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → Ω♯⁺≡ (fwd δ) (bwd δ)
+    Δ₀-obligation (δ-∀∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ →
+      TM.Ω-ext (λ h → fwd δ (toV (HVd.∀[ B ] (fsts δ)) h)) (λ h → toM (HVd.∀[ B ] (fsts δ)) (bwd δ h))
       where
       B : HVd.Pred _
       B = HVd.bound t HVd.⇒ HVd.⟦ φ ⟧
@@ -361,8 +429,9 @@ The step `fwd`{.Agda} from the outer verifier to the inner one instantiates it a
 <!--/-->
 
 ```agda
-      fwd : (δ : HM.Env _) → ⟨ HVd.∀[ B ] (fsts δ) ⟩♯ → ⟨ HMd.∀[ (λ ρ → B (fsts ρ)) ] δ ⟩♯
-      fwd δ h xm = subst (λ r → ⟨ B r ⟩♯) (sym (cons-fst xm δ)) (h (xm .fst))
+      fwd : (δ : HM.Env _) → TV.⟨ HVd.∀[ B ] (fsts δ) ⟩ → TM.⟨ HMd.∀[ (λ ρ → B (fsts ρ)) ] δ ⟩
+      fwd δ h = TM.∀-intro λ xm → toM (B (fsts (HM.cons xm δ)))
+        (subst (λ r → TV.⟨ B r ⟩) (sym (cons-fst xm δ)) (TV.∀-elim h (xm .fst)))
 ```
 
 <!--en-->
@@ -374,65 +443,103 @@ The step `bwd`{.Agda} from the inner verifier to the outer one must turn an arbi
 <!--/-->
 
 ```agda
-      bwd : (δ : HM.Env _) → ⟨ HMd.∀[ (λ ρ → B (fsts ρ)) ] δ ⟩♯ → ⟨ HVd.∀[ B ] (fsts δ) ⟩♯
-      bwd δ h x hx = subst (λ r → ⟨ B r ⟩♯) (cons-fst (x , inM t δ x hx) δ) (h (x , inM t δ x hx)) hx
+      bwd : (δ : HM.Env _) → TM.⟨ HMd.∀[ (λ ρ → B (fsts ρ)) ] δ ⟩ → TV.⟨ HVd.∀[ B ] (fsts δ) ⟩
+      bwd δ h = TV.∀-intro λ x → TV.⇒-intro λ hx → TV.⇒-elim
+        (subst (λ r → TV.⟨ B r ⟩) (cons-fst (x , inM t δ x hx) δ)
+          (toV (B (fsts (HM.cons (x , inM t δ x hx) δ))) (TM.∀-elim h (x , inM t δ x hx)))) hx
 ```
 
 <!--en-->
-For a bounded existential the roles are reversed. The guarded body `C`{.Agda} is the conjunction of the guard with the body, and the equation is again proved by `Ω♯⁺≡`{.Agda} from two implications, now between sheaf existentials.
+For a bounded existential the roles are reversed. The guarded body `C`{.Agda} is the conjunction of the guard with the body, and the equation is again proved by `TM.Ω-ext`{.Agda} from two implications, now between existentials.
 <!--zh-->
-对有界存在，角色互换。带界的公式体 `C`{.Agda} 是界的条件与公式体的合取，等式同样由 `Ω♯⁺≡`{.Agda} 从两个蕴涵证明，只是这里的蕴涵发生在层化存在量化之间。
+对有界存在，角色互换。带界的公式体 `C`{.Agda} 是界的条件与公式体的合取，等式同样由 `TM.Ω-ext`{.Agda} 从两个蕴涵证明，只是这里的蕴涵发生在存在量化之间。
 <!--ja-->
-有界存在では役割が入れ替わる。界を伴う本体 `C`{.Agda} は界の条件と本体の連言であり、等式はここでも二つの含意から `Ω♯⁺≡`{.Agda} で証明される。ただし含意は層化存在量化の間にある。
+有界存在では役割が入れ替わる。界を伴う本体 `C`{.Agda} は界の条件と本体の連言であり、等式はここでも二つの含意から `TM.Ω-ext`{.Agda} で証明される。ただし含意は存在量化の間にある。
 <!--/-->
 
 ```agda
-    Δ₀-obligation (δ-∃∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ → Ω♯⁺≡ (fwd δ) (bwd δ)
+    Δ₀-obligation (δ-∃∈ {t = t} {φ = φ} d) = Δ₀-obligation d , funExt λ δ →
+      TM.Ω-ext (λ h → fwd δ (toV (HVd.∃[ C ] (fsts δ)) h)) (λ h → toM (HVd.∃[ C ] (fsts δ)) (bwd δ h))
       where
       C : HVd.Pred _
       C = HVd.bound t HVd.∧ HVd.⟦ φ ⟧
 ```
 
 <!--en-->
-An outer witness is admitted to the inner carrier by `inM`{.Agda}, using the membership in the bound that the witness carries, and the rest of the witness is transported along `cons-fst`{.Agda}. The step runs under `map♯`{.Agda}, because the witness lives in a sheaf existential.
+An outer witness is admitted to the inner carrier by `inM`{.Agda}, using the membership in the bound that the witness carries, and the rest of the witness is transported along `cons-fst`{.Agda}. The step runs inside the elimination `TV.∃-elim`{.Agda} of the outer existential, into the inner existential, which is a truth value there by uniformity.
 <!--zh-->
-外层见证由 `inM`{.Agda} 纳入内层载体，所用的是见证自带的属于界的证明，见证的其余部分沿 `cons-fst`{.Agda} 传输。这一步在 `map♯`{.Agda} 之下进行，因为见证位于层化存在量化之中。
+外层见证由 `inM`{.Agda} 纳入内层载体，所用的是见证自带的属于界的证明，见证的其余部分沿 `cons-fst`{.Agda} 传输。这一步在外层存在量化的消去 `TV.∃-elim`{.Agda} 之内进行，目标是内层的存在量化；由一致性，它在外层也是真值。
 <!--ja-->
-外側の証人は、証人自身がもつ界への所属を使って `inM`{.Agda} によって内側の台へ入れられ、証人の残りは `cons-fst`{.Agda} に沿って移される。この段は `map♯`{.Agda} の下で行われる。証人が層化存在量化の中にあるからである。
+外側の証人は、証人自身がもつ界への所属を使って `inM`{.Agda} によって内側の台へ入れられ、証人の残りは `cons-fst`{.Agda} に沿って移される。この段は外側の存在量化の除去 `TV.∃-elim`{.Agda} の中で行われ、行き先は内側の存在量化である。一様性により、それは外側でも真理値である。
 <!--/-->
 
 ```agda
-      fwd : (δ : HM.Env _) → ⟨ HVd.∃[ C ] (fsts δ) ⟩♯ → ⟨ HMd.∃[ (λ ρ → C (fsts ρ)) ] δ ⟩♯
-      fwd δ = map♯ λ w → (w .fst , inM t δ (w .fst) (w .snd .fst))
-        , subst (λ r → ⟨ C r ⟩♯) (sym (cons-fst (w .fst , inM t δ (w .fst) (w .snd .fst)) δ)) (w .snd)
+      fwd : (δ : HM.Env _) → TV.⟨ HVd.∃[ C ] (fsts δ) ⟩ → TM.⟨ HMd.∃[ (λ ρ → C (fsts ρ)) ] δ ⟩
+      fwd δ h = toM E (TV.∃-elim {c = E} step h)
+        where
+        E : Ω
+        E = HMd.∃[ (λ ρ → C (fsts ρ)) ] δ
 ```
 
 <!--en-->
-An inner witness is projected to an outer one, again under `map♯`{.Agda}.
+The step at an outer witness `x`{.Agda} with its guarded body `c`{.Agda} introduces the inner existential at `x`{.Agda} paired with `inM`{.Agda}.
 <!--zh-->
-内层见证被投影为外层见证，同样在 `map♯`{.Agda} 之下进行。
+在外层见证 `x`{.Agda} 及其带界公式体 `c`{.Agda} 处，这一步以 `x`{.Agda} 配上 `inM`{.Agda} 引入内层存在量化。
 <!--ja-->
-内側の証人は外側の証人へ射影される。これも `map♯`{.Agda} の下で行われる。
+外側の証人 `x`{.Agda} とその界を伴う本体 `c`{.Agda} での一段は、`x`{.Agda} に `inM`{.Agda} を組にして内側の存在量化を導入する。
 <!--/-->
 
 ```agda
-      bwd : (δ : HM.Env _) → ⟨ HMd.∃[ (λ ρ → C (fsts ρ)) ] δ ⟩♯ → ⟨ HVd.∃[ C ] (fsts δ) ⟩♯
-      bwd δ = map♯ λ w → w .fst .fst , subst (λ r → ⟨ C r ⟩♯) (cons-fst (w .fst) δ) (w .snd)
+        step : (x : S) → TV.⟨ C (HV.cons x (fsts δ)) ⟩ → TV.⟨ E ⟩
+        step x c = toV E (TM.∃-intro (x , inM t δ x (TV.∧-fst c))
+          (toM (C (fsts (HM.cons (x , inM t δ x (TV.∧-fst c)) δ)))
+            (subst (λ r → TV.⟨ C r ⟩) (sym (cons-fst (x , inM t δ x (TV.∧-fst c)) δ)) c)))
 ```
 
 <!--en-->
-**Lemma** (`Σ₁-obligation`{.Agda}) For Σ₁ the exact equation fails in general, since an outer witness need not lie in `M`, so only the one-sided obligation is used, an entailment at each unbounded existential. The obligation `Σ₁-obligation`{.Agda} is built by recursion on the witness, using `exact→up`{.Agda} at a Δ₀ core and, at an unbounded existential, the fact that an inner witness projects to an outer one under `map♯`{.Agda}.
+An inner witness is projected to an outer one, inside the elimination `TM.∃-elim`{.Agda} of the inner existential.
 <!--zh-->
-**引理** (`Σ₁-obligation`{.Agda}) 对 Σ₁，精确的等式一般不成立，因为外层的存在见证未必属于 `M`，所以只用单向义务，即在每个无界存在处要求一个蕴涵。义务 `Σ₁-obligation`{.Agda} 对见证递归构造，在 Δ₀ 内核处用 `exact→up`{.Agda}，在无界存在处用内层见证在 `map♯`{.Agda} 之下投影为外层见证这一事实。
+内层见证被投影为外层见证，这在内层存在量化的消去 `TM.∃-elim`{.Agda} 之内进行。
 <!--ja-->
-**補題** (`Σ₁-obligation`{.Agda}) Σ₁ では正確な等式は一般には成り立たない。外側の存在証人が `M` に属するとは限らないからである。そこで片側の義務、すなわち各無制限の存在量化子での含意だけを使う。義務 `Σ₁-obligation`{.Agda} は証拠についての再帰で構成され、Δ₀ の核では `exact→up`{.Agda} を、無制限の存在量化子では内側の証人が `map♯`{.Agda} の下で外側の証人へ射影されることを使う。
+内側の証人は外側の証人へ射影される。これは内側の存在量化の除去 `TM.∃-elim`{.Agda} の中で行われる。
+<!--/-->
+
+```agda
+      bwd : (δ : HM.Env _) → TM.⟨ HMd.∃[ (λ ρ → C (fsts ρ)) ] δ ⟩ → TV.⟨ HVd.∃[ C ] (fsts δ) ⟩
+      bwd δ h = toV E (TM.∃-elim {c = E} step h)
+        where
+        E : Ω
+        E = HVd.∃[ C ] (fsts δ)
+```
+
+<!--en-->
+The step at an inner witness `xm`{.Agda} introduces the outer existential at its first projection.
+<!--zh-->
+在内层见证 `xm`{.Agda} 处，这一步在它的第一投影处引入外层存在量化。
+<!--ja-->
+内側の証人 `xm`{.Agda} での一段は、その第一射影で外側の存在量化を導入する。
+<!--/-->
+
+```agda
+        step : (xm : SM) → TM.⟨ C (fsts (HM.cons xm δ)) ⟩ → TM.⟨ E ⟩
+        step xm c = toM E (TV.∃-intro (xm .fst)
+          (toV (C (HV.cons (xm .fst) (fsts δ))) (subst (λ r → TM.⟨ C r ⟩) (cons-fst xm δ) c)))
+```
+
+<!--en-->
+**Lemma** (`Σ₁-obligation`{.Agda}) For Σ₁ the exact equation fails in general, since an outer witness need not lie in `M`, so only the one-sided obligation is used, an entailment at each unbounded existential. The obligation `Σ₁-obligation`{.Agda} is built by recursion on the witness, using `exact→up`{.Agda} at a Δ₀ core and, at an unbounded existential, the fact that an inner witness projects to an outer one, eliminated by `TM.∃-elim`{.Agda}.
+<!--zh-->
+**引理** (`Σ₁-obligation`{.Agda}) 对 Σ₁，精确的等式一般不成立，因为外层的存在见证未必属于 `M`，所以只用单向义务，即在每个无界存在处要求一个蕴涵。义务 `Σ₁-obligation`{.Agda} 对见证递归构造，在 Δ₀ 内核处用 `exact→up`{.Agda}，在无界存在处用内层见证经 `TM.∃-elim`{.Agda} 投影为外层见证这一事实。
+<!--ja-->
+**補題** (`Σ₁-obligation`{.Agda}) Σ₁ では正確な等式は一般には成り立たない。外側の存在証人が `M` に属するとは限らないからである。そこで片側の義務、すなわち各無制限の存在量化子での含意だけを使う。義務 `Σ₁-obligation`{.Agda} は証拠についての再帰で構成され、Δ₀ の核では `exact→up`{.Agda} を、無制限の存在量化子では内側の証人が `TM.∃-elim`{.Agda} を通して外側の証人へ射影されることを使う。
 <!--/-->
 
 ```agda
     Σ₁-obligation : ∀ {n} {φ : Formula SM n} → Σ₁ φ → UpObligation φ
     Σ₁-obligation (σ-Δ₀ d) = exact→up _ (Δ₀-obligation d)
-    Σ₁-obligation (σ-∃ {φ = φ} s) = Σ₁-obligation s , λ δ →
-      map♯ λ w → w .fst .fst , subst (λ r → ⟨ HVd.⟦ φ ⟧ r ⟩♯) (cons-fst (w .fst) δ) (w .snd)
+    Σ₁-obligation (σ-∃ {φ = φ} s) = Σ₁-obligation s , λ δ → TM.∃-elim {c = HVd.∃[ HVd.⟦ φ ⟧ ] (fsts δ)}
+      λ xm c → toM (HVd.∃[ HVd.⟦ φ ⟧ ] (fsts δ)) (TV.∃-intro (xm .fst)
+        (toV (HVd.⟦ φ ⟧ (HV.cons (xm .fst) (fsts δ))) (subst (λ r → TM.⟨ HVd.⟦ φ ⟧ r ⟩) (cons-fst xm δ) c)))
 ```
 
 <!--en-->
@@ -466,16 +573,16 @@ An inner witness is projected to an outer one, again under `map♯`{.Agda}.
 ```
 
 <!--en-->
-**Theorem** (`σ₁-up`{.Agda}) Σ₁ truth passes upward from the inner structure to the outer one. The theorem `σ₁-up`{.Agda} is an instance of `preservation-up`{.Agda}, the one-sided preservation theorem.
+**Theorem** (`σ₁-up`{.Agda}) Σ₁ truth passes upward from the inner structure to the outer one. The theorem `σ₁-up`{.Agda} is an instance of `preservation-up`{.Agda}, the one-sided preservation theorem, followed by the passage `toV`{.Agda} from the inner reading to the outer one.
 <!--zh-->
-**定理** (`σ₁-up`{.Agda}) Σ₁ 真值从内层结构向上传递到外层结构。定理 `σ₁-up`{.Agda} 是单向保持定理 `preservation-up`{.Agda} 的一个实例。
+**定理** (`σ₁-up`{.Agda}) Σ₁ 真值从内层结构向上传递到外层结构。定理 `σ₁-up`{.Agda} 是单向保持定理 `preservation-up`{.Agda} 的一个实例，随后经 `toV`{.Agda} 从内层读法过渡到外层读法。
 <!--ja-->
-**定理** (`σ₁-up`{.Agda}) Σ₁ の真理は内側の構造から外側の構造へ上向きに保存される。定理 `σ₁-up`{.Agda} は、片側の保存定理 `preservation-up`{.Agda} の一例である。
+**定理** (`σ₁-up`{.Agda}) Σ₁ の真理は内側の構造から外側の構造へ上向きに保存される。定理 `σ₁-up`{.Agda} は、片側の保存定理 `preservation-up`{.Agda} の一例であり、その後 `toV`{.Agda} で内側の読み方から外側の読み方へ移る。
 <!--/-->
 
 ```agda
   σ₁-up : ∀ {n} {φ : Formula SM n} → Σ₁ φ → (δ : Vec SM n)
-        → ⟨ δ ⊨ᵐ φ ⟩♯ → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩♯
+        → TM.⟨ δ ⊨ᵐ φ ⟩ → TV.⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩
 ```
 
 <!--en-->
@@ -487,11 +594,9 @@ An inner witness is projected to an outer one, again under `map♯`{.Agda}.
 <!--/-->
 
 ```agda
-  σ₁-up {φ = φ} s δ h =
-    subst ⟨_⟩♯ (AV.agree φ (map (λ p → p .fst) δ))
-      (subst (λ r → ⟨ HVd.⟦ φ ⟧ r ⟩♯) (lookup-map δ)
-        (preservation-up Σ₁ Σ₁-obligation s (AM.look δ)
-          (subst ⟨_⟩♯ (sym (AM.agree φ δ)) h)))
+  σ₁-up {φ = φ} s δ h = subst TV.⟨_⟩ (AV.agree φ (map (λ p → p .fst) δ))
+    (toV (HVd.⟦ φ ⟧ (AV.look (map (λ p → p .fst) δ))) (subst (λ r → TM.⟨ HVd.⟦ φ ⟧ r ⟩) (lookup-map δ)
+      (preservation-up Σ₁ Σ₁-obligation s (AM.look δ) (subst TM.⟨_⟩ (sym (AM.agree φ δ)) h))))
 ```
 
 <!--en-->
@@ -504,7 +609,7 @@ An inner witness is projected to an outer one, again under `map♯`{.Agda}.
 
 ```agda
   π₁-down : ∀ {n} {φ : Formula SM n} → Π₁ φ → (δ : Vec SM n)
-          → ⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩♯ → ⟨ δ ⊨ᵐ φ ⟩♯
+          → TV.⟨ (map (λ p → p .fst) δ) ⊨ᵛ φ ⟩ → TM.⟨ δ ⊨ᵐ φ ⟩
 ```
 
 <!--en-->
@@ -516,8 +621,8 @@ An inner witness is projected to an outer one, again under `map♯`{.Agda}.
 <!--/-->
 
 ```agda
-  π₁-down (π-Δ₀ d) δ = subst ⟨_⟩♯ (sym (abs₀ d δ))
-  π₁-down (π-∀ s)  δ h xm = π₁-down s (xm ∷ δ) (h (xm .fst))
+  π₁-down {φ = φ} (π-Δ₀ d) δ h = toM (δ ⊨ᵐ φ) (subst TV.⟨_⟩ (sym (abs₀ d δ)) h)
+  π₁-down (π-∀ s)          δ h = TM.∀-intro λ xm → π₁-down s (xm ∷ δ) (TV.∀-elim h (xm .fst))
 ```
 </div>
 </details>

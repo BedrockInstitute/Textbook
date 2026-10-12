@@ -78,7 +78,7 @@ The constructible structure also has an internal subset relation. For `a`{.Agda}
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( _⊆ˢ_ )
 ```
 

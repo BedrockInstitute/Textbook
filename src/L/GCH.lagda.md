@@ -61,7 +61,7 @@ The quantifier ranges over `S`{.Agda}, the carrier of the constructible structur
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open ZFStructure 𝒮ʟ using ( S )
 
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 ```
 
 <!--en-->

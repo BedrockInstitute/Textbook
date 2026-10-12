@@ -89,7 +89,7 @@ The power set is an operation of a model of ZF on this structure. The chapter wo
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ using ( isZFModel; module isZFModel; ℩-spec )
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth using ( isZFModel; module isZFModel; ℩-spec )
 ```
 
 <!--en-->

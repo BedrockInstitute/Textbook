@@ -107,7 +107,7 @@ The type `SetOf`{.Agda} of a predicate collects the constructible sets whose mem
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 

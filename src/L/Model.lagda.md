@@ -28,7 +28,7 @@ module L.Model {ℓ : Level} where
 
 ```agda
 open import Base.Resizing using ( NullResizing; Ω♯Resizing )
-open import FOL.ZFStructure using ( module TruthView; sheafTruth; _↾_ )
+open import FOL.ZFStructure using ( module TruthView; sheafTruth; sheafExtracts; _↾_; ↾-reflects )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 import FOL.ZFModel
 import L.Constructible
@@ -88,7 +88,7 @@ The numerals `AN`{.Agda}, infinity `AI`{.Agda} and separation by `Δ₀`{.Agda} 
   private module AN = L.Axioms.Numerals {ℓ} Ω♯r
   private module AI = L.Axioms.Infinity {ℓ} Ω♯r
   private module AS = L.Axioms.Separation {ℓ} Ω♯r
-  open FOL.ZFModel C.𝒮ʟ using ( isBasicModel )
+  open FOL.ZFModel C.𝒮ʟ sheafTruth using ( isBasicModel )
 ```
 
 <!--en-->
@@ -196,22 +196,23 @@ The chapters of the lift take both assumptions, null resizing `nr`{.Agda} and Ω
   private module AF = L.Axioms.Full {ℓ} nr Ω♯r
   private module AP = L.Axioms.Power {ℓ} nr Ω♯r
   private module CT = L.Choice.Transversal {ℓ} nr Ω♯r
-  open FOL.ZFModel C.𝒮ʟ using ( isZFModel; isZFCModel; BasicLift; assembleBasic )
+  open FOL.ZFModel C.𝒮ʟ sheafTruth using ( isZFModel; isZFCModel; BasicLift; assembleBasic; replacement-from-data )
 ```
 
 <!--en-->
-**Construction** (`liftL`{.Agda}) Separation and replacement for every formula, and the power set, lift the basic model to ZF.
+**Construction** (`liftL`{.Agda}) Separation and replacement for every formula, and the power set, lift the basic model to ZF. Replacement is proved with the images given as data (`AF.hasReplacementL`{.Agda}), while the axiom states its hypothesis in the truth values. Since `L`{.Agda} is a [sheaf]{.term-ref #sheaf} (`C.isSheafL`{.Agda}), its sheaf reading extracts unique witnesses, and `replacement-from-data`{.Agda} passes from the one form to the other; equality of restricted elements is reflected by `↾-reflects`{.Agda}.
 <!--zh-->
-**构造** (`liftL`{.Agda}) 对任意公式的分离与替换，以及幂集，把基本模型提升为 ZF。
+**构造** (`liftL`{.Agda}) 对任意公式的分离与替换，以及幂集，把基本模型提升为 ZF。替换以作为数据给出的像来证明 (`AF.hasReplacementL`{.Agda})，而公理在真值中陈述它的前提。由于 `L`{.Agda} 是[层]{.term-ref #sheaf} (`C.isSheafL`{.Agda})，它的层读法能提取唯一的见证，`replacement-from-data`{.Agda} 完成从一种形式到另一种形式的过渡；限制后元素的相等由 `↾-reflects`{.Agda} 反映。
 <!--ja-->
-**構成** (`liftL`{.Agda}) 任意の論理式による分出と置換、および冪集合が、基本モデルを ZF へ持ち上げる。
+**構成** (`liftL`{.Agda}) 任意の論理式による分出と置換、および冪集合が、基本モデルを ZF へ持ち上げる。置換はデータとして与えた像で証明される (`AF.hasReplacementL`{.Agda}) が、公理はその仮定を真理値で述べる。`L`{.Agda} は[層]{.term-ref #sheaf}である (`C.isSheafL`{.Agda}) から、その層の読み方は一意な証人を取り出せ、`replacement-from-data`{.Agda} が一方の形から他方へ移る。制限された元の相等は `↾-reflects`{.Agda} が反映する。
 <!--/-->
 
 ```agda
   liftL : BasicLift
   liftL = record
     { hasSeparation  = AF.hasSeparationL
-    ; hasReplacement = AF.hasReplacementL
+    ; hasReplacement = replacement-from-data (sheafExtracts C.isSheafL) (↾-reflects {𝒮 = 𝒮ᵥ} {M = C.isL})
+                         AF.hasReplacementL
     ; hasPower       = AP.hasPowerL }
 ```
 
@@ -331,7 +332,7 @@ The field `zf`{.Agda} asks that the restricted structure `𝒮ᵥ ↾ M`{.Agda} 
 <!--/-->
 
 ```agda
-      zf         : FOL.ZFModel.isZFModel (𝒮ᵥ ↾ M)
+      zf         : FOL.ZFModel.isZFModel (𝒮ᵥ ↾ M) sheafTruth
 ```
 
 </div>

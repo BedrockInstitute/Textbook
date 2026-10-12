@@ -30,7 +30,7 @@ module L.Axioms.Infinity {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf using ( Ω♯⁺; Ω♯⁺≡; ∣_∣♯; map♯; module Connectives )
 import FOL.ZFModel
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ω; ω→; ω← )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL )
 open import L.Ordinal {ℓ} Ω♯r using ( suc-ord; ω-ord )
@@ -56,7 +56,7 @@ The preceding chapter produced the numerals of `L` one at a time, each as a cons
 ```agda
 open ZFStructure 𝒮ʟ
 open Connectives {ℓ}
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
 open ModelL using ( Infinity )
 ```
 

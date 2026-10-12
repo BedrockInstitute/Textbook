@@ -32,7 +32,7 @@ module L.Definability {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
 open import Base.InternalLEM using ( ¬¬→∥∥♯₀ )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈; ⊤̇ )
 open import FOL.LevyHierarchy using ( Δ₀ )
@@ -713,15 +713,15 @@ The atom is satisfied at `m`{.Agda}, because `y`{.Agda} belongs to `⟪ A ⟫↪
 ```
 
 <!--en-->
-The reading in the induced structure and the reading in the hierarchy agree on `Δ₀`{.Agda} formulas, because `A`{.Agda} is transitive. This is the absoluteness of `Δ₀`{.Agda} formulas for the class `M`{.Agda}, which the module `FOL.Absoluteness.Single`{.Agda} proves. We name its instance `Abs`{.Agda}.
+The reading in the induced structure and the reading in the hierarchy agree on `Δ₀`{.Agda} formulas, because `A`{.Agda} is transitive. This is the absoluteness of `Δ₀`{.Agda} formulas for the class `M`{.Agda}, which the module `FOL.Absoluteness.Single`{.Agda} proves in the sheaf reading (`sheafTruth`{.Agda}, uniform by `sheafUniform`{.Agda}). We name its instance `Abs`{.Agda}.
 <!--zh-->
-由于 `A`{.Agda} 传递，诱导结构中的读法与累积层级中的读法在 `Δ₀`{.Agda} 公式上一致。这是 `Δ₀`{.Agda} 公式对类 `M`{.Agda} 的绝对性，由模块 `FOL.Absoluteness.Single`{.Agda} 证明。我们把它的实例命名为 `Abs`{.Agda}。
+由于 `A`{.Agda} 传递，诱导结构中的读法与累积层级中的读法在 `Δ₀`{.Agda} 公式上一致。这是 `Δ₀`{.Agda} 公式对类 `M`{.Agda} 的绝对性，由模块 `FOL.Absoluteness.Single`{.Agda} 在层读法 (`sheafTruth`{.Agda}，由 `sheafUniform`{.Agda} 知它是一致的) 下证明。我们把它的实例命名为 `Abs`{.Agda}。
 <!--ja-->
-`A`{.Agda} が推移的なので、誘導された構造での読みと階層での読みは `Δ₀`{.Agda} の論理式で一致する。これはクラス `M`{.Agda} についての `Δ₀`{.Agda} 論理式の絶対性であり、モジュール `FOL.Absoluteness.Single`{.Agda} が証明する。その実例を `Abs`{.Agda} と名付ける。
+`A`{.Agda} が推移的なので、誘導された構造での読みと階層での読みは `Δ₀`{.Agda} の論理式で一致する。これはクラス `M`{.Agda} についての `Δ₀`{.Agda} 論理式の絶対性であり、モジュール `FOL.Absoluteness.Single`{.Agda} が層の読み方 (`sheafTruth`{.Agda}。`sheafUniform`{.Agda} により一様である) で証明する。その実例を `Abs`{.Agda} と名付ける。
 <!--/-->
 
 ```agda
-    module Abs = FOL.Absoluteness.Single 𝒮ᵥ M Atrans
+    module Abs = FOL.Absoluteness.Single 𝒮ᵥ sheafTruth sheafUniform M Atrans
 ```
 
 <!--en-->
