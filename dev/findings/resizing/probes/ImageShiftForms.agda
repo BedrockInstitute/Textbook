@@ -21,9 +21,9 @@ module ImageShiftForms {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; ⟨_⟩♯; ∥∥♯→¬¬; ∣_∣♯; stable→null; nullΠ; isSheafΣnull; isSheaf→null )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing; NullResizing; lowerNull )
-open import Base.ResizedLEM using ( LEM; LEM→isNull )
+open import Base.InternalClassical using ( LEM; LEM→isNull )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Semantics

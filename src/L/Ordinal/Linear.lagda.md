@@ -30,7 +30,7 @@ module L.Ordinal.Linear {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
-open import Base.InternalLEM using ( hasSize; byCasesˢ; null→stableˢ; ¬¬→∥∥♯₀ )
+open import Base.InternalClassical using ( hasSize; byCasesˢ; null→stableˢ; ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-small; isProp∈ᵗ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )

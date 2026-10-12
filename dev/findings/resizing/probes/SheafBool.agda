@@ -5,7 +5,7 @@
 --       its sheaf-existential form is the principle itself (the small copies
 --       over an irrefutable P glue as a Π-type).
 --   (2) isSheafBool→WLEM: Bool itself is an ℓ-sheaf only under weak excluded
---       middle at ℓ; its sheafification is Bool♯ ≃ Ω♯ ℓ (Base.InternalLEM), which
+--       middle at ℓ; its sheafification is Bool♯ ≃ Ω♯ ℓ (SheafifiedBooleans.agda), which
 --       is small exactly under Ω♯-resizing.
 open import Base.Prelude
 module SheafBool {ℓ : Level} where
@@ -13,9 +13,8 @@ module SheafBool {ℓ : Level} where
 open import Base.DoubleNegationSheaf
   using ( isNull; isSheaf; glueSheaf; glueSheaf-β; glueHProp♯; glueHProp♯-β; sepHProp♯
         ; Ω♯; decProp; irrefutableDec )
-open import Base.InternalLEM using ( isPropIsEssSmall )
-open import Base.Resizing using ( Ω♯Resizing )
-open import Base.ResizedLEM using ( WLEM )
+open import Base.Resizing using ( Ω♯Resizing; isPropIsEssSmall )
+open import Base.InternalClassical using ( WLEM )
 open import Cubical.Data.Bool using ( Bool; true; false; true≢false; false≢true )
 open import Cubical.Foundations.Equiv using ( secEq; retEq )
 

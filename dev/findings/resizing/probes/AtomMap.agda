@@ -15,14 +15,15 @@ open import Base.Prelude
 module AtomMap {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; isPropIsNull; Ω♯; ⟨_⟩♯; Ω♯≡; ↑⁺; ∥∥♯→¬¬; null⊤; null¬; isSetHProp♯ )
-open import Base.InternalLEM using ( hasSize; isEssSmall )
+  using ( isIrrefutable; isNull; isPropIsNull; Ω♯; ⟨_⟩♯; Ω♯≡; ∥∥♯→¬¬; null⊤; null¬; isSetHProp♯ )
+open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing
-  using ( NullResizing; StableResizing; Ω♯Resizing; CoveredResizing; Ω♭Resizing; Ω♭
-        ; liftΩ♯; Ω⁺♯→Ω♯⁺; split; irrefutableOuter; hProp≃ΣΩ♭
-        ; StableResizing→isEquivLiftΩ♯; isEquivLiftΩ♯→StableResizing
-        ; NullResizing→isEquiv↑⁺; isEquiv↑⁺→NullResizing; NullResizing→StableResizing )
-open import Base.ResizedLEM using ( NullResizing→isEquivΩ⁺♯→Ω♯⁺; isEquivΩ⁺♯→Ω♯⁺→NullResizing )
+  using ( NullResizing; StableResizing; Ω♯Resizing; isEssSmall; liftΩ♯
+        ; StableResizing→isEquivLiftΩ♯; isEquivLiftΩ♯→StableResizing; NullResizing→StableResizing )
+open import OuterPart using ( CoveredResizing; Ω♭Resizing; Ω♭; split; irrefutableOuter; hProp≃ΣΩ♭ )
+open import LiftFactorization
+  using ( ↑⁺; Ω⁺♯→Ω♯⁺; NullResizing→isEquiv↑⁺; isEquiv↑⁺→NullResizing
+        ; NullResizing→isEquivΩ⁺♯→Ω♯⁺; isEquivΩ⁺♯→Ω♯⁺→NullResizing )
 
 open import Cubical.Foundations.Equiv using ( isEquiv; compEquiv; invEquiv; propBiimpl→Equiv; secEq; equivΠ; equivΠCod; idEquiv )
 open import Cubical.Data.Sigma using ( Σ-cong-equiv; Σ-cong-equiv-snd; Σ-cong-equiv-fst )

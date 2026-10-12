@@ -1,9 +1,16 @@
 # The map of resizing principles
 
-Status: 2026-10-12. Probes: [AtomMap.agda](../probes/AtomMap.agda),
+Status: 2026-10-13. Probes: [AtomMap.agda](../probes/AtomMap.agda),
 [DataImageShift.agda](../probes/DataImageShift.agda) (F3a). Definitions
 referred to below are in `src/Base/Resizing.lagda.md` and
-`src/Base/ResizedLEM.lagda.md` unless a probe is named.
+`src/Base/InternalClassical.lagda.md` unless a probe is named. The material
+that left the book in wave M5a of the route-2 migration (2026-10-13; last
+typechecked in `src` at `170b61b0`) is kept in the probes [OuterPart.agda](../probes/OuterPart.agda) (`split`,
+`Ω♭`, `hProp≃ΣΩ♭`, `CoveredResizing`, `Ω♭Resizing`), [LiftFactorization.agda](../probes/LiftFactorization.agda) (`↑⁺`,
+`Ω⁺♯→Ω♯⁺` and their equivalences) and [ExcludedMiddleOneLevelUp.agda](../probes/ExcludedMiddleOneLevelUp.agda) (`LEM♯⁺`, `WLEM♯⁺`, `Classical`
+and their equivalences); citations below name them. The book's present map is
+the grid of `Base.Resizing` (three questions, two rows, the middle column
+`PropResizing`, `NullResizing`, `Description`, `StableResizing`).
 
 ## Two topologies
 
@@ -23,7 +30,7 @@ shared by `nr` and `sr`.
 Rows are the two questions Voevodsky asks of a universe of truth values:
 invariance (the lift from `ℓ` to `ℓ-suc ℓ` is an equivalence) and smallness
 (the type is essentially small). Columns are the two parts of `split`
-(`Base.Resizing`): the inner part `¬¬A : Ω♯` and the outer part
+([OuterPart.agda](../probes/OuterPart.agda)): the inner part `¬¬A : Ω♯` and the outer part
 `(¬¬A ⇒ A) : Ω♭`.
 
 | | ♯ (inner parts, `Ω♯ ℓ`) | ♭ (outer parts, `Ω♭ ℓ`) |
@@ -49,7 +56,7 @@ excluded middle.
 
 `CoveredResizing` does not imply `IrrefutableResizing` [E, model K]: `LEM ℓ₀`
 holds in K and gives `CoveredResizing` (`LEM→CoveredResizing` in
-`Base.ResizedLEM`) [C for the lemma], while `nr` fails there, hence
+[OuterPart.agda](../probes/OuterPart.agda)) [C for the lemma], while `nr` fails there, hence
 `IrrefutableResizing` fails. So `CoveredResizing ⇏ PropResizing`, and also
 `CoveredResizing ⇏ nr`; see
 [kripke-constant-small-universe.md](../models/kripke-constant-small-universe.md).
@@ -62,14 +69,14 @@ What remains of the 2x2 picture:
   strict [E, model K], and `Description` sits between `nr` and `sr`.
   `IrrefutableResizing` is the top of the row. `CoveredResizing` is the
   complement of `nr` inside it: propositional resizing is `nr` together with
-  `CoveredResizing` [E, stated in the prose of `Base.Resizing`, not proved
-  there], and `CoveredResizing` alone gives neither `nr` nor the top [E, K].
+  `CoveredResizing` [E, stated in the prose of `Base.Resizing` until
+  `170b61b0`, not proved there], and `CoveredResizing` alone gives neither `nr` nor the top [E, K].
 
 Joins, the composite principles of the literature as conjunctions of cells:
 
 | Principle | Smallness of | Cells | Evidence |
 | --- | --- | --- | --- |
-| propositional resizing | each proposition one level up | `IrrefutableResizing` alone | [C, M2: `PropResizing→IrrefutableResizing`; F3a: `irrefutableResizing→propResizing`]. M2 (`StableResizing×IrrefutableResizing→PropResizing`) is correct but its conjunct `sr` is redundant; the book's decomposition is `nr` with `CoveredResizing` [E, prose of `Base.Resizing`] |
+| propositional resizing | each proposition one level up | `IrrefutableResizing` alone | [C, M2: `PropResizing→IrrefutableResizing`; F3a: `irrefutableResizing→propResizing`]. M2 (`StableResizing×IrrefutableResizing→PropResizing`) is correct but its conjunct `sr` is redundant; the former book's decomposition is `nr` with `CoveredResizing` [E, prose of `Base.Resizing` until `170b61b0`] |
 | Ω-resizing | `hProp ℓ` | `Ω♯r`, `Ω♭r`; also `Ω♭r` alone | [C, M5 both directions; `Ω♭Resizing↔ΩResizing` in RowDecomposition] |
 | Ω⁺♯-resizing | `Ω♯ (ℓ-suc ℓ)` | `sr`, `Ω♯r` | [C, M4: `Ω⁺♯Resizing→StableResizing`, `Ω⁺♯Resizing→Ω♯Resizing`, `StableResizing×Ω♯Resizing→Ω⁺♯Resizing`] |
 | Ω⁺-resizing | `hProp (ℓ-suc ℓ)` | all four, of which `sr` is redundant given `IrrefutableResizing` | [E: `hProp≃ΣΩ♭` one level up, M4 for the base and `IrrefutableResizing` with `Ω♭r` for the fibres; C for the redundancy of `sr`, F3a] |
@@ -79,7 +86,7 @@ Correspondence with de Jong and Escardó, *On small types in univalent
 foundations*, LMCS 19(2), 2023 [L]: their propositional resizing is the first
 row of the joins, that is the ♭ invariance cell, their Ω-resizing is Ω⁺-resizing
 here, their Ω¬¬-resizing is the ♯ smallness cell. Their result that weak
-excluded middle gives Ω¬¬-resizing is `WLEM→Ω♯Resizing` in `Base.ResizedLEM`.
+excluded middle gives Ω¬¬-resizing is `WLEM→Ω♯Resizing` in `Base.Resizing`.
 
 The ♯ column is one principle, "the stable propositions one level up are
 essentially small" (Ω⁺♯-resizing), which splits into `sr` and `Ω♯r` [C, M4].
@@ -97,7 +104,7 @@ The lift `↑⁺ : Ω♯ ℓ → Ω♯⁺ ℓ` factors as `Ω⁺♯→Ω♯⁺ �
 The second step alone forces the first (`second-forces-first`) [C]: if every
 level-`ℓ` null proposition one level up is stable at its own level, the
 irrefutable decision `Q ∨̃ ¬̃ Q` holds, which is `LEM♯⁺`, which is `nr`
-(`isEquivΩ⁺♯→Ω♯⁺→NullResizing` in `Base.ResizedLEM`). This is
+(`isEquivΩ⁺♯→Ω♯⁺→NullResizing` in [LiftFactorization.agda](../probes/LiftFactorization.agda)). This is
 the precise form of "there is no complement X with `sr` and X equivalent to
 `nr`": the complement that `split` suggests, resizing of the outer parts of
 `Ω♯⁺`, is equivalent to ¬¬-stability of `Ω♯⁺`, which is `nr` itself, just as
@@ -105,8 +112,8 @@ double-negation elimination alone gives excluded middle. A general statement
 that no weaker complement exists is not claimed; trivial complements such as
 `sr → nr` always exist.
 
-The readings by excluded middle (in src): `NullResizing ⟺ LEM♯⁺`,
-`StableResizing ⟺ WLEM♯⁺`.
+The readings by internal excluded middle in the sheaf reading ([ExcludedMiddleOneLevelUp.agda](../probes/ExcludedMiddleOneLevelUp.agda)):
+`NullResizing ⟺ LEM♯⁺`, `StableResizing ⟺ WLEM♯⁺`.
 
 ## Related facts around the atoms
 
@@ -115,11 +122,11 @@ The readings by excluded middle (in src): `NullResizing ⟺ LEM♯⁺`,
   statement "every `P : Ω♯⁺ ℓ` is, in the sheaf existential, equivalent to some
   `Q : Ω♯ ℓ`" (`NullResizing♯`) is a null proposition, follows from `LEM♯⁺`,
   and extracts to `nr` because `Ω♯ ℓ` is a sheaf and the small copy is unique.
-  The book keeps only the cycle `LEM♯⁺ ↔ NullResizing` (`Base.ResizedLEM`).
+  The cycle `LEM♯⁺ ↔ NullResizing` is in [ExcludedMiddleOneLevelUp.agda](../probes/ExcludedMiddleOneLevelUp.agda); the book states neither form.
 - `Ω♯r` is a null proposition, so its sheaf-existential form is itself
   (`nullΩ♯Resizing`) [C, [SheafBool.agda](../probes/SheafBool.agda)].
 - `Bool` is an `ℓ`-sheaf only under `WLEM ℓ` (`isSheafBool→WLEM`) [C,
-  SheafBool]; its sheafification is `Bool♯ ≃ Ω♯ ℓ` (in src), small exactly
+  SheafBool]; its sheafification is `Bool♯ ≃ Ω♯ ℓ` [C, [SheafifiedBooleans.agda](../probes/SheafifiedBooleans.agda)], small exactly
   under `Ω♯r`.
 - `Ω♯r` is "every set has a small type of members" and "`{∅,{∅}}` has a monic
   presentation by a small sheaf set"; see
@@ -159,7 +166,7 @@ Assessments:
 | `Ω♯r ⇏ sr` | holds [E] | model F: `LEM ℓ₀`, hence `Ω♯r`, holds and `sr` fails; see [kripke-constant-small-universe.md](../models/kripke-constant-small-universe.md) |
 | ♯ column ⇏ ♭ column | holds for the invariance cell [E] | model K has `sr` and `Ω♯r` and refutes `IrrefutableResizing` (it refutes `nr`, which the cell implies [C, F3a]) |
 | ♭ column ⇏ ♯ column | refuted in both rows [C] | `IrrefutableResizing → sr` (F3a with `PropResizing→StableResizing`); `Ω♭Resizing → Ω♯Resizing` (`Ω♭Resizing→Ω♯Resizing`, RowDecomposition) |
-| `LEM (ℓ-suc ℓ)` ⟹ all four | holds | [E; `LEM→Ω♭Resizing`, `LEM→CoveredResizing` in src] |
+| `LEM (ℓ-suc ℓ)` ⟹ all four | holds | [E; `LEM→Ω♭Resizing`, `LEM→CoveredResizing` in [OuterPart.agda](../probes/OuterPart.agda); `LEM→PropResizing`, `LEM→ΩResizing` in `Base.Resizing`] |
 | `sr ∧ Ω♯r ⇏ nr`, and `WLEM` at every level `⇏ nr` | holds [E] | model K: `WLEM` at all levels, `sr`, `Ω♯r` and `¬nr`; see [kripke-constant-small-universe.md](../models/kripke-constant-small-universe.md). This settles the 2026-10-09 questions "does `WLEM` give `nr`, `Ω♯⁺`-resizing or propositional resizing" negatively |
 | the atoms imply neither `WLEM` nor `LEM` | holds, 85 % [E] | the sheaf topos on the real line has a small subobject classifier and refutes De Morgan's law; see [sheaf-toposes.md](../models/sheaf-toposes.md) for the reservation |
 | propositional resizing ⟹ Ω-resizing (de Jong and Escardó's question) | not provable, 75 % [E] | pointwise resizing does not produce a small type representing the universe of propositions; the literature reaches smallness only one universe up (Prop. 2.5 [L]); see [open-questions.md](../open-questions.md), F7 |

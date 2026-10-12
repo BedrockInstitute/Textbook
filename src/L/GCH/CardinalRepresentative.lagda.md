@@ -54,7 +54,7 @@ open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL; module LeastCardI
 open import L.WellOrder.Base {ℓ} using ( IsLeast; module SWO♯ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 open import V.Description using ( Description→StableResizing )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl-trans; stableInjL )
 ```
 

@@ -31,7 +31,7 @@ module V.Constructions {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ; ⟨_⟩♯ )
 open import Base.Resizing using ( module Encoding )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; ∈-small; ∈-smallNull; isProp∈ᵗ )

@@ -18,7 +18,7 @@ The prototype preceded the book's `V♯` chapters and uses their earlier names:
 the two-level `ΩResizing (ℓ-suc ℓ) ℓ` as the single assumption, `∥_∥ᶜ` for the
 sheaf existential. Its layers `Null`, `VB`, `VBExt`, `Sharp`, `USheaf`,
 `Resizing`, `Logic`, `Universe`, `Presentation`, `Constructions` and
-`Semantics` are now taught by `Base.DoubleNegationSheaf`, `Base.InternalLEM`,
+`Semantics` are now taught by `Base.DoubleNegationSheaf`, `Base.InternalClassical`,
 `Base.Resizing`, `V.Hierarchy`, `V.Presentation`, `V.Constructions` and
 `FOL.Semantics`; they are kept only as dependencies.
 

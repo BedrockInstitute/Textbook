@@ -32,7 +32,7 @@ module L.ExistentialReflection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; absurd♯; stable→null
         ; module Connectives )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import V.Description

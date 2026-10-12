@@ -31,7 +31,7 @@ module L.Stage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; null¬; stable→null; Ω♯; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
         ; absurd♯; extract; module Connectives )
-open import Base.InternalLEM using ( hasSize; byCasesˢ; ¬¬♯ )
+open import Base.InternalClassical using ( hasSize; byCasesˢ; ¬¬♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; ∈-small )
 open import V.Description using ( Description; describe; Description→StableResizing )

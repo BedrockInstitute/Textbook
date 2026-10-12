@@ -15,10 +15,10 @@ module V.Description where
 open import Base.Prelude
 open import Base.DoubleNegationSheaf
   using ( Ω♯; ⟨_⟩♯; isSheaf; stable→null; ∥_∥♯[_]; ∣_∣♯; rec♯; absurd♯; module Connectives )
-open import Base.InternalLEM
+open import Base.InternalClassical
   using ( hasSize; isPropHasSize; nullHasSize; null→stable; null→stableˢ; ¬¬♯; Stable≡; Extraction
         ; isSheaf↔Extraction )
-open import Base.Resizing using ( NullResizing; StableResizing; lowerNull; NullResizing↔SheafLift; module Separated )
+open import Base.Resizing using ( NullResizing; StableResizing; lowerNull; NullResizing↔SheafLift; Separated )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; Extracts; module TruthView )
 open import FOL.Syntax using ( Formula; ⊥̇; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
@@ -548,7 +548,7 @@ NullResizing→Description nr = NullResizing↔SheafLift .fst nr V♯ trunc isSh
 
 ```agda
 Description→StableResizing : ∀ {ℓ} → Description ℓ → StableResizing ℓ
-Description→StableResizing {ℓ} ds = Separated.stableResizing V♯ ds one ∅ (λ y → Stable.∈-small ∅ y .fst) s₀ s₁
+Description→StableResizing {ℓ} ds = Separated V♯ ds one ∅ (λ y → Stable.∈-small ∅ y .fst) s₀ s₁
 ```
 
 <!--en-->

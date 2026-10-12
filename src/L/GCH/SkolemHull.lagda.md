@@ -31,7 +31,7 @@ module L.GCH.SkolemHull {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull; extract )
-open import Base.InternalLEM using ( hasSize; null→stableˢ; byCasesˢ )
+open import Base.InternalClassical using ( hasSize; null→stableˢ; byCasesˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
 open import FOL.Syntax using
   ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )

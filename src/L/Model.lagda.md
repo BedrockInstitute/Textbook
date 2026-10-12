@@ -29,7 +29,7 @@ module L.Model {ℓ : Level} where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯; Ω♯⁺; ⟨_⟩♯; Ω♯≡; Ω♯⁺≡; ∣_∣♯; map♯; ∥∥♯→¬¬; extract )
-open import Base.InternalLEM using ( hasSize; null→stableˢ; null→stable )
+open import Base.InternalClassical using ( hasSize; null→stableˢ; null→stable )
 open import Base.Resizing using ( Ω♯Resizing; lowerNull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Hyperdoctrine using ( TruthValues )

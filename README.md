@@ -27,16 +27,21 @@ The first, self-contained target was a full mechanization of
 > double-negation sheaf. This is a semantic theorem internal to the host.
 
 **It is proved.** `L⊨GCH` and `L⊨ZFC` are both stated in
-[src/Origin.lagda.md](src/Origin.lagda.md), each on resizing principles and
-nothing else: the metatheory assumes no excluded middle and no choice principle.
-Null resizing `NullResizing ℓ` gives every null proposition one level up a copy
-at the level below; Ω♯-resizing `Ω♯Resizing ℓ` says that the small truth values
-`Ω♯ ℓ`, the stable propositions of a level, form a small type. Both follow from
-the familiar Ω⁺-resizing.
+[src/Origin.lagda.md](src/Origin.lagda.md), each on two principles, one of
+existence and one of size, and nothing else: the metatheory assumes no excluded middle and no choice principle.
+The description principle `Description ℓ` says that the cumulative hierarchy
+`V♯` is a sheaf one level up: every set described uniquely up to double
+negation exists as data. Ω♯-resizing `Ω♯Resizing ℓ` says that the small truth
+values `Ω♯ ℓ`, the stable propositions of a level, form a small type. Both
+follow from the familiar Ω⁺-resizing. The truth values of the models are the
+stable propositions one level up, tested at their own level, where classical
+logic holds at no cost.
 Each model theorem keeps a per-axiom assumption ledger: in `V♯` most axioms of ZF
-consume neither atom, and in `L` Ω♯-resizing builds the stages, while null
-resizing pays for separation and replacement for every formula, power set and
-choice.
+consume nothing, union and power set consume Ω♯-resizing, separation for every
+formula consumes stable resizing (derived from the description principle) and
+replacement consumes the description principle; in `L` Ω♯-resizing builds the
+stages, while the description principle pays for separation and replacement for
+every formula, power set, choice and GCH.
 GCH itself is stated internally: internal cardinals, internal injections, the
 model's own power set.
 The proof term is `L⊨GCH` in `src/L/GCH/Theorem.lagda.md`.

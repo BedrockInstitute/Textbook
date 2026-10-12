@@ -237,7 +237,7 @@ Target: from `ImageShift`, `sr` and `Ω♯r`, produce `Sheaf⁺ V♯` or
    never the existence of `b` as data.
 4. **`RepShift` as an intermediate.** Under `sr`, `ImageShift ⟺ RepShiftᵐ`
    [C, F3d], and `RepShiftᵐ` is again a ¬¬ statement.
-5. **`sr` through `WLEM♯⁺`.** `sr ⟺ WLEM♯⁺` (src). `Coll a₀ u` is null and
+5. **`sr` through `WLEM♯⁺`.** `sr ⟺ WLEM♯⁺` ([ExcludedMiddleOneLevelUp.agda](../probes/ExcludedMiddleOneLevelUp.agda)). `Coll a₀ u` is null and
    irrefutable, so its weak decision is trivially the right disjunct. `Ω♯r`
    codes the stable truth values (AtomMap M4), and `Coll` is not one.
 6. **The exact gap.** By F3b the question is the stability of the ℓ-null

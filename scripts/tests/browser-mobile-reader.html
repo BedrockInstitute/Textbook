@@ -101,7 +101,7 @@ document.querySelector('#run').onclick=async()=>{
   check(syntaxHeading&&Math.abs(syntaxHeading.getBoundingClientRect().top-syntaxTop.bottom)<3,
     'mobile syntax inspection begins at its introductory subsection');
   d.querySelector('.definition-modal-close').click();
-  await load('/zh/Base.ResizedLEM.html');
+  await load('/zh/Base.Resizing.html');
   await until(()=>readerReady(frame.contentWindow));
   w=frame.contentWindow;d=w.document;
   const leaf=d.querySelector('pre.Agda .expr-node a[data-type]'),block=leaf.closest('pre'),originalParent=block.parentElement;

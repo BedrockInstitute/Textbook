@@ -24,7 +24,7 @@ the note of its subject when it is settled.
 
 Settled on 2026-10-12: F4, "`CoveredResizing → IrrefutableResizing`?", is
 answered negatively by model K [E]: `LEM ℓ₀` holds there and gives
-`CoveredResizing` (`LEM→CoveredResizing`, in src), while `IrrefutableResizing`,
+`CoveredResizing` (`LEM→CoveredResizing`, [OuterPart.agda](probes/OuterPart.agda)), while `IrrefutableResizing`,
 which is propositional resizing [C, DataImageShift F3a], fails. Recorded in
 [resizing-map.md](principles/resizing-map.md) and
 [kripke-constant-small-universe.md](models/kripke-constant-small-universe.md).

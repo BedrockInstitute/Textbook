@@ -8,7 +8,7 @@
   const saved = Object.fromEntries(['bedrock-theme','bedrock-code-palettes'].map(key => [key,localStorage.getItem(key)]));
   function check(name, ok) { checks.push({name,ok:!!ok}); document.querySelector('#report').textContent=JSON.stringify(checks,null,2); if(!ok)throw Error(name); }
   async function until(test) { const start=Date.now();while(!test()){if(Date.now()-start>30000)throw Error('Timed out');await delay(80);} }
-  async function load() { frame.src='/zh/Base.InternalLEM?appearance-test='+Date.now();await until(()=>frame.contentWindow?.outcropAppearance&&frame.contentDocument?.querySelector('#appearance-panel')); }
+  async function load() { frame.src='/zh/Base.InternalClassical?appearance-test='+Date.now();await until(()=>frame.contentWindow?.outcropAppearance&&frame.contentDocument?.querySelector('#appearance-panel')); }
   try {
     localStorage.setItem('bedrock-theme','light');localStorage.setItem('bedrock-code-palettes','not JSON');
     await load();

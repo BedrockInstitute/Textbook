@@ -12,7 +12,7 @@ open import Base.Prelude
 module ClassLogic {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; isSheaf; isIrrefutable; stable→null )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing; liftΩ♯; StableResizing→isEquivLiftΩ♯ )
 open import V.Hierarchy {ℓ} using ( V♯ )
 open import StableLogic {ℓ}

@@ -15,7 +15,7 @@ module FOL.ZFStructure where
 open import Base.Prelude
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; Ω♯; ⟨_⟩♯; isSetHProp♯; Ω♯⁺≡; Ω♯≡; ∣_∣♯; rec♯; isSheaf; extract; module Connectives )
-open import Base.InternalLEM using ( ¬¬♯; null→stable )
+open import Base.InternalClassical using ( ¬¬♯; null→stable )
 open import FOL.Syntax using ( Term; con; var )
 open import FOL.Hyperdoctrine
   using ( Subst; _⟨_⟩ₜ; wkₜ; wk; ⇑; TruthValues; Hyperdoctrine; Morphism )
@@ -183,15 +183,15 @@ The existential is introduced by `∣_∣♯`{.Agda} applied to a witness and it
 ```
 
 <!--en-->
-The second reading is the [stable reading]{.term-ref #stable-reading} of the chapter on internal excluded middle. Its truth values are tested at their own level `ℓ-suc ℓ`{.Agda}, so each of them is stable: a double negation of a truth value already proves it (`null→stable`{.Agda}). This is all its eliminations need.
+The second reading is the [stable reading]{.term-ref #stable-reading} of the chapter on internal classical logic. Its truth values are tested at their own level `ℓ-suc ℓ`{.Agda}, so each of them is stable: a double negation of a truth value already proves it (`null→stable`{.Agda}). This is all its eliminations need.
 
 **Construction** (`stableTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} form a truth-value object. The underlying type is again `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯≡`{.Agda}. Each connective is a type former reflected into the truth values. Truth, falsity, conjunction and implication need no reflection: they are `⊤̃`{.Agda}, `⊥̃`{.Agda}, `_∧̃_`{.Agda} and `_⇒̃_`{.Agda} of `Connectives`{.Agda} at level `ℓ-suc ℓ`{.Agda}. Disjunction is the reflection `¬¬♯`{.Agda} of the sum of the two underlying types.
 <!--zh-->
-第二种读法是内部排中律一章的[稳定读法]{.term-ref #stable-reading}。它的真值在自身等级 `ℓ-suc ℓ`{.Agda} 上接受检验，所以每个真值都是稳定的：一个真值的双重否定已经证明它 (`null→stable`{.Agda})。它的消去规则只需要这一点。
+第二种读法是内部经典逻辑一章的[稳定读法]{.term-ref #stable-reading}。它的真值在自身等级 `ℓ-suc ℓ`{.Agda} 上接受检验，所以每个真值都是稳定的：一个真值的双重否定已经证明它 (`null→stable`{.Agda})。它的消去规则只需要这一点。
 
 **构造** (`stableTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 构成真值对象。底层类型仍是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯≡`{.Agda} 相等。每个联结词都是反射到真值中的类型构造。真、假、合取与蕴涵不需要反射：它们就是等级 `ℓ-suc ℓ`{.Agda} 上 `Connectives`{.Agda} 的 `⊤̃`{.Agda}、`⊥̃`{.Agda}、`_∧̃_`{.Agda} 与 `_⇒̃_`{.Agda}。析取是两个底层类型之和类型的反射 `¬¬♯`{.Agda}。
 <!--ja-->
-二つ目の読み方は、内部排中律の章の[安定な読み方]{.term-ref #stable-reading}である。その真理値は自分のレベル `ℓ-suc ℓ`{.Agda} で検査されるので、どれも安定である。真理値の二重否定がすでにその真理値を証明する (`null→stable`{.Agda})。除去則に必要なのはこれだけである。
+二つ目の読み方は、内部古典論理の章の[安定な読み方]{.term-ref #stable-reading}である。その真理値は自分のレベル `ℓ-suc ℓ`{.Agda} で検査されるので、どれも安定である。真理値の二重否定がすでにその真理値を証明する (`null→stable`{.Agda})。除去則に必要なのはこれだけである。
 
 **構成** (`stableTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} は真理値対象をなす。基礎型はやはり `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯≡`{.Agda} によって等しい。各結合子は、真理値へ反射した型の構成である。真、偽、連言、含意には反射が要らない。それらはレベル `ℓ-suc ℓ`{.Agda} の `Connectives`{.Agda} の `⊤̃`{.Agda}、`⊥̃`{.Agda}、`_∧̃_`{.Agda}、`_⇒̃_`{.Agda} である。選言は、二つの基礎型の直和型の反射 `¬¬♯`{.Agda} である。
 <!--/-->
@@ -244,11 +244,11 @@ Implication is a function, as in the sheaf reading. Over the carrier `S`{.Agda},
 ```
 
 <!--en-->
-The existential is introduced by refuting every refutation of a witness, and eliminated exactly like disjunction; the universal quantifier is a function. By the chapter on internal excluded middle, this truth-value object is classical with no assumption.
+The existential is introduced by refuting every refutation of a witness, and eliminated exactly like disjunction; the universal quantifier is a function. By the chapter on internal classical logic, this truth-value object is classical with no assumption.
 <!--zh-->
-存在量词通过反驳对见证的每个反驳而引入，消去则与析取完全相同；全称量词是函数。由内部排中律一章，这个真值对象无需任何假设就是经典的。
+存在量词通过反驳对见证的每个反驳而引入，消去则与析取完全相同；全称量词是函数。由内部经典逻辑一章，这个真值对象无需任何假设就是经典的。
 <!--ja-->
-存在量化は、証人のあらゆる反駁を反駁することで導入され、選言とまったく同じに除去される。全称量化は関数である。内部排中律の章により、この真理値対象は仮定なしに古典的である。
+存在量化は、証人のあらゆる反駁を反駁することで導入され、選言とまったく同じに除去される。全称量化は関数である。内部古典論理の章により、この真理値対象は仮定なしに古典的である。
 <!--/-->
 
 ```agda

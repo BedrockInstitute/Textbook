@@ -31,9 +31,9 @@ open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬
         ; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; module Connectives; decProp
         ; irrefutableDec )
-open import Base.Resizing using ( StableResizing; Ω♯Resizing; lowerNull; liftΩ♯ )
-open import Base.InternalLEM
-  using ( hasSize; isEssSmall; isPropHasSize; nullHasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small; ¬¬→∥∥♯₀
+open import Base.Resizing using ( StableResizing; Ω♯Resizing; isEssSmall; lowerNull; liftΩ♯ )
+open import Base.InternalClassical
+  using ( hasSize; isPropHasSize; nullHasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small; ¬¬→∥∥♯₀
         ; ¬¬♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Hyperdoctrine using ( TruthValues )

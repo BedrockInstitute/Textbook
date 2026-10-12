@@ -1184,20 +1184,6 @@ The truth values of `Ω♯⁺ ℓ`{.Agda} sit one level above the irrefutable hy
 ```
 
 <!--en-->
-**Construction** (`↑⁺`{.Agda}) A small truth value is lifted to `Ω♯⁺ ℓ`{.Agda} by `Lift`{.Agda}. Nullness survives the lift, since an irrefutable hypothesis is tested through `lower`{.Agda}.
-<!--zh-->
-**构造** (`↑⁺`{.Agda}) 小真值经 `Lift`{.Agda} 抬升到 `Ω♯⁺ ℓ`{.Agda}。零化性在抬升后保留，因为不可反驳的假设经由 `lower`{.Agda} 来检验。
-<!--ja-->
-**構成** (`↑⁺`{.Agda}) 小さな真理値は `Lift`{.Agda} によって `Ω♯⁺ ℓ`{.Agda} へ持ち上げられる。反論不能な仮定は `lower`{.Agda} を通して検査されるので、零化性は持ち上げの後も保たれる。
-<!--/-->
-
-```agda
-↑⁺ : ∀ {ℓ} → Ω♯ ℓ → Ω♯⁺ ℓ
-↑⁺ {ℓ} (Q , n) = (Lift {ℓ} {ℓ-suc ℓ} ⟨ Q ⟩ , isOfHLevelLift 1 ⟨ Q ⟩isProp)
-               , λ P d f → lift (n P d λ p → lower (f p))
-```
-
-<!--en-->
 The connectives of this logic are collected in a module that fixes two levels: the level `ℓ₀`{.Agda} of the irrefutable hypotheses and the level `ℓ`{.Agda} of the propositions. The truth values `Ω♯⁺ ℓ₀`{.Agda} are the case where `ℓ`{.Agda} is `ℓ-suc ℓ₀`{.Agda}, and the small truth values `Ω♯ ℓ₀`{.Agda} are the case where the two levels agree. Conjunction, implication and universal quantification reuse the operations of the Prelude with the closure results above; disjunction and existential quantification use the sheaf existential in place of the propositional truncation. Their symbols carry a tilde above in place of the subscript ♯: the subscript reads well after a name but crowds a symbol.
 <!--zh-->
 这一逻辑的联结词收在一个固定两个等级的模块中：不可反驳的假设所在的等级 `ℓ₀`{.Agda}，以及命题所在的等级 `ℓ`{.Agda}。真值 `Ω♯⁺ ℓ₀`{.Agda} 是 `ℓ`{.Agda} 取 `ℓ-suc ℓ₀`{.Agda} 的情形，小真值 `Ω♯ ℓ₀`{.Agda} 是两个等级相同的情形。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。这些联结词的符号在正上方加波浪号，代替下标 ♯：下标跟在名字后面易读，跟在符号后面则显得臃肿。
@@ -1360,13 +1346,13 @@ syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agd
 <!--en-->
 ## Recap
 
-We defined irrefutable propositions (`isIrrefutable`{.Agda}) and the propositions that are null for them (`isNull`{.Agda}, `hProp♯`{.Agda}), showed that every stable proposition is null (`stable→null`{.Agda}) and that null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and glued null propositions along irrefutable hypotheses (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). Sheaves (`isSheaf`{.Agda}) extend these notions to all types, are closed under dependent functions (`isSheafΠ`{.Agda}) and agree with null propositions on propositions. The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence. With no assumption, a case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), and a unique element of a sheaf can be extracted from a sheaf existential (`extract`{.Agda}). The truth values `Ω♯⁺`{.Agda} and the small truth values `Ω♯`{.Agda}, related by `↑⁺`{.Agda}, carry the connectives of `Connectives`{.Agda}, which work for null propositions at any pair of levels. Thus null propositions answer the first opening question, the sheaf existential the second, and gluing in sheaves the third. The next chapter shows that at a single level the logic of null propositions satisfies excluded middle with no assumption.
+We defined irrefutable propositions (`isIrrefutable`{.Agda}) and the propositions that are null for them (`isNull`{.Agda}, `hProp♯`{.Agda}), showed that every stable proposition is null (`stable→null`{.Agda}) and that null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and glued null propositions along irrefutable hypotheses (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). Sheaves (`isSheaf`{.Agda}) extend these notions to all types, are closed under dependent functions (`isSheafΠ`{.Agda}) and agree with null propositions on propositions. The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence. With no assumption, a case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), and a unique element of a sheaf can be extracted from a sheaf existential (`extract`{.Agda}). The truth values `Ω♯⁺`{.Agda} and the small truth values `Ω♯`{.Agda} carry the connectives of `Connectives`{.Agda}, which work for null propositions at any pair of levels. Thus null propositions answer the first opening question, the sheaf existential the second, and gluing in sheaves the third. The next chapter shows that at a single level the logic of null propositions satisfies excluded middle with no assumption.
 <!--zh-->
 ## 小结
 
-我们定义了不可反驳命题 (`isIrrefutable`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿不可反驳的假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。[层]{.term-ref #sheaf} (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在。无需任何假设，对任意命题分情形都能在[层]{.term-ref #sheaf}中产生数据 (`caseSheaf`{.Agda})，层宇宙是[层]{.term-ref #sheaf} (`isSheaf𝔅`{.Agda})，[层]{.term-ref #sheaf}中的唯一元素可以从层化存在量化中取出 (`extract`{.Agda})。真值 `Ω♯⁺`{.Agda} 与小真值 `Ω♯`{.Agda} 由 `↑⁺`{.Agda} 相联系，它们都带有 `Connectives`{.Agda} 中的联结词，这些联结词适用于任意一对等级上的零化命题。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题，[层]{.term-ref #sheaf}中的粘合回答了第三个问题。下一章说明，在同一个等级上，零化命题的逻辑无需任何假设就满足排中律。
+我们定义了不可反驳命题 (`isIrrefutable`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿不可反驳的假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。[层]{.term-ref #sheaf} (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在。无需任何假设，对任意命题分情形都能在[层]{.term-ref #sheaf}中产生数据 (`caseSheaf`{.Agda})，层宇宙是[层]{.term-ref #sheaf} (`isSheaf𝔅`{.Agda})，[层]{.term-ref #sheaf}中的唯一元素可以从层化存在量化中取出 (`extract`{.Agda})。真值 `Ω♯⁺`{.Agda} 与小真值 `Ω♯`{.Agda} 都带有 `Connectives`{.Agda} 中的联结词，这些联结词适用于任意一对等级上的零化命题。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题，[层]{.term-ref #sheaf}中的粘合回答了第三个问题。下一章说明，在同一个等级上，零化命题的逻辑无需任何假设就满足排中律。
 <!--ja-->
 ## まとめ
 
-反論不能な命題 (`isIrrefutable`{.Agda}) と、それに関する零化命題 (`isNull`{.Agda}、`hProp♯`{.Agda}) を定義し、安定な命題がすべて零化命題であること (`stable→null`{.Agda})、零化命題が全称量化、連言、含意、真、偽、否定について閉じていることを示し、反論不能な仮定に沿って零化命題を貼り合わせた (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。層 (`isSheaf`{.Agda}) はこれらの概念をすべての型へ拡張し、依存関数について閉じ (`isSheafΠ`{.Agda})、命題については零化命題と一致する。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わる。仮定なしに、任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層であり (`isSheaf𝔅`{.Agda})、層の一意な元は層化存在量化から取り出せる (`extract`{.Agda})。真理値 `Ω♯⁺`{.Agda} と小さな真理値 `Ω♯`{.Agda} は `↑⁺`{.Agda} で結ばれ、どちらも `Connectives`{.Agda} の結合子をもつ。これらの結合子は、任意の二つのレベルの組での零化命題に使える。したがって、零化命題が冒頭の第一の問いに答え、層化存在量化が第二の問いに、層の中での貼り合わせが第三の問いに答える。次章では、同じレベルでは零化命題の論理が仮定なしに排中律を満たすことを示す。
+反論不能な命題 (`isIrrefutable`{.Agda}) と、それに関する零化命題 (`isNull`{.Agda}、`hProp♯`{.Agda}) を定義し、安定な命題がすべて零化命題であること (`stable→null`{.Agda})、零化命題が全称量化、連言、含意、真、偽、否定について閉じていることを示し、反論不能な仮定に沿って零化命題を貼り合わせた (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。層 (`isSheaf`{.Agda}) はこれらの概念をすべての型へ拡張し、依存関数について閉じ (`isSheafΠ`{.Agda})、命題については零化命題と一致する。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わる。仮定なしに、任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層であり (`isSheaf𝔅`{.Agda})、層の一意な元は層化存在量化から取り出せる (`extract`{.Agda})。真理値 `Ω♯⁺`{.Agda} と小さな真理値 `Ω♯`{.Agda} は、どちらも `Connectives`{.Agda} の結合子をもつ。これらの結合子は、任意の二つのレベルの組での零化命題に使える。したがって、零化命題が冒頭の第一の問いに答え、層化存在量化が第二の問いに、層の中での貼り合わせが第三の問いに答える。次章では、同じレベルでは零化命題の論理が仮定なしに排中律を満たすことを示す。
 <!--/-->

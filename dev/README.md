@@ -57,7 +57,8 @@ the book does not teach: how principles relate, models that separate them,
 obstructions and open questions, with the Agda probes that check them. These are
 neither external literature (`literature/`) nor the working material of one line
 of work, and they outlive every active investigation. No other directory keeps
-such results.
+such results. Code that leaves the book is kept there as well, as checked probes
+or verbatim notes that name the commit where it last typechecked.
 
 Findings are organized by topic: one directory per topic, each with its own
 README, notes by category and probe runner. At present the only topic is

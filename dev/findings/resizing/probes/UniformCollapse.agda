@@ -12,9 +12,9 @@ module UniformCollapse {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
   using ( isNull; isSheaf; null→isSheaf; isSheaf→null; isSheafΣnull; ∣_∣♯; ⟨_⟩♯; module Connectives )
-open import Base.InternalLEM using ( null→stableˢ )
+open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing; lowerNull )
-open import Base.ResizedLEM using ( LEM♯⁺; LEM♯⁺→NullResizing )
+open import ExcludedMiddleOneLevelUp using ( LEM♯⁺; LEM♯⁺→NullResizing )
 open import StableLogic {ℓ} using ( Ω⁺; ⊤⁺; Stable≡; isPropΩ⁺ )
 open import ExtractionTransfer {ℓ} using ( Extraction; Sheaf⁺; sheaf→extraction; extraction→sheaf )
 

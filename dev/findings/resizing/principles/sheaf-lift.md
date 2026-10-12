@@ -31,7 +31,7 @@ sets. The principles grow with them: `nr → Description → sr`, now also
 
 The last two rows show that the carriers outside the sheaf do not give propositional resizing:
 on `hProp ℓ` and `Ω♭ ℓ` the lifted condition separates `⊤` from any proposition an irrefutable
-one implies, which is double-negation elimination at `ℓ`, that is `LEM ℓ` (`Base.ResizedLEM`).
+one implies, which is double-negation elimination at `ℓ`, that is `LEM ℓ` (`Base.InternalClassical`).
 Propositional resizing (equivalently `IrrefutableResizing`, see the resizing map) implies `nr`
 and hence every row above, but is not the sheaf lift of any of these carriers [E].
 

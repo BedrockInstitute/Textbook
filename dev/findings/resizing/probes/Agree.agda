@@ -8,7 +8,7 @@ module Agree {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
   using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; null∥∥♯; ∥∥♯→¬¬; ⟨_⟩♯ )
-open import Base.InternalLEM using ( null→stableˢ )
+open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )

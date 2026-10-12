@@ -34,8 +34,8 @@ storefront, before the foundations stage. It displays Theorems 0 to 2, `V⊨ZF`,
 proving chapter; the preface states once that all three assume resizing principles. **Both `L` trophies are
 proved.** `L⊨GCH` was proved on 2026-09-05; its statement type is `GCHStatement` in
 `L/GCH.lagda.md` and its proof term is `L⊨GCH` in `L/GCH/Theorem.lagda.md`. The only
-hypotheses either takes are the two atoms `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`;
-`V⊨ZF` takes the same two.
+hypotheses either takes are the description principle and Ω♯-resizing,
+`(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`; `V⊨ZF` takes the same two.
 
 The namespace tree is the structure catalog, derived and never hand-maintained. **The reading
 order is not the namespace order** (the two-catalog doctrine in

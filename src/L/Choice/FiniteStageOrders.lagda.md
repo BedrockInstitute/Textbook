@@ -30,7 +30,7 @@ module L.Choice.FiniteStageOrders {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) whe
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
-open import Base.InternalLEM using ( hasSize; byCasesˢ; null→stableˢ; excluded-middleˢ; ∥∥♯-small; decided-small )
+open import Base.InternalClassical using ( hasSize; byCasesˢ; null→stableˢ; excluded-middleˢ; ∥∥♯-small; decided-small )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; ∈-small )

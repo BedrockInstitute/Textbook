@@ -24,8 +24,9 @@ open import Base.DoubleNegationSheaf
         ; rec♯; ∣_∣♯ )
 
 open import Base.Resizing
-  using ( StableResizing; NullResizing; liftΩ♯; StableResizing→isEquivLiftΩ♯; Ω♭ )
-open import Base.ResizedLEM using ( LEM )
+  using ( StableResizing; NullResizing; liftΩ♯; StableResizing→isEquivLiftΩ♯ )
+open import OuterPart using ( Ω♭ )
+open import Base.InternalClassical using ( LEM )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; _∈_; 𝒮ᵥ; Path♯; nullPath; ∈-small; ∈-smallNull; extensionality )

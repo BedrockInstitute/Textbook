@@ -15,7 +15,7 @@ open import Base.Prelude
 module Scott {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; isNull; nullΠ; null¬ )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; separate₀; separate₀→; separate₀← )

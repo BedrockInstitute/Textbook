@@ -70,26 +70,30 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   without explicit review. Library-wide flags live in `bedrock.agda-lib`.
 - **No `postulate`, no holes, no `{-# TERMINATING #-}`, ever.** Nothing is a
   sanctioned form of "not proven yet". Named module hypotheses remain useful for generic lemmas, but the
-  completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `NullResizing ℓ` and
+  completed `V⊨ZF`, `L⊨ZFC` and `L⊨GCH` each take only `Description ℓ` and
   `Ω♯Resizing ℓ`. Refactoring
   must not add an unresolved hypothesis to any of them.
 - **Assumptions are module parameters, never axioms**. The development assumes
-  only two resizing atoms, null resizing `NullResizing ℓ` and Ω♯-resizing
-  `Ω♯Resizing ℓ`. They are defined in `Base.Resizing` together with the other
-  atoms; composite principles such as Ω⁺-resizing are not defined. A module takes
-  the atoms it consumes in its telescope, after the level parameters, as
-  `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, and applies them when importing
+  only two principles, the description principle `Description ℓ` (defined in
+  `V.Description`: the cumulative hierarchy is a sheaf one level up) and
+  Ω♯-resizing `Ω♯Resizing ℓ` (defined in `Base.Resizing` with the other
+  resizing principles of its grid; Ω⁺-resizing is not defined). A module takes
+  the principles it consumes in its telescope, after the level parameters, as
+  `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`, and applies them when importing
   other such modules (`open import L.Stage {ℓ} Ω♯r using (...)`).
-  - A module that needs only one atom takes that atom: `(Ω♯r : Ω♯Resizing ℓ)`
-    (Ω♯-resizing, for presentations) or `(nr : NullResizing ℓ)` (null resizing). A module
-    that needs neither takes no assumption parameter.
+  - A module that needs only one principle takes that one: `(Ω♯r : Ω♯Resizing ℓ)`
+    (Ω♯-resizing, for presentations) or `(ds : Description ℓ)`. A module that
+    needs only stable resizing takes `(sr : StableResizing ℓ)`, which its
+    importer derives from `ds` (`Description→StableResizing`). A module that
+    needs none takes no assumption parameter. `NullResizing ℓ` is studied in
+    `Base.Resizing` and is a parameter nowhere.
   - Model theorems carry an assumption ledger: a weak model record without
     assumptions, a lift record for the rest, and `assemble` (`FOL.ZFModel`).
   The same pattern governs any future assumption interface. Host excluded middle and choice principles are not
   assumed; classical reasoning lives inside the double-negation sheaves. The
-  excluded-middle principles `LEM`, `WLEM`, `LEM♯` and `LEM♯⁺` are
-  studied only as explicit hypotheses of lemmas in `Base.InternalLEM` and
-  `Base.ResizedLEM`; `make assumption-gate` (policy in
+  excluded-middle principles `LEM`, `WLEM` and `LEM♯` are
+  studied only as explicit hypotheses of lemmas in `Base.InternalClassical` and
+  `Base.Resizing`; `make assumption-gate` (policy in
   `site/assumption-policy.json`) rejects them as module parameters anywhere and
   as mentions in any other chapter, and rejects any choice principle.
 
@@ -101,7 +105,7 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   **Never** iteration numbers, primes, or provenance flavor (`Foo2`, `FooFinal`,
   `isL'`).
 - Telescope order: levels first, then assumption parameters, then subject
-  parameters (`module L.Choice.Transversal {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`).
+  parameters (`module L.GCH.Theorem {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`).
 - Imports needed by the telescope go **before** the module declaration, after
   the title-only trilingual group. Preserve module parameters and their interfaces.
   These imports are direct prerequisites too. All other project imports form one
@@ -207,8 +211,15 @@ relations take values in an arbitrary truth-value type `Ω`. A
 `TruthValues S Ω ℓT` record supplies the truth-value object over the carrier.
 `TruthView 𝒮 𝒯` fixes a structure and its truth-value object, re-exports the
 `ZFStructure` fields and supplies the Type-valued membership `_∈ᵗ_` and the
-class predicate `Transitive`. The book's instance is `sheafTruth`, over the
-null propositions `Ω♯⁺ ℓ`; consumers open `TruthView 𝒮 (sheafTruth _)`.
+class predicate `Transitive`. `FOL.ZFModel` takes a family `𝒯` of truth-value
+objects, one over every carrier at the level of the sets, and states each
+axiom once for any such family. The book has two families. The stable
+reading `stableTruth`, over the stable propositions `Ω♯ (ℓ-suc ℓ)` tested at
+their own level, gives the truth values of the model theorems; models open
+`TruthView 𝒮 (stableTruth _)` and apply `FOL.ZFModel 𝒮 stableTruth`. The
+sheaf reading `sheafTruth`, over the null propositions `Ω♯⁺ ℓ`, is the one in
+which the L chapters prove the axioms; they open `TruthView 𝒮 (sheafTruth _)`,
+and `L.Model` transfers their results to the stable reading through `agree`.
 Do not duplicate the record or its projection namespace for a particular `Ω`.
 Carrier restriction `_↾_` and `↾-reflects` remain at module scope and work
 for arbitrary truth-value types. Their class-selection predicate remains

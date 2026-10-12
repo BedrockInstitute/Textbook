@@ -50,7 +50,7 @@ open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; module SWO♯ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 open import V.Description using ( Description→StableResizing )
 import V.Description
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( isL-Lset )
 open import L.Cardinal {ℓ} Ω♯r
   using ( InjL; SuccCardL; IsCardinalL; module LeastCardInjL )

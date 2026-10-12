@@ -8,10 +8,10 @@
 --   LEM♯⁺ ℓ → NullResizing♯           (decide P, map ⊤̃ or ⊥̃ over the decision)
 --   NullResizing♯ → NullResizing ℓ    (extraction: Ω♯ ℓ is a sheaf and the small
 --                                      copy is unique, so ∃♯ collapses to Σ)
---   NullResizing ℓ → NullResizing♯    (through LEM♯⁺↔NullResizing in src)
+--   NullResizing ℓ → NullResizing♯    (through LEM♯⁺↔NullResizing, ExcludedMiddleOneLevelUp.agda)
 -- So "finding resizing inside the sheaf logic" is the same as assuming null
--- resizing. The book keeps the cycle LEM♯⁺ ↔ NullResizing (Base.ResizedLEM) and
--- no longer states the internal form.
+-- resizing. The book kept the cycle LEM♯⁺ ↔ NullResizing (Base.ResizedLEM, until 170b61b0;
+-- now ExcludedMiddleOneLevelUp.agda) and no longer states either form.
 open import Base.Prelude
 module InternalResizing {ℓ : Level} where
 
@@ -19,7 +19,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; ⟨_⟩♯; Ω♯; Ω♯⁺; Ω♯≡; ∥_∥♯ₚ[_]; map♯; null∥∥♯; null∧; null⇒; nullΠ
         ; isSheafHProp♯; extract; module Connectives )
 open import Base.Resizing using ( NullResizing )
-open import Base.ResizedLEM using ( LEM♯⁺; LEM♯⁺↔NullResizing )
+open import ExcludedMiddleOneLevelUp using ( LEM♯⁺; LEM♯⁺↔NullResizing )
 open Connectives {ℓ} {ℓ} using ( ⊤̃; ⊥̃ )
 open Connectives {ℓ} {ℓ-suc ℓ} using () renaming ( ¬̃_ to ¬̃⁺_ )
 open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv )

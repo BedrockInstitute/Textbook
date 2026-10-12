@@ -32,7 +32,7 @@ module L.GCH.CardinalSquareLaw {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives
         ; absurd♯; extract )
-open import Base.InternalLEM using ( byCasesˢ )
+open import Base.InternalClassical using ( byCasesˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax

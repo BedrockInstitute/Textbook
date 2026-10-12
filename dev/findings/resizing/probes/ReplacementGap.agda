@@ -13,7 +13,7 @@ module ReplacementGap {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
   using ( isNull; ⟨_⟩♯; isSheafΣnull; isSheaf→null; ∥_∥♯[_]; ∣_∣♯; rec♯ )
-open import Base.InternalLEM using ( null→stableˢ )
+open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing; StableResizing; lowerNull )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮ᵥ; isSheafV♯; presented )

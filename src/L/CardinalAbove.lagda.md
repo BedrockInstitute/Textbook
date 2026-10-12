@@ -40,7 +40,7 @@ open import Base.DoubleNegationSheaf
         ; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; isIrrefutable; stable→null; glueSheaf; glueSheaf-β )
 open import Base.Resizing using ( module Encoding )
-open import Base.InternalLEM using ( hasSize; ∥∥♯-small )
+open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}

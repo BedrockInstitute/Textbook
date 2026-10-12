@@ -75,7 +75,7 @@ So Union asks for joint presentations by plain small index types, and
 essentially small" is itself a null proposition, so its sheaf-existential form
 is the principle (`nullΩ♯Resizing`) [C, SheafBool]. `Bool` itself is an
 `ℓ`-sheaf only under weak excluded middle at `ℓ` (`isSheafBool→WLEM`)
-[C, SheafBool]; its sheafification is `Bool♯ ≃ Ω♯ ℓ` (in src).
+[C, SheafBool]; its sheafification is `Bool♯ ≃ Ω♯ ℓ` [C, [SheafifiedBooleans.agda](../probes/SheafifiedBooleans.agda)].
 
 ## Assessment
 

@@ -34,7 +34,7 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm )
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; _~_; ≡≃~; ∈-small; ∈-smallNull )
 open import Base.DoubleNegationSheaf using ( Ω♯⁺; isIrrefutable; squash♯; ∥∥♯→¬¬; null⊥ )
-open import Base.InternalLEM using ( ¬¬→∥∥♯₀ )
+open import Base.InternalClassical using ( ¬¬→∥∥♯₀ )
 open import Cubical.Foundations.Equiv using ( fiber; propBiimpl→Equiv )
 
 -- the small-truth-value helpers that V.Hierarchy keeps private

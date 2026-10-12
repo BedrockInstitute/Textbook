@@ -30,7 +30,7 @@ Unconditionally, the sheaf hierarchy is locally small and its weak model holds
 with no assumption, and the assumption is spent at exactly two places:
 presentations (Ω♯-resizing, the presentation theorem) and excluded middle one
 level up (null resizing) [C, in src: `V.Model.presentation`, `V.Model.liftV`,
-`Base.ResizedLEM.LEM♯⁺↔NullResizing`].
+`LEM♯⁺↔NullResizing` in [ExcludedMiddleOneLevelUp.agda](../probes/ExcludedMiddleOneLevelUp.agda)].
 
 ## The conditional impossibility
 
@@ -91,7 +91,7 @@ Definitions in `Base.DoubleNegationSheaf`: `isNull ℓ₀ Q` tests `Q` against
 irrefutable propositions at level `ℓ₀` only; `Ω♯ ℓ` is the same-level case,
 `Ω♯⁺ ℓ` sits one level up; `irrefutable♯` glues only along `hProp ℓ₀`.
 
-- At a single level everything is free [C, in src `Base.InternalLEM`]: a null
+- At a single level everything is free [C, in src `Base.InternalClassical`]: a null
   `ℓ`-proposition is stable, an irrefutable truncation is a sheaf existential,
   every `ℓ`-proposition is decided in the sheaf existential, and the sheaf
   existential of an `ℓ`-type is its double negation.

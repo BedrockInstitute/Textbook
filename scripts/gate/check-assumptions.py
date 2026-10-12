@@ -2,9 +2,10 @@
 """Check the assumption policy of the literate Agda in src/.
 
 The metatheory assumes no excluded-middle or choice principle. Excluded-middle
-principles (LEM, WLEM, LEM♯, LEM♯⁺) are studied only as explicit
-hypotheses of lemmas, in the chapters that relate them to resizing. The policy
-data lives in site/assumption-policy.json. The gate fails on:
+principles (LEM, WLEM, LEM♯) are studied only as explicit hypotheses of lemmas,
+in the chapters that compare them with internal classical logic and with the
+resizing principles. The policy data lives in site/assumption-policy.json. The
+gate fails on:
 
 1. a module whose parameters (the telescope of a ``module … where`` line,
    anonymous ``module _ (…) where`` blocks included) mention an
@@ -14,11 +15,12 @@ data lives in site/assumption-policy.json. The gate fails on:
 3. a ``postulate``, the retired ``Base.Classical`` module, a choice principle
    or a ``lem`` identifier anywhere in Agda code.
 
-The names of the chapters that study excluded middle (``chapter_names`` in the
-policy) contain ``LEM`` themselves. A reference to such a module name, as in
-``open import Base.ResizedLEM``, is not a mention of a principle: the module
-name is removed from the token before the excluded-middle pattern is applied,
-so a qualified principle such as ``Base.ResizedLEM.LEM`` is still found.
+An allowed chapter whose module name contains ``LEM`` itself is listed under
+``chapter_names`` in the policy (no present chapter is). A reference to such a
+module name, as in ``open import Base.SomeLEM``, is not a mention of a
+principle: the module name is removed from the token before the excluded-middle
+pattern is applied, so a qualified principle such as ``Base.SomeLEM.LEM`` is
+still found.
 """
 
 from __future__ import annotations

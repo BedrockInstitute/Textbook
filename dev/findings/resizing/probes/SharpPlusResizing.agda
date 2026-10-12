@@ -11,8 +11,9 @@ open import Base.Prelude
 module SharpPlusResizing {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; isSetHProp♯; Ω♯; Ω♯⁺; ↑⁺; module Connectives )
-open import Base.Resizing using ( NullResizing; Ω♯Resizing; NullResizing→isEquiv↑⁺ )
+  using ( ⟨_⟩♯; hProp♯≡; isSetHProp♯; Ω♯; Ω♯⁺; module Connectives )
+open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import LiftFactorization using ( ↑⁺; NullResizing→isEquiv↑⁺ )
 open Connectives {ℓ} {ℓ-suc ℓ} using ( ⊤̃ )
 open import Cubical.Foundations.Equiv using ( compEquiv; invEquiv; propBiimpl→Equiv )
 

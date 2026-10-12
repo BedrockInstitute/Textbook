@@ -13,7 +13,7 @@ open import Base.Prelude
 module DescriptionV {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬ )
-open import Base.InternalLEM using ( hasSize; byCasesˢ )
+open import Base.InternalClassical using ( hasSize; byCasesˢ )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing )
 open import V.Hierarchy {ℓ} using ( V♯; sett; foundationV )
 open import StableLogic {ℓ}

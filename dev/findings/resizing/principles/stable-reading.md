@@ -23,7 +23,7 @@ A model with carrier `S : Type (ℓ-suc ℓ)` can take its truth values in
 excluded middle for every truth value, with no assumption [C, StableLogic]. The
 interfaces `FOL.Hyperdoctrine`, `FOL.ZFStructure` and `FOL.Semantics` accept the
 instance unchanged [C, StableTruth, SheafifiedV]. In the sheaf reading the same
-excluded middle one level up is exactly `nr` (`NullResizing ⟺ LEM♯⁺`, in src).
+excluded middle one level up is exactly `nr` (`NullResizing ⟺ LEM♯⁺`, [ExcludedMiddleOneLevelUp.agda](../probes/ExcludedMiddleOneLevelUp.agda)).
 
 ## ZF on `V♯` in the stable reading
 

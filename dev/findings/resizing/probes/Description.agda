@@ -19,7 +19,7 @@ module Description {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; isSheaf; isSheafΠ; isSheafΣnull; isSheafHProp♯; ⟨_⟩♯; null¬ )
-open import Base.InternalLEM using ( null→stableˢ )
+open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing; StableResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath; locallySmall; isSheafV♯; ∈-induction )

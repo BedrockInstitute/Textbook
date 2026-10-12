@@ -19,7 +19,7 @@ open import Base.Prelude
 module LSheafified {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯; ∥∥♯→¬¬ )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing; lowerNull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )

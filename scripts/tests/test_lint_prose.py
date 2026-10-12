@@ -29,7 +29,7 @@ class BedrockProsePolicyTests(unittest.TestCase):
     def test_opening_chapters_math_uses_figure_convention_or_explicit_approval(self):
         root = Path(__file__).resolve().parents[2]
         figure_count = approved_count = 0
-        for name in ('Prelude', 'DoubleNegationSheaf', 'InternalLEM', 'Resizing', 'ResizedLEM'):
+        for name in ('Prelude', 'DoubleNegationSheaf', 'InternalClassical', 'Resizing'):
             chapter = f'Base/{name}.lagda.md'
             path = root / 'src' / chapter
             text = path.read_text()
@@ -48,16 +48,19 @@ class BedrockProsePolicyTests(unittest.TestCase):
         # The cutover replaced Base.Classical by Base.DoubleNegationSheaf as
         # the fourth chapter, whose figure-reference paragraphs count here.
         # Base.Resizing replaced Base.Impredicativity. The atomic restructure
-        # made Base.InternalLEM and Base.ResizedLEM strict as well; the figure
-        # paragraphs of Base.Resizing (57) and Base.ResizedLEM (15) join the 12
-        # of Base.DoubleNegationSheaf, and Base.InternalLEM has none.
-        self.assertEqual((figure_count, approved_count), (84, 9))
+        # made the two excluded-middle chapters strict as well. Route-2 wave M5a
+        # dissolved the chapter on excluded middle one level up (its 15 went to
+        # dev/findings), renamed the chapter on internal excluded middle to
+        # Base.InternalClassical (none) and removed the inner/outer-part and
+        # atom-map figures of Base.Resizing (57 to 27), which joins the 12 of
+        # Base.DoubleNegationSheaf.
+        self.assertEqual((figure_count, approved_count), (39, 9))
 
     def test_inline_math_deferrals_end_on_human_review_not_content_edits(self):
         root = Path(__file__).resolve().parents[2]
         strict = {'Origin.lagda.md', 'Base/Prelude.lagda.md',
-                  'Base/DoubleNegationSheaf.lagda.md', 'Base/InternalLEM.lagda.md',
-                  'Base/Resizing.lagda.md', 'Base/ResizedLEM.lagda.md'}
+                  'Base/DoubleNegationSheaf.lagda.md', 'Base/InternalClassical.lagda.md',
+                  'Base/Resizing.lagda.md'}
         self.assertFalse(strict.intersection(lint_prose._MATH_TEMPORARY))
         for chapter in lint_prose._MATH_TEMPORARY:
             with self.subTest(chapter=chapter):
@@ -92,9 +95,9 @@ class BedrockProsePolicyTests(unittest.TestCase):
 
 
     def test_numbered_registry_labels_are_scoped_and_still_require_code(self):
-        text = '**Theorem 0** Text.\n\n```agda\nopen import Base.ResizedLEM public using ( module Classical )\n```\n\n'
+        text = '**Theorem 0** Text.\n\n```agda\nopen import Base.Resizing public using ( Separated )\n```\n\n'
         self.assertEqual(lint_prose.theorem_label_violations(text, 'src/Origin.lagda.md'), [])
-        self.assertTrue(lint_prose.theorem_label_violations(text, 'src/Base/ResizedLEM.lagda.md'))
+        self.assertTrue(lint_prose.theorem_label_violations(text, 'src/Base/Resizing.lagda.md'))
         self.assertEqual(prose_rules.statement_violations(text), [])
         self.assertTrue(prose_rules.statement_violations(text.replace('```agda', '```text')))
         self.assertTrue(lint_prose.theorem_label_violations(text.replace('Theorem', 'Lemma'), 'src/Origin.lagda.md'))

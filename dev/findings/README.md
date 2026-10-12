@@ -78,6 +78,10 @@ missing modules in its header and is kept apart from the staged probes.
   when a probe checks it, and move a question out of `open-questions.md` when it
   is settled. Git history keeps the earlier states.
 - Probes stay minimal: one probe per question, named after the question, with a
-  header comment listing what it establishes. Recheck a topic's probes after a
+  header comment listing what it establishes.
+- Code that leaves the book is kept here: as a checked probe when it compiles
+  standalone within budget, otherwise verbatim in a note that names the commit
+  where it last typechecked. Its header or note names the source chapter and
+  that commit, and the topic README indexes it. Recheck a topic's probes after a
   change to the chapters they import and record the result in its README.
 - English only, no em dashes, as in every developer document.

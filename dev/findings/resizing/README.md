@@ -1,6 +1,6 @@
 # Topic: resizing principles and the double-negation sheaf model
 
-Status: 2026-10-12. Research findings of the `research/resizing` investigation
+Status: 2026-10-13. Research findings of the `research/resizing` investigation
 (2026-10-06 to 2026-10-12), on the book's metatheory: the resizing atoms
 (`NullResizing`, `StableResizing`, `Ω♯Resizing`, the ♭ cells), the
 double-negation sheaf hierarchy `V♯` and its two readings of truth (the sheaf
@@ -26,6 +26,23 @@ in [../README.md](../README.md).
 | [obstructions/host-accessibility.md](obstructions/host-accessibility.md) | Host accessibility of membership is the ¬¬-stability of `Acc`; the fusion that became `Acc♯`; leaks of host-level classical logic |
 | [prototypes/README.md](prototypes/README.md) | The standalone `V𝔅` prototype: ZF + Collection from one Ω-resizing, least ordinals as data, the accessibility spike |
 | [open-questions.md](open-questions.md) | F1 to F16 (F4 settled), each with its assessment, what is known and its obstruction |
+
+## Material retired from the book
+
+Wave M5a of the route-2 migration (2026-10-13; `dev/resizing/stage3/TASKS.md`
+section 21) dissolved the chapter on excluded middle one level up, renamed the
+chapter on internal excluded middle to `Base.InternalClassical` and reduced
+`Base.Resizing` to the grid of resizing principles. The code that left the book
+last typechecked in `src` at `170b61b0`; it is kept verbatim (only the imports
+changed) as checked probes, each with a header naming its source. The trilingual
+prose and figures are in the chapters at that commit.
+
+| Probe | Retired material |
+| --- | --- |
+| [ExcludedMiddleOneLevelUp.agda](probes/ExcludedMiddleOneLevelUp.agda) | `LEM♯⁺`, `WLEM♯⁺`, `module Classical` (`excluded-middle`, `byCases`), `LEM♯⁺↔NullResizing`, `StableResizing↔WLEM♯⁺`, `LEM↔LEM×LEM♯⁺`, `WLEM↔WLEM×WLEM♯⁺` |
+| [LiftFactorization.agda](probes/LiftFactorization.agda) | `↑⁺`, `NullResizing↔isEquiv↑⁺`, `Ω⁺♯→Ω♯⁺`, `isEmbeddingΩ⁺♯→Ω♯⁺`, `isEquivΩ⁺♯→Ω♯⁺↔NullResizing` |
+| [OuterPart.agda](probes/OuterPart.agda) | `split`, `irrefutableOuter`, `Ω♭`, `hProp≃ΣΩ♭`, `CoveredResizing`, `coveredNull→hasSize`, `Ω♭Resizing`, `LEM→CoveredResizing`, `LEM→Ω♭Resizing` |
+| [SheafifiedBooleans.agda](probes/SheafifiedBooleans.agda) | `Bool♯`, `Bool♯-rec`, `Bool♯-elimProp`, `Bool♯≃Ω♯` |
 
 ## Probes
 
@@ -58,8 +75,9 @@ Three kinds of probe:
   branch `research/forcing` (src at `ff21a89c`) and are not staged or checked
   in this tree; their headers say so.
 
-Last full check: 2026-10-12, `research/resizing` at `1940b2ad` (the staged
-`_build/typecheck/src` has the same Agda code as `src/`), 32 top-level probes
-(24 exit 0, 8 expected failures exit 42) and the 19-module prototype exit 0, in
-31 s of wall clock with interfaces kept from earlier runs; no probe took more
-than 4 s.
+Last full check: 2026-10-13, `research/resizing` at `170b61b0` with the wave
+M5a working tree (the staged `_build/typecheck/src` has the same Agda code as
+`src/`), 38 top-level probes (30 exit 0, 8 expected failures exit 42) and the
+19-module prototype exit 0, with interfaces kept from earlier runs; no probe
+took more than 4 s. `UnionJP.agda` was repaired in that wave: it applied
+`FOL.ZFModel` without its new truth-value family (wave M1) and had failed since.

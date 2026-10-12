@@ -13,7 +13,7 @@
 ```agda
 open import Base.Prelude
 open import Base.Resizing using ( Ω♯Resizing )
-open import Base.InternalLEM using ( hasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small )
+open import Base.InternalClassical using ( hasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small )
 ```
 
 <!--en-->
@@ -31,7 +31,7 @@ module L.Definability {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
-open import Base.InternalLEM using ( ¬¬→∥∥♯₀ )
+open import Base.InternalClassical using ( ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈; ⊤̇ )

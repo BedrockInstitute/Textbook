@@ -39,11 +39,11 @@ Truth values:
 | --- | --- | --- |
 | `LEM ℓ₀` | yes | constant propositions are decidable |
 | `WLEM (ℓ₀+1)` | yes | `¬S ∨ ¬¬S` for a sieve `S`: `S = ∅` or `S` is dense, decided at each stage |
-| `sr` | yes | `WLEM (ℓ₀+1) → WLEM♯⁺ ℓ₀ → StableResizing ℓ₀` (`WLEM↔WLEM×WLEM♯⁺`, `WLEM♯⁺→StableResizing` in `Base.ResizedLEM`) [C for the lemmas] |
+| `sr` | yes | `WLEM (ℓ₀+1) → StableResizing ℓ₀` (`WLEM→StableResizing` in `Base.Resizing`; earlier through `WLEM♯⁺`, `WLEM↔WLEM×WLEM♯⁺` and `WLEM♯⁺→StableResizing` in [ExcludedMiddleOneLevelUp.agda](../probes/ExcludedMiddleOneLevelUp.agda)) [C for the lemmas] |
 | `Ω♯r` | yes | `WLEM→Ω♯Resizing` [C for the lemma] |
 | `nr` | no | under `LEM ℓ₀` every large proposition is null at `ℓ₀` (`SmallLEM.allNull`), so `nr` is propositional resizing (`SmallLEM.nr→propResizing`) [C, ImageShiftForms]; the sieve `{m ≥ n+1}` at stage `n` is neither `⊤` nor `⊥` and has no small copy |
 | `IrrefutableResizing` | no | the dense sieve `{m ≥ n+1}` at stage `n` is irrefutable and not constant; also `IrrefutableResizing → nr` (`irrefutableResizing→nr`) [C, DataImageShift F3a] |
-| `CoveredResizing` | yes | `LEM→CoveredResizing` in `Base.ResizedLEM` [C for the lemma] |
+| `CoveredResizing` | yes | `LEM→CoveredResizing` in [OuterPart.agda](../probes/OuterPart.agda) [C for the lemma] |
 | `DNS♯` | no | under `LEM ℓ₀` it is the unrestricted shift (`SmallLEM.dns♯→dns`) [C]; take `X = ℕ`, `P_k = {m ≥ k}`: each `¬¬P_k` holds and `∀k. P_k = ∅` |
 | `Description` | yes | `V♯` is the constant `ΔV`; a compatible family on a dense, hence nonempty and connected, sieve is constant and glues; separatedness is `stableV♯` [C] |
 | `ImageShift`, `RepShift`, Replacement schema | yes | from `Description` [C, see [description-and-replacement.md](../principles/description-and-replacement.md)] |

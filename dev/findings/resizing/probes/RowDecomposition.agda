@@ -38,8 +38,9 @@ open import Base.Prelude
 module RowDecomposition {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf using ( isIrrefutable )
-open import Base.Resizing using ( StableResizing; Ω♯Resizing; Ω♭Resizing; Ω♭ )
-open import Base.ResizedLEM using ( LEM; WLEM; LEM→WLEM )
+open import Base.Resizing using ( StableResizing; Ω♯Resizing )
+open import OuterPart using ( Ω♭Resizing; Ω♭ )
+open import Base.InternalClassical using ( LEM; WLEM; LEM→WLEM )
 open import AtomMap {ℓ}
   using ( IrrefutableResizing; PropResizing; ΩResizing
         ; PropResizing→StableResizing; PropResizing→IrrefutableResizing

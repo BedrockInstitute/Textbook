@@ -32,7 +32,7 @@ module L.GCH.HullCounting {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Re
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
         ; extract; stable→null )
-open import Base.InternalLEM using ( byCasesˢ; hasSize )
+open import Base.InternalClassical using ( byCasesˢ; hasSize )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )

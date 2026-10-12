@@ -43,7 +43,7 @@ module L.GCH.OrderType {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resiz
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
-open import Base.InternalLEM using ( byCasesˢ )
+open import Base.InternalClassical using ( byCasesˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax

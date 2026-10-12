@@ -34,7 +34,7 @@ module DataImageShift {ℓ : Level} where
 open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; isSheaf; ⟨_⟩♯; ∥∥♯→¬¬; ∣_∣♯; isSheafΣnull; isSheaf→null
         ; null¬; nullΠ; null∧; null⇒; null⊤ )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing; NullResizing; lowerNull )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; _∈_; 𝒮ᵥ; elimProp; elimNull; isSheafV♯; ∈-small )

@@ -28,8 +28,8 @@ open import Base.DoubleNegationSheaf
         ; Ω♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; irrefutable♯; rec♯; recΩ; bind♯; map♯
         ; null∥∥♯; ∥∥♯→¬¬; module Connectives )
 open import Base.DoubleNegationSheaf using ( Ω♯⁺; Ω♯≡; decProp; irrefutableDec; extract )
-open import Base.InternalLEM using ( isEssSmall; ¬¬→∥∥♯₀ )
-open import Base.Resizing using ( Ω♯Resizing )
+open import Base.InternalClassical using ( ¬¬→∥∥♯₀ )
+open import Base.Resizing using ( Ω♯Resizing; isEssSmall )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ}
@@ -41,7 +41,7 @@ open import Cubical.Foundations.Equiv using ( fiber )
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-module Model = FOL.ZFModel 𝒮ᵥ
+module Model = FOL.ZFModel 𝒮ᵥ sheafTruth
 open Model using ( SetOf; IsSetOf; isPropIsSetOf; setOf-unique )
 
 -- a small truth value is stable (the same-level reading of nullness)

@@ -17,7 +17,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; Ω♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯; stable→null
         ; nullΠ; null∧; null⇒; null⊤; null⊥; null¬
         ; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥∥♯→¬¬; absurd♯; isSheafΣnull; isSheaf→null )
-open import Base.InternalLEM using ( hasSize; null→stableˢ )
+open import Base.InternalClassical using ( hasSize; null→stableˢ )
 open import Base.Resizing using ( StableResizing; NullResizing; Ω♯Resizing; lowerNull )
 open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )

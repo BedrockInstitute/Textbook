@@ -53,7 +53,7 @@ open import L.ExistentialReflection {ℓ} ds Ω♯r using ( stable⊨ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫≃ )
 open import V.Description using ( Description→StableResizing )
-open import Base.InternalLEM using ( hasSize )
+open import Base.InternalClassical using ( hasSize )
 open import L.Coding.Model {ℓ} Ω♯r using ( appC; appC-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( i0; i1 )
 ```
