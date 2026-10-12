@@ -2,36 +2,45 @@
 
 This directory keeps the project's own research results that the book does not
 teach: implications and equivalences between principles, models that separate
-them, obstructions, and the open questions they leave. They are kept for as long
-as the project is developed, independently of any branch or active investigation.
+them, obstructions, negative results, open questions, and the Agda probes or
+prototypes that check them. They are kept for as long as the project is
+developed, independently of any branch or active investigation.
 
 They differ from the neighbouring material:
 
 - `src/` is the book. A finding moves there only when the book decides to
-  explain it, and then it is rewritten as a chapter.
+  explain it, and then it is rewritten as a chapter. When a chapter absorbs a
+  finding, the note records the chapter and keeps only what goes beyond it.
 - [literature/](../literature/) digests external sources. Findings here are the
   project's own work; they cite literature but are not literature.
 - An active investigation (for example [resizing/](../resizing/)) holds plans,
-  briefs, task lists and reports of one line of work and is deleted when that
-  work ends. Results of lasting value are moved here before the deletion.
+  briefs, task lists, measurements and reports of one line of work and is
+  deleted when that work ends. Results of lasting value are moved here before
+  the deletion.
 
 ## Layout
 
-| Directory | Contents |
-| --- | --- |
-| [principles/](principles/) | Notes on how principles relate: statements, proved arrows, separations, the probes that check them |
-| [models/](models/) | Models and countermodels, with the verification of each principle in the model and any ingredient that is argued rather than quoted |
-| [probes/](probes/) | Agda probe modules (`--safe`) that check the claims marked [C], and the runner `check.sh` |
-| [open-questions.md](open-questions.md) | Questions that remain open, each with the current assessment and its obstruction |
+Findings are organized by topic. Each topic is a sibling directory with its own
+`README.md` (scope, index of notes, probe runner usage, last full check) and
+the same internal conventions:
 
-Index:
-
-| Note | Subject |
+| Inside a topic | Contents |
 | --- | --- |
-| [principles/resizing-map.md](principles/resizing-map.md) | The 2x2 map of resizing (invariance and smallness, inner and outer parts), its joins, and null resizing as a factorization condition |
-| [principles/stable-reading.md](principles/stable-reading.md) | Truth values stable at their own level: free classical logic, the ledger of ZF on `V♯`, extraction, uniform extraction, and the ¬¬-completion of a setoid |
-| [principles/description-and-replacement.md](principles/description-and-replacement.md) | The description principle, ImageShift and the Replacement schema in the stable reading, and the positions of `nr`, `Description`, `DNS♯`, `sr` and `Ω♯r` |
-| [models/kripke-constant-small-universe.md](models/kripke-constant-small-universe.md) | Models K and K′ (Kripke frames with a constant small universe) and the obstruction they reveal |
+| `principles/` | Notes on how principles relate: statements, proved arrows, separations, the probes that check them |
+| `models/` | Models and countermodels, with the verification of each principle in the model and any ingredient that is argued rather than quoted |
+| `obstructions/` | Negative results and impossibility arguments, with the exact place where a derivation stops |
+| `prototypes/` | Standalone developments kept for the findings they record beyond the book (sources under `probes/prototypes/`) |
+| `probes/` | Agda probe modules (`--safe`) that check the claims marked [C], and the runner `check.sh` |
+| `open-questions.md` | Questions that remain open, each with the current assessment and its obstruction |
+
+A topic adds a category only when it is genuinely new. To add a topic, create
+a sibling directory with these conventions and add one row below.
+
+## Topics
+
+| Directory | Subject | Status |
+| --- | --- | --- |
+| [resizing/](resizing/README.md) | Resizing principles, the double-negation sheaf hierarchy `V♯` and its two readings of truth, the description principle and Replacement, presentations and Union, host accessibility, what is impossible without resizing | 2026-10-12 |
 
 ## Status marks
 
@@ -43,34 +52,32 @@ Every claim carries one mark:
 
 A model is a paper construction and is therefore [E] as a whole, even when single
 steps inside it are [C] or [L]. Its note lists the ingredients that are argued
-rather than quoted, so that a reviewer can check exactly those.
+rather than quoted, so that a reviewer can check exactly those. A claim checked
+on another branch, or against an older revision, says so and counts as [E] in
+this tree until its probe checks here.
 
 ## Probes
 
-The probes import the book's chapters (`Base.*`, `FOL.*`, `V.Hierarchy` and so on).
-A change in `src/` can break them; recheck them after such a change and record
-the result in the note that cites them. From the repository root, after
-`make typecheck`:
-
-```sh
-dev/findings/probes/check.sh AtomMap.agda Description.agda
-dev/findings/probes/check.sh $(cd dev/findings/probes && ls *.agda)
-```
-
-The runner stages a copy of the source and the probes under the ignored
-`_build/findings-check`, runs one Agda process with `--safe`, the pinned compiler
-and `GHCRTS="-A64m -I0 -M8g"`, limits each probe to 600 s, and reports Agda's
-own exit code. It refuses to start while two Agda processes run on the machine.
-
-Last full check: 2026-10-12, all 13 probes exit 0, `research/resizing` at
-`ea08da3d`.
+Each topic has its own runner, `<topic>/probes/check.sh`, run from the
+repository root after `make typecheck`. The runners stage a copy of the source
+and the probes under the ignored `_build/findings-check/<topic>`, run one Agda
+process with `--safe`, the pinned compiler and `GHCRTS="-A64m -I0 -M8g"`, bound
+each probe by a wall clock, and report Agda's own exit code. They refuse to
+start while two Agda processes run on the machine. A probe that is expected to
+be rejected by the compiler (a negative result about the type theory itself)
+carries the marker `-- EXPECT: fail` on its second line and quotes the expected
+message in its header; it passes only when the compiler rejects it. A probe
+that can only check on another branch names the branch, the commit and the
+missing modules in its header and is kept apart from the staged probes.
 
 ## Maintenance
 
 - Add a finding to the note of its subject, or start a new note in the matching
-  directory and add it to the index above.
+  directory of its topic and add it to that topic's index.
 - Keep each note current: correct a claim when it is refuted, raise [E] to [C]
   when a probe checks it, and move a question out of `open-questions.md` when it
   is settled. Git history keeps the earlier states.
 - Probes stay minimal: one probe per question, named after the question, with a
-  header comment listing what it establishes.
+  header comment listing what it establishes. Recheck a topic's probes after a
+  change to the chapters they import and record the result in its README.
+- English only, no em dashes, as in every developer document.

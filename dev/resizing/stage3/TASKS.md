@@ -3,7 +3,7 @@
 This is the working task list for `research/resizing`, kept so that work can
 resume in a new session. The current user request always takes precedence.
 The approved plan is in the owner's plan file. The decisions behind it are in
-`dev/resizing/open-problems.md`, `dev/resizing/concept-interfaces-2026-10-08.md`
+`dev/findings/resizing/` (research results and open questions), `dev/resizing/concept-interfaces-2026-10-08.md`
 and the AGENTS.md rule "Account for every use of an assumption".
 
 ## Standing constraints
@@ -271,8 +271,7 @@ Do these after the prose and the renames:
 
 These items are working material for this refactor. Delete them once their lasting content has been promoted to `AGENTS.md`, `site/` or the book.
 
-- **`dev/resizing/`, the whole directory.** It holds the prototypes, probes and research reports, `stage3/` (this task list, the prose brief, the batch tooling and the reports), the baseline measurements and the open-problems note.
-  - Before deleting, decide whether `open-problems.md` and `literature/REPORT.md` (the gap analysis and references) should go into a durable research note or the book's bibliography.
+- **`dev/resizing/`, the whole directory.** It holds `stage3/` (this task list, the prose brief, the batch tooling and the reports), the baseline measurements, surveys and the route-2 handoff. The prototypes, probes, research reports and open problems moved to `dev/findings/resizing/` on 2026-10-12, and the literature survey to `dev/literature/resizing-free-set-theory-2026-10-08.md`.
   - Remove the `dev/resizing/` mention from the `research/resizing` entry in `AGENTS.md`. The ledger rule and the proved ledgers stay in `AGENTS.md`.
 - **Session scratchpad.** It is not in Git and needs no action.
 
@@ -327,7 +326,7 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - Keep all of `dev/literature/`; none of it is temporary.
 - The en avoid item "dense proposition" is added when `dev/resizing/` is deleted after the merge.
 - The V.Constructions en title becomes "…in the cumulative hierarchy", and the zh charter follows the 层 conventions; the rename pass handles both.
-- Open problem 7 (does pointwise resizing give universe smallness?) is recorded in `open-problems.md` and not pursued now.
+- Open problem 7 (does pointwise resizing give universe smallness?) is recorded in `dev/findings/resizing/open-questions.md` and not pursued now.
 
 ## 13. Final naming, assumption gate and the resizing map (owner, 2026-10-09; done in the working tree)
 

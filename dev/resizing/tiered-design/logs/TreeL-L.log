@@ -1,5 +1,0 @@
-Checking TreeL (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda).
-/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:204.49-50: error: [UnsolvedInteractionMetas]
-Unsolved interaction metas at the following locations:
-  /Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda:204.49-50
-timeout 300 ./check.sh TreeL.agda  0.91s user 0.12s system 98% cpu 1.045 total

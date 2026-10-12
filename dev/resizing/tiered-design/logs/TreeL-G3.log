@@ -1,2 +1,0 @@
-Checking TreeL (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/tiered-design/TreeL.agda).
-timeout 300 ./check.sh TreeL.agda  297.01s user 2.70s system 99% cpu 5:00.12 total

@@ -52,17 +52,24 @@ reference.
 the book does not teach: how principles relate, models that separate them,
 obstructions and open questions, with the Agda probes that check them. These are
 neither external literature (`literature/`) nor the working material of one line
-of work, and they outlive every active investigation. Read its README before
-adding a finding; mark every claim as checked in Agda, estimated, or quoted from
-the literature, and recheck the probes after a change to the chapters they import.
+of work, and they outlive every active investigation. No other directory keeps
+such results.
+
+Findings are organized by topic: one directory per topic, each with its own
+README, notes by category and probe runner. At present the only topic is
+[findings/resizing/](findings/resizing/README.md). Read the top-level README
+before adding a finding or a topic; mark every claim as checked in Agda,
+estimated, or quoted from the literature, and recheck the probes after a change
+to the chapters they import.
 
 ## Active investigations
 
 A subdirectory holds the working material of one line of work while it is
-active: prototypes, probes, reports, task lists and delegation briefs. At
-present this is [resizing/](resizing/), for the `research/resizing` refactor.
-When the line of work ends, promote its lasting decisions to `AGENTS.md`,
-`site/` or the book, move its research results of lasting value to `findings/`,
+active: plans, task lists, measurements, surveys and delegation briefs. At
+present this is [resizing/](resizing/README.md), for the `research/resizing`
+refactor. Research results found along the way go to `findings/` as soon as
+they are established, not into the investigation's directory. When the line of
+work ends, promote its lasting decisions to `AGENTS.md`, `site/` or the book,
 and then delete the subdirectory.
 
 ## Lifecycle

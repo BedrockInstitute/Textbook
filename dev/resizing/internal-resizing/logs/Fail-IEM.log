@@ -1,4 +1,0 @@
-Checking Fail-IEM (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/internal-resizing/Fail-IEM.agda).
-/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/internal-resizing/Fail-IEM.agda:11.18-27: error: [UnequalLevel]
-ℓ-suc (ℓ-suc ℓ) != ℓ-zero
-when checking that the expression decProp P has type hProp ℓ

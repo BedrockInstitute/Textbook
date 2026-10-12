@@ -1,5 +1,0 @@
-Checking SetOmegaPath (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/predicative-probe/SetOmegaPath.agda).
-/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/predicative-probe/SetOmegaPath.agda:13.12-13: error: [UnequalSorts]
-Typeω != Type _ℓ_2
-when checking that the solution Vω of metavariable _A_3 has the
-expected type Type _ℓ_2
