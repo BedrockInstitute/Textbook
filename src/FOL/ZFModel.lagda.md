@@ -748,21 +748,21 @@ The conclusion likewise uses the existential of the truth values: there exists a
 <!--en-->
 ## The assumption-free core and its lift
 
-Not every axiom costs the same. A structure built without any assumption may already satisfy extensionality, foundation, the empty set, pairing, infinity and replacement, together with separation for the formulas whose quantifiers are bounded, while union, power set and separation for arbitrary formulas need more. To record which axiom consumes what, the axioms are split into two records. Because every axiom is a named type, the split restates nothing: each record lists the named axioms that it holds. Separation appears in the first record in a restricted form: by a formula of the class `Δ₀`{.Agda}, whose quantifiers are bounded.
+Not every axiom costs the same. A structure built without any assumption may already satisfy extensionality, foundation, the empty set, pairing and infinity, together with separation for the formulas whose quantifiers are bounded, while union, power set, separation for arbitrary formulas and replacement need more. Replacement belongs to the second group because its hypothesis is a truth value: turning a unique existence in the truth values into values given as data is a principle about the carrier, not a construction. To record which axiom consumes what, the axioms are split into two records. Because every axiom is a named type, the split restates nothing: each record lists the named axioms that it holds. Separation appears in the first record in a restricted form: by a formula of the class `Δ₀`{.Agda}, whose quantifiers are bounded.
 
-**Definition** (`isZF₀Model`{.Agda}) A weak model of ZF provides extensionality, foundation, the empty set, pairing, separation by `Δ₀`{.Agda} formulas, replacement, and infinity. Each field that it shares with `isZFModel`{.Agda} has the same name and the same named axiom as its type.
+**Definition** (`isZF₀Model`{.Agda}) A weak model of ZF provides extensionality, foundation, the empty set, pairing, separation by `Δ₀`{.Agda} formulas, and infinity. Each field that it shares with `isZFModel`{.Agda} has the same name and the same named axiom as its type.
 <!--zh-->
 ## 无假设的核心及其提升
 
-并非每条公理的代价都相同。一个不借助任何假设构造的结构，可能已经满足外延、基础、空集、配对、无穷与替换，以及对量词有界的公式的分离；而并、幂集与对任意公式的分离则需要更多。为了记录每条公理消耗了什么，公理被分成两个 record。由于每条公理都是具名类型，拆分时无需重述任何陈述：每个 record 只列出它所持有的具名公理。分离在第一个 record 中以受限形式出现：按 `Δ₀`{.Agda} 类公式分离，这类公式的量词都是有界的。
+并非每条公理的代价都相同。一个不借助任何假设构造的结构，可能已经满足外延、基础、空集、配对与无穷，以及对量词有界的公式的分离；而并、幂集、对任意公式的分离与替换则需要更多。替换属于后一组，因为它的前提是一个真值：把真值中的唯一存在变成作为数据给出的值，是关于载体的一条原理，而不是一个构造。为了记录每条公理消耗了什么，公理被分成两个 record。由于每条公理都是具名类型，拆分时无需重述任何陈述：每个 record 只列出它所持有的具名公理。分离在第一个 record 中以受限形式出现：按 `Δ₀`{.Agda} 类公式分离，这类公式的量词都是有界的。
 
-**定义** (`isZF₀Model`{.Agda}) ZF 的弱模型提供外延、基础、空集、配对、按 `Δ₀`{.Agda} 公式的分离、替换，以及无穷。凡是与 `isZFModel`{.Agda} 共有的字段，都有相同的名字，并以相同的具名公理为类型。
+**定义** (`isZF₀Model`{.Agda}) ZF 的弱模型提供外延、基础、空集、配对、按 `Δ₀`{.Agda} 公式的分离，以及无穷。凡是与 `isZFModel`{.Agda} 共有的字段，都有相同的名字，并以相同的具名公理为类型。
 <!--ja-->
 ## 仮定のない核とその持ち上げ
 
-すべての公理が同じ代価をもつわけではない。仮定なしに構成した構造が、外延性、基礎、空集合、対、無限、置換、さらに量化子が有界な論理式による分出をすでに満たし、和集合、冪集合、任意の論理式による分出だけがそれ以上を必要とすることがある。どの公理が何を消費するかを記録するため、公理を二つの record に分ける。どの公理も名前つきの型なので、分けても言明を書き直す必要はない。各 record は自分がもつ名前つきの公理を並べるだけである。分出は一つ目の record に制限された形で現れる。量化子が有界である `Δ₀`{.Agda} の論理式による分出である。
+すべての公理が同じ代価をもつわけではない。仮定なしに構成した構造が、外延性、基礎、空集合、対、無限、さらに量化子が有界な論理式による分出をすでに満たし、和集合、冪集合、任意の論理式による分出、置換だけがそれ以上を必要とすることがある。置換が後者に入るのは、その仮定が真理値だからである。真理値の中の一意存在を、データとして与えられた値に変えることは、台についての原理であって構成ではない。どの公理が何を消費するかを記録するため、公理を二つの record に分ける。どの公理も名前つきの型なので、分けても言明を書き直す必要はない。各 record は自分がもつ名前つきの公理を並べるだけである。分出は一つ目の record に制限された形で現れる。量化子が有界である `Δ₀`{.Agda} の論理式による分出である。
 
-**定義** (`isZF₀Model`{.Agda}) ZF の弱いモデルは、外延性、基礎、空集合、対、`Δ₀`{.Agda} の論理式による分出、置換、無限を与える。`isZFModel`{.Agda} と共通のフィールドは、同じ名前をもち、同じ名前つきの公理を型とする。
+**定義** (`isZF₀Model`{.Agda}) ZF の弱いモデルは、外延性、基礎、空集合、対、`Δ₀`{.Agda} の論理式による分出、無限を与える。`isZFModel`{.Agda} と共通のフィールドは、同じ名前をもち、同じ名前つきの公理を型とする。
 <!--/-->
 
 ```agda
@@ -774,17 +774,16 @@ record isZF₀Model : Type (ℓ-suc (ℓ-suc ℓ)) where
 ```
 
 <!--en-->
-Pairing keeps its unique-existence form, replacement is the full axiom `Replacement`{.Agda}, and separation is the restricted axiom `SeparationΔ₀`{.Agda}.
+Pairing keeps its unique-existence form, and separation is the restricted axiom `SeparationΔ₀`{.Agda}.
 <!--zh-->
-配对保持唯一存在的形式，替换是完整的公理 `Replacement`{.Agda}，分离则是受限的公理 `SeparationΔ₀`{.Agda}。
+配对保持唯一存在的形式，分离则是受限的公理 `SeparationΔ₀`{.Agda}。
 <!--ja-->
-対は一意存在の形のままであり、置換は完全な公理 `Replacement`{.Agda}、分出は制限された公理 `SeparationΔ₀`{.Agda} である。
+対は一意存在の形のままであり、分出は制限された公理 `SeparationΔ₀`{.Agda} である。
 <!--/-->
 
 ```agda
     hasPair         : Pairing
     hasSeparationΔ₀ : SeparationΔ₀
-    hasReplacement  : Replacement
 ```
 
 <!--en-->
@@ -803,19 +802,31 @@ The remaining fields describe infinity as in `isZFModel`{.Agda}: the chain `nume
 ```
 
 <!--en-->
-**Definition** (`ZFLift`{.Agda}) A lift of a weak model supplies the three remaining axioms: union, separation for every formula, and power set. These axioms do not refer to the weak model, so the record takes no parameter; the weak model and its lift meet only in `assemble`{.Agda} below.
+**Definition** (`ZFLift`{.Agda}) A lift of a weak model supplies the four remaining axioms: union, separation for every formula, replacement, and power set. These axioms do not refer to the weak model, so the record takes no parameter; the weak model and its lift meet only in `assemble`{.Agda} below.
 <!--zh-->
-**定义** (`ZFLift`{.Agda}) 弱模型的提升提供其余三条公理：并、对任意公式的分离，以及幂集。这些公理不涉及弱模型，所以这个 record 不带参数；弱模型与它的提升只在下面的 `assemble`{.Agda} 中相遇。
+**定义** (`ZFLift`{.Agda}) 弱模型的提升提供其余四条公理：并、对任意公式的分离、替换，以及幂集。这些公理不涉及弱模型，所以这个 record 不带参数；弱模型与它的提升只在下面的 `assemble`{.Agda} 中相遇。
 <!--ja-->
-**定義** (`ZFLift`{.Agda}) 弱いモデルの持ち上げは、残る三つの公理、すなわち和集合、任意の論理式による分出、冪集合を与える。これらの公理は弱いモデルに言及しないので、この record はパラメータをとらない。弱いモデルとその持ち上げは、以下の `assemble`{.Agda} で初めて出会う。
+**定義** (`ZFLift`{.Agda}) 弱いモデルの持ち上げは、残る四つの公理、すなわち和集合、任意の論理式による分出、置換、冪集合を与える。これらの公理は弱いモデルに言及しないので、この record はパラメータをとらない。弱いモデルとその持ち上げは、以下の `assemble`{.Agda} で初めて出会う。
 <!--/-->
 
 ```agda
 record ZFLift : Type (ℓ-suc (ℓ-suc ℓ)) where
   field
-    hasUnion      : Union
-    hasSeparation : Separation
-    hasPower      : PowerSet
+    hasUnion       : Union
+    hasSeparation  : Separation
+```
+
+<!--en-->
+Replacement is the full axiom `Replacement`{.Agda}, with its hypothesis in the truth values, and power set closes the list.
+<!--zh-->
+替换是完整的公理 `Replacement`{.Agda}，其前提在真值中陈述；幂集结束这个列表。
+<!--ja-->
+置換は仮定を真理値で述べる完全な公理 `Replacement`{.Agda} であり、冪集合が一覧を締めくくる。
+<!--/-->
+
+```agda
+    hasReplacement : Replacement
+    hasPower       : PowerSet
 ```
 
 <!--en-->
@@ -832,11 +843,11 @@ assemble zf₀ lf = record { isZF₀Model zf₀ hiding ( hasSeparationΔ₀ ) ; 
 ```
 
 <!--en-->
-The record `isZFModel`{.Agda} does not mention the split. A model theorem proved as `assemble`{.Agda} of a weak model and a lift carries its own account of the assumptions it uses: whatever the weak model needs is needed by every field it supplies, and whatever the lift needs is spent only on union, full separation and power set.
+The record `isZFModel`{.Agda} does not mention the split. A model theorem proved as `assemble`{.Agda} of a weak model and a lift carries its own account of the assumptions it uses: whatever the weak model needs is needed by every field it supplies, and whatever the lift needs is spent only on union, full separation, replacement and power set.
 <!--zh-->
-record `isZFModel`{.Agda} 并不提及这次拆分。以 `assemble`{.Agda} 合成弱模型与提升而证明的模型定理，自带它所用假设的账目：弱模型所需要的，就是它提供的每个字段所需要的；提升所需要的，只花在并、完整的分离与幂集上。
+record `isZFModel`{.Agda} 并不提及这次拆分。以 `assemble`{.Agda} 合成弱模型与提升而证明的模型定理，自带它所用假设的账目：弱模型所需要的，就是它提供的每个字段所需要的；提升所需要的，只花在并、完整的分离、替换与幂集上。
 <!--ja-->
-record `isZFModel`{.Agda} はこの分割に言及しない。弱いモデルと持ち上げの `assemble`{.Agda} として証明したモデルの定理は、自分が使う仮定の帳簿を携えている。弱いモデルが必要とするものは、それが与える各フィールドが必要とするものであり、持ち上げが必要とするものは、和集合、完全な分出、冪集合だけに使われる。
+record `isZFModel`{.Agda} はこの分割に言及しない。弱いモデルと持ち上げの `assemble`{.Agda} として証明したモデルの定理は、自分が使う仮定の帳簿を携えている。弱いモデルが必要とするものは、それが与える各フィールドが必要とするものであり、持ち上げが必要とするものは、和集合、完全な分出、置換、冪集合だけに使われる。
 <!--/-->
 
 <!--en-->
@@ -928,13 +939,13 @@ assembleBasic zb lf = record { isBasicModel zb hiding ( hasSeparationΔ₀ ) ; B
 <!--en-->
 ## Recap
 
-Each axiom of ZF is stated once, as a named type, for a structure and a family `𝒯`{.Agda} of truth-value objects, and every record of this chapter lists these names. The axioms use only the operations of the truth-value objects, so they mean the same thing in the sheaf reading and in the stable reading. A model of ZF is a record with three kinds of fields: extensionality, which makes realizers unique; unique-existence fields for empty set, pair, union, separation, replacement and power set, with separation and replacement restricted to the book's own formulas, and with the functionality hypothesis of replacement stated as one truth value of unique existence (`∃!ˢ`{.Agda}) while its image is data; and foundation, stated at the meta level as the sheafified well-foundedness `WellFounded♯` of membership, so that induction into null propositions and recursion into sheaves along membership are available and no infinite descending chain exists. `℩` turns fields into operations whose specifications are projections; binary union and successor are composites, and intersection was obtained from separation plus a two-symbol formula whose satisfaction computes directly. Infinity enters as the numeral chain, a field `ℕ → S` fixed by raw membership equations, and the strong form makes `ω` a set all of whose members are numerals. Where unique witnesses can be extracted, `replacement-from-data`{.Agda} turns a proof of replacement with the images as data into the axiom. `isZFCModel`{.Agda} adds choice on top, with nonemptiness, shared-point evidence and the conclusion stated with the existential of the truth values, and with `∃!ˢ`{.Agda} for each chosen intersection. Finally, the ledger records reuse the same named axioms: `isZF₀Model`{.Agda} collects the fields that a structure may satisfy without assumptions and `ZFLift`{.Agda} the three that remain, `isBasicModel`{.Agda} and `BasicLift`{.Agda} split the axioms for a model built inside the hierarchy, and `assemble`{.Agda} and `assembleBasic`{.Agda} join each pair into `isZFModel`{.Agda}.
+Each axiom of ZF is stated once, as a named type, for a structure and a family `𝒯`{.Agda} of truth-value objects, and every record of this chapter lists these names. The axioms use only the operations of the truth-value objects, so they mean the same thing in the sheaf reading and in the stable reading. A model of ZF is a record with three kinds of fields: extensionality, which makes realizers unique; unique-existence fields for empty set, pair, union, separation, replacement and power set, with separation and replacement restricted to the book's own formulas, and with the functionality hypothesis of replacement stated as one truth value of unique existence (`∃!ˢ`{.Agda}) while its image is data; and foundation, stated at the meta level as the sheafified well-foundedness `WellFounded♯` of membership, so that induction into null propositions and recursion into sheaves along membership are available and no infinite descending chain exists. `℩` turns fields into operations whose specifications are projections; binary union and successor are composites, and intersection was obtained from separation plus a two-symbol formula whose satisfaction computes directly. Infinity enters as the numeral chain, a field `ℕ → S` fixed by raw membership equations, and the strong form makes `ω` a set all of whose members are numerals. Where unique witnesses can be extracted, `replacement-from-data`{.Agda} turns a proof of replacement with the images as data into the axiom. `isZFCModel`{.Agda} adds choice on top, with nonemptiness, shared-point evidence and the conclusion stated with the existential of the truth values, and with `∃!ˢ`{.Agda} for each chosen intersection. Finally, the ledger records reuse the same named axioms: `isZF₀Model`{.Agda} collects the fields that a structure may satisfy without assumptions and `ZFLift`{.Agda} the four that remain, `isBasicModel`{.Agda} and `BasicLift`{.Agda} split the axioms for a model built inside the hierarchy, and `assemble`{.Agda} and `assembleBasic`{.Agda} join each pair into `isZFModel`{.Agda}.
 <!--zh-->
 ## 小结
 
-ZF 的每条公理都针对一个结构与一族真值对象 `𝒯`{.Agda} 只陈述一次，写成一个具名类型，本章的每个 record 都列出这些名字。公理只用到真值对象的运算，所以在层读法与稳定读法中含义相同。ZF 模型是一个含三类字段的 record：外延性，它使实现者唯一；空集、配对、并、分离、替换、幂集的唯一存在字段，其中分离与替换限于本书自己的公式，替换的函数性前提陈述为一个唯一存在的真值 (`∃!ˢ`{.Agda})，而像集是数据；以及基础公理，作为成员关系的层化良基性 `WellFounded♯` 陈述在元层面，从而沿成员关系向零化命题的归纳与向[层]{.term-ref #sheaf}的递归可用，且不存在无穷下降链。`℩` 把字段转为运算，其规格都是投影；二元并与后继是复合，交则由分离加一条满足关系直接计算的双符号公式得到。无穷以数码链进入，即由裸元素方程确定的字段 `ℕ → S`；强形式使 `ω` 成为元素全为数码的集合。在能提取唯一见证的地方，`replacement-from-data`{.Agda} 把以像为数据的替换证明变为公理。`isZFCModel`{.Agda} 在此之上添加选择公理，其中非空性、公共点证据与结论都用真值的存在量化陈述，每个所选交集则用 `∃!ˢ`{.Agda}。最后，账目 record 沿用同样的具名公理：`isZF₀Model`{.Agda} 收集结构可以不借假设而满足的字段，`ZFLift`{.Agda} 收集其余三个；`isBasicModel`{.Agda} 与 `BasicLift`{.Agda} 为在[层级]{.term-ref #hierarchy}内部构造的模型拆分公理；`assemble`{.Agda} 与 `assembleBasic`{.Agda} 把每一对合成 `isZFModel`{.Agda}。
+ZF 的每条公理都针对一个结构与一族真值对象 `𝒯`{.Agda} 只陈述一次，写成一个具名类型，本章的每个 record 都列出这些名字。公理只用到真值对象的运算，所以在层读法与稳定读法中含义相同。ZF 模型是一个含三类字段的 record：外延性，它使实现者唯一；空集、配对、并、分离、替换、幂集的唯一存在字段，其中分离与替换限于本书自己的公式，替换的函数性前提陈述为一个唯一存在的真值 (`∃!ˢ`{.Agda})，而像集是数据；以及基础公理，作为成员关系的层化良基性 `WellFounded♯` 陈述在元层面，从而沿成员关系向零化命题的归纳与向[层]{.term-ref #sheaf}的递归可用，且不存在无穷下降链。`℩` 把字段转为运算，其规格都是投影；二元并与后继是复合，交则由分离加一条满足关系直接计算的双符号公式得到。无穷以数码链进入，即由裸元素方程确定的字段 `ℕ → S`；强形式使 `ω` 成为元素全为数码的集合。在能提取唯一见证的地方，`replacement-from-data`{.Agda} 把以像为数据的替换证明变为公理。`isZFCModel`{.Agda} 在此之上添加选择公理，其中非空性、公共点证据与结论都用真值的存在量化陈述，每个所选交集则用 `∃!ˢ`{.Agda}。最后，账目 record 沿用同样的具名公理：`isZF₀Model`{.Agda} 收集结构可以不借假设而满足的字段，`ZFLift`{.Agda} 收集其余四个；`isBasicModel`{.Agda} 与 `BasicLift`{.Agda} 为在[层级]{.term-ref #hierarchy}内部构造的模型拆分公理；`assemble`{.Agda} 与 `assembleBasic`{.Agda} 把每一对合成 `isZFModel`{.Agda}。
 <!--ja-->
 ## まとめ
 
-ZF の各公理は、構造と真理値対象の族 `𝒯`{.Agda} について名前つきの型として一度だけ述べられ、本章の record はどれもこれらの名前を並べる。公理は真理値対象の演算しか使わないので、層の読み方でも安定な読み方でも同じことを意味する。ZF モデルは三種のフィールドをもつ record である。実現者を一意にする外延性。空集合、対、和集合、分出、置換、冪集合の一意存在のフィールドで、分出と置換は本書自身の論理式に限り、置換の関数性の仮定は一意存在の一つの真理値 (`∃!ˢ`{.Agda}) として述べ、像はデータである。そして基礎の公理は、所属の層化された整礎性 `WellFounded♯` としてメタレベルで述べられ、所属に沿った零化命題への帰納と層への再帰が使え、無限降下列は存在しない。`℩` はフィールドを演算に変え、その仕様は射影である。二項の和集合と後者は合成であり、共通部分は分出と、充足が直接計算される二つの記号の論理式から得られた。無限は数項の列、すなわち生の所属の等式で固定されるフィールド `ℕ → S` として入り、強い形は `ω` を要素がすべて数項である集合にする。一意な証人を取り出せるところでは、`replacement-from-data`{.Agda} が像をデータとする置換の証明を公理に変える。`isZFCModel`{.Agda} はその上に選択公理を加える。空でないこと、共有点の証拠、結論は真理値の存在量化で述べられ、選んだ各共通部分には `∃!ˢ`{.Agda} を使う。最後に、帳簿の record は同じ名前つきの公理を使う。`isZF₀Model`{.Agda} は構造が仮定なしに満たしうるフィールドを集め、`ZFLift`{.Agda} は残る三つを集める。`isBasicModel`{.Agda} と `BasicLift`{.Agda} は[階層]{.term-ref #hierarchy}の内部で構成したモデルのために公理を分け、`assemble`{.Agda} と `assembleBasic`{.Agda} がそれぞれの組を `isZFModel`{.Agda} に組み上げる。
+ZF の各公理は、構造と真理値対象の族 `𝒯`{.Agda} について名前つきの型として一度だけ述べられ、本章の record はどれもこれらの名前を並べる。公理は真理値対象の演算しか使わないので、層の読み方でも安定な読み方でも同じことを意味する。ZF モデルは三種のフィールドをもつ record である。実現者を一意にする外延性。空集合、対、和集合、分出、置換、冪集合の一意存在のフィールドで、分出と置換は本書自身の論理式に限り、置換の関数性の仮定は一意存在の一つの真理値 (`∃!ˢ`{.Agda}) として述べ、像はデータである。そして基礎の公理は、所属の層化された整礎性 `WellFounded♯` としてメタレベルで述べられ、所属に沿った零化命題への帰納と層への再帰が使え、無限降下列は存在しない。`℩` はフィールドを演算に変え、その仕様は射影である。二項の和集合と後者は合成であり、共通部分は分出と、充足が直接計算される二つの記号の論理式から得られた。無限は数項の列、すなわち生の所属の等式で固定されるフィールド `ℕ → S` として入り、強い形は `ω` を要素がすべて数項である集合にする。一意な証人を取り出せるところでは、`replacement-from-data`{.Agda} が像をデータとする置換の証明を公理に変える。`isZFCModel`{.Agda} はその上に選択公理を加える。空でないこと、共有点の証拠、結論は真理値の存在量化で述べられ、選んだ各共通部分には `∃!ˢ`{.Agda} を使う。最後に、帳簿の record は同じ名前つきの公理を使う。`isZF₀Model`{.Agda} は構造が仮定なしに満たしうるフィールドを集め、`ZFLift`{.Agda} は残る四つを集める。`isBasicModel`{.Agda} と `BasicLift`{.Agda} は[階層]{.term-ref #hierarchy}の内部で構成したモデルのために公理を分け、`assemble`{.Agda} と `assembleBasic`{.Agda} がそれぞれの組を `isZFModel`{.Agda} に組み上げる。
 <!--/-->

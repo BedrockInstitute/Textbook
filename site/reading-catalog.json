@@ -67,6 +67,7 @@
       "chapters": [
         "V.Hierarchy",
         "V.Presentation",
+        "V.Description",
         "V.Constructions",
         "V.Model",
         "V.Coding"
@@ -731,6 +732,25 @@
         "en": "Small presentations of sets",
         "zh": "集合的小呈现",
         "ja": "集合の小さな提示"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Description",
+      "title": {
+        "en": "The description principle",
+        "zh": "描述原理",
+        "ja": "記述原理"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "The stable structure of the hierarchy and the description principle",
+        "zh": "累积层级的稳定结构与描述原理",
+        "ja": "累積階層の安定な構造と記述原理"
       },
       "human_reviewed": false
     },

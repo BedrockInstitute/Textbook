@@ -2929,6 +2929,20 @@ notes = "Route-2 wave M0 (2026-10-12). Agda name Extraction (owner decision, dev
 
 [[term]]
 category = "Logic"
+id = "description-principle"
+audience = "reader"
+en = "description principle"
+zh = "描述原理"
+ja = "記述原理"
+introduced_in = "V.Description"
+matching = "auto"
+recap_en = "The assumption `Description ℓ`{.Agda} that the cumulative hierarchy `V♯`{.Agda} is a sheaf one level up, `isSheaf (ℓ-suc ℓ) V♯`{.Agda}; equivalently, every set described uniquely up to double negation exists as data."
+recap_zh = "假设 `Description ℓ`{.Agda}：累积层级 `V♯`{.Agda} 是高一级的层，即 `isSheaf (ℓ-suc ℓ) V♯`{.Agda}；等价地说，每个在双重否定意义下被唯一刻画的集合都作为数据存在。"
+recap_ja = "累積階層 `V♯`{.Agda} が一つ上のレベルの層である、すなわち `isSheaf (ℓ-suc ℓ) V♯`{.Agda} であるという仮定 `Description ℓ`{.Agda}。同値に言えば、二重否定の意味で一意に記述される集合はすべてデータとして存在する。"
+notes = "Route-2 wave M2 (2026-10-12). Agda name Description (owner decision, dev/resizing/stage3/TASKS.md section 21: Description ℓ = isSheaf (ℓ-suc ℓ) V♯, no abbreviation); renderings zh 描述原理, ja 記述原理 given by the owner's wave brief. Composed: the name is the definite-description (Russell's ι) reading of the extraction principle for V♯; it parallels the editor-only entry description axiom (描述公理 / 記述公理, the type-theoretic axiom of unique choice) and the reader term definite description (限定摹状词 / 確定記述), and it is called a principle (原理) like the extraction principle (提取原理 / 抽出原理), since it is an assumption about one carrier rather than an axiom of the theory. Searched src/ and site/ on 2026-10-12: neither rendering occurs elsewhere, so automatic matching is safe."
+
+[[term]]
+category = "Logic"
 id = "sheaf-one-level-up"
 audience = "reader"
 en = "sheaf one level up"
