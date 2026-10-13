@@ -213,13 +213,18 @@ relations take values in an arbitrary truth-value type `Ω`. A
 `ZFStructure` fields and supplies the Type-valued membership `_∈ᵗ_` and the
 class predicate `Transitive`. `FOL.ZFModel` takes a family `𝒯` of truth-value
 objects, one over every carrier at the level of the sets, and states each
-axiom once for any such family. The book has two families. The stable
-reading `stableTruth`, over the stable propositions `Ω♯ (ℓ-suc ℓ)` tested at
-their own level, gives the truth values of the model theorems; models open
-`TruthView 𝒮 (stableTruth _)` and apply `FOL.ZFModel 𝒮 stableTruth`. The
-sheaf reading `sheafTruth`, over the null propositions `Ω♯⁺ ℓ`, is the one in
-which the L chapters prove the axioms; they open `TruthView 𝒮 (sheafTruth _)`,
-and `L.Model` transfers their results to the stable reading through `agree`.
+axiom once for any such family. The book has two families but presents one
+logic. The stable reading `stableTruth`, over the stable propositions
+`Ω♯ (ℓ-suc ℓ)` tested at their own level, is the logic in which the book states
+set theory and gives the truth values of the model theorems; models open
+`TruthView 𝒮 (stableTruth _)` and apply `FOL.ZFModel 𝒮 stableTruth`. The family
+`sheafTruth`, over the null propositions `Ω♯⁺ ℓ`, gives the strong form of the
+same propositions that constructions provide, not a second reading; it implies
+the weak form for free. The L chapters prove the axioms in the strong form; they
+open `TruthView 𝒮 (sheafTruth _)`, and `L.Model` transfers their results to the
+stable reading through `agree`. Proofs keep the strong form wherever a
+construction gives it; prose calls it the strong form (the stable-reading
+note in the glossary records the zh and ja wording).
 Do not duplicate the record or its projection namespace for a particular `Ω`.
 Carrier restriction `_↾_` and `↾-reflects` remain at module scope and work
 for arbitrary truth-value types. Their class-selection predicate remains

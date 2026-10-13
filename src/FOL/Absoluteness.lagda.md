@@ -40,11 +40,11 @@ The chapter derives from the preservation theorem of hyperdoctrines that every �
 <!--/-->
 
 <!--en-->
-Structures here take their truth values in any set `Ω`{.Agda}, read by a family `𝒯`{.Agda} of truth-value objects, one over each carrier in `Type (ℓ-suc ℓ)`{.Agda}. The inner and the outer world have different carriers, so they use different members of the family, and the family must be uniform (`Uniform`{.Agda}): a truth value holds over one carrier exactly when it holds over another. The sheaf reading has this property ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda}), since its underlying type [⟨_⟩♯](Base.DoubleNegationSheaf.html#⟨_⟩♯){.Agda} does not mention the carrier. Two further notions carry the mathematics. [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} is the closure condition `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`, where `y ∈ᵗ x` is the underlying type of the membership truth value: a member of an element of `M` is again in `M`. And `_↾_`{.Agda} restricts a structure to a class, taking as its new carrier the pairs of an element with evidence that it lies in the class; what changes is what counts as an element, while the relations are inherited along the first projection.
+Structures here take their truth values in any set `Ω`{.Agda}, read by a family `𝒯`{.Agda} of truth-value objects, one over each carrier in `Type (ℓ-suc ℓ)`{.Agda}. The inner and the outer world have different carriers, so they use different members of the family, and the family must be uniform (`Uniform`{.Agda}): a truth value holds over one carrier exactly when it holds over another. The strong form has this property ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda}), since its underlying type [⟨_⟩♯](Base.DoubleNegationSheaf.html#⟨_⟩♯){.Agda} does not mention the carrier. Two further notions carry the mathematics. [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} is the closure condition `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`, where `y ∈ᵗ x` is the underlying type of the membership truth value: a member of an element of `M` is again in `M`. And `_↾_`{.Agda} restricts a structure to a class, taking as its new carrier the pairs of an element with evidence that it lies in the class; what changes is what counts as an element, while the relations are inherited along the first projection.
 <!--zh-->
-这里的结构取值于任意集合 `Ω`{.Agda}，并由一族真值对象 `𝒯`{.Agda} 来读，`Type (ℓ-suc ℓ)`{.Agda} 中的每个载体上各有一个。内层世界与外层世界的载体不同，所以用到族中不同的成员，而这个族必须是一致的 (`Uniform`{.Agda})：一个真值在一个载体上成立，当且仅当它在另一个载体上成立。层读法有这个性质 ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda})，因为它的底层类型 [⟨_⟩♯](Base.DoubleNegationSheaf.html#⟨_⟩♯){.Agda} 不涉及载体。另有两个概念承载数学内容。其一是 [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda}，即闭合条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`，其中 `y ∈ᵗ x` 是成员关系真值的底层类型：`M` 中元素的元素仍属于 `M`。其二是 `_↾_`{.Agda}，它把结构限制到一个类，新载体由「元素配上其属于该类的证据」的对组成；改变的是什么算作元素，而各关系沿第一投影继承。
+这里的结构取值于任意集合 `Ω`{.Agda}，并由一族真值对象 `𝒯`{.Agda} 来读，`Type (ℓ-suc ℓ)`{.Agda} 中的每个载体上各有一个。内层世界与外层世界的载体不同，所以用到族中不同的成员，而这个族必须是一致的 (`Uniform`{.Agda})：一个真值在一个载体上成立，当且仅当它在另一个载体上成立。强形式有这个性质 ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda})，因为它的底层类型 [⟨_⟩♯](Base.DoubleNegationSheaf.html#⟨_⟩♯){.Agda} 不涉及载体。另有两个概念承载数学内容。其一是 [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda}，即闭合条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M`，其中 `y ∈ᵗ x` 是成员关系真值的底层类型：`M` 中元素的元素仍属于 `M`。其二是 `_↾_`{.Agda}，它把结构限制到一个类，新载体由「元素配上其属于该类的证据」的对组成；改变的是什么算作元素，而各关系沿第一投影继承。
 <!--ja-->
-ここでの構造は任意の集合 `Ω`{.Agda} に値をとり、`Type (ℓ-suc ℓ)`{.Agda} の各台の上に一つずつある真理値対象の族 `𝒯`{.Agda} で読まれる。内側の世界と外側の世界は台が異なるので、族の異なる成員を使う。そのため族は一様 (`Uniform`{.Agda}) でなければならない。真理値が一つの台の上で成り立つのは、別の台の上で成り立つときちょうどである。層の読み方はこの性質をもつ ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda})。その基礎型 [⟨_⟩♯](Base.DoubleNegationSheaf.html#⟨_⟩♯){.Agda} が台に言及しないからである。数学的内容を担う概念がさらに二つある。第一は [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} で、閉性の条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M` (ここで `y ∈ᵗ x` は所属の真理値の基礎型である)、すなわち `M` の要素の要素も `M` に属することを述べる。第二は `_↾_`{.Agda} で、構造をクラスへ制限し、「要素と、それがクラスに属する証拠」の対を新しい台とする。変わるのは何を要素とみなすかだけで、関係は第一射影に沿って引き継がれる。
+ここでの構造は任意の集合 `Ω`{.Agda} に値をとり、`Type (ℓ-suc ℓ)`{.Agda} の各台の上に一つずつある真理値対象の族 `𝒯`{.Agda} で読まれる。内側の世界と外側の世界は台が異なるので、族の異なる成員を使う。そのため族は一様 (`Uniform`{.Agda}) でなければならない。真理値が一つの台の上で成り立つのは、別の台の上で成り立つときちょうどである。強い形はこの性質をもつ ([sheafUniform](FOL.ZFStructure.html#sheafUniform){.Agda})。その基礎型 [⟨_⟩♯](Base.DoubleNegationSheaf.html#⟨_⟩♯){.Agda} が台に言及しないからである。数学的内容を担う概念がさらに二つある。第一は [Transitive](FOL.ZFStructure.html#TruthView.Transitive){.Agda} で、閉性の条件 `y ∈ᵗ x → x ∈ᶜ M → y ∈ᶜ M` (ここで `y ∈ᵗ x` は所属の真理値の基礎型である)、すなわち `M` の要素の要素も `M` に属することを述べる。第二は `_↾_`{.Agda} で、構造をクラスへ制限し、「要素と、それがクラスに属する証拠」の対を新しい台とする。変わるのは何を要素とみなすかだけで、関係は第一射影に沿って引き継がれる。
 <!--/-->
 
 <!--en-->
@@ -174,11 +174,11 @@ Performance note: the readings live in their own module with three parameters. D
 <!--zh-->
 两种读法就是 `Worlds`{.Agda} 在同一结构、同一族与同一类处的读法，`Single`{.Agda} 把它们重新导出。
 
-性能说明：两种读法放在只有三个参数的独立模块中。若在有五个参数的 `Single`{.Agda} 内定义，经由可构造宇宙的满足关系读公式的各章会慢约 7 % (`L.Coding.CodeDomainAdequacy` 为 10.3 秒，而专用于层读法的版本为 9.7 秒，转换检查的次数相同)；放在独立模块中，差别在 3 % 以内。
+性能说明：两种读法放在只有三个参数的独立模块中。若在有五个参数的 `Single`{.Agda} 内定义，经由可构造宇宙的满足关系读公式的各章会慢约 7 % (`L.Coding.CodeDomainAdequacy` 为 10.3 秒，而专用于强形式的版本为 9.7 秒，转换检查的次数相同)；放在独立模块中，差别在 3 % 以内。
 <!--ja-->
 二つの読み方は、同じ構造、族、クラスでの `Worlds`{.Agda} の読み方であり、`Single`{.Agda} はそれらを再エクスポートする。
 
-性能についての注記：二つの読み方は、パラメータが三つだけの独立したモジュールに置く。パラメータが五つの `Single`{.Agda} の中で定義すると、構成可能宇宙の充足関係を通して論理式を読む章が約 7 % 遅くなった (`L.Coding.CodeDomainAdequacy` で 10.3 秒、層の読み方に特化した版では 9.7 秒であり、変換検査の回数は同じであった)。独立したモジュールに置くと、差は 3 % 以内である。
+性能についての注記：二つの読み方は、パラメータが三つだけの独立したモジュールに置く。パラメータが五つの `Single`{.Agda} の中で定義すると、構成可能宇宙の充足関係を通して論理式を読む章が約 7 % 遅くなった (`L.Coding.CodeDomainAdequacy` で 10.3 秒、強い形に特化した版では 9.7 秒であり、変換検査の回数は同じであった)。独立したモジュールに置くと、差は 3 % 以内である。
 <!--/-->
 
 ```agda
@@ -206,11 +206,11 @@ Performance note: `HV` and `HM` are the hyperdoctrines [Sem₂](FOL.ZFStructure.
 ```
 
 <!--en-->
-A vector is converted into such an environment by [look](FOL.Semantics.html#Agree.look){.Agda}, and [agree](FOL.Semantics.html#Agree.agree){.Agda} identifies the interpretation in each hyperdoctrine with satisfaction. The modules `HVd` and `HMd` open the two hyperdoctrines, and `AV` and `AM` are the agreement modules of the outer and the inner reading. `AM` writes its truth-value object as `𝒯 SM`{.Agda}, the spelling passed to `Pullback`{.Agda} for `HM`. In the sheaf reading, a spelling that only unfolds to the same object made the comparison of the two hyperdoctrines run past 180 s.
+A vector is converted into such an environment by [look](FOL.Semantics.html#Agree.look){.Agda}, and [agree](FOL.Semantics.html#Agree.agree){.Agda} identifies the interpretation in each hyperdoctrine with satisfaction. The modules `HVd` and `HMd` open the two hyperdoctrines, and `AV` and `AM` are the agreement modules of the outer and the inner reading. `AM` writes its truth-value object as `𝒯 SM`{.Agda}, the spelling passed to `Pullback`{.Agda} for `HM`. In the strong form, a spelling that only unfolds to the same object made the comparison of the two hyperdoctrines run past 180 s.
 <!--zh-->
-向量经 [look](FOL.Semantics.html#Agree.look){.Agda} 转为这样的环境，而 [agree](FOL.Semantics.html#Agree.agree){.Agda} 把各语境谓词预层中的解释与满足等同起来。模块 `HVd` 与 `HMd` 打开这两个语境谓词预层，`AV` 与 `AM` 分别是外层读法与内层读法的相符模块。`AM` 把真值对象写作 `𝒯 SM`{.Agda}，与为 `HM` 传给 `Pullback`{.Agda} 的写法相同。在层读法中，若写法只在展开后才是同一个对象，两个语境谓词预层之间的比较超过了 180 秒。
+向量经 [look](FOL.Semantics.html#Agree.look){.Agda} 转为这样的环境，而 [agree](FOL.Semantics.html#Agree.agree){.Agda} 把各语境谓词预层中的解释与满足等同起来。模块 `HVd` 与 `HMd` 打开这两个语境谓词预层，`AV` 与 `AM` 分别是外层读法与内层读法的相符模块。`AM` 把真值对象写作 `𝒯 SM`{.Agda}，与为 `HM` 传给 `Pullback`{.Agda} 的写法相同。在强形式中，若写法只在展开后才是同一个对象，两个语境谓词预层之间的比较超过了 180 秒。
 <!--ja-->
-ベクトルは [look](FOL.Semantics.html#Agree.look){.Agda} によってそのような環境になり、[agree](FOL.Semantics.html#Agree.agree){.Agda} が各ハイパードクトリンでの解釈を充足と同一視する。モジュール `HVd` と `HMd` は二つのハイパードクトリンを開き、`AV` と `AM` はそれぞれ外側の読み方と内側の読み方の一致のモジュールである。`AM` は真理値対象を、`HM` のために `Pullback`{.Agda} へ渡すのと同じく `𝒯 SM`{.Agda} と書く。層の読み方で、展開して初めて同じ対象になる書き方をすると、二つのハイパードクトリンの比較が 180 秒を超えた。
+ベクトルは [look](FOL.Semantics.html#Agree.look){.Agda} によってそのような環境になり、[agree](FOL.Semantics.html#Agree.agree){.Agda} が各ハイパードクトリンでの解釈を充足と同一視する。モジュール `HVd` と `HMd` は二つのハイパードクトリンを開き、`AV` と `AM` はそれぞれ外側の読み方と内側の読み方の一致のモジュールである。`AM` は真理値対象を、`HM` のために `Pullback`{.Agda} へ渡すのと同じく `𝒯 SM`{.Agda} と書く。強い形で、展開して初めて同じ対象になる書き方をすると、二つのハイパードクトリンの比較が 180 秒を超えた。
 <!--/-->
 
 ```agda

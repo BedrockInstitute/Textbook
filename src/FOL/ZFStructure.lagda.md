@@ -101,7 +101,7 @@ The name `ZFStructure`{.Agda} identifies the language whose symbols are to be in
 
 The relations of a structure take values in `Ω`{.Agda}. When `Ω`{.Agda} carries the operations of a [truth-value object]{.term-ref #truth-value-object}, the structure determines a [hyperdoctrine]{.term-ref #hyperdoctrine} whose predicates are functions from environments to `Ω`{.Agda}. This section constructs it; its operations are computed pointwise, exactly as in Tarski's definition of truth.
 
-Host propositions with the Prelude's connectives form one such object; in it, disjunction and existence are propositional truncations. This book reads its structures in two other objects over the same carriers: the null propositions `Ω♯⁺ ℓ`{.Agda}, with disjunction and existence as sheaf existentials, and the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as double negations. Both are given for every carrier in `Type (ℓ-suc ℓ)`{.Agda}, and in both the connectives do not depend on the carrier; only the quantifiers range over it.
+Host propositions with the Prelude's connectives form one such object; in it, disjunction and existence are propositional truncations. This book reads its structures in two other objects over the same carriers: the null propositions `Ω♯⁺ ℓ`{.Agda}, with disjunction and existence as sheaf existentials, and the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as double negations. Both are given for every carrier in `Type (ℓ-suc ℓ)`{.Agda}, and in both the connectives do not depend on the carrier; only the quantifiers range over it. They are not two logics: the second is the stable reading, the logic in which the book states set theory, and the first gives the strong form of its propositions, which constructions provide and which implies the stable one.
 
 **Construction** (`sheafTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the null propositions `Ω♯⁺ ℓ`{.Agda} form a truth-value object. The underlying type is `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯⁺≡`{.Agda}. The connectives and quantifiers come from `Connectives`{.Agda}. Disjunction and existence are sheaf existentials, introduced by `∣_∣♯`{.Agda} and eliminated into a null proposition with `rec♯`{.Agda}. The remaining laws are those of host propositions: truth is proved by `tt*`{.Agda}, conjunction is a pair, and implication and universal quantification are functions.
 <!--zh-->
@@ -109,7 +109,7 @@ Host propositions with the Prelude's connectives form one such object; in it, di
 
 结构的关系取值于 `Ω`{.Agda}。当 `Ω`{.Agda} 带有[真值对象]{.term-ref #truth-value-object}的运算时，结构就确定一个[语境谓词预层]{.term-ref #hyperdoctrine}，其谓词是从环境到 `Ω`{.Agda} 的函数。本节构造它；它的运算逐点计算，与 Tarski 的真值定义完全一致。
 
-宿主的命题连同基础词汇中的联结词也构成一个真值对象，其中析取与存在量化都是命题截断。本书则在同样的载体上用另外两个真值对象读结构：零化命题 `Ω♯⁺ ℓ`{.Agda}，其析取与存在量化是层化存在量化；稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，其析取与存在量化是双重否定。两者都对 `Type (ℓ-suc ℓ)`{.Agda} 中的每个载体给出，并且联结词都不依赖载体，只有量化在载体上取值。
+宿主的命题连同基础词汇中的联结词也构成一个真值对象，其中析取与存在量化都是命题截断。本书则在同样的载体上用另外两个真值对象读结构：零化命题 `Ω♯⁺ ℓ`{.Agda}，其析取与存在量化是层化存在量化；稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，其析取与存在量化是双重否定。两者都对 `Type (ℓ-suc ℓ)`{.Agda} 中的每个载体给出，并且联结词都不依赖载体，只有量化在载体上取值。它们不是两种逻辑：第二个是稳定读法，即本书陈述集合论所用的逻辑；第一个给出其命题的强形式，强形式由构造提供，并推出稳定的形式。
 
 **构造** (`sheafTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，零化命题 `Ω♯⁺ ℓ`{.Agda} 构成真值对象。底层类型是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯⁺≡`{.Agda} 相等。联结词与量化取自 `Connectives`{.Agda}。析取与存在量化是层化存在量化，由 `∣_∣♯`{.Agda} 引入，用 `rec♯`{.Agda} 消去到零化命题中。其余规律与宿主的命题相同：真由 `tt*`{.Agda} 证明，合取是序对，蕴涵与全称量化是函数。
 <!--ja-->
@@ -117,7 +117,7 @@ Host propositions with the Prelude's connectives form one such object; in it, di
 
 構造の関係は `Ω`{.Agda} に値をとる。`Ω`{.Agda} が[真理値対象]{.term-ref #truth-value-object}の演算を備えるとき、構造は、環境から `Ω`{.Agda} への関数を述語とする[ハイパードクトリン]{.term-ref #hyperdoctrine}を定める。本節ではそれを構成する。その演算は各点で計算され、Tarski の真理の定義とまったく同じである。
 
-ホストの命題も、基礎語彙の結合子とともに真理値対象をなす。そこでは選言と存在量化は命題的切り詰めである。本書は同じ台の上の別の二つの真理値対象で構造を読む。一つは零化命題 `Ω♯⁺ ℓ`{.Agda} で、選言と存在量化は層化存在量化である。もう一つは安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で、選言と存在量化は二重否定である。どちらも `Type (ℓ-suc ℓ)`{.Agda} のすべての台に対して与えられ、どちらでも結合子は台によらず、量化だけが台の上を動く。
+ホストの命題も、基礎語彙の結合子とともに真理値対象をなす。そこでは選言と存在量化は命題的切り詰めである。本書は同じ台の上の別の二つの真理値対象で構造を読む。一つは零化命題 `Ω♯⁺ ℓ`{.Agda} で、選言と存在量化は層化存在量化である。もう一つは安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で、選言と存在量化は二重否定である。どちらも `Type (ℓ-suc ℓ)`{.Agda} のすべての台に対して与えられ、どちらでも結合子は台によらず、量化だけが台の上を動く。これらは二つの論理ではない。二つ目は安定な読み方、すなわち本書が集合論を述べる論理であり、一つ目はその命題の強い形を与える。強い形は構成が与えるものであり、安定な形を導く。
 
 **構成** (`sheafTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、零化命題 `Ω♯⁺ ℓ`{.Agda} は真理値対象をなす。基礎型は `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯⁺≡`{.Agda} によって等しい。結合子と量化は `Connectives`{.Agda} による。選言と存在量化は層化存在量化であり、`∣_∣♯`{.Agda} で導入され、`rec♯`{.Agda} で零化命題へ除去される。残りの法則はホストの命題の場合と同じである。真は `tt*`{.Agda} で証明され、連言は対であり、含意と全称量化は関数である。
 <!--/-->
@@ -183,15 +183,15 @@ The existential is introduced by `∣_∣♯`{.Agda} applied to a witness and it
 ```
 
 <!--en-->
-The second reading is the [stable reading]{.term-ref #stable-reading} of the chapter on internal classical logic. Its truth values are tested at their own level `ℓ-suc ℓ`{.Agda}, so each of them is stable: a double negation of a truth value already proves it (`null→stable`{.Agda}). This is all its eliminations need.
+The second object gives the [stable reading]{.term-ref #stable-reading} of the chapter on internal classical logic. Its truth values are tested at their own level `ℓ-suc ℓ`{.Agda}, so each of them is stable: a double negation of a truth value already proves it (`null→stable`{.Agda}). This is all its eliminations need.
 
 **Construction** (`stableTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} form a truth-value object. The underlying type is again `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯≡`{.Agda}. Each connective is a type former reflected into the truth values. Truth, falsity, conjunction and implication need no reflection: they are `⊤̃`{.Agda}, `⊥̃`{.Agda}, `_∧̃_`{.Agda} and `_⇒̃_`{.Agda} of `Connectives`{.Agda} at level `ℓ-suc ℓ`{.Agda}. Disjunction is `_∨̄_`{.Agda} of the chapter on internal classical logic, the reflection of the sum of the two underlying types.
 <!--zh-->
-第二种读法是内部经典逻辑一章的[稳定读法]{.term-ref #stable-reading}。它的真值在自身等级 `ℓ-suc ℓ`{.Agda} 上接受检验，所以每个真值都是稳定的：一个真值的双重否定已经证明它 (`null→stable`{.Agda})。它的消去规则只需要这一点。
+第二个真值对象给出内部经典逻辑一章的[稳定读法]{.term-ref #stable-reading}。它的真值在自身等级 `ℓ-suc ℓ`{.Agda} 上接受检验，所以每个真值都是稳定的：一个真值的双重否定已经证明它 (`null→stable`{.Agda})。它的消去规则只需要这一点。
 
 **构造** (`stableTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 构成真值对象。底层类型仍是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯≡`{.Agda} 相等。每个联结词都是反射到真值中的类型构造。真、假、合取与蕴涵不需要反射：它们就是等级 `ℓ-suc ℓ`{.Agda} 上 `Connectives`{.Agda} 的 `⊤̃`{.Agda}、`⊥̃`{.Agda}、`_∧̃_`{.Agda} 与 `_⇒̃_`{.Agda}。析取是内部经典逻辑一章的 `_∨̄_`{.Agda}，即两个底层类型之和类型的反射。
 <!--ja-->
-二つ目の読み方は、内部古典論理の章の[安定な読み方]{.term-ref #stable-reading}である。その真理値は自分のレベル `ℓ-suc ℓ`{.Agda} で検査されるので、どれも安定である。真理値の二重否定がすでにその真理値を証明する (`null→stable`{.Agda})。除去則に必要なのはこれだけである。
+二つ目の真理値対象は、内部古典論理の章の[安定な読み方]{.term-ref #stable-reading}を与える。その真理値は自分のレベル `ℓ-suc ℓ`{.Agda} で検査されるので、どれも安定である。真理値の二重否定がすでにその真理値を証明する (`null→stable`{.Agda})。除去則に必要なのはこれだけである。
 
 **構成** (`stableTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} は真理値対象をなす。基礎型はやはり `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯≡`{.Agda} によって等しい。各結合子は、真理値へ反射した型の構成である。真、偽、連言、含意には反射が要らない。それらはレベル `ℓ-suc ℓ`{.Agda} の `Connectives`{.Agda} の `⊤̃`{.Agda}、`⊥̃`{.Agda}、`_∧̃_`{.Agda}、`_⇒̃_`{.Agda} である。選言は内部古典論理の章の `_∨̄_`{.Agda}、すなわち二つの基礎型の直和型の反射である。
 <!--/-->
@@ -231,11 +231,11 @@ A proof of the disjunction refutes every refutation of the truncated sum. An inj
 ```
 
 <!--en-->
-Implication is a function, as in the sheaf reading. Over the carrier `S`{.Agda}, existence is `∃̄[ x ∶ S ] f x`{.Agda}, the reflection of the Σ type of witnesses, and the universal quantifier is the dependent function type `∀̃[ x ∶ S ] f x`{.Agda} of `Connectives`{.Agda}, which needs no reflection.
+Implication is a function, as in the strong form. Over the carrier `S`{.Agda}, existence is `∃̄[ x ∶ S ] f x`{.Agda}, the reflection of the Σ type of witnesses, and the universal quantifier is the dependent function type `∀̃[ x ∶ S ] f x`{.Agda} of `Connectives`{.Agda}, which needs no reflection.
 <!--zh-->
-蕴涵和层读法中一样是函数。在载体 `S`{.Agda} 上，存在是 `∃̄[ x ∶ S ] f x`{.Agda}，即见证的 Σ 类型的反射，全称量词则是 `Connectives`{.Agda} 中的依值函数类型 `∀̃[ x ∶ S ] f x`{.Agda}，它不需要反射。
+蕴涵和强形式中一样是函数。在载体 `S`{.Agda} 上，存在是 `∃̄[ x ∶ S ] f x`{.Agda}，即见证的 Σ 类型的反射，全称量词则是 `Connectives`{.Agda} 中的依值函数类型 `∀̃[ x ∶ S ] f x`{.Agda}，它不需要反射。
 <!--ja-->
-含意は層の読み方と同じく関数である。台 `S`{.Agda} の上では、存在は `∃̄[ x ∶ S ] f x`{.Agda}、すなわち証人の Σ 型の反射であり、全称量化は `Connectives`{.Agda} の依存関数型 `∀̃[ x ∶ S ] f x`{.Agda} であって、反射は要らない。
+含意は強い形と同じく関数である。台 `S`{.Agda} の上では、存在は `∃̄[ x ∶ S ] f x`{.Agda}、すなわち証人の Σ 型の反射であり、全称量化は `Connectives`{.Agda} の依存関数型 `∀̃[ x ∶ S ] f x`{.Agda} であって、反射は要らない。
 <!--/-->
 
 ```agda
@@ -671,19 +671,19 @@ The atoms read the structure's relations at the two variables.
 <!--en-->
 ## Unique witnesses
 
-A truth value of an existential is a statement that a witness exists, not the witness itself. When at most one element can satisfy the condition, the type of solutions is a proposition, and in some readings the truth value then yields its solution as data. The axiom of replacement in a later chapter uses exactly this passage.
+A truth value of an existential is a statement that a witness exists, not the witness itself. When at most one element can satisfy the condition, the type of solutions is a proposition, and in some truth-value objects the truth value then yields its solution as data. The axiom of replacement in a later chapter uses exactly this passage.
 
 **Definition** (`Extracts`{.Agda}) A truth-value object `𝒯`{.Agda} over `S`{.Agda} extracts unique witnesses when, for every family `f : S → Ω`{.Agda} that holds of at most one element and whose existential holds, a solution of `f`{.Agda} is given as data.
 <!--zh-->
 ## 唯一的见证
 
-存在量化的真值说的是见证存在，而不是见证本身。当至多一个元素满足条件时，解的类型是命题；在某些读法中，这时真值就以数据的形式给出它的解。后面一章的替换公理恰好用到这一步。
+存在量化的真值说的是见证存在，而不是见证本身。当至多一个元素满足条件时，解的类型是命题；在某些真值对象中，这时真值就以数据的形式给出它的解。后面一章的替换公理恰好用到这一步。
 
 **定义** (`Extracts`{.Agda}) 载体 `S`{.Agda} 上的真值对象 `𝒯`{.Agda} 能提取唯一的见证，是说：对每个至多在一个元素处成立、且其存在量化成立的族 `f : S → Ω`{.Agda}，`f`{.Agda} 的一个解作为数据给出。
 <!--ja-->
 ## 一意な証人
 
-存在量化の真理値は、証人が存在するという主張であって、証人そのものではない。条件を満たす元が高々一つしかないとき、解の型は命題であり、読み方によっては真理値がその解をデータとして与える。後の章の置換公理は、まさにこの移行を使う。
+存在量化の真理値は、証人が存在するという主張であって、証人そのものではない。条件を満たす元が高々一つしかないとき、解の型は命題であり、真理値対象によっては真理値がその解をデータとして与える。後の章の置換公理は、まさにこの移行を使う。
 
 **定義** (`Extracts`{.Agda}) 台 `S`{.Agda} の上の真理値対象 `𝒯`{.Agda} が一意な証人を取り出せるとは、高々一つの元でしか成り立たず、その存在量化が成り立つ族 `f : S → Ω`{.Agda} のそれぞれについて、`f`{.Agda} の解がデータとして与えられることである。
 <!--/-->
@@ -696,17 +696,17 @@ Extracts {S = S} {Ω} 𝒯 = (f : S → Ω) → ((y z : S) → T.⟨ f y ⟩ →
 ```
 
 <!--en-->
-**Lemma** (`sheafExtracts`{.Agda}) The sheaf reading over a carrier that is a [sheaf]{.term-ref #sheaf} for the irrefutable propositions at level `ℓ`{.Agda} extracts unique witnesses.
+**Lemma** (`sheafExtracts`{.Agda}) The strong form over a carrier that is a [sheaf]{.term-ref #sheaf} for the irrefutable propositions at level `ℓ`{.Agda} extracts unique witnesses.
 
-**Proof** The existential of the sheaf reading is the sheaf existential of the underlying propositions of `f`{.Agda}, and these are null. The [definite description]{.term-ref #definite-description} `extract`{.Agda} of the chapter on double-negation sheaves takes such an existential of a unique element of a sheaf to the element.
+**Proof** The existential of the strong form is the sheaf existential of the underlying propositions of `f`{.Agda}, and these are null. The [definite description]{.term-ref #definite-description} `extract`{.Agda} of the chapter on double-negation sheaves takes such an existential of a unique element of a sheaf to the element.
 <!--zh-->
-**引理** (`sheafExtracts`{.Agda}) 若载体相对于等级 `ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}，则其上的层读法能提取唯一的见证。
+**引理** (`sheafExtracts`{.Agda}) 若载体相对于等级 `ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}，则其上的强形式能提取唯一的见证。
 
-**证明** 层读法的存在量化是 `f`{.Agda} 的底层命题的层化存在量化，而这些命题是零化的。双重否定层一章的[限定摹状词]{.term-ref #definite-description} `extract`{.Agda} 把[层]{.term-ref #sheaf}中唯一元素的这种存在量化变为该元素。
+**证明** 强形式的存在量化是 `f`{.Agda} 的底层命题的层化存在量化，而这些命题是零化的。双重否定层一章的[限定摹状词]{.term-ref #definite-description} `extract`{.Agda} 把[层]{.term-ref #sheaf}中唯一元素的这种存在量化变为该元素。
 <!--ja-->
-**補題** (`sheafExtracts`{.Agda}) 台がレベル `ℓ`{.Agda} の反論不能な命題に関して[層]{.term-ref #sheaf}であれば、その上の層の読み方は一意な証人を取り出せる。
+**補題** (`sheafExtracts`{.Agda}) 台がレベル `ℓ`{.Agda} の反論不能な命題に関して[層]{.term-ref #sheaf}であれば、その上の強い形は一意な証人を取り出せる。
 
-**証明** 層の読み方の存在量化は `f`{.Agda} の基礎命題の層化存在量化であり、それらの命題は零化命題である。二重否定層の章の[確定記述]{.term-ref #definite-description} `extract`{.Agda} は、層の一意な元についてのそのような存在量化をその元に変える。
+**証明** 強い形の存在量化は `f`{.Agda} の基礎命題の層化存在量化であり、それらの命題は零化命題である。二重否定層の章の[確定記述]{.term-ref #definite-description} `extract`{.Agda} は、層の一意な元についてのそのような存在量化をその元に変える。
 <!--/-->
 
 ```agda
@@ -869,15 +869,15 @@ Uniform {ℓ} 𝒯 = (X Y : Type ℓ) → Agree (𝒯 X) (𝒯 Y)
 ```
 
 <!--en-->
-**Lemma** (`sheafUniform`{.Agda}) The sheaf reading is uniform.
+**Lemma** (`sheafUniform`{.Agda}) The strong form is uniform.
 
 **Proof** Over every carrier a truth value holds when its underlying type `⟨_⟩♯`{.Agda} is inhabited, and this type does not mention the carrier. Both directions are the identity.
 <!--zh-->
-**引理** (`sheafUniform`{.Agda}) 层读法是一致的。
+**引理** (`sheafUniform`{.Agda}) 强形式是一致的。
 
 **证明** 在每个载体上，真值成立就是它的底层类型 `⟨_⟩♯`{.Agda} 有居民，而这个类型不涉及载体。两个方向都是恒等函数。
 <!--ja-->
-**補題** (`sheafUniform`{.Agda}) 層の読み方は一様である。
+**補題** (`sheafUniform`{.Agda}) 強い形は一様である。
 
 **証明** どの台の上でも、真理値が成り立つとはその基礎型 `⟨_⟩♯`{.Agda} に元があることであり、この型は台に言及しない。両方向とも恒等関数である。
 <!--/-->
@@ -1164,13 +1164,13 @@ Restriction is the instance of this construction along `fst`{.Agda}: the relatio
 <!--en-->
 ## Recap
 
-A structure supplies a carrier and interpretations of equality and membership. Its truth values are read by a truth-value object; the book has two, the sheaf reading `sheafTruth`{.Agda} in the null propositions and the stable reading `stableTruth`{.Agda} in the stable propositions one level up. Where unique witnesses are extracted (`Extracts`{.Agda}), as in the sheaf reading over a sheaf (`sheafExtracts`{.Agda}), a unique existence yields its witness as data. For any truth-value type, we can restrict the carrier by a proposition-valued predicate while inheriting both relations; membership proofs do not distinguish dependent pairs whose first components are equal. Given a truth-value object, transitivity is a separate condition: members of selected objects must also be selected. A map between carriers that preserves the constants and both relations pulls predicates back and gives a morphism between the semantic hyperdoctrines (`morphism`{.Agda}), when the truth-value objects of the two carriers agree on which truth values hold (`Agree`{.Agda}, `Uniform`{.Agda}). The next chapter uses a chosen structure to interpret [terms]{.term-ref #object-term} and [formulas]{.term-ref #object-formula}.
+A structure supplies a carrier and interpretations of equality and membership. Its truth values are read by a truth-value object; the book has two, `sheafTruth`{.Agda} in the null propositions, which gives the strong form, and `stableTruth`{.Agda} in the stable propositions one level up, which gives the stable reading in which set theory is stated. Where unique witnesses are extracted (`Extracts`{.Agda}), as in the strong form over a sheaf (`sheafExtracts`{.Agda}), a unique existence yields its witness as data. For any truth-value type, we can restrict the carrier by a proposition-valued predicate while inheriting both relations; membership proofs do not distinguish dependent pairs whose first components are equal. Given a truth-value object, transitivity is a separate condition: members of selected objects must also be selected. A map between carriers that preserves the constants and both relations pulls predicates back and gives a morphism between the semantic hyperdoctrines (`morphism`{.Agda}), when the truth-value objects of the two carriers agree on which truth values hold (`Agree`{.Agda}, `Uniform`{.Agda}). The next chapter uses a chosen structure to interpret [terms]{.term-ref #object-term} and [formulas]{.term-ref #object-formula}.
 <!--zh-->
 ## 小结
 
-结构给出了所讨论的对象，以及相等和成员关系的解释。它的真值由真值对象来读；本书有两个真值对象：零化命题中的层读法 `sheafTruth`{.Agda}，以及高一级的稳定命题中的稳定读法 `stableTruth`{.Agda}。在能提取唯一见证的地方 (`Extracts`{.Agda})，例如[层]{.term-ref #sheaf}上的层读法 (`sheafExtracts`{.Agda})，唯一存在给出作为数据的见证。无论结构选用什么真值，都可以用命题值谓词限制载体，并继承原来的两种关系；附带的成员关系证明不会区分第一分量相等的依值对。给定真值对象后，传递性是另一项独立条件，要求被选中对象的元素也留在选定范围内。保持常元与两种关系的载体映射可以拉回谓词；当两个载体上的真值对象在哪些真值成立上相符时 (`Agree`{.Agda}、`Uniform`{.Agda})，它给出语义语境谓词预层之间的态射 (`morphism`{.Agda})。下一章将在选定的结构中解释[词项]{.term-ref #object-term}与[公式]{.term-ref #object-formula}。
+结构给出了所讨论的对象，以及相等和成员关系的解释。它的真值由真值对象来读；本书有两个真值对象：零化命题中的 `sheafTruth`{.Agda}，它给出强形式；以及高一级的稳定命题中的 `stableTruth`{.Agda}，它给出陈述集合论所用的稳定读法。在能提取唯一见证的地方 (`Extracts`{.Agda})，例如[层]{.term-ref #sheaf}上的强形式 (`sheafExtracts`{.Agda})，唯一存在给出作为数据的见证。无论结构选用什么真值，都可以用命题值谓词限制载体，并继承原来的两种关系；附带的成员关系证明不会区分第一分量相等的依值对。给定真值对象后，传递性是另一项独立条件，要求被选中对象的元素也留在选定范围内。保持常元与两种关系的载体映射可以拉回谓词；当两个载体上的真值对象在哪些真值成立上相符时 (`Agree`{.Agda}、`Uniform`{.Agda})，它给出语义语境谓词预层之间的态射 (`morphism`{.Agda})。下一章将在选定的结构中解释[词项]{.term-ref #object-term}与[公式]{.term-ref #object-formula}。
 <!--ja-->
 ## まとめ
 
-構造は、考察する対象の台と、等号・所属の解釈を与える。その真理値は真理値対象で読まれる。本書の真理値対象は二つあり、零化命題での層の読み方 `sheafTruth`{.Agda} と、一つ上のレベルの安定な命題での安定な読み方 `stableTruth`{.Agda} である。一意な証人を取り出せるところでは (`Extracts`{.Agda})、たとえば層の上の層の読み方では (`sheafExtracts`{.Agda})、一意存在がその証人をデータとして与える。真理値の型によらず、二つの関係を受け継ぎながら、命題値の述語で台を制限できる。添えられた所属の証拠は、第一成分が等しい依存対を区別しない。真理値対象を固定すれば、推移性はこれとは独立の条件であり、選ばれた対象に属する要素も選ばれた範囲に残ることを要求する。定数と二つの関係を保つ台の間の写像は述語を引き戻し、二つの台の上の真理値対象がどの真理値が成り立つかについて一致するとき (`Agree`{.Agda}、`Uniform`{.Agda})、意味論的なハイパードクトリンの間の射を与える (`morphism`{.Agda})。次章では、選んだ構造の中で[項]{.term-ref #object-term}と[論理式]{.term-ref #object-formula}に意味を与える。
+構造は、考察する対象の台と、等号・所属の解釈を与える。その真理値は真理値対象で読まれる。本書の真理値対象は二つあり、強い形を与える零化命題での `sheafTruth`{.Agda} と、集合論を述べる安定な読み方を与える、一つ上のレベルの安定な命題での `stableTruth`{.Agda} である。一意な証人を取り出せるところでは (`Extracts`{.Agda})、たとえば層の上の強い形では (`sheafExtracts`{.Agda})、一意存在がその証人をデータとして与える。真理値の型によらず、二つの関係を受け継ぎながら、命題値の述語で台を制限できる。添えられた所属の証拠は、第一成分が等しい依存対を区別しない。真理値対象を固定すれば、推移性はこれとは独立の条件であり、選ばれた対象に属する要素も選ばれた範囲に残ることを要求する。定数と二つの関係を保つ台の間の写像は述語を引き戻し、二つの台の上の真理値対象がどの真理値が成り立つかについて一致するとき (`Agree`{.Agda}、`Uniform`{.Agda})、意味論的なハイパードクトリンの間の射を与える (`morphism`{.Agda})。次章では、選んだ構造の中で[項]{.term-ref #object-term}と[論理式]{.term-ref #object-formula}に意味を与える。
 <!--/-->

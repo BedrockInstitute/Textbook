@@ -72,11 +72,11 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The theorem of this chapter is read in the model, and the model reads the constructible universe in the stable reading. The module `ModelL`{.Agda} collects the vocabulary of that reading over `𝒮̄ʟ`{.Agda}, among it the record `isZFModel`{.Agda} of the axioms of ZF; `LS`{.Agda} is the stable structure itself and `TV`{.Agda} its truth values. The construction below works in the sheaf reading of the constructible universe and takes from the model only its intersection. Satisfaction of a formula in an environment of constructible sets is again written `γ ⊨̃ φ`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. The lemma `stable∈`{.Agda} of the stable reading of the hierarchy says that membership is stable.
+The theorem of this chapter is read in the model, and the model reads the constructible universe in the stable reading. The module `ModelL`{.Agda} collects the vocabulary of that reading over `𝒮̄ʟ`{.Agda}, among it the record `isZFModel`{.Agda} of the axioms of ZF; `LS`{.Agda} is the stable structure itself and `TV`{.Agda} its truth values. The construction below works in the strong form of the constructible universe and takes from the model only its intersection. Satisfaction of a formula in an environment of constructible sets is again written `γ ⊨̃ φ`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. The lemma `stable∈`{.Agda} of the stable reading of the hierarchy says that membership is stable.
 <!--zh-->
-本章的定理在模型中解读，而模型在稳定读法中解释可构造宇宙。模块 `ModelL`{.Agda} 汇集 `𝒮̄ʟ`{.Agda} 之上这种读法的词汇，其中有 ZF 公理的 record `isZFModel`{.Agda}；`LS`{.Agda} 是稳定结构本身，`TV`{.Agda} 是它的真值。下面的构造在可构造宇宙的层读法中进行，只从模型中取用交。公式在可构造集合的环境中的满足关系仍写作 `γ ⊨̃ φ`{.Agda}，它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。累积层级稳定读法中的引理 `stable∈`{.Agda} 说成员关系是稳定的。
+本章的定理在模型中解读，而模型在稳定读法中解释可构造宇宙。模块 `ModelL`{.Agda} 汇集 `𝒮̄ʟ`{.Agda} 之上这种读法的词汇，其中有 ZF 公理的 record `isZFModel`{.Agda}；`LS`{.Agda} 是稳定结构本身，`TV`{.Agda} 是它的真值。下面的构造在可构造宇宙的强形式中进行，只从模型中取用交。公式在可构造集合的环境中的满足关系仍写作 `γ ⊨̃ φ`{.Agda}，它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。累积层级稳定读法中的引理 `stable∈`{.Agda} 说成员关系是稳定的。
 <!--ja-->
-本章の定理はモデルの中で読まれ、モデルは構成可能宇宙を安定な読み方で読む。モジュール `ModelL`{.Agda} は `𝒮̄ʟ`{.Agda} の上のこの読み方の語彙を集めたもので、ZF の公理の record `isZFModel`{.Agda} を含む。`LS`{.Agda} は安定な構造そのもの、`TV`{.Agda} はその真理値である。以下の構成は構成可能宇宙の層の読み方の中で行い、モデルからは共通部分だけを使う。論理式の構成可能集合の環境における充足関係はやはり `γ ⊨̃ φ`{.Agda} と書く。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。累積階層の安定な読み方の補題 `stable∈`{.Agda} は、帰属が安定であることを述べる。
+本章の定理はモデルの中で読まれ、モデルは構成可能宇宙を安定な読み方で読む。モジュール `ModelL`{.Agda} は `𝒮̄ʟ`{.Agda} の上のこの読み方の語彙を集めたもので、ZF の公理の record `isZFModel`{.Agda} を含む。`LS`{.Agda} は安定な構造そのもの、`TV`{.Agda} はその真理値である。以下の構成は構成可能宇宙の強い形の中で行い、モデルからは共通部分だけを使う。論理式の構成可能集合の環境における充足関係はやはり `γ ⊨̃ φ`{.Agda} と書く。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。累積階層の安定な読み方の補題 `stable∈`{.Agda} は、帰属が安定であることを述べる。
 <!--/-->
 
 ```agda
@@ -509,11 +509,11 @@ It remains to show that `b`{.Agda} satisfies `appC`{.Agda}. The representing set
 ```
 
 <!--en-->
-**Construction** (`transversalSet`{.Agda}) The transversal is cut out of the stage by separation for every formula, `hasSeparationL`{.Agda}, in the sheaf reading. The stage is an element of `S`{.Agda} by `LsetS`{.Agda}, and the formula is `Pick a rel`{.Agda}. By the specification of separation, the set `transversalSet`{.Agda} consists of the elements of the stage that satisfy `Pick a rel`{.Agda}, that is, of the least elements of the members of `a`{.Agda}.
+**Construction** (`transversalSet`{.Agda}) The transversal is cut out of the stage by separation for every formula, `hasSeparationL`{.Agda}, in the strong form. The stage is an element of `S`{.Agda} by `LsetS`{.Agda}, and the formula is `Pick a rel`{.Agda}. By the specification of separation, the set `transversalSet`{.Agda} consists of the elements of the stage that satisfy `Pick a rel`{.Agda}, that is, of the least elements of the members of `a`{.Agda}.
 <!--zh-->
-**构造** (`transversalSet`{.Agda}) 横截集由层读法中对任意公式的分离 `hasSeparationL`{.Agda} 从该[层]{.term-ref #stage}中截出。该[层]{.term-ref #stage}由 `LsetS`{.Agda} 成为 `S`{.Agda} 的元素，公式是 `Pick a rel`{.Agda}。按分离的规格，集合 `transversalSet`{.Agda} 由该[层]{.term-ref #stage}中满足 `Pick a rel`{.Agda} 的元素组成，也就是 `a`{.Agda} 的各元素的最小元。
+**构造** (`transversalSet`{.Agda}) 横截集由强形式中对任意公式的分离 `hasSeparationL`{.Agda} 从该[层]{.term-ref #stage}中截出。该[层]{.term-ref #stage}由 `LsetS`{.Agda} 成为 `S`{.Agda} 的元素，公式是 `Pick a rel`{.Agda}。按分离的规格，集合 `transversalSet`{.Agda} 由该[层]{.term-ref #stage}中满足 `Pick a rel`{.Agda} 的元素组成，也就是 `a`{.Agda} 的各元素的最小元。
 <!--ja-->
-**構成** (`transversalSet`{.Agda}) 横断集合は、層の読み方での任意の論理式による分出 `hasSeparationL`{.Agda} によって段階から切り出される。段階は `LsetS`{.Agda} により `S`{.Agda} の要素となり、論理式は `Pick a rel`{.Agda} である。分出の仕様により、集合 `transversalSet`{.Agda} は、段階の要素のうち `Pick a rel`{.Agda} を満たすもの、すなわち `a`{.Agda} の各成員の最小元からなる。
+**構成** (`transversalSet`{.Agda}) 横断集合は、強い形での任意の論理式による分出 `hasSeparationL`{.Agda} によって段階から切り出される。段階は `LsetS`{.Agda} により `S`{.Agda} の要素となり、論理式は `Pick a rel`{.Agda} である。分出の仕様により、集合 `transversalSet`{.Agda} は、段階の要素のうち `Pick a rel`{.Agda} を満たすもの、すなわち `a`{.Agda} の各成員の最小元からなる。
 <!--/-->
 
 ```agda

@@ -106,7 +106,7 @@ so far. Layers are the marking system of STYLE-agda §4 (① host, ③ structure
 | `∪` | binary union | ① | `ZF` | `\cup` |
 | `⁺` | successor | ① | `ZF` | `\^+` |
 | `𝒫` | power set | ① | `ZF` | `\McP` |
-| `𝒮̃ᵥ` | the cumulative-hierarchy structure, sheaf reading | ③ | `V.Hierarchy` | `\McS` `\^~` `\_v` |
+| `𝒮̃ᵥ` | the cumulative-hierarchy structure, strong form | ③ | `V.Hierarchy` | `\McS` `\^~` `\_v` |
 | `𝒮̄ᵥ` | the cumulative-hierarchy structure, stable reading | ③ | `V.Description` | `\McS` `U+0304` `\_v` |
 | `𝒟` | the definable-subsets operator | ① | `L.Constructible` | `\McD` |
 | `𝒮̃ʟ 𝒮̄ʟ` | the constructible structure, sheaf / stable reading | ③ | `L.Constructible` | `\McS` `\^~` / `U+0304` `\_L` |

@@ -52,15 +52,15 @@ import V.Presentation
 <!--en-->
 ## The setting
 
-The model is the hierarchy with the stable structure of the chapter on the description principle. Its carrier is `V♯`{.Agda}, and its equality and membership are the stable atoms, truth values of `Ω♯ (ℓ-suc ℓ)`{.Agda} tested at their own level, where classical logic is free. That chapter writes this structure `𝒮̄ᵥ`{.Agda}, with a bar for the stable reading, and the structure of the hierarchy chapter `𝒮̃ᵥ`{.Agda}, with a tilde for the sheaf reading.
+The model is the hierarchy with the stable structure of the chapter on the description principle. Its carrier is `V♯`{.Agda}, and its equality and membership are the stable atoms, truth values of `Ω♯ (ℓ-suc ℓ)`{.Agda} tested at their own level, where classical logic is free. That chapter writes this structure `𝒮̄ᵥ`{.Agda}, with a bar for the stable reading, and the structure of the hierarchy chapter `𝒮̃ᵥ`{.Agda}, with a tilde for the strong form.
 <!--zh-->
 ## 设定
 
-模型是带有描述原理一章的稳定结构的累积层级。它的载体是 `V♯`{.Agda}，等词与成员关系是稳定原子，即在自身等级上检验的 `Ω♯ (ℓ-suc ℓ)`{.Agda} 的真值，在那里经典逻辑是免费的。那一章把这个结构写作 `𝒮̄ᵥ`{.Agda}，横线表示稳定读法；累积层级一章的结构写作 `𝒮̃ᵥ`{.Agda}，波浪号表示层读法。
+模型是带有描述原理一章的稳定结构的累积层级。它的载体是 `V♯`{.Agda}，等词与成员关系是稳定原子，即在自身等级上检验的 `Ω♯ (ℓ-suc ℓ)`{.Agda} 的真值，在那里经典逻辑是免费的。那一章把这个结构写作 `𝒮̄ᵥ`{.Agda}，横线表示稳定读法；累积层级一章的结构写作 `𝒮̃ᵥ`{.Agda}，波浪号表示强形式。
 <!--ja-->
 ## 設定
 
-モデルは、記述原理の章の安定な構造をもつ累積階層である。台は `V♯`{.Agda} であり、等号と帰属は安定な原子、すなわち自分のレベルで検査される `Ω♯ (ℓ-suc ℓ)`{.Agda} の真理値であって、そこでは古典論理が無償である。その章はこの構造を `𝒮̄ᵥ`{.Agda} と書き、横線は安定な読み方を表す。累積階層の章の構造は `𝒮̃ᵥ`{.Agda} と書き、波線は層の読み方を表す。
+モデルは、記述原理の章の安定な構造をもつ累積階層である。台は `V♯`{.Agda} であり、等号と帰属は安定な原子、すなわち自分のレベルで検査される `Ω♯ (ℓ-suc ℓ)`{.Agda} の真理値であって、そこでは古典論理が無償である。その章はこの構造を `𝒮̄ᵥ`{.Agda} と書き、横線は安定な読み方を表す。累積階層の章の構造は `𝒮̃ᵥ`{.Agda} と書き、波線は強い形を表す。
 <!--/-->
 
 <!--en-->
@@ -422,7 +422,7 @@ infinityZ = realize _ ω
 <!--en-->
 **Theorem** (`separationZ₀`{.Agda}) Separation by a condition valued in the small truth values `Ω♯ ℓ`{.Agda}, read in `Ω♯ (ℓ-suc ℓ)`{.Agda} through the lift `liftΩ♯`{.Agda} of the chapter on resizing, holds with no assumption. The separated set is `separate₀`{.Agda} of the hierarchy chapter, and a proof of the condition is wrapped in `lift`{.Agda}. The theorem is not a field of the weak model: the axioms of `FOL.ZFModel`{.Agda} are stated for any truth values, and a small condition is a notion of this particular reading.
 <!--zh-->
-**定理** (`separationZ₀`{.Agda}) 按取值于小真值 `Ω♯ ℓ`{.Agda} 的条件分离 (经降级一章的提升 `liftΩ♯`{.Agda} 在 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中读出) 无需任何假设地成立。分离所得的集合是累积层级一章的 `separate₀`{.Agda}，条件的证明则用 `lift`{.Agda} 包装。这条定理不是弱模型的字段：`FOL.ZFModel`{.Agda} 的公理对任意真值陈述，而小条件是这一种读法特有的概念。
+**定理** (`separationZ₀`{.Agda}) 按取值于小真值 `Ω♯ ℓ`{.Agda} 的条件分离 (经降级一章的提升 `liftΩ♯`{.Agda} 在 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中读出) 无需任何假设地成立。分离所得的集合是累积层级一章的 `separate₀`{.Agda}，条件的证明则用 `lift`{.Agda} 包装。这条定理不是弱模型的字段：`FOL.ZFModel`{.Agda} 的公理对任意真值陈述，而小条件是这一种形式特有的概念。
 <!--ja-->
 **定理** (`separationZ₀`{.Agda}) 小さな真理値 `Ω♯ ℓ`{.Agda} に値をとる条件による分出は、リサイズの章の持ち上げ `liftΩ♯`{.Agda} を通して `Ω♯ (ℓ-suc ℓ)`{.Agda} で読むとき、仮定なしに成り立つ。分出された集合は累積階層の章の `separate₀`{.Agda} であり、条件の証明は `lift`{.Agda} で包む。この定理は弱いモデルのフィールドではない。`FOL.ZFModel`{.Agda} の公理は任意の真理値について述べられ、小さな条件はこの読み方に固有の概念だからである。
 <!--/-->
@@ -437,15 +437,15 @@ separationZ₀ a Q = realize _ (separate₀ Q a)
 <!--en-->
 ## Bounded formulas
 
-Separation by a `Δ₀`{.Agda} formula needs a small copy of its truth value in the stable reading. We obtain the copies in the sheaf reading first: the structure `𝒮̃ᵥ`{.Agda} of the hierarchy chapter reads formulas in the null propositions `Ω♯⁺ ℓ`{.Agda} through `sheafTruth`{.Agda}, and its `Δ₀`{.Agda} formulas have small copies (`Δ₀-small`{.Agda}). A null proposition with a small copy is stable, so on `Δ₀`{.Agda} formulas the sheaf reading and the stable reading imply each other (`agreeΔ₀`{.Agda}), and the copies pass to the stable reading. Both lemmas are proved inside the private module `SheafReading`{.Agda}, which opens the semantics of the two readings at an arbitrary interpretation `ι`{.Agda} of constants, so that later chapters can apply them to formulas with constants of their own.
+Separation by a `Δ₀`{.Agda} formula needs a small copy of its truth value in the stable reading. We obtain the copies in the strong form first: the structure `𝒮̃ᵥ`{.Agda} of the hierarchy chapter reads formulas in the null propositions `Ω♯⁺ ℓ`{.Agda} through `sheafTruth`{.Agda}, and its `Δ₀`{.Agda} formulas have small copies (`Δ₀-small`{.Agda}). A null proposition with a small copy is stable, so on `Δ₀`{.Agda} formulas the strong form and the stable reading imply each other (`agreeΔ₀`{.Agda}), and the copies pass to the stable reading. Both lemmas are proved inside the private module `SheafReading`{.Agda}, which opens the semantics of the two forms at an arbitrary interpretation `ι`{.Agda} of constants, so that later chapters can apply them to formulas with constants of their own.
 <!--zh-->
 ## 有界公式
 
-按 `Δ₀`{.Agda} 公式分离需要其真值在稳定读法中的小副本。我们先在层读法中得到副本：累积层级一章的结构 `𝒮̃ᵥ`{.Agda} 经 `sheafTruth`{.Agda} 在零化命题 `Ω♯⁺ ℓ`{.Agda} 中读公式，它的 `Δ₀`{.Agda} 公式有小副本 (`Δ₀-small`{.Agda})。有小副本的零化命题是稳定的，所以在 `Δ₀`{.Agda} 公式上层读法与稳定读法互相蕴涵 (`agreeΔ₀`{.Agda})，副本便传到稳定读法。两个引理都在私有模块 `SheafReading`{.Agda} 中证明；它在常元的任意解释 `ι`{.Agda} 下打开两种读法的语义，使后面的章节能把它们用于带有自己常元的公式。
+按 `Δ₀`{.Agda} 公式分离需要其真值在稳定读法中的小副本。我们先在强形式中得到副本：累积层级一章的结构 `𝒮̃ᵥ`{.Agda} 经 `sheafTruth`{.Agda} 在零化命题 `Ω♯⁺ ℓ`{.Agda} 中读公式，它的 `Δ₀`{.Agda} 公式有小副本 (`Δ₀-small`{.Agda})。有小副本的零化命题是稳定的，所以在 `Δ₀`{.Agda} 公式上强形式与稳定读法互相蕴涵 (`agreeΔ₀`{.Agda})，副本便传到稳定读法。两个引理都在私有模块 `SheafReading`{.Agda} 中证明；它在常元的任意解释 `ι`{.Agda} 下打开两种形式的语义，使后面的章节能把它们用于带有自己常元的公式。
 <!--ja-->
 ## 有界な論理式
 
-`Δ₀`{.Agda} の論理式による分出には、安定な読み方でのその真理値の小さな複製が要る。複製はまず層の読み方で得る。累積階層の章の構造 `𝒮̃ᵥ`{.Agda} は `sheafTruth`{.Agda} を通して零化命題 `Ω♯⁺ ℓ`{.Agda} で論理式を読み、その `Δ₀`{.Agda} の論理式は小さな複製をもつ (`Δ₀-small`{.Agda})。小さな複製をもつ零化命題は安定なので、`Δ₀`{.Agda} の論理式では層の読み方と安定な読み方は互いに導き合い (`agreeΔ₀`{.Agda})、複製は安定な読み方へ移る。二つの補題は private モジュール `SheafReading`{.Agda} の中で証明する。このモジュールは定数の任意の解釈 `ι`{.Agda} のもとで二つの読み方の意味論を開くので、後の章は自分の定数をもつ論理式にもそれらを適用できる。
+`Δ₀`{.Agda} の論理式による分出には、安定な読み方でのその真理値の小さな複製が要る。複製はまず強い形で得る。累積階層の章の構造 `𝒮̃ᵥ`{.Agda} は `sheafTruth`{.Agda} を通して零化命題 `Ω♯⁺ ℓ`{.Agda} で論理式を読み、その `Δ₀`{.Agda} の論理式は小さな複製をもつ (`Δ₀-small`{.Agda})。小さな複製をもつ零化命題は安定なので、`Δ₀`{.Agda} の論理式では強い形と安定な読み方は互いに導き合い (`agreeΔ₀`{.Agda})、複製は安定な読み方へ移る。二つの補題は private モジュール `SheafReading`{.Agda} の中で証明する。このモジュールは定数の任意の解釈 `ι`{.Agda} のもとで二つの形の意味論を開くので、後の章は自分の定数をもつ論理式にもそれらを適用できる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -673,11 +673,11 @@ The bounded existential quantifier `∃̇∈ t φ`{.Agda} is treated in the same
 ```
 
 <!--en-->
-The stable reading interprets the same formulas at the structure `𝒮̄ᵥ`{.Agda} with the truth values `stableTruth V♯`{.Agda}, at the same interpretation of constants. A term has the same value in the two readings (`sameValue`{.Agda}): constants and variables are evaluated alike, and the two evaluations differ only in the structure that indexes them.
+The stable reading interprets the same formulas at the structure `𝒮̄ᵥ`{.Agda} with the truth values `stableTruth V♯`{.Agda}, at the same interpretation of constants. A term has the same value in the two forms (`sameValue`{.Agda}): constants and variables are evaluated alike, and the two evaluations differ only in the structure that indexes them.
 <!--zh-->
-稳定读法在结构 `𝒮̄ᵥ`{.Agda} 处以真值 `stableTruth V♯`{.Agda} 解释同样的公式，常元的解释也相同。词项在两种读法中取值相同 (`sameValue`{.Agda})：常元与变元的求值方式一样，两种求值只在为它们编索引的结构上不同。
+稳定读法在结构 `𝒮̄ᵥ`{.Agda} 处以真值 `stableTruth V♯`{.Agda} 解释同样的公式，常元的解释也相同。词项在两种形式中取值相同 (`sameValue`{.Agda})：常元与变元的求值方式一样，两种求值只在为它们编索引的结构上不同。
 <!--ja-->
-安定な読み方は、同じ論理式を構造 `𝒮̄ᵥ`{.Agda} で真理値 `stableTruth V♯`{.Agda} により、同じ定数の解釈で読む。項は二つの読み方で同じ値をとる (`sameValue`{.Agda})。定数と変数は同じように評価され、二つの評価はそれらを添字づける構造だけが異なる。
+安定な読み方は、同じ論理式を構造 `𝒮̄ᵥ`{.Agda} で真理値 `stableTruth V♯`{.Agda} により、同じ定数の解釈で読む。項は二つの形で同じ値をとる (`sameValue`{.Agda})。定数と変数は同じように評価され、二つの評価はそれらを添字づける構造だけが異なる。
 <!--/-->
 
 ```agda
@@ -688,11 +688,11 @@ The stable reading interprets the same formulas at the structure `𝒮̄ᵥ`{.Ag
 ```
 
 <!--en-->
-**Lemma** (`agreeΔ₀`{.Agda}) The sheaf reading and the stable reading of a `Δ₀`{.Agda} formula imply each other, without any assumption.
+**Lemma** (`agreeΔ₀`{.Agda}) The strong form and the stable reading of a `Δ₀`{.Agda} formula imply each other, without any assumption.
 <!--zh-->
-**引理** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} 公式的层读法与稳定读法互相蕴涵，无需任何假设。
+**引理** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} 公式的强形式与稳定读法互相蕴涵，无需任何假设。
 <!--ja-->
-**補題** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} の論理式の層の読み方と安定な読み方は、仮定なしに互いに導き合う。
+**補題** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} の論理式の強い形と安定な読み方は、仮定なしに互いに導き合う。
 <!--/-->
 
 ```agda
@@ -729,11 +729,11 @@ Equality is read in the same way, with `≈←`{.Agda} and `≈→`{.Agda}.
 ```
 
 <!--en-->
-Conjunction is the same type former in both readings, so the induction hypotheses convert its parts.
+Conjunction is the same type former in both forms, so the induction hypotheses convert its parts.
 <!--zh-->
-合取在两种读法中是相同的类型构造，所以归纳假设逐部分转换。
+合取在两种形式中是相同的类型构造，所以归纳假设逐部分转换。
 <!--ja-->
-連言は二つの読み方で同じ型の構成なので、帰納法の仮定が各部分を変換する。
+連言は二つの形で同じ型の構成なので、帰納法の仮定が各部分を変換する。
 <!--/-->
 
 ```agda
@@ -757,11 +757,11 @@ So is implication; its antecedent is converted in the opposite direction.
 ```
 
 <!--en-->
-Falsity is empty in both readings, and the bounded universal quantifier is a function in both, with the membership in its bound converted along `sameValue`{.Agda}.
+Falsity is empty in both forms, and the bounded universal quantifier is a function in both, with the membership in its bound converted along `sameValue`{.Agda}.
 <!--zh-->
-假在两种读法中都是空的；有界全称量词在两种读法中都是函数，界中的成员关系沿 `sameValue`{.Agda} 转换。
+假在两种形式中都是空的；有界全称量词在两种形式中都是函数，界中的成员关系沿 `sameValue`{.Agda} 转换。
 <!--ja-->
-偽はどちらの読み方でも空であり、有界全称量化子はどちらでも関数である。上界への帰属は `sameValue`{.Agda} に沿って変換する。
+偽はどちらの形でも空であり、有界全称量化子はどちらでも関数である。上界への帰属は `sameValue`{.Agda} に沿って変換する。
 <!--/-->
 
 ```agda
@@ -772,11 +772,11 @@ Falsity is empty in both readings, and the bounded universal quantifier is a fun
 ```
 
 <!--en-->
-Disjunction and the bounded existential quantifier are sheaf existentials in one reading and double negations in the other. A sheaf existential gives the double negation (`∥∥♯→¬¬`{.Agda}). Conversely, a sheaf truth value of a `Δ₀`{.Agda} formula is null and has a small copy, so it is stable (`null→stableˢ`{.Agda}), and the double negation suffices.
+Disjunction and the bounded existential quantifier are sheaf existentials in the strong form and double negations in the stable reading. A sheaf existential gives the double negation (`∥∥♯→¬¬`{.Agda}). Conversely, a sheaf truth value of a `Δ₀`{.Agda} formula is null and has a small copy, so it is stable (`null→stableˢ`{.Agda}), and the double negation suffices.
 <!--zh-->
-析取与有界存在量词在一种读法中是层化存在量化，在另一种读法中是双重否定。层化存在量化给出双重否定 (`∥∥♯→¬¬`{.Agda})。反过来，`Δ₀`{.Agda} 公式在层读法中的真值是零化的并且有小副本，所以它是稳定的 (`null→stableˢ`{.Agda})，有双重否定就够了。
+析取与有界存在量词在强形式中是层化存在量化，在稳定读法中是双重否定。层化存在量化给出双重否定 (`∥∥♯→¬¬`{.Agda})。反过来，`Δ₀`{.Agda} 公式在强形式中的真值是零化的并且有小副本，所以它是稳定的 (`null→stableˢ`{.Agda})，有双重否定就够了。
 <!--ja-->
-選言と有界存在量化子は、一方の読み方では層化存在量化であり、他方では二重否定である。層化存在量化は二重否定を与える (`∥∥♯→¬¬`{.Agda})。逆に、`Δ₀`{.Agda} の論理式の層の読み方での真理値は零化的で小さな複製をもつので安定であり (`null→stableˢ`{.Agda})、二重否定で足りる。
+選言と有界存在量化子は、強い形では層化存在量化であり、安定な読み方では二重否定である。層化存在量化は二重否定を与える (`∥∥♯→¬¬`{.Agda})。逆に、`Δ₀`{.Agda} の論理式の強い形での真理値は零化的で小さな複製をもつので安定であり (`null→stableˢ`{.Agda})、二重否定で足りる。
 <!--/-->
 
 ```agda
