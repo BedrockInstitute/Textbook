@@ -550,3 +550,132 @@ machine-wide):
   Escardó's Ω-resizing), stated in prose without a symbol. The grid's top-right cell is
   `ΩResizing` (`hProp ℓ` essentially small), which alone does not give the description principle.
 
+
+### 21.3 Acceptance (M7, 2026-10-13, at 2d2ee764 plus the fixture edits below)
+
+Logs, scripts and screenshots are under `_build/m7/`.
+
+**Measurements** (no other Agda process on the machine; one process from this wave).
+- `make typecheck-cold`, three sequential runs, each under `/usr/bin/time -l`, all exit 0.
+  Agda time from `_build/benchmarks/typecheck-cold.time`, RSS from the outer `time -l`:
+
+  | Run | Agda real | Outer real | Max RSS |
+  | --- | --- | --- | --- |
+  | 1 | 132.83 s | 133.04 s | 1,753,399,296 B (1.63 GiB) |
+  | 2 | 131.56 s | 131.74 s | 1,801,273,344 B (1.68 GiB) |
+  | 3 | 134.50 s | 134.69 s | 1,801,273,344 B (1.68 GiB) |
+
+  README figure: median 132.83 s, maximum RSS 1.68 GiB (H-14). Spread 2.2 %.
+- `.venv/bin/python scripts/gate/count-agda.py`: 123 modules, 27,479 nonblank code lines
+  (27,825 code, 147,000 physical).
+- Dependency graph: `scripts/README.md` documents no command for the graph figures. They were
+  computed with `outcrop.core.source_syntax.imports` and
+  `outcrop.site.dependency_graph.reduced_edges` over `src/` (script `_build/m7/graph_metrics.py`),
+  which reproduces the recorded 2026-10-11 figures exactly at 1c8c443c (123, 1,694, 231, 33).
+  Now: 123 chapters, 1,780 unique direct imports, 237 transitively reduced edges, longest chain
+  33 modules. The site build's depmap reports the same 1,780 edges.
+- `README.md`, `docs/zh/README.md` and `docs/ja/README.md`: the two metric paragraphs updated in
+  place, dated 2026-10-13. `make docs-prose-gate` exit 0.
+
+**Site build.** `make site SITE_OUT=_build/site-m7 AGDA_JOBS=1` exit 0, 1,091 s, peak RSS
+2.35 GiB (the cache found changed Agda inputs and rebuilt the compiler evidence and semantic
+products). 265 modules (123 internal) × 3 languages; runtime `0116a1f9f69bf7e3`.
+`outcrop check-links _build/site-m7` exit 0: 1,243,134 relative links across 803 pages,
+0 broken. `outcrop check-search _build/site-m7` exit 0: 55,410 entries, 93,054 destinations,
+0 broken.
+
+**Browser fixtures.** Server `scripts/tests/serve-boilerplate-regression.py --site
+_build/site-m7 --port 18791`; Playwright 1.56.1 headless Chromium 141.0.7390.37, 1280 × 900,
+run sequentially (`_build/m7/fixtures.cjs`). First run: 10 of 13 passed. Three fixtures asserted
+content that the route-2 waves removed; each target was replaced by a current equivalent, no
+assertion removed or loosened:
+- `browser-boilerplate.html`, "modal mirrors full article tables": the modal shows
+  `Base.DoubleNegationSheaf` (since e1618ff9) but the count was compared with the fixture's main
+  page, now `Base.Resizing`, which has no table since M6a. The comparison now uses the displayed
+  article (`sheafDoc`), still requiring equality and at least one table.
+- `browser-code-padding.html`: the nested anchor line `back : (u : Σ[ R ∶ Ω♯ ℓ ] Fibre R) →`
+  left the book in M5a (now `dev/findings/resizing/probes/OuterPart.agda`); replaced by the
+  nested line `glueHProp♯ : (P : hProp ℓ₀) → isIrrefutable P →` in
+  `Base.DoubleNegationSheaf`, which overflows in a fold at both 390 and 900 px.
+- `browser-mobile-reader.html`: the applied projection `nr A nA .fst` is gone from
+  `Base.Resizing` prose; replaced by `pr A .fst` there. The fullscreen and modal-restoration
+  section needs a chapter whose last AST code lies near the bottom; `Base.Resizing` now ends with
+  figures and prose (last leaf at 72 % of the page, the check needs 80 %), and its QED theorem
+  `WLEM♯⁺→StableResizing` left the book in M5a. The section now loads
+  `Base.InternalClassical` (last leaf at 88 %) with the QED theorem `LEM→WLEM`.
+
+Final run, all 13 pass:
+
+| Route | Result |
+| --- | --- |
+| /regression | PASS 134/134 |
+| /padding-regression | PASS 240/240, nested coverage |
+| /directory-regression | PASS 127/127 |
+| /appearance-regression | PASS 136/136 |
+| /universe-regression | PASS 72/72 |
+| /fonts-regression | PASS 15/15 |
+| /mobile-reader | PASS 73 |
+| /header-shell-regression | PASS |
+| /punctuation-regression | PASS |
+| /notes-regression | PASS |
+| /mathematical-notation-regression | PASS 77/77 |
+| /projection-regression (Outcrop) | PASS 606 |
+| /ask-ai-regression (Outcrop) | PASS 7/7 |
+
+The padding fixture's result POST exceeds the server's 64 KiB limit and gets HTTP 400 (console
+error only; the fixture result is unaffected).
+
+**Interactive acceptance** (`_build/m7/accept.cjs`, results in `_build/m7/accept.json`,
+screenshots in `_build/m7/shots/`, `_build/m7/shots-narrow/`, `_build/m7/sheets/`). Headless
+Chromium with real input events; the narrow runs use touch emulation. This is not real iPhone
+Safari evidence.
+- Pages: `Base.DoubleNegationSheaf`, `Base.InternalClassical`, `Base.Resizing`, `V.Description`,
+  `V.Model`, `L.Model`, `Origin` (`index`); en, zh, ja; 1280 × 900 desktop and 390 × 844 touch;
+  light and dark preference: 84 loads, all HTTP 200, dark applied exactly in the dark runs, no
+  page-level horizontal overflow, no broken images.
+- Code hover: three identifiers per load (mouse hover on desktop, tap on touch), 252 of 252
+  showed a type (name popup or type inspector); no first tap opened a modal.
+- Definition modal (desktop click on a code identifier): 42 loads, 41 ready on the first run with
+  the right localized title and URL unchanged; the 42nd (`V.Model`, zh, dark) hit a transient
+  local-server connection reset and passed on rerun.
+- Search, from `Base.Resizing`, desktop and touch, en/zh/ja, queries `Description`, `¬¬♯`,
+  `Separated`, `描述原理`: 24 of 24 returned results (first hits `V.Description` `Description`,
+  `Base.InternalClassical` `¬¬♯`, `Base.Resizing` `Separated`, zh `V.Description` chapter); the
+  first result navigated each time and the target anchor existed in all 18 results with a hash.
+- Figures: 8 figures (2 + 1 + 5) in the three Base chapters, screenshots for every language,
+  width and theme, reviewed visually; a geometry check compared every positioned label with the
+  SVG box containing it at 1600, 1280, 1024, 900, 768, 600, 480 and 390 px. Captions lie inside
+  their figures; no figure is clipped or leaves the page.
+
+**Defects found (not fixed).**
+- `Base.Resizing`, figure `fig-copies-and-sheaf-lifts`, en only, desktop widths 900 to 1600 px,
+  both themes: the second line of the `Separated` box (`isSheaf (ℓ+1) X, S a₀, ¬ S a₁ ⇒
+  StableResizing ℓ`) fills its 304 px box with 0.2 px margins (1.4 px at 900 px), so the text
+  touches both borders and the incoming arrowhead. zh and ja have wider columns and pass.
+  Screenshot `_build/m7/shots/Base.Resizing-en-desktop-light-fig2.png`, zoom
+  `_build/m7/sheets/zoom-fig2-en-desktop.png`.
+- `Base.Resizing`, figure `fig-base-summary`, 390 px, all languages: in the stacked layout the
+  arrows into and out of the dashed frames (`Description ℓ`, `Ω♯Resizing ℓ`) cross the dashed
+  border and touch the inner box (cosmetic). Zoom `_build/m7/sheets/zoom-fig4-en.png`.
+- `site/project.json` (Ask AI guide and project texts, lines 71, 79, 95, 111) still says the
+  milestones need null resizing `NullResizing ℓ` and Ω♯-resizing; the code assumes
+  `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`.
+- Observation: some definitions have no `data-name` on their defining anchors (for example
+  `isSheaf↔Extraction`, `LEM↔isEquivBit`, `classical`, `Extraction` in
+  `Base.InternalClassical`), while others do. Hover and the modal work for them; only fixtures
+  that look definitions up by `data-name` are affected. Not investigated further.
+
+**Not covered.** Real iPhone Safari and desktop WebKit (only Chromium ran); the dependency graph
+page, routes and Ask AI beyond their fixtures; keyboard-only navigation beyond the fixtures.
+Harness note: in headless Chromium, a Playwright element screenshot taller than the viewport
+overrides the device metrics and flips the `(hover: none), (pointer: coarse)` query to false,
+after which a tap behaves as a desktop click. Touch checks therefore ran before any figure
+screenshot, and narrow figure screenshots use a 390 × 1400 viewport.
+
+Coordinator follow-up (2026-10-13): defects 1 and 2 fixed in the figure generator (the `Separated`
+box widened from 330 to 400 units; the narrow chains of `fig-base-summary` spaced 26 instead of 18
+units so that arrows stop outside the dashed frames), re-placed into `Base.Resizing` and inspected
+in a semantics-free preview at 1280 and 390 px (en, light); defect 3 fixed in `site/project.json`
+(the Ask AI guide and project texts in en, zh, ja now name the description principle and
+Ω♯-resizing). Observation 4 (definitions without `data-name`) is left for an Outcrop review.
+

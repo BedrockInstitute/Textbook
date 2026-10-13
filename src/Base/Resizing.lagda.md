@@ -1367,11 +1367,11 @@ The principles of the middle column are thus sheaf conditions one level up, for 
 <path class="diagram-map-tip" d="M284.2 358.0 L280 365 L275.8 358.0"/>
 <path class="diagram-map-line" d="M600 235 L600 259"/>
 <path class="diagram-map-tip" d="M604.2 252.0 L600 259 L595.8 252.0"/>
-<rect class="diagram-space-shape" x="275" y="492" width="330" height="66"/>
+<rect class="diagram-space-shape" x="240" y="492" width="400" height="66"/>
 <path class="diagram-map-line" d="M540 435 L510 489"/>
 <path class="diagram-map-tip" d="M517.1 484.9 L510 489 L509.7 480.8"/>
-<path class="diagram-map-line" d="M726 300 Q785 545 608 533"/>
-<path class="diagram-map-tip" d="M614.7 537.7 L608 533 L615.3 529.3"/>
+<path class="diagram-map-line" d="M726 300 Q785 545 643 533"/>
+<path class="diagram-map-tip" d="M649.6 537.8 L643 533 L650.3 529.4"/>
 <path class="diagram-map-line" d="M330 489 L270 435"/>
 <path class="diagram-map-tip" d="M272.4 442.8 L270 435 L278.0 436.6"/>
 </svg>
@@ -2025,8 +2025,8 @@ This chapter and the two before it fit into one figure. In the figure, the first
 </div>
 </div>
 <div class="hlevel-link-down">
-<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 1140">
-<svg viewBox="0 0 340 1140" aria-hidden="true" focusable="false">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 1204">
+<svg viewBox="0 0 340 1204" aria-hidden="true" focusable="false">
 <path class="diagram-guide" d="M10 6 L330 6"/>
 <rect class="diagram-space-shape" x="25" y="50" width="290" height="48"/>
 <rect class="diagram-space-shape" x="13" y="112" width="150" height="48"/>
@@ -2040,137 +2040,137 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <path class="diagram-guide" d="M20 503 H320 V561 H20 V503"/>
 <path class="diagram-guide" d="M10 576 L330 576"/>
 <rect class="diagram-space-shape" x="25" y="638" width="290" height="36"/>
-<path class="diagram-map-line" d="M170 676 L170 690"/>
-<path class="diagram-map-tip" d="M173.0 685.0 L170 690 L167.0 685.0"/>
-<rect class="diagram-space-shape" x="25" y="692" width="290" height="36"/>
-<rect class="diagram-space-shape" x="25" y="768" width="290" height="36"/>
-<path class="diagram-map-line" d="M170 806 L170 820"/>
-<path class="diagram-map-tip" d="M173.0 815.0 L170 820 L167.0 815.0"/>
-<rect class="diagram-space-shape" x="25" y="822" width="290" height="36"/>
-<path class="diagram-map-line" d="M170 860 L170 869"/>
-<path class="diagram-map-tip" d="M173.0 864.0 L170 869 L167.0 864.0"/>
-<rect class="diagram-space-shape" x="25" y="876" width="290" height="36"/>
-<path class="diagram-guide" d="M20 871 H320 V917 H20 V871"/>
-<path class="diagram-map-line" d="M170 919 L170 928"/>
-<path class="diagram-map-tip" d="M173.0 923.0 L170 928 L167.0 923.0"/>
-<rect class="diagram-space-shape" x="25" y="930" width="290" height="36"/>
-<rect class="diagram-space-shape" x="25" y="1006" width="290" height="36"/>
-<path class="diagram-map-line" d="M170 1044 L170 1053"/>
-<path class="diagram-map-tip" d="M173.0 1048.0 L170 1053 L167.0 1048.0"/>
-<rect class="diagram-space-shape" x="25" y="1060" width="290" height="36"/>
-<path class="diagram-guide" d="M20 1055 H320 V1101 H20 V1055"/>
+<path class="diagram-map-line" d="M170 676 L170 698"/>
+<path class="diagram-map-tip" d="M173.0 693.0 L170 698 L167.0 693.0"/>
+<rect class="diagram-space-shape" x="25" y="700" width="290" height="36"/>
+<rect class="diagram-space-shape" x="25" y="784" width="290" height="36"/>
+<path class="diagram-map-line" d="M170 822 L170 844"/>
+<path class="diagram-map-tip" d="M173.0 839.0 L170 844 L167.0 839.0"/>
+<rect class="diagram-space-shape" x="25" y="846" width="290" height="36"/>
+<path class="diagram-map-line" d="M170 884 L170 901"/>
+<path class="diagram-map-tip" d="M173.0 896.0 L170 901 L167.0 896.0"/>
+<rect class="diagram-space-shape" x="25" y="908" width="290" height="36"/>
+<path class="diagram-guide" d="M20 903 H320 V949 H20 V903"/>
+<path class="diagram-map-line" d="M170 951 L170 968"/>
+<path class="diagram-map-tip" d="M173.0 963.0 L170 968 L167.0 963.0"/>
+<rect class="diagram-space-shape" x="25" y="970" width="290" height="36"/>
+<rect class="diagram-space-shape" x="25" y="1054" width="290" height="36"/>
+<path class="diagram-map-line" d="M170 1092 L170 1109"/>
+<path class="diagram-map-tip" d="M173.0 1104.0 L170 1109 L167.0 1104.0"/>
+<rect class="diagram-space-shape" x="25" y="1116" width="290" height="36"/>
+<path class="diagram-guide" d="M20 1111 H320 V1157 H20 V1111"/>
 </svg>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:2.1053%">Chapter 1: double-negation sheaves</span>
+<span class="factorization-label" style="left:50%;top:1.9934%">Chapter 1: double-negation sheaves</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:2.1053%">第 1 章：双重否定层</span>
+<span class="factorization-label" style="left:50%;top:1.9934%">第 1 章：双重否定层</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:2.1053%">第 1 章：二重否定層</span>
+<span class="factorization-label" style="left:50%;top:1.9934%">第 1 章：二重否定層</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:50%;top:5.5702%">test</span>
+<span class="factorization-label" style="left:50%;top:5.2741%">test</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:5.5702%">检验</span>
+<span class="factorization-label" style="left:50%;top:5.2741%">检验</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:5.5702%">検査</span>
+<span class="factorization-label" style="left:50%;top:5.2741%">検査</span>
 <!--/-->
-<span class="factorization-label" style="left:50%;top:7.193%">$\operatorname{isIrrefutable}\,P$</span>
-<span class="factorization-label" style="left:25.8824%;top:11.2281%">$\operatorname{isNull}\,\ell_0\,Q$</span>
-<span class="factorization-label" style="left:25.8824%;top:12.8509%">$\scriptstyle \Omega_\sharp\,\ell,\ \|X\|_\sharp[\ell_0],\ \operatorname{rec}_\sharp$</span>
-<span class="factorization-label" style="left:74.1176%;top:11.2281%">$\operatorname{isSheaf}\,\ell_0\,Y$</span>
-<span class="factorization-label" style="left:74.1176%;top:12.8509%">$\scriptstyle \operatorname{caseSheaf},\ \mathfrak{B},\ \operatorname{extract}$</span>
-<span class="factorization-label" style="left:50%;top:11.9298%">$\scriptstyle\Leftrightarrow$</span>
+<span class="factorization-label" style="left:50%;top:6.8106%">$\operatorname{isIrrefutable}\,P$</span>
+<span class="factorization-label" style="left:25.8824%;top:10.6312%">$\operatorname{isNull}\,\ell_0\,Q$</span>
+<span class="factorization-label" style="left:25.8824%;top:12.1678%">$\scriptstyle \Omega_\sharp\,\ell,\ \|X\|_\sharp[\ell_0],\ \operatorname{rec}_\sharp$</span>
+<span class="factorization-label" style="left:74.1176%;top:10.6312%">$\operatorname{isSheaf}\,\ell_0\,Y$</span>
+<span class="factorization-label" style="left:74.1176%;top:12.1678%">$\scriptstyle \operatorname{caseSheaf},\ \mathfrak{B},\ \operatorname{extract}$</span>
+<span class="factorization-label" style="left:50%;top:11.2957%">$\scriptstyle\Leftrightarrow$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:17.3684%">Chapter 2: internal classical logic</span>
+<span class="factorization-label" style="left:50%;top:16.4452%">Chapter 2: internal classical logic</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:17.3684%">第 2 章：内部经典逻辑</span>
+<span class="factorization-label" style="left:50%;top:16.4452%">第 2 章：内部经典逻辑</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:17.3684%">第 2 章：内部古典論理</span>
-<!--/-->
-<!--en-->
-<span class="factorization-label" style="left:50%;top:19.6491%">free</span>
-<!--zh-->
-<span class="factorization-label" style="left:50%;top:19.6491%">免费</span>
-<!--ja-->
-<span class="factorization-label" style="left:50%;top:19.6491%">無償</span>
-<!--/-->
-<span class="factorization-label" style="left:50%;top:22.4561%">$\operatorname{excluded-middle}_0$</span>
-<!--en-->
-<span class="factorization-label" style="left:50%;top:24.0789%">same level</span>
-<!--zh-->
-<span class="factorization-label" style="left:50%;top:24.0789%">同层</span>
-<!--ja-->
-<span class="factorization-label" style="left:50%;top:24.0789%">同じレベル</span>
-<!--/-->
-<span class="factorization-label" style="left:50%;top:27.8947%">$\operatorname{byCases}^{\mathrm s}$</span>
-<!--en-->
-<span class="factorization-label" style="left:50%;top:29.5175%">with a small copy</span>
-<!--zh-->
-<span class="factorization-label" style="left:50%;top:29.5175%">借小副本</span>
-<!--ja-->
-<span class="factorization-label" style="left:50%;top:29.5175%">小さな複製で</span>
-<!--/-->
-<span class="factorization-label" style="left:50%;top:33.3333%">$\operatorname{classical}$</span>
-<span class="factorization-label" style="left:50%;top:34.9561%">$\scriptstyle \Omega_\sharp\,(\ell+1)$</span>
-<!--en-->
-<span class="factorization-label" style="left:50%;top:37.3684%">not free</span>
-<!--zh-->
-<span class="factorization-label" style="left:50%;top:37.3684%">不免费</span>
-<!--ja-->
-<span class="factorization-label" style="left:50%;top:37.3684%">無償でない</span>
-<!--/-->
-<span class="factorization-label" style="left:50%;top:40.1754%">$\operatorname{LEM}\,\ell,\ \operatorname{WLEM}\,\ell$</span>
-<!--en-->
-<span class="factorization-label" style="left:50%;top:41.7982%">cannot be proved</span>
-<!--zh-->
-<span class="factorization-label" style="left:50%;top:41.7982%">无法证明</span>
-<!--ja-->
-<span class="factorization-label" style="left:50%;top:41.7982%">証明できない</span>
-<!--/-->
-<span class="factorization-label" style="left:50%;top:45.9649%">$\operatorname{Extraction}\,X$</span>
-<span class="factorization-label" style="left:50%;top:47.5877%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
-<!--en-->
-<span class="factorization-label" style="left:50%;top:52.1053%">Chapter 3: resizing principles</span>
-<!--zh-->
-<span class="factorization-label" style="left:50%;top:52.1053%">第 3 章：降级原理</span>
-<!--ja-->
-<span class="factorization-label" style="left:50%;top:52.1053%">第 3 章：リサイズ原理</span>
+<span class="factorization-label" style="left:50%;top:16.4452%">第 2 章：内部古典論理</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:50%;top:54.386%">the Booleans?</span>
+<span class="factorization-label" style="left:50%;top:18.6047%">free</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:54.386%">是否就是布尔值</span>
+<span class="factorization-label" style="left:50%;top:18.6047%">免费</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:54.386%">ブール値か</span>
+<span class="factorization-label" style="left:50%;top:18.6047%">無償</span>
 <!--/-->
-<span class="factorization-label" style="left:50%;top:57.5439%">$\operatorname{LEM}\,\ell$</span>
-<span class="factorization-label" style="left:50%;top:62.2807%">$\operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:21.2625%">$\operatorname{excluded-middle}_0$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:65.7895%">invariant one level up?</span>
+<span class="factorization-label" style="left:50%;top:22.799%">same level</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:65.7895%">抬一级是否不变</span>
+<span class="factorization-label" style="left:50%;top:22.799%">同层</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:65.7895%">一つ上で不変か</span>
+<span class="factorization-label" style="left:50%;top:22.799%">同じレベル</span>
 <!--/-->
-<span class="factorization-label" style="left:50%;top:68.9474%">$\operatorname{PropResizing}\,\ell\ \ \Leftarrow\ \operatorname{LEM}\,(\ell+1)$</span>
-<span class="factorization-label" style="left:50%;top:73.6842%">$\operatorname{NullResizing}\,\ell$</span>
-<span class="factorization-label" style="left:50%;top:78.4211%">$\operatorname{Description}\,\ell$</span>
-<span class="factorization-label" style="left:50%;top:83.1579%">$\operatorname{StableResizing}\,\ell\ \ \Leftarrow\ \operatorname{WLEM}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:50%;top:26.412%">$\operatorname{byCases}^{\mathrm s}$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:86.6667%">small at its level?</span>
+<span class="factorization-label" style="left:50%;top:27.9485%">with a small copy</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:86.6667%">本级是否小</span>
+<span class="factorization-label" style="left:50%;top:27.9485%">借小副本</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:86.6667%">自分のレベルで小さいか</span>
+<span class="factorization-label" style="left:50%;top:27.9485%">小さな複製で</span>
 <!--/-->
-<span class="factorization-label" style="left:50%;top:89.8246%">$\Omega\mathrm{Resizing}\,\ell\ \ \Leftarrow\ \operatorname{LEM}\,\ell$</span>
-<span class="factorization-label" style="left:50%;top:94.5614%">$\Omega_\sharp\mathrm{Resizing}\,\ell\ \ \Leftarrow\ \operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:31.5615%">$\operatorname{classical}$</span>
+<span class="factorization-label" style="left:50%;top:33.098%">$\scriptstyle \Omega_\sharp\,(\ell+1)$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:98.4211%">dashed frame: assumed by the book</span>
+<span class="factorization-label" style="left:50%;top:35.3821%">not free</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:98.4211%">虚线框：本书的假设</span>
+<span class="factorization-label" style="left:50%;top:35.3821%">不免费</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:98.4211%">破線の枠：本書の仮定</span>
+<span class="factorization-label" style="left:50%;top:35.3821%">無償でない</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:38.0399%">$\operatorname{LEM}\,\ell,\ \operatorname{WLEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:39.5764%">cannot be proved</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:39.5764%">无法证明</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:39.5764%">証明できない</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:43.5216%">$\operatorname{Extraction}\,X$</span>
+<span class="factorization-label" style="left:50%;top:45.0581%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:49.3355%">Chapter 3: resizing principles</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:49.3355%">第 3 章：降级原理</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:49.3355%">第 3 章：リサイズ原理</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:51.495%">the Booleans?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:51.495%">是否就是布尔值</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:51.495%">ブール値か</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:54.485%">$\operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:59.6346%">$\operatorname{WLEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:63.6213%">invariant one level up?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:63.6213%">抬一级是否不变</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:63.6213%">一つ上で不変か</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:66.6113%">$\operatorname{PropResizing}\,\ell\ \ \Leftarrow\ \operatorname{LEM}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:50%;top:71.7608%">$\operatorname{NullResizing}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:76.9103%">$\operatorname{Description}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:82.0598%">$\operatorname{StableResizing}\,\ell\ \ \Leftarrow\ \operatorname{WLEM}\,(\ell+1)$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:86.0465%">small at its level?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:86.0465%">本级是否小</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:86.0465%">自分のレベルで小さいか</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:89.0365%">$\Omega\mathrm{Resizing}\,\ell\ \ \Leftarrow\ \operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:94.186%">$\Omega_\sharp\mathrm{Resizing}\,\ell\ \ \Leftarrow\ \operatorname{WLEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:98.505%">dashed frame: assumed by the book</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:98.505%">虚线框：本书的假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:98.505%">破線の枠：本書の仮定</span>
 <!--/-->
 </div>
 </div>

@@ -247,7 +247,7 @@ try {
   const error=block.getBoundingClientRect().top-bar.getBoundingClientRect().bottom;
   // Safari rounds the scroll offset and fractional sticky-header geometry independently.
   check(Math.abs(error)<2,'modal definition block alignment',error);
-  check(frameDoc.querySelectorAll('table').length===doc.querySelectorAll('table').length && frameDoc.querySelectorAll('table').length>=1,'modal mirrors full article tables');
+  check(frameDoc.querySelectorAll('table').length===sheafDoc.querySelectorAll('table').length && frameDoc.querySelectorAll('table').length>=1,'modal mirrors full article tables');
   check(!!frameDoc.querySelector('.chapter-review')?.getAttribute('aria-label') && frameDoc.querySelector('.chapter-review')?.className===doc.querySelector('.chapter-review')?.className && frameDoc.querySelector('.chapter-review')?.getAttribute('aria-label')===doc.querySelector('.chapter-review')?.getAttribute('aria-label'),'modal mirrors chapter review status');
   check(frameDoc.querySelectorAll('pre.Agda > .agda-definition-end').length>10,'modal mirrors statement endings including folded helpers');
   const modalEnding=frameDoc.querySelector('pre.Agda:has(> .agda-definition-end)');

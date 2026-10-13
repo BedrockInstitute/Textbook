@@ -70,7 +70,7 @@ document.querySelector('#run').onclick=async()=>{
   tap(w,d.body);
   check(!d.querySelector('#term-popup'),'outside touch closes the term explanation');
   // Applied projections in prose: both .fst and .snd fields after an application.
-  for(const [chapter,expression] of [['Base.Resizing','nr A nA .fst'],['Base.Resizing','sr A nA .fst'],['Base.DoubleNegationSheaf','F p .fst'],['V.Model','sm x .snd']]) {
+  for(const [chapter,expression] of [['Base.Resizing','pr A .fst'],['Base.Resizing','sr A nA .fst'],['Base.DoubleNegationSheaf','F p .fst'],['V.Model','sm x .snd']]) {
     if(!frame.contentWindow.location.pathname.endsWith('/'+chapter+'.html')) {
       await load('/zh/'+chapter+'.html');
       await until(()=>readerReady(frame.contentWindow));
@@ -101,7 +101,7 @@ document.querySelector('#run').onclick=async()=>{
   check(syntaxHeading&&Math.abs(syntaxHeading.getBoundingClientRect().top-syntaxTop.bottom)<3,
     'mobile syntax inspection begins at its introductory subsection');
   d.querySelector('.definition-modal-close').click();
-  await load('/zh/Base.Resizing.html');
+  await load('/zh/Base.InternalClassical.html');
   await until(()=>readerReady(frame.contentWindow));
   w=frame.contentWindow;d=w.document;
   const leaf=d.querySelector('pre.Agda .expr-node a[data-type]'),block=leaf.closest('pre'),originalParent=block.parentElement;
@@ -212,9 +212,9 @@ document.querySelector('#run').onclick=async()=>{
   check(!!d.querySelector('.definition-modal')&&!md.querySelector('.code-fullscreen'),'Escape exits only the code surface, not its containing modal');
   d.querySelector('.definition-modal-close').click();
   check(!d.querySelector('.definition-modal'),'normal modal close remains functional');
-  const theorem=d.querySelector('pre.Agda a[id][data-name="WLEM♯⁺→StableResizing"]');
-  check(!!theorem,'QED theorem WLEM♯⁺→StableResizing definition is included');
-  const theoremBlock=d.querySelector('.agda-definition-end[aria-label$="WLEM♯⁺→StableResizing"]').closest('pre');
+  const theorem=d.querySelector('pre.Agda a[id][data-name="LEM→WLEM"]');
+  check(!!theorem,'QED theorem LEM→WLEM definition is included');
+  const theoremBlock=d.querySelector('.agda-definition-end[aria-label$="LEM→WLEM"]').closest('pre');
   const visibleToken=pre=>[...pre.querySelectorAll('.expr-node a[data-type]')].find(a=>a.getClientRects().length&&!a.closest('.universe-source'));
   const ordinaryBlock=[...d.querySelectorAll('pre.Agda')].find(pre=>!pre.closest('summary')&&!pre.querySelector('.agda-definition-end')&&visibleToken(pre));
   check(ordinaryBlock&&theoremBlock.querySelector('.agda-definition-end'),'font comparison covers both ordinary and QED frames');

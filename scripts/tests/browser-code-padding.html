@@ -62,7 +62,7 @@
   }
   const covered=results.some(r=>r.depth===1) && results.some(r=>r.depth===2)
     && ['QED','ordinary'].every(kind=>results.some(r=>r.depth>0 && r.kind===kind))
-    && [390,900].every(width=>results.some(r=>r.width===width && r.depth>0 && r.code.startsWith('back : (u : Σ[ R ∶ Ω♯ ℓ ] Fibre R) →')));
+    && [390,900].every(width=>results.some(r=>r.width===width && r.depth>0 && r.code.startsWith('glueHProp♯ : (P : hProp ℓ₀) → isIrrefutable P →')));
   const pass=covered && results.every(r=>r.ok)&&headerChecks.length>0&&headerChecks.every(r=>r.ok);
   document.querySelector('#status').textContent=`${pass?'PASS':'FAIL'} ${results.filter(r=>r.ok).length}/${results.length} scroll-end checks; nested coverage=${covered}`;
   document.querySelector('#report').textContent=JSON.stringify({results,headerChecks},null,2);
