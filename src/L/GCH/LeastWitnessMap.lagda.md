@@ -35,7 +35,7 @@ module L.GCH.LeastWitnessMap {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω�
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( hProp♯; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
@@ -78,11 +78,11 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨_`{.Agda}. It is a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, that is, a null proposition one level above the irrefutable hypotheses that test it, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type.
+The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨_`{.Agda}. It is a truth value of `Ω♯⁺ ℓ`{.Agda}, that is, a null proposition one level above the irrefutable hypotheses that test it, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
-公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 中的满足关系 `γ ⊨ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨_`{.Agda}。它是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值，也就是比检验它的不可反驳假设高一个等级的零化命题；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
+公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 中的满足关系 `γ ⊨ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨_`{.Agda}。它是 `Ω♯⁺ ℓ`{.Agda} 的真值，也就是比检验它的不可反驳假设高一个等级的零化命题；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
-論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨_`{.Agda} と書く。それは `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値、すなわちそれを検査する反論不能な仮定より一つ上のレベルの零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。
+論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨_`{.Agda} と書く。それは `Ω♯⁺ ℓ`{.Agda} の真理値、すなわちそれを検査する反論不能な仮定より一つ上のレベルの零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。
 <!--/-->
 
 <!--en-->
@@ -268,28 +268,28 @@ The search for a least candidate runs along the order of the stage, which compar
 - `At`{.Agda} sends a candidate `w`{.Agda} and an input `x`{.Agda} to the satisfaction of `P`{.Agda} at them.
 - `Good`{.Agda} transfers it along `memS`{.Agda} to the elements of the stage. An element `c`{.Agda} is good for the input `x`{.Agda} when its image in `S`{.Agda} satisfies `P`{.Agda} there.
 
-Both are truth values of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, the form of the families that the least-element search minimizes.
+Both are truth values of `Ω♯⁺ ℓ`{.Agda}, the form of the families that the least-element search minimizes.
 <!--zh-->
 **构造** (`At`{.Agda} `Good`{.Agda})
 
 - `At`{.Agda} 把候选 `w`{.Agda} 与输入 `x`{.Agda} 送到 `P`{.Agda} 在它们处的满足关系。
 - `Good`{.Agda} 沿 `memS`{.Agda} 把它转到层元素上。对输入 `x`{.Agda}，元素 `c`{.Agda} 是合格的，当且仅当它在 `S`{.Agda} 中的像在那里满足 `P`{.Agda}。
 
-二者都是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值，这正是最小元搜索所最小化的族的形式。
+二者都是 `Ω♯⁺ ℓ`{.Agda} 的真值，这正是最小元搜索所最小化的族的形式。
 <!--ja-->
 **構成** (`At`{.Agda} `Good`{.Agda})
 
 - `At`{.Agda} は、候補 `w`{.Agda} と入力 `x`{.Agda} に、それらにおける `P`{.Agda} の充足を対応させる。
 - `Good`{.Agda} はそれを `memS`{.Agda} に沿って段階の要素へ移す。入力 `x`{.Agda} について要素 `c`{.Agda} が良いのは、その `S`{.Agda} での像がそこで `P`{.Agda} を満たすときである。
 
-どちらも `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値であり、これは最小要素の探索が最小化する族の形である。
+どちらも `Ω♯⁺ ℓ`{.Agda} の真理値であり、これは最小要素の探索が最小化する族の形である。
 <!--/-->
 
 ```agda
-    At : S → S → hProp♯ ℓ (ℓ-suc ℓ)
+    At : S → S → Ω♯⁺ ℓ
     At w x = (w ∷ x ∷ []) ⊨ P
 
-    Good : S → Mγ → hProp♯ ℓ (ℓ-suc ℓ)
+    Good : S → Mγ → Ω♯⁺ ℓ
     Good x c = At (memS c) x
 ```
 

@@ -30,7 +30,7 @@ module L.GCH.FiniteSequenceCoding {ℓ : Level} (ds : Description ℓ) (Ω♯r :
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_; ∀̇∈; ∃̇∈ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
@@ -1681,16 +1681,16 @@ The final clause `hF`{.Agda} is a sheaf existential of a state `v`{.Agda} that t
 ```
 
 <!--en-->
-The length `n`{.Agda} of the witness must equal the numeral `nn N`{.Agda} as a set. Both describe the domain of the same sequence `s`{.Agda}: `hd`{.Agda} gives it through the arbitrary witness, and `dom0`{.Agda} gives it through the representation `e`{.Agda}. The axiom of extensionality for `L`{.Agda}, `extensionalL`{.Agda}, reduces the equation to two implications between memberships, and `hProp♯≡`{.Agda} turns them into an equality of truth values.
+The length `n`{.Agda} of the witness must equal the numeral `nn N`{.Agda} as a set. Both describe the domain of the same sequence `s`{.Agda}: `hd`{.Agda} gives it through the arbitrary witness, and `dom0`{.Agda} gives it through the representation `e`{.Agda}. The axiom of extensionality for `L`{.Agda}, `extensionalL`{.Agda}, reduces the equation to two implications between memberships, and `Ω♯⁺≡`{.Agda} turns them into an equality of truth values.
 <!--zh-->
-见证中的长度 `n`{.Agda} 作为集合必等于数码 `nn N`{.Agda}。二者都描述同一序列 `s`{.Agda} 的定义域：`hd`{.Agda} 经任意见证给出，`dom0`{.Agda} 经表示 `e`{.Agda} 给出。`L`{.Agda} 的外延公理 `extensionalL`{.Agda} 把该等式化为成员关系之间的两个蕴涵，`hProp♯≡`{.Agda} 再把它们化为真值的相等。
+见证中的长度 `n`{.Agda} 作为集合必等于数码 `nn N`{.Agda}。二者都描述同一序列 `s`{.Agda} 的定义域：`hd`{.Agda} 经任意见证给出，`dom0`{.Agda} 经表示 `e`{.Agda} 给出。`L`{.Agda} 的外延公理 `extensionalL`{.Agda} 把该等式化为成员关系之间的两个蕴涵，`Ω♯⁺≡`{.Agda} 再把它们化为真值的相等。
 <!--ja-->
-証人の長さ `n`{.Agda} は、集合として数項 `nn N`{.Agda} に等しくなければならない。どちらも同じ列 `s`{.Agda} の定義域を表し、`hd`{.Agda} は任意の証人から、`dom0`{.Agda} は表示 `e`{.Agda} からそれを与える。`L`{.Agda} の外延性公理 `extensionalL`{.Agda} により、この等式は所属の間の二つの含意へ帰着し、`hProp♯≡`{.Agda} がそれらを真理値の等式に変える。
+証人の長さ `n`{.Agda} は、集合として数項 `nn N`{.Agda} に等しくなければならない。どちらも同じ列 `s`{.Agda} の定義域を表し、`hd`{.Agda} は任意の証人から、`dom0`{.Agda} は表示 `e`{.Agda} からそれを与える。`L`{.Agda} の外延性公理 `extensionalL`{.Agda} により、この等式は所属の間の二つの含意へ帰着し、`Ω♯⁺≡`{.Agda} がそれらを真理値の等式に変える。
 <!--/-->
 
 ```agda
         n≡ : n .fst ≡ # N
-        n≡ = cong (λ p → p .fst) (extensionalL {a = n} {b = nn N} (λ x → hProp♯≡ (fwd x) (bwd x)))
+        n≡ = cong (λ p → p .fst) (extensionalL {a = n} {b = nn N} (λ x → Ω♯⁺≡ (fwd x) (bwd x)))
           where
           fwd : (x : S) → x .fst ∈ᵗ n .fst → x .fst ∈ᵗ # N
           fwd x x∈n = recΩ (x .fst ∈ # N)

@@ -14,7 +14,7 @@ module FOL.ZFStructure where
 ```agda
 open import Base.Prelude
 open import Base.DoubleNegationSheaf
-  using ( hProp♯; Ω♯; ⟨_⟩♯; isSetHProp♯; hProp♯≡; Ω♯≡; ∣_∣♯; rec♯; isSheaf; extract; module Connectives )
+  using ( Ω♯⁺; Ω♯; ⟨_⟩♯; isSetHProp♯; Ω♯⁺≡; Ω♯≡; ∣_∣♯; rec♯; isSheaf; extract; module Connectives )
 open import Base.InternalClassical using ( ¬¬♯; null→stable )
 open import FOL.Syntax using ( Term; con; var )
 open import FOL.Hyperdoctrine
@@ -101,32 +101,32 @@ The name `ZFStructure`{.Agda} identifies the language whose symbols are to be in
 
 The relations of a structure take values in `Ω`{.Agda}. When `Ω`{.Agda} carries the operations of a [truth-value object]{.term-ref #truth-value-object}, the structure determines a [hyperdoctrine]{.term-ref #hyperdoctrine} whose predicates are functions from environments to `Ω`{.Agda}. This section constructs it; its operations are computed pointwise, exactly as in Tarski's definition of truth.
 
-Host propositions with the Prelude's connectives form one such object; in it, disjunction and existence are propositional truncations. This book reads its structures in two other objects over the same carriers: the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as sheaf existentials, and the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as double negations. Both are given for every carrier in `Type (ℓ-suc ℓ)`{.Agda}, and in both the connectives do not depend on the carrier; only the quantifiers range over it.
+Host propositions with the Prelude's connectives form one such object; in it, disjunction and existence are propositional truncations. This book reads its structures in two other objects over the same carriers: the null propositions `Ω♯⁺ ℓ`{.Agda}, with disjunction and existence as sheaf existentials, and the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as double negations. Both are given for every carrier in `Type (ℓ-suc ℓ)`{.Agda}, and in both the connectives do not depend on the carrier; only the quantifiers range over it.
 
-**Construction** (`sheafTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} form a truth-value object. The underlying type is `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `hProp♯≡`{.Agda}. The connectives and quantifiers come from `Connectives`{.Agda}. Disjunction and existence are sheaf existentials, introduced by `∣_∣♯`{.Agda} and eliminated into a null proposition with `rec♯`{.Agda}. The remaining laws are those of host propositions: truth is proved by `tt*`{.Agda}, conjunction is a pair, and implication and universal quantification are functions.
+**Construction** (`sheafTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the null propositions `Ω♯⁺ ℓ`{.Agda} form a truth-value object. The underlying type is `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯⁺≡`{.Agda}. The connectives and quantifiers come from `Connectives`{.Agda}. Disjunction and existence are sheaf existentials, introduced by `∣_∣♯`{.Agda} and eliminated into a null proposition with `rec♯`{.Agda}. The remaining laws are those of host propositions: truth is proved by `tt*`{.Agda}, conjunction is a pair, and implication and universal quantification are functions.
 <!--zh-->
 ## 真值与解释
 
 结构的关系取值于 `Ω`{.Agda}。当 `Ω`{.Agda} 带有[真值对象]{.term-ref #truth-value-object}的运算时，结构就确定一个[语境谓词预层]{.term-ref #hyperdoctrine}，其谓词是从环境到 `Ω`{.Agda} 的函数。本节构造它；它的运算逐点计算，与 Tarski 的真值定义完全一致。
 
-宿主的命题连同基础词汇中的联结词也构成一个真值对象，其中析取与存在量化都是命题截断。本书则在同样的载体上用另外两个真值对象读结构：零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}，其析取与存在量化是层化存在量化；稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，其析取与存在量化是双重否定。两者都对 `Type (ℓ-suc ℓ)`{.Agda} 中的每个载体给出，并且联结词都不依赖载体，只有量化在载体上取值。
+宿主的命题连同基础词汇中的联结词也构成一个真值对象，其中析取与存在量化都是命题截断。本书则在同样的载体上用另外两个真值对象读结构：零化命题 `Ω♯⁺ ℓ`{.Agda}，其析取与存在量化是层化存在量化；稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，其析取与存在量化是双重否定。两者都对 `Type (ℓ-suc ℓ)`{.Agda} 中的每个载体给出，并且联结词都不依赖载体，只有量化在载体上取值。
 
-**构造** (`sheafTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 构成真值对象。底层类型是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `hProp♯≡`{.Agda} 相等。联结词与量化取自 `Connectives`{.Agda}。析取与存在量化是层化存在量化，由 `∣_∣♯`{.Agda} 引入，用 `rec♯`{.Agda} 消去到零化命题中。其余规律与宿主的命题相同：真由 `tt*`{.Agda} 证明，合取是序对，蕴涵与全称量化是函数。
+**构造** (`sheafTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，零化命题 `Ω♯⁺ ℓ`{.Agda} 构成真值对象。底层类型是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯⁺≡`{.Agda} 相等。联结词与量化取自 `Connectives`{.Agda}。析取与存在量化是层化存在量化，由 `∣_∣♯`{.Agda} 引入，用 `rec♯`{.Agda} 消去到零化命题中。其余规律与宿主的命题相同：真由 `tt*`{.Agda} 证明，合取是序对，蕴涵与全称量化是函数。
 <!--ja-->
 ## 真理値と解釈
 
 構造の関係は `Ω`{.Agda} に値をとる。`Ω`{.Agda} が[真理値対象]{.term-ref #truth-value-object}の演算を備えるとき、構造は、環境から `Ω`{.Agda} への関数を述語とする[ハイパードクトリン]{.term-ref #hyperdoctrine}を定める。本節ではそれを構成する。その演算は各点で計算され、Tarski の真理の定義とまったく同じである。
 
-ホストの命題も、基礎語彙の結合子とともに真理値対象をなす。そこでは選言と存在量化は命題的切り詰めである。本書は同じ台の上の別の二つの真理値対象で構造を読む。一つは零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} で、選言と存在量化は層化存在量化である。もう一つは安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で、選言と存在量化は二重否定である。どちらも `Type (ℓ-suc ℓ)`{.Agda} のすべての台に対して与えられ、どちらでも結合子は台によらず、量化だけが台の上を動く。
+ホストの命題も、基礎語彙の結合子とともに真理値対象をなす。そこでは選言と存在量化は命題的切り詰めである。本書は同じ台の上の別の二つの真理値対象で構造を読む。一つは零化命題 `Ω♯⁺ ℓ`{.Agda} で、選言と存在量化は層化存在量化である。もう一つは安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で、選言と存在量化は二重否定である。どちらも `Type (ℓ-suc ℓ)`{.Agda} のすべての台に対して与えられ、どちらでも結合子は台によらず、量化だけが台の上を動く。
 
-**構成** (`sheafTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} は真理値対象をなす。基礎型は `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `hProp♯≡`{.Agda} によって等しい。結合子と量化は `Connectives`{.Agda} による。選言と存在量化は層化存在量化であり、`∣_∣♯`{.Agda} で導入され、`rec♯`{.Agda} で零化命題へ除去される。残りの法則はホストの命題の場合と同じである。真は `tt*`{.Agda} で証明され、連言は対であり、含意と全称量化は関数である。
+**構成** (`sheafTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、零化命題 `Ω♯⁺ ℓ`{.Agda} は真理値対象をなす。基礎型は `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯⁺≡`{.Agda} によって等しい。結合子と量化は `Connectives`{.Agda} による。選言と存在量化は層化存在量化であり、`∣_∣♯`{.Agda} で導入され、`rec♯`{.Agda} で零化命題へ除去される。残りの法則はホストの命題の場合と同じである。真は `tt*`{.Agda} で証明され、連言は対であり、含意と全称量化は関数である。
 <!--/-->
 
 ```agda
-sheafTruth : ∀ {ℓ} (S : Type (ℓ-suc ℓ)) → TruthValues S (hProp♯ ℓ (ℓ-suc ℓ)) (ℓ-suc ℓ)
+sheafTruth : ∀ {ℓ} (S : Type (ℓ-suc ℓ)) → TruthValues S (Ω♯⁺ ℓ) (ℓ-suc ℓ)
 sheafTruth {ℓ} S = record
   { isSetΩ = isSetHProp♯ ℓ (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → ⟨ a .fst ⟩isProp
-  ; Ω-ext = hProp♯≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _∨_ = _∨̃_ ; _⇒_ = _⇒̃_
+  ; Ω-ext = Ω♯⁺≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _∨_ = _∨̃_ ; _⇒_ = _⇒̃_
 ```
 
 <!--en-->

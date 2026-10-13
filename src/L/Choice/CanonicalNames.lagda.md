@@ -47,7 +47,7 @@ module L.Choice.CanonicalNames {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; hProp♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
@@ -75,19 +75,19 @@ open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯; IsLeast )
 
 The first key of a name is the code of its formula. A parameter-free formula is built from variables and connectives alone, so its code is assembled from numerals by tagging and pairing, and every such set already belongs to the limit stage `Lset ω`{.Agda}, on which `limitOrder`{.Agda} compares. This section proves that membership by induction on the formula. The induction needs three facts about the limit stage: it contains the numerals, it contains the pair of any two of its members, and therefore it contains the tag of any of its members.
 
-We read formulas in the structure `𝒮ᵥ`{.Agda} on the hierarchy `V♯`{.Agda}, whose truth values are the [null propositions]{.term-ref #null-proposition} `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}. Opening it brings the carrier `S`{.Agda} and the membership truth value `x ∈ˢ y`{.Agda} into scope, and `x ∈ᵗ y`{.Agda} is the type underlying that truth value.
+We read formulas in the structure `𝒮ᵥ`{.Agda} on the hierarchy `V♯`{.Agda}, whose truth values are the [null propositions]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda}. Opening it brings the carrier `S`{.Agda} and the membership truth value `x ∈ˢ y`{.Agda} into scope, and `x ∈ᵗ y`{.Agda} is the type underlying that truth value.
 <!--zh-->
 ## 公式编码属于极限层
 
 名字的第一个键是其公式的编码。无参公式只由变元与联结词构成，所以它的编码仅靠加标签与取序对从数码搭成，每一个这样的集合都已属于极限层 `Lset ω`{.Agda}，而 `limitOrder`{.Agda} 正是在这一[层]{.term-ref #stage}上做比较。本节对公式归纳来证明这一归属。归纳需要极限层的三个事实：它含有数码，含有其任意两个元素的序对，因而也含有其任意元素的标签。
 
-我们在累积层级 `V♯`{.Agda} 上的结构 `𝒮ᵥ`{.Agda} 中读公式，它的真值是[零化命题]{.term-ref #null-proposition} `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}。打开这个结构，载体 `S`{.Agda} 与成员关系真值 `x ∈ˢ y`{.Agda} 就进入作用域；`x ∈ᵗ y`{.Agda} 是该真值的底层类型。
+我们在累积层级 `V♯`{.Agda} 上的结构 `𝒮ᵥ`{.Agda} 中读公式，它的真值是[零化命题]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda}。打开这个结构，载体 `S`{.Agda} 与成员关系真值 `x ∈ˢ y`{.Agda} 就进入作用域；`x ∈ᵗ y`{.Agda} 是该真值的底层类型。
 <!--ja-->
 ## 論理式の符号は極限段階に属する
 
 名前の第一の鍵は、その論理式の符号である。無パラメータの論理式は変数と結合子だけからなるので、その符号は数項にタグを付け、対をとることだけで組み立てられる。そのような集合はすべて極限段階 `Lset ω`{.Agda} にすでに属し、`limitOrder`{.Agda} が比較を行うのはこの段階である。本節は、この所属を論理式についての帰納法で証明する。帰納法に必要なのは、極限段階についての三つの事実である。数項を含み、任意の二つの要素の対を含み、したがって任意の要素のタグも含む。
 
-論理式は、累積階層 `V♯`{.Agda} の上の構造 `𝒮ᵥ`{.Agda} で読む。その真理値は[零化命題]{.term-ref #null-proposition} `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} である。この構造を開くと、台 `S`{.Agda} と帰属の真理値 `x ∈ˢ y`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} はその真理値の基礎型である。
+論理式は、累積階層 `V♯`{.Agda} の上の構造 `𝒮ᵥ`{.Agda} で読む。その真理値は[零化命題]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda} である。この構造を開くと、台 `S`{.Agda} と帰属の真理値 `x ∈ˢ y`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} はその真理値の基礎型である。
 <!--/-->
 
 ```agda
@@ -584,11 +584,11 @@ Satisfaction of formulas in the restricted structure, with truth values in the n
 ```
 
 <!--en-->
-**Construction** (`subsetOf`{.Agda}) A predicate on `⟪ A ⟫`{.Agda} with values in `hProp ℓ`{.Agda} determines a subset of `A`{.Agda}: the set presented by the pairs of an index `m`{.Agda} and a proof of the predicate at `m`{.Agda}, each pair sent to the member `⟪ A ⟫↪ m`{.Agda}. The index type lies in `Type ℓ`{.Agda}, as `sett`{.Agda} requires; this is why the predicate must be valued in small propositions, not in the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, whose underlying types are one level higher.
+**Construction** (`subsetOf`{.Agda}) A predicate on `⟪ A ⟫`{.Agda} with values in `hProp ℓ`{.Agda} determines a subset of `A`{.Agda}: the set presented by the pairs of an index `m`{.Agda} and a proof of the predicate at `m`{.Agda}, each pair sent to the member `⟪ A ⟫↪ m`{.Agda}. The index type lies in `Type ℓ`{.Agda}, as `sett`{.Agda} requires; this is why the predicate must be valued in small propositions, not in the null propositions `Ω♯⁺ ℓ`{.Agda}, whose underlying types are one level higher.
 <!--zh-->
-**构造** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上取值于 `hProp ℓ`{.Agda} 的谓词确定 `A`{.Agda} 的一个子集：它是由「索引 `m`{.Agda} 与谓词在 `m`{.Agda} 处的证明」所成的对呈现的集合，每个对送到元素 `⟪ A ⟫↪ m`{.Agda}。索引类型位于 `Type ℓ`{.Agda}，这是 `sett`{.Agda} 所要求的；所以谓词必须取值于小命题，而不能取值于零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}，后者的底层类型高一等级。
+**构造** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上取值于 `hProp ℓ`{.Agda} 的谓词确定 `A`{.Agda} 的一个子集：它是由「索引 `m`{.Agda} 与谓词在 `m`{.Agda} 处的证明」所成的对呈现的集合，每个对送到元素 `⟪ A ⟫↪ m`{.Agda}。索引类型位于 `Type ℓ`{.Agda}，这是 `sett`{.Agda} 所要求的；所以谓词必须取值于小命题，而不能取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，后者的底层类型高一等级。
 <!--ja-->
-**構成** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上の `hProp ℓ`{.Agda} に値をとる述語は、`A`{.Agda} の部分集合を定める。それは、添字 `m`{.Agda} と `m`{.Agda} での述語の証明の対によって提示される集合であり、各対は要素 `⟪ A ⟫↪ m`{.Agda} に送られる。添字の型は `sett`{.Agda} が要求するとおり `Type ℓ`{.Agda} にある。述語が小さな命題に値をとらなければならず、零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} に値をとれないのはこのためである。零化命題の基礎型は一つ上のレベルにある。
+**構成** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上の `hProp ℓ`{.Agda} に値をとる述語は、`A`{.Agda} の部分集合を定める。それは、添字 `m`{.Agda} と `m`{.Agda} での述語の証明の対によって提示される集合であり、各対は要素 `⟪ A ⟫↪ m`{.Agda} に送られる。添字の型は `sett`{.Agda} が要求するとおり `Type ℓ`{.Agda} にある。述語が小さな命題に値をとらなければならず、零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとれないのはこのためである。零化命題の基礎型は一つ上のレベルにある。
 <!--/-->
 
 ```agda
@@ -611,11 +611,11 @@ Satisfaction of formulas in the restricted structure, with truth values in the n
 ```
 
 <!--en-->
-**Construction** (`satAt`{.Agda}) The satisfaction of the formula of `a`{.Agda} at the environment of `m`{.Agda} is a null proposition of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, one level too large for `subsetOf`{.Agda}. It has a small copy all the same, because every quantifier of the restricted structure ranges over the small type of members of `A`{.Agda}: `DA.⊨ᵐ-small`{.Agda} returns a proposition of level `ℓ`{.Agda} that is equivalent to it, and `satAt a m`{.Agda} is that proposition.
+**Construction** (`satAt`{.Agda}) The satisfaction of the formula of `a`{.Agda} at the environment of `m`{.Agda} is a null proposition of `Ω♯⁺ ℓ`{.Agda}, one level too large for `subsetOf`{.Agda}. It has a small copy all the same, because every quantifier of the restricted structure ranges over the small type of members of `A`{.Agda}: `DA.⊨ᵐ-small`{.Agda} returns a proposition of level `ℓ`{.Agda} that is equivalent to it, and `satAt a m`{.Agda} is that proposition.
 <!--zh-->
-**构造** (`satAt`{.Agda}) `a`{.Agda} 的公式在 `m`{.Agda} 的环境中的满足，是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的零化命题，对 `subsetOf`{.Agda} 来说高了一等级。它仍然有小副本，因为受限结构的每个量词都在 `A`{.Agda} 的小成员类型上取值：`DA.⊨ᵐ-small`{.Agda} 返回一个与之等价的等级 `ℓ`{.Agda} 的命题，`satAt a m`{.Agda} 就是这个命题。
+**构造** (`satAt`{.Agda}) `a`{.Agda} 的公式在 `m`{.Agda} 的环境中的满足，是 `Ω♯⁺ ℓ`{.Agda} 中的零化命题，对 `subsetOf`{.Agda} 来说高了一等级。它仍然有小副本，因为受限结构的每个量词都在 `A`{.Agda} 的小成员类型上取值：`DA.⊨ᵐ-small`{.Agda} 返回一个与之等价的等级 `ℓ`{.Agda} 的命题，`satAt a m`{.Agda} 就是这个命题。
 <!--ja-->
-**構成** (`satAt`{.Agda}) `a`{.Agda} の論理式の `m`{.Agda} の環境での充足は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の零化命題であり、`subsetOf`{.Agda} には一つレベルが高すぎる。それでも小さな複製をもつ。制限した構造の量化子はどれも `A`{.Agda} の小さな成員の型を動くからである。`DA.⊨ᵐ-small`{.Agda} はそれと同値なレベル `ℓ`{.Agda} の命題を返し、`satAt a m`{.Agda} はその命題である。
+**構成** (`satAt`{.Agda}) `a`{.Agda} の論理式の `m`{.Agda} の環境での充足は `Ω♯⁺ ℓ`{.Agda} の零化命題であり、`subsetOf`{.Agda} には一つレベルが高すぎる。それでも小さな複製をもつ。制限した構造の量化子はどれも `A`{.Agda} の小さな成員の型を動くからである。`DA.⊨ᵐ-small`{.Agda} はそれと同値なレベル `ℓ`{.Agda} の命題を返し、`satAt a m`{.Agda} はその命題である。
 <!--/-->
 
 ```agda
@@ -637,17 +637,17 @@ Satisfaction of formulas in the restricted structure, with truth values in the n
 ```
 
 <!--en-->
-**Lemma** (`denote-mem`{.Agda}) A member `m`{.Agda} of `A`{.Agda} belongs to the denotation of `a`{.Agda} exactly when the restricted structure satisfies the formula of `a`{.Agda} in the environment of `m`{.Agda}; the two truth values are equal. The small proposition `satAt a m`{.Agda} is only an encoding of this satisfaction, and the equivalence inside `DA.⊨ᵐ-small`{.Agda} carries it back and forth. Null propositions are equal when their underlying types are logically equivalent (`hProp♯≡`{.Agda}), so two implications suffice.
+**Lemma** (`denote-mem`{.Agda}) A member `m`{.Agda} of `A`{.Agda} belongs to the denotation of `a`{.Agda} exactly when the restricted structure satisfies the formula of `a`{.Agda} in the environment of `m`{.Agda}; the two truth values are equal. The small proposition `satAt a m`{.Agda} is only an encoding of this satisfaction, and the equivalence inside `DA.⊨ᵐ-small`{.Agda} carries it back and forth. Null propositions are equal when their underlying types are logically equivalent (`Ω♯⁺≡`{.Agda}), so two implications suffice.
 <!--zh-->
-**引理** (`denote-mem`{.Agda}) `A`{.Agda} 的元素 `m`{.Agda} 属于 `a`{.Agda} 的指称，当且仅当受限结构在 `m`{.Agda} 的环境中满足 `a`{.Agda} 的公式；这两个真值相等。小命题 `satAt a m`{.Agda} 只是这一满足关系的编码，`DA.⊨ᵐ-small`{.Agda} 内部的等价把它前后搬运。零化命题只要底层类型逻辑等价就相等 (`hProp♯≡`{.Agda})，所以只需两个蕴涵。
+**引理** (`denote-mem`{.Agda}) `A`{.Agda} 的元素 `m`{.Agda} 属于 `a`{.Agda} 的指称，当且仅当受限结构在 `m`{.Agda} 的环境中满足 `a`{.Agda} 的公式；这两个真值相等。小命题 `satAt a m`{.Agda} 只是这一满足关系的编码，`DA.⊨ᵐ-small`{.Agda} 内部的等价把它前后搬运。零化命题只要底层类型逻辑等价就相等 (`Ω♯⁺≡`{.Agda})，所以只需两个蕴涵。
 <!--ja-->
-**補題** (`denote-mem`{.Agda}) `A`{.Agda} の要素 `m`{.Agda} が `a`{.Agda} の指すものに属するのは、制限した構造が `m`{.Agda} の環境で `a`{.Agda} の論理式を満たすときであり、かつそのときに限る。二つの真理値は等しい。小さな命題 `satAt a m`{.Agda} はこの充足の符号化にすぎず、`DA.⊨ᵐ-small`{.Agda} の中の同値がそれを行き来させる。零化命題は基礎型が論理的に同値であれば等しい (`hProp♯≡`{.Agda}) ので、二つの含意で足りる。
+**補題** (`denote-mem`{.Agda}) `A`{.Agda} の要素 `m`{.Agda} が `a`{.Agda} の指すものに属するのは、制限した構造が `m`{.Agda} の環境で `a`{.Agda} の論理式を満たすときであり、かつそのときに限る。二つの真理値は等しい。小さな命題 `satAt a m`{.Agda} はこの充足の符号化にすぎず、`DA.⊨ᵐ-small`{.Agda} の中の同値がそれを行き来させる。零化命題は基礎型が論理的に同値であれば等しい (`Ω♯⁺≡`{.Agda}) ので、二つの含意で足りる。
 <!--/-->
 
 ```agda
   denote-mem : (a : Name) (m : ⟪ A ⟫)
              → (⟪ A ⟫↪ m ∈ˢ denote a) ≡ (environment a m ⊨ᵐ embed (formula a))
-  denote-mem a m = hProp♯≡ fwd bwd
+  denote-mem a m = Ω♯⁺≡ fwd bwd
     where
 ```
 
@@ -725,7 +725,7 @@ The name of `φ`{.Agda} must denote the set `DA.defSet φ`{.Agda} that `φ`{.Agd
 
 ```agda
   private
-    emptySat : (f : ⊥* {ℓ} → DA.SM) {n : ℕ} → Vec DA.SM n → Formula (⊥* {ℓ}) n → hProp♯ ℓ (ℓ-suc ℓ)
+    emptySat : (f : ⊥* {ℓ} → DA.SM) {n : ℕ} → Vec DA.SM n → Formula (⊥* {ℓ}) n → Ω♯⁺ ℓ
     emptySat f γ χ = γ ⊨ᶠ χ
       where open SemM.At (⊥* {ℓ}) f using () renaming ( _⊨_ to _⊨ᶠ_ )
 ```
@@ -1692,7 +1692,7 @@ The other fields are the remaining laws proved above, which make the comparison 
 <!--/-->
 
 ```agda
-  Denotes : S → Name → hProp♯ ℓ (ℓ-suc ℓ)
+  Denotes : S → Name → Ω♯⁺ ℓ
   Denotes x a = ((denote a ≡ x) , trunc (denote a) x) , λ P d f → sep P d (denote a) x f
 ```
 

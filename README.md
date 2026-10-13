@@ -33,8 +33,7 @@ The description principle `Description ℓ` says that the cumulative hierarchy
 `V♯` is a sheaf one level up: every set described uniquely up to double
 negation exists as data. Ω♯-resizing `Ω♯Resizing ℓ` says that the small truth
 values `Ω♯ ℓ`, the stable propositions of a level, form a small type. Both
-follow from two familiar principles taken together, propositional resizing and
-Ω-resizing. The truth values of the models are the
+follow from the familiar Ω⁺-resizing. The truth values of the models are the
 stable propositions one level up, tested at their own level, where classical
 logic holds at no cost.
 Each model theorem keeps a per-axiom assumption ledger: in `V♯` most axioms of ZF

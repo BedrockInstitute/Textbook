@@ -41,15 +41,15 @@ open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈
 <!--en-->
 ## Sets given by families
 
-The constructor `sett`{.Agda} builds a set from an index type `X`{.Agda} of level `ℓ`{.Agda} and a map `ix`{.Agda} from `X`{.Agda} into the hierarchy, and every set is merely of this form. The constructions of this chapter differ only in the index type they choose, so each of them needs two moves: entering the membership of a family through an index, and leaving it again. The relations of `𝒮ᵥ`{.Agda} take values in the null propositions one level up. The module `TruthView`{.Agda} supplies the underlying type of such a truth value, and we write `z ∈ᵗ x`{.Agda} for the type of proofs that `z`{.Agda} belongs to `x`{.Agda}.
+The constructor `sett`{.Agda} builds a set from an index type `X`{.Agda} of level `ℓ`{.Agda} and a map `ix`{.Agda} from `X`{.Agda} into the hierarchy, and every set is merely of this form. The constructions of this chapter differ only in the index type they choose, so each of them needs two moves: entering the membership of a family through an index, and leaving it again. The relations of `𝒮ᵥ`{.Agda} take values in the null propositions [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} at level `ℓ`{.Agda}. The module `TruthView`{.Agda} supplies the underlying type of such a truth value, and we write `z ∈ᵗ x`{.Agda} for the type of proofs that `z`{.Agda} belongs to `x`{.Agda}.
 <!--zh-->
 ## 由族给出的集合
 
-构造子 `sett`{.Agda} 由等级 `ℓ`{.Agda} 的索引类型 `X`{.Agda} 和从 `X`{.Agda} 到累积层级的映射 `ix`{.Agda} 构造一个集合，而每个集合都仅仅具有这种形式。本章的各个构造只在所选的索引类型上有所不同，所以每个构造都只需要两步：经由一个索引进入族的成员关系，以及再从中走出。`𝒮ᵥ`{.Agda} 的关系取值于高一级的零化命题。模块 `TruthView`{.Agda} 给出这种真值的底层类型，我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
+构造子 `sett`{.Agda} 由等级 `ℓ`{.Agda} 的索引类型 `X`{.Agda} 和从 `X`{.Agda} 到累积层级的映射 `ix`{.Agda} 构造一个集合，而每个集合都仅仅具有这种形式。本章的各个构造只在所选的索引类型上有所不同，所以每个构造都只需要两步：经由一个索引进入族的成员关系，以及再从中走出。`𝒮ᵥ`{.Agda} 的关系取值于等级 `ℓ`{.Agda} 上的零化命题 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda}。模块 `TruthView`{.Agda} 给出这种真值的底层类型，我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
 <!--ja-->
 ## 族で与えられる集合
 
-構成子 `sett`{.Agda} は、レベル `ℓ`{.Agda} の添字型 `X`{.Agda} と、`X`{.Agda} から階層への写像 `ix`{.Agda} から集合を作り、どの集合も単にこの形をしている。本章の各構成は選ぶ添字型が異なるだけなので、どの構成にも二つの操作が要る。一つは添字を通して族への帰属関係に入ること、もう一つはそこから出ることである。`𝒮ᵥ`{.Agda} の関係は一つ上の零化命題に値をとる。モジュール `TruthView`{.Agda} がそのような真理値の基礎型を与え、`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
+構成子 `sett`{.Agda} は、レベル `ℓ`{.Agda} の添字型 `X`{.Agda} と、`X`{.Agda} から階層への写像 `ix`{.Agda} から集合を作り、どの集合も単にこの形をしている。本章の各構成は選ぶ添字型が異なるだけなので、どの構成にも二つの操作が要る。一つは添字を通して族への帰属関係に入ること、もう一つはそこから出ることである。`𝒮ᵥ`{.Agda} の関係はレベル `ℓ`{.Agda} の零化命題 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} に値をとる。モジュール `TruthView`{.Agda} がそのような真理値の基礎型を与え、`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
 <!--/-->
 
 ```agda

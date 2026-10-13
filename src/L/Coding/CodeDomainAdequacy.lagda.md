@@ -30,7 +30,7 @@ module L.Coding.CodeDomainAdequacy {ℓ : Level} (ds : Description ℓ) (Ω♯r 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( hProp♯; ⟨_⟩♯; ∥_∥♯[_]; isNull; null∥∥♯; squash♯; ∣_∣♯; map♯; bind♯; null⊥
+  using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; isNull; null∥∥♯; squash♯; ∣_∣♯; map♯; bind♯; null⊥
         ; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
@@ -2034,15 +2034,15 @@ Tags eight and nine are sheaf existentials. The empty type of the numbers above 
 ```
 
 <!--en-->
-**Definition** (`PayΩ`{.Agda}) The two lemmas package the payload condition as a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}: the proposition together with the proof that it is null. This is the form that `recΩ`{.Agda} expects of its target.
+**Definition** (`PayΩ`{.Agda}) The two lemmas package the payload condition as a truth value of `Ω♯⁺ ℓ`{.Agda}: the proposition together with the proof that it is null. This is the form that `recΩ`{.Agda} expects of its target.
 <!--zh-->
-**定义** (`PayΩ`{.Agda}) 这两条引理把载荷条件打包成 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的一个真值：命题连同它是零化的证明。这正是 `recΩ`{.Agda} 对其目标所要求的形式。
+**定义** (`PayΩ`{.Agda}) 这两条引理把载荷条件打包成 `Ω♯⁺ ℓ`{.Agda} 的一个真值：命题连同它是零化的证明。这正是 `recΩ`{.Agda} 对其目标所要求的形式。
 <!--ja-->
-**定義** (`PayΩ`{.Agda}) 二つの補題は、ペイロードの条件を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値としてまとめる。命題と、それが零化的であることの証明の組である。これは `recΩ`{.Agda} が目標に求める形である。
+**定義** (`PayΩ`{.Agda}) 二つの補題は、ペイロードの条件を `Ω♯⁺ ℓ`{.Agda} の真理値としてまとめる。命題と、それが零化的であることの証明の組である。これは `recΩ`{.Agda} が目標に求める形である。
 <!--/-->
 
 ```agda
-  PayΩ : ℕ → V♯ → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
+  PayΩ : ℕ → V♯ → V♯ → Ω♯⁺ ℓ
   PayΩ n ar r = (PayN n ar r , isPropPayN n ar r) , nullPayN n ar r
 ```
 

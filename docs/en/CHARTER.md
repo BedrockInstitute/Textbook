@@ -13,8 +13,8 @@ choice principle; beyond Cubical Agda it takes two principles, one of existence
 and one of size. The description principle says that the cumulative hierarchy
 `V♯` is a sheaf one level up: every set described uniquely up to double negation
 exists as data. Ω♯-resizing says that the small truth values, the stable
-propositions of a level, form a small type. Both follow from two familiar
-principles taken together, propositional resizing and Ω-resizing. Classical
+propositions of a level, form a small type. Both follow from the familiar
+Ω⁺-resizing. Classical
 logic holds inside: the truth values of set theory are the stable propositions
 one level up, tested at their own level, and in this stable reading excluded
 middle is a theorem that needs no assumption. Reasoning by cases is free as well

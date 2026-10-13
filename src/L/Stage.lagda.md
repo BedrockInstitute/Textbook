@@ -29,7 +29,7 @@ module L.Stage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; null¬; stable→null; Ω♯; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
+  using ( isNull; null∧; null¬; stable→null; Ω♯; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
         ; absurd♯; extract; ∥∥♯→¬¬; map♯; module Connectives )
 open import Base.InternalClassical using ( hasSize; byCasesˢ; ¬¬♯; null→stableˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -106,7 +106,7 @@ The module below fixes a property `P`{.Agda} of sets whose values are null propo
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (P : S → hProp♯ ℓ (ℓ-suc ℓ)) where
+module _ (P : S → Ω♯⁺ ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -534,7 +534,7 @@ The sheaf existential `∃̃[∶]-syntax`{.Agda} is opened for the statement bel
 <!--/-->
 
 ```agda
-  stable∃L : (A : Σ[ x ∶ S ] ⟨ isL x ⟩ → hProp♯ ℓ (ℓ-suc ℓ))
+  stable∃L : (A : Σ[ x ∶ S ] ⟨ isL x ⟩ → Ω♯⁺ ℓ)
            → ((y : Σ[ x ∶ S ] ⟨ isL x ⟩) → ((⟨ A y ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A y ⟩♯)
            → ((⟨ ∃̃[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] A y ⟩♯ → ⊥₀) → ⊥₀) → ⟨ ∃̃[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] A y ⟩♯
 ```
@@ -564,7 +564,7 @@ The property `Here σ`{.Agda} is the double negation of `Some σ`{.Agda}: it say
 ```agda
     Some : S → hProp (ℓ-suc ℓ)
     Some σ = ∥ Σ[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] ((y .fst ∈ᵗ Lset σ) × ⟨ A y ⟩♯) ∥ₚ
-    Here : S → hProp♯ ℓ (ℓ-suc ℓ)
+    Here : S → Ω♯⁺ ℓ
     Here σ = ¬ ¬ Some σ , null¬ ℓ (¬ Some σ)
 ```
 

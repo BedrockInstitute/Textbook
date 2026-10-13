@@ -30,7 +30,7 @@ module L.Choice.StageOrderAdequacy {ℓ : Level} (ds : Description ℓ) (Ω♯r 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; hProp♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
+  using ( null⊥; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
@@ -852,16 +852,16 @@ The helper `toCode`{.Agda} shows that a key satisfies the code formula. The null
 ```
 
 <!--en-->
-For one element `x`{.Agda}, the claim is an equation between two truth values, so `hProp♯≡`{.Agda} reduces it to two implications.
+For one element `x`{.Agda}, the claim is an equation between two truth values, so `Ω♯⁺≡`{.Agda} reduces it to two implications.
 <!--zh-->
-对一个元素 `x`{.Agda}，断言是两个真值之间的等式，所以 `hProp♯≡`{.Agda} 把它化归为两个蕴涵。
+对一个元素 `x`{.Agda}，断言是两个真值之间的等式，所以 `Ω♯⁺≡`{.Agda} 把它化归为两个蕴涵。
 <!--ja-->
-一つの要素 `x`{.Agda} について、主張は二つの真理値の間の等式なので、`hProp♯≡`{.Agda} がそれを二つの含意に帰着させる。
+一つの要素 `x`{.Agda} について、主張は二つの真理値の間の等式なので、`Ω♯⁺≡`{.Agda} がそれを二つの含意に帰着させる。
 <!--/-->
 
 ```agda
       step : (x : S) → (x ∈ˢ lookup c γ) ≡ (x ∈ˢ AllCodes A)
-      step x = hProp♯≡
+      step x = Ω♯⁺≡
 ```
 
 <!--en-->
@@ -1534,7 +1534,7 @@ To use the table at an index `d`{.Agda} below `α`{.Agda}, the function `value`{
 <!--/-->
 
 ```agda
-      value : (d : S) → d .fst ∈ᵗ α → (G : hProp♯ ℓ (ℓ-suc ℓ))
+      value : (d : S) → d .fst ∈ᵗ α → (G : Ω♯⁺ ℓ)
             → ((r : S) → pr (d .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
                → IsRel (d .fst) r → ⟨ G ⟩♯)
             → ⟨ G ⟩♯
@@ -1606,7 +1606,7 @@ We name the goal.
 <!--/-->
 
 ```agda
-        Goal : hProp♯ ℓ (ℓ-suc ℓ)
+        Goal : Ω♯⁺ ℓ
         Goal = Related α ((lookup z γ) .fst)
 ```
 
@@ -2111,7 +2111,7 @@ The comparison part of the body, at the extended environment, is abbreviated `Cm
 <!--/-->
 
 ```agda
-            Cmp : hProp♯ ℓ (ℓ-suc ℓ)
+            Cmp : Ω♯⁺ ℓ
             Cmp = (dv ∷ du ∷ v ∷ u ∷ γ) ⊨ ( (var (suc zero) ∈̇ var zero)
                      ∨̇ ( (var zero ≐ var (suc zero))
                        ∧̇ Stp (suc zero) (sh4 f) (sh3 zero) (sh2 zero) ) )
@@ -2187,16 +2187,16 @@ Eliminating `cmp`{.Agda} with `atCmp`{.Agda} is legitimate because `Cmp`{.Agda} 
 ```
 
 <!--en-->
-**Theorem** (`CondCore-spec`{.Agda}) Satisfaction of `CondCore z tb f`{.Agda} equals relatedness of the element at `z`{.Agda} at `α`{.Agda}. The two truth values imply each other, by `CondCore-out`{.Agda} and `CondCore-in`{.Agda}, which is what `hProp♯≡`{.Agda} asks for.
+**Theorem** (`CondCore-spec`{.Agda}) Satisfaction of `CondCore z tb f`{.Agda} equals relatedness of the element at `z`{.Agda} at `α`{.Agda}. The two truth values imply each other, by `CondCore-out`{.Agda} and `CondCore-in`{.Agda}, which is what `Ω♯⁺≡`{.Agda} asks for.
 <!--zh-->
-**定理** (`CondCore-spec`{.Agda}) `CondCore z tb f`{.Agda} 的满足等于 `z`{.Agda} 处元素在 `α`{.Agda} 处的相关性。由 `CondCore-out`{.Agda} 与 `CondCore-in`{.Agda}，两个真值互相蕴涵，这正是 `hProp♯≡`{.Agda} 所要求的。
+**定理** (`CondCore-spec`{.Agda}) `CondCore z tb f`{.Agda} 的满足等于 `z`{.Agda} 处元素在 `α`{.Agda} 处的相关性。由 `CondCore-out`{.Agda} 与 `CondCore-in`{.Agda}，两个真值互相蕴涵，这正是 `Ω♯⁺≡`{.Agda} 所要求的。
 <!--ja-->
-**定理** (`CondCore-spec`{.Agda}) `CondCore z tb f`{.Agda} の充足は、`z`{.Agda} の要素の `α`{.Agda} での関係に等しい。`CondCore-out`{.Agda} と `CondCore-in`{.Agda} により二つの真理値は互いを含意し、これが `hProp♯≡`{.Agda} の求めるものである。
+**定理** (`CondCore-spec`{.Agda}) `CondCore z tb f`{.Agda} の充足は、`z`{.Agda} の要素の `α`{.Agda} での関係に等しい。`CondCore-out`{.Agda} と `CondCore-in`{.Agda} により二つの真理値は互いを含意し、これが `Ω♯⁺≡`{.Agda} の求めるものである。
 <!--/-->
 
 ```agda
       CondCore-spec : (γ ⊨ CondCore z tb f) ≡ Related α ((lookup z γ) .fst)
-      CondCore-spec = hProp♯≡ CondCore-out CondCore-in
+      CondCore-spec = Ω♯⁺≡ CondCore-out CondCore-in
 ```
 
 </div>
@@ -2408,7 +2408,7 @@ The last argument is the satisfaction of the core formula that the witness carri
 
 ```agda
   cond₀-spec B F oB vals ents z =
-    hProp♯≡ (cond₀-out B F oB vals ents z) (cond₀-in B F oB vals ents z)
+    Ω♯⁺≡ (cond₀-out B F oB vals ents z) (cond₀-in B F oB vals ents z)
 ```
 
 <!--en-->

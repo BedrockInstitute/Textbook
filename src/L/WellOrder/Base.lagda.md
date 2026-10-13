@@ -34,7 +34,7 @@ module L.WellOrder.Base {ℓ : Level} where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; isSheaf; sepSheaf; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥_∥♯ₚ[_]; null∥∥♯; extract )
+  using ( isNull; isSheaf; sepSheaf; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥_∥♯ₚ[_]; null∥∥♯; extract )
 open import Base.SheafAccessibility using ( module Sheafified )
 ```
 
@@ -189,11 +189,11 @@ Fix a strict well-order `w`{.Agda} on `A`{.Agda}. For a predicate `P`{.Agda} val
 <!--/-->
 
 <!--en-->
-The definition takes `P`{.Agda} as a family of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}: each fiber is a truth value of the logic of null propositions, a proposition packaged with a certificate that it is a proposition and a proof that it is null. `⟨ P a ⟩♯`{.Agda} projects the underlying type, so `IsLeast P a`{.Agda} is the pair of a witness that `a`{.Agda} satisfies `P`{.Agda} and a function sending every other element `b`{.Agda}, together with a proof of `⟨ P b ⟩♯`{.Agda}, to a refutation of `b <∙ a`{.Agda}. Note that the leastness bound is required only of elements that actually satisfy the predicate; elements outside the subset may lie anywhere.
+The definition takes `P`{.Agda} as a family of `Ω♯⁺ ℓ`{.Agda}: each fiber is a truth value of the logic of null propositions, a proposition packaged with a certificate that it is a proposition and a proof that it is null. `⟨ P a ⟩♯`{.Agda} projects the underlying type, so `IsLeast P a`{.Agda} is the pair of a witness that `a`{.Agda} satisfies `P`{.Agda} and a function sending every other element `b`{.Agda}, together with a proof of `⟨ P b ⟩♯`{.Agda}, to a refutation of `b <∙ a`{.Agda}. Note that the leastness bound is required only of elements that actually satisfy the predicate; elements outside the subset may lie anywhere.
 <!--zh-->
-定义把 `P`{.Agda} 取为 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 值的族：每根纤维是零化命题逻辑的一个真值，即一个命题，连同「它是命题」的证书与「它是零化命题」的证明一起打包。`⟨ P a ⟩♯`{.Agda} 投影出底层类型，于是 `IsLeast P a`{.Agda} 是一个二元组：`a`{.Agda} 满足 `P`{.Agda} 的见证，加上一个函数，它把每个其他元素 `b`{.Agda} 连同 `⟨ P b ⟩♯`{.Agda} 的证明送到对 `b <∙ a`{.Agda} 的反驳。注意最小性约束只要求在实际满足谓词的元素上成立；子集之外的元素可以位于任何位置。
+定义把 `P`{.Agda} 取为 `Ω♯⁺ ℓ`{.Agda} 值的族：每根纤维是零化命题逻辑的一个真值，即一个命题，连同「它是命题」的证书与「它是零化命题」的证明一起打包。`⟨ P a ⟩♯`{.Agda} 投影出底层类型，于是 `IsLeast P a`{.Agda} 是一个二元组：`a`{.Agda} 满足 `P`{.Agda} 的见证，加上一个函数，它把每个其他元素 `b`{.Agda} 连同 `⟨ P b ⟩♯`{.Agda} 的证明送到对 `b <∙ a`{.Agda} 的反驳。注意最小性约束只要求在实际满足谓词的元素上成立；子集之外的元素可以位于任何位置。
 <!--ja-->
-定義では `P`{.Agda} を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 値の族として取る。各ファイバーは零化命題の論理の真理値であり、命題に、それが命題であるという証明書と、それが零化命題であるという証明を添えて梱包したものである。`⟨ P a ⟩♯`{.Agda} が基礎型を射影するので、`IsLeast P a`{.Agda} は、`a`{.Agda} が `P`{.Agda} を満たすことの証人と、他の各要素 `b`{.Agda} を `⟨ P b ⟩♯`{.Agda} の証明とともに `b <∙ a`{.Agda} の反証へ送る関数との対である。最小性の条件が要求されるのは実際に述語を満たす要素についてだけであり、部分集合の外の要素はどこにあってもよいことに注意してほしい。
+定義では `P`{.Agda} を `Ω♯⁺ ℓ`{.Agda} 値の族として取る。各ファイバーは零化命題の論理の真理値であり、命題に、それが命題であるという証明書と、それが零化命題であるという証明を添えて梱包したものである。`⟨ P a ⟩♯`{.Agda} が基礎型を射影するので、`IsLeast P a`{.Agda} は、`a`{.Agda} が `P`{.Agda} を満たすことの証人と、他の各要素 `b`{.Agda} を `⟨ P b ⟩♯`{.Agda} の証明とともに `b <∙ a`{.Agda} の反証へ送る関数との対である。最小性の条件が要求されるのは実際に述語を満たす要素についてだけであり、部分集合の外の要素はどこにあってもよいことに注意してほしい。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -207,10 +207,10 @@ module _ {ℓc : Level} {A : Type ℓc} (w : SWO♯ {ℓc} A) where
 ```agda
   open SWO♯ w
 
-  IsLeast : (A → hProp♯ ℓ (ℓ-suc ℓ)) → A → Type (ℓ-max ℓc (ℓ-suc ℓ))
+  IsLeast : (A → Ω♯⁺ ℓ) → A → Type (ℓ-max ℓc (ℓ-suc ℓ))
   IsLeast P a = ⟨ P a ⟩♯ × ((b : A) → ⟨ P b ⟩♯ → b <∙ a → ⊥₀)
 
-  isPropIsLeast : (P : A → hProp♯ ℓ (ℓ-suc ℓ)) (a : A) → isProp (IsLeast P a)
+  isPropIsLeast : (P : A → Ω♯⁺ ℓ) (a : A) → isProp (IsLeast P a)
 ```
 
 <!--en-->
@@ -234,7 +234,7 @@ For the total type of least elements, `Σ≡Prop`{.Agda} identifies two pairs as
 <!--/-->
 
 ```agda
-  isPropLeastOf : isSet A → isSheaf ℓ A → (P : A → hProp♯ ℓ (ℓ-suc ℓ))
+  isPropLeastOf : isSet A → isSheaf ℓ A → (P : A → Ω♯⁺ ℓ)
                 → isProp (Σ[ a ∶ A ] IsLeast P a)
   isPropLeastOf setA sA P (m , pm , minm) (m' , pm' , minm') =
     Σ≡Prop (isPropIsLeast P) (rec♯ ((m ≡ m') , setA m m') nullPath decide (tri∙ m m'))
@@ -278,7 +278,7 @@ The function `decide`{.Agda} inspects the three cases. If `m <∙ m'`{.Agda}, th
 <!--/-->
 
 ```agda
-  Smaller : (P : A → hProp♯ ℓ (ℓ-suc ℓ)) → A → hProp (ℓ-max ℓc (ℓ-suc ℓ))
+  Smaller : (P : A → Ω♯⁺ ℓ) → A → hProp (ℓ-max ℓc (ℓ-suc ℓ))
   Smaller P a = ∥ Σ[ b ∶ A ] (∥ b <∙ a ∥♯[ ℓ ] × ⟨ P b ⟩♯) ∥♯ₚ[ ℓ ]
 ```
 
@@ -299,7 +299,7 @@ The elimination of the hypothesis is legitimate because the target is itself a s
 <!--/-->
 
 ```agda
-  leastExistsBy : (P : A → hProp♯ ℓ (ℓ-suc ℓ)) → ((a : A) → ∥ ⟨ Smaller P a ⟩ ⊎ ⟨ ¬ Smaller P a ⟩ ∥♯[ ℓ ])
+  leastExistsBy : (P : A → Ω♯⁺ ℓ) → ((a : A) → ∥ ⟨ Smaller P a ⟩ ⊎ ⟨ ¬ Smaller P a ⟩ ∥♯[ ℓ ])
                 → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → ∥ Σ[ a ∶ A ] IsLeast P a ∥♯[ ℓ ]
   leastExistsBy P dec = rec♯ Goal (null∥∥♯ _) start
     where
@@ -407,7 +407,7 @@ Finally `start`{.Agda} feeds a starting witness to `Sheafified.induction`{.Agda}
 <!--/-->
 
 ```agda
-  leastExists : ((Q : hProp (ℓ-max ℓc (ℓ-suc ℓ))) → ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]) → (P : A → hProp♯ ℓ (ℓ-suc ℓ))
+  leastExists : ((Q : hProp (ℓ-max ℓc (ℓ-suc ℓ))) → ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]) → (P : A → Ω♯⁺ ℓ)
               → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → ∥ Σ[ a ∶ A ] IsLeast P a ∥♯[ ℓ ]
   leastExists em P = leastExistsBy P (λ a → em (Smaller P a))
 ```
@@ -421,7 +421,7 @@ Leastness is also null: `nullIsLeast`{.Agda} shows that `IsLeast P a`{.Agda} is 
 <!--/-->
 
 ```agda
-  nullIsLeast : (P : A → hProp♯ ℓ (ℓ-suc ℓ)) (a : A) → isNull ℓ (IsLeast P a , isPropIsLeast P a)
+  nullIsLeast : (P : A → Ω♯⁺ ℓ) (a : A) → isNull ℓ (IsLeast P a , isPropIsLeast P a)
   nullIsLeast P a Q d f =
     P a .snd Q d (λ q → f q .fst) , λ b pb b<a → d λ q → f q .snd b pb b<a
 ```
@@ -435,7 +435,7 @@ Leastness is also null: `nullIsLeast`{.Agda} shows that `IsLeast P a`{.Agda} is 
 <!--/-->
 
 ```agda
-  extractLeast : isSet A → isSheaf ℓ A → (P : A → hProp♯ ℓ (ℓ-suc ℓ))
+  extractLeast : isSet A → isSheaf ℓ A → (P : A → Ω♯⁺ ℓ)
                → ∥ Σ[ a ∶ A ] IsLeast P a ∥♯[ ℓ ] → Σ[ a ∶ A ] IsLeast P a
   extractLeast setA sA P = extract sA (λ a → IsLeast P a , isPropIsLeast P a) (nullIsLeast P)
     λ m m' lm lm' → cong (λ p → p .fst) (isPropLeastOf setA sA P (m , lm) (m' , lm'))

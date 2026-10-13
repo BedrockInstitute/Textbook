@@ -30,7 +30,7 @@ module L.ExistentialReflection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( hProp♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; absurd♯; module Connectives )
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; absurd♯; module Connectives )
 open import Base.InternalClassical using ( null→stableˢ; ∨̃-small )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -119,7 +119,7 @@ The search for an answering stage below decides, in effect, whether a witness ex
 <!--/-->
 
 ```agda
-stable∨ : (A B : hProp♯ ℓ (ℓ-suc ℓ)) → (((⟨ A ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A ⟩♯) → (((⟨ B ⟩♯ → ⊥₀) → ⊥₀) → ⟨ B ⟩♯)
+stable∨ : (A B : Ω♯⁺ ℓ) → (((⟨ A ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A ⟩♯) → (((⟨ B ⟩♯ → ⊥₀) → ⊥₀) → ⟨ B ⟩♯)
         → ((⟨ A ∨̃ B ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A ∨̃ B ⟩♯
 stable∨ A B sA sB = null→stableˢ ((A ∨̃ B) .fst)
   (∨̃-small A B (stable-small ds (A .fst) sA) (stable-small ds (B .fst) sB)) ((A ∨̃ B) .snd)
@@ -347,7 +347,7 @@ Let `ψ`{.Agda} be a formula with parameters `ρ`{.Agda}. Three truth values con
 <!--/-->
 
 ```agda
-Sat : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → S → hProp♯ ℓ (ℓ-suc ℓ)
+Sat : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → S → Ω♯⁺ ℓ
 Sat ψ ρ q = (q ∷ ρ) ⊨ ψ
 ```
 
@@ -360,7 +360,7 @@ The existence of a witness is the sheaf existential of these satisfactions. By d
 <!--/-->
 
 ```agda
-SatEx : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → hProp♯ ℓ (ℓ-suc ℓ)
+SatEx : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → Ω♯⁺ ℓ
 SatEx ψ ρ = ∃̃[ q ∶ S ] Sat ψ ρ q
 ```
 
@@ -373,7 +373,7 @@ The existence of a witness inside the stage `σ`{.Agda} also requires the underl
 <!--/-->
 
 ```agda
-Wit : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
+Wit : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → Ω♯⁺ ℓ
 Wit ψ ρ σ = ∃̃[ q ∶ S ] ((q .fst ∈ Lset σ) ∧̃ Sat ψ ρ q)
 ```
 
@@ -401,7 +401,7 @@ witnessed ψ ρ = rec♯ ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩
 <!--/-->
 
 ```agda
-AnswersWitness : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
+AnswersWitness : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → Ω♯⁺ ℓ
 AnswersWitness ψ ρ σ = SatEx ψ ρ ⇒̃ Wit ψ ρ σ
 ```
 
@@ -855,16 +855,16 @@ The witness `q`{.Agda} lies in `Lset (pickStage ψ ρₘ)`{.Agda}. By the hypoth
 ```
 
 <!--en-->
-**Theorem** (`reflect`{.Agda}) For an environment `ρ`{.Agda} below `top`{.Agda}, the satisfaction of `∃̇ ψ`{.Agda} in the constructible universe is the existence of a witness in `Lset top`{.Agda}. By `hProp♯≡`{.Agda} the equality is two implications, which are `closure`{.Agda} and `reflect-bwd`{.Agda}.
+**Theorem** (`reflect`{.Agda}) For an environment `ρ`{.Agda} below `top`{.Agda}, the satisfaction of `∃̇ ψ`{.Agda} in the constructible universe is the existence of a witness in `Lset top`{.Agda}. By `Ω♯⁺≡`{.Agda} the equality is two implications, which are `closure`{.Agda} and `reflect-bwd`{.Agda}.
 <!--zh-->
-**定理** (`reflect`{.Agda}) 对 `top`{.Agda} 之下的环境 `ρ`{.Agda}，`∃̇ ψ`{.Agda} 在可构造宇宙中的满足，就是 `Lset top`{.Agda} 中见证的存在。由 `hProp♯≡`{.Agda}，这个等式是两个蕴涵，即 `closure`{.Agda} 与 `reflect-bwd`{.Agda}。
+**定理** (`reflect`{.Agda}) 对 `top`{.Agda} 之下的环境 `ρ`{.Agda}，`∃̇ ψ`{.Agda} 在可构造宇宙中的满足，就是 `Lset top`{.Agda} 中见证的存在。由 `Ω♯⁺≡`{.Agda}，这个等式是两个蕴涵，即 `closure`{.Agda} 与 `reflect-bwd`{.Agda}。
 <!--ja-->
-**定理** (`reflect`{.Agda}) `top`{.Agda} の下にある環境 `ρ`{.Agda} について、`∃̇ ψ`{.Agda} の構成可能宇宙での充足は、`Lset top`{.Agda} の中の証人の存在にほかならない。`hProp♯≡`{.Agda} により、この等式は二つの含意、すなわち `closure`{.Agda} と `reflect-bwd`{.Agda} である。
+**定理** (`reflect`{.Agda}) `top`{.Agda} の下にある環境 `ρ`{.Agda} について、`∃̇ ψ`{.Agda} の構成可能宇宙での充足は、`Lset top`{.Agda} の中の証人の存在にほかならない。`Ω♯⁺≡`{.Agda} により、この等式は二つの含意、すなわち `closure`{.Agda} と `reflect-bwd`{.Agda} である。
 <!--/-->
 
 ```agda
     reflect : (ρ : Vec S k) → EnvBelow top ρ → (ρ ⊨ (∃̇ ψ)) ≡ Wit ψ ρ top
-    reflect ρ below = hProp♯≡ (closure ρ below) (reflect-bwd ρ)
+    reflect ρ below = Ω♯⁺≡ (closure ρ below) (reflect-bwd ρ)
 ```
 
 </div>

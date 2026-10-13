@@ -29,7 +29,7 @@ module L.Choice.NameComparison {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -782,11 +782,11 @@ module _ {n : ℕ} (e d : Fin n) (γ : Vec S n)
 ```
 
 <!--en-->
-**Proof** By extensionality inside the constructible universe, `extensionalL`{.Agda}, it suffices to show for every constructible `x`{.Agda} that membership in the entry at `d`{.Agda} equals membership in `# k`{.Agda}, and we then project the equation to the underlying sets. Both sides are null propositions, so `hProp♯≡`{.Agda} reduces this to two implications, `fwd`{.Agda} and `bwd`{.Agda}, assembled in `pt`{.Agda}.
+**Proof** By extensionality inside the constructible universe, `extensionalL`{.Agda}, it suffices to show for every constructible `x`{.Agda} that membership in the entry at `d`{.Agda} equals membership in `# k`{.Agda}, and we then project the equation to the underlying sets. Both sides are null propositions, so `Ω♯⁺≡`{.Agda} reduces this to two implications, `fwd`{.Agda} and `bwd`{.Agda}, assembled in `pt`{.Agda}.
 <!--zh-->
-**证明** 由可构造宇宙内部的外延性 `extensionalL`{.Agda}，只需对每个可构造的 `x`{.Agda} 证明属于 `d`{.Agda} 处条目与属于 `# k`{.Agda} 相等，再把等式投影到[底层]{.gloss}集合。两边都是零化命题，所以 `hProp♯≡`{.Agda} 把它化归为两个蕴含 `fwd`{.Agda} 与 `bwd`{.Agda}，它们在 `pt`{.Agda} 中合成。
+**证明** 由可构造宇宙内部的外延性 `extensionalL`{.Agda}，只需对每个可构造的 `x`{.Agda} 证明属于 `d`{.Agda} 处条目与属于 `# k`{.Agda} 相等，再把等式投影到[底层]{.gloss}集合。两边都是零化命题，所以 `Ω♯⁺≡`{.Agda} 把它化归为两个蕴含 `fwd`{.Agda} 与 `bwd`{.Agda}，它们在 `pt`{.Agda} 中合成。
 <!--ja-->
-**証明** 構成可能宇宙の内部での外延性 `extensionalL`{.Agda} により、各構成可能な `x`{.Agda} について、`d`{.Agda} の項目への所属と `# k`{.Agda} への所属が等しいことを示せば十分であり、その後で等式を基礎となる集合へ射影する。両辺は零化命題なので、`hProp♯≡`{.Agda} がこれを二つの含意 `fwd`{.Agda} と `bwd`{.Agda} に帰着させ、それらは `pt`{.Agda} で組み合わされる。
+**証明** 構成可能宇宙の内部での外延性 `extensionalL`{.Agda} により、各構成可能な `x`{.Agda} について、`d`{.Agda} の項目への所属と `# k`{.Agda} への所属が等しいことを示せば十分であり、その後で等式を基礎となる集合へ射影する。両辺は零化命題なので、`Ω♯⁺≡`{.Agda} がこれを二つの含意 `fwd`{.Agda} と `bwd`{.Agda} に帰着させ、それらは `pt`{.Agda} で組み合わされる。
 <!--/-->
 
 ```agda
@@ -838,16 +838,16 @@ For one value `y`{.Agda}, we transport the graph membership back along `qe`{.Agd
 ```
 
 <!--en-->
-The two implications give, by `hProp♯≡`{.Agda}, the equality of the two membership propositions at every constructible `x`{.Agda}.
+The two implications give, by `Ω♯⁺≡`{.Agda}, the equality of the two membership propositions at every constructible `x`{.Agda}.
 <!--zh-->
-这两个蕴含由 `hProp♯≡`{.Agda} 给出，对每个可构造的 `x`{.Agda}，两个成员关系命题相等。
+这两个蕴含由 `Ω♯⁺≡`{.Agda} 给出，对每个可构造的 `x`{.Agda}，两个成员关系命题相等。
 <!--ja-->
-この二つの含意から、`hProp♯≡`{.Agda} により、各構成可能な `x`{.Agda} について二つの帰属命題が等しいことが得られる。
+この二つの含意から、`Ω♯⁺≡`{.Agda} により、各構成可能な `x`{.Agda} について二つの帰属命題が等しいことが得られる。
 <!--/-->
 
 ```agda
     pt : (x : S) → (x ∈ˢ lookup d γ) ≡ (x ∈ˢ (# k , numL k))
-    pt x = hProp♯≡ (fwd x) (bwd x)
+    pt x = Ω♯⁺≡ (fwd x) (bwd x)
 ```
 
 <!--en-->

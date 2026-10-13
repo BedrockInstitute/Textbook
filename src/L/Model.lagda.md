@@ -28,7 +28,7 @@ module L.Model {ℓ : Level} where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; hProp♯; ⟨_⟩♯; Ω♯≡; hProp♯≡; ∣_∣♯; map♯; ∥∥♯→¬¬; extract )
+  using ( Ω♯; Ω♯⁺; ⟨_⟩♯; Ω♯≡; Ω♯⁺≡; ∣_∣♯; map♯; ∥∥♯→¬¬; extract )
 open import Base.InternalClassical using ( null→stable )
 open import Base.Resizing using ( Ω♯Resizing; lowerNull )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -73,7 +73,7 @@ The chapters on the constructible universe and this chapter read the same formul
 
 | Reading | Truth values | Tested at | Disjunction and existence | Used by |
 | --- | --- | --- | --- | --- |
-| sheaf reading | `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | sheaf existential | the chapters on the axioms |
+| sheaf reading | `Ω♯⁺ ℓ`{.Agda} | `ℓ`{.Agda} | sheaf existential | the chapters on the axioms |
 | stable reading | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | double negation [¬¬♯](Base.InternalClassical.html#¬¬♯){.Agda} | the theorems of this chapter |
 : The two readings of the constructible universe
 
@@ -85,7 +85,7 @@ The axiom chapters need the sheaf reading because its existence is strong: a she
 
 | 读法 | 真值 | 检验所在等级 | 析取与存在 | 使用者 |
 | --- | --- | --- | --- | --- |
-| 层读法 | `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | 层化存在量化 | 各公理章 |
+| 层读法 | `Ω♯⁺ ℓ`{.Agda} | `ℓ`{.Agda} | 层化存在量化 | 各公理章 |
 | 稳定读法 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | 双重否定 [¬¬♯](Base.InternalClassical.html#¬¬♯){.Agda} | 本章的定理 |
 : 可构造宇宙的两种读法
 
@@ -97,7 +97,7 @@ The axiom chapters need the sheaf reading because its existence is strong: a she
 
 | 読み方 | 真理値 | 検査のレベル | 選言と存在 | 使う側 |
 | --- | --- | --- | --- | --- |
-| 層の読み方 | `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | 層化存在量化 | 公理の各章 |
+| 層の読み方 | `Ω♯⁺ ℓ`{.Agda} | `ℓ`{.Agda} | 層化存在量化 | 公理の各章 |
 | 安定な読み方 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | 二重否定 [¬¬♯](Base.InternalClassical.html#¬¬♯){.Agda} | 本章の定理 |
 : 構成可能宇宙の二つの読み方
 
@@ -187,7 +187,7 @@ Extensionality in the stable reading is extensionality in the sheaf reading: a p
   private
     extensionalSt : St.Extensionality
     extensionalSt h = AB.extensionalL λ x →
-      hProp♯≡ (λ m → SV.∈→ (subst ⟨_⟩♯ (h x) (SV.∈← m))) (λ m → SV.∈→ (subst ⟨_⟩♯ (sym (h x)) (SV.∈← m)))
+      Ω♯⁺≡ (λ m → SV.∈→ (subst ⟨_⟩♯ (h x) (SV.∈← m))) (λ m → SV.∈→ (subst ⟨_⟩♯ (sym (h x)) (SV.∈← m)))
 ```
 
 <!--en-->
@@ -199,7 +199,7 @@ Extensionality in the stable reading is extensionality in the sheaf reading: a p
 <!--/-->
 
 ```agda
-  transferSetOf : (P : S → hProp♯ ℓ (ℓ-suc ℓ)) (Q : S → Ω♯ (ℓ-suc ℓ)) → isContr (Sh.SetOf P)
+  transferSetOf : (P : S → Ω♯⁺ ℓ) (Q : S → Ω♯ (ℓ-suc ℓ)) → isContr (Sh.SetOf P)
                 → ((x : S) → ⟨ P x ⟩♯ → ⟨ Q x ⟩♯)
                 → ((x : S) → ⟨ Q x ⟩♯ → (⟨ P x ⟩♯ → ⊥₀) → ⊥₀)
                 → isContr (St.SetOf Q)

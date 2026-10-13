@@ -30,7 +30,7 @@ module L.Choice.OrderTable {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯R
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( hProp♯; ⟨_⟩♯; hProp♯≡; ∣_∣♯; module Connectives; recΩ )
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.ZFModel
@@ -51,15 +51,15 @@ open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
 <!--en-->
 ## Sets of the constructible universe
 
-Everything here happens inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda}, and membership is read through it. The members of a stage, on the other hand, are plain sets of the hierarchy. The difference matters below, because a set that is meant to contain an order must be tested on elements of `S`{.Agda}, while the order compares plain members. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, whose connectives and quantifiers come from the module `Connectives`{.Agda}.
+Everything here happens inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda}, and membership is read through it. The members of a stage, on the other hand, are plain sets of the hierarchy. The difference matters below, because a set that is meant to contain an order must be tested on elements of `S`{.Agda}, while the order compares plain members. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose connectives and quantifiers come from the module `Connectives`{.Agda}.
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而[层]{.term-ref #stage}的元素则只是[层级]{.term-ref #hierarchy}中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而[层]{.term-ref #stage}的元素则只是[层级]{.term-ref #hierarchy}中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
-本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。一方、段階の要素は階層のふつうの集合である。この違いは以下で効いてくる。順序を含むべき集合は `S`{.Agda} の要素について検査しなければならないが、順序が比較するのはふつうの要素だからである。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の論理の中で推論する。その結合子と量化子はモジュール `Connectives`{.Agda} から来る。
+本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。一方、段階の要素は階層のふつうの集合である。この違いは以下で効いてくる。順序を含むべき集合は `S`{.Agda} の要素について検査しなければならないが、順序が比較するのはふつうの要素だからである。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その結合子と量化子はモジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
@@ -102,7 +102,7 @@ To represent the order of the stage `Lset α`{.Agda} by a set, we first need it 
 <!--/-->
 
 ```agda
-Ordering : (α : V♯) → IsOrd α → Mem (Lset α) → Mem (Lset α) → hProp♯ ℓ (ℓ-suc ℓ)
+Ordering : (α : V♯) → IsOrd α → Mem (Lset α) → Mem (Lset α) → Ω♯⁺ ℓ
 Ordering α oα a b = orderData α oα .fst a b
 ```
 
@@ -129,7 +129,7 @@ strict α oα a b h = h
 <!--/-->
 
 ```agda
-Related : V♯ → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
+Related : V♯ → V♯ → Ω♯⁺ ℓ
 Related α z = ∃̃[ oα ∶ IsOrd α ] (∃̃[ a ∶ Mem (Lset α) ] (∃̃[ b ∶ Mem (Lset α) ]
   (PathΩ z (pr (a .fst) (b .fst)) ∧̃ Ordering α oα a b)))
 ```
@@ -143,7 +143,7 @@ Related α z = ∃̃[ oα ∶ IsOrd α ] (∃̃[ a ∶ Mem (Lset α) ] (∃̃[ b
 <!--/-->
 
 ```agda
-Realizes : V♯ → S → hProp♯ ℓ (ℓ-suc ℓ)
+Realizes : V♯ → S → Ω♯⁺ ℓ
 Realizes α r = ∀̃[ z ∶ S ] (((z .fst ∈ r .fst) ⇒̃ Related α (z .fst))
                           ∧̃ (Related α (z .fst) ⇒̃ (z .fst ∈ r .fst)))
 ```
@@ -162,17 +162,17 @@ IsRel α r = ⟨ Realizes α r ⟩♯
 ```
 
 <!--en-->
-**Lemma** (`rel-path`{.Agda}) If `r`{.Agda} realizes the class, then at every element `z`{.Agda} the truth value of membership in `r`{.Agda} equals `Related α (z .fst)`{.Agda}. The two components of the realization proof are exactly the two implications that `hProp♯≡`{.Agda} asks for. This path is the rewriting principle used whenever membership in an arbitrary realizing set must be exchanged for the class.
+**Lemma** (`rel-path`{.Agda}) If `r`{.Agda} realizes the class, then at every element `z`{.Agda} the truth value of membership in `r`{.Agda} equals `Related α (z .fst)`{.Agda}. The two components of the realization proof are exactly the two implications that `Ω♯⁺≡`{.Agda} asks for. This path is the rewriting principle used whenever membership in an arbitrary realizing set must be exchanged for the class.
 <!--zh-->
-**引理** (`rel-path`{.Agda}) 若 `r`{.Agda} 实现这个类，则在每个元素 `z`{.Agda} 处，属于 `r`{.Agda} 的真值等于 `Related α (z .fst)`{.Agda}。实现证明的两个分量恰是 `hProp♯≡`{.Agda} 所要求的两个蕴涵。每当需要把对任意实现集合的成员关系换成该类时，就用这条路径来改写。
+**引理** (`rel-path`{.Agda}) 若 `r`{.Agda} 实现这个类，则在每个元素 `z`{.Agda} 处，属于 `r`{.Agda} 的真值等于 `Related α (z .fst)`{.Agda}。实现证明的两个分量恰是 `Ω♯⁺≡`{.Agda} 所要求的两个蕴涵。每当需要把对任意实现集合的成员关系换成该类时，就用这条路径来改写。
 <!--ja-->
-**補題** (`rel-path`{.Agda}) `r`{.Agda} がこのクラスを実現するなら、各要素 `z`{.Agda} で、`r`{.Agda} への所属の真理値は `Related α (z .fst)`{.Agda} に等しい。実現の証明の二つの成分は、`hProp♯≡`{.Agda} が求める二つの含意にほかならない。任意の実現集合への所属をクラスに置き換えたいときは、この経路で書き換える。
+**補題** (`rel-path`{.Agda}) `r`{.Agda} がこのクラスを実現するなら、各要素 `z`{.Agda} で、`r`{.Agda} への所属の真理値は `Related α (z .fst)`{.Agda} に等しい。実現の証明の二つの成分は、`Ω♯⁺≡`{.Agda} が求める二つの含意にほかならない。任意の実現集合への所属をクラスに置き換えたいときは、この経路で書き換える。
 <!--/-->
 
 ```agda
 rel-path : (α : V♯) (r : S) → IsRel α r
          → (z : S) → (z .fst ∈ r .fst) ≡ Related α (z .fst)
-rel-path α r p z = hProp♯≡ (p z .fst) (p z .snd)
+rel-path α r p z = Ω♯⁺≡ (p z .fst) (p z .snd)
 ```
 
 <!--en-->
@@ -198,7 +198,7 @@ rel-unique α r r' p q = extensionalL
 <!--/-->
 
 ```agda
-related-elim : (α z : V♯) (G : hProp♯ ℓ (ℓ-suc ℓ))
+related-elim : (α z : V♯) (G : Ω♯⁺ ℓ)
              → ((o : IsOrd α) (a b : Mem (Lset α))
                 → z ≡ pr (a .fst) (b .fst) → ⟨ Ordering α o a b ⟩♯ → ⟨ G ⟩♯)
              → ⟨ Related α z ⟩♯ → ⟨ G ⟩♯

@@ -29,7 +29,7 @@ module L.Constructible {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; nullΠ; null∧; hProp♯; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯
+  using ( isNull; nullΠ; null∧; Ω♯⁺; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯
         ; isSheaf; glueSheaf; glueSheaf-β; sepSheaf )
 open import FOL.ZFStructure
   using ( ZFStructure; sheafTruth; sheafUniform; stableTruth; stableUniform; module TruthView; _↾_ )
@@ -687,7 +687,7 @@ Satisfaction in the stable reading comes from the absoluteness machinery of the 
 <!--/-->
 
 ```agda
-𝒮ʟ : ZFStructure (ℓ-suc ℓ) (hProp♯ ℓ (ℓ-suc ℓ))
+𝒮ʟ : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
 𝒮ʟ = 𝒮ᵥ ↾ isL
 ```
 

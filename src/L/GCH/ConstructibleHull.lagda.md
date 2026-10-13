@@ -36,7 +36,7 @@ module L.GCH.ConstructibleHull {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; hProp♯; ⟨_⟩♯; hProp♯≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull )
 open import Base.InternalClassical using ( byCasesˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -337,15 +337,15 @@ The element is the one named by the index. It belongs to `x`{.Agda} by `member x
 <!--en-->
 ### The membership relation of `M`{.Agda} as a set
 
-The formula describing the collapse needs the relation of membership inside `M`{.Agda} as a constant, so that relation must itself be an element of `L`. The module `Relation`{.Agda}, from the chapter on coded injections, carves a set of ordered pairs out of a bound built from `Mʟ`{.Agda}, given three pieces of data: a formula with three free variables, a predicate on pairs with truth values in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, and the adequacy of the formula for the predicate in both directions. Here the formula says that its first coordinate and its second coordinate belong to `M`{.Agda}, and that the first belongs to the second. The predicate says the same in the hierarchy, using the conjunction of null propositions. The formula and the predicate agree literally, so both adequacy proofs are the identity. Separation for a formula of arbitrary complexity is used inside `Relation`{.Agda}, and with it the description principle.
+The formula describing the collapse needs the relation of membership inside `M`{.Agda} as a constant, so that relation must itself be an element of `L`. The module `Relation`{.Agda}, from the chapter on coded injections, carves a set of ordered pairs out of a bound built from `Mʟ`{.Agda}, given three pieces of data: a formula with three free variables, a predicate on pairs with truth values in `Ω♯⁺ ℓ`{.Agda}, and the adequacy of the formula for the predicate in both directions. Here the formula says that its first coordinate and its second coordinate belong to `M`{.Agda}, and that the first belongs to the second. The predicate says the same in the hierarchy, using the conjunction of null propositions. The formula and the predicate agree literally, so both adequacy proofs are the identity. Separation for a formula of arbitrary complexity is used inside `Relation`{.Agda}, and with it the description principle.
 <!--zh-->
 ### `M`{.Agda} 的成员关系作为集合
 
-描述塌缩的公式需要把 `M`{.Agda} 内部的成员关系取作常元，所以这个关系本身必须是 `L` 的元素。模块 `Relation`{.Agda} 来自讲编码单射的那一章，它给定三项数据，就从一个由 `Mʟ`{.Agda} 构成的界中分离出一个有序对的集合：一条含三个自由变元的公式、一个作用于有序对且取值在 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的谓词，以及公式对该谓词的双向充分性。这里的公式说它的第一坐标与第二坐标都属于 `M`{.Agda}，并且第一个属于第二个。谓词在层级中说同样的话，用的是零化命题的合取。公式与谓词在字面上一致，所以两个充分性证明都是恒等。`Relation`{.Agda} 内部用到对任意复杂度公式的分离，因而用到描述原理。
+描述塌缩的公式需要把 `M`{.Agda} 内部的成员关系取作常元，所以这个关系本身必须是 `L` 的元素。模块 `Relation`{.Agda} 来自讲编码单射的那一章，它给定三项数据，就从一个由 `Mʟ`{.Agda} 构成的界中分离出一个有序对的集合：一条含三个自由变元的公式、一个作用于有序对且取值在 `Ω♯⁺ ℓ`{.Agda} 中的谓词，以及公式对该谓词的双向充分性。这里的公式说它的第一坐标与第二坐标都属于 `M`{.Agda}，并且第一个属于第二个。谓词在层级中说同样的话，用的是零化命题的合取。公式与谓词在字面上一致，所以两个充分性证明都是恒等。`Relation`{.Agda} 内部用到对任意复杂度公式的分离，因而用到描述原理。
 <!--ja-->
 ### `M`{.Agda} の所属関係を集合として表す
 
-崩壊を記述する論理式は、`M`{.Agda} の内部の所属関係を定数として必要とするので、この関係そのものが `L` の要素でなければならない。モジュール `Relation`{.Agda} は符号化された単射の章から来て、三つのデータが与えられると、`Mʟ`{.Agda} から作った上界から順序対の集合を切り出す。三つのデータとは、自由変数を三つもつ論理式、順序対についての述語で真理値が `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} にあるもの、そして論理式の述語に対する両方向の妥当性である。ここでは論理式は、第一座標と第二座標がともに `M`{.Agda} に属し、第一が第二に属することを述べる。述語は同じことを階層で、零化命題の連言を使って述べる。論理式と述語は文字どおり一致するので、二つの妥当性の証明はどちらも恒等である。`Relation`{.Agda} の内部では任意の複雑さの論理式に対する分出が使われ、したがって記述原理が使われる。
+崩壊を記述する論理式は、`M`{.Agda} の内部の所属関係を定数として必要とするので、この関係そのものが `L` の要素でなければならない。モジュール `Relation`{.Agda} は符号化された単射の章から来て、三つのデータが与えられると、`Mʟ`{.Agda} から作った上界から順序対の集合を切り出す。三つのデータとは、自由変数を三つもつ論理式、順序対についての述語で真理値が `Ω♯⁺ ℓ`{.Agda} にあるもの、そして論理式の述語に対する両方向の妥当性である。ここでは論理式は、第一座標と第二座標がともに `M`{.Agda} に属し、第一が第二に属することを述べる。述語は同じことを階層で、零化命題の連言を使って述べる。論理式と述語は文字どおり一致するので、二つの妥当性の証明はどちらも恒等である。`Relation`{.Agda} の内部では任意の複雑さの論理式に対する分出が使われ、したがって記述原理が使われる。
 <!--/-->
 
 ```agda
@@ -523,17 +523,17 @@ A correct table that is complete at `x`{.Agda} has the collapse `π x`{.Agda} as
 ```
 
 <!--en-->
-Fix `x`{.Agda} with the induction hypothesis `IH`{.Agda} for its members, a proof `xL`{.Agda} that `x`{.Agda} is constructible, the membership `x∈M`{.Agda}, and a set `v`{.Agda} for which `cmp`{.Agda} says that `F`{.Agda} is complete at `x`{.Agda} and `val`{.Agda} says that `v`{.Agda} is the value there. Two sets of the hierarchy with the same members are equal, so `extensionalV`{.Agda} reduces the goal to showing, for every `w`{.Agda}, that `w`{.Agda} belongs to `v`{.Agda} exactly when it belongs to `π x`{.Agda}. The goal is an equation between truth values, and it is proved from the two implications `fwd`{.Agda} and `bwd`{.Agda} by `hProp♯≡`{.Agda}.
+Fix `x`{.Agda} with the induction hypothesis `IH`{.Agda} for its members, a proof `xL`{.Agda} that `x`{.Agda} is constructible, the membership `x∈M`{.Agda}, and a set `v`{.Agda} for which `cmp`{.Agda} says that `F`{.Agda} is complete at `x`{.Agda} and `val`{.Agda} says that `v`{.Agda} is the value there. Two sets of the hierarchy with the same members are equal, so `extensionalV`{.Agda} reduces the goal to showing, for every `w`{.Agda}, that `w`{.Agda} belongs to `v`{.Agda} exactly when it belongs to `π x`{.Agda}. The goal is an equation between truth values, and it is proved from the two implications `fwd`{.Agda} and `bwd`{.Agda} by `Ω♯⁺≡`{.Agda}.
 <!--zh-->
-固定 `x`{.Agda}，以及它的成员的归纳假设 `IH`{.Agda}、可构造性证明 `xL`{.Agda}、成员关系 `x∈M`{.Agda}，还有集合 `v`{.Agda}，其中 `cmp`{.Agda} 说 `F`{.Agda} 在 `x`{.Agda} 处完整，`val`{.Agda} 说 `v`{.Agda} 是那里的取值。层级中成员相同的两个集合相等，所以 `extensionalV`{.Agda} 把目标化为：对每个 `w`{.Agda}，证明 `w`{.Agda} 属于 `v`{.Agda} 当且仅当它属于 `π x`{.Agda}。目标是两个真值之间的等式，由 `hProp♯≡`{.Agda} 从两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda} 得出。
+固定 `x`{.Agda}，以及它的成员的归纳假设 `IH`{.Agda}、可构造性证明 `xL`{.Agda}、成员关系 `x∈M`{.Agda}，还有集合 `v`{.Agda}，其中 `cmp`{.Agda} 说 `F`{.Agda} 在 `x`{.Agda} 处完整，`val`{.Agda} 说 `v`{.Agda} 是那里的取值。层级中成员相同的两个集合相等，所以 `extensionalV`{.Agda} 把目标化为：对每个 `w`{.Agda}，证明 `w`{.Agda} 属于 `v`{.Agda} 当且仅当它属于 `π x`{.Agda}。目标是两个真值之间的等式，由 `Ω♯⁺≡`{.Agda} 从两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda} 得出。
 <!--ja-->
-`x`{.Agda} を、その要素についての帰納法の仮定 `IH`{.Agda}、構成可能性の証明 `xL`{.Agda}、所属 `x∈M`{.Agda}、そして集合 `v`{.Agda} とともに固定する。`cmp`{.Agda} は `F`{.Agda} が `x`{.Agda} で完全であることを述べ、`val`{.Agda} は `v`{.Agda} がそこでの値であることを述べる。階層で要素が同じ二つの集合は等しいので、`extensionalV`{.Agda} により、目標は、すべての `w`{.Agda} について `w`{.Agda} が `v`{.Agda} に属することと `π x`{.Agda} に属することが同値であることを示す問題に帰着する。目標は二つの真理値の間の等式であり、`hProp♯≡`{.Agda} によって二つの含意 `fwd`{.Agda} と `bwd`{.Agda} から得られる。
+`x`{.Agda} を、その要素についての帰納法の仮定 `IH`{.Agda}、構成可能性の証明 `xL`{.Agda}、所属 `x∈M`{.Agda}、そして集合 `v`{.Agda} とともに固定する。`cmp`{.Agda} は `F`{.Agda} が `x`{.Agda} で完全であることを述べ、`val`{.Agda} は `v`{.Agda} がそこでの値であることを述べる。階層で要素が同じ二つの集合は等しいので、`extensionalV`{.Agda} により、目標は、すべての `w`{.Agda} について `w`{.Agda} が `v`{.Agda} に属することと `π x`{.Agda} に属することが同値であることを示す問題に帰着する。目標は二つの真理値の間の等式であり、`Ω♯⁺≡`{.Agda} によって二つの含意 `fwd`{.Agda} と `bwd`{.Agda} から得られる。
 <!--/-->
 
 ```agda
     go : (x : S) → ((y : S) → y ∈ᵗ x → ⟨ Pv F y ⟩) → ⟨ Pv F x ⟩
     go x IH xL x∈M v cmp val =
-      extensionalV {a = v .fst} {b = C.π x} (λ w → hProp♯≡ (fwd w) (bwd w))
+      extensionalV {a = v .fst} {b = C.π x} (λ w → Ω♯⁺≡ (fwd w) (bwd w))
 ```
 
 <!--en-->
@@ -881,11 +881,11 @@ The first part is the proposition `isL (π q)`{.Agda}, and the second part is th
 ```
 
 <!--en-->
-Constructibility is null by `nullIsL`{.Agda}. Satisfaction of a formula is a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, and its second component is the proof of nullness, which is applied under the hypothesis `mq'`{.Agda}. The last line passes the fixed hypotheses to the function `f`{.Agda}.
+Constructibility is null by `nullIsL`{.Agda}. Satisfaction of a formula is a truth value of `Ω♯⁺ ℓ`{.Agda}, and its second component is the proof of nullness, which is applied under the hypothesis `mq'`{.Agda}. The last line passes the fixed hypotheses to the function `f`{.Agda}.
 <!--zh-->
-可构造性是零化命题，由 `nullIsL`{.Agda} 得出。公式的满足关系是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值，其第二分量就是零化性的证明，它在假设 `mq'`{.Agda} 之下使用。最后一行把固定的假设交给函数 `f`{.Agda}。
+可构造性是零化命题，由 `nullIsL`{.Agda} 得出。公式的满足关系是 `Ω♯⁺ ℓ`{.Agda} 的真值，其第二分量就是零化性的证明，它在假设 `mq'`{.Agda} 之下使用。最后一行把固定的假设交给函数 `f`{.Agda}。
 <!--ja-->
-構成可能性は `nullIsL`{.Agda} により零化命題である。論理式の充足は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値であり、その第二成分が零化性の証明で、仮定 `mq'`{.Agda} の下で使われる。最後の行は、固定した仮定を関数 `f`{.Agda} に渡す。
+構成可能性は `nullIsL`{.Agda} により零化命題である。論理式の充足は `Ω♯⁺ ℓ`{.Agda} の真理値であり、その第二成分が零化性の証明で、仮定 `mq'`{.Agda} の下で使われる。最後の行は、固定した仮定を関数 `f`{.Agda} に渡す。
 <!--/-->
 
 ```agda
@@ -1384,7 +1384,7 @@ Replacement, through the module `Of`{.Agda} of the chapter on recursions, collec
 
 ```agda
       val≡π : Vq.table .fst ≡ C.π q
-      val≡π = extensionalV {a = Vq.table .fst} {b = C.π q} (λ w → hProp♯≡ (fwd w) (bwd w))
+      val≡π = extensionalV {a = Vq.table .fst} {b = C.π q} (λ w → Ω♯⁺≡ (fwd w) (bwd w))
         where
 ```
 
@@ -2367,7 +2367,7 @@ If `z`{.Agda} is searched from `hullStep n`{.Agda}, there are a formula `ψ`{.Ag
 
 ```agda
     hullL-spec : hullL .fst ≡ Hull
-    hullL-spec = extensionalV {a = hullL .fst} {b = Hull} (λ z → hProp♯≡ (fwd z) (bwd z))
+    hullL-spec = extensionalV {a = hullL .fst} {b = Hull} (λ z → Ω♯⁺≡ (fwd z) (bwd z))
       where
 ```
 
@@ -4240,7 +4240,7 @@ The formula has to hold of every least witness. Let `Z`{.Agda} be a constructibl
 <!--/-->
 
 ```agda
-      P : SL → hProp♯ ℓ (ℓ-suc ℓ)
+      P : SL → Ω♯⁺ ℓ
       P a = (a ∷ vs) ⊨₀ χ
 ```
 
@@ -4764,7 +4764,7 @@ The submodule `AtCode`{.Agda} decodes the key. It fixes a formula `χ`{.Agda} wi
 
 ```agda
         module AtCode (χ : Formula (⊥* {ℓ}) (suc n)) (qs : s .fst ≡ (keyOf (suc n) χ) .fst) where
-          P : SL → hProp♯ ℓ (ℓ-suc ℓ)
+          P : SL → Ω♯⁺ ℓ
           P b = (b ∷ vs) ⊨₀ χ
 ```
 
@@ -5296,7 +5296,7 @@ Conversely, if `bodyF`{.Agda} holds, then `bodyF-out`{.Agda} gives `Body Z w`{.A
 
 ```agda
       Φ-only : (Z Z' : CS.S) → ⟨ (Z' ∷ Z ∷ []) ⊨ ΦFo ⟩♯ → Z' ≡ Φ Z
-      Φ-only Z Z' h = extensionalL (λ v → hProp♯≡ (fwd v) (bwd v))
+      Φ-only Z Z' h = extensionalL (λ v → Ω♯⁺≡ (fwd v) (bwd v))
         where
 ```
 

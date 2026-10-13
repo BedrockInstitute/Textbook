@@ -28,7 +28,7 @@ module L.Coding.SubformulaClosure {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) whe
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( hProp♯; ⟨_⟩♯; ∥_∥♯[_]; module Connectives; recΩ )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
@@ -199,7 +199,7 @@ Inside a private block we write `C`{.Agda} for the underlying set of `D`{.Agda},
 ```agda
       viaKey : (k : ℕ) (c : S) (ar p : V♯)
              → c .fst ∈ᵗ C → c .fst ≡ pr ar (pr (# k) p)
-             → (Q : hProp♯ ℓ (ℓ-suc ℓ))
+             → (Q : Ω♯⁺ ℓ)
              → (Concl f h C k ar p → ⟨ Q ⟩♯) → ⟨ Q ⟩♯
 ```
 

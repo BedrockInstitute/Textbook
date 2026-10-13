@@ -42,7 +42,7 @@ module L.GCH.OrderType {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resiz
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( isNull; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import Base.InternalClassical using ( byCasesˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -1026,17 +1026,17 @@ The statement is null: if it holds under every proof of an irrefutable propositi
 ```
 
 <!--en-->
-For the induction step, let `IH`{.Agda} be the statement for all predecessors of `a`{.Agda} and let `v`{.Agda} be a value recorded for `up a`{.Agda}. Two sets with the same members are equal, by `extensionalV`{.Agda}, so it suffices to compare membership of an arbitrary `w`{.Agda}, and `hProp♯≡`{.Agda} turns the two implications into an equality of truth values. The correctness of `F`{.Agda} at the recorded pair gives the two ingredients `cmp`{.Agda} and `val`{.Agda}: completeness at `up a`{.Agda} and the value condition for `v`{.Agda}.
+For the induction step, let `IH`{.Agda} be the statement for all predecessors of `a`{.Agda} and let `v`{.Agda} be a value recorded for `up a`{.Agda}. Two sets with the same members are equal, by `extensionalV`{.Agda}, so it suffices to compare membership of an arbitrary `w`{.Agda}, and `Ω♯⁺≡`{.Agda} turns the two implications into an equality of truth values. The correctness of `F`{.Agda} at the recorded pair gives the two ingredients `cmp`{.Agda} and `val`{.Agda}: completeness at `up a`{.Agda} and the value condition for `v`{.Agda}.
 <!--zh-->
-对归纳步，设 `IH`{.Agda} 是对 `a`{.Agda} 的全体前驱的陈述，设 `v`{.Agda} 是为 `up a`{.Agda} 记录的取值。成员相同的两个集合相等，这是 `extensionalV`{.Agda}，所以只需比较任意 `w`{.Agda} 的成员关系，再由 `hProp♯≡`{.Agda} 把两个蕴涵变成真值的相等。表 `F`{.Agda} 在所记录的有序对处的正确性给出两个要素 `cmp`{.Agda} 与 `val`{.Agda}：`up a`{.Agda} 处的完整性，以及 `v`{.Agda} 的取值条件。
+对归纳步，设 `IH`{.Agda} 是对 `a`{.Agda} 的全体前驱的陈述，设 `v`{.Agda} 是为 `up a`{.Agda} 记录的取值。成员相同的两个集合相等，这是 `extensionalV`{.Agda}，所以只需比较任意 `w`{.Agda} 的成员关系，再由 `Ω♯⁺≡`{.Agda} 把两个蕴涵变成真值的相等。表 `F`{.Agda} 在所记录的有序对处的正确性给出两个要素 `cmp`{.Agda} 与 `val`{.Agda}：`up a`{.Agda} 处的完整性，以及 `v`{.Agda} 的取值条件。
 <!--ja-->
-帰納段階では、`IH`{.Agda} を `a`{.Agda} のすべての前者についての主張とし、`v`{.Agda} を `up a`{.Agda} について記録された値とする。要素が同じ二つの集合は `extensionalV`{.Agda} により等しいので、任意の `w`{.Agda} の帰属を比べれば十分であり、`hProp♯≡`{.Agda} が二つの含意を真理値の等式にする。記録された対での `F`{.Agda} の正しさが二つの材料 `cmp`{.Agda} と `val`{.Agda}、すなわち `up a`{.Agda} での完全性と `v`{.Agda} の値の条件を与える。
+帰納段階では、`IH`{.Agda} を `a`{.Agda} のすべての前者についての主張とし、`v`{.Agda} を `up a`{.Agda} について記録された値とする。要素が同じ二つの集合は `extensionalV`{.Agda} により等しいので、任意の `w`{.Agda} の帰属を比べれば十分であり、`Ω♯⁺≡`{.Agda} が二つの含意を真理値の等式にする。記録された対での `F`{.Agda} の正しさが二つの材料 `cmp`{.Agda} と `val`{.Agda}、すなわち `up a`{.Agda} での完全性と `v`{.Agda} の値の条件を与える。
 <!--/-->
 
 ```agda
       go : (a : Dom) → ((b : Dom) → b ≺ a → (v : S) → Holds F (up b) v → v .fst ≡ col b)
          → (v : S) → Holds F (up a) v → v .fst ≡ col a
-      go a IH v hv = extensionalV {a = v .fst} {b = col a} (λ w → hProp♯≡ (fwd w) (bwd w))
+      go a IH v hv = extensionalV {a = v .fst} {b = col a} (λ w → Ω♯⁺≡ (fwd w) (bwd w))
         where
 ```
 

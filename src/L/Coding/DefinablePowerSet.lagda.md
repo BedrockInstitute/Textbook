@@ -30,7 +30,7 @@ module L.Coding.DefinablePowerSet {ℓ : Level} (ds : Description ℓ) (Ω♯r :
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; bind♯; module Connectives; recΩ )
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
@@ -1015,15 +1015,15 @@ module _ (A : S) where
 ```
 
 <!--en-->
-**Proof** Both sides are truth values, so `hProp♯≡`{.Agda} leaves an implication each way, `out`{.Agda} and `inn`{.Agda}.
+**Proof** Both sides are truth values, so `Ω♯⁺≡`{.Agda} leaves an implication each way, `out`{.Agda} and `inn`{.Agda}.
 <!--zh-->
-**证明** 两边都是真值，所以 `hProp♯≡`{.Agda} 留下两个方向上的蕴含 `out`{.Agda} 与 `inn`{.Agda}。
+**证明** 两边都是真值，所以 `Ω♯⁺≡`{.Agda} 留下两个方向上的蕴含 `out`{.Agda} 与 `inn`{.Agda}。
 <!--ja-->
-**証明** 両辺は真理値なので、`hProp♯≡`{.Agda} は各向きの含意 `out`{.Agda} と `inn`{.Agda} を残す。
+**証明** 両辺は真理値なので、`Ω♯⁺≡`{.Agda} は各向きの含意 `out`{.Agda} と `inn`{.Agda} を残す。
 <!--/-->
 
 ```agda
-    defined-membership ψ y = hProp♯≡ out inn
+    defined-membership ψ y = Ω♯⁺≡ out inn
       where
 ```
 
@@ -1655,15 +1655,15 @@ DefAt-stage : (β : V♯) (oβ : IsOrd β) → ∀ {n} (u w : Fin n) (γ : Vec S
 ```
 
 <!--en-->
-**Proof** Both sides are truth values, so `hProp♯≡`{.Agda} asks for an implication each way. The direction from satisfaction to the equation is `DefAt-out`{.Agda}, with `𝒟ₒ→isL`{.Agda} as the condition `DefOK`{.Agda}, and the converse is `DefAt-in`{.Agda}.
+**Proof** Both sides are truth values, so `Ω♯⁺≡`{.Agda} asks for an implication each way. The direction from satisfaction to the equation is `DefAt-out`{.Agda}, with `𝒟ₒ→isL`{.Agda} as the condition `DefOK`{.Agda}, and the converse is `DefAt-in`{.Agda}.
 <!--zh-->
-**证明** 两边都是真值，所以 `hProp♯≡`{.Agda} 要求两个方向上的蕴含。从满足到等式的方向是 `DefAt-out`{.Agda}，其中 `𝒟ₒ→isL`{.Agda} 充当条件 `DefOK`{.Agda}；反方向是 `DefAt-in`{.Agda}。
+**证明** 两边都是真值，所以 `Ω♯⁺≡`{.Agda} 要求两个方向上的蕴含。从满足到等式的方向是 `DefAt-out`{.Agda}，其中 `𝒟ₒ→isL`{.Agda} 充当条件 `DefOK`{.Agda}；反方向是 `DefAt-in`{.Agda}。
 <!--ja-->
-**証明** 両辺は真理値なので、`hProp♯≡`{.Agda} は各向きの含意を要求する。充足から等式への向きは `DefAt-out`{.Agda} であり、条件 `DefOK`{.Agda} には `𝒟ₒ→isL`{.Agda} を用いる。逆向きは `DefAt-in`{.Agda} である。
+**証明** 両辺は真理値なので、`Ω♯⁺≡`{.Agda} は各向きの含意を要求する。充足から等式への向きは `DefAt-out`{.Agda} であり、条件 `DefOK`{.Agda} には `𝒟ₒ→isL`{.Agda} を用いる。逆向きは `DefAt-in`{.Agda} である。
 <!--/-->
 
 ```agda
-DefAt-stage β oβ u w γ qw = hProp♯≡
+DefAt-stage β oβ u w γ qw = Ω♯⁺≡
   (DefAt-out (LsetS β oβ) u w γ (𝒟ₒ→isL β oβ) qw)
   (DefAt-in (LsetS β oβ) u w γ qw)
 ```

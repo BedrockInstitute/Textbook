@@ -30,7 +30,7 @@ module L.Hierarchy {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; hProp♯; ⟨_⟩♯; hProp♯≡; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; recΩ
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; recΩ
         ; module Connectives; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
@@ -52,15 +52,15 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2 )
 <!--en-->
 ## Sets of the constructible universe
 
-Everything in this chapter takes place inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
+Everything in this chapter takes place inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
-本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
+本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
@@ -107,7 +107,7 @@ The recursion that builds the hierarchy records its values in a table: a constru
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Table (Entry : V♯ → S → hProp♯ ℓ (ℓ-suc ℓ)) where
+module Table (Entry : V♯ → S → Ω♯⁺ ℓ) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -174,7 +174,7 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 <!--/-->
 
 ```agda
-  Recorded : V♯ → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
+  Recorded : V♯ → V♯ → Ω♯⁺ ℓ
   Recorded B z = ∃̃[ c ∶ S ] ((c .fst ∈ B)
     ∧̃ (∃̃[ r ∶ S ] (PathΩ z (pr (c .fst) (r .fst)) ∧̃ Entry (c .fst) r)))
 ```
@@ -188,7 +188,7 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 <!--/-->
 
 ```agda
-  TableSpec : V♯ → S → hProp♯ ℓ (ℓ-suc ℓ)
+  TableSpec : V♯ → S → Ω♯⁺ ℓ
   TableSpec B h = ∀̃[ z ∶ S ] (((z .fst ∈ h .fst) ⇒̃ Recorded B (z .fst))
                             ∧̃ (Recorded B (z .fst) ⇒̃ (z .fst ∈ h .fst)))
 ```
@@ -215,7 +215,7 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 <!--/-->
 
 ```agda
-  recorded-elim : (B z : V♯) (G : hProp♯ ℓ (ℓ-suc ℓ))
+  recorded-elim : (B z : V♯) (G : Ω♯⁺ ℓ)
                 → ((c r : S) → c .fst ∈ᵗ B → z ≡ pr (c .fst) (r .fst)
                    → ⟨ Entry (c .fst) r ⟩♯ → ⟨ G ⟩♯)
                 → ⟨ Recorded B z ⟩♯ → ⟨ G ⟩♯
@@ -248,16 +248,16 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 ```
 
 <!--en-->
-**Proof** By extensionality of `L`, `extensionalL`{.Agda}, it suffices to show that the two tables have the same members. For each constructible `z`{.Agda}, membership in either table is equivalent to `Recorded B z`{.Agda}, and `hProp♯≡`{.Agda} turns the two implications into an equality of truth values.
+**Proof** By extensionality of `L`, `extensionalL`{.Agda}, it suffices to show that the two tables have the same members. For each constructible `z`{.Agda}, membership in either table is equivalent to `Recorded B z`{.Agda}, and `Ω♯⁺≡`{.Agda} turns the two implications into an equality of truth values.
 <!--zh-->
-**证明** 由 `L` 的外延性 `extensionalL`{.Agda}，只需证明两个表有相同的元素。对每个可构造集合 `z`{.Agda}，属于任一表都等价于 `Recorded B z`{.Agda}，而 `hProp♯≡`{.Agda} 把这两个蕴涵变成真值的相等。
+**证明** 由 `L` 的外延性 `extensionalL`{.Agda}，只需证明两个表有相同的元素。对每个可构造集合 `z`{.Agda}，属于任一表都等价于 `Recorded B z`{.Agda}，而 `Ω♯⁺≡`{.Agda} 把这两个蕴涵变成真值的相等。
 <!--ja-->
-**証明** `L` の外延性 `extensionalL`{.Agda} により、二つの表が同じ要素をもつことを示せば十分である。各構成可能集合 `z`{.Agda} について、どちらの表に属することも `Recorded B z`{.Agda} と同値であり、`hProp♯≡`{.Agda} が二つの含意を真理値の等しさに変える。
+**証明** `L` の外延性 `extensionalL`{.Agda} により、二つの表が同じ要素をもつことを示せば十分である。各構成可能集合 `z`{.Agda} について、どちらの表に属することも `Recorded B z`{.Agda} と同値であり、`Ω♯⁺≡`{.Agda} が二つの含意を真理値の等しさに変える。
 <!--/-->
 
 ```agda
   table-unique B h h' p q = extensionalL λ z →
-    hProp♯≡ (λ m → q z .snd (p z .fst m)) (λ m → p z .snd (q z .fst m))
+    Ω♯⁺≡ (λ m → q z .snd (p z .fst m)) (λ m → p z .snd (q z .fst m))
 ```
 
 <!--en-->
@@ -1545,7 +1545,7 @@ The table construction applies to the hierarchy when `Entry c r`{.Agda} says tha
 <!--/-->
 
 ```agda
-IsLset : V♯ → S → hProp♯ ℓ (ℓ-suc ℓ)
+IsLset : V♯ → S → Ω♯⁺ ℓ
 IsLset c z = PathΩ (z .fst) (Lset c)
 
 private module LT = Table IsLset

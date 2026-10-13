@@ -29,7 +29,7 @@ module V.Collapse {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; hProp♯≡ )
+  using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; Ω♯⁺≡ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; sep; trunc; _∈_; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
@@ -649,16 +649,16 @@ It is null by the same argument as `nullP`{.Agda}: the separation constructor `s
 ```
 
 <!--en-->
-The induction step assumes `π m ≡ m`{.Agda} for the members `m`{.Agda} of `y`{.Agda} that lie in `Y`{.Agda}. To prove `π y ≡ y`{.Agda}, we compare the two sets through the extensionality principle `extensionalV`{.Agda} of the hierarchy: it suffices to show that, for every `x`{.Agda}, the truth values of `x ∈ π y`{.Agda} and `x ∈ y`{.Agda} are equal. By `hProp♯≡`{.Agda} two null propositions are equal as soon as each implies the other, and the two implications are `to`{.Agda} and `from`{.Agda}.
+The induction step assumes `π m ≡ m`{.Agda} for the members `m`{.Agda} of `y`{.Agda} that lie in `Y`{.Agda}. To prove `π y ≡ y`{.Agda}, we compare the two sets through the extensionality principle `extensionalV`{.Agda} of the hierarchy: it suffices to show that, for every `x`{.Agda}, the truth values of `x ∈ π y`{.Agda} and `x ∈ y`{.Agda} are equal. By `Ω♯⁺≡`{.Agda} two null propositions are equal as soon as each implies the other, and the two implications are `to`{.Agda} and `from`{.Agda}.
 <!--zh-->
-归纳步假设对 `y`{.Agda} 的属于 `Y`{.Agda} 的元素 `m`{.Agda} 有 `π m ≡ m`{.Agda}。要证明 `π y ≡ y`{.Agda}，我们通过[层级]{.term-ref #hierarchy}自身的外延性原理 `extensionalV`{.Agda} 比较这两个集合：只需证明对每个 `x`{.Agda}，`x ∈ π y`{.Agda} 与 `x ∈ y`{.Agda} 的真值相等。由 `hProp♯≡`{.Agda}，两个零化命题只要互相蕴涵就相等，这两个蕴涵就是 `to`{.Agda} 与 `from`{.Agda}。
+归纳步假设对 `y`{.Agda} 的属于 `Y`{.Agda} 的元素 `m`{.Agda} 有 `π m ≡ m`{.Agda}。要证明 `π y ≡ y`{.Agda}，我们通过[层级]{.term-ref #hierarchy}自身的外延性原理 `extensionalV`{.Agda} 比较这两个集合：只需证明对每个 `x`{.Agda}，`x ∈ π y`{.Agda} 与 `x ∈ y`{.Agda} 的真值相等。由 `Ω♯⁺≡`{.Agda}，两个零化命题只要互相蕴涵就相等，这两个蕴涵就是 `to`{.Agda} 与 `from`{.Agda}。
 <!--ja-->
-帰納段階は、`y`{.Agda} の要素 `m`{.Agda} で `Y`{.Agda} に属するものについて `π m ≡ m`{.Agda} を仮定する。`π y ≡ y`{.Agda} を示すために、[階層]{.term-ref #hierarchy}自身の外延性の原理 `extensionalV`{.Agda} で二つの集合を比べる。すべての `x`{.Agda} について `x ∈ π y`{.Agda} と `x ∈ y`{.Agda} の真理値が等しいことを示せば十分である。`hProp♯≡`{.Agda} により、二つの零化命題は互いに含意し合えば等しく、その二つの含意が `to`{.Agda} と `from`{.Agda} である。
+帰納段階は、`y`{.Agda} の要素 `m`{.Agda} で `Y`{.Agda} に属するものについて `π m ≡ m`{.Agda} を仮定する。`π y ≡ y`{.Agda} を示すために、[階層]{.term-ref #hierarchy}自身の外延性の原理 `extensionalV`{.Agda} で二つの集合を比べる。すべての `x`{.Agda} について `x ∈ π y`{.Agda} と `x ∈ y`{.Agda} の真理値が等しいことを示せば十分である。`Ω♯⁺≡`{.Agda} により、二つの零化命題は互いに含意し合えば等しく、その二つの含意が `to`{.Agda} と `from`{.Agda} である。
 <!--/-->
 
 ```agda
     stepF : (y : S) → ((m : S) → m ∈ᵗ y → m ∈ᵗ Y → π m ≡ m) → y ∈ᵗ Y → π y ≡ y
-    stepF y IH yY = extensionalV λ x → hProp♯≡ (to x) (from x)
+    stepF y IH yY = extensionalV λ x → Ω♯⁺≡ (to x) (from x)
       where
 ```
 

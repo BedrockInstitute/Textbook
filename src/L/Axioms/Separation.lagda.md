@@ -29,7 +29,7 @@ module L.Axioms.Separation {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( hProp♯; ⟨_⟩♯; hProp♯≡; ∣_∣♯; rec♯; module Connectives )
+  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
@@ -122,7 +122,7 @@ Replacement forms the set of the values that a formula assigns to the members of
 <!--/-->
 
 ```agda
-ReplImage : (a : S) (φ : Formula S 2) → S → hProp♯ ℓ (ℓ-suc ℓ)
+ReplImage : (a : S) (φ : Formula S 2) → S → Ω♯⁺ ℓ
 ReplImage a φ z = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((x ∷ z ∷ []) ⊨ φ)
 ```
 
@@ -137,7 +137,7 @@ To show that the image is a set we must find one stage that contains all of its 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module FunctionalImage (a : S) (R : S → S → hProp♯ ℓ (ℓ-suc ℓ))
+module FunctionalImage (a : S) (R : S → S → Ω♯⁺ ℓ)
                        (fc : (x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ R x y ⟩♯)) where
 ```
 </summary>
@@ -608,16 +608,16 @@ The underlying set of `replElt`{.Agda} is the carved subset. It is a definable s
 ```
 
 <!--en-->
-The specification says that, for every element `z`{.Agda}, membership of `z`{.Agda} in `replElt`{.Agda} and satisfaction of `χ`{.Agda} at `z`{.Agda} are the same truth value. By `hProp♯≡`{.Agda} this is a pair of implications, `fwd`{.Agda} and `bwd`{.Agda}.
+The specification says that, for every element `z`{.Agda}, membership of `z`{.Agda} in `replElt`{.Agda} and satisfaction of `χ`{.Agda} at `z`{.Agda} are the same truth value. By `Ω♯⁺≡`{.Agda} this is a pair of implications, `fwd`{.Agda} and `bwd`{.Agda}.
 <!--zh-->
-规格说，对每个元素 `z`{.Agda}，`z`{.Agda} 属于 `replElt`{.Agda} 与 `χ`{.Agda} 在 `z`{.Agda} 处被满足是同一个真值。由 `hProp♯≡`{.Agda}，这是一对蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
+规格说，对每个元素 `z`{.Agda}，`z`{.Agda} 属于 `replElt`{.Agda} 与 `χ`{.Agda} 在 `z`{.Agda} 处被满足是同一个真值。由 `Ω♯⁺≡`{.Agda}，这是一对蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
 <!--ja-->
-仕様は、すべての要素 `z`{.Agda} について、`z`{.Agda} が `replElt`{.Agda} に属することと `χ`{.Agda} が `z`{.Agda} で充足されることが同じ真理値だと述べる。`hProp♯≡`{.Agda} により、これは含意の対 `fwd`{.Agda} と `bwd`{.Agda} である。
+仕様は、すべての要素 `z`{.Agda} について、`z`{.Agda} が `replElt`{.Agda} に属することと `χ`{.Agda} が `z`{.Agda} で充足されることが同じ真理値だと述べる。`Ω♯⁺≡`{.Agda} により、これは含意の対 `fwd`{.Agda} と `bwd`{.Agda} である。
 <!--/-->
 
 ```agda
     spec : (z : S) → (z ∈ˢ replElt) ≡ ((z ∷ []) ⊨ χ)
-    spec z = hProp♯≡ fwd bwd
+    spec z = Ω♯⁺≡ fwd bwd
       where
 ```
 
@@ -1154,21 +1154,21 @@ The bounded image restricts the same description to the stage: `y`{.Agda} belong
 <!--/-->
 
 ```agda
-  BoundedImage : S → hProp♯ ℓ (ℓ-suc ℓ)
+  BoundedImage : S → Ω♯⁺ ℓ
   BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨ imageFo)
 ```
 
 <!--en-->
-The two classes are equal by function extensionality and `hProp♯≡`{.Agda}. The direction from the bounded image to the image is its second component, because the satisfaction of `imageFo`{.Agda} unfolds to the definition of `ReplImage`{.Agda}. The other direction is `into`{.Agda}.
+The two classes are equal by function extensionality and `Ω♯⁺≡`{.Agda}. The direction from the bounded image to the image is its second component, because the satisfaction of `imageFo`{.Agda} unfolds to the definition of `ReplImage`{.Agda}. The other direction is `into`{.Agda}.
 <!--zh-->
-由函数外延性与 `hProp♯≡`{.Agda}，两个类相等。从有界的像到像的方向就是它的第二分量，因为 `imageFo`{.Agda} 的满足展开后就是 `ReplImage`{.Agda} 的定义。另一个方向是 `into`{.Agda}。
+由函数外延性与 `Ω♯⁺≡`{.Agda}，两个类相等。从有界的像到像的方向就是它的第二分量，因为 `imageFo`{.Agda} 的满足展开后就是 `ReplImage`{.Agda} 的定义。另一个方向是 `into`{.Agda}。
 <!--ja-->
-二つのクラスは関数外延性と `hProp♯≡`{.Agda} により等しい。有界な像から像への向きは第二成分そのものである。`imageFo`{.Agda} の充足を展開すると `ReplImage`{.Agda} の定義になるからである。もう一方の向きが `into`{.Agda} である。
+二つのクラスは関数外延性と `Ω♯⁺≡`{.Agda} により等しい。有界な像から像への向きは第二成分そのものである。`imageFo`{.Agda} の充足を展開すると `ReplImage`{.Agda} の定義になるからである。もう一方の向きが `into`{.Agda} である。
 <!--/-->
 
 ```agda
   Q≡ : ReplImage a φ ≡ BoundedImage
-  Q≡ = funExt (λ y → hProp♯≡ (into y) (λ p → p .snd))
+  Q≡ = funExt (λ y → Ω♯⁺≡ (into y) (λ p → p .snd))
     where
 ```
 

@@ -186,8 +186,9 @@ patterns remain raw. Outcrop's Markdown contract defines the conservative bounds
 `notation.global.script_suffixes` lists the modal marks `♯` and `♭` as
 name-suffix subscripts and `⁺` as a superscript that may share their suffix
 cluster. Names such as `V♯`, `Acc♯`, `Ω♯Resizing` and `∥_∥♯[_]` show a lowered
-suffix in code, inline code and prose; a name that carries both kinds of mark keeps
-them in source order, because different orders would denote different objects.
+suffix in code, inline code and prose; a name that carries both kinds of mark,
+such as `Ω♯⁺`, keeps them in source order, because different orders would denote
+different objects.
 `notation.code.bracket_superscripts` names the sheaf existentials `∥_∥♯[_]` and
 `∥_∥♯ₚ[_]`: in code, `∥ X ∥♯[ ℓ ]` shows its level argument `[ℓ]` raised after
 the lowered `♯`. Prose and display formulas keep their own spelling. In both

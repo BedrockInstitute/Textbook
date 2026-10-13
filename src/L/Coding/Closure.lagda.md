@@ -28,7 +28,7 @@ module L.Coding.Closure {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( hProp♯; ⟨_⟩♯; ∣_∣♯; recΩ )
+open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; ∣_∣♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈; ∃̇_ )
@@ -487,17 +487,17 @@ The existential comes from the frame elimination at the same key.
 ```
 
 <!--en-->
-The extended environment `δ`{.Agda} is that of the unary frame. The goal `target`{.Agda} is a truth value in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, as `recΩ`{.Agda} requires.
+The extended environment `δ`{.Agda} is that of the unary frame. The goal `target`{.Agda} is a truth value in `Ω♯⁺ ℓ`{.Agda}, as `recΩ`{.Agda} requires.
 <!--zh-->
-扩张后的环境 `δ`{.Agda} 是一元框架的环境。目标 `target`{.Agda} 是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的真值，这正是 `recΩ`{.Agda} 所要求的。
+扩张后的环境 `δ`{.Agda} 是一元框架的环境。目标 `target`{.Agda} 是 `Ω♯⁺ ℓ`{.Agda} 中的真值，这正是 `recΩ`{.Agda} 所要求的。
 <!--ja-->
-拡張された環境 `δ`{.Agda} は一項のフレームの環境である。ゴール `target`{.Agda} は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値であり、`recΩ`{.Agda} が要求するとおりである。
+拡張された環境 `δ`{.Agda} は一項のフレームの環境である。ゴール `target`{.Agda} は `Ω♯⁺ ℓ`{.Agda} の真理値であり、`recΩ`{.Agda} が要求するとおりである。
 <!--/-->
 
 ```agda
     δ : Vec S (3 + n)
     δ = a ∷ ar ∷ c ∷ γ
-    target : hProp♯ ℓ (ℓ-suc ℓ)
+    target : Ω♯⁺ ℓ
     target = pr (sucV (ar .fst)) (a .fst) ∈ (lookup C γ) .fst
 ```
 
@@ -581,7 +581,7 @@ The extended environment `δ`{.Agda} is that of the binary frame, and `target`{.
 ```agda
     δ : Vec S (4 + n)
     δ = b ∷ a ∷ ar ∷ c ∷ γ
-    target : hProp♯ ℓ (ℓ-suc ℓ)
+    target : Ω♯⁺ ℓ
     target = pr (sucV (ar .fst)) (b .fst) ∈ (lookup C γ) .fst
 ```
 

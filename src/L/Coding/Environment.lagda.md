@@ -29,7 +29,7 @@ module L.Coding.Environment {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; null∥∥♯; recΩ )
+  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; null∥∥♯; recΩ )
 open import FOL.Syntax using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈; ⊥̇ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-∀∈ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
@@ -102,15 +102,15 @@ env {n} g = sett (Lift {ℓ-zero} {ℓ} (Fin n))
 ```
 
 <!--en-->
-Lookup in the graph is exact. A pair of the index `i`{.Agda} with a value `v`{.Agda} belongs to the graph exactly when `v`{.Agda} is the value `g i`{.Agda}. Since both sides are null propositions, the equation is proved by `hProp♯≡`{.Agda} from two implications.
+Lookup in the graph is exact. A pair of the index `i`{.Agda} with a value `v`{.Agda} belongs to the graph exactly when `v`{.Agda} is the value `g i`{.Agda}. Since both sides are null propositions, the equation is proved by `Ω♯⁺≡`{.Agda} from two implications.
 
 **Lemma** (`lookup-spec`{.Agda}) For `g`{.Agda}, `i`{.Agda} and `v`{.Agda}, membership of `pr (# (toℕ i)) v`{.Agda} in `env g`{.Agda} equals the proposition that `v`{.Agda} equals `g i`{.Agda}.
 <!--zh-->
-在图中查值是精确的。下标 `i`{.Agda} 与取值 `v`{.Agda} 的有序对属于图，当且仅当 `v`{.Agda} 就是取值 `g i`{.Agda}。两边都是零化命题，所以等式由 `hProp♯≡`{.Agda} 从两个蕴含得出。
+在图中查值是精确的。下标 `i`{.Agda} 与取值 `v`{.Agda} 的有序对属于图，当且仅当 `v`{.Agda} 就是取值 `g i`{.Agda}。两边都是零化命题，所以等式由 `Ω♯⁺≡`{.Agda} 从两个蕴含得出。
 
 **引理** (`lookup-spec`{.Agda}) 对 `g`{.Agda}、`i`{.Agda} 与 `v`{.Agda}，`pr (# (toℕ i)) v`{.Agda} 属于 `env g`{.Agda}，等于「`v`{.Agda} 等于 `g i`{.Agda}」这个命题。
 <!--ja-->
-グラフでの参照は正確である。添字 `i`{.Agda} と値 `v`{.Agda} の対がグラフに属するのは、`v`{.Agda} が値 `g i`{.Agda} であるときに限る。両辺は零化命題なので、等式は二つの含意から `hProp♯≡`{.Agda} で証明される。
+グラフでの参照は正確である。添字 `i`{.Agda} と値 `v`{.Agda} の対がグラフに属するのは、`v`{.Agda} が値 `g i`{.Agda} であるときに限る。両辺は零化命題なので、等式は二つの含意から `Ω♯⁺≡`{.Agda} で証明される。
 
 **補題** (`lookup-spec`{.Agda}) `g`{.Agda}、`i`{.Agda}、`v`{.Agda} に対して、`pr (# (toℕ i)) v`{.Agda} が `env g`{.Agda} に属することは、`v`{.Agda} が `g i`{.Agda} に等しいという命題に等しい。
 <!--/-->
@@ -118,7 +118,7 @@ Lookup in the graph is exact. A pair of the index `i`{.Agda} with a value `v`{.A
 ```agda
 lookup-spec : ∀ {n} (g : Fin n → V♯) (i : Fin n) (v : V♯)
   → (pr (# (toℕ i)) v ∈ env g) ≡ (Path♯ v (g i) , nullPath v (g i))
-lookup-spec {n} g i v = hProp♯≡ fwd bwd
+lookup-spec {n} g i v = Ω♯⁺≡ fwd bwd
   where
 ```
 
@@ -381,7 +381,7 @@ sucAt-adequate : ∀ {n} (i j : Fin n) (γ : Vec V♯ n)
 <!--/-->
 
 ```agda
-sucAt-adequate i j γ = hProp♯≡
+sucAt-adequate i j γ = Ω♯⁺≡
   (λ h → suc-char (⟦ var i ⟧ γ) (⟦ var j ⟧ γ) (h .fst) (h .snd .fst) (h .snd .snd))
   (suc-intro (⟦ var i ⟧ γ) (⟦ var j ⟧ γ))
 ```
@@ -482,15 +482,15 @@ shiftPairAt-adequate : ∀ {n} (p' p : Fin n) (γ : Vec V♯ n)
 ```
 
 <!--en-->
-**Proof** Both sides are null propositions, so by `hProp♯≡`{.Agda} we give a forward and a backward implication.
+**Proof** Both sides are null propositions, so by `Ω♯⁺≡`{.Agda} we give a forward and a backward implication.
 <!--zh-->
-**证明** 两边都是零化命题，所以由 `hProp♯≡`{.Agda}，给出正向与反向的蕴含即可。
+**证明** 两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，给出正向与反向的蕴含即可。
 <!--ja-->
-**証明** 両辺は零化命題なので、`hProp♯≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
+**証明** 両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
 <!--/-->
 
 ```agda
-shiftPairAt-adequate p' p γ = hProp♯≡ fwd bwd
+shiftPairAt-adequate p' p γ = Ω♯⁺≡ fwd bwd
   where
 ```
 
@@ -1182,7 +1182,7 @@ tag0At-adequate : ∀ {n} (s x : Fin n) (γ : Vec V♯ n)
 <!--/-->
 
 ```agda
-tag0At-adequate s x γ = hProp♯≡
+tag0At-adequate s x γ = Ω♯⁺≡
   (λ h → prChar∅-fwd _ _ (h .fst) (h .snd .fst) (h .snd .snd))
   (λ e → prChar∅-bwd _ _ e)
 ```
@@ -1314,15 +1314,15 @@ The conclusion is an equation between null propositions. Its right side is the p
 ```
 
 <!--en-->
-**Proof** Both sides are null propositions, so by `hProp♯≡`{.Agda} we give a forward and a backward implication.
+**Proof** Both sides are null propositions, so by `Ω♯⁺≡`{.Agda} we give a forward and a backward implication.
 <!--zh-->
-**证明** 两边都是零化命题，所以由 `hProp♯≡`{.Agda}，给出正向与反向的蕴含即可。
+**证明** 两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，给出正向与反向的蕴含即可。
 <!--ja-->
-**証明** 両辺は零化命題なので、`hProp♯≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
+**証明** 両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、順方向と逆方向の含意を与えればよい。
 <!--/-->
 
 ```agda
-consAt-adequate e' m e γ {k} g hE = hProp♯≡ fwd bwd
+consAt-adequate e' m e γ {k} g hE = Ω♯⁺≡ fwd bwd
   where
 ```
 

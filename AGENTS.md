@@ -226,7 +226,7 @@ hypothesis of a lemma in the chapters allowed by the assumption gate.
 Account for every use of an assumption (owner decisions, 2026-10-08 and 2026-10-12):
 
 1. **One carrier.** A model has one carrier: `V♯`, with its identity type as equality. There is no second carrier of names or setoids.
-2. **The assumed principles** (owner decision, 2026-10-12). `Base.Resizing` defines the resizing principles of its grid (`PropResizing`, `NullResizing`, `StableResizing`, `ΩResizing`, `Ω♯Resizing`), the sheaf lift `SheafLift` and the lemma `Separated`; `V.Description` defines the description principle `Description ℓ = isSheaf (ℓ-suc ℓ) V♯`. The book assumes `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)` as separate parameters. Stable resizing is derived from `ds` (`Description→StableResizing`) and passed as `sr : StableResizing ℓ` to the parts that use it alone. `NullResizing` is research content of `Base.Resizing` and a parameter nowhere. The composite of propositional resizing and Ω-resizing is not defined; that both assumptions follow from it is stated in prose.
+2. **The assumed principles** (owner decision, 2026-10-12). `Base.Resizing` defines the resizing principles of its grid (`PropResizing`, `NullResizing`, `StableResizing`, `ΩResizing`, `Ω♯Resizing`), the sheaf lift `SheafLift` and the lemma `Separated`; `V.Description` defines the description principle `Description ℓ = isSheaf (ℓ-suc ℓ) V♯`. The book assumes `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)` as separate parameters. Stable resizing is derived from `ds` (`Description→StableResizing`) and passed as `sr : StableResizing ℓ` to the parts that use it alone. `NullResizing` is research content of `Base.Resizing` and a parameter nowhere. Ω⁺-resizing is not defined; that both assumptions follow from it is stated in prose.
 3. **An assumption ledger.** Every model theorem comes with a ledger that marks, axiom by axiom, which part of the assumption it consumes:
    - none;
    - Ω♯-resizing;
@@ -266,7 +266,7 @@ The proved ledgers (route 2, 2026-10-13) are the reference for later work. Their
 - **L.**
   - The construction of `L` consumes Ω♯-resizing (small types of members), and with it alone `L⊨Basic` holds: extensionality, foundation, empty set, pairing, union, `Δ₀`-separation and infinity.
   - Separation and replacement for every formula (through reflection), power set, choice and GCH consume the description principle, because their arguments quantify over the whole constructible universe and find witnesses in least stages, which exist as data only by a definite description one level up.
-- **Two readings.** The truth values of the model theorems are the stable reading (`stableTruth`, in `Ω♯ (ℓ-suc ℓ)`). The L chapters prove the axioms in the sheaf reading (`sheafTruth`, in `hProp♯ ℓ (ℓ-suc ℓ)`), and `L.Model` transfers them: the two readings agree with no assumption on `Δ₀` formulas (`agreeΔ₀`) and under the description principle in general (`agree`).
+- **Two readings.** The truth values of the model theorems are the stable reading (`stableTruth`, in `Ω♯ (ℓ-suc ℓ)`). The L chapters prove the axioms in the sheaf reading (`sheafTruth`, in `Ω♯⁺ ℓ`), and `L.Model` transfers them: the two readings agree with no assumption on `Δ₀` formulas (`agreeΔ₀`) and under the description principle in general (`agree`).
 - **Records.** `FOL.ZFModel` provides two ledger splits:
   - `isZF₀Model`, `ZFLift` and `assemble` for an assumption-free core;
   - `isBasicModel`, `BasicLift` and `assembleBasic` for an inner model whose construction already consumes part of the assumption.

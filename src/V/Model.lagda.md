@@ -28,7 +28,7 @@ module V.Model {ℓ : Level} where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; hProp♯; ⟨_⟩♯; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬
+  using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬
         ; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; module Connectives; decProp
         ; irrefutableDec )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing; isEssSmall; lowerNull; liftΩ♯ )
@@ -441,15 +441,15 @@ separationZ₀ a Q = realize _ (separate₀ Q a)
 <!--en-->
 ## Bounded formulas
 
-Separation by a `Δ₀`{.Agda} formula needs a small copy of its truth value in the stable reading. We obtain the copies in the sheaf reading first: the structure `𝒮ᵥ`{.Agda} of the hierarchy chapter reads formulas in the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} through `sheafTruth`{.Agda}, and its `Δ₀`{.Agda} formulas have small copies (`Δ₀-small`{.Agda}). A null proposition with a small copy is stable, so on `Δ₀`{.Agda} formulas the sheaf reading and the stable reading imply each other (`agreeΔ₀`{.Agda}), and the copies pass to the stable reading. Both lemmas are proved inside the private module `SheafReading`{.Agda}, which opens the semantics of the two readings at an arbitrary interpretation `ι`{.Agda} of constants, so that later chapters can apply them to formulas with constants of their own.
+Separation by a `Δ₀`{.Agda} formula needs a small copy of its truth value in the stable reading. We obtain the copies in the sheaf reading first: the structure `𝒮ᵥ`{.Agda} of the hierarchy chapter reads formulas in the null propositions `Ω♯⁺ ℓ`{.Agda} through `sheafTruth`{.Agda}, and its `Δ₀`{.Agda} formulas have small copies (`Δ₀-small`{.Agda}). A null proposition with a small copy is stable, so on `Δ₀`{.Agda} formulas the sheaf reading and the stable reading imply each other (`agreeΔ₀`{.Agda}), and the copies pass to the stable reading. Both lemmas are proved inside the private module `SheafReading`{.Agda}, which opens the semantics of the two readings at an arbitrary interpretation `ι`{.Agda} of constants, so that later chapters can apply them to formulas with constants of their own.
 <!--zh-->
 ## 有界公式
 
-按 `Δ₀`{.Agda} 公式分离需要其真值在稳定读法中的小副本。我们先在层读法中得到副本：累积层级一章的结构 `𝒮ᵥ`{.Agda} 经 `sheafTruth`{.Agda} 在零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中读公式，它的 `Δ₀`{.Agda} 公式有小副本 (`Δ₀-small`{.Agda})。有小副本的零化命题是稳定的，所以在 `Δ₀`{.Agda} 公式上层读法与稳定读法互相蕴涵 (`agreeΔ₀`{.Agda})，副本便传到稳定读法。两个引理都在私有模块 `SheafReading`{.Agda} 中证明；它在常元的任意解释 `ι`{.Agda} 下打开两种读法的语义，使后面的章节能把它们用于带有自己常元的公式。
+按 `Δ₀`{.Agda} 公式分离需要其真值在稳定读法中的小副本。我们先在层读法中得到副本：累积层级一章的结构 `𝒮ᵥ`{.Agda} 经 `sheafTruth`{.Agda} 在零化命题 `Ω♯⁺ ℓ`{.Agda} 中读公式，它的 `Δ₀`{.Agda} 公式有小副本 (`Δ₀-small`{.Agda})。有小副本的零化命题是稳定的，所以在 `Δ₀`{.Agda} 公式上层读法与稳定读法互相蕴涵 (`agreeΔ₀`{.Agda})，副本便传到稳定读法。两个引理都在私有模块 `SheafReading`{.Agda} 中证明；它在常元的任意解释 `ι`{.Agda} 下打开两种读法的语义，使后面的章节能把它们用于带有自己常元的公式。
 <!--ja-->
 ## 有界な論理式
 
-`Δ₀`{.Agda} の論理式による分出には、安定な読み方でのその真理値の小さな複製が要る。複製はまず層の読み方で得る。累積階層の章の構造 `𝒮ᵥ`{.Agda} は `sheafTruth`{.Agda} を通して零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} で論理式を読み、その `Δ₀`{.Agda} の論理式は小さな複製をもつ (`Δ₀-small`{.Agda})。小さな複製をもつ零化命題は安定なので、`Δ₀`{.Agda} の論理式では層の読み方と安定な読み方は互いに導き合い (`agreeΔ₀`{.Agda})、複製は安定な読み方へ移る。二つの補題は private モジュール `SheafReading`{.Agda} の中で証明する。このモジュールは定数の任意の解釈 `ι`{.Agda} のもとで二つの読み方の意味論を開くので、後の章は自分の定数をもつ論理式にもそれらを適用できる。
+`Δ₀`{.Agda} の論理式による分出には、安定な読み方でのその真理値の小さな複製が要る。複製はまず層の読み方で得る。累積階層の章の構造 `𝒮ᵥ`{.Agda} は `sheafTruth`{.Agda} を通して零化命題 `Ω♯⁺ ℓ`{.Agda} で論理式を読み、その `Δ₀`{.Agda} の論理式は小さな複製をもつ (`Δ₀-small`{.Agda})。小さな複製をもつ零化命題は安定なので、`Δ₀`{.Agda} の論理式では層の読み方と安定な読み方は互いに導き合い (`agreeΔ₀`{.Agda})、複製は安定な読み方へ移る。二つの補題は private モジュール `SheafReading`{.Agda} の中で証明する。このモジュールは定数の任意の解釈 `ι`{.Agda} のもとで二つの読み方の意味論を開くので、後の章は自分の定数をもつ論理式にもそれらを適用できる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -498,7 +498,7 @@ The module `Bounded`{.Agda} handles a set `v`{.Agda} that is given as `sett X ix
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X ix ≡ v) (B : S → hProp♯ ℓ (ℓ-suc ℓ)) (Q : (x : S) → hasSize ℓ (B x .fst)) where
+  module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X ix ≡ v) (B : S → Ω♯⁺ ℓ) (Q : (x : S) → hasSize ℓ (B x .fst)) where
 ```
 </summary>
 <div class="submodule-fold-content">

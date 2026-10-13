@@ -361,7 +361,7 @@ stable-small {ℓ} ds A sA = Description→StableResizing ds A (stable→null (�
 <!--en-->
 ## Recap
 
-The stable reading of the hierarchy costs nothing at the level of truth values: equality and membership are stable because they have small copies, and the module `Stable`{.Agda} packages them as the structure `Stable.𝒮ᵥ`{.Agda}. What the reading cannot provide for free is unbounded existence as data. The description principle `Description ℓ`{.Agda} supplies it: the hierarchy is a sheaf one level up, which is the same as the extraction principle for `V♯`{.Agda} and gives the definite descriptions `describe`{.Agda}. It is a property of one carrier, placed between two principles about propositions: null resizing implies it (`NullResizing→Description`{.Agda}), and it implies stable resizing (`Description→StableResizing`{.Agda}). The book assumes the principle itself, together with Ω♯-resizing; both follow from propositional resizing and Ω-resizing taken together.
+The stable reading of the hierarchy costs nothing at the level of truth values: equality and membership are stable because they have small copies, and the module `Stable`{.Agda} packages them as the structure `Stable.𝒮ᵥ`{.Agda}. What the reading cannot provide for free is unbounded existence as data. The description principle `Description ℓ`{.Agda} supplies it: the hierarchy is a sheaf one level up, which is the same as the extraction principle for `V♯`{.Agda} and gives the definite descriptions `describe`{.Agda}. It is a property of one carrier, placed between two principles about propositions: null resizing implies it (`NullResizing→Description`{.Agda}), and it implies stable resizing (`Description→StableResizing`{.Agda}). The book assumes the principle itself, together with Ω♯-resizing; both follow from Ω⁺-resizing.
 
 | Statement | Cost |
 | --- | --- |
@@ -373,7 +373,7 @@ The stable reading of the hierarchy costs nothing at the level of truth values: 
 <!--zh-->
 ## 小结
 
-累积层级的稳定读法在真值层面不花任何代价：相等与成员关系有小副本，因而是稳定的；模块 `Stable`{.Agda} 把它们包装为结构 `Stable.𝒮ᵥ`{.Agda}。这种读法不能免费提供的，是作为数据的无界存在。描述原理 `Description ℓ`{.Agda} 提供它：累积层级是高一级的层，这与 `V♯`{.Agda} 的提取原理相同，并给出限定摹状词 `describe`{.Agda}。它是一个载体的性质，位于两条关于命题的原理之间：零化命题降级蕴涵它 (`NullResizing→Description`{.Agda})，它又蕴涵稳定命题降级 (`Description→StableResizing`{.Agda})。本书假设的是这条原理本身，以及 Ω♯ 降级；二者都由命题降级与 Ω 降级合起来推出。
+累积层级的稳定读法在真值层面不花任何代价：相等与成员关系有小副本，因而是稳定的；模块 `Stable`{.Agda} 把它们包装为结构 `Stable.𝒮ᵥ`{.Agda}。这种读法不能免费提供的，是作为数据的无界存在。描述原理 `Description ℓ`{.Agda} 提供它：累积层级是高一级的层，这与 `V♯`{.Agda} 的提取原理相同，并给出限定摹状词 `describe`{.Agda}。它是一个载体的性质，位于两条关于命题的原理之间：零化命题降级蕴涵它 (`NullResizing→Description`{.Agda})，它又蕴涵稳定命题降级 (`Description→StableResizing`{.Agda})。本书假设的是这条原理本身，以及 Ω♯ 降级；二者都由 Ω⁺ 降级推出。
 
 | 陈述 | 代价 |
 | --- | --- |
@@ -385,7 +385,7 @@ The stable reading of the hierarchy costs nothing at the level of truth values: 
 <!--ja-->
 ## まとめ
 
-累積階層の安定な読み方は、真理値の段では代価がない。相等と帰属は小さな複製をもつので安定であり、モジュール `Stable`{.Agda} がそれらを構造 `Stable.𝒮ᵥ`{.Agda} にまとめる。この読み方が無償で与えられないのは、データとしての有界でない存在である。記述原理 `Description ℓ`{.Agda} がそれを与える。累積階層は一つ上のレベルの層であり、これは `V♯`{.Agda} の抽出原理と同じことであって、確定記述 `describe`{.Agda} を与える。それは一つの台の性質であり、命題についての二つの原理の間に位置する。零化命題リサイズはそれを導き (`NullResizing→Description`{.Agda})、それは安定命題リサイズを導く (`Description→StableResizing`{.Agda})。本書が仮定するのはこの原理そのものと Ω♯ リサイズであり、どちらも命題リサイズと Ω リサイズを合わせたものから従う。
+累積階層の安定な読み方は、真理値の段では代価がない。相等と帰属は小さな複製をもつので安定であり、モジュール `Stable`{.Agda} がそれらを構造 `Stable.𝒮ᵥ`{.Agda} にまとめる。この読み方が無償で与えられないのは、データとしての有界でない存在である。記述原理 `Description ℓ`{.Agda} がそれを与える。累積階層は一つ上のレベルの層であり、これは `V♯`{.Agda} の抽出原理と同じことであって、確定記述 `describe`{.Agda} を与える。それは一つの台の性質であり、命題についての二つの原理の間に位置する。零化命題リサイズはそれを導き (`NullResizing→Description`{.Agda})、それは安定命題リサイズを導く (`Description→StableResizing`{.Agda})。本書が仮定するのはこの原理そのものと Ω♯ リサイズであり、どちらも Ω⁺ リサイズから従う。
 
 | 言明 | 代価 |
 | --- | --- |

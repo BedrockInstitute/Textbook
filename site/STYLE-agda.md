@@ -77,8 +77,7 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   only two principles, the description principle `Description ℓ` (defined in
   `V.Description`: the cumulative hierarchy is a sheaf one level up) and
   Ω♯-resizing `Ω♯Resizing ℓ` (defined in `Base.Resizing` with the other
-  resizing principles of its grid; the composite of propositional resizing and
-  Ω-resizing is not defined). A module takes
+  resizing principles of its grid; Ω⁺-resizing is not defined). A module takes
   the principles it consumes in its telescope, after the level parameters, as
   `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`, and applies them when importing
   other such modules (`open import L.Stage {ℓ} Ω♯r using (...)`).
@@ -218,7 +217,7 @@ axiom once for any such family. The book has two families. The stable
 reading `stableTruth`, over the stable propositions `Ω♯ (ℓ-suc ℓ)` tested at
 their own level, gives the truth values of the model theorems; models open
 `TruthView 𝒮 (stableTruth _)` and apply `FOL.ZFModel 𝒮 stableTruth`. The
-sheaf reading `sheafTruth`, over the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`, is the one in
+sheaf reading `sheafTruth`, over the null propositions `Ω♯⁺ ℓ`, is the one in
 which the L chapters prove the axioms; they open `TruthView 𝒮 (sheafTruth _)`,
 and `L.Model` transfers their results to the stable reading through `agree`.
 Do not duplicate the record or its projection namespace for a particular `Ω`.
@@ -291,7 +290,7 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 | ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
-| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `hProp♯ ℓ₀ ℓ`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `Ω♯⁺`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
 | interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations

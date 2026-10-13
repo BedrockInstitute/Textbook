@@ -29,7 +29,7 @@ module V.Hierarchy {ℓ : Level} where
 ```agda
 open import Base.InternalClassical using ( hasSize; isPropHasSize )
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; hProp♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯
+  using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetHProp♯
         ; glueHProp♯; glueHProp♯-β; sepHProp♯; Ω♯; Ω♯≡
         ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; irrefutable♯; null∥∥♯; rec♯; recΩ; bind♯; map♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -122,15 +122,15 @@ Separation says that equality can be checked under an irrefutable hypothesis: tw
 <!--en-->
 ## Membership
 
-Membership is defined by recursion on the second argument. Its values are null propositions in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, so each path constructor of `V♯`{.Agda} must be sent to an equality between null propositions. By `hProp♯≡`{.Agda}, two null propositions are equal as soon as each implies the other. For `seteq`{.Agda} these implications come from the mutual inclusion of the two presentations.
+Membership is defined by recursion on the second argument. Its values are null propositions in `Ω♯⁺ ℓ`{.Agda}, so each path constructor of `V♯`{.Agda} must be sent to an equality between null propositions. By `Ω♯⁺≡`{.Agda}, two null propositions are equal as soon as each implies the other. For `seteq`{.Agda} these implications come from the mutual inclusion of the two presentations.
 <!--zh-->
 ## 成员关系
 
-成员关系对第二个参数递归地定义。它的取值是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的零化命题，所以 `V♯`{.Agda} 的每个路径构造子都必须被送到零化命题之间的等式。由 `hProp♯≡`{.Agda}，两个零化命题只要互相蕴涵就相等。对 `seteq`{.Agda}，这些蕴涵来自两个呈现的相互包含。
+成员关系对第二个参数递归地定义。它的取值是 `Ω♯⁺ ℓ`{.Agda} 中的零化命题，所以 `V♯`{.Agda} 的每个路径构造子都必须被送到零化命题之间的等式。由 `Ω♯⁺≡`{.Agda}，两个零化命题只要互相蕴涵就相等。对 `seteq`{.Agda}，这些蕴涵来自两个呈现的相互包含。
 <!--ja-->
 ## 帰属関係
 
-帰属関係は第二引数に関する再帰で定義される。その値は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の零化命題なので、`V♯`{.Agda} の各経路の構成子は零化命題の間の等式へ送られなければならない。`hProp♯≡`{.Agda} により、二つの零化命題は互いに含意すれば等しい。`seteq`{.Agda} では、これらの含意は二つの提示の相互包含から得られる。
+帰属関係は第二引数に関する再帰で定義される。その値は `Ω♯⁺ ℓ`{.Agda} の零化命題なので、`V♯`{.Agda} の各経路の構成子は零化命題の間の等式へ送られなければならない。`Ω♯⁺≡`{.Agda} により、二つの零化命題は互いに含意すれば等しい。`seteq`{.Agda} では、これらの含意は二つの提示の相互包含から得られる。
 <!--/-->
 
 <!--en-->
@@ -158,7 +158,7 @@ private
 
 ```agda
 infix 5 _∈_
-_∈_ : V♯ → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
+_∈_ : V♯ → V♯ → Ω♯⁺ ℓ
 ```
 
 <!--en-->
@@ -183,7 +183,7 @@ On the path constructor `seteq`{.Agda}, the two memberships are equal because ea
 
 ```agda
 A ∈ seteq X Y ix iy f g i =
-  hProp♯≡ {A = A ∈ sett X ix} {B = A ∈ sett Y iy} (transfer f) (transfer g) i
+  Ω♯⁺≡ {A = A ∈ sett X ix} {B = A ∈ sett Y iy} (transfer f) (transfer g) i
 ```
 
 <!--en-->
@@ -200,11 +200,11 @@ A ∈ glue-β P d h p i = glueHProp♯-β P d (λ p → A ∈ h p) p i
 ```
 
 <!--en-->
-The remaining constructors use the other structure of null propositions: `sepHProp♯`{.Agda} for `sep`{.Agda}, and, because `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} is a set (`isSetHProp♯`{.Agda}), the two-dimensional path for `trunc`{.Agda}.
+The remaining constructors use the other structure of null propositions: `sepHProp♯`{.Agda} for `sep`{.Agda}, and, because `Ω♯⁺ ℓ`{.Agda} is a set (`isSetHProp♯`{.Agda}), the two-dimensional path for `trunc`{.Agda}.
 <!--zh-->
-其余构造子用到零化命题的其他结构：`sep`{.Agda} 用 `sepHProp♯`{.Agda}；因为 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 是集合 (`isSetHProp♯`{.Agda})，`trunc`{.Agda} 的二维路径也由它给出。
+其余构造子用到零化命题的其他结构：`sep`{.Agda} 用 `sepHProp♯`{.Agda}；因为 `Ω♯⁺ ℓ`{.Agda} 是集合 (`isSetHProp♯`{.Agda})，`trunc`{.Agda} 的二维路径也由它给出。
 <!--ja-->
-残りの構成子は零化命題の他の構造を使う。`sep`{.Agda} には `sepHProp♯`{.Agda} を使い、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} が集合である (`isSetHProp♯`{.Agda}) ことから、`trunc`{.Agda} の二次元の経路が得られる。
+残りの構成子は零化命題の他の構造を使う。`sep`{.Agda} には `sepHProp♯`{.Agda} を使い、`Ω♯⁺ ℓ`{.Agda} が集合である (`isSetHProp♯`{.Agda}) ことから、`trunc`{.Agda} の二次元の経路が得られる。
 <!--/-->
 
 ```agda
@@ -254,15 +254,15 @@ nullPath x y P d f = sep P d x y f
 ```
 
 <!--en-->
-**Construction** (`PathΩ`{.Agda}) Equality as a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}.
+**Construction** (`PathΩ`{.Agda}) Equality as a truth value of `Ω♯⁺ ℓ`{.Agda}.
 <!--zh-->
-**构造** (`PathΩ`{.Agda}) 作为 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值的相等。
+**构造** (`PathΩ`{.Agda}) 作为 `Ω♯⁺ ℓ`{.Agda} 的真值的相等。
 <!--ja-->
-**構成** (`PathΩ`{.Agda}) `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値としての等しさ。
+**構成** (`PathΩ`{.Agda}) `Ω♯⁺ ℓ`{.Agda} の真理値としての等しさ。
 <!--/-->
 
 ```agda
-PathΩ : V♯ → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
+PathΩ : V♯ → V♯ → Ω♯⁺ ℓ
 PathΩ x y = Path♯ x y , nullPath x y
 ```
 
@@ -288,7 +288,7 @@ recPath u v f t = recΩ (PathΩ u v) f t
 <!--/-->
 
 ```agda
-𝒮ᵥ : ZFStructure (ℓ-suc ℓ) (hProp♯ ℓ (ℓ-suc ℓ))
+𝒮ᵥ : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
 ```
 
 <!--en-->
@@ -777,15 +777,15 @@ Equality of sets, `Path♯ x y`{.Agda}, is a proposition at level `ℓ-suc ℓ`{
 <!--en-->
 ### Small truth values
 
-The bisimulation needs a few operations on `Ω♯ ℓ`{.Agda}. They are the operations of the large truth values `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} restricted to level `ℓ`{.Agda}, and they are private to the chapter. We begin with falsity, which is null at every level.
+The bisimulation needs a few operations on `Ω♯ ℓ`{.Agda}. They are the operations of the large truth values `Ω♯⁺ ℓ`{.Agda} restricted to level `ℓ`{.Agda}, and they are private to the chapter. We begin with falsity, which is null at every level.
 <!--zh-->
 ### 小真值
 
-互模拟需要 `Ω♯ ℓ`{.Agda} 上的几个运算。它们是大真值 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的运算限制到等级 `ℓ`{.Agda} 的结果，并且是本章私有的。我们从假开始，它在每个等级上都是零化的。
+互模拟需要 `Ω♯ ℓ`{.Agda} 上的几个运算。它们是大真值 `Ω♯⁺ ℓ`{.Agda} 的运算限制到等级 `ℓ`{.Agda} 的结果，并且是本章私有的。我们从假开始，它在每个等级上都是零化的。
 <!--ja-->
 ### 小さな真理値
 
-双模倣は `Ω♯ ℓ`{.Agda} 上のいくつかの演算を必要とする。それらは大きな真理値 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の演算をレベル `ℓ`{.Agda} に制限したものであり、本章の私的な定義である。まず、どのレベルでも零化的な偽から始める。
+双模倣は `Ω♯ ℓ`{.Agda} 上のいくつかの演算を必要とする。それらは大きな真理値 `Ω♯⁺ ℓ`{.Agda} の演算をレベル `ℓ`{.Agda} に制限したものであり、本章の私的な定義である。まず、どのレベルでも零化的な偽から始める。
 <!--/-->
 
 <!--en-->
