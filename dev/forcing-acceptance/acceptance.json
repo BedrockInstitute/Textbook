@@ -545,9 +545,9 @@
     }
   ],
   "gate": {
-    "date": "2026-10-12",
-    "sources": 341,
-    "source_set_sha256": "a25a2e2a564c3ce7f371060c22d51c7fdc7cb8368d0fe0499b7332eef6f91682",
+    "date": "2026-10-14",
+    "sources": 343,
+    "source_set_sha256": "4cbd8608814e58556bfae1d6aca9aa9e498a00952ae274c84c13ba4d09d46ae4",
     "compiler": "Agda version 2.8.0-6b3b944-dirty",
     "libraries": {
       "cubical": "0.9"
@@ -555,7 +555,7 @@
     "flags": "--safe --cubical --guardedness --no-import-sorts -WnoUnsupportedIndexedMatch",
     "ghcrts": "-A64m -I0 -M8g",
     "interfaces": "retained",
-    "elapsed_seconds": 439.0,
+    "elapsed_seconds": 438.6,
     "exit_code": 0
   }
 }

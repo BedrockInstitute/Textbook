@@ -2389,8 +2389,9 @@ Open items:
 
 Figures (R6 measurement):
 
-| Quantity | Value |
-| --- | --- |
-| Whole-tree cold check (one process, three runs, median) | TBD |
-| Peak RSS | TBD |
-| Nonblank lines of the 343 `.agda` files | TBD |
+| Quantity | Route 2 | Before (341 modules, old `src`) |
+| --- | ---: | ---: |
+| Whole-tree cold check (one process, tree against warm `src` interfaces; median of three) | 190.2 s (190.1, 190.2, 190.6) | 193.6 s |
+| Peak RSS (median of three; largest) | 2.92 GB; 3.66 GB | 2.99 GB |
+| Nonblank lines of the `.agda` files | 40,646 (343 files) | 40,239 (341 files) |
+| `acceptance.py regress` (343 sources, interfaces retained) | exit 0, 438.6 s | exit 0, 439.0 s |

@@ -168,6 +168,7 @@ research modules cold against precompiled `src` interfaces (old `src` for the le
 | Legacy after the prune (`current/`) | 379 | 42,981 | 361.9 s | 7.3 GB |
 | Staging tree (`next/`) | 338 | 39,804 | 183.0 s | not recorded (2.7 GB at 304 modules) |
 | Final tree (`next/`, with the wave-6 acceptance modules) | 341 | 40,239 | 187.3 s | 2.6 GB |
+| Route-2 tree (`next/` on the stable-truth `src`, 2026-10-14; median of three) | 343 | 40,646 | 190.2 s | 2.9 GB |
 
 Against the baseline: −7,467 lines (−15.8 %) and −227.8 s (−55.5 %); against the pruned
 legacy tree: −3,177 lines (−7.4 %) and −178.9 s (−49.4 %). Both the committed target (44.1 k
