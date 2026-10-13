@@ -1459,19 +1459,19 @@ For separation, carry the paths into `Y`{.Agda}, separate there, and carry the r
 
 Whether reasoning is free depends on the level of its tests. Tested at the same level, an irrefutable truncated existential holds in the sheaf existential (`¬¬→∥∥♯₀`{.Agda}), internal excluded middle holds (`LEM♯`{.Agda}, `excluded-middle₀`{.Agda}), and a null goal can be proved by cases on any proposition (`byCases₀`{.Agda}), although no external decision results. With a small copy (`hasSize`{.Agda}, `isPropHasSize`{.Agda}), a proposition one level up is decided and reasoned about in the same way (`byCasesˢ`{.Agda}, `null→stableˢ`{.Agda}, `excluded-middleˢ`{.Agda}). Small copies combine along the connectives and arise from decisions (`∥∥♯-small`{.Agda}, `sizeBy`{.Agda}, `∧̃-small`{.Agda}, `∨̃-small`{.Agda}, `⇒̃-small`{.Agda}, `nullHasSize`{.Agda}, `decided-small`{.Agda}). Tested at their own level, the truth values one level up are exactly the stable propositions (`null→stable`{.Agda}). Each connective of the stable reading is the reflection of a type former, which at a single level is double negation (`¬¬♯`{.Agda}, `_∨̄_`{.Agda}, `∃̄[]-syntax`{.Agda}); the reflection changes nothing on a truth value (`¬¬♯-stable`{.Agda}) and agrees with the sheaf existential (`¬¬♯≃∥∥♯`{.Agda}), and excluded middle holds in the stable reading with no assumption (`classical`{.Agda}). The stable reading is the logic in which the book states set theory; the null propositions tested one level down are the strong form of its propositions, which constructions provide and which implies the weak form for free. Two things are not free. External excluded middle and its weak form (`LEM`{.Agda}, `WLEM`{.Agda}) say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`bit`{.Agda}, `LEM↔isEquivBit`{.Agda}, `bit♯`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}); the first implies the second (`LEM→WLEM`{.Agda}) and makes every proposition null (`LEM→isNull`{.Agda}), and both pass down one level (`lowerLEM`{.Agda}, `lowerWLEM`{.Agda}). For a set with stable identity (`Stable≡`{.Agda}), extraction one level up (`Unique`{.Agda}, `solutions`{.Agda}, `Extraction`{.Agda}) is the sheaf condition one level up (`sheaf→extraction`{.Agda}, `extraction→sheaf`{.Agda}, `isSheaf↔Extraction`{.Agda}), which equivalences preserve (`isSheafEquiv`{.Agda}). Thus reasoning tested at its own level or through a small copy needs no assumption, and only external excluded middle and extraction one level up are not free.
 
-In the figure, the columns are the three places of the tests: the level of the small truth values $\Omega_\sharp\,\ell$, the level of a small copy of a proposition $Q$, and one level up, among the truth values $\Omega_\sharp\,(\ell+1)$ tested there; $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The first row is logic and the second extraction, and every box with a solid frame in these rows is free. The dashed box is extraction one level up, which holds exactly for the sheaves one level up. The last row holds the external principles, which are not assumed; its arrow is `LEM→WLEM`{.Agda}. The names $\tilde\wedge$-small, $\tilde\vee$-small, $\tilde\Rightarrow$-small and $\|{\cdot}\|_\sharp$-small are `∧̃-small`{.Agda}, `∨̃-small`{.Agda}, `⇒̃-small`{.Agda} and `∥∥♯-small`{.Agda}. The second line of the box `classical`{.Agda} shows the weak disjunction and existence of the stable reading, `_∨̄_`{.Agda} and `∃̄[]-syntax`{.Agda}.
+In the figure, the columns are the three places of the tests: the level of the small truth values $\Omega_\sharp\,\ell$, the level of a small copy of a proposition $Q$, and one level up, among the truth values $\Omega_\sharp\,(\ell+1)$ tested there; $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The first row is logic and the second extraction, and every box with a solid frame in these rows is free. The dashed box is extraction one level up, which holds exactly for the sheaves one level up. The last row holds the external principles, which are not assumed; its arrow is `LEM→WLEM`{.Agda}. The name $\|{\cdot}\|_\sharp$-small is `∥∥♯-small`{.Agda}, and the line below it lists `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda}. The second line of the box `classical`{.Agda} shows the weak disjunction and existence of the stable reading, `_∨̄_`{.Agda} and `∃̄[]-syntax`{.Agda}.
 <!--zh-->
 ## 小结
 
 推理是否免费，取决于检验所在的等级。在同一等级上检验时，不可反驳的截断存在在层化存在量化中成立 (`¬¬→∥∥♯₀`{.Agda})，内部排中律成立 (`LEM♯`{.Agda}、`excluded-middle₀`{.Agda})，零化的目标可以对任意命题分情形来证明 (`byCases₀`{.Agda})，尽管这不产生外部判定。有了小副本 (`hasSize`{.Agda}、`isPropHasSize`{.Agda})，高一级的命题也能以同样的方式判定和推理 (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小副本沿联结词组合，也由判定产生 (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda}、`nullHasSize`{.Agda}、`decided-small`{.Agda})。在自身等级上检验时，高一级的真值恰好是稳定命题 (`null→stable`{.Agda})。稳定读法的每个联结词都是某个类型构造的反射，在同一等级上这个反射就是双重否定 (`¬¬♯`{.Agda}、`_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda})；它在真值上什么也不改变 (`¬¬♯-stable`{.Agda})，并与层化存在量化一致 (`¬¬♯≃∥∥♯`{.Agda})，排中律在稳定读法中无需任何假设地成立 (`classical`{.Agda})。本书用稳定读法陈述集合论；低一级检验的零化命题是它的命题的强形式，由构造给出，并免费推出弱形式。有两件事不免费。外部排中律及其弱形式 (`LEM`{.Agda}、`WLEM`{.Agda}) 分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})；前者蕴涵后者 (`LEM→WLEM`{.Agda})，并使每个命题都成为零化命题 (`LEM→isNull`{.Agda})，两者都可以下传一个等级 (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。对有稳定相等的集合 (`Stable≡`{.Agda})，高一级的提取 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) 就是高一级的[层]{.term-ref #sheaf}条件 (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})，这个条件在等价下保持 (`isSheafEquiv`{.Agda})。因此，在自身等级上或借助小副本检验的推理不需要任何假设，不免费的只有外部排中律与高一级的提取。
 
-图中的三列是检验所在的三种位置：小真值 $\Omega_\sharp\,\ell$ 所在的等级，命题 $Q$ 的小副本所在的等级，以及高一级、在那里接受检验的真值 $\Omega_\sharp\,(\ell+1)$；$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。第一行是逻辑，第二行是提取，这两行中的实线框都是免费的。虚线框是高一级的提取，它恰好对高一级的层成立。最后一行是外部原理，它们不被假设；其中的箭头是 `LEM→WLEM`{.Agda}。名称 $\tilde\wedge$-small、$\tilde\vee$-small、$\tilde\Rightarrow$-small 与 $\|{\cdot}\|_\sharp$-small 分别指 `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} 与 `∥∥♯-small`{.Agda}。框 `classical`{.Agda} 的第二行是稳定读法的弱析取与弱存在 `_∨̄_`{.Agda} 与 `∃̄[]-syntax`{.Agda}。
+图中的三列是检验所在的三种位置：小真值 $\Omega_\sharp\,\ell$ 所在的等级，命题 $Q$ 的小副本所在的等级，以及高一级、在那里接受检验的真值 $\Omega_\sharp\,(\ell+1)$；$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。第一行是逻辑，第二行是提取，这两行中的实线框都是免费的。虚线框是高一级的提取，它恰好对高一级的层成立。最后一行是外部原理，它们不被假设；其中的箭头是 `LEM→WLEM`{.Agda}。名称 $\|{\cdot}\|_\sharp$-small 指 `∥∥♯-small`{.Agda}，它下面一行列出 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda}。框 `classical`{.Agda} 的第二行是稳定读法的弱析取与弱存在 `_∨̄_`{.Agda} 与 `∃̄[]-syntax`{.Agda}。
 <!--ja-->
 ## まとめ
 
 推論が無償であるかどうかは、検査のレベルで決まる。同じレベルで検査するとき、反論不能な切り詰めた存在は層化存在量化の中で成り立ち (`¬¬→∥∥♯₀`{.Agda})、内部排中律が成り立ち (`LEM♯`{.Agda}、`excluded-middle₀`{.Agda})、零化命題であるゴールは任意の命題についての場合分けで証明できる (`byCases₀`{.Agda})。ただし外部の判定は得られない。小さな複製があれば (`hasSize`{.Agda}、`isPropHasSize`{.Agda})、一つ上のレベルの命題も同じように判定し推論できる (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小さな複製は結合子に沿って組み合わせられ、判定からも得られる (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda}、`nullHasSize`{.Agda}、`decided-small`{.Agda})。自分のレベルで検査すると、一つ上のレベルの真理値はちょうど安定な命題である (`null→stable`{.Agda})。安定な読み方の各結合子は型の構成の反射であり、同じレベルではその反射は二重否定である (`¬¬♯`{.Agda}、`_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda})。反射は真理値の上では何も変えず (`¬¬♯-stable`{.Agda})、層化存在量化と一致し (`¬¬♯≃∥∥♯`{.Agda})、安定な読み方では排中律が仮定なしに成り立つ (`classical`{.Agda})。本書は集合論を安定な読み方で述べる。一つ下で検査される零化命題はその命題の強い形であり、構成が与え、弱い形を無償で含意する。無償でないことが二つある。外部の排中律とその弱い形 (`LEM`{.Agda}、`WLEM`{.Agda}) は、それぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べる (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})。前者は後者を含意し (`LEM→WLEM`{.Agda})、すべての命題を零化命題にし (`LEM→isNull`{.Agda})、どちらも一つ下のレベルへ下ろせる (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。安定な相等をもつ集合 (`Stable≡`{.Agda}) については、一つ上のレベルでの抽出 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) は一つ上のレベルでの層条件であり (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})、この条件は同値によって保たれる (`isSheafEquiv`{.Agda})。したがって、自分のレベルで、あるいは小さな複製を通して検査される推論は仮定を要せず、無償でないのは外部の排中律と一つ上のレベルでの抽出だけである。
 
-図中の三つの列は、検査が置かれる三つの場所である。小さな真理値 $\Omega_\sharp\,\ell$ のレベル、命題 $Q$ の小さな複製のレベル、そして一つ上でそのレベルで検査される真理値 $\Omega_\sharp\,(\ell+1)$ である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。第一の行は論理、第二の行は抽出であり、これらの行の実線の枠はどれも無償である。破線の枠は一つ上のレベルでの抽出であり、これはちょうど一つ上のレベルの層について成り立つ。最後の行は外部の原理であり、仮定しない。その矢印は `LEM→WLEM`{.Agda} である。名前 $\tilde\wedge$-small、$\tilde\vee$-small、$\tilde\Rightarrow$-small、$\|{\cdot}\|_\sharp$-small は、それぞれ `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda}、`∥∥♯-small`{.Agda} である。枠 `classical`{.Agda} の第二の行は、安定な読み方の弱い選言と弱い存在 `_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda} である。
+図中の三つの列は、検査が置かれる三つの場所である。小さな真理値 $\Omega_\sharp\,\ell$ のレベル、命題 $Q$ の小さな複製のレベル、そして一つ上でそのレベルで検査される真理値 $\Omega_\sharp\,(\ell+1)$ である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。第一の行は論理、第二の行は抽出であり、これらの行の実線の枠はどれも無償である。破線の枠は一つ上のレベルでの抽出であり、これはちょうど一つ上のレベルの層について成り立つ。最後の行は外部の原理であり、仮定しない。その矢印は `LEM→WLEM`{.Agda} である。名前 $\|{\cdot}\|_\sharp$-small は `∥∥♯-small`{.Agda} であり、その下の行には `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} が並ぶ。枠 `classical`{.Agda} の第二の行は、安定な読み方の弱い選言と弱い存在 `_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda} である。
 <!--/-->
 
 <figure class="book-diagram" id="fig-internal-classical-summary" aria-describedby="fig-internal-classical-summary-caption">
@@ -1545,7 +1545,13 @@ In the figure, the columns are the three places of the tests: the level of the s
 <span class="factorization-label" style="left:59.2105%;top:25.6%">$\scriptstyle \operatorname{byCases}^{\mathrm s}$</span>
 <span class="factorization-label" style="left:59.2105%;top:29.6%">$\scriptstyle \operatorname{null{\to}stable}^{\mathrm s}$</span>
 <span class="factorization-label" style="left:86.8421%;top:21%">$\operatorname{classical}$</span>
-<span class="factorization-label" style="left:86.8421%;top:25.6%">$\scriptstyle A\mathbin{\bar\vee}B,\ \ \bar\exists\,x.\,A\,x$</span>
+<!--en-->
+<span class="factorization-label" style="left:86.8421%;top:25.6%">$\scriptstyle A$ <small>∨̄</small> $\scriptstyle B,$ <small>∃̄</small> $\scriptstyle x.\,A\,x$</span>
+<!--zh-->
+<span class="factorization-label" style="left:86.8421%;top:25.6%">$\scriptstyle A$ <small>∨̄</small> $\scriptstyle B,$ <small>∃̄</small> $\scriptstyle x.\,A\,x$</span>
+<!--ja-->
+<span class="factorization-label" style="left:86.8421%;top:25.6%">$\scriptstyle A$ <small>∨̄</small> $\scriptstyle B,$ <small>∃̄</small> $\scriptstyle x.\,A\,x$</span>
+<!--/-->
 <span class="factorization-label" style="left:86.8421%;top:29.6%">$\scriptstyle \neg\neg_\sharp X\simeq\|X\|_\sharp[\ell]$</span>
 <span class="factorization-label" style="left:31.5789%;top:45%">$\operatorname{extract}$</span>
 <!--en-->
@@ -1557,7 +1563,13 @@ In the figure, the columns are the three places of the tests: the level of the s
 <!--/-->
 <span class="factorization-label" style="left:59.2105%;top:43%">$\operatorname{decided-small}$</span>
 <span class="factorization-label" style="left:59.2105%;top:47.6%">$\scriptstyle \operatorname{nullHasSize},\ \ \|{\cdot}\|_\sharp\operatorname{-small}$</span>
-<span class="factorization-label" style="left:59.2105%;top:51.6%">$\scriptstyle \tilde\wedge\operatorname{-small},\ \tilde\vee\operatorname{-small},\ \tilde\Rightarrow\operatorname{-small}$</span>
+<!--en-->
+<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<!--zh-->
+<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<!--ja-->
+<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<!--/-->
 <span class="factorization-label" style="left:86.8421%;top:43%">$\operatorname{Extraction}\,X$</span>
 <span class="factorization-label" style="left:86.8421%;top:47.6%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
 <span class="factorization-label" style="left:86.8421%;top:51.6%">$\scriptstyle \operatorname{isSet}\,X,\ \ \operatorname{Stable{\equiv}}\,X$</span>
@@ -1625,7 +1637,13 @@ In the figure, the columns are the three places of the tests: the level of the s
 <span class="factorization-label" style="left:50%;top:35%">$\scriptstyle \operatorname{byCases}^{\mathrm s},\ \operatorname{null{\to}stable}^{\mathrm s}$</span>
 <span class="factorization-label" style="left:50%;top:40.8642%">$\operatorname{decided-small}$</span>
 <span class="factorization-label" style="left:50%;top:43.1481%">$\scriptstyle \operatorname{nullHasSize},\ \|{\cdot}\|_\sharp\operatorname{-small}$</span>
-<span class="factorization-label" style="left:50%;top:45.1235%">$\scriptstyle \tilde\wedge\operatorname{-small},\ \tilde\vee\operatorname{-small},\ \tilde\Rightarrow\operatorname{-small}$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<!--/-->
 <!--en-->
 <span class="factorization-label" style="left:50%;top:49.8765%">one level up, tested there</span>
 <!--zh-->
@@ -1635,7 +1653,13 @@ In the figure, the columns are the three places of the tests: the level of the s
 <!--/-->
 <span class="factorization-label" style="left:50%;top:52.3457%">$\scriptstyle \Omega_\sharp\,(\ell+1)$</span>
 <span class="factorization-label" style="left:50%;top:57.1605%">$\operatorname{classical}$</span>
-<span class="factorization-label" style="left:50%;top:59.4444%">$\scriptstyle A\mathbin{\bar\vee}B,\ \bar\exists\,x.\,A\,x$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:59.4444%">$\scriptstyle A$ <small>∨̄</small> $\scriptstyle B,$ <small>∃̄</small> $\scriptstyle x.\,A\,x$</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:59.4444%">$\scriptstyle A$ <small>∨̄</small> $\scriptstyle B,$ <small>∃̄</small> $\scriptstyle x.\,A\,x$</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:59.4444%">$\scriptstyle A$ <small>∨̄</small> $\scriptstyle B,$ <small>∃̄</small> $\scriptstyle x.\,A\,x$</span>
+<!--/-->
 <span class="factorization-label" style="left:50%;top:61.4198%">$\scriptstyle \neg\neg_\sharp X\simeq\|X\|_\sharp[\ell]$</span>
 <span class="factorization-label" style="left:50%;top:67.7778%">$\operatorname{Extraction}\,X$</span>
 <span class="factorization-label" style="left:50%;top:70.0617%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X\quad(\operatorname{isSet}\,X,\ \operatorname{Stable{\equiv}}\,X)$</span>

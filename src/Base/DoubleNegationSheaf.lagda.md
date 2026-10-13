@@ -1354,19 +1354,19 @@ syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agd
 
 We took the irrefutable propositions of a level as tests (`isIrrefutable`{.Agda}). The propositions that pass every test are the null propositions (`isNull`{.Agda}, `hProp♯`{.Agda}). Every stable proposition is null (`stable→null`{.Agda}), null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and they glue along tests (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). The types in which every family indexed by a test glues to exactly one element are the sheaves (`isSheaf`{.Agda}, `glueSheaf`{.Agda}, `sepSheaf`{.Agda}, `isSheafFrom`{.Agda}). They are closed under dependent functions and under restriction by null predicates (`isSheafΠ`{.Agda}, `isSheafΣnull`{.Agda}), the null propositions form one (`isSheafHProp♯`{.Agda}), and for propositions the two notions agree (`null→isSheaf`{.Agda}, `isSheaf→null`{.Agda}). The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence and eliminates into every null proposition. With no assumption, a case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), and a unique element of a sheaf is extracted from its sheaf existential (`extract`{.Agda}). The truth values one level up and the small truth values (`Ω♯⁺`{.Agda}, `Ω♯`{.Agda}) carry the connectives of `Connectives`{.Agda}, each the reflection of a type former into the null propositions. Thus null propositions answer the first opening question, the sheaf existential the second, and gluing in sheaves the third: classical reasoning lives among the null propositions and the sheaves.
 
-The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition at level `ℓ₀`{.Agda} with `¬ ¬ P`{.Agda}; dashed lines join it to the two notions it judges. The left column holds the propositions that pass every test, the right column the types that glue along every test, and the sign between the first two boxes marks their agreement for propositions. The rows give what the chapter defines, constructs and eliminates. In the figure, $\tilde\top$ to $\tilde\exists$ are the connectives of `Connectives`{.Agda}, and $\mathfrak{B}\,\ell_0\,\ell$ is the universe of sheaves.
+The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition at level `ℓ₀`{.Agda} with `¬ ¬ P`{.Agda}; dashed lines join it to the two notions it judges. The left column holds the propositions that pass every test, the right column the types that glue along every test, and the sign between the first two boxes marks their agreement for propositions. The rows give what the chapter defines, constructs and eliminates. In the figure, `⊤̃`{.Agda} to `∃̃[]-syntax`{.Agda} are the connectives of `Connectives`{.Agda}, and $\mathfrak{B}\,\ell_0\,\ell$ is the universe of sheaves.
 <!--zh-->
 ## 小结
 
 我们把一个等级上的不可反驳命题当作检验 (`isIrrefutable`{.Agda})。经得起每个检验的命题是零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})。每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并且可以沿检验粘合 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。以检验为索引的每个族都恰好粘合成一个元素的类型是[层]{.term-ref #sheaf} (`isSheaf`{.Agda}、`glueSheaf`{.Agda}、`sepSheaf`{.Agda}、`isSheafFrom`{.Agda})。[层]{.term-ref #sheaf}对依值函数以及按零化谓词的限制封闭 (`isSheafΠ`{.Agda}、`isSheafΣnull`{.Agda})，零化命题本身构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，对命题而言两个概念一致 (`null→isSheaf`{.Agda}、`isSheaf→null`{.Agda})。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代截断的析取与存在，并可以消去到每个零化命题之中。无需任何假设，对任意命题分情形都能在[层]{.term-ref #sheaf}中产生数据 (`caseSheaf`{.Agda})，层宇宙是[层]{.term-ref #sheaf} (`isSheaf𝔅`{.Agda})，[层]{.term-ref #sheaf}中的唯一元素可以从它的层化存在量化中取出 (`extract`{.Agda})。高一级的真值与小真值 (`Ω♯⁺`{.Agda}、`Ω♯`{.Agda}) 都带有 `Connectives`{.Agda} 中的联结词，每个联结词都是某个类型构造到零化命题中的反射。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题，[层]{.term-ref #sheaf}中的粘合回答了第三个问题：经典推理住在零化命题与[层]{.term-ref #sheaf}之中。
 
-下图汇总本章。顶部是一个检验 `P`{.Agda}，即等级 `ℓ₀`{.Agda} 上满足 `¬ ¬ P`{.Agda} 的命题；虚线把它与它所检验的两个概念相连。左列是经得起每个检验的命题，右列是沿每个检验粘合的类型，前两个框之间的记号表示两者在命题上一致。各行依次是本章定义、构造与消去的东西。图中的 $\tilde\top$ 至 $\tilde\exists$ 是 `Connectives`{.Agda} 中的联结词，$\mathfrak{B}\,\ell_0\,\ell$ 是层宇宙。
+下图汇总本章。顶部是一个检验 `P`{.Agda}，即等级 `ℓ₀`{.Agda} 上满足 `¬ ¬ P`{.Agda} 的命题；虚线把它与它所检验的两个概念相连。左列是经得起每个检验的命题，右列是沿每个检验粘合的类型，前两个框之间的记号表示两者在命题上一致。各行依次是本章定义、构造与消去的东西。图中的 `⊤̃`{.Agda} 至 `∃̃[]-syntax`{.Agda} 是 `Connectives`{.Agda} 中的联结词，$\mathfrak{B}\,\ell_0\,\ell$ 是层宇宙。
 <!--ja-->
 ## まとめ
 
 あるレベルの反論不能な命題を検査とみなした (`isIrrefutable`{.Agda})。すべての検査に通る命題が零化命題である (`isNull`{.Agda}、`hProp♯`{.Agda})。安定な命題はすべて零化命題であり (`stable→null`{.Agda})、零化命題は全称量化、連言、含意、真、偽、否定について閉じ、検査に沿って貼り合わせられる (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。検査で添字付けられたどの族もちょうど一つの元に貼り合わさる型が層である (`isSheaf`{.Agda}、`glueSheaf`{.Agda}、`sepSheaf`{.Agda}、`isSheafFrom`{.Agda})。層は依存関数と零化命題の述語による制限について閉じ (`isSheafΠ`{.Agda}、`isSheafΣnull`{.Agda})、零化命題そのものが層をなし (`isSheafHProp♯`{.Agda})、命題については二つの概念は一致する (`null→isSheaf`{.Agda}、`isSheaf→null`{.Agda})。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わり、すべての零化命題へ除去できる。仮定なしに、任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層であり (`isSheaf𝔅`{.Agda})、層の一意な元はその層化存在量化から取り出せる (`extract`{.Agda})。一つ上の真理値と小さな真理値 (`Ω♯⁺`{.Agda}、`Ω♯`{.Agda}) は `Connectives`{.Agda} の結合子をもち、各結合子は型の構成の零化命題への反射である。したがって、零化命題が冒頭の第一の問いに、層化存在量化が第二の問いに、層の中での貼り合わせが第三の問いに答える。古典的推論は零化命題と層の中で行われる。
 
-次の図は本章をまとめたものである。上端は検査 `P`{.Agda}、すなわち `¬ ¬ P`{.Agda} を満たすレベル `ℓ₀`{.Agda} の命題であり、破線がそれを、それが検査する二つの概念と結ぶ。左の列はすべての検査に通る命題、右の列はすべての検査に沿って貼り合わさる型であり、最初の二つの枠の間の記号は、命題については両者が一致することを表す。各行は、本章が定義し、構成し、除去するものである。図中の $\tilde\top$ から $\tilde\exists$ は `Connectives`{.Agda} の結合子であり、$\mathfrak{B}\,\ell_0\,\ell$ は層の宇宙である。
+次の図は本章をまとめたものである。上端は検査 `P`{.Agda}、すなわち `¬ ¬ P`{.Agda} を満たすレベル `ℓ₀`{.Agda} の命題であり、破線がそれを、それが検査する二つの概念と結ぶ。左の列はすべての検査に通る命題、右の列はすべての検査に沿って貼り合わさる型であり、最初の二つの枠の間の記号は、命題については両者が一致することを表す。各行は、本章が定義し、構成し、除去するものである。図中の `⊤̃`{.Agda} から `∃̃[]-syntax`{.Agda} は `Connectives`{.Agda} の結合子であり、$\mathfrak{B}\,\ell_0\,\ell$ は層の宇宙である。
 <!--/-->
 
 <figure class="book-diagram" id="fig-dns-summary" aria-describedby="fig-dns-summary-caption">
@@ -1456,7 +1456,13 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <!--/-->
 <span class="factorization-label" style="left:33.5526%;top:55.1923%">$\scriptstyle \top\ \ \bot\ \ \wedge\ \ \Rightarrow\ \ \neg\ \ \forall$</span>
 <span class="factorization-label" style="left:33.5526%;top:59.6154%">$\|X\|_\sharp[\ell_0]$</span>
-<span class="factorization-label" style="left:33.5526%;top:64.0385%">$\scriptstyle \tilde\top\ \tilde\bot\ \tilde\wedge\ \tilde\vee\ \tilde\Rightarrow\ \tilde\neg\ \tilde\forall\ \tilde\exists$</span>
+<!--en-->
+<span class="factorization-label" style="left:33.5526%;top:64.0385%"><small>⊤̃ ⊥̃ ∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<!--zh-->
+<span class="factorization-label" style="left:33.5526%;top:64.0385%"><small>⊤̃ ⊥̃ ∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<!--ja-->
+<span class="factorization-label" style="left:33.5526%;top:64.0385%"><small>⊤̃ ⊥̃ ∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<!--/-->
 <!--en-->
 <span class="factorization-label" style="left:77.6316%;top:51.3462%">closure and the universe</span>
 <!--zh-->
@@ -1573,7 +1579,13 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <!--/-->
 <span class="factorization-label" style="left:25.8824%;top:56.6726%">$\scriptstyle \top\ \bot\ \wedge\ \Rightarrow\ \neg\ \forall$</span>
 <span class="factorization-label" style="left:25.8824%;top:59.9644%">$\|X\|_\sharp[\ell_0]$</span>
-<span class="factorization-label" style="left:25.8824%;top:63.2562%">$\scriptstyle \tilde\wedge\ \tilde\vee\ \tilde\Rightarrow\ \tilde\neg\ \tilde\forall\ \tilde\exists$</span>
+<!--en-->
+<span class="factorization-label" style="left:25.8824%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<!--zh-->
+<span class="factorization-label" style="left:25.8824%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<!--ja-->
+<span class="factorization-label" style="left:25.8824%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<!--/-->
 <!--en-->
 <span class="factorization-label" style="left:74.1176%;top:52.4021%">closure, universe</span>
 <!--zh-->
