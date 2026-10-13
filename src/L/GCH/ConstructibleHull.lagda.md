@@ -46,14 +46,14 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
 open import V.Hierarchy {ℓ}
-  using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath; recPath )
+  using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
 open import V.Collapse {ℓ} Ω♯r using ( module Collapse )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; #∈ω )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; nullIsL; isL-trans; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡; _⊨_ )
+  using ( 𝒮̃ʟ; isL; nullIsL; isL-trans; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; extensionalL )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
@@ -91,20 +91,20 @@ open import L.GCH.CondensationTransfer {ℓ} ds Ω♯r using ( module Condense )
 <!--en-->
 ## The hierarchy and its constructible part
 
-Every set below is an element of the cumulative hierarchy `V♯`{.Agda}, and membership in the hierarchy is a null proposition. Opening the structure `𝒮ᵥ`{.Agda} brings its carrier `S`{.Agda} into scope. The underlying type `x ∈ᵗ y`{.Agda} of the truth value of membership is the form in which membership appears in hypotheses and conclusions, and the module `Connectives`{.Agda} supplies the logical operations on null propositions, among them the conjunction `_∧̃_`{.Agda}.
+Every set below is an element of the cumulative hierarchy `V♯`{.Agda}, and membership in the hierarchy is a null proposition. Opening the structure `𝒮̃ᵥ`{.Agda} brings its carrier `S`{.Agda} into scope. The underlying type `x ∈ᵗ y`{.Agda} of the truth value of membership is the form in which membership appears in hypotheses and conclusions, and the module `Connectives`{.Agda} supplies the logical operations on null propositions, among them the conjunction `_∧̃_`{.Agda}.
 <!--zh-->
 ## 层级及其可构造部分
 
-下面的每个集合都是累积层级 `V♯`{.Agda} 的元素，而层级中的成员关系是零化命题。打开结构 `𝒮ᵥ`{.Agda} 就得到它的载体 `S`{.Agda}。成员关系真值的底层类型 `x ∈ᵗ y`{.Agda} 是成员关系在假设与结论中出现的形式，模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧̃_`{.Agda}。
+下面的每个集合都是累积层级 `V♯`{.Agda} 的元素，而层级中的成员关系是零化命题。打开结构 `𝒮̃ᵥ`{.Agda} 就得到它的载体 `S`{.Agda}。成员关系真值的底层类型 `x ∈ᵗ y`{.Agda} 是成员关系在假设与结论中出现的形式，模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧̃_`{.Agda}。
 <!--ja-->
 ## 階層とその構成可能な部分
 
-以下のすべての集合は累積階層 `V♯`{.Agda} の要素であり、階層での所属は零化命題である。構造 `𝒮ᵥ`{.Agda} を開くと、その台 `S`{.Agda} が使えるようになる。所属の真理値の基礎型 `x ∈ᵗ y`{.Agda} は、所属が仮定と結論に現れる形であり、モジュール `Connectives`{.Agda} は零化命題の論理演算を与え、その中に連言 `_∧̃_`{.Agda} がある。
+以下のすべての集合は累積階層 `V♯`{.Agda} の要素であり、階層での所属は零化命題である。構造 `𝒮̃ᵥ`{.Agda} を開くと、その台 `S`{.Agda} が使えるようになる。所属の真理値の基礎型 `x ∈ᵗ y`{.Agda} は、所属が仮定と結論に現れる形であり、モジュール `Connectives`{.Agda} は零化命題の論理演算を与え、その中に連言 `_∧̃_`{.Agda} がある。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -123,17 +123,17 @@ open import Cubical.Data.Nat.Order using ( _≤_; left-≤-max; right-≤-max )
 ```
 
 <!--en-->
-Two aliases name the structures in which formulas are read. The structure `𝒮ʟ`{.Agda} of constructible sets has as carrier `CS.S`{.Agda} the sets of `V♯`{.Agda} paired with a proof of constructibility, and its membership is `_∈ˢ_`{.Agda}. The shared satisfaction `γ ⊨ φ`{.Agda} of `L.Constructible`{.Agda} reads a formula `φ`{.Agda} in the constructible sets: the environment `γ`{.Agda} lists elements of `CS.S`{.Agda}, so the quantifiers of `φ`{.Agda} range over constructible sets, and the truth value is a null proposition. The module `Ren`{.Agda} gives the renaming theorem `⊨-rename`{.Agda}: if an environment `δ`{.Agda} agrees with an environment `γ`{.Agda} along a renaming `ρ`{.Agda} of variable positions, in the sense of `Agrees`{.Agda}, then the renamed formula holds in `γ`{.Agda} exactly when the original formula holds in `δ`{.Agda}.
+Two aliases name the structures in which formulas are read. The structure `𝒮̃ʟ`{.Agda} of constructible sets has as carrier `CS.S`{.Agda} the sets of `V♯`{.Agda} paired with a proof of constructibility, and its membership is `_∈ˢ_`{.Agda}. The shared satisfaction `γ ⊨̃ φ`{.Agda} of `L.Constructible`{.Agda} reads a formula `φ`{.Agda} in the constructible sets: the environment `γ`{.Agda} lists elements of `CS.S`{.Agda}, so the quantifiers of `φ`{.Agda} range over constructible sets, and the truth value is a null proposition. The module `Ren`{.Agda} gives the renaming theorem `⊨-rename`{.Agda}: if an environment `δ`{.Agda} agrees with an environment `γ`{.Agda} along a renaming `ρ`{.Agda} of variable positions, in the sense of `Agrees`{.Agda}, then the renamed formula holds in `γ`{.Agda} exactly when the original formula holds in `δ`{.Agda}.
 <!--zh-->
-两个别名给出读取公式所用的结构。可构造集合的结构 `𝒮ʟ`{.Agda} 以 `V♯`{.Agda} 的集合配上可构造性的证明为载体 `CS.S`{.Agda}，其成员关系是 `_∈ˢ_`{.Agda}。来自 `L.Constructible`{.Agda} 的共用满足关系 `γ ⊨ φ`{.Agda} 在可构造集合中读取公式 `φ`{.Agda}：环境 `γ`{.Agda} 列出 `CS.S`{.Agda} 的元素，所以 `φ`{.Agda} 的量词取遍可构造集合，真值是零化命题。模块 `Ren`{.Agda} 给出改名定理 `⊨-rename`{.Agda}：若环境 `δ`{.Agda} 沿变元位置的改名 `ρ`{.Agda} 与环境 `γ`{.Agda} 相符，即满足 `Agrees`{.Agda}，则改名后的公式在 `γ`{.Agda} 中成立，当且仅当原公式在 `δ`{.Agda} 中成立。
+两个别名给出读取公式所用的结构。可构造集合的结构 `𝒮̃ʟ`{.Agda} 以 `V♯`{.Agda} 的集合配上可构造性的证明为载体 `CS.S`{.Agda}，其成员关系是 `_∈ˢ_`{.Agda}。来自 `L.Constructible`{.Agda} 的共用满足关系 `γ ⊨̃ φ`{.Agda} 在可构造集合中读取公式 `φ`{.Agda}：环境 `γ`{.Agda} 列出 `CS.S`{.Agda} 的元素，所以 `φ`{.Agda} 的量词取遍可构造集合，真值是零化命题。模块 `Ren`{.Agda} 给出改名定理 `⊨-rename`{.Agda}：若环境 `δ`{.Agda} 沿变元位置的改名 `ρ`{.Agda} 与环境 `γ`{.Agda} 相符，即满足 `Agrees`{.Agda}，则改名后的公式在 `γ`{.Agda} 中成立，当且仅当原公式在 `δ`{.Agda} 中成立。
 <!--ja-->
-二つの別名が、論理式を読む構造に名前を付ける。構成可能集合の構造 `𝒮ʟ`{.Agda} の台 `CS.S`{.Agda} は、`V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、その所属は `_∈ˢ_`{.Agda} である。`L.Constructible`{.Agda} から来る共有の充足関係 `γ ⊨ φ`{.Agda} は、論理式 `φ`{.Agda} を構成可能集合で読む。環境 `γ`{.Agda} は `CS.S`{.Agda} の要素を並べるので、`φ`{.Agda} の量化子は構成可能集合を走り、真理値は零化命題である。モジュール `Ren`{.Agda} は改名定理 `⊨-rename`{.Agda} を与える。環境 `δ`{.Agda} が変数位置の改名 `ρ`{.Agda} に沿って環境 `γ`{.Agda} と一致する、すなわち `Agrees`{.Agda} をみたすなら、改名された論理式が `γ`{.Agda} で成り立つことと、元の論理式が `δ`{.Agda} で成り立つことは同値である。
+二つの別名が、論理式を読む構造に名前を付ける。構成可能集合の構造 `𝒮̃ʟ`{.Agda} の台 `CS.S`{.Agda} は、`V♯`{.Agda} の集合に構成可能性の証明を添えたものであり、その所属は `_∈ˢ_`{.Agda} である。`L.Constructible`{.Agda} から来る共有の充足関係 `γ ⊨̃ φ`{.Agda} は、論理式 `φ`{.Agda} を構成可能集合で読む。環境 `γ`{.Agda} は `CS.S`{.Agda} の要素を並べるので、`φ`{.Agda} の量化子は構成可能集合を走り、真理値は零化命題である。モジュール `Ren`{.Agda} は改名定理 `⊨-rename`{.Agda} を与える。環境 `δ`{.Agda} が変数位置の改名 `ρ`{.Agda} に沿って環境 `γ`{.Agda} と一致する、すなわち `Agrees`{.Agda} をみたすなら、改名された論理式が `γ`{.Agda} で成り立つことと、元の論理式が `δ`{.Agda} で成り立つことは同値である。
 <!--/-->
 
 ```agda
-module CS = ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+module CS = ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 
-module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename; ⊨-skip )
+module Ren = Sat 𝒮̃ʟ id using ( Agrees; ⊨-rename; ⊨-skip )
 ```
 
 <!--en-->
@@ -426,7 +426,7 @@ The chapter on order types describes a collapse by a table: a set of pairs that 
 <!--/-->
 
 ```agda
-    piFo-out : (v p : CS.S) → ⟨ (v ∷ p ∷ []) ⊨ piFo ⟩♯
+    piFo-out : (v p : CS.S) → ⟨ (v ∷ p ∷ []) ⊨̃ piFo ⟩♯
              → ∥ Σ[ F ∶ CS.S ] (Correct F R × (Complete F R p × ValueIs F R p v)) ∥♯[ ℓ ]
 ```
 
@@ -455,7 +455,7 @@ The chapter on order types describes a collapse by a table: a set of pairs that 
 
 ```agda
     piFo-in : (v p F : CS.S) → Correct F R → Complete F R p → ValueIs F R p v
-            → ⟨ (v ∷ p ∷ []) ⊨ piFo ⟩♯
+            → ⟨ (v ∷ p ∷ []) ⊨̃ piFo ⟩♯
 ```
 
 <!--en-->
@@ -703,7 +703,7 @@ The equation `eu`{.Agda} is the induction hypothesis at `y`{.Agda}, a member of 
 <!--/-->
 
 ```agda
-  piFo-val : (q : CS.S) → q .fst ∈ᵗ M → (v : CS.S) → ⟨ (v ∷ q ∷ []) ⊨ piFo ⟩♯
+  piFo-val : (q : CS.S) → q .fst ∈ᵗ M → (v : CS.S) → ⟨ (v ∷ q ∷ []) ⊨̃ piFo ⟩♯
            → v .fst ≡ C.π (q .fst)
 ```
 
@@ -779,7 +779,7 @@ The tables built below are indexed by a slice of `M`{.Agda}: the elements of `M`
 <!--/-->
 
 ```agda
-      cut-mem : (y : CS.S) → (y CS.∈ˢ cut) ≡ ((y CS.∈ˢ Mʟ) ∧̃ ((y ∷ []) ⊨ cutFo))
+      cut-mem : (y : CS.S) → (y CS.∈ˢ cut) ≡ ((y CS.∈ˢ Mʟ) ∧̃ ((y ∷ []) ⊨̃ cutFo))
       cut-mem = hasSeparationL Mʟ cutFo .fst .snd
 ```
 
@@ -836,7 +836,7 @@ The induction on stages needs a statement that can be proved at a set `q`{.Agda}
   Good : S → S → Type (ℓ-suc ℓ)
   Good δ q = q ∈ᵗ M → q ∈ᵗ Lset δ
            → Σ[ qL ∶ ⟨ isL (C.π q) ⟩ ] ((mq : q ∈ᵗ M)
-                 → ⟨ ((C.π q , qL) ∷ up q mq ∷ []) ⊨ piFo ⟩♯)
+                 → ⟨ ((C.π q , qL) ∷ up q mq ∷ []) ⊨̃ piFo ⟩♯)
 ```
 
 <!--en-->
@@ -850,7 +850,7 @@ The induction on stages needs a statement that can be proved at a set `q`{.Agda}
 ```agda
   isPropGood : (δ q : S) → isProp (Good δ q)
   isPropGood δ q = isPropΠ2 λ _ _ → isPropΣ ((isL (C.π q)) .snd)
-    λ qL → isPropΠ λ mq → (((C.π q , qL) ∷ up q mq ∷ []) ⊨ piFo) .fst .snd
+    λ qL → isPropΠ λ mq → (((C.π q , qL) ∷ up q mq ∷ []) ⊨̃ piFo) .fst .snd
 ```
 
 <!--en-->
@@ -876,8 +876,8 @@ The first part is the proposition `isL (π q)`{.Agda}, and the second part is th
 
 ```agda
     nullΣ {A = isL (C.π q)}
-      {B = λ qL → ((mq' : q ∈ᵗ M) → ⟨ ((C.π q , qL) ∷ up q mq' ∷ []) ⊨ piFo ⟩♯)
-                , isPropΠ λ mq' → (((C.π q , qL) ∷ up q mq' ∷ []) ⊨ piFo) .fst .snd}
+      {B = λ qL → ((mq' : q ∈ᵗ M) → ⟨ ((C.π q , qL) ∷ up q mq' ∷ []) ⊨̃ piFo ⟩♯)
+                , isPropΠ λ mq' → (((C.π q , qL) ∷ up q mq' ∷ []) ⊨̃ piFo) .fst .snd}
 ```
 
 <!--en-->
@@ -890,7 +890,7 @@ Constructibility is null by `nullIsL`{.Agda}. Satisfaction of a formula is a tru
 
 ```agda
       (nullIsL (C.π q))
-      (λ qL P' d' f' mq' → (((C.π q , qL) ∷ up q mq' ∷ []) ⊨ piFo) .snd P' d' (λ p → f' p mq'))
+      (λ qL P' d' f' mq' → (((C.π q , qL) ∷ up q mq' ∷ []) ⊨̃ piFo) .snd P' d' (λ p → f' p mq'))
       P d (λ p → f p mq q∈)
 ```
 
@@ -965,7 +965,7 @@ The slice `Sl`{.Agda} of `M`{.Agda} by the stage consists of the elements of `M`
 
 ```agda
     πʟ-graph : (y : CS.S) (hy : y .fst ∈ᵗ Sl.cut .fst)
-             → ⟨ (πʟ y hy ∷ y ∷ []) ⊨ piFo ⟩♯
+             → ⟨ (πʟ y hy ∷ y ∷ []) ⊨̃ piFo ⟩♯
 ```
 
 <!--en-->
@@ -978,7 +978,7 @@ The slice `Sl`{.Agda} of `M`{.Agda} by the stage consists of the elements of `M`
 
 ```agda
     πʟ-graph y hy =
-      subst (λ y' → ⟨ (πʟ y hy ∷ y' ∷ []) ⊨ piFo ⟩♯) (L≡ refl)
+      subst (λ y' → ⟨ (πʟ y hy ∷ y' ∷ []) ⊨̃ piFo ⟩♯) (L≡ refl)
         (IH (y .fst) my (Sl.cut-out y hy .snd) .snd my)
 ```
 
@@ -1021,7 +1021,7 @@ Functionality asks for exactly one value at each index of the domain. The centre
 
 ```agda
         ; funct = λ y hy → (πʟ y hy , πʟ-graph y hy)
-          , λ { (v , h) → Σ≡Prop (λ w → ((w ∷ y ∷ []) ⊨ piFo) .fst .snd)
+          , λ { (v , h) → Σ≡Prop (λ w → ((w ∷ y ∷ []) ⊨̃ piFo) .fst .snd)
               (sym (L≡ (piFo-val y (Sl.cut-out y hy .fst) v h))) } }
 ```
 
@@ -1328,8 +1328,8 @@ The statement of `wit`{.Agda} says that, in the sense of a sheaf existential, so
 
 ```agda
           wit : (y : CS.S) (hy : y .fst ∈ᵗ Mq.cut .fst)
-              → ∥ Σ[ v ∶ CS.S ] (⟨ (v ∷ y ∷ []) ⊨ piFo ⟩♯
-                                × ((v' : CS.S) → ⟨ (v' ∷ y ∷ []) ⊨ piFo ⟩♯ → v' ≡ v)) ∥♯[ ℓ ]
+              → ∥ Σ[ v ∶ CS.S ] (⟨ (v ∷ y ∷ []) ⊨̃ piFo ⟩♯
+                                × ((v' : CS.S) → ⟨ (v' ∷ y ∷ []) ⊨̃ piFo ⟩♯ → v' ≡ v)) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -1424,7 +1424,7 @@ The function `read`{.Agda} takes the element `y`{.Agda} of the slice and the sat
 <!--/-->
 
 ```agda
-          read : Σ[ y ∶ CS.S ] ((y .fst ∈ᵗ Mq.cut .fst) × ⟨ (wS ∷ y ∷ []) ⊨ piFo ⟩♯)
+          read : Σ[ y ∶ CS.S ] ((y .fst ∈ᵗ Mq.cut .fst) × ⟨ (wS ∷ y ∷ []) ⊨̃ piFo ⟩♯)
                → w ∈ᵗ C.π q
 ```
 
@@ -1523,8 +1523,8 @@ It lies in the slice `Mq`{.Agda} because `y`{.Agda} belongs to `M`{.Agda} and to
 <!--/-->
 
 ```agda
-      good : (mq' : q ∈ᵗ M) → ⟨ ((C.π q , πq-isL) ∷ up q mq' ∷ []) ⊨ piFo ⟩♯
-      good mq' = subst (λ q' → ⟨ ((C.π q , πq-isL) ∷ q' ∷ []) ⊨ piFo ⟩♯) (L≡ refl)
+      good : (mq' : q ∈ᵗ M) → ⟨ ((C.π q , πq-isL) ∷ up q mq' ∷ []) ⊨̃ piFo ⟩♯
+      good mq' = subst (λ q' → ⟨ ((C.π q , πq-isL) ∷ q' ∷ []) ⊨̃ piFo ⟩♯) (L≡ refl)
         (piFo-in (C.π q , πq-isL) qS Tab Tab-correct (complete-of qS cl)
           (valueIs-of qS mq cl (C.π q , πq-isL) refl))
 ```
@@ -1847,8 +1847,8 @@ The formula defines `Φ`{.Agda} in the following sense. The field `defines`{.Agd
 <!--/-->
 
 ```agda
-      defines : (Z : CS.S) → ⟨ (Φ Z ∷ Z ∷ []) ⊨ ΦFo ⟩♯
-      only    : (Z Z' : CS.S) → ⟨ (Z' ∷ Z ∷ []) ⊨ ΦFo ⟩♯ → Z' ≡ Φ Z
+      defines : (Z : CS.S) → ⟨ (Φ Z ∷ Z ∷ []) ⊨̃ ΦFo ⟩♯
+      only    : (Z Z' : CS.S) → ⟨ (Z' ∷ Z ∷ []) ⊨̃ ΦFo ⟩♯ → Z' ≡ Φ Z
 ```
 
 <!--en-->
@@ -2845,7 +2845,7 @@ The two readings are `opaque`{.Agda} and unfold `keyIn`{.Agda}, so they are the 
 
 ```agda
         keyIn-in : (lookup s γ) .fst ∈ᵗ C₀ .fst → (c : V♯)
-                 → (lookup s γ) .fst ≡ pr (# (suc k)) c → ⟨ γ ⊨ keyIn s a ⟩♯
+                 → (lookup s γ) .fst ≡ pr (# (suc k)) c → ⟨ γ ⊨̃ keyIn s a ⟩♯
         keyIn-in h c q = h , ∣ numAt , ( hsuc , ∣ cS , hpr ∣♯ ) ∣♯
 ```
 
@@ -2886,7 +2886,7 @@ The successor atom holds by `sucAtL-adequate`{.Agda}: the element `numAt`{.Agda}
 <!--/-->
 
 ```agda
-          hsuc : ⟨ (numAt ∷ γ) ⊨ sucAtL (suc a) zero ⟩♯
+          hsuc : ⟨ (numAt ∷ γ) ⊨̃ sucAtL (suc a) zero ⟩♯
           hsuc = subst ⟨_⟩♯ (sym (sucAtL-adequate (suc a) zero (numAt ∷ γ)))
             (cong sucV (sym qa))
 ```
@@ -2900,7 +2900,7 @@ The pair atom holds by `prAtL-adequate`{.Agda}, because the entry at `s`{.Agda} 
 <!--/-->
 
 ```agda
-          hpr : ⟨ (cS ∷ numAt ∷ γ) ⊨ prAtL (suc (suc s)) (suc zero) zero ⟩♯
+          hpr : ⟨ (cS ∷ numAt ∷ γ) ⊨̃ prAtL (suc (suc s)) (suc zero) zero ⟩♯
           hpr = subst ⟨_⟩♯
             (sym (prAtL-adequate (suc (suc s)) (suc zero) zero (cS ∷ numAt ∷ γ))) q
 ```
@@ -2914,7 +2914,7 @@ The pair atom holds by `prAtL-adequate`{.Agda}, because the entry at `s`{.Agda} 
 <!--/-->
 
 ```agda
-        keyIn-out : ⟨ γ ⊨ keyIn s a ⟩♯
+        keyIn-out : ⟨ γ ⊨̃ keyIn s a ⟩♯
                   → ((lookup s γ) .fst ∈ᵗ C₀ .fst)
                   × ∥ Σ[ c ∶ V♯ ] ((lookup s γ) .fst ≡ pr (# (suc k)) c) ∥♯[ ℓ ]
 ```
@@ -2941,8 +2941,8 @@ The function `atNum`{.Agda} receives a set `z`{.Agda} that is the successor of t
 <!--/-->
 
 ```agda
-          atNum : Σ[ z ∶ CS.S ] ( ⟨ (z ∷ γ) ⊨ sucAtL (suc a) zero ⟩♯
-                                × ⟨ (z ∷ γ) ⊨ ∃̇ (prAtL (suc (suc s)) (suc zero) zero) ⟩♯ )
+          atNum : Σ[ z ∶ CS.S ] ( ⟨ (z ∷ γ) ⊨̃ sucAtL (suc a) zero ⟩♯
+                                × ⟨ (z ∷ γ) ⊨̃ ∃̇ (prAtL (suc (suc s)) (suc zero) zero) ⟩♯ )
                 → ∥ Σ[ c ∶ V♯ ] ((lookup s γ) .fst ≡ pr (# (suc k)) c) ∥♯[ ℓ ]
 ```
 
@@ -3129,10 +3129,10 @@ The readings are `opaque`{.Agda} and unfold `bodyFo`{.Agda}. The first three pro
 <!--/-->
 
 ```agda
-        b-num : ⟨ γ₇ ⊨ bodyFo ⟩♯ → k .fst ∈ᵗ ωʟ .fst
+        b-num : ⟨ γ₇ ⊨̃ bodyFo ⟩♯ → k .fst ∈ᵗ ωʟ .fst
         b-num h = h .fst
 
-        b-key : ⟨ γ₇ ⊨ bodyFo ⟩♯ → ⟨ γ₇ ⊨ keyIn i3 i4 ⟩♯
+        b-key : ⟨ γ₇ ⊨̃ bodyFo ⟩♯ → ⟨ γ₇ ⊨̃ keyIn i3 i4 ⟩♯
         b-key h = h .snd .fst
 ```
 
@@ -3145,7 +3145,7 @@ The readings are `opaque`{.Agda} and unfold `bodyFo`{.Agda}. The first three pro
 <!--/-->
 
 ```agda
-        b-env : ⟨ γ₇ ⊨ bodyFo ⟩♯ → ⟨ γ₇ ⊨ envOverAt i2 i4 i6 ⟩♯
+        b-env : ⟨ γ₇ ⊨̃ bodyFo ⟩♯ → ⟨ γ₇ ⊨̃ envOverAt i2 i4 i6 ⟩♯
         b-env h = h .snd .snd .fst
 ```
 
@@ -3159,7 +3159,7 @@ The readings are `opaque`{.Agda} and unfold `bodyFo`{.Agda}. The first three pro
 
 ```agda
         b-cons : {m : ℕ} (g : Fin m → V♯) → e .fst ≡ env g
-               → ⟨ γ₇ ⊨ bodyFo ⟩♯ → e' .fst ≡ env (cons (w .fst) g)
+               → ⟨ γ₇ ⊨̃ bodyFo ⟩♯ → e' .fst ≡ env (cons (w .fst) g)
         b-cons g hE h =
           subst ⟨_⟩♯ (consAtL-adequate i1 i5 i2 γ₇ g hE) (h .snd .snd .snd .fst)
 ```
@@ -3173,7 +3173,7 @@ The readings are `opaque`{.Agda} and unfold `bodyFo`{.Agda}. The first three pro
 <!--/-->
 
 ```agda
-        b-tab : ⟨ γ₇ ⊨ bodyFo ⟩♯ → pr (s .fst) (T .fst) ∈ᵗ SM.pairs .fst
+        b-tab : ⟨ γ₇ ⊨̃ bodyFo ⟩♯ → pr (s .fst) (T .fst) ∈ᵗ SM.pairs .fst
         b-tab h = subst ⟨_⟩♯ (appC-adequate SM.pairs i3 i0 γ₇) (h .snd .snd .snd .snd .fst)
 ```
 
@@ -3195,10 +3195,10 @@ The readings are `opaque`{.Agda} and unfold `bodyFo`{.Agda}. The first three pro
 <!--/-->
 
 ```agda
-        b-mem : ⟨ γ₇ ⊨ bodyFo ⟩♯ → e' .fst ∈ᵗ T .fst
+        b-mem : ⟨ γ₇ ⊨̃ bodyFo ⟩♯ → e' .fst ∈ᵗ T .fst
         b-mem h = h .snd .snd .snd .snd .snd .fst
 
-        b-stage : ⟨ γ₇ ⊨ bodyFo ⟩♯ → w .fst ∈ᵗ A .fst
+        b-stage : ⟨ γ₇ ⊨̃ bodyFo ⟩♯ → w .fst ∈ᵗ A .fst
         b-stage h = h .snd .snd .snd .snd .snd .snd .fst
 ```
 
@@ -3211,7 +3211,7 @@ The readings are `opaque`{.Agda} and unfold `bodyFo`{.Agda}. The first three pro
 <!--/-->
 
 ```agda
-        b-min : {m : ℕ} (g : Fin m → V♯) → e .fst ≡ env g → ⟨ γ₇ ⊨ bodyFo ⟩♯ → Min g
+        b-min : {m : ℕ} (g : Fin m → V♯) → e .fst ≡ env g → ⟨ γ₇ ⊨̃ bodyFo ⟩♯ → Min g
         b-min g hE h w' hw' e'' qe hm hr =
           lower (h .snd .snd .snd .snd .snd .snd .snd w' hw' ∣ e'' , (hc , hm) ∣♯
             (subst ⟨_⟩♯ (sym (appC-adequate Rel i0 i6 (w' ∷ γ₇))) hr))
@@ -3227,7 +3227,7 @@ The extension atom for `e''`{.Agda} holds by `consAtL-adequate`{.Agda}, from the
 
 ```agda
           where
-          hc : ⟨ (e'' ∷ w' ∷ γ₇) ⊨ consAtL i0 i1 i4 ⟩♯
+          hc : ⟨ (e'' ∷ w' ∷ γ₇) ⊨̃ consAtL i0 i1 i4 ⟩♯
           hc = subst ⟨_⟩♯ (sym (consAtL-adequate i0 i1 i4 (e'' ∷ w' ∷ γ₇) g hE)) qe
 ```
 
@@ -3241,10 +3241,10 @@ The extension atom for `e''`{.Agda} holds by `consAtL-adequate`{.Agda}, from the
 
 ```agda
         b-fill : {m : ℕ} (g : Fin m → V♯) → e .fst ≡ env g
-               → k .fst ∈ᵗ ωʟ .fst → ⟨ γ₇ ⊨ keyIn i3 i4 ⟩♯ → ⟨ γ₇ ⊨ envOverAt i2 i4 i6 ⟩♯
+               → k .fst ∈ᵗ ωʟ .fst → ⟨ γ₇ ⊨̃ keyIn i3 i4 ⟩♯ → ⟨ γ₇ ⊨̃ envOverAt i2 i4 i6 ⟩♯
                → e' .fst ≡ env (cons (w .fst) g) → pr (s .fst) (T .fst) ∈ᵗ SM.pairs .fst
                → e' .fst ∈ᵗ T .fst → w .fst ∈ᵗ A .fst → Min g
-               → ⟨ γ₇ ⊨ bodyFo ⟩♯
+               → ⟨ γ₇ ⊨̃ bodyFo ⟩♯
 ```
 
 <!--en-->
@@ -3319,8 +3319,8 @@ The sets `T`{.Agda}, `e'`{.Agda}, `e`{.Agda}, `s`{.Agda} and `k`{.Agda} only ser
 <!--/-->
 
 ```agda
-      witFo-in : (w Z T e' e s k : CS.S) → ⟨ Env T e' e s k w Z ⊨ bodyFo ⟩♯
-               → ⟨ (w ∷ Z ∷ []) ⊨ witFo ⟩♯
+      witFo-in : (w Z T e' e s k : CS.S) → ⟨ Env T e' e s k w Z ⊨̃ bodyFo ⟩♯
+               → ⟨ (w ∷ Z ∷ []) ⊨̃ witFo ⟩♯
       witFo-in w Z T e' e s k h = ∣ k , ∣ s , ∣ e , ∣ e' , ∣ T , h ∣♯ ∣♯ ∣♯ ∣♯ ∣♯
 ```
 
@@ -3333,9 +3333,9 @@ The sets `T`{.Agda}, `e'`{.Agda}, `e`{.Agda}, `s`{.Agda} and `k`{.Agda} only ser
 <!--/-->
 
 ```agda
-      witFo-out : (w Z : CS.S) → ⟨ (w ∷ Z ∷ []) ⊨ witFo ⟩♯
+      witFo-out : (w Z : CS.S) → ⟨ (w ∷ Z ∷ []) ⊨̃ witFo ⟩♯
                 → ∥ Σ[ T ∶ CS.S ] Σ[ e' ∶ CS.S ] Σ[ e ∶ CS.S ] Σ[ s ∶ CS.S ] Σ[ k ∶ CS.S ]
-                     ⟨ Env T e' e s k w Z ⊨ bodyFo ⟩♯ ∥♯[ ℓ ]
+                     ⟨ Env T e' e s k w Z ⊨̃ bodyFo ⟩♯ ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -3364,7 +3364,7 @@ The sets `T`{.Agda}, `e'`{.Agda}, `e`{.Agda}, `s`{.Agda} and `k`{.Agda} only ser
     LeastWitness : CS.S → CS.S → CS.S → CS.S → Type (ℓ-suc ℓ)
     LeastWitness Z e s z =
       ∥ Σ[ T ∶ CS.S ] Σ[ e' ∶ CS.S ] Σ[ k ∶ CS.S ]
-          ⟨ Env T e' e s k z Z ⊨ bodyFo ⟩♯ ∥♯[ ℓ ]
+          ⟨ Env T e' e s k z Z ⊨̃ bodyFo ⟩♯ ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -3484,8 +3484,8 @@ The remaining four positions follow in the same way.
 
 ```agda
       body₉-read : (T e' k Z e s z p q : CS.S)
-                 → ⟨ Γ₉ T e' k Z e s z p q ⊨ body₉ ⟩♯
-                 ≡ ⟨ Env T e' e s k z Z ⊨ bodyFo ⟩♯
+                 → ⟨ Γ₉ T e' k Z e s z p q ⊨̃ body₉ ⟩♯
+                 ≡ ⟨ Env T e' e s k z Z ⊨̃ bodyFo ⟩♯
 ```
 
 <!--en-->
@@ -3526,7 +3526,7 @@ The remaining four positions follow in the same way.
 
 ```agda
       leastWitness-in : (Z e s z p q : CS.S) → LeastWitness Z e s z
-                      → ⟨ (Z ∷ e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ leastWitnessFo ⟩♯
+                      → ⟨ (Z ∷ e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ leastWitnessFo ⟩♯
 ```
 
 <!--en-->
@@ -3539,8 +3539,8 @@ The remaining four positions follow in the same way.
 
 ```agda
       leastWitness-in Z e s z p q = rec♯
-        (((Z ∷ e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ leastWitnessFo) .fst)
-        (((Z ∷ e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ leastWitnessFo) .snd)
+        (((Z ∷ e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ leastWitnessFo) .fst)
+        (((Z ∷ e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ leastWitnessFo) .snd)
         (λ { (T , e' , k , h) →
           ∣ k , ∣ e' , ∣ T , transport (sym (body₉-read T e' k Z e s z p q)) h ∣♯ ∣♯ ∣♯ })
 ```
@@ -3555,7 +3555,7 @@ The remaining four positions follow in the same way.
 
 ```agda
       leastWitness-out : (Z e s z p q : CS.S)
-                       → ⟨ (Z ∷ e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ leastWitnessFo ⟩♯
+                       → ⟨ (Z ∷ e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ leastWitnessFo ⟩♯
                        → LeastWitness Z e s z
 ```
 
@@ -3581,7 +3581,7 @@ The innermost function `at₃`{.Agda} has all three witnesses. It returns the sh
 <!--/-->
 
 ```agda
-        at₃ : (k e' : CS.S) → Σ[ T ∶ CS.S ] ⟨ Γ₉ T e' k Z e s z p q ⊨ body₉ ⟩♯
+        at₃ : (k e' : CS.S) → Σ[ T ∶ CS.S ] ⟨ Γ₉ T e' k Z e s z p q ⊨̃ body₉ ⟩♯
             → LeastWitness Z e s z
         at₃ k e' (T , h') = ∣ T , e' , k , transport (body₉-read T e' k Z e s z p q) h' ∣♯
 ```
@@ -3595,7 +3595,7 @@ The function `at₂`{.Agda} has `k`{.Agda} and `e'`{.Agda} and opens the innermo
 <!--/-->
 
 ```agda
-        at₂ : (k : CS.S) → Σ[ e' ∶ CS.S ] ∥ Σ[ T ∶ CS.S ] ⟨ Γ₉ T e' k Z e s z p q ⊨ body₉ ⟩♯ ∥♯[ ℓ ]
+        at₂ : (k : CS.S) → Σ[ e' ∶ CS.S ] ∥ Σ[ T ∶ CS.S ] ⟨ Γ₉ T e' k Z e s z p q ⊨̃ body₉ ⟩♯ ∥♯[ ℓ ]
             → LeastWitness Z e s z
         at₂ k (e' , h') = bind♯ h' (at₃ k e')
 ```
@@ -3610,7 +3610,7 @@ The function `at₁`{.Agda} has `k`{.Agda} and opens the existential for `e'`{.A
 
 ```agda
         at₁ : Σ[ k ∶ CS.S ] ∥ Σ[ e' ∶ CS.S ] ∥ Σ[ T ∶ CS.S ]
-                ⟨ Γ₉ T e' k Z e s z p q ⊨ body₉ ⟩♯ ∥♯[ ℓ ] ∥♯[ ℓ ]
+                ⟨ Γ₉ T e' k Z e s z p q ⊨̃ body₉ ⟩♯ ∥♯[ ℓ ] ∥♯[ ℓ ]
             → LeastWitness Z e s z
         at₁ (k , h') = bind♯ h' (at₂ k)
 ```
@@ -3689,7 +3689,7 @@ The function `body`{.Agda} receives the sets `T`{.Agda}, `e'`{.Agda}, `k`{.Agda}
 
 ```agda
         body : Σ[ T ∶ CS.S ] Σ[ e' ∶ CS.S ] Σ[ k ∶ CS.S ]
-                 ⟨ Env T e' e s k z Z ⊨ bodyFo ⟩♯
+                 ⟨ Env T e' e s k z Z ⊨̃ bodyFo ⟩♯
              → ∥ LeastWitnessData Z e s ∥♯[ ℓ ]
 ```
 
@@ -3810,7 +3810,7 @@ The remaining argument of `rec♯`{.Agda} is the existential given by `freeCode-
 <!--/-->
 
 ```agda
-      witFo-leastWitness : (z Z : CS.S) → ⟨ (z ∷ Z ∷ []) ⊨ witFo ⟩♯
+      witFo-leastWitness : (z Z : CS.S) → ⟨ (z ∷ Z ∷ []) ⊨̃ witFo ⟩♯
                          → ∥ Σ[ e ∶ CS.S ] Σ[ s ∶ CS.S ] LeastWitness Z e s z ∥♯[ ℓ ]
 ```
 
@@ -3843,7 +3843,7 @@ Two least witnesses at the same tuple and key are equal. Let a candidate witness
 <!--/-->
 
 ```agda
-    private module WitnessBody (z T e' e s k Z : CS.S) (hb : ⟨ Env T e' e s k z Z ⊨ bodyFo ⟩♯) where
+    private module WitnessBody (z T e' e s k Z : CS.S) (hb : ⟨ Env T e' e s k z Z ⊨̃ bodyFo ⟩♯) where
 ```
 
 <!--en-->
@@ -3934,7 +3934,7 @@ The module `WitnessUnique`{.Agda} compares two witnesses `z`{.Agda} and `z'`{.Ag
 <!--/-->
 
 ```agda
-    private module WitnessUnique (Z e s z T e' k : CS.S) (hb : ⟨ Env T e' e s k z Z ⊨ bodyFo ⟩♯) (z' T₂ e'₂ k₂ : CS.S) (hb₂ : ⟨ Env T₂ e'₂ e s k₂ z' Z ⊨ bodyFo ⟩♯) (n : ℕ) (qk : k .fst ≡ # n) where
+    private module WitnessUnique (Z e s z T e' k : CS.S) (hb : ⟨ Env T e' e s k z Z ⊨̃ bodyFo ⟩♯) (z' T₂ e'₂ k₂ : CS.S) (hb₂ : ⟨ Env T₂ e'₂ e s k₂ z' Z ⊨̃ bodyFo ⟩♯) (n : ℕ) (qk : k .fst ≡ # n) where
 ```
 
 <!--en-->
@@ -4021,7 +4021,7 @@ The two memberships of the pairs in `pairs`{.Agda} give the values as `p`{.Agda}
 
 ```agda
       not-below : (a b : CS.S) (ha : a .fst ∈ᵗ A .fst) (hb' : b .fst ∈ᵗ A .fst)
-                  (Ta e'a ka : CS.S) (hba : ⟨ Env Ta e'a e s ka a Z ⊨ bodyFo ⟩♯)
+                  (Ta e'a ka : CS.S) (hba : ⟨ Env Ta e'a e s ka a Z ⊨̃ bodyFo ⟩♯)
                   (e'b : CS.S) → e'b .fst ≡ env (cons (b .fst) N.g′) → e'b .fst ∈ᵗ Ta .fst
                 → relOf wL (b .fst , hb') (a .fst , ha) → ⊥₀
 ```
@@ -4157,9 +4157,9 @@ The function `inner`{.Agda} takes the data of both witnesses.
 
 ```agda
         inner : (Σ[ T ∶ CS.S ] Σ[ e' ∶ CS.S ] Σ[ k ∶ CS.S ]
-                   ⟨ Env T e' e s k z Z ⊨ bodyFo ⟩♯)
+                   ⟨ Env T e' e s k z Z ⊨̃ bodyFo ⟩♯)
               → (Σ[ T₂ ∶ CS.S ] Σ[ e'₂ ∶ CS.S ] Σ[ k₂ ∶ CS.S ]
-                   ⟨ Env T₂ e'₂ e s k₂ z' Z ⊨ bodyFo ⟩♯)
+                   ⟨ Env T₂ e'₂ e s k₂ z' Z ⊨̃ bodyFo ⟩♯)
               → z .fst ≡ z' .fst
 ```
 
@@ -4423,7 +4423,7 @@ The environment `γ₇`{.Agda} lists the seven sets: `T`{.Agda}, the extension `
 <!--/-->
 
 ```agda
-      c1 : ⟨ γ₇ ⊨ (var i4 ∈̇ con ωʟ) ⟩♯
+      c1 : ⟨ γ₇ ⊨̃ (var i4 ∈̇ con ωʟ) ⟩♯
       c1 = #∈ω k
 ```
 
@@ -4436,7 +4436,7 @@ The environment `γ₇`{.Agda} lists the seven sets: `T`{.Agda}, the extension `
 <!--/-->
 
 ```agda
-      c2 : ⟨ γ₇ ⊨ keyIn i3 i4 ⟩♯
+      c2 : ⟨ γ₇ ⊨̃ keyIn i3 i4 ⟩♯
       c2 = KeyIn.keyIn-in i3 i4 γ₇ k refl
         (subst (λ u → u ∈ᵗ C₀ .fst) (sym (keyOf-fst (suc k) χ)) (freeCode-in (suc k) χ))
         ((limitCode χ) .fst) (keyOf-fst (suc k) χ)
@@ -4451,7 +4451,7 @@ The environment `γ₇`{.Agda} lists the seven sets: `T`{.Agda}, the extension `
 <!--/-->
 
 ```agda
-      c3 : ⟨ γ₇ ⊨ envOverAt i2 i4 i6 ⟩♯
+      c3 : ⟨ γ₇ ⊨̃ envOverAt i2 i4 i6 ⟩♯
       c3 = envOverAt-transport (Z ∷ nn k ∷ e ∷ []) γ₇ i2 i1 i0 i2 i4 i6 refl refl refl
              (envOver Z g)
 ```
@@ -4571,7 +4571,7 @@ That `w'`{.Agda} satisfies `χ`{.Agda} follows from the membership of `e''`{.Agd
 <!--/-->
 
 ```agda
-      least : ⟨ (aS ∷ Z ∷ []) ⊨ witFo ⟩♯
+      least : ⟨ (aS ∷ Z ∷ []) ⊨̃ witFo ⟩♯
       least = witFo-in aS Z T (ext a) e sS (nn k)
         (BodyRd.b-fill T (ext a) e sS (nn k) aS Z g′ refl c1 c2 c3 c4 c5 c6 c7 c8)
 ```
@@ -4592,7 +4592,7 @@ Conversely, suppose that the seven sets satisfy `bodyFo`{.Agda}, with the elemen
 
 ```agda
     module Out (Z : CS.S) (Z⊆ : (z : S) → z ∈ᵗ Z .fst → z ∈ᵗ Lset lam)
-               (w T e' e s k : CS.S) (h : ⟨ Env T e' e s k w Z ⊨ bodyFo ⟩♯) where
+               (w T e' e s k : CS.S) (h : ⟨ Env T e' e s k w Z ⊨̃ bodyFo ⟩♯) where
 ```
 
 <!--en-->
@@ -5004,7 +5004,7 @@ Let `Z`{.Agda} be a constructible set. The sets to be put into `Φ Z`{.Agda} are
 
 ```agda
     Body : CS.S → CS.S → Type (ℓ-suc ℓ)
-    Body Z w = (w .fst ∈ᵗ Z .fst) ⊎ ((w .fst ≡ ∅) ⊎ ⟨ (w ∷ Z ∷ []) ⊨ witFo ⟩♯)
+    Body Z w = (w .fst ∈ᵗ Z .fst) ⊎ ((w .fst ≡ ∅) ⊎ ⟨ (w ∷ Z ∷ []) ⊨̃ witFo ⟩♯)
 ```
 
 <!--en-->
@@ -5016,7 +5016,7 @@ Let `Z`{.Agda} be a constructible set. The sets to be put into `Φ Z`{.Agda} are
 <!--/-->
 
 ```agda
-    wit-L : (Z w : CS.S) → ⟨ (w ∷ Z ∷ []) ⊨ witFo ⟩♯ → w .fst ∈ᵗ Lset lam
+    wit-L : (Z w : CS.S) → ⟨ (w ∷ Z ∷ []) ⊨̃ witFo ⟩♯ → w .fst ∈ᵗ Lset lam
     wit-L Z w hw = rec♯ ((w .fst ∈ Lset lam) .fst) ((w .fst ∈ Lset lam) .snd)
       (λ { (T , e' , e , s , k , h) → BodyRd.b-stage T e' e s k w Z h })
       (witFo-out w Z hw)
@@ -5049,7 +5049,7 @@ Let `Z`{.Agda} be a constructible set. The sets to be put into `Φ Z`{.Agda} are
 ```agda
       private
         rs : (Z'' w : CS.S)
-           → ⟨ (Z'' ∷ w ∷ []) ⊨ renameFo ρs witFo ⟩♯ ≡ ⟨ (w ∷ Z'' ∷ []) ⊨ witFo ⟩♯
+           → ⟨ (Z'' ∷ w ∷ []) ⊨̃ renameFo ρs witFo ⟩♯ ≡ ⟨ (w ∷ Z'' ∷ []) ⊨̃ witFo ⟩♯
         rs Z'' w = cong ⟨_⟩♯ (Ren.⊨-rename ρs witFo (Z'' ∷ w ∷ []) (w ∷ Z'' ∷ []) (ags Z'' w))
 ```
 
@@ -5062,7 +5062,7 @@ Let `Z`{.Agda} be a constructible set. The sets to be put into `Φ Z`{.Agda} are
 <!--/-->
 
 ```agda
-      sep-out : (Z w : CS.S) → ⟨ (w ∷ []) ⊨ sepFo Z ⟩♯ → ∥ Body Z w ∥♯[ ℓ ]
+      sep-out : (Z w : CS.S) → ⟨ (w ∷ []) ⊨̃ sepFo Z ⟩♯ → ∥ Body Z w ∥♯[ ℓ ]
       sep-out Z w h = bind♯ h (λ
         { (inl hz) → ∣ inl hz ∣♯
         ; (inr h') → bind♯ h' (λ
@@ -5079,7 +5079,7 @@ The second disjunct gives the equation with `∅`{.Agda}. In the third, the exis
 ```agda
           { (inl e) → ∣ inr (inl e) ∣♯
           ; (inr hw) → map♯ (λ { (Z'' , (eZ , hr)) → inr (inr
-              (subst (λ u → ⟨ (w ∷ u ∷ []) ⊨ witFo ⟩♯) (L≡ {x = Z''} {y = Z} eZ)
+              (subst (λ u → ⟨ (w ∷ u ∷ []) ⊨̃ witFo ⟩♯) (L≡ {x = Z''} {y = Z} eZ)
                 (transport (rs Z'' w) hr))) }) hw }) })
 ```
 
@@ -5092,7 +5092,7 @@ The second disjunct gives the equation with `∅`{.Agda}. In the third, the exis
 <!--/-->
 
 ```agda
-      sep-in : (Z w : CS.S) → Body Z w → ⟨ (w ∷ []) ⊨ sepFo Z ⟩♯
+      sep-in : (Z w : CS.S) → Body Z w → ⟨ (w ∷ []) ⊨̃ sepFo Z ⟩♯
       sep-in Z w (inl hz) = ∣ inl hz ∣♯
       sep-in Z w (inr (inl e)) = ∣ inr ∣ inl e ∣♯ ∣♯
       sep-in Z w (inr (inr hw)) = ∣ inr ∣ inr ∣ Z , (refl , transport (sym (rs Z w)) hw) ∣♯ ∣♯ ∣♯
@@ -5121,7 +5121,7 @@ The second disjunct gives the equation with `∅`{.Agda}. In the third, the exis
 <!--/-->
 
 ```agda
-      Φ-mem : (Z w : CS.S) → (w CS.∈ˢ Φ Z) ≡ ((w CS.∈ˢ Bnd Z) ∧̃ ((w ∷ []) ⊨ sepFo Z))
+      Φ-mem : (Z w : CS.S) → (w CS.∈ˢ Φ Z) ≡ ((w CS.∈ˢ Bnd Z) ∧̃ ((w ∷ []) ⊨̃ sepFo Z))
       Φ-mem Z = hasSeparationL (Bnd Z) (sepFo Z) .fst .snd
 ```
 
@@ -5211,7 +5211,7 @@ The record `StepPack`{.Agda} asks for a formula `ΦFo`{.Agda} that defines `Φ`{
 ```agda
       private
         rf : (w Z' Z : CS.S)
-           → ⟨ (w ∷ Z' ∷ Z ∷ []) ⊨ renameFo skip witFo ⟩♯ ≡ ⟨ (w ∷ Z ∷ []) ⊨ witFo ⟩♯
+           → ⟨ (w ∷ Z' ∷ Z ∷ []) ⊨̃ renameFo skip witFo ⟩♯ ≡ ⟨ (w ∷ Z ∷ []) ⊨̃ witFo ⟩♯
         rf w Z' Z = cong ⟨_⟩♯ (Ren.⊨-skip witFo w Z' Z [])
 ```
 
@@ -5224,7 +5224,7 @@ The record `StepPack`{.Agda} asks for a formula `ΦFo`{.Agda} that defines `Φ`{
 <!--/-->
 
 ```agda
-      bodyF-out : (w Z' Z : CS.S) → ⟨ (w ∷ Z' ∷ Z ∷ []) ⊨ bodyF ⟩♯ → ∥ Body Z w ∥♯[ ℓ ]
+      bodyF-out : (w Z' Z : CS.S) → ⟨ (w ∷ Z' ∷ Z ∷ []) ⊨̃ bodyF ⟩♯ → ∥ Body Z w ∥♯[ ℓ ]
       bodyF-out w Z' Z h = bind♯ h (λ
         { (inl hz) → ∣ inl hz ∣♯
 ```
@@ -5252,7 +5252,7 @@ The second alternative gives the equation with `∅`{.Agda}, and in the third th
 <!--/-->
 
 ```agda
-      bodyF-in : (w Z' Z : CS.S) → Body Z w → ⟨ (w ∷ Z' ∷ Z ∷ []) ⊨ bodyF ⟩♯
+      bodyF-in : (w Z' Z : CS.S) → Body Z w → ⟨ (w ∷ Z' ∷ Z ∷ []) ⊨̃ bodyF ⟩♯
       bodyF-in w Z' Z (inl hz) = ∣ inl hz ∣♯
       bodyF-in w Z' Z (inr (inl e)) = ∣ inr ∣ inl e ∣♯ ∣♯
       bodyF-in w Z' Z (inr (inr hw)) = ∣ inr ∣ inr (transport (sym (rf w Z' Z)) hw) ∣♯ ∣♯
@@ -5267,9 +5267,9 @@ The second alternative gives the equation with `∅`{.Agda}, and in the third th
 <!--/-->
 
 ```agda
-      Φ-defines : (Z : CS.S) → ⟨ (Φ Z ∷ Z ∷ []) ⊨ ΦFo ⟩♯
+      Φ-defines : (Z : CS.S) → ⟨ (Φ Z ∷ Z ∷ []) ⊨̃ ΦFo ⟩♯
       Φ-defines Z w =
-          (λ h → rec♯ (((w ∷ Φ Z ∷ Z ∷ []) ⊨ bodyF) .fst) (((w ∷ Φ Z ∷ Z ∷ []) ⊨ bodyF) .snd)
+          (λ h → rec♯ (((w ∷ Φ Z ∷ Z ∷ []) ⊨̃ bodyF) .fst) (((w ∷ Φ Z ∷ Z ∷ []) ⊨̃ bodyF) .snd)
                    (bodyF-in w (Φ Z) Z) (Φ-out Z w h))
 ```
 
@@ -5295,7 +5295,7 @@ Conversely, if `bodyF`{.Agda} holds, then `bodyF-out`{.Agda} gives `Body Z w`{.A
 <!--/-->
 
 ```agda
-      Φ-only : (Z Z' : CS.S) → ⟨ (Z' ∷ Z ∷ []) ⊨ ΦFo ⟩♯ → Z' ≡ Φ Z
+      Φ-only : (Z Z' : CS.S) → ⟨ (Z' ∷ Z ∷ []) ⊨̃ ΦFo ⟩♯ → Z' ≡ Φ Z
       Φ-only Z Z' h = extensionalL (λ v → Ω♯⁺≡ (fwd v) (bwd v))
         where
 ```
@@ -5325,7 +5325,7 @@ Backward, a member `v`{.Agda} of `Φ Z`{.Agda} gives `Body Z v`{.Agda} by `Φ-ou
 ```agda
         bwd : (v : CS.S) → v .fst ∈ᵗ (Φ Z) .fst → v .fst ∈ᵗ Z' .fst
         bwd v hv = h v .snd
-          (rec♯ (((v ∷ Z' ∷ Z ∷ []) ⊨ bodyF) .fst) (((v ∷ Z' ∷ Z ∷ []) ⊨ bodyF) .snd)
+          (rec♯ (((v ∷ Z' ∷ Z ∷ []) ⊨̃ bodyF) .fst) (((v ∷ Z' ∷ Z ∷ []) ⊨̃ bodyF) .snd)
             (bodyF-in v Z' Z) (Φ-out Z v hv))
 ```
 
@@ -5373,7 +5373,7 @@ The function `viaWit`{.Agda} treats the case in which `zS`{.Agda} satisfies `wit
 
 ```agda
       viaWit : Σ[ T ∶ CS.S ] Σ[ e' ∶ CS.S ] Σ[ e ∶ CS.S ] Σ[ s ∶ CS.S ] Σ[ k ∶ CS.S ]
-                 ⟨ Env T e' e s k zS Z ⊨ bodyFo ⟩♯
+                 ⟨ Env T e' e s k zS Z ⊨̃ bodyFo ⟩♯
              → ∥ Reads Z z ∥♯[ ℓ ]
 ```
 

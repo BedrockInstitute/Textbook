@@ -31,10 +31,10 @@ module L.Axioms.Numerals {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; rec♯; map♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; sep; 𝒮ᵥ; extensionality; Path♯ )
+open import V.Hierarchy {ℓ} using ( V♯; sep; 𝒮̃ᵥ; extensionality; Path♯ )
 open import V.Constructions {ℓ} Ω♯r
   using ( ∅-empty; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←; sucV; ∈sucV→; ∈sucV←; ∈sucV-inl; self∈sucV; #_ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ )
 open import L.Axioms.Basic {ℓ} Ω♯r
   using ( hasPairL; hasUnionL; module PairOf; module UnionOf; isL-directed; ∅ʟ )
 ```
@@ -42,23 +42,23 @@ open import L.Axioms.Basic {ℓ} Ω♯r
 <!--en-->
 ## Underlying sets of constructible sets
 
-An element of the carrier of `𝒮ʟ`{.Agda} is a set of the hierarchy together with a certificate that it is constructible, so every constructible set has an underlying set in `V♯`{.Agda}, read off by `.fst`{.Agda}. The model of `L` provides its own empty set, pairs and unions only through specifications. For pairs, `hasPairL`{.Agda} says that the constructible sets with exactly the two required members form a contractible type, and the description operator `℩`{.Agda} selects its centre. Nothing in this selection says which set of the hierarchy underlies the centre. We open the vocabulary needed to state the answer: the structure of `L`, the membership of the hierarchy, the connectives of null propositions, the types `SetOf`{.Agda} and `℩`{.Agda} of the model, and the named equations `NumeralZero`{.Agda} and `NumeralSuc`{.Agda} of a numeral chain, which the two lemmas on `numeralL`{.Agda} below prove.
+An element of the carrier of `𝒮̃ʟ`{.Agda} is a set of the hierarchy together with a certificate that it is constructible, so every constructible set has an underlying set in `V♯`{.Agda}, read off by `.fst`{.Agda}. The model of `L` provides its own empty set, pairs and unions only through specifications. For pairs, `hasPairL`{.Agda} says that the constructible sets with exactly the two required members form a contractible type, and the description operator `℩`{.Agda} selects its centre. Nothing in this selection says which set of the hierarchy underlies the centre. We open the vocabulary needed to state the answer: the structure of `L`, the membership of the hierarchy, the connectives of null propositions, the types `SetOf`{.Agda} and `℩`{.Agda} of the model, and the named equations `NumeralZero`{.Agda} and `NumeralSuc`{.Agda} of a numeral chain, which the two lemmas on `numeralL`{.Agda} below prove.
 <!--zh-->
 ## 可构造集合的[底层]{.gloss}集合
 
-`𝒮ʟ`{.Agda} 的载体元素是[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证书，所以每个可构造集合在 `V♯`{.Agda} 中都有[底层]{.gloss}集合，由 `.fst`{.Agda} 读出。`L` 的模型只通过规格提供它自己的空集、配对与并集。以配对为例，`hasPairL`{.Agda} 说：恰以两个给定集合为成员的可构造集合构成一个可缩类型，而描述算子 `℩`{.Agda} 选出它的中心。这一选择并没有说明中心对应[层级]{.term-ref #hierarchy}中的哪个集合。我们打开陈述答案所需的词汇：`L` 的结构、[层级]{.term-ref #hierarchy}的成员关系、零化命题的联结词，模型的类型 `SetOf`{.Agda} 与 `℩`{.Agda}，以及数码链的具名方程 `NumeralZero`{.Agda} 与 `NumeralSuc`{.Agda}，下面关于 `numeralL`{.Agda} 的两条引理证明它们。
+`𝒮̃ʟ`{.Agda} 的载体元素是[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证书，所以每个可构造集合在 `V♯`{.Agda} 中都有[底层]{.gloss}集合，由 `.fst`{.Agda} 读出。`L` 的模型只通过规格提供它自己的空集、配对与并集。以配对为例，`hasPairL`{.Agda} 说：恰以两个给定集合为成员的可构造集合构成一个可缩类型，而描述算子 `℩`{.Agda} 选出它的中心。这一选择并没有说明中心对应[层级]{.term-ref #hierarchy}中的哪个集合。我们打开陈述答案所需的词汇：`L` 的结构、[层级]{.term-ref #hierarchy}的成员关系、零化命题的联结词，模型的类型 `SetOf`{.Agda} 与 `℩`{.Agda}，以及数码链的具名方程 `NumeralZero`{.Agda} 与 `NumeralSuc`{.Agda}，下面关于 `numeralL`{.Agda} 的两条引理证明它们。
 <!--ja-->
 ## 構成可能集合の基礎となる集合
 
-`𝒮ʟ`{.Agda} の台の要素は、階層の集合とそれが構成可能である証明書の対であり、したがってすべての構成可能集合は `V♯`{.Agda} に基礎となる集合をもつ。それは `.fst`{.Agda} で読み取られる。`L` のモデルは、自身の空集合、対、和集合を仕様を通してのみ与える。対については、`hasPairL`{.Agda} が、与えられた二つの集合をちょうど成員とする構成可能集合が可縮な型をなすことを述べ、記述演算子 `℩`{.Agda} がその中心を選ぶ。この選択は、中心の基礎となる集合が階層のどの集合であるかを何も語らない。答えを述べるのに必要な語彙、すなわち `L` の構造、階層の所属関係、零化命題の結合子、モデルの型 `SetOf`{.Agda} と `℩`{.Agda}、数項の列についての名前つきの等式 `NumeralZero`{.Agda} と `NumeralSuc`{.Agda} を開く。後の `numeralL`{.Agda} についての二つの補題がこれらを証明する。
+`𝒮̃ʟ`{.Agda} の台の要素は、階層の集合とそれが構成可能である証明書の対であり、したがってすべての構成可能集合は `V♯`{.Agda} に基礎となる集合をもつ。それは `.fst`{.Agda} で読み取られる。`L` のモデルは、自身の空集合、対、和集合を仕様を通してのみ与える。対については、`hasPairL`{.Agda} が、与えられた二つの集合をちょうど成員とする構成可能集合が可縮な型をなすことを述べ、記述演算子 `℩`{.Agda} がその中心を選ぶ。この選択は、中心の基礎となる集合が階層のどの集合であるかを何も語らない。答えを述べるのに必要な語彙、すなわち `L` の構造、階層の所属関係、零化命題の結合子、モデルの型 `SetOf`{.Agda} と `℩`{.Agda}、数項の列についての名前つきの等式 `NumeralZero`{.Agda} と `NumeralSuc`{.Agda} を開く。後の `numeralL`{.Agda} についての二つの補題がこれらを証明する。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ ) renaming ( _∈ˢ_ to _∈_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ ) renaming ( _∈ˢ_ to _∈_ )
 open Connectives {ℓ}
 
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf; ℩; NumeralZero; NumeralSuc )
 ```
 
@@ -396,19 +396,19 @@ The numerals of `L` are defined by recursion, starting at the empty set `∅ʟ`{
 <!--en-->
 ## Membership in a numeral
 
-The projection equation gives the members of each numeral in terms of the hierarchy. The zeroth numeral has none. The members of the successor are those of the previous numeral and that numeral itself, combined by the disjunction `∨̃`{.Agda} of null propositions, with equality `≈ˢ`{.Agda} of the structure `𝒮ʟ`{.Agda} for the second alternative. These two statements are what the axiom of infinity needs.
+The projection equation gives the members of each numeral in terms of the hierarchy. The zeroth numeral has none. The members of the successor are those of the previous numeral and that numeral itself, combined by the disjunction `∨̃`{.Agda} of null propositions, with equality `≈ˢ`{.Agda} of the structure `𝒮̃ʟ`{.Agda} for the second alternative. These two statements are what the axiom of infinity needs.
 
 **Lemma** (`numeralL-zero`{.Agda}) No constructible set belongs to `numeralL zero`{.Agda}. A membership would give, through `numeralL-fst`{.Agda}, a member of the empty set of the hierarchy, which `∅-empty`{.Agda} refutes.
 <!--zh-->
 ## 数码中的成员关系
 
-投影等式把每个数码的成员用[层级]{.term-ref #hierarchy}来刻画。零号数码没有成员。后继的成员，是前一个数码的成员加上该数码本身，二者由零化命题的析取 `∨̃`{.Agda} 合并，第二个选项用结构 `𝒮ʟ`{.Agda} 的等词 `≈ˢ`{.Agda}。无穷公理需要的就是这两个陈述。
+投影等式把每个数码的成员用[层级]{.term-ref #hierarchy}来刻画。零号数码没有成员。后继的成员，是前一个数码的成员加上该数码本身，二者由零化命题的析取 `∨̃`{.Agda} 合并，第二个选项用结构 `𝒮̃ʟ`{.Agda} 的等词 `≈ˢ`{.Agda}。无穷公理需要的就是这两个陈述。
 
 **引理** (`numeralL-zero`{.Agda}) 没有可构造集合属于 `numeralL zero`{.Agda}。一个成员关系会经 `numeralL-fst`{.Agda} 给出[层级]{.term-ref #hierarchy}空集的一个成员，而 `∅-empty`{.Agda} 反驳了它。
 <!--ja-->
 ## 数項の成員
 
-射影の等式により、各数項の成員が階層によって記述される。零番目の数項には成員がない。後者の成員は、前の数項の成員とその数項自身であり、両者は零化命題の論理和 `∨̃`{.Agda} で結ばれ、第二の選択肢には構造 `𝒮ʟ`{.Agda} の等号 `≈ˢ`{.Agda} を用いる。無限公理が必要とするのは、この二つの主張である。
+射影の等式により、各数項の成員が階層によって記述される。零番目の数項には成員がない。後者の成員は、前の数項の成員とその数項自身であり、両者は零化命題の論理和 `∨̃`{.Agda} で結ばれ、第二の選択肢には構造 `𝒮̃ʟ`{.Agda} の等号 `≈ˢ`{.Agda} を用いる。無限公理が必要とするのは、この二つの主張である。
 
 **補題** (`numeralL-zero`{.Agda}) どの構成可能集合も `numeralL zero`{.Agda} に属さない。所属があれば `numeralL-fst`{.Agda} を通して階層の空集合の成員が得られるが、`∅-empty`{.Agda} がそれを反駁する。
 <!--/-->

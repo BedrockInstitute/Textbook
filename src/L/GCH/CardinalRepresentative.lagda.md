@@ -44,12 +44,12 @@ module L.GCH.CardinalRepresentative {ℓ : Level} (ds : Description ℓ) (Ω♯r
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∣_∣♯; bind♯; squash♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL; module LeastCardInjL )
 open import L.WellOrder.Base {ℓ} using ( IsLeast; module SWO♯ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
@@ -73,8 +73,8 @@ An element of `S`{.Agda} is a set of the hierarchy together with a proof that it
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

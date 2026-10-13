@@ -32,12 +32,12 @@ module L.Choice.InternalWellOrder {ℓ : Level} (ds : Description ℓ) (Ω♯r :
 open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; suc-ord )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; 𝒟ₒ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset; Lset→isL; 𝒟ₒ; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; Lset-suc )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( stageBound )
@@ -63,20 +63,20 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2; sh3; sh6 )
 <!--en-->
 ## The setting
 
-Everything here takes place in the constructible universe. We read formulas in the structure `𝒮ʟ`{.Agda}, whose carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and whose membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}. The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared satisfaction relation of the constructible universe, imported from `L.Constructible`{.Agda}.
+Everything here takes place in the constructible universe. We read formulas in the structure `𝒮̃ʟ`{.Agda}, whose carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and whose membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}. The satisfaction `γ ⊨̃ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared satisfaction relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
 ## 设定
 
-本章的一切都发生在可构造宇宙之中。公式在结构 `𝒮ʟ`{.Agda} 中解释，其载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「其可构造」的证明组成，其成员关系 `_∈ˢ_`{.Agda} 的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，是从 `L.Constructible`{.Agda} 导入的、各章共用的可构造宇宙的满足关系。
+本章的一切都发生在可构造宇宙之中。公式在结构 `𝒮̃ʟ`{.Agda} 中解释，其载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「其可构造」的证明组成，其成员关系 `_∈ˢ_`{.Agda} 的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 处的满足关系 `γ ⊨̃ φ`{.Agda}，是从 `L.Constructible`{.Agda} 导入的、各章共用的可构造宇宙的满足关系。
 <!--ja-->
 ## 設定
 
-本章のすべては構成可能宇宙の中で行われる。論理式は構造 `𝒮ʟ`{.Agda} で解釈する。その台 `S`{.Agda} は `V♯`{.Agda} の集合に「構成可能である」という証明を添えたものからなり、その帰属 `_∈ˢ_`{.Agda} の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
+本章のすべては構成可能宇宙の中で行われる。論理式は構造 `𝒮̃ʟ`{.Agda} で解釈する。その台 `S`{.Agda} は `V♯`{.Agda} の集合に「構成可能である」という証明を添えたものからなり、その帰属 `_∈ˢ_`{.Agda} の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨̃ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -265,7 +265,7 @@ Once all six witnesses are bound, the final comparison is the satisfaction `Step
     opaque
       StepHolds : (tw pw rl cs ro c0 : S) → Type (ℓ-suc ℓ)
       StepHolds tw pw rl cs ro c0 =
-        ⟨ (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ StepAt iOrd iRel iTow iCod iNil (sh6 u) (sh6 v) ⟩♯
+        ⟨ (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨̃ StepAt iOrd iRel iTow iCod iNil (sh6 u) (sh6 v) ⟩♯
 ```
 
 <!--en-->
@@ -279,7 +279,7 @@ Satisfying an existential quantifier in the constructible universe is a sheaf ex
 ```agda
     Six : (tw pw rl cs ro c0 : S) → Type (ℓ-suc ℓ)
     Six tw pw rl cs ro c0 =
-        ⟨ (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ (var zero ≐ con (AllCodes ∅ʟ)) ⟩♯
+        ⟨ (c0 ∷ ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨̃ (var zero ≐ con (AllCodes ∅ʟ)) ⟩♯
       × StepHolds tw pw rl cs ro c0
 ```
 
@@ -294,7 +294,7 @@ The layer `Five`{.Agda} adds the equation that fixes `ro`{.Agda} to `codeOrder`{
 ```agda
     Five : (tw pw rl cs ro : S) → Type (ℓ-suc ℓ)
     Five tw pw rl cs ro =
-        ⟨ (ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ (var zero ≐ con codeOrder) ⟩♯
+        ⟨ (ro ∷ cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨̃ (var zero ≐ con codeOrder) ⟩♯
       × ∥ Σ[ c0 ∶ S ] Six tw pw rl cs ro c0 ∥♯[ ℓ ]
 ```
 
@@ -309,7 +309,7 @@ The layer `Four`{.Agda} adds the clause `CodesAt`{.Agda} for the set of codes `c
 ```agda
     Four : (tw pw rl cs : S) → Type (ℓ-suc ℓ)
     Four tw pw rl cs =
-        ⟨ (cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ CodesAt zero (sh3 zero) ⟩♯
+        ⟨ (cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨̃ CodesAt zero (sh3 zero) ⟩♯
       × ∥ Σ[ ro ∶ S ] Five tw pw rl cs ro ∥♯[ ℓ ]
 ```
 
@@ -324,7 +324,7 @@ The layer `Three`{.Agda} adds the table clause `appAt`{.Agda} for the entry `rl`
 ```agda
     Three : (tw pw rl : S) → Type (ℓ-suc ℓ)
     Three tw pw rl =
-        ⟨ (rl ∷ pw ∷ tw ∷ γ) ⊨ appAt (sh3 f) (sh3 d) zero ⟩♯
+        ⟨ (rl ∷ pw ∷ tw ∷ γ) ⊨̃ appAt (sh3 f) (sh3 d) zero ⟩♯
       × ∥ Σ[ cs ∶ S ] Four tw pw rl cs ∥♯[ ℓ ]
 ```
 
@@ -339,7 +339,7 @@ The layer `Two`{.Agda} concerns the definable power set `pw`{.Agda}. It begins w
 ```agda
     Two : (tw pw : S) → Type (ℓ-suc ℓ)
     Two tw pw =
-        ⟨ (pw ∷ tw ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
+        ⟨ (pw ∷ tw ∷ γ) ⊨̃ DefAt zero (suc zero) ⟩♯
 ```
 
 <!--en-->
@@ -366,7 +366,7 @@ The outermost layer `One`{.Agda} is the clause `LsetGraphAt`{.Agda} for the towe
 
 ```agda
     One : (tw : S) → Type (ℓ-suc ℓ)
-    One tw = ⟨ (tw ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩♯ × ∥ Σ[ pw ∶ S ] Two tw pw ∥♯[ ℓ ]
+    One tw = ⟨ (tw ∷ γ) ⊨̃ LsetGraphAt zero (suc d) ⟩♯ × ∥ Σ[ pw ∶ S ] Two tw pw ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -492,8 +492,8 @@ With the identifications packaged, we can read a complete tuple of witnesses. Th
 ```agda
   private
     atAll : (tw pw rl cs ro c0 : S)
-          → ⟨ (tw ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩♯
-          → ⟨ (pw ∷ tw ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
+          → ⟨ (tw ∷ γ) ⊨̃ LsetGraphAt zero (suc d) ⟩♯
+          → ⟨ (pw ∷ tw ∷ γ) ⊨̃ DefAt zero (suc zero) ⟩♯
 ```
 
 <!--en-->
@@ -507,8 +507,8 @@ Next come the memberships of the two compared sets in `pw`{.Agda}, the table cla
 ```agda
           → (lookup u γ) .fst ∈ᵗ pw .fst
           → (lookup v γ) .fst ∈ᵗ pw .fst
-          → ⟨ (rl ∷ pw ∷ tw ∷ γ) ⊨ appAt (sh3 f) (sh3 d) zero ⟩♯
-          → ⟨ (cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨ CodesAt zero (sh3 zero) ⟩♯
+          → ⟨ (rl ∷ pw ∷ tw ∷ γ) ⊨̃ appAt (sh3 f) (sh3 d) zero ⟩♯
+          → ⟨ (cs ∷ rl ∷ pw ∷ tw ∷ γ) ⊨̃ CodesAt zero (sh3 zero) ⟩♯
 ```
 
 <!--en-->
@@ -703,7 +703,7 @@ The first clause says that the tower satisfies the graph of the stage, which is 
 <!--/-->
 
 ```agda
-      hg : ⟨ (towerS δ od ∷ γ) ⊨ LsetGraphAt zero (suc d) ⟩♯
+      hg : ⟨ (towerS δ od ∷ γ) ⊨̃ LsetGraphAt zero (suc d) ⟩♯
       hg = Lset-defines zero (suc d) (towerS δ od ∷ γ) od (towerS-fst δ od)
 ```
 
@@ -716,7 +716,7 @@ The second says that the power set satisfies `DefAt`{.Agda}. The adequacy `DefAt
 <!--/-->
 
 ```agda
-      hdef : ⟨ (powS δ od ∷ towerS δ od ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
+      hdef : ⟨ (powS δ od ∷ towerS δ od ∷ γ) ⊨̃ DefAt zero (suc zero) ⟩♯
       hdef = subst ⟨_⟩♯ (sym (DefAt-stage δ od zero (suc zero) (powS δ od ∷ towerS δ od ∷ γ) (towerS-fst δ od)))
         (powS-fst δ od)
 ```
@@ -743,7 +743,7 @@ The table clause is the membership of the pair of `δ`{.Agda} and `rl`{.Agda} in
 <!--/-->
 
 ```agda
-      happ : ⟨ (rl ∷ powS δ od ∷ towerS δ od ∷ γ) ⊨ appAt (sh3 f) (sh3 d) zero ⟩♯
+      happ : ⟨ (rl ∷ powS δ od ∷ towerS δ od ∷ γ) ⊨̃ appAt (sh3 f) (sh3 d) zero ⟩♯
       happ = subst ⟨_⟩♯ (sym (appAt-adequate (sh3 f) (sh3 d) zero (rl ∷ powS δ od ∷ towerS δ od ∷ γ))) hpr
 ```
 
@@ -756,7 +756,7 @@ The clause for the codes is `CodesAt-in`{.Agda} at the code set of the stage.
 <!--/-->
 
 ```agda
-      hcs : ⟨ (AllCodes (LsetS δ od) ∷ rl ∷ powS δ od ∷ towerS δ od ∷ γ) ⊨ CodesAt zero (sh3 zero) ⟩♯
+      hcs : ⟨ (AllCodes (LsetS δ od) ∷ rl ∷ powS δ od ∷ towerS δ od ∷ γ) ⊨̃ CodesAt zero (sh3 zero) ⟩♯
       hcs = CodesAt-in (LsetS δ od) zero (sh3 zero)
         (AllCodes (LsetS δ od) ∷ rl ∷ powS δ od ∷ towerS δ od ∷ γ) (towerS-fst δ od) refl
 ```
@@ -910,7 +910,7 @@ The innermost component is the final comparison `h`{.Agda}, which `hstep`{.Agda}
 ```agda
   opaque
     unfolding Stp StepHolds
-    read : ((r : S) → pr δ (r .fst) ∈ᵗ (lookup f γ) .fst → IsRel δ r) → ⟨ γ ⊨ Stp d f u v ⟩♯ → Goal
+    read : ((r : S) → pr δ (r .fst) ∈ᵗ (lookup f γ) .fst → IsRel δ r) → ⟨ γ ⊨̃ Stp d f u v ⟩♯ → Goal
     read vals h = rec♯ GoalP nGoal k₁ h
       where
 ```
@@ -1063,7 +1063,7 @@ The continuation `k₁`{.Agda} opens the layer for `pw`{.Agda}, which completes 
 ```agda
     fill : (r : S) → pr δ (r .fst) ∈ᵗ (lookup f γ) .fst → IsRel δ r
          → Under δ (stepOrder δ od) ((lookup u γ) .fst) ((lookup v γ) .fst)
-         → ⟨ γ ⊨ Stp d f u v ⟩♯
+         → ⟨ γ ⊨̃ Stp d f u v ⟩♯
     fill r hpr hrel (hx , (hy , cmp)) = Pack.packAll r hpr hrel hx hy cmp
 ```
 

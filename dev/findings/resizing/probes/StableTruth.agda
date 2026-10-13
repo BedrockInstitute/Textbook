@@ -24,13 +24,13 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Semantics
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; _∈_; 𝒮ᵥ; Path♯; nullPath; locallySmall; ∈-small
+  using ( V♯; sett; _∈_; 𝒮̃ᵥ; Path♯; nullPath; locallySmall; ∈-small
         ; separate₀; separate₀→; separate₀←; extensionality; isSheafV♯ )
 import V.Constructions
 
 open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv; fiber )
 
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ------------------------------------------------------------------------
 -- Stable truth values at level ℓ+1
@@ -53,7 +53,7 @@ mk Q st = Q , stable→null (ℓ-suc ℓ) Q st
 ∈⁺ A x = mk ((A ∈ x) .fst) (null→stableˢ ((A ∈ x) .fst) (∈-small A x) ((A ∈ x) .snd))
 
 𝒮⁺ : ZFStructure (ℓ-suc ℓ) Ω⁺
-𝒮⁺ = record { S = V♯ ; isSetS = ZFStructure.isSetS 𝒮ᵥ ; _≈ˢ_ = ≈⁺ ; _∈ˢ_ = ∈⁺ }
+𝒮⁺ = record { S = V♯ ; isSetS = ZFStructure.isSetS 𝒮̃ᵥ ; _≈ˢ_ = ≈⁺ ; _∈ˢ_ = ∈⁺ }
 
 ⊤⁺ ⊥⁺ : Ω⁺
 ⊤⁺ = ⊤ , null⊤ (ℓ-suc ℓ)

@@ -35,12 +35,12 @@ open import Base.InternalClassical using ( byCasesˢ; hasSize )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; ∈-small; locallySmall; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; nullPath; ∈-small; locallySmall; recPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; #∈ω; boundingOrd )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡; _⊨_ )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( Lset-cumul; ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
@@ -113,20 +113,20 @@ The two assumptions enter as follows. Ω♯-resizing `Ω♯r`{.Agda} is passed o
 <!--en-->
 ## Notation
 
-The carrier `S`{.Agda} of the constructible structure consists of the constructible sets of the hierarchy, each paired with its proof of constructibility; `x .fst`{.Agda} is the underlying set of `x : S`{.Agda}. Membership between underlying sets is a null proposition, and `x ∈ᵗ y`{.Agda} is its type of proofs. For elements of `S` the same relation is the truth value `x ∈ˢ y`{.Agda}, and `_∧̃_`{.Agda} conjoins two such truth values. The satisfaction `γ ⊨ φ`{.Agda} evaluates the formula `φ`{.Agda} in the environment `γ`{.Agda} inside the constructible structure, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its type of proofs. The least ordinals `LeastOrd`{.Agda} and `leastOrd`{.Agda} come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
+The carrier `S`{.Agda} of the constructible structure consists of the constructible sets of the hierarchy, each paired with its proof of constructibility; `x .fst`{.Agda} is the underlying set of `x : S`{.Agda}. Membership between underlying sets is a null proposition, and `x ∈ᵗ y`{.Agda} is its type of proofs. For elements of `S` the same relation is the truth value `x ∈ˢ y`{.Agda}, and `_∧̃_`{.Agda} conjoins two such truth values. The satisfaction `γ ⊨̃ φ`{.Agda} evaluates the formula `φ`{.Agda} in the environment `γ`{.Agda} inside the constructible structure, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its type of proofs. The least ordinals `LeastOrd`{.Agda} and `leastOrd`{.Agda} come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
 ## 记号
 
-可构造结构的载体 `S`{.Agda} 由层级中的可构造集合组成，每个集合都配有它可构造的证明；`x .fst`{.Agda} 是 `x : S`{.Agda} 的底层集合。底层集合之间的成员关系是零化命题，`x ∈ᵗ y`{.Agda} 是它的证明类型。对 `S` 的元素，同一关系是真值 `x ∈ˢ y`{.Agda}，`_∧̃_`{.Agda} 把两个这样的真值合取。满足关系 `γ ⊨ φ`{.Agda} 在可构造结构内部，于环境 `γ`{.Agda} 中对公式 `φ`{.Agda} 求值，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的证明类型。最小序数 `LeastOrd`{.Agda} 与 `leastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
+可构造结构的载体 `S`{.Agda} 由层级中的可构造集合组成，每个集合都配有它可构造的证明；`x .fst`{.Agda} 是 `x : S`{.Agda} 的底层集合。底层集合之间的成员关系是零化命题，`x ∈ᵗ y`{.Agda} 是它的证明类型。对 `S` 的元素，同一关系是真值 `x ∈ˢ y`{.Agda}，`_∧̃_`{.Agda} 把两个这样的真值合取。满足关系 `γ ⊨̃ φ`{.Agda} 在可构造结构内部，于环境 `γ`{.Agda} 中对公式 `φ`{.Agda} 求值，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的证明类型。最小序数 `LeastOrd`{.Agda} 与 `leastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
 ## 記法
 
-構成可能構造の台 `S`{.Agda} は、階層の構成可能集合からなり、各集合は構成可能であることの証明を伴う。`x .fst`{.Agda} は `x : S`{.Agda} の基礎となる集合である。基礎となる集合の間の帰属は零化命題であり、`x ∈ᵗ y`{.Agda} はその証明の型である。`S` の要素については、同じ関係が真理値 `x ∈ˢ y`{.Agda} であり、`_∧̃_`{.Agda} は二つの真理値の連言をとる。充足 `γ ⊨ φ`{.Agda} は、論理式 `φ`{.Agda} を環境 `γ`{.Agda} で構成可能構造の内部において評価し、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその証明の型である。最小の順序数 `LeastOrd`{.Agda} と `leastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
+構成可能構造の台 `S`{.Agda} は、階層の構成可能集合からなり、各集合は構成可能であることの証明を伴う。`x .fst`{.Agda} は `x : S`{.Agda} の基礎となる集合である。基礎となる集合の間の帰属は零化命題であり、`x ∈ᵗ y`{.Agda} はその証明の型である。`S` の要素については、同じ関係が真理値 `x ∈ˢ y`{.Agda} であり、`_∧̃_`{.Agda} は二つの真理値の連言をとる。充足 `γ ⊨̃ φ`{.Agda} は、論理式 `φ`{.Agda} を環境 `γ`{.Agda} で構成可能構造の内部において評価し、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} はその証明の型である。最小の順序数 `LeastOrd`{.Agda} と `leastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ public using ( S; isSetS; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ public using ( S; isSetS; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 open V.Description.LeastOrdinal {ℓ} Ω♯r using ( LeastOrd; leastOrd )
 ```
@@ -454,7 +454,7 @@ The graph has to be a set of `L`, so the condition `Wit`{.Agda} must be written 
 ```agda
     private
       rd : (E : S) (k : ℕ) (y z v : S)
-         → ⟨ (v ∷ y ∷ z ∷ []) ⊨ appC E i2 i0 ⟩♯ → ⟨ (v ∷ y ∷ z ∷ []) ⊨ tagAtL i1 k i0 ⟩♯
+         → ⟨ (v ∷ y ∷ z ∷ []) ⊨̃ appC E i2 i0 ⟩♯ → ⟨ (v ∷ y ∷ z ∷ []) ⊨̃ tagAtL i1 k i0 ⟩♯
          → Holds E z v × (y .fst ≡ pr (# k) (v .fst))
 ```
 
@@ -483,7 +483,7 @@ The graph has to be a set of `L`, so the condition `Wit`{.Agda} must be written 
 ```agda
       wr : (E : S) (k : ℕ) (y z v : S)
          → Holds E z v → y .fst ≡ pr (# k) (v .fst)
-         → ⟨ (v ∷ y ∷ z ∷ []) ⊨ appC E i2 i0 ⟩♯ × ⟨ (v ∷ y ∷ z ∷ []) ⊨ tagAtL i1 k i0 ⟩♯
+         → ⟨ (v ∷ y ∷ z ∷ []) ⊨̃ appC E i2 i0 ⟩♯ × ⟨ (v ∷ y ∷ z ∷ []) ⊨̃ tagAtL i1 k i0 ⟩♯
 ```
 
 <!--en-->
@@ -509,7 +509,7 @@ The graph has to be a set of `L`, so the condition `Wit`{.Agda} must be written 
 <!--/-->
 
 ```agda
-    fo-out : (y z : S) → ⟨ (y ∷ z ∷ []) ⊨ fo ⟩♯ → ∥ Wit y z ∥♯[ ℓ ]
+    fo-out : (y z : S) → ⟨ (y ∷ z ∷ []) ⊨̃ fo ⟩♯ → ∥ Wit y z ∥♯[ ℓ ]
     fo-out y z = map♯
       (λ { (inl (h , hv)) → inl (h , map♯ (λ { (v , (ha , ht)) → v , rd E₁ 0 y z v ha ht }) hv)
          ; (inr (h , hv)) → inr ((λ z∈ → lower (h z∈))
@@ -525,7 +525,7 @@ The graph has to be a set of `L`, so the condition `Wit`{.Agda} must be written 
 <!--/-->
 
 ```agda
-    fo-in : (y z : S) → Wit y z → ⟨ (y ∷ z ∷ []) ⊨ fo ⟩♯
+    fo-in : (y z : S) → Wit y z → ⟨ (y ∷ z ∷ []) ⊨̃ fo ⟩♯
     fo-in y z (inl (h , hv)) =
       ∣ inl (h , map♯ (λ { (v , (ha , ht)) → v , wr E₁ 0 y z v ha ht }) hv) ∣♯
 ```
@@ -732,7 +732,7 @@ The right-hand lemma replaces `leftStep`{.Agda} by `rightStep`{.Agda}.
 
 ```agda
     Sat : S → S → hProp (ℓ-suc ℓ)
-    Sat z y = ((y ∷ z ∷ []) ⊨ fo) .fst
+    Sat z y = ((y ∷ z ∷ []) ⊨̃ fo) .fst
 ```
 
 <!--en-->
@@ -874,7 +874,7 @@ A left value and a right value cannot occur together, since the left one puts `z
 ```agda
   opaque
     choose : (z : S) → Mem z → Σ[ y ∶ S ] ⟨ Sat z y ⟩
-    choose z m = extract isSheafL (Sat z) (λ y → ((y ∷ z ∷ []) ⊨ fo) .snd) (uniq z) (exists z m)
+    choose z m = extract isSheafL (Sat z) (λ y → ((y ∷ z ∷ []) ⊨̃ fo) .snd) (uniq z) (exists z m)
 ```
 
 <!--en-->
@@ -898,7 +898,7 @@ A left value and a right value cannot occur together, since the left one puts `z
   fn : (z : S) → Mem z → S
   fn z m = choose z m .fst
 
-  defines : (z : S) (m : Mem z) → ⟨ (fn z m ∷ z ∷ []) ⊨ fo ⟩♯
+  defines : (z : S) (m : Mem z) → ⟨ (fn z m ∷ z ∷ []) ⊨̃ fo ⟩♯
   defines z m = choose z m .snd
 ```
 
@@ -911,7 +911,7 @@ A left value and a right value cannot occur together, since the left one puts `z
 <!--/-->
 
 ```agda
-  only : (z : S) (m : Mem z) (y : S) → ⟨ (y ∷ z ∷ []) ⊨ fo ⟩♯ → y ≡ fn z m
+  only : (z : S) (m : Mem z) (y : S) → ⟨ (y ∷ z ∷ []) ⊨̃ fo ⟩♯ → y ≡ fn z m
   only z m y h = uniq z y (fn z m) h (defines z m)
 ```
 
@@ -1336,7 +1336,7 @@ The selection of a least witness, `Least`{.Agda}, is stated for a formula with t
 
 ```agda
     have-γ : (z : S) → Mem z
-           → ∥ Σ[ p ∶ S ] ((p .fst ∈ᵗ Lset γ) × ⟨ (p ∷ z ∷ []) ⊨ graphFo ⟩♯) ∥♯[ ℓ ]
+           → ∥ Σ[ p ∶ S ] ((p .fst ∈ᵗ Lset γ) × ⟨ (p ∷ z ∷ []) ⊨̃ graphFo ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -1660,8 +1660,8 @@ The graph formula is `fo`{.Agda}. It holds of the value by computation (`refl`{.
 ```agda
 nullInjCode : (F a b : S) → isNull ℓ (InjCode F a b , isPropInjCode F a b)
 nullInjCode F a b P d f =
-    ((F ∷ a ∷ []) ⊨ svAt zero) .snd P d (λ p → f p .fst)
-  , ((F ∷ a ∷ []) ⊨ domAt zero (suc zero)) .snd P d (λ p → f p .snd .fst)
+    ((F ∷ a ∷ []) ⊨̃ svAt zero) .snd P d (λ p → f p .fst)
+  , ((F ∷ a ∷ []) ⊨̃ domAt zero (suc zero)) .snd P d (λ p → f p .snd .fst)
 ```
 
 <!--en-->
@@ -1673,7 +1673,7 @@ The third condition, injectivity of the graph, and the fourth, the range bound, 
 <!--/-->
 
 ```agda
-  , ((F ∷ a ∷ []) ⊨ injAt zero) .snd P d (λ p → f p .snd .snd .fst)
+  , ((F ∷ a ∷ []) ⊨̃ injAt zero) .snd P d (λ p → f p .snd .snd .fst)
   , (λ x y h → (y .fst ∈ b .fst) .snd P d (λ p → f p .snd .snd .snd x y h))
 ```
 
@@ -1887,7 +1887,7 @@ Fix a set `Z`{.Agda} and a code `E`{.Agda} of an injection of `Z`{.Agda} into `�
 
 ```agda
       D₂-spec : (z : S) → (z ∈ˢ D₂)
-              ≡ ((z ∈ˢ ΦZ) ∧̃ ((z ∷ []) ⊨ ¬̇ (var i0 ∈̇ con Z)))
+              ≡ ((z ∈ˢ ΦZ) ∧̃ ((z ∷ []) ⊨̃ ¬̇ (var i0 ∈̇ con Z)))
       D₂-spec z = hasSeparationL ΦZ (¬̇ (var i0 ∈̇ con Z)) .fst .snd z
 ```
 
@@ -1926,7 +1926,7 @@ For `D₂-out`{.Agda}, the specification gives a pair of the membership in `ΦZ`
       D₂-out : (z : S) → z .fst ∈ᵗ D₂ .fst → z .fst ∈ᵗ ΦZ .fst × (z .fst ∈ᵗ Z .fst → ⊥₀)
       D₂-out z h = r .fst , λ z∈ → lower (r .snd z∈)
         where
-        r : z .fst ∈ᵗ ΦZ .fst × ⟨ (z ∷ []) ⊨ ¬̇ (var i0 ∈̇ con Z) ⟩♯
+        r : z .fst ∈ᵗ ΦZ .fst × ⟨ (z ∷ []) ⊨̃ ¬̇ (var i0 ∈̇ con Z) ⟩♯
         r = subst ⟨_⟩♯ (D₂-spec z) h
 ```
 
@@ -1954,7 +1954,7 @@ For `D₂-out`{.Agda}, the specification gives a pair of the membership in `ΦZ`
 
 ```agda
       D∅-spec : (z : S) → (z ∈ˢ D∅)
-              ≡ ((z ∈ˢ D₂) ∧̃ ((z ∷ []) ⊨ var i0 ≐ con ∅ʟ))
+              ≡ ((z ∈ˢ D₂) ∧̃ ((z ∷ []) ⊨̃ var i0 ≐ con ∅ʟ))
       D∅-spec z = hasSeparationL D₂ (var i0 ≐ con ∅ʟ) .fst .snd z
 ```
 
@@ -2018,7 +2018,7 @@ Both readings are the specification, used by transport in the two directions.
 
 ```agda
       Dw-spec : (z : S) → (z ∈ˢ Dw)
-              ≡ ((z ∈ˢ D₂) ∧̃ ((z ∷ []) ⊨ ¬̇ (var i0 ≐ con ∅ʟ)))
+              ≡ ((z ∈ˢ D₂) ∧̃ ((z ∷ []) ⊨̃ ¬̇ (var i0 ≐ con ∅ʟ)))
       Dw-spec z = hasSeparationL D₂ (¬̇ (var i0 ≐ con ∅ʟ)) .fst .snd z
 ```
 
@@ -2057,7 +2057,7 @@ As for `D₂-out`{.Agda}, the specification gives a pair, and `lower`{.Agda} tur
       Dw-out : (z : S) → z .fst ∈ᵗ Dw .fst → z .fst ∈ᵗ D₂ .fst × (z .fst ≡ ∅ → ⊥₀)
       Dw-out z h = r .fst , λ q → lower (r .snd q)
         where
-        r : z .fst ∈ᵗ D₂ .fst × ⟨ (z ∷ []) ⊨ ¬̇ (var i0 ≐ con ∅ʟ) ⟩♯
+        r : z .fst ∈ᵗ D₂ .fst × ⟨ (z ∷ []) ⊨̃ ¬̇ (var i0 ≐ con ∅ʟ) ⟩♯
         r = subst ⟨_⟩♯ (Dw-spec z) h
 ```
 
@@ -2211,7 +2211,7 @@ A proper least witness `z`{.Agda} in `Dw`{.Agda} is determined by two data: the 
 
 ```agda
       pin₅-in : (e s z p q : S) → B.LeastWitness Z e s z
-              → ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ pin₅ ⟩♯
+              → ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ pin₅ ⟩♯
       pin₅-in e s z p q h =
         pin-in Z B.leastWitnessFo (e ∷ s ∷ z ∷ p ∷ q ∷ [])
           (B.leastWitness-in Z e s z p q h)
@@ -2226,7 +2226,7 @@ The converse first removes the pin by `pin-out`{.Agda}, then reads the formula b
 <!--/-->
 
 ```agda
-      pin₅-out : (e s z p q : S) → ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ pin₅ ⟩♯
+      pin₅-out : (e s z p q : S) → ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ pin₅ ⟩♯
                → B.LeastWitness Z e s z
       pin₅-out e s z p q h =
         B.leastWitness-out Z e s z p q
@@ -2282,7 +2282,7 @@ The converse first removes the pin by `pin-out`{.Agda}, then reads the formula b
 
 ```agda
       se₃-in : (z p q s e : S) → p .fst ≡ pr (s .fst) (e .fst)
-             → B.LeastWitness Z e s z → ⟨ (z ∷ p ∷ q ∷ []) ⊨ se₃ ⟩♯
+             → B.LeastWitness Z e s z → ⟨ (z ∷ p ∷ q ∷ []) ⊨̃ se₃ ⟩♯
       se₃-in z p q s e qp h =
         ∣ s , ∣ e , ( subst ⟨_⟩♯ (sym (prAtL-adequate i3 i1 i0 (e ∷ s ∷ z ∷ p ∷ q ∷ []))) qp
                     , pin₅-in e s z p q h ) ∣♯ ∣♯
@@ -2297,7 +2297,7 @@ The converse first removes the pin by `pin-out`{.Agda}, then reads the formula b
 <!--/-->
 
 ```agda
-      se₃-out : (z p q : S) → ⟨ (z ∷ p ∷ q ∷ []) ⊨ se₃ ⟩♯ → ⟨ GW p z ⟩♯
+      se₃-out : (z p q : S) → ⟨ (z ∷ p ∷ q ∷ []) ⊨̃ se₃ ⟩♯ → ⟨ GW p z ⟩♯
       se₃-out z p q h = bind♯ h at₁
         where
 ```
@@ -2311,8 +2311,8 @@ The statement of `at₂`{.Agda}: for a given `s`{.Agda}, a witness `e`{.Agda} wi
 <!--/-->
 
 ```agda
-        at₂ : (s : S) → Σ[ e ∶ S ] ( ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ prAtL i3 i1 i0 ⟩♯
-                                   × ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ pin₅ ⟩♯ )
+        at₂ : (s : S) → Σ[ e ∶ S ] ( ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ prAtL i3 i1 i0 ⟩♯
+                                   × ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ pin₅ ⟩♯ )
             → ⟨ GW p z ⟩♯
 ```
 
@@ -2339,8 +2339,8 @@ The statement of `at₁`{.Agda} has the second quantifier under a truncation, an
 <!--/-->
 
 ```agda
-        at₁ : Σ[ s ∶ S ] ∥ Σ[ e ∶ S ] ( ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ prAtL i3 i1 i0 ⟩♯
-                                      × ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨ pin₅ ⟩♯ ) ∥♯[ ℓ ]
+        at₁ : Σ[ s ∶ S ] ∥ Σ[ e ∶ S ] ( ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ prAtL i3 i1 i0 ⟩♯
+                                      × ⟨ (e ∷ s ∷ z ∷ p ∷ q ∷ []) ⊨̃ pin₅ ⟩♯ ) ∥♯[ ℓ ]
             → ⟨ GW p z ⟩♯
         at₁ (s , h') = bind♯ h' (at₂ s)
 ```
@@ -2368,8 +2368,8 @@ The second hypothesis goes back, from the relation to the formula. The truncated
 <!--/-->
 
 ```agda
-              (λ p z q h → h .fst , rec♯ (((z ∷ p ∷ q ∷ []) ⊨ se₃) .fst)
-                (((z ∷ p ∷ q ∷ []) ⊨ se₃) .snd)
+              (λ p z q h → h .fst , rec♯ (((z ∷ p ∷ q ∷ []) ⊨̃ se₃) .fst)
+                (((z ∷ p ∷ q ∷ []) ⊨̃ se₃) .snd)
                 (λ { (s , e , qp , hw) → se₃-in z p q s e qp hw }) (h .snd))
 ```
 
@@ -2843,8 +2843,8 @@ By `counted`{.Agda}, each step has a code of an injection into `κ`{.Agda}, but 
 ```agda
   stableHoldsAt : (n : ℕ) (σ : V♯) → ((⟨ HoldsAt n σ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ HoldsAt n σ ⟩♯
   stableHoldsAt n σ = stable∃L ds (λ F → (F .fst ∈ Lset σ) ∧̃ InjCodeΩ F (hullStep n) κ) λ F nn →
-      SV.stable∈ (F .fst) (Lset σ) (λ k → nn λ h → k (h .fst)) , stableInjCode F (hullStep n) κ (λ k → nn λ h → k (h .snd))
-    where module SV = V.Description.Stable {ℓ}
+      stable∈ (F .fst) (Lset σ) (λ k → nn λ h → k (h .fst)) , stableInjCode F (hullStep n) κ (λ k → nn λ h → k (h .snd))
+    where open V.Description using ( stable∈ )
 ```
 
 <!--en-->
@@ -3144,7 +3144,7 @@ The reading `Iter-out`{.Agda} is the converse, in the sense of a sheaf existenti
 <!--/-->
 
 ```agda
-    tab-read : (F n q : S) → ⟨ (n ∷ F ∷ q ∷ []) ⊨ tabBody ⟩♯ → TabWit F n
+    tab-read : (F n q : S) → ⟨ (n ∷ F ∷ q ∷ []) ⊨̃ tabBody ⟩♯ → TabWit F n
     tab-read F n q (hF , h) = subst (λ w → F .fst ∈ᵗ w) Lγ-fst hF
       , map♯ (λ { (Zn , hI , hc) → Zn
           , subst ⟨_⟩♯ (appC-adequate Iter i1 i0 (Zn ∷ n ∷ F ∷ q ∷ [])) hI
@@ -3160,7 +3160,7 @@ For `tab-fill`{.Agda}, the membership is transported back along `Lγ-fst`{.Agda}
 <!--/-->
 
 ```agda
-    tab-fill : (F n q : S) → TabWit F n → ⟨ (n ∷ F ∷ q ∷ []) ⊨ tabBody ⟩♯
+    tab-fill : (F n q : S) → TabWit F n → ⟨ (n ∷ F ∷ q ∷ []) ⊨̃ tabBody ⟩♯
     tab-fill F n q (hF , h) = subst (λ w → F .fst ∈ᵗ w) (sym Lγ-fst) hF
       , map♯ (λ { (Zn , hI , hc) → Zn
           , subst ⟨_⟩♯ (sym (appC-adequate Iter i1 i0 (Zn ∷ n ∷ F ∷ q ∷ []))) hI
@@ -3510,7 +3510,7 @@ The truth value `FinWit p z`{.Agda} is the sheaf existential of `FinW p z`{.Agda
 
 ```agda
     inner₆-in : (F v n z p q : S) → Holds Te n F → Holds F z v
-              → ⟨ (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ []) ⊨ inner₆ ⟩♯
+              → ⟨ (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ []) ⊨̃ inner₆ ⟩♯
     inner₆-in F v n z p q ht hv =
         subst ⟨_⟩♯ (sym (appC-adequate Te i2 i0 (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ []))) ht
       , subst ⟨_⟩♯ (sym (appAt-adequate i0 i3 i1 (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ []))) hv
@@ -3525,7 +3525,7 @@ The truth value `FinWit p z`{.Agda} is the sheaf existential of `FinW p z`{.Agda
 <!--/-->
 
 ```agda
-    inner₆-out : (F v n z p q : S) → ⟨ (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ []) ⊨ inner₆ ⟩♯
+    inner₆-out : (F v n z p q : S) → ⟨ (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ []) ⊨̃ inner₆ ⟩♯
                → Holds Te n F × Holds F z v
     inner₆-out F v n z p q (ht , hv) =
         subst ⟨_⟩♯ (appC-adequate Te i2 i0 (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ [])) ht
@@ -3556,7 +3556,7 @@ The truth value `FinWit p z`{.Agda} is the sheaf existential of `FinW p z`{.Agda
 
 ```agda
     nv₃-in : (z p q n v F : S) → p .fst ≡ pr (n .fst) (v .fst) → n .fst ∈ᵗ ωʟ .fst
-           → Holds Te n F → Holds F z v → ⟨ (z ∷ p ∷ q ∷ []) ⊨ nv₃ ⟩♯
+           → Holds Te n F → Holds F z v → ⟨ (z ∷ p ∷ q ∷ []) ⊨̃ nv₃ ⟩♯
     nv₃-in z p q n v F qp hn ht hv =
       ∣ n , ∣ v , ( subst ⟨_⟩♯ (sym (prAtL-adequate i3 i1 i0 (v ∷ n ∷ z ∷ p ∷ q ∷ []))) qp
                   , ( hn , ∣ F , inner₆-in F v n z p q ht hv ∣♯ ) ) ∣♯ ∣♯
@@ -3571,7 +3571,7 @@ The truth value `FinWit p z`{.Agda} is the sheaf existential of `FinW p z`{.Agda
 <!--/-->
 
 ```agda
-    nv₃-out : (z p q : S) → ⟨ (z ∷ p ∷ q ∷ []) ⊨ nv₃ ⟩♯ → ⟨ FinWit p z ⟩♯
+    nv₃-out : (z p q : S) → ⟨ (z ∷ p ∷ q ∷ []) ⊨̃ nv₃ ⟩♯ → ⟨ FinWit p z ⟩♯
     nv₃-out z p q h = bind♯ h at₁
       where
 ```
@@ -3586,9 +3586,9 @@ The type `Inner n v`{.Agda} collects what remains after the first two quantifier
 
 ```agda
       Inner : (n v : S) → Type (ℓ-suc ℓ)
-      Inner n v = ⟨ (v ∷ n ∷ z ∷ p ∷ q ∷ []) ⊨ prAtL i3 i1 i0 ⟩♯
+      Inner n v = ⟨ (v ∷ n ∷ z ∷ p ∷ q ∷ []) ⊨̃ prAtL i3 i1 i0 ⟩♯
                 × ( n .fst ∈ᵗ ωʟ .fst
-                  × ∥ Σ[ F ∶ S ] ⟨ (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ []) ⊨ inner₆ ⟩♯ ∥♯[ ℓ ] )
+                  × ∥ Σ[ F ∶ S ] ⟨ (F ∷ v ∷ n ∷ z ∷ p ∷ q ∷ []) ⊨̃ inner₆ ⟩♯ ∥♯[ ℓ ] )
 ```
 
 <!--en-->
@@ -3644,7 +3644,7 @@ The function `at₁`{.Agda} opens the truncation over `v`{.Agda} with `bind♯`{
 ```agda
   private module FinalGraph = Relation (prodL κ) hullL nv₃ FinWit
             (λ p z q → nv₃-out z p q)
-            (λ p z q → rec♯ (((z ∷ p ∷ q ∷ []) ⊨ nv₃) .fst) (((z ∷ p ∷ q ∷ []) ⊨ nv₃) .snd)
+            (λ p z q → rec♯ (((z ∷ p ∷ q ∷ []) ⊨̃ nv₃) .fst) (((z ∷ p ∷ q ∷ []) ⊨̃ nv₃) .snd)
               (λ { (n , v , F , qp , hn , ht , hv) → nv₃-in z p q n v F qp hn ht hv }))
 ```
 

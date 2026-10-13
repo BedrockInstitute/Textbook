@@ -37,12 +37,12 @@ open import FOL.Manipulation.ConstantOccurrences using ( countFo )
 open import FOL.Manipulation.ConstantMapping using ( embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀ )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; ∈-induction; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; trunc; sep; ∈-induction; extensionality )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; sucV; ω )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; #∈ω )
 open import L.Constructible {ℓ} Ω♯r using
-  ( 𝒮ʟ; isL; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; _⊨_; abs₀ )
+  ( 𝒮̃ʟ; isL; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; _⊨̃_; abs₀ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; Lset-suc )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
 open import L.Coding.Expressions {ℓ} Ω♯r using
@@ -70,7 +70,7 @@ That `a`{.Agda} is the stage `Lset p`{.Agda} is a statement about the whole recu
 
 The formula is built in layers. First come the pieces that describe one step of the hierarchy and a table recording many steps. Each piece comes with read lemmas that translate between its satisfaction and the facts it expresses. The pieces are then combined and their free variables bounded by `z`{.Agda}. Finally the two directions are proved: soundness (`stage-sound`{.Agda}), and completeness inside adequate stages (`stage-complete`{.Agda}).
 
-We begin with notation. Elements of the constructible universe are sets of the hierarchy together with a proof of constructibility, and `S`{.Agda} is their type. Membership is `x ∈ᵗ y`{.Agda}. Satisfaction `γ ⊨ φ`{.Agda} of a formula in an environment of constructible sets is satisfaction in the constructible universe, a transitive class of the hierarchy, so bounded formulas are absolute for it (`abs₀`{.Agda}). The module `SemV`{.Agda} gives satisfaction in the hierarchy itself.
+We begin with notation. Elements of the constructible universe are sets of the hierarchy together with a proof of constructibility, and `S`{.Agda} is their type. Membership is `x ∈ᵗ y`{.Agda}. Satisfaction `γ ⊨̃ φ`{.Agda} of a formula in an environment of constructible sets is satisfaction in the constructible universe, a transitive class of the hierarchy, so bounded formulas are absolute for it (`abs₀`{.Agda}). The module `SemV`{.Agda} gives satisfaction in the hierarchy itself.
 <!--zh-->
 ## 设定
 
@@ -78,7 +78,7 @@ We begin with notation. Elements of the constructible universe are sets of the h
 
 公式分层构造。首先是描述层级的一步和记录多步的表的各个部分，每个部分都配有读引理，在它的满足关系与它所表达的事实之间互相翻译。然后把各部分组合起来，并用 `z`{.Agda} 界住其中的自由变元。最后证明两个方向：可靠性 (`stage-sound`{.Agda})，以及充分层内的完备性 (`stage-complete`{.Agda})。
 
-先从记号开始。可构造宇宙的元素是层级中的集合连同其可构造性的证明，`S`{.Agda} 是它们的类型。成员关系记作 `x ∈ᵗ y`{.Agda}。公式在可构造集合的环境中的满足关系 `γ ⊨ φ`{.Agda} 指可构造宇宙中的满足关系，可构造宇宙是层级的传递类，所以有界公式对它是绝对的 (`abs₀`{.Agda})。模块 `SemV`{.Agda} 给出层级本身中的满足关系。
+先从记号开始。可构造宇宙的元素是层级中的集合连同其可构造性的证明，`S`{.Agda} 是它们的类型。成员关系记作 `x ∈ᵗ y`{.Agda}。公式在可构造集合的环境中的满足关系 `γ ⊨̃ φ`{.Agda} 指可构造宇宙中的满足关系，可构造宇宙是层级的传递类，所以有界公式对它是绝对的 (`abs₀`{.Agda})。模块 `SemV`{.Agda} 给出层级本身中的满足关系。
 <!--ja-->
 ## 設定
 
@@ -86,14 +86,14 @@ We begin with notation. Elements of the constructible universe are sets of the h
 
 論理式は段をなして作られる。まず、階層の一歩と、多くの歩を記録する表を記述する部品が来る。各部品には読み補題が付き、その充足関係と、それが表す事実との間を翻訳する。次に部品を組み合わせ、その自由変数を `z`{.Agda} で抑える。最後に二つの方向、すなわち健全性 (`stage-sound`{.Agda}) と、十分な段階の内部での完全性 (`stage-complete`{.Agda}) を証明する。
 
-記法から始める。構成可能宇宙の要素は、階層の集合に構成可能性の証明を添えたものであり、`S`{.Agda} はその型である。帰属関係は `x ∈ᵗ y`{.Agda} と書く。構成可能集合の環境での論理式の充足関係 `γ ⊨ φ`{.Agda} は、構成可能宇宙での充足関係である。構成可能宇宙は階層の推移的クラスなので、有界論理式はそれに対して絶対的である (`abs₀`{.Agda})。モジュール `SemV`{.Agda} は階層そのものでの充足関係を与える。
+記法から始める。構成可能宇宙の要素は、階層の集合に構成可能性の証明を添えたものであり、`S`{.Agda} はその型である。帰属関係は `x ∈ᵗ y`{.Agda} と書く。構成可能集合の環境での論理式の充足関係 `γ ⊨̃ φ`{.Agda} は、構成可能宇宙での充足関係である。構成可能宇宙は階層の推移的クラスなので、有界論理式はそれに対して絶対的である (`abs₀`{.Agda})。モジュール `SemV`{.Agda} は階層そのものでの充足関係を与える。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
+module SemV = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯) using ( module At )
 ```
 
 <!--en-->
@@ -271,7 +271,7 @@ module PinsRead {m : ℕ} (N : Fin 10 → Fin m) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  pins-out : ⟨ γ ⊨ pins N ⟩♯ → Tags γ N
+  pins-out : ⟨ γ ⊨̃ pins N ⟩♯ → Tags γ N
 ```
 
 <!--en-->
@@ -311,7 +311,7 @@ A successor condition moves a numeral to the next one. If the set at `i`{.Agda} 
 <!--/-->
 
 ```agda
-    up : (i j : Fin m) (k : ℕ) → ⟨ γ ⊨ sucAtL i j ⟩♯ → (lookup i γ) .fst ≡ # k
+    up : (i j : Fin m) (k : ℕ) → ⟨ γ ⊨̃ sucAtL i j ⟩♯ → (lookup i γ) .fst ≡ # k
        → (lookup j γ) .fst ≡ # (suc k)
     up i j k h q = suc-out i j γ h ∙ cong sucV q
 ```
@@ -400,7 +400,7 @@ The case for position 9 returns `q9`{.Agda}.
 <!--/-->
 
 ```agda
-  pins-in : Tags γ N → ⟨ γ ⊨ pins N ⟩♯
+  pins-in : Tags γ N → ⟨ γ ⊨̃ pins N ⟩♯
 ```
 
 <!--en-->
@@ -439,7 +439,7 @@ The helper `st`{.Agda} turns such an equation, together with the tags of the two
 
 ```agda
     where
-    st : (j k : Fin 10) → # (toℕ k) ≡ sucV (# (toℕ j)) → ⟨ γ ⊨ sucAtL (N j) (N k) ⟩♯
+    st : (j k : Fin 10) → # (toℕ k) ≡ sucV (# (toℕ j)) → ⟨ γ ⊨̃ sucAtL (N j) (N k) ⟩♯
     st j k e = suc-in (N j) (N k) γ (tg k ∙ e ∙ cong sucV (sym (tg j)))
 ```
 
@@ -505,9 +505,9 @@ The environment `δ4 T C E d`{.Agda} adds the four variables bound by `defIn`{.A
 <!--/-->
 
 ```agda
-  defIn-out : ⟨ δ ⊨ defIn w z N body ⟩♯
+  defIn-out : ⟨ δ ⊨̃ defIn w z N body ⟩♯
             → ∥ Σ[ T ∶ S ] Σ[ C ∶ S ] Σ[ E ∶ S ] Σ[ d ∶ S ]
-                (d .fst ∈ᵗ Zv × ((d .fst ≡ 𝒟ₒ Wv) × ⟨ δ4 T C E d ⊨ body ⟩♯)) ∥♯[ ℓ ]
+                (d .fst ∈ᵗ Zv × ((d .fst ≡ 𝒟ₒ Wv) × ⟨ δ4 T C E d ⊨̃ body ⟩♯)) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -538,7 +538,7 @@ The environment `δ4 T C E d`{.Agda} adds the four variables bound by `defIn`{.A
   defIn-in : (W : S) → Wv ≡ W .fst → (T C E d : S)
            → T .fst ∈ᵗ Zv → C .fst ∈ᵗ Zv → E .fst ∈ᵗ Zv → d .fst ∈ᵗ Zv
            → T .fst ≡ (SatGraph.pairs W) .fst → C .fst ≡ (AllCodes W) .fst → E .fst ≡ (Tower.tower W) .fst
-           → d .fst ≡ 𝒟ₒ (W .fst) → ⟨ δ4 T C E d ⊨ body ⟩♯ → ⟨ δ ⊨ defIn w z N body ⟩♯
+           → d .fst ≡ 𝒟ₒ (W .fst) → ⟨ δ4 T C E d ⊨̃ body ⟩♯ → ⟨ δ ⊨̃ defIn w z N body ⟩♯
 ```
 
 <!--en-->
@@ -565,7 +565,7 @@ The satisfaction `hs`{.Agda} of the table description comes from the completenes
 
 ```agda
     where
-    hs : ⟨ δ4 T C E d ⊨ satAt i3 (sh 4 w) i2 i1 (shN 4 N) ⟩♯
+    hs : ⟨ δ4 T C E d ⊨̃ satAt i3 (sh 4 w) i2 i1 (shN 4 N) ⟩♯
     hs = sat-complete i3 (sh 4 w) i2 i1 (shN 4 N) (δ4 T C E d) W qw qT qC qE tg
 ```
 
@@ -679,7 +679,7 @@ Likewise `overBody`{.Agda} is what `overAt`{.Agda} places under `sndAll`{.Agda}:
 <!--/-->
 
 ```agda
-  step-out : ⟨ γ ⊨ stepAt v b f z N ⟩♯ → Values (lookup f γ) Bv → Entries (lookup f γ) Bv → Vv ≡ Lset Bv
+  step-out : ⟨ γ ⊨̃ stepAt v b f z N ⟩♯ → Values (lookup f γ) Bv → Entries (lookup f γ) Bv → Vv ≡ Lset Bv
 ```
 
 <!--en-->
@@ -869,7 +869,7 @@ The second component `w`{.Agda} of the pair `q`{.Agda} is read off by `sndS`{.Ag
 ```agda
   step-in : (ob : IsOrd Bv) → Vv ≡ Lset Bv → Values (lookup f γ) Bv → Entries (lookup f γ) Bv
           → ((c : V♯) (oc : IsOrd c) → c ∈ᵗ Bv → Supply Zv c oc)
-          → ⟨ γ ⊨ stepAt v b f z N ⟩♯
+          → ⟨ γ ⊨̃ stepAt v b f z N ⟩♯
 ```
 
 <!--en-->
@@ -894,8 +894,8 @@ For `into`{.Agda}, let `x`{.Agda} be an element of the set at `v`{.Agda}. That s
 <!--/-->
 
 ```agda
-    into : ⟨ γ ⊨ intoAt v b f z N ⟩♯
-    into x x∈ = recΩ ((x ∷ γ) ⊨ ∃̇∈ (var (sh 1 b)) (∃̇∈ (var (sh 2 f)) (sndEx i0 i1 intoBody))) put
+    into : ⟨ γ ⊨̃ intoAt v b f z N ⟩♯
+    into x x∈ = recΩ ((x ∷ γ) ⊨̃ ∃̇∈ (var (sh 1 b)) (∃̇∈ (var (sh 2 f)) (sndEx i0 i1 intoBody))) put
                   (Lset-out Bv (x .fst) (subst (λ u → x .fst ∈ᵗ u) vq x∈))
 ```
 
@@ -910,7 +910,7 @@ The function `put`{.Agda} must exhibit the witnesses that `intoAt`{.Agda} asks f
 ```agda
       where
       put : Σ[ δ ∶ V♯ ] (δ ∈ᵗ Bv × x .fst ∈ᵗ 𝒟ₒ (Lset δ))
-          → ⟨ (x ∷ γ) ⊨ ∃̇∈ (var (sh 1 b)) (∃̇∈ (var (sh 2 f)) (sndEx i0 i1 intoBody)) ⟩♯
+          → ⟨ (x ∷ γ) ⊨̃ ∃̇∈ (var (sh 1 b)) (∃̇∈ (var (sh 2 f)) (sndEx i0 i1 intoBody)) ⟩♯
 ```
 
 <!--en-->
@@ -978,7 +978,7 @@ To prove `hb`{.Agda} we apply the read lemma `defIn-in`{.Agda} at the canonical 
 <!--/-->
 
 ```agda
-        hb : ⟨ (w ∷ container q c w refl .fst ∷ q ∷ c ∷ x ∷ γ) ⊨ intoBody ⟩♯
+        hb : ⟨ (w ∷ container q c w refl .fst ∷ q ∷ c ∷ x ∷ γ) ⊨̃ intoBody ⟩♯
         hb = DefInRead.defIn-in i0 (sh 5 z) (shN 5 N) (var i8 ∈̇ var i0)
                (w ∷ container q c w refl .fst ∷ q ∷ c ∷ x ∷ γ) tg w refl
 ```
@@ -1006,7 +1006,7 @@ The conjunct `over`{.Agda} is the converse inclusion.
 <!--/-->
 
 ```agda
-    over : ⟨ γ ⊨ overAt v b f z N ⟩♯
+    over : ⟨ γ ⊨̃ overAt v b f z N ⟩♯
 ```
 
 <!--en-->
@@ -1151,7 +1151,7 @@ The formula `stepBody`{.Agda} is the step condition that `approxAt`{.Agda} place
 <!--/-->
 
 ```agda
-  approx-out : ⟨ γ ⊨ approxAt f b z N ⟩♯ → IsOrd Bv → Values (lookup f γ) Bv × Entries (lookup f γ) Bv
+  approx-out : ⟨ γ ⊨̃ approxAt f b z N ⟩♯ → IsOrd Bv → Values (lookup f γ) Bv × Entries (lookup f γ) Bv
 ```
 
 <!--en-->
@@ -1333,7 +1333,7 @@ Completeness below `Bv`{.Agda} follows: an entry exists at each index by `entryO
 ```agda
   approx-in : (ob : IsOrd Bv) → IsHier Bv (lookup f γ)
             → ((c : V♯) (oc : IsOrd c) → c ∈ᵗ Bv → Supply Zv c oc)
-            → ⟨ γ ⊨ approxAt f b z N ⟩♯
+            → ⟨ γ ⊨̃ approxAt f b z N ⟩♯
 ```
 
 <!--en-->
@@ -1373,7 +1373,7 @@ The domain condition at an index `c`{.Agda} below `Bv`{.Agda} is the entry `q`{.
 <!--/-->
 
 ```agda
-    dom : ⟨ γ ⊨ ∀̇∈ (var b) (∃̇∈ (var (sh 1 f)) (sndEx i0 i1 ⊤̇)) ⟩♯
+    dom : ⟨ γ ⊨̃ ∀̇∈ (var b) (∃̇∈ (var (sh 1 f)) (sndEx i0 i1 ⊤̇)) ⟩♯
     dom c c∈ = ∣ q , ( hin c c∈ , fillSnd i0 (q ∷ c ∷ γ) c w refl ⊤̇ (λ z → z) i1 refl ) ∣♯
 ```
 
@@ -1402,7 +1402,7 @@ For the step condition, take an entry `q`{.Agda}. The function `bothAll-in`{.Agd
 <!--/-->
 
 ```agda
-    steps : ⟨ γ ⊨ ∀̇∈ (var f) (bothAll i0 stepBody) ⟩♯
+    steps : ⟨ γ ⊨̃ ∀̇∈ (var f) (bothAll i0 stepBody) ⟩♯
     steps q q∈ = bothAll-in i0 stepBody (q ∷ γ) (λ c w s s∈ c∈s w∈s e →
 ```
 
@@ -1509,7 +1509,7 @@ We name the underlying sets at the three positions.
 <!--/-->
 
 ```agda
-  hier-sound : ⟨ γ ⊨ hierAt a p f z N ⟩♯ → IsOrd Pv → Av ≡ Lset Pv
+  hier-sound : ⟨ γ ⊨̃ hierAt a p f z N ⟩♯ → IsOrd Pv → Av ≡ Lset Pv
 ```
 
 <!--en-->
@@ -1537,7 +1537,7 @@ We name the underlying sets at the three positions.
 ```agda
   hier-complete : (op : IsOrd Pv) → Av ≡ Lset Pv → IsHier Pv (lookup f γ)
                 → ((c : V♯) (oc : IsOrd c) → c ∈ᵗ Pv → Supply Zv c oc)
-                → ⟨ γ ⊨ hierAt a p f z N ⟩♯
+                → ⟨ γ ⊨̃ hierAt a p f z N ⟩♯
 ```
 
 <!--en-->
@@ -1661,7 +1661,7 @@ Outside this proof, the conjunction is taken apart and put together only through
 ```agda
   opaque
     unfolding inner
-    inner-out : (γ : Vec S 14) → ⟨ γ ⊨ inner ⟩♯ → ⟨ γ ⊨ pins N14 ⟩♯ × ⟨ γ ⊨ hierAt aa pp ff zz N14 ⟩♯
+    inner-out : (γ : Vec S 14) → ⟨ γ ⊨̃ inner ⟩♯ → ⟨ γ ⊨̃ pins N14 ⟩♯ × ⟨ γ ⊨̃ hierAt aa pp ff zz N14 ⟩♯
     inner-out γ h = h
 ```
 
@@ -1674,7 +1674,7 @@ The lemma `inner-in`{.Agda} puts the two satisfactions together.
 <!--/-->
 
 ```agda
-    inner-in : (γ : Vec S 14) → ⟨ γ ⊨ pins N14 ⟩♯ → ⟨ γ ⊨ hierAt aa pp ff zz N14 ⟩♯ → ⟨ γ ⊨ inner ⟩♯
+    inner-in : (γ : Vec S 14) → ⟨ γ ⊨̃ pins N14 ⟩♯ → ⟨ γ ⊨̃ hierAt aa pp ff zz N14 ⟩♯ → ⟨ γ ⊨̃ inner ⟩♯
     inner-in γ h1 h2 = h1 , h2
 ```
 
@@ -1829,8 +1829,8 @@ Two tools handle the bounded quantifiers added by `wrap`{.Agda}. The eliminator 
 
 ```agda
   unwrap : {n : ℕ} (φ : Formula S (suc (suc n))) (γ : Vec S (suc n)) {P : hProp (ℓ-suc ℓ)} → isNull ℓ P
-         → ((x : S) → x .fst ∈ᵗ (lookup (lastFin {n}) γ) .fst → ⟨ (x ∷ γ) ⊨ φ ⟩♯ → ⟨ P ⟩)
-         → ⟨ γ ⊨ wrap {n} φ ⟩♯ → ⟨ P ⟩
+         → ((x : S) → x .fst ∈ᵗ (lookup (lastFin {n}) γ) .fst → ⟨ (x ∷ γ) ⊨̃ φ ⟩♯ → ⟨ P ⟩)
+         → ⟨ γ ⊨̃ wrap {n} φ ⟩♯ → ⟨ P ⟩
   unwrap φ γ {P} nP k h = rec♯ P nP (λ { (x , xz , hx) → k x xz hx }) h
 ```
 
@@ -1844,7 +1844,7 @@ The introduction `wrap-in`{.Agda} gives the satisfaction of `wrap φ`{.Agda} fro
 
 ```agda
   wrap-in : {n : ℕ} (φ : Formula S (suc (suc n))) (γ : Vec S (suc n)) (x : S)
-          → x .fst ∈ᵗ (lookup (lastFin {n}) γ) .fst → ⟨ (x ∷ γ) ⊨ φ ⟩♯ → ⟨ γ ⊨ wrap {n} φ ⟩♯
+          → x .fst ∈ᵗ (lookup (lastFin {n}) γ) .fst → ⟨ (x ∷ γ) ⊨̃ φ ⟩♯ → ⟨ γ ⊨̃ wrap {n} φ ⟩♯
   wrap-in φ γ x m h = ∣ x , (m , h) ∣♯
 ```
 
@@ -1899,7 +1899,7 @@ Because `stageFo`{.Agda} has no constants, it can be interpreted in the hierarch
 
 ```agda
 read : {n : ℕ} {φ : Formula (⊥* {ℓ-suc ℓ}) n} → Δ₀ φ → (δ : Vec S n)
-     → (δ ⊨ embed φ) ≡ (map (λ p → p .fst) δ ⊨ₚ φ)
+     → (δ ⊨̃ embed φ) ≡ (map (λ p → p .fst) δ ⊨ₚ φ)
 ```
 
 <!--en-->
@@ -1924,7 +1924,7 @@ Second, the embedded formula is interpreted at the underlying sets of the enviro
 <!--/-->
 
 ```agda
-  ∙ embed-⊨ 𝒮ᵥ {K = S} (λ p → p .fst) φ (map (λ p → p .fst) δ)
+  ∙ embed-⊨ 𝒮̃ᵥ {K = S} (λ p → p .fst) φ (map (λ p → p .fst) δ)
 ```
 
 <!--en-->
@@ -1955,7 +1955,7 @@ The ordinal conjunct is read separately.
 <!--/-->
 
 ```agda
-ord-out : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ embed isOrd-at-p ⟩♯ → IsOrd (p .fst)
+ord-out : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ embed isOrd-at-p ⟩♯ → IsOrd (p .fst)
 ```
 
 <!--en-->
@@ -1994,7 +1994,7 @@ The second conjunct says that each member of `p`{.Agda} is transitive, which nee
 <!--/-->
 
 ```agda
-ord-in : (a p z : S) → IsOrd (p .fst) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ embed isOrd-at-p ⟩♯
+ord-in : (a p z : S) → IsOrd (p .fst) → ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ embed isOrd-at-p ⟩♯
 ord-in a p z op =
     (λ x x∈p y y∈x → op .fst {x = x .fst} {y = y .fst} y∈x x∈p)
   , (λ x x∈p y y∈x u u∈y → op .snd (x .fst) x∈p {x = y .fst} {y = u .fst} u∈y y∈x)
@@ -2043,7 +2043,7 @@ We open `Inner`{.Agda} to use its names.
 <!--/-->
 
 ```agda
-  finish : (γ : Vec S 14) → ⟨ γ ⊨ inner ⟩♯ → IsOrd ((lookup pp γ) .fst)
+  finish : (γ : Vec S 14) → ⟨ γ ⊨̃ inner ⟩♯ → IsOrd ((lookup pp γ) .fst)
          → (lookup aa γ) .fst ≡ Lset ((lookup pp γ) .fst)
 ```
 
@@ -2082,7 +2082,7 @@ The tags come from the pinning conjunct by `pins-out`{.Agda}.
 <!--/-->
 
 ```agda
-  sound-L : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ embed stageFo ⟩♯ → a .fst ≡ Lset (p .fst)
+  sound-L : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ embed stageFo ⟩♯ → a .fst ≡ Lset (p .fst)
 ```
 
 <!--en-->
@@ -2095,7 +2095,7 @@ The tags come from the pinning conjunct by `pins-out`{.Agda}.
 
 ```agda
   sound-L a p z (ho , hφ) =
-    go (subst (λ ψ → ⟨ (a ∷ p ∷ z ∷ []) ⊨ ψ ⟩♯) (Cnt.erase-inv three count-three) hφ)
+    go (subst (λ ψ → ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ ψ ⟩♯) (Cnt.erase-inv three count-three) hφ)
     where
 ```
 
@@ -2137,7 +2137,7 @@ The function `go`{.Agda} unwraps the eleven bounded existentials of `three`{.Agd
 <!--/-->
 
 ```agda
-    go : ⟨ (a ∷ p ∷ z ∷ []) ⊨ three ⟩♯ → ⟨ G ⟩
+    go : ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ three ⟩♯ → ⟨ G ⟩
     go =
       unwrap s4 (a ∷ p ∷ z ∷ []) {G} nG λ F mF →
       unwrap s5 (F ∷ a ∷ p ∷ z ∷ []) {G} nG λ x9 m9 →
@@ -2430,7 +2430,7 @@ The numerals are pinned (`pins-in`{.Agda}, with the tags), and the hierarchy for
 <!--/-->
 
 ```agda
-  hm : ⟨ E ⊨ inner ⟩♯
+  hm : ⟨ E ⊨̃ inner ⟩♯
   hm = inner-in E (PinsRead.pins-in N14 E tg)
          (HierRead.hier-complete aa pp ff zz N14 E tg op refl (hierL-spec p (At.cL p op) op) sup)
 ```
@@ -2457,7 +2457,7 @@ The satisfaction of `three`{.Agda} is built from the outside inwards by eleven a
 <!--/-->
 
 ```agda
-  h3 : ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨ three ⟩♯
+  h3 : ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨̃ three ⟩♯
   h3 =
     wrap-in s4 (aS ∷ pS ∷ zS ∷ []) F FK (
     wrap-in s5 (F ∷ aS ∷ pS ∷ zS ∷ []) (nn 9) (num∈K 9) (
@@ -2504,8 +2504,8 @@ By `Cnt.erase-inv`{.Agda}, the satisfaction of `three`{.Agda} is a satisfaction 
 <!--/-->
 
 ```agda
-  hφ : ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨ embed erased ⟩♯
-  hφ = subst (λ ψ → ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨ ψ ⟩♯) (sym (Cnt.erase-inv three count-three)) h3
+  hφ : ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨̃ embed erased ⟩♯
+  hφ = subst (λ ψ → ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨̃ ψ ⟩♯) (sym (Cnt.erase-inv three count-three)) h3
 ```
 
 <!--en-->

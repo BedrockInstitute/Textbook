@@ -34,13 +34,13 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; Path♯; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨_ )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨̃_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( 𝒟ₒ→isL; LsetS )
 open import L.Coding.Model {ℓ} Ω♯r using ( domAt-out )
@@ -65,16 +65,16 @@ open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( keyBridge; fr; 
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. The connectives on truth values, among them the conjunction `_∧̃_`{.Agda}, come from the module `Connectives`{.Agda}.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. The connectives on truth values, among them the conjunction `_∧̃_`{.Agda}, come from the module `Connectives`{.Agda}.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。真值上的联结词，包括合取 `_∧̃_`{.Agda}，来自模块 `Connectives`{.Agda}。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。真值上的联结词，包括合取 `_∧̃_`{.Agda}，来自模块 `Connectives`{.Agda}。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。真理値の結合子は、連言 `_∧̃_`{.Agda} を含めて、モジュール `Connectives`{.Agda} から来る。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。真理値の結合子は、連言 `_∧̃_`{.Agda} を含めて、モジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -195,7 +195,7 @@ module _ {n : ℕ} (e y : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  envOneAt-in : E .fst ≡ envOne v → ⟨ γ ⊨ envOneAt e y ⟩♯
+  envOneAt-in : E .fst ≡ envOne v → ⟨ γ ⊨̃ envOneAt e y ⟩♯
 ```
 
 <!--en-->
@@ -220,7 +220,7 @@ The direction `fwd`{.Agda} reads the entry with `readEntry`{.Agda}, after rewrit
 <!--/-->
 
 ```agda
-    fwd : (z : S) → z .fst ∈ᵗ E .fst → ⟨ (z ∷ γ) ⊨ tagAtL zero 0 (suc y) ⟩♯
+    fwd : (z : S) → z .fst ∈ᵗ E .fst → ⟨ (z ∷ γ) ⊨̃ tagAtL zero 0 (suc y) ⟩♯
     fwd z z∈ = subst ⟨_⟩♯ (sym (tagAtL-adequate zero 0 (suc y) (z ∷ γ)))
       (readEntry z (subst (λ w → z .fst ∈ᵗ w) q z∈))
 ```
@@ -234,7 +234,7 @@ The direction `bwd`{.Agda} goes the other way, with `entry∈`{.Agda}.
 <!--/-->
 
 ```agda
-    bwd : (z : S) → ⟨ (z ∷ γ) ⊨ tagAtL zero 0 (suc y) ⟩♯ → z .fst ∈ᵗ E .fst
+    bwd : (z : S) → ⟨ (z ∷ γ) ⊨̃ tagAtL zero 0 (suc y) ⟩♯ → z .fst ∈ᵗ E .fst
     bwd z h = subst (λ w → z .fst ∈ᵗ w) (sym q)
       (entry∈ z (subst ⟨_⟩♯ (tagAtL-adequate zero 0 (suc y) (z ∷ γ)) h))
 ```
@@ -248,7 +248,7 @@ The direction `bwd`{.Agda} goes the other way, with `entry∈`{.Agda}.
 <!--/-->
 
 ```agda
-  envOneAt-out : ⟨ γ ⊨ envOneAt e y ⟩♯ → E .fst ≡ envOne v
+  envOneAt-out : ⟨ γ ⊨̃ envOneAt e y ⟩♯ → E .fst ≡ envOne v
 ```
 
 <!--en-->
@@ -434,7 +434,7 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-    readInner : (z : S) → ⟨ (z ∷ γ) ⊨ inner ⟩♯
+    readInner : (z : S) → ⟨ (z ∷ γ) ⊨̃ inner ⟩♯
               → envOne (z .fst) ∈ᵗ (lookup v γ) .fst
 ```
 
@@ -461,7 +461,7 @@ For a witness `E`{.Agda}, the lemma `envOneAt-out`{.Agda} identifies `E`{.Agda} 
 
 ```agda
       step : Σ[ E ∶ S ] ⟨ (E ∷ z ∷ γ)
-               ⊨ (envOneAt zero (suc zero) ∧̇ (var zero ∈̇ var (suc (suc v)))) ⟩♯
+               ⊨̃ (envOneAt zero (suc zero) ∧̇ (var zero ∈̇ var (suc (suc v)))) ⟩♯
            → envOne (z .fst) ∈ᵗ (lookup v γ) .fst
       step (E , (hE , E∈)) = subst (λ u → u ∈ᵗ (lookup v γ) .fst)
         (envOneAt-out zero (suc zero) (E ∷ z ∷ γ) hE) E∈
@@ -477,7 +477,7 @@ For a witness `E`{.Agda}, the lemma `envOneAt-out`{.Agda} identifies `E`{.Agda} 
 
 ```agda
     fillInner : (z : S) → envOne (z .fst) ∈ᵗ (lookup v γ) .fst
-              → ⟨ (z ∷ γ) ⊨ inner ⟩♯
+              → ⟨ (z ∷ γ) ⊨̃ inner ⟩♯
 ```
 
 <!--en-->
@@ -518,7 +518,7 @@ The witness has to be an element of `S`{.Agda}. It is constructible, because it 
 <!--/-->
 
 ```agda
-  DefinesAt-out : ⟨ γ ⊨ DefinesAt x w v ⟩♯
+  DefinesAt-out : ⟨ γ ⊨̃ DefinesAt x w v ⟩♯
                 → (z : S) → z .fst ∈ᵗ (lookup x γ) .fst → Holds z
 ```
 
@@ -533,7 +533,7 @@ The witness has to be an element of `S`{.Agda}. It is constructible, because it 
 ```agda
   DefinesAt-out h z z∈ = hz .fst , readInner z (hz .snd)
     where
-    hz : ⟨ (z ∷ γ) ⊨ body ⟩♯
+    hz : ⟨ (z ∷ γ) ⊨̃ body ⟩♯
     hz = extAt-out x body γ h z z∈
 ```
 
@@ -546,7 +546,7 @@ The witness has to be an element of `S`{.Agda}. It is constructible, because it 
 <!--/-->
 
 ```agda
-  DefinesAt-in : ⟨ γ ⊨ DefinesAt x w v ⟩♯
+  DefinesAt-in : ⟨ γ ⊨̃ DefinesAt x w v ⟩♯
                → (z : S) → Holds z → z .fst ∈ᵗ (lookup x γ) .fst
 ```
 
@@ -574,7 +574,7 @@ The witness has to be an element of `S`{.Agda}. It is constructible, because it 
 ```agda
   DefinesAt-both : ((z : S) → z .fst ∈ᵗ (lookup x γ) .fst → Holds z)
                  → ((z : S) → Holds z → z .fst ∈ᵗ (lookup x γ) .fst)
-                 → ⟨ γ ⊨ DefinesAt x w v ⟩♯
+                 → ⟨ γ ⊨̃ DefinesAt x w v ⟩♯
 ```
 
 <!--en-->
@@ -649,7 +649,7 @@ module _ (A : S) where
   codeAt-in : ∀ {n} (c w : Fin n) (γ : Vec S n)
             → (lookup w γ) .fst ≡ A .fst
             → (ψ : Formula ⟪ A .fst ⟫ 1) → (lookup c γ) .fst ≡ (keyS A ψ) .fst
-            → ⟨ γ ⊨ isCodeAt c w ⟩♯
+            → ⟨ γ ⊨̃ isCodeAt c w ⟩♯
 ```
 
 <!--en-->
@@ -676,7 +676,7 @@ module _ (A : S) where
 ```agda
   codeAt-out : ∀ {n} (c w : Fin n) (γ : Vec S n)
              → (lookup w γ) .fst ≡ A .fst
-             → ⟨ γ ⊨ isCodeAt c w ⟩♯
+             → ⟨ γ ⊨̃ isCodeAt c w ⟩♯
              → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ]
                    ((lookup c γ) .fst ≡ (keyS A ψ) .fst)) ∥♯[ ℓ ]
 ```
@@ -762,7 +762,7 @@ module _ (B : S) where
                 → (lookup w γ) .fst ≡ B .fst
                 → (lookup c γ) .fst ≡ (keyʟ (toB ψ)) .fst
                 → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
-                → ⟨ γ ⊨ satGraphAt w c v ⟩♯
+                → ⟨ γ ⊨̃ satGraphAt w c v ⟩♯
 ```
 
 <!--en-->
@@ -853,7 +853,7 @@ The formula `φ`{.Agda} is the translation of `ψ`{.Agda}, and `entry`{.Agda} is
   graphAt-unique : ∀ {m n} (ψ : Formula ⟪ B .fst ⟫ m) (w c v : Fin n) (γ : Vec S n)
                  → (lookup w γ) .fst ≡ B .fst
                  → (lookup c γ) .fst ≡ (keyʟ (toB ψ)) .fst
-                 → ⟨ γ ⊨ satGraphAt w c v ⟩♯
+                 → ⟨ γ ⊨̃ satGraphAt w c v ⟩♯
                  → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
 ```
 
@@ -1093,7 +1093,7 @@ For `inn`{.Agda}, the membership in `A`{.Agda} is part of the hypothesis, and th
 ```agda
   fill : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
        → (z : S) (ψ : Formula ⟪ A .fst ⟫ 1) → DA.defSet ψ ≡ z .fst
-       → ⟨ (Sat A (toS ψ) ∷ keyS A ψ ∷ z ∷ γ) ⊨ DefBody w ⟩♯
+       → ⟨ (Sat A (toS ψ) ∷ keyS A ψ ∷ z ∷ γ) ⊨̃ DefBody w ⟩♯
 ```
 
 <!--en-->
@@ -1131,7 +1131,7 @@ The code condition is `codeAt-in`{.Agda} at the key of `ψ`{.Agda}.
 <!--/-->
 
 ```agda
-    hcode : ⟨ δ ⊨ isCodeAt (suc zero) (sh3 w) ⟩♯
+    hcode : ⟨ δ ⊨̃ isCodeAt (suc zero) (sh3 w) ⟩♯
     hcode = codeAt-in A (suc zero) (sh3 w) δ qw ψ refl
 ```
 
@@ -1144,7 +1144,7 @@ The graph condition is `graphAt-holds`{.Agda}, with `keyBridge`{.Agda} convertin
 <!--/-->
 
 ```agda
-    hgraph : ⟨ δ ⊨ satGraphAt (sh3 w) (suc zero) zero ⟩♯
+    hgraph : ⟨ δ ⊨̃ satGraphAt (sh3 w) (suc zero) zero ⟩♯
     hgraph = graphAt-holds A ψ (sh3 w) (suc zero) zero δ qw
                (keyBridge A ψ) refl
 ```
@@ -1203,7 +1203,7 @@ Finally, `DefinesAt-both`{.Agda} turns the two implications into the satisfactio
 <!--/-->
 
 ```agda
-    hdef : ⟨ δ ⊨ DefinesAt (suc (suc zero)) (sh3 w) zero ⟩♯
+    hdef : ⟨ δ ⊨̃ DefinesAt (suc (suc zero)) (sh3 w) zero ⟩♯
     hdef = DefinesAt-both (suc (suc zero)) (sh3 w) zero δ into back
 ```
 
@@ -1217,7 +1217,7 @@ Finally, `DefinesAt-both`{.Agda} turns the two implications into the satisfactio
 
 ```agda
   read : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
-       → (z c v : S) → ⟨ (v ∷ c ∷ z ∷ γ) ⊨ DefBody w ⟩♯
+       → (z c v : S) → ⟨ (v ∷ c ∷ z ∷ γ) ⊨̃ DefBody w ⟩♯
        → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥♯[ ℓ ]
 ```
 
@@ -1345,7 +1345,7 @@ The auxiliary fact `h`{.Agda} is `DefinesAt-out`{.Agda} at the member, which is 
 ```agda
   private
     describe : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
-             → (z : S) → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩♯
+             → (z : S) → ⟨ (z ∷ γ) ⊨̃ ∃̇ (∃̇ (DefBody w)) ⟩♯
              → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥♯[ ℓ ]
 ```
 
@@ -1385,7 +1385,7 @@ The step `viaValue`{.Agda} handles the second existential, whose witness is the 
 
 ```agda
       viaValue : (c : S)
-               → Σ[ v ∶ S ] ⟨ (v ∷ c ∷ z ∷ γ) ⊨ DefBody w ⟩♯ → Target
+               → Σ[ v ∶ S ] ⟨ (v ∷ c ∷ z ∷ γ) ⊨̃ DefBody w ⟩♯ → Target
       viaValue c (v , hv) = read w γ qw z c v hv
 ```
 
@@ -1398,7 +1398,7 @@ The step `viaCode`{.Agda} opens the first existential, whose witness is the code
 <!--/-->
 
 ```agda
-      viaCode : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨ ∃̇ (DefBody w) ⟩♯ → Target
+      viaCode : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨̃ ∃̇ (DefBody w) ⟩♯ → Target
       viaCode (c , hc) = bind♯ hc (viaValue c)
 ```
 
@@ -1414,7 +1414,7 @@ The step `viaCode`{.Agda} opens the first existential, whose witness is the code
     assemble : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
              → (z : S)
              → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥♯[ ℓ ]
-             → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩♯
+             → ⟨ (z ∷ γ) ⊨̃ ∃̇ (∃̇ (DefBody w)) ⟩♯
 ```
 
 <!--en-->
@@ -1426,7 +1426,7 @@ The step `viaCode`{.Agda} opens the first existential, whose witness is the code
 <!--/-->
 
 ```agda
-    assemble w γ qw z = recΩ ((z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w))) step
+    assemble w γ qw z = recΩ ((z ∷ γ) ⊨̃ ∃̇ (∃̇ (DefBody w))) step
       where
 ```
 
@@ -1440,7 +1440,7 @@ The step receives the defining formula and the equation that says it defines `z`
 
 ```agda
       step : Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)
-           → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩♯
+           → ⟨ (z ∷ γ) ⊨̃ ∃̇ (∃̇ (DefBody w)) ⟩♯
       step (ψ , qψ) = ∣ keyS A ψ , ∣ Sat A (toS ψ) , fill w γ qw z ψ qψ ∣♯ ∣♯
 ```
 
@@ -1469,7 +1469,7 @@ The readings below unfold the opaque definition of `DefAt`{.Agda}.
     DefAt-in : ∀ {n} (u w : Fin n) (γ : Vec S n)
              → (lookup w γ) .fst ≡ A .fst
              → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
-             → ⟨ γ ⊨ DefAt u w ⟩♯
+             → ⟨ γ ⊨̃ DefAt u w ⟩♯
 ```
 
 <!--en-->
@@ -1507,7 +1507,7 @@ For `f`{.Agda}, a member of `𝒟ₒ A`{.Agda} is merely the set defined by some
 <!--/-->
 
 ```agda
-      f : (z : S) → z .fst ∈ᵗ (lookup u γ) .fst → ⟨ (z ∷ γ) ⊨ Φ ⟩♯
+      f : (z : S) → z .fst ∈ᵗ (lookup u γ) .fst → ⟨ (z ∷ γ) ⊨̃ Φ ⟩♯
       f z z∈ = assemble w γ qw z
         (𝒟ₒ-inv (A .fst) (z .fst) (subst (λ X → z .fst ∈ᵗ X) qu z∈))
 ```
@@ -1521,7 +1521,7 @@ For `g`{.Agda}, `describe`{.Agda} turns `Φ`{.Agda} into a defining formula, and
 <!--/-->
 
 ```agda
-      g : (z : S) → ⟨ (z ∷ γ) ⊨ Φ ⟩♯ → z .fst ∈ᵗ (lookup u γ) .fst
+      g : (z : S) → ⟨ (z ∷ γ) ⊨̃ Φ ⟩♯ → z .fst ∈ᵗ (lookup u γ) .fst
       g z hz = subst (λ X → z .fst ∈ᵗ X) (sym qu)
         (𝒟ₒ-intro (A .fst) (z .fst) (describe w γ qw z hz))
 ```
@@ -1537,7 +1537,7 @@ For `g`{.Agda}, `describe`{.Agda} turns `Φ`{.Agda} into a defining formula, and
 ```agda
     DefAt-out : ∀ {n} (u w : Fin n) (γ : Vec S n) → DefOK A
               → (lookup w γ) .fst ≡ A .fst
-              → ⟨ γ ⊨ DefAt u w ⟩♯
+              → ⟨ γ ⊨̃ DefAt u w ⟩♯
               → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
 ```
 
@@ -1650,7 +1650,7 @@ At a stage of the constructible hierarchy both directions are available, so the 
 ```agda
 DefAt-stage : (β : V♯) (oβ : IsOrd β) → ∀ {n} (u w : Fin n) (γ : Vec S n)
             → (lookup w γ) .fst ≡ Lset β
-            → (γ ⊨ DefAt u w)
+            → (γ ⊨̃ DefAt u w)
               ≡ ( Path♯ ((lookup u γ) .fst) (𝒟ₒ (Lset β))
                 , nullPath ((lookup u γ) .fst) (𝒟ₒ (Lset β)) )
 ```

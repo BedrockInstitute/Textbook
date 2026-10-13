@@ -34,11 +34,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; recPath )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→ )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω; ∈#-elim; boundingOrd )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; Lset; Lset-mono; L≡; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL-trans; Lset; Lset-mono; L≡; _⊨̃_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( finSet; finSet-in; finSet-out; module FinOf )
 open import L.Axioms.Numerals {ℓ} Ω♯r
@@ -85,16 +85,16 @@ The elements of the constructible universe are the constructible sets, and `S`{.
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-A formula is evaluated in the universe by the shared satisfaction relation of `L.Constructible`{.Agda}, which instantiates the absoluteness machinery once at the hierarchy and the constructibility predicate. Its satisfaction `γ ⊨ φ`{.Agda} is a null proposition for every [environment]{.term-ref #variable-environment} `γ`{.Agda} of elements of `S`{.Agda}. A formula with two free variables reads its value first and its index second, so it is evaluated at an environment `y ∷ x ∷ []`{.Agda}.
+A formula is evaluated in the universe by the shared satisfaction relation of `L.Constructible`{.Agda}, which instantiates the absoluteness machinery once at the hierarchy and the constructibility predicate. Its satisfaction `γ ⊨̃ φ`{.Agda} is a null proposition for every [environment]{.term-ref #variable-environment} `γ`{.Agda} of elements of `S`{.Agda}. A formula with two free variables reads its value first and its index second, so it is evaluated at an environment `y ∷ x ∷ []`{.Agda}.
 <!--zh-->
-公式在宇宙中的求值由 `L.Constructible`{.Agda} 的共用满足关系完成，那一章在[层级]{.term-ref #hierarchy}与可构造性谓词处把绝对性的机制实例化一次。对由 `S`{.Agda} 的元素组成的每个[环境]{.term-ref #variable-environment} `γ`{.Agda}，它的满足关系 `γ ⊨ φ`{.Agda} 都是零化命题。带两个自由变元的公式先读取值，再读取索引，所以在环境 `y ∷ x ∷ []`{.Agda} 处求值。
+公式在宇宙中的求值由 `L.Constructible`{.Agda} 的共用满足关系完成，那一章在[层级]{.term-ref #hierarchy}与可构造性谓词处把绝对性的机制实例化一次。对由 `S`{.Agda} 的元素组成的每个[环境]{.term-ref #variable-environment} `γ`{.Agda}，它的满足关系 `γ ⊨̃ φ`{.Agda} 都是零化命题。带两个自由变元的公式先读取值，再读取索引，所以在环境 `y ∷ x ∷ []`{.Agda} 处求值。
 <!--ja-->
-論理式は、`L.Constructible`{.Agda} の共有の充足関係によって宇宙の中で評価される。その章は、絶対性の仕組みを階層と構成可能性の述語で一度だけ具体化する。その充足関係 `γ ⊨ φ`{.Agda} は、`S`{.Agda} の要素からなる各[環境]{.term-ref #variable-environment} `γ`{.Agda} について零化命題である。自由変数を二つもつ論理式は、値を先に、添字を後に読むので、環境 `y ∷ x ∷ []`{.Agda} で評価される。
+論理式は、`L.Constructible`{.Agda} の共有の充足関係によって宇宙の中で評価される。その章は、絶対性の仕組みを階層と構成可能性の述語で一度だけ具体化する。その充足関係 `γ ⊨̃ φ`{.Agda} は、`S`{.Agda} の要素からなる各[環境]{.term-ref #variable-environment} `γ`{.Agda} について零化命題である。自由変数を二つもつ論理式は、値を先に、添字を後に読むので、環境 `y ∷ x ∷ []`{.Agda} で評価される。
 <!--/-->
 
 <!--en-->
@@ -106,7 +106,7 @@ The formulas below place a table in a longer environment than the one a given st
 <!--/-->
 
 ```agda
-module Ren = Sat 𝒮ʟ id using ( ⊨-skip )
+module Ren = Sat 𝒮̃ʟ id using ( ⊨-skip )
 ```
 
 <!--en-->
@@ -183,8 +183,8 @@ The module `Iterate`{.Agda} receives the input of the whole chapter. There is a 
 <summary class="submodule-fold-heading">
 ```agda
 module Iterate (a : S) (stepFo : Formula S 2) (step : S → S)
-               (defines : (x : S) → ⟨ (step x ∷ x ∷ []) ⊨ stepFo ⟩♯)
-               (only : (x y : S) → ⟨ (y ∷ x ∷ []) ⊨ stepFo ⟩♯ → y ≡ step x) where
+               (defines : (x : S) → ⟨ (step x ∷ x ∷ []) ⊨̃ stepFo ⟩♯)
+               (only : (x y : S) → ⟨ (y ∷ x ∷ []) ⊨̃ stepFo ⟩♯ → y ≡ step x) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -233,7 +233,7 @@ How can a formula single out the pair of `n`{.Agda} and the `n`{.Agda}-th iterat
 ```agda
   Step : S → Type (ℓ-suc ℓ)
   Step F = (x v x' v' : S) → Holds F x v → Holds F x' v'
-         → x' .fst ≡ sucV (x .fst) → ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩♯
+         → x' .fst ≡ sucV (x .fst) → ⟨ (v' ∷ v ∷ []) ⊨̃ stepFo ⟩♯
 ```
 
 <!--en-->
@@ -299,7 +299,7 @@ The zero clause says that for every `z`{.Agda} equal to the numeral `nn 0`{.Agda
 <!--/-->
 
 ```agda
-    zero-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨ zeroAt f ⟩♯ → Zero (lookup f γ)
+    zero-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨̃ zeroAt f ⟩♯ → Zero (lookup f γ)
     zero-out f γ h v hv = h (nn 0) refl v
       (subst ⟨_⟩♯ (sym (appAt-adequate (suc (suc f)) (suc zero) zero (v ∷ nn 0 ∷ γ))) hv)
 ```
@@ -313,7 +313,7 @@ The zero clause says that for every `z`{.Agda} equal to the numeral `nn 0`{.Agda
 <!--/-->
 
 ```agda
-    zero-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Zero (lookup f γ) → ⟨ γ ⊨ zeroAt f ⟩♯
+    zero-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Zero (lookup f γ) → ⟨ γ ⊨̃ zeroAt f ⟩♯
     zero-in f γ h z ez v hv = h v
       (subst (λ t → pr t (v .fst) ∈ᵗ (lookup f γ) .fst) ez
         (subst ⟨_⟩♯ (appAt-adequate (suc (suc f)) (suc zero) zero (v ∷ z ∷ γ)) hv))
@@ -367,7 +367,7 @@ The corollary `Ren.⊨-skip`{.Agda} converts the conclusion. The renamed formula
 ```agda
     private
       gr : ∀ {n} (γ : Vec S n) (x v x' v' : S)
-         → ⟨ (v' ∷ x' ∷ v ∷ x ∷ γ) ⊨ renameFo skip stepFo ⟩♯ ≡ ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩♯
+         → ⟨ (v' ∷ x' ∷ v ∷ x ∷ γ) ⊨̃ renameFo skip stepFo ⟩♯ ≡ ⟨ (v' ∷ v ∷ []) ⊨̃ stepFo ⟩♯
       gr γ x v x' v' = cong ⟨_⟩♯ (Ren.⊨-skip stepFo v' x' v (x ∷ γ))
 ```
 
@@ -380,7 +380,7 @@ The corollary `Ren.⊨-skip`{.Agda} converts the conclusion. The renamed formula
 <!--/-->
 
 ```agda
-    step-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨ stepAt f ⟩♯ → Step (lookup f γ)
+    step-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨̃ stepAt f ⟩♯ → Step (lookup f γ)
     step-out f γ h x v x' v' p q s = transport (gr γ x v x' v')
       (h x v x' v'
         (subst ⟨_⟩♯ (sym (appAt-adequate (suc (suc (suc (suc f)))) (suc (suc (suc zero))) (suc (suc zero)) (v' ∷ x' ∷ v ∷ x ∷ γ))) p)
@@ -408,7 +408,7 @@ The successor premise is the equation between underlying sets of the clause, tur
 <!--/-->
 
 ```agda
-    step-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Step (lookup f γ) → ⟨ γ ⊨ stepAt f ⟩♯
+    step-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Step (lookup f γ) → ⟨ γ ⊨̃ stepAt f ⟩♯
     step-in f γ h x v x' v' p q s = transport (sym (gr γ x v x' v'))
       (h x v x' v'
         (subst ⟨_⟩♯ (appAt-adequate (suc (suc (suc (suc f)))) (suc (suc (suc zero))) (suc (suc zero)) (v' ∷ x' ∷ v ∷ x ∷ γ)) p)
@@ -464,7 +464,7 @@ The conclusion is an existential quantifier over a value, and under it the table
 <!--/-->
 
 ```agda
-    down-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨ downAt f ⟩♯ → Down (lookup f γ)
+    down-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨̃ downAt f ⟩♯ → Down (lookup f γ)
     down-out f γ h x' v' x p m = map♯
       (λ { (v , q) → v , subst ⟨_⟩♯ (appAt-adequate (suc (suc (suc (suc f)))) (suc zero) zero (v ∷ x ∷ v' ∷ x' ∷ γ)) q })
       (h x' v' x (subst ⟨_⟩♯ (sym (appAt-adequate (suc (suc (suc f))) (suc (suc zero)) (suc zero) (x ∷ v' ∷ x' ∷ γ))) p) m)
@@ -479,7 +479,7 @@ The conclusion is an existential quantifier over a value, and under it the table
 <!--/-->
 
 ```agda
-    down-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Down (lookup f γ) → ⟨ γ ⊨ downAt f ⟩♯
+    down-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Down (lookup f γ) → ⟨ γ ⊨̃ downAt f ⟩♯
     down-in f γ h x' v' x p m = map♯
       (λ { (v , q) → v , subst ⟨_⟩♯ (sym (appAt-adequate (suc (suc (suc (suc f)))) (suc zero) zero (v ∷ x ∷ v' ∷ x' ∷ γ))) q })
       (h x' v' x (subst ⟨_⟩♯ (appAt-adequate (suc (suc (suc f))) (suc (suc zero)) (suc zero) (x ∷ v' ∷ x' ∷ γ)) p) m)
@@ -523,10 +523,10 @@ Both work componentwise, by the six lemmas above.
 <!--/-->
 
 ```agda
-    corr-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨ corrAt f ⟩♯ → Correct (lookup f γ)
+    corr-out : ∀ {n} (f : Fin n) (γ : Vec S n) → ⟨ γ ⊨̃ corrAt f ⟩♯ → Correct (lookup f γ)
     corr-out f γ (z , (s , d)) = zero-out f γ z , (step-out f γ s , down-out f γ d)
 
-    corr-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Correct (lookup f γ) → ⟨ γ ⊨ corrAt f ⟩♯
+    corr-in : ∀ {n} (f : Fin n) (γ : Vec S n) → Correct (lookup f γ) → ⟨ γ ⊨̃ corrAt f ⟩♯
     corr-in f γ (z , (s , d)) = zero-in f γ z , (step-in f γ s , down-in f γ d)
 ```
 
@@ -553,7 +553,7 @@ Both work componentwise, by the six lemmas above.
 <!--/-->
 
 ```agda
-    itFo-out : (y q : S) → ⟨ (y ∷ q ∷ []) ⊨ itFo ⟩♯
+    itFo-out : (y q : S) → ⟨ (y ∷ q ∷ []) ⊨̃ itFo ⟩♯
              → ∥ Σ[ F ∶ S ] (Correct F × Holds F q y) ∥♯[ ℓ ]
     itFo-out y q = map♯ (λ { (F , (hc , ha)) → F
       , ( corr-out zero (F ∷ y ∷ q ∷ []) hc
@@ -569,7 +569,7 @@ Both work componentwise, by the six lemmas above.
 <!--/-->
 
 ```agda
-    itFo-in : (y q F : S) → Correct F → Holds F q y → ⟨ (y ∷ q ∷ []) ⊨ itFo ⟩♯
+    itFo-in : (y q F : S) → Correct F → Holds F q y → ⟨ (y ∷ q ∷ []) ⊨̃ itFo ⟩♯
     itFo-in y q F hc hq = ∣ F
       , ( corr-in zero (F ∷ y ∷ q ∷ []) hc
         , subst ⟨_⟩♯ (sym (appAt-adequate zero (suc (suc zero)) (suc zero) (F ∷ y ∷ q ∷ []))) hq ) ∣♯
@@ -585,8 +585,8 @@ Both work componentwise, by the six lemmas above.
 
 ```agda
   itFo-at : (v : S) {x y : S} → x ≡ y
-          → ⟨ (v ∷ x ∷ []) ⊨ itFo ⟩♯ → ⟨ (v ∷ y ∷ []) ⊨ itFo ⟩♯
-  itFo-at v e = subst (λ t → ⟨ (v ∷ t ∷ []) ⊨ itFo ⟩♯) e
+          → ⟨ (v ∷ x ∷ []) ⊨̃ itFo ⟩♯ → ⟨ (v ∷ y ∷ []) ⊨̃ itFo ⟩♯
+  itFo-at v e = subst (λ t → ⟨ (v ∷ t ∷ []) ⊨̃ itFo ⟩♯) e
 ```
 
 <!--en-->
@@ -653,7 +653,7 @@ The clause `Step`{.Agda} for the entries `(nn k , u)`{.Agda} and `(nn (suc k) , 
 <!--/-->
 
 ```agda
-      (subst (λ t → ⟨ (v ∷ t ∷ []) ⊨ stepFo ⟩♯)
+      (subst (λ t → ⟨ (v ∷ t ∷ []) ⊨̃ stepFo ⟩♯)
 
         (L≡ (corr-val F (z , (s , d)) k u hu))
         (s (nn k) u (nn (suc k)) v hu h refl)))
@@ -668,7 +668,7 @@ The clause `Step`{.Agda} for the entries `(nn k , u)`{.Agda} and `(nn (suc k) , 
 <!--/-->
 
 ```agda
-  itFo-val : (k : ℕ) (v : S) → ⟨ (v ∷ nn k ∷ []) ⊨ itFo ⟩♯ → v .fst ≡ (it k) .fst
+  itFo-val : (k : ℕ) (v : S) → ⟨ (v ∷ nn k ∷ []) ⊨̃ itFo ⟩♯ → v .fst ≡ (it k) .fst
   itFo-val k v h = recPath (v .fst) ((it k) .fst)
     (λ { (F , (hc , hv)) → corr-val F hc k v hv }) (itFo-out v (nn k) h)
 ```
@@ -846,10 +846,10 @@ The clause `Step`{.Agda}. Let the table record `v`{.Agda} at `x`{.Agda} and `v'`
 
 ```agda
     stepC : Step (Fn n)
-    stepC x v x' v' hxv hx'v' s = recΩ ((v' ∷ v ∷ []) ⊨ stepFo) outer (Fn-pair n x v hxv)
+    stepC x v x' v' hxv hx'v' s = recΩ ((v' ∷ v ∷ []) ⊨̃ stepFo) outer (Fn-pair n x v hxv)
       where
       outer : Σ[ k ∶ ℕ ] ((k ≤ n) × ((x .fst ≡ # k) × (v .fst ≡ (it k) .fst)))
-            → ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩♯
+            → ⟨ (v' ∷ v ∷ []) ⊨̃ stepFo ⟩♯
 ```
 
 <!--en-->
@@ -861,10 +861,10 @@ The first reading gives a number `k`{.Agda} with `x`{.Agda} equal to `# k`{.Agda
 <!--/-->
 
 ```agda
-      outer (k , (_ , (ex , ev))) = recΩ ((v' ∷ v ∷ []) ⊨ stepFo) inner (Fn-pair n x' v' hx'v')
+      outer (k , (_ , (ex , ev))) = recΩ ((v' ∷ v ∷ []) ⊨̃ stepFo) inner (Fn-pair n x' v' hx'v')
         where
         inner : Σ[ k' ∶ ℕ ] ((k' ≤ n) × ((x' .fst ≡ # k') × (v' .fst ≡ (it k') .fst)))
-              → ⟨ (v' ∷ v ∷ []) ⊨ stepFo ⟩♯
+              → ⟨ (v' ∷ v ∷ []) ⊨̃ stepFo ⟩♯
 ```
 
 <!--en-->
@@ -878,7 +878,7 @@ With both readings in hand, `v'`{.Agda} is `it (suc k)`{.Agda} and `v`{.Agda} is
 ```agda
         inner (k' , (_ , (ex' , ev'))) =
 
-          subst2 (λ p q → ⟨ (p ∷ q ∷ []) ⊨ stepFo ⟩♯)
+          subst2 (λ p q → ⟨ (p ∷ q ∷ []) ⊨̃ stepFo ⟩♯)
             (L≡ (sym (ev' ∙ cong (λ j → (it j) .fst) k'≡)))
             (L≡ (sym ev))
             (defines (it k))
@@ -940,7 +940,7 @@ A member `x`{.Agda} of `# k'`{.Agda} is a numeral `# j`{.Agda} with `suc j ≤ k
 <!--/-->
 
 ```agda
-  it-graph : (k : ℕ) → ⟨ (it k ∷ nn k ∷ []) ⊨ itFo ⟩♯
+  it-graph : (k : ℕ) → ⟨ (it k ∷ nn k ∷ []) ⊨̃ itFo ⟩♯
   it-graph k = itFo-in (it k) (nn k) (Fn k) (Fn-correct k) (Fn-in k k ≤-refl)
 ```
 
@@ -1021,8 +1021,8 @@ The function `wit`{.Agda} states what is to be proved: a value `y`{.Agda} that s
 ```agda
       where
       wit : (q : S) → Num q
-          → Σ[ y ∶ S ] (⟨ (y ∷ q ∷ []) ⊨ itFo ⟩♯
-                       × ((y' : S) → ⟨ (y' ∷ q ∷ []) ⊨ itFo ⟩♯ → y' ≡ y))
+          → Σ[ y ∶ S ] (⟨ (y ∷ q ∷ []) ⊨̃ itFo ⟩♯
+                       × ((y' : S) → ⟨ (y' ∷ q ∷ []) ⊨̃ itFo ⟩♯ → y' ≡ y))
 ```
 
 <!--en-->

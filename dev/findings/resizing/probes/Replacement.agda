@@ -16,14 +16,14 @@ module Replacement {ℓ : Level} where
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; isIrrefutable; ∥∥♯→¬¬; ∣_∣♯ )
 open import Base.Resizing using ( NullResizing )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; _∈_; 𝒮ᵥ; elimProp )
+open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; _∈_; 𝒮̃ᵥ; elimProp )
 open import StableLogic {ℓ}
 open import Description {ℓ} using ( Description; nr→description )
 open import SheafifiedV {ℓ}
 open import LSheafified {ℓ} using ( mem→ᵗ; ᵗ→mem; η-≡ )
 
 open import Cubical.Foundations.HLevels using ( inhProp→isContr )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ∈ᵗ-prop : (x y : V♯) → isProp (x ∈ᵗ y)
 ∈ᵗ-prop x y = (x ∈ y) .fst .snd

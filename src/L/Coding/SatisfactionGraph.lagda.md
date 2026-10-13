@@ -33,9 +33,9 @@ open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( domAt; appAt; appAt-adequate )
 open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( i0; i1; i2; i3; i4; i5; i6; i7; i8; i9; i10; i11; sh; nn )
@@ -47,16 +47,16 @@ open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt )
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. Truth values of this logic are null propositions, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the underlying type of one.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. Truth values of this logic are null propositions, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is the underlying type of one.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。这一逻辑的真值是零化命题，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是其中一个的底层类型。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。这一逻辑的真值是零化命题，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是其中一个的底层类型。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。この論理の真理値は零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその基礎型である。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。この論理の真理値は零化命題であり、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} はその基礎型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -285,7 +285,7 @@ numsAt =
 
 ```agda
 nums-out : ∀ {n} (ν : Fin 10 → S) (E C T b : S) (γ : Vec S n)
-         → ⟨ ev ν E C T b γ ⊨ numsAt ⟩♯ → Tags (ev ν E C T b γ) NN
+         → ⟨ ev ν E C T b γ ⊨̃ numsAt ⟩♯ → Tags (ev ν E C T b γ) NN
 ```
 
 <!--en-->
@@ -330,7 +330,7 @@ nums-out ν E C T b γ h (suc (suc (suc (suc (suc (suc (suc (suc (suc zero))))))
 
 ```agda
 nums-in : ∀ {n} (ν : Fin 10 → S) (E C T b : S) (γ : Vec S n)
-        → Tags (ev ν E C T b γ) NN → ⟨ ev ν E C T b γ ⊨ numsAt ⟩♯
+        → Tags (ev ν E C T b γ) NN → ⟨ ev ν E C T b γ ⊨̃ numsAt ⟩♯
 ```
 
 <!--en-->
@@ -442,7 +442,7 @@ The first two conjuncts calibrate the frame: `pin`{.Agda} ties the bound carrier
 private
   GraphWitOn : ∀ {n} → S → Fin n → Fin n → Vec S n → Type (ℓ-suc ℓ)
   GraphWitOn W x y γ =
-    Σ[ ν ∶ (Fin 10 → S) ] (Σ[ E ∶ S ] (Σ[ C ∶ S ] (Σ[ T ∶ S ] (Σ[ b ∶ S ] ((b .fst ≡ W .fst) × (Tags (ev ν E C T b γ) NN × (⟨ (ev ν E C T b γ) ⊨ towerAt Ei Bi (NN f0) ⟩♯ × (⟨ (ev ν E C T b γ) ⊨ closedAt Ci ⟩♯ × (⟨ (ev ν E C T b γ) ⊨ domAt Ti Ci ⟩♯ × (pr ((lookup x γ) .fst) ((lookup y γ) .fst) ∈ᵗ T .fst × ⟨ (ev ν E C T b γ) ⊨ tableAt Ti Bi Ci Ei NN ⟩♯))))))))))
+    Σ[ ν ∶ (Fin 10 → S) ] (Σ[ E ∶ S ] (Σ[ C ∶ S ] (Σ[ T ∶ S ] (Σ[ b ∶ S ] ((b .fst ≡ W .fst) × (Tags (ev ν E C T b γ) NN × (⟨ (ev ν E C T b γ) ⊨̃ towerAt Ei Bi (NN f0) ⟩♯ × (⟨ (ev ν E C T b γ) ⊨̃ closedAt Ci ⟩♯ × (⟨ (ev ν E C T b γ) ⊨̃ domAt Ti Ci ⟩♯ × (pr ((lookup x γ) .fst) ((lookup y γ) .fst) ∈ᵗ T .fst × ⟨ (ev ν E C T b γ) ⊨̃ tableAt Ti Bi Ci Ei NN ⟩♯))))))))))
 ```
 
 <!--en-->
@@ -499,8 +499,8 @@ The two lemmas below unfold the opaque definition of `satGraphOn`{.Agda}.
 
 ```agda
       graphOn-in : ((ν : Fin 10 → S) (E C T b : S) → b .fst ≡ W .fst
-                     → ⟨ ev ν E C T b γ ⊨ pin ⟩♯)
-                 → ∥ GraphWitOn W x y γ ∥♯[ ℓ ] → ⟨ γ ⊨ satGraphOn pin x y ⟩♯
+                     → ⟨ ev ν E C T b γ ⊨̃ pin ⟩♯)
+                 → ∥ GraphWitOn W x y γ ∥♯[ ℓ ] → ⟨ γ ⊨̃ satGraphOn pin x y ⟩♯
 ```
 
 <!--en-->
@@ -582,8 +582,8 @@ The entry of the table is the one component that changes language: `appAt-adequa
 
 ```agda
       graphOn-out : ((ν : Fin 10 → S) (E C T b : S)
-                      → ⟨ ev ν E C T b γ ⊨ pin ⟩♯ → b .fst ≡ W .fst)
-                  → ⟨ γ ⊨ satGraphOn pin x y ⟩♯ → ∥ GraphWitOn W x y γ ∥♯[ ℓ ]
+                      → ⟨ ev ν E C T b γ ⊨̃ pin ⟩♯ → b .fst ≡ W .fst)
+                  → ⟨ γ ⊨̃ satGraphOn pin x y ⟩♯ → ∥ GraphWitOn W x y γ ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -769,7 +769,7 @@ opaque
 opaque
   unfolding satGraphAt
   graphAt-in : ∀ {n} (B x y : Fin n) (γ : Vec S n)
-             → ∥ GraphWitAt B x y γ ∥♯[ ℓ ] → ⟨ γ ⊨ satGraphAt B x y ⟩♯
+             → ∥ GraphWitAt B x y γ ∥♯[ ℓ ] → ⟨ γ ⊨̃ satGraphAt B x y ⟩♯
 ```
 
 <!--en-->
@@ -795,7 +795,7 @@ opaque
 
 ```agda
   graphAt-out : ∀ {n} (B x y : Fin n) (γ : Vec S n)
-              → ⟨ γ ⊨ satGraphAt B x y ⟩♯ → ∥ GraphWitAt B x y γ ∥♯[ ℓ ]
+              → ⟨ γ ⊨̃ satGraphAt B x y ⟩♯ → ∥ GraphWitAt B x y γ ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -844,7 +844,7 @@ GraphWit B x y = GraphWitOn B (suc zero) zero (y ∷ x ∷ [])
 ```agda
 opaque
   unfolding satGraph
-  graph-in : (B x y : S) → ∥ GraphWit B x y ∥♯[ ℓ ] → ⟨ (y ∷ x ∷ []) ⊨ satGraph B ⟩♯
+  graph-in : (B x y : S) → ∥ GraphWit B x y ∥♯[ ℓ ] → ⟨ (y ∷ x ∷ []) ⊨̃ satGraph B ⟩♯
 ```
 
 <!--en-->
@@ -869,7 +869,7 @@ opaque
 <!--/-->
 
 ```agda
-  graph-out : (B x y : S) → ⟨ (y ∷ x ∷ []) ⊨ satGraph B ⟩♯ → ∥ GraphWit B x y ∥♯[ ℓ ]
+  graph-out : (B x y : S) → ⟨ (y ∷ x ∷ []) ⊨̃ satGraph B ⟩♯ → ∥ GraphWit B x y ∥♯[ ℓ ]
 ```
 
 <!--en-->

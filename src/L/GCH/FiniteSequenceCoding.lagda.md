@@ -33,12 +33,12 @@ open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_; ∀̇∈; ∃̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω; ∈#-elim )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
@@ -79,20 +79,20 @@ Two descriptions of the same sets run side by side. A statement about sets is a 
 <!--en-->
 ## The constructible universe as a structure
 
-An element of the constructible universe is an element of `S`{.Agda}: a set of `V♯`{.Agda} paired with a proof that it is constructible. The structure `𝒮ʟ`{.Agda} interprets membership on `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x ∈ˢ y`{.Agda}. Truth values are combined by `_∧̃_`{.Agda}. A formula whose constants lie in `S`{.Agda} is evaluated inside the constructible universe by satisfaction, written `γ ⊨ φ`{.Agda} for an environment `γ`{.Agda}; this is the shared satisfaction relation of `L.Constructible`{.Agda}, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type.
+An element of the constructible universe is an element of `S`{.Agda}: a set of `V♯`{.Agda} paired with a proof that it is constructible. The structure `𝒮̃ʟ`{.Agda} interprets membership on `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x ∈ˢ y`{.Agda}. Truth values are combined by `_∧̃_`{.Agda}. A formula whose constants lie in `S`{.Agda} is evaluated inside the constructible universe by satisfaction, written `γ ⊨̃ φ`{.Agda} for an environment `γ`{.Agda}; this is the shared satisfaction relation of `L.Constructible`{.Agda}, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
 ## 作为结构的可构造宇宙
 
-可构造宇宙的元素是 `S`{.Agda} 的元素：`V♯`{.Agda} 的一个集合，配上它可构造的证明。结构 `𝒮ʟ`{.Agda} 在 `S`{.Agda} 上解释成员关系，`x ∈ᵗ y`{.Agda} 是 `x ∈ˢ y`{.Agda} 的真值的底层类型。真值的合取是 `_∧̃_`{.Agda}。常元取自 `S`{.Agda} 的公式，在可构造宇宙内部由满足关系求值，对环境 `γ`{.Agda} 记作 `γ ⊨ φ`{.Agda}；它就是来自 `L.Constructible`{.Agda} 的共用满足关系，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
+可构造宇宙的元素是 `S`{.Agda} 的元素：`V♯`{.Agda} 的一个集合，配上它可构造的证明。结构 `𝒮̃ʟ`{.Agda} 在 `S`{.Agda} 上解释成员关系，`x ∈ᵗ y`{.Agda} 是 `x ∈ˢ y`{.Agda} 的真值的底层类型。真值的合取是 `_∧̃_`{.Agda}。常元取自 `S`{.Agda} 的公式，在可构造宇宙内部由满足关系求值，对环境 `γ`{.Agda} 记作 `γ ⊨̃ φ`{.Agda}；它就是来自 `L.Constructible`{.Agda} 的共用满足关系，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
 ## 構造としての構成可能宇宙
 
-構成可能宇宙の要素は `S`{.Agda} の要素、すなわち `V♯`{.Agda} の集合とそれが構成可能であることの証明の対である。構造 `𝒮ʟ`{.Agda} が `S`{.Agda} の上の所属を解釈し、`x ∈ᵗ y`{.Agda} は `x ∈ˢ y`{.Agda} の真理値の基礎型である。真理値の連言は `_∧̃_`{.Agda} である。定数が `S`{.Agda} から取られる論理式は、構成可能宇宙の内部で充足関係によって評価され、環境 `γ`{.Agda} に対して `γ ⊨ φ`{.Agda} と書く。これは `L.Constructible`{.Agda} から来る共有の充足関係であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。
+構成可能宇宙の要素は `S`{.Agda} の要素、すなわち `V♯`{.Agda} の集合とそれが構成可能であることの証明の対である。構造 `𝒮̃ʟ`{.Agda} が `S`{.Agda} の上の所属を解釈し、`x ∈ᵗ y`{.Agda} は `x ∈ˢ y`{.Agda} の真理値の基礎型である。真理値の連言は `_∧̃_`{.Agda} である。定数が `S`{.Agda} から取られる論理式は、構成可能宇宙の内部で充足関係によって評価され、環境 `γ`{.Agda} に対して `γ ⊨̃ φ`{.Agda} と書く。これは `L.Constructible`{.Agda} から来る共有の充足関係であり、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} がその基礎型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
@@ -208,7 +208,7 @@ opaque
 
 ```agda
   seqL-spec : (A x : S) → (x ∈ˢ seqL A)
-            ≡ ((x ∈ˢ amb A) ∧̃ ((x ∷ []) ⊨ seqFo A))
+            ≡ ((x ∈ˢ amb A) ∧̃ ((x ∷ []) ⊨̃ seqFo A))
   seqL-spec A = hasSeparationL (amb A) (seqFo A) .fst .snd
 ```
 
@@ -294,7 +294,7 @@ Inside one branch, suppose the domain object `d`{.Agda} has been identified with
 
 ```agda
         → Σ[ b ∶ S ] ((b .fst ≡ A .fst)
-             × ⟨ (b ∷ d ∷ x ∷ []) ⊨ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯)
+             × ⟨ (b ∷ d ∷ x ∷ []) ⊨̃ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯)
         → ∥ Σ[ n ∶ ℕ ] x .fst ∈ᵗ (envSet A n) .fst ∥♯[ ℓ ]
   step2 d k q (b , eb , hov) =
     ∣ k , subst (λ w → w ∈ᵗ (envSet A k) .fst) (sym R.recovers) (envSet-in A R.g) ∣♯
@@ -325,7 +325,7 @@ The remaining step eliminates the membership of `d`{.Agda} in `ω`{.Agda}. A mem
 ```agda
   step1 : Σ[ d ∶ S ] (d .fst ∈ᵗ ω
             × ∥ Σ[ b ∶ S ] ((b .fst ≡ A .fst)
-                 × ⟨ (b ∷ d ∷ x ∷ []) ⊨ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯) ∥♯[ ℓ ])
+                 × ⟨ (b ∷ d ∷ x ∷ []) ⊨̃ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯) ∥♯[ ℓ ])
         → ∥ Σ[ n ∶ ℕ ] x .fst ∈ᵗ (envSet A n) .fst ∥♯[ ℓ ]
   step1 (d , d∈ω , h) =
 ```
@@ -361,9 +361,9 @@ Fix an infinite ordinal `α`{.Agda} and an internal coded injection of `prodL α
 ```agda
 module Code (α : S) (oα : IsOrd (α .fst)) (α∉ω : α .fst ∈ᵗ ω → ⊥₀)
             (F : S)
-            (sv : ⟨ (F ∷ prodL α ∷ []) ⊨ svAt zero ⟩♯)
-            (dm : ⟨ (F ∷ prodL α ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-            (ij : ⟨ (F ∷ prodL α ∷ []) ⊨ injAt zero ⟩♯)
+            (sv : ⟨ (F ∷ prodL α ∷ []) ⊨̃ svAt zero ⟩♯)
+            (dm : ⟨ (F ∷ prodL α ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+            (ij : ⟨ (F ∷ prodL α ∷ []) ⊨̃ injAt zero ⟩♯)
             (ran : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst
                  → y .fst ∈ᵗ α .fst) where
 ```
@@ -806,7 +806,7 @@ Two clauses complete the transition. The trace `C`{.Agda} records the state `w`{
 
 ```agda
   EnvC : (m C : S) → Type (ℓ-suc ℓ)
-  EnvC m C = ⟨ (α ∷ m ∷ C ∷ []) ⊨ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯
+  EnvC m C = ⟨ (α ∷ m ∷ C ∷ []) ⊨̃ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -996,7 +996,7 @@ We first read `stepFo`{.Agda} outward. The goal `StepAt s C i`{.Agda} is a sheaf
 
 ```agda
       stepOut : (y s n m C b z i : S)
-              → ⟨ (i ∷ e7 y s n m C b z) ⊨ stepFo ⟩♯ → StepAt s C i
+              → ⟨ (i ∷ e7 y s n m C b z) ⊨̃ stepFo ⟩♯ → StepAt s C i
       stepOut y s n m C b z i h = bind♯ h (λ { (j , (ej , ha)) →
         bind♯ ha (λ { (a , hu) → bind♯ hu (λ { (u , hw) →
         bind♯ hw (λ { (w , hp) → bind♯ hp (λ { (p , (h1 , (h2 , (h3 , (h4 , h5))))) →
@@ -1042,7 +1042,7 @@ The outward reading of `finFo`{.Agda} obtains a state `v`{.Agda} and an auxiliar
 <!--/-->
 
 ```agda
-      finOut : (y s n m C b z : S) → ⟨ e7 y s n m C b z ⊨ finFo ⟩♯
+      finOut : (y s n m C b z : S) → ⟨ e7 y s n m C b z ⊨̃ finFo ⟩♯
              → ∥ Σ[ v ∶ S ] ( pr (n .fst) (v .fst) ∈ᵗ C .fst
                             × pr (pr (n .fst) (v .fst)) (y .fst) ∈ᵗ F .fst ) ∥♯[ ℓ ]
       finOut y s n m C b z h = bind♯ h (λ { (v , hq) →
@@ -1075,7 +1075,7 @@ The body has eight conjuncts. The first two identify the auxiliaries as `α`{.Ag
 
 ```agda
       bodyOut : (y s n m C b z : S) → n .fst ∈ᵗ ω
-              → ⟨ e7 y s n m C b z ⊨ body ⟩♯ → Wit y s
+              → ⟨ e7 y s n m C b z ⊨̃ body ⟩♯ → Wit y s
       bodyOut y s n m C b z n∈ω (eb , (ez , (em , (hd , (hE , (h0 , (hS , hF))))))) =
         ∣ n , m , C
         , ( n∈ω
@@ -1121,7 +1121,7 @@ The equation for the auxiliary zero turns the clause that the trace has the stat
 <!--/-->
 
 ```agda
-    fo-out : (y s : S) → ⟨ (y ∷ s ∷ []) ⊨ fo ⟩♯ → Wit y s
+    fo-out : (y s : S) → ⟨ (y ∷ s ∷ []) ⊨̃ fo ⟩♯ → Wit y s
     fo-out y s h = bind♯ h (λ { (n , (n∈ω , hm)) →
       bind♯ hm (λ { (m , hC) → bind♯ hC (λ { (C , hb) →
       bind♯ hb (λ { (b , hz) → bind♯ hz (λ { (z , hbody) →
@@ -1139,7 +1139,7 @@ The converse direction starts from the sheaf existential in `StepAt`{.Agda} and 
 ```agda
     private
       stepIn : (y s n m C i : S) → StepAt s C i
-             → ⟨ (i ∷ e7 y s n m C α (nn zero)) ⊨ stepFo ⟩♯
+             → ⟨ (i ∷ e7 y s n m C α (nn zero)) ⊨̃ stepFo ⟩♯
       stepIn y s n m C i = map♯ (λ { (j , a , u , w , (ej , ha , hu , hw , hF)) →
         let γ = prʟ a u ∷ w ∷ u ∷ a ∷ j ∷ i ∷ e7 y s n m C α (nn zero) in
 ```
@@ -1186,7 +1186,7 @@ The inward reading of `finFo`{.Agda} starts from a sheaf existential of a state 
       finIn : (y s n m C : S)
             → ∥ Σ[ v ∶ S ] ( pr (n .fst) (v .fst) ∈ᵗ C .fst
                            × pr (pr (n .fst) (v .fst)) (y .fst) ∈ᵗ F .fst ) ∥♯[ ℓ ]
-            → ⟨ e7 y s n m C α (nn zero) ⊨ finFo ⟩♯
+            → ⟨ e7 y s n m C α (nn zero) ⊨̃ finFo ⟩♯
       finIn y s n m C = map♯ (λ { (v , (hv , hy)) →
 ```
 
@@ -1243,7 +1243,7 @@ In the chosen environment `e7`{.Agda}, the two auxiliary entries are `α`{.Agda}
 <!--/-->
 
 ```agda
-             → ⟨ e7 y s n m C α (nn zero) ⊨ body ⟩♯
+             → ⟨ e7 y s n m C α (nn zero) ⊨̃ body ⟩♯
       bodyIn y s n m C em hd hE h0 hS hF =
         let γ = e7 y s n m C α (nn zero) in
           refl
@@ -1290,8 +1290,8 @@ The initial membership gives the sixth conjunct through application adequacy. Ea
 <!--/-->
 
 ```agda
-    fo-in : (y s : S) → Wit y s → ⟨ (y ∷ s ∷ []) ⊨ fo ⟩♯
-    fo-in y s = recΩ ((y ∷ s ∷ []) ⊨ fo)
+    fo-in : (y s : S) → Wit y s → ⟨ (y ∷ s ∷ []) ⊨̃ fo ⟩♯
+    fo-in y s = recΩ ((y ∷ s ∷ []) ⊨̃ fo)
       (λ { (n , m , C , (n∈ω , em , hd , hE , h0 , hS , hF)) →
         ∣ n , ( n∈ω
               , ∣ m , ∣ C , ∣ α , ∣ nn zero
@@ -1355,7 +1355,7 @@ The graph `envS α g`{.Agda} is an environment over `α`{.Agda} with domain `nn 
 <!--/-->
 
 ```agda
-      dom0 : ⟨ δ ⊨ domAt (suc (suc zero)) (suc zero) ⟩♯
+      dom0 : ⟨ δ ⊨̃ domAt (suc (suc zero)) (suc zero) ⟩♯
       dom0 = envOver-dom (suc (suc zero)) (suc zero) zero δ (envOver α g)
 ```
 

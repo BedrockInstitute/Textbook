@@ -34,10 +34,10 @@ open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇
         ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; #mono; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; _⊨̃_ )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( tagAtL; tagAtL-adequate; arityTagAtL; arityTagAtL-adequate; arityTagPairAtL; arityTagPairAtL-adequate; nn )
 open import L.Coding.Closure {ℓ} Ω♯r
   using ( closedAt; closedAt-out; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt; binSameClosed-out; unSuccClosed-out; binSuccClosed-out )
@@ -110,22 +110,22 @@ A recursion over codes runs on a set of keys, and it constrains nothing unless t
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The elements of `L` form the carrier `S`{.Agda} with membership `_∈ˢ_`{.Agda}, and the satisfaction `_⊨_`{.Agda} evaluates a formula at an environment of such elements. The sum map and the conversion between natural numbers and positions in `Fin n`{.Agda} come from the Cubical library. They serve the term codes below, where a numeral is read back as an index.
+The elements of `L` form the carrier `S`{.Agda} with membership `_∈ˢ_`{.Agda}, and the satisfaction `_⊨̃_`{.Agda} evaluates a formula at an environment of such elements. The sum map and the conversion between natural numbers and positions in `Fin n`{.Agda} come from the Cubical library. They serve the term codes below, where a numeral is read back as an index.
 <!--zh-->
-`L` 的元素构成载体 `S`{.Agda}，其成员关系为 `_∈ˢ_`{.Agda}，而满足关系 `_⊨_`{.Agda} 在由这类元素组成的环境中对公式求值。和的映射，以及自然数与 `Fin n`{.Agda} 中位置之间的转换，取自 Cubical 库。它们服务于下面的词项码，在那里数码被读回为下标。
+`L` 的元素构成载体 `S`{.Agda}，其成员关系为 `_∈ˢ_`{.Agda}，而满足关系 `_⊨̃_`{.Agda} 在由这类元素组成的环境中对公式求值。和的映射，以及自然数与 `Fin n`{.Agda} 中位置之间的转换，取自 Cubical 库。它们服务于下面的词项码，在那里数码被读回为下标。
 <!--ja-->
-`L` の要素は台 `S`{.Agda} をなし、帰属関係 `_∈ˢ_`{.Agda} をもつ。充足関係 `_⊨_`{.Agda} は、そのような要素の環境で論理式を評価する。直和の写像と、自然数と `Fin n`{.Agda} の位置の間の変換は、Cubical ライブラリに由来する。これらは次の項の符号で使われ、そこでは数項が添字として読み戻される。
+`L` の要素は台 `S`{.Agda} をなし、帰属関係 `_∈ˢ_`{.Agda} をもつ。充足関係 `_⊨̃_`{.Agda} は、そのような要素の環境で論理式を評価する。直和の写像と、自然数と `Fin n`{.Agda} の位置の間の変換は、Cubical ライブラリに由来する。これらは次の項の符号で使われ、そこでは数項が添字として読み戻される。
 <!--/-->
 
 ```agda
 open import Cubical.Data.Sum using () renaming ( map to sumMap )
 open import Cubical.Data.FinData.Properties using ( fromℕ'; toFromId'; toℕ<n )
 
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 ```
 
 <!--en-->
@@ -355,7 +355,7 @@ A satisfied `shapedAt`{.Agda} is a statement about nested formulas. What the con
 BinWit : ∀ {n} → ℕ → Formula S (4 + n) → Vec S n → S → Type (ℓ-suc ℓ)
 BinWit k rel γ c = Σ[ N ∶ S ] (Σ[ a ∶ S ] (Σ[ b ∶ S ]
   ((c .fst ≡ pr (N .fst) (pr (# k) (pr (a .fst) (b .fst))))
-   × ⟨ (b ∷ a ∷ N ∷ c ∷ γ) ⊨ rel ⟩♯)))
+   × ⟨ (b ∷ a ∷ N ∷ c ∷ γ) ⊨̃ rel ⟩♯)))
 ```
 
 <!--en-->
@@ -369,7 +369,7 @@ BinWit k rel γ c = Σ[ N ∶ S ] (Σ[ a ∶ S ] (Σ[ b ∶ S ]
 ```agda
 UnWit : ∀ {n} → ℕ → Formula S (3 + n) → Vec S n → S → Type (ℓ-suc ℓ)
 UnWit k rel γ c = Σ[ N ∶ S ] (Σ[ a ∶ S ]
-  ((c .fst ≡ pr (N .fst) (pr (# k) (a .fst))) × ⟨ (a ∷ N ∷ c ∷ γ) ⊨ rel ⟩♯))
+  ((c .fst ≡ pr (N .fst) (pr (# k) (a .fst))) × ⟨ (a ∷ N ∷ c ∷ γ) ⊨̃ rel ⟩♯))
 ```
 
 <!--en-->
@@ -382,7 +382,7 @@ UnWit k rel γ c = Σ[ N ∶ S ] (Σ[ a ∶ S ]
 
 ```agda
 binForm-out : ∀ {n} (k : ℕ) (rel : Formula S (4 + n)) (γ : Vec S n) (c : S)
-            → ⟨ (c ∷ γ) ⊨ binForm k rel ⟩♯ → ∥ BinWit k rel γ c ∥♯[ ℓ ]
+            → ⟨ (c ∷ γ) ⊨̃ binForm k rel ⟩♯ → ∥ BinWit k rel γ c ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -423,7 +423,7 @@ The shape test is turned into the equation of underlying sets by `arityTagPairAt
 
 ```agda
 unForm-out : ∀ {n} (k : ℕ) (rel : Formula S (3 + n)) (γ : Vec S n) (c : S)
-           → ⟨ (c ∷ γ) ⊨ unForm k rel ⟩♯ → ∥ UnWit k rel γ c ∥♯[ ℓ ]
+           → ⟨ (c ∷ γ) ⊨̃ unForm k rel ⟩♯ → ∥ UnWit k rel γ c ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -515,7 +515,7 @@ The map `sum-in`{.Agda} goes the other way and needs no sheaf existential in its
 <!--/-->
 
 ```agda
-shaped-out : ∀ {n} (C A : Fin n) (γ : Vec S n) → ⟨ γ ⊨ shapedAt C A ⟩♯
+shaped-out : ∀ {n} (C A : Fin n) (γ : Vec S n) → ⟨ γ ⊨̃ shapedAt C A ⟩♯
            → (c : S) → ⟨ c ∈ˢ lookup C γ ⟩♯ → ∥ ShapeWit A γ c ∥♯[ ℓ ]
 ```
 
@@ -541,7 +541,7 @@ The reader is the ten-fold nesting of `sum-out`{.Agda}, with the frame reader of
 <!--/-->
 
 ```agda
-  read : ⟨ (c ∷ γ) ⊨ shapes A ⟩♯ → ∥ ShapeWit A γ c ∥♯[ ℓ ]
+  read : ⟨ (c ∷ γ) ⊨̃ shapes A ⟩♯ → ∥ ShapeWit A γ c ∥♯[ ℓ ]
   read =
     sum-out (binForm-out 0 (bothTm A) γ c)
     (sum-out (binForm-out 1 (bothTm A) γ c)
@@ -599,7 +599,7 @@ A predicate written to be consumed proves nothing until something satisfies it. 
 
 ```agda
 binForm-in : ∀ {n} (k : ℕ) (rel : Formula S (4 + n)) (γ : Vec S n) (c : S)
-           → BinWit k rel γ c → ⟨ (c ∷ γ) ⊨ binForm k rel ⟩♯
+           → BinWit k rel γ c → ⟨ (c ∷ γ) ⊨̃ binForm k rel ⟩♯
 ```
 
 <!--en-->
@@ -627,7 +627,7 @@ binForm-in k rel γ c (N , (a , (b , (e , hr)))) =
 
 ```agda
 unForm-in : ∀ {n} (k : ℕ) (rel : Formula S (3 + n)) (γ : Vec S n) (c : S)
-          → UnWit k rel γ c → ⟨ (c ∷ γ) ⊨ unForm k rel ⟩♯
+          → UnWit k rel γ c → ⟨ (c ∷ γ) ⊨̃ unForm k rel ⟩♯
 unForm-in k rel γ c (N , (a , (e , hr))) =
   ∣ N , ∣ a , (subst ⟨_⟩♯ (sym (arityTagAtL-adequate
      (suc (suc zero)) (suc zero) k zero (a ∷ N ∷ c ∷ γ))) e , hr) ∣♯ ∣♯
@@ -644,7 +644,7 @@ unForm-in k rel γ c (N , (a , (e , hr))) =
 ```agda
 shaped-in : ∀ {n} (C A : Fin n) (γ : Vec S n)
           → ((c : S) → ⟨ c ∈ˢ lookup C γ ⟩♯ → ∥ ShapeWit A γ c ∥♯[ ℓ ])
-          → ⟨ γ ⊨ shapedAt C A ⟩♯
+          → ⟨ γ ⊨̃ shapedAt C A ⟩♯
 ```
 
 <!--en-->
@@ -656,7 +656,7 @@ shaped-in : ∀ {n} (C A : Fin n) (γ : Vec S n)
 <!--/-->
 
 ```agda
-shaped-in C A γ g c c∈ = recΩ ((c ∷ γ) ⊨ shapes A) fill (g c c∈)
+shaped-in C A γ g c c∈ = recΩ ((c ∷ γ) ⊨̃ shapes A) fill (g c c∈)
   where
 ```
 
@@ -669,7 +669,7 @@ The map `fill`{.Agda} chooses the disjunct from the injection that the witness l
 <!--/-->
 
 ```agda
-  fill : ShapeWit A γ c → ⟨ (c ∷ γ) ⊨ shapes A ⟩♯
+  fill : ShapeWit A γ c → ⟨ (c ∷ γ) ⊨̃ shapes A ⟩♯
   fill =
     sum-in (binForm-in 0 (bothTm A) γ c)
     (sum-in (binForm-in 1 (bothTm A) γ c)
@@ -769,7 +769,7 @@ module _ {K : Type ℓ} (f : K → V♯) where
 
 ```agda
   tmCon : ∀ {m} (t N A : Fin m) (γ : Vec S m) (n : ℕ) → Onto A γ
-        → ⟨ γ ⊨ ∃̇ (tagAtL (suc t) 0 zero ∧̇ (var zero ∈̇ var (suc A))) ⟩♯
+        → ⟨ γ ⊨̃ ∃̇ (tagAtL (suc t) 0 zero ∧̇ (var zero ∈̇ var (suc A))) ⟩♯
         → ∥ TmWit n ((lookup t γ) .fst) ∥♯[ ℓ ]
 ```
 
@@ -795,7 +795,7 @@ The helper `go`{.Agda} takes the opened data: a set `y`{.Agda} that satisfies th
 <!--/-->
 
 ```agda
-    go : Σ[ y ∶ S ] (⟨ (y ∷ γ) ⊨ tagAtL (suc t) 0 zero ⟩♯ × (y .fst ∈ᵗ (lookup A γ) .fst))
+    go : Σ[ y ∶ S ] (⟨ (y ∷ γ) ⊨̃ tagAtL (suc t) 0 zero ⟩♯ × (y .fst ∈ᵗ (lookup A γ) .fst))
        → ∥ TmWit n ((lookup t γ) .fst) ∥♯[ ℓ ]
 ```
 
@@ -826,7 +826,7 @@ Applying `onto`{.Agda} to `y`{.Agda} and its membership yields, under the sheaf 
 ```agda
   tmVar : ∀ {m} (t N A : Fin m) (γ : Vec S m) (n : ℕ)
         → (lookup N γ) .fst ≡ # n
-        → ⟨ γ ⊨ ∃̇ (tagAtL (suc t) 1 zero ∧̇ (var zero ∈̇ var (suc N))) ⟩♯
+        → ⟨ γ ⊨̃ ∃̇ (tagAtL (suc t) 1 zero ∧̇ (var zero ∈̇ var (suc N))) ⟩♯
         → ∥ TmWit n ((lookup t γ) .fst) ∥♯[ ℓ ]
 ```
 
@@ -852,7 +852,7 @@ The helper `go`{.Agda} takes the opened data: a set `z`{.Agda} that satisfies th
 <!--/-->
 
 ```agda
-    go : Σ[ z ∶ S ] (⟨ (z ∷ γ) ⊨ tagAtL (suc t) 1 zero ⟩♯ × (z .fst ∈ᵗ (lookup N γ) .fst))
+    go : Σ[ z ∶ S ] (⟨ (z ∷ γ) ⊨̃ tagAtL (suc t) 1 zero ⟩♯ × (z .fst ∈ᵗ (lookup N γ) .fst))
        → ∥ TmWit n ((lookup t γ) .fst) ∥♯[ ℓ ]
 ```
 
@@ -895,7 +895,7 @@ The code of this variable is `VCode.mkTag 1`{.Agda} of the numeral of its index.
 ```agda
   isTmAt-decode : ∀ {m} (t N A : Fin m) (γ : Vec S m) (n : ℕ)
                 → (lookup N γ) .fst ≡ # n → Onto A γ
-                → ⟨ γ ⊨ isTmAt t N A ⟩♯ → ∥ TmWit n ((lookup t γ) .fst) ∥♯[ ℓ ]
+                → ⟨ γ ⊨̃ isTmAt t N A ⟩♯ → ∥ TmWit n ((lookup t γ) .fst) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -955,7 +955,7 @@ module _ {K : Type ℓ} (f : K → V♯) (h : (k : K) → ⟨ isL (f k) ⟩) whe
   isTmAt-in : ∀ {m} (t N A : Fin m) (γ : Vec S m) (n : ℕ)
             → (lookup N γ) .fst ≡ # n
             → ((c : K) → f c ∈ᵗ (lookup A γ) .fst)
-            → TmWit f n ((lookup t γ) .fst) → ⟨ γ ⊨ isTmAt t N A ⟩♯
+            → TmWit f n ((lookup t γ) .fst) → ⟨ γ ⊨̃ isTmAt t N A ⟩♯
 ```
 
 <!--en-->
@@ -1055,7 +1055,7 @@ The module `Peel`{.Agda} takes a set at position `C`{.Agda}, a carrier at `A`{.A
 <summary class="submodule-fold-heading">
 ```agda
 module Peel {m : ℕ} (C A : Fin m) (γ : Vec S m)
-            (hcl : ⟨ γ ⊨ closedAt C ⟩♯) (hsh : ⟨ γ ⊨ shapedAt C A ⟩♯) where
+            (hcl : ⟨ γ ⊨̃ closedAt C ⟩♯) (hsh : ⟨ γ ⊨̃ shapedAt C A ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -1101,7 +1101,7 @@ The `BinSucc`{.Agda} case is the second clause of the pair: the term part comes 
 ```agda
   BinSucc k c = Σ[ N ∶ S ] (Σ[ a ∶ S ] (Σ[ b ∶ S ]
     ((c .fst ≡ pr (N .fst) (pr (# k) (pr (a .fst) (b .fst))))
-     × (⟨ (a ∷ N ∷ c ∷ γ) ⊨ isTmAt zero (suc zero) (suc (suc (suc A))) ⟩♯
+     × (⟨ (a ∷ N ∷ c ∷ γ) ⊨̃ isTmAt zero (suc zero) (suc (suc (suc A))) ⟩♯
         × (pr (sucV (N .fst)) (b .fst) ∈ᵗ D)))))
 ```
 
@@ -1170,7 +1170,7 @@ The hypothesis `hcl`{.Agda} is a conjunction of seven demands, one for each cons
 <!--/-->
 
 ```agda
-    bs : (k : ℕ) → ⟨ γ ⊨ binShapeAt C k (bothSameAt C) ⟩♯ → BinWit k noneB γ c
+    bs : (k : ℕ) → ⟨ γ ⊨̃ binShapeAt C k (bothSameAt C) ⟩♯ → BinWit k noneB γ c
        → BinSame k c
     bs k h (N , (a , (b , (e , _)))) =
       N , (a , (b , (e , binSameClosed-out C k γ h c N a b c∈ e)))
@@ -1185,7 +1185,7 @@ The second adapter handles the unbounded quantifiers, with the successor-arity s
 <!--/-->
 
 ```agda
-    uz : (k : ℕ) → ⟨ γ ⊨ unShapeAt C k (oneSuccAt C) ⟩♯ → UnWit k noneU γ c
+    uz : (k : ℕ) → ⟨ γ ⊨̃ unShapeAt C k (oneSuccAt C) ⟩♯ → UnWit k noneU γ c
        → UnSucc k c
     uz k h (N , (a , (e , _))) =
       N , (a , (e , unSuccClosed-out C k γ h c N a c∈ e))
@@ -1200,7 +1200,7 @@ The third adapter handles the bounded quantifiers. It keeps the relation `hr`{.A
 <!--/-->
 
 ```agda
-    bz : (k : ℕ) → ⟨ γ ⊨ binShapeAt C k (succSndAt C) ⟩♯ → BinWit k (fstTm A) γ c
+    bz : (k : ℕ) → ⟨ γ ⊨̃ binShapeAt C k (succSndAt C) ⟩♯ → BinWit k (fstTm A) γ c
        → BinSucc k c
     bz k h (N , (a , (b , (e , hr)))) =
       N , (a , (b , (e , (hr , binSuccClosed-out C k γ h c N a b c∈ e))))
@@ -1333,7 +1333,7 @@ The function `tw`{.Agda} gives the term witness of `ct t`{.Agda}: the term itsel
 ```agda
   closureShaped : ∀ {n m} (φ : Formula K n) (A : Fin m) (γ : Vec S m)
                 → ((k : K) → f k ∈ᵗ (lookup A γ) .fst)
-                → ⟨ (clo f h φ ∷ γ) ⊨ shapedAt zero (suc A) ⟩♯
+                → ⟨ (clo f h φ ∷ γ) ⊨̃ shapedAt zero (suc A) ⟩♯
 ```
 
 <!--en-->
@@ -1368,7 +1368,7 @@ What a tuple cannot compute is the term witness. A payload that holds a term cod
 ```agda
     tm1 : ∀ {k} (t : Term K k) (b c : S)
         → ⟨ (b ∷ ct t ∷ nn k ∷ c ∷ clo f h φ ∷ γ)
-            ⊨ isTmAt (suc zero) (suc (suc zero))
+            ⊨̃ isTmAt (suc zero) (suc (suc zero))
                 (suc (suc (suc (suc (suc A))))) ⟩♯
 ```
 
@@ -1397,7 +1397,7 @@ The second helper states the same for the second part of a pair of terms, at the
 ```agda
     tm0 : ∀ {k} (u : Term K k) (a c : S)
         → ⟨ (ct u ∷ a ∷ nn k ∷ c ∷ clo f h φ ∷ γ)
-            ⊨ isTmAt zero (suc (suc zero))
+            ⊨̃ isTmAt zero (suc (suc zero))
                 (suc (suc (suc (suc (suc A))))) ⟩♯
 ```
 

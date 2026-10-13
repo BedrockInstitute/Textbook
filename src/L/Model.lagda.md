@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-The constructible universe was built inside the cumulative hierarchy from definable subsets, and the preceding chapters proved its axioms one at a time. This chapter assembles them into `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}: the constructible universe, read in the stable reading with its structure [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda}, is a model of Zermelo-Fraenkel set theory and, with the axiom of choice ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}), of ZFC. The preceding chapters prove the axioms in the sheaf reading of [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda}; this chapter carries them over to the stable reading. Like the theorem for the cumulative hierarchy, the result carries a ledger of the assumption it consumes. The construction of the constructible universe uses Ω♯-resizing, through the small types of members of sets, and with that alone the basic axioms already hold (`L⊨Basic`{.Agda}). The description principle is spent only on separation, replacement and the power set (`liftL`{.Agda}), and on choice. The chapter closes by defining an [inner model]{.term-ref #inner-model} of the cumulative hierarchy and proving that the constructible universe is one (`isInnerModelL`{.Agda}), under the same assumptions as `L⊨ZF`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda}; its theorems take the assumptions they consume, Ω♯-resizing alone or the description principle together with Ω♯-resizing, as explicit arguments.
+The constructible universe was built inside the cumulative hierarchy from definable subsets, and the preceding chapters proved its axioms one at a time. This chapter assembles them into `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}: the constructible universe, read in the stable reading with its structure [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda}, is a model of Zermelo-Fraenkel set theory and, with the axiom of choice ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}), of ZFC. The preceding chapters prove the axioms in the sheaf reading of [𝒮̃ʟ](L.Constructible.html#𝒮̃ʟ){.Agda}; this chapter carries them over to the stable reading. Like the theorem for the cumulative hierarchy, the result carries a ledger of the assumption it consumes. The construction of the constructible universe uses Ω♯-resizing, through the small types of members of sets, and with that alone the basic axioms already hold (`L⊨Basic`{.Agda}). The description principle is spent only on separation, replacement and the power set (`liftL`{.Agda}), and on choice. The chapter closes by defining an [inner model]{.term-ref #inner-model} of the cumulative hierarchy and proving that the constructible universe is one (`isInnerModelL`{.Agda}), under the same assumptions as `L⊨ZF`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda}; its theorems take the assumptions they consume, Ω♯-resizing alone or the description principle together with Ω♯-resizing, as explicit arguments.
 <!--zh-->
-可构造宇宙是在累积层级内部由可定义子集构造出来的，前面各章逐条证明了它的公理。本章把这些公理汇集为 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}：在稳定读法中以结构 [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda} 解释的可构造宇宙是 ZF 的模型，加上选择公理 ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}) 后是 ZFC 的模型。前面各章在 [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} 的层读法中证明这些公理；本章把它们搬到稳定读法中。与累积层级的定理一样，这个结论附有它所消耗的假设的账目。可构造宇宙的构造经由集合的小成员类型使用 Ω♯ 降级，仅凭这一点，基本公理就已经成立 (`L⊨Basic`{.Agda})。描述原理只花在分离、替换与幂集上 (`liftL`{.Agda})，以及选择上。本章最后定义累积层级的[内模型]{.term-ref #inner-model}，并在与 `L⊨ZF`{.Agda} 相同的假设下证明可构造宇宙就是其中之一 (`isInnerModelL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数；其定理把所消耗的假设，即单独的 Ω♯ 降级，或描述原理连同 Ω♯ 降级，作为显式参数。
+可构造宇宙是在累积层级内部由可定义子集构造出来的，前面各章逐条证明了它的公理。本章把这些公理汇集为 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}：在稳定读法中以结构 [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda} 解释的可构造宇宙是 ZF 的模型，加上选择公理 ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}) 后是 ZFC 的模型。前面各章在 [𝒮̃ʟ](L.Constructible.html#𝒮̃ʟ){.Agda} 的层读法中证明这些公理；本章把它们搬到稳定读法中。与累积层级的定理一样，这个结论附有它所消耗的假设的账目。可构造宇宙的构造经由集合的小成员类型使用 Ω♯ 降级，仅凭这一点，基本公理就已经成立 (`L⊨Basic`{.Agda})。描述原理只花在分离、替换与幂集上 (`liftL`{.Agda})，以及选择上。本章最后定义累积层级的[内模型]{.term-ref #inner-model}，并在与 `L⊨ZF`{.Agda} 相同的假设下证明可构造宇宙就是其中之一 (`isInnerModelL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数；其定理把所消耗的假设，即单独的 Ω♯ 降级，或描述原理连同 Ω♯ 降级，作为显式参数。
 <!--ja-->
-構成可能宇宙は累積階層の内部で定義可能部分集合から構成され、前の諸章はその公理を一つずつ証明した。本章は前の諸章で証明された公理を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} にまとめる。安定な読み方で構造 [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda} によって読んだ構成可能宇宙は ZF のモデルであり、選択公理 ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}) を加えて ZFC のモデルである。前の諸章はこれらの公理を [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} の層の読み方で証明しており、本章はそれを安定な読み方へ移す。累積階層についての定理と同様に、この結論は自らが消費する仮定の帳簿を携える。構成可能宇宙の構成は、集合の小さな成員の型を通して Ω♯ リサイズを使い、それだけで基本公理はすでに成り立つ (`L⊨Basic`{.Agda})。記述原理は、分出、置換、冪集合 (`liftL`{.Agda}) と選択にだけ使われる。本章の最後では、累積階層の[内部モデル]{.term-ref #inner-model}を定義し、構成可能宇宙がその一つであること (`isInnerModelL`{.Agda}) を、`L⊨ZF`{.Agda} と同じ仮定のもとで示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。その定理は消費する仮定、すなわち Ω♯ リサイズだけ、または記述原理と Ω♯ リサイズの両方を明示的な引数としてとる。
+構成可能宇宙は累積階層の内部で定義可能部分集合から構成され、前の諸章はその公理を一つずつ証明した。本章は前の諸章で証明された公理を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} にまとめる。安定な読み方で構造 [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda} によって読んだ構成可能宇宙は ZF のモデルであり、選択公理 ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}) を加えて ZFC のモデルである。前の諸章はこれらの公理を [𝒮̃ʟ](L.Constructible.html#𝒮̃ʟ){.Agda} の層の読み方で証明しており、本章はそれを安定な読み方へ移す。累積階層についての定理と同様に、この結論は自らが消費する仮定の帳簿を携える。構成可能宇宙の構成は、集合の小さな成員の型を通して Ω♯ リサイズを使い、それだけで基本公理はすでに成り立つ (`L⊨Basic`{.Agda})。記述原理は、分出、置換、冪集合 (`liftL`{.Agda}) と選択にだけ使われる。本章の最後では、累積階層の[内部モデル]{.term-ref #inner-model}を定義し、構成可能宇宙がその一つであること (`isInnerModelL`{.Agda}) を、`L⊨ZF`{.Agda} と同じ仮定のもとで示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。その定理は消費する仮定、すなわち Ω♯ リサイズだけ、または記述原理と Ω♯ リサイズの両方を明示的な引数としてとる。
 <!--/-->
 
 ```agda
@@ -36,7 +36,7 @@ open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.ZFStructure using ( ZFStructure; module TruthView; sheafTruth; stableTruth; Extracts; _↾_ )
 open import FOL.Syntax using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐ )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Description using ( Description )
 import V.Description
 import V.Model
@@ -56,15 +56,15 @@ import L.Choice.Transversal
 ```
 
 <!--en-->
-The stable reading of the hierarchy is referred to through a private abbreviation. Its lemmas `SV.∈←`{.Agda} and `SV.∈→`{.Agda} pass between the sealed stable membership and the membership type `x ∈ᵗ y`{.Agda}, `SV.≈←`{.Agda} and `SV.≈→`{.Agda} do the same for equality, and `SV.stable∈`{.Agda} says that membership is stable.
+The stable reading of the hierarchy is opened from the chapter on the description principle. Its lemmas `∈←`{.Agda} and `∈→`{.Agda} pass between the sealed stable membership and the membership type `x ∈ᵗ y`{.Agda}, `≈←`{.Agda} and `≈→`{.Agda} do the same for equality, and `stable∈`{.Agda} says that membership is stable.
 <!--zh-->
-累积层级的稳定读法经一个私有缩写来引用。其中的引理 `SV.∈←`{.Agda} 与 `SV.∈→`{.Agda} 在封住的稳定成员关系与成员关系类型 `x ∈ᵗ y`{.Agda} 之间往返，`SV.≈←`{.Agda} 与 `SV.≈→`{.Agda} 对等词做同样的事，`SV.stable∈`{.Agda} 说成员关系是稳定的。
+累积层级的稳定读法从描述原理一章打开。其中的引理 `∈←`{.Agda} 与 `∈→`{.Agda} 在封住的稳定成员关系与成员关系类型 `x ∈ᵗ y`{.Agda} 之间往返，`≈←`{.Agda} 与 `≈→`{.Agda} 对等词做同样的事，`stable∈`{.Agda} 说成员关系是稳定的。
 <!--ja-->
-累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `SV.∈←`{.Agda} と `SV.∈→`{.Agda} は封じられた安定な帰属と帰属の型 `x ∈ᵗ y`{.Agda} の間を行き来し、`SV.≈←`{.Agda} と `SV.≈→`{.Agda} は等号について同じことをし、`SV.stable∈`{.Agda} は帰属が安定であることを述べる。
+累積階層の安定な読み方は、記述原理の章から開く。その補題 `∈←`{.Agda} と `∈→`{.Agda} は封じられた安定な帰属と帰属の型 `x ∈ᵗ y`{.Agda} の間を行き来し、`≈←`{.Agda} と `≈→`{.Agda} は等号について同じことをし、`stable∈`{.Agda} は帰属が安定であることを述べる。
 <!--/-->
 
 ```agda
-private module SV = V.Description.Stable {ℓ}
+open V.Description using ( 𝒮̄ᵥ; stable∈; ∈→; ∈←; ≈→; ≈← )
 ```
 
 <!--en-->
@@ -142,7 +142,7 @@ The modules are opened at `Ω♯r`{.Agda}. The constructible universe `C`{.Agda}
 <!--/-->
 
 ```agda
-  private module C  = L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_; ⟦_⟧; abs₀; module Stable )
+  private module C  = L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_; ⟦_⟧̃; abs₀; 𝒮̄ʟ; _⊨̄_; ⟦_⟧̄; stableAbs₀ )
   private module AB = L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL; foundationL; hasEmptyL; hasPairL; hasUnionL )
 ```
 
@@ -169,11 +169,11 @@ The vocabulary of models over the two structures of the constructible universe i
 <!--/-->
 
 ```agda
-  private module Sh = FOL.ZFModel C.𝒮ʟ sheafTruth using ( SetOf )
-  private module St = FOL.ZFModel C.Stable.𝒮ʟ stableTruth using ( isBasicModel; Extensionality; Foundation; SetOf; setOf-unique )
+  private module Sh = FOL.ZFModel C.𝒮̃ʟ sheafTruth using ( SetOf )
+  private module St = FOL.ZFModel C.𝒮̄ʟ stableTruth using ( isBasicModel; Extensionality; Foundation; SetOf; setOf-unique )
   open St using ( isBasicModel )
-  open ZFStructure C.Stable.𝒮ʟ using ( S; _∈ˢ_ )
-  open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+  open ZFStructure C.𝒮̄ʟ using ( S; _∈ˢ_ )
+  open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -188,7 +188,7 @@ Extensionality in the stable reading is extensionality in the sheaf reading: a p
   private
     extensionalSt : St.Extensionality
     extensionalSt h = AB.extensionalL λ x →
-      Ω♯⁺≡ (λ m → SV.∈→ (subst ⟨_⟩♯ (h x) (SV.∈← m))) (λ m → SV.∈→ (subst ⟨_⟩♯ (sym (h x)) (SV.∈← m)))
+      Ω♯⁺≡ (λ m → ∈→ (subst ⟨_⟩♯ (h x) (∈← m))) (λ m → ∈→ (subst ⟨_⟩♯ (sym (h x)) (∈← m)))
 ```
 
 <!--en-->
@@ -231,7 +231,7 @@ Membership in `b`{.Agda} implies `P`{.Agda} by the sheaf specification, and henc
 
 ```agda
     fwd : (x : S) → ⟨ x ∈ˢ b ⟩♯ → ⟨ Q x ⟩♯
-    fwd x m = to x (subst ⟨_⟩♯ (c .fst .snd x) (SV.∈→ m))
+    fwd x m = to x (subst ⟨_⟩♯ (c .fst .snd x) (∈→ m))
 ```
 
 <!--en-->
@@ -244,22 +244,22 @@ Conversely `Q`{.Agda} refutes every refutation of the membership, and membership
 
 ```agda
     bwd : (x : S) → ⟨ Q x ⟩♯ → ⟨ x ∈ˢ b ⟩♯
-    bwd x q = SV.∈← (SV.stable∈ (x .fst) (b .fst) λ k → from x q λ p → k (subst ⟨_⟩♯ (sym (c .fst .snd x)) p))
+    bwd x q = ∈← (stable∈ (x .fst) (b .fst) λ k → from x q λ p → k (subst ⟨_⟩♯ (sym (c .fst .snd x)) p))
 ```
 
 <!--en-->
-Foundation in the stable reading follows from foundation in the sheaf reading. An accessibility proof for the sheaf membership is eliminated, as a proposition, into accessibility for the stable membership: each step reads the stable membership back with `SV.∈→`{.Agda}, and gluing along an irrefutable proposition is kept.
+Foundation in the stable reading follows from foundation in the sheaf reading. An accessibility proof for the sheaf membership is eliminated, as a proposition, into accessibility for the stable membership: each step reads the stable membership back with `∈→`{.Agda}, and gluing along an irrefutable proposition is kept.
 <!--zh-->
-稳定读法中的基础由层读法中的基础得到。层成员关系的可达性证明作为命题被消去为稳定成员关系的可达性：每一步用 `SV.∈→`{.Agda} 把稳定的成员关系读回，沿不可反驳命题的粘合保持不变。
+稳定读法中的基础由层读法中的基础得到。层成员关系的可达性证明作为命题被消去为稳定成员关系的可达性：每一步用 `∈→`{.Agda} 把稳定的成员关系读回，沿不可反驳命题的粘合保持不变。
 <!--ja-->
-安定な読み方での基礎は、層の読み方での基礎から従う。層の帰属についての到達可能性の証明を、命題として、安定な帰属についての到達可能性へ除去する。各ステップでは安定な帰属を `SV.∈→`{.Agda} で読み戻し、反論不能な命題に沿った貼り合わせはそのまま保つ。
+安定な読み方での基礎は、層の読み方での基礎から従う。層の帰属についての到達可能性の証明を、命題として、安定な帰属についての到達可能性へ除去する。各ステップでは安定な帰属を `∈→`{.Agda} で読み戻し、反論不能な命題に沿った貼り合わせはそのまま保つ。
 <!--/-->
 
 ```agda
   private
     foundationSt : St.Foundation
     foundationSt x = H.ElimProp.elim {Z = λ {y} _ → R.Acc♯ y} (λ _ → R.isPropAcc♯)
-      (λ f ih → R.acc λ y r → ih y (SV.∈→ r)) (λ P d h ih → R.glue P d ih) (AB.foundationL x)
+      (λ f ih → R.acc λ y r → ih y (∈→ r)) (λ P d h ih → R.glue P d ih) (AB.foundationL x)
       where
 ```
 
@@ -285,24 +285,24 @@ The two relations are the membership of constructible sets in the sheaf reading,
 <!--/-->
 
 ```agda
-  sameValue : ∀ {n} (t : Term S n) (γ : Vec S n) → C.⟦ t ⟧ γ ≡ C.Stable.⟦ t ⟧ γ
+  sameValue : ∀ {n} (t : Term S n) (γ : Vec S n) → C.⟦ t ⟧̃ γ ≡ C.⟦ t ⟧̄ γ
   sameValue (con c) γ = refl
   sameValue (var i) γ = refl
 ```
 
 <!--en-->
-**Lemma** (`agreeΔ₀`{.Agda}) The sheaf reading and the stable reading of a `Δ₀`{.Agda} formula imply each other, with Ω♯-resizing alone. **Proof** The absoluteness of `Δ₀`{.Agda} formulas moves the satisfaction to the hierarchy, in the sheaf reading by `C.abs₀`{.Agda} and in the stable reading by `C.Stable.abs₀`{.Agda}; both read the constants through the first projection. In the hierarchy the two readings of a `Δ₀`{.Agda} formula imply each other (`V.Model.agreeΔ₀`{.Agda}), at that interpretation of constants.
+**Lemma** (`agreeΔ₀`{.Agda}) The sheaf reading and the stable reading of a `Δ₀`{.Agda} formula imply each other, with Ω♯-resizing alone. **Proof** The absoluteness of `Δ₀`{.Agda} formulas moves the satisfaction to the hierarchy, in the sheaf reading by `C.abs₀`{.Agda} and in the stable reading by `C.stableAbs₀`{.Agda}; both read the constants through the first projection. In the hierarchy the two readings of a `Δ₀`{.Agda} formula imply each other (`V.Model.agreeΔ₀`{.Agda}), at that interpretation of constants.
 <!--zh-->
-**引理** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} 公式的层读法与稳定读法互相蕴涵，只需 Ω♯ 降级。**证明** `Δ₀`{.Agda} 公式的绝对性把满足搬到累积层级中：层读法由 `C.abs₀`{.Agda}，稳定读法由 `C.Stable.abs₀`{.Agda}；两者都经第一投影读取常元。在累积层级中，`Δ₀`{.Agda} 公式的两种读法在这种常元解释下互相蕴涵 (`V.Model.agreeΔ₀`{.Agda})。
+**引理** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} 公式的层读法与稳定读法互相蕴涵，只需 Ω♯ 降级。**证明** `Δ₀`{.Agda} 公式的绝对性把满足搬到累积层级中：层读法由 `C.abs₀`{.Agda}，稳定读法由 `C.stableAbs₀`{.Agda}；两者都经第一投影读取常元。在累积层级中，`Δ₀`{.Agda} 公式的两种读法在这种常元解释下互相蕴涵 (`V.Model.agreeΔ₀`{.Agda})。
 <!--ja-->
-**補題** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} の論理式の層の読み方と安定な読み方は、Ω♯ リサイズだけで互いを導く。**証明** `Δ₀`{.Agda} の論理式の絶対性が充足を階層へ移す。層の読み方では `C.abs₀`{.Agda}、安定な読み方では `C.Stable.abs₀`{.Agda} による。どちらも定数を第一射影で読む。階層では、`Δ₀`{.Agda} の論理式の二つの読み方が、その定数の解釈のもとで互いを導く (`V.Model.agreeΔ₀`{.Agda})。
+**補題** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} の論理式の層の読み方と安定な読み方は、Ω♯ リサイズだけで互いを導く。**証明** `Δ₀`{.Agda} の論理式の絶対性が充足を階層へ移す。層の読み方では `C.abs₀`{.Agda}、安定な読み方では `C.stableAbs₀`{.Agda} による。どちらも定数を第一射影で読む。階層では、`Δ₀`{.Agda} の論理式の二つの読み方が、その定数の解釈のもとで互いを導く (`V.Model.agreeΔ₀`{.Agda})。
 <!--/-->
 
 ```agda
   agreeΔ₀ : ∀ {n} {φ : Formula S n} → Δ₀ φ → (γ : Vec S n)
-          → (⟨ γ C.⊨ φ ⟩♯ → ⟨ γ C.Stable.⊨ φ ⟩♯) × (⟨ γ C.Stable.⊨ φ ⟩♯ → ⟨ γ C.⊨ φ ⟩♯)
-  agreeΔ₀ dφ γ = (λ h → subst ⟨_⟩♯ (sym (C.Stable.abs₀ dφ γ)) (ag .fst (subst ⟨_⟩♯ (C.abs₀ dφ γ) h)))
-                , (λ h → subst ⟨_⟩♯ (sym (C.abs₀ dφ γ)) (ag .snd (subst ⟨_⟩♯ (C.Stable.abs₀ dφ γ) h)))
+          → (⟨ γ C.⊨̃ φ ⟩♯ → ⟨ γ C.⊨̄ φ ⟩♯) × (⟨ γ C.⊨̄ φ ⟩♯ → ⟨ γ C.⊨̃ φ ⟩♯)
+  agreeΔ₀ dφ γ = (λ h → subst ⟨_⟩♯ (sym (C.stableAbs₀ dφ γ)) (ag .fst (subst ⟨_⟩♯ (C.abs₀ dφ γ) h)))
+                , (λ h → subst ⟨_⟩♯ (sym (C.abs₀ dφ γ)) (ag .snd (subst ⟨_⟩♯ (C.stableAbs₀ dφ γ) h)))
     where ag = V.Model.agreeΔ₀ {ℓ} (λ p → p .fst) dφ (map (λ p → p .fst) γ)
 ```
 
@@ -322,18 +322,18 @@ The two relations are the membership of constructible sets in the sheaf reading,
 ```
 
 <!--en-->
-The empty set is specified by falsity in both readings. Pairing is specified by a disjunction of equalities, a sheaf existential on the one side and a double negation on the other; the transfer converts the equalities with `SV.≈←`{.Agda} and `SV.≈→`{.Agda}.
+The empty set is specified by falsity in both readings. Pairing is specified by a disjunction of equalities, a sheaf existential on the one side and a double negation on the other; the transfer converts the equalities with `≈←`{.Agda} and `≈→`{.Agda}.
 <!--zh-->
-空集在两种读法中都由假来刻画。配对由等式的析取来刻画，一边是层化存在量化，另一边是双重否定；转移时用 `SV.≈←`{.Agda} 与 `SV.≈→`{.Agda} 转换等式。
+空集在两种读法中都由假来刻画。配对由等式的析取来刻画，一边是层化存在量化，另一边是双重否定；转移时用 `≈←`{.Agda} 与 `≈→`{.Agda} 转换等式。
 <!--ja-->
-空集合はどちらの読み方でも偽で指定される。対は等式の選言で指定され、一方では層化存在量化、他方では二重否定である。移すときは `SV.≈←`{.Agda} と `SV.≈→`{.Agda} で等式を変換する。
+空集合はどちらの読み方でも偽で指定される。対は等式の選言で指定され、一方では層化存在量化、他方では二重否定である。移すときは `≈←`{.Agda} と `≈→`{.Agda} で等式を変換する。
 <!--/-->
 
 ```agda
     ; hasEmpty        = transferSetOf _ _ AB.hasEmptyL (λ x b → ⊥*-rec b) (λ x b k → ⊥*-rec b)
     ; hasPair         = λ a b → transferSetOf _ _ (AB.hasPairL a b)
-        (λ x s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ p → inl (SV.≈← p)) (λ p → inr (SV.≈← p))) s))
-        (λ x q k → q (rec₁ isProp⊥ λ s → k ∣ ⊎-rec (λ p → inl (SV.≈→ p)) (λ p → inr (SV.≈→ p)) s ∣♯))
+        (λ x s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ p → inl (≈← p)) (λ p → inr (≈← p))) s))
+        (λ x q k → q (rec₁ isProp⊥ λ s → k ∣ ⊎-rec (λ p → inl (≈→ p)) (λ p → inr (≈→ p)) s ∣♯))
 ```
 
 <!--en-->
@@ -346,22 +346,22 @@ Union is specified by an existential over the members of the given set, transfer
 
 ```agda
     ; hasUnion        = λ a → transferSetOf _ _ (AB.hasUnionL a)
-        (λ x s → ∥∥♯→¬¬ (map♯ (λ (y , m , n) → y , SV.∈← m , SV.∈← n) s))
-        (λ x q k → q (rec₁ isProp⊥ λ (y , m , n) → k ∣ y , SV.∈→ m , SV.∈→ n ∣♯))
+        (λ x s → ∥∥♯→¬¬ (map♯ (λ (y , m , n) → y , ∈← m , ∈← n) s))
+        (λ x q k → q (rec₁ isProp⊥ λ (y , m , n) → k ∣ y , ∈→ m , ∈→ n ∣♯))
 ```
 
 <!--en-->
-Separation by a `Δ₀`{.Agda} formula is transferred by `agreeΔ₀`{.Agda}; the membership in the given set is converted with `SV.∈←`{.Agda} and `SV.∈→`{.Agda}.
+Separation by a `Δ₀`{.Agda} formula is transferred by `agreeΔ₀`{.Agda}; the membership in the given set is converted with `∈←`{.Agda} and `∈→`{.Agda}.
 <!--zh-->
-按 `Δ₀`{.Agda} 公式的分离由 `agreeΔ₀`{.Agda} 转移；属于给定集合的成员关系用 `SV.∈←`{.Agda} 与 `SV.∈→`{.Agda} 转换。
+按 `Δ₀`{.Agda} 公式的分离由 `agreeΔ₀`{.Agda} 转移；属于给定集合的成员关系用 `∈←`{.Agda} 与 `∈→`{.Agda} 转换。
 <!--ja-->
-`Δ₀`{.Agda} の論理式による分出は `agreeΔ₀`{.Agda} で移される。与えられた集合への帰属は `SV.∈←`{.Agda} と `SV.∈→`{.Agda} で変換する。
+`Δ₀`{.Agda} の論理式による分出は `agreeΔ₀`{.Agda} で移される。与えられた集合への帰属は `∈←`{.Agda} と `∈→`{.Agda} で変換する。
 <!--/-->
 
 ```agda
     ; hasSeparationΔ₀ = λ a φ dφ → transferSetOf _ _ (AS.separateΔ₀ a φ dφ)
-        (λ x h → SV.∈← (h .fst) , agreeΔ₀ dφ (x ∷ []) .fst (h .snd))
-        (λ x h k → k (SV.∈→ (h .fst) , agreeΔ₀ dφ (x ∷ []) .snd (h .snd)))
+        (λ x h → ∈← (h .fst) , agreeΔ₀ dφ (x ∷ []) .fst (h .snd))
+        (λ x h k → k (∈→ (h .fst) , agreeΔ₀ dφ (x ∷ []) .snd (h .snd)))
 ```
 
 <!--en-->
@@ -374,7 +374,7 @@ The numerals form the chain of von Neumann naturals, fixed by the equation for t
 
 ```agda
     ; numeral         = AN.numeralL
-    ; numeral-zero    = λ z m → AN.numeralL-zero z (SV.∈→ m)
+    ; numeral-zero    = λ z m → AN.numeralL-zero z (∈→ m)
 ```
 
 <!--en-->
@@ -387,10 +387,10 @@ The successor equation turns its sheaf disjunction into a double negation; back,
 
 ```agda
     ; numeral-suc     = λ n z →
-        (λ m → ∥∥♯→¬¬ (map♯ (⊎-rec (λ p → inl (SV.∈← p)) (λ p → inr (SV.≈← p)))
-                              (AN.numeralL-suc n z .fst (SV.∈→ m))))
-      , (λ q → SV.∈← (SV.stable∈ (z .fst) (AN.numeralL (suc n) .fst) λ k → q (rec₁ isProp⊥ λ s →
-          k (AN.numeralL-suc n z .snd ∣ ⊎-rec (λ p → inl (SV.∈→ p)) (λ p → inr (SV.≈→ p)) s ∣♯))))
+        (λ m → ∥∥♯→¬¬ (map♯ (⊎-rec (λ p → inl (∈← p)) (λ p → inr (≈← p)))
+                              (AN.numeralL-suc n z .fst (∈→ m))))
+      , (λ q → ∈← (stable∈ (z .fst) (AN.numeralL (suc n) .fst) λ k → q (rec₁ isProp⊥ λ s →
+          k (AN.numeralL-suc n z .snd ∣ ⊎-rec (λ p → inl (∈→ p)) (λ p → inr (≈→ p)) s ∣♯))))
 ```
 
 <!--en-->
@@ -403,8 +403,8 @@ Infinity, which says that the numerals form a set, is specified by an existentia
 
 ```agda
     ; hasInfinity     = transferSetOf _ _ AI.hasInfinityL
-        (λ x s → ∥∥♯→¬¬ (map♯ (λ (n , p) → n , SV.≈← p) s))
-        (λ x q k → q (rec₁ isProp⊥ λ (n , p) → k ∣ n , SV.≈→ p ∣♯)) }
+        (λ x s → ∥∥♯→¬¬ (map♯ (λ (n , p) → n , ≈← p) s))
+        (λ x q k → q (rec₁ isProp⊥ λ (n , p) → k ∣ n , ≈→ p ∣♯)) }
 ```
 
 </div>
@@ -441,7 +441,7 @@ The chapters of the lift take both assumptions, the description principle `ds`{.
 <!--/-->
 
 ```agda
-  private module C  = L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_; isSheafL; L≡; module Stable )
+  private module C  = L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_; isSheafL; L≡; 𝒮̄ʟ; _⊨̄_ )
   private module ER = L.ExistentialReflection {ℓ} ds Ω♯r using ( stable⊨ )
   private module AF = L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL; hasReplacementL )
   private module AP = L.Axioms.Power {ℓ} ds Ω♯r using ( hasPowerL )
@@ -457,10 +457,10 @@ The structure is that of the basic model at the same `Ω♯r`{.Agda}, with its c
 <!--/-->
 
 ```agda
-  private module St = FOL.ZFModel C.Stable.𝒮ʟ stableTruth using ( isZFModel; isZFCModel; BasicLift; assembleBasic; replacement-from-data; SetOf )
+  private module St = FOL.ZFModel C.𝒮̄ʟ stableTruth using ( isZFModel; isZFCModel; BasicLift; assembleBasic; replacement-from-data; SetOf )
   open St using ( isZFModel; isZFCModel; BasicLift; assembleBasic; replacement-from-data )
-  open ZFStructure C.Stable.𝒮ʟ using ( S; _∈ˢ_ )
-  open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+  open ZFStructure C.𝒮̄ʟ using ( S; _∈ˢ_ )
+  open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -486,7 +486,7 @@ The stability of sheaf existentials over the constructible sets comes from the c
 
 ```agda
   agree : ∀ {n} (φ : Formula S n) (γ : Vec S n)
-        → (⟨ γ C.⊨ φ ⟩♯ → ⟨ γ C.Stable.⊨ φ ⟩♯) × (⟨ γ C.Stable.⊨ φ ⟩♯ → ⟨ γ C.⊨ φ ⟩♯)
+        → (⟨ γ C.⊨̃ φ ⟩♯ → ⟨ γ C.⊨̄ φ ⟩♯) × (⟨ γ C.⊨̄ φ ⟩♯ → ⟨ γ C.⊨̃ φ ⟩♯)
 ```
 
 <!--en-->
@@ -529,8 +529,8 @@ The bounded universal quantifier converts the membership in its bound through `s
 
 ```agda
   agree (∀̇∈ t φ) γ =
-      (λ h x m → agree φ (x ∷ γ) .fst (h x (SV.∈→ (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sym (sameValue Ω♯r t γ)) m))))
-    , (λ h x m → agree φ (x ∷ γ) .snd (h x (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sameValue Ω♯r t γ) (SV.∈← m))))
+      (λ h x m → agree φ (x ∷ γ) .fst (h x (∈→ (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sym (sameValue Ω♯r t γ)) m))))
+    , (λ h x m → agree φ (x ∷ γ) .snd (h x (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sameValue Ω♯r t γ) (∈← m))))
 ```
 
 <!--en-->
@@ -572,10 +572,10 @@ The bounded existential is the same, with the membership in its bound converted 
 
 ```agda
   agree (∃̇∈ t φ) γ =
-      (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sameValue Ω♯r t γ) (SV.∈← m)
+      (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sameValue Ω♯r t γ) (∈← m)
                                               , agree φ (x ∷ γ) .fst h) s))
     , (λ nn → ER.stable⊨ (∃̇∈ t φ) γ λ k → nn (rec₁ isProp⊥ λ (x , m , h) →
-        k ∣ x , SV.∈→ (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sym (sameValue Ω♯r t γ)) m) , agree φ (x ∷ γ) .snd h ∣♯))
+        k ∣ x , ∈→ (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sym (sameValue Ω♯r t γ)) m) , agree φ (x ∷ γ) .snd h ∣♯))
 ```
 
 <!--en-->
@@ -604,8 +604,8 @@ The second fact is the data form of replacement in the stable reading. Its hypot
 
 ```agda
     imageL : (a : S) (φ : Formula S 2)
-           → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) C.Stable.⊨ φ ⟩♯))
-           → isContr (St.SetOf (λ y → T.∃[ (λ x → (x ∈ˢ a) T.∧ ((y ∷ x ∷ []) C.Stable.⊨ φ)) ]))
+           → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) C.⊨̄ φ ⟩♯))
+           → isContr (St.SetOf (λ y → T.∃[ (λ x → (x ∈ˢ a) T.∧ ((y ∷ x ∷ []) C.⊨̄ φ)) ]))
 ```
 
 <!--en-->
@@ -618,8 +618,8 @@ The image is the replacement of the axiom chapter at the hypothesis `fc₀`{.Agd
 
 ```agda
     imageL a φ fc = transferSetOf Ω♯r _ _ (AF.hasReplacementL a φ fc₀)
-      (λ y s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , SV.∈← m , agree φ (y ∷ x ∷ []) .fst h) s))
-      (λ y q k → q (rec₁ isProp⊥ λ (x , m , h) → k ∣ x , SV.∈→ m , agree φ (y ∷ x ∷ []) .snd h ∣♯))
+      (λ y s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , ∈← m , agree φ (y ∷ x ∷ []) .fst h) s))
+      (λ y q k → q (rec₁ isProp⊥ λ (x , m , h) → k ∣ x , ∈→ m , agree φ (y ∷ x ∷ []) .snd h ∣♯))
       where
 ```
 
@@ -632,23 +632,23 @@ The hypothesis in the sheaf reading: the centre of the stable hypothesis `c`{.Ag
 <!--/-->
 
 ```agda
-      fc₀ : (x : S) → x .fst ∈ᵗ a .fst → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) C.⊨ φ ⟩♯)
+      fc₀ : (x : S) → x .fst ∈ᵗ a .fst → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) C.⊨̃ φ ⟩♯)
       fc₀ x m = (c .fst .fst , agree φ (c .fst .fst ∷ x ∷ []) .snd (c .fst .snd))
-              , λ (y , h) → Σ≡Prop (λ y → ((y ∷ x ∷ []) C.⊨ φ) .fst .snd)
+              , λ (y , h) → Σ≡Prop (λ y → ((y ∷ x ∷ []) C.⊨̃ φ) .fst .snd)
                                    (cong (λ p → p .fst) (c .snd (y , agree φ (y ∷ x ∷ []) .fst h)))
         where
 ```
 
 <!--en-->
-The contractible type `c`{.Agda} is the stable hypothesis at `x`{.Agda}, whose membership is read with `SV.∈←`{.Agda}.
+The contractible type `c`{.Agda} is the stable hypothesis at `x`{.Agda}, whose membership is read with `∈←`{.Agda}.
 <!--zh-->
-可缩类型 `c`{.Agda} 是稳定前提在 `x`{.Agda} 处的值，其中的成员关系用 `SV.∈←`{.Agda} 来读。
+可缩类型 `c`{.Agda} 是稳定前提在 `x`{.Agda} 处的值，其中的成员关系用 `∈←`{.Agda} 来读。
 <!--ja-->
-可縮な型 `c`{.Agda} は `x`{.Agda} での安定な仮定であり、その帰属は `SV.∈←`{.Agda} で読む。
+可縮な型 `c`{.Agda} は `x`{.Agda} での安定な仮定であり、その帰属は `∈←`{.Agda} で読む。
 <!--/-->
 
 ```agda
-        c = fc x (SV.∈← m)
+        c = fc x (∈← m)
 ```
 
 <!--en-->
@@ -663,8 +663,8 @@ The contractible type `c`{.Agda} is the stable hypothesis at `x`{.Agda}, whose m
   liftL : BasicLift
   liftL = record
     { hasSeparation  = λ a φ → transferSetOf Ω♯r _ _ (AF.hasSeparationL a φ)
-        (λ x h → SV.∈← (h .fst) , agree φ (x ∷ []) .fst (h .snd))
-        (λ x h k → k (SV.∈→ (h .fst) , agree φ (x ∷ []) .snd (h .snd)))
+        (λ x h → ∈← (h .fst) , agree φ (x ∷ []) .fst (h .snd))
+        (λ x h k → k (∈→ (h .fst) , agree φ (x ∷ []) .snd (h .snd)))
 ```
 
 <!--en-->
@@ -676,7 +676,7 @@ Replacement passes from the data form `imageL`{.Agda} to the axiom by `replaceme
 <!--/-->
 
 ```agda
-    ; hasReplacement = replacement-from-data extractsL (λ p → C.L≡ (SV.≈→ p)) imageL
+    ; hasReplacement = replacement-from-data extractsL (λ p → C.L≡ (≈→ p)) imageL
 ```
 
 <!--en-->
@@ -689,8 +689,8 @@ The power set is transferred pointwise, converting the memberships.
 
 ```agda
     ; hasPower       = λ a → transferSetOf Ω♯r _ _ (AP.hasPowerL a)
-        (λ x h z m → SV.∈← (h z (SV.∈→ m)))
-        (λ x h k → k (λ z m → SV.∈→ (h z (SV.∈← m)))) }
+        (λ x h z m → ∈← (h z (∈→ m)))
+        (λ x h k → k (λ z m → ∈→ (h z (∈← m)))) }
 ```
 
 <!--en-->
@@ -725,25 +725,25 @@ The power set is transferred pointwise, converting the memberships.
 <!--en-->
 ## The constructible universe inside the hierarchy
 
-The two theorems above look at the constructible universe through its own structure [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda}. Its sets, however, are sets of the cumulative hierarchy, and classical set theory has a name for the way such a class can sit inside the universe. An [inner model]{.term-intro #inner-model} is a transitive class that contains every ordinal and satisfies the axioms of ZF. Each condition has a role. Transitivity says that if `x`{.Agda} belongs to the class, so does every element of `x`{.Agda}; a set of the class therefore has the same elements inside the class as in the universe. Containing every ordinal says that the class is as tall as the universe: it reaches every point of the sequence of ordinals. The axioms say that the class, with the membership it inherits, is a universe of set theory in its own right.
+The two theorems above look at the constructible universe through its own structure [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda}. Its sets, however, are sets of the cumulative hierarchy, and classical set theory has a name for the way such a class can sit inside the universe. An [inner model]{.term-intro #inner-model} is a transitive class that contains every ordinal and satisfies the axioms of ZF. Each condition has a role. Transitivity says that if `x`{.Agda} belongs to the class, so does every element of `x`{.Agda}; a set of the class therefore has the same elements inside the class as in the universe. Containing every ordinal says that the class is as tall as the universe: it reaches every point of the sequence of ordinals. The axioms say that the class, with the membership it inherits, is a universe of set theory in its own right.
 
-The three conditions can already be expressed in the book. A class of the hierarchy is a predicate `M : V♯ → hProp (ℓ-suc ℓ)`{.Agda}, of the same type as the class `isL`{.Agda} of constructible sets. Transitivity is `Transitive`{.Agda}, the notion that the chapter on the constructible universe applies to `isL`{.Agda}. The ordinals are the sets that satisfy `IsOrd`{.Agda}. The structure that a class carries is the restriction `SV.𝒮ᵥ ↾ M`{.Agda} of the stable structure of the hierarchy, and the axioms of ZF are the record `isZFModel`{.Agda} at that structure. Accordingly `Transitive`{.Agda} is taken from `TruthView`{.Agda} at the stable structure.
+The three conditions can already be expressed in the book. A class of the hierarchy is a predicate `M : V♯ → hProp (ℓ-suc ℓ)`{.Agda}, of the same type as the class `isL`{.Agda} of constructible sets. Transitivity is `Transitive`{.Agda}, the notion that the chapter on the constructible universe applies to `isL`{.Agda}. The ordinals are the sets that satisfy `IsOrd`{.Agda}. The structure that a class carries is the restriction `𝒮̄ᵥ ↾ M`{.Agda} of the stable structure of the hierarchy, and the axioms of ZF are the record `isZFModel`{.Agda} at that structure. Accordingly `Transitive`{.Agda} is taken from `TruthView`{.Agda} at the stable structure.
 <!--zh-->
 ## 累积层级中的可构造宇宙
 
-上面两条定理通过可构造宇宙自身的结构 [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda} 来看待它。然而它的集合都是累积层级中的集合，而对于这样的类怎样处在宇宙之中，经典集合论有一个专门的名称。[内模型]{.term-intro #inner-model}是包含所有序数并满足 ZF 公理的传递类。每个条件各有作用。传递性是说，若 `x`{.Agda} 属于这个类，则 `x`{.Agda} 的每个元素也属于它；因此类中的集合在类内拥有的元素，与它在宇宙中的元素相同。包含所有序数是说，这个类与宇宙一样高：它到达序数序列的每一处。公理则是说，这个类连同它继承的成员关系，本身就是一个集合论的宇宙。
+上面两条定理通过可构造宇宙自身的结构 [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda} 来看待它。然而它的集合都是累积层级中的集合，而对于这样的类怎样处在宇宙之中，经典集合论有一个专门的名称。[内模型]{.term-intro #inner-model}是包含所有序数并满足 ZF 公理的传递类。每个条件各有作用。传递性是说，若 `x`{.Agda} 属于这个类，则 `x`{.Agda} 的每个元素也属于它；因此类中的集合在类内拥有的元素，与它在宇宙中的元素相同。包含所有序数是说，这个类与宇宙一样高：它到达序数序列的每一处。公理则是说，这个类连同它继承的成员关系，本身就是一个集合论的宇宙。
 
-这三个条件在本书中都已经可以表达。累积层级上的类是谓词 `M : V♯ → hProp (ℓ-suc ℓ)`{.Agda}，与可构造集合的类 `isL`{.Agda} 类型相同。传递性是 `Transitive`{.Agda}，可构造宇宙一章正是把它用于 `isL`{.Agda}。序数是满足 `IsOrd`{.Agda} 的集合。一个类所带的结构是累积层级稳定结构的限制 `SV.𝒮ᵥ ↾ M`{.Agda}，而 ZF 的公理是该结构处的 record `isZFModel`{.Agda}。相应地，`Transitive`{.Agda} 取自稳定结构处的 `TruthView`{.Agda}。
+这三个条件在本书中都已经可以表达。累积层级上的类是谓词 `M : V♯ → hProp (ℓ-suc ℓ)`{.Agda}，与可构造集合的类 `isL`{.Agda} 类型相同。传递性是 `Transitive`{.Agda}，可构造宇宙一章正是把它用于 `isL`{.Agda}。序数是满足 `IsOrd`{.Agda} 的集合。一个类所带的结构是累积层级稳定结构的限制 `𝒮̄ᵥ ↾ M`{.Agda}，而 ZF 的公理是该结构处的 record `isZFModel`{.Agda}。相应地，`Transitive`{.Agda} 取自稳定结构处的 `TruthView`{.Agda}。
 <!--ja-->
 ## 累積階層の中の構成可能宇宙
 
-上の二つの定理は、構成可能宇宙をそれ自身の構造 [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda} を通して見ている。しかしその集合は累積階層の集合であり、このようなクラスが宇宙の中にどう収まっているかについて、古典的な集合論には決まった名前がある。[内部モデル]{.term-intro #inner-model}とは、すべての順序数を含み、ZF の公理を満たす推移的クラスである。それぞれの条件には役割がある。推移性は、`x`{.Agda} がクラスに属するなら `x`{.Agda} の要素もすべてクラスに属することをいう。したがって、クラスの集合がクラスの中でもつ要素は、宇宙の中でもつ要素と同じである。すべての順序数を含むことは、クラスが宇宙と同じ高さをもつこと、すなわち順序数の列のどこにでも届くことをいう。公理は、クラスが受け継いだ帰属関係とともに、それ自体で集合論の宇宙であることをいう。
+上の二つの定理は、構成可能宇宙をそれ自身の構造 [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda} を通して見ている。しかしその集合は累積階層の集合であり、このようなクラスが宇宙の中にどう収まっているかについて、古典的な集合論には決まった名前がある。[内部モデル]{.term-intro #inner-model}とは、すべての順序数を含み、ZF の公理を満たす推移的クラスである。それぞれの条件には役割がある。推移性は、`x`{.Agda} がクラスに属するなら `x`{.Agda} の要素もすべてクラスに属することをいう。したがって、クラスの集合がクラスの中でもつ要素は、宇宙の中でもつ要素と同じである。すべての順序数を含むことは、クラスが宇宙と同じ高さをもつこと、すなわち順序数の列のどこにでも届くことをいう。公理は、クラスが受け継いだ帰属関係とともに、それ自体で集合論の宇宙であることをいう。
 
-三つの条件はどれも、本書ですでに表現できる。累積階層のクラスは述語 `M : V♯ → hProp (ℓ-suc ℓ)`{.Agda} であり、構成可能な集合のクラス `isL`{.Agda} と同じ型をもつ。推移性は `Transitive`{.Agda} であり、構成可能宇宙の章はそれを `isL`{.Agda} に適用している。順序数は `IsOrd`{.Agda} を満たす集合である。クラスがもつ構造は累積階層の安定な構造の制限 `SV.𝒮ᵥ ↾ M`{.Agda} であり、ZF の公理はその構造での record `isZFModel`{.Agda} である。それに合わせて、`Transitive`{.Agda} は安定な構造での `TruthView`{.Agda} から取る。
+三つの条件はどれも、本書ですでに表現できる。累積階層のクラスは述語 `M : V♯ → hProp (ℓ-suc ℓ)`{.Agda} であり、構成可能な集合のクラス `isL`{.Agda} と同じ型をもつ。推移性は `Transitive`{.Agda} であり、構成可能宇宙の章はそれを `isL`{.Agda} に適用している。順序数は `IsOrd`{.Agda} を満たす集合である。クラスがもつ構造は累積階層の安定な構造の制限 `𝒮̄ᵥ ↾ M`{.Agda} であり、ZF の公理はその構造での record `isZFModel`{.Agda} である。それに合わせて、`Transitive`{.Agda} は安定な構造での `TruthView`{.Agda} から取る。
 <!--/-->
 
 ```agda
-open TruthView SV.𝒮ᵥ (stableTruth V♯) using ( Transitive )
+open TruthView 𝒮̄ᵥ (stableTruth V♯) using ( Transitive )
 ```
 
 <!--en-->
@@ -801,15 +801,15 @@ The field `ordinals`{.Agda} asks that every ordinal `α`{.Agda} of the hierarchy
 ```
 
 <!--en-->
-The field `zf`{.Agda} asks that the restricted structure `SV.𝒮ᵥ ↾ M`{.Agda} be a model of ZF in the stable reading. Its elements are the sets of `M`{.Agda} paired with proofs that they belong to `M`{.Agda}, and its membership is that of the hierarchy, read on the first components. Transitivity is what makes this inherited membership the right one: an element of the class has no elements outside it.
+The field `zf`{.Agda} asks that the restricted structure `𝒮̄ᵥ ↾ M`{.Agda} be a model of ZF in the stable reading. Its elements are the sets of `M`{.Agda} paired with proofs that they belong to `M`{.Agda}, and its membership is that of the hierarchy, read on the first components. Transitivity is what makes this inherited membership the right one: an element of the class has no elements outside it.
 <!--zh-->
-字段 `zf`{.Agda} 要求限制结构 `SV.𝒮ᵥ ↾ M`{.Agda} 在稳定读法中是 ZF 的模型。它的元素是 `M`{.Agda} 中的集合连同它们属于 `M`{.Agda} 的证明，它的成员关系就是累积层级的成员关系，在第一分量上读取。正是传递性使这个继承来的成员关系恰当：类中的集合没有落在类外的元素。
+字段 `zf`{.Agda} 要求限制结构 `𝒮̄ᵥ ↾ M`{.Agda} 在稳定读法中是 ZF 的模型。它的元素是 `M`{.Agda} 中的集合连同它们属于 `M`{.Agda} 的证明，它的成员关系就是累积层级的成员关系，在第一分量上读取。正是传递性使这个继承来的成员关系恰当：类中的集合没有落在类外的元素。
 <!--ja-->
-フィールド `zf`{.Agda} は、制限された構造 `SV.𝒮ᵥ ↾ M`{.Agda} が安定な読み方で ZF のモデルであることを求める。その要素は `M`{.Agda} の集合と、それが `M`{.Agda} に属する証明の組であり、その帰属関係は階層の帰属関係を第一成分で読んだものである。この受け継いだ帰属関係を正しいものにするのが推移性である。クラスの集合は、クラスの外に要素をもたない。
+フィールド `zf`{.Agda} は、制限された構造 `𝒮̄ᵥ ↾ M`{.Agda} が安定な読み方で ZF のモデルであることを求める。その要素は `M`{.Agda} の集合と、それが `M`{.Agda} に属する証明の組であり、その帰属関係は階層の帰属関係を第一成分で読んだものである。この受け継いだ帰属関係を正しいものにするのが推移性である。クラスの集合は、クラスの外に要素をもたない。
 <!--/-->
 
 ```agda
-      zf         : FOL.ZFModel.isZFModel (SV.𝒮ᵥ ↾ M) stableTruth
+      zf         : FOL.ZFModel.isZFModel (𝒮̄ᵥ ↾ M) stableTruth
 ```
 
 </div>
@@ -845,25 +845,25 @@ The block takes both assumptions, `ds`{.Agda} and `Ω♯r`{.Agda}. At `Ω♯r`{.
 ```
 
 <!--en-->
-**Theorem** (`isInnerModelL`{.Agda}) Under the description principle and Ω♯-resizing, the constructible universe is an inner model of the cumulative hierarchy. The record is assembled from three results. Transitivity is `isL-trans`{.Agda}, applied after the stable membership is read with `SV.∈→`{.Agda}: stages are transitive, so an element of a set in a stage with an ordinal index lies in the same stage.
+**Theorem** (`isInnerModelL`{.Agda}) Under the description principle and Ω♯-resizing, the constructible universe is an inner model of the cumulative hierarchy. The record is assembled from three results. Transitivity is `isL-trans`{.Agda}, applied after the stable membership is read with `∈→`{.Agda}: stages are transitive, so an element of a set in a stage with an ordinal index lies in the same stage.
 <!--zh-->
-**定理** (`isInnerModelL`{.Agda}) 在描述原理与 Ω♯ 降级之下，可构造宇宙是累积层级的内模型。这个 record 由三个结果装配而成。传递性是 `isL-trans`{.Agda}，在用 `SV.∈→`{.Agda} 读出稳定成员关系之后应用：各[层]{.term-ref #stage}是传递的，所以以序数为索引的某[层]{.term-ref #stage}中的集合，其元素也在同一[层]{.term-ref #stage}中。
+**定理** (`isInnerModelL`{.Agda}) 在描述原理与 Ω♯ 降级之下，可构造宇宙是累积层级的内模型。这个 record 由三个结果装配而成。传递性是 `isL-trans`{.Agda}，在用 `∈→`{.Agda} 读出稳定成员关系之后应用：各[层]{.term-ref #stage}是传递的，所以以序数为索引的某[层]{.term-ref #stage}中的集合，其元素也在同一[层]{.term-ref #stage}中。
 <!--ja-->
-**定理** (`isInnerModelL`{.Agda}) 記述原理と Ω♯ リサイズのもとで、構成可能宇宙は累積階層の内部モデルである。この record は三つの結果から組み立てる。推移性は、安定な帰属を `SV.∈→`{.Agda} で読んだあとに適用する `isL-trans`{.Agda} である。段階は推移的なので、順序数を添字とする段階にある集合の要素は、同じ段階にある。
+**定理** (`isInnerModelL`{.Agda}) 記述原理と Ω♯ リサイズのもとで、構成可能宇宙は累積階層の内部モデルである。この record は三つの結果から組み立てる。推移性は、安定な帰属を `∈→`{.Agda} で読んだあとに適用する `isL-trans`{.Agda} である。段階は推移的なので、順序数を添字とする段階にある集合の要素は、同じ段階にある。
 <!--/-->
 
 ```agda
   isInnerModelL : isInnerModel Ω♯r isL
   isInnerModelL = record
-    { transitive = λ m → isL-trans (SV.∈→ m)
+    { transitive = λ m → isL-trans (∈→ m)
 ```
 
 <!--en-->
-Every ordinal is constructible, because it appears at its successor stage (`isL-ord`{.Agda}). The restricted structure `SV.𝒮ᵥ ↾ isL`{.Agda} is by definition the structure [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda}, so its model of ZF is `L⊨ZF`{.Agda} at the same two assumptions.
+Every ordinal is constructible, because it appears at its successor stage (`isL-ord`{.Agda}). The restricted structure `𝒮̄ᵥ ↾ isL`{.Agda} is by definition the structure [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda}, so its model of ZF is `L⊨ZF`{.Agda} at the same two assumptions.
 <!--zh-->
-每个序数都是可构造的，因为它出现在其后继层中 (`isL-ord`{.Agda})。限制结构 `SV.𝒮ᵥ ↾ isL`{.Agda} 按定义就是结构 [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda}，所以它是 ZF 的模型这一点，就是同样两条假设下的 `L⊨ZF`{.Agda}。
+每个序数都是可构造的，因为它出现在其后继层中 (`isL-ord`{.Agda})。限制结构 `𝒮̄ᵥ ↾ isL`{.Agda} 按定义就是结构 [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda}，所以它是 ZF 的模型这一点，就是同样两条假设下的 `L⊨ZF`{.Agda}。
 <!--ja-->
-すべての順序数は構成可能である。その後者段階に現れるからである (`isL-ord`{.Agda})。制限された構造 `SV.𝒮ᵥ ↾ isL`{.Agda} は定義により構造 [Stable.𝒮ʟ](L.Constructible.html#Stable.𝒮ʟ){.Agda} なので、それが ZF のモデルであることは、同じ二つの仮定のもとでの `L⊨ZF`{.Agda} である。
+すべての順序数は構成可能である。その後者段階に現れるからである (`isL-ord`{.Agda})。制限された構造 `𝒮̄ᵥ ↾ isL`{.Agda} は定義により構造 [𝒮̄ʟ](L.Constructible.html#𝒮̄ʟ){.Agda} なので、それが ZF のモデルであることは、同じ二つの仮定のもとでの `L⊨ZF`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -881,7 +881,7 @@ The ledger of the theorem, read off the two records and the choice field:
 
 | Axiom | Consumes | Supplied by |
 | --- | --- | --- |
-| the construction of the constructible universe | Ω♯-resizing | [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} |
+| the construction of the constructible universe | Ω♯-resizing | [𝒮̃ʟ](L.Constructible.html#𝒮̃ʟ){.Agda} |
 | extensionality, foundation, empty set, pairing, union | nothing more | `L⊨Basic`{.Agda} |
 | separation by `Δ₀`{.Agda} formulas, infinity | nothing more | `L⊨Basic`{.Agda} |
 | separation and replacement for every formula | the description principle | `liftL`{.Agda} |
@@ -899,7 +899,7 @@ Finally, `isInnerModel`{.Agda} defines an inner model of the hierarchy: a class 
 
 | 公理 | 消耗 | 提供者 |
 | --- | --- | --- |
-| 可构造宇宙的构造 | Ω♯ 降级 | [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} |
+| 可构造宇宙的构造 | Ω♯ 降级 | [𝒮̃ʟ](L.Constructible.html#𝒮̃ʟ){.Agda} |
 | 外延、基础、空集、配对、并 | 不再需要 | `L⊨Basic`{.Agda} |
 | 按 `Δ₀`{.Agda} 公式分离、无穷 | 不再需要 | `L⊨Basic`{.Agda} |
 | 对任意公式的分离与替换 | 描述原理 | `liftL`{.Agda} |
@@ -917,7 +917,7 @@ Finally, `isInnerModel`{.Agda} defines an inner model of the hierarchy: a class 
 
 | 公理 | 消費 | 与えるもの |
 | --- | --- | --- |
-| 構成可能宇宙の構成 | Ω♯ リサイズ | [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} |
+| 構成可能宇宙の構成 | Ω♯ リサイズ | [𝒮̃ʟ](L.Constructible.html#𝒮̃ʟ){.Agda} |
 | 外延性、基礎、空集合、対、和集合 | それ以上は不要 | `L⊨Basic`{.Agda} |
 | `Δ₀`{.Agda} の論理式による分出、無限 | それ以上は不要 | `L⊨Basic`{.Agda} |
 | 任意の論理式による分出と置換 | 記述原理 | `liftL`{.Agda} |

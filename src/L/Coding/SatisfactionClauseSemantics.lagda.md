@@ -34,10 +34,10 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
 open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; container )
@@ -59,19 +59,19 @@ import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r as Semantic
 <!--en-->
 ## Reading satisfied formulas
 
-The table formula of the chapter on describing the satisfaction table is a formula over the constructible carrier `S`{.Agda}, and a formula is useful only through what its satisfaction says about sets. Here that statement hides behind several layers of bounded quantifiers over pair containers. This chapter proves, for each piece of the formula, a pair of readers. An outward reader, named with the suffix `-out`, turns satisfaction of the piece into a statement about the underlying sets of the elements involved. An inward reader, named with `-in`, rebuilds satisfaction from such a statement. Satisfaction is a truth value of `Ω♯⁺ ℓ`{.Agda} and its underlying type is `⟨ δ ⊨ φ ⟩♯`{.Agda}, so a reader is a function between that type and a type about sets. The second half of the chapter uses the readers to show that the sets of the semantic recursion satisfy the extensional condition of each constructor clause.
+The table formula of the chapter on describing the satisfaction table is a formula over the constructible carrier `S`{.Agda}, and a formula is useful only through what its satisfaction says about sets. Here that statement hides behind several layers of bounded quantifiers over pair containers. This chapter proves, for each piece of the formula, a pair of readers. An outward reader, named with the suffix `-out`, turns satisfaction of the piece into a statement about the underlying sets of the elements involved. An inward reader, named with `-in`, rebuilds satisfaction from such a statement. Satisfaction is a truth value of `Ω♯⁺ ℓ`{.Agda} and its underlying type is `⟨ δ ⊨̃ φ ⟩♯`{.Agda}, so a reader is a function between that type and a type about sets. The second half of the chapter uses the readers to show that the sets of the semantic recursion satisfy the extensional condition of each constructor clause.
 
 Two facts about the natural numbers are needed to tell the tags 0 and 1 of term codes apart: `znots`{.Agda} and `snotz`{.Agda} say that zero is not a successor and a successor is not zero.
 <!--zh-->
 ## 读取被满足的公式
 
-描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干重以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的[底层]{.gloss}集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `Ω♯⁺ ℓ`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
+描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干重以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的[底层]{.gloss}集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `Ω♯⁺ ℓ`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨̃ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
 
 要区分词项码的标签 0 与 1，需要自然数的两条事实：`znots`{.Agda} 与 `snotz`{.Agda} 分别说零不是后继、后继不是零。
 <!--ja-->
 ## 充足される論理式を読む
 
-充足関係表を記述する章の表の論理式は構成可能な台 `S`{.Agda} 上の論理式であり、論理式が役に立つのは、その充足が集合について何を述べるかを通してだけである。ここではその主張が、対の容器を走る有界量化子の何重もの奥に隠れている。本章は論理式の各部分について一対の読み取り補題を証明する。接尾辞 `-out` をもつ外向きの読み取りは、その部分の充足を、関わる要素の基礎となる集合についての主張に変える。接尾辞 `-in` をもつ内向きの読み取りは、そのような主張から充足を作り直す。充足関係は `Ω♯⁺ ℓ`{.Agda} の真理値でその基礎型は `⟨ δ ⊨ φ ⟩♯`{.Agda} なので、読み取り補題はこの型と集合についての型との間の関数である。章の後半では、これらの読み取り補題を用いて、意味論的再帰の与える集合が各構成子の節の外延的条件を満たすことを示す。
+充足関係表を記述する章の表の論理式は構成可能な台 `S`{.Agda} 上の論理式であり、論理式が役に立つのは、その充足が集合について何を述べるかを通してだけである。ここではその主張が、対の容器を走る有界量化子の何重もの奥に隠れている。本章は論理式の各部分について一対の読み取り補題を証明する。接尾辞 `-out` をもつ外向きの読み取りは、その部分の充足を、関わる要素の基礎となる集合についての主張に変える。接尾辞 `-in` をもつ内向きの読み取りは、そのような主張から充足を作り直す。充足関係は `Ω♯⁺ ℓ`{.Agda} の真理値でその基礎型は `⟨ δ ⊨̃ φ ⟩♯`{.Agda} なので、読み取り補題はこの型と集合についての型との間の関数である。章の後半では、これらの読み取り補題を用いて、意味論的再帰の与える集合が各構成子の節の外延的条件を満たすことを示す。
 
 項の符号のタグ 0 と 1 を区別するために、自然数についての二つの事実が必要である。`znots`{.Agda} と `snotz`{.Agda} は、零は後者でなく、後者は零でないことを述べる。
 <!--/-->
@@ -89,16 +89,16 @@ The elements of `S`{.Agda} are sets of the hierarchy with a proof of constructib
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction in the constructible universe is the generic semantics instantiated at the transitive class of constructible sets. Its judgment, written `_⊨_`{.Agda}, is the shared one, imported from `L.Constructible`{.Agda}. The connectives on truth values, such as `_∧̃_`{.Agda}, come from `Connectives`{.Agda}.
+Satisfaction in the constructible universe is the generic semantics instantiated at the transitive class of constructible sets. Its judgment, written `_⊨̃_`{.Agda}, is the shared one, imported from `L.Constructible`{.Agda}. The connectives on truth values, such as `_∧̃_`{.Agda}, come from `Connectives`{.Agda}.
 <!--zh-->
-可构造宇宙中的满足关系，是在可构造集合的传递类上实例化的泛型语义。它的判断写作 `_⊨_`{.Agda}，是共用的那个，从 `L.Constructible`{.Agda} 导入。真值上的联结词，例如 `_∧̃_`{.Agda}，取自 `Connectives`{.Agda}。
+可构造宇宙中的满足关系，是在可构造集合的传递类上实例化的泛型语义。它的判断写作 `_⊨̃_`{.Agda}，是共用的那个，从 `L.Constructible`{.Agda} 导入。真值上的联结词，例如 `_∧̃_`{.Agda}，取自 `Connectives`{.Agda}。
 <!--ja-->
-構成可能宇宙での充足関係は、構成可能集合の推移的クラスで具体化した汎用の意味論である。その判断は `_⊨_`{.Agda} と書き、共有のものを `L.Constructible`{.Agda} から取り込む。真理値の上の結合子、たとえば `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
+構成可能宇宙での充足関係は、構成可能集合の推移的クラスで具体化した汎用の意味論である。その判断は `_⊨̃_`{.Agda} と書き、共有のものを `L.Constructible`{.Agda} から取り込む。真理値の上の結合子、たとえば `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
@@ -174,9 +174,9 @@ Both readers are the identity, since satisfaction unfolds definitionally to the 
 <!--/-->
 
 ```agda
-  extB-out : ⟨ δ ⊨ extB y F φ ⟩♯ → ExtFact ((lookup y δ) .fst) ((lookup F δ) .fst) (λ z → ⟨ (z ∷ δ) ⊨ φ ⟩♯)
+  extB-out : ⟨ δ ⊨̃ extB y F φ ⟩♯ → ExtFact ((lookup y δ) .fst) ((lookup F δ) .fst) (λ z → ⟨ (z ∷ δ) ⊨̃ φ ⟩♯)
   extB-out h = h
-  extB-in : ExtFact ((lookup y δ) .fst) ((lookup F δ) .fst) (λ z → ⟨ (z ∷ δ) ⊨ φ ⟩♯) → ⟨ δ ⊨ extB y F φ ⟩♯
+  extB-in : ExtFact ((lookup y δ) .fst) ((lookup F δ) .fst) (λ z → ⟨ (z ∷ δ) ⊨̃ φ ⟩♯) → ⟨ δ ⊨̃ extB y F φ ⟩♯
   extB-in h = h
 ```
 
@@ -258,10 +258,10 @@ Four abbreviations name what the statements refer to: `Tv`{.Agda} is the underly
 <!--/-->
 
 ```agda
-  subAt-out : ⟨ δ ⊨ subAt T ar a body ⟩♯ → (c₁ y₁ : S) (mem : pr (c₁ .fst) (y₁ .fst) ∈ᵗ Tv)
+  subAt-out : ⟨ δ ⊨̃ subAt T ar a body ⟩♯ → (c₁ y₁ : S) (mem : pr (c₁ .fst) (y₁ .fst) ∈ᵗ Tv)
             → c₁ .fst ≡ pr A Av
             → ⟨ (y₁ ∷ c₁ ∷ container (down TS (pr (c₁ .fst) (y₁ .fst)) mem) c₁ y₁ refl .fst
-                 ∷ down TS (pr (c₁ .fst) (y₁ .fst)) mem ∷ δ) ⊨ body ⟩♯
+                 ∷ down TS (pr (c₁ .fst) (y₁ .fst)) mem ∷ δ) ⊨̃ body ⟩♯
 ```
 
 <!--en-->
@@ -302,8 +302,8 @@ The antecedent of the implication is the pair condition on the key, which `pr-in
 
 ```agda
   subAt-in : ((c₁ y₁ s e' : S) → e' .fst ∈ᵗ Tv → e' .fst ≡ pr (c₁ .fst) (y₁ .fst) → c₁ .fst ≡ pr A Av
-              → ⟨ (y₁ ∷ c₁ ∷ s ∷ e' ∷ δ) ⊨ body ⟩♯)
-           → ⟨ δ ⊨ subAt T ar a body ⟩♯
+              → ⟨ (y₁ ∷ c₁ ∷ s ∷ e' ∷ δ) ⊨̃ body ⟩♯)
+           → ⟨ δ ⊨̃ subAt T ar a body ⟩♯
 ```
 
 <!--en-->
@@ -363,11 +363,11 @@ The same four abbreviations name the table, its underlying set and the sets at t
 <!--/-->
 
 ```agda
-  subSucAt-out : ⟨ δ ⊨ subSucAt T ar a body ⟩♯ → (c₁ y₁ ar₊ : S) (mem : pr (c₁ .fst) (y₁ .fst) ∈ᵗ Tv)
+  subSucAt-out : ⟨ δ ⊨̃ subSucAt T ar a body ⟩♯ → (c₁ y₁ ar₊ : S) (mem : pr (c₁ .fst) (y₁ .fst) ∈ᵗ Tv)
                → (e : c₁ .fst ≡ pr (ar₊ .fst) Av) → ar₊ .fst ≡ sucV A
                → ⟨ (ar₊ ∷ container c₁ ar₊ (lookup a δ) e .fst ∷ y₁ ∷ c₁
                     ∷ container (down TS (pr (c₁ .fst) (y₁ .fst)) mem) c₁ y₁ refl .fst
-                    ∷ down TS (pr (c₁ .fst) (y₁ .fst)) mem ∷ δ) ⊨ body ⟩♯
+                    ∷ down TS (pr (c₁ .fst) (y₁ .fst)) mem ∷ δ) ⊨̃ body ⟩♯
 ```
 
 <!--en-->
@@ -434,7 +434,7 @@ The statement `h4`{.Agda} is what remains of the lookup once `useBoth`{.Agda} ha
 <!--/-->
 
 ```agda
-    h4 : ⟨ δ4 ⊨ fstAll i1 (sh 4 a) (sucAtL (sh 6 ar) i0 ⇒̇ body) ⟩♯
+    h4 : ⟨ δ4 ⊨̃ fstAll i1 (sh 4 a) (sucAtL (sh 6 ar) i0 ⇒̇ body) ⟩♯
     h4 = useBoth i0 (e'S ∷ δ) c₁ y₁ refl (fstAll i1 (sh 4 a) (sucAtL (sh 6 ar) i0 ⇒̇ body)) (h e'S mem)
 ```
 
@@ -449,8 +449,8 @@ The statement `h4`{.Agda} is what remains of the lookup once `useBoth`{.Agda} ha
 ```agda
   subSucAt-in : ((c₁ y₁ ar₊ s s' e' : S) → e' .fst ∈ᵗ Tv → e' .fst ≡ pr (c₁ .fst) (y₁ .fst)
                  → c₁ .fst ≡ pr (ar₊ .fst) Av → ar₊ .fst ≡ sucV A
-                 → ⟨ (ar₊ ∷ s' ∷ y₁ ∷ c₁ ∷ s ∷ e' ∷ δ) ⊨ body ⟩♯)
-              → ⟨ δ ⊨ subSucAt T ar a body ⟩♯
+                 → ⟨ (ar₊ ∷ s' ∷ y₁ ∷ c₁ ∷ s ∷ e' ∷ δ) ⊨̃ body ⟩♯)
+              → ⟨ δ ⊨̃ subSucAt T ar a body ⟩♯
 ```
 
 <!--en-->
@@ -553,7 +553,7 @@ The type `Inner i s`{.Agda} unfolds satisfaction of `inner`{.Agda} at the index 
 
 ```agda
     Inner : (i s : S) → Type (ℓ-suc ℓ)
-    Inner i s = ∥ Σ[ pz ∶ S ] (pz .fst ∈ᵗ Z × ⟨ (pz ∷ i ∷ s ∷ δ) ⊨ prAtL i0 i1 (sh 3 v) ⟩♯) ∥♯[ ℓ ]
+    Inner i s = ∥ Σ[ pz ∶ S ] (pz .fst ∈ᵗ Z × ⟨ (pz ∷ i ∷ s ∷ δ) ⊨̃ prAtL i0 i1 (sh 3 v) ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -566,7 +566,7 @@ The type `Outer`{.Agda} unfolds the whole variable branch as `sndEx`{.Agda} read
 
 ```agda
     Outer : Type (ℓ-suc ℓ)
-    Outer = ∥ Σ[ i ∶ S ] Σ[ s ∶ S ] ((Tv ≡ pr N1v (i .fst)) × ⟨ (i ∷ s ∷ δ) ⊨ inner ⟩♯) ∥♯[ ℓ ]
+    Outer = ∥ Σ[ i ∶ S ] Σ[ s ∶ S ] ((Tv ≡ pr N1v (i .fst)) × ⟨ (i ∷ s ∷ δ) ⊨̃ inner ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -606,7 +606,7 @@ The disjunction in `tmIs`{.Agda} gives two cases. In the constant case `pr-out`{
 <!--/-->
 
 ```agda
-    cases : ⟨ δ ⊨ prAtL t N0 v ⟩♯ ⊎ ⟨ δ ⊨ sndEx t N1 inner ⟩♯ → TmIsV Tv Z Vv
+    cases : ⟨ δ ⊨̃ prAtL t N0 v ⟩♯ ⊎ ⟨ δ ⊨̃ sndEx t N1 inner ⟩♯ → TmIsV Tv Z Vv
     cases (inl h) = ∣ inl (pr-out t N0 v δ h ∙ cong (λ a → pr a Vv) q0) ∣♯
     cases (inr h) = viaI (sndEx-out t N1 inner δ h)
 ```
@@ -620,7 +620,7 @@ The disjunction in `tmIs`{.Agda} gives two cases. In the constant case `pr-out`{
 <!--/-->
 
 ```agda
-  tmIs-out : ⟨ δ ⊨ tmIs t z v N0 N1 ⟩♯ → TmIsV Tv Z Vv
+  tmIs-out : ⟨ δ ⊨̃ tmIs t z v N0 N1 ⟩♯ → TmIsV Tv Z Vv
   tmIs-out h = rec∥ cases h
 ```
 
@@ -635,7 +635,7 @@ For the converse, the function `build`{.Agda} takes each concrete shape of `TmIs
 ```agda
   private
     build : (Tv ≡ pr (# 0) Vv) ⊎ (Σ[ i ∶ V♯ ] ((Tv ≡ pr (# 1) i) × pr i Vv ∈ᵗ Z))
-          → ⟨ δ ⊨ tmIs t z v N0 N1 ⟩♯
+          → ⟨ δ ⊨̃ tmIs t z v N0 N1 ⟩♯
 ```
 
 <!--en-->
@@ -713,7 +713,7 @@ The statement `hq`{.Agda} is satisfaction of `inner`{.Agda}. Its witness is the 
 <!--/-->
 
 ```agda
-      hq : ⟨ (iS ∷ container (lookup t δ) (lookup N1 δ) iS eN1 .fst ∷ δ) ⊨ inner ⟩♯
+      hq : ⟨ (iS ∷ container (lookup t δ) (lookup N1 δ) iS eN1 .fst ∷ δ) ⊨̃ inner ⟩♯
       hq = ∣ pzS , (hp , pr-in i0 i1 (sh 3 v) δ3 refl) ∣♯
 ```
 
@@ -726,8 +726,8 @@ The statement `hq`{.Agda} is satisfaction of `inner`{.Agda}. Its witness is the 
 <!--/-->
 
 ```agda
-  tmIs-in : TmIsV Tv Z Vv → ⟨ δ ⊨ tmIs t z v N0 N1 ⟩♯
-  tmIs-in = recΩ (δ ⊨ tmIs t z v N0 N1) build
+  tmIs-in : TmIsV Tv Z Vv → ⟨ δ ⊨̃ tmIs t z v N0 N1 ⟩♯
+  tmIs-in = recΩ (δ ⊨̃ tmIs t z v N0 N1) build
 ```
 
 </div>
@@ -919,11 +919,11 @@ Finally `δ12`{.Agda} adds the value `y`{.Agda}, the container of the table entr
 <!--/-->
 
 ```agda
-  clause-out : (k : Fin 10) → ⟨ γ ⊨ Cl.clause k ⟩♯
+  clause-out : (k : Fin 10) → ⟨ γ ⊨̃ Cl.clause k ⟩♯
              → (ar F c p r y : S) (τ∈ : pr (ar .fst) (F .fst) ∈ᵗ Ev) → c .fst ∈ᵗ Cv
              → (ec : c .fst ≡ pr (ar .fst) (p .fst)) → (ep : p .fst ≡ pr (# (toℕ k)) (r .fst))
              → (e∈ : pr (c .fst) (y .fst) ∈ᵗ Tv)
-             → ⟨ At.δ12 ar F c p r y τ∈ ec k (ep ∙ cong (λ a → pr a (r .fst)) (sym (tg k))) e∈ ⊨ R.relN (toℕ k) ⟩♯
+             → ⟨ At.δ12 ar F c p r y τ∈ ec k (ep ∙ cong (λ a → pr a (r .fst)) (sym (tg k))) e∈ ⊨̃ R.relN (toℕ k) ⟩♯
 ```
 
 <!--en-->
@@ -961,7 +961,7 @@ First `h4`{.Agda}: the clause is applied to the tower entry `qS`{.Agda} and open
 <!--/-->
 
 ```agda
-    h4 : ⟨ A.δ4 ⊨ inner4 k ⟩♯
+    h4 : ⟨ A.δ4 ⊨̃ inner4 k ⟩♯
     h4 = useBoth i0 (A.qS ∷ γ) ar F refl (inner4 k) (h A.qS τ∈)
 ```
 
@@ -974,7 +974,7 @@ Then `h7`{.Agda}: `h4`{.Agda} is applied to the key `c`{.Agda} and its membershi
 <!--/-->
 
 ```agda
-    h7 : ⟨ A.δ7 ⊨ inner7 k ⟩♯
+    h7 : ⟨ A.δ7 ⊨̃ inner7 k ⟩♯
     h7 = useSnd i0 (c ∷ A.δ4) ar p ec (inner7 k) i2 refl (h4 c c∈)
 ```
 
@@ -987,7 +987,7 @@ Last `h9`{.Agda}: `useSnd`{.Agda} opens the code as `(N k , r)`{.Agda} by the eq
 <!--/-->
 
 ```agda
-    h9 : ⟨ A.δ9 ⊨ inner9 k ⟩♯
+    h9 : ⟨ A.δ9 ⊨̃ inner9 k ⟩♯
     h9 = useSnd i0 A.δ7 (lookup (N k) γ) r (ep ∙ cong (λ a → pr a (r .fst)) (sym (tg k))) (inner9 k) (sh 7 (N k)) refl h7
 ```
 
@@ -1015,8 +1015,8 @@ The frame at which the relation is read lists these twelve elements in the rever
 <!--/-->
 
 ```agda
-               → ⟨ (y ∷ se ∷ e ∷ r ∷ sp ∷ p ∷ sc ∷ c ∷ F ∷ ar ∷ sτ ∷ τ ∷ γ) ⊨ R.relN (toℕ k) ⟩♯)
-            → ⟨ γ ⊨ Cl.clause k ⟩♯
+               → ⟨ (y ∷ se ∷ e ∷ r ∷ sp ∷ p ∷ sc ∷ c ∷ F ∷ ar ∷ sτ ∷ τ ∷ γ) ⊨̃ R.relN (toℕ k) ⟩♯)
+            → ⟨ γ ⊨̃ Cl.clause k ⟩♯
 ```
 
 <!--en-->
@@ -1044,7 +1044,7 @@ The frame at which the relation is read lists these twelve elements in the rever
 <!--/-->
 
 ```agda
-  total-out : ⟨ γ ⊨ Cl.total ⟩♯ → (c : S) → c .fst ∈ᵗ Cv → ∥ Σ[ y ∶ S ] pr (c .fst) (y .fst) ∈ᵗ Tv ∥♯[ ℓ ]
+  total-out : ⟨ γ ⊨̃ Cl.total ⟩♯ → (c : S) → c .fst ∈ᵗ Cv → ∥ Σ[ y ∶ S ] pr (c .fst) (y .fst) ∈ᵗ Tv ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -1072,7 +1072,7 @@ The frame at which the relation is read lists these twelve elements in the rever
 <!--/-->
 
 ```agda
-  total-in : ((c : S) → c .fst ∈ᵗ Cv → ∥ Σ[ y ∶ S ] pr (c .fst) (y .fst) ∈ᵗ Tv ∥♯[ ℓ ]) → ⟨ γ ⊨ Cl.total ⟩♯
+  total-in : ((c : S) → c .fst ∈ᵗ Cv → ∥ Σ[ y ∶ S ] pr (c .fst) (y .fst) ∈ᵗ Tv ∥♯[ ℓ ]) → ⟨ γ ⊨̃ Cl.total ⟩♯
 ```
 
 <!--en-->
@@ -1099,7 +1099,7 @@ The frame at which the relation is read lists these twelve elements in the rever
 <!--/-->
 
 ```agda
-  onC-out : ⟨ γ ⊨ Cl.onC ⟩♯ → (e : S) → e .fst ∈ᵗ Tv
+  onC-out : ⟨ γ ⊨̃ Cl.onC ⟩♯ → (e : S) → e .fst ∈ᵗ Tv
           → ∥ Σ[ c ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (c .fst) (y .fst)) × c .fst ∈ᵗ Cv) ∥♯[ ℓ ]
 ```
 
@@ -1126,7 +1126,7 @@ The frame at which the relation is read lists these twelve elements in the rever
 
 ```agda
   onC-in : ((e : S) → e .fst ∈ᵗ Tv → ∥ Σ[ c ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (c .fst) (y .fst)) × c .fst ∈ᵗ Cv) ∥♯[ ℓ ])
-         → ⟨ γ ⊨ Cl.onC ⟩♯
+         → ⟨ γ ⊨̃ Cl.onC ⟩♯
 ```
 
 <!--en-->
@@ -1138,7 +1138,7 @@ The frame at which the relation is read lists these twelve elements in the rever
 <!--/-->
 
 ```agda
-  onC-in g e e∈ = recΩ ((e ∷ γ) ⊨ bothEx i0 (var i1 ∈̇ var (sh 4 C)))
+  onC-in g e e∈ = recΩ ((e ∷ γ) ⊨̃ bothEx i0 (var i1 ∈̇ var (sh 4 C)))
     (λ { (c , y , (ee , c∈)) → fillBoth i0 (e ∷ γ) c y ee (var i1 ∈̇ var (sh 4 C)) c∈ })
     (g e e∈)
 ```
@@ -1220,7 +1220,7 @@ Three more name the underlying sets of the table, the arity and the payload.
 
 ```agda
   Ext : ∀ {k} (env : Vec S k) (φ : Formula S (1 + k)) → Type (ℓ-suc ℓ)
-  Ext env φ = ExtFact (y .fst) (F .fst) (λ z → ⟨ (z ∷ env) ⊨ φ ⟩♯)
+  Ext env φ = ExtFact (y .fst) (F .fst) (λ z → ⟨ (z ∷ env) ⊨̃ φ ⟩♯)
 ```
 
 <!--en-->
@@ -1232,7 +1232,7 @@ Three more name the underlying sets of the table, the arity and the payload.
 <!--/-->
 
 ```agda
-  bin-out : (op : ∀ {j} → Formula S j → Formula S j → Formula S j) → ⟨ δ ⊨ R.binRel op ⟩♯
+  bin-out : (op : ∀ {j} → Formula S j → Formula S j → Formula S j) → ⟨ δ ⊨̃ R.binRel op ⟩♯
           → (a b c₁ y₁ c₂ y₂ : S) → Rv ≡ pr (a .fst) (b .fst)
           → pr (c₁ .fst) (y₁ .fst) ∈ᵗ Tv → c₁ .fst ≡ pr A (a .fst)
           → pr (c₂ .fst) (y₂ .fst) ∈ᵗ Tv → c₂ .fst ≡ pr A (b .fst)
@@ -1369,7 +1369,7 @@ The second lookup contributes the same three hypotheses for the entry `e₂`{.Ag
 ```agda
             → e₂ .fst ∈ᵗ Tv → e₂ .fst ≡ pr (c₂ .fst) (y₂ .fst) → c₂ .fst ≡ pr A (b .fst)
             → Ext (y₂ ∷ c₂ ∷ s₂ ∷ e₂ ∷ y₁ ∷ c₁ ∷ s₁ ∷ e₁ ∷ b ∷ a ∷ s ∷ δ) (R.binBody op))
-         → ⟨ δ ⊨ R.binRel op ⟩♯
+         → ⟨ δ ⊨̃ R.binRel op ⟩♯
 ```
 
 <!--en-->
@@ -1421,7 +1421,7 @@ The second application handles the lookup for `b`{.Agda} in the environment exte
 <!--/-->
 
 ```agda
-  qu-out : (q : ∀ {j} → Term S j → Formula S (suc j) → Formula S j) → ⟨ δ ⊨ R.quRel q ⟩♯
+  qu-out : (q : ∀ {j} → Term S j → Formula S (suc j) → Formula S j) → ⟨ δ ⊨̃ R.quRel q ⟩♯
          → (c₁ y₁ ar₊ : S) → pr (c₁ .fst) (y₁ .fst) ∈ᵗ Tv → c₁ .fst ≡ pr (ar₊ .fst) Rv → ar₊ .fst ≡ sucV A
          → ∥ Σ[ s ∶ S ] Σ[ s' ∶ S ] Σ[ e' ∶ S ] Ext (ar₊ ∷ s' ∷ y₁ ∷ c₁ ∷ s ∷ e' ∷ δ) (R.quBody q) ∥♯[ ℓ ]
 ```
@@ -1467,7 +1467,7 @@ As before, the entry becomes an element `e'S`{.Agda} of `S`{.Agda} by `down`{.Ag
         → ((c₁ y₁ ar₊ s s' e' : S) → e' .fst ∈ᵗ Tv → e' .fst ≡ pr (c₁ .fst) (y₁ .fst)
            → c₁ .fst ≡ pr (ar₊ .fst) Rv → ar₊ .fst ≡ sucV A
            → Ext (ar₊ ∷ s' ∷ y₁ ∷ c₁ ∷ s ∷ e' ∷ δ) (R.quBody q))
-        → ⟨ δ ⊨ R.quRel q ⟩♯
+        → ⟨ δ ⊨̃ R.quRel q ⟩♯
 ```
 
 <!--en-->
@@ -1492,7 +1492,7 @@ As before, the entry becomes an element `e'S`{.Agda} of `S`{.Agda} by `down`{.Ag
 
 ```agda
   bq-out : (q : ∀ {j} → Term S j → Formula S (suc j) → Formula S j)
-         → (op : ∀ {j} → Formula S j → Formula S j → Formula S j) → ⟨ δ ⊨ R.bqRel q op ⟩♯
+         → (op : ∀ {j} → Formula S j → Formula S j → Formula S j) → ⟨ δ ⊨̃ R.bqRel q op ⟩♯
          → (t a c₁ y₁ ar₊ : S) → Rv ≡ pr (t .fst) (a .fst)
          → pr (c₁ .fst) (y₁ .fst) ∈ᵗ Tv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
 ```
@@ -1579,7 +1579,7 @@ The fact `Ext`{.Agda} is required at the same extension as in the conclusion of 
 
 ```agda
            → Ext (ar₊ ∷ s' ∷ y₁ ∷ c₁ ∷ s₁ ∷ e' ∷ a ∷ t ∷ s ∷ δ) (R.bqBody q op))
-        → ⟨ δ ⊨ R.bqRel q op ⟩♯
+        → ⟨ δ ⊨̃ R.bqRel q op ⟩♯
 ```
 
 <!--en-->
@@ -1606,7 +1606,7 @@ The fact `Ext`{.Agda} is required at the same extension as in the conclusion of 
 <!--/-->
 
 ```agda
-  atom-out : (rel : Formula S (18 + m)) → ⟨ δ ⊨ R.atomRel rel ⟩♯
+  atom-out : (rel : Formula S (18 + m)) → ⟨ δ ⊨̃ R.atomRel rel ⟩♯
            → (t u : S) → Rv ≡ pr (t .fst) (u .fst)
            → ∥ Σ[ s ∶ S ] Ext (u ∷ t ∷ s ∷ δ) (R.atomBody rel) ∥♯[ ℓ ]
 ```
@@ -1634,7 +1634,7 @@ The fact `Ext`{.Agda} is required at the same extension as in the conclusion of 
 ```agda
   atom-in : (rel : Formula S (18 + m))
           → ((t u s : S) → Rv ≡ pr (t .fst) (u .fst) → Ext (u ∷ t ∷ s ∷ δ) (R.atomBody rel))
-          → ⟨ δ ⊨ R.atomRel rel ⟩♯
+          → ⟨ δ ⊨̃ R.atomRel rel ⟩♯
 ```
 
 <!--en-->
@@ -1767,7 +1767,7 @@ The underlying set `Wv`{.Agda} of `W`{.Agda} is the set over which the unbounded
 
 ```agda
   Sat-out : ∀ {n} (ψ : Formula Ab n) (z : S) → z .fst ∈ᵗ (SatW ψ) .fst
-          → z .fst ∈ᵗ (envSet W n) .fst × ⟨ (z ∷ []) ⊨ cond W (toS ψ) ⟩♯
+          → z .fst ∈ᵗ (envSet W n) .fst × ⟨ (z ∷ []) ⊨̃ cond W (toS ψ) ⟩♯
   Sat-out ψ z h = subst ⟨_⟩♯ (Sat-mem W (toS ψ) z) h
 ```
 
@@ -1781,7 +1781,7 @@ The underlying set `Wv`{.Agda} of `W`{.Agda} is the set over which the unbounded
 
 ```agda
   Sat-in : ∀ {n} (ψ : Formula Ab n) (z : S) → z .fst ∈ᵗ (envSet W n) .fst
-         → ⟨ (z ∷ []) ⊨ cond W (toS ψ) ⟩♯ → z .fst ∈ᵗ (SatW ψ) .fst
+         → ⟨ (z ∷ []) ⊨̃ cond W (toS ψ) ⟩♯ → z .fst ∈ᵗ (SatW ψ) .fst
   Sat-in ψ z hz hc = subst ⟨_⟩♯ (sym (Sat-mem W (toS ψ) z)) (hz , hc)
 ```
 
@@ -1808,7 +1808,7 @@ The condition `cond W (toS ψ)`{.Agda} that defines `SatW ψ`{.Agda} is a formul
 ```agda
   private
     extension-path : ∀ {n} (ψ : Formula Ab n) (P : S → Ω♯⁺ ℓ)
-                   → ((z : S) → ((z ∷ []) ⊨ cond W (toS ψ)) ≡ P z)
+                   → ((z : S) → ((z ∷ []) ⊨̃ cond W (toS ψ)) ≡ P z)
                    → ExtFact ((SatW ψ) .fst) ((envSet W n) .fst) (λ z → ⟨ P z ⟩♯)
 ```
 
@@ -1848,7 +1848,7 @@ The propositional constructors need no decoding of environments. Falsity comes f
 
 ```agda
   botBridge : (n : ℕ) {k : ℕ} (env : Vec S k)
-            → ExtFact ((SatW (⊥̇ {n = n})) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨ ⊥̇ ⟩♯)
+            → ExtFact ((SatW (⊥̇ {n = n})) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨̃ ⊥̇ ⟩♯)
   botBridge n env = (λ z hz → Sat-out ⊥̇ z hz .fst , Sat-out ⊥̇ z hz .snd) , (λ z hz b → ⊥*-rec b)
 ```
 
@@ -1864,7 +1864,7 @@ The propositional constructors need no decoding of environments. Falsity comes f
   andBridge : ∀ {n} (a b : Formula Ab n) {k : ℕ} (env : Vec S k) (y₁ y₂ : Fin k)
             → (lookup y₁ env) .fst ≡ (SatW a) .fst → (lookup y₂ env) .fst ≡ (SatW b) .fst
             → ExtFact ((SatW (a ∧̇ b)) .fst) ((envSet W n) .fst)
-                (λ z → ⟨ (z ∷ env) ⊨ (var i0 ∈̇ var (suc y₁)) ∧̇ (var i0 ∈̇ var (suc y₂)) ⟩♯)
+                (λ z → ⟨ (z ∷ env) ⊨̃ (var i0 ∈̇ var (suc y₁)) ∧̇ (var i0 ∈̇ var (suc y₂)) ⟩♯)
 ```
 
 <!--en-->
@@ -1877,7 +1877,7 @@ The propositional constructors need no decoding of environments. Falsity comes f
 
 ```agda
   andBridge a b env y₁ y₂ qa qb = extension-path (a ∧̇ b)
-    (λ z → (z ∷ env) ⊨ (var i0 ∈̇ var (suc y₁)) ∧̇ (var i0 ∈̇ var (suc y₂)))
+    (λ z → (z ∷ env) ⊨̃ (var i0 ∈̇ var (suc y₁)) ∧̇ (var i0 ∈̇ var (suc y₂)))
     (λ z i → (z .fst ∈ sym qa i) ∧̃ (z .fst ∈ sym qb i))
 ```
 
@@ -1893,7 +1893,7 @@ The propositional constructors need no decoding of environments. Falsity comes f
   orBridge : ∀ {n} (a b : Formula Ab n) {k : ℕ} (env : Vec S k) (y₁ y₂ : Fin k)
            → (lookup y₁ env) .fst ≡ (SatW a) .fst → (lookup y₂ env) .fst ≡ (SatW b) .fst
            → ExtFact ((SatW (a ∨̇ b)) .fst) ((envSet W n) .fst)
-               (λ z → ⟨ (z ∷ env) ⊨ (var i0 ∈̇ var (suc y₁)) ∨̇ (var i0 ∈̇ var (suc y₂)) ⟩♯)
+               (λ z → ⟨ (z ∷ env) ⊨̃ (var i0 ∈̇ var (suc y₁)) ∨̇ (var i0 ∈̇ var (suc y₂)) ⟩♯)
 ```
 
 <!--en-->
@@ -1906,7 +1906,7 @@ The propositional constructors need no decoding of environments. Falsity comes f
 
 ```agda
   orBridge a b env y₁ y₂ qa qb = extension-path (a ∨̇ b)
-    (λ z → (z ∷ env) ⊨ (var i0 ∈̇ var (suc y₁)) ∨̇ (var i0 ∈̇ var (suc y₂)))
+    (λ z → (z ∷ env) ⊨̃ (var i0 ∈̇ var (suc y₁)) ∨̇ (var i0 ∈̇ var (suc y₂)))
     (λ z i → (z .fst ∈ sym qa i) ∨̃ (z .fst ∈ sym qb i))
 ```
 
@@ -1922,7 +1922,7 @@ The propositional constructors need no decoding of environments. Falsity comes f
   impBridge : ∀ {n} (a b : Formula Ab n) {k : ℕ} (env : Vec S k) (y₁ y₂ : Fin k)
             → (lookup y₁ env) .fst ≡ (SatW a) .fst → (lookup y₂ env) .fst ≡ (SatW b) .fst
             → ExtFact ((SatW (a ⇒̇ b)) .fst) ((envSet W n) .fst)
-                (λ z → ⟨ (z ∷ env) ⊨ (var i0 ∈̇ var (suc y₁)) ⇒̇ (var i0 ∈̇ var (suc y₂)) ⟩♯)
+                (λ z → ⟨ (z ∷ env) ⊨̃ (var i0 ∈̇ var (suc y₁)) ⇒̇ (var i0 ∈̇ var (suc y₂)) ⟩♯)
 ```
 
 <!--en-->
@@ -1935,7 +1935,7 @@ The propositional constructors need no decoding of environments. Falsity comes f
 
 ```agda
   impBridge a b env y₁ y₂ qa qb = extension-path (a ⇒̇ b)
-    (λ z → (z ∷ env) ⊨ (var i0 ∈̇ var (suc y₁)) ⇒̇ (var i0 ∈̇ var (suc y₂)))
+    (λ z → (z ∷ env) ⊨̃ (var i0 ∈̇ var (suc y₁)) ⇒̇ (var i0 ∈̇ var (suc y₂)))
     (λ z i → (z .fst ∈ sym qa i) ⇒̃ (z .fst ∈ sym qb i))
 ```
 
@@ -2057,7 +2057,7 @@ For the inward half, a member `z`{.Agda} of the environment set is again the gra
     child : ∀ {n k} (a : Formula Ab (suc n)) (ρ : Vec DB.SM n) (x : DB.SM)
       (γ : Vec S k) (zi y₁i : Fin k) → (lookup zi γ) .fst ≡ Semantic.graph W ρ
       → (lookup y₁i γ) .fst ≡ (SatW a) .fst
-      → ((Semantic.intoL W x ∷ γ) ⊨ ∃̇∈ (var (suc y₁i)) (consAtL i0 i1 (sh 2 zi)))
+      → ((Semantic.intoL W x ∷ γ) ⊨̃ ∃̇∈ (var (suc y₁i)) (consAtL i0 i1 (sh 2 zi)))
         ≡ Meaning a (x ∷ ρ)
 ```
 
@@ -2083,7 +2083,7 @@ The outward direction starts from the coded statement.
 <!--/-->
 
 ```agda
-      out : ⟨ (Semantic.intoL W x ∷ γ) ⊨ ∃̇∈ (var (suc y₁i)) (consAtL i0 i1 (sh 2 zi)) ⟩♯
+      out : ⟨ (Semantic.intoL W x ∷ γ) ⊨̃ ∃̇∈ (var (suc y₁i)) (consAtL i0 i1 (sh 2 zi)) ⟩♯
           → ⟨ Meaning a (x ∷ ρ) ⟩♯
 ```
 
@@ -2112,7 +2112,7 @@ The inward direction starts from the meaning.
 
 ```agda
       inn : ⟨ Meaning a (x ∷ ρ) ⟩♯
-          → ⟨ (Semantic.intoL W x ∷ γ) ⊨ ∃̇∈ (var (suc y₁i)) (consAtL i0 i1 (sh 2 zi)) ⟩♯
+          → ⟨ (Semantic.intoL W x ∷ γ) ⊨̃ ∃̇∈ (var (suc y₁i)) (consAtL i0 i1 (sh 2 zi)) ⟩♯
 ```
 
 <!--en-->
@@ -2171,7 +2171,7 @@ The reader `Semantic.consAtL-in`{.Agda} shows that the same environment is the e
 ```agda
   exBridge : ∀ {n} (a : Formula Ab (suc n)) {k : ℕ} (γ : Vec S k) (wi y₁i : Fin k)
            → (lookup wi γ) .fst ≡ Wv → (lookup y₁i γ) .fst ≡ (SatW a) .fst
-           → ExtFact ((SatW (∃̇ a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ γ) ⊨ quEx wi y₁i ⟩♯)
+           → ExtFact ((SatW (∃̇ a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ γ) ⊨̃ quEx wi y₁i ⟩♯)
 ```
 
 <!--en-->
@@ -2183,7 +2183,7 @@ The reader `Semantic.consAtL-in`{.Agda} shows that the same environment is the e
 <!--/-->
 
 ```agda
-  exBridge a γ wi y₁i qw qa = direct-extension (∃̇ a) (λ z → (z ∷ γ) ⊨ quEx wi y₁i)
+  exBridge a γ wi y₁i qw qa = direct-extension (∃̇ a) (λ z → (z ∷ γ) ⊨̃ quEx wi y₁i)
 ```
 
 <!--en-->
@@ -2225,7 +2225,7 @@ Conversely, an element of the set at `wi`{.Agda} with a coded extension gives th
 ```agda
   allBridge : ∀ {n} (a : Formula Ab (suc n)) {k : ℕ} (γ : Vec S k) (wi y₁i : Fin k)
             → (lookup wi γ) .fst ≡ Wv → (lookup y₁i γ) .fst ≡ (SatW a) .fst
-            → ExtFact ((SatW (∀̇ a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ γ) ⊨ quAll wi y₁i ⟩♯)
+            → ExtFact ((SatW (∀̇ a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ γ) ⊨̃ quAll wi y₁i ⟩♯)
 ```
 
 <!--en-->
@@ -2237,7 +2237,7 @@ Conversely, an element of the set at `wi`{.Agda} with a coded extension gives th
 <!--/-->
 
 ```agda
-  allBridge a γ wi y₁i qw qa = direct-extension (∀̇ a) (λ z → (z ∷ γ) ⊨ quAll wi y₁i)
+  allBridge a γ wi y₁i qw qa = direct-extension (∀̇ a) (λ z → (z ∷ γ) ⊨̃ quAll wi y₁i)
 ```
 
 <!--en-->
@@ -2444,7 +2444,7 @@ The module `BqBridge`{.Agda} fixes a term `t`{.Agda}, a formula `a`{.Agda} with 
 
 ```agda
     private
-      tmOut : (z v : S) → ⟨ (v ∷ z ∷ Γ) ⊨ tmIs (suc (suc ti)) i1 i0 (suc (suc N0i)) (suc (suc N1i)) ⟩♯
+      tmOut : (z v : S) → ⟨ (v ∷ z ∷ Γ) ⊨̃ tmIs (suc (suc ti)) i1 i0 (suc (suc N0i)) (suc (suc N1i)) ⟩♯
             → TmIsV (ct t) (z .fst) (v .fst)
       tmOut z v h = subst (λ u → TmIsV u (z .fst) (v .fst)) qt
         (tmIs-out (suc (suc ti)) i1 i0 (suc (suc N0i)) (suc (suc N1i)) (v ∷ z ∷ Γ) q0 q1 h)
@@ -2460,7 +2460,7 @@ The module `BqBridge`{.Agda} fixes a term `t`{.Agda}, a formula `a`{.Agda} with 
 
 ```agda
       tmIn' : (z v : S) → TmIsV (ct t) (z .fst) (v .fst)
-            → ⟨ (v ∷ z ∷ Γ) ⊨ tmIs (suc (suc ti)) i1 i0 (suc (suc N0i)) (suc (suc N1i)) ⟩♯
+            → ⟨ (v ∷ z ∷ Γ) ⊨̃ tmIs (suc (suc ti)) i1 i0 (suc (suc N0i)) (suc (suc N1i)) ⟩♯
       tmIn' z v h = tmIs-in (suc (suc ti)) i1 i0 (suc (suc N0i)) (suc (suc N1i)) (v ∷ z ∷ Γ) q0 q1
         (subst (λ u → TmIsV u (z .fst) (v .fst)) (sym qt) h)
 ```
@@ -2517,7 +2517,7 @@ The module `BqBridge`{.Agda} fixes a term `t`{.Agda}, a formula `a`{.Agda} with 
 ```agda
       bound-read : (ρ : Vec DB.SM n) (z : S) → z .fst ≡ Semantic.graph W ρ
                  → ⟨ (bound ρ ∷ z ∷ Γ)
-                     ⊨ tmIs (suc (suc ti)) i1 i0
+                     ⊨̃ tmIs (suc (suc ti)) i1 i0
                          (suc (suc N0i)) (suc (suc N1i)) ⟩♯
       bound-read ρ z qz = tmIn' z (bound ρ) (bound-term ρ z qz)
 ```
@@ -2531,7 +2531,7 @@ The module `BqBridge`{.Agda} fixes a term `t`{.Agda}, a formula `a`{.Agda} with 
 <!--/-->
 
 ```agda
-    allInBridge : ExtFact ((SatW (∀̇∈ t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ Γ) ⊨ bqAll wi ti y₁i N0i N1i ⟩♯)
+    allInBridge : ExtFact ((SatW (∀̇∈ t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ Γ) ⊨̃ bqAll wi ti y₁i N0i N1i ⟩♯)
 ```
 
 <!--en-->
@@ -2543,7 +2543,7 @@ The module `BqBridge`{.Agda} fixes a term `t`{.Agda}, a formula `a`{.Agda} with 
 <!--/-->
 
 ```agda
-    allInBridge = direct-extension (∀̇∈ t a) (λ z → (z ∷ Γ) ⊨ bqAll wi ti y₁i N0i N1i)
+    allInBridge = direct-extension (∀̇∈ t a) (λ z → (z ∷ Γ) ⊨̃ bqAll wi ti y₁i N0i N1i)
 ```
 
 <!--en-->
@@ -2586,7 +2586,7 @@ Backward: given the coded statement and an inner element `x`{.Agda} in the value
 <!--/-->
 
 ```agda
-    exInBridge : ExtFact ((SatW (∃̇∈ t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ Γ) ⊨ bqEx wi ti y₁i N0i N1i ⟩♯)
+    exInBridge : ExtFact ((SatW (∃̇∈ t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ Γ) ⊨̃ bqEx wi ti y₁i N0i N1i ⟩♯)
 ```
 
 <!--en-->
@@ -2598,7 +2598,7 @@ Backward: given the coded statement and an inner element `x`{.Agda} in the value
 <!--/-->
 
 ```agda
-    exInBridge = direct-extension (∃̇∈ t a) (λ z → (z ∷ Γ) ⊨ bqEx wi ti y₁i N0i N1i)
+    exInBridge = direct-extension (∃̇∈ t a) (λ z → (z ∷ Γ) ⊨̃ bqEx wi ti y₁i N0i N1i)
 ```
 
 <!--en-->
@@ -2704,8 +2704,8 @@ The module `AtomBridge`{.Agda} proves the atomic bridge once for membership and 
     (opA : ∀ {j} → Term Ab j → Term Ab j → Formula Ab j)
     (R : V♯ → V♯ → Type (ℓ-suc ℓ))
     (rel : Formula S (3 + k))
-    (agree : (z v x : S) → (⟨ (x ∷ v ∷ z ∷ Γ) ⊨ rel ⟩♯ → R (v .fst) (x .fst))
-                           × (R (v .fst) (x .fst) → ⟨ (x ∷ v ∷ z ∷ Γ) ⊨ rel ⟩♯))
+    (agree : (z v x : S) → (⟨ (x ∷ v ∷ z ∷ Γ) ⊨̃ rel ⟩♯ → R (v .fst) (x .fst))
+                           × (R (v .fst) (x .fst) → ⟨ (x ∷ v ∷ z ∷ Γ) ⊨̃ rel ⟩♯))
     (cnd-out : (ρ : Vec DB.SM n) → ⟨ Meaning (opA t u) ρ ⟩♯ → R ((value t ρ) .fst) ((value u ρ) .fst))
     (cnd-in : (ρ : Vec DB.SM n) → R ((value t ρ) .fst) ((value u ρ) .fst) → ⟨ Meaning (opA t u) ρ ⟩♯) where
 ```
@@ -2735,7 +2735,7 @@ The helper `tOut`{.Agda} reads the term clause of `t`{.Agda} in this environment
 <!--/-->
 
 ```agda
-      tOut : (z v x : S) → ⟨ δ3 z v x ⊨ tmIs (suc (suc (suc ti))) i2 i1 (sh 3 N0i) (sh 3 N1i) ⟩♯ → TmIsV (ct t) (z .fst) (v .fst)
+      tOut : (z v x : S) → ⟨ δ3 z v x ⊨̃ tmIs (suc (suc (suc ti))) i2 i1 (sh 3 N0i) (sh 3 N1i) ⟩♯ → TmIsV (ct t) (z .fst) (v .fst)
       tOut z v x h = subst (λ w → TmIsV w (z .fst) (v .fst)) qt
         (tmIs-out (suc (suc (suc ti))) i2 i1 (sh 3 N0i) (sh 3 N1i) (δ3 z v x) q0 q1 h)
 ```
@@ -2749,7 +2749,7 @@ The helper `uOut`{.Agda} does the same for the term `u`{.Agda}, with `qu`{.Agda}
 <!--/-->
 
 ```agda
-      uOut : (z v x : S) → ⟨ δ3 z v x ⊨ tmIs (suc (suc (suc ui))) i2 i0 (sh 3 N0i) (sh 3 N1i) ⟩♯ → TmIsV (ct u) (z .fst) (x .fst)
+      uOut : (z v x : S) → ⟨ δ3 z v x ⊨̃ tmIs (suc (suc (suc ui))) i2 i0 (sh 3 N0i) (sh 3 N1i) ⟩♯ → TmIsV (ct u) (z .fst) (x .fst)
       uOut z v x h = subst (λ w → TmIsV w (z .fst) (x .fst)) qu
         (tmIs-out (suc (suc (suc ui))) i2 i0 (sh 3 N0i) (sh 3 N1i) (δ3 z v x) q0 q1 h)
 ```
@@ -2763,7 +2763,7 @@ The helpers `tIn`{.Agda} and `uIn`{.Agda} are the converses. Each uses `qt`{.Agd
 <!--/-->
 
 ```agda
-      tIn : (z v x : S) → TmIsV (ct t) (z .fst) (v .fst) → ⟨ δ3 z v x ⊨ tmIs (suc (suc (suc ti))) i2 i1 (sh 3 N0i) (sh 3 N1i) ⟩♯
+      tIn : (z v x : S) → TmIsV (ct t) (z .fst) (v .fst) → ⟨ δ3 z v x ⊨̃ tmIs (suc (suc (suc ti))) i2 i1 (sh 3 N0i) (sh 3 N1i) ⟩♯
       tIn z v x h = tmIs-in (suc (suc (suc ti))) i2 i1 (sh 3 N0i) (sh 3 N1i) (δ3 z v x) q0 q1
         (subst (λ w → TmIsV w (z .fst) (v .fst)) (sym qt) h)
 ```
@@ -2777,7 +2777,7 @@ And `uIn`{.Agda} for the second term.
 <!--/-->
 
 ```agda
-      uIn : (z v x : S) → TmIsV (ct u) (z .fst) (x .fst) → ⟨ δ3 z v x ⊨ tmIs (suc (suc (suc ui))) i2 i0 (sh 3 N0i) (sh 3 N1i) ⟩♯
+      uIn : (z v x : S) → TmIsV (ct u) (z .fst) (x .fst) → ⟨ δ3 z v x ⊨̃ tmIs (suc (suc (suc ui))) i2 i0 (sh 3 N0i) (sh 3 N1i) ⟩♯
       uIn z v x h = tmIs-in (suc (suc (suc ui))) i2 i0 (sh 3 N0i) (sh 3 N1i) (δ3 z v x) q0 q1
         (subst (λ w → TmIsV w (z .fst) (x .fst)) (sym qu) h)
 ```
@@ -2791,7 +2791,7 @@ And `uIn`{.Agda} for the second term.
 <!--/-->
 
 ```agda
-    atomBridge : ExtFact ((SatW (opA t u)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ Γ) ⊨ atomEx wi ti ui N0i N1i rel ⟩♯)
+    atomBridge : ExtFact ((SatW (opA t u)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ Γ) ⊨̃ atomEx wi ti ui N0i N1i rel ⟩♯)
 ```
 
 <!--en-->
@@ -2803,7 +2803,7 @@ And `uIn`{.Agda} for the second term.
 <!--/-->
 
 ```agda
-    atomBridge = direct-extension (opA t u) (λ z → (z ∷ Γ) ⊨ atomEx wi ti ui N0i N1i rel) out inn
+    atomBridge = direct-extension (opA t u) (λ z → (z ∷ Γ) ⊨̃ atomEx wi ti ui N0i N1i rel) out inn
       where
 ```
 
@@ -2817,7 +2817,7 @@ The outward map starts from the meaning of the atom.
 
 ```agda
       out : (ρ : Vec DB.SM n) (z : S) → z .fst ≡ Semantic.graph W ρ → ⟨ Meaning (opA t u) ρ ⟩♯
-          → ⟨ (z ∷ Γ) ⊨ atomEx wi ti ui N0i N1i rel ⟩♯
+          → ⟨ (z ∷ Γ) ⊨̃ atomEx wi ti ui N0i N1i rel ⟩♯
 ```
 
 <!--en-->
@@ -2861,7 +2861,7 @@ The inward map starts from the coded statement.
 
 ```agda
       inn : (ρ : Vec DB.SM n) (z : S) → z .fst ≡ Semantic.graph W ρ
-          → ⟨ (z ∷ Γ) ⊨ atomEx wi ti ui N0i N1i rel ⟩♯ → ⟨ Meaning (opA t u) ρ ⟩♯
+          → ⟨ (z ∷ Γ) ⊨̃ atomEx wi ti ui N0i N1i rel ⟩♯ → ⟨ Meaning (opA t u) ρ ⟩♯
 ```
 
 <!--en-->

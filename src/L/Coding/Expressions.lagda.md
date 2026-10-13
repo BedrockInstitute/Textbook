@@ -32,10 +32,10 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_; ⟦_⟧ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_; ⟦_⟧̃ )
 open import FOL.Manipulation.ConstantBounding using ( BoundedFo )
 open import L.Absoluteness {ℓ} Ω♯r using ( InL; liftFo; transferFo )
 open import L.Coding.Environment {ℓ} Ω♯r
@@ -68,19 +68,19 @@ The formulas speak of membership in the hierarchy, whose underlying type is writ
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Formulas are read over the carrier `S`{.Agda} of the constructible universe, whose elements are sets with a certificate of constructibility. The satisfaction relation `_⊨_`{.Agda} of the restricted structure comes from `L.Constructible`{.Agda}, which instantiates the absoluteness machinery once at the hierarchy `𝒮ᵥ`{.Agda} and the class `isL`{.Agda}. That chapter also provides the interpretation `⟦ t ⟧ γ`{.Agda} of a term `t`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}.
+Formulas are read over the carrier `S`{.Agda} of the constructible universe, whose elements are sets with a certificate of constructibility. The satisfaction relation `_⊨̃_`{.Agda} of the restricted structure comes from `L.Constructible`{.Agda}, which instantiates the absoluteness machinery once at the hierarchy `𝒮̃ᵥ`{.Agda} and the class `isL`{.Agda}. That chapter also provides the interpretation `⟦ t ⟧̃ γ`{.Agda} of a term `t`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}.
 <!--zh-->
-公式在可构造宇宙的载体 `S`{.Agda} 上读出，其元素是带有可构造性证书的集合。限制结构的满足关系 `_⊨_`{.Agda} 来自 `L.Constructible`{.Agda}，那一章把绝对性的一般设施在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 与类 `isL`{.Agda} 上实例化一次。那一章还提供项 `t`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的解释 `⟦ t ⟧ γ`{.Agda}。
+公式在可构造宇宙的载体 `S`{.Agda} 上读出，其元素是带有可构造性证书的集合。限制结构的满足关系 `_⊨̃_`{.Agda} 来自 `L.Constructible`{.Agda}，那一章把绝对性的一般设施在[层级]{.term-ref #hierarchy} `𝒮̃ᵥ`{.Agda} 与类 `isL`{.Agda} 上实例化一次。那一章还提供项 `t`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的解释 `⟦ t ⟧̃ γ`{.Agda}。
 <!--ja-->
-論理式は、構成可能宇宙の台 `S`{.Agda} の上で読まれる。その要素は構成可能性の証明書を伴う集合である。制限された構造の充足関係 `_⊨_`{.Agda} は `L.Constructible`{.Agda} から来る。その章は絶対性の一般的な仕組みを階層 `𝒮ᵥ`{.Agda} とクラス `isL`{.Agda} で一度だけ具体化する。その章はさらに、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での項 `t`{.Agda} の解釈 `⟦ t ⟧ γ`{.Agda} を与える。
+論理式は、構成可能宇宙の台 `S`{.Agda} の上で読まれる。その要素は構成可能性の証明書を伴う集合である。制限された構造の充足関係 `_⊨̃_`{.Agda} は `L.Constructible`{.Agda} から来る。その章は絶対性の一般的な仕組みを階層 `𝒮̃ᵥ`{.Agda} とクラス `isL`{.Agda} で一度だけ具体化する。その章はさらに、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での項 `t`{.Agda} の解釈 `⟦ t ⟧̃ γ`{.Agda} を与える。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->
@@ -404,7 +404,7 @@ A pair carries the mathematical content. Three bounded existential quantifiers b
 
 ```agda
   out : ∀ {n m} (e : Expr n) (ρ : Fin n → Fin m) (q : Fin m) (γ : Vec S m)
-       → ⟨ γ ⊨ read e ρ q ⟩♯ → (lookup q γ) .fst ≡ value e (λ i → (lookup (ρ i) γ) .fst)
+       → ⟨ γ ⊨̃ read e ρ q ⟩♯ → (lookup q γ) .fst ≡ value e (λ i → (lookup (ρ i) γ) .fst)
 ```
 
 <!--en-->
@@ -513,7 +513,7 @@ The remaining arguments close the three eliminations: the proofs `t₂ .snd .snd
 
 ```agda
   into : ∀ {n m} (e : Expr n) (ρ : Fin n → Fin m) (q : Fin m) (γ : Vec S m)
-        → (lookup q γ) .fst ≡ value e (λ i → (lookup (ρ i) γ) .fst) → ⟨ γ ⊨ read e ρ q ⟩♯
+        → (lookup q γ) .fst ≡ value e (λ i → (lookup (ρ i) γ) .fst) → ⟨ γ ⊨̃ read e ρ q ⟩♯
 ```
 
 <!--en-->
@@ -660,7 +660,7 @@ The set `s`{.Agda} is the first component of `c`{.Agda}, and `δ`{.Agda} is the 
 
 ```agda
   adequate : ∀ {n m} (e : Expr n) (ρ : Fin n → Fin m) (q : Fin m) (γ : Vec S m)
-            → (γ ⊨ read e ρ q) ≡ PairIs ((lookup q γ) .fst) (value e (λ i → (lookup (ρ i) γ) .fst))
+            → (γ ⊨̃ read e ρ q) ≡ PairIs ((lookup q γ) .fst) (value e (λ i → (lookup (ρ i) γ) .fst))
   adequate e ρ q γ = Ω♯⁺≡ (out e ρ q γ) (into e ρ q γ)
 ```
 
@@ -687,9 +687,9 @@ The set `s`{.Agda} is the first component of `c`{.Agda}, and `δ`{.Agda} is the 
 
 ```agda
   member-out : ∀ {n} (e : Expr n) (C : Term S n) (γ : Vec S n)
-              → ⟨ γ ⊨ member e C ⟩♯ → value e (λ i → (lookup i γ) .fst) ∈ᵗ (⟦ C ⟧ γ) .fst
-  member-out e C γ = recΩ (value e (λ i → (lookup i γ) .fst) ∈ (⟦ C ⟧ γ) .fst)
-    (λ t → subst (_∈ᵗ (⟦ C ⟧ γ) .fst) (out e suc zero (t .fst ∷ γ) (t .snd .snd)) (t .snd .fst))
+              → ⟨ γ ⊨̃ member e C ⟩♯ → value e (λ i → (lookup i γ) .fst) ∈ᵗ (⟦ C ⟧̃ γ) .fst
+  member-out e C γ = recΩ (value e (λ i → (lookup i γ) .fst) ∈ (⟦ C ⟧̃ γ) .fst)
+    (λ t → subst (_∈ᵗ (⟦ C ⟧̃ γ) .fst) (out e suc zero (t .fst ∷ γ) (t .snd .snd)) (t .snd .fst))
 ```
 
 <!--en-->
@@ -702,7 +702,7 @@ The set `s`{.Agda} is the first component of `c`{.Agda}, and `δ`{.Agda} is the 
 
 ```agda
   member-in : ∀ {n} (e : Expr n) (C : Term S n) (γ : Vec S n)
-             → value e (λ i → (lookup i γ) .fst) ∈ᵗ (⟦ C ⟧ γ) .fst → ⟨ γ ⊨ member e C ⟩♯
+             → value e (λ i → (lookup i γ) .fst) ∈ᵗ (⟦ C ⟧̃ γ) .fst → ⟨ γ ⊨̃ member e C ⟩♯
   member-in e C γ h = ∣ x , h , into e suc zero (x ∷ γ) refl ∣♯
     where
 ```
@@ -717,7 +717,7 @@ The value becomes an element of the model because it belongs to the interpretati
 
 ```agda
     x : S
-    x = value e (λ i → (lookup i γ) .fst) , isL-trans h ((⟦ C ⟧ γ) .snd)
+    x = value e (λ i → (lookup i γ) .fst) , isL-trans h ((⟦ C ⟧̃ γ) .snd)
 ```
 
 </div>
@@ -759,7 +759,7 @@ tagAtL s k x = PairExpression.read
 
 ```agda
 tagAtL-adequate : ∀ {n} (s : Fin n) (k : ℕ) (x : Fin n) (γ : Vec S n)
-  → (γ ⊨ tagAtL s k x)
+  → (γ ⊨̃ tagAtL s k x)
   ≡ PairIs ((lookup s γ) .fst) (pr (# k) ((lookup x γ) .fst))
 ```
 
@@ -821,8 +821,8 @@ module _ {n : ℕ} (y : Fin n) (φ : Formula S (suc n)) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  extAt-out : ⟨ γ ⊨ extAt y φ ⟩♯ → (z : S)
-            → z .fst ∈ᵗ (lookup y γ) .fst → ⟨ (z ∷ γ) ⊨ φ ⟩♯
+  extAt-out : ⟨ γ ⊨̃ extAt y φ ⟩♯ → (z : S)
+            → z .fst ∈ᵗ (lookup y γ) .fst → ⟨ (z ∷ γ) ⊨̃ φ ⟩♯
   extAt-out h = h .fst
 ```
 
@@ -835,8 +835,8 @@ module _ {n : ℕ} (y : Fin n) (φ : Formula S (suc n)) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  extAt-in : ⟨ γ ⊨ extAt y φ ⟩♯ → (z : S)
-           → ⟨ (z ∷ γ) ⊨ φ ⟩♯ → z .fst ∈ᵗ (lookup y γ) .fst
+  extAt-in : ⟨ γ ⊨̃ extAt y φ ⟩♯ → (z : S)
+           → ⟨ (z ∷ γ) ⊨̃ φ ⟩♯ → z .fst ∈ᵗ (lookup y γ) .fst
   extAt-in h = h .snd
 ```
 
@@ -849,9 +849,9 @@ module _ {n : ℕ} (y : Fin n) (φ : Formula S (suc n)) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  extAt-in-both : ((z : S) → z .fst ∈ᵗ (lookup y γ) .fst → ⟨ (z ∷ γ) ⊨ φ ⟩♯)
-                → ((z : S) → ⟨ (z ∷ γ) ⊨ φ ⟩♯ → z .fst ∈ᵗ (lookup y γ) .fst)
-                → ⟨ γ ⊨ extAt y φ ⟩♯
+  extAt-in-both : ((z : S) → z .fst ∈ᵗ (lookup y γ) .fst → ⟨ (z ∷ γ) ⊨̃ φ ⟩♯)
+                → ((z : S) → ⟨ (z ∷ γ) ⊨̃ φ ⟩♯ → z .fst ∈ᵗ (lookup y γ) .fst)
+                → ⟨ γ ⊨̃ extAt y φ ⟩♯
   extAt-in-both f g = f , g
 ```
 
@@ -896,7 +896,7 @@ arityTagPairAtL c ar k a b = PairExpression.read
 
 ```agda
 arityTagPairAtL-adequate : ∀ {n} (c ar : Fin n) (k : ℕ) (a b : Fin n) (γ : Vec S n)
-  → (γ ⊨ arityTagPairAtL c ar k a b)
+  → (γ ⊨̃ arityTagPairAtL c ar k a b)
   ≡ PairIs ((lookup c γ) .fst)
       (pr ((lookup ar γ) .fst)
         (pr (# k) (pr ((lookup a γ) .fst) ((lookup b γ) .fst))))
@@ -942,7 +942,7 @@ arityTagAtL c ar k a = PairExpression.read
 
 ```agda
 arityTagAtL-adequate : ∀ {n} (c ar : Fin n) (k : ℕ) (a : Fin n) (γ : Vec S n)
-  → (γ ⊨ arityTagAtL c ar k a)
+  → (γ ⊨̃ arityTagAtL c ar k a)
   ≡ PairIs ((lookup c γ) .fst)
       (pr ((lookup ar γ) .fst) (pr (# k) ((lookup a γ) .fst)))
 ```
@@ -1021,7 +1021,7 @@ sucAtL i j = liftFo (sucAt i j) _
 
 ```agda
 sucAtL-adequate : ∀ {n} (i j : Fin n) (γ : Vec S n)
-  → (γ ⊨ sucAtL i j) ≡ PairIs ((lookup j γ) .fst) (sucV ((lookup i γ) .fst))
+  → (γ ⊨̃ sucAtL i j) ≡ PairIs ((lookup j γ) .fst) (sucV ((lookup i γ) .fst))
 ```
 
 <!--en-->
@@ -1226,7 +1226,7 @@ consAtL e' m e = liftFo (consAt e' m e) (bddCons e' m e)
 consAtL-adequate : ∀ {n} (e' m e : Fin n) (γ : Vec S n)
   {k : ℕ} (g : Fin k → V♯)
   → (lookup e γ) .fst ≡ env g
-  → (γ ⊨ consAtL e' m e)
+  → (γ ⊨̃ consAtL e' m e)
   ≡ PairIs ((lookup e' γ) .fst) (env (cons ((lookup m γ) .fst) g))
 ```
 

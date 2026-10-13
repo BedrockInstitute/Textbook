@@ -955,6 +955,54 @@ Conversely every stable proposition is null (`stable→null`{.Agda}), so `Ω♯ 
 ```
 
 <!--en-->
+The reflection gives the two connectives in which the stable reading differs from the sheaf reading: disjunction and existence. The book marks these notions, and only these, on the symbol. A tilde marks the strong form, the sheafified one that `Connectives`{.Agda} provides with `_∨̃_`{.Agda} and `∃̃[]-syntax`{.Agda}; a bar marks the weak form, the double negation `¬¬♯`{.Agda}. Conjunction, implication, negation and universal quantification are the same functions in both readings, so they keep the single names `_∧̃_`{.Agda}, `_⇒̃_`{.Agda}, `¬̃_`{.Agda} and `∀̃[]-syntax`{.Agda} of `Connectives`{.Agda}. The notions that later chapters build from disjunction and existence carry the same marks.
+
+**Construction** (`_∨̄_`{.Agda}) Disjunction in the stable reading is the reflection of the sum of the two underlying types. It and the existence below take the precedences of their sheaf counterparts.
+<!--zh-->
+反射给出稳定读法与层读法不同的两个联结词：析取与存在。本书只在这两个概念的符号上加标记。波浪号表示强形式，即 `Connectives`{.Agda} 用 `_∨̃_`{.Agda} 与 `∃̃[]-syntax`{.Agda} 提供的层化形式；横线表示弱形式，即双重否定 `¬¬♯`{.Agda}。合取、蕴涵、否定与全称量化在两种读法中是同一个函数，所以保留 `Connectives`{.Agda} 中唯一的名字 `_∧̃_`{.Agda}、`_⇒̃_`{.Agda}、`¬̃_`{.Agda} 与 `∀̃[]-syntax`{.Agda}。后面各章由析取与存在构成的概念也沿用同样的标记。
+
+**构造** (`_∨̄_`{.Agda}) 稳定读法中的析取是两个底层类型之和的反射。它与下面的存在取与层读法中对应者相同的优先级。
+<!--ja-->
+反射は、安定な読み方が層の読み方と異なる二つの結合子、すなわち選言と存在を与える。本書はこれらの概念にだけ、記号の上の印をつける。波線は強い形、すなわち `Connectives`{.Agda} が `_∨̃_`{.Agda} と `∃̃[]-syntax`{.Agda} で与える層化された形を表し、横線は弱い形、すなわち二重否定 `¬¬♯`{.Agda} を表す。連言、含意、否定、全称量化は二つの読み方で同じ関数なので、`Connectives`{.Agda} の一つの名前 `_∧̃_`{.Agda}、`_⇒̃_`{.Agda}、`¬̃_`{.Agda}、`∀̃[]-syntax`{.Agda} をそのまま使う。後の章が選言と存在から作る概念も、同じ印を受け継ぐ。
+
+**構成** (`_∨̄_`{.Agda}) 安定な読み方の選言は、二つの基礎型の直和型の反射である。これと次の存在は、層の読み方で対応するものと同じ優先順位をとる。
+<!--/-->
+
+```agda
+infixr 12 _∨̄_
+infix  2 ∃̄[]-syntax ∃̄[∶]-syntax
+_∨̄_ : ∀ {ℓ} → Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
+A ∨̄ B = ¬¬♯ (⟨ A ⟩♯ ⊎ ⟨ B ⟩♯)
+```
+
+<!--en-->
+**Construction** (`∃̄[]-syntax`{.Agda}) Existence in the stable reading is the reflection of the dependent pair type. As in `Connectives`{.Agda}, `∃̄[∶]-syntax`{.Agda} is the same function under another name, for the notation that states the type.
+<!--zh-->
+**构造** (`∃̄[]-syntax`{.Agda}) 稳定读法中的存在是依值对类型的反射。与 `Connectives`{.Agda} 中一样，`∃̄[∶]-syntax`{.Agda} 是换了名字的同一个函数，用于写明类型的记法。
+<!--ja-->
+**構成** (`∃̄[]-syntax`{.Agda}) 安定な読み方の存在は、依存対型の反射である。`Connectives`{.Agda} と同じく、`∃̄[∶]-syntax`{.Agda} は型を明示する記法のための、名前を変えた同じ関数である。
+<!--/-->
+
+```agda
+∃̄[]-syntax ∃̄[∶]-syntax : ∀ {ℓ} {X : Type ℓ} → (X → Ω♯ ℓ) → Ω♯ ℓ
+∃̄[]-syntax {X = X} F = ¬¬♯ (Σ[ x ∶ X ] ⟨ F x ⟩♯)
+∃̄[∶]-syntax = ∃̄[]-syntax
+```
+
+<!--en-->
+The syntax declarations attach the notations `∃̄[ x ] P`{.Agda} and `∃̄[ x ∶ X ] P`{.Agda}, as `Connectives`{.Agda} does for the sheaf existential.
+<!--zh-->
+syntax 声明附加记法 `∃̄[ x ] P`{.Agda} 与 `∃̄[ x ∶ X ] P`{.Agda}，与 `Connectives`{.Agda} 对层化存在量化的处理相同。
+<!--ja-->
+syntax 宣言が記法 `∃̄[ x ] P`{.Agda} と `∃̄[ x ∶ X ] P`{.Agda} を与える。`Connectives`{.Agda} が層化存在量化について行うのと同じである。
+<!--/-->
+
+```agda
+syntax ∃̄[]-syntax (λ x → P) = ∃̄[ x ] P
+syntax ∃̄[∶]-syntax {X = X} (λ x → P) = ∃̄[ x ∶ X ] P
+```
+
+<!--en-->
 **Lemma** (`¬¬♯-stable`{.Agda}) On a small truth value the reflection changes nothing: reflecting the underlying type of `Q`{.Agda} gives `Q`{.Agda} back. A proof `q`{.Agda} of `Q`{.Agda} refutes every refutation of the truncation, through `∣ q ∣₁`{.Agda}. Conversely `Q`{.Agda} is stable (`null→stable`{.Agda}), and a refutation of `Q`{.Agda}, extended to the truncation by `rec₁`{.Agda}, is excluded by the double negation.
 <!--zh-->
 **引理** (`¬¬♯-stable`{.Agda}) 在小真值上，反射什么也不改变：反射 `Q`{.Agda} 的底层类型，得到的仍是 `Q`{.Agda}。`Q`{.Agda} 的证明 `q`{.Agda} 经由 `∣ q ∣₁`{.Agda} 反驳截断的每个反驳。反过来，`Q`{.Agda} 是稳定的 (`null→stable`{.Agda})，而 `Q`{.Agda} 的反驳经 `rec₁`{.Agda} 延拓到截断上之后，被双重否定排除。
@@ -1023,7 +1071,7 @@ Negation in the stable reading is `¬̃_`{.Agda} of `Connectives`{.Agda} with bo
 <!--/-->
 
 ```agda
-  classical : (Q : Ω♯ (ℓ-suc ℓ)) → ⟨ ¬¬♯ (⟨ Q ⟩♯ ⊎ ⟨ ¬̃ Q ⟩♯) ⟩♯
+  classical : (Q : Ω♯ (ℓ-suc ℓ)) → ⟨ Q ∨̄ ¬̃ Q ⟩♯
   classical Q = invEq (¬¬♯≃∥∥♯ (⟨ Q ⟩♯ ⊎ ⟨ ¬̃ Q ⟩♯)) (excluded-middle₀ Q)
 ```
 
@@ -1141,7 +1189,7 @@ module _ {ℓ : Level} where
 ```agda
   Extraction : Type (ℓ-suc ℓ) → Type (ℓ-suc (ℓ-suc ℓ))
   Extraction X = (φ : X → Ω♯ (ℓ-suc ℓ)) → Unique φ
-               → ⟨ ¬¬♯ (Σ[ y ∶ X ] ⟨ φ y ⟩♯) ⟩♯ → Σ[ y ∶ X ] ⟨ φ y ⟩♯
+               → ⟨ ∃̄[ y ∶ X ] φ y ⟩♯ → Σ[ y ∶ X ] ⟨ φ y ⟩♯
 ```
 
 <!--en-->
@@ -1281,7 +1329,7 @@ A solution exists in the stable reading. Under a proof `p`{.Agda}, the member `h
 
 ```agda
     exists : (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → (h : ⟨ P ⟩ → X)
-           → ⟨ ¬¬♯ (Σ[ y ∶ X ] ⟨ φ P h y ⟩♯) ⟩♯
+           → ⟨ ∃̄[ y ∶ X ] φ P h y ⟩♯
     exists P d h k = d λ p → k ∣ h p , (λ p' → cong h (⟨ P ⟩isProp p' p)) ∣₁
 ```
 

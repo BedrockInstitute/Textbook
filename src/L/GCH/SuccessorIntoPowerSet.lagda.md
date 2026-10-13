@@ -44,13 +44,13 @@ import V.Description
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_; ∃̇∈ )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; trunc; sep; foundationV )
 open import V.Presentation {ℓ} Ω♯r using ( extract⟪⟫ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; isTransV; nullIsTransV; isTransVₚ; mem-ord )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isSheafL; L≡; _⊨_; module Stable )
+  using ( 𝒮̃ʟ; isSheafL; L≡; _⊨̃_; 𝒮̄ʟ )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; SuccCardL )
 open import L.InjectionComposition {ℓ} ds Ω♯r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
@@ -65,42 +65,42 @@ open import L.GCH.OrderType {ℓ} ds Ω♯r using ( module Code )
 <!--en-->
 ## The model and its power set
 
-Formulas are read in the structure `𝒮ʟ`{.Agda} of the constructible universe. Its carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and its membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between the underlying sets is the type `_∈ᵗ_`{.Agda}, and the conjunction of truth values is `_∧̃_`{.Agda}.
+Formulas are read in the structure `𝒮̃ʟ`{.Agda} of the constructible universe. Its carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and its membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between the underlying sets is the type `_∈ᵗ_`{.Agda}, and the conjunction of truth values is `_∧̃_`{.Agda}.
 <!--zh-->
 ## 模型与它的幂集
 
-公式在可构造宇宙的结构 `𝒮ʟ`{.Agda} 中解释。它的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，它的成员关系 `_∈ˢ_`{.Agda} 以零化命题为真值。底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}，真值的合取是 `_∧̃_`{.Agda}。
+公式在可构造宇宙的结构 `𝒮̃ʟ`{.Agda} 中解释。它的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，它的成员关系 `_∈ˢ_`{.Agda} 以零化命题为真值。底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}，真值的合取是 `_∧̃_`{.Agda}。
 <!--ja-->
 ## モデルとその冪集合
 
-論理式は構成可能宇宙の構造 `𝒮ʟ`{.Agda} で解釈される。その台 `S`{.Agda} は `V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなり、その帰属 `_∈ˢ_`{.Agda} は零化命題を真理値とする。基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} であり、真理値の連言は `_∧̃_`{.Agda} である。
+論理式は構成可能宇宙の構造 `𝒮̃ʟ`{.Agda} で解釈される。その台 `S`{.Agda} は `V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなり、その帰属 `_∈ˢ_`{.Agda} は零化命題を真理値とする。基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} であり、真理値の連言は `_∧̃_`{.Agda} である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-The power set is an operation of a model of ZF on this structure. The chapter works relative to such a model: `ModelL.isZFModel`{.Agda} is the record of the ZF axioms for `Stable.𝒮ʟ`{.Agda}, the constructible structure in the stable reading in which the model theorems are stated, and in which each axiom of unique existence becomes an operation, and its specification is `℩-spec`{.Agda}. In particular the field `hasPower`{.Agda} provides the power set operation `𝒫`{.Agda}. Its memberships are the stable ones; the module `SV`{.Agda} passes between them and the membership type `_∈ᵗ_`{.Agda} used by the rest of the chapter.
+The power set is an operation of a model of ZF on this structure. The chapter works relative to such a model: `ModelL.isZFModel`{.Agda} is the record of the ZF axioms for `𝒮̄ʟ`{.Agda}, the constructible structure in the stable reading in which the model theorems are stated, and in which each axiom of unique existence becomes an operation, and its specification is `℩-spec`{.Agda}. In particular the field `hasPower`{.Agda} provides the power set operation `𝒫`{.Agda}. Its memberships are the stable ones; `∈←`{.Agda} and `∈→`{.Agda} of the stable reading pass between them and the membership type `_∈ᵗ_`{.Agda} used by the rest of the chapter.
 <!--zh-->
-幂集是这个结构上 ZF 模型的一个运算。本章相对于这样一个模型工作：`ModelL.isZFModel`{.Agda} 是 `Stable.𝒮ʟ`{.Agda} 上 ZF 公理的记录，`Stable.𝒮ʟ`{.Agda} 是稳定读法中的可构造结构，模型定理就在这种读法中陈述；其中每条唯一存在的公理都成为一个运算，规格由 `℩-spec`{.Agda} 给出。特别地，字段 `hasPower`{.Agda} 提供幂集运算 `𝒫`{.Agda}。它的成员关系是稳定的成员关系；模块 `SV`{.Agda} 在它们与本章其余部分所用的成员关系类型 `_∈ᵗ_`{.Agda} 之间往返。
+幂集是这个结构上 ZF 模型的一个运算。本章相对于这样一个模型工作：`ModelL.isZFModel`{.Agda} 是 `𝒮̄ʟ`{.Agda} 上 ZF 公理的记录，`𝒮̄ʟ`{.Agda} 是稳定读法中的可构造结构，模型定理就在这种读法中陈述；其中每条唯一存在的公理都成为一个运算，规格由 `℩-spec`{.Agda} 给出。特别地，字段 `hasPower`{.Agda} 提供幂集运算 `𝒫`{.Agda}。它的成员关系是稳定的成员关系；稳定读法的 `∈←`{.Agda} 与 `∈→`{.Agda} 在它们与本章其余部分所用的成员关系类型 `_∈ᵗ_`{.Agda} 之间往返。
 <!--ja-->
-冪集合は、この構造の上の ZF のモデルの演算である。本章はそのようなモデルに相対的に進む。`ModelL.isZFModel`{.Agda} は `Stable.𝒮ʟ`{.Agda} の上の ZF の公理のレコードである。`Stable.𝒮ʟ`{.Agda} は安定な読み方での構成可能構造であり、モデルの定理はこの読み方で述べられる。一意存在の各公理が演算になり、その仕様は `℩-spec`{.Agda} が与える。とくにフィールド `hasPower`{.Agda} が冪集合の演算 `𝒫`{.Agda} を与える。その帰属は安定な帰属であり、モジュール `SV`{.Agda} がそれと本章の残りで使う帰属の型 `_∈ᵗ_`{.Agda} の間を行き来する。
+冪集合は、この構造の上の ZF のモデルの演算である。本章はそのようなモデルに相対的に進む。`ModelL.isZFModel`{.Agda} は `𝒮̄ʟ`{.Agda} の上の ZF の公理のレコードである。`𝒮̄ʟ`{.Agda} は安定な読み方での構成可能構造であり、モデルの定理はこの読み方で述べられる。一意存在の各公理が演算になり、その仕様は `℩-spec`{.Agda} が与える。とくにフィールド `hasPower`{.Agda} が冪集合の演算 `𝒫`{.Agda} を与える。その帰属は安定な帰属であり、安定な読み方の `∈←`{.Agda} と `∈→`{.Agda} がそれと本章の残りで使う帰属の型 `_∈ᵗ_`{.Agda} の間を行き来する。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel Stable.𝒮ʟ stableTruth using ( isZFModel; module isZFModel; ℩-spec )
-private module SV = V.Description.Stable {ℓ}
+module ModelL = FOL.ZFModel 𝒮̄ʟ stableTruth using ( isZFModel; module isZFModel; ℩-spec )
+open V.Description using ( ∈→; ∈← )
 ```
 
 <!--en-->
-The satisfaction `γ ⊨ φ`{.Agda} of a formula in an environment of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨_`{.Agda}.
+The satisfaction `γ ⊨̃ φ`{.Agda} of a formula in an environment of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨̃_`{.Agda}.
 <!--zh-->
-公式在可构造集合环境中的满足关系 `γ ⊨ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨_`{.Agda}。
+公式在可构造集合环境中的满足关系 `γ ⊨̃ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨̃_`{.Agda}。
 <!--ja-->
-論理式の、構成可能集合の環境における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨_`{.Agda} と書く。
+論理式の、構成可能集合の環境における充足関係 `γ ⊨̃ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨̃_`{.Agda} と書く。
 <!--/-->
 
 <!--en-->
@@ -131,16 +131,16 @@ into-power :
 ```
 
 <!--en-->
-**Proof** The specification of the power set identifies membership of `y`{.Agda} in `𝒫 κ`{.Agda} with the truth value that `y`{.Agda} is a subset of `κ`{.Agda}, whose underlying type is the pointwise condition. Rewriting along this identification leaves the hypothesis `sub`{.Agda}, with the memberships converted by `SV.∈←`{.Agda} and `SV.∈→`{.Agda}.
+**Proof** The specification of the power set identifies membership of `y`{.Agda} in `𝒫 κ`{.Agda} with the truth value that `y`{.Agda} is a subset of `κ`{.Agda}, whose underlying type is the pointwise condition. Rewriting along this identification leaves the hypothesis `sub`{.Agda}, with the memberships converted by `∈←`{.Agda} and `∈→`{.Agda}.
 <!--zh-->
-**证明** 幂集的规格把 `y`{.Agda} 属于 `𝒫 κ`{.Agda} 认同为「`y`{.Agda} 是 `κ`{.Agda} 的子集」这个真值，其底层类型就是逐点的条件。沿这一认同改写，剩下的就是假设 `sub`{.Agda}，其中的成员关系由 `SV.∈←`{.Agda} 与 `SV.∈→`{.Agda} 转换。
+**证明** 幂集的规格把 `y`{.Agda} 属于 `𝒫 κ`{.Agda} 认同为「`y`{.Agda} 是 `κ`{.Agda} 的子集」这个真值，其底层类型就是逐点的条件。沿这一认同改写，剩下的就是假设 `sub`{.Agda}，其中的成员关系由 `∈←`{.Agda} 与 `∈→`{.Agda} 转换。
 <!--ja-->
-**証明** 冪集合の仕様は、`y`{.Agda} が `𝒫 κ`{.Agda} に属することを、`y`{.Agda} が `κ`{.Agda} の部分集合であるという真理値と同一視し、その基礎型が各点での条件である。この同一視に沿って書き換えると、帰属を `SV.∈←`{.Agda} と `SV.∈→`{.Agda} で変換した仮定 `sub`{.Agda} が残る。
+**証明** 冪集合の仕様は、`y`{.Agda} が `𝒫 κ`{.Agda} に属することを、`y`{.Agda} が `κ`{.Agda} の部分集合であるという真理値と同一視し、その基礎型が各点での条件である。この同一視に沿って書き換えると、帰属を `∈←`{.Agda} と `∈→`{.Agda} で変換した仮定 `sub`{.Agda} が残る。
 <!--/-->
 
 ```agda
 into-power zf κ y sub =
-  SV.∈→ (subst ⟨_⟩♯ (sym (ModelL.℩-spec (hasPower κ) y)) (λ z m → SV.∈← (sub z (SV.∈→ m))))
+  ∈→ (subst ⟨_⟩♯ (sym (ModelL.℩-spec (hasPower κ) y)) (λ z m → ∈← (sub z (∈→ m))))
   where open ModelL.isZFModel zf using ( hasPower )
 ```
 
@@ -278,7 +278,7 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 ```agda
     private
       a1 : (ξ A : S)
-         → ⟨ (A ∷ ξ ∷ []) ⊨ appC F zero (suc zero) ⟩♯ ≡ Holds F A ξ
+         → ⟨ (A ∷ ξ ∷ []) ⊨̃ appC F zero (suc zero) ⟩♯ ≡ Holds F A ξ
       a1 ξ A = cong ⟨_⟩♯ (appC-adequate F zero (suc zero) (A ∷ ξ ∷ []))
 ```
 
@@ -306,7 +306,7 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 <!--/-->
 
 ```agda
-      φD-out : (ξ : S) → ⟨ (ξ ∷ []) ⊨ φD ⟩♯ → Diagonal ξ
+      φD-out : (ξ : S) → ⟨ (ξ ∷ []) ⊨̃ φD ⟩♯ → Diagonal ξ
       φD-out ξ = map♯ (λ { (A , (mA , (h , n))) →
         A , mA , transport (a1 ξ A) h , (λ k → lower (n k)) })
 ```
@@ -321,7 +321,7 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 
 ```agda
       φD-in : (ξ A : S) → A .fst ∈ᵗ (𝒫 κ) .fst → Holds F A ξ
-            → (ξ .fst ∈ᵗ A .fst → ⊥₀) → ⟨ (ξ ∷ []) ⊨ φD ⟩♯
+            → (ξ .fst ∈ᵗ A .fst → ⊥₀) → ⟨ (ξ ∷ []) ⊨̃ φD ⟩♯
       φD-in ξ A mA h n =
         ∣ A , (mA , (transport (sym (a1 ξ A)) h , (λ k → lift (n k)))) ∣♯
 ```
@@ -348,7 +348,7 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 <!--/-->
 
 ```agda
-    D₀-spec : (ξ : S) → (ξ ∈ˢ D₀) ≡ ((ξ ∈ˢ κ) ∧̃ ((ξ ∷ []) ⊨ φD))
+    D₀-spec : (ξ : S) → (ξ ∈ˢ D₀) ≡ ((ξ ∈ˢ κ) ∧̃ ((ξ ∷ []) ⊨̃ φD))
     D₀-spec = ((hasSeparationL κ φD) .fst) .snd
 ```
 
@@ -646,7 +646,7 @@ To make the relation a set of the constructible universe, we write it as a formu
 
 ```agda
     b1 : (p A B x y : S)
-       → ⟨ env5 p A B x y ⊨ appC G (suc (suc (suc zero))) (suc zero) ⟩♯
+       → ⟨ env5 p A B x y ⊨̃ appC G (suc (suc (suc zero))) (suc zero) ⟩♯
        ≡ Holds G A x
     b1 p A B x y = cong ⟨_⟩♯
       (appC-adequate G (suc (suc (suc zero))) (suc zero) (env5 p A B x y))
@@ -662,7 +662,7 @@ To make the relation a set of the constructible universe, we write it as a formu
 
 ```agda
     b2 : (p A B x y : S)
-       → ⟨ env5 p A B x y ⊨ appC G (suc (suc zero)) zero ⟩♯ ≡ Holds G B y
+       → ⟨ env5 p A B x y ⊨̃ appC G (suc (suc zero)) zero ⟩♯ ≡ Holds G B y
     b2 p A B x y = cong ⟨_⟩♯
       (appC-adequate G (suc (suc zero)) zero (env5 p A B x y))
 ```
@@ -704,7 +704,7 @@ It then binds the two images by existential quantifiers and says that `G`{.Agda}
 <!--/-->
 
 ```agda
-      read : (a b p : S) → ⟨ (b ∷ a ∷ p ∷ []) ⊨ φR ⟩♯ → Read a b
+      read : (a b p : S) → ⟨ (b ∷ a ∷ p ∷ []) ⊨̃ φR ⟩♯ → Read a b
       read a b p (ma , mb , h) = bind♯ h
         (λ { (x , hx) → map♯ (λ { (y , ha , hb , hxy) → x , y , ma , mb
           , transport (b1 p a b x y) ha , transport (b2 p a b x y) hb , hxy }) hx })
@@ -719,8 +719,8 @@ It then binds the two images by existential quantifiers and says that `G`{.Agda}
 <!--/-->
 
 ```agda
-      fill : (a b p : S) → Read a b → ⟨ (b ∷ a ∷ p ∷ []) ⊨ φR ⟩♯
-      fill a b p = rec♯ (((b ∷ a ∷ p ∷ []) ⊨ φR) .fst) (((b ∷ a ∷ p ∷ []) ⊨ φR) .snd)
+      fill : (a b p : S) → Read a b → ⟨ (b ∷ a ∷ p ∷ []) ⊨̃ φR ⟩♯
+      fill a b p = rec♯ (((b ∷ a ∷ p ∷ []) ⊨̃ φR) .fst) (((b ∷ a ∷ p ∷ []) ⊨̃ φR) .snd)
         (λ { (x , y , ma , mb , ha , hb , hxy) → ma , mb , ∣ x , ∣ y
           , transport (sym (b1 p a b x y)) ha
           , transport (sym (b2 p a b x y)) hb , hxy ∣♯ ∣♯ })

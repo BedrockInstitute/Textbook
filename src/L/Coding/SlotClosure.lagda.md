@@ -33,10 +33,10 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives; rec
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; _∧̇_; _∨̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ; prʟ-fst )
 open import L.Coding.Closure {ℓ} Ω♯r
   using ( closedAt; closedAt-in; binSameClosed-in; unSuccClosed-in; binSuccClosed-in; binShapeAt; unShapeAt; bothSameAt; oneSuccAt; succSndAt )
@@ -48,20 +48,20 @@ open import L.Coding.SatisfactionTable {ℓ} ds Ω♯r
 <!--en-->
 ## The closure demand on the slot
 
-The slot of a formula `φ`{.Agda} lists the key of `φ`{.Agda} and the keys of all its subformulas. The formula `closedAt`{.Agda} says of a set of keys that it contains, for each key of a compound formula, the keys of the immediate subformulas that the constructor demands. The slot is expected to satisfy it, since it contains the keys of all subformulas. We prove this, so that the slot can serve as the domain of a recursion over keys. The statement `slotClosed`{.Agda} is a satisfaction in the constructible universe, in an environment whose entries are the base set `B`{.Agda}, the table, the slot and an ambient environment `γ`{.Agda}. As in the preceding chapters, `S`{.Agda} is the carrier of that universe, `x ∈ᵗ y`{.Agda} is membership in the hierarchy, and `_⊨_`{.Agda} is satisfaction in the constructible universe. The connectives `_∧̃_`{.Agda} on truth values come from `Connectives`{.Agda}.
+The slot of a formula `φ`{.Agda} lists the key of `φ`{.Agda} and the keys of all its subformulas. The formula `closedAt`{.Agda} says of a set of keys that it contains, for each key of a compound formula, the keys of the immediate subformulas that the constructor demands. The slot is expected to satisfy it, since it contains the keys of all subformulas. We prove this, so that the slot can serve as the domain of a recursion over keys. The statement `slotClosed`{.Agda} is a satisfaction in the constructible universe, in an environment whose entries are the base set `B`{.Agda}, the table, the slot and an ambient environment `γ`{.Agda}. As in the preceding chapters, `S`{.Agda} is the carrier of that universe, `x ∈ᵗ y`{.Agda} is membership in the hierarchy, and `_⊨̃_`{.Agda} is satisfaction in the constructible universe. The connectives `_∧̃_`{.Agda} on truth values come from `Connectives`{.Agda}.
 <!--zh-->
 ## 槽位上的封闭性要求
 
-公式 `φ`{.Agda} 的槽位列出 `φ`{.Agda} 的键以及它所有子公式的键。公式 `closedAt`{.Agda} 对一个键集断言：对复合公式的每个键，其构造子所要求的直接子公式的键也在其中。槽位应当满足它，因为它含有所有子公式的键。我们证明这一点，使槽位可以充当键上递归的定义域。命题 `slotClosed`{.Agda} 是可构造宇宙中的满足关系，所在环境的各项依次是基集 `B`{.Agda}、表、槽位和一个外围环境 `γ`{.Agda}。与前面各章一样，`S`{.Agda} 是该宇宙的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系，`_⊨_`{.Agda} 是可构造宇宙中的满足关系。真值上的联结词 `_∧̃_`{.Agda} 取自 `Connectives`{.Agda}。
+公式 `φ`{.Agda} 的槽位列出 `φ`{.Agda} 的键以及它所有子公式的键。公式 `closedAt`{.Agda} 对一个键集断言：对复合公式的每个键，其构造子所要求的直接子公式的键也在其中。槽位应当满足它，因为它含有所有子公式的键。我们证明这一点，使槽位可以充当键上递归的定义域。命题 `slotClosed`{.Agda} 是可构造宇宙中的满足关系，所在环境的各项依次是基集 `B`{.Agda}、表、槽位和一个外围环境 `γ`{.Agda}。与前面各章一样，`S`{.Agda} 是该宇宙的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系，`_⊨̃_`{.Agda} 是可构造宇宙中的满足关系。真值上的联结词 `_∧̃_`{.Agda} 取自 `Connectives`{.Agda}。
 <!--ja-->
 ## スロットへの閉性の要求
 
-論理式 `φ`{.Agda} のスロットは、`φ`{.Agda} の鍵とそのすべての部分式の鍵を並べる。論理式 `closedAt`{.Agda} は鍵の集合について、複合論理式の各鍵に対し、その構成子が要求する直接の部分式の鍵が含まれることを述べる。スロットはすべての部分式の鍵を含むので、これを満たすはずである。これを証明し、スロットを鍵の上の再帰の定義域として使えるようにする。命題 `slotClosed`{.Agda} は構成可能宇宙での充足であり、環境の項は順に基底集合 `B`{.Agda}、表、スロット、周囲の環境 `γ`{.Agda} である。これまでの章と同様に、`S`{.Agda} はその宇宙の台、`x ∈ᵗ y`{.Agda} は階層での帰属関係、`_⊨_`{.Agda} は構成可能宇宙での充足関係である。真理値の上の結合子 `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
+論理式 `φ`{.Agda} のスロットは、`φ`{.Agda} の鍵とそのすべての部分式の鍵を並べる。論理式 `closedAt`{.Agda} は鍵の集合について、複合論理式の各鍵に対し、その構成子が要求する直接の部分式の鍵が含まれることを述べる。スロットはすべての部分式の鍵を含むので、これを満たすはずである。これを証明し、スロットを鍵の上の再帰の定義域として使えるようにする。命題 `slotClosed`{.Agda} は構成可能宇宙での充足であり、環境の項は順に基底集合 `B`{.Agda}、表、スロット、周囲の環境 `γ`{.Agda} である。これまでの章と同様に、`S`{.Agda} はその宇宙の台、`x ∈ᵗ y`{.Agda} は階層での帰属関係、`_⊨̃_`{.Agda} は構成可能宇宙での充足関係である。真理値の上の結合子 `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -250,7 +250,7 @@ The last two hypotheses include the slots of the two immediate subformulas in th
                → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op a' b')) .fst)
             → (∀ {m} (a' b' : Formula S m) (z : V♯)
                → z ∈ᵗ (Sl b') .fst → z ∈ᵗ (Sl (op a' b')) .fst)
-            → ⟨ δ ⊨ binShapeAt Ci k' (bothSameAt Ci) ⟩♯
+            → ⟨ δ ⊨̃ binShapeAt Ci k' (bothSameAt Ci) ⟩♯
 ```
 
 <!--en-->
@@ -370,7 +370,7 @@ Each is `binSame`{.Agda} at the constructor with its tag. The matching data is t
 <!--/-->
 
 ```agda
-    andC : ⟨ δ ⊨ binShapeAt Ci 2 (bothSameAt Ci) ⟩♯
+    andC : ⟨ δ ⊨̃ binShapeAt Ci 2 (bothSameAt Ci) ⟩♯
     andC = binSame 2 _∧̇_ (λ _ m → m) (λ _ _ → refl)
              (λ a' b' → Parts.left B keyʟ (a' ∧̇ b') a' b')
              (λ a' b' → Parts.right B keyʟ (a' ∧̇ b') a' b')
@@ -385,7 +385,7 @@ The clause for disjunction is the same instance with the constructor `_∨̇_`{.
 <!--/-->
 
 ```agda
-    orC : ⟨ δ ⊨ binShapeAt Ci 3 (bothSameAt Ci) ⟩♯
+    orC : ⟨ δ ⊨̃ binShapeAt Ci 3 (bothSameAt Ci) ⟩♯
     orC = binSame 3 _∨̇_ (λ _ m → m) (λ _ _ → refl)
             (λ a' b' → Parts.left B keyʟ (a' ∨̇ b') a' b')
             (λ a' b' → Parts.right B keyʟ (a' ∨̇ b') a' b')
@@ -400,7 +400,7 @@ The clause for implication uses the constructor `_⇒̇_`{.Agda}.
 <!--/-->
 
 ```agda
-    impC : ⟨ δ ⊨ binShapeAt Ci 4 (bothSameAt Ci) ⟩♯
+    impC : ⟨ δ ⊨̃ binShapeAt Ci 4 (bothSameAt Ci) ⟩♯
     impC = binSame 4 _⇒̇_ (λ _ m → m) (λ _ _ → refl)
              (λ a' b' → Parts.left B keyʟ (a' ⇒̇ b') a' b')
              (λ a' b' → Parts.right B keyʟ (a' ⇒̇ b') a' b')
@@ -432,7 +432,7 @@ Here the payload is the code of the body itself, not a pair, because the quantif
            → (∀ {m} (a' : Formula S (suc m)) → LCode.payOf (op a') ≡ LCode.⌜ a' ⌝)
            → (∀ {m} (a' : Formula S (suc m)) (z : V♯)
               → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op a')) .fst)
-           → ⟨ δ ⊨ unShapeAt Ci k' (oneSuccAt Ci) ⟩♯
+           → ⟨ δ ⊨̃ unShapeAt Ci k' (oneSuccAt Ci) ⟩♯
 ```
 
 <!--en-->
@@ -544,7 +544,7 @@ Only the slot of the body needs to be included, because the term `t`{.Agda} is n
 ```agda
             → (∀ {m} (t : Term S m) (a' : Formula S (suc m)) (z : V♯)
                → z ∈ᵗ (Sl a') .fst → z ∈ᵗ (Sl (op t a')) .fst)
-            → ⟨ δ ⊨ binShapeAt Ci k' (succSndAt Ci) ⟩♯
+            → ⟨ δ ⊨̃ binShapeAt Ci k' (succSndAt Ci) ⟩♯
 ```
 
 <!--en-->
@@ -650,7 +650,7 @@ The unbounded quantifiers are instances of `unSucc`{.Agda}, with the slot inclus
 <!--/-->
 
 ```agda
-    exC : ⟨ δ ⊨ unShapeAt Ci 6 (oneSuccAt Ci) ⟩♯
+    exC : ⟨ δ ⊨̃ unShapeAt Ci 6 (oneSuccAt Ci) ⟩♯
     exC = unSucc 6 ∃̇_ (λ _ m → m) (λ _ → refl)
             (λ a' → Parts.only B keyʟ (∃̇ a') a')
 ```
@@ -664,7 +664,7 @@ The universal quantifier is the same instance with the constructor `∀̇_`{.Agd
 <!--/-->
 
 ```agda
-    allC : ⟨ δ ⊨ unShapeAt Ci 7 (oneSuccAt Ci) ⟩♯
+    allC : ⟨ δ ⊨̃ unShapeAt Ci 7 (oneSuccAt Ci) ⟩♯
     allC = unSucc 7 ∀̇_ (λ _ m → m) (λ _ → refl)
              (λ a' → Parts.only B keyʟ (∀̇ a') a')
 ```
@@ -678,7 +678,7 @@ The bounded universal is an instance of `binSucc`{.Agda} with the constructor `�
 <!--/-->
 
 ```agda
-    allInC : ⟨ δ ⊨ binShapeAt Ci 8 (succSndAt Ci) ⟩♯
+    allInC : ⟨ δ ⊨̃ binShapeAt Ci 8 (succSndAt Ci) ⟩♯
     allInC = binSucc 8 ∀̇∈ (λ _ m → m) (λ _ _ → refl)
                (λ t a' → Parts.only B keyʟ (∀̇∈ t a') a')
 ```
@@ -692,7 +692,7 @@ The bounded existential is the instance with the constructor `∃̇∈`{.Agda}.
 <!--/-->
 
 ```agda
-    exInC : ⟨ δ ⊨ binShapeAt Ci 9 (succSndAt Ci) ⟩♯
+    exInC : ⟨ δ ⊨̃ binShapeAt Ci 9 (succSndAt Ci) ⟩♯
     exInC = binSucc 9 ∃̇∈ (λ _ m → m) (λ _ _ → refl)
               (λ t a' → Parts.only B keyʟ (∃̇∈ t a') a')
 ```
@@ -706,7 +706,7 @@ The bounded existential is the instance with the constructor `∃̇∈`{.Agda}.
 <!--/-->
 
 ```agda
-    slotClosed : ⟨ δ ⊨ closedAt Ci ⟩♯
+    slotClosed : ⟨ δ ⊨̃ closedAt Ci ⟩♯
     slotClosed = closedAt-in Ci δ (andC , (orC , (impC
                , (exC , (allC , (allInC , exInC))))))
 ```

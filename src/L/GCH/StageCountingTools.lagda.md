@@ -47,14 +47,14 @@ open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _≐_; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∈#-elim; mem-ord; ω-ord )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-mono; Lset→isL; _⊨_ )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset→isL; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡; isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
@@ -102,8 +102,8 @@ All of the work takes place in the constructible universe, read through the hier
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -119,11 +119,11 @@ open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-The second notation is satisfaction inside `L`: for constructible sets `γ`{.Agda} placed in an environment and a formula `φ`{.Agda}, the truth value `γ ⊨ φ`{.Agda} says that `γ`{.Agda} satisfies `φ`{.Agda} when quantifiers range over constructible sets, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of its proofs. Satisfaction of a formula is the way the chapter speaks about graphs from inside the model. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
+The second notation is satisfaction inside `L`: for constructible sets `γ`{.Agda} placed in an environment and a formula `φ`{.Agda}, the truth value `γ ⊨̃ φ`{.Agda} says that `γ`{.Agda} satisfies `φ`{.Agda} when quantifiers range over constructible sets, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is the type of its proofs. Satisfaction of a formula is the way the chapter speaks about graphs from inside the model. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-第二个记号是 `L` 内部的满足关系：对放入环境的可构造集合 `γ`{.Agda} 与公式 `φ`{.Agda}，真值 `γ ⊨ φ`{.Agda} 说，当量词取遍可构造集合时 `γ`{.Agda} 满足 `φ`{.Agda}，而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的证明所成的类型。通过公式的满足关系，本章得以从模型内部谈论图。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
+第二个记号是 `L` 内部的满足关系：对放入环境的可构造集合 `γ`{.Agda} 与公式 `φ`{.Agda}，真值 `γ ⊨̃ φ`{.Agda} 说，当量词取遍可构造集合时 `γ`{.Agda} 满足 `φ`{.Agda}，而 `⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的证明所成的类型。通过公式的满足关系，本章得以从模型内部谈论图。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-二つ目の記法は `L` の内部での充足関係である。環境に置いた構成可能集合 `γ`{.Agda} と論理式 `φ`{.Agda} について、真理値 `γ ⊨ φ`{.Agda} は、量化子が構成可能集合を走るときに `γ`{.Agda} が `φ`{.Agda} を満たすことを述べ、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその証明の型である。論理式の充足を通して、本章はモデルの内部からグラフを語る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
+二つ目の記法は `L` の内部での充足関係である。環境に置いた構成可能集合 `γ`{.Agda} と論理式 `φ`{.Agda} について、真理値 `γ ⊨̃ φ`{.Agda} は、量化子が構成可能集合を走るときに `γ`{.Agda} が `φ`{.Agda} を満たすことを述べ、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} はその証明の型である。論理式の充足を通して、本章はモデルの内部からグラフを語る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 <!--en-->
@@ -265,9 +265,9 @@ The construction has three stages. First we describe the entrywise image by a fo
 <summary class="submodule-fold-heading">
 ```agda
 module SeqMap (A B E : S)
-              (sv : ⟨ (E ∷ A ∷ []) ⊨ svAt zero ⟩♯)
-              (dm : ⟨ (E ∷ A ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-              (ij : ⟨ (E ∷ A ∷ []) ⊨ injAt zero ⟩♯)
+              (sv : ⟨ (E ∷ A ∷ []) ⊨̃ svAt zero ⟩♯)
+              (dm : ⟨ (E ∷ A ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+              (ij : ⟨ (E ∷ A ∷ []) ⊨̃ injAt zero ⟩♯)
               (ran : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ E .fst
                    → y .fst ∈ᵗ B .fst) where
 ```
@@ -437,8 +437,8 @@ What does it mean, inside the model, that a set `y`{.Agda} is the entrywise imag
 ```agda
   Wit : (y s : S) → Type (ℓ-suc ℓ)
   Wit y s = ∥ Σ[ n ∶ S ]
-      ( ⟨ (n ∷ y ∷ s ∷ []) ⊨ domAt i2 i0 ⟩♯
-      × ⟨ (B ∷ n ∷ y ∷ s ∷ []) ⊨ envOverAt i2 i1 i0 ⟩♯
+      ( ⟨ (n ∷ y ∷ s ∷ []) ⊨̃ domAt i2 i0 ⟩♯
+      × ⟨ (B ∷ n ∷ y ∷ s ∷ []) ⊨̃ envOverAt i2 i1 i0 ⟩♯
       × ((i : S) → i .fst ∈ᵗ n .fst → Ent y s i) ) ∥♯[ ℓ ]
 ```
 
@@ -489,7 +489,7 @@ To use `Wit`{.Agda} in a recursion we need a formula `fo`{.Agda} with two free v
 
 ```agda
     private
-      entOut : (y s n b i : S) → ⟨ (i ∷ b ∷ n ∷ y ∷ s ∷ []) ⊨ entFo ⟩♯ → Ent y s i
+      entOut : (y s n b i : S) → ⟨ (i ∷ b ∷ n ∷ y ∷ s ∷ []) ⊨̃ entFo ⟩♯ → Ent y s i
 ```
 
 <!--en-->
@@ -530,7 +530,7 @@ The adequacy theorems `appAt-adequate`{.Agda} and `appC-adequate`{.Agda} identif
 <!--/-->
 
 ```agda
-      entIn : (y s n i : S) → Ent y s i → ⟨ (i ∷ B ∷ n ∷ y ∷ s ∷ []) ⊨ entFo ⟩♯
+      entIn : (y s n i : S) → Ent y s i → ⟨ (i ∷ B ∷ n ∷ y ∷ s ∷ []) ⊨̃ entFo ⟩♯
 ```
 
 <!--en-->
@@ -570,7 +570,7 @@ The outer existential is witnessed by `u`{.Agda}, and the inner one by `v`{.Agda
 
 ```agda
       bodyOut : (y s n b : S)
-              → ⟨ (n ∷ y ∷ s ∷ []) ⊨ domAt i2 i0 ⟩♯
+              → ⟨ (n ∷ y ∷ s ∷ []) ⊨̃ domAt i2 i0 ⟩♯
               → b .fst ≡ B .fst
 ```
 
@@ -583,8 +583,8 @@ The remaining two hypotheses are the environment condition over `b`{.Agda} and t
 <!--/-->
 
 ```agda
-              → ⟨ (b ∷ n ∷ y ∷ s ∷ []) ⊨ envOverAt i2 i1 i0 ⟩♯
-              → ⟨ (b ∷ n ∷ y ∷ s ∷ []) ⊨ ∀̇∈ (var i1) entFo ⟩♯
+              → ⟨ (b ∷ n ∷ y ∷ s ∷ []) ⊨̃ envOverAt i2 i1 i0 ⟩♯
+              → ⟨ (b ∷ n ∷ y ∷ s ∷ []) ⊨̃ ∀̇∈ (var i1) entFo ⟩♯
               → Wit y s
 ```
 
@@ -613,7 +613,7 @@ The remaining two hypotheses are the environment condition over `b`{.Agda} and t
 <!--/-->
 
 ```agda
-    fo-out : (y s : S) → ⟨ (y ∷ s ∷ []) ⊨ fo ⟩♯ → Wit y s
+    fo-out : (y s : S) → ⟨ (y ∷ s ∷ []) ⊨̃ fo ⟩♯ → Wit y s
 ```
 
 <!--en-->
@@ -638,7 +638,7 @@ The remaining two hypotheses are the environment condition over `b`{.Agda} and t
 <!--/-->
 
 ```agda
-    fo-in : (y s : S) → Wit y s → ⟨ (y ∷ s ∷ []) ⊨ fo ⟩♯
+    fo-in : (y s : S) → Wit y s → ⟨ (y ∷ s ∷ []) ⊨̃ fo ⟩♯
 ```
 
 <!--en-->
@@ -650,7 +650,7 @@ The remaining two hypotheses are the environment condition over `b`{.Agda} and t
 <!--/-->
 
 ```agda
-    fo-in y s = recΩ ((y ∷ s ∷ []) ⊨ fo)
+    fo-in y s = recΩ ((y ∷ s ∷ []) ⊨̃ fo)
       (λ { (n , (hd , he , hS)) →
         ∣ n , ( hd , ∣ B , ( refl , he , λ i i∈n → entIn y s n i (hS i i∈n) ) ∣♯ ) ∣♯ })
 ```
@@ -733,7 +733,7 @@ The numeral `nn N`{.Agda} is the domain of `s`{.Agda}. By `domAt-fill`{.Agda} it
 <!--/-->
 
 ```agda
-      hd : ⟨ (nn N ∷ y₀ ∷ s ∷ []) ⊨ domAt i2 i0 ⟩♯
+      hd : ⟨ (nn N ∷ y₀ ∷ s ∷ []) ⊨̃ domAt i2 i0 ⟩♯
       hd = domAt-fill i2 i0 (nn N ∷ y₀ ∷ s ∷ []) N (vA g) (isLA g) e refl
 ```
 
@@ -746,7 +746,7 @@ The set `y₀`{.Agda} is an environment over `B`{.Agda} of length `N`{.Agda}. Th
 <!--/-->
 
 ```agda
-      he : ⟨ (B ∷ nn N ∷ y₀ ∷ s ∷ []) ⊨ envOverAt i2 i1 i0 ⟩♯
+      he : ⟨ (B ∷ nn N ∷ y₀ ∷ s ∷ []) ⊨̃ envOverAt i2 i1 i0 ⟩♯
       he = envOverAt-transport (B ∷ nn N ∷ y₀ ∷ []) (B ∷ nn N ∷ y₀ ∷ s ∷ [])
              i2 i1 i0 i2 i1 i0 refl refl refl (envOver B (fg g))
 ```
@@ -870,8 +870,8 @@ The opened data are collected in a local module `Only`{.Agda}: the domain `n`{.A
 
 ```agda
       module Only (n : S)
-                  (hd : ⟨ (n ∷ y ∷ s ∷ []) ⊨ domAt i2 i0 ⟩♯)
-                  (he : ⟨ (B ∷ n ∷ y ∷ s ∷ []) ⊨ envOverAt i2 i1 i0 ⟩♯)
+                  (hd : ⟨ (n ∷ y ∷ s ∷ []) ⊨̃ domAt i2 i0 ⟩♯)
+                  (he : ⟨ (B ∷ n ∷ y ∷ s ∷ []) ⊨̃ envOverAt i2 i1 i0 ⟩♯)
                   (hS : (i : S) → i .fst ∈ᵗ n .fst → Ent y s i) where
 ```
 
@@ -1433,7 +1433,7 @@ pinAt c φ = ∃̇ ((var zero ≐ con c) ∧̇ φ)
 
 ```agda
 pin-in : ∀ {n} (c : S) (φ : Formula S (suc n)) (γ : Vec S n)
-       → ⟨ (c ∷ γ) ⊨ φ ⟩♯ → ⟨ γ ⊨ pinAt c φ ⟩♯
+       → ⟨ (c ∷ γ) ⊨̃ φ ⟩♯ → ⟨ γ ⊨̃ pinAt c φ ⟩♯
 ```
 
 <!--en-->
@@ -1458,7 +1458,7 @@ pin-in c φ γ h = ∣ c , (refl , h) ∣♯
 
 ```agda
 pin-out : ∀ {n} (c : S) (φ : Formula S (suc n)) (γ : Vec S n)
-        → ⟨ γ ⊨ pinAt c φ ⟩♯ → ⟨ (c ∷ γ) ⊨ φ ⟩♯
+        → ⟨ γ ⊨̃ pinAt c φ ⟩♯ → ⟨ (c ∷ γ) ⊨̃ φ ⟩♯
 ```
 
 <!--en-->
@@ -1470,8 +1470,8 @@ pin-out : ∀ {n} (c : S) (φ : Formula S (suc n)) (γ : Vec S n)
 <!--/-->
 
 ```agda
-pin-out c φ γ = recΩ ((c ∷ γ) ⊨ φ)
-  (λ { (z , (ez , h)) → subst (λ v → ⟨ (v ∷ γ) ⊨ φ ⟩♯) (Σ≡Prop (λ v → (isL v) .snd) ez) h })
+pin-out c φ γ = recΩ ((c ∷ γ) ⊨̃ φ)
+  (λ { (z , (ez , h)) → subst (λ v → ⟨ (v ∷ γ) ⊨̃ φ ⟩♯) (Σ≡Prop (λ v → (isL v) .snd) ez) h })
 ```
 
 <!--en-->
@@ -1580,7 +1580,7 @@ The clauses of `injFo`{.Agda} are evaluated at the positions `f`{.Agda} and `B`{
 <!--/-->
 
 ```agda
-  read : ⟨ γ ⊨ injFo b f B ⟩♯ → InjCode F A b
+  read : ⟨ γ ⊨̃ injFo b f B ⟩♯ → InjCode F A b
 ```
 
 <!--en-->
@@ -1633,7 +1633,7 @@ Injectivity is transferred like single-valuedness, by `injAt-out`{.Agda} and `in
 <!--/-->
 
 ```agda
-  fill : InjCode F A b → ⟨ γ ⊨ injFo b f B ⟩♯
+  fill : InjCode F A b → ⟨ γ ⊨̃ injFo b f B ⟩♯
 ```
 
 <!--en-->

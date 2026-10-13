@@ -31,7 +31,7 @@ module V.Rank {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( isNull; ∣_∣♯; rec♯; Ω♯⁺≡ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
+  using ( V♯; sep; trunc; 𝒮̃ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ∈sucV→; self∈sucV )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; nullIsOrd; suc-ord; setUnion-ord; mem-ord )
@@ -40,20 +40,20 @@ open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; nullIsOrd; suc-ord; 
 <!--en-->
 ## Rank by recursion on membership
 
-The rank of a set measures how deeply its membership tree reaches. The cumulative hierarchy `V♯`{.Agda} carries the structure `𝒮ᵥ`{.Agda}; opening it makes its carrier `S`{.Agda}, which is `V♯`{.Agda} itself, available. We write `x ∈ᵗ y`{.Agda} for the underlying type of the membership truth value, a null proposition at level `ℓ-suc ℓ`{.Agda}.
+The rank of a set measures how deeply its membership tree reaches. The cumulative hierarchy `V♯`{.Agda} carries the structure `𝒮̃ᵥ`{.Agda}; opening it makes its carrier `S`{.Agda}, which is `V♯`{.Agda} itself, available. We write `x ∈ᵗ y`{.Agda} for the underlying type of the membership truth value, a null proposition at level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
 ## 沿成员关系递归定义秩
 
-集合的秩衡量它的成员关系树有多深。累积层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}；打开它，其载体 `S`{.Agda} (即 `V♯`{.Agda} 本身) 便可使用。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系真值的底层类型，它是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。
+集合的秩衡量它的成员关系树有多深。累积层级 `V♯`{.Agda} 带有结构 `𝒮̃ᵥ`{.Agda}；打开它，其载体 `S`{.Agda} (即 `V♯`{.Agda} 本身) 便可使用。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系真值的底层类型，它是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。
 <!--ja-->
 ## 帰属関係に沿った再帰による階数
 
-集合の階数は、その帰属関係の木がどれだけ深くまで届くかを測る。累積階層 `V♯`{.Agda} は構造 `𝒮ᵥ`{.Agda} をもち、これを開くとその台 `S`{.Agda} (すなわち `V♯`{.Agda} 自身) が使えるようになる。`x ∈ᵗ y`{.Agda} は帰属関係の真理値の基礎型を表し、レベル `ℓ-suc ℓ`{.Agda} の零化命題である。
+集合の階数は、その帰属関係の木がどれだけ深くまで届くかを測る。累積階層 `V♯`{.Agda} は構造 `𝒮̃ᵥ`{.Agda} をもち、これを開くとその台 `S`{.Agda} (すなわち `V♯`{.Agda} 自身) が使えるようになる。`x ∈ᵗ y`{.Agda} は帰属関係の真理値の基礎型を表し、レベル `ℓ-suc ℓ`{.Agda} の零化命題である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

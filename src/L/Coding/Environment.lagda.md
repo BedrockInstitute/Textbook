@@ -34,7 +34,7 @@ open import FOL.Syntax using ( var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; �
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-∀∈ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮̃ᵥ; extensionality; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r
   using ( ⁅_,_⁆; ⁅_⁆s; ∅; ∅-empty; sucV; ∈sucV→; ∈sucV-inl; self∈sucV; #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
@@ -58,7 +58,7 @@ A formula with `n`{.Agda} free variables is evaluated in an environment, an assi
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -75,15 +75,15 @@ open import Cubical.Data.FinData using ( inj-toℕ )
 ```
 
 <!--en-->
-Satisfaction is the generic semantics over `𝒮ᵥ`{.Agda}, with constants interpreted by the identity, as in the preceding chapter. So `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} in the environment `γ`{.Agda}, and `⟦ var k ⟧ γ`{.Agda} is the entry of `γ`{.Agda} at position `k`{.Agda}.
+Satisfaction is the generic semantics over `𝒮̃ᵥ`{.Agda}, with constants interpreted by the identity, as in the preceding chapter. So `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} in the environment `γ`{.Agda}, and `⟦ var k ⟧ γ`{.Agda} is the entry of `γ`{.Agda} at position `k`{.Agda}.
 <!--zh-->
-满足关系是 `𝒮ᵥ`{.Agda} 上的泛型语义，常元解释取恒等函数，与上一章相同。于是 `γ ⊨ φ`{.Agda} 是 `φ`{.Agda} 在环境 `γ`{.Agda} 中的真值，`⟦ var k ⟧ γ`{.Agda} 是 `γ`{.Agda} 在位置 `k`{.Agda} 处的分量。
+满足关系是 `𝒮̃ᵥ`{.Agda} 上的泛型语义，常元解释取恒等函数，与上一章相同。于是 `γ ⊨ φ`{.Agda} 是 `φ`{.Agda} 在环境 `γ`{.Agda} 中的真值，`⟦ var k ⟧ γ`{.Agda} 是 `γ`{.Agda} 在位置 `k`{.Agda} 处的分量。
 <!--ja-->
-充足関係は `𝒮ᵥ`{.Agda} 上の汎用の意味論で、前章と同じく定数解釈は恒等関数である。したがって `γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} での `φ`{.Agda} の真理値であり、`⟦ var k ⟧ γ`{.Agda} は `γ`{.Agda} の位置 `k`{.Agda} の成分である。
+充足関係は `𝒮̃ᵥ`{.Agda} 上の汎用の意味論で、前章と同じく定数解釈は恒等関数である。したがって `γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} での `φ`{.Agda} の真理値であり、`⟦ var k ⟧ γ`{.Agda} は `γ`{.Agda} の位置 `k`{.Agda} の成分である。
 <!--/-->
 
 ```agda
-module Sem = FOL.Semantics 𝒮ᵥ (sheafTruth V♯)
+module Sem = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯)
 open Sem.At V♯ id using ( _⊨_; ⟦_⟧ )
 ```
 

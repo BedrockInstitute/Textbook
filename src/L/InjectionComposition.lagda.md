@@ -33,12 +33,12 @@ open import Base.DoubleNegationSheaf
   using ( null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; stable→null )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ω-ord; #∈ω )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
@@ -76,16 +76,16 @@ As before, `S`{.Agda} is the carrier of the constructible structure and `x ∈�
 
 ```agda
 open SQ using ( module FiniteBase )
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. Every graph below is described by formulas read against environments of elements of `S`{.Agda}.
+Satisfaction `γ ⊨̃ φ`{.Agda} is satisfaction in the constructible structure, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. Every graph below is described by formulas read against environments of elements of `S`{.Agda}.
 <!--zh-->
-满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。下面的每张图都由在 `S` 的元素所成环境中解读的公式描述。
+满足关系 `γ ⊨̃ φ`{.Agda} 是可构造结构中的满足关系，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。下面的每张图都由在 `S` 的元素所成环境中解读的公式描述。
 <!--ja-->
-充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足であり、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。以下のグラフはすべて、`S`{.Agda} の要素の環境で読まれる論理式によって記述される。
+充足 `γ ⊨̃ φ`{.Agda} は構成可能構造での充足であり、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。以下のグラフはすべて、`S`{.Agda} の要素の環境で読まれる論理式によって記述される。
 <!--/-->
 
 <!--en-->
@@ -540,8 +540,8 @@ A relation is carved from the bound given three pieces of data: a formula `φ`{.
 <summary class="submodule-fold-heading">
 ```agda
 module Relation (D C : S) (φ : Formula S 3) (P : S → S → Ω♯⁺ ℓ)
-                (read : (x y e : S) → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩♯ → ⟨ P x y ⟩♯)
-                (fill : (x y e : S) → ⟨ P x y ⟩♯ → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩♯) where
+                (read : (x y e : S) → ⟨ (y ∷ x ∷ e ∷ []) ⊨̃ φ ⟩♯ → ⟨ P x y ⟩♯)
+                (fill : (x y e : S) → ⟨ P x y ⟩♯ → ⟨ (y ∷ x ∷ e ∷ []) ⊨̃ φ ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -751,13 +751,13 @@ Two coded injections compose when the codomain of the first is the domain of the
 <summary class="submodule-fold-heading">
 ```agda
 module Comp (D E C F H : S)
-            (svF : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩♯)
-            (dmF : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-            (ijF : ⟨ (F ∷ D ∷ []) ⊨ injAt zero ⟩♯)
+            (svF : ⟨ (F ∷ D ∷ []) ⊨̃ svAt zero ⟩♯)
+            (dmF : ⟨ (F ∷ D ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+            (ijF : ⟨ (F ∷ D ∷ []) ⊨̃ injAt zero ⟩♯)
             (ranF : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst → y .fst ∈ᵗ E .fst)
-            (svH : ⟨ (H ∷ E ∷ []) ⊨ svAt zero ⟩♯)
-            (dmH : ⟨ (H ∷ E ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-            (ijH : ⟨ (H ∷ E ∷ []) ⊨ injAt zero ⟩♯)
+            (svH : ⟨ (H ∷ E ∷ []) ⊨̃ svAt zero ⟩♯)
+            (dmH : ⟨ (H ∷ E ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+            (ijH : ⟨ (H ∷ E ∷ []) ⊨̃ injAt zero ⟩♯)
             (ranH : (y z : S) → pr (y .fst) (z .fst) ∈ᵗ H .fst → z .fst ∈ᵗ C .fst) where
 ```
 </summary>
@@ -838,7 +838,7 @@ module Comp (D E C F H : S)
 <!--/-->
 
 ```agda
-      read : (x z p : S) → ⟨ (z ∷ x ∷ p ∷ []) ⊨ body ⟩♯ → ⟨ Chain x z ⟩♯
+      read : (x z p : S) → ⟨ (z ∷ x ∷ p ∷ []) ⊨̃ body ⟩♯ → ⟨ Chain x z ⟩♯
       read x z p = map♯ (λ t → t .fst
         , subst ⟨_⟩♯ (appC-adequate F (suc (suc zero)) zero (t .fst ∷ z ∷ x ∷ p ∷ [])) (t .snd .fst)
         , subst ⟨_⟩♯ (appC-adequate H zero (suc zero) (t .fst ∷ z ∷ x ∷ p ∷ [])) (t .snd .snd))
@@ -853,7 +853,7 @@ module Comp (D E C F H : S)
 <!--/-->
 
 ```agda
-      fill : (x z p : S) → ⟨ Chain x z ⟩♯ → ⟨ (z ∷ x ∷ p ∷ []) ⊨ body ⟩♯
+      fill : (x z p : S) → ⟨ Chain x z ⟩♯ → ⟨ (z ∷ x ∷ p ∷ []) ⊨̃ body ⟩♯
       fill x z p = map♯ (λ t → t .fst
         , subst ⟨_⟩♯ (sym (appC-adequate F (suc (suc zero)) zero (t .fst ∷ z ∷ x ∷ p ∷ []))) (t .snd .fst)
         , subst ⟨_⟩♯ (sym (appC-adequate H zero (suc zero) (t .fst ∷ z ∷ x ∷ p ∷ []))) (t .snd .snd))
@@ -953,7 +953,7 @@ The composite must now satisfy the four conditions of a code, in the environment
 <!--/-->
 
 ```agda
-  svK : ⟨ γK ⊨ svAt zero ⟩♯
+  svK : ⟨ γK ⊨̃ svAt zero ⟩♯
 ```
 
 <!--en-->
@@ -1007,7 +1007,7 @@ The two scrutinees are the readings of the two composite pairs.
 <!--/-->
 
 ```agda
-  ijK : ⟨ γK ⊨ injAt zero ⟩♯
+  ijK : ⟨ γK ⊨̃ injAt zero ⟩♯
 ```
 
 <!--en-->
@@ -1061,7 +1061,7 @@ The scrutinees are again the readings of the two composite pairs.
 <!--/-->
 
 ```agda
-  dmK : ⟨ γK ⊨ domAt zero (suc zero) ⟩♯
+  dmK : ⟨ γK ⊨̃ domAt zero (suc zero) ⟩♯
 ```
 
 <!--en-->
@@ -1439,7 +1439,7 @@ Under the description principle an internal injection is a stable proposition: a
 <!--/-->
 
 ```agda
-private module SV = V.Description.Stable {ℓ}
+open V.Description using ( stable∈ )
 open import Cubical.Foundations.HLevels using ( isPropΠ3 )
 ```
 
@@ -1465,9 +1465,9 @@ isPropInjCode : (F a b : S) → isProp (InjCode F a b)
 
 ```agda
 isPropInjCode F a b =
-  isProp× (((F ∷ a ∷ []) ⊨ svAt zero) .fst .snd)
-    (isProp× (((F ∷ a ∷ []) ⊨ domAt zero (suc zero)) .fst .snd)
-      (isProp× (((F ∷ a ∷ []) ⊨ injAt zero) .fst .snd)
+  isProp× (((F ∷ a ∷ []) ⊨̃ svAt zero) .fst .snd)
+    (isProp× (((F ∷ a ∷ []) ⊨̃ domAt zero (suc zero)) .fst .snd)
+      (isProp× (((F ∷ a ∷ []) ⊨̃ injAt zero) .fst .snd)
         (isPropΠ3 (λ _ y _ → (y .fst ∈ b .fst) .fst .snd))))
 ```
 
@@ -1484,11 +1484,11 @@ stableInjCode : (F a b : S) → ((InjCode F a b → ⊥₀) → ⊥₀) → InjC
 ```
 
 <!--en-->
-**Proof** A double negation of a conjunction gives a double negation of each clause. The three satisfactions are then stable by `stable⊨`{.Agda}, the stability of satisfaction in the constructible universe. The range clause concludes a membership, which is stable by `SV.stable∈`{.Agda}.
+**Proof** A double negation of a conjunction gives a double negation of each clause. The three satisfactions are then stable by `stable⊨`{.Agda}, the stability of satisfaction in the constructible universe. The range clause concludes a membership, which is stable by `stable∈`{.Agda}.
 <!--zh-->
-**证明** 合取的双重否定给出每个条款的双重否定。三个满足关系于是由 `stable⊨`{.Agda}，即可构造宇宙中满足关系的稳定性，得到。值域条款的结论是成员关系，它由 `SV.stable∈`{.Agda} 是稳定的。
+**证明** 合取的双重否定给出每个条款的双重否定。三个满足关系于是由 `stable⊨`{.Agda}，即可构造宇宙中满足关系的稳定性，得到。值域条款的结论是成员关系，它由 `stable∈`{.Agda} 是稳定的。
 <!--ja-->
-**証明** 連言の二重否定から各条項の二重否定が得られる。三つの充足は、構成可能宇宙での充足関係の安定性 `stable⊨`{.Agda} により得られる。値域の条項の結論は帰属であり、`SV.stable∈`{.Agda} により安定である。
+**証明** 連言の二重否定から各条項の二重否定が得られる。三つの充足は、構成可能宇宙での充足関係の安定性 `stable⊨`{.Agda} により得られる。値域の条項の結論は帰属であり、`stable∈`{.Agda} により安定である。
 <!--/-->
 
 ```agda
@@ -1496,7 +1496,7 @@ stableInjCode F a b nn =
     stable⊨ (svAt zero) (F ∷ a ∷ []) (λ k → nn λ c → k (c .fst))
   , stable⊨ (domAt zero (suc zero)) (F ∷ a ∷ []) (λ k → nn λ c → k (c .snd .fst))
   , stable⊨ (injAt zero) (F ∷ a ∷ []) (λ k → nn λ c → k (c .snd .snd .fst))
-  , λ x y m → SV.stable∈ (y .fst) (b .fst) λ k → nn λ c → k (c .snd .snd .snd x y m)
+  , λ x y m → stable∈ (y .fst) (b .fst) λ k → nn λ c → k (c .snd .snd .snd x y m)
 ```
 
 <!--en-->

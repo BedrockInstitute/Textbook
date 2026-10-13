@@ -35,11 +35,11 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; trunc; sep; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; trunc; sep; _∈_; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst; sucʟ; sucʟ-fst )
@@ -84,7 +84,7 @@ Every existence claim below is a sheaf existential, so no decoding of a member i
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -98,16 +98,16 @@ Four pieces of vocabulary are needed. The module `E`{.Agda} is the expression la
 ```agda
 module E = CodingExpressions.PairExpression
 open import Cubical.Data.FinData.Properties using ( toℕ<n; fromℕ'; toFromId' )
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-Satisfaction of a formula over `S`{.Agda} comes from the absoluteness framework instantiated at the constructible universe, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter. We write it `δ ⊨ φ`{.Agda} for an environment `δ`{.Agda} and a formula `φ`{.Agda}; it is a null proposition, and `⟨ δ ⊨ φ ⟩♯`{.Agda} is its underlying type.
+Satisfaction of a formula over `S`{.Agda} comes from the absoluteness framework instantiated at the constructible universe, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter. We write it `δ ⊨̃ φ`{.Agda} for an environment `δ`{.Agda} and a formula `φ`{.Agda}; it is a null proposition, and `⟨ δ ⊨̃ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
-`S`{.Agda} 上公式的满足关系来自绝对性框架在可构造宇宙处的实例；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。对环境 `δ`{.Agda} 与公式 `φ`{.Agda}，我们把它写作 `δ ⊨ φ`{.Agda}；它是零化命题，`⟨ δ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
+`S`{.Agda} 上公式的满足关系来自绝对性框架在可构造宇宙处的实例；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。对环境 `δ`{.Agda} 与公式 `φ`{.Agda}，我们把它写作 `δ ⊨̃ φ`{.Agda}；它是零化命题，`⟨ δ ⊨̃ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
-`S`{.Agda} 上の論理式の充足関係は、絶対性の枠組みを構成可能宇宙で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。環境 `δ`{.Agda} と論理式 `φ`{.Agda} に対してそれを `δ ⊨ φ`{.Agda} と書く。これは零化命題であり、`⟨ δ ⊨ φ ⟩♯`{.Agda} がその基礎となる型である。
+`S`{.Agda} 上の論理式の充足関係は、絶対性の枠組みを構成可能宇宙で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。環境 `δ`{.Agda} と論理式 `φ`{.Agda} に対してそれを `δ ⊨̃ φ`{.Agda} と書く。これは零化命題であり、`⟨ δ ⊨̃ φ ⟩♯`{.Agda} がその基礎となる型である。
 <!--/-->
 
 <!--en-->
@@ -310,7 +310,7 @@ module _ {k : ℕ} (t ar w N0 N1 : Fin k) (δ : Vec S k)
 <!--/-->
 
 ```agda
-  isTm-out : ⟨ δ ⊨ isTm t ar w N0 N1 ⟩♯ → IsTmV Wv ((lookup t δ) .fst) ((lookup ar δ) .fst)
+  isTm-out : ⟨ δ ⊨̃ isTm t ar w N0 N1 ⟩♯ → IsTmV Wv ((lookup t δ) .fst) ((lookup ar δ) .fst)
   isTm-out h₀ = bind♯ h₀
     (λ { (inl h) → map♯
            (λ { (v , s , (e , v∈)) → inl (v .fst , (e ∙ cong (λ a → pr a (v .fst)) q0 , v∈)) })
@@ -346,8 +346,8 @@ The right branch is the same with the tag position `N1`{.Agda}, the numeral one 
 <!--/-->
 
 ```agda
-  isTm-in : IsTmV Wv ((lookup t δ) .fst) ((lookup ar δ) .fst) → ⟨ δ ⊨ isTm t ar w N0 N1 ⟩♯
-  isTm-in = recΩ (δ ⊨ isTm t ar w N0 N1)
+  isTm-in : IsTmV Wv ((lookup t δ) .fst) ((lookup ar δ) .fst) → ⟨ δ ⊨̃ isTm t ar w N0 N1 ⟩♯
+  isTm-in = recΩ (δ ⊨̃ isTm t ar w N0 N1)
     (λ { (inl (x , (e , x∈))) →
            ∣ inl (fillSnd t δ (lookup N0 δ) (down (lookup w δ) x x∈)
                     (e ∙ cong (λ a → pr a x) (sym q0)) (var i0 ∈̇ var (sh 2 w)) x∈ N0 refl) ∣♯
@@ -406,7 +406,7 @@ module _ {k : ℕ} (C ar r : Fin k) (δ : Vec S k) where
 <!--/-->
 
 ```agda
-  keyUp-out : ⟨ δ ⊨ keyUp C ar r ⟩♯ → pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst
+  keyUp-out : ⟨ δ ⊨̃ keyUp C ar r ⟩♯ → pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst
   keyUp-out = recΩ (pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ (lookup C δ) .fst)
     (λ { (c' , (c'∈ , h)) → recΩ (pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ (lookup C δ) .fst)
       (λ { (s , (s∈ , h')) → recΩ (pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ (lookup C δ) .fst)
@@ -456,7 +456,7 @@ The remaining arguments feed the inner existentials to the eliminators: `h'`{.Ag
 <!--/-->
 
 ```agda
-  keyUp-in : pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst → ⟨ δ ⊨ keyUp C ar r ⟩♯
+  keyUp-in : pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst → ⟨ δ ⊨̃ keyUp C ar r ⟩♯
   keyUp-in h = ∣ c' , (h , ∣ c .fst , (c .snd .fst , ∣ ar₊ , (c .snd .snd .fst
     , ( pr-in i2 i0 (sh 3 r) (ar₊ ∷ c .fst ∷ c' ∷ δ) (sym (cong (λ a → pr a ((lookup r δ) .fst)) (sucʟ-fst (lookup ar δ))))
       , suc-in (sh 3 ar) i0 (ar₊ ∷ c .fst ∷ c' ∷ δ) (sucʟ-fst (lookup ar δ)) )) ∣♯) ∣♯) ∣♯
@@ -525,7 +525,7 @@ module _ {k : ℕ} (C ar N a : Fin k) (δ : Vec S k) where
 <!--/-->
 
 ```agda
-  unKey-out : ⟨ δ ⊨ unKey C ar N a ⟩♯ → pr A (pr Nv ((lookup a δ) .fst)) ∈ᵗ Cv
+  unKey-out : ⟨ δ ⊨̃ unKey C ar N a ⟩♯ → pr A (pr Nv ((lookup a δ) .fst)) ∈ᵗ Cv
   unKey-out = E.member-out (keyExpr ar N (E.slot a)) (var C) δ
 ```
 
@@ -538,7 +538,7 @@ module _ {k : ℕ} (C ar N a : Fin k) (δ : Vec S k) where
 <!--/-->
 
 ```agda
-  unKey-in : pr A (pr Nv ((lookup a δ) .fst)) ∈ᵗ Cv → ⟨ δ ⊨ unKey C ar N a ⟩♯
+  unKey-in : pr A (pr Nv ((lookup a δ) .fst)) ∈ᵗ Cv → ⟨ δ ⊨̃ unKey C ar N a ⟩♯
   unKey-in = E.member-in (keyExpr ar N (E.slot a)) (var C) δ
 ```
 </div>
@@ -588,7 +588,7 @@ The payload pair is named once, so that the two readings state their conclusion 
 <!--/-->
 
 ```agda
-  binKey-out : ⟨ δ ⊨ binKey C ar N a b ⟩♯ → pr A (pr Nv P) ∈ᵗ Cv
+  binKey-out : ⟨ δ ⊨̃ binKey C ar N a b ⟩♯ → pr A (pr Nv P) ∈ᵗ Cv
   binKey-out = E.member-out (keyExpr ar N (E.pair (E.slot a) (E.slot b))) (var C) δ
 ```
 
@@ -601,7 +601,7 @@ The payload pair is named once, so that the two readings state their conclusion 
 <!--/-->
 
 ```agda
-  binKey-in : pr A (pr Nv P) ∈ᵗ Cv → ⟨ δ ⊨ binKey C ar N a b ⟩♯
+  binKey-in : pr A (pr Nv P) ∈ᵗ Cv → ⟨ δ ⊨̃ binKey C ar N a b ⟩♯
   binKey-in = E.member-in (keyExpr ar N (E.pair (E.slot a) (E.slot b))) (var C) δ
 ```
 </div>
@@ -652,7 +652,7 @@ The two term codes are the pairs of each tag with its value.
 <!--/-->
 
 ```agda
-  atomKey-out : ⟨ δ ⊨ atomKey C ar N Nx x Ny y ⟩♯ → pr A (pr Nv (pr T U)) ∈ᵗ Cv
+  atomKey-out : ⟨ δ ⊨̃ atomKey C ar N Nx x Ny y ⟩♯ → pr A (pr Nv (pr T U)) ∈ᵗ Cv
   atomKey-out = E.member-out (atomKeyExpr ar N Nx x Ny y) (var C) δ
 ```
 
@@ -665,7 +665,7 @@ The two term codes are the pairs of each tag with its value.
 <!--/-->
 
 ```agda
-  atomKey-in : pr A (pr Nv (pr T U)) ∈ᵗ Cv → ⟨ δ ⊨ atomKey C ar N Nx x Ny y ⟩♯
+  atomKey-in : pr A (pr Nv (pr T U)) ∈ᵗ Cv → ⟨ δ ⊨̃ atomKey C ar N Nx x Ny y ⟩♯
   atomKey-in = E.member-in (atomKeyExpr ar N Nx x Ny y) (var C) δ
 ```
 </div>
@@ -716,7 +716,7 @@ The term code `T`{.Agda} and the body code `Av`{.Agda} are named so that the rea
 <!--/-->
 
 ```agda
-  bndKey-out : ⟨ δ ⊨ bndKey C ar N Nx x a ⟩♯ → pr A (pr Nv (pr T Av)) ∈ᵗ Cv
+  bndKey-out : ⟨ δ ⊨̃ bndKey C ar N Nx x a ⟩♯ → pr A (pr Nv (pr T Av)) ∈ᵗ Cv
   bndKey-out = E.member-out (bndKeyExpr ar N Nx x a) (var C) δ
 ```
 
@@ -729,7 +729,7 @@ The term code `T`{.Agda} and the body code `Av`{.Agda} are named so that the rea
 <!--/-->
 
 ```agda
-  bndKey-in : pr A (pr Nv (pr T Av)) ∈ᵗ Cv → ⟨ δ ⊨ bndKey C ar N Nx x a ⟩♯
+  bndKey-in : pr A (pr Nv (pr T Av)) ∈ᵗ Cv → ⟨ δ ⊨̃ bndKey C ar N Nx x a ⟩♯
   bndKey-in = E.member-in (bndKeyExpr ar N Nx x a) (var C) δ
 ```
 </div>
@@ -843,7 +843,7 @@ The bounded body mixes the two: the first coordinate is a term code, and the key
 <!--/-->
 
 ```agda
-  atom-out : ⟨ δ ⊨ Sh.atomPay ⟩♯ → AtomP A R
+  atom-out : ⟨ δ ⊨̃ Sh.atomPay ⟩♯ → AtomP A R
   atom-out h = map♯
     (λ { (t , u , s , (e , (ht , hu))) → t .fst , u .fst
        , ( e , ( isTm-out i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) (u ∷ t ∷ s ∷ δ) q0 q1 ht
@@ -877,8 +877,8 @@ The existential that `map♯`{.Agda} acts on is the one supplied by `bothEx-out`
 <!--/-->
 
 ```agda
-  atom-in : AtomP A R → ⟨ δ ⊨ Sh.atomPay ⟩♯
-  atom-in = recΩ (δ ⊨ Sh.atomPay)
+  atom-in : AtomP A R → ⟨ δ ⊨̃ Sh.atomPay ⟩♯
+  atom-in = recΩ (δ ⊨̃ Sh.atomPay)
     (λ { (t , u , (e , (ht , hu))) →
       fillBoth i0 δ (fstS rS t u e) (sndS rS t u e) e tmBody
         ( isTm-in i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) (δ12 t u e) q0 q1 ht
@@ -914,7 +914,7 @@ The second conjunct is built the same way. The local environment `δ12`{.Agda} p
 <!--/-->
 
 ```agda
-  bin-out : ⟨ δ ⊨ Sh.binPay ⟩♯ → BinP A R
+  bin-out : ⟨ δ ⊨̃ Sh.binPay ⟩♯ → BinP A R
   bin-out h = map♯
     (λ { (a , b , s , (e , (ha , hb))) → a .fst , b .fst
        , ( e , ( subst ⟨_⟩♯ (appAt-adequate (sh 12 C) i8 i1 (b ∷ a ∷ s ∷ δ)) ha
@@ -948,8 +948,8 @@ Again the existential is the one that `bothEx-out`{.Agda} supplies.
 <!--/-->
 
 ```agda
-  bin-in : BinP A R → ⟨ δ ⊨ Sh.binPay ⟩♯
-  bin-in = recΩ (δ ⊨ Sh.binPay)
+  bin-in : BinP A R → ⟨ δ ⊨̃ Sh.binPay ⟩♯
+  bin-in = recΩ (δ ⊨̃ Sh.binPay)
     (λ { (a , b , (e , (ha , hb))) →
       fillBoth i0 δ (fstS rS a b e) (sndS rS a b e) e binBody
         ( subst ⟨_⟩♯ (sym (appAt-adequate (sh 12 C) i8 i1 (δ12 a b e))) ha
@@ -979,7 +979,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  con-out : ⟨ δ ⊨ Sh.conPay ⟩♯ → ConP A R
+  con-out : ⟨ δ ⊨̃ Sh.conPay ⟩♯ → ConP A R
   con-out h = h ∙ q0
 ```
 
@@ -992,7 +992,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  con-in : ConP A R → ⟨ δ ⊨ Sh.conPay ⟩♯
+  con-in : ConP A R → ⟨ δ ⊨̃ Sh.conPay ⟩♯
   con-in h = h ∙ sym q0
 ```
 
@@ -1005,7 +1005,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  qu-out : ⟨ δ ⊨ Sh.quPay ⟩♯ → QuP A R
+  qu-out : ⟨ δ ⊨̃ Sh.quPay ⟩♯ → QuP A R
   qu-out = keyUp-out (sh 9 C) i5 i0 δ
 ```
 
@@ -1018,7 +1018,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  qu-in : QuP A R → ⟨ δ ⊨ Sh.quPay ⟩♯
+  qu-in : QuP A R → ⟨ δ ⊨̃ Sh.quPay ⟩♯
   qu-in = keyUp-in (sh 9 C) i5 i0 δ
 ```
 
@@ -1037,7 +1037,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  bq-out : ⟨ δ ⊨ Sh.bqPay ⟩♯ → BqP A R
+  bq-out : ⟨ δ ⊨̃ Sh.bqPay ⟩♯ → BqP A R
   bq-out h = map♯
     (λ { (t , a , s , (e , (ht , ha))) → t .fst , a .fst
        , ( e , ( isTm-out i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) (a ∷ t ∷ s ∷ δ) q0 q1 ht
@@ -1071,8 +1071,8 @@ The existential that `map♯`{.Agda} acts on comes from `bothEx-out`{.Agda}.
 <!--/-->
 
 ```agda
-  bq-in : BqP A R → ⟨ δ ⊨ Sh.bqPay ⟩♯
-  bq-in = recΩ (δ ⊨ Sh.bqPay)
+  bq-in : BqP A R → ⟨ δ ⊨̃ Sh.bqPay ⟩♯
+  bq-in = recΩ (δ ⊨̃ Sh.bqPay)
     (λ { (t , a , (e , (ht , ha))) →
       fillBoth i0 δ (fstS rS t a e) (sndS rS t a e) e bqBody
         ( isTm-in i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) (δ12 t a e) q0 q1 ht
@@ -1102,7 +1102,7 @@ The second conjunct is `keyUp-in`{.Agda} in the environment of twelve entries `�
 <!--/-->
 
 ```agda
-  payN-out : (k : ℕ) → ⟨ δ ⊨ Sh.payN k ⟩♯ → PayN k A R
+  payN-out : (k : ℕ) → ⟨ δ ⊨̃ Sh.payN k ⟩♯ → PayN k A R
   payN-out 0 = atom-out
   payN-out 1 = atom-out
   payN-out 2 = bin-out
@@ -1147,7 +1147,7 @@ Tag nine uses `bq-out`{.Agda}. For a number above nine, the formula and the cond
 <!--/-->
 
 ```agda
-  payN-in : (k : ℕ) → PayN k A R → ⟨ δ ⊨ Sh.payN k ⟩♯
+  payN-in : (k : ℕ) → PayN k A R → ⟨ δ ⊨̃ Sh.payN k ⟩♯
   payN-in 0 = atom-in
   payN-in 1 = atom-in
   payN-in 2 = bin-in
@@ -1245,7 +1245,7 @@ The values `A`{.Agda} and `P`{.Agda} sit at `i3`{.Agda} and `i0`{.Agda}, and `pS
 <!--/-->
 
 ```agda
-  at-out : (j : Fin 10) → ⟨ δ ⊨ Sh.at j ⟩♯ → Key A P
+  at-out : (j : Fin 10) → ⟨ δ ⊨̃ Sh.at j ⟩♯ → Key A P
   at-out j h = map♯
     (λ { (r , s , (e , hp)) → j , r .fst
        , ( e ∙ cong (λ a → pr a (r .fst)) (tg j)
@@ -1279,7 +1279,7 @@ The existential that `map♯`{.Agda} acts on is the one supplied by `sndEx-out`{
 <!--/-->
 
 ```agda
-  at-in : (j : Fin 10) (r : V♯) (e : P ≡ pr (# (toℕ j)) r) → PayN (toℕ j) A r → ⟨ δ ⊨ Sh.at j ⟩♯
+  at-in : (j : Fin 10) (r : V♯) (e : P ≡ pr (# (toℕ j)) r) → PayN (toℕ j) A r → ⟨ δ ⊨̃ Sh.at j ⟩♯
   at-in j r e pay =
     fillSnd i0 δ (lookup (sh 7 (N j)) δ) rS e' (Sh.pay j)
       (PayRead.payN-in C w N (rS ∷ container pS (lookup (sh 7 (N j)) δ) rS e' .fst ∷ δ) tg (toℕ j) pay)
@@ -1311,7 +1311,7 @@ The payload `rS`{.Agda} is the second coordinate of the tagged payload, presente
 <!--/-->
 
 ```agda
-  ten-out : ⟨ δ ⊨ Sh.ten ⟩♯ → Key A P
+  ten-out : ⟨ δ ⊨̃ Sh.ten ⟩♯ → Key A P
   ten-out h = bind♯ (bigOr-out δ 9 Sh.at h) (λ { (j , hj) → at-out j hj })
 ```
 
@@ -1324,8 +1324,8 @@ The payload `rS`{.Agda} is the second coordinate of the tagged payload, presente
 <!--/-->
 
 ```agda
-  ten-in : Key A P → ⟨ δ ⊨ Sh.ten ⟩♯
-  ten-in = recΩ (δ ⊨ Sh.ten)
+  ten-in : Key A P → ⟨ δ ⊨̃ Sh.ten ⟩♯
+  ten-in = recΩ (δ ⊨̃ Sh.ten)
     (λ { (j , r , (e , pay)) → bigOr-in δ 9 Sh.at j (at-in j r e pay) })
 ```
 </div>
@@ -1404,7 +1404,7 @@ The formula `inner`{.Agda} is the body under the second existential: the code `c
 <!--/-->
 
 ```agda
-  shape-out : ⟨ γ ⊨ shapeAt C w E N ⟩♯ → (c : S) → c .fst ∈ᵗ Cv → Shaped (c .fst)
+  shape-out : ⟨ γ ⊨̃ shapeAt C w E N ⟩♯ → (c : S) → c .fst ∈ᵗ Cv → Shaped (c .fst)
   shape-out h c c∈ = bind♯ (h c c∈)
     (λ { (q , (q∈ , hb)) → bind♯ (bothEx-out i0 inner (q ∷ c ∷ γ) hb)
       (λ { (ar , F , s , (eq , hs)) → map♯
@@ -1441,8 +1441,8 @@ The payload `p`{.Agda} and the equation `ec`{.Agda} of `c`{.Agda} with the pair 
 <!--/-->
 
 ```agda
-  shape-in : ((c : S) → c .fst ∈ᵗ Cv → Shaped (c .fst)) → ⟨ γ ⊨ shapeAt C w E N ⟩♯
-  shape-in k c c∈ = recΩ ((c ∷ γ) ⊨ ∃̇∈ (var (sh 1 E)) (bothEx i0 inner))
+  shape-in : ((c : S) → c .fst ∈ᵗ Cv → Shaped (c .fst)) → ⟨ γ ⊨̃ shapeAt C w E N ⟩♯
+  shape-in k c c∈ = recΩ ((c ∷ γ) ⊨̃ ∃̇∈ (var (sh 1 E)) (bothEx i0 inner))
     (λ { (ar , F , p , (q∈ , (ec , key))) →
       let qS = down (lookup E γ) (pr ar F) q∈
           arS = fstS qS ar F refl
@@ -1545,7 +1545,7 @@ The clauses come from `Close`{.Agda}, opened under the local name `Cl`{.Agda}.
 
 ```agda
   atomClose-out : (k Nx Ny : Fin 10) (X : Fin (4 + m)) (Y : Fin (5 + m))
-                → ⟨ δ ⊨ Cl.atomClose k Nx Ny X Y ⟩♯
+                → ⟨ δ ⊨̃ Cl.atomClose k Nx Ny X Y ⟩♯
                 → (x y : S) → x .fst ∈ᵗ (lookup X δ) .fst → y .fst ∈ᵗ (lookup Y (x ∷ δ)) .fst
                 → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (pr (# (toℕ Ny)) (y .fst)))) ∈ᵗ Cv
   atomClose-out k Nx Ny X Y h x y x∈ y∈ =
@@ -1577,7 +1577,7 @@ The clauses come from `Close`{.Agda}, opened under the local name `Cl`{.Agda}.
   atomClose-in : (k Nx Ny : Fin 10) (X : Fin (4 + m)) (Y : Fin (5 + m))
                → ((x y : S) → x .fst ∈ᵗ (lookup X δ) .fst → y .fst ∈ᵗ (lookup Y (x ∷ δ)) .fst
                   → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (pr (# (toℕ Ny)) (y .fst)))) ∈ᵗ Cv)
-               → ⟨ δ ⊨ Cl.atomClose k Nx Ny X Y ⟩♯
+               → ⟨ δ ⊨̃ Cl.atomClose k Nx Ny X Y ⟩♯
   atomClose-in k Nx Ny X Y g x x∈ y y∈ =
 ```
 
@@ -1605,7 +1605,7 @@ The clauses come from `Close`{.Agda}, opened under the local name `Cl`{.Agda}.
 <!--/-->
 
 ```agda
-  binClose-out : (k : Fin 10) → ⟨ δ ⊨ Cl.binClose k ⟩♯
+  binClose-out : (k : Fin 10) → ⟨ δ ⊨̃ Cl.binClose k ⟩♯
                → (c₁ c₂ a b : S) → c₁ .fst ∈ᵗ Cv → c₂ .fst ∈ᵗ Cv
                → c₁ .fst ≡ pr A (a .fst) → c₂ .fst ≡ pr A (b .fst)
                → pr A (pr (# (toℕ k)) (pr (a .fst) (b .fst))) ∈ᵗ Cv
@@ -1671,7 +1671,7 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
               → ((c₁ c₂ a b : S) → c₁ .fst ∈ᵗ Cv → c₂ .fst ∈ᵗ Cv
                  → c₁ .fst ≡ pr A (a .fst) → c₂ .fst ≡ pr A (b .fst)
                  → pr A (pr (# (toℕ k)) (pr (a .fst) (b .fst))) ∈ᵗ Cv)
-              → ⟨ δ ⊨ Cl.binClose k ⟩♯
+              → ⟨ δ ⊨̃ Cl.binClose k ⟩♯
 ```
 
 <!--en-->
@@ -1699,7 +1699,7 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 <!--/-->
 
 ```agda
-  conClose-out : (k : Fin 10) → ⟨ δ ⊨ Cl.conClose k ⟩♯ → pr A (pr (# (toℕ k)) (# 0)) ∈ᵗ Cv
+  conClose-out : (k : Fin 10) → ⟨ δ ⊨̃ Cl.conClose k ⟩♯ → pr A (pr (# (toℕ k)) (# 0)) ∈ᵗ Cv
   conClose-out k h =
     subst (λ u → u ∈ᵗ Cv) (cong (pr A) (cong₂ pr (tg k) (tg f0)))
       (unKey-out (sh 4 C) i1 (sh 4 (N k)) (sh 4 (N f0)) δ h)
@@ -1714,7 +1714,7 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 <!--/-->
 
 ```agda
-  conClose-in : (k : Fin 10) → pr A (pr (# (toℕ k)) (# 0)) ∈ᵗ Cv → ⟨ δ ⊨ Cl.conClose k ⟩♯
+  conClose-in : (k : Fin 10) → pr A (pr (# (toℕ k)) (# 0)) ∈ᵗ Cv → ⟨ δ ⊨̃ Cl.conClose k ⟩♯
   conClose-in k h =
     unKey-in (sh 4 C) i1 (sh 4 (N k)) (sh 4 (N f0)) δ
       (subst (λ u → u ∈ᵗ Cv) (sym (cong (pr A) (cong₂ pr (tg k) (tg f0)))) h)
@@ -1729,7 +1729,7 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 <!--/-->
 
 ```agda
-  quClose-out : (k : Fin 10) → ⟨ δ ⊨ Cl.quClose k ⟩♯
+  quClose-out : (k : Fin 10) → ⟨ δ ⊨̃ Cl.quClose k ⟩♯
               → (c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
               → pr A (pr (# (toℕ k)) (a .fst)) ∈ᵗ Cv
   quClose-out k h c₁ ar₊ a c₁∈ e₁ es =
@@ -1776,7 +1776,7 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar₊`{.Ag
   quClose-in : (k : Fin 10)
              → ((c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
                 → pr A (pr (# (toℕ k)) (a .fst)) ∈ᵗ Cv)
-             → ⟨ δ ⊨ Cl.quClose k ⟩♯
+             → ⟨ δ ⊨̃ Cl.quClose k ⟩♯
   quClose-in k g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (c₁ ∷ δ) (λ ar₊ a s s∈ ar₊∈ a∈ e₁ hs →
 ```
 
@@ -1803,7 +1803,7 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar₊`{.Ag
 <!--/-->
 
 ```agda
-  bqClose-out : (k Nx : Fin 10) (X : Fin (8 + m)) → ⟨ δ ⊨ Cl.bqClose k Nx X ⟩♯
+  bqClose-out : (k Nx : Fin 10) (X : Fin (8 + m)) → ⟨ δ ⊨̃ Cl.bqClose k Nx X ⟩♯
               → (c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → (e₁ : c₁ .fst ≡ pr (ar₊ .fst) (a .fst)) → ar₊ .fst ≡ sucV A
               → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar₊ ∷ container c₁ ar₊ a e₁ .fst ∷ c₁ ∷ δ)) .fst
               → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (a .fst))) ∈ᵗ Cv
@@ -1853,7 +1853,7 @@ The environment `δ8`{.Agda} is the one of the unbounded case, and the bound is 
              → ((c₁ ar₊ a s : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
                 → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ)) .fst
                 → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (a .fst))) ∈ᵗ Cv)
-             → ⟨ δ ⊨ Cl.bqClose k Nx X ⟩♯
+             → ⟨ δ ⊨̃ Cl.bqClose k Nx X ⟩♯
 ```
 
 <!--en-->
@@ -2112,8 +2112,8 @@ The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term
 ```agda
 tmWit : ∀ {j} (ti Ni Ai : Fin j) (env : Vec S j)
       → IsTmV ((lookup Ai env) .fst) ((lookup ti env) .fst) ((lookup Ni env) .fst)
-      → ⟨ env ⊨ isTmAt ti Ni Ai ⟩♯
-tmWit ti Ni Ai env = recΩ (env ⊨ isTmAt ti Ni Ai)
+      → ⟨ env ⊨̃ isTmAt ti Ni Ai ⟩♯
+tmWit ti Ni Ai env = recΩ (env ⊨̃ isTmAt ti Ni Ai)
   (λ { (inl (x , (e , x∈))) →
 ```
 
@@ -2172,7 +2172,7 @@ We write `Cv`{.Agda}, `CS`{.Agda} and `Wv`{.Agda} for the candidate set, its ele
 module CodesSound {m : ℕ} (C w E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
   (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
   (arity : (n F : S) → pr (n .fst) (F .fst) ∈ᵗ (lookup E γ) .fst → ∥ Σ[ k ∶ ℕ ] (n .fst ≡ # k) ∥♯[ ℓ ])
-  (hs : ⟨ γ ⊨ shapeAt C w E N ⟩♯) where
+  (hs : ⟨ γ ⊨̃ shapeAt C w E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -2333,7 +2333,7 @@ The body component of the payload is identified with `b`{.Agda} by pair injectiv
 <!--/-->
 
 ```agda
-    hcl : (c : S) → ⟨ δ' c ⊨ closedAt zero ⟩♯
+    hcl : (c : S) → ⟨ δ' c ⊨̃ closedAt zero ⟩♯
     hcl c = closedAt-in zero (δ' c)
       ( binSameClosed-in zero 2 (δ' c) (binAt 2 refl)
       , ( binSameClosed-in zero 3 (δ' c) (binAt 3 refl)
@@ -2437,7 +2437,7 @@ The environment `env4`{.Agda} puts two coordinates and an arity on top of the me
       pairWit : (k : ℕ) (rel : Formula S (4 + (2 + m))) (c' arS rS : S)
               → c' .fst ≡ pr (arS .fst) (pr (# k) (rS .fst))
               → (t u : V♯) → rS .fst ≡ pr t u
-              → ((tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨ rel ⟩♯)
+              → ((tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨̃ rel ⟩♯)
               → BinWit k rel (δ' c) c'
 ```
 
@@ -2466,7 +2466,7 @@ The coordinates of the payload are presented as elements of `S`{.Agda} by `fstS`
 
 ```agda
       both : (c' arS : S) (t u : V♯) → IsTmV Wv t (arS .fst) → IsTmV Wv u (arS .fst)
-           → (tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨ bothTm (sh 2 w) ⟩♯
+           → (tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨̃ bothTm (sh 2 w) ⟩♯
       both c' arS t u ht hu tS uS qt qu =
           tmWit (suc zero) (suc (suc zero)) (sh 4 (sh 2 w)) (env4 c' arS uS tS)
             (subst (λ x → IsTmV Wv x (arS .fst)) (sym qt) ht)
@@ -2495,7 +2495,7 @@ The second coordinate is treated in the same way, and the two witnesses make the
 
 ```agda
       first : (c' arS : S) (t u : V♯) → IsTmV Wv t (arS .fst)
-            → (tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨ fstTm (sh 2 w) ⟩♯
+            → (tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨̃ fstTm (sh 2 w) ⟩♯
       first c' arS t u ht tS uS qt qu =
         tmWit (suc zero) (suc (suc zero)) (sh 4 (sh 2 w)) (env4 c' arS uS tS)
           (subst (λ x → IsTmV Wv x (arS .fst)) (sym qt) ht)
@@ -2619,7 +2619,7 @@ The bounded existential quantifier has the same payload shape and takes the last
 <!--/-->
 
 ```agda
-    hsh : (c : S) → ⟨ δ' c ⊨ shapedAt zero (sh 2 w) ⟩♯
+    hsh : (c : S) → ⟨ δ' c ⊨̃ shapedAt zero (sh 2 w) ⟩♯
     hsh c = shaped-in zero (sh 2 w) (δ' c) (wit c)
 ```
 
@@ -2632,7 +2632,7 @@ The bounded existential quantifier has the same payload shape and takes the last
 <!--/-->
 
 ```agda
-  closed : ⟨ γ ⊨ closedAt C ⟩♯
+  closed : ⟨ γ ⊨̃ closedAt C ⟩♯
   closed = closedAt-in C γ
     ( binSameClosed-in C 2 γ (binAt 2 refl)
     , ( binSameClosed-in C 3 γ (binAt 3 refl)
@@ -2736,7 +2736,7 @@ Completeness goes in the generating direction. A set that satisfies the closure 
 module CodesComplete {m : ℕ} (C w E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
   (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
   (arity∈ : (n : ℕ) → pr (# n) ((envSet W n) .fst) ∈ᵗ (lookup E γ) .fst)
-  (hc : ⟨ γ ⊨ closeAt C w E N ⟩♯) where
+  (hc : ⟨ γ ⊨̃ closeAt C w E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -2827,7 +2827,7 @@ We write `Cv`{.Agda} for the candidate set. Completeness places every genuine fo
 <!--/-->
 
 ```agda
-    frame : (n : ℕ) → ⟨ δ4 n ⊨ Close.all C w N ⟩♯
+    frame : (n : ℕ) → ⟨ δ4 n ⊨̃ Close.all C w N ⟩♯
     frame n = useBoth i0 (qS n ∷ γ) (nn n) (envSet W n) refl (Close.all C w N) (hc (qS n) (arity∈ n))
 ```
 
@@ -3111,7 +3111,7 @@ The bounded quantifiers pair the legal code of the bounding term with the key of
 <!--/-->
 
 ```agda
-    shape : ⟨ γ ⊨ shapeAt C w E N ⟩♯
+    shape : ⟨ γ ⊨̃ shapeAt C w E N ⟩♯
     shape = ShapeRead.shape-in C w E N γ tg (λ c c∈ → map♯
       (λ { (n , ψ , e) → # n , (envSet W n) .fst , cd ψ , (entry∈ n , (e , keyOf ψ)) })
       (AllCodes-out W c (subst (λ u → c .fst ∈ᵗ u) qC c∈)))
@@ -3285,7 +3285,7 @@ Within this fixed context, `CR`{.Agda} turns the satisfaction of each closure cl
                → (op : Term Ab n → Term Ab n → Formula Ab n)
                → ((t u : Term Ab n) → cd (op t u) ≡ pr (# (toℕ k)) (pr (ct t) (ct u)))
                → TmDec Nx ((lookup X δ4) .fst) → ((x : S) → TmDec Ny ((lookup Y (x ∷ δ4)) .fst))
-               → ⟨ δ4 ⊨ Cl.atomClose k Nx Ny X Y ⟩♯
+               → ⟨ δ4 ⊨̃ Cl.atomClose k Nx Ny X Y ⟩♯
 ```
 
 <!--en-->
@@ -3345,7 +3345,7 @@ With the terms `t`{.Agda} and `u`{.Agda} in hand, the equation is assembled in t
 ```agda
         binIn : (k : Fin 10) (op : Formula Ab n → Formula Ab n → Formula Ab n)
               → ((a b : Formula Ab n) → cd (op a b) ≡ pr (# (toℕ k)) (pr (cd a) (cd b)))
-              → ⟨ δ4 ⊨ Cl.binClose k ⟩♯
+              → ⟨ δ4 ⊨̃ Cl.binClose k ⟩♯
         binIn k op code = CR.binClose-in k (λ c₁ c₂ a b c₁∈ c₂∈ e₁ e₂ →
           let d1 : ∥ FoAt n (a .fst) ∥♯[ ℓ ]
 ```
@@ -3403,7 +3403,7 @@ The outer elimination takes the first decoding `d1`{.Agda}, and the inner one is
 <!--/-->
 
 ```agda
-        conIn : (k : Fin 10) (c₀ : Formula Ab n) → cd c₀ ≡ pr (# (toℕ k)) (# 0) → ⟨ δ4 ⊨ Cl.conClose k ⟩♯
+        conIn : (k : Fin 10) (c₀ : Formula Ab n) → cd c₀ ≡ pr (# (toℕ k)) (# 0) → ⟨ δ4 ⊨̃ Cl.conClose k ⟩♯
         conIn k c₀ code = CR.conClose-in k (in-key c₀ (pr A (pr (# (toℕ k)) (# 0))) (cong₂ pr qa (sym code)))
 ```
 
@@ -3424,7 +3424,7 @@ The outer elimination takes the first decoding `d1`{.Agda}, and the inner one is
 ```agda
         quIn : (k : Fin 10) (op : Formula Ab (suc n) → Formula Ab n)
              → ((a : Formula Ab (suc n)) → cd (op a) ≡ pr (# (toℕ k)) (cd a))
-             → ⟨ δ4 ⊨ Cl.quClose k ⟩♯
+             → ⟨ δ4 ⊨̃ Cl.quClose k ⟩♯
         quIn k op code = CR.quClose-in k (λ c₁ ar₊ a c₁∈ e₁ es →
           let d1 : ∥ FoAt (suc n) (a .fst) ∥♯[ ℓ ]
 ```
@@ -3470,7 +3470,7 @@ The remaining argument is the decoding `d1`{.Agda} that `recΩ`{.Agda} eliminate
              → (op : Term Ab n → Formula Ab (suc n) → Formula Ab n)
              → ((t : Term Ab n) (a : Formula Ab (suc n)) → cd (op t a) ≡ pr (# (toℕ k)) (pr (ct t) (cd a)))
              → ((ar₊ a s' c₁ : S) → TmDec Nx ((lookup X (a ∷ ar₊ ∷ s' ∷ c₁ ∷ δ4)) .fst))
-             → ⟨ δ4 ⊨ Cl.bqClose k Nx X ⟩♯
+             → ⟨ δ4 ⊨̃ Cl.bqClose k Nx X ⟩♯
 ```
 
 <!--en-->
@@ -3528,7 +3528,7 @@ With the term `t`{.Agda} and the body `ψ₁`{.Agda} in hand, their code equatio
 <!--/-->
 
 ```agda
-      all : ⟨ δ4 ⊨ Cl.all ⟩♯
+      all : ⟨ δ4 ⊨̃ Cl.all ⟩♯
       all =
           atomIn f0 f0 f0 (sh 4 w) (sh 5 w) _∈̇_ (λ _ _ → refl) conDec (λ _ → conDec)
         , ( atomIn f0 f0 f1 (sh 4 w) i2 _∈̇_ (λ _ _ → refl) conDec (λ _ → varDec n A qa)
@@ -3601,9 +3601,9 @@ The last four clauses treat the bounded universal and existential quantifiers. E
 <!--/-->
 
 ```agda
-    close : ⟨ γ ⊨ closeAt C w E N ⟩♯
+    close : ⟨ γ ⊨̃ closeAt C w E N ⟩♯
     close q q∈ = bothAll-in i0 (Close.all C w N) (q ∷ γ) (λ ar F s s∈ ar∈ F∈ e →
-      recΩ ((F ∷ ar ∷ s ∷ q ∷ γ) ⊨ Close.all C w N)
+      recΩ ((F ∷ ar ∷ s ∷ q ∷ γ) ⊨̃ Close.all C w N)
         (λ { (n , qp) → At.all q q∈ ar F s n (pr-inj (sym e ∙ qp) .fst) })
         (Tower.tower-out W q (subst (λ u → q .fst ∈ᵗ u) qE q∈)))
 ```
@@ -3617,7 +3617,7 @@ The last four clauses treat the bounded universal and existential quantifiers. E
 <!--/-->
 
 ```agda
-  holds : ⟨ γ ⊨ codesAt C w E N ⟩♯
+  holds : ⟨ γ ⊨̃ codesAt C w E N ⟩♯
   holds = shape , close
 ```
 </div>

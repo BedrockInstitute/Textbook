@@ -37,9 +37,9 @@ module L.Coding.SatisfactionGraphSet {ℓ : Level} (ds : Description ℓ) (Ω♯
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_] )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( AllCodes )
 open import FOL.Syntax using ( Formula )
 open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( module Table )
@@ -62,16 +62,16 @@ The elements of the constructible universe are sets together with a proof of con
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Formulas are read in the constructible universe by the shared satisfaction relation, imported from `L.Constructible`{.Agda}. It gives the satisfaction `_⊨_`{.Agda} of a formula under an environment as a null proposition. The structure is the ambient one restricted to the constructible sets, which is `𝒮ʟ`{.Agda}, and constants are interpreted by themselves. So `_⊨_`{.Agda} says directly that a formula holds in the constructible universe, with no comparison with the ambient semantics.
+Formulas are read in the constructible universe by the shared satisfaction relation, imported from `L.Constructible`{.Agda}. It gives the satisfaction `_⊨̃_`{.Agda} of a formula under an environment as a null proposition. The structure is the ambient one restricted to the constructible sets, which is `𝒮̃ʟ`{.Agda}, and constants are interpreted by themselves. So `_⊨̃_`{.Agda} says directly that a formula holds in the constructible universe, with no comparison with the ambient semantics.
 <!--zh-->
-公式在可构造宇宙中由共用的满足关系读取，该关系从 `L.Constructible`{.Agda} 导入。它把一条公式在某个环境下的满足关系 `_⊨_`{.Agda} 给成零化命题。这里的结构是限制到可构造集合上的环境结构，即 `𝒮ʟ`{.Agda}，常元由它们自身解释。所以 `_⊨_`{.Agda} 直接说明一条公式在可构造宇宙中成立，而不需要与环境语义作比较。
+公式在可构造宇宙中由共用的满足关系读取，该关系从 `L.Constructible`{.Agda} 导入。它把一条公式在某个环境下的满足关系 `_⊨̃_`{.Agda} 给成零化命题。这里的结构是限制到可构造集合上的环境结构，即 `𝒮̃ʟ`{.Agda}，常元由它们自身解释。所以 `_⊨̃_`{.Agda} 直接说明一条公式在可构造宇宙中成立，而不需要与环境语义作比较。
 <!--ja-->
-論理式は、`L.Constructible`{.Agda} から取り込む共有の充足関係によって構成可能宇宙で読まれる。これは、環境のもとでの論理式の充足関係 `_⊨_`{.Agda} を零化命題として与える。構造は周囲の構造を構成可能集合に制限したもの、すなわち `𝒮ʟ`{.Agda} であり、定数はそれ自身によって解釈される。したがって `_⊨_`{.Agda} は、論理式が構成可能宇宙で成り立つことを直接述べ、周囲の意味論との比較は要らない。
+論理式は、`L.Constructible`{.Agda} から取り込む共有の充足関係によって構成可能宇宙で読まれる。これは、環境のもとでの論理式の充足関係 `_⊨̃_`{.Agda} を零化命題として与える。構造は周囲の構造を構成可能集合に制限したもの、すなわち `𝒮̃ʟ`{.Agda} であり、定数はそれ自身によって解釈される。したがって `_⊨̃_`{.Agda} は、論理式が構成可能宇宙で成り立つことを直接述べ、周囲の意味論との比較は要らない。
 <!--/-->
 
 <!--en-->
@@ -154,7 +154,7 @@ Two facts make the graph formula functional. The first, existence, says that the
 <!--/-->
 
 ```agda
-      defines' : (x : S) (mx : x .fst ∈ᵗ (AllCodes W) .fst) → ⟨ (valOf x mx ∷ x ∷ []) ⊨ gr ⟩♯
+      defines' : (x : S) (mx : x .fst ∈ᵗ (AllCodes W) .fst) → ⟨ (valOf x mx ∷ x ∷ []) ⊨̃ gr ⟩♯
       defines' x mx = Table.funct W W x mx .fst .snd
 ```
 
@@ -173,7 +173,7 @@ The second fact, uniqueness, says that any other value satisfying the formula at
 <!--/-->
 
 ```agda
-      only' : (x : S) (mx : x .fst ∈ᵗ (AllCodes W) .fst) (y : S) → ⟨ (y ∷ x ∷ []) ⊨ gr ⟩♯ → y ≡ valOf x mx
+      only' : (x : S) (mx : x .fst ∈ᵗ (AllCodes W) .fst) (y : S) → ⟨ (y ∷ x ∷ []) ⊨̃ gr ⟩♯ → y ≡ valOf x mx
       only' x mx y h = sym (Table.val-uniq W W x mx y h)
 ```
 
@@ -190,7 +190,7 @@ The second fact, uniqueness, says that any other value satisfying the formula at
     M = record
       { dom = AllCodes W ; graph = gr
       ; funct = λ x mx → (valOf x mx , defines' x mx)
-          , λ { (y , h) → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨ gr) .fst .snd) (sym (only' x mx y h)) } }
+          , λ { (y , h) → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨̃ gr) .fst .snd) (sym (only' x mx y h)) } }
 ```
 
 <!--en-->

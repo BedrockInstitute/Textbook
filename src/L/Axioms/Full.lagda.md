@@ -36,8 +36,8 @@ open import FOL.Syntax using ( con; Formula; ∃̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 open import FOL.Manipulation.Relativization using ( relativize; Δ₀-relativize )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; Lset; Lset-trans; Lset-mono; _⊨_ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; Lset; Lset-trans; Lset-mono; _⊨̃_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Separation {ℓ} Ω♯r using ( module FunctionalImage; separateΔ₀ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
@@ -47,35 +47,35 @@ open import L.FormulaReflection {ℓ} ds Ω♯r using ( mkReflect )
 <!--en-->
 ## The setting
 
-Separation and replacement are the two axiom schemas of the theory, and their instances are indexed by formulas. We state them in the constructible structure `𝒮ʟ`{.Agda}, whose carrier `S`{.Agda} consists of the constructible sets and whose membership `_∈ˢ_`{.Agda} takes values in the null propositions. The statements use `SetOf Q`{.Agda}, the type of sets whose members are exactly the elements satisfying `Q`{.Agda}, from the vocabulary `ModelL`{.Agda} of a set-theoretic structure. The axiom for a class `Q`{.Agda} is the contractibility of `SetOf Q`{.Agda}.
+Separation and replacement are the two axiom schemas of the theory, and their instances are indexed by formulas. We state them in the constructible structure `𝒮̃ʟ`{.Agda}, whose carrier `S`{.Agda} consists of the constructible sets and whose membership `_∈ˢ_`{.Agda} takes values in the null propositions. The statements use `SetOf Q`{.Agda}, the type of sets whose members are exactly the elements satisfying `Q`{.Agda}, from the vocabulary `ModelL`{.Agda} of a set-theoretic structure. The axiom for a class `Q`{.Agda} is the contractibility of `SetOf Q`{.Agda}.
 <!--zh-->
 ## 设置
 
-分离与替换是理论中的两个公理模式，其实例由公式编号。我们在可构造结构 `𝒮ʟ`{.Agda} 中陈述它们，其载体 `S`{.Agda} 由可构造集合组成，成员关系 `_∈ˢ_`{.Agda} 取值于零化命题。陈述用到集合论结构的词汇 `ModelL`{.Agda} 中的 `SetOf Q`{.Agda}，即元素恰是满足 `Q`{.Agda} 者的集合所成的类型。类 `Q`{.Agda} 对应的公理是 `SetOf Q`{.Agda} 的可缩性。
+分离与替换是理论中的两个公理模式，其实例由公式编号。我们在可构造结构 `𝒮̃ʟ`{.Agda} 中陈述它们，其载体 `S`{.Agda} 由可构造集合组成，成员关系 `_∈ˢ_`{.Agda} 取值于零化命题。陈述用到集合论结构的词汇 `ModelL`{.Agda} 中的 `SetOf Q`{.Agda}，即元素恰是满足 `Q`{.Agda} 者的集合所成的类型。类 `Q`{.Agda} 对应的公理是 `SetOf Q`{.Agda} 的可缩性。
 <!--ja-->
 ## 設定
 
-分出と置換は理論の二つの公理図式であり、その実例は論理式で添字付けられる。これらを構成可能構造 `𝒮ʟ`{.Agda} の中で述べる。その台 `S`{.Agda} は構成可能集合からなり、帰属関係 `_∈ˢ_`{.Agda} は零化命題に値をとる。主張には、集合論的構造の語彙 `ModelL`{.Agda} の `SetOf Q`{.Agda}、すなわち `Q`{.Agda} を満たす要素だけを要素とする集合の型を使う。クラス `Q`{.Agda} に対する公理は `SetOf Q`{.Agda} の可縮性である。
+分出と置換は理論の二つの公理図式であり、その実例は論理式で添字付けられる。これらを構成可能構造 `𝒮̃ʟ`{.Agda} の中で述べる。その台 `S`{.Agda} は構成可能集合からなり、帰属関係 `_∈ˢ_`{.Agda} は零化命題に値をとる。主張には、集合論的構造の語彙 `ModelL`{.Agda} の `SetOf Q`{.Agda}、すなわち `Q`{.Agda} を満たす要素だけを要素とする集合の型を使う。クラス `Q`{.Agda} に対する公理は `SetOf Q`{.Agda} の可縮性である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-Formulas are interpreted in `𝒮ʟ`{.Agda} by the satisfaction relation `γ ⊨ φ`{.Agda} that `L.Constructible`{.Agda} obtains from the absoluteness machinery and shares with every later chapter. The module `Ren`{.Agda} provides the renaming theorem for this structure, which we use to exchange two variables of a formula.
+Formulas are interpreted in `𝒮̃ʟ`{.Agda} by the satisfaction relation `γ ⊨̃ φ`{.Agda} that `L.Constructible`{.Agda} obtains from the absoluteness machinery and shares with every later chapter. The module `Ren`{.Agda} provides the renaming theorem for this structure, which we use to exchange two variables of a formula.
 <!--zh-->
-公式在 `𝒮ʟ`{.Agda} 中由满足关系 `γ ⊨ φ`{.Agda} 解释，这个关系由 `L.Constructible`{.Agda} 从绝对性设施得到，并为后续各章共用。模块 `Ren`{.Agda} 为这个结构提供改名定理，我们用它交换公式的两个变元。
+公式在 `𝒮̃ʟ`{.Agda} 中由满足关系 `γ ⊨̃ φ`{.Agda} 解释，这个关系由 `L.Constructible`{.Agda} 从绝对性设施得到，并为后续各章共用。模块 `Ren`{.Agda} 为这个结构提供改名定理，我们用它交换公式的两个变元。
 <!--ja-->
-論理式は、充足関係 `γ ⊨ φ`{.Agda} によって `𝒮ʟ`{.Agda} の中で解釈される。この関係は `L.Constructible`{.Agda} が絶対性の仕組みから作り、後の章と共有するものである。モジュール `Ren`{.Agda} はこの構造に対する改名定理を提供し、これを論理式の二つの変数を入れ替えるために使う。
+論理式は、充足関係 `γ ⊨̃ φ`{.Agda} によって `𝒮̃ʟ`{.Agda} の中で解釈される。この関係は `L.Constructible`{.Agda} が絶対性の仕組みから作り、後の章と共有するものである。モジュール `Ren`{.Agda} はこの構造に対する改名定理を提供し、これを論理式の二つの変数を入れ替えるために使う。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
-module Ren = Sat 𝒮ʟ id
+module Ren = Sat 𝒮̃ʟ id
 ```
 
 <!--en-->
@@ -149,7 +149,7 @@ The environments `x ∷ z ∷ []`{.Agda} and `z ∷ x ∷ []`{.Agda} agree along
 
 ```agda
   ⊨-swap : (φ : Formula S 2) (x z : S)
-         → ((x ∷ z ∷ []) ⊨ swapFo φ) ≡ ((z ∷ x ∷ []) ⊨ φ)
+         → ((x ∷ z ∷ []) ⊨̃ swapFo φ) ≡ ((z ∷ x ∷ []) ⊨̃ φ)
   ⊨-swap φ x z = Ren.⊨-rename swap φ (x ∷ z ∷ []) (z ∷ x ∷ []) (swapAgrees x z)
 ```
 
@@ -175,7 +175,7 @@ Bounded separation, `separateΔ₀`{.Agda}, handles formulas whose quantifiers a
 
 ```agda
 hasSeparationL : (a : S) (φ : Formula S 1)
-               → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+               → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ)))
 ```
 
 <!--en-->
@@ -256,7 +256,7 @@ Let `x`{.Agda} be an element of `a`{.Agda}. By `transIn`{.Agda}, `x`{.Agda} belo
 <!--/-->
 
 ```agda
-  bridge : (x : S) → ⟨ x ∈ˢ a ⟩♯ → ((x ∷ []) ⊨ φ) ≡ ((x ∷ []) ⊨ relativize c φ)
+  bridge : (x : S) → ⟨ x ∈ˢ a ⟩♯ → ((x ∷ []) ⊨̃ φ) ≡ ((x ∷ []) ⊨̃ relativize c φ)
   bridge x x∈a = R .snd .snd .snd (x ∷ []) (transIn β x∈a fa∈β , tt*)
 ```
 
@@ -269,8 +269,8 @@ The two classes both have the form "belongs to `a`{.Agda} and satisfies a formul
 <!--/-->
 
 ```agda
-  Q≡ : (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))
-     ≡ (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ relativize c φ))
+  Q≡ : (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ))
+     ≡ (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ relativize c φ))
   Q≡ = funExt (λ x → Ω♯⁺≡
     (λ h → h .fst , subst ⟨_⟩♯ (bridge x (h .fst)) (h .snd))
     (λ h → h .fst , subst ⟨_⟩♯ (sym (bridge x (h .fst))) (h .snd)))
@@ -294,13 +294,13 @@ Replacement asks for the image of a set `a`{.Agda} under a functional formula `�
 <summary class="submodule-fold-heading">
 ```agda
 module Images (a : S) (φ : Formula S 2)
-              (fc : (x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯)) where
+              (fc : (x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨̃ φ ⟩♯)) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
-  open FunctionalImage a (λ x y → (y ∷ x ∷ []) ⊨ φ) fc public
+  open FunctionalImage a (λ x y → (y ∷ x ∷ []) ⊨̃ φ) fc public
 ```
 
 </div>
@@ -317,8 +317,8 @@ module Images (a : S) (φ : Formula S 2)
 ```agda
 opaque
   hasReplacementL : (a : S) (φ : Formula S 2)
-                  → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯))
-                  → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)))
+                  → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨̃ φ ⟩♯))
+                  → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨̃ φ)))
 ```
 
 <!--en-->
@@ -358,7 +358,7 @@ The class `Image`{.Agda} assigns to `y`{.Agda} the truth value that some `x`{.Ag
 
 ```agda
     Image : S → Ω♯⁺ ℓ
-    Image y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)
+    Image y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨̃ φ)
 ```
 
 <!--en-->
@@ -384,7 +384,7 @@ The bounded image restricts the same description to the stage: `y`{.Agda} belong
 
 ```agda
     BoundedImage : S → Ω♯⁺ ℓ
-    BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨ imageFo)
+    BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨̃ imageFo)
 ```
 
 <!--en-->

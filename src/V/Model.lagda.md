@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-The cumulative hierarchy was built to be a universe of sets. Whether it is one is a question about the axioms of ZF, and in a book that assumes as little as possible it is also a question of price: which axioms hold for free, and which ones need which principle. This chapter proves that the cumulative hierarchy, read in the stable reading through the structure `Stable.𝒮ᵥ`{.Agda} of the chapter on the description principle, is a model of Zermelo-Fraenkel set theory under the description principle and Ω♯-resizing (`V⊨ZF`{.Agda}), and records, axiom by axiom, which assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, and separation by `Δ₀`{.Agda} formulas uses the small copies of bounded formulas. Separation by small conditions holds as well, as a theorem beside the weak model. The lift `liftV`{.Agda} takes exactly what it consumes: union and power set from Ω♯-resizing, separation for all formulas from stable resizing, and replacement from the description principle. `V⊨ZF`{.Agda} assembles the two and obtains stable resizing from the description principle. The presentation theorem `presentation`{.Agda} shows that Ω♯-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
+The cumulative hierarchy was built to be a universe of sets. Whether it is one is a question about the axioms of ZF, and in a book that assumes as little as possible it is also a question of price: which axioms hold for free, and which ones need which principle. This chapter proves that the cumulative hierarchy, read in the stable reading through the structure `𝒮̄ᵥ`{.Agda} of the chapter on the description principle, is a model of Zermelo-Fraenkel set theory under the description principle and Ω♯-resizing (`V⊨ZF`{.Agda}), and records, axiom by axiom, which assumption each axiom consumes. The weak model `V⊨ZF₀`{.Agda} needs no assumption: extensionality and foundation come from the hierarchy itself, the empty set, pairs and the numerals are given by explicit index types, and separation by `Δ₀`{.Agda} formulas uses the small copies of bounded formulas. Separation by small conditions holds as well, as a theorem beside the weak model. The lift `liftV`{.Agda} takes exactly what it consumes: union and power set from Ω♯-resizing, separation for all formulas from stable resizing, and replacement from the description principle. `V⊨ZF`{.Agda} assembles the two and obtains stable resizing from the description principle. The presentation theorem `presentation`{.Agda} shows that Ω♯-resizing is exactly the statement that every set has a small type of members. The chapter is parameterized by a universe level `ℓ`{.Agda}.
 <!--zh-->
-累积层级是为了成为集合的宇宙而构造的。它是否真是集合的宇宙，是关于 ZF 公理的问题；在一本尽量少作假设的书中，这也是关于代价的问题：哪些公理免费成立，哪些公理需要哪一条原理。本章证明，在稳定读法下经由描述原理一章的结构 `Stable.𝒮ᵥ`{.Agda} 阅读的累积层级，在描述原理与 Ω♯ 降级之下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗哪一条假设。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自[层级]{.term-ref #hierarchy}本身，空集、配对与数码由显式的索引类型给出，按 `Δ₀`{.Agda} 公式的分离使用有界公式的小副本。按小条件的分离也成立，它是弱模型之外的一条定理。提升 `liftV`{.Agda} 恰好取用它所消耗的东西：由 Ω♯ 降级得到并与幂集，由稳定命题降级得到对所有公式的分离，由描述原理得到替换。`V⊨ZF`{.Agda} 把两者合成，并由描述原理得到稳定命题降级。呈现定理 `presentation`{.Agda} 说明，Ω♯ 降级恰好就是「每个集合都有小的元素类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
+累积层级是为了成为集合的宇宙而构造的。它是否真是集合的宇宙，是关于 ZF 公理的问题；在一本尽量少作假设的书中，这也是关于代价的问题：哪些公理免费成立，哪些公理需要哪一条原理。本章证明，在稳定读法下经由描述原理一章的结构 `𝒮̄ᵥ`{.Agda} 阅读的累积层级，在描述原理与 Ω♯ 降级之下是 ZF 的模型 (`V⊨ZF`{.Agda})，并逐条公理记录每条公理消耗哪一条假设。弱模型 `V⊨ZF₀`{.Agda} 不需要任何假设：外延公理与基础公理来自[层级]{.term-ref #hierarchy}本身，空集、配对与数码由显式的索引类型给出，按 `Δ₀`{.Agda} 公式的分离使用有界公式的小副本。按小条件的分离也成立，它是弱模型之外的一条定理。提升 `liftV`{.Agda} 恰好取用它所消耗的东西：由 Ω♯ 降级得到并与幂集，由稳定命题降级得到对所有公式的分离，由描述原理得到替换。`V⊨ZF`{.Agda} 把两者合成，并由描述原理得到稳定命题降级。呈现定理 `presentation`{.Agda} 说明，Ω♯ 降级恰好就是「每个集合都有小的元素类型」这一陈述。本章以宇宙等级 `ℓ`{.Agda} 为参数。
 <!--ja-->
-累積階層は集合の宇宙となるように構成された。それが実際に集合の宇宙であるかは ZF の公理についての問いであり、仮定をできるだけ少なくする本書では、代価についての問いでもある。どの公理が無償で成り立ち、どの公理がどの原理を必要とするのか。本章は、記述原理の章の構造 `Stable.𝒮ᵥ`{.Agda} を通して安定な読み方で読んだ累積階層が、記述原理と Ω♯ リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理がどの仮定を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、`Δ₀`{.Agda} の論理式による分出は有界な論理式の小さな複製を使う。小さな条件による分出も、弱いモデルとは別の定理として成り立つ。持ち上げ `liftV`{.Agda} は消費するものだけをとる。Ω♯ リサイズから和集合と冪集合を、安定命題リサイズからすべての論理式による分出を、記述原理から置換を得る。`V⊨ZF`{.Agda} は両者を組み上げ、安定命題リサイズを記述原理から得る。提示定理 `presentation`{.Agda} は、Ω♯ リサイズが、すべての集合が小さな要素の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
+累積階層は集合の宇宙となるように構成された。それが実際に集合の宇宙であるかは ZF の公理についての問いであり、仮定をできるだけ少なくする本書では、代価についての問いでもある。どの公理が無償で成り立ち、どの公理がどの原理を必要とするのか。本章は、記述原理の章の構造 `𝒮̄ᵥ`{.Agda} を通して安定な読み方で読んだ累積階層が、記述原理と Ω♯ リサイズのもとで ZF のモデルであること (`V⊨ZF`{.Agda}) を示し、各公理がどの仮定を消費するかを公理ごとに記録する。弱いモデル `V⊨ZF₀`{.Agda} は仮定を必要としない。外延性公理と基礎の公理は階層そのものから得られ、空集合、対、数項は明示的な添字型で与えられ、`Δ₀`{.Agda} の論理式による分出は有界な論理式の小さな複製を使う。小さな条件による分出も、弱いモデルとは別の定理として成り立つ。持ち上げ `liftV`{.Agda} は消費するものだけをとる。Ω♯ リサイズから和集合と冪集合を、安定命題リサイズからすべての論理式による分出を、記述原理から置換を得る。`V⊨ZF`{.Agda} は両者を組み上げ、安定命題リサイズを記述原理から得る。提示定理 `presentation`{.Agda} は、Ω♯ リサイズが、すべての集合が小さな要素の型をもつという主張にほかならないことを示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。
 <!--/-->
 
 ```agda
@@ -33,7 +33,7 @@ open import Base.DoubleNegationSheaf
         ; irrefutableDec )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing; isEssSmall; lowerNull; liftΩ♯ )
 open import Base.InternalClassical
-  using ( hasSize; isPropHasSize; nullHasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small; ¬¬→∥∥♯₀; ¬¬♯; null→stableˢ )
+  using ( hasSize; isPropHasSize; nullHasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small; ¬¬→∥∥♯₀; _∨̄_; null→stableˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
@@ -42,50 +42,46 @@ open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-
 import FOL.Semantics
 import FOL.ZFModel
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; glue; glue-β; sep; _∈_; 𝒮ᵥ; extensionality; foundationV; elimProp
+  using ( V♯; sett; glue; glue-β; sep; _∈_; 𝒮̃ᵥ; extensionality; foundationV; elimProp
         ; isSheafV♯; Path♯; nullPath; Mem; locallySmall; ∈-small; ∈-smallNull; presented
         ; separate₀; separate₀→; separate₀← )
-open import V.Description using ( Description; describe; Description→StableResizing )
+open import V.Description using ( Description; describe; Description→StableResizing; 𝒮̄ᵥ; stable∈; ∈→; ∈←; ≈→; ≈← )
 import V.Presentation
 ```
 
 <!--en-->
 ## The setting
 
-The model is the hierarchy with the stable structure of the chapter on the description principle. Its carrier is `V♯`{.Agda}, and its equality and membership are the stable atoms, truth values of `Ω♯ (ℓ-suc ℓ)`{.Agda} tested at their own level, where classical logic is free. The module `Stable`{.Agda} of that chapter is taken at the level `ℓ`{.Agda} of this one, and its names are used with the prefix `Stable`{.Agda}.
+The model is the hierarchy with the stable structure of the chapter on the description principle. Its carrier is `V♯`{.Agda}, and its equality and membership are the stable atoms, truth values of `Ω♯ (ℓ-suc ℓ)`{.Agda} tested at their own level, where classical logic is free. That chapter writes this structure `𝒮̄ᵥ`{.Agda}, with a bar for the stable reading, and the structure of the hierarchy chapter `𝒮̃ᵥ`{.Agda}, with a tilde for the sheaf reading.
 <!--zh-->
 ## 设定
 
-模型是带有描述原理一章的稳定结构的累积层级。它的载体是 `V♯`{.Agda}，等词与成员关系是稳定原子，即在自身等级上检验的 `Ω♯ (ℓ-suc ℓ)`{.Agda} 的真值，在那里经典逻辑是免费的。那一章的模块 `Stable`{.Agda} 取在本章的等级 `ℓ`{.Agda} 上，它的名字带前缀 `Stable`{.Agda} 使用。
+模型是带有描述原理一章的稳定结构的累积层级。它的载体是 `V♯`{.Agda}，等词与成员关系是稳定原子，即在自身等级上检验的 `Ω♯ (ℓ-suc ℓ)`{.Agda} 的真值，在那里经典逻辑是免费的。那一章把这个结构写作 `𝒮̄ᵥ`{.Agda}，横线表示稳定读法；累积层级一章的结构写作 `𝒮̃ᵥ`{.Agda}，波浪号表示层读法。
 <!--ja-->
 ## 設定
 
-モデルは、記述原理の章の安定な構造をもつ累積階層である。台は `V♯`{.Agda} であり、等号と帰属は安定な原子、すなわち自分のレベルで検査される `Ω♯ (ℓ-suc ℓ)`{.Agda} の真理値であって、そこでは古典論理が無償である。その章のモジュール `Stable`{.Agda} を本章のレベル `ℓ`{.Agda} でとり、その名前は接頭辞 `Stable`{.Agda} をつけて使う。
+モデルは、記述原理の章の安定な構造をもつ累積階層である。台は `V♯`{.Agda} であり、等号と帰属は安定な原子、すなわち自分のレベルで検査される `Ω♯ (ℓ-suc ℓ)`{.Agda} の真理値であって、そこでは古典論理が無償である。その章はこの構造を `𝒮̄ᵥ`{.Agda} と書き、横線は安定な読み方を表す。累積階層の章の構造は `𝒮̃ᵥ`{.Agda} と書き、波線は層の読み方を表す。
+<!--/-->
+
+<!--en-->
+Opening the structure brings the carrier `S`{.Agda} and the stable relations `_≈ˢ_`{.Agda} and `_∈ˢ_`{.Agda} into scope. The membership of the hierarchy chapter stays available as a type, `x ∈ᵗ y`{.Agda}, from the truth-value view of its structure `𝒮̃ᵥ`{.Agda}. The set constructions of the earlier chapters state their membership laws in that form, and `∈→`{.Agda} and `∈←`{.Agda} pass between it and the stable membership.
+<!--zh-->
+打开该结构，载体 `S`{.Agda} 与稳定关系 `_≈ˢ_`{.Agda}、`_∈ˢ_`{.Agda} 进入作用域。累积层级一章的成员关系仍以类型 `x ∈ᵗ y`{.Agda} 的形式可用，它来自该章结构 `𝒮̃ᵥ`{.Agda} 的真值视图。前面各章的集合构造都以这种形式陈述其成员关系规律，而 `∈→`{.Agda} 与 `∈←`{.Agda} 在它与稳定的成员关系之间来回转换。
+<!--ja-->
+構造を開くと、台 `S`{.Agda} と安定な関係 `_≈ˢ_`{.Agda}、`_∈ˢ_`{.Agda} がスコープに入る。累積階層の章の帰属は、その構造 `𝒮̃ᵥ`{.Agda} の真理値の見方から、型 `x ∈ᵗ y`{.Agda} として引き続き使える。前の諸章の集合の構成は帰属の法則をこの形で述べ、`∈→`{.Agda} と `∈←`{.Agda} がそれと安定な帰属の間を行き来する。
 <!--/-->
 
 ```agda
-private module Stable = V.Description.Stable {ℓ}
+open ZFStructure (𝒮̄ᵥ {ℓ})
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Opening the structure brings the carrier `S`{.Agda} and the stable relations `_≈ˢ_`{.Agda} and `_∈ˢ_`{.Agda} into scope. The membership of the hierarchy chapter stays available as a type, `x ∈ᵗ y`{.Agda}, from the truth-value view of its structure `𝒮ᵥ`{.Agda}. The set constructions of the earlier chapters state their membership laws in that form, and `Stable.∈→`{.Agda} and `Stable.∈←`{.Agda} pass between it and the stable membership.
+The connectives of the stable reading are the operations of the truth-value object `stableTruth V♯`{.Agda}, written with the prefix `T`{.Agda}. The conjunction `T._∧_`{.Agda}, the implication `T._⇒_`{.Agda} and the universal quantifier `T.∀[_]`{.Agda} are the type formers themselves, while the disjunction `T._∨_`{.Agda} and the existence `T.∃[_]`{.Agda} are the barred `_∨̄_`{.Agda} and its existential counterpart, the double negations of a sum and of a Σ type.
 <!--zh-->
-打开该结构，载体 `S`{.Agda} 与稳定关系 `_≈ˢ_`{.Agda}、`_∈ˢ_`{.Agda} 进入作用域。累积层级一章的成员关系仍以类型 `x ∈ᵗ y`{.Agda} 的形式可用，它来自该章结构 `𝒮ᵥ`{.Agda} 的真值视图。前面各章的集合构造都以这种形式陈述其成员关系规律，而 `Stable.∈→`{.Agda} 与 `Stable.∈←`{.Agda} 在它与稳定的成员关系之间来回转换。
+稳定读法的联结词是真值对象 `stableTruth V♯`{.Agda} 的运算，带前缀 `T`{.Agda} 书写。合取 `T._∧_`{.Agda}、蕴涵 `T._⇒_`{.Agda} 与全称量化 `T.∀[_]`{.Agda} 就是类型构造本身，而析取 `T._∨_`{.Agda} 与存在 `T.∃[_]`{.Agda} 是带横线的 `_∨̄_`{.Agda} 及其存在形式，即和类型与 Σ 类型的双重否定。
 <!--ja-->
-構造を開くと、台 `S`{.Agda} と安定な関係 `_≈ˢ_`{.Agda}、`_∈ˢ_`{.Agda} がスコープに入る。累積階層の章の帰属は、その構造 `𝒮ᵥ`{.Agda} の真理値の見方から、型 `x ∈ᵗ y`{.Agda} として引き続き使える。前の諸章の集合の構成は帰属の法則をこの形で述べ、`Stable.∈→`{.Agda} と `Stable.∈←`{.Agda} がそれと安定な帰属の間を行き来する。
-<!--/-->
-
-```agda
-open ZFStructure Stable.𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-```
-
-<!--en-->
-The connectives of the stable reading are the operations of the truth-value object `stableTruth V♯`{.Agda}, written with the prefix `T`{.Agda}. The conjunction `T._∧_`{.Agda}, the implication `T._⇒_`{.Agda} and the universal quantifier `T.∀[_]`{.Agda} are the type formers themselves, while the disjunction `T._∨_`{.Agda} and the existence `T.∃[_]`{.Agda} are reflections `¬¬♯`{.Agda}, double negations of a sum and of a Σ type.
-<!--zh-->
-稳定读法的联结词是真值对象 `stableTruth V♯`{.Agda} 的运算，带前缀 `T`{.Agda} 书写。合取 `T._∧_`{.Agda}、蕴涵 `T._⇒_`{.Agda} 与全称量化 `T.∀[_]`{.Agda} 就是类型构造本身，而析取 `T._∨_`{.Agda} 与存在 `T.∃[_]`{.Agda} 是反射 `¬¬♯`{.Agda}，即和类型与 Σ 类型的双重否定。
-<!--ja-->
-安定な読み方の結合子は、真理値対象 `stableTruth V♯`{.Agda} の演算であり、接頭辞 `T`{.Agda} をつけて書く。連言 `T._∧_`{.Agda}、含意 `T._⇒_`{.Agda}、全称量化 `T.∀[_]`{.Agda} は型の構成そのものであり、選言 `T._∨_`{.Agda} と存在 `T.∃[_]`{.Agda} は反射 `¬¬♯`{.Agda}、すなわち直和型と Σ 型の二重否定である。
+安定な読み方の結合子は、真理値対象 `stableTruth V♯`{.Agda} の演算であり、接頭辞 `T`{.Agda} をつけて書く。連言 `T._∧_`{.Agda}、含意 `T._⇒_`{.Agda}、全称量化 `T.∀[_]`{.Agda} は型の構成そのものであり、選言 `T._∨_`{.Agda} と存在 `T.∃[_]`{.Agda} は横線つきの `_∨̄_`{.Agda} とその存在の形、すなわち直和型と Σ 型の二重否定である。
 <!--/-->
 
 ```agda
@@ -93,15 +89,15 @@ private module T = TruthValues (stableTruth V♯)
 ```
 
 <!--en-->
-The axioms are stated once each, as named types, in `FOL.ZFModel`{.Agda}, and the records that collect them are taken at the structure `Stable.𝒮ᵥ`{.Agda}, read through `stableTruth`{.Agda}. The type `SetOf Q`{.Agda} collects the sets whose members are exactly the elements satisfying a condition `Q`{.Agda}, and `setOf-unique`{.Agda} shows that such a set is unique once extensionality holds. The record `isZFModel`{.Agda} lists the axioms of ZF. The record `isZF₀Model`{.Agda} lists those that need no assumption, `ZFLift`{.Agda} lists the others, and `assemble`{.Agda} joins the two; all three use the same named axioms. A lemma below that proves one axiom states it by its name, for example `pairZ : Pairing`{.Agda}.
+The axioms are stated once each, as named types, in `FOL.ZFModel`{.Agda}, and the records that collect them are taken at the structure `𝒮̄ᵥ`{.Agda}, read through `stableTruth`{.Agda}. The type `SetOf Q`{.Agda} collects the sets whose members are exactly the elements satisfying a condition `Q`{.Agda}, and `setOf-unique`{.Agda} shows that such a set is unique once extensionality holds. The record `isZFModel`{.Agda} lists the axioms of ZF. The record `isZF₀Model`{.Agda} lists those that need no assumption, `ZFLift`{.Agda} lists the others, and `assemble`{.Agda} joins the two; all three use the same named axioms. A lemma below that proves one axiom states it by its name, for example `pairZ : Pairing`{.Agda}.
 <!--zh-->
-公理在 `FOL.ZFModel`{.Agda} 中各自只陈述一次，写成具名类型；汇集它们的 record 在结构 `Stable.𝒮ᵥ`{.Agda} 处取用，并经 `stableTruth`{.Agda} 来读。类型 `SetOf Q`{.Agda} 收集其元素恰是满足条件 `Q`{.Agda} 的那些集合，`setOf-unique`{.Agda} 说明只要外延性成立，这样的集合是唯一的。record `isZFModel`{.Agda} 列出 ZF 的公理；`isZF₀Model`{.Agda} 列出不需要假设的那些，`ZFLift`{.Agda} 列出其余的，`assemble`{.Agda} 把两者合成；三者用的是同样的具名公理。下面证明某一条公理的引理用该公理的名字陈述，例如 `pairZ : Pairing`{.Agda}。
+公理在 `FOL.ZFModel`{.Agda} 中各自只陈述一次，写成具名类型；汇集它们的 record 在结构 `𝒮̄ᵥ`{.Agda} 处取用，并经 `stableTruth`{.Agda} 来读。类型 `SetOf Q`{.Agda} 收集其元素恰是满足条件 `Q`{.Agda} 的那些集合，`setOf-unique`{.Agda} 说明只要外延性成立，这样的集合是唯一的。record `isZFModel`{.Agda} 列出 ZF 的公理；`isZF₀Model`{.Agda} 列出不需要假设的那些，`ZFLift`{.Agda} 列出其余的，`assemble`{.Agda} 把两者合成；三者用的是同样的具名公理。下面证明某一条公理的引理用该公理的名字陈述，例如 `pairZ : Pairing`{.Agda}。
 <!--ja-->
-公理は `FOL.ZFModel`{.Agda} で名前つきの型として一度ずつ述べられ、それらを集める record をここでは構造 `Stable.𝒮ᵥ`{.Agda} でとり、`stableTruth`{.Agda} を通して読む。型 `SetOf Q`{.Agda} は、要素がちょうど条件 `Q`{.Agda} を満たすものであるような集合を集め、`setOf-unique`{.Agda} は外延性が成り立てばそのような集合が一意であることを示す。record `isZFModel`{.Agda} は ZF の公理を並べ、`isZF₀Model`{.Agda} は仮定を要しない公理を、`ZFLift`{.Agda} は残りを並べ、`assemble`{.Agda} が両者を組み上げる。三つとも同じ名前つきの公理を使う。以下で一つの公理を証明する補題は、その公理を名前で述べる。たとえば `pairZ : Pairing`{.Agda} である。
+公理は `FOL.ZFModel`{.Agda} で名前つきの型として一度ずつ述べられ、それらを集める record をここでは構造 `𝒮̄ᵥ`{.Agda} でとり、`stableTruth`{.Agda} を通して読む。型 `SetOf Q`{.Agda} は、要素がちょうど条件 `Q`{.Agda} を満たすものであるような集合を集め、`setOf-unique`{.Agda} は外延性が成り立てばそのような集合が一意であることを示す。record `isZFModel`{.Agda} は ZF の公理を並べ、`isZF₀Model`{.Agda} は仮定を要しない公理を、`ZFLift`{.Agda} は残りを並べ、`assemble`{.Agda} が両者を組み上げる。三つとも同じ名前つきの公理を使う。以下で一つの公理を証明する補題は、その公理を名前で述べる。たとえば `pairZ : Pairing`{.Agda} である。
 <!--/-->
 
 ```agda
-module Model = FOL.ZFModel Stable.𝒮ᵥ stableTruth
+module Model = FOL.ZFModel (𝒮̄ᵥ {ℓ}) stableTruth
 open Model using ( SetOf; setOf-unique; isZFModel; isZF₀Model; ZFLift; assemble; replacement-from-data
                   ; Extensionality; Foundation; EmptySet; Pairing; Union; Separation; SeparationΔ₀
                   ; PowerSet; NumeralZero; Infinity )
@@ -131,22 +127,22 @@ open import Cubical.Foundations.Prelude using ( isPropIsContr )
 ```agda
 extensionalZ : Extensionality
 extensionalZ {a} {b} h = extensionality a b
-  (λ z m → Stable.∈→ (subst ⟨_⟩♯ (h z) (Stable.∈← m)))
-  (λ z m → Stable.∈→ (subst ⟨_⟩♯ (sym (h z)) (Stable.∈← m)))
+  (λ z m → ∈→ (subst ⟨_⟩♯ (h z) (∈← m)))
+  (λ z m → ∈→ (subst ⟨_⟩♯ (sym (h z)) (∈← m)))
 ```
 
 <!--en-->
-**Lemma** (`foundationZ`{.Agda}) Foundation asks for the sheafified well-foundedness `Reading.WellFounded♯`{.Agda} of the stable membership at level `ℓ`{.Agda}. The hierarchy chapter proved it for its own membership (`foundationV`{.Agda}), and the two relations have the same proofs. An accessibility proof for the one relation is turned into one for the other by induction on accessibility (`Hierarchy.ElimProp.elim`{.Agda}): a stable predecessor is a predecessor after `Stable.∈→`{.Agda}, and a gluing is sent to a gluing.
+**Lemma** (`foundationZ`{.Agda}) Foundation asks for the sheafified well-foundedness `Reading.WellFounded♯`{.Agda} of the stable membership at level `ℓ`{.Agda}. The hierarchy chapter proved it for its own membership (`foundationV`{.Agda}), and the two relations have the same proofs. An accessibility proof for the one relation is turned into one for the other by induction on accessibility (`Hierarchy.ElimProp.elim`{.Agda}): a stable predecessor is a predecessor after `∈→`{.Agda}, and a gluing is sent to a gluing.
 <!--zh-->
-**引理** (`foundationZ`{.Agda}) 基础公理要求稳定成员关系在等级 `ℓ`{.Agda} 上的层化良基性 `Reading.WellFounded♯`{.Agda}。累积层级一章对它自己的成员关系证明了这一点 (`foundationV`{.Agda})，而两个关系有相同的证明。对可及性作归纳 (`Hierarchy.ElimProp.elim`{.Agda})，就把一个关系的可及性证明变成另一个关系的：稳定的前驱经 `Stable.∈→`{.Agda} 成为前驱，粘合被送到粘合。
+**引理** (`foundationZ`{.Agda}) 基础公理要求稳定成员关系在等级 `ℓ`{.Agda} 上的层化良基性 `Reading.WellFounded♯`{.Agda}。累积层级一章对它自己的成员关系证明了这一点 (`foundationV`{.Agda})，而两个关系有相同的证明。对可及性作归纳 (`Hierarchy.ElimProp.elim`{.Agda})，就把一个关系的可及性证明变成另一个关系的：稳定的前驱经 `∈→`{.Agda} 成为前驱，粘合被送到粘合。
 <!--ja-->
-**補題** (`foundationZ`{.Agda}) 基礎の公理は、安定な帰属のレベル `ℓ`{.Agda} での層化された整礎性 `Reading.WellFounded♯`{.Agda} を求める。累積階層の章は自分の帰属についてそれを証明しており (`foundationV`{.Agda})、二つの関係は同じ証明をもつ。到達可能性についての帰納法 (`Hierarchy.ElimProp.elim`{.Agda}) で、一方の関係の到達可能性の証明を他方のものに変える。安定な先行者は `Stable.∈→`{.Agda} によって先行者となり、貼り合わせは貼り合わせへ送られる。
+**補題** (`foundationZ`{.Agda}) 基礎の公理は、安定な帰属のレベル `ℓ`{.Agda} での層化された整礎性 `Reading.WellFounded♯`{.Agda} を求める。累積階層の章は自分の帰属についてそれを証明しており (`foundationV`{.Agda})、二つの関係は同じ証明をもつ。到達可能性についての帰納法 (`Hierarchy.ElimProp.elim`{.Agda}) で、一方の関係の到達可能性の証明を他方のものに変える。安定な先行者は `∈→`{.Agda} によって先行者となり、貼り合わせは貼り合わせへ送られる。
 <!--/-->
 
 ```agda
 foundationZ : Foundation
 foundationZ x = Hierarchy.ElimProp.elim {Z = λ {y} _ → Reading.Acc♯ y} (λ _ → Reading.isPropAcc♯)
-  (λ f ih → Reading.acc λ y r → ih y (Stable.∈→ r))
+  (λ f ih → Reading.acc λ y r → ih y (∈→ r))
   (λ P d h ih → Reading.glue P d ih)
   (foundationV x)
 ```
@@ -178,7 +174,7 @@ realize : (Q : S → Ω♯ (ℓ-suc ℓ)) (b : S)
         → ((x : S) → x ∈ᵗ b → ⟨ Q x ⟩♯) → ((x : S) → ⟨ Q x ⟩♯ → x ∈ᵗ b)
         → isContr (SetOf Q)
 realize Q b to from = setOf-unique extensionalZ Q
-  (b , λ x → Ω♯≡ (λ m → to x (Stable.∈→ m)) (λ q → Stable.∈← (from x q)))
+  (b , λ x → Ω♯≡ (λ m → to x (∈→ m)) (λ q → ∈← (from x q)))
 ```
 
 <!--en-->
@@ -284,18 +280,18 @@ emptyZ = realize _ ∅ (λ x m → ⊥₀-rec (absurd♯ (λ u → ⊥*-rec (u .
 ```
 
 <!--en-->
-**Lemma** (`pairZ`{.Agda}) The pair `⁅ a , b ⁆`{.Agda} realizes the condition `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}, the disjunction of the stable reading, which is the double negation of a sum. A member of the pair is a sheaf existential over a fibre: `map♯ which`{.Agda} sorts the index of a point of the fibre into an alternative, and `∥∥♯→¬¬`{.Agda} passes from the sheaf existential to the double negation. Conversely, membership is stable (`Stable.stable∈`{.Agda}), so it suffices to refute a refutation `k`{.Agda} of the membership: under the double negation an alternative may be assumed, and `back`{.Agda} turns it into a point of the fibre, against `k`{.Agda}.
+**Lemma** (`pairZ`{.Agda}) The pair `⁅ a , b ⁆`{.Agda} realizes the condition `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}, the disjunction of the stable reading, which is the double negation of a sum. A member of the pair is a sheaf existential over a fibre: `map♯ which`{.Agda} sorts the index of a point of the fibre into an alternative, and `∥∥♯→¬¬`{.Agda} passes from the sheaf existential to the double negation. Conversely, membership is stable (`stable∈`{.Agda}), so it suffices to refute a refutation `k`{.Agda} of the membership: under the double negation an alternative may be assumed, and `back`{.Agda} turns it into a point of the fibre, against `k`{.Agda}.
 <!--zh-->
-**引理** (`pairZ`{.Agda}) 对 `⁅ a , b ⁆`{.Agda} 实现条件 `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}，即稳定读法的析取，也就是一个和类型的双重否定。对的元素是纤维上的层化存在量化：`map♯ which`{.Agda} 把纤维中一点的索引分到某一个选项，`∥∥♯→¬¬`{.Agda} 再从层化存在量化过渡到双重否定。反过来，成员关系是稳定的 (`Stable.stable∈`{.Agda})，所以只需反驳成员关系的一个反驳 `k`{.Agda}：在双重否定之下可以假设某个选项成立，`back`{.Agda} 把它变成纤维中的一点，与 `k`{.Agda} 矛盾。
+**引理** (`pairZ`{.Agda}) 对 `⁅ a , b ⁆`{.Agda} 实现条件 `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}，即稳定读法的析取，也就是一个和类型的双重否定。对的元素是纤维上的层化存在量化：`map♯ which`{.Agda} 把纤维中一点的索引分到某一个选项，`∥∥♯→¬¬`{.Agda} 再从层化存在量化过渡到双重否定。反过来，成员关系是稳定的 (`stable∈`{.Agda})，所以只需反驳成员关系的一个反驳 `k`{.Agda}：在双重否定之下可以假设某个选项成立，`back`{.Agda} 把它变成纤维中的一点，与 `k`{.Agda} 矛盾。
 <!--ja-->
-**補題** (`pairZ`{.Agda}) 対 `⁅ a , b ⁆`{.Agda} は条件 `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}、すなわち安定な読み方の選言を実現する。これは直和型の二重否定である。対の要素はファイバー上の層化存在量化である。`map♯ which`{.Agda} がファイバーの点の添字をどちらかの選択肢に振り分け、`∥∥♯→¬¬`{.Agda} が層化存在量化から二重否定へ移る。逆に、帰属は安定である (`Stable.stable∈`{.Agda}) ので、帰属の反駁 `k`{.Agda} を反駁すればよい。二重否定のもとでは選択肢の一方を仮定してよく、`back`{.Agda} がそれをファイバーの点に変えて `k`{.Agda} と矛盾させる。
+**補題** (`pairZ`{.Agda}) 対 `⁅ a , b ⁆`{.Agda} は条件 `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}、すなわち安定な読み方の選言を実現する。これは直和型の二重否定である。対の要素はファイバー上の層化存在量化である。`map♯ which`{.Agda} がファイバーの点の添字をどちらかの選択肢に振り分け、`∥∥♯→¬¬`{.Agda} が層化存在量化から二重否定へ移る。逆に、帰属は安定である (`stable∈`{.Agda}) ので、帰属の反駁 `k`{.Agda} を反駁すればよい。二重否定のもとでは選択肢の一方を仮定してよく、`back`{.Agda} がそれをファイバーの点に変えて `k`{.Agda} と矛盾させる。
 <!--/-->
 
 ```agda
 pairZ : Pairing
 pairZ a b = realize _ ⁅ a , b ⁆
   (λ x m → ∥∥♯→¬¬ (map♯ which m))
-  (λ x nn → Stable.stable∈ x ⁅ a , b ⁆ λ k → nn (rec₁ isProp⊥ λ s → k ∣ back s ∣♯))
+  (λ x nn → stable∈ x ⁅ a , b ⁆ λ k → nn (rec₁ isProp⊥ λ s → k ∣ back s ∣♯))
 ```
 
 <!--en-->
@@ -312,71 +308,71 @@ The function `which`{.Agda} sorts a point of the fibre by its index into one of 
 ```
 
 <!--en-->
-The index `inl _`{.Agda} gives the left alternative and the index `inr _`{.Agda} the right one, each with the path of the fibre reversed and read as a stable equality by `Stable.≈←`{.Agda}.
+The index `inl _`{.Agda} gives the left alternative and the index `inr _`{.Agda} the right one, each with the path of the fibre reversed and read as a stable equality by `≈←`{.Agda}.
 <!--zh-->
-索引 `inl _`{.Agda} 给出左边的选项，索引 `inr _`{.Agda} 给出右边的选项；两者都把纤维的路径反向，再由 `Stable.≈←`{.Agda} 读作稳定的相等。
+索引 `inl _`{.Agda} 给出左边的选项，索引 `inr _`{.Agda} 给出右边的选项；两者都把纤维的路径反向，再由 `≈←`{.Agda} 读作稳定的相等。
 <!--ja-->
-添字 `inl _`{.Agda} は左の選択肢を、添字 `inr _`{.Agda} は右の選択肢を与える。どちらもファイバーのパスを逆にし、`Stable.≈←`{.Agda} で安定な相等として読む。
+添字 `inl _`{.Agda} は左の選択肢を、添字 `inr _`{.Agda} は右の選択肢を与える。どちらもファイバーのパスを逆にし、`≈←`{.Agda} で安定な相等として読む。
 <!--/-->
 
 ```agda
-  which (inl _ , p) = inl (Stable.≈← (sym p))
-  which (inr _ , p) = inr (Stable.≈← (sym p))
+  which (inl _ , p) = inl (≈← (sym p))
+  which (inr _ , p) = inr (≈← (sym p))
 ```
 
 <!--en-->
-The function `back`{.Agda} goes the other way: the left alternative uses the index `inl tt*`{.Agda} and the right alternative the index `inr tt*`{.Agda}, with the path read off the stable equality by `Stable.≈→`{.Agda}.
+The function `back`{.Agda} goes the other way: the left alternative uses the index `inl tt*`{.Agda} and the right alternative the index `inr tt*`{.Agda}, with the path read off the stable equality by `≈→`{.Agda}.
 <!--zh-->
-函数 `back`{.Agda} 走反方向：左边的选项用索引 `inl tt*`{.Agda}，右边的选项用索引 `inr tt*`{.Agda}，路径则由 `Stable.≈→`{.Agda} 从稳定的相等读出。
+函数 `back`{.Agda} 走反方向：左边的选项用索引 `inl tt*`{.Agda}，右边的选项用索引 `inr tt*`{.Agda}，路径则由 `≈→`{.Agda} 从稳定的相等读出。
 <!--ja-->
-関数 `back`{.Agda} は逆向きに進む。左の選択肢は添字 `inl tt*`{.Agda} を、右の選択肢は添字 `inr tt*`{.Agda} を使い、パスは `Stable.≈→`{.Agda} で安定な相等から読み取る。
+関数 `back`{.Agda} は逆向きに進む。左の選択肢は添字 `inl tt*`{.Agda} を、右の選択肢は添字 `inr tt*`{.Agda} を使い、パスは `≈→`{.Agda} で安定な相等から読み取る。
 <!--/-->
 
 ```agda
   back : {x : S} → ⟨ x ≈ˢ a ⟩♯ ⊎ ⟨ x ≈ˢ b ⟩♯ → fiber (⊎-rec (λ _ → a) (λ _ → b)) x
-  back (inl p) = inl tt* , sym (Stable.≈→ p)
-  back (inr p) = inr tt* , sym (Stable.≈→ p)
+  back (inl p) = inl tt* , sym (≈→ p)
+  back (inr p) = inr tt* , sym (≈→ p)
 ```
 
 <!--en-->
-**Lemma** (`numeral-zero`{.Agda}) Nothing belongs to the numeral `# 0`{.Agda}. Read through `Stable.∈→`{.Agda}, a membership has an index in the lift of `Fin 0`{.Agda}, which is empty, so `sett-out`{.Agda} applies with the absurd pattern `lift ()`{.Agda}. The target `⊥₀`{.Agda} is null, as in the chapter on set constructions.
+**Lemma** (`numeral-zero`{.Agda}) Nothing belongs to the numeral `# 0`{.Agda}. Read through `∈→`{.Agda}, a membership has an index in the lift of `Fin 0`{.Agda}, which is empty, so `sett-out`{.Agda} applies with the absurd pattern `lift ()`{.Agda}. The target `⊥₀`{.Agda} is null, as in the chapter on set constructions.
 <!--zh-->
-**引理** (`numeral-zero`{.Agda}) 没有东西属于数码 `# 0`{.Agda}。经 `Stable.∈→`{.Agda} 读出后，成员关系有一个位于 `Fin 0`{.Agda} 的提升中的索引，而它是空的，所以 `sett-out`{.Agda} 配合荒谬模式 `lift ()`{.Agda} 适用。目标 `⊥₀`{.Agda} 是零化的，与集合构造一章相同。
+**引理** (`numeral-zero`{.Agda}) 没有东西属于数码 `# 0`{.Agda}。经 `∈→`{.Agda} 读出后，成员关系有一个位于 `Fin 0`{.Agda} 的提升中的索引，而它是空的，所以 `sett-out`{.Agda} 配合荒谬模式 `lift ()`{.Agda} 适用。目标 `⊥₀`{.Agda} 是零化的，与集合构造一章相同。
 <!--ja-->
-**補題** (`numeral-zero`{.Agda}) 数項 `# 0`{.Agda} に属するものはない。`Stable.∈→`{.Agda} で読むと、帰属は `Fin 0`{.Agda} の持ち上げの中に添字をもつが、それは空であるから、`sett-out`{.Agda} が不合理パターン `lift ()`{.Agda} とともに適用できる。目標 `⊥₀`{.Agda} は、集合の構成の章と同じく零化的である。
+**補題** (`numeral-zero`{.Agda}) 数項 `# 0`{.Agda} に属するものはない。`∈→`{.Agda} で読むと、帰属は `Fin 0`{.Agda} の持ち上げの中に添字をもつが、それは空であるから、`sett-out`{.Agda} が不合理パターン `lift ()`{.Agda} とともに適用できる。目標 `⊥₀`{.Agda} は、集合の構成の章と同じく零化的である。
 <!--/-->
 
 ```agda
 numeral-zero : NumeralZero #_
-numeral-zero z m = sett-out (⊥₀ , isProp⊥) (λ P d f → d f) (λ { (lift ()) }) (Stable.∈→ m)
+numeral-zero z m = sett-out (⊥₀ , isProp⊥) (λ P d f → d f) (λ { (lift ()) }) (∈→ m)
 ```
 
 <!--en-->
-**Lemma** (`numeral-suc→`{.Agda}) A stable member of `# (suc n)`{.Agda} belongs to `# n`{.Agda} or equals `# n`{.Agda}, in the disjunction of the stable reading. Read through `Stable.∈→`{.Agda}, the membership is a sheaf existential over a fibre; `which`{.Agda} sorts the index of its point, and `∥∥♯→¬¬`{.Agda} passes to the double negation.
+**Lemma** (`numeral-suc→`{.Agda}) A stable member of `# (suc n)`{.Agda} belongs to `# n`{.Agda} or equals `# n`{.Agda}, in the disjunction of the stable reading. Read through `∈→`{.Agda}, the membership is a sheaf existential over a fibre; `which`{.Agda} sorts the index of its point, and `∥∥♯→¬¬`{.Agda} passes to the double negation.
 <!--zh-->
-**引理** (`numeral-suc→`{.Agda}) `# (suc n)`{.Agda} 的稳定元素属于 `# n`{.Agda} 或等于 `# n`{.Agda}，这是在稳定读法的析取意义下说的。经 `Stable.∈→`{.Agda} 读出后，成员关系是纤维上的层化存在量化；`which`{.Agda} 对其中一点的索引分情形，`∥∥♯→¬¬`{.Agda} 再过渡到双重否定。
+**引理** (`numeral-suc→`{.Agda}) `# (suc n)`{.Agda} 的稳定元素属于 `# n`{.Agda} 或等于 `# n`{.Agda}，这是在稳定读法的析取意义下说的。经 `∈→`{.Agda} 读出后，成员关系是纤维上的层化存在量化；`which`{.Agda} 对其中一点的索引分情形，`∥∥♯→¬¬`{.Agda} 再过渡到双重否定。
 <!--ja-->
-**補題** (`numeral-suc→`{.Agda}) `# (suc n)`{.Agda} の安定な要素は、安定な読み方の選言の意味で、`# n`{.Agda} に属するか `# n`{.Agda} に等しい。`Stable.∈→`{.Agda} で読むと帰属はファイバー上の層化存在量化であり、`which`{.Agda} がその点の添字で場合分けし、`∥∥♯→¬¬`{.Agda} が二重否定へ移る。
+**補題** (`numeral-suc→`{.Agda}) `# (suc n)`{.Agda} の安定な要素は、安定な読み方の選言の意味で、`# n`{.Agda} に属するか `# n`{.Agda} に等しい。`∈→`{.Agda} で読むと帰属はファイバー上の層化存在量化であり、`which`{.Agda} がその点の添字で場合分けし、`∥∥♯→¬¬`{.Agda} が二重否定へ移る。
 <!--/-->
 
 ```agda
-numeral-suc→ : (n : ℕ) (z : S) → ⟨ z ∈ˢ # (suc n) ⟩♯ → ⟨ ¬¬♯ (⟨ z ∈ˢ # n ⟩♯ ⊎ ⟨ z ≈ˢ # n ⟩♯) ⟩♯
-numeral-suc→ n z m = ∥∥♯→¬¬ (map♯ which (Stable.∈→ m))
+numeral-suc→ : (n : ℕ) (z : S) → ⟨ z ∈ˢ # (suc n) ⟩♯ → ⟨ z ∈ˢ # n ∨̄ z ≈ˢ # n ⟩♯
+numeral-suc→ n z m = ∥∥♯→¬¬ (map♯ which (∈→ m))
   where
   which : fiber (λ i → fin (suc n) (lower i)) z → ⟨ z ∈ˢ # n ⟩♯ ⊎ ⟨ z ≈ˢ # n ⟩♯
 ```
 
 <!--en-->
-The index `lift zero`{.Agda} is the numeral `# n`{.Agda} itself, which gives the stable equality after the path is reversed. An index `lift (suc i)`{.Agda} is the index `lift i`{.Agda} of a member of `# n`{.Agda}, with the same path, and `Stable.∈←`{.Agda} makes that membership stable.
+The index `lift zero`{.Agda} is the numeral `# n`{.Agda} itself, which gives the stable equality after the path is reversed. An index `lift (suc i)`{.Agda} is the index `lift i`{.Agda} of a member of `# n`{.Agda}, with the same path, and `∈←`{.Agda} makes that membership stable.
 <!--zh-->
-索引 `lift zero`{.Agda} 就是数码 `# n`{.Agda} 本身，把路径反向后给出稳定的相等。索引 `lift (suc i)`{.Agda} 是 `# n`{.Agda} 的元素的索引 `lift i`{.Agda}，路径不变，`Stable.∈←`{.Agda} 把这个成员关系变成稳定的。
+索引 `lift zero`{.Agda} 就是数码 `# n`{.Agda} 本身，把路径反向后给出稳定的相等。索引 `lift (suc i)`{.Agda} 是 `# n`{.Agda} 的元素的索引 `lift i`{.Agda}，路径不变，`∈←`{.Agda} 把这个成员关系变成稳定的。
 <!--ja-->
-添字 `lift zero`{.Agda} は数項 `# n`{.Agda} そのものであり、パスを逆にすると安定な相等を与える。添字 `lift (suc i)`{.Agda} は `# n`{.Agda} の要素の添字 `lift i`{.Agda} であってパスは同じであり、`Stable.∈←`{.Agda} がその帰属を安定なものにする。
+添字 `lift zero`{.Agda} は数項 `# n`{.Agda} そのものであり、パスを逆にすると安定な相等を与える。添字 `lift (suc i)`{.Agda} は `# n`{.Agda} の要素の添字 `lift i`{.Agda} であってパスは同じであり、`∈←`{.Agda} がその帰属を安定なものにする。
 <!--/-->
 
 ```agda
-  which (lift zero    , p) = inr (Stable.≈← (sym p))
-  which (lift (suc i) , p) = inl (Stable.∈← ∣ lift i , p ∣♯)
+  which (lift zero    , p) = inr (≈← (sym p))
+  which (lift (suc i) , p) = inl (∈← ∣ lift i , p ∣♯)
 ```
 
 <!--en-->
@@ -388,8 +384,8 @@ The index `lift zero`{.Agda} is the numeral `# n`{.Agda} itself, which gives the
 <!--/-->
 
 ```agda
-numeral-suc← : (n : ℕ) (z : S) → ⟨ ¬¬♯ (⟨ z ∈ˢ # n ⟩♯ ⊎ ⟨ z ≈ˢ # n ⟩♯) ⟩♯ → ⟨ z ∈ˢ # (suc n) ⟩♯
-numeral-suc← n z nn = Stable.∈← (Stable.stable∈ z (# (suc n)) λ k → nn (rec₁ isProp⊥ λ s → k (back s)))
+numeral-suc← : (n : ℕ) (z : S) → ⟨ z ∈ˢ # n ∨̄ z ≈ˢ # n ⟩♯ → ⟨ z ∈ˢ # (suc n) ⟩♯
+numeral-suc← n z nn = ∈← (stable∈ z (# (suc n)) λ k → nn (rec₁ isProp⊥ λ s → k (back s)))
   where
   back : ⟨ z ∈ˢ # n ⟩♯ ⊎ ⟨ z ≈ˢ # n ⟩♯ → z ∈ᵗ # (suc n)
 ```
@@ -403,8 +399,8 @@ A member of `# n`{.Agda} has its index shifted by one, which `map♯`{.Agda} app
 <!--/-->
 
 ```agda
-  back (inl m) = map♯ (λ u → lift (suc (lower (u .fst))) , u .snd) (Stable.∈→ m)
-  back (inr p) = ∣ lift zero , sym (Stable.≈→ p) ∣♯
+  back (inl m) = map♯ (λ u → lift (suc (lower (u .fst))) , u .snd) (∈→ m)
+  back (inr p) = ∣ lift zero , sym (≈→ p) ∣♯
 ```
 
 <!--en-->
@@ -418,9 +414,9 @@ A member of `# n`{.Agda} has its index shifted by one, which `map♯`{.Agda} app
 ```agda
 infinityZ : Infinity #_
 infinityZ = realize _ ω
-  (λ x m → ∥∥♯→¬¬ (map♯ (λ u → lift (lower (u .fst)) , Stable.≈← (sym (u .snd))) m))
-  (λ x nn → Stable.stable∈ x ω λ k → nn (rec₁ isProp⊥ λ u →
-     k ∣ lift (lower (u .fst)) , sym (Stable.≈→ (u .snd)) ∣♯))
+  (λ x m → ∥∥♯→¬¬ (map♯ (λ u → lift (lower (u .fst)) , ≈← (sym (u .snd))) m))
+  (λ x nn → stable∈ x ω λ k → nn (rec₁ isProp⊥ λ u →
+     k ∣ lift (lower (u .fst)) , sym (≈→ (u .snd)) ∣♯))
 ```
 
 <!--en-->
@@ -434,22 +430,22 @@ infinityZ = realize _ ω
 ```agda
 separationZ₀ : (a : S) (Q : S → Ω♯ ℓ) → isContr (SetOf (λ x → (x ∈ˢ a) T.∧ liftΩ♯ (Q x)))
 separationZ₀ a Q = realize _ (separate₀ Q a)
-  (λ x m → Stable.∈← (separate₀→ Q x a m .fst) , lift (separate₀→ Q x a m .snd))
-  (λ x h → separate₀← Q x a (Stable.∈→ (h .fst)) (lower (h .snd)))
+  (λ x m → ∈← (separate₀→ Q x a m .fst) , lift (separate₀→ Q x a m .snd))
+  (λ x h → separate₀← Q x a (∈→ (h .fst)) (lower (h .snd)))
 ```
 
 <!--en-->
 ## Bounded formulas
 
-Separation by a `Δ₀`{.Agda} formula needs a small copy of its truth value in the stable reading. We obtain the copies in the sheaf reading first: the structure `𝒮ᵥ`{.Agda} of the hierarchy chapter reads formulas in the null propositions `Ω♯⁺ ℓ`{.Agda} through `sheafTruth`{.Agda}, and its `Δ₀`{.Agda} formulas have small copies (`Δ₀-small`{.Agda}). A null proposition with a small copy is stable, so on `Δ₀`{.Agda} formulas the sheaf reading and the stable reading imply each other (`agreeΔ₀`{.Agda}), and the copies pass to the stable reading. Both lemmas are proved inside the private module `SheafReading`{.Agda}, which opens the semantics of the two readings at an arbitrary interpretation `ι`{.Agda} of constants, so that later chapters can apply them to formulas with constants of their own.
+Separation by a `Δ₀`{.Agda} formula needs a small copy of its truth value in the stable reading. We obtain the copies in the sheaf reading first: the structure `𝒮̃ᵥ`{.Agda} of the hierarchy chapter reads formulas in the null propositions `Ω♯⁺ ℓ`{.Agda} through `sheafTruth`{.Agda}, and its `Δ₀`{.Agda} formulas have small copies (`Δ₀-small`{.Agda}). A null proposition with a small copy is stable, so on `Δ₀`{.Agda} formulas the sheaf reading and the stable reading imply each other (`agreeΔ₀`{.Agda}), and the copies pass to the stable reading. Both lemmas are proved inside the private module `SheafReading`{.Agda}, which opens the semantics of the two readings at an arbitrary interpretation `ι`{.Agda} of constants, so that later chapters can apply them to formulas with constants of their own.
 <!--zh-->
 ## 有界公式
 
-按 `Δ₀`{.Agda} 公式分离需要其真值在稳定读法中的小副本。我们先在层读法中得到副本：累积层级一章的结构 `𝒮ᵥ`{.Agda} 经 `sheafTruth`{.Agda} 在零化命题 `Ω♯⁺ ℓ`{.Agda} 中读公式，它的 `Δ₀`{.Agda} 公式有小副本 (`Δ₀-small`{.Agda})。有小副本的零化命题是稳定的，所以在 `Δ₀`{.Agda} 公式上层读法与稳定读法互相蕴涵 (`agreeΔ₀`{.Agda})，副本便传到稳定读法。两个引理都在私有模块 `SheafReading`{.Agda} 中证明；它在常元的任意解释 `ι`{.Agda} 下打开两种读法的语义，使后面的章节能把它们用于带有自己常元的公式。
+按 `Δ₀`{.Agda} 公式分离需要其真值在稳定读法中的小副本。我们先在层读法中得到副本：累积层级一章的结构 `𝒮̃ᵥ`{.Agda} 经 `sheafTruth`{.Agda} 在零化命题 `Ω♯⁺ ℓ`{.Agda} 中读公式，它的 `Δ₀`{.Agda} 公式有小副本 (`Δ₀-small`{.Agda})。有小副本的零化命题是稳定的，所以在 `Δ₀`{.Agda} 公式上层读法与稳定读法互相蕴涵 (`agreeΔ₀`{.Agda})，副本便传到稳定读法。两个引理都在私有模块 `SheafReading`{.Agda} 中证明；它在常元的任意解释 `ι`{.Agda} 下打开两种读法的语义，使后面的章节能把它们用于带有自己常元的公式。
 <!--ja-->
 ## 有界な論理式
 
-`Δ₀`{.Agda} の論理式による分出には、安定な読み方でのその真理値の小さな複製が要る。複製はまず層の読み方で得る。累積階層の章の構造 `𝒮ᵥ`{.Agda} は `sheafTruth`{.Agda} を通して零化命題 `Ω♯⁺ ℓ`{.Agda} で論理式を読み、その `Δ₀`{.Agda} の論理式は小さな複製をもつ (`Δ₀-small`{.Agda})。小さな複製をもつ零化命題は安定なので、`Δ₀`{.Agda} の論理式では層の読み方と安定な読み方は互いに導き合い (`agreeΔ₀`{.Agda})、複製は安定な読み方へ移る。二つの補題は private モジュール `SheafReading`{.Agda} の中で証明する。このモジュールは定数の任意の解釈 `ι`{.Agda} のもとで二つの読み方の意味論を開くので、後の章は自分の定数をもつ論理式にもそれらを適用できる。
+`Δ₀`{.Agda} の論理式による分出には、安定な読み方でのその真理値の小さな複製が要る。複製はまず層の読み方で得る。累積階層の章の構造 `𝒮̃ᵥ`{.Agda} は `sheafTruth`{.Agda} を通して零化命題 `Ω♯⁺ ℓ`{.Agda} で論理式を読み、その `Δ₀`{.Agda} の論理式は小さな複製をもつ (`Δ₀-small`{.Agda})。小さな複製をもつ零化命題は安定なので、`Δ₀`{.Agda} の論理式では層の読み方と安定な読み方は互いに導き合い (`agreeΔ₀`{.Agda})、複製は安定な読み方へ移る。二つの補題は private モジュール `SheafReading`{.Agda} の中で証明する。このモジュールは定数の任意の解釈 `ι`{.Agda} のもとで二つの読み方の意味論を開くので、後の章は自分の定数をもつ論理式にもそれらを適用できる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -461,16 +457,16 @@ private module SheafReading {ℓk} {K : Type ℓk} (ι : K → V♯) where
 <div class="submodule-fold-content">
 
 <!--en-->
-Formulas are interpreted at the structure `𝒮ᵥ`{.Agda} with the truth values `sheafTruth V♯`{.Agda}, at the interpretation `ι`{.Agda} of constants. The connectives of the null propositions come from `Connectives`{.Agda}: disjunction and existence are sheaf existentials.
+Formulas are interpreted at the structure `𝒮̃ᵥ`{.Agda} with the truth values `sheafTruth V♯`{.Agda}, at the interpretation `ι`{.Agda} of constants. The connectives of the null propositions come from `Connectives`{.Agda}: disjunction and existence are sheaf existentials.
 <!--zh-->
-公式在结构 `𝒮ᵥ`{.Agda} 处以真值 `sheafTruth V♯`{.Agda} 解释，常元取解释 `ι`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}：析取与存在都是层化存在量化。
+公式在结构 `𝒮̃ᵥ`{.Agda} 处以真值 `sheafTruth V♯`{.Agda} 解释，常元取解释 `ι`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}：析取与存在都是层化存在量化。
 <!--ja-->
-論理式は構造 `𝒮ᵥ`{.Agda} で真理値 `sheafTruth V♯`{.Agda} により解釈され、定数は解釈 `ι`{.Agda} をとる。零化命題の結合子は `Connectives`{.Agda} から来る。選言と存在は層化存在量化である。
+論理式は構造 `𝒮̃ᵥ`{.Agda} で真理値 `sheafTruth V♯`{.Agda} により解釈され、定数は解釈 `ι`{.Agda} をとる。零化命題の結合子は `Connectives`{.Agda} から来る。選言と存在は層化存在量化である。
 <!--/-->
 
 ```agda
-  open FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
-  open At K ι using ( _⊨_; ⟦_⟧ )
+  open FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯) using ( module At )
+  open At K ι using () renaming ( _⊨_ to _⊨̃_ ; ⟦_⟧ to ⟦_⟧̃ )
   open Connectives {ℓ}
 ```
 
@@ -624,9 +620,9 @@ The proposition `W`{.Agda} is the mere existence of an index satisfying the smal
 <!--/-->
 
 ```agda
-  Δ₀-small : ∀ {n} {φ : Formula K n} → Δ₀ φ → (γ : Vec S n) → hasSize ℓ ((γ ⊨ φ) .fst)
-  Δ₀-small (δ-∈ {t = t} {u}) γ = ∈-small (⟦ t ⟧ γ) (⟦ u ⟧ γ)
-  Δ₀-small (δ-≐ {t = t} {u}) γ = locallySmall (⟦ t ⟧ γ) (⟦ u ⟧ γ)
+  Δ₀-small : ∀ {n} {φ : Formula K n} → Δ₀ φ → (γ : Vec S n) → hasSize ℓ ((γ ⊨̃ φ) .fst)
+  Δ₀-small (δ-∈ {t = t} {u}) γ = ∈-small (⟦ t ⟧̃ γ) (⟦ u ⟧̃ γ)
+  Δ₀-small (δ-≐ {t = t} {u}) γ = locallySmall (⟦ t ⟧̃ γ) (⟦ u ⟧̃ γ)
 ```
 
 <!--en-->
@@ -638,26 +634,26 @@ The connectives preserve small copies, by `∧̃-small`{.Agda}, `∨̃-small`{.A
 <!--/-->
 
 ```agda
-  Δ₀-small (δ-∧ {φ = φ} {ψ} dφ dψ) γ = ∧̃-small (γ ⊨ φ) (γ ⊨ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
-  Δ₀-small (δ-∨ {φ = φ} {ψ} dφ dψ) γ = ∨̃-small (γ ⊨ φ) (γ ⊨ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
-  Δ₀-small (δ-⇒ {φ = φ} {ψ} dφ dψ) γ = ⇒̃-small (γ ⊨ φ) (γ ⊨ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
+  Δ₀-small (δ-∧ {φ = φ} {ψ} dφ dψ) γ = ∧̃-small (γ ⊨̃ φ) (γ ⊨̃ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
+  Δ₀-small (δ-∨ {φ = φ} {ψ} dφ dψ) γ = ∨̃-small (γ ⊨̃ φ) (γ ⊨̃ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
+  Δ₀-small (δ-⇒ {φ = φ} {ψ} dφ dψ) γ = ⇒̃-small (γ ⊨̃ φ) (γ ⊨̃ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
   Δ₀-small δ-⊥ γ = sizeBy ⊥̃ ⊥ (λ b → ⊥*-rec b) (λ b → ⊥*-rec b)
 ```
 
 <!--en-->
-A bounded universal quantifier `∀̇∈ t φ`{.Agda} ranges over the members of the set `⟦ t ⟧ γ`{.Agda}. Having a small copy is a null proposition (`nullHasSize`{.Agda}), and the set is merely presented as `sett X ix`{.Agda} (`presented`{.Agda}). We therefore eliminate that presentation with `rec♯`{.Agda} and apply `Bounded.all-small`{.Agda} to the body `φ`{.Agda} in the extended environment, whose small copies come from the induction hypothesis.
+A bounded universal quantifier `∀̇∈ t φ`{.Agda} ranges over the members of the set `⟦ t ⟧̃ γ`{.Agda}. Having a small copy is a null proposition (`nullHasSize`{.Agda}), and the set is merely presented as `sett X ix`{.Agda} (`presented`{.Agda}). We therefore eliminate that presentation with `rec♯`{.Agda} and apply `Bounded.all-small`{.Agda} to the body `φ`{.Agda} in the extended environment, whose small copies come from the induction hypothesis.
 <!--zh-->
-有界全称量词 `∀̇∈ t φ`{.Agda} 的范围是集合 `⟦ t ⟧ γ`{.Agda} 的成员。拥有小副本是零化命题 (`nullHasSize`{.Agda})，而该集合仅仅被呈现为 `sett X ix`{.Agda} (`presented`{.Agda})。因此我们用 `rec♯`{.Agda} 消去这个呈现，并把 `Bounded.all-small`{.Agda} 作用于扩张环境中的公式体 `φ`{.Agda}，它的小副本来自归纳假设。
+有界全称量词 `∀̇∈ t φ`{.Agda} 的范围是集合 `⟦ t ⟧̃ γ`{.Agda} 的成员。拥有小副本是零化命题 (`nullHasSize`{.Agda})，而该集合仅仅被呈现为 `sett X ix`{.Agda} (`presented`{.Agda})。因此我们用 `rec♯`{.Agda} 消去这个呈现，并把 `Bounded.all-small`{.Agda} 作用于扩张环境中的公式体 `φ`{.Agda}，它的小副本来自归纳假设。
 <!--ja-->
-有界全称量化子 `∀̇∈ t φ`{.Agda} は集合 `⟦ t ⟧ γ`{.Agda} の成員を範囲とする。小さな複製をもつことは零化命題であり (`nullHasSize`{.Agda})、この集合は単に `sett X ix`{.Agda} として提示されている (`presented`{.Agda})。そこで `rec♯`{.Agda} でその提示を除去し、拡張した環境での本体 `φ`{.Agda} に `Bounded.all-small`{.Agda} を適用する。その小さな複製は帰納法の仮定から来る。
+有界全称量化子 `∀̇∈ t φ`{.Agda} は集合 `⟦ t ⟧̃ γ`{.Agda} の成員を範囲とする。小さな複製をもつことは零化命題であり (`nullHasSize`{.Agda})、この集合は単に `sett X ix`{.Agda} として提示されている (`presented`{.Agda})。そこで `rec♯`{.Agda} でその提示を除去し、拡張した環境での本体 `φ`{.Agda} に `Bounded.all-small`{.Agda} を適用する。その小さな複製は帰納法の仮定から来る。
 <!--/-->
 
 ```agda
   Δ₀-small (δ-∀∈ {t = t} {φ} dφ) γ =
-    rec♯ (Small ((γ ⊨ ∀̇∈ t φ) .fst)) (nullHasSize ((γ ⊨ ∀̇∈ t φ) .fst) ((γ ⊨ ∀̇∈ t φ) .snd))
-      (λ pr → Bounded.all-small (⟦ t ⟧ γ) (pr .fst) (pr .snd .fst) (pr .snd .snd)
-                (λ x → (x ∷ γ) ⊨ φ) (λ x → Δ₀-small dφ (x ∷ γ)))
-      (presented (⟦ t ⟧ γ))
+    rec♯ (Small ((γ ⊨̃ ∀̇∈ t φ) .fst)) (nullHasSize ((γ ⊨̃ ∀̇∈ t φ) .fst) ((γ ⊨̃ ∀̇∈ t φ) .snd))
+      (λ pr → Bounded.all-small (⟦ t ⟧̃ γ) (pr .fst) (pr .snd .fst) (pr .snd .snd)
+                (λ x → (x ∷ γ) ⊨̃ φ) (λ x → Δ₀-small dφ (x ∷ γ)))
+      (presented (⟦ t ⟧̃ γ))
 ```
 
 <!--en-->
@@ -670,23 +666,23 @@ The bounded existential quantifier `∃̇∈ t φ`{.Agda} is treated in the same
 
 ```agda
   Δ₀-small (δ-∃∈ {t = t} {φ} dφ) γ =
-    rec♯ (Small ((γ ⊨ ∃̇∈ t φ) .fst)) (nullHasSize ((γ ⊨ ∃̇∈ t φ) .fst) ((γ ⊨ ∃̇∈ t φ) .snd))
-      (λ pr → Bounded.some-small (⟦ t ⟧ γ) (pr .fst) (pr .snd .fst) (pr .snd .snd)
-                (λ x → (x ∷ γ) ⊨ φ) (λ x → Δ₀-small dφ (x ∷ γ)))
-      (presented (⟦ t ⟧ γ))
+    rec♯ (Small ((γ ⊨̃ ∃̇∈ t φ) .fst)) (nullHasSize ((γ ⊨̃ ∃̇∈ t φ) .fst) ((γ ⊨̃ ∃̇∈ t φ) .snd))
+      (λ pr → Bounded.some-small (⟦ t ⟧̃ γ) (pr .fst) (pr .snd .fst) (pr .snd .snd)
+                (λ x → (x ∷ γ) ⊨̃ φ) (λ x → Δ₀-small dφ (x ∷ γ)))
+      (presented (⟦ t ⟧̃ γ))
 ```
 
 <!--en-->
-The stable reading interprets the same formulas at the structure `Stable.𝒮ᵥ`{.Agda} with the truth values `stableTruth V♯`{.Agda}, at the same interpretation of constants. A term has the same value in the two readings (`sameValue`{.Agda}): constants and variables are evaluated alike, and the two evaluations differ only in the structure that indexes them.
+The stable reading interprets the same formulas at the structure `𝒮̄ᵥ`{.Agda} with the truth values `stableTruth V♯`{.Agda}, at the same interpretation of constants. A term has the same value in the two readings (`sameValue`{.Agda}): constants and variables are evaluated alike, and the two evaluations differ only in the structure that indexes them.
 <!--zh-->
-稳定读法在结构 `Stable.𝒮ᵥ`{.Agda} 处以真值 `stableTruth V♯`{.Agda} 解释同样的公式，常元的解释也相同。词项在两种读法中取值相同 (`sameValue`{.Agda})：常元与变元的求值方式一样，两种求值只在为它们编索引的结构上不同。
+稳定读法在结构 `𝒮̄ᵥ`{.Agda} 处以真值 `stableTruth V♯`{.Agda} 解释同样的公式，常元的解释也相同。词项在两种读法中取值相同 (`sameValue`{.Agda})：常元与变元的求值方式一样，两种求值只在为它们编索引的结构上不同。
 <!--ja-->
-安定な読み方は、同じ論理式を構造 `Stable.𝒮ᵥ`{.Agda} で真理値 `stableTruth V♯`{.Agda} により、同じ定数の解釈で読む。項は二つの読み方で同じ値をとる (`sameValue`{.Agda})。定数と変数は同じように評価され、二つの評価はそれらを添字づける構造だけが異なる。
+安定な読み方は、同じ論理式を構造 `𝒮̄ᵥ`{.Agda} で真理値 `stableTruth V♯`{.Agda} により、同じ定数の解釈で読む。項は二つの読み方で同じ値をとる (`sameValue`{.Agda})。定数と変数は同じように評価され、二つの評価はそれらを添字づける構造だけが異なる。
 <!--/-->
 
 ```agda
-  private module St = FOL.Semantics.At Stable.𝒮ᵥ (stableTruth V♯) K ι
-  sameValue : ∀ {n} (t : Term K n) (γ : Vec S n) → ⟦ t ⟧ γ ≡ St.⟦ t ⟧ γ
+  open FOL.Semantics.At 𝒮̄ᵥ (stableTruth V♯) K ι using () renaming ( _⊨_ to _⊨̄_ ; ⟦_⟧ to ⟦_⟧̄ )
+  sameValue : ∀ {n} (t : Term K n) (γ : Vec S n) → ⟦ t ⟧̃ γ ≡ ⟦ t ⟧̄ γ
   sameValue (con c) γ = refl
   sameValue (var i) γ = refl
 ```
@@ -701,7 +697,7 @@ The stable reading interprets the same formulas at the structure `Stable.𝒮ᵥ
 
 ```agda
   agreeΔ₀ : ∀ {n} {φ : Formula K n} → Δ₀ φ → (γ : Vec S n)
-          → (⟨ γ ⊨ φ ⟩♯ → ⟨ γ St.⊨ φ ⟩♯) × (⟨ γ St.⊨ φ ⟩♯ → ⟨ γ ⊨ φ ⟩♯)
+          → (⟨ γ ⊨̃ φ ⟩♯ → ⟨ γ ⊨̄ φ ⟩♯) × (⟨ γ ⊨̄ φ ⟩♯ → ⟨ γ ⊨̃ φ ⟩♯)
 ```
 
 <!--en-->
@@ -714,22 +710,22 @@ The stable reading interprets the same formulas at the structure `Stable.𝒮ᵥ
 
 ```agda
   agreeΔ₀ (δ-∈ {t = t} {u}) γ =
-      (λ m → Stable.∈← (subst2 _∈ᵗ_ (sameValue t γ) (sameValue u γ) m))
-    , (λ m → subst2 _∈ᵗ_ (sym (sameValue t γ)) (sym (sameValue u γ)) (Stable.∈→ m))
+      (λ m → ∈← (subst2 _∈ᵗ_ (sameValue t γ) (sameValue u γ) m))
+    , (λ m → subst2 _∈ᵗ_ (sym (sameValue t γ)) (sym (sameValue u γ)) (∈→ m))
 ```
 
 <!--en-->
-Equality is read in the same way, with `Stable.≈←`{.Agda} and `Stable.≈→`{.Agda}.
+Equality is read in the same way, with `≈←`{.Agda} and `≈→`{.Agda}.
 <!--zh-->
-等词以同样方式用 `Stable.≈←`{.Agda} 与 `Stable.≈→`{.Agda} 来读。
+等词以同样方式用 `≈←`{.Agda} 与 `≈→`{.Agda} 来读。
 <!--ja-->
-等号も同じように `Stable.≈←`{.Agda} と `Stable.≈→`{.Agda} で読む。
+等号も同じように `≈←`{.Agda} と `≈→`{.Agda} で読む。
 <!--/-->
 
 ```agda
   agreeΔ₀ (δ-≐ {t = t} {u}) γ =
-      (λ p → Stable.≈← (sym (sameValue t γ) ∙ p ∙ sameValue u γ))
-    , (λ p → sameValue t γ ∙ Stable.≈→ p ∙ sym (sameValue u γ))
+      (λ p → ≈← (sym (sameValue t γ) ∙ p ∙ sameValue u γ))
+    , (λ p → sameValue t γ ∙ ≈→ p ∙ sym (sameValue u γ))
 ```
 
 <!--en-->
@@ -771,8 +767,8 @@ Falsity is empty in both readings, and the bounded universal quantifier is a fun
 ```agda
   agreeΔ₀ δ-⊥ γ = (λ b → ⊥*-rec b) , (λ b → ⊥*-rec b)
   agreeΔ₀ (δ-∀∈ {t = t} dφ) γ =
-      (λ h x m → agreeΔ₀ dφ (x ∷ γ) .fst (h x (subst (x ∈ᵗ_) (sym (sameValue t γ)) (Stable.∈→ m))))
-    , (λ h x m → agreeΔ₀ dφ (x ∷ γ) .snd (h x (Stable.∈← (subst (x ∈ᵗ_) (sameValue t γ) m))))
+      (λ h x m → agreeΔ₀ dφ (x ∷ γ) .fst (h x (subst (x ∈ᵗ_) (sym (sameValue t γ)) (∈→ m))))
+    , (λ h x m → agreeΔ₀ dφ (x ∷ γ) .snd (h x (∈← (subst (x ∈ᵗ_) (sameValue t γ) m))))
 ```
 
 <!--en-->
@@ -786,7 +782,7 @@ Disjunction and the bounded existential quantifier are sheaf existentials in one
 ```agda
   agreeΔ₀ (δ-∨ {φ = φ} {ψ} dφ dψ) γ =
       (λ s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ a → inl (agreeΔ₀ dφ γ .fst a)) (λ b → inr (agreeΔ₀ dψ γ .fst b))) s))
-    , (λ nn → null→stableˢ ((γ ⊨ φ ∨̇ ψ) .fst) (Δ₀-small (δ-∨ dφ dψ) γ) ((γ ⊨ φ ∨̇ ψ) .snd) λ k →
+    , (λ nn → null→stableˢ ((γ ⊨̃ φ ∨̇ ψ) .fst) (Δ₀-small (δ-∨ dφ dψ) γ) ((γ ⊨̃ φ ∨̇ ψ) .snd) λ k →
         nn (rec₁ isProp⊥ λ s → k ∣ ⊎-rec (λ a → inl (agreeΔ₀ dφ γ .snd a)) (λ b → inr (agreeΔ₀ dψ γ .snd b)) s ∣♯))
 ```
 
@@ -800,10 +796,10 @@ The bounded existential quantifier is treated in the same way, with the membersh
 
 ```agda
   agreeΔ₀ (δ-∃∈ {t = t} {φ} dφ) γ =
-      (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , Stable.∈← (subst (x ∈ᵗ_) (sameValue t γ) m) , agreeΔ₀ dφ (x ∷ γ) .fst h) s))
-    , (λ nn → null→stableˢ ((γ ⊨ ∃̇∈ t φ) .fst) (Δ₀-small (δ-∃∈ {t = t} dφ) γ) ((γ ⊨ ∃̇∈ t φ) .snd) λ k →
+      (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , ∈← (subst (x ∈ᵗ_) (sameValue t γ) m) , agreeΔ₀ dφ (x ∷ γ) .fst h) s))
+    , (λ nn → null→stableˢ ((γ ⊨̃ ∃̇∈ t φ) .fst) (Δ₀-small (δ-∃∈ {t = t} dφ) γ) ((γ ⊨̃ ∃̇∈ t φ) .snd) λ k →
         nn (rec₁ isProp⊥ λ (x , m , h) →
-          k ∣ x , subst (x ∈ᵗ_) (sym (sameValue t γ)) (Stable.∈→ m) , agreeΔ₀ dφ (x ∷ γ) .snd h ∣♯))
+          k ∣ x , subst (x ∈ᵗ_) (sym (sameValue t γ)) (∈→ m) , agreeΔ₀ dφ (x ∷ γ) .snd h ∣♯))
 ```
 
 </div>
@@ -822,16 +818,16 @@ open SheafReading public using ( Δ₀-small; agreeΔ₀ )
 ```
 
 <!--en-->
-From here on, formulas are read in the model: the semantics of `FOL.Semantics`{.Agda} at the structure `Stable.𝒮ᵥ`{.Agda}, with the truth values `stableTruth V♯`{.Agda} and the identity interpretation of constants.
+From here on, formulas are read in the model: the semantics of `FOL.Semantics`{.Agda} at the structure `𝒮̄ᵥ`{.Agda}, with the truth values `stableTruth V♯`{.Agda} and the identity interpretation of constants.
 <!--zh-->
-从这里开始，公式在模型中读出：即 `FOL.Semantics`{.Agda} 在结构 `Stable.𝒮ᵥ`{.Agda} 处的语义，真值为 `stableTruth V♯`{.Agda}，常元取恒等解释。
+从这里开始，公式在模型中读出：即 `FOL.Semantics`{.Agda} 在结构 `𝒮̄ᵥ`{.Agda} 处的语义，真值为 `stableTruth V♯`{.Agda}，常元取恒等解释。
 <!--ja-->
-ここからは論理式をモデルの中で読む。すなわち、構造 `Stable.𝒮ᵥ`{.Agda} での `FOL.Semantics`{.Agda} の意味論であり、真理値は `stableTruth V♯`{.Agda}、定数は恒等解釈である。
+ここからは論理式をモデルの中で読む。すなわち、構造 `𝒮̄ᵥ`{.Agda} での `FOL.Semantics`{.Agda} の意味論であり、真理値は `stableTruth V♯`{.Agda}、定数は恒等解釈である。
 <!--/-->
 
 ```agda
-open FOL.Semantics Stable.𝒮ᵥ (stableTruth V♯) using ( module At )
-open At S (λ x → x) using ( _⊨_ )
+open FOL.Semantics 𝒮̄ᵥ (stableTruth V♯) using ( module At )
+open At S (λ x → x) using () renaming ( _⊨_ to _⊨̄_ )
 ```
 
 <!--en-->
@@ -856,25 +852,25 @@ code♯ A (Q , e) = Q , λ P d f → equivFun e (lowerNull (A .fst) (A .snd) P d
 <!--/-->
 
 ```agda
-separationBy : (a : S) (φ : Formula S 1) → ((x : S) → hasSize ℓ (((x ∷ []) ⊨ φ) .fst))
-             → isContr (SetOf (λ x → (x ∈ˢ a) T.∧ ((x ∷ []) ⊨ φ)))
+separationBy : (a : S) (φ : Formula S 1) → ((x : S) → hasSize ℓ (((x ∷ []) ⊨̄ φ) .fst))
+             → isContr (SetOf (λ x → (x ∈ˢ a) T.∧ ((x ∷ []) ⊨̄ φ)))
 separationBy a φ sm = realize _ (separate₀ Q a)
-  (λ x m → Stable.∈← (separate₀→ Q x a m .fst) , invEq (sm x .snd) (separate₀→ Q x a m .snd))
-  (λ x h → separate₀← Q x a (Stable.∈→ (h .fst)) (equivFun (sm x .snd) (h .snd)))
+  (λ x m → ∈← (separate₀→ Q x a m .fst) , invEq (sm x .snd) (separate₀→ Q x a m .snd))
+  (λ x h → separate₀← Q x a (∈→ (h .fst)) (equivFun (sm x .snd) (h .snd)))
 ```
 
 <!--en-->
-The condition `Q x`{.Agda} is the small truth value of `(x ∷ []) ⊨ φ`{.Agda}, which `code♯`{.Agda} obtains from the small copy `sm x`{.Agda}.
+The condition `Q x`{.Agda} is the small truth value of `(x ∷ []) ⊨̄ φ`{.Agda}, which `code♯`{.Agda} obtains from the small copy `sm x`{.Agda}.
 <!--zh-->
-条件 `Q x`{.Agda} 是 `(x ∷ []) ⊨ φ`{.Agda} 的小真值，由 `code♯`{.Agda} 从小副本 `sm x`{.Agda} 得到。
+条件 `Q x`{.Agda} 是 `(x ∷ []) ⊨̄ φ`{.Agda} 的小真值，由 `code♯`{.Agda} 从小副本 `sm x`{.Agda} 得到。
 <!--ja-->
-条件 `Q x`{.Agda} は `(x ∷ []) ⊨ φ`{.Agda} の小さな真理値であり、`code♯`{.Agda} が小さな複製 `sm x`{.Agda} から得る。
+条件 `Q x`{.Agda} は `(x ∷ []) ⊨̄ φ`{.Agda} の小さな真理値であり、`code♯`{.Agda} が小さな複製 `sm x`{.Agda} から得る。
 <!--/-->
 
 ```agda
   where
   Q : S → Ω♯ ℓ
-  Q x = code♯ ((x ∷ []) ⊨ φ) (sm x)
+  Q x = code♯ ((x ∷ []) ⊨̄ φ) (sm x)
 ```
 
 <!--en-->
@@ -888,7 +884,7 @@ The condition `Q x`{.Agda} is the small truth value of `(x ∷ []) ⊨ φ`{.Agda
 ```agda
 separationΔ₀ : SeparationΔ₀
 separationΔ₀ a φ dφ = separationBy a φ λ x → let s = Δ₀-small (λ y → y) dφ (x ∷ []) ; e = agreeΔ₀ (λ y → y) dφ (x ∷ []) in
-  s .fst , propBiimpl→Equiv ⟨ ((x ∷ []) ⊨ φ) .fst ⟩isProp ⟨ s .fst ⟩isProp
+  s .fst , propBiimpl→Equiv ⟨ ((x ∷ []) ⊨̄ φ) .fst ⟩isProp ⟨ s .fst ⟩isProp
     (λ h → equivFun (s .snd) (e .snd h)) (λ q → e .fst (invEq (s .snd) q))
 ```
 
@@ -971,19 +967,19 @@ The chapter on set constructions provides the union `⋃_`{.Agda} and the power 
 ```
 
 <!--en-->
-**Lemma** (`unionZ`{.Agda}) The union `⋃ a`{.Agda} realizes the condition that some member of `a`{.Agda} contains `x`{.Agda}, in the existence of the stable reading. A member of the union lies, by `⋃→`{.Agda}, in some member of `a`{.Agda} in the sense of the sheaf existential; its two memberships become stable by `Stable.∈←`{.Agda}, and `∥∥♯→¬¬`{.Agda} passes to the double negation. Conversely, membership in the union is stable, so under a refutation `k`{.Agda} of it a member of `a`{.Agda} containing `x`{.Agda} may be assumed, and `⋃←`{.Agda} puts `x`{.Agda} in the union, against `k`{.Agda}.
+**Lemma** (`unionZ`{.Agda}) The union `⋃ a`{.Agda} realizes the condition that some member of `a`{.Agda} contains `x`{.Agda}, in the existence of the stable reading. A member of the union lies, by `⋃→`{.Agda}, in some member of `a`{.Agda} in the sense of the sheaf existential; its two memberships become stable by `∈←`{.Agda}, and `∥∥♯→¬¬`{.Agda} passes to the double negation. Conversely, membership in the union is stable, so under a refutation `k`{.Agda} of it a member of `a`{.Agda} containing `x`{.Agda} may be assumed, and `⋃←`{.Agda} puts `x`{.Agda} in the union, against `k`{.Agda}.
 <!--zh-->
-**引理** (`unionZ`{.Agda}) 并 `⋃ a`{.Agda} 实现「`a`{.Agda} 的某个元素包含 `x`{.Agda}」这一条件，存在取稳定读法的意义。由 `⋃→`{.Agda}，并的元素在层化存在量化的意义下位于 `a`{.Agda} 的某个元素中；它的两个成员关系由 `Stable.∈←`{.Agda} 变成稳定的，`∥∥♯→¬¬`{.Agda} 再过渡到双重否定。反过来，属于并的成员关系是稳定的，所以在它的反驳 `k`{.Agda} 之下，可以假设 `a`{.Agda} 有包含 `x`{.Agda} 的元素，而 `⋃←`{.Agda} 把 `x`{.Agda} 放进并中，与 `k`{.Agda} 矛盾。
+**引理** (`unionZ`{.Agda}) 并 `⋃ a`{.Agda} 实现「`a`{.Agda} 的某个元素包含 `x`{.Agda}」这一条件，存在取稳定读法的意义。由 `⋃→`{.Agda}，并的元素在层化存在量化的意义下位于 `a`{.Agda} 的某个元素中；它的两个成员关系由 `∈←`{.Agda} 变成稳定的，`∥∥♯→¬¬`{.Agda} 再过渡到双重否定。反过来，属于并的成员关系是稳定的，所以在它的反驳 `k`{.Agda} 之下，可以假设 `a`{.Agda} 有包含 `x`{.Agda} 的元素，而 `⋃←`{.Agda} 把 `x`{.Agda} 放进并中，与 `k`{.Agda} 矛盾。
 <!--ja-->
-**補題** (`unionZ`{.Agda}) 和集合 `⋃ a`{.Agda} は、安定な読み方の存在の意味で「`a`{.Agda} のある要素が `x`{.Agda} を含む」という条件を実現する。和集合の要素は、`⋃→`{.Agda} により層化存在量化の意味で `a`{.Agda} のある要素に属する。その二つの帰属は `Stable.∈←`{.Agda} で安定になり、`∥∥♯→¬¬`{.Agda} が二重否定へ移る。逆に、和集合への帰属は安定なので、その反駁 `k`{.Agda} のもとで `x`{.Agda} を含む `a`{.Agda} の要素を仮定してよく、`⋃←`{.Agda} が `x`{.Agda} を和集合に入れて `k`{.Agda} と矛盾させる。
+**補題** (`unionZ`{.Agda}) 和集合 `⋃ a`{.Agda} は、安定な読み方の存在の意味で「`a`{.Agda} のある要素が `x`{.Agda} を含む」という条件を実現する。和集合の要素は、`⋃→`{.Agda} により層化存在量化の意味で `a`{.Agda} のある要素に属する。その二つの帰属は `∈←`{.Agda} で安定になり、`∥∥♯→¬¬`{.Agda} が二重否定へ移る。逆に、和集合への帰属は安定なので、その反駁 `k`{.Agda} のもとで `x`{.Agda} を含む `a`{.Agda} の要素を仮定してよく、`⋃←`{.Agda} が `x`{.Agda} を和集合に入れて `k`{.Agda} と矛盾させる。
 <!--/-->
 
 ```agda
   unionZ : Union
   unionZ a = realize _ (⋃ a)
-    (λ x m → ∥∥♯→¬¬ (map♯ (λ u → u .fst , Stable.∈← (u .snd .fst) , Stable.∈← (u .snd .snd)) (⋃→ m)))
-    (λ x nn → Stable.stable∈ x (⋃ a) λ k → nn (rec₁ isProp⊥ λ u →
-       k (⋃← ∣ u .fst , Stable.∈→ (u .snd .fst) , Stable.∈→ (u .snd .snd) ∣♯)))
+    (λ x m → ∥∥♯→¬¬ (map♯ (λ u → u .fst , ∈← (u .snd .fst) , ∈← (u .snd .snd)) (⋃→ m)))
+    (λ x nn → stable∈ x (⋃ a) λ k → nn (rec₁ isProp⊥ λ u →
+       k (⋃← ∣ u .fst , ∈→ (u .snd .fst) , ∈→ (u .snd .snd) ∣♯)))
 ```
 
 <!--en-->
@@ -997,8 +993,8 @@ The chapter on set constructions provides the union `⋃_`{.Agda} and the power 
 ```agda
   powerZ : PowerSet
   powerZ a = realize _ (𝒫V a)
-    (λ x m z k → Stable.∈← (power→ m z (Stable.∈→ k)))
-    (λ x h → power← λ z k → Stable.∈→ (h z (Stable.∈← k)))
+    (λ x m z k → ∈← (power→ m z (∈→ k)))
+    (λ x h → power← λ z k → ∈→ (h z (∈← k)))
 ```
 
 </div>
@@ -1014,7 +1010,7 @@ Separation for an arbitrary formula needs a small copy of a truth value with unb
 
 ```agda
 separationStableResizing : StableResizing ℓ → Separation
-separationStableResizing sr a φ = separationBy a φ λ x → sr (((x ∷ []) ⊨ φ) .fst) (((x ∷ []) ⊨ φ) .snd)
+separationStableResizing sr a φ = separationBy a φ λ x → sr (((x ∷ []) ⊨̄ φ) .fst) (((x ∷ []) ⊨̄ φ) .snd)
 ```
 
 <!--en-->
@@ -1117,7 +1113,7 @@ The condition on `y`{.Agda} is that some member `x`{.Agda} of `a`{.Agda} satisfi
 ```agda
   private
     Img : S → S → Ω♯ (ℓ-suc ℓ)
-    Img a y = T.∃[ (λ x → (x ∈ˢ a) T.∧ ((y ∷ x ∷ []) ⊨ φ)) ]
+    Img a y = T.∃[ (λ x → (x ∈ˢ a) T.∧ ((y ∷ x ∷ []) ⊨̄ φ)) ]
 ```
 
 <!--en-->
@@ -1130,7 +1126,7 @@ The data form of the hypothesis says that `φ`{.Agda} is functional on `a`{.Agda
 
 ```agda
     Fun : S → Type (ℓ-suc ℓ)
-    Fun a = (x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯)
+    Fun a = (x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨̄ φ ⟩♯)
 ```
 
 <!--en-->
@@ -1183,7 +1179,7 @@ The value `F x`{.Agda} is the center of the contractible type of values that `fc
 
 ```agda
       F : X → S
-      F x = fc (ix x) (Stable.∈← ∣ x , refl ∣♯) .fst .fst
+      F x = fc (ix x) (∈← ∣ x , refl ∣♯) .fst .fst
 ```
 
 <!--en-->
@@ -1209,22 +1205,22 @@ The image is the set `sett X F`{.Agda}, indexed by the same type as `a`{.Agda}.
 
 ```agda
       out : (y : S) → y ∈ᵗ image → ⟨ Img a y ⟩♯
-      out y m = ∥∥♯→¬¬ (map♯ (λ u → ix (u .fst) , Stable.∈← ∣ u .fst , refl ∣♯
-        , subst (λ v → ⟨ (v ∷ ix (u .fst) ∷ []) ⊨ φ ⟩♯) (u .snd)
-                (fc (ix (u .fst)) (Stable.∈← ∣ u .fst , refl ∣♯) .fst .snd)) m)
+      out y m = ∥∥♯→¬¬ (map♯ (λ u → ix (u .fst) , ∈← ∣ u .fst , refl ∣♯
+        , subst (λ v → ⟨ (v ∷ ix (u .fst) ∷ []) ⊨̄ φ ⟩♯) (u .snd)
+                (fc (ix (u .fst)) (∈← ∣ u .fst , refl ∣♯) .fst .snd)) m)
 ```
 
 <!--en-->
-**Lemma** (`inn`{.Agda}) Conversely, suppose that `y`{.Agda} satisfies `Img a y`{.Agda}. Membership in the image is stable, so it suffices to refute a refutation `k`{.Agda} of it. Under the double negation a witness `w`{.Agda} may be assumed: a stable member of `a`{.Agda} with `φ`{.Agda} at `y`{.Agda}. Its membership in `sett X ix`{.Agda}, read by `Stable.∈→`{.Agda}, is a sheaf existential of an index, which `absurd♯`{.Agda} eliminates into the contradiction.
+**Lemma** (`inn`{.Agda}) Conversely, suppose that `y`{.Agda} satisfies `Img a y`{.Agda}. Membership in the image is stable, so it suffices to refute a refutation `k`{.Agda} of it. Under the double negation a witness `w`{.Agda} may be assumed: a stable member of `a`{.Agda} with `φ`{.Agda} at `y`{.Agda}. Its membership in `sett X ix`{.Agda}, read by `∈→`{.Agda}, is a sheaf existential of an index, which `absurd♯`{.Agda} eliminates into the contradiction.
 <!--zh-->
-**引理** (`inn`{.Agda}) 反过来，设 `y`{.Agda} 满足 `Img a y`{.Agda}。属于像的成员关系是稳定的，所以只需反驳它的一个反驳 `k`{.Agda}。在双重否定之下可以假设有见证 `w`{.Agda}：`a`{.Agda} 的一个稳定元素，使 `φ`{.Agda} 在 `y`{.Agda} 处成立。经 `Stable.∈→`{.Agda} 读出后，它属于 `sett X ix`{.Agda} 的成员关系是某个索引的层化存在量化，`absurd♯`{.Agda} 把它消去到矛盾。
+**引理** (`inn`{.Agda}) 反过来，设 `y`{.Agda} 满足 `Img a y`{.Agda}。属于像的成员关系是稳定的，所以只需反驳它的一个反驳 `k`{.Agda}。在双重否定之下可以假设有见证 `w`{.Agda}：`a`{.Agda} 的一个稳定元素，使 `φ`{.Agda} 在 `y`{.Agda} 处成立。经 `∈→`{.Agda} 读出后，它属于 `sett X ix`{.Agda} 的成员关系是某个索引的层化存在量化，`absurd♯`{.Agda} 把它消去到矛盾。
 <!--ja-->
-**補題** (`inn`{.Agda}) 逆に、`y`{.Agda} が `Img a y`{.Agda} を満たすとする。像への帰属は安定なので、その反駁 `k`{.Agda} を反駁すればよい。二重否定のもとで証人 `w`{.Agda}、すなわち `y`{.Agda} で `φ`{.Agda} を成り立たせる `a`{.Agda} の安定な要素を仮定してよい。その `sett X ix`{.Agda} への帰属は、`Stable.∈→`{.Agda} で読むと添字の層化存在量化であり、`absurd♯`{.Agda} がそれを矛盾へ除去する。
+**補題** (`inn`{.Agda}) 逆に、`y`{.Agda} が `Img a y`{.Agda} を満たすとする。像への帰属は安定なので、その反駁 `k`{.Agda} を反駁すればよい。二重否定のもとで証人 `w`{.Agda}、すなわち `y`{.Agda} で `φ`{.Agda} を成り立たせる `a`{.Agda} の安定な要素を仮定してよい。その `sett X ix`{.Agda} への帰属は、`∈→`{.Agda} で読むと添字の層化存在量化であり、`absurd♯`{.Agda} がそれを矛盾へ除去する。
 <!--/-->
 
 ```agda
       inn : (y : S) → ⟨ Img a y ⟩♯ → y ∈ᵗ image
-      inn y nn = Stable.stable∈ y image λ k → nn (rec₁ isProp⊥ λ w → absurd♯
+      inn y nn = stable∈ y image λ k → nn (rec₁ isProp⊥ λ w → absurd♯
 ```
 
 <!--en-->
@@ -1238,8 +1234,8 @@ By the uniqueness of the value at `ix x`{.Agda}, `y`{.Agda} equals `F x`{.Agda},
 ```agda
           (λ u → k ∣ u .fst
                , cong (λ p → p .fst)
-                   (fc (ix (u .fst)) (Stable.∈← ∣ u .fst , refl ∣♯) .snd
-                     (y , subst (λ v → ⟨ (y ∷ v ∷ []) ⊨ φ ⟩♯) (sym (u .snd)) (w .snd .snd))) ∣♯)
+                   (fc (ix (u .fst)) (∈← ∣ u .fst , refl ∣♯) .snd
+                     (y , subst (λ v → ⟨ (y ∷ v ∷ []) ⊨̄ φ ⟩♯) (sym (u .snd)) (w .snd .snd))) ∣♯)
 ```
 
 <!--en-->
@@ -1251,7 +1247,7 @@ The index comes from the stable membership of the witness in `a`{.Agda}.
 <!--/-->
 
 ```agda
-          (Stable.∈→ (w .snd .fst)))
+          (∈→ (w .snd .fst)))
 ```
 
 <!--en-->
@@ -1314,15 +1310,15 @@ liftV ds sr Ω♯r = record
 ```
 
 <!--en-->
-Replacement takes the description principle `ds`{.Agda}. The lemma `replacement-from-data`{.Agda} of `FOL.ZFModel`{.Agda} turns the data form `replacementZ`{.Agda} into the axiom, given that the truth values extract unique witnesses, which is `describe ds`{.Agda}, and that a stable equality gives a path, which is `Stable.≈→`{.Agda}.
+Replacement takes the description principle `ds`{.Agda}. The lemma `replacement-from-data`{.Agda} of `FOL.ZFModel`{.Agda} turns the data form `replacementZ`{.Agda} into the axiom, given that the truth values extract unique witnesses, which is `describe ds`{.Agda}, and that a stable equality gives a path, which is `≈→`{.Agda}.
 <!--zh-->
-替换取描述原理 `ds`{.Agda}。`FOL.ZFModel`{.Agda} 的引理 `replacement-from-data`{.Agda} 把数据形式 `replacementZ`{.Agda} 变成公理，条件是真值能提取唯一的见证，这就是 `describe ds`{.Agda}，以及稳定的相等给出路径，这就是 `Stable.≈→`{.Agda}。
+替换取描述原理 `ds`{.Agda}。`FOL.ZFModel`{.Agda} 的引理 `replacement-from-data`{.Agda} 把数据形式 `replacementZ`{.Agda} 变成公理，条件是真值能提取唯一的见证，这就是 `describe ds`{.Agda}，以及稳定的相等给出路径，这就是 `≈→`{.Agda}。
 <!--ja-->
-置換は記述原理 `ds`{.Agda} をとる。`FOL.ZFModel`{.Agda} の補題 `replacement-from-data`{.Agda} は、真理値が一意な証人を取り出せること (`describe ds`{.Agda}) と、安定な相等がパスを与えること (`Stable.≈→`{.Agda}) のもとで、データの形 `replacementZ`{.Agda} を公理に変える。
+置換は記述原理 `ds`{.Agda} をとる。`FOL.ZFModel`{.Agda} の補題 `replacement-from-data`{.Agda} は、真理値が一意な証人を取り出せること (`describe ds`{.Agda}) と、安定な相等がパスを与えること (`≈→`{.Agda}) のもとで、データの形 `replacementZ`{.Agda} を公理に変える。
 <!--/-->
 
 ```agda
-  ; hasReplacement = replacement-from-data (describe ds) Stable.≈→ (λ a φ → replacementZ φ a)
+  ; hasReplacement = replacement-from-data (describe ds) ≈→ (λ a φ → replacementZ φ a)
   ; hasPower       = Lift₀.powerZ Ω♯r }
 ```
 

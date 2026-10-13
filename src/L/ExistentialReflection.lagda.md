@@ -35,12 +35,12 @@ open import Base.InternalClassical using ( null→stableˢ; ∨̃-small )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import V.Description
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∅-ord; boundingOrd; bound2; setUnion-ord )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL; _⊨_; ⟦_⟧ )
+  using ( 𝒮̃ʟ; isL; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL; _⊨̃_; ⟦_⟧̃ )
 open import L.Stage {ℓ} Ω♯r using ( stable∃L )
 ```
 
@@ -59,30 +59,30 @@ Existential reflection compares the quantifier of an existential formula over th
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ ) renaming ( _∈ˢ_ to _∈_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ ) renaming ( _∈ˢ_ to _∈_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `SV.stable∈`{.Agda} says that membership is stable. The least ordinals `LeastOrd`{.Agda} and `describeLeastOrd`{.Agda} come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
+From the stable reading of the hierarchy we take the lemma `stable∈`{.Agda}, which says that membership is stable. The least ordinals `LeastOrd`{.Agda} and `describeLeastOrd`{.Agda} come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
-累积层级的稳定读法经一个私有缩写来引用；其中的引理 `SV.stable∈`{.Agda} 说成员关系是稳定的。最小序数 `LeastOrd`{.Agda} 与 `describeLeastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
+我们从累积层级的稳定读法中取来引理 `stable∈`{.Agda}，它说成员关系是稳定的。最小序数 `LeastOrd`{.Agda} 与 `describeLeastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
-累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `SV.stable∈`{.Agda} は、帰属が安定であることを述べる。最小の順序数 `LeastOrd`{.Agda} と `describeLeastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
+累積階層の安定な読み方からは補題 `stable∈`{.Agda} を取る。これは帰属が安定であることを述べる。最小の順序数 `LeastOrd`{.Agda} と `describeLeastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
-private module SV = V.Description.Stable {ℓ}
+open V.Description using ( stable∈ )
 open V.Description.LeastOrdinal {ℓ} Ω♯r using ( LeastOrd; describeLeastOrd )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} inside the constructible universe is the shared relation that `L.Constructible`{.Agda} obtains from the absoluteness machinery for the class `isL`{.Agda}.
+Satisfaction `γ ⊨̃ φ`{.Agda} inside the constructible universe is the shared relation that `L.Constructible`{.Agda} obtains from the absoluteness machinery for the class `isL`{.Agda}.
 <!--zh-->
-可构造宇宙内部的满足关系 `γ ⊨ φ`{.Agda} 是 `L.Constructible`{.Agda} 针对类 `isL`{.Agda} 从绝对性设施得到的共用关系。
+可构造宇宙内部的满足关系 `γ ⊨̃ φ`{.Agda} 是 `L.Constructible`{.Agda} 针对类 `isL`{.Agda} 从绝对性设施得到的共用关系。
 <!--ja-->
-構成可能宇宙の内部での充足関係 `γ ⊨ φ`{.Agda} は、`L.Constructible`{.Agda} がクラス `isL`{.Agda} について絶対性の仕組みから作る共有の関係である。
+構成可能宇宙の内部での充足関係 `γ ⊨̃ φ`{.Agda} は、`L.Constructible`{.Agda} がクラス `isL`{.Agda} について絶対性の仕組みから作る共有の関係である。
 <!--/-->
 
 <!--en-->
@@ -100,15 +100,15 @@ open import Cubical.Data.Nat using ( +-comm )
 <!--en-->
 ## Satisfaction is stable
 
-The search for an answering stage below decides, in effect, whether a witness exists. Over the whole constructible universe this is a classical question about a sheaf existential, and the description principle makes it a stable one. Every truth value `γ ⊨ φ`{.Agda} satisfies double-negation elimination. Disjunction needs stable resizing, which the description principle implies; existence needs the search of `stable∃L`{.Agda} through the least stage that may contain a witness.
+The search for an answering stage below decides, in effect, whether a witness exists. Over the whole constructible universe this is a classical question about a sheaf existential, and the description principle makes it a stable one. Every truth value `γ ⊨̃ φ`{.Agda} satisfies double-negation elimination. Disjunction needs stable resizing, which the description principle implies; existence needs the search of `stable∃L`{.Agda} through the least stage that may contain a witness.
 <!--zh-->
 ## 满足关系是稳定的
 
-下面寻找应答[层]{.term-ref #stage}，实际上是在判定见证是否存在。在整个可构造宇宙上，这是关于层化存在量化的经典问题，而描述原理使它成为稳定的问题。每个真值 `γ ⊨ φ`{.Agda} 都满足双重否定消除。析取需要稳定命题降级，它由描述原理蕴涵；存在需要 `stable∃L`{.Agda} 的搜索，它在可能含有见证的最小[层]{.term-ref #stage}中进行。
+下面寻找应答[层]{.term-ref #stage}，实际上是在判定见证是否存在。在整个可构造宇宙上，这是关于层化存在量化的经典问题，而描述原理使它成为稳定的问题。每个真值 `γ ⊨̃ φ`{.Agda} 都满足双重否定消除。析取需要稳定命题降级，它由描述原理蕴涵；存在需要 `stable∃L`{.Agda} 的搜索，它在可能含有见证的最小[层]{.term-ref #stage}中进行。
 <!--ja-->
 ## 充足関係は安定である
 
-以下で応答段階を探すことは、実質的には証人が存在するかどうかを判定することである。構成可能宇宙全体では、これは層化存在量化についての古典的な問いであり、記述原理がそれを安定な問いにする。すべての真理値 `γ ⊨ φ`{.Agda} は二重否定除去を満たす。選言には、記述原理が導く安定命題リサイズが要る。存在には、証人を含みうる最小の段階を通る `stable∃L`{.Agda} の探索が要る。
+以下で応答段階を探すことは、実質的には証人が存在するかどうかを判定することである。構成可能宇宙全体では、これは層化存在量化についての古典的な問いであり、記述原理がそれを安定な問いにする。すべての真理値 `γ ⊨̃ φ`{.Agda} は二重否定除去を満たす。選言には、記述原理が導く安定命題リサイズが要る。存在には、証人を含みうる最小の段階を通る `stable∃L`{.Agda} の探索が要る。
 <!--/-->
 
 <!--en-->
@@ -127,28 +127,28 @@ stable∨ A B sA sB = null→stableˢ ((A ∨̃ B) .fst)
 ```
 
 <!--en-->
-**Theorem** (`stable⊨`{.Agda}) Satisfaction in the constructible universe is stable: for every formula `φ`{.Agda} and environment `γ`{.Agda}, a double negation of `γ ⊨ φ`{.Agda} gives `γ ⊨ φ`{.Agda}.
+**Theorem** (`stable⊨`{.Agda}) Satisfaction in the constructible universe is stable: for every formula `φ`{.Agda} and environment `γ`{.Agda}, a double negation of `γ ⊨̃ φ`{.Agda} gives `γ ⊨̃ φ`{.Agda}.
 <!--zh-->
-**定理** (`stable⊨`{.Agda}) 可构造宇宙中的满足关系是稳定的：对每个公式 `φ`{.Agda} 与环境 `γ`{.Agda}，`γ ⊨ φ`{.Agda} 的双重否定给出 `γ ⊨ φ`{.Agda}。
+**定理** (`stable⊨`{.Agda}) 可构造宇宙中的满足关系是稳定的：对每个公式 `φ`{.Agda} 与环境 `γ`{.Agda}，`γ ⊨̃ φ`{.Agda} 的双重否定给出 `γ ⊨̃ φ`{.Agda}。
 <!--ja-->
-**定理** (`stable⊨`{.Agda}) 構成可能宇宙での充足関係は安定である。各論理式 `φ`{.Agda} と環境 `γ`{.Agda} について、`γ ⊨ φ`{.Agda} の二重否定から `γ ⊨ φ`{.Agda} が得られる。
+**定理** (`stable⊨`{.Agda}) 構成可能宇宙での充足関係は安定である。各論理式 `φ`{.Agda} と環境 `γ`{.Agda} について、`γ ⊨̃ φ`{.Agda} の二重否定から `γ ⊨̃ φ`{.Agda} が得られる。
 <!--/-->
 
 ```agda
-stable⊨ : ∀ {n} (φ : Formula S n) (γ : Vec S n) → ((⟨ γ ⊨ φ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ γ ⊨ φ ⟩♯
+stable⊨ : ∀ {n} (φ : Formula S n) (γ : Vec S n) → ((⟨ γ ⊨̃ φ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ γ ⊨̃ φ ⟩♯
 ```
 
 <!--en-->
-**Proof** By induction on `φ`{.Agda}. The atomic formulas are membership, stable by `SV.stable∈`{.Agda}, and equality, stable by `stable≡V♯`{.Agda}; both are read on the underlying sets.
+**Proof** By induction on `φ`{.Agda}. The atomic formulas are membership, stable by `stable∈`{.Agda}, and equality, stable by `stable≡V♯`{.Agda}; both are read on the underlying sets.
 <!--zh-->
-**证明** 对 `φ`{.Agda} 归纳。原子公式是成员关系与等词，分别由 `SV.stable∈`{.Agda} 与 `stable≡V♯`{.Agda} 知其稳定；两者都在[底层]{.gloss}集合上读取。
+**证明** 对 `φ`{.Agda} 归纳。原子公式是成员关系与等词，分别由 `stable∈`{.Agda} 与 `stable≡V♯`{.Agda} 知其稳定；两者都在[底层]{.gloss}集合上读取。
 <!--ja-->
-**証明** `φ`{.Agda} についての帰納による。原子論理式は帰属と等号であり、それぞれ `SV.stable∈`{.Agda} と `stable≡V♯`{.Agda} により安定である。どちらも基礎の集合で読む。
+**証明** `φ`{.Agda} についての帰納による。原子論理式は帰属と等号であり、それぞれ `stable∈`{.Agda} と `stable≡V♯`{.Agda} により安定である。どちらも基礎の集合で読む。
 <!--/-->
 
 ```agda
-stable⊨ (t ∈̇ u) γ nn = SV.stable∈ ((⟦ t ⟧ γ) .fst) ((⟦ u ⟧ γ) .fst) nn
-stable⊨ (t ≐ u) γ nn = stable≡V♯ ((⟦ t ⟧ γ) .fst) ((⟦ u ⟧ γ) .fst) nn
+stable⊨ (t ∈̇ u) γ nn = stable∈ ((⟦ t ⟧̃ γ) .fst) ((⟦ u ⟧̃ γ) .fst) nn
+stable⊨ (t ≐ u) γ nn = stable≡V♯ ((⟦ t ⟧̃ γ) .fst) ((⟦ u ⟧̃ γ) .fst) nn
 ```
 
 <!--en-->
@@ -176,21 +176,21 @@ Disjunction is `stable∨`{.Agda}, and the existential quantifiers, bounded or n
 <!--/-->
 
 ```agda
-stable⊨ (φ ∨̇ ψ) γ nn = stable∨ (γ ⊨ φ) (γ ⊨ ψ) (stable⊨ φ γ) (stable⊨ ψ γ) nn
-stable⊨ (∃̇ φ) γ nn = stable∃L ds (λ x → (x ∷ γ) ⊨ φ) (λ x → stable⊨ φ (x ∷ γ)) nn
+stable⊨ (φ ∨̇ ψ) γ nn = stable∨ (γ ⊨̃ φ) (γ ⊨̃ ψ) (stable⊨ φ γ) (stable⊨ ψ γ) nn
+stable⊨ (∃̇ φ) γ nn = stable∃L ds (λ x → (x ∷ γ) ⊨̃ φ) (λ x → stable⊨ φ (x ∷ γ)) nn
 ```
 
 <!--en-->
-For the bounded existential the body is a conjunction: membership in the bound, stable by `SV.stable∈`{.Agda}, and the satisfaction of the body.
+For the bounded existential the body is a conjunction: membership in the bound, stable by `stable∈`{.Agda}, and the satisfaction of the body.
 <!--zh-->
-对有界存在量词，主体是一个合取：界中的成员关系由 `SV.stable∈`{.Agda} 是稳定的，另一项是主体的满足。
+对有界存在量词，主体是一个合取：界中的成员关系由 `stable∈`{.Agda} 是稳定的，另一项是主体的满足。
 <!--ja-->
-有界な存在量化子では、本体は連言である。上界への帰属は `SV.stable∈`{.Agda} により安定であり、もう一方は本体の充足である。
+有界な存在量化子では、本体は連言である。上界への帰属は `stable∈`{.Agda} により安定であり、もう一方は本体の充足である。
 <!--/-->
 
 ```agda
-stable⊨ (∃̇∈ t φ) γ nn = stable∃L ds (λ x → (x .fst ∈ (⟦ t ⟧ γ) .fst) ∧̃ ((x ∷ γ) ⊨ φ))
-  (λ x nb → SV.stable∈ (x .fst) ((⟦ t ⟧ γ) .fst) (λ k → nb λ h → k (h .fst))
+stable⊨ (∃̇∈ t φ) γ nn = stable∃L ds (λ x → (x .fst ∈ (⟦ t ⟧̃ γ) .fst) ∧̃ ((x ∷ γ) ⊨̃ φ))
+  (λ x nb → stable∈ (x .fst) ((⟦ t ⟧̃ γ) .fst) (λ k → nb λ h → k (h .fst))
           , stable⊨ φ (x ∷ γ) (λ k → nb λ h → k (h .snd)))
   nn
 ```
@@ -349,7 +349,7 @@ Let `ψ`{.Agda} be a formula with parameters `ρ`{.Agda}. Three truth values con
 
 ```agda
 Sat : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → S → Ω♯⁺ ℓ
-Sat ψ ρ q = (q ∷ ρ) ⊨ ψ
+Sat ψ ρ q = (q ∷ ρ) ⊨̃ ψ
 ```
 
 <!--en-->
@@ -460,7 +460,7 @@ Answering is stable at every `σ`{.Agda}: the conclusion of its implication is t
 ```agda
     stableAnswers : (σ : V♯) → ((⟨ AnswersWitness ψ ρ σ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ AnswersWitness ψ ρ σ ⟩♯
     stableAnswers σ nn s = stable∃L ds (λ q → (q .fst ∈ Lset σ) ∧̃ Sat ψ ρ q)
-      (λ q nq → SV.stable∈ (q .fst) (Lset σ) (λ k → nq λ h → k (h .fst))
+      (λ q nq → stable∈ (q .fst) (Lset σ) (λ k → nq λ h → k (h .fst))
               , stable⊨ ψ (q ∷ ρ) (λ k → nq λ h → k (h .snd)))
       (λ k → nn λ f → k (f s))
 ```
@@ -851,7 +851,7 @@ The witness `q`{.Agda} lies in `Lset (pickStage ψ ρₘ)`{.Agda}. By the hypoth
 <!--/-->
 
 ```agda
-    reflect-bwd : (ρ : Vec S k) → ⟨ Wit ψ ρ top ⟩♯ → ⟨ ρ ⊨ (∃̇ ψ) ⟩♯
+    reflect-bwd : (ρ : Vec S k) → ⟨ Wit ψ ρ top ⟩♯ → ⟨ ρ ⊨̃ (∃̇ ψ) ⟩♯
     reflect-bwd ρ = map♯ (λ t → t .fst , t .snd .snd)
 ```
 
@@ -864,7 +864,7 @@ The witness `q`{.Agda} lies in `Lset (pickStage ψ ρₘ)`{.Agda}. By the hypoth
 <!--/-->
 
 ```agda
-    reflect : (ρ : Vec S k) → EnvBelow top ρ → (ρ ⊨ (∃̇ ψ)) ≡ Wit ψ ρ top
+    reflect : (ρ : Vec S k) → EnvBelow top ρ → (ρ ⊨̃ (∃̇ ψ)) ≡ Wit ψ ρ top
     reflect ρ below = Ω♯⁺≡ (closure ρ below) (reflect-bwd ρ)
 ```
 

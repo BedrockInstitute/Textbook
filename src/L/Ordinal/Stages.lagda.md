@@ -34,7 +34,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-∧; δ-∀∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-irrefl; isProp∈ᵗ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; extensionality; ∈-induction; ∈-irrefl; isProp∈ᵗ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
@@ -51,24 +51,24 @@ open import L.Constructible {ℓ} Ω♯r
 
 The comparison `ord-tri`{.Agda} has three consequences that the rest of the chapter uses. Inclusion between ordinals gives membership in a successor. A successor is the next ordinal after its predecessor. And an ordinal that lies in the stage at its successor index lies in the stage at every ordinal above it.
 
-We work in the structure `𝒮ᵥ`{.Agda} of the hierarchy, and write `x ∈ᵗ y`{.Agda} for the membership type.
+We work in the structure `𝒮̃ᵥ`{.Agda} of the hierarchy, and write `x ∈ᵗ y`{.Agda} for the membership type.
 <!--zh-->
 ## 后继与序数的次序
 
 比较结果 `ord-tri`{.Agda} 有三个推论，本章其余部分都要用到。序数之间的包含给出属于后继。后继是其前驱之后的下一个序数。而在其后继索引处的[层]{.term-ref #stage}中的序数，也在比它更大的每个序数处的[层]{.term-ref #stage}中。
 
-我们在累积层级的结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。
+我们在累积层级的结构 `𝒮̃ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。
 <!--ja-->
 ## 後者と順序数の順序
 
 比較 `ord-tri`{.Agda} には、本章の残りで使う三つの帰結がある。順序数どうしの包含は、後者への所属を与える。後者は前者の次の順序数である。そして、後者の添字における段階に属する順序数は、それより大きな各順序数における段階にも属する。
 
-累積階層の構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。
+累積階層の構造 `𝒮̃ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

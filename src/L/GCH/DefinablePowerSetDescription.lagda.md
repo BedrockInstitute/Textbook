@@ -34,11 +34,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-∧; δ-⇒; δ-∀∈; δ-∃∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨̃_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; container )
 open import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r using ( asConst; defSet-Sat )
@@ -62,7 +62,7 @@ The definable power set `𝒟ₒ W`{.Agda} of a set `W`{.Agda} consists of the s
 
 The formula `defAt`{.Agda} does this with two clauses. The membership clause says that every member of `v`{.Agda} is cut out of `w`{.Agda} by the value recorded at some key of arity one. The covering clause says that, for every key of arity one, the value recorded there cuts out some member of `v`{.Agda}. Together with `satAt`{.Agda}, `defAt`{.Agda} holds exactly when the position `v`{.Agda} holds `𝒟ₒ W`{.Agda}, and the chapter proves the two directions of this statement (`def-sound`{.Agda} and `def-complete`{.Agda}).
 
-As in the preceding chapter, the data sit at positions of an environment `γ`{.Agda}: the candidate output at `v`{.Agda}, the carrier at `w`{.Agda}, the table at `T`{.Agda}, the set of keys at `C`{.Agda}, the tower at `E`{.Agda}, and the ten tag positions `N`{.Agda} (`Tags`{.Agda}). The tag zero is the index of the only entry of an environment of one variable, and the tag one is the arity of the formulas considered. The notation `S`{.Agda}, `x ∈ᵗ y`{.Agda} and `γ ⊨ φ`{.Agda} is the same as before.
+As in the preceding chapter, the data sit at positions of an environment `γ`{.Agda}: the candidate output at `v`{.Agda}, the carrier at `w`{.Agda}, the table at `T`{.Agda}, the set of keys at `C`{.Agda}, the tower at `E`{.Agda}, and the ten tag positions `N`{.Agda} (`Tags`{.Agda}). The tag zero is the index of the only entry of an environment of one variable, and the tag one is the arity of the formulas considered. The notation `S`{.Agda}, `x ∈ᵗ y`{.Agda} and `γ ⊨̃ φ`{.Agda} is the same as before.
 <!--zh-->
 ## 设定
 
@@ -70,7 +70,7 @@ As in the preceding chapter, the data sit at positions of an environment `γ`{.A
 
 公式 `defAt`{.Agda} 用两条子句完成这件事。成员子句说，`v`{.Agda} 的每个成员都由某个元数为一的键处记录的取值从 `w`{.Agda} 中截出。覆盖子句说，对每个元数为一的键，那里记录的取值都截出 `v`{.Agda} 的某个成员。在有 `satAt`{.Agda} 的前提下，`defAt`{.Agda} 成立当且仅当位置 `v`{.Agda} 保存 `𝒟ₒ W`{.Agda}，本章证明这一陈述的两个方向 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。
 
-和前一章一样，数据保存在环境 `γ`{.Agda} 的各位置上：候选的输出在 `v`{.Agda}，载体在 `w`{.Agda}，表在 `T`{.Agda}，键集在 `C`{.Agda}，塔在 `E`{.Agda}，另有十个标签位置 `N`{.Agda} (`Tags`{.Agda})。标签零是单变元环境唯一条目的下标，标签一是所考虑公式的元数。记号 `S`{.Agda}、`x ∈ᵗ y`{.Agda} 与 `γ ⊨ φ`{.Agda} 同前。
+和前一章一样，数据保存在环境 `γ`{.Agda} 的各位置上：候选的输出在 `v`{.Agda}，载体在 `w`{.Agda}，表在 `T`{.Agda}，键集在 `C`{.Agda}，塔在 `E`{.Agda}，另有十个标签位置 `N`{.Agda} (`Tags`{.Agda})。标签零是单变元环境唯一条目的下标，标签一是所考虑公式的元数。记号 `S`{.Agda}、`x ∈ᵗ y`{.Agda} 与 `γ ⊨̃ φ`{.Agda} 同前。
 <!--ja-->
 ## 設定
 
@@ -78,12 +78,12 @@ As in the preceding chapter, the data sit at positions of an environment `γ`{.A
 
 論理式 `defAt`{.Agda} は二つの節でこれを行う。帰属の節は、`v`{.Agda} の各要素が、あるアリティ一の鍵で記録された値によって `w`{.Agda} から切り出されることを述べる。被覆の節は、アリティ一の各鍵について、そこで記録された値が `v`{.Agda} のある要素を切り出すことを述べる。`satAt`{.Agda} のもとで、`defAt`{.Agda} が成り立つことは位置 `v`{.Agda} が `𝒟ₒ W`{.Agda} を保持することと同値であり、本章はこの主張の二つの方向を証明する (`def-sound`{.Agda} と `def-complete`{.Agda})。
 
-前の章と同じく、データは環境 `γ`{.Agda} の位置に置かれる。候補の出力は `v`{.Agda}、台は `w`{.Agda}、表は `T`{.Agda}、鍵の集合は `C`{.Agda}、塔は `E`{.Agda}、そして十個のタグの位置 `N`{.Agda} (`Tags`{.Agda}) である。タグ零は一変数の環境の唯一の項目の添字であり、タグ一は考える論理式のアリティである。記法 `S`{.Agda}、`x ∈ᵗ y`{.Agda}、`γ ⊨ φ`{.Agda} は前と同じである。
+前の章と同じく、データは環境 `γ`{.Agda} の位置に置かれる。候補の出力は `v`{.Agda}、台は `w`{.Agda}、表は `T`{.Agda}、鍵の集合は `C`{.Agda}、塔は `E`{.Agda}、そして十個のタグの位置 `N`{.Agda} (`Tags`{.Agda}) である。タグ零は一変数の環境の唯一の項目の添字であり、タグ一は考える論理式のアリティである。記法 `S`{.Agda}、`x ∈ᵗ y`{.Agda}、`γ ⊨̃ φ`{.Agda} は前と同じである。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -241,7 +241,7 @@ opaque
   unfolding defAt
 
   defAt-out : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-            → ⟨ γ ⊨ defAt v w T C N ⟩♯ → ⟨ γ ⊨ memAt v w T C N ⟩♯ × ⟨ γ ⊨ allAt v w T C N ⟩♯
+            → ⟨ γ ⊨̃ defAt v w T C N ⟩♯ → ⟨ γ ⊨̃ memAt v w T C N ⟩♯ × ⟨ γ ⊨̃ allAt v w T C N ⟩♯
   defAt-out v w T C N γ h = h
 ```
 
@@ -255,7 +255,7 @@ opaque
 
 ```agda
   defAt-in : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-           → ⟨ γ ⊨ memAt v w T C N ⟩♯ → ⟨ γ ⊨ allAt v w T C N ⟩♯ → ⟨ γ ⊨ defAt v w T C N ⟩♯
+           → ⟨ γ ⊨̃ memAt v w T C N ⟩♯ → ⟨ γ ⊨̃ allAt v w T C N ⟩♯ → ⟨ γ ⊨̃ defAt v w T C N ⟩♯
   defAt-in v w T C N γ h1 h2 = h1 , h2
 ```
 
@@ -317,7 +317,7 @@ Write `E`{.Agda} and `Z`{.Agda} for the sets at the positions `e`{.Agda} and `z`
 <!--/-->
 
 ```agda
-  singleOf-out : ⟨ δ ⊨ singleOf e N0 z ⟩♯ → E ≡ envOne Z
+  singleOf-out : ⟨ δ ⊨̃ singleOf e N0 z ⟩♯ → E ≡ envOne Z
   singleOf-out (hall , hex) = extensionality E (envOne Z) fwd bwd
     where
 ```
@@ -386,7 +386,7 @@ The inner elimination is applied to `hex`{.Agda}. The remaining case is the inde
 <!--/-->
 
 ```agda
-  singleOf-in : E ≡ envOne Z → ⟨ δ ⊨ singleOf e N0 z ⟩♯
+  singleOf-in : E ≡ envOne Z → ⟨ δ ⊨̃ singleOf e N0 z ⟩♯
   singleOf-in q =
 ```
 
@@ -497,7 +497,7 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--/-->
 
 ```agda
-    one-out : (z : S) → ⟨ (z ∷ δ) ⊨ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⟩♯ → envOne (z .fst) ∈ᵗ Y
+    one-out : (z : S) → ⟨ (z ∷ δ) ⊨̃ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⟩♯ → envOne (z .fst) ∈ᵗ Y
     one-out z = recΩ (envOne (z .fst) ∈ Y)
       (λ { (e , (e∈ , he)) → subst (λ u → u ∈ᵗ Y) (singleOf-out i0 (sh 2 N0) i1 (e ∷ z ∷ δ) q0 he) e∈ })
 ```
@@ -511,7 +511,7 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--/-->
 
 ```agda
-    one-in : (z : S) → envOne (z .fst) ∈ᵗ Y → ⟨ (z ∷ δ) ⊨ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⟩♯
+    one-in : (z : S) → envOne (z .fst) ∈ᵗ Y → ⟨ (z ∷ δ) ⊨̃ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⟩♯
     one-in z h = ∣ down YS (envOne (z .fst)) h , (h , singleOf-in i0 (sh 2 N0) i1 (down YS (envOne (z .fst)) h ∷ z ∷ δ) q0 refl) ∣♯
 ```
 
@@ -524,7 +524,7 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--/-->
 
 ```agda
-  definesB-out : ⟨ δ ⊨ definesB x w y N0 ⟩♯ → Cuts X Wv Y
+  definesB-out : ⟨ δ ⊨̃ definesB x w y N0 ⟩♯ → Cuts X Wv Y
   definesB-out (h1 , h2) = (λ z hz → h1 z hz .fst , one-out z (h1 z hz .snd)) , (λ z hw he → h2 z hw (one-in z he))
 ```
 
@@ -537,7 +537,7 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--/-->
 
 ```agda
-  definesB-in : Cuts X Wv Y → ⟨ δ ⊨ definesB x w y N0 ⟩♯
+  definesB-in : Cuts X Wv Y → ⟨ δ ⊨̃ definesB x w y N0 ⟩♯
   definesB-in (o , i) = (λ z hz → o z hz .fst , one-in z (o z hz .snd)) , (λ z hw he → i z hw (one-out z he))
 ```
 
@@ -603,7 +603,7 @@ The set of keys is `Cv`{.Agda}, and `N1v`{.Agda} is the numeral that the positio
 <!--/-->
 
 ```agda
-  mem-out : ⟨ γ ⊨ memAt v w T C N ⟩♯ → (x : S) → x .fst ∈ᵗ Vv
+  mem-out : ⟨ γ ⊨̃ memAt v w T C N ⟩♯ → (x : S) → x .fst ∈ᵗ Vv
           → ∥ Σ[ c ∶ S ] Σ[ p ∶ S ] Σ[ y ∶ S ]
               ((c .fst ∈ᵗ Cv) × ((c .fst ≡ pr (# 1) (p .fst)) × ((pr (c .fst) (y .fst) ∈ᵗ Tv) × Cuts (x .fst) Wv (y .fst)))) ∥♯[ ℓ ]
 ```
@@ -696,7 +696,7 @@ The last line reads the entry `e`{.Agda} with `sndEx-out`{.Agda}, in the environ
   mem-in : ((x : S) → x .fst ∈ᵗ Vv
             → ∥ Σ[ c ∶ S ] Σ[ p ∶ S ] Σ[ y ∶ S ]
                 ((c .fst ∈ᵗ Cv) × ((c .fst ≡ pr (# 1) (p .fst)) × ((pr (c .fst) (y .fst) ∈ᵗ Tv) × Cuts (x .fst) Wv (y .fst)))) ∥♯[ ℓ ])
-         → ⟨ γ ⊨ memAt v w T C N ⟩♯
+         → ⟨ γ ⊨̃ memAt v w T C N ⟩♯
 ```
 
 <!--en-->
@@ -776,7 +776,7 @@ The last arguments of the outer `fillSnd`{.Agda} are the position of the numeral
 <!--/-->
 
 ```agda
-  all-out : ⟨ γ ⊨ allAt v w T C N ⟩♯ → (c p : S) → c .fst ∈ᵗ Cv → c .fst ≡ pr (# 1) (p .fst)
+  all-out : ⟨ γ ⊨̃ allAt v w T C N ⟩♯ → (c p : S) → c .fst ∈ᵗ Cv → c .fst ≡ pr (# 1) (p .fst)
           → ∥ Σ[ y ∶ S ] Σ[ x ∶ S ] ((pr (c .fst) (y .fst) ∈ᵗ Tv) × ((x .fst ∈ᵗ Vv) × Cuts (x .fst) Wv (y .fst))) ∥♯[ ℓ ]
 ```
 
@@ -852,7 +852,7 @@ The equation `ec'`{.Agda} turns the equation of the key with `# 1`{.Agda} into o
 ```agda
   all-in : ((c p : S) → c .fst ∈ᵗ Cv → c .fst ≡ pr (# 1) (p .fst)
             → ∥ Σ[ y ∶ S ] Σ[ x ∶ S ] ((pr (c .fst) (y .fst) ∈ᵗ Tv) × ((x .fst ∈ᵗ Vv) × Cuts (x .fst) Wv (y .fst))) ∥♯[ ℓ ])
-         → ⟨ γ ⊨ allAt v w T C N ⟩♯
+         → ⟨ γ ⊨̃ allAt v w T C N ⟩♯
 ```
 
 <!--en-->
@@ -941,7 +941,7 @@ With the clauses read as statements about sets, the description can be compared 
 <summary class="submodule-fold-heading">
 ```agda
 module DefRead {m : ℕ} (v w T C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
-  (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N) (hs : ⟨ γ ⊨ satAt T w C E N ⟩♯) where
+  (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N) (hs : ⟨ γ ⊨̃ satAt T w C E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -1185,7 +1185,7 @@ The membership of the environment of `ι (fib .fst)`{.Agda} in the satisfaction 
 <!--/-->
 
 ```agda
-  def-sound : ⟨ γ ⊨ defAt v w T C N ⟩♯ → Vv ≡ 𝒟ₒ (W .fst)
+  def-sound : ⟨ γ ⊨̃ defAt v w T C N ⟩♯ → Vv ≡ 𝒟ₒ (W .fst)
   def-sound hd = extensionality Vv (𝒟ₒ (W .fst)) fwd bwd
     where
     hm = defAt-out v w T C N γ hd .fst
@@ -1290,7 +1290,7 @@ Combined with `e`{.Agda}, this identifies `x'`{.Agda} with `x`{.Agda}, so the me
 <!--/-->
 
 ```agda
-  def-complete : Vv ≡ 𝒟ₒ (W .fst) → ⟨ γ ⊨ defAt v w T C N ⟩♯
+  def-complete : Vv ≡ 𝒟ₒ (W .fst) → ⟨ γ ⊨̃ defAt v w T C N ⟩♯
   def-complete qv = defAt-in v w T C N γ mem all
     where
 ```
@@ -1319,7 +1319,7 @@ For the membership clause, `mem-in`{.Agda} asks, for each member `x`{.Agda} of t
 <!--/-->
 
 ```agda
-    mem : ⟨ γ ⊨ memAt v w T C N ⟩♯
+    mem : ⟨ γ ⊨̃ memAt v w T C N ⟩♯
     mem = RD.mem-in (λ x x∈ → map♯
       (λ { (ψ , e) →
 ```
@@ -1372,7 +1372,7 @@ For the covering clause, `all-in`{.Agda} asks, for each key `c`{.Agda} in the se
 <!--/-->
 
 ```agda
-    all : ⟨ γ ⊨ allAt v w T C N ⟩♯
+    all : ⟨ γ ⊨̃ allAt v w T C N ⟩♯
     all = RD.all-in (λ c p c∈ ec → map♯
       (λ { (ψ , qp) →
 ```
@@ -1467,8 +1467,8 @@ The two directions are exported as theorems about arbitrary positions. In both, 
 
 ```agda
 def-sound : ∀ {m} (v w T C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
-          → (lookup w γ) .fst ≡ W .fst → Tags γ N → ⟨ γ ⊨ satAt T w C E N ⟩♯
-          → ⟨ γ ⊨ defAt v w T C N ⟩♯ → (lookup v γ) .fst ≡ 𝒟ₒ (W .fst)
+          → (lookup w γ) .fst ≡ W .fst → Tags γ N → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
+          → ⟨ γ ⊨̃ defAt v w T C N ⟩♯ → (lookup v γ) .fst ≡ 𝒟ₒ (W .fst)
 def-sound v w T C E N γ W qw tg hs = DefRead.def-sound v w T C E N γ W qw tg hs
 ```
 
@@ -1482,8 +1482,8 @@ def-sound v w T C E N γ W qw tg hs = DefRead.def-sound v w T C E N γ W qw tg h
 
 ```agda
 def-complete : ∀ {m} (v w T C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
-             → (lookup w γ) .fst ≡ W .fst → Tags γ N → ⟨ γ ⊨ satAt T w C E N ⟩♯
-             → (lookup v γ) .fst ≡ 𝒟ₒ (W .fst) → ⟨ γ ⊨ defAt v w T C N ⟩♯
+             → (lookup w γ) .fst ≡ W .fst → Tags γ N → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
+             → (lookup v γ) .fst ≡ 𝒟ₒ (W .fst) → ⟨ γ ⊨̃ defAt v w T C N ⟩♯
 def-complete v w T C E N γ W qw tg hs = DefRead.def-complete v w T C E N γ W qw tg hs
 ```
 

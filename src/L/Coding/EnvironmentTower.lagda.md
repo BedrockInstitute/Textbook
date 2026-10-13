@@ -36,11 +36,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ⊥̇; ∃̇_; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; ∈-induction; extensionality )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL-trans; _⊨̃_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prʟ; prʟ-fst; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
@@ -61,24 +61,24 @@ open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ; ω-specL )
 
 The environments of length `n`{.Agda} with values in a constructible set `W`{.Agda} form the set `envSet W n`{.Agda} of the preceding chapters. To treat every length at once, we pair each numeral with its environment set and collect the pairs into one constructible set, the environment tower. The tower has two descriptions. The first is a construction in the model: a bound that contains all the pairs is cut down to the pairs by a separating formula, whose quantifiers are unbounded. The second is a formula `towerAt`{.Agda} in which every quantifier is bounded. It says what a set `E`{.Agda} must contain for the pairs among its members to be exactly the standard entries. This chapter builds the first description, writes the second, and proves that they agree.
 
-The vocabulary is that of the neighbouring chapters. The carrier `S`{.Agda} holds the constructible sets, `_∈ᵗ_`{.Agda} is membership in the hierarchy, `Connectives`{.Agda} supplies the connectives on null propositions, and the satisfaction relation `_⊨_`{.Agda} for formulas over `S`{.Agda} is the shared one from `L.Constructible`{.Agda}.
+The vocabulary is that of the neighbouring chapters. The carrier `S`{.Agda} holds the constructible sets, `_∈ᵗ_`{.Agda} is membership in the hierarchy, `Connectives`{.Agda} supplies the connectives on null propositions, and the satisfaction relation `_⊨̃_`{.Agda} for formulas over `S`{.Agda} is the shared one from `L.Constructible`{.Agda}.
 <!--zh-->
 ## 塔的两种描述
 
 长度为 `n`{.Agda}、取值于可构造集合 `W`{.Agda} 的环境构成前面各章的集合 `envSet W n`{.Agda}。为了一次处理所有长度，我们把每个数码与它的环境集配成对，并把这些对收集为一个可构造集合，即环境塔。塔有两种描述。第一种是模型内的构造：先取一个含有所有这些对的界，再用量词无界的分离公式把它缩小到这些对。第二种是公式 `towerAt`{.Agda}，其中每个量词都有界，它说一个集合 `E`{.Agda} 必须含有什么，才能使它的成员中的有序对恰是标准条目。本章构造第一种描述，写出第二种，并证明两者一致。
 
-词汇与相邻各章相同。载体 `S`{.Agda} 含有可构造集合，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中的成员关系，`Connectives`{.Agda} 提供零化命题上的联结词，`S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda} 是来自 `L.Constructible`{.Agda} 的共用关系。
+词汇与相邻各章相同。载体 `S`{.Agda} 含有可构造集合，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中的成员关系，`Connectives`{.Agda} 提供零化命题上的联结词，`S`{.Agda} 上公式的满足关系 `_⊨̃_`{.Agda} 是来自 `L.Constructible`{.Agda} 的共用关系。
 <!--ja-->
 ## 塔の二つの記述
 
 長さ `n`{.Agda} で値が構成可能集合 `W`{.Agda} にある環境は、前の章々の集合 `envSet W n`{.Agda} をなす。すべての長さを一度に扱うために、各数項をその環境集合と対にし、その対を一つの構成可能集合、すなわち環境の塔に集める。塔には二つの記述がある。第一はモデル内の構成で、すべての対を含む上界を、量化子が非有界な分出の論理式によって、それらの対に絞り込む。第二は論理式 `towerAt`{.Agda} で、すべての量化子が有界である。集合 `E`{.Agda} が何を含めば、その要素のうち対であるものがちょうど標準の項目になるかを述べる。本章は第一の記述を構成し、第二の記述を書き、両者が一致することを証明する。
 
-語彙は隣接する章と同じである。台 `S`{.Agda} は構成可能集合を含み、`_∈ᵗ_`{.Agda} は階層での所属であり、`Connectives`{.Agda} は零化命題上の結合子を与え、`S`{.Agda} 上の論理式の充足関係 `_⊨_`{.Agda} は `L.Constructible`{.Agda} から来る共有のものである。
+語彙は隣接する章と同じである。台 `S`{.Agda} は構成可能集合を含み、`_∈ᵗ_`{.Agda} は階層での所属であり、`Connectives`{.Agda} は零化命題上の結合子を与え、`S`{.Agda} 上の論理式の充足関係 `_⊨̃_`{.Agda} は `L.Constructible`{.Agda} から来る共有のものである。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -185,7 +185,7 @@ module Tower (W : S) where
 
 ```agda
     tower-mem : (x : S)
-              → (x ∈ˢ tower) ≡ ((x ∈ˢ dom .fst) ∧̃ ((x ∷ []) ⊨ towerFo))
+              → (x ∈ˢ tower) ≡ ((x ∈ˢ dom .fst) ∧̃ ((x ∷ []) ⊨̃ towerFo))
     tower-mem = hasSeparationL (dom .fst) towerFo .fst .snd
 ```
 
@@ -199,7 +199,7 @@ module Tower (W : S) where
 
 ```agda
   private
-    holdsAt : (n : ℕ) → ⟨ (envSet W n ∷ numeralL n ∷ W ∷ entry n ∷ []) ⊨ envSetAt i0 i1 i2 ⟩♯
+    holdsAt : (n : ℕ) → ⟨ (envSet W n ∷ numeralL n ∷ W ∷ entry n ∷ []) ⊨̃ envSetAt i0 i1 i2 ⟩♯
     holdsAt n = AmbientHolds.holds W (envSet W n ∷ numeralL n ∷ W ∷ entry n ∷ [])
                   i0 i1 i2 n refl (numeralL-fst n) refl
 ```
@@ -331,7 +331,7 @@ The first quantifier binds the base `b`{.Agda}. The type of `byB`{.Agda} records
 <!--/-->
 
 ```agda
-    byB : Σ[ b ∶ S ] ⟨ (b ∷ x ∷ []) ⊨ ∃̇ (∃̇ ( (var i2 ≐ con W)
+    byB : Σ[ b ∶ S ] ⟨ (b ∷ x ∷ []) ⊨̃ ∃̇ (∃̇ ( (var i2 ≐ con W)
                     ∧̇ ( prAtL i3 i1 i0
                     ∧̇ ( (var i1 ∈̇ con ωʟ)
                     ∧̇ envSetAt i0 i1 i2 )))) ⟩♯ → Goal
@@ -359,7 +359,7 @@ After the arity is named, one existential is left, for the environment set `F`{.
 <!--/-->
 
 ```agda
-      byN : Σ[ n ∶ S ] ⟨ (n ∷ b ∷ x ∷ []) ⊨ ∃̇ ( (var i2 ≐ con W)
+      byN : Σ[ n ∶ S ] ⟨ (n ∷ b ∷ x ∷ []) ⊨̃ ∃̇ ( (var i2 ≐ con W)
                     ∧̇ ( prAtL i3 i1 i0
                     ∧̇ ( (var i1 ∈̇ con ωʟ)
                     ∧̇ envSetAt i0 i1 i2 ))) ⟩♯ → Goal
@@ -387,7 +387,7 @@ With all three witnesses named, the satisfaction is the conjunction of the four 
 <!--/-->
 
 ```agda
-        byE : Σ[ F ∶ S ] ⟨ (F ∷ n ∷ b ∷ x ∷ []) ⊨ ( (var i2 ≐ con W)
+        byE : Σ[ F ∶ S ] ⟨ (F ∷ n ∷ b ∷ x ∷ []) ⊨̃ ( (var i2 ≐ con W)
                     ∧̇ ( prAtL i3 i1 i0
                     ∧̇ ( (var i1 ∈̇ con ωʟ)
                     ∧̇ envSetAt i0 i1 i2 ))) ⟩♯ → Goal
@@ -624,10 +624,10 @@ opaque
 <!--/-->
 
 ```agda
-  towerAt-out : ∀ {m} (E w N0 : Fin m) (γ : Vec S m) → ⟨ γ ⊨ towerAt E w N0 ⟩♯
-              → ⟨ γ ⊨ ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0)) ⟩♯
-              × (⟨ γ ⊨ ∀̇∈ (var E) (bothAll i0 (towerUp E w)) ⟩♯
-              × ⟨ γ ⊨ ∀̇∈ (var E) (bothAll i0 (towerDown E w N0)) ⟩♯)
+  towerAt-out : ∀ {m} (E w N0 : Fin m) (γ : Vec S m) → ⟨ γ ⊨̃ towerAt E w N0 ⟩♯
+              → ⟨ γ ⊨̃ ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0)) ⟩♯
+              × (⟨ γ ⊨̃ ∀̇∈ (var E) (bothAll i0 (towerUp E w)) ⟩♯
+              × ⟨ γ ⊨̃ ∀̇∈ (var E) (bothAll i0 (towerDown E w N0)) ⟩♯)
 ```
 
 <!--en-->
@@ -652,10 +652,10 @@ opaque
 
 ```agda
   towerAt-in : ∀ {m} (E w N0 : Fin m) (γ : Vec S m)
-             → ⟨ γ ⊨ ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0)) ⟩♯
-             → ⟨ γ ⊨ ∀̇∈ (var E) (bothAll i0 (towerUp E w)) ⟩♯
-             → ⟨ γ ⊨ ∀̇∈ (var E) (bothAll i0 (towerDown E w N0)) ⟩♯
-             → ⟨ γ ⊨ towerAt E w N0 ⟩♯
+             → ⟨ γ ⊨̃ ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0)) ⟩♯
+             → ⟨ γ ⊨̃ ∀̇∈ (var E) (bothAll i0 (towerUp E w)) ⟩♯
+             → ⟨ γ ⊨̃ ∀̇∈ (var E) (bothAll i0 (towerDown E w N0)) ⟩♯
+             → ⟨ γ ⊨̃ towerAt E w N0 ⟩♯
 ```
 
 <!--en-->
@@ -978,7 +978,7 @@ Each presented value belongs to `W`{.Agda}, by the presentation of `W`{.Agda} by
 
 ```agda
   consImage-out : (k : ℕ) → (lookup F γ) .fst ≡ (envSet W k) .fst
-                → ⟨ γ ⊨ consImage F' F w ⟩♯ → (lookup F' γ) .fst ≡ (envSet W (suc k)) .fst
+                → ⟨ γ ⊨̃ consImage F' F w ⟩♯ → (lookup F' γ) .fst ≡ (envSet W (suc k)) .fst
 ```
 
 <!--en-->
@@ -1144,7 +1144,7 @@ Two local definitions prepare the data. The member `z`{.Agda} is made a construc
 ```agda
   consImage-in : (k : ℕ) → (lookup F γ) .fst ≡ (envSet W k) .fst
                → (lookup F' γ) .fst ≡ (envSet W (suc k)) .fst
-               → ⟨ γ ⊨ consImage F' F w ⟩♯
+               → ⟨ γ ⊨̃ consImage F' F w ⟩♯
 ```
 
 <!--en-->
@@ -1170,7 +1170,7 @@ The first conjunct says that every member `e'`{.Agda} of `F'`{.Agda} is a cons o
 
 ```agda
     h1 : (e' : S) → e' .fst ∈ᵗ (lookup F' γ) .fst
-       → ⟨ (e' ∷ γ) ⊨ ∃̇∈ (var (sh 1 w)) (∃̇∈ (var (sh 2 F)) (consAtL i2 i1 i0)) ⟩♯
+       → ⟨ (e' ∷ γ) ⊨̃ ∃̇∈ (var (sh 1 w)) (∃̇∈ (var (sh 2 F)) (consAtL i2 i1 i0)) ⟩♯
 ```
 
 <!--en-->
@@ -1224,7 +1224,7 @@ The second conjunct says that for every member `e`{.Agda} of `F`{.Agda} and ever
 
 ```agda
     h2 : (e : S) → e .fst ∈ᵗ (lookup F γ) .fst → (x : S) → x .fst ∈ᵗ (lookup w γ) .fst
-       → ⟨ (x ∷ e ∷ γ) ⊨ ∃̇∈ (var (sh 2 F')) (consAtL i0 i1 i2) ⟩♯
+       → ⟨ (x ∷ e ∷ γ) ⊨̃ ∃̇∈ (var (sh 2 F')) (consAtL i0 i1 i2) ⟩♯
 ```
 
 <!--en-->
@@ -1323,7 +1323,7 @@ The module opens the facts about environments of length zero.
 <!--/-->
 
 ```agda
-  sglEmpty-out : ⟨ γ ⊨ sglEmpty F ⟩♯ → (lookup F γ) .fst ≡ (envSet W 0) .fst
+  sglEmpty-out : ⟨ γ ⊨̃ sglEmpty F ⟩♯ → (lookup F γ) .fst ≡ (envSet W 0) .fst
 ```
 
 <!--en-->
@@ -1360,7 +1360,7 @@ We write `Fv`{.Agda} for the set at the position `F`{.Agda}.
 <!--/-->
 
 ```agda
-    none : (z : S) → ⟨ (z ∷ γ) ⊨ emptyAll i0 ⟩♯ → (y : V♯) → y ∈ᵗ z .fst → ⊥₀
+    none : (z : S) → ⟨ (z ∷ γ) ⊨̃ emptyAll i0 ⟩♯ → (y : V♯) → y ∈ᵗ z .fst → ⊥₀
     none z k y hy = ⊥*-rec (k (down z y hy) hy)
 ```
 
@@ -1426,7 +1426,7 @@ The set `z`{.Agda} is empty by `envSet0-out`{.Agda}, and `e`{.Agda} is empty by 
 <!--/-->
 
 ```agda
-  sglEmpty-in : (lookup F γ) .fst ≡ (envSet W 0) .fst → ⟨ γ ⊨ sglEmpty F ⟩♯
+  sglEmpty-in : (lookup F γ) .fst ≡ (envSet W 0) .fst → ⟨ γ ⊨̃ sglEmpty F ⟩♯
 ```
 
 <!--en-->
@@ -1480,7 +1480,7 @@ Suppose that a set `E`{.Agda} satisfies the description `towerAt`{.Agda} in an e
 ```agda
 module TowerRead {m : ℕ} (E w N0 : Fin m) (γ : Vec S m) (W : S)
   (qw : (lookup w γ) .fst ≡ W .fst) (qN0 : (lookup N0 γ) .fst ≡ # 0)
-  (h : ⟨ γ ⊨ towerAt E w N0 ⟩♯) where
+  (h : ⟨ γ ⊨̃ towerAt E w N0 ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -1643,8 +1643,8 @@ The two cases are those of the disjunction: the pair is the base entry, or it ha
 <!--/-->
 
 ```agda
-      cases : ((n .fst ≡ (lookup N0 γ) .fst) × ⟨ δ ⊨ sglEmpty i0 ⟩♯)
-            ⊎ ⟨ δ ⊨ ∃̇∈ (var (sh 4 E)) (bothEx i0 (downBody w)) ⟩♯
+      cases : ((n .fst ≡ (lookup N0 γ) .fst) × ⟨ δ ⊨̃ sglEmpty i0 ⟩♯)
+            ⊎ ⟨ δ ⊨̃ ∃̇∈ (var (sh 4 E)) (bothEx i0 (downBody w)) ⟩♯
             → Entry (n .fst) (F .fst)
 ```
 
@@ -1920,7 +1920,7 @@ Conversely, every member of `E`{.Agda} is merely a standard entry, by `tower-out
 <!--/-->
 
 ```agda
-  holds : ⟨ γ ⊨ towerAt E w N0 ⟩♯
+  holds : ⟨ γ ⊨̃ towerAt E w N0 ⟩♯
   holds = towerAt-in E w N0 γ hbase hup hdown
     where
 ```
@@ -1934,7 +1934,7 @@ The base clause asks for an entry of `E`{.Agda} that is the numeral zero paired 
 <!--/-->
 
 ```agda
-    hbase : ⟨ γ ⊨ ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0)) ⟩♯
+    hbase : ⟨ γ ⊨̃ ∃̇∈ (var E) (sndEx i0 (sh 1 N0) (sglEmpty i0)) ⟩♯
 ```
 
 <!--en-->
@@ -1987,7 +1987,7 @@ The upward clause says that every pair in `E`{.Agda} has a successor entry in `E
 <!--/-->
 
 ```agda
-    hup : (p : S) → p .fst ∈ᵗ Ev → ⟨ (p ∷ γ) ⊨ bothAll i0 (towerUp E w) ⟩♯
+    hup : (p : S) → p .fst ∈ᵗ Ev → ⟨ (p ∷ γ) ⊨̃ bothAll i0 (towerUp E w) ⟩♯
 ```
 
 <!--en-->
@@ -2000,7 +2000,7 @@ The lemma `bothAll-in`{.Agda} reduces the claim to a pair `(n , F)`{.Agda} with 
 
 ```agda
     hup p p∈ = bothAll-in i0 (towerUp E w) (p ∷ γ) (λ n F s s∈ n∈ F∈ e →
-      recΩ ((F ∷ n ∷ s ∷ p ∷ γ) ⊨ towerUp E w)
+      recΩ ((F ∷ n ∷ s ∷ p ∷ γ) ⊨̃ towerUp E w)
         (λ { (k , qp) →
 ```
 
@@ -2055,7 +2055,7 @@ The downward clause says that every pair in `E`{.Agda} is the base entry or has 
 <!--/-->
 
 ```agda
-    hdown : (p : S) → p .fst ∈ᵗ Ev → ⟨ (p ∷ γ) ⊨ bothAll i0 (towerDown E w N0) ⟩♯
+    hdown : (p : S) → p .fst ∈ᵗ Ev → ⟨ (p ∷ γ) ⊨̃ bothAll i0 (towerDown E w N0) ⟩♯
 ```
 
 <!--en-->
@@ -2068,7 +2068,7 @@ The reduction to a pair and the opening of `read`{.Agda} are as before, and the 
 
 ```agda
     hdown p p∈ = bothAll-in i0 (towerDown E w N0) (p ∷ γ) (λ n F s s∈ n∈ F∈ e →
-      recΩ ((F ∷ n ∷ s ∷ p ∷ γ) ⊨ towerDown E w N0)
+      recΩ ((F ∷ n ∷ s ∷ p ∷ γ) ⊨̃ towerDown E w N0)
 ```
 
 <!--en-->

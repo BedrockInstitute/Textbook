@@ -34,14 +34,14 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ∈sucV→ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; isPropIsOrd; suc-ord; mem-ord )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-mono; Lset→isL; 𝒟ₒ; _⊨_; ⟦_⟧ )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset→isL; 𝒟ₒ; _⊨̃_; ⟦_⟧̃ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc; LsetS; 𝒟ₒS; extensionalL )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem; stage-earliest )
@@ -67,28 +67,28 @@ open import L.Choice.OrderTable {ℓ} ds Ω♯r
 <!--en-->
 ## Satisfaction in the constructible universe
 
-Formulas of the language of sets are judged at environments of constructible sets. An element of the carrier `S`{.Agda} of the constructible structure `𝒮ʟ`{.Agda} is a set of the hierarchy together with a proof that it is constructible; `x ∈ˢ y`{.Agda} is the membership truth value between two such elements, and `x ∈ᵗ y`{.Agda} is the type of proofs of membership between plain sets.
+Formulas of the language of sets are judged at environments of constructible sets. An element of the carrier `S`{.Agda} of the constructible structure `𝒮̃ʟ`{.Agda} is a set of the hierarchy together with a proof that it is constructible; `x ∈ˢ y`{.Agda} is the membership truth value between two such elements, and `x ∈ᵗ y`{.Agda} is the type of proofs of membership between plain sets.
 <!--zh-->
 ## 可构造宇宙中的满足关系
 
-集合论语言的公式在可构造集合的环境处判定。可构造结构 `𝒮ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明；`x ∈ˢ y`{.Agda} 是两个这样的元素之间的成员关系真值，而 `x ∈ᵗ y`{.Agda} 是普通集合之间成员关系证明的类型。
+集合论语言的公式在可构造集合的环境处判定。可构造结构 `𝒮̃ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明；`x ∈ˢ y`{.Agda} 是两个这样的元素之间的成员关系真值，而 `x ∈ᵗ y`{.Agda} 是普通集合之间成员关系证明的类型。
 <!--ja-->
 ## 構成可能宇宙での充足関係
 
-集合論の言語の論理式は、構成可能集合の環境で判定される。構成可能な構造 `𝒮ʟ`{.Agda} の台 `S`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。`x ∈ˢ y`{.Agda} はそのような二つの要素の間の所属の真理値であり、`x ∈ᵗ y`{.Agda} はふつうの集合の間の所属の証明の型である。
+集合論の言語の論理式は、構成可能集合の環境で判定される。構成可能な構造 `𝒮̃ʟ`{.Agda} の台 `S`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。`x ∈ˢ y`{.Agda} はそのような二つの要素の間の所属の真理値であり、`x ∈ᵗ y`{.Agda} はふつうの集合の間の所属の証明の型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda} is the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}. Terms are evaluated by `⟦ t ⟧`{.Agda}, which `L.Constructible`{.Agda} provides with it. An adequacy theorem for a formula equates such a satisfaction with a statement of the host language.
+Satisfaction `γ ⊨̃ φ`{.Agda} of a formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda} is the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮̃ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}. Terms are evaluated by `⟦ t ⟧̃`{.Agda}, which `L.Constructible`{.Agda} provides with it. An adequacy theorem for a formula equates such a satisfaction with a statement of the host language.
 <!--zh-->
-公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 处的满足关系 `γ ⊨ φ`{.Agda}，由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。项由同样来自 `L.Constructible`{.Agda} 的 `⟦ t ⟧`{.Agda} 求值。公式的充分性定理，是把这样的满足关系等同于宿主语言中的一个陈述。
+公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 处的满足关系 `γ ⊨̃ φ`{.Agda}，由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮̃ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。项由同样来自 `L.Constructible`{.Agda} 的 `⟦ t ⟧̃`{.Agda} 求值。公式的充分性定理，是把这样的满足关系等同于宿主语言中的一个陈述。
 <!--ja-->
-論理式 `φ`{.Agda} の `S`{.Agda} の要素からなる環境 `γ`{.Agda} での充足関係 `γ ⊨ φ`{.Agda} は、`L.Constructible`{.Agda} が階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。項は、同じく `L.Constructible`{.Agda} が与える `⟦ t ⟧`{.Agda} で評価される。論理式の妥当性定理とは、そのような充足を、ホスト言語の主張に等しいと示すことである。
+論理式 `φ`{.Agda} の `S`{.Agda} の要素からなる環境 `γ`{.Agda} での充足関係 `γ ⊨̃ φ`{.Agda} は、`L.Constructible`{.Agda} が階層の構造 `𝒮̃ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨̃ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。項は、同じく `L.Constructible`{.Agda} が与える `⟦ t ⟧̃`{.Agda} で評価される。論理式の妥当性定理とは、そのような充足を、ホスト言語の主張に等しいと示すことである。
 <!--/-->
 
 <!--en-->
@@ -123,7 +123,7 @@ private
 
 ```agda
   tm4-val : ∀ {n} (t : Term S n) (a b c d : S) (γ : Vec S n)
-          → ⟦ tm4 t ⟧ (d ∷ c ∷ b ∷ a ∷ γ) ≡ ⟦ t ⟧ γ
+          → ⟦ tm4 t ⟧̃ (d ∷ c ∷ b ∷ a ∷ γ) ≡ ⟦ t ⟧̃ γ
   tm4-val (con k) a b c d γ = refl
   tm4-val (var i) a b c d γ = refl
 ```
@@ -268,7 +268,7 @@ Two types spell out what a witness for `BirthAt`{.Agda} consists of, for use in 
 ```agda
     Inner : S → Type (ℓ-suc ℓ)
     Inner c = Σ[ d ∶ S ]
-      ( ⟨ (d ∷ c ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯ × z .fst ∈ᵗ d .fst )
+      ( ⟨ (d ∷ c ∷ γ) ⊨̃ DefAt zero (suc zero) ⟩♯ × z .fst ∈ᵗ d .fst )
 ```
 
 <!--en-->
@@ -281,7 +281,7 @@ Two types spell out what a witness for `BirthAt`{.Agda} consists of, for use in 
 
 ```agda
     Outer : S → Type (ℓ-suc ℓ)
-    Outer c = ⟨ (c ∷ γ) ⊨ LsetGraphAt zero (suc b) ⟩♯
+    Outer c = ⟨ (c ∷ γ) ⊨̃ LsetGraphAt zero (suc b) ⟩♯
             × ( (z .fst ∈ᵗ c .fst → Lift {j = ℓ-suc ℓ} ⊥₀) × ∥ Inner c ∥♯[ ℓ ] )
 ```
 
@@ -444,7 +444,7 @@ The third case is excluded by `early`{.Agda}.
 <!--/-->
 
 ```agda
-  BirthAt-out : ⟨ γ ⊨ BirthAt b x ⟩♯ → IsOrd β → β ≡ birth (z .fst) (z .snd)
+  BirthAt-out : ⟨ γ ⊨̃ BirthAt b x ⟩♯ → IsOrd β → β ≡ birth (z .fst) (z .snd)
 ```
 
 <!--en-->
@@ -471,7 +471,7 @@ The case `atInner`{.Agda} receives a candidate `c`{.Agda} for the stage that sat
 <!--/-->
 
 ```agda
-    atInner : (c : S) → ⟨ (c ∷ γ) ⊨ LsetGraphAt zero (suc b) ⟩♯
+    atInner : (c : S) → ⟨ (c ∷ γ) ⊨̃ LsetGraphAt zero (suc b) ⟩♯
             → (z .fst ∈ᵗ c .fst → ⊥₀)
             → Inner c → β ≡ birth (z .fst) (z .snd)
 ```
@@ -553,7 +553,7 @@ After the inner sheaf existential is eliminated, `atInner`{.Agda} applies. The n
 <!--/-->
 
 ```agda
-  BirthAt-in : IsOrd β → β ≡ birth (z .fst) (z .snd) → ⟨ γ ⊨ BirthAt b x ⟩♯
+  BirthAt-in : IsOrd β → β ≡ birth (z .fst) (z .snd) → ⟨ γ ⊨̃ BirthAt b x ⟩♯
 ```
 
 <!--en-->
@@ -579,7 +579,7 @@ The first fact is that the stage satisfies the graph formula at the ordinal. Thi
 <!--/-->
 
 ```agda
-    hg : ⟨ (towerS β ob ∷ γ) ⊨ LsetGraphAt zero (suc b) ⟩♯
+    hg : ⟨ (towerS β ob ∷ γ) ⊨̃ LsetGraphAt zero (suc b) ⟩♯
     hg = Lset-defines zero (suc b) (towerS β ob ∷ γ) ob (towerS-fst β ob)
 ```
 
@@ -608,7 +608,7 @@ The third fact is that the power set satisfies `DefAt`{.Agda}. The adequacy `Def
 <!--/-->
 
 ```agda
-    hd : ⟨ (powS β ob ∷ towerS β ob ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
+    hd : ⟨ (powS β ob ∷ towerS β ob ∷ γ) ⊨̃ DefAt zero (suc zero) ⟩♯
     hd = subst ⟨_⟩♯
       (sym (DefAt-stage β ob zero (suc zero)
               (powS β ob ∷ towerS β ob ∷ γ) (towerS-fst β ob)))
@@ -687,7 +687,7 @@ module _ (A : S) where
   codeAnyAt-in : ∀ {n k} (c w : Fin n) (γ : Vec S n)
                → (lookup w γ) .fst ≡ A .fst
                → (ψ : Formula ⟪ A .fst ⟫ k) → (lookup c γ) .fst ≡ (keyS A ψ) .fst
-               → ⟨ γ ⊨ isCodeAnyAt c w ⟩♯
+               → ⟨ γ ⊨̃ isCodeAnyAt c w ⟩♯
 ```
 
 <!--en-->
@@ -714,7 +714,7 @@ module _ (A : S) where
 ```agda
   codeAnyAt-out : ∀ {n} (c w : Fin n) (γ : Vec S n)
                 → (lookup w γ) .fst ≡ A .fst
-                → ⟨ γ ⊨ isCodeAnyAt c w ⟩♯
+                → ⟨ γ ⊨̃ isCodeAnyAt c w ⟩♯
                 → ⟨ IsKeyOverAny A (lookup c γ) ⟩♯
 ```
 
@@ -820,7 +820,7 @@ The readings below unfold the opaque definition of `CodesAt`{.Agda}.
 <!--/-->
 
 ```agda
-    CodesAt-out : ⟨ γ ⊨ CodesAt c w ⟩♯ → lookup c γ ≡ AllCodes A
+    CodesAt-out : ⟨ γ ⊨̃ CodesAt c w ⟩♯ → lookup c γ ≡ AllCodes A
 ```
 
 <!--en-->
@@ -846,8 +846,8 @@ The helper `toCode`{.Agda} shows that a key satisfies the code formula. The null
 
 ```agda
       toCode : (x : S) → ⟨ IsKeyOverAny A x ⟩♯
-             → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
-      toCode x = recΩ ((x ∷ γ) ⊨ isCodeAnyAt zero (suc w))
+             → ⟨ (x ∷ γ) ⊨̃ isCodeAnyAt zero (suc w) ⟩♯
+      toCode x = recΩ ((x ∷ γ) ⊨̃ isCodeAnyAt zero (suc w))
         (λ s → codeAnyAt-in A {k = s .fst} zero (suc w) (x ∷ γ) qw (s .snd .fst) (s .snd .snd))
 ```
 
@@ -900,7 +900,7 @@ From membership in `AllCodes A`{.Agda}, `AllCodes-out`{.Agda} gives a key, `toCo
 <!--/-->
 
 ```agda
-    CodesAt-in : lookup c γ ≡ AllCodes A → ⟨ γ ⊨ CodesAt c w ⟩♯
+    CodesAt-in : lookup c γ ≡ AllCodes A → ⟨ γ ⊨̃ CodesAt c w ⟩♯
 ```
 
 <!--en-->
@@ -926,8 +926,8 @@ The function `into`{.Agda} sends membership in the set at `c`{.Agda} to satisfac
 
 ```agda
       into : (x : S) → x .fst ∈ᵗ (lookup c γ) .fst
-           → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
-      into x hx = recΩ ((x ∷ γ) ⊨ isCodeAnyAt zero (suc w))
+           → ⟨ (x ∷ γ) ⊨̃ isCodeAnyAt zero (suc w) ⟩♯
+      into x hx = recΩ ((x ∷ γ) ⊨̃ isCodeAnyAt zero (suc w))
         (λ s → codeAnyAt-in A {k = s .fst} zero (suc w) (x ∷ γ) qw (s .snd .fst) (s .snd .snd))
         (AllCodes-out A x (subst (λ u → x .fst ∈ᵗ u .fst) q hx))
 ```
@@ -941,7 +941,7 @@ The function `back`{.Agda} sends satisfaction to membership. `codeAnyAt-out`{.Ag
 <!--/-->
 
 ```agda
-      back : (x : S) → ⟨ (x ∷ γ) ⊨ isCodeAnyAt zero (suc w) ⟩♯
+      back : (x : S) → ⟨ (x ∷ γ) ⊨̃ isCodeAnyAt zero (suc w) ⟩♯
            → x .fst ∈ᵗ (lookup c γ) .fst
       back x hx = subst (λ u → x .fst ∈ᵗ u .fst) (sym q)
         (AllCodes-in A x (codeAnyAt-out A zero (suc w) (x ∷ γ) qw hx))
@@ -1356,7 +1356,7 @@ If `γ`{.Agda} satisfies `Stp d f u v`{.Agda}, then `u`{.Agda} precedes `v`{.Agd
 <!--/-->
 
 ```agda
-           → ⟨ γ ⊨ Stp d f u v ⟩♯
+           → ⟨ γ ⊨̃ Stp d f u v ⟩♯
            → ∥ Under ((lookup d γ) .fst) (stepOrder ((lookup d γ) .fst) od)
                  ((lookup u γ) .fst) ((lookup v γ) .fst) ∥♯[ ℓ ]
 ```
@@ -1386,7 +1386,7 @@ a comparison of `u`{.Agda} and `v`{.Agda} in the step order at the ordinal in `d
 ```agda
           → Under ((lookup d γ) .fst) (stepOrder ((lookup d γ) .fst) od)
               ((lookup u γ) .fst) ((lookup v γ) .fst)
-          → ⟨ γ ⊨ Stp d f u v ⟩♯
+          → ⟨ γ ⊨̃ Stp d f u v ⟩♯
 ```
 
 <!--en-->
@@ -1491,9 +1491,9 @@ The adequacy of `CondCore`{.Agda} is stated for positions `z`{.Agda} and `f`{.Ag
 <summary class="submodule-fold-heading">
 ```agda
   module _ {n : ℕ} (z : Fin n) (tb : Term S n) (f : Fin n) (γ : Vec S n)
-           (oα : IsOrd ((⟦ tb ⟧ γ) .fst))
-           (vals : Values (lookup f γ) ((⟦ tb ⟧ γ) .fst))
-           (ents : Entries (lookup f γ) ((⟦ tb ⟧ γ) .fst)) where
+           (oα : IsOrd ((⟦ tb ⟧̃ γ) .fst))
+           (vals : Values (lookup f γ) ((⟦ tb ⟧̃ γ) .fst))
+           (ents : Entries (lookup f γ) ((⟦ tb ⟧̃ γ) .fst)) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -1509,7 +1509,7 @@ The bound is the ordinal `α`{.Agda}, the value of the term `tb`{.Agda}.
 ```agda
     private
       α : V♯
-      α = (⟦ tb ⟧ γ) .fst
+      α = (⟦ tb ⟧̃ γ) .fst
 ```
 
 <!--en-->
@@ -1521,7 +1521,7 @@ The shifted term `tm4 tb`{.Agda}, evaluated under four more elements, has the sa
 <!--/-->
 
 ```agda
-      shift : (u v du dv : S) → ⟦ tm4 tb ⟧ (dv ∷ du ∷ v ∷ u ∷ γ) ≡ ⟦ tb ⟧ γ
+      shift : (u v du dv : S) → ⟦ tm4 tb ⟧̃ (dv ∷ du ∷ v ∷ u ∷ γ) ≡ ⟦ tb ⟧̃ γ
       shift u v du dv = tm4-val tb u v du dv γ
 ```
 
@@ -1563,7 +1563,7 @@ The type `Deep u v du dv`{.Agda} abbreviates the proofs that the body holds at t
 
 ```agda
       Deep : (u v du : S) → S → Type (ℓ-suc ℓ)
-      Deep u v du dv = ⟨ (dv ∷ du ∷ v ∷ u ∷ γ) ⊨ OrdBody tb f ⟩♯
+      Deep u v du dv = ⟨ (dv ∷ du ∷ v ∷ u ∷ γ) ⊨̃ OrdBody tb f ⟩♯
 ```
 
 <!--en-->
@@ -1578,7 +1578,7 @@ The type `Deep u v du dv`{.Agda} abbreviates the proofs that the body holds at t
     opaque
       unfolding CondCore
 
-      CondCore-out : ⟨ γ ⊨ CondCore z tb f ⟩♯ → ⟨ Related α ((lookup z γ) .fst) ⟩♯
+      CondCore-out : ⟨ γ ⊨̃ CondCore z tb f ⟩♯ → ⟨ Related α ((lookup z γ) .fst) ⟩♯
 ```
 
 <!--en-->
@@ -1620,7 +1620,7 @@ The case `atDeep`{.Agda} takes the four sets, the proof `hp`{.Agda} that the ele
 
 ```agda
         atDeep : (u v du dv : S)
-               → ⟨ (v ∷ u ∷ γ) ⊨ prAtL (sh2 z) (suc zero) zero ⟩♯
+               → ⟨ (v ∷ u ∷ γ) ⊨̃ prAtL (sh2 z) (suc zero) zero ⟩♯
                → Deep u v du dv → ⟨ Goal ⟩♯
 ```
 
@@ -1768,7 +1768,7 @@ It remains to produce such a comparison from the comparison part of the body, by
 ```agda
           atCase : (du .fst ∈ᵗ dv .fst)
                  ⊎ ( (dv .fst ≡ du .fst)
-                   × ⟨ (dv ∷ du ∷ v ∷ u ∷ γ) ⊨ Stp (suc zero) (sh4 f) (sh3 zero) (sh2 zero) ⟩♯ )
+                   × ⟨ (dv ∷ du ∷ v ∷ u ∷ γ) ⊨̃ Stp (suc zero) (sh4 f) (sh3 zero) (sh2 zero) ⟩♯ )
                  → ⟨ Related α (pr (u .fst) (v .fst)) ⟩♯
 ```
 
@@ -1838,7 +1838,7 @@ The second alternative of `order-unfold`{.Agda} asks for the equality of the bir
 <!--/-->
 
 ```agda
-      CondCore-in : ⟨ Related α ((lookup z γ) .fst) ⟩♯ → ⟨ γ ⊨ CondCore z tb f ⟩♯
+      CondCore-in : ⟨ Related α ((lookup z γ) .fst) ⟩♯ → ⟨ γ ⊨̃ CondCore z tb f ⟩♯
 ```
 
 <!--en-->
@@ -1850,7 +1850,7 @@ The second alternative of `order-unfold`{.Agda} asks for the equality of the bir
 <!--/-->
 
 ```agda
-      CondCore-in = related-elim α ((lookup z γ) .fst) (γ ⊨ CondCore z tb f) atRel
+      CondCore-in = related-elim α ((lookup z γ) .fst) (γ ⊨̃ CondCore z tb f) atRel
         where
 ```
 
@@ -1865,7 +1865,7 @@ The case receives these data.
 ```agda
         atRel : (o : IsOrd α) (a c : Mem (Lset α))
               → (lookup z γ) .fst ≡ pr (a .fst) (c .fst)
-              → ⟨ Ordering α o a c ⟩♯ → ⟨ γ ⊨ CondCore z tb f ⟩♯
+              → ⟨ Ordering α o a c ⟩♯ → ⟨ γ ⊨̃ CondCore z tb f ⟩♯
 ```
 
 <!--en-->
@@ -1878,7 +1878,7 @@ We read the table at the birth stage of `a`{.Agda} with `value`{.Agda}. It provi
 
 ```agda
         atRel o a c q hord =
-          value (bornS α oα pα a) hmu (γ ⊨ CondCore z tb f) atValue
+          value (bornS α oα pα a) hmu (γ ⊨̃ CondCore z tb f) atValue
           where
 ```
 
@@ -1892,7 +1892,7 @@ Constructibility of `α`{.Agda} is part of the value of the bound term.
 
 ```agda
           pα : ⟨ isL α ⟩
-          pα = (⟦ tb ⟧ γ) .snd
+          pα = (⟦ tb ⟧̃ γ) .snd
 ```
 
 <!--en-->
@@ -1994,7 +1994,7 @@ The first conjunct of the body is the pair equation. By `prAtL-adequate`{.Agda} 
 <!--/-->
 
 ```agda
-          hp : ⟨ (v ∷ u ∷ γ) ⊨ prAtL (sh2 z) (suc zero) zero ⟩♯
+          hp : ⟨ (v ∷ u ∷ γ) ⊨̃ prAtL (sh2 z) (suc zero) zero ⟩♯
           hp = subst ⟨_⟩♯
             (sym (prAtL-adequate (sh2 z) (suc zero) zero (v ∷ u ∷ γ)))
             (q ∙ cong₂ pr (sym (memS-fst α oα a)) (sym (memS-fst α oα c)))
@@ -2009,7 +2009,7 @@ The birth statements for the packaged members follow from `BirthAt-in`{.Agda}. T
 <!--/-->
 
 ```agda
-          hbu : ⟨ (dv ∷ du ∷ v ∷ u ∷ γ) ⊨ BirthAt (suc zero) (sh3 zero) ⟩♯
+          hbu : ⟨ (dv ∷ du ∷ v ∷ u ∷ γ) ⊨̃ BirthAt (suc zero) (sh3 zero) ⟩♯
           hbu = BirthAt-in (suc zero) (sh3 zero) (dv ∷ du ∷ v ∷ u ∷ γ) odu
             (bornS-birth α oα pα a)
 ```
@@ -2023,7 +2023,7 @@ The statement for `v`{.Agda} is the same, with `odv`{.Agda}.
 <!--/-->
 
 ```agda
-          hbv : ⟨ (dv ∷ du ∷ v ∷ u ∷ γ) ⊨ BirthAt zero (sh2 zero) ⟩♯
+          hbv : ⟨ (dv ∷ du ∷ v ∷ u ∷ γ) ⊨̃ BirthAt zero (sh2 zero) ⟩♯
           hbv = BirthAt-in zero (sh2 zero) (dv ∷ du ∷ v ∷ u ∷ γ) odv
             (bornS-birth α oα pα c)
 ```
@@ -2069,7 +2069,7 @@ The function `atValue`{.Agda} is given the set `r`{.Agda} found by `value`{.Agda
 
 ```agda
           atValue : (r : S) → pr (du .fst) (r .fst) ∈ᵗ (lookup f γ) .fst
-                  → IsRel (du .fst) r → ⟨ γ ⊨ CondCore z tb f ⟩♯
+                  → IsRel (du .fst) r → ⟨ γ ⊨̃ CondCore z tb f ⟩♯
 ```
 
 <!--en-->
@@ -2095,10 +2095,10 @@ The bound conditions are stated for the shifted term, so `shift`{.Agda} moves th
 <!--/-->
 
 ```agda
-            hmu₀ : du .fst ∈ᵗ (⟦ tm4 tb ⟧ (dv ∷ du ∷ v ∷ u ∷ γ)) .fst
+            hmu₀ : du .fst ∈ᵗ (⟦ tm4 tb ⟧̃ (dv ∷ du ∷ v ∷ u ∷ γ)) .fst
             hmu₀ = subst (λ w → du .fst ∈ᵗ w .fst) (sym (shift u v du dv)) hmu
 
-            hmv₀ : dv .fst ∈ᵗ (⟦ tm4 tb ⟧ (dv ∷ du ∷ v ∷ u ∷ γ)) .fst
+            hmv₀ : dv .fst ∈ᵗ (⟦ tm4 tb ⟧̃ (dv ∷ du ∷ v ∷ u ∷ γ)) .fst
             hmv₀ = subst (λ w → dv .fst ∈ᵗ w .fst) (sym (shift u v du dv)) hmv
 ```
 
@@ -2112,7 +2112,7 @@ The comparison part of the body, at the extended environment, is abbreviated `Cm
 
 ```agda
             Cmp : Ω♯⁺ ℓ
-            Cmp = (dv ∷ du ∷ v ∷ u ∷ γ) ⊨ ( (var (suc zero) ∈̇ var zero)
+            Cmp = (dv ∷ du ∷ v ∷ u ∷ γ) ⊨̃ ( (var (suc zero) ∈̇ var zero)
                      ∨̇ ( (var zero ≐ var (suc zero))
                        ∧̇ Stp (suc zero) (sh4 f) (sh3 zero) (sh2 zero) ) )
 ```
@@ -2195,7 +2195,7 @@ Eliminating `cmp`{.Agda} with `atCmp`{.Agda} is legitimate because `Cmp`{.Agda} 
 <!--/-->
 
 ```agda
-      CondCore-spec : (γ ⊨ CondCore z tb f) ≡ Related α ((lookup z γ) .fst)
+      CondCore-spec : (γ ⊨̃ CondCore z tb f) ≡ Related α ((lookup z γ) .fst)
       CondCore-spec = Ω♯⁺≡ CondCore-out CondCore-in
 ```
 
@@ -2241,7 +2241,7 @@ Eliminating `cmp`{.Agda} with `atCmp`{.Agda} is legitimate because `Cmp`{.Agda} 
   cond-spec : ∀ {n} (b f : Fin n) (γ : Vec S n) → IsOrd ((lookup b γ) .fst)
             → Values (lookup f γ) ((lookup b γ) .fst)
             → Entries (lookup f γ) ((lookup b γ) .fst)
-            → (z : S) → ((z ∷ γ) ⊨ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst)
+            → (z : S) → ((z ∷ γ) ⊨̃ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst)
 ```
 
 <!--en-->
@@ -2286,7 +2286,7 @@ The witness `c`{.Agda} has the same underlying set as `F`{.Agda}, and it satisfi
     private
       Held : S → Type (ℓ-suc ℓ)
       Held c = (c .fst ≡ F .fst)
-             × ⟨ (c ∷ z ∷ []) ⊨ CondCore (suc zero) (con B) zero ⟩♯
+             × ⟨ (c ∷ z ∷ []) ⊨̃ CondCore (suc zero) (con B) zero ⟩♯
 ```
 
 <!--en-->
@@ -2298,7 +2298,7 @@ The witness `c`{.Agda} has the same underlying set as `F`{.Agda}, and it satisfi
 <!--/-->
 
 ```agda
-    cond₀-out : ⟨ (z ∷ []) ⊨ Cond₀ B F ⟩♯ → ⟨ Related (B .fst) (z .fst) ⟩♯
+    cond₀-out : ⟨ (z ∷ []) ⊨̃ Cond₀ B F ⟩♯ → ⟨ Related (B .fst) (z .fst) ⟩♯
 ```
 
 <!--en-->
@@ -2376,7 +2376,7 @@ The last argument is the satisfaction of the core formula that the witness carri
 <!--/-->
 
 ```agda
-    cond₀-in : ⟨ Related (B .fst) (z .fst) ⟩♯ → ⟨ (z ∷ []) ⊨ Cond₀ B F ⟩♯
+    cond₀-in : ⟨ Related (B .fst) (z .fst) ⟩♯ → ⟨ (z ∷ []) ⊨̃ Cond₀ B F ⟩♯
     cond₀-in h = ∣ F , (refl
       , CondCore-in (suc zero) (con B) zero (F ∷ z ∷ []) oB vals ents h) ∣♯
 ```
@@ -2395,7 +2395,7 @@ The last argument is the satisfaction of the core formula that the witness carri
 ```agda
   cond₀-spec : (B F : S) → IsOrd (B .fst)
              → Values F (B .fst) → Entries F (B .fst)
-             → (z : S) → ((z ∷ []) ⊨ Cond₀ B F) ≡ Related (B .fst) (z .fst)
+             → (z : S) → ((z ∷ []) ⊨̃ Cond₀ B F) ≡ Related (B .fst) (z .fst)
 ```
 
 <!--en-->

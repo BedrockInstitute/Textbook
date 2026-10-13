@@ -34,13 +34,13 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _∧̇_; _∨̇_; ¬̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
 open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; numeral-ord; #∈ω; ∈#-elim; #∈#-elim; ω-ord )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset→isL; _⊨_ )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset→isL; _⊨̃_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
@@ -78,8 +78,8 @@ Formulas are interpreted over the carrier `S`{.Agda} of the constructible univer
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -97,11 +97,11 @@ import Cubical.Data.Nat.Order as NatOrder
 ```
 
 <!--en-->
-The satisfaction relation of the constructible universe is the shared one, imported from `L.Constructible`{.Agda}. It restricts the structure `𝒮ᵥ`{.Agda} of the hierarchy to the class `isL`{.Agda}, which is closed under membership, and we write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ` satisfies the formula `φ`. An atomic membership between two entries of `γ` holds when their underlying sets, the first projections, belong to one another in the hierarchy. Conjunction, implication, negation and the bounded and unbounded universal quantifiers are read as pairs and functions. Disjunction and existence are each a [sheaf existential]{.term-ref #sheaf-existential}: a witness enters through `∣_∣♯`{.Agda}, and a sheaf existential is eliminated only into a [null proposition]{.term-ref #null-proposition}, by `rec♯`{.Agda}.
+The satisfaction relation of the constructible universe is the shared one, imported from `L.Constructible`{.Agda}. It restricts the structure `𝒮̃ᵥ`{.Agda} of the hierarchy to the class `isL`{.Agda}, which is closed under membership, and we write `γ ⊨̃ φ`{.Agda} for the truth value that the environment `γ` satisfies the formula `φ`. An atomic membership between two entries of `γ` holds when their underlying sets, the first projections, belong to one another in the hierarchy. Conjunction, implication, negation and the bounded and unbounded universal quantifiers are read as pairs and functions. Disjunction and existence are each a [sheaf existential]{.term-ref #sheaf-existential}: a witness enters through `∣_∣♯`{.Agda}, and a sheaf existential is eliminated only into a [null proposition]{.term-ref #null-proposition}, by `rec♯`{.Agda}.
 <!--zh-->
-可构造宇宙的满足关系是共用的那个，从 `L.Constructible`{.Agda} 导入。它把[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，而这个类对成员关系封闭。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ` 满足公式 `φ` 这一真值。`γ` 的两项之间的原子成员关系成立，当且仅当它们的[底层]{.gloss}集合，即第一投影，在[层级]{.term-ref #hierarchy}中互相属于。合取、蕴涵、否定以及有界与无界的全称量词，都读作序对与函数。析取与存在是[层化存在量化]{.term-ref #sheaf-existential}：见证经 `∣_∣♯`{.Agda} 进入，而层化存在量化只能由 `rec♯`{.Agda} 消去到[零化命题]{.term-ref #null-proposition}中。
+可构造宇宙的满足关系是共用的那个，从 `L.Constructible`{.Agda} 导入。它把[层级]{.term-ref #hierarchy}的结构 `𝒮̃ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，而这个类对成员关系封闭。我们用 `γ ⊨̃ φ`{.Agda} 表示环境 `γ` 满足公式 `φ` 这一真值。`γ` 的两项之间的原子成员关系成立，当且仅当它们的[底层]{.gloss}集合，即第一投影，在[层级]{.term-ref #hierarchy}中互相属于。合取、蕴涵、否定以及有界与无界的全称量词，都读作序对与函数。析取与存在是[层化存在量化]{.term-ref #sheaf-existential}：见证经 `∣_∣♯`{.Agda} 进入，而层化存在量化只能由 `rec♯`{.Agda} 消去到[零化命题]{.term-ref #null-proposition}中。
 <!--ja-->
-構成可能宇宙の充足関係は共有のものであり、`L.Constructible`{.Agda} から取り込む。それは階層の構造 `𝒮ᵥ`{.Agda} をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている。環境 `γ` が論理式 `φ` を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。`γ` の二つの項目の間の原子的な所属が成り立つのは、それらの基礎集合、すなわち第一射影が階層の中で互いに属するときである。論理積、含意、否定、有界および無界の全称量化子は、対と関数として読まれる。論理和と存在は[層化存在量化]{.term-ref #sheaf-existential}であり、証人は `∣_∣♯`{.Agda} で入り、層化存在量化は `rec♯`{.Agda} によって[零化命題]{.term-ref #null-proposition}へのみ除去される。
+構成可能宇宙の充足関係は共有のものであり、`L.Constructible`{.Agda} から取り込む。それは階層の構造 `𝒮̃ᵥ`{.Agda} をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている。環境 `γ` が論理式 `φ` を満たすという真理値を `γ ⊨̃ φ`{.Agda} と書く。`γ` の二つの項目の間の原子的な所属が成り立つのは、それらの基礎集合、すなわち第一射影が階層の中で互いに属するときである。論理積、含意、否定、有界および無界の全称量化子は、対と関数として読まれる。論理和と存在は[層化存在量化]{.term-ref #sheaf-existential}であり、証人は `∣_∣♯`{.Agda} で入り、層化存在量化は `rec♯`{.Agda} によって[零化命題]{.term-ref #null-proposition}へのみ除去される。
 <!--/-->
 
 <!--en-->
@@ -260,7 +260,7 @@ The formula `LsetGraphAt`{.Agda} describes the stages of the hierarchy: in an en
 
 ```agda
 towerGraph : ∀ {n} (j : ℕ) (δ : Vec S n) (i : Fin n) → (lookup i δ) .fst ≡ # j
-           → ⟨ (towerS j ∷ δ) ⊨ LsetGraphAt zero (suc i) ⟩♯
+           → ⟨ (towerS j ∷ δ) ⊨̃ LsetGraphAt zero (suc i) ⟩♯
 ```
 
 <!--en-->
@@ -377,7 +377,7 @@ In the proof that the formula yields the first-appearance stage, the existential
 ```agda
     private
       Body : S → Type (ℓ-suc ℓ)
-      Body c = ⟨ (c ∷ γ) ⊨ LsetGraphAt zero (suc b) ⟩♯
+      Body c = ⟨ (c ∷ γ) ⊨̃ LsetGraphAt zero (suc b) ⟩♯
              × ((lookup x γ) .fst ∈ᵗ c .fst)
 ```
 
@@ -391,7 +391,7 @@ In the proof that the formula yields the first-appearance stage, the existential
 
 ```agda
     FirstStageAt-in : (lookup b γ) .fst ≡ # k → (lookup x γ) .fst ≡ a .fst
-               → ⟨ γ ⊨ FirstStageAt b x ⟩♯
+               → ⟨ γ ⊨̃ FirstStageAt b x ⟩♯
 ```
 
 <!--en-->
@@ -429,7 +429,7 @@ For the second clause the witness is the finite stage `towerS k`{.Agda}. The lem
 <!--/-->
 
 ```agda
-      hex : ⟨ γ ⊨ ∃̇ ( LsetGraphAt zero (suc b) ∧̇ (var (suc x) ∈̇ var zero) ) ⟩♯
+      hex : ⟨ γ ⊨̃ ∃̇ ( LsetGraphAt zero (suc b) ∧̇ (var (suc x) ∈̇ var zero) ) ⟩♯
       hex = ∣ towerS k , (towerGraph k γ b qb , hm) ∣♯
         where
 ```
@@ -457,7 +457,7 @@ The third clause is a universal statement followed by a negation, so we are give
 <!--/-->
 
 ```agda
-      hmin : ⟨ γ ⊨ ∀̇∈ (var b) (∀̇ ( LsetGraphAt zero (suc zero)
+      hmin : ⟨ γ ⊨̃ ∀̇∈ (var b) (∀̇ ( LsetGraphAt zero (suc zero)
                                   ⇒̇ ¬̇ (var (sh2 x) ∈̇ var zero) )) ⟩♯
       hmin u u∈ c hg hmem = lift (absurd♯ step
         (∈#-elim k (u .fst) (subst (λ w → u .fst ∈ᵗ w) qb u∈)))
@@ -516,7 +516,7 @@ Now the membership `hmem` is transported along three equations. First `qc` place
 <!--/-->
 
 ```agda
-    FirstStageAt-out : ⟨ γ ⊨ FirstStageAt b x ⟩♯ → (lookup x γ) .fst ≡ a .fst
+    FirstStageAt-out : ⟨ γ ⊨̃ FirstStageAt b x ⟩♯ → (lookup x γ) .fst ≡ a .fst
                 → (lookup b γ) .fst ≡ # k
 ```
 
@@ -808,7 +808,7 @@ For a candidate point `z`, the type `Agreeing z`{.Agda} is the fourth property o
 ```agda
     Agreeing : S → Type (ℓ-suc ℓ)
     Agreeing z = (w : S) → w .fst ∈ᵗ Aʟ .fst
-               → ⟨ (w ∷ z ∷ γ) ⊨ appAt (sh2 r) zero (suc zero) ⟩♯
+               → ⟨ (w ∷ z ∷ γ) ⊨̃ appAt (sh2 r) zero (suc zero) ⟩♯
                → Both (w .fst)
 ```
 
@@ -836,7 +836,7 @@ The type `Body z`{.Agda} collects the four properties of a witness `z`: it belon
 <!--/-->
 
 ```agda
-  PrecedesAt-out : ⟨ γ ⊨ PrecedesAt r A x y ⟩♯
+  PrecedesAt-out : ⟨ γ ⊨̃ PrecedesAt r A x y ⟩♯
                  → ⟨ precedes R (Aʟ .fst) xv yv ⟩
   PrecedesAt-out = map♯ atZ
     where
@@ -909,7 +909,7 @@ This membership is the satisfaction of `appAt (sh2 r) zero (suc zero)`{.Agda} in
 <!--/-->
 
 ```agda
-        happ : ⟨ (wS ∷ z ∷ γ) ⊨ appAt (sh2 r) zero (suc zero) ⟩♯
+        happ : ⟨ (wS ∷ z ∷ γ) ⊨̃ appAt (sh2 r) zero (suc zero) ⟩♯
         happ = subst ⟨_⟩♯
           (sym (appAt-adequate (sh2 r) zero (suc zero) (wS ∷ z ∷ γ))) hp
 ```
@@ -924,7 +924,7 @@ This membership is the satisfaction of `appAt (sh2 r) zero (suc zero)`{.Agda} in
 
 ```agda
   PrecedesAt-in : ⟨ precedes R (Aʟ .fst) xv yv ⟩
-                → ⟨ γ ⊨ PrecedesAt r A x y ⟩♯
+                → ⟨ γ ⊨̃ PrecedesAt r A x y ⟩♯
   PrecedesAt-in = map♯ atZ
     where
 ```
@@ -1165,12 +1165,12 @@ module Described
                → (lookup x γ) .fst ∈ᵗ finiteStage m
                → (lookup y γ) .fst ∈ᵗ finiteStage m
                → ⟨ before m ((lookup x γ) .fst) ((lookup y γ) .fst) ⟩
-               → ⟨ γ ⊨ BeforeAt b x y ⟩♯)
+               → ⟨ γ ⊨̃ BeforeAt b x y ⟩♯)
   (BeforeAt-out : ∀ {n} (b x y : Fin n) (γ : Vec S n) (m : ℕ)
                 → (lookup b γ) .fst ≡ # m
                 → (lookup x γ) .fst ∈ᵗ finiteStage m
                 → (lookup y γ) .fst ∈ᵗ finiteStage m
-                → ⟨ γ ⊨ BeforeAt b x y ⟩♯
+                → ⟨ γ ⊨̃ BeforeAt b x y ⟩♯
                 → ⟨ before m ((lookup x γ) .fst) ((lookup y γ) .fst) ⟩)
   where
 ```
@@ -1262,8 +1262,8 @@ Each alternative of the formula has a type of witnesses. For the first, `Split c
 ```agda
     private
       Split : S → S → Type (ℓ-suc ℓ)
-      Split c d = ⟨ (d ∷ c ∷ γ) ⊨ FirstStageAt (suc zero) (sh2 x) ⟩♯
-                × ( ⟨ (d ∷ c ∷ γ) ⊨ FirstStageAt zero (sh2 y) ⟩♯
+      Split c d = ⟨ (d ∷ c ∷ γ) ⊨̃ FirstStageAt (suc zero) (sh2 x) ⟩♯
+                × ( ⟨ (d ∷ c ∷ γ) ⊨̃ FirstStageAt zero (sh2 y) ⟩♯
                   × (c .fst ∈ᵗ d .fst) )
 ```
 
@@ -1277,9 +1277,9 @@ For the second alternative, `Same c`{.Agda} consists of the proofs that `c` is t
 
 ```agda
       Same : S → Type (ℓ-suc ℓ)
-      Same c = ⟨ (c ∷ γ) ⊨ FirstStageAt zero (suc x) ⟩♯
-             × ( ⟨ (c ∷ γ) ⊨ FirstStageAt zero (suc y) ⟩♯
-               × ⟨ (c ∷ γ) ⊨ BeforeAt zero (suc x) (suc y) ⟩♯ )
+      Same c = ⟨ (c ∷ γ) ⊨̃ FirstStageAt zero (suc x) ⟩♯
+             × ( ⟨ (c ∷ γ) ⊨̃ FirstStageAt zero (suc y) ⟩♯
+               × ⟨ (c ∷ γ) ⊨̃ BeforeAt zero (suc x) (suc y) ⟩♯ )
 ```
 
 <!--en-->
@@ -1508,19 +1508,19 @@ The law `BeforeAt-out`{.Agda} at the numeral `ku` turns `hb` into `before ku`{.A
     opaque
       unfolding LimitOrdAt
 
-      LimitOrdAt-in : u ≺ˡ v → ⟨ γ ⊨ LimitOrdAt x y ⟩♯
+      LimitOrdAt-in : u ≺ˡ v → ⟨ γ ⊨̃ LimitOrdAt x y ⟩♯
 ```
 
 <!--en-->
-**Proof** The hypothesis `h` is a sheaf existential over first-appearance stages, and `≺-at`{.Agda} specializes it to the given first-appearance stages `ku` and `kv`: it yields a sheaf existential of the two cases of the order. The goal `γ ⊨ LimitOrdAt x y`{.Agda} is a truth value, so `recΩ`{.Agda} eliminates the sheaf existential into it, and it remains to treat the two cases by the function `decide-in`.
+**Proof** The hypothesis `h` is a sheaf existential over first-appearance stages, and `≺-at`{.Agda} specializes it to the given first-appearance stages `ku` and `kv`: it yields a sheaf existential of the two cases of the order. The goal `γ ⊨̃ LimitOrdAt x y`{.Agda} is a truth value, so `recΩ`{.Agda} eliminates the sheaf existential into it, and it remains to treat the two cases by the function `decide-in`.
 <!--zh-->
-**证明** 假设 `h` 是对首现层的层化存在量化，`≺-at`{.Agda} 把它特化到给定的首现层 `ku` 与 `kv`：得到序的两种情形的层化存在量化。目标 `γ ⊨ LimitOrdAt x y`{.Agda} 是真值，所以 `recΩ`{.Agda} 把层化存在量化消去到其中，剩下用函数 `decide-in` 处理两种情形。
+**证明** 假设 `h` 是对首现层的层化存在量化，`≺-at`{.Agda} 把它特化到给定的首现层 `ku` 与 `kv`：得到序的两种情形的层化存在量化。目标 `γ ⊨̃ LimitOrdAt x y`{.Agda} 是真值，所以 `recΩ`{.Agda} 把层化存在量化消去到其中，剩下用函数 `decide-in` 处理两种情形。
 <!--ja-->
-**証明** 仮定 `h` は水準についての層化存在量化であり、`≺-at`{.Agda} はそれを与えられた水準 `ku` と `kv` に特化して、順序の二つの場合についての層化存在量化を与える。目標 `γ ⊨ LimitOrdAt x y`{.Agda} は真理値なので、`recΩ`{.Agda} が層化存在量化をその中へ除去し、残りは二つの場合を関数 `decide-in` で扱うことである。
+**証明** 仮定 `h` は水準についての層化存在量化であり、`≺-at`{.Agda} はそれを与えられた水準 `ku` と `kv` に特化して、順序の二つの場合についての層化存在量化を与える。目標 `γ ⊨̃ LimitOrdAt x y`{.Agda} は真理値なので、`recΩ`{.Agda} が層化存在量化をその中へ除去し、残りは二つの場合を関数 `decide-in` で扱うことである。
 <!--/-->
 
 ```agda
-      LimitOrdAt-in h = recΩ (γ ⊨ LimitOrdAt x y) decide-in (≺-at u v lu lv h)
+      LimitOrdAt-in h = recΩ (γ ⊨̃ LimitOrdAt x y) decide-in (≺-at u v lu lv h)
         where
 ```
 
@@ -1533,7 +1533,7 @@ In the first case `ku < kv`{.Agda} holds. We choose the first alternative of the
 <!--/-->
 
 ```agda
-        lower-in : ku < kv → ⟨ γ ⊨ LimitOrdAt x y ⟩♯
+        lower-in : ku < kv → ⟨ γ ⊨̃ LimitOrdAt x y ⟩♯
         lower-in hlt = ∣ inl ∣ numS ku , ∣ numS kv , split-in hlt ∣♯ ∣♯ ∣♯
 ```
 
@@ -1548,7 +1548,7 @@ In the second case the first-appearance stages agree and `before`{.Agda} holds. 
 ```agda
         inner-in : (e : kv ≡ ku)
                  → ⟨ before ku (u .fst) (v .fst) ⟩
-                 → ⟨ γ ⊨ LimitOrdAt x y ⟩♯
+                 → ⟨ γ ⊨̃ LimitOrdAt x y ⟩♯
         inner-in e k = ∣ inr ∣ numS ku , same-in e k ∣♯ ∣♯
 ```
 
@@ -1563,7 +1563,7 @@ The function `decide-in` receives the two cases of the order as a sum. The first
 ```agda
         decide-in : Lift {ℓ-zero} {ℓ-suc ℓ} (ku < kv)
                   ⊎ ((kv ≡ ku) × ⟨ before ku (u .fst) (v .fst) ⟩)
-                  → ⟨ γ ⊨ LimitOrdAt x y ⟩♯
+                  → ⟨ γ ⊨̃ LimitOrdAt x y ⟩♯
         decide-in (inl k)       = lower-in (lower k)
         decide-in (inr (e , k)) = inner-in e k
 ```
@@ -1577,7 +1577,7 @@ The function `decide-in` receives the two cases of the order as a sum. The first
 <!--/-->
 
 ```agda
-      LimitOrdAt-out : ⟨ γ ⊨ LimitOrdAt x y ⟩♯ → u ≺ˡ v
+      LimitOrdAt-out : ⟨ γ ⊨̃ LimitOrdAt x y ⟩♯ → u ≺ˡ v
 ```
 
 <!--en-->
@@ -1618,7 +1618,7 @@ The function `decide` has to treat a sum of two sheaf existentials. The first ha
 <!--/-->
 
 ```agda
-        decide : ⟨ γ ⊨ ∃̇ ( ∃̇ ( FirstStageAt (suc zero) (sh2 x)
+        decide : ⟨ γ ⊨̃ ∃̇ ( ∃̇ ( FirstStageAt (suc zero) (sh2 x)
                             ∧̇ ( FirstStageAt zero (sh2 y)
                               ∧̇ (var (suc zero) ∈̇ var zero) ) ) ) ⟩♯
 ```
@@ -1632,7 +1632,7 @@ The second has a single quantifier for the common first-appearance stage `c`. Th
 <!--/-->
 
 ```agda
-               ⊎ ⟨ γ ⊨ ∃̇ ( FirstStageAt zero (suc x)
+               ⊎ ⟨ γ ⊨̃ ∃̇ ( FirstStageAt zero (suc x)
                          ∧̇ ( FirstStageAt zero (suc y)
                            ∧̇ BeforeAt zero (suc x) (suc y) ) ) ⟩♯
                → u ≺ˡ v
@@ -1708,7 +1708,7 @@ The separation theorem returns the set together with the law of its elements. Th
 
 ```agda
     codeOrder-mem : (z : S) → (z ∈ˢ codeOrder)
-                  ≡ ((z ∈ˢ pairsBound .fst) ∧̃ ((z ∷ []) ⊨ Cond₀))
+                  ≡ ((z ∈ˢ pairsBound .fst) ∧̃ ((z ∷ []) ⊨̃ Cond₀))
     codeOrder-mem = hasSeparationL (pairsBound .fst) Cond₀ .fst .snd
 ```
 
@@ -1723,8 +1723,8 @@ The satisfaction of `Cond₀`{.Agda} unfolds to nested sheaf existentials. The t
 ```agda
   private
     Inner : S → S → S → Type (ℓ-suc ℓ)
-    Inner z c d = ⟨ (d ∷ c ∷ z ∷ []) ⊨ prAtL (sh2 zero) (suc zero) zero ⟩♯
-                × ⟨ (d ∷ c ∷ z ∷ []) ⊨ LimitOrdAt (suc zero) zero ⟩♯
+    Inner z c d = ⟨ (d ∷ c ∷ z ∷ []) ⊨̃ prAtL (sh2 zero) (suc zero) zero ⟩♯
+                × ⟨ (d ∷ c ∷ z ∷ []) ⊨̃ LimitOrdAt (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -1749,10 +1749,10 @@ Two functions convert between the data and the satisfaction. The function `cond-
 <!--/-->
 
 ```agda
-    cond-in : (z c d : S) → Inner z c d → ⟨ (z ∷ []) ⊨ Cond₀ ⟩♯
+    cond-in : (z c d : S) → Inner z c d → ⟨ (z ∷ []) ⊨̃ Cond₀ ⟩♯
     cond-in z c d hi = ∣ c , ∣ d , hi ∣♯ ∣♯
 
-    cond-out : (z : S) → ⟨ (z ∷ []) ⊨ Cond₀ ⟩♯ → ∥ Outer z ∥♯[ ℓ ]
+    cond-out : (z : S) → ⟨ (z ∷ []) ⊨̃ Cond₀ ⟩♯ → ∥ Outer z ∥♯[ ℓ ]
     cond-out z h = h
 ```
 
@@ -1820,7 +1820,7 @@ The pair clause of `Cond₀`{.Agda} holds in the environment `limitEl v ∷ limi
 
 ```agda
     hpr : ⟨ (limitEl v ∷ limitEl u ∷ prS (limitEl u) (limitEl v) ∷ [])
-          ⊨ prAtL (sh2 zero) (suc zero) zero ⟩♯
+          ⊨̃ prAtL (sh2 zero) (suc zero) zero ⟩♯
     hpr = subst ⟨_⟩♯ (sym (prAtL-adequate (sh2 zero) (suc zero) zero
       (limitEl v ∷ limitEl u ∷ prS (limitEl u) (limitEl v) ∷ [])))
       (prS-fst (limitEl u) (limitEl v))
@@ -1837,7 +1837,7 @@ For the order clause, take first-appearance stages `ku` and `kv` of `u` and `v`.
 ```agda
     hord : (ku kv : ℕ) → IsFirstStage u ku → IsFirstStage v kv
          → ⟨ (limitEl v ∷ limitEl u ∷ prS (limitEl u) (limitEl v) ∷ [])
-             ⊨ LimitOrdAt (suc zero) zero ⟩♯
+             ⊨̃ LimitOrdAt (suc zero) zero ⟩♯
 ```
 
 <!--en-->

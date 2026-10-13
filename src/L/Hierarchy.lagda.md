@@ -35,11 +35,11 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; ∈-induction; extensionality; PathΩ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; _⊨_ )
+  using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; _⊨̃_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; isL-𝒟ₒ; extensionalL )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasReplacementL )
 open import L.Recursion {ℓ} ds Ω♯r using ( mereFunct )
@@ -52,20 +52,20 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2 )
 <!--en-->
 ## Sets of the constructible universe
 
-Everything in this chapter takes place inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
+Everything in this chapter takes place inside the constructible universe. Its structure `𝒮̃ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮̃ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
-本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
+本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮̃ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -78,16 +78,16 @@ A class valued in null propositions is realized by a constructible set whose mem
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 
 <!--en-->
-Formulas of the object language are judged at environments of constructible sets. The relation `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that the formula `φ`{.Agda} holds at the environment `γ`{.Agda}. The formulas that describe the stages below are judged in this way.
+Formulas of the object language are judged at environments of constructible sets. The relation `γ ⊨̃ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮̃ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is the type of proofs that the formula `φ`{.Agda} holds at the environment `γ`{.Agda}. The formulas that describe the stages below are judged in this way.
 <!--zh-->
-对象语言的公式在可构造集合的环境处判定。关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「公式 `φ`{.Agda} 在环境 `γ`{.Agda} 处成立」的证明所构成的类型。下文描述各[层]{.term-ref #stage}的公式都按这种方式判定。
+对象语言的公式在可构造集合的环境处判定。关系 `γ ⊨̃ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮̃ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是「公式 `φ`{.Agda} 在环境 `γ`{.Agda} 处成立」的证明所构成的类型。下文描述各[层]{.term-ref #stage}的公式都按这种方式判定。
 <!--ja-->
-対象言語の論理式は、構成可能集合の環境で判定される。関係 `γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、論理式 `φ`{.Agda} が環境 `γ`{.Agda} で成り立つことの証明の型である。以下で段階を記述する論理式は、この方法で判定される。
+対象言語の論理式は、構成可能集合の環境で判定される。関係 `γ ⊨̃ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮̃ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨̃ φ ⟩♯`{.Agda} は、論理式 `φ`{.Agda} が環境 `γ`{.Agda} で成り立つことの証明の型である。以下で段階を記述する論理式は、この方法で判定される。
 <!--/-->
 
 <!--en-->
@@ -465,11 +465,11 @@ From these facts the module shows that every constructible ordinal has a table, 
     (step-out : ∀ {n} (v b f : Fin n) (γ : Vec S n) → IsOrd ((lookup b γ) .fst)
               → Values (lookup f γ) ((lookup b γ) .fst)
               → Entries (lookup f γ) ((lookup b γ) .fst)
-              → ⟨ γ ⊨ Step v b f ⟩♯ → ⟨ Entry ((lookup b γ) .fst) (lookup v γ) ⟩♯)
+              → ⟨ γ ⊨̃ Step v b f ⟩♯ → ⟨ Entry ((lookup b γ) .fst) (lookup v γ) ⟩♯)
     (step-in : ∀ {n} (v b f : Fin n) (γ : Vec S n) → IsOrd ((lookup b γ) .fst)
              → Values (lookup f γ) ((lookup b γ) .fst)
              → Entries (lookup f γ) ((lookup b γ) .fst)
-             → ⟨ Entry ((lookup b γ) .fst) (lookup v γ) ⟩♯ → ⟨ γ ⊨ Step v b f ⟩♯)
+             → ⟨ Entry ((lookup b γ) .fst) (lookup v γ) ⟩♯ → ⟨ γ ⊨̃ Step v b f ⟩♯)
     (entry-unique : (c : V♯) (r r' : S) → ⟨ Entry c r ⟩♯ → ⟨ Entry c r' ⟩♯ → r ≡ r')
     (entryAt : (A H : S) → IsOrd (A .fst) → Values H (A .fst) → Entries H (A .fst)
              → Σ[ r ∶ S ] ⟨ Entry (A .fst) r ⟩♯)
@@ -557,7 +557,7 @@ The induction needs a motive. For a set `u`{.Agda}, the motive `Value u`{.Agda} 
 <!--/-->
 
 ```agda
-      approx-val : ⟨ γ ⊨ ApproxAt f a ⟩♯ → IsOrd ((lookup a γ) .fst)
+      approx-val : ⟨ γ ⊨̃ ApproxAt f a ⟩♯ → IsOrd ((lookup a γ) .fst)
                  → (c : S) → IsOrd (c .fst) → (r : S)
                  → pr (c .fst) (r .fst) ∈ᵗ (lookup f γ) .fst → ⟨ Entry (c .fst) r ⟩♯
 ```
@@ -673,7 +673,7 @@ The module below fixes positions `w`{.Agda} and `b`{.Agda} in the environment `�
 
 ```agda
     module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
-      graph-only : ⟨ γ ⊨ GraphAt w b ⟩♯ → IsOrd ((lookup b γ) .fst)
+      graph-only : ⟨ γ ⊨̃ GraphAt w b ⟩♯ → IsOrd ((lookup b γ) .fst)
                  → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯
 ```
 
@@ -744,7 +744,7 @@ Completeness of `f`{.Agda} below the index is the value clause of the approximat
       graph-table : (h : S) → IsOrd ((lookup b γ) .fst)
                   → Values h ((lookup b γ) .fst) → Entries h ((lookup b γ) .fst)
                   → Domain h ((lookup b γ) .fst)
-                  → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯ → ⟨ γ ⊨ GraphAt w b ⟩♯
+                  → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯ → ⟨ γ ⊨̃ GraphAt w b ⟩♯
 ```
 
 <!--en-->
@@ -801,7 +801,7 @@ The second respect is the step clause: for each recorded pair of `c`{.Agda} and 
 
 ```agda
         onStep : (c r : S) → pr (c .fst) (r .fst) ∈ᵗ h .fst
-               → ⟨ (r ∷ c ∷ h ∷ γ) ⊨ Step zero (suc zero) (suc (suc zero)) ⟩♯
+               → ⟨ (r ∷ c ∷ h ∷ γ) ⊨̃ Step zero (suc zero) (suc (suc zero)) ⟩♯
 ```
 
 <!--en-->
@@ -857,7 +857,7 @@ The two clauses combine by `ApproxAt-in`{.Agda}: the table is an approximation u
 <!--/-->
 
 ```agda
-        approx : ⟨ (h ∷ γ) ⊨ ApproxAt zero (suc b) ⟩♯
+        approx : ⟨ (h ∷ γ) ⊨̃ ApproxAt zero (suc b) ⟩♯
         approx = ApproxAt-in zero (suc b) (h ∷ γ)
           (domAt-intro zero (suc b) (h ∷ γ) onDom) onStep
 ```
@@ -1053,7 +1053,7 @@ The next claim is that the value at `c`{.Agda} satisfies the graph of the recurs
 
 ```agda
         below : (c : S) (c∈ : c .fst ∈ᵗ α) (k : S)
-              → ⟨ (value c c∈ ∷ k ∷ c ∷ []) ⊨ GraphAt zero (suc (suc zero)) ⟩♯
+              → ⟨ (value c c∈ ∷ k ∷ c ∷ []) ⊨̃ GraphAt zero (suc (suc zero)) ⟩♯
 ```
 
 <!--en-->
@@ -1121,7 +1121,7 @@ The pair `entry c c∈`{.Agda} satisfies the formula `φ`{.Agda} at `c`{.Agda}. 
 <!--/-->
 
 ```agda
-        holds : (c : S) (c∈ : c .fst ∈ᵗ α) → ⟨ (entry c c∈ ∷ c ∷ []) ⊨ φ ⟩♯
+        holds : (c : S) (c∈ : c .fst ∈ᵗ α) → ⟨ (entry c c∈ ∷ c ∷ []) ⊨̃ φ ⟩♯
         holds c c∈ = PairGraph-in zero (suc zero) (entry c c∈ ∷ c ∷ []) φ qφ
           (value c c∈) (prʟ-fst c (value c c∈)) (below c c∈ (entry c c∈))
 ```
@@ -1136,7 +1136,7 @@ Conversely, the pair is the only one satisfying `φ`{.Agda} at `c`{.Agda}: any `
 
 ```agda
         only : (c : S) (c∈ : c .fst ∈ᵗ α) (k : S)
-             → ⟨ (k ∷ c ∷ []) ⊨ φ ⟩♯ → k ≡ entry c c∈
+             → ⟨ (k ∷ c ∷ []) ⊨̃ φ ⟩♯ → k ≡ entry c c∈
 ```
 
 <!--en-->
@@ -1215,7 +1215,7 @@ Existence and uniqueness together say that the graph is functional on the member
 
 ```agda
         fc : (c : S) → ⟨ c ∈ˢ A ⟩♯
-           → isContr (Σ[ k ∶ S ] ⟨ (k ∷ c ∷ []) ⊨ φ ⟩♯)
+           → isContr (Σ[ k ∶ S ] ⟨ (k ∷ c ∷ []) ⊨̃ φ ⟩♯)
         fc c c∈ = mereFunct φ c ∣ entry c c∈ , (holds c c∈ , only c c∈) ∣♯
 ```
 
@@ -1228,7 +1228,7 @@ Replacement, `hasReplacementL`{.Agda}, gives the unique constructible set whose 
 <!--/-->
 
 ```agda
-        rep : isContr (SetOf (λ z → ∃̃[ c ∶ S ] (c ∈ˢ A) ∧̃ ((z ∷ c ∷ []) ⊨ φ)))
+        rep : isContr (SetOf (λ z → ∃̃[ c ∶ S ] (c ∈ˢ A) ∧̃ ((z ∷ c ∷ []) ⊨̃ φ)))
         rep = hasReplacementL A φ fc
 ```
 
@@ -1270,7 +1270,7 @@ Given such a `c`{.Agda}, the set `z`{.Agda} equals `entry c c∈`{.Agda} by `onl
 <!--/-->
 
 ```agda
-          fromImage : (c : S) (c∈ : c .fst ∈ᵗ α) → ⟨ (z ∷ c ∷ []) ⊨ φ ⟩♯
+          fromImage : (c : S) (c∈ : c .fst ∈ᵗ α) → ⟨ (z ∷ c ∷ []) ⊨̃ φ ⟩♯
                     → ⟨ Recorded α (z .fst) ⟩♯
           fromImage c c∈ hp = ∣ c , (c∈ , ∣ value c c∈
             , ( cong (λ p → p .fst) (only c c∈ z hp) ∙ prʟ-fst c (value c c∈)
@@ -1331,8 +1331,8 @@ Then `φ`{.Agda} holds at `z`{.Agda} by transporting `holds`{.Agda} along this e
 <!--/-->
 
 ```agda
-            sat : ⟨ (z ∷ c ∷ []) ⊨ φ ⟩♯
-            sat = subst (λ t → ⟨ (t ∷ c ∷ []) ⊨ φ ⟩♯) (sym zEntry) (holds c c∈)
+            sat : ⟨ (z ∷ c ∷ []) ⊨̃ φ ⟩♯
+            sat = subst (λ t → ⟨ (t ∷ c ∷ []) ⊨̃ φ ⟩♯) (sym zEntry) (holds c c∈)
 ```
 
 <!--en-->
@@ -1444,7 +1444,7 @@ With a table at every ordinal, the converse of `graph-only`{.Agda} holds without
 ```agda
     module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
       graph-defines : IsOrd ((lookup b γ) .fst)
-                    → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯ → ⟨ γ ⊨ GraphAt w b ⟩♯
+                    → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯ → ⟨ γ ⊨̃ GraphAt w b ⟩♯
 ```
 
 <!--en-->
@@ -1711,7 +1711,7 @@ The carrier element `d`{.Agda} packages `δ`{.Agda} with its constructibility, w
   step-Lset : IsOrd ((lookup b γ) .fst)
             → Values (lookup f γ) ((lookup b γ) .fst)
             → LT.Entries (lookup f γ) ((lookup b γ) .fst)
-            → ⟨ γ ⊨ StepAt v b f ⟩♯ → (lookup v γ) .fst ≡ Lset ((lookup b γ) .fst)
+            → ⟨ γ ⊨̃ StepAt v b f ⟩♯ → (lookup v γ) .fst ≡ Lset ((lookup b γ) .fst)
 ```
 
 <!--en-->
@@ -1808,7 +1808,7 @@ The decomposition becomes a witness by `below`{.Agda}, using the canonical entri
              → Values (lookup f γ) ((lookup b γ) .fst)
              → LT.Entries (lookup f γ) ((lookup b γ) .fst)
              → (lookup v γ) .fst ≡ Lset ((lookup b γ) .fst)
-             → ⟨ γ ⊨ StepAt v b f ⟩♯
+             → ⟨ γ ⊨̃ StepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -2030,7 +2030,7 @@ module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  Lset-only : ⟨ γ ⊨ LsetGraphAt w b ⟩♯ → IsOrd ((lookup b γ) .fst)
+  Lset-only : ⟨ γ ⊨̃ LsetGraphAt w b ⟩♯ → IsOrd ((lookup b γ) .fst)
             → (lookup w γ) .fst ≡ Lset ((lookup b γ) .fst)
   Lset-only = LB.graph-only w b γ
 ```
@@ -2046,7 +2046,7 @@ module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
 ```agda
   Lset-defines : IsOrd ((lookup b γ) .fst)
                → (lookup w γ) .fst ≡ Lset ((lookup b γ) .fst)
-               → ⟨ γ ⊨ LsetGraphAt w b ⟩♯
+               → ⟨ γ ⊨̃ LsetGraphAt w b ⟩♯
   Lset-defines = LB.graph-defines w b γ
 ```
 

@@ -37,10 +37,10 @@ open import FOL.Syntax
         ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantBounding using ( BoundedTm; BoundedFo )
 open import FOL.Manipulation.Relativization using ( relativize; module Correct )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ∅ )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∅-ord; bound2 )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; Lset; Lset-trans; _⊨_; ⟦_⟧ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; Lset; Lset-trans; _⊨̃_; ⟦_⟧̃ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Separation {ℓ} Ω♯r using ( ConstBelow; liftFoTo; mkBoundedFo )
 open import L.ExistentialReflection {ℓ} ds Ω♯r
@@ -62,17 +62,17 @@ Reflection for an arbitrary formula `φ`{.Agda} finds a stage such that the quan
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} and the evaluation of terms `⟦ t ⟧ γ`{.Agda} inside the constructible universe are the shared ones that `L.Constructible`{.Agda} obtains from the absoluteness machinery.
+Satisfaction `γ ⊨̃ φ`{.Agda} and the evaluation of terms `⟦ t ⟧̃ γ`{.Agda} inside the constructible universe are the shared ones that `L.Constructible`{.Agda} obtains from the absoluteness machinery.
 <!--zh-->
-可构造宇宙内部的满足关系 `γ ⊨ φ`{.Agda} 与词项求值 `⟦ t ⟧ γ`{.Agda} 是 `L.Constructible`{.Agda} 从绝对性设施得到的共用关系与求值。
+可构造宇宙内部的满足关系 `γ ⊨̃ φ`{.Agda} 与词项求值 `⟦ t ⟧̃ γ`{.Agda} 是 `L.Constructible`{.Agda} 从绝对性设施得到的共用关系与求值。
 <!--ja-->
-構成可能宇宙の内部での充足関係 `γ ⊨ φ`{.Agda} と項の評価 `⟦ t ⟧ γ`{.Agda} は、`L.Constructible`{.Agda} が絶対性の仕組みから作る共有のものである。
+構成可能宇宙の内部での充足関係 `γ ⊨̃ φ`{.Agda} と項の評価 `⟦ t ⟧̃ γ`{.Agda} は、`L.Constructible`{.Agda} が絶対性の仕組みから作る共有のものである。
 <!--/-->
 
 <!--en-->
@@ -84,7 +84,7 @@ For an ordinal `β`{.Agda}, the module `Cor`{.Agda} instantiates the correctness
 <!--/-->
 
 ```agda
-module Cor (β : V♯) (oβ : IsOrd β) = Correct 𝒮ʟ id (LsetS β oβ)
+module Cor (β : V♯) (oβ : IsOrd β) = Correct 𝒮̃ʟ id (LsetS β oβ)
 ```
 
 <!--en-->
@@ -736,7 +736,7 @@ A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the tra
 
 ```agda
     tmInLayer : ∀ {m} (t : Term S m) (γ : Vec S m) → EnvBelow β γ
-              → BoundedTm (ConstBelow β) t → (⟦ t ⟧ γ) .fst ∈ᵗ Lset β
+              → BoundedTm (ConstBelow β) t → (⟦ t ⟧̃ γ) .fst ∈ᵗ Lset β
     tmInLayer (con c) γ _  h = h
     tmInLayer (var i) γ bγ _ = lookupInLayer i γ bγ
 ```
@@ -753,7 +753,7 @@ A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the tra
   reflectFo : ∀ {m} (χ : Formula S m)
             → ((N : ℕ) → ContainsSteps χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
             → BoundedFo (ConstBelow β) χ
-            → (γ : Vec S m) → EnvBelow β γ → (γ ⊨ χ) ≡ (γ ⊨ᴬ χ)
+            → (γ : Vec S m) → EnvBelow β γ → (γ ⊨̃ χ) ≡ (γ ⊨ᴬ χ)
 ```
 
 <!--en-->
@@ -769,7 +769,7 @@ A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the tra
     reflect∃ : ∀ {m} (χ : Formula S (suc m)) → ClosedFor β χ
              → ((N : ℕ) → ContainsSteps χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
              → BoundedFo (ConstBelow β) χ
-             → (γ : Vec S m) → EnvBelow β γ → (γ ⊨ (∃̇ χ)) ≡ (γ ⊨ᴬ (∃̇ χ))
+             → (γ : Vec S m) → EnvBelow β γ → (γ ⊨̃ (∃̇ χ)) ≡ (γ ⊨ᴬ (∃̇ χ))
 ```
 
 <!--en-->
@@ -794,7 +794,7 @@ For the forward direction, suppose that a witness exists in the constructible un
 <!--/-->
 
 ```agda
-      fwd : ⟨ γ ⊨ (∃̇ χ) ⟩♯ → ⟨ γ ⊨ᴬ (∃̇ χ) ⟩♯
+      fwd : ⟨ γ ⊨̃ (∃̇ χ) ⟩♯ → ⟨ γ ⊨ᴬ (∃̇ χ) ⟩♯
       fwd ex = map♯
         (λ t → t .fst , (t .snd .fst
              , subst ⟨_⟩♯ (reflectFo χ an bd (t .fst ∷ γ) (t .snd .fst , bγ)) (t .snd .snd)))
@@ -810,7 +810,7 @@ For the backward direction, a witness in `Lset β`{.Agda} for the restricted rea
 <!--/-->
 
 ```agda
-      bwd : ⟨ γ ⊨ᴬ (∃̇ χ) ⟩♯ → ⟨ γ ⊨ (∃̇ χ) ⟩♯
+      bwd : ⟨ γ ⊨ᴬ (∃̇ χ) ⟩♯ → ⟨ γ ⊨̃ (∃̇ χ) ⟩♯
       bwd = map♯
         (λ t → t .fst
              , subst ⟨_⟩♯ (sym (reflectFo χ an bd (t .fst ∷ γ) (t .snd .fst , bγ))) (t .snd .snd))
@@ -828,7 +828,7 @@ For the backward direction, a witness in `Lset β`{.Agda} for the restricted rea
     reflect∀ : ∀ {m} (χ : Formula S (suc m)) → ClosedFor β (¬̇ χ)
              → ((N : ℕ) → ContainsSteps χ (Gₙ N) (Gₙ-ord N) (Gₙ (suc N)))
              → BoundedFo (ConstBelow β) χ
-             → (γ : Vec S m) → EnvBelow β γ → (γ ⊨ (∀̇ χ)) ≡ (γ ⊨ᴬ (∀̇ χ))
+             → (γ : Vec S m) → EnvBelow β γ → (γ ⊨̃ (∀̇ χ)) ≡ (γ ⊨ᴬ (∀̇ χ))
 ```
 
 <!--en-->
@@ -853,7 +853,7 @@ For the forward direction, a universal statement holds in particular for the ele
 <!--/-->
 
 ```agda
-      fwd : ⟨ γ ⊨ (∀̇ χ) ⟩♯ → ⟨ γ ⊨ᴬ (∀̇ χ) ⟩♯
+      fwd : ⟨ γ ⊨̃ (∀̇ χ) ⟩♯ → ⟨ γ ⊨ᴬ (∀̇ χ) ⟩♯
       fwd h x x∈A = subst ⟨_⟩♯ (reflectFo χ an bd (x ∷ γ) (x∈A , bγ)) (h x)
 ```
 
@@ -866,7 +866,7 @@ For the backward direction, let the restricted statement hold and let `x`{.Agda}
 <!--/-->
 
 ```agda
-      bwd : ⟨ γ ⊨ᴬ (∀̇ χ) ⟩♯ → ⟨ γ ⊨ (∀̇ χ) ⟩♯
+      bwd : ⟨ γ ⊨ᴬ (∀̇ χ) ⟩♯ → ⟨ γ ⊨̃ (∀̇ χ) ⟩♯
       bwd H x = stable⊨ χ (x ∷ γ) λ nsat →
 ```
 
@@ -893,7 +893,7 @@ This is the contradiction. The restricted statement holds at `q`{.Agda} and, by 
 <!--/-->
 
 ```agda
-        collide : Σ[ q ∶ S ] ((q .fst ∈ᵗ Lset β) × ⟨ (q ∷ γ) ⊨ (¬̇ χ) ⟩♯) → ⟨ ⊥ {ℓ-zero} ⟩
+        collide : Σ[ q ∶ S ] ((q .fst ∈ᵗ Lset β) × ⟨ (q ∷ γ) ⊨̃ (¬̇ χ) ⟩♯) → ⟨ ⊥ {ℓ-zero} ⟩
         collide (q , (fq∈ , refute)) = lift (lower (refute (subst ⟨_⟩♯
           (sym (reflectFo χ an bd (q ∷ γ) (fq∈ , bγ))) (H q fq∈))))
 ```
@@ -1013,7 +1013,7 @@ The bounding term `t`{.Agda} has its value in `Lset β`{.Agda}, by `tmInLayer`{.
 <!--/-->
 
 ```agda
-    tInβ : (⟦ t ⟧ γ) .fst ∈ᵗ Lset β
+    tInβ : (⟦ t ⟧̃ γ) .fst ∈ᵗ Lset β
     tInβ = tmInLayer t γ bγ (bd .fst)
 ```
 
@@ -1026,7 +1026,7 @@ For the forward direction, every member `x`{.Agda} of that value is in `Lset β`
 <!--/-->
 
 ```agda
-    fwd : ⟨ γ ⊨ (∀̇∈ t χ) ⟩♯ → ⟨ γ ⊨ᴬ (∀̇∈ t χ) ⟩♯
+    fwd : ⟨ γ ⊨̃ (∀̇∈ t χ) ⟩♯ → ⟨ γ ⊨ᴬ (∀̇∈ t χ) ⟩♯
     fwd h x x∈t = subst ⟨_⟩♯
       (reflectFo χ an (bd .snd) (x ∷ γ) (transβ x∈t tInβ , bγ)) (h x x∈t)
 ```
@@ -1040,7 +1040,7 @@ The backward direction is the same with the equality reversed.
 <!--/-->
 
 ```agda
-    bwd : ⟨ γ ⊨ᴬ (∀̇∈ t χ) ⟩♯ → ⟨ γ ⊨ (∀̇∈ t χ) ⟩♯
+    bwd : ⟨ γ ⊨ᴬ (∀̇∈ t χ) ⟩♯ → ⟨ γ ⊨̃ (∀̇∈ t χ) ⟩♯
     bwd h x x∈t = subst ⟨_⟩♯
       (sym (reflectFo χ an (bd .snd) (x ∷ γ) (transβ x∈t tInβ , bγ))) (h x x∈t)
 ```
@@ -1067,7 +1067,7 @@ As before, the value of the bounding term lies in `Lset β`{.Agda}.
 <!--/-->
 
 ```agda
-    tInβ : (⟦ t ⟧ γ) .fst ∈ᵗ Lset β
+    tInβ : (⟦ t ⟧̃ γ) .fst ∈ᵗ Lset β
     tInβ = tmInLayer t γ bγ (bd .fst)
 ```
 
@@ -1080,7 +1080,7 @@ A witness `u`{.Agda} in the bound is in `Lset β`{.Agda} by `transβ`{.Agda}, an
 <!--/-->
 
 ```agda
-    fwd : ⟨ γ ⊨ (∃̇∈ t χ) ⟩♯ → ⟨ γ ⊨ᴬ (∃̇∈ t χ) ⟩♯
+    fwd : ⟨ γ ⊨̃ (∃̇∈ t χ) ⟩♯ → ⟨ γ ⊨ᴬ (∃̇∈ t χ) ⟩♯
     fwd = map♯ (λ u → u .fst , (u .snd .fst , subst ⟨_⟩♯
       (reflectFo χ an (bd .snd) (u .fst ∷ γ) (transβ (u .snd .fst) tInβ , bγ)) (u .snd .snd)))
 ```
@@ -1094,7 +1094,7 @@ The backward direction is the same with the equality reversed.
 <!--/-->
 
 ```agda
-    bwd : ⟨ γ ⊨ᴬ (∃̇∈ t χ) ⟩♯ → ⟨ γ ⊨ (∃̇∈ t χ) ⟩♯
+    bwd : ⟨ γ ⊨ᴬ (∃̇∈ t χ) ⟩♯ → ⟨ γ ⊨̃ (∃̇∈ t χ) ⟩♯
     bwd = map♯ (λ u → u .fst , (u .snd .fst , subst ⟨_⟩♯
       (sym (reflectFo χ an (bd .snd) (u .fst ∷ γ) (transβ (u .snd .fst) tInβ , bγ))) (u .snd .snd)))
 ```
@@ -1109,7 +1109,7 @@ The backward direction is the same with the equality reversed.
 
 ```agda
   reflectRel : (γ : Vec S n) → EnvBelow β γ
-             → (γ ⊨ φ₀) ≡ (γ ⊨ relativize (LsetS β oβ) φ₀)
+             → (γ ⊨̃ φ₀) ≡ (γ ⊨̃ relativize (LsetS β oβ) φ₀)
   reflectRel γ bγ =
     reflectFo φ₀ containsStepsAt (liftFoTo κ∈β φ₀ bdd) γ bγ
     ∙ sym (relativize-correct φ₀ γ)
@@ -1155,7 +1155,7 @@ The first component places `β`{.Agda} above `δ`{.Agda}, so the reflecting ordi
 
 ```agda
                  × ((γ : Vec S n) → EnvBelow β γ
-                    → (γ ⊨ φ) ≡ (γ ⊨ relativize (LsetS β oβ) φ)))
+                    → (γ ⊨̃ φ) ≡ (γ ⊨̃ relativize (LsetS β oβ) φ)))
 ```
 
 <!--en-->

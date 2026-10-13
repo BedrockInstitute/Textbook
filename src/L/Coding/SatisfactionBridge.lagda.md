@@ -38,11 +38,11 @@ open import FOL.Syntax
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo; mapFo-comp )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL-trans; _⊨̃_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; cons; lookup-spec )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( consAtL; consAtL-adequate )
@@ -60,34 +60,34 @@ open import L.Coding.Satisfaction {ℓ} ds Ω♯r
 
 For a constructible set `B`{.Agda}, the set `Sat B φ`{.Agda} collects the coded environments that satisfy `φ`{.Agda}, but its membership condition `cond B φ`{.Agda} is itself a formula about codes. It is assembled from `tmIs`{.Agda}, `consAtL`{.Agda} and the sets `Sat B`{.Agda} of the subformulas, and it never mentions the structure that `φ`{.Agda} is supposed to describe. On the semantic side that structure is the set of members of `B`{.Agda}, with membership and equality inherited from the hierarchy, and an assignment satisfies `φ`{.Agda} in the ordinary way. The bridge shows that the two descriptions agree.
 
-Both descriptions are truth values, that is, null propositions, so agreement is an equation between truth values, and by `Ω♯⁺≡`{.Agda} it suffices to prove an implication in each direction. The elements of the carrier `S`{.Agda} of the constructible universe `𝒮ʟ`{.Agda} are sets together with a proof of constructibility. We write `x ∈ˢ y`{.Agda} for their membership as a truth value and `x ∈ᵗ y`{.Agda} for membership in the hierarchy. The connectives on truth values, `_∧̃_`{.Agda}, `_∨̃_`{.Agda} and `_⇒̃_`{.Agda}, come from `Connectives`{.Agda}.
+Both descriptions are truth values, that is, null propositions, so agreement is an equation between truth values, and by `Ω♯⁺≡`{.Agda} it suffices to prove an implication in each direction. The elements of the carrier `S`{.Agda} of the constructible universe `𝒮̃ʟ`{.Agda} are sets together with a proof of constructibility. We write `x ∈ˢ y`{.Agda} for their membership as a truth value and `x ∈ᵗ y`{.Agda} for membership in the hierarchy. The connectives on truth values, `_∧̃_`{.Agda}, `_∨̃_`{.Agda} and `_⇒̃_`{.Agda}, come from `Connectives`{.Agda}.
 <!--zh-->
 ## 同一条真值条件的两种描述
 
 对可构造集合 `B`{.Agda}，集合 `Sat B φ`{.Agda} 收集满足 `φ`{.Agda} 的被编码环境，但它的成员关系条件 `cond B φ`{.Agda} 本身是一条关于码的公式。这条公式由 `tmIs`{.Agda}、`consAtL`{.Agda} 以及各子公式的集合 `Sat B`{.Agda} 拼成，从不提及 `φ`{.Agda} 本应描述的那个结构。语义一侧的结构是 `B`{.Agda} 的成员所成之集，成员关系与相等继承自累积层级，赋值按通常方式满足 `φ`{.Agda}。本章的桥梁证明这两种描述一致。
 
-两种描述都是真值，即零化命题，所以一致就是真值之间的等式，由 `Ω♯⁺≡`{.Agda} 只需在两个方向上各证一个蕴涵。可构造宇宙 `𝒮ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是带有可构造性证明的集合。我们用 `x ∈ˢ y`{.Agda} 表示它们作为真值的成员关系，用 `x ∈ᵗ y`{.Agda} 表示累积层级中的成员关系。真值上的联结词 `_∧̃_`{.Agda}、`_∨̃_`{.Agda} 与 `_⇒̃_`{.Agda} 取自 `Connectives`{.Agda}。
+两种描述都是真值，即零化命题，所以一致就是真值之间的等式，由 `Ω♯⁺≡`{.Agda} 只需在两个方向上各证一个蕴涵。可构造宇宙 `𝒮̃ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是带有可构造性证明的集合。我们用 `x ∈ˢ y`{.Agda} 表示它们作为真值的成员关系，用 `x ∈ᵗ y`{.Agda} 表示累积层级中的成员关系。真值上的联结词 `_∧̃_`{.Agda}、`_∨̃_`{.Agda} 与 `_⇒̃_`{.Agda} 取自 `Connectives`{.Agda}。
 <!--ja-->
 ## 一つの真理条件の二つの記述
 
 構成可能集合 `B`{.Agda} に対し、集合 `Sat B φ`{.Agda} は `φ`{.Agda} を充足する符号化された環境を集めるが、その帰属条件 `cond B φ`{.Agda} はそれ自体が符号についての論理式である。それは `tmIs`{.Agda}、`consAtL`{.Agda} と各部分式の集合 `Sat B`{.Agda} から組み立てられ、`φ`{.Agda} が記述するはずの構造には一切触れない。意味の側の構造は `B`{.Agda} の要素からなる集合であり、帰属関係と等号は階層から引き継がれ、割当てが通常の仕方で `φ`{.Agda} を充足する。この橋は二つの記述が一致することを示す。
 
-どちらの記述も真理値、すなわち零化命題なので、一致とは真理値の間の等式であり、`Ω♯⁺≡`{.Agda} によって各向きの含意を示せば足りる。構成可能宇宙 `𝒮ʟ`{.Agda} の台 `S`{.Agda} の要素は、構成可能性の証明を伴う集合である。それらの真理値としての帰属関係を `x ∈ˢ y`{.Agda} と書き、階層での帰属関係を `x ∈ᵗ y`{.Agda} と書く。真理値の上の結合子 `_∧̃_`{.Agda}、`_∨̃_`{.Agda}、`_⇒̃_`{.Agda} は `Connectives`{.Agda} による。
+どちらの記述も真理値、すなわち零化命題なので、一致とは真理値の間の等式であり、`Ω♯⁺≡`{.Agda} によって各向きの含意を示せば足りる。構成可能宇宙 `𝒮̃ʟ`{.Agda} の台 `S`{.Agda} の要素は、構成可能性の証明を伴う集合である。それらの真理値としての帰属関係を `x ∈ˢ y`{.Agda} と書き、階層での帰属関係を `x ∈ᵗ y`{.Agda} と書く。真理値の上の結合子 `_∧̃_`{.Agda}、`_∨̃_`{.Agda}、`_⇒̃_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.Prelude using ( funExt⁻ )
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-The formulas `cond B φ`{.Agda} are read by `_⊨_`{.Agda}, satisfaction in the constructible universe, where the quantifiers range over all constructible sets. It is the generic semantics instantiated at the transitive class of constructible sets, the shared instance of `L.Constructible`{.Agda}.
+The formulas `cond B φ`{.Agda} are read by `_⊨̃_`{.Agda}, satisfaction in the constructible universe, where the quantifiers range over all constructible sets. It is the generic semantics instantiated at the transitive class of constructible sets, the shared instance of `L.Constructible`{.Agda}.
 <!--zh-->
-公式 `cond B φ`{.Agda} 由 `_⊨_`{.Agda} 读出，它是可构造宇宙中的满足关系，其量词取遍所有可构造集合。它是在可构造集合的传递类上实例化的泛型语义，即 `L.Constructible`{.Agda} 的共用实例。
+公式 `cond B φ`{.Agda} 由 `_⊨̃_`{.Agda} 读出，它是可构造宇宙中的满足关系，其量词取遍所有可构造集合。它是在可构造集合的传递类上实例化的泛型语义，即 `L.Constructible`{.Agda} 的共用实例。
 <!--ja-->
-論理式 `cond B φ`{.Agda} は `_⊨_`{.Agda} で読まれる。これは構成可能宇宙での充足関係であり、量化子はすべての構成可能集合を走る。これは構成可能集合の推移的クラスで具体化した汎用の意味論であり、`L.Constructible`{.Agda} の共有の実例である。
+論理式 `cond B φ`{.Agda} は `_⊨̃_`{.Agda} で読まれる。これは構成可能宇宙での充足関係であり、量化子はすべての構成可能集合を走る。これは構成可能集合の推移的クラスで具体化した汎用の意味論であり、`L.Constructible`{.Agda} の共有の実例である。
 <!--/-->
 
 <!--en-->
@@ -322,7 +322,7 @@ The membership equation `Sat-mem`{.Agda} says that membership in `Sat B φ`{.Agd
 ```agda
   Sat-cond : ∀ {n} (φ : Formula S n) (δ : Vec DB.SM n) (z : S)
            → z .fst ≡ graph δ
-           → (z ∈ˢ Sat B φ) ≡ ((z ∷ []) ⊨ cond B φ)
+           → (z ∈ˢ Sat B φ) ≡ ((z ∷ []) ⊨̃ cond B φ)
   Sat-cond φ δ z q =
     Sat-mem B φ z ∙ Ω♯⁺≡ (λ p → p .snd) (λ h → graph-envSet δ z q , h)
 ```
@@ -350,7 +350,7 @@ The recursive condition does not evaluate terms or extend assignments directly. 
 ```agda
   tmIs-out : ∀ {n k} (t : Term DB.SM n) (δ : Vec DB.SM n) (γ : Vec S k) (vi ei : Fin k)
            → (lookup ei γ) .fst ≡ graph δ
-           → ⟨ γ ⊨ tmIs (mapTm intoL t) vi ei ⟩♯
+           → ⟨ γ ⊨̃ tmIs (mapTm intoL t) vi ei ⟩♯
            → (lookup vi γ) .fst ≡ (⟦ t ⟧ᴮ δ) .fst
 ```
 
@@ -382,7 +382,7 @@ The recursive condition does not evaluate terms or extend assignments directly. 
   tmIs-in : ∀ {n k} (t : Term DB.SM n) (δ : Vec DB.SM n) (γ : Vec S k) (vi ei : Fin k)
           → (lookup ei γ) .fst ≡ graph δ
           → (lookup vi γ) .fst ≡ (⟦ t ⟧ᴮ δ) .fst
-          → ⟨ γ ⊨ tmIs (mapTm intoL t) vi ei ⟩♯
+          → ⟨ γ ⊨̃ tmIs (mapTm intoL t) vi ei ⟩♯
 ```
 
 <!--en-->
@@ -412,7 +412,7 @@ The recursive condition does not evaluate terms or extend assignments directly. 
   consAtL-out : ∀ {n k} (δ : Vec DB.SM n) (x : DB.SM) (γ : Vec S k) (ei mi di : Fin k)
               → (lookup di γ) .fst ≡ graph δ
               → (lookup mi γ) .fst ≡ x .fst
-              → ⟨ γ ⊨ consAtL ei mi di ⟩♯
+              → ⟨ γ ⊨̃ consAtL ei mi di ⟩♯
               → (lookup ei γ) .fst ≡ graph (x ∷ δ)
 ```
 
@@ -443,7 +443,7 @@ The recursive condition does not evaluate terms or extend assignments directly. 
              → (lookup di γ) .fst ≡ graph δ
              → (lookup mi γ) .fst ≡ x .fst
              → (lookup ei γ) .fst ≡ graph (x ∷ δ)
-             → ⟨ γ ⊨ consAtL ei mi di ⟩♯
+             → ⟨ γ ⊨̃ consAtL ei mi di ⟩♯
 ```
 
 <!--en-->
@@ -581,7 +581,7 @@ The atomic formulas need the term readings, because their recursive conditions q
 <!--/-->
 
 ```agda
-    fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (t ∈̇ u)) ⟩♯ → T .fst ∈ᵗ U .fst
+    fwd : ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (t ∈̇ u)) ⟩♯ → T .fst ∈ᵗ U .fst
     fwd h = recΩ (T .fst ∈ U .fst)
       (λ { (v , (w , (ht , (hu , r)))) → subst2 (λ p s → p ∈ᵗ s)
 ```
@@ -621,7 +621,7 @@ The backward map `bwd`{.Agda} goes from a membership between the two evaluations
 <!--/-->
 
 ```agda
-    bwd : T .fst ∈ᵗ U .fst → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (t ∈̇ u)) ⟩♯
+    bwd : T .fst ∈ᵗ U .fst → ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (t ∈̇ u)) ⟩♯
 ```
 
 <!--en-->
@@ -665,7 +665,7 @@ The forward map `fwd`{.Agda} goes from the recursive condition to a path between
 <!--/-->
 
 ```agda
-    fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (t ≐ u)) ⟩♯ → T .fst ≡ U .fst
+    fwd : ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (t ≐ u)) ⟩♯ → T .fst ≡ U .fst
 ```
 
 <!--en-->
@@ -716,7 +716,7 @@ The backward map `bwd`{.Agda} goes from such a path to the recursive condition.
 <!--/-->
 
 ```agda
-    bwd : T .fst ≡ U .fst → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (t ≐ u)) ⟩♯
+    bwd : T .fst ≡ U .fst → ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (t ≐ u)) ⟩♯
 ```
 
 <!--en-->
@@ -764,7 +764,7 @@ The forward map `fwd`{.Agda} goes from the recursive condition to inner satisfac
 <!--/-->
 
 ```agda
-    fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∃̇ a)) ⟩♯ → ⟨ δ ⊨ᴮ (∃̇ a) ⟩♯
+    fwd : ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (∃̇ a)) ⟩♯ → ⟨ δ ⊨ᴮ (∃̇ a) ⟩♯
 ```
 
 <!--en-->
@@ -792,7 +792,7 @@ Backward direction. The semantic witness is available only inside the inner exis
 <!--/-->
 
 ```agda
-    bwd : ⟨ δ ⊨ᴮ (∃̇ a) ⟩♯ → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∃̇ a)) ⟩♯
+    bwd : ⟨ δ ⊨ᴮ (∃̇ a) ⟩♯ → ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (∃̇ a)) ⟩♯
     bwd h = cond∃-in B (mapFo intoL a) z (map♯
       (λ { (x , ha) → intoL x , (x .snd , (envFor (x ∷ δ)
 ```
@@ -847,7 +847,7 @@ The induction hypothesis is read backwards to turn inner satisfaction into membe
 <!--/-->
 
 ```agda
-    fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∀̇ a)) ⟩♯ → ⟨ δ ⊨ᴮ (∀̇ a) ⟩♯
+    fwd : ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (∀̇ a)) ⟩♯ → ⟨ δ ⊨ᴮ (∀̇ a) ⟩♯
     fwd h x = subst ⟨_⟩♯ (ia (x ∷ δ) (envFor (x ∷ δ)) (envFor-graph (x ∷ δ)))
       (cond∀-out B (mapFo intoL a) z h (intoL x) (envFor (x ∷ δ)) (x .snd)
         (consAtL-in δ x (envFor (x ∷ δ) ∷ intoL x ∷ z ∷ [])
@@ -863,7 +863,7 @@ Backward direction. Given the inner universal statement `k`{.Agda} and an arbitr
 <!--/-->
 
 ```agda
-    bwd : ⟨ δ ⊨ᴮ (∀̇ a) ⟩♯ → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∀̇ a)) ⟩♯
+    bwd : ⟨ δ ⊨ᴮ (∀̇ a) ⟩♯ → ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (∀̇ a)) ⟩♯
     bwd k = cond∀-in B (mapFo intoL a) z
       (λ x e x∈B hc → subst ⟨_⟩♯
 ```
@@ -919,7 +919,7 @@ The inner satisfaction is the value of `k`{.Agda} at the inner element.
 <!--/-->
 
 ```agda
-    fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∃̇∈ t a)) ⟩♯ → ⟨ δ ⊨ᴮ (∃̇∈ t a) ⟩♯
+    fwd : ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (∃̇∈ t a)) ⟩♯ → ⟨ δ ⊨ᴮ (∃̇∈ t a) ⟩♯
     fwd h = bind♯ (cond∃∈-out B (mapTm intoL t) (mapFo intoL a) z h)
       (λ { (w , (hw , hb)) → map♯
 ```
@@ -962,7 +962,7 @@ Backward direction. The inner existential is mapped over by `map♯`{.Agda}. Its
 <!--/-->
 
 ```agda
-    bwd : ⟨ δ ⊨ᴮ (∃̇∈ t a) ⟩♯ → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∃̇∈ t a)) ⟩♯
+    bwd : ⟨ δ ⊨ᴮ (∃̇∈ t a) ⟩♯ → ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (∃̇∈ t a)) ⟩♯
     bwd h = cond∃∈-in B (mapTm intoL t) (mapFo intoL a) z (map♯
       (λ { (x , (hx , ha)) → intoL T
          , ( tmIs-in t δ (intoL T ∷ z ∷ []) zero (suc zero) q refl
@@ -1033,7 +1033,7 @@ The backward induction hypothesis turns the inner satisfaction `ha`{.Agda} into 
 <!--/-->
 
 ```agda
-    fwd : ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∀̇∈ t a)) ⟩♯ → ⟨ δ ⊨ᴮ (∀̇∈ t a) ⟩♯
+    fwd : ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (∀̇∈ t a)) ⟩♯ → ⟨ δ ⊨ᴮ (∀̇∈ t a) ⟩♯
     fwd h x hx = subst ⟨_⟩♯ (ia (x ∷ δ) (envFor (x ∷ δ)) (envFor-graph (x ∷ δ)))
 ```
 
@@ -1073,7 +1073,7 @@ Backward direction. Let `w`{.Agda} be a set read as the value of `t`{.Agda}, and
 <!--/-->
 
 ```agda
-    bwd : ⟨ δ ⊨ᴮ (∀̇∈ t a) ⟩♯ → ⟨ (z ∷ []) ⊨ cond B (mapFo intoL (∀̇∈ t a)) ⟩♯
+    bwd : ⟨ δ ⊨ᴮ (∀̇∈ t a) ⟩♯ → ⟨ (z ∷ []) ⊨̃ cond B (mapFo intoL (∀̇∈ t a)) ⟩♯
     bwd k = cond∀∈-in B (mapTm intoL t) (mapFo intoL a) z
       (λ w hw x e x∈B x∈w hc → subst ⟨_⟩♯
 ```

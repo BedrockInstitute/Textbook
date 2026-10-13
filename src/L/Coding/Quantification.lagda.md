@@ -33,10 +33,10 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; _∧̇_; _∨̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy  using ( Δ₀; δ-∧; δ-⇒; δ-∀∈; δ-∃∈ )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; ⁅_⁆s; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL-trans; _⊨̃_ )
 open import L.Absoluteness {ℓ} Ω♯r using ( Δ₀-liftFo )
 open import L.Coding.PairFormulas {ℓ} Ω♯r using ( Δ₀-prAt; ∈pair-introL; ∈pair-introR )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; container )
@@ -47,21 +47,21 @@ open import L.Coding.Expressions {ℓ} Ω♯r using
 <!--en-->
 ## Elements of the model and satisfaction
 
-A coded formula is evaluated in `L` at an [environment]{.term-ref #variable-environment}, a vector `γ`{.Agda} of constructible sets with one entry for each free variable. A free variable is given by a position in `Fin m`{.Agda}, a [variable position]{.term-ref #variable-position} that we also call a slot, and `lookup`{.Agda} reads the entry at a position. The satisfaction `γ ⊨ φ`{.Agda} of a formula is a null proposition, and `⟨_⟩♯`{.Agda} takes its underlying type. A constructible set is a pair whose first component is a set of the hierarchy `V♯`{.Agda}; the carrier of such pairs is `S`{.Agda}, and `_∈ᵗ_`{.Agda} is membership between sets of the hierarchy.
+A coded formula is evaluated in `L` at an [environment]{.term-ref #variable-environment}, a vector `γ`{.Agda} of constructible sets with one entry for each free variable. A free variable is given by a position in `Fin m`{.Agda}, a [variable position]{.term-ref #variable-position} that we also call a slot, and `lookup`{.Agda} reads the entry at a position. The satisfaction `γ ⊨̃ φ`{.Agda} of a formula is a null proposition, and `⟨_⟩♯`{.Agda} takes its underlying type. A constructible set is a pair whose first component is a set of the hierarchy `V♯`{.Agda}; the carrier of such pairs is `S`{.Agda}, and `_∈ᵗ_`{.Agda} is membership between sets of the hierarchy.
 <!--zh-->
 ## 模型的元素与满足关系
 
-码化公式在 `L` 中于[环境]{.term-ref #variable-environment}处求值，环境是由可构造集合组成的向量 `γ`{.Agda}，每个自由变元对应一项。自由变元由 `Fin m`{.Agda} 中的位置给出，这是一个[变元位置]{.term-ref #variable-position}，我们也称之为槽位，而 `lookup`{.Agda} 读取某个位置上的项。公式的满足关系 `γ ⊨ φ`{.Agda} 是零化命题，`⟨_⟩♯`{.Agda} 取它的底层类型。可构造集合是第一分量为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中集合的序对；这类序对的载体是 `S`{.Agda}，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的成员关系。
+码化公式在 `L` 中于[环境]{.term-ref #variable-environment}处求值，环境是由可构造集合组成的向量 `γ`{.Agda}，每个自由变元对应一项。自由变元由 `Fin m`{.Agda} 中的位置给出，这是一个[变元位置]{.term-ref #variable-position}，我们也称之为槽位，而 `lookup`{.Agda} 读取某个位置上的项。公式的满足关系 `γ ⊨̃ φ`{.Agda} 是零化命题，`⟨_⟩♯`{.Agda} 取它的底层类型。可构造集合是第一分量为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中集合的序对；这类序对的载体是 `S`{.Agda}，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的成员关系。
 <!--ja-->
 ## モデルの要素と充足関係
 
-符号化された論理式は `L` の中で[環境]{.term-ref #variable-environment}において評価される。環境は構成可能集合のベクトル `γ`{.Agda} であり、自由変数ごとに一つの項目をもつ。自由変数は `Fin m`{.Agda} の位置で与えられ、これは[変数位置]{.term-ref #variable-position}であって、スロットとも呼ぶ。`lookup`{.Agda} はある位置の項目を読む。論理式の充足関係 `γ ⊨ φ`{.Agda} は零化命題であり、`⟨_⟩♯`{.Agda} がその基礎型をとる。構成可能集合は、第一成分が階層 `V♯`{.Agda} の集合である対であり、そのような対の台が `S`{.Agda} である。`_∈ᵗ_`{.Agda} は階層の集合の間の帰属関係である。
+符号化された論理式は `L` の中で[環境]{.term-ref #variable-environment}において評価される。環境は構成可能集合のベクトル `γ`{.Agda} であり、自由変数ごとに一つの項目をもつ。自由変数は `Fin m`{.Agda} の位置で与えられ、これは[変数位置]{.term-ref #variable-position}であって、スロットとも呼ぶ。`lookup`{.Agda} はある位置の項目を読む。論理式の充足関係 `γ ⊨̃ φ`{.Agda} は零化命題であり、`⟨_⟩♯`{.Agda} がその基礎型をとる。構成可能集合は、第一成分が階層 `V♯`{.Agda} の集合である対であり、そのような対の台が `S`{.Agda} である。`_∈ᵗ_`{.Agda} は階層の集合の間の帰属関係である。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->
@@ -85,7 +85,7 @@ The atom `prAtL q u v`{.Agda} says that the set at position `q`{.Agda} is the or
 <!--/-->
 
 ```agda
-pr-out : ∀ {m} (q u v : Fin m) (γ : Vec S m) → ⟨ γ ⊨ prAtL q u v ⟩♯
+pr-out : ∀ {m} (q u v : Fin m) (γ : Vec S m) → ⟨ γ ⊨̃ prAtL q u v ⟩♯
        → (lookup q γ) .fst ≡ pr ((lookup u γ) .fst) ((lookup v γ) .fst)
 ```
 
@@ -112,7 +112,7 @@ pr-out q u v γ h = subst ⟨_⟩♯ (prAtL-adequate q u v γ) h
 ```agda
 pr-in : ∀ {m} (q u v : Fin m) (γ : Vec S m)
       → (lookup q γ) .fst ≡ pr ((lookup u γ) .fst) ((lookup v γ) .fst)
-      → ⟨ γ ⊨ prAtL q u v ⟩♯
+      → ⟨ γ ⊨̃ prAtL q u v ⟩♯
 pr-in q u v γ e = subst ⟨_⟩♯ (sym (prAtL-adequate q u v γ)) e
 ```
 
@@ -373,7 +373,7 @@ module _ {m : ℕ} (γ : Vec S m) where
 
 ```agda
   bigOr-in : (n : ℕ) (φ : Fin (suc n) → Formula S m) (k : Fin (suc n))
-           → ⟨ γ ⊨ φ k ⟩♯ → ⟨ γ ⊨ bigOr n φ ⟩♯
+           → ⟨ γ ⊨̃ φ k ⟩♯ → ⟨ γ ⊨̃ bigOr n φ ⟩♯
 ```
 
 <!--en-->
@@ -399,8 +399,8 @@ module _ {m : ℕ} (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  bigOr-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨ bigOr n φ ⟩♯
-            → ∥ Σ[ k ∶ Fin (suc n) ] ⟨ γ ⊨ φ k ⟩♯ ∥♯[ ℓ ]
+  bigOr-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨̃ bigOr n φ ⟩♯
+            → ∥ Σ[ k ∶ Fin (suc n) ] ⟨ γ ⊨̃ φ k ⟩♯ ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -428,7 +428,7 @@ module _ {m : ℕ} (γ : Vec S m) where
 
 ```agda
   bigAnd-in : (n : ℕ) (φ : Fin (suc n) → Formula S m)
-            → ((k : Fin (suc n)) → ⟨ γ ⊨ φ k ⟩♯) → ⟨ γ ⊨ bigAnd n φ ⟩♯
+            → ((k : Fin (suc n)) → ⟨ γ ⊨̃ φ k ⟩♯) → ⟨ γ ⊨̃ bigAnd n φ ⟩♯
   bigAnd-in 0 φ h = h zero
   bigAnd-in (suc n) φ h = h zero , bigAnd-in n (λ j → φ (suc j)) (λ k → h (suc k))
 ```
@@ -442,8 +442,8 @@ module _ {m : ℕ} (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  bigAnd-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨ bigAnd n φ ⟩♯
-             → (k : Fin (suc n)) → ⟨ γ ⊨ φ k ⟩♯
+  bigAnd-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨̃ bigAnd n φ ⟩♯
+             → (k : Fin (suc n)) → ⟨ γ ⊨̃ φ k ⟩♯
   bigAnd-out 0 φ h zero = h
   bigAnd-out (suc n) φ h zero = h .fst
   bigAnd-out (suc n) φ h (suc k) = bigAnd-out n (λ j → φ (suc j)) (h .snd) k
@@ -492,7 +492,7 @@ The successor atom `sucAtL i j`{.Agda} has the same kind of reading: the set at 
 <!--/-->
 
 ```agda
-suc-out : ∀ {m} (i j : Fin m) (γ : Vec S m) → ⟨ γ ⊨ sucAtL i j ⟩♯
+suc-out : ∀ {m} (i j : Fin m) (γ : Vec S m) → ⟨ γ ⊨̃ sucAtL i j ⟩♯
         → (lookup j γ) .fst ≡ sucV ((lookup i γ) .fst)
 suc-out i j γ h = subst ⟨_⟩♯ (sucAtL-adequate i j γ) h
 ```
@@ -507,7 +507,7 @@ suc-out i j γ h = subst ⟨_⟩♯ (sucAtL-adequate i j γ) h
 
 ```agda
 suc-in : ∀ {m} (i j : Fin m) (γ : Vec S m)
-       → (lookup j γ) .fst ≡ sucV ((lookup i γ) .fst) → ⟨ γ ⊨ sucAtL i j ⟩♯
+       → (lookup j γ) .fst ≡ sucV ((lookup i γ) .fst) → ⟨ γ ⊨̃ sucAtL i j ⟩♯
 suc-in i j γ e = subst ⟨_⟩♯ (sym (sucAtL-adequate i j γ)) e
 ```
 
@@ -666,8 +666,8 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  sndEx-out : ⟨ γ ⊨ sndEx x u body ⟩♯
-            → ∥ Σ[ v ∶ S ] Σ[ s ∶ S ] ((X ≡ pr U (v .fst)) × ⟨ (v ∷ s ∷ γ) ⊨ body ⟩♯) ∥♯[ ℓ ]
+  sndEx-out : ⟨ γ ⊨̃ sndEx x u body ⟩♯
+            → ∥ Σ[ v ∶ S ] Σ[ s ∶ S ] ((X ≡ pr U (v .fst)) × ⟨ (v ∷ s ∷ γ) ⊨̃ body ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -696,7 +696,7 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 
 ```agda
   sndEx-in : (v s : S) → s .fst ∈ᵗ X → v .fst ∈ᵗ s .fst → X ≡ pr U (v .fst)
-           → ⟨ (v ∷ s ∷ γ) ⊨ body ⟩♯ → ⟨ γ ⊨ sndEx x u body ⟩♯
+           → ⟨ (v ∷ s ∷ γ) ⊨̃ body ⟩♯ → ⟨ γ ⊨̃ sndEx x u body ⟩♯
   sndEx-in v s s∈ v∈ e hb = ∣ s , (s∈ , ∣ v , (v∈ , (pr-in (sh 2 x) (sh 2 u) i0 (v ∷ s ∷ γ) e , hb)) ∣♯) ∣♯
 ```
 
@@ -709,9 +709,9 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  sndAll-out : ⟨ γ ⊨ sndAll x u body ⟩♯
+  sndAll-out : ⟨ γ ⊨̃ sndAll x u body ⟩♯
              → (v s : S) → s .fst ∈ᵗ X → v .fst ∈ᵗ s .fst → X ≡ pr U (v .fst)
-             → ⟨ (v ∷ s ∷ γ) ⊨ body ⟩♯
+             → ⟨ (v ∷ s ∷ γ) ⊨̃ body ⟩♯
   sndAll-out h v s s∈ v∈ e = h s s∈ v v∈ (pr-in (sh 2 x) (sh 2 u) i0 (v ∷ s ∷ γ) e)
 ```
 
@@ -725,8 +725,8 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 
 ```agda
   sndAll-in : ((v s : S) → s .fst ∈ᵗ X → v .fst ∈ᵗ s .fst → X ≡ pr U (v .fst)
-               → ⟨ (v ∷ s ∷ γ) ⊨ body ⟩♯)
-            → ⟨ γ ⊨ sndAll x u body ⟩♯
+               → ⟨ (v ∷ s ∷ γ) ⊨̃ body ⟩♯)
+            → ⟨ γ ⊨̃ sndAll x u body ⟩♯
   sndAll-in k s s∈ v v∈ e = k v s s∈ v∈ (pr-out (sh 2 x) (sh 2 u) i0 (v ∷ s ∷ γ) e)
 ```
 
@@ -769,9 +769,9 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  bothEx-out : ⟨ γ ⊨ bothEx x body ⟩♯
+  bothEx-out : ⟨ γ ⊨̃ bothEx x body ⟩♯
              → ∥ Σ[ u ∶ S ] Σ[ v ∶ S ] Σ[ s ∶ S ]
-                 ((X ≡ pr (u .fst) (v .fst)) × ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩♯) ∥♯[ ℓ ]
+                 ((X ≡ pr (u .fst) (v .fst)) × ⟨ (v ∷ u ∷ s ∷ γ) ⊨̃ body ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -800,7 +800,7 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 
 ```agda
   bothEx-in : (u v s : S) → s .fst ∈ᵗ X → u .fst ∈ᵗ s .fst → v .fst ∈ᵗ s .fst
-            → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩♯ → ⟨ γ ⊨ bothEx x body ⟩♯
+            → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨̃ body ⟩♯ → ⟨ γ ⊨̃ bothEx x body ⟩♯
   bothEx-in u v s s∈ u∈ v∈ e hb =
     ∣ s , (s∈ , ∣ u , (u∈ , ∣ v , (v∈ , (pr-in (sh 3 x) i1 i0 (v ∷ u ∷ s ∷ γ) e , hb)) ∣♯) ∣♯) ∣♯
 ```
@@ -814,9 +814,9 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  bothAll-out : ⟨ γ ⊨ bothAll x body ⟩♯
+  bothAll-out : ⟨ γ ⊨̃ bothAll x body ⟩♯
               → (u v s : S) → s .fst ∈ᵗ X → u .fst ∈ᵗ s .fst → v .fst ∈ᵗ s .fst
-              → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩♯
+              → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨̃ body ⟩♯
   bothAll-out h u v s s∈ u∈ v∈ e = h s s∈ u u∈ v v∈ (pr-in (sh 3 x) i1 i0 (v ∷ u ∷ s ∷ γ) e)
 ```
 
@@ -830,8 +830,8 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 
 ```agda
   bothAll-in : ((u v s : S) → s .fst ∈ᵗ X → u .fst ∈ᵗ s .fst → v .fst ∈ᵗ s .fst
-                → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩♯)
-             → ⟨ γ ⊨ bothAll x body ⟩♯
+                → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨̃ body ⟩♯)
+             → ⟨ γ ⊨̃ bothAll x body ⟩♯
   bothAll-in k s s∈ u u∈ v v∈ e = k u v s s∈ u∈ v∈ (pr-out (sh 3 x) i1 i0 (v ∷ u ∷ s ∷ γ) e)
 ```
 
@@ -875,8 +875,8 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 <!--/-->
 
 ```agda
-  fillSnd : (body : Formula S (2 + m)) → ⟨ (v ∷ c .fst ∷ γ) ⊨ body ⟩♯
-          → (ui : Fin m) → (lookup ui γ) .fst ≡ u .fst → ⟨ γ ⊨ sndEx x ui body ⟩♯
+  fillSnd : (body : Formula S (2 + m)) → ⟨ (v ∷ c .fst ∷ γ) ⊨̃ body ⟩♯
+          → (ui : Fin m) → (lookup ui γ) .fst ≡ u .fst → ⟨ γ ⊨̃ sndEx x ui body ⟩♯
   fillSnd body hb ui qu = sndEx-in x ui body γ v (c .fst) (c .snd .fst) (c .snd .snd .snd)
     (e ∙ cong (λ w → pr w (v .fst)) (sym qu)) hb
 ```
@@ -890,8 +890,8 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 <!--/-->
 
 ```agda
-  fillBoth : (body : Formula S (3 + m)) → ⟨ (v ∷ u ∷ c .fst ∷ γ) ⊨ body ⟩♯
-           → ⟨ γ ⊨ bothEx x body ⟩♯
+  fillBoth : (body : Formula S (3 + m)) → ⟨ (v ∷ u ∷ c .fst ∷ γ) ⊨̃ body ⟩♯
+           → ⟨ γ ⊨̃ bothEx x body ⟩♯
   fillBoth body hb = bothEx-in x body γ u v (c .fst) (c .snd .fst) (c .snd .snd .fst)
     (c .snd .snd .snd) e hb
 ```
@@ -906,7 +906,7 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 
 ```agda
   useSnd : (body : Formula S (2 + m)) (ui : Fin m) → (lookup ui γ) .fst ≡ u .fst
-         → ⟨ γ ⊨ sndAll x ui body ⟩♯ → ⟨ (v ∷ c .fst ∷ γ) ⊨ body ⟩♯
+         → ⟨ γ ⊨̃ sndAll x ui body ⟩♯ → ⟨ (v ∷ c .fst ∷ γ) ⊨̃ body ⟩♯
   useSnd body ui qu h = sndAll-out x ui body γ h v (c .fst) (c .snd .fst) (c .snd .snd .snd)
     (e ∙ cong (λ w → pr w (v .fst)) (sym qu))
 ```
@@ -920,8 +920,8 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 <!--/-->
 
 ```agda
-  useBoth : (body : Formula S (3 + m)) → ⟨ γ ⊨ bothAll x body ⟩♯
-          → ⟨ (v ∷ u ∷ c .fst ∷ γ) ⊨ body ⟩♯
+  useBoth : (body : Formula S (3 + m)) → ⟨ γ ⊨̃ bothAll x body ⟩♯
+          → ⟨ (v ∷ u ∷ c .fst ∷ γ) ⊨̃ body ⟩♯
   useBoth body h = bothAll-out x body γ h u v (c .fst) (c .snd .fst) (c .snd .snd .fst)
     (c .snd .snd .snd) e
 ```

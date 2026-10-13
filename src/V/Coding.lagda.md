@@ -31,7 +31,7 @@ module V.Coding {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Coding
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-irrefl; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-irrefl; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r
   using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; #_; self∈sucV; ∈sucV-inl )
 ```
@@ -51,7 +51,7 @@ The generic coding of `FOL.Coding`{.Agda} needs two operations on the carrier. O
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -334,25 +334,25 @@ The outer split is `pair→`{.Agda} applied to the membership of `⁅ a , b ⁆`
 <!--en-->
 ## The coding
 
-The generic construction takes the structure `𝒮ᵥ`{.Agda}, the Kuratowski pair `pr`{.Agda} with its injectivity `pr-inj`{.Agda}, and the [numerals]{.term-ref #numeral} `#_`{.Agda} with `#-inj′`{.Agda}. It codes the terms and formulas of the object language as elements of `V♯`{.Agda} and proves that the codes are injective.
+The generic construction takes the structure `𝒮̃ᵥ`{.Agda}, the Kuratowski pair `pr`{.Agda} with its injectivity `pr-inj`{.Agda}, and the [numerals]{.term-ref #numeral} `#_`{.Agda} with `#-inj′`{.Agda}. It codes the terms and formulas of the object language as elements of `V♯`{.Agda} and proves that the codes are injective.
 
 **Construction** (`VCode`{.Agda}) The coding of the cumulative hierarchy is the instance of `FOL.Coding`{.Agda} at these data.
 <!--zh-->
 ## 编码
 
-通用构造接收结构 `𝒮ᵥ`{.Agda}、Kuratowski 对 `pr`{.Agda} 及其单射性 `pr-inj`{.Agda}，以及[数码]{.term-ref #numeral} `#_`{.Agda} 及其单射性 `#-inj′`{.Agda}。它把对象语言的词项与公式编码为 `V♯`{.Agda} 的元素，并证明编码是单射的。
+通用构造接收结构 `𝒮̃ᵥ`{.Agda}、Kuratowski 对 `pr`{.Agda} 及其单射性 `pr-inj`{.Agda}，以及[数码]{.term-ref #numeral} `#_`{.Agda} 及其单射性 `#-inj′`{.Agda}。它把对象语言的词项与公式编码为 `V♯`{.Agda} 的元素，并证明编码是单射的。
 
 **构造** (`VCode`{.Agda}) 累积层级的编码，就是 `FOL.Coding`{.Agda} 在这些数据上的实例。
 <!--ja-->
 ## 符号化
 
-一般的な構成は、構造 `𝒮ᵥ`{.Agda}、Kuratowski 対 `pr`{.Agda} とその単射性 `pr-inj`{.Agda}、[数項]{.term-ref #numeral} `#_`{.Agda} とその単射性 `#-inj′`{.Agda} を受け取る。それは対象言語の項と論理式を `V♯`{.Agda} の元として符号化し、符号が単射であることを証明する。
+一般的な構成は、構造 `𝒮̃ᵥ`{.Agda}、Kuratowski 対 `pr`{.Agda} とその単射性 `pr-inj`{.Agda}、[数項]{.term-ref #numeral} `#_`{.Agda} とその単射性 `#-inj′`{.Agda} を受け取る。それは対象言語の項と論理式を `V♯`{.Agda} の元として符号化し、符号が単射であることを証明する。
 
 **構成** (`VCode`{.Agda}) 累積階層の符号化は、これらのデータでの `FOL.Coding`{.Agda} の実例である。
 <!--/-->
 
 ```agda
-module VCode = FOL.Coding {ℓ} 𝒮ᵥ pr pr-inj #_ #-inj′
+module VCode = FOL.Coding {ℓ} 𝒮̃ᵥ pr pr-inj #_ #-inj′
 ```
 
 <!--en-->

@@ -33,12 +33,12 @@ open import Base.DoubleNegationSheaf using ( isNull; null∧; ⟨_⟩♯; rec♯
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; isSheafV♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; self∈sucV )
 open import V.Collapse {ℓ} Ω♯r using ( isExt )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω; suc-ord )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans; L≡; _⊨_ )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; ordL )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
@@ -84,17 +84,17 @@ Two submodules carry out the plan. The module `Site`{.Agda} is stated for an arb
 <!--/-->
 
 <!--en-->
-The constructible universe has the carrier `S`{.Agda}, whose elements are sets of the cumulative hierarchy together with a proof of constructibility, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value of `V♯`{.Agda}. Formulas with constants from `S`{.Agda} are read by `_⊨_`{.Agda}, the satisfaction of the restriction of `V♯`{.Agda} to the constructible sets, which form a transitive class by `isL-trans`{.Agda}. The module `Ren`{.Agda} supplies the invariance of satisfaction under a renaming of variables, which the inverse of the collapse needs.
+The constructible universe has the carrier `S`{.Agda}, whose elements are sets of the cumulative hierarchy together with a proof of constructibility, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value of `V♯`{.Agda}. Formulas with constants from `S`{.Agda} are read by `_⊨̃_`{.Agda}, the satisfaction of the restriction of `V♯`{.Agda} to the constructible sets, which form a transitive class by `isL-trans`{.Agda}. The module `Ren`{.Agda} supplies the invariance of satisfaction under a renaming of variables, which the inverse of the collapse needs.
 <!--zh-->
-可构造宇宙的载体是 `S`{.Agda}，它的元素是累积层级中的集合连同其可构造性的证明；`x ∈ᵗ y`{.Agda} 是 `V♯`{.Agda} 中成员关系真值的底层类型。带有 `S`{.Agda} 中常元的公式由 `_⊨_`{.Agda} 解读，它是 `V♯`{.Agda} 限制到可构造集合上的满足关系，而可构造集合构成传递类，由 `isL-trans`{.Agda} 保证。模块 `Ren`{.Agda} 提供满足关系在变元改名下的不变性，塌缩的逆需要用到它。
+可构造宇宙的载体是 `S`{.Agda}，它的元素是累积层级中的集合连同其可构造性的证明；`x ∈ᵗ y`{.Agda} 是 `V♯`{.Agda} 中成员关系真值的底层类型。带有 `S`{.Agda} 中常元的公式由 `_⊨̃_`{.Agda} 解读，它是 `V♯`{.Agda} 限制到可构造集合上的满足关系，而可构造集合构成传递类，由 `isL-trans`{.Agda} 保证。模块 `Ren`{.Agda} 提供满足关系在变元改名下的不变性，塌缩的逆需要用到它。
 <!--ja-->
-構成可能宇宙の台は `S`{.Agda} であり、その要素は累積階層の集合とその構成可能性の証明の対である。`x ∈ᵗ y`{.Agda} は `V♯`{.Agda} の所属の真理値の基礎型である。`S`{.Agda} の定数をもつ論理式は `_⊨_`{.Agda} で読む。これは `V♯`{.Agda} を構成可能集合へ制限した構造の充足関係であり、構成可能集合が推移的クラスをなすことは `isL-trans`{.Agda} による。モジュール `Ren`{.Agda} は変数の改名のもとでの充足関係の不変性を与え、崩壊の逆写像を定義するときに必要になる。
+構成可能宇宙の台は `S`{.Agda} であり、その要素は累積階層の集合とその構成可能性の証明の対である。`x ∈ᵗ y`{.Agda} は `V♯`{.Agda} の所属の真理値の基礎型である。`S`{.Agda} の定数をもつ論理式は `_⊨̃_`{.Agda} で読む。これは `V♯`{.Agda} を構成可能集合へ制限した構造の充足関係であり、構成可能集合が推移的クラスをなすことは `isL-trans`{.Agda} による。モジュール `Ren`{.Agda} は変数の改名のもとでの充足関係の不変性を与え、崩壊の逆写像を定義するときに必要になる。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+module Ren = Sat 𝒮̃ʟ id using ( Agrees; ⊨-rename )
 ```
 
 <!--en-->
@@ -356,7 +356,7 @@ The environments `x ∷ v ∷ []`{.Agda} and `v ∷ x ∷ []`{.Agda} agree along
 <!--/-->
 
 ```agda
-    rn : (x v : S) → ⟨ (x ∷ v ∷ []) ⊨ renameFo ρ P.piFo ⟩♯ ≡ ⟨ (v ∷ x ∷ []) ⊨ P.piFo ⟩♯
+    rn : (x v : S) → ⟨ (x ∷ v ∷ []) ⊨̃ renameFo ρ P.piFo ⟩♯ ≡ ⟨ (v ∷ x ∷ []) ⊨̃ P.piFo ⟩♯
     rn x v = cong ⟨_⟩♯ (Ren.⊨-rename ρ P.piFo (x ∷ v ∷ []) (v ∷ x ∷ []) (ag x v))
 
   invFo : Formula S 2
@@ -373,8 +373,8 @@ The environments `x ∷ v ∷ []`{.Agda} and `v ∷ x ∷ []`{.Agda} agree along
 
 ```agda
   π-graph : (x : S) (mx : x .fst ∈ᵗ HS.M) (v : S) → HSC.π (x .fst) ≡ v .fst
-          → ⟨ (v ∷ x ∷ []) ⊨ P.piFo ⟩♯
-  π-graph x mx v e = rec♯ (((v ∷ x ∷ []) ⊨ P.piFo) .fst) (((v ∷ x ∷ []) ⊨ P.piFo) .snd) read M-isL
+          → ⟨ (v ∷ x ∷ []) ⊨̃ P.piFo ⟩♯
+  π-graph x mx v e = rec♯ (((v ∷ x ∷ []) ⊨̃ P.piFo) .fst) (((v ∷ x ∷ []) ⊨̃ P.piFo) .snd) read M-isL
     where
 ```
 
@@ -387,9 +387,9 @@ The environments `x ∷ v ∷ []`{.Agda} and `v ∷ x ∷ []`{.Agda} agree along
 <!--/-->
 
 ```agda
-    read : Σ[ α ∶ V♯ ] (IsOrd α × (HS.M ∈ᵗ Lset α)) → ⟨ (v ∷ x ∷ []) ⊨ P.piFo ⟩♯
+    read : Σ[ α ∶ V♯ ] (IsOrd α × (HS.M ∈ᵗ Lset α)) → ⟨ (v ∷ x ∷ []) ⊨̃ P.piFo ⟩♯
     read (α , oα , M∈Lα) =
-      subst2 (λ a b → ⟨ (a ∷ b ∷ []) ⊨ P.piFo ⟩♯)
+      subst2 (λ a b → ⟨ (a ∷ b ∷ []) ⊨̃ P.piFo ⟩♯)
         (L≡ {x = HSC.π (x .fst) , G .fst} {y = v} e) (L≡ {x = P.up (x .fst) mx} {y = x} refl)
         (G .snd mx)
 ```
@@ -405,7 +405,7 @@ The call to `good-at`{.Agda} is the term `G`{.Agda}. Its first component says th
 ```agda
       where
       G : Σ[ qL ∶ ⟨ isL (HSC.π (x .fst)) ⟩ ]
-            ((mq : x .fst ∈ᵗ HS.M) → ⟨ ((HSC.π (x .fst) , qL) ∷ P.up (x .fst) mq ∷ []) ⊨ P.piFo ⟩♯)
+            ((mq : x .fst ∈ᵗ HS.M) → ⟨ ((HSC.π (x .fst) , qL) ∷ P.up (x .fst) mq ∷ []) ⊨̃ P.piFo ⟩♯)
       G = P.good-at α oα (x .fst) mx (Lset-trans α {x = HS.M} {y = x .fst} mx M∈Lα)
 ```
 
@@ -418,7 +418,7 @@ The call to `good-at`{.Agda} is the term `G`{.Agda}. Its first component says th
 <!--/-->
 
 ```agda
-  defines : (v : S) (m : Mem v) → ⟨ (fn v m ∷ v ∷ []) ⊨ invFo ⟩♯
+  defines : (v : S) (m : Mem v) → ⟨ (fn v m ∷ v ∷ []) ⊨̃ invFo ⟩♯
   defines v m =
       subst (λ w → pre v m .fst ∈ᵗ w) (sym M≡) (pre v m .snd .fst)
     , transport (sym (rn (fn v m) v)) (π-graph (fn v m) (pre v m .snd .fst) v (pre v m .snd .snd))
@@ -433,7 +433,7 @@ The call to `good-at`{.Agda} is the term `G`{.Agda}. Its first component says th
 <!--/-->
 
 ```agda
-  only : (v : S) (m : Mem v) (x' : S) → ⟨ (x' ∷ v ∷ []) ⊨ invFo ⟩♯ → x' ≡ fn v m
+  only : (v : S) (m : Mem v) (x' : S) → ⟨ (x' ∷ v ∷ []) ⊨̃ invFo ⟩♯ → x' ≡ fn v m
   only v m x' (hx , hp) = L≡ (CI.π-inj (x' .fst) (pre v m .fst) mx' (pre v m .snd .fst)
     (sym (P.piFo-val x' mx' v (transport (rn x' v) hp)) ∙ sym (pre v m .snd .snd)))
     where

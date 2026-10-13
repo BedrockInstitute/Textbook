@@ -37,7 +37,7 @@ open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV; ∈-irrefl; nullPath; ∈-small )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; foundationV; ∈-irrefl; nullPath; ∈-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ω; sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
@@ -45,7 +45,7 @@ open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( ord-suc-inj )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; ω-ord; #∈ω )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL; nullPathL; L≡; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; nullPathL; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.WellOrder.Base {ℓ} using ( lt; eq; gt ) renaming ( Tri to TriW )
@@ -106,17 +106,17 @@ The carrier `S`{.Agda} of the constructible structure consists of the sets of th
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; isSetS )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; isSetS )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure: the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. Every order and every graph below is described by a formula read in this way. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
+Satisfaction `γ ⊨̃ φ`{.Agda} is satisfaction in the constructible structure: the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. Every order and every graph below is described by a formula read in this way. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系：环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。下面的每条序和每张图，都由以这种方式解读的公式描述。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
+满足关系 `γ ⊨̃ φ`{.Agda} 是可构造结构中的满足关系：环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。下面的每条序和每张图，都由以这种方式解读的公式描述。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足である。環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。以下のすべての順序とグラフは、このように読まれる論理式によって記述される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
+充足 `γ ⊨̃ φ`{.Agda} は構成可能構造での充足である。環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。以下のすべての順序とグラフは、このように読まれる論理式によって記述される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 <!--en-->
@@ -701,7 +701,7 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 
 ```agda
     atP : ∀ {k} (p : Fin k) (γ : Vec S k) (a b c d m n : S)
-        → ⟨ env γ a b c d m n ⊨ prAtL (sh6 p) i5 i4 ⟩♯
+        → ⟨ env γ a b c d m n ⊨̃ prAtL (sh6 p) i5 i4 ⟩♯
         ≡ ((lookup p γ) .fst ≡ pr (a .fst) (b .fst))
     atP p γ a b c d m n = cong ⟨_⟩♯ (prAtL-adequate (sh6 p) i5 i4 (env γ a b c d m n))
 ```
@@ -716,7 +716,7 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 
 ```agda
     atQ : ∀ {k} (q : Fin k) (γ : Vec S k) (a b c d m n : S)
-        → ⟨ env γ a b c d m n ⊨ prAtL (sh6 q) i3 i2 ⟩♯
+        → ⟨ env γ a b c d m n ⊨̃ prAtL (sh6 q) i3 i2 ⟩♯
         ≡ ((lookup q γ) .fst ≡ pr (c .fst) (d .fst))
     atQ q γ a b c d m n = cong ⟨_⟩♯ (prAtL-adequate (sh6 q) i3 i2 (env γ a b c d m n))
 ```
@@ -785,7 +785,7 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 <!--/-->
 
 ```agda
-  lt-out : ∀ {k} (p q : Fin k) (γ : Vec S k) → ⟨ γ ⊨ ltAt p q ⟩♯
+  lt-out : ∀ {k} (p q : Fin k) (γ : Vec S k) → ⟨ γ ⊨̃ ltAt p q ⟩♯
          → Lt ((lookup p γ) .fst) ((lookup q γ) .fst)
 ```
 
@@ -855,7 +855,7 @@ The local name `G`{.Agda} is the goal, the proposition `Lt`{.Agda} for the two e
 
 ```agda
   lt-in : ∀ {k} (p q : Fin k) (γ : Vec S k)
-        → Lt ((lookup p γ) .fst) ((lookup q γ) .fst) → ⟨ γ ⊨ ltAt p q ⟩♯
+        → Lt ((lookup p γ) .fst) ((lookup q γ) .fst) → ⟨ γ ⊨̃ ltAt p q ⟩♯
 ```
 
 <!--en-->
@@ -875,7 +875,7 @@ The pattern gives the six witnesses and the five components of the witness of `L
 <!--/-->
 
 ```agda
-  lt-in p q γ = rec♯ ((γ ⊨ ltAt p q) .fst) ((γ ⊨ ltAt p q) .snd)
+  lt-in p q γ = rec♯ ((γ ⊨̃ ltAt p q) .fst) ((γ ⊨̃ ltAt p q) .snd)
     (λ { (a , b , c , d , m , n , (ep , eq' , hM , hN , hO)) →
 ```
 
@@ -1994,9 +1994,9 @@ The induction below applies the square law at a cardinal `μ`{.Agda} that is equ
 <summary class="submodule-fold-heading">
 ```agda
 module ProdMap (a b F : S)
-               (sv : ⟨ (F ∷ a ∷ []) ⊨ svAt zero ⟩♯)
-               (dm : ⟨ (F ∷ a ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-               (ij : ⟨ (F ∷ a ∷ []) ⊨ injAt zero ⟩♯)
+               (sv : ⟨ (F ∷ a ∷ []) ⊨̃ svAt zero ⟩♯)
+               (dm : ⟨ (F ∷ a ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+               (ij : ⟨ (F ∷ a ∷ []) ⊨̃ injAt zero ⟩♯)
                (ran : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst
                     → y .fst ∈ᵗ b .fst) where
 ```
@@ -2212,7 +2212,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 
 ```agda
       at1 : (q p x y x' y' : S)
-          → ⟨ env₄ q p x y x' y' ⊨ prAtL i5 i3 i2 ⟩♯ ≡ (p .fst ≡ pr (x .fst) (y .fst))
+          → ⟨ env₄ q p x y x' y' ⊨̃ prAtL i5 i3 i2 ⟩♯ ≡ (p .fst ≡ pr (x .fst) (y .fst))
       at1 q p x y x' y' = cong ⟨_⟩♯ (prAtL-adequate i5 i3 i2 (env₄ q p x y x' y'))
 ```
 
@@ -2226,7 +2226,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 
 ```agda
       at2 : (q p x y x' y' : S)
-          → ⟨ env₄ q p x y x' y' ⊨ prAtL i4 i1 i0 ⟩♯ ≡ (q .fst ≡ pr (x' .fst) (y' .fst))
+          → ⟨ env₄ q p x y x' y' ⊨̃ prAtL i4 i1 i0 ⟩♯ ≡ (q .fst ≡ pr (x' .fst) (y' .fst))
       at2 q p x y x' y' = cong ⟨_⟩♯ (prAtL-adequate i4 i1 i0 (env₄ q p x y x' y'))
 ```
 
@@ -2240,7 +2240,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 
 ```agda
       at3 : (q p x y x' y' : S)
-          → ⟨ env₄ q p x y x' y' ⊨ appC F i3 i1 ⟩♯ ≡ (pr (x .fst) (x' .fst) ∈ᵗ F .fst)
+          → ⟨ env₄ q p x y x' y' ⊨̃ appC F i3 i1 ⟩♯ ≡ (pr (x .fst) (x' .fst) ∈ᵗ F .fst)
       at3 q p x y x' y' = cong ⟨_⟩♯ (appC-adequate F i3 i1 (env₄ q p x y x' y'))
 ```
 
@@ -2254,7 +2254,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 
 ```agda
       at4 : (q p x y x' y' : S)
-          → ⟨ env₄ q p x y x' y' ⊨ appC F i2 i0 ⟩♯ ≡ (pr (y .fst) (y' .fst) ∈ᵗ F .fst)
+          → ⟨ env₄ q p x y x' y' ⊨̃ appC F i2 i0 ⟩♯ ≡ (pr (y .fst) (y' .fst) ∈ᵗ F .fst)
       at4 q p x y x' y' = cong ⟨_⟩♯ (appC-adequate F i2 i0 (env₄ q p x y x' y'))
 ```
 
@@ -2267,7 +2267,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 <!--/-->
 
 ```agda
-    mapFo-out : (q p : S) → ⟨ (q ∷ p ∷ []) ⊨ mapFo ⟩♯
+    mapFo-out : (q p : S) → ⟨ (q ∷ p ∷ []) ⊨̃ mapFo ⟩♯
               → ∥ Σ[ x ∶ S ] Σ[ y ∶ S ] Σ[ x' ∶ S ] Σ[ y' ∶ S ] Chain q p x y x' y' ∥♯[ ℓ ]
 ```
 
@@ -2322,7 +2322,7 @@ The local name `G`{.Agda} is the goal.
 <!--/-->
 
 ```agda
-    mapFo-in : (q p x y x' y' : S) → Chain q p x y x' y' → ⟨ (q ∷ p ∷ []) ⊨ mapFo ⟩♯
+    mapFo-in : (q p x y x' y' : S) → Chain q p x y x' y' → ⟨ (q ∷ p ∷ []) ⊨̃ mapFo ⟩♯
     mapFo-in q p x y x' y' (h1 , h2 , h3 , h4) =
       ∣ x , ∣ y , ∣ x' , ∣ y'
 ```
@@ -2351,7 +2351,7 @@ The local name `G`{.Agda} is the goal.
 <!--/-->
 
 ```agda
-  only : (p : S) (mp : Mem p) (q : S) → ⟨ (q ∷ p ∷ []) ⊨ mapFo ⟩♯ → q ≡ fn p mp
+  only : (p : S) (mp : Mem p) (q : S) → ⟨ (q ∷ p ∷ []) ⊨̃ mapFo ⟩♯ → q ≡ fn p mp
   only p mp q h = rec♯ ((q ≡ fn p mp) , isSetS q (fn p mp)) (nullPathL q (fn p mp))
     step (mapFo-out q p h)
     where
@@ -2731,7 +2731,7 @@ The successor atom is satisfied exactly when `y`{.Agda} is the successor of `x`{
 
 ```agda
     private
-      sa : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨ sucAtL (suc zero) zero ⟩♯ ≡ (y .fst ≡ sucV (x .fst))
+      sa : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨̃ sucAtL (suc zero) zero ⟩♯ ≡ (y .fst ≡ sucV (x .fst))
       sa y x = cong ⟨_⟩♯ (sucAtL-adequate (suc zero) zero (y ∷ x ∷ []))
 ```
 
@@ -2744,7 +2744,7 @@ The successor atom is satisfied exactly when `y`{.Agda} is the successor of `x`{
 <!--/-->
 
 ```agda
-    graph-out : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → ∥ Wit₀ y x ∥♯[ ℓ ]
+    graph-out : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯ → ∥ Wit₀ y x ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -2783,7 +2783,7 @@ The other two cases lie under one more sheaf existential, opened by `map♯`{.Ag
 <!--/-->
 
 ```agda
-    in-fin : (y x : S) → x .fst ∈ᵗ ω → y .fst ≡ sucV (x .fst) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯
+    in-fin : (y x : S) → x .fst ∈ᵗ ω → y .fst ≡ sucV (x .fst) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯
     in-fin y x k e = ∣ inl (k , transport (sym (sa y x)) e) ∣♯
 ```
 
@@ -2797,7 +2797,7 @@ The other two cases lie under one more sheaf existential, opened by `map♯`{.Ag
 
 ```agda
     in-mid : (y x : S) → (x .fst ∈ᵗ ω → ⊥₀) → x .fst ∈ᵗ m → y .fst ≡ x .fst
-           → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯
+           → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯
     in-mid y x n k e = ∣ inr ∣ inl ((λ hx → lift (n hx)) , (k , e)) ∣♯ ∣♯
 ```
 
@@ -2810,7 +2810,7 @@ The other two cases lie under one more sheaf existential, opened by `map♯`{.Ag
 <!--/-->
 
 ```agda
-    in-top : (y x : S) → x .fst ≡ m → y .fst ≡ ∅ → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯
+    in-top : (y x : S) → x .fst ≡ m → y .fst ≡ ∅ → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯
     in-top y x q e = ∣ inr ∣ inr (q , e) ∣♯ ∣♯
 ```
 
@@ -2825,7 +2825,7 @@ The satisfaction of the graph at an input `x`{.Agda} and a candidate image `y`{.
 ```agda
   private
     Sat : S → S → hProp (ℓ-suc ℓ)
-    Sat x y = ((y ∷ x ∷ []) ⊨ graph) .fst
+    Sat x y = ((y ∷ x ∷ []) ⊨̃ graph) .fst
 ```
 
 <!--en-->
@@ -2936,7 +2936,7 @@ The first witness is the top case. Against a finite case it contradicts `ω-fin`
 ```agda
   opaque
     choose : (x : S) → Mem x → Σ[ y ∶ S ] ⟨ Sat x y ⟩
-    choose x h = extract isSheafL (Sat x) (λ y → ((y ∷ x ∷ []) ⊨ graph) .snd) (uniq x) (exists x h)
+    choose x h = extract isSheafL (Sat x) (λ y → ((y ∷ x ∷ []) ⊨̃ graph) .snd) (uniq x) (exists x h)
 ```
 
 <!--en-->
@@ -2962,7 +2962,7 @@ The proof that the extracted image satisfies the graph is the field `defines`{.A
 <!--/-->
 
 ```agda
-    defines : (x : S) (h : Mem x) → ⟨ (fn x h ∷ x ∷ []) ⊨ graph ⟩♯
+    defines : (x : S) (h : Mem x) → ⟨ (fn x h ∷ x ∷ []) ⊨̃ graph ⟩♯
     defines x h = choose x h .snd
 ```
 
@@ -2975,7 +2975,7 @@ Uniqueness of the satisfying values gives the field `only`{.Agda}: any `y`{.Agda
 <!--/-->
 
 ```agda
-    only : (x : S) (h : Mem x) (y : S) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → y ≡ fn x h
+    only : (x : S) (h : Mem x) (y : S) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯ → y ≡ fn x h
     only x h y hy = uniq x y (fn x h) hy (defines x h)
 ```
 

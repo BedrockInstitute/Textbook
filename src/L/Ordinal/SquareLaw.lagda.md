@@ -33,7 +33,7 @@ open import Base.DoubleNegationSheaf
         ; caseSheaf-yes; caseSheaf-no )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; foundationV; ∈-irrefl )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; foundationV; ∈-irrefl )
 open import V.Presentation {ℓ} Ω♯r
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSheaf⟪⟫; isSet⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
@@ -46,20 +46,20 @@ open import L.WellOrder.Base {ℓ} using ( SWO♯; Tri; lt; eq; gt; module SWO�
 <!--en-->
 ## The setting
 
-The chapter works in the structure `𝒮ᵥ`{.Agda} of the cumulative hierarchy `V♯`{.Agda}. Opening it brings in the carrier `S`{.Agda}, whose elements are the sets, and the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. The type `x ∈ᵗ y`{.Agda} of proofs of membership is the underlying type of such a truth value.
+The chapter works in the structure `𝒮̃ᵥ`{.Agda} of the cumulative hierarchy `V♯`{.Agda}. Opening it brings in the carrier `S`{.Agda}, whose elements are the sets, and the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. The type `x ∈ᵗ y`{.Agda} of proofs of membership is the underlying type of such a truth value.
 <!--zh-->
 ## 设定
 
-本章在[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 的结构 `𝒮ᵥ`{.Agda} 中工作。打开它，载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda} 便进入作用域：载体的元素就是集合，成员关系的真值是零化命题。成员关系证明的类型 `x ∈ᵗ y`{.Agda} 是这样一个真值的底层类型。
+本章在[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 的结构 `𝒮̃ᵥ`{.Agda} 中工作。打开它，载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda} 便进入作用域：载体的元素就是集合，成员关系的真值是零化命题。成员关系证明的类型 `x ∈ᵗ y`{.Agda} 是这样一个真值的底层类型。
 <!--ja-->
 ## 設定
 
-本章は[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} の構造 `𝒮ᵥ`{.Agda} の中で働く。これを開くと、台 `S`{.Agda} と帰属 `_∈ˢ_`{.Agda} が使えるようになる。台の要素は集合であり、帰属の真理値は零化命題である。帰属の証明の型 `x ∈ᵗ y`{.Agda} は、そのような真理値の基礎型である。
+本章は[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} の構造 `𝒮̃ᵥ`{.Agda} の中で働く。これを開くと、台 `S`{.Agda} と帰属 `_∈ˢ_`{.Agda} が使えるようになる。台の要素は集合であり、帰属の真理値は零化命題である。帰属の証明の型 `x ∈ᵗ y`{.Agda} は、そのような真理値の基礎型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

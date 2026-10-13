@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; nu
 open import FOL.ZFStructure using ( ZFStructure )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪⟫ )
 open import V.CantorBernstein {ℓ} Ω♯r using ( module MutualInj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
 open import L.Coding.Injection {ℓ} Ω♯r using ( module Small )
 ```
@@ -58,7 +58,7 @@ The argument passes through two levels. A set `a`{.Agda} of `L` carries an under
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->

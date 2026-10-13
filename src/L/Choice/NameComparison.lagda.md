@@ -34,11 +34,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; ω; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; Lset; _⊨̃_ )
 open import V.Ordinal {ℓ} Ω♯r using ( ∈#-elim; #∈#-elim )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
@@ -82,8 +82,8 @@ The formulas of this chapter have the constructible sets as their constants and 
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -102,11 +102,11 @@ open import Cubical.Foundations.Transport using ( constSubstCommSlice )
 ```
 
 <!--en-->
-Satisfaction in the constructible universe is the satisfaction relation of the ambient structure `𝒮ᵥ`{.Agda} restricted to the transitive class `isL`{.Agda}, so that a constant denotes the constructible set that names it. It is written `_⊨_`{.Agda} and imported from `L.Constructible`{.Agda}, which applies the absoluteness machinery once for all chapters. For `γ : Vec S n`{.Agda}, the type `⟨ γ ⊨ F ⟩♯`{.Agda} is the evidence that the formula `F`{.Agda} holds in the constructible universe under the environment `γ`{.Agda}. Every formula of this chapter is read this way.
+Satisfaction in the constructible universe is the satisfaction relation of the ambient structure `𝒮̃ᵥ`{.Agda} restricted to the transitive class `isL`{.Agda}, so that a constant denotes the constructible set that names it. It is written `_⊨̃_`{.Agda} and imported from `L.Constructible`{.Agda}, which applies the absoluteness machinery once for all chapters. For `γ : Vec S n`{.Agda}, the type `⟨ γ ⊨̃ F ⟩♯`{.Agda} is the evidence that the formula `F`{.Agda} holds in the constructible universe under the environment `γ`{.Agda}. Every formula of this chapter is read this way.
 <!--zh-->
-可构造宇宙中的满足关系，是外围结构 `𝒮ᵥ`{.Agda} 的满足关系限制到传递类 `isL`{.Agda} 上的结果，所以常元指称命名它的那个可构造集合。它写作 `_⊨_`{.Agda}，从 `L.Constructible`{.Agda} 导入；那一章为所有章节只应用一次绝对性设施。对 `γ : Vec S n`{.Agda}，类型 `⟨ γ ⊨ F ⟩♯`{.Agda} 是公式 `F`{.Agda} 在环境 `γ`{.Agda} 下于可构造宇宙中成立的证据。本章的每条公式都这样读。
+可构造宇宙中的满足关系，是外围结构 `𝒮̃ᵥ`{.Agda} 的满足关系限制到传递类 `isL`{.Agda} 上的结果，所以常元指称命名它的那个可构造集合。它写作 `_⊨̃_`{.Agda}，从 `L.Constructible`{.Agda} 导入；那一章为所有章节只应用一次绝对性设施。对 `γ : Vec S n`{.Agda}，类型 `⟨ γ ⊨̃ F ⟩♯`{.Agda} 是公式 `F`{.Agda} 在环境 `γ`{.Agda} 下于可构造宇宙中成立的证据。本章的每条公式都这样读。
 <!--ja-->
-構成可能宇宙での充足関係は、外側の構造 `𝒮ᵥ`{.Agda} の充足関係を推移的クラス `isL`{.Agda} に制限したものであり、定数はそれを名指す構成可能集合を表示する。これは `_⊨_`{.Agda} と書かれ、`L.Constructible`{.Agda} から取り込む。その章はすべての章のために絶対性の仕組みを一度だけ適用する。`γ : Vec S n`{.Agda} に対し、型 `⟨ γ ⊨ F ⟩♯`{.Agda} は、論理式 `F`{.Agda} が環境 `γ`{.Agda} のもとで構成可能宇宙において成り立つことの証拠である。本章のすべての論理式をこのように読む。
+構成可能宇宙での充足関係は、外側の構造 `𝒮̃ᵥ`{.Agda} の充足関係を推移的クラス `isL`{.Agda} に制限したものであり、定数はそれを名指す構成可能集合を表示する。これは `_⊨̃_`{.Agda} と書かれ、`L.Constructible`{.Agda} から取り込む。その章はすべての章のために絶対性の仕組みを一度だけ適用する。`γ : Vec S n`{.Agda} に対し、型 `⟨ γ ⊨̃ F ⟩♯`{.Agda} は、論理式 `F`{.Agda} が環境 `γ`{.Agda} のもとで構成可能宇宙において成り立つことの証拠である。本章のすべての論理式をこのように読む。
 <!--/-->
 
 <!--en-->
@@ -348,7 +348,7 @@ module _ {n : ℕ} (C₀ s a : Fin n) (γ : Vec S n) (k : ℕ)
 
 ```agda
   FreeAt-in : pr (# (suc k)) ((lookup s γ) .fst) ∈ᵗ (lookup C₀ γ) .fst
-            → ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+            → ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
 ```
 
 <!--en-->
@@ -388,7 +388,7 @@ The first clause says that `numAt`{.Agda} is the successor of the entry at `a`{.
 <!--/-->
 
 ```agda
-    hsuc : ⟨ (numAt ∷ γ) ⊨ sucAtL (suc a) zero ⟩♯
+    hsuc : ⟨ (numAt ∷ γ) ⊨̃ sucAtL (suc a) zero ⟩♯
     hsuc = subst ⟨_⟩♯ (sym (sucAtL-adequate (suc a) zero (numAt ∷ γ)))
       (cong sucV (sym qa))
 ```
@@ -402,7 +402,7 @@ The second clause says that `keyAt`{.Agda} is the pair of `numAt`{.Agda} and the
 <!--/-->
 
 ```agda
-    hpr : ⟨ (keyAt ∷ numAt ∷ γ) ⊨ prAtL zero (suc zero) (sh2 s) ⟩♯
+    hpr : ⟨ (keyAt ∷ numAt ∷ γ) ⊨̃ prAtL zero (suc zero) (sh2 s) ⟩♯
     hpr = subst ⟨_⟩♯
       (sym (prAtL-adequate zero (suc zero) (sh2 s) (keyAt ∷ numAt ∷ γ))) refl
 ```
@@ -416,7 +416,7 @@ The second clause says that `keyAt`{.Agda} is the pair of `numAt`{.Agda} and the
 <!--/-->
 
 ```agda
-  FreeAt-out : ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+  FreeAt-out : ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
              → pr (# (suc k)) ((lookup s γ) .fst) ∈ᵗ (lookup C₀ γ) .fst
 ```
 
@@ -456,7 +456,7 @@ The function `atKey`{.Agda} handles one witness of the inner quantifier. It rece
 
 ```agda
     atKey : (z : S) → z .fst ≡ sucV ((lookup a γ) .fst)
-          → Σ[ y ∶ S ] ( ⟨ (y ∷ z ∷ γ) ⊨ prAtL zero (suc zero) (sh2 s) ⟩♯
+          → Σ[ y ∶ S ] ( ⟨ (y ∷ z ∷ γ) ⊨̃ prAtL zero (suc zero) (sh2 s) ⟩♯
                        × y .fst ∈ᵗ (lookup C₀ γ) .fst )
           → Target
 ```
@@ -485,8 +485,8 @@ The function `atNum`{.Agda} handles one witness `z`{.Agda} of the outer quantifi
 <!--/-->
 
 ```agda
-    atNum : Σ[ z ∶ S ] ( ⟨ (z ∷ γ) ⊨ sucAtL (suc a) zero ⟩♯
-                       × ⟨ (z ∷ γ) ⊨ ∃̇ ( prAtL zero (suc zero) (sh2 s)
+    atNum : Σ[ z ∶ S ] ( ⟨ (z ∷ γ) ⊨̃ sucAtL (suc a) zero ⟩♯
+                       × ⟨ (z ∷ γ) ⊨̃ ∃̇ ( prAtL zero (suc zero) (sh2 s)
                                        ∧̇ (var zero ∈̇ var (sh2 C₀)) ) ⟩♯ )
           → Target
 ```
@@ -535,7 +535,7 @@ module _ {n : ℕ} (C₀ s a : Fin n) (γ : Vec S n) (k : ℕ)
 <!--/-->
 
 ```agda
-  codeFree-out : ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+  codeFree-out : ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
                → ∥ Σ[ χ ∶ Formula (⊥* {ℓ}) (suc k) ]
                      ((lookup s γ) .fst ≡ (limitCode χ) .fst) ∥♯[ ℓ ]
 ```
@@ -564,7 +564,7 @@ module _ {n : ℕ} (C₀ s a : Fin n) (γ : Vec S n) (k : ℕ)
 
 ```agda
   codeFree-in : (χ : Formula (⊥* {ℓ}) (suc k))
-              → (lookup s γ) .fst ≡ (limitCode χ) .fst → ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+              → (lookup s γ) .fst ≡ (limitCode χ) .fst → ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
 ```
 
 <!--en-->
@@ -778,7 +778,7 @@ module _ {n : ℕ} (e d : Fin n) (γ : Vec S n)
 <!--/-->
 
 ```agda
-  domAt-numeral : ⟨ γ ⊨ domAt e d ⟩♯ → (lookup d γ) .fst ≡ # k
+  domAt-numeral : ⟨ γ ⊨̃ domAt e d ⟩♯ → (lookup d γ) .fst ≡ # k
 ```
 
 <!--en-->
@@ -859,7 +859,7 @@ The two implications give, by `Ω♯⁺≡`{.Agda}, the equality of the two memb
 <!--/-->
 
 ```agda
-  domAt-fill : (lookup d γ) .fst ≡ # k → ⟨ γ ⊨ domAt e d ⟩♯
+  domAt-fill : (lookup d γ) .fst ≡ # k → ⟨ γ ⊨̃ domAt e d ⟩♯
 ```
 
 <!--en-->
@@ -992,7 +992,7 @@ The tower entry must be the tower of environments over the carrier. `TowerHolds.
 <!--/-->
 
 ```agda
-    htow : ∀ {m} (φ : Formula S m) → ⟨ fr φ ⊨ towerAt Ei Bi (NN f0) ⟩♯
+    htow : ∀ {m} (φ : Formula S m) → ⟨ fr φ ⊨̃ towerAt Ei Bi (NN f0) ⟩♯
     htow φ = TowerHolds.holds Ei Bi (NN f0) (fr φ) Bs refl refl refl
 ```
 
@@ -1005,7 +1005,7 @@ The domain of the table must be the slot of keys, that is, `domAt Ti Ci`{.Agda} 
 <!--/-->
 
 ```agda
-    hdom : ∀ {m} (φ : Formula S m) → ⟨ fr φ ⊨ domAt Ti Ci ⟩♯
+    hdom : ∀ {m} (φ : Formula S m) → ⟨ fr φ ⊨̃ domAt Ti Ci ⟩♯
     hdom φ = domAt-intro Ti Ci (fr φ)
       (λ z → (λ h → recΩ (z .fst ∈ (slot Bs φ) .fst)
                  (λ { (w , hw) → inSlot Bs φ (z .fst) (w .fst) hw }) h)
@@ -1024,7 +1024,7 @@ The domain of the table must be the slot of keys, that is, `domAt Ti Ci`{.Agda} 
   graphAt-value : ∀ {m} (ψ : Formula ⟪ Bs .fst ⟫ m)
                 → (lookup x γ) .fst ≡ (keyS Bs ψ) .fst
                 → (lookup y γ) .fst ≡ (Sat Bs (mapFo (asConst Bs) ψ)) .fst
-                → ⟨ γ ⊨ satGraphAt B x y ⟩♯
+                → ⟨ γ ⊨̃ satGraphAt B x y ⟩♯
 ```
 
 <!--en-->
@@ -1122,7 +1122,7 @@ Here `φ`{.Agda} is the formula `ψ`{.Agda} regarded in the constructible univer
 ```agda
   graphAt-only : ∀ {m} (ψ : Formula ⟪ Bs .fst ⟫ m)
                → (lookup x γ) .fst ≡ (keyS Bs ψ) .fst
-               → ⟨ γ ⊨ satGraphAt B x y ⟩♯
+               → ⟨ γ ⊨̃ satGraphAt B x y ⟩♯
                → (lookup y γ) .fst ≡ (Sat Bs (mapFo (asConst Bs) ψ)) .fst
 ```
 
@@ -1314,8 +1314,8 @@ The first two conditions are the satisfactions of the clauses for `c`{.Agda} and
 <!--/-->
 
 ```agda
-    ( ⟨ (c ∷ z ∷ γ) ⊨ consAtL zero (suc zero) (sh2 e) ⟩♯
-    × ( ⟨ (k ∷ c ∷ z ∷ γ) ⊨ domAt (suc zero) zero ⟩♯
+    ( ⟨ (c ∷ z ∷ γ) ⊨̃ consAtL zero (suc zero) (sh2 e) ⟩♯
+    × ( ⟨ (k ∷ c ∷ z ∷ γ) ⊨̃ domAt (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -1340,7 +1340,7 @@ Last, `v`{.Agda} is the value that the satisfaction graph assigns to the key, an
 <!--/-->
 
 ```agda
-          × ( ⟨ (v ∷ key ∷ k ∷ c ∷ z ∷ γ) ⊨ satGraphAt (sh5 B) (suc zero) zero ⟩♯
+          × ( ⟨ (v ∷ key ∷ k ∷ c ∷ z ∷ γ) ⊨̃ satGraphAt (sh5 B) (suc zero) zero ⟩♯
             × c .fst ∈ᵗ v .fst ) ) ) ) )
 ```
 
@@ -1354,7 +1354,7 @@ Last, `v`{.Agda} is the value that the satisfaction graph assigns to the key, an
 
 ```agda
   DenoteBody-in : (z : S) → z .fst ∈ᵗ (lookup B γ) .fst → DenoteOf z
-                → ⟨ (z ∷ γ) ⊨ DenoteBody B C s e ⟩♯
+                → ⟨ (z ∷ γ) ⊨̃ DenoteBody B C s e ⟩♯
 ```
 
 <!--en-->
@@ -1381,7 +1381,7 @@ Last, `v`{.Agda} is the value that the satisfaction graph assigns to the key, an
 <!--/-->
 
 ```agda
-  DenoteBody-out : (z : S) → ⟨ (z ∷ γ) ⊨ DenoteBody B C s e ⟩♯
+  DenoteBody-out : (z : S) → ⟨ (z ∷ γ) ⊨̃ DenoteBody B C s e ⟩♯
                  → z .fst ∈ᵗ (lookup B γ) .fst × ∥ DenoteOf z ∥♯[ ℓ ]
 ```
 
@@ -1454,9 +1454,9 @@ module _ {n : ℕ} (B C C₀ s a e d : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  NameAt-in : ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+  NameAt-in : ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
             → (lookup a γ) .fst ∈ᵗ ω
-            → ⟨ γ ⊨ envOverAt e a B ⟩♯
+            → ⟨ γ ⊨̃ envOverAt e a B ⟩♯
 ```
 
 <!--en-->
@@ -1472,7 +1472,7 @@ The last conjunct is replaced by two implications that describe the denotation. 
                → z .fst ∈ᵗ (lookup B γ) .fst × DenoteOf B C s e γ z)
             → ((z : S) → z .fst ∈ᵗ (lookup B γ) .fst → DenoteOf B C s e γ z
                → z .fst ∈ᵗ (lookup d γ) .fst)
-            → ⟨ γ ⊨ NameAt B C C₀ s a e d ⟩♯
+            → ⟨ γ ⊨̃ NameAt B C C₀ s a e d ⟩♯
 ```
 
 <!--en-->
@@ -1630,9 +1630,9 @@ The body under the agreement quantifier requires one value `x`{.Agda} that both 
 ```agda
     Inner : (i u v : S) → Type (ℓ-suc ℓ)
     Inner i u v =
-      ⟨ (v ∷ u ∷ i ∷ γ) ⊨ appAt (sh3 e₁) (suc (suc zero)) (suc zero) ⟩♯
-      × ( ⟨ (v ∷ u ∷ i ∷ γ) ⊨ appAt (sh3 e₂) (suc (suc zero)) zero ⟩♯
-        × ( ⟨ (v ∷ u ∷ i ∷ γ) ⊨ appAt (sh3 P) (suc zero) zero ⟩♯
+      ⟨ (v ∷ u ∷ i ∷ γ) ⊨̃ appAt (sh3 e₁) (suc (suc zero)) (suc zero) ⟩♯
+      × ( ⟨ (v ∷ u ∷ i ∷ γ) ⊨̃ appAt (sh3 e₂) (suc (suc zero)) zero ⟩♯
+        × ( ⟨ (v ∷ u ∷ i ∷ γ) ⊨̃ appAt (sh3 P) (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -1645,7 +1645,7 @@ The last component is the agreement below `i`{.Agda}: for every member `j`{.Agda
 
 ```agda
           × ((j : S) → j .fst ∈ᵗ i .fst
-             → ∥ Σ[ x ∶ S ] ⟨ (x ∷ j ∷ v ∷ u ∷ i ∷ γ) ⊨ Body ⟩♯ ∥♯[ ℓ ]) ) )
+             → ∥ Σ[ x ∶ S ] ⟨ (x ∷ j ∷ v ∷ u ∷ i ∷ γ) ⊨̃ Body ⟩♯ ∥♯[ ℓ ]) ) )
 ```
 
 <!--en-->
@@ -1744,7 +1744,7 @@ The second satisfaction, for `e₂`{.Agda}, is converted in the same way, and th
 ```agda
     unpack : (i u v : S) → Agrees i
            → (j : S) → j .fst ∈ᵗ i .fst
-           → ∥ Σ[ x ∶ S ] ⟨ (x ∷ j ∷ v ∷ u ∷ i ∷ γ) ⊨ Body ⟩♯ ∥♯[ ℓ ]
+           → ∥ Σ[ x ∶ S ] ⟨ (x ∷ j ∷ v ∷ u ∷ i ∷ γ) ⊨̃ Body ⟩♯ ∥♯[ ℓ ]
     unpack i u v hj j hj' = map♯
 ```
 
@@ -1785,7 +1785,7 @@ The second application is treated in the same way, and `map♯`{.Agda} is applie
 <!--/-->
 
 ```agda
-  LexAt-in : Differs → ⟨ γ ⊨ LexAt P a e₁ e₂ ⟩♯
+  LexAt-in : Differs → ⟨ γ ⊨̃ LexAt P a e₁ e₂ ⟩♯
 ```
 
 <!--en-->
@@ -1850,7 +1850,7 @@ The extended environment with the three new entries is named `γ₃`{.Agda}.
 <!--/-->
 
 ```agda
-  LexAt-out : ⟨ γ ⊨ LexAt P a e₁ e₂ ⟩♯ → ∥ Differs ∥♯[ ℓ ]
+  LexAt-out : ⟨ γ ⊨̃ LexAt P a e₁ e₂ ⟩♯ → ∥ Differs ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -2019,7 +2019,7 @@ In the third case the codes and the arities are equal, and the parameter environ
 <!--/-->
 
 ```agda
-  ≺At-in : NameOrderCases → ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
+  ≺At-in : NameOrderCases → ⟨ γ ⊨̃ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
 ```
 
 <!--en-->
@@ -2069,7 +2069,7 @@ In the third case the difference is turned into a satisfaction of `LexAt`{.Agda}
 <!--/-->
 
 ```agda
-  ≺At-out : ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ NameOrderCases ∥♯[ ℓ ]
+  ≺At-out : ⟨ γ ⊨̃ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -2097,7 +2097,7 @@ The function `inner`{.Agda} handles equal codes. It receives the equation of the
     inner : ((lookup s₂ γ) .fst ≡ (lookup s₁ γ) .fst)
           → ((lookup a₁ γ) .fst ∈ᵗ (lookup a₂ γ) .fst)
           ⊎ ( ((lookup a₂ γ) .fst ≡ (lookup a₁ γ) .fst)
-            × ⟨ γ ⊨ LexAt P a₁ e₁ e₂ ⟩♯ )
+            × ⟨ γ ⊨̃ LexAt P a₁ e₁ e₂ ⟩♯ )
           → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
 
@@ -2124,9 +2124,9 @@ The function `outer`{.Agda} receives the outer disjunction as a sum: a satisfact
 <!--/-->
 
 ```agda
-    outer : ⟨ γ ⊨ appAt R s₁ s₂ ⟩♯
+    outer : ⟨ γ ⊨̃ appAt R s₁ s₂ ⟩♯
           ⊎ ( ((lookup s₂ γ) .fst ≡ (lookup s₁ γ) .fst)
-            × ⟨ γ ⊨ ( (var a₁ ∈̇ var a₂)
+            × ⟨ γ ⊨̃ ( (var a₁ ∈̇ var a₂)
                     ∨̇ ( (var a₂ ≐ var a₁) ∧̇ LexAt P a₁ e₁ e₂ ) ) ⟩♯ )
           → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
@@ -2270,7 +2270,7 @@ module _ {n : ℕ} (φ : Formula S (suc (suc (suc (suc (suc (suc n))))))) (γ : 
 ```agda
   Six : Type (ℓ-suc ℓ)
   Six = Σ[ s₁ ∶ S ] Σ[ k₁ ∶ S ] Σ[ p₁ ∶ S ] Σ[ s₂ ∶ S ] Σ[ k₂ ∶ S ] Σ[ p₂ ∶ S ]
-          ⟨ (p₂ ∷ k₂ ∷ s₂ ∷ p₁ ∷ k₁ ∷ s₁ ∷ γ) ⊨ φ ⟩♯
+          ⟨ (p₂ ∷ k₂ ∷ s₂ ∷ p₁ ∷ k₁ ∷ s₁ ∷ γ) ⊨̃ φ ⟩♯
 ```
 
 <!--en-->
@@ -2282,7 +2282,7 @@ module _ {n : ℕ} (φ : Formula S (suc (suc (suc (suc (suc (suc n))))))) (γ : 
 <!--/-->
 
 ```agda
-  ∃₆-in : Six → ⟨ γ ⊨ ∃₆ φ ⟩♯
+  ∃₆-in : Six → ⟨ γ ⊨̃ ∃₆ φ ⟩♯
   ∃₆-in (s₁ , (k₁ , (p₁ , (s₂ , (k₂ , (p₂ , h)))))) =
     ∣ s₁ , ∣ k₁ , ∣ p₁ , ∣ s₂ , ∣ k₂ , ∣ p₂ , h ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯
 ```
@@ -2296,7 +2296,7 @@ module _ {n : ℕ} (φ : Formula S (suc (suc (suc (suc (suc (suc n))))))) (γ : 
 <!--/-->
 
 ```agda
-  ∃₆-out : ⟨ γ ⊨ ∃₆ φ ⟩♯ → ∥ Six ∥♯[ ℓ ]
+  ∃₆-out : ⟨ γ ⊨̃ ∃₆ φ ⟩♯ → ∥ Six ∥♯[ ℓ ]
   ∃₆-out = exists-map (λ s₁ →
     exists-map (λ k₁ →
 ```
@@ -2398,7 +2398,7 @@ module _ {n : ℕ} (R P B C C₀ x y : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  StepAt-in : StepOf → ⟨ γ ⊨ StepAt R P B C C₀ x y ⟩♯
+  StepAt-in : StepOf → ⟨ γ ⊨̃ StepAt R P B C C₀ x y ⟩♯
   StepAt-in = ∃₆-in (StepBody R P B C C₀ x y) γ
 ```
 
@@ -2411,7 +2411,7 @@ module _ {n : ℕ} (R P B C C₀ x y : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  StepAt-out : ⟨ γ ⊨ StepAt R P B C C₀ x y ⟩♯ → ∥ StepOf ∥♯[ ℓ ]
+  StepAt-out : ⟨ γ ⊨̃ StepAt R P B C C₀ x y ⟩♯ → ∥ StepOf ∥♯[ ℓ ]
   StepAt-out = ∃₆-out (StepBody R P B C C₀ x y) γ
 ```
 
@@ -3180,7 +3180,7 @@ The entries at `e₁`{.Agda} and `e₂`{.Agda} are the environments of their par
 <!--/-->
 
 ```agda
-      order-in : t₁ ≺ₙ t₂ → ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
+      order-in : t₁ ≺ₙ t₂ → ⟨ γ ⊨̃ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
 ```
 
 <!--en-->
@@ -3250,7 +3250,7 @@ The parameter vectors are compared by `_≺ᵥ_`{.Agda}. The hypothesis is trans
 <!--/-->
 
 ```agda
-      order-out : ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]
+      order-out : ⟨ γ ⊨̃ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]
 ```
 
 <!--en-->

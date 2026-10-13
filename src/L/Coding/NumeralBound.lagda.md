@@ -29,7 +29,7 @@ module L.Coding.NumeralBound {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; #_; sucV )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; numeral-ord )
 open import L.Constructible {ℓ} Ω♯r using ( Lset; Lset-mono )
@@ -40,20 +40,20 @@ open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 <!--en-->
 ## Membership in the hierarchy
 
-The bounds proved here are memberships of numerals in stages, so we first fix how membership is written. The structure `𝒮ᵥ`{.Agda} gives the hierarchy `V♯`{.Agda} a membership relation whose truth values are null propositions. Opening the structure names its carrier `S`{.Agda}. Viewing its truth values through `sheafTruth V♯`{.Agda} gives the relation `_∈ᵗ_`{.Agda}, where `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x`{.Agda} belongs to `y`{.Agda}.
+The bounds proved here are memberships of numerals in stages, so we first fix how membership is written. The structure `𝒮̃ᵥ`{.Agda} gives the hierarchy `V♯`{.Agda} a membership relation whose truth values are null propositions. Opening the structure names its carrier `S`{.Agda}. Viewing its truth values through `sheafTruth V♯`{.Agda} gives the relation `_∈ᵗ_`{.Agda}, where `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x`{.Agda} belongs to `y`{.Agda}.
 <!--zh-->
 ## [层级]{.term-ref #hierarchy}中的成员关系
 
-本章证明的界都是数码属于某一[层]{.term-ref #stage}，所以先固定成员关系的写法。结构 `𝒮ᵥ`{.Agda} 为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 提供取值于零化命题的成员关系。打开该结构就得到它的载体 `S`{.Agda}。经 `sheafTruth V♯`{.Agda} 来看它的真值，就得到关系 `_∈ᵗ_`{.Agda}，其中 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」这一真值的底层类型。
+本章证明的界都是数码属于某一[层]{.term-ref #stage}，所以先固定成员关系的写法。结构 `𝒮̃ᵥ`{.Agda} 为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 提供取值于零化命题的成员关系。打开该结构就得到它的载体 `S`{.Agda}。经 `sheafTruth V♯`{.Agda} 来看它的真值，就得到关系 `_∈ᵗ_`{.Agda}，其中 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」这一真值的底层类型。
 <!--ja-->
 ## 階層における帰属関係
 
-本章で示す上界はどれも数項がある段階に属するという主張なので、まず帰属関係の書き方を定める。構造 `𝒮ᵥ`{.Agda} は階層 `V♯`{.Agda} に、零化命題に値をとる帰属関係を与える。この構造を開くと台 `S`{.Agda} が得られる。その真理値を `sheafTruth V♯`{.Agda} を通して見ると関係 `_∈ᵗ_`{.Agda} が得られ、`x ∈ᵗ y`{.Agda} は「`x`{.Agda} は `y`{.Agda} に属する」という真理値の基礎型である。
+本章で示す上界はどれも数項がある段階に属するという主張なので、まず帰属関係の書き方を定める。構造 `𝒮̃ᵥ`{.Agda} は階層 `V♯`{.Agda} に、零化命題に値をとる帰属関係を与える。この構造を開くと台 `S`{.Agda} が得られる。その真理値を `sheafTruth V♯`{.Agda} を通して見ると関係 `_∈ᵗ_`{.Agda} が得られ、`x ∈ᵗ y`{.Agda} は「`x`{.Agda} は `y`{.Agda} に属する」という真理値の基礎型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

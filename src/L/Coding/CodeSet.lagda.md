@@ -35,11 +35,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
 open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
@@ -83,7 +83,7 @@ The decoding theorem for codes turns the second condition back into a formula, s
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -95,20 +95,20 @@ The carrier `S`{.Agda} of the constructible universe and its membership `_∈ˢ_
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-The type `SetOf`{.Agda} of a predicate collects the constructible sets whose members are exactly the elements satisfying it, which is the shape of the result of separation. The satisfaction relation `_⊨_`{.Agda} for formulas over `S`{.Agda} is the shared one, imported from `L.Constructible`{.Agda}.
+The type `SetOf`{.Agda} of a predicate collects the constructible sets whose members are exactly the elements satisfying it, which is the shape of the result of separation. The satisfaction relation `_⊨̃_`{.Agda} for formulas over `S`{.Agda} is the shared one, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-谓词的类型 `SetOf`{.Agda} 收集以满足该谓词的元素为全部成员的可构造集合，这正是分离结果的形状。`S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda} 是共用的那个，从 `L.Constructible`{.Agda} 导入。
+谓词的类型 `SetOf`{.Agda} 收集以满足该谓词的元素为全部成员的可构造集合，这正是分离结果的形状。`S`{.Agda} 上公式的满足关系 `_⊨̃_`{.Agda} 是共用的那个，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-述語の型 `SetOf`{.Agda} は、その述語を満たす元をちょうど要素とする構成可能集合を集めたもので、分出の結果の形である。`S`{.Agda} 上の論理式の充足関係 `_⊨_`{.Agda} は共有のものであり、`L.Constructible`{.Agda} から取り込む。
+述語の型 `SetOf`{.Agda} は、その述語を満たす元をちょうど要素とする構成可能集合を集めたもので、分出の結果の形である。`S`{.Agda} 上の論理式の充足関係 `_⊨̃_`{.Agda} は共有のものであり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 
@@ -147,7 +147,7 @@ keyArityAtL c k = ∃̇ (tagAtL (suc c) k zero)
 
 ```agda
 keyArityAtL-out : ∀ {n} (c : Fin n) (k : ℕ) (γ : Vec S n)
-                → ⟨ γ ⊨ keyArityAtL c k ⟩♯
+                → ⟨ γ ⊨̃ keyArityAtL c k ⟩♯
                 → ∥ (Σ[ z ∶ S ] ((lookup c γ) .fst ≡ pr (# k) (z .fst))) ∥♯[ ℓ ]
 ```
 
@@ -176,7 +176,7 @@ keyArityAtL-out c k γ = map♯
 ```agda
 keyArityAtL-in : ∀ {n} (c : Fin n) (k : ℕ) (γ : Vec S n) (z : S)
                → (lookup c γ) .fst ≡ pr (# k) (z .fst)
-               → ⟨ γ ⊨ keyArityAtL c k ⟩♯
+               → ⟨ γ ⊨̃ keyArityAtL c k ⟩♯
 ```
 
 <!--en-->
@@ -222,7 +222,7 @@ arityNumAtL c = ∃̇ (∃̇ (prAtL (suc (suc c)) (suc zero) zero
 
 ```agda
 arityNumAtL-out : ∀ {n} (c : Fin n) (γ : Vec S n)
-                → ⟨ γ ⊨ arityNumAtL c ⟩♯
+                → ⟨ γ ⊨̃ arityNumAtL c ⟩♯
                 → ∥ (Σ[ m ∶ ℕ ] Σ[ z ∶ S ]
                       ((lookup c γ) .fst ≡ pr (# m) (z .fst))) ∥♯[ ℓ ]
 ```
@@ -251,7 +251,7 @@ The function `go`{.Agda} receives the pair atom and the membership of the arity 
 
 ```agda
   go : (ar z : S)
-     → ⟨ (z ∷ ar ∷ γ) ⊨ prAtL (suc (suc c)) (suc zero) zero ⟩♯
+     → ⟨ (z ∷ ar ∷ γ) ⊨̃ prAtL (suc (suc c)) (suc zero) zero ⟩♯
      → ⟨ ar ∈ˢ ωʟ ⟩♯
      → ∥ (Σ[ m ∶ ℕ ] Σ[ z' ∶ S ]
            ((lookup c γ) .fst ≡ pr (# m) (z' .fst))) ∥♯[ ℓ ]
@@ -296,7 +296,7 @@ The pair atom gives an equation of the entry with the pair of the arity and `z`{
 ```agda
 arityNumAtL-in : ∀ {n} (c : Fin n) (γ : Vec S n) (m : ℕ) (z : S)
                → (lookup c γ) .fst ≡ pr (# m) (z .fst)
-               → ⟨ γ ⊨ arityNumAtL c ⟩♯
+               → ⟨ γ ⊨̃ arityNumAtL c ⟩♯
 ```
 
 <!--en-->
@@ -481,7 +481,7 @@ Transitivity of `L`{.Agda} (`isL-trans`{.Agda}) turns a member of the constructi
 
 ```agda
     sepAny : isContr
-      (SetOf (λ x → (x ∈ˢ smallAny .fst) ∧̃ ((x ∷ []) ⊨ isCodeAny A)))
+      (SetOf (λ x → (x ∈ˢ smallAny .fst) ∧̃ ((x ∷ []) ⊨̃ isCodeAny A)))
     sepAny = hasSeparationL (smallAny .fst) (isCodeAny A)
 ```
 
@@ -509,7 +509,7 @@ The second conjunct is proved once, at a variable arity, a variable alphabet pos
   witnessAt-in : ∀ {n k} (b c : Fin n) (γ : Vec S n) (φ : Formula ⟪ A .fst ⟫ k)
                → (lookup b γ) .fst ≡ A .fst
                → (lookup c γ) .fst ≡ (keyS φ) .fst
-               → ⟨ γ ⊨ hasWitnessAt b c ⟩♯
+               → ⟨ γ ⊨̃ hasWitnessAt b c ⟩♯
 ```
 
 <!--en-->
@@ -539,7 +539,7 @@ The second conjunct is proved once, at a variable arity, a variable alphabet pos
 ```agda
   witnessAt-out : ∀ {n} (b c : Fin n) (γ : Vec S n)
                 → (lookup b γ) .fst ≡ A .fst
-                → ⟨ γ ⊨ hasWitnessAt b c ⟩♯
+                → ⟨ γ ⊨̃ hasWitnessAt b c ⟩♯
 ```
 
 <!--en-->
@@ -606,7 +606,7 @@ The type of `viaSlot`{.Agda} states the case: a set `C`{.Agda} that contains the
 <!--/-->
 
 ```agda
-    viaSlot : Σ[ C ∶ S ] ⟨ (C ∷ γ) ⊨ ((var (suc c) ∈̇ var zero)
+    viaSlot : Σ[ C ∶ S ] ⟨ (C ∷ γ) ⊨̃ ((var (suc c) ∈̇ var zero)
                 ∧̇ (closedAt zero ∧̇ shapedAt zero (suc b))) ⟩♯
             → Target
 ```
@@ -637,7 +637,7 @@ The pinned form is the general one at the environment that the naming binder mak
 ```agda
   private
     witness-in : ∀ {n} (φ : Formula ⟪ A .fst ⟫ n)
-               → ⟨ (keyS φ ∷ []) ⊨ hasWitness A ⟩♯
+               → ⟨ (keyS φ ∷ []) ⊨̃ hasWitness A ⟩♯
     witness-in φ = ∣ A , ( refl
       , witnessAt-in zero (suc zero) (A ∷ keyS φ ∷ []) φ refl refl ) ∣♯
 ```
@@ -651,7 +651,7 @@ The pinned form is the general one at the environment that the naming binder mak
 <!--/-->
 
 ```agda
-    witness-out : (x : S) → ⟨ (x ∷ []) ⊨ hasWitness A ⟩♯
+    witness-out : (x : S) → ⟨ (x ∷ []) ⊨̃ hasWitness A ⟩♯
                 → (k : ℕ) (z : S) → x .fst ≡ pr (# k) (z .fst)
                 → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ k ] (x .fst ≡ (keyS ψ) .fst)) ∥♯[ ℓ ]
 ```
@@ -679,7 +679,7 @@ The type of `viaCarrier`{.Agda} states the case: a set `B`{.Agda} equal to the c
 
 ```agda
       viaCarrier : Σ[ B ∶ S ] ⟨ (B ∷ x ∷ [])
-                     ⊨ ((var zero ≐ con A) ∧̇ hasWitnessAt zero (suc zero)) ⟩♯
+                     ⊨̃ ((var zero ≐ con A) ∧̇ hasWitnessAt zero (suc zero)) ⟩♯
                  → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ k ] (x .fst ≡ (keyS ψ) .fst)) ∥♯[ ℓ ]
       viaCarrier (B , (qB , hB)) =
         witnessAt-out zero (suc zero) (B ∷ x ∷ []) qB hB k z qz
@@ -790,7 +790,7 @@ The local definition `sat`{.Agda} reads the specification of the separated set a
 <!--/-->
 
 ```agda
-      sat : ⟨ (x ∷ []) ⊨ isCodeAny A ⟩♯
+      sat : ⟨ (x ∷ []) ⊨̃ isCodeAny A ⟩♯
       sat = subst ⟨_⟩♯ (sepAny .fst .snd x) x∈ .snd
 ```
 

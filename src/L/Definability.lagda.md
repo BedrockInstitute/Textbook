@@ -40,7 +40,7 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Relabelling using ( mapΔ₀; ⊨-map )
 import FOL.Semantics
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮ᵥ; extensionality; ∈-small; locallySmall )
+open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮̃ᵥ; extensionality; ∈-small; locallySmall )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sett-out )
 ```
@@ -48,35 +48,35 @@ open import V.Constructions {ℓ} Ω♯r using ( sett-out )
 <!--en-->
 ## Satisfaction inside a set
 
-Which subsets of a set `A`{.Agda} can be singled out by a first-order formula? The answer is collected in one set, `Def`{.Agda}, and its definition rests on two choices. The formulas take the members of `A`{.Agda} as their constants, so the parameters come from `A`{.Agda}. And satisfaction is read in the structure that membership induces on `A`{.Agda}, where the quantifiers range over the members of `A`{.Agda} only. Opening the structure `𝒮ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} supplies the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class. The connectives of the null propositions come from `Connectives`{.Agda}.
+Which subsets of a set `A`{.Agda} can be singled out by a first-order formula? The answer is collected in one set, `Def`{.Agda}, and its definition rests on two choices. The formulas take the members of `A`{.Agda} as their constants, so the parameters come from `A`{.Agda}. And satisfaction is read in the structure that membership induces on `A`{.Agda}, where the quantifiers range over the members of `A`{.Agda} only. Opening the structure `𝒮̃ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} supplies the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class. The connectives of the null propositions come from `Connectives`{.Agda}.
 <!--zh-->
 ## 集合内部的满足关系
 
-集合 `A`{.Agda} 的哪些子集可以由一阶公式挑选出来？答案收集在一个集合 `Def`{.Agda} 中，它的定义基于两个选择。公式以 `A`{.Agda} 的成员为常元，所以参数来自 `A`{.Agda}。满足关系则在成员关系于 `A`{.Agda} 上诱导的结构中读取，那里量词只在 `A`{.Agda} 的成员上取值。打开结构 `𝒮ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则提供 Type 值的成员关系 `_∈ᵗ_`{.Agda} 与传递类的概念 `Transitive`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}。
+集合 `A`{.Agda} 的哪些子集可以由一阶公式挑选出来？答案收集在一个集合 `Def`{.Agda} 中，它的定义基于两个选择。公式以 `A`{.Agda} 的成员为常元，所以参数来自 `A`{.Agda}。满足关系则在成员关系于 `A`{.Agda} 上诱导的结构中读取，那里量词只在 `A`{.Agda} 的成员上取值。打开结构 `𝒮̃ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则提供 Type 值的成员关系 `_∈ᵗ_`{.Agda} 与传递类的概念 `Transitive`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}。
 <!--ja-->
 ## 集合の内部での充足関係
 
-集合 `A`{.Agda} のどの部分集合が一階論理式で取り出せるだろうか。答えは一つの集合 `Def`{.Agda} に集められ、その定義は二つの選択に基づく。論理式は `A`{.Agda} の成員を定数とするので、パラメータは `A`{.Agda} から来る。そして充足は、帰属関係が `A`{.Agda} の上に誘導する構造の中で読まれ、そこでは量化子は `A`{.Agda} の成員だけを動く。構造 `𝒮ᵥ`{.Agda} を開くと台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} と推移的クラスの概念 `Transitive`{.Agda} を与える。零化命題の結合子は `Connectives`{.Agda} から来る。
+集合 `A`{.Agda} のどの部分集合が一階論理式で取り出せるだろうか。答えは一つの集合 `Def`{.Agda} に集められ、その定義は二つの選択に基づく。論理式は `A`{.Agda} の成員を定数とするので、パラメータは `A`{.Agda} から来る。そして充足は、帰属関係が `A`{.Agda} の上に誘導する構造の中で読まれ、そこでは量化子は `A`{.Agda} の成員だけを動く。構造 `𝒮̃ᵥ`{.Agda} を開くと台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} と推移的クラスの概念 `Transitive`{.Agda} を与える。零化命題の結合子は `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 open Connectives {ℓ}
 ```
 
 <!--en-->
 ## The definable subsets of a set
 
-Everything below is relative to one set `A`{.Agda}, so it lives in the module `DefOf`{.Agda}. The class `M`{.Agda} selects the members of `A`{.Agda}, and the structure `𝒮M`{.Agda} is the one that `𝒮ᵥ`{.Agda} induces on them. A formula with constants from the presentation `⟪ A ⟫`{.Agda} is read in this structure, and the constant `m`{.Agda} denotes the member `ι m`{.Agda}. The truth value of such a formula lives at level `ℓ-suc ℓ`{.Agda}, one level above the index types of sets. Every quantifier of such a formula is bounded by `A`{.Agda}, so each truth value has a small copy, and a small copy can index a set. This is how the subset that a formula defines becomes a set of the hierarchy.
+Everything below is relative to one set `A`{.Agda}, so it lives in the module `DefOf`{.Agda}. The class `M`{.Agda} selects the members of `A`{.Agda}, and the structure `𝒮M`{.Agda} is the one that `𝒮̃ᵥ`{.Agda} induces on them. A formula with constants from the presentation `⟪ A ⟫`{.Agda} is read in this structure, and the constant `m`{.Agda} denotes the member `ι m`{.Agda}. The truth value of such a formula lives at level `ℓ-suc ℓ`{.Agda}, one level above the index types of sets. Every quantifier of such a formula is bounded by `A`{.Agda}, so each truth value has a small copy, and a small copy can index a set. This is how the subset that a formula defines becomes a set of the hierarchy.
 <!--zh-->
 ## 集合的可定义子集
 
-以下一切都相对于一个集合 `A`{.Agda}，所以都在模块 `DefOf`{.Agda} 中。类 `M`{.Agda} 选出 `A`{.Agda} 的成员，结构 `𝒮M`{.Agda} 就是 `𝒮ᵥ`{.Agda} 在这些成员上诱导的结构。以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式在这个结构中读取，常元 `m`{.Agda} 指称成员 `ι m`{.Agda}。这样的公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，比集合的索引类型高一级。这样的公式的每个量词都以 `A`{.Agda} 为界，所以每个真值都有小副本，而小副本可以为集合充当索引。公式所定义的子集就是这样成为累积层级的集合的。
+以下一切都相对于一个集合 `A`{.Agda}，所以都在模块 `DefOf`{.Agda} 中。类 `M`{.Agda} 选出 `A`{.Agda} 的成员，结构 `𝒮M`{.Agda} 就是 `𝒮̃ᵥ`{.Agda} 在这些成员上诱导的结构。以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式在这个结构中读取，常元 `m`{.Agda} 指称成员 `ι m`{.Agda}。这样的公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，比集合的索引类型高一级。这样的公式的每个量词都以 `A`{.Agda} 为界，所以每个真值都有小副本，而小副本可以为集合充当索引。公式所定义的子集就是这样成为累积层级的集合的。
 <!--ja-->
 ## 集合の定義可能部分集合
 
-以下はすべて一つの集合 `A`{.Agda} に相対的なので、モジュール `DefOf`{.Agda} の中にある。クラス `M`{.Agda} は `A`{.Agda} の成員を選び、構造 `𝒮M`{.Agda} は `𝒮ᵥ`{.Agda} がそれらの上に誘導する構造である。提示 `⟪ A ⟫`{.Agda} の成員を定数とする論理式はこの構造の中で読まれ、定数 `m`{.Agda} は成員 `ι m`{.Agda} を指す。そのような論理式の真理値はレベル `ℓ-suc ℓ`{.Agda}、すなわち集合の添字型より一つ上にある。そのような論理式の量化子はどれも `A`{.Agda} で有界なので、各真理値は小さな複製をもち、小さな複製は集合の添字になれる。こうして論理式が定義する部分集合は階層の集合になる。
+以下はすべて一つの集合 `A`{.Agda} に相対的なので、モジュール `DefOf`{.Agda} の中にある。クラス `M`{.Agda} は `A`{.Agda} の成員を選び、構造 `𝒮M`{.Agda} は `𝒮̃ᵥ`{.Agda} がそれらの上に誘導する構造である。提示 `⟪ A ⟫`{.Agda} の成員を定数とする論理式はこの構造の中で読まれ、定数 `m`{.Agda} は成員 `ι m`{.Agda} を指す。そのような論理式の真理値はレベル `ℓ-suc ℓ`{.Agda}、すなわち集合の添字型より一つ上にある。そのような論理式の量化子はどれも `A`{.Agda} で有界なので、各真理値は小さな複製をもち、小さな複製は集合の添字になれる。こうして論理式が定義する部分集合は階層の集合になる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -114,16 +114,16 @@ module DefOf (A : S) where
 ```
 
 <!--en-->
-**Definition** (`𝒮M`{.Agda}) The induced structure is the restriction `𝒮ᵥ ↾ M`{.Agda}. Its equality and membership are those of the hierarchy, read on first components.
+**Definition** (`𝒮M`{.Agda}) The induced structure is the restriction `𝒮̃ᵥ ↾ M`{.Agda}. Its equality and membership are those of the hierarchy, read on first components.
 <!--zh-->
-**定义** (`𝒮M`{.Agda}) 诱导结构是限制 `𝒮ᵥ ↾ M`{.Agda}。它的等词与成员关系就是累积层级的，作用于第一分量。
+**定义** (`𝒮M`{.Agda}) 诱导结构是限制 `𝒮̃ᵥ ↾ M`{.Agda}。它的等词与成员关系就是累积层级的，作用于第一分量。
 <!--ja-->
-**定義** (`𝒮M`{.Agda}) 誘導された構造は制限 `𝒮ᵥ ↾ M`{.Agda} である。その等号と帰属関係は階層のものであり、第一成分の上で読む。
+**定義** (`𝒮M`{.Agda}) 誘導された構造は制限 `𝒮̃ᵥ ↾ M`{.Agda} である。その等号と帰属関係は階層のものであり、第一成分の上で読む。
 <!--/-->
 
 ```agda
   𝒮M : ZFStructure (ℓ-suc ℓ) _
-  𝒮M = 𝒮ᵥ ↾ M
+  𝒮M = 𝒮̃ᵥ ↾ M
 ```
 
 <!--en-->
@@ -721,7 +721,7 @@ The reading in the induced structure and the reading in the hierarchy agree on `
 <!--/-->
 
 ```agda
-    module Abs = FOL.Absoluteness.Single 𝒮ᵥ sheafTruth sheafUniform M Atrans
+    module Abs = FOL.Absoluteness.Single 𝒮̃ᵥ sheafTruth sheafUniform M Atrans
 ```
 
 <!--en-->

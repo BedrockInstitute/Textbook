@@ -17,7 +17,7 @@ open import Base.DoubleNegationSheaf
   using ( Ω♯; Ω♯⁺; ⟨_⟩♯; isSheaf; isNull; null∧; stable→null; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
         ; absurd♯; extract; ∥∥♯→¬¬ )
 open import Base.InternalClassical
-  using ( hasSize; null→stable; null→stableˢ; Stable≡; Extraction; isSheaf↔Extraction; byCasesˢ; ¬¬♯ )
+  using ( hasSize; null→stable; null→stableˢ; Stable≡; Extraction; isSheaf↔Extraction; byCasesˢ; ∃̄[∶]-syntax )
 open import Base.Resizing
   using ( NullResizing; StableResizing; NullResizing↔SheafLift; Separated; Ω♯Resizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; Extracts; module TruthView )
@@ -66,43 +66,43 @@ stable≡V♯ x y = null→stableˢ (Path♯ x y) (locallySmall x y) (nullPath x
 <!--en-->
 ## The stable structure
 
-The hierarchy chapter made `V♯`{.Agda} a structure `𝒮ᵥ`{.Agda} whose truth values are the null propositions one level up, tested at level `ℓ`{.Agda}. The stable reading needs a second structure on the same carrier, with truth values in `Ω♯ (ℓ-suc ℓ)`{.Agda}. Its names are collected in the module `Stable`{.Agda}, which fixes the level `ℓ`{.Agda}; outside the module they are written with the prefix, as in `Stable.𝒮ᵥ`{.Agda}, which keeps them apart from the names of the hierarchy chapter.
+The hierarchy chapter made `V♯`{.Agda} a structure `𝒮̃ᵥ`{.Agda} whose truth values are the null propositions one level up, tested at level `ℓ`{.Agda}. The stable reading needs a second structure on the same carrier, with truth values in `Ω♯ (ℓ-suc ℓ)`{.Agda}. Its definitions sit in a module that fixes the level `ℓ`{.Agda}. Where the two readings differ, a mark on the symbol tells them apart: a tilde for the sheaf reading of the hierarchy chapter, as in `𝒮̃ᵥ`{.Agda}, and a bar for the stable reading, as in `𝒮̄ᵥ`{.Agda}.
 <!--zh-->
 ## 稳定结构
 
-累积层级一章把 `V♯`{.Agda} 做成结构 `𝒮ᵥ`{.Agda}，其真值是在等级 `ℓ`{.Agda} 上检验的高一级零化命题。稳定读法需要同一载体上的第二个结构，其真值位于 `Ω♯ (ℓ-suc ℓ)`{.Agda}。它的名字都收在固定等级 `ℓ`{.Agda} 的模块 `Stable`{.Agda} 中；在模块之外，这些名字带着前缀书写，例如 `Stable.𝒮ᵥ`{.Agda}，从而与累积层级一章的名字区分开。
+累积层级一章把 `V♯`{.Agda} 做成结构 `𝒮̃ᵥ`{.Agda}，其真值是在等级 `ℓ`{.Agda} 上检验的高一级零化命题。稳定读法需要同一载体上的第二个结构，其真值位于 `Ω♯ (ℓ-suc ℓ)`{.Agda}。它的定义位于一个固定等级 `ℓ`{.Agda} 的模块中。两种读法不同之处，由符号上的标记区分：波浪号表示累积层级一章的层读法，例如 `𝒮̃ᵥ`{.Agda}；横线表示稳定读法，例如 `𝒮̄ᵥ`{.Agda}。
 <!--ja-->
 ## 安定な構造
 
-累積階層の章は `V♯`{.Agda} を、レベル `ℓ`{.Agda} で検査される一つ上の零化命題を真理値とする構造 `𝒮ᵥ`{.Agda} にした。安定な読み方には、同じ台の上の、`Ω♯ (ℓ-suc ℓ)`{.Agda} に真理値をとる第二の構造が要る。その名前はレベル `ℓ`{.Agda} を固定するモジュール `Stable`{.Agda} にまとめる。モジュールの外では `Stable.𝒮ᵥ`{.Agda} のように接頭辞をつけて書き、累積階層の章の名前と区別する。
+累積階層の章は `V♯`{.Agda} を、レベル `ℓ`{.Agda} で検査される一つ上の零化命題を真理値とする構造 `𝒮̃ᵥ`{.Agda} にした。安定な読み方には、同じ台の上の、`Ω♯ (ℓ-suc ℓ)`{.Agda} に真理値をとる第二の構造が要る。その定義はレベル `ℓ`{.Agda} を固定するモジュールに置く。二つの読み方が異なるところでは、記号の上の印で区別する。波線は累積階層の章の層の読み方を表し (`𝒮̃ᵥ`{.Agda} など)、横線は安定な読み方を表す (`𝒮̄ᵥ`{.Agda} など)。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Stable {ℓ : Level} where
+module _ {ℓ : Level} where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-Membership in the hierarchy chapter is the null proposition `x ∈ y`{.Agda} one level up, and `x ∈ᵗ y`{.Agda} is its underlying type. That type is taken from the truth-value view of the structure `V.Hierarchy.𝒮ᵥ`{.Agda}; the module defines its own membership below, so it refers to that structure by its full name.
+Membership in the hierarchy chapter is the null proposition `x ∈ y`{.Agda} one level up, and `x ∈ᵗ y`{.Agda} is its underlying type. That type is taken from the truth-value view of the structure `V.Hierarchy.𝒮̃ᵥ`{.Agda}, which the module refers to by its full name.
 <!--zh-->
-在累积层级一章中，成员关系是高一级的零化命题 `x ∈ y`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是它的底层类型。这个类型取自结构 `V.Hierarchy.𝒮ᵥ`{.Agda} 的真值视图；由于本模块在下面定义自己的成员关系，它用全名引用那个结构。
+在累积层级一章中，成员关系是高一级的零化命题 `x ∈ y`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是它的底层类型。这个类型取自结构 `V.Hierarchy.𝒮̃ᵥ`{.Agda} 的真值视图，本模块用全名引用那个结构。
 <!--ja-->
-累積階層の章では、帰属は一つ上の零化命題 `x ∈ y`{.Agda} であり、`x ∈ᵗ y`{.Agda} はその基礎型である。この型は構造 `V.Hierarchy.𝒮ᵥ`{.Agda} の真理値の見方から取る。このモジュールは以下で自分の帰属を定義するので、その構造を完全な名前で参照する。
+累積階層の章では、帰属は一つ上の零化命題 `x ∈ y`{.Agda} であり、`x ∈ᵗ y`{.Agda} はその基礎型である。この型は構造 `V.Hierarchy.𝒮̃ᵥ`{.Agda} の真理値の見方から取る。このモジュールはその構造を完全な名前で参照する。
 <!--/-->
 
 ```agda
-  open TruthView (V.Hierarchy.𝒮ᵥ {ℓ}) (sheafTruth V♯) using ( _∈ᵗ_ )
+  open TruthView (V.Hierarchy.𝒮̃ᵥ {ℓ}) (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-**Lemma** (`stable∈`{.Agda}) Membership satisfies double-negation elimination. Its small copy `s`{.Agda}, given by `∈-small`{.Agda} of the hierarchy chapter, is a small truth value with nullness `∈-smallNull`{.Agda}, hence stable by `null→stable`{.Agda}. A double negation of the membership becomes, through the equivalence `s .snd`{.Agda}, a double negation of the copy, and the proof of the copy goes back along the inverse.
+**Lemma** (`stable∈`{.Agda}) Membership satisfies double-negation elimination. Its small copy `s`{.Agda}, given by `V.Hierarchy.∈-small`{.Agda} of the hierarchy chapter, is a small truth value with nullness `∈-smallNull`{.Agda}, hence stable by `null→stable`{.Agda}. A double negation of the membership becomes, through the equivalence `s .snd`{.Agda}, a double negation of the copy, and the proof of the copy goes back along the inverse.
 <!--zh-->
-**引理** (`stable∈`{.Agda}) 成员关系满足双重否定消除。它的小副本 `s`{.Agda} 由累积层级一章的 `∈-small`{.Agda} 给出，是带有零化性 `∈-smallNull`{.Agda} 的小真值，因而由 `null→stable`{.Agda} 是稳定的。成员关系的双重否定经等价 `s .snd`{.Agda} 变为副本的双重否定，副本的证明再沿逆映射回到成员关系。
+**引理** (`stable∈`{.Agda}) 成员关系满足双重否定消除。它的小副本 `s`{.Agda} 由累积层级一章的 `V.Hierarchy.∈-small`{.Agda} 给出，是带有零化性 `∈-smallNull`{.Agda} 的小真值，因而由 `null→stable`{.Agda} 是稳定的。成员关系的双重否定经等价 `s .snd`{.Agda} 变为副本的双重否定，副本的证明再沿逆映射回到成员关系。
 <!--ja-->
-**補題** (`stable∈`{.Agda}) 帰属は二重否定除去を満たす。累積階層の章の `∈-small`{.Agda} が与えるその小さな複製 `s`{.Agda} は、零化性 `∈-smallNull`{.Agda} をもつ小さな真理値であり、`null→stable`{.Agda} により安定である。帰属の二重否定は同値 `s .snd`{.Agda} によって複製の二重否定になり、複製の証明は逆写像に沿って帰属へ戻る。
+**補題** (`stable∈`{.Agda}) 帰属は二重否定除去を満たす。累積階層の章の `V.Hierarchy.∈-small`{.Agda} が与えるその小さな複製 `s`{.Agda} は、零化性 `∈-smallNull`{.Agda} をもつ小さな真理値であり、`null→stable`{.Agda} により安定である。帰属の二重否定は同値 `s .snd`{.Agda} によって複製の二重否定になり、複製の証明は逆写像に沿って帰属へ戻る。
 <!--/-->
 
 ```agda
@@ -193,29 +193,29 @@ Both atoms are sealed with `opaque`{.Agda} where they are defined, together with
 ```
 
 <!--en-->
-**Construction** (`∈-small`{.Agda}) Stable membership has a small copy, the copy `V.Hierarchy.∈-small`{.Agda} of its underlying type.
+**Construction** (`stable∈-small`{.Agda}) Stable membership has a small copy, the copy `V.Hierarchy.∈-small`{.Agda} of its underlying type.
 <!--zh-->
-**构造** (`∈-small`{.Agda}) 稳定的成员关系有小副本，就是其底层类型的副本 `V.Hierarchy.∈-small`{.Agda}。
+**构造** (`stable∈-small`{.Agda}) 稳定的成员关系有小副本，就是其底层类型的副本 `V.Hierarchy.∈-small`{.Agda}。
 <!--ja-->
-**構成** (`∈-small`{.Agda}) 安定な帰属は小さな複製をもち、それは基礎型の複製 `V.Hierarchy.∈-small`{.Agda} である。
+**構成** (`stable∈-small`{.Agda}) 安定な帰属は小さな複製をもち、それは基礎型の複製 `V.Hierarchy.∈-small`{.Agda} である。
 <!--/-->
 
 ```agda
-    ∈-small : (x y : V♯ {ℓ}) → hasSize ℓ ((x ∈ y) .fst)
-    ∈-small = V.Hierarchy.∈-small
+    stable∈-small : (x y : V♯ {ℓ}) → hasSize ℓ ((x ∈ y) .fst)
+    stable∈-small = V.Hierarchy.∈-small
 ```
 
 <!--en-->
-**Construction** (`𝒮ᵥ`{.Agda}) The stable structure of the hierarchy has carrier `V♯`{.Agda}, a set by `trunc`{.Agda}, and the two stable atoms as its relations.
+**Construction** (`𝒮̄ᵥ`{.Agda}) The stable structure of the hierarchy has carrier `V♯`{.Agda}, a set by `trunc`{.Agda}, and the two stable atoms as its relations.
 <!--zh-->
-**构造** (`𝒮ᵥ`{.Agda}) 累积层级的稳定结构以 `V♯`{.Agda} 为载体 (由 `trunc`{.Agda} 知其为集合)，以两个稳定原子为关系。
+**构造** (`𝒮̄ᵥ`{.Agda}) 累积层级的稳定结构以 `V♯`{.Agda} 为载体 (由 `trunc`{.Agda} 知其为集合)，以两个稳定原子为关系。
 <!--ja-->
-**構成** (`𝒮ᵥ`{.Agda}) 累積階層の安定な構造は、`V♯`{.Agda} を台とし (`trunc`{.Agda} により集合である)、二つの安定な原子を関係とする。
+**構成** (`𝒮̄ᵥ`{.Agda}) 累積階層の安定な構造は、`V♯`{.Agda} を台とし (`trunc`{.Agda} により集合である)、二つの安定な原子を関係とする。
 <!--/-->
 
 ```agda
-  𝒮ᵥ : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
-  𝒮ᵥ = record { S = V♯ ; isSetS = trunc ; _≈ˢ_ = _≈_ ; _∈ˢ_ = _∈_ }
+  𝒮̄ᵥ : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
+  𝒮̄ᵥ = record { S = V♯ ; isSetS = trunc ; _≈ˢ_ = _≈_ ; _∈ˢ_ = _∈_ }
 ```
 
 </div>
@@ -307,7 +307,7 @@ NullResizing→Description nr = NullResizing↔SheafLift .fst nr V♯ trunc isSh
 
 ```agda
 Description→StableResizing : ∀ {ℓ} → Description ℓ → StableResizing ℓ
-Description→StableResizing {ℓ} ds = Separated V♯ ds one ∅ (λ y → Stable.∈-small ∅ y .fst) s₀ s₁
+Description→StableResizing {ℓ} ds = Separated V♯ ds one ∅ (λ y → stable∈-small ∅ y .fst) s₀ s₁
 ```
 
 <!--en-->
@@ -334,8 +334,8 @@ The predicate holds at `one`{.Agda}: the empty set belongs to it at its only ind
 <!--/-->
 
 ```agda
-  s₀ : ⟨ Stable.∈-small ∅ one .fst ⟩
-  s₀ = equivFun (Stable.∈-small ∅ one .snd) (Stable.∈← ∣ tt* , refl ∣♯)
+  s₀ : ⟨ stable∈-small ∅ one .fst ⟩
+  s₀ = equivFun (stable∈-small ∅ one .snd) (∈← ∣ tt* , refl ∣♯)
 ```
 
 <!--en-->
@@ -347,8 +347,8 @@ The predicate fails at `∅`{.Agda}: a member of the empty set would have an ind
 <!--/-->
 
 ```agda
-  s₁ : ⟨ Stable.∈-small ∅ ∅ .fst ⟩ → ⊥₀
-  s₁ t = absurd♯ (λ u → ⊥*-rec (u .fst)) (Stable.∈→ (invEq (Stable.∈-small ∅ ∅ .snd) t))
+  s₁ : ⟨ stable∈-small ∅ ∅ .fst ⟩ → ⊥₀
+  s₁ t = absurd♯ (λ u → ⊥*-rec (u .fst)) (∈→ (invEq (stable∈-small ∅ ∅ .snd) t))
 ```
 
 <!--en-->
@@ -395,57 +395,45 @@ module LeastOrdinal {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 <div class="submodule-fold-content">
 
 <!--en-->
-The module uses the hierarchy at level `ℓ`{.Agda} with its structure `𝒮ᵥ`{.Agda}, together with separation `sep`{.Agda} and induction `∈-induction`{.Agda} along membership. From the chapters on ordinals it takes the ordinal predicate with its closure facts and the comparison `ord-tri`{.Agda}, and from the presentations the small copies `∃∈-small`{.Agda} of bounded existentials.
+The module uses the hierarchy at level `ℓ`{.Agda} with its structure `𝒮̃ᵥ`{.Agda}, together with separation `sep`{.Agda} and induction `∈-induction`{.Agda} along membership. From the chapters on ordinals it takes the ordinal predicate with its closure facts and the comparison `ord-tri`{.Agda}, and from the presentations the small copies `∃∈-small`{.Agda} of bounded existentials.
 <!--zh-->
-本模块使用等级 `ℓ`{.Agda} 上的累积层级及其结构 `𝒮ᵥ`{.Agda}，以及分离 `sep`{.Agda} 与沿成员关系的归纳 `∈-induction`{.Agda}。它从关于序数的各章取来序数谓词及其封闭性事实与比较 `ord-tri`{.Agda}，从呈现一章取来有界存在量化的小副本 `∃∈-small`{.Agda}。
+本模块使用等级 `ℓ`{.Agda} 上的累积层级及其结构 `𝒮̃ᵥ`{.Agda}，以及分离 `sep`{.Agda} 与沿成员关系的归纳 `∈-induction`{.Agda}。它从关于序数的各章取来序数谓词及其封闭性事实与比较 `ord-tri`{.Agda}，从呈现一章取来有界存在量化的小副本 `∃∈-small`{.Agda}。
 <!--ja-->
-このモジュールは、レベル `ℓ`{.Agda} の累積階層とその構造 `𝒮ᵥ`{.Agda}、分離 `sep`{.Agda}、帰属関係に沿った帰納法 `∈-induction`{.Agda} を使う。順序数の章からは順序数の述語とその閉性、比較 `ord-tri`{.Agda} を取り、提示の章からは有界な存在量化の小さな複製 `∃∈-small`{.Agda} を取る。
+このモジュールは、レベル `ℓ`{.Agda} の累積階層とその構造 `𝒮̃ᵥ`{.Agda}、分離 `sep`{.Agda}、帰属関係に沿った帰納法 `∈-induction`{.Agda} を使う。順序数の章からは順序数の述語とその閉性、比較 `ord-tri`{.Agda} を取り、提示の章からは有界な存在量化の小さな複製 `∃∈-small`{.Agda} を取る。
 <!--/-->
 
 ```agda
-  open V.Hierarchy {ℓ} using ( 𝒮ᵥ; sep; ∈-induction )
+  open V.Hierarchy {ℓ} using ( 𝒮̃ᵥ; sep; ∈-induction )
   open V.Presentation {ℓ} Ω♯r using ( ∃∈-small )
   open V.Ordinal {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; mem-ord )
   open V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 ```
 
 <!--en-->
-As in the chapters on ordinals, we open the structure `𝒮ᵥ`{.Agda}, write `x ∈ᵗ y`{.Agda} for the membership type, and decide propositions with small copies by `byCasesˢ`{.Agda}. A small copy of the property is therefore a hypothesis of the existence theorems below; membership has one with no assumption, so membership of a fixed set in a set built from the ordinal is such a property, as membership in a [stage]{.term-ref #stage} of the [constructible hierarchy]{.term-ref #constructible-hierarchy} will be. For an unbounded property the copies are not available; there the description principle supplies the least ordinal directly, provided the property is stable (`describeLeastOrd`{.Agda}).
+As in the chapters on ordinals, we open the structure `𝒮̃ᵥ`{.Agda}, write `x ∈ᵗ y`{.Agda} for the membership type, and decide propositions with small copies by `byCasesˢ`{.Agda}. A small copy of the property is therefore a hypothesis of the existence theorems below; membership has one with no assumption, so membership of a fixed set in a set built from the ordinal is such a property, as membership in a [stage]{.term-ref #stage} of the [constructible hierarchy]{.term-ref #constructible-hierarchy} will be. For an unbounded property the copies are not available; there the description principle supplies the least ordinal directly, provided the property is stable (`describeLeastOrd`{.Agda}).
 <!--zh-->
-与关于序数的各章一样，我们打开结构 `𝒮ᵥ`{.Agda}，用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型，并用 `byCasesˢ`{.Agda} 判定有小副本的命题。因此性质的小副本是下面存在性定理的前提；成员关系无需任何假设就有小副本，所以一个固定集合属于由序数构造的集合，就是这样的性质；属于[可构造层级]{.term-ref #constructible-hierarchy}的某一[层]{.term-ref #stage}将是一例。对无界的性质没有这样的副本；只要性质是稳定的，描述原理就直接提供最小序数 (`describeLeastOrd`{.Agda})。
+与关于序数的各章一样，我们打开结构 `𝒮̃ᵥ`{.Agda}，用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型，并用 `byCasesˢ`{.Agda} 判定有小副本的命题。因此性质的小副本是下面存在性定理的前提；成员关系无需任何假设就有小副本，所以一个固定集合属于由序数构造的集合，就是这样的性质；属于[可构造层级]{.term-ref #constructible-hierarchy}的某一[层]{.term-ref #stage}将是一例。对无界的性质没有这样的副本；只要性质是稳定的，描述原理就直接提供最小序数 (`describeLeastOrd`{.Agda})。
 <!--ja-->
-順序数の章と同様に、構造 `𝒮ᵥ`{.Agda} を開き、帰属の型を `x ∈ᵗ y`{.Agda} と書き、小さな複製をもつ命題を `byCasesˢ`{.Agda} で判定する。したがって性質の小さな複製は、以下の存在定理の仮定である。帰属は仮定なしに複製をもつので、固定した集合が順序数から作られる集合に属することはそのような性質であり、[構成可能階層]{.term-ref #constructible-hierarchy}の[段階]{.term-ref #stage}への所属がその例になる。有界でない性質にはそのような複製がない。そこでは、性質が安定でありさえすれば、記述原理が最小の順序数を直接与える (`describeLeastOrd`{.Agda})。
+順序数の章と同様に、構造 `𝒮̃ᵥ`{.Agda} を開き、帰属の型を `x ∈ᵗ y`{.Agda} と書き、小さな複製をもつ命題を `byCasesˢ`{.Agda} で判定する。したがって性質の小さな複製は、以下の存在定理の仮定である。帰属は仮定なしに複製をもつので、固定した集合が順序数から作られる集合に属することはそのような性質であり、[構成可能階層]{.term-ref #constructible-hierarchy}の[段階]{.term-ref #stage}への所属がその例になる。有界でない性質にはそのような複製がない。そこでは、性質が安定でありさえすれば、記述原理が最小の順序数を直接与える (`describeLeastOrd`{.Agda})。
 <!--/-->
 
 ```agda
-  open ZFStructure 𝒮ᵥ
-  open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+  open ZFStructure 𝒮̃ᵥ
+  open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `SV.stable∈`{.Agda} says that membership is stable.
+**Lemma** (`stableIsOrd`{.Agda}) Being an ordinal is stable. Both components conclude a membership, and membership is stable by `stable∈`{.Agda}; a double negation of the ordinal property gives a double negation of each such membership.
 <!--zh-->
-累积层级的稳定读法经一个私有缩写来引用；其中的引理 `SV.stable∈`{.Agda} 说成员关系是稳定的。
+**引理** (`stableIsOrd`{.Agda}) 是序数这一性质是稳定的。两个分量的结论都是成员关系，而成员关系由 `stable∈`{.Agda} 是稳定的；序数性质的双重否定给出每个这样的成员关系的双重否定。
 <!--ja-->
-累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `SV.stable∈`{.Agda} は、帰属が安定であることを述べる。
-<!--/-->
-
-```agda
-  private module SV = Stable {ℓ}
-```
-
-<!--en-->
-**Lemma** (`stableIsOrd`{.Agda}) Being an ordinal is stable. Both components conclude a membership, and membership is stable by `SV.stable∈`{.Agda}; a double negation of the ordinal property gives a double negation of each such membership.
-<!--zh-->
-**引理** (`stableIsOrd`{.Agda}) 是序数这一性质是稳定的。两个分量的结论都是成员关系，而成员关系由 `SV.stable∈`{.Agda} 是稳定的；序数性质的双重否定给出每个这样的成员关系的双重否定。
-<!--ja-->
-**補題** (`stableIsOrd`{.Agda}) 順序数であることは安定である。二つの成分の結論はどちらも帰属であり、帰属は `SV.stable∈`{.Agda} により安定である。順序数であることの二重否定から、そのような帰属のそれぞれの二重否定が得られる。
+**補題** (`stableIsOrd`{.Agda}) 順序数であることは安定である。二つの成分の結論はどちらも帰属であり、帰属は `stable∈`{.Agda} により安定である。順序数であることの二重否定から、そのような帰属のそれぞれの二重否定が得られる。
 <!--/-->
 
 ```agda
   stableIsOrd : (α : S) → ((IsOrd α → ⊥₀) → ⊥₀) → IsOrd α
-  stableIsOrd α nn = (λ {x} {y} y∈x x∈α → SV.stable∈ y α λ k → nn λ o → k (o .fst y∈x x∈α))
-                   , λ x x∈α {u} {v} v∈u u∈x → SV.stable∈ v x λ k → nn λ o → k (o .snd x x∈α v∈u u∈x)
+  stableIsOrd α nn = (λ {x} {y} y∈x x∈α → stable∈ y α λ k → nn λ o → k (o .fst y∈x x∈α))
+                   , λ x x∈α {u} {v} v∈u u∈x → stable∈ v x λ k → nn λ o → k (o .snd x x∈α v∈u u∈x)
 ```
 
 <!--en-->
@@ -738,7 +726,7 @@ Two least witnesses are equal by `least-unique`{.Agda}. It remains to show that 
 <!--/-->
 
 ```agda
-        exists : ⟨ ¬¬♯ (Σ[ α ∶ S ] ⟨ LeastΩ α ⟩♯) ⟩♯
+        exists : ⟨ ∃̄[ α ∶ S ] LeastΩ α ⟩♯
         exists k = nn λ (α , o , p) → ∥∥♯→¬¬ (leastOrdBelow (λ β → stable-small ds (P β .fst) (stab β)) α o p) k
 ```
 
@@ -751,12 +739,12 @@ Two least witnesses are equal by `least-unique`{.Agda}. It remains to show that 
 <!--en-->
 ## Recap
 
-The stable reading of the hierarchy costs nothing at the level of truth values: equality and membership are stable because they have small copies, and the module `Stable`{.Agda} packages them as the structure `Stable.𝒮ᵥ`{.Agda}. What the reading cannot provide for free is unbounded existence as data. The description principle `Description ℓ`{.Agda} supplies it: the hierarchy is a sheaf one level up, which is the same as the extraction principle for `V♯`{.Agda} and gives the definite descriptions `describe`{.Agda}. It is a property of one carrier, placed between two principles about propositions: null resizing implies it (`NullResizing→Description`{.Agda}), and it implies stable resizing (`Description→StableResizing`{.Agda}). The book assumes the principle itself, together with Ω♯-resizing; both follow from Ω⁺-resizing. Its first use is the least ordinal: a property of ordinals with small copies that some ordinal satisfies has a least ordinal as data with no assumption (`leastOrd`{.Agda}), because least ordinals are unique (`least-unique`{.Agda}), and under the description principle a stable property satisfied up to double negation has one too (`describeLeastOrd`{.Agda}).
+The stable reading of the hierarchy costs nothing at the level of truth values: equality and membership are stable because they have small copies, and they form the structure `𝒮̄ᵥ`{.Agda}. What the reading cannot provide for free is unbounded existence as data. The description principle `Description ℓ`{.Agda} supplies it: the hierarchy is a sheaf one level up, which is the same as the extraction principle for `V♯`{.Agda} and gives the definite descriptions `describe`{.Agda}. It is a property of one carrier, placed between two principles about propositions: null resizing implies it (`NullResizing→Description`{.Agda}), and it implies stable resizing (`Description→StableResizing`{.Agda}). The book assumes the principle itself, together with Ω♯-resizing; both follow from Ω⁺-resizing. Its first use is the least ordinal: a property of ordinals with small copies that some ordinal satisfies has a least ordinal as data with no assumption (`leastOrd`{.Agda}), because least ordinals are unique (`least-unique`{.Agda}), and under the description principle a stable property satisfied up to double negation has one too (`describeLeastOrd`{.Agda}).
 
 | Statement | Cost |
 | --- | --- |
 | stable identity `stable≡V♯`{.Agda} | none |
-| stable atoms and `Stable.𝒮ᵥ`{.Agda} | none |
+| stable atoms and `𝒮̄ᵥ`{.Agda} | none |
 | definite descriptions `describe`{.Agda} | the description principle |
 | stable resizing `Description→StableResizing`{.Agda} | the description principle |
 | least ordinals `leastOrd`{.Agda} | Ω♯-resizing |
@@ -765,12 +753,12 @@ The stable reading of the hierarchy costs nothing at the level of truth values: 
 <!--zh-->
 ## 小结
 
-累积层级的稳定读法在真值层面不花任何代价：相等与成员关系有小副本，因而是稳定的；模块 `Stable`{.Agda} 把它们包装为结构 `Stable.𝒮ᵥ`{.Agda}。这种读法不能免费提供的，是作为数据的无界存在。描述原理 `Description ℓ`{.Agda} 提供它：累积层级是高一级的层，这与 `V♯`{.Agda} 的提取原理相同，并给出限定摹状词 `describe`{.Agda}。它是一个载体的性质，位于两条关于命题的原理之间：零化命题降级蕴涵它 (`NullResizing→Description`{.Agda})，它又蕴涵稳定命题降级 (`Description→StableResizing`{.Agda})。本书假设的是这条原理本身，以及 Ω♯ 降级；二者都由 Ω⁺ 降级推出。它的第一个用处是最小序数：有小副本、且被某个序数满足的序数性质，无需任何假设就有作为数据的最小序数 (`leastOrd`{.Agda})，因为最小序数是唯一的 (`least-unique`{.Agda})；在描述原理之下，在双重否定意义下被满足的稳定性质也有最小序数 (`describeLeastOrd`{.Agda})。
+累积层级的稳定读法在真值层面不花任何代价：相等与成员关系有小副本，因而是稳定的；它们构成结构 `𝒮̄ᵥ`{.Agda}。这种读法不能免费提供的，是作为数据的无界存在。描述原理 `Description ℓ`{.Agda} 提供它：累积层级是高一级的层，这与 `V♯`{.Agda} 的提取原理相同，并给出限定摹状词 `describe`{.Agda}。它是一个载体的性质，位于两条关于命题的原理之间：零化命题降级蕴涵它 (`NullResizing→Description`{.Agda})，它又蕴涵稳定命题降级 (`Description→StableResizing`{.Agda})。本书假设的是这条原理本身，以及 Ω♯ 降级；二者都由 Ω⁺ 降级推出。它的第一个用处是最小序数：有小副本、且被某个序数满足的序数性质，无需任何假设就有作为数据的最小序数 (`leastOrd`{.Agda})，因为最小序数是唯一的 (`least-unique`{.Agda})；在描述原理之下，在双重否定意义下被满足的稳定性质也有最小序数 (`describeLeastOrd`{.Agda})。
 
 | 陈述 | 代价 |
 | --- | --- |
 | 稳定的相等 `stable≡V♯`{.Agda} | 无 |
-| 稳定原子与 `Stable.𝒮ᵥ`{.Agda} | 无 |
+| 稳定原子与 `𝒮̄ᵥ`{.Agda} | 无 |
 | 限定摹状词 `describe`{.Agda} | 描述原理 |
 | 稳定命题降级 `Description→StableResizing`{.Agda} | 描述原理 |
 | 最小序数 `leastOrd`{.Agda} | Ω♯ 降级 |
@@ -779,12 +767,12 @@ The stable reading of the hierarchy costs nothing at the level of truth values: 
 <!--ja-->
 ## まとめ
 
-累積階層の安定な読み方は、真理値の段では代価がない。相等と帰属は小さな複製をもつので安定であり、モジュール `Stable`{.Agda} がそれらを構造 `Stable.𝒮ᵥ`{.Agda} にまとめる。この読み方が無償で与えられないのは、データとしての有界でない存在である。記述原理 `Description ℓ`{.Agda} がそれを与える。累積階層は一つ上のレベルの層であり、これは `V♯`{.Agda} の抽出原理と同じことであって、確定記述 `describe`{.Agda} を与える。それは一つの台の性質であり、命題についての二つの原理の間に位置する。零化命題リサイズはそれを導き (`NullResizing→Description`{.Agda})、それは安定命題リサイズを導く (`Description→StableResizing`{.Agda})。本書が仮定するのはこの原理そのものと Ω♯ リサイズであり、どちらも Ω⁺ リサイズから従う。その最初の用途は最小の順序数である。小さな複製をもち、ある順序数が満たす順序数の性質は、仮定なしに最小の順序数をデータとしてもつ (`leastOrd`{.Agda})。最小の順序数は一意だからである (`least-unique`{.Agda})。記述原理のもとでは、二重否定の意味で満たされる安定な性質も最小の順序数をもつ (`describeLeastOrd`{.Agda})。
+累積階層の安定な読み方は、真理値の段では代価がない。相等と帰属は小さな複製をもつので安定であり、それらは構造 `𝒮̄ᵥ`{.Agda} をなす。この読み方が無償で与えられないのは、データとしての有界でない存在である。記述原理 `Description ℓ`{.Agda} がそれを与える。累積階層は一つ上のレベルの層であり、これは `V♯`{.Agda} の抽出原理と同じことであって、確定記述 `describe`{.Agda} を与える。それは一つの台の性質であり、命題についての二つの原理の間に位置する。零化命題リサイズはそれを導き (`NullResizing→Description`{.Agda})、それは安定命題リサイズを導く (`Description→StableResizing`{.Agda})。本書が仮定するのはこの原理そのものと Ω♯ リサイズであり、どちらも Ω⁺ リサイズから従う。その最初の用途は最小の順序数である。小さな複製をもち、ある順序数が満たす順序数の性質は、仮定なしに最小の順序数をデータとしてもつ (`leastOrd`{.Agda})。最小の順序数は一意だからである (`least-unique`{.Agda})。記述原理のもとでは、二重否定の意味で満たされる安定な性質も最小の順序数をもつ (`describeLeastOrd`{.Agda})。
 
 | 言明 | 代価 |
 | --- | --- |
 | 安定な相等 `stable≡V♯`{.Agda} | なし |
-| 安定な原子と `Stable.𝒮ᵥ`{.Agda} | なし |
+| 安定な原子と `𝒮̄ᵥ`{.Agda} | なし |
 | 確定記述 `describe`{.Agda} | 記述原理 |
 | 安定命題リサイズ `Description→StableResizing`{.Agda} | 記述原理 |
 | 最小の順序数 `leastOrd`{.Agda} | Ω♯ リサイズ |

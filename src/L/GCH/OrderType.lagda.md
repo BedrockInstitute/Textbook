@@ -48,12 +48,12 @@ open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; extensionalV; ∈-irrefl; nullPath; ∈-small; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ; extensionalV; ∈-irrefl; nullPath; ∈-small; recPath )
 open import V.Presentation {ℓ} Ω♯r
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; Lset→isL; nullPathL; _⊨̃_ )
 open import V.Ordinal {ℓ} Ω♯r using ( suc-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of; mereFunct )
@@ -72,20 +72,20 @@ open import L.Recursion.Graph {ℓ} ds Ω♯r public using ( module PairFo )
 <!--en-->
 ## The constructible structure
 
-All statements below are made in the structure of constructible sets. Its carrier `S`{.Agda} consists of the sets of the hierarchy together with a proof that they are constructible, and `x .fst`{.Agda} is the underlying set of an element `x`{.Agda}. The structure supplies the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions, and the fact `isSetS`{.Agda} that its carrier is an h-set. Membership between underlying sets in the hierarchy has the underlying type `_∈ᵗ_`{.Agda}, which lives one level up. Formulas of the first-order language of sets are evaluated in the same structure by the shared satisfaction relation of `L.Constructible`{.Agda}, obtained by relativizing the hierarchy to constructibility. Its satisfaction `γ ⊨ φ`{.Agda} sends an environment `γ`{.Agda} of constructible sets and a formula `φ`{.Agda} to a null proposition, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}.
+All statements below are made in the structure of constructible sets. Its carrier `S`{.Agda} consists of the sets of the hierarchy together with a proof that they are constructible, and `x .fst`{.Agda} is the underlying set of an element `x`{.Agda}. The structure supplies the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions, and the fact `isSetS`{.Agda} that its carrier is an h-set. Membership between underlying sets in the hierarchy has the underlying type `_∈ᵗ_`{.Agda}, which lives one level up. Formulas of the first-order language of sets are evaluated in the same structure by the shared satisfaction relation of `L.Constructible`{.Agda}, obtained by relativizing the hierarchy to constructibility. Its satisfaction `γ ⊨̃ φ`{.Agda} sends an environment `γ`{.Agda} of constructible sets and a formula `φ`{.Agda} to a null proposition, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}.
 <!--zh-->
 ## 可构造结构
 
-下面所有陈述都在可构造集合的结构中作出。它的载体 `S`{.Agda} 由层级的集合连同其可构造性的证明构成，`x .fst`{.Agda} 是元素 `x`{.Agda} 的底层集合。这个结构给出成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题，还给出载体是 h-集合的事实 `isSetS`{.Agda}。层级中底层集合之间的成员关系有底层类型 `_∈ᵗ_`{.Agda}，它位于高一个等级。一阶集合论语言的公式由 `L.Constructible`{.Agda} 的共用满足关系在同一个结构中求值，这个关系把层级相对化到可构造性而得。它的满足关系 `γ ⊨ φ`{.Agda} 把可构造集合的环境 `γ`{.Agda} 和公式 `φ`{.Agda} 送到一个零化命题，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。
+下面所有陈述都在可构造集合的结构中作出。它的载体 `S`{.Agda} 由层级的集合连同其可构造性的证明构成，`x .fst`{.Agda} 是元素 `x`{.Agda} 的底层集合。这个结构给出成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题，还给出载体是 h-集合的事实 `isSetS`{.Agda}。层级中底层集合之间的成员关系有底层类型 `_∈ᵗ_`{.Agda}，它位于高一个等级。一阶集合论语言的公式由 `L.Constructible`{.Agda} 的共用满足关系在同一个结构中求值，这个关系把层级相对化到可构造性而得。它的满足关系 `γ ⊨̃ φ`{.Agda} 把可构造集合的环境 `γ`{.Agda} 和公式 `φ`{.Agda} 送到一个零化命题，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。
 <!--ja-->
 ## 構成可能構造
 
-以下の主張はすべて構成可能集合の構造の中で述べられる。その台 `S`{.Agda} は階層の集合と、それが構成可能であることの証明からなり、`x .fst`{.Agda} は要素 `x`{.Agda} の基礎となる集合である。この構造は、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} と、台が h-集合であるという事実 `isSetS`{.Agda} を与える。階層での基礎となる集合の間の帰属関係は基礎型 `_∈ᵗ_`{.Agda} をもち、それは一つ上のレベルにある。一階の集合論の言語の論理式は、階層を構成可能性に相対化して得られる `L.Constructible`{.Agda} の共有の充足関係によって、同じ構造の中で評価される。その充足関係 `γ ⊨ φ`{.Agda} は、構成可能集合の環境 `γ`{.Agda} と論理式 `φ`{.Agda} を零化命題に送るので、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。
+以下の主張はすべて構成可能集合の構造の中で述べられる。その台 `S`{.Agda} は階層の集合と、それが構成可能であることの証明からなり、`x .fst`{.Agda} は要素 `x`{.Agda} の基礎となる集合である。この構造は、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} と、台が h-集合であるという事実 `isSetS`{.Agda} を与える。階層での基礎となる集合の間の帰属関係は基礎型 `_∈ᵗ_`{.Agda} をもち、それは一つ上のレベルにある。一階の集合論の言語の論理式は、階層を構成可能性に相対化して得られる `L.Constructible`{.Agda} の共有の充足関係によって、同じ構造の中で評価される。その充足関係 `γ ⊨̃ φ`{.Agda} は、構成可能集合の環境 `γ`{.Agda} と論理式 `φ`{.Agda} を零化命題に送るので、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_; isSetS )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_; isSetS )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -491,7 +491,7 @@ opaque
 
 ```agda
   complete-out : ∀ {n} (f : Fin n) (R : S) (x : Fin n) (γ : Vec S n)
-               → ⟨ γ ⊨ completeAt f R x ⟩♯
+               → ⟨ γ ⊨̃ completeAt f R x ⟩♯
                → Complete (lookup f γ) R (lookup x γ)
 ```
 
@@ -520,7 +520,7 @@ opaque
 ```agda
   complete-in : ∀ {n} (f : Fin n) (R : S) (x : Fin n) (γ : Vec S n)
               → Complete (lookup f γ) R (lookup x γ)
-              → ⟨ γ ⊨ completeAt f R x ⟩♯
+              → ⟨ γ ⊨̃ completeAt f R x ⟩♯
 ```
 
 <!--en-->
@@ -561,7 +561,7 @@ opaque
 
 ```agda
   src-out : ∀ {n} (f : Fin n) (R : S) (x w : Fin n) (γ : Vec S n)
-          → ⟨ γ ⊨ srcAt f R x w ⟩♯
+          → ⟨ γ ⊨̃ srcAt f R x w ⟩♯
           → Src (lookup f γ) R (lookup x γ) (lookup w γ)
 ```
 
@@ -590,7 +590,7 @@ opaque
 ```agda
   src-in : ∀ {n} (f : Fin n) (R : S) (x w : Fin n) (γ : Vec S n)
          → Src (lookup f γ) R (lookup x γ) (lookup w γ)
-         → ⟨ γ ⊨ srcAt f R x w ⟩♯
+         → ⟨ γ ⊨̃ srcAt f R x w ⟩♯
 ```
 
 <!--en-->
@@ -645,7 +645,7 @@ The body is the conjunction of the two implications. Since `w`{.Agda} is bound, 
 
 ```agda
   value-out : ∀ {n} (f : Fin n) (R : S) (x v : Fin n) (γ : Vec S n)
-            → ⟨ γ ⊨ valueAt f R x v ⟩♯
+            → ⟨ γ ⊨̃ valueAt f R x v ⟩♯
             → ValueIs (lookup f γ) R (lookup x γ) (lookup v γ)
 ```
 
@@ -674,7 +674,7 @@ The body is the conjunction of the two implications. Since `w`{.Agda} is bound, 
 ```agda
   value-in : ∀ {n} (f : Fin n) (R : S) (x v : Fin n) (γ : Vec S n)
            → ValueIs (lookup f γ) R (lookup x γ) (lookup v γ)
-           → ⟨ γ ⊨ valueAt f R x v ⟩♯
+           → ⟨ γ ⊨̃ valueAt f R x v ⟩♯
 ```
 
 <!--en-->
@@ -730,7 +730,7 @@ The antecedent is the table atom for the input at position one and the value at 
 
 ```agda
   correct-out : ∀ {n} (f : Fin n) (R : S) (γ : Vec S n)
-              → ⟨ γ ⊨ correctAt f R ⟩♯ → Correct (lookup f γ) R
+              → ⟨ γ ⊨̃ correctAt f R ⟩♯ → Correct (lookup f γ) R
 ```
 
 <!--en-->
@@ -758,7 +758,7 @@ The antecedent is the table atom for the input at position one and the value at 
 
 ```agda
   correct-in : ∀ {n} (f : Fin n) (R : S) (γ : Vec S n)
-             → Correct (lookup f γ) R → ⟨ γ ⊨ correctAt f R ⟩♯
+             → Correct (lookup f γ) R → ⟨ γ ⊨̃ correctAt f R ⟩♯
 ```
 
 <!--en-->
@@ -823,7 +823,7 @@ module ColFo (R : S) where
 <!--/-->
 
 ```agda
-    colFo-out : (z p : S) → ⟨ (z ∷ p ∷ []) ⊨ colFo ⟩♯
+    colFo-out : (z p : S) → ⟨ (z ∷ p ∷ []) ⊨̃ colFo ⟩♯
               → ∥ Σ[ F ∶ S ] (Correct F R × Holds F p z) ∥♯[ ℓ ]
 ```
 
@@ -852,7 +852,7 @@ module ColFo (R : S) where
 
 ```agda
     colFo-in : (z p F : S) → Correct F R → Holds F p z
-             → ⟨ (z ∷ p ∷ []) ⊨ colFo ⟩♯
+             → ⟨ (z ∷ p ∷ []) ⊨̃ colFo ⟩♯
 ```
 
 <!--en-->
@@ -934,8 +934,8 @@ We open `Collapse`{.Agda} publicly, name the formula `colFo`{.Agda} with its two
 
 ```agda
   colFo-at : (v : S) {x y : S} → x ≡ y
-           → ⟨ (v ∷ x ∷ []) ⊨ CF.colFo ⟩♯ → ⟨ (v ∷ y ∷ []) ⊨ CF.colFo ⟩♯
-  colFo-at v e = subst (λ t → ⟨ (v ∷ t ∷ []) ⊨ CF.colFo ⟩♯) e
+           → ⟨ (v ∷ x ∷ []) ⊨̃ CF.colFo ⟩♯ → ⟨ (v ∷ y ∷ []) ⊨̃ CF.colFo ⟩♯
+  colFo-at v e = subst (λ t → ⟨ (v ∷ t ∷ []) ⊨̃ CF.colFo ⟩♯) e
 ```
 
 <!--en-->
@@ -1172,7 +1172,7 @@ The induction hypothesis at `r`{.Agda} identifies `u`{.Agda} with `col r`{.Agda}
 <!--/-->
 
 ```agda
-    colFo-val : (q : S) (mq : Mem q) (v : S) → ⟨ (v ∷ q ∷ []) ⊨ CF.colFo ⟩♯
+    colFo-val : (q : S) (mq : Mem q) (v : S) → ⟨ (v ∷ q ∷ []) ⊨̃ CF.colFo ⟩♯
               → v .fst ≡ col (toDom q mq)
 ```
 
@@ -1201,7 +1201,7 @@ It remains to show that a correct table exists for each index. The module `Appro
 
 ```agda
     module Approx (a : Dom)
-                  (IH : (b : Dom) → b ≺ a → ⟨ (colʟ b ∷ up b ∷ []) ⊨ CF.colFo ⟩♯) where
+                  (IH : (b : Dom) → b ≺ a → ⟨ (colʟ b ∷ up b ∷ []) ⊨̃ CF.colFo ⟩♯) where
 ```
 
 <!--en-->
@@ -1229,7 +1229,7 @@ It remains to show that a correct table exists for each index. The module `Appro
       Body : S → S → Type (ℓ-suc ℓ)
       Body z q =
           (Holds R q (up a)
-             × ∥ Σ[ v ∶ S ] ((z .fst ≡ pr (q .fst) (v .fst)) × ⟨ (v ∷ q ∷ []) ⊨ CF.colFo ⟩♯) ∥♯[ ℓ ])
+             × ∥ Σ[ v ∶ S ] ((z .fst ≡ pr (q .fst) (v .fst)) × ⟨ (v ∷ q ∷ []) ⊨̃ CF.colFo ⟩♯) ∥♯[ ℓ ])
         ⊎ ((Holds R q (up a) → ⊥₀) × (z .fst ≡ ea .fst))
 ```
 
@@ -1272,7 +1272,7 @@ To say inside a formula that `q`{.Agda} is a predecessor, we need an expression 
 <!--/-->
 
 ```agda
-        ψ-out : (z q : S) → ⟨ (z ∷ q ∷ []) ⊨ ψ ⟩♯ → ∥ Body z q ∥♯[ ℓ ]
+        ψ-out : (z q : S) → ⟨ (z ∷ q ∷ []) ⊨̃ ψ ⟩♯ → ∥ Body z q ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -1300,8 +1300,8 @@ To say inside a formula that `q`{.Agda} is a predecessor, we need an expression 
 <!--/-->
 
 ```agda
-        ψ-in : (z q : S) → Body z q → ⟨ (z ∷ q ∷ []) ⊨ ψ ⟩♯
-        ψ-in z q (inl (h1 , hv)) = rec♯ (((z ∷ q ∷ []) ⊨ ψ) .fst) (((z ∷ q ∷ []) ⊨ ψ) .snd)
+        ψ-in : (z q : S) → Body z q → ⟨ (z ∷ q ∷ []) ⊨̃ ψ ⟩♯
+        ψ-in z q (inl (h1 , hv)) = rec♯ (((z ∷ q ∷ []) ⊨̃ ψ) .fst) (((z ∷ q ∷ []) ⊨̃ ψ) .snd)
           (λ { (v , (e , hc)) → ∣ inl (PE.member-in image (con R) (z ∷ q ∷ []) h1
                                      , PF.pair-in z q v e hc) ∣♯ }) hv
 ```
@@ -1350,7 +1350,7 @@ Two helper lemmas are kept private. The first moves a predecessor from `R`{.Agda
 
 ```agda
         IHq : (q : S) (mq : Mem q) → toDom q mq ≺ a
-            → ⟨ (colʟ (toDom q mq) ∷ q ∷ []) ⊨ CF.colFo ⟩♯
+            → ⟨ (colʟ (toDom q mq) ∷ q ∷ []) ⊨̃ CF.colFo ⟩♯
         IHq q mq k = colFo-at (colʟ (toDom q mq)) (up-toDom q mq) (IH (toDom q mq) k)
 ```
 
@@ -1363,7 +1363,7 @@ Two helper lemmas are kept private. The first moves a predecessor from `R`{.Agda
 <!--/-->
 
 ```agda
-        fc : (q : S) → ⟨ q ∈ˢ D ⟩♯ → isContr (Σ[ z ∶ S ] ⟨ (z ∷ q ∷ []) ⊨ ψ ⟩♯)
+        fc : (q : S) → ⟨ q ∈ˢ D ⟩♯ → isContr (Σ[ z ∶ S ] ⟨ (z ∷ q ∷ []) ⊨̃ ψ ⟩♯)
         fc q mq = mereFunct ψ q
           (byCasesˢ ((pr (q .fst) (↪ a) ∈ R .fst) .fst) (∈-small (pr (q .fst) (↪ a)) (R .fst)) Unique (null∥∥♯ _) inR outR)
           where
@@ -1395,8 +1395,8 @@ The proposition `Unique`{.Agda} says that some entry satisfies `ψ`{.Agda} at `q
 
 ```agda
           Unique : hProp (ℓ-suc ℓ)
-          Unique = ∥ Σ[ z ∶ S ] (⟨ (z ∷ q ∷ []) ⊨ ψ ⟩♯
-                                × ((z' : S) → ⟨ (z' ∷ q ∷ []) ⊨ ψ ⟩♯ → z' ≡ z)) ∥♯ₚ[ ℓ ]
+          Unique = ∥ Σ[ z ∶ S ] (⟨ (z ∷ q ∷ []) ⊨̃ ψ ⟩♯
+                                × ((z' : S) → ⟨ (z' ∷ q ∷ []) ⊨̃ ψ ⟩♯ → z' ≡ z)) ∥♯ₚ[ ℓ ]
 ```
 
 <!--en-->
@@ -1587,7 +1587,7 @@ The helper `step`{.Agda} receives this input `q`{.Agda}, its membership proof `m
 
 ```agda
         where
-        step : Σ[ q ∶ S ] ((q .fst ∈ᵗ D .fst) × ⟨ (y ∷ q ∷ []) ⊨ ψ ⟩♯)
+        step : Σ[ q ∶ S ] ((q .fst ∈ᵗ D .fst) × ⟨ (y ∷ q ∷ []) ⊨̃ ψ ⟩♯)
              → ∥ Σ[ b ∶ Dom ] (AtOrBelow b × (y .fst ≡ pr (↪ b) (col b))) ∥♯[ ℓ ]
 ```
 
@@ -1919,7 +1919,7 @@ The backward inclusion also comes from the second component of `build`{.Agda}. I
 <!--/-->
 
 ```agda
-      approx-step : ⟨ (colʟ a ∷ up a ∷ []) ⊨ CF.colFo ⟩♯
+      approx-step : ⟨ (colʟ a ∷ up a ∷ []) ⊨̃ CF.colFo ⟩♯
       approx-step = CF.colFo-in (colʟ a) (up a) Fa Fa-correct (Fa-in a (inr refl))
 ```
 
@@ -1932,9 +1932,9 @@ The backward inclusion also comes from the second component of `build`{.Agda}. I
 <!--/-->
 
 ```agda
-    approx : (a : Dom) → ⟨ (colʟ a ∷ up a ∷ []) ⊨ CF.colFo ⟩♯
-    approx = W.induction wf (λ a → ((colʟ a ∷ up a ∷ []) ⊨ CF.colFo) .fst)
-      (λ a → ((colʟ a ∷ up a ∷ []) ⊨ CF.colFo) .snd)
+    approx : (a : Dom) → ⟨ (colʟ a ∷ up a ∷ []) ⊨̃ CF.colFo ⟩♯
+    approx = W.induction wf (λ a → ((colʟ a ∷ up a ∷ []) ⊨̃ CF.colFo) .fst)
+      (λ a → ((colʟ a ∷ up a ∷ []) ⊨̃ CF.colFo) .snd)
       (λ a IH → Approx.approx-step a IH)
 ```
 
@@ -1947,7 +1947,7 @@ The backward inclusion also comes from the second component of `build`{.Agda}. I
 <!--/-->
 
 ```agda
-    approx-at : (q : S) (mq : Mem q) → ⟨ (colʟ (toDom q mq) ∷ q ∷ []) ⊨ CF.colFo ⟩♯
+    approx-at : (q : S) (mq : Mem q) → ⟨ (colʟ (toDom q mq) ∷ q ∷ []) ⊨̃ CF.colFo ⟩♯
     approx-at q mq = colFo-at (colʟ (toDom q mq)) (up-toDom q mq) (approx (toDom q mq))
 ```
 
@@ -1983,7 +1983,7 @@ The functionality field gives, at each member `q`{.Agda} of `D`{.Agda}, the cent
 
 ```agda
         ; funct = λ q mq → (colʟ (toDom q mq) , approx-at q mq)
-            , λ { (v , hv) → Σ≡Prop (λ w → ((w ∷ q ∷ []) ⊨ CF.colFo) .fst .snd)
+            , λ { (v , hv) → Σ≡Prop (λ w → ((w ∷ q ∷ []) ⊨̃ CF.colFo) .fst .snd)
                 (sym (Σ≡Prop (λ w → (isL w) .snd) (colFo-val q mq v hv))) } }
 ```
 
@@ -2226,10 +2226,10 @@ We open the previous construction publicly.
 <!--/-->
 
 ```agda
-    sv : ⟨ γ ⊨ svAt zero ⟩♯
+    sv : ⟨ γ ⊨̃ svAt zero ⟩♯
     sv = CT.sv
 
-    dm : ⟨ γ ⊨ domAt zero (suc zero) ⟩♯
+    dm : ⟨ γ ⊨̃ domAt zero (suc zero) ⟩♯
     dm = CT.dm
 ```
 
@@ -2321,7 +2321,7 @@ If `b ≺ a`{.Agda}, the first case is mirrored: `col a`{.Agda} would be a membe
 <!--/-->
 
 ```agda
-      ij : ⟨ γ ⊨ injAt zero ⟩♯
+      ij : ⟨ γ ⊨̃ injAt zero ⟩♯
       ij = injAt-in zero γ (λ y x x' p q →
         let (m , e)   = colTable-pair x y p
             (m' , e') = colTable-pair x' y q
@@ -2417,7 +2417,7 @@ The graph `colTable`{.Agda} runs from the domain to the order type. The converse
 <!--/-->
 
 ```agda
-          at : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ ≡ Holds colTable y x
+          at : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯ ≡ Holds colTable y x
           at y x = cong ⟨_⟩♯ (appC-adequate colTable zero (suc zero) (y ∷ x ∷ []))
 ```
 
@@ -2430,7 +2430,7 @@ The graph `colTable`{.Agda} runs from the domain to the order type. The converse
 <!--/-->
 
 ```agda
-        only : (x : S) (mx : SourceMem x) (y : S) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → y ≡ fn x mx
+        only : (x : S) (mx : SourceMem x) (y : S) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯ → y ≡ fn x mx
         only x mx y hy = sym (up-toDom y my)
           ∙ cong up (col-inj (toDom y my) (pre x mx .fst) (sym (f .snd) ∙ sym (pre x mx .snd)))
 ```

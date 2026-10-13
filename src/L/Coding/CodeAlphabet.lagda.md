@@ -31,10 +31,10 @@ module L.Coding.CodeAlphabet {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; Term )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member )
 open import V.Coding {ℓ} Ω♯r using ( module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ )
 ```
 
 <!--en-->
@@ -52,9 +52,9 @@ A statement about a constructible set `W`{.Agda} usually mentions members of `W`
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open import Cubical.Foundations.Transport using ( constSubstCommSlice )
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->

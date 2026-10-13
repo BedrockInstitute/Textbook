@@ -32,25 +32,25 @@ module L.Coding.HierarchySequence {ℓ : Level} (ds : Description ℓ) (Ω♯r :
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; 𝒟ₒ; _⊨̃_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4 )
 open import L.Coding.DefinablePowerSet {ℓ} ds Ω♯r using ( DefAt; DefAt-in; DefAt-out )
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -183,7 +183,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 
 ```agda
     readBody : PowOK b f γ → (z c w d : S)
-             → ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨ StepBody b f ⟩♯ → StepOf b f γ z
+             → ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨̃ StepBody b f ⟩♯ → StepOf b f γ z
 ```
 
 <!--en-->
@@ -238,7 +238,7 @@ The description of `d`{.Agda} gives `d`{.Agda} the value `𝒟ₒ w`{.Agda}, by 
 
 ```agda
     unfold : PowOK b f γ → (z : S)
-           → ⟨ (z ∷ γ) ⊨ Φ ⟩♯ → ∥ StepOf b f γ z ∥♯[ ℓ ]
+           → ⟨ (z ∷ γ) ⊨̃ Φ ⟩♯ → ∥ StepOf b f γ z ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -264,7 +264,7 @@ The innermost step, `viaPow`{.Agda}, reads the body with `readBody`{.Agda} and w
 
 ```agda
       viaPow : (c w : S)
-             → Σ[ d ∶ S ] ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨ StepBody b f ⟩♯
+             → Σ[ d ∶ S ] ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨̃ StepBody b f ⟩♯
              → ∥ StepOf b f γ z ∥♯[ ℓ ]
       viaPow c w (d , hd) = ∣ readBody ok z c w d hd ∣♯
 ```
@@ -279,7 +279,7 @@ The step `viaVal`{.Agda} opens the existential for the power set and hands the b
 
 ```agda
       viaVal : (c : S)
-             → Σ[ w ∶ S ] ⟨ (w ∷ c ∷ z ∷ γ) ⊨ ∃̇ (StepBody b f) ⟩♯
+             → Σ[ w ∶ S ] ⟨ (w ∷ c ∷ z ∷ γ) ⊨̃ ∃̇ (StepBody b f) ⟩♯
              → ∥ StepOf b f γ z ∥♯[ ℓ ]
       viaVal c (w , hw) = bind♯ hw (viaPow c w)
 ```
@@ -293,7 +293,7 @@ The step `viaArg`{.Agda} opens the existential for the value and hands the rest 
 <!--/-->
 
 ```agda
-      viaArg : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨ ∃̇ (∃̇ (StepBody b f)) ⟩♯
+      viaArg : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨̃ ∃̇ (∃̇ (StepBody b f)) ⟩♯
              → ∥ StepOf b f γ z ∥♯[ ℓ ]
       viaArg (c , hc) = bind♯ hc (viaVal c)
 ```
@@ -307,7 +307,7 @@ The step `viaArg`{.Agda} opens the existential for the value and hands the rest 
 <!--/-->
 
 ```agda
-    fill : PowOK b f γ → (z : S) → StepOf b f γ z → ⟨ (z ∷ γ) ⊨ Φ ⟩♯
+    fill : PowOK b f γ → (z : S) → StepOf b f γ z → ⟨ (z ∷ γ) ⊨̃ Φ ⟩♯
 ```
 
 <!--en-->
@@ -346,7 +346,7 @@ The entry is converted back into a satisfaction of the application reader by `ap
 <!--/-->
 
 ```agda
-      ha : ⟨ (D ∷ w ∷ c ∷ z ∷ γ) ⊨ appAt (sh4 f) (suc (suc zero)) (suc zero) ⟩♯
+      ha : ⟨ (D ∷ w ∷ c ∷ z ∷ γ) ⊨̃ appAt (sh4 f) (suc (suc zero)) (suc zero) ⟩♯
       ha = subst ⟨_⟩♯ (sym (appAt-adequate
         (sh4 f) (suc (suc zero)) (suc zero) (D ∷ w ∷ c ∷ z ∷ γ))) (rec .snd)
 ```
@@ -360,7 +360,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-      hdef : ⟨ (D ∷ w ∷ c ∷ z ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
+      hdef : ⟨ (D ∷ w ∷ c ∷ z ∷ γ) ⊨̃ DefAt zero (suc zero) ⟩♯
       hdef = DefAt-in w zero (suc zero) (D ∷ w ∷ c ∷ z ∷ γ) refl refl
 ```
 
@@ -373,7 +373,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-out : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
+  StepAt-out : ⟨ γ ⊨̃ StepAt v b f ⟩♯ → PowOK b f γ
              → (z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ]
 ```
 
@@ -398,7 +398,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-back : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
+  StepAt-back : ⟨ γ ⊨̃ StepAt v b f ⟩♯ → PowOK b f γ
               → (z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst
 ```
 
@@ -426,7 +426,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
   StepAt-in : PowOK b f γ
             → ((z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ])
             → ((z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst)
-            → ⟨ γ ⊨ StepAt v b f ⟩♯
+            → ⟨ γ ⊨̃ StepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -439,7 +439,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 
 ```agda
   StepAt-in ok into back = extAt-in-both v Φ γ
-    (λ z z∈ → recΩ ((z ∷ γ) ⊨ Φ) (fill ok z) (into z z∈))
+    (λ z z∈ → recΩ ((z ∷ γ) ⊨̃ Φ) (fill ok z) (into z z∈))
     (λ z h → recΩ (z .fst ∈ (lookup v γ) .fst) (back z) (unfold ok z h))
 ```
 
@@ -534,7 +534,7 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--/-->
 
 ```agda
-    ApproxAt-dom : ⟨ γ ⊨ ApproxAt f a ⟩♯ → Domain₀ (lookup f γ) ((lookup a γ) .fst)
+    ApproxAt-dom : ⟨ γ ⊨̃ ApproxAt f a ⟩♯ → Domain₀ (lookup f γ) ((lookup a γ) .fst)
     ApproxAt-dom h = domAt-out f a γ (h .fst)
 ```
 
@@ -547,7 +547,7 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--/-->
 
 ```agda
-    ApproxAt-value : ⟨ γ ⊨ ApproxAt f a ⟩♯ → (c : S)
+    ApproxAt-value : ⟨ γ ⊨̃ ApproxAt f a ⟩♯ → (c : S)
                    → c .fst ∈ᵗ (lookup a γ) .fst
                    → ∥ (Σ[ z ∶ S ] pr (c .fst) (z .fst) ∈ᵗ (lookup f γ) .fst) ∥♯[ ℓ ]
     ApproxAt-value h = domAt-in f a γ (h .fst)
@@ -562,9 +562,9 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--/-->
 
 ```agda
-    ApproxAt-step : ⟨ γ ⊨ ApproxAt f a ⟩♯ → (c z : S)
+    ApproxAt-step : ⟨ γ ⊨̃ ApproxAt f a ⟩♯ → (c z : S)
                   → pr (c .fst) (z .fst) ∈ᵗ (lookup f γ) .fst
-                  → ⟨ (z ∷ c ∷ γ) ⊨ Step zero (suc zero) (sh2 f) ⟩♯
+                  → ⟨ (z ∷ c ∷ γ) ⊨̃ Step zero (suc zero) (sh2 f) ⟩♯
     ApproxAt-step h c z p = h .snd c z
       (subst ⟨_⟩♯ (sym (appAt-adequate (sh2 f) (suc zero) zero (z ∷ c ∷ γ))) p)
 ```
@@ -578,10 +578,10 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--/-->
 
 ```agda
-    ApproxAt-in : ⟨ γ ⊨ domAt f a ⟩♯
+    ApproxAt-in : ⟨ γ ⊨̃ domAt f a ⟩♯
                 → ((c z : S) → pr (c .fst) (z .fst) ∈ᵗ (lookup f γ) .fst
-                   → ⟨ (z ∷ c ∷ γ) ⊨ Step zero (suc zero) (sh2 f) ⟩♯)
-                → ⟨ γ ⊨ ApproxAt f a ⟩♯
+                   → ⟨ (z ∷ c ∷ γ) ⊨̃ Step zero (suc zero) (sh2 f) ⟩♯)
+                → ⟨ γ ⊨̃ ApproxAt f a ⟩♯
 ```
 
 <!--en-->
@@ -626,8 +626,8 @@ The two readings of `GraphAt`{.Agda} are proved for fixed positions `w`{.Agda} a
 
 ```agda
     GraphOf : Type (ℓ-suc ℓ)
-    GraphOf = Σ[ f ∶ S ] ( ⟨ (f ∷ γ) ⊨ ApproxAt zero (suc b) ⟩♯
-                         × ⟨ (f ∷ γ) ⊨ Step (suc w) (suc b) zero ⟩♯ )
+    GraphOf = Σ[ f ∶ S ] ( ⟨ (f ∷ γ) ⊨̃ ApproxAt zero (suc b) ⟩♯
+                         × ⟨ (f ∷ γ) ⊨̃ Step (suc w) (suc b) zero ⟩♯ )
 ```
 
 <!--en-->
@@ -639,8 +639,8 @@ The two readings of `GraphAt`{.Agda} are proved for fixed positions `w`{.Agda} a
 <!--/-->
 
 ```agda
-    Graph-in : (f : S) → ⟨ (f ∷ γ) ⊨ ApproxAt zero (suc b) ⟩♯
-             → ⟨ (f ∷ γ) ⊨ Step (suc w) (suc b) zero ⟩♯ → ⟨ γ ⊨ GraphAt w b ⟩♯
+    Graph-in : (f : S) → ⟨ (f ∷ γ) ⊨̃ ApproxAt zero (suc b) ⟩♯
+             → ⟨ (f ∷ γ) ⊨̃ Step (suc w) (suc b) zero ⟩♯ → ⟨ γ ⊨̃ GraphAt w b ⟩♯
     Graph-in f ha hs = ∣ f , (ha , hs) ∣♯
 ```
 
@@ -653,7 +653,7 @@ The two readings of `GraphAt`{.Agda} are proved for fixed positions `w`{.Agda} a
 <!--/-->
 
 ```agda
-    Graph-out : ⟨ γ ⊨ GraphAt w b ⟩♯ → ∥ GraphOf ∥♯[ ℓ ]
+    Graph-out : ⟨ γ ⊨̃ GraphAt w b ⟩♯ → ∥ GraphOf ∥♯[ ℓ ]
     Graph-out h = h
 ```
 
@@ -701,7 +701,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 ```agda
     PairOf : Type (ℓ-suc ℓ)
     PairOf = Σ[ z ∶ S ] ( ((lookup e γ) .fst ≡ pr ((lookup c γ) .fst) (z .fst))
-                        × ⟨ (z ∷ γ) ⊨ GraphAt zero (suc c) ⟩♯ )
+                        × ⟨ (z ∷ γ) ⊨̃ GraphAt zero (suc c) ⟩♯ )
 ```
 
 <!--en-->
@@ -714,7 +714,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 
 ```agda
     PairGraph-in : (z : S) → (lookup e γ) .fst ≡ pr ((lookup c γ) .fst) (z .fst)
-                 → ⟨ (z ∷ γ) ⊨ GraphAt zero (suc c) ⟩♯ → ⟨ γ ⊨ φ ⟩♯
+                 → ⟨ (z ∷ γ) ⊨̃ GraphAt zero (suc c) ⟩♯ → ⟨ γ ⊨̃ φ ⟩♯
 ```
 
 <!--en-->
@@ -726,7 +726,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 <!--/-->
 
 ```agda
-    PairGraph-in z q hg = subst (λ ψ → ⟨ γ ⊨ ψ ⟩♯) (sym qφ)
+    PairGraph-in z q hg = subst (λ ψ → ⟨ γ ⊨̃ ψ ⟩♯) (sym qφ)
       ∣ z , (subst ⟨_⟩♯
         (sym (prAtL-adequate (suc e) (suc c) zero (z ∷ γ))) q , hg) ∣♯
 ```
@@ -740,7 +740,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 <!--/-->
 
 ```agda
-    PairGraph-out : ⟨ γ ⊨ φ ⟩♯ → ∥ PairOf ∥♯[ ℓ ]
+    PairGraph-out : ⟨ γ ⊨̃ φ ⟩♯ → ∥ PairOf ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -755,7 +755,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
     PairGraph-out h = map♯
       (λ { (z , (hq , hg)) →
         z , (subst ⟨_⟩♯ (prAtL-adequate (suc e) (suc c) zero (z ∷ γ)) hq , hg) })
-      (subst (λ ψ → ⟨ γ ⊨ ψ ⟩♯) qφ h)
+      (subst (λ ψ → ⟨ γ ⊨̃ ψ ⟩♯) qφ h)
 ```
 
 </div>

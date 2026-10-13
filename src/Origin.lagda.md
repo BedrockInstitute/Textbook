@@ -67,11 +67,11 @@ open import V.Model public using ( V⊨ZF )
 ```
 
 <!--en-->
-**Theorem 1** Under the description principle and Ω♯-resizing, the constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda}, an inner model of [V♯](V.Hierarchy.html#V♯){.Agda}, is a model of ZFC.
+**Theorem 1** Under the description principle and Ω♯-resizing, the constructible universe [L](L.Constructible.html#𝒮̃ʟ){.Agda}, an inner model of [V♯](V.Hierarchy.html#V♯){.Agda}, is a model of ZFC.
 <!--zh-->
-**定理1** 在描述原理与 Ω♯ 降级之下，作为 [V♯](V.Hierarchy.html#V♯){.Agda} 内模型的可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 是 ZFC 的模型。
+**定理1** 在描述原理与 Ω♯ 降级之下，作为 [V♯](V.Hierarchy.html#V♯){.Agda} 内模型的可构造宇宙 [L](L.Constructible.html#𝒮̃ʟ){.Agda} 是 ZFC 的模型。
 <!--ja-->
-**定理1** 記述原理と Ω♯ リサイズのもとで、[V♯](V.Hierarchy.html#V♯){.Agda} の内部モデルである構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は ZFC のモデルである。
+**定理1** 記述原理と Ω♯ リサイズのもとで、[V♯](V.Hierarchy.html#V♯){.Agda} の内部モデルである構成可能宇宙 [L](L.Constructible.html#𝒮̃ʟ){.Agda} は ZFC のモデルである。
 <!--/-->
 
 ```agda
@@ -79,11 +79,11 @@ open import L.Model public using ( L⊨ZFC; isInnerModelL )
 ```
 
 <!--en-->
-**Theorem 2** Under the description principle and Ω♯-resizing, the constructible universe [L](L.Constructible.html#𝒮ʟ){.Agda}, an inner model of [V♯](V.Hierarchy.html#V♯){.Agda}, satisfies the generalized continuum hypothesis internally.
+**Theorem 2** Under the description principle and Ω♯-resizing, the constructible universe [L](L.Constructible.html#𝒮̃ʟ){.Agda}, an inner model of [V♯](V.Hierarchy.html#V♯){.Agda}, satisfies the generalized continuum hypothesis internally.
 <!--zh-->
-**定理2** 在描述原理与 Ω♯ 降级之下，作为 [V♯](V.Hierarchy.html#V♯){.Agda} 内模型的可构造宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} 在内部满足广义连续统假设。
+**定理2** 在描述原理与 Ω♯ 降级之下，作为 [V♯](V.Hierarchy.html#V♯){.Agda} 内模型的可构造宇宙 [L](L.Constructible.html#𝒮̃ʟ){.Agda} 在内部满足广义连续统假设。
 <!--ja-->
-**定理2** 記述原理と Ω♯ リサイズのもとで、[V♯](V.Hierarchy.html#V♯){.Agda} の内部モデルである構成可能宇宙 [L](L.Constructible.html#𝒮ʟ){.Agda} は、内部的に一般連続体仮説を満たす。
+**定理2** 記述原理と Ω♯ リサイズのもとで、[V♯](V.Hierarchy.html#V♯){.Agda} の内部モデルである構成可能宇宙 [L](L.Constructible.html#𝒮̃ʟ){.Agda} は、内部的に一般連続体仮説を満たす。
 <!--/-->
 
 ```agda

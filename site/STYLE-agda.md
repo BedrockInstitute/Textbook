@@ -279,7 +279,7 @@ Fixed variable conventions:
 Locals and bound variables are single letters, matching mathematical text. Module
 parameters for structures use script/blackboard single letters (`𝒮`, `ℳ`);
 top-level named instances use searchable English words or subscripted symbols
-mirroring the mathematical object (`𝒮ᵥ`, `𝒮ʟ`).
+mirroring the mathematical object (`𝒮̃ᵥ`, `𝒮̄ʟ`).
 
 ## 4. The layer-marking system
 
@@ -290,7 +290,7 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 | ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
-| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `hProp♯ ℓ₀ ℓ` (`Ω♯⁺ ℓ` and `Ω♯ ℓ` are instances), `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols; bar above the weak (¬¬-closure) form where it differs | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `hProp♯ ℓ₀ ℓ` (`Ω♯⁺ ℓ` and `Ω♯ ℓ` are instances), `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; weak `∨̄`, `∃̄[ x ∶ A ] …` on `Ω♯ ℓ`; relations `≈̃ ⊆̃` when needed |
 | interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations
@@ -306,6 +306,20 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
   `.snd` remains available for ordinary dependent pairs.
 - Object-language constructors always carry exactly one dot; the dot marks the
   token, not its components (`∀̇∈`, not `∀̇∈̇`).
+- Strong and weak forms (owner, 2026-10-13): a combining tilde (U+0303) marks the
+  strong form, the sheafification, and a combining macron (U+0304, not the
+  overline U+0305) marks the weak form, the ¬¬-closure, only on the notions that
+  differ between the two: disjunction `∨̃`/`∨̄`, existence `∃̃`/`∃̄`, satisfaction
+  `⊨̃`/`⊨̄`, semantic brackets `⟦_⟧̃`/`⟦_⟧̄` and the model structures
+  `𝒮̃ᵥ`/`𝒮̄ᵥ`, `𝒮̃ʟ`/`𝒮̄ʟ`. The strong side is marked too, for symmetry.
+  Connectives that are the same function in both forms (`∧̃ ⇒̃ ¬̃ ∀̃ ⊤̃ ⊥̃`) keep
+  their single tilde name. Marks go on symbols only: truth-value types
+  (`Ω♯⁺ ℓ`, `Ω♯ (ℓ-suc ℓ)`) and alphanumeric names (`sheafTruth`,
+  `stableTruth`, `stableAbs₀`, `StableAbsL`) carry none, and a member of the
+  weak form that would clash gets a plain descriptive name (`stable∈-small`).
+  The two forms are top-level names, not members of a `Stable` module used
+  with a prefix or a chapter-local alias. Generic satisfaction (`FOL.Semantics`)
+  and local instances named by a suffix (`⊨v`, `⊨ᵐ`, `⊨ᴮ`) stay unmarked.
 - Sheaf-layer logical symbols carry exactly one combining tilde (U+0303) above
   the symbol, never a trailing `♯` (`∧̃`, not `∧♯`): the superscript suits names
   (`Ω♯`, `rec♯`, `Acc♯`) but crowds a symbol. `≈̃` is accepted as is.
@@ -315,7 +329,7 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
   connectives (`FOL.Hyperdoctrine`). The bare name `∀` is an Agda keyword;
   interface quantifiers use the closed forms `∀[ φ ]` and `∃[ φ ]`.
 - Superscript = layer marker (`ˢ ᶜ ᵗ`, and `♯` for the sheaf layer); subscript = variant or index (`∈ₛ`, `Δ₀`,
-  `𝒮ᵥ`). Prefer precomposed characters (`≐`, not `=` plus combining dot).
+  `𝒮̃ᵥ`). Prefer precomposed characters (`≐`, not `=` plus combining dot).
 - Orientation families, quoted in the syntax chapter's prose: membership
   `∈` (① V) / `∈ₛ` (① small) / `∈ˢ` (③) / `∈̇` (④) / `∈ᶜ` (class) / `∈ᵗ`
   (Type-valued); equality `≡` (①) / `≈ˢ` (③) / `≐` (④); implication `→` (①) /
@@ -341,7 +355,7 @@ the ♯ layer and the interfaces use the same levels; reindexing `_[_]` = 20 and
 the fibre order `_≤_` = 4.
 Corresponding operations across layers share a level (`∧̇` with `∧`, `∨̇` with `∨`,
 `⇒̇` with `⇒`, `¬̇` with `¬`).
-Satisfaction `_⊨_` and its restricted counterpart `_⊨ᴬ_` have precedence 4,
+Satisfaction `_⊨_` (with its marked forms `_⊨̃_` and `_⊨̄_`) and its restricted counterpart `_⊨ᴬ_` have precedence 4,
 below both vector cons (5) and the object-language connectives.
 Write `γ ⊨ t ∈̇ u` and `γ ⊨ φ ∧̇ ψ` without redundant grouping around the
 formula operand; likewise write `x ∷ γ ⊨ φ` without grouping the environment.

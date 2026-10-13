@@ -32,9 +32,9 @@ module L.DefinableInjection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Recursion {ℓ} ds Ω♯r using ( Recursion )
 open import L.Recursion.Graph {ℓ} ds Ω♯r using () renaming ( module Graph to RecursionGraph )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-in )
@@ -46,24 +46,24 @@ open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
 
 A rule described in the metatheory is not yet an object over which `L` can quantify. To compare cardinalities inside `L` we need a constructible set of ordered pairs that records the values of the rule, together with the four clauses of `InjCode`{.Agda} for it. This chapter shows how definability and pointwise uniqueness let Replacement collect such a set, and how an injectivity hypothesis then makes the set a coded injection.
 
-As before, `S`{.Agda} is the carrier of the constructible structure, `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy, and `γ ⊨ φ`{.Agda} is satisfaction in the structure `𝒮ʟ`{.Agda}. The environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. A formula, its satisfaction and the ambient code `pr`{.Agda} of an ordered pair of underlying sets are three different things, and the proofs below keep them apart.
+As before, `S`{.Agda} is the carrier of the constructible structure, `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy, and `γ ⊨̃ φ`{.Agda} is satisfaction in the structure `𝒮̃ʟ`{.Agda}. The environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. A formula, its satisfaction and the ambient code `pr`{.Agda} of an ordered pair of underlying sets are three different things, and the proofs below keep them apart.
 <!--zh-->
 ## 从规则到有序对的集合
 
 在元理论中描述的规则，还不是 `L` 可以对之量化的对象。要在 `L` 内部比较基数，需要一个由有序对组成的可构造集合来记录规则的取值，并为它给出 `InjCode`{.Agda} 的四个条款。本章说明，可定义性与逐点唯一性如何使替换把这样的集合收集起来，以及单射性的假设如何使该集合成为编码单射。
 
-如前，`S`{.Agda} 是可构造结构的载体，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型，`γ ⊨ φ`{.Agda} 是结构 `𝒮ʟ`{.Agda} 中的满足关系。环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。公式、它的满足关系，以及[底层]{.gloss}集合之有序对的外围编码 `pr`{.Agda}，是三种不同的东西，下面的证明始终把它们区分开。
+如前，`S`{.Agda} 是可构造结构的载体，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型，`γ ⊨̃ φ`{.Agda} 是结构 `𝒮̃ʟ`{.Agda} 中的满足关系。环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。公式、它的满足关系，以及[底层]{.gloss}集合之有序对的外围编码 `pr`{.Agda}，是三种不同的东西，下面的证明始终把它们区分开。
 <!--ja-->
 ## 規則から順序対の集合へ
 
 メタ理論で記述された規則は、まだ `L` が量化できる対象ではない。`L` の内部で基数を比べるには、規則の値を記録する順序対からなる構成可能集合と、それに対する `InjCode`{.Agda} の四つの条項が要る。本章は、定義可能性と各点での一意性によって、置換がそのような集合をどう集めるか、そして単射性の仮定がその集合をどう符号化された単射にするかを示す。
 
-これまでどおり、`S`{.Agda} は構成可能構造の台であり、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型、`γ ⊨ φ`{.Agda} は構造 `𝒮ʟ`{.Agda} での充足である。環境 `γ`{.Agda} は `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。論理式、その充足、基礎となる集合の順序対の外側の符号 `pr`{.Agda} は互いに異なるものであり、以下の証明はこれらを区別し続ける。
+これまでどおり、`S`{.Agda} は構成可能構造の台であり、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型、`γ ⊨̃ φ`{.Agda} は構造 `𝒮̃ʟ`{.Agda} での充足である。環境 `γ`{.Agda} は `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。論理式、その充足、基礎となる集合の順序対の外側の符号 `pr`{.Agda} は互いに異なるものであり、以下の証明はこれらを区別し続ける。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -104,7 +104,7 @@ The remaining fields connect the values of the rule to the formula. The formula 
 
 ```agda
     graph   : Formula S 2
-    defines : (x : S) (m : x .fst ∈ᵗ dom .fst) → ⟨ (fn x m ∷ x ∷ []) ⊨ graph ⟩♯
+    defines : (x : S) (m : x .fst ∈ᵗ dom .fst) → ⟨ (fn x m ∷ x ∷ []) ⊨̃ graph ⟩♯
 ```
 
 <!--en-->
@@ -117,7 +117,7 @@ The field `only`{.Agda} proves the converse: every `y`{.Agda} satisfying `graph`
 
 ```agda
     only    : (x : S) (m : x .fst ∈ᵗ dom .fst) (y : S)
-            → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → y ≡ fn x m
+            → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯ → y ≡ fn x m
 ```
 
 <!--en-->
@@ -185,7 +185,7 @@ It remains to contract every candidate `(y , h)`{.Agda} to that centre. The fiel
 <!--/-->
 
 ```agda
-          , λ v → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨ graph) .fst .snd) (sym (only x m (v .fst) (v .snd))) }
+          , λ v → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨̃ graph) .fst .snd) (sym (only x m (v .fst) (v .snd))) }
 ```
 
 <!--en-->
@@ -276,7 +276,7 @@ Opening `Graph M`{.Agda} makes the graph `F`{.Agda} and its proved properties av
 <!--/-->
 
 ```agda
-  ij : ⟨ γ ⊨ injAt zero ⟩♯
+  ij : ⟨ γ ⊨̃ injAt zero ⟩♯
   ij = injAt-in zero γ (λ y x x' p q →
 ```
 

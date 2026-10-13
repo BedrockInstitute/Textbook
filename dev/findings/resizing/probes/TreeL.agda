@@ -32,7 +32,7 @@ open import FOL.Syntax
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮ᵥ; _~_; ≡≃~; ∈-small; ∈-smallNull )
+open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮̃ᵥ; _~_; ≡≃~; ∈-small; ∈-smallNull )
 open import Base.DoubleNegationSheaf using ( Ω♯⁺; isIrrefutable; squash♯; ∥∥♯→¬¬; null⊥ )
 open import Base.InternalClassical using ( ¬¬→∥∥♯₀ )
 open import Cubical.Foundations.Equiv using ( fiber; propBiimpl→Equiv )
@@ -62,9 +62,9 @@ stable₀ A nna = A .snd (A .fst) nna (λ a → a)
 open import Cubical.Induction.WellFounded using ( WellFounded; module WFI )
 open import Cubical.Data.Vec using ( map )
 
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-open FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
+open FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯) using ( module At )
 open At V♯ id using ( _⊨_ ) renaming ( ⟦_⟧ to ⟦_⟧ᵛ )
 
 ------------------------------------------------------------------------

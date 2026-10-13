@@ -34,9 +34,9 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; _⊨̃_ )
 open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-in; domAt; domAt-intro )
@@ -45,22 +45,22 @@ open import L.Coding.Model {ℓ} Ω♯r
 <!--en-->
 ## Reading formulas in the constructible universe
 
-A recursion in the constructible universe gives a unique value at every point of an internal domain, but a value relation is not yet a set. In set theory a function is its graph, the set of ordered pairs of an input with its output, and this chapter builds that set from a recursion and checks that it behaves as the function should. The value relation of a recursion is a formula in two variables, with the value in position zero and the input in position one. It is read by satisfaction in the constructible universe: the elements of `S`{.Agda} are constructible sets, the shared satisfaction relation `_⊨_`{.Agda} of `L.Constructible`{.Agda} takes null propositions as values, and `Ren`{.Agda} supplies the reading `⊨-skip`{.Agda} of the renaming `skip`{.Agda}, which lets a formula be moved under a new quantifier.
+A recursion in the constructible universe gives a unique value at every point of an internal domain, but a value relation is not yet a set. In set theory a function is its graph, the set of ordered pairs of an input with its output, and this chapter builds that set from a recursion and checks that it behaves as the function should. The value relation of a recursion is a formula in two variables, with the value in position zero and the input in position one. It is read by satisfaction in the constructible universe: the elements of `S`{.Agda} are constructible sets, the shared satisfaction relation `_⊨̃_`{.Agda} of `L.Constructible`{.Agda} takes null propositions as values, and `Ren`{.Agda} supplies the reading `⊨-skip`{.Agda} of the renaming `skip`{.Agda}, which lets a formula be moved under a new quantifier.
 <!--zh-->
 ## 在可构造宇宙中读取公式
 
-可构造宇宙中的递归在内部定义域的每一点给出唯一取值，但取值关系还不是集合。集合论中的函数就是它的图，即输入与其输出的有序对所成的集合；本章从递归构造这个集合，并检验它具有函数应有的性质。递归的取值关系是一条含两个变元的公式，取值位于零号变元位置，输入位于一号变元位置，它在可构造宇宙中通过满足关系读出：`S`{.Agda} 的元素是可构造集合，来自 `L.Constructible`{.Agda} 的共用满足关系 `_⊨_`{.Agda} 取零化命题为值，`Ren`{.Agda} 则提供改名 `skip`{.Agda} 的读法 `⊨-skip`{.Agda}，使公式可以移到新的量词之下。
+可构造宇宙中的递归在内部定义域的每一点给出唯一取值，但取值关系还不是集合。集合论中的函数就是它的图，即输入与其输出的有序对所成的集合；本章从递归构造这个集合，并检验它具有函数应有的性质。递归的取值关系是一条含两个变元的公式，取值位于零号变元位置，输入位于一号变元位置，它在可构造宇宙中通过满足关系读出：`S`{.Agda} 的元素是可构造集合，来自 `L.Constructible`{.Agda} 的共用满足关系 `_⊨̃_`{.Agda} 取零化命题为值，`Ren`{.Agda} 则提供改名 `skip`{.Agda} 的读法 `⊨-skip`{.Agda}，使公式可以移到新的量词之下。
 <!--ja-->
 ## 構成可能宇宙で論理式を読む
 
-構成可能宇宙の再帰は内部の定義域の各点で一意な値を与えるが、値の関係はまだ集合ではない。集合論では関数はそのグラフ、すなわち入力とその出力の順序対の集合であり、本章は再帰からこの集合を作り、それが関数に期待される性質をもつことを確かめる。再帰の値の関係は二つの変数をもつ論理式で、値が変数位置 0、入力が変数位置 1 にある。それは構成可能宇宙で充足関係によって読まれる。`S`{.Agda} の要素は構成可能集合であり、`L.Constructible`{.Agda} から来る共有の充足関係 `_⊨_`{.Agda} は零化命題を値にとり、`Ren`{.Agda} は論理式を新しい量化子の下へ移すための改名 `skip`{.Agda} の読み `⊨-skip`{.Agda} を与える。
+構成可能宇宙の再帰は内部の定義域の各点で一意な値を与えるが、値の関係はまだ集合ではない。集合論では関数はそのグラフ、すなわち入力とその出力の順序対の集合であり、本章は再帰からこの集合を作り、それが関数に期待される性質をもつことを確かめる。再帰の値の関係は二つの変数をもつ論理式で、値が変数位置 0、入力が変数位置 1 にある。それは構成可能宇宙で充足関係によって読まれる。`S`{.Agda} の要素は構成可能集合であり、`L.Constructible`{.Agda} から来る共有の充足関係 `_⊨̃_`{.Agda} は零化命題を値にとり、`Ren`{.Agda} は論理式を新しい量化子の下へ移すための改名 `skip`{.Agda} の読み `⊨-skip`{.Agda} を与える。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-module Ren = Sat 𝒮ʟ id using ( ⊨-skip )
+module Ren = Sat 𝒮̃ʟ id using ( ⊨-skip )
 ```
 
 <!--en-->
@@ -110,7 +110,7 @@ Two auxiliary facts translate satisfaction in the three-variable context back to
 ```agda
     private
       at : (z e p : S)
-         → ⟨ (z ∷ e ∷ p ∷ []) ⊨ prAtL (suc zero) (suc (suc zero)) zero ⟩♯
+         → ⟨ (z ∷ e ∷ p ∷ []) ⊨̃ prAtL (suc zero) (suc (suc zero)) zero ⟩♯
          ≡ (e .fst ≡ pr (p .fst) (z .fst))
       at z e p = cong ⟨_⟩♯ (prAtL-adequate (suc zero) (suc (suc zero)) zero (z ∷ e ∷ p ∷ []))
 ```
@@ -125,7 +125,7 @@ The second fact is the corollary `Ren.⊨-skip`{.Agda} of the renaming theorem: 
 
 ```agda
       gr : (z e p : S)
-         → ⟨ (z ∷ e ∷ p ∷ []) ⊨ renameFo skip φ ⟩♯ ≡ ⟨ (z ∷ p ∷ []) ⊨ φ ⟩♯
+         → ⟨ (z ∷ e ∷ p ∷ []) ⊨̃ renameFo skip φ ⟩♯ ≡ ⟨ (z ∷ p ∷ []) ⊨̃ φ ⟩♯
       gr z e p = cong ⟨_⟩♯ (Ren.⊨-skip φ z e p [])
 ```
 
@@ -138,8 +138,8 @@ The second fact is the corollary `Ren.⊨-skip`{.Agda} of the renaming theorem: 
 <!--/-->
 
 ```agda
-    pair-out : (e p : S) → ⟨ (e ∷ p ∷ []) ⊨ pairFo ⟩♯
-             → ∥ Σ[ z ∶ S ] ((e .fst ≡ pr (p .fst) (z .fst)) × ⟨ (z ∷ p ∷ []) ⊨ φ ⟩♯) ∥♯[ ℓ ]
+    pair-out : (e p : S) → ⟨ (e ∷ p ∷ []) ⊨̃ pairFo ⟩♯
+             → ∥ Σ[ z ∶ S ] ((e .fst ≡ pr (p .fst) (z .fst)) × ⟨ (z ∷ p ∷ []) ⊨̃ φ ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -164,8 +164,8 @@ The second fact is the corollary `Ren.⊨-skip`{.Agda} of the renaming theorem: 
 <!--/-->
 
 ```agda
-    pair-in : (e p z : S) → e .fst ≡ pr (p .fst) (z .fst) → ⟨ (z ∷ p ∷ []) ⊨ φ ⟩♯
-            → ⟨ (e ∷ p ∷ []) ⊨ pairFo ⟩♯
+    pair-in : (e p z : S) → e .fst ≡ pr (p .fst) (z .fst) → ⟨ (z ∷ p ∷ []) ⊨̃ φ ⟩♯
+            → ⟨ (e ∷ p ∷ []) ⊨̃ pairFo ⟩♯
 ```
 
 <!--en-->
@@ -253,7 +253,7 @@ The contractibility proof `funct x m`{.Agda} has a centre and a contraction, and
 
 ```agda
   private
-    defines : (x : S) (m : Mem x) → ⟨ (fn x m ∷ x ∷ []) ⊨ graph ⟩♯
+    defines : (x : S) (m : Mem x) → ⟨ (fn x m ∷ x ∷ []) ⊨̃ graph ⟩♯
     defines x m = funct x m .fst .snd
 ```
 
@@ -266,7 +266,7 @@ The contraction says that every other `y`{.Agda} satisfying `graph`{.Agda} at `x
 <!--/-->
 
 ```agda
-    only : (x : S) (m : Mem x) (y : S) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → y ≡ fn x m
+    only : (x : S) (m : Mem x) (y : S) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯ → y ≡ fn x m
     only x m y h = sym (cong (λ p → p .fst) (funct x m .snd (y , h)))
 ```
 
@@ -317,7 +317,7 @@ The pair of an input with its value is a constructible set, built by the pairing
 <!--/-->
 
 ```agda
-    uniq : (x : S) (m : Mem x) (p : S) → ⟨ (p ∷ x ∷ []) ⊨ Fo.fo ⟩♯ → p ≡ pairOf x m
+    uniq : (x : S) (m : Mem x) (p : S) → ⟨ (p ∷ x ∷ []) ⊨̃ Fo.fo ⟩♯ → p ≡ pairOf x m
 ```
 
 <!--en-->
@@ -403,7 +403,7 @@ The contraction compares an arbitrary candidate, given with its satisfaction pro
 <!--/-->
 
 ```agda
-        , λ v → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨ Fo.fo) .fst .snd) (sym (uniq x m (v .fst) (v .snd))) }
+        , λ v → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨̃ Fo.fo) .fst .snd) (sym (uniq x m (v .fst) (v .snd))) }
 ```
 
 <!--en-->
@@ -495,7 +495,7 @@ The remaining step receives the data of the table: an input `x`{.Agda}, a member
 <!--/-->
 
 ```agda
-    step : Σ[ x ∶ S ] (Mem x × ⟨ (pS ∷ x ∷ []) ⊨ Fo.fo ⟩♯)
+    step : Σ[ x ∶ S ] (Mem x × ⟨ (pS ∷ x ∷ []) ⊨̃ Fo.fo ⟩♯)
          → ∥ Σ[ x ∶ S ] Σ[ m ∶ Mem x ] (p ≡ pr (x .fst) ((fn x m) .fst)) ∥♯[ ℓ ]
     step (x , (m , g)) = map♯
       (λ t → x , m , (t .snd .fst ∙ cong (λ w → pr (x .fst) (w .fst)) (only x m (t .fst) (t .snd .snd))))
@@ -625,7 +625,7 @@ The two facts that make `F`{.Agda} a function with the right domain are statemen
 <!--/-->
 
 ```agda
-  sv : ⟨ γ ⊨ svAt zero ⟩♯
+  sv : ⟨ γ ⊨̃ svAt zero ⟩♯
 ```
 
 <!--en-->
@@ -651,7 +651,7 @@ The two facts that make `F`{.Agda} a function with the right domain are statemen
 <!--/-->
 
 ```agda
-  dm : ⟨ γ ⊨ domAt zero (suc zero) ⟩♯
+  dm : ⟨ γ ⊨̃ domAt zero (suc zero) ⟩♯
   dm = domAt-intro zero (suc zero) γ (λ x → fwd x , bwd x)
     where
 ```

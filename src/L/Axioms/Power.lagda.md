@@ -34,11 +34,11 @@ open import V.Description using ( stable-small )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; ∀̇∈ )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( 𝒫V; power← )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; boundingOrd )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-mono; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; _⊨̃_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem; stableIsL )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
@@ -47,20 +47,20 @@ open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 <!--en-->
 ## The setting
 
-A power set axiom asks for a set whose members are exactly the subsets of a given set `a`{.Agda}. We read it in the constructible structure `𝒮ʟ`{.Agda}. Opening it brings in the carrier `S`{.Agda}, whose elements are sets of `V♯`{.Agda} paired with a proof that they are constructible, and the membership relation `_∈ˢ_`{.Agda}, valued in the null propositions. The type of proofs of membership in `V♯`{.Agda} is written `_∈ᵗ_`{.Agda}, and the connectives of the null propositions interpret the logical symbols.
+A power set axiom asks for a set whose members are exactly the subsets of a given set `a`{.Agda}. We read it in the constructible structure `𝒮̃ʟ`{.Agda}. Opening it brings in the carrier `S`{.Agda}, whose elements are sets of `V♯`{.Agda} paired with a proof that they are constructible, and the membership relation `_∈ˢ_`{.Agda}, valued in the null propositions. The type of proofs of membership in `V♯`{.Agda} is written `_∈ᵗ_`{.Agda}, and the connectives of the null propositions interpret the logical symbols.
 <!--zh-->
 ## 设置
 
-幂集公理要求：对给定的集合 `a`{.Agda}，存在一个集合，其元素恰是 `a`{.Agda} 的全部子集。我们在可构造结构 `𝒮ʟ`{.Agda} 中读取它。打开该结构，就引入载体 `S`{.Agda}，其元素是 `V♯`{.Agda} 的集合配上它可构造的证明，以及取值于零化命题的成员关系 `_∈ˢ_`{.Agda}。`V♯`{.Agda} 中成员关系证明的类型记作 `_∈ᵗ_`{.Agda}，零化命题的联结词解释各逻辑符号。
+幂集公理要求：对给定的集合 `a`{.Agda}，存在一个集合，其元素恰是 `a`{.Agda} 的全部子集。我们在可构造结构 `𝒮̃ʟ`{.Agda} 中读取它。打开该结构，就引入载体 `S`{.Agda}，其元素是 `V♯`{.Agda} 的集合配上它可构造的证明，以及取值于零化命题的成员关系 `_∈ˢ_`{.Agda}。`V♯`{.Agda} 中成员关系证明的类型记作 `_∈ᵗ_`{.Agda}，零化命题的联结词解释各逻辑符号。
 <!--ja-->
 ## 設定
 
-冪集合の公理は、与えられた集合 `a`{.Agda} に対して、その部分集合全体をちょうど要素とする集合の存在を求める。これを構成可能構造 `𝒮ʟ`{.Agda} の中で読む。この構造を開くと、台 `S`{.Agda} が入る。その要素は `V♯`{.Agda} の集合と、それが構成可能であることの証明の対である。また、零化命題に値をとる帰属関係 `_∈ˢ_`{.Agda} も入る。`V♯`{.Agda} における帰属の証明の型は `_∈ᵗ_`{.Agda} と書き、零化命題の結合子が論理記号を解釈する。
+冪集合の公理は、与えられた集合 `a`{.Agda} に対して、その部分集合全体をちょうど要素とする集合の存在を求める。これを構成可能構造 `𝒮̃ʟ`{.Agda} の中で読む。この構造を開くと、台 `S`{.Agda} が入る。その要素は `V♯`{.Agda} の集合と、それが構成可能であることの証明の対である。また、零化命題に値をとる帰属関係 `_∈ˢ_`{.Agda} も入る。`V♯`{.Agda} における帰属の証明の型は `_∈ᵗ_`{.Agda} と書き、零化命題の結合子が論理記号を解釈する。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -73,16 +73,16 @@ The vocabulary of a set-theoretic structure is collected in `ModelL`{.Agda}. Fro
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf; _⊆ˢ_; PowerSet )
 ```
 
 <!--en-->
-Formulas are interpreted in `𝒮ʟ`{.Agda} by the satisfaction relation that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the transitive class `isL`{.Agda} and shares with every later chapter. This relation, which we write `γ ⊨ φ`{.Agda}, evaluates a formula `φ`{.Agda} at an environment `γ`{.Agda} of constructible sets.
+Formulas are interpreted in `𝒮̃ʟ`{.Agda} by the satisfaction relation that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the transitive class `isL`{.Agda} and shares with every later chapter. This relation, which we write `γ ⊨̃ φ`{.Agda}, evaluates a formula `φ`{.Agda} at an environment `γ`{.Agda} of constructible sets.
 <!--zh-->
-公式在 `𝒮ʟ`{.Agda} 中由满足关系解释，这个关系由 `L.Constructible`{.Agda} 在传递类 `isL`{.Agda} 上从绝对性设施得到，并为后续各章共用。这个满足关系写作 `γ ⊨ φ`{.Agda}，在可构造集合的环境 `γ`{.Agda} 处对公式 `φ`{.Agda} 求值。
+公式在 `𝒮̃ʟ`{.Agda} 中由满足关系解释，这个关系由 `L.Constructible`{.Agda} 在传递类 `isL`{.Agda} 上从绝对性设施得到，并为后续各章共用。这个满足关系写作 `γ ⊨̃ φ`{.Agda}，在可构造集合的环境 `γ`{.Agda} 处对公式 `φ`{.Agda} 求值。
 <!--ja-->
-論理式は、`L.Constructible`{.Agda} が推移的クラス `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有する充足関係によって `𝒮ʟ`{.Agda} の中で解釈される。その充足関係を `γ ⊨ φ`{.Agda} と書き、構成可能集合の環境 `γ`{.Agda} で論理式 `φ`{.Agda} を評価する。
+論理式は、`L.Constructible`{.Agda} が推移的クラス `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有する充足関係によって `𝒮̃ʟ`{.Agda} の中で解釈される。その充足関係を `γ ⊨̃ φ`{.Agda} と書き、構成可能集合の環境 `γ`{.Agda} で論理式 `φ`{.Agda} を評価する。
 <!--/-->
 
 <!--en-->
@@ -333,7 +333,7 @@ Both classes are functions into the null propositions, so function extensionalit
 <!--/-->
 
 ```agda
-  Q≡ : (λ x → (x ∈ˢ LsetS (Bound.β a) (Bound.oβ a)) ∧̃ ((x ∷ []) ⊨ subFo a))
+  Q≡ : (λ x → (x ∈ˢ LsetS (Bound.β a) (Bound.oβ a)) ∧̃ ((x ∷ []) ⊨̃ subFo a))
      ≡ (λ x → x ⊆ˢ a)
   Q≡ = funExt (λ x → Ω♯⁺≡ (λ h → h .snd) (λ x⊆a → Bound.below a x x⊆a , x⊆a))
 ```

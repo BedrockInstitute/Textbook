@@ -33,15 +33,15 @@ open import Base.Resizing using ( Ω♯Resizing; isEssSmall )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; trunc; _∈_; 𝒮ᵥ; extensionality; extensionalV; isSheafV♯; nullPath
+  using ( V♯; sett; trunc; _∈_; 𝒮̃ᵥ; extensionality; extensionalV; isSheafV♯; nullPath
         ; ∈-small; presented )
 open import SheafBool {ℓ} using ( Ω♯Resizingₚ; nullΩ♯Resizing )
 open import Cubical.Foundations.Equiv using ( fiber )
 
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-module Model = FOL.ZFModel 𝒮ᵥ sheafTruth
+module Model = FOL.ZFModel 𝒮̃ᵥ sheafTruth
 open Model using ( SetOf; IsSetOf; isPropIsSetOf; setOf-unique )
 
 -- a small truth value is stable (the same-level reading of nullness)

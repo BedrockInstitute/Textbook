@@ -27,7 +27,7 @@ open import Base.InternalClassical using ( LEM; LEM→isNull )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; _∈_; 𝒮ᵥ; elimProp; isSheafV♯ )
+open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; _∈_; 𝒮̃ᵥ; elimProp; isSheafV♯ )
 open import StableLogic {ℓ}
 open import StableTruth {ℓ} using ( ∈⁺; 𝒮⁺; SetOf⁺; IsSetOf⁺; isPropIsSetOf⁺; ext⁺ )
 open import ExtractionTransfer {ℓ} using ( Unique )
@@ -39,7 +39,7 @@ open import Replacement {ℓ} using ( ImageShift; DNS; module Family; module Col
 open import ReplacementGap {ℓ} using ( DNS♯ )
 
 open import Cubical.Foundations.HLevels using ( inhProp→isContr )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ∈ᵗ-prop : (x y : V♯) → isProp (x ∈ᵗ y)
 ∈ᵗ-prop x y = (x ∈ y) .fst .snd

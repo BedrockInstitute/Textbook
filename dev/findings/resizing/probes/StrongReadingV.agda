@@ -13,7 +13,7 @@
 --   (S3) stable⊨: the sheaf satisfaction of every formula over V♯ is stable (ds); agree: the sheaf
 --        and the stable satisfaction agree on every formula (ds); lem⊨: excluded middle for every
 --        formula in the sheaf reading (ds).
---   (S4) V⊨ZF-sheaf : Description ℓ → Ω♯Resizing ℓ → isZFModel 𝒮ᵥ sheafTruth, with the ledger
+--   (S4) V⊨ZF-sheaf : Description ℓ → Ω♯Resizing ℓ → isZFModel 𝒮̃ᵥ sheafTruth, with the ledger
 --        extensionality, foundation, empty set, pairing, numerals, infinity: free;
 --        replacement: free (sheafExtracts isSheafV♯ and the data form, as in wave M1);
 --        union, power set: Ω♯r; separation for every formula: ds, through (S3).
@@ -34,7 +34,7 @@ open import FOL.LevyHierarchy using ( δ-∈; δ-≐ )
 import FOL.Semantics
 import FOL.ZFModel
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; glue; glue-β; _∈_; 𝒮ᵥ; extensionalV; foundationV; elimProp; isSheafV♯; trunc
+  using ( V♯; sett; glue; glue-β; _∈_; 𝒮̃ᵥ; extensionalV; foundationV; elimProp; isSheafV♯; trunc
         ; isProp∈ᵗ; ∈-rec; ∈-rec-eq; ∈-induction )
 open import V.Description using ( stable-small; stable≡V♯ )
 import V.Description
@@ -47,14 +47,14 @@ import V.Rank
 open import Cubical.Foundations.Equiv using ( fiber )
 open import Cubical.Foundations.Prelude using ( isPropIsContr )
 
-private module SV = V.Description.Stable {ℓ}
-open ZFStructure 𝒮ᵥ using ( S; _∈ˢ_; _≈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open V.Description using ( 𝒮̄ᵥ; stable∈; ∈→; ∈← )
+open ZFStructure 𝒮̃ᵥ using ( S; _∈ˢ_; _≈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-module Model = FOL.ZFModel 𝒮ᵥ sheafTruth
+module Model = FOL.ZFModel 𝒮̃ᵥ sheafTruth
 open Model using ( SetOf; setOf-unique; isZFModel; replacement-from-data
                  ; EmptySet; Pairing; Union; Separation; PowerSet; NumeralZero; Infinity )
-open FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
+open FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯) using ( module At )
 open At S (λ x → x) using ( _⊨_; ⟦_⟧ )
 
 ------------------------------------------------------------------------
@@ -262,7 +262,7 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
       (∨̃-small A B (stable-small ds (A .fst) sA) (stable-small ds (B .fst) sB)) ((A ∨̃ B) .snd)
 
     stable⊨ : ∀ {n} (φ : Formula S n) (γ : Vec S n) → ((⟨ γ ⊨ φ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ γ ⊨ φ ⟩♯
-    stable⊨ (t ∈̇ u) γ nn = SV.stable∈ (⟦ t ⟧ γ) (⟦ u ⟧ γ) nn
+    stable⊨ (t ∈̇ u) γ nn = stable∈ (⟦ t ⟧ γ) (⟦ u ⟧ γ) nn
     stable⊨ (t ≐ u) γ nn = stable≡V♯ (⟦ t ⟧ γ) (⟦ u ⟧ γ) nn
     stable⊨ (φ ∧̇ ψ) γ nn = stable⊨ φ γ (λ k → nn λ h → k (h .fst)) , stable⊨ ψ γ (λ k → nn λ h → k (h .snd))
     stable⊨ (φ ⇒̇ ψ) γ nn a = stable⊨ ψ γ λ k → nn λ f → k (f a)
@@ -272,7 +272,7 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
     stable⊨ (φ ∨̇ ψ) γ nn = stable∨ (γ ⊨ φ) (γ ⊨ ψ) (stable⊨ φ γ) (stable⊨ ψ γ) nn
     stable⊨ (∃̇ φ) γ nn = stable∃V (λ x → (x ∷ γ) ⊨ φ) (λ x → stable⊨ φ (x ∷ γ)) nn
     stable⊨ (∃̇∈ t φ) γ nn = stable∃V (λ x → (x ∈ˢ ⟦ t ⟧ γ) ∧̃ ((x ∷ γ) ⊨ φ))
-      (λ x nb → SV.stable∈ x (⟦ t ⟧ γ) (λ k → nb λ h → k (h .fst))
+      (λ x nb → stable∈ x (⟦ t ⟧ γ) (λ k → nb λ h → k (h .fst))
               , stable⊨ φ (x ∷ γ) (λ k → nb λ h → k (h .snd)))
       nn
 
@@ -281,7 +281,7 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
     lem⊨ φ γ = stable⊨ (φ ∨̇ (φ ⇒̇ ⊥̇)) γ λ k → k ∣ inr (λ a → ⊥₀-rec (k ∣ inl a ∣♯)) ∣♯
 
     -- the stable reading of the same formulas, and the agreement
-    private module AtSt = FOL.Semantics.At SV.𝒮ᵥ (stableTruth V♯) S (λ x → x)
+    private module AtSt = FOL.Semantics.At 𝒮̄ᵥ (stableTruth V♯) S (λ x → x)
     open AtSt using () renaming ( _⊨_ to _⊨ₛ_ ; ⟦_⟧ to ⟦_⟧ₛ )
 
     sameValue : ∀ {n} (t : Term S n) (γ : Vec S n) → ⟦ t ⟧ γ ≡ ⟦ t ⟧ₛ γ
@@ -299,8 +299,8 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
     agree ⊥̇ γ = (λ b → ⊥*-rec b) , (λ b → ⊥*-rec b)
     agree (∀̇ φ) γ = (λ h x → agree φ (x ∷ γ) .fst (h x)) , (λ h x → agree φ (x ∷ γ) .snd (h x))
     agree (∀̇∈ t φ) γ =
-        (λ h x m → agree φ (x ∷ γ) .fst (h x (subst (x ∈ᵗ_) (sym (sameValue t γ)) (SV.∈→ m))))
-      , (λ h x m → agree φ (x ∷ γ) .snd (h x (SV.∈← (subst (x ∈ᵗ_) (sameValue t γ) m))))
+        (λ h x m → agree φ (x ∷ γ) .fst (h x (subst (x ∈ᵗ_) (sym (sameValue t γ)) (∈→ m))))
+      , (λ h x m → agree φ (x ∷ γ) .snd (h x (∈← (subst (x ∈ᵗ_) (sameValue t γ) m))))
     agree (φ ∨̇ ψ) γ =
         (λ s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ a → inl (agree φ γ .fst a)) (λ b → inr (agree ψ γ .fst b))) s))
       , (λ nn → stable⊨ (φ ∨̇ ψ) γ λ k → nn (rec₁ isProp⊥ λ s →
@@ -309,10 +309,10 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
         (λ s → ∥∥♯→¬¬ (map♯ (λ (x , h) → x , agree φ (x ∷ γ) .fst h) s))
       , (λ nn → stable⊨ (∃̇ φ) γ λ k → nn (rec₁ isProp⊥ λ (x , h) → k ∣ x , agree φ (x ∷ γ) .snd h ∣♯))
     agree (∃̇∈ t φ) γ =
-        (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , SV.∈← (subst (x ∈ᵗ_) (sameValue t γ) m)
+        (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , ∈← (subst (x ∈ᵗ_) (sameValue t γ) m)
                                               , agree φ (x ∷ γ) .fst h) s))
       , (λ nn → stable⊨ (∃̇∈ t φ) γ λ k → nn (rec₁ isProp⊥ λ (x , m , h) →
-          k ∣ x , subst (x ∈ᵗ_) (sym (sameValue t γ)) (SV.∈→ m) , agree φ (x ∷ γ) .snd h ∣♯))
+          k ∣ x , subst (x ∈ᵗ_) (sym (sameValue t γ)) (∈→ m) , agree φ (x ∷ γ) .snd h ∣♯))
 
     --------------------------------------------------------------------
     -- (S4) separation for every formula   [ds, Ω♯r]

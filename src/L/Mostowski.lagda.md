@@ -31,7 +31,7 @@ module L.Mostowski {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import Base.SheafAccessibility using ( module Sheafified )
-open import V.Hierarchy {ℓ} using ( V♯; sett; trunc; 𝒮ᵥ; isSheafV♯ )
+open import V.Hierarchy {ℓ} using ( V♯; sett; trunc; 𝒮̃ᵥ; isSheafV♯ )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; nullIsOrd; isTransV; isTransVₚ; nullIsTransV )
 ```
 
@@ -56,16 +56,16 @@ A finite example shows the mechanism. Take three points `s`{.Agda}, `r`{.Agda} a
 <!--/-->
 
 <!--en-->
-The collapse lands in the carrier of the cumulative hierarchy, so its output consists of genuine sets and not of points of `A`{.Agda}. Opening the structure `𝒮ᵥ`{.Agda} gives the carrier `S`{.Agda}, which here is the type of sets of `V♯`{.Agda}, and its membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. The underlying type of that membership is written `b ∈ᵗ a`{.Agda}. These are the relation and type in which membership of collapse values is stated.
+The collapse lands in the carrier of the cumulative hierarchy, so its output consists of genuine sets and not of points of `A`{.Agda}. Opening the structure `𝒮̃ᵥ`{.Agda} gives the carrier `S`{.Agda}, which here is the type of sets of `V♯`{.Agda}, and its membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. The underlying type of that membership is written `b ∈ᵗ a`{.Agda}. These are the relation and type in which membership of collapse values is stated.
 <!--zh-->
-塌缩落在累积层级的载体中，所以它的输出是真正的集合，而不是 `A`{.Agda} 的点。打开结构 `𝒮ᵥ`{.Agda} 就得到载体 `S`{.Agda}，它在这里是 `V♯`{.Agda} 的集合所成的类型，以及它的成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题。该成员关系的底层类型记作 `b ∈ᵗ a`{.Agda}。塌缩值的成员关系就用这个关系和这个类型陈述。
+塌缩落在累积层级的载体中，所以它的输出是真正的集合，而不是 `A`{.Agda} 的点。打开结构 `𝒮̃ᵥ`{.Agda} 就得到载体 `S`{.Agda}，它在这里是 `V♯`{.Agda} 的集合所成的类型，以及它的成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题。该成员关系的底层类型记作 `b ∈ᵗ a`{.Agda}。塌缩值的成员关系就用这个关系和这个类型陈述。
 <!--ja-->
-崩壊は累積階層の台に値をとるので、その出力は `A`{.Agda} の点ではなく本物の集合からなる。構造 `𝒮ᵥ`{.Agda} を開くと台 `S`{.Agda} が得られる。ここではそれは `V♯`{.Agda} の集合の型であり、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} も得られる。その帰属関係の基礎型を `b ∈ᵗ a`{.Agda} と書く。崩壊値の帰属は、この関係とこの型で述べられる。
+崩壊は累積階層の台に値をとるので、その出力は `A`{.Agda} の点ではなく本物の集合からなる。構造 `𝒮̃ᵥ`{.Agda} を開くと台 `S`{.Agda} が得られる。ここではそれは `V♯`{.Agda} の集合の型であり、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} も得られる。その帰属関係の基礎型を `b ∈ᵗ a`{.Agda} と書く。崩壊値の帰属は、この関係とこの型で述べられる。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

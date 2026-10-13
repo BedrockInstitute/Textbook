@@ -13,13 +13,13 @@ open import Base.Resizing using ( NullResizing )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import StableTruth {ℓ} using ( 𝒮⁺; stableTruth )
 
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 private
-  module SemSh = FOL.Semantics 𝒮ᵥ (sheafTruth V♯)
+  module SemSh = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯)
   module SemSt = FOL.Semantics 𝒮⁺ stableTruth
   module Sh = SemSh.At V♯ id
   module St = SemSt.At V♯ id

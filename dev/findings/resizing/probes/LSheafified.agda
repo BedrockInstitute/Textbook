@@ -23,13 +23,13 @@ open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing; lowerNull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction; separate₀; separate₀→; separate₀← )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-induction; separate₀; separate₀→; separate₀← )
 open import StableLogic {ℓ}
 open import StableTruth {ℓ} using ( ∈⁺; SetOf⁺; realize⁺; code⁺; module Lift⁺ )
 open import SheafifiedV {ℓ}
 
 open import Cubical.Foundations.HLevels using ( isSetΣ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ------------------------------------------------------------------------
 -- (A1) pullback and extension along η

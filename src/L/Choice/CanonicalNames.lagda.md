@@ -57,7 +57,7 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨ )
 open import FOL.Manipulation.ConstantOccurrences using ( countFo; constantsFo )
 open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs₁ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; locallySmall )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮̃ᵥ; locallySmall )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( self∈sucV; #_; ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
@@ -75,24 +75,24 @@ open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯; IsLeast )
 
 The first key of a name is the code of its formula. A parameter-free formula is built from variables and connectives alone, so its code is assembled from numerals by tagging and pairing, and every such set already belongs to the limit stage `Lset ω`{.Agda}, on which `limitOrder`{.Agda} compares. This section proves that membership by induction on the formula. The induction needs three facts about the limit stage: it contains the numerals, it contains the pair of any two of its members, and therefore it contains the tag of any of its members.
 
-We read formulas in the structure `𝒮ᵥ`{.Agda} on the hierarchy `V♯`{.Agda}, whose truth values are the [null propositions]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda}. Opening it brings the carrier `S`{.Agda} and the membership truth value `x ∈ˢ y`{.Agda} into scope, and `x ∈ᵗ y`{.Agda} is the type underlying that truth value.
+We read formulas in the structure `𝒮̃ᵥ`{.Agda} on the hierarchy `V♯`{.Agda}, whose truth values are the [null propositions]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda}. Opening it brings the carrier `S`{.Agda} and the membership truth value `x ∈ˢ y`{.Agda} into scope, and `x ∈ᵗ y`{.Agda} is the type underlying that truth value.
 <!--zh-->
 ## 公式编码属于极限层
 
 名字的第一个键是其公式的编码。无参公式只由变元与联结词构成，所以它的编码仅靠加标签与取序对从数码搭成，每一个这样的集合都已属于极限层 `Lset ω`{.Agda}，而 `limitOrder`{.Agda} 正是在这一[层]{.term-ref #stage}上做比较。本节对公式归纳来证明这一归属。归纳需要极限层的三个事实：它含有数码，含有其任意两个元素的序对，因而也含有其任意元素的标签。
 
-我们在累积层级 `V♯`{.Agda} 上的结构 `𝒮ᵥ`{.Agda} 中读公式，它的真值是[零化命题]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda}。打开这个结构，载体 `S`{.Agda} 与成员关系真值 `x ∈ˢ y`{.Agda} 就进入作用域；`x ∈ᵗ y`{.Agda} 是该真值的底层类型。
+我们在累积层级 `V♯`{.Agda} 上的结构 `𝒮̃ᵥ`{.Agda} 中读公式，它的真值是[零化命题]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda}。打开这个结构，载体 `S`{.Agda} 与成员关系真值 `x ∈ˢ y`{.Agda} 就进入作用域；`x ∈ᵗ y`{.Agda} 是该真值的底层类型。
 <!--ja-->
 ## 論理式の符号は極限段階に属する
 
 名前の第一の鍵は、その論理式の符号である。無パラメータの論理式は変数と結合子だけからなるので、その符号は数項にタグを付け、対をとることだけで組み立てられる。そのような集合はすべて極限段階 `Lset ω`{.Agda} にすでに属し、`limitOrder`{.Agda} が比較を行うのはこの段階である。本節は、この所属を論理式についての帰納法で証明する。帰納法に必要なのは、極限段階についての三つの事実である。数項を含み、任意の二つの要素の対を含み、したがって任意の要素のタグも含む。
 
-論理式は、累積階層 `V♯`{.Agda} の上の構造 `𝒮ᵥ`{.Agda} で読む。その真理値は[零化命題]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda} である。この構造を開くと、台 `S`{.Agda} と帰属の真理値 `x ∈ˢ y`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} はその真理値の基礎型である。
+論理式は、累積階層 `V♯`{.Agda} の上の構造 `𝒮̃ᵥ`{.Agda} で読む。その真理値は[零化命題]{.term-ref #null-proposition} `Ω♯⁺ ℓ`{.Agda} である。この構造を開くと、台 `S`{.Agda} と帰属の真理値 `x ∈ˢ y`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} はその真理値の基礎型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -486,11 +486,11 @@ module Naming (A : S) (w : SWO♯ ⟪ A ⟫) where
 <div class="submodule-fold-content">
 
 <!--en-->
-The semantics of a stage is the inner one. `DefOf A`{.Agda} restricts the structure `𝒮ᵥ`{.Agda} to the members of `A`{.Agda}: its satisfaction relation `_⊨ᵐ_`{.Agda} interprets constants in `⟪ A ⟫`{.Agda} and quantifies only over members of `A`{.Agda}. This is the notion of satisfaction by which the definable power set `𝒟ₒ`{.Agda} is defined, so names will denote exactly the subsets that formulas define.
+The semantics of a stage is the inner one. `DefOf A`{.Agda} restricts the structure `𝒮̃ᵥ`{.Agda} to the members of `A`{.Agda}: its satisfaction relation `_⊨ᵐ_`{.Agda} interprets constants in `⟪ A ⟫`{.Agda} and quantifies only over members of `A`{.Agda}. This is the notion of satisfaction by which the definable power set `𝒟ₒ`{.Agda} is defined, so names will denote exactly the subsets that formulas define.
 <!--zh-->
-[层]{.term-ref #stage}的语义是内部语义。`DefOf A`{.Agda} 把结构 `𝒮ᵥ`{.Agda} 限制到 `A`{.Agda} 的元素上：它的满足关系 `_⊨ᵐ_`{.Agda} 在 `⟪ A ⟫`{.Agda} 中解释常元，并且只在 `A`{.Agda} 的元素上量化。可定义幂集 `𝒟ₒ`{.Agda} 正是用这一满足关系定义的，所以名字所指称的，恰是公式所定义的那些子集。
+[层]{.term-ref #stage}的语义是内部语义。`DefOf A`{.Agda} 把结构 `𝒮̃ᵥ`{.Agda} 限制到 `A`{.Agda} 的元素上：它的满足关系 `_⊨ᵐ_`{.Agda} 在 `⟪ A ⟫`{.Agda} 中解释常元，并且只在 `A`{.Agda} 的元素上量化。可定义幂集 `𝒟ₒ`{.Agda} 正是用这一满足关系定义的，所以名字所指称的，恰是公式所定义的那些子集。
 <!--ja-->
-段階の意味論は内部のものである。`DefOf A`{.Agda} は構造 `𝒮ᵥ`{.Agda} を `A`{.Agda} の要素に制限する。その充足関係 `_⊨ᵐ_`{.Agda} は定数を `⟪ A ⟫`{.Agda} で解釈し、`A`{.Agda} の要素の上だけで量化する。定義可能冪集合 `𝒟ₒ`{.Agda} はこの充足関係で定義されているので、名前が指すのは、論理式が定義する部分集合にちょうど一致する。
+段階の意味論は内部のものである。`DefOf A`{.Agda} は構造 `𝒮̃ᵥ`{.Agda} を `A`{.Agda} の要素に制限する。その充足関係 `_⊨ᵐ_`{.Agda} は定数を `⟪ A ⟫`{.Agda} で解釈し、`A`{.Agda} の要素の上だけで量化する。定義可能冪集合 `𝒟ₒ`{.Agda} はこの充足関係で定義されているので、名前が指すのは、論理式が定義する部分集合にちょうど一致する。
 <!--/-->
 
 ```agda

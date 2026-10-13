@@ -34,7 +34,7 @@ open import FOL.Syntax
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 ```
@@ -42,19 +42,19 @@ open import V.Coding {ℓ} Ω♯r using ( pr )
 <!--en-->
 ## Semantics over the hierarchy
 
-A first-order formula speaks only of membership and equality, so an object-language formula can recognize a set only by saying which members it has. The target of recognition is the Kuratowski pair `pr U W`{.Agda}, which is the unordered pair of the singleton of `U`{.Agda} and the unordered pair of `U`{.Agda} and `W`{.Agda}. The formulas are read in the hierarchy `𝒮ᵥ`{.Agda}, where the underlying type of membership is written `_∈ᵗ_`{.Agda}.
+A first-order formula speaks only of membership and equality, so an object-language formula can recognize a set only by saying which members it has. The target of recognition is the Kuratowski pair `pr U W`{.Agda}, which is the unordered pair of the singleton of `U`{.Agda} and the unordered pair of `U`{.Agda} and `W`{.Agda}. The formulas are read in the hierarchy `𝒮̃ᵥ`{.Agda}, where the underlying type of membership is written `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## [层级]{.term-ref #hierarchy}上的语义
 
-一阶公式只能谈论成员关系与等词，所以对象语言的公式只能通过说明一个集合有哪些成员来识别它。识别的目标是 Kuratowski 有序对 `pr U W`{.Agda}，即由 `U`{.Agda} 的单元素集与 `U`{.Agda}、`W`{.Agda} 的无序对所组成的无序对。这些公式在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 中读出，其中成员关系的底层类型记作 `_∈ᵗ_`{.Agda}。
+一阶公式只能谈论成员关系与等词，所以对象语言的公式只能通过说明一个集合有哪些成员来识别它。识别的目标是 Kuratowski 有序对 `pr U W`{.Agda}，即由 `U`{.Agda} 的单元素集与 `U`{.Agda}、`W`{.Agda} 的无序对所组成的无序对。这些公式在[层级]{.term-ref #hierarchy} `𝒮̃ᵥ`{.Agda} 中读出，其中成员关系的底层类型记作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 階層上の意味論
 
-一階の論理式が語れるのは所属と等号だけなので、対象言語の論理式は、集合がどのような成員をもつかを述べることでしか、その集合を認識できない。認識の対象は Kuratowski 順序対 `pr U W`{.Agda} であり、これは `U`{.Agda} の一元集合と `U`{.Agda}、`W`{.Agda} の非順序対からなる非順序対である。論理式は階層 `𝒮ᵥ`{.Agda} の中で読まれ、所属の基礎型は `_∈ᵗ_`{.Agda} と書かれる。
+一階の論理式が語れるのは所属と等号だけなので、対象言語の論理式は、集合がどのような成員をもつかを述べることでしか、その集合を認識できない。認識の対象は Kuratowski 順序対 `pr U W`{.Agda} であり、これは `U`{.Agda} の一元集合と `U`{.Agda}、`W`{.Agda} の非順序対からなる非順序対である。論理式は階層 `𝒮̃ᵥ`{.Agda} の中で読まれ、所属の基礎型は `_∈ᵗ_`{.Agda} と書かれる。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -70,15 +70,15 @@ open import Cubical.Data.Sum using () renaming ( map to sumMap )
 ```
 
 <!--en-->
-For satisfaction, we use the generic semantics `Sem`{.Agda} over `𝒮ᵥ`{.Agda}, with truth values in the null propositions through `sheafTruth V♯`{.Agda}. The constant interpretation is the identity: a constant is a set and denotes itself. So `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} in the environment `γ`{.Agda}, and `⟦ var k ⟧ γ`{.Agda} is the set that `γ`{.Agda} assigns to position `k`{.Agda}.
+For satisfaction, we use the generic semantics `Sem`{.Agda} over `𝒮̃ᵥ`{.Agda}, with truth values in the null propositions through `sheafTruth V♯`{.Agda}. The constant interpretation is the identity: a constant is a set and denotes itself. So `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} in the environment `γ`{.Agda}, and `⟦ var k ⟧ γ`{.Agda} is the set that `γ`{.Agda} assigns to position `k`{.Agda}.
 <!--zh-->
-关于满足关系，我们使用 `𝒮ᵥ`{.Agda} 上的泛型语义 `Sem`{.Agda}，真值经 `sheafTruth V♯`{.Agda} 取在零化命题中。常元解释是恒等函数：常元是集合，指它自身。于是 `γ ⊨ φ`{.Agda} 是 `φ`{.Agda} 在环境 `γ`{.Agda} 中的真值，`⟦ var k ⟧ γ`{.Agda} 是 `γ`{.Agda} 赋给位置 `k`{.Agda} 的集合。
+关于满足关系，我们使用 `𝒮̃ᵥ`{.Agda} 上的泛型语义 `Sem`{.Agda}，真值经 `sheafTruth V♯`{.Agda} 取在零化命题中。常元解释是恒等函数：常元是集合，指它自身。于是 `γ ⊨ φ`{.Agda} 是 `φ`{.Agda} 在环境 `γ`{.Agda} 中的真值，`⟦ var k ⟧ γ`{.Agda} 是 `γ`{.Agda} 赋给位置 `k`{.Agda} 的集合。
 <!--ja-->
-充足関係には、`𝒮ᵥ`{.Agda} 上の汎用の意味論 `Sem`{.Agda} を使い、真理値は `sheafTruth V♯`{.Agda} を通して零化命題にとる。定数解釈は恒等関数であり、定数は集合で、それ自身を指す。したがって `γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} での `φ`{.Agda} の真理値であり、`⟦ var k ⟧ γ`{.Agda} は `γ`{.Agda} が位置 `k`{.Agda} に割り当てる集合である。
+充足関係には、`𝒮̃ᵥ`{.Agda} 上の汎用の意味論 `Sem`{.Agda} を使い、真理値は `sheafTruth V♯`{.Agda} を通して零化命題にとる。定数解釈は恒等関数であり、定数は集合で、それ自身を指す。したがって `γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} での `φ`{.Agda} の真理値であり、`⟦ var k ⟧ γ`{.Agda} は `γ`{.Agda} が位置 `k`{.Agda} に割り当てる集合である。
 <!--/-->
 
 ```agda
-module Sem = FOL.Semantics 𝒮ᵥ (sheafTruth V♯)
+module Sem = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯)
 open Sem.At V♯ id using ( _⊨_; ⟦_⟧ )
 ```
 

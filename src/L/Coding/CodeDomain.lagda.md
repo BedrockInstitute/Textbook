@@ -34,7 +34,7 @@ open import FOL.Syntax using
 open import FOL.LevyHierarchy using
   ( checkΔ₀; Δ₀ )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; appAt )
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; i0; i1; i2; i3; i4; i5; i6; i7; i8; sh )
@@ -65,7 +65,7 @@ The formulas are read over `S`{.Agda}, the constructible sets. Keys are nested p
 
 ```agda
 module E = CodingExpressions.PairExpression
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->

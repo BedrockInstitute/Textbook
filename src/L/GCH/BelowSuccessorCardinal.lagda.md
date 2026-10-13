@@ -32,10 +32,10 @@ module L.GCH.BelowSuccessorCardinal {ℓ : Level} (ds : Description ℓ) (Ω♯r
 open import Base.DoubleNegationSheaf
   using ( isNull; null∥∥♯; squash♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction; ∈-irrefl )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-induction; ∈-irrefl )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; SuccCardL; IsCardinalL )
 open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl-trans; stableInjL )
 ```
@@ -61,8 +61,8 @@ Elements of the constructible universe are sets of the cumulative hierarchy `V�
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

@@ -33,10 +33,10 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣�
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∧ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
 open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )
 open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( module Table; val-at )
@@ -58,24 +58,24 @@ open import L.Coding.SatisfactionGraphSet {ℓ} ds Ω♯r using ( module SatGrap
 
 The recursion that defines satisfaction runs over formulas, and a formula of the object language cannot call it. The preceding chapters therefore described the pieces of its graph by bounded formulas, each speaking about the sets at some variable positions of an environment: `towerAt`{.Agda} for the tower of environment sets, `codesAt`{.Agda} for the set of keys of formulas, and `tableAt`{.Agda} for the table that pairs each key with its value. A description is useful only if it is faithful: whatever satisfies it records the intended objects, and the intended objects satisfy it. This chapter conjoins the three descriptions into one formula `satAt`{.Agda} and proves both halves of faithfulness for the conjunction.
 
-The data are held at named positions of one environment `γ`{.Agda} of constructible sets: the candidate table at `T`{.Agda}, a carrier `W`{.Agda} at `w`{.Agda}, the candidate set of keys at `C`{.Agda}, the candidate tower at `E`{.Agda}, and the numerals of the ten constructor tags at the ten positions `N`{.Agda}. Both directions assume that the position `w`{.Agda} holds `W`{.Agda} and that the tag positions hold their numerals (`Tags`{.Agda}), because a formula can name a numeral only through a position. Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
+The data are held at named positions of one environment `γ`{.Agda} of constructible sets: the candidate table at `T`{.Agda}, a carrier `W`{.Agda} at `w`{.Agda}, the candidate set of keys at `C`{.Agda}, the candidate tower at `E`{.Agda}, and the numerals of the ten constructor tags at the ten positions `N`{.Agda}. Both directions assume that the position `w`{.Agda} holds `W`{.Agda} and that the tag positions hold their numerals (`Tags`{.Agda}), because a formula can name a numeral only through a position. Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
 ## 设定
 
 定义满足关系的递归以公式为对象，而对象语言的公式不能调用它。因此前面几章用有界公式描述这个递归的图的各个部分，每条公式谈论环境中某些变元位置上的集合：`towerAt`{.Agda} 描述环境集合之塔，`codesAt`{.Agda} 描述公式的键之集，`tableAt`{.Agda} 描述把每个键与其取值配成对的表。描述只有忠实才有用：凡满足它的集合记录的都是预期的对象，而预期的对象也满足它。本章把这三条描述合取成一条公式 `satAt`{.Agda}，并对这个合取证明忠实性的两个方向。
 
-数据保存在由可构造集合组成的同一个环境 `γ`{.Agda} 的命名位置上：候选表在 `T`{.Agda}，载体 `W`{.Agda} 在 `w`{.Agda}，候选的键集在 `C`{.Agda}，候选的塔在 `E`{.Agda}，十个构造子标签的数码在十个位置 `N`{.Agda}。两个方向都假设位置 `w`{.Agda} 保存 `W`{.Agda}，并且标签位置保存各自的数码 (`Tags`{.Agda})，因为公式只能通过位置来指名数码。可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
+数据保存在由可构造集合组成的同一个环境 `γ`{.Agda} 的命名位置上：候选表在 `T`{.Agda}，载体 `W`{.Agda} 在 `w`{.Agda}，候选的键集在 `C`{.Agda}，候选的塔在 `E`{.Agda}，十个构造子标签的数码在十个位置 `N`{.Agda}。两个方向都假设位置 `w`{.Agda} 保存 `W`{.Agda}，并且标签位置保存各自的数码 (`Tags`{.Agda})，因为公式只能通过位置来指名数码。可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
 ## 設定
 
 充足関係を定義する再帰は論理式の上を走るが、対象言語の論理式はそれを呼び出せない。そこで前の諸章は、その再帰のグラフの各部分を有界な論理式で記述した。各論理式は、環境のいくつかの変数位置にある集合について語る。`towerAt`{.Agda} は環境集合の塔を、`codesAt`{.Agda} は論理式の鍵の集合を、`tableAt`{.Agda} は各鍵とその値を対にする表を記述する。記述が役に立つのは、それが忠実なときに限る。すなわち、それを満たすものは意図した対象を記録し、意図した対象はそれを満たす。本章はこの三つの記述を連言で一つの論理式 `satAt`{.Agda} にまとめ、この連言について忠実性の両方向を証明する。
 
-データは、構成可能集合からなる一つの環境 `γ`{.Agda} の名前の付いた位置に保持される。候補の表は `T`{.Agda}、台 `W`{.Agda} は `w`{.Agda}、候補の鍵の集合は `C`{.Agda}、候補の塔は `E`{.Agda}、十個の構成子のタグの数項は十個の位置 `N`{.Agda} にある。論理式は数項を位置を通してしか指せないので、どちらの方向でも、位置 `w`{.Agda} が `W`{.Agda} を保持し、タグの位置がそれぞれの数項を保持すること (`Tags`{.Agda}) を仮定する。構成可能宇宙の要素は構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。
+データは、構成可能集合からなる一つの環境 `γ`{.Agda} の名前の付いた位置に保持される。候補の表は `T`{.Agda}、台 `W`{.Agda} は `w`{.Agda}、候補の鍵の集合は `C`{.Agda}、候補の塔は `E`{.Agda}、十個の構成子のタグの数項は十個の位置 `N`{.Agda} にある。論理式は数項を位置を通してしか指せないので、どちらの方向でも、位置 `w`{.Agda} が `W`{.Agda} を保持し、タグの位置がそれぞれの数項を保持すること (`Tags`{.Agda}) を仮定する。構成可能宇宙の要素は構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -103,8 +103,8 @@ The module `SatSound`{.Agda} carries this out. Its parameters are the positions,
 ```agda
 module SatSound {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
   (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
-  (hE : ⟨ γ ⊨ towerAt E w (N f0) ⟩♯) (hC : ⟨ γ ⊨ codesAt C w E N ⟩♯)
-  (hT : ⟨ γ ⊨ tableAt T w C E N ⟩♯) where
+  (hE : ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯) (hC : ⟨ γ ⊨̃ codesAt C w E N ⟩♯)
+  (hT : ⟨ γ ⊨̃ tableAt T w C E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -551,7 +551,7 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 <!--/-->
 
 ```agda
-  holds : ⟨ γ ⊨ tableAt T w C E N ⟩♯
+  holds : ⟨ γ ⊨̃ tableAt T w C E N ⟩♯
   holds = SatHoldsC.holds W T w C E N γ qw tg
     (TowerHolds.holds E w (N f0) γ W qw qE (tg f0)) val≡ decode tot onc
 ```
@@ -608,8 +608,8 @@ opaque
 
 ```agda
   satAt-out : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-            → ⟨ γ ⊨ satAt T w C E N ⟩♯
-            → ⟨ γ ⊨ towerAt E w (N f0) ⟩♯ × (⟨ γ ⊨ codesAt C w E N ⟩♯ × ⟨ γ ⊨ tableAt T w C E N ⟩♯)
+            → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
+            → ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯ × (⟨ γ ⊨̃ codesAt C w E N ⟩♯ × ⟨ γ ⊨̃ tableAt T w C E N ⟩♯)
   satAt-out T w C E N γ h = h
 ```
 
@@ -623,8 +623,8 @@ opaque
 
 ```agda
   satAt-in : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-           → ⟨ γ ⊨ towerAt E w (N f0) ⟩♯ → ⟨ γ ⊨ codesAt C w E N ⟩♯ → ⟨ γ ⊨ tableAt T w C E N ⟩♯
-           → ⟨ γ ⊨ satAt T w C E N ⟩♯
+           → ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯ → ⟨ γ ⊨̃ codesAt C w E N ⟩♯ → ⟨ γ ⊨̃ tableAt T w C E N ⟩♯
+           → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
   satAt-in T w C E N γ hE hC hT = hE , (hC , hT)
 ```
 
@@ -670,7 +670,7 @@ A client that holds a proof of `satAt`{.Agda} should not have to unpack it and f
 <summary class="submodule-fold-heading">
 ```agda
 module SatRead {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
-  (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N) (h : ⟨ γ ⊨ satAt T w C E N ⟩♯) where
+  (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N) (h : ⟨ γ ⊨̃ satAt T w C E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -761,7 +761,7 @@ sat-complete : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (
 <!--/-->
 
 ```agda
-             → Tags γ N → ⟨ γ ⊨ satAt T w C E N ⟩♯
+             → Tags γ N → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
 sat-complete T w C E N γ W qw qT qC qE tg =
   satAt-in T w C E N γ
     (TowerHolds.holds E w (N f0) γ W qw qE (tg f0))

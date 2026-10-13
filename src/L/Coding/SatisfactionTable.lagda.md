@@ -33,10 +33,10 @@ open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; map♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ; prʟ-fst )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r
@@ -61,8 +61,8 @@ A satisfaction table records, for each subformula, the set of environments that 
 
 ```agda
 open import Cubical.Foundations.Prelude using ( J )
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

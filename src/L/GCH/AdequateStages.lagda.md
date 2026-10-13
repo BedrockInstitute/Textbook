@@ -33,13 +33,13 @@ open import Base.DoubleNegationSheaf
   using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( ⊤̇ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ω )
 open import V.Ordinal {ℓ} Ω♯r
   using ( IsOrd; isPropIsOrd; boundingOrd; bound2; setUnion-ord; mem-ord; suc-ord; ω-ord )
 open import L.Constructible {ℓ} Ω♯r using
-  ( 𝒮ʟ; isL; Lset; Lset-mono; Lset→isL; 𝒟ₒ-intro )
+  ( 𝒮̃ʟ; isL; Lset; Lset-mono; Lset→isL; 𝒟ₒ-intro )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Hierarchy {ℓ} ds Ω♯r using ( hierL )
@@ -71,8 +71,8 @@ Elements of the constructible universe are sets together with a proof of constru
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

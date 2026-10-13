@@ -31,11 +31,11 @@ module L.GCH.BoundedSubset {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯R
 ```agda
 open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionalV )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionalV )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ⁅_⁆s )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ )
@@ -81,8 +81,8 @@ We write `S`{.Agda} for the carrier of the constructible universe and `x ∈ᵗ 
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

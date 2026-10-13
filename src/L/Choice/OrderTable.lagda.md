@@ -34,11 +34,11 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; isPropIsOrd )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset; Lset→isL; _⊨̃_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
@@ -52,33 +52,33 @@ open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
 <!--en-->
 ## Sets of the constructible universe
 
-Everything here happens inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda}, and membership is read through it. The members of a stage, on the other hand, are plain sets of the hierarchy. The difference matters below, because a set that is meant to contain an order must be tested on elements of `S`{.Agda}, while the order compares plain members. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose connectives and quantifiers come from the module `Connectives`{.Agda}.
+Everything here happens inside the constructible universe. Its structure `𝒮̃ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda}, and membership is read through it. The members of a stage, on the other hand, are plain sets of the hierarchy. The difference matters below, because a set that is meant to contain an order must be tested on elements of `S`{.Agda}, while the order compares plain members. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose connectives and quantifiers come from the module `Connectives`{.Agda}.
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而[层]{.term-ref #stage}的元素则只是[层级]{.term-ref #hierarchy}中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮̃ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而[层]{.term-ref #stage}的元素则只是[层级]{.term-ref #hierarchy}中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
-本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。一方、段階の要素は階層のふつうの集合である。この違いは以下で効いてくる。順序を含むべき集合は `S`{.Agda} の要素について検査しなければならないが、順序が比較するのはふつうの要素だからである。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その結合子と量化子はモジュール `Connectives`{.Agda} から来る。
+本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮̃ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。一方、段階の要素は階層のふつうの集合である。この違いは以下で効いてくる。順序を含むべき集合は `S`{.Agda} の要素について検査しなければならないが、順序が比較するのはふつうの要素だからである。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その結合子と量化子はモジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-A class of the model is a predicate on `S`{.Agda} valued in null propositions, and a set realizes it when its membership truth value at every element equals the value of the class there. The type `SetOf Q`{.Agda} collects the sets realizing a class `Q`{.Agda}, and the separation property of the constructible universe, used below, delivers its set in this form. Formulas are judged at environments of constructible sets: `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}.
+A class of the model is a predicate on `S`{.Agda} valued in null propositions, and a set realizes it when its membership truth value at every element equals the value of the class there. The type `SetOf Q`{.Agda} collects the sets realizing a class `Q`{.Agda}, and the separation property of the constructible universe, used below, delivers its set in this form. Formulas are judged at environments of constructible sets: `γ ⊨̃ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮̃ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}.
 <!--zh-->
-取值于零化命题的类，是 `S`{.Agda} 上的谓词；集合实现一个类，是指它在每个元素处的成员关系真值都等于该类在此处的值。类型 `SetOf Q`{.Agda} 收集实现类 `Q`{.Agda} 的集合，下文使用的可构造宇宙的分离性质正是以这种形式交出它的集合。公式在可构造集合的环境处判定：`γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。
+取值于零化命题的类，是 `S`{.Agda} 上的谓词；集合实现一个类，是指它在每个元素处的成员关系真值都等于该类在此处的值。类型 `SetOf Q`{.Agda} 收集实现类 `Q`{.Agda} 的集合，下文使用的可构造宇宙的分离性质正是以这种形式交出它的集合。公式在可构造集合的环境处判定：`γ ⊨̃ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮̃ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。
 <!--ja-->
-零化命題に値をとるクラスは `S`{.Agda} 上の述語であり、集合がそれを実現するとは、各要素での所属の真理値がそのクラスの値に等しいことをいう。型 `SetOf Q`{.Agda} はクラス `Q`{.Agda} を実現する集合を集め、以下で使う構成可能宇宙の分出の性質は、その集合をこの形で渡す。論理式は構成可能集合の環境で判定される。`γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。
+零化命題に値をとるクラスは `S`{.Agda} 上の述語であり、集合がそれを実現するとは、各要素での所属の真理値がそのクラスの値に等しいことをいう。型 `SetOf Q`{.Agda} はクラス `Q`{.Agda} を実現する集合を集め、以下で使う構成可能宇宙の分出の性質は、その集合をこの形で渡す。論理式は構成可能集合の環境で判定される。`γ ⊨̃ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮̃ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨̃ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 
@@ -580,10 +580,10 @@ module Described
              → Values (lookup f γ) ((lookup b γ) .fst)
              → Entries (lookup f γ) ((lookup b γ) .fst)
              → (z : S)
-             → ((z ∷ γ) ⊨ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst))
+             → ((z ∷ γ) ⊨̃ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst))
   (cond₀-spec : (b f : S) → IsOrd (b .fst)
               → Values f (b .fst) → Entries f (b .fst)
-              → (z : S) → ((z ∷ []) ⊨ Cond₀ b f) ≡ Related (b .fst) (z .fst))
+              → (z : S) → ((z ∷ []) ⊨̃ Cond₀ b f) ≡ Related (b .fst) (z .fst))
   where
 ```
 </summary>
@@ -631,7 +631,7 @@ The first hypothesis, applied to the fixed data, gives `same`{.Agda}: for every 
 
 ```agda
     private
-      same : (z : S) → ((z ∷ γ) ⊨ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst)
+      same : (z : S) → ((z ∷ γ) ⊨̃ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst)
       same = cond-spec b f γ ob vals ents
 ```
 
@@ -644,7 +644,7 @@ The first hypothesis, applied to the fixed data, gives `same`{.Agda}: for every 
 <!--/-->
 
 ```agda
-    step-rel : ⟨ γ ⊨ StepAt v b f ⟩♯ → IsRel ((lookup b γ) .fst) (lookup v γ)
+    step-rel : ⟨ γ ⊨̃ StepAt v b f ⟩♯ → IsRel ((lookup b γ) .fst) (lookup v γ)
 ```
 
 <!--en-->
@@ -670,7 +670,7 @@ The first hypothesis, applied to the fixed data, gives `same`{.Agda}: for every 
 <!--/-->
 
 ```agda
-    step-table : IsRel ((lookup b γ) .fst) (lookup v γ) → ⟨ γ ⊨ StepAt v b f ⟩♯
+    step-table : IsRel ((lookup b γ) .fst) (lookup v γ) → ⟨ γ ⊨̃ StepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -875,7 +875,7 @@ The separation takes the container for `A`{.Agda} and the constant form `Cond₀
 
 ```agda
     sep : isContr (SetOf (λ x → (x ∈ˢ bound (A .fst) oA .fst)
-                              ∧̃ ((x ∷ []) ⊨ Cond₀ A H)))
+                              ∧̃ ((x ∷ []) ⊨̃ Cond₀ A H)))
     sep = hasSeparationL (bound (A .fst) oA .fst) (Cond₀ A H)
 ```
 

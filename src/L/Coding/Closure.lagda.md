@@ -32,10 +32,10 @@ open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; ∣_∣♯; r
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r
@@ -49,7 +49,7 @@ A satisfaction table records, beside each key, the set of environments that sati
 
 A code is a tag `# k`{.Agda} paired with a payload, and a key pairs an arity `ar`{.Agda} with the code, so a key has the form `pr ar (pr (# k) p)`{.Agda}. The atoms (tags 0 and 1) and falsity (tag 5) have no subformula and demand nothing. The binary connectives (tags 2, 3 and 4) have two subformulas at the same arity, so they demand the keys `pr ar a`{.Agda} and `pr ar b`{.Agda}. The unbounded quantifiers (tags 6 and 7) bind a variable, so their subformula `a`{.Agda} lives at the successor arity, and they demand `pr (sucV ar) a`{.Agda}. For the bounded quantifiers (tags 8 and 9), the first payload component is a term and only the second component `b`{.Agda} is a subformula, again at the successor arity, so they demand `pr (sucV ar) b`{.Agda}. Seven constructors thus carry an obligation, and `closedAt`{.Agda} states all seven in one formula.
 
-The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Agda} is membership in the hierarchy `𝒮ᵥ`{.Agda}, the elements of the carrier `S`{.Agda} are sets that come with a certificate of constructibility, and `_⊨_`{.Agda} is satisfaction in the restriction of `𝒮ᵥ`{.Agda} to the transitive class of constructible sets, the shared relation imported from `L.Constructible`{.Agda}. An environment is a vector of elements of `S`{.Agda}.
+The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Agda} is membership in the hierarchy `𝒮̃ᵥ`{.Agda}, the elements of the carrier `S`{.Agda} are sets that come with a certificate of constructibility, and `_⊨̃_`{.Agda} is satisfaction in the restriction of `𝒮̃ᵥ`{.Agda} to the transitive class of constructible sets, the shared relation imported from `L.Constructible`{.Agda}. An environment is a vector of elements of `S`{.Agda}.
 <!--zh-->
 ## 键与封闭性要求
 
@@ -57,7 +57,7 @@ The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Ag
 
 码是标签 `# k`{.Agda} 与载荷配成的对，键则把元数 `ar`{.Agda} 与码配对，所以键的形状是 `pr ar (pr (# k) p)`{.Agda}。原子公式 (标签 0 和 1) 与假 (标签 5) 没有子公式，不提出任何要求。二元联结词 (标签 2、3、4) 有两个同元数的子公式，所以要求键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}。无界量词 (标签 6 和 7) 约束一个变元，所以它的子公式 `a`{.Agda} 位于后继元数，要求键 `pr (sucV ar) a`{.Agda}。有界量词 (标签 8 和 9) 的载荷第一分量是词项，只有第二分量 `b`{.Agda} 是子公式，同样位于后继元数，因此要求键 `pr (sucV ar) b`{.Agda}。于是共有七个构造子带有要求，`closedAt`{.Agda} 用一条公式一次说出这七项。
 
-这条公式在可构造宇宙中读出。`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 的成员关系，载体 `S`{.Agda} 的元素是带有可构造性证书的集合，而 `_⊨_`{.Agda} 是 `𝒮ᵥ`{.Agda} 限制在可构造集合的传递类上所得结构的满足关系，即从 `L.Constructible`{.Agda} 导入的共用关系。环境是 `S`{.Agda} 的元素组成的向量。
+这条公式在可构造宇宙中读出。`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy} `𝒮̃ᵥ`{.Agda} 的成员关系，载体 `S`{.Agda} 的元素是带有可构造性证书的集合，而 `_⊨̃_`{.Agda} 是 `𝒮̃ᵥ`{.Agda} 限制在可构造集合的传递类上所得结构的满足关系，即从 `L.Constructible`{.Agda} 导入的共用关系。环境是 `S`{.Agda} 的元素组成的向量。
 <!--ja-->
 ## 鍵と閉性の要求
 
@@ -65,12 +65,12 @@ The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Ag
 
 符号はタグ `# k`{.Agda} とペイロードの対であり、鍵はアリティ `ar`{.Agda} と符号を対にしたものなので、鍵は `pr ar (pr (# k) p)`{.Agda} の形をもつ。原子論理式 (タグ 0 と 1) と偽 (タグ 5) は部分式をもたず、何も要求しない。二項結合子 (タグ 2、3、4) は同じアリティの二つの部分式をもつので、鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} を要求する。非有界の量化子 (タグ 6 と 7) は変数を束縛するので、その部分式 `a`{.Agda} は後者のアリティにあり、`pr (sucV ar) a`{.Agda} を要求する。有界量化子 (タグ 8 と 9) では、ペイロードの第一成分が項であり、部分式は第二成分 `b`{.Agda} だけで、やはり後者のアリティにあるので、`pr (sucV ar) b`{.Agda} を要求する。こうして七つの構成子が要求をもち、`closedAt`{.Agda} はその七つを一つの論理式で述べる。
 
-この論理式は構成可能宇宙で読まれる。`x ∈ᵗ y`{.Agda} は階層 `𝒮ᵥ`{.Agda} の帰属関係であり、台 `S`{.Agda} の要素は構成可能性の証明書を伴う集合であり、`_⊨_`{.Agda} は `𝒮ᵥ`{.Agda} を構成可能集合の推移的クラスに制限した構造での充足関係であり、`L.Constructible`{.Agda} から取り込む共有の関係である。環境は `S`{.Agda} の要素のベクトルである。
+この論理式は構成可能宇宙で読まれる。`x ∈ᵗ y`{.Agda} は階層 `𝒮̃ᵥ`{.Agda} の帰属関係であり、台 `S`{.Agda} の要素は構成可能性の証明書を伴う集合であり、`_⊨̃_`{.Agda} は `𝒮̃ᵥ`{.Agda} を構成可能集合の推移的クラスに制限した構造での充足関係であり、`L.Constructible`{.Agda} から取り込む共有の関係である。環境は `S`{.Agda} の要素のベクトルである。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->
@@ -216,7 +216,7 @@ A satisfied frame is a function, and the first two lemmas apply it to a concrete
 
 ```agda
   binShape-out : (C : Fin n) (k : ℕ) (rel : Formula S (4 + n)) (γ : Vec S n)
-    → ⟨ γ ⊨ binShapeAt C k rel ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k rel ⟩♯
     → (c ar a b : S)
 ```
 
@@ -231,7 +231,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and its underlying set is the key
 ```agda
     → c .fst ∈ᵗ (lookup C γ) .fst
     → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
-    → ⟨ (b ∷ a ∷ ar ∷ c ∷ γ) ⊨ rel ⟩♯
+    → ⟨ (b ∷ a ∷ ar ∷ c ∷ γ) ⊨̃ rel ⟩♯
 ```
 
 <!--en-->
@@ -259,7 +259,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and its underlying set is the key
 
 ```agda
   unShape-out : (C : Fin n) (k : ℕ) (rel : Formula S (3 + n)) (γ : Vec S n)
-    → ⟨ γ ⊨ unShapeAt C k rel ⟩♯
+    → ⟨ γ ⊨̃ unShapeAt C k rel ⟩♯
     → (c ar a : S)
 ```
 
@@ -274,7 +274,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and is the key of arity `ar`{.Agd
 ```agda
     → c .fst ∈ᵗ (lookup C γ) .fst
     → c .fst ≡ pr (ar .fst) (pr (# k) (a .fst))
-    → ⟨ (a ∷ ar ∷ c ∷ γ) ⊨ rel ⟩♯
+    → ⟨ (a ∷ ar ∷ c ∷ γ) ⊨̃ rel ⟩♯
 ```
 
 <!--en-->
@@ -369,7 +369,7 @@ A consumer reads a satisfied clause as plain membership data. Each of the four r
 
 ```agda
   binSameClosed-out : (C : Fin n) (k : ℕ) (γ : Vec S n)
-    → ⟨ γ ⊨ binShapeAt C k (bothSameAt C) ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k (bothSameAt C) ⟩♯
     → (c ar a b : S)
 ```
 
@@ -427,7 +427,7 @@ Here `δ`{.Agda} is the extended environment of the frame, and `r`{.Agda} is the
 
 ```agda
   unSuccClosed-out : (C : Fin n) (k : ℕ) (γ : Vec S n)
-    → ⟨ γ ⊨ unShapeAt C k (oneSuccAt C) ⟩♯
+    → ⟨ γ ⊨̃ unShapeAt C k (oneSuccAt C) ⟩♯
     → (c ar a : S)
 ```
 
@@ -511,7 +511,7 @@ The extended environment `δ`{.Agda} is that of the unary frame. The goal `targe
 
 ```agda
   binSuccClosed-out : (C : Fin n) (k : ℕ) (γ : Vec S n)
-    → ⟨ γ ⊨ binShapeAt C k (succSndAt C) ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k (succSndAt C) ⟩♯
     → (c ar a b : S)
 ```
 
@@ -701,8 +701,8 @@ The readings below unfold the opaque definition of `closedAt`{.Agda}. Both state
 <!--/-->
 
 ```agda
-    closedAt-out : (C : Fin n) (γ : Vec S n) → ⟨ γ ⊨ closedAt C ⟩♯
-                 → ⟨ γ ⊨ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
+    closedAt-out : (C : Fin n) (γ : Vec S n) → ⟨ γ ⊨̃ closedAt C ⟩♯
+                 → ⟨ γ ⊨̃ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
                      ∧̇ (forallClosedAt C ∧̇ (allInClosedAt C ∧̇ exInClosedAt C))))) ⟩♯
 ```
 
@@ -728,9 +728,9 @@ The readings below unfold the opaque definition of `closedAt`{.Agda}. Both state
 
 ```agda
     closedAt-in : (C : Fin n) (γ : Vec S n)
-                → ⟨ γ ⊨ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
+                → ⟨ γ ⊨̃ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
                     ∧̇ (forallClosedAt C ∧̇ (allInClosedAt C ∧̇ exInClosedAt C))))) ⟩♯
-                → ⟨ γ ⊨ closedAt C ⟩♯
+                → ⟨ γ ⊨̃ closedAt C ⟩♯
 ```
 
 <!--en-->
@@ -781,8 +781,8 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 
 ```agda
        → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
-       → ⟨ (b ∷ a ∷ ar ∷ c ∷ γ) ⊨ rel ⟩♯)
-    → ⟨ γ ⊨ binShapeAt C k rel ⟩♯
+       → ⟨ (b ∷ a ∷ ar ∷ c ∷ γ) ⊨̃ rel ⟩♯)
+    → ⟨ γ ⊨̃ binShapeAt C k rel ⟩♯
 ```
 
 <!--en-->
@@ -823,8 +823,8 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 
 ```agda
        → c .fst ≡ pr (ar .fst) (pr (# k) (a .fst))
-       → ⟨ (a ∷ ar ∷ c ∷ γ) ⊨ rel ⟩♯)
-    → ⟨ γ ⊨ unShapeAt C k rel ⟩♯
+       → ⟨ (a ∷ ar ∷ c ∷ γ) ⊨̃ rel ⟩♯)
+    → ⟨ γ ⊨̃ unShapeAt C k rel ⟩♯
 ```
 
 <!--en-->
@@ -867,7 +867,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
        → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
        → pr (ar .fst) (a .fst) ∈ᵗ (lookup C γ) .fst
        × pr (ar .fst) (b .fst) ∈ᵗ (lookup C γ) .fst)
-    → ⟨ γ ⊨ binShapeAt C k (bothSameAt C) ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k (bothSameAt C) ⟩♯
 ```
 
 <!--en-->
@@ -934,7 +934,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 ```agda
        → c .fst ≡ pr (ar .fst) (pr (# k) (a .fst))
        → pr (sucV (ar .fst)) (a .fst) ∈ᵗ (lookup C γ) .fst)
-    → ⟨ γ ⊨ unShapeAt C k (oneSuccAt C) ⟩♯
+    → ⟨ γ ⊨̃ unShapeAt C k (oneSuccAt C) ⟩♯
 ```
 
 <!--en-->
@@ -1003,7 +1003,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 ```agda
        → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
        → pr (sucV (ar .fst)) (b .fst) ∈ᵗ (lookup C γ) .fst)
-    → ⟨ γ ⊨ binShapeAt C k (succSndAt C) ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k (succSndAt C) ⟩♯
 ```
 
 <!--en-->

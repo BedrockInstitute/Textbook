@@ -250,7 +250,7 @@ Later examples keep ordinary `{.Agda}` markup. Never author a transformed label
 such as `n⁺³` in place of its source expression.
 
 When the reader-facing label differs from the declaration name, use
-`[V](V.Hierarchy.html#𝒮ᵥ){.Agda}`. The link and type hover resolve to `𝒮ᵥ`, while
+`[V](V.Hierarchy.html#𝒮̃ᵥ){.Agda}`. The link and type hover resolve to `𝒮̃ᵥ`, while
 the prose displays `V`. The target must be an internal Agda declaration.
 
 In every chapter, including `Origin`, an unboxed Agda link may label only

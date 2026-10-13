@@ -41,13 +41,13 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Semantics
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∅-ord; boundingOrd; bound2 )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-trans; Lset-mono; 𝒟ₒ; 𝒟ₒ-intro; Lset→isL; _⊨_; abs₀ )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-trans; Lset-mono; 𝒟ₒ; 𝒟ₒ-intro; Lset→isL; _⊨̃_; abs₀ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; 𝒟ₒ→isL; uniqueL )
 ```
@@ -55,20 +55,20 @@ open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; 𝒟ₒ→isL; uniqueL )
 <!--en-->
 ## The setting
 
-Bounded separation takes place in the constructible structure `𝒮ʟ`{.Agda}, but it is proved by comparing the constructible universe with its ambient hierarchy `V♯`{.Agda}, so both appear and we keep their notation apart. Opening `𝒮ʟ`{.Agda} brings in the carrier `S`{.Agda} of constructible sets and the membership `_∈ˢ_`{.Agda} of the constructible universe. The membership of `V♯`{.Agda} is the corresponding relation of the structure `𝒮ᵥ`{.Agda}; we rename it `_∈_`{.Agda}, and `_∈ᵗ_`{.Agda} denotes the type of its proofs. A class is `Transitive`{.Agda} when it is closed under members, and the connectives of the null propositions interpret the logical symbols.
+Bounded separation takes place in the constructible structure `𝒮̃ʟ`{.Agda}, but it is proved by comparing the constructible universe with its ambient hierarchy `V♯`{.Agda}, so both appear and we keep their notation apart. Opening `𝒮̃ʟ`{.Agda} brings in the carrier `S`{.Agda} of constructible sets and the membership `_∈ˢ_`{.Agda} of the constructible universe. The membership of `V♯`{.Agda} is the corresponding relation of the structure `𝒮̃ᵥ`{.Agda}; we rename it `_∈_`{.Agda}, and `_∈ᵗ_`{.Agda} denotes the type of its proofs. A class is `Transitive`{.Agda} when it is closed under members, and the connectives of the null propositions interpret the logical symbols.
 <!--zh-->
 ## 设置
 
-有界分离发生在可构造结构 `𝒮ʟ`{.Agda} 中，但证明靠的是比较可构造宇宙与它的外围[层级]{.term-ref #hierarchy} `V♯`{.Agda}，所以两者都会出现，我们把它们的记号分开。打开 `𝒮ʟ`{.Agda} 引入可构造集合的载体 `S`{.Agda} 与可构造宇宙的成员关系 `_∈ˢ_`{.Agda}。`V♯`{.Agda} 的成员关系是结构 `𝒮ᵥ`{.Agda} 的相应关系，我们把它改名为 `_∈_`{.Agda}，而 `_∈ᵗ_`{.Agda} 表示它的证明的类型。一个类对元素闭合时称为传递的 (`Transitive`{.Agda})，零化命题的联结词解释各逻辑符号。
+有界分离发生在可构造结构 `𝒮̃ʟ`{.Agda} 中，但证明靠的是比较可构造宇宙与它的外围[层级]{.term-ref #hierarchy} `V♯`{.Agda}，所以两者都会出现，我们把它们的记号分开。打开 `𝒮̃ʟ`{.Agda} 引入可构造集合的载体 `S`{.Agda} 与可构造宇宙的成员关系 `_∈ˢ_`{.Agda}。`V♯`{.Agda} 的成员关系是结构 `𝒮̃ᵥ`{.Agda} 的相应关系，我们把它改名为 `_∈_`{.Agda}，而 `_∈ᵗ_`{.Agda} 表示它的证明的类型。一个类对元素闭合时称为传递的 (`Transitive`{.Agda})，零化命题的联结词解释各逻辑符号。
 <!--ja-->
 ## 設定
 
-有界な分出は構成可能構造 `𝒮ʟ`{.Agda} の中で行われるが、その証明は構成可能宇宙とその周囲の階層 `V♯`{.Agda} を比較して行うので、両者が現れ、記法を区別しておく。`𝒮ʟ`{.Agda} を開くと、構成可能集合の台 `S`{.Agda} と構成可能宇宙の帰属関係 `_∈ˢ_`{.Agda} が入る。`V♯`{.Agda} の帰属関係は構造 `𝒮ᵥ`{.Agda} の対応する関係であり、これを `_∈_`{.Agda} と改名する。`_∈ᵗ_`{.Agda} はその証明の型を表す。クラスが要素について閉じているとき `Transitive`{.Agda} といい、零化命題の結合子が論理記号を解釈する。
+有界な分出は構成可能構造 `𝒮̃ʟ`{.Agda} の中で行われるが、その証明は構成可能宇宙とその周囲の階層 `V♯`{.Agda} を比較して行うので、両者が現れ、記法を区別しておく。`𝒮̃ʟ`{.Agda} を開くと、構成可能集合の台 `S`{.Agda} と構成可能宇宙の帰属関係 `_∈ˢ_`{.Agda} が入る。`V♯`{.Agda} の帰属関係は構造 `𝒮̃ᵥ`{.Agda} の対応する関係であり、これを `_∈_`{.Agda} と改名する。`_∈ᵗ_`{.Agda} はその証明の型を表す。クラスが要素について閉じているとき `Transitive`{.Agda} といい、零化命題の結合子が論理記号を解釈する。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
   renaming ( _∈ˢ_ to _∈_ )
 open Connectives {ℓ}
 ```
@@ -82,29 +82,29 @@ From `ModelL`{.Agda} we take `SetOf Q`{.Agda}, the type of constructible sets wh
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 
 <!--en-->
-Formulas whose constants are sets of `V♯`{.Agda} are interpreted by the semantics `SemV`{.Agda} of the structure `𝒮ᵥ`{.Agda}, with every constant read as itself. The satisfaction relation of this ambient reading is written `γ ⊨v φ`{.Agda}.
+Formulas whose constants are sets of `V♯`{.Agda} are interpreted by the semantics `SemV`{.Agda} of the structure `𝒮̃ᵥ`{.Agda}, with every constant read as itself. The satisfaction relation of this ambient reading is written `γ ⊨v φ`{.Agda}.
 <!--zh-->
-常元是 `V♯`{.Agda} 的集合的公式，由结构 `𝒮ᵥ`{.Agda} 的语义 `SemV`{.Agda} 解释，每个常元都取其自身。这种外围读法的满足关系写作 `γ ⊨v φ`{.Agda}。
+常元是 `V♯`{.Agda} 的集合的公式，由结构 `𝒮̃ᵥ`{.Agda} 的语义 `SemV`{.Agda} 解释，每个常元都取其自身。这种外围读法的满足关系写作 `γ ⊨v φ`{.Agda}。
 <!--ja-->
-定数が `V♯`{.Agda} の集合である論理式は、構造 `𝒮ᵥ`{.Agda} の意味論 `SemV`{.Agda} で解釈され、各定数はそれ自身として読まれる。この周囲の読み方の充足関係を `γ ⊨v φ`{.Agda} と書く。
+定数が `V♯`{.Agda} の集合である論理式は、構造 `𝒮̃ᵥ`{.Agda} の意味論 `SemV`{.Agda} で解釈され、各定数はそれ自身として読まれる。この周囲の読み方の充足関係を `γ ⊨v φ`{.Agda} と書く。
 <!--/-->
 
 ```agda
-module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯)
+module SemV = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯)
 open SemV.At V♯ id using () renaming ( _⊨_ to _⊨v_ )
 ```
 
 <!--en-->
-Inside the constructible universe, satisfaction `γ ⊨ φ`{.Agda} is the reading of formulas over constructible sets that `L.Constructible`{.Agda} obtains from the absoluteness machinery at `isL`{.Agda} and shares with every later chapter. From the same chapter we take `abs₀`{.Agda}, the absoluteness of bounded formulas: for such a formula, the satisfaction inside the constructible universe equals the ambient satisfaction at the environment of underlying sets.
+Inside the constructible universe, satisfaction `γ ⊨̃ φ`{.Agda} is the reading of formulas over constructible sets that `L.Constructible`{.Agda} obtains from the absoluteness machinery at `isL`{.Agda} and shares with every later chapter. From the same chapter we take `abs₀`{.Agda}, the absoluteness of bounded formulas: for such a formula, the satisfaction inside the constructible universe equals the ambient satisfaction at the environment of underlying sets.
 <!--zh-->
-在可构造宇宙内部，满足关系 `γ ⊨ φ`{.Agda} 是 `L.Constructible`{.Agda} 在类 `isL`{.Agda} 上从绝对性设施得到、并为后续各章共用的、对可构造集合上公式的读法。我们从同一章取用 `abs₀`{.Agda}，即有界公式的绝对性：对这样的公式，可构造宇宙内部的满足等于[底层]{.gloss}集合环境处的外围满足。
+在可构造宇宙内部，满足关系 `γ ⊨̃ φ`{.Agda} 是 `L.Constructible`{.Agda} 在类 `isL`{.Agda} 上从绝对性设施得到、并为后续各章共用的、对可构造集合上公式的读法。我们从同一章取用 `abs₀`{.Agda}，即有界公式的绝对性：对这样的公式，可构造宇宙内部的满足等于[底层]{.gloss}集合环境处的外围满足。
 <!--ja-->
-構成可能宇宙の内部では、充足関係 `γ ⊨ φ`{.Agda} は、`L.Constructible`{.Agda} が `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有する、構成可能集合上の論理式の読み方である。同じ章から `abs₀`{.Agda}、すなわち有界な論理式の絶対性を使う。そのような論理式については、構成可能宇宙の内部での充足は、基礎集合の環境での周囲の充足に等しい。
+構成可能宇宙の内部では、充足関係 `γ ⊨̃ φ`{.Agda} は、`L.Constructible`{.Agda} が `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有する、構成可能集合上の論理式の読み方である。同じ章から `abs₀`{.Agda}、すなわち有界な論理式の絶対性を使う。そのような論理式については、構成可能宇宙の内部での充足は、基礎集合の環境での周囲の充足に等しい。
 <!--/-->
 
 <!--en-->
@@ -123,7 +123,7 @@ Replacement forms the set of the values that a formula assigns to the members of
 
 ```agda
 ReplImage : (a : S) (φ : Formula S 2) → S → Ω♯⁺ ℓ
-ReplImage a φ z = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((x ∷ z ∷ []) ⊨ φ)
+ReplImage a φ z = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((x ∷ z ∷ []) ⊨̃ φ)
 ```
 
 <!--en-->
@@ -403,7 +403,7 @@ A formula to be separated names its constants by elements of the constructible u
   satBridge : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
               (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
             → ((⟪ Lset σ ⟫↪ m ∷ []) ⊨σ (mapFo DefC.ι (RL.liftFo φ h)))
-              ≡ (((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨ φ)
+              ≡ (((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨̃ φ)
 ```
 
 <!--en-->
@@ -416,8 +416,8 @@ A formula to be separated names its constants by elements of the constructible u
 
 ```agda
   satBridge φ h dφ m xL =
-      ⊨-map 𝒮ᵥ DefC.ι (λ p → p .fst) (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ [])
-    ∙ sym (⊨-map 𝒮ᵥ ⟪ Lset σ ⟫↪ id (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ []))
+      ⊨-map 𝒮̃ᵥ DefC.ι (λ p → p .fst) (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ [])
+    ∙ sym (⊨-map 𝒮̃ᵥ ⟪ Lset σ ⟫↪ id (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ []))
 ```
 
 <!--en-->
@@ -430,7 +430,7 @@ The third replaces the relabelled formula by the formula whose constants are fir
 
 ```agda
     ∙ cong (λ ψ → (⟪ Lset σ ⟫↪ m ∷ []) ⊨v ψ) (RL.liftFo-correct φ h)
-    ∙ ⊨-map 𝒮ᵥ (λ p → p .fst) id φ (⟪ Lset σ ⟫↪ m ∷ [])
+    ∙ ⊨-map 𝒮̃ᵥ (λ p → p .fst) id φ (⟪ Lset σ ⟫↪ m ∷ [])
     ∙ sym (abs₀ dφ ((⟪ Lset σ ⟫↪ m , xL) ∷ []))
 ```
 
@@ -446,7 +446,7 @@ The third replaces the relabelled formula by the formula whose constants are fir
   carveSat : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
              (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
            → (⟪ Lset σ ⟫↪ m ∈ DefC.defSet (RL.liftFo φ h))
-             ≡ (((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨ φ)
+             ≡ (((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨̃ φ)
 ```
 
 <!--en-->
@@ -516,7 +516,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
     imageOut : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
                (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
              → ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.liftFo φ h)
-             → ⟨ ((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨ φ ⟩♯
+             → ⟨ ((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨̃ φ ⟩♯
     imageOut φ h dφ m xL mem = subst ⟨_⟩♯ (carveSat φ h dφ m xL) mem
 ```
 
@@ -531,7 +531,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 ```agda
     imageIn : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
               (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
-            → ⟨ ((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨ φ ⟩♯
+            → ⟨ ((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨̃ φ ⟩♯
             → ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.liftFo φ h)
     imageIn φ h dφ m xL sat = subst ⟨_⟩♯ (sym (carveSat φ h dφ m xL)) sat
 ```
@@ -547,9 +547,9 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 ```agda
   opaque
     ⊨-transport : (φ : Formula S 1) (dφ : Δ₀ φ) (u v : S) → u .fst ≡ v .fst
-                → ⟨ (u ∷ []) ⊨ φ ⟩♯ → ⟨ (v ∷ []) ⊨ φ ⟩♯
+                → ⟨ (u ∷ []) ⊨̃ φ ⟩♯ → ⟨ (v ∷ []) ⊨̃ φ ⟩♯
     ⊨-transport φ dφ u v p =
-      subst (λ z → ⟨ (z ∷ []) ⊨ φ ⟩♯) (Σ≡Prop (λ x → (isL x) .snd) p)
+      subst (λ z → ⟨ (z ∷ []) ⊨̃ φ ⟩♯) (Σ≡Prop (λ x → (isL x) .snd) p)
 ```
 
 <!--en-->
@@ -576,8 +576,8 @@ Because `σ`{.Agda} is an ordinal, every member of the stage is constructible, b
 
 ```agda
   carveAt : (χ : Formula S 1) (hχ : BoundedFo (ConstBelow σ) χ) (dχ : Δ₀ χ)
-            (cover : (z : S) → ⟨ (z ∷ []) ⊨ χ ⟩♯ → z .fst ∈ᵗ Lset σ)
-          → isContr (SetOf (λ z → (z ∷ []) ⊨ χ))
+            (cover : (z : S) → ⟨ (z ∷ []) ⊨̃ χ ⟩♯ → z .fst ∈ᵗ Lset σ)
+          → isContr (SetOf (λ z → (z ∷ []) ⊨̃ χ))
 ```
 
 <!--en-->
@@ -589,7 +589,7 @@ Because `σ`{.Agda} is an ordinal, every member of the stage is constructible, b
 <!--/-->
 
 ```agda
-  carveAt χ hχ dχ cover = uniqueL (λ z → (z ∷ []) ⊨ χ) (replElt , spec)
+  carveAt χ hχ dχ cover = uniqueL (λ z → (z ∷ []) ⊨̃ χ) (replElt , spec)
     where
 ```
 
@@ -616,7 +616,7 @@ The specification says that, for every element `z`{.Agda}, membership of `z`{.Ag
 <!--/-->
 
 ```agda
-    spec : (z : S) → (z ∈ˢ replElt) ≡ ((z ∷ []) ⊨ χ)
+    spec : (z : S) → (z ∈ˢ replElt) ≡ ((z ∷ []) ⊨̃ χ)
     spec z = Ω♯⁺≡ fwd bwd
       where
 ```
@@ -630,7 +630,7 @@ For `fwd`{.Agda}, suppose `z`{.Agda} belongs to `replElt`{.Agda}. The carved sub
 <!--/-->
 
 ```agda
-      fwd : ⟨ z ∈ˢ replElt ⟩♯ → ⟨ (z ∷ []) ⊨ χ ⟩♯
+      fwd : ⟨ z ∈ˢ replElt ⟩♯ → ⟨ (z ∷ []) ⊨̃ χ ⟩♯
       fwd z∈ = ⊨-transport χ dχ (⟪ Lset σ ⟫↪ m , memberIsL m) z q
                  (imageOut χ hχ dχ m (memberIsL m) m∈)
         where
@@ -686,7 +686,7 @@ For `bwd`{.Agda}, suppose `z`{.Agda} satisfies `χ`{.Agda}. The cover places `z`
 <!--/-->
 
 ```agda
-      bwd : ⟨ (z ∷ []) ⊨ χ ⟩♯ → ⟨ z ∈ˢ replElt ⟩♯
+      bwd : ⟨ (z ∷ []) ⊨̃ χ ⟩♯ → ⟨ z ∈ˢ replElt ⟩♯
       bwd qz = subst (_∈ᵗ carve (RL.liftFo χ hχ)) q m∈
         where
 ```
@@ -728,7 +728,7 @@ Satisfaction at `z`{.Agda} moves to the packaged presented member by `⊨-transp
 <!--/-->
 
 ```agda
-        satz : ⟨ ((⟪ Lset σ ⟫↪ m , memberIsL m) ∷ []) ⊨ χ ⟩♯
+        satz : ⟨ ((⟪ Lset σ ⟫↪ m , memberIsL m) ∷ []) ⊨̃ χ ⟩♯
         satz = ⊨-transport χ dχ z (⟪ Lset σ ⟫↪ m , memberIsL m) (sym q) qz
 ```
 
@@ -756,7 +756,7 @@ By `imageIn`{.Agda}, the presented member belongs to the carved subset.
 ```agda
   separateAt : (a : S) (fa∈σ : a .fst ∈ᵗ Lset σ)
                (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
-             → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+             → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ)))
 ```
 
 <!--en-->
@@ -982,7 +982,7 @@ We now combine the pieces. Given a source set and a bounded formula, we choose a
 
 ```agda
 separateΔ₀ : (a : S) (φ : Formula S 1) → Δ₀ φ
-           → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)))
+           → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ)))
 ```
 
 <!--en-->
@@ -1100,7 +1100,7 @@ Replacement for a bounded formula follows the same pattern. Here the environment
 
 ```agda
 replaceΔ₀ : (a : S) (φ : Formula S 2) → Δ₀ φ
-          → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (x ∷ y ∷ []) ⊨ φ ⟩♯))
+          → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (x ∷ y ∷ []) ⊨̃ φ ⟩♯))
           → isContr (SetOf (ReplImage a φ))
 ```
 
@@ -1128,7 +1128,7 @@ The module `FunctionalImage`{.Agda} is instantiated at the relation given by `φ
 <!--/-->
 
 ```agda
-  module I = FunctionalImage a (λ x y → (x ∷ y ∷ []) ⊨ φ) fc
+  module I = FunctionalImage a (λ x y → (x ∷ y ∷ []) ⊨̃ φ) fc
   open I using ( βimg; βimg-ord; range∈βimg )
 ```
 
@@ -1155,7 +1155,7 @@ The bounded image restricts the same description to the stage: `y`{.Agda} belong
 
 ```agda
   BoundedImage : S → Ω♯⁺ ℓ
-  BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨ imageFo)
+  BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨̃ imageFo)
 ```
 
 <!--en-->

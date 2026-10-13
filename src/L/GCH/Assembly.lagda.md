@@ -39,13 +39,13 @@ open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ω )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; ω-ord )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; Lset; Lset-mono; isL; isL-trans; module Stable )
+  using ( 𝒮̃ʟ; Lset; Lset-mono; isL; isL-trans; 𝒮̄ʟ )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; module SWO♯ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 open import V.Description using ( stable-small )
@@ -62,26 +62,26 @@ open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl
 <!--en-->
 ## Four internal estimates
 
-The statement of GCH compares the power set of a cardinal with its successor cardinal, so it is about two structures at once. The ambient hierarchy carries membership `_∈ᵗ_`{.Agda}, and the structure `𝒮ʟ`{.Agda} of constructible sets carries the model-theoretic vocabulary. We open the latter as `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets. The module `ModelL`{.Agda} contains the record `ModelL.isZFModel`{.Agda} of models in the stable reading, the reading in which the model theorems of the constructible universe are stated; a model `zf`{.Agda} of it supplies the power set `𝒫`{.Agda} that GCH talks about, the internal power set of the constructible universe, not the ambient one. The internal notions themselves are read in the sheaf reading, as in the chapters on cardinals, and `Sh`{.Agda} supplies the inclusion of that reading. The module `SV`{.Agda} passes between the membership type and the stable membership of the models.
+The statement of GCH compares the power set of a cardinal with its successor cardinal, so it is about two structures at once. The ambient hierarchy carries membership `_∈ᵗ_`{.Agda}, and the structure `𝒮̃ʟ`{.Agda} of constructible sets carries the model-theoretic vocabulary. We open the latter as `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets. The module `ModelL`{.Agda} contains the record `ModelL.isZFModel`{.Agda} of models in the stable reading, the reading in which the model theorems of the constructible universe are stated; a model `zf`{.Agda} of it supplies the power set `𝒫`{.Agda} that GCH talks about, the internal power set of the constructible universe, not the ambient one. The internal notions themselves are read in the sheaf reading, as in the chapters on cardinals, and `Sh`{.Agda} supplies the inclusion of that reading. The lemmas `∈←`{.Agda} and `∈→`{.Agda} of the stable reading pass between the membership type and the stable membership of the models.
 <!--zh-->
 ## 四条内部估计
 
-GCH 的陈述把一个基数的幂集与它的后继基数相比较，所以同时涉及两个结构。环境层级带有成员关系 `_∈ᵗ_`{.Agda}，可构造集合的结构 `𝒮ʟ`{.Agda} 带有模型论的词汇。我们把后者打开为 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合。模块 `ModelL`{.Agda} 含有稳定读法中的模型记录 `ModelL.isZFModel`{.Agda}，可构造宇宙的模型定理正是在这种读法中陈述的；它的一个模型 `zf`{.Agda} 提供 GCH 所谈论的幂集 `𝒫`{.Agda}，即可构造宇宙的内部幂集，而不是环境中的幂集。内部概念本身按层读法来读，与基数各章一样，`Sh`{.Agda} 提供这种读法中的包含关系。模块 `SV`{.Agda} 在成员关系类型与模型的稳定成员关系之间往返。
+GCH 的陈述把一个基数的幂集与它的后继基数相比较，所以同时涉及两个结构。环境层级带有成员关系 `_∈ᵗ_`{.Agda}，可构造集合的结构 `𝒮̃ʟ`{.Agda} 带有模型论的词汇。我们把后者打开为 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合。模块 `ModelL`{.Agda} 含有稳定读法中的模型记录 `ModelL.isZFModel`{.Agda}，可构造宇宙的模型定理正是在这种读法中陈述的；它的一个模型 `zf`{.Agda} 提供 GCH 所谈论的幂集 `𝒫`{.Agda}，即可构造宇宙的内部幂集，而不是环境中的幂集。内部概念本身按层读法来读，与基数各章一样，`Sh`{.Agda} 提供这种读法中的包含关系。稳定读法的引理 `∈←`{.Agda} 与 `∈→`{.Agda} 在成员关系类型与模型的稳定成员关系之间往返。
 <!--ja-->
 ## 四つの内部評価
 
-GCH の主張は基数の冪集合とその後続基数を比べるので、二つの構造が同時に関わる。周囲の階層は帰属関係 `_∈ᵗ_`{.Agda} をもち、構成可能集合の構造 `𝒮ʟ`{.Agda} はモデル論の語彙をもつ。構造 `𝒮ʟ`{.Agda} を `SL`{.Agda} として開くと、`SL.S`{.Agda} が構成可能集合を表す。モジュール `ModelL`{.Agda} には、安定な読み方、すなわち構成可能宇宙のモデルの定理が述べられる読み方でのモデルのレコード `ModelL.isZFModel`{.Agda} があり、そのモデル `zf`{.Agda} は GCH が語る冪集合 `𝒫`{.Agda}、すなわち周囲のものではなく構成可能宇宙の内部の冪集合を与える。内部の概念そのものは、基数の章と同じく層の読み方で読み、`Sh`{.Agda} がその読み方での包含を与える。モジュール `SV`{.Agda} は帰属の型とモデルの安定な帰属の間を行き来する。
+GCH の主張は基数の冪集合とその後続基数を比べるので、二つの構造が同時に関わる。周囲の階層は帰属関係 `_∈ᵗ_`{.Agda} をもち、構成可能集合の構造 `𝒮̃ʟ`{.Agda} はモデル論の語彙をもつ。構造 `𝒮̃ʟ`{.Agda} を `SL`{.Agda} として開くと、`SL.S`{.Agda} が構成可能集合を表す。モジュール `ModelL`{.Agda} には、安定な読み方、すなわち構成可能宇宙のモデルの定理が述べられる読み方でのモデルのレコード `ModelL.isZFModel`{.Agda} があり、そのモデル `zf`{.Agda} は GCH が語る冪集合 `𝒫`{.Agda}、すなわち周囲のものではなく構成可能宇宙の内部の冪集合を与える。内部の概念そのものは、基数の章と同じく層の読み方で読み、`Sh`{.Agda} がその読み方での包含を与える。安定な読み方の補題 `∈←`{.Agda} と `∈→`{.Agda} は帰属の型とモデルの安定な帰属の間を行き来する。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 
-module SL = ZFStructure 𝒮ʟ
+module SL = ZFStructure 𝒮̃ʟ
 
-module ModelL = FOL.ZFModel Stable.𝒮ʟ stableTruth
-private module Sh = FOL.ZFModel 𝒮ʟ sheafTruth using ( _⊆ˢ_ )
-private module SV = V.Description.Stable {ℓ}
+module ModelL = FOL.ZFModel 𝒮̄ʟ stableTruth
+private module Sh = FOL.ZFModel 𝒮̃ʟ sheafTruth using ( _⊆ˢ_ )
+open V.Description using ( stable∈; ∈→; ∈← )
 ```
 
 <!--en-->
@@ -314,11 +314,11 @@ The index `self`{.Agda} presents a constructible set whose underlying set is `θ
 ```
 
 <!--en-->
-**Lemma** (`goodCopy`{.Agda}) Under the description principle, every candidate predicate `Good b`{.Agda} has a small copy. It is stable without any assumption: internal cardinality is a negation, and membership is stable by `SV.stable∈`{.Agda}. Stable resizing, which the description principle implies, gives the copy (`stable-small`{.Agda}). This is the only direct use of the description principle in the chapter.
+**Lemma** (`goodCopy`{.Agda}) Under the description principle, every candidate predicate `Good b`{.Agda} has a small copy. It is stable without any assumption: internal cardinality is a negation, and membership is stable by `stable∈`{.Agda}. Stable resizing, which the description principle implies, gives the copy (`stable-small`{.Agda}). This is the only direct use of the description principle in the chapter.
 <!--zh-->
-**引理** (`goodCopy`{.Agda}) 在描述原理之下，每个候选谓词 `Good b`{.Agda} 都有小副本。它无需任何假设就是稳定的：内部基数性是否定，成员关系由 `SV.stable∈`{.Agda} 是稳定的。描述原理所蕴涵的稳定命题降级提供副本 (`stable-small`{.Agda})。这是本章对描述原理的唯一直接使用。
+**引理** (`goodCopy`{.Agda}) 在描述原理之下，每个候选谓词 `Good b`{.Agda} 都有小副本。它无需任何假设就是稳定的：内部基数性是否定，成员关系由 `stable∈`{.Agda} 是稳定的。描述原理所蕴涵的稳定命题降级提供副本 (`stable-small`{.Agda})。这是本章对描述原理的唯一直接使用。
 <!--ja-->
-**補題** (`goodCopy`{.Agda}) 記述原理のもとで、各候補の述語 `Good b`{.Agda} は小さな複製をもつ。これは仮定なしに安定である。内部の基数性は否定であり、帰属は `SV.stable∈`{.Agda} により安定である。記述原理が導く安定命題リサイズが複製を与える (`stable-small`{.Agda})。本章が記述原理を直接使うのはここだけである。
+**補題** (`goodCopy`{.Agda}) 記述原理のもとで、各候補の述語 `Good b`{.Agda} は小さな複製をもつ。これは仮定なしに安定である。内部の基数性は否定であり、帰属は `stable∈`{.Agda} により安定である。記述原理が導く安定命題リサイズが複製を与える (`stable-small`{.Agda})。本章が記述原理を直接使うのはここだけである。
 <!--/-->
 
 ```agda
@@ -327,18 +327,18 @@ The index `self`{.Agda} presents a constructible set whose underlying set is `θ
 ```
 
 <!--en-->
-The stability `stab`{.Agda} works component by component: a refutation of internal cardinality is refuted under the double negation, and the membership of `κ`{.Agda} is recovered by `SV.stable∈`{.Agda}.
+The stability `stab`{.Agda} works component by component: a refutation of internal cardinality is refuted under the double negation, and the membership of `κ`{.Agda} is recovered by `stable∈`{.Agda}.
 <!--zh-->
-稳定性 `stab`{.Agda} 逐分量成立：对内部基数性的反驳在双重否定之下被反驳，`κ`{.Agda} 的成员关系由 `SV.stable∈`{.Agda} 还原。
+稳定性 `stab`{.Agda} 逐分量成立：对内部基数性的反驳在双重否定之下被反驳，`κ`{.Agda} 的成员关系由 `stable∈`{.Agda} 还原。
 <!--ja-->
-安定性 `stab`{.Agda} は成分ごとに成り立つ。内部の基数性の反駁は二重否定のもとで反駁され、`κ`{.Agda} の帰属は `SV.stable∈`{.Agda} により回復される。
+安定性 `stab`{.Agda} は成分ごとに成り立つ。内部の基数性の反駁は二重否定のもとで反駁され、`κ`{.Agda} の帰属は `stable∈`{.Agda} により回復される。
 <!--/-->
 
 ```agda
     where
     stab : ((⟨ Good b ⟩♯ → ⊥₀) → ⊥₀) → ⟨ Good b ⟩♯
     stab nn = (λ δ δ∈ inj → nn λ g → g .fst δ δ∈ inj)
-            , SV.stable∈ (κ .fst) ((up b) .fst) (λ k → nn λ g → k (g .snd))
+            , stable∈ (κ .fst) ((up b) .fst) (λ k → nn λ g → k (g .snd))
 ```
 
 <!--en-->
@@ -749,29 +749,29 @@ First, `z`{.Agda} is constructible: it belongs to the constructible set `y`{.Agd
 ```
 
 <!--en-->
-Second, the specification of the power set identifies the truth value of `y ∈ 𝒫 κ`{.Agda} with the internal subset statement `y ModelL.⊆ˢ κ`{.Agda}, by `ModelL.℩-spec`{.Agda}, and transport turns the hypothesis `y∈𝒫κ`{.Agda}, read as a stable membership by `SV.∈←`{.Agda}, into that statement. It quantifies over elements of `SL.S`{.Agda}, so the constructibility of `z`{.Agda} established first is essential.
+Second, the specification of the power set identifies the truth value of `y ∈ 𝒫 κ`{.Agda} with the internal subset statement `y ModelL.⊆ˢ κ`{.Agda}, by `ModelL.℩-spec`{.Agda}, and transport turns the hypothesis `y∈𝒫κ`{.Agda}, read as a stable membership by `∈←`{.Agda}, into that statement. It quantifies over elements of `SL.S`{.Agda}, so the constructibility of `z`{.Agda} established first is essential.
 <!--zh-->
-第二步，幂集的规格由 `ModelL.℩-spec`{.Agda} 把 `y ∈ 𝒫 κ`{.Agda} 的真值等同于内部的子集陈述 `y ModelL.⊆ˢ κ`{.Agda}，传输把经 `SV.∈←`{.Agda} 读作稳定成员关系的假设 `y∈𝒫κ`{.Agda} 变成该陈述。它对 `SL.S`{.Agda} 的元素量化，所以先前证明的 `z`{.Agda} 的可构造性是必需的。
+第二步，幂集的规格由 `ModelL.℩-spec`{.Agda} 把 `y ∈ 𝒫 κ`{.Agda} 的真值等同于内部的子集陈述 `y ModelL.⊆ˢ κ`{.Agda}，传输把经 `∈←`{.Agda} 读作稳定成员关系的假设 `y∈𝒫κ`{.Agda} 变成该陈述。它对 `SL.S`{.Agda} 的元素量化，所以先前证明的 `z`{.Agda} 的可构造性是必需的。
 <!--ja-->
-第二に、冪集合の仕様が `ModelL.℩-spec`{.Agda} により `y ∈ 𝒫 κ`{.Agda} の真理値を内部の部分集合の主張 `y ModelL.⊆ˢ κ`{.Agda} と同一視し、輸送によって、`SV.∈←`{.Agda} で安定な帰属として読んだ仮定 `y∈𝒫κ`{.Agda} がその主張になる。それは `SL.S`{.Agda} の要素にわたって量化されるので、先に示した `z`{.Agda} の構成可能性が不可欠である。
+第二に、冪集合の仕様が `ModelL.℩-spec`{.Agda} により `y ∈ 𝒫 κ`{.Agda} の真理値を内部の部分集合の主張 `y ModelL.⊆ˢ κ`{.Agda} と同一視し、輸送によって、`∈←`{.Agda} で安定な帰属として読んだ仮定 `y∈𝒫κ`{.Agda} がその主張になる。それは `SL.S`{.Agda} の要素にわたって量化されるので、先に示した `z`{.Agda} の構成可能性が不可欠である。
 <!--/-->
 
 ```agda
   y⊆κ : ⟨ y ModelL.⊆ˢ κ ⟩♯
-  y⊆κ = subst ⟨_⟩♯ (ModelL.℩-spec (hasPower κ) y) (SV.∈← y∈𝒫κ)
+  y⊆κ = subst ⟨_⟩♯ (ModelL.℩-spec (hasPower κ) y) (∈← y∈𝒫κ)
 ```
 
 <!--en-->
-Third, applying the subset statement to the pair of `z`{.Agda} and its constructibility, with the memberships converted by `SV.∈←`{.Agda} and `SV.∈→`{.Agda}, gives `z ∈ κ`{.Agda}, and the ordinality of `z`{.Agda} follows from that of `κ`{.Agda} by `mem-ord`{.Agda}, in the result of the lemma.
+Third, applying the subset statement to the pair of `z`{.Agda} and its constructibility, with the memberships converted by `∈←`{.Agda} and `∈→`{.Agda}, gives `z ∈ κ`{.Agda}, and the ordinality of `z`{.Agda} follows from that of `κ`{.Agda} by `mem-ord`{.Agda}, in the result of the lemma.
 <!--zh-->
-第三步，把子集陈述应用于 `z`{.Agda} 与其可构造性的序对，并用 `SV.∈←`{.Agda} 与 `SV.∈→`{.Agda} 转换成员关系，得到 `z ∈ κ`{.Agda}，而 `z`{.Agda} 的序数性由 `κ`{.Agda} 的序数性经 `mem-ord`{.Agda} 得出，这体现在引理的结论中。
+第三步，把子集陈述应用于 `z`{.Agda} 与其可构造性的序对，并用 `∈←`{.Agda} 与 `∈→`{.Agda} 转换成员关系，得到 `z ∈ κ`{.Agda}，而 `z`{.Agda} 的序数性由 `κ`{.Agda} 的序数性经 `mem-ord`{.Agda} 得出，这体现在引理的结论中。
 <!--ja-->
-第三に、部分集合の主張を `z`{.Agda} とその構成可能性の対に適用し、帰属を `SV.∈←`{.Agda} と `SV.∈→`{.Agda} で変換すると `z ∈ κ`{.Agda} が得られ、`z`{.Agda} の順序数性は `κ`{.Agda} の順序数性から `mem-ord`{.Agda} によって従う。これは補題の結論に現れている。
+第三に、部分集合の主張を `z`{.Agda} とその構成可能性の対に適用し、帰属を `∈←`{.Agda} と `∈→`{.Agda} で変換すると `z ∈ κ`{.Agda} が得られ、`z`{.Agda} の順序数性は `κ`{.Agda} の順序数性から `mem-ord`{.Agda} によって従う。これは補題の結論に現れている。
 <!--/-->
 
 ```agda
   z∈κ : z ∈ᵗ κ .fst
-  z∈κ = SV.∈→ (y⊆κ (z , isLz) (SV.∈← z∈y))
+  z∈κ = ∈→ (y⊆κ (z , isLz) (∈← z∈y))
 ```
 
 <!--en-->

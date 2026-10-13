@@ -34,12 +34,12 @@ open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
         ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r
   using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←; #_; sucV; pair-singleton )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; module VCode )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset )
 open import L.Coding.Model {ℓ} Ω♯r using ( prʟ; prʟ-fst )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( numL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ; pairʟ-fst; unionʟ; unionʟ-fst )
@@ -70,8 +70,8 @@ The type `S`{.Agda} is the carrier of the constructible universe: a set of the h
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

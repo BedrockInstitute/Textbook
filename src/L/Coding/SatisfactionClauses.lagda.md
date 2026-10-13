@@ -33,7 +33,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇∈; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀; Δ₀ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL )
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; consAtL; i0; i1; i2; i3; i4; i5; i6; i8; i9; i11; sh )
@@ -68,7 +68,7 @@ Variable positions are de Bruijn indices in `Fin j`{.Agda}. The names `i0`{.Agda
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->
@@ -575,11 +575,11 @@ opaque
 ```
 
 <!--en-->
-The readings below unfold the opaque definition of `tableAt`{.Agda}. They pass between a satisfaction of the table formula in an environment `γ`{.Agda} and the satisfactions of its three parts in `γ`{.Agda}: the totality `Clause.total`{.Agda}, the condition `Clause.onC`{.Agda} and the ten clauses `Clause.ten`{.Agda}. Here `_⊨_`{.Agda} is the satisfaction relation of the constructible universe, imported from `L.Constructible`{.Agda}.
+The readings below unfold the opaque definition of `tableAt`{.Agda}. They pass between a satisfaction of the table formula in an environment `γ`{.Agda} and the satisfactions of its three parts in `γ`{.Agda}: the totality `Clause.total`{.Agda}, the condition `Clause.onC`{.Agda} and the ten clauses `Clause.ten`{.Agda}. Here `_⊨̃_`{.Agda} is the satisfaction relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-下面的读法展开 `tableAt`{.Agda} 的不透明定义。它们在环境 `γ`{.Agda} 中表公式的满足与它的三部分在 `γ`{.Agda} 中的满足之间来回：全定义性 `Clause.total`{.Agda}、条件 `Clause.onC`{.Agda} 与十条子句 `Clause.ten`{.Agda}。这里的 `_⊨_`{.Agda} 是可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
+下面的读法展开 `tableAt`{.Agda} 的不透明定义。它们在环境 `γ`{.Agda} 中表公式的满足与它的三部分在 `γ`{.Agda} 中的满足之间来回：全定义性 `Clause.total`{.Agda}、条件 `Clause.onC`{.Agda} 与十条子句 `Clause.ten`{.Agda}。这里的 `_⊨̃_`{.Agda} 是可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-以下の読み方は `tableAt`{.Agda} の不透明な定義を展開する。それらは、環境 `γ`{.Agda} での表の論理式の充足と、`γ`{.Agda} でのその三つの部分の充足の間を行き来する。三つの部分とは、全域性 `Clause.total`{.Agda}、条件 `Clause.onC`{.Agda}、十個の節 `Clause.ten`{.Agda} である。ここで `_⊨_`{.Agda} は構成可能宇宙の充足関係で、`L.Constructible`{.Agda} から取り込む。
+以下の読み方は `tableAt`{.Agda} の不透明な定義を展開する。それらは、環境 `γ`{.Agda} での表の論理式の充足と、`γ`{.Agda} でのその三つの部分の充足の間を行き来する。三つの部分とは、全域性 `Clause.total`{.Agda}、条件 `Clause.onC`{.Agda}、十個の節 `Clause.ten`{.Agda} である。ここで `_⊨̃_`{.Agda} は構成可能宇宙の充足関係で、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
@@ -597,9 +597,9 @@ opaque
 
 ```agda
   tableAt-out : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-              → ⟨ γ ⊨ tableAt T w C E N ⟩♯
-              → ⟨ γ ⊨ Clause.total T w C E N ⟩♯
-              × (⟨ γ ⊨ Clause.onC T w C E N ⟩♯ × ⟨ γ ⊨ Clause.ten T w C E N ⟩♯)
+              → ⟨ γ ⊨̃ tableAt T w C E N ⟩♯
+              → ⟨ γ ⊨̃ Clause.total T w C E N ⟩♯
+              × (⟨ γ ⊨̃ Clause.onC T w C E N ⟩♯ × ⟨ γ ⊨̃ Clause.ten T w C E N ⟩♯)
 ```
 
 <!--en-->
@@ -624,10 +624,10 @@ opaque
 
 ```agda
   tableAt-in : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-             → ⟨ γ ⊨ Clause.total T w C E N ⟩♯
-             → ⟨ γ ⊨ Clause.onC T w C E N ⟩♯
-             → ⟨ γ ⊨ Clause.ten T w C E N ⟩♯
-             → ⟨ γ ⊨ tableAt T w C E N ⟩♯
+             → ⟨ γ ⊨̃ Clause.total T w C E N ⟩♯
+             → ⟨ γ ⊨̃ Clause.onC T w C E N ⟩♯
+             → ⟨ γ ⊨̃ Clause.ten T w C E N ⟩♯
+             → ⟨ γ ⊨̃ tableAt T w C E N ⟩♯
 ```
 
 <!--en-->

@@ -35,26 +35,26 @@ open import Base.Resizing using ( isPropIsEssSmall; module Encoding )
 open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; Path♯; nullPath
+  using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮̃ᵥ; elimProp; Path♯; nullPath
         ; Mem; isProp∈ᵗ; _~_; ≡→~; ~→≡; ∈-small )
 ```
 
 <!--en-->
 ## The type of members
 
-A set `v : V♯`{.Agda} comes with the type `Mem v`{.Agda} of its members, the dependent pairs of an element `z` and a proof that `z` belongs to `v`. The elements of `V♯`{.Agda} live in `Type (ℓ-suc ℓ)`{.Agda}, so `Mem v`{.Agda} does too, while a set built by `sett`{.Agda} is indexed by a type at level `ℓ`{.Agda}. The question is whether the members of every set can nevertheless be indexed at level `ℓ`{.Agda}. Membership is not index-based. By the definition of `_∈_`{.Agda}, a member of `sett X ix`{.Agda} is only a sheaf existential of an index, so a member need not be equal to any particular `ix a`{.Agda}. We first collect what membership gives for free. In the structure `𝒮ᵥ`{.Agda} it is a null proposition, and `z ∈ᵗ v`{.Agda} denotes its underlying type.
+A set `v : V♯`{.Agda} comes with the type `Mem v`{.Agda} of its members, the dependent pairs of an element `z` and a proof that `z` belongs to `v`. The elements of `V♯`{.Agda} live in `Type (ℓ-suc ℓ)`{.Agda}, so `Mem v`{.Agda} does too, while a set built by `sett`{.Agda} is indexed by a type at level `ℓ`{.Agda}. The question is whether the members of every set can nevertheless be indexed at level `ℓ`{.Agda}. Membership is not index-based. By the definition of `_∈_`{.Agda}, a member of `sett X ix`{.Agda} is only a sheaf existential of an index, so a member need not be equal to any particular `ix a`{.Agda}. We first collect what membership gives for free. In the structure `𝒮̃ᵥ`{.Agda} it is a null proposition, and `z ∈ᵗ v`{.Agda} denotes its underlying type.
 <!--zh-->
 ## 元素类型
 
-集合 `v : V♯`{.Agda} 带有它的元素类型 `Mem v`{.Agda}，即由元素 `z` 与 `z` 属于 `v` 的证明构成的依值对。`V♯`{.Agda} 的元素位于 `Type (ℓ-suc ℓ)`{.Agda}，所以 `Mem v`{.Agda} 也是如此；而由 `sett`{.Agda} 构造的集合以等级 `ℓ`{.Agda} 的类型为指标。问题是：每个集合的元素是否仍可在等级 `ℓ`{.Agda} 上编号。成员关系并不基于指标。按 `_∈_`{.Agda} 的定义，`sett X ix`{.Agda} 的元素只是一个指标的层化存在量化，所以元素未必等于某个具体的 `ix a`{.Agda}。我们先收集成员关系免费给出的东西。在结构 `𝒮ᵥ`{.Agda} 中，它是零化命题，`z ∈ᵗ v`{.Agda} 记它的底层类型。
+集合 `v : V♯`{.Agda} 带有它的元素类型 `Mem v`{.Agda}，即由元素 `z` 与 `z` 属于 `v` 的证明构成的依值对。`V♯`{.Agda} 的元素位于 `Type (ℓ-suc ℓ)`{.Agda}，所以 `Mem v`{.Agda} 也是如此；而由 `sett`{.Agda} 构造的集合以等级 `ℓ`{.Agda} 的类型为指标。问题是：每个集合的元素是否仍可在等级 `ℓ`{.Agda} 上编号。成员关系并不基于指标。按 `_∈_`{.Agda} 的定义，`sett X ix`{.Agda} 的元素只是一个指标的层化存在量化，所以元素未必等于某个具体的 `ix a`{.Agda}。我们先收集成员关系免费给出的东西。在结构 `𝒮̃ᵥ`{.Agda} 中，它是零化命题，`z ∈ᵗ v`{.Agda} 记它的底层类型。
 <!--ja-->
 ## 要素の型
 
-集合 `v : V♯`{.Agda} には、その要素の型 `Mem v`{.Agda} が伴う。これは、要素 `z` と `z` が `v` に属する証明との依存対である。`V♯`{.Agda} の要素は `Type (ℓ-suc ℓ)`{.Agda} に住むので `Mem v`{.Agda} もそうであるが、`sett`{.Agda} で作られる集合はレベル `ℓ`{.Agda} の型で添字づけられている。問いは、すべての集合の要素が、それでもレベル `ℓ`{.Agda} で添字づけられるかどうかである。帰属関係は添字に基づくものではない。`_∈_`{.Agda} の定義によれば `sett X ix`{.Agda} の要素は添字の層化存在量化にすぎず、要素が特定の `ix a`{.Agda} に等しいとは限らない。そこでまず、帰属関係が無償で与えるものを集める。構造 `𝒮ᵥ`{.Agda} では帰属関係は零化命題であり、`z ∈ᵗ v`{.Agda} はその基礎型を表す。
+集合 `v : V♯`{.Agda} には、その要素の型 `Mem v`{.Agda} が伴う。これは、要素 `z` と `z` が `v` に属する証明との依存対である。`V♯`{.Agda} の要素は `Type (ℓ-suc ℓ)`{.Agda} に住むので `Mem v`{.Agda} もそうであるが、`sett`{.Agda} で作られる集合はレベル `ℓ`{.Agda} の型で添字づけられている。問いは、すべての集合の要素が、それでもレベル `ℓ`{.Agda} で添字づけられるかどうかである。帰属関係は添字に基づくものではない。`_∈_`{.Agda} の定義によれば `sett X ix`{.Agda} の要素は添字の層化存在量化にすぎず、要素が特定の `ix a`{.Agda} に等しいとは限らない。そこでまず、帰属関係が無償で与えるものを集める。構造 `𝒮̃ᵥ`{.Agda} では帰属関係は零化命題であり、`z ∈ᵗ v`{.Agda} はその基礎型を表す。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

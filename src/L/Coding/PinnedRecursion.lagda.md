@@ -35,11 +35,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ-fst; codeBridge )
 open import L.Coding.Expressions {ℓ} Ω♯r using
@@ -67,29 +67,29 @@ open import L.Coding.SatisfactionClauseSemantics {ℓ} ds Ω♯r using
 <!--en-->
 ## The setting
 
-The specification of a satisfaction table is a formula of the first-order language, and its truth is judged in the constructible universe `𝒮ʟ`{.Agda}. Write `S`{.Agda} for its carrier. An element of `S`{.Agda} is a set of the cumulative hierarchy together with a certificate that it is constructible, and most statements below compare only the first projections, because equality of the represented sets is the mathematical content. Membership `x ∈ᵗ X`{.Agda} is a truth value of the sheaf logic, read as the type of its proofs.
+The specification of a satisfaction table is a formula of the first-order language, and its truth is judged in the constructible universe `𝒮̃ʟ`{.Agda}. Write `S`{.Agda} for its carrier. An element of `S`{.Agda} is a set of the cumulative hierarchy together with a certificate that it is constructible, and most statements below compare only the first projections, because equality of the represented sets is the mathematical content. Membership `x ∈ᵗ X`{.Agda} is a truth value of the sheaf logic, read as the type of its proofs.
 <!--zh-->
 ## 设定
 
-满足关系表的规格是一阶语言的一条公式，它的真在可构造宇宙 `𝒮ʟ`{.Agda} 中判定。以 `S`{.Agda} 表示它的载体。`S`{.Agda} 的元素由累积层级的一个集合及其可构造性证书组成；下文多数陈述只比较第一投影，因为数学内容正是被表示集合的相等。成员关系 `x ∈ᵗ X`{.Agda} 是[层]{.term-ref #sheaf}逻辑的一个真值，读作其证明的类型。
+满足关系表的规格是一阶语言的一条公式，它的真在可构造宇宙 `𝒮̃ʟ`{.Agda} 中判定。以 `S`{.Agda} 表示它的载体。`S`{.Agda} 的元素由累积层级的一个集合及其可构造性证书组成；下文多数陈述只比较第一投影，因为数学内容正是被表示集合的相等。成员关系 `x ∈ᵗ X`{.Agda} 是[层]{.term-ref #sheaf}逻辑的一个真值，读作其证明的类型。
 <!--ja-->
 ## 設定
 
-充足関係表の仕様は一階言語の論理式であり、その真は構成可能宇宙 `𝒮ʟ`{.Agda} で判定される。その台を `S`{.Agda} と書く。`S`{.Agda} の要素は、累積階層の集合と、それが構成可能であることの証明書からなる。以下の主張の多くは第一射影だけを比較する。数学的内容は、表される集合の等しさだからである。所属 `x ∈ᵗ X`{.Agda} は層の論理の真理値であり、その証明の型として読まれる。
+充足関係表の仕様は一階言語の論理式であり、その真は構成可能宇宙 `𝒮̃ʟ`{.Agda} で判定される。その台を `S`{.Agda} と書く。`S`{.Agda} の要素は、累積階層の集合と、それが構成可能であることの証明書からなる。以下の主張の多くは第一射影だけを比較する。数学的内容は、表される集合の等しさだからである。所属 `x ∈ᵗ X`{.Agda} は層の論理の真理値であり、その証明の型として読まれる。
 <!--/-->
 
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction in `L` is the relation `_⊨_`{.Agda} that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the class of constructible sets and shares with every later chapter. Thus `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda} in `L`.
+Satisfaction in `L` is the relation `_⊨̃_`{.Agda} that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the class of constructible sets and shares with every later chapter. Thus `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is the type of proofs that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda} in `L`.
 <!--zh-->
-`L` 中的满足关系是 `L.Constructible`{.Agda} 在可构造集合类上由绝对性设施得到、并为后续各章共用的关系 `_⊨_`{.Agda}。于是 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是环境 `γ`{.Agda} 在 `L` 中满足公式 `φ`{.Agda} 的证明的类型。
+`L` 中的满足关系是 `L.Constructible`{.Agda} 在可构造集合类上由绝对性设施得到、并为后续各章共用的关系 `_⊨̃_`{.Agda}。于是 `⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是环境 `γ`{.Agda} 在 `L` 中满足公式 `φ`{.Agda} 的证明的类型。
 <!--ja-->
-`L` での充足関係は、`L.Constructible`{.Agda} が構成可能集合のクラスで絶対性の仕組みから作り、後の章と共有する関係 `_⊨_`{.Agda} である。したがって `⟨ γ ⊨ φ ⟩♯`{.Agda} は、環境 `γ`{.Agda} が `L` で論理式 `φ`{.Agda} を充足することの証明の型である。
+`L` での充足関係は、`L.Constructible`{.Agda} が構成可能集合のクラスで絶対性の仕組みから作り、後の章と共有する関係 `_⊨̃_`{.Agda} である。したがって `⟨ γ ⊨̃ φ ⟩♯`{.Agda} は、環境 `γ`{.Agda} が `L` で論理式 `φ`{.Agda} を充足することの証明の型である。
 <!--/-->
 
 <!--en-->
@@ -382,8 +382,8 @@ The module `SatSoundC`{.Agda} carries out this argument. An environment `γ`{.Ag
 ```agda
 module SatSoundC {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
   (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
-  (hE : ⟨ γ ⊨ towerAt E w (N f0) ⟩♯) (hcl : ⟨ γ ⊨ closedAt C ⟩♯)
-  (hT : ⟨ γ ⊨ tableAt T w C E N ⟩♯) where
+  (hE : ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯) (hcl : ⟨ γ ⊨̃ closedAt C ⟩♯)
+  (hT : ⟨ γ ⊨̃ tableAt T w C E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -462,7 +462,7 @@ The ten clauses form a finite conjunction, which `bigAnd-out`{.Agda} unpacks int
 
 
 ```agda
-    cl : (k : Fin 10) → ⟨ γ ⊨ Cl.clause k ⟩♯
+    cl : (k : Fin 10) → ⟨ γ ⊨̃ Cl.clause k ⟩♯
     cl = bigAnd-out γ 9 Cl.clause hTen
 ```
 
@@ -513,7 +513,7 @@ The code of `ψ`{.Agda} carries the numeral of the tag, whereas the clause refer
       ep' = ep ∙ cong (λ a → pr a (rS .fst)) (sym (tg k))
       δ12 : Vec S (12 + m)
       δ12 = Fr.At.δ12 (nn n) (envSet W n) (keyS W ψ) (codeS W ψ) rS y τ∈ refl k ep' mem
-      rel : ⟨ δ12 ⊨ R.relN (toℕ k) ⟩♯
+      rel : ⟨ δ12 ⊨̃ R.relN (toℕ k) ⟩♯
 ```
 
 <!--en-->
@@ -618,7 +618,7 @@ The semantic input is `bridge`{.Agda}. If two positions `y₁`{.Agda} and `y₂`
 ```agda
                       → (lookup y₁ env) .fst ≡ (SatW a) .fst → (lookup y₂ env) .fst ≡ (SatW b) .fst
                       → ExtFact ((SatW (opA a b)) .fst) ((envSet W n) .fst)
-                          (λ z → ⟨ (z ∷ env) ⊨ op (var i0 ∈̇ var (suc y₁)) (var i0 ∈̇ var (suc y₂)) ⟩♯))
+                          (λ z → ⟨ (z ∷ env) ⊨̃ op (var i0 ∈̇ var (suc y₁)) (var i0 ∈̇ var (suc y₂)) ⟩♯))
             → (cl2 : (keyS W (opA a b)) .fst ∈ᵗ Cv
                    → (keyS W a) .fst ∈ᵗ Cv × (keyS W b) .fst ∈ᵗ Cv)
 ```
@@ -652,7 +652,7 @@ Innermost, the relation provides the extension `ext`{.Agda} of the value `y`{.Ag
 ```agda
             let env = y₂ ∷ keyS W b ∷ s₂ ∷ e₂ ∷ y₁ ∷ keyS W a ∷ s₁ ∷ e₁ ∷ codeS W b ∷ codeS W a ∷ s ∷ K.δ12
                 P : S → Type (ℓ-suc ℓ)
-                P z = ⟨ (z ∷ env) ⊨ R.binBody op ⟩♯
+                P z = ⟨ (z ∷ env) ⊨̃ R.binBody op ⟩♯
             in ext-unique y (SatW (opA a b)) (envSet W n) P ext
                  (bridge env i4 i0 (ia (cl2 c∈ .fst) y₁ mem₁) (ib (cl2 c∈ .snd) y₂ mem₂)) })
 ```
@@ -667,7 +667,7 @@ The extension is read off by `K.RR.bin-out`{.Agda} from `K.rel`{.Agda}, transpor
 
 
 ```agda
-          (K.RR.bin-out op (subst (λ φ → ⟨ K.δ12 ⊨ φ ⟩♯) relIs K.rel)
+          (K.RR.bin-out op (subst (λ φ → ⟨ K.δ12 ⊨̃ φ ⟩♯) relIs K.rel)
              (codeS W a) (codeS W b) (keyS W a) y₁ (keyS W b) y₂ refl mem₁ refl mem₂ refl) })
         (sub b (cl2 c∈ .snd)) })
         (sub a (cl2 c∈ .fst))
@@ -716,7 +716,7 @@ The bridge says that if position `wi`{.Agda} holds `W`{.Agda} and position `y₁
 ```agda
                      → (lookup wi env) .fst ≡ Wv → (lookup y₁i env) .fst ≡ (SatW a) .fst
                      → ExtFact ((SatW (qA a)) .fst) ((envSet W n) .fst)
-                         (λ z → ⟨ (z ∷ env) ⊨ q (var (suc wi)) (∃̇∈ (var (suc (suc y₁i))) (consAtL i0 i1 i2)) ⟩♯))
+                         (λ z → ⟨ (z ∷ env) ⊨̃ q (var (suc wi)) (∃̇∈ (var (suc (suc y₁i))) (consAtL i0 i1 i2)) ⟩♯))
            → (cl1 : (keyS W (qA a)) .fst ∈ᵗ Cv → (keyS W a) .fst ∈ᵗ Cv)
            → Pinned a → Pinned (qA a)
 ```
@@ -749,9 +749,9 @@ With the condition `P`{.Agda} given by the body of the relation, `ext-unique`{.A
 
 ```agda
                 P : S → Type (ℓ-suc ℓ)
-                P z = ⟨ (z ∷ env) ⊨ R.quBody q ⟩♯
+                P z = ⟨ (z ∷ env) ⊨̃ R.quBody q ⟩♯
             in ext-unique y (SatW (qA a)) (envSet W n) P ext (bridge env (sh 18 w) i2 qw (ia (cl1 c∈) y₁ mem₁)) })
-          (K.RR.qu-out q (subst (λ φ → ⟨ K.δ12 ⊨ φ ⟩♯) relIs K.rel) (keyS W a) y₁ (nn (suc n)) mem₁ refl refl) })
+          (K.RR.qu-out q (subst (λ φ → ⟨ K.δ12 ⊨̃ φ ⟩♯) relIs K.rel) (keyS W a) y₁ (nn (suc n)) mem₁ refl refl) })
         (sub a (cl1 c∈))
 ```
 
@@ -816,7 +816,7 @@ The bridge for this pattern assumes that the five positions hold what their name
              (bridge : ∀ {j} (env : Vec S j) (wi ti y₁i N0i N1i : Fin j)
                      → (lookup wi env) .fst ≡ Wv → (lookup ti env) .fst ≡ ct t → (lookup y₁i env) .fst ≡ (SatW a) .fst
                      → (lookup N0i env) .fst ≡ # 0 → (lookup N1i env) .fst ≡ # 1
-                     → ExtFact ((SatW (qA t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨ body wi ti y₁i N0i N1i ⟩♯))
+                     → ExtFact ((SatW (qA t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨̃ body wi ti y₁i N0i N1i ⟩♯))
            → (cl1 : (keyS W (qA t a)) .fst ∈ᵗ Cv → (keyS W a) .fst ∈ᵗ Cv)
 ```
 
@@ -849,9 +849,9 @@ The environment `env`{.Agda} now also contains the payload components `tS`{.Agda
 ```agda
             let env = nn (suc n) ∷ s' ∷ y₁ ∷ keyS W a ∷ s₁ ∷ e' ∷ codeS W a ∷ tS ∷ s ∷ K.δ12
                 P : S → Type (ℓ-suc ℓ)
-                P z = ⟨ (z ∷ env) ⊨ R.bqBody q op ⟩♯
+                P z = ⟨ (z ∷ env) ⊨̃ R.bqBody q op ⟩♯
             in ext-unique y (SatW (qA t a)) (envSet W n) P ext
-                 (subst (λ φ → ExtFact ((SatW (qA t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨ φ ⟩♯))
+                 (subst (λ φ → ExtFact ((SatW (qA t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨̃ φ ⟩♯))
 ```
 
 <!--en-->
@@ -866,7 +866,7 @@ The five positions are as follows. The position `sh 21 w`{.Agda} holds `W`{.Agda
 ```agda
                     (bodyIs (sh 21 w) i7 i2 (sh 21 (N f0)) (sh 21 (N f1)))
                     (bridge env (sh 21 w) i7 i2 (sh 21 (N f0)) (sh 21 (N f1)) qw refl (ia (cl1 c∈) y₁ mem₁) (tg f0) (tg f1))) })
-          (K.RR.bq-out q op (subst (λ φ → ⟨ K.δ12 ⊨ φ ⟩♯) relIs K.rel) tS (codeS W a) (keyS W a) y₁ (nn (suc n)) refl mem₁ refl refl) })
+          (K.RR.bq-out q op (subst (λ φ → ⟨ K.δ12 ⊨̃ φ ⟩♯) relIs K.rel) tS (codeS W a) (keyS W a) y₁ (nn (suc n)) refl mem₁ refl refl) })
         (sub a (cl1 c∈))
       where
 ```
@@ -917,7 +917,7 @@ The bridge assumes that, in an environment of length `15 + m`{.Agda}, the positi
 ```agda
                        → (lookup wi env) .fst ≡ Wv → (lookup ti env) .fst ≡ ct t → (lookup ui env) .fst ≡ ct u
                        → (lookup N0i env) .fst ≡ # 0 → (lookup N1i env) .fst ≡ # 1
-                       → ExtFact ((SatW (opA t u)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨ atomEx wi ti ui N0i N1i rel ⟩♯))
+                       → ExtFact ((SatW (opA t u)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨̃ atomEx wi ti ui N0i N1i rel ⟩♯))
              → Pinned (opA t u)
     atomCase {n} opA k t u code rel relIs bridge c∈ y mem =
 ```
@@ -936,7 +936,7 @@ The bridge assumes that, in an environment of length `15 + m`{.Agda}, the positi
         (λ { (s , ext) →
           let env = uS ∷ tS ∷ s ∷ K.δ12
               P : S → Type (ℓ-suc ℓ)
-              P z = ⟨ (z ∷ env) ⊨ R.atomBody rel ⟩♯
+              P z = ⟨ (z ∷ env) ⊨̃ R.atomBody rel ⟩♯
 ```
 
 <!--en-->
@@ -951,7 +951,7 @@ Again `ext-unique`{.Agda} concludes, once `bridge`{.Agda} supplies the same exte
 ```agda
           in ext-unique y (SatW (opA t u)) (envSet W n) P ext
                (bridge env (sh 15 w) i1 i0 (sh 15 (N f0)) (sh 15 (N f1)) qw refl refl (tg f0) (tg f1)) })
-        (K.RR.atom-out rel (subst (λ φ → ⟨ K.δ12 ⊨ φ ⟩♯) relIs K.rel) tS uS refl)
+        (K.RR.atom-out rel (subst (λ φ → ⟨ K.δ12 ⊨̃ φ ⟩♯) relIs K.rel) tS uS refl)
       where
       rS : S
 ```
@@ -984,7 +984,7 @@ The payload of the code of an atom is the pair of the two term codes. The elemen
 
 ```agda
     memAgree : ∀ {j} (env : Vec S j) (z v x : S)
-             → (⟨ (x ∷ v ∷ z ∷ env) ⊨ var i1 ∈̇ var i0 ⟩♯ → v .fst ∈ᵗ x .fst) × (v .fst ∈ᵗ x .fst → ⟨ (x ∷ v ∷ z ∷ env) ⊨ var i1 ∈̇ var i0 ⟩♯)
+             → (⟨ (x ∷ v ∷ z ∷ env) ⊨̃ var i1 ∈̇ var i0 ⟩♯ → v .fst ∈ᵗ x .fst) × (v .fst ∈ᵗ x .fst → ⟨ (x ∷ v ∷ z ∷ env) ⊨̃ var i1 ∈̇ var i0 ⟩♯)
     memAgree env z v x = (λ h → h) , (λ h → h)
 ```
 
@@ -999,7 +999,7 @@ The payload of the code of an atom is the pair of the two term codes. The elemen
 
 ```agda
     eqAgree : ∀ {j} (env : Vec S j) (z v x : S)
-            → (⟨ (x ∷ v ∷ z ∷ env) ⊨ var i1 ≐ var i0 ⟩♯ → v .fst ≡ x .fst) × ((v .fst ≡ x .fst) → ⟨ (x ∷ v ∷ z ∷ env) ⊨ var i1 ≐ var i0 ⟩♯)
+            → (⟨ (x ∷ v ∷ z ∷ env) ⊨̃ var i1 ≐ var i0 ⟩♯ → v .fst ≡ x .fst) × ((v .fst ≡ x .fst) → ⟨ (x ∷ v ∷ z ∷ env) ⊨̃ var i1 ≐ var i0 ⟩♯)
     eqAgree env z v x = (λ h → h) , (λ h → h)
 ```
 
@@ -1019,7 +1019,7 @@ The closure hypothesis `hcl`{.Agda} is a conjunction of seven conditions, one fo
 
 
 ```agda
-    clSame : (n k : ℕ) → ⟨ γ ⊨ binShapeAt C k (bothSameAt C) ⟩♯
+    clSame : (n k : ℕ) → ⟨ γ ⊨̃ binShapeAt C k (bothSameAt C) ⟩♯
            → (ψ a b : Formula Ab n) → cd ψ ≡ pr (# k) (pr (cd a) (cd b))
            → (keyS W ψ) .fst ∈ᵗ Cv → (keyS W a) .fst ∈ᵗ Cv × (keyS W b) .fst ∈ᵗ Cv
     clSame n k h ψ a b e c∈ =
@@ -1037,7 +1037,7 @@ The closure hypothesis `hcl`{.Agda} is a conjunction of seven conditions, one fo
 
 ```agda
     clBin : (n k : ℕ) (a b : Formula Ab n)
-          → ⟨ γ ⊨ binShapeAt C k (bothSameAt C) ⟩♯
+          → ⟨ γ ⊨̃ binShapeAt C k (bothSameAt C) ⟩♯
           → (ψ : Formula Ab n) → cd ψ ≡ pr (# k) (pr (cd a) (cd b))
           → (keyS W ψ) .fst ∈ᵗ Cv → (keyS W a) .fst ∈ᵗ Cv × (keyS W b) .fst ∈ᵗ Cv
     clBin n k a b h ψ e = clSame n k h ψ a b e
@@ -1054,7 +1054,7 @@ The closure hypothesis `hcl`{.Agda} is a conjunction of seven conditions, one fo
 
 ```agda
     clQu : (n k : ℕ) (a : Formula Ab (suc n)) (ψ : Formula Ab n)
-         → ⟨ γ ⊨ unShapeAt C k (oneSuccAt C) ⟩♯ → cd ψ ≡ pr (# k) (cd a)
+         → ⟨ γ ⊨̃ unShapeAt C k (oneSuccAt C) ⟩♯ → cd ψ ≡ pr (# k) (cd a)
          → (keyS W ψ) .fst ∈ᵗ Cv → (keyS W a) .fst ∈ᵗ Cv
     clQu n k a ψ h e c∈ =
       unSuccClosed-out C k γ h (keyS W ψ) (nn n) (codeS W a) c∈ (cong (pr (# n)) e)
@@ -1071,7 +1071,7 @@ The closure hypothesis `hcl`{.Agda} is a conjunction of seven conditions, one fo
 
 ```agda
     clBq : (n k : ℕ) (t : Term Ab n) (a : Formula Ab (suc n)) (ψ : Formula Ab n)
-         → ⟨ γ ⊨ binShapeAt C k (succSndAt C) ⟩♯ → cd ψ ≡ pr (# k) (pr (ct t) (cd a))
+         → ⟨ γ ⊨̃ binShapeAt C k (succSndAt C) ⟩♯ → cd ψ ≡ pr (# k) (pr (ct t) (cd a))
          → (keyS W ψ) .fst ∈ᵗ Cv → (keyS W a) .fst ∈ᵗ Cv
     clBq n k t a ψ h e c∈ =
       binSuccClosed-out C k γ h (keyS W ψ) (nn n) tS (codeS W a) c∈ (cong (pr (# n)) e)
@@ -1140,7 +1140,7 @@ Disjunction and implication are the same with tags 3 and 4, the bridges `orBridg
 ```agda
   pinned {n} (a ∨̇ b) = binCase _∨̇_ _∨̇_ f3 a b refl refl (orBridge a b) (clBin n 3 a b (closedAt-out C γ hcl .snd .fst) (a ∨̇ b) refl) (pinned a) (pinned b)
   pinned {n} (a ⇒̇ b) = binCase _⇒̇_ _⇒̇_ f4 a b refl refl (impBridge a b) (clBin n 4 a b (closedAt-out C γ hcl .snd .snd .fst) (a ⇒̇ b) refl) (pinned a) (pinned b)
-  pinned {n} ⊥̇ c∈ y mem = ext-unique y (SatW ⊥̇) (envSet W n) (λ z → ⟨ (z ∷ K.δ12) ⊨ ⊥̇ ⟩♯) (extB-out i0 i8 ⊥̇ K.δ12 K.rel) (botBridge n K.δ12)
+  pinned {n} ⊥̇ c∈ y mem = ext-unique y (SatW ⊥̇) (envSet W n) (λ z → ⟨ (z ∷ K.δ12) ⊨̃ ⊥̇ ⟩♯) (extB-out i0 i8 ⊥̇ K.δ12 K.rel) (botBridge n K.δ12)
     where
     module K = Case ⊥̇ f5 (nn 0) refl c∈ y mem
 ```
@@ -1240,7 +1240,7 @@ The module `SatHoldsC`{.Agda} takes the same positions `T`{.Agda}, `w`{.Agda}, `
 ```agda
   module SatHoldsC {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
     (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
-    (hE : ⟨ γ ⊨ towerAt E w (N f0) ⟩♯)
+    (hE : ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯)
     (val≡ : ∀ {n} (ψ : Formula Ab n) (c y : S) → c .fst ≡ (keyS W ψ) .fst
           → pr (c .fst) (y .fst) ∈ᵗ (lookup T γ) .fst → y .fst ≡ (SatW ψ) .fst)
     (decode : (c : S) → c .fst ∈ᵗ (lookup C γ) .fst → (n : ℕ) (z : V♯)
@@ -1328,7 +1328,7 @@ The remaining names are as in `SatSoundC`{.Agda}: the values of the tower and of
 
 
 ```agda
-      total : ⟨ γ ⊨ Cl.total ⟩♯
+      total : ⟨ γ ⊨̃ Cl.total ⟩♯
       total = Fr.total-in tot
 ```
 
@@ -1342,7 +1342,7 @@ The remaining names are as in `SatSoundC`{.Agda}: the values of the tower and of
 
 
 ```agda
-      onC : ⟨ γ ⊨ Cl.onC ⟩♯
+      onC : ⟨ γ ⊨̃ Cl.onC ⟩♯
       onC = Fr.onC-in onc
 ```
 
@@ -1432,7 +1432,7 @@ The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is s
 
 ```agda
         GoalΩ : Ω♯⁺ ℓ
-        GoalΩ = frame ⊨ R.relN (toℕ k)
+        GoalΩ = frame ⊨̃ R.relN (toℕ k)
 
         Goal : Type (ℓ-suc ℓ)
         Goal = ⟨ GoalΩ ⟩♯
@@ -1450,7 +1450,7 @@ The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is s
 ```agda
         transfer : (n : ℕ) (ψ : Formula Ab n) → ar .fst ≡ # n → F .fst ≡ (envSet W n) .fst
                  → p .fst ≡ cd ψ → {j : ℕ} (env : Vec S j) (φ : Formula S (1 + j))
-                 → ExtFact ((SatW ψ) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨ φ ⟩♯)
+                 → ExtFact ((SatW ψ) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨̃ φ ⟩♯)
                  → RR.Ext env φ
         transfer n ψ qa qF qp env φ ext =
 ```
@@ -1465,7 +1465,7 @@ The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is s
 
 
 ```agda
-          subst2 (λ Y F' → ExtFact Y F' (λ z → ⟨ (z ∷ env) ⊨ φ ⟩♯))
+          subst2 (λ Y F' → ExtFact Y F' (λ z → ⟨ (z ∷ env) ⊨̃ φ ⟩♯))
             (sym (val≡ ψ c y (ec ∙ cong₂ pr qa qp) (subst (λ u → u ∈ᵗ Tv) ee e∈))) (sym qF) ext
 ```
 
@@ -1562,7 +1562,7 @@ Unlike in `binCase`{.Agda}, the bridge is quantified over all formulas `a`{.Agda
 
 
 ```agda
-                      (λ z → ⟨ (z ∷ env) ⊨ op (var i0 ∈̇ var (suc y₁)) (var i0 ∈̇ var (suc y₂)) ⟩♯)) where
+                      (λ z → ⟨ (z ∷ env) ⊨̃ op (var i0 ∈̇ var (suc y₁)) (var i0 ∈̇ var (suc y₂)) ⟩♯)) where
 ```
 
 <!--en-->
@@ -1576,7 +1576,7 @@ Unlike in `binCase`{.Agda}, the bridge is quantified over all formulas `a`{.Agda
 
 ```agda
           go : (n : ℕ) (a b ψ : Formula Ab n) → ar .fst ≡ # n → F .fst ≡ (envSet W n) .fst
-             → p .fst ≡ cd ψ → ψ ≡ opA a b → r .fst ≡ pr (cd a) (cd b) → ⟨ frame ⊨ R.binRel op ⟩♯
+             → p .fst ≡ cd ψ → ψ ≡ opA a b → r .fst ≡ pr (cd a) (cd b) → ⟨ frame ⊨̃ R.binRel op ⟩♯
           go n a b ψ qa qF qp qψ qr = RR.bin-in op (λ a' b' s' c₁ y₁ s₁ e₁ c₂ y₂ s₂ e₂ er e₁∈ ee₁ e₁' e₂∈ ee₂ e₂' →
             let pq = pr-inj (sym er ∙ qr)
                 y₁≡ = subVal n a c₁ y₁ e₁ qa e₁∈ ee₁ (e₁' ∙ cong (pr (ar .fst)) (pq .fst))
@@ -1625,7 +1625,7 @@ The bridge again quantifies over all bodies `a`{.Agda}, and takes the position `
 
 
 ```agda
-                      (λ z → ⟨ (z ∷ env) ⊨ q (var (suc wi)) (∃̇∈ (var (suc (suc y₁i))) (consAtL i0 i1 i2)) ⟩♯)) where
+                      (λ z → ⟨ (z ∷ env) ⊨̃ q (var (suc wi)) (∃̇∈ (var (suc (suc y₁i))) (consAtL i0 i1 i2)) ⟩♯)) where
 ```
 
 <!--en-->
@@ -1639,7 +1639,7 @@ The bridge again quantifies over all bodies `a`{.Agda}, and takes the position `
 
 ```agda
           go : (n : ℕ) (a : Formula Ab (suc n)) (ψ : Formula Ab n) → ar .fst ≡ # n → F .fst ≡ (envSet W n) .fst
-             → p .fst ≡ cd ψ → ψ ≡ qA a → r .fst ≡ cd a → ⟨ frame ⊨ R.quRel q ⟩♯
+             → p .fst ≡ cd ψ → ψ ≡ qA a → r .fst ≡ cd a → ⟨ frame ⊨̃ R.quRel q ⟩♯
           go n a ψ qa qF qp qψ qr = RR.qu-in q (λ c₁ y₁ ar₊ s' s'' e' e'∈ ee₁ e₁' es →
             let y₁≡ = subValS n a c₁ y₁ e' ar₊ qa e'∈ ee₁ (e₁' ∙ cong (pr (ar₊ .fst)) qr) es
                 env = ar₊ ∷ s'' ∷ y₁ ∷ c₁ ∷ s' ∷ e' ∷ frame
@@ -1704,7 +1704,7 @@ It also takes the positions of the numerals 0 and 1, and concludes with the exte
 
 ```agda
                   → (lookup N0i env) .fst ≡ # 0 → (lookup N1i env) .fst ≡ # 1
-                  → ExtFact ((SatW (qA t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨ body wi ti y₁i N0i N1i ⟩♯)) where
+                  → ExtFact ((SatW (qA t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨̃ body wi ti y₁i N0i N1i ⟩♯)) where
 ```
 
 <!--en-->
@@ -1718,7 +1718,7 @@ It also takes the positions of the numerals 0 and 1, and concludes with the exte
 
 ```agda
           go : (n : ℕ) (t : Term Ab n) (a : Formula Ab (suc n)) (ψ : Formula Ab n) → ar .fst ≡ # n → F .fst ≡ (envSet W n) .fst
-             → p .fst ≡ cd ψ → ψ ≡ qA t a → r .fst ≡ pr (ct t) (cd a) → ⟨ frame ⊨ R.bqRel q op ⟩♯
+             → p .fst ≡ cd ψ → ψ ≡ qA t a → r .fst ≡ pr (ct t) (cd a) → ⟨ frame ⊨̃ R.bqRel q op ⟩♯
           go n t a ψ qa qF qp qψ qr = RR.bq-in q op (λ t' a' s' c₁ y₁ ar₊ s₁ s'' e' er e'∈ ee₁ e₁' es →
             let pq = pr-inj (sym er ∙ qr)
                 y₁≡ = subValS n a c₁ y₁ e' ar₊ qa e'∈ ee₁ (e₁' ∙ cong (pr (ar₊ .fst)) (pq .snd)) es
@@ -1736,7 +1736,7 @@ As in `bqCase`{.Agda}, the extension supplied by `bridge`{.Agda} is about `body`
 ```agda
                 env = ar₊ ∷ s'' ∷ y₁ ∷ c₁ ∷ s₁ ∷ e' ∷ a' ∷ t' ∷ s' ∷ frame
             in transfer n (qA t a) qa qF (qp ∙ cong cd qψ) env (R.bqBody q op)
-                   (subst (λ φ → ExtFact ((SatW (qA t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨ φ ⟩♯))
+                   (subst (λ φ → ExtFact ((SatW (qA t a)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨̃ φ ⟩♯))
                      (bodyIs (sh 21 w) i7 i2 (sh 21 (N f0)) (sh 21 (N f1)))
                      (bridge t a env (sh 21 w) i7 i2 (sh 21 (N f0)) (sh 21 (N f1)) qw (pq .fst) y₁≡ (tg f0) (tg f1))))
 ```
@@ -1755,7 +1755,7 @@ The submodule `AtomFill`{.Agda} treats the atoms, with the atom constructor `opA
           (bridge : ∀ {n} (t u : Term Ab n) (env : Vec S (15 + m)) (wi ti ui N0i N1i : Fin (15 + m))
                   → (lookup wi env) .fst ≡ Wv → (lookup ti env) .fst ≡ ct t → (lookup ui env) .fst ≡ ct u
                   → (lookup N0i env) .fst ≡ # 0 → (lookup N1i env) .fst ≡ # 1
-                  → ExtFact ((SatW (opA t u)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨ atomEx wi ti ui N0i N1i rel ⟩♯)) where
+                  → ExtFact ((SatW (opA t u)) .fst) ((envSet W n) .fst) (λ z → ⟨ (z ∷ env) ⊨̃ atomEx wi ti ui N0i N1i rel ⟩♯)) where
 ```
 
 <!--en-->
@@ -1769,7 +1769,7 @@ The submodule `AtomFill`{.Agda} treats the atoms, with the atom constructor `opA
 
 ```agda
           go : (n : ℕ) (t u : Term Ab n) (ψ : Formula Ab n) → ar .fst ≡ # n → F .fst ≡ (envSet W n) .fst
-             → p .fst ≡ cd ψ → ψ ≡ opA t u → r .fst ≡ pr (ct t) (ct u) → ⟨ frame ⊨ R.atomRel rel ⟩♯
+             → p .fst ≡ cd ψ → ψ ≡ opA t u → r .fst ≡ pr (ct t) (ct u) → ⟨ frame ⊨̃ R.atomRel rel ⟩♯
           go n t u ψ qa qF qp qψ qr = RR.atom-in rel (λ t' u' s' er →
             let pq = pr-inj (sym er ∙ qr)
                 env = u' ∷ t' ∷ s' ∷ frame
@@ -1800,7 +1800,7 @@ The bridge, at the positions of `W`{.Agda}, of the two term codes and of the num
 
 ```agda
         botGo : (n : ℕ) (ψ : Formula Ab n) → ar .fst ≡ # n → F .fst ≡ (envSet W n) .fst
-              → p .fst ≡ cd ψ → ψ ≡ ⊥̇ → ⟨ frame ⊨ R.botRel ⟩♯
+              → p .fst ≡ cd ψ → ψ ≡ ⊥̇ → ⟨ frame ⊨̃ R.botRel ⟩♯
         botGo n ψ qa qF qp qψ = extB-in i0 i8 ⊥̇ frame
           (transfer n ⊥̇ qa qF (qp ∙ cong cd qψ) frame ⊥̇ (botBridge n frame))
 ```
@@ -1914,7 +1914,7 @@ The bridge for the bounded existential quantifier is `BqBridge.exInBridge`{.Agda
 
 
 ```agda
-      clause : (k : Fin 10) → ⟨ γ ⊨ Cl.clause k ⟩♯
+      clause : (k : Fin 10) → ⟨ γ ⊨̃ Cl.clause k ⟩♯
       clause k = Fr.clause-in k (λ τ ar F sτ c p sc r sp e y se τ∈ eτ c∈ ec ep e∈ ee →
         let A : Args k
             A = record { τ = τ ; ar = ar ; F = F ; sτ = sτ ; c = c ; p = p ; sc = sc ; r = r ; sp = sp ; e = e ; y = y ; se = se
@@ -1944,7 +1944,7 @@ The goal `Fill.GoalΩ k A`{.Agda} is a truth value of the sheaf logic, so `recΩ
 
 
 ```agda
-      ten : ⟨ γ ⊨ Cl.ten ⟩♯
+      ten : ⟨ γ ⊨̃ Cl.ten ⟩♯
       ten = bigAnd-in γ 9 Cl.clause clause
 ```
 
@@ -1958,7 +1958,7 @@ The goal `Fill.GoalΩ k A`{.Agda} is a truth value of the sheaf logic, so `recΩ
 
 
 ```agda
-    holds : ⟨ γ ⊨ tableAt T w C E N ⟩♯
+    holds : ⟨ γ ⊨̃ tableAt T w C E N ⟩♯
     holds = tableAt-in T w C E N γ total onC ten
 ```
 </div>
@@ -2089,7 +2089,7 @@ The module `SlotHolds`{.Agda} places the table and the slot of a formula `ψ0`{.
 ```agda
   module SlotHolds {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
     (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
-    (hE : ⟨ γ ⊨ towerAt E w (N f0) ⟩♯) {n0 : ℕ} (ψ0 : Formula Ab n0)
+    (hE : ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯) {n0 : ℕ} (ψ0 : Formula Ab n0)
     (qT : (lookup T γ) .fst ≡ (satTable W (toS ψ0)) .fst)
     (qC : (lookup C γ) .fst ≡ (slot W (toS ψ0)) .fst) where
 ```
@@ -2222,7 +2222,7 @@ With the four facts in hand, `SatHoldsC`{.Agda} applies.
 
 
 ```agda
-    holds : ⟨ γ ⊨ tableAt T w C E N ⟩♯
+    holds : ⟨ γ ⊨̃ tableAt T w C E N ⟩♯
     holds = SH.holds
 ```
 </div>

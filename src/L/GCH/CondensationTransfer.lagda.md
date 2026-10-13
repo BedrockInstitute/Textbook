@@ -34,7 +34,7 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; embed )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; sucV )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord )
 open import L.Constructible {ℓ} Ω♯r using
@@ -69,8 +69,8 @@ In this chapter `S`{.Agda} is the carrier of the structure of the cumulative hie
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 

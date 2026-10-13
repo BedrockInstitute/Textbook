@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds the [constructible hierarchy]{.term-intro #constructible-hierarchy}: the [stages]{.term-intro #stage} `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮ʟ`{.Agda} and the satisfaction relation `_⊨_`{.Agda} that later chapters share. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
+This chapter builds the [constructible hierarchy]{.term-intro #constructible-hierarchy}: the [stages]{.term-intro #stage} `Lset`{.Agda} are indexed by sets and defined by recursion on membership, each stage collecting the definable subsets of the earlier ones. It proves that the stages are transitive and increase along membership, and defines the class `isL`{.Agda} of sets lying in some stage with an ordinal index, the constructible universe, together with its structure `𝒮̃ʟ`{.Agda} and the satisfaction relation `_⊨̃_`{.Agda} that later chapters share. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。本章证明各[层]{.term-ref #stage}是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的[层]{.term-ref #stage}中的集合所构成的可构造宇宙，及其结构 `𝒮ʟ`{.Agda} 和后续各章共用的满足关系 `_⊨_`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
+本章构造[可构造层级]{.term-intro #constructible-hierarchy}：各[层]{.term-intro #stage} `Lset`{.Agda} 以集合为索引，沿成员关系递归地定义，每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。本章证明各[层]{.term-ref #stage}是传递的并且沿成员关系递增，并定义类 `isL`{.Agda}，即落在某个以序数为索引的[层]{.term-ref #stage}中的集合所构成的可构造宇宙，及其结构 `𝒮̃ʟ`{.Agda} 和后续各章共用的满足关系 `_⊨̃_`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は[構成可能階層]{.term-intro #constructible-hierarchy}を構成する。各[段階]{.term-intro #stage} `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮ʟ`{.Agda} および後の章が共有する充足関係 `_⊨_`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
+本章は[構成可能階層]{.term-intro #constructible-hierarchy}を構成する。各[段階]{.term-intro #stage} `Lset`{.Agda} は集合を添字とし、帰属関係に沿った再帰で定義され、先行する段階の定義可能部分集合を集める。段階が推移的であり、帰属関係に沿って増大することを示し、順序数を添字とするある段階に属する集合のクラス `isL`{.Agda}、すなわち構成可能宇宙と、その構造 `𝒮̃ʟ`{.Agda} および後の章が共有する充足関係 `_⊨̃_`{.Agda} を定義する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -35,9 +35,9 @@ open import FOL.ZFStructure
   using ( ZFStructure; sheafTruth; sheafUniform; stableTruth; stableUniform; module TruthView; _↾_ )
 open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
-import V.Description
+open import V.Description using ( 𝒮̄ᵥ; ∈→ )
 open import V.Hierarchy {ℓ}
-  using ( V♯; trunc; 𝒮ᵥ; isSheafV♯; ∈-rec; ∈-rec-eq; ∈-induction )
+  using ( V♯; trunc; 𝒮̃ᵥ; isSheafV♯; ∈-rec; ∈-rec-eq; ∈-induction )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
 open import V.Ordinal {ℓ} Ω♯r using ( isTransV; isTransVₚ; nullIsTransV; setUnion-trans; IsOrd )
@@ -64,16 +64,16 @@ open import Cubical.Foundations.Isomorphism using ( isoToIsEquiv )
 ```
 
 <!--en-->
-Opening the structure `𝒮ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope. From `TruthView`{.Agda} we take the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class, which contains every member of each of its elements.
+Opening the structure `𝒮̃ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope. From `TruthView`{.Agda} we take the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class, which contains every member of each of its elements.
 <!--zh-->
-打开结构 `𝒮ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域。从 `TruthView`{.Agda} 取来 Type 值的成员关系 `_∈ᵗ_`{.Agda}，以及传递类的概念 `Transitive`{.Agda}：传递类包含其每个元素的所有成员。
+打开结构 `𝒮̃ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域。从 `TruthView`{.Agda} 取来 Type 值的成员关系 `_∈ᵗ_`{.Agda}，以及传递类的概念 `Transitive`{.Agda}：传递类包含其每个元素的所有成员。
 <!--ja-->
-構造 `𝒮ᵥ`{.Agda} を開くと、台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入る。`TruthView`{.Agda} からは Type 値の帰属関係 `_∈ᵗ_`{.Agda} と、推移的クラスの概念 `Transitive`{.Agda} を取る。推移的クラスは、各元のすべての要素を含む。
+構造 `𝒮̃ᵥ`{.Agda} を開くと、台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入る。`TruthView`{.Agda} からは Type 値の帰属関係 `_∈ᵗ_`{.Agda} と、推移的クラスの概念 `Transitive`{.Agda} を取る。推移的クラスは、各元のすべての要素を含む。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 ```
 
 <!--en-->
@@ -386,19 +386,19 @@ Lset-mono {α} {β} β∈α {x} x∈Lβ = Lset-in α β x β∈α (Lset⊆𝒟�
 <!--en-->
 ## Constructible sets
 
-A set is constructible when it belongs to some stage whose index is an ordinal. Requiring the index to be an ordinal is where the tower, which accepts any set as an index, is restricted. The class is a proposition-valued predicate, so that it can be used to restrict the structure `𝒮ᵥ`{.Agda}.
+A set is constructible when it belongs to some stage whose index is an ordinal. Requiring the index to be an ordinal is where the tower, which accepts any set as an index, is restricted. The class is a proposition-valued predicate, so that it can be used to restrict the structure `𝒮̃ᵥ`{.Agda}.
 
 **Definition** (`isL`{.Agda}) A set `x`{.Agda} is constructible when merely there are an ordinal `α`{.Agda} and a proof that `x`{.Agda} belongs to `Lset α`{.Agda}. The statement is a sheaf existential, so no canonical stage is attached to `x`{.Agda}.
 <!--zh-->
 ## 可构造集合
 
-集合是可构造的，当且仅当它属于某个以序数为索引的[层]{.term-ref #stage}。要求索引是序数，正是对接受任何集合为索引的塔所作的限制。这个类是取值于命题的谓词，因此可以用它来限制结构 `𝒮ᵥ`{.Agda}。
+集合是可构造的，当且仅当它属于某个以序数为索引的[层]{.term-ref #stage}。要求索引是序数，正是对接受任何集合为索引的塔所作的限制。这个类是取值于命题的谓词，因此可以用它来限制结构 `𝒮̃ᵥ`{.Agda}。
 
 **定义** (`isL`{.Agda}) 集合 `x`{.Agda} 是可构造的，当且仅当仅仅存在序数 `α`{.Agda} 以及 `x`{.Agda} 属于 `Lset α`{.Agda} 的证明。这一陈述是层化存在量化，所以没有典范的[层]{.term-ref #stage}附属于 `x`{.Agda}。
 <!--ja-->
 ## 構成可能な集合
 
-集合が構成可能であるとは、添字が順序数であるようなある段階に属することをいう。添字が順序数であることを要求するところで、任意の集合を添字として受け入れる塔が制限される。このクラスは命題値の述語なので、構造 `𝒮ᵥ`{.Agda} を制限するのに使える。
+集合が構成可能であるとは、添字が順序数であるようなある段階に属することをいう。添字が順序数であることを要求するところで、任意の集合を添字として受け入れる塔が制限される。このクラスは命題値の述語なので、構造 `𝒮̃ᵥ`{.Agda} を制限するのに使える。
 
 **定義** (`isL`{.Agda}) 集合 `x`{.Agda} が構成可能であるとは、単に、順序数 `α`{.Agda} と、`x`{.Agda} が `Lset α`{.Agda} に属する証明が存在することをいう。この主張は層化存在量化なので、`x`{.Agda} に標準的な段階は付随しない。
 <!--/-->
@@ -451,66 +451,43 @@ Lset→isL α oα x x∈Lα = ∣ α , (oα , x∈Lα) ∣♯
 <!--en-->
 ## The stable reading
 
-The constructible universe is read in two ways. The later chapters build its sets in the sheaf reading of the hierarchy chapter, with the structure `𝒮ʟ`{.Agda} and the satisfaction relation `_⊨_`{.Agda} of the next two sections. The theorems that the constructible universe satisfies ZF read it in the stable reading, as the chapter on the description principle reads the hierarchy: membership and equality are the stable atoms of `V.Description.Stable.𝒮ᵥ`{.Agda}, and disjunction and existence are double negations. The carrier and the class `isL`{.Agda} are the same in both readings. The names of the stable reading are collected in the module `Stable`{.Agda} and written with its prefix, as in `Stable.𝒮ʟ`{.Agda}; the module comes first, so that the sheaf-reading names below remain unqualified.
+The constructible universe is read in two ways. The later chapters build its sets in the sheaf reading of the hierarchy chapter, with the structure `𝒮̃ʟ`{.Agda} and the satisfaction relation `_⊨̃_`{.Agda} of the next two sections. The theorems that the constructible universe satisfies ZF read it in the stable reading, as the chapter on the description principle reads the hierarchy: membership and equality are the stable atoms of `𝒮̄ᵥ`{.Agda}, and disjunction and existence are double negations. The carrier and the class `isL`{.Agda} are the same in both readings. As in that chapter, the names that differ between the readings carry a mark: a tilde for the sheaf reading and a bar for the stable reading.
 <!--zh-->
 ## 稳定读法
 
-可构造宇宙有两种读法。后续各章在累积层级一章的层读法中构造它的集合，使用接下来两节的结构 `𝒮ʟ`{.Agda} 与满足关系 `_⊨_`{.Agda}。关于可构造宇宙满足 ZF 的定理则在稳定读法中解释它，正如描述原理一章那样解释累积层级：成员关系与等词是 `V.Description.Stable.𝒮ᵥ`{.Agda} 的稳定原子，析取与存在取双重否定。两种读法的载体与类 `isL`{.Agda} 相同。稳定读法的名字收在模块 `Stable`{.Agda} 中，并带着它的前缀书写，例如 `Stable.𝒮ʟ`{.Agda}；这个模块放在前面，使下面层读法的名字可以不加前缀。
+可构造宇宙有两种读法。后续各章在累积层级一章的层读法中构造它的集合，使用接下来两节的结构 `𝒮̃ʟ`{.Agda} 与满足关系 `_⊨̃_`{.Agda}。关于可构造宇宙满足 ZF 的定理则在稳定读法中解释它，正如描述原理一章那样解释累积层级：成员关系与等词是 `𝒮̄ᵥ`{.Agda} 的稳定原子，析取与存在取双重否定。两种读法的载体与类 `isL`{.Agda} 相同。与那一章一样，两种读法中不同的名字带有标记：波浪号表示层读法，横线表示稳定读法。
 <!--ja-->
 ## 安定な読み方
 
-構成可能宇宙は二通りに読まれる。後の章は、累積階層の章の層の読み方で、次の二つの節の構造 `𝒮ʟ`{.Agda} と充足関係 `_⊨_`{.Agda} を使ってその集合を作る。構成可能宇宙が ZF を満たすという定理は、記述原理の章が累積階層を読むのと同じく、それを安定な読み方で読む。帰属と等号は `V.Description.Stable.𝒮ᵥ`{.Agda} の安定な原子であり、選言と存在は二重否定である。台とクラス `isL`{.Agda} は二つの読み方で同じである。安定な読み方の名前はモジュール `Stable`{.Agda} にまとめ、`Stable.𝒮ʟ`{.Agda} のようにその接頭辞をつけて書く。このモジュールを先に置くので、以下の層の読み方の名前は接頭辞なしで使える。
+構成可能宇宙は二通りに読まれる。後の章は、累積階層の章の層の読み方で、次の二つの節の構造 `𝒮̃ʟ`{.Agda} と充足関係 `_⊨̃_`{.Agda} を使ってその集合を作る。構成可能宇宙が ZF を満たすという定理は、記述原理の章が累積階層を読むのと同じく、それを安定な読み方で読む。帰属と等号は `𝒮̄ᵥ`{.Agda} の安定な原子であり、選言と存在は二重否定である。台とクラス `isL`{.Agda} は二つの読み方で同じである。その章と同じく、二つの読み方で異なる名前には印をつける。波線は層の読み方を、横線は安定な読み方を表す。
 <!--/-->
-
-<details open class="submodule-fold">
-<summary class="submodule-fold-heading">
-```agda
-module Stable where
-```
-</summary>
-<div class="submodule-fold-content">
 
 <!--en-->
-The stable structure of the hierarchy is referred to through a private abbreviation.
+**Construction** (`𝒮̄ʟ`{.Agda}) The structure of the constructible universe in the stable reading restricts the stable structure of the hierarchy to the class `isL`{.Agda}. Its carrier is the type of constructible sets; its truth values are the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}.
 <!--zh-->
-累积层级的稳定结构经一个私有缩写来引用。
+**构造** (`𝒮̄ʟ`{.Agda}) 稳定读法中的可构造宇宙结构，是把累积层级的稳定结构限制到类 `isL`{.Agda} 上。它的载体是可构造集合的类型，真值是稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}。
 <!--ja-->
-累積階層の安定な構造は、非公開の略記を通して参照する。
+**構成** (`𝒮̄ʟ`{.Agda}) 安定な読み方での構成可能宇宙の構造は、累積階層の安定な構造をクラス `isL`{.Agda} に制限したものである。その台は構成可能な集合の型であり、真理値は安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} である。
 <!--/-->
 
 ```agda
-  private module SV = V.Description.Stable {ℓ}
+𝒮̄ʟ : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
+𝒮̄ʟ = 𝒮̄ᵥ ↾ isL
 ```
 
 <!--en-->
-**Construction** (`Stable.𝒮ʟ`{.Agda}) The structure of the constructible universe in the stable reading restricts the stable structure of the hierarchy to the class `isL`{.Agda}. Its carrier is the type of constructible sets; its truth values are the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}.
+Satisfaction in the stable reading comes from the absoluteness machinery of the first-order part, instantiated at the stable structure with the truth values `stableTruth`{.Agda}, uniform by `stableUniform`{.Agda}. The class is transitive for the stable membership as well: `isL-trans`{.Agda} applies once the sealed membership is read back with `∈→`{.Agda}. The instance `StableAbsL`{.Agda} exports the satisfaction relation `_⊨ᵐ_`{.Agda} and the value `⟦_⟧ᵐ`{.Agda} of a term under the barred symbols `_⊨̄_`{.Agda} and `⟦_⟧̄`{.Agda}, and the absoluteness of Δ₀ formulas under the name `stableAbs₀`{.Agda}.
 <!--zh-->
-**构造** (`Stable.𝒮ʟ`{.Agda}) 稳定读法中的可构造宇宙结构，是把累积层级的稳定结构限制到类 `isL`{.Agda} 上。它的载体是可构造集合的类型，真值是稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}。
+稳定读法中的满足关系来自一阶逻辑部分的绝对性设施，实例化在稳定结构上，真值取 `stableTruth`{.Agda}，由 `stableUniform`{.Agda} 知它是一致的。对稳定的成员关系，这个类同样是传递的：把封住的成员关系用 `∈→`{.Agda} 读回之后，`isL-trans`{.Agda} 即可应用。实例 `StableAbsL`{.Agda} 把满足关系 `_⊨ᵐ_`{.Agda} 与项的值 `⟦_⟧ᵐ`{.Agda} 以带横线的符号 `_⊨̄_`{.Agda} 与 `⟦_⟧̄`{.Agda} 导出，并以名字 `stableAbs₀`{.Agda} 导出 Δ₀ 公式的绝对性。
 <!--ja-->
-**構成** (`Stable.𝒮ʟ`{.Agda}) 安定な読み方での構成可能宇宙の構造は、累積階層の安定な構造をクラス `isL`{.Agda} に制限したものである。その台は構成可能な集合の型であり、真理値は安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} である。
+安定な読み方での充足関係は、一階論理の部の絶対性の仕組みを、真理値 `stableTruth`{.Agda} (`stableUniform`{.Agda} により一様である) とともに安定な構造で実例化して得る。このクラスは安定な帰属についても推移的である。封じられた帰属を `∈→`{.Agda} で読み戻せば `isL-trans`{.Agda} が使える。実例 `StableAbsL`{.Agda} は、充足関係 `_⊨ᵐ_`{.Agda} と項の値 `⟦_⟧ᵐ`{.Agda} を横線つきの記号 `_⊨̄_`{.Agda} と `⟦_⟧̄`{.Agda} として公開し、Δ₀ 論理式の絶対性を名前 `stableAbs₀`{.Agda} で公開する。
 <!--/-->
 
 ```agda
-  𝒮ʟ : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
-  𝒮ʟ = SV.𝒮ᵥ ↾ isL
+module StableAbsL = FOL.Absoluteness.Single 𝒮̄ᵥ stableTruth stableUniform isL
+  (λ m → isL-trans (∈→ m)) using ( _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
+open StableAbsL public using () renaming ( _⊨ᵐ_ to _⊨̄_ ; ⟦_⟧ᵐ to ⟦_⟧̄ ; abs₀ to stableAbs₀ )
 ```
-
-<!--en-->
-Satisfaction in the stable reading comes from the absoluteness machinery of the first-order part, instantiated at the stable structure with the truth values `stableTruth`{.Agda}, uniform by `stableUniform`{.Agda}. The class is transitive for the stable membership as well: `isL-trans`{.Agda} applies once the sealed membership is read back with `SV.∈→`{.Agda}. The module exports the satisfaction relation `_⊨ᵐ_`{.Agda} and the value `⟦_⟧ᵐ`{.Agda} of a term of this instance, renamed to the usual symbols, together with the absoluteness `abs₀`{.Agda} of Δ₀ formulas; other chapters reach them through the prefix `Stable`{.Agda}.
-<!--zh-->
-稳定读法中的满足关系来自一阶逻辑部分的绝对性设施，实例化在稳定结构上，真值取 `stableTruth`{.Agda}，由 `stableUniform`{.Agda} 知它是一致的。对稳定的成员关系，这个类同样是传递的：把封住的成员关系用 `SV.∈→`{.Agda} 读回之后，`isL-trans`{.Agda} 即可应用。本模块把这个实例的满足关系 `_⊨ᵐ_`{.Agda} 与项的值 `⟦_⟧ᵐ`{.Agda} 改用通常的符号导出，并导出 Δ₀ 公式的绝对性 `abs₀`{.Agda}；其他章经前缀 `Stable`{.Agda} 使用它们。
-<!--ja-->
-安定な読み方での充足関係は、一階論理の部の絶対性の仕組みを、真理値 `stableTruth`{.Agda} (`stableUniform`{.Agda} により一様である) とともに安定な構造で実例化して得る。このクラスは安定な帰属についても推移的である。封じられた帰属を `SV.∈→`{.Agda} で読み戻せば `isL-trans`{.Agda} が使える。このモジュールは、この実例の充足関係 `_⊨ᵐ_`{.Agda} と項の値 `⟦_⟧ᵐ`{.Agda} を通常の記号に改名し、Δ₀ 論理式の絶対性 `abs₀`{.Agda} とともに公開する。他の章は接頭辞 `Stable`{.Agda} を通してそれらを使う。
-<!--/-->
-
-```agda
-  module AbsL = FOL.Absoluteness.Single SV.𝒮ᵥ stableTruth stableUniform isL
-    (λ m → isL-trans (SV.∈→ m)) using ( _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
-  open AbsL public using ( abs₀ ) renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
-```
-
-</div>
-</details>
 
 <!--en-->
 ## The structure of the constructible universe
@@ -521,24 +498,24 @@ Satisfaction in the stable reading comes from the absoluteness machinery of the 
 <!--/-->
 
 <!--en-->
-**Construction** (`𝒮ʟ`{.Agda}) Restricting `𝒮ᵥ`{.Agda} to the class `isL`{.Agda} gives the structure of the constructible universe. Its elements are sets together with proofs of constructibility, and equality and membership are read through the first projection.
+**Construction** (`𝒮̃ʟ`{.Agda}) Restricting `𝒮̃ᵥ`{.Agda} to the class `isL`{.Agda} gives the structure of the constructible universe. Its elements are sets together with proofs of constructibility, and equality and membership are read through the first projection.
 <!--zh-->
-**构造** (`𝒮ʟ`{.Agda}) 把 `𝒮ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，便得到可构造宇宙的结构。它的元素是集合连同可构造性的证明，等词与成员关系经第一投影来读取。
+**构造** (`𝒮̃ʟ`{.Agda}) 把 `𝒮̃ᵥ`{.Agda} 限制到类 `isL`{.Agda} 上，便得到可构造宇宙的结构。它的元素是集合连同可构造性的证明，等词与成员关系经第一投影来读取。
 <!--ja-->
-**構成** (`𝒮ʟ`{.Agda}) `𝒮ᵥ`{.Agda} をクラス `isL`{.Agda} に制限すると、構成可能宇宙の構造が得られる。その元は集合と構成可能性の証明の組であり、等号と帰属関係は第一射影を通して読む。
+**構成** (`𝒮̃ʟ`{.Agda}) `𝒮̃ᵥ`{.Agda} をクラス `isL`{.Agda} に制限すると、構成可能宇宙の構造が得られる。その元は集合と構成可能性の証明の組であり、等号と帰属関係は第一射影を通して読む。
 <!--/-->
 
 ```agda
-𝒮ʟ : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
-𝒮ʟ = 𝒮ᵥ ↾ isL
+𝒮̃ʟ : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
+𝒮̃ʟ = 𝒮̃ᵥ ↾ isL
 ```
 
 <!--en-->
-**Lemma** (`isSheafL`{.Agda}) The carrier of `𝒮ʟ`{.Agda} is a sheaf. We give an isomorphism between constructible sets and families of constructible sets indexed by an irrefutable proposition `P`{.Agda}, and `isoToIsEquiv`{.Agda} turns it into the sheaf condition.
+**Lemma** (`isSheafL`{.Agda}) The carrier of `𝒮̃ʟ`{.Agda} is a sheaf. We give an isomorphism between constructible sets and families of constructible sets indexed by an irrefutable proposition `P`{.Agda}, and `isoToIsEquiv`{.Agda} turns it into the sheaf condition.
 <!--zh-->
-**引理** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} 的载体是[层]{.term-ref #sheaf}。我们给出可构造集合与由不可反驳命题 `P`{.Agda} 索引的可构造集合族之间的同构，`isoToIsEquiv`{.Agda} 把它变成[层]{.term-ref #sheaf}的条件。
+**引理** (`isSheafL`{.Agda}) `𝒮̃ʟ`{.Agda} 的载体是[层]{.term-ref #sheaf}。我们给出可构造集合与由不可反驳命题 `P`{.Agda} 索引的可构造集合族之间的同构，`isoToIsEquiv`{.Agda} 把它变成[层]{.term-ref #sheaf}的条件。
 <!--ja-->
-**補題** (`isSheafL`{.Agda}) `𝒮ʟ`{.Agda} の台は層である。構成可能な集合と、反論不能な命題 `P`{.Agda} で添字づけられた構成可能な集合の族との間の同型を与え、`isoToIsEquiv`{.Agda} がそれを層の条件に変える。
+**補題** (`isSheafL`{.Agda}) `𝒮̃ʟ`{.Agda} の台は層である。構成可能な集合と、反論不能な命題 `P`{.Agda} で添字づけられた構成可能な集合の族との間の同型を与え、`isoToIsEquiv`{.Agda} がそれを層の条件に変える。
 <!--/-->
 
 ```agda
@@ -603,47 +580,47 @@ L≡ = Σ≡Prop (λ v → (isL v) .snd)
 ```
 
 <!--en-->
-**Lemma** (`nullPathL`{.Agda}) Equality in `𝒮ʟ`{.Agda} is a null proposition. Paths glue along irrefutable propositions because the carrier is a sheaf: this is `sepSheaf`{.Agda} at `isSheafL`{.Agda}.
+**Lemma** (`nullPathL`{.Agda}) Equality in `𝒮̃ʟ`{.Agda} is a null proposition. Paths glue along irrefutable propositions because the carrier is a sheaf: this is `sepSheaf`{.Agda} at `isSheafL`{.Agda}.
 <!--zh-->
-**引理** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} 中的等词是零化命题。路径沿不可反驳命题粘合，因为载体是[层]{.term-ref #sheaf}：这就是 `isSheafL`{.Agda} 处的 `sepSheaf`{.Agda}。
+**引理** (`nullPathL`{.Agda}) `𝒮̃ʟ`{.Agda} 中的等词是零化命题。路径沿不可反驳命题粘合，因为载体是[层]{.term-ref #sheaf}：这就是 `isSheafL`{.Agda} 处的 `sepSheaf`{.Agda}。
 <!--ja-->
-**補題** (`nullPathL`{.Agda}) `𝒮ʟ`{.Agda} における等号は零化命題である。台が層なので、パスは反論不能な命題に沿って貼り合わされる。これは `isSheafL`{.Agda} での `sepSheaf`{.Agda} である。
+**補題** (`nullPathL`{.Agda}) `𝒮̃ʟ`{.Agda} における等号は零化命題である。台が層なので、パスは反論不能な命題に沿って貼り合わされる。これは `isSheafL`{.Agda} での `sepSheaf`{.Agda} である。
 <!--/-->
 
 ```agda
-nullPathL : (x y : ZFStructure.S 𝒮ʟ) → isNull ℓ ((x ≡ y) , ZFStructure.isSetS 𝒮ʟ x y)
+nullPathL : (x y : ZFStructure.S 𝒮̃ʟ) → isNull ℓ ((x ≡ y) , ZFStructure.isSetS 𝒮̃ʟ x y)
 nullPathL x y P d f = sepSheaf isSheafL P d x y f
 ```
 
 <!--en-->
 ## Satisfaction in the constructible universe
 
-The later chapters read formulas in the constructible universe, and they all read them with one relation. The absoluteness machinery of the first-order part supplies it. Instantiating `FOL.Absoluteness.Single`{.Agda} at the structure `𝒮ᵥ`{.Agda} in the sheaf reading (`sheafTruth`{.Agda}, uniform by `sheafUniform`{.Agda}), the transitive class `isL`{.Agda} and its transitivity proof `isL-trans`{.Agda} gives the instance `AbsL`{.Agda}. This chapter makes three of its names available: the satisfaction relation `_⊨_`{.Agda} for environments of constructible sets, the value `⟦_⟧`{.Agda} of a term in such an environment, and `abs₀`{.Agda}, the absoluteness of Δ₀ formulas. The last says that the inner satisfaction of a Δ₀ formula equals the outer one, taken at the first projections of the environment. This instance of the sheaf reading is applied here and nowhere else. A fact that one chapter proves about `γ ⊨ φ`{.Agda} is therefore stated with the same relation in every chapter that uses it, so the type checker can match the two statements without unfolding the relation.
+The later chapters read formulas in the constructible universe, and they all read them with one relation. The absoluteness machinery of the first-order part supplies it. Instantiating `FOL.Absoluteness.Single`{.Agda} at the structure `𝒮̃ᵥ`{.Agda} in the sheaf reading (`sheafTruth`{.Agda}, uniform by `sheafUniform`{.Agda}), the transitive class `isL`{.Agda} and its transitivity proof `isL-trans`{.Agda} gives the instance `AbsL`{.Agda}. This chapter makes three of its names available: the satisfaction relation `_⊨̃_`{.Agda} for environments of constructible sets, the value `⟦_⟧̃`{.Agda} of a term in such an environment, and `abs₀`{.Agda}, the absoluteness of Δ₀ formulas. The last says that the inner satisfaction of a Δ₀ formula equals the outer one, taken at the first projections of the environment. This instance of the sheaf reading is applied here and nowhere else. A fact that one chapter proves about `γ ⊨̃ φ`{.Agda} is therefore stated with the same relation in every chapter that uses it, so the type checker can match the two statements without unfolding the relation.
 <!--zh-->
 ## 可构造宇宙中的满足关系
 
-后续各章都在可构造宇宙中解释公式，而且都用同一个关系来解释。一阶逻辑部分的绝对性设施提供这个关系。把 `FOL.Absoluteness.Single`{.Agda} 实例化在层读法 (`sheafTruth`{.Agda}，由 `sheafUniform`{.Agda} 知它是一致的) 下的结构 `𝒮ᵥ`{.Agda}、传递类 `isL`{.Agda} 及其传递性证明 `isL-trans`{.Agda} 上，便得到实例 `AbsL`{.Agda}。本章提供其中的三个名字：可构造集合环境下的满足关系 `_⊨_`{.Agda}，项在这种环境下的值 `⟦_⟧`{.Agda}，以及 Δ₀ 公式的绝对性 `abs₀`{.Agda}。最后一个说，Δ₀ 公式的内层满足等于外层满足，后者在环境的第一投影处取值。层读法的这个实例只在这里应用。因此，某一章关于 `γ ⊨ φ`{.Agda} 证明的事实，在每个使用它的章节中都用同一个关系陈述，所以类型检查器匹配这两处陈述时无需展开这个关系。
+后续各章都在可构造宇宙中解释公式，而且都用同一个关系来解释。一阶逻辑部分的绝对性设施提供这个关系。把 `FOL.Absoluteness.Single`{.Agda} 实例化在层读法 (`sheafTruth`{.Agda}，由 `sheafUniform`{.Agda} 知它是一致的) 下的结构 `𝒮̃ᵥ`{.Agda}、传递类 `isL`{.Agda} 及其传递性证明 `isL-trans`{.Agda} 上，便得到实例 `AbsL`{.Agda}。本章提供其中的三个名字：可构造集合环境下的满足关系 `_⊨̃_`{.Agda}，项在这种环境下的值 `⟦_⟧̃`{.Agda}，以及 Δ₀ 公式的绝对性 `abs₀`{.Agda}。最后一个说，Δ₀ 公式的内层满足等于外层满足，后者在环境的第一投影处取值。层读法的这个实例只在这里应用。因此，某一章关于 `γ ⊨̃ φ`{.Agda} 证明的事实，在每个使用它的章节中都用同一个关系陈述，所以类型检查器匹配这两处陈述时无需展开这个关系。
 <!--ja-->
 ## 構成可能宇宙での充足関係
 
-後の章はみな構成可能宇宙で論理式を読み、しかも一つの同じ関係で読む。その関係は一階論理の部の絶対性の仕組みが与える。`FOL.Absoluteness.Single`{.Agda} を層の読み方 (`sheafTruth`{.Agda}。`sheafUniform`{.Agda} により一様である) での構造 `𝒮ᵥ`{.Agda}、推移的クラス `isL`{.Agda} とその推移性の証明 `isL-trans`{.Agda} で実例化すると、実例 `AbsL`{.Agda} が得られる。本章はそのうち三つの名前を提供する。構成可能集合の環境での充足関係 `_⊨_`{.Agda}、そのような環境での項の値 `⟦_⟧`{.Agda}、そして Δ₀ 論理式の絶対性 `abs₀`{.Agda} である。最後のものは、Δ₀ 論理式の内側の充足が、環境の第一射影で取った外側の充足に等しいことをいう。層の読み方のこの実例はここでだけ適用される。したがって、ある章が `γ ⊨ φ`{.Agda} について証明した事実は、それを使うどの章でも同じ関係で述べられ、型検査器は二つの主張を、この関係を展開せずに突き合わせられる。
+後の章はみな構成可能宇宙で論理式を読み、しかも一つの同じ関係で読む。その関係は一階論理の部の絶対性の仕組みが与える。`FOL.Absoluteness.Single`{.Agda} を層の読み方 (`sheafTruth`{.Agda}。`sheafUniform`{.Agda} により一様である) での構造 `𝒮̃ᵥ`{.Agda}、推移的クラス `isL`{.Agda} とその推移性の証明 `isL-trans`{.Agda} で実例化すると、実例 `AbsL`{.Agda} が得られる。本章はそのうち三つの名前を提供する。構成可能集合の環境での充足関係 `_⊨̃_`{.Agda}、そのような環境での項の値 `⟦_⟧̃`{.Agda}、そして Δ₀ 論理式の絶対性 `abs₀`{.Agda} である。最後のものは、Δ₀ 論理式の内側の充足が、環境の第一射影で取った外側の充足に等しいことをいう。層の読み方のこの実例はここでだけ適用される。したがって、ある章が `γ ⊨̃ φ`{.Agda} について証明した事実は、それを使うどの章でも同じ関係で述べられ、型検査器は二つの主張を、この関係を展開せずに突き合わせられる。
 <!--/-->
 
 ```agda
-module AbsL = FOL.Absoluteness.Single 𝒮ᵥ sheafTruth sheafUniform isL isL-trans using ( _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
-open AbsL public using ( abs₀ ) renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
+module AbsL = FOL.Absoluteness.Single 𝒮̃ᵥ sheafTruth sheafUniform isL isL-trans using ( _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
+open AbsL public using ( abs₀ ) renaming ( _⊨ᵐ_ to _⊨̃_ ; ⟦_⟧ᵐ to ⟦_⟧̃ )
 ```
 
 <!--en-->
 ## Recap
 
-The definable power set `𝒟`{.Agda} preserves the transitivity of the chapter on ordinals (`𝒟-trans`{.Agda}). The tower `Lset`{.Agda} is defined by recursion on membership from the step `LsetStep`{.Agda}, and its computation rule `Lset-compute`{.Agda} shows that every stage is transitive (`Lset-trans`{.Agda}) and that stages grow along membership (`Lset-in`{.Agda}, `Lset-out`{.Agda}, `Lset-mono`{.Agda}). A set is constructible (`isL`{.Agda}) when it merely belongs to a stage with an ordinal index (`IsOrd`{.Agda}). The class is transitive (`isL-trans`{.Agda}), and restricting `𝒮ᵥ`{.Agda} to it gives the structure `𝒮ʟ`{.Agda} of the constructible universe, whose carrier is a sheaf (`isSheafL`{.Agda}). Thus the constructible universe is a transitive class of the hierarchy, with the structure `𝒮ʟ`{.Agda}. The single instance `AbsL`{.Agda} of the absoluteness machinery at this class supplies the satisfaction relation `_⊨_`{.Agda} that all later chapters share. The module `Stable`{.Agda} reads the same class in the stable reading (`Stable.𝒮ʟ`{.Agda}, with its own satisfaction relation), the reading of the theorems that it satisfies ZF.
+The definable power set `𝒟`{.Agda} preserves the transitivity of the chapter on ordinals (`𝒟-trans`{.Agda}). The tower `Lset`{.Agda} is defined by recursion on membership from the step `LsetStep`{.Agda}, and its computation rule `Lset-compute`{.Agda} shows that every stage is transitive (`Lset-trans`{.Agda}) and that stages grow along membership (`Lset-in`{.Agda}, `Lset-out`{.Agda}, `Lset-mono`{.Agda}). A set is constructible (`isL`{.Agda}) when it merely belongs to a stage with an ordinal index (`IsOrd`{.Agda}). The class is transitive (`isL-trans`{.Agda}), and restricting `𝒮̃ᵥ`{.Agda} to it gives the structure `𝒮̃ʟ`{.Agda} of the constructible universe, whose carrier is a sheaf (`isSheafL`{.Agda}). Thus the constructible universe is a transitive class of the hierarchy, with the structure `𝒮̃ʟ`{.Agda}. The single instance `AbsL`{.Agda} of the absoluteness machinery at this class supplies the satisfaction relation `_⊨̃_`{.Agda} that all later chapters share. The stable reading of the same class, the reading of the theorems that it satisfies ZF, has the structure `𝒮̄ʟ`{.Agda} and its own satisfaction relation `_⊨̄_`{.Agda}.
 <!--zh-->
 ## 小结
 
-可定义幂集 `𝒟`{.Agda} 保持序数一章意义下的传递性 (`𝒟-trans`{.Agda})。塔 `Lset`{.Agda} 由步函数 `LsetStep`{.Agda} 沿成员关系递归定义，其计算规则 `Lset-compute`{.Agda} 说明每一[层]{.term-ref #stage}都是传递的 (`Lset-trans`{.Agda})，并且各[层]{.term-ref #stage}沿成员关系递增 (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合是可构造的 (`isL`{.Agda})，当且仅当它仅仅属于某个以序数 (`IsOrd`{.Agda}) 为索引的[层]{.term-ref #stage}。这个类是传递的 (`isL-trans`{.Agda})，把 `𝒮ᵥ`{.Agda} 限制到它上面便得到可构造宇宙的结构 `𝒮ʟ`{.Agda}，其载体是[层]{.term-ref #sheaf} (`isSheafL`{.Agda})。因此可构造宇宙是累积层级的一个传递类，带有结构 `𝒮ʟ`{.Agda}。绝对性设施在这个类上的唯一实例 `AbsL`{.Agda} 提供了后续各章共用的满足关系 `_⊨_`{.Agda}。模块 `Stable`{.Agda} 在稳定读法中解释同一个类 (`Stable.𝒮ʟ`{.Agda}，连同它自己的满足关系)，这是关于它满足 ZF 的定理所用的读法。
+可定义幂集 `𝒟`{.Agda} 保持序数一章意义下的传递性 (`𝒟-trans`{.Agda})。塔 `Lset`{.Agda} 由步函数 `LsetStep`{.Agda} 沿成员关系递归定义，其计算规则 `Lset-compute`{.Agda} 说明每一[层]{.term-ref #stage}都是传递的 (`Lset-trans`{.Agda})，并且各[层]{.term-ref #stage}沿成员关系递增 (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合是可构造的 (`isL`{.Agda})，当且仅当它仅仅属于某个以序数 (`IsOrd`{.Agda}) 为索引的[层]{.term-ref #stage}。这个类是传递的 (`isL-trans`{.Agda})，把 `𝒮̃ᵥ`{.Agda} 限制到它上面便得到可构造宇宙的结构 `𝒮̃ʟ`{.Agda}，其载体是[层]{.term-ref #sheaf} (`isSheafL`{.Agda})。因此可构造宇宙是累积层级的一个传递类，带有结构 `𝒮̃ʟ`{.Agda}。绝对性设施在这个类上的唯一实例 `AbsL`{.Agda} 提供了后续各章共用的满足关系 `_⊨̃_`{.Agda}。同一个类的稳定读法，即关于它满足 ZF 的定理所用的读法，有结构 `𝒮̄ʟ`{.Agda} 与它自己的满足关系 `_⊨̄_`{.Agda}。
 <!--ja-->
 ## まとめ
 
-定義可能冪集合 `𝒟`{.Agda} は順序数の章の意味での推移性を保つ (`𝒟-trans`{.Agda})。塔 `Lset`{.Agda} はステップ `LsetStep`{.Agda} から帰属関係に沿った再帰で定義され、その計算規則 `Lset-compute`{.Agda} により、各段階は推移的であり (`Lset-trans`{.Agda})、段階は帰属関係に沿って増大する (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合が構成可能である (`isL`{.Agda}) とは、添字が順序数 (`IsOrd`{.Agda}) であるようなある段階に単に属することである。このクラスは推移的であり (`isL-trans`{.Agda})、`𝒮ᵥ`{.Agda} をそれに制限すると構成可能宇宙の構造 `𝒮ʟ`{.Agda} が得られ、その台は層である (`isSheafL`{.Agda})。したがって、構成可能宇宙は階層の推移的なクラスであり、構造 `𝒮ʟ`{.Agda} をもつ。このクラスでの絶対性の仕組みの唯一の実例 `AbsL`{.Agda} が、後の章すべてが共有する充足関係 `_⊨_`{.Agda} を与える。モジュール `Stable`{.Agda} は同じクラスを安定な読み方で読む (`Stable.𝒮ʟ`{.Agda} と、それ自身の充足関係)。これが、それが ZF を満たすという定理の読み方である。
+定義可能冪集合 `𝒟`{.Agda} は順序数の章の意味での推移性を保つ (`𝒟-trans`{.Agda})。塔 `Lset`{.Agda} はステップ `LsetStep`{.Agda} から帰属関係に沿った再帰で定義され、その計算規則 `Lset-compute`{.Agda} により、各段階は推移的であり (`Lset-trans`{.Agda})、段階は帰属関係に沿って増大する (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合が構成可能である (`isL`{.Agda}) とは、添字が順序数 (`IsOrd`{.Agda}) であるようなある段階に単に属することである。このクラスは推移的であり (`isL-trans`{.Agda})、`𝒮̃ᵥ`{.Agda} をそれに制限すると構成可能宇宙の構造 `𝒮̃ʟ`{.Agda} が得られ、その台は層である (`isSheafL`{.Agda})。したがって、構成可能宇宙は階層の推移的なクラスであり、構造 `𝒮̃ʟ`{.Agda} をもつ。このクラスでの絶対性の仕組みの唯一の実例 `AbsL`{.Agda} が、後の章すべてが共有する充足関係 `_⊨̃_`{.Agda} を与える。同じクラスの安定な読み方、すなわちそれが ZF を満たすという定理の読み方は、構造 `𝒮̄ʟ`{.Agda} とそれ自身の充足関係 `_⊨̄_`{.Agda} をもつ。
 <!--/-->

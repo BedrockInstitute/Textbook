@@ -45,7 +45,7 @@ open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm; mapFo-comp; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀; ⊨-map )
 open import V.Hierarchy {ℓ}
-  using ( V♯; _∈_; sett; 𝒮ᵥ; isSheafV♯; extensionality; ∈-small )
+  using ( V♯; _∈_; sett; 𝒮̃ᵥ; isSheafV♯; extensionality; ∈-small )
 open import V.Model {ℓ} using ( Δ₀-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫≃; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; singl←; sucV; ω; separateˢ; separateˢ→; separateˢ← )
@@ -55,7 +55,7 @@ open import V.Ordinal {ℓ} Ω♯r using ( isTransV; IsOrd; mem-ord; ω-ord; #�
 open import V.Rank {ℓ} Ω♯r using ( rank-fix )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; Lset-trans )
+  using ( 𝒮̃ʟ; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; Lset-trans )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; rank-Lset; φ-ord; φ-ord-Δ₀ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropIsLeast; isPropLeastOf; nullIsLeast; extractLeast )
@@ -67,20 +67,20 @@ open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( _∪_; cup-out; c
 <!--en-->
 ## Satisfaction in the cumulative hierarchy
 
-The [cumulative hierarchy]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} is a structure whose truth values are null propositions: `𝒮ᵥ`{.Agda} interprets equality and membership in `Ω♯⁺ ℓ`{.Agda}, and `sheafTruth V♯`{.Agda} supplies the connectives and quantifiers of the logic of null propositions. A formula therefore has a satisfaction in `V♯`{.Agda} with values in `Ω♯⁺ ℓ`{.Agda}, and this is the notion of truth that the hull and its collapse have to respect. Three `open` declarations fix the notation: the fields of `𝒮ᵥ`{.Agda}, including the carrier `S`{.Agda}; the underlying type `x ∈ᵗ y`{.Agda} of a membership truth value; and the connectives of null propositions.
+The [cumulative hierarchy]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} is a structure whose truth values are null propositions: `𝒮̃ᵥ`{.Agda} interprets equality and membership in `Ω♯⁺ ℓ`{.Agda}, and `sheafTruth V♯`{.Agda} supplies the connectives and quantifiers of the logic of null propositions. A formula therefore has a satisfaction in `V♯`{.Agda} with values in `Ω♯⁺ ℓ`{.Agda}, and this is the notion of truth that the hull and its collapse have to respect. Three `open` declarations fix the notation: the fields of `𝒮̃ᵥ`{.Agda}, including the carrier `S`{.Agda}; the underlying type `x ∈ᵗ y`{.Agda} of a membership truth value; and the connectives of null propositions.
 <!--zh-->
 ## 累积层级中的满足关系
 
-[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 是一个以零化命题为真值的结构：`𝒮ᵥ`{.Agda} 在 `Ω♯⁺ ℓ`{.Agda} 中解释相等与成员关系，`sheafTruth V♯`{.Agda} 提供零化命题逻辑的联结词与量词。因此，公式在 `V♯`{.Agda} 中有取值于 `Ω♯⁺ ℓ`{.Agda} 的满足关系，壳及其塌缩必须尊重的正是这种真。三个 `open` 声明固定了记号：`𝒮ᵥ`{.Agda} 的字段，其中包括载体 `S`{.Agda}；成员关系真值的底层类型 `x ∈ᵗ y`{.Agda}；以及零化命题的联结词。
+[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 是一个以零化命题为真值的结构：`𝒮̃ᵥ`{.Agda} 在 `Ω♯⁺ ℓ`{.Agda} 中解释相等与成员关系，`sheafTruth V♯`{.Agda} 提供零化命题逻辑的联结词与量词。因此，公式在 `V♯`{.Agda} 中有取值于 `Ω♯⁺ ℓ`{.Agda} 的满足关系，壳及其塌缩必须尊重的正是这种真。三个 `open` 声明固定了记号：`𝒮̃ᵥ`{.Agda} 的字段，其中包括载体 `S`{.Agda}；成员关系真值的底层类型 `x ∈ᵗ y`{.Agda}；以及零化命题的联结词。
 <!--ja-->
 ## 累積階層での充足関係
 
-[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} は、零化命題を真理値とする構造である。`𝒮ᵥ`{.Agda} は等号と所属を `Ω♯⁺ ℓ`{.Agda} で解釈し、`sheafTruth V♯`{.Agda} は零化命題の論理の結合子と量化子を供給する。したがって論理式は `V♯`{.Agda} で、`Ω♯⁺ ℓ`{.Agda} に値をとる充足関係をもち、包とその崩壊が尊重しなければならない真はこれである。三つの `open` 宣言が記法を定める。台 `S`{.Agda} を含む `𝒮ᵥ`{.Agda} のフィールド、所属の真理値の基礎型 `x ∈ᵗ y`{.Agda}、そして零化命題の結合子である。
+[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} は、零化命題を真理値とする構造である。`𝒮̃ᵥ`{.Agda} は等号と所属を `Ω♯⁺ ℓ`{.Agda} で解釈し、`sheafTruth V♯`{.Agda} は零化命題の論理の結合子と量化子を供給する。したがって論理式は `V♯`{.Agda} で、`Ω♯⁺ ℓ`{.Agda} に値をとる充足関係をもち、包とその崩壊が尊重しなければならない真はこれである。三つの `open` 宣言が記法を定める。台 `S`{.Agda} を含む `𝒮̃ᵥ`{.Agda} のフィールド、所属の真理値の基礎型 `x ∈ᵗ y`{.Agda}、そして零化命題の結合子である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -97,16 +97,16 @@ open import Cubical.Data.Vec using ( _++_ )
 ```
 
 <!--en-->
-Three aliases give the readings of formulas that the chapter needs. `SemV`{.Agda} is the satisfaction of `V♯`{.Agda}, kept only in its module `At`{.Agda}: `At K ι`{.Agda} interprets formulas with constant names from a type `K`{.Agda} by a map `ι : K → S`{.Agda}. `CS.S`{.Agda} is the carrier of the structure `𝒮ʟ`{.Agda} of constructible sets. `Cnt`{.Agda} supplies `erase`{.Agda}, which turns a formula over `CS.S`{.Agda} with no constant occurrence into a formula over the empty alphabet, and `erase-inv`{.Agda}, which shows that relabelling along the empty map returns the original formula.
+Three aliases give the readings of formulas that the chapter needs. `SemV`{.Agda} is the satisfaction of `V♯`{.Agda}, kept only in its module `At`{.Agda}: `At K ι`{.Agda} interprets formulas with constant names from a type `K`{.Agda} by a map `ι : K → S`{.Agda}. `CS.S`{.Agda} is the carrier of the structure `𝒮̃ʟ`{.Agda} of constructible sets. `Cnt`{.Agda} supplies `erase`{.Agda}, which turns a formula over `CS.S`{.Agda} with no constant occurrence into a formula over the empty alphabet, and `erase-inv`{.Agda}, which shows that relabelling along the empty map returns the original formula.
 <!--zh-->
-三个别名给出本章需要的公式读法。`SemV`{.Agda} 是 `V♯`{.Agda} 的满足关系，只保留它的模块 `At`{.Agda}：`At K ι`{.Agda} 用映射 `ι : K → S`{.Agda} 解释常元名取自类型 `K`{.Agda} 的公式。`CS.S`{.Agda} 是可构造集合的结构 `𝒮ʟ`{.Agda} 的载体。`Cnt`{.Agda} 提供 `erase`{.Agda} 和 `erase-inv`{.Agda}：前者把 `CS.S`{.Agda} 上没有常元出现的公式变成空字母表上的公式，后者说明沿空映射常元改名会得回原来的公式。
+三个别名给出本章需要的公式读法。`SemV`{.Agda} 是 `V♯`{.Agda} 的满足关系，只保留它的模块 `At`{.Agda}：`At K ι`{.Agda} 用映射 `ι : K → S`{.Agda} 解释常元名取自类型 `K`{.Agda} 的公式。`CS.S`{.Agda} 是可构造集合的结构 `𝒮̃ʟ`{.Agda} 的载体。`Cnt`{.Agda} 提供 `erase`{.Agda} 和 `erase-inv`{.Agda}：前者把 `CS.S`{.Agda} 上没有常元出现的公式变成空字母表上的公式，后者说明沿空映射常元改名会得回原来的公式。
 <!--ja-->
-三つの別名が、本章で必要な論理式の読み方を与える。`SemV`{.Agda} は `V♯`{.Agda} の充足関係で、そのモジュール `At`{.Agda} だけを残す。`At K ι`{.Agda} は、定数名が型 `K`{.Agda} に属する論理式を、写像 `ι : K → S`{.Agda} で解釈する。`CS.S`{.Agda} は構成可能集合の構造 `𝒮ʟ`{.Agda} の台である。`Cnt`{.Agda} は `erase`{.Agda} と `erase-inv`{.Agda} を供給する。`erase`{.Agda} は、`CS.S`{.Agda} 上で定数が出現しない論理式を空のアルファベット上の論理式に変え、`erase-inv`{.Agda} は、空写像に沿って定数を改名すると元の論理式に戻ることを示す。
+三つの別名が、本章で必要な論理式の読み方を与える。`SemV`{.Agda} は `V♯`{.Agda} の充足関係で、そのモジュール `At`{.Agda} だけを残す。`At K ι`{.Agda} は、定数名が型 `K`{.Agda} に属する論理式を、写像 `ι : K → S`{.Agda} で解釈する。`CS.S`{.Agda} は構成可能集合の構造 `𝒮̃ʟ`{.Agda} の台である。`Cnt`{.Agda} は `erase`{.Agda} と `erase-inv`{.Agda} を供給する。`erase`{.Agda} は、`CS.S`{.Agda} 上で定数が出現しない論理式を空のアルファベット上の論理式に変え、`erase-inv`{.Agda} は、空写像に沿って定数を改名すると元の論理式に戻ることを示す。
 <!--/-->
 
 ```agda
-module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
-module CS = ZFStructure 𝒮ʟ using ( S )
+module SemV = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯) using ( module At )
+module CS = ZFStructure 𝒮̃ʟ using ( S )
 module Cnt = FOL.Manipulation.ConstantOccurrences.ZeroOccurrences CS.S using ( erase; erase-inv )
 ```
 
@@ -601,16 +601,16 @@ module SatTransfer (MA : S → hProp (ℓ-suc ℓ)) (B : S) where
 ```
 
 <!--en-->
-The restricted structures `𝒮ᵥ ↾ MA`{.Agda} and `𝒮ᵥ ↾ MB`{.Agda} read the membership and equality of `V♯`{.Agda} at the first components of their carrier elements. Their satisfaction relations are brought in through `sheafTruth`{.Agda}, again only as modules `At`{.Agda}.
+The restricted structures `𝒮̃ᵥ ↾ MA`{.Agda} and `𝒮̃ᵥ ↾ MB`{.Agda} read the membership and equality of `V♯`{.Agda} at the first components of their carrier elements. Their satisfaction relations are brought in through `sheafTruth`{.Agda}, again only as modules `At`{.Agda}.
 <!--zh-->
-限制结构 `𝒮ᵥ ↾ MA`{.Agda} 与 `𝒮ᵥ ↾ MB`{.Agda} 在载体元素的第一分量上读取 `V♯`{.Agda} 的成员关系与相等。它们的满足关系经由 `sheafTruth`{.Agda} 引入，同样只保留模块 `At`{.Agda}。
+限制结构 `𝒮̃ᵥ ↾ MA`{.Agda} 与 `𝒮̃ᵥ ↾ MB`{.Agda} 在载体元素的第一分量上读取 `V♯`{.Agda} 的成员关系与相等。它们的满足关系经由 `sheafTruth`{.Agda} 引入，同样只保留模块 `At`{.Agda}。
 <!--ja-->
-制限された構造 `𝒮ᵥ ↾ MA`{.Agda} と `𝒮ᵥ ↾ MB`{.Agda} は、台の要素の第一成分で `V♯`{.Agda} の所属と等号を読む。それらの充足関係は `sheafTruth`{.Agda} を通して導入され、ここでもモジュール `At`{.Agda} だけを残す。
+制限された構造 `𝒮̃ᵥ ↾ MA`{.Agda} と `𝒮̃ᵥ ↾ MB`{.Agda} は、台の要素の第一成分で `V♯`{.Agda} の所属と等号を読む。それらの充足関係は `sheafTruth`{.Agda} を通して導入され、ここでもモジュール `At`{.Agda} だけを残す。
 <!--/-->
 
 ```agda
-  module SemA = FOL.Semantics (𝒮ᵥ ↾ MA) (sheafTruth SA) using ( module At )
-  module SemB = FOL.Semantics (𝒮ᵥ ↾ MB) (sheafTruth SB) using ( module At )
+  module SemA = FOL.Semantics (𝒮̃ᵥ ↾ MA) (sheafTruth SA) using ( module At )
+  module SemB = FOL.Semantics (𝒮̃ᵥ ↾ MB) (sheafTruth SB) using ( module At )
 ```
 
 <!--en-->
@@ -697,10 +697,10 @@ The membership relations of the two restricted structures, as truth values in `�
 
 ```agda
       _∈ᴬ_ : SA → SA → Ω♯⁺ ℓ
-      _∈ᴬ_ = let module ZA = ZFStructure (𝒮ᵥ ↾ MA) in ZA._∈ˢ_
+      _∈ᴬ_ = let module ZA = ZFStructure (𝒮̃ᵥ ↾ MA) in ZA._∈ˢ_
 
       _∈ᴮ_ : SB → SB → Ω♯⁺ ℓ
-      _∈ᴮ_ = let module ZB = ZFStructure (𝒮ᵥ ↾ MB) in ZB._∈ˢ_
+      _∈ᴮ_ = let module ZB = ZFStructure (𝒮̃ᵥ ↾ MB) in ZB._∈ˢ_
 ```
 
 <!--en-->
@@ -1085,7 +1085,7 @@ module AtStage (α : S) (ordα : IsOrd α) where
 <!--/-->
 
 ```agda
-  module AbsL = FOL.Absoluteness.Single 𝒮ᵥ sheafTruth sheafUniform (λ x → (x ∈ Lset α) .fst) Ltr using ( SM; 𝒮M; _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
+  module AbsL = FOL.Absoluteness.Single 𝒮̃ᵥ sheafTruth sheafUniform (λ x → (x ∈ Lset α) .fst) Ltr using ( SM; 𝒮M; _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
 ```
 
 <!--en-->
@@ -1157,15 +1157,15 @@ The module `AtM`{.Agda} fixes a set `M`{.Agda} and a proof `M⊆L`{.Agda} that e
 ```
 
 <!--en-->
-The semantics of the substructure is the semantics of the structure `𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda}, opened at the carrier itself. Its satisfaction is written `_⊨ᵐ_`{.Agda} and its term evaluation `⟦_⟧ᵐ`{.Agda}.
+The semantics of the substructure is the semantics of the structure `𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda}, opened at the carrier itself. Its satisfaction is written `_⊨ᵐ_`{.Agda} and its term evaluation `⟦_⟧ᵐ`{.Agda}.
 <!--zh-->
-子结构的语义就是结构 `𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda} 在载体本身上打开的语义。它的满足关系记作 `_⊨ᵐ_`{.Agda}，词项求值记作 `⟦_⟧ᵐ`{.Agda}。
+子结构的语义就是结构 `𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda} 在载体本身上打开的语义。它的满足关系记作 `_⊨ᵐ_`{.Agda}，词项求值记作 `⟦_⟧ᵐ`{.Agda}。
 <!--ja-->
-部分構造の意味論は、構造 `𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda} を台そのものの上で開いたものである。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と書く。
+部分構造の意味論は、構造 `𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda} を台そのものの上で開いたものである。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と書く。
 <!--/-->
 
 ```agda
-    module SemM = FOL.Semantics (𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)) (sheafTruth SM) using ( module At )
+    module SemM = FOL.Semantics (𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)) (sheafTruth SM) using ( module At )
     open SemM.At SM id renaming ( _⊨_ to _⊨ᵐ_ ; ⟦_⟧ to ⟦_⟧ᵐ )
 ```
 
@@ -1517,8 +1517,8 @@ The satisfaction relations of the two structures are brought in as before. For t
 <!--/-->
 
 ```agda
-  module SemM = FOL.Semantics (𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)) (sheafTruth SM) using ( module At )
-  module SemPM = FOL.Semantics (𝒮ᵥ ↾ (λ x → (x ∈ PM) .fst)) (sheafTruth SPM) using ( module At )
+  module SemM = FOL.Semantics (𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)) (sheafTruth SM) using ( module At )
+  module SemPM = FOL.Semantics (𝒮̃ᵥ ↾ (λ x → (x ∈ PM) .fst)) (sheafTruth SPM) using ( module At )
   open module Mse = SemM.At SM id public renaming ( _⊨_ to _⊨ᵐ_ ; ⟦_⟧ to ⟦_⟧ᵐ )
   open module Pse = SemPM.At SPM id public renaming ( _⊨_ to _⊨ᵖᵐ_ ; ⟦_⟧ to ⟦_⟧ᵖᵐ )
 ```
@@ -3271,7 +3271,7 @@ The absoluteness module `FOL.Absoluteness.Single`{.Agda} is applied, in the shea
 <!--/-->
 
 ```agda
-  module Ab = FOL.Absoluteness.Single 𝒮ᵥ sheafTruth sheafUniform (λ x → (x ∈ U) .fst) Utr using ( SM; abs₀; _⊨ᵐ_ )
+  module Ab = FOL.Absoluteness.Single 𝒮̃ᵥ sheafTruth sheafUniform (λ x → (x ∈ U) .fst) Utr using ( SM; abs₀; _⊨ᵐ_ )
 ```
 
 <!--en-->
@@ -3309,7 +3309,7 @@ The second step is `embed-⊨`{.Agda}, which removes the relabelling of the embe
 <!--/-->
 
 ```agda
-    ∙ embed-⊨ 𝒮ᵥ {K = Ab.SM} (λ p → p .fst) φ (map (λ p → p .fst) δ)
+    ∙ embed-⊨ 𝒮̃ᵥ {K = Ab.SM} (λ p → p .fst) φ (map (λ p → p .fst) δ)
 ```
 
 <!--en-->

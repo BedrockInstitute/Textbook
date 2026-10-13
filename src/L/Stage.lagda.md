@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf
   using ( null¬; Ω♯⁺; ⟨_⟩♯; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; absurd♯; map♯; module Connectives )
 open import Base.InternalClassical using ( hasSize; null→stableˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-small )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-small )
 open import V.Description using ( Description; stable-small )
 import V.Description
 open import V.Presentation {ℓ} Ω♯r using ( ∃∈-small )
@@ -55,18 +55,18 @@ A set `x`{.Agda} is constructible when it lies in some stage with an ordinal ind
 <!--/-->
 
 <!--en-->
-We work in the hierarchy with its structure `𝒮ᵥ`{.Agda} and write `x ∈ᵗ y`{.Agda} for the membership type. Membership in a stage has a small copy with no assumption (`∈-small`{.Agda}). The least ordinals come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}. The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `SV.stable∈`{.Agda} says that membership is stable.
+We work in the hierarchy with its structure `𝒮̃ᵥ`{.Agda} and write `x ∈ᵗ y`{.Agda} for the membership type. Membership in a stage has a small copy with no assumption (`∈-small`{.Agda}). The least ordinals come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}. From the stable reading of the hierarchy we take the lemma `stable∈`{.Agda}, which says that membership is stable.
 <!--zh-->
-我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。属于某一[层]{.term-ref #stage}这一性质无需任何假设就有小副本 (`∈-small`{.Agda})。最小序数来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。累积层级的稳定读法经一个私有缩写来引用；其中的引理 `SV.stable∈`{.Agda} 说成员关系是稳定的。
+我们在累积层级及其结构 `𝒮̃ᵥ`{.Agda} 中工作，用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。属于某一[层]{.term-ref #stage}这一性质无需任何假设就有小副本 (`∈-small`{.Agda})。最小序数来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。我们从累积层级的稳定读法中取来引理 `stable∈`{.Agda}，它说成员关系是稳定的。
 <!--ja-->
-累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。段階への所属は仮定なしに小さな複製をもつ (`∈-small`{.Agda})。最小の順序数は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `SV.stable∈`{.Agda} は、帰属が安定であることを述べる。
+累積階層とその構造 `𝒮̃ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。段階への所属は仮定なしに小さな複製をもつ (`∈-small`{.Agda})。最小の順序数は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。累積階層の安定な読み方からは補題 `stable∈`{.Agda} を取る。これは帰属が安定であることを述べる。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open V.Description.LeastOrdinal {ℓ} Ω♯r using ( isLeastOrd; LeastOrd; leastOrd; describeLeastOrd )
-private module SV = V.Description.Stable {ℓ}
+open V.Description using ( stable∈ )
 ```
 
 <!--en-->
@@ -173,7 +173,7 @@ module _ (ds : Description ℓ) where
   stableIsL x nn = ∣ e .fst , e .snd .fst , e .snd .snd .fst ∣♯
     where
     e : LeastOrd (λ σ → x ∈ˢ Lset σ)
-    e = describeLeastOrd (λ σ → x ∈ˢ Lset σ) ds (λ σ → SV.stable∈ x (Lset σ)) λ k → nn (absurd♯ k)
+    e = describeLeastOrd (λ σ → x ∈ˢ Lset σ) ds (λ σ → stable∈ x (Lset σ)) λ k → nn (absurd♯ k)
 ```
 
 <!--en-->

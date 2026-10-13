@@ -39,10 +39,10 @@ open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; isSheaf; ∥_
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; isSheafV♯; nullPath )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; L≡; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset; Lset→isL; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( orderAt; relOf ) renaming ( Mem to MemOf )
@@ -62,28 +62,28 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( i0; i1 )
 <!--en-->
 ## Formulas in the constructible universe
 
-The formula `P`{.Agda} has two free variables and is interpreted in the structure `𝒮ʟ`{.Agda} of the constructible universe. The carrier `S`{.Agda} of this structure consists of the sets of `V♯`{.Agda} together with a proof that they are constructible, so an element of `S`{.Agda} can occupy a place in an environment and can occur in a formula as a constant. Its first projection `x .fst`{.Agda} is the underlying set, and membership between underlying sets is the type `_∈ᵗ_`{.Agda}.
+The formula `P`{.Agda} has two free variables and is interpreted in the structure `𝒮̃ʟ`{.Agda} of the constructible universe. The carrier `S`{.Agda} of this structure consists of the sets of `V♯`{.Agda} together with a proof that they are constructible, so an element of `S`{.Agda} can occupy a place in an environment and can occur in a formula as a constant. Its first projection `x .fst`{.Agda} is the underlying set, and membership between underlying sets is the type `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## 可构造宇宙中的公式
 
-公式 `P`{.Agda} 有两个自由变元，在可构造宇宙的结构 `𝒮ʟ`{.Agda} 中解释。这个结构的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，所以 `S`{.Agda} 的元素既能占据环境中的一项，也能作为常元出现在公式里。它的第一投影 `x .fst`{.Agda} 是底层集合，底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。
+公式 `P`{.Agda} 有两个自由变元，在可构造宇宙的结构 `𝒮̃ʟ`{.Agda} 中解释。这个结构的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，所以 `S`{.Agda} 的元素既能占据环境中的一项，也能作为常元出现在公式里。它的第一投影 `x .fst`{.Agda} 是底层集合，底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙における論理式
 
-論理式 `P`{.Agda} は二つの自由変数をもち、構成可能宇宙の構造 `𝒮ʟ`{.Agda} で解釈される。この構造の台 `S`{.Agda} は、`V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなるので、`S`{.Agda} の要素は環境の項目になれるうえ、定数として論理式に現れることもできる。その第一射影 `x .fst`{.Agda} が基礎となる集合であり、基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。
+論理式 `P`{.Agda} は二つの自由変数をもち、構成可能宇宙の構造 `𝒮̃ʟ`{.Agda} で解釈される。この構造の台 `S`{.Agda} は、`V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなるので、`S`{.Agda} の要素は環境の項目になれるうえ、定数として論理式に現れることもできる。その第一射影 `x .fst`{.Agda} が基礎となる集合であり、基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The satisfaction `γ ⊨ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨_`{.Agda}. It is a truth value of `Ω♯⁺ ℓ`{.Agda}, that is, a null proposition one level above the irrefutable hypotheses that test it, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type.
+The satisfaction `γ ⊨̃ φ`{.Agda} of a formula `φ`{.Agda} in an environment `γ`{.Agda} of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨̃_`{.Agda}. It is a truth value of `Ω♯⁺ ℓ`{.Agda}, that is, a null proposition one level above the irrefutable hypotheses that test it, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
-公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 中的满足关系 `γ ⊨ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨_`{.Agda}。它是 `Ω♯⁺ ℓ`{.Agda} 的真值，也就是比检验它的不可反驳假设高一个等级的零化命题；`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
+公式 `φ`{.Agda} 在可构造集合的环境 `γ`{.Agda} 中的满足关系 `γ ⊨̃ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨̃_`{.Agda}。它是 `Ω♯⁺ ℓ`{.Agda} 的真值，也就是比检验它的不可反驳假设高一个等级的零化命题；`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
-論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨_`{.Agda} と書く。それは `Ω♯⁺ ℓ`{.Agda} の真理値、すなわちそれを検査する反論不能な仮定より一つ上のレベルの零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。
+論理式 `φ`{.Agda} の、構成可能集合の環境 `γ`{.Agda} における充足関係 `γ ⊨̃ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨̃_`{.Agda} と書く。それは `Ω♯⁺ ℓ`{.Agda} の真理値、すなわちそれを検査する反論不能な仮定より一つ上のレベルの零化命題であり、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} がその基礎型である。
 <!--/-->
 
 <!--en-->
@@ -95,7 +95,7 @@ Leastness will be tested in an environment with one more entry than the one in w
 <!--/-->
 
 ```agda
-module Ren = Sat 𝒮ʟ id using ( ⊨-skip )
+module Ren = Sat 𝒮̃ʟ id using ( ⊨-skip )
 ```
 
 <!--en-->
@@ -117,7 +117,7 @@ The module `Least`{.Agda} below fixes the data of the problem. The ordinal `γ`{
 ```agda
 module Least (γ : V♯) (oγ : IsOrd γ) (X : S) (P : Formula S 2)
   (have : (x : S) → x .fst ∈ᵗ X .fst
-        → ∥ Σ[ w ∶ S ] ((w .fst ∈ᵗ Lset γ) × ⟨ (w ∷ x ∷ []) ⊨ P ⟩♯) ∥♯[ ℓ ]) where
+        → ∥ Σ[ w ∶ S ] ((w .fst ∈ᵗ Lset γ) × ⟨ (w ∷ x ∷ []) ⊨̃ P ⟩♯) ∥♯[ ℓ ]) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -288,7 +288,7 @@ Both are truth values of `Ω♯⁺ ℓ`{.Agda}, the form of the families that th
 
 ```agda
     At : S → S → Ω♯⁺ ℓ
-    At w x = (w ∷ x ∷ []) ⊨ P
+    At w x = (w ∷ x ∷ []) ⊨̃ P
 
     Good : S → Mγ → Ω♯⁺ ℓ
     Good x c = At (memS c) x
@@ -431,7 +431,7 @@ Selection happens at one input `x`{.Agda}, with the evidence `m`{.Agda} that `x`
 <!--/-->
 
 ```agda
-    e-holds : ⟨ (e ∷ x ∷ []) ⊨ P ⟩♯
+    e-holds : ⟨ (e ∷ x ∷ []) ⊨̃ P ⟩♯
     e-holds = c-good
 ```
 
@@ -485,7 +485,7 @@ Outside the submodule `Sel`{.Agda}, the selected element becomes a function of t
 <!--/-->
 
 ```agda
-  fn-holds : (x : S) (m : Mem x) → ⟨ (fn x m ∷ x ∷ []) ⊨ P ⟩♯
+  fn-holds : (x : S) (m : Mem x) → ⟨ (fn x m ∷ x ∷ []) ⊨̃ P ⟩♯
   fn-holds x m = Sel.e-holds x m
 ```
 
@@ -511,7 +511,7 @@ Outside the submodule `Sel`{.Agda}, the selected element becomes a function of t
 <!--/-->
 
 ```agda
-  fn-least : (x : S) (m : Mem x) (w' : S) → w' .fst ∈ᵗ Lset γ → ⟨ (w' ∷ x ∷ []) ⊨ P ⟩♯
+  fn-least : (x : S) (m : Mem x) (w' : S) → w' .fst ∈ᵗ Lset γ → ⟨ (w' ∷ x ∷ []) ⊨̃ P ⟩♯
            → pr (w' .fst) ((fn x m) .fst) ∈ᵗ Rγ .fst → ⊥₀
   fn-least x m w' hw' hp hr = Sel.minimal x m (w' .fst , hw') (toMem x w' hw' hp)
     (relL-rep γ hγ oγ (w' .fst , hw') (Sel.c x m) hr)
@@ -540,7 +540,7 @@ A graph has one value per input. The selected value is least, and by trichotomy 
 ```agda
   TWit : (w x : S) → Type (ℓ-suc ℓ)
   TWit w x =
-      ⟨ (w ∷ x ∷ []) ⊨ P ⟩♯
+      ⟨ (w ∷ x ∷ []) ⊨̃ P ⟩♯
     × w .fst ∈ᵗ Lset γ
 ```
 
@@ -553,7 +553,7 @@ The third condition is leastness. For every `w'`{.Agda} that belongs to the stag
 <!--/-->
 
 ```agda
-    × ((w' : S) → w' .fst ∈ᵗ Lset γ → ⟨ (w' ∷ x ∷ []) ⊨ P ⟩♯
+    × ((w' : S) → w' .fst ∈ᵗ Lset γ → ⟨ (w' ∷ x ∷ []) ⊨̃ P ⟩♯
         → pr (w' .fst) (w .fst) ∈ᵗ Rγ .fst → ⊥₀)
 ```
 
@@ -677,7 +677,7 @@ The specification `TWit`{.Agda} now has to be written as a formula with two free
 
 ```agda
       ren : (w' w x : S)
-          → ((w' ∷ w ∷ x ∷ []) ⊨ renameFo skip P) ≡ ((w' ∷ x ∷ []) ⊨ P)
+          → ((w' ∷ w ∷ x ∷ []) ⊨̃ renameFo skip P) ≡ ((w' ∷ x ∷ []) ⊨̃ P)
       ren w' w x = Ren.⊨-skip P w' w x []
 ```
 
@@ -703,7 +703,7 @@ The specification `TWit`{.Agda} now has to be written as a formula with two free
 <!--/-->
 
 ```agda
-    fo-out : (w x : S) → ⟨ (w ∷ x ∷ []) ⊨ fo ⟩♯ → TWit w x
+    fo-out : (w x : S) → ⟨ (w ∷ x ∷ []) ⊨̃ fo ⟩♯ → TWit w x
 ```
 
 <!--en-->
@@ -743,7 +743,7 @@ For the minimality component, fix `w'`{.Agda} in the stage and suppose that the 
 <!--/-->
 
 ```agda
-    fo-in : (w x : S) → TWit w x → ⟨ (w ∷ x ∷ []) ⊨ fo ⟩♯
+    fo-in : (w x : S) → TWit w x → ⟨ (w ∷ x ∷ []) ⊨̃ fo ⟩♯
 ```
 
 <!--en-->

@@ -30,7 +30,7 @@ module L.Coding.Descent {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf using ( ∣_∣♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair←; ⁅_⁆s )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Rank {ℓ} Ω♯r using ( rank; rank-mono; rank-ord )
@@ -41,24 +41,24 @@ open import V.Rank {ℓ} Ω♯r using ( rank; rank-mono; rank-ord )
 
 A recursion over codes processes, at each step, an immediate component of the code it is given, so it needs a measure that decreases strictly from the code to that component. Membership does not supply one. The Kuratowski pair is `pr a b = ⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda}: the component `b`{.Agda} belongs to the unordered pair `⁅ a , b ⁆`{.Agda}, and that pair belongs to `pr a b`{.Agda}, but the intermediate set `⁅ a , b ⁆`{.Agda} is not itself a code. An induction on membership therefore cannot carry a hypothesis about codes across it.
 
-Rank can. It increases strictly along membership, and its values are ordinals, whose membership is transitive, so a chain of membership steps collapses into a single comparison of ranks. The statements below take place in the cumulative hierarchy. Opening its structure `𝒮ᵥ`{.Agda} makes the carrier `S`{.Agda}, which is `V♯`{.Agda} itself, available, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value.
+Rank can. It increases strictly along membership, and its values are ordinals, whose membership is transitive, so a chain of membership steps collapses into a single comparison of ranks. The statements below take place in the cumulative hierarchy. Opening its structure `𝒮̃ᵥ`{.Agda} makes the carrier `S`{.Agda}, which is `V♯`{.Agda} itself, available, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value.
 <!--zh-->
 ## 用秩代替成员关系
 
 对码的递归在每一步处理所给码的一个直接分量，因此需要一个从码到该分量严格下降的度量。成员关系提供不了这样的度量。Kuratowski 有序对是 `pr a b = ⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda}：分量 `b`{.Agda} 属于无序对 `⁅ a , b ⁆`{.Agda}，而这个无序对属于 `pr a b`{.Agda}，但中间的集合 `⁅ a , b ⁆`{.Agda} 本身并不是码。所以对成员关系的归纳无法把关于码的假设带过这一步。
 
-秩可以。秩沿成员关系严格递增，它的取值是序数，而序数的成员关系是传递的，于是一串成员关系步骤可以合并为一次秩的比较。下面的陈述发生在累积层级中。打开它的结构 `𝒮ᵥ`{.Agda}，就得到载体 `S`{.Agda} (即 `V♯`{.Agda} 本身)，而 `x ∈ᵗ y`{.Agda} 是成员关系真值的底层类型。
+秩可以。秩沿成员关系严格递增，它的取值是序数，而序数的成员关系是传递的，于是一串成员关系步骤可以合并为一次秩的比较。下面的陈述发生在累积层级中。打开它的结构 `𝒮̃ᵥ`{.Agda}，就得到载体 `S`{.Agda} (即 `V♯`{.Agda} 本身)，而 `x ∈ᵗ y`{.Agda} 是成员关系真值的底层类型。
 <!--ja-->
 ## 帰属関係に代えて階数を用いる
 
 符号上の再帰は、各ステップで与えられた符号の直接の成分を処理するので、符号からその成分へ真に減少する尺度を必要とする。帰属関係はそれを与えない。Kuratowski 対は `pr a b = ⁅ ⁅ a ⁆s , ⁅ a , b ⁆ ⁆`{.Agda} であり、成分 `b`{.Agda} は非順序対 `⁅ a , b ⁆`{.Agda} に属し、この非順序対が `pr a b`{.Agda} に属するが、中間の集合 `⁅ a , b ⁆`{.Agda} 自身は符号ではない。したがって帰属関係についての帰納法は、符号に関する仮定をこの段を越えて運べない。
 
-階数ならそれができる。階数は帰属関係に沿って真に増大し、その値は順序数であって、順序数の帰属関係は推移的である。そのため、帰属関係の段の連鎖は階数の一回の比較にまとめられる。以下の主張は累積階層で述べる。その構造 `𝒮ᵥ`{.Agda} を開くと台 `S`{.Agda} (すなわち `V♯`{.Agda} 自身) が使えるようになり、`x ∈ᵗ y`{.Agda} は帰属関係の真理値の基礎型である。
+階数ならそれができる。階数は帰属関係に沿って真に増大し、その値は順序数であって、順序数の帰属関係は推移的である。そのため、帰属関係の段の連鎖は階数の一回の比較にまとめられる。以下の主張は累積階層で述べる。その構造 `𝒮̃ᵥ`{.Agda} を開くと台 `S`{.Agda} (すなわち `V♯`{.Agda} 自身) が使えるようになり、`x ∈ᵗ y`{.Agda} は帰属関係の真理値の基礎型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

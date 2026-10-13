@@ -33,11 +33,11 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; map♯; 
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
 open import V.Ordinal {ℓ} Ω♯r using ( #∈ω; ω-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; LsetS )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
@@ -95,8 +95,8 @@ We first fix the structure in which the formulas are interpreted and a few tools
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -113,11 +113,11 @@ open import Cubical.Foundations.Transport using ( constSubstCommSlice )
 ```
 
 <!--en-->
-The satisfaction relation `_⊨_`{.Agda} of the constructible structure is the one that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the class `isL`{.Agda} of constructible sets and shares with every later chapter. For an environment `γ`{.Agda} of elements of `S`{.Agda} and a formula `φ`{.Agda} with constants from `S`{.Agda}, `γ ⊨ φ`{.Agda} is a null proposition, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type. Every satisfaction below is of this form.
+The satisfaction relation `_⊨̃_`{.Agda} of the constructible structure is the one that `L.Constructible`{.Agda} obtains from the absoluteness machinery at the class `isL`{.Agda} of constructible sets and shares with every later chapter. For an environment `γ`{.Agda} of elements of `S`{.Agda} and a formula `φ`{.Agda} with constants from `S`{.Agda}, `γ ⊨̃ φ`{.Agda} is a null proposition, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its underlying type. Every satisfaction below is of this form.
 <!--zh-->
-可构造结构的满足关系 `_⊨_`{.Agda}，是 `L.Constructible`{.Agda} 在可构造集合的类 `isL`{.Agda} 处由绝对性设施得到、并为后续各章共用的那个关系。对 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 和常元取自 `S`{.Agda} 的公式 `φ`{.Agda}，`γ ⊨ φ`{.Agda} 是一个零化命题，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。下文的每条满足关系都是这种形式。
+可构造结构的满足关系 `_⊨̃_`{.Agda}，是 `L.Constructible`{.Agda} 在可构造集合的类 `isL`{.Agda} 处由绝对性设施得到、并为后续各章共用的那个关系。对 `S`{.Agda} 的元素所成的环境 `γ`{.Agda} 和常元取自 `S`{.Agda} 的公式 `φ`{.Agda}，`γ ⊨̃ φ`{.Agda} 是一个零化命题，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的底层类型。下文的每条满足关系都是这种形式。
 <!--ja-->
-構成可能な構造の充足関係 `_⊨_`{.Agda} は、`L.Constructible`{.Agda} が構成可能集合のクラス `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有するものである。`S`{.Agda} の要素の環境 `γ`{.Agda} と、定数を `S`{.Agda} から取る論理式 `φ`{.Agda} に対し、`γ ⊨ φ`{.Agda} は零化命題であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。以下の充足関係はすべてこの形をしている。
+構成可能な構造の充足関係 `_⊨̃_`{.Agda} は、`L.Constructible`{.Agda} が構成可能集合のクラス `isL`{.Agda} で絶対性の仕組みから作り、後の章と共有するものである。`S`{.Agda} の要素の環境 `γ`{.Agda} と、定数を `S`{.Agda} から取る論理式 `φ`{.Agda} に対し、`γ ⊨̃ φ`{.Agda} は零化命題であり、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} がその基礎型である。以下の充足関係はすべてこの形をしている。
 <!--/-->
 
 <!--en-->
@@ -303,7 +303,7 @@ A parameter vector enters a formula as the graph of an environment. The formula 
               → (lookup e γ) .fst ≡ env (λ i → ix (g i))
               → (lookup a γ) .fst ≡ # k
               → (lookup B γ) .fst ≡ A
-              → ⟨ γ ⊨ envOverAt e a B ⟩♯
+              → ⟨ γ ⊨̃ envOverAt e a B ⟩♯
 ```
 
 <!--en-->
@@ -349,7 +349,7 @@ For the reverse direction, let `h`{.Agda} prove that the set at the position `e`
 ```agda
   module _ {n : ℕ} (e a B : Fin n) (γ : Vec S n) (k : ℕ)
            (qa : (lookup a γ) .fst ≡ # k) (qB : (lookup B γ) .fst ≡ A)
-           (h : ⟨ γ ⊨ envOverAt e a B ⟩♯) where
+           (h : ⟨ γ ⊨̃ envOverAt e a B ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -975,7 +975,7 @@ The first condition says that the chosen environment is the parameter environmen
 <!--/-->
 
 ```agda
-        hcons : ⟨ (envAt t m ∷ z ∷ γ) ⊨ consAtL zero (suc zero) (sh2 e) ⟩♯
+        hcons : ⟨ (envAt t m ∷ z ∷ γ) ⊨̃ consAtL zero (suc zero) (sh2 e) ⟩♯
         hcons = consAtL-in Aʟ δp (NM.DA.ι m) (envAt t m ∷ z ∷ γ)
                   zero (suc zero) (sh2 e) qd' (sym qm) (envAt-fst t m)
 ```
@@ -990,7 +990,7 @@ The second condition fixes the domain of the extended environment. Its length is
 
 ```agda
         hdom : ⟨ (numAt (suc (arity t)) ∷ envAt t m ∷ z ∷ γ)
-                 ⊨ domAt (suc zero) zero ⟩♯
+                 ⊨̃ domAt (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -1031,7 +1031,7 @@ The fifth condition says that the chosen value is the value that the satisfactio
 
 ```agda
         hgraph : ⟨ (valAt t ∷ keyAt t ∷ numAt (suc (arity t)) ∷ envAt t m
-                    ∷ z ∷ γ) ⊨ satGraphAt (sh5 B) (suc zero) zero ⟩♯
+                    ∷ z ∷ γ) ⊨̃ satGraphAt (sh5 B) (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -1357,7 +1357,7 @@ Here the fibre comes from the carrier hypothesis. The equation `qB`{.Agda} ident
 <!--/-->
 
 ```agda
-    NameAt-fill : (t : Name) → Data t → ⟨ γ ⊨ NameAt B C C₀ s a e d ⟩♯
+    NameAt-fill : (t : Name) → Data t → ⟨ γ ⊨̃ NameAt B C C₀ s a e d ⟩♯
 ```
 
 <!--en-->
@@ -1384,7 +1384,7 @@ The first conjunct is obtained from the formula carried by `t`{.Agda}. The formu
 <!--/-->
 
 ```agda
-      hf : ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+      hf : ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
       hf = codeFree-in C₀ s a γ (arity t) q₀ qa (formula t) qs
 ```
 
@@ -1410,7 +1410,7 @@ For the environment conjunct, the parameters of `t`{.Agda} form the family `λ i
 <!--/-->
 
 ```agda
-      he : ⟨ γ ⊨ envOverAt e a B ⟩♯
+      he : ⟨ γ ⊨̃ envOverAt e a B ⟩♯
       he = paramSeq-in e a B γ (arity t) (λ i → lookup i (params t)) qe qa
              (cong (λ p → p .fst) qB)
 ```
@@ -1453,7 +1453,7 @@ Conversely, carrier membership together with `DenoteOf`{.Agda} gives membership 
 <!--/-->
 
 ```agda
-    NameAt-read : ⟨ γ ⊨ NameAt B C C₀ s a e d ⟩♯ → ∥ Σ[ t ∶ Name ] Data t ∥♯[ ℓ ]
+    NameAt-read : ⟨ γ ⊨̃ NameAt B C C₀ s a e d ⟩♯ → ∥ Σ[ t ∶ Name ] Data t ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -1843,7 +1843,7 @@ With the three equations fixed, the private module `N`{.Agda} supplies the fill 
 
 ```agda
       LeastAt-fill : (t : Name) → Least t
-                   → ⟨ γ ⊨ LeastNameAt R P B C C₀ s a e d ⟩♯
+                   → ⟨ γ ⊨̃ LeastNameAt R P B C C₀ s a e d ⟩♯
 ```
 
 <!--en-->
@@ -1869,7 +1869,7 @@ After the three data of the competitor are added, the environment is `e' ∷ a' 
 
 ```agda
         univ : (s' a' e' : S)
-             → ⟨ (e' ∷ a' ∷ s' ∷ γ) ⊨ NameAt (sh3 B) (sh3 C) (sh3 C₀)
+             → ⟨ (e' ∷ a' ∷ s' ∷ γ) ⊨̃ NameAt (sh3 B) (sh3 C) (sh3 C₀)
                    (suc (suc zero)) (suc zero) zero (sh3 d) ⟩♯
 ```
 
@@ -1882,7 +1882,7 @@ The second premise is satisfaction of `≺At`{.Agda} from the competitor to the 
 <!--/-->
 
 ```agda
-             → ⟨ (e' ∷ a' ∷ s' ∷ γ) ⊨ ≺At (sh3 R) (sh3 P)
+             → ⟨ (e' ∷ a' ∷ s' ∷ γ) ⊨̃ ≺At (sh3 R) (sh3 P)
                    (suc (suc zero)) (suc zero) zero (sh3 s) (sh3 a) (sh3 e) ⟩♯
              → Lift {j = ℓ-suc ℓ} ⊥₀
 ```
@@ -1954,7 +1954,7 @@ The call `K.order-out`{.Agda} supplies this comparison. It uses the relation equ
 <!--/-->
 
 ```agda
-      LeastAt-read : ⟨ γ ⊨ LeastNameAt R P B C C₀ s a e d ⟩♯
+      LeastAt-read : ⟨ γ ⊨̃ LeastNameAt R P B C C₀ s a e d ⟩♯
                    → ∥ Σ[ t ∶ Name ] Least t ∥♯[ ℓ ]
 ```
 
@@ -2091,7 +2091,7 @@ The remaining three equations have the same roles as in `Min`{.Agda}: `qB`{.Agda
 
 ```agda
       StepAt-fill : (t₁ t₂ : Name) → LeastOf x t₁ → LeastOf y t₂ → t₁ ≺ₙ t₂
-                  → ⟨ γ ⊨ StepAt R P B C C₀ x y ⟩♯
+                  → ⟨ γ ⊨̃ StepAt R P B C C₀ x y ⟩♯
 ```
 
 <!--en-->
@@ -2207,7 +2207,7 @@ The comparison condition uses only the three ordering keys of each name. Its equ
 <!--/-->
 
 ```agda
-      StepAt-read : ⟨ γ ⊨ StepAt R P B C C₀ x y ⟩♯
+      StepAt-read : ⟨ γ ⊨̃ StepAt R P B C C₀ x y ⟩♯
                   → ∥ Σ[ t₁ ∶ Name ] Σ[ t₂ ∶ Name ]
                       (LeastOf x t₁ × (LeastOf y t₂ × (t₁ ≺ₙ t₂))) ∥♯[ ℓ ]
 ```

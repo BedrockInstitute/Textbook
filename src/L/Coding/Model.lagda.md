@@ -36,10 +36,10 @@ open import FOL.Syntax
         ; ∀̇_; ∀̇∈; ∃̇_; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Coding
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair-singleton )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_; ⟦_⟧ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_; ⟦_⟧̃ )
 open import L.Absoluteness {ℓ} Ω♯r using ( liftFo; transferFo )
 open import L.Coding.PairFormulas {ℓ} Ω♯r
   using ( prAt; Δ₀-prAt; prAt-adequate; ∈pair-introL; ∈pair-introR )
@@ -52,33 +52,33 @@ open import L.Axioms.Numerals {ℓ} Ω♯r
 
 An element of the constructible universe is not a bare set. It is a set of the hierarchy together with a certificate that it is constructible. A formula evaluated in the universe therefore has quantifiers that range over such pairs, while the facts we want, such as the membership of a Kuratowski pair in a graph, are facts about the underlying sets. An environment for the inner language is a vector of elements of the carrier `S`{.Agda}, and an ambient fact is stated about the first projections of its entries. Every adequacy theorem of this chapter identifies a satisfaction at an environment `γ`{.Agda} of elements of `S`{.Agda} with such a fact about the projected entries.
 
-The chapter builds this dictionary in two parts. The first part reads formulas of the model outward: pairs, graphs, single-valuedness, domains and environments. The second part builds things inside the model whose projections are the ambient sets: pairs and codes. Truth values are null propositions in `Ω♯⁺ ℓ`{.Agda}. Opening the structure `𝒮ʟ`{.Agda} makes the carrier `S`{.Agda} available, `x ∈ᵗ y`{.Agda} is the underlying type of the membership of the hierarchy, and the module `Connectives`{.Agda} provides the sheaf existential `∃̃[ y ∶ S ] P y`{.Agda} that some adequacy statements need.
+The chapter builds this dictionary in two parts. The first part reads formulas of the model outward: pairs, graphs, single-valuedness, domains and environments. The second part builds things inside the model whose projections are the ambient sets: pairs and codes. Truth values are null propositions in `Ω♯⁺ ℓ`{.Agda}. Opening the structure `𝒮̃ʟ`{.Agda} makes the carrier `S`{.Agda} available, `x ∈ᵗ y`{.Agda} is the underlying type of the membership of the hierarchy, and the module `Connectives`{.Agda} provides the sheaf existential `∃̃[ y ∶ S ] P y`{.Agda} that some adequacy statements need.
 <!--zh-->
 ## 元素及其[底层]{.gloss}集合
 
 可构造宇宙的元素不是裸的集合，而是[层级]{.term-ref #hierarchy}中的一个集合连同它可构造的证书。因此在这个宇宙中求值的公式，其量词取遍这样的对，而我们真正需要的事实，例如一个 Kuratowski 有序对属于某个图，是关于[底层]{.gloss}集合的事实。内层语言的环境是载体 `S`{.Agda} 的元素组成的向量，外围的事实则是关于这些元素的第一投影来陈述的。本章的每条充分性定理，都把 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 处的满足关系，等同于关于投影后各元素的这样一个事实。
 
-本章分两部分构造这部词典。第一部分把模型中的公式向外读出：对、图、单值性、定义域和环境。第二部分在模型内部构造出这样的东西，它们的投影就是外围的集合：对与码。真值是 `Ω♯⁺ ℓ`{.Agda} 中的零化命题。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型，模块 `Connectives`{.Agda} 提供某些充分性陈述所需的层化存在量化 `∃̃[ y ∶ S ] P y`{.Agda}。
+本章分两部分构造这部词典。第一部分把模型中的公式向外读出：对、图、单值性、定义域和环境。第二部分在模型内部构造出这样的东西，它们的投影就是外围的集合：对与码。真值是 `Ω♯⁺ ℓ`{.Agda} 中的零化命题。打开结构 `𝒮̃ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型，模块 `Connectives`{.Agda} 提供某些充分性陈述所需的层化存在量化 `∃̃[ y ∶ S ] P y`{.Agda}。
 <!--ja-->
 ## 要素とその基礎となる集合
 
 構成可能宇宙の要素は裸の集合ではなく、階層の集合とそれが構成可能であることの証明書の対である。そのため、この宇宙で評価される論理式の量化子はこのような対を走る。ところが、実際に必要な事実、たとえば Kuratowski 順序対がグラフに属するという事実は、基礎となる集合についての事実である。内側の言語の環境は台 `S`{.Agda} の要素のベクトルであり、外側の事実はその項目の第一射影について述べられる。本章の妥当性定理はどれも、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での充足を、射影された項目についてのそのような事実と同一視する。
 
-本章はこの辞書を二つの部分で作る。前半はモデルの論理式を外側へ読む。対、グラフ、一価性、定義域、環境である。後半はモデルの内部に、射影が外側の集合になるものを作る。対と符号である。真理値は `Ω♯⁺ ℓ`{.Agda} の零化命題である。構造 `𝒮ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型であり、モジュール `Connectives`{.Agda} は一部の妥当性の主張が必要とする層化存在量化 `∃̃[ y ∶ S ] P y`{.Agda} を与える。
+本章はこの辞書を二つの部分で作る。前半はモデルの論理式を外側へ読む。対、グラフ、一価性、定義域、環境である。後半はモデルの内部に、射影が外側の集合になるものを作る。対と符号である。真理値は `Ω♯⁺ ℓ`{.Agda} の零化命題である。構造 `𝒮̃ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型であり、モジュール `Connectives`{.Agda} は一部の妥当性の主張が必要とする層化存在量化 `∃̃[ y ∶ S ] P y`{.Agda} を与える。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-Satisfaction in the constructible universe comes from the absoluteness machinery, instantiated once in `L.Constructible`{.Agda} at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}, and shared by every later chapter. We write `γ ⊨ φ`{.Agda} for the truth value of the formula `φ`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}, and `⟦ t ⟧ γ`{.Agda} for the element of `S`{.Agda} that the term `t`{.Agda} denotes. Transitivity is also what makes a member of a constructible set constructible, which will supply witnesses inside the model.
+Satisfaction in the constructible universe comes from the absoluteness machinery, instantiated once in `L.Constructible`{.Agda} at the hierarchy `𝒮̃ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}, and shared by every later chapter. We write `γ ⊨̃ φ`{.Agda} for the truth value of the formula `φ`{.Agda} in an environment `γ`{.Agda} of elements of `S`{.Agda}, and `⟦ t ⟧̃ γ`{.Agda} for the element of `S`{.Agda} that the term `t`{.Agda} denotes. Transitivity is also what makes a member of a constructible set constructible, which will supply witnesses inside the model.
 <!--zh-->
-可构造宇宙中的满足关系来自绝对性的一般设施，它在 `L.Constructible`{.Agda} 中于[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上实例化一次，并为后续各章共用。我们用 `γ ⊨ φ`{.Agda} 表示公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，用 `⟦ t ⟧ γ`{.Agda} 表示项 `t`{.Agda} 所指的 `S`{.Agda} 的元素。传递性也使可构造集合的成员仍是可构造的，这将在模型内部提供见证。
+可构造宇宙中的满足关系来自绝对性的一般设施，它在 `L.Constructible`{.Agda} 中于[层级]{.term-ref #hierarchy} `𝒮̃ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上实例化一次，并为后续各章共用。我们用 `γ ⊨̃ φ`{.Agda} 表示公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，用 `⟦ t ⟧̃ γ`{.Agda} 表示项 `t`{.Agda} 所指的 `S`{.Agda} 的元素。传递性也使可构造集合的成员仍是可构造的，这将在模型内部提供见证。
 <!--ja-->
-構成可能宇宙での充足関係は絶対性の一般的な仕組みから得られる。それは `L.Constructible`{.Agda} で階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} によって一度だけ具体化され、後の章が共有する。`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値を `γ ⊨ φ`{.Agda} と書き、項 `t`{.Agda} が指す `S`{.Agda} の要素を `⟦ t ⟧ γ`{.Agda} と書く。推移性は、構成可能集合の成員が構成可能であることも保証し、これがモデルの内部で証人を与える。
+構成可能宇宙での充足関係は絶対性の一般的な仕組みから得られる。それは `L.Constructible`{.Agda} で階層 `𝒮̃ᵥ`{.Agda}、クラス `isL`{.Agda} とその推移性 `isL-trans`{.Agda} によって一度だけ具体化され、後の章が共有する。`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値を `γ ⊨̃ φ`{.Agda} と書き、項 `t`{.Agda} が指す `S`{.Agda} の要素を `⟦ t ⟧̃ γ`{.Agda} と書く。推移性は、構成可能集合の成員が構成可能であることも保証し、これがモデルの内部で証人を与える。
 <!--/-->
 
 <!--en-->
@@ -167,7 +167,7 @@ prAtL q u v = liftFo (prAt q u v) _
 
 ```agda
 prAtL-adequate : ∀ {n} (q u v : Fin n) (γ : Vec S n)
-  → (γ ⊨ prAtL q u v)
+  → (γ ⊨̃ prAtL q u v)
   ≡ PairIs ((lookup q γ) .fst) (pr ((lookup u γ) .fst) ((lookup v γ) .fst))
 ```
 
@@ -230,17 +230,17 @@ private
 ```
 
 <!--en-->
-**Lemma** (`appTerm-adequate`{.Agda}) Satisfaction of `appTerm F x y`{.Agda} equals the membership of the Kuratowski pair of the projected entries at `x`{.Agda} and `y`{.Agda} in the underlying set of `⟦ F ⟧ γ`{.Agda}.
+**Lemma** (`appTerm-adequate`{.Agda}) Satisfaction of `appTerm F x y`{.Agda} equals the membership of the Kuratowski pair of the projected entries at `x`{.Agda} and `y`{.Agda} in the underlying set of `⟦ F ⟧̃ γ`{.Agda}.
 <!--zh-->
-**引理** (`appTerm-adequate`{.Agda}) `appTerm F x y`{.Agda} 的满足关系，等于 `x`{.Agda}、`y`{.Agda} 处元素的投影所成 Kuratowski 有序对属于 `⟦ F ⟧ γ`{.Agda} 的[底层]{.gloss}集合。
+**引理** (`appTerm-adequate`{.Agda}) `appTerm F x y`{.Agda} 的满足关系，等于 `x`{.Agda}、`y`{.Agda} 处元素的投影所成 Kuratowski 有序对属于 `⟦ F ⟧̃ γ`{.Agda} 的[底层]{.gloss}集合。
 <!--ja-->
-**補題** (`appTerm-adequate`{.Agda}) `appTerm F x y`{.Agda} の充足は、`x`{.Agda}、`y`{.Agda} の要素の射影の Kuratowski 順序対が `⟦ F ⟧ γ`{.Agda} の基礎となる集合に属することに等しい。
+**補題** (`appTerm-adequate`{.Agda}) `appTerm F x y`{.Agda} の充足は、`x`{.Agda}、`y`{.Agda} の要素の射影の Kuratowski 順序対が `⟦ F ⟧̃ γ`{.Agda} の基礎となる集合に属することに等しい。
 <!--/-->
 
 ```agda
   appTerm-adequate : ∀ {n} (F : Term S n) (x y : Fin n) (γ : Vec S n)
-    → (γ ⊨ appTerm F x y)
-    ≡ (pr ((lookup x γ) .fst) ((lookup y γ) .fst) ∈ (⟦ F ⟧ γ) .fst)
+    → (γ ⊨̃ appTerm F x y)
+    ≡ (pr ((lookup x γ) .fst) ((lookup y γ) .fst) ∈ (⟦ F ⟧̃ γ) .fst)
 ```
 
 <!--en-->
@@ -281,7 +281,7 @@ The element `G`{.Agda} of `S`{.Agda} is the graph that `F`{.Agda} denotes, a set
 
 ```agda
     G : S
-    G = ⟦ F ⟧ γ
+    G = ⟦ F ⟧̃ γ
 ```
 
 <!--en-->
@@ -293,7 +293,7 @@ The helper `read`{.Agda} unpacks one witness. For an element `z`{.Agda} of the m
 <!--/-->
 
 ```agda
-    read : (z : S) → ⟨ (z ∷ γ) ⊨ prAtL zero (suc x) (suc y) ⟩♯ → z .fst ≡ pr a b
+    read : (z : S) → ⟨ (z ∷ γ) ⊨̃ prAtL zero (suc x) (suc y) ⟩♯ → z .fst ≡ pr a b
     read z h = subst ⟨_⟩♯ (prAtL-adequate zero (suc x) (suc y) (z ∷ γ)) h
 ```
 
@@ -306,7 +306,7 @@ The forward direction receives a sheaf existential. Its goal is a membership, wh
 <!--/-->
 
 ```agda
-    fwd : ⟨ γ ⊨ appTerm F x y ⟩♯ → pr a b ∈ᵗ G .fst
+    fwd : ⟨ γ ⊨̃ appTerm F x y ⟩♯ → pr a b ∈ᵗ G .fst
     fwd = recΩ (pr a b ∈ G .fst)
       (λ t → subst (_∈ᵗ G .fst) (read (t .fst) (t .snd .snd)) (t .snd .fst))
 ```
@@ -333,7 +333,7 @@ With the element `zS h`{.Agda} in hand, the membership is `h`{.Agda} itself. The
 <!--/-->
 
 ```agda
-    bwd : pr a b ∈ᵗ G .fst → ⟨ γ ⊨ appTerm F x y ⟩♯
+    bwd : pr a b ∈ᵗ G .fst → ⟨ γ ⊨̃ appTerm F x y ⟩♯
     bwd h = ∣ zS h , (h , subst ⟨_⟩♯
         (sym (prAtL-adequate zero (suc x) (suc y) (zS h ∷ γ))) refl) ∣♯
 ```
@@ -361,7 +361,7 @@ appAt f = appTerm (var f)
 
 ```agda
 appAt-adequate : ∀ {n} (f x y : Fin n) (γ : Vec S n)
-  → (γ ⊨ appAt f x y)
+  → (γ ⊨̃ appAt f x y)
   ≡ (pr ((lookup x γ) .fst) ((lookup y γ) .fst) ∈ (lookup f γ) .fst)
 ```
 
@@ -400,7 +400,7 @@ appC F = appTerm (con F)
 
 ```agda
 appC-adequate : ∀ {n} (F : S) (x y : Fin n) (γ : Vec S n)
-  → (γ ⊨ appC F x y)
+  → (γ ⊨̃ appC F x y)
   ≡ (pr ((lookup x γ) .fst) ((lookup y γ) .fst) ∈ F .fst)
 ```
 
@@ -484,7 +484,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 ```agda
   private
     at : (x y y' : S)
-       → ((y' ∷ y ∷ x ∷ γ) ⊨ appAt (suc (suc (suc f))) (suc (suc zero)) (suc zero))
+       → ((y' ∷ y ∷ x ∷ γ) ⊨̃ appAt (suc (suc (suc f))) (suc (suc zero)) (suc zero))
        ≡ (pr (x .fst) (y .fst) ∈ (lookup f γ) .fst)
 ```
 
@@ -511,7 +511,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 
 ```agda
     at' : (x y y' : S)
-        → ((y' ∷ y ∷ x ∷ γ) ⊨ appAt (suc (suc (suc f))) (suc (suc zero)) zero)
+        → ((y' ∷ y ∷ x ∷ γ) ⊨̃ appAt (suc (suc (suc f))) (suc (suc zero)) zero)
         ≡ (pr (x .fst) (y' .fst) ∈ (lookup f γ) .fst)
     at' x y y' = appAt-adequate (suc (suc (suc f))) (suc (suc zero)) zero
                    (y' ∷ y ∷ x ∷ γ)
@@ -526,7 +526,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  svAt-out : ⟨ γ ⊨ svAt f ⟩♯
+  svAt-out : ⟨ γ ⊨̃ svAt f ⟩♯
            → (x y y' : S) → Holds (lookup f γ) x y → Holds (lookup f γ) x y' → y .fst ≡ y' .fst
 ```
 
@@ -553,7 +553,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 
 ```agda
   svAt-in : ((x y y' : S) → Holds (lookup f γ) x y → Holds (lookup f γ) x y' → y .fst ≡ y' .fst)
-          → ⟨ γ ⊨ svAt f ⟩♯
+          → ⟨ γ ⊨̃ svAt f ⟩♯
 ```
 
 <!--en-->
@@ -607,7 +607,7 @@ inDomAt f x = ∃̇ (appAt (suc f) (suc x) zero)
 
 ```agda
 inDomAt-adequate : ∀ {n} (f x : Fin n) (γ : Vec S n)
-  → (γ ⊨ inDomAt f x)
+  → (γ ⊨̃ inDomAt f x)
   ≡ (∃̃[ y ∶ S ] (pr ((lookup x γ) .fst) (y .fst) ∈ (lookup f γ) .fst))
 ```
 
@@ -666,7 +666,7 @@ module _ {n : ℕ} (f d : Fin n) (γ : Vec S n) where
 ```agda
   private
     step : (x : S)
-         → ((x ∷ γ) ⊨ inDomAt (suc f) zero)
+         → ((x ∷ γ) ⊨̃ inDomAt (suc f) zero)
          ≡ (∃̃[ y ∶ S ] (pr (x .fst) (y .fst) ∈ (lookup f γ) .fst))
     step x = inDomAt-adequate (suc f) zero (x ∷ γ)
 ```
@@ -680,7 +680,7 @@ module _ {n : ℕ} (f d : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  domAt-out : ⟨ γ ⊨ domAt f d ⟩♯ → (x y : S)
+  domAt-out : ⟨ γ ⊨̃ domAt f d ⟩♯ → (x y : S)
             → pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst
             → x .fst ∈ᵗ (lookup d γ) .fst
 ```
@@ -706,7 +706,7 @@ module _ {n : ℕ} (f d : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  domAt-in : ⟨ γ ⊨ domAt f d ⟩♯ → (x : S) → x .fst ∈ᵗ (lookup d γ) .fst
+  domAt-in : ⟨ γ ⊨̃ domAt f d ⟩♯ → (x : S) → x .fst ∈ᵗ (lookup d γ) .fst
            → ∥ (Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst)) ∥♯[ ℓ ]
 ```
 
@@ -747,7 +747,7 @@ one from the merely existing entry of `x`{.Agda} to membership in `d`{.Agda}, an
 ```agda
                  × (x .fst ∈ᵗ (lookup d γ) .fst
                     → ∥ (Σ[ y ∶ S ] (pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst)) ∥♯[ ℓ ]))
-              → ⟨ γ ⊨ domAt f d ⟩♯
+              → ⟨ γ ⊨̃ domAt f d ⟩♯
 ```
 
 <!--en-->
@@ -872,15 +872,15 @@ numeralL-inj {j} {k} e =
 ```
 
 <!--en-->
-**Construction** (`LCode`{.Agda}) The generic coding of syntax asks for an injective pairing and an injective numeral map on the carrier. With `prʟ`{.Agda} and `numeralL`{.Agda} instantiated at `𝒮ʟ`{.Agda} it codes terms and formulas into `S`{.Agda}. A code is an element of the model by construction, and distinct syntax has distinct codes.
+**Construction** (`LCode`{.Agda}) The generic coding of syntax asks for an injective pairing and an injective numeral map on the carrier. With `prʟ`{.Agda} and `numeralL`{.Agda} instantiated at `𝒮̃ʟ`{.Agda} it codes terms and formulas into `S`{.Agda}. A code is an element of the model by construction, and distinct syntax has distinct codes.
 <!--zh-->
-**构造** (`LCode`{.Agda}) 语法的通用编码要求载体上有单射的配对和单射的数码映射。把 `prʟ`{.Agda} 与 `numeralL`{.Agda} 实例化在 `𝒮ʟ`{.Agda} 上，它就把词项和公式编码到 `S`{.Agda} 中。码按构造是模型的元素，不同的语法有不同的码。
+**构造** (`LCode`{.Agda}) 语法的通用编码要求载体上有单射的配对和单射的数码映射。把 `prʟ`{.Agda} 与 `numeralL`{.Agda} 实例化在 `𝒮̃ʟ`{.Agda} 上，它就把词项和公式编码到 `S`{.Agda} 中。码按构造是模型的元素，不同的语法有不同的码。
 <!--ja-->
-**構成** (`LCode`{.Agda}) 構文の一般的な符号化は、台の上の単射な対の操作と単射な数項の写像を要求する。`prʟ`{.Agda} と `numeralL`{.Agda} を `𝒮ʟ`{.Agda} で具体化すると、項と論理式が `S`{.Agda} に符号化される。符号は構成によりモデルの要素であり、異なる構文は異なる符号をもつ。
+**構成** (`LCode`{.Agda}) 構文の一般的な符号化は、台の上の単射な対の操作と単射な数項の写像を要求する。`prʟ`{.Agda} と `numeralL`{.Agda} を `𝒮̃ʟ`{.Agda} で具体化すると、項と論理式が `S`{.Agda} に符号化される。符号は構成によりモデルの要素であり、異なる構文は異なる符号をもつ。
 <!--/-->
 
 ```agda
-module LCode = FOL.Coding {ℓ} 𝒮ʟ prʟ prʟ-inj numeralL numeralL-inj
+module LCode = FOL.Coding {ℓ} 𝒮̃ʟ prʟ prʟ-inj numeralL numeralL-inj
 ```
 
 <!--en-->
@@ -1050,7 +1050,7 @@ valuesInAt f B = ∀̇ (∀̇ ( appAt (suc (suc f)) (suc zero) zero
 
 ```agda
 valuesInAt-out : ∀ {n} (f B : Fin n) (γ : Vec S n)
-               → ⟨ γ ⊨ valuesInAt f B ⟩♯ → (x y : S)
+               → ⟨ γ ⊨̃ valuesInAt f B ⟩♯ → (x y : S)
                → pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst
                → y .fst ∈ᵗ (lookup B γ) .fst
 ```
@@ -1092,7 +1092,7 @@ pairsInAt e d B =
 <!--/-->
 
 ```agda
-pairsIn-out : ∀ {n} (e d B : Fin n) (γ : Vec S n) → ⟨ γ ⊨ pairsInAt e d B ⟩♯
+pairsIn-out : ∀ {n} (e d B : Fin n) (γ : Vec S n) → ⟨ γ ⊨̃ pairsInAt e d B ⟩♯
             → (s : S) → s .fst ∈ᵗ (lookup e γ) .fst
 ```
 
@@ -1175,7 +1175,7 @@ with their memberships and the equation. Then `pairsInAt e d B`{.Agda} is satisf
                     ((u .fst ∈ᵗ (lookup d γ) .fst)
                      × ((v .fst ∈ᵗ (lookup B γ) .fst)
                         × (s .fst ≡ pr (u .fst) (v .fst)))))) ∥♯[ ℓ ])
-           → ⟨ γ ⊨ pairsInAt e d B ⟩♯
+           → ⟨ γ ⊨̃ pairsInAt e d B ⟩♯
 ```
 
 <!--en-->
@@ -1241,7 +1241,7 @@ An anonymous module fixes the length, the three positions, an environment `γ`{.
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {n : ℕ} (e d B : Fin n) (γ : Vec S n) (h : ⟨ γ ⊨ envOverAt e d B ⟩♯) where
+module _ {n : ℕ} (e d B : Fin n) (γ : Vec S n) (h : ⟨ γ ⊨̃ envOverAt e d B ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -1276,9 +1276,9 @@ Each is a component of the nested pair that satisfaction of a fourfold conjuncti
 <!--/-->
 
 ```agda
-  envOver-sv     : ⟨ γ ⊨ svAt e ⟩♯
+  envOver-sv     : ⟨ γ ⊨̃ svAt e ⟩♯
   envOver-sv     = h .fst
-  envOver-dom    : ⟨ γ ⊨ domAt e d ⟩♯
+  envOver-dom    : ⟨ γ ⊨̃ domAt e d ⟩♯
   envOver-dom    = h .snd .fst
 ```
 
@@ -1291,9 +1291,9 @@ The value and pairs conditions are the remaining two components.
 <!--/-->
 
 ```agda
-  envOver-values : ⟨ γ ⊨ valuesInAt e B ⟩♯
+  envOver-values : ⟨ γ ⊨̃ valuesInAt e B ⟩♯
   envOver-values = h .snd .snd .fst
-  envOver-pairs  : ⟨ γ ⊨ pairsInAt e d B ⟩♯
+  envOver-pairs  : ⟨ γ ⊨̃ pairsInAt e d B ⟩♯
   envOver-pairs  = h .snd .snd .snd
 ```
 
@@ -1312,7 +1312,7 @@ The value and pairs conditions are the remaining two components.
 valuesInAt-in : ∀ {n} (f B : Fin n) (γ : Vec S n)
               → ((x y : S) → pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst
                  → y .fst ∈ᵗ (lookup B γ) .fst)
-              → ⟨ γ ⊨ valuesInAt f B ⟩♯
+              → ⟨ γ ⊨̃ valuesInAt f B ⟩♯
 ```
 
 <!--en-->
@@ -1359,7 +1359,7 @@ Suppose that the underlying sets of the graph, the domain and the range agree be
                     → (lookup e γ) .fst ≡ (lookup e' γ') .fst
                     → (lookup d γ) .fst ≡ (lookup d' γ') .fst
                     → (lookup B γ) .fst ≡ (lookup B' γ') .fst
-                    → ⟨ γ ⊨ envOverAt e d B ⟩♯ → ⟨ γ' ⊨ envOverAt e' d' B' ⟩♯
+                    → ⟨ γ ⊨̃ envOverAt e d B ⟩♯ → ⟨ γ' ⊨̃ envOverAt e' d' B' ⟩♯
 ```
 
 <!--en-->

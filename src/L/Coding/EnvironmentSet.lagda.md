@@ -33,13 +33,13 @@ open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; #-inj′; #mono; pr-inj )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; boundingOrd; ∈#-elim )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; Lset; Lset-mono; _⊨_ )
+  using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; Lset; Lset-mono; _⊨̃_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
@@ -87,17 +87,17 @@ The carrier `S`{.Agda} and the membership `_∈ˢ_`{.Agda} of the constructible 
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-The relation `_⊨_`{.Agda} is satisfaction in the constructible universe, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
+The relation `_⊨̃_`{.Agda} is satisfaction in the constructible universe, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-关系 `_⊨_`{.Agda} 是可构造宇宙中的满足关系，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
+关系 `_⊨̃_`{.Agda} 是可构造宇宙中的满足关系，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-関係 `_⊨_`{.Agda} は構成可能宇宙での充足関係で、`L.Constructible`{.Agda} から取り込む共有の関係である。
+関係 `_⊨̃_`{.Agda} は構成可能宇宙での充足関係で、`L.Constructible`{.Agda} から取り込む共有の関係である。
 <!--/-->
 
 <!--en-->
@@ -412,7 +412,7 @@ We now write the description that selects the environment graphs. The numeral `k
 
 ```agda
     envSet-mem : (n : ℕ) (x : S)
-               → (x ∈ˢ envSet n) ≡ ((x ∈ˢ amb n) ∧̃ ((x ∷ []) ⊨ envFo n))
+               → (x ∈ˢ envSet n) ≡ ((x ∈ˢ amb n) ∧̃ ((x ∷ []) ⊨̃ envFo n))
     envSet-mem n = hasSeparationL (amb n) (envFo n) .fst .snd
 ```
 
@@ -520,7 +520,7 @@ Let `g`{.Agda} be an environment of length `n`{.Agda} over `B`{.Agda}. By `envSe
 <!--/-->
 
 ```agda
-    envOver : ⟨ δ ⊨ envOverAt E (suc zero) zero ⟩♯
+    envOver : ⟨ δ ⊨̃ envOverAt E (suc zero) zero ⟩♯
     envOver = sv , (dom , (vals , pairs))
       where
 ```
@@ -534,7 +534,7 @@ Single-valuedness: suppose the pairs `(x , y)`{.Agda} and `(x , y')`{.Agda} both
 <!--/-->
 
 ```agda
-      sv : ⟨ δ ⊨ svAt E ⟩♯
+      sv : ⟨ δ ⊨̃ svAt E ⟩♯
       sv = svAt-in E δ (λ x y y' p q →
         recΩ (PathΩ (y .fst) (y' .fst))
           (λ ti → recΩ (PathΩ (y .fst) (y' .fst))
@@ -577,7 +577,7 @@ The domain: an element `x`{.Agda} is the first component of some pair in the gra
 <!--/-->
 
 ```agda
-      dom : ⟨ δ ⊨ domAt E (suc zero) ⟩♯
+      dom : ⟨ δ ⊨̃ domAt E (suc zero) ⟩♯
       dom x = fwd , bwd
         where
 ```
@@ -591,7 +591,7 @@ In the forward direction, the satisfaction of `inDomAt`{.Agda} says, through `in
 <!--/-->
 
 ```agda
-        fwd : ⟨ (x ∷ δ) ⊨ inDomAt (suc E) zero ⟩♯ → x .fst ∈ᵗ (# n)
+        fwd : ⟨ (x ∷ δ) ⊨̃ inDomAt (suc E) zero ⟩♯ → x .fst ∈ᵗ (# n)
         fwd hd = recΩ (x .fst ∈ (# n))
           (λ ty → recΩ (x .fst ∈ (# n))
 ```
@@ -631,7 +631,7 @@ In the backward direction an element of `# n`{.Agda} is the numeral of some numb
 <!--/-->
 
 ```agda
-        bwd : x .fst ∈ᵗ (# n) → ⟨ (x ∷ δ) ⊨ inDomAt (suc E) zero ⟩♯
+        bwd : x .fst ∈ᵗ (# n) → ⟨ (x ∷ δ) ⊨̃ inDomAt (suc E) zero ⟩♯
         bwd hx = subst ⟨_⟩♯ (sym (inDomAt-adequate (suc E) zero (x ∷ δ)))
           (map♯
             (λ t →
@@ -674,7 +674,7 @@ The values: whenever a pair `(x , y)`{.Agda} belongs to the graph, the value `y`
 <!--/-->
 
 ```agda
-      vals : ⟨ δ ⊨ valuesInAt E zero ⟩♯
+      vals : ⟨ δ ⊨̃ valuesInAt E zero ⟩♯
 ```
 
 <!--en-->
@@ -702,7 +702,7 @@ The pairs: every member of the graph is a pair of a numeral below `n`{.Agda} wit
 <!--/-->
 
 ```agda
-      pairs : ⟨ δ ⊨ pairsInAt E (suc zero) zero ⟩♯
+      pairs : ⟨ δ ⊨̃ pairsInAt E (suc zero) zero ⟩♯
       pairs = pairsIn-in E (suc zero) zero δ
         (λ s s∈ → map♯
 ```
@@ -743,7 +743,7 @@ The position of `s`{.Agda} comes from `out`{.Agda}.
 <!--/-->
 
 ```agda
-    envSetIn : ⟨ (envS g ∷ []) ⊨ envFo n ⟩♯
+    envSetIn : ⟨ (envS g ∷ []) ⊨̃ envFo n ⟩♯
     envSetIn = ∣ nn n , ∣ B , (refl , (refl , envOver)) ∣♯ ∣♯
 ```
 
@@ -769,7 +769,7 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 ```agda
   module Recover (n : ℕ) {k : ℕ} (γ : Vec S k) (Ei di bi : Fin k)
     (qd : (lookup di γ) .fst ≡ # n) (qb : (lookup bi γ) .fst ≡ B .fst)
-    (h : ⟨ γ ⊨ envOverAt Ei di bi ⟩♯)
+    (h : ⟨ γ ⊨̃ envOverAt Ei di bi ⟩♯)
     where
 ```
 </summary>
@@ -1084,7 +1084,7 @@ The two directions now describe `envSet n`{.Agda}. First, the graph of every env
 
 ```agda
   recoverFrom : (n : ℕ) (x d b : S) → d .fst ≡ # n → b .fst ≡ B .fst
-              → ⟨ (b ∷ d ∷ x ∷ []) ⊨ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯
+              → ⟨ (b ∷ d ∷ x ∷ []) ⊨̃ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯
               → Σ[ g ∶ Ix n ] (x .fst ≡ (envS g) .fst)
 ```
 

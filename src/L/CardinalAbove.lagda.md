@@ -44,14 +44,14 @@ open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; _∈_; sep; sett; trunc; 𝒮ᵥ; ∈-irrefl; foundationV; extensionality; ∈-smallNull )
+  using ( V♯; _∈_; sep; sett; trunc; 𝒮̃ᵥ; ∈-irrefl; foundationV; extensionality; ∈-smallNull )
 open import V.Presentation {ℓ} Ω♯r
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSet⟪⟫; isSheaf⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV; separateˢ; separateˢ→; separateˢ← )
 open import V.Ordinal {ℓ} Ω♯r
   using ( IsOrd; isTransV; isTransVₚ; nullIsTransV; mem-ord; suc-ord; boundingOrd )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
 open import L.Cardinal {ℓ} Ω♯r using ( IsCardinalL; _↪_ )
 open import L.CantorBernstein {ℓ} Ω♯r using ( readL )
@@ -62,20 +62,20 @@ open import V.Description using ( stable-small )
 <!--en-->
 ## Ambient cardinals
 
-The chapter works in two settings at once. The ambient hierarchy `V♯`{.Agda} carries the structure `𝒮ᵥ`{.Agda}, and the constructible universe carries `𝒮ʟ`{.Agda}. We open the latter as the module `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets, the sets together with a proof that they are constructible. Membership between ambient sets is written `_∈ᵗ_`{.Agda}; it is the underlying type of the null proposition `_∈_`{.Agda}. That being an ordinal is stable (`stableIsOrd`{.Agda}) comes from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
+The chapter works in two settings at once. The ambient hierarchy `V♯`{.Agda} carries the structure `𝒮̃ᵥ`{.Agda}, and the constructible universe carries `𝒮̃ʟ`{.Agda}. We open the latter as the module `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets, the sets together with a proof that they are constructible. Membership between ambient sets is written `_∈ᵗ_`{.Agda}; it is the underlying type of the null proposition `_∈_`{.Agda}. That being an ordinal is stable (`stableIsOrd`{.Agda}) comes from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
 ## 环境中的基数
 
-本章同时在两个背景下工作。环境层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}，可构造宇宙带有结构 `𝒮ʟ`{.Agda}。我们把后者打开为模块 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合，即带有可构造性证明的集合。环境集合之间的成员关系写作 `_∈ᵗ_`{.Agda}，它是零化命题 `_∈_`{.Agda} 的底层类型。序数性是稳定的 (`stableIsOrd`{.Agda})，这来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
+本章同时在两个背景下工作。环境层级 `V♯`{.Agda} 带有结构 `𝒮̃ᵥ`{.Agda}，可构造宇宙带有结构 `𝒮̃ʟ`{.Agda}。我们把后者打开为模块 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合，即带有可构造性证明的集合。环境集合之间的成员关系写作 `_∈ᵗ_`{.Agda}，它是零化命题 `_∈_`{.Agda} 的底层类型。序数性是稳定的 (`stableIsOrd`{.Agda})，这来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
 ## 周囲の階層の基数
 
-本章は二つの場を同時に扱う。周囲の階層 `V♯`{.Agda} は構造 `𝒮ᵥ`{.Agda} を、構成可能宇宙は構造 `𝒮ʟ`{.Agda} をもつ。構造 `𝒮ʟ`{.Agda} をモジュール `SL`{.Agda} として開くことで、`SL.S`{.Agda} は構成可能集合、すなわち構成可能であることの証明を伴う集合を表す。周囲の集合の間の帰属関係は `_∈ᵗ_`{.Agda} と書き、零化命題 `_∈_`{.Agda} の基礎型である。順序数であることが安定であること (`stableIsOrd`{.Agda}) は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
+本章は二つの場を同時に扱う。周囲の階層 `V♯`{.Agda} は構造 `𝒮̃ᵥ`{.Agda} を、構成可能宇宙は構造 `𝒮̃ʟ`{.Agda} をもつ。構造 `𝒮̃ʟ`{.Agda} をモジュール `SL`{.Agda} として開くことで、`SL.S`{.Agda} は構成可能集合、すなわち構成可能であることの証明を伴う集合を表す。周囲の集合の間の帰属関係は `_∈ᵗ_`{.Agda} と書き、零化命題 `_∈_`{.Agda} の基礎型である。順序数であることが安定であること (`stableIsOrd`{.Agda}) は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
-module SL = ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+module SL = ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open V.Description.LeastOrdinal {ℓ} Ω♯r using ( stableIsOrd )
 ```
 

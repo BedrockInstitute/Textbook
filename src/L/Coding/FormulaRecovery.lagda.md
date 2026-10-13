@@ -34,10 +34,10 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-induction )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import V.Rank {ℓ} Ω♯r using ( rank )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( prʟ; prʟ-fst )
@@ -69,19 +69,19 @@ Because the formula cannot be chosen from the key, the conclusion is stated unde
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The elements of `L` form the carrier `S`{.Agda}, with membership `_∈ˢ_`{.Agda}. The satisfaction `_⊨_`{.Agda} evaluates a formula at an environment of such elements, and the hypotheses of the recovery theorem are satisfactions of this kind.
+The elements of `L` form the carrier `S`{.Agda}, with membership `_∈ˢ_`{.Agda}. The satisfaction `_⊨̃_`{.Agda} evaluates a formula at an environment of such elements, and the hypotheses of the recovery theorem are satisfactions of this kind.
 <!--zh-->
-`L` 的元素构成载体 `S`{.Agda}，其成员关系为 `_∈ˢ_`{.Agda}。满足关系 `_⊨_`{.Agda} 在由这类元素组成的环境中对公式求值，恢复定理的假设就是这种满足关系。
+`L` 的元素构成载体 `S`{.Agda}，其成员关系为 `_∈ˢ_`{.Agda}。满足关系 `_⊨̃_`{.Agda} 在由这类元素组成的环境中对公式求值，恢复定理的假设就是这种满足关系。
 <!--ja-->
-`L` の要素は台 `S`{.Agda} をなし、帰属関係 `_∈ˢ_`{.Agda} をもつ。充足関係 `_⊨_`{.Agda} はそのような要素の環境で論理式を評価し、復元定理の仮定はこの種の充足関係である。
+`L` の要素は台 `S`{.Agda} をなし、帰属関係 `_∈ˢ_`{.Agda} をもつ。充足関係 `_⊨̃_`{.Agda} はそのような要素の環境で論理式を評価し、復元定理の仮定はこの種の充足関係である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 ```
 
 <!--en-->
@@ -154,7 +154,7 @@ The theorem is stated in a module whose parameters are the hypotheses. The alpha
 ```agda
 module Decode {K : Type ℓ} (f : K → V♯)
               {m : ℕ} (C A : Fin m) (γ : Vec S m) (onto : Onto f A γ)
-              (hcl : ⟨ γ ⊨ closedAt C ⟩♯) (hsh : ⟨ γ ⊨ shapedAt C A ⟩♯) where
+              (hcl : ⟨ γ ⊨̃ closedAt C ⟩♯) (hsh : ⟨ γ ⊨̃ shapedAt C A ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">

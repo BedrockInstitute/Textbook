@@ -18,7 +18,7 @@ open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; isNull; nullΠ; 
 open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; separate₀; separate₀→; separate₀← )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; ∈-induction; separate₀; separate₀→; separate₀← )
 open import StableLogic {ℓ}
 open import ExtractionTransfer {ℓ} using ( Extraction; Unique; module Names )
 open import StableTruth {ℓ} using ( ext⁺; code⁺ ) renaming ( ≈⁺ to eqV; ∈⁺ to memV )
@@ -27,7 +27,7 @@ open import Description {ℓ} using ( stableV♯; isSetV♯ )
 open import Cubical.Foundations.Equiv using ( invEq; equivFun )
 open import Cubical.Foundations.HLevels using ( isSetΣ )
 open import Cubical.Relation.Binary.Base using ( module BinaryRelation )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 module Trick (ex : Extraction V♯) (sr : StableResizing ℓ)
   (Ord : V♯ → Ω⁺) (rank : V♯ → V♯) (rank-ord : (v : V♯) → ⟨ Ord (rank v) ⟩♯)

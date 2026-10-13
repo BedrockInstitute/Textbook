@@ -22,7 +22,7 @@ open import Base.DoubleNegationSheaf
 open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing; StableResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath; locallySmall; isSheafV♯; ∈-induction )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath; locallySmall; isSheafV♯; ∈-induction )
 open import StableLogic {ℓ}
 open import ExtractionTransfer {ℓ}
   using ( Extraction; Unique; Sheaf⁺; sheaf→extraction; extraction→sheaf; module Names )
@@ -30,13 +30,13 @@ import StableTruth
 open import UniformCollapse {ℓ} using ( nr→extraction; sheaf⁺→isSheaf )
 
 open import Cubical.Foundations.Equiv using ( invEq; secEq )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ------------------------------------------------------------------------
 -- V♯ is a set with stable identity (small copies of its equality, no assumption)
 
 isSetV♯ : isSet V♯
-isSetV♯ = ZFStructure.isSetS 𝒮ᵥ
+isSetV♯ = ZFStructure.isSetS 𝒮̃ᵥ
 
 stableV♯ : Stable≡ V♯
 stableV♯ x y = null→stableˢ (Path♯ x y) (locallySmall x y) (nullPath x y)

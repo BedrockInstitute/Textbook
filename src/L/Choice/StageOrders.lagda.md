@@ -51,7 +51,7 @@ open import Base.DoubleNegationSheaf
         ; ∣_∣♯; rec♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-irrefl; ∈-induction; ∈-rec; ∈-rec-eq )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; ∈-irrefl; ∈-induction; ∈-rec; ∈-rec-eq )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord )
@@ -70,24 +70,24 @@ open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; SWO♯; module SWO�
 
 A constructible set `x`{.Agda} belongs to some stage `Lset σ`{.Agda}, and `stage x p`{.Agda} is the earliest such `σ`{.Agda}, where `p : ⟨ isL x ⟩`{.Agda} is the proof that `x`{.Agda} is constructible. A stage is the union of the definable power sets of the earlier stages, so `x`{.Agda} is already definable over a stage below `stage x p`{.Agda}, and minimality forces `stage x p`{.Agda} to be a successor `sucV δ`{.Agda}. The ordinal `δ`{.Agda} is the birth stage of `x`{.Agda}: the stage over which `x`{.Agda} first appears as a definable subset.
 
-We read membership in the structure `𝒮ᵥ`{.Agda} of the hierarchy `V♯`{.Agda}, as in the preceding chapter: `x ∈ˢ y`{.Agda} is a [null proposition]{.term-ref #null-proposition} and `x ∈ᵗ y`{.Agda} is its underlying type.
+We read membership in the structure `𝒮̃ᵥ`{.Agda} of the hierarchy `V♯`{.Agda}, as in the preceding chapter: `x ∈ˢ y`{.Agda} is a [null proposition]{.term-ref #null-proposition} and `x ∈ᵗ y`{.Agda} is its underlying type.
 <!--zh-->
 ## 可构造集合的诞生层
 
 可构造集合 `x`{.Agda} 属于某个[层]{.term-ref #stage} `Lset σ`{.Agda}，`stage x p`{.Agda} 是这样的 `σ`{.Agda} 中最早的一个，其中 `p : ⟨ isL x ⟩`{.Agda} 是 `x`{.Agda} 可构造的证明。一个[层]{.term-ref #stage}是更早各[层]{.term-ref #stage}的可定义幂集之并，所以 `x`{.Agda} 在 `stage x p`{.Agda} 之下的某个[层]{.term-ref #stage}上已经可定义，而极小性迫使 `stage x p`{.Agda} 是后继 `sucV δ`{.Agda}。序数 `δ`{.Agda} 就是 `x`{.Agda} 的诞生层：`x`{.Agda} 首次作为可定义子集出现时所在的[层]{.term-ref #stage}。
 
-如同上一章，我们在累积层级 `V♯`{.Agda} 的结构 `𝒮ᵥ`{.Agda} 中读成员关系：`x ∈ˢ y`{.Agda} 是[零化命题]{.term-ref #null-proposition}，`x ∈ᵗ y`{.Agda} 是它的底层类型。
+如同上一章，我们在累积层级 `V♯`{.Agda} 的结构 `𝒮̃ᵥ`{.Agda} 中读成员关系：`x ∈ˢ y`{.Agda} 是[零化命题]{.term-ref #null-proposition}，`x ∈ᵗ y`{.Agda} 是它的底层类型。
 <!--ja-->
 ## 構成可能集合の誕生段階
 
 構成可能集合 `x`{.Agda} はある段階 `Lset σ`{.Agda} に属し、`stage x p`{.Agda} はそのような `σ`{.Agda} のうち最も早いものである。ここで `p : ⟨ isL x ⟩`{.Agda} は `x`{.Agda} が構成可能であることの証明である。段階は、より早い段階の定義可能冪集合の和集合なので、`x`{.Agda} は `stage x p`{.Agda} より下のある段階の上ですでに定義可能であり、極小性により `stage x p`{.Agda} は後者 `sucV δ`{.Agda} でなければならない。順序数 `δ`{.Agda} が `x`{.Agda} の誕生段階であり、`x`{.Agda} が定義可能部分集合として最初に現れる段階である。
 
-前の章と同じく、帰属は累積階層 `V♯`{.Agda} の構造 `𝒮ᵥ`{.Agda} で読む。`x ∈ˢ y`{.Agda} は[零化命題]{.term-ref #null-proposition}であり、`x ∈ᵗ y`{.Agda} はその基礎型である。
+前の章と同じく、帰属は累積階層 `V♯`{.Agda} の構造 `𝒮̃ᵥ`{.Agda} で読む。`x ∈ˢ y`{.Agda} は[零化命題]{.term-ref #null-proposition}であり、`x ∈ᵗ y`{.Agda} はその基礎型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->

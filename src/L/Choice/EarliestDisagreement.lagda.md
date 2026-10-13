@@ -34,13 +34,13 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ¬̇_; ∃̇_; ∀̇∈; ∃̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
 open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
 open import V.Ordinal {ℓ} Ω♯r
   using ( IsOrd; numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; Lset-mono; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset; Lset→isL; Lset-mono; _⊨̃_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r
   using ( extensionalL; LsetS; ∅ʟ; finSet; finSet-in; finSet-out; module FinOf )
@@ -74,8 +74,8 @@ The formulas of this chapter are read in the structure of the constructible univ
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -104,16 +104,16 @@ The specification of a set by its members is the type `SetOf`{.Agda}: for a pred
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 
 <!--en-->
-Satisfaction of a formula in the constructible universe is the satisfaction of the hierarchy restricted to the class `isL`{.Agda}, which is closed under membership. It is the relation shared by every chapter, imported from `L.Constructible`{.Agda}. We write `γ ⊨ φ`{.Agda} for the truth value that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda}.
+Satisfaction of a formula in the constructible universe is the satisfaction of the hierarchy restricted to the class `isL`{.Agda}, which is closed under membership. It is the relation shared by every chapter, imported from `L.Constructible`{.Agda}. We write `γ ⊨̃ φ`{.Agda} for the truth value that the environment `γ`{.Agda} satisfies the formula `φ`{.Agda}.
 <!--zh-->
-可构造宇宙中公式的满足关系，就是[层级]{.term-ref #hierarchy}的满足关系限制在类 `isL`{.Agda} 上，而这个类对成员关系封闭。它是各章共用的关系，从 `L.Constructible`{.Agda} 导入。我们用 `γ ⊨ φ`{.Agda} 表示环境 `γ`{.Agda} 满足公式 `φ`{.Agda} 这一真值。
+可构造宇宙中公式的满足关系，就是[层级]{.term-ref #hierarchy}的满足关系限制在类 `isL`{.Agda} 上，而这个类对成员关系封闭。它是各章共用的关系，从 `L.Constructible`{.Agda} 导入。我们用 `γ ⊨̃ φ`{.Agda} 表示环境 `γ`{.Agda} 满足公式 `φ`{.Agda} 这一真值。
 <!--ja-->
-構成可能宇宙での論理式の充足関係は、階層の充足関係をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている。これは各章が共有する関係であり、`L.Constructible`{.Agda} から取り込む。環境 `γ`{.Agda} が論理式 `φ`{.Agda} を満たすという真理値を `γ ⊨ φ`{.Agda} と書く。
+構成可能宇宙での論理式の充足関係は、階層の充足関係をクラス `isL`{.Agda} に制限したものであり、このクラスは所属について閉じている。これは各章が共有する関係であり、`L.Constructible`{.Agda} から取り込む。環境 `γ`{.Agda} が論理式 `φ`{.Agda} を満たすという真理値を `γ ⊨̃ φ`{.Agda} と書く。
 <!--/-->
 
 <!--en-->
@@ -392,7 +392,7 @@ At a successor, `hasSeparationL`{.Agda} separates from the container `pairsAt (s
   relAt-mem : (n : ℕ) (z : S)
             → (z ∈ˢ relAt (suc n))
             ≡ ( (z ∈ˢ pairsAt (suc n) .fst)
-              ∧̃ ((z ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n))) )
+              ∧̃ ((z ∷ []) ⊨̃ RelCond (relAt n) (stageS n) (stageS (suc n))) )
 ```
 
 <!--en-->
@@ -547,7 +547,7 @@ By `relAt-mem`{.Agda}, membership in `relAt (suc n)`{.Agda} contains the satisfa
 <!--/-->
 
 ```agda
-  cond : ⟨ (zS ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩♯
+  cond : ⟨ (zS ∷ []) ⊨̃ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩♯
   cond = subst ⟨_⟩♯ (relAt-mem n zS)
     (subst (λ t → t ∈ᵗ (relAt (suc n)) .fst) (sym qz) h) .snd
 ```
@@ -563,8 +563,8 @@ Once the endpoints are chosen, what remains of the formula is a conjunction of t
 ```agda
   Body : (r a x y : S) → Type (ℓ-suc ℓ)
   Body r a x y =
-      ⟨ (y ∷ x ∷ a ∷ r ∷ zS ∷ []) ⊨ prAtL s4 s1 zero ⟩♯
-    × ⟨ (y ∷ x ∷ a ∷ r ∷ zS ∷ []) ⊨ PrecedesAt s3 s2 s1 zero ⟩♯
+      ⟨ (y ∷ x ∷ a ∷ r ∷ zS ∷ []) ⊨̃ prAtL s4 s1 zero ⟩♯
+    × ⟨ (y ∷ x ∷ a ∷ r ∷ zS ∷ []) ⊨̃ PrecedesAt s3 s2 s1 zero ⟩♯
 ```
 
 <!--en-->
@@ -790,7 +790,7 @@ The converted comparison is the input of `Precedes.PrecedesAt-in`{.Agda}, which 
 
 ```agda
   hprec : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ [])
-          ⊨ PrecedesAt s3 s2 s1 zero ⟩♯
+          ⊨̃ PrecedesAt s3 s2 s1 zero ⟩♯
   hprec = P.PrecedesAt-in
     (subst (λ w → ⟨ precedes (Rel n) w (x .fst) (y .fst) ⟩) (sym (stageS-fst n))
       held)
@@ -805,7 +805,7 @@ The clause for the pair is the adequacy of `prAtL`{.Agda} read backwards, applie
 <!--/-->
 
 ```agda
-  hpr : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ []) ⊨ prAtL s4 s1 zero ⟩♯
+  hpr : ⟨ (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ []) ⊨̃ prAtL s4 s1 zero ⟩♯
   hpr = subst ⟨_⟩♯
     (sym (prAtL-adequate s4 s1 zero
       (y ∷ x ∷ stageS n ∷ relAt n ∷ prS x y ∷ []))) (prS-fst x y)
@@ -834,7 +834,7 @@ The satisfaction of `RelCond`{.Agda} is assembled from the witnesses `relAt n`{.
 <!--/-->
 
 ```agda
-  cond : ⟨ (prS x y ∷ []) ⊨ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩♯
+  cond : ⟨ (prS x y ∷ []) ⊨̃ RelCond (relAt n) (stageS n) (stageS (suc n)) ⟩♯
   cond = ∣ relAt n , (refl
        , ∣ stageS n , (refl
        , ∣ x , (onStage (x .fst) x∈
@@ -1090,7 +1090,7 @@ Reading the formula goes from the inside out, and each quantifier gets a type th
   private
     Body : (c r A A' x y : S) → Type (ℓ-suc ℓ)
     Body c r A A' x y =
-        ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ) ⊨ prAtL (sh6 z) (suc zero) zero ⟩♯
+        ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ) ⊨̃ prAtL (sh6 z) (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -1103,7 +1103,7 @@ The comparison is `PrecedesAt`{.Agda} at the positions of `r`{.Agda}, `A`{.Agda}
 
 ```agda
       × ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ)
-          ⊨ PrecedesAt (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
+          ⊨̃ PrecedesAt (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
                        (suc zero) zero ⟩♯
 ```
 
@@ -1262,7 +1262,7 @@ The quantifier for `A'`{.Agda} adds the graph clause saying that `A'`{.Agda} is 
 ```agda
     AtA' : (c r A : S) → Type (ℓ-suc ℓ)
     AtA' c r A = Σ[ A' ∶ S ]
-      ( ⟨ (A' ∷ A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (sh4 b) ⟩♯
+      ( ⟨ (A' ∷ A ∷ r ∷ c ∷ γ) ⊨̃ LsetGraphAt zero (sh4 b) ⟩♯
       × ∥ AtX c r A A' ∥♯[ ℓ ] )
 ```
 
@@ -1319,7 +1319,7 @@ The quantifier for `A`{.Agda} adds the graph clause saying that `A`{.Agda} is th
 ```agda
     AtA : (c r : S) → Type (ℓ-suc ℓ)
     AtA c r = Σ[ A ∶ S ]
-      ( ⟨ (A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (suc (suc zero)) ⟩♯
+      ( ⟨ (A ∷ r ∷ c ∷ γ) ⊨̃ LsetGraphAt zero (suc (suc zero)) ⟩♯
       × ∥ AtA' c r A ∥♯[ ℓ ] )
 ```
 
@@ -1376,7 +1376,7 @@ The quantifier for `r`{.Agda} adds the application clause saying that the pair o
 ```agda
     AtR : (c : S) → Type (ℓ-suc ℓ)
     AtR c = Σ[ r ∶ S ]
-      ( ⟨ (r ∷ c ∷ γ) ⊨ appAt (sh2 f) (suc zero) zero ⟩♯ × ∥ AtA c r ∥♯[ ℓ ] )
+      ( ⟨ (r ∷ c ∷ γ) ⊨̃ appAt (sh2 f) (suc zero) zero ⟩♯ × ∥ AtA c r ∥♯[ ℓ ] )
 ```
 
 <!--en-->
@@ -1419,7 +1419,7 @@ The outermost quantifier chooses `c`{.Agda} with its membership in the index, it
     AtC : Type (ℓ-suc ℓ)
     AtC = Σ[ c ∶ S ]
       ( c .fst ∈ᵗ (lookup b γ) .fst
-      × ( ⟨ (c ∷ γ) ⊨ ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero)) ⟩♯
+      × ( ⟨ (c ∷ γ) ⊨̃ ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero)) ⟩♯
         × ∥ AtR c ∥♯[ ℓ ] ) )
 ```
 
@@ -1461,7 +1461,7 @@ The two readings look inside the opaque definition of `RelBodyAt`{.Agda}, so the
 <!--/-->
 
 ```agda
-    RelBody-out : ⟨ γ ⊨ RelBodyAt z b f ⟩♯
+    RelBody-out : ⟨ γ ⊨̃ RelBodyAt z b f ⟩♯
                 → ∥ StepOf b f γ ((lookup z γ) .fst) ∥♯[ ℓ ]
 ```
 
@@ -1486,7 +1486,7 @@ The two readings look inside the opaque definition of `RelBodyAt`{.Agda}, so the
 <!--/-->
 
 ```agda
-    RelBody-in : StepOf b f γ ((lookup z γ) .fst) → ⟨ γ ⊨ RelBodyAt z b f ⟩♯
+    RelBody-in : StepOf b f γ ((lookup z γ) .fst) → ⟨ γ ⊨̃ RelBodyAt z b f ⟩♯
 ```
 
 <!--en-->
@@ -1543,7 +1543,7 @@ Maximality is the function `cmax`{.Agda} of `StepOf`{.Agda}, lifted to the unive
 <!--/-->
 
 ```agda
-      hmax : ⟨ (c ∷ γ) ⊨ ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero)) ⟩♯
+      hmax : ⟨ (c ∷ γ) ⊨̃ ∀̇∈ (var (suc b)) (¬̇ (var (suc zero) ∈̇ var zero)) ⟩♯
       hmax d hd hc = lift (cmax d hd hc)
 ```
 
@@ -1556,7 +1556,7 @@ The membership of the pair in the approximation becomes the application clause b
 <!--/-->
 
 ```agda
-      happ : ⟨ (r ∷ c ∷ γ) ⊨ appAt (sh2 f) (suc zero) zero ⟩♯
+      happ : ⟨ (r ∷ c ∷ γ) ⊨̃ appAt (sh2 f) (suc zero) zero ⟩♯
       happ = subst ⟨_⟩♯
         (sym (appAt-adequate (sh2 f) (suc zero) zero (r ∷ c ∷ γ))) hf
 ```
@@ -1570,7 +1570,7 @@ The stage graph clauses for `A`{.Agda} and `A'`{.Agda} hold because the graph fo
 <!--/-->
 
 ```agda
-      hgA : ⟨ (A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (suc (suc zero)) ⟩♯
+      hgA : ⟨ (A ∷ r ∷ c ∷ γ) ⊨̃ LsetGraphAt zero (suc (suc zero)) ⟩♯
       hgA = Lset-defines zero (suc (suc zero)) (A ∷ r ∷ c ∷ γ) oc refl
 ```
 
@@ -1583,7 +1583,7 @@ The clause for `A'`{.Agda} is the same, with the index in place of `c`{.Agda} an
 <!--/-->
 
 ```agda
-      hgA' : ⟨ (A' ∷ A ∷ r ∷ c ∷ γ) ⊨ LsetGraphAt zero (sh4 b) ⟩♯
+      hgA' : ⟨ (A' ∷ A ∷ r ∷ c ∷ γ) ⊨̃ LsetGraphAt zero (sh4 b) ⟩♯
       hgA' = Lset-defines zero (sh4 b) (A' ∷ A ∷ r ∷ c ∷ γ) ob refl
 ```
 
@@ -1596,7 +1596,7 @@ The pair equation of `StepOf`{.Agda} becomes the pair clause by the adequacy of 
 <!--/-->
 
 ```agda
-      hpr : ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ) ⊨ prAtL (sh6 z) (suc zero) zero ⟩♯
+      hpr : ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ) ⊨̃ prAtL (sh6 z) (suc zero) zero ⟩♯
       hpr = subst ⟨_⟩♯
         (sym (prAtL-adequate (sh6 z) (suc zero) zero
           (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ))) qpair
@@ -1626,7 +1626,7 @@ Now `Precedes.PrecedesAt-in`{.Agda} turns the comparison of `StepOf`{.Agda} into
 
 ```agda
       hprec' : ⟨ (y ∷ x ∷ A' ∷ A ∷ r ∷ c ∷ γ)
-               ⊨ PrecedesAt (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
+               ⊨̃ PrecedesAt (suc (suc (suc (suc zero)))) (suc (suc (suc zero)))
                             (suc zero) zero ⟩♯
       hprec' = P.PrecedesAt-in hprec
 ```
@@ -1687,7 +1687,7 @@ Both directions unfold the opaque definition of `RelStepAt`{.Agda}.
 <!--/-->
 
 ```agda
-    RelStep-out : ⟨ γ ⊨ RelStepAt v b f ⟩♯ → (w : S)
+    RelStep-out : ⟨ γ ⊨̃ RelStepAt v b f ⟩♯ → (w : S)
                 → w .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ (w .fst) ∥♯[ ℓ ]
     RelStep-out h w hw = RelBody-out zero (suc b) (suc f) (w ∷ γ) ob
       (extAt-out v (RelBodyAt zero (suc b) (suc f)) γ h w hw)
@@ -1702,7 +1702,7 @@ Both directions unfold the opaque definition of `RelStepAt`{.Agda}.
 <!--/-->
 
 ```agda
-    RelStep-back : ⟨ γ ⊨ RelStepAt v b f ⟩♯ → (w : S) → StepOf b f γ (w .fst)
+    RelStep-back : ⟨ γ ⊨̃ RelStepAt v b f ⟩♯ → (w : S) → StepOf b f γ (w .fst)
                  → w .fst ∈ᵗ (lookup v γ) .fst
     RelStep-back h w s = extAt-in v (RelBodyAt zero (suc b) (suc f)) γ h w
       (RelBody-in zero (suc b) (suc f) (w ∷ γ) ob s)
@@ -1721,7 +1721,7 @@ Both directions unfold the opaque definition of `RelStepAt`{.Agda}.
                   → ∥ StepOf b f γ (w .fst) ∥♯[ ℓ ])
                → ((w : S) → StepOf b f γ (w .fst)
                   → w .fst ∈ᵗ (lookup v γ) .fst)
-               → ⟨ γ ⊨ RelStepAt v b f ⟩♯
+               → ⟨ γ ⊨̃ RelStepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -1734,7 +1734,7 @@ Both directions unfold the opaque definition of `RelStepAt`{.Agda}.
 
 ```agda
     RelStep-in into back = extAt-in-both v (RelBodyAt zero (suc b) (suc f)) γ
-      (λ w hw → recΩ ((w ∷ γ) ⊨ RelBodyAt zero (suc b) (suc f))
+      (λ w hw → recΩ ((w ∷ γ) ⊨̃ RelBodyAt zero (suc b) (suc f))
         (RelBody-in zero (suc b) (suc f) (w ∷ γ) ob) (into w hw))
 ```
 
@@ -2283,7 +2283,7 @@ Then `precedes-map`{.Agda} changes the base order to `Rel m`{.Agda}. Its hypothe
 <!--/-->
 
 ```agda
-  step-rel : ⟨ γ ⊨ RelStepAt v b f ⟩♯ → (lookup v γ) .fst ≡ (relAt k) .fst
+  step-rel : ⟨ γ ⊨̃ RelStepAt v b f ⟩♯ → (lookup v γ) .fst ≡ (relAt k) .fst
 ```
 
 <!--en-->
@@ -2350,7 +2350,7 @@ The two implications make the truth values equal, by `Ω♯⁺≡`{.Agda}.
 <!--/-->
 
 ```agda
-  rel-step : (lookup v γ) .fst ≡ (relAt k) .fst → ⟨ γ ⊨ RelStepAt v b f ⟩♯
+  rel-step : (lookup v γ) .fst ≡ (relAt k) .fst → ⟨ γ ⊨̃ RelStepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -2420,7 +2420,7 @@ The computation of a step needs a table that is correct and complete, but the gr
 
 ```agda
 entryOf : ∀ {n} (f a : Fin n) (γ : Vec S n) (k : ℕ)
-        → (lookup a γ) .fst ≡ # k → ⟨ γ ⊨ ApproxAt f a ⟩♯
+        → (lookup a γ) .fst ≡ # k → ⟨ γ ⊨̃ ApproxAt f a ⟩♯
         → (j : ℕ) → j < k
 ```
 
@@ -2518,7 +2518,7 @@ Now fix an approximation: the positions `f`{.Agda} and `a`{.Agda}, an environmen
 <summary class="submodule-fold-heading">
 ```agda
 module _ {n : ℕ} (f a : Fin n) (γ : Vec S n) (k : ℕ)
-         (qa : (lookup a γ) .fst ≡ # k) (h : ⟨ γ ⊨ ApproxAt f a ⟩♯) where
+         (qa : (lookup a γ) .fst ≡ # k) (h : ⟨ γ ⊨̃ ApproxAt f a ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -2640,7 +2640,7 @@ module _ {n : ℕ} (v b : Fin n) (γ : Vec S n) (k : ℕ)
 <!--/-->
 
 ```agda
-  rel-only : ⟨ γ ⊨ RelGraphAt v b ⟩♯ → (lookup v γ) .fst ≡ (relAt k) .fst
+  rel-only : ⟨ γ ⊨̃ RelGraphAt v b ⟩♯ → (lookup v γ) .fst ≡ (relAt k) .fst
 ```
 
 <!--en-->
@@ -3138,7 +3138,7 @@ For the step, let the pair of `x`{.Agda} and `y`{.Agda} belong to the table. We 
 
 ```agda
     onStep : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ (lookup f γ) .fst
-           → ⟨ (y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f) ⟩♯
+           → ⟨ (y ∷ x ∷ γ) ⊨̃ RelStepAt zero (suc zero) (sh2 f) ⟩♯
 ```
 
 <!--en-->
@@ -3150,7 +3150,7 @@ The goal is the satisfaction of a formula, which is null, so `recΩ`{.Agda} open
 <!--/-->
 
 ```agda
-    onStep x y p = recΩ ((y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f))
+    onStep x y p = recΩ ((y ∷ x ∷ γ) ⊨̃ RelStepAt zero (suc zero) (sh2 f))
       named
       (approx-mem-out k (pr (x .fst) (y .fst))
         (subst (λ t → pr (x .fst) (y .fst) ∈ᵗ t) qf p))
@@ -3168,7 +3168,7 @@ For a standard pair at `j`{.Agda}, the lemma `rel-step`{.Agda} proves the step. 
 ```agda
       named : Σ[ j ∶ ℕ ]
                 ((j < k) × (pr (x .fst) (y .fst) ≡ pr (# j) ((relAt j) .fst)))
-            → ⟨ (y ∷ x ∷ γ) ⊨ RelStepAt zero (suc zero) (sh2 f) ⟩♯
+            → ⟨ (y ∷ x ∷ γ) ⊨̃ RelStepAt zero (suc zero) (sh2 f) ⟩♯
       named (j , (hj , q)) =
         rel-step zero (suc zero) (sh2 f) (y ∷ x ∷ γ) j (pr-inj q .fst)
 ```
@@ -3220,7 +3220,7 @@ The equation of the second coordinate completes the hypotheses of `rel-step`{.Ag
 <!--/-->
 
 ```agda
-  approxSet-approx : ⟨ γ ⊨ ApproxAt f a ⟩♯
+  approxSet-approx : ⟨ γ ⊨̃ ApproxAt f a ⟩♯
   approxSet-approx = ApproxAt-in f a γ (domAt-intro f a γ onDom) onStep
 ```
 
@@ -3238,7 +3238,7 @@ The equation of the second coordinate completes the hypotheses of `rel-step`{.Ag
 ```agda
 relAt-graph : ∀ {n} (v b : Fin n) (γ : Vec S n) (k : ℕ)
             → (lookup b γ) .fst ≡ # k → (lookup v γ) .fst ≡ (relAt k) .fst
-            → ⟨ γ ⊨ RelGraphAt v b ⟩♯
+            → ⟨ γ ⊨̃ RelGraphAt v b ⟩♯
 ```
 
 <!--en-->
@@ -3343,7 +3343,7 @@ Replacement over `ωʟ`{.Agda} asks, for each argument `c`{.Agda} in `ωʟ`{.Agd
 
 ```agda
     fc : (c : S) → ⟨ c ∈ˢ ωʟ ⟩♯
-       → isContr (Σ[ y ∶ S ] ⟨ (y ∷ c ∷ []) ⊨ φ ⟩♯)
+       → isContr (Σ[ y ∶ S ] ⟨ (y ∷ c ∷ []) ⊨̃ φ ⟩♯)
 ```
 
 <!--en-->
@@ -3369,8 +3369,8 @@ For a numeral `c = # j`{.Agda}, the type states that some value satisfies `φ`{.
 
 ```agda
       atK : Σ[ j ∶ ℕ ] (c .fst ≡ # j)
-          → Σ[ y ∶ S ] ( ⟨ (y ∷ c ∷ []) ⊨ φ ⟩♯
-                       × ((y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩♯ → y' ≡ y) )
+          → Σ[ y ∶ S ] ( ⟨ (y ∷ c ∷ []) ⊨̃ φ ⟩♯
+                       × ((y' : S) → ⟨ (y' ∷ c ∷ []) ⊨̃ φ ⟩♯ → y' ≡ y) )
 ```
 
 <!--en-->
@@ -3395,7 +3395,7 @@ The pair satisfies `φ`{.Agda} by `PairRelGraph-in`{.Agda}. It needs the equatio
 <!--/-->
 
 ```agda
-        holds : ⟨ (prS c (relAt j) ∷ c ∷ []) ⊨ φ ⟩♯
+        holds : ⟨ (prS c (relAt j) ∷ c ∷ []) ⊨̃ φ ⟩♯
         holds = PairRelGraph-in zero (suc zero)
           (prS c (relAt j) ∷ c ∷ []) φ qφ (relAt j)
           (prS-fst c (relAt j))
@@ -3424,7 +3424,7 @@ For uniqueness, let `y'`{.Agda} satisfy `φ`{.Agda}. The goal is an equality in 
 <!--/-->
 
 ```agda
-        only : (y' : S) → ⟨ (y' ∷ c ∷ []) ⊨ φ ⟩♯ → y' ≡ prS c (relAt j)
+        only : (y' : S) → ⟨ (y' ∷ c ∷ []) ⊨̃ φ ⟩♯ → y' ≡ prS c (relAt j)
         only y' h = Σ≡Prop (λ t → (isL t) .snd)
           (recPath (y' .fst) ((prS c (relAt j)) .fst) read
             (PairRelGraph-out zero (suc zero) (y' ∷ c ∷ []) φ qφ h))
@@ -3469,7 +3469,7 @@ The replacement lemma `hasReplacementL`{.Agda} applied to `fc`{.Agda} gives the 
 <!--/-->
 
 ```agda
-    r : isContr (SetOf (λ y → ∃̃[ c ∶ S ] (c ∈ˢ ωʟ) ∧̃ ((y ∷ c ∷ []) ⊨ φ)))
+    r : isContr (SetOf (λ y → ∃̃[ c ∶ S ] (c ∈ˢ ωʟ) ∧̃ ((y ∷ c ∷ []) ⊨̃ φ)))
     r = hasReplacementL ωʟ φ fc
 ```
 
@@ -3525,7 +3525,7 @@ The pair satisfies `φ`{.Agda} for the same reason as in `fc`{.Agda}, by `PairRe
 <!--/-->
 
 ```agda
-      holds : ⟨ (prS (numS k) (relAt k) ∷ numS k ∷ []) ⊨ φ ⟩♯
+      holds : ⟨ (prS (numS k) (relAt k) ∷ numS k ∷ []) ⊨̃ φ ⟩♯
       holds = PairRelGraph-in zero (suc zero)
         (prS (numS k) (relAt k) ∷ numS k ∷ []) φ qφ (relAt k)
         (prS-fst (numS k) (relAt k))
@@ -3583,7 +3583,7 @@ The helper `atD`{.Agda} treats such a `d`{.Agda}.
 
 ```agda
       where
-      atD : Σ[ d ∶ S ] ( ⟨ d ∈ˢ ωʟ ⟩♯ × ⟨ (prS cS rS ∷ d ∷ []) ⊨ φ ⟩♯ )
+      atD : Σ[ d ∶ S ] ( ⟨ d ∈ˢ ωʟ ⟩♯ × ⟨ (prS cS rS ∷ d ∷ []) ⊨̃ φ ⟩♯ )
           → rS .fst ≡ (relAt k) .fst
 ```
 
@@ -3758,8 +3758,8 @@ The data of the existential quantifier is a relation `r`{.Agda} together with th
 ```agda
     AtR : Type (ℓ-suc ℓ)
     AtR = Σ[ r ∶ S ]
-      ( ⟨ (r ∷ γ) ⊨ appC beforeFam (suc b) zero ⟩♯
-      × ⟨ (r ∷ γ) ⊨ appAt zero (suc x) (suc y) ⟩♯ )
+      ( ⟨ (r ∷ γ) ⊨̃ appC beforeFam (suc b) zero ⟩♯
+      × ⟨ (r ∷ γ) ⊨̃ appAt zero (suc x) (suc y) ⟩♯ )
 ```
 
 <!--en-->
@@ -3838,7 +3838,7 @@ The two directions look inside the opaque definition of `BeforeAt`{.Agda}, so th
 <!--/-->
 
 ```agda
-    BeforeAt-out : ⟨ γ ⊨ BeforeAt b x y ⟩♯
+    BeforeAt-out : ⟨ γ ⊨̃ BeforeAt b x y ⟩♯
                  → ⟨ before m ((lookup x γ) .fst) ((lookup y γ) .fst) ⟩
 ```
 
@@ -3866,7 +3866,7 @@ The two directions look inside the opaque definition of `BeforeAt`{.Agda}, so th
 
 ```agda
     BeforeAt-in : ⟨ before m ((lookup x γ) .fst) ((lookup y γ) .fst) ⟩
-                → ⟨ γ ⊨ BeforeAt b x y ⟩♯
+                → ⟨ γ ⊨̃ BeforeAt b x y ⟩♯
 ```
 
 <!--en-->
@@ -3891,7 +3891,7 @@ The application of the family is the adequacy of `appC`{.Agda} read backwards, a
 <!--/-->
 
 ```agda
-      happ : ⟨ (relAt m ∷ γ) ⊨ appC beforeFam (suc b) zero ⟩♯
+      happ : ⟨ (relAt m ∷ γ) ⊨̃ appC beforeFam (suc b) zero ⟩♯
       happ = subst ⟨_⟩♯
         (sym (appC-adequate beforeFam (suc b) zero (relAt m ∷ γ)))
         (subst (λ t → pr t ((relAt m) .fst) ∈ᵗ beforeFam .fst) (sym qb)
@@ -3907,7 +3907,7 @@ The application of the relation is the adequacy of `appAt`{.Agda} read backwards
 <!--/-->
 
 ```agda
-      hmem : ⟨ (relAt m ∷ γ) ⊨ appAt zero (suc x) (suc y) ⟩♯
+      hmem : ⟨ (relAt m ∷ γ) ⊨̃ appAt zero (suc x) (suc y) ⟩♯
       hmem = subst ⟨_⟩♯
         (sym (appAt-adequate zero (suc x) (suc y) (relAt m ∷ γ)))
         (relAt-fill m ((lookup x γ) .fst) ((lookup y γ) .fst) hx hy h)

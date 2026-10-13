@@ -35,10 +35,10 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula
         ; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( consAtL; nn )
@@ -60,16 +60,16 @@ The set of environments that satisfy a formula must be an element of the constru
 <!--/-->
 
 <!--en-->
-Descriptions are formulas over the carrier `S`{.Agda} of the constructible structure, whose membership is `_∈ˢ_`{.Agda}. The membership of the hierarchy is `_∈ᵗ_`{.Agda}, and satisfaction in the constructible universe is written `_⊨_`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
+Descriptions are formulas over the carrier `S`{.Agda} of the constructible structure, whose membership is `_∈ˢ_`{.Agda}. The membership of the hierarchy is `_∈ᵗ_`{.Agda}, and satisfaction in the constructible universe is written `_⊨̃_`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-描述是可构造结构的载体 `S`{.Agda} 上的公式，该结构的成员关系是 `_∈ˢ_`{.Agda}。[层级]{.term-ref #hierarchy}的成员关系是 `_∈ᵗ_`{.Agda}，可构造宇宙中的满足关系记作 `_⊨_`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
+描述是可构造结构的载体 `S`{.Agda} 上的公式，该结构的成员关系是 `_∈ˢ_`{.Agda}。[层级]{.term-ref #hierarchy}的成员关系是 `_∈ᵗ_`{.Agda}，可构造宇宙中的满足关系记作 `_⊨̃_`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-記述は構成可能構造の台 `S`{.Agda} 上の論理式であり、その構造の所属は `_∈ˢ_`{.Agda} である。階層の所属は `_∈ᵗ_`{.Agda}、構成可能宇宙での充足関係は `_⊨_`{.Agda} と書き、これは `L.Constructible`{.Agda} から取り込む共有の充足関係である。
+記述は構成可能構造の台 `S`{.Agda} 上の論理式であり、その構造の所属は `_∈ˢ_`{.Agda} である。階層の所属は `_∈ᵗ_`{.Agda}、構成可能宇宙での充足関係は `_⊨̃_`{.Agda} と書き、これは `L.Constructible`{.Agda} から取り込む共有の充足関係である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -119,7 +119,7 @@ The formula is faithful to the membership it expresses, in both directions.
 ```agda
 tmIs-var-in : ∀ {n m} (i : Fin n) (γ : Vec S m) (v e : Fin m)
             → pr (# (toℕ i)) ((lookup v γ) .fst) ∈ᵗ (lookup e γ) .fst
-            → ⟨ γ ⊨ tmIs {n} (var i) v e ⟩♯
+            → ⟨ γ ⊨̃ tmIs {n} (var i) v e ⟩♯
 ```
 
 <!--en-->
@@ -146,7 +146,7 @@ tmIs-var-in i γ v e h = ∣ nn (toℕ i)
 
 ```agda
 tmIs-var-out : ∀ {n m} (i : Fin n) (γ : Vec S m) (v e : Fin m)
-             → ⟨ γ ⊨ tmIs {n} (var i) v e ⟩♯
+             → ⟨ γ ⊨̃ tmIs {n} (var i) v e ⟩♯
              → pr (# (toℕ i)) ((lookup v γ) .fst) ∈ᵗ (lookup e γ) .fst
 ```
 
@@ -205,7 +205,7 @@ private
 
 ```agda
     sep-mem : (a : S) (φ : Formula S 1) (x : S)
-            → (x ∈ˢ sep a φ) ≡ ((x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))
+            → (x ∈ˢ sep a φ) ≡ ((x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ))
     sep-mem a φ = hasSeparationL a φ .fst .snd
 ```
 
@@ -266,7 +266,7 @@ module _ (B : S) where
 
 ```agda
   Sat-mem : ∀ {n} (φ : Formula S n) (x : S)
-          → (x ∈ˢ Sat φ) ≡ ((x ∈ˢ envSet B n) ∧̃ ((x ∷ []) ⊨ cond φ))
+          → (x ∈ˢ Sat φ) ≡ ((x ∈ˢ envSet B n) ∧̃ ((x ∷ []) ⊨̃ cond φ))
   Sat-mem {n} φ = sep-mem (envSet B n) (cond φ)
 ```
 
@@ -417,8 +417,8 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
   CondAtom : ∀ {n} → Term S n → Term S n
            → (S → S → Type (ℓ-suc ℓ)) → S → Type (ℓ-suc ℓ)
   CondAtom t u R z = Σ[ v ∶ S ] (Σ[ w ∶ S ]
-    (⟨ (w ∷ v ∷ z ∷ []) ⊨ tmIs t (suc zero) (suc (suc zero)) ⟩♯
-     × (⟨ (w ∷ v ∷ z ∷ []) ⊨ tmIs u zero (suc (suc zero)) ⟩♯ × R v w)))
+    (⟨ (w ∷ v ∷ z ∷ []) ⊨̃ tmIs t (suc zero) (suc (suc zero)) ⟩♯
+     × (⟨ (w ∷ v ∷ z ∷ []) ⊨̃ tmIs u zero (suc (suc zero)) ⟩♯ × R v w)))
 ```
 
 <!--en-->
@@ -432,7 +432,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 ```agda
   cond∈-in : ∀ {n} (t u : Term S n) (z : S)
            → ∥ CondAtom t u (λ v w → v .fst ∈ᵗ w .fst) z ∥♯[ ℓ ]
-           → ⟨ (z ∷ []) ⊨ cond (t ∈̇ u) ⟩♯
+           → ⟨ (z ∷ []) ⊨̃ cond (t ∈̇ u) ⟩♯
   cond∈-in t u z = map♯ (λ { (v , (w , r)) → v , ∣ w , r ∣♯ })
 ```
 
@@ -446,7 +446,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∈-out : ∀ {n} (t u : Term S n) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (t ∈̇ u) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (t ∈̇ u) ⟩♯
             → ∥ CondAtom t u (λ v w → v .fst ∈ᵗ w .fst) z ∥♯[ ℓ ]
   cond∈-out t u z h = bind♯ h
     (λ { (v , hv) → map♯ (λ { (w , r) → v , (w , r) }) hv })
@@ -463,7 +463,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 ```agda
   cond≐-in : ∀ {n} (t u : Term S n) (z : S)
            → ∥ CondAtom t u (λ v w → v .fst ≡ w .fst) z ∥♯[ ℓ ]
-           → ⟨ (z ∷ []) ⊨ cond (t ≐ u) ⟩♯
+           → ⟨ (z ∷ []) ⊨̃ cond (t ≐ u) ⟩♯
   cond≐-in t u z = map♯ (λ { (v , (w , r)) → v , ∣ w , r ∣♯ })
 ```
 
@@ -477,7 +477,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond≐-out : ∀ {n} (t u : Term S n) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (t ≐ u) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (t ≐ u) ⟩♯
             → ∥ CondAtom t u (λ v w → v .fst ≡ w .fst) z ∥♯[ ℓ ]
   cond≐-out t u z h = bind♯ h
     (λ { (v , hv) → map♯ (λ { (w , r) → v , (w , r) }) hv })
@@ -494,7 +494,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 ```agda
   CondQuant : ∀ {n} → Formula S (suc n) → S → Type (ℓ-suc ℓ)
   CondQuant a z = Σ[ x ∶ S ] (x .fst ∈ᵗ B .fst
-    × (Σ[ e' ∶ S ] (⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+    × (Σ[ e' ∶ S ] (⟨ (e' ∷ x ∷ z ∷ []) ⊨̃ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
                     × e' .fst ∈ᵗ (Sat a) .fst)))
 ```
 
@@ -508,7 +508,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∃-in : ∀ {n} (a : Formula S (suc n)) (z : S)
-           → ∥ CondQuant a z ∥♯[ ℓ ] → ⟨ (z ∷ []) ⊨ cond (∃̇ a) ⟩♯
+           → ∥ CondQuant a z ∥♯[ ℓ ] → ⟨ (z ∷ []) ⊨̃ cond (∃̇ a) ⟩♯
   cond∃-in a z = map♯ (λ { (x , (x∈ , (e' , r))) → x , (x∈ , ∣ e' , r ∣♯) })
 ```
 
@@ -522,7 +522,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∃-out : ∀ {n} (a : Formula S (suc n)) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (∃̇ a) ⟩♯ → ∥ CondQuant a z ∥♯[ ℓ ]
+            → ⟨ (z ∷ []) ⊨̃ cond (∃̇ a) ⟩♯ → ∥ CondQuant a z ∥♯[ ℓ ]
   cond∃-out a z h = bind♯ h
     (λ { (x , (x∈ , hv)) → map♯ (λ { (e' , r) → x , (x∈ , (e' , r)) }) hv })
 ```
@@ -538,9 +538,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 ```agda
   cond∀-in : ∀ {n} (a : Formula S (suc n)) (z : S)
            → ((x e' : S) → x .fst ∈ᵗ B .fst
-              → ⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+              → ⟨ (e' ∷ x ∷ z ∷ []) ⊨̃ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
               → e' .fst ∈ᵗ (Sat a) .fst)
-           → ⟨ (z ∷ []) ⊨ cond (∀̇ a) ⟩♯
+           → ⟨ (z ∷ []) ⊨̃ cond (∀̇ a) ⟩♯
 ```
 
 <!--en-->
@@ -565,9 +565,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∀-out : ∀ {n} (a : Formula S (suc n)) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (∀̇ a) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (∀̇ a) ⟩♯
             → ((x e' : S) → x .fst ∈ᵗ B .fst
-               → ⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+               → ⟨ (e' ∷ x ∷ z ∷ []) ⊨̃ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
                → e' .fst ∈ᵗ (Sat a) .fst)
 ```
 
@@ -595,7 +595,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
   CondBnd : ∀ {n} → Formula S (suc n) → S → S → Type (ℓ-suc ℓ)
   CondBnd a z w = Σ[ x ∶ S ] ((x .fst ∈ᵗ B .fst × x .fst ∈ᵗ w .fst)
     × (Σ[ e' ∶ S ]
-        (⟨ (e' ∷ x ∷ w ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+        (⟨ (e' ∷ x ∷ w ∷ z ∷ []) ⊨̃ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
          × e' .fst ∈ᵗ (Sat a) .fst)))
 ```
 
@@ -609,9 +609,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∃∈-in : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-            → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+            → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨̃ tmIs t zero (suc zero) ⟩♯
                              × ∥ CondBnd a z w ∥♯[ ℓ ])) ∥♯[ ℓ ]
-            → ⟨ (z ∷ []) ⊨ cond (∃̇∈ t a) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (∃̇∈ t a) ⟩♯
 ```
 
 <!--en-->
@@ -639,8 +639,8 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∃∈-out : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-             → ⟨ (z ∷ []) ⊨ cond (∃̇∈ t a) ⟩♯
-             → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+             → ⟨ (z ∷ []) ⊨̃ cond (∃̇∈ t a) ⟩♯
+             → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨̃ tmIs t zero (suc zero) ⟩♯
                               × ∥ CondBnd a z w ∥♯[ ℓ ])) ∥♯[ ℓ ]
 ```
 
@@ -669,7 +669,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∀∈-in : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-            → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+            → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨̃ tmIs t zero (suc zero) ⟩♯
                → (x e' : S) → x .fst ∈ᵗ B .fst → x .fst ∈ᵗ w .fst
 ```
 
@@ -683,9 +683,9 @@ The extension `e'`{.Agda} is recognized by `consAtL`{.Agda} in the environment `
 
 ```agda
                → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
-                    ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+                    ⊨̃ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
                → e' .fst ∈ᵗ (Sat a) .fst)
-            → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (∀̇∈ t a) ⟩♯
 ```
 
 <!--en-->
@@ -710,8 +710,8 @@ The extension `e'`{.Agda} is recognized by `consAtL`{.Agda} in the environment `
 
 ```agda
   cond∀∈-out : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-             → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩♯
-             → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+             → ⟨ (z ∷ []) ⊨̃ cond (∀̇∈ t a) ⟩♯
+             → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨̃ tmIs t zero (suc zero) ⟩♯
 ```
 
 <!--en-->
@@ -725,7 +725,7 @@ The values `w`{.Agda} of the bounding term are recognized by `tmIs`{.Agda}, and 
 ```agda
                 → (x e' : S) → x .fst ∈ᵗ B .fst → x .fst ∈ᵗ w .fst
                 → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
-                     ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+                     ⊨̃ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
                 → e' .fst ∈ᵗ (Sat a) .fst)
 ```
 

@@ -37,7 +37,7 @@ open import Base.DoubleNegationSheaf
 open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing; NullResizing; lowerNull )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; _∈_; 𝒮ᵥ; elimProp; elimNull; isSheafV♯; ∈-small )
+open import V.Hierarchy {ℓ} using ( V♯; sett; glue; glue-β; _∈_; 𝒮̃ᵥ; elimProp; elimNull; isSheafV♯; ∈-small )
 open import StableLogic {ℓ}
 open import StableTruth {ℓ} using ( ∅; one; ∅∈one; ∅∉∅ )
 open import Description {ℓ}
@@ -51,7 +51,7 @@ open import AtomMap {ℓ} using ( IrrefutableResizing; PropResizing )
 
 open import Cubical.Foundations.Equiv using ( isEquiv; propBiimpl→Equiv; retEq )
 import Cubical.HITs.PropositionalTruncation as PT
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ------------------------------------------------------------------------
 -- (F3a) IrrefutableResizing is propositional resizing

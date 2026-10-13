@@ -36,11 +36,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_ )
 import FOL.ZFModel
 import V.Description
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-small )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ; isSheafV♯; ∈-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫≃ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; _⊨_; module Stable )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset; Lset→isL; _⊨̃_; 𝒮̄ʟ )
 open import L.Stage {ℓ} Ω♯r using ( stable∃L )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
@@ -55,36 +55,36 @@ open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 <!--en-->
 ## The setting
 
-We work in the structure `𝒮ʟ`{.Agda} of the constructible universe. Opening it brings into scope the carrier `S`{.Agda} of constructible sets and their membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}.
+We work in the structure `𝒮̃ʟ`{.Agda} of the constructible universe. Opening it brings into scope the carrier `S`{.Agda} of constructible sets and their membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## 设定
 
-我们在可构造宇宙的结构 `𝒮ʟ`{.Agda} 中工作。打开它，可构造集合的载体 `S`{.Agda} 及其成员关系 `_∈ˢ_`{.Agda} 便进入作用域，后者的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。
+我们在可构造宇宙的结构 `𝒮̃ʟ`{.Agda} 中工作。打开它，可构造集合的载体 `S`{.Agda} 及其成员关系 `_∈ˢ_`{.Agda} 便进入作用域，后者的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 設定
 
-構成可能宇宙の構造 `𝒮ʟ`{.Agda} の中で考える。これを開くと、構成可能集合の台 `S`{.Agda} とその帰属 `_∈ˢ_`{.Agda} が使えるようになる。この帰属の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。
+構成可能宇宙の構造 `𝒮̃ʟ`{.Agda} の中で考える。これを開くと、構成可能集合の台 `S`{.Agda} とその帰属 `_∈ˢ_`{.Agda} が使えるようになる。この帰属の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The theorem of this chapter is read in the model, and the model reads the constructible universe in the stable reading. The module `ModelL`{.Agda} collects the vocabulary of that reading over `Stable.𝒮ʟ`{.Agda}, among it the record `isZFModel`{.Agda} of the axioms of ZF; `LS`{.Agda} is the stable structure itself and `TV`{.Agda} its truth values. The construction below works in the sheaf reading of the constructible universe and takes from the model only its intersection. Satisfaction of a formula in an environment of constructible sets is again written `γ ⊨ φ`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. The lemma `SV.stable∈`{.Agda} of the stable reading of the hierarchy says that membership is stable.
+The theorem of this chapter is read in the model, and the model reads the constructible universe in the stable reading. The module `ModelL`{.Agda} collects the vocabulary of that reading over `𝒮̄ʟ`{.Agda}, among it the record `isZFModel`{.Agda} of the axioms of ZF; `LS`{.Agda} is the stable structure itself and `TV`{.Agda} its truth values. The construction below works in the sheaf reading of the constructible universe and takes from the model only its intersection. Satisfaction of a formula in an environment of constructible sets is again written `γ ⊨̃ φ`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. The lemma `stable∈`{.Agda} of the stable reading of the hierarchy says that membership is stable.
 <!--zh-->
-本章的定理在模型中解读，而模型在稳定读法中解释可构造宇宙。模块 `ModelL`{.Agda} 汇集 `Stable.𝒮ʟ`{.Agda} 之上这种读法的词汇，其中有 ZF 公理的 record `isZFModel`{.Agda}；`LS`{.Agda} 是稳定结构本身，`TV`{.Agda} 是它的真值。下面的构造在可构造宇宙的层读法中进行，只从模型中取用交。公式在可构造集合的环境中的满足关系仍写作 `γ ⊨ φ`{.Agda}，它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。累积层级稳定读法中的引理 `SV.stable∈`{.Agda} 说成员关系是稳定的。
+本章的定理在模型中解读，而模型在稳定读法中解释可构造宇宙。模块 `ModelL`{.Agda} 汇集 `𝒮̄ʟ`{.Agda} 之上这种读法的词汇，其中有 ZF 公理的 record `isZFModel`{.Agda}；`LS`{.Agda} 是稳定结构本身，`TV`{.Agda} 是它的真值。下面的构造在可构造宇宙的层读法中进行，只从模型中取用交。公式在可构造集合的环境中的满足关系仍写作 `γ ⊨̃ φ`{.Agda}，它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。累积层级稳定读法中的引理 `stable∈`{.Agda} 说成员关系是稳定的。
 <!--ja-->
-本章の定理はモデルの中で読まれ、モデルは構成可能宇宙を安定な読み方で読む。モジュール `ModelL`{.Agda} は `Stable.𝒮ʟ`{.Agda} の上のこの読み方の語彙を集めたもので、ZF の公理の record `isZFModel`{.Agda} を含む。`LS`{.Agda} は安定な構造そのもの、`TV`{.Agda} はその真理値である。以下の構成は構成可能宇宙の層の読み方の中で行い、モデルからは共通部分だけを使う。論理式の構成可能集合の環境における充足関係はやはり `γ ⊨ φ`{.Agda} と書く。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。累積階層の安定な読み方の補題 `SV.stable∈`{.Agda} は、帰属が安定であることを述べる。
+本章の定理はモデルの中で読まれ、モデルは構成可能宇宙を安定な読み方で読む。モジュール `ModelL`{.Agda} は `𝒮̄ʟ`{.Agda} の上のこの読み方の語彙を集めたもので、ZF の公理の record `isZFModel`{.Agda} を含む。`LS`{.Agda} は安定な構造そのもの、`TV`{.Agda} はその真理値である。以下の構成は構成可能宇宙の層の読み方の中で行い、モデルからは共通部分だけを使う。論理式の構成可能集合の環境における充足関係はやはり `γ ⊨̃ φ`{.Agda} と書く。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。累積階層の安定な読み方の補題 `stable∈`{.Agda} は、帰属が安定であることを述べる。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel Stable.𝒮ʟ stableTruth
+module ModelL = FOL.ZFModel 𝒮̄ʟ stableTruth
 open ModelL using ( isZFModel )
-private module LS = ZFStructure Stable.𝒮ʟ
+private module LS = ZFStructure 𝒮̄ʟ
 private module TV = TruthValues (stableTruth S)
-private module SV = V.Description.Stable {ℓ}
+open V.Description using ( stable∈; ∈→; ∈←; ≈← )
 ```
 
 <!--en-->
@@ -333,7 +333,7 @@ The function `atMember`{.Agda} turns a witness `y`{.Agda} of `inh`{.Agda} into a
 
 ```agda
     Predecessor : S → S → S → Type (ℓ-suc ℓ)
-    Predecessor x z w = ⟨ w ∈ˢ x ⟩♯ × ⟨ (w ∷ x ∷ z ∷ []) ⊨ appC rel zero (suc (suc zero)) ⟩♯
+    Predecessor x z w = ⟨ w ∈ˢ x ⟩♯ × ⟨ (w ∷ x ∷ z ∷ []) ⊨̃ appC rel zero (suc (suc zero)) ⟩♯
 
     Out : S → Type (ℓ-suc ℓ)
     Out z = ∥ Σ[ x ∶ S ] (⟨ x ∈ˢ a ⟩♯ × Least′ x z) ∥♯[ ℓ ]
@@ -366,7 +366,7 @@ The function `atMember`{.Agda} turns a witness `y`{.Agda} of `inh`{.Agda} into a
   opaque
     unfolding Pick
 
-    pick-in : (x : S) → ⟨ x ∈ˢ a ⟩♯ → (z : S) → Least′ x z → ⟨ (z ∷ []) ⊨ Pick a rel ⟩♯
+    pick-in : (x : S) → ⟨ x ∈ˢ a ⟩♯ → (z : S) → Least′ x z → ⟨ (z ∷ []) ⊨̃ Pick a rel ⟩♯
 ```
 
 <!--en-->
@@ -446,7 +446,7 @@ A predecessor that merely exists is refuted too. The goal is the empty type, whi
 <!--/-->
 
 ```agda
-    pick-out : (z : S) → ⟨ (z ∷ []) ⊨ Pick a rel ⟩♯ → Out z
+    pick-out : (z : S) → ⟨ (z ∷ []) ⊨̃ Pick a rel ⟩♯ → Out z
     pick-out z = map♯ atTwo
       where
 ```
@@ -504,7 +504,7 @@ It remains to show that `b`{.Agda} satisfies `appC`{.Agda}. The representing set
 ```agda
           hpr : pr (b .fst) (z .fst) ∈ᵗ rel .fst
           hpr = B.orderL-fill b (z .fst , hz) lt
-          hap : ⟨ (elt b ∷ x ∷ z ∷ []) ⊨ appC rel zero (suc (suc zero)) ⟩♯
+          hap : ⟨ (elt b ∷ x ∷ z ∷ []) ⊨̃ appC rel zero (suc (suc zero)) ⟩♯
           hap = subst ⟨_⟩♯ (sym (appC-adequate rel zero (suc (suc zero)) (elt b ∷ x ∷ z ∷ []))) hpr
 ```
 
@@ -546,10 +546,10 @@ Both follow from the specification of separation: an element belongs to `transve
 
 ```agda
   private
-    inC : (z : S) → z .fst ∈ᵗ Lset β → ⟨ (z ∷ []) ⊨ Pick a rel ⟩♯ → ⟨ z ∈ˢ transversalSet ⟩♯
+    inC : (z : S) → z .fst ∈ᵗ Lset β → ⟨ (z ∷ []) ⊨̃ Pick a rel ⟩♯ → ⟨ z ∈ˢ transversalSet ⟩♯
     inC z hL hp = subst ⟨_⟩♯ (sym (hasSeparationL (LsetS β oβ) (Pick a rel) .fst .snd z)) (hL , hp)
 
-    outC : (z : S) → ⟨ z ∈ˢ transversalSet ⟩♯ → ⟨ (z ∷ []) ⊨ Pick a rel ⟩♯
+    outC : (z : S) → ⟨ z ∈ˢ transversalSet ⟩♯ → ⟨ (z ∷ []) ⊨̃ Pick a rel ⟩♯
     outC z h = (subst ⟨_⟩♯ (hasSeparationL (LsetS β oβ) (Pick a rel) .fst .snd z) h) .snd
 ```
 
@@ -600,20 +600,20 @@ The candidate for the unique element is `m`{.Agda}, regarded as an element `z₀
 ```
 
 <!--en-->
-By the specification of the intersection, an element belongs to `transversalSet ∩ x`{.Agda} exactly when it belongs to both sets. The specification is stated in the stable reading of the model; `SV.∈←`{.Agda} and `SV.∈→`{.Agda} pass between its sealed membership and the membership type.
+By the specification of the intersection, an element belongs to `transversalSet ∩ x`{.Agda} exactly when it belongs to both sets. The specification is stated in the stable reading of the model; `∈←`{.Agda} and `∈→`{.Agda} pass between its sealed membership and the membership type.
 <!--zh-->
-按交的规格，元素属于 `transversalSet ∩ x`{.Agda}，当且仅当它同时属于两个集合。这个规格在模型的稳定读法中陈述；`SV.∈←`{.Agda} 与 `SV.∈→`{.Agda} 在其封住的成员关系与成员关系类型之间往返。
+按交的规格，元素属于 `transversalSet ∩ x`{.Agda}，当且仅当它同时属于两个集合。这个规格在模型的稳定读法中陈述；`∈←`{.Agda} 与 `∈→`{.Agda} 在其封住的成员关系与成员关系类型之间往返。
 <!--ja-->
-共通部分の仕様により、要素が `transversalSet ∩ x`{.Agda} に属するのは、両方の集合に属するときに限る。この仕様はモデルの安定な読み方で述べられており、`SV.∈←`{.Agda} と `SV.∈→`{.Agda} がその封じられた帰属と帰属の型の間を行き来する。
+共通部分の仕様により、要素が `transversalSet ∩ x`{.Agda} に属するのは、両方の集合に属するときに限る。この仕様はモデルの安定な読み方で述べられており、`∈←`{.Agda} と `∈→`{.Agda} がその封じられた帰属と帰属の型の間を行き来する。
 <!--/-->
 
 ```agda
       inMeet : (z : S) → ⟨ z ∈ˢ transversalSet ⟩♯ → ⟨ z ∈ˢ x ⟩♯ → ⟨ z ∈ˢ (transversalSet ∩ x) ⟩♯
-      inMeet z hc hx = SV.∈→ (subst ⟨_⟩♯ (sym (∩-spec transversalSet x z)) (SV.∈← hc , SV.∈← hx))
+      inMeet z hc hx = ∈→ (subst ⟨_⟩♯ (sym (∩-spec transversalSet x z)) (∈← hc , ∈← hx))
 
       outMeet : (z : S) → ⟨ z ∈ˢ (transversalSet ∩ x) ⟩♯ → ⟨ z ∈ˢ transversalSet ⟩♯ × ⟨ z ∈ˢ x ⟩♯
-      outMeet z h = SV.∈→ (both .fst) , SV.∈→ (both .snd)
-        where both = subst ⟨_⟩♯ (∩-spec transversalSet x z) (SV.∈← h)
+      outMeet z h = ∈→ (both .fst) , ∈→ (both .snd)
+        where both = subst ⟨_⟩♯ (∩-spec transversalSet x z) (∈← h)
 ```
 
 <!--en-->
@@ -804,8 +804,8 @@ Nonemptiness in the form that `Trans`{.Agda} needs: membership is stable, so `st
 
 ```agda
   inh₀ : (x : S) → ⟨ x ∈ˢ a ⟩♯ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]
-  inh₀ x m = stable∃L ds (λ y → y ∈ˢ x) (λ y → SV.stable∈ (y .fst) (x .fst))
-    λ j → inh x (SV.∈← m) (rec₁ isProp⊥ λ (y , h) → j ∣ y , SV.∈→ h ∣♯)
+  inh₀ x m = stable∃L ds (λ y → y ∈ˢ x) (λ y → stable∈ (y .fst) (x .fst))
+    λ j → inh x (∈← m) (rec₁ isProp⊥ λ (y , h) → j ∣ y , ∈→ h ∣♯)
 ```
 
 <!--en-->
@@ -818,7 +818,7 @@ Disjointness in that form: a sheaf existential of a common element implies its d
 
 ```agda
   disj₀ : (x y : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ y ∈ˢ a ⟩♯ → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩♯ × ⟨ z ∈ˢ y ⟩♯) ∥♯[ ℓ ] → x ≡ y
-  disj₀ x y m m' t = disj x y (SV.∈← m) (SV.∈← m') λ j → absurd♯ (λ (z , p , q) → j ∣ z , SV.∈← p , SV.∈← q ∣₁) t
+  disj₀ x y m m' t = disj x y (∈← m) (∈← m') λ j → absurd♯ (λ (z , p , q) → j ∣ z , ∈← p , ∈← q ∣₁) t
 ```
 
 <!--en-->
@@ -844,9 +844,9 @@ Each member meets the transversal exactly once, in the stable reading: the centr
 
 ```agda
   once : (x : S) → ⟨ x LS.∈ˢ a ⟩♯ → ⟨ ModelL.∃!ˢ (λ z → z LS.∈ˢ (T.transversalSet ∩ x)) ⟩♯
-  once x m = (λ j → j ∣ c .fst .fst , SV.∈← (c .fst .snd) ∣₁)
-           , λ z w h → SV.≈← (cong (λ p → p .fst .fst) (sym (c .snd (z , SV.∈→ (h .fst))) ∙ c .snd (w , SV.∈→ (h .snd))))
-    where c = T.transversal x (SV.∈→ m)
+  once x m = (λ j → j ∣ c .fst .fst , ∈← (c .fst .snd) ∣₁)
+           , λ z w h → ≈← (cong (λ p → p .fst .fst) (sym (c .snd (z , ∈→ (h .fst))) ∙ c .snd (w , ∈→ (h .snd))))
+    where c = T.transversal x (∈→ m)
 ```
 
 <!--en-->

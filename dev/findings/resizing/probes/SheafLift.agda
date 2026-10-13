@@ -29,7 +29,7 @@ open import OuterPart using ( Ω♭ )
 open import Base.InternalClassical using ( LEM )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; _∈_; 𝒮ᵥ; Path♯; nullPath; ∈-small; ∈-smallNull; extensionality )
+  using ( V♯; sett; _∈_; 𝒮̃ᵥ; Path♯; nullPath; ∈-small; ∈-smallNull; extensionality )
 open import StableLogic {ℓ} using ( Ω⁺; ∀⁺; _⇒⁺_; isPropΩ⁺; Stable≡ )
 open import StableTruth {ℓ} using ( ∅; one; ∅∈one; ∅∉∅; ≈⁺; ∈⁺ )
 open import ExtractionTransfer {ℓ} using ( Sheaf⁺ )
@@ -39,7 +39,7 @@ open import UniformCollapse {ℓ} using ( nr→uniformLift )
 open import Cubical.Foundations.Prelude using ( isContr→isProp )
 open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv; retEq )
 open import Cubical.Data.Sum using ( isProp⊎ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ------------------------------------------------------------------------
 -- Preliminaries: the decision of a proposition is a proposition and irrefutable;

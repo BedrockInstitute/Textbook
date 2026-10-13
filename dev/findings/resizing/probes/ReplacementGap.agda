@@ -16,13 +16,13 @@ open import Base.DoubleNegationSheaf
 open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing; StableResizing; lowerNull )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮ᵥ; isSheafV♯; presented )
+open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮̃ᵥ; isSheafV♯; presented )
 open import StableLogic {ℓ}
 open import Completion {ℓ} using ( _⇔⁺_ )
 open import SheafifiedV {ℓ}
 open import LSheafified {ℓ} using ( ᵗ→mem; η-≡; cover∈; predSeparation⁺ )
 
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 private
   ⊥ₚ : hProp ℓ-zero

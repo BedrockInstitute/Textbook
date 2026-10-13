@@ -21,7 +21,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; ⟨_⟩♯; Ω♯⁺; Ω♯⁺≡; ∥∥♯→¬¬; nullΠ; null∧; null¬; extract; module Connectives )
 open import Base.Resizing using ( Ω♯Resizing )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ; nullPath; isSheafV♯; ∈-induction; extensionalV )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ; nullPath; isSheafV♯; ∈-induction; extensionalV )
 open import StableLogic {ℓ}
 open import Description {ℓ} using ( stableV♯ )
 open import ExtractionTransfer {ℓ} using ( Unique )
@@ -32,7 +32,7 @@ open import Replacement {ℓ} using ( ImageShift )
 open import ImageShiftForms {ℓ} using ( Replacement⁺; imageShift→replacement⁺ )
 
 open import Cubical.Foundations.HLevels using ( inhProp→isContr )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
 ------------------------------------------------------------------------
 -- (G1) the internal least-element principle, with no assumption

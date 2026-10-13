@@ -31,12 +31,12 @@ module L.Cardinal {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_] )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; suc-ord )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset→isL; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; Lset→isL; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Ordinal.SquareLaw {ℓ} Ω♯r using ( ordSWO )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
@@ -49,24 +49,24 @@ open import L.Coding.Injection {ℓ} Ω♯r using ( injAt )
 
 Cardinality inside `L` needs two comparisons. A function between the small types that present two sets compares them from outside, and it is concrete data. A statement made inside `L` has to be witnessed by a graph that is itself constructible, since only such graphs are visible to the formulas of the model. This chapter defines both notions and keeps their strength visible: functions and graph codes carry data, while the internal comparison that defines cardinals retains only a sheaf existential.
 
-Two settings are in view. The cumulative hierarchy `V♯`{.Agda} supplies raw sets, and the constructible universe supplies the sets that belong to `L`. Opening the structure `𝒮ʟ`{.Agda} gives its carrier `S`{.Agda}. An element `a : S`{.Agda} has an underlying set `a .fst`{.Agda} of the hierarchy together with a certificate that it is constructible. Membership between underlying sets has the underlying type `x .fst ∈ᵗ a .fst`{.Agda}, while a quantifier over `S`{.Agda} ranges only over constructible sets.
+Two settings are in view. The cumulative hierarchy `V♯`{.Agda} supplies raw sets, and the constructible universe supplies the sets that belong to `L`. Opening the structure `𝒮̃ʟ`{.Agda} gives its carrier `S`{.Agda}. An element `a : S`{.Agda} has an underlying set `a .fst`{.Agda} of the hierarchy together with a certificate that it is constructible. Membership between underlying sets has the underlying type `x .fst ∈ᵗ a .fst`{.Agda}, while a quantifier over `S`{.Agda} ranges only over constructible sets.
 <!--zh-->
 ## 可构造集合与两种单射
 
 在 `L` 内部谈基数需要两种比较。呈现两个集合的小类型之间的函数，从外部比较这两个集合，它是具体的数据。而在 `L` 内部作出的陈述，必须由一个本身可构造的图来见证，因为只有这样的图才能被模型的公式看到。本章定义这两个概念，并让它们的强度保持可见：函数与图的编码携带数据，而定义基数的内部比较只保留一个层化存在量化。
 
-这里有两个场景。累积层级 `V♯`{.Agda} 提供裸的集合，可构造宇宙提供属于 `L` 的集合。打开结构 `𝒮ʟ`{.Agda} 就得到它的载体 `S`{.Agda}。元素 `a : S`{.Agda} 有[层级]{.term-ref #hierarchy}的[底层]{.gloss}集合 `a .fst`{.Agda}，并带有它可构造的证书。[底层]{.gloss}集合之间的成员关系有底层类型 `x .fst ∈ᵗ a .fst`{.Agda}，而对 `S`{.Agda} 的量词只取遍可构造集合。
+这里有两个场景。累积层级 `V♯`{.Agda} 提供裸的集合，可构造宇宙提供属于 `L` 的集合。打开结构 `𝒮̃ʟ`{.Agda} 就得到它的载体 `S`{.Agda}。元素 `a : S`{.Agda} 有[层级]{.term-ref #hierarchy}的[底层]{.gloss}集合 `a .fst`{.Agda}，并带有它可构造的证书。[底层]{.gloss}集合之间的成员关系有底层类型 `x .fst ∈ᵗ a .fst`{.Agda}，而对 `S`{.Agda} 的量词只取遍可构造集合。
 <!--ja-->
 ## 構成可能集合と二種類の単射
 
 `L` の内部で基数を語るには、二つの比較が要る。二つの集合を提示する小さな型の間の関数は、外側から二つの集合を比べるもので、具体的なデータである。`L` の内部で述べる主張は、それ自身が構成可能なグラフによって証拠づけられなければならない。モデルの論理式が見えるのは、そのようなグラフだけだからである。本章は両方の概念を定義し、その強さが見えるようにしておく。関数とグラフの符号はデータを運ぶが、基数を定義する内部の比較が保つのは層化存在量化だけである。
 
-二つの場面を考える。累積階層 `V♯`{.Agda} は裸の集合を供給し、構成可能宇宙は `L` に属する集合を供給する。構造 `𝒮ʟ`{.Agda} を開くと、その台 `S`{.Agda} が使える。要素 `a : S`{.Agda} は、階層の基礎となる集合 `a .fst`{.Agda} と、それが構成可能であることの証明書をもつ。基礎となる集合の間の帰属は基礎型 `x .fst ∈ᵗ a .fst`{.Agda} をもち、`S`{.Agda} に対する量化子は構成可能集合だけを走る。
+二つの場面を考える。累積階層 `V♯`{.Agda} は裸の集合を供給し、構成可能宇宙は `L` に属する集合を供給する。構造 `𝒮̃ʟ`{.Agda} を開くと、その台 `S`{.Agda} が使える。要素 `a : S`{.Agda} は、階層の基礎となる集合 `a .fst`{.Agda} と、それが構成可能であることの証明書をもつ。基礎となる集合の間の帰属は基礎型 `x .fst ∈ᵗ a .fst`{.Agda} をもち、`S`{.Agda} に対する量化子は構成可能集合だけを走る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -78,16 +78,16 @@ The constructible structure also has an internal subset relation. For `a`{.Agda}
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ sheafTruth
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( _⊆ˢ_ )
 ```
 
 <!--en-->
-The satisfaction symbol `_⊨_`{.Agda} is fixed to the interpretation in the constructible structure. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. In a judgment `γ ⊨ φ`{.Agda}, the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. This is the semantic content of the first three conditions of `InjCode`{.Agda} below: they are statements of the object language that hold inside `L`, even though they are proved in the ambient type theory.
+The satisfaction symbol `_⊨̃_`{.Agda} is fixed to the interpretation in the constructible structure. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. In a judgment `γ ⊨̃ φ`{.Agda}, the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. This is the semantic content of the first three conditions of `InjCode`{.Agda} below: they are statements of the object language that hold inside `L`, even though they are proved in the ambient type theory.
 <!--zh-->
-满足关系符号 `_⊨_`{.Agda} 固定为可构造结构中的解释。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。在判断 `γ ⊨ φ`{.Agda} 中，环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。这就是下面 `InjCode`{.Agda} 前三个条件的语义内容：它们是在 `L` 内部成立的对象语言陈述，尽管证明是在外围的类型论中进行的。
+满足关系符号 `_⊨̃_`{.Agda} 固定为可构造结构中的解释。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。在判断 `γ ⊨̃ φ`{.Agda} 中，环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。这就是下面 `InjCode`{.Agda} 前三个条件的语义内容：它们是在 `L` 内部成立的对象语言陈述，尽管证明是在外围的类型论中进行的。
 <!--ja-->
-充足の記号 `_⊨_`{.Agda} は、構成可能構造での解釈に固定される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。判断 `γ ⊨ φ`{.Agda} では、環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。これが以下の `InjCode`{.Agda} の最初の三つの条件の意味内容である。これらは `L` の内部で成り立つ対象言語の主張であり、その証明は外側の型理論で行われる。
+充足の記号 `_⊨̃_`{.Agda} は、構成可能構造での解釈に固定される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。判断 `γ ⊨̃ φ`{.Agda} では、環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。これが以下の `InjCode`{.Agda} の最初の三つの条件の意味内容である。これらは `L` の内部で成り立つ対象言語の主張であり、その証明は外側の型理論で行われる。
 <!--/-->
 
 <!--en-->
@@ -265,8 +265,8 @@ A constructible set `F`{.Agda} codes an injection from `a`{.Agda} to `b`{.Agda} 
 ```agda
 InjCode : S → S → S → Type (ℓ-suc ℓ)
 InjCode F a b =
-    ⟨ (F ∷ a ∷ []) ⊨ svAt zero ⟩♯
-  × ⟨ (F ∷ a ∷ []) ⊨ domAt zero (suc zero) ⟩♯
+    ⟨ (F ∷ a ∷ []) ⊨̃ svAt zero ⟩♯
+  × ⟨ (F ∷ a ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯
 ```
 
 <!--en-->
@@ -278,7 +278,7 @@ The third condition is injectivity, by `injAt`{.Agda}: two entries with the same
 <!--/-->
 
 ```agda
-  × ⟨ (F ∷ a ∷ []) ⊨ injAt zero ⟩♯
+  × ⟨ (F ∷ a ∷ []) ⊨̃ injAt zero ⟩♯
   × ((x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst → y .fst ∈ᵗ b .fst)
 ```
 

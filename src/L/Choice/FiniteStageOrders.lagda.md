@@ -33,7 +33,7 @@ open import Base.DoubleNegationSheaf
 open import Base.InternalClassical using ( hasSize; byCasesˢ; null→stableˢ; excluded-middleˢ; ∥∥♯-small; decided-small )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; ∈-small )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; ∈-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; ∃∈-small )
 open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→ )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; numeral-ord )
@@ -45,20 +45,20 @@ open import L.WellOrder.Base {ℓ} using ( Tri; lt; eq; gt; triDec; SWO♯; modu
 <!--en-->
 ## Sets, membership and classical reasoning
 
-The sets of this chapter are elements of the carrier `S`{.Agda} of the structure `𝒮ᵥ`{.Agda} of the cumulative hierarchy. Opening that structure brings `S`{.Agda} into scope, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value of `x`{.Agda} and `y`{.Agda}, a [null proposition]{.term-ref #null-proposition}. The metatheory has no excluded middle, and yet this chapter needs no resizing for its classical reasoning: every proposition it decides has a small copy, a proposition at level `ℓ`{.Agda} equivalent to it, and for such propositions classical reasoning is free. Membership has small copies by `∈-small`{.Agda}. For a proposition with a small copy, `excluded-middleˢ`{.Agda} decides it inside a [sheaf existential]{.term-ref #sheaf-existential}, `byCasesˢ`{.Agda} uses such a decision to prove a null goal, and `null→stableˢ`{.Agda} removes a double negation from it when it is null. New small copies come from three sources: `decided-small`{.Agda} for a null proposition that is decided in the sheaf existential, `∥∥♯-small`{.Agda} for the sheaf existential of a type that has maps to and from a small type, and `∃∈-small`{.Agda} for a sheaf existential bounded by the members of a set. In every use below the goal is a null proposition, which is why a decision that exists only in the sheaf existential suffices.
+The sets of this chapter are elements of the carrier `S`{.Agda} of the structure `𝒮̃ᵥ`{.Agda} of the cumulative hierarchy. Opening that structure brings `S`{.Agda} into scope, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value of `x`{.Agda} and `y`{.Agda}, a [null proposition]{.term-ref #null-proposition}. The metatheory has no excluded middle, and yet this chapter needs no resizing for its classical reasoning: every proposition it decides has a small copy, a proposition at level `ℓ`{.Agda} equivalent to it, and for such propositions classical reasoning is free. Membership has small copies by `∈-small`{.Agda}. For a proposition with a small copy, `excluded-middleˢ`{.Agda} decides it inside a [sheaf existential]{.term-ref #sheaf-existential}, `byCasesˢ`{.Agda} uses such a decision to prove a null goal, and `null→stableˢ`{.Agda} removes a double negation from it when it is null. New small copies come from three sources: `decided-small`{.Agda} for a null proposition that is decided in the sheaf existential, `∥∥♯-small`{.Agda} for the sheaf existential of a type that has maps to and from a small type, and `∃∈-small`{.Agda} for a sheaf existential bounded by the members of a set. In every use below the goal is a null proposition, which is why a decision that exists only in the sheaf existential suffices.
 <!--zh-->
 ## 集合、成员关系与经典推理
 
-本章的集合都是累积层级的结构 `𝒮ᵥ`{.Agda} 的载体 `S`{.Agda} 的元素。打开这个结构，`S`{.Agda} 便进入作用域，而 `x ∈ᵗ y`{.Agda} 是 `x`{.Agda} 与 `y`{.Agda} 的成员关系真值的底层类型，是一个[零化命题]{.term-ref #null-proposition}。元理论中没有排中律，但本章的经典推理无需任何降级：本章所判定的每个命题都有小副本，即等级 `ℓ`{.Agda} 上与之等价的命题，而对这样的命题，经典推理是免费的。成员关系由 `∈-small`{.Agda} 有小副本。对有小副本的命题，`excluded-middleˢ`{.Agda} 在[层化存在量化]{.term-ref #sheaf-existential}之中判定它，`byCasesˢ`{.Agda} 用这样的判定证明零化的目标，`null→stableˢ`{.Agda} 则在它是零化命题时消去其双重否定。新的小副本有三个来源：`decided-small`{.Agda} 用于在层化存在量化中被判定的零化命题，`∥∥♯-small`{.Agda} 用于与某个小类型之间有来回映射的类型的层化存在量化，`∃∈-small`{.Agda} 用于以某个集合的成员为界的层化存在量化。下文的每一次使用，目标都是零化命题，这正是只存在于层化存在量化之中的判定已经足够的原因。
+本章的集合都是累积层级的结构 `𝒮̃ᵥ`{.Agda} 的载体 `S`{.Agda} 的元素。打开这个结构，`S`{.Agda} 便进入作用域，而 `x ∈ᵗ y`{.Agda} 是 `x`{.Agda} 与 `y`{.Agda} 的成员关系真值的底层类型，是一个[零化命题]{.term-ref #null-proposition}。元理论中没有排中律，但本章的经典推理无需任何降级：本章所判定的每个命题都有小副本，即等级 `ℓ`{.Agda} 上与之等价的命题，而对这样的命题，经典推理是免费的。成员关系由 `∈-small`{.Agda} 有小副本。对有小副本的命题，`excluded-middleˢ`{.Agda} 在[层化存在量化]{.term-ref #sheaf-existential}之中判定它，`byCasesˢ`{.Agda} 用这样的判定证明零化的目标，`null→stableˢ`{.Agda} 则在它是零化命题时消去其双重否定。新的小副本有三个来源：`decided-small`{.Agda} 用于在层化存在量化中被判定的零化命题，`∥∥♯-small`{.Agda} 用于与某个小类型之间有来回映射的类型的层化存在量化，`∃∈-small`{.Agda} 用于以某个集合的成员为界的层化存在量化。下文的每一次使用，目标都是零化命题，这正是只存在于层化存在量化之中的判定已经足够的原因。
 <!--ja-->
 ## 集合、所属と古典的推論
 
-本章の集合は、累積階層の構造 `𝒮ᵥ`{.Agda} の台 `S`{.Agda} の元である。この構造を開くと `S`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} は `x`{.Agda} と `y`{.Agda} の所属の真理値の基礎型、すなわち[零化命題]{.term-ref #null-proposition}である。メタ理論には排中律がないが、本章の古典的推論にはリサイズがまったく要らない。本章が判定する命題はどれも小さな複製、すなわちそれと同値なレベル `ℓ`{.Agda} の命題をもち、そのような命題については古典的推論が無償で使えるからである。所属は `∈-small`{.Agda} により小さな複製をもつ。小さな複製をもつ命題について、`excluded-middleˢ`{.Agda} はそれを[層化存在量化]{.term-ref #sheaf-existential}の中で判定し、`byCasesˢ`{.Agda} はその判定を用いて零化命題であるゴールを証明し、`null→stableˢ`{.Agda} はそれが零化命題であるときに二重否定を除去する。新しい小さな複製は三通りに得られる。`decided-small`{.Agda} は層化存在量化の中で判定される零化命題に、`∥∥♯-small`{.Agda} は小さな型との間に往復の写像をもつ型の層化存在量化に、`∃∈-small`{.Agda} はある集合の要素で有界な層化存在量化に、それぞれ小さな複製を与える。以下のどの使用でもゴールは零化命題であり、層化存在量化の中にしか存在しない判定で足りるのはこのためである。
+本章の集合は、累積階層の構造 `𝒮̃ᵥ`{.Agda} の台 `S`{.Agda} の元である。この構造を開くと `S`{.Agda} が使えるようになり、`x ∈ᵗ y`{.Agda} は `x`{.Agda} と `y`{.Agda} の所属の真理値の基礎型、すなわち[零化命題]{.term-ref #null-proposition}である。メタ理論には排中律がないが、本章の古典的推論にはリサイズがまったく要らない。本章が判定する命題はどれも小さな複製、すなわちそれと同値なレベル `ℓ`{.Agda} の命題をもち、そのような命題については古典的推論が無償で使えるからである。所属は `∈-small`{.Agda} により小さな複製をもつ。小さな複製をもつ命題について、`excluded-middleˢ`{.Agda} はそれを[層化存在量化]{.term-ref #sheaf-existential}の中で判定し、`byCasesˢ`{.Agda} はその判定を用いて零化命題であるゴールを証明し、`null→stableˢ`{.Agda} はそれが零化命題であるときに二重否定を除去する。新しい小さな複製は三通りに得られる。`decided-small`{.Agda} は層化存在量化の中で判定される零化命題に、`∥∥♯-small`{.Agda} は小さな型との間に往復の写像をもつ型の層化存在量化に、`∃∈-small`{.Agda} はある集合の要素で有界な層化存在量化に、それぞれ小さな複製を与える。以下のどの使用でもゴールは零化命題であり、層化存在量化の中にしか存在しない判定で足りるのはこのためである。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
