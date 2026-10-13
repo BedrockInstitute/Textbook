@@ -14,7 +14,7 @@ import hashlib
 import html
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 from outcrop.adapters.agda.reweave import CodeRelocation, rebase_hrefs, rebase_pres, rebase_trace
@@ -32,9 +32,13 @@ CACHE = BUILD / 'cache'
 INTERFACES = BUILD / '2.8.0/agda/src'
 AGDA_HOME = BUILD / 'agda-home'
 BACKEND_STATE = CACHE / 'site-backend.json'
-FENCE = re.compile(r'^```agda[^\n]*\n(.*?)^```[ \t]*$', re.M | re.S)
+# Agda's Markdown backend replaces the closing fence line together with its
+# newline by `</pre>`. Consuming it too makes a rewoven document byte-identical
+# to the compiler's own output for the same source.
+FENCE = re.compile(r'^```agda[^\n]*\n(.*?)^```[ \t]*(?:\n|\Z)', re.M | re.S)
 PRE = re.compile(r'<pre class="Agda">(.*?)</pre>', re.S)
 TAG = re.compile(r'<[^>]*>')
+LINK = re.compile(r'href="([^"#]+)\.html(?:#[^"]*)?"')
 
 
 def digest(path: Path) -> str:
@@ -209,6 +213,34 @@ def rebase_source(module: str, path: Path, old_info: dict, new_info: dict):
     return woven, relocation
 
 
+def evidence_documents(modules) -> list[Path]:
+    """Return the compiler documents reachable from the current chapters.
+
+    The highlighted directory can retain the output of a chapter that has since
+    been removed or renamed. The compiler never rewrites that file, no current
+    page or extractor reaches it, and its links name positions in an older
+    version of the sources. Relocation therefore covers exactly the documents
+    that consumers can reach, the same link closure the renderer and the
+    identifier extractor follow.
+    """
+    available: dict[str, list[Path]] = {}
+    for path in sorted((*HTML.glob('*.md'), *HTML.glob('*.html'))):
+        available.setdefault(path.stem, []).append(path)
+    seen: set[str] = set()
+    pending = [module for module in modules if module in available]
+    while pending:
+        module = pending.pop()
+        if module in seen:
+            continue
+        seen.add(module)
+        for path in available[module]:
+            for target in LINK.findall(path.read_text(encoding='utf-8')):
+                name = PurePosixPath(target).name
+                if name in available and name not in seen:
+                    pending.append(name)
+    return [path for module in sorted(seen) for path in available[module]]
+
+
 def apply_rebases(paths: dict[str, Path], current: dict[str, dict],
                   previous: dict[str, dict], changed: set[str]) -> None:
     """Move compiler positions and inbound links before re-extracting expressions."""
@@ -226,7 +258,7 @@ def apply_rebases(paths: dict[str, Path], current: dict[str, dict],
     # an unplaceable compiler link or a fence bisecting a highlighted token must
     # fall back to the compiler without leaving half-relocated evidence behind.
     outputs = {}
-    for path in (*HTML.glob('*.md'), *HTML.glob('*.html')):
+    for path in evidence_documents(paths):
         old = path.read_text(encoding='utf-8')
         updated = rebase_hrefs(refreshed.get(path.stem, old), relocations)
         if updated != old:

@@ -91,6 +91,20 @@ class SiteCacheTests(unittest.TestCase):
                 self.assertIsNone(cache.reweave('Sample', master))
 
 
+    def test_reweave_reproduces_compiler_output_byte_for_byte(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            master = root / 'Sample.lagda.md'
+            output = root / 'Sample.md'
+            # Agda replaces the closing fence line and its newline by </pre>.
+            compiled = ('<pre class="Agda"><a id="9">x</a> = 1\n</pre>\n<!--en-->\nProse.\n\n'
+                        '<pre class="Agda"><a id="38">y</a> = 2\n</pre>')
+            output.write_text(compiled)
+            master.write_text('```agda\nx = 1\n```\n\n<!--en-->\nProse.\n\n```agda\ny = 2\n```')
+            with patch.object(cache, 'highlighted_path', return_value=output):
+                self.assertEqual(cache.reweave('Sample', master), compiled)
+
+
 class CacheWorkflowTests(unittest.TestCase):
     """Freeze the recently introduced cache contract while changing Make wiring."""
 
@@ -198,10 +212,11 @@ class CacheWorkflowTests(unittest.TestCase):
         self.source.write_text('```agda\nx = 1\ny = 2\n```\n')
         (cache.HTML / 'Sample.md').write_text(
             '<pre class="Agda"><a id="9">x</a> = 1\n<a id="15">y</a> = 2\n</pre>')
+        (self.source.parent / 'Other.lagda.md').write_text('```agda\ny\n```\n')
+        (cache.HTML / 'Other.md').write_text('<pre class="Agda"><a href="Sample.html#15">y</a>\n</pre>')
         old = cache.source_inventory(cache.source_paths())['Sample']
-        self.backend['sources'] = {'Sample': old}
+        self.backend['sources'] = cache.source_inventory(cache.source_paths())
         cache.write_state(cache.BACKEND_STATE, self.backend)
-        (cache.HTML / 'Other.md').write_text('<a href="Sample.html#15">y</a>')
         cache.TRACE.write_text(json.dumps({
             'path': str(self.source.resolve()), 'start': 15, 'end': 16,
             'sourceHash': old['traceHash'], 'type': 'Nat',
@@ -219,6 +234,66 @@ class CacheWorkflowTests(unittest.TestCase):
         self.assertEqual(trace['start'], moved)
         self.assertEqual(trace['sourceHash'], current['traceHash'])
         self.assertEqual(cache.read_state(cache.BACKEND_STATE)['sources']['Sample'], current)
+
+    def removed_chapter_links_to_old_position(self):
+        """A removed chapter's output still names a position of an older Sample."""
+        self.args.backend_only = True
+        self.source.write_text('```agda\nx = 1\n```\n\nMore prose.\n')
+        (cache.HTML / 'Sample.md').write_text('<pre class="Agda"><a id="9">x</a> = 1\n</pre>')
+        self.backend['sources'] = cache.source_inventory(cache.source_paths())
+        cache.write_state(cache.BACKEND_STATE, self.backend)
+        # Position 20 lies in the prose of the present Sample: the link was
+        # certified against an older Sample, before the chapter was removed.
+        orphan = cache.HTML / 'Removed.md'
+        orphan.write_text('<pre class="Agda"><a href="Sample.html#20">z</a>\n</pre>')
+        return orphan
+
+    def test_removed_chapter_output_does_not_block_relocation(self):
+        orphan = self.removed_chapter_links_to_old_position()
+        before = orphan.read_bytes()
+        self.source.write_text('Introduction.\n\n' + self.source.read_text())
+        current = cache.source_inventory(cache.source_paths())['Sample']
+        cache.build(self.args)
+        self.assertEqual([call.args[0][1] for call in self.run.call_args_list],
+                         ['types-local-expressions'])
+        self.assertIn(f'id="{current["spans"][0][0]}"', (cache.HTML / 'Sample.md').read_text())
+        self.assertEqual(orphan.read_bytes(), before)
+        self.assertEqual(cache.read_state(cache.BACKEND_STATE)['sources']['Sample'], current)
+
+    def test_prose_round_trip_restores_compiler_bytes(self):
+        self.args.backend_only = True
+        self.source.write_text('```agda\nx = 1\n```\n\nProse.\n')
+        compiled = '<pre class="Agda"><a id="9">x</a> = 1\n</pre>\nProse.\n'
+        (cache.HTML / 'Sample.md').write_text(compiled)
+        self.backend['sources'] = cache.source_inventory(cache.source_paths())
+        cache.write_state(cache.BACKEND_STATE, self.backend)
+        original = self.source.read_text()
+        self.source.write_text('Introduction.\n\n' + original)
+        cache.build(self.args)
+        self.assertIn('id="24"', (cache.HTML / 'Sample.md').read_text())
+        self.source.write_text(original)
+        cache.build(self.args)
+        self.assertEqual((cache.HTML / 'Sample.md').read_text(), compiled)
+        self.assertEqual([call.args[0][1] for call in self.run.call_args_list],
+                         ['types-local-expressions', 'types-local-expressions'])
+
+    def test_removed_chapter_output_does_not_excuse_a_code_change(self):
+        self.removed_chapter_links_to_old_position()
+        self.source.write_text('Introduction.\n\n' + self.source.read_text().replace('x = 1', 'x = 2'))
+        cache.build(self.args)
+        self.assertEqual([call.args[0][1] for call in self.run.call_args_list], ['html', '_types'])
+
+    def test_current_chapter_link_outside_code_falls_back_to_compiler(self):
+        self.removed_chapter_links_to_old_position()
+        (self.source.parent / 'Other.lagda.md').write_text('```agda\nz\n```\n')
+        (cache.HTML / 'Removed.md').rename(cache.HTML / 'Other.md')
+        self.backend['sources'] = cache.source_inventory(cache.source_paths())
+        cache.write_state(cache.BACKEND_STATE, self.backend)
+        before = (cache.HTML / 'Sample.md').read_bytes()
+        self.source.write_text('Introduction.\n\n' + self.source.read_text())
+        cache.build(self.args)
+        self.assertEqual([call.args[0][1] for call in self.run.call_args_list], ['html', '_types'])
+        self.assertEqual((cache.HTML / 'Sample.md').read_bytes(), before)
 
     def test_fence_split_inside_highlight_token_falls_back_to_compiler(self):
         self.args.backend_only = True
