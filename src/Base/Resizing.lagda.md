@@ -175,11 +175,186 @@ liftΩ♯ {ℓ} (Q , n) = (Lift {ℓ} {ℓ-suc ℓ} ⟨ Q ⟩ , isOfHLevelLift 1
 
 <!--en-->
 For each row, the three questions of this chapter ask whether the map from the Booleans is an equivalence (the preceding chapter: `LEM`{.Agda} and `WLEM`{.Agda}), whether the lift is an equivalence, and whether the middle type, `hProp ℓ`{.Agda} or `Ω♯ ℓ`{.Agda}, is equivalent to a type at level `ℓ`{.Agda}.
+
+In the figure, the rows are all propositions and the stable ones, and the columns are the Booleans, level $\ell$ and level $\ell+1$, where $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The horizontal arrows are `bit`{.Agda}, `bit♯`{.Agda}, `liftHProp`{.Agda} and `liftΩ♯`{.Agda}; below each arrow is the principle that holds exactly when it is an equivalence. The vertical arrows forget the proof of nullness, and each middle type carries the principle that makes it essentially small. The first column was settled in the preceding chapter; the rest of this chapter proves the other labels.
 <!--zh-->
 对每一行，本章的三个问题分别问：来自布尔值的映射是否为等价 (上一章：`LEM`{.Agda} 与 `WLEM`{.Agda})，抬升是否为等价，以及中间的类型 `hProp ℓ`{.Agda} 或 `Ω♯ ℓ`{.Agda} 是否等价于等级 `ℓ`{.Agda} 上的一个类型。
+
+图中的两行是所有命题与稳定命题，三列是布尔值、等级 $\ell$ 与等级 $\ell+1$，其中 $\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。横向箭头是 `bit`{.Agda}、`bit♯`{.Agda}、`liftHProp`{.Agda} 与 `liftΩ♯`{.Agda}；每个箭头下方写着恰好在它是等价时成立的原理。纵向箭头忘掉零化性的证明，中间的每个类型旁写着使它本质上小的原理。第一列已在上一章解决；本章其余部分证明其他标注。
 <!--ja-->
 各行について、本章の三つの問いは、ブール値からの写像が同値であるか (前章の `LEM`{.Agda} と `WLEM`{.Agda})、持ち上げが同値であるか、そして中央の型 `hProp ℓ`{.Agda} あるいは `Ω♯ ℓ`{.Agda} がレベル `ℓ`{.Agda} の型と同値であるかを問う。
+
+図中の二つの行はすべての命題と安定な命題であり、三つの列はブール値、レベル $\ell$、レベル $\ell+1$ である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。横の矢印は `bit`{.Agda}、`bit♯`{.Agda}、`liftHProp`{.Agda}、`liftΩ♯`{.Agda} であり、各矢印の下には、それが同値であるときにちょうど成り立つ原理を書く。縦の矢印は零化性の証明を忘れ、中央の各型には、それを本質的に小さくする原理を添える。第一の列は前章で決着しており、本章の残りが他の書き込みを証明する。
 <!--/-->
+
+<figure class="book-diagram" id="fig-truth-value-chain" aria-describedby="fig-truth-value-chain-caption">
+<div class="diagram-framed">
+<div class="hlevel-link-right">
+<div class="path-stage" style="aspect-ratio:760 / 350">
+<svg viewBox="0 0 760 350" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="35" y="85" width="120" height="60"/>
+<rect class="diagram-space-shape" x="35" y="250" width="120" height="60"/>
+<rect class="diagram-space-shape" x="295" y="85" width="170" height="60"/>
+<rect class="diagram-space-shape" x="595" y="85" width="150" height="60"/>
+<rect class="diagram-space-shape" x="295" y="250" width="170" height="60"/>
+<rect class="diagram-space-shape" x="595" y="250" width="150" height="60"/>
+<path class="diagram-map-line" d="M158 115 L292 115"/>
+<path class="diagram-map-tip" d="M285.0 110.8 L292 115 L285.0 119.2"/>
+<path class="diagram-map-line" d="M468 115 L592 115"/>
+<path class="diagram-map-tip" d="M585.0 110.8 L592 115 L585.0 119.2"/>
+<path class="diagram-map-line" d="M158 280 L292 280"/>
+<path class="diagram-map-tip" d="M285.0 275.8 L292 280 L285.0 284.2"/>
+<path class="diagram-map-line" d="M468 280 L592 280"/>
+<path class="diagram-map-tip" d="M585.0 275.8 L592 280 L585.0 284.2"/>
+<path class="diagram-map-line" d="M380 247 L380 148"/>
+<path class="diagram-map-tip" d="M375.8 155.0 L380 148 L384.2 155.0"/>
+<path class="diagram-map-line" d="M670 247 L670 148"/>
+<path class="diagram-map-tip" d="M665.8 155.0 L670 148 L674.2 155.0"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:12.5%;top:6.2857%">the Booleans</span>
+<!--zh-->
+<span class="factorization-label" style="left:12.5%;top:6.2857%">布尔值</span>
+<!--ja-->
+<span class="factorization-label" style="left:12.5%;top:6.2857%">ブール値</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:6.2857%">level $\ell$</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:6.2857%">等级 $\ell$</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:6.2857%">レベル $\ell$</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:88.1579%;top:6.2857%">level $\ell+1$</span>
+<!--zh-->
+<span class="factorization-label" style="left:88.1579%;top:6.2857%">等级 $\ell+1$</span>
+<!--ja-->
+<span class="factorization-label" style="left:88.1579%;top:6.2857%">レベル $\ell+1$</span>
+<!--/-->
+<span class="factorization-label" style="left:12.5%;top:32.8571%">$\operatorname{Lift}\,\operatorname{Bool}$</span>
+<span class="factorization-label" style="left:12.5%;top:80%">$\operatorname{Lift}\,\operatorname{Bool}$</span>
+<span class="factorization-label" style="left:50%;top:30%">$\operatorname{hProp}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:36.5714%">$\scriptstyle \operatorname{isEssSmall}:\ \Omega\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:88.1579%;top:32.8571%">$\operatorname{hProp}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:50%;top:77.1429%">$\Omega_\sharp\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:83.7143%">$\scriptstyle \operatorname{isEssSmall}:\ \Omega_\sharp\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:88.1579%;top:77.1429%">$\Omega_\sharp\,(\ell+1)$</span>
+<!--en-->
+<span class="factorization-label" style="left:88.1579%;top:83.7143%">stable reading</span>
+<!--zh-->
+<span class="factorization-label" style="left:88.1579%;top:83.7143%">稳定读法</span>
+<!--ja-->
+<span class="factorization-label" style="left:88.1579%;top:83.7143%">安定な読み方</span>
+<!--/-->
+<span class="factorization-label" style="left:29.6053%;top:28.8571%">$\scriptstyle \operatorname{bit}$</span>
+<span class="factorization-label" style="left:29.6053%;top:37.4286%">$\scriptstyle\operatorname{isEquiv}\ \Leftrightarrow$</span>
+<span class="factorization-label" style="left:29.6053%;top:42.5714%">$\scriptstyle \operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:69.7368%;top:28.8571%">$\scriptstyle \operatorname{liftHProp}$</span>
+<span class="factorization-label" style="left:69.7368%;top:37.4286%">$\scriptstyle\operatorname{isEquiv}\ \Leftrightarrow$</span>
+<span class="factorization-label" style="left:69.7368%;top:42.5714%">$\scriptstyle \operatorname{PropResizing}\,\ell$</span>
+<span class="factorization-label" style="left:29.6053%;top:76%">$\scriptstyle \operatorname{bit}_\sharp$</span>
+<span class="factorization-label" style="left:29.6053%;top:84.5714%">$\scriptstyle\operatorname{isEquiv}\ \Leftrightarrow$</span>
+<span class="factorization-label" style="left:29.6053%;top:89.7143%">$\scriptstyle \operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:69.7368%;top:76%">$\scriptstyle \mathrm{lift}\Omega_\sharp$</span>
+<span class="factorization-label" style="left:69.7368%;top:84.5714%">$\scriptstyle\operatorname{isEquiv}\ \Leftrightarrow$</span>
+<span class="factorization-label" style="left:69.7368%;top:89.7143%">$\scriptstyle \operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:52.8947%;top:56.4286%">$\scriptstyle\operatorname{fst}$</span>
+<span class="factorization-label" style="left:91.0526%;top:56.4286%">$\scriptstyle\operatorname{fst}$</span>
+<!--en-->
+<span class="factorization-label" style="left:12.5%;top:19.1429%">all propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:12.5%;top:19.1429%">所有命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:12.5%;top:19.1429%">すべての命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:12.5%;top:66.2857%">stable propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:12.5%;top:66.2857%">稳定命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:12.5%;top:66.2857%">安定な命題</span>
+<!--/-->
+</div>
+</div>
+<div class="hlevel-link-down">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 430">
+<svg viewBox="0 0 340 430" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="28" y="48" width="120" height="44"/>
+<rect class="diagram-space-shape" x="192" y="48" width="120" height="44"/>
+<rect class="diagram-space-shape" x="13" y="203" width="150" height="54"/>
+<rect class="diagram-space-shape" x="177" y="203" width="150" height="54"/>
+<rect class="diagram-space-shape" x="13" y="363" width="150" height="54"/>
+<rect class="diagram-space-shape" x="177" y="363" width="150" height="54"/>
+<path class="diagram-map-line" d="M48 95 L48 200"/>
+<path class="diagram-map-tip" d="M52.2 193.0 L48 200 L43.8 193.0"/>
+<path class="diagram-map-line" d="M48 260 L48 360"/>
+<path class="diagram-map-tip" d="M52.2 353.0 L48 360 L43.8 353.0"/>
+<path class="diagram-map-line" d="M212 95 L212 200"/>
+<path class="diagram-map-tip" d="M216.2 193.0 L212 200 L207.8 193.0"/>
+<path class="diagram-map-line" d="M212 260 L212 360"/>
+<path class="diagram-map-tip" d="M216.2 353.0 L212 360 L207.8 353.0"/>
+<path class="diagram-map-line" d="M174 230 L166 230"/>
+<path class="diagram-map-tip" d="M171.0 233.0 L166 230 L171.0 227.0"/>
+<path class="diagram-map-line" d="M174 390 L166 390"/>
+<path class="diagram-map-tip" d="M171.0 393.0 L166 390 L171.0 387.0"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:25.8824%;top:4.186%">all propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:25.8824%;top:4.186%">所有命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:25.8824%;top:4.186%">すべての命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:74.1176%;top:4.186%">stable propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:74.1176%;top:4.186%">稳定命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:74.1176%;top:4.186%">安定な命題</span>
+<!--/-->
+<span class="factorization-label" style="left:25.8824%;top:16.2791%">$\operatorname{Lift}\,\operatorname{Bool}$</span>
+<span class="factorization-label" style="left:74.1176%;top:16.2791%">$\operatorname{Lift}\,\operatorname{Bool}$</span>
+<span class="factorization-label" style="left:25.8824%;top:51.6279%">$\operatorname{hProp}\,\ell$</span>
+<span class="factorization-label" style="left:25.8824%;top:55.9302%">$\scriptstyle \operatorname{isEssSmall}:\ \Omega\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:74.1176%;top:51.6279%">$\Omega_\sharp\,\ell$</span>
+<span class="factorization-label" style="left:74.1176%;top:55.9302%">$\scriptstyle \operatorname{isEssSmall}:\ \Omega_\sharp\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:25.8824%;top:90.6977%">$\operatorname{hProp}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:74.1176%;top:88.8372%">$\Omega_\sharp\,(\ell+1)$</span>
+<!--en-->
+<span class="factorization-label" style="left:74.1176%;top:93.1395%">stable reading</span>
+<!--zh-->
+<span class="factorization-label" style="left:74.1176%;top:93.1395%">稳定读法</span>
+<!--ja-->
+<span class="factorization-label" style="left:74.1176%;top:93.1395%">安定な読み方</span>
+<!--/-->
+<span class="factorization-label" style="left:28.2353%;top:28.2558%">$\scriptstyle \operatorname{bit}$</span>
+<span class="factorization-label" style="left:28.2353%;top:34.3023%">$\scriptstyle\operatorname{isEquiv}\Leftrightarrow$</span>
+<span class="factorization-label" style="left:28.2353%;top:38.9535%">$\scriptstyle \operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:28.2353%;top:66.0465%">$\scriptstyle \operatorname{liftHProp}$</span>
+<span class="factorization-label" style="left:28.2353%;top:72.093%">$\scriptstyle\operatorname{isEquiv}\Leftrightarrow$</span>
+<span class="factorization-label" style="left:28.2353%;top:76.7442%">$\scriptstyle \operatorname{PropResizing}\,\ell$</span>
+<span class="factorization-label" style="left:76.4706%;top:28.2558%">$\scriptstyle \operatorname{bit}_\sharp$</span>
+<span class="factorization-label" style="left:76.4706%;top:34.3023%">$\scriptstyle\operatorname{isEquiv}\Leftrightarrow$</span>
+<span class="factorization-label" style="left:76.4706%;top:38.9535%">$\scriptstyle \operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:76.4706%;top:66.0465%">$\scriptstyle \mathrm{lift}\Omega_\sharp$</span>
+<span class="factorization-label" style="left:76.4706%;top:72.093%">$\scriptstyle\operatorname{isEquiv}\Leftrightarrow$</span>
+<span class="factorization-label" style="left:76.4706%;top:76.7442%">$\scriptstyle \operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:50.6977%">$\scriptstyle\operatorname{fst}$</span>
+<span class="factorization-label" style="left:50%;top:87.907%">$\scriptstyle\operatorname{fst}$</span>
+</div>
+</div>
+</div>
+<figcaption id="fig-truth-value-chain-caption">
+<!--en-->
+Three questions of a type of truth values: is it the Booleans, is it invariant one level up, is it small at its level
+<!--zh-->
+关于真值类型的三个问题：是否就是布尔值，抬一级是否不变，在本级是否小
+<!--ja-->
+真理値の型への三つの問い。ブール値か、一つ上で不変か、自分のレベルで小さいか
+<!--/-->
+</figcaption>
+</figure>
 
 <!--en-->
 ## Invariance one level up
@@ -520,15 +695,15 @@ The third question asks for a size, not for copies: a type at level `ℓ`{.Agda}
 <!--en-->
 The small truth values are the stable propositions at level `ℓ`{.Agda}, so Ω♯-resizing says that the stable propositions of a level are small; de Jong and Escardó call it Ω¬¬-resizing. The statement is itself a null proposition: if a small copy of `Ω♯ ℓ`{.Agda} exists under every proof of an irrefutable proposition, gluing those copies gives one outright. Its internal form therefore says nothing less than the external one.
 
-Copies one level down and smallness ask for different data. In the figure, null resizing `nr`{.Agda} sends each truth value $(P_i, n_i)$ of $\Omega_{\sharp}{}^{+}\,\ell$, a proposition with its proof of nullness, to a small proposition $Q_i$ and an equivalence $e_i$; Ω♯-resizing gives one type $\Omega$ at level $\ell$ and one equivalence $e$, under which each small truth value $T_i$ has a code $c_i$.
+Copies one level down and smallness ask for different data. In the figure, null resizing `nr`{.Agda} sends each null proposition $(P_i, n_i)$ of $\operatorname{hProp}_{\sharp}\,\ell\,(\ell+1)$, a proposition one level up with its proof of nullness, to a small proposition $Q_i$ and an equivalence $e_i$; Ω♯-resizing gives one type $\Omega$ at level $\ell$ and one equivalence $e$, under which each small truth value $T_i$ has a code $c_i$.
 <!--zh-->
 小真值就是等级 `ℓ`{.Agda} 上的稳定命题，所以 Ω♯ 降级说的是一个等级上的稳定命题是小的；de Jong 与 Escardó 称之为 Ω¬¬ 降级。这个陈述本身是零化命题：如果在某个不可反驳命题的每个证明之下，`Ω♯ ℓ`{.Agda} 都有小副本，那么把这些副本粘合起来就直接得到一个。因此它的内部形式说的并不比外部形式少。
 
-低一级的副本与小，要求的是不同的数据。图中的零化命题降级 `nr`{.Agda} 把 $\Omega_{\sharp}{}^{+}\,\ell$ 的每个真值 $(P_i, n_i)$ (一个命题连同它的零化性证明) 送到小命题 $Q_i$ 与等价 $e_i$；Ω♯ 降级则给出等级 $\ell$ 上的一个类型 $\Omega$ 与一个等价 $e$，在它之下每个小真值 $T_i$ 都有编码 $c_i$。
+低一级的副本与小，要求的是不同的数据。图中的零化命题降级 `nr`{.Agda} 把 $\operatorname{hProp}_{\sharp}\,\ell\,(\ell+1)$ 的每个零化命题 $(P_i, n_i)$ (高一级的命题连同它的零化性证明) 送到小命题 $Q_i$ 与等价 $e_i$；Ω♯ 降级则给出等级 $\ell$ 上的一个类型 $\Omega$ 与一个等价 $e$，在它之下每个小真值 $T_i$ 都有编码 $c_i$。
 <!--ja-->
 小さな真理値はレベル `ℓ`{.Agda} の安定な命題なので、Ω♯ リサイズは、一つのレベルの安定な命題が小さいことを述べる。de Jong と Escardó はこれを Ω¬¬ リサイズと呼ぶ。この主張はそれ自体が零化命題である。反論不能な命題のどの証明のもとでも `Ω♯ ℓ`{.Agda} に小さな複製があるなら、それらを貼り合わせると直接一つ得られる。したがってその内部の形は外部の形より少ないことを述べてはいない。
 
-一つ下のレベルの複製と小ささは、異なるデータを求める。図中の零化命題リサイズ `nr`{.Agda} は、$\Omega_{\sharp}{}^{+}\,\ell$ の各真理値 $(P_i, n_i)$、すなわち命題とその零化性の証明を、小さな命題 $Q_i$ と同値 $e_i$ に送る。Ω♯ リサイズは、レベル $\ell$ の一つの型 $\Omega$ と一つの同値 $e$ を与え、そのもとで各小さな真理値 $T_i$ は符号 $c_i$ をもつ。
+一つ下のレベルの複製と小ささは、異なるデータを求める。図中の零化命題リサイズ `nr`{.Agda} は、$\operatorname{hProp}_{\sharp}\,\ell\,(\ell+1)$ の各零化命題 $(P_i, n_i)$、すなわち一つ上のレベルの命題とその零化性の証明を、小さな命題 $Q_i$ と同値 $e_i$ に送る。Ω♯ リサイズは、レベル $\ell$ の一つの型 $\Omega$ と一つの同値 $e$ を与え、そのもとで各小さな真理値 $T_i$ は符号 $c_i$ をもつ。
 <!--/-->
 
 <figure class="book-diagram type-comparison resizing-comparison" id="fig-pointwise-and-size" aria-describedby="fig-pointwise-and-size-caption">
@@ -553,7 +728,7 @@ $$\mathit{nr} : \operatorname{NullResizing}\,\ell$$
 <div class="resizing-scene">
 <div class="resizing-label">
 
-$$(P_i,n_i) : \Omega_{\sharp}{}^{+}\,\ell$$
+$$(P_i,n_i) : \operatorname{hProp}_{\sharp}\,\ell\,(\ell+1)$$
 
 </div>
 <div></div>
@@ -1163,112 +1338,850 @@ StableResizing↔isSheafΩ♯ = StableResizing→isSheafΩ♯ , isSheafΩ♯→S
 <!--en-->
 The type [V♯](V.Hierarchy.html#V♯){.Agda} of sets of the later chapters is a set with stable identity and a sheaf for level `ℓ`{.Agda}. The [description principle]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} says that it is a sheaf one level up. It is defined there, with its two relations to this section: the sheaf lift gives it, and it gives stable resizing through `Separated`{.Agda}. The converse of the first is not expected: a Kripke [model]{.term-ref #model} with a constant small universe satisfies the principle, stable resizing and Ω♯-resizing, but not null resizing. The book does not formalize it.
 
-The principles of the middle column are thus sheaf conditions one level up, for every set with stable identity, for [V♯](V.Hierarchy.html#V♯){.Agda}, or for one small set.
-
-| Principle | Sheaves one level up | Result |
-| --- | --- | --- |
-| `NullResizing ℓ`{.Agda} | every set at level `ℓ-suc ℓ`{.Agda} with stable identity that is a sheaf for level `ℓ`{.Agda} | `NullResizing↔SheafLift`{.Agda} |
-| [Description](V.Description.html#Description){.Agda} | the sets [V♯](V.Hierarchy.html#V♯){.Agda} | its definition |
-| `StableResizing ℓ`{.Agda} | the small truth values `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheafΩ♯`{.Agda} |
-: The invariance principles as sheaf conditions one level up
+The principles of the middle column are thus sheaf conditions one level up, for every set with stable identity, for [V♯](V.Hierarchy.html#V♯){.Agda}, or for one small set. In the figure, the left column holds the three principles that give copies one level down, each named by the propositions it copies: all propositions at level $\ell+1$, those null for level $\ell$, and those null for level $\ell+1$, where $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The right column reads the same principles as sheaf conditions one level up: the sheaf lift for every set with stable identity that is a sheaf for level $\ell$, the [description principle]{.term-ref #description-principle} for $V_\sharp$, and the small truth values. The sign between two boxes is an equivalence of this section, and an arrow is an implication: down the left column `PropResizing→NullResizing`{.Agda} and `NullResizing→StableResizing`{.Agda}, and from the sheaf lift to the condition on $V_\sharp$ by taking that instance. At the bottom is the lemma `Separated`{.Agda} with its two instances, the points $\top$ and $\bot$ of `Ω♯ ℓ`{.Agda} and the points $\varnothing$ and $\{\varnothing\}$ of $V_\sharp$. Propositional resizing is not the sheaf condition of one object, so the top right cell is empty. The dashed frame marks the condition on $V_\sharp$, an assumption of the book.
 <!--zh-->
 后面各章的集合类型 [V♯](V.Hierarchy.html#V♯){.Agda} 是有稳定相等的集合，并且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}。[描述原理]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} 说它是高一级的层。它在那里定义，连同它与本节的两个关系：层抬升给出它，它又经由 `Separated`{.Agda} 给出稳定命题降级。第一个关系的逆预计不成立：一个具有恒定小宇宙的 Kripke [模型]{.term-ref #model}满足这条原理、稳定命题降级与 Ω♯ 降级，却不满足零化命题降级。本书不形式化它。
 
-于是，中间一列的原理都是在高一级上的[层]{.term-ref #sheaf}条件，分别针对所有有稳定相等的集合、[V♯](V.Hierarchy.html#V♯){.Agda}，或者一个小集合。
-
-| 原理 | 成为高一级的层的类型 | 结果 |
-| --- | --- | --- |
-| `NullResizing ℓ`{.Agda} | 等级 `ℓ-suc ℓ`{.Agda} 上每个有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的集合 | `NullResizing↔SheafLift`{.Agda} |
-| [Description](V.Description.html#Description){.Agda} | 集合 [V♯](V.Hierarchy.html#V♯){.Agda} | 定义本身 |
-| `StableResizing ℓ`{.Agda} | 小真值 `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheafΩ♯`{.Agda} |
-: 作为在高一级上的层条件的不变性原理
+于是，中间一列的原理都是在高一级上的[层]{.term-ref #sheaf}条件，分别针对所有有稳定相等的集合、[V♯](V.Hierarchy.html#V♯){.Agda}，或者一个小集合。图中的左列是给出低一级副本的三条原理，各按它所复制的命题命名：等级 $\ell+1$ 上的所有命题、相对于等级 $\ell$ 的零化命题，以及相对于等级 $\ell+1$ 的零化命题，其中 $\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。右列把同样的原理读作高一级的[层]{.term-ref #sheaf}条件：对每个有稳定相等、且相对于等级 $\ell$ 是[层]{.term-ref #sheaf}的集合的层抬升，对 $V_\sharp$ 的[描述原理]{.term-ref #description-principle}，以及对小真值的条件。两个框之间的记号是本节的等价，箭头是蕴涵：左列向下是 `PropResizing→NullResizing`{.Agda} 与 `NullResizing→StableResizing`{.Agda}，从层抬升到 $V_\sharp$ 上的条件则是取这个实例。最下面是引理 `Separated`{.Agda} 及其两个实例：`Ω♯ ℓ`{.Agda} 的两点 $\top$ 与 $\bot$，以及 $V_\sharp$ 的两点 $\varnothing$ 与 $\{\varnothing\}$。命题降级不是某一个对象的[层]{.term-ref #sheaf}条件，所以右上一格是空的。虚线框标出 $V_\sharp$ 上的条件，它是本书的假设之一。
 <!--ja-->
 後の章の集合の型 [V♯](V.Hierarchy.html#V♯){.Agda} は、安定な相等をもち、レベル `ℓ`{.Agda} に関して層である集合である。[記述原理]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} は、それが一つ上のレベルの層であることを述べる。それはそこで定義され、本節との二つの関係も示される。層の持ち上げはそれを与え、それは `Separated`{.Agda} を通して安定命題リサイズを与える。第一の関係の逆は期待されない。一定の小さな宇宙をもつ Kripke [モデル]{.term-ref #model}は、この原理、安定命題リサイズ、Ω♯ リサイズを満たすが、零化命題リサイズを満たさない。本書はそれを形式化しない。
 
-こうして中央の列の原理は、安定な相等をもつすべての集合、[V♯](V.Hierarchy.html#V♯){.Agda}、あるいは一つの小さな集合についての、一つ上のレベルでの層条件である。
-
-| 原理 | 一つ上のレベルの層となる型 | 結果 |
-| --- | --- | --- |
-| `NullResizing ℓ`{.Agda} | レベル `ℓ-suc ℓ`{.Agda} の集合で、安定な相等をもちレベル `ℓ`{.Agda} に関して層であるものすべて | `NullResizing↔SheafLift`{.Agda} |
-| [Description](V.Description.html#Description){.Agda} | 集合 [V♯](V.Hierarchy.html#V♯){.Agda} | 定義そのもの |
-| `StableResizing ℓ`{.Agda} | 小さな真理値 `Ω♯ ℓ`{.Agda} | `StableResizing↔isSheafΩ♯`{.Agda} |
-: 一つ上のレベルでの層条件としての不変性の原理
+こうして中央の列の原理は、安定な相等をもつすべての集合、[V♯](V.Hierarchy.html#V♯){.Agda}、あるいは一つの小さな集合についての、一つ上のレベルでの層条件である。図中の左の列は、一つ下のレベルの複製を与える三つの原理であり、それぞれ複製する命題によって名付けられている。レベル $\ell+1$ のすべての命題、レベル $\ell$ に関する零化命題、レベル $\ell+1$ に関する零化命題である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。右の列は同じ原理を一つ上のレベルでの層条件として読む。安定な相等をもちレベル $\ell$ に関して層であるすべての集合についての層の持ち上げ、$V_\sharp$ についての[記述原理]{.term-ref #description-principle}、そして小さな真理値についての条件である。二つの枠の間の記号は本節の同値であり、矢印は含意である。左の列を下る `PropResizing→NullResizing`{.Agda} と `NullResizing→StableResizing`{.Agda}、そして層の持ち上げから実例 $V_\sharp$ をとって $V_\sharp$ についての条件へ至る含意である。最下段は補題 `Separated`{.Agda} とその二つの実例、`Ω♯ ℓ`{.Agda} の二点 $\top$ と $\bot$、$V_\sharp$ の二点 $\varnothing$ と $\{\varnothing\}$ である。命題リサイズは一つの対象の層条件ではないので、右上の枠は空である。破線の枠は $V_\sharp$ についての条件を示し、これは本書の仮定の一つである。
 <!--/-->
+
+<figure class="book-diagram" id="fig-copies-and-sheaf-lifts" aria-describedby="fig-copies-and-sheaf-lifts-caption">
+<div class="diagram-framed">
+<div class="hlevel-link-right">
+<div class="path-stage" style="aspect-ratio:790 / 600">
+<svg viewBox="0 0 790 600" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="170" y="68" width="220" height="64"/>
+<rect class="diagram-space-shape" x="170" y="168" width="220" height="64"/>
+<rect class="diagram-space-shape" x="170" y="368" width="220" height="64"/>
+<rect class="diagram-space-shape" x="480" y="168" width="240" height="64"/>
+<rect class="diagram-space-shape" x="480" y="268" width="240" height="64"/>
+<path class="diagram-guide" d="M474 262 H726 V338 H474 V262"/>
+<rect class="diagram-space-shape" x="480" y="368" width="240" height="64"/>
+<path class="diagram-map-line" d="M280 135 L280 165"/>
+<path class="diagram-map-tip" d="M284.2 158.0 L280 165 L275.8 158.0"/>
+<path class="diagram-map-line" d="M280 235 L280 365"/>
+<path class="diagram-map-tip" d="M284.2 358.0 L280 365 L275.8 358.0"/>
+<path class="diagram-map-line" d="M600 235 L600 259"/>
+<path class="diagram-map-tip" d="M604.2 252.0 L600 259 L595.8 252.0"/>
+<rect class="diagram-space-shape" x="275" y="492" width="330" height="66"/>
+<path class="diagram-map-line" d="M540 435 L510 489"/>
+<path class="diagram-map-tip" d="M517.1 484.9 L510 489 L509.7 480.8"/>
+<path class="diagram-map-line" d="M726 300 Q785 545 608 533"/>
+<path class="diagram-map-tip" d="M614.7 537.7 L608 533 L615.3 529.3"/>
+<path class="diagram-map-line" d="M330 489 L270 435"/>
+<path class="diagram-map-tip" d="M272.4 442.8 L270 435 L278.0 436.6"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:35.443%;top:4%">copies one level down</span>
+<!--zh-->
+<span class="factorization-label" style="left:35.443%;top:4%">低一级的副本</span>
+<!--ja-->
+<span class="factorization-label" style="left:35.443%;top:4%">一つ下のレベルの複製</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:75.9494%;top:4%">sheaves one level up</span>
+<!--zh-->
+<span class="factorization-label" style="left:75.9494%;top:4%">高一级的层</span>
+<!--ja-->
+<span class="factorization-label" style="left:75.9494%;top:4%">一つ上のレベルの層</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:8.8608%;top:16.6667%">all propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:8.8608%;top:16.6667%">所有命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:8.8608%;top:16.6667%">すべての命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:8.8608%;top:33.3333%">null propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:8.8608%;top:33.3333%">零化命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:8.8608%;top:33.3333%">零化命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:8.8608%;top:50%">the sets $V_\sharp$</span>
+<!--zh-->
+<span class="factorization-label" style="left:8.8608%;top:50%">集合 $V_\sharp$</span>
+<!--ja-->
+<span class="factorization-label" style="left:8.8608%;top:50%">集合 $V_\sharp$</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:8.8608%;top:66.6667%">stable propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:8.8608%;top:66.6667%">稳定命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:8.8608%;top:66.6667%">安定な命題</span>
+<!--/-->
+<span class="factorization-label" style="left:35.443%;top:15%">$\operatorname{PropResizing}\,\ell$</span>
+<span class="factorization-label" style="left:35.443%;top:18.8333%">$\scriptstyle A : \operatorname{hProp}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:35.443%;top:31.6667%">$\operatorname{NullResizing}\,\ell$</span>
+<span class="factorization-label" style="left:35.443%;top:35.5%">$\scriptstyle \operatorname{isNull}\,\ell\,A$</span>
+<span class="factorization-label" style="left:35.443%;top:65%">$\operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:35.443%;top:68.8333%">$\scriptstyle \operatorname{isNull}\,(\ell+1)\,A$</span>
+<span class="factorization-label" style="left:75.9494%;top:31.6667%">$\operatorname{SheafLift}\,\ell$</span>
+<span class="factorization-label" style="left:75.9494%;top:35.5%">$\scriptstyle \operatorname{isSet}\,X,\ \operatorname{isSheaf}\,\ell\,X,\ \operatorname{Stable{\equiv}}\,X$</span>
+<span class="factorization-label" style="left:75.9494%;top:48.3333%">$\operatorname{Description}\,\ell$</span>
+<span class="factorization-label" style="left:75.9494%;top:52.1667%">$\scriptstyle =\ \operatorname{isSheaf}\,(\ell+1)\,V_\sharp$</span>
+<span class="factorization-label" style="left:75.9494%;top:66.6667%">$\operatorname{isSheaf}\,(\ell+1)\,(\Omega_\sharp\,\ell)$</span>
+<span class="factorization-label" style="left:55.0633%;top:33.3333%">$\Leftrightarrow$</span>
+<span class="factorization-label" style="left:55.0633%;top:66.6667%">$\Leftrightarrow$</span>
+<span class="factorization-label" style="left:55.6962%;top:85.8333%">$\operatorname{Separated}$</span>
+<span class="factorization-label" style="left:55.6962%;top:89.6667%">$\scriptstyle \operatorname{isSheaf}\,(\ell+1)\,X,\ \ S\,a_0,\ \ \neg\,S\,a_1\ \ \Rightarrow\ \ \operatorname{StableResizing}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:8.8608%;top:87.5%">the lemma</span>
+<!--zh-->
+<span class="factorization-label" style="left:8.8608%;top:87.5%">引理</span>
+<!--ja-->
+<span class="factorization-label" style="left:8.8608%;top:87.5%">補題</span>
+<!--/-->
+<span class="factorization-label" style="left:75.443%;top:77%">$\scriptstyle\top,\ \bot$</span>
+<span class="factorization-label" style="left:95.1899%;top:78.3333%">$\scriptstyle\varnothing,\ \{\varnothing\}$</span>
+<!--en-->
+<span class="factorization-label" style="left:55.6962%;top:97.5%">dashed frame: assumed by the book</span>
+<!--zh-->
+<span class="factorization-label" style="left:55.6962%;top:97.5%">虚线框：本书的假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:55.6962%;top:97.5%">破線の枠：本書の仮定</span>
+<!--/-->
+</div>
+</div>
+<div class="hlevel-link-down">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 464">
+<svg viewBox="0 0 340 464" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="10" y="54" width="152" height="58"/>
+<rect class="diagram-space-shape" x="10" y="152" width="152" height="58"/>
+<rect class="diagram-space-shape" x="10" y="250" width="152" height="58"/>
+<rect class="diagram-space-shape" x="178" y="152" width="152" height="58"/>
+<rect class="diagram-space-shape" x="178" y="250" width="152" height="58"/>
+<rect class="diagram-space-shape" x="178" y="348" width="152" height="58"/>
+<path class="diagram-guide" d="M173 343 H335 V411 H173 V343"/>
+<rect class="diagram-space-shape" x="10" y="348" width="152" height="58"/>
+<path class="diagram-map-line" d="M86 115 L86 149"/>
+<path class="diagram-map-tip" d="M90.2 142.0 L86 149 L81.8 142.0"/>
+<path class="diagram-map-line" d="M86 213 L86 247"/>
+<path class="diagram-map-tip" d="M90.2 240.0 L86 247 L81.8 240.0"/>
+<path class="diagram-map-line" d="M116 345 L116 311"/>
+<path class="diagram-map-tip" d="M111.8 318.0 L116 311 L120.2 318.0"/>
+<path class="diagram-map-line" d="M214 311 L165 365"/>
+<path class="diagram-map-tip" d="M170.6 363.3 L165 365 L166.1 359.3"/>
+<path class="diagram-map-line" d="M170 387 L165 387"/>
+<path class="diagram-map-tip" d="M170.0 390.0 L165 387 L170.0 384.0"/>
+<path class="diagram-map-line" d="M331 191 Q340 279 304 340"/>
+<path class="diagram-map-tip" d="M309.1 337.2 L304 340 L304.0 334.2"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:25.2941%;top:3.4483%">copies one level down</span>
+<!--zh-->
+<span class="factorization-label" style="left:25.2941%;top:3.4483%">低一级的副本</span>
+<!--ja-->
+<span class="factorization-label" style="left:25.2941%;top:3.4483%">一つ下の複製</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:74.7059%;top:3.4483%">sheaves one level up</span>
+<!--zh-->
+<span class="factorization-label" style="left:74.7059%;top:3.4483%">高一级的层</span>
+<!--ja-->
+<span class="factorization-label" style="left:74.7059%;top:3.4483%">一つ上の層</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:8.6207%">all propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:8.6207%">所有命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:8.6207%">すべての命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:29.7414%">null propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:29.7414%">零化命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:29.7414%">零化命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:50.8621%">stable propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:50.8621%">稳定命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:50.8621%">安定な命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:74.7059%;top:71.9828%">the sets $V_\sharp$</span>
+<!--zh-->
+<span class="factorization-label" style="left:74.7059%;top:71.9828%">集合 $V_\sharp$</span>
+<!--ja-->
+<span class="factorization-label" style="left:74.7059%;top:71.9828%">集合 $V_\sharp$</span>
+<!--/-->
+<span class="factorization-label" style="left:25.2941%;top:17.8879%">$\operatorname{PropResizing}\,\ell$</span>
+<span class="factorization-label" style="left:25.2941%;top:39.0086%">$\operatorname{NullResizing}\,\ell$</span>
+<span class="factorization-label" style="left:25.2941%;top:60.1293%">$\operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:74.7059%;top:39.0086%">$\operatorname{SheafLift}\,\ell$</span>
+<span class="factorization-label" style="left:74.7059%;top:57.8664%">$\operatorname{isSheaf}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:74.7059%;top:62.3922%">$(\Omega_\sharp\,\ell)$</span>
+<span class="factorization-label" style="left:74.7059%;top:79.5259%">$\operatorname{Description}\,\ell$</span>
+<span class="factorization-label" style="left:74.7059%;top:83.5129%">$\scriptstyle =\operatorname{isSheaf}\,(\ell+1)\,V_\sharp$</span>
+<span class="factorization-label" style="left:25.2941%;top:79.5259%">$\operatorname{Separated}$</span>
+<span class="factorization-label" style="left:25.2941%;top:83.5129%">$\scriptstyle S\,a_0,\ \neg\,S\,a_1$</span>
+<span class="factorization-label" style="left:50%;top:39.0086%">$\scriptstyle\Leftrightarrow$</span>
+<span class="factorization-label" style="left:50%;top:60.1293%">$\scriptstyle\Leftrightarrow$</span>
+<span class="factorization-label" style="left:42.3529%;top:69.8276%">$\scriptstyle\top,\ \bot$</span>
+<span class="factorization-label" style="left:50%;top:90.9483%">$\scriptstyle\varnothing,\ \{\varnothing\}$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:96.1207%">dashed frame: assumed by the book</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:96.1207%">虚线框：本书的假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:96.1207%">破線の枠：本書の仮定</span>
+<!--/-->
+</div>
+</div>
+</div>
+<figcaption id="fig-copies-and-sheaf-lifts-caption">
+<!--en-->
+Each copying principle of the middle column is a sheaf condition one level up, and a sheaf one level up with two separated points gives stable resizing
+<!--zh-->
+中间一列的每条复制原理都是高一级的层条件，而有两个被分开的点的高一级的层给出稳定命题降级
+<!--ja-->
+中央の列の複製の原理はそれぞれ一つ上のレベルでの層条件であり、分けられた二点をもつ一つ上のレベルの層は安定命題リサイズを与える
+<!--/-->
+</figcaption>
+</figure>
 
 <!--en-->
 ## The grid of resizing principles
 
-The principles of this chapter fill a grid. Its columns are the three questions; its rows are all propositions and the stable ones, with the two principles of the middle column that lie between them.
-
-| Row | The Booleans | Invariant one level up | Small at its level |
-| --- | --- | --- | --- |
-| all propositions | `LEM ℓ`{.Agda} | `PropResizing ℓ`{.Agda} | `ΩResizing ℓ`{.Agda} |
-| null propositions, tested one level below | | `NullResizing ℓ`{.Agda} | |
-| the sets [V♯](V.Hierarchy.html#V♯){.Agda} | | [Description](V.Description.html#Description){.Agda} | |
-| stable propositions | `WLEM ℓ`{.Agda} | `StableResizing ℓ`{.Agda} | `Ω♯Resizing ℓ`{.Agda} |
-: The grid of resizing principles at level `ℓ`{.Agda}
+The principles of this chapter fill a grid. Its columns are the three questions. Its rows are all propositions and the stable ones, and the middle column has two more principles between them: null resizing and the [description principle]{.term-ref #description-principle}.
 
 In each column every principle implies those below it: in the first column excluded middle implies its weak form, by the preceding chapter; in the second `PropResizing→NullResizing`{.Agda}, then the two relations of the [description principle]{.term-ref #description-principle} to null resizing and stable resizing shown in its chapter; `ΩResizing→Ω♯Resizing`{.Agda} in the third. In each row excluded middle implies the other two principles of its row (`LEM→ΩResizing`{.Agda}, `LEM→PropResizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda}, `WLEM→StableResizing`{.Agda}), invariance from excluded middle one level up. The first column is neither provable nor assumed; it anchors the grid in the familiar principles.
 
 The top row holds the principles of the literature, studied by de Jong and Escardó in [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023). In their naming the right cell `ΩResizing ℓ`{.Agda}, the smallness of `hProp ℓ`{.Agda}, is Ω-resizing for a single universe, and their Ω¬¬-resizing is the bottom right cell, Ω♯-resizing. Propositional resizing and Ω-resizing together, the middle and right cells of the top row, give every principle of the grid outside the first column, and with them both assumptions of the book: propositional resizing gives the [description principle]{.term-ref #description-principle} through null resizing, and Ω-resizing gives Ω♯-resizing. Together the two are equivalent to the smallness of `hProp (ℓ-suc ℓ)`{.Agda} at level `ℓ`{.Agda}, which is de Jong and Escardó's Ω-resizing from the universe one level up into level `ℓ`{.Agda}. Ω-resizing alone gives Ω♯-resizing; the [description principle]{.term-ref #description-principle} comes from the middle column.
+
+In the figure, the columns are the three questions and the rows the propositions or sets concerned; $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. Each box names its principle and the characterization proved for it. An arrow is an implication: down each column, and from excluded middle to the other principles of its row, where the arrows marked $\ell+1$ start from excluded middle one level up. The dashed frames mark the two assumptions of the book.
 <!--zh-->
 ## 降级原理的格局
 
-本章的原理排成一个格局。它的三列是三个问题；它的行是所有命题与稳定命题，中间一列另有两条原理位于两行之间。
-
-| 行 | 布尔值 | 抬一级不变 | 在自身等级上是小的 |
-| --- | --- | --- | --- |
-| 所有命题 | `LEM ℓ`{.Agda} | `PropResizing ℓ`{.Agda} | `ΩResizing ℓ`{.Agda} |
-| 零化命题，在低一级检验 | | `NullResizing ℓ`{.Agda} | |
-| 集合 [V♯](V.Hierarchy.html#V♯){.Agda} | | [Description](V.Description.html#Description){.Agda} | |
-| 稳定命题 | `WLEM ℓ`{.Agda} | `StableResizing ℓ`{.Agda} | `Ω♯Resizing ℓ`{.Agda} |
-: 等级 `ℓ`{.Agda} 上降级原理的格局
+本章的原理排成一个格局。它的三列是三个问题；它的行是所有命题与稳定命题，中间一列在两行之间另有两条原理：零化命题降级与[描述原理]{.term-ref #description-principle}。
 
 在每一列中，每条原理都蕴涵它下面的原理：第一列中，排中律蕴涵它的弱形式，见上一章；第二列是 `PropResizing→NullResizing`{.Agda}，以及[描述原理]{.term-ref #description-principle}一章中它与零化命题降级、稳定命题降级的两个关系；第三列是 `ΩResizing→Ω♯Resizing`{.Agda}。在每一行中，排中律蕴涵该行的另外两条原理 (`LEM→ΩResizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`WLEM→StableResizing`{.Agda})，其中不变性来自高一级的排中律。第一列既无法证明，也不被假设；它把格局锚定在熟悉的原理上。
 
 最上面一行是文献中的原理，de Jong 与 Escardó 在 [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) 中研究了它们。按他们的说法，右边一格 `ΩResizing ℓ`{.Agda}，即 `hProp ℓ`{.Agda} 是小的，是单个宇宙的 Ω-resizing；他们的 Ω¬¬-resizing 就是右下一格，即 Ω♯ 降级。命题降级与 Ω 降级合起来，即最上面一行的中间与右边两格，给出格局中第一列以外的每条原理，从而给出本书的两个假设：命题降级经由零化命题降级给出[描述原理]{.term-ref #description-principle}，Ω 降级给出 Ω♯ 降级。两者合起来等价于 `hProp (ℓ-suc ℓ)`{.Agda} 在等级 `ℓ`{.Agda} 上是小的，这是 de Jong 与 Escardó 从高一级的宇宙到等级 `ℓ`{.Agda} 的 Ω-resizing。单独的 Ω 降级给出 Ω♯ 降级；[描述原理]{.term-ref #description-principle}则来自中间一列。
+
+图中的三列是三个问题，各行是所涉及的命题或集合；$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。每个框写出它的原理以及为它证明的刻画。箭头是蕴涵：沿每一列向下，以及从排中律到同一行的其他原理，其中标有 $\ell+1$ 的箭头从高一级的排中律出发。虚线框标出本书的两个假设。
 <!--ja-->
 ## リサイズの原理の配置
 
-本章の原理は一つの表を埋める。列は三つの問いであり、行はすべての命題と安定な命題である。中央の列には、二つの行の間にさらに二つの原理がある。
-
-| 行 | ブール値 | 一つ上のレベルで不変 | 自分のレベルで小さい |
-| --- | --- | --- | --- |
-| すべての命題 | `LEM ℓ`{.Agda} | `PropResizing ℓ`{.Agda} | `ΩResizing ℓ`{.Agda} |
-| 零化命題、一つ下のレベルで検査 | | `NullResizing ℓ`{.Agda} | |
-| 集合 [V♯](V.Hierarchy.html#V♯){.Agda} | | [Description](V.Description.html#Description){.Agda} | |
-| 安定な命題 | `WLEM ℓ`{.Agda} | `StableResizing ℓ`{.Agda} | `Ω♯Resizing ℓ`{.Agda} |
-: レベル `ℓ`{.Agda} のリサイズの原理の配置
+本章の原理は一つの表を埋める。列は三つの問いであり、行はすべての命題と安定な命題である。中央の列には、二つの行の間にさらに二つの原理、零化命題リサイズと[記述原理]{.term-ref #description-principle}がある。
 
 各列では、どの原理もその下の原理を含意する。第一の列では前章により排中律がその弱い形を含意し、第二の列では `PropResizing→NullResizing`{.Agda} と、[記述原理]{.term-ref #description-principle}の章で示す零化命題リサイズ、安定命題リサイズとの二つの関係、第三の列では `ΩResizing→Ω♯Resizing`{.Agda} である。各行では、排中律がその行の残る二つの原理を含意する (`LEM→ΩResizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`WLEM→StableResizing`{.Agda})。不変性は一つ上のレベルの排中律から得る。第一の列は証明できず、仮定もしない。それはこの表をよく知られた原理につなぎ留める。
 
 最上段の行は文献の原理であり、de Jong と Escardó が [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) で調べている。その用語では、右の枠 `ΩResizing ℓ`{.Agda}、すなわち `hProp ℓ`{.Agda} が小さいことは一つの宇宙についての Ω-resizing であり、その Ω¬¬-resizing は右下の枠、すなわち Ω♯ リサイズである。命題リサイズと Ω リサイズを合わせたもの、すなわち最上段の中央と右の枠は、第一の列以外の表のすべての原理を与え、それを通して本書の二つの仮定を与える。命題リサイズは零化命題リサイズを通して[記述原理]{.term-ref #description-principle}を与え、Ω リサイズは Ω♯ リサイズを与える。二つを合わせたものは、`hProp (ℓ-suc ℓ)`{.Agda} がレベル `ℓ`{.Agda} で小さいことと同値であり、これは de Jong と Escardó の、一つ上の宇宙からレベル `ℓ`{.Agda} への Ω-resizing である。Ω リサイズ単独から得られるのは Ω♯ リサイズであり、[記述原理]{.term-ref #description-principle}は中央の列から来る。
+
+図中の三つの列は三つの問いであり、各行は関係する命題または集合である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。各枠には、その原理と、それについて証明した特徴づけを書く。矢印は含意であり、各列を下る含意と、排中律からその行の他の原理への含意である。$\ell+1$ と記した矢印は一つ上のレベルの排中律から出る。破線の枠は本書の二つの仮定を示す。
 <!--/-->
 
+<figure class="book-diagram" id="fig-resizing-grid" aria-describedby="fig-resizing-grid-caption">
+<div class="diagram-framed">
+<div class="hlevel-link-right">
+<div class="path-stage" style="aspect-ratio:760 / 590">
+<svg viewBox="0 0 760 590" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="133" y="98" width="184" height="74"/>
+<rect class="diagram-space-shape" x="133" y="413" width="184" height="74"/>
+<rect class="diagram-space-shape" x="348" y="98" width="184" height="74"/>
+<rect class="diagram-space-shape" x="348" y="203" width="184" height="74"/>
+<rect class="diagram-space-shape" x="348" y="308" width="184" height="74"/>
+<rect class="diagram-space-shape" x="348" y="413" width="184" height="74"/>
+<rect class="diagram-space-shape" x="563" y="98" width="184" height="74"/>
+<rect class="diagram-space-shape" x="563" y="413" width="184" height="74"/>
+<path class="diagram-guide" d="M341 301 H539 V389 H341 V301"/>
+<path class="diagram-guide" d="M556 406 H754 V494 H556 V406"/>
+<path class="diagram-map-line" d="M440 174 L440 201"/>
+<path class="diagram-map-tip" d="M444.2 194.0 L440 201 L435.8 194.0"/>
+<path class="diagram-map-line" d="M440 279 L440 299"/>
+<path class="diagram-map-tip" d="M444.2 292.0 L440 299 L435.8 292.0"/>
+<path class="diagram-map-line" d="M440 391 L440 411"/>
+<path class="diagram-map-tip" d="M444.2 404.0 L440 411 L435.8 404.0"/>
+<path class="diagram-map-line" d="M225 174 L225 411"/>
+<path class="diagram-map-tip" d="M229.2 404.0 L225 411 L220.8 404.0"/>
+<path class="diagram-map-line" d="M655 174 L655 404"/>
+<path class="diagram-map-tip" d="M659.2 397.0 L655 404 L650.8 397.0"/>
+<path class="diagram-map-line" d="M319 135 L346 135"/>
+<path class="diagram-map-tip" d="M339.0 130.8 L346 135 L339.0 139.2"/>
+<path class="diagram-map-line" d="M319 450 L346 450"/>
+<path class="diagram-map-tip" d="M339.0 445.8 L346 450 L339.0 454.2"/>
+<path class="diagram-map-line" d="M225 96 Q440 28 655 96"/>
+<path class="diagram-map-tip" d="M649.6 89.9 L655 96 L647.1 97.9"/>
+<path class="diagram-map-line" d="M225 489 Q440 557 655 496"/>
+<path class="diagram-map-tip" d="M647.1 493.9 L655 496 L649.4 502.0"/>
+</svg>
 <!--en-->
-## The book's assumption
+<span class="factorization-label" style="left:29.6053%;top:3.7288%">the Booleans?</span>
+<!--zh-->
+<span class="factorization-label" style="left:29.6053%;top:3.7288%">是否就是布尔值</span>
+<!--ja-->
+<span class="factorization-label" style="left:29.6053%;top:3.7288%">ブール値か</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:57.8947%;top:3.7288%">invariant one level up?</span>
+<!--zh-->
+<span class="factorization-label" style="left:57.8947%;top:3.7288%">抬一级是否不变</span>
+<!--ja-->
+<span class="factorization-label" style="left:57.8947%;top:3.7288%">一つ上で不変か</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:86.1842%;top:3.7288%">small at its level?</span>
+<!--zh-->
+<span class="factorization-label" style="left:86.1842%;top:3.7288%">本级是否小</span>
+<!--ja-->
+<span class="factorization-label" style="left:86.1842%;top:3.7288%">自分のレベルで小さいか</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:7.8947%;top:22.8814%">all<br>propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:7.8947%;top:22.8814%">所有命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:7.8947%;top:22.8814%">すべての<br>命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:7.8947%;top:40.678%">null<br>propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:7.8947%;top:40.678%">零化命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:7.8947%;top:40.678%">零化命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:7.8947%;top:58.4746%">the sets<br>$V_\sharp$</span>
+<!--zh-->
+<span class="factorization-label" style="left:7.8947%;top:58.4746%">集合 $V_\sharp$</span>
+<!--ja-->
+<span class="factorization-label" style="left:7.8947%;top:58.4746%">集合 $V_\sharp$</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:7.8947%;top:76.2712%">stable<br>propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:7.8947%;top:76.2712%">稳定命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:7.8947%;top:76.2712%">安定な命題</span>
+<!--/-->
+<span class="factorization-label" style="left:29.6053%;top:21.1864%">$\operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:29.6053%;top:25.0847%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\operatorname{bit}$</span>
+<span class="factorization-label" style="left:29.6053%;top:74.5763%">$\operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:29.6053%;top:78.4746%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\operatorname{bit}_\sharp$</span>
+<span class="factorization-label" style="left:57.8947%;top:21.1864%">$\operatorname{PropResizing}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:25.0847%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\operatorname{liftHProp}$</span>
+<span class="factorization-label" style="left:57.8947%;top:38.9831%">$\operatorname{NullResizing}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:42.8814%">$\scriptstyle \Leftrightarrow\ \operatorname{SheafLift}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:56.7797%">$\operatorname{Description}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:60.678%">$\scriptstyle =\ \operatorname{isSheaf}\,(\ell+1)\,V_\sharp$</span>
+<span class="factorization-label" style="left:57.8947%;top:72.8814%">$\operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:76.7797%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\mathrm{lift}\Omega_\sharp$</span>
+<span class="factorization-label" style="left:57.8947%;top:80.1695%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,(\Omega_\sharp\,\ell)$</span>
+<span class="factorization-label" style="left:86.1842%;top:21.1864%">$\Omega\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:86.1842%;top:25.0847%">$\scriptstyle =\ \operatorname{isEssSmall}\,(\operatorname{hProp}\,\ell)$</span>
+<span class="factorization-label" style="left:86.1842%;top:74.5763%">$\Omega_\sharp\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:86.1842%;top:78.4746%">$\scriptstyle =\ \operatorname{isEssSmall}\,(\Omega_\sharp\,\ell)$</span>
+<span class="factorization-label" style="left:43.75%;top:20.678%">$\scriptstyle\ell+1$</span>
+<span class="factorization-label" style="left:43.75%;top:74.0678%">$\scriptstyle\ell+1$</span>
+<!--en-->
+<span class="factorization-label" style="left:57.8947%;top:95.7627%">dashed frame: assumed by the book</span>
+<!--zh-->
+<span class="factorization-label" style="left:57.8947%;top:95.7627%">虚线框：本书的假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:57.8947%;top:95.7627%">破線の枠：本書の仮定</span>
+<!--/-->
+</div>
+</div>
+<div class="hlevel-link-down">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 998">
+<svg viewBox="0 0 340 998" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="25" y="50" width="290" height="74"/>
+<path class="diagram-map-line" d="M170 126 L170 154"/>
+<path class="diagram-map-tip" d="M174.2 147.0 L170 154 L165.8 147.0"/>
+<rect class="diagram-space-shape" x="25" y="156" width="290" height="74"/>
+<rect class="diagram-space-shape" x="25" y="298" width="290" height="74"/>
+<path class="diagram-map-line" d="M170 374 L170 402"/>
+<path class="diagram-map-tip" d="M174.2 395.0 L170 402 L165.8 395.0"/>
+<rect class="diagram-space-shape" x="25" y="404" width="290" height="74"/>
+<path class="diagram-map-line" d="M170 480 L170 502"/>
+<path class="diagram-map-tip" d="M174.2 495.0 L170 502 L165.8 495.0"/>
+<rect class="diagram-space-shape" x="25" y="510" width="290" height="74"/>
+<path class="diagram-guide" d="M19 504 H321 V590 H19 V504"/>
+<path class="diagram-map-line" d="M170 592 L170 614"/>
+<path class="diagram-map-tip" d="M174.2 607.0 L170 614 L165.8 607.0"/>
+<rect class="diagram-space-shape" x="25" y="616" width="290" height="74"/>
+<rect class="diagram-space-shape" x="25" y="758" width="290" height="74"/>
+<path class="diagram-map-line" d="M170 834 L170 856"/>
+<path class="diagram-map-tip" d="M174.2 849.0 L170 856 L165.8 849.0"/>
+<rect class="diagram-space-shape" x="25" y="864" width="290" height="74"/>
+<path class="diagram-guide" d="M19 858 H321 V944 H19 V858"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:2.004%">the Booleans?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:2.004%">是否就是布尔值</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:2.004%">ブール値か</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:6.8637%">all propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:6.8637%">所有命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:6.8637%">すべての命題</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:8.7174%">$\operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:10.5711%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\operatorname{bit}$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:17.485%">stable propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:17.485%">稳定命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:17.485%">安定な命題</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:19.3387%">$\operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:21.1924%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\operatorname{bit}_\sharp$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:26.8537%">invariant one level up?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:26.8537%">抬一级是否不变</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:26.8537%">一つ上で不変か</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:31.7134%">all propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:31.7134%">所有命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:31.7134%">すべての命題</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:33.5671%">$\operatorname{PropResizing}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:35.4208%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\operatorname{liftHProp},\quad\Leftarrow\ \operatorname{LEM}\,(\ell+1)$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:42.3347%">null propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:42.3347%">零化命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:42.3347%">零化命題</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:44.1884%">$\operatorname{NullResizing}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:46.0421%">$\scriptstyle \Leftrightarrow\ \operatorname{SheafLift}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:52.9559%">the sets $V_\sharp$</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:52.9559%">集合 $V_\sharp$</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:52.9559%">集合 $V_\sharp$</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:54.8096%">$\operatorname{Description}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:56.6633%">$\scriptstyle =\ \operatorname{isSheaf}\,(\ell+1)\,V_\sharp$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:62.7756%">stable propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:62.7756%">稳定命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:62.7756%">安定な命題</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:64.6293%">$\operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:66.483%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\mathrm{lift}\Omega_\sharp,\quad\Leftarrow\ \operatorname{WLEM}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:50%;top:68.0862%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,(\Omega_\sharp\,\ell)$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:72.9459%">small at its level?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:72.9459%">本级是否小</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:72.9459%">自分のレベルで小さいか</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:77.8056%">all propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:77.8056%">所有命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:77.8056%">すべての命題</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:79.6593%">$\Omega\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:81.513%">$\scriptstyle =\ \operatorname{isEssSmall}\,(\operatorname{hProp}\,\ell),\quad\Leftarrow\ \operatorname{LEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:88.4269%">stable propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:88.4269%">稳定命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:88.4269%">安定な命題</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:90.2806%">$\Omega_\sharp\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:92.1343%">$\scriptstyle =\ \operatorname{isEssSmall}\,(\Omega_\sharp\,\ell),\quad\Leftarrow\ \operatorname{WLEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:97.7956%">dashed frame: assumed by the book</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:97.7956%">虚线框：本书的假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:97.7956%">破線の枠：本書の仮定</span>
+<!--/-->
+</div>
+</div>
+</div>
+<figcaption id="fig-resizing-grid-caption">
+<!--en-->
+The grid of resizing principles: implications run down each column and from excluded middle along each row; the book assumes the two principles in dashed frames
+<!--zh-->
+降级原理的格局：蕴涵沿每一列向下，并从排中律沿每一行展开；本书假设虚线框中的两条原理
+<!--ja-->
+リサイズの原理の配置。含意は各列を下り、排中律から各行に沿って進む。本書は破線の枠の二つの原理を仮定する
+<!--/-->
+</figcaption>
+</figure>
 
+<!--en-->
 The book assumes one principle from each of the last two columns: the [description principle]{.term-ref #description-principle}, that [V♯](V.Hierarchy.html#V♯){.Agda} is a sheaf one level up, and Ω♯-resizing, taken as two separate parameters of types [Description](V.Description.html#Description){.Agda} and `Ω♯Resizing ℓ`{.Agda}. Stable resizing is derived from the first and passed to the parts that use it alone. Null resizing, propositional resizing, Ω-resizing and excluded middle are studied in this chapter but assumed nowhere. Both assumptions follow from propositional resizing and Ω-resizing together, and neither is a principle of logic: the truth values of set theory are read in the stable reading, which is classical at no cost. Each part of the development takes only what it uses. Presentations of sets need only Ω♯-resizing, and the [description principle]{.term-ref #description-principle} enters only where a set described uniquely up to double negation must be produced as data.
 <!--zh-->
-## 本书的假设
-
 本书在后两列中各假设一条原理：[描述原理]{.term-ref #description-principle}，即 [V♯](V.Hierarchy.html#V♯){.Agda} 是高一级的层，以及 Ω♯ 降级，作为类型分别为 [Description](V.Description.html#Description){.Agda} 与 `Ω♯Resizing ℓ`{.Agda} 的两个分开的参数。稳定命题降级由前者推出，并传给只用到它的部分。零化命题降级、命题降级、Ω 降级与排中律在本章中得到研究，但在任何地方都不被假设。两条假设都由命题降级与 Ω 降级合起来推出，而且都不是逻辑原理：集合论的真值按稳定读法来读，它无需代价就是经典的。本书的每一部分只取它用到的假设。集合的呈现只需要 Ω♯ 降级；[描述原理]{.term-ref #description-principle}只在必须把一个在双重否定意义下被唯一刻画的集合作为数据给出时才进场。
 <!--ja-->
-## 本書の仮定
-
 本書は後ろの二つの列から一つずつ原理を仮定する。[V♯](V.Hierarchy.html#V♯){.Agda} が一つ上のレベルの層であるという[記述原理]{.term-ref #description-principle}と、Ω♯ リサイズであり、型 [Description](V.Description.html#Description){.Agda} と `Ω♯Resizing ℓ`{.Agda} の別々の引数としてとる。安定命題リサイズは前者から導き、それだけを使う部分に渡す。零化命題リサイズ、命題リサイズ、Ω リサイズ、排中律は本章で調べるが、どこでも仮定しない。二つの仮定はどちらも命題リサイズと Ω リサイズを合わせたものから従い、どちらも論理の原理ではない。集合論の真理値は安定な読み方で読まれ、それは代価なしに古典的である。展開の各部分は、自分が使う仮定だけをとる。集合の提示に要るのは Ω♯ リサイズだけであり、[記述原理]{.term-ref #description-principle}は、二重否定の意味で一意に記述される集合をデータとして与えなければならないところでだけ現れる。
 <!--/-->
 
 <!--en-->
 ## Recap
 
-Essential smallness is measured by equivalence (`isEssSmall`{.Agda}, `isPropIsEssSmall`{.Agda}). Two rows of truth values, all propositions and the stable ones, form a chain from the Booleans through level `ℓ`{.Agda} to level `ℓ-suc ℓ`{.Agda} (`liftHProp`{.Agda}, `liftΩ♯`{.Agda}). Propositional resizing (`PropResizing`{.Agda}) holds exactly when the lift of all propositions is an equivalence (`PropResizing↔isEquivLiftHProp`{.Agda}), and stable resizing (`StableResizing`{.Agda}) exactly when the lift of the small truth values is one (`StableResizing↔isEquivLiftΩ♯`{.Agda}); null resizing (`NullResizing`{.Agda}) lies between them (`PropResizing→NullResizing`{.Agda}, `lowerNull`{.Agda}, `NullResizing→StableResizing`{.Agda}, `PropResizing→StableResizing`{.Agda}). Ω-resizing (`ΩResizing`{.Agda}) gives Ω♯-resizing (`Ω♯Resizing`{.Agda}, `ΩResizing→Ω♯Resizing`{.Agda}), which gives the small truth values small codes (`Encoding`{.Agda}). Excluded middle implies the principles of its row (`LEM→ΩResizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda}, `LEM→PropResizing`{.Agda}, `WLEM→StableResizing`{.Agda}). The invariance principles are sheaf conditions one level up: null resizing is the sheaf lift (`SheafLift`{.Agda}, `NullResizing↔SheafLift`{.Agda}), two points that a small predicate separates in a sheaf one level up give stable resizing (`Separated`{.Agda}), and stable resizing is the sheaf condition one level up on the small truth values (`isSheafΩ♯→StableResizing`{.Agda}, `StableResizing↔isSheafΩ♯`{.Agda}). Thus external excluded middle is the first column of the grid, extraction one level up is its middle column read on objects, and the book assumes the [description principle]{.term-ref #description-principle} and Ω♯-resizing.
+Essential smallness is measured by equivalence (`isEssSmall`{.Agda}, `isPropIsEssSmall`{.Agda}). Two rows of truth values, all propositions and the stable ones, form a chain from the Booleans through level `ℓ`{.Agda} to level `ℓ-suc ℓ`{.Agda} (`liftHProp`{.Agda}, `liftΩ♯`{.Agda}), and the chapter asked three questions of it. Whether a type of truth values is the Booleans is external excluded middle, settled in the preceding chapter. Invariance one level up is propositional resizing for all propositions (`PropResizing`{.Agda}, `PropResizing↔isEquivLiftHProp`{.Agda}) and stable resizing for the stable ones (`StableResizing`{.Agda}, `StableResizing↔isEquivLiftΩ♯`{.Agda}), with null resizing between them (`NullResizing`{.Agda}, `PropResizing→NullResizing`{.Agda}, `lowerNull`{.Agda}, `NullResizing→StableResizing`{.Agda}, `PropResizing→StableResizing`{.Agda}). Smallness at level `ℓ`{.Agda} is Ω-resizing and Ω♯-resizing (`ΩResizing`{.Agda}, `Ω♯Resizing`{.Agda}, `ΩResizing→Ω♯Resizing`{.Agda}), and Ω♯-resizing gives the small truth values small codes (`Encoding`{.Agda}). Excluded middle implies the principles of its row (`LEM→ΩResizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda}, `LEM→PropResizing`{.Agda}, `WLEM→StableResizing`{.Agda}). Read on objects, the invariance principles say which sets are sheaves one level up: null resizing is the sheaf lift (`SheafLift`{.Agda}, `NullResizing↔SheafLift`{.Agda}), two points that a small predicate separates in a sheaf one level up give stable resizing (`Separated`{.Agda}), and stable resizing is the sheaf condition one level up on the small truth values (`isSheafΩ♯→StableResizing`{.Agda}, `StableResizing↔isSheafΩ♯`{.Agda}). Thus the two things that the preceding chapter left are the first column of the grid and its middle column read on objects, and the book assumes one principle from each of the last two columns: the [description principle]{.term-ref #description-principle} and Ω♯-resizing.
+
+This chapter and the two before it fit into one figure. In the figure, the first band is the chapter on double-negation sheaves: a test and the two notions it judges, null propositions and sheaves, which agree for propositions. The second band is the chapter on internal classical logic. It separates the reasoning that is free, at the level of the tests, through a small copy, or one level up in the stable reading, from the two things that are not free, and dashed lines carry these into the third band. There they become the first column and the middle column of the grid of this chapter. As in the grid, $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}, an arrow is an implication, and the dashed frames mark the assumption of the book.
 <!--zh-->
 ## 小结
 
-本质上小由等价来衡量 (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。所有命题与稳定命题这两行真值，构成从布尔值经等级 `ℓ`{.Agda} 到等级 `ℓ-suc ℓ`{.Agda} 的链 (`liftHProp`{.Agda}、`liftΩ♯`{.Agda})。命题降级 (`PropResizing`{.Agda}) 成立，恰好当所有命题的抬升是等价 (`PropResizing↔isEquivLiftHProp`{.Agda})；稳定命题降级 (`StableResizing`{.Agda}) 成立，恰好当小真值的抬升是等价 (`StableResizing↔isEquivLiftΩ♯`{.Agda})；零化命题降级 (`NullResizing`{.Agda}) 介于两者之间 (`PropResizing→NullResizing`{.Agda}、`lowerNull`{.Agda}、`NullResizing→StableResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。Ω 降级 (`ΩResizing`{.Agda}) 给出 Ω♯ 降级 (`Ω♯Resizing`{.Agda}、`ΩResizing→Ω♯Resizing`{.Agda})，后者为小真值提供小编码 (`Encoding`{.Agda})。排中律蕴涵它那一行的原理 (`LEM→ΩResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→StableResizing`{.Agda})。不变性原理都是在高一级上的[层]{.term-ref #sheaf}条件：零化命题降级就是层抬升 (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})，高一级的层中被小谓词分开的两个点给出稳定命题降级 (`Separated`{.Agda})，而稳定命题降级就是小真值上在高一级的[层]{.term-ref #sheaf}条件 (`isSheafΩ♯→StableResizing`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。因此，外部排中律是格局的第一列，高一级的提取是在对象上读出的中间一列，而本书假设[描述原理]{.term-ref #description-principle}与 Ω♯ 降级。
+本质上小由等价来衡量 (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。所有命题与稳定命题这两行真值，构成从布尔值经等级 `ℓ`{.Agda} 到等级 `ℓ-suc ℓ`{.Agda} 的链 (`liftHProp`{.Agda}、`liftΩ♯`{.Agda})，本章对它提出了三个问题。真值类型是否就是布尔值，这是外部排中律，已在上一章解决。抬一级的不变性，对所有命题是命题降级 (`PropResizing`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})，对稳定命题是稳定命题降级 (`StableResizing`{.Agda}、`StableResizing↔isEquivLiftΩ♯`{.Agda})，零化命题降级介于两者之间 (`NullResizing`{.Agda}、`PropResizing→NullResizing`{.Agda}、`lowerNull`{.Agda}、`NullResizing→StableResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。在本级是小的，就是 Ω 降级与 Ω♯ 降级 (`ΩResizing`{.Agda}、`Ω♯Resizing`{.Agda}、`ΩResizing→Ω♯Resizing`{.Agda})，Ω♯ 降级为小真值提供小编码 (`Encoding`{.Agda})。排中律蕴涵它那一行的原理 (`LEM→ΩResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→StableResizing`{.Agda})。在对象上读，不变性原理说的是哪些集合是高一级的[层]{.term-ref #sheaf}：零化命题降级就是层抬升 (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})，高一级的层中被小谓词分开的两个点给出稳定命题降级 (`Separated`{.Agda})，而稳定命题降级就是小真值上在高一级的[层]{.term-ref #sheaf}条件 (`isSheafΩ♯→StableResizing`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。因此，上一章留下的两件事，一件是格局的第一列，另一件是在对象上读出的中间一列；本书在后两列中各假设一条原理：[描述原理]{.term-ref #description-principle}与 Ω♯ 降级。
+
+本章与前两章可以合成一张图。图中的第一带是双重否定层一章：一个检验，以及它所检验的两个概念，即零化命题与[层]{.term-ref #sheaf}，二者在命题上一致。第二带是内部经典逻辑一章。它把免费的推理，即在检验所在的等级上、借助小副本、或在高一级的稳定读法中的推理，与两件不免费的事分开，虚线把这两件事带到第三带。在那里，它们成为本章格局的第一列与中间一列。与格局图一样，$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}，箭头是蕴涵，虚线框标出本书的假设。
 <!--ja-->
 ## まとめ
 
-本質的な小ささは同値によって測られる (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。すべての命題と安定な命題という真理値の二つの行は、ブール値からレベル `ℓ`{.Agda} を経てレベル `ℓ-suc ℓ`{.Agda} に至る鎖をなす (`liftHProp`{.Agda}、`liftΩ♯`{.Agda})。命題リサイズ (`PropResizing`{.Agda}) が成り立つのは、ちょうどすべての命題の持ち上げが同値であるときであり (`PropResizing↔isEquivLiftHProp`{.Agda})、安定命題リサイズ (`StableResizing`{.Agda}) が成り立つのは、ちょうど小さな真理値の持ち上げが同値であるときである (`StableResizing↔isEquivLiftΩ♯`{.Agda})。零化命題リサイズ (`NullResizing`{.Agda}) はその間にある (`PropResizing→NullResizing`{.Agda}、`lowerNull`{.Agda}、`NullResizing→StableResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。Ω リサイズ (`ΩResizing`{.Agda}) は Ω♯ リサイズを与え (`Ω♯Resizing`{.Agda}、`ΩResizing→Ω♯Resizing`{.Agda})、それは小さな真理値に小さな符号を与える (`Encoding`{.Agda})。排中律はその行の原理を含意する (`LEM→ΩResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→StableResizing`{.Agda})。不変性の原理は一つ上のレベルでの層条件である。零化命題リサイズは層の持ち上げであり (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})、一つ上のレベルの層で小さな述語が分ける二点は安定命題リサイズを与え (`Separated`{.Agda})、安定命題リサイズは小さな真理値についての一つ上のレベルでの層条件である (`isSheafΩ♯→StableResizing`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。したがって、外部の排中律は表の第一の列であり、一つ上のレベルでの抽出は対象の上で読んだ中央の列であり、本書は[記述原理]{.term-ref #description-principle}と Ω♯ リサイズを仮定する。
+本質的な小ささは同値によって測られる (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。すべての命題と安定な命題という真理値の二つの行は、ブール値からレベル `ℓ`{.Agda} を経てレベル `ℓ-suc ℓ`{.Agda} に至る鎖をなし (`liftHProp`{.Agda}、`liftΩ♯`{.Agda})、本章はそれに三つの問いを立てた。真理値の型がブール値であるかどうかは外部の排中律であり、前章で決着した。一つ上のレベルでの不変性は、すべての命題については命題リサイズであり (`PropResizing`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})、安定な命題については安定命題リサイズであり (`StableResizing`{.Agda}、`StableResizing↔isEquivLiftΩ♯`{.Agda})、零化命題リサイズがその間にある (`NullResizing`{.Agda}、`PropResizing→NullResizing`{.Agda}、`lowerNull`{.Agda}、`NullResizing→StableResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。自分のレベルで小さいことは Ω リサイズと Ω♯ リサイズであり (`ΩResizing`{.Agda}、`Ω♯Resizing`{.Agda}、`ΩResizing→Ω♯Resizing`{.Agda})、Ω♯ リサイズは小さな真理値に小さな符号を与える (`Encoding`{.Agda})。排中律はその行の原理を含意する (`LEM→ΩResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→StableResizing`{.Agda})。対象の上で読むと、不変性の原理はどの集合が一つ上のレベルの層であるかを述べる。零化命題リサイズは層の持ち上げであり (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})、一つ上のレベルの層で小さな述語が分ける二点は安定命題リサイズを与え (`Separated`{.Agda})、安定命題リサイズは小さな真理値についての一つ上のレベルでの層条件である (`isSheafΩ♯→StableResizing`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。したがって、前章が残した二つのことは、表の第一の列と、対象の上で読んだ中央の列であり、本書は後ろの二つの列から一つずつ原理を仮定する。[記述原理]{.term-ref #description-principle}と Ω♯ リサイズである。
+
+本章と前の二つの章は一枚の図にまとまる。図中の第一の帯は二重否定層の章であり、検査と、それが検査する二つの概念、すなわち零化命題と層を示す。二つは命題については一致する。第二の帯は内部古典論理の章である。検査のレベルで、小さな複製を通して、あるいは一つ上の安定な読み方で行う無償の推論を、無償でない二つのことから分け、破線がその二つを第三の帯へ運ぶ。そこでそれらは本章の表の第一の列と中央の列になる。表の図と同じく、$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表し、矢印は含意であり、破線の枠は本書の仮定を示す。
 <!--/-->
+
+<figure class="book-diagram" id="fig-base-summary" aria-describedby="fig-base-summary-caption">
+<div class="diagram-framed">
+<div class="hlevel-link-right">
+<div class="path-stage" style="aspect-ratio:760 / 875">
+<svg viewBox="0 0 760 875" aria-hidden="true" focusable="false">
+<path class="diagram-guide" d="M15 8 L745 8"/>
+<rect class="diagram-space-shape" x="110" y="56" width="190" height="58"/>
+<rect class="diagram-space-shape" x="345" y="56" width="190" height="58"/>
+<rect class="diagram-space-shape" x="560" y="56" width="190" height="58"/>
+<path class="diagram-guide" d="M300.0 85 L345.0 85"/>
+<path class="diagram-guide" d="M15 140 L745 140"/>
+<rect class="diagram-space-shape" x="110" y="186" width="190" height="58"/>
+<rect class="diagram-space-shape" x="345" y="186" width="190" height="58"/>
+<rect class="diagram-space-shape" x="560" y="186" width="190" height="58"/>
+<rect class="diagram-space-shape" x="110" y="276" width="190" height="58"/>
+<rect class="diagram-space-shape" x="560" y="276" width="190" height="58"/>
+<path class="diagram-guide" d="M554 270 H756 V340 H554 V270"/>
+<path class="diagram-guide" d="M15 360 L745 360"/>
+<path class="diagram-guide" d="M205 336 L205 410"/>
+<path class="diagram-guide" d="M655 342 Q655 395 440 410"/>
+<rect class="diagram-space-shape" x="110" y="475" width="190" height="50"/>
+<rect class="diagram-space-shape" x="110" y="730" width="190" height="50"/>
+<rect class="diagram-space-shape" x="345" y="475" width="190" height="50"/>
+<rect class="diagram-space-shape" x="345" y="560" width="190" height="50"/>
+<rect class="diagram-space-shape" x="345" y="645" width="190" height="50"/>
+<rect class="diagram-space-shape" x="345" y="730" width="190" height="50"/>
+<rect class="diagram-space-shape" x="560" y="475" width="190" height="50"/>
+<rect class="diagram-space-shape" x="560" y="730" width="190" height="50"/>
+<path class="diagram-guide" d="M339 639 H541 V701 H339 V639"/>
+<path class="diagram-guide" d="M554 724 H756 V786 H554 V724"/>
+<path class="diagram-map-line" d="M440 527 L440 558"/>
+<path class="diagram-map-tip" d="M444.2 551.0 L440 558 L435.8 551.0"/>
+<path class="diagram-map-line" d="M440 612 L440 637"/>
+<path class="diagram-map-tip" d="M444.2 630.0 L440 637 L435.8 630.0"/>
+<path class="diagram-map-line" d="M440 703 L440 728"/>
+<path class="diagram-map-tip" d="M444.2 721.0 L440 728 L435.8 721.0"/>
+<path class="diagram-map-line" d="M205 527 L205 728"/>
+<path class="diagram-map-tip" d="M209.2 721.0 L205 728 L200.8 721.0"/>
+<path class="diagram-map-line" d="M655 527 L655 722"/>
+<path class="diagram-map-tip" d="M659.2 715.0 L655 722 L650.8 715.0"/>
+<path class="diagram-map-line" d="M302 500 L343 500"/>
+<path class="diagram-map-tip" d="M336.0 495.8 L343 500 L336.0 504.2"/>
+<path class="diagram-map-line" d="M302 755 L343 755"/>
+<path class="diagram-map-tip" d="M336.0 750.8 L343 755 L336.0 759.2"/>
+<path class="diagram-map-line" d="M205 473 Q440 415 655 473"/>
+<path class="diagram-map-tip" d="M649.3 467.1 L655 473 L647.1 475.2"/>
+<path class="diagram-map-line" d="M205 782 Q440 840 655 788"/>
+<path class="diagram-map-tip" d="M647.2 785.6 L655 788 L649.2 793.7"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:3.2%">Chapter 1: double-negation sheaves</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:3.2%">第 1 章：双重否定层</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:3.2%">第 1 章：二重否定層</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:26.9737%;top:8.2286%">test</span>
+<!--zh-->
+<span class="factorization-label" style="left:26.9737%;top:8.2286%">检验</span>
+<!--ja-->
+<span class="factorization-label" style="left:26.9737%;top:8.2286%">検査</span>
+<!--/-->
+<span class="factorization-label" style="left:26.9737%;top:10.8571%">$\operatorname{isIrrefutable}\,P$</span>
+<span class="factorization-label" style="left:57.8947%;top:8.5714%">$\operatorname{isNull}\,\ell_0\,Q$</span>
+<span class="factorization-label" style="left:57.8947%;top:11.2%">$\scriptstyle \Omega_\sharp\,\ell,\ \ \|X\|_\sharp[\ell_0],\ \ \operatorname{rec}_\sharp$</span>
+<span class="factorization-label" style="left:86.1842%;top:8.5714%">$\operatorname{isSheaf}\,\ell_0\,Y$</span>
+<span class="factorization-label" style="left:86.1842%;top:11.2%">$\scriptstyle \operatorname{caseSheaf},\ \mathfrak{B}\,\ell_0\,\ell,\ \operatorname{extract}$</span>
+<span class="factorization-label" style="left:72.0395%;top:9.7143%">$\Leftrightarrow$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:18.2857%">Chapter 2: internal classical logic</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:18.2857%">第 2 章：内部经典逻辑</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:18.2857%">第 2 章：内部古典論理</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:5.2632%;top:24.5714%">free</span>
+<!--zh-->
+<span class="factorization-label" style="left:5.2632%;top:24.5714%">免费</span>
+<!--ja-->
+<span class="factorization-label" style="left:5.2632%;top:24.5714%">無償</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:5.2632%;top:34.8571%">not free</span>
+<!--zh-->
+<span class="factorization-label" style="left:5.2632%;top:34.8571%">不免费</span>
+<!--ja-->
+<span class="factorization-label" style="left:5.2632%;top:34.8571%">無償でない</span>
+<!--/-->
+<span class="factorization-label" style="left:26.9737%;top:23.4286%">$\operatorname{excluded-middle}_0$</span>
+<!--en-->
+<span class="factorization-label" style="left:26.9737%;top:26.0571%">same level</span>
+<!--zh-->
+<span class="factorization-label" style="left:26.9737%;top:26.0571%">同层</span>
+<!--ja-->
+<span class="factorization-label" style="left:26.9737%;top:26.0571%">同じレベル</span>
+<!--/-->
+<span class="factorization-label" style="left:57.8947%;top:23.4286%">$\operatorname{byCases}^{\mathrm s}$</span>
+<!--en-->
+<span class="factorization-label" style="left:57.8947%;top:26.0571%">with a small copy</span>
+<!--zh-->
+<span class="factorization-label" style="left:57.8947%;top:26.0571%">借小副本</span>
+<!--ja-->
+<span class="factorization-label" style="left:57.8947%;top:26.0571%">小さな複製で</span>
+<!--/-->
+<span class="factorization-label" style="left:86.1842%;top:23.4286%">$\operatorname{classical}$</span>
+<span class="factorization-label" style="left:86.1842%;top:26.0571%">$\scriptstyle \Omega_\sharp\,(\ell+1)$</span>
+<span class="factorization-label" style="left:26.9737%;top:33.7143%">$\operatorname{LEM}\,\ell,\ \ \operatorname{WLEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:26.9737%;top:36.3429%">cannot be proved</span>
+<!--zh-->
+<span class="factorization-label" style="left:26.9737%;top:36.3429%">无法证明</span>
+<!--ja-->
+<span class="factorization-label" style="left:26.9737%;top:36.3429%">証明できない</span>
+<!--/-->
+<span class="factorization-label" style="left:86.1842%;top:33.7143%">$\operatorname{Extraction}\,X$</span>
+<span class="factorization-label" style="left:86.1842%;top:36.3429%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:43.4286%">Chapter 3: resizing principles</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:43.4286%">第 3 章：降级原理</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:43.4286%">第 3 章：リサイズ原理</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:26.9737%;top:48.5714%">the Booleans?</span>
+<!--zh-->
+<span class="factorization-label" style="left:26.9737%;top:48.5714%">是否就是布尔值</span>
+<!--ja-->
+<span class="factorization-label" style="left:26.9737%;top:48.5714%">ブール値か</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:57.8947%;top:48.5714%">invariant one level up?</span>
+<!--zh-->
+<span class="factorization-label" style="left:57.8947%;top:48.5714%">抬一级是否不变</span>
+<!--ja-->
+<span class="factorization-label" style="left:57.8947%;top:48.5714%">一つ上で不変か</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:86.1842%;top:48.5714%">small at its level?</span>
+<!--zh-->
+<span class="factorization-label" style="left:86.1842%;top:48.5714%">本级是否小</span>
+<!--ja-->
+<span class="factorization-label" style="left:86.1842%;top:48.5714%">自分のレベルで小さいか</span>
+<!--/-->
+<span class="factorization-label" style="left:26.9737%;top:57.1429%">$\operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:26.9737%;top:86.2857%">$\operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:57.1429%">$\operatorname{PropResizing}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:66.8571%">$\operatorname{NullResizing}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:76.5714%">$\operatorname{Description}\,\ell$</span>
+<span class="factorization-label" style="left:57.8947%;top:86.2857%">$\operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:86.1842%;top:57.1429%">$\Omega\mathrm{Resizing}\,\ell$</span>
+<span class="factorization-label" style="left:86.1842%;top:86.2857%">$\Omega_\sharp\mathrm{Resizing}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:57.8947%;top:97.1429%">the assumption of the book (dashed): $\operatorname{Description}\,\ell$ and $\Omega_\sharp\mathrm{Resizing}\,\ell$</span>
+<!--zh-->
+<span class="factorization-label" style="left:57.8947%;top:97.1429%">本书的假设 (虚线框)：$\operatorname{Description}\,\ell$ 与 $\Omega_\sharp\mathrm{Resizing}\,\ell$</span>
+<!--ja-->
+<span class="factorization-label" style="left:57.8947%;top:97.1429%">本書の仮定 (破線の枠)：$\operatorname{Description}\,\ell$ と $\Omega_\sharp\mathrm{Resizing}\,\ell$</span>
+<!--/-->
+</div>
+</div>
+<div class="hlevel-link-down">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 1140">
+<svg viewBox="0 0 340 1140" aria-hidden="true" focusable="false">
+<path class="diagram-guide" d="M10 6 L330 6"/>
+<rect class="diagram-space-shape" x="25" y="50" width="290" height="48"/>
+<rect class="diagram-space-shape" x="13" y="112" width="150" height="48"/>
+<rect class="diagram-space-shape" x="177" y="112" width="150" height="48"/>
+<path class="diagram-guide" d="M10 180 L330 180"/>
+<rect class="diagram-space-shape" x="25" y="240" width="290" height="48"/>
+<rect class="diagram-space-shape" x="25" y="302" width="290" height="48"/>
+<rect class="diagram-space-shape" x="25" y="364" width="290" height="48"/>
+<rect class="diagram-space-shape" x="25" y="442" width="290" height="48"/>
+<rect class="diagram-space-shape" x="25" y="508" width="290" height="48"/>
+<path class="diagram-guide" d="M20 503 H320 V561 H20 V503"/>
+<path class="diagram-guide" d="M10 576 L330 576"/>
+<rect class="diagram-space-shape" x="25" y="638" width="290" height="36"/>
+<path class="diagram-map-line" d="M170 676 L170 690"/>
+<path class="diagram-map-tip" d="M173.0 685.0 L170 690 L167.0 685.0"/>
+<rect class="diagram-space-shape" x="25" y="692" width="290" height="36"/>
+<rect class="diagram-space-shape" x="25" y="768" width="290" height="36"/>
+<path class="diagram-map-line" d="M170 806 L170 820"/>
+<path class="diagram-map-tip" d="M173.0 815.0 L170 820 L167.0 815.0"/>
+<rect class="diagram-space-shape" x="25" y="822" width="290" height="36"/>
+<path class="diagram-map-line" d="M170 860 L170 869"/>
+<path class="diagram-map-tip" d="M173.0 864.0 L170 869 L167.0 864.0"/>
+<rect class="diagram-space-shape" x="25" y="876" width="290" height="36"/>
+<path class="diagram-guide" d="M20 871 H320 V917 H20 V871"/>
+<path class="diagram-map-line" d="M170 919 L170 928"/>
+<path class="diagram-map-tip" d="M173.0 923.0 L170 928 L167.0 923.0"/>
+<rect class="diagram-space-shape" x="25" y="930" width="290" height="36"/>
+<rect class="diagram-space-shape" x="25" y="1006" width="290" height="36"/>
+<path class="diagram-map-line" d="M170 1044 L170 1053"/>
+<path class="diagram-map-tip" d="M173.0 1048.0 L170 1053 L167.0 1048.0"/>
+<rect class="diagram-space-shape" x="25" y="1060" width="290" height="36"/>
+<path class="diagram-guide" d="M20 1055 H320 V1101 H20 V1055"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:2.1053%">Chapter 1: double-negation sheaves</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:2.1053%">第 1 章：双重否定层</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:2.1053%">第 1 章：二重否定層</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:5.5702%">test</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:5.5702%">检验</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:5.5702%">検査</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:7.193%">$\operatorname{isIrrefutable}\,P$</span>
+<span class="factorization-label" style="left:25.8824%;top:11.2281%">$\operatorname{isNull}\,\ell_0\,Q$</span>
+<span class="factorization-label" style="left:25.8824%;top:12.8509%">$\scriptstyle \Omega_\sharp\,\ell,\ \|X\|_\sharp[\ell_0],\ \operatorname{rec}_\sharp$</span>
+<span class="factorization-label" style="left:74.1176%;top:11.2281%">$\operatorname{isSheaf}\,\ell_0\,Y$</span>
+<span class="factorization-label" style="left:74.1176%;top:12.8509%">$\scriptstyle \operatorname{caseSheaf},\ \mathfrak{B},\ \operatorname{extract}$</span>
+<span class="factorization-label" style="left:50%;top:11.9298%">$\scriptstyle\Leftrightarrow$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:17.3684%">Chapter 2: internal classical logic</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:17.3684%">第 2 章：内部经典逻辑</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:17.3684%">第 2 章：内部古典論理</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:19.6491%">free</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:19.6491%">免费</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:19.6491%">無償</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:22.4561%">$\operatorname{excluded-middle}_0$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:24.0789%">same level</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:24.0789%">同层</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:24.0789%">同じレベル</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:27.8947%">$\operatorname{byCases}^{\mathrm s}$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:29.5175%">with a small copy</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:29.5175%">借小副本</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:29.5175%">小さな複製で</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:33.3333%">$\operatorname{classical}$</span>
+<span class="factorization-label" style="left:50%;top:34.9561%">$\scriptstyle \Omega_\sharp\,(\ell+1)$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:37.3684%">not free</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:37.3684%">不免费</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:37.3684%">無償でない</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:40.1754%">$\operatorname{LEM}\,\ell,\ \operatorname{WLEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:41.7982%">cannot be proved</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:41.7982%">无法证明</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:41.7982%">証明できない</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:45.9649%">$\operatorname{Extraction}\,X$</span>
+<span class="factorization-label" style="left:50%;top:47.5877%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:52.1053%">Chapter 3: resizing principles</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:52.1053%">第 3 章：降级原理</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:52.1053%">第 3 章：リサイズ原理</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:54.386%">the Booleans?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:54.386%">是否就是布尔值</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:54.386%">ブール値か</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:57.5439%">$\operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:62.2807%">$\operatorname{WLEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:65.7895%">invariant one level up?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:65.7895%">抬一级是否不变</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:65.7895%">一つ上で不変か</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:68.9474%">$\operatorname{PropResizing}\,\ell\ \ \Leftarrow\ \operatorname{LEM}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:50%;top:73.6842%">$\operatorname{NullResizing}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:78.4211%">$\operatorname{Description}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:83.1579%">$\operatorname{StableResizing}\,\ell\ \ \Leftarrow\ \operatorname{WLEM}\,(\ell+1)$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:86.6667%">small at its level?</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:86.6667%">本级是否小</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:86.6667%">自分のレベルで小さいか</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:89.8246%">$\Omega\mathrm{Resizing}\,\ell\ \ \Leftarrow\ \operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:94.5614%">$\Omega_\sharp\mathrm{Resizing}\,\ell\ \ \Leftarrow\ \operatorname{WLEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:98.4211%">dashed frame: assumed by the book</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:98.4211%">虚线框：本书的假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:98.4211%">破線の枠：本書の仮定</span>
+<!--/-->
+</div>
+</div>
+</div>
+<figcaption id="fig-base-summary-caption">
+<!--en-->
+Three chapters in one figure: the sheaves, the reasoning that is free in them, and the principles needed for the rest; the book assumes the two principles in dashed frames
+<!--zh-->
+三章合一：层，层中免费的推理，以及其余部分所需的原理；本书假设虚线框中的两条原理
+<!--ja-->
+三つの章をまとめると、層、層の中で無償の推論、残りに必要な原理。本書は破線の枠の二つの原理を仮定する
+<!--/-->
+</figcaption>
+</figure>

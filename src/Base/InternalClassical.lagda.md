@@ -21,17 +21,17 @@ open import Base.DoubleNegationSheaf
 ```
 
 <!--en-->
-Excluded middle would decide every proposition from outside, and the choice principles of classical set theory already imply it (Diaconescu's theorem), so this book assumes neither. Classical reasoning is recovered inside instead: within the logic of null propositions, a proposition either holds or is refuted, although nothing outside that logic learns which. This chapter asks which reasoning of this kind needs no assumption and which does. When a proposition is tested at its own level, it costs nothing: an irrefutable existence then holds in the sheaf existential, and every small truth value satisfies [internal excluded middle]{.term-ref #internal-excluded-middle}. External excluded middle, by contrast, cannot be proved; it says that a type of truth values is the two-element type, and the book studies it only as a hypothesis. We then measure the size of propositions and show that a proposition at a higher level is decided for free as soon as it has a [small copy]{.term-intro #small-copy}. Finally we test the truth values of set theory at their own level: their logic is then classical at no cost, and the extraction of a uniquely described element becomes the sheaf condition one level up. Two things are left that are not free, external excluded middle and extraction one level up; the next chapter places them among the resizing principles. The preceding chapter leaves two questions:
+The preceding chapter located classical reasoning among the null propositions and the sheaves. This chapter asks which of that reasoning needs no assumption and which does. Excluded middle would decide every proposition from outside, and the choice principles of classical set theory already imply it (Diaconescu's theorem), so this book assumes neither. Classical reasoning is recovered inside instead: within the logic of null propositions, a proposition either holds or is refuted, although nothing outside that logic learns which. The answer depends on the level at which a proposition is tested. Tested at its own level, it costs nothing: an irrefutable existence then holds in the sheaf existential, and every small truth value satisfies [internal excluded middle]{.term-ref #internal-excluded-middle}. A proposition one level above its tests is decided for free as soon as it has a [small copy]{.term-intro #small-copy} at the level of the tests. And the truth values of set theory, tested at their own level, obey classical logic at no cost. Two things are not free. External excluded middle cannot be proved; it says that a type of truth values is the two-element type, and the book studies it only as a hypothesis. The extraction of a uniquely described element one level up is the sheaf condition at that level, which the reasoning of this chapter does not supply. The preceding chapter leaves two questions:
 
 - A case distinction on an undecided proposition produces data in a sheaf. Can it also prove a null goal?
 - Which classical principles hold among the small truth values `Ω♯ ℓ`{.Agda}, with no assumption, and which propositions at a higher level share them?
 <!--zh-->
-排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。本章探讨这类推理中哪些不需要假设，哪些需要。当命题在自身的等级上接受检验时，这不需要任何代价：这时不可反驳的存在在层化存在量化中成立，每个小真值都满足[内部排中律]{.term-ref #internal-excluded-middle}。与此相对，外部排中律无法证明；它说某个真值类型就是二元类型，本书只把它作为假设来研究。随后我们度量命题的尺寸，并说明更高等级的命题只要有[小副本]{.term-intro #small-copy}，也可以免费判定。最后，我们在集合论真值自身的等级上检验它们：这时它们的逻辑无需代价地成为经典的，而提取被唯一刻画的元素变成在高一级上的[层]{.term-ref #sheaf}条件。剩下两件不免费的事，即外部排中律与高一级的提取，下一章把它们放到降级原理之中。上一章留下两个问题：
+上一章把经典推理安放在零化命题与[层]{.term-ref #sheaf}之中。本章要问的是，这些推理中哪些不需要假设，哪些需要。排中律会从外部判定每个命题，而经典集合论中的选择原理已经蕴涵它 (Diaconescu 定理)，所以本书两者都不假设。经典推理改为在内部恢复：在零化命题的逻辑中，一个命题要么成立、要么被反驳，只是这个逻辑之外的任何东西都不知道是哪一种。答案取决于命题在哪个等级上接受检验。在自身的等级上接受检验时，这不需要任何代价：这时不可反驳的存在在层化存在量化中成立，每个小真值都满足[内部排中律]{.term-ref #internal-excluded-middle}。比检验高一级的命题，只要在检验所在的等级上有[小副本]{.term-intro #small-copy}，也可以免费判定。集合论的真值若在自身的等级上接受检验，也无需代价地服从经典逻辑。有两件事不免费。外部排中律无法证明；它说某个真值类型就是二元类型，本书只把它作为假设来研究。高一级地取出被唯一刻画的元素，就是该等级上的[层]{.term-ref #sheaf}条件，本章的推理并不提供它。上一章留下两个问题：
 
 - 对未被判定的命题分情形，能在[层]{.term-ref #sheaf}中产生数据。它能否也证明零化的目标？
 - 不加任何假设，小真值 `Ω♯ ℓ`{.Agda} 之间有哪些经典原理成立？更高等级上的哪些命题也享有它们？
 <!--ja-->
-排中律は外部からすべての命題を判定するものであり、古典集合論の選択原理はすでにそれを含意する (Diaconescu の定理)。そのため本書はどちらも仮定しない。古典的推論は代わりに内部で回復される。零化命題の論理の中では、命題は成り立つか反駁されるかのどちらかであるが、その論理の外にあるものはどちらであるかを知らない。本章は、この種の推論のうちどれが仮定を要せず、どれが要するかを問う。命題が自分自身のレベルで検査されるとき、代価は要らない。そのとき反論不能な存在が層化存在量化の中で成り立ち、すべての小さな真理値が[内部排中律]{.term-ref #internal-excluded-middle}を満たす。これに対して外部の排中律は証明できない。それはある真理値の型が二元型であることを述べ、本書はそれを仮説としてだけ調べる。続いて命題の大きさを測り、より高いレベルの命題も、[小さな複製]{.term-intro #small-copy}をもちさえすれば無償で判定できることを示す。最後に、集合論の真理値をそれ自身のレベルで検査する。そのときその論理は代価なしに古典的になり、一意に記述される元の抽出は一つ上のレベルでの層条件になる。無償でないことが二つ残る。外部の排中律と一つ上のレベルでの抽出であり、次章はそれらをリサイズの原理の間に位置づける。前章から二つの問いが残っている。
+前章は、古典的推論の場所を零化命題と層の中に見いだした。本章は、その推論のうちどれが仮定を要せず、どれが要するかを問う。排中律は外部からすべての命題を判定するものであり、古典集合論の選択原理はすでにそれを含意する (Diaconescu の定理)。そのため本書はどちらも仮定しない。古典的推論は代わりに内部で回復される。零化命題の論理の中では、命題は成り立つか反駁されるかのどちらかであるが、その論理の外にあるものはどちらであるかを知らない。答えは、命題がどのレベルで検査されるかによって決まる。自分自身のレベルで検査されるとき、代価は要らない。そのとき反論不能な存在が層化存在量化の中で成り立ち、すべての小さな真理値が[内部排中律]{.term-ref #internal-excluded-middle}を満たす。検査より一つ上のレベルの命題も、検査のレベルに[小さな複製]{.term-intro #small-copy}をもちさえすれば無償で判定できる。集合論の真理値も、自分のレベルで検査すれば代価なしに古典論理に従う。無償でないことが二つある。外部の排中律は証明できない。それはある真理値の型が二元型であることを述べ、本書はそれを仮説としてだけ調べる。一意に記述される元を一つ上のレベルで取り出すことは、そのレベルでの層条件であり、本章の推論はそれを与えない。前章から二つの問いが残っている。
 
 - 判定されていない命題についての場合分けは、層の中にデータを作る。零化命題であるゴールも証明できるか。
 - 仮定なしに、小さな真理値 `Ω♯ ℓ`{.Agda} の間でどの古典的原理が成り立つか。より高いレベルのどの命題がそれを共有するか。
@@ -621,15 +621,15 @@ lowerWLEM {ℓ} wem P = ⊎-rec (λ np → inl λ p → np (lift p)) (λ nnp →
 ```
 
 <!--en-->
-So internal excluded middle is free, while external excluded middle is neither provable nor assumed. The next chapter compares the external principles with the resizing principles: whether `bit`{.Agda} and `bit♯`{.Agda} are equivalences is the first of the questions it asks of a type of truth values.
+So internal excluded middle is free, while external excluded middle is neither provable nor assumed.
 <!--zh-->
-所以内部排中律是免费的，而外部排中律既无法证明也不被假设。下一章把外部原理与降级原理相比较：`bit`{.Agda} 与 `bit♯`{.Agda} 是否为等价，正是它对真值类型提出的第一个问题。
+所以内部排中律是免费的，而外部排中律既无法证明也不被假设。
 <!--ja-->
-したがって内部排中律は無償であり、外部の排中律は証明できず仮定もされない。次章は外部の原理をリサイズの原理と比べる。`bit`{.Agda} と `bit♯`{.Agda} が同値であるかどうかは、次章が真理値の型について立てる最初の問いである。
+したがって内部排中律は無償であり、外部の排中律は証明できず仮定もされない。
 <!--/-->
 
 <!--en-->
-## Size
+## Small copies
 
 A proposition one level above its tests may still have the same content as a proposition at their level, and then the reasoning above applies to it through that proposition. We express this connection by the type equivalence `A ≃ B`{.Agda} of the foundational vocabulary, which relates types in different universes while preserving their elements and paths.
 
@@ -637,7 +637,7 @@ Given `P : hProp ℓ₁`{.Agda}, Agda does not let us change the level at which 
 
 **Definition** (`hasSize`{.Agda}) We read `hasSize ℓ₂ P`{.Agda} as saying that `P`{.Agda} has size `ℓ₂`{.Agda}, and define it as the dependent pair below. Its first component chooses `Q`{.Agda}, and its second component gives the type equivalence showing that `Q`{.Agda} has exactly the truth content of `P`{.Agda}.
 <!--zh-->
-## 尺寸
+## 小副本
 
 比检验高一级的命题，仍可能与检验所在等级上的某个命题内容相同，这时上面的推理就借这个命题适用于它。我们用基础词汇中的类型等价 `A ≃ B`{.Agda} 表达这种联系，它允许两个类型位于不同宇宙，同时保留其中的元素与路径。
 
@@ -645,7 +645,7 @@ Given `P : hProp ℓ₁`{.Agda}, Agda does not let us change the level at which 
 
 **定义** (`hasSize`{.Agda}) 我们把「`P`{.Agda} 具有尺寸 `ℓ₂`{.Agda}」记作 `hasSize ℓ₂ P`{.Agda}，并将其定义为以下依值对：第一分量选出 `Q`{.Agda}，第二分量给出[类型等价]{.term-ref #type-equivalence}，表明 `Q`{.Agda} 与 `P`{.Agda} 具有完全相同的真值内容。
 <!--ja-->
-## サイズ
+## 小さな複製
 
 検査より一つ上のレベルの命題でも、検査のレベルのある命題と内容が同じであることがあり、そのときは上の推論がその命題を通して当てはまる。この結び付きは、基礎語彙の型同値 `A ≃ B`{.Agda} で表す。これは、異なる宇宙の型を、その要素とパスを保ちながら結び付けられる。
 
@@ -685,8 +685,6 @@ isPropHasSize ℓ₂ A (Q , e) (Q' , e') =
 ```
 
 <!--en-->
-## Reasoning with small copies
-
 The level of a proposition is a matter of its type, not of its content. A proposition at a higher level that already has a small copy can be decided through that copy, so the reasoning of this chapter applies to it with no assumption. Bounded statements of set theory, which quantify only over the members of a given set, are of this kind: they have small copies, although their types live one level up.
 
 **Construction** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) For a proposition `Q`{.Agda} at any level with a small copy at level `ℓ`{.Agda}:
@@ -694,8 +692,6 @@ The level of a proposition is a matter of its type, not of its content. A propos
 - `byCasesˢ`{.Agda} proves a null goal by cases on `Q`{.Agda}, applying `byCases₀`{.Agda} to the copy and transporting each branch along the equivalence;
 - `null→stableˢ`{.Agda} removes a double negation from `Q`{.Agda} when `Q`{.Agda} is null: the copy is irrefutable under `¬ ¬ Q`{.Agda}, and the nullness of `Q`{.Agda} glues along it.
 <!--zh-->
-## 借助小副本推理
-
 命题的等级取决于它的类型，而不是它的内容。一个更高等级的命题若已经有小副本，就可以借这个副本来判定，于是本章的推理无需任何假设也适用于它。集合论中的有界陈述就属于这一类：它们只量化某个给定集合的元素，因此有小副本，尽管它们的类型位于高一个等级。
 
 **构造** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) 对任意等级上、在等级 `ℓ`{.Agda} 有小副本的命题 `Q`{.Agda}：
@@ -703,8 +699,6 @@ The level of a proposition is a matter of its type, not of its content. A propos
 - `byCasesˢ`{.Agda} 对 `Q`{.Agda} 分情形证明零化的目标：把 `byCases₀`{.Agda} 用于副本，再沿等价搬运每个分支；
 - `null→stableˢ`{.Agda} 在 `Q`{.Agda} 是零化命题时去掉 `Q`{.Agda} 上的双重否定：在 `¬ ¬ Q`{.Agda} 之下副本是不可反驳的，`Q`{.Agda} 的零化性沿它粘合。
 <!--ja-->
-## 小さな複製による推論
-
 命題のレベルは、その内容ではなく型によって決まる。より高いレベルの命題でも、すでに小さな複製をもつならば、その複製を通して判定できる。したがって本章の推論が、仮定なしにそれについても使える。集合論の有界な主張はこの種のものである。そのような主張は与えられた集合の要素だけを量化するので、型は一つ上のレベルにあっても小さな複製をもつ。
 
 **構成** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) 任意のレベルの命題 `Q`{.Agda} で、レベル `ℓ`{.Agda} に小さな複製をもつものについて：
@@ -909,35 +903,29 @@ module _ {ℓ : Level} where
 </details>
 
 <!--en-->
-## Where the free reasoning stops
+## Truth values one level up, tested at their own level
 
 Everything above holds for propositions tested at their own level, and for propositions with a small copy there. Set theory needs more. Its sets live at level `ℓ-suc ℓ`{.Agda}, so a quantification over all sets is a proposition at level `ℓ-suc ℓ`{.Agda}, and nothing in this chapter gives it a small copy. The irrefutable hypotheses cannot follow the truth values up. The gluing constructor of the sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda} quantifies over `hProp ℓ`{.Agda}, so the sheaf existential already lies at level `ℓ-suc ℓ`{.Agda}; a constructor gluing along `hProp (ℓ-suc ℓ)`{.Agda} would lie at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}. Raising everything by one level reproduces the same gap one level higher. The truth values of set theory therefore sit one level above the irrefutable hypotheses that test them. A proposition there without a small copy cannot serve as a test, and `¬¬→∥∥♯₀`{.Agda}, `excluded-middle₀`{.Agda} and `byCasesˢ`{.Agda}, which all glue along a proposition at the level of the tests, no longer apply to it.
 <!--zh-->
-## 免费的推理止于何处
+## 在自身等级上检验的高一级真值
 
 以上的一切，对在自身等级上接受检验的命题成立，对在那里有小副本的命题也成立。集合论需要更多。它的集合位于等级 `ℓ-suc ℓ`{.Agda}，所以对所有集合的量化是等级 `ℓ-suc ℓ`{.Agda} 上的命题，而本章没有任何东西为它提供小副本。不可反驳的假设无法随真值一起升级。层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} 的粘合构造子量化 `hProp ℓ`{.Agda}，所以层化存在量化已经位于等级 `ℓ-suc ℓ`{.Agda}；一个沿 `hProp (ℓ-suc ℓ)`{.Agda} 粘合的构造子则会位于等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}。把一切都升高一级，只会在高一级处重现同样的缺口。因此，集合论的真值比检验它们的不可反驳假设高一个等级。那里没有小副本的命题不能充当检验，而 `¬¬→∥∥♯₀`{.Agda}、`excluded-middle₀`{.Agda} 与 `byCasesˢ`{.Agda} 都沿检验所在等级上的命题粘合，对它不再适用。
 <!--ja-->
-## 無償の推論はどこで止まるか
+## 自分のレベルで検査される一つ上の真理値
 
 ここまでのことはすべて、自分自身のレベルで検査される命題と、そこに小さな複製をもつ命題について成り立つ。集合論にはそれ以上が要る。その集合はレベル `ℓ-suc ℓ`{.Agda} にあるので、すべての集合にわたる量化はレベル `ℓ-suc ℓ`{.Agda} の命題であり、本章のどれもそれに小さな複製を与えない。反論不能な仮定は真理値と一緒に上がることができない。層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} の貼り合わせの構成子は `hProp ℓ`{.Agda} を量化するので、層化存在量化はすでにレベル `ℓ-suc ℓ`{.Agda} にある。`hProp (ℓ-suc ℓ)`{.Agda} に沿って貼り合わせる構成子は、レベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にあることになる。すべてを一つ上げても、同じ隔たりが一つ上で再現されるだけである。したがって集合論の真理値は、それを検査する反論不能な仮定より一つ上のレベルにある。そこで小さな複製をもたない命題は検査になれず、検査のレベルの命題に沿って貼り合わせる `¬¬→∥∥♯₀`{.Agda}、`excluded-middle₀`{.Agda}、`byCasesˢ`{.Agda} は、それにはもう使えない。
 <!--/-->
 
 <!--en-->
-## Truth values one level up, tested at their own level
-
-The gap of the preceding section lies between two levels: the truth values `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} sit at level `ℓ-suc ℓ`{.Agda}, and their tests at level `ℓ`{.Agda}. Nothing forces the tests to stay below. The propositions at level `ℓ-suc ℓ`{.Agda} that are null for the irrefutable propositions at their own level are the small truth values of the next level, `Ω♯ (ℓ-suc ℓ)`{.Agda}, and everything this chapter proved at a single level applies to them. It remains to choose their connectives, and one principle chooses all of them. Each connective applies a type former, the product, the function type, the dependent function type, negation, the sum type or the Σ type, and then reflects the resulting type back into the truth values. At a single level this reflection is double negation, and on a type that is already a truth value it changes nothing. Products, function types and dependent function types of truth values are again truth values, so conjunction, implication, negation and universal quantification are the type formers themselves, exactly as in `Connectives`{.Agda}. A sum or a Σ type of truth values is in general not even a proposition, so disjunction and existence are the double negations of a sum and of a Σ type. Reading logic in `Ω♯ (ℓ-suc ℓ)`{.Agda} with these connectives is the [stable reading]{.term-intro #stable-reading}. Its disjunction and existence are those of the negative translation of Gödel and Gentzen. The sheaf existentials of `Connectives`{.Agda} would give equivalent disjunction and existence, but they quantify over the tests and therefore lie one level higher, at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}.
+This gap lies between two levels: the truth values `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} sit at level `ℓ-suc ℓ`{.Agda}, and their tests at level `ℓ`{.Agda}. Nothing forces the tests to stay below. The propositions at level `ℓ-suc ℓ`{.Agda} that are null for the irrefutable propositions at their own level are the small truth values of the next level, `Ω♯ (ℓ-suc ℓ)`{.Agda}, and everything this chapter proved at a single level applies to them. It remains to choose their connectives, and one principle chooses all of them. Each connective applies a type former, the product, the function type, the dependent function type, negation, the sum type or the Σ type, and then reflects the resulting type back into the truth values. At a single level this reflection is double negation, and on a type that is already a truth value it changes nothing. Products, function types and dependent function types of truth values are again truth values, so conjunction, implication, negation and universal quantification are the type formers themselves, exactly as in `Connectives`{.Agda}. A sum or a Σ type of truth values is in general not even a proposition, so disjunction and existence are the double negations of a sum and of a Σ type. Reading logic in `Ω♯ (ℓ-suc ℓ)`{.Agda} with these connectives is the [stable reading]{.term-intro #stable-reading}. Its disjunction and existence are those of the negative translation of Gödel and Gentzen. The sheaf existentials of `Connectives`{.Agda} would give equivalent disjunction and existence, but they quantify over the tests and therefore lie one level higher, at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}.
 
 **Lemma** (`null→stable`{.Agda}) A proposition that is null for the irrefutable propositions at its own level is stable. Write the truth value as a proposition `A`{.Agda} with its nullness `nA`{.Agda}. Under a proof of `¬ ¬ A`{.Agda}, the proposition `A`{.Agda} is itself an irrefutable test at the right level, and `nA`{.Agda} glues the identity map from `A`{.Agda} to `A`{.Agda} to a proof of `A`{.Agda}.
 <!--zh-->
-## 在自身等级上检验的高一级真值
-
-上一节的缺口位于两个等级之间：真值 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}，检验它们的命题却位于等级 `ℓ`{.Agda}。没有什么迫使检验停留在低一级。等级 `ℓ-suc ℓ`{.Agda} 上相对于自身等级的不可反驳命题为零化的命题，就是下一个等级的小真值 `Ω♯ (ℓ-suc ℓ)`{.Agda}，本章在同一等级上证明的一切都适用于它们。剩下的是为它们选定联结词，而一条原理就选定了全部联结词。每个联结词先作用一个类型构造，即积、函数类型、依值函数类型、否定、和类型或 Σ 类型，再把所得的类型反射回真值之中。在同一个等级上，这个反射就是双重否定；对本身已是真值的类型，它什么也不改变。真值的积、函数类型与依值函数类型仍是真值，所以合取、蕴涵、否定与全称量化就是类型构造本身，与 `Connectives`{.Agda} 中完全相同。真值的和类型或 Σ 类型一般连命题都不是，所以析取与存在是和类型与 Σ 类型的双重否定。用这些联结词在 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中读逻辑，就是[稳定读法]{.term-intro #stable-reading}。它的析取与存在正是 Gödel 与 Gentzen 的否定翻译所用的形式。`Connectives`{.Agda} 中的层化存在量化也会给出等价的析取与存在，但它们量化检验，因而高出一级，位于等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}。
+这个缺口位于两个等级之间：真值 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}，检验它们的命题却位于等级 `ℓ`{.Agda}。没有什么迫使检验停留在低一级。等级 `ℓ-suc ℓ`{.Agda} 上相对于自身等级的不可反驳命题为零化的命题，就是下一个等级的小真值 `Ω♯ (ℓ-suc ℓ)`{.Agda}，本章在同一等级上证明的一切都适用于它们。剩下的是为它们选定联结词，而一条原理就选定了全部联结词。每个联结词先作用一个类型构造，即积、函数类型、依值函数类型、否定、和类型或 Σ 类型，再把所得的类型反射回真值之中。在同一个等级上，这个反射就是双重否定；对本身已是真值的类型，它什么也不改变。真值的积、函数类型与依值函数类型仍是真值，所以合取、蕴涵、否定与全称量化就是类型构造本身，与 `Connectives`{.Agda} 中完全相同。真值的和类型或 Σ 类型一般连命题都不是，所以析取与存在是和类型与 Σ 类型的双重否定。用这些联结词在 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中读逻辑，就是[稳定读法]{.term-intro #stable-reading}。它的析取与存在正是 Gödel 与 Gentzen 的否定翻译所用的形式。`Connectives`{.Agda} 中的层化存在量化也会给出等价的析取与存在，但它们量化检验，因而高出一级，位于等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}。
 
 **引理** (`null→stable`{.Agda}) 相对于自身等级的不可反驳命题为零化的命题是稳定命题。把真值写成命题 `A`{.Agda} 及其零化性 `nA`{.Agda}。在 `¬ ¬ A`{.Agda} 的证明之下，命题 `A`{.Agda} 本身就是恰当等级上的不可反驳检验，`nA`{.Agda} 把从 `A`{.Agda} 到 `A`{.Agda} 的恒等映射粘合成 `A`{.Agda} 的证明。
 <!--ja-->
-## 自分のレベルで検査される一つ上の真理値
-
-前節の隔たりは二つのレベルの間にある。真理値 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にあり、その検査はレベル `ℓ`{.Agda} にある。検査を下にとどめておく必要はない。レベル `ℓ-suc ℓ`{.Agda} の命題で、自分のレベルの反論不能な命題に関して零化命題であるものは、次のレベルの小さな真理値 `Ω♯ (ℓ-suc ℓ)`{.Agda} であり、本章が同じレベルで示したことはすべてそれに当てはまる。残るのはその結合子を選ぶことであり、一つの原理がそのすべてを選ぶ。各結合子は、積、関数型、依存関数型、否定、直和型、Σ 型のいずれかの型の構成を施し、得られた型を真理値の中へ反射し戻す。同じレベルではこの反射は二重否定であり、すでに真理値である型に対しては何も変えない。真理値の積、関数型、依存関数型はふたたび真理値なので、連言、含意、否定、全称量化は型の構成そのものであり、`Connectives`{.Agda} のものとまったく同じである。真理値の直和型や Σ 型は一般に命題ですらないので、選言と存在は直和型と Σ 型の二重否定である。これらの結合子を用いて `Ω♯ (ℓ-suc ℓ)`{.Agda} で論理を読むことを[安定な読み方]{.term-intro #stable-reading}と呼ぶ。その選言と存在は、Gödel と Gentzen の否定翻訳のものである。`Connectives`{.Agda} の層化存在量化も同値な選言と存在を与えるが、それらは検査を量化するので一つ上のレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にある。
+この隔たりは二つのレベルの間にある。真理値 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にあり、その検査はレベル `ℓ`{.Agda} にある。検査を下にとどめておく必要はない。レベル `ℓ-suc ℓ`{.Agda} の命題で、自分のレベルの反論不能な命題に関して零化命題であるものは、次のレベルの小さな真理値 `Ω♯ (ℓ-suc ℓ)`{.Agda} であり、本章が同じレベルで示したことはすべてそれに当てはまる。残るのはその結合子を選ぶことであり、一つの原理がそのすべてを選ぶ。各結合子は、積、関数型、依存関数型、否定、直和型、Σ 型のいずれかの型の構成を施し、得られた型を真理値の中へ反射し戻す。同じレベルではこの反射は二重否定であり、すでに真理値である型に対しては何も変えない。真理値の積、関数型、依存関数型はふたたび真理値なので、連言、含意、否定、全称量化は型の構成そのものであり、`Connectives`{.Agda} のものとまったく同じである。真理値の直和型や Σ 型は一般に命題ですらないので、選言と存在は直和型と Σ 型の二重否定である。これらの結合子を用いて `Ω♯ (ℓ-suc ℓ)`{.Agda} で論理を読むことを[安定な読み方]{.term-intro #stable-reading}と呼ぶ。その選言と存在は、Gödel と Gentzen の否定翻訳のものである。`Connectives`{.Agda} の層化存在量化も同値な選言と存在を与えるが、それらは検査を量化するので一つ上のレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にある。
 
 **補題** (`null→stable`{.Agda}) 自分のレベルの反論不能な命題に関して零化命題である命題は安定である。真理値を命題 `A`{.Agda} とその零化性 `nA`{.Agda} の対として書く。`¬ ¬ A`{.Agda} の証明のもとでは、命題 `A`{.Agda} 自身が適切なレベルの反論不能な検査であり、`nA`{.Agda} が `A`{.Agda} から `A`{.Agda} への恒等写像を貼り合わせて `A`{.Agda} の証明にする。
 <!--/-->
@@ -1051,7 +1039,7 @@ The two kinds of truth values at level `ℓ-suc ℓ`{.Agda} differ only in the l
 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | double negations (`¬¬♯`{.Agda}) | free (`classical`{.Agda}) |
 : Tested at their own level, the truth values of set theory obey classical logic at no cost
 
-Both rows follow the principle of the chapter on double-negation sheaves: a connective is the reflection of its type former, and only the reflection of a sum and of a Σ type depends on the level of the tests. Tested one level down, the reflection is the higher inductive sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda}, and the connectives of `Connectives`{.Agda} give the sheaf reading. Tested at their own level, the reflection is `¬¬♯`{.Agda}, and the stable reading writes disjunction and existence with it. The two readings stay side by side: constructions use the strong existence of the sheaf reading, and the main theorems read their truth values in the stable reading.
+Both rows follow the principle of the chapter on double-negation sheaves: a connective is the reflection of its type former, and only the reflection of a sum and of a Σ type depends on the level of the tests. Tested one level down, the reflection is the higher inductive sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda}, and the connectives of `Connectives`{.Agda} give the sheaf reading. Tested at their own level, the reflection is `¬¬♯`{.Agda}, and the stable reading writes disjunction and existence with it. The two readings stay side by side: the sheaf reading keeps the strong existence that a construction provides, and the stable reading keeps every truth value at its own level, with classical logic for free.
 <!--zh-->
 等级 `ℓ-suc ℓ`{.Agda} 上的两种真值只在检验所在的等级上不同。
 
@@ -1061,7 +1049,7 @@ Both rows follow the principle of the chapter on double-negation sheaves: a conn
 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | 双重否定 (`¬¬♯`{.Agda}) | 免费成立 (`classical`{.Agda}) |
 : 在自身等级上检验时，集合论的真值无需代价地服从经典逻辑
 
-两行都遵循双重否定层一章的原理：联结词是其类型构造的反射，只有和类型与 Σ 类型的反射取决于检验所在的等级。在低一级检验时，反射是高阶归纳的层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda}，`Connectives`{.Agda} 的联结词给出层读法。在自身等级上检验时，反射是 `¬¬♯`{.Agda}，稳定读法用它写出析取与存在。两种读法并存：构造使用层读法的强存在，主要定理的真值则按稳定读法来读。
+两行都遵循双重否定层一章的原理：联结词是其类型构造的反射，只有和类型与 Σ 类型的反射取决于检验所在的等级。在低一级检验时，反射是高阶归纳的层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda}，`Connectives`{.Agda} 的联结词给出层读法。在自身等级上检验时，反射是 `¬¬♯`{.Agda}，稳定读法用它写出析取与存在。两种读法并存：层读法保留构造所提供的强存在，稳定读法则让每个真值留在自身的等级上，并免费得到经典逻辑。
 <!--ja-->
 レベル `ℓ-suc ℓ`{.Agda} の二種類の真理値は、検査のレベルだけが異なる。
 
@@ -1071,7 +1059,7 @@ Both rows follow the principle of the chapter on double-negation sheaves: a conn
 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | 二重否定 (`¬¬♯`{.Agda}) | 無償で成り立つ (`classical`{.Agda}) |
 : 自分のレベルで検査すると、集合論の真理値は代価なしに古典論理に従う
 
-二つの行はどちらも二重否定層の章の原理に従う。結合子はその型の構成の反射であり、検査のレベルによって変わるのは直和型と Σ 型の反射だけである。一つ下のレベルで検査するとき、反射は高階帰納型である層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} であり、`Connectives`{.Agda} の結合子が層の読み方を与える。自分のレベルで検査するとき、反射は `¬¬♯`{.Agda} であり、安定な読み方は選言と存在をそれで書く。二つの読み方は並んで残る。構成は層の読み方の強い存在を使い、主要な定理の真理値は安定な読み方で読む。
+二つの行はどちらも二重否定層の章の原理に従う。結合子はその型の構成の反射であり、検査のレベルによって変わるのは直和型と Σ 型の反射だけである。一つ下のレベルで検査するとき、反射は高次帰納型である層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} であり、`Connectives`{.Agda} の結合子が層の読み方を与える。自分のレベルで検査するとき、反射は `¬¬♯`{.Agda} であり、安定な読み方は選言と存在をそれで書く。二つの読み方は並んで残る。層の読み方は構成が与える強い存在を保ち、安定な読み方はすべての真理値を自分のレベルにとどめ、古典論理を無償で与える。
 <!--/-->
 
 <!--en-->
@@ -1421,13 +1409,227 @@ For separation, carry the paths into `Y`{.Agda}, separate there, and carry the r
 <!--en-->
 ## Recap
 
-At a single level, an irrefutable truncated existential holds in the sheaf existential (`¬¬→∥∥♯₀`{.Agda}). Internal excluded middle (`LEM♯`{.Agda}) holds with no assumption (`excluded-middle₀`{.Agda}), and a null goal can be proved by cases on any proposition at the level of the tests (`byCases₀`{.Agda}), although no external decision results. External excluded middle and its weak form (`LEM`{.Agda}, `WLEM`{.Agda}) are not assumed. They say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`bit`{.Agda}, `LEM↔isEquivBit`{.Agda}, `bit♯`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}); the first implies the second (`LEM→WLEM`{.Agda}), excluded middle makes every proposition null (`LEM→isNull`{.Agda}), and both pass down one level (`lowerLEM`{.Agda}, `lowerWLEM`{.Agda}). Size is measured by equivalence (`hasSize`{.Agda}, `isPropHasSize`{.Agda}), and a proposition with a small copy is decided and reasoned about with no assumption (`byCasesˢ`{.Agda}, `null→stableˢ`{.Agda}, `excluded-middleˢ`{.Agda}). Small copies combine (`∥∥♯-small`{.Agda}, `sizeBy`{.Agda}, `∧̃-small`{.Agda}, `∨̃-small`{.Agda}, `⇒̃-small`{.Agda}), and a null proposition decided in the sheaf existential has one (`nullHasSize`{.Agda}, `decided-small`{.Agda}). Tested at their own level, the truth values one level up are classical as well. They are exactly the stable propositions (`null→stable`{.Agda}), and each connective of the stable reading is a type former followed by the reflection into the truth values, which at a single level is double negation (`¬¬♯`{.Agda}). The reflection changes nothing on a truth value (`¬¬♯-stable`{.Agda}), so conjunction, implication, negation and universal quantification are the type formers themselves, while disjunction and existence are the reflections of a sum and of a Σ type. At a single level the reflection agrees with the sheaf existential (`¬¬♯≃∥∥♯`{.Agda}), and excluded middle holds in the stable reading with no assumption (`classical`{.Agda}). For a set with stable identity (`Stable≡`{.Agda}), the extraction principle (`Unique`{.Agda}, `solutions`{.Agda}, `Extraction`{.Agda}) is the sheaf condition one level up (`sheaf→extraction`{.Agda}, `extraction→sheaf`{.Agda}, `isSheaf↔Extraction`{.Agda}), and the sheaf condition is preserved by equivalences (`isSheafEquiv`{.Agda}). Thus a case distinction proves null goals and the small truth values are classical inside the sheaf, at no cost, and so is every proposition with a small copy and every truth value of the stable reading. Two things are not free: external excluded middle, and extraction one level up. The next chapter places them among the resizing principles: the first asks whether a type of truth values is the Booleans, and the second which sets are sheaves one level up.
+Whether reasoning is free depends on the level of its tests. Tested at the same level, an irrefutable truncated existential holds in the sheaf existential (`¬¬→∥∥♯₀`{.Agda}), internal excluded middle holds (`LEM♯`{.Agda}, `excluded-middle₀`{.Agda}), and a null goal can be proved by cases on any proposition (`byCases₀`{.Agda}), although no external decision results. With a small copy (`hasSize`{.Agda}, `isPropHasSize`{.Agda}), a proposition one level up is decided and reasoned about in the same way (`byCasesˢ`{.Agda}, `null→stableˢ`{.Agda}, `excluded-middleˢ`{.Agda}). Small copies combine along the connectives and arise from decisions (`∥∥♯-small`{.Agda}, `sizeBy`{.Agda}, `∧̃-small`{.Agda}, `∨̃-small`{.Agda}, `⇒̃-small`{.Agda}, `nullHasSize`{.Agda}, `decided-small`{.Agda}). Tested at their own level, the truth values one level up are exactly the stable propositions (`null→stable`{.Agda}). Each connective of the stable reading is the reflection of a type former, which at a single level is double negation (`¬¬♯`{.Agda}); the reflection changes nothing on a truth value (`¬¬♯-stable`{.Agda}) and agrees with the sheaf existential (`¬¬♯≃∥∥♯`{.Agda}), and excluded middle holds in the stable reading with no assumption (`classical`{.Agda}). Two things are not free. External excluded middle and its weak form (`LEM`{.Agda}, `WLEM`{.Agda}) say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`bit`{.Agda}, `LEM↔isEquivBit`{.Agda}, `bit♯`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}); the first implies the second (`LEM→WLEM`{.Agda}) and makes every proposition null (`LEM→isNull`{.Agda}), and both pass down one level (`lowerLEM`{.Agda}, `lowerWLEM`{.Agda}). For a set with stable identity (`Stable≡`{.Agda}), extraction one level up (`Unique`{.Agda}, `solutions`{.Agda}, `Extraction`{.Agda}) is the sheaf condition one level up (`sheaf→extraction`{.Agda}, `extraction→sheaf`{.Agda}, `isSheaf↔Extraction`{.Agda}), which equivalences preserve (`isSheafEquiv`{.Agda}). Thus reasoning tested at its own level or through a small copy needs no assumption, and only external excluded middle and extraction one level up are not free.
+
+In the figure, the columns are the three places of the tests: the level of the small truth values $\Omega_\sharp\,\ell$, the level of a small copy of a proposition $Q$, and one level up, among the truth values $\Omega_\sharp\,(\ell+1)$ tested there; $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The first row is logic and the second extraction, and every box with a solid frame in these rows is free. The dashed box is extraction one level up, which holds exactly for the sheaves one level up. The last row holds the external principles, which are not assumed; its arrow is `LEM→WLEM`{.Agda}. The names $\tilde\wedge$-small, $\tilde\vee$-small, $\tilde\Rightarrow$-small and $\|{\cdot}\|_\sharp$-small are `∧̃-small`{.Agda}, `∨̃-small`{.Agda}, `⇒̃-small`{.Agda} and `∥∥♯-small`{.Agda}.
 <!--zh-->
 ## 小结
 
-在同一个等级上，不可反驳的截断存在在层化存在量化中成立 (`¬¬→∥∥♯₀`{.Agda})。内部排中律 (`LEM♯`{.Agda}) 无需任何假设地成立 (`excluded-middle₀`{.Agda})，零化的目标可以对检验所在等级上的任意命题分情形来证明 (`byCases₀`{.Agda})，尽管这不产生外部判定。外部排中律及其弱形式 (`LEM`{.Agda}、`WLEM`{.Agda}) 不被假设。它们分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})；前者蕴涵后者 (`LEM→WLEM`{.Agda})，排中律使每个命题都成为零化命题 (`LEM→isNull`{.Agda})，两者都可以下传一个等级 (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。尺寸由等价来衡量 (`hasSize`{.Agda}、`isPropHasSize`{.Agda})，有小副本的命题无需任何假设就可以判定和推理 (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小副本可以组合 (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda})，在层化存在量化中被判定的零化命题有小副本 (`nullHasSize`{.Agda}、`decided-small`{.Agda})。在自身等级上检验时，高一级的真值同样是经典的。这些真值就是稳定命题 (`null→stable`{.Agda})，稳定读法的每个联结词都是一个类型构造，后接到真值中的反射；在同一个等级上，反射就是双重否定 (`¬¬♯`{.Agda})。反射在真值上什么也不改变 (`¬¬♯-stable`{.Agda})，所以合取、蕴涵、否定与全称量化就是类型构造本身，析取与存在则是和类型与 Σ 类型的反射。在同一个等级上，反射与层化存在量化一致 (`¬¬♯≃∥∥♯`{.Agda})，排中律在稳定读法中无需任何假设地成立 (`classical`{.Agda})。对有稳定相等的集合 (`Stable≡`{.Agda})，提取原理 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) 就是在高一级上的[层]{.term-ref #sheaf}条件 (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})，而[层]{.term-ref #sheaf}条件在等价下保持 (`isSheafEquiv`{.Agda})。因此，分情形可以证明零化的目标，小真值在[层]{.term-ref #sheaf}的内部是经典的，这不需要代价；每个有小副本的命题以及稳定读法的每个真值也是如此。有两件事不是免费的：外部排中律，以及高一级的提取。下一章把它们放到降级原理之中：前者问真值类型是否就是布尔值，后者问哪些集合是高一级的层。
+推理是否免费，取决于检验所在的等级。在同一等级上检验时，不可反驳的截断存在在层化存在量化中成立 (`¬¬→∥∥♯₀`{.Agda})，内部排中律成立 (`LEM♯`{.Agda}、`excluded-middle₀`{.Agda})，零化的目标可以对任意命题分情形来证明 (`byCases₀`{.Agda})，尽管这不产生外部判定。有了小副本 (`hasSize`{.Agda}、`isPropHasSize`{.Agda})，高一级的命题也能以同样的方式判定和推理 (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小副本沿联结词组合，也由判定产生 (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda}、`nullHasSize`{.Agda}、`decided-small`{.Agda})。在自身等级上检验时，高一级的真值恰好是稳定命题 (`null→stable`{.Agda})。稳定读法的每个联结词都是某个类型构造的反射，在同一等级上这个反射就是双重否定 (`¬¬♯`{.Agda})；它在真值上什么也不改变 (`¬¬♯-stable`{.Agda})，并与层化存在量化一致 (`¬¬♯≃∥∥♯`{.Agda})，排中律在稳定读法中无需任何假设地成立 (`classical`{.Agda})。有两件事不免费。外部排中律及其弱形式 (`LEM`{.Agda}、`WLEM`{.Agda}) 分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})；前者蕴涵后者 (`LEM→WLEM`{.Agda})，并使每个命题都成为零化命题 (`LEM→isNull`{.Agda})，两者都可以下传一个等级 (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。对有稳定相等的集合 (`Stable≡`{.Agda})，高一级的提取 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) 就是高一级的[层]{.term-ref #sheaf}条件 (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})，这个条件在等价下保持 (`isSheafEquiv`{.Agda})。因此，在自身等级上或借助小副本检验的推理不需要任何假设，不免费的只有外部排中律与高一级的提取。
+
+图中的三列是检验所在的三种位置：小真值 $\Omega_\sharp\,\ell$ 所在的等级，命题 $Q$ 的小副本所在的等级，以及高一级、在那里接受检验的真值 $\Omega_\sharp\,(\ell+1)$；$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。第一行是逻辑，第二行是提取，这两行中的实线框都是免费的。虚线框是高一级的提取，它恰好对高一级的层成立。最后一行是外部原理，它们不被假设；其中的箭头是 `LEM→WLEM`{.Agda}。名称 $\tilde\wedge$-small、$\tilde\vee$-small、$\tilde\Rightarrow$-small 与 $\|{\cdot}\|_\sharp$-small 分别指 `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} 与 `∥∥♯-small`{.Agda}。
 <!--ja-->
 ## まとめ
 
-同じレベルでは、反論不能な切り詰めた存在は層化存在量化の中で成り立つ (`¬¬→∥∥♯₀`{.Agda})。内部排中律 (`LEM♯`{.Agda}) は仮定なしに成り立ち (`excluded-middle₀`{.Agda})、零化命題であるゴールは、検査のレベルの任意の命題についての場合分けで証明できる (`byCases₀`{.Agda})。ただし外部の判定は得られない。外部の排中律とその弱い形 (`LEM`{.Agda}、`WLEM`{.Agda}) は仮定しない。それらはそれぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べる (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})。前者は後者を含意し (`LEM→WLEM`{.Agda})、排中律はすべての命題を零化命題にし (`LEM→isNull`{.Agda})、どちらも一つ下のレベルへ下ろせる (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。大きさは同値によって測られ (`hasSize`{.Agda}、`isPropHasSize`{.Agda})、小さな複製をもつ命題は仮定なしに判定し推論できる (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小さな複製は組み合わせられ (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda})、層化存在量化の中で判定される零化命題は小さな複製をもつ (`nullHasSize`{.Agda}、`decided-small`{.Agda})。自分のレベルで検査すると、一つ上のレベルの真理値も古典的である。それらはちょうど安定な命題であり (`null→stable`{.Agda})、安定な読み方の各結合子は、型の構成に真理値への反射を続けたものである。同じレベルでは反射は二重否定である (`¬¬♯`{.Agda})。反射は真理値の上では何も変えない (`¬¬♯-stable`{.Agda}) ので、連言、含意、否定、全称量化は型の構成そのものであり、選言と存在は直和型と Σ 型の反射である。同じレベルでは反射は層化存在量化と一致し (`¬¬♯≃∥∥♯`{.Agda})、安定な読み方では排中律が仮定なしに成り立つ (`classical`{.Agda})。安定な相等をもつ集合 (`Stable≡`{.Agda}) については、抽出原理 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) は一つ上のレベルでの層条件であり (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})、層条件は同値によって保たれる (`isSheafEquiv`{.Agda})。したがって、場合分けは零化命題のゴールを証明し、小さな真理値は層の内部で古典的であり、これには何の代価も要らない。小さな複製をもつ命題も、安定な読み方の真理値もすべて同様である。無償でないことが二つある。外部の排中律と、一つ上のレベルでの抽出である。次章はそれらをリサイズの原理の間に位置づける。前者は真理値の型がブール値であるかを問い、後者はどの集合が一つ上のレベルの層であるかを問う。
+推論が無償であるかどうかは、検査のレベルで決まる。同じレベルで検査するとき、反論不能な切り詰めた存在は層化存在量化の中で成り立ち (`¬¬→∥∥♯₀`{.Agda})、内部排中律が成り立ち (`LEM♯`{.Agda}、`excluded-middle₀`{.Agda})、零化命題であるゴールは任意の命題についての場合分けで証明できる (`byCases₀`{.Agda})。ただし外部の判定は得られない。小さな複製があれば (`hasSize`{.Agda}、`isPropHasSize`{.Agda})、一つ上のレベルの命題も同じように判定し推論できる (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小さな複製は結合子に沿って組み合わせられ、判定からも得られる (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda}、`nullHasSize`{.Agda}、`decided-small`{.Agda})。自分のレベルで検査すると、一つ上のレベルの真理値はちょうど安定な命題である (`null→stable`{.Agda})。安定な読み方の各結合子は型の構成の反射であり、同じレベルではその反射は二重否定である (`¬¬♯`{.Agda})。反射は真理値の上では何も変えず (`¬¬♯-stable`{.Agda})、層化存在量化と一致し (`¬¬♯≃∥∥♯`{.Agda})、安定な読み方では排中律が仮定なしに成り立つ (`classical`{.Agda})。無償でないことが二つある。外部の排中律とその弱い形 (`LEM`{.Agda}、`WLEM`{.Agda}) は、それぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べる (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})。前者は後者を含意し (`LEM→WLEM`{.Agda})、すべての命題を零化命題にし (`LEM→isNull`{.Agda})、どちらも一つ下のレベルへ下ろせる (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。安定な相等をもつ集合 (`Stable≡`{.Agda}) については、一つ上のレベルでの抽出 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) は一つ上のレベルでの層条件であり (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})、この条件は同値によって保たれる (`isSheafEquiv`{.Agda})。したがって、自分のレベルで、あるいは小さな複製を通して検査される推論は仮定を要せず、無償でないのは外部の排中律と一つ上のレベルでの抽出だけである。
+
+図中の三つの列は、検査が置かれる三つの場所である。小さな真理値 $\Omega_\sharp\,\ell$ のレベル、命題 $Q$ の小さな複製のレベル、そして一つ上でそのレベルで検査される真理値 $\Omega_\sharp\,(\ell+1)$ である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。第一の行は論理、第二の行は抽出であり、これらの行の実線の枠はどれも無償である。破線の枠は一つ上のレベルでの抽出であり、これはちょうど一つ上のレベルの層について成り立つ。最後の行は外部の原理であり、仮定しない。その矢印は `LEM→WLEM`{.Agda} である。名前 $\tilde\wedge$-small、$\tilde\vee$-small、$\tilde\Rightarrow$-small、$\|{\cdot}\|_\sharp$-small は、それぞれ `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda}、`∥∥♯-small`{.Agda} である。
+<!--/-->
+
+<figure class="book-diagram" id="fig-internal-classical-summary" aria-describedby="fig-internal-classical-summary-caption">
+<div class="diagram-framed">
+<div class="hlevel-link-right">
+<div class="path-stage" style="aspect-ratio:760 / 500">
+<svg viewBox="0 0 760 500" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="142" y="83" width="196" height="84"/>
+<rect class="diagram-space-shape" x="352" y="83" width="196" height="84"/>
+<rect class="diagram-space-shape" x="562" y="83" width="196" height="84"/>
+<rect class="diagram-space-shape" x="142" y="193" width="196" height="84"/>
+<rect class="diagram-space-shape" x="352" y="193" width="196" height="84"/>
+<rect class="diagram-space-shape" x="562" y="193" width="196" height="84"/>
+<path class="diagram-guide" d="M556 187 H764 V283 H556 V187"/>
+<path class="diagram-guide" d="M20 310 L740 310"/>
+<rect class="diagram-space-shape" x="142" y="348" width="196" height="74"/>
+<rect class="diagram-space-shape" x="352" y="348" width="196" height="74"/>
+<path class="diagram-map-line" d="M340 385 L350 385"/>
+<path class="diagram-map-tip" d="M343.0 380.8 L350 385 L343.0 389.2"/>
+<rect class="diagram-space-shape" x="562" y="348" width="196" height="74"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:31.5789%;top:4.4%">tested at the same level</span>
+<!--zh-->
+<span class="factorization-label" style="left:31.5789%;top:4.4%">同层检验</span>
+<!--ja-->
+<span class="factorization-label" style="left:31.5789%;top:4.4%">同じレベルで検査</span>
+<!--/-->
+<span class="factorization-label" style="left:31.5789%;top:9.2%">$\scriptstyle \Omega_\sharp\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:59.2105%;top:4.4%">with a small copy</span>
+<!--zh-->
+<span class="factorization-label" style="left:59.2105%;top:4.4%">借小副本</span>
+<!--ja-->
+<span class="factorization-label" style="left:59.2105%;top:4.4%">小さな複製を借りる</span>
+<!--/-->
+<span class="factorization-label" style="left:59.2105%;top:9.2%">$\scriptstyle \operatorname{hasSize}\,\ell\,Q$</span>
+<!--en-->
+<span class="factorization-label" style="left:86.8421%;top:4.4%">one level up, tested there</span>
+<!--zh-->
+<span class="factorization-label" style="left:86.8421%;top:4.4%">高一级，在自身等级检验</span>
+<!--ja-->
+<span class="factorization-label" style="left:86.8421%;top:4.4%">一つ上、そのレベルで検査</span>
+<!--/-->
+<span class="factorization-label" style="left:86.8421%;top:9.2%">$\scriptstyle \Omega_\sharp\,(\ell+1)$</span>
+<!--en-->
+<span class="factorization-label" style="left:9.2105%;top:25%">logic</span>
+<!--zh-->
+<span class="factorization-label" style="left:9.2105%;top:25%">逻辑</span>
+<!--ja-->
+<span class="factorization-label" style="left:9.2105%;top:25%">論理</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:9.2105%;top:47%">extraction</span>
+<!--zh-->
+<span class="factorization-label" style="left:9.2105%;top:47%">提取</span>
+<!--ja-->
+<span class="factorization-label" style="left:9.2105%;top:47%">抽出</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:9.2105%;top:77%">external,<br>not assumed</span>
+<!--zh-->
+<span class="factorization-label" style="left:9.2105%;top:77%">外部，<br>不假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:9.2105%;top:77%">外部、<br>仮定しない</span>
+<!--/-->
+<span class="factorization-label" style="left:31.5789%;top:21%">$\operatorname{LEM}_\sharp\,\ell$</span>
+<span class="factorization-label" style="left:31.5789%;top:25.6%">$\scriptstyle \operatorname{excluded-middle}_0$</span>
+<span class="factorization-label" style="left:31.5789%;top:29.6%">$\scriptstyle \operatorname{byCases}_0,\ \ \neg\neg{\to}\|{\cdot}\|_{\sharp 0}$</span>
+<span class="factorization-label" style="left:59.2105%;top:21%">$\operatorname{excluded-middle}^{\mathrm s}$</span>
+<span class="factorization-label" style="left:59.2105%;top:25.6%">$\scriptstyle \operatorname{byCases}^{\mathrm s}$</span>
+<span class="factorization-label" style="left:59.2105%;top:29.6%">$\scriptstyle \operatorname{null{\to}stable}^{\mathrm s}$</span>
+<span class="factorization-label" style="left:86.8421%;top:21%">$\operatorname{classical}$</span>
+<span class="factorization-label" style="left:86.8421%;top:25.6%">$\scriptstyle \neg\neg_\sharp\,(A\uplus B),\ \ \neg\neg_\sharp\,(\Sigma\,x.\,A\,x)$</span>
+<span class="factorization-label" style="left:86.8421%;top:29.6%">$\scriptstyle \neg\neg_\sharp X\simeq\|X\|_\sharp[\ell]$</span>
+<span class="factorization-label" style="left:31.5789%;top:45%">$\operatorname{extract}$</span>
+<!--en-->
+<span class="factorization-label" style="left:31.5789%;top:49.6%">previous chapter</span>
+<!--zh-->
+<span class="factorization-label" style="left:31.5789%;top:49.6%">上一章</span>
+<!--ja-->
+<span class="factorization-label" style="left:31.5789%;top:49.6%">前章</span>
+<!--/-->
+<span class="factorization-label" style="left:59.2105%;top:43%">$\operatorname{decided-small}$</span>
+<span class="factorization-label" style="left:59.2105%;top:47.6%">$\scriptstyle \operatorname{nullHasSize},\ \ \|{\cdot}\|_\sharp\operatorname{-small}$</span>
+<span class="factorization-label" style="left:59.2105%;top:51.6%">$\scriptstyle \tilde\wedge\operatorname{-small},\ \tilde\vee\operatorname{-small},\ \tilde\Rightarrow\operatorname{-small}$</span>
+<span class="factorization-label" style="left:86.8421%;top:43%">$\operatorname{Extraction}\,X$</span>
+<span class="factorization-label" style="left:86.8421%;top:47.6%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
+<span class="factorization-label" style="left:86.8421%;top:51.6%">$\scriptstyle \operatorname{isSet}\,X,\ \ \operatorname{Stable{\equiv}}\,X$</span>
+<span class="factorization-label" style="left:31.5789%;top:73%">$\operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:31.5789%;top:77.6%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\operatorname{bit}$</span>
+<span class="factorization-label" style="left:31.5789%;top:81.6%">$\scriptstyle \operatorname{LEM{\to}isNull}$</span>
+<span class="factorization-label" style="left:59.2105%;top:75%">$\operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:59.2105%;top:79.6%">$\scriptstyle \Leftrightarrow\ \operatorname{isEquiv}\,\operatorname{bit}_\sharp$</span>
+<span class="factorization-label" style="left:86.8421%;top:72.4%">$\operatorname{lowerLEM}$</span>
+<span class="factorization-label" style="left:86.8421%;top:77.6%">$\operatorname{lowerWLEM}$</span>
+<span class="factorization-label" style="left:86.8421%;top:82.2%">$\scriptstyle \operatorname{LEM}\,(\ell+1)\to\operatorname{LEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:59.2105%;top:94%">solid frames: free; dashed frame and last row: not free</span>
+<!--zh-->
+<span class="factorization-label" style="left:59.2105%;top:94%">实线框：免费；虚线框与最后一行：不免费</span>
+<!--ja-->
+<span class="factorization-label" style="left:59.2105%;top:94%">実線の枠：無償；破線の枠と最後の行：無償でない</span>
+<!--/-->
+</div>
+</div>
+<div class="hlevel-link-down">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 810">
+<svg viewBox="0 0 340 810" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="25" y="66" width="290" height="50"/>
+<rect class="diagram-space-shape" x="25" y="132" width="290" height="50"/>
+<rect class="diagram-space-shape" x="25" y="248" width="290" height="50"/>
+<rect class="diagram-space-shape" x="25" y="314" width="290" height="66"/>
+<rect class="diagram-space-shape" x="25" y="446" width="290" height="66"/>
+<rect class="diagram-space-shape" x="25" y="532" width="290" height="50"/>
+<path class="diagram-guide" d="M19 526 H321 V588 H19 V526"/>
+<path class="diagram-guide" d="M10 598 L330 598"/>
+<rect class="diagram-space-shape" x="13" y="640" width="150" height="66"/>
+<rect class="diagram-space-shape" x="177" y="640" width="150" height="66"/>
+<path class="diagram-map-line" d="M165 673 L175 673"/>
+<path class="diagram-map-tip" d="M170.0 670.0 L175 673 L170.0 676.0"/>
+<rect class="diagram-space-shape" x="25" y="722" width="290" height="50"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:2.963%">tested at the same level</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:2.963%">同层检验</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:2.963%">同じレベルで検査</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:5.4321%">$\scriptstyle \Omega_\sharp\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:10.2469%">$\operatorname{LEM}_\sharp\,\ell$</span>
+<span class="factorization-label" style="left:50%;top:12.5309%">$\scriptstyle \operatorname{excluded-middle}_0,\ \operatorname{byCases}_0,\ \neg\neg{\to}\|{\cdot}\|_{\sharp 0}$</span>
+<span class="factorization-label" style="left:50%;top:18.3951%">$\operatorname{extract}$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:20.679%">previous chapter</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:20.679%">上一章</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:20.679%">前章</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:25.4321%">with a small copy</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:25.4321%">借小副本</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:25.4321%">小さな複製を借りる</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:27.9012%">$\scriptstyle \operatorname{hasSize}\,\ell\,Q$</span>
+<span class="factorization-label" style="left:50%;top:32.716%">$\operatorname{excluded-middle}^{\mathrm s}$</span>
+<span class="factorization-label" style="left:50%;top:35%">$\scriptstyle \operatorname{byCases}^{\mathrm s},\ \operatorname{null{\to}stable}^{\mathrm s}$</span>
+<span class="factorization-label" style="left:50%;top:40.8642%">$\operatorname{decided-small}$</span>
+<span class="factorization-label" style="left:50%;top:43.1481%">$\scriptstyle \operatorname{nullHasSize},\ \|{\cdot}\|_\sharp\operatorname{-small}$</span>
+<span class="factorization-label" style="left:50%;top:45.1235%">$\scriptstyle \tilde\wedge\operatorname{-small},\ \tilde\vee\operatorname{-small},\ \tilde\Rightarrow\operatorname{-small}$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:49.8765%">one level up, tested there</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:49.8765%">高一级，在自身等级检验</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:49.8765%">一つ上、そのレベルで検査</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:52.3457%">$\scriptstyle \Omega_\sharp\,(\ell+1)$</span>
+<span class="factorization-label" style="left:50%;top:57.1605%">$\operatorname{classical}$</span>
+<span class="factorization-label" style="left:50%;top:59.4444%">$\scriptstyle \neg\neg_\sharp\,(A\uplus B),\ \neg\neg_\sharp\,(\Sigma\,x.\,A\,x)$</span>
+<span class="factorization-label" style="left:50%;top:61.4198%">$\scriptstyle \neg\neg_\sharp X\simeq\|X\|_\sharp[\ell]$</span>
+<span class="factorization-label" style="left:50%;top:67.7778%">$\operatorname{Extraction}\,X$</span>
+<span class="factorization-label" style="left:50%;top:70.0617%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X\quad(\operatorname{isSet}\,X,\ \operatorname{Stable{\equiv}}\,X)$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:76.5432%">external, not assumed</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:76.5432%">外部，不假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:76.5432%">外部、仮定しない</span>
+<!--/-->
+<span class="factorization-label" style="left:25.8824%;top:81.1111%">$\operatorname{LEM}\,\ell$</span>
+<span class="factorization-label" style="left:25.8824%;top:83.3951%">$\scriptstyle \Leftrightarrow\operatorname{isEquiv}\,\operatorname{bit}$</span>
+<span class="factorization-label" style="left:25.8824%;top:85.3704%">$\scriptstyle \operatorname{LEM{\to}isNull}$</span>
+<span class="factorization-label" style="left:74.1176%;top:82.0988%">$\operatorname{WLEM}\,\ell$</span>
+<span class="factorization-label" style="left:74.1176%;top:84.3827%">$\scriptstyle \Leftrightarrow\operatorname{isEquiv}\,\operatorname{bit}_\sharp$</span>
+<span class="factorization-label" style="left:50%;top:91.2346%">$\operatorname{lowerLEM},\ \operatorname{lowerWLEM}$</span>
+<span class="factorization-label" style="left:50%;top:93.5185%">$\scriptstyle \operatorname{LEM}\,(\ell+1)\to\operatorname{LEM}\,\ell$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:97.7778%">solid: free; dashed and external: not free</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:97.7778%">实线：免费；虚线与外部：不免费</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:97.7778%">実線：無償；破線と外部：無償でない</span>
+<!--/-->
+</div>
+</div>
+</div>
+<figcaption id="fig-internal-classical-summary-caption">
+<!--en-->
+Logic is free wherever the tests sit at the level of the proposition or of a small copy; external excluded middle and extraction one level up are not free
+<!--zh-->
+只要检验位于命题或其小副本所在的等级，逻辑就是免费的；外部排中律与高一级的提取不免费
+<!--ja-->
+検査が命題またはその小さな複製のレベルにある限り論理は無償である。外部の排中律と一つ上のレベルでの抽出は無償でない
+<!--/-->
+</figcaption>
+</figure>
+
+<!--en-->
+The next chapter places the two things that are not free among the resizing principles. External excluded middle asks whether a type of truth values is the Booleans, and extraction one level up asks which sets are sheaves one level up.
+<!--zh-->
+下一章把这两件不免费的事放到降级原理之中。外部排中律问真值类型是否就是布尔值，高一级的提取问哪些集合是高一级的[层]{.term-ref #sheaf}。
+<!--ja-->
+次章は、無償でない二つのことをリサイズの原理の間に位置づける。外部の排中律は真理値の型がブール値であるかを問い、一つ上のレベルでの抽出はどの集合が一つ上のレベルの層であるかを問う。
 <!--/-->

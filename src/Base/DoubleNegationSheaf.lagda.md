@@ -16,19 +16,19 @@ open import Base.Prelude
 ```
 
 <!--en-->
-The foundation of this book does not assume excluded middle, so a proposition cannot in general be proved by refuting its negation. Some propositions nevertheless obey this classical rule for a structural reason, with no axiom at all: they hold as soon as they follow from a hypothesis that cannot be refuted. This chapter isolates these propositions and the types that behave like them. We define [irrefutable propositions]{.term-ref #irrefutable-proposition} and the [null propositions]{.term-ref #null-proposition} for them, show that they are closed under the logical operations, extend the notion to arbitrary types as [sheaves]{.term-ref #sheaf}, and construct an existential quantification whose values are again null. We then show that a case distinction on an undecided proposition can produce data in a [sheaf]{.term-ref #sheaf}, that the [sheaves]{.term-ref #sheaf} themselves form a [sheaf]{.term-ref #sheaf}, and that a unique element of a [sheaf]{.term-ref #sheaf} can be extracted. Three questions guide the chapter:
+Classical mathematics proves a proposition by refuting its negation. The foundation of this book does not assume excluded middle, so this rule is not available in general, and the question of this chapter is where classical reasoning can still take place. Some propositions obey the rule for a structural reason, with no axiom at all: they hold as soon as they follow from a hypothesis that cannot be refuted. We take the [irrefutable propositions]{.term-ref #irrefutable-proposition} of a fixed level as tests and study what passes them. A proposition that passes every test is a [null proposition]{.term-ref #null-proposition}. A type in which every family indexed by a test glues to exactly one element is a [sheaf]{.term-ref #sheaf}, and for propositions the two notions agree. We then define, construct and eliminate inside these notions: logical operations and an existential quantification that stay among these propositions, case distinction into [sheaves]{.term-ref #sheaf}, the [sheaves]{.term-ref #sheaf} forming a [sheaf]{.term-ref #sheaf} themselves, and the extraction of a uniquely described element. Three questions guide the chapter:
 
 - Which propositions admit double-negation elimination without any axiom?
 - The disjunction and existential quantification of the Prelude are propositional truncations. Can they be replaced by operations that stay among those propositions?
 - Can a case distinction on an undecided proposition produce data?
 <!--zh-->
-本书的基础不假设排中律，因此一般不能通过反驳一个命题的否定来证明它。然而有些命题出于结构上的原因，无需任何公理就服从这条经典规则：只要它们能从一个无法被反驳的假设推出，它们就成立。本章把这类命题以及行为与之相似的类型分离出来。我们定义[不可反驳命题]{.term-ref #irrefutable-proposition}以及相对于它们的[零化命题]{.term-ref #null-proposition}，证明它们对逻辑运算封闭，再把这一概念推广到任意类型，即[层]{.term-ref #sheaf}，并构造一种取值仍具有这一性质的存在量化。随后我们说明，对未被判定的命题分情形可以在[层]{.term-ref #sheaf}中产生数据，[层]{.term-ref #sheaf}本身构成一个[层]{.term-ref #sheaf}，[层]{.term-ref #sheaf}中的唯一元素可以被取出。贯穿本章的有三个问题：
+经典数学通过反驳一个命题的否定来证明它。本书的基础不假设排中律，所以这条规则一般不可用；本章要问的是，经典推理还能在哪里进行。有些命题出于结构上的原因，无需任何公理就服从这条规则：只要它们能从一个无法被反驳的假设推出，它们就成立。我们把某个固定等级上的[不可反驳命题]{.term-ref #irrefutable-proposition}当作检验，研究经得起这些检验的对象。经得起每个检验的命题是[零化命题]{.term-ref #null-proposition}。若以检验为索引的每个族都恰好[粘合]{.term-ref #gluing}成一个元素，这样的类型就是[层]{.term-ref #sheaf}；对命题而言，这两个概念一致。随后我们在其中定义、构造与消去：始终停留在这类命题之中的逻辑运算与存在量化，落到[层]{.term-ref #sheaf}上的分情形，[层]{.term-ref #sheaf}本身构成[层]{.term-ref #sheaf}，以及取出被唯一刻画的元素。贯穿本章的有三个问题：
 
 - 哪些命题无需任何公理就能消去双重否定？
 - 基础词汇中的析取与存在量化都是命题截断。能否用始终停留在这类命题之中的运算来代替它们？
 - 对一个未被判定的命题分情形，能否产生数据？
 <!--ja-->
-本書の基礎は排中律を仮定しないので、一般には命題をその否定の反駁によって証明することはできない。それでもある種の命題は、構造上の理由から公理なしでこの古典的規則に従う。反駁できない仮定から導かれさえすれば、それらは成り立つのである。本章はこのような命題と、それに似た振る舞いをする型を切り出す。[反論不能な命題]{.term-ref #irrefutable-proposition}と、それに関する[零化命題]{.term-ref #null-proposition}を定義し、それらが論理演算について閉じていることを示し、この概念を任意の型へ[層]{.term-ref #sheaf}として拡張し、値がふたたびこの性質をもつ存在量化を構成する。続いて、判定されていない命題についての場合分けが[層]{.term-ref #sheaf}の中でデータを作れること、[層]{.term-ref #sheaf}全体が[層]{.term-ref #sheaf}をなすこと、[層]{.term-ref #sheaf}の一意な元を取り出せることを示す。本章を導く問いは三つである。
+古典数学は、命題をその否定の反駁によって証明する。本書の基礎は排中律を仮定しないので、この規則は一般には使えない。本章が問うのは、古典的推論がなおどこで行えるかである。ある種の命題は、構造上の理由から公理なしでこの規則に従う。反駁できない仮定から導かれさえすれば、それらは成り立つのである。固定したレベルの[反論不能な命題]{.term-ref #irrefutable-proposition}を検査とみなし、検査に通るものを調べる。すべての検査に通る命題が[零化命題]{.term-ref #null-proposition}である。検査で添字付けられたどの族もちょうど一つの元に貼り合わさる型が[層]{.term-ref #sheaf}であり、命題については二つの概念は一致する。続いてその中で定義し、構成し、除去する。そのような命題の中にとどまる論理演算と存在量化、[層]{.term-ref #sheaf}への場合分け、[層]{.term-ref #sheaf}全体が[層]{.term-ref #sheaf}をなすこと、一意に記述される元の取り出しである。本章を導く問いは三つである。
 
 - どの命題が、公理なしで二重否定を除去できるか。
 - 基礎語彙の選言と存在量化は命題的切り詰めである。これらを、そのような命題の中にとどまる演算で置き換えられるか。
@@ -38,15 +38,15 @@ The foundation of this book does not assume excluded middle, so a proposition ca
 <!--en-->
 ## [Irrefutable propositions]{.term-intro #irrefutable-proposition}
 
-**Definition** (`isIrrefutable`{.Agda}) We call `P : hProp ℓ`{.Agda} irrefutable when its double negation `¬ ¬ P`{.Agda} holds. An irrefutable proposition need not be provable; it only excludes every refutation. <span class="prose-annotation-target">The definition reuses the negation of the Prelude</span><aside class="prose-annotation-note">The cubical library calls the double negation of a type [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda}. The name irrefutable says that the proposition admits no refutation. Topos theory calls such a proposition ¬¬-dense, after the topological reading in which a dense subset meets every nonempty open set.</aside>.
+**Definition** (`isIrrefutable`{.Agda}) We call `P : hProp ℓ`{.Agda} irrefutable when its double negation `¬ ¬ P`{.Agda} holds. An irrefutable proposition need not be provable; it only excludes every refutation. The irrefutable propositions of a fixed level are the tests of this chapter. <span class="prose-annotation-target">The definition reuses the negation of the Prelude</span><aside class="prose-annotation-note">The cubical library calls the double negation of a type [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda}. The name irrefutable says that the proposition admits no refutation. Topos theory calls such a proposition ¬¬-dense, after the topological reading in which a dense subset meets every nonempty open set.</aside>.
 <!--zh-->
 ## [不可反驳命题]{.term-intro #irrefutable-proposition}
 
-**定义** (`isIrrefutable`{.Agda}) 若 `P : hProp ℓ`{.Agda} 的双重否定 `¬ ¬ P`{.Agda} 成立，我们称它是不可反驳的。不可反驳命题不一定可证，它只排除了一切反驳。<span class="prose-annotation-target">这个定义沿用基础词汇中的否定</span><aside class="prose-annotation-note">cubical 库把类型的双重否定称为 [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda}。「不可反驳」一名说的是这个命题不容许任何反驳。拓扑斯理论称这样的命题为 ¬¬-稠密的，这一名称来自拓扑学的读法：稠密子集与每个非空开集相交。</aside>。
+**定义** (`isIrrefutable`{.Agda}) 若 `P : hProp ℓ`{.Agda} 的双重否定 `¬ ¬ P`{.Agda} 成立，我们称它是不可反驳的。不可反驳命题不一定可证，它只排除了一切反驳。某个固定等级上的不可反驳命题就是本章的检验。<span class="prose-annotation-target">这个定义沿用基础词汇中的否定</span><aside class="prose-annotation-note">cubical 库把类型的双重否定称为 [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda}。「不可反驳」一名说的是这个命题不容许任何反驳。拓扑斯理论称这样的命题为 ¬¬-稠密的，这一名称来自拓扑学的读法：稠密子集与每个非空开集相交。</aside>。
 <!--ja-->
 ## [反論不能な命題]{.term-intro #irrefutable-proposition}
 
-**定義** (`isIrrefutable`{.Agda}) `P : hProp ℓ`{.Agda} の二重否定 `¬ ¬ P`{.Agda} が成り立つとき、`P`{.Agda} は反論不能であるという。反論不能な命題は証明可能とは限らず、あらゆる反駁を排除するだけである。<span class="prose-annotation-target">この定義は基礎語彙の否定をそのまま用いる</span><aside class="prose-annotation-note">cubical ライブラリは型の二重否定を [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda} と呼ぶ。「反論不能」という名前は、その命題がいかなる反駁も許さないことをいう。トポス理論では、このような命題を ¬¬-稠密という。「稠密」という呼び方は位相的な読み方による。稠密部分集合はすべての空でない開集合と交わる。</aside>。
+**定義** (`isIrrefutable`{.Agda}) `P : hProp ℓ`{.Agda} の二重否定 `¬ ¬ P`{.Agda} が成り立つとき、`P`{.Agda} は反論不能であるという。反論不能な命題は証明可能とは限らず、あらゆる反駁を排除するだけである。固定したレベルの反論不能な命題が、本章の検査である。<span class="prose-annotation-target">この定義は基礎語彙の否定をそのまま用いる</span><aside class="prose-annotation-note">cubical ライブラリは型の二重否定を [NonEmpty](Cubical.Relation.Nullary.Base.html#NonEmpty){.Agda} と呼ぶ。「反論不能」という名前は、その命題がいかなる反駁も許さないことをいう。トポス理論では、このような命題を ¬¬-稠密という。「稠密」という呼び方は位相的な読み方による。稠密部分集合はすべての空でない開集合と交わる。</aside>。
 <!--/-->
 
 ```agda
@@ -1101,15 +1101,15 @@ The sheaf existential at level `ℓ₀`{.Agda} can be eliminated into any null p
 <!--/-->
 
 <!--en-->
-## The logic of null propositions
+## Truth values and connectives
 
 Set theory at level `ℓ`{.Agda} has its sets in `Type (ℓ-suc ℓ)`{.Agda} and its truth values in `hProp (ℓ-suc ℓ)`{.Agda}. The irrefutable hypotheses are taken one level lower. The truth values of the logic of null propositions at level `ℓ`{.Agda} are therefore the null propositions one level up, `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}: the propositions at level `ℓ-suc ℓ`{.Agda} that are null for irrefutable propositions at level `ℓ`{.Agda}. Two of them are equal when each implies the other, by `hProp♯≡`{.Agda}.
 <!--zh-->
-## 零化命题的逻辑
+## 真值与联结词
 
 等级 `ℓ`{.Agda} 上的集合论，其集合位于 `Type (ℓ-suc ℓ)`{.Agda}，其真值位于 `hProp (ℓ-suc ℓ)`{.Agda}。不可反驳的假设取在低一级的等级上。因此，等级 `ℓ`{.Agda} 上零化命题逻辑的真值，是高一级的零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}：等级 `ℓ-suc ℓ`{.Agda} 上、相对于等级 `ℓ`{.Agda} 的不可反驳命题为零化的命题。其中两个真值若互相蕴涵则相等，这由 `hProp♯≡`{.Agda} 给出。
 <!--ja-->
-## 零化命題の論理
+## 真理値と結合子
 
 レベル `ℓ`{.Agda} の集合論では、集合は `Type (ℓ-suc ℓ)`{.Agda} に、真理値は `hProp (ℓ-suc ℓ)`{.Agda} に属する。反論不能な仮定は一つ低いレベルでとる。したがって、レベル `ℓ`{.Agda} における零化命題の論理の真理値は、一つ上の零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}、すなわちレベル `ℓ-suc ℓ`{.Agda} の命題のうち、レベル `ℓ`{.Agda} の反論不能な命題に関して零化命題であるものである。その二つの真理値は、互いに他を含意すれば `hProp♯≡`{.Agda} によって等しい。
 <!--/-->
@@ -1162,21 +1162,15 @@ The truth values of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} sit one level above the 
 <!--en-->
 The connectives of this logic are collected in a module that fixes two levels: the level `ℓ₀`{.Agda} of the irrefutable hypotheses and the level `ℓ`{.Agda} of the propositions. The truth values `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} are the case where `ℓ`{.Agda} is `ℓ-suc ℓ₀`{.Agda}, and the small truth values `Ω♯ ℓ₀`{.Agda} are the case where the two levels agree. Conjunction, implication and universal quantification reuse the operations of the Prelude with the closure results above; disjunction and existential quantification use the sheaf existential in place of the propositional truncation. Their symbols carry a tilde above in place of the subscript ♯: the subscript reads well after a name but crowds a symbol.
 
-One principle stands behind these connectives: each applies a type former, the product, the function type, the dependent function type, negation, the sum type or the Σ type, and reflects the result back into the null propositions. Null propositions are closed under the first four, so conjunction, implication, universal quantification and negation need no reflection. A sum or a Σ type is in general not even a proposition, and its reflection depends on the level of the tests. Tested one level down, as the truth values `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} are, the reflection is the sheaf existential `∥ X ∥♯[ ℓ₀ ]`{.Agda}, a higher inductive type. Tested at their own level, as the small truth values `Ω♯ ℓ₀`{.Agda} are, the reflection that stays at that level is double negation, which the chapter on internal classical logic packages as one operation.
-
-This module uses the sheaf existential throughout, and reading logic with its connectives is the sheaf reading. The [stable reading]{.term-ref #stable-reading} of the chapter on internal classical logic makes the other choice: it writes disjunction and existence as double negations and keeps the other connectives. Later chapters use both: constructions keep the sheaf reading, and the main theorems read their truth values in the other one.
+One principle stands behind these connectives: each applies a type former, the product, the function type, the dependent function type, negation, the sum type or the Σ type, and reflects the result back into the null propositions. Null propositions are closed under the first four, so conjunction, implication, universal quantification and negation need no reflection. A sum or a Σ type is in general not even a proposition. Its reflection here is the sheaf existential `∥ X ∥♯[ ℓ₀ ]`{.Agda}, a higher inductive type whose gluing constructor quantifies over the tests at level `ℓ₀`{.Agda}. This is why disjunction and existential quantification lie at level `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}: for the truth values `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} the level does not change, while the disjunction of two small truth values lies one level above them. Reading logic with these connectives is the *sheaf reading*.
 <!--zh-->
 这一逻辑的联结词收在一个固定两个等级的模块中：不可反驳的假设所在的等级 `ℓ₀`{.Agda}，以及命题所在的等级 `ℓ`{.Agda}。真值 `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} 是 `ℓ`{.Agda} 取 `ℓ-suc ℓ₀`{.Agda} 的情形，小真值 `Ω♯ ℓ₀`{.Agda} 是两个等级相同的情形。合取、蕴涵与全称量化沿用基础词汇的运算，并配上前面的封闭性结果；析取与存在量化则用层化存在量化代替命题截断。这些联结词的符号在正上方加波浪号，代替下标 ♯：下标跟在名字后面易读，跟在符号后面则显得臃肿。
 
-这些联结词背后是同一条原理：每个联结词先作用一个类型构造，即积、函数类型、依值函数类型、否定、和类型或 Σ 类型，再把结果反射回零化命题之中。零化命题对前四种构造封闭，所以合取、蕴涵、全称量化与否定不需要反射。和类型与 Σ 类型一般连命题都不是，它们的反射取决于检验所在的等级。像真值 `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} 那样在低一级接受检验时，反射是层化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda}，一个高阶归纳类型。像小真值 `Ω♯ ℓ₀`{.Agda} 那样在自身等级上接受检验时，留在该等级的反射是双重否定，内部经典逻辑一章把它打包成一个运算。
-
-本模块处处使用层化存在量化，用它的联结词读逻辑就是层读法。内部经典逻辑一章的[稳定读法]{.term-ref #stable-reading}作出另一种选择：它把析取与存在写成双重否定，其余联结词不变。后面各章两种读法都用：构造保留层读法，主要定理的真值则按另一种读法来读。
+这些联结词背后是同一条原理：每个联结词先作用一个类型构造，即积、函数类型、依值函数类型、否定、和类型或 Σ 类型，再把结果反射回零化命题之中。零化命题对前四种构造封闭，所以合取、蕴涵、全称量化与否定不需要反射。和类型与 Σ 类型一般连命题都不是。它们在这里的反射是层化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda}，一个高阶归纳类型，它的粘合构造子量化等级 `ℓ₀`{.Agda} 上的检验。正因如此，析取与存在量化位于等级 `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}：对真值 `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} 而言等级不变，两个小真值的析取则位于比它们高一级的地方。用这些联结词读逻辑，就是*层读法*。
 <!--ja-->
 この論理の結合子は、二つのレベルを固定したモジュールにまとめる。反論不能な仮定のレベル `ℓ₀`{.Agda} と、命題のレベル `ℓ`{.Agda} である。真理値 `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} は `ℓ`{.Agda} が `ℓ-suc ℓ₀`{.Agda} である場合であり、小さな真理値 `Ω♯ ℓ₀`{.Agda} は二つのレベルが一致する場合である。連言、含意、全称量化は基礎語彙の演算を上の閉性の結果とともに用い、選言と存在量化は命題的切り詰めの代わりに層化存在量化を用いる。これらの結合子の記号には、下付きの ♯ の代わりに真上にチルダを付ける。下付きは名前の後では読みやすいが、記号の後では煩雑になる。
 
-これらの結合子の背後には一つの原理がある。各結合子は、積、関数型、依存関数型、否定、直和型、Σ 型のいずれかの型の構成を施し、その結果を零化命題の中へ反射し戻す。零化命題は最初の四つについて閉じているので、連言、含意、全称量化、否定には反射が要らない。直和型や Σ 型は一般に命題ですらなく、その反射は検査のレベルによって決まる。真理値 `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} のように一つ下のレベルで検査されるとき、反射は層化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} であり、これは高階帰納型である。小さな真理値 `Ω♯ ℓ₀`{.Agda} のように自分のレベルで検査されるとき、そのレベルにとどまる反射は二重否定であり、内部古典論理の章がそれを一つの操作としてまとめる。
-
-このモジュールはどこでも層化存在量化を用い、その結合子で論理を読むことが層の読み方である。内部古典論理の章の[安定な読み方]{.term-ref #stable-reading}はもう一方を選ぶ。選言と存在を二重否定として書き、ほかの結合子はそのままにする。後の章は両方の読み方を使う。構成は層の読み方を保ち、主要な定理の真理値はもう一方の読み方で読む。
+これらの結合子の背後には一つの原理がある。各結合子は、積、関数型、依存関数型、否定、直和型、Σ 型のいずれかの型の構成を施し、その結果を零化命題の中へ反射し戻す。零化命題は最初の四つについて閉じているので、連言、含意、全称量化、否定には反射が要らない。直和型や Σ 型は一般に命題ですらない。ここでのその反射は層化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} であり、これは貼り合わせの構成子がレベル `ℓ₀`{.Agda} の検査を量化する高次帰納型である。そのため選言と存在量化はレベル `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda} にある。真理値 `hProp♯ ℓ₀ (ℓ-suc ℓ₀)`{.Agda} ではレベルは変わらないが、二つの小さな真理値の選言はそれらより一つ上のレベルにある。これらの結合子で論理を読むことを*層の読み方*と呼ぶ。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1334,13 +1328,289 @@ syntax 宣言は、基礎語彙が `∀[]-syntax`{.Agda} と `∃[]-syntax`{.Agd
 <!--en-->
 ## Recap
 
-We defined irrefutable propositions (`isIrrefutable`{.Agda}) and the propositions that are null for them (`isNull`{.Agda}, `hProp♯`{.Agda}), showed that every stable proposition is null (`stable→null`{.Agda}) and that null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and glued null propositions along irrefutable hypotheses (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). Sheaves (`isSheaf`{.Agda}) extend these notions to all types, are closed under dependent functions (`isSheafΠ`{.Agda}) and agree with null propositions on propositions. The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence. With no assumption, a case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), and a unique element of a sheaf can be extracted from a sheaf existential (`extract`{.Agda}). The truth values one level up, `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, and the small truth values `Ω♯`{.Agda} carry the connectives of `Connectives`{.Agda}, which work for null propositions at any pair of levels. Thus null propositions answer the first opening question, the sheaf existential the second, and gluing in sheaves the third. The next chapter shows that at a single level the logic of null propositions satisfies excluded middle with no assumption.
+We took the irrefutable propositions of a level as tests (`isIrrefutable`{.Agda}). The propositions that pass every test are the null propositions (`isNull`{.Agda}, `hProp♯`{.Agda}). Every stable proposition is null (`stable→null`{.Agda}), null propositions are closed under universal quantification, conjunction, implication, truth, falsity and negation, and they glue along tests (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). The types in which every family indexed by a test glues to exactly one element are the sheaves (`isSheaf`{.Agda}, `glueSheaf`{.Agda}, `sepSheaf`{.Agda}, `isSheafFrom`{.Agda}). They are closed under dependent functions and under restriction by null predicates (`isSheafΠ`{.Agda}, `isSheafΣnull`{.Agda}), the null propositions form one (`isSheafHProp♯`{.Agda}), and for propositions the two notions agree (`null→isSheaf`{.Agda}, `isSheaf→null`{.Agda}). The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) replaces the truncated disjunction and existence and eliminates into every null proposition. With no assumption, a case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), and a unique element of a sheaf is extracted from its sheaf existential (`extract`{.Agda}). The truth values one level up and the small truth values (`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, `Ω♯`{.Agda}) carry the connectives of `Connectives`{.Agda}, each the reflection of a type former into the null propositions. Thus null propositions answer the first opening question, the sheaf existential the second, and gluing in sheaves the third: classical reasoning lives among the null propositions and the sheaves.
+
+The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition at level `ℓ₀`{.Agda} with `¬ ¬ P`{.Agda}; dashed lines join it to the two notions it judges. The left column holds the propositions that pass every test, the right column the types that glue along every test, and the sign between the first two boxes marks their agreement for propositions. The rows give what the chapter defines, constructs and eliminates. In the figure, $\tilde\top$ to $\tilde\exists$ are the connectives of `Connectives`{.Agda}, and $\mathfrak{B}\,\ell_0\,\ell$ is the universe of sheaves.
 <!--zh-->
 ## 小结
 
-我们定义了不可反驳命题 (`isIrrefutable`{.Agda}) 以及相对于它们的零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})，证明了每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并沿不可反驳的假设粘合了零化命题 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。[层]{.term-ref #sheaf} (`isSheaf`{.Agda}) 把这些概念推广到所有类型，对依值函数封闭 (`isSheafΠ`{.Agda})，并且在命题上与零化命题一致。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代了截断的析取与存在。无需任何假设，对任意命题分情形都能在[层]{.term-ref #sheaf}中产生数据 (`caseSheaf`{.Agda})，层宇宙是[层]{.term-ref #sheaf} (`isSheaf𝔅`{.Agda})，[层]{.term-ref #sheaf}中的唯一元素可以从层化存在量化中取出 (`extract`{.Agda})。高一级的真值 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 与小真值 `Ω♯`{.Agda} 都带有 `Connectives`{.Agda} 中的联结词，这些联结词适用于任意一对等级上的零化命题。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题，[层]{.term-ref #sheaf}中的粘合回答了第三个问题。下一章说明，在同一个等级上，零化命题的逻辑无需任何假设就满足排中律。
+我们把一个等级上的不可反驳命题当作检验 (`isIrrefutable`{.Agda})。经得起每个检验的命题是零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})。每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对全称量化、合取、蕴涵、真、假与否定封闭，并且可以沿检验粘合 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。以检验为索引的每个族都恰好粘合成一个元素的类型是[层]{.term-ref #sheaf} (`isSheaf`{.Agda}、`glueSheaf`{.Agda}、`sepSheaf`{.Agda}、`isSheafFrom`{.Agda})。[层]{.term-ref #sheaf}对依值函数以及按零化谓词的限制封闭 (`isSheafΠ`{.Agda}、`isSheafΣnull`{.Agda})，零化命题本身构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，对命题而言两个概念一致 (`null→isSheaf`{.Agda}、`isSheaf→null`{.Agda})。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 取代截断的析取与存在，并可以消去到每个零化命题之中。无需任何假设，对任意命题分情形都能在[层]{.term-ref #sheaf}中产生数据 (`caseSheaf`{.Agda})，层宇宙是[层]{.term-ref #sheaf} (`isSheaf𝔅`{.Agda})，[层]{.term-ref #sheaf}中的唯一元素可以从它的层化存在量化中取出 (`extract`{.Agda})。高一级的真值与小真值 (`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}、`Ω♯`{.Agda}) 都带有 `Connectives`{.Agda} 中的联结词，每个联结词都是某个类型构造到零化命题中的反射。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题，[层]{.term-ref #sheaf}中的粘合回答了第三个问题：经典推理住在零化命题与[层]{.term-ref #sheaf}之中。
+
+下图汇总本章。顶部是一个检验 `P`{.Agda}，即等级 `ℓ₀`{.Agda} 上满足 `¬ ¬ P`{.Agda} 的命题；虚线把它与它所检验的两个概念相连。左列是经得起每个检验的命题，右列是沿每个检验粘合的类型，前两个框之间的记号表示两者在命题上一致。各行依次是本章定义、构造与消去的东西。图中的 $\tilde\top$ 至 $\tilde\exists$ 是 `Connectives`{.Agda} 中的联结词，$\mathfrak{B}\,\ell_0\,\ell$ 是层宇宙。
 <!--ja-->
 ## まとめ
 
-反論不能な命題 (`isIrrefutable`{.Agda}) と、それに関する零化命題 (`isNull`{.Agda}、`hProp♯`{.Agda}) を定義し、安定な命題がすべて零化命題であること (`stable→null`{.Agda})、零化命題が全称量化、連言、含意、真、偽、否定について閉じていることを示し、反論不能な仮定に沿って零化命題を貼り合わせた (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。層 (`isSheaf`{.Agda}) はこれらの概念をすべての型へ拡張し、依存関数について閉じ (`isSheafΠ`{.Agda})、命題については零化命題と一致する。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わる。仮定なしに、任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層であり (`isSheaf𝔅`{.Agda})、層の一意な元は層化存在量化から取り出せる (`extract`{.Agda})。一つ上の真理値 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} と小さな真理値 `Ω♯`{.Agda} は、どちらも `Connectives`{.Agda} の結合子をもつ。これらの結合子は、任意の二つのレベルの組での零化命題に使える。したがって、零化命題が冒頭の第一の問いに答え、層化存在量化が第二の問いに、層の中での貼り合わせが第三の問いに答える。次章では、同じレベルでは零化命題の論理が仮定なしに排中律を満たすことを示す。
+あるレベルの反論不能な命題を検査とみなした (`isIrrefutable`{.Agda})。すべての検査に通る命題が零化命題である (`isNull`{.Agda}、`hProp♯`{.Agda})。安定な命題はすべて零化命題であり (`stable→null`{.Agda})、零化命題は全称量化、連言、含意、真、偽、否定について閉じ、検査に沿って貼り合わせられる (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。検査で添字付けられたどの族もちょうど一つの元に貼り合わさる型が層である (`isSheaf`{.Agda}、`glueSheaf`{.Agda}、`sepSheaf`{.Agda}、`isSheafFrom`{.Agda})。層は依存関数と零化命題の述語による制限について閉じ (`isSheafΠ`{.Agda}、`isSheafΣnull`{.Agda})、零化命題そのものが層をなし (`isSheafHProp♯`{.Agda})、命題については二つの概念は一致する (`null→isSheaf`{.Agda}、`isSheaf→null`{.Agda})。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は切り詰めた選言と存在に取って代わり、すべての零化命題へ除去できる。仮定なしに、任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層であり (`isSheaf𝔅`{.Agda})、層の一意な元はその層化存在量化から取り出せる (`extract`{.Agda})。一つ上の真理値と小さな真理値 (`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}、`Ω♯`{.Agda}) は `Connectives`{.Agda} の結合子をもち、各結合子は型の構成の零化命題への反射である。したがって、零化命題が冒頭の第一の問いに、層化存在量化が第二の問いに、層の中での貼り合わせが第三の問いに答える。古典的推論は零化命題と層の中で行われる。
+
+次の図は本章をまとめたものである。上端は検査 `P`{.Agda}、すなわち `¬ ¬ P`{.Agda} を満たすレベル `ℓ₀`{.Agda} の命題であり、破線がそれを、それが検査する二つの概念と結ぶ。左の列はすべての検査に通る命題、右の列はすべての検査に沿って貼り合わさる型であり、最初の二つの枠の間の記号は、命題については両者が一致することを表す。各行は、本章が定義し、構成し、除去するものである。図中の $\tilde\top$ から $\tilde\exists$ は `Connectives`{.Agda} の結合子であり、$\mathfrak{B}\,\ell_0\,\ell$ は層の宇宙である。
+<!--/-->
+
+<figure class="book-diagram" id="fig-dns-summary" aria-describedby="fig-dns-summary-caption">
+<div class="diagram-framed">
+<div class="hlevel-link-right">
+<div class="path-stage" style="aspect-ratio:760 / 520">
+<svg viewBox="0 0 760 520" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="257" y="16" width="330" height="58"/>
+<path class="diagram-guide" d="M342 75 L255 110"/>
+<path class="diagram-guide" d="M502 75 L590 110"/>
+<rect class="diagram-space-shape" x="130" y="158" width="250" height="74"/>
+<rect class="diagram-space-shape" x="465" y="158" width="250" height="74"/>
+<rect class="diagram-space-shape" x="130" y="253" width="250" height="94"/>
+<rect class="diagram-space-shape" x="465" y="253" width="250" height="94"/>
+<rect class="diagram-space-shape" x="130" y="368" width="250" height="74"/>
+<rect class="diagram-space-shape" x="465" y="368" width="250" height="74"/>
+<path class="diagram-guide" d="M20 470 L740 470"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:55.5263%;top:6.1538%">a test: an irrefutable proposition</span>
+<!--zh-->
+<span class="factorization-label" style="left:55.5263%;top:6.1538%">检验：不可反驳命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:55.5263%;top:6.1538%">検査：反論不能な命題</span>
+<!--/-->
+<span class="factorization-label" style="left:55.5263%;top:10.5769%">$P : \operatorname{hProp}\,\ell_0,\quad \neg\,\neg\,P$</span>
+<!--en-->
+<span class="factorization-label" style="left:33.5526%;top:24.0385%">propositions that pass every test</span>
+<!--zh-->
+<span class="factorization-label" style="left:33.5526%;top:24.0385%">经得起每个检验的命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:33.5526%;top:24.0385%">すべての検査に通る命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:77.6316%;top:24.0385%">types that glue along every test</span>
+<!--zh-->
+<span class="factorization-label" style="left:77.6316%;top:24.0385%">沿每个检验唯一粘合的类型</span>
+<!--ja-->
+<span class="factorization-label" style="left:77.6316%;top:24.0385%">すべての検査に沿って一意に貼り合わさる型</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:8.1579%;top:37.5%">definition</span>
+<!--zh-->
+<span class="factorization-label" style="left:8.1579%;top:37.5%">定义</span>
+<!--ja-->
+<span class="factorization-label" style="left:8.1579%;top:37.5%">定義</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:8.1579%;top:57.6923%">construction</span>
+<!--zh-->
+<span class="factorization-label" style="left:8.1579%;top:57.6923%">构造</span>
+<!--ja-->
+<span class="factorization-label" style="left:8.1579%;top:57.6923%">構成</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:8.1579%;top:77.8846%">elimination</span>
+<!--zh-->
+<span class="factorization-label" style="left:8.1579%;top:77.8846%">消去</span>
+<!--ja-->
+<span class="factorization-label" style="left:8.1579%;top:77.8846%">除去</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:33.5526%;top:33.0769%">null proposition</span>
+<!--zh-->
+<span class="factorization-label" style="left:33.5526%;top:33.0769%">零化命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:33.5526%;top:33.0769%">零化命題</span>
+<!--/-->
+<span class="factorization-label" style="left:33.5526%;top:37.5%">$\operatorname{isNull}\,\ell_0\,Q,\quad\Omega_\sharp\,\ell$</span>
+<span class="factorization-label" style="left:33.5526%;top:41.9231%">$\scriptstyle \operatorname{stable{\to}null}$</span>
+<!--en-->
+<span class="factorization-label" style="left:77.6316%;top:33.0769%">sheaf</span>
+<!--zh-->
+<span class="factorization-label" style="left:77.6316%;top:33.0769%">层</span>
+<!--ja-->
+<span class="factorization-label" style="left:77.6316%;top:33.0769%">層</span>
+<!--/-->
+<span class="factorization-label" style="left:77.6316%;top:37.5%">$\operatorname{isSheaf}\,\ell_0\,Y$</span>
+<span class="factorization-label" style="left:77.6316%;top:41.9231%">$\scriptstyle \operatorname{glueSheaf},\ \operatorname{sepSheaf},\ \operatorname{isSheafFrom}$</span>
+<span class="factorization-label" style="left:55.5921%;top:37.5%">$\Leftrightarrow$</span>
+<!--en-->
+<span class="factorization-label" style="left:33.5526%;top:51.3462%">logic of null propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:33.5526%;top:51.3462%">零化命题的逻辑</span>
+<!--ja-->
+<span class="factorization-label" style="left:33.5526%;top:51.3462%">零化命題の論理</span>
+<!--/-->
+<span class="factorization-label" style="left:33.5526%;top:55.1923%">$\scriptstyle \top\ \ \bot\ \ \wedge\ \ \Rightarrow\ \ \neg\ \ \forall$</span>
+<span class="factorization-label" style="left:33.5526%;top:59.6154%">$\|X\|_\sharp[\ell_0]$</span>
+<span class="factorization-label" style="left:33.5526%;top:64.0385%">$\scriptstyle \tilde\top\ \tilde\bot\ \tilde\wedge\ \tilde\vee\ \tilde\Rightarrow\ \tilde\neg\ \tilde\forall\ \tilde\exists$</span>
+<!--en-->
+<span class="factorization-label" style="left:77.6316%;top:51.3462%">closure and the universe</span>
+<!--zh-->
+<span class="factorization-label" style="left:77.6316%;top:51.3462%">封闭性与层宇宙</span>
+<!--ja-->
+<span class="factorization-label" style="left:77.6316%;top:51.3462%">閉性と層の宇宙</span>
+<!--/-->
+<span class="factorization-label" style="left:77.6316%;top:55.1923%">$\scriptstyle \mathrm{isSheaf}\Pi,\ \ \mathrm{isSheaf}\Sigma\mathrm{null},\ \ \operatorname{isSheafHProp}_\sharp$</span>
+<span class="factorization-label" style="left:77.6316%;top:59.6154%">$\mathfrak{B}\,\ell_0\,\ell$</span>
+<span class="factorization-label" style="left:77.6316%;top:64.0385%">$\scriptstyle \mathrm{isSheaf}\mathfrak{B}$</span>
+<!--en-->
+<span class="factorization-label" style="left:33.5526%;top:73.4615%">into a null target</span>
+<!--zh-->
+<span class="factorization-label" style="left:33.5526%;top:73.4615%">消去到零化目标</span>
+<!--ja-->
+<span class="factorization-label" style="left:33.5526%;top:73.4615%">零化命題への除去</span>
+<!--/-->
+<span class="factorization-label" style="left:33.5526%;top:77.8846%">$\operatorname{rec}_\sharp$</span>
+<span class="factorization-label" style="left:33.5526%;top:82.3077%">$\scriptstyle \operatorname{bind}_\sharp,\ \operatorname{map}_\sharp,\ \operatorname{absurd}_\sharp$</span>
+<!--en-->
+<span class="factorization-label" style="left:77.6316%;top:73.4615%">cases and description</span>
+<!--zh-->
+<span class="factorization-label" style="left:77.6316%;top:73.4615%">分情形与限定摹状词</span>
+<!--ja-->
+<span class="factorization-label" style="left:77.6316%;top:73.4615%">場合分けと確定記述</span>
+<!--/-->
+<span class="factorization-label" style="left:77.6316%;top:77.8846%">$\operatorname{caseSheaf}\quad\operatorname{extract}$</span>
+<span class="factorization-label" style="left:77.6316%;top:82.3077%">$\scriptstyle \operatorname{caseSheaf-yes},\ \operatorname{caseSheaf-no}$</span>
+<!--en-->
+<span class="factorization-label" style="left:55.5263%;top:95.1923%">no assumption anywhere</span>
+<!--zh-->
+<span class="factorization-label" style="left:55.5263%;top:95.1923%">处处不用任何假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:55.5263%;top:95.1923%">どこにも仮定を使わない</span>
+<!--/-->
+</div>
+</div>
+<div class="hlevel-link-down">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 562">
+<svg viewBox="0 0 340 562" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="20" y="8" width="300" height="56"/>
+<path class="diagram-guide" d="M120 64 L88 88"/>
+<path class="diagram-guide" d="M220 64 L252 88"/>
+<rect class="diagram-space-shape" x="10" y="148" width="156" height="86"/>
+<rect class="diagram-space-shape" x="174" y="148" width="156" height="86"/>
+<rect class="diagram-space-shape" x="10" y="274" width="156" height="110"/>
+<rect class="diagram-space-shape" x="174" y="274" width="156" height="110"/>
+<rect class="diagram-space-shape" x="10" y="424" width="156" height="86"/>
+<rect class="diagram-space-shape" x="174" y="424" width="156" height="86"/>
+<path class="diagram-guide" d="M10 526 L330 526"/>
+</svg>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:4.5374%">a test: an irrefutable proposition</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:4.5374%">检验：不可反驳命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:4.5374%">検査：反論不能な命題</span>
+<!--/-->
+<span class="factorization-label" style="left:50%;top:7.8292%">$P : \operatorname{hProp}\,\ell_0,\quad \neg\,\neg\,P$</span>
+<!--en-->
+<span class="factorization-label" style="left:25.8824%;top:18.1495%">propositions</span>
+<!--zh-->
+<span class="factorization-label" style="left:25.8824%;top:18.1495%">命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:25.8824%;top:18.1495%">命題</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:74.1176%;top:18.1495%">types</span>
+<!--zh-->
+<span class="factorization-label" style="left:74.1176%;top:18.1495%">类型</span>
+<!--ja-->
+<span class="factorization-label" style="left:74.1176%;top:18.1495%">型</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:50%;top:23.1317%">definition</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:23.1317%">定义</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:23.1317%">定義</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:25.8824%;top:30.694%">null proposition</span>
+<!--zh-->
+<span class="factorization-label" style="left:25.8824%;top:30.694%">零化命题</span>
+<!--ja-->
+<span class="factorization-label" style="left:25.8824%;top:30.694%">零化命題</span>
+<!--/-->
+<span class="factorization-label" style="left:25.8824%;top:33.9858%">$\operatorname{isNull}\,\ell_0\,Q$</span>
+<span class="factorization-label" style="left:25.8824%;top:37.2776%">$\scriptstyle \Omega_\sharp\,\ell,\ \operatorname{stable{\to}null}$</span>
+<!--en-->
+<span class="factorization-label" style="left:74.1176%;top:29.2705%">sheaf</span>
+<!--zh-->
+<span class="factorization-label" style="left:74.1176%;top:29.2705%">层</span>
+<!--ja-->
+<span class="factorization-label" style="left:74.1176%;top:29.2705%">層</span>
+<!--/-->
+<span class="factorization-label" style="left:74.1176%;top:32.5623%">$\operatorname{isSheaf}\,\ell_0\,Y$</span>
+<span class="factorization-label" style="left:74.1176%;top:35.8541%">$\scriptstyle \operatorname{glueSheaf},\ \operatorname{sepSheaf}$</span>
+<span class="factorization-label" style="left:74.1176%;top:38.7011%">$\scriptstyle \operatorname{isSheafFrom}$</span>
+<span class="factorization-label" style="left:50%;top:33.9858%">$\scriptstyle\Leftrightarrow$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:45.5516%">construction</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:45.5516%">构造</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:45.5516%">構成</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:25.8824%;top:53.8256%">logic</span>
+<!--zh-->
+<span class="factorization-label" style="left:25.8824%;top:53.8256%">逻辑</span>
+<!--ja-->
+<span class="factorization-label" style="left:25.8824%;top:53.8256%">論理</span>
+<!--/-->
+<span class="factorization-label" style="left:25.8824%;top:56.6726%">$\scriptstyle \top\ \bot\ \wedge\ \Rightarrow\ \neg\ \forall$</span>
+<span class="factorization-label" style="left:25.8824%;top:59.9644%">$\|X\|_\sharp[\ell_0]$</span>
+<span class="factorization-label" style="left:25.8824%;top:63.2562%">$\scriptstyle \tilde\wedge\ \tilde\vee\ \tilde\Rightarrow\ \tilde\neg\ \tilde\forall\ \tilde\exists$</span>
+<!--en-->
+<span class="factorization-label" style="left:74.1176%;top:52.4021%">closure, universe</span>
+<!--zh-->
+<span class="factorization-label" style="left:74.1176%;top:52.4021%">封闭性、层宇宙</span>
+<!--ja-->
+<span class="factorization-label" style="left:74.1176%;top:52.4021%">閉性、層の宇宙</span>
+<!--/-->
+<span class="factorization-label" style="left:74.1176%;top:55.2491%">$\scriptstyle \mathrm{isSheaf}\Pi,\ \mathrm{isSheaf}\Sigma\mathrm{null}$</span>
+<span class="factorization-label" style="left:74.1176%;top:58.0961%">$\scriptstyle \operatorname{isSheafHProp}_\sharp$</span>
+<span class="factorization-label" style="left:74.1176%;top:61.3879%">$\mathfrak{B}\,\ell_0\,\ell$</span>
+<span class="factorization-label" style="left:74.1176%;top:64.6797%">$\scriptstyle \mathrm{isSheaf}\mathfrak{B}$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:72.242%">elimination</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:72.242%">消去</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:72.242%">除去</span>
+<!--/-->
+<!--en-->
+<span class="factorization-label" style="left:25.8824%;top:79.8043%">null target</span>
+<!--zh-->
+<span class="factorization-label" style="left:25.8824%;top:79.8043%">零化目标</span>
+<!--ja-->
+<span class="factorization-label" style="left:25.8824%;top:79.8043%">零化命題の目標</span>
+<!--/-->
+<span class="factorization-label" style="left:25.8824%;top:83.0961%">$\operatorname{rec}_\sharp$</span>
+<span class="factorization-label" style="left:25.8824%;top:86.3879%">$\scriptstyle \operatorname{bind}_\sharp,\ \operatorname{map}_\sharp,\ \operatorname{absurd}_\sharp$</span>
+<!--en-->
+<span class="factorization-label" style="left:74.1176%;top:79.3594%">cases, description</span>
+<!--zh-->
+<span class="factorization-label" style="left:74.1176%;top:79.3594%">分情形、摹状词</span>
+<!--ja-->
+<span class="factorization-label" style="left:74.1176%;top:79.3594%">場合分け、記述</span>
+<!--/-->
+<span class="factorization-label" style="left:74.1176%;top:82.6512%">$\operatorname{caseSheaf}$</span>
+<span class="factorization-label" style="left:74.1176%;top:86.3879%">$\operatorname{extract}$</span>
+<!--en-->
+<span class="factorization-label" style="left:50%;top:96.7972%">no assumption anywhere</span>
+<!--zh-->
+<span class="factorization-label" style="left:50%;top:96.7972%">处处不用任何假设</span>
+<!--ja-->
+<span class="factorization-label" style="left:50%;top:96.7972%">どこにも仮定を使わない</span>
+<!--/-->
+</div>
+</div>
+</div>
+<figcaption id="fig-dns-summary-caption">
+<!--en-->
+Null propositions pass every test and sheaves glue along every test; the constructions and eliminations of the chapter use no assumption
+<!--zh-->
+零化命题经得起每个检验，层沿每个检验粘合；本章的构造与消去都不用任何假设
+<!--ja-->
+零化命題はすべての検査に通り、層はすべての検査に沿って貼り合わさる。本章の構成と除去はどれも仮定を使わない
+<!--/-->
+</figcaption>
+</figure>
+
+<!--en-->
+The next chapter tests propositions at their own level. There the reflection of a sum or a Σ type can be taken as double negation, and the logic of null propositions turns out to be classical with no assumption.
+<!--zh-->
+下一章在命题自身的等级上检验它们。那时和类型与 Σ 类型的反射可以取为双重否定，而零化命题的逻辑无需任何假设就是经典的。
+<!--ja-->
+次章では、命題をそれ自身のレベルで検査する。そこでは直和型と Σ 型の反射を二重否定としてとることができ、零化命題の論理は仮定なしに古典的になる。
 <!--/-->

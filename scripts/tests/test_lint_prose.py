@@ -53,8 +53,12 @@ class BedrockProsePolicyTests(unittest.TestCase):
         # dev/findings), renamed the chapter on internal excluded middle to
         # Base.InternalClassical (none) and removed the inner/outer-part and
         # atom-map figures of Base.Resizing (57 to 27), which joins the 12 of
-        # Base.DoubleNegationSheaf.
-        self.assertEqual((figure_count, approved_count), (39, 9))
+        # Base.DoubleNegationSheaf. Route-2 wave M6a added the summary figures
+        # of the three Base chapters, the chain, the sheaf-lift and grid
+        # figures and the closing figure of Base, each with a figure paragraph
+        # (DoubleNegationSheaf 12 to 21, InternalClassical 0 to 24, Resizing
+        # 27 to 85).
+        self.assertEqual((figure_count, approved_count), (130, 9))
 
     def test_inline_math_deferrals_end_on_human_review_not_content_edits(self):
         root = Path(__file__).resolve().parents[2]
