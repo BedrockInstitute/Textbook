@@ -20,6 +20,7 @@ in [../README.md](../README.md).
 | [principles/description-and-replacement.md](principles/description-and-replacement.md) | The description principle, ImageShift and the Replacement schema in the stable reading, `Description` as the data form of `ImageShift`, bounded extraction, the positions of `nr`, `Description`, `DNS♯`, `sr` and `Ω♯r`, and the ImageShift-only route (question G) |
 | [principles/presentations-and-union.md](principles/presentations-and-union.md) | Presentations and Ω♯-resizing, Union as a joint-presentation principle, the exact gap between them, sheaf choice, the tier table and its placement in the literature |
 | [principles/predicative-constructible.md](principles/predicative-constructible.md) | A predicative constructible hierarchy on the name hierarchy `V₀` (`TreeL`), the argued KP-like fragment, the lifting theorem, the names route |
+| [principles/strong-reading-under-description.md](principles/strong-reading-under-description.md) | Option D: under `Description` and `Ω♯Resizing` a sheaf existential over the whole of `V♯` with a stable body is stable (the least rank as data, bounded over a cumulative stage), so every formula over `V♯` is stable in the sheaf reading, the two readings agree, and `V♯ ⊨ ZF` holds in the strong reading with replacement free and separation from `Description`; the size and the structural cost of restating the model theorems in the strong reading |
 | [models/kripke-constant-small-universe.md](models/kripke-constant-small-universe.md) | Models K, K′ and F (Kripke frames with a constant small universe) and the obstruction they reveal |
 | [models/sheaf-toposes.md](models/sheaf-toposes.md) | Sheaf toposes named as models and countermodels (the real line, `Spec ℤ`, extremally disconnected spaces), all [E] |
 | [obstructions/resizing-free-zf.md](obstructions/resizing-free-zf.md) | The conditional impossibility of ZF without resizing, the closed loopholes, the level gap and the expected-failure probes, what is provable without resizing |
@@ -81,3 +82,8 @@ M5a working tree (the staged `_build/typecheck/src` has the same Agda code as
 19-module prototype exit 0, with interfaces kept from earlier runs; no probe
 took more than 4 s. `UnionJP.agda` was repaired in that wave: it applied
 `FOL.ZFModel` without its new truth-value family (wave M1) and had failed since.
+
+Later single checks: 2026-10-13, `research/resizing` at b2d14747 (the staged
+`_build/typecheck/src` has the same Agda code as `src/`), `StrongReadingV.agda`
+exit 0 in 8 s with interfaces reused; the other probes were not rerun at that
+revision.

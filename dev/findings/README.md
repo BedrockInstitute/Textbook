@@ -40,7 +40,7 @@ a sibling directory with these conventions and add one row below.
 
 | Directory | Subject | Status |
 | --- | --- | --- |
-| [resizing/](resizing/README.md) | Resizing principles, the double-negation sheaf hierarchy `V♯` and its two readings of truth, the description principle and Replacement, presentations and Union, host accessibility, what is impossible without resizing | 2026-10-12 |
+| [resizing/](resizing/README.md) | Resizing principles, the double-negation sheaf hierarchy `V♯` and its two readings of truth, the description principle and Replacement, presentations and Union, host accessibility, what is impossible without resizing | 2026-10-13 |
 
 ## Status marks
 
