@@ -856,3 +856,16 @@ two marks configurations. Popups carrying `∨̃ ∨̄ ∃̃ ⟧̃ ⟧̄ 𝒮̃�
 identifiers (popups carrying `∃̄ ⊨̃ ⊨̄ 𝒮̃ᵥ 𝒮̄ᵥ` were measured); search results carried `∨̄ ∃̄ ¬̃`
 only. The dependency graph page, routes and Ask AI only through their fixtures; keyboard-only
 navigation only through the fixtures.
+
+### 21.7 Close of the route-2 migration (2026-10-13)
+
+- W5 (bba146ff): marked operators in the Base figures drawn by the marked-operator face; verified on
+  a full production build (`make site SITE_OUT=_build/site-w5final`, exit 0; check-links 1,239,390
+  links, 0 broken; `Base.InternalClassical` figure in zh 1280 light and en 390 dark, 88 marked spans).
+- Figures of record are those of 21.6 (bdd707a7; W5 changed no Agda code): 27,412 nonblank code
+  lines, 123.86 s cold typecheck (median of three), 1.72 GiB peak RSS.
+- Open, outside the migration: the Outcrop fold-heading link defect (21.6, defect 2); whether
+  "strong form" becomes a glossary term (owner).
+- M8: final local commit; the `research/forcing` session is asked to back-merge `research/resizing`
+  and start its own migration onto this foundation. Nothing is pushed; the merge into `main` stays
+  gated on the owner's acceptance and the human review of the first ten Base chapters.
