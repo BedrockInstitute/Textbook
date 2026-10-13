@@ -715,3 +715,144 @@ in a semantics-free preview at 1280 and 390 px (en, light); defect 3 fixed in `s
 - Order: W1 Outcrop rendering (with the choice between U+0304 and U+0305 for the bar) in parallel
   with W2 (C'); then W3 the renames; W4 the option-C prose (Base chapters 1 and 2 from the reviewed
   draft, then the other chapters' wording); then M7 re-measurement and acceptance; then M8.
+
+### 21.6 Acceptance after option C (M7 second pass, 2026-10-13, at bdd707a7 plus the fixture edits below)
+
+Logs, scripts, screenshots and contact sheets are under `_build/m7final/`.
+
+**Measurements** (no other Agda process on the machine before or during each run; one process
+from this wave).
+- `make typecheck-cold`, three sequential runs, each under `timeout 600 /usr/bin/time -l`
+  (`_build/m7final/cold3.sh`), all exit 0. Agda time from `_build/benchmarks/typecheck-cold.time`,
+  RSS from the outer `time -l`:
+
+  | Run | Agda real | Outer real | Max RSS |
+  | --- | --- | --- | --- |
+  | 1 | 128.25 s | 128.47 s | 1,812,250,624 B (1.69 GiB) |
+  | 2 | 123.34 s | 123.53 s | 1,849,524,224 B (1.72 GiB) |
+  | 3 | 123.86 s | 124.04 s | 1,849,540,608 B (1.72 GiB) |
+
+  README figure: median 123.86 s, maximum RSS 1.72 GiB (H-14). Spread 4.0 %.
+- `.venv/bin/python scripts/gate/count-agda.py`: 123 modules, 27,412 nonblank code lines
+  (27,758 code, 146,765 physical).
+- Dependency graph (`_build/m7/graph_metrics.py .`, the 21.3 method): 123 chapters, 1,782 unique
+  direct imports, 230 transitively reduced edges, longest chain 35 modules. The site build's
+  depmap reports the same 1,782 edges.
+- `README.md`, `docs/zh/README.md`, `docs/ja/README.md`: the two metric paragraphs updated in
+  place, dated 2026-10-13. `make docs-prose-gate` exit 0.
+
+**Site build.** `make site SITE_OUT=_build/site-final2 AGDA_JOBS=1` under `timeout 3000
+/usr/bin/time -l`: exit 0, 1,009.80 s, peak RSS 2,515,697,664 B (2.34 GiB). The cache could not
+relocate the compiler evidence ("position 6778 is outside Agda code"), so it rebuilt the evidence
+and the semantic products. 265 modules (123 internal) × 3 languages, 369 Markdown twins; runtime
+`a207ca1b2decad72`. `outcrop check-links _build/site-final2` exit 0: 1,239,384 relative links
+across 803 pages, 0 broken. `outcrop check-search _build/site-final2` exit 0: 55,356 entries,
+92,916 destinations, 0 broken.
+
+**Browser fixtures.** Server `scripts/tests/serve-boilerplate-regression.py --site
+_build/site-final2 --port 18797`; Playwright 1.56.1, 1280 × 900, run sequentially
+(`_build/m7final/fixtures.cjs`, results `_build/m7final/fixtures/`). Changes:
+- `serve-boilerplate-regression.py`: Outcrop's `tests/browser-marked-operators.html` registered
+  as `/marked-operators-regression` (W1 had left it unregistered).
+- `browser-mobile-reader.html`: the Origin milestone link used for the first L tap is now
+  `data-name="𝒮̄ʟ"`; W4 moved Origin's theorem links from `𝒮̃ʟ` to `𝒮̄ʟ` and no `𝒮̃ʟ` link remains
+  in `#milestones`. Same assertion, same chapter link target (`L.Constructible#25847`).
+- `/directory-regression` now has 126 checks (127 in 21.3): a committed fixture edit (R1) lists two
+  Origin term links instead of three. Not changed here.
+
+| Route | Chromium 141.0.7390.37 | WebKit 26.0 |
+| --- | --- | --- |
+| /regression | PASS 134/134 | PASS 134/134 |
+| /padding-regression | PASS 243/243, nested coverage | PASS 243/243, nested coverage |
+| /directory-regression | PASS 126/126 | PASS 126/126 |
+| /appearance-regression | PASS 136/136 | PASS 136/136 |
+| /universe-regression | PASS 72/72 | PASS 72/72 |
+| /fonts-regression | PASS 15/15 | PASS 15/15 |
+| /mobile-reader | PASS 73 (first run FAIL, fixed by the 𝒮̄ʟ edit) | FAIL at "ordinary disables automatic text inflation" |
+| /header-shell-regression | PASS | PASS |
+| /punctuation-regression | PASS | PASS |
+| /notes-regression | PASS | PASS |
+| /mathematical-notation-regression | PASS 77/77 | PASS 77/77 |
+| /projection-regression (Outcrop) | PASS 606 | PASS 606 |
+| /ask-ai-regression (Outcrop) | PASS 7/7 | PASS 7/7 |
+| /marked-operators-regression (Outcrop) | PASS 19/19 | PASS 19/19 |
+
+The WebKit mobile-reader failure is an engine limit, not a regression: desktop WebKit 26.0 does
+not support `text-size-adjust` (`CSS.supports` false for both spellings, computed value empty;
+probe `_build/m7final/wk-tsa.cjs`). Every earlier check of that fixture passed in WebKit,
+including the touch, rotation, modal and fullscreen sections. The assertion was not changed.
+
+**Interactive acceptance** (`_build/m7final/accept.cjs`, results `accept.json`, screenshots
+`shots/`). Headless Chromium 141 with real input events; the narrow runs use touch emulation.
+- Pages: `Base.DoubleNegationSheaf`, `Base.InternalClassical`, `Base.Resizing`, `V.Ordinal`,
+  `V.Rank`, `V.Description`, `V.Model`, `L.Constructible`, `L.Model`, `Origin` (`index`); en, zh,
+  ja; 1280 × 900 desktop and 390 × 844 touch; light and dark: 120 loads, all HTTP 200, dark
+  applied in all 60 dark loads, no page-level horizontal overflow, no broken image, no page error.
+- Code hover: 504 hovers or taps (the named definitions below plus three spread identifiers per
+  load); 498 showed a type. The 6 misses are one defect (below). No first tap opened a modal.
+  Named: `_∨̃_`, `∃̃[]-syntax` (DoubleNegationSheaf), `_∨̄_`, `∃̄[]-syntax` (InternalClassical),
+  `𝒮̃ᵥ` (V.Ordinal, V.Rank, V.Model), `𝒮̄ᵥ` (V.Description), `𝒮̃ʟ`, `𝒮̄ʟ` (L.Constructible,
+  L.Model): 144 of 144 showed their types. `_⊨̄_`, `_⊨̃_` occur in code only as infix `⊨̄`, `⊨̃`
+  and were hovered in the marks pass (types `(Formula K₁ n → Ω♯ (ℓ-suc ℓ))`, `Formula K₁ n →
+  Ω♯⁺ ℓ`).
+- Definition modal (desktop click on a cross-page identifier): 60 of 60 ready with the localized
+  title, page URL unchanged.
+- Search, from `Base.Resizing`, desktop and touch, en/zh/ja, queries `∨̄`, `Description`, `¬¬♯`,
+  `Separated`, `描述原理`, `V.Ordinal`: 36 of 36 returned results (first hits
+  `Base.InternalClassical` `_∨̄_`, `V.Description` `Description`, `Base.InternalClassical` `¬¬♯`,
+  `Base.Resizing` `Separated`, zh `V.Description` chapter, the `V.Ordinal` chapter in the current
+  language); the first result navigated every time and all 24 targets with a hash exist.
+- Mark wrapping: no `∨ ∃ ⊨ ⟧ 𝒮` cluster with a tilde or macron was left outside a
+  `.marked-operator` span on any of the 120 loads.
+- Figures: 96 figure screenshots; the overlap heuristic gives the same candidates as in 21.3
+  (KaTeX-internal nesting) except one more in `fig-internal-classical-summary` en, whose classical
+  box gained a second line in W4; reviewed visually, no overlap or clipping.
+
+**Marks** (`_build/m7final/marks.cjs`, `figmarks.cjs`, `sheets.py`; data `marks-chromium.json`,
+`marks-webkit.json`, `figmarks.json`, summary `centring-summary.txt`). At 4× device pixels,
+every marked span on the nine pages that have marks (`Base.Resizing` has none) in seven
+configurations (en/zh/ja desktop light, en desktop dark, en narrow light, zh and ja narrow dark),
+on code blocks, inline code, prose links, figures, hover popups (identifiers whose types carry
+marks), the definition modal (36 modals, all containing marks) and the search results for `∨̄`. A
+close-up with context is taken first; then all other text, backgrounds and borders are made
+transparent and the W1 split (mark band above a blank row, base band below; for `𝒮` the
+upper-half ink centroid) gives the offset.
+- Chromium: 2,480 samples (code 959, prose 483, inline 147, modal 692, figure 56, popup 59,
+  search 17). Every span uses the marked-operator face. Max |dx| 0.0098 em for `∨̃ ∨̄ ∃̃ ∃̄ ⊨̃ ⊨̄
+  ⟧̃ ⟧̄` and the shared marks, 0.0131 em for `𝒮̃ᵥ`, 0.0113 for `𝒮̄ᵥ`, 0.0073 for `𝒮̃ʟ` and `𝒮̄ʟ`;
+  minimum gap 0.047 em; every mark centre lies within its base. 67 samples were not measurable
+  (search rows and popup lines outside the visible scroll area: offscreen or no ink); harness.
+- WebKit 26.0 (en desktop light, ja narrow dark): 681 samples, max |dx| ≤ 0.016 em, except one
+  popup `𝒮̃ᵥ` (-0.139 em) where the line above intruded into the clip and 5 popup samples whose
+  clip met an AST outline; the close-ups of all six show the mark correctly placed.
+- Contact sheets: `_build/m7final/sheets/or.png`, `exists.png`, `sat.png`, `brackets.png`,
+  `S_V.png`, `S_L.png` (Outcrop face), `figures-katex.png` (KaTeX accents in figures and
+  figure-explanation math).
+
+**Defects found (not fixed).**
+- KaTeX accents in figures (book content). `Base.InternalClassical`, figure
+  `fig-internal-classical-summary`, box `classical`, all languages, widths and themes: in
+  `A \bar\vee B` the bar sits on the tips of ∨ (gap 0.025 to 0.07 em, merged in some narrow and
+  dark renderings), so the symbol reads as ∇ or ▽ rather than ∨̄. In the same figure and in
+  `Base.DoubleNegationSheaf` `fig-dns-summary`, the tilde of `\tilde\Rightarrow` (and at 390 px
+  of `\tilde\wedge`, `\tilde\vee`) touches the base. Close-ups `_build/m7final/figmarks/`, sheet
+  `sheets/figures-katex.png`, page shot `shots/Base.InternalClassical-en-desktop-light-fig0.png`.
+  The Outcrop marked-operator face does not apply inside KaTeX.
+- Links inside submodule fold headings (`summary.submodule-fold-heading`), for example
+  `Base.DoubleNegationSheaf` `module _ {ℓ} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) …`, all languages and
+  themes: a touch tap navigates to the target page at once (no persistent hover), and a desktop
+  click navigates instead of opening the definition modal. Steps: 390 px touch, tap `Type` in
+  that header, the page goes to `Base.Prelude#6230`. Reproduced for `Level`, `Type`, `isSheaf`,
+  `hProp`, `⟨` at fold depths 1 and 2; also present in the 21.3 build (`_build/site-m7`), so not
+  caused by the waves. Probes `_build/m7final/probe-type*.cjs`, screenshot
+  `probe-type-fresh.png`. Framework (Outcrop) behavior; it accounts for the 6 hover misses.
+- `scripts/README.md` lists only 8 of the 15 fixture routes (no `/header-shell-regression`,
+  `/punctuation-regression`, `/notes-regression`, `/mathematical-notation-regression`,
+  `/projection-regression`, `/marked-operators-regression`); outside this wave's writable paths.
+
+**Not covered.** Real iPhone Safari (Chromium and desktop WebKit only; touch is emulated);
+interactive acceptance and the full marks pass ran in Chromium, WebKit only for the fixtures and
+two marks configurations. Popups carrying `∨̃ ∨̄ ∃̃ ⟧̃ ⟧̄ 𝒮̃ʟ 𝒮̄ʟ` were not found by the sampled
+identifiers (popups carrying `∃̄ ⊨̃ ⊨̄ 𝒮̃ᵥ 𝒮̄ᵥ` were measured); search results carried `∨̄ ∃̄ ¬̃`
+only. The dependency graph page, routes and Ask AI only through their fixtures; keyboard-only
+navigation only through the fixtures.
