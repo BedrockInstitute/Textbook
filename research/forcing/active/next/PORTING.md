@@ -1167,26 +1167,25 @@ Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner
     argument positions are unchanged (the weak binder of 83). `ExtensionModel.AtGeneric` still
     re-exports `extensional` and `value-entry-reading` from `GenericExtensionality`.
 
-88. Proposed by lane B4 (2026-10-14), not applied: `Forcing.Extraction`, `QuotientCarrier` and the
-    seven application sites belong to neither phase-4 lane; coordinator decision. Seal
-    `DefinableDescription` (S-1): `opaque DefinableDescription = Describing` with the transparent
-    `Describing` (the present Π type), and in one `opaque unfolding DefinableDescription` block the
-    eliminator `describe : DefinableDescription → Describing` and the introduction
-    `describing : Describing → DefinableDescription` (names are placeholders). Sites: `fromSheaf`,
-    `uniquely` (inside `Extraction`), `QuotientCarrier.WithIota.definable` (`describing`), and
-    `describe describes …` in `OrdinaryNaturals:159`, `NameMapConstruction:177`, `CheckForcing:83`,
-    `Choice:55`, `OrdinalMaximum:76`, `IotaName:235`. Cause (Q-1, C-1, A-1): a consumer that passes
-    `Extension.describesQ` to a library module (`OrdinaryNaturals.FromZFC model … Extension.describesQ`)
-    compares `DefinableDescription model` with the copied type of `describesQ`; the two structure
-    spellings are convertible at once (`refl` between them costs nothing, probe `ProbeB4/DQ7`), but
-    `DefinableDescription` is transparent, so both sides unfold to the Π with `_⊨_` and
-    `stableTruth (S _)` and are compared there: 0.21 to 0.23 s per site with variable arguments at
-    `ExtensionModel.AtMeets`/`AtGeneric` (`ProbeB4/DQ2`), 0.73 to 0.78 s per site at `K11.LGeneric`
-    (`ProbeB4/LGen5`, `LGen7`; `Typing.CheckRHS`). Two spellings of `Described` compare for free.
-    Measured in a scratch copy of the tree with the seal (lane B4 scratch `laneB4/tree2`, own
-    interface removed, imports warm, minimum of two): `K11.LGeneric` 1.860 to 0.393 s (baseline
-    0.279), `Geology.SmallForcing` 2.508 to 1.184 s (1.209), `Geology.Definability` 2.708 to 2.016 s
-    (2.304); every other measured module unchanged within 0.1 s.
+88. A rigid head for `DefinableDescription` (proposed by lane B4, applied 2026-10-14 by the
+    coordinator in record form; names are placeholders for the owner). `Forcing.Extraction` keeps the
+    Π type transparent and exported as `Describing`, and makes `DefinableDescription` a one-field record
+    `record DefinableDescription where constructor describing; field describe : Describing`, opened
+    publicly (`describe` is importable from `Forcing.Extraction 𝒮`). Eliminate by `describe describes …`
+    (`uniquely`, `OrdinaryNaturals`, `NameMapConstruction`, `CheckForcing`, `Choice`, `OrdinalMaximum`,
+    `IotaName`); introduce by the copattern `d .describe φ … = …` (`fromSheaf`,
+    `QuotientCarrier.WithIota.definable`) or by `describing`. Argument positions are unchanged.
+    Cause (Q-1, C-1, A-1): a consumer that passes `Extension.describesQ` to a library module compares
+    `DefinableDescription` at two convertible spellings of the structure; transparent, both sides
+    unfolded to the Π with `_⊨_` and `stableTruth (S _)` (0.21 to 0.78 s per site, `ProbeB4/DQ2`,
+    `LGen5`, `LGen7`). The record head is rigid, so only the structure arguments are compared, as with
+    the opaque seal B4 proposed, without an `opaque`/`unfolding` block. Record against seal (gate,
+    own interface removed, imports warm, minimum of two): `K11.LGeneric` 0.402 against 0.393 s,
+    `Geology.SmallForcing` 1.178 against 1.184 s, `Geology.Definability` 2.107 against 2.016 s; all three
+    pass their bounds, so the seal was not applied. Lane A4's retyping of `describesQ` in
+    `CohenOrdinaryNotCH` is kept: without it the module plus `K14.LCohenContinuum` and
+    `K14.LCohenCompatibility` take 0.411 s against 0.387 s with it (minimum of five). Figures in the
+    decision-88 log.
 
 Open item (coordinator or owner decision; not settled by the design): the `src` syntax lemmas
 `FOL.Manipulation.Renaming.Sat` (`⊨-rename`), `FOL.Manipulation.Relabelling` (`⊨-map`, `embed-⊨`),
@@ -2222,3 +2221,38 @@ warm). Each module also checks with `check.py`-equivalent flags (one process, `-
   files (grep). Decision-6 gate: `SetQuotients`, `recVec`, `eq/`, `ι-name` only in `QuotientCarrier`,
   `GenericQuotient`, `IotaName`.
 
+## Route-2 decision 88 log
+
+2026-10-14. `gate.py` (own interface removed, imports warm); before: committed tree, minimum of two;
+after: record form, minimum of two (the `CohenOrdinaryNotCH` chain also minimum of five). Whole tree
+(343 modules, entry `route2-forcing/verify88/Phase88All.agda`, one process, `--safe`, timeout 3000):
+exit 0, 192.8 s, 274 modules rechecked, peak RSS 3.85 GB, no warning.
+
+| Module | Base s | Before s | After s | Ratio | Verdict |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `K11.LGeneric` | 0.279 | 1.989 | 0.402 | 1.44 | PASS (was STOP) |
+| `Geology.SmallForcing` | 1.209 | 2.543 | 1.178 | 0.97 | PASS (was STOP) |
+| `Geology.Definability` | 2.304 | 2.727 | 2.107 | 0.91 | PASS (was FAIL) |
+| `InternalGenericRealization` | 1.715 | 2.406 | 2.296 | 1.34 | FAIL |
+| `CohenGenericConsequences` | 0.834 | 1.898 | 1.753 | 2.10 | STOP |
+| `CohenOrdinaryNotCH` | 0.123 | 0.852 | 0.274 | 2.23 | PASS (was STOP) |
+| `K14.LCohenModel` | 0.271 | - | 0.232 | 0.86 | PASS |
+| `K14.LCohenContinuum` | 0.067 | 0.057 | 0.063 | 0.94 | PASS |
+| `K14.LCohenCompatibility` | 0.056 | 0.052 | 0.050 | 0.89 | PASS |
+| `K11.CountableCohenPresentations` | 1.098 | 1.450 | 1.459 | 1.33 | FAIL |
+| `Extraction` | 0.027 | 0.106 | 0.108 | 4.00 | PASS |
+| `QuotientCarrier` | - | 0.294 | 0.318 | - | no baseline |
+| `OrdinaryNaturals` | 0.333 | 0.360 | 0.379 | 1.14 | PASS |
+| `NameMapConstruction` | 0.663 | 0.742 | 0.749 | 1.13 | PASS |
+| `CheckForcing` | 0.560 | 0.666 | 0.664 | 1.19 | PASS |
+| `Choice` | 0.057 | 0.060 | 0.058 | 1.02 | PASS |
+| `OrdinalMaximum` | 0.179 | 0.186 | 0.180 | 1.01 | PASS |
+| `IotaName` | - | 3.238 | 3.366 | - | no baseline |
+
+- `CohenOrdinaryNotCH` without the retyping of `describesQ` (`open Quotient public using ( … describesQ )`):
+  0.269 s, `K14.LCohenContinuum` 0.079 s, `K14.LCohenCompatibility` 0.063 s (sum 0.411 s against 0.387 s
+  with the retyping; minimum of five each). The retyping no longer costs (the module is 0.274 s
+  against 0.852 s before), so it stays.
+- Left over the gate: `InternalGenericRealization`, `CohenGenericConsequences`,
+  `K11.CountableCohenPresentations`; moved by at most 0.15 s, so their remaining cost is class 2 (lane
+  B4 diagnosis, set-quotient carrier), not class 1.

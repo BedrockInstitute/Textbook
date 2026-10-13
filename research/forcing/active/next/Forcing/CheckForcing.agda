@@ -27,7 +27,7 @@ import Forcing.CheckRecursion
 import Forcing.CheckProperties
 import Forcing.AtomicEquivalence
 import Forcing.ConditionOrder
-open import Forcing.Extraction 𝒮 using ( DefinableDescription )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription; describe )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -80,7 +80,7 @@ module WithOperations
 
   opaque
     checkWitness : (b x : S) → Σ[ t ∶ S ] ⟨ Check b x t ⟩♯
-    checkWitness b x = describes (unary (checkAt (suc (suc zero)) (suc zero) zero) (x ∷ b ∷ []))
+    checkWitness b x = describe describes (unary (checkAt (suc (suc zero)) (suc zero) zero) (x ∷ b ∷ []))
       (Recursion.unique b x) (Checks.exists b x)
 
     check : S → S → S

@@ -20,7 +20,7 @@ import Forcing.Transitivity
 import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 import Forcing.PairProperties
-open import Forcing.Extraction 𝒮 using ( DefinableDescription )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription; describe )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -156,7 +156,7 @@ module FromTheory
     hasNaturals = h , unique h
       where
       h : Σ[ A ∶ S ] ⟨ NaturalNumbers A ⟩♯
-      h = describes (naturalAt zero) natural-unique (map¬¬ (λ { (I , hI) → on-inductive I hI }) Sets.hasInfinity)
+      h = describe describes (naturalAt zero) natural-unique (map¬¬ (λ { (I , hI) → on-inductive I hI }) Sets.hasInfinity)
 
   ω : S
   ω = fst (fst hasNaturals)

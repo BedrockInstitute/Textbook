@@ -26,7 +26,7 @@ import Forcing.EntryInduction
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
 import Forcing.AxiomSyntax
-open import Forcing.Extraction 𝒮 using ( DefinableDescription )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription; describe )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -174,7 +174,7 @@ module WithOperations
 
   opaque
     result : (K x : S) → Σ[ t ∶ S ] ⟨ Mapped K x t ⟩♯
-    result K x = describes (unary (mappedAt (suc (suc zero)) (suc zero) zero) (x ∷ K ∷ []))
+    result K x = describe describes (unary (mappedAt (suc (suc zero)) (suc zero) zero) (x ∷ K ∷ []))
       (unique K x) (exists K x)
 
   transform : S → S → S

@@ -103,7 +103,7 @@ module Structure (mem : N → N → Ω♯ (ℓ-suc ℓ))
   value-equality x y = Ω♯≡ (effective propR equiv x y) (eq/ x y)
 
   open FOL.Semantics structure (stableTruth _) using ( module At )
-  open Forcing.Extraction structure using ( DefinableDescription )
+  open Forcing.Extraction structure using ( DefinableDescription; describe )
 
   Sat : ∀ {k} → Formula (Fin k) 1 → Vec N k → Q → Ω♯ (ℓ-suc ℓ)
   Sat {k} ψ ν x = At._⊨_ (Fin k) (λ i → [ lookup i ν ]) (x ∷ []) ψ
@@ -140,7 +140,7 @@ module Structure (mem : N → N → Ω♯ (ℓ-suc ℓ))
             (map¬¬ (λ (w : Σ[ y ∶ Q ] ⟨ SatQ ψ (classes ν) y ⟩♯) → w .fst , subst ⟨_⟩♯ (sat-classes ψ ν (w .fst)) (w .snd)) nn)))
 
     definable : DefinableDescription
-    definable φ u nn = x , subst ⟨_⟩♯ (path x) (ι-class-spec ψ η u′ (map¬¬ shift nn))
+    definable .describe φ u nn = x , subst ⟨_⟩♯ (path x) (ι-class-spec ψ η u′ (map¬¬ shift nn))
       where
       open FormulaPresentation (formula φ) renaming ( constants to η ; body to ψ ; decoding to dec )
       path : (y : Q) → SatQ ψ η y ≡ At._⊨_ Q id (y ∷ []) φ

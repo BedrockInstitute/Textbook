@@ -11,7 +11,7 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( con; var; _∈̇_; _∧̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.AxiomSyntax public using ( nonemptyAt; disjointAt; transversalAt; choiceSentence )
-open import Forcing.Extraction 𝒮 using ( DefinableDescription )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription; describe )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_; _≈ˢ_ )
@@ -52,7 +52,7 @@ module WithEquality (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y) (
           subst (λ w → ⟨ y ≈ˢ w ⟩♯) (sym (reflect x z (unique x hx))) (unique y hy) }) (transversal a ha))))
 
       center : Fiber C a
-      center = describes ((var zero ∈̇ con C) ∧̇ (var zero ∈̇ con a))
+      center = describe describes ((var zero ∈̇ con C) ∧̇ (var zero ∈̇ con a))
         (λ x y hx hy → cong fst (same (x , hx) (y , hy)))
         (map¬¬ (λ { (x , member , _) → x , member }) (transversal a ha))
 

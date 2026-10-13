@@ -13,7 +13,7 @@ open import Forcing.OrdinalSyntax 𝒮
 open import Forcing.OrdinalPairSyntax 𝒮 using ( Maximum; Lex; maximumAt )
 open import Forcing.Coding 𝒮 using ( unary )
 
-open import Forcing.Extraction 𝒮 using ( rec≡; DefinableDescription )
+open import Forcing.Extraction 𝒮 using ( rec≡; DefinableDescription; describe )
 open import Forcing.Stable using ( ⊥̃; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -73,7 +73,7 @@ module WithEquality
 
     opaque
       witness : (a b : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ b ∈ˢ A ⟩♯ → Σ[ m ∶ S ] ⟨ Maximum a b m ⟩♯
-      witness a b ha hb = describes (unary (maximumAt (suc zero) (suc (suc zero)) zero) (a ∷ b ∷ []))
+      witness a b ha hb = describe describes (unary (maximumAt (suc zero) (suc (suc zero)) zero) (a ∷ b ∷ []))
         (λ m n → unique a b m n ha hb) (exists a b ha hb)
 
     maximum : (a b : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ b ∈ˢ A ⟩♯ → S

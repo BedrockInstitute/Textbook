@@ -14,7 +14,7 @@ open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo ) renaming ( module Sat to Renaming )
 open import Forcing.AxiomSyntax using ( extensionalitySentence )
-open import Forcing.Extraction 𝒮 using ( DefinableDescription; rec≡ )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription; describe; rec≡ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC; ModelsZF )
 open import Forcing.Coding 𝒮 using ( Entry; instantiate; instantiate-reading; Fits )
 open import Forcing.Names 𝒮 using ( Name; Support; SupportEntry; nameAt )
@@ -232,7 +232,7 @@ module WithOperations
         stage = fst found , subst ⟨_⟩♯ (least-reading (fst found)) (snd found)
           where
           found : Σ[ v ∶ S ] ⟨ (v ∷ []) ⊨ leastFormula ⟩♯
-          found = describes leastFormula
+          found = describe describes leastFormula
             (λ v v′ h h′ → least-unique v v′ (subst ⟨_⟩♯ (least-reading v) h) (subst ⟨_⟩♯ (least-reading v′) h′))
             (map¬¬ (λ (w : Σ[ v ∶ S ] ⟨ LeastStage v ⟩♯) → fst w , subst ⟨_⟩♯ (sym (least-reading (fst w))) (snd w)) least-exists)
 

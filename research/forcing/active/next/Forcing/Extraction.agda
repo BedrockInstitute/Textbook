@@ -31,9 +31,15 @@ null≡ reflect realize x y = stable→null (ℓ-suc ℓ) ((x ≡ y) , isSetS x 
 Describes : (S → Ω♯ (ℓ-suc ℓ)) → S → Ω♯ (ℓ-suc ℓ)
 Describes Q b = ∀̃[ x ∶ S ] ((x ∈ˢ b) ⇒̃ Q x) ∧̃ (Q x ⇒̃ (x ∈ˢ b))
 
-DefinableDescription : Type (ℓ-suc ℓ)
-DefinableDescription = (φ : Formula S 1) → Unique (λ x → Literal._⊨_ (x ∷ []) φ)
+Describing : Type (ℓ-suc ℓ)
+Describing = (φ : Formula S 1) → Unique (λ x → Literal._⊨_ (x ∷ []) φ)
   → ⟨ ¬¬♯ (Σ[ x ∶ S ] ⟨ Literal._⊨_ (x ∷ []) φ ⟩♯) ⟩♯ → Σ[ x ∶ S ] ⟨ Literal._⊨_ (x ∷ []) φ ⟩♯
+
+record DefinableDescription : Type (ℓ-suc ℓ) where
+  constructor describing
+  field describe : Describing
+
+open DefinableDescription public
 
 private
   ρ₀ : Fin 1 → Fin 2
@@ -57,7 +63,7 @@ opaque
   extracts describes = sheaf→extraction S describes
 
   fromSheaf : isSheaf (ℓ-suc ℓ) S → DefinableDescription
-  fromSheaf describes φ = sheaf→extraction S describes (λ x → Literal._⊨_ (x ∷ []) φ)
+  fromSheaf describes .describe φ = sheaf→extraction S describes (λ x → Literal._⊨_ (x ∷ []) φ)
 
   uniquely : DefinableDescription → Extensionality → (Q : S → Ω♯ (ℓ-suc ℓ)) (φ : Formula S 1)
            → ((x : S) → Literal._⊨_ (x ∷ []) φ ≡ Q x) → ⟨ ¬¬♯ (SetOf Q) ⟩♯ → isContr (SetOf Q)
@@ -72,6 +78,6 @@ opaque
     shift : SetOf Q → Σ[ b ∶ S ] ⟨ Literal._⊨_ (b ∷ []) (describesFormula φ) ⟩♯
     shift (b , sp) = b , subst ⟨_⟩♯ (sym (read b)) (λ x → subst ⟨_⟩♯ (sp x) , subst ⟨_⟩♯ (sym (sp x)))
     w : Σ[ b ∶ S ] ⟨ Literal._⊨_ (b ∷ []) (describesFormula φ) ⟩♯
-    w = describes (describesFormula φ) unique (map¬¬ shift nn)
+    w = describe describes (describesFormula φ) unique (map¬¬ shift nn)
     d : ⟨ Describes Q (w .fst) ⟩♯
     d = subst ⟨_⟩♯ (read (w .fst)) (w .snd)
