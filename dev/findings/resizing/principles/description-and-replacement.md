@@ -270,7 +270,7 @@ The decisive internal patterns check [C, ImageShiftOnly]:
 - (G1) the internal least-ordinal principle holds with no assumption: a
   ¬¬-inhabited stable class of ordinals ¬¬-has a least member
   (`LeastInternal.leastOrd⁺`), with the instance for the book's ordinals under
-  `Ω♯r` (module `LeastL`, trichotomy from `L.Ordinal.Linear`). As data the least
+  `Ω♯r` (module `LeastL`, trichotomy from `V.Ordinal.Linear`). As data the least
   member needs `Description` (Description D5).
 - (G2) the internal reflection step follows from `ImageShift`: the set of least
   answering ordinals of the members of a set exists in the `∃⁺` sense

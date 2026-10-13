@@ -1440,7 +1440,7 @@ The principles of the middle column are thus sheaf conditions one level up, for 
 <span class="factorization-label" style="left:8.8608%;top:87.5%">補題</span>
 <!--/-->
 <span class="factorization-label" style="left:75.443%;top:77%">$\scriptstyle\top,\ \bot$</span>
-<span class="factorization-label" style="left:95.1899%;top:78.3333%">$\scriptstyle\varnothing,\ \{\varnothing\}$</span>
+<span class="factorization-label" style="left:89.1139%;top:78%">$\scriptstyle\varnothing,\ \{\varnothing\}$</span>
 <!--en-->
 <span class="factorization-label" style="left:55.6962%;top:97.5%">dashed frame: assumed by the book</span>
 <!--zh-->
@@ -1451,91 +1451,91 @@ The principles of the middle column are thus sheaf conditions one level up, for 
 </div>
 </div>
 <div class="hlevel-link-down">
-<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 464">
-<svg viewBox="0 0 340 464" aria-hidden="true" focusable="false">
+<div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 470">
+<svg viewBox="0 0 340 470" aria-hidden="true" focusable="false">
 <rect class="diagram-space-shape" x="10" y="54" width="152" height="58"/>
 <rect class="diagram-space-shape" x="10" y="152" width="152" height="58"/>
 <rect class="diagram-space-shape" x="10" y="250" width="152" height="58"/>
 <rect class="diagram-space-shape" x="178" y="152" width="152" height="58"/>
 <rect class="diagram-space-shape" x="178" y="250" width="152" height="58"/>
-<rect class="diagram-space-shape" x="178" y="348" width="152" height="58"/>
-<path class="diagram-guide" d="M173 343 H335 V411 H173 V343"/>
-<rect class="diagram-space-shape" x="10" y="348" width="152" height="58"/>
+<rect class="diagram-space-shape" x="178" y="354" width="152" height="58"/>
+<path class="diagram-guide" d="M173 349 H335 V417 H173 V349"/>
+<rect class="diagram-space-shape" x="10" y="354" width="152" height="58"/>
 <path class="diagram-map-line" d="M86 115 L86 149"/>
 <path class="diagram-map-tip" d="M90.2 142.0 L86 149 L81.8 142.0"/>
 <path class="diagram-map-line" d="M86 213 L86 247"/>
 <path class="diagram-map-tip" d="M90.2 240.0 L86 247 L81.8 240.0"/>
-<path class="diagram-map-line" d="M116 345 L116 311"/>
+<path class="diagram-map-line" d="M116 351 L116 311"/>
 <path class="diagram-map-tip" d="M111.8 318.0 L116 311 L120.2 318.0"/>
-<path class="diagram-map-line" d="M214 311 L165 365"/>
-<path class="diagram-map-tip" d="M170.6 363.3 L165 365 L166.1 359.3"/>
-<path class="diagram-map-line" d="M170 387 L165 387"/>
-<path class="diagram-map-tip" d="M170.0 390.0 L165 387 L170.0 384.0"/>
-<path class="diagram-map-line" d="M331 191 Q340 279 304 340"/>
-<path class="diagram-map-tip" d="M309.1 337.2 L304 340 L304.0 334.2"/>
+<path class="diagram-map-line" d="M214 311 L165 371"/>
+<path class="diagram-map-tip" d="M170.5 369.0 L165 371 L165.8 365.2"/>
+<path class="diagram-map-line" d="M170 393 L165 393"/>
+<path class="diagram-map-tip" d="M170.0 396.0 L165 393 L170.0 390.0"/>
+<path class="diagram-map-line" d="M331 191 Q340 282 304 346"/>
+<path class="diagram-map-tip" d="M309.1 343.1 L304 346 L303.8 340.2"/>
 </svg>
 <!--en-->
-<span class="factorization-label" style="left:25.2941%;top:3.4483%">copies one level down</span>
+<span class="factorization-label" style="left:25.2941%;top:3.4043%">copies one level down</span>
 <!--zh-->
-<span class="factorization-label" style="left:25.2941%;top:3.4483%">低一级的副本</span>
+<span class="factorization-label" style="left:25.2941%;top:3.4043%">低一级的副本</span>
 <!--ja-->
-<span class="factorization-label" style="left:25.2941%;top:3.4483%">一つ下の複製</span>
+<span class="factorization-label" style="left:25.2941%;top:3.4043%">一つ下の複製</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:74.7059%;top:3.4483%">sheaves one level up</span>
+<span class="factorization-label" style="left:74.7059%;top:3.4043%">sheaves one level up</span>
 <!--zh-->
-<span class="factorization-label" style="left:74.7059%;top:3.4483%">高一级的层</span>
+<span class="factorization-label" style="left:74.7059%;top:3.4043%">高一级的层</span>
 <!--ja-->
-<span class="factorization-label" style="left:74.7059%;top:3.4483%">一つ上の層</span>
+<span class="factorization-label" style="left:74.7059%;top:3.4043%">一つ上の層</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:50%;top:8.6207%">all propositions</span>
+<span class="factorization-label" style="left:50%;top:8.5106%">all propositions</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:8.6207%">所有命题</span>
+<span class="factorization-label" style="left:50%;top:8.5106%">所有命题</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:8.6207%">すべての命題</span>
+<span class="factorization-label" style="left:50%;top:8.5106%">すべての命題</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:50%;top:29.7414%">null propositions</span>
+<span class="factorization-label" style="left:50%;top:29.3617%">null propositions</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:29.7414%">零化命题</span>
+<span class="factorization-label" style="left:50%;top:29.3617%">零化命题</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:29.7414%">零化命題</span>
+<span class="factorization-label" style="left:50%;top:29.3617%">零化命題</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:50%;top:50.8621%">stable propositions</span>
+<span class="factorization-label" style="left:50%;top:50.2128%">stable propositions</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:50.8621%">稳定命题</span>
+<span class="factorization-label" style="left:50%;top:50.2128%">稳定命题</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:50.8621%">安定な命題</span>
+<span class="factorization-label" style="left:50%;top:50.2128%">安定な命題</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:74.7059%;top:71.9828%">the sets $V_\sharp$</span>
+<span class="factorization-label" style="left:74.7059%;top:71.0638%">the sets $V_\sharp$</span>
 <!--zh-->
-<span class="factorization-label" style="left:74.7059%;top:71.9828%">集合 $V_\sharp$</span>
+<span class="factorization-label" style="left:74.7059%;top:71.0638%">集合 $V_\sharp$</span>
 <!--ja-->
-<span class="factorization-label" style="left:74.7059%;top:71.9828%">集合 $V_\sharp$</span>
+<span class="factorization-label" style="left:74.7059%;top:71.0638%">集合 $V_\sharp$</span>
 <!--/-->
-<span class="factorization-label" style="left:25.2941%;top:17.8879%">$\operatorname{PropResizing}\,\ell$</span>
-<span class="factorization-label" style="left:25.2941%;top:39.0086%">$\operatorname{NullResizing}\,\ell$</span>
-<span class="factorization-label" style="left:25.2941%;top:60.1293%">$\operatorname{StableResizing}\,\ell$</span>
-<span class="factorization-label" style="left:74.7059%;top:39.0086%">$\operatorname{SheafLift}\,\ell$</span>
-<span class="factorization-label" style="left:74.7059%;top:57.8664%">$\operatorname{isSheaf}\,(\ell+1)$</span>
-<span class="factorization-label" style="left:74.7059%;top:62.3922%">$(\Omega_\sharp\,\ell)$</span>
-<span class="factorization-label" style="left:74.7059%;top:79.5259%">$\operatorname{Description}\,\ell$</span>
-<span class="factorization-label" style="left:74.7059%;top:83.5129%">$\scriptstyle =\operatorname{isSheaf}\,(\ell+1)\,V_\sharp$</span>
-<span class="factorization-label" style="left:25.2941%;top:79.5259%">$\operatorname{Separated}$</span>
-<span class="factorization-label" style="left:25.2941%;top:83.5129%">$\scriptstyle S\,a_0,\ \neg\,S\,a_1$</span>
-<span class="factorization-label" style="left:50%;top:39.0086%">$\scriptstyle\Leftrightarrow$</span>
-<span class="factorization-label" style="left:50%;top:60.1293%">$\scriptstyle\Leftrightarrow$</span>
-<span class="factorization-label" style="left:42.3529%;top:69.8276%">$\scriptstyle\top,\ \bot$</span>
-<span class="factorization-label" style="left:50%;top:90.9483%">$\scriptstyle\varnothing,\ \{\varnothing\}$</span>
+<span class="factorization-label" style="left:25.2941%;top:17.6596%">$\operatorname{PropResizing}\,\ell$</span>
+<span class="factorization-label" style="left:25.2941%;top:38.5106%">$\operatorname{NullResizing}\,\ell$</span>
+<span class="factorization-label" style="left:25.2941%;top:59.3617%">$\operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:74.7059%;top:38.5106%">$\operatorname{SheafLift}\,\ell$</span>
+<span class="factorization-label" style="left:74.7059%;top:57.1277%">$\operatorname{isSheaf}\,(\ell+1)$</span>
+<span class="factorization-label" style="left:74.7059%;top:61.5957%">$(\Omega_\sharp\,\ell)$</span>
+<span class="factorization-label" style="left:74.7059%;top:79.7872%">$\operatorname{Description}\,\ell$</span>
+<span class="factorization-label" style="left:74.7059%;top:83.7234%">$\scriptstyle =\operatorname{isSheaf}\,(\ell+1)\,V_\sharp$</span>
+<span class="factorization-label" style="left:25.2941%;top:79.7872%">$\operatorname{Separated}$</span>
+<span class="factorization-label" style="left:25.2941%;top:83.7234%">$\scriptstyle S\,a_0,\ \neg\,S\,a_1$</span>
+<span class="factorization-label" style="left:50%;top:38.5106%">$\scriptstyle\Leftrightarrow$</span>
+<span class="factorization-label" style="left:50%;top:59.3617%">$\scriptstyle\Leftrightarrow$</span>
+<span class="factorization-label" style="left:42.3529%;top:69.5745%">$\scriptstyle\top,\ \bot$</span>
+<span class="factorization-label" style="left:50%;top:91.0638%">$\scriptstyle\varnothing,\ \{\varnothing\}$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:96.1207%">dashed frame: assumed by the book</span>
+<span class="factorization-label" style="left:50%;top:96.1702%">dashed frame: assumed by the book</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:96.1207%">虚线框：本书的假设</span>
+<span class="factorization-label" style="left:50%;top:96.1702%">虚线框：本书的假设</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:96.1207%">破線の枠：本書の仮定</span>
+<span class="factorization-label" style="left:50%;top:96.1702%">破線の枠：本書の仮定</span>
 <!--/-->
 </div>
 </div>

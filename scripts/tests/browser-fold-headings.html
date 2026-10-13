@@ -4,7 +4,9 @@
 <h2 id="test-status">RUNNING fold heading link regression</h2>
 <p>Code links in submodule fold headings, nested one and two levels deep: desktop click opens
 the definition modal; simulated touch first opens a persistent hover whose explicit action opens
-the modal; the heading itself still toggles the fold. The desktop section requires a fine pointer.
+the modal; the heading itself still toggles the fold. A keyword (<code>module</code>,
+<code>where</code>) behaves as in body code: a click never toggles the fold, keyboard activation
+and a touch tap show its syntax help. The desktop section requires a fine pointer.
 Simulated touch is not evidence from an iPhone.</p>
 <pre id="report"></pre><iframe title="Reader" id="reader"></iframe>
 <script>
@@ -36,6 +38,63 @@ function headingLinks(d){
   if(!out[folds.length]&&folds.every(f=>f.open))out[folds.length]=a;
  }
  return out;
+}
+/* The keywords of one fully open heading per nesting depth. */
+function headingKeywords(d){
+ const out={};
+ for(const k of d.querySelectorAll('summary.submodule-fold-heading pre.Agda a.Keyword[data-hover-help]:not([href])')){
+  const folds=foldsOf(d,k);
+  if(folds.every(f=>f.open))(out[folds.length]||=[]).push(k);
+ }
+ return out;
+}
+const foldState=details=>{const content=details.querySelector(':scope > .submodule-fold-content');
+ return {open:details.open,expanded:details.dataset.foldExpanded,height:content.style.height,
+  closing:details.classList.contains('submodule-closing')}};
+const helpPopups=w=>popups(w).filter(p=>p.matches('.name-hover-popup'));
+/* A keyword click must neither toggle the fold natively nor start the animation. */
+async function keywordLeavesFold(w,keyword,label,activate){
+ const details=keyword.closest('details.submodule-fold'),before=foldState(details);
+ check(before.open&&before.expanded==='true',label+' starts open',before);
+ activate();
+ check(JSON.stringify(foldState(details))===JSON.stringify(before),label+' leaves the fold untouched at once',foldState(details));
+ await pause(450);
+ check(JSON.stringify(foldState(details))===JSON.stringify(before),label+' leaves the fold open after the animation time',foldState(details));
+}
+async function desktopKeywords(w,path){
+ const d=w.document,keywords=headingKeywords(d);
+ check(keywords[1]&&keywords[2],path+' has heading keywords at depths 1 and 2',Object.keys(keywords));
+ /* Body code is the reference: a desktop click on a keyword shows nothing by itself. */
+ const body=[...d.querySelectorAll('article pre.Agda a.Keyword[data-hover-help]:not([href])')].find(k=>!k.closest('summary'));
+ body.scrollIntoView({block:'center'});const bodyBefore=helpPopups(w).length;body.click();await pause(200);
+ const bodyAfter=helpPopups(w).length;
+ for(const depth of [1,2])for(const keyword of keywords[depth]){
+  const label=path+' depth '+depth+' keyword '+keyword.textContent;
+  keyword.scrollIntoView({block:'center'});
+  const shown=helpPopups(w).length;
+  await keywordLeavesFold(w,keyword,label+' click',()=>keyword.click());
+  check(helpPopups(w).length-shown===bodyAfter-bodyBefore,label+' click shows what a body keyword click shows',
+   {heading:helpPopups(w).length-shown,body:bodyAfter-bodyBefore});
+  keyword.focus();
+  await keywordLeavesFold(w,keyword,label+' Enter',()=>keyword.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true})));
+  const help=await until(()=>helpPopups(w).find(p=>p.textContent.trim()),label+' keyboard syntax help');
+  check(help,label+' keyboard activation shows its syntax help');
+  d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  keyword.blur();await pause(300);
+ }
+}
+async function touchKeywords(w,path){
+ const d=w.document,keywords=headingKeywords(d);
+ check(keywords[1]&&keywords[2],path+' touch page has heading keywords at depths 1 and 2',Object.keys(keywords));
+ for(const depth of [1,2]){
+  const keyword=keywords[depth][0],label=path+' touch depth '+depth+' keyword '+keyword.textContent;
+  keyword.scrollIntoView({block:'center'});
+  await keywordLeavesFold(w,keyword,label+' tap',()=>tapCode(w,keyword));
+  check(helpPopups(w).some(p=>p.textContent.trim()),label+' tap shows its syntax help');
+  const outside=[...d.querySelectorAll('article p')].find(p=>visible(w,p)&&!p.closest('.type-inspector, .name-hover-popup'));
+  tap(w,outside);await pause(300);
+  check(!popups(w).length,label+' outside touch dismisses the keyword help');
+ }
 }
 const tap=(w,node)=>{node.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true,pointerType:'touch'}));node.click()};
 /* A code tap is the whole touch sequence: an expression leaf commits its hover on touchend. */
@@ -74,6 +133,7 @@ async function desktop(path){
   await closeModal(w,label);
   await toggleFold(w,link,label);
  }
+ await desktopKeywords(w,path);
 }
 async function touch(path){
  const w=await load(path,true,390,844),d=w.document;
@@ -101,6 +161,7 @@ async function touch(path){
   check(!popups(w).length,label+' outside touch dismisses the heading hover');
   await toggleFold(w,link,label);
  }
+ await touchKeywords(w,path);
  check(w.__mobileProbe.errors.length===0,path+' touch interactions have no unhandled errors',w.__mobileProbe.errors);
 }
 (async()=>{

@@ -4,7 +4,7 @@
 --   (G1) the internal least-ordinal principle on V♯ in the stable reading holds with no
 --        assumption: a ¬¬-inhabited stable class of ordinals ¬¬-has a least member
 --        (∃⁺, not data) (`LeastInternal.leastOrd⁺`).  Instance for the book's ordinals,
---        with trichotomy from L.Ordinal.Linear, under Ω♯r (module `LeastL`).
+--        with trichotomy from V.Ordinal.Linear, under Ω♯r (module `LeastL`).
 --   (G2) an internal reflection step from ImageShift: for a set a and a stable relation
 --        "σ answers x" with ¬¬-existing answering ordinals, the set of least answering
 --        ordinals of the members of a exists in the ∃⁺ sense (`Reflect.collectLeast`).
@@ -58,7 +58,7 @@ module LeastInternal (Ord : V♯ → Ω⁺)
             → ⟨ ∃⁺ φ ⟩♯ → ⟨ ∃⁺ (IsLeast φ) ⟩♯
   leastOrd⁺ φ ord nn k = nn (rec₁ isProp⊥ λ v → none φ (λ l → k ∣ l ∣₁) (v .fst) (v .snd))
 
--- the instance for the book's ordinals: trichotomy from L.Ordinal.Linear, read in ¬¬
+-- the instance for the book's ordinals: trichotomy from V.Ordinal.Linear, read in ¬¬
 module LeastL (Ω♯r : Ω♯Resizing ℓ) where
   open Constructible Ω♯r using ( Ord )
   open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
