@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CCCPossibleCover {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -25,6 +25,7 @@ import Forcing.OrdinaryOperations
 import Forcing.CoverBounds
 import Forcing.CCCFibers
 import Forcing.ConditionOrder
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -33,7 +34,7 @@ open At S id using ( _⊨_ )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasSeparation )
   private module Covers = Forcing.CoverBounds.FromTheory 𝒮 reflect realize models describes choice using ( actual-cover-bound; cartesian; cartesian-reading )
@@ -90,7 +91,7 @@ module FromTheory
                 (possible-member y x hy hx possible ,
                   subst ⟨_⟩♯ (sym (possible-reading B R z b f p x y)) possible) }))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

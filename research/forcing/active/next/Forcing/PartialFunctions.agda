@@ -8,7 +8,7 @@ module Forcing.PartialFunctions {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; _⇒̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_; ℩; ℩-spec )
@@ -26,6 +26,7 @@ import Forcing.GraphOperations
 import Forcing.Products
 import Forcing.PairProperties
 import Forcing.FiniteUnions
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 
@@ -84,7 +85,7 @@ finiteFunction-formula-reading ω X Y F = unary-reading
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
   private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
@@ -245,7 +246,7 @@ module FromTheory
       member : ⟨ graph ∈ˢ carrier ⟩♯
       member = subst ⟨_⟩♯ (sym (carrier-reading graph)) finite-function
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

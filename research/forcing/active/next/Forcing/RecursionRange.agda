@@ -8,7 +8,7 @@ module Forcing.RecursionRange {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec )
@@ -17,6 +17,7 @@ open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading )
 open import Forcing.RecursionSyntax 𝒮 using ( Result; module WithRelation )
 import Forcing.OrdinaryOperations
 import Forcing.GraphOperations
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -56,7 +57,7 @@ module WithPredecessors (ρ : Formula S 2) where
   module FromTheory
     (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
     (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-    (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+    (models : ModelsZF) (describes : DefinableDescription) where
 
     private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasPair; hasSeparation; hasUnion )
     private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range )

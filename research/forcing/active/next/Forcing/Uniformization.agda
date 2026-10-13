@@ -8,7 +8,7 @@ module Forcing.Uniformization {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -22,6 +22,7 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryChoice
 import Forcing.SetFunctions
 import Forcing.BinaryRelations
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -54,7 +55,7 @@ chosen-reading B R C x y = binary-reading chosenSchema (B ∷ R ∷ C ∷ []) x 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
   private module Choice = Forcing.OrdinaryChoice.FromTheory 𝒮 reflect realize models describes choice using ( hasSelectors )
@@ -137,7 +138,7 @@ module FromTheory
     where
     module Relation = Relations.FromFormula A B φ using ( entry-reading; relation )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

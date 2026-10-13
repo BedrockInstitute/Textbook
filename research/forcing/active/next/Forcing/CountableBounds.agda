@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CountableBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -20,6 +20,7 @@ import Forcing.OmegaProducts
 import Forcing.UnionBounds
 import Forcing.CoverBounds
 import Forcing.SetFunctions
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -28,7 +29,7 @@ open At S id using ( _⊨_ )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Products = Forcing.OmegaProducts.FromTheory 𝒮 reflect realize models describes using ( cartesian; cartesian-reading; module OnNaturals )
   private module Unions = Forcing.UnionBounds.FromTheory 𝒮 reflect realize models describes choice using ( compressed-union-bound; union; union-reading )
@@ -67,7 +68,7 @@ module FromTheory
           (λ { (G , second) → Functions.compose X (cartesian ω ω) ω F G first second }) omega-square-bound })
         (Covers.coverWithConstants ι φ J X ω ω indexed small covered)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

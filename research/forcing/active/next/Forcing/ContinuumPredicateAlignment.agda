@@ -7,7 +7,6 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.ContinuumPredicateAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf )
 open import FOL.Syntax using ( ¬̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -19,6 +18,7 @@ import Forcing.CardinalPredicateAlignment
 import Forcing.OrdinalPredicateAlignment
 import Compatibility.CardinalSyntax
 import Compatibility.ContinuumSyntax
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -32,7 +32,7 @@ NotCHSentence = [] ⊨ Old.¬CHsent
 GCHωSentence = [] ⊨ Old.GCHωsent
 NotGCHωSentence = [] ⊨ ¬̇ Old.GCHωsent
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Comparisons = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model describes using ( cardinal-agreement; omega-agreement )
   private module Ordinals = Forcing.OrdinalPredicateAlignment.FromZFC 𝒮 model describes using ( successor-cardinal-agreement )

@@ -1086,6 +1086,75 @@ Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner
     eliminators (`recΩ`, `map♯`, `rec♯`, `∣_∣♯`) stay only on strong data from `src` into strong `src`
     inputs. Binding for the K14 consumers in R5.
 
+83. Description hypotheses after the extension design (owner decisions 2, 3, 4, 7, 8 of
+    `dev/forcing-route2-extension-2026-10.md`; refines 69, 70, 79; binding for phase 4).
+    - Weak form. A module whose description hypothesis is only passed on, or consumed at formula
+      level, binds `(describes : DefinableDescription)` (`open import Forcing.Extraction 𝒮 using
+      ( DefinableDescription )`); a hypothesis on another structure `𝒯` keeps its name and takes
+      `Forcing.Extraction.DefinableDescription 𝒯` (`target-sheaf`, `sheafT`, and the quantified
+      `isSheaf (ℓ-suc ℓ) (ZFStructure.S 𝒯) →` of consequence types such as
+      `Forcing.UltrafilterConsequence` and the Boolean rule modules). Argument sites are unchanged.
+      A unique definable set is extracted by `describes φ unique exists` with `φ : Formula S 1`
+      (a `…At` formula through `Forcing.Coding.unary` reads definitionally, as in
+      `OrdinalMaximum.witness`, `CheckForcing.checkWitness`, `NameMapConstruction.result`);
+      `Extraction.uniquely describes ext Q φ reading` for a `SetOf`. Separatedness of a carrier
+      with stable atoms needs no hypothesis: `reflect` after `rec¬¬` into the atom
+      (`Choice.WithEquality.same`).
+    - Full form. Only a module that extracts a host predicate, decides into the carrier
+      (`caseSheaf`, `isSheafΣnull`, `sepSheaf` on the carrier) or passes the hypothesis to such a
+      module binds `(describesHost : isSheaf (ℓ-suc ℓ) S)` and passes `fromSheaf describesHost`
+      where a weak-form module is applied. Below the core: `K11.CountablePoset`,
+      `K11.GenericBridge`, and `K11.LCountableTransitive`, which defines `describesHost` and
+      exports `describes = fromSheaf describesHost`. Above the core:
+      `InternalGenericRealization` (`fiber`); `K11.LGeneric` passes `Ground.describesHost` to
+      `K11.GenericBridge` and keeps `Ground.describes` elsewhere. `GroundEmbedding` takes the weak
+      form (`CheckForcing` is weak).
+    - L instances pass `definableL ds` (`K10.LDescribes`) where a weak-form module is applied and
+      `describesL ds` only where the full form is consumed (`K11.LSkolemHull`,
+      `K11.LCountableTransitive`). In `K14.{LCohenCertificate, LCohenGround, LCohenModel}` the ordinary
+      library and `Cohen` take `definableL ds` (also where `isSheafL` is still written);
+      `CohenCompletion` and `CompletionCertificate` (not yet ported) take it unless they keep the
+      full form under this rule.
+    - Gate (phase 4): `route2-forcing/laneB3/reach2.py` on the tree finds no
+      `isSheaf (ℓ-suc ℓ)` binder in a module reached from an extension site.
+84. Extension carrier (extension design decisions 1, 5, 6; supersedes 75 and the carrier part of 78;
+    lane A3). `Forcing.QuotientCarrier N R equiv` (new) is the set quotient
+    `N / (λ x y → ⟨ R x y ⟩♯)` of `Cubical.HITs.SetQuotients` for a stable equivalence relation:
+    `Q`, `stable≡Q`, `representative` (unfolded `¬¬` form, 77), `classes`, `Rel`, `rel-lookup`,
+    `elimPropVec`, `Rec.recVec`; `Structure mem left right` gives `membership` (`rec2` into `Ω♯`),
+    identity as the path type (nullness from `stable≡Q`), `structure`, `value-membership` (`refl`),
+    `value-equality`, `Sat ψ ν x` (constants `λ i → [ lookup i ν ]`) and
+    `WithIota ι-name ι-resp ι-spec .definable : DefinableDescription structure` (Probe A).
+    `Forcing.GenericQuotient.WithOperations.AtFilter` is the facade: the names of 78 unchanged
+    (`ValidName`, `Carrier`, `value`, `membership`, `structure`, `value-equality`, `value-membership`,
+    `representative`, `point`, `congruence`, `𝒻`, `isSetValidName`, `NameEquality`, `NameMembership`)
+    plus `stable-identity : Stable≡ Carrier`, `Sat`, `Rel`, `rel-lookup`, `module WithIota`.
+    Separatedness of the carrier is `stable-identity` (`GenericExtensionality.extensional`). `Truth`
+    builds `classes` through `Doctrine.Quotient.AtFilter.WithCarrier`. Decision-6 grep gate: `[_]`,
+    `eq/`, `recVec`, `ι-name` and the `SetQuotients` import occur only in `QuotientCarrier`,
+    `GenericQuotient` and `IotaName`. `Forcing.SheafQuotient` and `Forcing.ClassicalSheaf` are deleted;
+    `ExtensionModel` and `UltrafilterConsequence` (phase 4) still import `isSheaf/♯` from the former
+    and take `IotaName`'s `definable` instead.
+85. The ι-name (extension design section 3 (b), owner decision 5; lane A3).
+    `Forcing.IotaName.FromZFC model describes .AtGeneric B R z order U generic`, with the ground's weak
+    form `describes : DefinableDescription`, exports `ι-name`, `ι-resp`, `ι-spec` in the shape of
+    `WithIota` and `definable : Forcing.Extraction.DefinableDescription structure`; also `Sol`, `Θ`,
+    `θ`, `θ-reading` and `module Iota ψ ν` (`E`, `membership-E`). For `ψ : Formula (Fin k) 1` and
+    names `ν`: `Dom = { r ∈ B | ∃ y. Name B y ∧ r ⊩ ψ(y) }`; the bound is the least stage `V_m`
+    (`Geology.ClosurePoint.VStage`, `m` an ordinal) that holds, for each `r ∈ Dom`, a name `y` with
+    `r ⊩ ψ(y)`: unique by `trichotomy` and `vstage-unique`, existing by collection over `Dom`,
+    `rank-stage` and foundation on `{ β ∈ m₀ + 1 | Good β }`, extracted by `describes` and sealed at
+    birth (opaque `stage`, S-1). `W` is the set of names in that stage, and
+    `E = comprehend W B (p ⊩ θ(a))` with `θ(z) = ∃x. (ψ x ∧ ∀y. ψ y → y = x) ∧ z ∈ x`.
+    `membership-E : w ∈ [E] ≡ Θ w` uses `value-entry-reading` and `canonical-truth`; `ι-spec` and
+    `ι-resp` follow by `extensional` (Probe B). `forceAt` is opaque: transparent, the conversion
+    between a module copy of `comprehend` and the original unfolded the forcing code of `θ` (`entry-E`
+    6.1 s; sealed, under 10 ms). Scope: generic filters only. At a `Meets` point that is not generic
+    (`UltrafilterPoint.AtUltrafilter`, a Boolean ultrapower) the entry reading of names is false in
+    general (a mixed name over a maximal antichain missed by the ultrafilter), so this construction
+    gives no `ι-spec` for `ExtensionModel.AtMeets`/`AtPoint`, `OrdinaryQuotient.AtUltrafilter`,
+    `CohenOrdinaryNotCH.AtUltrafilter` or `K14.LCohenModel`; see the lane A3 open items.
+
 Open item (coordinator or owner decision; not settled by the design): the `src` syntax lemmas
 `FOL.Manipulation.Renaming.Sat` (`⊨-rename`), `FOL.Manipulation.Relabelling` (`⊨-map`, `embed-⊨`),
 `FOL.Manipulation.ParameterAbstraction` (`⊨-abs`), `FOL.Manipulation.Relativization.Correct` and
@@ -1538,3 +1607,221 @@ Open items:
 - The open item above on the `src` syntax lemmas is settled by `src` G1 (`af9f7490`): the uses in
   this list (five modules) pass `(stableTruth _)`.
 - Stopping point: the list is done. Nothing pending in lane B2 except what the gate table marks.
+
+## Route-2 lane A3 log
+
+Phase 3 (2026-10-13): the extension carrier (R2) and the ι-name (R2b), extension design
+`dev/forcing-route2-extension-2026-10.md`. Times: `gate.py -n 2` (own interface removed, imports warm,
+minimum of two runs).
+
+| Module | Base s | New s | Ratio | Lines (nonblank) | Change |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `Extraction` | 0.027 | 0.107 | 3.96 | 63 | `DefinableDescription`, `describesFormula`, `describes-reading`; opaque `fromSheaf`; `uniquely` formula-level (within baseline + 0.3 s) |
+| `QuotientCarrier` (new) | 0.141 | 0.291 | 2.06 | 121 | Probe A's content (84); budgeted against the retired `SheafQuotient` (within + 0.3 s) |
+| `GenericQuotient` | 0.290 | 0.291 | 1.00 | 90 | facade over `QuotientCarrier` (84) |
+| `GenericExtensionality` | 0.541 | 0.513 | 0.95 | 123 | `extensional` by `stable-identity` instead of `rec♯`/`sep`/`squash` |
+| `Truth` | 1.775 | 1.826 | 1.03 | 231 | `classes` through `WithCarrier` (78) |
+| `IotaName` (new) | - | 2.087 | - | 264 (322 lines) | ι-name (85); gate: under 6 s and 450 lines |
+| `SheafQuotient`, `ClassicalSheaf` | 0.141, 0.018 | - | - | - | deleted with their interfaces |
+
+Slice of the four modules with a baseline: 2.737 s against 2.633 s (1.04x). Every module checks
+with `check.py` (one process, `--safe`, exit 0); none mentions a postulate, hole, pragma, `trustMe`,
+`rec♯`, `Ω♯⁺`, `sheafTruth`, `NullResizing`, `SheafQuotient` or `ClassicalSheaf` (grep).
+
+- Diagnosis (Q-1): the first `IotaName` measured 8.08 s, of which `entry-E` 6.1 s; split into typed
+  steps, the cost sat in the conversion of `Construction.entry-reading`'s type, whose module-copy
+  `comprehend` differs syntactically from the original and forced Agda to unfold
+  `instantiate … (forceCode (θ ψ))`. Sealing `forceAt` at birth (S-1) took the module to 2.09 s.
+- Open items:
+  - Meets points (85): the extension at an ultrafilter point (`OrdinaryQuotient.AtUltrafilter`,
+    `CohenOrdinaryNotCH.AtUltrafilter`, hence `K14.LCohenModel` and the milestones `ordinary-truth`,
+    `l-final-model`) has no `DefinableDescription` from this construction. Options: a forcing-level
+    proof of `1 ⊩ ∀w (w ∈ E ↔ θ(w))` (then `membership-E` follows from the truth lemma at any
+    `Meets` point); or a generic in those routes. Coordinator or owner decision.
+  - `IotaName` imports `Geology.ClosurePoint` for `VStage`, `vstageAt`, `vstage-reading`,
+    `rank-stage`, `vstage-unique`; moving them into `Forcing.GroundHierarchy` (lane B's file) is an
+    R6 item.
+  - Phase 4: `ExtensionModel` and `UltrafilterConsequence` import the deleted `Forcing.SheafQuotient`
+    (`isSheaf/♯`); `ExtensionModel.AtGeneric` takes `IotaName…AtGeneric.definable`.
+- Stopping point: items 1 to 5 of the phase-3 brief are done.
+
+- `Forcing.Extraction` (for lane B): `DefinableDescription = (φ : Formula S 1) → Unique (λ x → (x ∷ []) ⊨ φ)
+  → ⟨ ¬¬♯ (Σ[ x ∶ S ] ⟨ (x ∷ []) ⊨ φ ⟩♯) ⟩♯ → Σ[ x ∶ S ] ⟨ (x ∷ []) ⊨ φ ⟩♯` with `_⊨_` of `At S id`;
+  `fromSheaf : isSheaf (ℓ-suc ℓ) S → DefinableDescription`; `uniquely describes ext Q φ reading nn`
+  with `reading : (x : S) → (x ∷ []) ⊨ φ ≡ Q x` (the old `uniquely describes ext Q nn` plus `φ` and
+  `reading`); `extracts` unchanged (full form).
+- announced: Forcing.Extraction
+
+## Route-2 lane B3 log
+
+Phase 3 (2026-10-13): the weak description hypothesis on the ported library (extension design,
+owner decisions 2, 3, 4, 7, 8), started after `announced: Forcing.Extraction`. 115 modules changed.
+All 232 ported modules check through one entry module importing them (one process, `--safe`,
+timeout 900, exit 0); the changed modules also with `check.py`. No changed module mentions a
+postulate, hole, pragma, `trustMe`, `NullResizing`, `Base.ResizedLEM`, `Base.InternalLEM`,
+`sheafTruth`, `SheafQuotient` or `ClassicalSheaf` (grep); `extract`/`extracts` are gone from them.
+
+Changes by kind (modules):
+
+- Binder `(describes : isSheaf (ℓ-suc ℓ) S)` to `(describes : DefinableDescription)` with
+  `open import Forcing.Extraction 𝒮 using ( DefinableDescription )`, `isSheaf` dropped from the
+  imports where unused (codemod `route2-forcing/laneB3/codemod.py`): 107 modules, 168 binders.
+  Argument sites unchanged.
+- Binders on another structure, by hand: `Forcing.GroundNaturals` (`describes`, and `target-sheaf :
+  TargetExtraction.DefinableDescription` on `𝒩`, two telescopes), `Forcing.GroundOrdinals`
+  (`target-sheaf : Forcing.Extraction.DefinableDescription 𝒩`), `Forcing.OrdinarySemanticInvariants`
+  (`describes` on `𝒜`, `target-sheaf` on `ℬ`): 3 modules, 7 binders.
+- Formula-level primitive sites: `OrdinaryOperations.FromTheory` (six `uniquely` calls with
+  `⊥̇`, the pair, union and power formulas, read by `refl`; separation through `mapFo ι φ` and
+  `⊨-map`; replacement through `renameFo swap (mapFo ι φ)`, `Sat.⊨-rename` and `⊨-map`);
+  `OrdinaryNaturals.hasNaturals` (`describes (naturalAt zero)`); `OrdinalMaximum.witness`
+  (`unary (maximumAt …)`); `Choice.WithEquality` (`center` by `describes` on
+  `(var zero ∈̇ con C) ∧̇ (var zero ∈̇ con a)`; `same` by `reflect` after `rec¬¬` into the atom
+  `y ≈ˢ x`, no `sepSheaf`, no new parameter): 4 modules.
+- Optional decision 7, done: `CheckForcing.checkWitness` (`unary (checkAt …)`) and
+  `NameMapConstruction.result` (`unary (mappedAt …)`), one line each, read definitionally.
+- Full form kept as `describesHost` (renamed): `K11.CountablePoset`, `K11.GenericBridge` (passes
+  it to `CountablePoset` only), `K11.LCountableTransitive` (defines `describesHost`, exports
+  `describes = fromSheaf describesHost` for its weak consumers): 3 modules.
+- `K10.LDescribes.definableL ds = fromSheaf (describesL ds)`; `K15.LContinuum` passes
+  `definableL ds` (2 sites): 2 modules.
+
+Reach (`route2-forcing/laneB3/reach2.py`, precise: an extension site's own hypothesis, then each
+reached module's own `describes`/`target-sheaf`): 39 site modules, 142 modules reached, 0 ported
+modules reached that bind `isSheaf (ℓ-suc ℓ)`. The design's `extreach.py`, adapted
+(`laneB3/reach.py`, follows every hypothesis line of a site module, including the ground's):
+2 ported binders reached, `K11.CountablePoset` and `K11.GenericBridge`, both ground-side
+(`describesHost`), through `K11.LGeneric`'s `Ground.describes` line.
+
+Gate (`gate.py -n 2`):
+
+| Module | Base s | New s | Ratio | Change |
+| --- | ---: | ---: | ---: | --- |
+| `Choice` | 0.057 | 0.057 | 1.00 | `center` by `describes`; `same` by `reflect` after `rec¬¬` |
+| `K11.CountablePoset` | 0.333 | 0.237 | 0.71 | full form renamed `describesHost` |
+| `OrdinalMaximum` | 0.179 | 0.182 | 1.02 | `witness` by `unary (maximumAt …)` |
+| `K11.GenericBridge` | 0.300 | 0.241 | 0.80 | full form renamed `describesHost` |
+| `OrdinaryOperations` | 0.281 | 0.312 | 1.11 | six `uniquely` sites formula-level |
+| `BoundedInduction` | 0.079 | 0.081 | 1.03 | binder |
+| `OrdinaryNaturals` | 0.333 | 0.353 | 1.06 | `hasNaturals` by `describes (naturalAt zero)` |
+| `SetFunctions` | 0.360 | 0.357 | 0.99 | binder |
+| `ProductBounds` | 0.419 | 0.418 | 1.00 | binder |
+| `DefinableRecursion` | 0.654 | 0.658 | 1.01 | binder |
+| `OrdinaryOrdinals` | 0.437 | 0.421 | 0.96 | binder |
+| `BoundedRecursion` | 0.025 | 0.024 | 0.96 | binder |
+| `OrdinalRanks` | 0.467 | 0.443 | 0.95 | binder |
+| `TransitiveHull` | 0.350 | 0.352 | 1.01 | binder |
+| `K11.LCountableTransitive` | 0.237 | 0.223 | 0.94 | `describesHost`; exports `describes = fromSheaf describesHost` |
+| `Geology.PairProperties` | 0.181 | 0.168 | 0.93 | binder |
+| `GroundOrdinals` | 0.186 | 0.186 | 1.00 | `target-sheaf` on `𝒩` |
+| `InternalBooleanFilter` | 0.240 | 0.244 | 1.02 | binder |
+| `MinimalSelection` | 0.568 | 0.573 | 1.01 | binder |
+| `RegularOpen` | 0.754 | 0.760 | 1.01 | binder |
+| `WellOrderInduction` | 0.094 | 0.094 | 1.00 | binder |
+| `BoundedFunctionSyntax` | 0.206 | 0.188 | 0.91 | binder |
+| `CanonicalPairOrder` | 1.053 | 1.124 | 1.07 | binder |
+| `Cantor` | 0.179 | 0.178 | 0.99 | binder |
+| `CardinalPredicateAlignment` | 0.277 | 0.267 | 0.96 | binder |
+| `GroundNaturals` | 0.287 | 0.279 | 0.97 | binders on `𝒮` and `𝒩` (4) |
+| `InternalBooleanChains` | 0.332 | 0.316 | 0.95 | binder |
+| `InternalBooleanExtension` | 0.426 | 0.436 | 1.02 | binder |
+| `OrderPullback` | 0.309 | 0.330 | 1.07 | binder |
+| `SubsetOrder` | 0.073 | 0.065 | 0.89 | binder |
+| `Geology.Uniqueness` | 0.124 | 0.109 | 0.88 | binder |
+| `InternalBooleanDecision` | 0.457 | 0.447 | 0.98 | binder |
+| `Mixing` | 0.472 | 0.480 | 1.02 | binder |
+| `Fibers` | 0.237 | 0.234 | 0.99 | binder |
+| `FiniteDeletion` | 0.463 | 0.453 | 0.98 | binder |
+| `OrdinalInjection` | 0.478 | 0.483 | 1.01 | binder |
+| `OrdinaryChoice` | 0.552 | 0.584 | 1.06 | binder |
+| `RecursionRange` | 0.184 | 0.185 | 1.01 | binder |
+| `Geology.Operations` | 0.471 | 0.399 | 0.85 | binder |
+| `EnumerationStep` | 0.313 | 0.305 | 0.97 | binder |
+| `InternalBooleanRecursion` | 0.467 | 0.481 | 1.03 | binder |
+| `OmegaCardinal` | 0.379 | 0.356 | 0.94 | binder |
+| `OrdinalSubsetCases` | 0.020 | 0.018 | 0.90 | binder |
+| `OrdinaryFinite` | 0.272 | 0.262 | 0.96 | binder |
+| `RelationFibers` | 0.185 | 0.187 | 1.01 | binder |
+| `Uniformization` | 0.248 | 0.241 | 0.97 | binder |
+| `WellOrderRecursion` | 0.073 | 0.064 | 0.88 | binder |
+| `Geology.Lexicographic` | 0.699 | 0.598 | 0.86 | binder |
+| `CCCFibers` | 0.752 | 0.680 | 0.90 | binder |
+| `ChainConditionTransfer` | 0.220 | 0.246 | 1.12 | binder |
+| `FiniteAvoidance` | 0.090 | 0.084 | 0.93 | binder |
+| `FiniteInduction` | 0.184 | 0.180 | 0.98 | binder |
+| `GreedyIndependent` | 0.496 | 0.489 | 0.99 | binder |
+| `SurjectionBounds` | 0.104 | 0.101 | 0.97 | binder |
+| `UnionBounds` | 0.595 | 0.593 | 1.00 | binder |
+| `WellOrderCollapse` | 0.529 | 0.518 | 0.98 | binder |
+| `Geology.Codes` | 0.983 | 0.805 | 0.82 | binder |
+| `Geology.SimultaneousCover` | 2.289 | 2.013 | 0.88 | binder |
+| `CoverBounds` | 0.212 | 0.211 | 1.00 | binder |
+| `FiniteInitialOrder` | 0.218 | 0.203 | 0.93 | binder |
+| `FinitePredicateAlignment` | 0.174 | 0.143 | 0.82 | binder |
+| `FiniteUnions` | 0.477 | 0.470 | 0.99 | binder |
+| `InitialOrderBounds` | 0.217 | 0.204 | 0.94 | binder |
+| `OrderTypeFunctions` | 0.212 | 0.212 | 1.00 | binder |
+| `OrdinaryInduction` | 0.031 | 0.031 | 1.00 | binder |
+| `Geology.CodeUniqueness` | 0.664 | 0.554 | 0.83 | binder |
+| `CCCPossibleCover` | 0.175 | 0.164 | 0.94 | binder |
+| `CheckForcing` | 0.560 | 0.657 | 1.17 | decision 7: `unary (checkAt …)` |
+| `FiniteProducts` | 0.496 | 0.519 | 1.05 | binder |
+| `InternalNameValues` | 0.274 | 0.235 | 0.86 | binder |
+| `NameMapConstruction` | 0.663 | 0.737 | 1.11 | decision 7: `unary (mappedAt …)` |
+| `NameMapProperties` | 0.118 | 0.096 | 0.81 | binder |
+| `OrdinalPredicateAlignment` | 0.169 | 0.141 | 0.83 | binder |
+| `OrdinaryHartogs` | 0.536 | 0.533 | 0.99 | binder |
+| `OrdinaryProfileAlignment` | 0.071 | 0.060 | 0.85 | binder |
+| `PartialFunctions` | 0.668 | 0.635 | 0.95 | binder |
+| `Geology.SmallSets` | 3.516 | 3.226 | 0.92 | binder |
+| `CCCDenseBound` | 0.073 | 0.071 | 0.97 | binder |
+| `CheckMembership` | 0.249 | 0.248 | 1.00 | binder |
+| `FiniteFunctionOrder` | 0.271 | 0.271 | 1.00 | binder |
+| `OmegaProducts` | 0.112 | 0.100 | 0.89 | binder |
+| `OrdinalCriteria` | 0.105 | 0.094 | 0.90 | binder |
+| `OrdinalEnumeration` | 0.247 | 0.252 | 1.02 | binder |
+| `OrdinarySemanticInvariants` | 0.349 | 0.318 | 0.91 | binders on `𝒜` and `ℬ` |
+| `PartialMapAlignment` | 0.164 | 0.139 | 0.85 | binder |
+| `Geology.BoundedSets` | 0.124 | 0.098 | 0.79 | binder |
+| `CheckSuccessors` | 0.206 | 0.204 | 0.99 | binder |
+| `Cohen` | 0.150 | 0.143 | 0.95 | binder |
+| `CountableBounds` | 0.081 | 0.076 | 0.94 | binder |
+| `FiniteMapPresentation` | 0.382 | 0.349 | 0.91 | binder |
+| `NaturalCriteria` | 0.145 | 0.138 | 0.95 | binder |
+| `OrdinaryWellOrder` | 0.229 | 0.210 | 0.92 | binder |
+| `CohenCoordinates` | 0.558 | 0.602 | 1.08 | binder |
+| `CountableInsert` | 0.140 | 0.134 | 0.96 | binder |
+| `InternalBooleanUltrafilter` | 0.717 | 0.706 | 0.98 | binder |
+| `MaximalAntichains` | 0.279 | 0.276 | 0.99 | binder |
+| `OrdinaryCardinals` | 0.205 | 0.198 | 0.97 | binder |
+| `PartialFunctionCCC` | 1.205 | 1.141 | 0.95 | binder |
+| `CCCEquivalence` | 0.339 | 0.330 | 0.97 | binder |
+| `CohenCCC` | 0.055 | 0.054 | 0.98 | binder |
+| `Continuum` | 0.470 | 0.466 | 0.99 | binder |
+| `FirstHartogsProducts` | 0.115 | 0.113 | 0.98 | binder |
+| `InternalBooleanSupplier` | 0.082 | 0.082 | 1.00 | binder |
+| `Geology.GroundCoding` | 1.572 | 1.395 | 0.89 | binder |
+| `Geology.Hessenberg` | 1.251 | 1.048 | 0.84 | binder |
+| `BooleanOrderReflection` | 0.099 | 0.103 | 1.04 | binder |
+| `HartogsProductObstructions` | 0.041 | 0.043 | 1.05 | binder |
+| `OmegaContinuum` | 0.295 | 0.279 | 0.95 | binder |
+| `Geology.ClosurePoint` | 2.047 | 1.845 | 0.90 | binder |
+| `Geology.Regularity` | 0.707 | 0.643 | 0.91 | binder |
+| `ContinuumPredicateAlignment` | 0.060 | 0.051 | 0.85 | binder |
+| `GeneralizedContinuum` | 0.331 | 0.320 | 0.97 | binder |
+| `K15.LContinuum` | 0.562 | 0.536 | 0.95 | `definableL ds` (2) |
+| `K10.LDescribes` | - | 0.011 | - | `definableL` |
+| `GroundHierarchy` | - | 0.839 | - | binder; baseline under `Geology.GroundHierarchy` 0.980 |
+
+Every module passes its bound (113 with a baseline; `K10.LDescribes` 0.011 s and `Forcing.GroundHierarchy`
+0.839 s have none under these names). Slice of the 113: 43.269 s against 45.480 s (0.95x); largest
+ratios `CheckForcing` 1.17, `ChainConditionTransfer` 1.12, `OrdinaryOperations` 1.11,
+`NameMapConstruction` 1.11, all within the 0.3 s allowance.
+
+- Decision added: 83 (binder rule for phase 4).
+- Phase-4 consumers that must follow 83: `K11.LGeneric` (`Ground.describesHost` to
+  `K11.GenericBridge`; `Ground.describes` stays for the rest), `InternalGenericRealization`
+  (`describesHost`), `K14.{LCohenCertificate, LCohenGround, LCohenModel}` (`definableL ds`, also for
+  the remaining `isSheafL`), the `sheafT`/`target-sheaf` quantifiers of the Boolean rule modules and
+  `UltrafilterConsequence`, and every `sheafQ` site (lane A's extension `DefinableDescription`).
+- Stopping point: items 1 to 4 are done; nothing pending in lane B3.

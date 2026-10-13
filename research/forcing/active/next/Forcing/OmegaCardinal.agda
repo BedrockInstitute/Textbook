@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.OmegaCardinal {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -22,6 +22,7 @@ import Forcing.AxiomSyntax
 import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryOrdinals
 import Forcing.SetFunctions
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
 
@@ -45,7 +46,7 @@ skip-reading i x y = binary-reading skipSchema (i ∷ []) x y
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( formula-induction; no-self-member; omega-natural; omega-successor; omega-zero; successor; successor-law; successor-spec; successor-unique; zero-empty; zero-set; ω; natural-unique )
   private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models describes using ( natural-ordinal; omega-ordinal; successor-injective; trichotomy )
@@ -207,7 +208,7 @@ module FromTheory
             (λ { (F , first) → rec¬¬ (CardinalLE ω n)
               (λ { (G , second) → Functions.compose ω A n F G first second }) toN }) toA) }) finite
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

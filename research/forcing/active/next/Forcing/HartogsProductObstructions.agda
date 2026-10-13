@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.HartogsProductObstructions {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
 open import Forcing.HartogsSyntax 𝒮 using ( Hartogs )
@@ -17,11 +17,12 @@ import Forcing.OrdinaryHartogs
 import Forcing.ProductBounds
 import Forcing.CountableBounds
 import Forcing.FirstHartogsProducts
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model describes using ( compose )
   private module Numbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model describes using ( not-injection )

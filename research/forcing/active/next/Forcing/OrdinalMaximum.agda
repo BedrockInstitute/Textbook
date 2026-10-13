@@ -7,20 +7,20 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.OrdinalMaximum {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; extract )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import Forcing.OrdinalSyntax 𝒮
   using ( Ordinal; ordinal-irreflexive; ordinal-relation-transitive; ordinal-comparable )
-open import Forcing.OrdinalPairSyntax 𝒮 using ( Maximum; Lex )
+open import Forcing.OrdinalPairSyntax 𝒮 using ( Maximum; Lex; maximumAt )
+open import Forcing.Coding 𝒮 using ( unary )
 
-open import Forcing.Extraction 𝒮 using ( rec≡; extracts )
+open import Forcing.Extraction 𝒮 using ( rec≡; DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
 module WithEquality
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
-  (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯) (describes : DefinableDescription) where
 
   member : (A a b m : S) → ⟨ Maximum a b m ⟩♯ → ⟨ a ∈ˢ A ⟩♯ → ⟨ b ∈ˢ A ⟩♯ → ⟨ m ∈ˢ A ⟩♯
   member A a b m first ha hb = rec¬¬ (m ∈ˢ A)
@@ -73,7 +73,7 @@ module WithEquality
 
     opaque
       witness : (a b : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ b ∈ˢ A ⟩♯ → Σ[ m ∶ S ] ⟨ Maximum a b m ⟩♯
-      witness a b ha hb = extracts describes (λ m → Maximum a b m)
+      witness a b ha hb = describes (unary (maximumAt (suc zero) (suc (suc zero)) zero) (a ∷ b ∷ []))
         (λ m n → unique a b m n ha hb) (exists a b ha hb)
 
     maximum : (a b : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ b ∈ˢ A ⟩♯ → S

@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.OrdinalCriteria {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯≡; isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯≡; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.Renaming using ( renameFo )
@@ -21,6 +21,7 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryOrdinals
 import Forcing.OrdinaryHartogs
 import Forcing.SetFunctions
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -58,7 +59,7 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
     → (γ ⊨ predecessorBoundsAt H A) ≡ PredecessorBounds (lookup H γ) (lookup A γ)
   predecessor-reading H A γ = Ω♯≡ (λ h → h) (λ h → h)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasFoundation )
   private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model describes using ( member-ordinal; trichotomy )

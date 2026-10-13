@@ -8,7 +8,7 @@ module Geology.Regularity {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-su
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯ )
+  using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_; ∃̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -31,6 +31,7 @@ import Forcing.Uniformization
 import Forcing.SurjectionBounds
 import Forcing.UnionBounds
 import Geology.Hessenberg
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -59,7 +60,7 @@ private
 Hit : S → S → S → Ω♯ (ℓ-suc ℓ)
 Hit G x ξ = ∃̄[ s ∶ S ] Entry ξ s G ∧̃ (x ∈ˢ s)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( ω; successor; successor-spec; no-self-member )

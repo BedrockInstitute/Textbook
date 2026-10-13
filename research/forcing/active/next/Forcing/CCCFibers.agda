@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CCCFibers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; _∧̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; binary; binary-reading )
@@ -18,7 +18,7 @@ open import Forcing.ChainCondition 𝒮 using ( Compatible; Antichain; PositiveS
 open import Forcing.FunctionSyntax 𝒮 using ( Function; Injection; Injective; CardinalLE )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
-open import Forcing.Extraction 𝒮 using ( stable≡ )
+open import Forcing.Extraction 𝒮 using ( stable≡; DefinableDescription )
 import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 import Forcing.Uniformization
@@ -59,7 +59,7 @@ condition-reading B R z b f p x y q = binary-reading conditionSchema
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasPair; hasSeparation; hasUnion )
   private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models describes choice using ( uniformize-formula )
@@ -141,7 +141,7 @@ module FromTheory
           (λ { (q , hy , hq , pair) → q , hy , Graphs.entry-range g y q ∣ t , ht , pair ∣¬¬ , pair }) rest })
           (fst function t ht)) , snd function) , injective
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

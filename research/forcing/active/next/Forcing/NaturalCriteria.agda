@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.NaturalCriteria {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯≡; isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯≡; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; ⊥̇; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
@@ -22,6 +22,7 @@ open import Forcing.OrdinalCriteria 𝒮 using ( BoundedOrdinal; boundedOrdinalA
 import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryOrdinals
 import Forcing.OrdinalCriteria
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -79,7 +80,7 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
     → (γ ⊨ boundedNaturalAt W) ≡ BoundedNatural (lookup W γ)
   natural-reading W γ = Ω♯≡ (λ h → h) (λ h → h)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( natural-unique; no-self-member; omega-least; omega-natural; omega-successor; omega-zero; successor-unique; zero-or-successor; zero-set; ω )

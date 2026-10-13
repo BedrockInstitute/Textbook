@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CCCDenseBound {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.PossibleValueSyntax 𝒮 using ( Value; Collision )
@@ -20,6 +20,7 @@ import Forcing.AxiomSyntax
 import Forcing.SetFunctions
 import Forcing.ConditionOrder
 import Forcing.CCCPossibleCover
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -27,7 +28,7 @@ open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Covers = Forcing.CCCPossibleCover.FromTheory 𝒮 reflect realize models describes choice using ( cartesian; module AtOrder )
   private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( restrict )
@@ -58,7 +59,7 @@ module FromTheory
           (λ { (F , injection) → Functions.restrict X Pool.cover (cartesian κ μ) F covers-all injection })
           (Pool.bound μ κ chain indexed (fst positive) absent)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

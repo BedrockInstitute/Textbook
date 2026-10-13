@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.FiniteInduction {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; var; _⇒̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
@@ -23,6 +23,7 @@ import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryFinite
 import Forcing.SetFunctions
 import Forcing.FiniteDeletion
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
 
@@ -46,7 +47,7 @@ bound-reading φ n = cong (λ P → ∀̃[ X ∶ S ] CardinalLE X n ⇒̃ P X)
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( empty-unique; formula-induction; omega-natural; successor; zero-empty; zero-set; ω; natural-unique )
   private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models describes using ( insert; insert-reading )
@@ -107,7 +108,7 @@ module FromTheory
         (λ Y a finite body → subst ⟨_⟩♯ (sym (⊨-map 𝒮 (stableTruth _) ι id φ (insert Y a ∷ [])))
           (step Y a finite (subst ⟨_⟩♯ (⊨-map 𝒮 (stableTruth _) ι id φ (Y ∷ [])) body))) X finite)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

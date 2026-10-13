@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.FiniteAvoidance {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -19,6 +19,7 @@ import Forcing.AxiomSyntax
 import Forcing.SetFunctions
 import Forcing.OmegaCardinal
 import Forcing.Uniformization
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
 
@@ -31,7 +32,7 @@ Avoided ω X φ n = (n ∈ˢ ω) ∧̃ (∀̃[ x ∶ S ] (x ∈ˢ X) ⇒̃ (((n 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( compose; entry-bounds )
   private module Omega = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models describes using ( module OnNaturals )
@@ -62,7 +63,7 @@ module FromTheory
       (∃̄[ x ∶ S ] (x ∈ˢ X) ∧̃ ((n ∷ x ∷ []) ⊨ φ)) (λ witness → witness)
       λ missing → ⊥*-rec (absent ∣ n , hn , (λ x hx body → missing ∣ x , hx , body ∣¬¬) ∣¬¬)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

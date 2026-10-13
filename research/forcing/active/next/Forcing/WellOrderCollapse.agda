@@ -8,7 +8,7 @@ module Forcing.WellOrderCollapse {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ 
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; _⇒̇_; ∀̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -29,7 +29,7 @@ import Forcing.OrderTypeSyntax
 import Forcing.WellOrderInduction
 import Forcing.WellOrderRecursion
 
-open import Forcing.Extraction 𝒮 using ( rec≡ )
+open import Forcing.Extraction 𝒮 using ( rec≡; DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -39,7 +39,7 @@ private module Types = Forcing.OrderTypeSyntax 𝒮 using ( Body; Collapse; Orde
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasPair; hasSeparation; hasUnion )
   private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( no-self-member; natural-unique )
@@ -213,7 +213,7 @@ module FromTheory
           (λ member → include-range G F A collapseG collapseF rangeA t (fst (rangeB t) member))) })
         (snd typeB) }) (snd typeA)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

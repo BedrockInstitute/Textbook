@@ -8,12 +8,13 @@ module Geology.PairProperties {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯ )
+  using ( ⟨_⟩♯ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.FunctionSyntax 𝒮 using ( Injection )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import Forcing.PairProperties
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -58,7 +59,7 @@ RestrictionClosed : S → Ω♯ (ℓ-suc ℓ)
 RestrictionClosed M = ∀̃[ F ∶ S ] ∀̃[ A ∶ S ] (F ∈ˢ M) ⇒̃ ((A ∈ˢ M)
   ⇒̃ (∃̄[ G ∶ S ] (G ∈ˢ M) ∧̃ Restriction F A G))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Pairs = Forcing.PairProperties.WithEquality 𝒮 equality-reflects equality-realizes using ( kPair-injective )

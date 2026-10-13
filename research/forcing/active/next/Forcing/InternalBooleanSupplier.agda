@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.InternalBooleanSupplier {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( null⇒; null⊥; isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( null⇒; null⊥; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
@@ -18,12 +18,13 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Pt; isSetPt; Lattice; Complement
 import Forcing.InternalBooleanFilter
 import Forcing.InternalBooleanDecision
 import Forcing.InternalBooleanUltrafilter
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open At S id using ( _⊨_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) where
 

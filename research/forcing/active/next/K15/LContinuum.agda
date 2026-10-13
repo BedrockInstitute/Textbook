@@ -9,7 +9,7 @@ module K15.LContinuum {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizi
 open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ )
-open import K10.LDescribes {ℓ} Ω♯r using ( describesL )
+open import K10.LDescribes {ℓ} Ω♯r using ( definableL )
 open import Forcing.OrdinaryTheory 𝒮̄ʟ using ( OrdinaryZFC )
 open import Forcing.Continuum 𝒮̄ʟ using ( Continuum; continuumSentence )
 open import Forcing.OmegaContinuum 𝒮̄ʟ using ( OmegaContinuum; omegaContinuumSentence )
@@ -33,8 +33,8 @@ module Model = Semantics.At ⊥₀ ⊥₀-rec using ( _⊨_ )
 ground : OrdinaryZFC
 ground = K10.LOrdinaryZFC.ordinaryZFC ds Ω♯r
 
-private module Alignment = Forcing.ContinuumPredicateAlignment.FromZFC 𝒮̄ʟ ground (describesL ds) using ( ch-sentence-reading; omega-sentence-reading )
-private module Omega = Forcing.OmegaContinuum.FromZFC 𝒮̄ʟ ground (describesL ds) using ( omega-implies-continuum )
+private module Alignment = Forcing.ContinuumPredicateAlignment.FromZFC 𝒮̄ʟ ground (definableL ds) using ( ch-sentence-reading; omega-sentence-reading )
+private module Omega = Forcing.OmegaContinuum.FromZFC 𝒮̄ʟ ground (definableL ds) using ( omega-implies-continuum )
 
 abstract
   models-historical-gch-omega : ⟨ Literal._⊨_ [] Old.GCHωsent ⟩♯

@@ -8,7 +8,7 @@ module Forcing.NameMapProperties {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ 
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.EntryInduction 𝒮 using ( MembershipInduction )
@@ -19,6 +19,7 @@ import Forcing.PairProperties
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
 import Forcing.AxiomSyntax
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -62,13 +63,13 @@ module WithOperations
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasPair )
   private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models describes using ( membership-induction )
   open WithOperations reflect realize Sets.extensional Induction.membership-induction Sets.hasPair public
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

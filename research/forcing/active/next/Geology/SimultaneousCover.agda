@@ -8,7 +8,7 @@ module Geology.SimultaneousCover {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ 
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -26,6 +26,7 @@ import Forcing.Uniformization
 import Forcing.WellOrderRecursion
 import Geology.PairProperties
 import Geology.Uniqueness
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 
@@ -157,7 +158,7 @@ step-reading A α H G ζ t = instantiate-reading (positions A α H) valueSchema
      ; (suc (suc (suc zero))) → refl ; (suc (suc (suc (suc zero)))) → refl
      ; (suc (suc (suc (suc (suc zero))))) → refl })
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model describes using ( membership-graph; membership-reading; coded-well-order )

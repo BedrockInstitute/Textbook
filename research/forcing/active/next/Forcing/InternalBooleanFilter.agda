@@ -8,7 +8,7 @@ module Forcing.InternalBooleanFilter {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( null⇒; null⊥; isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( null⇒; null⊥; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
@@ -19,6 +19,7 @@ open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; isSetPt; Lattice; Complement; _≤ᴮ_; ≤ᴮ-refl )
 import Forcing.BooleanImplication
 import Forcing.OrdinaryOperations
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -149,7 +150,7 @@ module WithSeparation
               (snd (snd (snd filter)) p hp q hq)
           }
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model) Sets.extensional Sets.hasSeparation public

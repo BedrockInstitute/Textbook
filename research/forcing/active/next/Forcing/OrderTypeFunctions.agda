@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.OrderTypeFunctions {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
@@ -19,6 +19,7 @@ open import Forcing.OrderTypeSyntax 𝒮 using ( Collapse; Range; OrderType )
 import Forcing.AxiomSyntax
 import Forcing.SetFunctions
 import Forcing.WellOrderCollapse
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -27,7 +28,7 @@ open At S id using ( _⊨_ )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( module Defined )
   private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models describes using ( module On )
@@ -99,7 +100,7 @@ module FromTheory
         (subst ⟨_⟩♯ (reading x t) (snd (snd (subst ⟨_⟩♯ (Inverse.entry-reading x t) hx))))
         (subst ⟨_⟩♯ (reading y t) (snd (snd (subst ⟨_⟩♯ (Inverse.entry-reading y t) hy)))))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

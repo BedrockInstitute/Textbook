@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.GroundNaturals {ℓ} (𝒮 𝒩 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( con; var; _∈̇_; ¬̇_ )
 open import FOL.ZFModel 𝒩 stableTruth using ( ℩; ℩-spec )
 open import Forcing.Infinity 𝒮 using ( Empty; Successor )
@@ -17,6 +17,8 @@ import Forcing.OrdinaryTheory
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
 import Forcing.Infinity
+import Forcing.Extraction
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 
@@ -25,14 +27,15 @@ private module Model = ZFStructure 𝒩 using ( S; _∈ˢ_; _≈ˢ_ )
 private module TargetTheory = Forcing.OrdinaryTheory 𝒩 using ( ModelsZF; OrdinaryZFC; module OrdinaryZFC )
 private module TargetInfinity = Forcing.Infinity 𝒩 using ( Empty; Inductive; Successor )
 private module TargetNaturals = Forcing.OrdinaryNaturals 𝒩 using ( NaturalNumbers )
+private module TargetExtraction = Forcing.Extraction 𝒩 using ( DefinableDescription )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S)
+  (models : ModelsZF) (describes : DefinableDescription)
   (target-reflect : (x y : Model.S) → ⟨ Model._≈ˢ_ x y ⟩♯ → x ≡ y)
   (target-realize : (x y : Model.S) → x ≡ y → ⟨ Model._≈ˢ_ x y ⟩♯)
-  (target-models : TargetTheory.ModelsZF) (target-sheaf : isSheaf (ℓ-suc ℓ) Model.S)
+  (target-models : TargetTheory.ModelsZF) (target-sheaf : TargetExtraction.DefinableDescription)
   (ω : S) (hω : ⟨ Forcing.OrdinaryNaturals.NaturalNumbers 𝒮 ω ⟩♯)
   (embed : S → Model.S)
   (members : (a : S) (y : Model.S) → Model._∈ˢ_ y (embed a)
@@ -137,8 +140,8 @@ module FromTheory
           (subst (λ y → ⟨ Model._∈ˢ_ (embed c) y ⟩♯) (target-reflect (embed a) x equal)
             (member-in a c (snd (successor c) ∣ inr (realize c c refl) ∣¬¬))))
 
-module FromZFC (ground : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S)
-  (extension : TargetTheory.OrdinaryZFC) (target-sheaf : isSheaf (ℓ-suc ℓ) Model.S)
+module FromZFC (ground : OrdinaryZFC) (describes : DefinableDescription)
+  (extension : TargetTheory.OrdinaryZFC) (target-sheaf : TargetExtraction.DefinableDescription)
   (ω : S) (hω : ⟨ Forcing.OrdinaryNaturals.NaturalNumbers 𝒮 ω ⟩♯)
   (embed : S → Model.S)
   (members : (a : S) (y : Model.S) → Model._∈ˢ_ y (embed a)

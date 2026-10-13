@@ -22,6 +22,7 @@ open import K10.LDescribes {ℓ} Ω♯r using ( describesL )
 open import K11.NatCoding using ( Tree )
 import K11.LSkolemHull
 import K11.SemanticTransport
+import Forcing.Extraction
 open import Forcing.Stable using ( ¬¬♯; rec¬¬; map¬¬; absurd¬¬; strong→weak )
 
 open FOL.ZFModel 𝒮̄ʟ stableTruth using ( module isBasicModel )
@@ -85,8 +86,11 @@ structure = 𝒮̄ᵥ ↾ (λ x → fst (x ∈ ground))
 Carrier : Type (ℓ-suc ℓ)
 Carrier = ZFStructure.S structure
 
-describes : isSheaf (ℓ-suc ℓ) Carrier
-describes = isSheafΣnull ds (λ x → fst (x ∈ ground)) λ x → stable→null (ℓ-suc ℓ) (fst (x ∈ ground)) (stable∈ x ground)
+describesHost : isSheaf (ℓ-suc ℓ) Carrier
+describesHost = isSheafΣnull ds (λ x → fst (x ∈ ground)) λ x → stable→null (ℓ-suc ℓ) (fst (x ∈ ground)) (stable∈ x ground)
+
+describes : Forcing.Extraction.DefinableDescription structure
+describes = Forcing.Extraction.fromSheaf structure describesHost
 
 embedding : Hull.Carrier → Carrier
 embedding a = C.π (underlying a) , C.πX-intro (underlying a) (hull-member a)
@@ -127,7 +131,7 @@ opaque
   inverse-data : (b : Carrier) → Σ[ a ∶ Hull.Carrier ] (embedding a ≡ b)
   inverse-data b = sheaf→extraction Hull.Carrier
     (isSheafΣnull (describesL ds) (λ x → fst (Hull.Hull x)) (λ x → snd (Hull.Hull x)))
-    (λ a → ((embedding a ≡ b) , ZFStructure.isSetS structure _ _) , λ P d f → sepSheaf describes P d _ _ f)
+    (λ a → ((embedding a ≡ b) , ZFStructure.isSetS structure _ _) , λ P d f → sepSheaf describesHost P d _ _ f)
     (λ a a' p p' → embedding-injective a a' (p ∙ sym p'))
     (embedding-onto b)
 

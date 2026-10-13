@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.GreedyIndependent {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -19,6 +19,7 @@ open import Forcing.WellOrderRecursion 𝒮 using ( predecessorFormula; predeces
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
 import Forcing.WellOrderRecursion
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 
@@ -51,7 +52,7 @@ module AtRelation (ψ : Formula S 2) where
   related-reading x y γ = instantiate-reading (positions x y) ψ γ
     (lookup x γ ∷ lookup y γ ∷ []) (λ { zero → refl ; (suc zero) → refl })
 
-  module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S)
+  module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription)
     (D W : S) (well : ⟨ WellOrder D W ⟩♯) where
 
     open OrdinaryZFC model using ( equality-reflects; equality-realizes )

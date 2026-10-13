@@ -5,7 +5,7 @@ open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; isSheaf )
 open import FOL.ZFStructure using ( ZFStructure )
 open import Forcing.Stable using ( _∧̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-module K11.CountablePoset {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) (describes : isSheaf (ℓ-suc ℓ) (ZFStructure.S 𝒮))
+module K11.CountablePoset {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) (describesHost : isSheaf (ℓ-suc ℓ) (ZFStructure.S 𝒮))
   (enumeration : ℕ → ZFStructure.S 𝒮)
   (covers : (x : ZFStructure.S 𝒮) → ⟨ ¬¬♯ (Σ[ n ∶ ℕ ] (enumeration n ≡ x)) ⟩♯)
   (carrier : ZFStructure.S 𝒮) where
@@ -25,7 +25,7 @@ Condition = Σ[ p ∶ S ] ⟨ p ∈ˢ carrier ⟩♯
 
 private
   sheafC : isSheaf (ℓ-suc ℓ) Condition
-  sheafC = isSheafΣnull describes (λ p → fst (p ∈ˢ carrier)) (λ p → snd (p ∈ˢ carrier))
+  sheafC = isSheafΣnull describesHost (λ p → fst (p ∈ˢ carrier)) (λ p → snd (p ∈ˢ carrier))
 
   stableC : Stable≡ Condition
   stableC c c' nn = sepSheaf sheafC ((c ≡ c') , isSetΣSndProp (ZFStructure.isSetS 𝒮) (λ x → snd (fst (x ∈ˢ carrier))) c c') nn c c' (λ e → e)
@@ -67,15 +67,15 @@ module WithOrder (_≤_ : Condition → Condition → Ω♯ (ℓ-suc ℓ))
   carrier-dense p = ∣ p , reflexive p , snd p ∣¬¬
 
   dense : ℕ → S
-  dense n = caseSheaf (fst (Dense (enumeration n))) describes (λ _ → enumeration n) (λ _ → carrier)
+  dense n = caseSheaf (fst (Dense (enumeration n))) describesHost (λ _ → enumeration n) (λ _ → carrier)
 
   dense-at : (n : ℕ) → ⟨ Dense (enumeration n) ⟩♯ → dense n ≡ enumeration n
-  dense-at n h = caseSheaf-yes (fst (Dense (enumeration n))) describes _ _ h
+  dense-at n h = caseSheaf-yes (fst (Dense (enumeration n))) describesHost _ _ h
 
   dense-valid : (n : ℕ) → ⟨ Dense (dense n) ⟩♯
   dense-valid n = byCases (Dense (enumeration n)) (Dense (dense n))
     (λ h → subst (λ x → ⟨ Dense x ⟩♯) (sym (dense-at n h)) h)
-    (λ nh → subst (λ x → ⟨ Dense x ⟩♯) (sym (caseSheaf-no (fst (Dense (enumeration n))) describes _ _ λ h → ⊥*-rec (nh h))) carrier-dense)
+    (λ nh → subst (λ x → ⟨ Dense x ⟩♯) (sym (caseSheaf-no (fst (Dense (enumeration n))) describesHost _ _ λ h → ⊥*-rec (nh h))) carrier-dense)
 
   candidate : ℕ → Condition → ℕ → Ω♯ (ℓ-suc ℓ)
   candidate n p j = (condition j ≤ p) ∧̃ (fst (condition j) ∈ˢ dense n)

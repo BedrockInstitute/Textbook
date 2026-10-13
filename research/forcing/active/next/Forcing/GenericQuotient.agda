@@ -7,21 +7,24 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.GenericQuotient {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Filter; Generic )
-open import Forcing.SheafQuotient using ( [_]; eq/; []-surjective; module Effective )
 import Forcing.Doctrine.Frame
 import Forcing.AtomicEquivalence
 import Forcing.AtomicRegularity
 import Forcing.Names
 import Forcing.Logic
 import Forcing.Doctrine.Quotient
+import Forcing.QuotientCarrier
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯ )
+open import Base.InternalClassical using ( Stable≡ )
+open import Cubical.HITs.SetQuotients using ( [_] )
+open import Cubical.Relation.Binary.Base using ( module BinaryRelation )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open At S id using ( _⊨_ )
@@ -52,7 +55,7 @@ module WithOperations
 
     𝒻 = Logic.filter U filter
     open Forcing.Doctrine.Frame.Filter 𝒻 using ( G-inh; G-dir; gt-in; gt-out )
-    module Q = Forcing.Doctrine.Quotient.AtFilter {ℓ} Logic.site isSetValidName 𝒻 using ( _≈ᴳ_; _∈ᴳ_; Congruence; Q; membership; 𝒬 )
+    module Q = Forcing.Doctrine.Quotient.AtFilter {ℓ} Logic.site isSetValidName 𝒻 using ( _≈ᴳ_; _∈ᴳ_; Congruence; module Congruence )
 
     NameEquality NameMembership : ValidName → ValidName → Ω♯ (ℓ-suc ℓ)
     NameEquality = Q._≈ᴳ_
@@ -67,14 +70,14 @@ module WithOperations
 
     congruence : Q.Congruence
     congruence = record
-      { equivalence = record
-        { refl♯ = λ a → gt-in {f = eqF a a} λ H → G-inh λ c g → H c g (Equality.reflexive (fst c) (fst a) (fst (snd c)) (snd a))
-        ; sym♯ = λ {a} {b} h → gt-in {f = eqF b a} λ H → gt-out {f = eqF a b} h λ c g e →
-            H c g (Equality.symmetric (fst c) (fst a) (fst b) (snd a) (snd b) e)
-        ; trans♯ = λ {a} {b} {d} h k → gt-in {f = eqF a d} λ H → gt-out {f = eqF a b} h λ p gp e →
-            gt-out {f = eqF b d} k λ q gq f → G-dir {p} {q} gp gq λ r gr rp rq →
-              H r gr (Equality.transitive (fst r) (fst a) (fst b) (fst d) (snd a) (snd b) (snd d)
-                (lower≈ a b p r rp e) (lower≈ b d q r rq f)) }
+      { equivalence = BinaryRelation.equivRel
+        (λ a → gt-in {f = eqF a a} λ H → G-inh λ c g → H c g (Equality.reflexive (fst c) (fst a) (fst (snd c)) (snd a)))
+        (λ a b h → gt-in {f = eqF b a} λ H → gt-out {f = eqF a b} h λ c g e →
+          H c g (Equality.symmetric (fst c) (fst a) (fst b) (snd a) (snd b) e))
+        (λ a b d h k → gt-in {f = eqF a d} λ H → gt-out {f = eqF a b} h λ p gp e →
+          gt-out {f = eqF b d} k λ q gq f → G-dir {p} {q} gp gq λ r gr rp rq →
+            H r gr (Equality.transitive (fst r) (fst a) (fst b) (fst d) (snd a) (snd b) (snd d)
+              (lower≈ a b p r rp e) (lower≈ b d q r rq f)))
       ; ∈-left = λ {x} {x'} {y} h k → gt-in {f = memF x' y} λ H → gt-out {f = eqF x x'} h λ p gp e →
           gt-out {f = memF x y} k λ q gq m → G-dir {p} {q} gp gq λ r gr rp rq →
             H r gr (Equality.membership-left (fst r) (fst x) (fst x') (fst y) (snd x) (snd x') (snd y)
@@ -85,26 +88,22 @@ module WithOperations
               (lower≈ y y' p r rp e) (lower∈ x y q r rq m)) }
       where open Logic using ( memF; eqF )
 
+    private module Classes = Forcing.QuotientCarrier ValidName NameEquality (Q.Congruence.equivalence congruence) using ( Q; stable≡Q; representative; Rel; rel-lookup; module Structure )
+    private module Carried = Classes.Structure NameMembership (λ {x} {x'} {y} → Q.Congruence.∈-left congruence {x} {x'} {y}) (λ {x} {y} {y'} → Q.Congruence.∈-right congruence {x} {y} {y'}) using ( membership; structure; value-equality; value-membership; Sat; module WithIota )
+    open Carried public using ( membership; structure; value-equality; value-membership; Sat; module WithIota )
+    open Classes public using ( Rel; rel-lookup )
+
     Carrier : Type (ℓ-suc ℓ)
-    Carrier = Q.Q congruence
+    Carrier = Classes.Q
 
     value : ValidName → Carrier
     value = [_]
 
-    membership : Carrier → Carrier → Ω♯ (ℓ-suc ℓ)
-    membership = Q.membership congruence
-
-    structure : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
-    structure = Q.𝒬 congruence
-
-    value-equality : (s t : ValidName) → ZFStructure._≈ˢ_ structure (value s) (value t) ≡ NameEquality s t
-    value-equality s t = Ω♯≡ (Effective.effective {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = Q._≈ᴳ_} (Q.Congruence.equivalence congruence)) (eq/ s t)
-
-    value-membership : (s t : ValidName) → membership (value s) (value t) ≡ NameMembership s t
-    value-membership s t = refl
+    stable-identity : Stable≡ Carrier
+    stable-identity = Classes.stable≡Q
 
     representative : (x : Carrier) → ⟨ ¬¬♯ (Σ[ s ∶ ValidName ] (value s ≡ x)) ⟩♯
-    representative = []-surjective {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = Q._≈ᴳ_}
+    representative = Classes.representative
 
     point : (e : S) → ((q : S) → ⟨ q ∈ˢ e ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯) → Carrier
     point e empty = value (e , Supports.name-empty B e empty)

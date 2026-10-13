@@ -8,7 +8,7 @@ module Forcing.PartialMapAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
@@ -24,6 +24,7 @@ import Compatibility.CodedRelations
 import Compatibility.FiniteSyntax
 import Compatibility.MapSyntax
 import Forcing.FinitePredicateAlignment
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -37,7 +38,7 @@ entry-agreement F x y = refl
 pair-agreement : (p x y : S) → Coded.isKPairΔ p x y ≡ KPair p x y
 pair-agreement p x y = refl
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )

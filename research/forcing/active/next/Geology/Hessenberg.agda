@@ -8,7 +8,7 @@ module Geology.Hessenberg {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-su
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∀̇_; ∀̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
@@ -34,6 +34,7 @@ import Forcing.CanonicalPairOrder
 import Forcing.InitialOrderBounds
 import Forcing.WellOrderCollapse
 import Forcing.BoundedInduction
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 
@@ -78,7 +79,7 @@ squareFormula ω = unary squareSchema (ω ∷ [])
 square-reading : (ω β : S) → ((β ∷ []) ⊨ squareFormula ω) ≡ Square ω β
 square-reading ω β = unary-reading squareSchema (ω ∷ []) β
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( ω; omega-natural; successor; successor-spec; no-self-member; omega-successor )

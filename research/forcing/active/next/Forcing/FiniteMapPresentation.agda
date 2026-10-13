@@ -8,7 +8,7 @@ module Forcing.FiniteMapPresentation {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; con; var; _∧̇_; ∃̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -24,6 +24,7 @@ import Compatibility.FiniteSyntax
 import Compatibility.MapSyntax
 import Forcing.PartialMapAlignment
 import Compatibility.ChainConditions
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -32,7 +33,7 @@ private module Closure = Compatibility.FiniteSyntax 𝒮 using ( finiteAt; finit
 private module Maps = Compatibility.MapSyntax 𝒮 using ( functional; functionalAt )
 private module Chains = Compatibility.ChainConditions 𝒮 using ( compatibleΔ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasPower; hasSeparation )

@@ -8,7 +8,7 @@ module Forcing.NameMapConstruction {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡; extract )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
@@ -26,7 +26,7 @@ import Forcing.EntryInduction
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
 import Forcing.AxiomSyntax
-open import Forcing.Extraction 𝒮 using ( extracts )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -42,7 +42,7 @@ module WithOperations
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
-  (collect : HasCollection) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (collect : HasCollection) (describes : DefinableDescription) where
 
   private module Recursion = Forcing.NameMapRecursion.WithInduction 𝒮 reflect realize extensional induction using ( member-in; member-out; member-reading; unique; module WithOperations )
   private module Graphs = Recursion.WithOperations pairing separate unite using ( adjoin; union-good )
@@ -174,7 +174,7 @@ module WithOperations
 
   opaque
     result : (K x : S) → Σ[ t ∶ S ] ⟨ Mapped K x t ⟩♯
-    result K x = extracts describes (λ v → Mapped K x v)
+    result K x = describes (unary (mappedAt (suc (suc zero)) (suc zero) zero) (x ∷ K ∷ []))
       (unique K x) (exists K x)
 
   transform : S → S → S
@@ -190,14 +190,14 @@ module WithOperations
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
   private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models describes using ( membership-induction )
   open WithOperations reflect realize Sets.extensional Induction.membership-induction
     Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Sets.hasCollection describes public
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

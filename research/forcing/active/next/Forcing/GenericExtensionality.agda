@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.GenericExtensionality {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡; rec♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
@@ -17,7 +17,6 @@ open import Forcing.AtomicWitness 𝒮 using ( Witness; Bad; witnessAt; witness-
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Definability 𝒮 using ( Defined; from-reading; defined-disjunction; defined-equality )
 open import Forcing.Generic 𝒮 using ( Positive; Generic )
-open import Forcing.SheafQuotient using ( sep; squash )
 import Forcing.AtomicWitness
 import Forcing.ConditionOrder
 import Forcing.Definability
@@ -63,7 +62,7 @@ module WithOperations
 
     module Quotient = Quotients.AtGeneric B R z order U generic
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership; representative; point
-            ; 𝒻; congruence; isSetValidName; module Logic; module Equality; module Regularity )
+            ; stable-identity; 𝒻; congruence; isSetValidName; module Logic; module Equality; module Regularity )
     open Quotient public using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership; representative; point )
     private module Atomic = Witnesses.AtOrder B R z order using ( membership-density; negative-bad-dense )
     private module Decisions = Forcing.Definability.AtOrder.WithSeparation.AtGeneric 𝒮 B R z order separate U generic using ( generic-pick; generic-decide )
@@ -139,7 +138,8 @@ module WithOperations
         (Decisions.generic-decide (λ p → EqForce B R z p (fst s) (fst t)) (defined-equality B R z (fst s) (fst t))))
 
     extensional : (x y : Carrier) → ((v : Carrier) → membership v x ≡ membership v y) → x ≡ y
-    extensional x y same = rec♯ ((x ≡ y) , squash x y) (λ P d k → sep P d x y k) (λ { (s , hsx) →
-      rec♯ ((x ≡ y) , squash x y) (λ P d k → sep P d x y k) (λ { (t , hty) → sym hsx ∙ value-extensional s t
-        (λ v → cong (membership v) hsx ∙ same v ∙ sym (cong (membership v) hty)) ∙ hty }) (representative y) })
-      (representative x)
+    extensional x y same = Quotient.stable-identity x y λ ne →
+      representative x (rec₁ isProp⊥ λ (s : Σ[ s ∶ ValidName ] (value s ≡ x)) →
+        representative y (rec₁ isProp⊥ λ (t : Σ[ t ∶ ValidName ] (value t ≡ y)) →
+          ne (sym (s .snd) ∙ value-extensional (s .fst) (t .fst)
+            (λ v → cong (membership v) (s .snd) ∙ same v ∙ sym (cong (membership v) (t .snd))) ∙ t .snd)))

@@ -141,7 +141,7 @@ module WithOperations
 
     module Quotient = Quotients.AtFilter B R z order U filter
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership
-            ; representative; point; 𝒻; congruence; isSetValidName )
+            ; representative; point; 𝒻; isSetValidName )
     open Quotient public
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership; representative; point )
     private
@@ -238,7 +238,8 @@ module WithOperations
         module Into = FT.Into structure (λ c → value (ν c))
 
         classes : Into.Sur.StrongHom
-        classes = Forcing.Doctrine.Quotient.AtFilter.WithConstants.classes Logic.site Quotient.isSetValidName Quotient.𝒻 Quotient.congruence ν
+        classes = Forcing.Doctrine.Quotient.AtFilter.WithCarrier.WithConstants.classes Logic.site Quotient.isSetValidName Quotient.𝒻
+          structure value value-membership value-equality representative ν
 
       gt-truth : ∀ {n} (φ : Formula K n) (ρ : Env ν n) → Truth U (Forces φ (Logic.vec ρ)) ≡ Gt (⟦ φ ⟧ᴰ ρ)
       gt-truth φ ρ = Ω♯≡

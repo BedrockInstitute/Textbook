@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Geology.BoundedSets {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.CardinalSyntax 𝒮 using ( SuccessorCardinal )
 open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal )
@@ -18,6 +18,7 @@ open import Geology.SimultaneousCover 𝒮 using ( Regular )
 import Geology.SimultaneousCover
 import Geology.SmallSets
 import Geology.Uniqueness
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -37,7 +38,7 @@ Coded Codes M θ = ∀̃[ x ∶ S ] (x ∈ˢ M) ⇒̃ (∃̄[ A ∶ S ] ∃̄[ �
 Decodes : (S → S → S → Ω♯ (ℓ-suc ℓ)) → S → S → Ω♯ (ℓ-suc ℓ)
 Decodes Codes N θ = ∀̃[ A ∶ S ] ∀̃[ κ ∶ S ] ∀̃[ x ∶ S ] (A ∈ˢ N) ⇒̃ ((κ ∈ˢ θ) ⇒̃ (Codes A κ x ⇒̃ (x ∈ˢ N)))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Covers = Geology.SimultaneousCover.FromZFC 𝒮 model describes using ( simultaneous-cover )
   private module Smalls = Geology.SmallSets.FromZFC 𝒮 model describes using ( small-sets )

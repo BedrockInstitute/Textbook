@@ -4,7 +4,15 @@ Date: 2026-10-13. Designer: a Fable 5.1 subagent, read-only on both worktrees. F
 approval; nothing here is implemented.
 
 **Owner decisions (2026-10-13).** Decisions 1 to 4 accepted; 5 retire `Forcing.SheafQuotient`;
-6 to 12 as recommended; 13 and 14 (readability) added and accepted. Implementation (R0 onward) not yet started: the owner reads this design
+6 to 12 as recommended; 13 and 14 (readability) added and accepted.
+
+**Revision (owner, 2026-10-13).** Section 6 and decisions 4 and 14 are superseded by
+`dev/forcing-route2-extension-2026-10.md`: the Scott-subclass carrier is impossible over a ground
+with a supplied generic (lane A2's counterexample). The extension carrier is the set quotient
+`ValidName / ≈ᴳ` behind the unchanged `GenericQuotient` facade; the extension's principle is
+`DefinableDescription`, a theorem for V[G] by canonical ι-names (`Forcing.IotaName`, wave R2b);
+modules on the extension path take that weaker hypothesis. The owner accepted all eight
+recommendations of its section 8 (names of decision 4 are placeholders pending a naming review). Implementation (R0 onward) not yet started: the owner reads this design
 first. The working directory with the census files and the probe is the coordinator's scratch
 `route2-forcing/`.
 

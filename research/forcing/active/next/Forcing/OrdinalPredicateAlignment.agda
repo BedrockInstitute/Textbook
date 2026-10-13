@@ -8,7 +8,7 @@ module Forcing.OrdinalPredicateAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ)
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; con; var; _≐_; _∧̇_; _⇒̇_; ⊥̇ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -20,13 +20,14 @@ import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryInduction
 import Compatibility.CardinalSyntax
 import Forcing.CardinalPredicateAlignment
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open At S id using ( _⊨_ )
 private module Old = Compatibility.CardinalSyntax 𝒮 using ( injectable; isCardinal; isOrdinal; isSuccCardinal; ¬-as-⇒⊥ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using () renaming ( equality-reflects to reflect; equality-realizes to realize )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasFoundation )

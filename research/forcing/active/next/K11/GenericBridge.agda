@@ -5,7 +5,7 @@ open import Base.DoubleNegationSheaf using ( Ω♯; isSheaf; ⟨_⟩♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-module K11.GenericBridge {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) (describes : isSheaf (ℓ-suc ℓ) (ZFStructure.S 𝒮))
+module K11.GenericBridge {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) (describesHost : isSheaf (ℓ-suc ℓ) (ZFStructure.S 𝒮))
   (enumeration : ℕ → ZFStructure.S 𝒮)
   (covers : (x : ZFStructure.S 𝒮) → ⟨ ¬¬♯ (Σ[ n ∶ ℕ ] (enumeration n ≡ x)) ⟩♯) where
 
@@ -40,7 +40,7 @@ module WithSeparation
     carrier-reading : (p : S) → (p ∈ˢ carrier) ≡ Positive B z p
     carrier-reading = PositiveSets.positiveCarrier-reading B z
 
-    module Poset = K11.CountablePoset 𝒮 describes enumeration covers carrier using ( Condition; module WithOrder )
+    module Poset = K11.CountablePoset 𝒮 describesHost enumeration covers carrier using ( Condition; module WithOrder )
 
     condition-order : Poset.Condition → Poset.Condition → Ω♯ (ℓ-suc ℓ)
     condition-order p q = Entry (fst p) (fst q) R

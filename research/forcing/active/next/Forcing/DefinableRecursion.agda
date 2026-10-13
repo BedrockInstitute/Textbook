@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.DefinableRecursion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec )
@@ -18,7 +18,7 @@ import Forcing.OrdinaryOperations
 import Forcing.GraphOperations
 import Forcing.PairProperties
 
-open import Forcing.Extraction 𝒮 using ( rec≡ )
+open import Forcing.Extraction 𝒮 using ( rec≡; DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -34,7 +34,7 @@ Induction D ρ = (ψ : Formula S 1)
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (D : S) (ρ : Formula S 2)
+  (models : ModelsZF) (describes : DefinableDescription) (D : S) (ρ : Formula S 2)
   (bounded : (x : S) → ⟨ x ∈ˢ D ⟩♯ → (y : S) → ⟨ WithRelation.Before ρ y x ⟩♯ → ⟨ y ∈ˢ D ⟩♯)
   (induction : Induction D ρ)
   (φ : Formula S 3) (operator : WithRelation.Operator ρ D φ) where

@@ -1,7 +1,7 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯; Ω♯≡; isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯; Ω♯≡; ⟨_⟩♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
 module Forcing.OrdinarySemanticInvariants {ℓ} (𝒜 ℬ : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ)))
@@ -21,6 +21,7 @@ import Forcing.HartogsSyntax
 import Forcing.PowerSyntax
 import Forcing.FunctionSyntax
 import Forcing.OrdinaryModelTransport
+import Forcing.Extraction
 
 private
   A = ZFStructure.S 𝒜
@@ -59,8 +60,8 @@ cardinal-le : (X Y : A) → Forcing.FunctionSyntax.CardinalLE 𝒜 X Y
   ≡ Forcing.FunctionSyntax.CardinalLE ℬ (f X) (f Y)
 cardinal-le X Y = Transfer.pure-agreement (Forcing.FunctionSyntax.cardinalLEAt 𝒜 zero (suc zero)) (X ∷ Y ∷ [])
 
-module FromZFC (model : Forcing.OrdinaryTheory.OrdinaryZFC 𝒜) (describes : isSheaf (ℓ-suc ℓ) A)
-  (target-sheaf : isSheaf (ℓ-suc ℓ) (ZFStructure.S ℬ)) where
+module FromZFC (model : Forcing.OrdinaryTheory.OrdinaryZFC 𝒜) (describes : Forcing.Extraction.DefinableDescription 𝒜)
+  (target-sheaf : Forcing.Extraction.DefinableDescription ℬ) where
 
   target-model : Forcing.OrdinaryTheory.OrdinaryZFC ℬ
   target-model = Transfer.FromZFC.ordinaryZFC model

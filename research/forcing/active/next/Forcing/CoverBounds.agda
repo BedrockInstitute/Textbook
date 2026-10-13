@@ -8,7 +8,7 @@ module Forcing.CoverBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-s
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
@@ -23,6 +23,7 @@ import Forcing.SetFunctions
 import Forcing.Fibers
 import Forcing.SurjectionBounds
 import Forcing.UnionBounds
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -31,7 +32,7 @@ open At S id using ( _⊨_ )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( compose )
   private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models describes using ( module Family )
@@ -111,7 +112,7 @@ module FromTheory
     (λ x hx → map¬¬ (λ { (i , hi , body) → i , hi ,
       subst ⟨_⟩♯ (sym (⊨-map 𝒮 (stableTruth _) ι id φ (i ∷ x ∷ []))) body }) (covered x hx))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

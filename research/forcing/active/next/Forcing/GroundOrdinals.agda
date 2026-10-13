@@ -8,13 +8,14 @@ module Forcing.GroundOrdinals {ℓ} (𝒮 𝒩 : ZFStructure (ℓ-suc ℓ) (Ω�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import Forcing.OrdinalSyntax 𝒮
   using ( Ordinal; ordinal-transitive; ordinal-irreflexive; ordinal-relation-transitive; ordinal-comparable )
 import Forcing.OrdinalSyntax
 import Forcing.OrdinaryTheory
 import Forcing.OrdinaryOperations
 import Forcing.Transitivity
+import Forcing.Extraction
 open import Forcing.Foundation 𝒩 using ( HasFoundation )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
@@ -96,7 +97,7 @@ module WithEmbedding
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (target-reflect : (x y : Model.S) → ⟨ Model._≈ˢ_ x y ⟩♯ → x ≡ y)
   (target-realize : (x y : Model.S) → x ≡ y → ⟨ Model._≈ˢ_ x y ⟩♯)
-  (target-models : Forcing.OrdinaryTheory.ModelsZF 𝒩) (target-sheaf : isSheaf (ℓ-suc ℓ) Model.S)
+  (target-models : Forcing.OrdinaryTheory.ModelsZF 𝒩) (target-sheaf : Forcing.Extraction.DefinableDescription 𝒩)
   (embed : S → Model.S)
   (injective : (a b : S) → embed a ≡ embed b → a ≡ b)
   (members : (a : S) (x : Model.S) → Model._∈ˢ_ x (embed a)
