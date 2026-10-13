@@ -30,7 +30,7 @@ For `V♯`, with no assumption [C, UnionJP]:
 
 | Statement | Meaning |
 | --- | --- |
-| `Union` | the book's `hasUnion` for `𝒮ᵥ`: every set has a union |
+| `Union` | the book's `hasUnion` for `𝒮̃ᵥ`: every set has a union |
 | `JP` | every small family `f : X → V♯` has a sheaf-mere joint presentation, `∥ (i : X) → Presentation (f i) ∥♯[ ℓ ]` |
 | `BP` | every small family of sets is sheaf-merely bounded by one set |
 

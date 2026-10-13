@@ -51,9 +51,9 @@ feeding them to an `elimProp`-defined code such as `∈-small`.
 
 | Claim | Status | Evidence |
 | --- | --- | --- |
-| `𝒮ᵥ ↾ isL₀ ⊨ T₀ + Union + Δ₀-Replacement`, a KP-like fragment with infinity, full ∈-induction, intuitionistic logic and `Δ₀` excluded middle | argued, not checked [E] | the stage bookkeeping of `L.Axioms.Basic` (directedness of stages via sums of notations, monotonicity, every element of a stage is definable at the next stage) transported to notations; Union holds because every element of a stage is a `defSet₀` and comes with an index type, and the union of an indexed family is `⋃₀` |
+| `𝒮̃ᵥ ↾ isL₀ ⊨ T₀ + Union + Δ₀-Replacement`, a KP-like fragment with infinity, full ∈-induction, intuitionistic logic and `Δ₀` excluded middle | argued, not checked [E] | the stage bookkeeping of `L.Axioms.Basic` (directedness of stages via sums of notations, monotonicity, every element of a stage is definable at the next stage) transported to notations; Union holds because every element of a stage is a `defSet₀` and comes with an index type, and the union of an indexed family is `⋃₀` |
 | Power set, full separation and choice stay at the full assumption | [E] | power set bounds the stages of all constructible subsets, which needs `𝒫V` (`Ω♯r`) and a small code of `isL` (`nr`); separation needs reflection (`nr`); choice needs the well-ordering development |
-| lifting theorem: under `Ω♯r`, for a `V♯`-ordinal `α` with the notation `I = ⟪ α ⟫`, `⌊ L₀ m ⌋ ≡ Lset (⟪α⟫↪ m)` by well-founded induction, using `⌊ 𝒟₀ t ⌋ ≡ 𝒟 ⌊ t ⌋` for transitive trees (`abs` plus extensionality); hence `isL₀ ≡ isL` and `𝒮ᵥ ↾ isL₀ ≡ 𝒮ʟ` | argued, not checked [E] | this would transport the resizing-free result onto the book's structure |
+| lifting theorem: under `Ω♯r`, for a `V♯`-ordinal `α` with the notation `I = ⟪ α ⟫`, `⌊ L₀ m ⌋ ≡ Lset (⟪α⟫↪ m)` by well-founded induction, using `⌊ 𝒟₀ t ⌋ ≡ 𝒟 ⌊ t ⌋` for transitive trees (`abs` plus extensionality); hence `isL₀ ≡ isL` and `𝒮̃ᵥ ↾ isL₀ ≡ 𝒮̃ʟ` | argued, not checked [E] | this would transport the resizing-free result onto the book's structure |
 | `Δ₀`-Collection holds in T₀ by the mere-presentation argument; Strong Collection does not | conjecture [E] | not probed; see [open-questions.md](../open-questions.md), F11 |
 
 ## The names route [E, L]

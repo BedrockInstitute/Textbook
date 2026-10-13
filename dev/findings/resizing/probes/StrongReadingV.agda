@@ -3,7 +3,7 @@
 -- description principle and Ω♯-resizing, with the assumptions (ds)(Ω♯r) of the book unchanged.
 --   (S1) cumulative stages: Vstage : V♯ → V♯ by ∈-recursion (the union of the power sets of the
 --        stages of the members), sealed at birth, and rankBelow: a set whose rank lies in α lies in
---        Vstage α, by ∈-induction on the set and with no hypothesis on α. Uses L.Rank (rank on V♯,
+--        Vstage α, by ∈-induction on the set and with no hypothesis on α. Uses V.Rank (rank on V♯,
 --        parameterized by Ω♯r) and the power set 𝒫V of V.Constructions (Ω♯r).
 --   (S2) stable∃V: under ds, a sheaf existential over the whole of V♯ with a stable body is stable.
 --        The argument of L.Stage.stable∃L with the rank in place of the constructible stage: the

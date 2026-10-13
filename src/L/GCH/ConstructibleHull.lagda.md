@@ -133,7 +133,7 @@ Two aliases name the structures in which formulas are read. The structure `𝒮�
 ```agda
 module CS = ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 
-module Ren = Sat 𝒮̃ʟ id using ( Agrees; ⊨-rename; ⊨-skip )
+module Ren = Sat 𝒮̃ʟ (sheafTruth _) id using ( Agrees; ⊨-rename; ⊨-skip )
 ```
 
 <!--en-->
@@ -2631,7 +2631,7 @@ The hull is built from formulas over the empty alphabet `⊥*`{.Agda}, whereas t
     sat-bridge k χ δ =
         cong (λ κ → let module I = DA.SemanticsM.At (⊥* {ℓ}) κ in δ I.⊨ χ)
           (funExt (λ b → ⊥*-rec b))
-      ∙ sym (⊨-map DA.𝒮M ε′ DA.ι χ δ)
+      ∙ sym (⊨-map DA.𝒮M (sheafTruth _) ε′ DA.ι χ δ)
 ```
 
 <!--en-->

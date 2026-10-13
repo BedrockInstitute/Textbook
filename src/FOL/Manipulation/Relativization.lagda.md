@@ -13,8 +13,8 @@ module FOL.Manipulation.Relativization where
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; module Connectives )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
+open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.Syntax using
   ( con; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using
@@ -24,21 +24,21 @@ import FOL.Semantics
 
 <!--en-->
 
-Relativization replaces each unbounded quantifier by one bounded by a chosen constant. The transformed formula is Δ₀, and its ordinary satisfaction agrees with a semantics in which the original formula's unbounded quantifiers range only over members of the chosen set. The chapter builds three pieces in order: the rewriting operator itself, a witness that its output lies in the Δ₀ class of the Lévy hierarchy (see the chapter on that hierarchy for the definition of bounded formulas), and the correctness theorem identifying the meaning of the rewrite with bounded quantification over the chosen set. The setting is deliberately general: formulas may have constants from any type `K`, and the semantics may take values in the null propositions `Ω♯⁺ ℓ`{.Agda} through a structure `𝒮`, so the theorem applies wherever a genuine ZF-like structure is later supplied.
+Relativization replaces each unbounded quantifier by one bounded by a chosen constant. The transformed formula is Δ₀, and its ordinary satisfaction agrees with a semantics in which the original formula's unbounded quantifiers range only over members of the chosen set. The chapter builds three pieces in order: the rewriting operator itself, a witness that its output lies in the Δ₀ class of the Lévy hierarchy (see the chapter on that hierarchy for the definition of bounded formulas), and the correctness theorem identifying the meaning of the rewrite with bounded quantification over the chosen set. The setting is deliberately general: formulas may have constants from any type `K`, and the semantics takes values in any type `Ω` of truth values through a structure `𝒮` and a truth-value object over its carrier, so the theorem applies wherever a genuine ZF-like structure is later supplied.
 <!--zh-->
 
-相对化把每个无界量词替换为受选定常元约束的量词。变换后的公式是 Δ₀，并且其通常满足关系与一种语义相符；在该语义中，原公式的无界量词只在选定集合的元素上取值。本章依次构造三件东西：改写算子本身、说明其输出落在 Lévy 层谱中 Δ₀ 类的见证 (有界公式的定义见 Lévy 层谱一章)，以及把改写结果的含义同选定集合上的有界量化相认同的正确性定理。论述保持一般性：公式可以带有任意类型 `K` 的常元，语义也可以通过结构 `𝒮` 取值于零化命题 `Ω♯⁺ ℓ`{.Agda}。
+相对化把每个无界量词替换为受选定常元约束的量词。变换后的公式是 Δ₀，并且其通常满足关系与一种语义相符；在该语义中，原公式的无界量词只在选定集合的元素上取值。本章依次构造三件东西：改写算子本身、说明其输出落在 Lévy 层谱中 Δ₀ 类的见证 (有界公式的定义见 Lévy 层谱一章)，以及把改写结果的含义同选定集合上的有界量化相认同的正确性定理。论述保持一般性：公式可以带有任意类型 `K` 的常元，语义经由结构 `𝒮` 及其载体上的真值对象取值于任意真值类型 `Ω`。
 <!--ja-->
 
-相対化は、各非有界量化子を選んだ定数で有界化する。変換後の論理式は Δ₀ であり、その通常の充足関係は、元の論理式の非有界量化子を選んだ集合の要素だけにわたらせる意味論と一致する。本章は三つの要素をこの順に構築する。すなわち、書き換え演算子そのもの、その出力が Lévy 階層の Δ₀ クラスに属することの証拠 (有界論理式の定義は Lévy 階層の章を参照)、そして書き換えの意味を選んだ集合の上の有界量化と同一視する正当性定理である。議論は一般的に保たれている。論理式は任意の型 `K` の定数を持つことができ、意味論も構造 `𝒮` を通じて零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとれる。
+相対化は、各非有界量化子を選んだ定数で有界化する。変換後の論理式は Δ₀ であり、その通常の充足関係は、元の論理式の非有界量化子を選んだ集合の要素だけにわたらせる意味論と一致する。本章は三つの要素をこの順に構築する。すなわち、書き換え演算子そのもの、その出力が Lévy 階層の Δ₀ クラスに属することの証拠 (有界論理式の定義は Lévy 階層の章を参照)、そして書き換えの意味を選んだ集合の上の有界量化と同一視する正当性定理である。議論は一般的に保たれている。論理式は任意の型 `K` の定数を持つことができ、意味論は構造 `𝒮` とその台の上の真理値対象を通じて、任意の真理値の型 `Ω` に値をとる。
 <!--/-->
 
 <!--en-->
-The setting: formulas may mention constants from an arbitrary type `K`, and satisfaction may take values in the null propositions `Ω♯⁺ ℓ`{.Agda} through a structure `𝒮`. Consider a formula with an unbounded quantifier, for example `∃̇ (x ∈̇ y)`, which asks for some element of the whole universe belonging to `y`. Given a constant `c`, relativization rewrites the quantifier by supplying it with the bound `con c`: the result is `∃̇∈ (con c) (x ∈̇ y)`, which asks only for a member of `y` that lies in whatever the constant `c` names. No other part of the formula changes. This rewriting is purely syntactic; whether the rewritten formula still expresses the original intention is a separate semantic question, taken up in the correctness section.
+The setting: formulas may mention constants from an arbitrary type `K`, and satisfaction takes values in a type `Ω` of truth values through a structure `𝒮` and a truth-value object over its carrier. Consider a formula with an unbounded quantifier, for example `∃̇ (x ∈̇ y)`, which asks for some element of the whole universe belonging to `y`. Given a constant `c`, relativization rewrites the quantifier by supplying it with the bound `con c`: the result is `∃̇∈ (con c) (x ∈̇ y)`, which asks only for a member of `y` that lies in whatever the constant `c` names. No other part of the formula changes. This rewriting is purely syntactic; whether the rewritten formula still expresses the original intention is a separate semantic question, taken up in the correctness section.
 <!--zh-->
-先看论域：公式可以带有来自任意类型 `K` 的常元，满足关系可以通过结构 `𝒮` 取值于零化命题 `Ω♯⁺ ℓ`{.Agda}。设一条公式含无界量词，例如 `∃̇ (x ∈̇ y)`，它问的是整个宇宙中是否有元素属于 `y`。给定常元 `c`，相对化改写这个量词的方式是为它补上界限 `con c`：结果为 `∃̇∈ (con c) (x ∈̇ y)`，它只问是否有属于 `y` 的元素同时落在常元 `c` 所指称者之中。公式的其余部分一概不变。这种改写纯粹是语法的；改写后的公式是否仍表达原意，是另一个语义问题，留待正确性一节处理。
+先看论域：公式可以带有来自任意类型 `K` 的常元，满足关系经由结构 `𝒮` 及其载体上的真值对象取值于真值类型 `Ω`。设一条公式含无界量词，例如 `∃̇ (x ∈̇ y)`，它问的是整个宇宙中是否有元素属于 `y`。给定常元 `c`，相对化改写这个量词的方式是为它补上界限 `con c`：结果为 `∃̇∈ (con c) (x ∈̇ y)`，它只问是否有属于 `y` 的元素同时落在常元 `c` 所指称者之中。公式的其余部分一概不变。这种改写纯粹是语法的；改写后的公式是否仍表达原意，是另一个语义问题，留待正确性一节处理。
 <!--ja-->
-舞台を整える。論理式は任意の型 `K` の定数を含むことができ、充足関係は構造 `𝒮` を通じて零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとれる。非有界量化子を含む論理式、たとえば `∃̇ (x ∈̇ y)` を考えてほしい。これは宇宙全体の中に `y` に属する要素があるかと問う。定数 `c` が与えられると、相対化はこの量化子に境界 `con c` を補って書き換える。結果は `∃̇∈ (con c) (x ∈̇ y)` であり、`y` に属する要素のうち、定数 `c` の指すものに属するものがあるかだけを問う。論理式の他の部分はまったく変わらない。この書き換えは純粋に構文的なものである。書き換え後の論理式が依然として本来の意図を表すかどうかは別の意味論的な問題であり、正当性の節で扱う。
+舞台を整える。論理式は任意の型 `K` の定数を含むことができ、充足関係は構造 `𝒮` とその台の上の真理値対象を通じて真理値の型 `Ω` に値をとる。非有界量化子を含む論理式、たとえば `∃̇ (x ∈̇ y)` を考えてほしい。これは宇宙全体の中に `y` に属する要素があるかと問う。定数 `c` が与えられると、相対化はこの量化子に境界 `con c` を補って書き換える。結果は `∃̇∈ (con c) (x ∈̇ y)` であり、`y` に属する要素のうち、定数 `c` の指すものに属するものがあるかだけを問う。論理式の他の部分はまったく変わらない。この書き換えは純粋に構文的なものである。書き換え後の論理式が依然として本来の意図を表すかどうかは別の意味論的な問題であり、正当性の節で扱う。
 <!--/-->
 
 <!--en-->
@@ -162,29 +162,30 @@ All ten cases are now covered, and the recursion on φ guarantees the witness ex
 <!--en-->
 ## Correctness
 
-The comparison semantics interprets the original formula while restricting only its unbounded quantifiers to the value of the chosen bound. Structural induction shows that this is exactly the ordinary semantics of the relativized formula. Two semantics are therefore in play: the standard one `γ ⊨ _` from `FOL.Semantics`, and the auxiliary relation `γ ⊨ᴬ _` defined here, which agrees with the standard one at every connective, atom, and bounded quantifier, and differs only at `∃̇` and `∀̇`, where it adds the condition that the bound variable lies in the chosen set. The theorem to prove is the path `(γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)`, so the two relations must land in a type with an identity type; this is why the module is parameterized by a structure `𝒮` whose truth values are the null propositions `Ω♯⁺ ℓ`{.Agda}, and a constant interpretation `ι`.
+The comparison semantics interprets the original formula while restricting only its unbounded quantifiers to the value of the chosen bound. Structural induction shows that this is exactly the ordinary semantics of the relativized formula. Two semantics are therefore in play: the standard one `γ ⊨ _` from `FOL.Semantics`, and the auxiliary relation `γ ⊨ᴬ _` defined here, which agrees with the standard one at every connective, atom, and bounded quantifier, and differs only at `∃̇` and `∀̇`, where it adds the condition that the bound variable lies in the chosen set. The theorem to prove is the path `(γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)`, so the two relations must land in a type with an identity type; this is why the module is parameterized by a structure `𝒮` whose truth values lie in a type `Ω`, a truth-value object `𝒯` over its carrier, and a constant interpretation `ι`, and why both relations return elements of `Ω`.
 <!--zh-->
 ## 正确性
 
-比较语义解释原公式，但只把其中的无界量词限制到所选界的取值。结构归纳表明，这恰好是相对化公式的通常语义。因此这里同时有两个语义：来自 `FOL.Semantics` 的标准语义 `γ ⊨ _`，以及这里定义的辅助关系 `γ ⊨ᴬ _`；后者在每个联结词、原子式和有界量词处与标准语义一致，只在 `∃̇` 与 `∀̇` 处不同，它附加了约束变元属于选定集合的条件。要证的定理是路径 `(γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)`，所以两个关系必须落在有同一类型的类型中；这正是模块以真值为零化命题 `Ω♯⁺ ℓ`{.Agda} 的结构 `𝒮` 与常元解释 `ι` 为参数的原因。
+比较语义解释原公式，但只把其中的无界量词限制到所选界的取值。结构归纳表明，这恰好是相对化公式的通常语义。因此这里同时有两个语义：来自 `FOL.Semantics` 的标准语义 `γ ⊨ _`，以及这里定义的辅助关系 `γ ⊨ᴬ _`；后者在每个联结词、原子式和有界量词处与标准语义一致，只在 `∃̇` 与 `∀̇` 处不同，它附加了约束变元属于选定集合的条件。要证的定理是路径 `(γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)`，所以两个关系必须落在有同一类型的类型中；这正是模块以真值取于类型 `Ω` 的结构 `𝒮`、其载体上的真值对象 `𝒯` 与常元解释 `ι` 为参数、且两个关系都返回 `Ω` 的元素的原因。
 <!--ja-->
 ## 正当性
 
-比較用の意味論は元の論理式を解釈し、非有界量化子だけを選んだ境界の値へ制限する。構造帰納法により、これは相対化した論理式の通常の意味論とちょうど一致する。ここには二つの意味論が登場する。`FOL.Semantics` からの標準的な `γ ⊨ _` と、ここで定義する補助関係 `γ ⊨ᴬ _` である。補助関係 `γ ⊨ᴬ _` はすべての結合子、原子式、有界量化子で標準のものと一致し、`∃̇` と `∀̇` でのみ異なり、束縛変数が選んだ集合に属するという条件を付け加える。証明すべき定理はパス `(γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)` なので、二つの関係は同一性の型をもつ型に値をとらねばならない。これが、モジュールが真理値が零化命題 `Ω♯⁺ ℓ`{.Agda} である構造 `𝒮` と定数の解釈 `ι` をパラメータとする理由である。
+比較用の意味論は元の論理式を解釈し、非有界量化子だけを選んだ境界の値へ制限する。構造帰納法により、これは相対化した論理式の通常の意味論とちょうど一致する。ここには二つの意味論が登場する。`FOL.Semantics` からの標準的な `γ ⊨ _` と、ここで定義する補助関係 `γ ⊨ᴬ _` である。補助関係 `γ ⊨ᴬ _` はすべての結合子、原子式、有界量化子で標準のものと一致し、`∃̇` と `∀̇` でのみ異なり、束縛変数が選んだ集合に属するという条件を付け加える。証明すべき定理はパス `(γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)` なので、二つの関係は同一性の型をもつ型に値をとらねばならない。これが、モジュールが真理値が型 `Ω` にある構造 `𝒮`、その台の上の真理値対象 `𝒯`、定数の解釈 `ι` をパラメータとし、二つの関係がどちらも `Ω` の要素を返す理由である。
 <!--/-->
 
 <!--en-->
-To compare the two readings, fix a ZF structure `𝒮` with domain `S` and truth values in `Ω♯⁺ ℓ`{.Agda}, an interpretation `ι` assigning each constant symbol a carrier element, and a distinguished constant `c`. The standard semantics `γ ⊨ _` and term evaluation `⟦_⟧` come from `FOL.Semantics`, for the truth-value object `sheafTruth`{.Agda} of the null propositions and the given `ι`. To these data the section adds a companion relation `γ ⊨ᴬ _`, which interprets the original formula exactly as the standard semantics does, except that its unbounded quantifiers are restricted to a single carrier element `A`, the denotation `ι c` of the chosen constant. At atoms, connectives, falsity, and bounded quantifiers the companion is meant to agree with the standard semantics; it differs only where unbounded quantification is replaced by quantification inside `A`. The argument uses the relations of `𝒮` and the operations of `Ω♯⁺ ℓ`{.Agda} directly.
+To compare the two readings, fix a ZF structure `𝒮` with domain `S` and truth values in a type `Ω`, a truth-value object `𝒯` over `S`, an interpretation `ι` assigning each constant symbol a carrier element, and a distinguished constant `c`. The standard semantics `γ ⊨ _` and term evaluation `⟦_⟧` come from `FOL.Semantics`, for `𝒯` and the given `ι`. The book uses two truth-value objects: `stableTruth` gives the [stable reading]{.term-ref #stable-reading}, the logic in which the book states set theory, and `sheafTruth` gives the strong form that constructions provide; the argument holds for both. To these data the section adds a companion relation `γ ⊨ᴬ _`, which interprets the original formula exactly as the standard semantics does, except that its unbounded quantifiers are restricted to a single carrier element `A`, the denotation `ι c` of the chosen constant. At atoms, connectives, falsity, and bounded quantifiers the companion is meant to agree with the standard semantics; it differs only where unbounded quantification is replaced by quantification inside `A`. The argument uses the relations of `𝒮` and the operations of `𝒯` directly; the latter are used qualified through the private name `T`, as in `T._∧_` and `T.∃[_]`.
 <!--zh-->
-为了比较两种读法，固定一个论域为 `S`、真值取 `Ω♯⁺ ℓ`{.Agda} 的 ZF 结构 `𝒮`、给每个常元符号指派载体元素的解释 `ι`，以及特选常元 `c`。标准语义 `γ ⊨ _` 与词项求值 `⟦_⟧` 来自 `FOL.Semantics`，针对零化命题的真值对象 `sheafTruth`{.Agda} 与给定的 `ι`。本节在这些数据之上添加一个伴随关系 `γ ⊨ᴬ _`：它按标准语义解释原公式，只是把其中的无界量词限制到单个载体元素 `A`，即所选常元的指称 `ι c`。在原子式、联结词、伪式与有界量词处，伴随关系应与标准语义一致；它只在无界量化被换成 `A` 内部量化之处不同。论证直接使用 `𝒮` 的关系与 `Ω♯⁺ ℓ`{.Agda} 的运算。
+为了比较两种读法，固定一个论域为 `S`、真值取于类型 `Ω` 的 ZF 结构 `𝒮`、`S` 上的真值对象 `𝒯`、给每个常元符号指派载体元素的解释 `ι`，以及特选常元 `c`。标准语义 `γ ⊨ _` 与词项求值 `⟦_⟧` 来自 `FOL.Semantics`，针对 `𝒯` 与给定的 `ι`。本书用到两个真值对象：`stableTruth` 给出[稳定读法]{.term-ref #stable-reading}，即本书陈述集合论所用的逻辑；`sheafTruth` 给出构造所提供的强形式；论证对两者都成立。本节在这些数据之上添加一个伴随关系 `γ ⊨ᴬ _`：它按标准语义解释原公式，只是把其中的无界量词限制到单个载体元素 `A`，即所选常元的指称 `ι c`。在原子式、联结词、伪式与有界量词处，伴随关系应与标准语义一致；它只在无界量化被换成 `A` 内部量化之处不同。论证直接使用 `𝒮` 的关系与 `𝒯` 的运算，后者经私有名字 `T` 限定地使用，如 `T._∧_` 与 `T.∃[_]`。
 <!--ja-->
-二つの読みを比較するために、台 `S` と `Ω♯⁺ ℓ`{.Agda} に値をとる真理値をもつ ZF 構造 `𝒮`、各定数記号に台の要素を割り当てる解釈 `ι`、そして注目の定数 `c` を固定する。標準の意味論 `γ ⊨ _` と項の評価 `⟦_⟧` は、零化命題の真理値対象 `sheafTruth`{.Agda} と与えられた `ι` に対して `FOL.Semantics` から得られる。この節はこれらのデータに伴う関係 `γ ⊨ᴬ _` を加える。これは元の論理式を標準の意味論どおりに解釈するが、非有界量化子だけを一つの台の要素 `A`、すなわち選んだ定数の表示 `ι c` に制限する。原子式、結合子、偽、有界量化子では伴う関係は標準の意味論と一致するはずであり、異なるのは無界量化が `A` の内部での量化に置き換わる箇所だけである。議論は `𝒮` の関係と `Ω♯⁺ ℓ`{.Agda} の演算を直接用いる。
+二つの読みを比較するために、台 `S` と型 `Ω` に値をとる真理値をもつ ZF 構造 `𝒮`、`S` の上の真理値対象 `𝒯`、各定数記号に台の要素を割り当てる解釈 `ι`、そして注目の定数 `c` を固定する。標準の意味論 `γ ⊨ _` と項の評価 `⟦_⟧` は、`𝒯` と与えられた `ι` に対して `FOL.Semantics` から得られる。本書は真理値対象を二つ使う。`stableTruth` は本書が集合論を述べる論理である[安定な読み方]{.term-ref #stable-reading}を与え、`sheafTruth` は構成が与える強い形を与える。議論は両方について成り立つ。この節はこれらのデータに伴う関係 `γ ⊨ᴬ _` を加える。これは元の論理式を標準の意味論どおりに解釈するが、非有界量化子だけを一つの台の要素 `A`、すなわち選んだ定数の表示 `ι c` に制限する。原子式、結合子、偽、有界量化子では伴う関係は標準の意味論と一致するはずであり、異なるのは無界量化が `A` の内部での量化に置き換わる箇所だけである。議論は `𝒮` の関係と `𝒯` の演算を直接用いる。後者は非公開の名前 `T` を通して修飾して使い、`T._∧_` や `T.∃[_]` のように書く。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Correct {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
+module Correct {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
+               (𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT)
                {ℓc} {K : Type ℓc} (ι : K → ZFStructure.S 𝒮) (c : K) where
 ```
 </summary>
@@ -192,16 +193,16 @@ module Correct {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
 
 ```agda
   open ZFStructure 𝒮
-  open Connectives {ℓ}
-  open module Sem = FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+  private module T = TruthValues 𝒯
+  open module Sem = FOL.Semantics 𝒮 𝒯 using ( module At )
 ```
 
 <!--en-->
-The bound is named once and for all: `A = ι c`{.Agda}, the carrier element denoted by the chosen constant. The relation `γ ⊨ᴬ φ`{.Agda} takes an environment `γ : Vec S n`{.Agda} and a formula `φ`{.Agda} of the same arity `n`{.Agda}, and returns a truth value in `Ω♯⁺ ℓ`{.Agda}, just as the standard satisfaction does. The superscript ᴬ records that quantifiers are relativized to `A`{.Agda}; the clauses follow, and only the unbounded quantifier clauses will differ from the standard ones.
+The bound is named once and for all: `A = ι c`{.Agda}, the carrier element denoted by the chosen constant. The relation `γ ⊨ᴬ φ`{.Agda} takes an environment `γ : Vec S n`{.Agda} and a formula `φ`{.Agda} of the same arity `n`{.Agda}, and returns a truth value in `Ω`{.Agda}, just as the standard satisfaction does. The superscript ᴬ records that quantifiers are relativized to `A`{.Agda}; the clauses follow, and only the unbounded quantifier clauses will differ from the standard ones.
 <!--zh-->
-界限被一次性命名：`A = ι c`{.Agda}，即所选常元指称的载体元素。关系 `γ ⊨ᴬ φ`{.Agda} 取环境 `γ : Vec S n`{.Agda} 与同元数 `n`{.Agda} 的公式 `φ`{.Agda}，返回 `Ω♯⁺ ℓ`{.Agda} 中的真值，与标准满足关系一样。上标 ᴬ 记录量词被相对化到 `A`{.Agda}；下面给出各子句，其中只有无界量词子句与标准者不同。
+界限被一次性命名：`A = ι c`{.Agda}，即所选常元指称的载体元素。关系 `γ ⊨ᴬ φ`{.Agda} 取环境 `γ : Vec S n`{.Agda} 与同元数 `n`{.Agda} 的公式 `φ`{.Agda}，返回 `Ω`{.Agda} 中的真值，与标准满足关系一样。上标 ᴬ 记录量词被相对化到 `A`{.Agda}；下面给出各子句，其中只有无界量词子句与标准者不同。
 <!--ja-->
-境界は一度だけ名付けられる。`A = ι c`{.Agda}、すなわち選んだ定数が表示する台の要素である。関係 `γ ⊨ᴬ φ`{.Agda} は環境 `γ : Vec S n`{.Agda} と同じアリティ `n`{.Agda} の論理式 `φ`{.Agda} を取り、標準の充足と同様に`Ω♯⁺ ℓ`{.Agda} の真理値を返す。上付きの ᴬ は量化子が `A`{.Agda} に相対化されていることを示す。続く節のうち、標準と異なるのは非有界量化子の節だけである。
+境界は一度だけ名付けられる。`A = ι c`{.Agda}、すなわち選んだ定数が表示する台の要素である。関係 `γ ⊨ᴬ φ`{.Agda} は環境 `γ : Vec S n`{.Agda} と同じアリティ `n`{.Agda} の論理式 `φ`{.Agda} を取り、標準の充足と同様に `Ω`{.Agda} の真理値を返す。上付きの ᴬ は量化子が `A`{.Agda} に相対化されていることを示す。続く節のうち、標準と異なるのは非有界量化子の節だけである。
 <!--/-->
 
 ```agda
@@ -211,55 +212,55 @@ The bound is named once and for all: `A = ι c`{.Agda}, the carrier element deno
   A = ι c
 
   infix 4 _⊨ᴬ_
-  _⊨ᴬ_ : ∀ {n} → Vec S n → Formula K n → Ω♯⁺ ℓ
+  _⊨ᴬ_ : ∀ {n} → Vec S n → Formula K n → Ω
 ```
 
 <!--en-->
-The first five clauses copy the standard semantics verbatim: atoms become the structure's membership and equality, valued in `Ω♯⁺ ℓ`{.Agda}, applied to the denotations `⟦ t ⟧ γ` and `⟦ u ⟧ γ`, connectives become the logical operations `∧̃`, `∨̃`, `⇒̃`, and falsity becomes `⊥̃`. This is deliberate: at these shapes there is nothing to relativize, and making the clauses definitionally identical to the standard ones is what will let the corresponding correctness cases be proved by `refl`. The recursion is again structural, so `⊨ᴬ` is total.
+The first five clauses copy the standard semantics verbatim: atoms become the structure's membership and equality, valued in `Ω`{.Agda}, applied to the denotations `⟦ t ⟧ γ` and `⟦ u ⟧ γ`, connectives become the operations `T._∧_`, `T._∨_`, `T._⇒_` of the truth-value object, and falsity becomes `T.⊥`. This is deliberate: at these shapes there is nothing to relativize, and making the clauses definitionally identical to the standard ones is what will let the corresponding correctness cases be proved by `refl`. The recursion is again structural, so `⊨ᴬ` is total.
 <!--zh-->
-前五条子句逐字复制标准语义：原子式成为结构中取值于 `Ω♯⁺ ℓ`{.Agda} 的成员关系与等词，作用于指称 `⟦ t ⟧ γ` 与 `⟦ u ⟧ γ`；联结词成为逻辑运算 `∧̃`、`∨̃`、`⇒̃`；伪式成为 `⊥̃`。这是有意的：在这些形状上没有可相对化之物，而让这些子句与标准子句定义性地相同，正是相应正确性情形能由 `refl` 证明的原因。递归同样是结构性的，故 `⊨ᴬ` 是全函数。
+前五条子句逐字复制标准语义：原子式成为结构中取值于 `Ω`{.Agda} 的成员关系与等词，作用于指称 `⟦ t ⟧ γ` 与 `⟦ u ⟧ γ`；联结词成为真值对象的运算 `T._∧_`、`T._∨_`、`T._⇒_`；伪式成为 `T.⊥`。这是有意的：在这些形状上没有可相对化之物，而让这些子句与标准子句定义性地相同，正是相应正确性情形能由 `refl` 证明的原因。递归同样是结构性的，故 `⊨ᴬ` 是全函数。
 <!--ja-->
-最初の五つの節は標準の意味論をそのまま写す。原子式は、指示 `⟦ t ⟧ γ` と `⟦ u ⟧ γ` に対する、構造の `Ω♯⁺ ℓ`{.Agda} に値をとる所属と等号になり、結合子は論理演算 `∧̃`、`∨̃`、`⇒̃` になり、偽は `⊥̃` になる。これは意図的である。これらの形では相対化すべきものがなく、これらの節を標準のものと定義的に同一にしておくことが、対応する正当性のケースを `refl` で証明できる理由になる。再帰はここでも構造的であり、`⊨ᴬ` は全関数である。
+最初の五つの節は標準の意味論をそのまま写す。原子式は、指示 `⟦ t ⟧ γ` と `⟦ u ⟧ γ` に対する、構造の `Ω`{.Agda} に値をとる所属と等号になり、結合子は真理値対象の演算 `T._∧_`、`T._∨_`、`T._⇒_` になり、偽は `T.⊥` になる。これは意図的である。これらの形では相対化すべきものがなく、これらの節を標準のものと定義的に同一にしておくことが、対応する正当性のケースを `refl` で証明できる理由になる。再帰はここでも構造的であり、`⊨ᴬ` は全関数である。
 <!--/-->
 
 ```agda
   γ ⊨ᴬ (t ∈̇ u)  = ⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ
   γ ⊨ᴬ (t ≐ u)  = ⟦ t ⟧ γ ≈ˢ ⟦ u ⟧ γ
-  γ ⊨ᴬ (φ ∧̇ ψ)  = (γ ⊨ᴬ φ) ∧̃ (γ ⊨ᴬ ψ)
-  γ ⊨ᴬ (φ ∨̇ ψ)  = (γ ⊨ᴬ φ) ∨̃ (γ ⊨ᴬ ψ)
-  γ ⊨ᴬ (φ ⇒̇ ψ)  = (γ ⊨ᴬ φ) ⇒̃ (γ ⊨ᴬ ψ)
+  γ ⊨ᴬ (φ ∧̇ ψ)  = (γ ⊨ᴬ φ) T.∧ (γ ⊨ᴬ ψ)
+  γ ⊨ᴬ (φ ∨̇ ψ)  = (γ ⊨ᴬ φ) T.∨ (γ ⊨ᴬ ψ)
+  γ ⊨ᴬ (φ ⇒̇ ψ)  = (γ ⊨ᴬ φ) T.⇒ (γ ⊨ᴬ ψ)
 ```
 
 <!--en-->
-The quantifier clauses are where the two semantics differ. For the unbounded existential, `γ ⊨ᴬ (∃̇ φ)` is the indexed join, the sheaf existential `∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ ((x ∷ γ) ⊨ᴬ φ)`: it ranges over all carrier elements `x`{.Agda} and conjoins the proposition-valued guard `x ∈ˢ A`. Dually, the unbounded universal uses `∀̃[ x ∶ S ] P x` with the implication guard `x ∈ˢ A ⇒̃ _`. The bounded clauses already restrict their quantifier to a term, evaluated in the original environment `γ`; their guards use `⟦ t ⟧ γ` rather than `A`, and otherwise match the standard reading exactly. Only the operations occurring in the definition are stated here; no law making a guard a two-valued decision is used.
+The quantifier clauses are where the two semantics differ. For the unbounded existential, `γ ⊨ᴬ (∃̇ φ)` is the existential of the truth-value object, `T.∃[ (λ x → (x ∈ˢ A) T.∧ ((x ∷ γ) ⊨ᴬ φ)) ]`: it ranges over all carrier elements `x`{.Agda} and conjoins the proposition-valued guard `x ∈ˢ A`. Dually, the unbounded universal uses `T.∀[_]` with the implication guard `(x ∈ˢ A) T.⇒ _`. The bounded clauses already restrict their quantifier to a term, evaluated in the original environment `γ`; their guards use `⟦ t ⟧ γ` rather than `A`, and otherwise match the standard reading exactly. Only the operations occurring in the definition are stated here; no law making a guard a two-valued decision is used.
 <!--zh-->
-量词子句是两种语义分岔之处。无界存在量词的 `γ ⊨ᴬ (∃̇ φ)` 是带下标的并，即层化存在量化 `∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ ((x ∷ γ) ⊨ᴬ φ)`：它遍历所有载体元素 `x`{.Agda}，并合取命题卫式 `x ∈ˢ A`。对偶地，无界全称量词用 `∀̃[ x ∶ S ] P x` 配蕴涵卫式 `x ∈ˢ A ⇒̃ _`。有界子句本就把量词限制到一个词项，该词项在原环境 `γ` 中求值；其卫式用的是 `⟦ t ⟧ γ` 而非 `A`，其余与标准读法完全一致。这里仅陈述定义所用的运算，并未用到使卫式成为二值判定的定律。
+量词子句是两种语义分岔之处。无界存在量词的 `γ ⊨ᴬ (∃̇ φ)` 是真值对象的存在量化 `T.∃[ (λ x → (x ∈ˢ A) T.∧ ((x ∷ γ) ⊨ᴬ φ)) ]`：它遍历所有载体元素 `x`{.Agda}，并合取命题卫式 `x ∈ˢ A`。对偶地，无界全称量词用 `T.∀[_]` 配蕴涵卫式 `(x ∈ˢ A) T.⇒ _`。有界子句本就把量词限制到一个词项，该词项在原环境 `γ` 中求值；其卫式用的是 `⟦ t ⟧ γ` 而非 `A`，其余与标准读法完全一致。这里仅陈述定义所用的运算，并未用到使卫式成为二值判定的定律。
 <!--ja-->
-量化子の節が二つの意味論が分かれる場所である。非有界な存在量化子に対する `γ ⊨ᴬ (∃̇ φ)` は、添字付きの結合、すなわち層化存在量化 `∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ ((x ∷ γ) ⊨ᴬ φ)` である。すべての台の要素 `x`{.Agda} をわたり、命題であるガード `x ∈ˢ A` を連言する。双対に、非有界な全称量化子は含意のガード `x ∈ˢ A ⇒̃ _` を伴う `∀̃[ x ∶ S ] P x` を使う。有界な節はもともと量化子を項に制限しており、その項は元の環境 `γ` で評価される。ガードは `A` ではなく `⟦ t ⟧ γ` を用い、それ以外は標準の読みと正確に一致する。ここでは定義に現れる演算だけを述べており、ガードを二値判定にする法則は用いていない。
+量化子の節が二つの意味論が分かれる場所である。非有界な存在量化子に対する `γ ⊨ᴬ (∃̇ φ)` は、真理値対象の存在量化 `T.∃[ (λ x → (x ∈ˢ A) T.∧ ((x ∷ γ) ⊨ᴬ φ)) ]` である。すべての台の要素 `x`{.Agda} をわたり、命題であるガード `x ∈ˢ A` を連言する。双対に、非有界な全称量化子は含意のガード `(x ∈ˢ A) T.⇒ _` を伴う `T.∀[_]` を使う。有界な節はもともと量化子を項に制限しており、その項は元の環境 `γ` で評価される。ガードは `A` ではなく `⟦ t ⟧ γ` を用い、それ以外は標準の読みと正確に一致する。ここでは定義に現れる演算だけを述べており、ガードを二値判定にする法則は用いていない。
 <!--/-->
 
 ```agda
-  γ ⊨ᴬ ⊥̇        = ⊥̃
-  γ ⊨ᴬ (∃̇ φ)    = ∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ ((x ∷ γ) ⊨ᴬ φ)
-  γ ⊨ᴬ (∀̇ φ)    = ∀̃[ x ∶ S ] (x ∈ˢ A) ⇒̃ ((x ∷ γ) ⊨ᴬ φ)
-  γ ⊨ᴬ (∀̇∈ t φ) = ∀̃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ⇒̃ ((x ∷ γ) ⊨ᴬ φ)
-  γ ⊨ᴬ (∃̇∈ t φ) = ∃̃[ x ∶ S ] (x ∈ˢ ⟦ t ⟧ γ) ∧̃ ((x ∷ γ) ⊨ᴬ φ)
+  γ ⊨ᴬ ⊥̇        = T.⊥
+  γ ⊨ᴬ (∃̇ φ)    = T.∃[ (λ x → (x ∈ˢ A) T.∧ ((x ∷ γ) ⊨ᴬ φ)) ]
+  γ ⊨ᴬ (∀̇ φ)    = T.∀[ (λ x → (x ∈ˢ A) T.⇒ ((x ∷ γ) ⊨ᴬ φ)) ]
+  γ ⊨ᴬ (∀̇∈ t φ) = T.∀[ (λ x → (x ∈ˢ ⟦ t ⟧ γ) T.⇒ ((x ∷ γ) ⊨ᴬ φ)) ]
+  γ ⊨ᴬ (∃̇∈ t φ) = T.∃[ (λ x → (x ∈ˢ ⟦ t ⟧ γ) T.∧ ((x ∷ γ) ⊨ᴬ φ)) ]
 ```
 
 <!--en-->
-Correctness is then one structural induction: the standard meaning of `relativize c φ` equals the `A`-bounded meaning of `φ`. The atoms are `refl`; the two clauses the operator actually changes are exactly where the standard semantics of `∃̇∈ (con c) _` unfolds, by computation, to the companion's clause, since `⟦ con c ⟧ γ` is `A`; everything else is congruence. The conclusion is a path in the type `Ω♯⁺ ℓ`{.Agda} of truth values, not a mere iff, so the two truth values are identified outright and can be transported along in later arguments.
+Correctness is then one structural induction: the standard meaning of `relativize c φ` equals the `A`-bounded meaning of `φ`. The atoms are `refl`; the two clauses the operator actually changes are exactly where the standard semantics of `∃̇∈ (con c) _` unfolds, by computation, to the companion's clause, since `⟦ con c ⟧ γ` is `A`; everything else is congruence. The conclusion is a path in the type `Ω`{.Agda} of truth values, not a mere iff, so the two truth values are identified outright and can be transported along in later arguments.
 <!--zh-->
-正确性由结构归纳证明：`relativize c φ` 的标准含义等于 `φ` 的 `A`-有界含义。原子情形是 `refl`；算子实际改动的两个量词子句，正是标准语义按计算把 `∃̇∈ (con c) _` 展开为相应子句之处，因为 `⟦ con c ⟧ γ` 就是 `A`；其余情形都是同余。结论是真值类型 `Ω♯⁺ ℓ`{.Agda} 中的路径，而不仅仅是当且仅当，所以两个真值被直接同一，可在日后的论证中沿其传输。
+正确性由结构归纳证明：`relativize c φ` 的标准含义等于 `φ` 的 `A`-有界含义。原子情形是 `refl`；算子实际改动的两个量词子句，正是标准语义按计算把 `∃̇∈ (con c) _` 展开为相应子句之处，因为 `⟦ con c ⟧ γ` 就是 `A`；其余情形都是同余。结论是真值类型 `Ω`{.Agda} 中的路径，而不仅仅是当且仅当，所以两个真值被直接同一，可在日后的论证中沿其传输。
 <!--ja-->
-正当性は一つの構造帰納法で示される。`relativize c φ` の標準的な意味は、`φ` の `A`-有界な意味と等しいのである。原子式のケースは `refl` であり、演算子が実際に変更する二つの量化子の節は、`⟦ con c ⟧ γ` が `A` であるため、`∃̇∈ (con c) _` の標準的な意味論が対応する節へと計算によって展開される箇所そのものである。残りはすべて合同性である。結論は単なる同値でなく真理値の型 `Ω♯⁺ ℓ`{.Agda} の中のパスなので、二つの真理値はそのまま同一視され、後の議論でそれに沿って輸送できる。
+正当性は一つの構造帰納法で示される。`relativize c φ` の標準的な意味は、`φ` の `A`-有界な意味と等しいのである。原子式のケースは `refl` であり、演算子が実際に変更する二つの量化子の節は、`⟦ con c ⟧ γ` が `A` であるため、`∃̇∈ (con c) _` の標準的な意味論が対応する節へと計算によって展開される箇所そのものである。残りはすべて合同性である。結論は単なる同値でなく真理値の型 `Ω`{.Agda} の中のパスなので、二つの真理値はそのまま同一視され、後の議論でそれに沿って輸送できる。
 <!--/-->
 
 <!--en-->
-The statement quantifies over both the formula φ and the environment γ, and asserts a path in `Ω♯⁺ ℓ`{.Agda}. Because `relativize c` left atoms untouched, the left side `γ ⊨ (t ∈̇ u)` computes to exactly the proposition `⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ`, which is what `γ ⊨ᴬ (t ∈̇ u)` is by definition; the same holds for equality and falsity, so those cases are proved by `refl`, meaning definitional equality, with no further step. The connective cases use `cong₂` applied to the corresponding logical operation: since the subresults agree, the combined propositions agree.
+The statement quantifies over both the formula φ and the environment γ, and asserts a path in `Ω`{.Agda}. Because `relativize c` left atoms untouched, the left side `γ ⊨ (t ∈̇ u)` computes to exactly the proposition `⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ`, which is what `γ ⊨ᴬ (t ∈̇ u)` is by definition; the same holds for equality and falsity, so those cases are proved by `refl`, meaning definitional equality, with no further step. The connective cases use `cong₂` applied to the corresponding logical operation: since the subresults agree, the combined propositions agree.
 <!--zh-->
-陈述同时对公式 φ 与环境 γ 量化，并断言 `Ω♯⁺ ℓ`{.Agda} 中的路径。由于 `relativize c` 未动原子式，左边 `γ ⊨ (t ∈̇ u)` 计算到恰为 `⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ` 的命题，而这正是 `γ ⊨ᴬ (t ∈̇ u)` 的定义；等词与伪式同理，故这些情形由 `refl` 证明，即定义性等价，无须进一步步骤。联结词情形对相应的逻辑运算使用 `cong₂`：既然子结果一致，组合后的命题也一致。
+陈述同时对公式 φ 与环境 γ 量化，并断言 `Ω`{.Agda} 中的路径。由于 `relativize c` 未动原子式，左边 `γ ⊨ (t ∈̇ u)` 计算到恰为 `⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ` 的命题，而这正是 `γ ⊨ᴬ (t ∈̇ u)` 的定义；等词与伪式同理，故这些情形由 `refl` 证明，即定义性等价，无须进一步步骤。联结词情形对相应的逻辑运算使用 `cong₂`：既然子结果一致，组合后的命题也一致。
 <!--ja-->
-この命題は論理式 φ と環境 γ の両方に対して量化し、`Ω♯⁺ ℓ`{.Agda} の中のパスを主張する。`relativize c` が原子式を触っていないため、左辺 `γ ⊨ (t ∈̇ u)` はちょうど命題 `⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ` に計算され、これは定義上 `γ ⊨ᴬ (t ∈̇ u)` そのものである。等号と偽も同様なので、これらのケースは追加の段階なしに、定義的等価を意味する `refl` で証明される。結合子のケースは対応する論理演算に `cong₂` を適用する。部分の結果が一致するので、結合された命題も一致する。
+この命題は論理式 φ と環境 γ の両方に対して量化し、`Ω`{.Agda} の中のパスを主張する。`relativize c` が原子式を触っていないため、左辺 `γ ⊨ (t ∈̇ u)` はちょうど命題 `⟦ t ⟧ γ ∈ˢ ⟦ u ⟧ γ` に計算され、これは定義上 `γ ⊨ᴬ (t ∈̇ u)` そのものである。等号と偽も同様なので、これらのケースは追加の段階なしに、定義的等価を意味する `refl` で証明される。結合子のケースは対応する論理演算に `cong₂` を適用する。部分の結果が一致するので、結合された命題も一致する。
 <!--/-->
 
 ```agda
@@ -267,51 +268,51 @@ The statement quantifies over both the formula φ and the environment γ, and as
                      → (γ ⊨ relativize c φ) ≡ (γ ⊨ᴬ φ)
   relativize-correct (t ∈̇ u)  γ = refl
   relativize-correct (t ≐ u)  γ = refl
-  relativize-correct (φ ∧̇ ψ)  γ = cong₂ _∧̃_ (relativize-correct φ γ) (relativize-correct ψ γ)
+  relativize-correct (φ ∧̇ ψ)  γ = cong₂ T._∧_ (relativize-correct φ γ) (relativize-correct ψ γ)
 ```
 
 <!--en-->
-The existential case is the crux. On the left, `relativize c (∃̇ φ)` is `∃̇∈ (con c) φ′`, and the standard semantics of a bounded existential is `∃̃[ x ∶ S ] (x ∈ˢ ⟦ con c ⟧ γ) ∧̃ ((x ∷ γ) ⊨ φ′)`. But `⟦ con c ⟧ γ` computes to `A = ι c`, so this expression is definitionally the ᴬ-clause for `∃̇ φ`, once the inner satisfaction `⊨ φ′` is replaced by `⊨ᴬ φ` using the induction hypothesis at the extended environment `x ∷ γ`. Formally, `funExt` converts the pointwise agreement over every `x`{.Agda} into agreement of the indexed families, `cong` transports it through the guard `x ∈ˢ A ∧̃ _`, and the outer `cong (λ P → ∃̃[ x ∶ S ] P x)` lifts the agreement of families to agreement of their joins. The universal case is the dual with `∀̃[ x ∶ S ] P x` and `⇒̃`.
+The existential case is the crux. On the left, `relativize c (∃̇ φ)` is `∃̇∈ (con c) φ′`, and the standard semantics of a bounded existential is `T.∃[ (λ x → (x ∈ˢ ⟦ con c ⟧ γ) T.∧ ((x ∷ γ) ⊨ φ′)) ]`. But `⟦ con c ⟧ γ` computes to `A = ι c`, so this expression is definitionally the ᴬ-clause for `∃̇ φ`, once the inner satisfaction `⊨ φ′` is replaced by `⊨ᴬ φ` using the induction hypothesis at the extended environment `x ∷ γ`. Formally, `funExt` converts the pointwise agreement over every `x`{.Agda} into agreement of the indexed families, `cong` transports it through the guard `(x ∈ˢ A) T.∧ _`, and the outer `cong T.∃[_]` lifts the agreement of families to agreement of their existentials. The universal case is the dual with `T.∀[_]` and `T._⇒_`.
 <!--zh-->
-存在情形是关键。左边 `relativize c (∃̇ φ)` 是 `∃̇∈ (con c) φ′`，有界存在的标准语义是 `∃̃[ x ∶ S ] (x ∈ˢ ⟦ con c ⟧ γ) ∧̃ ((x ∷ γ) ⊨ φ′)`。但 `⟦ con c ⟧ γ` 计算到 `A = ι c`，于是一旦用扩展环境 `x ∷ γ` 处的归纳假设把内部的 `⊨ φ′` 换成 `⊨ᴬ φ`，该表达式就定义性地成为 `∃̇ φ` 的 ᴬ 子句。形式上，`funExt` 把对每个 `x`{.Agda} 的逐点一致转为两个下标族的一致，`cong` 把它穿过卫式 `x ∈ˢ A ∧̃ _` 传输，外层 `cong (λ P → ∃̃[ x ∶ S ] P x)` 再把族的一致提升为并的一致。全称情形是取 `∀̃[ x ∶ S ] P x` 与 `⇒̃` 的对偶版本。
+存在情形是关键。左边 `relativize c (∃̇ φ)` 是 `∃̇∈ (con c) φ′`，有界存在的标准语义是 `T.∃[ (λ x → (x ∈ˢ ⟦ con c ⟧ γ) T.∧ ((x ∷ γ) ⊨ φ′)) ]`。但 `⟦ con c ⟧ γ` 计算到 `A = ι c`，于是一旦用扩展环境 `x ∷ γ` 处的归纳假设把内部的 `⊨ φ′` 换成 `⊨ᴬ φ`，该表达式就定义性地成为 `∃̇ φ` 的 ᴬ 子句。形式上，`funExt` 把对每个 `x`{.Agda} 的逐点一致转为两个下标族的一致，`cong` 把它穿过卫式 `(x ∈ˢ A) T.∧ _` 传输，外层 `cong T.∃[_]` 再把族的一致提升为存在量化的一致。全称情形是取 `T.∀[_]` 与 `T._⇒_` 的对偶版本。
 <!--ja-->
-存在量化のケースが核心である。左辺の `relativize c (∃̇ φ)` は `∃̇∈ (con c) φ′` であり、有界な存在量化の標準的意味論は `∃̃[ x ∶ S ] (x ∈ˢ ⟦ con c ⟧ γ) ∧̃ ((x ∷ γ) ⊨ φ′)` である。しかし `⟦ con c ⟧ γ` は `A = ι c` に計算されるため、拡張環境 `x ∷ γ` での帰納法の仮定により内部の `⊨ φ′` を `⊨ᴬ φ` に置き換えると、この式は定義的に `∃̇ φ` の ᴬ 節になる。形式的には、`funExt` がすべての `x`{.Agda} にわたる各点ごとの一致を添字族の一致に変え、`cong` がそれをガード `x ∈ˢ A ∧̃ _` を通して輸送し、外側の `cong (λ P → ∃̃[ x ∶ S ] P x)` が族の一致をその結合の一致へ持ち上げる。全称量化のケースは `∀̃[ x ∶ S ] P x` と `⇒̃` を用いた双対である。
+存在量化のケースが核心である。左辺の `relativize c (∃̇ φ)` は `∃̇∈ (con c) φ′` であり、有界な存在量化の標準的意味論は `T.∃[ (λ x → (x ∈ˢ ⟦ con c ⟧ γ) T.∧ ((x ∷ γ) ⊨ φ′)) ]` である。しかし `⟦ con c ⟧ γ` は `A = ι c` に計算されるため、拡張環境 `x ∷ γ` での帰納法の仮定により内部の `⊨ φ′` を `⊨ᴬ φ` に置き換えると、この式は定義的に `∃̇ φ` の ᴬ 節になる。形式的には、`funExt` がすべての `x`{.Agda} にわたる各点ごとの一致を添字族の一致に変え、`cong` がそれをガード `(x ∈ˢ A) T.∧ _` を通して輸送し、外側の `cong T.∃[_]` が族の一致をその存在量化の一致へ持ち上げる。全称量化のケースは `T.∀[_]` と `T._⇒_` を用いた双対である。
 <!--/-->
 
 ```agda
-  relativize-correct (φ ∨̇ ψ)  γ = cong₂ _∨̃_ (relativize-correct φ γ) (relativize-correct ψ γ)
-  relativize-correct (φ ⇒̇ ψ)  γ = cong₂ _⇒̃_ (relativize-correct φ γ) (relativize-correct ψ γ)
+  relativize-correct (φ ∨̇ ψ)  γ = cong₂ T._∨_ (relativize-correct φ γ) (relativize-correct ψ γ)
+  relativize-correct (φ ⇒̇ ψ)  γ = cong₂ T._⇒_ (relativize-correct φ γ) (relativize-correct ψ γ)
   relativize-correct ⊥̇        γ = refl
-  relativize-correct (∃̇ φ)    γ = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
-    cong (λ q → (x ∈ˢ A) ∧̃ q) (relativize-correct φ (x ∷ γ))))
+  relativize-correct (∃̇ φ)    γ = cong T.∃[_] (funExt (λ x →
+    cong (λ q → (x ∈ˢ A) T.∧ q) (relativize-correct φ (x ∷ γ))))
 ```
 
 <!--en-->
-The two already bounded clauses mirror the previous pair. Here `relativize c` kept the original bound term `t`, and `⊨ᴬ` also guards the quantifier by `⟦ t ⟧ γ`, so the guard never changes; only the body's satisfaction must be converted via the induction hypothesis at `x ∷ γ`, and the same `funExt`, inner `cong`, and outer `cong (λ P → ∃̃[ x ∶ S ] P x)` or `cong (λ P → ∀̃[ x ∶ S ] P x)` pattern applies. Note that the bound term is still evaluated in the original environment γ, matching the standard semantics of bounded quantification exactly.
+The two already bounded clauses mirror the previous pair. Here `relativize c` kept the original bound term `t`, and `⊨ᴬ` also guards the quantifier by `⟦ t ⟧ γ`, so the guard never changes; only the body's satisfaction must be converted via the induction hypothesis at `x ∷ γ`, and the same `funExt`, inner `cong`, and outer `cong T.∃[_]` or `cong T.∀[_]` pattern applies. Note that the bound term is still evaluated in the original environment γ, matching the standard semantics of bounded quantification exactly.
 <!--zh-->
-两条本就有界的子句与上一对互为镜像。这里 `relativize c` 保留了原界限词项 `t`，而 `⊨ᴬ` 也用 `⟦ t ⟧ γ` 为量词加卫，所以卫式从不改变；只需通过 `x ∷ γ` 处的归纳假设转换主体的满足关系，同样的 `funExt`、内层 `cong` 与外层 `cong (λ P → ∃̃[ x ∶ S ] P x)` 或 `cong (λ P → ∀̃[ x ∶ S ] P x)` 模式即可套用。注意界限词项仍在原环境 γ 中求值，与有界量化的标准语义完全一致。
+两条本就有界的子句与上一对互为镜像。这里 `relativize c` 保留了原界限词项 `t`，而 `⊨ᴬ` 也用 `⟦ t ⟧ γ` 为量词加卫，所以卫式从不改变；只需通过 `x ∷ γ` 处的归纳假设转换主体的满足关系，同样的 `funExt`、内层 `cong` 与外层 `cong T.∃[_]` 或 `cong T.∀[_]` 模式即可套用。注意界限词项仍在原环境 γ 中求值，与有界量化的标准语义完全一致。
 <!--ja-->
-既に有界な二つの節は、前の組と鏡像の関係にある。ここでは `relativize c` が元の境界の項 `t` を保持し、`⊨ᴬ` も量化子を `⟦ t ⟧ γ` でガードするため、ガードは決して変わらない。`x ∷ γ` での帰納法の仮定を通して本体の充足を変換するだけで、同じ `funExt`、内側の `cong`、外側の `cong (λ P → ∃̃[ x ∶ S ] P x)` か `cong (λ P → ∀̃[ x ∶ S ] P x)` というパターンがそのまま使える。境界の項は依然として元の環境 γ で評価され、有界量化の標準的意味論と正確に一致する。
+既に有界な二つの節は、前の組と鏡像の関係にある。ここでは `relativize c` が元の境界の項 `t` を保持し、`⊨ᴬ` も量化子を `⟦ t ⟧ γ` でガードするため、ガードは決して変わらない。`x ∷ γ` での帰納法の仮定を通して本体の充足を変換するだけで、同じ `funExt`、内側の `cong`、外側の `cong T.∃[_]` か `cong T.∀[_]` というパターンがそのまま使える。境界の項は依然として元の環境 γ で評価され、有界量化の標準的意味論と正確に一致する。
 <!--/-->
 
 ```agda
-  relativize-correct (∀̇ φ)    γ = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
-    cong (λ q → (x ∈ˢ A) ⇒̃ q) (relativize-correct φ (x ∷ γ))))
-  relativize-correct (∀̇∈ t φ) γ = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
-    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) ⇒̃ q) (relativize-correct φ (x ∷ γ))))
-  relativize-correct (∃̇∈ t φ) γ = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
+  relativize-correct (∀̇ φ)    γ = cong T.∀[_] (funExt (λ x →
+    cong (λ q → (x ∈ˢ A) T.⇒ q) (relativize-correct φ (x ∷ γ))))
+  relativize-correct (∀̇∈ t φ) γ = cong T.∀[_] (funExt (λ x →
+    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) T.⇒ q) (relativize-correct φ (x ∷ γ))))
+  relativize-correct (∃̇∈ t φ) γ = cong T.∃[_] (funExt (λ x →
 ```
 
 <!--en-->
-All ten cases are handled, and the recursion is on φ, so the proof is complete for every formula and environment. This closes the chapter's argument: relativization is a purely syntactic transformation whose output is Δ₀, and whose standard meaning in any ZF structure with truth values in `Ω♯⁺ ℓ`{.Agda} is quantification restricted to the chosen set. Later chapters can therefore relativize a definability condition to a set `A`{.Agda}, work with a Δ₀ formula, and read its satisfaction off from quantification inside `A`{.Agda}, all backed by this one induction.
+All ten cases are handled, and the recursion is on φ, so the proof is complete for every formula and environment. This closes the chapter's argument: relativization is a purely syntactic transformation whose output is Δ₀, and whose standard meaning in any ZF structure, whatever its truth-value object, is quantification restricted to the chosen set. Later chapters can therefore relativize a definability condition to a set `A`{.Agda}, work with a Δ₀ formula, and read its satisfaction off from quantification inside `A`{.Agda}, all backed by this one induction.
 <!--zh-->
-十个情形全部处理完毕，递归作用于 φ，故证明对每条公式与每个环境都完成。本章论证至此闭合：相对化是纯语法的变换，其输出是 Δ₀，而它在任何真值取 `Ω♯⁺ ℓ`{.Agda} 的 ZF 结构中的标准含义是限制到选定集合上的量化。因此，后面的章节可以把一个可定义性条件相对化到集合 `A`{.Agda}，改用 Δ₀ 公式，并直接从 `A`{.Agda} 内部的量化读出其满足关系，这一切都由这一条归纳支撑。
+十个情形全部处理完毕，递归作用于 φ，故证明对每条公式与每个环境都完成。本章论证至此闭合：相对化是纯语法的变换，其输出是 Δ₀，而它在任何 ZF 结构中的标准含义，无论其真值对象为何，都是限制到选定集合上的量化。因此，后面的章节可以把一个可定义性条件相对化到集合 `A`{.Agda}，改用 Δ₀ 公式，并直接从 `A`{.Agda} 内部的量化读出其满足关系，这一切都由这一条归纳支撑。
 <!--ja-->
-10 個のケースがすべて扱われ、再帰は φ に対するものなので、証明はすべての論理式と環境に対して完了する。これで本章の議論は閉じる。相対化は純粋に構文的な変換であり、その出力は Δ₀ であり、真理値が `Ω♯⁺ ℓ`{.Agda} である任意の ZF 構造におけるその標準的な意味は選んだ集合に制限された量化である。したがって後の章では、定義可能性の条件を集合 `A`{.Agda} に相対化し、Δ₀ 論理式を用いて作業し、その充足を `A`{.Agda} の内部での量化から直接読み取れる。そのすべてがこの一つの帰納に支えられている。
+10 個のケースがすべて扱われ、再帰は φ に対するものなので、証明はすべての論理式と環境に対して完了する。これで本章の議論は閉じる。相対化は純粋に構文的な変換であり、その出力は Δ₀ であり、任意の ZF 構造におけるその標準的な意味は、その真理値対象が何であれ、選んだ集合に制限された量化である。したがって後の章では、定義可能性の条件を集合 `A`{.Agda} に相対化し、Δ₀ 論理式を用いて作業し、その充足を `A`{.Agda} の内部での量化から直接読み取れる。そのすべてがこの一つの帰納に支えられている。
 <!--/-->
 
 ```agda
-    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) ∧̃ q) (relativize-correct φ (x ∷ γ))))
+    cong (λ q → (x ∈ˢ ⟦ t ⟧ γ) T.∧ q) (relativize-correct φ (x ∷ γ))))
 ```
 </div>
 </details>

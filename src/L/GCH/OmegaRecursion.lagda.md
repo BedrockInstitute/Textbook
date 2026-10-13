@@ -106,7 +106,7 @@ The formulas below place a table in a longer environment than the one a given st
 <!--/-->
 
 ```agda
-module Ren = Sat 𝒮̃ʟ id using ( ⊨-skip )
+module Ren = Sat 𝒮̃ʟ (sheafTruth _) id using ( ⊨-skip )
 ```
 
 <!--en-->

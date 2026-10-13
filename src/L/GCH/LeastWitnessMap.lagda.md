@@ -95,7 +95,7 @@ Leastness will be tested in an environment with one more entry than the one in w
 <!--/-->
 
 ```agda
-module Ren = Sat 𝒮̃ʟ id using ( ⊨-skip )
+module Ren = Sat 𝒮̃ʟ (sheafTruth _) id using ( ⊨-skip )
 ```
 
 <!--en-->

@@ -416,8 +416,8 @@ A formula to be separated names its constants by elements of the constructible u
 
 ```agda
   satBridge φ h dφ m xL =
-      ⊨-map 𝒮̃ᵥ DefC.ι (λ p → p .fst) (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ [])
-    ∙ sym (⊨-map 𝒮̃ᵥ ⟪ Lset σ ⟫↪ id (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ []))
+      ⊨-map 𝒮̃ᵥ (sheafTruth _) DefC.ι (λ p → p .fst) (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ [])
+    ∙ sym (⊨-map 𝒮̃ᵥ (sheafTruth _) ⟪ Lset σ ⟫↪ id (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ []))
 ```
 
 <!--en-->
@@ -430,7 +430,7 @@ The third replaces the relabelled formula by the formula whose constants are fir
 
 ```agda
     ∙ cong (λ ψ → (⟪ Lset σ ⟫↪ m ∷ []) ⊨v ψ) (RL.liftFo-correct φ h)
-    ∙ ⊨-map 𝒮̃ᵥ (λ p → p .fst) id φ (⟪ Lset σ ⟫↪ m ∷ [])
+    ∙ ⊨-map 𝒮̃ᵥ (sheafTruth _) (λ p → p .fst) id φ (⟪ Lset σ ⟫↪ m ∷ [])
     ∙ sym (abs₀ dφ ((⟪ Lset σ ⟫↪ m , xL) ∷ []))
 ```
 

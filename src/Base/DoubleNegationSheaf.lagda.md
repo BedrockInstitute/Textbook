@@ -1504,14 +1504,14 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <div class="path-stage diagram-compact-stage" style="aspect-ratio:340 / 562">
 <svg viewBox="0 0 340 562" aria-hidden="true" focusable="false">
 <rect class="diagram-space-shape" x="20" y="8" width="300" height="56"/>
-<path class="diagram-guide" d="M120 64 L88 88"/>
-<path class="diagram-guide" d="M220 64 L252 88"/>
-<rect class="diagram-space-shape" x="10" y="148" width="156" height="86"/>
-<rect class="diagram-space-shape" x="174" y="148" width="156" height="86"/>
-<rect class="diagram-space-shape" x="10" y="274" width="156" height="110"/>
-<rect class="diagram-space-shape" x="174" y="274" width="156" height="110"/>
-<rect class="diagram-space-shape" x="10" y="424" width="156" height="86"/>
-<rect class="diagram-space-shape" x="174" y="424" width="156" height="86"/>
+<path class="diagram-guide" d="M120 64 L87 88"/>
+<path class="diagram-guide" d="M220 64 L253 88"/>
+<rect class="diagram-space-shape" x="11" y="148" width="152" height="86"/>
+<rect class="diagram-space-shape" x="177" y="148" width="152" height="86"/>
+<rect class="diagram-space-shape" x="11" y="274" width="152" height="110"/>
+<rect class="diagram-space-shape" x="177" y="274" width="152" height="110"/>
+<rect class="diagram-space-shape" x="11" y="424" width="152" height="86"/>
+<rect class="diagram-space-shape" x="177" y="424" width="152" height="86"/>
 <path class="diagram-guide" d="M10 526 L330 526"/>
 </svg>
 <!--en-->
@@ -1523,18 +1523,18 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <!--/-->
 <span class="factorization-label" style="left:50%;top:7.8292%">$P : \operatorname{hProp}\,\ell_0,\quad \neg\,\neg\,P$</span>
 <!--en-->
-<span class="factorization-label" style="left:25.8824%;top:18.1495%">propositions</span>
+<span class="factorization-label" style="left:25.5882%;top:18.1495%">propositions</span>
 <!--zh-->
-<span class="factorization-label" style="left:25.8824%;top:18.1495%">命题</span>
+<span class="factorization-label" style="left:25.5882%;top:18.1495%">命题</span>
 <!--ja-->
-<span class="factorization-label" style="left:25.8824%;top:18.1495%">命題</span>
+<span class="factorization-label" style="left:25.5882%;top:18.1495%">命題</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:74.1176%;top:18.1495%">types</span>
+<span class="factorization-label" style="left:74.4118%;top:18.1495%">types</span>
 <!--zh-->
-<span class="factorization-label" style="left:74.1176%;top:18.1495%">类型</span>
+<span class="factorization-label" style="left:74.4118%;top:18.1495%">类型</span>
 <!--ja-->
-<span class="factorization-label" style="left:74.1176%;top:18.1495%">型</span>
+<span class="factorization-label" style="left:74.4118%;top:18.1495%">型</span>
 <!--/-->
 <!--en-->
 <span class="factorization-label" style="left:50%;top:23.1317%">definition</span>
@@ -1544,24 +1544,24 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <span class="factorization-label" style="left:50%;top:23.1317%">定義</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:25.8824%;top:30.694%">null proposition</span>
+<span class="factorization-label" style="left:25.5882%;top:30.694%">null proposition</span>
 <!--zh-->
-<span class="factorization-label" style="left:25.8824%;top:30.694%">零化命题</span>
+<span class="factorization-label" style="left:25.5882%;top:30.694%">零化命题</span>
 <!--ja-->
-<span class="factorization-label" style="left:25.8824%;top:30.694%">零化命題</span>
+<span class="factorization-label" style="left:25.5882%;top:30.694%">零化命題</span>
 <!--/-->
-<span class="factorization-label" style="left:25.8824%;top:33.9858%">$\operatorname{isNull}\,\ell_0\,Q$</span>
-<span class="factorization-label" style="left:25.8824%;top:37.2776%">$\scriptstyle \Omega_\sharp\,\ell,\ \operatorname{stable{\to}null}$</span>
+<span class="factorization-label" style="left:25.5882%;top:33.9858%">$\operatorname{isNull}\,\ell_0\,Q$</span>
+<span class="factorization-label" style="left:25.5882%;top:37.2776%">$\scriptstyle \Omega_\sharp\,\ell,\ \operatorname{stable{\to}null}$</span>
 <!--en-->
-<span class="factorization-label" style="left:74.1176%;top:29.2705%">sheaf</span>
+<span class="factorization-label" style="left:74.4118%;top:29.2705%">sheaf</span>
 <!--zh-->
-<span class="factorization-label" style="left:74.1176%;top:29.2705%">层</span>
+<span class="factorization-label" style="left:74.4118%;top:29.2705%">层</span>
 <!--ja-->
-<span class="factorization-label" style="left:74.1176%;top:29.2705%">層</span>
+<span class="factorization-label" style="left:74.4118%;top:29.2705%">層</span>
 <!--/-->
-<span class="factorization-label" style="left:74.1176%;top:32.5623%">$\operatorname{isSheaf}\,\ell_0\,Y$</span>
-<span class="factorization-label" style="left:74.1176%;top:35.8541%">$\scriptstyle \operatorname{glueSheaf},\ \operatorname{sepSheaf}$</span>
-<span class="factorization-label" style="left:74.1176%;top:38.7011%">$\scriptstyle \operatorname{isSheafFrom}$</span>
+<span class="factorization-label" style="left:74.4118%;top:32.5623%">$\operatorname{isSheaf}\,\ell_0\,Y$</span>
+<span class="factorization-label" style="left:74.4118%;top:35.8541%">$\scriptstyle \operatorname{glueSheaf},\ \operatorname{sepSheaf}$</span>
+<span class="factorization-label" style="left:74.4118%;top:38.7011%">$\scriptstyle \operatorname{isSheafFrom}$</span>
 <span class="factorization-label" style="left:50%;top:33.9858%">$\scriptstyle\Leftrightarrow$</span>
 <!--en-->
 <span class="factorization-label" style="left:50%;top:45.5516%">construction</span>
@@ -1571,32 +1571,32 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <span class="factorization-label" style="left:50%;top:45.5516%">構成</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:25.8824%;top:53.8256%">logic</span>
+<span class="factorization-label" style="left:25.5882%;top:53.8256%">logic</span>
 <!--zh-->
-<span class="factorization-label" style="left:25.8824%;top:53.8256%">逻辑</span>
+<span class="factorization-label" style="left:25.5882%;top:53.8256%">逻辑</span>
 <!--ja-->
-<span class="factorization-label" style="left:25.8824%;top:53.8256%">論理</span>
+<span class="factorization-label" style="left:25.5882%;top:53.8256%">論理</span>
 <!--/-->
-<span class="factorization-label" style="left:25.8824%;top:56.6726%">$\scriptstyle \top\ \bot\ \wedge\ \Rightarrow\ \neg\ \forall$</span>
-<span class="factorization-label" style="left:25.8824%;top:59.9644%">$\|X\|_\sharp[\ell_0]$</span>
+<span class="factorization-label" style="left:25.5882%;top:56.6726%">$\scriptstyle \top\ \bot\ \wedge\ \Rightarrow\ \neg\ \forall$</span>
+<span class="factorization-label" style="left:25.5882%;top:59.9644%">$\|X\|_\sharp[\ell_0]$</span>
 <!--en-->
-<span class="factorization-label" style="left:25.8824%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<span class="factorization-label" style="left:25.5882%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
 <!--zh-->
-<span class="factorization-label" style="left:25.8824%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<span class="factorization-label" style="left:25.5882%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
 <!--ja-->
-<span class="factorization-label" style="left:25.8824%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
+<span class="factorization-label" style="left:25.5882%;top:63.2562%"><small>∧̃ ∨̃ ⇒̃ ¬̃ ∀̃ ∃̃</small></span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:74.1176%;top:52.4021%">closure, universe</span>
+<span class="factorization-label" style="left:74.4118%;top:52.4021%">closure, universe</span>
 <!--zh-->
-<span class="factorization-label" style="left:74.1176%;top:52.4021%">封闭性、层宇宙</span>
+<span class="factorization-label" style="left:74.4118%;top:52.4021%">封闭性、层宇宙</span>
 <!--ja-->
-<span class="factorization-label" style="left:74.1176%;top:52.4021%">閉性、層の宇宙</span>
+<span class="factorization-label" style="left:74.4118%;top:52.4021%">閉性、層の宇宙</span>
 <!--/-->
-<span class="factorization-label" style="left:74.1176%;top:55.2491%">$\scriptstyle \mathrm{isSheaf}\Pi,\ \mathrm{isSheaf}\Sigma\mathrm{null}$</span>
-<span class="factorization-label" style="left:74.1176%;top:58.0961%">$\scriptstyle \operatorname{isSheafHProp}_\sharp$</span>
-<span class="factorization-label" style="left:74.1176%;top:61.3879%">$\mathfrak{B}\,\ell_0\,\ell$</span>
-<span class="factorization-label" style="left:74.1176%;top:64.6797%">$\scriptstyle \mathrm{isSheaf}\mathfrak{B}$</span>
+<span class="factorization-label" style="left:74.4118%;top:55.2491%">$\scriptstyle \mathrm{isSheaf}\Pi,\ \mathrm{isSheaf}\Sigma\mathrm{null}$</span>
+<span class="factorization-label" style="left:74.4118%;top:58.0961%">$\scriptstyle \operatorname{isSheafHProp}_\sharp$</span>
+<span class="factorization-label" style="left:74.4118%;top:61.3879%">$\mathfrak{B}\,\ell_0\,\ell$</span>
+<span class="factorization-label" style="left:74.4118%;top:64.6797%">$\scriptstyle \mathrm{isSheaf}\mathfrak{B}$</span>
 <!--en-->
 <span class="factorization-label" style="left:50%;top:72.242%">elimination</span>
 <!--zh-->
@@ -1605,23 +1605,23 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <span class="factorization-label" style="left:50%;top:72.242%">除去</span>
 <!--/-->
 <!--en-->
-<span class="factorization-label" style="left:25.8824%;top:79.8043%">null target</span>
+<span class="factorization-label" style="left:25.5882%;top:79.8043%">null target</span>
 <!--zh-->
-<span class="factorization-label" style="left:25.8824%;top:79.8043%">零化目标</span>
+<span class="factorization-label" style="left:25.5882%;top:79.8043%">零化目标</span>
 <!--ja-->
-<span class="factorization-label" style="left:25.8824%;top:79.8043%">零化命題の目標</span>
+<span class="factorization-label" style="left:25.5882%;top:79.8043%">零化命題の目標</span>
 <!--/-->
-<span class="factorization-label" style="left:25.8824%;top:83.0961%">$\operatorname{rec}_\sharp$</span>
-<span class="factorization-label" style="left:25.8824%;top:86.3879%">$\scriptstyle \operatorname{bind}_\sharp,\ \operatorname{map}_\sharp,\ \operatorname{absurd}_\sharp$</span>
+<span class="factorization-label" style="left:25.5882%;top:83.0961%">$\operatorname{rec}_\sharp$</span>
+<span class="factorization-label" style="left:25.5882%;top:86.3879%">$\scriptstyle \operatorname{bind}_\sharp,\ \operatorname{map}_\sharp,\ \operatorname{absurd}_\sharp$</span>
 <!--en-->
-<span class="factorization-label" style="left:74.1176%;top:79.3594%">cases, description</span>
+<span class="factorization-label" style="left:74.4118%;top:79.3594%">cases, description</span>
 <!--zh-->
-<span class="factorization-label" style="left:74.1176%;top:79.3594%">分情形、摹状词</span>
+<span class="factorization-label" style="left:74.4118%;top:79.3594%">分情形、摹状词</span>
 <!--ja-->
-<span class="factorization-label" style="left:74.1176%;top:79.3594%">場合分け、記述</span>
+<span class="factorization-label" style="left:74.4118%;top:79.3594%">場合分け、記述</span>
 <!--/-->
-<span class="factorization-label" style="left:74.1176%;top:82.6512%">$\operatorname{caseSheaf}$</span>
-<span class="factorization-label" style="left:74.1176%;top:86.3879%">$\operatorname{extract}$</span>
+<span class="factorization-label" style="left:74.4118%;top:82.6512%">$\operatorname{caseSheaf}$</span>
+<span class="factorization-label" style="left:74.4118%;top:86.3879%">$\operatorname{extract}$</span>
 <!--en-->
 <span class="factorization-label" style="left:50%;top:96.7972%">no assumption anywhere</span>
 <!--zh-->

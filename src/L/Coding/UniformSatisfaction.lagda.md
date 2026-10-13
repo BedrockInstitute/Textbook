@@ -609,7 +609,7 @@ module _ (A : S) where
       cong (z ∈ˢ_)
         (val-at A A ψ x x∈ q ∙ cong (Sat A) (sym (mapFo-comp DA.ι (intoL A) ψ)))
     ∙ Sat-spec A (mapFo DA.ι ψ) δ z qz
-    ∙ ⊨-map DA.𝒮M DA.ι id ψ δ
+    ∙ ⊨-map DA.𝒮M (sheafTruth _) DA.ι id ψ δ
 ```
 
 </div>

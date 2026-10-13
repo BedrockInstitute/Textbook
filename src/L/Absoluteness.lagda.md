@@ -148,7 +148,7 @@ transferFo : ∀ {n} (φ : Formula V♯ n) (h : BoundedFo InL φ) → Δ₀ φ
 ```agda
 transferFo φ h dφ γ =
     abs₀ (Δ₀-liftFo h dφ) γ
-  ∙ sym (⊨-map 𝒮̃ᵥ (λ p → p .fst) id (liftFo φ h) (map (λ p → p .fst) γ))
+  ∙ sym (⊨-map 𝒮̃ᵥ (sheafTruth _) (λ p → p .fst) id (liftFo φ h) (map (λ p → p .fst) γ))
   ∙ cong (λ ψ → (map (λ p → p .fst) γ) ⊨v ψ) (ToL.liftFo-correct φ h)
-  ∙ ⊨-map 𝒮̃ᵥ id id φ (map (λ p → p .fst) γ)
+  ∙ ⊨-map 𝒮̃ᵥ (sheafTruth _) id id φ (map (λ p → p .fst) γ)
 ```

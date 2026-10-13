@@ -94,7 +94,7 @@ The constructible universe has the carrier `S`{.Agda}, whose elements are sets o
 ```agda
 open ZFStructure 𝒮̃ʟ using ( S )
 open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-module Ren = Sat 𝒮̃ʟ id using ( Agrees; ⊨-rename )
+module Ren = Sat 𝒮̃ʟ (sheafTruth _) id using ( Agrees; ⊨-rename )
 ```
 
 <!--en-->

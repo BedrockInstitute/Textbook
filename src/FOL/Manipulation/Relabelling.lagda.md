@@ -13,8 +13,8 @@ module FOL.Manipulation.Relabelling where
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; module Connectives )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
+open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.Syntax using
   ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo; embed )
@@ -74,33 +74,34 @@ Renaming constants is a purely syntactic operation, so one must check that it do
 <!--/-->
 
 <!--en-->
-Fix a ZF structure `𝒮` with domain `S` whose truth values are the null propositions `Ω♯⁺ ℓ`{.Agda}, read through the truth-value object `sheafTruth _`{.Agda}, a relabelling `f : K → K'`, and an interpretation `ι : K' → S` of the target domain. The composite `ι ∘ f` is an equally good interpretation of the source domain, so we have two readings of the same formulas: the renamed formula under `ι`, and the original under `ι ∘ f`. The commutation problem is whether these readings give equal propositions.
+Fix a ZF structure `𝒮` with domain `S` whose truth values lie in a type `Ω`{.Agda} and are read through a truth-value object `𝒯`{.Agda} over `S`, a relabelling `f : K → K'`, and an interpretation `ι : K' → S` of the target domain. The book uses two truth-value objects: `stableTruth` gives the [stable reading]{.term-ref #stable-reading}, the logic in which the book states set theory, and `sheafTruth` gives the strong form that constructions provide; everything below holds for both. The composite `ι ∘ f` is an equally good interpretation of the source domain, so we have two readings of the same formulas: the renamed formula under `ι`, and the original under `ι ∘ f`. The commutation problem is whether these readings give equal propositions.
 <!--zh-->
-固定一个论域为 `S`、真值取自零化命题 `Ω♯⁺ ℓ`{.Agda} 并经真值对象 `sheafTruth _`{.Agda} 来读的 ZF 结构 `𝒮`、一个改名 `f : K → K'`，以及目标域的解释 `ι : K' → S`。复合 `ι ∘ f` 同样是源域的一个合格解释，于是同一批公式有了两种读法：改名后的公式在 `ι` 下，原公式在 `ι ∘ f` 下。交换问题就是问这两种读法是否给出相等的命题。
+固定一个论域为 `S`、真值取自类型 `Ω`{.Agda} 并经 `S` 上的真值对象 `𝒯`{.Agda} 来读的 ZF 结构 `𝒮`、一个改名 `f : K → K'`，以及目标域的解释 `ι : K' → S`。本书用到两个真值对象：`stableTruth` 给出[稳定读法]{.term-ref #stable-reading}，即本书陈述集合论所用的逻辑；`sheafTruth` 给出构造所提供的强形式。下文对两者都成立。复合 `ι ∘ f` 同样是源域的一个合格解释，于是同一批公式有了两种读法：改名后的公式在 `ι` 下，原公式在 `ι ∘ f` 下。交换问题就是问这两种读法是否给出相等的命题。
 <!--ja-->
-台 `S` をもち、真理値が零化命題 `Ω♯⁺ ℓ`{.Agda} であって真理値対象 `sheafTruth _`{.Agda} を通して読まれる ZF 構造 `𝒮`、改名 `f : K → K'`、そして対象域の解釈 `ι : K' → S` を固定する。合成 `ι ∘ f` は源の域の正当な解釈でもあるので、同じ論理式に二つの読み方が得られる。改名後の論理式を `ι` の下で読むか、元の論理式を `ι ∘ f` の下で読むかである。可換の問題とは、この二つの読み方が等しい命題を与えるかを問うことである。
+台 `S` をもち、真理値が型 `Ω`{.Agda} にあって `S` の上の真理値対象 `𝒯`{.Agda} を通して読まれる ZF 構造 `𝒮`、改名 `f : K → K'`、そして対象域の解釈 `ι : K' → S` を固定する。本書は真理値対象を二つ使う。`stableTruth` は本書が集合論を述べる論理である[安定な読み方]{.term-ref #stable-reading}を与え、`sheafTruth` は構成が与える強い形を与える。以下は両方について成り立つ。合成 `ι ∘ f` は源の域の正当な解釈でもあるので、同じ論理式に二つの読み方が得られる。改名後の論理式を `ι` の下で読むか、元の論理式を `ι ∘ f` の下で読むかである。可換の問題とは、この二つの読み方が等しい命題を与えるかを問うことである。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module _ {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
+         (𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
   open ZFStructure 𝒮
-  open Connectives {ℓ}
-  open FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+  private module T = TruthValues 𝒯
+  open FOL.Semantics 𝒮 𝒯 using ( module At )
 ```
 
 <!--en-->
-The module `At`{.Agda} of the semantics turns a constant domain and an interpretation of it into a satisfaction relation. The inner module below fixes the relabelling `f` and the target interpretation `ι`, and opens `At`{.Agda} twice. With the domain `K'` and the interpretation `ι` it gives the reading of renamed formulas, written `_⊨_`{.Agda}. With the domain `K` and the composite interpretation `λ k → ι (f k)` it gives the reading of the original formulas, written `_⊨∘_`{.Agda}.
+The fields of `𝒯` are used qualified through the private name `T`, as in `T._∧_` and `T.∃[_]`. The module `At`{.Agda} of the semantics turns a constant domain and an interpretation of it into a satisfaction relation. The inner module below fixes the relabelling `f` and the target interpretation `ι`, and opens `At`{.Agda} twice. With the domain `K'` and the interpretation `ι` it gives the reading of renamed formulas, written `_⊨_`{.Agda}. With the domain `K` and the composite interpretation `λ k → ι (f k)` it gives the reading of the original formulas, written `_⊨∘_`{.Agda}.
 <!--zh-->
-语义章的模块 `At`{.Agda} 把常元域及其解释变成满足关系。下面的内层模块固定改名 `f` 与目标解释 `ι`，并打开 `At`{.Agda} 两次：用常元域 `K'` 与解释 `ι` 得到改名后公式的读法，记作 `_⊨_`{.Agda}；用常元域 `K` 与复合解释 `λ k → ι (f k)` 得到原公式的读法，记作 `_⊨∘_`{.Agda}。
+`𝒯` 的字段经私有名字 `T` 限定地使用，如 `T._∧_` 与 `T.∃[_]`。语义章的模块 `At`{.Agda} 把常元域及其解释变成满足关系。下面的内层模块固定改名 `f` 与目标解释 `ι`，并打开 `At`{.Agda} 两次：用常元域 `K'` 与解释 `ι` 得到改名后公式的读法，记作 `_⊨_`{.Agda}；用常元域 `K` 与复合解释 `λ k → ι (f k)` 得到原公式的读法，记作 `_⊨∘_`{.Agda}。
 <!--ja-->
-意味論の章のモジュール `At`{.Agda} は、定数域とその解釈から充足関係を作る。次の内側のモジュールは改名 `f` と対象の解釈 `ι` を固定し、`At`{.Agda} を二度開く。定数域 `K'` と解釈 `ι` からは改名後の論理式の読み方が得られ、`_⊨_`{.Agda} と書く。定数域 `K` と合成解釈 `λ k → ι (f k)` からは元の論理式の読み方が得られ、`_⊨∘_`{.Agda} と書く。
+`𝒯` のフィールドは非公開の名前 `T` を通して修飾して使い、`T._∧_` や `T.∃[_]` のように書く。意味論の章のモジュール `At`{.Agda} は、定数域とその解釈から充足関係を作る。次の内側のモジュールは改名 `f` と対象の解釈 `ι` を固定し、`At`{.Agda} を二度開く。定数域 `K'` と解釈 `ι` からは改名後の論理式の読み方が得られ、`_⊨_`{.Agda} と書く。定数域 `K` と合成解釈 `λ k → ι (f k)` からは元の論理式の読み方が得られ、`_⊨∘_`{.Agda} と書く。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -129,11 +130,11 @@ The atomic case already shows why the two readings must agree. Consider the form
 ```
 
 <!--en-->
-The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as paths in `Ω♯⁺ ℓ`{.Agda}: `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`. For the atomic case `t ∈̇ u`, the two term paths from `⟦⟧-map` are fed into the membership relation by `cong₂ _∈ˢ_`, producing the path between the two readings of the statement. Equality atoms work identically through `≈ˢ`.
+The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as paths in `Ω`{.Agda}: `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`. For the atomic case `t ∈̇ u`, the two term paths from `⟦⟧-map` are fed into the membership relation by `cong₂ _∈ˢ_`, producing the path between the two readings of the statement. Equality atoms work identically through `≈ˢ`.
 <!--zh-->
-满足引理 `⊨-map` 把这一一致从词项提升到公式，得到 `Ω♯⁺ ℓ`{.Agda} 中的路径：`(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`。对原子情形 `t ∈̇ u`，来自 `⟦⟧-map` 的两条词项路径经 `cong₂ _∈ˢ_` 送入成员关系，产生该命题两种读法之间的路径。等号原子经 `≈ˢ` 完全同样地处理。
+满足引理 `⊨-map` 把这一一致从词项提升到公式，得到 `Ω`{.Agda} 中的路径：`(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`。对原子情形 `t ∈̇ u`，来自 `⟦⟧-map` 的两条词项路径经 `cong₂ _∈ˢ_` 送入成员关系，产生该命题两种读法之间的路径。等号原子经 `≈ˢ` 完全同样地处理。
 <!--ja-->
-充足の補題 `⊨-map` はこの一致を項から論理式へ持ち上げ、`Ω♯⁺ ℓ`{.Agda} の中の経路 `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)` を与える。原子論理式 `t ∈̇ u` の場合は、`⟦⟧-map` からの二つの項の経路を `cong₂ _∈ˢ_` によって所属関係に入れ、この主張の二つの読み方の間の経路を作る。等号の原子も `≈ˢ` を通じてまったく同様に扱われる。
+充足の補題 `⊨-map` はこの一致を項から論理式へ持ち上げ、`Ω`{.Agda} の中の経路 `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)` を与える。原子論理式 `t ∈̇ u` の場合は、`⟦⟧-map` からの二つの項の経路を `cong₂ _∈ˢ_` によって所属関係に入れ、この主張の二つの読み方の間の経路を作る。等号の原子も `≈ˢ` を通じてまったく同様に扱われる。
 <!--/-->
 
 ```agda
@@ -146,31 +147,31 @@ The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as
 ```
 
 <!--en-->
-The propositional connectives are handled by congruence as well, because the truth-value object interprets them by the corresponding connectives of `Ω♯⁺ ℓ`{.Agda}: a path between the two readings of `φ` and one between the readings of `ψ` combine into a path for `φ ∧̇ ψ` through `_∧̃_`{.Agda}, and similarly for disjunction through `_∨̃_`{.Agda} and implication through `_⇒̃_`{.Agda}. Falsity `⊥̇` contains no constants at all, so its two readings are the same value and the path is `refl`.
+The propositional connectives are handled by congruence as well, because the truth-value object interprets them by its own connectives on `Ω`{.Agda}: a path between the two readings of `φ` and one between the readings of `ψ` combine into a path for `φ ∧̇ ψ` through `T._∧_`, and similarly for disjunction through `T._∨_` and implication through `T._⇒_`. Falsity `⊥̇` contains no constants at all, so its two readings are the same value and the path is `refl`.
 <!--zh-->
-命题联结词同样由同余处理，因为真值对象用 `Ω♯⁺ ℓ`{.Agda} 中相应的联结词来解释它们：`φ` 的两种读法之间的一条路径与 `ψ` 的两条读法之间的一条路径，经 `_∧̃_`{.Agda} 合成 `φ ∧̇ ψ` 的一条路径；析取经 `_∨̃_`{.Agda}、蕴涵经 `_⇒̃_`{.Agda} 同理。假 `⊥̇` 完全不含常元，其两种读法是同一个值，路径即 `refl`。
+命题联结词同样由同余处理，因为真值对象用它自己在 `Ω`{.Agda} 上的联结词来解释它们：`φ` 的两种读法之间的一条路径与 `ψ` 的两条读法之间的一条路径，经 `T._∧_` 合成 `φ ∧̇ ψ` 的一条路径；析取经 `T._∨_`、蕴涵经 `T._⇒_` 同理。假 `⊥̇` 完全不含常元，其两种读法是同一个值，路径即 `refl`。
 <!--ja-->
-命題結合子も同様に合同で処理される。真理値対象がこれらを `Ω♯⁺ ℓ`{.Agda} の対応する結合子で解釈するからである。`φ` の二つの読み方の間の経路と `ψ` のそれとが、`_∧̃_`{.Agda} を通して `φ ∧̇ ψ` の経路に合成され、選言は `_∨̃_`{.Agda}、含意は `_⇒̃_`{.Agda} を通して同様に扱われる。偽 `⊥̇` は定数をまったく含まないので、二つの読み方は同じ値となり、経路は `refl` である。
+命題結合子も同様に合同で処理される。真理値対象がこれらを `Ω`{.Agda} の上の自分の結合子で解釈するからである。`φ` の二つの読み方の間の経路と `ψ` のそれとが、`T._∧_` を通して `φ ∧̇ ψ` の経路に合成され、選言は `T._∨_`、含意は `T._⇒_` を通して同様に扱われる。偽 `⊥̇` は定数をまったく含まないので、二つの読み方は同じ値となり、経路は `refl` である。
 <!--/-->
 
 ```agda
-    ⊨-map (φ ∧̇ ψ)  γ = cong₂ _∧̃_ (⊨-map φ γ) (⊨-map ψ γ)
-    ⊨-map (φ ∨̇ ψ)  γ = cong₂ _∨̃_ (⊨-map φ γ) (⊨-map ψ γ)
-    ⊨-map (φ ⇒̇ ψ)  γ = cong₂ _⇒̃_ (⊨-map φ γ) (⊨-map ψ γ)
+    ⊨-map (φ ∧̇ ψ)  γ = cong₂ T._∧_ (⊨-map φ γ) (⊨-map ψ γ)
+    ⊨-map (φ ∨̇ ψ)  γ = cong₂ T._∨_ (⊨-map φ γ) (⊨-map ψ γ)
+    ⊨-map (φ ⇒̇ ψ)  γ = cong₂ T._⇒_ (⊨-map φ γ) (⊨-map ψ γ)
     ⊨-map ⊥̇        γ = refl
 ```
 
 <!--en-->
-Quantifiers add one element `x` at the front of the environment. For an unbounded quantifier, the induction hypothesis gives a path for every `x : S`; function extensionality combines these pointwise paths, and `cong` transports the corresponding sheaf existential or universal quantification, `∃̃[ x ∶ S ] P x`{.Agda} or `∀̃[ x ∶ S ] P x`{.Agda}.
+Quantifiers add one element `x` at the front of the environment. For an unbounded quantifier, the induction hypothesis gives a path for every `x : S`; function extensionality combines these pointwise paths, and `cong` transports the corresponding quantifier of the truth-value object, `T.∃[_]` or `T.∀[_]`.
 <!--zh-->
-量词会把一个元素 `x` 加到环境的最前端。对无界量词，归纳假设对每个 `x : S` 给出一条路径；函数外延性把这些逐点路径合成一条函数路径，`cong` 再将层化存在量化 `∃̃[ x ∶ S ] P x`{.Agda} 或全称量化 `∀̃[ x ∶ S ] P x`{.Agda} 沿它搬运。
+量词会把一个元素 `x` 加到环境的最前端。对无界量词，归纳假设对每个 `x : S` 给出一条路径；函数外延性把这些逐点路径合成一条函数路径，`cong` 再将真值对象的相应量词 `T.∃[_]` 或 `T.∀[_]` 沿它搬运。
 <!--ja-->
-量化子は、環境の先頭に一つの要素 `x` を加える。非有界量化子では、帰納法の仮定がすべての `x : S` に対して経路を与える。関数外延性がそれらの各点での経路を関数の経路にまとめ、`cong` がそれに沿って層化存在量化 `∃̃[ x ∶ S ] P x`{.Agda} または全称量化 `∀̃[ x ∶ S ] P x`{.Agda} を移す。
+量化子は、環境の先頭に一つの要素 `x` を加える。非有界量化子では、帰納法の仮定がすべての `x : S` に対して経路を与える。関数外延性がそれらの各点での経路を関数の経路にまとめ、`cong` がそれに沿って真理値対象の対応する量化子 `T.∃[_]` または `T.∀[_]` を移す。
 <!--/-->
 
 ```agda
-    ⊨-map (∃̇ φ)    γ = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x → ⊨-map φ (x ∷ γ)))
-    ⊨-map (∀̇ φ)    γ = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x → ⊨-map φ (x ∷ γ)))
+    ⊨-map (∃̇ φ)    γ = cong T.∃[_] (funExt (λ x → ⊨-map φ (x ∷ γ)))
+    ⊨-map (∀̇ φ)    γ = cong T.∀[_] (funExt (λ x → ⊨-map φ (x ∷ γ)))
 ```
 
 <!--en-->
@@ -182,10 +183,10 @@ A bounded quantifier has one further component: `⟦⟧-map` identifies the inte
 <!--/-->
 
 ```agda
-    ⊨-map (∀̇∈ t φ) γ = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
-      cong₂ _⇒̃_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
-    ⊨-map (∃̇∈ t φ) γ = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
-      cong₂ _∧̃_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
+    ⊨-map (∀̇∈ t φ) γ = cong T.∀[_] (funExt (λ x →
+      cong₂ T._⇒_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
+    ⊨-map (∃̇∈ t φ) γ = cong T.∃[_] (funExt (λ x →
+      cong₂ T._∧_ (cong (x ∈ˢ_) (⟦⟧-map t γ)) (⊨-map φ (x ∷ γ))))
 ```
 </div>
 </details>

@@ -29,7 +29,7 @@ stage:
    `∈-induction` on `y`, for every `α`, with no ordinal hypothesis: a member `z`
    of `y` has `rank z ∈ᵗ rank y` (`rank-mono`), so `z ∈ᵗ Vstage (rank y)` by the
    induction hypothesis, hence `y ∈ᵗ 𝒫V (Vstage (rank y))`, and `rank y` is a
-   member of `α`. The book supplies `rank`, `rank-mono`, `rank-ord` (`L.Rank`,
+   member of `α`. The book supplies `rank`, `rank-mono`, `rank-ord` (`V.Rank`,
    parameterized by `Ω♯r`), `∈-rec`, `∈-induction` (`V.Hierarchy`) and `𝒫V`,
    `⋃ᶠ` (`V.Constructions`, `Ω♯r`). Missing was only `Vstage` and `rankBelow`
    (18 code lines).
@@ -61,7 +61,7 @@ Assumptions: `ds` and `Ω♯r`, as for `stable∃L`. `Ω♯r` enters through
 
 ## 2. Consequence: `V♯ ⊨ ZF` in the strong reading from `(ds)(Ω♯r)` [C]
 
-`V⊨ZF-sheaf : Description ℓ → Ω♯Resizing ℓ → isZFModel 𝒮ᵥ sheafTruth` (probe, S4).
+`V⊨ZF-sheaf : Description ℓ → Ω♯Resizing ℓ → isZFModel 𝒮̃ᵥ sheafTruth` (probe, S4).
 Ledger:
 
 | Axiom | Consumes | Evidence |
@@ -88,7 +88,13 @@ both readings).
 
 ## 4. Size of option D [E]
 
-Code lines are nonblank Agda lines of the current tree, counted per section.
+Code lines are nonblank Agda lines of the tree at b2d14747, counted per section,
+and the module names below are those of that tree. Since then wave W2
+(435aff97) took the first option of the structural cost: the ordinal theory and
+the rank live in `V.Ordinal`, `V.Ordinal.Linear` and `V.Rank`. Wave W3
+(05f6b08a) removed the `Stable` modules and named the two forms apart: the
+structures are `𝒮̃ᵥ` and `𝒮̃ʟ` in the strong form and `𝒮̄ᵥ` and `𝒮̄ʟ` in the
+stable reading, with satisfaction `_⊨̃_` and `_⊨̄_`.
 
 What D removes or replaces:
 

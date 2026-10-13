@@ -749,7 +749,7 @@ The reading in the induced structure and the reading in the hierarchy agree on `
 ```agda
     abs-defSet φ d m =
         defSet-mem φ m
-      ∙ sym (⊨-map Abs.𝒮M ι id φ (ι m ∷ []))
+      ∙ sym (⊨-map Abs.𝒮M (sheafTruth _) ι id φ (ι m ∷ []))
       ∙ Abs.abs₀ (mapΔ₀ ι d) (ι m ∷ [])
 ```
 
