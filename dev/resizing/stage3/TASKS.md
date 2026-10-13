@@ -869,3 +869,5 @@ navigation only through the fixtures.
 - M8: final local commit; the `research/forcing` session is asked to back-merge `research/resizing`
   and start its own migration onto this foundation. Nothing is pushed; the merge into `main` stays
   gated on the owner's acceptance and the human review of the first ten Base chapters.
+- Owner, 2026-10-13: "strong form" stays ordinary wording, not a glossary term. The merge into
+  `main` is not done now. The Outcrop fold-heading link defect is being fixed (wave O1).
