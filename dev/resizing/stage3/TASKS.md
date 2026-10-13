@@ -691,3 +691,6 @@ in a semantics-free preview at 1280 and 390 px (en, light); defect 3 fixed in `s
 - The owner leans towards migrating L's internal chapters to the single stable reading (option B,
   reversing 21.2 option A) and asks for an assessment first.
 
+- `isSheaf⁺` is not restored (owner, 2026-10-13): a concept gets its own name only when it is used
+  often and its arguments cannot simply be written or inferred. `isSheaf (ℓ-suc ℓ) X` occurs in 10
+  code lines (Base.Resizing 6, Base.InternalClassical 3, V.Description 1).
