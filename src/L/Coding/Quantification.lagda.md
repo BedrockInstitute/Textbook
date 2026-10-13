@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter supplies the shared finite-slot machinery of coded formulas: names for deeply nested variable positions, finite conjunctions and disjunctions (`bigAnd`{.Agda}, `bigOr`{.Agda}), and the bounded quantifiers `sndEx`{.Agda}, `sndAll`{.Agda}, `bothEx`{.Agda} and `bothAll`{.Agda} over the components of a coded pair. Each quantifier is built from bounded quantifiers around the pair atom `prAtL`{.Agda}, and comes with introduction and elimination lemmas; further lemmas hide the container witnesses. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter supplies the shared finite-slot machinery of coded formulas: names for deeply nested variable positions, finite conjunctions and disjunctions (`bigAnd`{.Agda}, `bigOr`{.Agda}), and the bounded quantifiers `sndEx`{.Agda}, `sndAll`{.Agda}, `bothEx`{.Agda} and `bothAll`{.Agda} over the components of a coded pair. Each quantifier is built from bounded quantifiers around the pair atom `prAtL`{.Agda}, and comes with introduction and elimination lemmas; further lemmas hide the container witnesses. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章提供码化公式共用的有穷槽位机制：深度嵌套变元位置的命名，有穷合取与有穷析取 (`bigAnd`{.Agda}、`bigOr`{.Agda})，以及对码化有序对的分量作量化的有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 和 `bothAll`{.Agda}。每个量词都由绕着有序对原子 `prAtL`{.Agda} 的有界量词构成，并附有引入与消去引理；另有引理隐藏容器见证。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章提供码化公式共用的有穷槽位机制：深度嵌套变元位置的命名，有穷合取与有穷析取 (`bigAnd`{.Agda}、`bigOr`{.Agda})，以及对码化有序对的分量作量化的有界量词 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda} 和 `bothAll`{.Agda}。每个量词都由绕着有序对原子 `prAtL`{.Agda} 的有界量词构成，并附有引入与消去引理；另有引理隐藏容器见证。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は符号化された論理式が共通して用いる有限スロットの仕組みを与える。深く入れ子になった変数位置の名前、有限個の連言と選言 (`bigAnd`{.Agda}、`bigOr`{.Agda})、そして符号化された順序対の成分についての有界量化子 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda}、`bothAll`{.Agda} である。各量化子は順序対の原子 `prAtL`{.Agda} を囲む有界量化子から作られ、導入補題と除去補題を伴う。さらに別の補題が容器の証人を隠す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は符号化された論理式が共通して用いる有限スロットの仕組みを与える。深く入れ子になった変数位置の名前、有限個の連言と選言 (`bigAnd`{.Agda}、`bigOr`{.Agda})、そして符号化された順序対の成分についての有界量化子 `sndEx`{.Agda}、`sndAll`{.Agda}、`bothEx`{.Agda}、`bothAll`{.Agda} である。各量化子は順序対の原子 `prAtL`{.Agda} を囲む有界量化子から作られ、導入補題と除去補題を伴う。さらに別の補題が容器の証人を隠す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -32,11 +32,11 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣�
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; _∧̇_; _∨̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
-open import FOL.LevyHierarchy  using ( Δ₀ )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import FOL.LevyHierarchy  using ( Δ₀; δ-∧; δ-⇒; δ-∀∈; δ-∃∈ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; ⁅_⁆s; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL-trans; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL-trans; _⊨̃_ )
 open import L.Absoluteness {ℓ} Ω♯r using ( Δ₀-liftFo )
 open import L.Coding.PairFormulas {ℓ} Ω♯r using ( Δ₀-prAt; ∈pair-introL; ∈pair-introR )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; container )
@@ -47,21 +47,21 @@ open import L.Coding.Expressions {ℓ} Ω♯r using
 <!--en-->
 ## Elements of the model and satisfaction
 
-A coded formula is evaluated in `L` at an [environment]{.term-ref #variable-environment}, a vector `γ`{.Agda} of constructible sets with one entry for each free variable. A free variable is given by a position in `Fin m`{.Agda}, a [variable position]{.term-ref #variable-position} that we also call a slot, and `lookup`{.Agda} reads the entry at a position. The satisfaction `γ ⊨ φ`{.Agda} of a formula is a null proposition, and `⟨_⟩♯`{.Agda} takes its underlying type. A constructible set is a pair whose first component is a set of the hierarchy `V♯`{.Agda}; the carrier of such pairs is `S`{.Agda}, and `_∈ᵗ_`{.Agda} is membership between sets of the hierarchy.
+A coded formula is evaluated in `L` at an [environment]{.term-ref #variable-environment}, a vector `γ`{.Agda} of constructible sets with one entry for each free variable. A free variable is given by a position in `Fin m`{.Agda}, a [variable position]{.term-ref #variable-position} that we also call a slot, and `lookup`{.Agda} reads the entry at a position. The satisfaction `γ ⊨̃ φ`{.Agda} of a formula is a null proposition, and `⟨_⟩♯`{.Agda} takes its underlying type. A constructible set is a pair whose first component is a set of the hierarchy `V♯`{.Agda}; the carrier of such pairs is `S`{.Agda}, and `_∈ᵗ_`{.Agda} is membership between sets of the hierarchy.
 <!--zh-->
 ## 模型的元素与满足关系
 
-码化公式在 `L` 中于[环境]{.term-ref #variable-environment}处求值，环境是由可构造集合组成的向量 `γ`{.Agda}，每个自由变元对应一项。自由变元由 `Fin m`{.Agda} 中的位置给出，这是一个[变元位置]{.term-ref #variable-position}，我们也称之为槽位，而 `lookup`{.Agda} 读取某个位置上的项。公式的满足关系 `γ ⊨ φ`{.Agda} 是零化命题，`⟨_⟩♯`{.Agda} 取它的底层类型。可构造集合是第一分量为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中集合的序对；这类序对的载体是 `S`{.Agda}，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的成员关系。
+码化公式在 `L` 中于[环境]{.term-ref #variable-environment}处求值，环境是由可构造集合组成的向量 `γ`{.Agda}，每个自由变元对应一项。自由变元由 `Fin m`{.Agda} 中的位置给出，这是一个[变元位置]{.term-ref #variable-position}，我们也称之为槽位，而 `lookup`{.Agda} 读取某个位置上的项。公式的满足关系 `γ ⊨̃ φ`{.Agda} 是零化命题，`⟨_⟩♯`{.Agda} 取它的底层类型。可构造集合是第一分量为[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中集合的序对；这类序对的载体是 `S`{.Agda}，`_∈ᵗ_`{.Agda} 是[层级]{.term-ref #hierarchy}中集合之间的成员关系。
 <!--ja-->
 ## モデルの要素と充足関係
 
-符号化された論理式は `L` の中で[環境]{.term-ref #variable-environment}において評価される。環境は構成可能集合のベクトル `γ`{.Agda} であり、自由変数ごとに一つの項目をもつ。自由変数は `Fin m`{.Agda} の位置で与えられ、これは[変数位置]{.term-ref #variable-position}であって、スロットとも呼ぶ。`lookup`{.Agda} はある位置の項目を読む。論理式の充足関係 `γ ⊨ φ`{.Agda} は零化命題であり、`⟨_⟩♯`{.Agda} がその基礎型をとる。構成可能集合は、第一成分が階層 `V♯`{.Agda} の集合である対であり、そのような対の台が `S`{.Agda} である。`_∈ᵗ_`{.Agda} は階層の集合の間の帰属関係である。
+符号化された論理式は `L` の中で[環境]{.term-ref #variable-environment}において評価される。環境は構成可能集合のベクトル `γ`{.Agda} であり、自由変数ごとに一つの項目をもつ。自由変数は `Fin m`{.Agda} の位置で与えられ、これは[変数位置]{.term-ref #variable-position}であって、スロットとも呼ぶ。`lookup`{.Agda} はある位置の項目を読む。論理式の充足関係 `γ ⊨̃ φ`{.Agda} は零化命題であり、`⟨_⟩♯`{.Agda} がその基礎型をとる。構成可能集合は、第一成分が階層 `V♯`{.Agda} の集合である対であり、そのような対の台が `S`{.Agda} である。`_∈ᵗ_`{.Agda} は階層の集合の間の帰属関係である。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->
@@ -85,7 +85,7 @@ The atom `prAtL q u v`{.Agda} says that the set at position `q`{.Agda} is the or
 <!--/-->
 
 ```agda
-pr-out : ∀ {m} (q u v : Fin m) (γ : Vec S m) → ⟨ γ ⊨ prAtL q u v ⟩♯
+pr-out : ∀ {m} (q u v : Fin m) (γ : Vec S m) → ⟨ γ ⊨̃ prAtL q u v ⟩♯
        → (lookup q γ) .fst ≡ pr ((lookup u γ) .fst) ((lookup v γ) .fst)
 ```
 
@@ -112,7 +112,7 @@ pr-out q u v γ h = subst ⟨_⟩♯ (prAtL-adequate q u v γ) h
 ```agda
 pr-in : ∀ {m} (q u v : Fin m) (γ : Vec S m)
       → (lookup q γ) .fst ≡ pr ((lookup u γ) .fst) ((lookup v γ) .fst)
-      → ⟨ γ ⊨ prAtL q u v ⟩♯
+      → ⟨ γ ⊨̃ prAtL q u v ⟩♯
 pr-in q u v γ e = subst ⟨_⟩♯ (sym (prAtL-adequate q u v γ)) e
 ```
 
@@ -167,7 +167,7 @@ sndS x u v e = down (down x ⁅ u , v ⁆ (subst (⁅ u , v ⁆ ∈ᵗ_) (sym e)
 <!--en-->
 ## Named positions
 
-The macros of the coded formulas bind many variables, one after another, and each binder pushes the outer variables one position inward. The innermost position is `i0`{.Agda}, the next is `i1`{.Agda}, and in general `ik`{.Agda} is the position `k`{.Agda} binders deep, which exists in every environment with more than `k`{.Agda} entries. The first twelve names, up to `i11`{.Agda}, come with the expressions. The definitions below continue the sequence to `i19`{.Agda}, each name being the successor position of the previous one.
+The macros of the coded formulas bind many variables, one after another, and each binder pushes the outer variables one position inward. The innermost position is `i0`{.Agda}, the next is `i1`{.Agda}, and in general the name formed from i and the numeral `k`{.Agda} is the position `k`{.Agda} binders deep, which exists in every environment with more than `k`{.Agda} entries. The first twelve names, up to `i11`{.Agda}, come with the expressions. The definitions below continue the sequence to `i19`{.Agda}, each name being the successor position of the previous one.
 
 **Construction** (`i12`{.Agda} `i13`{.Agda})
 
@@ -176,7 +176,7 @@ The macros of the coded formulas bind many variables, one after another, and eac
 <!--zh-->
 ## 具名位置
 
-编码公式的宏会一个接一个地约束许多变元，每个约束子都把外层变元向内推移一个位置。最内层的位置是 `i0`{.Agda}，其次是 `i1`{.Agda}，一般地，`ik`{.Agda} 是向内 `k`{.Agda} 个约束子的位置，它存在于每个多于 `k`{.Agda} 项的环境中。前十二个名字直到 `i11`{.Agda} 都随表达式一并给出。下面的定义把这个序列延伸到 `i19`{.Agda}，每个名字都是前一个名字的后继位置。
+编码公式的宏会一个接一个地约束许多变元，每个约束子都把外层变元向内推移一个位置。最内层的位置是 `i0`{.Agda}，其次是 `i1`{.Agda}，一般地，由 i 与数字 `k`{.Agda} 组成的名字是向内 `k`{.Agda} 个约束子的位置，它存在于每个多于 `k`{.Agda} 项的环境中。前十二个名字直到 `i11`{.Agda} 都随表达式一并给出。下面的定义把这个序列延伸到 `i19`{.Agda}，每个名字都是前一个名字的后继位置。
 
 **构造** (`i12`{.Agda} `i13`{.Agda})
 
@@ -185,7 +185,7 @@ The macros of the coded formulas bind many variables, one after another, and eac
 <!--ja-->
 ## 名前付きの位置
 
-符号化された論理式のマクロは、多くの変数を次々に束縛し、束縛子ごとに外側の変数が一つ内側の位置へずれる。最も内側の位置は `i0`{.Agda}、その次が `i1`{.Agda} であり、一般に `ik`{.Agda} は `k`{.Agda} 個の束縛子の分だけ内側にある位置で、`k`{.Agda} より多くの項目をもつすべての環境に存在する。最初の十二個の名前は `i11`{.Agda} まで、式とともに与えられる。以下の定義は列を `i19`{.Agda} まで延ばし、各名前は直前の名前の次の位置である。
+符号化された論理式のマクロは、多くの変数を次々に束縛し、束縛子ごとに外側の変数が一つ内側の位置へずれる。最も内側の位置は `i0`{.Agda}、その次が `i1`{.Agda} であり、一般に i と数字 `k`{.Agda} からなる名前は `k`{.Agda} 個の束縛子の分だけ内側にある位置で、`k`{.Agda} より多くの項目をもつすべての環境に存在する。最初の十二個の名前は `i11`{.Agda} まで、式とともに与えられる。以下の定義は列を `i19`{.Agda} まで延ばし、各名前は直前の名前の次の位置である。
 
 **構成** (`i12`{.Agda} `i13`{.Agda})
 
@@ -315,7 +315,7 @@ The constructors of a coded formula family are finitely many, and a statement ab
 
 **Construction** (`bigOr`{.Agda} `bigAnd`{.Agda})
 
-- `bigOr`{.Agda} is the disjunction `φ zero ∨̇ φ (suc zero) ∨̇ …`{.Agda} of the whole family, nested to the right.
+- `bigOr`{.Agda} is the disjunction of the whole family, `φ zero`{.Agda}, then `φ (suc zero)`{.Agda}, and so on, joined by `_∨̇_`{.Agda} and nested to the right.
 - `bigAnd`{.Agda} is the corresponding conjunction.
 
 In both, the family with one member is that member, and a larger family splits into its first member and the fold of the rest.
@@ -324,7 +324,7 @@ In both, the family with one member is that member, and a larger family splits i
 
 **构造** (`bigOr`{.Agda} `bigAnd`{.Agda})
 
-- `bigOr`{.Agda} 是整个族的析取 `φ zero ∨̇ φ (suc zero) ∨̇ …`{.Agda}，向右嵌套。
+- `bigOr`{.Agda} 是整个族的析取：`φ zero`{.Agda}、`φ (suc zero)`{.Agda} 等等依次由 `_∨̇_`{.Agda} 连接，向右嵌套。
 - `bigAnd`{.Agda} 是相应的合取。
 
 在两者中，只有一个成员的族就是那个成员，较大的族则拆成它的第一个成员与其余部分的折叠。
@@ -333,7 +333,7 @@ In both, the family with one member is that member, and a larger family splits i
 
 **構成** (`bigOr`{.Agda} `bigAnd`{.Agda})
 
-- `bigOr`{.Agda} は族全体の選言 `φ zero ∨̇ φ (suc zero) ∨̇ …`{.Agda} で、右に入れ子になる。
+- `bigOr`{.Agda} は族全体の選言で、`φ zero`{.Agda}、`φ (suc zero)`{.Agda} などを順に `_∨̇_`{.Agda} で結び、右に入れ子になる。
 - `bigAnd`{.Agda} は対応する連言である。
 
 どちらでも、成員が一つの族はその成員であり、より大きな族は最初の成員と残りの畳み込みに分かれる。
@@ -373,7 +373,7 @@ module _ {m : ℕ} (γ : Vec S m) where
 
 ```agda
   bigOr-in : (n : ℕ) (φ : Fin (suc n) → Formula S m) (k : Fin (suc n))
-           → ⟨ γ ⊨ φ k ⟩♯ → ⟨ γ ⊨ bigOr n φ ⟩♯
+           → ⟨ γ ⊨̃ φ k ⟩♯ → ⟨ γ ⊨̃ bigOr n φ ⟩♯
 ```
 
 <!--en-->
@@ -399,8 +399,8 @@ module _ {m : ℕ} (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  bigOr-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨ bigOr n φ ⟩♯
-            → ∥ Σ[ k ∶ Fin (suc n) ] ⟨ γ ⊨ φ k ⟩♯ ∥♯[ ℓ ]
+  bigOr-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨̃ bigOr n φ ⟩♯
+            → ∥ Σ[ k ∶ Fin (suc n) ] ⟨ γ ⊨̃ φ k ⟩♯ ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -428,7 +428,7 @@ module _ {m : ℕ} (γ : Vec S m) where
 
 ```agda
   bigAnd-in : (n : ℕ) (φ : Fin (suc n) → Formula S m)
-            → ((k : Fin (suc n)) → ⟨ γ ⊨ φ k ⟩♯) → ⟨ γ ⊨ bigAnd n φ ⟩♯
+            → ((k : Fin (suc n)) → ⟨ γ ⊨̃ φ k ⟩♯) → ⟨ γ ⊨̃ bigAnd n φ ⟩♯
   bigAnd-in 0 φ h = h zero
   bigAnd-in (suc n) φ h = h zero , bigAnd-in n (λ j → φ (suc j)) (λ k → h (suc k))
 ```
@@ -442,8 +442,8 @@ module _ {m : ℕ} (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  bigAnd-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨ bigAnd n φ ⟩♯
-             → (k : Fin (suc n)) → ⟨ γ ⊨ φ k ⟩♯
+  bigAnd-out : (n : ℕ) (φ : Fin (suc n) → Formula S m) → ⟨ γ ⊨̃ bigAnd n φ ⟩♯
+             → (k : Fin (suc n)) → ⟨ γ ⊨̃ φ k ⟩♯
   bigAnd-out 0 φ h zero = h
   bigAnd-out (suc n) φ h zero = h .fst
   bigAnd-out (suc n) φ h (suc k) = bigAnd-out n (λ j → φ (suc j)) (h .snd) k
@@ -492,7 +492,7 @@ The successor atom `sucAtL i j`{.Agda} has the same kind of reading: the set at 
 <!--/-->
 
 ```agda
-suc-out : ∀ {m} (i j : Fin m) (γ : Vec S m) → ⟨ γ ⊨ sucAtL i j ⟩♯
+suc-out : ∀ {m} (i j : Fin m) (γ : Vec S m) → ⟨ γ ⊨̃ sucAtL i j ⟩♯
         → (lookup j γ) .fst ≡ sucV ((lookup i γ) .fst)
 suc-out i j γ h = subst ⟨_⟩♯ (sucAtL-adequate i j γ) h
 ```
@@ -507,7 +507,7 @@ suc-out i j γ h = subst ⟨_⟩♯ (sucAtL-adequate i j γ) h
 
 ```agda
 suc-in : ∀ {m} (i j : Fin m) (γ : Vec S m)
-       → (lookup j γ) .fst ≡ sucV ((lookup i γ) .fst) → ⟨ γ ⊨ sucAtL i j ⟩♯
+       → (lookup j γ) .fst ≡ sucV ((lookup i γ) .fst) → ⟨ γ ⊨̃ sucAtL i j ⟩♯
 suc-in i j γ e = subst ⟨_⟩♯ (sym (sucAtL-adequate i j γ)) e
 ```
 
@@ -592,6 +592,38 @@ bothAll x body =
 ```
 
 <!--en-->
+The macros keep a bounded body bounded. Each new quantifier ranges over the pair or over the container, and the pair atom is bounded by `Δ₀-prAtL`{.Agda}. A formula built with them therefore receives its certificate from the certificate of its body, without a traversal of the whole formula. We record it for the two macros over the second component.
+
+**Lemma** (`Δ₀-sndEx`{.Agda}) If the body is a `Δ₀`{.Agda} formula, so is `sndEx x u body`{.Agda}. The two bounded existentials are `δ-∃∈`{.Agda}, and the conjunction of the pair atom with the body is `δ-∧`{.Agda}.
+<!--zh-->
+这些宏保持公式体的有界性。每个新量词都取遍有序对或容器，有序对原子由 `Δ₀-prAtL`{.Agda} 是有界的。因此用它们构造的公式可以从公式体的证书得到自己的证书，而不必遍历整条公式。我们对第二分量上的两个宏记下这一点。
+
+**引理** (`Δ₀-sndEx`{.Agda}) 若公式体是 `Δ₀`{.Agda} 公式，则 `sndEx x u body`{.Agda} 也是。两个有界存在量词由 `δ-∃∈`{.Agda} 给出，有序对原子与公式体的合取由 `δ-∧`{.Agda} 给出。
+<!--ja-->
+これらのマクロは、有界な本体を有界なまま保つ。新しい量化子はどれも対か容器の上を走り、順序対の原子は `Δ₀-prAtL`{.Agda} により有界である。したがって、これらで作った論理式は、論理式全体をたどらなくても、本体の証明書から自分の証明書を得る。第二成分についての二つのマクロについて、このことを記録しておく。
+
+**補題** (`Δ₀-sndEx`{.Agda}) 本体が `Δ₀`{.Agda} 論理式なら、`sndEx x u body`{.Agda} もそうである。二つの有界存在量化子は `δ-∃∈`{.Agda} であり、順序対の原子と本体の連言は `δ-∧`{.Agda} である。
+<!--/-->
+
+```agda
+Δ₀-sndEx : ∀ {m} (x u : Fin m) {body : Formula S (2 + m)} → Δ₀ body → Δ₀ (sndEx x u body)
+Δ₀-sndEx x u d = δ-∃∈ (δ-∃∈ (δ-∧ (Δ₀-prAtL (sh 2 x) (sh 2 u) i0) d))
+```
+
+<!--en-->
+**Lemma** (`Δ₀-sndAll`{.Agda}) Likewise for `sndAll x u body`{.Agda}, with `δ-∀∈`{.Agda} for the bounded universals and `δ-⇒`{.Agda} for the implication from the pair atom to the body.
+<!--zh-->
+**引理** (`Δ₀-sndAll`{.Agda}) `sndAll x u body`{.Agda} 同理，有界全称量词由 `δ-∀∈`{.Agda} 给出，从有序对原子到公式体的蕴涵由 `δ-⇒`{.Agda} 给出。
+<!--ja-->
+**補題** (`Δ₀-sndAll`{.Agda}) `sndAll x u body`{.Agda} についても同様である。有界全称量化子は `δ-∀∈`{.Agda} であり、順序対の原子から本体への含意は `δ-⇒`{.Agda} である。
+<!--/-->
+
+```agda
+Δ₀-sndAll : ∀ {m} (x u : Fin m) {body : Formula S (2 + m)} → Δ₀ body → Δ₀ (sndAll x u body)
+Δ₀-sndAll x u d = δ-∀∈ (δ-∀∈ (δ-⇒ (Δ₀-prAtL (sh 2 x) (sh 2 u) i0) d))
+```
+
+<!--en-->
 ## Reading the quantifiers over the second component
 
 The satisfaction of these formulas unfolds into nested statements over containers and components. The lemmas below state it in terms of the data one actually wants: the container `s`{.Agda}, the component `v`{.Agda}, the equation `X ≡ pr U (v .fst)`{.Agda} between the underlying sets, and the body at the extended environment. The existential macros are satisfied as sheaf existentials, so their `out` lemmas return the data under the sheaf existential. The universal macros take the data as explicit arguments.
@@ -634,8 +666,8 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  sndEx-out : ⟨ γ ⊨ sndEx x u body ⟩♯
-            → ∥ Σ[ v ∶ S ] Σ[ s ∶ S ] ((X ≡ pr U (v .fst)) × ⟨ (v ∷ s ∷ γ) ⊨ body ⟩♯) ∥♯[ ℓ ]
+  sndEx-out : ⟨ γ ⊨̃ sndEx x u body ⟩♯
+            → ∥ Σ[ v ∶ S ] Σ[ s ∶ S ] ((X ≡ pr U (v .fst)) × ⟨ (v ∷ s ∷ γ) ⊨̃ body ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -664,7 +696,7 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 
 ```agda
   sndEx-in : (v s : S) → s .fst ∈ᵗ X → v .fst ∈ᵗ s .fst → X ≡ pr U (v .fst)
-           → ⟨ (v ∷ s ∷ γ) ⊨ body ⟩♯ → ⟨ γ ⊨ sndEx x u body ⟩♯
+           → ⟨ (v ∷ s ∷ γ) ⊨̃ body ⟩♯ → ⟨ γ ⊨̃ sndEx x u body ⟩♯
   sndEx-in v s s∈ v∈ e hb = ∣ s , (s∈ , ∣ v , (v∈ , (pr-in (sh 2 x) (sh 2 u) i0 (v ∷ s ∷ γ) e , hb)) ∣♯) ∣♯
 ```
 
@@ -677,9 +709,9 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  sndAll-out : ⟨ γ ⊨ sndAll x u body ⟩♯
+  sndAll-out : ⟨ γ ⊨̃ sndAll x u body ⟩♯
              → (v s : S) → s .fst ∈ᵗ X → v .fst ∈ᵗ s .fst → X ≡ pr U (v .fst)
-             → ⟨ (v ∷ s ∷ γ) ⊨ body ⟩♯
+             → ⟨ (v ∷ s ∷ γ) ⊨̃ body ⟩♯
   sndAll-out h v s s∈ v∈ e = h s s∈ v v∈ (pr-in (sh 2 x) (sh 2 u) i0 (v ∷ s ∷ γ) e)
 ```
 
@@ -693,8 +725,8 @@ module _ {m : ℕ} (x u : Fin m) (body : Formula S (2 + m)) (γ : Vec S m) where
 
 ```agda
   sndAll-in : ((v s : S) → s .fst ∈ᵗ X → v .fst ∈ᵗ s .fst → X ≡ pr U (v .fst)
-               → ⟨ (v ∷ s ∷ γ) ⊨ body ⟩♯)
-            → ⟨ γ ⊨ sndAll x u body ⟩♯
+               → ⟨ (v ∷ s ∷ γ) ⊨̃ body ⟩♯)
+            → ⟨ γ ⊨̃ sndAll x u body ⟩♯
   sndAll-in k s s∈ v v∈ e = k v s s∈ v∈ (pr-out (sh 2 x) (sh 2 u) i0 (v ∷ s ∷ γ) e)
 ```
 
@@ -737,9 +769,9 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  bothEx-out : ⟨ γ ⊨ bothEx x body ⟩♯
+  bothEx-out : ⟨ γ ⊨̃ bothEx x body ⟩♯
              → ∥ Σ[ u ∶ S ] Σ[ v ∶ S ] Σ[ s ∶ S ]
-                 ((X ≡ pr (u .fst) (v .fst)) × ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩♯) ∥♯[ ℓ ]
+                 ((X ≡ pr (u .fst) (v .fst)) × ⟨ (v ∷ u ∷ s ∷ γ) ⊨̃ body ⟩♯) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -768,7 +800,7 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 
 ```agda
   bothEx-in : (u v s : S) → s .fst ∈ᵗ X → u .fst ∈ᵗ s .fst → v .fst ∈ᵗ s .fst
-            → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩♯ → ⟨ γ ⊨ bothEx x body ⟩♯
+            → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨̃ body ⟩♯ → ⟨ γ ⊨̃ bothEx x body ⟩♯
   bothEx-in u v s s∈ u∈ v∈ e hb =
     ∣ s , (s∈ , ∣ u , (u∈ , ∣ v , (v∈ , (pr-in (sh 3 x) i1 i0 (v ∷ u ∷ s ∷ γ) e , hb)) ∣♯) ∣♯) ∣♯
 ```
@@ -782,9 +814,9 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  bothAll-out : ⟨ γ ⊨ bothAll x body ⟩♯
+  bothAll-out : ⟨ γ ⊨̃ bothAll x body ⟩♯
               → (u v s : S) → s .fst ∈ᵗ X → u .fst ∈ᵗ s .fst → v .fst ∈ᵗ s .fst
-              → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩♯
+              → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨̃ body ⟩♯
   bothAll-out h u v s s∈ u∈ v∈ e = h s s∈ u u∈ v v∈ (pr-in (sh 3 x) i1 i0 (v ∷ u ∷ s ∷ γ) e)
 ```
 
@@ -798,8 +830,8 @@ module _ {m : ℕ} (x : Fin m) (body : Formula S (3 + m)) (γ : Vec S m) where
 
 ```agda
   bothAll-in : ((u v s : S) → s .fst ∈ᵗ X → u .fst ∈ᵗ s .fst → v .fst ∈ᵗ s .fst
-                → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨ body ⟩♯)
-             → ⟨ γ ⊨ bothAll x body ⟩♯
+                → X ≡ pr (u .fst) (v .fst) → ⟨ (v ∷ u ∷ s ∷ γ) ⊨̃ body ⟩♯)
+             → ⟨ γ ⊨̃ bothAll x body ⟩♯
   bothAll-in k s s∈ u u∈ v v∈ e = k u v s s∈ u∈ v∈ (pr-out (sh 3 x) i1 i0 (v ∷ u ∷ s ∷ γ) e)
 ```
 
@@ -843,8 +875,8 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 <!--/-->
 
 ```agda
-  fillSnd : (body : Formula S (2 + m)) → ⟨ (v ∷ c .fst ∷ γ) ⊨ body ⟩♯
-          → (ui : Fin m) → (lookup ui γ) .fst ≡ u .fst → ⟨ γ ⊨ sndEx x ui body ⟩♯
+  fillSnd : (body : Formula S (2 + m)) → ⟨ (v ∷ c .fst ∷ γ) ⊨̃ body ⟩♯
+          → (ui : Fin m) → (lookup ui γ) .fst ≡ u .fst → ⟨ γ ⊨̃ sndEx x ui body ⟩♯
   fillSnd body hb ui qu = sndEx-in x ui body γ v (c .fst) (c .snd .fst) (c .snd .snd .snd)
     (e ∙ cong (λ w → pr w (v .fst)) (sym qu)) hb
 ```
@@ -858,8 +890,8 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 <!--/-->
 
 ```agda
-  fillBoth : (body : Formula S (3 + m)) → ⟨ (v ∷ u ∷ c .fst ∷ γ) ⊨ body ⟩♯
-           → ⟨ γ ⊨ bothEx x body ⟩♯
+  fillBoth : (body : Formula S (3 + m)) → ⟨ (v ∷ u ∷ c .fst ∷ γ) ⊨̃ body ⟩♯
+           → ⟨ γ ⊨̃ bothEx x body ⟩♯
   fillBoth body hb = bothEx-in x body γ u v (c .fst) (c .snd .fst) (c .snd .snd .fst)
     (c .snd .snd .snd) e hb
 ```
@@ -874,7 +906,7 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 
 ```agda
   useSnd : (body : Formula S (2 + m)) (ui : Fin m) → (lookup ui γ) .fst ≡ u .fst
-         → ⟨ γ ⊨ sndAll x ui body ⟩♯ → ⟨ (v ∷ c .fst ∷ γ) ⊨ body ⟩♯
+         → ⟨ γ ⊨̃ sndAll x ui body ⟩♯ → ⟨ (v ∷ c .fst ∷ γ) ⊨̃ body ⟩♯
   useSnd body ui qu h = sndAll-out x ui body γ h v (c .fst) (c .snd .fst) (c .snd .snd .snd)
     (e ∙ cong (λ w → pr w (v .fst)) (sym qu))
 ```
@@ -888,8 +920,8 @@ module _ {m : ℕ} (x : Fin m) (γ : Vec S m) (u v : S)
 <!--/-->
 
 ```agda
-  useBoth : (body : Formula S (3 + m)) → ⟨ γ ⊨ bothAll x body ⟩♯
-          → ⟨ (v ∷ u ∷ c .fst ∷ γ) ⊨ body ⟩♯
+  useBoth : (body : Formula S (3 + m)) → ⟨ γ ⊨̃ bothAll x body ⟩♯
+          → ⟨ (v ∷ u ∷ c .fst ∷ γ) ⊨̃ body ⟩♯
   useBoth body h = bothAll-out x body γ h u v (c .fst) (c .snd .fst) (c .snd .snd .fst)
     (c .snd .snd .snd) e
 ```

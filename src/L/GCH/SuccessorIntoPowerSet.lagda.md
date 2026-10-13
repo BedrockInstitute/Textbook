@@ -12,25 +12,26 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves inside the constructible universe that, given a set `κ`{.Agda}, a successor cardinal `δ`{.Agda} of `κ`{.Agda} and a coded injection of the power set of `κ`{.Agda} into `δ`{.Agda}, there is a coded injection of `δ`{.Agda} into the power set (`succ-into-power`{.Agda}). The proof pulls the order of ordinals back to the power set, collapses it to an ordinal and uses Cantor's diagonal argument to show that this ordinal does not belong to the successor cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves inside the constructible universe that, given a set `κ`{.Agda}, a successor cardinal `δ`{.Agda} of `κ`{.Agda} and a coded injection of the power set of `κ`{.Agda} into `δ`{.Agda}, there is a coded injection of `δ`{.Agda} into the power set (`succ-into-power`{.Agda}). The proof pulls the order of ordinals back to the power set, collapses it to an ordinal and uses Cantor's diagonal argument to show that this ordinal does not belong to the successor cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
 Cantor's theorem, proved first inside the constructible universe, says that the power set of `κ`{.Agda} does not inject into `κ`{.Agda}. Suppose now that a graph `G`{.Agda} codes an injection of the power set into `δ`{.Agda}. The membership order of `δ`{.Agda} pulled back along `G`{.Agda} well-orders the power set, and its Mostowski collapse is an ordinal. If this ordinal belonged to `δ`{.Agda}, minimality of the successor cardinal would inject it into `κ`{.Agda}, and composing the injections would contradict Cantor's theorem. So `δ`{.Agda} is contained in the ordinal, and the inverse of the collapse carries `δ`{.Agda} into the power set.
 <!--zh-->
-本章在可构造宇宙内部证明：给定一个集合 `κ`{.Agda}、`κ`{.Agda} 的后继基数 `δ`{.Agda}，以及 `κ`{.Agda} 的幂集到 `δ`{.Agda} 的编码单射，就有 `δ`{.Agda} 到幂集的编码单射 (`succ-into-power`{.Agda})。证明把序数的序沿给定单射拉回到幂集，塌缩为一个序数，再用 Cantor 对角线论证说明这个序数不属于该后继基数。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章在可构造宇宙内部证明：给定一个集合 `κ`{.Agda}、`κ`{.Agda} 的后继基数 `δ`{.Agda}，以及 `κ`{.Agda} 的幂集到 `δ`{.Agda} 的编码单射，就有 `δ`{.Agda} 到幂集的编码单射 (`succ-into-power`{.Agda})。证明把序数的序沿给定单射拉回到幂集，塌缩为一个序数，再用 Cantor 对角线论证说明这个序数不属于该后继基数。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 Cantor 定理先在可构造宇宙内部证明，它说 `κ`{.Agda} 的幂集不能单射到 `κ`{.Agda}。现在设图 `G`{.Agda} 编码了幂集到 `δ`{.Agda} 的一个单射。`δ`{.Agda} 的成员关系序沿 `G`{.Agda} 拉回，就给幂集一个良序，它的 Mostowski 塌缩是一个序数。若这个序数属于 `δ`{.Agda}，后继基数的极小性就把它单射到 `κ`{.Agda}，复合两个单射便与 Cantor 定理矛盾。所以 `δ`{.Agda} 包含于这个序数，塌缩的逆把 `δ`{.Agda} 送入幂集。
 <!--ja-->
-本章は、構成可能宇宙の内部で次を証明する。集合 `κ`{.Agda}、`κ`{.Agda} の後続基数 `δ`{.Agda}、`κ`{.Agda} の冪集合から `δ`{.Agda} への符号化された単射が与えられたとき、`δ`{.Agda} から冪集合への符号化された単射が存在する (`succ-into-power`{.Agda})。証明では、順序数の順序を与えられた単射に沿って冪集合へ引き戻し、それを順序数へ崩壊させ、Cantor の対角線論法によってその順序数が後続基数に属さないことを示す。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙の内部で次を証明する。集合 `κ`{.Agda}、`κ`{.Agda} の後続基数 `δ`{.Agda}、`κ`{.Agda} の冪集合から `δ`{.Agda} への符号化された単射が与えられたとき、`δ`{.Agda} から冪集合への符号化された単射が存在する (`succ-into-power`{.Agda})。証明では、順序数の順序を与えられた単射に沿って冪集合へ引き戻し、それを順序数へ崩壊させ、Cantor の対角線論法によってその順序数が後続基数に属さないことを示す。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 Cantor の定理は構成可能宇宙の内部でまず証明され、`κ`{.Agda} の冪集合が `κ`{.Agda} へ単射に入らないことを述べる。いま、グラフ `G`{.Agda} が冪集合から `δ`{.Agda} への単射を符号化しているとする。`δ`{.Agda} の帰属順序を `G`{.Agda} に沿って引き戻すと冪集合の整列順序が得られ、その Mostowski 崩壊は順序数である。この順序数が `δ`{.Agda} に属すなら、後続基数の極小性によってそれは `κ`{.Agda} へ単射に入り、二つの単射を合成すると Cantor の定理に反する。したがって `δ`{.Agda} はその順序数に含まれ、崩壊の逆写像が `δ`{.Agda} を冪集合へ運ぶ。
 <!--/-->
 
 ```agda
-module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -38,66 +39,68 @@ open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
         ; absurd♯; extract )
 open import Base.SheafAccessibility using ( module Sheafified )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
+import V.Description
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_; ∃̇∈ )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; trunc; sep; foundationV )
 open import V.Presentation {ℓ} Ω♯r using ( extract⟪⟫ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; isTransV; nullIsTransV; isTransVₚ; mem-ord )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; IsOrd; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+  using ( 𝒮̃ʟ; isSheafL; L≡; _⊨̃_; 𝒮̄ʟ )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; SuccCardL )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
-open import L.Coding.Model {ℓ} Ω♯r using ( svAt-out; domAt-in )
+open import L.InjectionComposition {ℓ} ds Ω♯r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )
+open import L.Coding.Model {ℓ} Ω♯r using ( svAt-out; domAt-in; Holds )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt-out )
-open import L.GCH.BelowSuccessorCardinal {ℓ} nr Ω♯r using ( below-succ-injects )
-open import L.GCH.Assembly {ℓ} nr Ω♯r using ( SuccIntoPower )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( module Inj )
-open import L.GCH.OrderType {ℓ} nr Ω♯r using ( Holds; module Code )
+open import L.GCH.BelowSuccessorCardinal {ℓ} ds Ω♯r using ( below-succ-injects )
+open import L.GCH.Assembly {ℓ} ds Ω♯r using ( SuccIntoPower )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( module Inj )
+open import L.GCH.OrderType {ℓ} ds Ω♯r using ( module Code )
 ```
 
 <!--en-->
 ## The model and its power set
 
-Formulas are read in the structure `𝒮ʟ`{.Agda} of the constructible universe. Its carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and its membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between the underlying sets is the type `_∈ᵗ_`{.Agda}, and the conjunction of truth values is `_∧̃_`{.Agda}.
+Formulas are read in the structure `𝒮̃ʟ`{.Agda} of the constructible universe. Its carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and its membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between the underlying sets is the type `_∈ᵗ_`{.Agda}, and the conjunction of truth values is `_∧̃_`{.Agda}.
 <!--zh-->
 ## 模型与它的幂集
 
-公式在可构造宇宙的结构 `𝒮ʟ`{.Agda} 中解释。它的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，它的成员关系 `_∈ˢ_`{.Agda} 以零化命题为真值。底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}，真值的合取是 `_∧̃_`{.Agda}。
+公式在可构造宇宙的结构 `𝒮̃ʟ`{.Agda} 中解释。它的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，它的成员关系 `_∈ˢ_`{.Agda} 以零化命题为真值。底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}，真值的合取是 `_∧̃_`{.Agda}。
 <!--ja-->
 ## モデルとその冪集合
 
-論理式は構成可能宇宙の構造 `𝒮ʟ`{.Agda} で解釈される。その台 `S`{.Agda} は `V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなり、その帰属 `_∈ˢ_`{.Agda} は零化命題を真理値とする。基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} であり、真理値の連言は `_∧̃_`{.Agda} である。
+論理式は構成可能宇宙の構造 `𝒮̃ʟ`{.Agda} で解釈される。その台 `S`{.Agda} は `V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなり、その帰属 `_∈ˢ_`{.Agda} は零化命題を真理値とする。基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} であり、真理値の連言は `_∧̃_`{.Agda} である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-The power set is an operation of a model of ZF on this structure. The chapter works relative to such a model: `ModelL.isZFModel`{.Agda} is the record of the ZF axioms for `𝒮ʟ`{.Agda}, in which each axiom of unique existence becomes an operation, and its specification is `℩-spec`{.Agda}. In particular the field `hasPower`{.Agda} provides the power set operation `𝒫`{.Agda}.
+The power set is an operation of a model of ZF on this structure. The chapter works relative to such a model: `ModelL.isZFModel`{.Agda} is the record of the ZF axioms for `𝒮̄ʟ`{.Agda}, the constructible structure in the stable reading in which the model theorems are stated, and in which each axiom of unique existence becomes an operation, and its specification is `℩-spec`{.Agda}. In particular the field `hasPower`{.Agda} provides the power set operation `𝒫`{.Agda}. Its memberships are the stable ones; `∈←`{.Agda} and `∈→`{.Agda} of the stable reading pass between them and the membership type `_∈ᵗ_`{.Agda} used by the rest of the chapter.
 <!--zh-->
-幂集是这个结构上 ZF 模型的一个运算。本章相对于这样一个模型工作：`ModelL.isZFModel`{.Agda} 是 `𝒮ʟ`{.Agda} 上 ZF 公理的记录，其中每条唯一存在的公理都成为一个运算，规格由 `℩-spec`{.Agda} 给出。特别地，字段 `hasPower`{.Agda} 提供幂集运算 `𝒫`{.Agda}。
+幂集是这个结构上 ZF 模型的一个运算。本章相对于这样一个模型工作：`ModelL.isZFModel`{.Agda} 是 `𝒮̄ʟ`{.Agda} 上 ZF 公理的记录，`𝒮̄ʟ`{.Agda} 是稳定读法中的可构造结构，模型定理就在这种读法中陈述；其中每条唯一存在的公理都成为一个运算，规格由 `℩-spec`{.Agda} 给出。特别地，字段 `hasPower`{.Agda} 提供幂集运算 `𝒫`{.Agda}。它的成员关系是稳定的成员关系；稳定读法的 `∈←`{.Agda} 与 `∈→`{.Agda} 在它们与本章其余部分所用的成员关系类型 `_∈ᵗ_`{.Agda} 之间往返。
 <!--ja-->
-冪集合は、この構造の上の ZF のモデルの演算である。本章はそのようなモデルに相対的に進む。`ModelL.isZFModel`{.Agda} は `𝒮ʟ`{.Agda} の上の ZF の公理のレコードであり、一意存在の各公理が演算になり、その仕様は `℩-spec`{.Agda} が与える。とくにフィールド `hasPower`{.Agda} が冪集合の演算 `𝒫`{.Agda} を与える。
+冪集合は、この構造の上の ZF のモデルの演算である。本章はそのようなモデルに相対的に進む。`ModelL.isZFModel`{.Agda} は `𝒮̄ʟ`{.Agda} の上の ZF の公理のレコードである。`𝒮̄ʟ`{.Agda} は安定な読み方での構成可能構造であり、モデルの定理はこの読み方で述べられる。一意存在の各公理が演算になり、その仕様は `℩-spec`{.Agda} が与える。とくにフィールド `hasPower`{.Agda} が冪集合の演算 `𝒫`{.Agda} を与える。その帰属は安定な帰属であり、安定な読み方の `∈←`{.Agda} と `∈→`{.Agda} がそれと本章の残りで使う帰属の型 `_∈ᵗ_`{.Agda} の間を行き来する。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ using ( isZFModel; module isZFModel; ℩-spec )
+module ModelL = FOL.ZFModel 𝒮̄ʟ stableTruth using ( isZFModel; module isZFModel; ℩-spec )
+open V.Description using ( ∈→; ∈← )
 ```
 
 <!--en-->
-The satisfaction `γ ⊨ φ`{.Agda} of a formula in an environment of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨_`{.Agda}.
+The satisfaction `γ ⊨̃ φ`{.Agda} of a formula in an environment of constructible sets is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}, and we write it `_⊨̃_`{.Agda}.
 <!--zh-->
-公式在可构造集合环境中的满足关系 `γ ⊨ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨_`{.Agda}。
+公式在可构造集合环境中的满足关系 `γ ⊨̃ φ`{.Agda} 是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入，我们把它写作 `_⊨̃_`{.Agda}。
 <!--ja-->
-論理式の、構成可能集合の環境における充足関係 `γ ⊨ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨_`{.Agda} と書く。
+論理式の、構成可能集合の環境における充足関係 `γ ⊨̃ φ`{.Agda} は、各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。これを `_⊨̃_`{.Agda} と書く。
 <!--/-->
 
 <!--en-->
@@ -128,16 +131,16 @@ into-power :
 ```
 
 <!--en-->
-**Proof** The specification of the power set identifies membership of `y`{.Agda} in `𝒫 κ`{.Agda} with the truth value that `y`{.Agda} is a subset of `κ`{.Agda}, whose underlying type is the pointwise condition. Rewriting along this identification leaves exactly the hypothesis `sub`{.Agda}.
+**Proof** The specification of the power set identifies membership of `y`{.Agda} in `𝒫 κ`{.Agda} with the truth value that `y`{.Agda} is a subset of `κ`{.Agda}, whose underlying type is the pointwise condition. Rewriting along this identification leaves the hypothesis `sub`{.Agda}, with the memberships converted by `∈←`{.Agda} and `∈→`{.Agda}.
 <!--zh-->
-**证明** 幂集的规格把 `y`{.Agda} 属于 `𝒫 κ`{.Agda} 认同为「`y`{.Agda} 是 `κ`{.Agda} 的子集」这个真值，其底层类型就是逐点的条件。沿这一认同改写，恰好剩下假设 `sub`{.Agda}。
+**证明** 幂集的规格把 `y`{.Agda} 属于 `𝒫 κ`{.Agda} 认同为「`y`{.Agda} 是 `κ`{.Agda} 的子集」这个真值，其底层类型就是逐点的条件。沿这一认同改写，剩下的就是假设 `sub`{.Agda}，其中的成员关系由 `∈←`{.Agda} 与 `∈→`{.Agda} 转换。
 <!--ja-->
-**証明** 冪集合の仕様は、`y`{.Agda} が `𝒫 κ`{.Agda} に属することを、`y`{.Agda} が `κ`{.Agda} の部分集合であるという真理値と同一視し、その基礎型が各点での条件である。この同一視に沿って書き換えると、仮定 `sub`{.Agda} がそのまま残る。
+**証明** 冪集合の仕様は、`y`{.Agda} が `𝒫 κ`{.Agda} に属することを、`y`{.Agda} が `κ`{.Agda} の部分集合であるという真理値と同一視し、その基礎型が各点での条件である。この同一視に沿って書き換えると、帰属を `∈←`{.Agda} と `∈→`{.Agda} で変換した仮定 `sub`{.Agda} が残る。
 <!--/-->
 
 ```agda
 into-power zf κ y sub =
-  subst ⟨_⟩♯ (sym (ModelL.℩-spec (hasPower κ) y)) sub
+  ∈→ (subst ⟨_⟩♯ (sym (ModelL.℩-spec (hasPower κ) y)) (λ z m → ∈← (sub z (∈→ m))))
   where open ModelL.isZFModel zf using ( hasPower )
 ```
 
@@ -275,7 +278,7 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 ```agda
     private
       a1 : (ξ A : S)
-         → ⟨ (A ∷ ξ ∷ []) ⊨ appC F zero (suc zero) ⟩♯ ≡ Holds F A ξ
+         → ⟨ (A ∷ ξ ∷ []) ⊨̃ appC F zero (suc zero) ⟩♯ ≡ Holds F A ξ
       a1 ξ A = cong ⟨_⟩♯ (appC-adequate F zero (suc zero) (A ∷ ξ ∷ []))
 ```
 
@@ -303,7 +306,7 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 <!--/-->
 
 ```agda
-      φD-out : (ξ : S) → ⟨ (ξ ∷ []) ⊨ φD ⟩♯ → Diagonal ξ
+      φD-out : (ξ : S) → ⟨ (ξ ∷ []) ⊨̃ φD ⟩♯ → Diagonal ξ
       φD-out ξ = map♯ (λ { (A , (mA , (h , n))) →
         A , mA , transport (a1 ξ A) h , (λ k → lower (n k)) })
 ```
@@ -318,17 +321,17 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 
 ```agda
       φD-in : (ξ A : S) → A .fst ∈ᵗ (𝒫 κ) .fst → Holds F A ξ
-            → (ξ .fst ∈ᵗ A .fst → ⊥₀) → ⟨ (ξ ∷ []) ⊨ φD ⟩♯
+            → (ξ .fst ∈ᵗ A .fst → ⊥₀) → ⟨ (ξ ∷ []) ⊨̃ φD ⟩♯
       φD-in ξ A mA h n =
         ∣ A , (mA , (transport (sym (a1 ξ A)) h , (λ k → lift (n k)))) ∣♯
 ```
 
 <!--en-->
-**Construction** (`D₀`{.Agda}) Separation of `κ`{.Agda} by `φD`{.Agda} (`hasSeparationL`{.Agda}) gives the diagonal set `D₀`{.Agda}. This is separation for an arbitrary formula, whose quantifiers range over the whole constructible universe, and so it consumes null resizing.
+**Construction** (`D₀`{.Agda}) Separation of `κ`{.Agda} by `φD`{.Agda} (`hasSeparationL`{.Agda}) gives the diagonal set `D₀`{.Agda}. This is separation for an arbitrary formula, whose quantifiers range over the whole constructible universe, and so it consumes the description principle.
 <!--zh-->
-**构造** (`D₀`{.Agda}) 用 `φD`{.Agda} 对 `κ`{.Agda} 作分离 (`hasSeparationL`{.Agda})，得到对角线集合 `D₀`{.Agda}。这是对任意公式的分离，其量词取遍整个可构造宇宙，因此用到零化命题降级。
+**构造** (`D₀`{.Agda}) 用 `φD`{.Agda} 对 `κ`{.Agda} 作分离 (`hasSeparationL`{.Agda})，得到对角线集合 `D₀`{.Agda}。这是对任意公式的分离，其量词取遍整个可构造宇宙，因此用到描述原理。
 <!--ja-->
-**構成** (`D₀`{.Agda}) `κ`{.Agda} を `φD`{.Agda} で分出する (`hasSeparationL`{.Agda}) と、対角線集合 `D₀`{.Agda} が得られる。これは任意の論理式に対する分出であり、その量化子は構成可能宇宙全体を動くので、零化命題リサイズを使う。
+**構成** (`D₀`{.Agda}) `κ`{.Agda} を `φD`{.Agda} で分出する (`hasSeparationL`{.Agda}) と、対角線集合 `D₀`{.Agda} が得られる。これは任意の論理式に対する分出であり、その量化子は構成可能宇宙全体を動くので、記述原理を使う。
 <!--/-->
 
 ```agda
@@ -345,7 +348,7 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 <!--/-->
 
 ```agda
-    D₀-spec : (ξ : S) → (ξ ∈ˢ D₀) ≡ ((ξ ∈ˢ κ) ∧̃ ((ξ ∷ []) ⊨ φD))
+    D₀-spec : (ξ : S) → (ξ ∈ˢ D₀) ≡ ((ξ ∈ˢ κ) ∧̃ ((ξ ∷ []) ⊨̃ φD))
     D₀-spec = ((hasSeparationL κ φD) .fst) .snd
 ```
 
@@ -462,7 +465,7 @@ Let `δ`{.Agda} be a successor cardinal of `κ`{.Agda}, and let `G`{.Agda} be a 
 <!--ja-->
 ## 冪集合の順序型
 
-`δ`{.Agda} を `κ`{.Agda} の後続基数とし、`G`{.Agda} を冪集合から `δ`{.Agda} への単射を符号化するグラフとする。`δ`{.Agda} の帰属順序は整列順序であり、`G`{.Agda} はそれを冪集合へ引き戻す。最初の部分集合の像が二番目の部分集合の像の要素であるとき、前者は後者に先行する。この順序を崩壊させると順序型が得られ、それは構成可能宇宙の集合である順序数である。モジュール `Build`{.Agda} は引き戻しと崩壊を構成し、順序型が順序数であることを示し、それを `δ`{.Agda} と比較する。
+`δ`{.Agda} を `κ`{.Agda} の後続基数とし、`G`{.Agda} を冪集合から `δ`{.Agda} への単射を符号化するグラフとする。`δ`{.Agda} の帰属順序は整列順序であり、`G`{.Agda} はそれを冪集合へ引き戻す。二つの部分集合について、一つ目の像が二つ目の像の要素であるとき、一つ目が二つ目に先行する。この順序を崩壊させると順序型が得られ、それは構成可能宇宙の集合である順序数である。モジュール `Build`{.Agda} は引き戻しと崩壊を構成し、順序型が順序数であることを示し、それを `δ`{.Agda} と比較する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -643,7 +646,7 @@ To make the relation a set of the constructible universe, we write it as a formu
 
 ```agda
     b1 : (p A B x y : S)
-       → ⟨ env5 p A B x y ⊨ appC G (suc (suc (suc zero))) (suc zero) ⟩♯
+       → ⟨ env5 p A B x y ⊨̃ appC G (suc (suc (suc zero))) (suc zero) ⟩♯
        ≡ Holds G A x
     b1 p A B x y = cong ⟨_⟩♯
       (appC-adequate G (suc (suc (suc zero))) (suc zero) (env5 p A B x y))
@@ -659,7 +662,7 @@ To make the relation a set of the constructible universe, we write it as a formu
 
 ```agda
     b2 : (p A B x y : S)
-       → ⟨ env5 p A B x y ⊨ appC G (suc (suc zero)) zero ⟩♯ ≡ Holds G B y
+       → ⟨ env5 p A B x y ⊨̃ appC G (suc (suc zero)) zero ⟩♯ ≡ Holds G B y
     b2 p A B x y = cong ⟨_⟩♯
       (appC-adequate G (suc (suc zero)) zero (env5 p A B x y))
 ```
@@ -701,7 +704,7 @@ It then binds the two images by existential quantifiers and says that `G`{.Agda}
 <!--/-->
 
 ```agda
-      read : (a b p : S) → ⟨ (b ∷ a ∷ p ∷ []) ⊨ φR ⟩♯ → Read a b
+      read : (a b p : S) → ⟨ (b ∷ a ∷ p ∷ []) ⊨̃ φR ⟩♯ → Read a b
       read a b p (ma , mb , h) = bind♯ h
         (λ { (x , hx) → map♯ (λ { (y , ha , hb , hxy) → x , y , ma , mb
           , transport (b1 p a b x y) ha , transport (b2 p a b x y) hb , hxy }) hx })
@@ -716,19 +719,19 @@ It then binds the two images by existential quantifiers and says that `G`{.Agda}
 <!--/-->
 
 ```agda
-      fill : (a b p : S) → Read a b → ⟨ (b ∷ a ∷ p ∷ []) ⊨ φR ⟩♯
-      fill a b p = rec♯ (((b ∷ a ∷ p ∷ []) ⊨ φR) .fst) (((b ∷ a ∷ p ∷ []) ⊨ φR) .snd)
+      fill : (a b p : S) → Read a b → ⟨ (b ∷ a ∷ p ∷ []) ⊨̃ φR ⟩♯
+      fill a b p = rec♯ (((b ∷ a ∷ p ∷ []) ⊨̃ φR) .fst) (((b ∷ a ∷ p ∷ []) ⊨̃ φR) .snd)
         (λ { (x , y , ma , mb , ha , hb , hxy) → ma , mb , ∣ x , ∣ y
           , transport (sym (b1 p a b x y)) ha
           , transport (sym (b2 p a b x y)) hb , hxy ∣♯ ∣♯ })
 ```
 
 <!--en-->
-**Construction** (`Pullback`{.Agda}) The module `Relation`{.Agda} carves a relation set from the pair bound of `P`{.Agda} and `P`{.Agda}, given the formula `φR`{.Agda}, the predicate `Readₚ`{.Agda} and the two readings. This is separation for an arbitrary formula, so it consumes null resizing.
+**Construction** (`Pullback`{.Agda}) The module `Relation`{.Agda} carves a relation set from the pair bound of `P`{.Agda} and `P`{.Agda}, given the formula `φR`{.Agda}, the predicate `Readₚ`{.Agda} and the two readings. This is separation for an arbitrary formula, so it consumes the description principle.
 <!--zh-->
-**构造** (`Pullback`{.Agda}) 模块 `Relation`{.Agda} 在 `P`{.Agda} 与 `P`{.Agda} 的有序对界中雕出一个关系集合，所用的数据是公式 `φR`{.Agda}、谓词 `Readₚ`{.Agda} 与两个读法。这是对任意公式的分离，因此用到零化命题降级。
+**构造** (`Pullback`{.Agda}) 模块 `Relation`{.Agda} 在 `P`{.Agda} 与 `P`{.Agda} 的有序对界中雕出一个关系集合，所用的数据是公式 `φR`{.Agda}、谓词 `Readₚ`{.Agda} 与两个读法。这是对任意公式的分离，因此用到描述原理。
 <!--ja-->
-**構成** (`Pullback`{.Agda}) モジュール `Relation`{.Agda} は、公式 `φR`{.Agda}、述語 `Readₚ`{.Agda}、二つの読みを与えて、`P`{.Agda} と `P`{.Agda} の順序対の上界から関係の集合を切り出す。これは任意の論理式に対する分出なので、零化命題リサイズを使う。
+**構成** (`Pullback`{.Agda}) モジュール `Relation`{.Agda} は、公式 `φR`{.Agda}、述語 `Readₚ`{.Agda}、二つの読みを与えて、`P`{.Agda} と `P`{.Agda} の順序対の上界から関係の集合を切り出す。これは任意の論理式に対する分出なので、記述原理を使う。
 <!--/-->
 
 ```agda
@@ -749,11 +752,11 @@ It then binds the two images by existential quantifiers and says that `G`{.Agda}
 ```
 
 <!--en-->
-**Lemma** (`R-out`{.Agda}) An entry of `R`{.Agda} reads as `Read a b`{.Agda}. This is the reading `pair-out`{.Agda} of the relation module.
+**Lemma** (`R-out`{.Agda}) An entry of `R`{.Agda} reads as `Read a b`{.Agda}. This is the reading `Pullback.pair-out`{.Agda} of the relation module.
 <!--zh-->
-**引理** (`R-out`{.Agda}) `R`{.Agda} 的一个条目读作 `Read a b`{.Agda}。这是关系模块的读法 `pair-out`{.Agda}。
+**引理** (`R-out`{.Agda}) `R`{.Agda} 的一个条目读作 `Read a b`{.Agda}。这是关系模块的读法 `Pullback.pair-out`{.Agda}。
 <!--ja-->
-**補題** (`R-out`{.Agda}) `R`{.Agda} の項目は `Read a b`{.Agda} と読める。これは関係のモジュールの読み `pair-out`{.Agda} である。
+**補題** (`R-out`{.Agda}) `R`{.Agda} の項目は `Read a b`{.Agda} と読める。これは関係のモジュールの読み `Pullback.pair-out`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -1440,15 +1443,15 @@ If `δ`{.Agda} belongs to `otL`{.Agda}, then the transitivity of the ordinal `ot
 <!--en-->
 ## The successor cardinal reaches the power set
 
-**Theorem** (`succ-into-power`{.Agda}) For every model `zf`{.Agda} of ZF on the constructible structure, the statement `SuccIntoPower zf`{.Agda} holds: if `δ`{.Agda} is a successor cardinal of `κ`{.Agda} and `pis`{.Agda} is an injection of `𝒫 κ`{.Agda} into `δ`{.Agda}, then `δ`{.Agda} injects into `𝒫 κ`{.Agda}. The hypothesis `κ∉ω`{.Agda}, which the statement `SuccIntoPower`{.Agda} carries, is not used.
+**Theorem** (`succ-into-power`{.Agda}) For every model `zf`{.Agda} of ZF on the constructible structure, the statement `SuccIntoPower zf`{.Agda} holds: if `δ`{.Agda} is a successor cardinal of `κ`{.Agda} and `pis`{.Agda} is an injection of `𝒫 κ`{.Agda} into `δ`{.Agda}, then `δ`{.Agda} injects into `𝒫 κ`{.Agda}.
 <!--zh-->
 ## 后继基数到达幂集
 
-**定理** (`succ-into-power`{.Agda}) 对可构造结构上 ZF 的每个模型 `zf`{.Agda}，陈述 `SuccIntoPower zf`{.Agda} 成立：若 `δ`{.Agda} 是 `κ`{.Agda} 的后继基数，`pis`{.Agda} 是 `𝒫 κ`{.Agda} 到 `δ`{.Agda} 的单射，则 `δ`{.Agda} 单射到 `𝒫 κ`{.Agda}。陈述 `SuccIntoPower`{.Agda} 带有的假设 `κ∉ω`{.Agda} 没有被用到。
+**定理** (`succ-into-power`{.Agda}) 对可构造结构上 ZF 的每个模型 `zf`{.Agda}，陈述 `SuccIntoPower zf`{.Agda} 成立：若 `δ`{.Agda} 是 `κ`{.Agda} 的后继基数，`pis`{.Agda} 是 `𝒫 κ`{.Agda} 到 `δ`{.Agda} 的单射，则 `δ`{.Agda} 单射到 `𝒫 κ`{.Agda}。
 <!--ja-->
 ## 後続基数は冪集合に届く
 
-**定理** (`succ-into-power`{.Agda}) 構成可能構造の上の ZF の任意のモデル `zf`{.Agda} について、主張 `SuccIntoPower zf`{.Agda} が成り立つ。`δ`{.Agda} が `κ`{.Agda} の後続基数であり、`pis`{.Agda} が `𝒫 κ`{.Agda} から `δ`{.Agda} への単射なら、`δ`{.Agda} は `𝒫 κ`{.Agda} へ単射に入る。主張 `SuccIntoPower`{.Agda} がもつ仮定 `κ∉ω`{.Agda} は使われない。
+**定理** (`succ-into-power`{.Agda}) 構成可能構造の上の ZF の任意のモデル `zf`{.Agda} について、主張 `SuccIntoPower zf`{.Agda} が成り立つ。`δ`{.Agda} が `κ`{.Agda} の後続基数であり、`pis`{.Agda} が `𝒫 κ`{.Agda} から `δ`{.Agda} への単射なら、`δ`{.Agda} は `𝒫 κ`{.Agda} へ単射に入る。
 <!--/-->
 
 ```agda
@@ -1464,20 +1467,20 @@ succ-into-power : (zf : ModelL.isZFModel) → SuccIntoPower zf
 <!--/-->
 
 ```agda
-succ-into-power zf κ δ κ∉ω sc pis =
+succ-into-power zf κ δ sc pis =
   bind♯ pis (λ { (G , code) → Build.result zf κ δ sc G code })
 ```
 
 <!--en-->
 ## Recap
 
-The chapter first proved Cantor's theorem for coded injections inside the constructible universe (`no-inj`{.Agda}), by the diagonal set `D₀`{.Agda} that separation cuts out of `κ`{.Agda}. It then pulled the membership order of the successor cardinal back along a coded injection of the power set (`R`{.Agda}, `≺`{.Agda}). The pulled-back order is well founded by the foundation of the hierarchy (`wf`{.Agda}), transitive (`≺-trans`{.Agda}) and trichotomous (`tri`{.Agda}), so its collapse `otL`{.Agda} is an ordinal (`ot-ord`{.Agda}), into which the power set injects (`power-into-ot`{.Agda}) and from which it is recovered (`Back.injL`{.Agda}). Comparing `otL`{.Agda} with `δ`{.Agda}, the case of `otL`{.Agda} in `δ`{.Agda} contradicts Cantor's theorem, and the other two cases inject `δ`{.Agda} into the power set (`result`{.Agda}, `succ-into-power`{.Agda}). Null resizing is consumed by separation for arbitrary formulas, in the diagonal set `D₀`{.Agda} and in the carving of the relation `R`{.Agda}.
+The chapter first proved Cantor's theorem for coded injections inside the constructible universe (`no-inj`{.Agda}), by the diagonal set `D₀`{.Agda} that separation cuts out of `κ`{.Agda}. It then pulled the membership order of the successor cardinal back along a coded injection of the power set (`R`{.Agda}, `≺`{.Agda}). The pulled-back order is well founded by the foundation of the hierarchy (`wf`{.Agda}), transitive (`≺-trans`{.Agda}) and trichotomous (`tri`{.Agda}), so its collapse `otL`{.Agda} is an ordinal (`ot-ord`{.Agda}), into which the power set injects (`power-into-ot`{.Agda}) and from which it is recovered (`Back.injL`{.Agda}). Comparing `otL`{.Agda} with `δ`{.Agda}, the case of `otL`{.Agda} in `δ`{.Agda} contradicts Cantor's theorem, and the other two cases inject `δ`{.Agda} into the power set (`result`{.Agda}, `succ-into-power`{.Agda}). The description principle is consumed by separation for arbitrary formulas, in the diagonal set `D₀`{.Agda} and in the carving of the relation `R`{.Agda}.
 <!--zh-->
 ## 回顾
 
-本章先在可构造宇宙内部证明了编码单射的 Cantor 定理 (`no-inj`{.Agda})，所用的是分离从 `κ`{.Agda} 中截出的对角线集合 `D₀`{.Agda}。随后把后继基数的成员关系序沿幂集的编码单射拉回 (`R`{.Agda}、`≺`{.Agda})。拉回的序由层级的基础公理是良基的 (`wf`{.Agda})，是传递的 (`≺-trans`{.Agda}) 且满足三分律 (`tri`{.Agda})，所以它的塌缩 `otL`{.Agda} 是序数 (`ot-ord`{.Agda})，幂集单射到其中 (`power-into-ot`{.Agda})，并且可以从中恢复 (`Back.injL`{.Agda})。把 `otL`{.Agda} 与 `δ`{.Agda} 比较，`otL`{.Agda} 属于 `δ`{.Agda} 的情形与 Cantor 定理矛盾，另外两种情形把 `δ`{.Agda} 单射到幂集 (`result`{.Agda}、`succ-into-power`{.Agda})。零化命题降级被对任意公式的分离所用，出现在对角线集合 `D₀`{.Agda} 以及关系 `R`{.Agda} 的雕出中。
+本章先在可构造宇宙内部证明了编码单射的 Cantor 定理 (`no-inj`{.Agda})，所用的是分离从 `κ`{.Agda} 中截出的对角线集合 `D₀`{.Agda}。随后把后继基数的成员关系序沿幂集的编码单射拉回 (`R`{.Agda}、`≺`{.Agda})。拉回的序由层级的基础公理是良基的 (`wf`{.Agda})，是传递的 (`≺-trans`{.Agda}) 且满足三分律 (`tri`{.Agda})，所以它的塌缩 `otL`{.Agda} 是序数 (`ot-ord`{.Agda})，幂集单射到其中 (`power-into-ot`{.Agda})，并且可以从中恢复 (`Back.injL`{.Agda})。把 `otL`{.Agda} 与 `δ`{.Agda} 比较，`otL`{.Agda} 属于 `δ`{.Agda} 的情形与 Cantor 定理矛盾，另外两种情形把 `δ`{.Agda} 单射到幂集 (`result`{.Agda}、`succ-into-power`{.Agda})。描述原理被对任意公式的分离所用，出现在对角线集合 `D₀`{.Agda} 以及关系 `R`{.Agda} 的雕出中。
 <!--ja-->
 ## まとめ
 
-本章はまず、構成可能宇宙の内部で符号化された単射についての Cantor の定理を証明した (`no-inj`{.Agda})。用いたのは、分出が `κ`{.Agda} から切り出す対角線集合 `D₀`{.Agda} である。次に、後続基数の帰属順序を冪集合の符号化された単射に沿って引き戻した (`R`{.Agda}、`≺`{.Agda})。引き戻した順序は、階層の基礎の公理により整礎であり (`wf`{.Agda})、推移的 (`≺-trans`{.Agda}) で、三分律を満たす (`tri`{.Agda})。したがってその崩壊 `otL`{.Agda} は順序数であり (`ot-ord`{.Agda})、冪集合はそこへ単射に入り (`power-into-ot`{.Agda})、そこから回復される (`Back.injL`{.Agda})。`otL`{.Agda} と `δ`{.Agda} を比較すると、`otL`{.Agda} が `δ`{.Agda} に属する場合は Cantor の定理に反し、残る二つの場合は `δ`{.Agda} を冪集合へ単射に入れる (`result`{.Agda}、`succ-into-power`{.Agda})。零化命題リサイズは任意の論理式に対する分出に使われ、対角線集合 `D₀`{.Agda} と関係 `R`{.Agda} の切り出しに現れる。
+本章はまず、構成可能宇宙の内部で符号化された単射についての Cantor の定理を証明した (`no-inj`{.Agda})。用いたのは、分出が `κ`{.Agda} から切り出す対角線集合 `D₀`{.Agda} である。次に、後続基数の帰属順序を冪集合の符号化された単射に沿って引き戻した (`R`{.Agda}、`≺`{.Agda})。引き戻した順序は、階層の基礎の公理により整礎であり (`wf`{.Agda})、推移的 (`≺-trans`{.Agda}) で、三分律を満たす (`tri`{.Agda})。したがってその崩壊 `otL`{.Agda} は順序数であり (`ot-ord`{.Agda})、冪集合はそこへ単射に入り (`power-into-ot`{.Agda})、そこから回復される (`Back.injL`{.Agda})。`otL`{.Agda} と `δ`{.Agda} を比較すると、`otL`{.Agda} が `δ`{.Agda} に属する場合は Cantor の定理に反し、残る二つの場合は `δ`{.Agda} を冪集合へ単射に入れる (`result`{.Agda}、`succ-into-power`{.Agda})。記述原理は任意の論理式に対する分出に使われ、対角線集合 `D₀`{.Agda} と関係 `R`{.Agda} の切り出しに現れる。
 <!--/-->

@@ -1,9 +1,0 @@
-Checking Fail-GlueBig (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/internal-resizing/Fail-GlueBig.agda).
-/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/internal-resizing/Fail-GlueBig.agda:13.3-7: error: [ConstructorDoesNotFitInData]
-Constructor glue
-of inferred sort Type (ℓ-suc (ℓ-suc ℓ))
-does not fit into data type of sort Type (ℓ-suc ℓ).
-(Reason: Type (ℓ-suc (ℓ-suc ℓ)) is not less or equal than
-         Type (ℓ-suc ℓ))
-when checking that the type hProp (ℓ-suc ℓ) of an argument to the
-constructor glue fits in the sort Type (ℓ-suc ℓ) of the datatype.

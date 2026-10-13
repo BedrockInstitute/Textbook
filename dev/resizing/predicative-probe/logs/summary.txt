@@ -1,8 +1,0 @@
-LocallySmall exit=0 seconds=1
-Extract exit=0 seconds=0
-PresentationNeedsResizing exit=0 seconds=1
-Corollary exit=0 seconds=1
-Separation0 exit=0 seconds=0
-PowerUniverseError exit=42 seconds=1
-SetOmegaData exit=0 seconds=0
-SetOmegaPath exit=42 seconds=0

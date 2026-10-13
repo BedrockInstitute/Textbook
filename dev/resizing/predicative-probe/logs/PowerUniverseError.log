@@ -1,4 +1,0 @@
-Checking PowerUniverseError (/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/predicative-probe/PowerUniverseError.agda).
-/Users/alsg/Agentic/Bedrock/.worktrees/resizing/dev/resizing/predicative-probe/PowerUniverseError.agda:16.16-27: error: [UnequalSorts]
-Type (ℓ-suc ℓ) != Type ℓ
-when checking that the expression X → hProp ℓ has type Type ℓ

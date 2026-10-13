@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-For each constructible set and each length, this chapter constructs `envSet`{.Agda}, the element of the constructible universe whose members are exactly the graphs of environments of that length with values in the set. It cuts the set out by separation from a stage that contains all such graphs (`stageFor`{.Agda}), proves that every environment belongs to it, and recovers an environment from any member. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+For each constructible set and each length, this chapter constructs `envSet`{.Agda}, the element of the constructible universe whose members are exactly the graphs of environments of that length with values in the set. It cuts the set out by separation from a stage that contains all such graphs (`stageFor`{.Agda}), proves that every environment belongs to it, and recovers an environment from any member. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章对每个可构造集合和每个长度构造 `envSet`{.Agda}，它是可构造宇宙的一个元素，其成员恰是该长度的、取值于该集合的环境的图。它用分离公理从包含全部这类图的一个[层]{.term-ref #stage}中截出 (`stageFor`{.Agda})，证明每个环境都属于它，并能从任一成员恢复出一个环境。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章对每个可构造集合和每个长度构造 `envSet`{.Agda}，它是可构造宇宙的一个元素，其成员恰是该长度的、取值于该集合的环境的图。它用分离公理从包含全部这类图的一个[层]{.term-ref #stage}中截出 (`stageFor`{.Agda})，证明每个环境都属于它，并能从任一成员恢复出一个环境。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は各構成可能集合と各長さに対して、構成可能宇宙の要素 `envSet`{.Agda} を構成する。その要素は、その長さで値がその集合にある環境のグラフにちょうど一致する。そのような全グラフを含む段階から分出公理によって切り出し (`stageFor`{.Agda})、すべての環境がこれに属することを示し、任意の要素から環境を復元する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は各構成可能集合と各長さに対して、構成可能宇宙の要素 `envSet`{.Agda} を構成する。その要素は、その長さで値がその集合にある環境のグラフにちょうど一致する。そのような全グラフを含む段階から分出公理によって切り出し (`stageFor`{.Agda})、すべての環境がこれに属することを示し、任意の要素から環境を復元する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.EnvironmentSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.EnvironmentSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -32,16 +33,16 @@ open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; #-inj′; #mono; pr-inj )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; boundingOrd; ∈#-elim )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; IsOrd; Lset; Lset-mono; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd; ∈#-elim )
+  using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; Lset; Lset-mono; _⊨̃_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( envL )
@@ -86,17 +87,17 @@ The carrier `S`{.Agda} and the membership `_∈ˢ_`{.Agda} of the constructible 
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-The relation `_⊨_`{.Agda} is satisfaction in the constructible universe, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
+The relation `_⊨̃_`{.Agda} is satisfaction in the constructible universe, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-关系 `_⊨_`{.Agda} 是可构造宇宙中的满足关系，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
+关系 `_⊨̃_`{.Agda} 是可构造宇宙中的满足关系，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-関係 `_⊨_`{.Agda} は構成可能宇宙での充足関係で、`L.Constructible`{.Agda} から取り込む共有の関係である。
+関係 `_⊨̃_`{.Agda} は構成可能宇宙での充足関係で、`L.Constructible`{.Agda} から取り込む共有の関係である。
 <!--/-->
 
 <!--en-->
@@ -411,7 +412,7 @@ We now write the description that selects the environment graphs. The numeral `k
 
 ```agda
     envSet-mem : (n : ℕ) (x : S)
-               → (x ∈ˢ envSet n) ≡ ((x ∈ˢ amb n) ∧̃ ((x ∷ []) ⊨ envFo n))
+               → (x ∈ˢ envSet n) ≡ ((x ∈ˢ amb n) ∧̃ ((x ∷ []) ⊨̃ envFo n))
     envSet-mem n = hasSeparationL (amb n) (envFo n) .fst .snd
 ```
 
@@ -426,7 +427,7 @@ Let `g`{.Agda} be an environment of length `n`{.Agda} over `B`{.Agda}. By `envSe
 <!--ja-->
 ## すべての環境はこの集合に属する
 
-`g`{.Agda} を `B`{.Agda} 上の長さ `n`{.Agda} の環境とする。`envSet-mem`{.Agda} により、そのグラフが外側の段階に属し、かつ `envFo n`{.Agda} を満たすなら、それは `envSet n`{.Agda} に属する。前者は段階の選び方が保証する。後者が本来の仕事である。二つの証人を `nn n`{.Agda} と `B`{.Agda} とすると、グラフが `envOverAt`{.Agda} の四つの連言肢を満たすことが要求される。
+`g`{.Agda} を `B`{.Agda} 上の長さ `n`{.Agda} の環境とする。`envSet-mem`{.Agda} により、そのグラフが外側の段階に属し、かつ `envFo n`{.Agda} を満たすなら、それは `envSet n`{.Agda} に属する。段階への所属は段階の選び方が保証する。`envFo n`{.Agda} の充足が本来の仕事である。二つの証人を `nn n`{.Agda} と `B`{.Agda} とすると、グラフが `envOverAt`{.Agda} の四つの連言肢を満たすことが要求される。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -519,28 +520,50 @@ Let `g`{.Agda} be an environment of length `n`{.Agda} over `B`{.Agda}. By `envSe
 <!--/-->
 
 ```agda
-    envOver : ⟨ δ ⊨ envOverAt E (suc zero) zero ⟩♯
+    envOver : ⟨ δ ⊨̃ envOverAt E (suc zero) zero ⟩♯
     envOver = sv , (dom , (vals , pairs))
       where
 ```
 
 <!--en-->
-Single-valuedness: suppose the pairs `(x, y)`{.Agda} and `(x, y')`{.Agda} both belong to the graph. By `out`{.Agda} they come from positions `i`{.Agda} and `j`{.Agda}. Their first components are the numerals of `i`{.Agda} and `j`{.Agda}, which are equal, so `i`{.Agda} equals `j`{.Agda} by `#-inj′`{.Agda} and `inj-toℕ`{.Agda}. Hence `g i`{.Agda} equals `g j`{.Agda}, and `y`{.Agda} equals `y'`{.Agda}. The goal is a path, a null proposition, so `recΩ`{.Agda} unpacks the two sheaf existentials.
+Single-valuedness: suppose the pairs `(x , y)`{.Agda} and `(x , y')`{.Agda} both belong to the graph. The goal is a path, a null proposition, so `recΩ`{.Agda} unpacks the two sheaf existentials, which give the positions `i`{.Agda} and `j`{.Agda} the pairs come from.
 <!--zh-->
-单值性：设有序对 `(x, y)`{.Agda} 与 `(x, y')`{.Agda} 都属于图。由 `out`{.Agda}，它们来自位置 `i`{.Agda} 与 `j`{.Agda}。它们的第一分量是 `i`{.Agda} 与 `j`{.Agda} 的数码，二者相等，所以由 `#-inj′`{.Agda} 与 `inj-toℕ`{.Agda} 得 `i`{.Agda} 等于 `j`{.Agda}。于是 `g i`{.Agda} 等于 `g j`{.Agda}，`y`{.Agda} 等于 `y'`{.Agda}。目标是路径，它是零化命题，所以 `recΩ`{.Agda} 打开两个层化存在量化。
+单值性：设有序对 `(x , y)`{.Agda} 与 `(x , y')`{.Agda} 都属于图。目标是路径，它是零化命题，所以 `recΩ`{.Agda} 打开两个层化存在量化，它们给出两个有序对所来自的位置 `i`{.Agda} 与 `j`{.Agda}。
 <!--ja-->
-一価性。対 `(x, y)`{.Agda} と `(x, y')`{.Agda} がともにグラフに属するとする。`out`{.Agda} により、それらは位置 `i`{.Agda} と `j`{.Agda} から来る。第一成分は `i`{.Agda} と `j`{.Agda} の数項で、互いに等しいから、`#-inj′`{.Agda} と `inj-toℕ`{.Agda} により `i`{.Agda} は `j`{.Agda} に等しい。したがって `g i`{.Agda} は `g j`{.Agda} に等しく、`y`{.Agda} は `y'`{.Agda} に等しい。ゴールはパスで零化命題なので、`recΩ`{.Agda} が二つの層化存在量化を開く。
+一価性。対 `(x , y)`{.Agda} と `(x , y')`{.Agda} がともにグラフに属するとする。ゴールはパスで零化命題なので、`recΩ`{.Agda} が二つの層化存在量化を開き、それらが対の由来する位置 `i`{.Agda} と `j`{.Agda} を与える。
 <!--/-->
 
 ```agda
-      sv : ⟨ δ ⊨ svAt E ⟩♯
+      sv : ⟨ δ ⊨̃ svAt E ⟩♯
       sv = svAt-in E δ (λ x y y' p q →
         recΩ (PathΩ (y .fst) (y' .fst))
           (λ ti → recΩ (PathΩ (y .fst) (y' .fst))
+```
+
+<!--en-->
+The path from `y`{.Agda} to `y'`{.Agda} has three steps. First, `y`{.Agda} is the value at `i`{.Agda}, by the second component of `pr-inj`{.Agda}. Next, the first components are the numerals of `i`{.Agda} and `j`{.Agda}, which are both `x`{.Agda}, so `i`{.Agda} equals `j`{.Agda} by `#-inj′`{.Agda} and `inj-toℕ`{.Agda}, and the values at `i`{.Agda} and `j`{.Agda} agree. Last, the value at `j`{.Agda} is `y'`{.Agda}.
+<!--zh-->
+从 `y`{.Agda} 到 `y'`{.Agda} 的路径分三步。首先，由 `pr-inj`{.Agda} 的第二分量，`y`{.Agda} 是位置 `i`{.Agda} 处的值。其次，两个第一分量是 `i`{.Agda} 与 `j`{.Agda} 的数码，它们都等于 `x`{.Agda}，所以由 `#-inj′`{.Agda} 与 `inj-toℕ`{.Agda} 得 `i`{.Agda} 等于 `j`{.Agda}，两处的值一致。最后，位置 `j`{.Agda} 处的值是 `y'`{.Agda}。
+<!--ja-->
+`y`{.Agda} から `y'`{.Agda} へのパスは三段からなる。まず `pr-inj`{.Agda} の第二成分により、`y`{.Agda} は位置 `i`{.Agda} の値である。次に、第一成分は `i`{.Agda} と `j`{.Agda} の数項でどちらも `x`{.Agda} に等しいから、`#-inj′`{.Agda} と `inj-toℕ`{.Agda} により `i`{.Agda} は `j`{.Agda} に等しく、二つの位置の値は一致する。最後に、位置 `j`{.Agda} の値は `y'`{.Agda} である。
+<!--/-->
+
+```agda
             (λ tj → sym (pr-inj (ti .snd) .snd)
                ∙ cong (λ k → (ix (g k)) .fst)
                    (inj-toℕ (#-inj′ (pr-inj (ti .snd) .fst ∙ sym (pr-inj (tj .snd) .fst))))
                ∙ pr-inj (tj .snd) .snd)
+```
+
+<!--en-->
+The two positions come from `out`{.Agda}, applied to the two memberships.
+<!--zh-->
+两个位置来自对两个成员关系应用 `out`{.Agda}。
+<!--ja-->
+二つの位置は、二つの所属に `out`{.Agda} を適用して得られる。
+<!--/-->
+
+```agda
             (out (pr (x .fst) (y' .fst)) q))
           (out (pr (x .fst) (y .fst)) p))
 ```
@@ -554,60 +577,104 @@ The domain: an element `x`{.Agda} is the first component of some pair in the gra
 <!--/-->
 
 ```agda
-      dom : ⟨ δ ⊨ domAt E (suc zero) ⟩♯
+      dom : ⟨ δ ⊨̃ domAt E (suc zero) ⟩♯
       dom x = fwd , bwd
         where
 ```
 
 <!--en-->
-In the forward direction a pair `(x, y)`{.Agda} in the graph comes from a position `i`{.Agda} with `x`{.Agda} equal to the numeral of `i`{.Agda}. This numeral belongs to `# n`{.Agda} by `#mono`{.Agda}, because `toℕ<n`{.Agda} bounds the number of `i`{.Agda} by `n`{.Agda}.
+In the forward direction, the satisfaction of `inDomAt`{.Agda} says, through `inDomAt-adequate`{.Agda}, that some pair `(x , y)`{.Agda} lies in the graph. Membership in `# n`{.Agda} is a null proposition, so `recΩ`{.Agda} opens this existential and then the one for the position `i`{.Agda} the pair comes from.
 <!--zh-->
-正向：图中的有序对 `(x, y)`{.Agda} 来自某个位置 `i`{.Agda}，且 `x`{.Agda} 等于 `i`{.Agda} 的数码。由 `#mono`{.Agda}，这个数码属于 `# n`{.Agda}，因为 `toℕ<n`{.Agda} 说 `i`{.Agda} 的数值小于 `n`{.Agda}。
+正向：经 `inDomAt-adequate`{.Agda}，`inDomAt`{.Agda} 的满足关系说某个有序对 `(x , y)`{.Agda} 在图中。属于 `# n`{.Agda} 是零化命题，所以 `recΩ`{.Agda} 打开这个存在量化，再打开该有序对所来自的位置 `i`{.Agda} 的存在量化。
 <!--ja-->
-順方向では、グラフの対 `(x, y)`{.Agda} はある位置 `i`{.Agda} から来て、`x`{.Agda} は `i`{.Agda} の数項に等しい。`toℕ<n`{.Agda} が `i`{.Agda} の番号が `n`{.Agda} 未満であることを述べるので、`#mono`{.Agda} によりこの数項は `# n`{.Agda} に属する。
+順方向では、`inDomAt`{.Agda} の充足は、`inDomAt-adequate`{.Agda} を通して、ある対 `(x , y)`{.Agda} がグラフに属することを述べる。`# n`{.Agda} への所属は零化命題なので、`recΩ`{.Agda} がこの存在量化を開き、続いてその対の由来する位置 `i`{.Agda} の存在量化を開く。
 <!--/-->
 
 ```agda
-        fwd : ⟨ (x ∷ δ) ⊨ inDomAt (suc E) zero ⟩♯ → x .fst ∈ᵗ (# n)
+        fwd : ⟨ (x ∷ δ) ⊨̃ inDomAt (suc E) zero ⟩♯ → x .fst ∈ᵗ (# n)
         fwd hd = recΩ (x .fst ∈ (# n))
           (λ ty → recΩ (x .fst ∈ (# n))
+```
+
+<!--en-->
+Then `x`{.Agda} equals the numeral of `i`{.Agda}. This numeral belongs to `# n`{.Agda} by `#mono`{.Agda}, because `toℕ<n`{.Agda} bounds the number of `i`{.Agda} by `n`{.Agda}.
+<!--zh-->
+于是 `x`{.Agda} 等于 `i`{.Agda} 的数码。由 `#mono`{.Agda}，这个数码属于 `# n`{.Agda}，因为 `toℕ<n`{.Agda} 说 `i`{.Agda} 的数值小于 `n`{.Agda}。
+<!--ja-->
+すると `x`{.Agda} は `i`{.Agda} の数項に等しい。`toℕ<n`{.Agda} が `i`{.Agda} の番号が `n`{.Agda} 未満であることを述べるので、`#mono`{.Agda} によりこの数項は `# n`{.Agda} に属する。
+<!--/-->
+
+```agda
             (λ ti → subst (_∈ᵗ (# n)) (pr-inj (ti .snd) .fst)
                    (#mono (toℕ (ti .fst)) n (toℕ<n (ti .fst))))
+```
+
+<!--en-->
+The position comes from `out`{.Agda}, and the pair from `inDomAt-adequate`{.Agda} applied to `hd`{.Agda}.
+<!--zh-->
+位置来自 `out`{.Agda}，有序对来自对 `hd`{.Agda} 应用 `inDomAt-adequate`{.Agda}。
+<!--ja-->
+位置は `out`{.Agda} から、対は `hd`{.Agda} に `inDomAt-adequate`{.Agda} を適用して得られる。
+<!--/-->
+
+```agda
             (out (pr (x .fst) (ty .fst .fst)) (ty .snd)))
           (subst ⟨_⟩♯ (inDomAt-adequate (suc E) zero (x ∷ δ)) hd)
 ```
 
 <!--en-->
-In the backward direction an element of `# n`{.Agda} is the numeral of some number `m`{.Agda} below `n`{.Agda}, by `∈#-elim`{.Agda}. Taking the position `fromℕ' n m`{.Agda}, the pair of that position lies in the graph by `into`{.Agda}, and the numeral of its number is `x`{.Agda} by `toFromId'`{.Agda}.
+In the backward direction an element of `# n`{.Agda} is the numeral of some number `m`{.Agda} below `n`{.Agda}, by `∈#-elim`{.Agda}. The goal is read through `inDomAt-adequate`{.Agda} backwards, and `map♯`{.Agda} builds its witness under the sheaf existential.
 <!--zh-->
-反向：由 `∈#-elim`{.Agda}，`# n`{.Agda} 的元素是某个小于 `n`{.Agda} 的数 `m`{.Agda} 的数码。取位置 `fromℕ' n m`{.Agda}，该位置处的有序对由 `into`{.Agda} 在图中，而由 `toFromId'`{.Agda}，它的数值的数码就是 `x`{.Agda}。
+反向：由 `∈#-elim`{.Agda}，`# n`{.Agda} 的元素是某个小于 `n`{.Agda} 的数 `m`{.Agda} 的数码。目标经反向的 `inDomAt-adequate`{.Agda} 读出，`map♯`{.Agda} 在层化存在量化之下构造它的见证。
 <!--ja-->
-逆方向では、`∈#-elim`{.Agda} により、`# n`{.Agda} の要素は `n`{.Agda} 未満のある番号 `m`{.Agda} の数項である。位置 `fromℕ' n m`{.Agda} を取ると、その位置の対は `into`{.Agda} によりグラフに属し、その番号の数項は `toFromId'`{.Agda} により `x`{.Agda} である。
+逆方向では、`∈#-elim`{.Agda} により、`# n`{.Agda} の要素は `n`{.Agda} 未満のある番号 `m`{.Agda} の数項である。ゴールは `inDomAt-adequate`{.Agda} を逆向きに通して読まれ、`map♯`{.Agda} が層化存在量化の下でその証人を作る。
 <!--/-->
 
 ```agda
-        bwd : x .fst ∈ᵗ (# n) → ⟨ (x ∷ δ) ⊨ inDomAt (suc E) zero ⟩♯
+        bwd : x .fst ∈ᵗ (# n) → ⟨ (x ∷ δ) ⊨̃ inDomAt (suc E) zero ⟩♯
         bwd hx = subst ⟨_⟩♯ (sym (inDomAt-adequate (suc E) zero (x ∷ δ)))
           (map♯
             (λ t →
+```
+
+<!--en-->
+Taking the position `fromℕ' n m`{.Agda}, the witness is the value at that position. The pair of that position lies in the graph by `into`{.Agda}, and the numeral of its number is `x`{.Agda} by `toFromId'`{.Agda}.
+<!--zh-->
+取位置 `fromℕ' n m`{.Agda}，见证就是该位置处的值。该位置处的有序对由 `into`{.Agda} 在图中，而由 `toFromId'`{.Agda}，它的数值的数码就是 `x`{.Agda}。
+<!--ja-->
+位置 `fromℕ' n m`{.Agda} を取ると、証人はその位置の値である。その位置の対は `into`{.Agda} によりグラフに属し、その番号の数項は `toFromId'`{.Agda} により `x`{.Agda} である。
+<!--/-->
+
+```agda
               ix (g (fromℕ' n (t .fst) (t .snd .fst)))
               , subst (λ w → pr w ((ix (g (fromℕ' n (t .fst) (t .snd .fst)))) .fst)
                                  ∈ᵗ (envS g) .fst)
                   (cong #_ (toFromId' n (t .fst) (t .snd .fst)) ∙ sym (t .snd .snd))
                   (into (fromℕ' n (t .fst) (t .snd .fst))))
+```
+
+<!--en-->
+The number `m`{.Agda} comes from `∈#-elim`{.Agda} applied to `hx`{.Agda}.
+<!--zh-->
+数 `m`{.Agda} 来自对 `hx`{.Agda} 应用 `∈#-elim`{.Agda}。
+<!--ja-->
+番号 `m`{.Agda} は `hx`{.Agda} に `∈#-elim`{.Agda} を適用して得られる。
+<!--/-->
+
+```agda
             (∈#-elim n (x .fst) hx))
 ```
 
 <!--en-->
-The values: whenever a pair `(x, y)`{.Agda} belongs to the graph, the value `y`{.Agda} lies in `B`{.Agda}.
+The values: whenever a pair `(x , y)`{.Agda} belongs to the graph, the value `y`{.Agda} lies in `B`{.Agda}.
 <!--zh-->
-取值：只要有序对 `(x, y)`{.Agda} 属于图，取值 `y`{.Agda} 就在 `B`{.Agda} 中。
+取值：只要有序对 `(x , y)`{.Agda} 属于图，取值 `y`{.Agda} 就在 `B`{.Agda} 中。
 <!--ja-->
-値。対 `(x, y)`{.Agda} がグラフに属するなら、値 `y`{.Agda} は `B`{.Agda} に属する。
+値。対 `(x , y)`{.Agda} がグラフに属するなら、値 `y`{.Agda} は `B`{.Agda} に属する。
 <!--/-->
 
 ```agda
-      vals : ⟨ δ ⊨ valuesInAt E zero ⟩♯
+      vals : ⟨ δ ⊨̃ valuesInAt E zero ⟩♯
 ```
 
 <!--en-->
@@ -627,21 +694,43 @@ By `out`{.Agda} the pair comes from a position `i`{.Agda}, so `y`{.Agda} is `ix 
 ```
 
 <!--en-->
-The pairs: every member of the graph is a pair of a numeral below `n`{.Agda} with a value in `B`{.Agda}. For the member at position `i`{.Agda} the numeral is `nn (toℕ i)`{.Agda}, which belongs to `# n`{.Agda}, and the value is `ix (g i)`{.Agda}, which belongs to `B`{.Agda}.
+The pairs: every member of the graph is a pair of a numeral below `n`{.Agda} with a value in `B`{.Agda}. The introduction `pairsIn-in`{.Agda} reduces this to a single member `s`{.Agda}, and `map♯`{.Agda} works under the existential of its position.
 <!--zh-->
-有序对：图的每个元素都是一个小于 `n`{.Agda} 的数码与 `B`{.Agda} 中一个取值所成的对。对位置 `i`{.Agda} 处的元素，数码是 `nn (toℕ i)`{.Agda}，它属于 `# n`{.Agda}，取值是 `ix (g i)`{.Agda}，它属于 `B`{.Agda}。
+有序对：图的每个元素都是一个小于 `n`{.Agda} 的数码与 `B`{.Agda} 中一个取值所成的对。引入 `pairsIn-in`{.Agda} 把它化归为单个元素 `s`{.Agda}，`map♯`{.Agda} 在它的位置的存在量化之下工作。
 <!--ja-->
-対。グラフのすべての要素は、`n`{.Agda} 未満の数項と `B`{.Agda} の値の対である。位置 `i`{.Agda} の要素については、数項は `nn (toℕ i)`{.Agda} で `# n`{.Agda} に属し、値は `ix (g i)`{.Agda} で `B`{.Agda} に属する。
+対。グラフのすべての要素は、`n`{.Agda} 未満の数項と `B`{.Agda} の値の対である。導入 `pairsIn-in`{.Agda} がこれを一つの要素 `s`{.Agda} に帰着させ、`map♯`{.Agda} がその位置の存在量化の下で働く。
 <!--/-->
 
 ```agda
-      pairs : ⟨ δ ⊨ pairsInAt E (suc zero) zero ⟩♯
+      pairs : ⟨ δ ⊨̃ pairsInAt E (suc zero) zero ⟩♯
       pairs = pairsIn-in E (suc zero) zero δ
         (λ s s∈ → map♯
+```
+
+<!--en-->
+For the member at position `i`{.Agda} the numeral is `nn (toℕ i)`{.Agda}, which belongs to `# n`{.Agda}, and the value is `ix (g i)`{.Agda}, which belongs to `B`{.Agda}. The last component says that `s`{.Agda} is their pair.
+<!--zh-->
+对位置 `i`{.Agda} 处的元素，数码是 `nn (toℕ i)`{.Agda}，它属于 `# n`{.Agda}，取值是 `ix (g i)`{.Agda}，它属于 `B`{.Agda}。最后一个分量说 `s`{.Agda} 就是它们的对。
+<!--ja-->
+位置 `i`{.Agda} の要素については、数項は `nn (toℕ i)`{.Agda} で `# n`{.Agda} に属し、値は `ix (g i)`{.Agda} で `B`{.Agda} に属する。最後の成分は、`s`{.Agda} がそれらの対であることを述べる。
+<!--/-->
+
+```agda
           (λ t → nn (toℕ (t .fst))
              , ( ix (g (t .fst))
                , ( #mono (toℕ (t .fst)) n (toℕ<n (t .fst))
                  , (val∈ (t .fst) , sym (t .snd)) ) ))
+```
+
+<!--en-->
+The position of `s`{.Agda} comes from `out`{.Agda}.
+<!--zh-->
+`s`{.Agda} 的位置来自 `out`{.Agda}。
+<!--ja-->
+`s`{.Agda} の位置は `out`{.Agda} から得られる。
+<!--/-->
+
+```agda
           (out (s .fst) s∈))
 ```
 
@@ -654,7 +743,7 @@ The pairs: every member of the graph is a pair of a numeral below `n`{.Agda} wit
 <!--/-->
 
 ```agda
-    envSetIn : ⟨ (envS g ∷ []) ⊨ envFo n ⟩♯
+    envSetIn : ⟨ (envS g ∷ []) ⊨̃ envFo n ⟩♯
     envSetIn = ∣ nn n , ∣ B , (refl , (refl , envOver)) ∣♯ ∣♯
 ```
 
@@ -680,7 +769,7 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 ```agda
   module Recover (n : ℕ) {k : ℕ} (γ : Vec S k) (Ei di bi : Fin k)
     (qd : (lookup di γ) .fst ≡ # n) (qb : (lookup bi γ) .fst ≡ B .fst)
-    (h : ⟨ γ ⊨ envOverAt Ei di bi ⟩♯)
+    (h : ⟨ γ ⊨̃ envOverAt Ei di bi ⟩♯)
     where
 ```
 </summary>
@@ -842,36 +931,102 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 ```
 
 <!--en-->
-**Proof** The pairs conjunct `pairsIn-out`{.Agda} writes a member `w`{.Agda} of `e`{.Agda} as a pair `(u, v)`{.Agda} with `u`{.Agda} in the domain and `v`{.Agda} in `B`{.Agda}. The domain is `# n`{.Agda}, so `u`{.Agda} is the numeral of a number `m`{.Agda} below `n`{.Agda}, and we take the position `i`{.Agda} equal to `fromℕ' n m`{.Agda}. Then `v`{.Agda} is the value of the pair of `i`{.Agda} in `e`{.Agda}, and by single-valuedness it equals the entry at `i`{.Agda}, which `g`{.Agda} names. So `w`{.Agda} is the pair of `i`{.Agda} with the value named by `g`{.Agda}, a member of the graph by definition. The goal and the existentials are null, so `recΩ`{.Agda} opens them.
+**Proof** The goal and the existentials are null, so `recΩ`{.Agda} opens them: first the decomposition `t₁`{.Agda} of the member `w`{.Agda} of `e`{.Agda}, then the number `t₂`{.Agda} of its first component.
 <!--zh-->
-**证明** 有序对合取项 `pairsIn-out`{.Agda} 把 `e`{.Agda} 的元素 `w`{.Agda} 写成有序对 `(u, v)`{.Agda}，其中 `u`{.Agda} 在定义域中，`v`{.Agda} 在 `B`{.Agda} 中。定义域是 `# n`{.Agda}，所以 `u`{.Agda} 是某个小于 `n`{.Agda} 的数 `m`{.Agda} 的数码，我们取位置 `i`{.Agda} 为 `fromℕ' n m`{.Agda}。于是 `v`{.Agda} 是 `e`{.Agda} 中 `i`{.Agda} 的有序对的取值，由单值性它等于位置 `i`{.Agda} 处的条目，即 `g`{.Agda} 所命名的。因此 `w`{.Agda} 是 `i`{.Agda} 与 `g`{.Agda} 命名的取值所成的对，按定义是图的元素。目标和这些存在量化都是零化的，所以 `recΩ`{.Agda} 把它们打开。
+**证明** 目标和这些存在量化都是零化的，所以 `recΩ`{.Agda} 把它们打开：先是 `e`{.Agda} 的元素 `w`{.Agda} 的拆分 `t₁`{.Agda}，再是它的第一分量的数 `t₂`{.Agda}。
 <!--ja-->
-**証明** 対の連言肢 `pairsIn-out`{.Agda} が `e`{.Agda} の要素 `w`{.Agda} を対 `(u, v)`{.Agda} として書く。ここで `u`{.Agda} は定義域に、`v`{.Agda} は `B`{.Agda} に属する。定義域は `# n`{.Agda} なので、`u`{.Agda} は `n`{.Agda} 未満のある番号 `m`{.Agda} の数項であり、位置 `i`{.Agda} を `fromℕ' n m`{.Agda} とする。すると `v`{.Agda} は `e`{.Agda} における `i`{.Agda} の対の値であり、一価性により位置 `i`{.Agda} の項目に等しい。それは `g`{.Agda} が名指すものである。したがって `w`{.Agda} は `i`{.Agda} と `g`{.Agda} が名指す値の対であり、定義によりグラフの要素である。ゴールとこれらの存在量化は零化命題なので、`recΩ`{.Agda} がそれらを開く。
+**証明** ゴールとこれらの存在量化は零化命題なので、`recΩ`{.Agda} がそれらを開く。まず `e`{.Agda} の要素 `w`{.Agda} の分解 `t₁`{.Agda}、次にその第一成分の番号 `t₂`{.Agda} である。
 <!--/-->
 
 ```agda
       bwd w hw = recΩ (w ∈ (envS g) .fst)
         (λ t₁ → recΩ (w ∈ (envS g) .fst)
           (λ t₂ →
+```
+
+<!--en-->
+The pairs conjunct writes `w`{.Agda} as a pair `(u , v)`{.Agda}, with `u`{.Agda} in the domain, `v`{.Agda} in `B`{.Agda}, and the equation `eq`{.Agda} of `w`{.Agda} with their pair.
+<!--zh-->
+有序对合取项把 `w`{.Agda} 写成有序对 `(u , v)`{.Agda}，其中 `u`{.Agda} 在定义域中，`v`{.Agda} 在 `B`{.Agda} 中，并给出 `w`{.Agda} 与它们的对相等的等式 `eq`{.Agda}。
+<!--ja-->
+対の連言肢は `w`{.Agda} を対 `(u , v)`{.Agda} として書く。`u`{.Agda} は定義域に、`v`{.Agda} は `B`{.Agda} に属し、`eq`{.Agda} は `w`{.Agda} がそれらの対に等しいという等式である。
+<!--/-->
+
+```agda
             let u = t₁ .fst
                 v = t₁ .snd .fst
                 u∈ = t₁ .snd .snd .fst
                 eq = t₁ .snd .snd .snd .snd
+```
+
+<!--en-->
+The domain is `# n`{.Agda}, so `u`{.Agda} is the numeral of a number `m`{.Agda} below `n`{.Agda}, and we take the position `i`{.Agda} equal to `fromℕ' n m`{.Agda}.
+<!--zh-->
+定义域是 `# n`{.Agda}，所以 `u`{.Agda} 是某个小于 `n`{.Agda} 的数 `m`{.Agda} 的数码，我们取位置 `i`{.Agda} 为 `fromℕ' n m`{.Agda}。
+<!--ja-->
+定義域は `# n`{.Agda} なので、`u`{.Agda} は `n`{.Agda} 未満のある番号 `m`{.Agda} の数項であり、位置 `i`{.Agda} を `fromℕ' n m`{.Agda} とする。
+<!--/-->
+
+```agda
                 m = t₂ .fst
                 m<n = t₂ .snd .fst
                 um = t₂ .snd .snd
                 i = fromℕ' n m m<n
+```
+
+<!--en-->
+The numeral of `i`{.Agda} is `u`{.Agda}, by `toFromId'`{.Agda}. Transporting `hw`{.Agda} along `eq`{.Agda} and this equation shows that the pair of the numeral of `i`{.Agda} with `v`{.Agda} belongs to `e`{.Agda}.
+<!--zh-->
+由 `toFromId'`{.Agda}，`i`{.Agda} 的数码是 `u`{.Agda}。沿 `eq`{.Agda} 与这个等式搬运 `hw`{.Agda}，就得到 `i`{.Agda} 的数码与 `v`{.Agda} 的有序对属于 `e`{.Agda}。
+<!--ja-->
+`toFromId'`{.Agda} により、`i`{.Agda} の数項は `u`{.Agda} である。`hw`{.Agda} を `eq`{.Agda} とこの等式に沿って運ぶと、`i`{.Agda} の数項と `v`{.Agda} の対が `e`{.Agda} に属することが分かる。
+<!--/-->
+
+```agda
                 iu : # (toℕ i) ≡ u .fst
                 iu = cong #_ (toFromId' n m m<n) ∙ sym um
                 hv : pr (# (toℕ i)) (v .fst) ∈ᵗ e .fst
                 hv = subst (_∈ᵗ e .fst)
                        (eq ∙ cong (λ z → pr z (v .fst)) (sym iu)) hw
+```
+
+<!--en-->
+By single-valuedness, `v`{.Agda} equals the entry at `i`{.Agda}: both pairs have the first component `nn (toℕ i)`{.Agda}, so `svAt-out`{.Agda} identifies their values.
+<!--zh-->
+由单值性，`v`{.Agda} 等于位置 `i`{.Agda} 处的条目：两个有序对的第一分量都是 `nn (toℕ i)`{.Agda}，所以 `svAt-out`{.Agda} 把它们的值等同起来。
+<!--ja-->
+一価性により、`v`{.Agda} は位置 `i`{.Agda} の項目に等しい。二つの対の第一成分はどちらも `nn (toℕ i)`{.Agda} なので、`svAt-out`{.Agda} がそれらの値を同一視する。
+<!--/-->
+
+```agda
                 same : v .fst ≡ (entry i .fst) .fst
                 same = svAt-out Ei γ (envOver-sv Ei di bi γ h)
                          (nn (toℕ i)) v (entry i .fst) hv (entry i .snd)
+```
+
+<!--en-->
+So `w`{.Agda} is the pair of `i`{.Agda} with the value named by `g`{.Agda}, a member of the graph by definition, with the index `lift i`{.Agda}. The number `m`{.Agda} came from `∈#-elim`{.Agda}, applied to the membership of `u`{.Agda} in the domain, carried to `# n`{.Agda} along `qd`{.Agda}.
+<!--zh-->
+因此 `w`{.Agda} 是 `i`{.Agda} 与 `g`{.Agda} 命名的取值所成的对，按定义以下标 `lift i`{.Agda} 是图的元素。数 `m`{.Agda} 来自 `∈#-elim`{.Agda}，它作用于 `u`{.Agda} 属于定义域的证明，该证明沿 `qd`{.Agda} 搬到 `# n`{.Agda}。
+<!--ja-->
+したがって `w`{.Agda} は `i`{.Agda} と `g`{.Agda} が名指す値の対であり、定義により添字 `lift i`{.Agda} でグラフの要素である。番号 `m`{.Agda} は、`u`{.Agda} の定義域への所属を `qd`{.Agda} に沿って `# n`{.Agda} へ運び、`∈#-elim`{.Agda} を適用して得たものである。
+<!--/-->
+
+```agda
             in ∣ lift i , cong (pr (# (toℕ i))) (val≡ i ∙ sym same)
                         ∙ cong (λ z → pr z (v .fst)) iu ∙ sym eq ∣♯)
           (∈#-elim n (t₁ .fst .fst) (subst (t₁ .fst .fst ∈ᵗ_) qd (t₁ .snd .snd .fst))))
+```
+
+<!--en-->
+The decomposition of `w`{.Agda} is `pairsIn-out`{.Agda} applied to the pairs conjunct of `h`{.Agda}, with `w`{.Agda} taken as a constructible set by transitivity.
+<!--zh-->
+`w`{.Agda} 的拆分是 `pairsIn-out`{.Agda} 作用于 `h`{.Agda} 的有序对合取项，其中 `w`{.Agda} 由传递性取为可构造集合。
+<!--ja-->
+`w`{.Agda} の分解は、`h`{.Agda} の対の連言肢に `pairsIn-out`{.Agda} を適用したものであり、`w`{.Agda} は推移性により構成可能集合として取られる。
+<!--/-->
+
+```agda
         (pairsIn-out Ei di bi γ
           (envOver-pairs Ei di bi γ h)
           (w , isL-trans {x = e .fst} {y = w} hw (e .snd)) hw)
@@ -929,7 +1084,7 @@ The two directions now describe `envSet n`{.Agda}. First, the graph of every env
 
 ```agda
   recoverFrom : (n : ℕ) (x d b : S) → d .fst ≡ # n → b .fst ≡ B .fst
-              → ⟨ (b ∷ d ∷ x ∷ []) ⊨ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯
+              → ⟨ (b ∷ d ∷ x ∷ []) ⊨̃ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯
               → Σ[ g ∶ Ix n ] (x .fst ≡ (envS g) .fst)
 ```
 

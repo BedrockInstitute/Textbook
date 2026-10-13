@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter shows that the least ordinal at which a property of ordinals holds is a successor with a unique predecessor, provided that an ordinal below it at whose successor the property holds is known to exist as a sheaf existential (`predOf`{.Agda}), and it gives every constructible set a bounding ordinal whose stage contains the set, its members and their members (`stageBound`{.Agda}). Together these make the stage at which a set is born a definite object and place a whole family of candidates in one common stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter shows that the least ordinal at which a property of ordinals holds is a successor with a unique predecessor, provided that an ordinal below it at whose successor the property holds is known to exist as a sheaf existential (`predOf`{.Agda}), and it gives every constructible set a bounding ordinal whose stage contains the set, its members and their members (`stageBound`{.Agda}). Together these make the stage at which a set is born a definite object and place a whole family of candidates in one common stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章证明：若在层化存在量化的意义下存在一个低于最小序数的序数，使序数性质在其后继处成立，则使该性质成立的最小序数是后继序数，且其前驱唯一 (`predOf`{.Agda})；本章还为每个可构造集合给出一个上界序数，其[层]{.term-ref #stage}包含该集合、它的元素以及元素的元素 (`stageBound`{.Agda})。二者合起来，使集合的[诞生层]{.term-ref #birth-stage}成为确定的对象，并使一整族候选者落在同一个[层]{.term-ref #stage}中。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章证明：若在层化存在量化的意义下存在一个低于最小序数的序数，使序数性质在其后继处成立，则使该性质成立的最小序数是后继序数，且其前驱唯一 (`predOf`{.Agda})；本章还为每个可构造集合给出一个上界序数，其[层]{.term-ref #stage}包含该集合、它的元素以及元素的元素 (`stageBound`{.Agda})。二者合起来，使集合的[诞生层]{.term-ref #birth-stage}成为确定的对象，并使一整族候选者落在同一个[层]{.term-ref #stage}中。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、序数の性質が成り立つ最小の順序数について、それより小さい順序数でその後者において性質が成り立つものが層化存在量化の意味で存在するならば、その順序数は後者順序数であり、その前者は一意であることを示す (`predOf`{.Agda})。また、各構成可能集合に対し、その段階がこの集合、その要素、要素の要素を含む上界順序数を与える (`stageBound`{.Agda})。この二つにより、集合が誕生する段階は確定した対象となり、候補の族全体が一つの共通の段階に収まる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、序数の性質が成り立つ最小の順序数について、それより小さい順序数でその後者において性質が成り立つものが層化存在量化の意味で存在するならば、その順序数は後者順序数であり、その前者は一意であることを示す (`predOf`{.Agda})。また、各構成可能集合に対し、その段階がこの集合、その要素、要素の要素を含む上界順序数を与える (`stageBound`{.Agda})。この二つにより、集合が誕生する段階は確定した対象となり、候補の族全体が一つの共通の段階に収まる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -30,13 +30,15 @@ module L.Choice.FirstIntersectionStage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ
 ```agda
 open import Base.DoubleNegationSheaf using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-irrefl )
+open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮̃ᵥ; isSheafV♯; ∈-irrefl )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ∈sucV→; self∈sucV; ω )
+open import V.Ordinal {ℓ} Ω♯r
+  using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; mem-ord; suc-ord; bound2; ω-ord )
+import V.Description
 open import L.Constructible {ℓ} Ω♯r
-  using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; isL; Lset; Lset-trans; Lset-out; Lset-mono )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; bound2; ω-ord )
+  using ( isL; Lset; Lset-trans; Lset-out; Lset-mono )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡ )
-open import L.Stage {ℓ} Ω♯r using ( isLeastOrd; stage; stage-ord; stage-mem )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
 ```
 
@@ -45,24 +47,25 @@ open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
 
 Why is the ordinal at which a set first appears among the stages a successor? A member of `Lset σ`{.Agda} is formed in the definable power set of some earlier stage, and for an ordinal `δ`{.Agda} the stage `Lset (sucV δ)`{.Agda} is exactly the definable power set of `Lset δ`{.Agda}. To make this precise we need the notion of a predecessor, together with the fact that a predecessor, once it exists, is unique; uniqueness is what lets a predecessor known only as a [sheaf existential]{.term-ref #sheaf-existential} be read off as data. This section proves the elementary facts about predecessors that make that possible, and the next one gives the answer.
 
-We work in the hierarchy `V♯`{.Agda} with its structure `𝒮ᵥ`{.Agda}. Its carrier is `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the type of proofs that `x`{.Agda} belongs to `y`{.Agda}.
+We work in the hierarchy `V♯`{.Agda} with its structure `𝒮̃ᵥ`{.Agda}. Its carrier is `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the type of proofs that `x`{.Agda} belongs to `y`{.Agda}. Leastness of an ordinal for a property, `isLeastOrd`{.Agda}, comes from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
 ## 序数的前驱
 
 为什么集合在各[层]{.term-ref #stage}中首次出现的序数是后继序数？`Lset σ`{.Agda} 的元素形成于某个更早的[层]{.term-ref #stage}的可定义幂集之中；而对序数 `δ`{.Agda}，[层]{.term-ref #stage} `Lset (sucV δ)`{.Agda} 恰是 `Lset δ`{.Agda} 的可定义幂集。要把这一点说精确，需要前驱的概念，以及「前驱一旦存在便唯一」这一事实；唯一性使得只以[层化存在量化]{.term-ref #sheaf-existential}形式已知的前驱可以作为数据读出。本节证明关于前驱的若干基本事实，使这一点成为可能；下一节给出回答。
 
-我们在[层级]{.term-ref #hierarchy} `V♯`{.Agda} 及其结构 `𝒮ᵥ`{.Agda} 中工作。它的载体是 `S`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」的证明所构成的类型。
+我们在[层级]{.term-ref #hierarchy} `V♯`{.Agda} 及其结构 `𝒮̃ᵥ`{.Agda} 中工作。它的载体是 `S`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」的证明所构成的类型。序数对某性质的最小性 `isLeastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
 ## 順序数の前者
 
 なぜ集合が諸段階の中で最初に現れる順序数は後者順序数なのか。`Lset σ`{.Agda} の要素は、より早い段階の定義可能冪集合の中で作られる。そして順序数 `δ`{.Agda} に対し、段階 `Lset (sucV δ)`{.Agda} はまさに `Lset δ`{.Agda} の定義可能冪集合である。これを正確にするには前者の概念と、前者は存在すれば一意であるという事実が要る。一意性があるから、[層化存在量化]{.term-ref #sheaf-existential}としてしか知られていない前者をデータとして読み出せる。この節は、それを可能にする前者についての基本的な事実を証明し、次の節がその答えを与える。
 
-階層 `V♯`{.Agda} とその構造 `𝒮ᵥ`{.Agda} の中で議論する。台は `S`{.Agda} であり、`x ∈ᵗ y`{.Agda} は「`x`{.Agda} が `y`{.Agda} に属する」ことの証明の型である。
+階層 `V♯`{.Agda} とその構造 `𝒮̃ᵥ`{.Agda} の中で議論する。台は `S`{.Agda} であり、`x ∈ᵗ y`{.Agda} は「`x`{.Agda} が `y`{.Agda} に属する」ことの証明の型である。ある性質について順序数が最小であること `isLeastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open V.Description.LeastOrdinal {ℓ} Ω♯r using ( isLeastOrd )
 ```
 
 <!--en-->
@@ -103,7 +106,7 @@ private
 <!--zh-->
 **引理** (`mem-branch`{.Agda}) 设 `δ`{.Agda} 是序数，`δ'`{.Agda} 属于 `sucV δ`{.Agda}，且 `δ ∈ᵗ δ'`{.Agda}。则 `δ ≡ δ'`{.Agda}。由 `∈sucV→`{.Agda}，集合 `δ'`{.Agda} 仅仅属于 `δ`{.Agda} 或等于它。第一种情形连同 `δ ∈ᵗ δ'`{.Agda} 构成 `cycle₂`{.Agda} 所排除的二元环，第二种情形由对称性给出等式。目标 `δ ≡ δ'`{.Agda} 由 `trunc`{.Agda} 是命题，由 `sep`{.Agda} 是零化命题；`sep`{.Agda} 说在不可反驳的假设下相等的两个集合相等。这使 `rec♯`{.Agda} 能够消去层化存在量化。
 <!--ja-->
-**補題** (`mem-branch`{.Agda}) `δ`{.Agda} を順序数とし、`δ'`{.Agda} が `sucV δ`{.Agda} に属し、`δ ∈ᵗ δ'`{.Agda} であるとする。このとき `δ ≡ δ'`{.Agda} である。`∈sucV→`{.Agda} により、集合 `δ'`{.Agda} は単に `δ`{.Agda} に属するか、`δ`{.Agda} に等しい。前者の場合は `δ ∈ᵗ δ'`{.Agda} とあわせて `cycle₂`{.Agda} が排除する二つ組の循環となり、後者の場合は対称性により等式が得られる。目標 `δ ≡ δ'`{.Agda} は `trunc`{.Agda} により命題であり、`sep`{.Agda} により零化命題である。`sep`{.Agda} は、反論不能な仮定のもとで等しい二つの集合が等しいことを述べる。これにより `rec♯`{.Agda} が層化存在量化を除去できる。
+**補題** (`mem-branch`{.Agda}) `δ`{.Agda} を順序数とし、`δ'`{.Agda} が `sucV δ`{.Agda} に属し、`δ ∈ᵗ δ'`{.Agda} であるとする。このとき `δ ≡ δ'`{.Agda} である。`∈sucV→`{.Agda} により、集合 `δ'`{.Agda} は単に `δ`{.Agda} に属するか、`δ`{.Agda} に等しい。第一の場合は `δ ∈ᵗ δ'`{.Agda} とあわせて `cycle₂`{.Agda} が排除する二つ組の循環となり、第二の場合は対称性により等式が得られる。目標 `δ ≡ δ'`{.Agda} は `trunc`{.Agda} により命題であり、`sep`{.Agda} により零化命題である。`sep`{.Agda} は、反論不能な仮定のもとで等しい二つの集合が等しいことを述べる。これにより `rec♯`{.Agda} が層化存在量化を除去できる。
 <!--/-->
 
 ```agda

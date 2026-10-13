@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter defines `closedAt`{.Agda}, a formula stating that a set of keys contains, for each of its keys, the keys of the immediate subformulas that the constructor demands. It proves in both directions that satisfying `closedAt`{.Agda} is equivalent to the corresponding closure data about the set, which is the property that pins down the values of a satisfaction table where the clauses alone do not. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter defines `closedAt`{.Agda}, a formula stating that a set of keys contains, for each of its keys, the keys of the immediate subformulas that the constructor demands. It proves in both directions that satisfying `closedAt`{.Agda} is equivalent to the corresponding closure data about the set, which is the property that pins down the values of a satisfaction table where the clauses alone do not. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章定义 `closedAt`{.Agda}，这是一条公式，说一个键集中每个键所属构造子所要求的直接子公式的键也在其中。本章对两个方向证明：满足 `closedAt`{.Agda} 等价于集合上相应的封闭性数据；在仅靠各条子句无法确定满足关系表的取值时，正是这一性质把取值确定下来。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章定义 `closedAt`{.Agda}，这是一条公式，说一个键集中每个键所属构造子所要求的直接子公式的键也在其中。本章对两个方向证明：满足 `closedAt`{.Agda} 等价于集合上相应的封闭性数据；在仅靠各条子句无法确定满足关系表的取值时，正是这一性质把取值确定下来。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は論理式 `closedAt`{.Agda} を定義する。これは、鍵の集合に含まれる各鍵について、その構成子が要求する直接の部分式の鍵もその集合に含まれることを述べる。`closedAt`{.Agda} を満たすことが、集合についての対応する閉包データと同値であることを両方向に証明する。節だけでは充足関係表の値が定まらないとき、値を定めるのはこの性質である。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は論理式 `closedAt`{.Agda} を定義する。これは、鍵の集合に含まれる各鍵について、その構成子が要求する直接の部分式の鍵もその集合に含まれることを述べる。`closedAt`{.Agda} を満たすことが、集合についての対応する閉性データと同値であることを両方向に証明する。節だけでは充足関係表の値が定まらないとき、値を定めるのはこの性質である。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -32,10 +32,10 @@ open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; ∣_∣♯; r
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r
@@ -49,7 +49,7 @@ A satisfaction table records, beside each key, the set of environments that sati
 
 A code is a tag `# k`{.Agda} paired with a payload, and a key pairs an arity `ar`{.Agda} with the code, so a key has the form `pr ar (pr (# k) p)`{.Agda}. The atoms (tags 0 and 1) and falsity (tag 5) have no subformula and demand nothing. The binary connectives (tags 2, 3 and 4) have two subformulas at the same arity, so they demand the keys `pr ar a`{.Agda} and `pr ar b`{.Agda}. The unbounded quantifiers (tags 6 and 7) bind a variable, so their subformula `a`{.Agda} lives at the successor arity, and they demand `pr (sucV ar) a`{.Agda}. For the bounded quantifiers (tags 8 and 9), the first payload component is a term and only the second component `b`{.Agda} is a subformula, again at the successor arity, so they demand `pr (sucV ar) b`{.Agda}. Seven constructors thus carry an obligation, and `closedAt`{.Agda} states all seven in one formula.
 
-The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Agda} is membership in the hierarchy `𝒮ᵥ`{.Agda}, the elements of the carrier `S`{.Agda} are sets that come with a certificate of constructibility, and `_⊨_`{.Agda} is satisfaction in the restriction of `𝒮ᵥ`{.Agda} to the transitive class of constructible sets, the shared relation imported from `L.Constructible`{.Agda}. An environment is a vector of elements of `S`{.Agda}.
+The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Agda} is membership in the hierarchy `𝒮̃ᵥ`{.Agda}, the elements of the carrier `S`{.Agda} are sets that come with a certificate of constructibility, and `_⊨̃_`{.Agda} is satisfaction in the restriction of `𝒮̃ᵥ`{.Agda} to the transitive class of constructible sets, the shared relation imported from `L.Constructible`{.Agda}. An environment is a vector of elements of `S`{.Agda}.
 <!--zh-->
 ## 键与封闭性要求
 
@@ -57,20 +57,20 @@ The formula is read in the constructible universe. The relation `x ∈ᵗ y`{.Ag
 
 码是标签 `# k`{.Agda} 与载荷配成的对，键则把元数 `ar`{.Agda} 与码配对，所以键的形状是 `pr ar (pr (# k) p)`{.Agda}。原子公式 (标签 0 和 1) 与假 (标签 5) 没有子公式，不提出任何要求。二元联结词 (标签 2、3、4) 有两个同元数的子公式，所以要求键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}。无界量词 (标签 6 和 7) 约束一个变元，所以它的子公式 `a`{.Agda} 位于后继元数，要求键 `pr (sucV ar) a`{.Agda}。有界量词 (标签 8 和 9) 的载荷第一分量是词项，只有第二分量 `b`{.Agda} 是子公式，同样位于后继元数，因此要求键 `pr (sucV ar) b`{.Agda}。于是共有七个构造子带有要求，`closedAt`{.Agda} 用一条公式一次说出这七项。
 
-这条公式在可构造宇宙中读出。`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 的成员关系，载体 `S`{.Agda} 的元素是带有可构造性证书的集合，而 `_⊨_`{.Agda} 是 `𝒮ᵥ`{.Agda} 限制在可构造集合的传递类上所得结构的满足关系，即从 `L.Constructible`{.Agda} 导入的共用关系。环境是 `S`{.Agda} 的元素组成的向量。
+这条公式在可构造宇宙中读出。`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy} `𝒮̃ᵥ`{.Agda} 的成员关系，载体 `S`{.Agda} 的元素是带有可构造性证书的集合，而 `_⊨̃_`{.Agda} 是 `𝒮̃ᵥ`{.Agda} 限制在可构造集合的传递类上所得结构的满足关系，即从 `L.Constructible`{.Agda} 导入的共用关系。环境是 `S`{.Agda} 的元素组成的向量。
 <!--ja-->
-## 鍵と閉包の要求
+## 鍵と閉性の要求
 
 充足関係表は、各鍵の横に、符号化された論理式を充足する環境の集合を記録する。鍵は、アリティと符号を対にしたものである。複合的な論理式については、節がその鍵での項目を直接の部分式の鍵での項目と結びつける。このような節は、参照する鍵に実際に項目があるところでだけ表を制約する。したがって、定義域が一つの複合的な鍵だけからなり、そこに任意の値が記録された表は、すべての複合的な節を満たす。部分式の鍵には項目がないからである。値を定めるのは定義域そのものの性質、すなわち、各鍵について、その鍵の構成子が要求する鍵を定義域が含むことである。
 
 符号はタグ `# k`{.Agda} とペイロードの対であり、鍵はアリティ `ar`{.Agda} と符号を対にしたものなので、鍵は `pr ar (pr (# k) p)`{.Agda} の形をもつ。原子論理式 (タグ 0 と 1) と偽 (タグ 5) は部分式をもたず、何も要求しない。二項結合子 (タグ 2、3、4) は同じアリティの二つの部分式をもつので、鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} を要求する。非有界の量化子 (タグ 6 と 7) は変数を束縛するので、その部分式 `a`{.Agda} は後者のアリティにあり、`pr (sucV ar) a`{.Agda} を要求する。有界量化子 (タグ 8 と 9) では、ペイロードの第一成分が項であり、部分式は第二成分 `b`{.Agda} だけで、やはり後者のアリティにあるので、`pr (sucV ar) b`{.Agda} を要求する。こうして七つの構成子が要求をもち、`closedAt`{.Agda} はその七つを一つの論理式で述べる。
 
-この論理式は構成可能宇宙で読まれる。`x ∈ᵗ y`{.Agda} は階層 `𝒮ᵥ`{.Agda} の帰属関係であり、台 `S`{.Agda} の要素は構成可能性の証明書を伴う集合であり、`_⊨_`{.Agda} は `𝒮ᵥ`{.Agda} を構成可能集合の推移的クラスに制限した構造での充足関係であり、`L.Constructible`{.Agda} から取り込む共有の関係である。環境は `S`{.Agda} の要素のベクトルである。
+この論理式は構成可能宇宙で読まれる。`x ∈ᵗ y`{.Agda} は階層 `𝒮̃ᵥ`{.Agda} の帰属関係であり、台 `S`{.Agda} の要素は構成可能性の証明書を伴う集合であり、`_⊨̃_`{.Agda} は `𝒮̃ᵥ`{.Agda} を構成可能集合の推移的クラスに制限した構造での充足関係であり、`L.Constructible`{.Agda} から取り込む共有の関係である。環境は `S`{.Agda} の要素のベクトルである。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open ZFStructure 𝒮ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->
@@ -149,7 +149,7 @@ The unary frame binds one slot fewer, so its extended environment is `a ∷ ar �
 <!--zh-->
 **定义** (`binShapeAt`{.Agda}) 二元框架 `binShapeAt C k rel`{.Agda} 是留着关系未定的封闭性要求。对 `C`{.Agda} 处集合中的每个键 `c`{.Agda} 以及所有的 `ar`{.Agda}、`a`{.Agda}、`b`{.Agda}，若 `c`{.Agda} 的元数是 `ar`{.Agda}、标签是 `k`{.Agda}、载荷分量是 `a`{.Agda} 与 `b`{.Agda}，则 `rel`{.Agda} 在扩张后的环境中成立。形状的检验由读式 `arityTagPairAtL`{.Agda} 完成。
 <!--ja-->
-**定義** (`binShapeAt`{.Agda}) 二項のフレーム `binShapeAt C k rel`{.Agda} は、関係を未定のまま残した閉包の要求である。`C`{.Agda} にある集合の各鍵 `c`{.Agda} と、すべての `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} について、`c`{.Agda} のアリティが `ar`{.Agda}、タグが `k`{.Agda}、ペイロードの成分が `a`{.Agda} と `b`{.Agda} であるなら、`rel`{.Agda} が拡張された環境で成り立つ。形の検査は読解式 `arityTagPairAtL`{.Agda} が行う。
+**定義** (`binShapeAt`{.Agda}) 二項のフレーム `binShapeAt C k rel`{.Agda} は、関係を未定のまま残した閉性の要求である。`C`{.Agda} にある集合の各鍵 `c`{.Agda} と、すべての `ar`{.Agda}、`a`{.Agda}、`b`{.Agda} について、`c`{.Agda} のアリティが `ar`{.Agda}、タグが `k`{.Agda}、ペイロードの成分が `a`{.Agda} と `b`{.Agda} であるなら、`rel`{.Agda} が拡張された環境で成り立つ。形の検査は読解式 `arityTagPairAtL`{.Agda} が行う。
 <!--/-->
 
 ```agda
@@ -216,7 +216,7 @@ A satisfied frame is a function, and the first two lemmas apply it to a concrete
 
 ```agda
   binShape-out : (C : Fin n) (k : ℕ) (rel : Formula S (4 + n)) (γ : Vec S n)
-    → ⟨ γ ⊨ binShapeAt C k rel ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k rel ⟩♯
     → (c ar a b : S)
 ```
 
@@ -231,7 +231,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and its underlying set is the key
 ```agda
     → c .fst ∈ᵗ (lookup C γ) .fst
     → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
-    → ⟨ (b ∷ a ∷ ar ∷ c ∷ γ) ⊨ rel ⟩♯
+    → ⟨ (b ∷ a ∷ ar ∷ c ∷ γ) ⊨̃ rel ⟩♯
 ```
 
 <!--en-->
@@ -259,7 +259,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and its underlying set is the key
 
 ```agda
   unShape-out : (C : Fin n) (k : ℕ) (rel : Formula S (3 + n)) (γ : Vec S n)
-    → ⟨ γ ⊨ unShapeAt C k rel ⟩♯
+    → ⟨ γ ⊨̃ unShapeAt C k rel ⟩♯
     → (c ar a : S)
 ```
 
@@ -274,7 +274,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and is the key of arity `ar`{.Agd
 ```agda
     → c .fst ∈ᵗ (lookup C γ) .fst
     → c .fst ≡ pr (ar .fst) (pr (# k) (a .fst))
-    → ⟨ (a ∷ ar ∷ c ∷ γ) ⊨ rel ⟩♯
+    → ⟨ (a ∷ ar ∷ c ∷ γ) ⊨̃ rel ⟩♯
 ```
 
 <!--en-->
@@ -331,7 +331,7 @@ The other two relations raise the arity. The successor is supplied by an existen
 - `oneSuccAt`{.Agda} 用于无界量词，要求后继元数下载荷为 `a3`{.Agda} 的键在集合中。
 - `succSndAt`{.Agda} 用于有界量词，要求后继元数下载荷为 `b4`{.Agda}，即第二分量的键在集合中，因为有界量词的第一分量是词项。
 <!--ja-->
-残る二つの関係はアリティを上げる。後者はモデル上の存在量化子で与えられる。位置 `zero`{.Agda} にある新しい束縛変数は、`sucAtL`{.Agda} によりアリティの後者であり、それとペイロードの対は集合に属する。
+残る二つの関係はアリティを上げる。アリティの後者はモデル上の存在量化子で与えられる。位置 `zero`{.Agda} にある新しい束縛変数は、`sucAtL`{.Agda} によりアリティの後者であり、それとペイロードの対は集合に属する。
 
 **構成** (`oneSuccAt`{.Agda} `succSndAt`{.Agda})
 
@@ -369,7 +369,7 @@ A consumer reads a satisfied clause as plain membership data. Each of the four r
 
 ```agda
   binSameClosed-out : (C : Fin n) (k : ℕ) (γ : Vec S n)
-    → ⟨ γ ⊨ binShapeAt C k (bothSameAt C) ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k (bothSameAt C) ⟩♯
     → (c ar a b : S)
 ```
 
@@ -427,7 +427,7 @@ Here `δ`{.Agda} is the extended environment of the frame, and `r`{.Agda} is the
 
 ```agda
   unSuccClosed-out : (C : Fin n) (k : ℕ) (γ : Vec S n)
-    → ⟨ γ ⊨ unShapeAt C k (oneSuccAt C) ⟩♯
+    → ⟨ γ ⊨̃ unShapeAt C k (oneSuccAt C) ⟩♯
     → (c ar a : S)
 ```
 
@@ -450,7 +450,7 @@ If `c`{.Agda} belongs to the set at `C`{.Agda} and is the key of arity `ar`{.Agd
 <!--zh-->
 **证明** 框架的消去 `unShape-out`{.Agda} 给出关系 `oneSuccAt C`{.Agda}，它是一个层化存在量化：存在元素 `t`{.Agda}，它是元数的后继，并且它与 `a`{.Agda} 所成之对属于该集合。目标 `target`{.Agda} 是一个成员关系，即零化命题，所以 `recΩ`{.Agda} 可以消去这个存在量化而无须选出见证。
 <!--ja-->
-**証明** フレームの除去 `unShape-out`{.Agda} は関係 `oneSuccAt C`{.Agda} を与える。これは層化存在量化であり、アリティの後者であって、`a`{.Agda} との対が集合に属するような要素 `t`{.Agda} が存在する。ゴール `target`{.Agda} は帰属関係、すなわち零化命題なので、`recΩ`{.Agda} は証拠を選ばずにこの存在量化を除去できる。
+**証明** フレームの除去 `unShape-out`{.Agda} は関係 `oneSuccAt C`{.Agda} を与える。これは層化存在量化であり、アリティの後者であって、`a`{.Agda} との対が集合に属するような要素 `t`{.Agda} が存在する。ゴール `target`{.Agda} は帰属関係、すなわち零化命題なので、`recΩ`{.Agda} は証人を選ばずにこの存在量化を除去できる。
 <!--/-->
 
 ```agda
@@ -463,7 +463,7 @@ For a witness `t`{.Agda}, its first certificate says, by `sucAtL-adequate`{.Agda
 <!--zh-->
 对一个见证 `t`{.Agda}，它的第一个证书由 `sucAtL-adequate`{.Agda} 说明 `t`{.Agda} 的[底层]{.gloss}集合是 `sucV (ar .fst)`{.Agda}。它的第二个证书经 `appAt-adequate`{.Agda} 转换后，把该[底层]{.gloss}集合与 `a`{.Agda} 所成之对放进 `C`{.Agda} 处的集合。沿第一个证书传输第二个，就得到目标。
 <!--ja-->
-証拠 `t`{.Agda} について、その第一の証明書は `sucAtL-adequate`{.Agda} により、`t`{.Agda} の基礎となる集合が `sucV (ar .fst)`{.Agda} であることを述べる。第二の証明書は `appAt-adequate`{.Agda} で変換されて、その基礎となる集合と `a`{.Agda} の対を `C`{.Agda} の集合に入れる。第二を第一に沿って輸送するとゴールが得られる。
+証人 `t`{.Agda} について、その第一の証明書は `sucAtL-adequate`{.Agda} により、`t`{.Agda} の基礎となる集合が `sucV (ar .fst)`{.Agda} であることを述べる。第二の証明書は `appAt-adequate`{.Agda} で変換されて、その基礎となる集合と `a`{.Agda} の対を `C`{.Agda} の集合に入れる。第二を第一に沿って輸送するとゴールが得られる。
 <!--/-->
 
 ```agda
@@ -511,7 +511,7 @@ The extended environment `δ`{.Agda} is that of the unary frame. The goal `targe
 
 ```agda
   binSuccClosed-out : (C : Fin n) (k : ℕ) (γ : Vec S n)
-    → ⟨ γ ⊨ binShapeAt C k (succSndAt C) ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k (succSndAt C) ⟩♯
     → (c ar a b : S)
 ```
 
@@ -547,7 +547,7 @@ For a witness `t`{.Agda}, `sucAtL-adequate`{.Agda} identifies its underlying set
 <!--zh-->
 对一个见证 `t`{.Agda}，`sucAtL-adequate`{.Agda} 把它的[底层]{.gloss}集合等同于 `sucV (ar .fst)`{.Agda}，`appAt-adequate`{.Agda} 则把第二个证书变成该集合与 `b`{.Agda} 所成之对的成员关系。用前者把后者传输到目标。
 <!--ja-->
-証拠 `t`{.Agda} について、`sucAtL-adequate`{.Agda} はその基礎となる集合を `sucV (ar .fst)`{.Agda} と同一視し、`appAt-adequate`{.Agda} は第二の証明書を、その集合と `b`{.Agda} の対の帰属関係に変える。前者が後者をゴールへ輸送する。
+証人 `t`{.Agda} について、`sucAtL-adequate`{.Agda} はその基礎となる集合を `sucV (ar .fst)`{.Agda} と同一視し、`appAt-adequate`{.Agda} は第二の証明書を、その集合と `b`{.Agda} の対の帰属関係に変える。この同一視が、その帰属関係をゴールへ輸送する。
 <!--/-->
 
 ```agda
@@ -614,7 +614,7 @@ Each of the seven clauses pairs a tag with a frame and a relation. They are form
 - `allInClosedAt`{.Agda} 是有界全称量词的子句，标签是 8。
 - `exInClosedAt`{.Agda} 是有界存在量词的子句，标签是 9。
 <!--ja-->
-## 閉包の論理式
+## 閉性の論理式
 
 七つの節は、それぞれタグにフレームと関係を組み合わせたものである。各フレームは自分でずらした添字とともに適用されるので、これらは外側のアリティでの論理式である。
 
@@ -701,8 +701,8 @@ The readings below unfold the opaque definition of `closedAt`{.Agda}. Both state
 <!--/-->
 
 ```agda
-    closedAt-out : (C : Fin n) (γ : Vec S n) → ⟨ γ ⊨ closedAt C ⟩♯
-                 → ⟨ γ ⊨ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
+    closedAt-out : (C : Fin n) (γ : Vec S n) → ⟨ γ ⊨̃ closedAt C ⟩♯
+                 → ⟨ γ ⊨̃ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
                      ∧̇ (forallClosedAt C ∧̇ (allInClosedAt C ∧̇ exInClosedAt C))))) ⟩♯
 ```
 
@@ -728,9 +728,9 @@ The readings below unfold the opaque definition of `closedAt`{.Agda}. Both state
 
 ```agda
     closedAt-in : (C : Fin n) (γ : Vec S n)
-                → ⟨ γ ⊨ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
+                → ⟨ γ ⊨̃ andClosedAt C ∧̇ (orClosedAt C ∧̇ (impClosedAt C ∧̇ (existClosedAt C
                     ∧̇ (forallClosedAt C ∧̇ (allInClosedAt C ∧̇ exInClosedAt C))))) ⟩♯
-                → ⟨ γ ⊨ closedAt C ⟩♯
+                → ⟨ γ ⊨̃ closedAt C ⟩♯
 ```
 
 <!--en-->
@@ -758,9 +758,9 @@ The converse direction starts from closure data about the set and produces the s
 
 **引理** (`binShape-in`{.Agda}) 设 `g`{.Agda} 是这样的函数：它接受 `S`{.Agda} 的四个元素 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda}，`c`{.Agda} 属于 `C`{.Agda} 处集合的成员关系
 <!--ja-->
-## 閉包のデータから節を作る
+## 閉性のデータから節を作る
 
-逆の方向は、集合についての閉包のデータから出発して節の充足を作る。集合で有界な全称量化子の充足はその成員上の関数であり、含意の充足は前提の証明上の関数である。したがって、正しい形の各鍵にデータを与える関数は、それ自体がフレームの充足である。
+逆の方向は、集合についての閉性のデータから出発して節の充足を作る。集合で有界な全称量化子の充足はその成員上の関数であり、含意の充足は前提の証明上の関数である。したがって、正しい形の各鍵にデータを与える関数は、それ自体がフレームの充足である。
 
 **補題** (`binShape-in`{.Agda}) `g`{.Agda} を、`S`{.Agda} の四つの要素 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda} と、`c`{.Agda} が `C`{.Agda} の集合に属するという帰属関係
 <!--/-->
@@ -781,8 +781,8 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 
 ```agda
        → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
-       → ⟨ (b ∷ a ∷ ar ∷ c ∷ γ) ⊨ rel ⟩♯)
-    → ⟨ γ ⊨ binShapeAt C k rel ⟩♯
+       → ⟨ (b ∷ a ∷ ar ∷ c ∷ γ) ⊨̃ rel ⟩♯)
+    → ⟨ γ ⊨̃ binShapeAt C k rel ⟩♯
 ```
 
 <!--en-->
@@ -823,8 +823,8 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 
 ```agda
        → c .fst ≡ pr (ar .fst) (pr (# k) (a .fst))
-       → ⟨ (a ∷ ar ∷ c ∷ γ) ⊨ rel ⟩♯)
-    → ⟨ γ ⊨ unShapeAt C k rel ⟩♯
+       → ⟨ (a ∷ ar ∷ c ∷ γ) ⊨̃ rel ⟩♯)
+    → ⟨ γ ⊨̃ unShapeAt C k rel ⟩♯
 ```
 
 <!--en-->
@@ -846,7 +846,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 <!--zh-->
 **引理** (`binSameClosed-in`{.Agda}) 二元联结词的封闭性数据给出它的子句的满足关系。设 `g`{.Agda} 是这样的函数：它接受 `S`{.Agda} 的四个元素 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda}，`c`{.Agda} 属于 `C`{.Agda} 处集合的成员关系
 <!--ja-->
-**補題** (`binSameClosed-in`{.Agda}) 二項結合子についての閉包のデータは、その節の充足を与える。`g`{.Agda} を、`S`{.Agda} の四つの要素 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda} と、`c`{.Agda} が `C`{.Agda} の集合に属するという帰属関係
+**補題** (`binSameClosed-in`{.Agda}) 二項結合子についての閉性のデータは、その節の充足を与える。`g`{.Agda} を、`S`{.Agda} の四つの要素 `c`{.Agda}、`ar`{.Agda}、`a`{.Agda}、`b`{.Agda} と、`c`{.Agda} が `C`{.Agda} の集合に属するという帰属関係
 <!--/-->
 
 ```agda
@@ -867,7 +867,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
        → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
        → pr (ar .fst) (a .fst) ∈ᵗ (lookup C γ) .fst
        × pr (ar .fst) (b .fst) ∈ᵗ (lookup C γ) .fst)
-    → ⟨ γ ⊨ binShapeAt C k (bothSameAt C) ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k (bothSameAt C) ⟩♯
 ```
 
 <!--en-->
@@ -934,7 +934,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 ```agda
        → c .fst ≡ pr (ar .fst) (pr (# k) (a .fst))
        → pr (sucV (ar .fst)) (a .fst) ∈ᵗ (lookup C γ) .fst)
-    → ⟨ γ ⊨ unShapeAt C k (oneSuccAt C) ⟩♯
+    → ⟨ γ ⊨̃ unShapeAt C k (oneSuccAt C) ⟩♯
 ```
 
 <!--en-->
@@ -942,7 +942,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 <!--zh-->
 **证明** 关系 `oneSuccAt C`{.Agda} 只在层化存在量化的意义下要求元数的后继，所以一个具体的见证就够了。取 `oneSuccAt C`{.Agda} 处的框架引入 `unShape-in`{.Agda}，我们选定见证 `sucʟ ar`{.Agda}，即模型中 `ar`{.Agda} 的后继，并用 `∣_∣♯`{.Agda} 把它放进存在量化。放入不需要对目标作任何假设。
 <!--ja-->
-**証明** 関係 `oneSuccAt C`{.Agda} がアリティの後者を要求するのは層化存在量化の意味でだけなので、具体的な証拠で足りる。`oneSuccAt C`{.Agda} でのフレームの導入 `unShape-in`{.Agda} を取り、証拠としてモデルでの `ar`{.Agda} の後者 `sucʟ ar`{.Agda} を選び、`∣_∣♯`{.Agda} で存在量化に入れる。入れるだけなら、ゴールに仮定は要らない。
+**証明** 関係 `oneSuccAt C`{.Agda} がアリティの後者を要求するのは層化存在量化の意味でだけなので、具体的な証人で足りる。`oneSuccAt C`{.Agda} でのフレームの導入 `unShape-in`{.Agda} を取り、証人としてモデルでの `ar`{.Agda} の後者 `sucʟ ar`{.Agda} を選び、`∣_∣♯`{.Agda} で存在量化に入れる。入れるだけなら、ゴールに仮定は要らない。
 <!--/-->
 
 ```agda
@@ -955,7 +955,7 @@ The first certificate says that this witness is the successor of the arity. It f
 <!--zh-->
 第一个证书说这个见证是元数的后继。它由 `sucʟ-fst`{.Agda} 经 `sucAtL-adequate`{.Agda} 得到，`sucʟ-fst`{.Agda} 把 `sucʟ ar`{.Agda} 的[底层]{.gloss}集合等同于 `sucV (ar .fst)`{.Agda}。
 <!--ja-->
-第一の証明書は、この証拠がアリティの後者であることを述べる。これは `sucʟ-fst`{.Agda} から `sucAtL-adequate`{.Agda} を通して得られる。`sucʟ-fst`{.Agda} は `sucʟ ar`{.Agda} の基礎となる集合を `sucV (ar .fst)`{.Agda} と同一視する。
+第一の証明書は、この証人がアリティの後者であることを述べる。これは `sucʟ-fst`{.Agda} から `sucAtL-adequate`{.Agda} を通して得られる。`sucʟ-fst`{.Agda} は `sucʟ ar`{.Agda} の基礎となる集合を `sucV (ar .fst)`{.Agda} と同一視する。
 <!--/-->
 
 ```agda
@@ -968,7 +968,7 @@ The second certificate is the application. The membership of the key `pr (sucV a
 <!--zh-->
 第二个证书是作用。`g`{.Agda} 返回的键 `pr (sucV ar) a`{.Agda} 的成员关系，沿 `sucʟ-fst`{.Agda} 改写成见证与 `a`{.Agda} 所成之对的成员关系，`appAt-adequate`{.Agda} 再把它变成作用的满足关系。
 <!--ja-->
-第二の証明書は適用である。`g`{.Agda} が返す鍵 `pr (sucV ar) a`{.Agda} の帰属関係を `sucʟ-fst`{.Agda} に沿って、証拠と `a`{.Agda} の対の帰属関係に書き換え、`appAt-adequate`{.Agda} がそれを適用の充足に変える。
+第二の証明書は適用である。`g`{.Agda} が返す鍵 `pr (sucV ar) a`{.Agda} の帰属関係を `sucʟ-fst`{.Agda} に沿って、証人と `a`{.Agda} の対の帰属関係に書き換え、`appAt-adequate`{.Agda} がそれを適用の充足に変える。
 <!--/-->
 
 ```agda
@@ -1003,7 +1003,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 ```agda
        → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
        → pr (sucV (ar .fst)) (b .fst) ∈ᵗ (lookup C γ) .fst)
-    → ⟨ γ ⊨ binShapeAt C k (succSndAt C) ⟩♯
+    → ⟨ γ ⊨̃ binShapeAt C k (succSndAt C) ⟩♯
 ```
 
 <!--en-->
@@ -1011,7 +1011,7 @@ and the equation presenting `c`{.Agda} as the key of arity `ar`{.Agda}, tag `k`{
 <!--zh-->
 **证明** 构造与上一条相同，只是用在二元框架上，关系取 `succSndAt C`{.Agda}。见证仍是 `sucʟ ar`{.Agda}，用 `∣_∣♯`{.Agda} 放进存在量化。
 <!--ja-->
-**証明** 構成は前の補題と同じで、二項のフレームで関係を `succSndAt C`{.Agda} とする。証拠は今回も `sucʟ ar`{.Agda} で、`∣_∣♯`{.Agda} で存在量化に入れる。
+**証明** 構成は前の補題と同じで、二項のフレームで関係を `succSndAt C`{.Agda} とする。証人は今回も `sucʟ ar`{.Agda} で、`∣_∣♯`{.Agda} で存在量化に入れる。
 <!--/-->
 
 ```agda
@@ -1024,7 +1024,7 @@ The first certificate shows that the witness is the successor of the arity, by `
 <!--zh-->
 第一个证书说明见证是元数的后继，由 `sucʟ-fst`{.Agda} 与 `sucAtL-adequate`{.Agda} 得到，这次是在二元框架的环境中。
 <!--ja-->
-第一の証明書は、証拠がアリティの後者であることを `sucʟ-fst`{.Agda} と `sucAtL-adequate`{.Agda} によって示す。今回は二項のフレームの環境の中である。
+第一の証明書は、証人がアリティの後者であることを `sucʟ-fst`{.Agda} と `sucAtL-adequate`{.Agda} によって示す。今回は二項のフレームの環境の中である。
 <!--/-->
 
 ```agda
@@ -1061,5 +1061,5 @@ The formula `closedAt`{.Agda} states that a set of keys contains, for every key 
 <!--ja-->
 ## まとめ
 
-論理式 `closedAt`{.Agda} は、鍵の集合が、複合的な論理式の各鍵について、その構成子が要求する部分式の鍵を含むことを述べる。フレーム `binShapeAt`{.Agda} と `unShapeAt`{.Agda} が二つのペイロードの形の量化の構造を固定し、関係 `bothSameAt`{.Agda}、`oneSuccAt`{.Agda}、`succSndAt`{.Agda} が七つの要求を与える。各節には二つの方向がある。読み取りの補題 `binSameClosed-out`{.Agda}、`unSuccClosed-out`{.Agda}、`binSuccClosed-out`{.Agda} は、充足を要求された鍵の帰属関係に変える。導入の補題 `binSameClosed-in`{.Agda}、`unSuccClosed-in`{.Agda}、`binSuccClosed-in`{.Agda} は、そのような帰属関係から充足を作り、後者の層化存在量化の証拠は `sucʟ ar`{.Agda} である。したがって `closedAt`{.Agda} を満たすことは、集合が直接の部分式の鍵について閉じていることと同値であり、これは鍵の定義域が充足関係表の項目を定めるために必要とする性質である。
+論理式 `closedAt`{.Agda} は、鍵の集合が、複合的な論理式の各鍵について、その構成子が要求する部分式の鍵を含むことを述べる。フレーム `binShapeAt`{.Agda} と `unShapeAt`{.Agda} が二つのペイロードの形の量化の構造を固定し、関係 `bothSameAt`{.Agda}、`oneSuccAt`{.Agda}、`succSndAt`{.Agda} が七つの要求を与える。各節には二つの方向がある。読み取りの補題 `binSameClosed-out`{.Agda}、`unSuccClosed-out`{.Agda}、`binSuccClosed-out`{.Agda} は、充足を要求された鍵の帰属関係に変える。導入の補題 `binSameClosed-in`{.Agda}、`unSuccClosed-in`{.Agda}、`binSuccClosed-in`{.Agda} は、そのような帰属関係から充足を作り、後者の層化存在量化の証人は `sucʟ ar`{.Agda} である。したがって `closedAt`{.Agda} を満たすことは、集合が直接の部分式の鍵について閉じていることと同値であり、これは鍵の定義域が充足関係表の項目を定めるために必要とする性質である。
 <!--/-->

@@ -13,7 +13,7 @@ module Base.Prelude where
 
 <!--en-->
 
-In this book, set theory is the **[object theory]{.term-intro #object-theory}** and cubical type theory is the **[metatheory]{.term-intro #metatheory}**: we construct models of set theory, interpret their [sentences]{.term-ref #object-sentence} and prove their properties within cubical type theory. Agda checks the constructions and proofs, while the Cubical library supplies their basic vocabulary. We call this working environment the **[host]{.term-intro #host-environment}**. A host type or function therefore belongs to the metatheory, not to the objects inside a set-theoretic model.
+In this book, set theory is the **[object theory]{.term-intro #object-theory}** and cubical type theory is the **[metatheory]{.term-intro #metatheory}**: we construct [models]{.term-ref #model} of set theory, interpret their [sentences]{.term-ref #object-sentence} and prove their properties within cubical type theory. Agda checks the constructions and proofs, while the Cubical library supplies their basic vocabulary. We call this working environment the **[host]{.term-intro #host-environment}**. A host type or function therefore belongs to the metatheory, not to the objects inside a set-theoretic [model]{.term-ref #model}.
 
 This chapter introduces that vocabulary through its mathematical meaning and use. There is no need to memorize every symbol: later chapters import these notions together from `Base.Prelude`{.Agda}, and you can return here whenever a definition needs refreshing.
 
@@ -28,7 +28,7 @@ Hover over a marked name or expression to see its type; names in the popup can b
 Keywords and syntax symbols offer brief explanations and links to the official Agda manual, while terms lead back to where they are first introduced. Basic vocabulary leads first to its explanation in this chapter; to explore a library definition further, follow the visible Cubical imports to its source.
 <!--zh-->
 
-本书以集合论为**[对象理论]{.term-intro #object-theory}**，以立方类型论为**[元理论]{.term-intro #metatheory}**：在立方类型论中构造集合论的模型，解释其中的[句子]{.term-ref #object-sentence}，并证明其性质。Agda 检查这些构造与证明，Cubical 库提供所需的基础词汇；我们把这套工作环境简称为**[宿主]{.term-intro #host-environment}**。因此，「宿主中的类型或函数」属于元理论，而不是集合论模型内部的对象。
+本书以集合论为**[对象理论]{.term-intro #object-theory}**，以立方类型论为**[元理论]{.term-intro #metatheory}**：在立方类型论中构造集合论的[模型]{.term-ref #model}，解释其中的[句子]{.term-ref #object-sentence}，并证明其性质。Agda 检查这些构造与证明，Cubical 库提供所需的基础词汇；我们把这套工作环境简称为**[宿主]{.term-intro #host-environment}**。因此，「宿主中的类型或函数」属于元理论，而不是集合论[模型]{.term-ref #model}内部的对象。
 
 本章从数学含义和实际用法两方面介绍这些词汇。不必一次记住所有符号：后续章节会从 `Base.Prelude`{.Agda} 统一引入它们，遇到不熟悉的概念时，再回到这里查阅即可。
 
@@ -43,7 +43,7 @@ Keywords and syntax symbols offer brief explanations and links to the official A
 关键字和语法符号附有简短解释及 Agda 官方文档链接，术语则链接到首次引入的位置。基础词汇先指向本章的讲解；若想进一步了解库中的定义，可以沿可见的 Cubical 导入代码进入原文。
 <!--ja-->
 
-本書では集合論を**[対象理論]{.term-intro #object-theory}**、立方型理論を**[メタ理論]{.term-intro #metatheory}**とする。立方型理論の中で集合論のモデルを構成し、その[文]{.term-ref #object-sentence}を解釈して性質を証明する。Agda が構成と証明を検査し、Cubical ライブラリが基礎語彙を提供する。この環境を**[ホスト]{.term-intro #host-environment}**と呼ぶ。したがって、ホストの型や関数はメタ理論に属し、集合論のモデル内部の対象とは異なる。
+本書では集合論を**[対象理論]{.term-intro #object-theory}**、立方型理論を**[メタ理論]{.term-intro #metatheory}**とする。立方型理論の中で集合論の[モデル]{.term-ref #model}を構成し、その[文]{.term-ref #object-sentence}を解釈して性質を証明する。Agda が構成と証明を検査し、Cubical ライブラリが基礎語彙を提供する。この環境を**[ホスト]{.term-intro #host-environment}**と呼ぶ。したがって、ホストの型や関数はメタ理論に属し、集合論の[モデル]{.term-ref #model}内部の対象とは異なる。
 
 本章では、その語彙を数学的な意味と使い方から紹介する。記号を一度に覚える必要はない。後の章では `Base.Prelude`{.Agda} からまとめて導入するので、必要なときにここへ戻り、意味を確かめればよい。
 
@@ -73,7 +73,7 @@ Type theory must distinguish the sizes of types. A type that quantifies over all
 
 <div class="single-line-code" data-note="This reader-facing line is Agda-like pseudocode, not a formal Agda code block. It is closer to code than a traditional mathematical display, but it is not promised to compile on its own. In formal precision, it lies between a conventional mathematical display and complete Agda code."><code>Type ℓ : Type (ℓ-suc ℓ)</code></div>
 
-Whenever the book surveys a totality such as "all sets" or "all propositions", the attached level records how large that totality is taken to be.
+Whenever the book surveys a totality such as "all sets" or "all [propositions]{.term-ref #proposition}", the attached level records how large that totality is taken to be.
 
 <!--zh-->
 ## [宇宙等级]{.term-intro #universe-level}
@@ -147,7 +147,7 @@ The first says that packaging an element and immediately retrieving it returns t
 
 More precisely, if `A`{.Agda} lives in `Type ℓ₁`{.Agda}, then `Lift ℓ₂ A`{.Agda} lives in `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda}. If either universe level is already above the other, `ℓ-max`{.Agda} keeps it; otherwise it gives a common universe level large enough for both. Hence `Lift`{.Agda} does not raise a type by a fixed number of levels. It places the type in a universe large enough for the levels at hand.
 
-A type can always be copied upward in this way, but <span class="prose-annotation-target">there is in general no way to move one down</span><aside class="prose-annotation-note">Propositions (types satisfying `isProp`{.Agda}) are the exception: the <a href="Base.Resizing.html">Resizing</a> chapter takes exactly this downward direction for them as an assumption.</aside>.
+A type can always be copied upward in this way, but <span class="prose-annotation-target">there is in general no way to move one down</span><aside class="prose-annotation-note">[Propositions]{.term-ref #proposition} (types satisfying `isProp`{.Agda}) are the case studied in the <a href="Base.Resizing.html">Resizing principles</a> chapter: principles that move them down are assumptions, not theorems.</aside>.
 <!--zh-->
 我们使用的 Agda 类型宇宙不是累积的。`Type ℓ`{.Agda} 的元素并不自动成为 `Type (ℓ-suc ℓ)`{.Agda} 的元素；在等级之间搬移类型需要显式运算 `Lift`{.Agda}。
 
@@ -163,7 +163,7 @@ A type can always be copied upward in this way, but <span class="prose-annotatio
 
 具体来说，若 `A`{.Agda} 位于 `Type ℓ₁`{.Agda}，那么 `Lift ℓ₂ A`{.Agda} 位于 `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda}。如果两个宇宙等级中已经有一个较高，`ℓ-max`{.Agda} 就保留那个等级；否则，它给出足以同时容纳二者的公共宇宙等级。因此，`Lift`{.Agda} 并不是把类型固定抬高若干级，而是把它放入当前所需的足够大的宇宙。
 
-类型总能以这种方式向上复制，但<span class="prose-annotation-target">一般不能向下搬移</span><aside class="prose-annotation-note">命题 (满足 `isProp`{.Agda} 的类型) 是一个例外；<a href="Base.Resizing.html">降级</a>一章恰好把命题向下搬移的方向作为假设。</aside>。
+类型总能以这种方式向上复制，但<span class="prose-annotation-target">一般不能向下搬移</span><aside class="prose-annotation-note">命题 (满足 `isProp`{.Agda} 的类型) 的情形在<a href="Base.Resizing.html">降级原理</a>一章中研究：把它们向下搬移的原理是假设，而不是定理。</aside>。
 <!--ja-->
 ここで使う Agda の型宇宙は累積的ではない。`Type ℓ`{.Agda} の要素が自動的に `Type (ℓ-suc ℓ)`{.Agda} の要素になるわけではない。レベル間で型を移すには、明示的な演算 `Lift`{.Agda} が必要である。
 
@@ -179,7 +179,7 @@ A type can always be copied upward in this way, but <span class="prose-annotatio
 
 より正確には、`A`{.Agda} が `Type ℓ₁`{.Agda} に住むなら、`Lift ℓ₂ A`{.Agda} は `Type (ℓ-max ℓ₁ ℓ₂)`{.Agda} に住む。一方の宇宙レベルがすでに他方より高ければ、`ℓ-max`{.Agda} はそのレベルを保つ。そうでなければ、両方を収めるのに十分な共通の宇宙レベルを与える。したがって `Lift`{.Agda} は型を決まった段数だけ持ち上げるのではなく、現在の二つのレベルにとって十分大きな宇宙へ型を置く。
 
-型は常にこの方法で上へコピーできるが、<span class="prose-annotation-target">一般には下へ動かせない</span><aside class="prose-annotation-note">命題 (`isProp`{.Agda} を満たす型) は例外である。<a href="Base.Resizing.html">リサイズ</a>の章では、命題に対するこの下向きの方向をちょうど仮定として置く。</aside>。
+型は常にこの方法で上へコピーできるが、<span class="prose-annotation-target">一般には下へ動かせない</span><aside class="prose-annotation-note">命題 (`isProp`{.Agda} を満たす型) の場合は<a href="Base.Resizing.html">リサイズ原理</a>の章で調べる。命題を下へ動かす原理は定理ではなく仮定である。</aside>。
 <!--/-->
 
 ```agda
@@ -357,7 +357,7 @@ The function `Σ[∶]-syntax`{.Agda} has the same type and is defined as the fir
 函数 `Σ[∶]-syntax`{.Agda} 有同样的类型，并定义为前者。它的作用是承载那个写出第一分量类型的记号。
 
 <!--ja-->
-関数 `Σ[∶]-syntax`{.Agda} は同じ型をもち、前者として定義される。その役割は、第一成分の型を明示する表記を担うことである。
+関数 `Σ[∶]-syntax`{.Agda} は同じ型をもち、`Σ[]-syntax`{.Agda} として定義される。その役割は、第一成分の型を明示する表記を担うことである。
 
 <!--/-->
 
@@ -435,7 +435,7 @@ The sum type `A ⊎ B`{.Agda} is an [inductive type]{.term-intro #inductive-type
 
 $$\frac{a:A}{\operatorname{inl}\,a:A\mathbin{\uplus}B}\qquad\frac{b:B}{\operatorname{inr}\,b:A\mathbin{\uplus}B}$$
 
-Thus a sum value records both which side was chosen and the element supplied on that side. Pattern matching can recover both pieces of information. The eliminator `⊎-rec`{.Agda} handles the two constructors separately: one branch consumes an `A`{.Agda}, the other consumes a `B`{.Agda}, and both branches must produce the same target type.
+Thus a sum value records both which side was chosen and the element supplied on that side. Pattern matching can recover both pieces of information. The [eliminator]{.term-intro #eliminator} `⊎-rec`{.Agda} handles the two constructors separately: one branch consumes an `A`{.Agda}, the other consumes a `B`{.Agda}, and both branches must produce the same target type.
 
 $$\mathsf{\uplus\text{-}rec}:(A\to C)\to(B\to C)\to A\mathbin{\uplus}B\to C$$
 
@@ -449,7 +449,7 @@ g(b), & x=\operatorname{inr}\,b
 
 $$\frac{a:A}{\operatorname{inl}\,a:A\mathbin{\uplus}B}\qquad\frac{b:B}{\operatorname{inr}\,b:A\mathbin{\uplus}B}$$
 
-这里的 `inl`{.Agda} 与 `inr`{.Agda} 称为**[构造子]{.term-intro #constructor}**。因此，和类型的元素同时记录选中了哪一侧，以及该侧所给出的元素；模式匹配可以恢复这两项信息。消去子 `⊎-rec`{.Agda} 分别处理两个构造子：一个分支接收 `A`{.Agda}，另一个分支接收 `B`{.Agda}，两个分支必须产生相同的目标类型。
+这里的 `inl`{.Agda} 与 `inr`{.Agda} 称为**[构造子]{.term-intro #constructor}**。因此，和类型的元素同时记录选中了哪一侧，以及该侧所给出的元素；模式匹配可以恢复这两项信息。[消去子]{.term-intro #eliminator} `⊎-rec`{.Agda} 分别处理两个构造子：一个分支接收 `A`{.Agda}，另一个分支接收 `B`{.Agda}，两个分支必须产生相同的目标类型。
 
 $$\mathsf{\uplus\text{-}rec}:(A\to C)\to(B\to C)\to A\mathbin{\uplus}B\to C$$
 
@@ -463,7 +463,7 @@ g(b), & x=\operatorname{inr}\,b
 
 $$\frac{a:A}{\operatorname{inl}\,a:A\mathbin{\uplus}B}\qquad\frac{b:B}{\operatorname{inr}\,b:A\mathbin{\uplus}B}$$
 
-ここで `inl`{.Agda} と `inr`{.Agda} を**[構成子]{.term-intro #constructor}**と呼ぶ。したがって直和の元は、どちら側が選ばれたかと、その側で与えられた元の両方を記録する。パターンマッチによって、その二つの情報を取り出せる。除去子 `⊎-rec`{.Agda} は二つの構成子を別々に扱う。一方の枝は `A`{.Agda} を、他方の枝は `B`{.Agda} を受け取り、どちらも同じ目的の型を作らなければならない。
+ここで `inl`{.Agda} と `inr`{.Agda} を**[構成子]{.term-intro #constructor}**と呼ぶ。したがって直和の元は、どちら側が選ばれたかと、その側で与えられた元の両方を記録する。パターンマッチによって、その二つの情報を取り出せる。[除去子]{.term-intro #eliminator} `⊎-rec`{.Agda} は二つの構成子を別々に扱う。一方の枝は `A`{.Agda} を、他方の枝は `B`{.Agda} を受け取り、どちらも同じ目的の型を作らなければならない。
 
 $$\mathsf{\uplus\text{-}rec}:(A\to C)\to(B\to C)\to A\mathbin{\uplus}B\to C$$
 
@@ -497,11 +497,7 @@ Its elements have the shape:
 
 <div class="single-line-code"><code>`(a , (b , c))`{.Agda}</code></div>
 
-In Agda, the keyword `record`{.Agda} begins the declaration of such a type, after which its components are given [field]{.term-intro #record-field} names. Constructing an element of the record requires a value for every field. A record declaration may also use the keyword `constructor`{.Agda} to name this operation; that name is the record type's **[constructor]{.term-ref #constructor}**. The constructor accepts the field values in dependency order and assembles them into one record. If three fields correspond to `a`{.Agda}, `b`{.Agda} and `c`{.Agda}, a constructor named `mkR`{.Agda} can present the construction in the flat form:
-
-<div class="single-line-code"><code>`mkR a b c`{.Agda}</code></div>
-
-This carries the same data as the nested Σ value `(a , (b , c))`{.Agda}, without exposing the nesting. Field names act as [projections]{.term-intro #projection} that retrieve the corresponding components directly. One therefore need not remember the depth of a component or repeatedly compose `fst`{.Agda} and `snd`{.Agda}. Records preserve the dependent structure of nested Σ types while presenting larger packages through a clearer, flat interface. The [Agda documentation on record types](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html) describes their declaration, construction and projections in detail.
+In Agda, the keyword `record`{.Agda} begins the declaration of such a type, after which its components are given [field]{.term-intro #record-field} names. Constructing an element of the record requires a value for every field. A record declaration may also use the keyword `constructor`{.Agda} to name this operation; that name is the record type's **[constructor]{.term-ref #constructor}**. The constructor accepts the field values in dependency order and assembles them into one record. If three fields correspond to `a`{.Agda}, `b`{.Agda} and `c`{.Agda}, a constructor named `mkR` takes these three values as successive arguments and presents the construction in the flat form `mkR a b c`. That application carries the same data as the nested Σ value `(a , (b , c))`{.Agda}, without exposing the nesting. Field names act as [projections]{.term-intro #projection} that retrieve the corresponding components directly. One therefore need not remember the depth of a component or repeatedly compose `fst`{.Agda} and `snd`{.Agda}. Records preserve the dependent structure of nested Σ types while presenting larger packages through a clearer, flat interface. The [Agda documentation on record types](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html) describes their declaration, construction and projections in detail.
 <!--zh-->
 记录类型可以看作多重嵌套的 Σ 类型的语法糖。例如，要把一个元素 `a : A`{.Agda}、一个依赖于 `a`{.Agda} 的元素 `b : B a`{.Agda}，以及一个依赖于前两者的证明 `c : C a b`{.Agda} 放在一起，可以使用类型：
 
@@ -511,11 +507,7 @@ This carries the same data as the nested Σ value `(a , (b , c))`{.Agda}, withou
 
 <div class="single-line-code"><code>`(a , (b , c))`{.Agda}</code></div>
 
-在 Agda 中，关键字 `record`{.Agda} 开始一个记录类型的声明，随后为其中的各个分量指定[字段]{.term-intro #record-field}名。要构造这个记录类型的元素，就必须为各个字段提供相应的值。记录声明还可以用关键字 `constructor`{.Agda} 为这种构造方式命名；这个名字称为记录类型的**[构造子]{.term-ref #constructor}**。构造子按照字段之间的依赖关系接收各字段的值，再把它们组装成一个记录。例如，若三个字段依次对应 `a`{.Agda}、`b`{.Agda} 和 `c`{.Agda}，构造子 `mkR`{.Agda} 便可以把构造过程展平地写成：
-
-<div class="single-line-code"><code>`mkR a b c`{.Agda}</code></div>
-
-这与嵌套 Σ 类型的 `(a , (b , c))`{.Agda} 表示同样的数据，只是省去了重重嵌套。字段名则充当[投影]{.term-intro #projection}，可以直接从记录中取出相应分量。因此，使用者不必记忆每个分量嵌套在第几重，也不必反复组合 `fst`{.Agda} 与 `snd`{.Agda}。记录类型既保留了多重 Σ 类型的依赖结构，又通过具名字段和构造子提供了更清楚的平面接口。关于记录的声明、构造和投影，可进一步参阅 [Agda 的记录类型文档](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html)。
+在 Agda 中，关键字 `record`{.Agda} 开始一个记录类型的声明，随后为其中的各个分量指定[字段]{.term-intro #record-field}名。要构造这个记录类型的元素，就必须为各个字段提供相应的值。记录声明还可以用关键字 `constructor`{.Agda} 为这种构造方式命名；这个名字称为记录类型的**[构造子]{.term-ref #constructor}**。构造子按照字段之间的依赖关系接收各字段的值，再把它们组装成一个记录。例如，若三个字段依次对应 `a`{.Agda}、`b`{.Agda} 和 `c`{.Agda}，名为 `mkR` 的构造子便把这三个值依次作为参数接收，把构造过程展平地写成 `mkR a b c`。这样的应用与嵌套 Σ 类型的 `(a , (b , c))`{.Agda} 表示同样的数据，只是省去了重重嵌套。字段名则充当[投影]{.term-intro #projection}，可以直接从记录中取出相应分量。因此，使用者不必记忆每个分量嵌套在第几重，也不必反复组合 `fst`{.Agda} 与 `snd`{.Agda}。记录类型既保留了多重 Σ 类型的依赖结构，又通过具名字段和构造子提供了更清楚的平面接口。关于记录的声明、构造和投影，可进一步参阅 [Agda 的记录类型文档](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html)。
 <!--ja-->
 レコード型は、複数の Σ 型を入れ子にしたものに対する構文糖と考えられる。たとえば、元 `a : A`{.Agda}、`a`{.Agda} に依存する元 `b : B a`{.Agda}、さらにその両方に依存する証明 `c : C a b`{.Agda} を一緒にまとめるとする。対応する入れ子の型は次のものである。
 
@@ -525,11 +517,7 @@ This carries the same data as the nested Σ value `(a , (b , c))`{.Agda}, withou
 
 <div class="single-line-code"><code>`(a , (b , c))`{.Agda}</code></div>
 
-Agda では、キーワード `record`{.Agda} がレコード型の宣言を開始し、続いて各成分に[フィールド]{.term-intro #record-field}名を与える。レコード型の元を構成するには、すべてのフィールドに対応する値を与えなければならない。レコード宣言では、キーワード `constructor`{.Agda} を使ってこの構成操作に名前を付けることもできる。この名前をレコード型の**[構成子]{.term-ref #constructor}**と呼ぶ。構成子は依存関係の順にフィールドの値を受け取り、一つのレコードへ組み立てる。三つのフィールドが順に `a`{.Agda}、`b`{.Agda}、`c`{.Agda} に対応するなら、`mkR`{.Agda} という構成子による構成は平らに次のように書ける。
-
-<div class="single-line-code"><code>`mkR a b c`{.Agda}</code></div>
-
-これは入れ子の Σ 型の値 `(a , (b , c))`{.Agda} と同じデータを表すが、入れ子を表面に出さない。フィールド名は対応する成分を直接取り出す[射影]{.term-intro #projection}として働く。そのため、成分が何段目にあるかを覚えたり、`fst`{.Agda} と `snd`{.Agda} を何度も組み合わせたりする必要がない。レコード型は入れ子になった Σ 型の依存構造を保ちながら、名前付きフィールドと構成子によって大きなデータのまとまりを明瞭な平面インターフェースとして提示する。宣言、構成、射影の詳細は [Agda のレコード型の文書](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html)を参照してほしい。
+Agda では、キーワード `record`{.Agda} がレコード型の宣言を開始し、続いて各成分に[フィールド]{.term-intro #record-field}名を与える。レコード型の元を構成するには、すべてのフィールドに対応する値を与えなければならない。レコード宣言では、キーワード `constructor`{.Agda} を使ってこの構成操作に名前を付けることもできる。この名前をレコード型の**[構成子]{.term-ref #constructor}**と呼ぶ。構成子は依存関係の順にフィールドの値を受け取り、一つのレコードへ組み立てる。三つのフィールドが順に `a`{.Agda}、`b`{.Agda}、`c`{.Agda} に対応するなら、`mkR` という名前の構成子はこの三つの値を順に引数として受け取り、構成を平らな形 `mkR a b c` で表す。この適用は入れ子の Σ 型の値 `(a , (b , c))`{.Agda} と同じデータを表すが、入れ子を表面に出さない。フィールド名は対応する成分を直接取り出す[射影]{.term-intro #projection}として働く。そのため、成分が何段目にあるかを覚えたり、`fst`{.Agda} と `snd`{.Agda} を何度も組み合わせたりする必要がない。レコード型は入れ子になった Σ 型の依存構造を保ちながら、名前付きフィールドと構成子によって大きなデータのまとまりを明瞭な平面インターフェースとして提示する。宣言、構成、射影の詳細は [Agda のレコード型の文書](https://agda.readthedocs.io/en/v2.8.0/language/record-types.html)を参照してほしい。
 <!--/-->
 
 <!--en-->
@@ -1904,11 +1892,11 @@ The proposition universe is closed under the usual logical operations. The follo
 <!--/-->
 
 <!--en-->
-The unit type represents trivial evidence. Its zero-level form in `Type₀`{.Agda} is written `⊤₀`{.Agda}, and `⊤* {ℓ}`{.Agda} is its lift to an arbitrary universe level `ℓ`{.Agda}. Their unique elements are written `tt`{.Agda} and `tt*`{.Agda}. Since any two elements of a unit type are equal, `isProp⊤*`{.Agda} certifies that `⊤*`{.Agda} is a proposition.
+The unit type represents trivial evidence. Its zero-level form in `Type ℓ-zero`{.Agda} is written `⊤₀`{.Agda}, and `⊤* {ℓ}`{.Agda} is its lift to an arbitrary universe level `ℓ`{.Agda}. Their unique elements are written `tt`{.Agda} and `tt*`{.Agda}. Since any two elements of a unit type are equal, `isProp⊤*`{.Agda} certifies that `⊤*`{.Agda} is a proposition.
 <!--zh-->
-单元类型表示平凡的证据。它位于 `Type₀`{.Agda} 的零等级形式记作 `⊤₀`{.Agda}，提升到任意宇宙等级 `ℓ`{.Agda} 后记作 `⊤* {ℓ}`{.Agda}；二者的唯一元素分别记作 `tt`{.Agda} 与 `tt*`{.Agda}。单元类型中的任意两个元素都相等，因此 `isProp⊤*`{.Agda} 证明 `⊤*`{.Agda} 是命题。
+单元类型表示平凡的证据。它位于 `Type ℓ-zero`{.Agda} 的零等级形式记作 `⊤₀`{.Agda}，提升到任意宇宙等级 `ℓ`{.Agda} 后记作 `⊤* {ℓ}`{.Agda}；二者的唯一元素分别记作 `tt`{.Agda} 与 `tt*`{.Agda}。单元类型中的任意两个元素都相等，因此 `isProp⊤*`{.Agda} 证明 `⊤*`{.Agda} 是命题。
 <!--ja-->
-単元型は自明な証拠を表す。`Type₀`{.Agda} にあるレベル 0 の形を `⊤₀`{.Agda}、任意の宇宙レベル `ℓ`{.Agda} へ持ち上げた形を `⊤* {ℓ}`{.Agda} と書き、それぞれの唯一の要素を `tt`{.Agda} と `tt*`{.Agda} と書く。単元型の任意の二要素は等しいため、`isProp⊤*`{.Agda} は `⊤*`{.Agda} が命題であることを証明する。
+単元型は自明な証拠を表す。`Type ℓ-zero`{.Agda} にあるレベル 0 の形を `⊤₀`{.Agda}、任意の宇宙レベル `ℓ`{.Agda} へ持ち上げた形を `⊤* {ℓ}`{.Agda} と書き、それぞれの唯一の要素を `tt`{.Agda} と `tt*`{.Agda} と書く。単元型の任意の二要素は等しいため、`isProp⊤*`{.Agda} は `⊤*`{.Agda} が命題であることを証明する。
 <!--/-->
 
 ```agda
@@ -1938,7 +1926,7 @@ open import Cubical.Functions.Logic public using ( ⊤ )
 <!--/-->
 
 <!--en-->
-The [empty type]{.term-intro #empty-type} represents impossibility. Its zero-level form in `Type₀`{.Agda} is written `⊥₀`{.Agda}, and `⊥* {ℓ}`{.Agda} is its lift to an arbitrary universe level `ℓ`{.Agda}. Neither has elements or constructors. If a branch of an argument nevertheless yields `x : ⊥*`{.Agda}, that branch's assumptions cannot hold, and `x`{.Agda} may be eliminated into any type:
+The [empty type]{.term-intro #empty-type} represents impossibility. Its zero-level form in `Type ℓ-zero`{.Agda} is written `⊥₀`{.Agda}, and `⊥* {ℓ}`{.Agda} is its lift to an arbitrary universe level `ℓ`{.Agda}. Neither has elements or constructors. If a branch of an argument nevertheless yields `x : ⊥*`{.Agda}, that branch's assumptions cannot hold, and `x`{.Agda} may be eliminated into any type:
 
 <div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
 
@@ -1946,7 +1934,7 @@ The [empty type]{.term-intro #empty-type} represents impossibility. Its zero-lev
 
 The eliminators `⊥₀-rec`{.Agda} and `⊥*-rec`{.Agda} do not compute an element of `A`{.Agda} from actual data. They say that there is no constructor case to handle. The certificates `isProp⊥`{.Agda} for `⊥₀`{.Agda} and `isProp⊥*`{.Agda} for `⊥*`{.Agda} are immediate for the same reason: there are no two elements whose equality would have to be proved.
 <!--zh-->
-[空类型]{.term-intro #empty-type}表示不可能性。它位于 `Type₀`{.Agda} 的零等级形式记作 `⊥₀`{.Agda}，提升到任意宇宙等级 `ℓ`{.Agda} 后记作 `⊥* {ℓ}`{.Agda}。二者都没有元素，也没有构造子。如果某个论证分支中仍然得到 `x : ⊥*`{.Agda}，该分支的前提便不可能成立，因而可以把 `x`{.Agda} 消去到任意类型：
+[空类型]{.term-intro #empty-type}表示不可能性。它位于 `Type ℓ-zero`{.Agda} 的零等级形式记作 `⊥₀`{.Agda}，提升到任意宇宙等级 `ℓ`{.Agda} 后记作 `⊥* {ℓ}`{.Agda}。二者都没有元素，也没有构造子。如果某个论证分支中仍然得到 `x : ⊥*`{.Agda}，该分支的前提便不可能成立，因而可以把 `x`{.Agda} 消去到任意类型：
 
 <div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
 
@@ -1954,7 +1942,7 @@ The eliminators `⊥₀-rec`{.Agda} and `⊥*-rec`{.Agda} do not compute an elem
 
 消去子 `⊥₀-rec`{.Agda} 与 `⊥*-rec`{.Agda} 并非从实际数据中计算出 `A`{.Agda} 的元素，而是说根本没有需要处理的构造分支。`isProp⊥`{.Agda} 证明 `⊥₀`{.Agda} 是命题，`isProp⊥*`{.Agda} 则证明 `⊥*`{.Agda} 是命题；理由相同：其中不存在两个需要证明为相等的元素。
 <!--ja-->
-[空型]{.term-intro #empty-type}は不可能性を表す。`Type₀`{.Agda} にあるレベル 0 の形を `⊥₀`{.Agda}、任意の宇宙レベル `ℓ`{.Agda} へ持ち上げた形を `⊥* {ℓ}`{.Agda} と書く。どちらにも要素も構成子もない。それでも論証のある分岐で `x : ⊥*`{.Agda} が得られたなら、その分岐の仮定は成立しえず、`x`{.Agda} を任意の型へ消去できる。
+[空型]{.term-intro #empty-type}は不可能性を表す。`Type ℓ-zero`{.Agda} にあるレベル 0 の形を `⊥₀`{.Agda}、任意の宇宙レベル `ℓ`{.Agda} へ持ち上げた形を `⊥* {ℓ}`{.Agda} と書く。どちらにも要素も構成子もない。それでも論証のある分岐で `x : ⊥*`{.Agda} が得られたなら、その分岐の仮定は成立しえず、`x`{.Agda} を任意の型へ消去できる。
 
 <div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
 
@@ -2073,11 +2061,11 @@ open import Cubical.Functions.Logic public using ( ⇔toPath )
 <!--/-->
 
 <!--en-->
-Existential quantification begins with the Σ type introduced above. Its dependent pairs contain both a witness `x : A`{.Agda} and a proof of `P x`{.Agda}. Even though every `P x`{.Agda} is a proposition, the witnesses in `A`{.Agda} may be distinguishable, so this Σ type need not be a proposition. The notation therefore applies propositional truncation: `∃[ x ] P x`{.Agda} lets Agda infer the type of the witness, while `∃[ x ∶ A ] P x`{.Agda} states it explicitly, and both forget which witness was chosen while retaining that some witness exists. Existential quantification therefore needs truncation because its untruncated evidence contains an arbitrary element of `A`{.Agda}, whereas the preceding universal quantification and implication do not.
+Existential quantification begins with the Σ type introduced above. Its dependent pairs contain both a [witness]{.term-intro #witness} `x : A`{.Agda} and a proof of `P x`{.Agda}. Even though every `P x`{.Agda} is a proposition, the witnesses in `A`{.Agda} may be distinguishable, so this Σ type need not be a proposition. The notation therefore applies propositional truncation: `∃[ x ] P x`{.Agda} lets Agda infer the type of the witness, while `∃[ x ∶ A ] P x`{.Agda} states it explicitly, and both forget which witness was chosen while retaining that some witness exists. Existential quantification therefore needs truncation because its untruncated evidence contains an arbitrary element of `A`{.Agda}, whereas the preceding universal quantification and implication do not.
 <!--zh-->
-存在量化从前文介绍的 Σ 类型出发，其依值对同时包含见证 `x : A`{.Agda} 与 `P x`{.Agda} 的证明。即使每个 `P x`{.Agda} 都是命题，`A`{.Agda} 中的见证仍可能彼此不同，所以这个 Σ 类型未必是命题。因此，这套记法还要加上命题截断：`∃[ x ] P x`{.Agda} 让 Agda 推断见证的类型，`∃[ x ∶ A ] P x`{.Agda} 则明确写出这个类型；二者都忘掉具体选中了哪个见证，只保留某个见证存在。因此，存在量化需要截断，因为未经截断的证据含有 `A`{.Agda} 中的任意元素；前面的全称量化与蕴涵则没有这种额外资料。
+存在量化从前文介绍的 Σ 类型出发，其依值对同时包含[见证]{.term-intro #witness} `x : A`{.Agda} 与 `P x`{.Agda} 的证明。即使每个 `P x`{.Agda} 都是命题，`A`{.Agda} 中的见证仍可能彼此不同，所以这个 Σ 类型未必是命题。因此，这套记法还要加上命题截断：`∃[ x ] P x`{.Agda} 让 Agda 推断见证的类型，`∃[ x ∶ A ] P x`{.Agda} 则明确写出这个类型；二者都忘掉具体选中了哪个见证，只保留某个见证存在。因此，存在量化需要截断，因为未经截断的证据含有 `A`{.Agda} 中的任意元素；前面的全称量化与蕴涵则没有这种额外资料。
 <!--ja-->
-存在量化は、先に導入した Σ 型から始まる。その依存対は、証人 `x : A`{.Agda} と `P x`{.Agda} の証明をともに含む。各 `P x`{.Agda} が命題でも、`A`{.Agda} の証人どうしは区別できるかもしれないため、この Σ 型は命題とは限らない。そこで、この記法はさらに命題的切り詰めを施す。`∃[ x ] P x`{.Agda} は証人の型を Agda に推論させ、`∃[ x ∶ A ] P x`{.Agda} はその型を明示するが、どちらも選ばれた証人を忘れ、何らかの証人が存在することだけを残す。したがって、切り詰める前の証拠が `A`{.Agda} の任意の要素を含むため、存在量化には切り詰めが必要である。先に見た全称量化と含意には、このような余分なデータはない。
+存在量化は、先に導入した Σ 型から始まる。その依存対は、[証人]{.term-intro #witness} `x : A`{.Agda} と `P x`{.Agda} の証明をともに含む。各 `P x`{.Agda} が命題でも、`A`{.Agda} の証人どうしは区別できるかもしれないため、この Σ 型は命題とは限らない。そこで、この記法はさらに命題的切り詰めを施す。`∃[ x ] P x`{.Agda} は証人の型を Agda に推論させ、`∃[ x ∶ A ] P x`{.Agda} はその型を明示するが、どちらも選ばれた証人を忘れ、何らかの証人が存在することだけを残す。したがって、切り詰める前の証拠が `A`{.Agda} の任意の要素を含むため、存在量化には切り詰めが必要である。先に見た全称量化と含意には、このような余分なデータはない。
 <!--/-->
 
 ```agda
@@ -2125,11 +2113,11 @@ open import Cubical.Functions.Logic public using () renaming ( _⊔_ to infixr 1
 ```
 
 <!--en-->
-The cubical library calls conjunction and disjunction `_⊓_`{.Agda} and `_⊔_`{.Agda}; the Prelude renames them to the usual logical signs, and its import directives also fix the precedences of the four connectives. Negation binds most tightly, then conjunction and disjunction, then implication, and the binary connectives group to the right. Thus `¬ P ∧ Q ⇒ R`{.Agda} reads as `((¬ P) ∧ Q) ⇒ R`{.Agda}.
+The cubical library calls conjunction and disjunction [_⊓_](Cubical.Functions.Logic.html#_⊓_){.Agda} and [_⊔_](Cubical.Functions.Logic.html#_⊔_){.Agda}; the Prelude renames them to the usual logical signs, and its import directives also fix the precedences of the four connectives. Negation binds most tightly, then conjunction and disjunction, then implication, and the binary connectives group to the right. Thus `¬ P ∧ Q ⇒ R`{.Agda} reads as `((¬ P) ∧ Q) ⇒ R`{.Agda}.
 <!--zh-->
-cubical 库把合取与析取称为 `_⊓_`{.Agda} 与 `_⊔_`{.Agda}；基础词汇把它们改名为通常的逻辑符号，并在同一批导入指令中规定四个联结词的优先级。否定结合得最紧，其次是合取与析取，再次是蕴涵；二元联结词向右结合。因此 `¬ P ∧ Q ⇒ R`{.Agda} 读作 `((¬ P) ∧ Q) ⇒ R`{.Agda}。
+cubical 库把合取与析取称为 [_⊓_](Cubical.Functions.Logic.html#_⊓_){.Agda} 与 [_⊔_](Cubical.Functions.Logic.html#_⊔_){.Agda}；基础词汇把它们改名为通常的逻辑符号，并在同一批导入指令中规定四个联结词的优先级。否定结合得最紧，其次是合取与析取，再次是蕴涵；二元联结词向右结合。因此 `¬ P ∧ Q ⇒ R`{.Agda} 读作 `((¬ P) ∧ Q) ⇒ R`{.Agda}。
 <!--ja-->
-cubical ライブラリは連言と選言を `_⊓_`{.Agda} と `_⊔_`{.Agda} と呼ぶ。基礎語彙はそれらを通常の論理記号に改名し、同じインポート指示で四つの結合子の優先順位も定める。否定が最も強く結合し、次に連言と選言、その次が含意であり、二項結合子は右に結合する。したがって `¬ P ∧ Q ⇒ R`{.Agda} は `((¬ P) ∧ Q) ⇒ R`{.Agda} と読む。
+cubical ライブラリは連言と選言を [_⊓_](Cubical.Functions.Logic.html#_⊓_){.Agda} と [_⊔_](Cubical.Functions.Logic.html#_⊔_){.Agda} と呼ぶ。基礎語彙はそれらを通常の論理記号に改名し、同じインポート指示で四つの結合子の優先順位も定める。否定が最も強く結合し、次に連言と選言、その次が含意であり、二項結合子は右に結合する。したがって `¬ P ∧ Q ⇒ R`{.Agda} は `((¬ P) ∧ Q) ⇒ R`{.Agda} と読む。
 <!--/-->
 
 <!--en-->
@@ -2145,7 +2133,7 @@ A proposition that depends on an object can select exactly those objects for whi
 
 Here **class** means a class in the sense of set theory, not a type in type theory. Throughout this book, *class* refers to the former and *type* to the latter. The two are closely related in the formalization, but they are not the same notion. A type determines which terms may be its elements; a class selects, by a property, the objects that satisfy it from an already specified type.
 
-This collection of objects under consideration is the class's **[domain]{.term-intro #domain}**. When it is written `A`{.Agda}, the domain is a type `A`{.Agda} whose elements are all the objects currently being classified. Calling `A`{.Agda} a domain says only that a variable `x : A`{.Agda} may range over these objects; it does not equip `A`{.Agda} with membership, operations or any other structure. Later, when we construct a model of set theory, we add a set-theoretic membership relation to `A`{.Agda}. It then also becomes the [carrier]{.term-intro #carrier} of the model, and its elements play the role of sets in that model.
+This collection of objects under consideration is the class's **[domain]{.term-intro #domain}**. When it is written `A`{.Agda}, the domain is a type `A`{.Agda} whose elements are all the objects currently being classified. Calling `A`{.Agda} a domain says only that a variable `x : A`{.Agda} may range over these objects; it does not equip `A`{.Agda} with membership, operations or any other structure. Later, when we construct a [model]{.term-ref #model} of set theory, we add a set-theoretic membership relation to `A`{.Agda}. It then also becomes the [carrier]{.term-intro #carrier} of the [model]{.term-ref #model}, and its elements play the role of sets in that [model]{.term-ref #model}.
 
 A class over a domain `A`{.Agda} is represented by a function:
 
@@ -2153,19 +2141,19 @@ A class over a domain `A`{.Agda} is represented by a function:
 
 For each `x : A`{.Agda}, the proposition `M x`{.Agda} says that `x`{.Agda} has the property specified by the class `M`{.Agda}. Thus `M`{.Agda} does not send `x`{.Agda} to another object that is collected somewhere. It assigns a proposition to each `x`{.Agda}, and the objects satisfying that proposition are precisely the objects belonging to the class.
 
-This explains why we can discuss classes before introducing sets. A class here is a predicate defined in the metatheory. It requires only a domain and the universe of propositions; it neither presupposes that sets have been defined in the object theory nor asserts that the class itself is a set. Once later chapters equip the domain with a set-theoretic structure, such classes can describe the sets in the model that satisfy a chosen property.
+This explains why we can discuss classes before introducing sets. A class here is a predicate defined in the metatheory. It requires only a domain and the universe of propositions; it neither presupposes that sets have been defined in the object theory nor asserts that the class itself is a set. Once later chapters equip the domain with a set-theoretic [structure]{.term-ref #structure}, such classes can describe the sets in the [model]{.term-ref #model} that satisfy a chosen property.
 
 Class membership is written `x ∈ᶜ M`{.Agda} and read "`x`{.Agda} belongs to the class `M`{.Agda}". Its meaning is the proposition that `M`{.Agda} assigns to `x`{.Agda}:
 
-<div class="single-line-code"><code>`x ∈ᶜ M  :=  ⟨ M x ⟩`{.Agda}</code></div>
+<div class="single-line-code"><code>`x ∈ᶜ M = ⟨ M x ⟩`{.Agda}</code></div>
 
-To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{.Agda}. The superscript `ᶜ`{.Agda} marks this as class membership. It distinguishes this host-level predicate from the membership relation between sets that later chapters interpret in a model of set theory: the former says whether an object satisfies a property, whereas the latter is a relation in the [object language]{.term-ref #object-language}.
+To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{.Agda}. The superscript `ᶜ`{.Agda} marks this as class membership. It distinguishes this host-level predicate from the membership relation between sets that later chapters interpret in a [model]{.term-ref #model} of set theory: the former says whether an object satisfies a property, whereas the latter is a relation in the [object language]{.term-ref #object-language}.
 <!--zh-->
 一个随对象变化的命题，可以从给定的一批对象中挑出恰好使它成立的对象。集合论把这种由性质划定的对象范围称为类。
 
 这里的「类」是集合论中的 **class**，不是类型论中的 **type**。本书以后约定：**类**专指 class，**类型**专指 type。二者在形式化中关系密切，但不是同一个概念。类型规定哪些项可以作为它的元素；类则在已经给定的一批对象中，用一个性质挑出满足它的对象。
 
-类所考察的这批对象称为它的**[论域]{.term-intro #domain}**。写作 `A`{.Agda} 时，论域就是一个类型 `A`{.Agda}，它的元素是当前接受分类的全部对象。称 `A`{.Agda} 为论域，只说明变量 `x : A`{.Agda} 可以在这些对象中取值，并不表示 `A`{.Agda} 已经具有成员关系、运算或其他结构。后文构造集合论模型时，我们会在 `A`{.Agda} 上加入集合论的成员关系；此时，`A`{.Agda} 也将成为该模型的[载体]{.term-intro #carrier}，它的元素则充当模型中的集合。
+类所考察的这批对象称为它的**[论域]{.term-intro #domain}**。写作 `A`{.Agda} 时，论域就是一个类型 `A`{.Agda}，它的元素是当前接受分类的全部对象。称 `A`{.Agda} 为论域，只说明变量 `x : A`{.Agda} 可以在这些对象中取值，并不表示 `A`{.Agda} 已经具有成员关系、运算或其他结构。后文构造集合论[模型]{.term-ref #model}时，我们会在 `A`{.Agda} 上加入集合论的成员关系；此时，`A`{.Agda} 也将成为该[模型]{.term-ref #model}的[载体]{.term-intro #carrier}，它的元素则充当[模型]{.term-ref #model}中的集合。
 
 论域 `A`{.Agda} 上的类由一个函数表示：
 
@@ -2173,19 +2161,19 @@ To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{
 
 对于每个 `x : A`{.Agda}，命题 `M x`{.Agda} 表示「`x`{.Agda} 具有类 `M`{.Agda} 所规定的性质」。因此，`M`{.Agda} 并不是把 `x`{.Agda} 送到另一个被收集起来的对象，而是为每个 `x`{.Agda} 给出一个关于它的命题。满足这个命题的对象，正是属于该类的对象。
 
-这也解释了为什么我们还没有引入集合，就已经可以讨论类。此处的类是在元理论中定义的谓词，只需要一个论域和命题宇宙，并不需要先在对象理论中定义集合，也不声称这个类本身是一个集合。等到后文在这个论域上加入集合论结构以后，我们便可以用这种类描述模型中满足某项性质的集合。
+这也解释了为什么我们还没有引入集合，就已经可以讨论类。此处的类是在元理论中定义的谓词，只需要一个论域和命题宇宙，并不需要先在对象理论中定义集合，也不声称这个类本身是一个集合。等到后文在这个论域上加入集合论[结构]{.term-ref #structure}以后，我们便可以用这种类描述[模型]{.term-ref #model}中满足某项性质的集合。
 
 类的成员关系写作 `x ∈ᶜ M`{.Agda}，读作「`x`{.Agda} 属于类 `M`{.Agda}」。它的含义就是 `M`{.Agda} 为 `x`{.Agda} 指定的命题：
 
-<div class="single-line-code"><code>`x ∈ᶜ M  :=  ⟨ M x ⟩`{.Agda}</code></div>
+<div class="single-line-code"><code>`x ∈ᶜ M = ⟨ M x ⟩`{.Agda}</code></div>
 
-因此，证明 `x ∈ᶜ M`{.Agda}，就是构造命题 `⟨ M x ⟩`{.Agda} 的证明。上标 `ᶜ`{.Agda} 表明这里使用的是类的成员关系。它将这个宿主层面的谓词与后文在集合论模型中解释的集合成员关系区分开来：前者说明一个对象是否满足某项性质，后者则是对象理论语言中的关系。
+因此，证明 `x ∈ᶜ M`{.Agda}，就是构造命题 `⟨ M x ⟩`{.Agda} 的证明。上标 `ᶜ`{.Agda} 表明这里使用的是类的成员关系。它将这个宿主层面的谓词与后文在集合论[模型]{.term-ref #model}中解释的集合成员关系区分开来：前者说明一个对象是否满足某项性质，后者则是对象理论语言中的关系。
 <!--ja-->
 対象に依存する命題を使うと、与えられた対象のうち、その命題が成り立つものだけを選び出せる。集合論では、このように性質によって定められる対象の範囲をクラスと呼ぶ。
 
-ここでいう**クラス**は集合論における class であり、型理論における type ではない。本書では以後、前者を**クラス**、後者を**型**と呼び分ける。形式化の中で両者は密接に関係するが、同じ概念ではない。型はどの項がその要素になれるかを定め、クラスは、すでに与えられた対象の中から、ある性質を満たすものを選び出す。
+ここでいう**クラス**は集合論における class であり、型理論における type ではない。本書では以後、集合論の意味のものを**クラス**、型理論の意味のものを**型**と呼び分ける。形式化の中で両者は密接に関係するが、同じ概念ではない。型はどの項がその要素になれるかを定め、クラスは、すでに与えられた対象の中から、ある性質を満たすものを選び出す。
 
-クラスが考察する対象の範囲を、そのクラスの**[論域]{.term-intro #domain}**と呼ぶ。`A`{.Agda} と書くとき、論域は型 `A`{.Agda} であり、その要素が現在分類されるすべての対象である。`A`{.Agda} を論域と呼ぶことは、変数 `x : A`{.Agda} がこれらの対象を動くということだけを表し、`A`{.Agda} に所属関係や演算などの構造がすでに備わっていることを意味しない。後に集合論のモデルを構成するとき、`A`{.Agda} に集合論的な所属関係を加える。そのとき `A`{.Agda} はモデルの[台]{.term-intro #carrier}にもなり、その要素がモデル内の集合の役割を果たす。
+クラスが考察する対象の範囲を、そのクラスの**[論域]{.term-intro #domain}**と呼ぶ。`A`{.Agda} と書くとき、論域は型 `A`{.Agda} であり、その要素が現在分類されるすべての対象である。`A`{.Agda} を論域と呼ぶことは、変数 `x : A`{.Agda} がこれらの対象を動くということだけを表し、`A`{.Agda} に所属関係や演算などの構造がすでに備わっていることを意味しない。後に集合論の[モデル]{.term-ref #model}を構成するとき、`A`{.Agda} に集合論的な所属関係を加える。そのとき `A`{.Agda} は[モデル]{.term-ref #model}の[台]{.term-intro #carrier}にもなり、その要素が[モデル]{.term-ref #model}内の集合の役割を果たす。
 
 論域 `A`{.Agda} 上のクラスは関数で表される。
 
@@ -2193,13 +2181,13 @@ To prove `x ∈ᶜ M`{.Agda} is therefore to construct a proof of `⟨ M x ⟩`{
 
 各 `x : A`{.Agda} に対して、命題 `M x`{.Agda} は「`x`{.Agda} がクラス `M`{.Agda} の定める性質を持つ」ことを表す。したがって `M`{.Agda} は、`x`{.Agda} をどこかに集められた別の対象へ送るのではない。各 `x`{.Agda} に命題を割り当て、その命題を満たす対象が、まさにそのクラスに属する対象である。
 
-これにより、集合をまだ導入していない段階でクラスを論じられる理由も分かる。ここでのクラスはメタ理論で定義される述語であり、必要なのは論域と命題の宇宙だけである。対象理論で集合がすでに定義されていることを前提とせず、クラス自身が集合であるとも主張しない。後にこの論域へ集合論の構造を加えれば、このようなクラスを使って、モデル内である性質を満たす集合を記述できる。
+これにより、集合をまだ導入していない段階でクラスを論じられる理由も分かる。ここでのクラスはメタ理論で定義される述語であり、必要なのは論域と命題の宇宙だけである。対象理論で集合がすでに定義されていることを前提とせず、クラス自身が集合であるとも主張しない。後にこの論域へ集合論の[構造]{.term-ref #structure}を加えれば、このようなクラスを使って、[モデル]{.term-ref #model}内である性質を満たす集合を記述できる。
 
 クラスへの所属を `x ∈ᶜ M`{.Agda} と書き、「`x`{.Agda} はクラス `M`{.Agda} に属する」と読む。その意味は、`M`{.Agda} が `x`{.Agda} に割り当てる命題である。
 
-<div class="single-line-code"><code>`x ∈ᶜ M  :=  ⟨ M x ⟩`{.Agda}</code></div>
+<div class="single-line-code"><code>`x ∈ᶜ M = ⟨ M x ⟩`{.Agda}</code></div>
 
-したがって `x ∈ᶜ M`{.Agda} を証明することは、命題 `⟨ M x ⟩`{.Agda} の証明を構成することである。上付きの `ᶜ`{.Agda} は、ここでクラスへの所属を使っていることを示す。これはホストレベルの述語を、後に集合論のモデルで解釈する集合間の所属関係から区別する。前者は対象がある性質を満たすかを述べ、後者は[対象言語]{.term-ref #object-language}の関係である。
+したがって `x ∈ᶜ M`{.Agda} を証明することは、命題 `⟨ M x ⟩`{.Agda} の証明を構成することである。上付きの `ᶜ`{.Agda} は、ここでクラスへの所属を使っていることを示す。これはホストレベルの述語を、後に集合論の[モデル]{.term-ref #model}で解釈する集合間の所属関係から区別する。クラスへの所属は対象がある性質を満たすかを述べ、集合間の所属関係は[対象言語]{.term-ref #object-language}の関係である。
 <!--/-->
 
 ```agda
@@ -2208,11 +2196,11 @@ open import Cubical.Foundations.Powerset public
 ```
 
 <!--en-->
-A class also determines a host type of its members, `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda}. Its elements pair an object `x` with evidence that it satisfies `M`; this is not a set representing `M` inside the object theory. If `A` is an h-set, the Cubical lemma `isSetΣSndProp`{.Agda} shows that this Σ-type is also an h-set, since the underlying type of each `M x`{.Agda} is a proposition. We expose the lemma as `isSetClass`{.Agda}.
+A class also determines a host type of its members, `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda}. Its elements pair an object `x` with evidence that it satisfies `M`; this is not a set representing `M` inside the object theory. If `A` is an h-set, the Cubical lemma [isSetΣSndProp](Cubical.Foundations.HLevels.html#isSetΣSndProp){.Agda} shows that this Σ-type is also an h-set, since the underlying type of each `M x`{.Agda} is a proposition. We expose the lemma as `isSetClass`{.Agda}.
 <!--zh-->
-类还确定了由其元素组成的宿主类型 `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda}。其中的元素把对象 `x` 与它满足 `M` 的证据配成一对；这个类型不是对象理论中表示 `M` 的集合。若 `A` 是 h-集合，由于每个 `M x`{.Agda} 的底层类型都是命题，Cubical 的引理 `isSetΣSndProp`{.Agda} 保证这个 Σ 类型仍是 h-集合。本书将该引理公开为 `isSetClass`{.Agda}。
+类还确定了由其元素组成的宿主类型 `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda}。其中的元素把对象 `x` 与它满足 `M` 的证据配成一对；这个类型不是对象理论中表示 `M` 的集合。若 `A` 是 h-集合，由于每个 `M x`{.Agda} 的底层类型都是命题，Cubical 的引理 [isSetΣSndProp](Cubical.Foundations.HLevels.html#isSetΣSndProp){.Agda} 保证这个 Σ 类型仍是 h-集合。本书将该引理公开为 `isSetClass`{.Agda}。
 <!--ja-->
-クラスからは、その元のホスト側の型 `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda} も得られる。その元は対象 `x` と、それが `M` を満たす証拠の対であり、この型は対象理論の内部で `M` を表す集合ではない。`A` が h-集合なら、各 `M x`{.Agda} の基礎型は命題なので、Cubical の補題 `isSetΣSndProp`{.Agda} により、この Σ 型も h-集合となる。本書では、この補題を `isSetClass`{.Agda} と改名して公開する。
+クラスからは、その元のホスト側の型 `Σ[ x ∶ A ] (x ∈ᶜ M)`{.Agda} も得られる。その元は対象 `x` と、それが `M` を満たす証拠の対であり、この型は対象理論の内部で `M` を表す集合ではない。`A` が h-集合なら、各 `M x`{.Agda} の基礎型は命題なので、Cubical の補題 [isSetΣSndProp](Cubical.Foundations.HLevels.html#isSetΣSndProp){.Agda} により、この Σ 型も h-集合となる。本書では、この補題を `isSetClass`{.Agda} と改名して公開する。
 <!--/-->
 
 ```agda
@@ -2227,7 +2215,7 @@ The remaining basic data types illustrate several forms of induction. Booleans p
 <!--zh-->
 ## 更多归纳类型
 
-余下的基础数据类型展示了几种归纳构造：布尔类型提供两个不携带数据的标签，自然数支持递归，而带索引的族 `Fin`{.Agda} 与 `Vec`{.Agda} 则把数值界限记录在类型中。
+余下的基础数据类型展示了几种归纳构造：布尔类型提供两个不携带数据的标记，自然数支持递归，而带索引的族 `Fin`{.Agda} 与 `Vec`{.Agda} 则把数值界限记录在类型中。
 <!--ja-->
 ## その他の帰納型
 
@@ -2249,7 +2237,7 @@ Consequently, defining a function out of `Bool`{.Agda} amounts to giving one res
 
 $$\frac{}{\mathsf{true}:\operatorname{Bool}}\qquad\frac{}{\mathsf{false}:\operatorname{Bool}}$$
 
-因此，要定义一个以 `Bool`{.Agda} 为输入的函数，只需分别给出输入为 `true`{.Agda} 和 `false`{.Agda} 时的结果。当计算需要返回两个可区分的标签之一时，例如有限测试或掩码，布尔值便很有用。它们不应与上文引入的真命题和假命题混淆：`true`{.Agda} 与 `false`{.Agda} 是普通数据类型 `Bool`{.Agda} 的两个值，而不是命题的证明。
+因此，要定义一个以 `Bool`{.Agda} 为输入的函数，只需分别给出输入为 `true`{.Agda} 和 `false`{.Agda} 时的结果。当计算需要返回两个可区分的标记之一时，例如有限测试或掩码，布尔值便很有用。它们不应与上文引入的真命题和假命题混淆：`true`{.Agda} 与 `false`{.Agda} 是普通数据类型 `Bool`{.Agda} 的两个值，而不是命题的证明。
 <!--ja-->
 ### ブール型
 
@@ -2289,7 +2277,7 @@ $$\frac{}{\mathsf{zero}:\mathbb{N}}\qquad\frac{n:\mathbb{N}}{\mathsf{suc}\,n:\ma
 
 对于类型为 `ℕ`{.Agda} 的闭合值，Agda 还允许把 `zero`{.Agda .raw-notation}、`suc zero`{.Agda .raw-notation}、`suc (suc zero)`{.Agda .raw-notation} 分别写成数字字面量 `0`{.Agda}、`1`{.Agda}、`2`{.Agda}。含变量时，原始写法 `suc (suc (suc n))`{.Agda .raw-notation type="ℕ"} 在这里也可紧凑显示为 `suc (suc (suc n))`{.Agda type="ℕ"}；悬停仍能看到未改动的 Agda 代码。
 <!--ja-->
-自然数 `ℕ`{.Agda} は帰納型であり、Agda における元の構成子は `zero : ℕ`{.Agda .raw-notation} と `suc : ℕ → ℕ`{.Agda .raw-notation} である。前者は自然数を直接与え、後者は `n : ℕ`{.Agda} から `suc n : ℕ`{.Agda .raw-notation} を作る。構成規則は次のとおりである。
+自然数 `ℕ`{.Agda} は帰納型であり、Agda における元の構成子は `zero : ℕ`{.Agda .raw-notation} と `suc : ℕ → ℕ`{.Agda .raw-notation} である。一つ目の構成子は自然数を直接与え、二つ目の構成子は `n : ℕ`{.Agda} から `suc n : ℕ`{.Agda .raw-notation} を作る。構成規則は次のとおりである。
 
 $$\frac{}{\mathsf{zero}:\mathbb{N}}\qquad\frac{n:\mathbb{N}}{\mathsf{suc}\,n:\mathbb{N}}$$
 
@@ -2604,7 +2592,7 @@ Together these notions form the basic formal language adopted in this book.
 - 命题截断 `∥ A ∥₁`{.Agda} 保留 `A`{.Agda} 是否有元素，却忘去具体见证；`rec₁`{.Agda} 把它消去到命题，`map₁`{.Agda} 则把它映射到另一个截断；
 - 真与假、合取与析取、蕴涵与否定、全称量化与存在量化，构成命题宇宙上的逻辑运算；命题外延性把两个方向的蕴涵变成命题相等；
 - 类是取值于命题宇宙的谓词，`_∈ᶜ_`{.Agda} 表示类的成员关系；
-- `Bool`{.Agda} 是二元素数据类型，其构造子 `true`{.Agda} 与 `false`{.Agda} 提供两个可区分的计算标签；
+- `Bool`{.Agda} 是二元素数据类型，其构造子 `true`{.Agda} 与 `false`{.Agda} 提供两个可区分的计算标记；
 - `ℕ`{.Agda} 提供自然数及其加法，`Fin n`{.Agda} 提供小于 `n`{.Agda} 的索引，`Vec A n`{.Agda} 提供带长度索引、不会越界查找且映射后长度不变的序列；
 
 这些概念共同组成了本书所采用的基本形式语言。

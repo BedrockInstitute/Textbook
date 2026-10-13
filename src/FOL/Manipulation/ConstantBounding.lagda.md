@@ -27,7 +27,7 @@ A formula is bounded by a predicate when every constant occurrence satisfies tha
 
 This chapter is that certificate. `BoundedFo P φ` records, occurrence by occurrence, that every constant appearing in `φ` satisfies `P`. It is defined by the same case analysis as the formula it inspects, so it splits automatically under pattern matching, and no proof ever has to reason about a list of the constants of a formula. Being pure syntax, the chapter mentions neither hierarchies nor stages, and introduces no extra cost.
 
-The companion is monotonicity. A certificate for a narrower predicate is one for a wider predicate, which is how certificates written against different stages are brought to a common stage before being used together.
+The companion is monotonicity. A certificate for a narrower predicate is one for a wider predicate, which is how certificates written against different stages are brought to a common one before being used together.
 <!--zh-->
 
 当公式中每次出现的常元都满足一个谓词时，称该公式受此谓词约束。这些结构化证书可随谓词的蕴含而放宽，并使部分定义的常元映射恰好能对其定义域内的公式作常元改名。
@@ -41,7 +41,7 @@ The companion is monotonicity. A certificate for a narrower predicate is one for
 
 本章はその証明書そのものである。`BoundedFo P φ` は、`φ` に現れるすべての定数の出現ごとに `P` を満たすことを記録する。証明書は検査対象の論理式と同じ場合分けで定義されるため、パターン照合の下で自動的に分解され、いかなる証明も「論理式の定数のリスト」について推論する必要はない。純粋な構文だけを扱うので、本章は[階層]{.term-ref #hierarchy}も段階も言及せず、追加のコストも生じない。
 
-これに伴うのが単調性である。より狭い述語に対する証明書は、より広い述語に対する証明書でもある。異なる段階に対して書かれた証明書を、共通の段階へ移してから併せて使うのが、まさにこの仕組みである。
+これに伴うのが単調性である。より狭い述語に対する証明書は、より広い述語に対する証明書でもある。異なる段階に対して書かれた証明書を、共通のものへ移してから併せて使うのが、まさにこの仕組みである。
 <!--/-->
 
 <!--en-->
@@ -210,19 +210,19 @@ The quantifier cases finish the induction. Under `∃̇` or `∀̇` the body is 
 
 A partial map can relabel a bounded formula because its certificate supplies the domain proof at every constant occurrence. The resulting formula agrees after both source and target are mapped into a common type, and its Lévy witness is preserved.
 
-The interface is stated in the generality its user needs. Two domains, a common world they both map into, a predicate on the source, a partial map defined under it, and the equation saying the partial map agrees with the two projections. In the intended instance the source is the model's carrier, the target is a stage's member type, the world is the hierarchy, and the equation is the fact that a member of a stage, viewed as a set, is the set it was.
+The interface is stated in the generality its user needs. Two domains, a common world they both map into, a predicate on the source, a partial map defined under it, and the equation saying the partial map agrees with the two projections. In the intended instance the source is the [model]{.term-ref #model}'s carrier, the target is a stage's member type, the world is the hierarchy, and the equation is the fact that a member of a stage, viewed as a set, is the set it was.
 <!--zh-->
 ## 部分常元改名
 
 部分映射能为有界公式作常元改名，因为证书在每次常元出现处提供定义域证明。将源与目标都映入同一类型后，所得公式与原式相符，并且其 Lévy 见证得以保持。
 
-接口按使用者所需的一般性陈述：给定两个域、它们共同映入的一个世界、源上的一个谓词，以及在该谓词之下有定义的一个部分映射，另有一条等式说明该部分映射与两个投影相符。在预期的实例中，源是模型的载体，目标是某一[层]{.term-ref #stage}的元素类型，世界是[层级]{.term-ref #hierarchy}，而那条等式表达的是「[层]{.term-ref #stage}的元素作为集合来看，仍是它原本那个集合」这一事实。
+接口按使用者所需的一般性陈述：给定两个域、它们共同映入的一个世界、源上的一个谓词，以及在该谓词之下有定义的一个部分映射，另有一条等式说明该部分映射与两个投影相符。在预期的实例中，源是[模型]{.term-ref #model}的载体，目标是某一[层]{.term-ref #stage}的元素类型，世界是[层级]{.term-ref #hierarchy}，而那条等式表达的是「[层]{.term-ref #stage}的元素作为集合来看，仍是它原本那个集合」这一事实。
 <!--ja-->
 ## 部分的な定数の改名
 
 部分写像は、有界性の証明書から各定数の出現箇所で定義域の証明を受け取り、有界な論理式の定数を改名できる。始域と終域を共通の型へ写せば結果は元の論理式と一致し、Lévy の証人も保存される。
 
-このインターフェイスは、利用者が必要とする一般性で述べられている。二つの定義域、両者がともに写し込まれる共通の世界、始域上の述語、その述語の下で定義された部分写像、そして部分写像が二つの射影と一致することを言う等式である。意図された具体例では、始域はモデルの台、終域はある段階のメンバー型、世界は[階層]{.term-ref #hierarchy}であり、等式は「段階のメンバーを集合として見れば、それは元の集合そのものである」という事実である。
+このインターフェイスは、利用者が必要とする一般性で述べられている。二つの定義域、両者がともに写し込まれる共通の世界、始域上の述語、その述語の下で定義された部分写像、そして部分写像が二つの射影と一致することを言う等式である。意図された具体例では、始域は[モデル]{.term-ref #model}の台、終域はある段階のメンバー型、世界は[階層]{.term-ref #hierarchy}であり、等式は「段階のメンバーを集合として見れば、それは元の集合そのものである」という事実である。
 <!--/-->
 
 <!--en-->

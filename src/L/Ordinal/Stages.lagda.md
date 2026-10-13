@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter locates the ordinals within the stages of the constructible hierarchy: an ordinal in a stage belongs to the stage's index (`ord∈Lset→∈`{.Agda}), and every ordinal appears at its [successor stage]{.term-intro #successor-stage} (`ord∈Lset-suc`{.Agda}). It also gives a bounded formula `φ-ord`{.Agda} that recognizes ordinals, and shows that every ordinal lies in the constructible universe (`isL-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter locates the ordinals within the stages of the constructible hierarchy: an ordinal in a stage belongs to the stage's index (`ord∈Lset→∈`{.Agda}), and every ordinal appears at its [successor stage]{.term-intro #successor-stage} (`ord∈Lset-suc`{.Agda}). It also gives a bounded formula `φ-ord`{.Agda} that recognizes ordinals, and shows that every ordinal lies in the constructible universe (`isL-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章确定序数在可构造层级各[层]{.term-ref #stage}中的位置：出现在某一[层]{.term-ref #stage}中的序数属于该[层]{.term-ref #stage}的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的[后继层]{.term-intro #successor-stage}中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章确定序数在可构造层级各[层]{.term-ref #stage}中的位置：出现在某一[层]{.term-ref #stage}中的序数属于该[层]{.term-ref #stage}的索引 (`ord∈Lset→∈`{.Agda})，而每个序数都在它的[后继层]{.term-intro #successor-stage}中出现 (`ord∈Lset-suc`{.Agda})。本章还给出识别序数的有界公式 `φ-ord`{.Agda}，并证明每个序数都属于可构造宇宙 (`isL-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、順序数が構成可能階層の各段階のどこに現れるかを定める。段階に現れる順序数はその[段階の添字]{.term-ref #stage-index}に属し (`ord∈Lset→∈`{.Agda})、すべての順序数はその[後者の段階]{.term-intro #successor-stage}に現れる (`ord∈Lset-suc`{.Agda})。また順序数を認識する有界な論理式 `φ-ord`{.Agda} を与え、すべての順序数が構成可能宇宙に属すること (`isL-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、順序数が構成可能階層の各段階のどこに現れるかを定める。段階に現れる順序数はその[段階の添字]{.term-ref #stage-index}に属し (`ord∈Lset→∈`{.Agda})、すべての順序数はその[後者の段階]{.term-intro #successor-stage}に現れる (`ord∈Lset-suc`{.Agda})。また順序数を認識する有界な論理式 `φ-ord`{.Agda} を与え、すべての順序数が構成可能宇宙に属すること (`isL-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -34,16 +34,16 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-∧; δ-∀∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-induction; ∈-irrefl; isProp∈ᵗ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; extensionality; ∈-induction; ∈-irrefl; isProp∈ᵗ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; isTransV; mem-ord; suc-ord )
+open import V.Rank {ℓ} Ω♯r using ( rank; rank-upper; rank-ord; rank-fix )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( IsOrd; isTransV; Lset; Lset-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; Lset-mono; Lset-in; Lset-out
+  using ( Lset; Lset-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; Lset-mono; Lset-in; Lset-out
         ; isL; Lset→isL )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
-open import L.Rank {ℓ} Ω♯r using ( rank; rank-upper; rank-ord; rank-fix )
 ```
 
 <!--en-->
@@ -51,24 +51,24 @@ open import L.Rank {ℓ} Ω♯r using ( rank; rank-upper; rank-ord; rank-fix )
 
 The comparison `ord-tri`{.Agda} has three consequences that the rest of the chapter uses. Inclusion between ordinals gives membership in a successor. A successor is the next ordinal after its predecessor. And an ordinal that lies in the stage at its successor index lies in the stage at every ordinal above it.
 
-We work in the structure `𝒮ᵥ`{.Agda} of the hierarchy, and write `x ∈ᵗ y`{.Agda} for the membership type.
+We work in the structure `𝒮̃ᵥ`{.Agda} of the hierarchy, and write `x ∈ᵗ y`{.Agda} for the membership type.
 <!--zh-->
 ## 后继与序数的次序
 
 比较结果 `ord-tri`{.Agda} 有三个推论，本章其余部分都要用到。序数之间的包含给出属于后继。后继是其前驱之后的下一个序数。而在其后继索引处的[层]{.term-ref #stage}中的序数，也在比它更大的每个序数处的[层]{.term-ref #stage}中。
 
-我们在累积层级的结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。
+我们在累积层级的结构 `𝒮̃ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。
 <!--ja-->
 ## 後者と順序数の順序
 
 比較 `ord-tri`{.Agda} には、本章の残りで使う三つの帰結がある。順序数どうしの包含は、後者への所属を与える。後者は前者の次の順序数である。そして、後者の添字における段階に属する順序数は、それより大きな各順序数における段階にも属する。
 
-累積階層の構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。
+累積階層の構造 `𝒮̃ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -253,7 +253,7 @@ An ordinal that belongs to the stage `Lset α`{.Agda} is an element of `α`{.Agd
 <!--ja-->
 ## 段階の中の順序数はその添字より下にある
 
-段階 `Lset α`{.Agda} に属する順序数は `α`{.Agda} の要素である。理由はランクにある。段階の各要素のランクは `α`{.Agda} に属し、順序数のランクはそれ自身である。
+段階 `Lset α`{.Agda} に属する順序数は `α`{.Agda} の要素である。理由は階数にある。段階の各要素の階数は `α`{.Agda} に属し、順序数の階数はそれ自身である。
 
 **補題** (`rank-Lset`{.Agda}) `α`{.Agda} を順序数とする。段階 `Lset α`{.Agda} の各要素 `x`{.Agda} について `rank x ∈ᵗ α`{.Agda} である。
 <!--/-->
@@ -335,7 +335,7 @@ Fix such a `β`{.Agda}. We bound the rank of `x`{.Agda} by `β`{.Agda}: the rank
 <!--zh-->
 固定这样的 `β`{.Agda}。我们用 `β`{.Agda} 界住 `x`{.Agda} 的秩：`x`{.Agda} 的秩包含于 `β`{.Agda}，因而属于 `β`{.Agda} 的后继，因而属于 `β`{.Agda} 或等于 `β`{.Agda}，两种情形下它都属于 `α`{.Agda}。
 <!--ja-->
-そのような `β`{.Agda} を固定する。`x`{.Agda} のランクを `β`{.Agda} で抑える。`x`{.Agda} のランクは `β`{.Agda} に含まれ、したがって `β`{.Agda} の後者に属し、したがって `β`{.Agda} に属するか `β`{.Agda} に等しく、どちらの場合も `α`{.Agda} に属する。
+そのような `β`{.Agda} を固定する。`x`{.Agda} の階数を `β`{.Agda} で抑える。`x`{.Agda} の階数は `β`{.Agda} に含まれ、したがって `β`{.Agda} の後者に属し、したがって `β`{.Agda} に属するか `β`{.Agda} に等しく、どちらの場合も `α`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -345,11 +345,11 @@ Fix such a `β`{.Agda}. We bound the rank of `x`{.Agda} by `β`{.Agda}: the rank
 ```
 
 <!--en-->
-The ordinal `β`{.Agda} is an element of the ordinal `α`{.Agda}, so it is an ordinal by `mem-ord`{.Agda}. The set `x`{.Agda} is a definable subset of `Lset β`{.Agda}, and a definable subset is included in the set it is defined over, by `Def∋⊆A`{.Agda}; this gives `x⊆Lβ`{.Agda}.
+The ordinal `β`{.Agda} is an element of the ordinal `α`{.Agda}, so it is an ordinal by `mem-ord`{.Agda}. The set `x`{.Agda} is a definable subset of `Lset β`{.Agda}, and a definable subset is included in the set it is defined over, by `DefOf.Def∋⊆A`{.Agda}; this gives `x⊆Lβ`{.Agda}.
 <!--zh-->
-序数 `β`{.Agda} 是序数 `α`{.Agda} 的元素，所以由 `mem-ord`{.Agda} 它是序数。集合 `x`{.Agda} 是 `Lset β`{.Agda} 的可定义子集，而可定义子集包含于它所依附的集合，这是 `Def∋⊆A`{.Agda}；由此得到 `x⊆Lβ`{.Agda}。
+序数 `β`{.Agda} 是序数 `α`{.Agda} 的元素，所以由 `mem-ord`{.Agda} 它是序数。集合 `x`{.Agda} 是 `Lset β`{.Agda} 的可定义子集，而可定义子集包含于它所依附的集合，这是 `DefOf.Def∋⊆A`{.Agda}；由此得到 `x⊆Lβ`{.Agda}。
 <!--ja-->
-順序数 `β`{.Agda} は順序数 `α`{.Agda} の要素なので、`mem-ord`{.Agda} により順序数である。集合 `x`{.Agda} は `Lset β`{.Agda} の定義可能部分集合であり、定義可能部分集合はそれが定義された集合に含まれる (`Def∋⊆A`{.Agda})。これが `x⊆Lβ`{.Agda} を与える。
+順序数 `β`{.Agda} は順序数 `α`{.Agda} の要素なので、`mem-ord`{.Agda} により順序数である。集合 `x`{.Agda} は `Lset β`{.Agda} の定義可能部分集合であり、定義可能部分集合はそれが定義された集合に含まれる (`DefOf.Def∋⊆A`{.Agda})。これが `x⊆Lβ`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -364,7 +364,7 @@ By the induction hypothesis at `β`{.Agda}, the rank of each element of `x`{.Agd
 <!--zh-->
 由 `β`{.Agda} 处的归纳假设，`x`{.Agda} 的每个元素的秩都属于 `β`{.Agda} (`ry∈β`{.Agda})。于是 `rank-upper`{.Agda} 给出 `rank x`{.Agda} 包含于 `β`{.Agda} (`rankx⊆β`{.Agda})。
 <!--ja-->
-`β`{.Agda} での帰納仮定により、`x`{.Agda} の各要素のランクは `β`{.Agda} に属する (`ry∈β`{.Agda})。すると `rank-upper`{.Agda} が `rank x`{.Agda} の `β`{.Agda} への包含を与える (`rankx⊆β`{.Agda})。
+`β`{.Agda} での帰納仮定により、`x`{.Agda} の各要素の階数は `β`{.Agda} に属する (`ry∈β`{.Agda})。すると `rank-upper`{.Agda} が `rank x`{.Agda} の `β`{.Agda} への包含を与える (`rankx⊆β`{.Agda})。
 <!--/-->
 
 ```agda
@@ -379,7 +379,7 @@ The rank of `x`{.Agda} is an ordinal, by `rank-ord`{.Agda}, so `⊆→∈suc`{.A
 <!--zh-->
 由 `rank-ord`{.Agda}，`x`{.Agda} 的秩是序数，所以 `⊆→∈suc`{.Agda} 把它放进 `β`{.Agda} 的后继。属于后继是两种情形的层化存在量化。若 `rank x ∈ᵗ β`{.Agda}，则因 `β ∈ᵗ α`{.Agda}，由 `α`{.Agda} 的传递性得 `rank x ∈ᵗ α`{.Agda}。若 `rank x ≡ β`{.Agda}，则 `β ∈ᵗ α`{.Agda} 沿等式传输。因此两种情形下都有 `rank x ∈ᵗ α`{.Agda}。
 <!--ja-->
-`rank-ord`{.Agda} により `x`{.Agda} のランクは順序数なので、`⊆→∈suc`{.Agda} がそれを `β`{.Agda} の後者に入れる。後者への所属は二つの場合の層化存在量化である。`rank x ∈ᵗ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} と `α`{.Agda} の推移性から `rank x ∈ᵗ α`{.Agda} である。`rank x ≡ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} を等式に沿って輸送する。したがってどちらの場合も `rank x ∈ᵗ α`{.Agda} である。
+`rank-ord`{.Agda} により `x`{.Agda} の階数は順序数なので、`⊆→∈suc`{.Agda} がそれを `β`{.Agda} の後者に入れる。後者への所属は二つの場合の層化存在量化である。`rank x ∈ᵗ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} と `α`{.Agda} の推移性から `rank x ∈ᵗ α`{.Agda} である。`rank x ≡ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} を等式に沿って輸送する。したがってどちらの場合も `rank x ∈ᵗ α`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -395,7 +395,7 @@ The rank of `x`{.Agda} is an ordinal, by `rank-ord`{.Agda}, so `⊆→∈suc`{.A
 <!--zh-->
 **定理** (`ord∈Lset→∈`{.Agda}) 若序数 `x`{.Agda} 属于序数 `α`{.Agda} 的[层]{.term-ref #stage} `Lset α`{.Agda}，则 `x ∈ᵗ α`{.Agda}。由 `rank-Lset`{.Agda}，`x`{.Agda} 的秩属于 `α`{.Agda}；由 `rank-fix`{.Agda}，序数 `x`{.Agda} 的秩就是 `x`{.Agda}。
 <!--ja-->
-**定理** (`ord∈Lset→∈`{.Agda}) 順序数 `x`{.Agda} が順序数 `α`{.Agda} の段階 `Lset α`{.Agda} に属するなら、`x ∈ᵗ α`{.Agda} である。`rank-Lset`{.Agda} により `x`{.Agda} のランクは `α`{.Agda} に属し、`rank-fix`{.Agda} により順序数 `x`{.Agda} のランクは `x`{.Agda} である。
+**定理** (`ord∈Lset→∈`{.Agda}) 順序数 `x`{.Agda} が順序数 `α`{.Agda} の段階 `Lset α`{.Agda} に属するなら、`x ∈ᵗ α`{.Agda} である。`rank-Lset`{.Agda} により `x`{.Agda} の階数は `α`{.Agda} に属し、`rank-fix`{.Agda} により順序数 `x`{.Agda} の階数は `x`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -641,11 +641,11 @@ Let `y`{.Agda} belong to the defined subset. We show that `y`{.Agda} is an ordin
 ```
 
 <!--en-->
-A definable subset of `A`{.Agda} is included in `A`{.Agda}, by `defSet⊆A`{.Agda}, so `y ∈ᵗ A`{.Agda}. Its membership in the stage supplies an index `m`{.Agda}, by `∈-asFiber`{.Agda}.
+A definable subset of `A`{.Agda} is included in `A`{.Agda}, by `DefA.defSet⊆A`{.Agda}, so `y ∈ᵗ A`{.Agda}. Its membership in the stage supplies an index `m`{.Agda}, by `∈-asFiber`{.Agda}.
 <!--zh-->
-`A`{.Agda} 的可定义子集包含于 `A`{.Agda}，这是 `defSet⊆A`{.Agda}，所以 `y ∈ᵗ A`{.Agda}。由 `∈-asFiber`{.Agda}，它在[层]{.term-ref #stage}中的成员关系给出下标 `m`{.Agda}。
+`A`{.Agda} 的可定义子集包含于 `A`{.Agda}，这是 `DefA.defSet⊆A`{.Agda}，所以 `y ∈ᵗ A`{.Agda}。由 `∈-asFiber`{.Agda}，它在[层]{.term-ref #stage}中的成员关系给出下标 `m`{.Agda}。
 <!--ja-->
-`A`{.Agda} の定義可能部分集合は `A`{.Agda} に含まれ (`defSet⊆A`{.Agda})、したがって `y ∈ᵗ A`{.Agda} である。段階への所属は、`∈-asFiber`{.Agda} により、添字 `m`{.Agda} を与える。
+`A`{.Agda} の定義可能部分集合は `A`{.Agda} に含まれ (`DefA.defSet⊆A`{.Agda})、したがって `y ∈ᵗ A`{.Agda} である。段階への所属は、`∈-asFiber`{.Agda} により、添字 `m`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -656,11 +656,11 @@ A definable subset of `A`{.Agda} is included in `A`{.Agda}, by `defSet⊆A`{.Agd
 ```
 
 <!--en-->
-The same fibre gives a path `q`{.Agda} from the `m`{.Agda}-th element to `y`{.Agda}. Transport along `q`{.Agda} shows that the `m`{.Agda}-th element belongs to the defined subset. By absoluteness, `abs-defSet`{.Agda} with `φ-ord-Δ₀`{.Agda}, this means that it satisfies `φ`{.Agda} in the whole hierarchy. This is `sat`{.Agda}.
+The same fibre gives a path `q`{.Agda} from the `m`{.Agda}-th element to `y`{.Agda}. Transport along `q`{.Agda} shows that the `m`{.Agda}-th element belongs to the defined subset. By absoluteness, `RefA.abs-defSet`{.Agda} with `φ-ord-Δ₀`{.Agda}, this means that it satisfies `φ`{.Agda} in the whole hierarchy. This is `sat`{.Agda}.
 <!--zh-->
-同一个纤维还给出从第 `m`{.Agda} 个元素到 `y`{.Agda} 的路径 `q`{.Agda}。沿 `q`{.Agda} 传输表明第 `m`{.Agda} 个元素属于被定义的子集。由绝对性，即 `abs-defSet`{.Agda} 配合 `φ-ord-Δ₀`{.Agda}，这意味着它在整个累积层级中满足 `φ`{.Agda}。这就是 `sat`{.Agda}。
+同一个纤维还给出从第 `m`{.Agda} 个元素到 `y`{.Agda} 的路径 `q`{.Agda}。沿 `q`{.Agda} 传输表明第 `m`{.Agda} 个元素属于被定义的子集。由绝对性，即 `RefA.abs-defSet`{.Agda} 配合 `φ-ord-Δ₀`{.Agda}，这意味着它在整个累积层级中满足 `φ`{.Agda}。这就是 `sat`{.Agda}。
 <!--ja-->
-同じファイバーが、`m`{.Agda} 番目の要素から `y`{.Agda} へのパス `q`{.Agda} も与える。`q`{.Agda} に沿って輸送すると、`m`{.Agda} 番目の要素が定義された部分集合に属することが分かる。絶対性、すなわち `abs-defSet`{.Agda} と `φ-ord-Δ₀`{.Agda} により、これはそれが累積階層全体で `φ`{.Agda} を満たすことを意味する。これが `sat`{.Agda} である。
+同じファイバーが、`m`{.Agda} 番目の要素から `y`{.Agda} へのパス `q`{.Agda} も与える。`q`{.Agda} に沿って輸送すると、`m`{.Agda} 番目の要素が定義された部分集合に属することが分かる。絶対性、すなわち `RefA.abs-defSet`{.Agda} と `φ-ord-Δ₀`{.Agda} により、これはそれが累積階層全体で `φ`{.Agda} を満たすことを意味する。これが `sat`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -928,5 +928,5 @@ An ordinal in a stage lies below the stage's index (`ord∈Lset→∈`{.Agda}), 
 <!--ja-->
 ## まとめ
 
-段階の中の順序数はその[段階の添字]{.term-ref #stage-index}より下にあり (`ord∈Lset→∈`{.Agda})、これはランクから従う。すべての順序数はその後者の段階に現れる (`ord∈Lset-suc`{.Agda})。有界な論理式 `φ-ord`{.Agda} が、一つ前の段階の上でそれを定義するからである。したがってすべての順序数は構成可能宇宙に属し (`isL-ord`{.Agda})、段階 `Lset α`{.Agda} の中に見つかる順序数はすべて `α`{.Agda} の要素である。
+段階の中の順序数はその[段階の添字]{.term-ref #stage-index}より下にあり (`ord∈Lset→∈`{.Agda})、これは階数から従う。すべての順序数はその後者の段階に現れる (`ord∈Lset-suc`{.Agda})。有界な論理式 `φ-ord`{.Agda} が、一つ前の段階の上でそれを定義するからである。したがってすべての順序数は構成可能宇宙に属し (`isL-ord`{.Agda})、段階 `Lset α`{.Agda} の中に見つかる順序数はすべて `α`{.Agda} の要素である。
 <!--/-->

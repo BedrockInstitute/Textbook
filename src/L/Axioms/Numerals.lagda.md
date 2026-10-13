@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds the chain of natural numbers `numeralL`{.Agda} inside the constructible universe from the model's own empty set, pairs and unions. It proves that the underlying set of each constructible numeral is the numeral of the hierarchy (`numeralL-fst`{.Agda}), and that the members of the successor numeral are exactly the members of the previous one together with that numeral itself (`numeralL-suc`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter builds the chain of natural numbers `numeralL`{.Agda} inside the constructible universe from the model's own empty set, pairs and unions. It proves that the underlying set of each constructible numeral is the numeral of the hierarchy (`numeralL-fst`{.Agda}), and that the members of the successor numeral are exactly the members of the previous one together with that numeral itself (`numeralL-suc`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章在可构造宇宙内部，用该模型自身的空集、配对与并集构造自然数链 `numeralL`{.Agda}。本章证明每个可构造数码的[底层]{.gloss}集合就是累积层级中对应的数码 (`numeralL-fst`{.Agda})，并证明后继数码的成员恰是前一个数码的成员再加上该数码本身 (`numeralL-suc`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在可构造宇宙内部，用该模型自身的空集、配对与并集构造自然数链 `numeralL`{.Agda}。本章证明每个可构造数码的[底层]{.gloss}集合就是累积层级中对应的数码 (`numeralL-fst`{.Agda})，并证明后继数码的成员恰是前一个数码的成员再加上该数码本身 (`numeralL-suc`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は構成可能宇宙の内部で、このモデル自身の空集合、対、和集合から自然数の鎖 `numeralL`{.Agda} を構成する。各構成可能な数項の基礎となる集合が累積階層の対応する数項であること (`numeralL-fst`{.Agda}) と、後者の数項の成員がちょうど前の数項の成員とその数項自身であること (`numeralL-suc`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は構成可能宇宙の内部で、このモデル自身の空集合、対、和集合から自然数の鎖 `numeralL`{.Agda} を構成する。各構成可能な数項の基礎となる集合が累積階層の対応する数項であること (`numeralL-fst`{.Agda}) と、後者の数項の成員がちょうど前の数項の成員とその数項自身であること (`numeralL-suc`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -31,10 +31,10 @@ module L.Axioms.Numerals {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; rec♯; map♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; sep; 𝒮ᵥ; extensionality; Path♯ )
+open import V.Hierarchy {ℓ} using ( V♯; sep; 𝒮̃ᵥ; extensionality; Path♯ )
 open import V.Constructions {ℓ} Ω♯r
   using ( ∅-empty; ⁅_,_⁆; pair→; pair←; ⋃_; ⋃→; ⋃←; sucV; ∈sucV→; ∈sucV←; ∈sucV-inl; self∈sucV; #_ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ )
 open import L.Axioms.Basic {ℓ} Ω♯r
   using ( hasPairL; hasUnionL; module PairOf; module UnionOf; isL-directed; ∅ʟ )
 ```
@@ -42,24 +42,24 @@ open import L.Axioms.Basic {ℓ} Ω♯r
 <!--en-->
 ## Underlying sets of constructible sets
 
-An element of the carrier of `𝒮ʟ`{.Agda} is a set of the hierarchy together with a certificate that it is constructible, so every constructible set has an underlying set in `V♯`{.Agda}, read off by `.fst`{.Agda}. The model of `L` provides its own empty set, pairs and unions only through specifications. For pairs, `hasPairL`{.Agda} says that the constructible sets with exactly the two required members form a contractible type, and the description operator `℩`{.Agda} selects its centre. Nothing in this selection says which set of the hierarchy underlies the centre. We open the vocabulary needed to state the answer: the structure of `L`, the membership of the hierarchy, the connectives of null propositions, and the types `SetOf`{.Agda} and `℩`{.Agda} of the model.
+An element of the carrier of `𝒮̃ʟ`{.Agda} is a set of the hierarchy together with a certificate that it is constructible, so every constructible set has an underlying set in `V♯`{.Agda}, read off by `.fst`{.Agda}. The model of `L` provides its own empty set, pairs and unions only through specifications. For pairs, `hasPairL`{.Agda} says that the constructible sets with exactly the two required members form a contractible type, and the description operator `℩`{.Agda} selects its centre. Nothing in this selection says which set of the hierarchy underlies the centre. We open the vocabulary needed to state the answer: the structure of `L`, the membership of the hierarchy, the connectives of null propositions, the types `SetOf`{.Agda} and `℩`{.Agda} of the model, and the named equations `NumeralZero`{.Agda} and `NumeralSuc`{.Agda} of a numeral chain, which the two lemmas on `numeralL`{.Agda} below prove.
 <!--zh-->
 ## 可构造集合的[底层]{.gloss}集合
 
-`𝒮ʟ`{.Agda} 的载体元素是[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证书，所以每个可构造集合在 `V♯`{.Agda} 中都有[底层]{.gloss}集合，由 `.fst`{.Agda} 读出。`L` 的模型只通过规格提供它自己的空集、配对与并集。以配对为例，`hasPairL`{.Agda} 说：恰以两个给定集合为成员的可构造集合构成一个可缩类型，而描述算子 `℩`{.Agda} 选出它的中心。这一选择并没有说明中心对应[层级]{.term-ref #hierarchy}中的哪个集合。我们打开陈述答案所需的词汇：`L` 的结构、[层级]{.term-ref #hierarchy}的成员关系、零化命题的联结词，以及模型的类型 `SetOf`{.Agda} 与 `℩`{.Agda}。
+`𝒮̃ʟ`{.Agda} 的载体元素是[层级]{.term-ref #hierarchy}中的一个集合，连同它可构造的证书，所以每个可构造集合在 `V♯`{.Agda} 中都有[底层]{.gloss}集合，由 `.fst`{.Agda} 读出。`L` 的模型只通过规格提供它自己的空集、配对与并集。以配对为例，`hasPairL`{.Agda} 说：恰以两个给定集合为成员的可构造集合构成一个可缩类型，而描述算子 `℩`{.Agda} 选出它的中心。这一选择并没有说明中心对应[层级]{.term-ref #hierarchy}中的哪个集合。我们打开陈述答案所需的词汇：`L` 的结构、[层级]{.term-ref #hierarchy}的成员关系、零化命题的联结词，模型的类型 `SetOf`{.Agda} 与 `℩`{.Agda}，以及数码链的具名方程 `NumeralZero`{.Agda} 与 `NumeralSuc`{.Agda}，下面关于 `numeralL`{.Agda} 的两条引理证明它们。
 <!--ja-->
 ## 構成可能集合の基礎となる集合
 
-`𝒮ʟ`{.Agda} の台の要素は、階層の集合とそれが構成可能である証明書の対であり、したがってすべての構成可能集合は `V♯`{.Agda} に基礎となる集合をもつ。それは `.fst`{.Agda} で読み取られる。`L` のモデルは、自身の空集合、対、和集合を仕様を通してのみ与える。対については、`hasPairL`{.Agda} が、与えられた二つの集合をちょうど成員とする構成可能集合が可縮な型をなすことを述べ、記述演算子 `℩`{.Agda} がその中心を選ぶ。この選択は、中心の基礎となる集合が階層のどの集合であるかを何も語らない。答えを述べるのに必要な語彙、すなわち `L` の構造、階層の所属関係、零化命題の結合子、モデルの型 `SetOf`{.Agda} と `℩`{.Agda} を開く。
+`𝒮̃ʟ`{.Agda} の台の要素は、階層の集合とそれが構成可能である証明書の対であり、したがってすべての構成可能集合は `V♯`{.Agda} に基礎となる集合をもつ。それは `.fst`{.Agda} で読み取られる。`L` のモデルは、自身の空集合、対、和集合を仕様を通してのみ与える。対については、`hasPairL`{.Agda} が、与えられた二つの集合をちょうど成員とする構成可能集合が可縮な型をなすことを述べ、記述演算子 `℩`{.Agda} がその中心を選ぶ。この選択は、中心の基礎となる集合が階層のどの集合であるかを何も語らない。答えを述べるのに必要な語彙、すなわち `L` の構造、階層の所属関係、零化命題の結合子、モデルの型 `SetOf`{.Agda} と `℩`{.Agda}、数項の列についての名前つきの等式 `NumeralZero`{.Agda} と `NumeralSuc`{.Agda} を開く。後の `numeralL`{.Agda} についての二つの補題がこれらを証明する。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ ) renaming ( _∈ˢ_ to _∈_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ ) renaming ( _∈ˢ_ to _∈_ )
 open Connectives {ℓ}
 
-module ModelL = FOL.ZFModel 𝒮ʟ
-open ModelL using ( SetOf; ℩ )
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
+open ModelL using ( SetOf; ℩; NumeralZero; NumeralSuc )
 ```
 
 <!--en-->
@@ -77,7 +77,7 @@ The von Neumann successor of a set `x`{.Agda} is `x ∪ {x}`. The hierarchy has 
 <!--ja-->
 ## 階層における後者
 
-集合 `x`{.Agda} のフォン・ノイマンの後者は `x ∪ {x}` である。階層ではそれは `sucV x`{.Agda} である。`L` のモデルには対と和集合しかないので、後者は `x`{.Agda} と `⁅ x , x ⁆`{.Agda} の二つの対の和集合として作られ、後者は `x`{.Agda} の一元集合である。モデルを登場させる前に、この和集合が後者であることを階層の中で確かめる。
+集合 `x`{.Agda} のフォン・ノイマンの後者は `x ∪ {x}` である。階層ではそれは `sucV x`{.Agda} である。`L` のモデルには対と和集合しかないので、後者は `x`{.Agda} と `⁅ x , x ⁆`{.Agda} の二つの対の和集合として作られ、`⁅ x , x ⁆`{.Agda} は `x`{.Agda} の一元集合である。モデルを登場させる前に、この和集合が後者であることを階層の中で確かめる。
 
 **補題** (`unionPair≡suc`{.Agda}) 任意の `x : V♯`{.Agda} に対して、`⁅ x , ⁅ x , x ⁆ ⁆`{.Agda} の和集合は `sucV x`{.Agda} に等しい。外延性により、二つの包含 `to`{.Agda} と `from`{.Agda} を示せばよい。
 <!--/-->
@@ -116,20 +116,42 @@ The function `step`{.Agda} takes a witness `y`{.Agda} with its membership proofs
 ```
 
 <!--en-->
-By `pair→`{.Agda}, the witness `y`{.Agda} is either `x`{.Agda} or the pair `⁅ x , x ⁆`{.Agda}. If `y`{.Agda} equals `x`{.Agda}, then `z`{.Agda} belongs to `x`{.Agda}, and `∈sucV-inl`{.Agda} places it in the successor. If `y`{.Agda} is `⁅ x , x ⁆`{.Agda}, then `pair→`{.Agda} applies again: either component of the pair is `x`{.Agda}, so `z`{.Agda} equals `x`{.Agda} in both cases, and `self∈sucV`{.Agda} says that `x`{.Agda} belongs to its own successor.
+By `pair→`{.Agda}, the witness `y`{.Agda} is either `x`{.Agda} or the pair `⁅ x , x ⁆`{.Agda}. If `y`{.Agda} equals `x`{.Agda}, then `z`{.Agda} belongs to `x`{.Agda}, and `∈sucV-inl`{.Agda} places it in the successor.
 <!--zh-->
-由 `pair→`{.Agda}，见证 `y`{.Agda} 要么是 `x`{.Agda}，要么是配对 `⁅ x , x ⁆`{.Agda}。若 `y`{.Agda} 等于 `x`{.Agda}，则 `z`{.Agda} 属于 `x`{.Agda}，由 `∈sucV-inl`{.Agda} 它属于后继。若 `y`{.Agda} 是 `⁅ x , x ⁆`{.Agda}，则再次使用 `pair→`{.Agda}：配对的两个分量都是 `x`{.Agda}，所以两种情形下 `z`{.Agda} 都等于 `x`{.Agda}，而 `self∈sucV`{.Agda} 说明 `x`{.Agda} 属于它自己的后继。
+由 `pair→`{.Agda}，见证 `y`{.Agda} 要么是 `x`{.Agda}，要么是配对 `⁅ x , x ⁆`{.Agda}。若 `y`{.Agda} 等于 `x`{.Agda}，则 `z`{.Agda} 属于 `x`{.Agda}，由 `∈sucV-inl`{.Agda} 它属于后继。
 <!--ja-->
-`pair→`{.Agda} により、証人 `y`{.Agda} は `x`{.Agda} か対 `⁅ x , x ⁆`{.Agda} のいずれかである。`y`{.Agda} が `x`{.Agda} に等しければ、`z`{.Agda} は `x`{.Agda} に属し、`∈sucV-inl`{.Agda} により後者に属する。`y`{.Agda} が `⁅ x , x ⁆`{.Agda} であれば、`pair→`{.Agda} をもう一度使う。対の二つの成分はどちらも `x`{.Agda} なので、どちらの場合も `z`{.Agda} は `x`{.Agda} に等しく、`self∈sucV`{.Agda} が `x`{.Agda} は自分自身の後者に属することを述べる。
+`pair→`{.Agda} により、証人 `y`{.Agda} は `x`{.Agda} か対 `⁅ x , x ⁆`{.Agda} のいずれかである。`y`{.Agda} が `x`{.Agda} に等しければ、`z`{.Agda} は `x`{.Agda} に属し、`∈sucV-inl`{.Agda} により後者に属する。
 <!--/-->
 
 ```agda
       step (y , y∈ , z∈y) = rec♯ ((z ∈ sucV x) .fst) ((z ∈ sucV x) .snd)
         (⊎-rec (λ y≡x → ∈sucV-inl (subst (z ∈ᵗ_) y≡x z∈y))
+```
+
+<!--en-->
+If `y`{.Agda} is `⁅ x , x ⁆`{.Agda}, then `pair→`{.Agda} applies again: either component of the pair is `x`{.Agda}, so `z`{.Agda} equals `x`{.Agda} in both cases, and `self∈sucV`{.Agda} says that `x`{.Agda} belongs to its own successor.
+<!--zh-->
+若 `y`{.Agda} 是 `⁅ x , x ⁆`{.Agda}，则再次使用 `pair→`{.Agda}：配对的两个分量都是 `x`{.Agda}，所以两种情形下 `z`{.Agda} 都等于 `x`{.Agda}，而 `self∈sucV`{.Agda} 说明 `x`{.Agda} 属于它自己的后继。
+<!--ja-->
+`y`{.Agda} が `⁅ x , x ⁆`{.Agda} であれば、`pair→`{.Agda} をもう一度使う。対の二つの成分はどちらも `x`{.Agda} なので、どちらの場合も `z`{.Agda} は `x`{.Agda} に等しく、`self∈sucV`{.Agda} が `x`{.Agda} は自分自身の後者に属することを述べる。
+<!--/-->
+
+```agda
                (λ y≡xx → rec♯ ((z ∈ sucV x) .fst) ((z ∈ sucV x) .snd)
                   (⊎-rec (λ z≡x → subst (_∈ᵗ sucV x) (sym z≡x) (self∈sucV x))
                          (λ z≡x → subst (_∈ᵗ sucV x) (sym z≡x) (self∈sucV x)))
                   (pair→ (subst (z ∈ᵗ_) y≡xx z∈y))))
+```
+
+<!--en-->
+The outer case split is `pair→`{.Agda} applied to the membership of `y`{.Agda}.
+<!--zh-->
+外层的分情形就是对 `y`{.Agda} 的成员关系应用 `pair→`{.Agda}。
+<!--ja-->
+外側の場合分けは、`y`{.Agda} の所属に `pair→`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
         (pair→ y∈)
 ```
 
@@ -138,7 +160,7 @@ For `from`{.Agda}, let `z`{.Agda} be a member of `sucV x`{.Agda}. By `∈sucV→
 <!--zh-->
 对 `from`{.Agda}，设 `z`{.Agda} 属于 `sucV x`{.Agda}。由 `∈sucV→`{.Agda}，`z`{.Agda} 要么属于 `x`{.Agda}，要么等于 `x`{.Agda}。第一种情形取见证 `x`{.Agda}，它由第一个分量属于外层配对。第二种情形取见证 `⁅ x , x ⁆`{.Agda}，它由第二个分量属于外层配对，并由第一个分量包含 `z`{.Agda}。两种情形下 `⋃←`{.Agda} 都给出属于并集。
 <!--ja-->
-`from`{.Agda} については、`z`{.Agda} を `sucV x`{.Agda} の成員とする。`∈sucV→`{.Agda} により、`z`{.Agda} は `x`{.Agda} に属するか `x`{.Agda} に等しい。前者の場合は証人 `x`{.Agda} をとる。これは第一成分により外側の対に属する。後者の場合は証人 `⁅ x , x ⁆`{.Agda} をとる。これは第二成分により外側の対に属し、第一成分により `z`{.Agda} を含む。どちらの場合も `⋃←`{.Agda} が和集合への所属を与える。
+`from`{.Agda} については、`z`{.Agda} を `sucV x`{.Agda} の成員とする。`∈sucV→`{.Agda} により、`z`{.Agda} は `x`{.Agda} に属するか `x`{.Agda} に等しい。第一の場合は証人 `x`{.Agda} をとる。これは第一成分により外側の対に属する。第二の場合は証人 `⁅ x , x ⁆`{.Agda} をとる。これは第二成分により外側の対に属し、第一成分により `z`{.Agda} を含む。どちらの場合も `⋃←`{.Agda} が和集合への所属を与える。
 <!--/-->
 
 ```agda
@@ -226,19 +248,41 @@ We compare each operation with its counterpart in the hierarchy through the unde
 ```
 
 <!--en-->
-**Proof** Apply `rec♯`{.Agda} with the nullness of the path type, `λ P d f → sep P d _ _ f`{.Agda}, to the stage data from `isL-directed`{.Agda}. Given a stage `t`{.Agda}, `PairOf.mkPair`{.Agda} builds from its components a realizer of the specification. The contraction `hasPairL a b .snd`{.Agda} sends this realizer to a path from the centre to it. Applying the function that takes the underlying set of the first component of an element of `SetOf`{.Agda} turns that path into the required equation, because the underlying set of the explicit realizer is exactly the pair in the hierarchy.
+**Proof** Apply `rec♯`{.Agda} with the nullness of the path type, `λ P d f → sep P d _ _ f`{.Agda}, to the stage data from `isL-directed`{.Agda}.
 <!--zh-->
-**证明** 对来自 `isL-directed`{.Agda} 的[层]{.term-ref #stage}数据应用 `rec♯`{.Agda}，其零化性取路径类型的零化性 `λ P d f → sep P d _ _ f`{.Agda}。给定[层]{.term-ref #stage} `t`{.Agda}，`PairOf.mkPair`{.Agda} 由它的各分量构造规格的一个实现者。收缩 `hasPairL a b .snd`{.Agda} 把这个实现者送到一条从中心到它的路径。再应用「取 `SetOf`{.Agda} 的元素的第一分量的[底层]{.gloss}集合」这一函数，路径就变成所需的等式，因为这个显式实现者的[底层]{.gloss}集合恰是[层级]{.term-ref #hierarchy}中的那个配对。
+**证明** 对来自 `isL-directed`{.Agda} 的[层]{.term-ref #stage}数据应用 `rec♯`{.Agda}，其零化性取路径类型的零化性 `λ P d f → sep P d _ _ f`{.Agda}。
 <!--ja-->
-**証明** `isL-directed`{.Agda} が与える段階のデータに、パス型の零化性 `λ P d f → sep P d _ _ f`{.Agda} とともに `rec♯`{.Agda} を適用する。段階 `t`{.Agda} が与えられると、`PairOf.mkPair`{.Agda} がその成分から仕様の実現者を作る。収縮 `hasPairL a b .snd`{.Agda} はこの実現者を、中心からそれへのパスに送る。`SetOf`{.Agda} の要素の第一成分の基礎となる集合を取る関数をこのパスに適用すると、求める等式が得られる。明示的な実現者の基礎となる集合は、階層の対そのものだからである。
+**証明** `isL-directed`{.Agda} が与える段階のデータに、パス型の零化性 `λ P d f → sep P d _ _ f`{.Agda} とともに `rec♯`{.Agda} を適用する。
 <!--/-->
 
 ```agda
   pairʟ-fst a b = rec♯ (Path♯ ((pairʟ a b) .fst) ⁅ a .fst , b .fst ⁆)
     (λ P d f → sep P d _ _ f)
+```
+
+<!--en-->
+Given a stage `t`{.Agda}, `PairOf.mkPair`{.Agda} builds from its components a realizer of the specification. The contraction `hasPairL a b .snd`{.Agda} sends this realizer to a path from the centre to it. Applying the function that takes the underlying set of the first component of an element of `SetOf`{.Agda} turns that path into the required equation, because the underlying set of the explicit realizer is exactly the pair in the hierarchy.
+<!--zh-->
+给定[层]{.term-ref #stage} `t`{.Agda}，`PairOf.mkPair`{.Agda} 由它的各分量构造规格的一个实现者。收缩 `hasPairL a b .snd`{.Agda} 把这个实现者送到一条从中心到它的路径。再应用「取 `SetOf`{.Agda} 的元素的第一分量的[底层]{.gloss}集合」这一函数，路径就变成所需的等式，因为这个显式实现者的[底层]{.gloss}集合恰是[层级]{.term-ref #hierarchy}中的那个配对。
+<!--ja-->
+段階 `t`{.Agda} が与えられると、`PairOf.mkPair`{.Agda} がその成分から仕様の実現者を作る。収縮 `hasPairL a b .snd`{.Agda} はこの実現者を、中心からそれへのパスに送る。`SetOf`{.Agda} の要素の第一成分の基礎となる集合を取る関数をこのパスに適用すると、求める等式が得られる。明示的な実現者の基礎となる集合は、階層の対そのものだからである。
+<!--/-->
+
+```agda
     (λ t → cong (λ (e : SetOf (PairOf.Q a b)) → (e .fst) .fst)
              (hasPairL a b .snd (PairOf.mkPair a b (t .fst) (t .snd .fst)
                                    (t .snd .snd .fst) (t .snd .snd .snd))))
+```
+
+<!--en-->
+The stage data come from `isL-directed`{.Agda}, applied to `a`{.Agda} and `b`{.Agda} with their constructibility.
+<!--zh-->
+[层]{.term-ref #stage}数据来自对 `a`{.Agda}、`b`{.Agda} 及其可构造性应用 `isL-directed`{.Agda}。
+<!--ja-->
+段階のデータは、`a`{.Agda} と `b`{.Agda} とその構成可能性に `isL-directed`{.Agda} を適用して得られる。
+<!--/-->
+
+```agda
     (isL-directed (a .fst) (b .fst) (a .snd) (b .snd))
 ```
 
@@ -352,25 +396,25 @@ The numerals of `L` are defined by recursion, starting at the empty set `∅ʟ`{
 <!--en-->
 ## Membership in a numeral
 
-The projection equation gives the members of each numeral in terms of the hierarchy. The zeroth numeral has none. The members of the successor are those of the previous numeral and that numeral itself, combined by the disjunction `∨̃`{.Agda} of null propositions, with equality `≈ˢ`{.Agda} of the structure `𝒮ʟ`{.Agda} for the second alternative. These two statements are what the axiom of infinity needs.
+The projection equation gives the members of each numeral in terms of the hierarchy. The zeroth numeral has none. The members of the successor are those of the previous numeral and that numeral itself, combined by the disjunction `∨̃`{.Agda} of null propositions, with equality `≈ˢ`{.Agda} of the structure `𝒮̃ʟ`{.Agda} for the second alternative. These two statements are what the axiom of infinity needs.
 
 **Lemma** (`numeralL-zero`{.Agda}) No constructible set belongs to `numeralL zero`{.Agda}. A membership would give, through `numeralL-fst`{.Agda}, a member of the empty set of the hierarchy, which `∅-empty`{.Agda} refutes.
 <!--zh-->
 ## 数码中的成员关系
 
-投影等式把每个数码的成员用[层级]{.term-ref #hierarchy}来刻画。零号数码没有成员。后继的成员，是前一个数码的成员加上该数码本身，二者由零化命题的析取 `∨̃`{.Agda} 合并，第二个选项用结构 `𝒮ʟ`{.Agda} 的等词 `≈ˢ`{.Agda}。无穷公理需要的就是这两个陈述。
+投影等式把每个数码的成员用[层级]{.term-ref #hierarchy}来刻画。零号数码没有成员。后继的成员，是前一个数码的成员加上该数码本身，二者由零化命题的析取 `∨̃`{.Agda} 合并，第二个选项用结构 `𝒮̃ʟ`{.Agda} 的等词 `≈ˢ`{.Agda}。无穷公理需要的就是这两个陈述。
 
 **引理** (`numeralL-zero`{.Agda}) 没有可构造集合属于 `numeralL zero`{.Agda}。一个成员关系会经 `numeralL-fst`{.Agda} 给出[层级]{.term-ref #hierarchy}空集的一个成员，而 `∅-empty`{.Agda} 反驳了它。
 <!--ja-->
 ## 数項の成員
 
-射影の等式により、各数項の成員が階層によって記述される。零番目の数項には成員がない。後者の成員は、前の数項の成員とその数項自身であり、両者は零化命題の論理和 `∨̃`{.Agda} で結ばれ、第二の選択肢には構造 `𝒮ʟ`{.Agda} の等号 `≈ˢ`{.Agda} を用いる。無限公理が必要とするのは、この二つの主張である。
+射影の等式により、各数項の成員が階層によって記述される。零番目の数項には成員がない。後者の成員は、前の数項の成員とその数項自身であり、両者は零化命題の論理和 `∨̃`{.Agda} で結ばれ、第二の選択肢には構造 `𝒮̃ʟ`{.Agda} の等号 `≈ˢ`{.Agda} を用いる。無限公理が必要とするのは、この二つの主張である。
 
 **補題** (`numeralL-zero`{.Agda}) どの構成可能集合も `numeralL zero`{.Agda} に属さない。所属があれば `numeralL-fst`{.Agda} を通して階層の空集合の成員が得られるが、`∅-empty`{.Agda} がそれを反駁する。
 <!--/-->
 
 ```agda
-numeralL-zero : (z : S) → ⟨ z ∈ˢ numeralL zero ⟩♯ → ⊥₀
+numeralL-zero : NumeralZero numeralL
 numeralL-zero z h = ∅-empty (z .fst) (subst (z .fst ∈ᵗ_) (numeralL-fst zero) h)
 ```
 
@@ -383,9 +427,7 @@ numeralL-zero z h = ∅-empty (z .fst) (subst (z .fst ∈ᵗ_) (numeralL-fst zer
 <!--/-->
 
 ```agda
-numeralL-suc : (n : ℕ) (z : S)
-             → (⟨ z ∈ˢ numeralL (suc n) ⟩♯ → ⟨ (z ∈ˢ numeralL n) ∨̃ (z ≈ˢ numeralL n) ⟩♯)
-             × (⟨ (z ∈ˢ numeralL n) ∨̃ (z ≈ˢ numeralL n) ⟩♯ → ⟨ z ∈ˢ numeralL (suc n) ⟩♯)
+numeralL-suc : NumeralSuc numeralL
 ```
 
 <!--en-->

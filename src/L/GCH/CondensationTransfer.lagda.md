@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves condensation (`condenses`{.Agda}): inside a superadequate stage, the Mostowski collapse of an elementary Skolem hull is itself a constructible stage. The proof transfers the bounded description of the stage relation, and the other structure it needs, across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves condensation (`condenses`{.Agda}): inside a superadequate stage, the Mostowski collapse of an elementary Skolem hull is itself a constructible stage. The proof transfers the bounded description of the stage relation, and the other structure it needs, across the collapse. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明凝聚 (`condenses`{.Agda})：在超充分层内，初等 Skolem 壳的 Mostowski 塌缩本身就是一个可构造[层]{.term-ref #stage}。证明把[层]{.term-ref #stage}关系的有界描述以及所需的其他结构沿塌缩搬运过去。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明凝聚 (`condenses`{.Agda})：在超充分层内，初等 Skolem 壳的 Mostowski 塌缩本身就是一个可构造[层]{.term-ref #stage}。证明把[层]{.term-ref #stage}关系的有界描述以及所需的其他结构沿塌缩搬运过去。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は凝縮を証明する (`condenses`{.Agda})。強化された十分な段階の内部で、初等的な Skolem 包の Mostowski 崩壊は、それ自身が構成可能段階である。証明では、段階関係の有界な記述と必要な他の構造を崩壊を通して移す。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は凝縮を証明する (`condenses`{.Agda})。強化された十分な段階の内部で、初等的な Skolem 包の Mostowski 崩壊は、それ自身が構成可能段階である。証明では、段階関係の有界な記述と必要な他の構造を崩壊を通して移す。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.CondensationTransfer {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.CondensationTransfer {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -33,43 +34,43 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; embed )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; sucV )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord )
 open import L.Constructible {ℓ} Ω♯r using
-  ( IsOrd; isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
+  ( isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc; ord∈Lset→∈ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using
   ( module HullStage; Δ₀-isOrdAt; module Amb
   ; module Frame; _⊨ₚ_; embed-map; isOrd-at-p )
-open import L.GCH.HierarchyDescription {ℓ} nr Ω♯r using ( stageFo; Δ₀-stageFo; stage-sound; stage-complete )
-open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Superadequate; Adequate; Lset∈suc )
+open import L.GCH.HierarchyDescription {ℓ} ds Ω♯r using ( stageFo; Δ₀-stageFo; stage-sound; stage-complete )
+open import L.GCH.AdequateStages {ℓ} ds Ω♯r using ( Superadequate; Adequate; Lset∈suc )
 ```
 
 <!--en-->
 ## From the collapse to the stages
 
-Condensation says that collapsing an elementary substructure of a stage produces a stage. The chapter on Skolem hulls builds, for a set `X`{.Agda} inside a stage `Lset lam`{.Agda}, an elementary Skolem hull `M`{.Agda}, collapses it by the Mostowski collapse `π`{.Agda} onto a transitive set `πX`{.Agda}, and proves that `πX`{.Agda} is a stage `Lset β`{.Agda} as soon as two hypotheses hold. The first, `stageIn`{.Agda}, says that the stage of every ordinal in `πX`{.Agda} is itself in `πX`{.Agda}. The second, `cover`{.Agda}, says that the collapse sends each element of the hull into a stage whose index is an ordinal of `πX`{.Agda}. This chapter proves both. Elementarity alone is not enough. It transports formulas between the hull and the stage, but `Lset`{.Agda} is an operation and not a formula, so elementarity cannot say that the collapse commutes with it. The bounded description `stageFo`{.Agda} of the preceding chapter closes the gap: bounded formulas are absolute for the transitive sets involved and are carried by the collapse isomorphism, while soundness reads the stage back out of the formula.
+Condensation says that collapsing an elementary substructure of a stage produces a stage. The chapter on Skolem hulls builds, for a set `X`{.Agda} inside a stage `Lset lam`{.Agda}, an elementary Skolem hull `M`{.Agda}, collapses it by the Mostowski collapse `π`{.Agda} onto a transitive set [πX](V.Collapse.html#Collapse.πX){.Agda}, and proves that [πX](V.Collapse.html#Collapse.πX){.Agda} is a stage `Lset β`{.Agda} as soon as two hypotheses hold. The first, `stageIn`{.Agda}, says that the stage of every ordinal in [πX](V.Collapse.html#Collapse.πX){.Agda} is itself in [πX](V.Collapse.html#Collapse.πX){.Agda}. The second, `cover`{.Agda}, says that the collapse sends each element of the hull into a stage whose index is an ordinal of [πX](V.Collapse.html#Collapse.πX){.Agda}. This chapter proves both. Elementarity alone is not enough. It transports formulas between the hull and the stage, but `Lset`{.Agda} is an operation and not a formula, so elementarity cannot say that the collapse commutes with it. The bounded description `stageFo`{.Agda} of the preceding chapter closes the gap: bounded formulas are absolute for the transitive sets involved and are carried by the collapse isomorphism, while soundness reads the stage back out of the formula.
 
 In this chapter `S`{.Agda} is the carrier of the structure of the cumulative hierarchy, so its elements are sets of `V♯`{.Agda} without a certificate of constructibility. Constructibility enters as a separate hypothesis wherever the soundness theorem asks for it. The connective `_∧̃_`{.Agda} is the conjunction of null propositions.
 <!--zh-->
 ## 从塌缩到各层
 
-凝聚说，塌缩某个[层]{.term-ref #stage}的初等子结构，得到的仍是一个[层]{.term-ref #stage}。Skolem 壳那一章对 `Lset lam`{.Agda} 中的集合 `X`{.Agda} 构造了初等的 Skolem 壳 `M`{.Agda}，用 Mostowski 塌缩 `π`{.Agda} 把它塌缩到传递集 `πX`{.Agda} 上，并证明只要两个假设成立，`πX`{.Agda} 就是某个[层]{.term-ref #stage} `Lset β`{.Agda}。第一个假设 `stageIn`{.Agda} 说，`πX`{.Agda} 中每个序数的[层]{.term-ref #stage}本身也在 `πX`{.Agda} 中。第二个假设 `cover`{.Agda} 说，塌缩把壳的每个元素送进某个[层]{.term-ref #stage}，其索引是 `πX`{.Agda} 的序数。本章证明这两个假设。只有初等性是不够的。它在壳与[层]{.term-ref #stage}之间搬运的是公式，而 `Lset`{.Agda} 是运算，不是公式，所以初等性无法说塌缩与它可交换。上一章的有界描述 `stageFo`{.Agda} 填补了这一缺口：有界公式对相关的传递集是绝对的，并且被塌缩同构所搬运，而可靠性则从公式中把[层]{.term-ref #stage}读回来。
+凝聚说，塌缩某个[层]{.term-ref #stage}的初等子结构，得到的仍是一个[层]{.term-ref #stage}。Skolem 壳那一章对 `Lset lam`{.Agda} 中的集合 `X`{.Agda} 构造了初等的 Skolem 壳 `M`{.Agda}，用 Mostowski 塌缩 `π`{.Agda} 把它塌缩到传递集 [πX](V.Collapse.html#Collapse.πX){.Agda} 上，并证明只要两个假设成立，[πX](V.Collapse.html#Collapse.πX){.Agda} 就是某个[层]{.term-ref #stage} `Lset β`{.Agda}。第一个假设 `stageIn`{.Agda} 说，[πX](V.Collapse.html#Collapse.πX){.Agda} 中每个序数的[层]{.term-ref #stage}本身也在 [πX](V.Collapse.html#Collapse.πX){.Agda} 中。第二个假设 `cover`{.Agda} 说，塌缩把壳的每个元素送进某个[层]{.term-ref #stage}，其索引是 [πX](V.Collapse.html#Collapse.πX){.Agda} 的序数。本章证明这两个假设。只有初等性是不够的。它在壳与[层]{.term-ref #stage}之间搬运的是公式，而 `Lset`{.Agda} 是运算，不是公式，所以初等性无法说塌缩与它可交换。上一章的有界描述 `stageFo`{.Agda} 填补了这一缺口：有界公式对相关的传递集是绝对的，并且被塌缩同构所搬运，而可靠性则从公式中把[层]{.term-ref #stage}读回来。
 
 本章中的 `S`{.Agda} 是累积层级的结构的载体，所以它的元素是 `V♯`{.Agda} 中不带可构造性证书的集合。每当可靠性定理要求可构造性时，它都作为单独的假设出现。联结词 `_∧̃_`{.Agda} 是零化命题的合取。
 <!--ja-->
 ## 崩壊から段階へ
 
-凝縮とは、段階の初等部分構造を崩壊させると段階が得られる、という主張である。Skolem 包の章は、段階 `Lset lam`{.Agda} の中の集合 `X`{.Agda} に対して初等的な Skolem 包 `M`{.Agda} を作り、Mostowski 崩壊 `π`{.Agda} によって推移的集合 `πX`{.Agda} へ崩壊させ、二つの仮定が成り立てば `πX`{.Agda} が段階 `Lset β`{.Agda} であることを証明した。第一の仮定 `stageIn`{.Agda} は、`πX`{.Agda} の各順序数の段階がそれ自身 `πX`{.Agda} に属することを述べる。第二の仮定 `cover`{.Agda} は、崩壊が包の各要素を、添字が `πX`{.Agda} の順序数であるような段階へ送ることを述べる。本章はこの二つを証明する。初等性だけでは足りない。初等性が包と段階の間で移すのは論理式であり、`Lset`{.Agda} は論理式ではなく演算なので、崩壊がそれと可換であることは初等性からは言えない。前の章の有界な記述 `stageFo`{.Agda} がこの隙間を埋める。有界論理式は関係する推移的集合に対して絶対的であり、崩壊の同型で運ばれ、健全性が論理式から段階を読み戻す。
+凝縮とは、段階の初等部分構造を崩壊させると段階が得られる、という主張である。Skolem 包の章は、段階 `Lset lam`{.Agda} の中の集合 `X`{.Agda} に対して初等的な Skolem 包 `M`{.Agda} を作り、Mostowski 崩壊 `π`{.Agda} によって推移的集合 [πX](V.Collapse.html#Collapse.πX){.Agda} へ崩壊させ、二つの仮定が成り立てば [πX](V.Collapse.html#Collapse.πX){.Agda} が段階 `Lset β`{.Agda} であることを証明した。第一の仮定 `stageIn`{.Agda} は、[πX](V.Collapse.html#Collapse.πX){.Agda} の各順序数の段階がそれ自身 [πX](V.Collapse.html#Collapse.πX){.Agda} に属することを述べる。第二の仮定 `cover`{.Agda} は、崩壊が包の各要素を、添字が [πX](V.Collapse.html#Collapse.πX){.Agda} の順序数であるような段階へ送ることを述べる。本章はこの二つを証明する。初等性だけでは足りない。初等性が包と段階の間で移すのは論理式であり、`Lset`{.Agda} は論理式ではなく演算なので、崩壊がそれと可換であることは初等性からは言えない。前の章の有界な記述 `stageFo`{.Agda} がこの隙間を埋める。有界論理式は関係する推移的集合に対して絶対的であり、崩壊の同型で運ばれ、健全性が論理式から段階を読み戻す。
 
 本章での `S`{.Agda} は累積階層の構造の台であり、その要素は構成可能性の証明書を伴わない `V♯`{.Agda} の集合である。構成可能性は、健全性の定理がそれを求めるところで、別の仮定として現れる。結合子 `_∧̃_`{.Agda} は零化命題の連言である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
@@ -785,11 +786,11 @@ Soundness now applies to the collapsed triple. It says that the first collapsed 
 ```
 
 <!--en-->
-The theorem asks that the three collapsed sets be constructible. Each is the collapse of an element of the hull (`πX-intro`{.Agda}), and `pixL`{.Agda} says that all such sets are constructible. The last argument is the pushed description.
+The theorem asks that the three collapsed sets be constructible. Each is the collapse of an element of the hull (`HS.C.πX-intro`{.Agda}), and `pixL`{.Agda} says that all such sets are constructible. The last argument is the pushed description.
 <!--zh-->
-该定理要求这三个塌缩后的集合都是可构造的。每一个都是壳的某个元素的塌缩 (`πX-intro`{.Agda})，而 `pixL`{.Agda} 说所有这样的集合都是可构造的。最后一个参数是推过去的描述。
+该定理要求这三个塌缩后的集合都是可构造的。每一个都是壳的某个元素的塌缩 (`HS.C.πX-intro`{.Agda})，而 `pixL`{.Agda} 说所有这样的集合都是可构造的。最后一个参数是推过去的描述。
 <!--ja-->
-この定理は、崩壊した三つの集合が構成可能であることを求める。それぞれは包の要素の崩壊であり (`πX-intro`{.Agda})、`pixL`{.Agda} はそのような集合がすべて構成可能であることを述べる。最後の引数は、押し出された記述である。
+この定理は、崩壊した三つの集合が構成可能であることを求める。それぞれは包の要素の崩壊であり (`HS.C.πX-intro`{.Agda})、`pixL`{.Agda} はそのような集合がすべて構成可能であることを述べる。最後の引数は、押し出された記述である。
 <!--/-->
 
 ```agda
@@ -812,11 +813,11 @@ The theorem asks that the three collapsed sets be constructible. Each is the col
 ```
 
 <!--en-->
-**Proof** That `δ`{.Agda} belongs to the collapse of the hull says that it is the image `π d`{.Agda} of a member `d`{.Agda} of the hull, merely (`πX-member`{.Agda}). The goal is a membership proposition, so `recΩ`{.Agda} unpacks this into `go`{.Agda}.
+**Proof** That `δ`{.Agda} belongs to the collapse of the hull says that it is the image `π d`{.Agda} of a member `d`{.Agda} of the hull, merely (`HS.C.πX-member`{.Agda}). The goal is a membership proposition, so `recΩ`{.Agda} unpacks this into `go`{.Agda}.
 <!--zh-->
-**证明** `δ`{.Agda} 属于壳的塌缩，意味着它仅仅是壳的某个成员 `d`{.Agda} 的像 `π d`{.Agda} (`πX-member`{.Agda})。目标是成员关系命题，所以 `recΩ`{.Agda} 把这一点拆开交给 `go`{.Agda}。
+**证明** `δ`{.Agda} 属于壳的塌缩，意味着它仅仅是壳的某个成员 `d`{.Agda} 的像 `π d`{.Agda} (`HS.C.πX-member`{.Agda})。目标是成员关系命题，所以 `recΩ`{.Agda} 把这一点拆开交给 `go`{.Agda}。
 <!--ja-->
-**証明** `δ`{.Agda} が包の崩壊に属することは、それが包の要素 `d`{.Agda} の像 `π d`{.Agda} であることを、単に意味する (`πX-member`{.Agda})。ゴールは帰属の命題なので、`recΩ`{.Agda} がこれを分解して `go`{.Agda} に渡す。
+**証明** `δ`{.Agda} が包の崩壊に属することは、それが包の要素 `d`{.Agda} の像 `π d`{.Agda} であることを、単に意味する (`HS.C.πX-member`{.Agda})。ゴールは帰属の命題なので、`recΩ`{.Agda} がこれを分解して `go`{.Agda} に渡す。
 <!--/-->
 
 ```agda
@@ -827,11 +828,11 @@ The theorem asks that the three collapsed sets be constructible. Each is the col
 ```
 
 <!--en-->
-Given `d`{.Agda}, its membership in the hull and the equation `e`{.Agda} between `π d`{.Agda} and `δ`{.Agda}, the lemma `commute`{.Agda} says that the collapse of `Lset d`{.Agda} is `Lset (π d)`{.Agda}, and hence `Lset δ`{.Agda} along `e`{.Agda}. The set `Lset d`{.Agda} is in the hull, so its collapse is in the collapse of the hull (`πX-intro`{.Agda}). Transporting along the resulting equation gives the goal.
+Given `d`{.Agda}, its membership in the hull and the equation `e`{.Agda} between `π d`{.Agda} and `δ`{.Agda}, the lemma `commute`{.Agda} says that the collapse of `Lset d`{.Agda} is `Lset (π d)`{.Agda}, and hence `Lset δ`{.Agda} along `e`{.Agda}. The set `Lset d`{.Agda} is in the hull, so its collapse is in the collapse of the hull (`HS.C.πX-intro`{.Agda}). Transporting along the resulting equation gives the goal.
 <!--zh-->
-给定 `d`{.Agda}、它属于壳的证明，以及 `π d`{.Agda} 与 `δ`{.Agda} 之间的等式 `e`{.Agda}，引理 `commute`{.Agda} 说 `Lset d`{.Agda} 的塌缩是 `Lset (π d)`{.Agda}，沿 `e`{.Agda} 也就是 `Lset δ`{.Agda}。集合 `Lset d`{.Agda} 在壳中，所以它的塌缩在壳的塌缩中 (`πX-intro`{.Agda})。沿所得的等式传输即得目标。
+给定 `d`{.Agda}、它属于壳的证明，以及 `π d`{.Agda} 与 `δ`{.Agda} 之间的等式 `e`{.Agda}，引理 `commute`{.Agda} 说 `Lset d`{.Agda} 的塌缩是 `Lset (π d)`{.Agda}，沿 `e`{.Agda} 也就是 `Lset δ`{.Agda}。集合 `Lset d`{.Agda} 在壳中，所以它的塌缩在壳的塌缩中 (`HS.C.πX-intro`{.Agda})。沿所得的等式传输即得目标。
 <!--ja-->
-`d`{.Agda}、それが包に属すること、`π d`{.Agda} と `δ`{.Agda} の間の等式 `e`{.Agda} が与えられると、補題 `commute`{.Agda} により `Lset d`{.Agda} の崩壊は `Lset (π d)`{.Agda} であり、`e`{.Agda} に沿って `Lset δ`{.Agda} でもある。集合 `Lset d`{.Agda} は包に属するので、その崩壊は包の崩壊に属する (`πX-intro`{.Agda})。得られた等式に沿って輸送すればゴールが得られる。
+`d`{.Agda}、それが包に属すること、`π d`{.Agda} と `δ`{.Agda} の間の等式 `e`{.Agda} が与えられると、補題 `commute`{.Agda} により `Lset d`{.Agda} の崩壊は `Lset (π d)`{.Agda} であり、`e`{.Agda} に沿って `Lset δ`{.Agda} でもある。集合 `Lset d`{.Agda} は包に属するので、その崩壊は包の崩壊に属する (`HS.C.πX-intro`{.Agda})。得られた等式に沿って輸送すればゴールが得られる。
 <!--/-->
 
 ```agda
@@ -1026,11 +1027,11 @@ The innermost step has the shape of `finishA`{.Agda}. Its hypothesis is a stage 
 ```
 
 <!--en-->
-Its conclusion is the ordinal we are after. Write `p′`{.Agda} for the ordinal given by `a`{.Agda}. The collapse `π p′`{.Agda} is an ordinal (`ord-push`{.Agda}) in the collapse of the hull (`πX-intro`{.Agda}), and `π y`{.Agda} lies in the stage `Lset (π p′)`{.Agda}, as `πy∈`{.Agda} will show.
+Its conclusion is the ordinal we are after. Write `p′`{.Agda} for the ordinal given by `a`{.Agda}. The collapse `π p′`{.Agda} is an ordinal (`ord-push`{.Agda}) in the collapse of the hull (`HS.C.πX-intro`{.Agda}), and `π y`{.Agda} lies in the stage `Lset (π p′)`{.Agda}, as `πy∈`{.Agda} will show.
 <!--zh-->
-它的结论就是我们要找的序数。把 `a`{.Agda} 给出的序数记作 `p′`{.Agda}。塌缩 `π p′`{.Agda} 是序数 (`ord-push`{.Agda})，且在壳的塌缩中 (`πX-intro`{.Agda})，而 `π y`{.Agda} 属于[层]{.term-ref #stage} `Lset (π p′)`{.Agda}，这由 `πy∈`{.Agda} 给出。
+它的结论就是我们要找的序数。把 `a`{.Agda} 给出的序数记作 `p′`{.Agda}。塌缩 `π p′`{.Agda} 是序数 (`ord-push`{.Agda})，且在壳的塌缩中 (`HS.C.πX-intro`{.Agda})，而 `π y`{.Agda} 属于[层]{.term-ref #stage} `Lset (π p′)`{.Agda}，这由 `πy∈`{.Agda} 给出。
 <!--ja-->
-その結論が、求める順序数である。`a`{.Agda} が与える順序数を `p′`{.Agda} と書く。崩壊 `π p′`{.Agda} は順序数であり (`ord-push`{.Agda})、包の崩壊に属し (`πX-intro`{.Agda})、`π y`{.Agda} は段階 `Lset (π p′)`{.Agda} に属する。これは `πy∈`{.Agda} が示す。
+その結論が、求める順序数である。`a`{.Agda} が与える順序数を `p′`{.Agda} と書く。崩壊 `π p′`{.Agda} は順序数であり (`ord-push`{.Agda})、包の崩壊に属し (`HS.C.πX-intro`{.Agda})、`π y`{.Agda} は段階 `Lset (π p′)`{.Agda} に属する。これは `πy∈`{.Agda} が示す。
 <!--/-->
 
 ```agda
@@ -1160,11 +1161,11 @@ With both hypotheses proved, the final module of the hull chapter applies. The m
 ```
 
 <!--en-->
-**Theorem** (`condenses`{.Agda}) The collapse of the hull is a stage: there is an ordinal `β`{.Agda} such that `πX`{.Agda} equals `Lset β`{.Agda}.
+**Theorem** (`condenses`{.Agda}) The collapse of the hull is a stage: there is an ordinal `β`{.Agda} such that `HS.C.πX`{.Agda} equals `Lset β`{.Agda}.
 <!--zh-->
-**定理** (`condenses`{.Agda}) 壳的塌缩是一个[层]{.term-ref #stage}：存在序数 `β`{.Agda}，使 `πX`{.Agda} 等于 `Lset β`{.Agda}。
+**定理** (`condenses`{.Agda}) 壳的塌缩是一个[层]{.term-ref #stage}：存在序数 `β`{.Agda}，使 `HS.C.πX`{.Agda} 等于 `Lset β`{.Agda}。
 <!--ja-->
-**定理** (`condenses`{.Agda}) 包の崩壊は段階である。順序数 `β`{.Agda} で、`πX`{.Agda} が `Lset β`{.Agda} に等しいものが存在する。
+**定理** (`condenses`{.Agda}) 包の崩壊は段階である。順序数 `β`{.Agda} で、`HS.C.πX`{.Agda} が `Lset β`{.Agda} に等しいものが存在する。
 <!--/-->
 
 ```agda

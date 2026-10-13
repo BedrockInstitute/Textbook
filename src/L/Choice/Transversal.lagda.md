@@ -12,35 +12,41 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves the axiom of choice for the constructible universe in the transversal form that its model requires: for a set whose members are nonempty and pairwise disjoint, there is a set meeting each member in exactly one element (`transversal`{.Agda}). The set is obtained by separating, inside a bounding stage, the least element of each member under the canonical well-ordering. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves the axiom of choice for the constructible universe in the transversal form that its model requires: for a set whose members are nonempty and pairwise disjoint, there is a set meeting each member in exactly one element (`transversal`{.Agda}). The set is obtained by separating, inside a bounding stage, the least element of each member under the canonical well-ordering. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章以横截集的形式证明可构造宇宙的选择公理，这正是其模型所要求的形式：对于元素均非空且两两不交的集合，存在一个与每个元素恰交于一点的集合 (`transversal`{.Agda})。该集合由分离得到：在上界[层]{.term-ref #stage}内，取每个元素按典范良序的最小元素。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章以横截集的形式证明可构造宇宙的选择公理，这正是其模型所要求的形式：对于元素均非空且两两不交的集合，存在一个与每个元素恰交于一点的集合 (`transversal`{.Agda})。该集合由分离得到：在上界[层]{.term-ref #stage}内，取每个元素按典范良序的最小元素。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能宇宙の選択公理を、そのモデルが要求する横断集合の形で証明する。各要素が空でなく互いに素である集合に対し、各要素とちょうど一点で交わる集合が存在する (`transversal`{.Agda})。この集合は、上界となる段階の中で、各要素の正準整列順序に関する最小要素を分出して得られる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙の選択公理を、そのモデルが要求する横断集合の形で証明する。各要素が空でなく互いに素である集合に対し、各要素とちょうど一点で交わる集合が存在する (`transversal`{.Agda})。この集合は、上界となる段階の中で、各要素の正準整列順序に関する最小要素を分出して得られる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.Transversal {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Choice.Transversal {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; isSheafΣnull )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+  using ( Ω♯⁺; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; absurd♯; isSheafΣnull )
+open import FOL.Hyperdoctrine using ( TruthValues )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_ )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-small )
+import V.Description
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ; isSheafV♯; ∈-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫≃ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; IsOrd; Lset; Lset→isL; _⊨_ )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset; Lset→isL; _⊨̃_; 𝒮̄ʟ )
+open import L.Stage {ℓ} Ω♯r using ( stable∃L )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( bound-below₂ )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( Mem; relOf )
-open import L.Choice.InternalWellOrder {ℓ} nr Ω♯r using ( module Bound )
+open import L.Choice.InternalWellOrder {ℓ} ds Ω♯r using ( module Bound )
 open import L.Coding.Model {ℓ} Ω♯r using ( appC; appC-adequate )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropLeastOf; extractLeast )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
@@ -49,33 +55,36 @@ open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 <!--en-->
 ## The setting
 
-We work in the structure `𝒮ʟ`{.Agda} of the constructible universe. Opening it brings into scope the carrier `S`{.Agda} of constructible sets and their membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}.
+We work in the structure `𝒮̃ʟ`{.Agda} of the constructible universe. Opening it brings into scope the carrier `S`{.Agda} of constructible sets and their membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. Membership between plain sets of `V♯`{.Agda} is the type `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## 设定
 
-我们在可构造宇宙的结构 `𝒮ʟ`{.Agda} 中工作。打开它，可构造集合的载体 `S`{.Agda} 及其成员关系 `_∈ˢ_`{.Agda} 便进入作用域，后者的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。
+我们在可构造宇宙的结构 `𝒮̃ʟ`{.Agda} 中工作。打开它，可构造集合的载体 `S`{.Agda} 及其成员关系 `_∈ˢ_`{.Agda} 便进入作用域，后者的真值是零化命题。`V♯`{.Agda} 的普通集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 設定
 
-構成可能宇宙の構造 `𝒮ʟ`{.Agda} の中で考える。これを開くと、構成可能集合の台 `S`{.Agda} とその帰属 `_∈ˢ_`{.Agda} が使えるようになる。後者の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。
+構成可能宇宙の構造 `𝒮̃ʟ`{.Agda} の中で考える。これを開くと、構成可能集合の台 `S`{.Agda} とその帰属 `_∈ˢ_`{.Agda} が使えるようになる。この帰属の真理値は零化命題である。`V♯`{.Agda} の普通の集合の間の帰属は型 `_∈ᵗ_`{.Agda} である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The module `ModelL`{.Agda} collects the vocabulary of a set-theoretic structure over `𝒮ʟ`{.Agda}, among it the record `isZFModel`{.Agda} of the axioms of ZF. The construction below uses separation and intersection from such a model. Satisfaction of a formula in an environment of constructible sets is again written `γ ⊨ φ`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
+The theorem of this chapter is read in the model, and the model reads the constructible universe in the stable reading. The module `ModelL`{.Agda} collects the vocabulary of that reading over `𝒮̄ʟ`{.Agda}, among it the record `isZFModel`{.Agda} of the axioms of ZF; `LS`{.Agda} is the stable structure itself and `TV`{.Agda} its truth values. The construction below works in the strong form of the constructible universe and takes from the model only its intersection. Satisfaction of a formula in an environment of constructible sets is again written `γ ⊨̃ φ`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. The lemma `stable∈`{.Agda} of the stable reading of the hierarchy says that membership is stable.
 <!--zh-->
-模块 `ModelL`{.Agda} 汇集 `𝒮ʟ`{.Agda} 之上集合论结构的词汇，其中有 ZF 公理的 record `isZFModel`{.Agda}。下面的构造使用这样一个模型的分离与交。公式在可构造集合的环境中的满足关系仍写作 `γ ⊨ φ`{.Agda}，它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
+本章的定理在模型中解读，而模型在稳定读法中解释可构造宇宙。模块 `ModelL`{.Agda} 汇集 `𝒮̄ʟ`{.Agda} 之上这种读法的词汇，其中有 ZF 公理的 record `isZFModel`{.Agda}；`LS`{.Agda} 是稳定结构本身，`TV`{.Agda} 是它的真值。下面的构造在可构造宇宙的强形式中进行，只从模型中取用交。公式在可构造集合的环境中的满足关系仍写作 `γ ⊨̃ φ`{.Agda}，它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。累积层级稳定读法中的引理 `stable∈`{.Agda} 说成员关系是稳定的。
 <!--ja-->
-モジュール `ModelL`{.Agda} は `𝒮ʟ`{.Agda} の上の集合論的構造の語彙を集めたもので、ZF の公理の record `isZFModel`{.Agda} を含む。以下の構成は、そのようなモデルの分出と共通部分を使う。論理式の構成可能集合の環境における充足関係はやはり `γ ⊨ φ`{.Agda} と書く。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
+本章の定理はモデルの中で読まれ、モデルは構成可能宇宙を安定な読み方で読む。モジュール `ModelL`{.Agda} は `𝒮̄ʟ`{.Agda} の上のこの読み方の語彙を集めたもので、ZF の公理の record `isZFModel`{.Agda} を含む。`LS`{.Agda} は安定な構造そのもの、`TV`{.Agda} はその真理値である。以下の構成は構成可能宇宙の強い形の中で行い、モデルからは共通部分だけを使う。論理式の構成可能集合の環境における充足関係はやはり `γ ⊨̃ φ`{.Agda} と書く。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。累積階層の安定な読み方の補題 `stable∈`{.Agda} は、帰属が安定であることを述べる。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮̄ʟ stableTruth
 open ModelL using ( isZFModel )
+private module LS = ZFStructure 𝒮̄ʟ
+private module TV = TruthValues (stableTruth S)
+open V.Description using ( stable∈; ∈→; ∈←; ≈← )
 ```
 
 <!--en-->
@@ -121,15 +130,15 @@ The last conjunct says that nothing in `x`{.Agda} precedes `z`{.Agda}. A second 
 <!--en-->
 ## The transversal of a family
 
-Fix a model `zf`{.Agda} of ZF in the constructible universe and a set `a`{.Agda} whose members are nonempty and pairwise disjoint. Both hypotheses use the sheaf existential, as the choice axiom does: `inh`{.Agda} says that every member of `a`{.Agda} merely has an element, and `disj`{.Agda} says that two members of `a`{.Agda} that merely share an element are equal. The construction has three parts. A single stage bounds all the elements of members of `a`{.Agda}. In it, the canonical well-ordering gives the least element of each member. Separation then collects these least elements into one set, which meets every member exactly once.
+Fix a model `zf`{.Agda} of ZF in the constructible universe and a set `a`{.Agda} whose members are nonempty and pairwise disjoint. Both hypotheses use the sheaf existential; the theorem at the end of the chapter obtains them from the double negations of the axiom: `inh`{.Agda} says that every member of `a`{.Agda} merely has an element, and `disj`{.Agda} says that two members of `a`{.Agda} that merely share an element are equal. The construction has three parts. A single stage bounds all the elements of members of `a`{.Agda}. In it, the canonical well-ordering gives the least element of each member. Separation then collects these least elements into one set, which meets every member exactly once.
 <!--zh-->
 ## 一族集合的横截集
 
-固定可构造宇宙中的一个 ZF 模型 `zf`{.Agda} 和一个集合 `a`{.Agda}，其元素非空且两两不交。这两个假设和选择公理一样用层化存在量化陈述：`inh`{.Agda} 说 `a`{.Agda} 的每个元素仅仅有一个元素，`disj`{.Agda} 说 `a`{.Agda} 中仅仅共享一个元素的两个元素相等。构造分三部分。一个[层]{.term-ref #stage}界住 `a`{.Agda} 的元素的所有元素；在其中，典范良序给出每个元素的最小元；然后分离把这些最小元收集成一个集合，它与每个元素恰交于一点。
+固定可构造宇宙中的一个 ZF 模型 `zf`{.Agda} 和一个集合 `a`{.Agda}，其元素非空且两两不交。这两个假设都用层化存在量化陈述，本章末尾的定理从公理中的双重否定得到它们：`inh`{.Agda} 说 `a`{.Agda} 的每个元素仅仅有一个元素，`disj`{.Agda} 说 `a`{.Agda} 中仅仅共享一个元素的两个元素相等。构造分三部分。一个[层]{.term-ref #stage}界住 `a`{.Agda} 的元素的所有元素；在其中，典范良序给出每个元素的最小元；然后分离把这些最小元收集成一个集合，它与每个元素恰交于一点。
 <!--ja-->
 ## 族の横断集合
 
-構成可能宇宙の ZF のモデル `zf`{.Agda} と、成員が空でなく互いに素な集合 `a`{.Agda} を固定する。選択公理と同じく、どちらの仮定も層化存在量化で述べられる。`inh`{.Agda} は `a`{.Agda} の各成員が単に要素をもつことを、`disj`{.Agda} は `a`{.Agda} の二つの成員が単に共通の要素をもつなら等しいことを述べる。構成は三つの部分からなる。一つの段階が、`a`{.Agda} の成員の要素すべてを上から抑える。その中で正準整列順序が各成員の最小元を与える。そして分出がこれらの最小元を一つの集合に集め、それはどの成員ともちょうど一点で交わる。
+構成可能宇宙の ZF のモデル `zf`{.Agda} と、成員が空でなく互いに素な集合 `a`{.Agda} を固定する。どちらの仮定も層化存在量化で述べられ、章の最後の定理が公理の二重否定からそれらを得る。`inh`{.Agda} は `a`{.Agda} の各成員が単に要素をもつことを、`disj`{.Agda} は `a`{.Agda} の二つの成員が単に共通の要素をもつなら等しいことを述べる。構成は三つの部分からなる。一つの段階が、`a`{.Agda} の成員の要素すべてを上から抑える。その中で正準整列順序が各成員の最小元を与える。そして分出がこれらの最小元を一つの集合に集め、それはどの成員ともちょうど一点で交わる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -144,15 +153,15 @@ module Trans (zf : isZFModel) (a : S)
 <div class="submodule-fold-content">
 
 <!--en-->
-From the model `zf`{.Agda} we use separation and the intersection `_∩_`{.Agda}, each with its specification. The module `B`{.Agda} is the bounding stage of the set `a`{.Agda} from the preceding chapter.
+From the model `zf`{.Agda} we use the intersection `_∩_`{.Agda} with its specification. The module `B`{.Agda} is the bounding stage of the set `a`{.Agda} from the preceding chapter.
 <!--zh-->
-我们使用模型 `zf`{.Agda} 的分离与交 `_∩_`{.Agda}，以及各自的规格。模块 `B`{.Agda} 是上一章中集合 `a`{.Agda} 的上界[层]{.term-ref #stage}。
+我们使用模型 `zf`{.Agda} 的交 `_∩_`{.Agda} 及其规格。模块 `B`{.Agda} 是上一章中集合 `a`{.Agda} 的上界[层]{.term-ref #stage}。
 <!--ja-->
-モデル `zf`{.Agda} の分出と共通部分 `_∩_`{.Agda} を、それぞれの仕様とともに使う。モジュール `B`{.Agda} は、前の章の集合 `a`{.Agda} の上界となる段階である。
+モデル `zf`{.Agda} の共通部分 `_∩_`{.Agda} を、その仕様とともに使う。モジュール `B`{.Agda} は、前の章の集合 `a`{.Agda} の上界となる段階である。
 <!--/-->
 
 ```agda
-  open ModelL.isZFModel zf using ( separate; separate-spec; _∩_; ∩-spec )
+  open ModelL.isZFModel zf using ( _∩_; ∩-spec )
   private module B = Bound (a .fst) (a .snd)
 ```
 
@@ -324,7 +333,7 @@ The function `atMember`{.Agda} turns a witness `y`{.Agda} of `inh`{.Agda} into a
 
 ```agda
     Predecessor : S → S → S → Type (ℓ-suc ℓ)
-    Predecessor x z w = ⟨ w ∈ˢ x ⟩♯ × ⟨ (w ∷ x ∷ z ∷ []) ⊨ appC rel zero (suc (suc zero)) ⟩♯
+    Predecessor x z w = ⟨ w ∈ˢ x ⟩♯ × ⟨ (w ∷ x ∷ z ∷ []) ⊨̃ appC rel zero (suc (suc zero)) ⟩♯
 
     Out : S → Type (ℓ-suc ℓ)
     Out z = ∥ Σ[ x ∶ S ] (⟨ x ∈ˢ a ⟩♯ × Least′ x z) ∥♯[ ℓ ]
@@ -357,7 +366,7 @@ The function `atMember`{.Agda} turns a witness `y`{.Agda} of `inh`{.Agda} into a
   opaque
     unfolding Pick
 
-    pick-in : (x : S) → ⟨ x ∈ˢ a ⟩♯ → (z : S) → Least′ x z → ⟨ (z ∷ []) ⊨ Pick a rel ⟩♯
+    pick-in : (x : S) → ⟨ x ∈ˢ a ⟩♯ → (z : S) → Least′ x z → ⟨ (z ∷ []) ⊨̃ Pick a rel ⟩♯
 ```
 
 <!--en-->
@@ -403,11 +412,11 @@ For this, `w`{.Agda} lies in the stage because it belongs to a member of `a`{.Ag
 ```
 
 <!--en-->
-The representing set reflects the order: `orderL-rep`{.Agda} turns the membership of the pair in `rel`{.Agda} into the relation `lt`{.Agda} of `w`{.Agda} below `z`{.Agda} in `W`{.Agda}.
+The representing set reflects the order: `B.orderL-rep`{.Agda} turns the membership of the pair in `rel`{.Agda} into the relation `lt`{.Agda} of `w`{.Agda} below `z`{.Agda} in `W`{.Agda}.
 <!--zh-->
-表示集合反映这个序：`orderL-rep`{.Agda} 把有序对属于 `rel`{.Agda} 变成 `w`{.Agda} 在 `W`{.Agda} 中低于 `z`{.Agda} 的关系 `lt`{.Agda}。
+表示集合反映这个序：`B.orderL-rep`{.Agda} 把有序对属于 `rel`{.Agda} 变成 `w`{.Agda} 在 `W`{.Agda} 中低于 `z`{.Agda} 的关系 `lt`{.Agda}。
 <!--ja-->
-表現する集合は順序を反映する。`orderL-rep`{.Agda} は、順序対が `rel`{.Agda} に属することを、`W`{.Agda} で `w`{.Agda} が `z`{.Agda} より下にあるという関係 `lt`{.Agda} に変える。
+表現する集合は順序を反映する。`B.orderL-rep`{.Agda} は、順序対が `rel`{.Agda} に属することを、`W`{.Agda} で `w`{.Agda} が `z`{.Agda} より下にあるという関係 `lt`{.Agda} に変える。
 <!--/-->
 
 ```agda
@@ -437,7 +446,7 @@ A predecessor that merely exists is refuted too. The goal is the empty type, whi
 <!--/-->
 
 ```agda
-    pick-out : (z : S) → ⟨ (z ∷ []) ⊨ Pick a rel ⟩♯ → Out z
+    pick-out : (z : S) → ⟨ (z ∷ []) ⊨̃ Pick a rel ⟩♯ → Out z
     pick-out z = map♯ atTwo
       where
 ```
@@ -485,31 +494,31 @@ Minimality: let a member `b`{.Agda} of the stage belong to `x`{.Agda} and lie be
 ```
 
 <!--en-->
-It remains to show that `b`{.Agda} satisfies `appC`{.Agda}. The representing set contains the pair of `b`{.Agda} and `z`{.Agda}, by `orderL-fill`{.Agda}, and `appC-adequate`{.Agda}, read backwards, gives the satisfaction.
+It remains to show that `b`{.Agda} satisfies `appC`{.Agda}. The representing set contains the pair of `b`{.Agda} and `z`{.Agda}, by `B.orderL-fill`{.Agda}, and `appC-adequate`{.Agda}, read backwards, gives the satisfaction.
 <!--zh-->
-还需证明 `b`{.Agda} 满足 `appC`{.Agda}。表示集合含有 `b`{.Agda} 与 `z`{.Agda} 的有序对，这是 `orderL-fill`{.Agda}；把 `appC-adequate`{.Agda} 倒过来读，就得到满足关系。
+还需证明 `b`{.Agda} 满足 `appC`{.Agda}。表示集合含有 `b`{.Agda} 与 `z`{.Agda} 的有序对，这是 `B.orderL-fill`{.Agda}；把 `appC-adequate`{.Agda} 倒过来读，就得到满足关系。
 <!--ja-->
-残るのは `b`{.Agda} が `appC`{.Agda} を満たすことを示すことである。表現する集合は `b`{.Agda} と `z`{.Agda} の順序対を含み (`orderL-fill`{.Agda})、`appC-adequate`{.Agda} を逆向きに読めば充足が得られる。
+残るのは `b`{.Agda} が `appC`{.Agda} を満たすことを示すことである。表現する集合は `b`{.Agda} と `z`{.Agda} の順序対を含み (`B.orderL-fill`{.Agda})、`appC-adequate`{.Agda} を逆向きに読めば充足が得られる。
 <!--/-->
 
 ```agda
           hpr : pr (b .fst) (z .fst) ∈ᵗ rel .fst
           hpr = B.orderL-fill b (z .fst , hz) lt
-          hap : ⟨ (elt b ∷ x ∷ z ∷ []) ⊨ appC rel zero (suc (suc zero)) ⟩♯
+          hap : ⟨ (elt b ∷ x ∷ z ∷ []) ⊨̃ appC rel zero (suc (suc zero)) ⟩♯
           hap = subst ⟨_⟩♯ (sym (appC-adequate rel zero (suc (suc zero)) (elt b ∷ x ∷ z ∷ []))) hpr
 ```
 
 <!--en-->
-**Construction** (`transversalSet`{.Agda}) The transversal is cut out of the stage by separation. The stage is an element of `S`{.Agda} by `LsetS`{.Agda}, and the formula is `Pick a rel`{.Agda}. By the specification of separation, the set `transversalSet`{.Agda} consists of the elements of the stage that satisfy `Pick a rel`{.Agda}, that is, of the least elements of the members of `a`{.Agda}.
+**Construction** (`transversalSet`{.Agda}) The transversal is cut out of the stage by separation for every formula, `hasSeparationL`{.Agda}, in the strong form. The stage is an element of `S`{.Agda} by `LsetS`{.Agda}, and the formula is `Pick a rel`{.Agda}. By the specification of separation, the set `transversalSet`{.Agda} consists of the elements of the stage that satisfy `Pick a rel`{.Agda}, that is, of the least elements of the members of `a`{.Agda}.
 <!--zh-->
-**构造** (`transversalSet`{.Agda}) 横截集由分离从该[层]{.term-ref #stage}中截出。该[层]{.term-ref #stage}由 `LsetS`{.Agda} 成为 `S`{.Agda} 的元素，公式是 `Pick a rel`{.Agda}。按分离的规格，集合 `transversalSet`{.Agda} 由该[层]{.term-ref #stage}中满足 `Pick a rel`{.Agda} 的元素组成，也就是 `a`{.Agda} 的各元素的最小元。
+**构造** (`transversalSet`{.Agda}) 横截集由强形式中对任意公式的分离 `hasSeparationL`{.Agda} 从该[层]{.term-ref #stage}中截出。该[层]{.term-ref #stage}由 `LsetS`{.Agda} 成为 `S`{.Agda} 的元素，公式是 `Pick a rel`{.Agda}。按分离的规格，集合 `transversalSet`{.Agda} 由该[层]{.term-ref #stage}中满足 `Pick a rel`{.Agda} 的元素组成，也就是 `a`{.Agda} 的各元素的最小元。
 <!--ja-->
-**構成** (`transversalSet`{.Agda}) 横断集合は分出によって段階から切り出される。段階は `LsetS`{.Agda} により `S`{.Agda} の要素となり、論理式は `Pick a rel`{.Agda} である。分出の仕様により、集合 `transversalSet`{.Agda} は、段階の要素のうち `Pick a rel`{.Agda} を満たすもの、すなわち `a`{.Agda} の各成員の最小元からなる。
+**構成** (`transversalSet`{.Agda}) 横断集合は、強い形での任意の論理式による分出 `hasSeparationL`{.Agda} によって段階から切り出される。段階は `LsetS`{.Agda} により `S`{.Agda} の要素となり、論理式は `Pick a rel`{.Agda} である。分出の仕様により、集合 `transversalSet`{.Agda} は、段階の要素のうち `Pick a rel`{.Agda} を満たすもの、すなわち `a`{.Agda} の各成員の最小元からなる。
 <!--/-->
 
 ```agda
   transversalSet : S
-  transversalSet = separate (LsetS β oβ) (Pick a rel)
+  transversalSet = hasSeparationL (LsetS β oβ) (Pick a rel) .fst .fst
 ```
 
 <!--en-->
@@ -537,11 +546,11 @@ Both follow from the specification of separation: an element belongs to `transve
 
 ```agda
   private
-    inC : (z : S) → z .fst ∈ᵗ Lset β → ⟨ (z ∷ []) ⊨ Pick a rel ⟩♯ → ⟨ z ∈ˢ transversalSet ⟩♯
-    inC z hL hp = subst ⟨_⟩♯ (sym (separate-spec (LsetS β oβ) (Pick a rel) z)) (hL , hp)
+    inC : (z : S) → z .fst ∈ᵗ Lset β → ⟨ (z ∷ []) ⊨̃ Pick a rel ⟩♯ → ⟨ z ∈ˢ transversalSet ⟩♯
+    inC z hL hp = subst ⟨_⟩♯ (sym (hasSeparationL (LsetS β oβ) (Pick a rel) .fst .snd z)) (hL , hp)
 
-    outC : (z : S) → ⟨ z ∈ˢ transversalSet ⟩♯ → ⟨ (z ∷ []) ⊨ Pick a rel ⟩♯
-    outC z h = (subst ⟨_⟩♯ (separate-spec (LsetS β oβ) (Pick a rel) z) h) .snd
+    outC : (z : S) → ⟨ z ∈ˢ transversalSet ⟩♯ → ⟨ (z ∷ []) ⊨̃ Pick a rel ⟩♯
+    outC z h = (subst ⟨_⟩♯ (hasSeparationL (LsetS β oβ) (Pick a rel) .fst .snd z) h) .snd
 ```
 
 <!--en-->
@@ -591,19 +600,20 @@ The candidate for the unique element is `m`{.Agda}, regarded as an element `z₀
 ```
 
 <!--en-->
-By the specification of the intersection, an element belongs to `transversalSet ∩ x`{.Agda} exactly when it belongs to both sets.
+By the specification of the intersection, an element belongs to `transversalSet ∩ x`{.Agda} exactly when it belongs to both sets. The specification is stated in the stable reading of the model; `∈←`{.Agda} and `∈→`{.Agda} pass between its sealed membership and the membership type.
 <!--zh-->
-按交的规格，元素属于 `transversalSet ∩ x`{.Agda}，当且仅当它同时属于两个集合。
+按交的规格，元素属于 `transversalSet ∩ x`{.Agda}，当且仅当它同时属于两个集合。这个规格在模型的稳定读法中陈述；`∈←`{.Agda} 与 `∈→`{.Agda} 在其封住的成员关系与成员关系类型之间往返。
 <!--ja-->
-共通部分の仕様により、要素が `transversalSet ∩ x`{.Agda} に属するのは、両方の集合に属するときに限る。
+共通部分の仕様により、要素が `transversalSet ∩ x`{.Agda} に属するのは、両方の集合に属するときに限る。この仕様はモデルの安定な読み方で述べられており、`∈←`{.Agda} と `∈→`{.Agda} がその封じられた帰属と帰属の型の間を行き来する。
 <!--/-->
 
 ```agda
       inMeet : (z : S) → ⟨ z ∈ˢ transversalSet ⟩♯ → ⟨ z ∈ˢ x ⟩♯ → ⟨ z ∈ˢ (transversalSet ∩ x) ⟩♯
-      inMeet z hc hx = subst ⟨_⟩♯ (sym (∩-spec transversalSet x z)) (hc , hx)
+      inMeet z hc hx = ∈→ (subst ⟨_⟩♯ (sym (∩-spec transversalSet x z)) (∈← hc , ∈← hx))
 
       outMeet : (z : S) → ⟨ z ∈ˢ (transversalSet ∩ x) ⟩♯ → ⟨ z ∈ˢ transversalSet ⟩♯ × ⟨ z ∈ˢ x ⟩♯
-      outMeet z h = subst ⟨_⟩♯ (∩-spec transversalSet x z) h
+      outMeet z h = ∈→ (both .fst) , ∈→ (both .snd)
+        where both = subst ⟨_⟩♯ (∩-spec transversalSet x z) (∈← h)
 ```
 
 <!--en-->
@@ -727,15 +737,15 @@ The two members `x`{.Agda} and `x'`{.Agda} of `a`{.Agda} share the element `z`{.
 <!--en-->
 ## Choice
 
-The module `Trans`{.Agda} constructed the transversal for one family, given the hypotheses `inh`{.Agda} and `disj`{.Agda}. The axiom of choice quantifies over all families, so we state it as a type, for a model `zf`{.Agda}. The set `a`{.Agda} is given first, and the intersection `_∩_`{.Agda} of the model is used to state the conclusion.
+The module `Trans`{.Agda} constructed the transversal for one family, given the hypotheses `inh`{.Agda} and `disj`{.Agda}. The axiom of choice quantifies over all families, so we state it as a type, for a model `zf`{.Agda}, in the stable reading of the model: membership is `LS._∈ˢ_`{.Agda}, and the existential `TV.∃[_]`{.Agda} is a double negation. The set `a`{.Agda} is given first, and the intersection `_∩_`{.Agda} of the model is used to state the conclusion.
 <!--zh-->
 ## 选择公理
 
-模块 `Trans`{.Agda} 在假设 `inh`{.Agda} 与 `disj`{.Agda} 之下，为一族集合构造了横截集。选择公理对所有的族量化，所以我们把它陈述为一个类型，针对模型 `zf`{.Agda}。先给出集合 `a`{.Agda}，并用模型的交 `_∩_`{.Agda} 陈述结论。
+模块 `Trans`{.Agda} 在假设 `inh`{.Agda} 与 `disj`{.Agda} 之下，为一族集合构造了横截集。选择公理对所有的族量化，所以我们把它陈述为一个类型，针对模型 `zf`{.Agda}，并在模型的稳定读法中陈述：成员关系是 `LS._∈ˢ_`{.Agda}，存在量词 `TV.∃[_]`{.Agda} 是双重否定。先给出集合 `a`{.Agda}，并用模型的交 `_∩_`{.Agda} 陈述结论。
 <!--ja-->
 ## 選択公理
 
-モジュール `Trans`{.Agda} は、仮定 `inh`{.Agda} と `disj`{.Agda} のもとで一つの族の横断集合を構成した。選択公理はすべての族にわたるので、モデル `zf`{.Agda} について、それを型として述べる。まず集合 `a`{.Agda} が与えられ、結論を述べるのにモデルの共通部分 `_∩_`{.Agda} を使う。
+モジュール `Trans`{.Agda} は、仮定 `inh`{.Agda} と `disj`{.Agda} のもとで一つの族の横断集合を構成した。選択公理はすべての族にわたるので、モデル `zf`{.Agda} について、モデルの安定な読み方でそれを型として述べる。帰属は `LS._∈ˢ_`{.Agda} であり、存在量化子 `TV.∃[_]`{.Agda} は二重否定である。まず集合 `a`{.Agda} が与えられ、結論を述べるのにモデルの共通部分 `_∩_`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -745,43 +755,98 @@ ChoiceStatement zf =
 ```
 
 <!--en-->
-The first hypothesis is the nonemptiness of the members, and the second is the disjointness. Both are stated with the sheaf existential, and are the hypotheses `inh`{.Agda} and `disj`{.Agda} of the module `Trans`{.Agda}.
+The first hypothesis is the nonemptiness of the members, and the second is the disjointness. Both are stated with the existential of the stable reading; the proof below turns them into the hypotheses `inh`{.Agda} and `disj`{.Agda} of the module `Trans`{.Agda}.
 <!--zh-->
-第一个假设是各元素非空，第二个是两两不交。两者都用层化存在量化陈述，也就是模块 `Trans`{.Agda} 的假设 `inh`{.Agda} 与 `disj`{.Agda}。
+第一个假设是各元素非空，第二个是两两不交。两者都用稳定读法的存在量词陈述；下面的证明把它们变成模块 `Trans`{.Agda} 的假设 `inh`{.Agda} 与 `disj`{.Agda}。
 <!--ja-->
-最初の仮定は成員が空でないこと、二つ目は互いに素であることである。どちらも層化存在量化で述べられ、モジュール `Trans`{.Agda} の仮定 `inh`{.Agda} と `disj`{.Agda} である。
+最初の仮定は成員が空でないこと、二つ目は互いに素であることである。どちらも安定な読み方の存在量化子で述べられ、下の証明がそれらをモジュール `Trans`{.Agda} の仮定 `inh`{.Agda} と `disj`{.Agda} に変える。
 <!--/-->
 
 ```agda
-  → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ])
-  → ((x y : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ y ∈ˢ a ⟩♯ → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩♯ × ⟨ z ∈ˢ y ⟩♯) ∥♯[ ℓ ] → x ≡ y)
+  → ((x : S) → ⟨ x LS.∈ˢ a ⟩♯ → ⟨ TV.∃[ (λ y → y LS.∈ˢ x) ] ⟩♯)
+  → ((x y : S) → ⟨ x LS.∈ˢ a ⟩♯ → ⟨ y LS.∈ˢ a ⟩♯ → ⟨ TV.∃[ (λ z → (z LS.∈ˢ x) TV.∧ (z LS.∈ˢ y)) ] ⟩♯ → x ≡ y)
 ```
 
 <!--en-->
-The conclusion is that a set `c`{.Agda} merely exists that meets every member of `a`{.Agda} in exactly one element. The existence of `c`{.Agda} is under the sheaf existential, so the statement does not fix a choice set.
+The conclusion is that, in the stable reading, a set `c`{.Agda} exists that meets every member of `a`{.Agda} in exactly one element, in the sense of the unique existence `ModelL.∃!ˢ`{.Agda} of the truth values: an element of the intersection exists, and any two are equal. The existence of `c`{.Agda} is a double negation, so the statement does not fix a choice set.
 <!--zh-->
-结论是：仅仅存在一个集合 `c`{.Agda}，它与 `a`{.Agda} 的每个元素恰交于一个元素。`c`{.Agda} 的存在位于层化存在量化之下，所以这个陈述并不固定某个选择集。
+结论是：在稳定读法中存在一个集合 `c`{.Agda}，它与 `a`{.Agda} 的每个元素恰交于一个元素，这里的「恰一」是真值中的唯一存在 `ModelL.∃!ˢ`{.Agda}：交集中存在元素，且任意两个元素相等。`c`{.Agda} 的存在是双重否定，所以这个陈述并不固定某个选择集。
 <!--ja-->
-結論は、`a`{.Agda} のどの成員ともちょうど一つの要素で交わる集合 `c`{.Agda} が単に存在する、ということである。`c`{.Agda} の存在は層化存在量化の下にあるので、この主張は特定の選択集合を固定しない。
+結論は、安定な読み方で、`a`{.Agda} のどの成員ともちょうど一つの要素で交わる集合 `c`{.Agda} が存在する、ということである。ここで「ちょうど一つ」は真理値での一意存在 `ModelL.∃!ˢ`{.Agda} の意味であり、共通部分に要素が存在し、どの二つの要素も等しい。`c`{.Agda} の存在は二重否定なので、この主張は特定の選択集合を固定しない。
 <!--/-->
 
 ```agda
-  → ∥ Σ[ c ∶ S ] ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ z ∶ S ] ⟨ z ∈ˢ (c ∩ x) ⟩♯)) ∥♯[ ℓ ]
+  → ⟨ TV.∃[ (λ c → TV.∀[ (λ x → (x LS.∈ˢ a) TV.⇒ ModelL.∃!ˢ (λ z → z LS.∈ˢ (c ∩ x))) ]) ] ⟩♯
   where open ModelL.isZFModel zf using ( _∩_ )
 ```
 
 <!--en-->
-**Theorem** (`hasChoiceL`{.Agda}) Every ZF model of the constructible universe satisfies choice. Given `a`{.Agda}, `inh`{.Agda} and `disj`{.Agda}, the set `transversalSet`{.Agda} of the module `Trans`{.Agda}, with `transversal`{.Agda}, is a choice set, and `∣_∣♯`{.Agda} places it under the sheaf existential.
+**Theorem** (`hasChoiceL`{.Agda}) Every ZF model of the constructible universe satisfies choice. Given `a`{.Agda} and the two hypotheses, the module `Trans`{.Agda} needs them as sheaf existentials. Nonemptiness becomes one by `stable∃L`{.Agda}, since membership is stable and the description principle makes the sheaf existential over the constructible sets stable. Disjointness needs nothing, because a sheaf existential implies its double negation. The set `transversalSet`{.Agda} is then a choice set. For a member `x`{.Agda}, `transversal`{.Agda} makes the type of elements of the intersection contractible: its centre is an element, and any two elements are equal to the centre, so their first components are equal.
 <!--zh-->
-**定理** (`hasChoiceL`{.Agda}) 可构造宇宙的每个 ZF 模型都满足选择公理。给定 `a`{.Agda}、`inh`{.Agda} 与 `disj`{.Agda}，模块 `Trans`{.Agda} 的集合 `transversalSet`{.Agda} 连同 `transversal`{.Agda} 就是选择集，`∣_∣♯`{.Agda} 把它放进层化存在量化之下。
+**定理** (`hasChoiceL`{.Agda}) 可构造宇宙的每个 ZF 模型都满足选择公理。给定 `a`{.Agda} 与两个假设，模块 `Trans`{.Agda} 需要它们取层化存在量化的形式。非空性由 `stable∃L`{.Agda} 变成这种形式，因为成员关系是稳定的，而描述原理使可构造集合上的层化存在量化稳定。不交性无需任何东西，因为层化存在量化蕴涵它的双重否定。于是集合 `transversalSet`{.Agda} 就是选择集。对成员 `x`{.Agda}，`transversal`{.Agda} 使交集元素的类型可缩：中心是一个元素，任意两个元素都等于中心，所以它们的第一分量相等。
 <!--ja-->
-**定理** (`hasChoiceL`{.Agda}) 構成可能宇宙のどの ZF モデルも選択公理を満たす。`a`{.Agda}、`inh`{.Agda}、`disj`{.Agda} が与えられたとき、モジュール `Trans`{.Agda} の集合 `transversalSet`{.Agda} と `transversal`{.Agda} が選択集合であり、`∣_∣♯`{.Agda} がそれを層化存在量化の下に置く。
+**定理** (`hasChoiceL`{.Agda}) 構成可能宇宙のどの ZF モデルも選択公理を満たす。`a`{.Agda} と二つの仮定が与えられたとき、モジュール `Trans`{.Agda} はそれらを層化存在量化として必要とする。空でないことは `stable∃L`{.Agda} によってその形になる。帰属は安定であり、記述原理が構成可能集合上の層化存在量化を安定にするからである。互いに素であることには何も要らない。層化存在量化はその二重否定を導くからである。こうして集合 `transversalSet`{.Agda} が選択集合になる。成員 `x`{.Agda} について、`transversal`{.Agda} は共通部分の要素の型を可縮にする。その中心が要素であり、どの二つの要素も中心に等しいので、それらの第一成分は等しい。
 <!--/-->
 
 ```agda
 hasChoiceL : (zf : isZFModel) → ChoiceStatement zf
-hasChoiceL zf a inh disj = ∣ T.transversalSet , T.transversal ∣♯
-  where module T = Trans zf a inh disj
+hasChoiceL zf a inh disj k = k ∣ T.transversalSet , once ∣₁
+  where
+```
+
+<!--en-->
+Nonemptiness in the form that `Trans`{.Agda} needs: membership is stable, so `stable∃L`{.Agda} turns the double negation of the hypothesis into a sheaf existential.
+<!--zh-->
+`Trans`{.Agda} 所需形式的非空性：成员关系是稳定的，所以 `stable∃L`{.Agda} 把前提中的双重否定变成层化存在量化。
+<!--ja-->
+`Trans`{.Agda} が必要とする形の、空でないこと。帰属は安定なので、`stable∃L`{.Agda} が仮定の二重否定を層化存在量化に変える。
+<!--/-->
+
+```agda
+  inh₀ : (x : S) → ⟨ x ∈ˢ a ⟩♯ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]
+  inh₀ x m = stable∃L ds (λ y → y ∈ˢ x) (λ y → stable∈ (y .fst) (x .fst))
+    λ j → inh x (∈← m) (rec₁ isProp⊥ λ (y , h) → j ∣ y , ∈→ h ∣♯)
+```
+
+<!--en-->
+Disjointness in that form: a sheaf existential of a common element implies its double negation, which is what the hypothesis needs.
+<!--zh-->
+该形式的不交性：公共元素的层化存在量化蕴涵它的双重否定，而这正是前提所需要的。
+<!--ja-->
+その形の、互いに素であること。共通の要素の層化存在量化はその二重否定を導き、それが仮定の必要とするものである。
+<!--/-->
+
+```agda
+  disj₀ : (x y : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ y ∈ˢ a ⟩♯ → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩♯ × ⟨ z ∈ˢ y ⟩♯) ∥♯[ ℓ ] → x ≡ y
+  disj₀ x y m m' t = disj x y (∈← m) (∈← m') λ j → absurd♯ (λ (z , p , q) → j ∣ z , ∈← p , ∈← q ∣₁) t
+```
+
+<!--en-->
+The module `Trans`{.Agda} at these hypotheses constructs the transversal; the intersection is that of the model.
+<!--zh-->
+在这些前提下，模块 `Trans`{.Agda} 构造横截集；交是模型的交。
+<!--ja-->
+これらの仮定のもとで、モジュール `Trans`{.Agda} が横断集合を構成する。共通部分はモデルのものである。
+<!--/-->
+
+```agda
+  module T = Trans zf a inh₀ disj₀
+  open ModelL.isZFModel zf using ( _∩_ )
+```
+
+<!--en-->
+Each member meets the transversal exactly once, in the stable reading: the centre of `transversal`{.Agda} gives the existence, and two elements of the intersection are both equal to the centre.
+<!--zh-->
+在稳定读法中，每个元素与横截集恰交于一点：`transversal`{.Agda} 的中心给出存在性，交中的两个元素都等于中心。
+<!--ja-->
+安定な読み方で、各成員は横断集合とちょうど一点で交わる。`transversal`{.Agda} の中心が存在を与え、共通部分の二つの要素はどちらも中心に等しい。
+<!--/-->
+
+```agda
+  once : (x : S) → ⟨ x LS.∈ˢ a ⟩♯ → ⟨ ModelL.∃!ˢ (λ z → z LS.∈ˢ (T.transversalSet ∩ x)) ⟩♯
+  once x m = (λ j → j ∣ c .fst .fst , ∈← (c .fst .snd) ∣₁)
+           , λ z w h → ≈← (cong (λ p → p .fst .fst) (sym (c .snd (z , ∈→ (h .fst))) ∙ c .snd (w , ∈→ (h .snd))))
+    where c = T.transversal x (∈→ m)
 ```
 
 <!--en-->

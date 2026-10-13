@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter writes `injAt`{.Agda}, a formula saying that a graph is injective, and reads such a graph back as a function. From a single-valued graph with exact domain, `Extract`{.Agda} takes the unique value by definite description and obtains a function into the model, and `Small`{.Agda} transfers an injective graph to an injection between the small member types of its domain and range (`small-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter writes `injAt`{.Agda}, a formula saying that a graph is injective, and reads such a graph back as a function. From a single-valued graph with exact domain, `Extract`{.Agda} takes the unique value by definite description and obtains a function into the model, and `Small`{.Agda} transfers an injective graph to an injection between the small member types of its domain and range (`small-inj`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章写出 `injAt`{.Agda}，这条公式说一张图是单射，并把这样的图读回为函数。对单值且定义域恰当的图，`Extract`{.Agda} 通过限定摹状词取出唯一的值，得到进入模型的函数，而 `Small`{.Agda} 把单射图转移为其定义域与值域的小成员类型之间的单射 (`small-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章写出 `injAt`{.Agda}，这条公式说一张图是单射，并把这样的图读回为函数。对单值且定义域恰当的图，`Extract`{.Agda} 通过限定摹状词取出唯一的值，得到进入模型的函数，而 `Small`{.Agda} 把单射图转移为其定义域与值域的小成员类型之间的单射 (`small-inj`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、グラフが単射であることを述べる論理式 `injAt`{.Agda} を書き下し、そのようなグラフを関数として読み戻す。一価で定義域が正確なグラフから、`Extract`{.Agda} は確定記述によって唯一の値を取り出してモデルへの関数を得、`Small`{.Agda} は単射なグラフを、その定義域と値域の小さな要素の型の間の単射へ移す (`small-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、グラフが単射であることを述べる論理式 `injAt`{.Agda} を書き下し、そのようなグラフを関数として読み戻す。一価で定義域が正確なグラフから、`Extract`{.Agda} は確定記述によって唯一の値を取り出してモデルへの関数を得、`Small`{.Agda} は単射なグラフを、その定義域と値域の小さな要素の型の間の単射へ移す (`small-inj`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -31,10 +31,10 @@ module L.Coding.Injection {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _⇒̇_; ∀̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; _⊨̃_ )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( appAt; appAt-adequate; svAt; svAt-out; domAt; domAt-in )
 ```
@@ -44,24 +44,24 @@ open import L.Coding.Model {ℓ} Ω♯r
 
 A graph that a formula can quantify over and a function between the member types of two sets are two representations of an injection, and this chapter relates them in three steps. First, injectivity gets a formula of the object language. Second, a single-valued graph with exact domain is read as a function into the model. Third, that function is restricted to the canonical presentations of its domain and range, which are types at level `ℓ`{.Agda}.
 
-An element of the constructible universe is a set of `V♯`{.Agda} together with a certificate that it is constructible, so an assertion about a graph in the model is a statement about the first projections of its entries. Opening the structure `𝒮ʟ`{.Agda} makes the carrier `S`{.Agda} available, and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. Satisfaction `γ ⊨ φ`{.Agda} is the truth value of the formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda}. It comes from the absoluteness machinery instantiated at the hierarchy `𝒮ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter.
+An element of the constructible universe is a set of `V♯`{.Agda} together with a certificate that it is constructible, so an assertion about a graph in the model is a statement about the first projections of its entries. Opening the structure `𝒮̃ʟ`{.Agda} makes the carrier `S`{.Agda} available, and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. Satisfaction `γ ⊨̃ φ`{.Agda} is the truth value of the formula `φ`{.Agda} at an environment `γ`{.Agda} of elements of `S`{.Agda}. It comes from the absoluteness machinery instantiated at the hierarchy `𝒮̃ᵥ`{.Agda}, the class `isL`{.Agda} and its transitivity `isL-trans`{.Agda}, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter.
 <!--zh-->
 ## 对象语言中的单射性
 
 公式可以对之量化的图，与两个集合的元素类型之间的函数，是单射的两种表示，本章分三步把它们联系起来。第一步，为单射性写出对象语言的公式。第二步，把单值且定义域恰当的图读成进入模型的函数。第三步，把这个函数限制到其定义域与值域的典范呈现上，它们是等级 `ℓ`{.Agda} 的类型。
 
-可构造宇宙的元素是 `V♯`{.Agda} 的一个集合连同它可构造的证书，所以关于模型中图的断言，是关于其各项的第一投影的陈述。打开结构 `𝒮ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型。满足关系 `γ ⊨ φ`{.Agda} 是公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，它来自绝对性的一般设施，实例化在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。
+可构造宇宙的元素是 `V♯`{.Agda} 的一个集合连同它可构造的证书，所以关于模型中图的断言，是关于其各项的第一投影的陈述。打开结构 `𝒮̃ʟ`{.Agda} 就得到载体 `S`{.Agda}，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型。满足关系 `γ ⊨̃ φ`{.Agda} 是公式 `φ`{.Agda} 在 `S`{.Agda} 的元素所成环境 `γ`{.Agda} 中的真值，它来自绝对性的一般设施，实例化在[层级]{.term-ref #hierarchy} `𝒮̃ᵥ`{.Agda}、类 `isL`{.Agda} 及其传递性 `isL-trans`{.Agda} 上；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。
 <!--ja-->
 ## 対象言語における単射性
 
 論理式が量化できるグラフと、二つの集合の要素の型の間の関数は、単射の二つの表現であり、本章は三段階でそれらを結びつける。第一に、単射性に対象言語の論理式を与える。第二に、一価で定義域が正確なグラフを、モデルへの関数として読む。第三に、その関数を定義域と値域の正準な提示へ制限する。それらはレベル `ℓ`{.Agda} の型である。
 
-構成可能宇宙の要素は `V♯`{.Agda} の集合と、それが構成可能であることの証明書の対であるから、モデルの中のグラフについての主張は、その項目の第一射影についての陳述になる。構造 `𝒮ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型である。充足 `γ ⊨ φ`{.Agda} は、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値であり、絶対性の一般的な仕組みを階層 `𝒮ᵥ`{.Agda}、クラス `isL`{.Agda}、およびその推移性 `isL-trans`{.Agda} で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。
+構成可能宇宙の要素は `V♯`{.Agda} の集合と、それが構成可能であることの証明書の対であるから、モデルの中のグラフについての主張は、その項目の第一射影についての陳述になる。構造 `𝒮̃ʟ`{.Agda} を開くと台 `S`{.Agda} が使え、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型である。充足 `γ ⊨̃ φ`{.Agda} は、`S`{.Agda} の要素からなる環境 `γ`{.Agda} での論理式 `φ`{.Agda} の真理値であり、絶対性の一般的な仕組みを階層 `𝒮̃ᵥ`{.Agda}、クラス `isL`{.Agda}、およびその推移性 `isL-trans`{.Agda} で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -126,7 +126,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 
 ```agda
     at₁ : (y x x' : S)
-        → ((x' ∷ x ∷ y ∷ γ) ⊨ appAt (suc (suc (suc f))) (suc zero) (suc (suc zero)))
+        → ((x' ∷ x ∷ y ∷ γ) ⊨̃ appAt (suc (suc (suc f))) (suc zero) (suc (suc zero)))
         ≡ (pr (x .fst) (y .fst) ∈ (lookup f γ) .fst)
     at₁ y x x' = appAt-adequate (suc (suc (suc f))) (suc zero) (suc (suc zero)) (x' ∷ x ∷ y ∷ γ)
 ```
@@ -141,7 +141,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 
 ```agda
     at₂ : (y x x' : S)
-        → ((x' ∷ x ∷ y ∷ γ) ⊨ appAt (suc (suc (suc f))) zero (suc (suc zero)))
+        → ((x' ∷ x ∷ y ∷ γ) ⊨̃ appAt (suc (suc (suc f))) zero (suc (suc zero)))
         ≡ (pr (x' .fst) (y .fst) ∈ (lookup f γ) .fst)
     at₂ y x x' = appAt-adequate (suc (suc (suc f))) zero (suc (suc zero)) (x' ∷ x ∷ y ∷ γ)
 ```
@@ -155,7 +155,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  injAt-out : ⟨ γ ⊨ injAt f ⟩♯
+  injAt-out : ⟨ γ ⊨̃ injAt f ⟩♯
             → (y x x' : S) → Holds₀ x y → Holds₀ x' y → x .fst ≡ x' .fst
 ```
 
@@ -182,7 +182,7 @@ module _ {n : ℕ} (f : Fin n) (γ : Vec S n) where
 
 ```agda
   injAt-in : ((y x x' : S) → Holds₀ x y → Holds₀ x' y → x .fst ≡ x' .fst)
-           → ⟨ γ ⊨ injAt f ⟩♯
+           → ⟨ γ ⊨̃ injAt f ⟩♯
 ```
 
 <!--en-->
@@ -225,8 +225,8 @@ The module below takes the graph `F`{.Agda} and the domain `D`{.Agda} as element
 <summary class="submodule-fold-heading">
 ```agda
 module Extract (F D : S)
-               (sv : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩♯)
-               (dm : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩♯) where
+               (sv : ⟨ (F ∷ D ∷ []) ⊨̃ svAt zero ⟩♯)
+               (dm : ⟨ (F ∷ D ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -381,7 +381,7 @@ With injectivity of the graph also assumed, equal images force equal inputs. The
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module _ (ij : ⟨ γ ⊨ injAt zero ⟩♯) where
+  module _ (ij : ⟨ γ ⊨̃ injAt zero ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -443,9 +443,9 @@ The parameters name three constructible sets: the graph `F`{.Agda}, the domain `
 <summary class="submodule-fold-heading">
 ```agda
 module Small (F D C : S)
-             (sv : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩♯)
-             (dm : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-             (ij : ⟨ (F ∷ D ∷ []) ⊨ injAt zero ⟩♯)
+             (sv : ⟨ (F ∷ D ∷ []) ⊨̃ svAt zero ⟩♯)
+             (dm : ⟨ (F ∷ D ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+             (ij : ⟨ (F ∷ D ∷ []) ⊨̃ injAt zero ⟩♯)
              (ran : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst → y .fst ∈ᵗ C .fst) where
 ```
 </summary>
@@ -548,13 +548,13 @@ Under the single-valuedness and exact-domain hypotheses, `Extract`{.Agda} suppli
 <!--en-->
 ## Recap
 
-The formula `injAt`{.Agda} expresses injectivity of a graph inside the model, and `injAt-out`{.Agda} and `injAt-in`{.Agda} show that it is adequate for the projected statement. Single-valuedness and an exact domain let `Extract.toVal`{.Agda} eliminate the sheaf existential of a value by definite description, so `Extract.toFun`{.Agda} reads the graph as a function into the model, and the separate hypothesis `ij`{.Agda} makes `Extract.toFun-inj`{.Agda} available. Under a range condition, `Small.small`{.Agda} transfers that injection to the canonical presentations of the domain and the range, and `Small.small-inj`{.Agda} shows that it stays injective. Thus an injective graph in the model gives an injection between types at level `ℓ`{.Agda}.
+The formula `injAt`{.Agda} expresses injectivity of a graph inside the model, and `injAt-out`{.Agda} and `injAt-in`{.Agda} show that it is adequate for the projected statement. Single-valuedness and an exact domain let `Extract.toVal`{.Agda} eliminate the sheaf existential of a value by definite description, so `Extract.toFun`{.Agda} reads the graph as a function into the model, and the separate hypothesis `ij`{.Agda} makes `toFun-inj`{.Agda} available. Under a range condition, `Small.small`{.Agda} transfers that injection to the canonical presentations of the domain and the range, and `Small.small-inj`{.Agda} shows that it stays injective. Thus an injective graph in the model gives an injection between types at level `ℓ`{.Agda}.
 <!--zh-->
 ## 小结
 
-公式 `injAt`{.Agda} 在模型内部表达图的单射性，`injAt-out`{.Agda} 与 `injAt-in`{.Agda} 说明它对投影后的陈述是充分的。单值性与定义域恰当使 `Extract.toVal`{.Agda} 能由限定摹状词消去取值的层化存在量化，于是 `Extract.toFun`{.Agda} 把图读成进入模型的函数，而单独的假设 `ij`{.Agda} 使 `Extract.toFun-inj`{.Agda} 可用。在值域条件之下，`Small.small`{.Agda} 把这个单射转移到定义域与值域的典范呈现上，`Small.small-inj`{.Agda} 说明它仍是单射。因此模型中的单射图给出等级 `ℓ`{.Agda} 的类型之间的单射。
+公式 `injAt`{.Agda} 在模型内部表达图的单射性，`injAt-out`{.Agda} 与 `injAt-in`{.Agda} 说明它对投影后的陈述是充分的。单值性与定义域恰当使 `Extract.toVal`{.Agda} 能由限定摹状词消去取值的层化存在量化，于是 `Extract.toFun`{.Agda} 把图读成进入模型的函数，而单独的假设 `ij`{.Agda} 使 `toFun-inj`{.Agda} 可用。在值域条件之下，`Small.small`{.Agda} 把这个单射转移到定义域与值域的典范呈现上，`Small.small-inj`{.Agda} 说明它仍是单射。因此模型中的单射图给出等级 `ℓ`{.Agda} 的类型之间的单射。
 <!--ja-->
 ## まとめ
 
-論理式 `injAt`{.Agda} はモデルの内部でグラフの単射性を表し、`injAt-out`{.Agda} と `injAt-in`{.Agda} は、それが射影された主張に対して妥当であることを示す。一価性と定義域が正確であることにより、`Extract.toVal`{.Agda} は値の層化存在量化を確定記述で除去でき、`Extract.toFun`{.Agda} はグラフをモデルへの関数として読む。別個の仮定 `ij`{.Agda} が `Extract.toFun-inj`{.Agda} を使えるようにする。値域の条件のもとで、`Small.small`{.Agda} はその単射を定義域と値域の正準な提示へ移し、`Small.small-inj`{.Agda} はそれが単射のままであることを示す。こうして、モデルの中の単射なグラフは、レベル `ℓ`{.Agda} の型の間の単射を与える。
+論理式 `injAt`{.Agda} はモデルの内部でグラフの単射性を表し、`injAt-out`{.Agda} と `injAt-in`{.Agda} は、それが射影された主張に対して妥当であることを示す。一価性と定義域が正確であることにより、`Extract.toVal`{.Agda} は値の層化存在量化を確定記述で除去でき、`Extract.toFun`{.Agda} はグラフをモデルへの関数として読む。別個の仮定 `ij`{.Agda} が `toFun-inj`{.Agda} を使えるようにする。値域の条件のもとで、`Small.small`{.Agda} はその単射を定義域と値域の正準な提示へ移し、`Small.small-inj`{.Agda} はそれが単射のままであることを示す。こうして、モデルの中の単射なグラフは、レベル `ℓ`{.Agda} の型の間の単射を与える。
 <!--/-->

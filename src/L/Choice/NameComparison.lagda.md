@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-A definable subset of a constructible set `A`{.Agda} has many names, and the canonical choice takes the least of them in a well-order. A name consists of an arity `k`{.Agda}, a parameter-free formula with `suc k`{.Agda} variables and `k`{.Agda} parameters from `A`{.Agda}. Its denotation is the subset of `A`{.Agda} that the formula defines when the first variable ranges over `A`{.Agda} and the other variables are replaced by the parameters. For this choice to be available inside the constructible universe, the names and their order must be described by formulas that the universe itself evaluates. This chapter writes these formulas and proves their readings. We recognise the formula and the arity of a name in the model, read the values of the satisfaction graph, describe the denotation of a name (`NameAt`{.Agda}), compare two names lexicographically, express that a name is least among the names with the same denotation (`LeastNameAt`{.Agda}) and compare two least names (`StepAt`{.Agda}). Finally we prove that the comparison formula expresses exactly the order of names defined outside the model. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+A definable subset of a constructible set `A`{.Agda} has many names, and the canonical choice takes the least of them in a well-order. A name consists of an arity `k`{.Agda}, a parameter-free formula with `suc k`{.Agda} variables and `k`{.Agda} parameters from `A`{.Agda}. Its denotation is the subset of `A`{.Agda} that the formula defines when the first variable ranges over `A`{.Agda} and the other variables are replaced by the parameters. For this choice to be available inside the constructible universe, the names and their order must be described by formulas that the universe itself evaluates. This chapter writes these formulas and proves their readings. We recognise the formula and the arity of a name in the model, read the values of the satisfaction graph, describe the denotation of a name (`NameAt`{.Agda}), compare two names lexicographically, express that a name is least among the names with the same denotation (`LeastNameAt`{.Agda}) and compare two least names (`StepAt`{.Agda}). Finally we prove that the comparison formula expresses exactly the order of names defined outside the model. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-可构造集合 `A`{.Agda} 的一个可定义子集有许多名字，典范的选择取其中在良序下最小的一个。名字由元数 `k`{.Agda}、含 `suc k`{.Agda} 个变元的无参公式，以及来自 `A`{.Agda} 的 `k`{.Agda} 个参数组成。它的指称是公式在 `A`{.Agda} 中定义的子集：第一个变元在 `A`{.Agda} 中取值，其余变元代入这些参数。为了在可构造宇宙内部使用这一选择，必须用宇宙自己能够求值的公式来描述名字及其次序。本章写出这些公式并证明它们的读法。我们先在模型中识别名字的公式与元数，读出满足关系图的取值，再描述名字的指称 (`NameAt`{.Agda})，按字典序比较两个名字，表达某个名字在指称相同的名字中最小 (`LeastNameAt`{.Agda})，并比较两个最小名字 (`StepAt`{.Agda})。最后证明比较公式恰好表达模型之外定义的名字次序。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+可构造集合 `A`{.Agda} 的一个可定义子集有许多名字，典范的选择取其中在良序下最小的一个。名字由元数 `k`{.Agda}、含 `suc k`{.Agda} 个变元的无参公式，以及来自 `A`{.Agda} 的 `k`{.Agda} 个参数组成。它的指称是公式在 `A`{.Agda} 中定义的子集：第一个变元在 `A`{.Agda} 中取值，其余变元代入这些参数。为了在可构造宇宙内部使用这一选择，必须用宇宙自己能够求值的公式来描述名字及其次序。本章写出这些公式并证明它们的读法。我们先在模型中识别名字的公式与元数，读出满足关系图的取值，再描述名字的指称 (`NameAt`{.Agda})，按字典序比较两个名字，表达某个名字在指称相同的名字中最小 (`LeastNameAt`{.Agda})，并比较两个最小名字 (`StepAt`{.Agda})。最后证明比较公式恰好表达模型之外定义的名字次序。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-構成可能集合 `A`{.Agda} の定義可能部分集合には多くの名前があり、正準な選択はそのうち整列順序で最小のものをとる。名前は、アリティ `k`{.Agda}、変数を `suc k`{.Agda} 個もつ無パラメータ論理式、そして `A`{.Agda} の `k`{.Agda} 個のパラメータからなる。その表示は、論理式が `A`{.Agda} の中で定める部分集合であり、第一の変数は `A`{.Agda} の上を動き、残りの変数にはパラメータが代入される。この選択を構成可能宇宙の内部で使えるようにするには、名前とその順序を、宇宙自身が評価できる論理式で記述しなければならない。本章はそれらの論理式を書き下し、その読解を証明する。まずモデルの中で名前の論理式とアリティを認識し、充足関係グラフの値を読み出し、続いて名前の表示を記述し (`NameAt`{.Agda})、二つの名前を辞書式に比較し、ある名前が同じ表示をもつ名前の中で最小であることを表し (`LeastNameAt`{.Agda})、二つの最小の名前を比較する (`StepAt`{.Agda})。最後に、比較の論理式がモデルの外で定義された名前の順序をちょうど表すことを証明する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+構成可能集合 `A`{.Agda} の定義可能部分集合には多くの名前があり、正準な選択はそのうち整列順序で最小のものをとる。名前は、アリティ `k`{.Agda}、変数を `suc k`{.Agda} 個もつ無パラメータ論理式、そして `A`{.Agda} の `k`{.Agda} 個のパラメータからなる。その表示は、論理式が `A`{.Agda} の中で定める部分集合であり、第一の変数は `A`{.Agda} の上を動き、残りの変数にはパラメータが代入される。この選択を構成可能宇宙の内部で使えるようにするには、名前とその順序を、宇宙自身が評価できる論理式で記述しなければならない。本章はそれらの論理式を書き下し、その読解を証明する。まずモデルの中で名前の論理式とアリティを認識し、充足関係グラフの値を読み出し、続いて名前の表示を記述し (`NameAt`{.Agda})、二つの名前を辞書式に比較し、ある名前が同じ表示をもつ名前の中で最小であることを表し (`LeastNameAt`{.Agda})、二つの最小の名前を比較する (`StepAt`{.Agda})。最後に、比較の論理式がモデルの外で定義された名前の順序をちょうど表すことを証明する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.NameComparison {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Choice.NameComparison {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -33,12 +34,12 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; ω; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim; #∈#-elim )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; Lset; _⊨̃_ )
+open import V.Ordinal {ℓ} Ω♯r using ( ∈#-elim; #∈#-elim )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
@@ -46,21 +47,21 @@ open import L.Coding.Model {ℓ} Ω♯r using
   ( prAtL; prAtL-adequate; appAt; appAt-adequate; domAt; domAt-in; domAt-out
   ; domAt-intro; envOverAt )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-in-both; numL; sucAtL; sucAtL-adequate; consAtL; sh2; sh3; sh4; sh5; sh6 )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
-open import L.Coding.SatisfactionTable {ℓ} nr Ω♯r
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r using ( Sat )
+open import L.Coding.SatisfactionTable {ℓ} ds Ω♯r
   using ( slot; satTable; total; inSlot; entry-in )
-open import L.Coding.SlotClosure {ℓ} nr Ω♯r using ( slotClosed )
-open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( asConst )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r
+open import L.Coding.SlotClosure {ℓ} ds Ω♯r using ( slotClosed )
+open import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r using ( asConst )
+open import L.Coding.CodeSet {ℓ} ds Ω♯r
   using ( keyS; AllCodes; AllCodes-out; key∈AllCodes )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( keyBridge )
-open import L.Coding.SatisfactionGraph {ℓ} nr Ω♯r using
+open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( keyBridge )
+open import L.Coding.SatisfactionGraph {ℓ} ds Ω♯r using
   ( satGraphAt; GraphWitAt; graphAt-in; graphAt-out
   ; Bi; Ti; Ci; Ei; NN; ev; numν; numTags )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module Tower; module TowerHolds )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( towerAt; module Tower; module TowerHolds )
 open import L.Coding.Quantification {ℓ} Ω♯r using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags )
-open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module SatSoundC; module SlotHolds )
+open import L.Coding.PinnedRecursion {ℓ} ds Ω♯r using ( module SatSoundC; module SlotHolds )
 open import L.Choice.CanonicalNames {ℓ} Ω♯r using ( module Naming; limitCode )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( Limit; limitOrder )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
@@ -81,8 +82,8 @@ The formulas of this chapter have the constructible sets as their constants and 
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -90,7 +91,7 @@ Environments and arities are indexed by natural numbers and finite indices. We u
 <!--zh-->
 环境与元数由自然数和有限下标索引。我们用到 `ℕ`{.Agda} 上的序、`Fin k`{.Agda} 与 `ℕ`{.Agda} 之间的转换，以及 `constSubstCommSlice`{.Agda}：它说沿下标的等式传输一个参数，不改变值域不依赖下标的函数的取值。
 <!--ja-->
-環境とアリティは自然数と有限の添字で添字づけられる。ここでは `ℕ`{.Agda} の順序、`Fin k`{.Agda} と `ℕ`{.Agda} の間の変換、そして `constSubstCommSlice`{.Agda} を用いる。後者は、添字の等式に沿って引数を輸送しても、値域が添字に依存しない関数の値は変わらないことを述べる。
+環境とアリティは自然数と有限の添字で添字づけられる。ここでは `ℕ`{.Agda} の順序、`Fin k`{.Agda} と `ℕ`{.Agda} の間の変換、そして `constSubstCommSlice`{.Agda} を用いる。`constSubstCommSlice`{.Agda} は、添字の等式に沿って引数を輸送しても、値域が添字に依存しない関数の値は変わらないことを述べる。
 <!--/-->
 
 ```agda
@@ -101,11 +102,11 @@ open import Cubical.Foundations.Transport using ( constSubstCommSlice )
 ```
 
 <!--en-->
-Satisfaction in the constructible universe is the satisfaction relation of the ambient structure `𝒮ᵥ`{.Agda} restricted to the transitive class `isL`{.Agda}, so that a constant denotes the constructible set that names it. It is written `_⊨_`{.Agda} and imported from `L.Constructible`{.Agda}, which applies the absoluteness machinery once for all chapters. For `γ : Vec S n`{.Agda}, the type `⟨ γ ⊨ F ⟩♯`{.Agda} is the evidence that the formula `F`{.Agda} holds in the constructible universe under the environment `γ`{.Agda}. Every formula of this chapter is read this way.
+Satisfaction in the constructible universe is the satisfaction relation of the ambient structure `𝒮̃ᵥ`{.Agda} restricted to the transitive class `isL`{.Agda}, so that a constant denotes the constructible set that names it. It is written `_⊨̃_`{.Agda} and imported from `L.Constructible`{.Agda}, which applies the absoluteness machinery once for all chapters. For `γ : Vec S n`{.Agda}, the type `⟨ γ ⊨̃ F ⟩♯`{.Agda} is the evidence that the formula `F`{.Agda} holds in the constructible universe under the environment `γ`{.Agda}. Every formula of this chapter is read this way.
 <!--zh-->
-可构造宇宙中的满足关系，是外围结构 `𝒮ᵥ`{.Agda} 的满足关系限制到传递类 `isL`{.Agda} 上的结果，所以常元指称命名它的那个可构造集合。它写作 `_⊨_`{.Agda}，从 `L.Constructible`{.Agda} 导入；那一章为所有章节只应用一次绝对性设施。对 `γ : Vec S n`{.Agda}，类型 `⟨ γ ⊨ F ⟩♯`{.Agda} 是公式 `F`{.Agda} 在环境 `γ`{.Agda} 下于可构造宇宙中成立的证据。本章的每条公式都这样读。
+可构造宇宙中的满足关系，是外围结构 `𝒮̃ᵥ`{.Agda} 的满足关系限制到传递类 `isL`{.Agda} 上的结果，所以常元指称命名它的那个可构造集合。它写作 `_⊨̃_`{.Agda}，从 `L.Constructible`{.Agda} 导入；那一章为所有章节只应用一次绝对性设施。对 `γ : Vec S n`{.Agda}，类型 `⟨ γ ⊨̃ F ⟩♯`{.Agda} 是公式 `F`{.Agda} 在环境 `γ`{.Agda} 下于可构造宇宙中成立的证据。本章的每条公式都这样读。
 <!--ja-->
-構成可能宇宙での充足関係は、外側の構造 `𝒮ᵥ`{.Agda} の充足関係を推移的クラス `isL`{.Agda} に制限したものであり、定数はそれを名指す構成可能集合を表示する。これは `_⊨_`{.Agda} と書かれ、`L.Constructible`{.Agda} から取り込む。その章はすべての章のために絶対性の仕組みを一度だけ適用する。`γ : Vec S n`{.Agda} に対し、型 `⟨ γ ⊨ F ⟩♯`{.Agda} は、論理式 `F`{.Agda} が環境 `γ`{.Agda} のもとで構成可能宇宙において成り立つことの証拠である。本章のすべての論理式をこのように読む。
+構成可能宇宙での充足関係は、外側の構造 `𝒮̃ᵥ`{.Agda} の充足関係を推移的クラス `isL`{.Agda} に制限したものであり、定数はそれを名指す構成可能集合を表示する。これは `_⊨̃_`{.Agda} と書かれ、`L.Constructible`{.Agda} から取り込む。その章はすべての章のために絶対性の仕組みを一度だけ適用する。`γ : Vec S n`{.Agda} に対し、型 `⟨ γ ⊨̃ F ⟩♯`{.Agda} は、論理式 `F`{.Agda} が環境 `γ`{.Agda} のもとで構成可能宇宙において成り立つことの証拠である。本章のすべての論理式をこのように読む。
 <!--/-->
 
 <!--en-->
@@ -254,7 +255,7 @@ The function `read`{.Agda} receives the arity `n`{.Agda}, a formula `ψ : Fo∅ 
 <!--zh-->
 函数 `read`{.Agda} 接收元数 `n`{.Agda}、公式 `ψ : Fo∅ n`{.Agda}，以及说明键 `pr (# k) c`{.Agda} 是 `ψ`{.Agda} 的键的等式 `q`{.Agda}。它返回的公式由 `ψ`{.Agda} 移到元数 `k`{.Agda} 并用 `ε`{.Agda} 常元改名得到，同时返回 `c`{.Agda} 与其码之间的等式，即 `q`{.Agda} 的第二分量接上 `step`{.Agda}。
 <!--ja-->
-関数 `read`{.Agda} は、アリティ `n`{.Agda}、論理式 `ψ : Fo∅ n`{.Agda}、そして鍵 `pr (# k) c`{.Agda} が `ψ`{.Agda} の鍵であることを述べる等式 `q`{.Agda} を受け取る。`ψ`{.Agda} をアリティ `k`{.Agda} へ移し `ε`{.Agda} で定数の改名をして得た論理式と、`c`{.Agda} とその符号の間の等式を返す。後者は `q`{.Agda} の第二成分に `step`{.Agda} を接続したものである。
+関数 `read`{.Agda} は、アリティ `n`{.Agda}、論理式 `ψ : Fo∅ n`{.Agda}、そして鍵 `pr (# k) c`{.Agda} が `ψ`{.Agda} の鍵であることを述べる等式 `q`{.Agda} を受け取る。`ψ`{.Agda} をアリティ `k`{.Agda} へ移し `ε`{.Agda} で定数の改名をして得た論理式と、`c`{.Agda} とその符号の間の等式を返す。この等式は `q`{.Agda} の第二成分に `step`{.Agda} を接続したものである。
 <!--/-->
 
 ```agda
@@ -347,7 +348,7 @@ module _ {n : ℕ} (C₀ s a : Fin n) (γ : Vec S n) (k : ℕ)
 
 ```agda
   FreeAt-in : pr (# (suc k)) ((lookup s γ) .fst) ∈ᵗ (lookup C₀ γ) .fst
-            → ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+            → ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
 ```
 
 <!--en-->
@@ -387,7 +388,7 @@ The first clause says that `numAt`{.Agda} is the successor of the entry at `a`{.
 <!--/-->
 
 ```agda
-    hsuc : ⟨ (numAt ∷ γ) ⊨ sucAtL (suc a) zero ⟩♯
+    hsuc : ⟨ (numAt ∷ γ) ⊨̃ sucAtL (suc a) zero ⟩♯
     hsuc = subst ⟨_⟩♯ (sym (sucAtL-adequate (suc a) zero (numAt ∷ γ)))
       (cong sucV (sym qa))
 ```
@@ -401,7 +402,7 @@ The second clause says that `keyAt`{.Agda} is the pair of `numAt`{.Agda} and the
 <!--/-->
 
 ```agda
-    hpr : ⟨ (keyAt ∷ numAt ∷ γ) ⊨ prAtL zero (suc zero) (sh2 s) ⟩♯
+    hpr : ⟨ (keyAt ∷ numAt ∷ γ) ⊨̃ prAtL zero (suc zero) (sh2 s) ⟩♯
     hpr = subst ⟨_⟩♯
       (sym (prAtL-adequate zero (suc zero) (sh2 s) (keyAt ∷ numAt ∷ γ))) refl
 ```
@@ -415,7 +416,7 @@ The second clause says that `keyAt`{.Agda} is the pair of `numAt`{.Agda} and the
 <!--/-->
 
 ```agda
-  FreeAt-out : ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+  FreeAt-out : ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
              → pr (# (suc k)) ((lookup s γ) .fst) ∈ᵗ (lookup C₀ γ) .fst
 ```
 
@@ -455,7 +456,7 @@ The function `atKey`{.Agda} handles one witness of the inner quantifier. It rece
 
 ```agda
     atKey : (z : S) → z .fst ≡ sucV ((lookup a γ) .fst)
-          → Σ[ y ∶ S ] ( ⟨ (y ∷ z ∷ γ) ⊨ prAtL zero (suc zero) (sh2 s) ⟩♯
+          → Σ[ y ∶ S ] ( ⟨ (y ∷ z ∷ γ) ⊨̃ prAtL zero (suc zero) (sh2 s) ⟩♯
                        × y .fst ∈ᵗ (lookup C₀ γ) .fst )
           → Target
 ```
@@ -480,12 +481,12 @@ The function `atNum`{.Agda} handles one witness `z`{.Agda} of the outer quantifi
 <!--zh-->
 函数 `atNum`{.Agda} 处理外层量词的一个见证 `z`{.Agda}。它接收 `z`{.Agda} 满足后继子句的证明，以及内层存在量词的满足，后者仍是层化存在量化。
 <!--ja-->
-関数 `atNum`{.Agda} は外側の量化子の一つの証人 `z`{.Agda} を扱う。`z`{.Agda} が後者の節を満たすことの証明と、内側の存在量化子の充足を受け取る。後者はまだ層化存在量化である。
+関数 `atNum`{.Agda} は外側の量化子の一つの証人 `z`{.Agda} を扱う。`z`{.Agda} が後者の節を満たすことの証明と、内側の存在量化子の充足を受け取る。内側の存在量化子の充足はまだ層化存在量化である。
 <!--/-->
 
 ```agda
-    atNum : Σ[ z ∶ S ] ( ⟨ (z ∷ γ) ⊨ sucAtL (suc a) zero ⟩♯
-                       × ⟨ (z ∷ γ) ⊨ ∃̇ ( prAtL zero (suc zero) (sh2 s)
+    atNum : Σ[ z ∶ S ] ( ⟨ (z ∷ γ) ⊨̃ sucAtL (suc a) zero ⟩♯
+                       × ⟨ (z ∷ γ) ⊨̃ ∃̇ ( prAtL zero (suc zero) (sh2 s)
                                        ∧̇ (var zero ∈̇ var (sh2 C₀)) ) ⟩♯ )
           → Target
 ```
@@ -534,7 +535,7 @@ module _ {n : ℕ} (C₀ s a : Fin n) (γ : Vec S n) (k : ℕ)
 <!--/-->
 
 ```agda
-  codeFree-out : ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+  codeFree-out : ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
                → ∥ Σ[ χ ∶ Formula (⊥* {ℓ}) (suc k) ]
                      ((lookup s γ) .fst ≡ (limitCode χ) .fst) ∥♯[ ℓ ]
 ```
@@ -563,7 +564,7 @@ module _ {n : ℕ} (C₀ s a : Fin n) (γ : Vec S n) (k : ℕ)
 
 ```agda
   codeFree-in : (χ : Formula (⊥* {ℓ}) (suc k))
-              → (lookup s γ) .fst ≡ (limitCode χ) .fst → ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+              → (lookup s γ) .fst ≡ (limitCode χ) .fst → ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
 ```
 
 <!--en-->
@@ -589,19 +590,19 @@ module _ {n : ℕ} (C₀ s a : Fin n) (γ : Vec S n) (k : ℕ)
 
 A name stores its parameters as an environment, the set `env g`{.Agda} of the pairs `pr (# (toℕ i)) (g i)`{.Agda} for a family `g : Fin k → V♯`{.Agda}. Its domain should be the numeral `# k`{.Agda}, which is the arity. The formula `domAt e d`{.Agda} says that `d`{.Agda} is the set of first components of the pairs in the graph at `e`{.Agda}. We first prove at the level of sets that the first components of the graph are exactly the members of the numeral, and then read and fill `domAt`{.Agda}.
 
-**Lemma** (`memberOf`{.Agda}) A pair `pr x y`{.Agda} that belongs to `env g`{.Agda} comes from an index `i`{.Agda}, with `x`{.Agda} the numeral of `i`{.Agda} and `y`{.Agda} equal to `g i`{.Agda}. The conclusion is a sheaf existential, because membership in a set built by `sett`{.Agda} only records that a generating entry exists.
+**Lemma** (`memberOf`{.Agda}) A pair `pr x y`{.Agda} that belongs to `env g`{.Agda} comes from an index `i`{.Agda}, with `x`{.Agda} the numeral of `i`{.Agda} and `y`{.Agda} equal to `g i`{.Agda}. The conclusion is a sheaf existential, because membership in a set built by [sett](V.Hierarchy.html#V♯.sett){.Agda} only records that a generating entry exists.
 <!--zh-->
 ## 从环境读出元数
 
 名字把参数存为环境，即对某个族 `g : Fin k → V♯`{.Agda} 的所有对 `pr (# (toℕ i)) (g i)`{.Agda} 构成的集合 `env g`{.Agda}。它的定义域应当是数码 `# k`{.Agda}，也就是元数。公式 `domAt e d`{.Agda} 说 `d`{.Agda} 是 `e`{.Agda} 处的图中各对的第一分量所成的集合。我们先在集合层面证明，图的第一分量恰好是这个数码的成员，再读出并填充 `domAt`{.Agda}。
 
-**引理** (`memberOf`{.Agda}) 属于 `env g`{.Agda} 的对 `pr x y`{.Agda} 来自某个下标 `i`{.Agda}：`x`{.Agda} 是 `i`{.Agda} 的数码，`y`{.Agda} 等于 `g i`{.Agda}。结论是层化存在量化，因为用 `sett`{.Agda} 构造的集合的成员关系只记录存在一个生成条目。
+**引理** (`memberOf`{.Agda}) 属于 `env g`{.Agda} 的对 `pr x y`{.Agda} 来自某个下标 `i`{.Agda}：`x`{.Agda} 是 `i`{.Agda} 的数码，`y`{.Agda} 等于 `g i`{.Agda}。结论是层化存在量化，因为用 [sett](V.Hierarchy.html#V♯.sett){.Agda} 构造的集合的成员关系只记录存在一个生成条目。
 <!--ja-->
 ## 環境からアリティを読む
 
 名前はパラメータを環境として保持する。それは、族 `g : Fin k → V♯`{.Agda} に対する対 `pr (# (toℕ i)) (g i)`{.Agda} 全体の集合 `env g`{.Agda} である。その定義域は数項 `# k`{.Agda}、すなわちアリティであるべきだ。論理式 `domAt e d`{.Agda} は、`d`{.Agda} が `e`{.Agda} のグラフに含まれる対の第一成分の集合であることを述べる。まず集合のレベルで、グラフの第一成分がちょうどこの数項の要素であることを示し、それから `domAt`{.Agda} を読み、また満たす。
 
-**補題** (`memberOf`{.Agda}) `env g`{.Agda} に属する対 `pr x y`{.Agda} は、ある添字 `i`{.Agda} から来る。`x`{.Agda} は `i`{.Agda} の数項であり、`y`{.Agda} は `g i`{.Agda} に等しい。`sett`{.Agda} で作られた集合への所属は生成する項目の存在しか記録しないので、結論は層化存在量化である。
+**補題** (`memberOf`{.Agda}) `env g`{.Agda} に属する対 `pr x y`{.Agda} は、ある添字 `i`{.Agda} から来る。`x`{.Agda} は `i`{.Agda} の数項であり、`y`{.Agda} は `g i`{.Agda} に等しい。[sett](V.Hierarchy.html#V♯.sett){.Agda} で作られた集合への所属は生成する項目の存在しか記録しないので、結論は層化存在量化である。
 <!--/-->
 
 ```agda
@@ -777,7 +778,7 @@ module _ {n : ℕ} (e d : Fin n) (γ : Vec S n)
 <!--/-->
 
 ```agda
-  domAt-numeral : ⟨ γ ⊨ domAt e d ⟩♯ → (lookup d γ) .fst ≡ # k
+  domAt-numeral : ⟨ γ ⊨̃ domAt e d ⟩♯ → (lookup d γ) .fst ≡ # k
 ```
 
 <!--en-->
@@ -858,7 +859,7 @@ The two implications give, by `Ω♯⁺≡`{.Agda}, the equality of the two memb
 <!--/-->
 
 ```agda
-  domAt-fill : (lookup d γ) .fst ≡ # k → ⟨ γ ⊨ domAt e d ⟩♯
+  domAt-fill : (lookup d γ) .fst ≡ # k → ⟨ γ ⊨̃ domAt e d ⟩♯
 ```
 
 <!--en-->
@@ -991,7 +992,7 @@ The tower entry must be the tower of environments over the carrier. `TowerHolds.
 <!--/-->
 
 ```agda
-    htow : ∀ {m} (φ : Formula S m) → ⟨ fr φ ⊨ towerAt Ei Bi (NN f0) ⟩♯
+    htow : ∀ {m} (φ : Formula S m) → ⟨ fr φ ⊨̃ towerAt Ei Bi (NN f0) ⟩♯
     htow φ = TowerHolds.holds Ei Bi (NN f0) (fr φ) Bs refl refl refl
 ```
 
@@ -1004,7 +1005,7 @@ The domain of the table must be the slot of keys, that is, `domAt Ti Ci`{.Agda} 
 <!--/-->
 
 ```agda
-    hdom : ∀ {m} (φ : Formula S m) → ⟨ fr φ ⊨ domAt Ti Ci ⟩♯
+    hdom : ∀ {m} (φ : Formula S m) → ⟨ fr φ ⊨̃ domAt Ti Ci ⟩♯
     hdom φ = domAt-intro Ti Ci (fr φ)
       (λ z → (λ h → recΩ (z .fst ∈ (slot Bs φ) .fst)
                  (λ { (w , hw) → inSlot Bs φ (z .fst) (w .fst) hw }) h)
@@ -1023,7 +1024,7 @@ The domain of the table must be the slot of keys, that is, `domAt Ti Ci`{.Agda} 
   graphAt-value : ∀ {m} (ψ : Formula ⟪ Bs .fst ⟫ m)
                 → (lookup x γ) .fst ≡ (keyS Bs ψ) .fst
                 → (lookup y γ) .fst ≡ (Sat Bs (mapFo (asConst Bs) ψ)) .fst
-                → ⟨ γ ⊨ satGraphAt B x y ⟩♯
+                → ⟨ γ ⊨̃ satGraphAt B x y ⟩♯
 ```
 
 <!--en-->
@@ -1121,7 +1122,7 @@ Here `φ`{.Agda} is the formula `ψ`{.Agda} regarded in the constructible univer
 ```agda
   graphAt-only : ∀ {m} (ψ : Formula ⟪ Bs .fst ⟫ m)
                → (lookup x γ) .fst ≡ (keyS Bs ψ) .fst
-               → ⟨ γ ⊨ satGraphAt B x y ⟩♯
+               → ⟨ γ ⊨̃ satGraphAt B x y ⟩♯
                → (lookup y γ) .fst ≡ (Sat Bs (mapFo (asConst Bs) ψ)) .fst
 ```
 
@@ -1313,8 +1314,8 @@ The first two conditions are the satisfactions of the clauses for `c`{.Agda} and
 <!--/-->
 
 ```agda
-    ( ⟨ (c ∷ z ∷ γ) ⊨ consAtL zero (suc zero) (sh2 e) ⟩♯
-    × ( ⟨ (k ∷ c ∷ z ∷ γ) ⊨ domAt (suc zero) zero ⟩♯
+    ( ⟨ (c ∷ z ∷ γ) ⊨̃ consAtL zero (suc zero) (sh2 e) ⟩♯
+    × ( ⟨ (k ∷ c ∷ z ∷ γ) ⊨̃ domAt (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -1339,7 +1340,7 @@ Last, `v`{.Agda} is the value that the satisfaction graph assigns to the key, an
 <!--/-->
 
 ```agda
-          × ( ⟨ (v ∷ key ∷ k ∷ c ∷ z ∷ γ) ⊨ satGraphAt (sh5 B) (suc zero) zero ⟩♯
+          × ( ⟨ (v ∷ key ∷ k ∷ c ∷ z ∷ γ) ⊨̃ satGraphAt (sh5 B) (suc zero) zero ⟩♯
             × c .fst ∈ᵗ v .fst ) ) ) ) )
 ```
 
@@ -1353,7 +1354,7 @@ Last, `v`{.Agda} is the value that the satisfaction graph assigns to the key, an
 
 ```agda
   DenoteBody-in : (z : S) → z .fst ∈ᵗ (lookup B γ) .fst → DenoteOf z
-                → ⟨ (z ∷ γ) ⊨ DenoteBody B C s e ⟩♯
+                → ⟨ (z ∷ γ) ⊨̃ DenoteBody B C s e ⟩♯
 ```
 
 <!--en-->
@@ -1380,7 +1381,7 @@ Last, `v`{.Agda} is the value that the satisfaction graph assigns to the key, an
 <!--/-->
 
 ```agda
-  DenoteBody-out : (z : S) → ⟨ (z ∷ γ) ⊨ DenoteBody B C s e ⟩♯
+  DenoteBody-out : (z : S) → ⟨ (z ∷ γ) ⊨̃ DenoteBody B C s e ⟩♯
                  → z .fst ∈ᵗ (lookup B γ) .fst × ∥ DenoteOf z ∥♯[ ℓ ]
 ```
 
@@ -1453,9 +1454,9 @@ module _ {n : ℕ} (B C C₀ s a e d : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  NameAt-in : ⟨ γ ⊨ FreeAt C₀ s a ⟩♯
+  NameAt-in : ⟨ γ ⊨̃ FreeAt C₀ s a ⟩♯
             → (lookup a γ) .fst ∈ᵗ ω
-            → ⟨ γ ⊨ envOverAt e a B ⟩♯
+            → ⟨ γ ⊨̃ envOverAt e a B ⟩♯
 ```
 
 <!--en-->
@@ -1471,7 +1472,7 @@ The last conjunct is replaced by two implications that describe the denotation. 
                → z .fst ∈ᵗ (lookup B γ) .fst × DenoteOf B C s e γ z)
             → ((z : S) → z .fst ∈ᵗ (lookup B γ) .fst → DenoteOf B C s e γ z
                → z .fst ∈ᵗ (lookup d γ) .fst)
-            → ⟨ γ ⊨ NameAt B C C₀ s a e d ⟩♯
+            → ⟨ γ ⊨̃ NameAt B C C₀ s a e d ⟩♯
 ```
 
 <!--en-->
@@ -1629,9 +1630,9 @@ The body under the agreement quantifier requires one value `x`{.Agda} that both 
 ```agda
     Inner : (i u v : S) → Type (ℓ-suc ℓ)
     Inner i u v =
-      ⟨ (v ∷ u ∷ i ∷ γ) ⊨ appAt (sh3 e₁) (suc (suc zero)) (suc zero) ⟩♯
-      × ( ⟨ (v ∷ u ∷ i ∷ γ) ⊨ appAt (sh3 e₂) (suc (suc zero)) zero ⟩♯
-        × ( ⟨ (v ∷ u ∷ i ∷ γ) ⊨ appAt (sh3 P) (suc zero) zero ⟩♯
+      ⟨ (v ∷ u ∷ i ∷ γ) ⊨̃ appAt (sh3 e₁) (suc (suc zero)) (suc zero) ⟩♯
+      × ( ⟨ (v ∷ u ∷ i ∷ γ) ⊨̃ appAt (sh3 e₂) (suc (suc zero)) zero ⟩♯
+        × ( ⟨ (v ∷ u ∷ i ∷ γ) ⊨̃ appAt (sh3 P) (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -1644,7 +1645,7 @@ The last component is the agreement below `i`{.Agda}: for every member `j`{.Agda
 
 ```agda
           × ((j : S) → j .fst ∈ᵗ i .fst
-             → ∥ Σ[ x ∶ S ] ⟨ (x ∷ j ∷ v ∷ u ∷ i ∷ γ) ⊨ Body ⟩♯ ∥♯[ ℓ ]) ) )
+             → ∥ Σ[ x ∶ S ] ⟨ (x ∷ j ∷ v ∷ u ∷ i ∷ γ) ⊨̃ Body ⟩♯ ∥♯[ ℓ ]) ) )
 ```
 
 <!--en-->
@@ -1743,7 +1744,7 @@ The second satisfaction, for `e₂`{.Agda}, is converted in the same way, and th
 ```agda
     unpack : (i u v : S) → Agrees i
            → (j : S) → j .fst ∈ᵗ i .fst
-           → ∥ Σ[ x ∶ S ] ⟨ (x ∷ j ∷ v ∷ u ∷ i ∷ γ) ⊨ Body ⟩♯ ∥♯[ ℓ ]
+           → ∥ Σ[ x ∶ S ] ⟨ (x ∷ j ∷ v ∷ u ∷ i ∷ γ) ⊨̃ Body ⟩♯ ∥♯[ ℓ ]
     unpack i u v hj j hj' = map♯
 ```
 
@@ -1784,7 +1785,7 @@ The second application is treated in the same way, and `map♯`{.Agda} is applie
 <!--/-->
 
 ```agda
-  LexAt-in : Differs → ⟨ γ ⊨ LexAt P a e₁ e₂ ⟩♯
+  LexAt-in : Differs → ⟨ γ ⊨̃ LexAt P a e₁ e₂ ⟩♯
 ```
 
 <!--en-->
@@ -1849,7 +1850,7 @@ The extended environment with the three new entries is named `γ₃`{.Agda}.
 <!--/-->
 
 ```agda
-  LexAt-out : ⟨ γ ⊨ LexAt P a e₁ e₂ ⟩♯ → ∥ Differs ∥♯[ ℓ ]
+  LexAt-out : ⟨ γ ⊨̃ LexAt P a e₁ e₂ ⟩♯ → ∥ Differs ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -1955,11 +1956,11 @@ The function `atIndex`{.Agda} receives an actual position `i`{.Agda}, its member
 </details>
 
 <!--en-->
-The formula `≺At`{.Agda} has the three cases of the order of names. Their decoded form is `Below`{.Agda}, a sum over the cases, and we prove that `≺At`{.Agda} holds exactly when `Below`{.Agda} does, with the relation at `R`{.Agda} and the order of parameters at `P`{.Agda} still arbitrary.
+The formula `≺At`{.Agda} has the three cases of the order of names. Their decoded form is `NameOrderCases`{.Agda}, a sum over the cases, and we prove that `≺At`{.Agda} holds exactly when `NameOrderCases`{.Agda} does, with the relation at `R`{.Agda} and the order of parameters at `P`{.Agda} still arbitrary.
 <!--zh-->
-公式 `≺At`{.Agda} 含有名字次序的三种情形。它们的解码形式是 `Below`{.Agda}，即按情形取的和；我们证明 `≺At`{.Agda} 成立当且仅当 `Below`{.Agda} 成立，这里 `R`{.Agda} 处的关系和 `P`{.Agda} 处的参数序仍是任意的。
+公式 `≺At`{.Agda} 含有名字次序的三种情形。它们的解码形式是 `NameOrderCases`{.Agda}，即按情形取的和；我们证明 `≺At`{.Agda} 成立当且仅当 `NameOrderCases`{.Agda} 成立，这里 `R`{.Agda} 处的关系和 `P`{.Agda} 处的参数序仍是任意的。
 <!--ja-->
-論理式 `≺At`{.Agda} は名前の順序の三つの場合をもつ。その復号した形が `Below`{.Agda}、すなわち場合ごとの直和であり、`≺At`{.Agda} が成り立つことと `Below`{.Agda} が成り立つことが同値であることを示す。このとき `R`{.Agda} の関係と `P`{.Agda} のパラメータの順序は任意のままである。
+論理式 `≺At`{.Agda} は名前の順序の三つの場合をもつ。その復号した形が `NameOrderCases`{.Agda}、すなわち場合ごとの直和であり、`≺At`{.Agda} が成り立つことと `NameOrderCases`{.Agda} が成り立つことが同値であることを示す。このとき `R`{.Agda} の関係と `P`{.Agda} のパラメータの順序は任意のままである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1971,16 +1972,16 @@ module _ {n : ℕ} (R P s₁ a₁ e₁ s₂ a₂ e₂ : Fin n) (γ : Vec S n) wh
 <div class="submodule-fold-content">
 
 <!--en-->
-**Definition** (`Below`{.Agda}) The first case is that the pair of the two codes belongs to the relation at `R`{.Agda}.
+**Definition** (`NameOrderCases`{.Agda}) The first case is that the pair of the two codes belongs to the relation at `R`{.Agda}.
 <!--zh-->
-**定义** (`Below`{.Agda}) 第一种情形是两个码的对属于 `R`{.Agda} 处的关系。
+**定义** (`NameOrderCases`{.Agda}) 第一种情形是两个码的对属于 `R`{.Agda} 处的关系。
 <!--ja-->
-**定義** (`Below`{.Agda}) 第一の場合は、二つの符号の対が `R`{.Agda} の関係に属することである。
+**定義** (`NameOrderCases`{.Agda}) 第一の場合は、二つの符号の対が `R`{.Agda} の関係に属することである。
 <!--/-->
 
 ```agda
-  Below : Type (ℓ-suc ℓ)
-  Below = (pr ((lookup s₁ γ) .fst) ((lookup s₂ γ) .fst) ∈ᵗ (lookup R γ) .fst)
+  NameOrderCases : Type (ℓ-suc ℓ)
+  NameOrderCases = (pr ((lookup s₁ γ) .fst) ((lookup s₂ γ) .fst) ∈ᵗ (lookup R γ) .fst)
 ```
 
 <!--en-->
@@ -2010,15 +2011,15 @@ In the third case the codes and the arities are equal, and the parameter environ
 ```
 
 <!--en-->
-**Lemma** (`≺At-in`{.Agda}) Each case of `Below`{.Agda} gives a satisfaction of `≺At`{.Agda}.
+**Lemma** (`≺At-in`{.Agda}) Each case of `NameOrderCases`{.Agda} gives a satisfaction of `≺At`{.Agda}.
 <!--zh-->
-**引理** (`≺At-in`{.Agda}) `Below`{.Agda} 的每种情形都给出 `≺At`{.Agda} 的满足。
+**引理** (`≺At-in`{.Agda}) `NameOrderCases`{.Agda} 的每种情形都给出 `≺At`{.Agda} 的满足。
 <!--ja-->
-**補題** (`≺At-in`{.Agda}) `Below`{.Agda} の各場合から `≺At`{.Agda} の充足が得られる。
+**補題** (`≺At-in`{.Agda}) `NameOrderCases`{.Agda} の各場合から `≺At`{.Agda} の充足が得られる。
 <!--/-->
 
 ```agda
-  ≺At-in : Below → ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
+  ≺At-in : NameOrderCases → ⟨ γ ⊨̃ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
 ```
 
 <!--en-->
@@ -2060,15 +2061,15 @@ In the third case the difference is turned into a satisfaction of `LexAt`{.Agda}
 ```
 
 <!--en-->
-**Lemma** (`≺At-out`{.Agda}) Conversely, a satisfaction of `≺At`{.Agda} gives `Below`{.Agda}, under a sheaf existential.
+**Lemma** (`≺At-out`{.Agda}) Conversely, a satisfaction of `≺At`{.Agda} gives `NameOrderCases`{.Agda}, under a sheaf existential.
 <!--zh-->
-**引理** (`≺At-out`{.Agda}) 反过来，`≺At`{.Agda} 的满足在层化存在量化之下给出 `Below`{.Agda}。
+**引理** (`≺At-out`{.Agda}) 反过来，`≺At`{.Agda} 的满足在层化存在量化之下给出 `NameOrderCases`{.Agda}。
 <!--ja-->
-**補題** (`≺At-out`{.Agda}) 逆に、`≺At`{.Agda} の充足は、層化存在量化の下で `Below`{.Agda} を与える。
+**補題** (`≺At-out`{.Agda}) 逆に、`≺At`{.Agda} の充足は、層化存在量化の下で `NameOrderCases`{.Agda} を与える。
 <!--/-->
 
 ```agda
-  ≺At-out : ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ Below ∥♯[ ℓ ]
+  ≺At-out : ⟨ γ ⊨̃ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -2096,16 +2097,16 @@ The function `inner`{.Agda} handles equal codes. It receives the equation of the
     inner : ((lookup s₂ γ) .fst ≡ (lookup s₁ γ) .fst)
           → ((lookup a₁ γ) .fst ∈ᵗ (lookup a₂ γ) .fst)
           ⊎ ( ((lookup a₂ γ) .fst ≡ (lookup a₁ γ) .fst)
-            × ⟨ γ ⊨ LexAt P a₁ e₁ e₂ ⟩♯ )
-          → ∥ Below ∥♯[ ℓ ]
+            × ⟨ γ ⊨̃ LexAt P a₁ e₁ e₂ ⟩♯ )
+          → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
 
 <!--en-->
-The arity case is immediate. In the parameter case `LexAt-out`{.Agda} gives `Differs`{.Agda} under a sheaf existential, which `map♯`{.Agda} places into `Below`{.Agda}.
+The arity case is immediate. In the parameter case `LexAt-out`{.Agda} gives `Differs`{.Agda} under a sheaf existential, which `map♯`{.Agda} places into `NameOrderCases`{.Agda}.
 <!--zh-->
-元数情形是直接的。在参数情形中，`LexAt-out`{.Agda} 在层化存在量化之下给出 `Differs`{.Agda}，`map♯`{.Agda} 把它放入 `Below`{.Agda}。
+元数情形是直接的。在参数情形中，`LexAt-out`{.Agda} 在层化存在量化之下给出 `Differs`{.Agda}，`map♯`{.Agda} 把它放入 `NameOrderCases`{.Agda}。
 <!--ja-->
-アリティの場合は直ちに従う。パラメータの場合は、`LexAt-out`{.Agda} が層化存在量化の下で `Differs`{.Agda} を与え、`map♯`{.Agda} がそれを `Below`{.Agda} に入れる。
+アリティの場合は直ちに従う。パラメータの場合は、`LexAt-out`{.Agda} が層化存在量化の下で `Differs`{.Agda} を与え、`map♯`{.Agda} がそれを `NameOrderCases`{.Agda} に入れる。
 <!--/-->
 
 ```agda
@@ -2123,11 +2124,11 @@ The function `outer`{.Agda} receives the outer disjunction as a sum: a satisfact
 <!--/-->
 
 ```agda
-    outer : ⟨ γ ⊨ appAt R s₁ s₂ ⟩♯
+    outer : ⟨ γ ⊨̃ appAt R s₁ s₂ ⟩♯
           ⊎ ( ((lookup s₂ γ) .fst ≡ (lookup s₁ γ) .fst)
-            × ⟨ γ ⊨ ( (var a₁ ∈̇ var a₂)
+            × ⟨ γ ⊨̃ ( (var a₁ ∈̇ var a₂)
                     ∨̇ ( (var a₂ ≐ var a₁) ∧̇ LexAt P a₁ e₁ e₂ ) ) ⟩♯ )
-          → ∥ Below ∥♯[ ℓ ]
+          → ∥ NameOrderCases ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -2269,7 +2270,7 @@ module _ {n : ℕ} (φ : Formula S (suc (suc (suc (suc (suc (suc n))))))) (γ : 
 ```agda
   Six : Type (ℓ-suc ℓ)
   Six = Σ[ s₁ ∶ S ] Σ[ k₁ ∶ S ] Σ[ p₁ ∶ S ] Σ[ s₂ ∶ S ] Σ[ k₂ ∶ S ] Σ[ p₂ ∶ S ]
-          ⟨ (p₂ ∷ k₂ ∷ s₂ ∷ p₁ ∷ k₁ ∷ s₁ ∷ γ) ⊨ φ ⟩♯
+          ⟨ (p₂ ∷ k₂ ∷ s₂ ∷ p₁ ∷ k₁ ∷ s₁ ∷ γ) ⊨̃ φ ⟩♯
 ```
 
 <!--en-->
@@ -2281,7 +2282,7 @@ module _ {n : ℕ} (φ : Formula S (suc (suc (suc (suc (suc (suc n))))))) (γ : 
 <!--/-->
 
 ```agda
-  ∃₆-in : Six → ⟨ γ ⊨ ∃₆ φ ⟩♯
+  ∃₆-in : Six → ⟨ γ ⊨̃ ∃₆ φ ⟩♯
   ∃₆-in (s₁ , (k₁ , (p₁ , (s₂ , (k₂ , (p₂ , h)))))) =
     ∣ s₁ , ∣ k₁ , ∣ p₁ , ∣ s₂ , ∣ k₂ , ∣ p₂ , h ∣♯ ∣♯ ∣♯ ∣♯ ∣♯ ∣♯
 ```
@@ -2295,7 +2296,7 @@ module _ {n : ℕ} (φ : Formula S (suc (suc (suc (suc (suc (suc n))))))) (γ : 
 <!--/-->
 
 ```agda
-  ∃₆-out : ⟨ γ ⊨ ∃₆ φ ⟩♯ → ∥ Six ∥♯[ ℓ ]
+  ∃₆-out : ⟨ γ ⊨̃ ∃₆ φ ⟩♯ → ∥ Six ∥♯[ ℓ ]
   ∃₆-out = exists-map (λ s₁ →
     exists-map (λ k₁ →
 ```
@@ -2397,7 +2398,7 @@ module _ {n : ℕ} (R P B C C₀ x y : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  StepAt-in : StepOf → ⟨ γ ⊨ StepAt R P B C C₀ x y ⟩♯
+  StepAt-in : StepOf → ⟨ γ ⊨̃ StepAt R P B C C₀ x y ⟩♯
   StepAt-in = ∃₆-in (StepBody R P B C C₀ x y) γ
 ```
 
@@ -2410,7 +2411,7 @@ module _ {n : ℕ} (R P B C C₀ x y : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  StepAt-out : ⟨ γ ⊨ StepAt R P B C C₀ x y ⟩♯ → ∥ StepOf ∥♯[ ℓ ]
+  StepAt-out : ⟨ γ ⊨̃ StepAt R P B C C₀ x y ⟩♯ → ∥ StepOf ∥♯[ ℓ ]
   StepAt-out = ∃₆-out (StepBody R P B C C₀ x y) γ
 ```
 
@@ -2420,15 +2421,15 @@ module _ {n : ℕ} (R P B C C₀ x y : Fin n) (γ : Vec S n) where
 <!--en-->
 ## Adequacy of the order of names
 
-So far `≺At`{.Agda} has been compared only with its decoded cases `Below`{.Agda}. It remains to compare it with the order of the meta-level names, defined for a constructible set `A`{.Agda} and a strict well-order `w`{.Agda} of its elements. In an environment a name is represented by its code, by the numeral of its arity and by the graph of its parameters, and the orders of codes and of parameters are represented by sets of pairs. We prove that a name below another in the meta-level order gives a satisfaction of `≺At`{.Agda} for the entries that represent them (`order-in`{.Agda}), and that a satisfaction of `≺At`{.Agda} gives, under a sheaf existential, the meta-level order (`order-out`{.Agda}). The module `Adequacy`{.Agda} fixes the set `A`{.Agda}, a proof `pA`{.Agda} that it is constructible and the order `w`{.Agda}.
+So far `≺At`{.Agda} has been compared only with its decoded cases `NameOrderCases`{.Agda}. It remains to compare it with the order of the meta-level names, defined for a constructible set `A`{.Agda} and a strict well-order `w`{.Agda} of its elements. In an environment a name is represented by its code, by the numeral of its arity and by the graph of its parameters, and the orders of codes and of parameters are represented by sets of pairs. We prove that a name below another in the meta-level order gives a satisfaction of `≺At`{.Agda} for the entries that represent them (`order-in`{.Agda}), and that a satisfaction of `≺At`{.Agda} gives, under a sheaf existential, the meta-level order (`order-out`{.Agda}). The module `Adequacy`{.Agda} fixes the set `A`{.Agda}, a proof `pA`{.Agda} that it is constructible and the order `w`{.Agda}.
 <!--zh-->
 ## 名字次序的充分性
 
-到目前为止，`≺At`{.Agda} 只与它的解码情形 `Below`{.Agda} 作过比较。还需要把它与元层名字的次序比较，这个次序是为可构造集合 `A`{.Agda} 及其元素上的严格良序 `w`{.Agda} 而定义的。在环境中，名字由它的码、元数的数码以及参数的图来表示，码的次序与参数的次序则由对的集合来表示。我们证明：按元层次序一个名字小于另一个名字，就给出表示它们的条目满足 `≺At`{.Agda} (`order-in`{.Agda})；而 `≺At`{.Agda} 的满足在层化存在量化之下给出元层次序 (`order-out`{.Agda})。模块 `Adequacy`{.Agda} 固定集合 `A`{.Agda}、它可构造的证明 `pA`{.Agda} 与次序 `w`{.Agda}。
+到目前为止，`≺At`{.Agda} 只与它的解码情形 `NameOrderCases`{.Agda} 作过比较。还需要把它与元层名字的次序比较，这个次序是为可构造集合 `A`{.Agda} 及其元素上的严格良序 `w`{.Agda} 而定义的。在环境中，名字由它的码、元数的数码以及参数的图来表示，码的次序与参数的次序则由对的集合来表示。我们证明：按元层次序一个名字小于另一个名字，就给出表示它们的条目满足 `≺At`{.Agda} (`order-in`{.Agda})；而 `≺At`{.Agda} 的满足在层化存在量化之下给出元层次序 (`order-out`{.Agda})。模块 `Adequacy`{.Agda} 固定集合 `A`{.Agda}、它可构造的证明 `pA`{.Agda} 与次序 `w`{.Agda}。
 <!--ja-->
 ## 名前の順序の妥当性
 
-ここまでは、`≺At`{.Agda} を復号した場合 `Below`{.Agda} とだけ比べてきた。残るのは、メタレベルの名前の順序との比較である。この順序は、構成可能集合 `A`{.Agda} とその要素の上の狭義整列順序 `w`{.Agda} に対して定義される。環境の中では、名前はその符号、アリティの数項、パラメータのグラフで表され、符号の順序とパラメータの順序は対の集合で表される。メタレベルの順序である名前が別の名前より小さければ、それらを表す項目について `≺At`{.Agda} の充足が得られること (`order-in`{.Agda})、そして `≺At`{.Agda} の充足から、層化存在量化の下でメタレベルの順序が得られること (`order-out`{.Agda}) を証明する。モジュール `Adequacy`{.Agda} は、集合 `A`{.Agda}、それが構成可能であることの証明 `pA`{.Agda}、順序 `w`{.Agda} を固定する。
+ここまでは、`≺At`{.Agda} を復号した場合 `NameOrderCases`{.Agda} とだけ比べてきた。残るのは、メタレベルの名前の順序との比較である。この順序は、構成可能集合 `A`{.Agda} とその要素の上の狭義整列順序 `w`{.Agda} に対して定義される。環境の中では、名前はその符号、アリティの数項、パラメータのグラフで表され、符号の順序とパラメータの順序は対の集合で表される。メタレベルの順序である名前が別の名前より小さければ、それらを表す項目について `≺At`{.Agda} の充足が得られること (`order-in`{.Agda})、そして `≺At`{.Agda} の充足から、層化存在量化の下でメタレベルの順序が得られること (`order-out`{.Agda}) を証明する。モジュール `Adequacy`{.Agda} は、集合 `A`{.Agda}、それが構成可能であることの証明 `pA`{.Agda}、順序 `w`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -3179,7 +3180,7 @@ The entries at `e₁`{.Agda} and `e₂`{.Agda} are the environments of their par
 <!--/-->
 
 ```agda
-      order-in : t₁ ≺ₙ t₂ → ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
+      order-in : t₁ ≺ₙ t₂ → ⟨ γ ⊨̃ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯
 ```
 
 <!--en-->
@@ -3203,7 +3204,7 @@ In the second case the codes are equal, and `codeBack`{.Agda} gives the equation
 <!--zh-->
 第二种情形中，码相等，`codeBack`{.Agda} 给出条目之间的等式。`t₁`{.Agda} 的元数小于 `t₂`{.Agda} 的元数，所以 `#mono`{.Agda} 把前者的数码放进后者，再由 `qa₁`{.Agda} 与 `qa₂`{.Agda} 移到条目上。
 <!--ja-->
-第二の場合は、符号が等しく、`codeBack`{.Agda} が項目の間の等式を与える。`t₁`{.Agda} のアリティは `t₂`{.Agda} のものより小さいので、`#mono`{.Agda} が前者の数項を後者に入れ、`qa₁`{.Agda} と `qa₂`{.Agda} がこれを項目へ移す。
+第二の場合は、符号が等しく、`codeBack`{.Agda} が項目の間の等式を与える。`t₁`{.Agda} のアリティは `t₂`{.Agda} のものより小さいので、`#mono`{.Agda} が `t₁`{.Agda} のアリティの数項を `t₂`{.Agda} のアリティの数項に入れ、`qa₁`{.Agda} と `qa₂`{.Agda} がこれを項目へ移す。
 <!--/-->
 
 ```agda
@@ -3249,21 +3250,21 @@ The parameter vectors are compared by `_≺ᵥ_`{.Agda}. The hypothesis is trans
 <!--/-->
 
 ```agda
-      order-out : ⟨ γ ⊨ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]
+      order-out : ⟨ γ ⊨̃ ≺At R P s₁ a₁ e₁ s₂ a₂ e₂ ⟩♯ → ∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]
 ```
 
 <!--en-->
-**Proof** The reading `≺At-out`{.Agda} gives `Below`{.Agda} under a sheaf existential. The goal is again a sheaf existential, so `bind♯`{.Agda} applies the function `read`{.Agda}, which treats the three cases.
+**Proof** The reading `≺At-out`{.Agda} gives `NameOrderCases`{.Agda} under a sheaf existential. The goal is again a sheaf existential, so `bind♯`{.Agda} applies the function `read`{.Agda}, which treats the three cases.
 <!--zh-->
-**证明** 读法 `≺At-out`{.Agda} 在层化存在量化之下给出 `Below`{.Agda}。目标仍是层化存在量化，所以 `bind♯`{.Agda} 应用函数 `read`{.Agda}，它处理三种情形。
+**证明** 读法 `≺At-out`{.Agda} 在层化存在量化之下给出 `NameOrderCases`{.Agda}。目标仍是层化存在量化，所以 `bind♯`{.Agda} 应用函数 `read`{.Agda}，它处理三种情形。
 <!--ja-->
-**証明** 読解 `≺At-out`{.Agda} は、層化存在量化の下で `Below`{.Agda} を与える。目標もまた層化存在量化なので、`bind♯`{.Agda} が三つの場合を扱う関数 `read`{.Agda} を適用する。
+**証明** 読解 `≺At-out`{.Agda} は、層化存在量化の下で `NameOrderCases`{.Agda} を与える。目標もまた層化存在量化なので、`bind♯`{.Agda} が三つの場合を扱う関数 `read`{.Agda} を適用する。
 <!--/-->
 
 ```agda
       order-out h = bind♯ (≺At-out R P s₁ a₁ e₁ s₂ a₂ e₂ γ h) read
         where
-        read : Below R P s₁ a₁ e₁ s₂ a₂ e₂ γ → ∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]
+        read : NameOrderCases R P s₁ a₁ e₁ s₂ a₂ e₂ γ → ∥ t₁ ≺ₙ t₂ ∥♯[ ℓ ]
 ```
 
 <!--en-->

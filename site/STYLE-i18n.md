@@ -100,6 +100,14 @@ CJK prose (zh and ja) follows the repository's house style enforced by
 CJK characters. Japanese prose consistently uses plain style (である体). It does not use polite
 です・ます forms. Agda code blocks are English-only. See the gate commands in `Makefile`.
 
+Japanese renders predecessor as `前者` and successor as `後者`, which are also
+the ordinary words for "the former" and "the latter". Where a passage can read
+either word as predecessor or successor (accessibility, recursion along a
+relation, ordinals, numerals, stages, or a case split on `sucV`), do not use
+`前者` / `後者` as anaphora: name the referent, or write `第一の場合` / `第二の場合`
+for a two-way case split. The fixed parameter sentence `後者は、本書が…` stays,
+because the next words name a principle (owner decision, 2026-10-11).
+
 In Chinese first-order syntax, pair **`变元`** with **`常元`**: use `变元位置`,
 `自由变元`, `约束变元`, `常元名` and `常元域` consistently. This distinguishes
 object-language symbols from a general mathematical or Agda `变量` and from a fixed quantity
@@ -242,7 +250,7 @@ Later examples keep ordinary `{.Agda}` markup. Never author a transformed label
 such as `n⁺³` in place of its source expression.
 
 When the reader-facing label differs from the declaration name, use
-`[V](V.Hierarchy.html#𝒮ᵥ){.Agda}`. The link and type hover resolve to `𝒮ᵥ`, while
+`[V](V.Hierarchy.html#𝒮̃ᵥ){.Agda}`. The link and type hover resolve to `𝒮̃ᵥ`, while
 the prose displays `V`. The target must be an internal Agda declaration.
 
 In every chapter, including `Origin`, an unboxed Agda link may label only
@@ -347,7 +355,7 @@ explicit configuration. Pending occurrences are errors except for the following
 explicitly authorized migration policy.
 
 The opening chapters (`Origin`, `Base.Prelude`, `Base.DoubleNegationSheaf`,
-`Base.InternalLEM`, `Base.Resizing`, `Base.ResizedLEM`) stay strict. Existing inline LaTeX in later chapters may be
+`Base.InternalClassical`, `Base.Resizing`) stay strict. Existing inline LaTeX in later chapters may be
 temporarily allowed only by an explicit `temporary` record in the same registry,
 with `until: "human_reviewed"`. The authoritative state is `human_reviewed` in
 `site/reading-catalog.json`. While false, source edits and bulk replacements do

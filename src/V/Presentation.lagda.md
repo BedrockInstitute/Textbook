@@ -12,16 +12,15 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( Ω♯Resizing )
-open import Base.InternalLEM using ( isEssSmall )
+open import Base.Resizing using ( Ω♯Resizing; isEssSmall )
 ```
 
 <!--en-->
-This chapter shows that every set of `V♯`{.Agda} is small: its type of members is equivalent to a type of universe level `ℓ`{.Agda}. Each set thus has a canonical presentation `⟪_⟫`{.Agda}, embedded in the hierarchy by `⟪_⟫↪`{.Agda}, and a small form `_∈ₛ_`{.Agda} of membership. The characteristic map of a set codes membership through the small truth values of the bisimulation `_~_`{.Agda}, and only these codes need a small type; membership itself is small with no assumption (`∈-small`{.Agda}). The presentations are sheaves, and a member that is the unique one satisfying a condition valued in null propositions can be extracted from a sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter shows that every set of `V♯`{.Agda} is small: its type of members is equivalent to a type of universe level `ℓ`{.Agda}. Each set thus has a canonical presentation `⟪_⟫`{.Agda}, embedded in the hierarchy by `⟪_⟫↪`{.Agda}, and a small form `_∈ₛ_`{.Agda} of membership. The characteristic map of a set codes membership through the small truth values of the bisimulation `_~_`{.Agda}, and only these codes need a small type; membership itself is small with no assumption (`∈-small`{.Agda}). The presentations are sheaves, and a member that is the unique one satisfying a condition valued in null propositions can be extracted from a sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章证明 `V♯`{.Agda} 的每个集合都是小的：其元素类型等价于宇宙等级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。集合的特征映射经由互模拟 `_~_`{.Agda} 的小真值为成员关系编码，只有这些编码需要一个小类型；成员关系本身无需假设就是小的 (`∈-small`{.Agda})。这些呈现是[层]{.term-ref #sheaf}；若某个取值于零化命题的条件恰有唯一的元素满足，则可由层化存在量化提取出该元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章证明 `V♯`{.Agda} 的每个集合都是小的：其元素类型等价于宇宙等级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。集合的特征映射经由互模拟 `_~_`{.Agda} 的小真值为成员关系编码，只有这些编码需要一个小类型；成员关系本身无需假设就是小的 (`∈-small`{.Agda})。这些呈现是[层]{.term-ref #sheaf}；若某个取值于零化命题的条件恰有唯一的元素满足，则可由层化存在量化提取出该元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は `V♯`{.Agda} のすべての集合が小さいこと、すなわち要素の型が宇宙レベル `ℓ`{.Agda} の型と同値であることを示す。これにより各集合は正準な提示 `⟪_⟫`{.Agda} をもち、`⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、帰属関係の小さい版 `_∈ₛ_`{.Agda} も得られる。集合の特性写像は双模倣 `_~_`{.Agda} の小さな真理値を通して帰属関係を符号化し、小さな型を必要とするのはこの符号だけである。帰属関係そのものは仮定なしに小さい (`∈-small`{.Agda})。提示は層であり、零化命題に値をとる条件を満たす要素が一意に定まるとき、層化存在量化からその要素を取り出せる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は `V♯`{.Agda} のすべての集合が小さいこと、すなわち要素の型が宇宙レベル `ℓ`{.Agda} の型と同値であることを示す。これにより各集合は正準な提示 `⟪_⟫`{.Agda} をもち、`⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、帰属関係の小さい版 `_∈ₛ_`{.Agda} も得られる。集合の特性写像は双模倣 `_~_`{.Agda} の小さな真理値を通して帰属関係を符号化し、小さな型を必要とするのはこの符号だけである。帰属関係そのものは仮定なしに小さい (`∈-small`{.Agda})。提示は層であり、零化命題に値をとる条件を満たす要素が一意に定まるとき、層化存在量化からその要素を取り出せる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -32,30 +31,30 @@ module V.Presentation {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null
         ; isSheafHProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; absurd♯; extract )
-open import Base.Resizing using ( module Encoding )
-open import Base.InternalLEM using ( hasSize; isPropIsEssSmall; ∥∥♯-small )
+open import Base.Resizing using ( isPropIsEssSmall; module Encoding )
+open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮ᵥ; elimProp; Path♯; nullPath
+  using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮̃ᵥ; elimProp; Path♯; nullPath
         ; Mem; isProp∈ᵗ; _~_; ≡→~; ~→≡; ∈-small )
 ```
 
 <!--en-->
 ## The type of members
 
-A set `v : V♯`{.Agda} comes with the type `Mem v`{.Agda} of its members, the dependent pairs of an element `z` and a proof that `z` belongs to `v`. The elements of `V♯`{.Agda} live in `Type (ℓ-suc ℓ)`{.Agda}, so `Mem v`{.Agda} does too, while a set built by `sett`{.Agda} is indexed by a type at level `ℓ`{.Agda}. The question is whether the members of every set can nevertheless be indexed at level `ℓ`{.Agda}. Membership is not index-based. By the definition of `_∈_`{.Agda}, a member of `sett X ix`{.Agda} is only a sheaf existential of an index, so a member need not be equal to any particular `ix a`{.Agda}. We first collect what membership gives for free. In the structure `𝒮ᵥ`{.Agda} it is a null proposition, and `z ∈ᵗ v`{.Agda} denotes its underlying type.
+A set `v : V♯`{.Agda} comes with the type `Mem v`{.Agda} of its members, the dependent pairs of an element `z` and a proof that `z` belongs to `v`. The elements of `V♯`{.Agda} live in `Type (ℓ-suc ℓ)`{.Agda}, so `Mem v`{.Agda} does too, while a set built by `sett`{.Agda} is indexed by a type at level `ℓ`{.Agda}. The question is whether the members of every set can nevertheless be indexed at level `ℓ`{.Agda}. Membership is not index-based. By the definition of `_∈_`{.Agda}, a member of `sett X ix`{.Agda} is only a sheaf existential of an index, so a member need not be equal to any particular `ix a`{.Agda}. We first collect what membership gives for free. In the structure `𝒮̃ᵥ`{.Agda} it is a null proposition, and `z ∈ᵗ v`{.Agda} denotes its underlying type.
 <!--zh-->
 ## 元素类型
 
-集合 `v : V♯`{.Agda} 带有它的元素类型 `Mem v`{.Agda}，即由元素 `z` 与 `z` 属于 `v` 的证明构成的依值对。`V♯`{.Agda} 的元素位于 `Type (ℓ-suc ℓ)`{.Agda}，所以 `Mem v`{.Agda} 也是如此；而由 `sett`{.Agda} 构造的集合以等级 `ℓ`{.Agda} 的类型为指标。问题是：每个集合的元素是否仍可在等级 `ℓ`{.Agda} 上编号。成员关系并不基于指标。按 `_∈_`{.Agda} 的定义，`sett X ix`{.Agda} 的元素只是一个指标的层化存在量化，所以元素未必等于某个具体的 `ix a`{.Agda}。我们先收集成员关系免费给出的东西。在结构 `𝒮ᵥ`{.Agda} 中，它是零化命题，`z ∈ᵗ v`{.Agda} 记它的底层类型。
+集合 `v : V♯`{.Agda} 带有它的元素类型 `Mem v`{.Agda}，即由元素 `z` 与 `z` 属于 `v` 的证明构成的依值对。`V♯`{.Agda} 的元素位于 `Type (ℓ-suc ℓ)`{.Agda}，所以 `Mem v`{.Agda} 也是如此；而由 `sett`{.Agda} 构造的集合以等级 `ℓ`{.Agda} 的类型为指标。问题是：每个集合的元素是否仍可在等级 `ℓ`{.Agda} 上编号。成员关系并不基于指标。按 `_∈_`{.Agda} 的定义，`sett X ix`{.Agda} 的元素只是一个指标的层化存在量化，所以元素未必等于某个具体的 `ix a`{.Agda}。我们先收集成员关系免费给出的东西。在结构 `𝒮̃ᵥ`{.Agda} 中，它是零化命题，`z ∈ᵗ v`{.Agda} 记它的底层类型。
 <!--ja-->
 ## 要素の型
 
-集合 `v : V♯`{.Agda} には、その要素の型 `Mem v`{.Agda} が伴う。これは、要素 `z` と `z` が `v` に属する証明との依存対である。`V♯`{.Agda} の要素は `Type (ℓ-suc ℓ)`{.Agda} に住むので `Mem v`{.Agda} もそうであるが、`sett`{.Agda} で作られる集合はレベル `ℓ`{.Agda} の型で添字づけられている。問いは、すべての集合の要素が、それでもレベル `ℓ`{.Agda} で添字づけられるかどうかである。帰属関係は添字に基づくものではない。`_∈_`{.Agda} の定義によれば `sett X ix`{.Agda} の要素は添字の層化存在量化にすぎず、要素が特定の `ix a`{.Agda} に等しいとは限らない。そこでまず、帰属関係が無償で与えるものを集める。構造 `𝒮ᵥ`{.Agda} では帰属関係は零化命題であり、`z ∈ᵗ v`{.Agda} はその基礎型を表す。
+集合 `v : V♯`{.Agda} には、その要素の型 `Mem v`{.Agda} が伴う。これは、要素 `z` と `z` が `v` に属する証明との依存対である。`V♯`{.Agda} の要素は `Type (ℓ-suc ℓ)`{.Agda} に住むので `Mem v`{.Agda} もそうであるが、`sett`{.Agda} で作られる集合はレベル `ℓ`{.Agda} の型で添字づけられている。問いは、すべての集合の要素が、それでもレベル `ℓ`{.Agda} で添字づけられるかどうかである。帰属関係は添字に基づくものではない。`_∈_`{.Agda} の定義によれば `sett X ix`{.Agda} の要素は添字の層化存在量化にすぎず、要素が特定の `ix a`{.Agda} に等しいとは限らない。そこでまず、帰属関係が無償で与えるものを集める。構造 `𝒮̃ᵥ`{.Agda} では帰属関係は零化命題であり、`z ∈ᵗ v`{.Agda} はその基礎型を表す。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -92,7 +91,7 @@ open import Cubical.Functions.Fibration using ( totalEquiv )
 <!--zh-->
 **引理** (`isSheaf≃`{.Agda}) 等价于[层]{.term-ref #sheaf}的类型是[层]{.term-ref #sheaf}。对不可反驳的 `P`{.Agda}，`X`{.Agda} 上的常值映射再逐点作用等价，等于先作用等价再取 `Y`{.Agda} 上的常值映射。后者是等价，因为 `Y`{.Agda} 是[层]{.term-ref #sheaf}；而与等价复合后成为等价的映射本身就是等价。
 <!--ja-->
-**補題** (`isSheaf≃`{.Agda}) 層と同値な型は層である。反論不能な `P`{.Agda} に対し、`X`{.Agda} 上の定値写像に同値を各点で作用させたものは、同値を作用させてから `Y`{.Agda} 上の定値写像を取ったものに等しい。後者は `Y`{.Agda} が層なので同値であり、同値との合成が同値になる写像はそれ自身が同値である。
+**補題** (`isSheaf≃`{.Agda}) 層と同値な型は層である。反論不能な `P`{.Agda} に対し、`X`{.Agda} 上の定値写像に同値を各点で作用させたものは、同値を作用させてから `Y`{.Agda} 上の定値写像を取ったものに等しい。この二つ目の合成は `Y`{.Agda} が層なので同値であり、同値との合成が同値になる写像はそれ自身が同値である。
 <!--/-->
 
 ```agda
@@ -289,15 +288,15 @@ Starting from a member, restricting and then gluing returns the member: the firs
 <!--en-->
 ## Members of a presented set
 
-A set `sett X ix`{.Agda} is presented by an index type `X`{.Agda} at level `ℓ`{.Agda} and an indexing map. The idea is to describe a member by what it says about each index: for an index `a`{.Agda}, the truth value of `ix a ~ w`{.Agda} in the bisimulation `_~_`{.Agda}, which is a small truth value in `Ω♯ ℓ`{.Agda}. The type `Ω♯ ℓ`{.Agda} itself lives one level above `ℓ`{.Agda}, so this coding needs the assumption. [Ω♯-resizing]{.term-ref #omega-not-not-resizing} supplies a type `Ω`{.Agda} at level `ℓ`{.Agda} equivalent to `Ω♯ ℓ`{.Agda}, with the coding maps `code`{.Agda} and `decode`{.Agda}, and opening `Encoding`{.Agda} at `Ω♯r`{.Agda} brings them into scope.
+A set `sett X ix`{.Agda} is presented by an index type `X`{.Agda} at level `ℓ`{.Agda} and an indexing map. The idea is to describe a member by what it says about each index: for an index `a`{.Agda}, the truth value of `ix a ~ w`{.Agda} in the bisimulation `_~_`{.Agda}, which is a small truth value, an element of [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} at level `ℓ`{.Agda}. The type of small truth values itself lives one level above `ℓ`{.Agda}, so this coding needs the assumption. [Ω♯-resizing]{.term-ref #omega-not-not-resizing} supplies a type `Ω`{.Agda} at level `ℓ`{.Agda} equivalent to it, with the coding maps `code`{.Agda} and `decode`{.Agda}, and opening `Encoding`{.Agda} at `Ω♯r`{.Agda} brings them into scope.
 <!--zh-->
 ## 呈现集合的元素
 
-集合 `sett X ix`{.Agda} 由等级 `ℓ`{.Agda} 的指标类型 `X`{.Agda} 和一个指标映射呈现。思路是用一个元素对每个指标所说的话来描述它：对指标 `a`{.Agda}，取互模拟 `_~_`{.Agda} 中 `ix a ~ w`{.Agda} 的真值，它是 `Ω♯ ℓ`{.Agda} 中的小真值。类型 `Ω♯ ℓ`{.Agda} 本身位于 `ℓ`{.Agda} 之上一级，所以这一编码需要那条假设。[Ω♯ 降级]{.term-ref #omega-not-not-resizing}提供等级 `ℓ`{.Agda} 上与 `Ω♯ ℓ`{.Agda} 等价的类型 `Ω`{.Agda}，以及编码映射 `code`{.Agda} 与 `decode`{.Agda}；在 `Ω♯r`{.Agda} 处打开 `Encoding`{.Agda} 就把它们引入作用域。
+集合 `sett X ix`{.Agda} 由等级 `ℓ`{.Agda} 的指标类型 `X`{.Agda} 和一个指标映射呈现。思路是用一个元素对每个指标所说的话来描述它：对指标 `a`{.Agda}，取互模拟 `_~_`{.Agda} 中 `ix a ~ w`{.Agda} 的真值，它是小真值，即等级 `ℓ`{.Agda} 上的 [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} 的元素。小真值的类型本身位于 `ℓ`{.Agda} 之上一级，所以这一编码需要那条假设。[Ω♯ 降级]{.term-ref #omega-not-not-resizing}提供等级 `ℓ`{.Agda} 上与之等价的类型 `Ω`{.Agda}，以及编码映射 `code`{.Agda} 与 `decode`{.Agda}；在 `Ω♯r`{.Agda} 处打开 `Encoding`{.Agda} 就把它们引入作用域。
 <!--ja-->
 ## 提示された集合の要素
 
-集合 `sett X ix`{.Agda} は、レベル `ℓ`{.Agda} の添字の型 `X`{.Agda} と添字づけの写像によって提示される。考え方は、要素を、各添字について何を述べるかで記述することである。添字 `a`{.Agda} に対して、双模倣 `_~_`{.Agda} における `ix a ~ w`{.Agda} の真理値を取る。これは `Ω♯ ℓ`{.Agda} の小さな真理値である。型 `Ω♯ ℓ`{.Agda} 自身は `ℓ`{.Agda} の一つ上のレベルにあるので、この符号化には仮定が必要になる。[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}は、`Ω♯ ℓ`{.Agda} と同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、符号化の写像 `code`{.Agda} および `decode`{.Agda} を与える。`Ω♯r`{.Agda} で `Encoding`{.Agda} を開けば、それらが使えるようになる。
+集合 `sett X ix`{.Agda} は、レベル `ℓ`{.Agda} の添字の型 `X`{.Agda} と添字づけの写像によって提示される。考え方は、要素を、各添字について何を述べるかで記述することである。添字 `a`{.Agda} に対して、双模倣 `_~_`{.Agda} における `ix a ~ w`{.Agda} の真理値を取る。これは小さな真理値、すなわちレベル `ℓ`{.Agda} の [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} の元である。小さな真理値の型自身は `ℓ`{.Agda} の一つ上のレベルにあるので、この符号化には仮定が必要になる。[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}は、それと同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、符号化の写像 `code`{.Agda} および `decode`{.Agda} を与える。`Ω♯r`{.Agda} で `Encoding`{.Agda} を開けば、それらが使えるようになる。
 <!--/-->
 
 ```agda
@@ -305,11 +304,11 @@ open Encoding Ω♯r
 ```
 
 <!--en-->
-**Lemma** (`isSheafΩ`{.Agda}) The coding type is a sheaf. The null propositions `Ω♯ ℓ`{.Agda} form a sheaf, and the equivalence `Ω♯r .snd`{.Agda} between `Ω`{.Agda} and `Ω♯ ℓ`{.Agda} carries the sheaf condition back by `isSheaf≃`{.Agda}.
+**Lemma** (`isSheafΩ`{.Agda}) The coding type is a sheaf. The null propositions at level `ℓ`{.Agda} form a sheaf (`isSheafHProp♯`{.Agda}), and the equivalence `Ω♯r .snd`{.Agda} between `Ω`{.Agda} and them carries the sheaf condition back by `isSheaf≃`{.Agda}.
 <!--zh-->
-**引理** (`isSheafΩ`{.Agda}) 编码类型是[层]{.term-ref #sheaf}。零化命题 `Ω♯ ℓ`{.Agda} 构成[层]{.term-ref #sheaf}，而 `Ω`{.Agda} 与 `Ω♯ ℓ`{.Agda} 之间的等价 `Ω♯r .snd`{.Agda} 经 `isSheaf≃`{.Agda} 把[层]{.term-ref #sheaf}的条件传回 `Ω`{.Agda}。
+**引理** (`isSheafΩ`{.Agda}) 编码类型是[层]{.term-ref #sheaf}。等级 `ℓ`{.Agda} 上的零化命题构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，而 `Ω`{.Agda} 与它们之间的等价 `Ω♯r .snd`{.Agda} 经 `isSheaf≃`{.Agda} 把[层]{.term-ref #sheaf}的条件传回 `Ω`{.Agda}。
 <!--ja-->
-**補題** (`isSheafΩ`{.Agda}) 符号化の型は層である。零化命題 `Ω♯ ℓ`{.Agda} は層をなし、`Ω`{.Agda} と `Ω♯ ℓ`{.Agda} の間の同値 `Ω♯r .snd`{.Agda} が、`isSheaf≃`{.Agda} によって層の条件を `Ω`{.Agda} へ戻す。
+**補題** (`isSheafΩ`{.Agda}) 符号化の型は層である。レベル `ℓ`{.Agda} の零化命題は層をなし (`isSheafHProp♯`{.Agda})、`Ω`{.Agda} とそれらの間の同値 `Ω♯r .snd`{.Agda} が、`isSheaf≃`{.Agda} によって層の条件を `Ω`{.Agda} へ戻す。
 <!--/-->
 
 ```agda
@@ -392,7 +391,7 @@ Let `a`{.Agda} be an index with `p : ix a ≡ w .fst`{.Agda}. Then `ix a`{.Agda}
 <!--zh-->
 设 `a`{.Agda} 为一个指标，带有 `p : ix a ≡ w .fst`{.Agda}。于是 `ix a`{.Agda} 与 `w .fst`{.Agda} 互模拟，由 `eq`{.Agda} 也与 `w' .fst`{.Agda} 互模拟，而 `~→≡`{.Agda} 把后一个互模拟变成路径 `ix a ≡ w' .fst`{.Agda}。再与 `p`{.Agda} 的反向路径复合，就得到从 `w .fst`{.Agda} 到 `w' .fst`{.Agda} 的路径。
 <!--ja-->
-`a`{.Agda} を `p : ix a ≡ w .fst`{.Agda} をもつ添字とする。このとき `ix a`{.Agda} は `w .fst`{.Agda} と双模倣であり、`eq`{.Agda} により `w' .fst`{.Agda} とも双模倣である。`~→≡`{.Agda} が後者の双模倣を経路 `ix a ≡ w' .fst`{.Agda} に変える。`p`{.Agda} の逆と合成すれば、`w .fst`{.Agda} から `w' .fst`{.Agda} への経路が得られる。
+`a`{.Agda} を `p : ix a ≡ w .fst`{.Agda} をもつ添字とする。このとき `ix a`{.Agda} は `w .fst`{.Agda} と双模倣であり、`eq`{.Agda} により `w' .fst`{.Agda} とも双模倣である。`~→≡`{.Agda} が `w' .fst`{.Agda} との双模倣を経路 `ix a ≡ w' .fst`{.Agda} に変える。`p`{.Agda} の逆と合成すれば、`w .fst`{.Agda} から `w' .fst`{.Agda} への経路が得られる。
 <!--/-->
 
 ```agda
@@ -502,7 +501,7 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 <!--zh-->
 **定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 不可反驳的那些 `c`{.Agda}。这个序对的类型位于等级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及等级 `ℓ`{.Agda} 上命题的不可反驳性都在该等级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
 <!--ja-->
-**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が反論不能であるような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の命題の反論不能性がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、後者は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
+**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が反論不能であるような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の命題の反論不能性がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、`totalEquiv χ`{.Agda} は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
 <!--/-->
 
 ```agda
@@ -746,7 +745,7 @@ isSet⟪⟫ a = isOfHLevelRespectEquiv 2 (invEquiv ⟪ a ⟫≃) (isSetΣ trunc 
 <!--en-->
 **Theorem** (`extract⟪⟫`{.Agda}) Let `φ`{.Agda} be a condition on the indices of `v`{.Agda} whose values are null propositions, and which at most one index satisfies. If some index satisfies it in the sense of the sheaf existential, then an actual index does, together with its proof. This is `extract`{.Agda} at the sheaf `⟪ v ⟫`{.Agda}, which `isSheaf⟪⟫`{.Agda} provides. The extraction is declared `opaque`{.Agda}, so consumers never meet the eliminated sheaf existential.
 <!--zh-->
-**定理** (`extract⟪⟫`{.Agda}) 设 `φ`{.Agda} 是 `v`{.Agda} 的指标上取值于零化命题的条件，且至多一个指标满足它。若在层化存在量化的意义下有某个指标满足它，则有一个实际的指标满足它，并带着相应的证明。这就是在[层]{.term-ref #sheaf} `⟪ v ⟫`{.Agda} 上的 `extract`{.Agda}，该[层]{.term-ref #sheaf}由 `isSheaf⟪⟫`{.Agda} 提供。提取声明为 `opaque`{.Agda}，所以使用者永远不会遇到被消去的层化存在量化。
+**定理** (`extract⟪⟫`{.Agda}) 设 `φ`{.Agda} 是 `v`{.Agda} 的指标上取值于零化命题的条件，且至多一个指标满足它。若在层化存在量化的意义下有某个指标满足它，则有一个实际的指标满足它，并带着相应的证明。这就是在[层]{.term-ref #sheaf} `⟪ v ⟫`{.Agda} 上的 `extract`{.Agda}，它的层性质由 `isSheaf⟪⟫`{.Agda} 提供。提取声明为 `opaque`{.Agda}，所以使用者永远不会遇到被消去的层化存在量化。
 <!--ja-->
 **定理** (`extract⟪⟫`{.Agda}) `φ`{.Agda} を、値が零化命題であり、高々一つの添字しか満たさない `v`{.Agda} の添字上の条件とする。層化存在量化の意味である添字がそれを満たすなら、実際の添字がその証明とともにそれを満たす。これは層 `⟪ v ⟫`{.Agda} 上の `extract`{.Agda} であり、層であることは `isSheaf⟪⟫`{.Agda} が与える。取り出しは `opaque`{.Agda} と宣言されているので、使用者は除去された層化存在量化に出会わない。
 <!--/-->

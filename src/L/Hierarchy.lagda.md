@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter makes the constructible hierarchy visible from inside the constructible universe. A first-order graph describes tables that record the stages up to an ordinal; the chapter shows that the tower satisfies this graph, and collects the record into the constructible set `hierL`{.Agda}, whose members are the pairs of an index and the stage with that index (`hier-in`{.Agda}, `hier-out`{.Agda}). Such a table is built once, in the module `Table`{.Agda}, for any relation that determines the set recorded at each index; the hierarchy is the case in which the set recorded at an index is the stage with that index (`IsLset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter makes the constructible hierarchy visible from inside the constructible universe. A first-order graph describes tables that record the stages up to an ordinal; the chapter shows that the tower satisfies this graph, and collects the record into the constructible set `hierL`{.Agda}, whose members are the pairs of an index and the stage with that index (`hier-in`{.Agda}, `hier-out`{.Agda}). Such a table is built once, in the module `Table`{.Agda}, for any relation that determines the set recorded at each index; the hierarchy is the case in which the set recorded at an index is the stage with that index (`IsLset`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章使可构造层级在可构造宇宙内部可见。一个一阶图公式描述记录至某个序数为止各[层]{.term-ref #stage}的表；本章证明可构造层级满足这一图公式，并把这份记录收集成可构造集合 `hierL`{.Agda}，其成员是索引与带该索引的[层]{.term-ref #stage}所构成的有序对 (`hier-in`{.Agda}、`hier-out`{.Agda})。这种表只在模块 `Table`{.Agda} 中构造一次，适用于任何确定每个索引处所记录集合的关系；[层级]{.term-ref #hierarchy}是每个索引处记录的集合恰为带该索引的[层]{.term-ref #stage}的情形 (`IsLset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章使可构造层级在可构造宇宙内部可见。一个一阶图公式描述记录至某个序数为止各[层]{.term-ref #stage}的表；本章证明可构造层级满足这一图公式，并把这份记录收集成可构造集合 `hierL`{.Agda}，其成员是索引与带该索引的[层]{.term-ref #stage}所构成的有序对 (`hier-in`{.Agda}、`hier-out`{.Agda})。这种表只在模块 `Table`{.Agda} 中构造一次，适用于任何确定每个索引处所记录集合的关系；[层级]{.term-ref #hierarchy}是每个索引处记录的集合恰为带该索引的[层]{.term-ref #stage}的情形 (`IsLset`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は構成可能階層を構成可能宇宙の内部から見えるようにする。一階のグラフ論理式が、ある順序数までの各段階を記録する表を記述する。構成可能階層がこのグラフ論理式を満たすことを示し、その記録を構成可能集合 `hierL`{.Agda} に集める。この集合の成員は、添字とその添字をもつ段階の順序対である (`hier-in`{.Agda}、`hier-out`{.Agda})。このような表はモジュール `Table`{.Agda} で一度だけ構成され、各添字で記録される集合を定める任意の関係に適用できる。階層は、各添字で記録される集合がその添字をもつ段階であるという場合である (`IsLset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は構成可能階層を構成可能宇宙の内部から見えるようにする。一階のグラフ論理式が、ある順序数までの各段階を記録する表を記述する。構成可能階層がこのグラフ論理式を満たすことを示し、その記録を構成可能集合 `hierL`{.Agda} に集める。この集合の成員は、添字とその添字をもつ段階の順序対である (`hier-in`{.Agda}、`hier-out`{.Agda})。このような表はモジュール `Table`{.Agda} で一度だけ構成され、各添字で記録される集合を定める任意の関係に適用できる。階層は、各添字で記録される集合がその添字をもつ段階であるという場合である (`IsLset`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Hierarchy {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Hierarchy {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -34,16 +35,16 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; ∈-induction; extensionality; PathΩ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; IsOrd; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
+  using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; _⊨̃_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; isL-𝒟ₒ; extensionalL )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasReplacementL )
-open import L.Recursion {ℓ} nr Ω♯r using ( mereFunct )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasReplacementL )
+open import L.Recursion {ℓ} ds Ω♯r using ( mereFunct )
 open import L.Coding.Model {ℓ} Ω♯r using ( prʟ; prʟ-fst; domAt-intro )
-open import L.Coding.HierarchySequence {ℓ} nr Ω♯r
+open import L.Coding.HierarchySequence {ℓ} ds Ω♯r
   using ( StepAt; StepOf; PowOK; StepAt-in; StepAt-out; StepAt-back; LsetGraphAt; module RecShape )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2 )
 ```
@@ -51,20 +52,20 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2 )
 <!--en-->
 ## Sets of the constructible universe
 
-Everything in this chapter takes place inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
+Everything in this chapter takes place inside the constructible universe. Its structure `𝒮̃ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮̃ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
-本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
+本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮̃ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -77,16 +78,16 @@ A class valued in null propositions is realized by a constructible set whose mem
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 
 <!--en-->
-Formulas of the object language are judged at environments of constructible sets. The relation `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that the formula `φ`{.Agda} holds at the environment `γ`{.Agda}. The formulas that describe the stages below are judged in this way.
+Formulas of the object language are judged at environments of constructible sets. The relation `γ ⊨̃ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮̃ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is the type of proofs that the formula `φ`{.Agda} holds at the environment `γ`{.Agda}. The formulas that describe the stages below are judged in this way.
 <!--zh-->
-对象语言的公式在可构造集合的环境处判定。关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「公式 `φ`{.Agda} 在环境 `γ`{.Agda} 处成立」的证明所构成的类型。下文描述各[层]{.term-ref #stage}的公式都按这种方式判定。
+对象语言的公式在可构造集合的环境处判定。关系 `γ ⊨̃ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮̃ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是「公式 `φ`{.Agda} 在环境 `γ`{.Agda} 处成立」的证明所构成的类型。下文描述各[层]{.term-ref #stage}的公式都按这种方式判定。
 <!--ja-->
-対象言語の論理式は、構成可能集合の環境で判定される。関係 `γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、論理式 `φ`{.Agda} が環境 `γ`{.Agda} で成り立つことの証明の型である。以下で段階を記述する論理式は、この方法で判定される。
+対象言語の論理式は、構成可能集合の環境で判定される。関係 `γ ⊨̃ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮̃ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨̃ φ ⟩♯`{.Agda} は、論理式 `φ`{.Agda} が環境 `γ`{.Agda} で成り立つことの証明の型である。以下で段階を記述する論理式は、この方法で判定される。
 <!--/-->
 
 <!--en-->
@@ -464,11 +465,11 @@ From these facts the module shows that every constructible ordinal has a table, 
     (step-out : ∀ {n} (v b f : Fin n) (γ : Vec S n) → IsOrd ((lookup b γ) .fst)
               → Values (lookup f γ) ((lookup b γ) .fst)
               → Entries (lookup f γ) ((lookup b γ) .fst)
-              → ⟨ γ ⊨ Step v b f ⟩♯ → ⟨ Entry ((lookup b γ) .fst) (lookup v γ) ⟩♯)
+              → ⟨ γ ⊨̃ Step v b f ⟩♯ → ⟨ Entry ((lookup b γ) .fst) (lookup v γ) ⟩♯)
     (step-in : ∀ {n} (v b f : Fin n) (γ : Vec S n) → IsOrd ((lookup b γ) .fst)
              → Values (lookup f γ) ((lookup b γ) .fst)
              → Entries (lookup f γ) ((lookup b γ) .fst)
-             → ⟨ Entry ((lookup b γ) .fst) (lookup v γ) ⟩♯ → ⟨ γ ⊨ Step v b f ⟩♯)
+             → ⟨ Entry ((lookup b γ) .fst) (lookup v γ) ⟩♯ → ⟨ γ ⊨̃ Step v b f ⟩♯)
     (entry-unique : (c : V♯) (r r' : S) → ⟨ Entry c r ⟩♯ → ⟨ Entry c r' ⟩♯ → r ≡ r')
     (entryAt : (A H : S) → IsOrd (A .fst) → Values H (A .fst) → Entries H (A .fst)
              → Σ[ r ∶ S ] ⟨ Entry (A .fst) r ⟩♯)
@@ -556,7 +557,7 @@ The induction needs a motive. For a set `u`{.Agda}, the motive `Value u`{.Agda} 
 <!--/-->
 
 ```agda
-      approx-val : ⟨ γ ⊨ ApproxAt f a ⟩♯ → IsOrd ((lookup a γ) .fst)
+      approx-val : ⟨ γ ⊨̃ ApproxAt f a ⟩♯ → IsOrd ((lookup a γ) .fst)
                  → (c : S) → IsOrd (c .fst) → (r : S)
                  → pr (c .fst) (r .fst) ∈ᵗ (lookup f γ) .fst → ⟨ Entry (c .fst) r ⟩♯
 ```
@@ -672,7 +673,7 @@ The module below fixes positions `w`{.Agda} and `b`{.Agda} in the environment `�
 
 ```agda
     module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
-      graph-only : ⟨ γ ⊨ GraphAt w b ⟩♯ → IsOrd ((lookup b γ) .fst)
+      graph-only : ⟨ γ ⊨̃ GraphAt w b ⟩♯ → IsOrd ((lookup b γ) .fst)
                  → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯
 ```
 
@@ -743,7 +744,7 @@ Completeness of `f`{.Agda} below the index is the value clause of the approximat
       graph-table : (h : S) → IsOrd ((lookup b γ) .fst)
                   → Values h ((lookup b γ) .fst) → Entries h ((lookup b γ) .fst)
                   → Domain h ((lookup b γ) .fst)
-                  → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯ → ⟨ γ ⊨ GraphAt w b ⟩♯
+                  → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯ → ⟨ γ ⊨̃ GraphAt w b ⟩♯
 ```
 
 <!--en-->
@@ -800,7 +801,7 @@ The second respect is the step clause: for each recorded pair of `c`{.Agda} and 
 
 ```agda
         onStep : (c r : S) → pr (c .fst) (r .fst) ∈ᵗ h .fst
-               → ⟨ (r ∷ c ∷ h ∷ γ) ⊨ Step zero (suc zero) (suc (suc zero)) ⟩♯
+               → ⟨ (r ∷ c ∷ h ∷ γ) ⊨̃ Step zero (suc zero) (suc (suc zero)) ⟩♯
 ```
 
 <!--en-->
@@ -856,7 +857,7 @@ The two clauses combine by `ApproxAt-in`{.Agda}: the table is an approximation u
 <!--/-->
 
 ```agda
-        approx : ⟨ (h ∷ γ) ⊨ ApproxAt zero (suc b) ⟩♯
+        approx : ⟨ (h ∷ γ) ⊨̃ ApproxAt zero (suc b) ⟩♯
         approx = ApproxAt-in zero (suc b) (h ∷ γ)
           (domAt-intro zero (suc b) (h ∷ γ) onDom) onStep
 ```
@@ -870,9 +871,9 @@ The recursion has to carry two things at each index: the table of the values bel
 
 递归在每个索引处必须携带两样东西：其下各取值的表，以及该处的取值。`α`{.Agda} 处的束由 `α`{.Agda} 上的表、与 `α`{.Agda} 有 `Entry`{.Agda} 关系的集合，以及这两件事的证明组成。束由沿成员关系的归纳产生，而这种归纳需要零化的动机，所以它们只以层化存在量化的形式出现。尽管如此，束仍可作为数据取回，因为表与取值各自唯一，且载体是[层]{.term-ref #sheaf}。
 <!--ja-->
-## 束
+## バンドル
 
-再帰は各添字で二つのものを運ばなければならない。その下の値の表と、そこでの値である。`α`{.Agda} での束は、`α`{.Agda} 上の表、`α`{.Agda} と `Entry`{.Agda} で結ばれる集合、そしてこの二つの事実の証明からなる。束は所属に沿った帰納で作られるが、その帰納は零化命題の動機を要求するので、束は層化存在量化としてしか現れない。それでも束はデータとして取り戻せる。表と値はそれぞれ一意であり、台は層だからである。
+再帰は各添字で二つのものを運ばなければならない。その下の値の表と、そこでの値である。`α`{.Agda} でのバンドルは、`α`{.Agda} 上の表、`α`{.Agda} と `Entry`{.Agda} で結ばれる集合、そしてこの二つの事実の証明からなる。バンドルは所属に沿った帰納で作られるが、その帰納は零化命題の動機を要求するので、バンドルは層化存在量化としてしか現れない。それでもバンドルはデータとして取り戻せる。表と値はそれぞれ一意であり、台は層だからである。
 <!--/-->
 
 <!--en-->
@@ -880,7 +881,7 @@ The recursion has to carry two things at each index: the table of the values bel
 <!--zh-->
 **定义** (`Bundle`{.Agda}) `α`{.Agda} 处的束是 `α`{.Agda} 上的表 `h`{.Agda}，连同使 `Entry α r`{.Agda} 成立的集合 `r`{.Agda}。
 <!--ja-->
-**定義** (`Bundle`{.Agda}) `α`{.Agda} での束とは、`α`{.Agda} 上の表 `h`{.Agda} と、`Entry α r`{.Agda} が成り立つ集合 `r`{.Agda} の組である。
+**定義** (`Bundle`{.Agda}) `α`{.Agda} でのバンドルとは、`α`{.Agda} 上の表 `h`{.Agda} と、`Entry α r`{.Agda} が成り立つ集合 `r`{.Agda} の組である。
 <!--/-->
 
 ```agda
@@ -893,7 +894,7 @@ The recursion has to carry two things at each index: the table of the values bel
 <!--zh-->
 **引理** (`extractBundle`{.Agda}) 仅仅存在的束就是一个实际的束。表与取值分别从层化存在量化的相应部分取出。
 <!--ja-->
-**補題** (`extractBundle`{.Agda}) 単に存在する束は実際の束である。表と値は、層化存在量化の対応する部分からそれぞれ取り出される。
+**補題** (`extractBundle`{.Agda}) 単に存在するバンドルは実際のバンドルである。表と値は、層化存在量化の対応する部分からそれぞれ取り出される。
 <!--/-->
 
 ```agda
@@ -942,7 +943,7 @@ We now prove the recursion step: if every member of an ordinal `α`{.Agda} merel
 <!--ja-->
 ## 順序数についての再帰
 
-ここで再帰のステップを証明する。順序数 `α`{.Agda} のすべての要素が単に束をもつなら、`α`{.Agda} も単に束をもつ。`α`{.Agda} での表は、`α`{.Agda} の要素での値から置換によって得られる。それは、`α`{.Agda} の要素 `c`{.Agda} と、`c`{.Agda} での束が記録する値 `z`{.Agda} の対 `pr c z`{.Agda} からなる。置換にはこれらの対を記述する論理式が要り、それが `PairGraphAt`{.Agda} である。それは、集合が `c`{.Agda} と、`c`{.Agda} でグラフを満たすある `z`{.Agda} との対であることを述べる。論理式はその定義の等式とともにパラメータ `φ`{.Agda} として渡され、読み `PairGraph-in`{.Agda} と `PairGraph-out`{.Agda} がそれに適用できる。
+ここで再帰のステップを証明する。順序数 `α`{.Agda} のすべての要素が単にバンドルをもつなら、`α`{.Agda} も単にバンドルをもつ。`α`{.Agda} での表は、`α`{.Agda} の要素での値から置換によって得られる。それは、`α`{.Agda} の要素 `c`{.Agda} と、`c`{.Agda} でのバンドルが記録する値 `z`{.Agda} の対 `pr c z`{.Agda} からなる。置換にはこれらの対を記述する論理式が要り、それが `PairGraphAt`{.Agda} である。それは、集合が `c`{.Agda} と、`c`{.Agda} でグラフを満たすある `z`{.Agda} との対であることを述べる。論理式はその定義の等式とともにパラメータ `φ`{.Agda} として渡され、読み `PairGraph-in`{.Agda} と `PairGraph-out`{.Agda} がそれに適用できる。
 <!--/-->
 
 <!--en-->
@@ -950,7 +951,7 @@ We now prove the recursion step: if every member of an ordinal `α`{.Agda} merel
 <!--zh-->
 **定理** (`tableBuild`{.Agda}) 设 `φ`{.Agda} 是等于 `PairGraphAt zero (suc zero)`{.Agda} 的公式，`α`{.Agda} 是可构造序数，且 `α`{.Agda} 的每个是可构造序数的元素 `δ`{.Agda} 都仅仅有一个束。则 `α`{.Agda} 仅仅有一个束。该定义是不透明的。
 <!--ja-->
-**定理** (`tableBuild`{.Agda}) `φ`{.Agda} を `PairGraphAt zero (suc zero)`{.Agda} に等しい論理式、`α`{.Agda} を構成可能な順序数とし、`α`{.Agda} の要素 `δ`{.Agda} で構成可能な順序数であるものがすべて単に束をもつとする。このとき `α`{.Agda} も単に束をもつ。この定義は不透明である。
+**定理** (`tableBuild`{.Agda}) `φ`{.Agda} を `PairGraphAt zero (suc zero)`{.Agda} に等しい論理式、`α`{.Agda} を構成可能な順序数とし、`α`{.Agda} の要素 `δ`{.Agda} で構成可能な順序数であるものがすべて単にバンドルをもつとする。このとき `α`{.Agda} も単にバンドルをもつ。この定義は不透明である。
 <!--/-->
 
 ```agda
@@ -966,7 +967,7 @@ We now prove the recursion step: if every member of an ordinal `α`{.Agda} merel
 <!--zh-->
 **证明** 束由替换得到的表 `H`{.Agda}、`α`{.Agda} 处的取值 `top`{.Agda}，以及关于它们的证明 `spec`{.Agda} 与 `top .snd`{.Agda} 组装而成，再由 `∣_∣♯`{.Agda} 包装。下面的局部定义构造 `H`{.Agda} 并证明这些事实。
 <!--ja-->
-**証明** 束は、置換で得られた表 `H`{.Agda}、`α`{.Agda} での項目 `top`{.Agda}、それらについての証明 `spec`{.Agda} と `top .snd`{.Agda} から組み立てられ、`∣_∣♯`{.Agda} で包まれる。以下の局所定義が `H`{.Agda} を構成し、これらの事実を証明する。
+**証明** バンドルは、置換で得られた表 `H`{.Agda}、`α`{.Agda} での項目 `top`{.Agda}、それらについての証明 `spec`{.Agda} と `top .snd`{.Agda} から組み立てられ、`∣_∣♯`{.Agda} で包まれる。以下の局所定義が `H`{.Agda} を構成し、これらの事実を証明する。
 <!--/-->
 
 ```agda
@@ -1005,7 +1006,7 @@ By the induction hypothesis every member `c`{.Agda} of `α`{.Agda} merely has a 
 <!--zh-->
 由归纳假设，`α`{.Agda} 的每个元素 `c`{.Agda} 都仅仅有一个束，而 `extractBundle`{.Agda} 把它变成一个实际的束。
 <!--ja-->
-帰納法の仮定により、`α`{.Agda} の各要素 `c`{.Agda} は単に束をもち、`extractBundle`{.Agda} がそれを実際の束に変える。
+帰納法の仮定により、`α`{.Agda} の各要素 `c`{.Agda} は単にバンドルをもち、`extractBundle`{.Agda} がそれを実際のバンドルに変える。
 <!--/-->
 
 ```agda
@@ -1018,7 +1019,7 @@ The value of this bundle at `c`{.Agda} is `value c c∈`{.Agda}, and `valueOK`{.
 <!--zh-->
 这个束在 `c`{.Agda} 处的取值是 `value c c∈`{.Agda}，而 `valueOK`{.Agda} 证明 `Entry`{.Agda} 把 `c`{.Agda} 与它联系起来。
 <!--ja-->
-この束の `c`{.Agda} での値は `value c c∈`{.Agda} であり、`valueOK`{.Agda} は `Entry`{.Agda} が `c`{.Agda} とそれを結ぶことの証明である。
+このバンドルの `c`{.Agda} での値は `value c c∈`{.Agda} であり、`valueOK`{.Agda} は `Entry`{.Agda} が `c`{.Agda} とそれを結ぶことの証明である。
 <!--/-->
 
 ```agda
@@ -1047,12 +1048,12 @@ The next claim is that the value at `c`{.Agda} satisfies the graph of the recurs
 <!--zh-->
 下一个断言是：`c`{.Agda} 处的取值在 `c`{.Agda} 处满足递归的图。环境依次放着取值、集合 `k`{.Agda} 与 `c`{.Agda}；`k`{.Agda} 的位置正是在 `φ`{.Agda} 之内对所占的位置，图并不提及它。该断言由 `graph-table`{.Agda} 应用于 `c`{.Agda} 处束中的表而得。
 <!--ja-->
-次の主張は、`c`{.Agda} での値が `c`{.Agda} で再帰のグラフを満たすことである。環境には値、集合 `k`{.Agda}、`c`{.Agda} がこの順に入る。`k`{.Agda} の位置は `φ`{.Agda} の内側で対が占める位置であり、グラフはそれに触れない。主張は、`c`{.Agda} での束の表に `graph-table`{.Agda} を適用して得られる。
+次の主張は、`c`{.Agda} での値が `c`{.Agda} で再帰のグラフを満たすことである。環境には値、集合 `k`{.Agda}、`c`{.Agda} がこの順に入る。`k`{.Agda} の位置は `φ`{.Agda} の内側で対が占める位置であり、グラフはそれに触れない。主張は、`c`{.Agda} でのバンドルの表に `graph-table`{.Agda} を適用して得られる。
 <!--/-->
 
 ```agda
         below : (c : S) (c∈ : c .fst ∈ᵗ α) (k : S)
-              → ⟨ (value c c∈ ∷ k ∷ c ∷ []) ⊨ GraphAt zero (suc (suc zero)) ⟩♯
+              → ⟨ (value c c∈ ∷ k ∷ c ∷ []) ⊨̃ GraphAt zero (suc (suc zero)) ⟩♯
 ```
 
 <!--en-->
@@ -1120,7 +1121,7 @@ The pair `entry c c∈`{.Agda} satisfies the formula `φ`{.Agda} at `c`{.Agda}. 
 <!--/-->
 
 ```agda
-        holds : (c : S) (c∈ : c .fst ∈ᵗ α) → ⟨ (entry c c∈ ∷ c ∷ []) ⊨ φ ⟩♯
+        holds : (c : S) (c∈ : c .fst ∈ᵗ α) → ⟨ (entry c c∈ ∷ c ∷ []) ⊨̃ φ ⟩♯
         holds c c∈ = PairGraph-in zero (suc zero) (entry c c∈ ∷ c ∷ []) φ qφ
           (value c c∈) (prʟ-fst c (value c c∈)) (below c c∈ (entry c c∈))
 ```
@@ -1135,7 +1136,7 @@ Conversely, the pair is the only one satisfying `φ`{.Agda} at `c`{.Agda}: any `
 
 ```agda
         only : (c : S) (c∈ : c .fst ∈ᵗ α) (k : S)
-             → ⟨ (k ∷ c ∷ []) ⊨ φ ⟩♯ → k ≡ entry c c∈
+             → ⟨ (k ∷ c ∷ []) ⊨̃ φ ⟩♯ → k ≡ entry c c∈
 ```
 
 <!--en-->
@@ -1166,19 +1167,41 @@ The remaining step is the equation itself.
 ```
 
 <!--en-->
-By `graph-only`{.Agda}, `z`{.Agda} is related to `c`{.Agda} by `Entry`{.Agda}, and so is `value c c∈`{.Agda}. The relation is unique by `entry-unique`{.Agda}, so the two agree. Then `k`{.Agda} is the pair of `c`{.Agda} and `z`{.Agda}, which is `entry c c∈`{.Agda} by `prʟ-fst`{.Agda}. The equality of sets becomes an equality in the carrier by `Σ≡Prop`{.Agda}.
+The equality in the carrier reduces by `Σ≡Prop`{.Agda} to an equality of underlying sets, a chain of three steps. The first step, `q`{.Agda}, says that `k`{.Agda} is the pair of `c`{.Agda} and the witness `r`{.Agda}.
 <!--zh-->
-由 `graph-only`{.Agda}，`z`{.Agda} 与 `c`{.Agda} 有 `Entry`{.Agda} 关系，`value c c∈`{.Agda} 也是。该关系由 `entry-unique`{.Agda} 是唯一的，所以二者一致。于是 `k`{.Agda} 是 `c`{.Agda} 与 `z`{.Agda} 所成的对，由 `prʟ-fst`{.Agda} 它就是 `entry c c∈`{.Agda}。集合的相等由 `Σ≡Prop`{.Agda} 变成载体中的相等。
+载体中的相等由 `Σ≡Prop`{.Agda} 化归为[底层]{.gloss}集合的相等，它是三步的链。第一步 `q`{.Agda} 说 `k`{.Agda} 是 `c`{.Agda} 与见证 `r`{.Agda} 所成的对。
 <!--ja-->
-`graph-only`{.Agda} により、`z`{.Agda} は `c`{.Agda} と `Entry`{.Agda} で結ばれ、`value c c∈`{.Agda} もそうである。この関係は `entry-unique`{.Agda} により一意なので、二つは一致する。すると `k`{.Agda} は `c`{.Agda} と `z`{.Agda} の対であり、`prʟ-fst`{.Agda} によりそれは `entry c c∈`{.Agda} である。集合の等式は `Σ≡Prop`{.Agda} によって台の中の等式になる。
+台の中の等式は `Σ≡Prop`{.Agda} により基礎集合の等式に帰着し、それは三段の連鎖である。第一段 `q`{.Agda} は、`k`{.Agda} が `c`{.Agda} と証人 `r`{.Agda} の対であることを述べる。
 <!--/-->
 
 ```agda
           read (r , (q , hg)) = Σ≡Prop (λ x → ⟨ isL x ⟩isProp)
             ( q
+```
+
+<!--en-->
+By `graph-only`{.Agda}, `r`{.Agda} is related to `c`{.Agda} by `Entry`{.Agda}, and so is `value c c∈`{.Agda}. The relation is unique by `entry-unique`{.Agda}, so the two agree, and the second component of the pair is replaced accordingly.
+<!--zh-->
+由 `graph-only`{.Agda}，`r`{.Agda} 与 `c`{.Agda} 有 `Entry`{.Agda} 关系，`value c c∈`{.Agda} 也是。该关系由 `entry-unique`{.Agda} 是唯一的，所以二者一致，有序对的第二分量随之替换。
+<!--ja-->
+`graph-only`{.Agda} により、`r`{.Agda} は `c`{.Agda} と `Entry`{.Agda} で結ばれ、`value c c∈`{.Agda} もそうである。この関係は `entry-unique`{.Agda} により一意なので、二つは一致し、対の第二成分がそれに応じて置き換えられる。
+<!--/-->
+
+```agda
             ∙ cong (pr (c .fst)) (cong (λ p → p .fst) (entry-unique (c .fst) r (value c c∈)
                 (graph-only zero (suc (suc zero)) (r ∷ k ∷ c ∷ []) hg (ordOf c c∈))
                 (valueOK c c∈)))
+```
+
+<!--en-->
+Finally the pair of `c`{.Agda} and `value c c∈`{.Agda} is the underlying set of `entry c c∈`{.Agda}, by `prʟ-fst`{.Agda}.
+<!--zh-->
+最后，由 `prʟ-fst`{.Agda}，`c`{.Agda} 与 `value c c∈`{.Agda} 的对就是 `entry c c∈`{.Agda} 的[底层]{.gloss}集合。
+<!--ja-->
+最後に、`prʟ-fst`{.Agda} により、`c`{.Agda} と `value c c∈`{.Agda} の対は `entry c c∈`{.Agda} の基礎集合である。
+<!--/-->
+
+```agda
             ∙ sym (prʟ-fst c (value c c∈)) )
 ```
 
@@ -1192,7 +1215,7 @@ Existence and uniqueness together say that the graph is functional on the member
 
 ```agda
         fc : (c : S) → ⟨ c ∈ˢ A ⟩♯
-           → isContr (Σ[ k ∶ S ] ⟨ (k ∷ c ∷ []) ⊨ φ ⟩♯)
+           → isContr (Σ[ k ∶ S ] ⟨ (k ∷ c ∷ []) ⊨̃ φ ⟩♯)
         fc c c∈ = mereFunct φ c ∣ entry c c∈ , (holds c c∈ , only c c∈) ∣♯
 ```
 
@@ -1205,7 +1228,7 @@ Replacement, `hasReplacementL`{.Agda}, gives the unique constructible set whose 
 <!--/-->
 
 ```agda
-        rep : isContr (SetOf (λ z → ∃̃[ c ∶ S ] (c ∈ˢ A) ∧̃ ((z ∷ c ∷ []) ⊨ φ)))
+        rep : isContr (SetOf (λ z → ∃̃[ c ∶ S ] (c ∈ˢ A) ∧̃ ((z ∷ c ∷ []) ⊨̃ φ)))
         rep = hasReplacementL A φ fc
 ```
 
@@ -1247,7 +1270,7 @@ Given such a `c`{.Agda}, the set `z`{.Agda} equals `entry c c∈`{.Agda} by `onl
 <!--/-->
 
 ```agda
-          fromImage : (c : S) (c∈ : c .fst ∈ᵗ α) → ⟨ (z ∷ c ∷ []) ⊨ φ ⟩♯
+          fromImage : (c : S) (c∈ : c .fst ∈ᵗ α) → ⟨ (z ∷ c ∷ []) ⊨̃ φ ⟩♯
                     → ⟨ Recorded α (z .fst) ⟩♯
           fromImage c c∈ hp = ∣ c , (c∈ , ∣ value c c∈
             , ( cong (λ p → p .fst) (only c c∈ z hp) ∙ prʟ-fst c (value c c∈)
@@ -1308,8 +1331,8 @@ Then `φ`{.Agda} holds at `z`{.Agda} by transporting `holds`{.Agda} along this e
 <!--/-->
 
 ```agda
-            sat : ⟨ (z ∷ c ∷ []) ⊨ φ ⟩♯
-            sat = subst (λ t → ⟨ (t ∷ c ∷ []) ⊨ φ ⟩♯) (sym zEntry) (holds c c∈)
+            sat : ⟨ (z ∷ c ∷ []) ⊨̃ φ ⟩♯
+            sat = subst (λ t → ⟨ (t ∷ c ∷ []) ⊨̃ φ ⟩♯) (sym zEntry) (holds c c∈)
 ```
 
 <!--en-->
@@ -1344,7 +1367,7 @@ The induction along membership into null propositions, `∈-induction`{.Agda}, p
 <!--zh-->
 沿成员关系向零化命题的归纳 `∈-induction`{.Agda} 证明每个可构造序数都仅仅有一个束。它的动机 `Mot α`{.Agda} 说：若 `α`{.Agda} 是可构造序数，则 `α`{.Agda} 仅仅有一个束。
 <!--ja-->
-零化命題への所属に沿った帰納 `∈-induction`{.Agda} が、すべての構成可能な順序数は単に束をもつことを証明する。その動機 `Mot α`{.Agda} は、`α`{.Agda} が構成可能な順序数ならば `α`{.Agda} は単に束をもつ、というものである。
+零化命題への所属に沿った帰納 `∈-induction`{.Agda} が、すべての構成可能な順序数は単にバンドルをもつことを証明する。その動機 `Mot α`{.Agda} は、`α`{.Agda} が構成可能な順序数ならば `α`{.Agda} は単にバンドルをもつ、というものである。
 <!--/-->
 
 ```agda
@@ -1372,7 +1395,7 @@ The motive is null, since a sheaf existential is, which is what the induction re
 <!--zh-->
 **引理** (`tableAt♯`{.Agda}) 每个可构造序数都仅仅有一个束。归纳步是 `tableBuild`{.Agda}，其中 `φ`{.Agda} 由 `refl`{.Agda} 取为公式 `PairGraphAt zero (suc zero)`{.Agda}。
 <!--ja-->
-**補題** (`tableAt♯`{.Agda}) すべての構成可能な順序数は単に束をもつ。帰納のステップは `tableBuild`{.Agda} であり、`φ`{.Agda} は `refl`{.Agda} によって論理式 `PairGraphAt zero (suc zero)`{.Agda} に取られる。
+**補題** (`tableAt♯`{.Agda}) すべての構成可能な順序数は単にバンドルをもつ。帰納のステップは `tableBuild`{.Agda} であり、`φ`{.Agda} は `refl`{.Agda} によって論理式 `PairGraphAt zero (suc zero)`{.Agda} に取られる。
 <!--/-->
 
 ```agda
@@ -1387,7 +1410,7 @@ The motive is null, since a sheaf existential is, which is what the induction re
 <!--zh-->
 **定理** (`tableAt`{.Agda}) 每个可构造序数都有一个束：其上的表和该处的取值。`tableAt♯`{.Agda} 的层化存在量化由 `extractBundle`{.Agda} 取出。
 <!--ja-->
-**定理** (`tableAt`{.Agda}) すべての構成可能な順序数は束をもつ。その上の表と、そこでの値である。`tableAt♯`{.Agda} の層化存在量化は `extractBundle`{.Agda} で取り出される。
+**定理** (`tableAt`{.Agda}) すべての構成可能な順序数はバンドルをもつ。その上の表と、そこでの値である。`tableAt♯`{.Agda} の層化存在量化は `extractBundle`{.Agda} で取り出される。
 <!--/-->
 
 ```agda
@@ -1421,7 +1444,7 @@ With a table at every ordinal, the converse of `graph-only`{.Agda} holds without
 ```agda
     module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
       graph-defines : IsOrd ((lookup b γ) .fst)
-                    → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯ → ⟨ γ ⊨ GraphAt w b ⟩♯
+                    → ⟨ Entry ((lookup b γ) .fst) (lookup w γ) ⟩♯ → ⟨ γ ⊨̃ GraphAt w b ⟩♯
 ```
 
 <!--en-->
@@ -1429,7 +1452,7 @@ With a table at every ordinal, the converse of `graph-only`{.Agda} holds without
 <!--zh-->
 **证明** 把 `graph-table`{.Agda} 应用于 `tableAt`{.Agda} 给出的、`b`{.Agda} 处序数的束中的表。
 <!--ja-->
-**証明** `tableAt`{.Agda} が与える、`b`{.Agda} にある順序数の束の表に `graph-table`{.Agda} を適用する。
+**証明** `tableAt`{.Agda} が与える、`b`{.Agda} にある順序数のバンドルの表に `graph-table`{.Agda} を適用する。
 <!--/-->
 
 ```agda
@@ -1442,7 +1465,7 @@ The set at `b`{.Agda} is named `B`{.Agda}, and `T`{.Agda} is its bundle.
 <!--zh-->
 `b`{.Agda} 处的集合记为 `B`{.Agda}，`T`{.Agda} 是它的束。
 <!--ja-->
-`b`{.Agda} にある集合を `B`{.Agda} と名づけ、`T`{.Agda} をその束とする。
+`b`{.Agda} にある集合を `B`{.Agda} と名づけ、`T`{.Agda} をそのバンドルとする。
 <!--/-->
 
 ```agda
@@ -1470,7 +1493,7 @@ Completeness uses the bundles at the members of `B`{.Agda}. For a member `c`{.Ag
 <!--zh-->
 完备性使用 `B`{.Agda} 的元素处的束。对元素 `c`{.Agda}，束 `U`{.Agda} 给出一个取值，而 `table-in`{.Agda} 把它记录在 `B`{.Agda} 处的表中。
 <!--ja-->
-完備さは `B`{.Agda} の要素での束を使う。要素 `c`{.Agda} について、束 `U`{.Agda} が値を与え、`table-in`{.Agda} がそれを `B`{.Agda} での表に記録する。
+完備さは `B`{.Agda} の要素でのバンドルを使う。要素 `c`{.Agda} について、バンドル `U`{.Agda} が値を与え、`table-in`{.Agda} がそれを `B`{.Agda} での表に記録する。
 <!--/-->
 
 ```agda
@@ -1485,7 +1508,7 @@ The bundle at `c`{.Agda} comes from `tableAt`{.Agda}, and `c`{.Agda} is an ordin
 <!--zh-->
 `c`{.Agda} 处的束来自 `tableAt`{.Agda}，而 `c`{.Agda} 是序数，因为 `B`{.Agda} 是序数。
 <!--ja-->
-`c`{.Agda} での束は `tableAt`{.Agda} から来る。`B`{.Agda} が順序数なので `c`{.Agda} も順序数である。
+`c`{.Agda} でのバンドルは `tableAt`{.Agda} から来る。`B`{.Agda} が順序数なので `c`{.Agda} も順序数である。
 <!--/-->
 
 ```agda
@@ -1688,7 +1711,7 @@ The carrier element `d`{.Agda} packages `δ`{.Agda} with its constructibility, w
   step-Lset : IsOrd ((lookup b γ) .fst)
             → Values (lookup f γ) ((lookup b γ) .fst)
             → LT.Entries (lookup f γ) ((lookup b γ) .fst)
-            → ⟨ γ ⊨ StepAt v b f ⟩♯ → (lookup v γ) .fst ≡ Lset ((lookup b γ) .fst)
+            → ⟨ γ ⊨̃ StepAt v b f ⟩♯ → (lookup v γ) .fst ≡ Lset ((lookup b γ) .fst)
 ```
 
 <!--en-->
@@ -1785,7 +1808,7 @@ The decomposition becomes a witness by `below`{.Agda}, using the canonical entri
              → Values (lookup f γ) ((lookup b γ) .fst)
              → LT.Entries (lookup f γ) ((lookup b γ) .fst)
              → (lookup v γ) .fst ≡ Lset ((lookup b γ) .fst)
-             → ⟨ γ ⊨ StepAt v b f ⟩♯
+             → ⟨ γ ⊨̃ StepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -1896,7 +1919,7 @@ For a constructible ordinal `α`{.Agda}, the bundle at `α`{.Agda} contains a ta
 <!--ja-->
 ## 諸段階の表
 
-構成可能な順序数 `α`{.Agda} に対し、`α`{.Agda} での束は `α`{.Agda} までの階層の表を含む。これを `hierL`{.Agda} と呼ぶ。その要素は、`α`{.Agda} の下の添字 `c`{.Agda} と段階 `Lset c`{.Agda} の対ちょうどである。
+構成可能な順序数 `α`{.Agda} に対し、`α`{.Agda} でのバンドルは `α`{.Agda} までの階層の表を含む。これを `hierL`{.Agda} と呼ぶ。その要素は、`α`{.Agda} の下の添字 `c`{.Agda} と段階 `Lset c`{.Agda} の対ちょうどである。
 <!--/-->
 
 <!--en-->
@@ -1904,7 +1927,7 @@ For a constructible ordinal `α`{.Agda}, the bundle at `α`{.Agda} contains a ta
 <!--zh-->
 **构造** (`hierL`{.Agda}) 这个表是 `tableAt`{.Agda} 所给出的束的第一分量。
 <!--ja-->
-**構成** (`hierL`{.Agda}) この表は、`tableAt`{.Agda} が与える束の第一成分である。
+**構成** (`hierL`{.Agda}) この表は、`tableAt`{.Agda} が与えるバンドルの第一成分である。
 <!--/-->
 
 ```agda
@@ -1917,7 +1940,7 @@ hierL α hα oα = LB.tableAt α hα oα .fst
 <!--zh-->
 **引理** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} 是 `α`{.Agda} 上的[层级]{.term-ref #hierarchy}之表，正如束所记录的那样。
 <!--ja-->
-**補題** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} は、束が記録する通り、`α`{.Agda} 上の階層の表である。
+**補題** (`hierL-spec`{.Agda}) 表 `hierL`{.Agda} は、バンドルが記録する通り、`α`{.Agda} 上の階層の表である。
 <!--/-->
 
 ```agda
@@ -2007,7 +2030,7 @@ module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  Lset-only : ⟨ γ ⊨ LsetGraphAt w b ⟩♯ → IsOrd ((lookup b γ) .fst)
+  Lset-only : ⟨ γ ⊨̃ LsetGraphAt w b ⟩♯ → IsOrd ((lookup b γ) .fst)
             → (lookup w γ) .fst ≡ Lset ((lookup b γ) .fst)
   Lset-only = LB.graph-only w b γ
 ```
@@ -2023,7 +2046,7 @@ module _ {n : ℕ} (w b : Fin n) (γ : Vec S n) where
 ```agda
   Lset-defines : IsOrd ((lookup b γ) .fst)
                → (lookup w γ) .fst ≡ Lset ((lookup b γ) .fst)
-               → ⟨ γ ⊨ LsetGraphAt w b ⟩♯
+               → ⟨ γ ⊨̃ LsetGraphAt w b ⟩♯
   Lset-defines = LB.graph-defines w b γ
 ```
 

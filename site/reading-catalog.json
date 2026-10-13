@@ -16,9 +16,8 @@
       "chapters": [
         "Base.Prelude",
         "Base.DoubleNegationSheaf",
-        "Base.InternalLEM",
+        "Base.InternalClassical",
         "Base.Resizing",
-        "Base.ResizedLEM",
         "Base.SheafAccessibility",
         "FOL.Syntax",
         "FOL.Hyperdoctrine",
@@ -60,16 +59,20 @@
         "ja": "周囲のモデル"
       },
       "description": {
-        "en": "The sheaf cumulative hierarchy, small presentations, set constructions, the model, and concrete codes.",
-        "zh": "累积层级、小呈现、集合构造、模型与具体编码。",
-        "ja": "累積階層，小さな提示，集合の構成，モデル，具体的な符号を学びます。"
+        "en": "The sheaf cumulative hierarchy, small presentations, set constructions, concrete codes, ordinals and rank, the description principle, and the model.",
+        "zh": "累积层级、小呈现、集合构造、具体编码、序数与秩、描述原理与模型。",
+        "ja": "累積階層，小さな提示，集合の構成，具体的な符号，順序数と階数，記述原理，モデルを学びます。"
       },
       "chapters": [
         "V.Hierarchy",
         "V.Presentation",
         "V.Constructions",
-        "V.Model",
-        "V.Coding"
+        "V.Coding",
+        "V.Ordinal",
+        "V.Rank",
+        "V.Ordinal.Linear",
+        "V.Description",
+        "V.Model"
       ]
     },
     {
@@ -87,9 +90,6 @@
       "chapters": [
         "L.Definability",
         "L.Constructible",
-        "L.Ordinal",
-        "L.Rank",
-        "L.Ordinal.Linear",
         "L.Ordinal.Stages",
         "L.Stage",
         "L.Axioms.Basic",
@@ -336,11 +336,11 @@
       "human_reviewed": false
     },
     {
-      "id": "Base.InternalLEM",
+      "id": "Base.InternalClassical",
       "title": {
-        "en": "Internal excluded middle",
-        "zh": "内部排中律",
-        "ja": "内部排中律"
+        "en": "Internal classical logic",
+        "zh": "内部经典逻辑",
+        "ja": "内部古典論理"
       },
       "stage": {
         "en": "Foundations",
@@ -348,18 +348,18 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "Free classical reasoning: irrefutable existence and internal excluded middle at a single level, proof by cases, the sheafified Booleans, the size of propositions and types, and reasoning with small copies",
-        "zh": "免费的经典推理：同一等级上的不可反驳存在与内部排中律、分情形证明、层化的布尔值、命题与类型的尺寸，以及借助小副本推理",
-        "ja": "無償の古典的推論。同じレベルでの反論不能な存在と内部排中律、場合分けによる証明、層化したブール値、命題と型の大きさ、小さな複製による推論"
+        "en": "What is free and what is not: irrefutable existence and internal excluded middle at a single level, proof by cases, external excluded middle and the Booleans, the size of propositions, reasoning with small copies, truth values one level up tested at their own level, and extraction one level up",
+        "zh": "什么免费、什么不免费：同一等级上的不可反驳存在与内部排中律、分情形证明、外部排中律与布尔值、命题的尺寸、借助小副本推理、在自身等级上检验的高一级真值，以及高一级的提取",
+        "ja": "何が無償で何がそうでないか。同じレベルでの反論不能な存在と内部排中律、場合分けによる証明、外部の排中律とブール値、命題の大きさ、小さな複製による推論、自分のレベルで検査される一つ上の真理値、一つ上のレベルでの抽出"
       },
       "human_reviewed": false
     },
     {
       "id": "Base.Resizing",
       "title": {
-        "en": "Resizing",
-        "zh": "降级",
-        "ja": "リサイズ"
+        "en": "Resizing principles",
+        "zh": "降级原理",
+        "ja": "リサイズ原理"
       },
       "stage": {
         "en": "Foundations",
@@ -367,28 +367,9 @@
         "ja": "基礎"
       },
       "description": {
-        "en": "When small copies exist: the atoms null, stable and Ω♯ resizing and their characterizations, small codes, the inner part and outer part of a proposition, the atoms covered and Ω♭ resizing, the map of the atoms, and the book's assumption",
-        "zh": "小副本何时存在：零化命题降级、稳定命题降级与 Ω♯ 降级这些原子及其刻画、小编码、命题的层内部分与层外部分、覆盖命题降级与 Ω♭ 降级这两个原子、原子全图，以及本书的假设",
-        "ja": "小さな複製はいつ存在するか。零化命題、安定命題、Ω♯ のリサイズという原子とその特徴づけ、小さな符号、命題の層内部分と層外部分、被覆命題と Ω♭ のリサイズという原子、原子の全体図、本書の仮定"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "Base.ResizedLEM",
-      "title": {
-        "en": "Excluded middle one level up",
-        "zh": "高一级的排中律",
-        "ja": "一つ上のレベルの排中律"
-      },
-      "stage": {
-        "en": "Foundations",
-        "zh": "基础",
-        "ja": "基礎"
-      },
-      "description": {
-        "en": "Internal excluded middle one level up as null resizing (Theorem 0 and its converse), its weak form as stable resizing, external excluded middle and the atoms, and the atoms on the chain of truth values",
-        "zh": "高一级的内部排中律即零化命题降级 (定理 0 及其逆)、其弱形式即稳定命题降级、外部排中律与原子，以及真值链上的原子",
-        "ja": "零化命題リサイズとしての一つ上のレベルの内部排中律 (定理 0 とその逆)、安定命題リサイズとしての弱い形、外部の排中律と原子、真理値の鎖の上の原子"
+        "en": "Three questions about a type of truth values: essentially small types, the chain of truth values, invariance one level up (propositional, null and stable resizing), small types of truth values (Ω- and Ω♯-resizing) and small codes, excluded middle and resizing, sheaves one level up and the lemma Separated, the grid of resizing principles, and the book's assumption",
+        "zh": "关于真值类型的三个问题：本质上小的类型、真值的链、抬一级的不变性 (命题降级、零化命题降级与稳定命题降级)、小的真值类型 (Ω 降级与 Ω♯ 降级) 与小编码、排中律与降级、高一级的层与引理 Separated、降级原理的格局，以及本书的假设",
+        "ja": "真理値の型についての三つの問い。本質的に小さな型、真理値の鎖、一つ上のレベルでの不変性 (命題、零化命題、安定命題のリサイズ)、小さな真理値の型 (Ω と Ω♯ のリサイズ) と小さな符号、排中律とリサイズ、一つ上のレベルの層と補題 Separated、リサイズの原理の配置、本書の仮定"
       },
       "human_reviewed": false
     },
@@ -754,25 +735,6 @@
       "human_reviewed": false
     },
     {
-      "id": "V.Model",
-      "title": {
-        "en": "The cumulative hierarchy models ZF",
-        "zh": "累积层级是 ZF 的模型",
-        "ja": "累積階層は ZF のモデル"
-      },
-      "stage": {
-        "en": "The ambient hierarchy",
-        "zh": "环境层级",
-        "ja": "周囲の累積階層"
-      },
-      "description": {
-        "en": "The cumulative hierarchy models ZF",
-        "zh": "累积层级是 ZF 的模型",
-        "ja": "累積階層は ZF のモデル"
-      },
-      "human_reviewed": false
-    },
-    {
       "id": "V.Coding",
       "title": {
         "en": "Coding inside the cumulative hierarchy",
@@ -788,6 +750,101 @@
         "en": "Coding inside the cumulative hierarchy",
         "zh": "累积层级内的符号化",
         "ja": "累積階層の内部での符号化"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Ordinal",
+      "title": {
+        "en": "Ordinals",
+        "zh": "序数",
+        "ja": "順序数"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "Transitive sets and ordinals, their closure under the empty set, successors and unions, finite ordinals and ω",
+        "zh": "传递集与序数，序数对空集、后继与并的封闭性，有限序数与 ω",
+        "ja": "推移的集合と順序数、空集合・後者・和集合についての閉性、有限順序数と ω"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Rank",
+      "title": {
+        "en": "Von Neumann rank",
+        "zh": "Von Neumann 秩",
+        "ja": "von Neumann 階数"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "Von Neumann rank",
+        "zh": "Von Neumann 秩",
+        "ja": "von Neumann 階数"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Ordinal.Linear",
+      "title": {
+        "en": "Ordinals are linearly ordered by membership",
+        "zh": "序数由成员关系线性排序",
+        "ja": "順序数は所属によって線形に順序付けられる"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "Ordinals are linearly ordered by membership",
+        "zh": "序数由成员关系线性排序",
+        "ja": "順序数は所属によって線形に順序付けられる"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Description",
+      "title": {
+        "en": "The description principle",
+        "zh": "描述原理",
+        "ja": "記述原理"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "The stable structure of the hierarchy, the description principle and least ordinals",
+        "zh": "累积层级的稳定结构、描述原理与最小序数",
+        "ja": "累積階層の安定な構造、記述原理と最小の順序数"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Model",
+      "title": {
+        "en": "The cumulative hierarchy models ZF",
+        "zh": "累积层级是 ZF 的模型",
+        "ja": "累積階層は ZF のモデル"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "The cumulative hierarchy models ZF",
+        "zh": "累积层级是 ZF 的模型",
+        "ja": "累積階層は ZF のモデル"
       },
       "human_reviewed": false
     },
@@ -826,63 +883,6 @@
         "en": "The constructible hierarchy and universe",
         "zh": "可构造层级与可构造宇宙",
         "ja": "構成可能階層と構成可能宇宙"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "L.Ordinal",
-      "title": {
-        "en": "Ordinal closure and finite ordinals",
-        "zh": "序数的封闭性与有限序数",
-        "ja": "順序数の閉性と有限順序数"
-      },
-      "stage": {
-        "en": "Constructible stages and the axioms",
-        "zh": "可构造层与公理",
-        "ja": "構成可能段階と公理"
-      },
-      "description": {
-        "en": "Ordinal closure and finite ordinals",
-        "zh": "序数的封闭性与有限序数",
-        "ja": "順序数の閉性と有限順序数"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "L.Rank",
-      "title": {
-        "en": "Von Neumann rank",
-        "zh": "Von Neumann 秩",
-        "ja": "von Neumann ランク"
-      },
-      "stage": {
-        "en": "Constructible stages and the axioms",
-        "zh": "可构造层与公理",
-        "ja": "構成可能段階と公理"
-      },
-      "description": {
-        "en": "Von Neumann rank",
-        "zh": "Von Neumann 秩",
-        "ja": "von Neumann ランク"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "L.Ordinal.Linear",
-      "title": {
-        "en": "Ordinals are linearly ordered by membership",
-        "zh": "序数由成员关系线性排序",
-        "ja": "順序数は所属によって線形に順序付けられる"
-      },
-      "stage": {
-        "en": "Constructible stages and the axioms",
-        "zh": "可构造层与公理",
-        "ja": "構成可能段階と公理"
-      },
-      "description": {
-        "en": "Ordinals are linearly ordered by membership",
-        "zh": "序数由成员关系线性排序",
-        "ja": "順序数は所属によって線形に順序付けられる"
       },
       "human_reviewed": false
     },
@@ -1233,7 +1233,7 @@
       "title": {
         "en": "Closure under subformulas",
         "zh": "对子公式封闭",
-        "ja": "部分式についての閉包"
+        "ja": "部分式について閉じていること"
       },
       "stage": {
         "en": "Internal coding: expressions and domains",
@@ -1243,7 +1243,7 @@
       "description": {
         "en": "Closure under subformulas",
         "zh": "对子公式封闭",
-        "ja": "部分式についての閉包"
+        "ja": "部分式について閉じていること"
       },
       "human_reviewed": false
     },
@@ -2220,7 +2220,7 @@
       "id": "L.GCH.SatisfactionDescription",
       "title": {
         "en": "A Δ₀ description of the satisfaction table",
-        "zh": "满足表的 Δ₀ 描述",
+        "zh": "满足关系表的 Δ₀ 描述",
         "ja": "充足関係表の Δ₀ 記述"
       },
       "stage": {
@@ -2230,7 +2230,7 @@
       },
       "description": {
         "en": "A Δ₀ description of the satisfaction table",
-        "zh": "满足表的 Δ₀ 描述",
+        "zh": "满足关系表的 Δ₀ 描述",
         "ja": "充足関係表の Δ₀ 記述"
       },
       "human_reviewed": false

@@ -12,43 +12,45 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter describes the satisfaction table of a constructible stage by a bounded formula, so that formulas interpreted in the constructible universe can recognize a candidate set as that table. The formula packages the tower of environments, the domain of formula codes and the recursive clauses of the table, and the chapter proves it correct in both directions (`sat-complete`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter describes the satisfaction table of a constructible stage by a bounded formula, so that formulas interpreted in the constructible universe can recognize a candidate set as that table. The formula packages the tower of environments, the domain of formula codes and the recursive clauses of the table, and the chapter proves it correct in both directions (`sat-complete`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章用有界公式描述可构造[层]{.term-ref #stage}的满足关系表，使在可构造宇宙中解释的公式能够把一个候选集合识别为这张表。该公式封装了环境塔、公式码域与表的递归子句；本章证明它在两个方向上都正确 (`sat-complete`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章用有界公式描述可构造[层]{.term-ref #stage}的满足关系表，使在可构造宇宙中解释的公式能够把一个候选集合识别为这张表。该公式封装了环境塔、公式码域与表的递归子句；本章证明它在两个方向上都正确 (`sat-complete`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能段階の充足関係表を有界論理式で記述し、構成可能宇宙で解釈される論理式が、候補の集合をこの表として認識できるようにする。この論理式は環境の塔、論理式の符号領域、表の再帰的な節をまとめたものであり、本章はそれが両方向で正しいことを証明する (`sat-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能段階の充足関係表を有界論理式で記述し、構成可能宇宙で解釈される論理式が、候補の集合をこの表として認識できるようにする。この論理式は環境の塔、論理式の符号領域、表の再帰的な節をまとめたものであり、本章はそれが両方向で正しいことを証明する (`sat-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.SatisfactionDescription {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.SatisfactionDescription {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∧̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
+open import FOL.LevyHierarchy using ( Δ₀; δ-∧ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( module Table; val-at )
-open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module Match ) public
-open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module SatSoundC; module SatHoldsC )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( AllCodes; AllCodes-out; key∈AllCodes; keyS )
+open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( module Table; val-at )
+open import L.Coding.PinnedRecursion {ℓ} ds Ω♯r using ( module Match ) public
+open import L.Coding.PinnedRecursion {ℓ} ds Ω♯r using ( module SatSoundC; module SatHoldsC )
 open import L.Coding.Quantification {ℓ} Ω♯r using ( f0; down )
 open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
-open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; codesAt )
-open import L.Coding.CodeDomainAdequacy {ℓ} nr Ω♯r
+open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; codesAt; Δ₀-codesAt )
+open import L.Coding.CodeDomainAdequacy {ℓ} ds Ω♯r
   using ( module CodesSound; module CodesComplete; module CodesHolds )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module Tower; module TowerRead; module TowerHolds )
-open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt; tableAt-out )
-open import L.Coding.SatisfactionClauseSemantics {ℓ} nr Ω♯r using ( module Frame; module Bridge )
-open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( towerAt; Δ₀-towerAt; module Tower; module TowerRead; module TowerHolds )
+open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt; tableAt-out; Δ₀-tableAt )
+open import L.Coding.SatisfactionClauseSemantics {ℓ} ds Ω♯r using ( module Frame; module Bridge )
+open import L.Coding.SatisfactionGraphSet {ℓ} ds Ω♯r using ( module SatGraph )
 ```
 
 <!--en-->
@@ -56,24 +58,24 @@ open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGrap
 
 The recursion that defines satisfaction runs over formulas, and a formula of the object language cannot call it. The preceding chapters therefore described the pieces of its graph by bounded formulas, each speaking about the sets at some variable positions of an environment: `towerAt`{.Agda} for the tower of environment sets, `codesAt`{.Agda} for the set of keys of formulas, and `tableAt`{.Agda} for the table that pairs each key with its value. A description is useful only if it is faithful: whatever satisfies it records the intended objects, and the intended objects satisfy it. This chapter conjoins the three descriptions into one formula `satAt`{.Agda} and proves both halves of faithfulness for the conjunction.
 
-The data are held at named positions of one environment `γ`{.Agda} of constructible sets: the candidate table at `T`{.Agda}, a carrier `W`{.Agda} at `w`{.Agda}, the candidate set of keys at `C`{.Agda}, the candidate tower at `E`{.Agda}, and the numerals of the ten constructor tags at the ten positions `N`{.Agda}. Both directions assume that the position `w`{.Agda} holds `W`{.Agda} and that the tag positions hold their numerals (`Tags`{.Agda}), because a formula can name a numeral only through a position. Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
+The data are held at named positions of one environment `γ`{.Agda} of constructible sets: the candidate table at `T`{.Agda}, a carrier `W`{.Agda} at `w`{.Agda}, the candidate set of keys at `C`{.Agda}, the candidate tower at `E`{.Agda}, and the numerals of the ten constructor tags at the ten positions `N`{.Agda}. Both directions assume that the position `w`{.Agda} holds `W`{.Agda} and that the tag positions hold their numerals (`Tags`{.Agda}), because a formula can name a numeral only through a position. Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
 ## 设定
 
 定义满足关系的递归以公式为对象，而对象语言的公式不能调用它。因此前面几章用有界公式描述这个递归的图的各个部分，每条公式谈论环境中某些变元位置上的集合：`towerAt`{.Agda} 描述环境集合之塔，`codesAt`{.Agda} 描述公式的键之集，`tableAt`{.Agda} 描述把每个键与其取值配成对的表。描述只有忠实才有用：凡满足它的集合记录的都是预期的对象，而预期的对象也满足它。本章把这三条描述合取成一条公式 `satAt`{.Agda}，并对这个合取证明忠实性的两个方向。
 
-数据保存在由可构造集合组成的同一个环境 `γ`{.Agda} 的命名位置上：候选表在 `T`{.Agda}，载体 `W`{.Agda} 在 `w`{.Agda}，候选的键集在 `C`{.Agda}，候选的塔在 `E`{.Agda}，十个构造子标签的数码在十个位置 `N`{.Agda}。两个方向都假设位置 `w`{.Agda} 保存 `W`{.Agda}，并且标签位置保存各自的数码 (`Tags`{.Agda})，因为公式只能通过位置来指名数码。可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
+数据保存在由可构造集合组成的同一个环境 `γ`{.Agda} 的命名位置上：候选表在 `T`{.Agda}，载体 `W`{.Agda} 在 `w`{.Agda}，候选的键集在 `C`{.Agda}，候选的塔在 `E`{.Agda}，十个构造子标签的数码在十个位置 `N`{.Agda}。两个方向都假设位置 `w`{.Agda} 保存 `W`{.Agda}，并且标签位置保存各自的数码 (`Tags`{.Agda})，因为公式只能通过位置来指名数码。可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
 ## 設定
 
 充足関係を定義する再帰は論理式の上を走るが、対象言語の論理式はそれを呼び出せない。そこで前の諸章は、その再帰のグラフの各部分を有界な論理式で記述した。各論理式は、環境のいくつかの変数位置にある集合について語る。`towerAt`{.Agda} は環境集合の塔を、`codesAt`{.Agda} は論理式の鍵の集合を、`tableAt`{.Agda} は各鍵とその値を対にする表を記述する。記述が役に立つのは、それが忠実なときに限る。すなわち、それを満たすものは意図した対象を記録し、意図した対象はそれを満たす。本章はこの三つの記述を連言で一つの論理式 `satAt`{.Agda} にまとめ、この連言について忠実性の両方向を証明する。
 
-データは、構成可能集合からなる一つの環境 `γ`{.Agda} の名前の付いた位置に保持される。候補の表は `T`{.Agda}、台 `W`{.Agda} は `w`{.Agda}、候補の鍵の集合は `C`{.Agda}、候補の塔は `E`{.Agda}、十個の構成子のタグの数項は十個の位置 `N`{.Agda} にある。論理式は数項を位置を通してしか指せないので、どちらの方向でも、位置 `w`{.Agda} が `W`{.Agda} を保持し、タグの位置がそれぞれの数項を保持すること (`Tags`{.Agda}) を仮定する。構成可能宇宙の要素は構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者は `L.Constructible`{.Agda} から取り込む共有の充足関係である。
+データは、構成可能集合からなる一つの環境 `γ`{.Agda} の名前の付いた位置に保持される。候補の表は `T`{.Agda}、台 `W`{.Agda} は `w`{.Agda}、候補の鍵の集合は `C`{.Agda}、候補の塔は `E`{.Agda}、十個の構成子のタグの数項は十個の位置 `N`{.Agda} にある。論理式は数項を位置を通してしか指せないので、どちらの方向でも、位置 `w`{.Agda} が `W`{.Agda} を保持し、タグの位置がそれぞれの数項を保持すること (`Tags`{.Agda}) を仮定する。構成可能宇宙の要素は構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -91,7 +93,7 @@ The module `SatSound`{.Agda} carries this out. Its parameters are the positions,
 <!--ja-->
 ## 健全性
 
-候補が上の三つの記述を満たすとする。健全性は、このとき候補が正準な対象を記録することを述べる。具体的には次のとおりである。`C`{.Agda} の要素は、`W`{.Agda} の要素を定数とする論理式の鍵にちょうど一致する。塔 `E`{.Agda} の中の対はちょうど標準項目であり、各項目は数項 `# k`{.Agda} と `W`{.Agda} 上の長さ `k`{.Agda} の環境の集合を対にする。表 `T`{.Agda} の、論理式の鍵での項目はその論理式の充足集合を記録し、正準な符号にはどれも項目がある。論証は層をなして進む。まず塔を読んでアリティを定める。アリティは鍵の集合を健全かつ完全にする。次に全域性と十個の節が表を再帰に固定し、最後に結果を六つの読み取り規則 `C-out`{.Agda}、`C-in`{.Agda}、`E-out`{.Agda}、`E-in`{.Agda}、`T-out`{.Agda}、`T-in`{.Agda} に整理する。
+候補が上の三つの記述を満たすとする。健全性は、このとき候補が正準な対象を記録することを述べる。具体的には次のとおりである。`C`{.Agda} の要素は、`W`{.Agda} の要素を定数とする論理式の鍵にちょうど一致する。塔 `E`{.Agda} の中の対はちょうど標準項目であり、各項目は数項 `# k`{.Agda} と `W`{.Agda} 上の長さ `k`{.Agda} の環境の集合を対にする。表 `T`{.Agda} の、論理式の鍵での項目はその論理式の充足集合を記録し、正準な符号にはどれも項目がある。論証は段をなして進む。まず塔を読んでアリティを定める。アリティは鍵の集合を健全かつ完全にする。次に全域性と十個の節が表を再帰に固定し、最後に結果を六つの読み取り規則 `C-out`{.Agda}、`C-in`{.Agda}、`E-out`{.Agda}、`E-in`{.Agda}、`T-out`{.Agda}、`T-in`{.Agda} に整理する。
 
 モジュール `SatSound`{.Agda} がこの論証を実行する。その引数は、各位置、台 `W`{.Agda}、等式 `qw`{.Agda}、タグの仮定 `tg`{.Agda}、そして `hE`{.Agda}、`hC`{.Agda}、`hT`{.Agda} である。後の三つは、`towerAt`{.Agda}、`codesAt`{.Agda}、`tableAt`{.Agda} が充足されることを述べる。三つの記述は別々に仮定される。どの一つも他の二つからは従わないからである。
 <!--/-->
@@ -101,8 +103,8 @@ The module `SatSound`{.Agda} carries this out. Its parameters are the positions,
 ```agda
 module SatSound {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
   (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
-  (hE : ⟨ γ ⊨ towerAt E w (N f0) ⟩♯) (hC : ⟨ γ ⊨ codesAt C w E N ⟩♯)
-  (hT : ⟨ γ ⊨ tableAt T w C E N ⟩♯) where
+  (hE : ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯) (hC : ⟨ γ ⊨̃ codesAt C w E N ⟩♯)
+  (hT : ⟨ γ ⊨̃ tableAt T w C E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -140,13 +142,13 @@ The tower is read first. The module `TowerRead`{.Agda} turns `hE`{.Agda} into tw
 <!--zh-->
 先读取塔。模块 `TowerRead`{.Agda} 把 `hE`{.Agda} 变成两条规则：`Ev`{.Agda} 中的有序对仅仅是一个标准条目，而每个标准条目都在 `Ev`{.Agda} 中。忘掉环境集合，向外的规则给出 `arity`{.Agda}：若 `n`{.Agda} 与 `F`{.Agda} 的有序对在塔中，则 `n`{.Agda} 仅仅是某个数码 `# k`{.Agda}。键的描述从塔那里需要的就只有这些。它的形状部分，即 `hC`{.Agda} 的第一分量，给出 `CS`{.Agda}，使 `Cv`{.Agda} 的每个成员都仅仅是某条公式的键 (`CodesSound`{.Agda})。它的封闭部分，即第二分量，连同向内的塔规则给出 `CC`{.Agda}，把每条公式的键放进 `Cv`{.Agda} (`CodesComplete`{.Agda})。
 <!--ja-->
-まず塔を読む。モジュール `TowerRead`{.Agda} は `hE`{.Agda} を二つの規則に変える。`Ev`{.Agda} の中の対は単に標準項目であり、すべての標準項目は `Ev`{.Agda} に属する。環境集合を忘れると、外向きの規則から `arity`{.Agda} が得られる。`n`{.Agda} と `F`{.Agda} の対が塔にあるなら、`n`{.Agda} は単にある数項 `# k`{.Agda} である。鍵の記述が塔から必要とするのは、これだけである。その形の部分、すなわち `hC`{.Agda} の第一成分は `CS`{.Agda} を与え、`Cv`{.Agda} のすべての要素を、単にある論理式の鍵にする (`CodesSound`{.Agda})。閉包の部分、すなわち第二成分は、内向きの塔の規則とあわせて `CC`{.Agda} を与え、すべての論理式の鍵を `Cv`{.Agda} に入れる (`CodesComplete`{.Agda})。
+まず塔を読む。モジュール `TowerRead`{.Agda} は `hE`{.Agda} を二つの規則に変える。`Ev`{.Agda} の中の対は単に標準項目であり、すべての標準項目は `Ev`{.Agda} に属する。環境集合を忘れると、外向きの規則から `arity`{.Agda} が得られる。`n`{.Agda} と `F`{.Agda} の対が塔にあるなら、`n`{.Agda} は単にある数項 `# k`{.Agda} である。鍵の記述が塔から必要とするのは、これだけである。その形の部分、すなわち `hC`{.Agda} の第一成分は `CS`{.Agda} を与え、`Cv`{.Agda} のすべての要素を、単にある論理式の鍵にする (`CodesSound`{.Agda})。閉性の部分、すなわち第二成分は、内向きの塔の規則とあわせて `CC`{.Agda} を与え、すべての論理式の鍵を `Cv`{.Agda} に入れる (`CodesComplete`{.Agda})。
 <!--/-->
 
 ```agda
     module TR = TowerRead E w (N f0) γ W qw (tg f0) hE
     arity : (n F : S) → pr (n .fst) (F .fst) ∈ᵗ Ev → ∥ Σ[ k ∶ ℕ ] (n .fst ≡ # k) ∥♯[ ℓ ]
-    arity n F q∈ = map♯ (λ { (k , (qk , _)) → k , qk }) (TR.entry-out n F q∈)
+    arity n F τ∈ = map♯ (λ { (k , (qk , _)) → k , qk }) (TR.entry-out n F τ∈)
     module CS = CodesSound C w E N γ W qw tg arity (hC .fst)
     module CC = CodesComplete C w E N γ W qw tg TR.entry-in (hC .snd)
 ```
@@ -186,7 +188,7 @@ Totality at the key of a formula `a`{.Agda} gives some value paired with that ke
 <!--/-->
 
 ```agda
-    sub : ∀ {n} (a : Formula Ab n) → ∥ Σ[ ya ∶ S ] pr ((keyS W a) .fst) (ya .fst) ∈ᵗ Tv ∥♯[ ℓ ]
+    sub : ∀ {n} (a : Formula Ab n) → ∥ Σ[ y₁ ∶ S ] pr ((keyS W a) .fst) (y₁ .fst) ∈ᵗ Tv ∥♯[ ℓ ]
     sub a = Fr.total-out hTot (keyS W a) (CC.key-in a)
 ```
 
@@ -302,17 +304,17 @@ The record is a formula `ψ`{.Agda} of some arity `k`{.Agda}, with `x`{.Agda} th
 ```
 
 <!--en-->
-Suppose the pair `pr x y`{.Agda} equals `pr c yc`{.Agda} for a key `c`{.Agda} in `Cv`{.Agda}. By the shape half, `c`{.Agda} is merely the key of some formula, so the record is obtained under the sheaf existential by `map♯`{.Agda}, applying the function `atKey`{.Agda} to that formula.
+Suppose the pair `pr x y`{.Agda} equals `pr c y'`{.Agda} for a key `c`{.Agda} in `Cv`{.Agda}. By the shape half, `c`{.Agda} is merely the key of some formula, so the record is obtained under the sheaf existential by `map♯`{.Agda}, applying the function `atKey`{.Agda} to that formula.
 <!--zh-->
-设有序对 `pr x y`{.Agda} 等于 `pr c yc`{.Agda}，其中 `c`{.Agda} 是 `Cv`{.Agda} 中的键。由形状部分，`c`{.Agda} 仅仅是某条公式的键，所以用 `map♯`{.Agda} 在层化存在量化之下取得这份记录，即把函数 `atKey`{.Agda} 作用于那条公式。
+设有序对 `pr x y`{.Agda} 等于 `pr c y'`{.Agda}，其中 `c`{.Agda} 是 `Cv`{.Agda} 中的键。由形状部分，`c`{.Agda} 仅仅是某条公式的键，所以用 `map♯`{.Agda} 在层化存在量化之下取得这份记录，即把函数 `atKey`{.Agda} 作用于那条公式。
 <!--ja-->
-対 `pr x y`{.Agda} が、`Cv`{.Agda} の鍵 `c`{.Agda} についての `pr c yc`{.Agda} に等しいとする。形の部分により、`c`{.Agda} は単にある論理式の鍵なので、`map♯`{.Agda} によって層化存在量化の下で記録を得る。すなわち関数 `atKey`{.Agda} をその論理式に適用する。
+対 `pr x y`{.Agda} が、`Cv`{.Agda} の鍵 `c`{.Agda} についての `pr c y'`{.Agda} に等しいとする。形の部分により、`c`{.Agda} は単にある論理式の鍵なので、`map♯`{.Agda} によって層化存在量化の下で記録を得る。すなわち関数 `atKey`{.Agda} をその論理式に適用する。
 <!--/-->
 
 ```agda
-    fromCode : (c yc : S) → pr (x .fst) (y .fst) ≡ pr (c .fst) (yc .fst)
+    fromCode : (c y' : S) → pr (x .fst) (y .fst) ≡ pr (c .fst) (y' .fst)
              → c .fst ∈ᵗ Cv → ∥ Info ∥♯[ ℓ ]
-    fromCode c yc ee' c∈ = map♯ atKey (CS.key-out c c∈)
+    fromCode c y' ee' c∈ = map♯ atKey (CS.key-out c c∈)
 ```
 
 <!--en-->
@@ -344,17 +346,17 @@ The equation `qx`{.Agda} that `x`{.Agda} is the key of `ψ`{.Agda} is the first 
 ```
 
 <!--en-->
-It remains to find the key set member behind the entry. The on-domain condition `hOn`{.Agda} applies to the entry itself, which is an element of `S`{.Agda} by `down`{.Agda}. It gives merely a pair `c`{.Agda}, `yc`{.Agda} equal to the entry, with `c`{.Agda} in `Cv`{.Agda}, and `bind♯`{.Agda} continues with `fromCode`{.Agda}. The result `info`{.Agda} is the record under a sheaf existential.
+It remains to find the key set member behind the entry. The on-domain condition `hOn`{.Agda} applies to the entry itself, which is an element of `S`{.Agda} by `down`{.Agda}. It gives merely a pair `c`{.Agda}, `y'`{.Agda} equal to the entry, with `c`{.Agda} in `Cv`{.Agda}, and `bind♯`{.Agda} continues with `fromCode`{.Agda}. The result `info`{.Agda} is the record under a sheaf existential.
 <!--zh-->
-还要找到这个条目背后的键集成员。定义域条件 `hOn`{.Agda} 适用于条目本身，它由 `down`{.Agda} 成为 `S`{.Agda} 的元素。它给出：仅仅存在与该条目相等的有序对 `c`{.Agda}、`yc`{.Agda}，且 `c`{.Agda} 在 `Cv`{.Agda} 中，`bind♯`{.Agda} 再以 `fromCode`{.Agda} 接续。结果 `info`{.Agda} 是层化存在量化之下的记录。
+还要找到这个条目背后的键集成员。定义域条件 `hOn`{.Agda} 适用于条目本身，它由 `down`{.Agda} 成为 `S`{.Agda} 的元素。它给出：仅仅存在与该条目相等的有序对 `c`{.Agda}、`y'`{.Agda}，且 `c`{.Agda} 在 `Cv`{.Agda} 中，`bind♯`{.Agda} 再以 `fromCode`{.Agda} 接续。结果 `info`{.Agda} 是层化存在量化之下的记录。
 <!--ja-->
-残るのは、この項目の背後にある鍵の集合の要素を見つけることである。定義域の条件 `hOn`{.Agda} は項目自身に適用でき、項目は `down`{.Agda} により `S`{.Agda} の要素になる。それは、項目に等しい対 `c`{.Agda}、`yc`{.Agda} で `c`{.Agda} が `Cv`{.Agda} にあるものが単に存在することを与え、`bind♯`{.Agda} が `fromCode`{.Agda} で継続する。結果 `info`{.Agda} は、層化存在量化の下にある記録である。
+残るのは、この項目の背後にある鍵の集合の要素を見つけることである。定義域の条件 `hOn`{.Agda} は項目自身に適用でき、項目は `down`{.Agda} により `S`{.Agda} の要素になる。それは、項目に等しい対 `c`{.Agda}、`y'`{.Agda} で `c`{.Agda} が `Cv`{.Agda} にあるものが単に存在することを与え、`bind♯`{.Agda} が `fromCode`{.Agda} で継続する。結果 `info`{.Agda} は、層化存在量化の下にある記録である。
 <!--/-->
 
 ```agda
     info : ∥ Info ∥♯[ ℓ ]
     info = bind♯ (Fr.onC-out hOn (down (lookup T γ) (pr (x .fst) (y .fst)) h) h)
-      (λ { (c , yc , (ee , c∈)) → fromCode c yc ee c∈ })
+      (λ { (c , y' , (ee , c∈)) → fromCode c y' ee c∈ })
 ```
 
 <!--en-->
@@ -480,18 +482,18 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 ```
 
 <!--en-->
-**Lemma** (`val≡`{.Agda}) An entry of the table at the key of a formula `ψ`{.Agda} records the satisfaction set of `ψ`{.Agda}. **Proof** The pair belongs to the graph `SatGraph.pairs W`{.Agda} by `qT`{.Agda}, so `pairs-out`{.Agda} reads it as an entry of the uniform satisfaction, whose second component has the underlying set of the value `valOf`{.Agda} there. Then `val-at`{.Agda} identifies that value at the key of `ψ`{.Agda} with `SatW ψ`{.Agda}. Three equations of underlying sets are composed.
+**Lemma** (`val≡`{.Agda}) An entry of the table at the key of a formula `ψ`{.Agda} records the satisfaction set of `ψ`{.Agda}. **Proof** The pair belongs to the graph `SatGraph.pairs W`{.Agda} by `qT`{.Agda}, so `SatGraph.pairs-out`{.Agda} reads it as an entry of the uniform satisfaction, whose second component has the underlying set of the value `SatGraph.valOf`{.Agda} there. Then `val-at`{.Agda} identifies that value at the key of `ψ`{.Agda} with `SatW ψ`{.Agda}. Three equations of underlying sets are composed.
 <!--zh-->
-**引理** (`val≡`{.Agda}) 表在公式 `ψ`{.Agda} 的键处的条目记录 `ψ`{.Agda} 的满足关系集。**证明** 由 `qT`{.Agda}，这个有序对属于图 `SatGraph.pairs W`{.Agda}，所以 `pairs-out`{.Agda} 把它读成一致满足关系的一个条目，其第二分量的[底层]{.gloss}集合就是那里的取值 `valOf`{.Agda} 的[底层]{.gloss}集合。然后 `val-at`{.Agda} 把这个取值在 `ψ`{.Agda} 的键处等同于 `SatW ψ`{.Agda}。三个[底层]{.gloss}集合的等式复合在一起。
+**引理** (`val≡`{.Agda}) 表在公式 `ψ`{.Agda} 的键处的条目记录 `ψ`{.Agda} 的满足关系集。**证明** 由 `qT`{.Agda}，这个有序对属于图 `SatGraph.pairs W`{.Agda}，所以 `SatGraph.pairs-out`{.Agda} 把它读成一致满足关系的一个条目，其第二分量的[底层]{.gloss}集合就是那里的取值 `SatGraph.valOf`{.Agda} 的[底层]{.gloss}集合。然后 `val-at`{.Agda} 把这个取值在 `ψ`{.Agda} 的键处等同于 `SatW ψ`{.Agda}。三个[底层]{.gloss}集合的等式复合在一起。
 <!--ja-->
-**補題** (`val≡`{.Agda}) 論理式 `ψ`{.Agda} の鍵での表の項目は、`ψ`{.Agda} の充足集合を記録する。**証明** 対は `qT`{.Agda} によりグラフ `SatGraph.pairs W`{.Agda} に属するので、`pairs-out`{.Agda} がそれを一様な充足関係の項目として読み、その第二成分の基礎となる集合は、そこでの値 `valOf`{.Agda} の基礎となる集合である。次に `val-at`{.Agda} が、`ψ`{.Agda} の鍵でのその値を `SatW ψ`{.Agda} と同一視する。基礎となる集合の三つの等式が合成される。
+**補題** (`val≡`{.Agda}) 論理式 `ψ`{.Agda} の鍵での表の項目は、`ψ`{.Agda} の充足集合を記録する。**証明** 対は `qT`{.Agda} によりグラフ `SatGraph.pairs W`{.Agda} に属するので、`SatGraph.pairs-out`{.Agda} がそれを一様な充足関係の項目として読み、その第二成分の基礎となる集合は、そこでの値 `SatGraph.valOf`{.Agda} の基礎となる集合である。次に `val-at`{.Agda} が、`ψ`{.Agda} の鍵でのその値を `SatW ψ`{.Agda} と同一視する。基礎となる集合の三つの等式が合成される。
 <!--/-->
 
 ```agda
-    val≡ : ∀ {n} (ψ : Formula Ab n) (c yc : S) → c .fst ≡ (keyS W ψ) .fst
-         → pr (c .fst) (yc .fst) ∈ᵗ Tv → yc .fst ≡ (SatW ψ) .fst
-    val≡ ψ c yc qc h =
-      let p = SatGraph.pairs-out W c yc (subst (λ u → pr (c .fst) (yc .fst) ∈ᵗ u) qT h)
+    val≡ : ∀ {n} (ψ : Formula Ab n) (c y : S) → c .fst ≡ (keyS W ψ) .fst
+         → pr (c .fst) (y .fst) ∈ᵗ Tv → y .fst ≡ (SatW ψ) .fst
+    val≡ ψ c y qc h =
+      let p = SatGraph.pairs-out W c y (subst (λ u → pr (c .fst) (y .fst) ∈ᵗ u) qT h)
       in p .snd ∙ cong (λ p → p .fst) (SatGraph.valOf≡ W c (p .fst)) ∙ cong (λ p → p .fst) (val-at W W ψ c (p .fst) qc)
 ```
 
@@ -510,31 +512,31 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 ```
 
 <!--en-->
-**Lemma** (`tot`{.Agda}) Every member of the set of keys has an entry. **Proof** By `qC`{.Agda} the key is in `AllCodes W`{.Agda}, so the uniform satisfaction has a value `valOf`{.Agda} there. `pairs-in`{.Agda} puts the pair of the key and the value in the graph, and `qT`{.Agda} moves it into `Tv`{.Agda}. The conclusion is introduced with `∣_∣♯`{.Agda}, as totality demands a sheaf existential.
+**Lemma** (`tot`{.Agda}) Every member of the set of keys has an entry. **Proof** By `qC`{.Agda} the key is in `AllCodes W`{.Agda}, so the uniform satisfaction has a value `SatGraph.valOf`{.Agda} there. `SatGraph.pairs-in`{.Agda} puts the pair of the key and the value in the graph, and `qT`{.Agda} moves it into `Tv`{.Agda}. The conclusion is introduced with `∣_∣♯`{.Agda}, as totality demands a sheaf existential.
 <!--zh-->
-**引理** (`tot`{.Agda}) 键集的每个成员都有条目。**证明** 由 `qC`{.Agda}，键在 `AllCodes W`{.Agda} 中，所以一致满足关系在那里有取值 `valOf`{.Agda}。`pairs-in`{.Agda} 把键与取值的有序对放进图中，`qT`{.Agda} 再把它搬进 `Tv`{.Agda}。结论用 `∣_∣♯`{.Agda} 引入，因为全定义性要求的是层化存在量化。
+**引理** (`tot`{.Agda}) 键集的每个成员都有条目。**证明** 由 `qC`{.Agda}，键在 `AllCodes W`{.Agda} 中，所以一致满足关系在那里有取值 `SatGraph.valOf`{.Agda}。`SatGraph.pairs-in`{.Agda} 把键与取值的有序对放进图中，`qT`{.Agda} 再把它搬进 `Tv`{.Agda}。结论用 `∣_∣♯`{.Agda} 引入，因为全定义性要求的是层化存在量化。
 <!--ja-->
-**補題** (`tot`{.Agda}) 鍵の集合のすべての要素には項目がある。**証明** `qC`{.Agda} により鍵は `AllCodes W`{.Agda} にあるので、一様な充足関係はそこで値 `valOf`{.Agda} をもつ。`pairs-in`{.Agda} が鍵と値の対をグラフに入れ、`qT`{.Agda} がそれを `Tv`{.Agda} に移す。全域性は層化存在量化を要求するので、結論は `∣_∣♯`{.Agda} で導入する。
+**補題** (`tot`{.Agda}) 鍵の集合のすべての要素には項目がある。**証明** `qC`{.Agda} により鍵は `AllCodes W`{.Agda} にあるので、一様な充足関係はそこで値 `SatGraph.valOf`{.Agda} をもつ。`SatGraph.pairs-in`{.Agda} が鍵と値の対をグラフに入れ、`qT`{.Agda} がそれを `Tv`{.Agda} に移す。全域性は層化存在量化を要求するので、結論は `∣_∣♯`{.Agda} で導入する。
 <!--/-->
 
 ```agda
-    tot : (c : S) → c .fst ∈ᵗ Cv → ∥ Σ[ yc ∶ S ] pr (c .fst) (yc .fst) ∈ᵗ Tv ∥♯[ ℓ ]
+    tot : (c : S) → c .fst ∈ᵗ Cv → ∥ Σ[ y ∶ S ] pr (c .fst) (y .fst) ∈ᵗ Tv ∥♯[ ℓ ]
     tot c c∈ =
       let mx = subst (λ u → c .fst ∈ᵗ u) qC c∈
       in ∣ SatGraph.valOf W c mx , subst (λ u → pr (c .fst) ((SatGraph.valOf W c mx) .fst) ∈ᵗ u) (sym qT) (SatGraph.pairs-in W c mx) ∣♯
 ```
 
 <!--en-->
-**Lemma** (`onc`{.Agda}) Every entry of the table is the pair of a key in the set of keys and a value. **Proof** The graph knows the shape of its members: by `qT`{.Agda} and `pairs-shape`{.Agda}, an entry `e`{.Agda} is merely the pair of some canonical code `x`{.Agda} and the value `valOf`{.Agda} at `x`{.Agda}. The equation `qC`{.Agda} moves `x`{.Agda} into `Cv`{.Agda}, and `map♯`{.Agda} repackages the record.
+**Lemma** (`onc`{.Agda}) Every entry of the table is the pair of a key in the set of keys and a value. **Proof** The graph knows the shape of its members: by `qT`{.Agda} and `SatGraph.pairs-shape`{.Agda}, an entry `e`{.Agda} is merely the pair of some canonical code `x`{.Agda} and the value `SatGraph.valOf`{.Agda} at `x`{.Agda}. The equation `qC`{.Agda} moves `x`{.Agda} into `Cv`{.Agda}, and `map♯`{.Agda} repackages the record.
 <!--zh-->
-**引理** (`onc`{.Agda}) 表的每个条目都是键集中的某个键与某个取值的有序对。**证明** 图知道它的成员的形状：由 `qT`{.Agda} 与 `pairs-shape`{.Agda}，条目 `e`{.Agda} 仅仅是某个典范的码 `x`{.Agda} 与 `x`{.Agda} 处的取值 `valOf`{.Agda} 所成的有序对。等式 `qC`{.Agda} 把 `x`{.Agda} 搬进 `Cv`{.Agda}，`map♯`{.Agda} 再重新打包这份记录。
+**引理** (`onc`{.Agda}) 表的每个条目都是键集中的某个键与某个取值的有序对。**证明** 图知道它的成员的形状：由 `qT`{.Agda} 与 `SatGraph.pairs-shape`{.Agda}，条目 `e`{.Agda} 仅仅是某个典范的码 `x`{.Agda} 与 `x`{.Agda} 处的取值 `SatGraph.valOf`{.Agda} 所成的有序对。等式 `qC`{.Agda} 把 `x`{.Agda} 搬进 `Cv`{.Agda}，`map♯`{.Agda} 再重新打包这份记录。
 <!--ja-->
-**補題** (`onc`{.Agda}) 表のすべての項目は、鍵の集合の鍵と値の対である。**証明** グラフはその要素の形を知っている。`qT`{.Agda} と `pairs-shape`{.Agda} により、項目 `e`{.Agda} は単にある正準な符号 `x`{.Agda} と `x`{.Agda} での値 `valOf`{.Agda} の対である。等式 `qC`{.Agda} が `x`{.Agda} を `Cv`{.Agda} に移し、`map♯`{.Agda} が記録を詰め直す。
+**補題** (`onc`{.Agda}) 表のすべての項目は、鍵の集合の鍵と値の対である。**証明** グラフはその要素の形を知っている。`qT`{.Agda} と `SatGraph.pairs-shape`{.Agda} により、項目 `e`{.Agda} は単にある正準な符号 `x`{.Agda} と `x`{.Agda} での値 `SatGraph.valOf`{.Agda} の対である。等式 `qC`{.Agda} が `x`{.Agda} を `Cv`{.Agda} に移し、`map♯`{.Agda} が記録を詰め直す。
 <!--/-->
 
 ```agda
     onc : (e : S) → e .fst ∈ᵗ Tv
-        → ∥ Σ[ c ∶ S ] Σ[ yc ∶ S ] ((e .fst ≡ pr (c .fst) (yc .fst)) × c .fst ∈ᵗ Cv) ∥♯[ ℓ ]
+        → ∥ Σ[ c ∶ S ] Σ[ y ∶ S ] ((e .fst ≡ pr (c .fst) (y .fst)) × c .fst ∈ᵗ Cv) ∥♯[ ℓ ]
     onc e e∈ = map♯
       (λ { (x , mx , ee) → x , SatGraph.valOf W x mx , (ee , subst (λ u → x .fst ∈ᵗ u) (sym qC) mx) })
       (SatGraph.pairs-shape W e (subst (λ u → e .fst ∈ᵗ u) qT e∈))
@@ -549,7 +551,7 @@ The bridge again supplies `SatW`{.Agda}. Only the table and the set of keys need
 <!--/-->
 
 ```agda
-  holds : ⟨ γ ⊨ tableAt T w C E N ⟩♯
+  holds : ⟨ γ ⊨̃ tableAt T w C E N ⟩♯
   holds = SatHoldsC.holds W T w C E N γ qw tg
     (TowerHolds.holds E w (N f0) γ W qw qE (tg f0)) val≡ decode tot onc
 ```
@@ -584,11 +586,11 @@ opaque
 ```
 
 <!--en-->
-The two rules below are proved inside a block that unfolds `satAt`{.Agda}. There the conjunction is a product of the three descriptions, and both rules are the identity on proofs.
+The two rules below, and the certificate that the formula is bounded, are proved inside a block that unfolds `satAt`{.Agda}. There the conjunction is a product of the three descriptions, and both rules are the identity on proofs.
 <!--zh-->
-下面两条规则在展开 `satAt`{.Agda} 的块中证明。在那里，合取是三条描述的积，两条规则作用于证明都是恒等。
+下面两条规则以及公式有界的证书，都在展开 `satAt`{.Agda} 的块中证明。在那里，合取是三条描述的积，两条规则作用于证明都是恒等。
 <!--ja-->
-以下の二つの規則は、`satAt`{.Agda} を展開するブロックの中で証明される。そこでは連言は三つの記述の積であり、どちらの規則も証明の上では恒等である。
+以下の二つの規則と、論理式が有界であることの証明書は、`satAt`{.Agda} を展開するブロックの中で証明される。そこでは連言は三つの記述の積であり、どちらの規則も証明の上では恒等である。
 <!--/-->
 
 ```agda
@@ -606,8 +608,8 @@ opaque
 
 ```agda
   satAt-out : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-            → ⟨ γ ⊨ satAt T w C E N ⟩♯
-            → ⟨ γ ⊨ towerAt E w (N f0) ⟩♯ × (⟨ γ ⊨ codesAt C w E N ⟩♯ × ⟨ γ ⊨ tableAt T w C E N ⟩♯)
+            → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
+            → ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯ × (⟨ γ ⊨̃ codesAt C w E N ⟩♯ × ⟨ γ ⊨̃ tableAt T w C E N ⟩♯)
   satAt-out T w C E N γ h = h
 ```
 
@@ -621,9 +623,33 @@ opaque
 
 ```agda
   satAt-in : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-           → ⟨ γ ⊨ towerAt E w (N f0) ⟩♯ → ⟨ γ ⊨ codesAt C w E N ⟩♯ → ⟨ γ ⊨ tableAt T w C E N ⟩♯
-           → ⟨ γ ⊨ satAt T w C E N ⟩♯
+           → ⟨ γ ⊨̃ towerAt E w (N f0) ⟩♯ → ⟨ γ ⊨̃ codesAt C w E N ⟩♯ → ⟨ γ ⊨̃ tableAt T w C E N ⟩♯
+           → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
   satAt-in T w C E N γ hE hC hT = hE , (hC , hT)
+```
+
+<!--en-->
+**Theorem** (`Δ₀-satAt`{.Agda}) The description `satAt`{.Agda} is a Δ₀ formula: every quantifier in it is bounded. Like the certificates of its components, this classifies the shape of the formula only. It says nothing about which sets satisfy it, which is the content of the soundness and completeness results of this chapter.
+<!--zh-->
+**定理** (`Δ₀-satAt`{.Agda}) 描述 `satAt`{.Agda} 是 Δ₀ 公式：其中每个量词都有界。和它各部分的证书一样，这只是对公式形状的分类。它不涉及哪些集合满足这条公式，那是本章可靠性与完备性结果的内容。
+<!--ja-->
+**定理** (`Δ₀-satAt`{.Agda}) 記述 `satAt`{.Agda} は Δ₀ 論理式である。すなわち、その中のすべての量化子は有界である。各部分の証明書と同じく、これは論理式の形を分類するだけである。どの集合がそれを満たすかについては何も述べず、それは本章の健全性と完全性の結果の内容である。
+<!--/-->
+
+```agda
+  Δ₀-satAt : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) → Δ₀ (satAt T w C E N)
+```
+
+<!--en-->
+**Proof** Inside the block, `satAt`{.Agda} is the conjunction of its three components, so the constructor `δ-∧`{.Agda} for conjunctions combines the certificates that the preceding chapters proved for them: `Δ₀-towerAt`{.Agda} for the tower, `Δ₀-codesAt`{.Agda} for the set of keys and `Δ₀-tableAt`{.Agda} for the table. The long formula is not traversed again, and the opaque tower and table formulas are not unfolded.
+<!--zh-->
+**证明** 在这个块中，`satAt`{.Agda} 是它三个部分的合取，所以合取的构造子 `δ-∧`{.Agda} 把前面几章为这三部分证明的证书组合起来：塔的 `Δ₀-towerAt`{.Agda}、键集的 `Δ₀-codesAt`{.Agda} 与表的 `Δ₀-tableAt`{.Agda}。这条长公式不必再遍历一遍，不透明的塔公式与表公式也不必展开。
+<!--ja-->
+**証明** このブロックの中では、`satAt`{.Agda} は三つの部分の連言なので、連言の構成子 `δ-∧`{.Agda} が、前の諸章でそれらについて証明された証明書を組み合わせる。塔については `Δ₀-towerAt`{.Agda}、鍵の集合については `Δ₀-codesAt`{.Agda}、表については `Δ₀-tableAt`{.Agda} である。長い論理式をもう一度たどる必要はなく、opaque な塔と表の論理式も展開しない。
+<!--/-->
+
+```agda
+  Δ₀-satAt T w C E N = δ-∧ (Δ₀-towerAt E w (N f0)) (δ-∧ (Δ₀-codesAt C w E N) (Δ₀-tableAt T w C E N))
 ```
 
 <!--en-->
@@ -644,7 +670,7 @@ A client that holds a proof of `satAt`{.Agda} should not have to unpack it and f
 <summary class="submodule-fold-heading">
 ```agda
 module SatRead {m : ℕ} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
-  (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N) (h : ⟨ γ ⊨ satAt T w C E N ⟩♯) where
+  (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N) (h : ⟨ γ ⊨̃ satAt T w C E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -735,7 +761,7 @@ sat-complete : ∀ {m} (T w C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (
 <!--/-->
 
 ```agda
-             → Tags γ N → ⟨ γ ⊨ satAt T w C E N ⟩♯
+             → Tags γ N → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
 sat-complete T w C E N γ W qw qT qC qE tg =
   satAt-in T w C E N γ
     (TowerHolds.holds E w (N f0) γ W qw qE (tg f0))
@@ -768,13 +794,13 @@ The table component is `SatHolds.holds`{.Agda}. It is the only component whose p
 <!--en-->
 ## Recap
 
-The three descriptions of the tower, the set of keys and the table are faithful as one formula. If a candidate satisfies `satAt`{.Agda}, then its keys are the canonical codes, its tower pairs are the standard entries, and its table records the uniform satisfaction at every canonical code (`SatRead`{.Agda}). Conversely, the canonical objects satisfy `satAt`{.Agda} (`sat-complete`{.Agda}). The three descriptions are bounded, so `satAt`{.Agda} can be evaluated in the constructible universe and compared with the hierarchy. Both directions need the position of the carrier and the tags to be calibrated, and neither asserts that a satisfying candidate is unique. The next chapter uses `satAt`{.Agda} to describe the definable power set of a stage by a bounded formula.
+The three descriptions of the tower, the set of keys and the table are faithful as one formula. If a candidate satisfies `satAt`{.Agda}, then its keys are the canonical codes, its tower pairs are the standard entries, and its table records the uniform satisfaction at every canonical code (`SatRead`{.Agda}). Conversely, the canonical objects satisfy `satAt`{.Agda} (`sat-complete`{.Agda}). The three descriptions are bounded, and so is their conjunction (`Δ₀-satAt`{.Agda}), so `satAt`{.Agda} can be evaluated in the constructible universe and compared with the hierarchy. Both directions need the position of the carrier and the tags to be calibrated, and neither asserts that a satisfying candidate is unique. The next chapter uses `satAt`{.Agda} to describe the definable power set of a stage by a bounded formula.
 <!--zh-->
 ## 小结
 
-塔、键集和表的三条描述作为一条公式是忠实的。若一个候选满足 `satAt`{.Agda}，则它的键是典范的码，它的塔中的有序对是标准条目，它的表在每个典范的码处记录一致满足关系 (`SatRead`{.Agda})。反过来，典范对象满足 `satAt`{.Agda} (`sat-complete`{.Agda})。三条描述都是有界的，所以 `satAt`{.Agda} 可以在可构造宇宙中求值，并同累积层级作比较。两个方向都要求载体的位置与标签已经校准，也都不断言满足条件的候选是唯一的。下一章用 `satAt`{.Agda} 以一条有界公式描述一个[层]{.term-ref #stage}的可定义幂集。
+塔、键集和表的三条描述作为一条公式是忠实的。若一个候选满足 `satAt`{.Agda}，则它的键是典范的码，它的塔中的有序对是标准条目，它的表在每个典范的码处记录一致满足关系 (`SatRead`{.Agda})。反过来，典范对象满足 `satAt`{.Agda} (`sat-complete`{.Agda})。三条描述都是有界的，它们的合取也是有界的 (`Δ₀-satAt`{.Agda})，所以 `satAt`{.Agda} 可以在可构造宇宙中求值，并同累积层级作比较。两个方向都要求载体的位置与标签已经校准，也都不断言满足条件的候选是唯一的。下一章用 `satAt`{.Agda} 以一条有界公式描述一个[层]{.term-ref #stage}的可定义幂集。
 <!--ja-->
 ## まとめ
 
-塔、鍵の集合、表の三つの記述は、一つの論理式としても忠実である。候補が `satAt`{.Agda} を満たすなら、その鍵は正準な符号であり、塔の対は標準項目であり、表はすべての正準な符号で一様な充足関係を記録する (`SatRead`{.Agda})。逆に、正準な対象は `satAt`{.Agda} を満たす (`sat-complete`{.Agda})。三つの記述は有界なので、`satAt`{.Agda} は構成可能宇宙で評価でき、階層と比較できる。どちらの方向も、台の位置とタグが校正されていることを要求し、どちらも、条件を満たす候補が一意であるとは主張しない。次の章は `satAt`{.Agda} を用いて、[段階]{.term-ref #stage}の定義可能冪集合を有界な論理式で記述する。
+塔、鍵の集合、表の三つの記述は、一つの論理式としても忠実である。候補が `satAt`{.Agda} を満たすなら、その鍵は正準な符号であり、塔の対は標準項目であり、表はすべての正準な符号で一様な充足関係を記録する (`SatRead`{.Agda})。逆に、正準な対象は `satAt`{.Agda} を満たす (`sat-complete`{.Agda})。三つの記述は有界であり、その連言も有界である (`Δ₀-satAt`{.Agda}) ので、`satAt`{.Agda} は構成可能宇宙で評価でき、階層と比較できる。どちらの方向も、台の位置とタグが校正されていることを要求し、どちらも、条件を満たす候補が一意であるとは主張しない。次の章は `satAt`{.Agda} を用いて、[段階]{.term-ref #stage}の定義可能冪集合を有界な論理式で記述する。
 <!--/-->

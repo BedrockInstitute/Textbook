@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter gives every ordinal `α`{.Agda} a strict well-order `orderAt α oα`{.Agda} of the members of the stage `Lset α`{.Agda}; the order itself belongs to the host, as a relation on the type `Mem (Lset α)`{.Agda}, and is not a set of the constructible universe, so a formula interpreted there cannot yet quantify over it. We represent the order by a set of the constructible universe (`relL`{.Agda}) whose members are the Kuratowski ordered pairs of related members. First we say which class of pairs the order determines and what it means for a set to realize that class. Then we collect the realizing sets of all earlier ordinals into a table. Finally we show that the recursion producing these sets goes through as soon as one step of it is described correctly by a formula. This formula is a parameter of the module `Described`{.Agda}. The table that collects the sets over the ordinals is built by the module `Table`{.Agda}, the same construction that collects the stages of the constructible hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter gives every ordinal `α`{.Agda} a strict well-order `orderAt α oα`{.Agda} of the members of the stage `Lset α`{.Agda}; the order itself belongs to the host, as a relation on the type `Mem (Lset α)`{.Agda}, and is not a set of the constructible universe, so a formula interpreted there cannot yet quantify over it. We represent the order by a set of the constructible universe (`relL`{.Agda}) whose members are the Kuratowski ordered pairs of related members. First we say which class of pairs the order determines and what it means for a set to realize that class. Then we collect the realizing sets of all earlier ordinals into a table. Finally we show that the recursion producing these sets goes through as soon as one step of it is described correctly by a formula. This formula is a parameter of the module `Described`{.Agda}. The table that collects the sets over the ordinals is built by the module `Table`{.Agda}, the same construction that collects the stages of the constructible hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章为每个序数 `α`{.Agda} 提供[层]{.term-ref #stage} `Lset α`{.Agda} 的元素上的严格良序 `orderAt α oα`{.Agda}。这条序属于宿主，是类型 `Mem (Lset α)`{.Agda} 上的关系，而不是可构造宇宙中的集合，所以在宇宙中解释的公式还不能对它量化。我们用可构造宇宙中的集合 (`relL`{.Agda}) 来表示这条序，它的元素是相关元素的 Kuratowski 有序对。我们先说明这条序决定了怎样一个由对组成的类，以及集合实现该类是什么意思；再把所有更早序数处的实现集合收集成表；最后证明，只要有一条公式正确地描述了递归的一步，产生这些集合的递归就能进行。该公式是模块 `Described`{.Agda} 的参数。把这些集合沿序数收集起来的表由模块 `Table`{.Agda} 构造，它与收集可构造层级各[层]{.term-ref #stage}的构造相同。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章为每个序数 `α`{.Agda} 提供[层]{.term-ref #stage} `Lset α`{.Agda} 的元素上的严格良序 `orderAt α oα`{.Agda}。这条序属于宿主，是类型 `Mem (Lset α)`{.Agda} 上的关系，而不是可构造宇宙中的集合，所以在宇宙中解释的公式还不能对它量化。我们用可构造宇宙中的集合 (`relL`{.Agda}) 来表示这条序，它的元素是相关元素的 Kuratowski 有序对。我们先说明这条序决定了怎样一个由对组成的类，以及集合实现该类是什么意思；再把所有更早序数处的实现集合收集成表；最后证明，只要有一条公式正确地描述了递归的一步，产生这些集合的递归就能进行。该公式是模块 `Described`{.Agda} 的参数。把这些集合沿序数收集起来的表由模块 `Table`{.Agda} 构造，它与收集可构造层级各[层]{.term-ref #stage}的构造相同。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、各順序数 `α`{.Agda} に対して、段階 `Lset α`{.Agda} の要素上の狭義整列順序 `orderAt α oα`{.Agda} を与える。この順序はホストに属し、型 `Mem (Lset α)`{.Agda} 上の関係であって構成可能宇宙の集合ではないので、そこで解釈される論理式はまだそれに対して量化できない。そこでこの順序を構成可能宇宙の集合 (`relL`{.Agda}) で表す。その要素は、関係にある要素の Kuratowski 順序対である。まず、この順序がどのような対のクラスを定めるか、また集合がそのクラスを実現するとはどういうことかを述べる。次に、すべての前の順序数での実現集合を表に集める。最後に、再帰の一ステップを論理式が正しく記述しさえすれば、これらの集合を生む再帰が成立することを示す。この論理式はモジュール `Described`{.Agda} の引数である。これらの集合を順序数にわたって集める表はモジュール `Table`{.Agda} によって構成され、これは構成可能階層の各段階を集める構成と同じである。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、各順序数 `α`{.Agda} に対して、段階 `Lset α`{.Agda} の要素上の狭義整列順序 `orderAt α oα`{.Agda} を与える。この順序はホストに属し、型 `Mem (Lset α)`{.Agda} 上の関係であって構成可能宇宙の集合ではないので、そこで解釈される論理式はまだそれに対して量化できない。そこでこの順序を構成可能宇宙の集合 (`relL`{.Agda}) で表す。その要素は、関係にある要素の Kuratowski 順序対である。まず、この順序がどのような対のクラスを定めるか、また集合がそのクラスを実現するとはどういうことかを述べる。次に、すべての前の順序数での実現集合を表に集める。最後に、再帰の一ステップを論理式が正しく記述しさえすれば、これらの集合を生む再帰が成立することを示す。この論理式はモジュール `Described`{.Agda} の引数である。これらの集合を順序数にわたって集める表はモジュール `Table`{.Agda} によって構成され、これは構成可能階層の各段階を集める構成と同じである。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Choice.OrderTable {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Choice.OrderTable {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -33,16 +34,17 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; IsOrd; isPropIsOrd; _⊨_ )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; isPropIsOrd )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset; Lset→isL; _⊨̃_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
-open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
+open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
 open import L.Coding.Model {ℓ} Ω♯r using ( prʟ; prʟ-fst )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-in; extAt-out; extAt-in-both )
-open import L.Hierarchy {ℓ} nr Ω♯r using ( module Table )
+open import L.Hierarchy {ℓ} ds Ω♯r using ( module Table )
 open import L.Choice.StageOrders {ℓ} Ω♯r using ( Mem; relOf; orderData; orderAt; carry )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
 ```
@@ -50,33 +52,33 @@ open import L.WellOrder.Base {ℓ} using ( SWO♯; module SWO♯ )
 <!--en-->
 ## Sets of the constructible universe
 
-Everything here happens inside the constructible universe. Its structure `𝒮ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda}, and membership is read through it. The members of a stage, on the other hand, are plain sets of the hierarchy. The difference matters below, because a set that is meant to contain an order must be tested on elements of `S`{.Agda}, while the order compares plain members. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose connectives and quantifiers come from the module `Connectives`{.Agda}.
+Everything here happens inside the constructible universe. Its structure `𝒮̃ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda}, and membership is read through it. The members of a stage, on the other hand, are plain sets of the hierarchy. The difference matters below, because a set that is meant to contain an order must be tested on elements of `S`{.Agda}, while the order compares plain members. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose connectives and quantifiers come from the module `Connectives`{.Agda}.
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而[层]{.term-ref #stage}的元素则只是[层级]{.term-ref #hierarchy}中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮̃ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda}，成员关系经由它来读取。而[层]{.term-ref #stage}的元素则只是[层级]{.term-ref #hierarchy}中的普通集合。下文要注意这一差别：要包含一条序的集合，必须在 `S`{.Agda} 的元素上检验，而序比较的却是普通元素。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其联结词与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
-本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。一方、段階の要素は階層のふつうの集合である。この違いは以下で効いてくる。順序を含むべき集合は `S`{.Agda} の要素について検査しなければならないが、順序が比較するのはふつうの要素だからである。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その結合子と量化子はモジュール `Connectives`{.Agda} から来る。
+本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮̃ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。一方、段階の要素は階層のふつうの集合である。この違いは以下で効いてくる。順序を含むべき集合は `S`{.Agda} の要素について検査しなければならないが、順序が比較するのはふつうの要素だからである。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その結合子と量化子はモジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-A class of the model is a predicate on `S`{.Agda} valued in null propositions, and a set realizes it when its membership truth value at every element equals the value of the class there. The type `SetOf Q`{.Agda} collects the sets realizing a class `Q`{.Agda}, and the separation property of the constructible universe, used below, delivers its set in this form. Formulas are judged at environments of constructible sets: `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}.
+A class of the model is a predicate on `S`{.Agda} valued in null propositions, and a set realizes it when its membership truth value at every element equals the value of the class there. The type `SetOf Q`{.Agda} collects the sets realizing a class `Q`{.Agda}, and the separation property of the constructible universe, used below, delivers its set in this form. Formulas are judged at environments of constructible sets: `γ ⊨̃ φ`{.Agda} is satisfaction in the constructible structure, the relation that `L.Constructible`{.Agda} obtains once from the structure `𝒮̃ᵥ`{.Agda} of the hierarchy and the transitive class `isL`{.Agda} and shares with every later chapter, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is the type of proofs that `φ`{.Agda} holds at `γ`{.Agda}.
 <!--zh-->
-取值于零化命题的类，是 `S`{.Agda} 上的谓词；集合实现一个类，是指它在每个元素处的成员关系真值都等于该类在此处的值。类型 `SetOf Q`{.Agda} 收集实现类 `Q`{.Agda} 的集合，下文使用的可构造宇宙的分离性质正是以这种形式交出它的集合。公式在可构造集合的环境处判定：`γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。
+取值于零化命题的类，是 `S`{.Agda} 上的谓词；集合实现一个类，是指它在每个元素处的成员关系真值都等于该类在此处的值。类型 `SetOf Q`{.Agda} 收集实现类 `Q`{.Agda} 的集合，下文使用的可构造宇宙的分离性质正是以这种形式交出它的集合。公式在可构造集合的环境处判定：`γ ⊨̃ φ`{.Agda} 是可构造结构中的满足关系，它由 `L.Constructible`{.Agda} 从[层级]{.term-ref #hierarchy}的结构 `𝒮̃ᵥ`{.Agda} 与传递类 `isL`{.Agda} 一次性得到，并为后续各章共用；而 `⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是「`φ`{.Agda} 在 `γ`{.Agda} 处成立」的证明所构成的类型。
 <!--ja-->
-零化命題に値をとるクラスは `S`{.Agda} 上の述語であり、集合がそれを実現するとは、各要素での所属の真理値がそのクラスの値に等しいことをいう。型 `SetOf Q`{.Agda} はクラス `Q`{.Agda} を実現する集合を集め、以下で使う構成可能宇宙の分出の性質は、その集合をこの形で渡す。論理式は構成可能集合の環境で判定される。`γ ⊨ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。
+零化命題に値をとるクラスは `S`{.Agda} 上の述語であり、集合がそれを実現するとは、各要素での所属の真理値がそのクラスの値に等しいことをいう。型 `SetOf Q`{.Agda} はクラス `Q`{.Agda} を実現する集合を集め、以下で使う構成可能宇宙の分出の性質は、その集合をこの形で渡す。論理式は構成可能集合の環境で判定される。`γ ⊨̃ φ`{.Agda} は構成可能な構造での充足関係であり、`L.Constructible`{.Agda} が階層の構造 `𝒮̃ᵥ`{.Agda} と推移的クラス `isL`{.Agda} から一度だけ作り、後の章と共有するものである。`⟨ γ ⊨̃ φ ⟩♯`{.Agda} は、`φ`{.Agda} が `γ`{.Agda} で成り立つことの証明の型である。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 
@@ -89,7 +91,7 @@ To represent the order of the stage `Lset α`{.Agda} by a set, we first need it 
 <!--zh-->
 ## 作为由对组成的类的比较
 
-要用集合表示[层]{.term-ref #stage} `Lset α`{.Agda} 上的序，首先要把它看成一个类，也就是可以检验成员关系的东西。该[层]{.term-ref #stage}的序数据中的关系本来就取值于零化命题，所以它直接给出一个真值。
+要用集合表示[层]{.term-ref #stage} `Lset α`{.Agda} 上的序，首先要把它看成一个类，也就是可以检验成员关系的东西。该[层]{.term-ref #stage}的次序数据中的关系本来就取值于零化命题，所以它直接给出一个真值。
 
 **定义** (`Ordering`{.Agda}) 设 `α`{.Agda} 是带证书 `oα`{.Agda} 的序数，`a`{.Agda}、`b`{.Agda} 是 `Lset α`{.Agda} 的元素。真值 `Ordering α oα a b`{.Agda} 是 `orderData α oα`{.Agda} 的关系在 `a`{.Agda} 与 `b`{.Agda} 处的值。
 <!--ja-->
@@ -578,10 +580,10 @@ module Described
              → Values (lookup f γ) ((lookup b γ) .fst)
              → Entries (lookup f γ) ((lookup b γ) .fst)
              → (z : S)
-             → ((z ∷ γ) ⊨ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst))
+             → ((z ∷ γ) ⊨̃ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst))
   (cond₀-spec : (b f : S) → IsOrd (b .fst)
               → Values f (b .fst) → Entries f (b .fst)
-              → (z : S) → ((z ∷ []) ⊨ Cond₀ b f) ≡ Related (b .fst) (z .fst))
+              → (z : S) → ((z ∷ []) ⊨̃ Cond₀ b f) ≡ Related (b .fst) (z .fst))
   where
 ```
 </summary>
@@ -629,7 +631,7 @@ The first hypothesis, applied to the fixed data, gives `same`{.Agda}: for every 
 
 ```agda
     private
-      same : (z : S) → ((z ∷ γ) ⊨ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst)
+      same : (z : S) → ((z ∷ γ) ⊨̃ Cond b f) ≡ Related ((lookup b γ) .fst) (z .fst)
       same = cond-spec b f γ ob vals ents
 ```
 
@@ -642,7 +644,7 @@ The first hypothesis, applied to the fixed data, gives `same`{.Agda}: for every 
 <!--/-->
 
 ```agda
-    step-rel : ⟨ γ ⊨ StepAt v b f ⟩♯ → IsRel ((lookup b γ) .fst) (lookup v γ)
+    step-rel : ⟨ γ ⊨̃ StepAt v b f ⟩♯ → IsRel ((lookup b γ) .fst) (lookup v γ)
 ```
 
 <!--en-->
@@ -668,7 +670,7 @@ The first hypothesis, applied to the fixed data, gives `same`{.Agda}: for every 
 <!--/-->
 
 ```agda
-    step-table : IsRel ((lookup b γ) .fst) (lookup v γ) → ⟨ γ ⊨ StepAt v b f ⟩♯
+    step-table : IsRel ((lookup b γ) .fst) (lookup v γ) → ⟨ γ ⊨̃ StepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -873,7 +875,7 @@ The separation takes the container for `A`{.Agda} and the constant form `Cond₀
 
 ```agda
     sep : isContr (SetOf (λ x → (x ∈ˢ bound (A .fst) oA .fst)
-                              ∧̃ ((x ∷ []) ⊨ Cond₀ A H)))
+                              ∧̃ ((x ∷ []) ⊨̃ Cond₀ A H)))
     sep = hasSeparationL (bound (A .fst) oA .fst) (Cond₀ A H)
 ```
 
@@ -920,15 +922,15 @@ If `z`{.Agda} is related, then `bound`{.Agda} places it in the container, and th
 <!--en-->
 ## The relation at each ordinal
 
-The table construction asks for a step formula, its two readings, uniqueness of the recorded set, and its existence below a good table. We have all of them: `StepAt`{.Agda} with `step-rel`{.Agda} and `step-table`{.Agda}, uniqueness by `rel-unique`{.Agda}, and existence by `relAt`{.Agda}. The module `Build`{.Agda} of the table construction, applied to them, builds by recursion along the ordinals a table at every constructible ordinal.
+The table construction asks for a step formula, its two readings, uniqueness of the recorded set, and its existence below a good table. We have all of them: `StepAt`{.Agda} with `step-rel`{.Agda} and `step-table`{.Agda}, uniqueness by `rel-unique`{.Agda}, and existence by `relAt`{.Agda}. The module `Table.Build`{.Agda} of the table construction, applied to them, builds by recursion along the ordinals a table at every constructible ordinal.
 <!--zh-->
 ## 每个序数处的关系
 
-表的构造要求一条步进公式、它的两种读法、被记录集合的唯一性，以及在好的表之下的存在性。这些我们都有：`StepAt`{.Agda} 及其读法 `step-rel`{.Agda} 与 `step-table`{.Agda}，唯一性由 `rel-unique`{.Agda} 给出，存在性由 `relAt`{.Agda} 给出。表的构造的模块 `Build`{.Agda} 应用于它们，便沿序数递归地在每个可构造序数处建出一张表。
+表的构造要求一条步进公式、它的两种读法、被记录集合的唯一性，以及在好的表之下的存在性。这些我们都有：`StepAt`{.Agda} 及其读法 `step-rel`{.Agda} 与 `step-table`{.Agda}，唯一性由 `rel-unique`{.Agda} 给出，存在性由 `relAt`{.Agda} 给出。表的构造的模块 `Table.Build`{.Agda} 应用于它们，便沿序数递归地在每个可构造序数处建出一张表。
 <!--ja-->
 ## 各順序数での関係
 
-表の構成が求めるのは、ステップの論理式、その二つの読み、記録される集合の一意性、そして良い表の下での存在である。これらはすべて揃っている。`StepAt`{.Agda} とその読み `step-rel`{.Agda}、`step-table`{.Agda}、一意性は `rel-unique`{.Agda}、存在は `relAt`{.Agda} である。表の構成のモジュール `Build`{.Agda} をこれらに適用すると、順序数に沿った再帰によって、各構成可能順序数での表が作られる。
+表の構成が求めるのは、ステップの論理式、その二つの読み、記録される集合の一意性、そして良い表の下での存在である。これらはすべて揃っている。`StepAt`{.Agda} とその読み `step-rel`{.Agda}、`step-table`{.Agda}、一意性は `rel-unique`{.Agda}、存在は `relAt`{.Agda} である。表の構成のモジュール `Table.Build`{.Agda} をこれらに適用すると、順序数に沿った再帰によって、各構成可能順序数での表が作られる。
 <!--/-->
 
 ```agda

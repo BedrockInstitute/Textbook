@@ -13,15 +13,15 @@
 ```agda
 open import Base.Prelude
 open import Base.Resizing using ( Ω♯Resizing )
-open import Base.InternalLEM using ( hasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small )
+open import Base.InternalClassical using ( hasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small )
 ```
 
 <!--en-->
-This chapter defines the operator `Def`{.Agda}, which collects the definable subsets of a set: those that a first-order formula defines, with parameters from the set, in the structure that membership induces on it. Satisfaction is read inside that structure and is small, so the result is again a set; the chapter proves the membership theorem `defSet-mem`{.Agda} and, for transitive sets, that a set is included in its `Def`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter defines the operator `Def`{.Agda}, which collects the definable subsets of a set: those that a first-order formula defines, with parameters from the set, in the structure that membership induces on it. Satisfaction is read inside that structure and is small, so the result is again a set; the chapter proves the membership theorem `defSet-mem`{.Agda} and, for transitive sets, that a set is included in its `Def`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章定义算子 `Def`{.Agda}，它收集一个集合的可定义子集，即以该集合的元素为参数、由一阶公式在成员关系诱导的结构内所定义的子集。满足关系在该结构内部读取，并且是小的，因此结果仍是一个集合；本章证明成员关系定理 `defSet-mem`{.Agda}，并证明对传递集，集合包含于它的 `Def`{.Agda}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は作用素 `Def`{.Agda} を定義する。これは集合の定義可能部分集合、すなわちその集合の元をパラメータとし、帰属関係が誘導する構造の中で一階論理式によって定義される部分集合を集める。充足関係はその構造の内部で読まれ、小さいので、結果もまた集合である。帰属関係の定理 `defSet-mem`{.Agda} を示し、推移的集合がその `Def`{.Agda} に含まれることを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は作用素 `Def`{.Agda} を定義する。これは集合の定義可能部分集合、すなわちその集合の元をパラメータとし、帰属関係が誘導する構造の中で一階論理式によって定義される部分集合を集める。充足関係はその構造の内部で読まれ、小さいので、結果もまた集合である。帰属関係の定理 `defSet-mem`{.Agda} を示し、推移的集合がその `Def`{.Agda} に含まれることを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -31,8 +31,8 @@ module L.Definability {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
-open import Base.InternalLEM using ( ¬¬→∥∥♯₀ )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import Base.InternalClassical using ( ¬¬→∥∥♯₀ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈; ⊤̇ )
 open import FOL.LevyHierarchy using ( Δ₀ )
@@ -40,7 +40,7 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Relabelling using ( mapΔ₀; ⊨-map )
 import FOL.Semantics
 import FOL.Absoluteness
-open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮ᵥ; extensionality; ∈-small; locallySmall )
+open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮̃ᵥ; extensionality; ∈-small; locallySmall )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sett-out )
 ```
@@ -48,35 +48,35 @@ open import V.Constructions {ℓ} Ω♯r using ( sett-out )
 <!--en-->
 ## Satisfaction inside a set
 
-Which subsets of a set `A`{.Agda} can be singled out by a first-order formula? The answer is collected in one set, `Def`{.Agda}, and its definition rests on two choices. The formulas take the members of `A`{.Agda} as their constants, so the parameters come from `A`{.Agda}. And satisfaction is read in the structure that membership induces on `A`{.Agda}, where the quantifiers range over the members of `A`{.Agda} only. Opening the structure `𝒮ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} supplies the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class. The connectives of the null propositions come from `Connectives`{.Agda}.
+Which subsets of a set `A`{.Agda} can be singled out by a first-order formula? The answer is collected in one set, `Def`{.Agda}, and its definition rests on two choices. The formulas take the members of `A`{.Agda} as their constants, so the parameters come from `A`{.Agda}. And satisfaction is read in the structure that membership induces on `A`{.Agda}, where the quantifiers range over the members of `A`{.Agda} only. Opening the structure `𝒮̃ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope, and `TruthView`{.Agda} supplies the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class. The connectives of the null propositions come from `Connectives`{.Agda}.
 <!--zh-->
 ## 集合内部的满足关系
 
-集合 `A`{.Agda} 的哪些子集可以由一阶公式挑选出来？答案收集在一个集合 `Def`{.Agda} 中，它的定义基于两个选择。公式以 `A`{.Agda} 的成员为常元，所以参数来自 `A`{.Agda}。满足关系则在成员关系于 `A`{.Agda} 上诱导的结构中读取，那里量词只在 `A`{.Agda} 的成员上取值。打开结构 `𝒮ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则提供 Type 值的成员关系 `_∈ᵗ_`{.Agda} 与传递类的概念 `Transitive`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}。
+集合 `A`{.Agda} 的哪些子集可以由一阶公式挑选出来？答案收集在一个集合 `Def`{.Agda} 中，它的定义基于两个选择。公式以 `A`{.Agda} 的成员为常元，所以参数来自 `A`{.Agda}。满足关系则在成员关系于 `A`{.Agda} 上诱导的结构中读取，那里量词只在 `A`{.Agda} 的成员上取值。打开结构 `𝒮̃ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域，`TruthView`{.Agda} 则提供 Type 值的成员关系 `_∈ᵗ_`{.Agda} 与传递类的概念 `Transitive`{.Agda}。零化命题的联结词来自 `Connectives`{.Agda}。
 <!--ja-->
 ## 集合の内部での充足関係
 
-集合 `A`{.Agda} のどの部分集合が一階論理式で取り出せるだろうか。答えは一つの集合 `Def`{.Agda} に集められ、その定義は二つの選択に基づく。論理式は `A`{.Agda} の成員を定数とするので、パラメータは `A`{.Agda} から来る。そして充足は、帰属関係が `A`{.Agda} の上に誘導する構造の中で読まれ、そこでは量化子は `A`{.Agda} の成員だけを動く。構造 `𝒮ᵥ`{.Agda} を開くと台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} と推移的クラスの概念 `Transitive`{.Agda} を与える。零化命題の結合子は `Connectives`{.Agda} から来る。
+集合 `A`{.Agda} のどの部分集合が一階論理式で取り出せるだろうか。答えは一つの集合 `Def`{.Agda} に集められ、その定義は二つの選択に基づく。論理式は `A`{.Agda} の成員を定数とするので、パラメータは `A`{.Agda} から来る。そして充足は、帰属関係が `A`{.Agda} の上に誘導する構造の中で読まれ、そこでは量化子は `A`{.Agda} の成員だけを動く。構造 `𝒮̃ᵥ`{.Agda} を開くと台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入り、`TruthView`{.Agda} が Type 値の帰属関係 `_∈ᵗ_`{.Agda} と推移的クラスの概念 `Transitive`{.Agda} を与える。零化命題の結合子は `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 open Connectives {ℓ}
 ```
 
 <!--en-->
 ## The definable subsets of a set
 
-Everything below is relative to one set `A`{.Agda}, so it lives in the module `DefOf`{.Agda}. The class `M`{.Agda} selects the members of `A`{.Agda}, and the structure `𝒮M`{.Agda} is the one that `𝒮ᵥ`{.Agda} induces on them. A formula with constants from the presentation `⟪ A ⟫`{.Agda} is read in this structure, and the constant `m`{.Agda} denotes the member `ι m`{.Agda}. The truth value of such a formula lives at level `ℓ-suc ℓ`{.Agda}, one level above the index types of sets. Null resizing gives each truth value a small copy, and a small copy can index a set. This is how the subset that a formula defines becomes a set of the hierarchy.
+Everything below is relative to one set `A`{.Agda}, so it lives in the module `DefOf`{.Agda}. The class `M`{.Agda} selects the members of `A`{.Agda}, and the structure `𝒮M`{.Agda} is the one that `𝒮̃ᵥ`{.Agda} induces on them. A formula with constants from the presentation `⟪ A ⟫`{.Agda} is read in this structure, and the constant `m`{.Agda} denotes the member `ι m`{.Agda}. The truth value of such a formula lives at level `ℓ-suc ℓ`{.Agda}, one level above the index types of sets. Every quantifier of such a formula is bounded by `A`{.Agda}, so each truth value has a small copy, and a small copy can index a set. This is how the subset that a formula defines becomes a set of the hierarchy.
 <!--zh-->
 ## 集合的可定义子集
 
-以下一切都相对于一个集合 `A`{.Agda}，所以都在模块 `DefOf`{.Agda} 中。类 `M`{.Agda} 选出 `A`{.Agda} 的成员，结构 `𝒮M`{.Agda} 就是 `𝒮ᵥ`{.Agda} 在这些成员上诱导的结构。以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式在这个结构中读取，常元 `m`{.Agda} 指称成员 `ι m`{.Agda}。这样的公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，比集合的索引类型高一级。零化命题降级为每个真值提供小副本，而小副本可以为集合充当索引。公式所定义的子集就是这样成为累积层级的集合的。
+以下一切都相对于一个集合 `A`{.Agda}，所以都在模块 `DefOf`{.Agda} 中。类 `M`{.Agda} 选出 `A`{.Agda} 的成员，结构 `𝒮M`{.Agda} 就是 `𝒮̃ᵥ`{.Agda} 在这些成员上诱导的结构。以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式在这个结构中读取，常元 `m`{.Agda} 指称成员 `ι m`{.Agda}。这样的公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，比集合的索引类型高一级。这样的公式的每个量词都以 `A`{.Agda} 为界，所以每个真值都有小副本，而小副本可以为集合充当索引。公式所定义的子集就是这样成为累积层级的集合的。
 <!--ja-->
 ## 集合の定義可能部分集合
 
-以下はすべて一つの集合 `A`{.Agda} に相対的なので、モジュール `DefOf`{.Agda} の中にある。クラス `M`{.Agda} は `A`{.Agda} の成員を選び、構造 `𝒮M`{.Agda} は `𝒮ᵥ`{.Agda} がそれらの上に誘導する構造である。提示 `⟪ A ⟫`{.Agda} の成員を定数とする論理式はこの構造の中で読まれ、定数 `m`{.Agda} は成員 `ι m`{.Agda} を指す。そのような論理式の真理値はレベル `ℓ-suc ℓ`{.Agda}、すなわち集合の添字型より一つ上にある。零化命題リサイズが各真理値に小さな複製を与え、小さな複製は集合の添字になれる。こうして論理式が定義する部分集合は階層の集合になる。
+以下はすべて一つの集合 `A`{.Agda} に相対的なので、モジュール `DefOf`{.Agda} の中にある。クラス `M`{.Agda} は `A`{.Agda} の成員を選び、構造 `𝒮M`{.Agda} は `𝒮̃ᵥ`{.Agda} がそれらの上に誘導する構造である。提示 `⟪ A ⟫`{.Agda} の成員を定数とする論理式はこの構造の中で読まれ、定数 `m`{.Agda} は成員 `ι m`{.Agda} を指す。そのような論理式の真理値はレベル `ℓ-suc ℓ`{.Agda}、すなわち集合の添字型より一つ上にある。そのような論理式の量化子はどれも `A`{.Agda} で有界なので、各真理値は小さな複製をもち、小さな複製は集合の添字になれる。こうして論理式が定義する部分集合は階層の集合になる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -114,16 +114,16 @@ module DefOf (A : S) where
 ```
 
 <!--en-->
-**Definition** (`𝒮M`{.Agda}) The induced structure is the restriction `𝒮ᵥ ↾ M`{.Agda}. Its equality and membership are those of the hierarchy, read on first components.
+**Definition** (`𝒮M`{.Agda}) The induced structure is the restriction `𝒮̃ᵥ ↾ M`{.Agda}. Its equality and membership are those of the hierarchy, read on first components.
 <!--zh-->
-**定义** (`𝒮M`{.Agda}) 诱导结构是限制 `𝒮ᵥ ↾ M`{.Agda}。它的等词与成员关系就是累积层级的，作用于第一分量。
+**定义** (`𝒮M`{.Agda}) 诱导结构是限制 `𝒮̃ᵥ ↾ M`{.Agda}。它的等词与成员关系就是累积层级的，作用于第一分量。
 <!--ja-->
-**定義** (`𝒮M`{.Agda}) 誘導された構造は制限 `𝒮ᵥ ↾ M`{.Agda} である。その等号と帰属関係は階層のものであり、第一成分の上で読む。
+**定義** (`𝒮M`{.Agda}) 誘導された構造は制限 `𝒮̃ᵥ ↾ M`{.Agda} である。その等号と帰属関係は階層のものであり、第一成分の上で読む。
 <!--/-->
 
 ```agda
   𝒮M : ZFStructure (ℓ-suc ℓ) _
-  𝒮M = 𝒮ᵥ ↾ M
+  𝒮M = 𝒮̃ᵥ ↾ M
 ```
 
 <!--en-->
@@ -140,11 +140,11 @@ module DefOf (A : S) where
 ```
 
 <!--en-->
-We interpret the formulas with constants from `⟪ A ⟫`{.Agda} in the structure `𝒮M`{.Agda}, with the truth values `sheafTruth SM`{.Agda}. The module `At`{.Agda} fixes the constant interpretation `ι`{.Agda}. We rename its satisfaction relation to `_⊨ᵐ_`{.Agda} and its evaluation of terms to `⟦_⟧ᵐ`{.Agda}, and we export them. From here on, satisfaction means this relation, with the quantifiers confined to the members of `A`{.Agda}.
+We interpret the formulas with constants from `⟪ A ⟫`{.Agda} in the structure `𝒮M`{.Agda}, with the truth values `sheafTruth SM`{.Agda}. The module `SemanticsM.At`{.Agda} fixes the constant interpretation `ι`{.Agda}. We rename its satisfaction relation to `_⊨ᵐ_`{.Agda} and its evaluation of terms to `⟦_⟧ᵐ`{.Agda}, and we export them. From here on, satisfaction means this relation, with the quantifiers confined to the members of `A`{.Agda}.
 <!--zh-->
-我们在结构 `𝒮M`{.Agda} 中解释以 `⟪ A ⟫`{.Agda} 的成员为常元的公式，真值取 `sheafTruth SM`{.Agda}。模块 `At`{.Agda} 固定常元解释 `ι`{.Agda}。我们把它的满足关系改名为 `_⊨ᵐ_`{.Agda}，把词项求值改名为 `⟦_⟧ᵐ`{.Agda}，并将它们导出。从这里起，满足关系一律指这个关系，量词只限于 `A`{.Agda} 的成员。
+我们在结构 `𝒮M`{.Agda} 中解释以 `⟪ A ⟫`{.Agda} 的成员为常元的公式，真值取 `sheafTruth SM`{.Agda}。模块 `SemanticsM.At`{.Agda} 固定常元解释 `ι`{.Agda}。我们把它的满足关系改名为 `_⊨ᵐ_`{.Agda}，把词项求值改名为 `⟦_⟧ᵐ`{.Agda}，并将它们导出。从这里起，满足关系一律指这个关系，量词只限于 `A`{.Agda} 的成员。
 <!--ja-->
-`⟪ A ⟫`{.Agda} の成員を定数とする論理式を、構造 `𝒮M`{.Agda} の中で、真理値 `sheafTruth SM`{.Agda} によって解釈する。モジュール `At`{.Agda} は定数解釈 `ι`{.Agda} を固定する。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と改名して公開する。以降、充足とはこの関係を指し、量化子は `A`{.Agda} の成員に限られる。
+`⟪ A ⟫`{.Agda} の成員を定数とする論理式を、構造 `𝒮M`{.Agda} の中で、真理値 `sheafTruth SM`{.Agda} によって解釈する。モジュール `SemanticsM.At`{.Agda} は定数解釈 `ι`{.Agda} を固定する。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と改名して公開する。以降、充足とはこの関係を指し、量化子は `A`{.Agda} の成員に限られる。
 <!--/-->
 
 ```agda
@@ -153,15 +153,15 @@ We interpret the formulas with constants from `⟪ A ⟫`{.Agda} in the structur
 ```
 
 <!--en-->
-The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its quantifiers range over the members of `A`{.Agda} as elements of the hierarchy. Every quantifier is nevertheless bounded by `A`{.Agda}, and `A`{.Agda} has the small type of members `⟪ A ⟫`{.Agda}. So a small copy can be built by induction on the formula, with no resizing of null propositions. The atoms have small copies because the hierarchy is locally small (`∈-small`{.Agda}, `locallySmall`{.Agda}). The connectives preserve small copies, by `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda}, and `sizeBy`{.Agda} builds a small copy from implications in both directions. A quantifier over the members of `A`{.Agda} becomes a quantifier over `⟪ A ⟫`{.Agda}. The helpers are sealed, so that later chapters see only the copies.
+The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its quantifiers range over the members of `A`{.Agda} as elements of the hierarchy. Every quantifier is nevertheless bounded by `A`{.Agda}, and `A`{.Agda} has the small type of members `⟪ A ⟫`{.Agda}. So a small copy can be built by induction on the formula, with no assumption beyond the presentations of sets. The atoms have small copies because the hierarchy is locally small (`∈-small`{.Agda}, `locallySmall`{.Agda}). The connectives preserve small copies, by `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda}, and `sizeBy`{.Agda} builds a small copy from implications in both directions. A quantifier over the members of `A`{.Agda} becomes a quantifier over `⟪ A ⟫`{.Agda}. The helpers are sealed, so that later chapters see only the copies.
 
 **Lemma** (`from`{.Agda}) Every member of `A`{.Agda} has a name in `⟪ A ⟫`{.Agda}: `∈-asFiber`{.Agda} gives the name and the path, and the path between the sets lifts to `SM`{.Agda} because membership in `A`{.Agda} is a proposition.
 <!--zh-->
-公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为[层级]{.term-ref #hierarchy}元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，无需零化命题降级。原子公式有小副本，因为[层级]{.term-ref #hierarchy}是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词由 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda} 保持小副本，`sizeBy`{.Agda} 则由两个方向的蕴涵构造小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词。这些辅助引理都被封装，后面各章只看到副本。
+公式的真值位于等级 `ℓ-suc ℓ`{.Agda}，因为它的量词在作为[层级]{.term-ref #hierarchy}元素的 `A`{.Agda} 的成员上取值。然而每个量词都以 `A`{.Agda} 为界，而 `A`{.Agda} 有小的成员类型 `⟪ A ⟫`{.Agda}。因此小副本可以对公式归纳地构造，除了集合的呈现之外无需任何假设。原子公式有小副本，因为[层级]{.term-ref #hierarchy}是局部小的 (`∈-small`{.Agda}、`locallySmall`{.Agda})。联结词由 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda} 保持小副本，`sizeBy`{.Agda} 则由两个方向的蕴涵构造小副本。对 `A`{.Agda} 的成员的量词变为对 `⟪ A ⟫`{.Agda} 的量词。这些辅助引理都被封装，后面各章只看到副本。
 
 **引理** (`from`{.Agda}) `A`{.Agda} 的每个成员在 `⟪ A ⟫`{.Agda} 中都有名字：`∈-asFiber`{.Agda} 给出名字与路径，由于属于 `A`{.Agda} 是命题，集合之间的路径可以提升到 `SM`{.Agda}。
 <!--ja-->
-論理式の真理値はレベル `ℓ-suc ℓ`{.Agda} にある。その量化子は、階層の要素としての `A`{.Agda} の成員を動くからである。しかし量化子はどれも `A`{.Agda} で有界であり、`A`{.Agda} は小さな成員の型 `⟪ A ⟫`{.Agda} をもつ。したがって小さな複製は、零化命題リサイズなしに論理式についての帰納で構成できる。原子論理式は、階層が局所的に小さいので小さな複製をもつ (`∈-small`{.Agda}、`locallySmall`{.Agda})。結合子は `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} により小さな複製を保ち、`sizeBy`{.Agda} は両方向の含意から小さな複製を作る。`A`{.Agda} の成員についての量化子は `⟪ A ⟫`{.Agda} についての量化子になる。補助の定義は不透明にされ、後の章は複製だけを見る。
+論理式の真理値はレベル `ℓ-suc ℓ`{.Agda} にある。その量化子は、階層の要素としての `A`{.Agda} の成員を動くからである。しかし量化子はどれも `A`{.Agda} で有界であり、`A`{.Agda} は小さな成員の型 `⟪ A ⟫`{.Agda} をもつ。したがって小さな複製は、集合の提示のほかに仮定なしで、論理式についての帰納で構成できる。原子論理式は、階層が局所的に小さいので小さな複製をもつ (`∈-small`{.Agda}、`locallySmall`{.Agda})。結合子は `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} により小さな複製を保ち、`sizeBy`{.Agda} は両方向の含意から小さな複製を作る。`A`{.Agda} の成員についての量化子は `⟪ A ⟫`{.Agda} についての量化子になる。補助の定義は不透明にされ、後の章は複製だけを見る。
 
 **補題** (`from`{.Agda}) `A`{.Agda} の各成員は `⟪ A ⟫`{.Agda} の中に名前をもつ。`∈-asFiber`{.Agda} が名前とパスを与え、`A`{.Agda} への所属は命題なので、集合の間のパスは `SM`{.Agda} へ持ち上がる。
 <!--/-->
@@ -214,19 +214,41 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 ```
 
 <!--en-->
-**Proof** Again `sizeBy`{.Agda} takes the copy and the two directions; the forward direction gives the refutation `k`{.Agda} of `W`{.Agda} a name for the witness.
+**Proof** Again `sizeBy`{.Agda} takes the copy and the two directions. The forward direction eliminates the sheaf existential into the null proposition `¬ ¬ W`{.Agda} by `rec♯`{.Agda}.
 <!--zh-->
-**证明** 同样由 `sizeBy`{.Agda} 接受副本与两个方向；正向把见证的名字交给 `W`{.Agda} 的反驳 `k`{.Agda}。
+**证明** 同样由 `sizeBy`{.Agda} 接受副本与两个方向。正向由 `rec♯`{.Agda} 把层化存在量化消去到零化命题 `¬ ¬ W`{.Agda} 中。
 <!--ja-->
-**証明** これも `sizeBy`{.Agda} が複製と二つの向きを受け取る。順方向では、`W`{.Agda} の反駁 `k`{.Agda} に証人の名前を渡す。
+**証明** これも `sizeBy`{.Agda} が複製と二つの向きを受け取る。順方向では、`rec♯`{.Agda} が層化存在量化を零化命題 `¬ ¬ W`{.Agda} へ除去する。
 <!--/-->
 
 ```agda
     someS B sB = sizeBy (∃̃[ x ∶ SM ] B x) (¬ ¬ W)
       (rec♯ (¬ ¬ W) (null¬ ℓ (¬ W)) λ u k →
+```
+
+<!--en-->
+It gives the refutation `k`{.Agda} of `W`{.Agda} a name for the witness: `from`{.Agda} presents the witness by a name, and the small copy of `B`{.Agda} holds at that name, after transport along the equation that `from`{.Agda} supplies.
+<!--zh-->
+它把见证的名字交给 `W`{.Agda} 的反驳 `k`{.Agda}：`from`{.Agda} 用一个名字呈现见证，沿 `from`{.Agda} 提供的等式传输之后，`B`{.Agda} 的小副本在该名字处成立。
+<!--ja-->
+順方向は、`W`{.Agda} の反駁 `k`{.Agda} に証人の名前を渡す。`from`{.Agda} が証人を名前で提示し、`from`{.Agda} の与える等式に沿って輸送すると、`B`{.Agda} の小さな複製がその名前で成り立つ。
+<!--/-->
+
+```agda
          k ∣ from (u .fst) .fst
            , equivFun (sB (ι (from (u .fst) .fst)) .snd)
                (subst (λ y → ⟨ B y ⟩♯) (sym (from (u .fst) .snd)) (u .snd)) ∣₁)
+```
+
+<!--en-->
+The backward direction turns the double negation into a sheaf existential of a name by `¬¬→∥∥♯₀`{.Agda}, and `map♯`{.Agda} sends the name to its member, reading the property back through `invEq`{.Agda}.
+<!--zh-->
+反向由 `¬¬→∥∥♯₀`{.Agda} 把双重否定变成关于名字的层化存在量化，`map♯`{.Agda} 再把名字送到它的成员，并经 `invEq`{.Agda} 读回性质。
+<!--ja-->
+逆方向では、`¬¬→∥∥♯₀`{.Agda} が二重否定を名前についての層化存在量化に変え、`map♯`{.Agda} が名前をその成員へ送り、`invEq`{.Agda} を通して性質を読み戻す。
+<!--/-->
+
+```agda
       (λ nn → map♯ (λ w → ι (w .fst) , invEq (sB (ι (w .fst)) .snd) (w .snd)) (¬¬→∥∥♯₀ nn))
       where
 ```
@@ -691,15 +713,15 @@ The atom is satisfied at `m`{.Agda}, because `y`{.Agda} belongs to `⟪ A ⟫↪
 ```
 
 <!--en-->
-The reading in the induced structure and the reading in the hierarchy agree on `Δ₀`{.Agda} formulas, because `A`{.Agda} is transitive. This is the absoluteness of `Δ₀`{.Agda} formulas for the class `M`{.Agda}, which the module `FOL.Absoluteness.Single`{.Agda} proves. We name its instance `Abs`{.Agda}.
+The reading in the induced structure and the reading in the hierarchy agree on `Δ₀`{.Agda} formulas, because `A`{.Agda} is transitive. This is the absoluteness of `Δ₀`{.Agda} formulas for the class `M`{.Agda}, which the module `FOL.Absoluteness.Single`{.Agda} proves in the strong form (`sheafTruth`{.Agda}, uniform by `sheafUniform`{.Agda}). We name its instance `Abs`{.Agda}.
 <!--zh-->
-由于 `A`{.Agda} 传递，诱导结构中的读法与累积层级中的读法在 `Δ₀`{.Agda} 公式上一致。这是 `Δ₀`{.Agda} 公式对类 `M`{.Agda} 的绝对性，由模块 `FOL.Absoluteness.Single`{.Agda} 证明。我们把它的实例命名为 `Abs`{.Agda}。
+由于 `A`{.Agda} 传递，诱导结构中的读法与累积层级中的读法在 `Δ₀`{.Agda} 公式上一致。这是 `Δ₀`{.Agda} 公式对类 `M`{.Agda} 的绝对性，由模块 `FOL.Absoluteness.Single`{.Agda} 在强形式 (`sheafTruth`{.Agda}，由 `sheafUniform`{.Agda} 知它是一致的) 下证明。我们把它的实例命名为 `Abs`{.Agda}。
 <!--ja-->
-`A`{.Agda} が推移的なので、誘導された構造での読みと階層での読みは `Δ₀`{.Agda} の論理式で一致する。これはクラス `M`{.Agda} についての `Δ₀`{.Agda} 論理式の絶対性であり、モジュール `FOL.Absoluteness.Single`{.Agda} が証明する。その実例を `Abs`{.Agda} と名付ける。
+`A`{.Agda} が推移的なので、誘導された構造での読みと階層での読みは `Δ₀`{.Agda} の論理式で一致する。これはクラス `M`{.Agda} についての `Δ₀`{.Agda} 論理式の絶対性であり、モジュール `FOL.Absoluteness.Single`{.Agda} が強い形 (`sheafTruth`{.Agda}。`sheafUniform`{.Agda} により一様である) で証明する。その実例を `Abs`{.Agda} と名付ける。
 <!--/-->
 
 ```agda
-    module Abs = FOL.Absoluteness.Single 𝒮ᵥ M Atrans
+    module Abs = FOL.Absoluteness.Single 𝒮̃ᵥ sheafTruth sheafUniform M Atrans
 ```
 
 <!--en-->
@@ -740,13 +762,13 @@ The reading in the induced structure and the reading in the hierarchy agree on `
 <!--en-->
 ## Recap
 
-For a set `A`{.Agda}, the formulas with constants from the presentation `⟪ A ⟫`{.Agda} are read in the structure that membership induces on `A`{.Agda} (`𝒮M`{.Agda}). Null resizing gives their truth values small copies (`⊨ᵐ-small`{.Agda}), so each formula defines a subset (`defSet`{.Agda}) and the subsets form a set (`Def`{.Agda}). The membership theorem `defSet-mem`{.Agda} identifies membership in a defined subset with satisfaction, every defined subset lies in `A`{.Agda} (`defSet⊆A`{.Agda}, `Def∋⊆A`{.Agda}), and `A`{.Agda} is defined by the true formula (`defSet⊤≡A`{.Agda}). When `A`{.Agda} is transitive, `A`{.Agda} is included in `Def`{.Agda} (`A⊆Def`{.Agda}), and for `Δ₀`{.Agda} formulas the induced reading agrees with the reading in the hierarchy (`abs-defSet`{.Agda}). The next chapter applies `Def`{.Agda} stage by stage to build the [constructible hierarchy]{.term-ref #constructible-hierarchy}.
+For a set `A`{.Agda}, the formulas with constants from the presentation `⟪ A ⟫`{.Agda} are read in the structure that membership induces on `A`{.Agda} (`𝒮M`{.Agda}). Their quantifiers are bounded by `A`{.Agda}, so their truth values have small copies (`⊨ᵐ-small`{.Agda}); each formula therefore defines a subset (`defSet`{.Agda}) and the subsets form a set (`Def`{.Agda}). The membership theorem `defSet-mem`{.Agda} identifies membership in a defined subset with satisfaction, every defined subset lies in `A`{.Agda} (`defSet⊆A`{.Agda}, `Def∋⊆A`{.Agda}), and `A`{.Agda} is defined by the true formula (`defSet⊤≡A`{.Agda}). When `A`{.Agda} is transitive, `A`{.Agda} is included in `Def`{.Agda} (`A⊆Def`{.Agda}), and for `Δ₀`{.Agda} formulas the induced reading agrees with the reading in the hierarchy (`abs-defSet`{.Agda}). The next chapter applies `Def`{.Agda} stage by stage to build the [constructible hierarchy]{.term-ref #constructible-hierarchy}.
 <!--zh-->
 ## 小结
 
-对集合 `A`{.Agda}，以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式，在成员关系于 `A`{.Agda} 上诱导的结构 (`𝒮M`{.Agda}) 中读取。零化命题降级为它们的真值提供小副本 (`⊨ᵐ-small`{.Agda})，所以每个公式定义一个子集 (`defSet`{.Agda})，这些子集构成一个集合 (`Def`{.Agda})。成员关系定理 `defSet-mem`{.Agda} 把属于所定义的子集等同于满足关系，每个被定义的子集都包含于 `A`{.Agda} (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})，而 `A`{.Agda} 由真公式定义 (`defSet⊤≡A`{.Agda})。当 `A`{.Agda} 传递时，`A`{.Agda} 包含于 `Def`{.Agda} (`A⊆Def`{.Agda})，且对 `Δ₀`{.Agda} 公式，诱导结构中的读法与累积层级中的读法一致 (`abs-defSet`{.Agda})。下一章逐[层]{.term-ref #stage}应用 `Def`{.Agda} 来构造[可构造层级]{.term-ref #constructible-hierarchy}。
+对集合 `A`{.Agda}，以呈现 `⟪ A ⟫`{.Agda} 的成员为常元的公式，在成员关系于 `A`{.Agda} 上诱导的结构 (`𝒮M`{.Agda}) 中读取。它们的量词以 `A`{.Agda} 为界，所以它们的真值有小副本 (`⊨ᵐ-small`{.Agda})，从而每个公式定义一个子集 (`defSet`{.Agda})，这些子集构成一个集合 (`Def`{.Agda})。成员关系定理 `defSet-mem`{.Agda} 把属于所定义的子集等同于满足关系，每个被定义的子集都包含于 `A`{.Agda} (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})，而 `A`{.Agda} 由真公式定义 (`defSet⊤≡A`{.Agda})。当 `A`{.Agda} 传递时，`A`{.Agda} 包含于 `Def`{.Agda} (`A⊆Def`{.Agda})，且对 `Δ₀`{.Agda} 公式，诱导结构中的读法与累积层级中的读法一致 (`abs-defSet`{.Agda})。下一章逐[层]{.term-ref #stage}应用 `Def`{.Agda} 来构造[可构造层级]{.term-ref #constructible-hierarchy}。
 <!--ja-->
 ## まとめ
 
-集合 `A`{.Agda} について、提示 `⟪ A ⟫`{.Agda} の成員を定数とする論理式は、帰属関係が `A`{.Agda} の上に誘導する構造 (`𝒮M`{.Agda}) の中で読まれる。零化命題リサイズがそれらの真理値に小さな複製を与える (`⊨ᵐ-small`{.Agda}) ので、各論理式は部分集合を定義し (`defSet`{.Agda})、それらの部分集合は集合をなす (`Def`{.Agda})。帰属関係の定理 `defSet-mem`{.Agda} は、定義された部分集合への帰属を充足と同一視し、定義された部分集合はどれも `A`{.Agda} に含まれ (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})、`A`{.Agda} は真の論理式で定義される (`defSet⊤≡A`{.Agda})。`A`{.Agda} が推移的なら `A`{.Agda} は `Def`{.Agda} に含まれ (`A⊆Def`{.Agda})、`Δ₀`{.Agda} の論理式については誘導された構造での読みが階層での読みと一致する (`abs-defSet`{.Agda})。次章は `Def`{.Agda} を段階ごとに適用して[構成可能階層]{.term-ref #constructible-hierarchy}を作る。
+集合 `A`{.Agda} について、提示 `⟪ A ⟫`{.Agda} の成員を定数とする論理式は、帰属関係が `A`{.Agda} の上に誘導する構造 (`𝒮M`{.Agda}) の中で読まれる。それらの量化子は `A`{.Agda} で有界なので、真理値は小さな複製をもち (`⊨ᵐ-small`{.Agda})、各論理式は部分集合を定義し (`defSet`{.Agda})、それらの部分集合は集合をなす (`Def`{.Agda})。帰属関係の定理 `defSet-mem`{.Agda} は、定義された部分集合への帰属を充足と同一視し、定義された部分集合はどれも `A`{.Agda} に含まれ (`defSet⊆A`{.Agda}、`Def∋⊆A`{.Agda})、`A`{.Agda} は真の論理式で定義される (`defSet⊤≡A`{.Agda})。`A`{.Agda} が推移的なら `A`{.Agda} は `Def`{.Agda} に含まれ (`A⊆Def`{.Agda})、`Δ₀`{.Agda} の論理式については誘導された構造での読みが階層での読みと一致する (`abs-defSet`{.Agda})。次章は `Def`{.Agda} を段階ごとに適用して[構成可能階層]{.term-ref #constructible-hierarchy}を作る。
 <!--/-->

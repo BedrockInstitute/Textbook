@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter turns a formula about the cumulative hierarchy whose constants are all constructible into a formula over the constructible universe. For bounded formulas, `transferFo`{.Agda} shows that the two readings have the same truth value, using the relabelling of constants and the absoluteness of bounded formulas for a transitive class. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter turns a formula about the cumulative hierarchy whose constants are all constructible into a formula over the constructible universe. For bounded formulas, `transferFo`{.Agda} shows that the two readings have the same truth value, using the relabelling of constants and the absoluteness of bounded formulas for a transitive class. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章把一个关于累积层级、且常元全为可构造集合的公式，转化为可构造宇宙上的公式。对有界公式，`transferFo`{.Agda} 表明两种读法取相同的真值；证明用到常元改名，以及有界公式对传递类的绝对性。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章把一个关于累积层级、且常元全为可构造集合的公式，转化为可构造宇宙上的公式。对有界公式，`transferFo`{.Agda} 表明两种读法取相同的真值；证明用到常元改名，以及有界公式对传递类的绝对性。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、累積階層についての論理式で、定数がすべて構成可能なものを、構成可能宇宙上の論理式に移す。有界な論理式について、`transferFo`{.Agda} は二通りの読み方が同じ真理値をとることを示す。証明には定数の改名と、推移的クラスに対する有界な論理式の絶対性を用いる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、累積階層についての論理式で、定数がすべて構成可能なものを、構成可能宇宙上の論理式に移す。有界な論理式について、`transferFo`{.Agda} は二通りの読み方が同じ真理値をとることを示す。証明には定数の改名と、推移的クラスに対する有界な論理式の絶対性を用いる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -34,26 +34,26 @@ open import FOL.LevyHierarchy using ( Δ₀ )
 open import FOL.Manipulation.ConstantBounding using ( BoundedFo; module Relabel )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; _⊨_; abs₀ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; _⊨̃_; abs₀ )
 ```
 
 <!--en-->
 ## Two readings of a formula
 
-A formula over the constant domain `V♯`{.Agda} can be read in two structures. In the cumulative hierarchy `𝒮ᵥ`{.Agda}, a constant denotes itself. In the constructible universe `𝒮ʟ`{.Agda}, a constant must be an element of the carrier, that is, a set together with a certificate that it is constructible. We write `S`{.Agda} for this carrier.
+A formula over the constant domain `V♯`{.Agda} can be read in two structures. In the cumulative hierarchy `𝒮̃ᵥ`{.Agda}, a constant denotes itself. In the constructible universe `𝒮̃ʟ`{.Agda}, a constant must be an element of the carrier, that is, a set together with a certificate that it is constructible. We write `S`{.Agda} for this carrier.
 <!--zh-->
 ## 公式的两种读法
 
-定义在常元域 `V♯`{.Agda} 上的公式可以在两个结构中读出。在累积层级 `𝒮ᵥ`{.Agda} 中，常元指它自身。在可构造宇宙 `𝒮ʟ`{.Agda} 中，常元必须是载体的元素，即一个集合连同它是可构造的证书。我们把这个载体记作 `S`{.Agda}。
+定义在常元域 `V♯`{.Agda} 上的公式可以在两个结构中读出。在累积层级 `𝒮̃ᵥ`{.Agda} 中，常元指它自身。在可构造宇宙 `𝒮̃ʟ`{.Agda} 中，常元必须是载体的元素，即一个集合连同它是可构造的证书。我们把这个载体记作 `S`{.Agda}。
 <!--ja-->
 ## 論理式の二通りの読み方
 
-定数域 `V♯`{.Agda} 上の論理式は、二つの構造で読むことができる。累積階層 `𝒮ᵥ`{.Agda} では、定数はそれ自身を指す。構成可能宇宙 `𝒮ʟ`{.Agda} では、定数は台の要素、すなわち集合とそれが構成可能である証明書との対でなければならない。この台を `S`{.Agda} と書く。
+定数域 `V♯`{.Agda} 上の論理式は、二つの構造で読むことができる。累積階層 `𝒮̃ᵥ`{.Agda} では、定数はそれ自身を指す。構成可能宇宙 `𝒮̃ʟ`{.Agda} では、定数は台の要素、すなわち集合とそれが構成可能である証明書との対でなければならない。この台を `S`{.Agda} と書く。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->
@@ -65,16 +65,16 @@ The ambient reading takes `V♯`{.Agda} as the constant domain and the identity 
 <!--/-->
 
 ```agda
-module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯)
+module SemV = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯)
 open SemV.At V♯ id using () renaming ( _⊨_ to _⊨v_ )
 ```
 
 <!--en-->
-The reading in `L` is the satisfaction relation `_⊨_`{.Agda} of the restricted structure, with the elements of `S`{.Agda} as constants. It comes from the absoluteness machinery at the structure `𝒮ᵥ`{.Agda} and the class `isL`{.Agda}, applied once in `L.Constructible`{.Agda} and shared by all later chapters. That chapter also provides `abs₀`{.Agda}, the absoluteness of Δ₀ formulas: an inner satisfaction equals the outer one, taken at the first projections of the environment.
+The reading in `L` is the satisfaction relation `_⊨̃_`{.Agda} of the restricted structure, with the elements of `S`{.Agda} as constants. It comes from the absoluteness machinery at the structure `𝒮̃ᵥ`{.Agda} and the class `isL`{.Agda}, applied once in `L.Constructible`{.Agda} and shared by all later chapters. That chapter also provides `abs₀`{.Agda}, the absoluteness of Δ₀ formulas: an inner satisfaction equals the outer one, taken at the first projections of the environment.
 <!--zh-->
-`L` 中的读法是限制结构中的满足关系 `_⊨_`{.Agda}，其常元取自 `S`{.Agda} 的元素。它来自绝对性的一般设施在结构 `𝒮ᵥ`{.Agda} 与类 `isL`{.Agda} 上的实例，这个实例在 `L.Constructible`{.Agda} 中只应用一次，并为后续各章共用。那一章还提供 `abs₀`{.Agda}，即 Δ₀ 公式的绝对性：内层满足等于外层满足，后者在环境的第一投影处取值。
+`L` 中的读法是限制结构中的满足关系 `_⊨̃_`{.Agda}，其常元取自 `S`{.Agda} 的元素。它来自绝对性的一般设施在结构 `𝒮̃ᵥ`{.Agda} 与类 `isL`{.Agda} 上的实例，这个实例在 `L.Constructible`{.Agda} 中只应用一次，并为后续各章共用。那一章还提供 `abs₀`{.Agda}，即 Δ₀ 公式的绝对性：内层满足等于外层满足，后者在环境的第一投影处取值。
 <!--ja-->
-`L` での読み方は、`S`{.Agda} の要素を定数とする制限構造での充足関係 `_⊨_`{.Agda} である。これは絶対性の一般的な仕組みを構造 `𝒮ᵥ`{.Agda} とクラス `isL`{.Agda} で実例化したものであり、`L.Constructible`{.Agda} で一度だけ適用され、後の章が共有する。その章は `abs₀`{.Agda}、すなわち Δ₀ 論理式の絶対性も与える。内側の充足は、環境の第一射影で取った外側の充足に等しい。
+`L` での読み方は、`S`{.Agda} の要素を定数とする制限構造での充足関係 `_⊨̃_`{.Agda} である。これは絶対性の一般的な仕組みを構造 `𝒮̃ᵥ`{.Agda} とクラス `isL`{.Agda} で実例化したものであり、`L.Constructible`{.Agda} で一度だけ適用され、後の章が共有する。その章は `abs₀`{.Agda}、すなわち Δ₀ 論理式の絶対性も与える。内側の充足は、環境の第一射影で取った外側の充足に等しい。
 <!--/-->
 
 <!--en-->
@@ -113,15 +113,15 @@ open ToL public using ( liftFo; Δ₀-liftFo )
 <!--en-->
 ## The transfer theorem
 
-Let `φ`{.Agda} be a formula over `V♯`{.Agda} with `n`{.Agda} free variables, let `h`{.Agda} certify that all its constants are constructible, and let it be Δ₀. For an environment `γ`{.Agda} of elements of `S`{.Agda}, the theorem states that the relabelled formula `liftFo φ h`{.Agda} is satisfied in `L` exactly as `φ`{.Agda} is satisfied in the hierarchy, with the environment read through first projections. The statement is a path of truth values in `Ω♯⁺ ℓ`{.Agda}, not merely a logical equivalence.
+Let `φ`{.Agda} be a formula over `V♯`{.Agda} with `n`{.Agda} free variables, let `h`{.Agda} certify that all its constants are constructible, and let it be Δ₀. For an environment `γ`{.Agda} of elements of `S`{.Agda}, the theorem states that the relabelled formula `liftFo φ h`{.Agda} is satisfied in `L` exactly as `φ`{.Agda} is satisfied in the hierarchy, with the environment read through first projections. The statement is a path of truth values in [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} at level `ℓ`{.Agda}, not merely a logical equivalence.
 <!--zh-->
 ## 转移定理
 
-设 `φ`{.Agda} 是 `V♯`{.Agda} 上带 `n`{.Agda} 个自由变元的公式，`h`{.Agda} 证明它的所有常元都是可构造的，并设它是 Δ₀ 的。对 `S`{.Agda} 中元素组成的环境 `γ`{.Agda}，定理断言：改名后的公式 `liftFo φ h`{.Agda} 在 `L` 中的满足情况，与 `φ`{.Agda} 在[层级]{.term-ref #hierarchy}中的满足情况相同，其中环境经第一投影读出。这个陈述是 `Ω♯⁺ ℓ`{.Agda} 中真值之间的路径，而不仅是逻辑等价。
+设 `φ`{.Agda} 是 `V♯`{.Agda} 上带 `n`{.Agda} 个自由变元的公式，`h`{.Agda} 证明它的所有常元都是可构造的，并设它是 Δ₀ 的。对 `S`{.Agda} 中元素组成的环境 `γ`{.Agda}，定理断言：改名后的公式 `liftFo φ h`{.Agda} 在 `L` 中的满足情况，与 `φ`{.Agda} 在[层级]{.term-ref #hierarchy}中的满足情况相同，其中环境经第一投影读出。这个陈述是等级 `ℓ`{.Agda} 上的 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} 中真值之间的路径，而不仅是逻辑等价。
 <!--ja-->
 ## 転送定理
 
-`φ`{.Agda} を `V♯`{.Agda} 上の自由変数 `n`{.Agda} 個の論理式とし、`h`{.Agda} をその定数がすべて構成可能であることの証明書、さらにそれは Δ₀ であるとする。`S`{.Agda} の要素からなる環境 `γ`{.Agda} に対して、定理は次を主張する。改名後の論理式 `liftFo φ h`{.Agda} の `L` での充足は、`φ`{.Agda} の階層での充足と同じであり、環境は第一射影を通して読まれる。この主張は `Ω♯⁺ ℓ`{.Agda} の真理値の間のパスであり、単なる論理的同値ではない。
+`φ`{.Agda} を `V♯`{.Agda} 上の自由変数 `n`{.Agda} 個の論理式とし、`h`{.Agda} をその定数がすべて構成可能であることの証明書、さらにそれは Δ₀ であるとする。`S`{.Agda} の要素からなる環境 `γ`{.Agda} に対して、定理は次を主張する。改名後の論理式 `liftFo φ h`{.Agda} の `L` での充足は、`φ`{.Agda} の階層での充足と同じであり、環境は第一射影を通して読まれる。この主張はレベル `ℓ`{.Agda} の [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} の真理値の間のパスであり、単なる論理的同値ではない。
 <!--/-->
 
 <!--en-->
@@ -134,7 +134,7 @@ Let `φ`{.Agda} be a formula over `V♯`{.Agda} with `n`{.Agda} free variables, 
 
 ```agda
 transferFo : ∀ {n} (φ : Formula V♯ n) (h : BoundedFo InL φ) → Δ₀ φ
-           → (γ : Vec S n) → (γ ⊨ liftFo φ h) ≡ ((map (λ p → p .fst) γ) ⊨v φ)
+           → (γ : Vec S n) → (γ ⊨̃ liftFo φ h) ≡ ((map (λ p → p .fst) γ) ⊨v φ)
 ```
 
 <!--en-->
@@ -148,7 +148,7 @@ transferFo : ∀ {n} (φ : Formula V♯ n) (h : BoundedFo InL φ) → Δ₀ φ
 ```agda
 transferFo φ h dφ γ =
     abs₀ (Δ₀-liftFo h dφ) γ
-  ∙ sym (⊨-map 𝒮ᵥ (λ p → p .fst) id (liftFo φ h) (map (λ p → p .fst) γ))
+  ∙ sym (⊨-map 𝒮̃ᵥ (λ p → p .fst) id (liftFo φ h) (map (λ p → p .fst) γ))
   ∙ cong (λ ψ → (map (λ p → p .fst) γ) ⊨v ψ) (ToL.liftFo-correct φ h)
-  ∙ ⊨-map 𝒮ᵥ id id φ (map (λ p → p .fst) γ)
+  ∙ ⊨-map 𝒮̃ᵥ id id φ (map (λ p → p .fst) γ)
 ```

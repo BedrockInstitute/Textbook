@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves that the description `codesAt`{.Agda} of the closed code domain is adequate in both directions. Sets satisfying its shape half have members that decode to formula keys (`CodesSound`{.Agda}), the key of every formula over the alphabet belongs to any set satisfying its closure half (`CodesComplete`{.Agda}), and the set `AllCodes`{.Agda} satisfies `codesAt`{.Agda} (`CodesHolds`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves that the description `codesAt`{.Agda} of the closed code domain is adequate in both directions. Sets satisfying its shape half have members that decode to formula keys (`CodesSound`{.Agda}), the key of every formula over the alphabet belongs to any set satisfying its closure half (`CodesComplete`{.Agda}), and the set `AllCodes`{.Agda} satisfies `codesAt`{.Agda} (`CodesHolds`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明描述封闭公式码定义域的 `codesAt`{.Agda} 在两个方向上都是充分的。满足其形状部分的集合，其成员都能解码为公式的键 (`CodesSound`{.Agda})；以该字母表为常元的每条公式的键都属于任何满足其封闭部分的集合 (`CodesComplete`{.Agda})；集合 `AllCodes`{.Agda} 则满足 `codesAt`{.Agda}(`CodesHolds`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明描述封闭公式码定义域的 `codesAt`{.Agda} 在两个方向上都是充分的。满足其形状部分的集合，其成员都能解码为公式的键 (`CodesSound`{.Agda})；以该字母表为常元的每条公式的键都属于任何满足其封闭部分的集合 (`CodesComplete`{.Agda})；集合 `AllCodes`{.Agda} 则满足 `codesAt`{.Agda}(`CodesHolds`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、閉じた符号の定義域を記述する `codesAt`{.Agda} が両方向で妥当であることを証明する。その形の部分を満たす集合の要素は論理式の鍵へ復号される (`CodesSound`{.Agda})。そのアルファベット上のすべての論理式の鍵は、閉包の部分を満たす任意の集合に属する (`CodesComplete`{.Agda})。そして集合 `AllCodes`{.Agda} は `codesAt`{.Agda} を満たす (`CodesHolds`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、閉じた符号の定義域を記述する `codesAt`{.Agda} が両方向で妥当であることを証明する。その形の部分を満たす集合の要素は論理式の鍵へ復号される (`CodesSound`{.Agda})。そのアルファベット上のすべての論理式の鍵は、閉性の部分を満たす任意の集合に属する (`CodesComplete`{.Agda})。そして集合 `AllCodes`{.Agda} は `codesAt`{.Agda} を満たす (`CodesHolds`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeDomainAdequacy {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.CodeDomainAdequacy {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -34,13 +35,13 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; trunc; sep; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; trunc; sep; _∈_; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst; sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
@@ -48,7 +49,7 @@ open import L.Coding.Expressions {ℓ} Ω♯r using
 import L.Coding.Expressions {ℓ} Ω♯r as CodingExpressions
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( pr-out; pr-in; down; fstS; sndS; suc-out; suc-in; sndEx; sndAll; bothEx; sndEx-out; sndAll-in; bothEx-out; bothAll-in; fillSnd; fillBoth; useSnd; useBoth; f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; bigOr-in; bigOr-out )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( module Tower )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using
   ( isTm; keyUp; keyExpr; atomKeyExpr; bndKeyExpr
   ; unKey; binKey; atomKey; bndKey
@@ -57,9 +58,9 @@ open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
 open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt; closedAt-in; binSameClosed-in; unSuccClosed-in; binSuccClosed-in )
 open import L.Coding.CodeShape {ℓ} Ω♯r using
   ( shapedAt; shaped-in; ShapeWit; BinWit; bothTm; fstTm; noneB; isTmAt )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using
   ( AllCodes; AllCodes-out; key∈AllCodes; keyS; codeS; witnessAt-out )
-open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
+open import V.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 ```
 
 <!--en-->
@@ -67,23 +68,23 @@ open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 
 The description `codesAt`{.Agda} of the closed code domain has two halves. The shape half `shapeAt`{.Agda} inspects the members of a candidate set: each must be a key, an arity taken from a tower of arities, paired with a tagged payload of one of ten forms. The closure half `closeAt`{.Agda} goes in the generating direction: whenever the legal terms and subkeys that a constructor demands are present, the key built from them is present. Taken together they should single out the keys of the formulas over the alphabet, and this chapter proves it in two directions. Soundness needs the shape half and the fact that the recorded arities are numerals, and shows that every member decodes to a formula key. Completeness needs the closure half and the fact that the tower holds the canonical entries, and shows that the key of every formula belongs to the set. The set `AllCodes`{.Agda} satisfies both halves.
 
-Every existence claim below is a sheaf existential, so no decoding of a member is ever chosen. A sheaf existential is eliminated only into a null proposition: by `recΩ`{.Agda} when the goal is given as a truth value, and by `bind♯`{.Agda} or `map♯`{.Agda} when the goal is again a sheaf existential. Null resizing enters only through the imported chapters that construct the environment sets, the environment tower and the set of all codes. Membership in the [hierarchy]{.term-ref #hierarchy} is written `_∈ᵗ_`{.Agda}.
+Every existence claim below is a sheaf existential, so no decoding of a member is ever chosen. A sheaf existential is eliminated only into a null proposition: by `recΩ`{.Agda} when the goal is given as a truth value, and by `bind♯`{.Agda} or `map♯`{.Agda} when the goal is again a sheaf existential. The description principle enters only through the imported chapters that construct the environment sets, the environment tower and the set of all codes. Membership in the [hierarchy]{.term-ref #hierarchy} is written `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## 充分性的两个方向
 
 封闭码定义域的描述 `codesAt`{.Agda} 由两部分组成。形状部分 `shapeAt`{.Agda} 检查候选集合的成员：每个成员都必须是一个键，即取自元数之塔的元数，配上十种形式之一的带标签载荷。封闭部分 `closeAt`{.Agda} 沿生成的方向陈述：只要某个构造子所要求的合法词项与子键都在，由它们造出的键也在。两部分合起来，应当恰好挑出以该字母表为常元的公式的键，本章从两个方向证明这一点。可靠性需要形状部分，以及所记录的元数都是数码这一事实，并说明每个成员都能解码为公式的键。完备性需要封闭部分，以及塔含有典范条目这一事实，并说明每条公式的键都属于该集合。集合 `AllCodes`{.Agda} 同时满足这两部分。
 
-下面的每个存在性论断都是层化存在量化，所以从不选定某个成员的解码。层化存在量化只能向零化命题消去：目标以真值给出时用 `recΩ`{.Agda}，目标仍是层化存在量化时用 `bind♯`{.Agda} 或 `map♯`{.Agda}。零化命题降级只通过被导入的几章进入，这些章构造环境集、环境塔和全体码之集。[层级]{.term-ref #hierarchy}中的成员关系写作 `_∈ᵗ_`{.Agda}。
+下面的每个存在性论断都是层化存在量化，所以从不选定某个成员的解码。层化存在量化只能向零化命题消去：目标以真值给出时用 `recΩ`{.Agda}，目标仍是层化存在量化时用 `bind♯`{.Agda} 或 `map♯`{.Agda}。描述原理只通过被导入的几章进入，这些章构造环境集、环境塔和全体码之集。[层级]{.term-ref #hierarchy}中的成员关系写作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 妥当性の二つの方向
 
-閉じた符号の定義域の記述 `codesAt`{.Agda} は二つの部分からなる。形の部分 `shapeAt`{.Agda} は候補の集合の要素を調べる。各要素は鍵、すなわちアリティの塔から取ったアリティと、十通りの形のどれかをとるタグ付きのペイロードの組でなければならない。閉包の部分 `closeAt`{.Agda} は生成する向きの主張である。構成子が要求する正当な項と部分鍵がそろっているとき、それらから作られる鍵も存在する。二つを合わせると、アルファベット上の論理式の鍵だけが選び出されるはずであり、本章はこれを二つの方向から証明する。健全性は形の部分と、記録されたアリティが数項であるという事実を必要とし、すべての要素が論理式の鍵へ復号されることを示す。完全性は閉包の部分と、塔が正準な項目をもつという事実を必要とし、すべての論理式の鍵がその集合に属することを示す。集合 `AllCodes`{.Agda} は両方の部分を満たす。
+閉じた符号の定義域の記述 `codesAt`{.Agda} は二つの部分からなる。形の部分 `shapeAt`{.Agda} は候補の集合の要素を調べる。各要素は鍵、すなわちアリティの塔から取ったアリティと、十通りの形のどれかをとるタグ付きのペイロードの組でなければならない。閉性の部分 `closeAt`{.Agda} は生成する向きの主張である。構成子が要求する正当な項と部分鍵がそろっているとき、それらから作られる鍵も存在する。二つを合わせると、アルファベット上の論理式の鍵だけが選び出されるはずであり、本章はこれを二つの方向から証明する。健全性は形の部分と、記録されたアリティが数項であるという事実を必要とし、すべての要素が論理式の鍵へ復号されることを示す。完全性は閉性の部分と、塔が正準な項目をもつという事実を必要とし、すべての論理式の鍵がその集合に属することを示す。集合 `AllCodes`{.Agda} は両方の部分を満たす。
 
-以下の存在の主張はすべて層化存在量化であり、要素の復号が選ばれることはない。層化存在量化は零化命題へしか除去できない。目標が真理値として与えられるときは `recΩ`{.Agda} を、目標がふたたび層化存在量化であるときは `bind♯`{.Agda} または `map♯`{.Agda} を用いる。零化命題リサイズは、環境集合、環境の塔、すべての符号の集合を構成する、取り込んだ章を通してのみ入る。[階層]{.term-ref #hierarchy}での所属は `_∈ᵗ_`{.Agda} と書く。
+以下の存在の主張はすべて層化存在量化であり、要素の復号が選ばれることはない。層化存在量化は零化命題へしか除去できない。目標が真理値として与えられるときは `recΩ`{.Agda} を、目標がふたたび層化存在量化であるときは `bind♯`{.Agda} または `map♯`{.Agda} を用いる。記述原理は、環境集合、環境の塔、すべての符号の集合を構成する、取り込んだ章を通してのみ入る。[階層]{.term-ref #hierarchy}での所属は `_∈ᵗ_`{.Agda} と書く。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -97,16 +98,16 @@ Four pieces of vocabulary are needed. The module `E`{.Agda} is the expression la
 ```agda
 module E = CodingExpressions.PairExpression
 open import Cubical.Data.FinData.Properties using ( toℕ<n; fromℕ'; toFromId' )
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-Satisfaction of a formula over `S`{.Agda} comes from the absoluteness framework instantiated at the constructible universe, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter. We write it `δ ⊨ φ`{.Agda} for an environment `δ`{.Agda} and a formula `φ`{.Agda}; it is a null proposition, and `⟨ δ ⊨ φ ⟩♯`{.Agda} is its underlying type.
+Satisfaction of a formula over `S`{.Agda} comes from the absoluteness framework instantiated at the constructible universe, an instance that `L.Constructible`{.Agda} applies once and shares with every later chapter. We write it `δ ⊨̃ φ`{.Agda} for an environment `δ`{.Agda} and a formula `φ`{.Agda}; it is a null proposition, and `⟨ δ ⊨̃ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
-`S`{.Agda} 上公式的满足关系来自绝对性框架在可构造宇宙处的实例；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。对环境 `δ`{.Agda} 与公式 `φ`{.Agda}，我们把它写作 `δ ⊨ φ`{.Agda}；它是零化命题，`⟨ δ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
+`S`{.Agda} 上公式的满足关系来自绝对性框架在可构造宇宙处的实例；这个实例由 `L.Constructible`{.Agda} 只应用一次，并为后续各章共用。对环境 `δ`{.Agda} 与公式 `φ`{.Agda}，我们把它写作 `δ ⊨̃ φ`{.Agda}；它是零化命题，`⟨ δ ⊨̃ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
-`S`{.Agda} 上の論理式の充足関係は、絶対性の枠組みを構成可能宇宙で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。環境 `δ`{.Agda} と論理式 `φ`{.Agda} に対してそれを `δ ⊨ φ`{.Agda} と書く。これは零化命題であり、`⟨ δ ⊨ φ ⟩♯`{.Agda} がその基礎となる型である。
+`S`{.Agda} 上の論理式の充足関係は、絶対性の枠組みを構成可能宇宙で具体化したものから来る。この実例は `L.Constructible`{.Agda} が一度だけ適用し、後の章が共有する。環境 `δ`{.Agda} と論理式 `φ`{.Agda} に対してそれを `δ ⊨̃ φ`{.Agda} と書く。これは零化命題であり、`⟨ δ ⊨̃ φ ⟩♯`{.Agda} がその基礎となる型である。
 <!--/-->
 
 <!--en-->
@@ -155,19 +156,19 @@ module CodesSem (Wv Cv : V♯) where
 **Construction** (`AtomP`{.Agda} `BinP`{.Agda} `ConP`{.Agda}) The first three conditions all take an arity and a payload, so one signature serves for all five.
 
 - `AtomP`{.Agda} Merely, the payload is a pair of two term codes at the arity `ar`{.Agda}.
-- `BinP`{.Agda} Merely, the payload is a pair `(a, b)`{.Agda} such that the keys `pr ar a`{.Agda} and `pr ar b`{.Agda}, the codes `a`{.Agda} and `b`{.Agda} at the same arity, belong to `Cv`{.Agda}.
+- `BinP`{.Agda} Merely, the payload is a pair `(a , b)`{.Agda} such that the keys `pr ar a`{.Agda} and `pr ar b`{.Agda}, the codes `a`{.Agda} and `b`{.Agda} at the same arity, belong to `Cv`{.Agda}.
 - `ConP`{.Agda} The payload is the numeral zero. This is a plain equation, with no existential witness.
 <!--zh-->
 **构造** (`AtomP`{.Agda} `BinP`{.Agda} `ConP`{.Agda}) 前三个条件都以一个元数和一个载荷为参数，所以五个条件共用同一个签名。
 
 - `AtomP`{.Agda} 载荷仅仅是元数 `ar`{.Agda} 处两个词项码所成的有序对。
-- `BinP`{.Agda} 载荷仅仅是有序对 `(a, b)`{.Agda}，使得键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}，即同一元数处的码 `a`{.Agda} 与 `b`{.Agda}，都属于 `Cv`{.Agda}。
+- `BinP`{.Agda} 载荷仅仅是有序对 `(a , b)`{.Agda}，使得键 `pr ar a`{.Agda} 与 `pr ar b`{.Agda}，即同一元数处的码 `a`{.Agda} 与 `b`{.Agda}，都属于 `Cv`{.Agda}。
 - `ConP`{.Agda} 载荷是数码零。这是一个单纯的等式，不含存在见证。
 <!--ja-->
 **構成** (`AtomP`{.Agda} `BinP`{.Agda} `ConP`{.Agda}) 最初の三つの条件はどれもアリティとペイロードを取るので、五つの条件が一つのシグネチャを共有する。
 
 - `AtomP`{.Agda} 単に存在する形で、ペイロードはアリティ `ar`{.Agda} での二つの項の符号の順序対である。
-- `BinP`{.Agda} 単に存在する形で、ペイロードは順序対 `(a, b)`{.Agda} であり、同じアリティでの符号 `a`{.Agda} と `b`{.Agda} の鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} がともに `Cv`{.Agda} に属する。
+- `BinP`{.Agda} 単に存在する形で、ペイロードは順序対 `(a , b)`{.Agda} であり、同じアリティでの符号 `a`{.Agda} と `b`{.Agda} の鍵 `pr ar a`{.Agda} と `pr ar b`{.Agda} がともに `Cv`{.Agda} に属する。
 - `ConP`{.Agda} ペイロードは数項の零である。これは単なる等式であり、存在の証人を含まない。
 <!--/-->
 
@@ -182,17 +183,17 @@ module CodesSem (Wv Cv : V♯) where
 **Construction** (`QuP`{.Agda} `BqP`{.Agda}) The two quantifier conditions move to the successor arity, because the body of a quantifier binds one more variable.
 
 - `QuP`{.Agda} The key `pr (sucV ar) r`{.Agda}, of the successor arity with the payload as its code, belongs to `Cv`{.Agda}. This is a membership, not an existential.
-- `BqP`{.Agda} Merely, the payload is a pair `(t, a)`{.Agda} of a term code `t`{.Agda} at the arity `ar`{.Agda} and a body code `a`{.Agda} such that `pr (sucV ar) a`{.Agda} belongs to `Cv`{.Agda}.
+- `BqP`{.Agda} Merely, the payload is a pair `(t , a)`{.Agda} of a term code `t`{.Agda} at the arity `ar`{.Agda} and a body code `a`{.Agda} such that `pr (sucV ar) a`{.Agda} belongs to `Cv`{.Agda}.
 <!--zh-->
 **构造** (`QuP`{.Agda} `BqP`{.Agda}) 两个量词条件移到后继元数，因为量词的主体多约束一个变元。
 
 - `QuP`{.Agda} 以后继元数为元数、以载荷为码的键 `pr (sucV ar) r`{.Agda} 属于 `Cv`{.Agda}。这是一个成员关系，不是存在量化。
-- `BqP`{.Agda} 载荷仅仅是有序对 `(t, a)`{.Agda}，其中 `t`{.Agda} 是元数 `ar`{.Agda} 处的词项码，`a`{.Agda} 是主体的码，使得 `pr (sucV ar) a`{.Agda} 属于 `Cv`{.Agda}。
+- `BqP`{.Agda} 载荷仅仅是有序对 `(t , a)`{.Agda}，其中 `t`{.Agda} 是元数 `ar`{.Agda} 处的词项码，`a`{.Agda} 是主体的码，使得 `pr (sucV ar) a`{.Agda} 属于 `Cv`{.Agda}。
 <!--ja-->
 **構成** (`QuP`{.Agda} `BqP`{.Agda}) 二つの量化子の条件は後者のアリティへ移る。量化子の本体がもう一つ変数を束縛するからである。
 
 - `QuP`{.Agda} 後者のアリティをアリティとし、ペイロードを符号とする鍵 `pr (sucV ar) r`{.Agda} が `Cv`{.Agda} に属する。これは所属であり、存在量化ではない。
-- `BqP`{.Agda} 単に存在する形で、ペイロードは順序対 `(t, a)`{.Agda} であり、`t`{.Agda} はアリティ `ar`{.Agda} での項の符号、`a`{.Agda} は本体の符号で、`pr (sucV ar) a`{.Agda} が `Cv`{.Agda} に属する。
+- `BqP`{.Agda} 単に存在する形で、ペイロードは順序対 `(t , a)`{.Agda} であり、`t`{.Agda} はアリティ `ar`{.Agda} での項の符号、`a`{.Agda} は本体の符号で、`pr (sucV ar) a`{.Agda} が `Cv`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -309,7 +310,7 @@ module _ {k : ℕ} (t ar w N0 N1 : Fin k) (δ : Vec S k)
 <!--/-->
 
 ```agda
-  isTm-out : ⟨ δ ⊨ isTm t ar w N0 N1 ⟩♯ → IsTmV Wv ((lookup t δ) .fst) ((lookup ar δ) .fst)
+  isTm-out : ⟨ δ ⊨̃ isTm t ar w N0 N1 ⟩♯ → IsTmV Wv ((lookup t δ) .fst) ((lookup ar δ) .fst)
   isTm-out h₀ = bind♯ h₀
     (λ { (inl h) → map♯
            (λ { (v , s , (e , v∈)) → inl (v .fst , (e ∙ cong (λ a → pr a (v .fst)) q0 , v∈)) })
@@ -345,8 +346,8 @@ The right branch is the same with the tag position `N1`{.Agda}, the numeral one 
 <!--/-->
 
 ```agda
-  isTm-in : IsTmV Wv ((lookup t δ) .fst) ((lookup ar δ) .fst) → ⟨ δ ⊨ isTm t ar w N0 N1 ⟩♯
-  isTm-in = recΩ (δ ⊨ isTm t ar w N0 N1)
+  isTm-in : IsTmV Wv ((lookup t δ) .fst) ((lookup ar δ) .fst) → ⟨ δ ⊨̃ isTm t ar w N0 N1 ⟩♯
+  isTm-in = recΩ (δ ⊨̃ isTm t ar w N0 N1)
     (λ { (inl (x , (e , x∈))) →
            ∣ inl (fillSnd t δ (lookup N0 δ) (down (lookup w δ) x x∈)
                     (e ∙ cong (λ a → pr a x) (sym q0)) (var i0 ∈̇ var (sh 2 w)) x∈ N0 refl) ∣♯
@@ -393,37 +394,37 @@ module _ {k : ℕ} (C ar r : Fin k) (δ : Vec S k) where
 <!--en-->
 **Lemma** (`keyUp-out`{.Agda}) If `keyUp C ar r`{.Agda} is satisfied, the key of the successor arity with code `R`{.Agda} belongs to `Cv`{.Agda}.
 
-**Proof** The goal is a membership, hence a null proposition, so `recΩ`{.Agda} eliminates the three sheaf existentials of the formula one after another. The first gives a member `c'`{.Agda} of the candidate set together with the satisfaction of the rest, the second a container `s`{.Agda} in `c'`{.Agda}, and the third a coordinate `ar'`{.Agda} in `s`{.Agda}, together with the two atoms.
+**Proof** The goal is a membership, hence a null proposition, so `recΩ`{.Agda} eliminates the three sheaf existentials of the formula one after another. The first gives a member `c'`{.Agda} of the candidate set together with the satisfaction of the rest, the second a container `s`{.Agda} in `c'`{.Agda}, and the third a coordinate `ar₊`{.Agda} in `s`{.Agda}, together with the two atoms.
 <!--zh-->
 **引理** (`keyUp-out`{.Agda}) 若 `keyUp C ar r`{.Agda} 被满足，则后继元数处、以 `R`{.Agda} 为码的键属于 `Cv`{.Agda}。
 
-**证明** 目标是成员关系，因而是零化命题，所以用 `recΩ`{.Agda} 依次消去公式中的三个层化存在量化。第一个给出候选集合的一个成员 `c'`{.Agda} 以及其余部分的满足关系，第二个给出 `c'`{.Agda} 中的一个容器 `s`{.Agda}，第三个给出 `s`{.Agda} 中的一个坐标 `ar'`{.Agda} 以及两个原子。
+**证明** 目标是成员关系，因而是零化命题，所以用 `recΩ`{.Agda} 依次消去公式中的三个层化存在量化。第一个给出候选集合的一个成员 `c'`{.Agda} 以及其余部分的满足关系，第二个给出 `c'`{.Agda} 中的一个容器 `s`{.Agda}，第三个给出 `s`{.Agda} 中的一个坐标 `ar₊`{.Agda} 以及两个原子。
 <!--ja-->
 **補題** (`keyUp-out`{.Agda}) `keyUp C ar r`{.Agda} が充足されるなら、後者のアリティで符号が `R`{.Agda} の鍵は `Cv`{.Agda} に属する。
 
-**証明** 目標は所属であり、したがって零化命題なので、`recΩ`{.Agda} が論理式の三つの層化存在量化を順に除去する。一つ目は候補の集合の要素 `c'`{.Agda} と残りの充足を与え、二つ目は `c'`{.Agda} の中の容器 `s`{.Agda} を、三つ目は `s`{.Agda} の中の座標 `ar'`{.Agda} と二つの原子を与える。
+**証明** 目標は所属であり、したがって零化命題なので、`recΩ`{.Agda} が論理式の三つの層化存在量化を順に除去する。一つ目は候補の集合の要素 `c'`{.Agda} と残りの充足を与え、二つ目は `c'`{.Agda} の中の容器 `s`{.Agda} を、三つ目は `s`{.Agda} の中の座標 `ar₊`{.Agda} と二つの原子を与える。
 <!--/-->
 
 ```agda
-  keyUp-out : ⟨ δ ⊨ keyUp C ar r ⟩♯ → pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst
+  keyUp-out : ⟨ δ ⊨̃ keyUp C ar r ⟩♯ → pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst
   keyUp-out = recΩ (pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ (lookup C δ) .fst)
     (λ { (c' , (c'∈ , h)) → recΩ (pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ (lookup C δ) .fst)
       (λ { (s , (s∈ , h')) → recΩ (pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ (lookup C δ) .fst)
 ```
 
 <!--en-->
-In the innermost body, `pr-out`{.Agda} turns the pair atom into the equation of `c'`{.Agda} with the pair of `ar'`{.Agda} and `R`{.Agda}, and `suc-out`{.Agda} turns the successor atom into the equation of `ar'`{.Agda} with the successor of `A`{.Agda}. Transport of the membership `c'∈`{.Agda} along these two equations is the conclusion.
+In the innermost body, `pr-out`{.Agda} turns the pair atom into the equation of `c'`{.Agda} with the pair of `ar₊`{.Agda} and `R`{.Agda}, and `suc-out`{.Agda} turns the successor atom into the equation of `ar₊`{.Agda} with the successor of `A`{.Agda}. Transport of the membership `c'∈`{.Agda} along these two equations is the conclusion.
 <!--zh-->
-在最内层的主体中，`pr-out`{.Agda} 把对原子变成 `c'`{.Agda} 等于 `ar'`{.Agda} 与 `R`{.Agda} 的有序对这一等式，`suc-out`{.Agda} 把后继原子变成 `ar'`{.Agda} 等于 `A`{.Agda} 的后继这一等式。把成员关系 `c'∈`{.Agda} 沿这两个等式传输，就是结论。
+在最内层的主体中，`pr-out`{.Agda} 把对原子变成 `c'`{.Agda} 等于 `ar₊`{.Agda} 与 `R`{.Agda} 的有序对这一等式，`suc-out`{.Agda} 把后继原子变成 `ar₊`{.Agda} 等于 `A`{.Agda} 的后继这一等式。把成员关系 `c'∈`{.Agda} 沿这两个等式传输，就是结论。
 <!--ja-->
-最も内側の本体では、`pr-out`{.Agda} が対原子を `c'`{.Agda} が `ar'`{.Agda} と `R`{.Agda} の順序対に等しいという等式に変え、`suc-out`{.Agda} が後者の原子を `ar'`{.Agda} が `A`{.Agda} の後者に等しいという等式に変える。所属 `c'∈`{.Agda} をこの二つの等式に沿って輸送したものが結論である。
+最も内側の本体では、`pr-out`{.Agda} が対原子を `c'`{.Agda} が `ar₊`{.Agda} と `R`{.Agda} の順序対に等しいという等式に変え、`suc-out`{.Agda} が後者の原子を `ar₊`{.Agda} が `A`{.Agda} の後者に等しいという等式に変える。所属 `c'∈`{.Agda} をこの二つの等式に沿って輸送したものが結論である。
 <!--/-->
 
 ```agda
-        (λ { (ar' , (ar'∈ , (e , hs))) →
+        (λ { (ar₊ , (ar₊∈ , (e , hs))) →
           subst (λ u → u ∈ᵗ (lookup C δ) .fst)
-            (pr-out i2 i0 (sh 3 r) (ar' ∷ s ∷ c' ∷ δ) e
-             ∙ cong (λ a → pr a ((lookup r δ) .fst)) (suc-out (sh 3 ar) i0 (ar' ∷ s ∷ c' ∷ δ) hs))
+            (pr-out i2 i0 (sh 3 r) (ar₊ ∷ s ∷ c' ∷ δ) e
+             ∙ cong (λ a → pr a ((lookup r δ) .fst)) (suc-out (sh 3 ar) i0 (ar₊ ∷ s ∷ c' ∷ δ) hs))
             c'∈ })
 ```
 
@@ -455,27 +456,27 @@ The remaining arguments feed the inner existentials to the eliminators: `h'`{.Ag
 <!--/-->
 
 ```agda
-  keyUp-in : pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst → ⟨ δ ⊨ keyUp C ar r ⟩♯
-  keyUp-in h = ∣ c' , (h , ∣ c .fst , (c .snd .fst , ∣ ar' , (c .snd .snd .fst
-    , ( pr-in i2 i0 (sh 3 r) (ar' ∷ c .fst ∷ c' ∷ δ) (sym (cong (λ a → pr a ((lookup r δ) .fst)) (sucʟ-fst (lookup ar δ))))
-      , suc-in (sh 3 ar) i0 (ar' ∷ c .fst ∷ c' ∷ δ) (sucʟ-fst (lookup ar δ)) )) ∣♯) ∣♯) ∣♯
+  keyUp-in : pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst) ∈ᵗ (lookup C δ) .fst → ⟨ δ ⊨̃ keyUp C ar r ⟩♯
+  keyUp-in h = ∣ c' , (h , ∣ c .fst , (c .snd .fst , ∣ ar₊ , (c .snd .snd .fst
+    , ( pr-in i2 i0 (sh 3 r) (ar₊ ∷ c .fst ∷ c' ∷ δ) (sym (cong (λ a → pr a ((lookup r δ) .fst)) (sucʟ-fst (lookup ar δ))))
+      , suc-in (sh 3 ar) i0 (ar₊ ∷ c .fst ∷ c' ∷ δ) (sucʟ-fst (lookup ar δ)) )) ∣♯) ∣♯) ∣♯
     where
 ```
 
 <!--en-->
-The three local definitions name these witnesses. The successor `ar'`{.Agda} is `sucʟ`{.Agda} applied to the arity, the key `c'`{.Agda} is the given membership presented as an element of `S`{.Agda}, and the container `c`{.Agda} comes from `container`{.Agda}, with the equation `sucʟ-fst`{.Agda} giving the underlying set of the successor.
+The three local definitions name these witnesses. The successor `ar₊`{.Agda} is `sucʟ`{.Agda} applied to the arity, the key `c'`{.Agda} is the given membership presented as an element of `S`{.Agda}, and the container `c`{.Agda} comes from `container`{.Agda}, with the equation `sucʟ-fst`{.Agda} giving the underlying set of the successor.
 <!--zh-->
-三个局部定义为这些见证命名。后继 `ar'`{.Agda} 是对元数作用 `sucʟ`{.Agda}，键 `c'`{.Agda} 是被呈现为 `S`{.Agda} 元素的那个成员关系证明，容器 `c`{.Agda} 来自 `container`{.Agda}，等式 `sucʟ-fst`{.Agda} 给出后继的底层集合。
+三个局部定义为这些见证命名。后继 `ar₊`{.Agda} 是对元数作用 `sucʟ`{.Agda}，键 `c'`{.Agda} 是被呈现为 `S`{.Agda} 元素的那个成员关系证明，容器 `c`{.Agda} 来自 `container`{.Agda}，等式 `sucʟ-fst`{.Agda} 给出后继的底层集合。
 <!--ja-->
-三つの局所定義がこれらの証人に名前を与える。後者 `ar'`{.Agda} はアリティに `sucʟ`{.Agda} を適用したもの、鍵 `c'`{.Agda} は与えられた所属を `S`{.Agda} の要素として提示したもの、容器 `c`{.Agda} は `container`{.Agda} から得られ、等式 `sucʟ-fst`{.Agda} が後者の基礎となる集合を与える。
+三つの局所定義がこれらの証人に名前を与える。後者 `ar₊`{.Agda} はアリティに `sucʟ`{.Agda} を適用したもの、鍵 `c'`{.Agda} は与えられた所属を `S`{.Agda} の要素として提示したもの、容器 `c`{.Agda} は `container`{.Agda} から得られ、等式 `sucʟ-fst`{.Agda} が後者の基礎となる集合を与える。
 <!--/-->
 
 ```agda
-    ar' : S
-    ar' = sucʟ (lookup ar δ)
+    ar₊ : S
+    ar₊ = sucʟ (lookup ar δ)
     c' : S
     c' = down (lookup C δ) (pr (sucV ((lookup ar δ) .fst)) ((lookup r δ) .fst)) h
-    c = container c' ar' (lookup r δ) (cong (λ a → pr a ((lookup r δ) .fst)) (sym (sucʟ-fst (lookup ar δ))))
+    c = container c' ar₊ (lookup r δ) (cong (λ a → pr a ((lookup r δ) .fst)) (sym (sucʟ-fst (lookup ar δ))))
 ```
 </div>
 </details>
@@ -524,7 +525,7 @@ module _ {k : ℕ} (C ar N a : Fin k) (δ : Vec S k) where
 <!--/-->
 
 ```agda
-  unKey-out : ⟨ δ ⊨ unKey C ar N a ⟩♯ → pr A (pr Nv ((lookup a δ) .fst)) ∈ᵗ Cv
+  unKey-out : ⟨ δ ⊨̃ unKey C ar N a ⟩♯ → pr A (pr Nv ((lookup a δ) .fst)) ∈ᵗ Cv
   unKey-out = E.member-out (keyExpr ar N (E.slot a)) (var C) δ
 ```
 
@@ -537,7 +538,7 @@ module _ {k : ℕ} (C ar N a : Fin k) (δ : Vec S k) where
 <!--/-->
 
 ```agda
-  unKey-in : pr A (pr Nv ((lookup a δ) .fst)) ∈ᵗ Cv → ⟨ δ ⊨ unKey C ar N a ⟩♯
+  unKey-in : pr A (pr Nv ((lookup a δ) .fst)) ∈ᵗ Cv → ⟨ δ ⊨̃ unKey C ar N a ⟩♯
   unKey-in = E.member-in (keyExpr ar N (E.slot a)) (var C) δ
 ```
 </div>
@@ -587,7 +588,7 @@ The payload pair is named once, so that the two readings state their conclusion 
 <!--/-->
 
 ```agda
-  binKey-out : ⟨ δ ⊨ binKey C ar N a b ⟩♯ → pr A (pr Nv P) ∈ᵗ Cv
+  binKey-out : ⟨ δ ⊨̃ binKey C ar N a b ⟩♯ → pr A (pr Nv P) ∈ᵗ Cv
   binKey-out = E.member-out (keyExpr ar N (E.pair (E.slot a) (E.slot b))) (var C) δ
 ```
 
@@ -600,7 +601,7 @@ The payload pair is named once, so that the two readings state their conclusion 
 <!--/-->
 
 ```agda
-  binKey-in : pr A (pr Nv P) ∈ᵗ Cv → ⟨ δ ⊨ binKey C ar N a b ⟩♯
+  binKey-in : pr A (pr Nv P) ∈ᵗ Cv → ⟨ δ ⊨̃ binKey C ar N a b ⟩♯
   binKey-in = E.member-in (keyExpr ar N (E.pair (E.slot a) (E.slot b))) (var C) δ
 ```
 </div>
@@ -651,7 +652,7 @@ The two term codes are the pairs of each tag with its value.
 <!--/-->
 
 ```agda
-  atomKey-out : ⟨ δ ⊨ atomKey C ar N Nx x Ny y ⟩♯ → pr A (pr Nv (pr T U)) ∈ᵗ Cv
+  atomKey-out : ⟨ δ ⊨̃ atomKey C ar N Nx x Ny y ⟩♯ → pr A (pr Nv (pr T U)) ∈ᵗ Cv
   atomKey-out = E.member-out (atomKeyExpr ar N Nx x Ny y) (var C) δ
 ```
 
@@ -664,7 +665,7 @@ The two term codes are the pairs of each tag with its value.
 <!--/-->
 
 ```agda
-  atomKey-in : pr A (pr Nv (pr T U)) ∈ᵗ Cv → ⟨ δ ⊨ atomKey C ar N Nx x Ny y ⟩♯
+  atomKey-in : pr A (pr Nv (pr T U)) ∈ᵗ Cv → ⟨ δ ⊨̃ atomKey C ar N Nx x Ny y ⟩♯
   atomKey-in = E.member-in (atomKeyExpr ar N Nx x Ny y) (var C) δ
 ```
 </div>
@@ -715,7 +716,7 @@ The term code `T`{.Agda} and the body code `Av`{.Agda} are named so that the rea
 <!--/-->
 
 ```agda
-  bndKey-out : ⟨ δ ⊨ bndKey C ar N Nx x a ⟩♯ → pr A (pr Nv (pr T Av)) ∈ᵗ Cv
+  bndKey-out : ⟨ δ ⊨̃ bndKey C ar N Nx x a ⟩♯ → pr A (pr Nv (pr T Av)) ∈ᵗ Cv
   bndKey-out = E.member-out (bndKeyExpr ar N Nx x a) (var C) δ
 ```
 
@@ -728,7 +729,7 @@ The term code `T`{.Agda} and the body code `Av`{.Agda} are named so that the rea
 <!--/-->
 
 ```agda
-  bndKey-in : pr A (pr Nv (pr T Av)) ∈ᵗ Cv → ⟨ δ ⊨ bndKey C ar N Nx x a ⟩♯
+  bndKey-in : pr A (pr Nv (pr T Av)) ∈ᵗ Cv → ⟨ δ ⊨̃ bndKey C ar N Nx x a ⟩♯
   bndKey-in = E.member-in (bndKeyExpr ar N Nx x a) (var C) δ
 ```
 </div>
@@ -842,7 +843,7 @@ The bounded body mixes the two: the first coordinate is a term code, and the key
 <!--/-->
 
 ```agda
-  atom-out : ⟨ δ ⊨ Sh.atomPay ⟩♯ → AtomP A R
+  atom-out : ⟨ δ ⊨̃ Sh.atomPay ⟩♯ → AtomP A R
   atom-out h = map♯
     (λ { (t , u , s , (e , (ht , hu))) → t .fst , u .fst
        , ( e , ( isTm-out i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) (u ∷ t ∷ s ∷ δ) q0 q1 ht
@@ -876,8 +877,8 @@ The existential that `map♯`{.Agda} acts on is the one supplied by `bothEx-out`
 <!--/-->
 
 ```agda
-  atom-in : AtomP A R → ⟨ δ ⊨ Sh.atomPay ⟩♯
-  atom-in = recΩ (δ ⊨ Sh.atomPay)
+  atom-in : AtomP A R → ⟨ δ ⊨̃ Sh.atomPay ⟩♯
+  atom-in = recΩ (δ ⊨̃ Sh.atomPay)
     (λ { (t , u , (e , (ht , hu))) →
       fillBoth i0 δ (fstS rS t u e) (sndS rS t u e) e tmBody
         ( isTm-in i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) (δ12 t u e) q0 q1 ht
@@ -913,7 +914,7 @@ The second conjunct is built the same way. The local environment `δ12`{.Agda} p
 <!--/-->
 
 ```agda
-  bin-out : ⟨ δ ⊨ Sh.binPay ⟩♯ → BinP A R
+  bin-out : ⟨ δ ⊨̃ Sh.binPay ⟩♯ → BinP A R
   bin-out h = map♯
     (λ { (a , b , s , (e , (ha , hb))) → a .fst , b .fst
        , ( e , ( subst ⟨_⟩♯ (appAt-adequate (sh 12 C) i8 i1 (b ∷ a ∷ s ∷ δ)) ha
@@ -947,8 +948,8 @@ Again the existential is the one that `bothEx-out`{.Agda} supplies.
 <!--/-->
 
 ```agda
-  bin-in : BinP A R → ⟨ δ ⊨ Sh.binPay ⟩♯
-  bin-in = recΩ (δ ⊨ Sh.binPay)
+  bin-in : BinP A R → ⟨ δ ⊨̃ Sh.binPay ⟩♯
+  bin-in = recΩ (δ ⊨̃ Sh.binPay)
     (λ { (a , b , (e , (ha , hb))) →
       fillBoth i0 δ (fstS rS a b e) (sndS rS a b e) e binBody
         ( subst ⟨_⟩♯ (sym (appAt-adequate (sh 12 C) i8 i1 (δ12 a b e))) ha
@@ -978,7 +979,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  con-out : ⟨ δ ⊨ Sh.conPay ⟩♯ → ConP A R
+  con-out : ⟨ δ ⊨̃ Sh.conPay ⟩♯ → ConP A R
   con-out h = h ∙ q0
 ```
 
@@ -991,7 +992,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  con-in : ConP A R → ⟨ δ ⊨ Sh.conPay ⟩♯
+  con-in : ConP A R → ⟨ δ ⊨̃ Sh.conPay ⟩♯
   con-in h = h ∙ sym q0
 ```
 
@@ -1004,7 +1005,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  qu-out : ⟨ δ ⊨ Sh.quPay ⟩♯ → QuP A R
+  qu-out : ⟨ δ ⊨̃ Sh.quPay ⟩♯ → QuP A R
   qu-out = keyUp-out (sh 9 C) i5 i0 δ
 ```
 
@@ -1017,7 +1018,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  qu-in : QuP A R → ⟨ δ ⊨ Sh.quPay ⟩♯
+  qu-in : QuP A R → ⟨ δ ⊨̃ Sh.quPay ⟩♯
   qu-in = keyUp-in (sh 9 C) i5 i0 δ
 ```
 
@@ -1036,7 +1037,7 @@ The second atom is treated in the same way, and `δ12`{.Agda} is again the envir
 <!--/-->
 
 ```agda
-  bq-out : ⟨ δ ⊨ Sh.bqPay ⟩♯ → BqP A R
+  bq-out : ⟨ δ ⊨̃ Sh.bqPay ⟩♯ → BqP A R
   bq-out h = map♯
     (λ { (t , a , s , (e , (ht , ha))) → t .fst , a .fst
        , ( e , ( isTm-out i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) (a ∷ t ∷ s ∷ δ) q0 q1 ht
@@ -1070,8 +1071,8 @@ The existential that `map♯`{.Agda} acts on comes from `bothEx-out`{.Agda}.
 <!--/-->
 
 ```agda
-  bq-in : BqP A R → ⟨ δ ⊨ Sh.bqPay ⟩♯
-  bq-in = recΩ (δ ⊨ Sh.bqPay)
+  bq-in : BqP A R → ⟨ δ ⊨̃ Sh.bqPay ⟩♯
+  bq-in = recΩ (δ ⊨̃ Sh.bqPay)
     (λ { (t , a , (e , (ht , ha))) →
       fillBoth i0 δ (fstS rS t a e) (sndS rS t a e) e bqBody
         ( isTm-in i1 i8 (sh 12 w) (sh 12 (N f0)) (sh 12 (N f1)) (δ12 t a e) q0 q1 ht
@@ -1101,7 +1102,7 @@ The second conjunct is `keyUp-in`{.Agda} in the environment of twelve entries `�
 <!--/-->
 
 ```agda
-  payN-out : (k : ℕ) → ⟨ δ ⊨ Sh.payN k ⟩♯ → PayN k A R
+  payN-out : (k : ℕ) → ⟨ δ ⊨̃ Sh.payN k ⟩♯ → PayN k A R
   payN-out 0 = atom-out
   payN-out 1 = atom-out
   payN-out 2 = bin-out
@@ -1146,7 +1147,7 @@ Tag nine uses `bq-out`{.Agda}. For a number above nine, the formula and the cond
 <!--/-->
 
 ```agda
-  payN-in : (k : ℕ) → PayN k A R → ⟨ δ ⊨ Sh.payN k ⟩♯
+  payN-in : (k : ℕ) → PayN k A R → ⟨ δ ⊨̃ Sh.payN k ⟩♯
   payN-in 0 = atom-in
   payN-in 1 = atom-in
   payN-in 2 = bin-in
@@ -1187,15 +1188,15 @@ Tag nine is `bq-in`{.Agda}, and the numbers above nine again use the identity of
 <!--en-->
 ## Reading the ten-way test
 
-A tagged payload passes the test `ten`{.Agda} when it passes the test `at j`{.Agda} for one of the ten tags `j`{.Agda}. The test for a tag `j`{.Agda} splits the tagged payload into the tag, held at the position `N j`{.Agda}, and a payload, and applies the payload formula of that tag. The module below reads the whole test as the statement `Key A P`{.Agda}. It fixes an environment `δ`{.Agda} of seven further entries, those that the shape test sits under, in which the arity `A`{.Agda} is at the position `i3`{.Agda} and the tagged payload `P`{.Agda} at `i0`{.Agda}. The hypothesis `tg`{.Agda} again fixes the tags. We write `Cv`{.Agda} and `Wv`{.Agda} for the values at the shifted positions of `C`{.Agda} and `w`{.Agda}.
+A tagged payload passes the test `Sh.ten`{.Agda} when it passes the test `at j`{.Agda} for one of the ten tags `j`{.Agda}. The test for a tag `j`{.Agda} splits the tagged payload into the tag, held at the position `N j`{.Agda}, and a payload, and applies the payload formula of that tag. The module below reads the whole test as the statement `Key A P`{.Agda}. It fixes an environment `δ`{.Agda} of seven further entries, those that the shape test sits under, in which the arity `A`{.Agda} is at the position `i3`{.Agda} and the tagged payload `P`{.Agda} at `i0`{.Agda}. The hypothesis `tg`{.Agda} again fixes the tags. We write `Cv`{.Agda} and `Wv`{.Agda} for the values at the shifted positions of `C`{.Agda} and `w`{.Agda}.
 <!--zh-->
 ## 读取十路检验
 
-带标签的载荷通过检验 `ten`{.Agda}，当且仅当它对十个标签 `j`{.Agda} 之一通过检验 `at j`{.Agda}。标签 `j`{.Agda} 的检验把带标签的载荷分成标签 (保存在位置 `N j`{.Agda}) 与载荷两部分，再应用该标签的载荷公式。下面的模块把整个检验读成断言 `Key A P`{.Agda}。它固定一个多出七项的环境 `δ`{.Agda}，那七项是形状检验所处的约束子，其中元数 `A`{.Agda} 位于位置 `i3`{.Agda}，带标签的载荷 `P`{.Agda} 位于 `i0`{.Agda}。假设 `tg`{.Agda} 同样确定各个标签。我们用 `Cv`{.Agda} 与 `Wv`{.Agda} 记 `C`{.Agda} 与 `w`{.Agda} 移动后位置处的值。
+带标签的载荷通过检验 `Sh.ten`{.Agda}，当且仅当它对十个标签 `j`{.Agda} 之一通过检验 `at j`{.Agda}。标签 `j`{.Agda} 的检验把带标签的载荷分成标签 (保存在位置 `N j`{.Agda}) 与载荷两部分，再应用该标签的载荷公式。下面的模块把整个检验读成断言 `Key A P`{.Agda}。它固定一个多出七项的环境 `δ`{.Agda}，那七项是形状检验所处的约束子，其中元数 `A`{.Agda} 位于位置 `i3`{.Agda}，带标签的载荷 `P`{.Agda} 位于 `i0`{.Agda}。假设 `tg`{.Agda} 同样确定各个标签。我们用 `Cv`{.Agda} 与 `Wv`{.Agda} 记 `C`{.Agda} 与 `w`{.Agda} 移动后位置处的值。
 <!--ja-->
 ## 十通りの検査を読む
 
-タグ付きのペイロードが検査 `ten`{.Agda} を通るのは、十個のタグ `j`{.Agda} のうちのどれかについて検査 `at j`{.Agda} を通るときである。タグ `j`{.Agda} の検査は、タグ付きのペイロードを、位置 `N j`{.Agda} に保持されたタグとペイロードに分け、そのタグのペイロードの論理式を適用する。次のモジュールは、検査全体を主張 `Key A P`{.Agda} として読む。このモジュールは、形の検査が置かれる七つの束縛子の分だけ長い環境 `δ`{.Agda} を固定する。その中でアリティ `A`{.Agda} は位置 `i3`{.Agda}、タグ付きのペイロード `P`{.Agda} は `i0`{.Agda} にある。仮定 `tg`{.Agda} はここでもタグを固定する。ずらした `C`{.Agda} と `w`{.Agda} の位置にある値を `Cv`{.Agda} と `Wv`{.Agda} と書く。
+タグ付きのペイロードが検査 `Sh.ten`{.Agda} を通るのは、十個のタグ `j`{.Agda} のうちのどれかについて検査 `at j`{.Agda} を通るときである。タグ `j`{.Agda} の検査は、タグ付きのペイロードを、位置 `N j`{.Agda} に保持されたタグとペイロードに分け、そのタグのペイロードの論理式を適用する。次のモジュールは、検査全体を主張 `Key A P`{.Agda} として読む。このモジュールは、形の検査が置かれる七つの束縛子の分だけ長い環境 `δ`{.Agda} を固定する。その中でアリティ `A`{.Agda} は位置 `i3`{.Agda}、タグ付きのペイロード `P`{.Agda} は `i0`{.Agda} にある。仮定 `tg`{.Agda} はここでもタグを固定する。ずらした `C`{.Agda} と `w`{.Agda} の位置にある値を `Cv`{.Agda} と `Wv`{.Agda} と書く。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1244,7 +1245,7 @@ The values `A`{.Agda} and `P`{.Agda} sit at `i3`{.Agda} and `i0`{.Agda}, and `pS
 <!--/-->
 
 ```agda
-  at-out : (j : Fin 10) → ⟨ δ ⊨ Sh.at j ⟩♯ → Key A P
+  at-out : (j : Fin 10) → ⟨ δ ⊨̃ Sh.at j ⟩♯ → Key A P
   at-out j h = map♯
     (λ { (r , s , (e , hp)) → j , r .fst
        , ( e ∙ cong (λ a → pr a (r .fst)) (tg j)
@@ -1278,7 +1279,7 @@ The existential that `map♯`{.Agda} acts on is the one supplied by `sndEx-out`{
 <!--/-->
 
 ```agda
-  at-in : (j : Fin 10) (r : V♯) (e : P ≡ pr (# (toℕ j)) r) → PayN (toℕ j) A r → ⟨ δ ⊨ Sh.at j ⟩♯
+  at-in : (j : Fin 10) (r : V♯) (e : P ≡ pr (# (toℕ j)) r) → PayN (toℕ j) A r → ⟨ δ ⊨̃ Sh.at j ⟩♯
   at-in j r e pay =
     fillSnd i0 δ (lookup (sh 7 (N j)) δ) rS e' (Sh.pay j)
       (PayRead.payN-in C w N (rS ∷ container pS (lookup (sh 7 (N j)) δ) rS e' .fst ∷ δ) tg (toℕ j) pay)
@@ -1310,7 +1311,7 @@ The payload `rS`{.Agda} is the second coordinate of the tagged payload, presente
 <!--/-->
 
 ```agda
-  ten-out : ⟨ δ ⊨ Sh.ten ⟩♯ → Key A P
+  ten-out : ⟨ δ ⊨̃ Sh.ten ⟩♯ → Key A P
   ten-out h = bind♯ (bigOr-out δ 9 Sh.at h) (λ { (j , hj) → at-out j hj })
 ```
 
@@ -1323,8 +1324,8 @@ The payload `rS`{.Agda} is the second coordinate of the tagged payload, presente
 <!--/-->
 
 ```agda
-  ten-in : Key A P → ⟨ δ ⊨ Sh.ten ⟩♯
-  ten-in = recΩ (δ ⊨ Sh.ten)
+  ten-in : Key A P → ⟨ δ ⊨̃ Sh.ten ⟩♯
+  ten-in = recΩ (δ ⊨̃ Sh.ten)
     (λ { (j , r , (e , pay)) → bigOr-in δ 9 Sh.at j (at-in j r e pay) })
 ```
 </div>
@@ -1403,7 +1404,7 @@ The formula `inner`{.Agda} is the body under the second existential: the code `c
 <!--/-->
 
 ```agda
-  shape-out : ⟨ γ ⊨ shapeAt C w E N ⟩♯ → (c : S) → c .fst ∈ᵗ Cv → Shaped (c .fst)
+  shape-out : ⟨ γ ⊨̃ shapeAt C w E N ⟩♯ → (c : S) → c .fst ∈ᵗ Cv → Shaped (c .fst)
   shape-out h c c∈ = bind♯ (h c c∈)
     (λ { (q , (q∈ , hb)) → bind♯ (bothEx-out i0 inner (q ∷ c ∷ γ) hb)
       (λ { (ar , F , s , (eq , hs)) → map♯
@@ -1440,8 +1441,8 @@ The payload `p`{.Agda} and the equation `ec`{.Agda} of `c`{.Agda} with the pair 
 <!--/-->
 
 ```agda
-  shape-in : ((c : S) → c .fst ∈ᵗ Cv → Shaped (c .fst)) → ⟨ γ ⊨ shapeAt C w E N ⟩♯
-  shape-in k c c∈ = recΩ ((c ∷ γ) ⊨ ∃̇∈ (var (sh 1 E)) (bothEx i0 inner))
+  shape-in : ((c : S) → c .fst ∈ᵗ Cv → Shaped (c .fst)) → ⟨ γ ⊨̃ shapeAt C w E N ⟩♯
+  shape-in k c c∈ = recΩ ((c ∷ γ) ⊨̃ ∃̇∈ (var (sh 1 E)) (bothEx i0 inner))
     (λ { (ar , F , p , (q∈ , (ec , key))) →
       let qS = down (lookup E γ) (pr ar F) q∈
           arS = fstS qS ar F refl
@@ -1502,9 +1503,9 @@ The closure half `closeAt`{.Agda} quantifies over the entries of the tower and, 
 
 封闭部分 `closeAt`{.Agda} 对塔的条目量化，并对每个条目合取子句族 `Close.all`{.Agda}。这些子句分成五族：原子公式、二元联结词、「假」、无界量词与有界量词。每条子句都在四个约束子之下读出，它们把塔的一个条目、它的两个坐标以及容纳它们的集合引入语境，所以元数位于位置 `i1`{.Agda}。下面的模块把每一族读成候选集合的一条封闭性质，每族一对引理，标签由 `tg`{.Agda} 固定。我们用 `Cv`{.Agda} 记候选集合，`A`{.Agda} 记元数，`arS`{.Agda} 记作为 `S`{.Agda} 元素的元数。
 <!--ja-->
-## 閉包の節を読む
+## 閉性の節を読む
 
-閉包の部分 `closeAt`{.Agda} は塔の項目について量化し、各項目について節の族 `Close.all`{.Agda} を連言する。節は五つの族、すなわち原子論理式、二項結合子、偽、非有界量化子、有界量化子に分かれる。各節は四つの束縛子の下で読まれ、それらが塔の項目、その二つの座標、それらを保持する集合を文脈に導入するので、アリティは位置 `i1`{.Agda} にある。次のモジュールは各族を候補の集合の閉包の性質として読み、族ごとに補題の組を一つ与える。タグは `tg`{.Agda} で固定される。候補の集合を `Cv`{.Agda}、アリティを `A`{.Agda}、`S`{.Agda} の要素としてのアリティを `arS`{.Agda} と書く。
+閉性の部分 `closeAt`{.Agda} は塔の項目について量化し、各項目について節の族 `Close.all`{.Agda} を連言する。節は五つの族、すなわち原子論理式、二項結合子、偽、非有界量化子、有界量化子に分かれる。各節は四つの束縛子の下で読まれ、それらが塔の項目、その二つの座標、それらを保持する集合を文脈に導入するので、アリティは位置 `i1`{.Agda} にある。次のモジュールは各族を候補の集合の閉性の性質として読み、族ごとに補題の組を一つ与える。タグは `tg`{.Agda} で固定される。候補の集合を `Cv`{.Agda}、アリティを `A`{.Agda}、`S`{.Agda} の要素としてのアリティを `arS`{.Agda} と書く。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1544,7 +1545,7 @@ The clauses come from `Close`{.Agda}, opened under the local name `Cl`{.Agda}.
 
 ```agda
   atomClose-out : (k Nx Ny : Fin 10) (X : Fin (4 + m)) (Y : Fin (5 + m))
-                → ⟨ δ ⊨ Cl.atomClose k Nx Ny X Y ⟩♯
+                → ⟨ δ ⊨̃ Cl.atomClose k Nx Ny X Y ⟩♯
                 → (x y : S) → x .fst ∈ᵗ (lookup X δ) .fst → y .fst ∈ᵗ (lookup Y (x ∷ δ)) .fst
                 → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (pr (# (toℕ Ny)) (y .fst)))) ∈ᵗ Cv
   atomClose-out k Nx Ny X Y h x y x∈ y∈ =
@@ -1569,14 +1570,14 @@ The clauses come from `Close`{.Agda}, opened under the local name `Cl`{.Agda}.
 <!--zh-->
 **引理** (`atomClose-in`{.Agda}) 反过来，「所有这些键都属于 `Cv`{.Agda}」这一封闭性质给出原子子句的满足关系。
 <!--ja-->
-**補題** (`atomClose-in`{.Agda}) 逆に、これらの鍵がすべて `Cv`{.Agda} に属するという閉包の性質は、原子の節の充足を与える。
+**補題** (`atomClose-in`{.Agda}) 逆に、これらの鍵がすべて `Cv`{.Agda} に属するという閉性の性質は、原子の節の充足を与える。
 <!--/-->
 
 ```agda
   atomClose-in : (k Nx Ny : Fin 10) (X : Fin (4 + m)) (Y : Fin (5 + m))
                → ((x y : S) → x .fst ∈ᵗ (lookup X δ) .fst → y .fst ∈ᵗ (lookup Y (x ∷ δ)) .fst
                   → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (pr (# (toℕ Ny)) (y .fst)))) ∈ᵗ Cv)
-               → ⟨ δ ⊨ Cl.atomClose k Nx Ny X Y ⟩♯
+               → ⟨ δ ⊨̃ Cl.atomClose k Nx Ny X Y ⟩♯
   atomClose-in k Nx Ny X Y g x x∈ y y∈ =
 ```
 
@@ -1604,7 +1605,7 @@ The clauses come from `Close`{.Agda}, opened under the local name `Cl`{.Agda}.
 <!--/-->
 
 ```agda
-  binClose-out : (k : Fin 10) → ⟨ δ ⊨ Cl.binClose k ⟩♯
+  binClose-out : (k : Fin 10) → ⟨ δ ⊨̃ Cl.binClose k ⟩♯
                → (c₁ c₂ a b : S) → c₁ .fst ∈ᵗ Cv → c₂ .fst ∈ᵗ Cv
                → c₁ .fst ≡ pr A (a .fst) → c₂ .fst ≡ pr A (b .fst)
                → pr A (pr (# (toℕ k)) (pr (a .fst) (b .fst))) ∈ᵗ Cv
@@ -1662,7 +1663,7 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 <!--zh-->
 **引理** (`binClose-in`{.Agda}) 反过来，「`Cv`{.Agda} 中元数为 `A`{.Agda} 的两个键生成二元键」这一封闭性质，给出二元子句的满足关系。
 <!--ja-->
-**補題** (`binClose-in`{.Agda}) 逆に、`Cv`{.Agda} の二つの要素がアリティ `A`{.Agda} の鍵であるなら二項の鍵が得られるという閉包の性質は、二項の節の充足を与える。
+**補題** (`binClose-in`{.Agda}) 逆に、`Cv`{.Agda} の二つの要素がアリティ `A`{.Agda} の鍵であるなら二項の鍵が得られるという閉性の性質は、二項の節の充足を与える。
 <!--/-->
 
 ```agda
@@ -1670,7 +1671,7 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
               → ((c₁ c₂ a b : S) → c₁ .fst ∈ᵗ Cv → c₂ .fst ∈ᵗ Cv
                  → c₁ .fst ≡ pr A (a .fst) → c₂ .fst ≡ pr A (b .fst)
                  → pr A (pr (# (toℕ k)) (pr (a .fst) (b .fst))) ∈ᵗ Cv)
-              → ⟨ δ ⊨ Cl.binClose k ⟩♯
+              → ⟨ δ ⊨̃ Cl.binClose k ⟩♯
 ```
 
 <!--en-->
@@ -1678,7 +1679,7 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 <!--zh-->
 **证明** 数学上的封闭规则就是这条子句的内容，两层全称量化只是把所选成员明确写出。我们用 `sndAll-in`{.Agda} 依次引入它们，它提供码、容器和等式；在最内层的蕴涵处，该规则给出复合键的成员关系。标签事实为它的标签改名，`binKey-in`{.Agda} 再把它变成满足关系。
 <!--ja-->
-**証明** 数学的な閉包の規則が節の内容であり、二つの全称量化は選ばれた要素を明示するだけである。それらを `sndAll-in`{.Agda} で順に導入する。これは符号、その容器、等式を与える。最も内側の含意で、規則が合成した鍵の所属を与え、タグの事実がそのタグを改名し、`binKey-in`{.Agda} がそれを充足に変える。
+**証明** 数学的な閉性の規則が節の内容であり、二つの全称量化は選ばれた要素を明示するだけである。それらを `sndAll-in`{.Agda} で順に導入する。これは符号、その容器、等式を与える。最も内側の含意で、規則が合成した鍵の所属を与え、タグの事実がそのタグを改名し、`binKey-in`{.Agda} がそれを充足に変える。
 <!--/-->
 
 ```agda
@@ -1698,7 +1699,7 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 <!--/-->
 
 ```agda
-  conClose-out : (k : Fin 10) → ⟨ δ ⊨ Cl.conClose k ⟩♯ → pr A (pr (# (toℕ k)) (# 0)) ∈ᵗ Cv
+  conClose-out : (k : Fin 10) → ⟨ δ ⊨̃ Cl.conClose k ⟩♯ → pr A (pr (# (toℕ k)) (# 0)) ∈ᵗ Cv
   conClose-out k h =
     subst (λ u → u ∈ᵗ Cv) (cong (pr A) (cong₂ pr (tg k) (tg f0)))
       (unKey-out (sh 4 C) i1 (sh 4 (N k)) (sh 4 (N f0)) δ h)
@@ -1713,25 +1714,25 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 <!--/-->
 
 ```agda
-  conClose-in : (k : Fin 10) → pr A (pr (# (toℕ k)) (# 0)) ∈ᵗ Cv → ⟨ δ ⊨ Cl.conClose k ⟩♯
+  conClose-in : (k : Fin 10) → pr A (pr (# (toℕ k)) (# 0)) ∈ᵗ Cv → ⟨ δ ⊨̃ Cl.conClose k ⟩♯
   conClose-in k h =
     unKey-in (sh 4 C) i1 (sh 4 (N k)) (sh 4 (N f0)) δ
       (subst (λ u → u ∈ᵗ Cv) (sym (cong (pr A) (cong₂ pr (tg k) (tg f0)))) h)
 ```
 
 <!--en-->
-**Lemma** (`quClose-out`{.Agda}) The unbounded quantifier clause goes from a body to the quantifier. If it is satisfied, then for every member `c₁`{.Agda} of `Cv`{.Agda} that is a key `(ar', a)`{.Agda} whose arity `ar'`{.Agda} is the successor of `A`{.Agda}, the quantifier key of the arity `A`{.Agda}, the tag numeral of `k`{.Agda} and the payload `a`{.Agda} belongs to `Cv`{.Agda}.
+**Lemma** (`quClose-out`{.Agda}) The unbounded quantifier clause goes from a body to the quantifier. If it is satisfied, then for every member `c₁`{.Agda} of `Cv`{.Agda} that is a key `(ar₊ , a)`{.Agda} whose arity `ar₊`{.Agda} is the successor of `A`{.Agda}, the quantifier key of the arity `A`{.Agda}, the tag numeral of `k`{.Agda} and the payload `a`{.Agda} belongs to `Cv`{.Agda}.
 <!--zh-->
-**引理** (`quClose-out`{.Agda}) 无界量词子句从主体走向量词。若它被满足，则对 `Cv`{.Agda} 的每个成员 `c₁`{.Agda}，只要它是键 `(ar', a)`{.Agda} 且元数 `ar'`{.Agda} 是 `A`{.Agda} 的后继，那么元数为 `A`{.Agda}、标签为 `k`{.Agda} 的数码、载荷为 `a`{.Agda} 的量词键就属于 `Cv`{.Agda}。
+**引理** (`quClose-out`{.Agda}) 无界量词子句从主体走向量词。若它被满足，则对 `Cv`{.Agda} 的每个成员 `c₁`{.Agda}，只要它是键 `(ar₊ , a)`{.Agda} 且元数 `ar₊`{.Agda} 是 `A`{.Agda} 的后继，那么元数为 `A`{.Agda}、标签为 `k`{.Agda} 的数码、载荷为 `a`{.Agda} 的量词键就属于 `Cv`{.Agda}。
 <!--ja-->
-**補題** (`quClose-out`{.Agda}) 非有界量化子の節は、本体から量化子へ進む。それが充足されるなら、`Cv`{.Agda} の各要素 `c₁`{.Agda} が鍵 `(ar', a)`{.Agda} であり、そのアリティ `ar'`{.Agda} が `A`{.Agda} の後者であるとき、アリティ `A`{.Agda}、`k`{.Agda} のタグの数項、ペイロード `a`{.Agda} の量化子の鍵が `Cv`{.Agda} に属する。
+**補題** (`quClose-out`{.Agda}) 非有界量化子の節は、本体から量化子へ進む。それが充足されるなら、`Cv`{.Agda} の各要素 `c₁`{.Agda} が鍵 `(ar₊ , a)`{.Agda} であり、そのアリティ `ar₊`{.Agda} が `A`{.Agda} の後者であるとき、アリティ `A`{.Agda}、`k`{.Agda} のタグの数項、ペイロード `a`{.Agda} の量化子の鍵が `Cv`{.Agda} に属する。
 <!--/-->
 
 ```agda
-  quClose-out : (k : Fin 10) → ⟨ δ ⊨ Cl.quClose k ⟩♯
-              → (c₁ ar' a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar' .fst) (a .fst) → ar' .fst ≡ sucV A
+  quClose-out : (k : Fin 10) → ⟨ δ ⊨̃ Cl.quClose k ⟩♯
+              → (c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
               → pr A (pr (# (toℕ k)) (a .fst)) ∈ᵗ Cv
-  quClose-out k h c₁ ar' a c₁∈ e₁ es =
+  quClose-out k h c₁ ar₊ a c₁∈ e₁ es =
     subst (λ u → u ∈ᵗ Cv) (cong (pr A) (cong (λ v → pr v (a .fst)) (tg k)))
 ```
 
@@ -1745,22 +1746,22 @@ The environments `δ8`{.Agda} and `δ10`{.Agda} add the second member `c₂`{.Ag
 
 ```agda
       (unKey-out (sh 8 C) i5 (sh 8 (N k)) i0 δ8
-        (useBoth i0 (c₁ ∷ δ) ar' a e₁ (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (h c₁ c₁∈)
+        (useBoth i0 (c₁ ∷ δ) ar₊ a e₁ (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (h c₁ c₁∈)
           (suc-in i5 i1 δ8 es)))
     where
     δ8 : Vec S (8 + m)
 ```
 
 <!--en-->
-The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda}, their container and the member `c₁`{.Agda} in the order in which the formula reads them.
+The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar₊`{.Agda}, their container and the member `c₁`{.Agda} in the order in which the formula reads them.
 <!--zh-->
-环境 `δ8`{.Agda} 按公式读取的顺序，打包了码 `a`{.Agda}、元数 `ar'`{.Agda}、二者的容器以及成员 `c₁`{.Agda}。
+环境 `δ8`{.Agda} 按公式读取的顺序，打包了码 `a`{.Agda}、元数 `ar₊`{.Agda}、二者的容器以及成员 `c₁`{.Agda}。
 <!--ja-->
-環境 `δ8`{.Agda} は、符号 `a`{.Agda}、アリティ `ar'`{.Agda}、その二つの容器、要素 `c₁`{.Agda} を、論理式が読む順にまとめる。
+環境 `δ8`{.Agda} は、符号 `a`{.Agda}、アリティ `ar₊`{.Agda}、その二つの容器、要素 `c₁`{.Agda} を、論理式が読む順にまとめる。
 <!--/-->
 
 ```agda
-    δ8 = a ∷ ar' ∷ container c₁ ar' a e₁ .fst ∷ c₁ ∷ δ
+    δ8 = a ∷ ar₊ ∷ container c₁ ar₊ a e₁ .fst ∷ c₁ ∷ δ
 ```
 
 <!--en-->
@@ -1768,15 +1769,15 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda
 <!--zh-->
 **引理** (`quClose-in`{.Agda}) 反过来，「后继元数处的主体键生成量词键」这一封闭性质，给出无界量词子句的满足关系。
 <!--ja-->
-**補題** (`quClose-in`{.Agda}) 逆に、後者のアリティの本体の鍵から量化子の鍵が得られるという閉包の性質は、非有界量化子の節の充足を与える。
+**補題** (`quClose-in`{.Agda}) 逆に、後者のアリティの本体の鍵から量化子の鍵が得られるという閉性の性質は、非有界量化子の節の充足を与える。
 <!--/-->
 
 ```agda
   quClose-in : (k : Fin 10)
-             → ((c₁ ar' a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar' .fst) (a .fst) → ar' .fst ≡ sucV A
+             → ((c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
                 → pr A (pr (# (toℕ k)) (a .fst)) ∈ᵗ Cv)
-             → ⟨ δ ⊨ Cl.quClose k ⟩♯
-  quClose-in k g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (c₁ ∷ δ) (λ ar' a s s∈ ar'∈ a∈ e₁ hs →
+             → ⟨ δ ⊨̃ Cl.quClose k ⟩♯
+  quClose-in k g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ unKey (sh 8 C) i5 (sh 8 (N k)) i0) (c₁ ∷ δ) (λ ar₊ a s s∈ ar₊∈ a∈ e₁ hs →
 ```
 
 <!--en-->
@@ -1784,13 +1785,13 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda
 <!--zh-->
 **证明** 我们用 `bothAll-in`{.Agda} 引入成员、它的拆分以及后继假设。然后应用该封闭性质，其中的后继假设由 `suc-out`{.Agda} 读回；标签改名与 `unKey-in`{.Agda} 给出满足关系。
 <!--ja-->
-**証明** `bothAll-in`{.Agda} で要素、その分解、後者の仮定を導入する。続いて閉包の性質を適用する。後者の仮定は `suc-out`{.Agda} で読み戻され、タグの改名と `unKey-in`{.Agda} が充足を与える。
+**証明** `bothAll-in`{.Agda} で要素、その分解、後者の仮定を導入する。続いて閉性の性質を適用する。後者の仮定は `suc-out`{.Agda} で読み戻され、タグの改名と `unKey-in`{.Agda} が充足を与える。
 <!--/-->
 
 ```agda
-    unKey-in (sh 8 C) i5 (sh 8 (N k)) i0 (a ∷ ar' ∷ s ∷ c₁ ∷ δ)
+    unKey-in (sh 8 C) i5 (sh 8 (N k)) i0 (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ)
       (subst (λ u → u ∈ᵗ Cv) (sym (cong (pr A) (cong (λ v → pr v (a .fst)) (tg k))))
-        (g c₁ ar' a c₁∈ e₁ (suc-out i5 i1 (a ∷ ar' ∷ s ∷ c₁ ∷ δ) hs))))
+        (g c₁ ar₊ a c₁∈ e₁ (suc-out i5 i1 (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ) hs))))
 ```
 
 <!--en-->
@@ -1802,11 +1803,11 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda
 <!--/-->
 
 ```agda
-  bqClose-out : (k Nx : Fin 10) (X : Fin (8 + m)) → ⟨ δ ⊨ Cl.bqClose k Nx X ⟩♯
-              → (c₁ ar' a : S) → c₁ .fst ∈ᵗ Cv → (e₁ : c₁ .fst ≡ pr (ar' .fst) (a .fst)) → ar' .fst ≡ sucV A
-              → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar' ∷ container c₁ ar' a e₁ .fst ∷ c₁ ∷ δ)) .fst
+  bqClose-out : (k Nx : Fin 10) (X : Fin (8 + m)) → ⟨ δ ⊨̃ Cl.bqClose k Nx X ⟩♯
+              → (c₁ ar₊ a : S) → c₁ .fst ∈ᵗ Cv → (e₁ : c₁ .fst ≡ pr (ar₊ .fst) (a .fst)) → ar₊ .fst ≡ sucV A
+              → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar₊ ∷ container c₁ ar₊ a e₁ .fst ∷ c₁ ∷ δ)) .fst
               → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (a .fst))) ∈ᵗ Cv
-  bqClose-out k Nx X h c₁ ar' a c₁∈ e₁ es x x∈ =
+  bqClose-out k Nx X h c₁ ar₊ a c₁∈ e₁ es x x∈ =
 ```
 
 <!--en-->
@@ -1821,7 +1822,7 @@ The environment `δ8`{.Agda} packages the code `a`{.Agda}, the arity `ar'`{.Agda
     subst (λ u → u ∈ᵗ Cv)
       (cong (pr A) (cong₂ pr (tg k) (cong (λ v → pr v (a .fst)) (cong (λ v → pr v (x .fst)) (tg Nx)))))
       (bndKey-out (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1 (x ∷ δ8)
-        (useBoth i0 (c₁ ∷ δ) ar' a e₁ (sucAtL i5 i1 ⇒̇ ∀̇∈ (var X) (bndKey (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1))
+        (useBoth i0 (c₁ ∷ δ) ar₊ a e₁ (sucAtL i5 i1 ⇒̇ ∀̇∈ (var X) (bndKey (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1))
           (h c₁ c₁∈) (suc-in i5 i1 δ8 es) x x∈))
 ```
 
@@ -1836,7 +1837,7 @@ The environment `δ8`{.Agda} is the one of the unbounded case, and the bound is 
 ```agda
     where
     δ8 : Vec S (8 + m)
-    δ8 = a ∷ ar' ∷ container c₁ ar' a e₁ .fst ∷ c₁ ∷ δ
+    δ8 = a ∷ ar₊ ∷ container c₁ ar₊ a e₁ .fst ∷ c₁ ∷ δ
 ```
 
 <!--en-->
@@ -1844,15 +1845,15 @@ The environment `δ8`{.Agda} is the one of the unbounded case, and the bound is 
 <!--zh-->
 **引理** (`bqClose-in`{.Agda}) 反过来，有界量词的封闭性质对扩张环境中任意的容器 `s`{.Agda} 成立，给出有界量词子句的满足关系。容器是任意的，因为界就在该环境中求值。
 <!--ja-->
-**補題** (`bqClose-in`{.Agda}) 逆に、有界量化子の閉包の性質が拡張された環境の任意の容器 `s`{.Agda} について成り立つなら、有界量化子の節の充足が得られる。上界がその環境で評価されるので、容器は任意である。
+**補題** (`bqClose-in`{.Agda}) 逆に、有界量化子の閉性の性質が拡張された環境の任意の容器 `s`{.Agda} について成り立つなら、有界量化子の節の充足が得られる。上界がその環境で評価されるので、容器は任意である。
 <!--/-->
 
 ```agda
   bqClose-in : (k Nx : Fin 10) (X : Fin (8 + m))
-             → ((c₁ ar' a s : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar' .fst) (a .fst) → ar' .fst ≡ sucV A
-                → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar' ∷ s ∷ c₁ ∷ δ)) .fst
+             → ((c₁ ar₊ a s : S) → c₁ .fst ∈ᵗ Cv → c₁ .fst ≡ pr (ar₊ .fst) (a .fst) → ar₊ .fst ≡ sucV A
+                → (x : S) → x .fst ∈ᵗ (lookup X (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ)) .fst
                 → pr A (pr (# (toℕ k)) (pr (pr (# (toℕ Nx)) (x .fst)) (a .fst))) ∈ᵗ Cv)
-             → ⟨ δ ⊨ Cl.bqClose k Nx X ⟩♯
+             → ⟨ δ ⊨̃ Cl.bqClose k Nx X ⟩♯
 ```
 
 <!--en-->
@@ -1860,15 +1861,15 @@ The environment `δ8`{.Agda} is the one of the unbounded case, and the bound is 
 <!--zh-->
 **证明** 我们用 `bothAll-in`{.Agda} 引入成员、它的拆分、后继假设和词项 `x`{.Agda}，然后在所得环境中应用该封闭性质。两处标签改名把它的结论变成 `bndKey-in`{.Agda} 所需的成员关系。
 <!--ja-->
-**証明** `bothAll-in`{.Agda} で要素、その分解、後者の仮定、項 `x`{.Agda} を導入し、得られた環境で閉包の性質を適用する。二つのタグの改名が、その結論を `bndKey-in`{.Agda} が必要とする所属に変える。
+**証明** `bothAll-in`{.Agda} で要素、その分解、後者の仮定、項 `x`{.Agda} を導入し、得られた環境で閉性の性質を適用する。二つのタグの改名が、その結論を `bndKey-in`{.Agda} が必要とする所属に変える。
 <!--/-->
 
 ```agda
-  bqClose-in k Nx X g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ ∀̇∈ (var X) (bndKey (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1)) (c₁ ∷ δ) (λ ar' a s s∈ ar'∈ a∈ e₁ hs x x∈ →
-    bndKey-in (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1 (x ∷ a ∷ ar' ∷ s ∷ c₁ ∷ δ)
+  bqClose-in k Nx X g c₁ c₁∈ = bothAll-in i0 (sucAtL i5 i1 ⇒̇ ∀̇∈ (var X) (bndKey (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1)) (c₁ ∷ δ) (λ ar₊ a s s∈ ar₊∈ a∈ e₁ hs x x∈ →
+    bndKey-in (sh 9 C) i6 (sh 9 (N k)) (sh 9 (N Nx)) i0 i1 (x ∷ a ∷ ar₊ ∷ s ∷ c₁ ∷ δ)
       (subst (λ u → u ∈ᵗ Cv)
         (sym (cong (pr A) (cong₂ pr (tg k) (cong (λ v → pr v (a .fst)) (cong (λ v → pr v (x .fst)) (tg Nx))))))
-        (g c₁ ar' a s c₁∈ e₁ (suc-out i5 i1 (a ∷ ar' ∷ s ∷ c₁ ∷ δ) hs) x x∈)))
+        (g c₁ ar₊ a s c₁∈ e₁ (suc-out i5 i1 (a ∷ ar₊ ∷ s ∷ c₁ ∷ δ) hs) x x∈)))
 ```
 </div>
 </details>
@@ -2085,7 +2086,7 @@ The key itself is the sheaf existential that is eliminated.
 <!--en-->
 ### Recovering term witnesses
 
-The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term tags by the atoms `tagAtL`{.Agda} instead of by positions that hold them. Soundness must supply this form, so the term condition `IsTmV`{.Agda} has to be converted into it.
+The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term tags by the atoms [tagAtL](L.Coding.Expressions.html#tagAtL){.Agda} instead of by positions that hold them. Soundness must supply this form, so the term condition `IsTmV`{.Agda} has to be converted into it.
 
 **Lemma** (`tmWit`{.Agda}) For positions `ti`{.Agda}, `Ni`{.Agda} and `Ai`{.Agda} of an environment, the statement `IsTmV`{.Agda} about the values at the code, the arity and the constants gives the satisfaction of `isTmAt ti Ni Ai`{.Agda}.
 
@@ -2093,7 +2094,7 @@ The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term
 <!--zh-->
 ### 恢复词项见证
 
-形状一章用 `isTmAt`{.Agda} 书写词项码，它用原子 `tagAtL`{.Agda} 给两个词项标签命名，而不是用保存标签的位置。可靠性必须提供这种形式，所以要把词项条件 `IsTmV`{.Agda} 转换成它。
+形状一章用 `isTmAt`{.Agda} 书写词项码，它用原子 [tagAtL](L.Coding.Expressions.html#tagAtL){.Agda} 给两个词项标签命名，而不是用保存标签的位置。可靠性必须提供这种形式，所以要把词项条件 `IsTmV`{.Agda} 转换成它。
 
 **引理** (`tmWit`{.Agda}) 对环境的位置 `ti`{.Agda}、`Ni`{.Agda} 与 `Ai`{.Agda}，关于码、元数与常元处的值的断言 `IsTmV`{.Agda}，给出 `isTmAt ti Ni Ai`{.Agda} 的满足关系。
 
@@ -2101,7 +2102,7 @@ The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term
 <!--ja-->
 ### 項の証人を取り戻す
 
-形の章は項の符号を `isTmAt`{.Agda} で書く。これは二つの項のタグを、それを保持する位置ではなく原子 `tagAtL`{.Agda} で名指す。健全性はこの形を与えなければならないので、項の条件 `IsTmV`{.Agda} をそれに変換する必要がある。
+形の章は項の符号を `isTmAt`{.Agda} で書く。これは二つの項のタグを、それを保持する位置ではなく原子 [tagAtL](L.Coding.Expressions.html#tagAtL){.Agda} で名指す。健全性はこの形を与えなければならないので、項の条件 `IsTmV`{.Agda} をそれに変換する必要がある。
 
 **補題** (`tmWit`{.Agda}) 環境の位置 `ti`{.Agda}、`Ni`{.Agda}、`Ai`{.Agda} について、符号、アリティ、定数にある値についての主張 `IsTmV`{.Agda} は、`isTmAt ti Ni Ai`{.Agda} の充足を与える。
 
@@ -2111,8 +2112,8 @@ The shape chapter writes term codes by `isTmAt`{.Agda}, which names the two term
 ```agda
 tmWit : ∀ {j} (ti Ni Ai : Fin j) (env : Vec S j)
       → IsTmV ((lookup Ai env) .fst) ((lookup ti env) .fst) ((lookup Ni env) .fst)
-      → ⟨ env ⊨ isTmAt ti Ni Ai ⟩♯
-tmWit ti Ni Ai env = recΩ (env ⊨ isTmAt ti Ni Ai)
+      → ⟨ env ⊨̃ isTmAt ti Ni Ai ⟩♯
+tmWit ti Ni Ai env = recΩ (env ⊨̃ isTmAt ti Ni Ai)
   (λ { (inl (x , (e , x∈))) →
 ```
 
@@ -2171,7 +2172,7 @@ We write `Cv`{.Agda}, `CS`{.Agda} and `Wv`{.Agda} for the candidate set, its ele
 module CodesSound {m : ℕ} (C w E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
   (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
   (arity : (n F : S) → pr (n .fst) (F .fst) ∈ᵗ (lookup E γ) .fst → ∥ Σ[ k ∶ ℕ ] (n .fst ≡ # k) ∥♯[ ℓ ])
-  (hs : ⟨ γ ⊨ shapeAt C w E N ⟩♯) where
+  (hs : ⟨ γ ⊨̃ shapeAt C w E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -2201,7 +2202,7 @@ For an element `c`{.Agda} of `S`{.Agda}, the environment `δ'`{.Agda} puts the c
 <!--zh-->
 对 `S`{.Agda} 的元素 `c`{.Agda}，环境 `δ'`{.Agda} 把候选集合和 `c`{.Agda} 放在 `γ`{.Agda} 之前。解码定理所需要的、关于候选集合的封闭性质与形状性质，就在这个环境中陈述。
 <!--ja-->
-`S`{.Agda} の要素 `c`{.Agda} に対して、環境 `δ'`{.Agda} は候補の集合と `c`{.Agda} を `γ`{.Agda} の前に置く。復号定理が必要とする、候補の集合の閉包の性質と形の性質は、この環境で述べられる。
+`S`{.Agda} の要素 `c`{.Agda} に対して、環境 `δ'`{.Agda} は候補の集合と `c`{.Agda} を `γ`{.Agda} の前に置く。復号定理が必要とする、候補の集合の閉性の性質と形の性質は、この環境で述べられる。
 <!--/-->
 
 ```agda
@@ -2213,22 +2214,22 @@ For an element `c`{.Agda} of `S`{.Agda}, the environment `δ'`{.Agda} puts the c
 <!--en-->
 **Lemma** (`at`{.Agda}) If a member `c`{.Agda} of the candidate set is the key of an arity `ar`{.Agda}, a tag number `n`{.Agda} and a payload `r`{.Agda}, then the condition `PayN n ar r`{.Agda} holds.
 
-**Proof** The goal is a truth value `PayΩ`{.Agda}, so `recΩ`{.Agda} eliminates the sheaf existential in `Shaped c`{.Agda}, which `shape-out`{.Agda} provides from the hypothesis. It supplies an arity `ar'`{.Agda}, a payload `p`{.Agda}, and the equation of `c`{.Agda} with the pair of `ar'`{.Agda} and `p`{.Agda}. Comparing the two decompositions of `c`{.Agda} by pair injectivity gives equations for the arity and the payload.
+**Proof** The goal is a truth value `PayΩ`{.Agda}, so `recΩ`{.Agda} eliminates the sheaf existential in `Shaped c`{.Agda}, which `shape-out`{.Agda} provides from the hypothesis. It supplies an arity `arₛ`{.Agda}, a payload `p`{.Agda}, and the equation of `c`{.Agda} with the pair of `arₛ`{.Agda} and `p`{.Agda}. Comparing the two decompositions of `c`{.Agda} by pair injectivity gives equations for the arity and the payload.
 <!--zh-->
 **引理** (`at`{.Agda}) 若候选集合的成员 `c`{.Agda} 是元数 `ar`{.Agda}、标签编号 `n`{.Agda}、载荷 `r`{.Agda} 的键，则条件 `PayN n ar r`{.Agda} 成立。
 
-**证明** 目标是真值 `PayΩ`{.Agda}，所以用 `recΩ`{.Agda} 消去 `Shaped c`{.Agda} 中的层化存在量化，而它由 `shape-out`{.Agda} 从假设得出。它提供元数 `ar'`{.Agda}、载荷 `p`{.Agda}，以及 `c`{.Agda} 等于 `ar'`{.Agda} 与 `p`{.Agda} 之有序对的等式。用有序对的单射性比较 `c`{.Agda} 的两种分解，得到元数与载荷的等式。
+**证明** 目标是真值 `PayΩ`{.Agda}，所以用 `recΩ`{.Agda} 消去 `Shaped c`{.Agda} 中的层化存在量化，而它由 `shape-out`{.Agda} 从假设得出。它提供元数 `arₛ`{.Agda}、载荷 `p`{.Agda}，以及 `c`{.Agda} 等于 `arₛ`{.Agda} 与 `p`{.Agda} 之有序对的等式。用有序对的单射性比较 `c`{.Agda} 的两种分解，得到元数与载荷的等式。
 <!--ja-->
 **補題** (`at`{.Agda}) 候補の集合の要素 `c`{.Agda} がアリティ `ar`{.Agda}、タグの番号 `n`{.Agda}、ペイロード `r`{.Agda} の鍵であるなら、条件 `PayN n ar r`{.Agda} が成り立つ。
 
-**証明** 目標は真理値 `PayΩ`{.Agda} なので、`recΩ`{.Agda} が `Shaped c`{.Agda} の層化存在量化を除去する。これは仮定から `shape-out`{.Agda} が与える。そこからアリティ `ar'`{.Agda}、ペイロード `p`{.Agda}、`c`{.Agda} が `ar'`{.Agda} と `p`{.Agda} の順序対に等しいという等式が得られる。順序対の単射性で `c`{.Agda} の二つの分解を比べると、アリティとペイロードの等式が得られる。
+**証明** 目標は真理値 `PayΩ`{.Agda} なので、`recΩ`{.Agda} が `Shaped c`{.Agda} の層化存在量化を除去する。これは仮定から `shape-out`{.Agda} が与える。そこからアリティ `arₛ`{.Agda}、ペイロード `p`{.Agda}、`c`{.Agda} が `arₛ`{.Agda} と `p`{.Agda} の順序対に等しいという等式が得られる。順序対の単射性で `c`{.Agda} の二つの分解を比べると、アリティとペイロードの等式が得られる。
 <!--/-->
 
 ```agda
     at : (c : S) → c .fst ∈ᵗ Cv → (n : ℕ) (ar r : V♯) → c .fst ≡ pr ar (pr (# n) r)
        → PayN n ar r
     at c c∈ n ar r e = recΩ (PayΩ Wv Cv n ar r)
-      (λ { (ar' , F , p , (q∈ , (ec , key))) →
+      (λ { (arₛ , F , p , (q∈ , (ec , key))) →
         let q = pr-inj (sym ec ∙ e)
 ```
 
@@ -2241,7 +2242,7 @@ The payload equation lets `keyAt`{.Agda} move the condition to the numbered deco
 <!--/-->
 
 ```agda
-        in subst (λ a → PayN n a r) (q .fst) (keyAt Wv Cv ar' p key n r (q .snd)) })
+        in subst (λ a → PayN n a r) (q .fst) (keyAt Wv Cv arₛ p key n r (q .snd)) })
       (SR.shape-out hs c c∈)
 ```
 
@@ -2326,13 +2327,13 @@ The body component of the payload is identified with `b`{.Agda} by pair injectiv
 
 **证明** 三个二元联结词，标签为二、三、四，用 `binSameClosed-in`{.Agda} 配合 `binAt`{.Agda}。
 <!--ja-->
-**補題** (`hcl`{.Agda}) `S`{.Agda} の各要素 `c`{.Agda} について、候補の集合は、それを位置零に置く環境 `δ'`{.Agda} で部分符号について閉じている。これは七つの節からなる閉包の論理式 `closedAt`{.Agda} であり、閉包のデータから節を作る補題から組み立てられ、`closedAt-in`{.Agda} に渡される。
+**補題** (`hcl`{.Agda}) `S`{.Agda} の各要素 `c`{.Agda} について、候補の集合は、それを位置零に置く環境 `δ'`{.Agda} で部分符号について閉じている。これは七つの節からなる閉性の論理式 `closedAt`{.Agda} であり、閉性のデータから節を作る補題から組み立てられ、`closedAt-in`{.Agda} に渡される。
 
 **証明** タグ二、三、四の三つの二項結合子は、`binAt`{.Agda} とともに `binSameClosed-in`{.Agda} を用いる。
 <!--/-->
 
 ```agda
-    hcl : (c : S) → ⟨ δ' c ⊨ closedAt zero ⟩♯
+    hcl : (c : S) → ⟨ δ' c ⊨̃ closedAt zero ⟩♯
     hcl c = closedAt-in zero (δ' c)
       ( binSameClosed-in zero 2 (δ' c) (binAt 2 refl)
       , ( binSameClosed-in zero 3 (δ' c) (binAt 3 refl)
@@ -2436,7 +2437,7 @@ The environment `env4`{.Agda} puts two coordinates and an arity on top of the me
       pairWit : (k : ℕ) (rel : Formula S (4 + (2 + m))) (c' arS rS : S)
               → c' .fst ≡ pr (arS .fst) (pr (# k) (rS .fst))
               → (t u : V♯) → rS .fst ≡ pr t u
-              → ((tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨ rel ⟩♯)
+              → ((tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨̃ rel ⟩♯)
               → BinWit k rel (δ' c) c'
 ```
 
@@ -2465,7 +2466,7 @@ The coordinates of the payload are presented as elements of `S`{.Agda} by `fstS`
 
 ```agda
       both : (c' arS : S) (t u : V♯) → IsTmV Wv t (arS .fst) → IsTmV Wv u (arS .fst)
-           → (tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨ bothTm (sh 2 w) ⟩♯
+           → (tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨̃ bothTm (sh 2 w) ⟩♯
       both c' arS t u ht hu tS uS qt qu =
           tmWit (suc zero) (suc (suc zero)) (sh 4 (sh 2 w)) (env4 c' arS uS tS)
             (subst (λ x → IsTmV Wv x (arS .fst)) (sym qt) ht)
@@ -2494,7 +2495,7 @@ The second coordinate is treated in the same way, and the two witnesses make the
 
 ```agda
       first : (c' arS : S) (t u : V♯) → IsTmV Wv t (arS .fst)
-            → (tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨ fstTm (sh 2 w) ⟩♯
+            → (tS uS : S) → tS .fst ≡ t → uS .fst ≡ u → ⟨ env4 c' arS uS tS ⊨̃ fstTm (sh 2 w) ⟩♯
       first c' arS t u ht tS uS qt qu =
         tmWit (suc zero) (suc (suc zero)) (sh 4 (sh 2 w)) (env4 c' arS uS tS)
           (subst (λ x → IsTmV Wv x (arS .fst)) (sym qt) ht)
@@ -2618,7 +2619,7 @@ The bounded existential quantifier has the same payload shape and takes the last
 <!--/-->
 
 ```agda
-    hsh : (c : S) → ⟨ δ' c ⊨ shapedAt zero (sh 2 w) ⟩♯
+    hsh : (c : S) → ⟨ δ' c ⊨̃ shapedAt zero (sh 2 w) ⟩♯
     hsh c = shaped-in zero (sh 2 w) (δ' c) (wit c)
 ```
 
@@ -2631,7 +2632,7 @@ The bounded existential quantifier has the same payload shape and takes the last
 <!--/-->
 
 ```agda
-  closed : ⟨ γ ⊨ closedAt C ⟩♯
+  closed : ⟨ γ ⊨̃ closedAt C ⟩♯
   closed = closedAt-in C γ
     ( binSameClosed-in C 2 γ (binAt 2 refl)
     , ( binSameClosed-in C 3 γ (binAt 3 refl)
@@ -2667,11 +2668,11 @@ The unbounded quantifiers use `unSuccClosed-in`{.Agda} with `at`{.Agda}, and the
 ```
 
 <!--en-->
-**Proof** The shape data of `c`{.Agda} is a sheaf existential given by `shape-out`{.Agda}, and `bind♯`{.Agda} opens it, since the goal is again a sheaf existential. It gives the tower entry `(ar, F)`{.Agda}, the payload `p`{.Agda} and the equation `ec`{.Agda} of `c`{.Agda} with their pair.
+**Proof** The shape data of `c`{.Agda} is a sheaf existential given by `shape-out`{.Agda}, and `bind♯`{.Agda} opens it, since the goal is again a sheaf existential. It gives the tower entry `(ar , F)`{.Agda}, the payload `p`{.Agda} and the equation `ec`{.Agda} of `c`{.Agda} with their pair.
 <!--zh-->
-**证明** `c`{.Agda} 的形状数据是由 `shape-out`{.Agda} 给出的层化存在量化，目标仍是层化存在量化，所以用 `bind♯`{.Agda} 打开它。它给出塔的条目 `(ar, F)`{.Agda}、载荷 `p`{.Agda} 以及 `c`{.Agda} 等于二者有序对的等式 `ec`{.Agda}。
+**证明** `c`{.Agda} 的形状数据是由 `shape-out`{.Agda} 给出的层化存在量化，目标仍是层化存在量化，所以用 `bind♯`{.Agda} 打开它。它给出塔的条目 `(ar , F)`{.Agda}、载荷 `p`{.Agda} 以及 `c`{.Agda} 等于二者有序对的等式 `ec`{.Agda}。
 <!--ja-->
-**証明** `c`{.Agda} の形のデータは `shape-out`{.Agda} が与える層化存在量化で、目標もまた層化存在量化なので、`bind♯`{.Agda} でそれを開く。塔の項目 `(ar, F)`{.Agda}、ペイロード `p`{.Agda}、`c`{.Agda} が二つの順序対に等しいという等式 `ec`{.Agda} が得られる。
+**証明** `c`{.Agda} の形のデータは `shape-out`{.Agda} が与える層化存在量化で、目標もまた層化存在量化なので、`bind♯`{.Agda} でそれを開く。塔の項目 `(ar , F)`{.Agda}、ペイロード `p`{.Agda}、`c`{.Agda} が二つの順序対に等しいという等式 `ec`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -2698,7 +2699,7 @@ The decoding theorem `witnessAt-out`{.Agda} is applied at the numeral `k`{.Agda}
 <!--zh-->
 解码定理 `witnessAt-out`{.Agda} 在数码 `k`{.Agda} 处应用。它的见证是候选集合本身，连同 `c`{.Agda} 的成员关系、封闭性 `hcl c`{.Agda} 和良构性 `hsh c`{.Agda}，由 `∣_∣♯`{.Agda} 注入。载荷来自 `c`{.Agda} 的第二分量，元数的等式用 `qk`{.Agda} 改写。它的结果是公式 `ψ`{.Agda} 以及 `c`{.Agda} 等于 `ψ`{.Agda} 之键的等式，这就是结论。
 <!--ja-->
-復号定理 `witnessAt-out`{.Agda} を数項 `k`{.Agda} で適用する。その証人は候補の集合そのものであり、`c`{.Agda} の所属、閉包の性質 `hcl c`{.Agda}、整っていること `hsh c`{.Agda} とともに `∣_∣♯`{.Agda} で注入される。ペイロードは `c`{.Agda} の第二成分から取り、アリティの等式は `qk`{.Agda} で書き換える。その答えは論理式 `ψ`{.Agda} と、`c`{.Agda} が `ψ`{.Agda} の鍵に等しいという等式であり、これが結論である。
+復号定理 `witnessAt-out`{.Agda} を数項 `k`{.Agda} で適用する。その証人は候補の集合そのものであり、`c`{.Agda} の所属、閉性の性質 `hcl c`{.Agda}、整っていること `hsh c`{.Agda} とともに `∣_∣♯`{.Agda} で注入される。ペイロードは `c`{.Agda} の第二成分から取り、アリティの等式は `qk`{.Agda} で書き換える。その答えは論理式 `ψ`{.Agda} と、`c`{.Agda} が `ψ`{.Agda} の鍵に等しいという等式であり、これが結論である。
 <!--/-->
 
 ```agda
@@ -2724,9 +2725,9 @@ Completeness goes in the generating direction. A set that satisfies the closure 
 <!--ja-->
 ## 完全性：すべての論理式を符号化する
 
-完全性は生成する向きに進む。閉包の部分を満たす集合は、アルファベット上のすべての論理式の鍵を含み、証明は論理式についての構造的帰納法である。各場合は、論理式のアリティで十八個の閉包の節のうち一つを具体化し、直接の部分の鍵の所属は帰納法の仮定が与える。
+完全性は生成する向きに進む。閉性の部分を満たす集合は、アルファベット上のすべての論理式の鍵を含み、証明は論理式についての構造的帰納法である。各場合は、論理式のアリティで十八個の閉性の節のうち一つを具体化し、直接の部分の鍵の所属は帰納法の仮定が与える。
 
-**構成** (`CodesComplete`{.Agda}) 次のモジュールは、候補の集合 `C`{.Agda}、定数 `w`{.Agda}、塔 `E`{.Agda} の位置、環境 `γ`{.Agda}、アルファベット `W`{.Agda} を固定する。仮定は、位置 `w`{.Agda} が `W`{.Agda} を保持すること、タグが定位置にあること、塔がすべての数 `n`{.Agda} の正準な項目、すなわち `n`{.Agda} の数項とその長さの環境集合の順序対を含むこと、`C`{.Agda} が閉包の部分 `closeAt`{.Agda} を満たすことである。結論は、アルファベット上のすべての論理式の鍵が `C`{.Agda} に属することである。
+**構成** (`CodesComplete`{.Agda}) 次のモジュールは、候補の集合 `C`{.Agda}、定数 `w`{.Agda}、塔 `E`{.Agda} の位置、環境 `γ`{.Agda}、アルファベット `W`{.Agda} を固定する。仮定は、位置 `w`{.Agda} が `W`{.Agda} を保持すること、タグが定位置にあること、塔がすべての数 `n`{.Agda} の正準な項目、すなわち `n`{.Agda} の数項とその長さの環境集合の順序対を含むこと、`C`{.Agda} が閉性の部分 `closeAt`{.Agda} を満たすことである。結論は、アルファベット上のすべての論理式の鍵が `C`{.Agda} に属することである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -2735,7 +2736,7 @@ Completeness goes in the generating direction. A set that satisfies the closure 
 module CodesComplete {m : ℕ} (C w E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
   (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N)
   (arity∈ : (n : ℕ) → pr (# n) ((envSet W n) .fst) ∈ᵗ (lookup E γ) .fst)
-  (hc : ⟨ γ ⊨ closeAt C w E N ⟩♯) where
+  (hc : ⟨ γ ⊨̃ closeAt C w E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -2809,7 +2810,7 @@ We write `Cv`{.Agda} for the candidate set. Completeness places every genuine fo
 <!--zh-->
 **构造** (`δ4`{.Agda}) 封闭子句在 `γ`{.Agda} 之上加四项的语境中读出。对数 `n`{.Agda}，这个语境保存环境集、`n`{.Agda} 的数码、塔条目中容纳二者的容器，以及塔条目本身。
 <!--ja-->
-**構成** (`δ4`{.Agda}) 閉包の節は、`γ`{.Agda} の上に四つの項目を加えた文脈で読まれる。数 `n`{.Agda} に対して、この文脈は環境集合、`n`{.Agda} の数項、塔の項目の中で両者を保持する容器、塔の項目そのものを保持する。
+**構成** (`δ4`{.Agda}) 閉性の節は、`γ`{.Agda} の上に四つの項目を加えた文脈で読まれる。数 `n`{.Agda} に対して、この文脈は環境集合、`n`{.Agda} の数項、塔の項目の中で両者を保持する容器、塔の項目そのものを保持する。
 <!--/-->
 
 ```agda
@@ -2822,11 +2823,11 @@ We write `Cv`{.Agda} for the candidate set. Completeness places every genuine fo
 <!--zh-->
 **引理** (`frame`{.Agda}) 十八条封闭子句在语境 `δ4 n`{.Agda} 中成立。假设 `hc`{.Agda} 作用于典范条目，就给出有界子句形式的它们，`useBoth`{.Agda} 把条目拆成它的两个坐标。
 <!--ja-->
-**補題** (`frame`{.Agda}) 十八個の閉包の節は文脈 `δ4 n`{.Agda} で成り立つ。仮定 `hc`{.Agda} を正準な項目に適用すると、それらが有界な節の形で得られ、`useBoth`{.Agda} が項目を二つの座標に分ける。
+**補題** (`frame`{.Agda}) 十八個の閉性の節は文脈 `δ4 n`{.Agda} で成り立つ。仮定 `hc`{.Agda} を正準な項目に適用すると、それらが有界な節の形で得られ、`useBoth`{.Agda} が項目を二つの座標に分ける。
 <!--/-->
 
 ```agda
-    frame : (n : ℕ) → ⟨ δ4 n ⊨ Close.all C w N ⟩♯
+    frame : (n : ℕ) → ⟨ δ4 n ⊨̃ Close.all C w N ⟩♯
     frame n = useBoth i0 (qS n ∷ γ) (nn n) (envSet W n) refl (Close.all C w N) (hc (qS n) (arity∈ n))
 ```
 
@@ -2866,7 +2867,7 @@ The reader `CloseRead`{.Agda} is reopened at each number, so that every arity ha
 <!--ja-->
 **定理** (`key-in`{.Agda}) アルファベット上のすべての論理式の、任意のアリティ `n`{.Agda} での鍵は、候補の集合に属する。
 
-**証明** 論理式についての構造的帰納法による。まず四つの原子の所属論理式を扱う。どの場合も、アリティ `n`{.Agda} でのタグ零の原子の閉包の節を用い、二つの項のタグが各辺が定数か変数かを述べる。これを `atomClose-out`{.Agda} で読む。定数は `ι∈w`{.Agda} を通してアルファベットから、変数は `var∈`{.Agda} を通して `n`{.Agda} の数項から来る。各組合せの節は `frame n`{.Agda} の異なる射影である。
+**証明** 論理式についての構造的帰納法による。まず四つの原子の所属論理式を扱う。どの場合も、アリティ `n`{.Agda} でのタグ零の原子の閉性の節を用い、二つの項のタグが各辺が定数か変数かを述べる。これを `atomClose-out`{.Agda} で読む。定数は `ι∈w`{.Agda} を通してアルファベットから、変数は `var∈`{.Agda} を通して `n`{.Agda} の数項から来る。各組合せの節は `frame n`{.Agda} の異なる射影である。
 <!--/-->
 
 ```agda
@@ -2882,7 +2883,7 @@ The four equality atoms follow the same argument with the tag one. For a conjunc
 <!--zh-->
 四种原子等式公式沿用同一论证，只是标签换成一。对合取，归纳假设把两个子公式的键放入 `Cv`{.Agda}，标签二的二元封闭子句再把合取的键也放入其中。两个键由 `keyS`{.Agda} 呈现为 `S`{.Agda} 的元素，它们的码由 `codeS`{.Agda} 呈现。
 <!--ja-->
-四つの原子の等号論理式も、タグ一で同じ議論になる。連言では、帰納法の仮定が二つの部分論理式の鍵を `Cv`{.Agda} に入れ、タグ二の二項の閉包の節が連言の鍵もそこに入れる。二つの鍵は `keyS`{.Agda} により、それらの符号は `codeS`{.Agda} により `S`{.Agda} の要素として提示される。
+四つの原子の等号論理式も、タグ一で同じ議論になる。連言では、帰納法の仮定が二つの部分論理式の鍵を `Cv`{.Agda} に入れ、タグ二の二項の閉性の節が連言の鍵もそこに入れる。二つの鍵は `keyS`{.Agda} により、それらの符号は `codeS`{.Agda} により `S`{.Agda} の要素として提示される。
 <!--/-->
 
 ```agda
@@ -2898,7 +2899,7 @@ Disjunction and implication use the same binary step at the tags three and four.
 <!--zh-->
 析取与蕴涵在标签三与四处使用同一个二元步骤。「假」没有子公式，经由标签五、载荷为零的封闭子句进入。对任一无界量词，归纳假设涉及元数 `suc n`{.Agda} 处的主体，由数码 `nn (suc n)`{.Agda} 呈现，标签六或七的封闭子句把这个键变成元数 `n`{.Agda} 处的键。
 <!--ja-->
-選言と含意は、タグ三と四で同じ二項の段階を用いる。偽は部分論理式をもたず、タグ五のペイロード零の閉包の節を通って入る。どちらの非有界量化子でも、帰納法の仮定は本体のアリティ `suc n`{.Agda} での鍵についてのもので、数項 `nn (suc n)`{.Agda} で提示される。タグ六または七の閉包の節が、その鍵をアリティ `n`{.Agda} の鍵にする。
+選言と含意は、タグ三と四で同じ二項の段階を用いる。偽は部分論理式をもたず、タグ五のペイロード零の閉性の節を通って入る。どちらの非有界量化子でも、帰納法の仮定は本体のアリティ `suc n`{.Agda} での鍵についてのもので、数項 `nn (suc n)`{.Agda} で提示される。タグ六または七の閉性の節が、その鍵をアリティ `n`{.Agda} の鍵にする。
 <!--/-->
 
 ```agda
@@ -2914,7 +2915,7 @@ The bounded universal quantifier has two closure arguments: the key of the body 
 <!--zh-->
 有界全称量词有两个封闭论据：后继元数处主体的键，以及元数 `n`{.Agda} 处合法的界项。当界是常元时，该项经 `ι∈w`{.Agda} 来自字母表，界就是常元槽。当界是变元时，该项是其下标的数码，经 `var∈`{.Agda}，界就是元数。所用的子句是标签八处的 `bqClose-out`{.Agda}。
 <!--ja-->
-有界全称量化子には二つの閉包の論拠がある。後者のアリティでの本体の鍵と、アリティ `n`{.Agda} での正当な限定する項である。限定が定数であるときは、項は `ι∈w`{.Agda} を通してアルファベットから来て、上界は定数のスロットである。変数であるときは、項はその添字の数項で `var∈`{.Agda} を通して得られ、上界はアリティである。節はタグ八での `bqClose-out`{.Agda} である。
+有界全称量化子には二つの閉性の論拠がある。後者のアリティでの本体の鍵と、アリティ `n`{.Agda} での正当な限定する項である。限定が定数であるときは、項は `ι∈w`{.Agda} を通してアルファベットから来て、上界は定数のスロットである。変数であるときは、項はその添字の数項で `var∈`{.Agda} を通して得られ、上界はアリティである。節はタグ八での `bqClose-out`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -2956,7 +2957,7 @@ It remains to show that the canonical domain really satisfies the description. T
 <!--ja-->
 ## 正準な閉じた符号の定義域
 
-正準な定義域が実際にこの記述を満たすことを示す必要がある。集合 `AllCodes W`{.Agda} が候補の集合の役を、`W`{.Agda} 上の環境の塔がアリティの塔の役を果たし、`codesAt`{.Agda} の二つの部分が順に検証される。形の部分は `AllCodes W`{.Agda} のすべての要素がある論理式の鍵であるという事実から、閉包の部分は構成子による鍵の構成から来る。
+正準な定義域が実際にこの記述を満たすことを示す必要がある。集合 `AllCodes W`{.Agda} が候補の集合の役を、`W`{.Agda} 上の環境の塔がアリティの塔の役を果たし、`codesAt`{.Agda} の二つの部分が順に検証される。形の部分は `AllCodes W`{.Agda} のすべての要素がある論理式の鍵であるという事実から、閉性の部分は構成子による鍵の構成から来る。
 
 **構成** (`CodesHolds`{.Agda}) 次のモジュールは、`C`{.Agda}、`w`{.Agda}、`E`{.Agda} の位置、環境 `γ`{.Agda}、アルファベット `W`{.Agda} を固定する。仮定は、位置 `w`{.Agda} が `W`{.Agda} を、位置 `C`{.Agda} が `AllCodes W`{.Agda} を、位置 `E`{.Agda} が `W`{.Agda} 上の塔を保持すること、タグが定位置にあることである。結論は `codesAt`{.Agda} が充足されることで、すなわち記述は、それが記述しようとする集合によって満たされる。
 <!--/-->
@@ -3110,7 +3111,7 @@ The bounded quantifiers pair the legal code of the bounding term with the key of
 <!--/-->
 
 ```agda
-    shape : ⟨ γ ⊨ shapeAt C w E N ⟩♯
+    shape : ⟨ γ ⊨̃ shapeAt C w E N ⟩♯
     shape = ShapeRead.shape-in C w E N γ tg (λ c c∈ → map♯
       (λ { (n , ψ , e) → # n , (envSet W n) .fst , cd ψ , (entry∈ n , (e , keyOf ψ)) })
       (AllCodes-out W c (subst (λ u → c .fst ∈ᵗ u) qC c∈)))
@@ -3143,7 +3144,7 @@ The pair injectivity gives an equation of the arities, which `#-inj′`{.Agda} t
 <!--zh-->
 有序对的单射性给出元数的等式和载荷的等式，前者由 `#-inj′`{.Agda} 变成数的等式。公式 `ψ₁`{.Agda} 沿第一个等式传输到元数 `n`{.Agda}，`cd-subst`{.Agda} 说它的码不变。第二个等式再把载荷等同于这个码。
 <!--ja-->
-順序対の単射性が、アリティの等式とペイロードの等式を与える。前者は `#-inj′`{.Agda} で数の等式になる。論理式 `ψ₁`{.Agda} を前者に沿ってアリティ `n`{.Agda} へ輸送し、`cd-subst`{.Agda} がその符号が変わらないことを述べる。後者がペイロードをその符号と同一視する。
+順序対の単射性が、アリティの等式とペイロードの等式を与える。アリティの等式は `#-inj′`{.Agda} で数の等式になる。論理式 `ψ₁`{.Agda} をアリティの等式に沿ってアリティ `n`{.Agda} へ輸送し、`cd-subst`{.Agda} がその符号が変わらないことを述べる。ペイロードの等式がペイロードをその符号と同一視する。
 <!--/-->
 
 ```agda
@@ -3201,7 +3202,7 @@ The closure clauses are proved at one entry of the tower. The nested module belo
 <!--zh-->
 封闭子句在塔的一个条目处证明。下面的嵌套模块固定塔的一个条目 `q`{.Agda}、它的两个坐标 `ar`{.Agda} 与 `F`{.Agda}、容纳它们的容器 `s`{.Agda}，以及一个数 `n`{.Agda} 与等式 `qa`{.Agda}，后者把元数等同于 `n`{.Agda} 的数码。语境 `δ4`{.Agda} 恰好在 `γ`{.Agda} 之上保存这四项，`A`{.Agda} 是元数。
 <!--ja-->
-閉包の節は、塔の一つの項目で証明する。次の入れ子のモジュールは、塔の項目 `q`{.Agda}、その二つの座標 `ar`{.Agda} と `F`{.Agda}、それらを保持する容器 `s`{.Agda}、数 `n`{.Agda} と、アリティを `n`{.Agda} の数項と同一視する等式 `qa`{.Agda} を固定する。文脈 `δ4`{.Agda} は、`γ`{.Agda} の上にちょうどこの四つの項目を保持し、`A`{.Agda} がアリティである。
+閉性の節は、塔の一つの項目で証明する。次の入れ子のモジュールは、塔の項目 `q`{.Agda}、その二つの座標 `ar`{.Agda} と `F`{.Agda}、それらを保持する容器 `s`{.Agda}、数 `n`{.Agda} と、アリティを `n`{.Agda} の数項と同一視する等式 `qa`{.Agda} を固定する。文脈 `δ4`{.Agda} は、`γ`{.Agda} の上にちょうどこの四つの項目を保持し、`A`{.Agda} がアリティである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -3224,7 +3225,7 @@ Within this fixed context, `CR`{.Agda} turns the satisfaction of each closure cl
 <!--zh-->
 在这个固定的语境中，`CR`{.Agda} 把每条封闭子句的满足关系变成对应的封闭性质，`Cl`{.Agda} 则提供子句本身。
 <!--ja-->
-この固定された文脈で、`CR`{.Agda} は各閉包の節の充足を対応する閉包の性質に変え、`Cl`{.Agda} は節そのものを与える。
+この固定された文脈で、`CR`{.Agda} は各閉性の節の充足を対応する閉性の性質に変え、`Cl`{.Agda} は節そのものを与える。
 <!--/-->
 
 ```agda
@@ -3276,7 +3277,7 @@ Within this fixed context, `CR`{.Agda} turns the satisfaction of each closure cl
 <!--zh-->
 **构造** (`atomIn`{.Agda}) 原子封闭子句由其两个界的解码证明。该构造接受外层标签 `k`{.Agda}、词项标签 `Nx`{.Agda} 与 `Ny`{.Agda}、界 `X`{.Agda} 与 `Y`{.Agda}、一个原子公式构造子 `op`{.Agda} 及其码的等式，以及每个界的解码器。它返回该子句的满足关系。
 <!--ja-->
-**構成** (`atomIn`{.Agda}) 原子の閉包の節は、二つの上界の復号から証明される。この構成は、外側のタグ `k`{.Agda}、項のタグ `Nx`{.Agda} と `Ny`{.Agda}、上界 `X`{.Agda} と `Y`{.Agda}、原子論理式の構成子 `op`{.Agda} とその符号の等式、各上界の復号器を取り、節の充足を返す。
+**構成** (`atomIn`{.Agda}) 原子の閉性の節は、二つの上界の復号から証明される。この構成は、外側のタグ `k`{.Agda}、項のタグ `Nx`{.Agda} と `Ny`{.Agda}、上界 `X`{.Agda} と `Y`{.Agda}、原子論理式の構成子 `op`{.Agda} とその符号の等式、各上界の復号器を取り、節の充足を返す。
 <!--/-->
 
 ```agda
@@ -3284,7 +3285,7 @@ Within this fixed context, `CR`{.Agda} turns the satisfaction of each closure cl
                → (op : Term Ab n → Term Ab n → Formula Ab n)
                → ((t u : Term Ab n) → cd (op t u) ≡ pr (# (toℕ k)) (pr (ct t) (ct u)))
                → TmDec Nx ((lookup X δ4) .fst) → ((x : S) → TmDec Ny ((lookup Y (x ∷ δ4)) .fst))
-               → ⟨ δ4 ⊨ Cl.atomClose k Nx Ny X Y ⟩♯
+               → ⟨ δ4 ⊨̃ Cl.atomClose k Nx Ny X Y ⟩♯
 ```
 
 <!--en-->
@@ -3292,7 +3293,7 @@ Within this fixed context, `CR`{.Agda} turns the satisfaction of each closure cl
 <!--zh-->
 **证明** 读取 `atomClose-in`{.Agda} 把该子句化为：对界中所有的 `x`{.Agda} 与 `y`{.Agda} 成立的封闭性质。对这样的 `x`{.Agda} 与 `y`{.Agda}，两个解码器仅仅给出词项：`d1`{.Agda} 对应第一个坐标，`d2`{.Agda} 对应第二个。
 <!--ja-->
-**証明** 読解 `atomClose-in`{.Agda} は、節を上界のすべての `x`{.Agda} と `y`{.Agda} についての閉包の性質に帰着させる。そのような `x`{.Agda} と `y`{.Agda} について、二つの復号器が単に項を与える。第一座標には `d1`{.Agda}、第二座標には `d2`{.Agda} である。
+**証明** 読解 `atomClose-in`{.Agda} は、節を上界のすべての `x`{.Agda} と `y`{.Agda} についての閉性の性質に帰着させる。そのような `x`{.Agda} と `y`{.Agda} について、二つの復号器が単に項を与える。第一座標には `d1`{.Agda}、第二座標には `d2`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -3324,7 +3325,7 @@ With the terms `t`{.Agda} and `u`{.Agda} in hand, the equation is assembled in t
 <!--zh-->
 有了词项 `t`{.Agda} 与 `u`{.Agda}，等式分三层装配。假设 `qa`{.Agda} 对齐外层元数，两个词项码的等式对齐成对的载荷，构造子的等式 `code`{.Agda} 对齐原子标签。然后 `in-key`{.Agda} 给出 `G`{.Agda} 属于 `Cv`{.Agda}。
 <!--ja-->
-項 `t`{.Agda} と `u`{.Agda} が手に入ると、等式は三層で組み立てられる。仮定 `qa`{.Agda} が外側のアリティを揃え、二つの項の符号の等式が対のペイロードを揃え、構成子の等式 `code`{.Agda} が原子のタグを揃える。そして `in-key`{.Agda} が `G`{.Agda} の `Cv`{.Agda} への所属を与える。
+項 `t`{.Agda} と `u`{.Agda} が手に入ると、等式は三段で組み立てられる。仮定 `qa`{.Agda} が外側のアリティを揃え、二つの項の符号の等式が対のペイロードを揃え、構成子の等式 `code`{.Agda} が原子のタグを揃える。そして `in-key`{.Agda} が `G`{.Agda} の `Cv`{.Agda} への所属を与える。
 <!--/-->
 
 ```agda
@@ -3338,13 +3339,13 @@ With the terms `t`{.Agda} and `u`{.Agda} in hand, the equation is assembled in t
 <!--zh-->
 **构造** (`binIn`{.Agda}) 标签 `k`{.Agda} 的二元封闭子句，由元数 `n`{.Agda} 的公式构造子 `op`{.Agda} 及其码的等式证明。两个直接子公式的元数与复合公式相同，所以该构造不需要词项的解码器。
 <!--ja-->
-**構成** (`binIn`{.Agda}) タグ `k`{.Agda} の二項の閉包の節は、アリティ `n`{.Agda} の論理式の構成子 `op`{.Agda} とその符号の等式から証明される。二つの直接の部分論理式は合成された論理式と同じアリティなので、この構成は項の復号器を必要としない。
+**構成** (`binIn`{.Agda}) タグ `k`{.Agda} の二項の閉性の節は、アリティ `n`{.Agda} の論理式の構成子 `op`{.Agda} とその符号の等式から証明される。二つの直接の部分論理式は合成された論理式と同じアリティなので、この構成は項の復号器を必要としない。
 <!--/-->
 
 ```agda
         binIn : (k : Fin 10) (op : Formula Ab n → Formula Ab n → Formula Ab n)
               → ((a b : Formula Ab n) → cd (op a b) ≡ pr (# (toℕ k)) (pr (cd a) (cd b)))
-              → ⟨ δ4 ⊨ Cl.binClose k ⟩♯
+              → ⟨ δ4 ⊨̃ Cl.binClose k ⟩♯
         binIn k op code = CR.binClose-in k (λ c₁ c₂ a b c₁∈ c₂∈ e₁ e₂ →
           let d1 : ∥ FoAt n (a .fst) ∥♯[ ℓ ]
 ```
@@ -3354,7 +3355,7 @@ With the terms `t`{.Agda} and `u`{.Agda} in hand, the equation is assembled in t
 <!--zh-->
 **证明** 读取 `binClose-in`{.Agda} 把该子句化为关于 `Cv`{.Agda} 的两个成员 `c₁`{.Agda} 与 `c₂`{.Agda} 的封闭性质。假设用第一分量 `A`{.Agda} 呈现它们的键，`qa`{.Agda} 把它与 `n`{.Agda} 的数码对齐。然后 `decodeAt`{.Agda} 把每个载荷恢复成元数 `n`{.Agda} 的公式的码。
 <!--ja-->
-**証明** 読解 `binClose-in`{.Agda} は、節を `Cv`{.Agda} の二つの要素 `c₁`{.Agda} と `c₂`{.Agda} についての閉包の性質に帰着させる。仮定はそれらの鍵を第一成分 `A`{.Agda} で提示し、`qa`{.Agda} がそれを `n`{.Agda} の数項と揃える。続いて `decodeAt`{.Agda} が各ペイロードを、アリティ `n`{.Agda} の論理式の符号として取り戻す。
+**証明** 読解 `binClose-in`{.Agda} は、節を `Cv`{.Agda} の二つの要素 `c₁`{.Agda} と `c₂`{.Agda} についての閉性の性質に帰着させる。仮定はそれらの鍵を第一成分 `A`{.Agda} で提示し、`qa`{.Agda} がそれを `n`{.Agda} の数項と揃える。続いて `decodeAt`{.Agda} が各ペイロードを、アリティ `n`{.Agda} の論理式の符号として取り戻す。
 <!--/-->
 
 ```agda
@@ -3402,7 +3403,7 @@ The outer elimination takes the first decoding `d1`{.Agda}, and the inner one is
 <!--/-->
 
 ```agda
-        conIn : (k : Fin 10) (c₀ : Formula Ab n) → cd c₀ ≡ pr (# (toℕ k)) (# 0) → ⟨ δ4 ⊨ Cl.conClose k ⟩♯
+        conIn : (k : Fin 10) (c₀ : Formula Ab n) → cd c₀ ≡ pr (# (toℕ k)) (# 0) → ⟨ δ4 ⊨̃ Cl.conClose k ⟩♯
         conIn k c₀ code = CR.conClose-in k (in-key c₀ (pr A (pr (# (toℕ k)) (# 0))) (cong₂ pr qa (sym code)))
 ```
 
@@ -3415,7 +3416,7 @@ The outer elimination takes the first decoding `d1`{.Agda}, and the inner one is
 
 **证明** 读取 `quClose-in`{.Agda} 给出一个成员 `c₁`{.Agda}，其元数是 `A`{.Agda} 的后继。解码器 `decodeAt`{.Agda} 恢复出元数恰为 `suc n`{.Agda} 的公式主体。
 <!--ja-->
-**構成** (`quIn`{.Agda}) 変数を一つ束縛すると、本体のアリティが `n`{.Agda} から `suc n`{.Agda} に変わる。したがってタグ `k`{.Agda} の非有界量化子の閉包の節は、アリティ `suc n`{.Agda} の論理式をアリティ `n`{.Agda} の論理式にする構成子 `op`{.Agda} とその符号の等式から証明される。
+**構成** (`quIn`{.Agda}) 変数を一つ束縛すると、本体のアリティが `n`{.Agda} から `suc n`{.Agda} に変わる。したがってタグ `k`{.Agda} の非有界量化子の閉性の節は、アリティ `suc n`{.Agda} の論理式をアリティ `n`{.Agda} の論理式にする構成子 `op`{.Agda} とその符号の等式から証明される。
 
 **証明** 読解 `quClose-in`{.Agda} は、アリティが `A`{.Agda} の後者である要素 `c₁`{.Agda} を与える。復号器 `decodeAt`{.Agda} は、アリティがちょうど `suc n`{.Agda} の論理式の本体を取り戻す。
 <!--/-->
@@ -3423,8 +3424,8 @@ The outer elimination takes the first decoding `d1`{.Agda}, and the inner one is
 ```agda
         quIn : (k : Fin 10) (op : Formula Ab (suc n) → Formula Ab n)
              → ((a : Formula Ab (suc n)) → cd (op a) ≡ pr (# (toℕ k)) (cd a))
-             → ⟨ δ4 ⊨ Cl.quClose k ⟩♯
-        quIn k op code = CR.quClose-in k (λ c₁ ar' a c₁∈ e₁ es →
+             → ⟨ δ4 ⊨̃ Cl.quClose k ⟩♯
+        quIn k op code = CR.quClose-in k (λ c₁ ar₊ a c₁∈ e₁ es →
           let d1 : ∥ FoAt (suc n) (a .fst) ∥♯[ ℓ ]
 ```
 
@@ -3468,8 +3469,8 @@ The remaining argument is the decoding `d1`{.Agda} that `recΩ`{.Agda} eliminate
         bqIn : (k Nx : Fin 10) (X : Fin (8 + m))
              → (op : Term Ab n → Formula Ab (suc n) → Formula Ab n)
              → ((t : Term Ab n) (a : Formula Ab (suc n)) → cd (op t a) ≡ pr (# (toℕ k)) (pr (ct t) (cd a)))
-             → ((ar' a s' c₁ : S) → TmDec Nx ((lookup X (a ∷ ar' ∷ s' ∷ c₁ ∷ δ4)) .fst))
-             → ⟨ δ4 ⊨ Cl.bqClose k Nx X ⟩♯
+             → ((ar₊ a s' c₁ : S) → TmDec Nx ((lookup X (a ∷ ar₊ ∷ s' ∷ c₁ ∷ δ4)) .fst))
+             → ⟨ δ4 ⊨̃ Cl.bqClose k Nx X ⟩♯
 ```
 
 <!--en-->
@@ -3481,9 +3482,9 @@ The remaining argument is the decoding `d1`{.Agda} that `recΩ`{.Agda} eliminate
 <!--/-->
 
 ```agda
-        bqIn k Nx X op code dx = CR.bqClose-in k Nx X (λ c₁ ar' a s' c₁∈ e₁ es x x∈ →
+        bqIn k Nx X op code dx = CR.bqClose-in k Nx X (λ c₁ ar₊ a s' c₁∈ e₁ es x x∈ →
           let d1 : ∥ TmAt Nx (x .fst) ∥♯[ ℓ ]
-              d1 = dx ar' a s' c₁ (x .fst) x∈
+              d1 = dx ar₊ a s' c₁ (x .fst) x∈
               d2 : ∥ FoAt (suc n) (a .fst) ∥♯[ ℓ ]
               d2 = decodeAt c₁ c₁∈ (suc n) (a .fst) (e₁ ∙ cong (λ v → pr v (a .fst)) (es ∙ cong sucV qa))
 ```
@@ -3523,11 +3524,11 @@ With the term `t`{.Agda} and the body `ψ₁`{.Agda} in hand, their code equatio
 <!--zh-->
 **引理** (`all`{.Agda}) 十八条封闭子句在这个条目处都被满足。前八条涉及两个原子关系：成员关系与等词各有四条，因为左右两个词项可以各自独立地是常元或变元。常元由 `conDec`{.Agda} 借助属于常元槽的成员关系解码，变元由 `varDec`{.Agda} 借助其下标属于元数的数码的成员关系解码。下面是成员关系的四条子句。
 <!--ja-->
-**補題** (`all`{.Agda}) 十八個の閉包の節がこの項目で充足される。最初の八つは二つの原子関係に関するもので、所属と等号のそれぞれについて、左右の項が独立に定数にも変数にもなれるので、四つずつある。定数は定数のスロットへの所属を通して `conDec`{.Agda} が、変数はその添字のアリティの数項への所属を通して `varDec`{.Agda} が復号する。以下は所属の四つの節である。
+**補題** (`all`{.Agda}) 十八個の閉性の節がこの項目で充足される。最初の八つは二つの原子関係に関するもので、所属と等号のそれぞれについて、左右の項が独立に定数にも変数にもなれるので、四つずつある。定数は定数のスロットへの所属を通して `conDec`{.Agda} が、変数はその添字のアリティの数項への所属を通して `varDec`{.Agda} が復号する。以下は所属の四つの節である。
 <!--/-->
 
 ```agda
-      all : ⟨ δ4 ⊨ Cl.all ⟩♯
+      all : ⟨ δ4 ⊨̃ Cl.all ⟩♯
       all =
           atomIn f0 f0 f0 (sh 4 w) (sh 5 w) _∈̇_ (λ _ _ → refl) conDec (λ _ → conDec)
         , ( atomIn f0 f0 f1 (sh 4 w) i2 _∈̇_ (λ _ _ → refl) conDec (λ _ → varDec n A qa)
@@ -3594,15 +3595,15 @@ The last four clauses treat the bounded universal and existential quantifiers. E
 
 **证明** 塔定理 `Tower.tower-out`{.Agda} 把 `q`{.Agda} 仅仅表示为某个数 `n`{.Agda} 的典范条目，`recΩ`{.Agda} 把它消去到这些子句中。它的第一分量等式把所记录的元数等同于 `n`{.Agda} 的数码，所以在 `At.all`{.Agda} 中装配的十八条子句适用于这个条目。
 <!--ja-->
-**補題** (`close`{.Agda}) 閉包の部分は塔のスロットで成り立つ。正準な項目だけでなく、塔のすべての項目 `q`{.Agda} で節を確立する必要がある。
+**補題** (`close`{.Agda}) 閉性の部分は塔のスロットで成り立つ。正準な項目だけでなく、塔のすべての項目 `q`{.Agda} で節を確立する必要がある。
 
 **証明** 塔の定理 `Tower.tower-out`{.Agda} は、`q`{.Agda} を単にある数 `n`{.Agda} の正準な項目として表し、`recΩ`{.Agda} がこれを節へ除去する。その第一成分の等式が記録されたアリティを `n`{.Agda} の数項と同一視するので、`At.all`{.Agda} で組み立てた十八個の節がこの項目に適用できる。
 <!--/-->
 
 ```agda
-    close : ⟨ γ ⊨ closeAt C w E N ⟩♯
+    close : ⟨ γ ⊨̃ closeAt C w E N ⟩♯
     close q q∈ = bothAll-in i0 (Close.all C w N) (q ∷ γ) (λ ar F s s∈ ar∈ F∈ e →
-      recΩ ((F ∷ ar ∷ s ∷ q ∷ γ) ⊨ Close.all C w N)
+      recΩ ((F ∷ ar ∷ s ∷ q ∷ γ) ⊨̃ Close.all C w N)
         (λ { (n , qp) → At.all q q∈ ar F s n (pr-inj (sym e ∙ qp) .fst) })
         (Tower.tower-out W q (subst (λ u → q .fst ∈ᵗ u) qE q∈)))
 ```
@@ -3612,11 +3613,11 @@ The last four clauses treat the bounded universal and existential quantifiers. E
 <!--zh-->
 **定理** (`holds`{.Agda}) 典范定义域 `AllCodes W`{.Agda} 同时满足 `codesAt`{.Agda} 的两个部分。形状部分说明它的每个成员都有一个所记录的元数和十种允许的载荷形状之一，封闭部分说明由合法的直接组成部分拼成的每个键都属于它。这就是码定义域本身的充分性：语法描述恰好含有真正的公式键。
 <!--ja-->
-**定理** (`holds`{.Agda}) 正準な定義域 `AllCodes W`{.Agda} は `codesAt`{.Agda} の二つの部分をともに満たす。形の部分は、その各要素が記録されたアリティと許された十通りのペイロードの形のどれかをもつことを示し、閉包の部分は、正当な直接の構成要素から組み立てたすべての鍵がそれに属することを示す。これが符号の定義域そのものの妥当性である。構文的な記述は、本物の論理式の鍵をちょうど含む。
+**定理** (`holds`{.Agda}) 正準な定義域 `AllCodes W`{.Agda} は `codesAt`{.Agda} の二つの部分をともに満たす。形の部分は、その各要素が記録されたアリティと許された十通りのペイロードの形のどれかをもつことを示し、閉性の部分は、正当な直接の構成要素から組み立てたすべての鍵がそれに属することを示す。これが符号の定義域そのものの妥当性である。構文的な記述は、本物の論理式の鍵をちょうど含む。
 <!--/-->
 
 ```agda
-  holds : ⟨ γ ⊨ codesAt C w E N ⟩♯
+  holds : ⟨ γ ⊨̃ codesAt C w E N ⟩♯
   holds = shape , close
 ```
 </div>
@@ -3633,5 +3634,5 @@ The description `codesAt`{.Agda} of the closed code domain is adequate in both d
 <!--ja-->
 ## まとめ
 
-閉じた符号の定義域の記述 `codesAt`{.Agda} は、両方向で妥当である。健全性 (`CodesSound`{.Agda}) は、形の部分を満たす集合が部分符号について閉じていて、その各要素が単にアルファベット上のある論理式の鍵へ復号されることを示す。ペイロードの条件は零化命題であり、`keyAt`{.Agda} と `at`{.Agda} が分解を揃え、`wit`{.Agda} が復号定理に必要な明示的な形の証人を作る。完全性 (`CodesComplete`{.Agda}) は、閉包の部分を満たし正準な塔の項目を含む集合が、`CloseRead`{.Agda} が読む十八個の節を通して、すべての論理式の鍵を含むことを、構造的帰納法で示す。最後に `CodesHolds`{.Agda} が `AllCodes`{.Agda} と環境の塔について二つの部分を検証し、論理式 `codesAt`{.Agda} が本物の論理式の鍵の集合をちょうど記述することになる。
+閉じた符号の定義域の記述 `codesAt`{.Agda} は、両方向で妥当である。健全性 (`CodesSound`{.Agda}) は、形の部分を満たす集合が部分符号について閉じていて、その各要素が単にアルファベット上のある論理式の鍵へ復号されることを示す。ペイロードの条件は零化命題であり、`keyAt`{.Agda} と `at`{.Agda} が分解を揃え、`wit`{.Agda} が復号定理に必要な明示的な形の証人を作る。完全性 (`CodesComplete`{.Agda}) は、閉性の部分を満たし正準な塔の項目を含む集合が、`CloseRead`{.Agda} が読む十八個の節を通して、すべての論理式の鍵を含むことを、構造的帰納法で示す。最後に `CodesHolds`{.Agda} が `AllCodes`{.Agda} と環境の塔について二つの部分を検証し、論理式 `codesAt`{.Agda} が本物の論理式の鍵の集合をちょうど記述することになる。
 <!--/-->

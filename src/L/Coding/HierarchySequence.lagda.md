@@ -12,44 +12,45 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-A stage of the constructible hierarchy is the union of the definable power sets of the earlier stages. A formula cannot name the function that sends each earlier index to its stage, since the formula is itself part of the description of that function. So we describe the stages relative to an approximation, a function that records a value at each member of a set. This chapter describes the stages of the constructible hierarchy by a first-order condition on approximations: a set is the stage at a given set, relative to a function that approximates the hierarchy below it, when its members are exactly the members of the definable power sets of the values that the function records at members of that set (`StepAt`{.Agda}). It packages the resulting graph formula, exported as `LsetGraphAt`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+A stage of the constructible hierarchy is the union of the definable power sets of the earlier stages. A formula cannot name the function that sends each earlier index to its stage, since the formula is itself part of the description of that function. So we describe the stages relative to an approximation, a function that records a value at each member of a set. This chapter describes the stages of the constructible hierarchy by a first-order condition on approximations: a set is the stage at a given set, relative to a function that approximates the hierarchy below it, when its members are exactly the members of the definable power sets of the values that the function records at members of that set (`StepAt`{.Agda}). It packages the resulting graph formula, exported as `LsetGraphAt`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-可构造层级的一[层]{.term-ref #stage}是更早各[层]{.term-ref #stage}的可定义幂集之并。公式不能点名那个把每个较早的下标送到它的[层]{.term-ref #stage}的函数，因为公式本身就是对该函数的描述的一部分。所以我们相对于一个逼近来描述各[层]{.term-ref #stage}，逼近是在集合的每个成员处记录一个值的函数。本章用一条关于逼近的一阶条件来描述可构造层级的各[层]{.term-ref #stage}：相对于在某个集合之下逼近该[层级]{.term-ref #hierarchy}的函数，一个集合是该集合处的[层]{.term-ref #stage}，当且仅当它的成员恰是该函数在该集合的成员处所记录之值的可定义幂集的成员 (`StepAt`{.Agda})。本章把由此得到的图公式打包，并以 `LsetGraphAt`{.Agda} 之名导出。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+可构造层级的一[层]{.term-ref #stage}是更早各[层]{.term-ref #stage}的可定义幂集之并。公式不能点名那个把每个较早的下标送到它的[层]{.term-ref #stage}的函数，因为公式本身就是对该函数的描述的一部分。所以我们相对于一个逼近来描述各[层]{.term-ref #stage}，逼近是在集合的每个成员处记录一个值的函数。本章用一条关于逼近的一阶条件来描述可构造层级的各[层]{.term-ref #stage}：相对于在某个集合之下逼近该[层级]{.term-ref #hierarchy}的函数，一个集合是该集合处的[层]{.term-ref #stage}，当且仅当它的成员恰是该函数在该集合的成员处所记录之值的可定义幂集的成员 (`StepAt`{.Agda})。本章把由此得到的图公式打包，并以 `LsetGraphAt`{.Agda} 之名导出。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-構成可能階層の段階は、それより前の段階の定義可能な冪集合の和集合である。論理式は、各前の添字をその段階へ送る関数を名指すことができない。論理式自身がその関数の記述の一部だからである。そこで、集合の各要素に値を記録する関数である近似に対して、段階を記述する。本章は、構成可能階層の各段階を、近似についての一階の条件で記述する。ある集合より下で階層を近似する関数に対して、ある集合がその集合での段階であるのは、その要素が、関数がその集合の要素で記録する値の定義可能な冪集合の要素にちょうど一致するときである (`StepAt`{.Agda})。結果として得られるグラフの論理式をまとめ、`LsetGraphAt`{.Agda} として公開する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+構成可能階層の段階は、それより前の段階の定義可能な冪集合の和集合である。論理式は、各前の添字をその段階へ送る関数を名指すことができない。論理式自身がその関数の記述の一部だからである。そこで、集合の各要素に値を記録する関数である近似に対して、段階を記述する。本章は、構成可能階層の各段階を、近似についての一階の条件で記述する。ある集合より下で階層を近似する関数に対して、ある集合がその集合での段階であるのは、その要素が、関数がその集合の要素で記録する値の定義可能な冪集合の要素にちょうど一致するときである (`StepAt`{.Agda})。結果として得られるグラフの論理式をまとめ、`LsetGraphAt`{.Agda} として公開する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.HierarchySequence {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.HierarchySequence {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; 𝒟ₒ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; 𝒟ₒ; _⊨̃_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate; domAt; domAt-in; domAt-out; prAtL; prAtL-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-out; extAt-in; extAt-in-both; sh2; sh4 )
-open import L.Coding.DefinablePowerSet {ℓ} nr Ω♯r using ( DefAt; DefAt-in; DefAt-out )
+open import L.Coding.DefinablePowerSet {ℓ} ds Ω♯r using ( DefAt; DefAt-in; DefAt-out )
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者は `L.Constructible`{.Agda} から取り込む共有の充足関係である。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -182,13 +183,13 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 
 ```agda
     readBody : PowOK b f γ → (z c w d : S)
-             → ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨ StepBody b f ⟩♯ → StepOf b f γ z
+             → ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨̃ StepBody b f ⟩♯ → StepOf b f γ z
 ```
 
 <!--en-->
 **Proof** The four conjuncts supply the membership of `c`{.Agda}, the entry of `f`{.Agda}, the description of `d`{.Agda} and the membership of `z`{.Agda}. The result starts with the witnesses `c`{.Agda} and `w`{.Agda}.
 <!--zh-->
-**证明** 四个合取支依次给出 `c`{.Agda} 的成员关系、`f`{.Agda} 的表项、`d`{.Agda} 的描述以及 `z`{.Agda} 的成员关系。结果以见证 `c`{.Agda} 与 `w`{.Agda} 开头。
+**证明** 四个合取支依次给出 `c`{.Agda} 的成员关系、`f`{.Agda} 的条目、`d`{.Agda} 的描述以及 `z`{.Agda} 的成员关系。结果以见证 `c`{.Agda} 与 `w`{.Agda} 开头。
 <!--ja-->
 **証明** 四つの連言の項は、`c`{.Agda} の所属、`f`{.Agda} の項目、`d`{.Agda} の記述、`z`{.Agda} の所属を与える。結果は証人 `c`{.Agda} と `w`{.Agda} から始まる。
 <!--/-->
@@ -202,7 +203,7 @@ module _ {n : ℕ} (v b f : Fin n) (γ : Vec S n) where
 <!--en-->
 The record `rec`{.Agda} consists of the membership of `c`{.Agda} and the entry of `f`{.Agda}, after the adequacy theorem `appAt-adequate`{.Agda} converts the entry.
 <!--zh-->
-记录 `rec`{.Agda} 由 `c`{.Agda} 的成员关系和 `f`{.Agda} 的表项组成，其中表项经充分性定理 `appAt-adequate`{.Agda} 转换。
+记录 `rec`{.Agda} 由 `c`{.Agda} 的成员关系和 `f`{.Agda} 的条目组成，其中条目经充分性定理 `appAt-adequate`{.Agda} 转换。
 <!--ja-->
 記録 `rec`{.Agda} は、`c`{.Agda} の所属と `f`{.Agda} の項目からなる。項目は妥当性定理 `appAt-adequate`{.Agda} で変換される。
 <!--/-->
@@ -237,7 +238,7 @@ The description of `d`{.Agda} gives `d`{.Agda} the value `𝒟ₒ w`{.Agda}, by 
 
 ```agda
     unfold : PowOK b f γ → (z : S)
-           → ⟨ (z ∷ γ) ⊨ Φ ⟩♯ → ∥ StepOf b f γ z ∥♯[ ℓ ]
+           → ⟨ (z ∷ γ) ⊨̃ Φ ⟩♯ → ∥ StepOf b f γ z ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -263,7 +264,7 @@ The innermost step, `viaPow`{.Agda}, reads the body with `readBody`{.Agda} and w
 
 ```agda
       viaPow : (c w : S)
-             → Σ[ d ∶ S ] ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨ StepBody b f ⟩♯
+             → Σ[ d ∶ S ] ⟨ (d ∷ w ∷ c ∷ z ∷ γ) ⊨̃ StepBody b f ⟩♯
              → ∥ StepOf b f γ z ∥♯[ ℓ ]
       viaPow c w (d , hd) = ∣ readBody ok z c w d hd ∣♯
 ```
@@ -278,7 +279,7 @@ The step `viaVal`{.Agda} opens the existential for the power set and hands the b
 
 ```agda
       viaVal : (c : S)
-             → Σ[ w ∶ S ] ⟨ (w ∷ c ∷ z ∷ γ) ⊨ ∃̇ (StepBody b f) ⟩♯
+             → Σ[ w ∶ S ] ⟨ (w ∷ c ∷ z ∷ γ) ⊨̃ ∃̇ (StepBody b f) ⟩♯
              → ∥ StepOf b f γ z ∥♯[ ℓ ]
       viaVal c (w , hw) = bind♯ hw (viaPow c w)
 ```
@@ -292,7 +293,7 @@ The step `viaArg`{.Agda} opens the existential for the value and hands the rest 
 <!--/-->
 
 ```agda
-      viaArg : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨ ∃̇ (∃̇ (StepBody b f)) ⟩♯
+      viaArg : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨̃ ∃̇ (∃̇ (StepBody b f)) ⟩♯
              → ∥ StepOf b f γ z ∥♯[ ℓ ]
       viaArg (c , hc) = bind♯ hc (viaVal c)
 ```
@@ -306,13 +307,13 @@ The step `viaArg`{.Agda} opens the existential for the value and hands the rest 
 <!--/-->
 
 ```agda
-    fill : PowOK b f γ → (z : S) → StepOf b f γ z → ⟨ (z ∷ γ) ⊨ Φ ⟩♯
+    fill : PowOK b f γ → (z : S) → StepOf b f γ z → ⟨ (z ∷ γ) ⊨̃ Φ ⟩♯
 ```
 
 <!--en-->
 **Proof** The witnesses are the index `c`{.Agda}, the value `w`{.Agda} and the power set, introduced by `∣_∣♯`{.Agda}. The conjuncts of the body are then the membership of `c`{.Agda}, the entry, the description of the power set, and the membership of `z`{.Agda}.
 <!--zh-->
-**证明** 见证是下标 `c`{.Agda}、值 `w`{.Agda} 和幂集，由 `∣_∣♯`{.Agda} 引入。主体的各个合取支依次是 `c`{.Agda} 的成员关系、表项、幂集的描述，以及 `z`{.Agda} 的成员关系。
+**证明** 见证是下标 `c`{.Agda}、值 `w`{.Agda} 和幂集，由 `∣_∣♯`{.Agda} 引入。主体的各个合取支依次是 `c`{.Agda} 的成员关系、条目、幂集的描述，以及 `z`{.Agda} 的成员关系。
 <!--ja-->
 **証明** 証人は添字 `c`{.Agda}、値 `w`{.Agda}、冪集合で、`∣_∣♯`{.Agda} で導入する。本体の連言の項は、`c`{.Agda} の所属、項目、冪集合の記述、`z`{.Agda} の所属である。
 <!--/-->
@@ -339,13 +340,13 @@ The power set is an element of `S`{.Agda}, by the constructibility that `PowOK`{
 <!--en-->
 The entry is converted back into a satisfaction of the application reader by `appAt-adequate`{.Agda}.
 <!--zh-->
-表项由 `appAt-adequate`{.Agda} 转换回应用读式的满足。
+条目由 `appAt-adequate`{.Agda} 转换回应用读式的满足。
 <!--ja-->
 項目は `appAt-adequate`{.Agda} により、適用の読解式の充足に戻される。
 <!--/-->
 
 ```agda
-      ha : ⟨ (D ∷ w ∷ c ∷ z ∷ γ) ⊨ appAt (sh4 f) (suc (suc zero)) (suc zero) ⟩♯
+      ha : ⟨ (D ∷ w ∷ c ∷ z ∷ γ) ⊨̃ appAt (sh4 f) (suc (suc zero)) (suc zero) ⟩♯
       ha = subst ⟨_⟩♯ (sym (appAt-adequate
         (sh4 f) (suc (suc zero)) (suc zero) (D ∷ w ∷ c ∷ z ∷ γ))) (rec .snd)
 ```
@@ -359,7 +360,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-      hdef : ⟨ (D ∷ w ∷ c ∷ z ∷ γ) ⊨ DefAt zero (suc zero) ⟩♯
+      hdef : ⟨ (D ∷ w ∷ c ∷ z ∷ γ) ⊨̃ DefAt zero (suc zero) ⟩♯
       hdef = DefAt-in w zero (suc zero) (D ∷ w ∷ c ∷ z ∷ γ) refl refl
 ```
 
@@ -372,7 +373,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-out : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
+  StepAt-out : ⟨ γ ⊨̃ StepAt v b f ⟩♯ → PowOK b f γ
              → (z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ]
 ```
 
@@ -397,7 +398,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 <!--/-->
 
 ```agda
-  StepAt-back : ⟨ γ ⊨ StepAt v b f ⟩♯ → PowOK b f γ
+  StepAt-back : ⟨ γ ⊨̃ StepAt v b f ⟩♯ → PowOK b f γ
               → (z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst
 ```
 
@@ -425,7 +426,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
   StepAt-in : PowOK b f γ
             → ((z : S) → z .fst ∈ᵗ (lookup v γ) .fst → ∥ StepOf b f γ z ∥♯[ ℓ ])
             → ((z : S) → StepOf b f γ z → z .fst ∈ᵗ (lookup v γ) .fst)
-            → ⟨ γ ⊨ StepAt v b f ⟩♯
+            → ⟨ γ ⊨̃ StepAt v b f ⟩♯
 ```
 
 <!--en-->
@@ -438,7 +439,7 @@ The description of the power set is `DefAt-in`{.Agda}, with both equations `refl
 
 ```agda
   StepAt-in ok into back = extAt-in-both v Φ γ
-    (λ z z∈ → recΩ ((z ∷ γ) ⊨ Φ) (fill ok z) (into z z∈))
+    (λ z z∈ → recΩ ((z ∷ γ) ⊨̃ Φ) (fill ok z) (into z z∈))
     (λ z h → recΩ (z .fst ∈ (lookup v γ) .fst) (back z) (unfold ok z h))
 ```
 
@@ -533,7 +534,7 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--/-->
 
 ```agda
-    ApproxAt-dom : ⟨ γ ⊨ ApproxAt f a ⟩♯ → Domain₀ (lookup f γ) ((lookup a γ) .fst)
+    ApproxAt-dom : ⟨ γ ⊨̃ ApproxAt f a ⟩♯ → Domain₀ (lookup f γ) ((lookup a γ) .fst)
     ApproxAt-dom h = domAt-out f a γ (h .fst)
 ```
 
@@ -546,7 +547,7 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--/-->
 
 ```agda
-    ApproxAt-value : ⟨ γ ⊨ ApproxAt f a ⟩♯ → (c : S)
+    ApproxAt-value : ⟨ γ ⊨̃ ApproxAt f a ⟩♯ → (c : S)
                    → c .fst ∈ᵗ (lookup a γ) .fst
                    → ∥ (Σ[ z ∶ S ] pr (c .fst) (z .fst) ∈ᵗ (lookup f γ) .fst) ∥♯[ ℓ ]
     ApproxAt-value h = domAt-in f a γ (h .fst)
@@ -555,15 +556,15 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--en-->
 **Lemma** (`ApproxAt-step`{.Agda}) If `ApproxAt f a`{.Agda} is satisfied and the pair of `c`{.Agda} and `z`{.Agda} belongs to the set at `f`{.Agda}, then the step holds at the environment `z ∷ c ∷ γ`{.Agda}. The second conjunct gives it after `appAt-adequate`{.Agda} converts the entry into a satisfaction of the application reader.
 <!--zh-->
-**引理** (`ApproxAt-step`{.Agda}) 若 `ApproxAt f a`{.Agda} 得到满足，且 `c`{.Agda} 与 `z`{.Agda} 的对属于 `f`{.Agda} 处的集合，则步在环境 `z ∷ c ∷ γ`{.Agda} 中成立。在 `appAt-adequate`{.Agda} 把表项转换为应用读式的满足之后，由第二个合取支给出。
+**引理** (`ApproxAt-step`{.Agda}) 若 `ApproxAt f a`{.Agda} 得到满足，且 `c`{.Agda} 与 `z`{.Agda} 的对属于 `f`{.Agda} 处的集合，则步在环境 `z ∷ c ∷ γ`{.Agda} 中成立。在 `appAt-adequate`{.Agda} 把条目转换为应用读式的满足之后，由第二个合取支给出。
 <!--ja-->
 **補題** (`ApproxAt-step`{.Agda}) `ApproxAt f a`{.Agda} が充足され、`c`{.Agda} と `z`{.Agda} の対が `f`{.Agda} の集合に属するなら、環境 `z ∷ c ∷ γ`{.Agda} で一歩が成り立つ。`appAt-adequate`{.Agda} が項目を適用の読解式の充足に変換した後、第二の連言の項がこれを与える。
 <!--/-->
 
 ```agda
-    ApproxAt-step : ⟨ γ ⊨ ApproxAt f a ⟩♯ → (c z : S)
+    ApproxAt-step : ⟨ γ ⊨̃ ApproxAt f a ⟩♯ → (c z : S)
                   → pr (c .fst) (z .fst) ∈ᵗ (lookup f γ) .fst
-                  → ⟨ (z ∷ c ∷ γ) ⊨ Step zero (suc zero) (sh2 f) ⟩♯
+                  → ⟨ (z ∷ c ∷ γ) ⊨̃ Step zero (suc zero) (sh2 f) ⟩♯
     ApproxAt-step h c z p = h .snd c z
       (subst ⟨_⟩♯ (sym (appAt-adequate (sh2 f) (suc zero) zero (z ∷ c ∷ γ))) p)
 ```
@@ -571,22 +572,22 @@ The four readings of `ApproxAt`{.Agda} are proved for fixed positions `f`{.Agda}
 <!--en-->
 **Lemma** (`ApproxAt-in`{.Agda}) Conversely, the domain condition together with the step at every recorded entry gives `ApproxAt f a`{.Agda}.
 <!--zh-->
-**引理** (`ApproxAt-in`{.Agda}) 反过来，定义域条件加上每个被记录的表项处的步，给出 `ApproxAt f a`{.Agda}。
+**引理** (`ApproxAt-in`{.Agda}) 反过来，定义域条件加上每个被记录的条目处的步，给出 `ApproxAt f a`{.Agda}。
 <!--ja-->
 **補題** (`ApproxAt-in`{.Agda}) 逆に、定義域の条件と、記録された各項目での一歩から、`ApproxAt f a`{.Agda} が得られる。
 <!--/-->
 
 ```agda
-    ApproxAt-in : ⟨ γ ⊨ domAt f a ⟩♯
+    ApproxAt-in : ⟨ γ ⊨̃ domAt f a ⟩♯
                 → ((c z : S) → pr (c .fst) (z .fst) ∈ᵗ (lookup f γ) .fst
-                   → ⟨ (z ∷ c ∷ γ) ⊨ Step zero (suc zero) (sh2 f) ⟩♯)
-                → ⟨ γ ⊨ ApproxAt f a ⟩♯
+                   → ⟨ (z ∷ c ∷ γ) ⊨̃ Step zero (suc zero) (sh2 f) ⟩♯)
+                → ⟨ γ ⊨̃ ApproxAt f a ⟩♯
 ```
 
 <!--en-->
 **Proof** The pair of the two conditions is the satisfaction. For the entries, the hypothesis is applied after `appAt-adequate`{.Agda} converts the satisfaction of the application reader back into membership.
 <!--zh-->
-**证明** 两个条件配成的对就是满足。对于表项，在 `appAt-adequate`{.Agda} 把应用读式的满足转换回成员关系之后，应用该假设。
+**证明** 两个条件配成的对就是满足。对于条目，在 `appAt-adequate`{.Agda} 把应用读式的满足转换回成员关系之后，应用该假设。
 <!--ja-->
 **証明** 二つの条件の対が充足である。項目については、`appAt-adequate`{.Agda} が適用の読解式の充足を所属に戻した後、仮定を適用する。
 <!--/-->
@@ -625,8 +626,8 @@ The two readings of `GraphAt`{.Agda} are proved for fixed positions `w`{.Agda} a
 
 ```agda
     GraphOf : Type (ℓ-suc ℓ)
-    GraphOf = Σ[ f ∶ S ] ( ⟨ (f ∷ γ) ⊨ ApproxAt zero (suc b) ⟩♯
-                         × ⟨ (f ∷ γ) ⊨ Step (suc w) (suc b) zero ⟩♯ )
+    GraphOf = Σ[ f ∶ S ] ( ⟨ (f ∷ γ) ⊨̃ ApproxAt zero (suc b) ⟩♯
+                         × ⟨ (f ∷ γ) ⊨̃ Step (suc w) (suc b) zero ⟩♯ )
 ```
 
 <!--en-->
@@ -638,8 +639,8 @@ The two readings of `GraphAt`{.Agda} are proved for fixed positions `w`{.Agda} a
 <!--/-->
 
 ```agda
-    Graph-in : (f : S) → ⟨ (f ∷ γ) ⊨ ApproxAt zero (suc b) ⟩♯
-             → ⟨ (f ∷ γ) ⊨ Step (suc w) (suc b) zero ⟩♯ → ⟨ γ ⊨ GraphAt w b ⟩♯
+    Graph-in : (f : S) → ⟨ (f ∷ γ) ⊨̃ ApproxAt zero (suc b) ⟩♯
+             → ⟨ (f ∷ γ) ⊨̃ Step (suc w) (suc b) zero ⟩♯ → ⟨ γ ⊨̃ GraphAt w b ⟩♯
     Graph-in f ha hs = ∣ f , (ha , hs) ∣♯
 ```
 
@@ -652,7 +653,7 @@ The two readings of `GraphAt`{.Agda} are proved for fixed positions `w`{.Agda} a
 <!--/-->
 
 ```agda
-    Graph-out : ⟨ γ ⊨ GraphAt w b ⟩♯ → ∥ GraphOf ∥♯[ ℓ ]
+    Graph-out : ⟨ γ ⊨̃ GraphAt w b ⟩♯ → ∥ GraphOf ∥♯[ ℓ ]
     Graph-out h = h
 ```
 
@@ -700,32 +701,32 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 ```agda
     PairOf : Type (ℓ-suc ℓ)
     PairOf = Σ[ z ∶ S ] ( ((lookup e γ) .fst ≡ pr ((lookup c γ) .fst) (z .fst))
-                        × ⟨ (z ∷ γ) ⊨ GraphAt zero (suc c) ⟩♯ )
+                        × ⟨ (z ∷ γ) ⊨̃ GraphAt zero (suc c) ⟩♯ )
 ```
 
 <!--en-->
 **Lemma** (`PairGraph-in`{.Agda}) A set `z`{.Agda} with the equation of the entry as a pair and the satisfaction of `GraphAt`{.Agda} gives a satisfaction of `φ`{.Agda}.
 <!--zh-->
-**引理** (`PairGraph-in`{.Agda}) 一个集合 `z`{.Agda}，连同表项是对的等式以及 `GraphAt`{.Agda} 的满足，给出 `φ`{.Agda} 的满足。
+**引理** (`PairGraph-in`{.Agda}) 一个集合 `z`{.Agda}，连同条目是对的等式以及 `GraphAt`{.Agda} 的满足，给出 `φ`{.Agda} 的满足。
 <!--ja-->
 **補題** (`PairGraph-in`{.Agda}) 集合 `z`{.Agda} と、項目が対であるという等式、`GraphAt`{.Agda} の充足から、`φ`{.Agda} の充足が得られる。
 <!--/-->
 
 ```agda
     PairGraph-in : (z : S) → (lookup e γ) .fst ≡ pr ((lookup c γ) .fst) (z .fst)
-                 → ⟨ (z ∷ γ) ⊨ GraphAt zero (suc c) ⟩♯ → ⟨ γ ⊨ φ ⟩♯
+                 → ⟨ (z ∷ γ) ⊨̃ GraphAt zero (suc c) ⟩♯ → ⟨ γ ⊨̃ φ ⟩♯
 ```
 
 <!--en-->
 **Proof** The equation `qφ`{.Agda} replaces `φ`{.Agda} by `PairGraphAt e c`{.Agda}. The witness `z`{.Agda} is introduced by `∣_∣♯`{.Agda}, and the equation of the entry is converted into a satisfaction of `prAtL`{.Agda} by `prAtL-adequate`{.Agda}.
 <!--zh-->
-**证明** 等式 `qφ`{.Agda} 把 `φ`{.Agda} 换成 `PairGraphAt e c`{.Agda}。见证 `z`{.Agda} 由 `∣_∣♯`{.Agda} 引入，表项的等式由 `prAtL-adequate`{.Agda} 转换为 `prAtL`{.Agda} 的满足。
+**证明** 等式 `qφ`{.Agda} 把 `φ`{.Agda} 换成 `PairGraphAt e c`{.Agda}。见证 `z`{.Agda} 由 `∣_∣♯`{.Agda} 引入，条目的等式由 `prAtL-adequate`{.Agda} 转换为 `prAtL`{.Agda} 的满足。
 <!--ja-->
 **証明** 等式 `qφ`{.Agda} が `φ`{.Agda} を `PairGraphAt e c`{.Agda} に置き換える。証人 `z`{.Agda} は `∣_∣♯`{.Agda} で導入し、項目の等式は `prAtL-adequate`{.Agda} により `prAtL`{.Agda} の充足に変換する。
 <!--/-->
 
 ```agda
-    PairGraph-in z q hg = subst (λ ψ → ⟨ γ ⊨ ψ ⟩♯) (sym qφ)
+    PairGraph-in z q hg = subst (λ ψ → ⟨ γ ⊨̃ ψ ⟩♯) (sym qφ)
       ∣ z , (subst ⟨_⟩♯
         (sym (prAtL-adequate (suc e) (suc c) zero (z ∷ γ))) q , hg) ∣♯
 ```
@@ -739,7 +740,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
 <!--/-->
 
 ```agda
-    PairGraph-out : ⟨ γ ⊨ φ ⟩♯ → ∥ PairOf ∥♯[ ℓ ]
+    PairGraph-out : ⟨ γ ⊨̃ φ ⟩♯ → ∥ PairOf ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -754,7 +755,7 @@ The readings of `PairGraphAt`{.Agda} are proved for a formula `φ`{.Agda} togeth
     PairGraph-out h = map♯
       (λ { (z , (hq , hg)) →
         z , (subst ⟨_⟩♯ (prAtL-adequate (suc e) (suc c) zero (z ∷ γ)) hq , hg) })
-      (subst (λ ψ → ⟨ γ ⊨ ψ ⟩♯) qφ h)
+      (subst (λ ψ → ⟨ γ ⊨̃ ψ ⟩♯) qφ h)
 ```
 
 </div>

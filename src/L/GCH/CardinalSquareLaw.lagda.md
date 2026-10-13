@@ -12,56 +12,57 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves the square law for the infinite cardinals of the constructible universe: the set of ordered pairs of elements of an infinite cardinal injects into the cardinal by an internal coded injection (`square-law-L`{.Agda}). The proof orders the pairs by the Gödel order, collapses it to its order type and compares that order type with the cardinal, by induction on the cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves the square law for the infinite cardinals of the constructible universe: the set of ordered pairs of elements of an infinite cardinal injects into the cardinal by an internal coded injection (`square-law-L`{.Agda}). The proof orders the pairs by the Gödel order, collapses it to its order type and compares that order type with the cardinal, by induction on the cardinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明可构造宇宙中无穷基数的平方律：一个无穷基数的元素的有序对所成之集，经内部编码单射注入该基数自身 (`square-law-L`{.Agda})。证明按 Gödel 序排列这些有序对，把这条序塌缩到序型，再对基数作归纳，将序型与该基数比较。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明可构造宇宙中无穷基数的平方律：一个无穷基数的元素的有序对所成之集，经内部编码单射注入该基数自身 (`square-law-L`{.Agda})。证明按 Gödel 序排列这些有序对，把这条序塌缩到序型，再对基数作归纳，将序型与该基数比较。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能宇宙の無限基数に対する平方律を証明する。無限基数の要素の順序対からなる集合は、内部の符号化された単射によってその基数自身へ注入される (`square-law-L`{.Agda})。証明では、順序対を Gödel 順序で並べ、その順序を順序型へ崩壊させ、基数に関する帰納法によって順序型とその基数を比較する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙の無限基数に対する平方律を証明する。無限基数の要素の順序対からなる集合は、内部の符号化された単射によってその基数自身へ注入される (`square-law-L`{.Agda})。証明では、順序対を Gödel 順序で並べ、その順序を順序型へ崩壊させ、基数に関する帰納法によって順序型とその基数を比較する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.CardinalSquareLaw {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.CardinalSquareLaw {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives
         ; absurd♯; extract )
-open import Base.InternalLEM using ( byCasesˢ )
+open import Base.InternalClassical using ( byCasesˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; foundationV; ∈-irrefl; nullPath; ∈-small )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; foundationV; ∈-irrefl; nullPath; ∈-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ω; sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( ord-suc-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; isSheafL; nullPathL; L≡; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord; #∈ω; ω-mem-ord )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; ω-ord; #∈ω )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; nullPathL; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.WellOrder.Base {ℓ} using ( lt; eq; gt ) renaming ( Tri to TriW )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Coding.Model {ℓ} Ω♯r
-  using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; appC; appC-adequate )
+  using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; appC; appC-adequate; Holds )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; sh6 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract; module Small )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; IsCardinalL; _↪_ )
-open import L.InjectionComposition {ℓ} nr Ω♯r
+open import L.InjectionComposition {ℓ} ds Ω♯r
   using ( inclusion-coded; injl-trans; ω-limit; finite-excl-ω )
-open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
-open import L.GCH.OrderType {ℓ} nr Ω♯r using ( Holds; module Code )
-open import L.InjectionComposition {ℓ} nr Ω♯r public using ( module Relation )
+open import L.GCH.CardinalRepresentative {ℓ} ds Ω♯r using ( cardOf )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
+open import L.GCH.OrderType {ℓ} ds Ω♯r using ( module Code )
+open import L.InjectionComposition {ℓ} ds Ω♯r public using ( module Relation )
 ```
 
 <!--en-->
@@ -105,17 +106,17 @@ The carrier `S`{.Agda} of the constructible structure consists of the sets of th
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; isSetS )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; isSetS )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure: the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. Every order and every graph below is described by a formula read in this way. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
+Satisfaction `γ ⊨̃ φ`{.Agda} is satisfaction in the constructible structure: the environment `γ`{.Agda} lists elements of `S`{.Agda}, so the unbounded quantifiers of `φ`{.Agda} range over constructible sets. Every order and every graph below is described by a formula read in this way. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系：环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。下面的每条序和每张图，都由以这种方式解读的公式描述。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
+满足关系 `γ ⊨̃ φ`{.Agda} 是可构造结构中的满足关系：环境 `γ`{.Agda} 列出 `S`{.Agda} 的元素，所以 `φ`{.Agda} 的无界量词取遍可构造集合。下面的每条序和每张图，都由以这种方式解读的公式描述。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足である。環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。以下のすべての順序とグラフは、このように読まれる論理式によって記述される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
+充足 `γ ⊨̃ φ`{.Agda} は構成可能構造での充足である。環境 `γ`{.Agda} が `S`{.Agda} の要素を並べるので、`φ`{.Agda} の非有界の量化子は構成可能集合を走る。以下のすべての順序とグラフは、このように読まれる論理式によって記述される。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 <!--en-->
@@ -161,11 +162,11 @@ opaque
 ```
 
 <!--en-->
-**Construction** (`Product`{.Agda}) The module `Relation`{.Agda} of the chapter on composing coded injections carves a relation out of a bound by separation: it collects the coded pairs of `x`{.Agda} and `y`{.Agda} for which a given formula holds. Separation for a formula of arbitrary complexity is available in `L` by null resizing, which this chapter receives as `nr`{.Agda}. For the product, both factors are the same set `K`{.Agda}, the formula says that `x`{.Agda} and `y`{.Agda} belong to `K`{.Agda}, and the predicate is the conjunction of the two memberships. The formula and the predicate agree by the identity in both directions. We call the resulting module `Product`{.Agda}.
+**Construction** (`Product`{.Agda}) The module `Relation`{.Agda} of the chapter on composing coded injections carves a relation out of a bound by separation: it collects the coded pairs of `x`{.Agda} and `y`{.Agda} for which a given formula holds. Separation for a formula of arbitrary complexity is available in `L` by the description principle, which this chapter receives as `ds`{.Agda}. For the product, both factors are the same set `K`{.Agda}, the formula says that `x`{.Agda} and `y`{.Agda} belong to `K`{.Agda}, and the predicate is the conjunction of the two memberships. The formula and the predicate agree by the identity in both directions. We call the resulting module `Product`{.Agda}.
 <!--zh-->
-**构造** (`Product`{.Agda}) 关于编码单射复合的那一章中的模块 `Relation`{.Agda} 通过分离从一个界中雕出关系：它收集使给定公式成立的 `x`{.Agda} 与 `y`{.Agda} 的编码有序对。`L` 中对任意复杂度的公式都有分离，这依赖零化命题降级，本章以 `nr`{.Agda} 接收它。对于乘积，两个因子是同一个集合 `K`{.Agda}，公式说 `x`{.Agda} 与 `y`{.Agda} 属于 `K`{.Agda}，谓词是这两个成员关系的合取。公式与谓词在两个方向上都由恒等映射对应。我们把得到的模块称为 `Product`{.Agda}。
+**构造** (`Product`{.Agda}) 关于编码单射复合的那一章中的模块 `Relation`{.Agda} 通过分离从一个界中雕出关系：它收集使给定公式成立的 `x`{.Agda} 与 `y`{.Agda} 的编码有序对。`L` 中对任意复杂度的公式都有分离，这依赖描述原理，本章以 `ds`{.Agda} 接收它。对于乘积，两个因子是同一个集合 `K`{.Agda}，公式说 `x`{.Agda} 与 `y`{.Agda} 属于 `K`{.Agda}，谓词是这两个成员关系的合取。公式与谓词在两个方向上都由恒等映射对应。我们把得到的模块称为 `Product`{.Agda}。
 <!--ja-->
-**構成** (`Product`{.Agda}) 符号化された単射の合成を扱った章のモジュール `Relation`{.Agda} は、分出によって上界から関係を切り出す。与えられた論理式が成り立つ `x`{.Agda} と `y`{.Agda} の符号化された順序対を集める。任意の複雑さの論理式に対する分出は `L` では零化命題リサイズにより使え、本章はそれを `nr`{.Agda} として受け取る。積では二つの因子は同じ集合 `K`{.Agda} であり、論理式は `x`{.Agda} と `y`{.Agda} が `K`{.Agda} に属することを述べ、述語はこの二つの帰属の連言である。論理式と述語は、両方向とも恒等写像で対応する。得られるモジュールを `Product`{.Agda} と呼ぶ。
+**構成** (`Product`{.Agda}) 符号化された単射の合成を扱った章のモジュール `Relation`{.Agda} は、分出によって上界から関係を切り出す。与えられた論理式が成り立つ `x`{.Agda} と `y`{.Agda} の符号化された順序対を集める。任意の複雑さの論理式に対する分出は `L` では記述原理により使え、本章はそれを `ds`{.Agda} として受け取る。積では二つの因子は同じ集合 `K`{.Agda} であり、論理式は `x`{.Agda} と `y`{.Agda} が `K`{.Agda} に属することを述べ、述語はこの二つの帰属の連言である。論理式と述語は、両方向とも恒等写像で対応する。得られるモジュールを `Product`{.Agda} と呼ぶ。
 <!--/-->
 
 ```agda
@@ -700,7 +701,7 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 
 ```agda
     atP : ∀ {k} (p : Fin k) (γ : Vec S k) (a b c d m n : S)
-        → ⟨ env γ a b c d m n ⊨ prAtL (sh6 p) i5 i4 ⟩♯
+        → ⟨ env γ a b c d m n ⊨̃ prAtL (sh6 p) i5 i4 ⟩♯
         ≡ ((lookup p γ) .fst ≡ pr (a .fst) (b .fst))
     atP p γ a b c d m n = cong ⟨_⟩♯ (prAtL-adequate (sh6 p) i5 i4 (env γ a b c d m n))
 ```
@@ -715,7 +716,7 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 
 ```agda
     atQ : ∀ {k} (q : Fin k) (γ : Vec S k) (a b c d m n : S)
-        → ⟨ env γ a b c d m n ⊨ prAtL (sh6 q) i3 i2 ⟩♯
+        → ⟨ env γ a b c d m n ⊨̃ prAtL (sh6 q) i3 i2 ⟩♯
         ≡ ((lookup q γ) .fst ≡ pr (c .fst) (d .fst))
     atQ q γ a b c d m n = cong ⟨_⟩♯ (prAtL-adequate (sh6 q) i3 i2 (env γ a b c d m n))
 ```
@@ -723,7 +724,7 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 <!--en-->
 **Lemma** (`maxRead`{.Agda}) The maximum atoms are satisfied exactly when `MaxIs`{.Agda} holds, but the two sides differ in one detail. Satisfaction of a negation lands in the empty type lifted to level `ℓ-suc ℓ`{.Agda}, whereas `MaxIs₀`{.Agda} uses the empty type itself. The reading goes from satisfaction to `MaxIs`{.Agda}.
 <!--zh-->
-**引理** (`maxRead`{.Agda}) 最大值的原子公式恰在 `MaxIs`{.Agda} 成立时被满足，但两边有一个细节不同：否定的满足关系落在提升到层级 `ℓ-suc ℓ`{.Agda} 的空类型中，而 `MaxIs₀`{.Agda} 用的是空类型本身。读法从满足关系走到 `MaxIs`{.Agda}。
+**引理** (`maxRead`{.Agda}) 最大值的原子公式恰在 `MaxIs`{.Agda} 成立时被满足，但两边有一个细节不同：否定的满足关系落在提升到等级 `ℓ-suc ℓ`{.Agda} 的空类型中，而 `MaxIs₀`{.Agda} 用的是空类型本身。读法从满足关系走到 `MaxIs`{.Agda}。
 <!--ja-->
 **補題** (`maxRead`{.Agda}) 最大値の原子論理式が充足されるのは、ちょうど `MaxIs`{.Agda} が成り立つときであるが、両辺は一点だけ異なる。否定の充足はレベル `ℓ-suc ℓ`{.Agda} へ持ち上げた空型に落ちるが、`MaxIs₀`{.Agda} は空型そのものを使う。読みは充足から `MaxIs`{.Agda} へ進む。
 <!--/-->
@@ -784,7 +785,7 @@ Reading the formula back takes some bookkeeping. The environment that holds the 
 <!--/-->
 
 ```agda
-  lt-out : ∀ {k} (p q : Fin k) (γ : Vec S k) → ⟨ γ ⊨ ltAt p q ⟩♯
+  lt-out : ∀ {k} (p q : Fin k) (γ : Vec S k) → ⟨ γ ⊨̃ ltAt p q ⟩♯
          → Lt ((lookup p γ) .fst) ((lookup q γ) .fst)
 ```
 
@@ -854,7 +855,7 @@ The local name `G`{.Agda} is the goal, the proposition `Lt`{.Agda} for the two e
 
 ```agda
   lt-in : ∀ {k} (p q : Fin k) (γ : Vec S k)
-        → Lt ((lookup p γ) .fst) ((lookup q γ) .fst) → ⟨ γ ⊨ ltAt p q ⟩♯
+        → Lt ((lookup p γ) .fst) ((lookup q γ) .fst) → ⟨ γ ⊨̃ ltAt p q ⟩♯
 ```
 
 <!--en-->
@@ -874,7 +875,7 @@ The pattern gives the six witnesses and the five components of the witness of `L
 <!--/-->
 
 ```agda
-  lt-in p q γ = rec♯ ((γ ⊨ ltAt p q) .fst) ((γ ⊨ ltAt p q) .snd)
+  lt-in p q γ = rec♯ ((γ ⊨̃ ltAt p q) .fst) ((γ ⊨̃ ltAt p q) .snd)
     (λ { (a , b , c , d , m , n , (ep , eq' , hM , hN , hO)) →
 ```
 
@@ -950,11 +951,11 @@ godel-in P p q mp mq l = Godel.into P p q mp mq (mp , mq , l)
 ```
 
 <!--en-->
-**Lemma** (`godel-out`{.Agda}) Conversely, if the coded pair of `p`{.Agda} and `q`{.Agda} belongs to `godel P`{.Agda}, then `p`{.Agda} and `q`{.Agda} belong to `P`{.Agda} and `Lt`{.Agda} holds between them. This is `pair-out`{.Agda}, which applies to genuine coded pairs and returns the memberships and the order without a sheaf existential.
+**Lemma** (`godel-out`{.Agda}) Conversely, if the coded pair of `p`{.Agda} and `q`{.Agda} belongs to `godel P`{.Agda}, then `p`{.Agda} and `q`{.Agda} belong to `P`{.Agda} and `Lt`{.Agda} holds between them. This is `Godel.pair-out`{.Agda}, which applies to genuine coded pairs and returns the memberships and the order without a sheaf existential.
 <!--zh-->
-**引理** (`godel-out`{.Agda}) 反过来，若 `p`{.Agda} 与 `q`{.Agda} 的编码有序对属于 `godel P`{.Agda}，则 `p`{.Agda} 与 `q`{.Agda} 属于 `P`{.Agda}，且二者之间满足 `Lt`{.Agda}。这就是 `pair-out`{.Agda}，它适用于真正的编码有序对，并且不经层化存在量化直接返回成员关系与序。
+**引理** (`godel-out`{.Agda}) 反过来，若 `p`{.Agda} 与 `q`{.Agda} 的编码有序对属于 `godel P`{.Agda}，则 `p`{.Agda} 与 `q`{.Agda} 属于 `P`{.Agda}，且二者之间满足 `Lt`{.Agda}。这就是 `Godel.pair-out`{.Agda}，它适用于真正的编码有序对，并且不经层化存在量化直接返回成员关系与序。
 <!--ja-->
-**補題** (`godel-out`{.Agda}) 逆に、`p`{.Agda} と `q`{.Agda} の符号化された順序対が `godel P`{.Agda} に属するなら、`p`{.Agda} と `q`{.Agda} は `P`{.Agda} に属し、それらの間に `Lt`{.Agda} が成り立つ。これは `pair-out`{.Agda} であり、本物の符号化された順序対に適用でき、層化存在量化を介さずに帰属と順序を返す。
+**補題** (`godel-out`{.Agda}) 逆に、`p`{.Agda} と `q`{.Agda} の符号化された順序対が `godel P`{.Agda} に属するなら、`p`{.Agda} と `q`{.Agda} は `P`{.Agda} に属し、それらの間に `Lt`{.Agda} が成り立つ。これは `Godel.pair-out`{.Agda} であり、本物の符号化された順序対に適用でき、層化存在量化を介さずに帰属と順序を返す。
 <!--/-->
 
 ```agda
@@ -1910,29 +1911,29 @@ If `a`{.Agda} belonged to `ω`{.Agda}, that would contradict the hypothesis. If 
 ```
 
 <!--en-->
-**Lemma** (`no-fin`{.Agda}) No infinite ordinal `a`{.Agda} has a coded injection into a finite ordinal `b`{.Agda}. Both are elements of `S`{.Agda}, `a`{.Agda} is not a member of `ω`{.Agda}, and `b`{.Agda} is.
+**Lemma** (`no-fin`{.Agda}) No infinite ordinal `a`{.Agda} has a coded injection into a finite ordinal `b`{.Agda}. Both are elements of `S`{.Agda}, `a`{.Agda} is not a member of `ω`{.Agda}, and `b`{.Agda} is. A member of `ω`{.Agda} is already an ordinal, so no separate ordinality of `b`{.Agda} is assumed.
 <!--zh-->
-**引理** (`no-fin`{.Agda}) 无穷序数 `a`{.Agda} 没有到有限序数 `b`{.Agda} 的编码单射。两者都是 `S`{.Agda} 的元素，`a`{.Agda} 不属于 `ω`{.Agda}，而 `b`{.Agda} 属于 `ω`{.Agda}。
+**引理** (`no-fin`{.Agda}) 无穷序数 `a`{.Agda} 没有到有限序数 `b`{.Agda} 的编码单射。两者都是 `S`{.Agda} 的元素，`a`{.Agda} 不属于 `ω`{.Agda}，而 `b`{.Agda} 属于 `ω`{.Agda}。`ω`{.Agda} 的成员本身就是序数，所以不另外假设 `b`{.Agda} 的序数性。
 <!--ja-->
-**補題** (`no-fin`{.Agda}) 無限順序数 `a`{.Agda} から有限順序数 `b`{.Agda} への符号化された単射は存在しない。どちらも `S`{.Agda} の要素であり、`a`{.Agda} は `ω`{.Agda} に属さず、`b`{.Agda} は `ω`{.Agda} に属する。
+**補題** (`no-fin`{.Agda}) 無限順序数 `a`{.Agda} から有限順序数 `b`{.Agda} への符号化された単射は存在しない。どちらも `S`{.Agda} の要素であり、`a`{.Agda} は `ω`{.Agda} に属さず、`b`{.Agda} は `ω`{.Agda} に属する。`ω`{.Agda} の要素はそれ自体順序数なので、`b`{.Agda} の順序数性は別に仮定しない。
 <!--/-->
 
 ```agda
 no-fin : (a b : S) → IsOrd (a .fst) → (a .fst ∈ᵗ ω → ⊥₀)
-       → IsOrd (b .fst) → b .fst ∈ᵗ ω → InjL a b → ⊥₀
+       → b .fst ∈ᵗ ω → InjL a b → ⊥₀
 ```
 
 <!--en-->
-**Proof** The statement `InjL a b`{.Agda} is a sheaf existential and the goal is the empty type, so `absurd♯`{.Agda} reduces the claim to a refutation for each graph `c`{.Agda}. For a given graph, the diagonal `x ↦ (h c x , h c x)`{.Agda} maps `ω`{.Agda} into the square of the finite ordinal `b`{.Agda}, and `finite-excl-ω`{.Agda} excludes such an injection.
+**Proof** The statement `InjL a b`{.Agda} is a sheaf existential and the goal is the empty type, so `absurd♯`{.Agda} reduces the claim to a refutation for each graph `c`{.Agda}. For a given graph, the diagonal `λ x → (h c x , h c x)`{.Agda} maps `ω`{.Agda} into the square of the finite ordinal `b`{.Agda}, and `finite-excl-ω`{.Agda} excludes such an injection.
 <!--zh-->
-**证明** 陈述 `InjL a b`{.Agda} 是层化存在量化，而目标是空类型，所以 `absurd♯`{.Agda} 把断言化归为对每张图 `c`{.Agda} 的反驳。对给定的图，对角映射 `x ↦ (h c x , h c x)`{.Agda} 把 `ω`{.Agda} 映入有限序数 `b`{.Agda} 的平方，而 `finite-excl-ω`{.Agda} 排除这样的单射。
+**证明** 陈述 `InjL a b`{.Agda} 是层化存在量化，而目标是空类型，所以 `absurd♯`{.Agda} 把断言化归为对每张图 `c`{.Agda} 的反驳。对给定的图，对角映射 `λ x → (h c x , h c x)`{.Agda} 把 `ω`{.Agda} 映入有限序数 `b`{.Agda} 的平方，而 `finite-excl-ω`{.Agda} 排除这样的单射。
 <!--ja-->
-**証明** 主張 `InjL a b`{.Agda} は層化存在量化であり、目標は空型なので、`absurd♯`{.Agda} は主張を各グラフ `c`{.Agda} に対する反駁へ帰着させる。与えられたグラフについて、対角写像 `x ↦ (h c x , h c x)`{.Agda} は `ω`{.Agda} を有限順序数 `b`{.Agda} の平方へ写し、`finite-excl-ω`{.Agda} がそのような単射を排除する。
+**証明** 主張 `InjL a b`{.Agda} は層化存在量化であり、目標は空型なので、`absurd♯`{.Agda} は主張を各グラフ `c`{.Agda} に対する反駁へ帰着させる。与えられたグラフについて、対角写像 `λ x → (h c x , h c x)`{.Agda} は `ω`{.Agda} を有限順序数 `b`{.Agda} の平方へ写し、`finite-excl-ω`{.Agda} がそのような単射を排除する。
 <!--/-->
 
 ```agda
-no-fin a b oa a∉ω ob b∈ω = absurd♯ (λ c →
-  finite-excl-ω (b .fst) ob b∈ω (λ x → h c x , h c x)
+no-fin a b oa a∉ω b∈ω = absurd♯ (λ c →
+  finite-excl-ω (b .fst) b∈ω (λ x → h c x , h c x)
 ```
 
 <!--en-->
@@ -1993,9 +1994,9 @@ The induction below applies the square law at a cardinal `μ`{.Agda} that is equ
 <summary class="submodule-fold-heading">
 ```agda
 module ProdMap (a b F : S)
-               (sv : ⟨ (F ∷ a ∷ []) ⊨ svAt zero ⟩♯)
-               (dm : ⟨ (F ∷ a ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-               (ij : ⟨ (F ∷ a ∷ []) ⊨ injAt zero ⟩♯)
+               (sv : ⟨ (F ∷ a ∷ []) ⊨̃ svAt zero ⟩♯)
+               (dm : ⟨ (F ∷ a ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+               (ij : ⟨ (F ∷ a ∷ []) ⊨̃ injAt zero ⟩♯)
                (ran : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst
                     → y .fst ∈ᵗ b .fst) where
 ```
@@ -2211,7 +2212,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 
 ```agda
       at1 : (q p x y x' y' : S)
-          → ⟨ env₄ q p x y x' y' ⊨ prAtL i5 i3 i2 ⟩♯ ≡ (p .fst ≡ pr (x .fst) (y .fst))
+          → ⟨ env₄ q p x y x' y' ⊨̃ prAtL i5 i3 i2 ⟩♯ ≡ (p .fst ≡ pr (x .fst) (y .fst))
       at1 q p x y x' y' = cong ⟨_⟩♯ (prAtL-adequate i5 i3 i2 (env₄ q p x y x' y'))
 ```
 
@@ -2225,7 +2226,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 
 ```agda
       at2 : (q p x y x' y' : S)
-          → ⟨ env₄ q p x y x' y' ⊨ prAtL i4 i1 i0 ⟩♯ ≡ (q .fst ≡ pr (x' .fst) (y' .fst))
+          → ⟨ env₄ q p x y x' y' ⊨̃ prAtL i4 i1 i0 ⟩♯ ≡ (q .fst ≡ pr (x' .fst) (y' .fst))
       at2 q p x y x' y' = cong ⟨_⟩♯ (prAtL-adequate i4 i1 i0 (env₄ q p x y x' y'))
 ```
 
@@ -2239,7 +2240,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 
 ```agda
       at3 : (q p x y x' y' : S)
-          → ⟨ env₄ q p x y x' y' ⊨ appC F i3 i1 ⟩♯ ≡ (pr (x .fst) (x' .fst) ∈ᵗ F .fst)
+          → ⟨ env₄ q p x y x' y' ⊨̃ appC F i3 i1 ⟩♯ ≡ (pr (x .fst) (x' .fst) ∈ᵗ F .fst)
       at3 q p x y x' y' = cong ⟨_⟩♯ (appC-adequate F i3 i1 (env₄ q p x y x' y'))
 ```
 
@@ -2253,7 +2254,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 
 ```agda
       at4 : (q p x y x' y' : S)
-          → ⟨ env₄ q p x y x' y' ⊨ appC F i2 i0 ⟩♯ ≡ (pr (y .fst) (y' .fst) ∈ᵗ F .fst)
+          → ⟨ env₄ q p x y x' y' ⊨̃ appC F i2 i0 ⟩♯ ≡ (pr (y .fst) (y' .fst) ∈ᵗ F .fst)
       at4 q p x y x' y' = cong ⟨_⟩♯ (appC-adequate F i2 i0 (env₄ q p x y x' y'))
 ```
 
@@ -2266,7 +2267,7 @@ The environment that holds the four witnesses puts the newest first, followed by
 <!--/-->
 
 ```agda
-    mapFo-out : (q p : S) → ⟨ (q ∷ p ∷ []) ⊨ mapFo ⟩♯
+    mapFo-out : (q p : S) → ⟨ (q ∷ p ∷ []) ⊨̃ mapFo ⟩♯
               → ∥ Σ[ x ∶ S ] Σ[ y ∶ S ] Σ[ x' ∶ S ] Σ[ y' ∶ S ] Chain q p x y x' y' ∥♯[ ℓ ]
 ```
 
@@ -2321,7 +2322,7 @@ The local name `G`{.Agda} is the goal.
 <!--/-->
 
 ```agda
-    mapFo-in : (q p x y x' y' : S) → Chain q p x y x' y' → ⟨ (q ∷ p ∷ []) ⊨ mapFo ⟩♯
+    mapFo-in : (q p x y x' y' : S) → Chain q p x y x' y' → ⟨ (q ∷ p ∷ []) ⊨̃ mapFo ⟩♯
     mapFo-in q p x y x' y' (h1 , h2 , h3 , h4) =
       ∣ x , ∣ y , ∣ x' , ∣ y'
 ```
@@ -2350,7 +2351,7 @@ The local name `G`{.Agda} is the goal.
 <!--/-->
 
 ```agda
-  only : (p : S) (mp : Mem p) (q : S) → ⟨ (q ∷ p ∷ []) ⊨ mapFo ⟩♯ → q ≡ fn p mp
+  only : (p : S) (mp : Mem p) (q : S) → ⟨ (q ∷ p ∷ []) ⊨̃ mapFo ⟩♯ → q ≡ fn p mp
   only p mp q h = rec♯ ((q ≡ fn p mp) , isSetS q (fn p mp)) (nullPathL q (fn p mp))
     step (mapFo-out q p h)
     where
@@ -2730,7 +2731,7 @@ The successor atom is satisfied exactly when `y`{.Agda} is the successor of `x`{
 
 ```agda
     private
-      sa : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨ sucAtL (suc zero) zero ⟩♯ ≡ (y .fst ≡ sucV (x .fst))
+      sa : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨̃ sucAtL (suc zero) zero ⟩♯ ≡ (y .fst ≡ sucV (x .fst))
       sa y x = cong ⟨_⟩♯ (sucAtL-adequate (suc zero) zero (y ∷ x ∷ []))
 ```
 
@@ -2743,7 +2744,7 @@ The successor atom is satisfied exactly when `y`{.Agda} is the successor of `x`{
 <!--/-->
 
 ```agda
-    graph-out : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → ∥ Wit₀ y x ∥♯[ ℓ ]
+    graph-out : (y x : S) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯ → ∥ Wit₀ y x ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -2782,7 +2783,7 @@ The other two cases lie under one more sheaf existential, opened by `map♯`{.Ag
 <!--/-->
 
 ```agda
-    in-fin : (y x : S) → x .fst ∈ᵗ ω → y .fst ≡ sucV (x .fst) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯
+    in-fin : (y x : S) → x .fst ∈ᵗ ω → y .fst ≡ sucV (x .fst) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯
     in-fin y x k e = ∣ inl (k , transport (sym (sa y x)) e) ∣♯
 ```
 
@@ -2796,7 +2797,7 @@ The other two cases lie under one more sheaf existential, opened by `map♯`{.Ag
 
 ```agda
     in-mid : (y x : S) → (x .fst ∈ᵗ ω → ⊥₀) → x .fst ∈ᵗ m → y .fst ≡ x .fst
-           → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯
+           → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯
     in-mid y x n k e = ∣ inr ∣ inl ((λ hx → lift (n hx)) , (k , e)) ∣♯ ∣♯
 ```
 
@@ -2809,7 +2810,7 @@ The other two cases lie under one more sheaf existential, opened by `map♯`{.Ag
 <!--/-->
 
 ```agda
-    in-top : (y x : S) → x .fst ≡ m → y .fst ≡ ∅ → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯
+    in-top : (y x : S) → x .fst ≡ m → y .fst ≡ ∅ → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯
     in-top y x q e = ∣ inr ∣ inr (q , e) ∣♯ ∣♯
 ```
 
@@ -2824,7 +2825,7 @@ The satisfaction of the graph at an input `x`{.Agda} and a candidate image `y`{.
 ```agda
   private
     Sat : S → S → hProp (ℓ-suc ℓ)
-    Sat x y = ((y ∷ x ∷ []) ⊨ graph) .fst
+    Sat x y = ((y ∷ x ∷ []) ⊨̃ graph) .fst
 ```
 
 <!--en-->
@@ -2935,7 +2936,7 @@ The first witness is the top case. Against a finite case it contradicts `ω-fin`
 ```agda
   opaque
     choose : (x : S) → Mem x → Σ[ y ∶ S ] ⟨ Sat x y ⟩
-    choose x h = extract isSheafL (Sat x) (λ y → ((y ∷ x ∷ []) ⊨ graph) .snd) (uniq x) (exists x h)
+    choose x h = extract isSheafL (Sat x) (λ y → ((y ∷ x ∷ []) ⊨̃ graph) .snd) (uniq x) (exists x h)
 ```
 
 <!--en-->
@@ -2961,7 +2962,7 @@ The proof that the extracted image satisfies the graph is the field `defines`{.A
 <!--/-->
 
 ```agda
-    defines : (x : S) (h : Mem x) → ⟨ (fn x h ∷ x ∷ []) ⊨ graph ⟩♯
+    defines : (x : S) (h : Mem x) → ⟨ (fn x h ∷ x ∷ []) ⊨̃ graph ⟩♯
     defines x h = choose x h .snd
 ```
 
@@ -2974,7 +2975,7 @@ Uniqueness of the satisfying values gives the field `only`{.Agda}: any `y`{.Agda
 <!--/-->
 
 ```agda
-    only : (x : S) (h : Mem x) (y : S) → ⟨ (y ∷ x ∷ []) ⊨ graph ⟩♯ → y ≡ fn x h
+    only : (x : S) (h : Mem x) (y : S) → ⟨ (y ∷ x ∷ []) ⊨̃ graph ⟩♯ → y ≡ fn x h
     only x h y hy = uniq x y (fn x h) hy (defines x h)
 ```
 
@@ -3459,7 +3460,7 @@ The representative `μ`{.Agda} is not finite. If it were, the injection of `γ`{
 
 ```agda
       μ∉ω : μ .fst ∈ᵗ ω → ⊥₀
-      μ∉ω h = no-fin γ μ oγ γ∉ω oμ h γ↪μ
+      μ∉ω h = no-fin γ μ oγ γ∉ω h γ↪μ
 ```
 
 <!--en-->
@@ -3696,20 +3697,17 @@ Let `mx p`{.Agda} be the larger of the two coordinates of the pair presented by 
 ```
 
 <!--en-->
-**Proof** The set `g`{.Agda} is the successor of the finite ordinal `mV p`{.Agda}, so it is an ordinal as well.
+**Proof** Let `g`{.Agda} be the successor of the finite ordinal `mV p`{.Agda}.
 <!--zh-->
-**证明** 集合 `g`{.Agda} 是有限序数 `mV p`{.Agda} 的后继，所以也是序数。
+**证明** 设 `g`{.Agda} 是有限序数 `mV p`{.Agda} 的后继。
 <!--ja-->
-**証明** 集合 `g`{.Agda} は有限順序数 `mV p`{.Agda} の後者なので、やはり順序数である。
+**証明** `g`{.Agda} を有限順序数 `mV p`{.Agda} の後者とする。
 <!--/-->
 
 ```agda
     where
     g : V♯
     g = sucV (mV p)
-
-    og : IsOrd g
-    og = suc-ord (ω-mem-ord (mV p) m∈ω)
 ```
 
 <!--en-->
@@ -3735,7 +3733,7 @@ The collapse value cannot contain `ω`{.Agda}. Assume it does. Then every index 
 
 ```agda
     refute : ((z : V♯) → z ∈ᵗ ω → z ∈ᵗ C.col p) → ⊥₀
-    refute sub = finite-excl-ω g og g∈ω f f-inj
+    refute sub = finite-excl-ω g g∈ω f f-inj
       where
 ```
 
@@ -4144,13 +4142,13 @@ square-law-L κ oκ cκ ω∈κ = pair-law κ oκ cκ (λ κ∈ω → ∈-irrefl
 <!--en-->
 ## Recap
 
-The chapter proves the square law for the infinite cardinals of `L`. The product of a cardinal with itself is a set of `L` (`prodL`{.Agda}), whose members are read back as pairs of indices (`prodL-fst`{.Agda}). The Gödel order is written as a formula (`ltAt`{.Agda}) and separated as the set `godel`{.Agda}, and the module `Order`{.Agda} identifies it with the external Gödel order. The module `Coll`{.Agda} transfers well-foundedness, transitivity and trichotomy, and collapses the product to its order type with a coded injection (`injL-ot`{.Agda}). The counting tools (`no-fin`{.Agda}, `coded→ambient`{.Agda}), the product of injections (`prod-inj`{.Agda}) and the shift (`Shift`{.Agda}) feed the module `Step`{.Agda}, in which every collapse value is bounded below the cardinal, so the order type is contained in it. Null resizing is consumed by the separations and the replacements of arbitrary formulas that build these sets. The next chapter, on least witnesses, turns pointwise existence of witnesses into a definable map.
+The chapter proves the square law for the infinite cardinals of `L`. The product of a cardinal with itself is a set of `L` (`prodL`{.Agda}), whose members are read back as pairs of indices (`prodL-fst`{.Agda}). The Gödel order is written as a formula (`ltAt`{.Agda}) and separated as the set `godel`{.Agda}, and the module `Order`{.Agda} identifies it with the external Gödel order. The module `Coll`{.Agda} transfers well-foundedness, transitivity and trichotomy, and collapses the product to its order type with a coded injection (`injL-ot`{.Agda}). The counting tools (`no-fin`{.Agda}, `coded→ambient`{.Agda}), the product of injections (`prod-inj`{.Agda}) and the shift (`Shift`{.Agda}) feed the module `Step`{.Agda}, in which every collapse value is bounded below the cardinal, so the order type is contained in it. The description principle is consumed by the separations and the replacements of arbitrary formulas that build these sets. The next chapter, on least witnesses, turns pointwise existence of witnesses into a definable map.
 <!--zh-->
 ## 小结
 
-本章证明了 `L` 中无穷基数的平方律。基数与自身的乘积是 `L` 的集合 (`prodL`{.Agda})，它的成员可以读回为指标有序对 (`prodL-fst`{.Agda})。Gödel 序写成公式 (`ltAt`{.Agda})，并分离为集合 `godel`{.Agda}，模块 `Order`{.Agda} 把它与外部的 Gödel 序等同。模块 `Coll`{.Agda} 传递良基性、传递性与三分律，并把乘积塌缩到它的序型，同时给出编码单射 (`injL-ot`{.Agda})。计数工具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、单射的乘积 (`prod-inj`{.Agda}) 与移位 (`Shift`{.Agda}) 供给模块 `Step`{.Agda}，在其中每个塌缩值都被界在基数之下，于是序型包含在基数之中。零化命题降级用于构造这些集合所用的、对任意公式的分离与替换。下一章关于最小见证，把逐点的见证存在性转化为可定义映射。
+本章证明了 `L` 中无穷基数的平方律。基数与自身的乘积是 `L` 的集合 (`prodL`{.Agda})，它的成员可以读回为指标有序对 (`prodL-fst`{.Agda})。Gödel 序写成公式 (`ltAt`{.Agda})，并分离为集合 `godel`{.Agda}，模块 `Order`{.Agda} 把它与外部的 Gödel 序等同。模块 `Coll`{.Agda} 传递良基性、传递性与三分律，并把乘积塌缩到它的序型，同时给出编码单射 (`injL-ot`{.Agda})。计数工具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、单射的乘积 (`prod-inj`{.Agda}) 与移位 (`Shift`{.Agda}) 供给模块 `Step`{.Agda}，在其中每个塌缩值都被界在基数之下，于是序型包含在基数之中。描述原理用于构造这些集合所用的、对任意公式的分离与替换。下一章关于最小见证，把逐点的见证存在性转化为可定义映射。
 <!--ja-->
 ## まとめ
 
-本章は `L` の無限基数に対する平方律を証明した。基数とそれ自身の積は `L` の集合であり (`prodL`{.Agda})、その要素は添字の順序対として読み戻される (`prodL-fst`{.Agda})。Gödel 順序は論理式として書かれ (`ltAt`{.Agda})、集合 `godel`{.Agda} として分出され、モジュール `Order`{.Agda} がそれを外部の Gödel 順序と同一視する。モジュール `Coll`{.Agda} は整礎性、推移性、三分律を移し、積をその順序型へ崩壊させて、符号化された単射 (`injL-ot`{.Agda}) を与える。数え上げの道具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、単射の積 (`prod-inj`{.Agda})、移動 (`Shift`{.Agda}) がモジュール `Step`{.Agda} を支え、そこですべての崩壊値が基数より下に抑えられ、順序型は基数に含まれる。零化命題リサイズは、これらの集合を作る任意の論理式に対する分出と置換で消費される。次の章は最小の証人を扱い、各点での証人の存在を定義可能な写像に変える。
+本章は `L` の無限基数に対する平方律を証明した。基数とそれ自身の積は `L` の集合であり (`prodL`{.Agda})、その要素は添字の順序対として読み戻される (`prodL-fst`{.Agda})。Gödel 順序は論理式として書かれ (`ltAt`{.Agda})、集合 `godel`{.Agda} として分出され、モジュール `Order`{.Agda} がそれを外部の Gödel 順序と同一視する。モジュール `Coll`{.Agda} は整礎性、推移性、三分律を移し、積をその順序型へ崩壊させて、符号化された単射 (`injL-ot`{.Agda}) を与える。数え上げの道具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、単射の積 (`prod-inj`{.Agda})、移動 (`Shift`{.Agda}) がモジュール `Step`{.Agda} を支え、そこですべての崩壊値が基数より下に抑えられ、順序型は基数に含まれる。記述原理は、これらの集合を作る任意の論理式に対する分出と置換で消費される。次の章は最小の証人を扱い、各点での証人の存在を定義可能な写像に変える。
 <!--/-->

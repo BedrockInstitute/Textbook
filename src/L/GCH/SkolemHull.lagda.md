@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds the Skolem hull of a starting set inside a constructible stage, proves that the hull is an elementary substructure of the stage, and collapses it onto a transitive set by the Mostowski collapse, a membership-preserving bijection (`CollapseIso`{.Agda}). It also records how satisfaction and bounded formulas travel across the collapse. These are the ingredients of the condensation argument for the constructible hierarchy. The hull cannot be defined by choosing a witness for every existential formula, since a formula that may or may not be satisfiable offers no decision and the metatheory has no excluded middle. The chapter replaces the choice by a well-order of the stage and by a specification of the least witness that determines it uniquely. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter builds the Skolem hull of a starting set inside a constructible stage, proves that the hull is an elementary substructure of the stage, and collapses it onto a transitive set by the Mostowski collapse, a membership-preserving bijection (`CollapseIso`{.Agda}). It also records how satisfaction and bounded formulas travel across the collapse. These are the ingredients of the condensation argument for the constructible hierarchy. The hull cannot be defined by choosing a witness for every existential formula, since a formula that may or may not be satisfiable offers no decision and the metatheory has no excluded middle. The chapter replaces the choice by a well-order of the stage and by a specification of the least witness that determines it uniquely. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章在可构造[层]{.term-ref #stage}内对起始集合作 Skolem 壳，证明壳在该[层]{.term-ref #stage}中是初等子结构，再经 Mostowski 塌缩这一保持成员关系的双射把它塌缩到传递集上 (`CollapseIso`{.Agda})，并整理满足关系与有界公式如何跨过这次塌缩。这些是可构造层级的凝聚论证的组成部分。壳不能靠为每条存在公式选一个见证来定义：一条公式可满足与否并无判定，而元理论中没有排中律。本章用[层]{.term-ref #stage}上的良序，以及唯一确定最小见证的规格来代替这种选择。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在可构造[层]{.term-ref #stage}内对起始集合作 Skolem 壳，证明壳在该[层]{.term-ref #stage}中是初等子结构，再经 Mostowski 塌缩这一保持成员关系的双射把它塌缩到传递集上 (`CollapseIso`{.Agda})，并整理满足关系与有界公式如何跨过这次塌缩。这些是可构造层级的凝聚论证的组成部分。壳不能靠为每条存在公式选一个见证来定义：一条公式可满足与否并无判定，而元理论中没有排中律。本章用[层]{.term-ref #stage}上的良序，以及唯一确定最小见证的规格来代替这种选择。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、構成可能段階の中で始集合の Skolem 包を作り、包がその段階の初等部分構造であることを示し、所属を保つ全単射である Mostowski 崩壊によって推移的集合へ崩壊させる (`CollapseIso`{.Agda})。また、充足関係と有界論理式が崩壊を越えてどう移るかを整理する。これらは構成可能階層の凝縮の議論を構成する部品である。包は、存在論理式ごとに証人を一つ選ぶことでは定義できない。充足可能かどうか分からない論理式には判定がなく、メタ理論には排中律がないからである。本章は、この選択を、段階の整列順序と、最小の証人を一意に定める仕様で置き換える。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、構成可能段階の中で始集合の Skolem 包を作り、包がその段階の初等部分構造であることを示し、所属を保つ全単射である Mostowski 崩壊によって推移的集合へ崩壊させる (`CollapseIso`{.Agda})。また、充足関係と有界論理式が崩壊を越えてどう移るかを整理する。これらは構成可能階層の凝縮の議論を構成する部品である。包は、存在論理式ごとに証人を一つ選ぶことでは定義できない。充足可能かどうか分からない論理式には判定がなく、メタ理論には排中律がないからである。本章は、この選択を、段階の整列順序と、最小の証人を一意に定める仕様で置き換える。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -31,8 +31,8 @@ module L.GCH.SkolemHull {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull; extract )
-open import Base.InternalLEM using ( hasSize; null→stableˢ; byCasesˢ )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import Base.InternalClassical using ( hasSize; null→stableˢ; byCasesˢ )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
 open import FOL.Syntax using
   ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
@@ -45,18 +45,18 @@ open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapTm; mapFo-comp; embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀; ⊨-map )
 open import V.Hierarchy {ℓ}
-  using ( V♯; _∈_; sett; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionality; ∈-small; locallySmall )
+  using ( V♯; _∈_; sett; 𝒮̃ᵥ; isSheafV♯; extensionality; ∈-small )
 open import V.Model {ℓ} using ( Δ₀-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫≃; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; singl←; sucV; ω; separateˢ; separateˢ→; separateˢ← )
 open import V.Collapse {ℓ} Ω♯r using ( module Collapse; isExt; isTrans )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅∈𝒟ₒ; Lset-suc )
+open import V.Ordinal {ℓ} Ω♯r using ( isTransV; IsOrd; mem-ord; ω-ord; #∈ω; ∅-ord )
+open import V.Rank {ℓ} Ω♯r using ( rank-fix )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isTransV; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; Lset-trans )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; ω-ord; #∈ω; ∅-ord )
+  using ( 𝒮̃ʟ; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; Lset-trans )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; rank-Lset; φ-ord; φ-ord-Δ₀ )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
-open import L.Rank {ℓ} Ω♯r using ( rank-fix )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; isPropIsLeast; isPropLeastOf; nullIsLeast; extractLeast )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
@@ -67,20 +67,20 @@ open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( _∪_; cup-out; c
 <!--en-->
 ## Satisfaction in the cumulative hierarchy
 
-The [cumulative hierarchy]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} is a structure whose truth values are null propositions: `𝒮ᵥ`{.Agda} interprets equality and membership in `Ω♯⁺ ℓ`{.Agda}, and `sheafTruth V♯`{.Agda} supplies the connectives and quantifiers of the logic of null propositions. A formula therefore has a satisfaction in `V♯`{.Agda} with values in `Ω♯⁺ ℓ`{.Agda}, and this is the notion of truth that the hull and its collapse have to respect. Three `open` declarations fix the notation: the fields of `𝒮ᵥ`{.Agda}, including the carrier `S`{.Agda}; the underlying type `x ∈ᵗ y`{.Agda} of a membership truth value; and the connectives of null propositions.
+The [cumulative hierarchy]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} is a structure whose truth values are null propositions: `𝒮̃ᵥ`{.Agda} interprets equality and membership in `Ω♯⁺ ℓ`{.Agda}, and `sheafTruth V♯`{.Agda} supplies the connectives and quantifiers of the logic of null propositions. A formula therefore has a satisfaction in `V♯`{.Agda} with values in `Ω♯⁺ ℓ`{.Agda}, and this is the notion of truth that the hull and its collapse have to respect. Three `open` declarations fix the notation: the fields of `𝒮̃ᵥ`{.Agda}, including the carrier `S`{.Agda}; the underlying type `x ∈ᵗ y`{.Agda} of a membership truth value; and the connectives of null propositions.
 <!--zh-->
 ## 累积层级中的满足关系
 
-[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 是一个以零化命题为真值的结构：`𝒮ᵥ`{.Agda} 在 `Ω♯⁺ ℓ`{.Agda} 中解释相等与成员关系，`sheafTruth V♯`{.Agda} 提供零化命题逻辑的联结词与量词。因此，公式在 `V♯`{.Agda} 中有取值于 `Ω♯⁺ ℓ`{.Agda} 的满足关系，壳及其塌缩必须尊重的正是这种真。三个 `open` 声明固定了记号：`𝒮ᵥ`{.Agda} 的字段，其中包括载体 `S`{.Agda}；成员关系真值的底层类型 `x ∈ᵗ y`{.Agda}；以及零化命题的联结词。
+[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 是一个以零化命题为真值的结构：`𝒮̃ᵥ`{.Agda} 在 `Ω♯⁺ ℓ`{.Agda} 中解释相等与成员关系，`sheafTruth V♯`{.Agda} 提供零化命题逻辑的联结词与量词。因此，公式在 `V♯`{.Agda} 中有取值于 `Ω♯⁺ ℓ`{.Agda} 的满足关系，壳及其塌缩必须尊重的正是这种真。三个 `open` 声明固定了记号：`𝒮̃ᵥ`{.Agda} 的字段，其中包括载体 `S`{.Agda}；成员关系真值的底层类型 `x ∈ᵗ y`{.Agda}；以及零化命题的联结词。
 <!--ja-->
 ## 累積階層での充足関係
 
-[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} は、零化命題を真理値とする構造である。`𝒮ᵥ`{.Agda} は等号と所属を `Ω♯⁺ ℓ`{.Agda} で解釈し、`sheafTruth V♯`{.Agda} は零化命題の論理の結合子と量化子を供給する。したがって論理式は `V♯`{.Agda} で、`Ω♯⁺ ℓ`{.Agda} に値をとる充足関係をもち、包とその崩壊が尊重しなければならない真はこれである。三つの `open` 宣言が記法を定める。台 `S`{.Agda} を含む `𝒮ᵥ`{.Agda} のフィールド、所属の真理値の基礎型 `x ∈ᵗ y`{.Agda}、そして零化命題の結合子である。
+[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} は、零化命題を真理値とする構造である。`𝒮̃ᵥ`{.Agda} は等号と所属を `Ω♯⁺ ℓ`{.Agda} で解釈し、`sheafTruth V♯`{.Agda} は零化命題の論理の結合子と量化子を供給する。したがって論理式は `V♯`{.Agda} で、`Ω♯⁺ ℓ`{.Agda} に値をとる充足関係をもち、包とその崩壊が尊重しなければならない真はこれである。三つの `open` 宣言が記法を定める。台 `S`{.Agda} を含む `𝒮̃ᵥ`{.Agda} のフィールド、所属の真理値の基礎型 `x ∈ᵗ y`{.Agda}、そして零化命題の結合子である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -97,16 +97,16 @@ open import Cubical.Data.Vec using ( _++_ )
 ```
 
 <!--en-->
-Three aliases give the readings of formulas that the chapter needs. `SemV`{.Agda} is the satisfaction of `V♯`{.Agda}, kept only in its module `At`{.Agda}: `At K ι`{.Agda} interprets formulas with constant names from a type `K`{.Agda} by a map `ι : K → S`{.Agda}. `CS.S`{.Agda} is the carrier of the structure `𝒮ʟ`{.Agda} of constructible sets. `Cnt`{.Agda} supplies `erase`{.Agda}, which turns a formula over `CS.S`{.Agda} with no constant occurrence into a formula over the empty alphabet, and `erase-inv`{.Agda}, which shows that relabelling along the empty map returns the original formula.
+Three aliases give the readings of formulas that the chapter needs. `SemV`{.Agda} is the satisfaction of `V♯`{.Agda}, kept only in its module `At`{.Agda}: `At K ι`{.Agda} interprets formulas with constant names from a type `K`{.Agda} by a map `ι : K → S`{.Agda}. `CS.S`{.Agda} is the carrier of the structure `𝒮̃ʟ`{.Agda} of constructible sets. `Cnt`{.Agda} supplies `erase`{.Agda}, which turns a formula over `CS.S`{.Agda} with no constant occurrence into a formula over the empty alphabet, and `erase-inv`{.Agda}, which shows that relabelling along the empty map returns the original formula.
 <!--zh-->
-三个别名给出本章需要的公式读法。`SemV`{.Agda} 是 `V♯`{.Agda} 的满足关系，只保留它的模块 `At`{.Agda}：`At K ι`{.Agda} 用映射 `ι : K → S`{.Agda} 解释常元名取自类型 `K`{.Agda} 的公式。`CS.S`{.Agda} 是可构造集合的结构 `𝒮ʟ`{.Agda} 的载体。`Cnt`{.Agda} 提供 `erase`{.Agda} 和 `erase-inv`{.Agda}：前者把 `CS.S`{.Agda} 上没有常元出现的公式变成空字母表上的公式，后者说明沿空映射常元改名会得回原来的公式。
+三个别名给出本章需要的公式读法。`SemV`{.Agda} 是 `V♯`{.Agda} 的满足关系，只保留它的模块 `At`{.Agda}：`At K ι`{.Agda} 用映射 `ι : K → S`{.Agda} 解释常元名取自类型 `K`{.Agda} 的公式。`CS.S`{.Agda} 是可构造集合的结构 `𝒮̃ʟ`{.Agda} 的载体。`Cnt`{.Agda} 提供 `erase`{.Agda} 和 `erase-inv`{.Agda}：前者把 `CS.S`{.Agda} 上没有常元出现的公式变成空字母表上的公式，后者说明沿空映射常元改名会得回原来的公式。
 <!--ja-->
-三つの別名が、本章で必要な論理式の読み方を与える。`SemV`{.Agda} は `V♯`{.Agda} の充足関係で、そのモジュール `At`{.Agda} だけを残す。`At K ι`{.Agda} は、定数名が型 `K`{.Agda} に属する論理式を、写像 `ι : K → S`{.Agda} で解釈する。`CS.S`{.Agda} は構成可能集合の構造 `𝒮ʟ`{.Agda} の台である。`Cnt`{.Agda} は `erase`{.Agda} と `erase-inv`{.Agda} を供給する。前者は、`CS.S`{.Agda} 上で定数が出現しない論理式を空のアルファベット上の論理式に変え、後者は、空写像に沿って定数を改名すると元の論理式に戻ることを示す。
+三つの別名が、本章で必要な論理式の読み方を与える。`SemV`{.Agda} は `V♯`{.Agda} の充足関係で、そのモジュール `At`{.Agda} だけを残す。`At K ι`{.Agda} は、定数名が型 `K`{.Agda} に属する論理式を、写像 `ι : K → S`{.Agda} で解釈する。`CS.S`{.Agda} は構成可能集合の構造 `𝒮̃ʟ`{.Agda} の台である。`Cnt`{.Agda} は `erase`{.Agda} と `erase-inv`{.Agda} を供給する。`erase`{.Agda} は、`CS.S`{.Agda} 上で定数が出現しない論理式を空のアルファベット上の論理式に変え、`erase-inv`{.Agda} は、空写像に沿って定数を改名すると元の論理式に戻ることを示す。
 <!--/-->
 
 ```agda
-module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
-module CS = ZFStructure 𝒮ʟ using ( S )
+module SemV = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯) using ( module At )
+module CS = ZFStructure 𝒮̃ʟ using ( S )
 module Cnt = FOL.Manipulation.ConstantOccurrences.ZeroOccurrences CS.S using ( erase; erase-inv )
 ```
 
@@ -123,7 +123,7 @@ The module `TermAlgebra`{.Agda} works in this generality, with a structure `𝒮
 
 模块 `TermAlgebra`{.Agda} 在这个一般性之下工作，以结构 `𝒮`{.Agda} 代替[层]{.term-ref #stage}。它的参数是：结构本身；把载体送入 `V♯`{.Agda} 的映射 `toSet`{.Agda}；载体上的严格良序 `wo`{.Agda}；载体是[层]{.term-ref #sheaf}的证明 `sheafS`{.Agda}；默认元素 `junk`{.Agda}；生成元的类型 `K`{.Agda} 及其到载体的映射 `emb`{.Agda}；与载体等价的小类型 `J`{.Agda}；以及 `small₀`{.Agda}，它说每个无参公式在每个环境中的真值都有小副本。
 <!--ja-->
-## 最小の証人による閉包
+## 最小の証人について集合を閉じる
 
 構造の Skolem 包は、存在論理式の証人を、足りないものがなくなるまで付け加えて得られる。通常の定義は、各論理式と各パラメータの組に証人を一つずつ選ぶ。本書のメタ理論には選択公理も排中律もないので、定義はこの二つを避けなければならない。代わりに二つの事実を使う。第一に、台に整列順序があるので、充足可能な論理式には最小の証人があり、それを選ぶのに選択は要らない。第二に、論理式が充足可能かどうかは判定のない命題だが、その最小の証人の仕様、すなわち「あれば最小の証人、なければ既定の要素」は解がちょうど一つの零化命題であり、[層]{.term-ref #sheaf}の一意な解は層化存在量化から取り出せる。
 
@@ -177,7 +177,7 @@ Inside the module, the carrier of `𝒮`{.Agda} is renamed `S𝒮`{.Agda}, so th
 <!--zh-->
 **定义** (`Code`{.Agda}) 码是命名壳中一个元素的有限树。它或者是 `base k`{.Agda}，对 `k : K`{.Agda} 命名生成元 `emb k`{.Agda}；或者是 `wit k ψ cs`{.Agda}，命名一个见证。在后一种情形中，`ψ`{.Agda} 是含 `suc k`{.Agda} 个自由变元的无参公式，其中第一个是要求见证的变元，`cs`{.Agda} 是 `k`{.Agda} 个参数码组成的向量。码的所有数据都是 `ℓ`{.Agda} 大小的，所以 `Code`{.Agda} 位于 `Type ℓ`{.Agda}，这使壳可以由一个小族呈现。
 <!--ja-->
-**定義** (`Code`{.Agda}) 符号は、包の一つの要素を指す有限の木である。それは `base k`{.Agda} で、`k : K`{.Agda} に対して生成元 `emb k`{.Agda} を指すか、`wit k ψ cs`{.Agda} で、一つの証人を指す。後者では、`ψ`{.Agda} は自由変数を `suc k`{.Agda} 個もつパラメータなしの論理式で、その最初が証人を求める変数であり、`cs`{.Agda} は `k`{.Agda} 個のパラメータの符号のベクトルである。符号のデータはすべて大きさ `ℓ`{.Agda} なので、`Code`{.Agda} は `Type ℓ`{.Agda} にあり、そのおかげで包を小さな族で提示できる。
+**定義** (`Code`{.Agda}) 符号は、包の一つの要素を指す有限の木である。それは `base k`{.Agda} で、`k : K`{.Agda} に対して生成元 `emb k`{.Agda} を指すか、`wit k ψ cs`{.Agda} で、一つの証人を指す。`wit k ψ cs`{.Agda} の場合、`ψ`{.Agda} は自由変数を `suc k`{.Agda} 個もつパラメータなしの論理式で、その最初が証人を求める変数であり、`cs`{.Agda} は `k`{.Agda} 個のパラメータの符号のベクトルである。符号のデータはすべて大きさ `ℓ`{.Agda} なので、`Code`{.Agda} は `Type ℓ`{.Agda} にあり、そのおかげで包を小さな族で提示できる。
 <!--/-->
 
 ```agda
@@ -551,7 +551,7 @@ The module `SatTransfer`{.Agda} proves this once, from the agreement of the atom
 
 以下の二つの議論は、台の間の写像が充足関係を保つという同じ原理を必要とする。包の段階への包含はそのような写像であり、包が初等的であるとは、これが充足関係を保つということである。Mostowski 崩壊も別の例で、崩壊のもとでの充足関係の不変性は同じ主張である。設定も同じである。集合のクラス `MA`{.Agda} と集合 `B`{.Agda} から、`V♯`{.Agda} を `MA`{.Agda} に制限した構造と `B`{.Agda} の要素に制限した構造の二つが得られ、その台が `SA`{.Agda} と `SB`{.Agda} である。写像 `g : SA → SB`{.Agda} は、すべての論理式 `φ`{.Agda} と環境 `δ`{.Agda} について `(δ ⊨ᴬ φ) ≡ (map g δ ⊨ᴮ mapFo g φ)`{.Agda} を満たすことが望まれる。
 
-モジュール `SatTransfer`{.Agda} は、原子論理式の一致と一つの証人の原理から、これを一度に証明する。結合子は `Ω♯⁺ ℓ`{.Agda} で各点ごとに計算されるので、手間がかからない。手間がかかるのは量化子である。目標の論理式 `∃̇ φ`{.Agda} には `g`{.Agda} の像の中にある証人が要り、目標の論理式 `∀̇ φ`{.Agda} は像とは限らない要素にわたる。前者は証人の原理が与え、後者は二重否定除去によって前者に帰着する。二重否定を除去できるのは、目標での充足関係が小さな複製をもつからである。
+モジュール `SatTransfer`{.Agda} は、原子論理式の一致と一つの証人の原理から、これを一度に証明する。結合子は `Ω♯⁺ ℓ`{.Agda} で各点ごとに計算されるので、手間がかからない。手間がかかるのは量化子である。目標の論理式 `∃̇ φ`{.Agda} には `g`{.Agda} の像の中にある証人が要り、目標の論理式 `∀̇ φ`{.Agda} は像とは限らない要素にわたる。`∃̇ φ`{.Agda} の証人は証人の原理が与え、`∀̇ φ`{.Agda} の場合は二重否定除去によって `∃̇ φ`{.Agda} の場合に帰着する。二重否定を除去できるのは、目標での充足関係が小さな複製をもつからである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -601,16 +601,16 @@ module SatTransfer (MA : S → hProp (ℓ-suc ℓ)) (B : S) where
 ```
 
 <!--en-->
-The restricted structures `𝒮ᵥ ↾ MA`{.Agda} and `𝒮ᵥ ↾ MB`{.Agda} read the membership and equality of `V♯`{.Agda} at the first components of their carrier elements. Their satisfaction relations are brought in through `sheafTruth`{.Agda}, again only as modules `At`{.Agda}.
+The restricted structures `𝒮̃ᵥ ↾ MA`{.Agda} and `𝒮̃ᵥ ↾ MB`{.Agda} read the membership and equality of `V♯`{.Agda} at the first components of their carrier elements. Their satisfaction relations are brought in through `sheafTruth`{.Agda}, again only as modules `At`{.Agda}.
 <!--zh-->
-限制结构 `𝒮ᵥ ↾ MA`{.Agda} 与 `𝒮ᵥ ↾ MB`{.Agda} 在载体元素的第一分量上读取 `V♯`{.Agda} 的成员关系与相等。它们的满足关系经由 `sheafTruth`{.Agda} 引入，同样只保留模块 `At`{.Agda}。
+限制结构 `𝒮̃ᵥ ↾ MA`{.Agda} 与 `𝒮̃ᵥ ↾ MB`{.Agda} 在载体元素的第一分量上读取 `V♯`{.Agda} 的成员关系与相等。它们的满足关系经由 `sheafTruth`{.Agda} 引入，同样只保留模块 `At`{.Agda}。
 <!--ja-->
-制限された構造 `𝒮ᵥ ↾ MA`{.Agda} と `𝒮ᵥ ↾ MB`{.Agda} は、台の要素の第一成分で `V♯`{.Agda} の所属と等号を読む。それらの充足関係は `sheafTruth`{.Agda} を通して導入され、ここでもモジュール `At`{.Agda} だけを残す。
+制限された構造 `𝒮̃ᵥ ↾ MA`{.Agda} と `𝒮̃ᵥ ↾ MB`{.Agda} は、台の要素の第一成分で `V♯`{.Agda} の所属と等号を読む。それらの充足関係は `sheafTruth`{.Agda} を通して導入され、ここでもモジュール `At`{.Agda} だけを残す。
 <!--/-->
 
 ```agda
-  module SemA = FOL.Semantics (𝒮ᵥ ↾ MA) (sheafTruth SA) using ( module At )
-  module SemB = FOL.Semantics (𝒮ᵥ ↾ MB) (sheafTruth SB) using ( module At )
+  module SemA = FOL.Semantics (𝒮̃ᵥ ↾ MA) (sheafTruth SA) using ( module At )
+  module SemB = FOL.Semantics (𝒮̃ᵥ ↾ MB) (sheafTruth SB) using ( module At )
 ```
 
 <!--en-->
@@ -697,16 +697,16 @@ The membership relations of the two restricted structures, as truth values in `�
 
 ```agda
       _∈ᴬ_ : SA → SA → Ω♯⁺ ℓ
-      _∈ᴬ_ = let module ZA = ZFStructure (𝒮ᵥ ↾ MA) in ZA._∈ˢ_
+      _∈ᴬ_ = let module ZA = ZFStructure (𝒮̃ᵥ ↾ MA) in ZA._∈ˢ_
 
       _∈ᴮ_ : SB → SB → Ω♯⁺ ℓ
-      _∈ᴮ_ = let module ZB = ZFStructure (𝒮ᵥ ↾ MB) in ZB._∈ˢ_
+      _∈ᴮ_ = let module ZB = ZFStructure (𝒮̃ᵥ ↾ MB) in ZB._∈ˢ_
 ```
 
 <!--en-->
 A bounded quantifier binds a new variable at the head of the environment. The bound term `t`{.Agda} must then be read in the extended context, and the weakening `wkₜ`{.Agda} of the hyperdoctrine chapter does this: it renames every variable of a term of arity `n`{.Agda} by `suc`{.Agda} and leaves the constants alone.
 <!--zh-->
-有界量词在环境的头部约束一个新变元，于是约束词项 `t`{.Agda} 必须在扩张后的语境中读取，语境谓词预层那一章的弱化 `wkₜ`{.Agda} 完成这件事：它把元数为 `n`{.Agda} 的词项的每个变元用 `suc`{.Agda} 改名，常元保持不变。
+有界量词在环境的头部约束一个新变元，于是作为界的词项 `t`{.Agda} 必须在扩张后的语境中读取，语境谓词预层那一章的弱化 `wkₜ`{.Agda} 完成这件事：它把元数为 `n`{.Agda} 的词项的每个变元用 `suc`{.Agda} 改名，常元保持不变。
 <!--ja-->
 有界量化子は環境の先頭に新しい変数を束縛する。そこで束縛項 `t`{.Agda} は拡張した文脈で読まれなければならず、それを行うのがハイパードクトリンの章の弱化 `wkₜ`{.Agda} である。アリティ `n`{.Agda} の項のすべての変数を `suc`{.Agda} で改名し、定数はそのままにする。
 <!--/-->
@@ -1038,19 +1038,19 @@ Backward, the witness principle gives `q`{.Agda} whose image satisfies the conju
 <!--en-->
 ## The Tarski–Vaught test and the hull in a stage
 
-Elementarity is studied inside one stage. Fix an ordinal `α`{.Agda}. The stage `Lset α`{.Agda} is transitive, so bounded formulas mean the same in it as in `V♯`{.Agda}, and the module `Single`{.Agda} of `FOL.Absoluteness`{.Agda} packages this: it provides the carrier of the stage, its restricted structure and the absoluteness of `Δ₀`{.Agda} formulas. The carrier has a strict well-order, `orderAt α ordα`{.Agda}, and it is a sheaf. These are the data that the term algebra of the previous section asks for.
+Elementarity is studied inside one stage. Fix an ordinal `α`{.Agda}. The stage `Lset α`{.Agda} is transitive, so bounded formulas mean the same in it as in `V♯`{.Agda}, and the module `FOL.Absoluteness.Single`{.Agda} packages this: it provides the carrier of the stage, its restricted structure and the absoluteness of `Δ₀`{.Agda} formulas. The carrier has a strict well-order, `orderAt α ordα`{.Agda}, and it is a sheaf. These are the data that the term algebra of the previous section asks for.
 
 The module `AtM`{.Agda} below studies a set `M`{.Agda} contained in the stage as a substructure, and states elementarity of the inclusion together with the Tarski–Vaught test. The module `Hull`{.Agda} applies the term algebra to a starting set `X`{.Agda} and obtains such a set `M`{.Agda}.
 <!--zh-->
 ## 塔斯基-沃特判别准则与层中的壳
 
-初等性在一个[层]{.term-ref #stage}之内研究。固定序数 `α`{.Agda}。[层]{.term-ref #stage} `Lset α`{.Agda} 是传递的，所以有界公式在其中的含义与在 `V♯`{.Agda} 中相同；`FOL.Absoluteness`{.Agda} 的模块 `Single`{.Agda} 把这一点打包起来：它给出该[层]{.term-ref #stage}的载体、它的限制结构以及 `Δ₀`{.Agda} 公式的绝对性。这个载体上有严格良序 `orderAt α ordα`{.Agda}，并且它是[层]{.term-ref #sheaf}。这些正是上一节的项代数所要求的资料。
+初等性在一个[层]{.term-ref #stage}之内研究。固定序数 `α`{.Agda}。[层]{.term-ref #stage} `Lset α`{.Agda} 是传递的，所以有界公式在其中的含义与在 `V♯`{.Agda} 中相同；模块 `FOL.Absoluteness.Single`{.Agda} 把这一点打包起来：它给出该[层]{.term-ref #stage}的载体、它的限制结构以及 `Δ₀`{.Agda} 公式的绝对性。这个载体上有严格良序 `orderAt α ordα`{.Agda}，并且它是[层]{.term-ref #sheaf}。这些正是上一节的项代数所要求的资料。
 
 下面的模块 `AtM`{.Agda} 把包含在该[层]{.term-ref #stage}中的集合 `M`{.Agda} 当作子结构来研究，陈述包含映射的初等性以及[塔斯基-沃特判别准则]{.term-ref #tarski-vaught-test}。模块 `Hull`{.Agda} 把项代数用于起始集合 `X`{.Agda}，得到这样的集合 `M`{.Agda}。
 <!--ja-->
 ## タルスキ-ヴォート判定法と段階の中の包
 
-初等性は一つの段階の中で調べる。順序数 `α`{.Agda} を固定する。段階 `Lset α`{.Agda} は推移的なので、有界論理式の意味はそこでも `V♯`{.Agda} と同じであり、`FOL.Absoluteness`{.Agda} のモジュール `Single`{.Agda} がこれをまとめる。それは段階の台、その制限された構造、および `Δ₀`{.Agda} 論理式の絶対性を与える。台には狭義整列順序 `orderAt α ordα`{.Agda} があり、台は[層]{.term-ref #sheaf}である。これらは前の節の項代数が要求するデータである。
+初等性は一つの段階の中で調べる。順序数 `α`{.Agda} を固定する。段階 `Lset α`{.Agda} は推移的なので、有界論理式の意味はそこでも `V♯`{.Agda} と同じであり、モジュール `FOL.Absoluteness.Single`{.Agda} がこれをまとめる。それは段階の台、その制限された構造、および `Δ₀`{.Agda} 論理式の絶対性を与える。台には狭義整列順序 `orderAt α ordα`{.Agda} があり、台は[層]{.term-ref #sheaf}である。これらは前の節の項代数が要求するデータである。
 
 次のモジュール `AtM`{.Agda} は、段階に含まれる集合 `M`{.Agda} を部分構造として調べ、包含の初等性と[タルスキ-ヴォート判定法]{.term-ref #tarski-vaught-test}を述べる。モジュール `Hull`{.Agda} は、始集合 `X`{.Agda} に項代数を適用して、そのような集合 `M`{.Agda} を得る。
 <!--/-->
@@ -1077,15 +1077,15 @@ module AtStage (α : S) (ordα : IsOrd α) where
 ```
 
 <!--en-->
-**Definition** (`AbsL`{.Agda}) The module `Single`{.Agda} is applied to the class of the members of `Lset α`{.Agda}. It supplies the carrier `SM`{.Agda}, the restricted structure `𝒮M`{.Agda} with its satisfaction `_⊨ᵐ_`{.Agda} and term evaluation `⟦_⟧ᵐ`{.Agda}, and the absoluteness `abs₀`{.Agda}: for a `Δ₀`{.Agda} formula, satisfaction in the restricted structure equals satisfaction in `V♯`{.Agda} of the underlying sets.
+**Definition** (`AbsL`{.Agda}) The module `FOL.Absoluteness.Single`{.Agda} is applied, in the strong form (`sheafTruth`{.Agda}, uniform by `sheafUniform`{.Agda}), to the class of the members of `Lset α`{.Agda}. It supplies the carrier `SM`{.Agda}, the restricted structure `𝒮M`{.Agda} with its satisfaction `_⊨ᵐ_`{.Agda} and term evaluation `⟦_⟧ᵐ`{.Agda}, and the absoluteness `abs₀`{.Agda}: for a `Δ₀`{.Agda} formula, satisfaction in the restricted structure equals satisfaction in `V♯`{.Agda} of the underlying sets.
 <!--zh-->
-**定义** (`AbsL`{.Agda}) 模块 `Single`{.Agda} 被用于 `Lset α`{.Agda} 的成员所成的类。它给出载体 `SM`{.Agda}、限制结构 `𝒮M`{.Agda} 连同它的满足关系 `_⊨ᵐ_`{.Agda} 与词项求值 `⟦_⟧ᵐ`{.Agda}，以及绝对性 `abs₀`{.Agda}：对 `Δ₀`{.Agda} 公式，限制结构中的满足关系等于底层集合在 `V♯`{.Agda} 中的满足关系。
+**定义** (`AbsL`{.Agda}) 模块 `FOL.Absoluteness.Single`{.Agda} 在强形式 (`sheafTruth`{.Agda}，由 `sheafUniform`{.Agda} 知它是一致的) 下被用于 `Lset α`{.Agda} 的成员所成的类。它给出载体 `SM`{.Agda}、限制结构 `𝒮M`{.Agda} 连同它的满足关系 `_⊨ᵐ_`{.Agda} 与词项求值 `⟦_⟧ᵐ`{.Agda}，以及绝对性 `abs₀`{.Agda}：对 `Δ₀`{.Agda} 公式，限制结构中的满足关系等于底层集合在 `V♯`{.Agda} 中的满足关系。
 <!--ja-->
-**定義** (`AbsL`{.Agda}) モジュール `Single`{.Agda} を `Lset α`{.Agda} の要素のクラスに適用する。これは台 `SM`{.Agda}、制限された構造 `𝒮M`{.Agda} とその充足関係 `_⊨ᵐ_`{.Agda} および項の評価 `⟦_⟧ᵐ`{.Agda}、そして絶対性 `abs₀`{.Agda} を与える。`Δ₀`{.Agda} 論理式については、制限された構造での充足関係が、基礎の集合の `V♯`{.Agda} での充足関係に等しい。
+**定義** (`AbsL`{.Agda}) モジュール `FOL.Absoluteness.Single`{.Agda} を、強い形 (`sheafTruth`{.Agda}。`sheafUniform`{.Agda} により一様である) で `Lset α`{.Agda} の要素のクラスに適用する。これは台 `SM`{.Agda}、制限された構造 `𝒮M`{.Agda} とその充足関係 `_⊨ᵐ_`{.Agda} および項の評価 `⟦_⟧ᵐ`{.Agda}、そして絶対性 `abs₀`{.Agda} を与える。`Δ₀`{.Agda} 論理式については、制限された構造での充足関係が、基礎の集合の `V♯`{.Agda} での充足関係に等しい。
 <!--/-->
 
 ```agda
-  module AbsL = FOL.Absoluteness.Single 𝒮ᵥ (λ x → (x ∈ Lset α) .fst) Ltr using ( SM; 𝒮M; _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
+  module AbsL = FOL.Absoluteness.Single 𝒮̃ᵥ sheafTruth sheafUniform (λ x → (x ∈ Lset α) .fst) Ltr using ( SM; 𝒮M; _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
 ```
 
 <!--en-->
@@ -1157,15 +1157,15 @@ The module `AtM`{.Agda} fixes a set `M`{.Agda} and a proof `M⊆L`{.Agda} that e
 ```
 
 <!--en-->
-The semantics of the substructure is the semantics of the structure `𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda}, opened at the carrier itself. Its satisfaction is written `_⊨ᵐ_`{.Agda} and its term evaluation `⟦_⟧ᵐ`{.Agda}.
+The semantics of the substructure is the semantics of the structure `𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda}, opened at the carrier itself. Its satisfaction is written `_⊨ᵐ_`{.Agda} and its term evaluation `⟦_⟧ᵐ`{.Agda}.
 <!--zh-->
-子结构的语义就是结构 `𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda} 在载体本身上打开的语义。它的满足关系记作 `_⊨ᵐ_`{.Agda}，词项求值记作 `⟦_⟧ᵐ`{.Agda}。
+子结构的语义就是结构 `𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda} 在载体本身上打开的语义。它的满足关系记作 `_⊨ᵐ_`{.Agda}，词项求值记作 `⟦_⟧ᵐ`{.Agda}。
 <!--ja-->
-部分構造の意味論は、構造 `𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda} を台そのものの上で開いたものである。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と書く。
+部分構造の意味論は、構造 `𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)`{.Agda} を台そのものの上で開いたものである。その充足関係を `_⊨ᵐ_`{.Agda}、項の評価を `⟦_⟧ᵐ`{.Agda} と書く。
 <!--/-->
 
 ```agda
-    module SemM = FOL.Semantics (𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)) (sheafTruth SM) using ( module At )
+    module SemM = FOL.Semantics (𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)) (sheafTruth SM) using ( module At )
     open SemM.At SM id renaming ( _⊨_ to _⊨ᵐ_ ; ⟦_⟧ to ⟦_⟧ᵐ )
 ```
 
@@ -1174,7 +1174,7 @@ The semantics of the substructure is the semantics of the structure `𝒮ᵥ ↾
 <!--zh-->
 **定义** (`inL`{.Agda}) 子结构到[层]{.term-ref #stage}的包含把「集合与它属于 `M`{.Agda} 的证明」所成的对送到同一个集合连同它属于 `Lset α`{.Agda} 的证明，后者由 `M⊆L`{.Agda} 提供。
 <!--ja-->
-**定義** (`inL`{.Agda}) 部分構造から段階への包含は、集合とその `M`{.Agda} への所属の対を、同じ集合とその `Lset α`{.Agda} への所属の対に送る。後者は `M⊆L`{.Agda} が供給する。
+**定義** (`inL`{.Agda}) 部分構造から段階への包含は、集合とその `M`{.Agda} への所属の対を、同じ集合とその `Lset α`{.Agda} への所属の対に送る。`Lset α`{.Agda} への所属は `M⊆L`{.Agda} が供給する。
 <!--/-->
 
 ```agda
@@ -1500,7 +1500,7 @@ module IsoInv (M : S) (PM : S)
 <!--zh-->
 **定义** (`g`{.Agda}) 映射 `p`{.Agda} 提升到载体上。它对底层集合施用 `p`{.Agda}，并把结果与它属于 `PM`{.Agda} 的证明配成对，后者由 `p∈`{.Agda} 提供。
 <!--ja-->
-**定義** (`g`{.Agda}) 写像 `p`{.Agda} は台へ持ち上がる。基礎の集合に `p`{.Agda} を適用し、結果を `PM`{.Agda} への所属の証明と対にする。後者は `p∈`{.Agda} が供給する。
+**定義** (`g`{.Agda}) 写像 `p`{.Agda} は台へ持ち上がる。基礎の集合に `p`{.Agda} を適用し、結果を `PM`{.Agda} への所属の証明と対にする。この所属の証明は `p∈`{.Agda} が供給する。
 <!--/-->
 
 ```agda
@@ -1517,8 +1517,8 @@ The satisfaction relations of the two structures are brought in as before. For t
 <!--/-->
 
 ```agda
-  module SemM = FOL.Semantics (𝒮ᵥ ↾ (λ x → (x ∈ M) .fst)) (sheafTruth SM) using ( module At )
-  module SemPM = FOL.Semantics (𝒮ᵥ ↾ (λ x → (x ∈ PM) .fst)) (sheafTruth SPM) using ( module At )
+  module SemM = FOL.Semantics (𝒮̃ᵥ ↾ (λ x → (x ∈ M) .fst)) (sheafTruth SM) using ( module At )
+  module SemPM = FOL.Semantics (𝒮̃ᵥ ↾ (λ x → (x ∈ PM) .fst)) (sheafTruth SPM) using ( module At )
   open module Mse = SemM.At SM id public renaming ( _⊨_ to _⊨ᵐ_ ; ⟦_⟧ to ⟦_⟧ᵐ )
   open module Pse = SemPM.At SPM id public renaming ( _⊨_ to _⊨ᵖᵐ_ ; ⟦_⟧ to ⟦_⟧ᵖᵐ )
 ```
@@ -2082,7 +2082,7 @@ The third step is relabelling `⊨-map`{.Agda}, read backwards: reading `ψ`{.Ag
 <!--zh-->
 第三步是常元改名 `⊨-map`{.Agda} 的反向使用：用包含映射解释常元来读取 `ψ`{.Agda}，等于用恒等解释来读取常元改名后的公式 `mapFo inL ψ`{.Agda}，后者就是[层]{.term-ref #stage}中的满足关系。
 <!--ja-->
-第三段階は定数の改名 `⊨-map`{.Agda} を逆向きに使うものである。定数を包含で解釈して `ψ`{.Agda} を読むことは、改名した論理式 `mapFo inL ψ`{.Agda} を恒等の解釈で読むことと同じで、後者が段階での充足関係である。
+第三段階は定数の改名 `⊨-map`{.Agda} を逆向きに使うものである。定数を包含で解釈して `ψ`{.Agda} を読むことは、改名した論理式 `mapFo inL ψ`{.Agda} を恒等の解釈で読むことと同じであり、恒等の解釈で読むことが段階での充足関係である。
 <!--/-->
 
 ```agda
@@ -2309,44 +2309,16 @@ module Amb where
 </details>
 
 <!--en-->
-**Lemma** (`isOrdAt-small`{.Agda}) The truth value of `isOrdAt`{.Agda} at a set `y`{.Agda} has a small copy. **Proof** The lemma `Δ₀-small`{.Agda} gives the copy for the formula embedded into the ambient structure, read with the identity interpretation, and the derivation is `Δ₀-isOrdAt`{.Agda} relabelled by `mapΔ₀`{.Agda}. The next two steps identify this reading with `_⊨ₚ_`{.Agda}, so that the copy can be transported along the identification.
+**Lemma** (`isOrdAt-small`{.Agda}) The truth value of `isOrdAt`{.Agda} at a set `y`{.Agda} has a small copy. **Proof** The lemma `Δ₀-small`{.Agda} gives it, at the interpretation `⊥*-rec`{.Agda} of the empty alphabet that defines `_⊨ₚ_`{.Agda}, with the derivation `Δ₀-isOrdAt`{.Agda}.
 <!--zh-->
-**引理** (`isOrdAt-small`{.Agda}) `isOrdAt`{.Agda} 在集合 `y`{.Agda} 处的真值有小副本。**证明** 引理 `Δ₀-small`{.Agda} 对嵌入外围结构、以恒等解释读取的公式给出副本，所用的推导是经 `mapΔ₀`{.Agda} 改名的 `Δ₀-isOrdAt`{.Agda}。接下来两步把这种读法与 `_⊨ₚ_`{.Agda} 等同起来，副本便可沿这个等同传递。
+**引理** (`isOrdAt-small`{.Agda}) `isOrdAt`{.Agda} 在集合 `y`{.Agda} 处的真值有小副本。**证明** 引理 `Δ₀-small`{.Agda} 给出它：取定义 `_⊨ₚ_`{.Agda} 所用的空字母表的解释 `⊥*-rec`{.Agda}，推导为 `Δ₀-isOrdAt`{.Agda}。
 <!--ja-->
-**補題** (`isOrdAt-small`{.Agda}) 集合 `y`{.Agda} での `isOrdAt`{.Agda} の真理値は小さな複製をもつ。**証明** 補題 `Δ₀-small`{.Agda} が、外側の構造に埋め込み恒等の解釈で読んだ論理式に複製を与える。導出は `mapΔ₀`{.Agda} で改名した `Δ₀-isOrdAt`{.Agda} である。続く二つの段階でこの読み方を `_⊨ₚ_`{.Agda} と同一視し、複製を同一視に沿って移せるようにする。
+**補題** (`isOrdAt-small`{.Agda}) 集合 `y`{.Agda} での `isOrdAt`{.Agda} の真理値は小さな複製をもつ。**証明** 補題 `Δ₀-small`{.Agda} がそれを与える。解釈は `_⊨ₚ_`{.Agda} を定める空のアルファベットの解釈 `⊥*-rec`{.Agda} であり、導出は `Δ₀-isOrdAt`{.Agda} である。
 <!--/-->
 
 ```agda
 isOrdAt-small : (y : S) → hasSize ℓ (((y ∷ []) ⊨ₚ isOrdAt) .fst)
-isOrdAt-small y = subst (λ (P : Ω♯⁺ ℓ) → hasSize ℓ (P .fst)) atV
-  (Δ₀-small (mapΔ₀ ⊥*-rec Δ₀-isOrdAt) (y ∷ []))
-  where
-```
-
-<!--en-->
-The first identification is `embed-⊨`{.Agda}, which removes the relabelling by the empty map when a parameter-free formula is embedded.
-<!--zh-->
-第一个等同是 `embed-⊨`{.Agda}，它在无参公式被嵌入时去掉沿空映射的常元改名。
-<!--ja-->
-第一の同一視は `embed-⊨`{.Agda} で、パラメータなしの論理式を埋め込んだときの、空写像による定数の改名を取り除く。
-<!--/-->
-
-```agda
-  atV : (let module I = SemV.At S id in (y ∷ []) I.⊨ embed isOrdAt) ≡ ((y ∷ []) ⊨ₚ isOrdAt)
-  atV = embed-⊨ 𝒮ᵥ {K = S} id isOrdAt (y ∷ [])
-```
-
-<!--en-->
-The second identification replaces the interpretation of the constants. Any two maps out of the empty type are equal by function extensionality, so the identity interpretation and `⊥*-rec`{.Agda} give the same satisfaction.
-<!--zh-->
-第二个等同替换常元的解释。从空类型出发的任意两个映射由函数外延性相等，所以恒等解释与 `⊥*-rec`{.Agda} 给出相同的满足关系。
-<!--ja-->
-第二の同一視は定数の解釈を取り替える。空の型からの二つの写像は関数外延性により等しいので、恒等の解釈と `⊥*-rec`{.Agda} は同じ充足関係を与える。
-<!--/-->
-
-```agda
-      ∙ cong (λ ι → let module I = SemV.At (⊥* {ℓ-suc ℓ}) ι in (y ∷ []) I.⊨ isOrdAt)
-             (funExt (λ b → ⊥*-rec b))
+isOrdAt-small y = Δ₀-small (λ b → ⊥*-rec b) Δ₀-isOrdAt (y ∷ [])
 ```
 
 <!--en-->
@@ -2471,9 +2443,8 @@ The stage module and the hull module are instantiated at these data.
 <!--/-->
 
 ```agda
-  module ASt = AtStage lam ordλ using ( module AbsL; module AtM; module Hull; Ltr; SL; wL )
-  module H = ASt.Hull X X⊆L ∅∈λ
-    using ( module T; module XInM; Hull⊆L; X⊆M; hull-member; val-in-Hull; ∅∈Lsetα; inStg )
+  module ASt = AtStage lam ordλ using ( module AbsL; module AtM; module Hull; Ltr; SL )
+  module H = ASt.Hull X X⊆L ∅∈λ using ( module T; Hull⊆L; X⊆M; hull-member; ∅∈Lsetα )
 ```
 
 <!--en-->
@@ -2993,7 +2964,7 @@ The comparison is the trichotomy of the two ordinals `α`{.Agda} and `ω`{.Agda}
 <!--zh-->
 **引理** (`∅∈λ`{.Agda}) 空集属于序数 `lam`{.Agda} 本身。**证明** [层]{.term-ref #stage} `Lset lam`{.Agda} 的成员的秩属于 `lam`{.Agda} (`rank-Lset`{.Agda})，而空集的秩就是空集 (`rank-fix`{.Agda})。
 <!--ja-->
-**補題** (`∅∈λ`{.Agda}) 空集合は順序数 `lam`{.Agda} 自身に属する。**証明** 段階 `Lset lam`{.Agda} の要素のランクは `lam`{.Agda} に属し (`rank-Lset`{.Agda})、空集合のランクは空集合である (`rank-fix`{.Agda})。
+**補題** (`∅∈λ`{.Agda}) 空集合は順序数 `lam`{.Agda} 自身に属する。**証明** 段階 `Lset lam`{.Agda} の要素の階数は `lam`{.Agda} に属し (`rank-Lset`{.Agda})、空集合の階数は空集合である (`rank-fix`{.Agda})。
 <!--/-->
 
 ```agda
@@ -3146,30 +3117,27 @@ Paired with this membership, `z`{.Agda} is an element of the carrier of the stag
 ```
 
 <!--en-->
-**Lemma** (`refute`{.Agda}) Two members `x`{.Agda} and `y`{.Agda} of the hull that have the same members among the members of the hull cannot be unequal: the agreements `ag1`{.Agda} and `ag2`{.Agda} and the assumption that `x ≡ y`{.Agda} fails lead to a contradiction. **Proof** By the extensionality of `V♯`{.Agda}, the equality `x ≡ y`{.Agda} follows from the two inclusions over all sets, and these are proved below.
+**Theorem** (`hullExt`{.Agda}) The hull is extensional: two members `x`{.Agda} and `y`{.Agda} of the hull that have the same members among the members of the hull, as the agreements `ag1`{.Agda} and `ag2`{.Agda} say, are equal.
 <!--zh-->
-**引理** (`refute`{.Agda}) 壳的两个成员 `x`{.Agda} 与 `y`{.Agda} 若在壳的成员之间成员相同，就不可能不相等：由一致性 `ag1`{.Agda} 与 `ag2`{.Agda} 以及 `x ≡ y`{.Agda} 不成立的假设，可推出矛盾。**证明** 由 `V♯`{.Agda} 的外延性，等式 `x ≡ y`{.Agda} 由对全体集合的两个包含得出，这两个包含在下面证明。
+**定理** (`hullExt`{.Agda}) 壳是外延的：壳的两个成员 `x`{.Agda} 与 `y`{.Agda} 若在壳的成员之间成员相同，即一致性 `ag1`{.Agda} 与 `ag2`{.Agda} 所说的，则二者相等。
 <!--ja-->
-**補題** (`refute`{.Agda}) 包の二つの要素 `x`{.Agda} と `y`{.Agda} が包の要素の間で同じ要素をもつなら、それらが等しくないことはあり得ない。一致 `ag1`{.Agda} と `ag2`{.Agda}、および `x ≡ y`{.Agda} が成り立たないという仮定から、矛盾が導かれる。**証明** `V♯`{.Agda} の外延性により、等式 `x ≡ y`{.Agda} はすべての集合にわたる二つの包含から従い、この二つは以下で証明する。
+**定理** (`hullExt`{.Agda}) 包は外延的である。包の二つの要素 `x`{.Agda} と `y`{.Agda} が、一致 `ag1`{.Agda} と `ag2`{.Agda} の述べるとおり包の要素の間で同じ要素をもつなら、両者は等しい。
 <!--/-->
 
 ```agda
-  refute : (x y : S) (x∈M : x ∈ᵗ M) (y∈M : y ∈ᵗ M)
-         → (ag1 : (z : S) → z ∈ᵗ M → z ∈ᵗ x → z ∈ᵗ y)
-         → (ag2 : (z : S) → z ∈ᵗ M → z ∈ᵗ y → z ∈ᵗ x)
-         → (x ≡ y → ⊥₀) → ⊥₀
+  hullExt : isExt M
 ```
 
 <!--en-->
-The extensionality of `V♯`{.Agda} is applied to the inclusions `fwd`{.Agda} and `bwd`{.Agda}, and the contradiction is obtained from the assumed difference.
+**Proof** By the extensionality of `V♯`{.Agda}, the equality `x ≡ y`{.Agda} follows from the two inclusions `fwd`{.Agda} and `bwd`{.Agda} over all sets, which are proved below.
 <!--zh-->
-`V♯`{.Agda} 的外延性被用于包含 `fwd`{.Agda} 与 `bwd`{.Agda}，矛盾则来自假设的不同。
+**证明** 由 `V♯`{.Agda} 的外延性，等式 `x ≡ y`{.Agda} 由对全体集合的两个包含 `fwd`{.Agda} 与 `bwd`{.Agda} 得出，这两个包含在下面证明。
 <!--ja-->
-`V♯`{.Agda} の外延性を包含 `fwd`{.Agda} と `bwd`{.Agda} に適用し、矛盾は仮定した相違から得られる。
+**証明** `V♯`{.Agda} の外延性により、等式 `x ≡ y`{.Agda} はすべての集合にわたる二つの包含 `fwd`{.Agda} と `bwd`{.Agda} から従う。この二つは以下で証明する。
 <!--/-->
 
 ```agda
-  refute x y x∈M y∈M ag1 ag2 nxy = nxy (extensionality x y fwd bwd)
+  hullExt x y x∈M y∈M ag1 ag2 = extensionality x y fwd bwd
     where
 ```
 
@@ -3269,20 +3237,6 @@ If `b`{.Agda} belongs to `x`{.Agda} and not to `y`{.Agda}, the agreement `ag1`{.
     bwd z zy = null→stableˢ ((z ∈ x) .fst) (∈-small z x) ((z ∈ x) .snd) λ nzx → diff (z , inr (zy , nzx))
 ```
 
-<!--en-->
-**Theorem** (`hullExt`{.Agda}) The hull is extensional. **Proof** The goal `x ≡ y`{.Agda} is a proposition, it has a small copy (`locallySmall`{.Agda}), and it is null because `V♯`{.Agda} is a sheaf (`sep`{.Agda}). So `null→stableˢ`{.Agda} reduces it to the refutation of the assumption `x ≢ y`{.Agda}, which is `refute`{.Agda}.
-<!--zh-->
-**定理** (`hullExt`{.Agda}) 壳是外延的。**证明** 目标 `x ≡ y`{.Agda} 是命题，它有小副本 (`locallySmall`{.Agda})，并且因为 `V♯`{.Agda} 是[层]{.term-ref #sheaf}而是零化命题 (`sep`{.Agda})。所以 `null→stableˢ`{.Agda} 把它归结为反驳假设 `x ≢ y`{.Agda}，这就是 `refute`{.Agda}。
-<!--ja-->
-**定理** (`hullExt`{.Agda}) 包は外延的である。**証明** 目標 `x ≡ y`{.Agda} は命題であり、小さな複製をもち (`locallySmall`{.Agda})、`V♯`{.Agda} が[層]{.term-ref #sheaf}なので零化命題である (`sep`{.Agda})。したがって `null→stableˢ`{.Agda} がそれを仮定 `x ≢ y`{.Agda} の反駁に帰着させ、それが `refute`{.Agda} である。
-<!--/-->
-
-```agda
-  hullExt : isExt M
-  hullExt x y x∈M y∈M ag1 ag2 =
-    null→stableˢ ((x ≡ y) , trunc x y) (locallySmall x y) (λ P d f → sep P d x y f) (refute x y x∈M y∈M ag1 ag2)
-```
-
 </div>
 </details>
 
@@ -3309,15 +3263,15 @@ module Unpack (U : S) (Utr : isTrans U) where
 <div class="submodule-fold-content">
 
 <!--en-->
-The absoluteness module `Single`{.Agda} is applied to the transitive set `U`{.Agda}. It supplies the carrier of the restricted structure, its satisfaction, and the absoluteness `abs₀`{.Agda} of `Δ₀`{.Agda} formulas.
+The absoluteness module `FOL.Absoluteness.Single`{.Agda} is applied, in the strong form, to the transitive set `U`{.Agda}. It supplies the carrier of the restricted structure, its satisfaction, and the absoluteness `abs₀`{.Agda} of `Δ₀`{.Agda} formulas.
 <!--zh-->
-绝对性模块 `Single`{.Agda} 被用于传递集 `U`{.Agda}。它给出限制结构的载体、它的满足关系，以及 `Δ₀`{.Agda} 公式的绝对性 `abs₀`{.Agda}。
+绝对性模块 `FOL.Absoluteness.Single`{.Agda} 在强形式下被用于传递集 `U`{.Agda}。它给出限制结构的载体、它的满足关系，以及 `Δ₀`{.Agda} 公式的绝对性 `abs₀`{.Agda}。
 <!--ja-->
-絶対性のモジュール `Single`{.Agda} を推移的集合 `U`{.Agda} に適用する。これは制限された構造の台、その充足関係、そして `Δ₀`{.Agda} 論理式の絶対性 `abs₀`{.Agda} を与える。
+絶対性のモジュール `FOL.Absoluteness.Single`{.Agda} を、強い形で推移的集合 `U`{.Agda} に適用する。これは制限された構造の台、その充足関係、そして `Δ₀`{.Agda} 論理式の絶対性 `abs₀`{.Agda} を与える。
 <!--/-->
 
 ```agda
-  module Ab = FOL.Absoluteness.Single 𝒮ᵥ (λ x → (x ∈ U) .fst) Utr using ( SM; abs₀; _⊨ᵐ_ )
+  module Ab = FOL.Absoluteness.Single 𝒮̃ᵥ sheafTruth sheafUniform (λ x → (x ∈ U) .fst) Utr using ( SM; abs₀; _⊨ᵐ_ )
 ```
 
 <!--en-->
@@ -3355,7 +3309,7 @@ The second step is `embed-⊨`{.Agda}, which removes the relabelling of the embe
 <!--/-->
 
 ```agda
-    ∙ embed-⊨ 𝒮ᵥ {K = Ab.SM} (λ p → p .fst) φ (map (λ p → p .fst) δ)
+    ∙ embed-⊨ 𝒮̃ᵥ {K = Ab.SM} (λ p → p .fst) φ (map (λ p → p .fst) δ)
 ```
 
 <!--en-->

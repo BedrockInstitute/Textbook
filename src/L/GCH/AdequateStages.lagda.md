@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter defines [adequate stages]{.term-intro #adequate-stage} (`Adequate`{.Agda}): an ordinal index is adequate when it is closed under successor, contains the ordinal of natural numbers and, for each of its members, has in its stage the four witness sets used by the internal descriptions (the hierarchy graph, the codes, the satisfaction table and the tower of environments). It constructs an adequate stage above any ordinal (`adequate-above`{.Agda}) and a [superadequate stage]{.term-intro #superadequate-stage}, whose members are all locally covered by smaller adequate stages (`superadequate-above`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter defines [adequate stages]{.term-intro #adequate-stage} (`Adequate`{.Agda}): an ordinal index is adequate when it is closed under successor, contains the ordinal of natural numbers and, for each of its members, has in its stage the four witness sets used by the internal descriptions (the hierarchy graph, the codes, the satisfaction table and the tower of environments). It constructs an adequate stage above any ordinal (`adequate-above`{.Agda}) and a [superadequate stage]{.term-intro #superadequate-stage}, whose members are all locally covered by smaller adequate stages (`superadequate-above`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章定义[充分层]{.term-intro #adequate-stage} (`Adequate`{.Agda})：序数索引是充分的，当且仅当它对后继封闭、包含自然数的序数，并且对它的每个元素，其[层]{.term-ref #stage}中都含有内部描述所用的四个见证集合，即[层级]{.term-ref #hierarchy}图、码集、满足关系表与环境塔。本章在任意序数之上构造一个充分层 (`adequate-above`{.Agda})，并构造一个[超充分层]{.term-intro #superadequate-stage}，其索引的每个元素都被更小的充分层局部覆盖 (`superadequate-above`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章定义[充分层]{.term-intro #adequate-stage} (`Adequate`{.Agda})：序数索引是充分的，当且仅当它对后继封闭、包含自然数的序数，并且对它的每个元素，其[层]{.term-ref #stage}中都含有内部描述所用的四个见证集合，即[层级]{.term-ref #hierarchy}图、码集、满足关系表与环境塔。本章在任意序数之上构造一个充分层 (`adequate-above`{.Agda})，并构造一个[超充分层]{.term-intro #superadequate-stage}，其索引的每个元素都被更小的充分层局部覆盖 (`superadequate-above`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、後者について閉じ、自然数の順序数を含み、添字の各要素について内部記述で使う四つの証人集合 (階層のグラフ、コードの集合、充足関係表、環境の塔) を自らの段階にもつ順序数の添字として、[十分な段階]{.term-intro #adequate-stage}を定義する (`Adequate`{.Agda})。さらに、任意の順序数より上の十分な段階 (`adequate-above`{.Agda}) と、その添字の各要素がより小さい十分な段階によって局所的に覆われる[強化された十分な段階]{.term-intro #superadequate-stage} (`superadequate-above`{.Agda}) を構成する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、後者について閉じ、自然数の順序数を含み、添字の各要素について内部記述で使う四つの証人集合 (階層のグラフ、コードの集合、充足関係表、環境の塔) を自らの段階にもつ順序数の添字として、[十分な段階]{.term-intro #adequate-stage}を定義する (`Adequate`{.Agda})。さらに、任意の順序数より上の十分な段階 (`adequate-above`{.Agda}) と、その添字の各要素がより小さい十分な段階によって局所的に覆われる[強化された十分な段階]{.term-intro #superadequate-stage} (`superadequate-above`{.Agda}) を構成する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.AdequateStages {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.AdequateStages {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -32,20 +33,21 @@ open import Base.DoubleNegationSheaf
   using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( ⊤̇ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ω )
+open import V.Ordinal {ℓ} Ω♯r
+  using ( IsOrd; isPropIsOrd; boundingOrd; bound2; setUnion-ord; mem-ord; suc-ord; ω-ord )
 open import L.Constructible {ℓ} Ω♯r using
-  ( 𝒮ʟ; isL; IsOrd; isPropIsOrd; Lset; Lset-mono; Lset→isL; 𝒟ₒ-intro )
-open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd; bound2; setUnion-ord; mem-ord; suc-ord; ω-ord )
+  ( 𝒮̃ʟ; isL; Lset; Lset-mono; Lset→isL; 𝒟ₒ-intro )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
-open import L.Hierarchy {ℓ} nr Ω♯r using ( hierL )
+open import L.Hierarchy {ℓ} ds Ω♯r using ( hierL )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; Lset-suc )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( AllCodes )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower )
-open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( module Tower )
+open import L.Coding.SatisfactionGraphSet {ℓ} ds Ω♯r using ( module SatGraph )
 ```
 
 <!--en-->
@@ -69,8 +71,8 @@ Elements of the constructible universe are sets together with a proof of constru
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -279,7 +281,7 @@ The last condition is where the two levels of the construction meet. Its hypothe
 <!--zh-->
 最后一个条件是构造的两个层次相会之处。它的假设 `c ∈ᵗ γ`{.Agda} 是序数之间的成员关系，而它的结论把 `c`{.Agda} 的四个集合放进另一个集合 `Lset γ`{.Agda} 之中。
 <!--ja-->
-最後の条件は、構成の二つの層が出会う場所である。その仮定 `c ∈ᵗ γ`{.Agda} は順序数の間の帰属であり、結論は `c`{.Agda} の四つの集合を、別の集合 `Lset γ`{.Agda} に置く。
+最後の条件は、構成の二つの段が出会う場所である。その仮定 `c ∈ᵗ γ`{.Agda} は順序数の間の帰属であり、結論は `c`{.Agda} の四つの集合を、別の集合 `Lset γ`{.Agda} に置く。
 <!--/-->
 
 ```agda
@@ -440,7 +442,7 @@ Five strict common bounds are taken with `boundingOrd`{.Agda}, and the next tabl
 | `b11`{.Agda} | `b9`{.Agda} 与 `b10`{.Agda} |
 : 一次取界步骤中的共同界
 <!--ja-->
-`boundingOrd`{.Agda} で五つの狭義の共通の上界を取る。次の表は、それぞれと、後に続く各上界が支配するものを示す。最初の四つは、`α`{.Agda} のすべての要素における、階層の表、符号、充足関係表、塔の段階の添字の上界である。五つ目は要素の後者の上界であり、後者は順序数だが段階の添字ではない。
+`boundingOrd`{.Agda} で五つの狭義の共通の上界を取る。次の表は、それぞれと、後に続く各上界が支配するものを示す。最初の四つは、`α`{.Agda} のすべての要素における、階層の表、符号、充足関係表、塔の段階の添字の上界である。五つ目は要素の後者の上界であり、それらの後者は順序数だが段階の添字ではない。
 
 | 上界 | 支配するもの |
 | --- | --- |

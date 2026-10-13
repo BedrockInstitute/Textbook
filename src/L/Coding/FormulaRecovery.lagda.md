@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves that a key of a given arity, taken from a well-shaped set closed under subcodes, is the key of a formula over the chosen alphabet of constants. The formula is recovered by induction on the rank of the code, and the conclusion is stated with the sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter proves that a key of a given arity, taken from a well-shaped set closed under subcodes, is the key of a formula over the chosen alphabet of constants. The formula is recovered by induction on the rank of the code, and the conclusion is stated with the sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章证明：取自对子码封闭的良构集合、具有给定元数的键，是某条以所选字母表为常元的公式的键。公式的恢复沿码的秩作归纳，结论用层化存在量化陈述。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章证明：取自对子码封闭的良构集合、具有给定元数的键，是某条以所选字母表为常元的公式的键。公式的恢复沿码的秩作归纳，结论用层化存在量化陈述。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は、部分符号について閉じた整形式の集合から取った、与えられたアリティの鍵が、選ばれた定数のアルファベット上の論理式の鍵であることを証明する。論理式は符号の階数に関する帰納法で復元され、結論は層化存在量化で述べられる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、部分符号について閉じた整形式の集合から取った、与えられたアリティの鍵が、選ばれた定数のアルファベット上の論理式の鍵であることを証明する。論理式は符号の階数に関する帰納法で復元され、結論は層化存在量化で述べられる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -34,11 +34,11 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-induction )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
-open import L.Rank {ℓ} Ω♯r using ( rank )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
+open import V.Rank {ℓ} Ω♯r using ( rank )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( prʟ; prʟ-fst )
 open import L.Coding.Closure {ℓ} Ω♯r using ( closedAt )
@@ -69,19 +69,19 @@ Because the formula cannot be chosen from the key, the conclusion is stated unde
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The elements of `L` form the carrier `S`{.Agda}, with membership `_∈ˢ_`{.Agda}. The satisfaction `_⊨_`{.Agda} evaluates a formula at an environment of such elements, and the hypotheses of the recovery theorem are satisfactions of this kind.
+The elements of `L` form the carrier `S`{.Agda}, with membership `_∈ˢ_`{.Agda}. The satisfaction `_⊨̃_`{.Agda} evaluates a formula at an environment of such elements, and the hypotheses of the recovery theorem are satisfactions of this kind.
 <!--zh-->
-`L` 的元素构成载体 `S`{.Agda}，其成员关系为 `_∈ˢ_`{.Agda}。满足关系 `_⊨_`{.Agda} 在由这类元素组成的环境中对公式求值，恢复定理的假设就是这种满足关系。
+`L` 的元素构成载体 `S`{.Agda}，其成员关系为 `_∈ˢ_`{.Agda}。满足关系 `_⊨̃_`{.Agda} 在由这类元素组成的环境中对公式求值，恢复定理的假设就是这种满足关系。
 <!--ja-->
-`L` の要素は台 `S`{.Agda} をなし、帰属関係 `_∈ˢ_`{.Agda} をもつ。充足関係 `_⊨_`{.Agda} はそのような要素の環境で論理式を評価し、復元定理の仮定はこの種の充足関係である。
+`L` の要素は台 `S`{.Agda} をなし、帰属関係 `_∈ˢ_`{.Agda} をもつ。充足関係 `_⊨̃_`{.Agda} はそのような要素の環境で論理式を評価し、復元定理の仮定はこの種の充足関係である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 ```
 
 <!--en-->
@@ -123,11 +123,11 @@ keyOf-fst n x = prʟ-fst (numeralL n) x ∙ cong₂ pr (numeralL-fst n) refl
 ```
 
 <!--en-->
-**Definition** (`Coded`{.Agda}) For an alphabet, that is, a type `K`{.Agda} of constants with a map `f`{.Agda} into the hierarchy, a set `x`{.Agda} is coded at arity `n`{.Agda} when it merely is the code of a formula over `K`{.Agda} in `n`{.Agda} variables. The code of a formula `φ`{.Agda} is `⌜ mapFo f φ ⌝`{.Agda}, the constants being sent into the hierarchy by `f`{.Agda}. The existence is a sheaf existential, so no formula is selected.
+**Definition** (`Coded`{.Agda}) For an alphabet, that is, a type `K`{.Agda} of constants with a map `f`{.Agda} into the hierarchy, a set `x`{.Agda} is coded at arity `n`{.Agda} when it merely is the code of a formula over `K`{.Agda} in `n`{.Agda} variables. The code of a formula `φ`{.Agda} is `VCode.⌜ mapFo f φ ⌝`{.Agda}, the constants being sent into the hierarchy by `f`{.Agda}. The existence is a sheaf existential, so no formula is selected.
 <!--zh-->
-**定义** (`Coded`{.Agda}) 对一个字母表，即带有到[层级]{.term-ref #hierarchy}的映射 `f`{.Agda} 的常元类型 `K`{.Agda}，集合 `x`{.Agda} 在元数 `n`{.Agda} 处是码化的，当且仅当它仅仅是 `K`{.Agda} 上含 `n`{.Agda} 个变元的某个公式的码。公式 `φ`{.Agda} 的码是 `⌜ mapFo f φ ⌝`{.Agda}，其中常元由 `f`{.Agda} 送入[层级]{.term-ref #hierarchy}。这里的存在是层化存在量化，所以并不选出某个公式。
+**定义** (`Coded`{.Agda}) 对一个字母表，即带有到[层级]{.term-ref #hierarchy}的映射 `f`{.Agda} 的常元类型 `K`{.Agda}，集合 `x`{.Agda} 在元数 `n`{.Agda} 处是码化的，当且仅当它仅仅是 `K`{.Agda} 上含 `n`{.Agda} 个变元的某个公式的码。公式 `φ`{.Agda} 的码是 `VCode.⌜ mapFo f φ ⌝`{.Agda}，其中常元由 `f`{.Agda} 送入[层级]{.term-ref #hierarchy}。这里的存在是层化存在量化，所以并不选出某个公式。
 <!--ja-->
-**定義** (`Coded`{.Agda}) アルファベット、すなわち階層への写像 `f`{.Agda} をもつ定数の型 `K`{.Agda} について、集合 `x`{.Agda} がアリティ `n`{.Agda} で符号化されているとは、それが `n`{.Agda} 個の変数をもつ `K`{.Agda} 上の論理式の符号に単になっていることをいう。論理式 `φ`{.Agda} の符号は `⌜ mapFo f φ ⌝`{.Agda} で、定数は `f`{.Agda} によって階層へ送られる。この存在は層化存在量化なので、論理式は選ばれない。
+**定義** (`Coded`{.Agda}) アルファベット、すなわち階層への写像 `f`{.Agda} をもつ定数の型 `K`{.Agda} について、集合 `x`{.Agda} がアリティ `n`{.Agda} で符号化されているとは、それが `n`{.Agda} 個の変数をもつ `K`{.Agda} 上の論理式の符号に単になっていることをいう。論理式 `φ`{.Agda} の符号は `VCode.⌜ mapFo f φ ⌝`{.Agda} で、定数は `f`{.Agda} によって階層へ送られる。この存在は層化存在量化なので、論理式は選ばれない。
 <!--/-->
 
 ```agda
@@ -154,7 +154,7 @@ The theorem is stated in a module whose parameters are the hypotheses. The alpha
 ```agda
 module Decode {K : Type ℓ} (f : K → V♯)
               {m : ℕ} (C A : Fin m) (γ : Vec S m) (onto : Onto f A γ)
-              (hcl : ⟨ γ ⊨ closedAt C ⟩♯) (hsh : ⟨ γ ⊨ shapedAt C A ⟩♯) where
+              (hcl : ⟨ γ ⊨̃ closedAt C ⟩♯) (hsh : ⟨ γ ⊨̃ shapedAt C A ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -376,11 +376,11 @@ There are five kinds of case, and each is written once, generically in the const
 ```
 
 <!--en-->
-**Proof** The witness gives the arity entry `N`{.Agda}, the parts `a`{.Agda} and `b`{.Agda}, the key equation `e`{.Agda}, and the term-code tests `ha`{.Agda} and `hb`{.Agda}. The function `isTmAt-decode`{.Agda}, applied to `ha`{.Agda} and then to `hb`{.Agda}, merely yields terms `t`{.Agda} and `u`{.Agda} whose codes are `a`{.Agda} and `b`{.Agda}, at the arity `j`{.Agda} by `sym qN`{.Agda}. The coded formula is `op t u`{.Agda}. Its code is the tagged pair of the codes of `t`{.Agda} and `u`{.Agda} by `qop`{.Agda}, hence the tagged pair of `a`{.Agda} and `b`{.Agda}, which is the code of `z`{.Agda} by `qx`{.Agda}. The two nested `bind♯`{.Agda} and `map♯`{.Agda} keep the argument under the sheaf existential.
+**Proof** The witness gives the arity entry `N`{.Agda}, the parts `a`{.Agda} and `b`{.Agda}, the key equation `e`{.Agda}, and the term-code tests `ha`{.Agda} and `hb`{.Agda}. The function `isTmAt-decode`{.Agda}, applied to `ha`{.Agda}, merely yields a term `t`{.Agda} whose code is `a`{.Agda}, at the arity `j`{.Agda} by `sym qN`{.Agda}. The two nested `bind♯`{.Agda} and `map♯`{.Agda} keep the argument under the sheaf existential.
 <!--zh-->
-**证明** 见证给出元数项 `N`{.Agda}、各部分 `a`{.Agda} 与 `b`{.Agda}、键的等式 `e`{.Agda}，以及词项码检验 `ha`{.Agda} 与 `hb`{.Agda}。先对 `ha`{.Agda}、再对 `hb`{.Agda} 应用 `isTmAt-decode`{.Agda}，得到仅仅存在的词项 `t`{.Agda} 与 `u`{.Agda}，它们的码是 `a`{.Agda} 与 `b`{.Agda}，元数由 `sym qN`{.Agda} 为 `j`{.Agda}。码化的公式是 `op t u`{.Agda}。它的码由 `qop`{.Agda} 是 `t`{.Agda} 与 `u`{.Agda} 的码的带标签对，也就是 `a`{.Agda} 与 `b`{.Agda} 的带标签对，而这由 `qx`{.Agda} 是 `z`{.Agda} 的码。嵌套的 `bind♯`{.Agda} 与 `map♯`{.Agda} 使论证保持在层化存在量化之下。
+**证明** 见证给出元数项 `N`{.Agda}、各部分 `a`{.Agda} 与 `b`{.Agda}、键的等式 `e`{.Agda}，以及词项码检验 `ha`{.Agda} 与 `hb`{.Agda}。对 `ha`{.Agda} 应用 `isTmAt-decode`{.Agda}，得到仅仅存在的词项 `t`{.Agda}，它的码是 `a`{.Agda}，元数由 `sym qN`{.Agda} 为 `j`{.Agda}。嵌套的 `bind♯`{.Agda} 与 `map♯`{.Agda} 使论证保持在层化存在量化之下。
 <!--ja-->
-**証明** 証人はアリティの項目 `N`{.Agda}、部分 `a`{.Agda} と `b`{.Agda}、鍵の等式 `e`{.Agda}、項の符号の検査 `ha`{.Agda} と `hb`{.Agda} を与える。`ha`{.Agda} に、次に `hb`{.Agda} に `isTmAt-decode`{.Agda} を適用すると、符号が `a`{.Agda} と `b`{.Agda} である項 `t`{.Agda} と `u`{.Agda} が単に存在し、アリティは `sym qN`{.Agda} により `j`{.Agda} である。符号化された論理式は `op t u`{.Agda} である。その符号は `qop`{.Agda} により `t`{.Agda} と `u`{.Agda} の符号のタグ付きの対、したがって `a`{.Agda} と `b`{.Agda} のタグ付きの対であり、これは `qx`{.Agda} により `z`{.Agda} の符号である。入れ子の `bind♯`{.Agda} と `map♯`{.Agda} が、議論を層化存在量化の下にとどめる。
+**証明** 証人はアリティの項目 `N`{.Agda}、部分 `a`{.Agda} と `b`{.Agda}、鍵の等式 `e`{.Agda}、項の符号の検査 `ha`{.Agda} と `hb`{.Agda} を与える。`ha`{.Agda} に `isTmAt-decode`{.Agda} を適用すると、符号が `a`{.Agda} である項 `t`{.Agda} が単に存在し、アリティは `sym qN`{.Agda} により `j`{.Agda} である。入れ子の `bind♯`{.Agda} と `map♯`{.Agda} が、議論を層化存在量化の下にとどめる。
 <!--/-->
 
 ```agda
@@ -388,11 +388,33 @@ There are five kinds of case, and each is written once, generically in the const
         bind♯
           (isTmAt-decode f (suc zero) (suc (suc zero)) (suc (suc (suc (suc A))))
             (b ∷ a ∷ N ∷ keyOf j z ∷ γ) j (sym qN) onto ha)
+```
+
+<!--en-->
+With the second term `u`{.Agda}, decoded from `hb`{.Agda}, the coded formula is `op t u`{.Agda}. Its code is the tagged pair of the codes of `t`{.Agda} and `u`{.Agda} by `qop`{.Agda}, hence the tagged pair of `a`{.Agda} and `b`{.Agda}, which is the code of `z`{.Agda} by `qx`{.Agda}.
+<!--zh-->
+有了由 `hb`{.Agda} 解码得到的第二个词项 `u`{.Agda}，码化的公式就是 `op t u`{.Agda}。它的码由 `qop`{.Agda} 是 `t`{.Agda} 与 `u`{.Agda} 的码的带标签对，也就是 `a`{.Agda} 与 `b`{.Agda} 的带标签对，而这由 `qx`{.Agda} 是 `z`{.Agda} 的码。
+<!--ja-->
+`hb`{.Agda} から復号した第二の項 `u`{.Agda} とともに、符号化された論理式は `op t u`{.Agda} である。その符号は `qop`{.Agda} により `t`{.Agda} と `u`{.Agda} の符号のタグ付きの対、したがって `a`{.Agda} と `b`{.Agda} のタグ付きの対であり、これは `qx`{.Agda} により `z`{.Agda} の符号である。
+<!--/-->
+
+```agda
           (λ { (t , qt) → map♯
             (λ { (u , qu) → op t u
                , ( qop t u
                  ∙ cong (VCode.mkTag k) (cong₂ pr qt qu)
                  ∙ sym qx ) })
+```
+
+<!--en-->
+The term `u`{.Agda} comes from `isTmAt-decode`{.Agda} applied to `hb`{.Agda}, in the same environment.
+<!--zh-->
+词项 `u`{.Agda} 来自在同一环境中对 `hb`{.Agda} 应用 `isTmAt-decode`{.Agda}。
+<!--ja-->
+項 `u`{.Agda} は、同じ環境で `hb`{.Agda} に `isTmAt-decode`{.Agda} を適用して得られる。
+<!--/-->
+
+```agda
             (isTmAt-decode f zero (suc (suc zero)) (suc (suc (suc (suc A))))
               (b ∷ a ∷ N ∷ keyOf j z ∷ γ) j (sym qN) onto hb) })
 ```
@@ -441,11 +463,11 @@ The second kind is the three binary connectives, tags 2, 3 and 4, whose parts ar
 ```
 
 <!--en-->
-**Proof** The witness gives the parts `a`{.Agda} and `b`{.Agda}, and the memberships `ha`{.Agda} and `hb`{.Agda} of their keys in `D`{.Agda}. By `inD`{.Agda} these are well-formedness at the arity `j`{.Agda}. The rank of `a`{.Agda} is below that of `z`{.Agda} by `leftPart`{.Agda} and that of `b`{.Agda} by `rightPart`{.Agda}, both transported along `qx`{.Agda}. So `rec`{.Agda} gives formulas `φ`{.Agda} and `ψ`{.Agda}, and the formula `op φ ψ`{.Agda} has the code of `z`{.Agda}, by the same chain of equations as for the atoms.
+**Proof** The witness gives the parts `a`{.Agda} and `b`{.Agda}, and the memberships `ha`{.Agda} and `hb`{.Agda} of their keys in `D`{.Agda}. By `inD`{.Agda} these are well-formedness at the arity `j`{.Agda}. The rank of `a`{.Agda} is below that of `z`{.Agda} by `leftPart`{.Agda}, transported along `qx`{.Agda}, so `rec`{.Agda} gives a formula `φ`{.Agda} for `a`{.Agda}.
 <!--zh-->
-**证明** 见证给出各部分 `a`{.Agda} 与 `b`{.Agda}，以及它们的键属于 `D`{.Agda} 的成员关系 `ha`{.Agda} 与 `hb`{.Agda}。由 `inD`{.Agda}，这就是元数 `j`{.Agda} 处的合式性。`a`{.Agda} 的秩由 `leftPart`{.Agda}、`b`{.Agda} 的秩由 `rightPart`{.Agda} 低于 `z`{.Agda} 的秩，二者都沿 `qx`{.Agda} 传输。于是 `rec`{.Agda} 给出公式 `φ`{.Agda} 与 `ψ`{.Agda}，而公式 `op φ ψ`{.Agda} 的码就是 `z`{.Agda} 的码，所用的等式链与原子的相同。
+**证明** 见证给出各部分 `a`{.Agda} 与 `b`{.Agda}，以及它们的键属于 `D`{.Agda} 的成员关系 `ha`{.Agda} 与 `hb`{.Agda}。由 `inD`{.Agda}，这就是元数 `j`{.Agda} 处的合式性。`a`{.Agda} 的秩由 `leftPart`{.Agda} 低于 `z`{.Agda} 的秩，沿 `qx`{.Agda} 传输，于是 `rec`{.Agda} 为 `a`{.Agda} 给出公式 `φ`{.Agda}。
 <!--ja-->
-**証明** 証人は部分 `a`{.Agda} と `b`{.Agda}、およびそれらの鍵が `D`{.Agda} に属するという `ha`{.Agda} と `hb`{.Agda} を与える。`inD`{.Agda} によりこれらはアリティ `j`{.Agda} での適格性である。`a`{.Agda} の階数は `leftPart`{.Agda} により、`b`{.Agda} の階数は `rightPart`{.Agda} により `z`{.Agda} の階数より小さく、どちらも `qx`{.Agda} に沿って輸送される。したがって `rec`{.Agda} が論理式 `φ`{.Agda} と `ψ`{.Agda} を与え、論理式 `op φ ψ`{.Agda} は、原子と同じ等式の連鎖により `z`{.Agda} の符号をもつ。
+**証明** 証人は部分 `a`{.Agda} と `b`{.Agda}、およびそれらの鍵が `D`{.Agda} に属するという `ha`{.Agda} と `hb`{.Agda} を与える。`inD`{.Agda} によりこれらはアリティ `j`{.Agda} での適格性である。`a`{.Agda} の階数は `leftPart`{.Agda} により `z`{.Agda} の階数より小さく、`qx`{.Agda} に沿って輸送されるので、`rec`{.Agda} が `a`{.Agda} に対する論理式 `φ`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -454,11 +476,33 @@ The second kind is the three binary connectives, tags 2, 3 and 4, whose parts ar
           (rec j a (subst (λ w → rank (a .fst) ∈ᵗ rank w) (sym qx)
                      (leftPart (# k) (a .fst) (b .fst)))
                    (inD j N a qN ha))
+```
+
+<!--en-->
+Under both existentials, the formula `op φ ψ`{.Agda} has the code of `z`{.Agda}, by the same chain of equations as for the atoms.
+<!--zh-->
+在两个存在量化之下，公式 `op φ ψ`{.Agda} 的码就是 `z`{.Agda} 的码，所用的等式链与原子的相同。
+<!--ja-->
+二つの存在量化の下で、論理式 `op φ ψ`{.Agda} は、原子と同じ等式の連鎖により `z`{.Agda} の符号をもつ。
+<!--/-->
+
+```agda
           (λ { (φ , qφ) → map♯
             (λ { (ψ , qψ) → op φ ψ
                , ( qop φ ψ
                  ∙ cong (VCode.mkTag k) (cong₂ pr qφ qψ)
                  ∙ sym qx ) })
+```
+
+<!--en-->
+The formula `ψ`{.Agda} comes from `rec`{.Agda} at `b`{.Agda}, whose rank is below that of `z`{.Agda} by `rightPart`{.Agda}.
+<!--zh-->
+公式 `ψ`{.Agda} 来自在 `b`{.Agda} 处调用 `rec`{.Agda}，`b`{.Agda} 的秩由 `rightPart`{.Agda} 低于 `z`{.Agda} 的秩。
+<!--ja-->
+論理式 `ψ`{.Agda} は `b`{.Agda} での `rec`{.Agda} から来る。`b`{.Agda} の階数は `rightPart`{.Agda} により `z`{.Agda} の階数より小さい。
+<!--/-->
+
+```agda
             (rec j b (subst (λ w → rank (b .fst) ∈ᵗ rank w) (sym qx)
                        (rightPart (# k) (a .fst) (b .fst)))
                      (inD j N b qN hb)) })
@@ -506,11 +550,11 @@ The third kind is falsity, tag 5, whose payload is the dummy numeral zero and wh
 ```
 
 <!--en-->
-**Proof** The payload test `ha`{.Agda} says that the part `a`{.Agda} is the numeral zero, so the payload of the key is `# 0`{.Agda}. The code of `op`{.Agda} is `mkTag k (# 0)`{.Agda} by `qop`{.Agda}, which equals the code of `z`{.Agda} by `qx`{.Agda}. The result is introduced under `∣_∣♯`{.Agda}.
+**Proof** The payload test `ha`{.Agda} says that the part `a`{.Agda} is the numeral zero, so the payload of the key is `# 0`{.Agda}. The code of `op`{.Agda} is `VCode.mkTag k (# 0)`{.Agda} by `qop`{.Agda}, which equals the code of `z`{.Agda} by `qx`{.Agda}. The result is introduced under `∣_∣♯`{.Agda}.
 <!--zh-->
-**证明** 载荷检验 `ha`{.Agda} 说部分 `a`{.Agda} 是数码零，所以键的载荷是 `# 0`{.Agda}。由 `qop`{.Agda}，`op`{.Agda} 的码是 `mkTag k (# 0)`{.Agda}，由 `qx`{.Agda} 它等于 `z`{.Agda} 的码。结果用 `∣_∣♯`{.Agda} 引入。
+**证明** 载荷检验 `ha`{.Agda} 说部分 `a`{.Agda} 是数码零，所以键的载荷是 `# 0`{.Agda}。由 `qop`{.Agda}，`op`{.Agda} 的码是 `VCode.mkTag k (# 0)`{.Agda}，由 `qx`{.Agda} 它等于 `z`{.Agda} 的码。结果用 `∣_∣♯`{.Agda} 引入。
 <!--ja-->
-**証明** ペイロードの検査 `ha`{.Agda} は部分 `a`{.Agda} が数項の零であることを述べるので、鍵のペイロードは `# 0`{.Agda} である。`op`{.Agda} の符号は `qop`{.Agda} により `mkTag k (# 0)`{.Agda} であり、`qx`{.Agda} によりそれは `z`{.Agda} の符号に等しい。結果は `∣_∣♯`{.Agda} の下で導入される。
+**証明** ペイロードの検査 `ha`{.Agda} は部分 `a`{.Agda} が数項の零であることを述べるので、鍵のペイロードは `# 0`{.Agda} である。`op`{.Agda} の符号は `qop`{.Agda} により `VCode.mkTag k (# 0)`{.Agda} であり、`qx`{.Agda} によりそれは `z`{.Agda} の符号に等しい。結果は `∣_∣♯`{.Agda} の下で導入される。
 <!--/-->
 
 ```agda
@@ -543,17 +587,28 @@ The fourth kind is the unbounded quantifiers, tags 6 and 7. They have one formul
 ```
 
 <!--en-->
-**Proof** The part `a`{.Agda} has its key at the successor arity in `D`{.Agda}, which `inD⁺`{.Agda} turns into well-formedness at `suc j`{.Agda}. Its rank is below that of `z`{.Agda} by `payload≺`{.Agda}, transported along `qx`{.Agda}. The call `rec`{.Agda} gives a formula `φ`{.Agda} at arity `suc j`{.Agda}, and `op φ`{.Agda} has the code of `z`{.Agda}.
+**Proof** The call `rec`{.Agda} gives a formula `φ`{.Agda} at arity `suc j`{.Agda}, and `op φ`{.Agda} has the code of `z`{.Agda}. The chain is shorter than for the atoms, because the payload is the code of `φ`{.Agda} itself rather than a pair.
 <!--zh-->
-**证明** 部分 `a`{.Agda} 在后继元数处的键属于 `D`{.Agda}，由 `inD⁺`{.Agda} 化为 `suc j`{.Agda} 处的合式性。由 `payload≺`{.Agda}，沿 `qx`{.Agda} 传输后，它的秩低于 `z`{.Agda} 的秩。调用 `rec`{.Agda} 在元数 `suc j`{.Agda} 处给出公式 `φ`{.Agda}，而 `op φ`{.Agda} 具有 `z`{.Agda} 的码。
+**证明** 调用 `rec`{.Agda} 在元数 `suc j`{.Agda} 处给出公式 `φ`{.Agda}，而 `op φ`{.Agda} 具有 `z`{.Agda} 的码。这条链比原子的短，因为载荷就是 `φ`{.Agda} 本身的码，而不是有序对。
 <!--ja-->
-**証明** 部分 `a`{.Agda} の後者のアリティでの鍵は `D`{.Agda} に属し、`inD⁺`{.Agda} がそれを `suc j`{.Agda} での適格性に変える。その階数は `payload≺`{.Agda} により、`qx`{.Agda} に沿って輸送されて、`z`{.Agda} の階数より小さい。呼び出し `rec`{.Agda} がアリティ `suc j`{.Agda} の論理式 `φ`{.Agda} を与え、`op φ`{.Agda} は `z`{.Agda} の符号をもつ。
+**証明** 呼び出し `rec`{.Agda} がアリティ `suc j`{.Agda} の論理式 `φ`{.Agda} を与え、`op φ`{.Agda} は `z`{.Agda} の符号をもつ。ペイロードが対ではなく `φ`{.Agda} そのものの符号なので、連鎖は原子の場合より短い。
 <!--/-->
 
 ```agda
       unSucc k op qop (N , (a , (e , ha))) = map♯
         (λ { (φ , qφ) → op φ
            , ( qop φ ∙ cong (VCode.mkTag k) qφ ∙ sym qx ) })
+```
+
+<!--en-->
+The part `a`{.Agda} has its key at the successor arity in `D`{.Agda}, which `inD⁺`{.Agda} turns into well-formedness at `suc j`{.Agda}. Its rank is below that of `z`{.Agda} by `payload≺`{.Agda}, transported along `qx`{.Agda}.
+<!--zh-->
+部分 `a`{.Agda} 在后继元数处的键属于 `D`{.Agda}，由 `inD⁺`{.Agda} 化为 `suc j`{.Agda} 处的合式性。由 `payload≺`{.Agda}，沿 `qx`{.Agda} 传输后，它的秩低于 `z`{.Agda} 的秩。
+<!--ja-->
+部分 `a`{.Agda} の後者のアリティでの鍵は `D`{.Agda} に属し、`inD⁺`{.Agda} がそれを `suc j`{.Agda} での適格性に変える。その階数は `payload≺`{.Agda} により、`qx`{.Agda} に沿って輸送されて、`z`{.Agda} の階数より小さい。
+<!--/-->
+
+```agda
         (rec (suc j) a
           (subst (λ w → rank (a .fst) ∈ᵗ rank w) (sym qx)
             (payload≺ (# k) (a .fst)))
@@ -604,11 +659,11 @@ The fifth kind is the bounded quantifiers, tags 8 and 9. The first part is a ter
 ```
 
 <!--en-->
-**Proof** The term test `ha`{.Agda} holds in the environment `a ∷ N ∷ keyOf j z ∷ γ`{.Agda}, and `isTmAt-decode`{.Agda} gives a term `t`{.Agda} at arity `j`{.Agda}. The body `b`{.Agda} has its key at the successor arity in `D`{.Agda}, which `inD⁺`{.Agda} turns into well-formedness at `suc j`{.Agda}, and its rank is below that of `z`{.Agda} by `rightPart`{.Agda}. The call `rec`{.Agda} gives a formula `φ`{.Agda}, and `op t φ`{.Agda} has the code of `z`{.Agda}.
+**Proof** The term test `ha`{.Agda} holds in the environment `a ∷ N ∷ keyOf j z ∷ γ`{.Agda}, and `isTmAt-decode`{.Agda} gives a term `t`{.Agda} at arity `j`{.Agda}.
 <!--zh-->
-**证明** 词项检验 `ha`{.Agda} 在环境 `a ∷ N ∷ keyOf j z ∷ γ`{.Agda} 中成立，`isTmAt-decode`{.Agda} 在元数 `j`{.Agda} 处给出词项 `t`{.Agda}。公式体 `b`{.Agda} 在后继元数处的键属于 `D`{.Agda}，由 `inD⁺`{.Agda} 化为 `suc j`{.Agda} 处的合式性，而它的秩由 `rightPart`{.Agda} 低于 `z`{.Agda} 的秩。调用 `rec`{.Agda} 给出公式 `φ`{.Agda}，而 `op t φ`{.Agda} 具有 `z`{.Agda} 的码。
+**证明** 词项检验 `ha`{.Agda} 在环境 `a ∷ N ∷ keyOf j z ∷ γ`{.Agda} 中成立，`isTmAt-decode`{.Agda} 在元数 `j`{.Agda} 处给出词项 `t`{.Agda}。
 <!--ja-->
-**証明** 項の検査 `ha`{.Agda} は環境 `a ∷ N ∷ keyOf j z ∷ γ`{.Agda} で成り立ち、`isTmAt-decode`{.Agda} がアリティ `j`{.Agda} の項 `t`{.Agda} を与える。本体 `b`{.Agda} の後者のアリティでの鍵は `D`{.Agda} に属し、`inD⁺`{.Agda} がそれを `suc j`{.Agda} での適格性に変え、その階数は `rightPart`{.Agda} により `z`{.Agda} の階数より小さい。呼び出し `rec`{.Agda} が論理式 `φ`{.Agda} を与え、`op t φ`{.Agda} は `z`{.Agda} の符号をもつ。
+**証明** 項の検査 `ha`{.Agda} は環境 `a ∷ N ∷ keyOf j z ∷ γ`{.Agda} で成り立ち、`isTmAt-decode`{.Agda} がアリティ `j`{.Agda} の項 `t`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -616,11 +671,33 @@ The fifth kind is the bounded quantifiers, tags 8 and 9. The first part is a ter
         bind♯
           (isTmAt-decode f zero (suc zero) (suc (suc (suc A)))
             (a ∷ N ∷ keyOf j z ∷ γ) j (sym qN) onto ha)
+```
+
+<!--en-->
+The formula `op t φ`{.Agda} has the code of `z`{.Agda}, by the same chain as for the atoms, with the body `φ`{.Agda} in place of the second term.
+<!--zh-->
+公式 `op t φ`{.Agda} 具有 `z`{.Agda} 的码，所用的链与原子的相同，只是公式体 `φ`{.Agda} 取代了第二个词项。
+<!--ja-->
+論理式 `op t φ`{.Agda} は、原子と同じ連鎖により `z`{.Agda} の符号をもつ。ただし第二の項の代わりに本体 `φ`{.Agda} が入る。
+<!--/-->
+
+```agda
           (λ { (t , qt) → map♯
             (λ { (φ , qφ) → op t φ
                , ( qop t φ
                  ∙ cong (VCode.mkTag k) (cong₂ pr qt qφ)
                  ∙ sym qx ) })
+```
+
+<!--en-->
+The body `b`{.Agda} has its key at the successor arity in `D`{.Agda}, which `inD⁺`{.Agda} turns into well-formedness at `suc j`{.Agda}, and its rank is below that of `z`{.Agda} by `rightPart`{.Agda}. The call `rec`{.Agda} gives the formula `φ`{.Agda}.
+<!--zh-->
+公式体 `b`{.Agda} 在后继元数处的键属于 `D`{.Agda}，由 `inD⁺`{.Agda} 化为 `suc j`{.Agda} 处的合式性，而它的秩由 `rightPart`{.Agda} 低于 `z`{.Agda} 的秩。调用 `rec`{.Agda} 给出公式 `φ`{.Agda}。
+<!--ja-->
+本体 `b`{.Agda} の後者のアリティでの鍵は `D`{.Agda} に属し、`inD⁺`{.Agda} がそれを `suc j`{.Agda} での適格性に変え、その階数は `rightPart`{.Agda} により `z`{.Agda} の階数より小さい。呼び出し `rec`{.Agda} が論理式 `φ`{.Agda} を与える。
+<!--/-->
+
+```agda
             (rec (suc j) b (subst (λ w → rank (b .fst) ∈ᵗ rank w) (sym qx)
                              (rightPart (# k) (a .fst) (b .fst)))
                            (inD⁺ j N b qN hb)) })
@@ -644,15 +721,15 @@ The equations `qN`{.Agda} and `qx`{.Agda} come from `split`{.Agda}, with the pay
 <!--en-->
 ## Assembling the ten cases
 
-**Construction** (`fill`{.Agda}) The map `fill`{.Agda} sends a peeled witness to a coded set by the same ten-fold nesting as the witness type, with the tags in order. Each case supplies its constructor and tag, together with the equation that its code is a tagged pair, which holds by `refl`{.Agda}. The atoms are tags 0 and 1, the connectives are tags 2 to 4, falsity is tag 5, the unbounded quantifiers are tags 6 and 7, and the bounded quantifiers are tags 8 and 9.
+**Construction** (`fill`{.Agda}) The map `fill`{.Agda} sends a peeled witness to a coded set by the same ten-fold nesting as the witness type, with the tags in order. Each case supplies its constructor and tag, together with the equation that its code is a tagged pair, which holds by `refl`{.Agda}. The atoms are tags 0 and 1.
 <!--zh-->
 ## 装配十种情形
 
-**构造** (`fill`{.Agda}) 映射 `fill`{.Agda} 以与见证类型相同的十重嵌套，按标签顺序把剥离见证送到码化的集合。每种情形提供它的构造子与标签，以及它的码是带标签对这一等式，该等式由 `refl`{.Agda} 成立。原子是标签 0 与 1，联结词是标签 2 至 4，假是标签 5，无界量词是标签 6 与 7，有界量词是标签 8 与 9。
+**构造** (`fill`{.Agda}) 映射 `fill`{.Agda} 以与见证类型相同的十重嵌套，按标签顺序把剥离见证送到码化的集合。每种情形提供它的构造子与标签，以及它的码是带标签对这一等式，该等式由 `refl`{.Agda} 成立。原子是标签 0 与 1。
 <!--ja-->
 ## 十の場合を組み立てる
 
-**構成** (`fill`{.Agda}) 写像 `fill`{.Agda} は、証人の型と同じ十重の入れ子により、タグの順に、剥がした後の証人を符号化された集合に送る。各場合は、その構成子とタグに加えて、符号がタグ付きの対であるという等式を与え、これは `refl`{.Agda} で成り立つ。原子はタグ 0 と 1、結合子はタグ 2 から 4、偽はタグ 5、有界でない量化子はタグ 6 と 7、有界量化子はタグ 8 と 9 である。
+**構成** (`fill`{.Agda}) 写像 `fill`{.Agda} は、証人の型と同じ十重の入れ子により、タグの順に、剥がした後の証人を符号化された集合に送る。各場合は、その構成子とタグに加えて、符号がタグ付きの対であるという等式を与え、これは `refl`{.Agda} で成り立つ。原子はタグ 0 と 1 である。
 <!--/-->
 
 ```agda
@@ -660,10 +737,32 @@ The equations `qN`{.Agda} and `qx`{.Agda} come from `split`{.Agda}, with the pay
       fill =
         ⊎-rec (atom 0 _∈̇_ (λ _ _ → refl))
         (⊎-rec (atom 1 _≐_ (λ _ _ → refl))
+```
+
+<!--en-->
+The connectives are tags 2 to 4. Falsity is tag 5, handled by `konst`{.Agda} because it has no parts to recover.
+<!--zh-->
+联结词是标签 2 至 4。假是标签 5，由 `konst`{.Agda} 处理，因为它没有需要恢复的部分。
+<!--ja-->
+結合子はタグ 2 から 4 である。偽はタグ 5 で、復元すべき部分をもたないので `konst`{.Agda} が扱う。
+<!--/-->
+
+```agda
         (⊎-rec (binSame 2 _∧̇_ (λ _ _ → refl))
         (⊎-rec (binSame 3 _∨̇_ (λ _ _ → refl))
         (⊎-rec (binSame 4 _⇒̇_ (λ _ _ → refl))
         (⊎-rec (konst 5 ⊥̇ (λ _ → refl))
+```
+
+<!--en-->
+The unbounded quantifiers are tags 6 and 7, and the bounded quantifiers are tags 8 and 9.
+<!--zh-->
+无界量词是标签 6 与 7，有界量词是标签 8 与 9。
+<!--ja-->
+有界でない量化子はタグ 6 と 7、有界量化子はタグ 8 と 9 である。
+<!--/-->
+
+```agda
         (⊎-rec (unSucc 6 ∃̇_ (λ _ → refl))
         (⊎-rec (unSucc 7 ∀̇_ (λ _ → refl))
         (⊎-rec (bnd 8 ∀̇∈ (λ _ _ → refl))

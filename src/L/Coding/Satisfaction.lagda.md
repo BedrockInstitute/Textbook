@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter defines, by recursion on a formula, the set `Sat`{.Agda} of environments over a constructible set that satisfy the formula, cutting it by separation from the set of all environments of the right length. It states the membership condition of `Sat`{.Agda} for each of the ten formula constructors, with the atoms and falsity handled directly and each compound formula determined by the sets of its immediate subformulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter defines, by recursion on a formula, the set `Sat`{.Agda} of environments over a constructible set that satisfy the formula, cutting it by separation from the set of all environments of the right length. It states the membership condition of `Sat`{.Agda} for each of the ten formula constructors, with the atoms and falsity handled directly and each compound formula determined by the sets of its immediate subformulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章沿公式递归地定义 `Sat`{.Agda}，即某个可构造集合上满足该公式的环境之集，它由分离公理从相应长度的全体环境之集中截出。本章对公式的十种构造子分别陈述 `Sat`{.Agda} 的成员条件：原子公式与假直接处理，复合公式则由其直接子公式的集合决定。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章沿公式递归地定义 `Sat`{.Agda}，即某个可构造集合上满足该公式的环境之集，它由分离公理从相应长度的全体环境之集中截出。本章对公式的十种构造子分别陈述 `Sat`{.Agda} 的成员条件：原子公式与假直接处理，复合公式则由其直接子公式的集合决定。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は論理式に関する再帰で、構成可能集合上でその論理式を充足する環境の集合 `Sat`{.Agda} を定義する。この集合は、適切な長さの全環境の集合から分出公理によって切り出される。論理式の十種の構成子のそれぞれについて `Sat`{.Agda} の所属条件を述べる。原子論理式と矛盾は直接扱い、複合論理式はその直接の部分式の集合によって定まる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は論理式に関する再帰で、構成可能集合上でその論理式を充足する環境の集合 `Sat`{.Agda} を定義する。この集合は、適切な長さの全環境の集合から分出公理によって切り出される。論理式の十種の構成子のそれぞれについて `Sat`{.Agda} の所属条件を述べる。原子論理式と矛盾は直接扱い、複合論理式はその直接の部分式の集合によって定まる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.Satisfaction {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.Satisfaction {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -34,14 +35,14 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula
         ; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ω♯r using ( appAt; appAt-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( consAtL; nn )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r using ( envSet )
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
 ```
 
 <!--en-->
@@ -59,16 +60,16 @@ The set of environments that satisfy a formula must be an element of the constru
 <!--/-->
 
 <!--en-->
-Descriptions are formulas over the carrier `S`{.Agda} of the constructible structure, whose membership is `_∈ˢ_`{.Agda}. The membership of the hierarchy is `_∈ᵗ_`{.Agda}, and satisfaction in the constructible universe is written `_⊨_`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
+Descriptions are formulas over the carrier `S`{.Agda} of the constructible structure, whose membership is `_∈ˢ_`{.Agda}. The membership of the hierarchy is `_∈ᵗ_`{.Agda}, and satisfaction in the constructible universe is written `_⊨̃_`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}.
 <!--zh-->
-描述是可构造结构的载体 `S`{.Agda} 上的公式，该结构的成员关系是 `_∈ˢ_`{.Agda}。[层级]{.term-ref #hierarchy}的成员关系是 `_∈ᵗ_`{.Agda}，可构造宇宙中的满足关系记作 `_⊨_`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
+描述是可构造结构的载体 `S`{.Agda} 上的公式，该结构的成员关系是 `_∈ˢ_`{.Agda}。[层级]{.term-ref #hierarchy}的成员关系是 `_∈ᵗ_`{.Agda}，可构造宇宙中的满足关系记作 `_⊨̃_`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。
 <!--ja-->
-記述は構成可能構造の台 `S`{.Agda} 上の論理式であり、その構造の所属は `_∈ˢ_`{.Agda} である。階層の所属は `_∈ᵗ_`{.Agda}、構成可能宇宙での充足関係は `_⊨_`{.Agda} と書き、これは `L.Constructible`{.Agda} から取り込む共有の充足関係である。
+記述は構成可能構造の台 `S`{.Agda} 上の論理式であり、その構造の所属は `_∈ˢ_`{.Agda} である。階層の所属は `_∈ᵗ_`{.Agda}、構成可能宇宙での充足関係は `_⊨̃_`{.Agda} と書き、これは `L.Constructible`{.Agda} から取り込む共有の充足関係である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -118,7 +119,7 @@ The formula is faithful to the membership it expresses, in both directions.
 ```agda
 tmIs-var-in : ∀ {n m} (i : Fin n) (γ : Vec S m) (v e : Fin m)
             → pr (# (toℕ i)) ((lookup v γ) .fst) ∈ᵗ (lookup e γ) .fst
-            → ⟨ γ ⊨ tmIs {n} (var i) v e ⟩♯
+            → ⟨ γ ⊨̃ tmIs {n} (var i) v e ⟩♯
 ```
 
 <!--en-->
@@ -145,7 +146,7 @@ tmIs-var-in i γ v e h = ∣ nn (toℕ i)
 
 ```agda
 tmIs-var-out : ∀ {n m} (i : Fin n) (γ : Vec S m) (v e : Fin m)
-             → ⟨ γ ⊨ tmIs {n} (var i) v e ⟩♯
+             → ⟨ γ ⊨̃ tmIs {n} (var i) v e ⟩♯
              → pr (# (toℕ i)) ((lookup v γ) .fst) ∈ᵗ (lookup e γ) .fst
 ```
 
@@ -204,7 +205,7 @@ private
 
 ```agda
     sep-mem : (a : S) (φ : Formula S 1) (x : S)
-            → (x ∈ˢ sep a φ) ≡ ((x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))
+            → (x ∈ˢ sep a φ) ≡ ((x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ))
     sep-mem a φ = hasSeparationL a φ .fst .snd
 ```
 
@@ -265,7 +266,7 @@ module _ (B : S) where
 
 ```agda
   Sat-mem : ∀ {n} (φ : Formula S n) (x : S)
-          → (x ∈ˢ Sat φ) ≡ ((x ∈ˢ envSet B n) ∧̃ ((x ∷ []) ⊨ cond φ))
+          → (x ∈ˢ Sat φ) ≡ ((x ∈ˢ envSet B n) ∧̃ ((x ∷ []) ⊨̃ cond φ))
   Sat-mem {n} φ = sep-mem (envSet B n) (cond φ)
 ```
 
@@ -393,15 +394,15 @@ The bounded existential quantifier composes the same three layers as an existenc
 <!--en-->
 ## Reading the conditions
 
-The description of an atom or a quantifier nests existential quantifiers, and satisfying it is a sheaf existential whose body is again a sheaf existential. The witnesses are easier to use when they are flat. For each such clause we state the flat record of witnesses as a type, and the two maps between the record and the satisfaction of the description. A map named with `-in`{.Agda} passes from the record to satisfaction, and one named with `-out`{.Agda} passes back. The clauses of conjunction, disjunction, implication and falsity have no quantifier and need no such reading.
+The description of an atom or a quantifier nests existential quantifiers, and satisfying it is a sheaf existential whose body is again a sheaf existential. The witnesses are easier to use when they are flat. For each such clause we state the flat record of witnesses as a type, and the two maps between the record and the satisfaction of the description. A map whose name ends in -in, such as `cond∈-in`{.Agda}, passes from the record to satisfaction, and one whose name ends in -out, such as `cond∈-out`{.Agda}, passes back. The clauses of conjunction, disjunction, implication and falsity have no quantifier and need no such reading.
 <!--zh-->
 ## 读取描述
 
-原子公式或量词的描述嵌套着存在量词，满足它就是一个层化存在量化，其内部又是层化存在量化。见证摊平之后更便于使用。对每个这样的子句，我们把见证摊平后的记录陈述为一个类型，并给出记录与描述的满足之间的两个映射。名字带 `-in`{.Agda} 的映射由记录通向满足，带 `-out`{.Agda} 的映射则通回来。合取、析取、蕴涵与假的子句不含量词，不需要这样的读取。
+原子公式或量词的描述嵌套着存在量词，满足它就是一个层化存在量化，其内部又是层化存在量化。见证摊平之后更便于使用。对每个这样的子句，我们把见证摊平后的记录陈述为一个类型，并给出记录与描述的满足之间的两个映射。名字以 -in 结尾的映射 (如 `cond∈-in`{.Agda}) 由记录通向满足，以 -out 结尾的映射 (如 `cond∈-out`{.Agda}) 则通回来。合取、析取、蕴涵与假的子句不含量词，不需要这样的读取。
 <!--ja-->
 ## 記述を読む
 
-原子論理式や量化子の記述は存在量化子を入れ子にしており、それを充足することは、本体がまた層化存在量化である層化存在量化である。証人は平らな形のほうが扱いやすい。そのような各節について、平らな証人の記録を型として述べ、記録と記述の充足の間の二つの写像を与える。名前に `-in`{.Agda} を付けた写像は記録から充足へ、`-out`{.Agda} を付けた写像は充足から記録へ戻る。連言、選言、含意、矛盾の節には量化子がなく、このような読みは要らない。
+原子論理式や量化子の記述は存在量化子を入れ子にしており、それを充足することは、本体がまた層化存在量化である層化存在量化である。証人は平らな形のほうが扱いやすい。そのような各節について、平らな証人の記録を型として述べ、記録と記述の充足の間の二つの写像を与える。名前が -in で終わる写像 (`cond∈-in`{.Agda} など) は記録から充足へ、-out で終わる写像 (`cond∈-out`{.Agda} など) は充足から記録へ戻る。連言、選言、含意、矛盾の節には量化子がなく、このような読みは要らない。
 <!--/-->
 
 <!--en-->
@@ -416,8 +417,8 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
   CondAtom : ∀ {n} → Term S n → Term S n
            → (S → S → Type (ℓ-suc ℓ)) → S → Type (ℓ-suc ℓ)
   CondAtom t u R z = Σ[ v ∶ S ] (Σ[ w ∶ S ]
-    (⟨ (w ∷ v ∷ z ∷ []) ⊨ tmIs t (suc zero) (suc (suc zero)) ⟩♯
-     × (⟨ (w ∷ v ∷ z ∷ []) ⊨ tmIs u zero (suc (suc zero)) ⟩♯ × R v w)))
+    (⟨ (w ∷ v ∷ z ∷ []) ⊨̃ tmIs t (suc zero) (suc (suc zero)) ⟩♯
+     × (⟨ (w ∷ v ∷ z ∷ []) ⊨̃ tmIs u zero (suc (suc zero)) ⟩♯ × R v w)))
 ```
 
 <!--en-->
@@ -431,7 +432,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 ```agda
   cond∈-in : ∀ {n} (t u : Term S n) (z : S)
            → ∥ CondAtom t u (λ v w → v .fst ∈ᵗ w .fst) z ∥♯[ ℓ ]
-           → ⟨ (z ∷ []) ⊨ cond (t ∈̇ u) ⟩♯
+           → ⟨ (z ∷ []) ⊨̃ cond (t ∈̇ u) ⟩♯
   cond∈-in t u z = map♯ (λ { (v , (w , r)) → v , ∣ w , r ∣♯ })
 ```
 
@@ -445,7 +446,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∈-out : ∀ {n} (t u : Term S n) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (t ∈̇ u) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (t ∈̇ u) ⟩♯
             → ∥ CondAtom t u (λ v w → v .fst ∈ᵗ w .fst) z ∥♯[ ℓ ]
   cond∈-out t u z h = bind♯ h
     (λ { (v , hv) → map♯ (λ { (w , r) → v , (w , r) }) hv })
@@ -462,7 +463,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 ```agda
   cond≐-in : ∀ {n} (t u : Term S n) (z : S)
            → ∥ CondAtom t u (λ v w → v .fst ≡ w .fst) z ∥♯[ ℓ ]
-           → ⟨ (z ∷ []) ⊨ cond (t ≐ u) ⟩♯
+           → ⟨ (z ∷ []) ⊨̃ cond (t ≐ u) ⟩♯
   cond≐-in t u z = map♯ (λ { (v , (w , r)) → v , ∣ w , r ∣♯ })
 ```
 
@@ -476,7 +477,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond≐-out : ∀ {n} (t u : Term S n) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (t ≐ u) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (t ≐ u) ⟩♯
             → ∥ CondAtom t u (λ v w → v .fst ≡ w .fst) z ∥♯[ ℓ ]
   cond≐-out t u z h = bind♯ h
     (λ { (v , hv) → map♯ (λ { (w , r) → v , (w , r) }) hv })
@@ -493,7 +494,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 ```agda
   CondQuant : ∀ {n} → Formula S (suc n) → S → Type (ℓ-suc ℓ)
   CondQuant a z = Σ[ x ∶ S ] (x .fst ∈ᵗ B .fst
-    × (Σ[ e' ∶ S ] (⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+    × (Σ[ e' ∶ S ] (⟨ (e' ∷ x ∷ z ∷ []) ⊨̃ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
                     × e' .fst ∈ᵗ (Sat a) .fst)))
 ```
 
@@ -507,7 +508,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∃-in : ∀ {n} (a : Formula S (suc n)) (z : S)
-           → ∥ CondQuant a z ∥♯[ ℓ ] → ⟨ (z ∷ []) ⊨ cond (∃̇ a) ⟩♯
+           → ∥ CondQuant a z ∥♯[ ℓ ] → ⟨ (z ∷ []) ⊨̃ cond (∃̇ a) ⟩♯
   cond∃-in a z = map♯ (λ { (x , (x∈ , (e' , r))) → x , (x∈ , ∣ e' , r ∣♯) })
 ```
 
@@ -521,7 +522,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∃-out : ∀ {n} (a : Formula S (suc n)) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (∃̇ a) ⟩♯ → ∥ CondQuant a z ∥♯[ ℓ ]
+            → ⟨ (z ∷ []) ⊨̃ cond (∃̇ a) ⟩♯ → ∥ CondQuant a z ∥♯[ ℓ ]
   cond∃-out a z h = bind♯ h
     (λ { (x , (x∈ , hv)) → map♯ (λ { (e' , r) → x , (x∈ , (e' , r)) }) hv })
 ```
@@ -537,9 +538,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 ```agda
   cond∀-in : ∀ {n} (a : Formula S (suc n)) (z : S)
            → ((x e' : S) → x .fst ∈ᵗ B .fst
-              → ⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+              → ⟨ (e' ∷ x ∷ z ∷ []) ⊨̃ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
               → e' .fst ∈ᵗ (Sat a) .fst)
-           → ⟨ (z ∷ []) ⊨ cond (∀̇ a) ⟩♯
+           → ⟨ (z ∷ []) ⊨̃ cond (∀̇ a) ⟩♯
 ```
 
 <!--en-->
@@ -564,9 +565,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∀-out : ∀ {n} (a : Formula S (suc n)) (z : S)
-            → ⟨ (z ∷ []) ⊨ cond (∀̇ a) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (∀̇ a) ⟩♯
             → ((x e' : S) → x .fst ∈ᵗ B .fst
-               → ⟨ (e' ∷ x ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
+               → ⟨ (e' ∷ x ∷ z ∷ []) ⊨̃ consAtL zero (suc zero) (suc (suc zero)) ⟩♯
                → e' .fst ∈ᵗ (Sat a) .fst)
 ```
 
@@ -594,7 +595,7 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
   CondBnd : ∀ {n} → Formula S (suc n) → S → S → Type (ℓ-suc ℓ)
   CondBnd a z w = Σ[ x ∶ S ] ((x .fst ∈ᵗ B .fst × x .fst ∈ᵗ w .fst)
     × (Σ[ e' ∶ S ]
-        (⟨ (e' ∷ x ∷ w ∷ z ∷ []) ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+        (⟨ (e' ∷ x ∷ w ∷ z ∷ []) ⊨̃ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
          × e' .fst ∈ᵗ (Sat a) .fst)))
 ```
 
@@ -608,9 +609,9 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∃∈-in : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-            → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+            → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨̃ tmIs t zero (suc zero) ⟩♯
                              × ∥ CondBnd a z w ∥♯[ ℓ ])) ∥♯[ ℓ ]
-            → ⟨ (z ∷ []) ⊨ cond (∃̇∈ t a) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (∃̇∈ t a) ⟩♯
 ```
 
 <!--en-->
@@ -638,8 +639,8 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∃∈-out : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-             → ⟨ (z ∷ []) ⊨ cond (∃̇∈ t a) ⟩♯
-             → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+             → ⟨ (z ∷ []) ⊨̃ cond (∃̇∈ t a) ⟩♯
+             → ∥ (Σ[ w ∶ S ] (⟨ (w ∷ z ∷ []) ⊨̃ tmIs t zero (suc zero) ⟩♯
                               × ∥ CondBnd a z w ∥♯[ ℓ ])) ∥♯[ ℓ ]
 ```
 
@@ -668,12 +669,23 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∀∈-in : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-            → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+            → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨̃ tmIs t zero (suc zero) ⟩♯
                → (x e' : S) → x .fst ∈ᵗ B .fst → x .fst ∈ᵗ w .fst
+```
+
+<!--en-->
+The extension `e'`{.Agda} is recognized by `consAtL`{.Agda} in the environment `e' ∷ x ∷ w ∷ z ∷ []`{.Agda}. Its positions zero, one and three hold `e'`{.Agda}, `x`{.Agda} and `z`{.Agda}, so the condition says that `e'`{.Agda} is the environment `z`{.Agda} extended by `x`{.Agda}.
+<!--zh-->
+扩张 `e'`{.Agda} 由 `consAtL`{.Agda} 在环境 `e' ∷ x ∷ w ∷ z ∷ []`{.Agda} 中识别。它的位置零、一、三分别存放 `e'`{.Agda}、`x`{.Agda} 与 `z`{.Agda}，所以该条件说 `e'`{.Agda} 是环境 `z`{.Agda} 添加 `x`{.Agda} 之后的扩张。
+<!--ja-->
+拡張 `e'`{.Agda} は、環境 `e' ∷ x ∷ w ∷ z ∷ []`{.Agda} で `consAtL`{.Agda} によって認識される。その位置零、一、三には `e'`{.Agda}、`x`{.Agda}、`z`{.Agda} があるので、この条件は `e'`{.Agda} が環境 `z`{.Agda} を `x`{.Agda} で拡張したものであることを述べる。
+<!--/-->
+
+```agda
                → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
-                    ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+                    ⊨̃ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
                → e' .fst ∈ᵗ (Sat a) .fst)
-            → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩♯
+            → ⟨ (z ∷ []) ⊨̃ cond (∀̇∈ t a) ⟩♯
 ```
 
 <!--en-->
@@ -698,11 +710,22 @@ The description of an atom or a quantifier nests existential quantifiers, and sa
 
 ```agda
   cond∀∈-out : ∀ {n} (t : Term S n) (a : Formula S (suc n)) (z : S)
-             → ⟨ (z ∷ []) ⊨ cond (∀̇∈ t a) ⟩♯
-             → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨ tmIs t zero (suc zero) ⟩♯
+             → ⟨ (z ∷ []) ⊨̃ cond (∀̇∈ t a) ⟩♯
+             → ((w : S) → ⟨ (w ∷ z ∷ []) ⊨̃ tmIs t zero (suc zero) ⟩♯
+```
+
+<!--en-->
+The values `w`{.Agda} of the bounding term are recognized by `tmIs`{.Agda}, and the extension again by `consAtL`{.Agda}, exactly as in the hypothesis of `cond∀∈-in`{.Agda}.
+<!--zh-->
+界项的值 `w`{.Agda} 由 `tmIs`{.Agda} 识别，扩张同样由 `consAtL`{.Agda} 识别，与 `cond∀∈-in`{.Agda} 的假设完全相同。
+<!--ja-->
+上界の項の値 `w`{.Agda} は `tmIs`{.Agda} で、拡張はやはり `consAtL`{.Agda} で認識される。`cond∀∈-in`{.Agda} の仮定とまったく同じである。
+<!--/-->
+
+```agda
                 → (x e' : S) → x .fst ∈ᵗ B .fst → x .fst ∈ᵗ w .fst
                 → ⟨ (e' ∷ x ∷ w ∷ z ∷ [])
-                     ⊨ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
+                     ⊨̃ consAtL zero (suc zero) (suc (suc (suc zero))) ⟩♯
                 → e' .fst ∈ᵗ (Sat a) .fst)
 ```
 

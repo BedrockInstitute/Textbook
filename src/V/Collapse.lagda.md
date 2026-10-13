@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter constructs the Mostowski collapse inside the cumulative hierarchy. For a set of `V♯`{.Agda}, the map `π`{.Agda}, defined by recursion on membership, sends each set to the set of the collapses of its members that lie in the given set; its range `πX`{.Agda} is a transitive set, and when the given set is extensional `π`{.Agda} is injective and reflects membership, which gives an [isomorphism of structures]{.term-intro #structure-isomorphism} between the given set with its inherited membership and its range. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter constructs the Mostowski collapse inside the cumulative hierarchy. For a set of `V♯`{.Agda}, the map `π`{.Agda}, defined by recursion on membership, sends each set to the set of the collapses of its members that lie in the given set; its range `πX`{.Agda} is a transitive set, and when the given set is extensional `π`{.Agda} is injective and reflects membership, which gives an [isomorphism of structures]{.term-intro #structure-isomorphism} between the given set with its inherited membership and its range. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章在累积层级内部构造 Mostowski 塌缩。对 `V♯`{.Agda} 中的一个集合，沿成员关系递归地定义映射 `π`{.Agda}，它把每个集合送到由其中属于给定集合的那些元素的塌缩所构成的集合；它的值域 `πX`{.Agda} 是传递集，而当给定集合满足外延性时，`π`{.Agda} 是单射并且反映成员关系，从而给出带继承成员关系的给定集合与它的值域之间的[结构同构]{.term-intro #structure-isomorphism}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在累积层级内部构造 Mostowski 塌缩。对 `V♯`{.Agda} 中的一个集合，沿成员关系递归地定义映射 `π`{.Agda}，它把每个集合送到由其中属于给定集合的那些元素的塌缩所构成的集合；它的值域 `πX`{.Agda} 是传递集，而当给定集合满足外延性时，`π`{.Agda} 是单射并且反映成员关系，从而给出带继承成员关系的给定集合与它的值域之间的[结构同构]{.term-intro #structure-isomorphism}。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は累積階層の内部で Mostowski 崩壊を構成する。`V♯`{.Agda} の集合に対して、帰属関係に沿った再帰で写像 `π`{.Agda} を定義し、各集合を、その要素のうち与えられた集合に属するものの崩壊からなる集合に送る。その値域 `πX`{.Agda} は推移的集合であり、与えられた集合が外延的であれば `π`{.Agda} は単射で帰属関係を反映するので、継承された帰属関係をもつ与えられた集合とその値域の間の[構造の同型]{.term-intro #structure-isomorphism}が得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は累積階層の内部で Mostowski 崩壊を構成する。`V♯`{.Agda} の集合に対して、帰属関係に沿った再帰で写像 `π`{.Agda} を定義し、各集合を、その要素のうち与えられた集合に属するものの崩壊からなる集合に送る。その値域 `πX`{.Agda} は推移的集合であり、与えられた集合が外延的であれば `π`{.Agda} は単射で帰属関係を反映するので、継承された帰属関係をもつ与えられた集合とその値域の間の[構造の同型]{.term-intro #structure-isomorphism}が得られる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf
   using ( isNull; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; Ω♯⁺≡ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; sep; trunc; _∈_; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
+  using ( V♯; sett; sep; trunc; _∈_; 𝒮̃ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; _∈ₛ_; ∈∈ₛ )
 open import V.Constructions {ℓ} Ω♯r using ( _⊆ᵗ_ )
 ```
@@ -58,7 +58,7 @@ Membership proofs of the hierarchy are viewed through the truth values of null p
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 ```
 
 <!--en-->
@@ -503,11 +503,11 @@ The two inclusions that extensionality compares are proved by the recovery lemma
 ```
 
 <!--en-->
-**Proof** The argument mirrors `in⊆`{.Agda}: apply the recovery lemma to the target set `x`{.Agda}, with `π z ∈ π x`{.Agda} obtained from `π∈-fwd`{.Agda} at the pair `(y, z)`{.Agda} and the path `e`{.Agda}. The comparison is simpler. For `b`{.Agda} in `x`{.Agda} and in `X`{.Agda} with `π b ≡ π z`{.Agda}, the induction hypothesis at `b`{.Agda} gives `b ≡ z`{.Agda} directly.
+**Proof** The argument mirrors `in⊆`{.Agda}: apply the recovery lemma to the target set `x`{.Agda}, with `π z ∈ π x`{.Agda} obtained from `π∈-fwd`{.Agda} at the pair `(y , z)`{.Agda} and the path `e`{.Agda}. The comparison is simpler. For `b`{.Agda} in `x`{.Agda} and in `X`{.Agda} with `π b ≡ π z`{.Agda}, the induction hypothesis at `b`{.Agda} gives `b ≡ z`{.Agda} directly.
 <!--zh-->
-**证明** 论证与 `in⊆`{.Agda} 对称：把恢复引理应用于目标集合 `x`{.Agda}，其中 `π z ∈ π x`{.Agda} 由 `π∈-fwd`{.Agda} 在序对 `(y, z)`{.Agda} 处与路径 `e`{.Agda} 得到。比较更简单。对 `x`{.Agda} 中且在 `X`{.Agda} 中的 `b`{.Agda}，若 `π b ≡ π z`{.Agda}，则 `b`{.Agda} 处的归纳假设直接给出 `b ≡ z`{.Agda}。
+**证明** 论证与 `in⊆`{.Agda} 对称：把恢复引理应用于目标集合 `x`{.Agda}，其中 `π z ∈ π x`{.Agda} 由 `π∈-fwd`{.Agda} 在序对 `(y , z)`{.Agda} 处与路径 `e`{.Agda} 得到。比较更简单。对 `x`{.Agda} 中且在 `X`{.Agda} 中的 `b`{.Agda}，若 `π b ≡ π z`{.Agda}，则 `b`{.Agda} 处的归纳假设直接给出 `b ≡ z`{.Agda}。
 <!--ja-->
-**証明** 論証は `in⊆`{.Agda} と対称である。復元の補題を目標の集合 `x`{.Agda} に適用し、`π z ∈ π x`{.Agda} は `π∈-fwd`{.Agda} を対 `(y, z)`{.Agda} に適用してパス `e`{.Agda} と合わせて得る。比較はより簡単で、`x`{.Agda} と `X`{.Agda} に属する `b`{.Agda} が `π b ≡ π z`{.Agda} を満たすなら、`b`{.Agda} での帰納法の仮定が `b ≡ z`{.Agda} を直接与える。
+**証明** 論証は `in⊆`{.Agda} と対称である。復元の補題を目標の集合 `x`{.Agda} に適用し、`π z ∈ π x`{.Agda} は `π∈-fwd`{.Agda} を対 `(y , z)`{.Agda} に適用してパス `e`{.Agda} と合わせて得る。比較はより簡単で、`x`{.Agda} と `X`{.Agda} に属する `b`{.Agda} が `π b ≡ π z`{.Agda} を満たすなら、`b`{.Agda} での帰納法の仮定が `b ≡ z`{.Agda} を直接与える。
 <!--/-->
 
 ```agda

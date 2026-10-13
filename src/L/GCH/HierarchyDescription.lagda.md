@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter writes the relation that a set is the constructible stage at a given ordinal as a bounded formula (`stageFo`{.Agda}), using a third set as a common bound for all auxiliary witnesses, and proves it sound (`stage-sound`{.Agda}) and, inside adequate stages, complete (`stage-complete`{.Agda}). Elementarity transports formulas but not the operation `Lset`{.Agda}, so condensation needs this description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter writes the relation that a set is the constructible stage at a given ordinal as a bounded formula (`stageFo`{.Agda}), using a third set as a common bound for all auxiliary witnesses, and proves it sound (`stage-sound`{.Agda}) and, inside adequate stages, complete (`stage-complete`{.Agda}). Elementarity transports formulas but not the operation `Lset`{.Agda}, so condensation needs this description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章把「某集合是给定序数处的可构造[层]{.term-ref #stage}」这一关系写成有界公式 (`stageFo`{.Agda})，以第三个集合作为全部辅助见证的公共界，并证明该公式可靠 (`stage-sound`{.Agda})，且在充分层内完备 (`stage-complete`{.Agda})。初等性搬运的是公式，而不是运算 `Lset`{.Agda}，所以凝聚需要这一描述。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章把「某集合是给定序数处的可构造[层]{.term-ref #stage}」这一关系写成有界公式 (`stageFo`{.Agda})，以第三个集合作为全部辅助见证的公共界，并证明该公式可靠 (`stage-sound`{.Agda})，且在充分层内完备 (`stage-complete`{.Agda})。初等性搬运的是公式，而不是运算 `Lset`{.Agda}，所以凝聚需要这一描述。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、ある集合が与えられた順序数における構成可能段階であるという関係を有界論理式で書き (`stageFo`{.Agda})、第三の集合をすべての補助的な証人に共通する上界として用い、この論理式が健全であること (`stage-sound`{.Agda}) と、十分な段階の内部では完全であること (`stage-complete`{.Agda}) を証明する。初等性が移すのは論理式であって演算 `Lset`{.Agda} ではないので、凝縮にはこの記述が必要である。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、ある集合が与えられた順序数における構成可能段階であるという関係を有界論理式で書き (`stageFo`{.Agda})、第三の集合をすべての補助的な証人に共通する上界として用い、この論理式が健全であること (`stage-sound`{.Agda}) と、十分な段階の内部では完全であること (`stage-complete`{.Agda}) を証明する。初等性が移すのは論理式であって演算 `Lset`{.Agda} ではないので、凝縮にはこの記述が必要である。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.HierarchyDescription {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.HierarchyDescription {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -36,30 +37,30 @@ open import FOL.Manipulation.ConstantOccurrences using ( countFo )
 open import FOL.Manipulation.ConstantMapping using ( embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀ )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; ∈-induction; extensionality )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; trunc; sep; ∈-induction; extensionality )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; sucV; ω )
 open import V.Coding {ℓ} Ω♯r using ( pr )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; #∈ω )
 open import L.Constructible {ℓ} Ω♯r using
-  ( 𝒮ʟ; isL; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; _⊨_; abs₀ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; #∈ω )
+  ( 𝒮̃ʟ; isL; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; _⊨̃_; abs₀ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; Lset-suc )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
 open import L.Coding.Expressions {ℓ} Ω♯r using
   ( sucAtL; sh; i0; i1; i2; i3; i8; nn )
 open import L.Coding.NumeralBound {ℓ} Ω♯r using ( module Bound )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( AllCodes )
 open import L.Coding.Model {ℓ} Ω♯r using ( container )
 open import L.Coding.Quantification {ℓ} Ω♯r using
   ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9; down; suc-out; suc-in; sndEx; sndAll; bothAll; sndEx-out; sndAll-in; bothAll-in; fillSnd; useSnd; useBoth; sndS )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags; shN )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( towerAt; module Tower )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( towerAt; module Tower )
 open import L.Coding.SatisfactionClauses {ℓ} Ω♯r using ( tableAt )
-open import L.Hierarchy {ℓ} nr Ω♯r using ( hierL-spec; IsHier; hier-out; hier-in; Values; Entries )
+open import L.Hierarchy {ℓ} ds Ω♯r using ( hierL-spec; IsHier; hier-out; hier-in; Values; Entries )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using ( module Cnt; erase-Δ₀; isOrd-at-p; Δ₀-isOrd-at-p; _⊨ₚ_ )
-open import L.Coding.SatisfactionGraphSet {ℓ} nr Ω♯r using ( module SatGraph )
-open import L.GCH.SatisfactionDescription {ℓ} nr Ω♯r using ( satAt; sat-complete )
-open import L.GCH.DefinablePowerSetDescription {ℓ} nr Ω♯r using ( defAt; def-sound; def-complete )
-open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( Adequate; module Adequate; module At; Lset∈suc )
+open import L.Coding.SatisfactionGraphSet {ℓ} ds Ω♯r using ( module SatGraph )
+open import L.GCH.SatisfactionDescription {ℓ} ds Ω♯r using ( satAt; sat-complete )
+open import L.GCH.DefinablePowerSetDescription {ℓ} ds Ω♯r using ( defAt; def-sound; def-complete )
+open import L.GCH.AdequateStages {ℓ} ds Ω♯r using ( Adequate; module Adequate; module At; Lset∈suc )
 ```
 
 <!--en-->
@@ -69,7 +70,7 @@ That `a`{.Agda} is the stage `Lset p`{.Agda} is a statement about the whole recu
 
 The formula is built in layers. First come the pieces that describe one step of the hierarchy and a table recording many steps. Each piece comes with read lemmas that translate between its satisfaction and the facts it expresses. The pieces are then combined and their free variables bounded by `z`{.Agda}. Finally the two directions are proved: soundness (`stage-sound`{.Agda}), and completeness inside adequate stages (`stage-complete`{.Agda}).
 
-We begin with notation. Elements of the constructible universe are sets of the hierarchy together with a proof of constructibility, and `S`{.Agda} is their type. Membership is `x ∈ᵗ y`{.Agda}. Satisfaction `γ ⊨ φ`{.Agda} of a formula in an environment of constructible sets is satisfaction in the constructible universe, a transitive class of the hierarchy, so bounded formulas are absolute for it (`abs₀`{.Agda}). The module `SemV`{.Agda} gives satisfaction in the hierarchy itself.
+We begin with notation. Elements of the constructible universe are sets of the hierarchy together with a proof of constructibility, and `S`{.Agda} is their type. Membership is `x ∈ᵗ y`{.Agda}. Satisfaction `γ ⊨̃ φ`{.Agda} of a formula in an environment of constructible sets is satisfaction in the constructible universe, a transitive class of the hierarchy, so bounded formulas are absolute for it (`abs₀`{.Agda}). The module `SemV`{.Agda} gives satisfaction in the hierarchy itself.
 <!--zh-->
 ## 设定
 
@@ -77,22 +78,22 @@ We begin with notation. Elements of the constructible universe are sets of the h
 
 公式分层构造。首先是描述层级的一步和记录多步的表的各个部分，每个部分都配有读引理，在它的满足关系与它所表达的事实之间互相翻译。然后把各部分组合起来，并用 `z`{.Agda} 界住其中的自由变元。最后证明两个方向：可靠性 (`stage-sound`{.Agda})，以及充分层内的完备性 (`stage-complete`{.Agda})。
 
-先从记号开始。可构造宇宙的元素是层级中的集合连同其可构造性的证明，`S`{.Agda} 是它们的类型。成员关系记作 `x ∈ᵗ y`{.Agda}。公式在可构造集合的环境中的满足关系 `γ ⊨ φ`{.Agda} 指可构造宇宙中的满足关系，可构造宇宙是层级的传递类，所以有界公式对它是绝对的 (`abs₀`{.Agda})。模块 `SemV`{.Agda} 给出层级本身中的满足关系。
+先从记号开始。可构造宇宙的元素是层级中的集合连同其可构造性的证明，`S`{.Agda} 是它们的类型。成员关系记作 `x ∈ᵗ y`{.Agda}。公式在可构造集合的环境中的满足关系 `γ ⊨̃ φ`{.Agda} 指可构造宇宙中的满足关系，可构造宇宙是层级的传递类，所以有界公式对它是绝对的 (`abs₀`{.Agda})。模块 `SemV`{.Agda} 给出层级本身中的满足关系。
 <!--ja-->
 ## 設定
 
 「`a`{.Agda} が段階 `Lset p`{.Agda} である」という主張は、`p`{.Agda} より下の階層を作る再帰全体についての主張なので、`a`{.Agda} だけからそれを読み取れる論理式はない。前の諸章がこの再帰を `L` の内部で見えるようにした。順序数より下の段階の表、充足関係表、論理式の鍵の集合、環境の塔、定義可能冪集合は、いずれも有界論理式で記述されている。本章はこれらの記述を、三つの変数 `a`{.Agda}、`p`{.Agda}、`z`{.Agda} をもつ一つの有界論理式 `stageFo`{.Agda} にまとめる。この論理式が述べようとするのは、`p`{.Agda} が順序数であり、`a`{.Agda} が `p`{.Agda} における段階であり、必要な証人がすべて集合 `z`{.Agda} に属する、ということである。証人をすべて `z`{.Agda} で抑えることが、論理式を有界にし、したがって絶対的にする。代償は、完全性に大きな `z`{.Agda} が要ることであり、十分な段階がそれを供給する。
 
-論理式は層をなして作られる。まず、階層の一歩と、多くの歩を記録する表を記述する部品が来る。各部品には読み補題が付き、その充足関係と、それが表す事実との間を翻訳する。次に部品を組み合わせ、その自由変数を `z`{.Agda} で抑える。最後に二つの方向、すなわち健全性 (`stage-sound`{.Agda}) と、十分な段階の内部での完全性 (`stage-complete`{.Agda}) を証明する。
+論理式は段をなして作られる。まず、階層の一歩と、多くの歩を記録する表を記述する部品が来る。各部品には読み補題が付き、その充足関係と、それが表す事実との間を翻訳する。次に部品を組み合わせ、その自由変数を `z`{.Agda} で抑える。最後に二つの方向、すなわち健全性 (`stage-sound`{.Agda}) と、十分な段階の内部での完全性 (`stage-complete`{.Agda}) を証明する。
 
-記法から始める。構成可能宇宙の要素は、階層の集合に構成可能性の証明を添えたものであり、`S`{.Agda} はその型である。帰属関係は `x ∈ᵗ y`{.Agda} と書く。構成可能集合の環境での論理式の充足関係 `γ ⊨ φ`{.Agda} は、構成可能宇宙での充足関係である。構成可能宇宙は階層の推移的クラスなので、有界論理式はそれに対して絶対的である (`abs₀`{.Agda})。モジュール `SemV`{.Agda} は階層そのものでの充足関係を与える。
+記法から始める。構成可能宇宙の要素は、階層の集合に構成可能性の証明を添えたものであり、`S`{.Agda} はその型である。帰属関係は `x ∈ᵗ y`{.Agda} と書く。構成可能集合の環境での論理式の充足関係 `γ ⊨̃ φ`{.Agda} は、構成可能宇宙での充足関係である。構成可能宇宙は階層の推移的クラスなので、有界論理式はそれに対して絶対的である (`abs₀`{.Agda})。モジュール `SemV`{.Agda} は階層そのものでの充足関係を与える。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-module SemV = FOL.Semantics 𝒮ᵥ (sheafTruth V♯) using ( module At )
+module SemV = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯) using ( module At )
 ```
 
 <!--en-->
@@ -230,7 +231,7 @@ The chain of successor conditions ends with the last pair of positions.
 <!--en-->
 ## Read lemmas
 
-The formulas above are useful only together with lemmas that translate between their satisfaction and the facts they express. For each building block we prove a pair of such read lemmas. The one whose name ends in `-out`{.Agda} extracts the facts from the satisfaction, and the one whose name ends in `-in`{.Agda} proves the formula satisfied from the facts. Both are proved for an arbitrary environment `γ`{.Agda}, and the positions are parameters of the submodule that collects them.
+The formulas above are useful only together with lemmas that translate between their satisfaction and the facts they express. For each building block we prove a pair of such read lemmas. The one whose name ends in `-out` extracts the facts from the satisfaction, and the one whose name ends in `-in` proves the formula satisfied from the facts. Both are proved for an arbitrary environment `γ`{.Agda}, and the positions are parameters of the submodule that collects them.
 
 ### The numerals
 
@@ -238,7 +239,7 @@ The first block pins down the ten tag positions. Its read lemmas translate betwe
 <!--zh-->
 ## 读引理
 
-上面的公式只有配上读引理才有用，读引理在公式的满足关系与它所表达的事实之间互相翻译。对每个基本部件，我们证明一对这样的读引理。名字以 `-out`{.Agda} 结尾的从满足关系中提取事实，名字以 `-in`{.Agda} 结尾的则由事实证明公式被满足。两者都对任意环境 `γ`{.Agda} 证明，位置是收集它们的子模块的参数。
+上面的公式只有配上读引理才有用，读引理在公式的满足关系与它所表达的事实之间互相翻译。对每个基本部件，我们证明一对这样的读引理。名字以 `-out` 结尾的从满足关系中提取事实，名字以 `-in` 结尾的则由事实证明公式被满足。两者都对任意环境 `γ`{.Agda} 证明，位置是收集它们的子模块的参数。
 
 ### 数码
 
@@ -246,7 +247,7 @@ The first block pins down the ten tag positions. Its read lemmas translate betwe
 <!--ja-->
 ## 読み補題
 
-上の論理式が役に立つのは、その充足関係と、それが表す事実との間を翻訳する補題と一緒のときだけである。各部品について、そのような読み補題の対を証明する。名前が `-out`{.Agda} で終わるものは充足関係から事実を取り出し、名前が `-in`{.Agda} で終わるものは事実から論理式が充足されることを証明する。どちらも任意の環境 `γ`{.Agda} について証明され、位置はそれらを集めるサブモジュールの引数である。
+上の論理式が役に立つのは、その充足関係と、それが表す事実との間を翻訳する補題と一緒のときだけである。各部品について、そのような読み補題の対を証明する。名前が `-out` で終わるものは充足関係から事実を取り出し、名前が `-in` で終わるものは事実から論理式が充足されることを証明する。どちらも任意の環境 `γ`{.Agda} について証明され、位置はそれらを集めるサブモジュールの引数である。
 
 ### 数項
 
@@ -270,7 +271,7 @@ module PinsRead {m : ℕ} (N : Fin 10 → Fin m) (γ : Vec S m) where
 <!--/-->
 
 ```agda
-  pins-out : ⟨ γ ⊨ pins N ⟩♯ → Tags γ N
+  pins-out : ⟨ γ ⊨̃ pins N ⟩♯ → Tags γ N
 ```
 
 <!--en-->
@@ -310,7 +311,7 @@ A successor condition moves a numeral to the next one. If the set at `i`{.Agda} 
 <!--/-->
 
 ```agda
-    up : (i j : Fin m) (k : ℕ) → ⟨ γ ⊨ sucAtL i j ⟩♯ → (lookup i γ) .fst ≡ # k
+    up : (i j : Fin m) (k : ℕ) → ⟨ γ ⊨̃ sucAtL i j ⟩♯ → (lookup i γ) .fst ≡ # k
        → (lookup j γ) .fst ≡ # (suc k)
     up i j k h q = suc-out i j γ h ∙ cong sucV q
 ```
@@ -399,7 +400,7 @@ The case for position 9 returns `q9`{.Agda}.
 <!--/-->
 
 ```agda
-  pins-in : Tags γ N → ⟨ γ ⊨ pins N ⟩♯
+  pins-in : Tags γ N → ⟨ γ ⊨̃ pins N ⟩♯
 ```
 
 <!--en-->
@@ -438,7 +439,7 @@ The helper `st`{.Agda} turns such an equation, together with the tags of the two
 
 ```agda
     where
-    st : (j k : Fin 10) → # (toℕ k) ≡ sucV (# (toℕ j)) → ⟨ γ ⊨ sucAtL (N j) (N k) ⟩♯
+    st : (j k : Fin 10) → # (toℕ k) ≡ sucV (# (toℕ j)) → ⟨ γ ⊨̃ sucAtL (N j) (N k) ⟩♯
     st j k e = suc-in (N j) (N k) γ (tg k ∙ e ∙ cong sucV (sym (tg j)))
 ```
 
@@ -504,9 +505,9 @@ The environment `δ4 T C E d`{.Agda} adds the four variables bound by `defIn`{.A
 <!--/-->
 
 ```agda
-  defIn-out : ⟨ δ ⊨ defIn w z N body ⟩♯
+  defIn-out : ⟨ δ ⊨̃ defIn w z N body ⟩♯
             → ∥ Σ[ T ∶ S ] Σ[ C ∶ S ] Σ[ E ∶ S ] Σ[ d ∶ S ]
-                (d .fst ∈ᵗ Zv × ((d .fst ≡ 𝒟ₒ Wv) × ⟨ δ4 T C E d ⊨ body ⟩♯)) ∥♯[ ℓ ]
+                (d .fst ∈ᵗ Zv × ((d .fst ≡ 𝒟ₒ Wv) × ⟨ δ4 T C E d ⊨̃ body ⟩♯)) ∥♯[ ℓ ]
 ```
 
 <!--en-->
@@ -537,7 +538,7 @@ The environment `δ4 T C E d`{.Agda} adds the four variables bound by `defIn`{.A
   defIn-in : (W : S) → Wv ≡ W .fst → (T C E d : S)
            → T .fst ∈ᵗ Zv → C .fst ∈ᵗ Zv → E .fst ∈ᵗ Zv → d .fst ∈ᵗ Zv
            → T .fst ≡ (SatGraph.pairs W) .fst → C .fst ≡ (AllCodes W) .fst → E .fst ≡ (Tower.tower W) .fst
-           → d .fst ≡ 𝒟ₒ (W .fst) → ⟨ δ4 T C E d ⊨ body ⟩♯ → ⟨ δ ⊨ defIn w z N body ⟩♯
+           → d .fst ≡ 𝒟ₒ (W .fst) → ⟨ δ4 T C E d ⊨̃ body ⟩♯ → ⟨ δ ⊨̃ defIn w z N body ⟩♯
 ```
 
 <!--en-->
@@ -564,7 +565,7 @@ The satisfaction `hs`{.Agda} of the table description comes from the completenes
 
 ```agda
     where
-    hs : ⟨ δ4 T C E d ⊨ satAt i3 (sh 4 w) i2 i1 (shN 4 N) ⟩♯
+    hs : ⟨ δ4 T C E d ⊨̃ satAt i3 (sh 4 w) i2 i1 (shN 4 N) ⟩♯
     hs = sat-complete i3 (sh 4 w) i2 i1 (shN 4 N) (δ4 T C E d) W qw qT qC qE tg
 ```
 
@@ -616,7 +617,7 @@ The read lemmas for `stepAt`{.Agda} relate its satisfaction to the equation of t
 <!--ja-->
 ### 階層の一歩
 
-`stepAt`{.Agda} の読み補題は、その充足関係を、`v`{.Agda} にある集合が段階 `Lset Bv`{.Agda} に等しいという等式に結び付ける。前提は、`f`{.Agda} にある表が `Bv`{.Agda} より下で正しく (`Values`{.Agda})、各添字に項目がある (`Entries`{.Agda}) ことである。補題 `step-out`{.Agda} は充足関係から等式を導き、補題 `step-in`{.Agda} は等式から充足関係を導く。後者は、界集合が `Bv`{.Agda} より下のすべての段階の証人を供給することを要求する。
+`stepAt`{.Agda} の読み補題は、その充足関係を、`v`{.Agda} にある集合が段階 `Lset Bv`{.Agda} に等しいという等式に結び付ける。前提は、`f`{.Agda} にある表が `Bv`{.Agda} より下で正しく (`Values`{.Agda})、各添字に項目がある (`Entries`{.Agda}) ことである。補題 `step-out`{.Agda} は充足関係から等式を導き、補題 `step-in`{.Agda} は等式から充足関係を導く。`step-in`{.Agda} は、界集合が `Bv`{.Agda} より下のすべての段階の証人を供給することを要求する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -678,7 +679,7 @@ Likewise `overBody`{.Agda} is what `overAt`{.Agda} places under `sndAll`{.Agda}:
 <!--/-->
 
 ```agda
-  step-out : ⟨ γ ⊨ stepAt v b f z N ⟩♯ → Values (lookup f γ) Bv → Entries (lookup f γ) Bv → Vv ≡ Lset Bv
+  step-out : ⟨ γ ⊨̃ stepAt v b f z N ⟩♯ → Values (lookup f γ) Bv → Entries (lookup f γ) Bv → Vv ≡ Lset Bv
 ```
 
 <!--en-->
@@ -868,7 +869,7 @@ The second component `w`{.Agda} of the pair `q`{.Agda} is read off by `sndS`{.Ag
 ```agda
   step-in : (ob : IsOrd Bv) → Vv ≡ Lset Bv → Values (lookup f γ) Bv → Entries (lookup f γ) Bv
           → ((c : V♯) (oc : IsOrd c) → c ∈ᵗ Bv → Supply Zv c oc)
-          → ⟨ γ ⊨ stepAt v b f z N ⟩♯
+          → ⟨ γ ⊨̃ stepAt v b f z N ⟩♯
 ```
 
 <!--en-->
@@ -893,8 +894,8 @@ For `into`{.Agda}, let `x`{.Agda} be an element of the set at `v`{.Agda}. That s
 <!--/-->
 
 ```agda
-    into : ⟨ γ ⊨ intoAt v b f z N ⟩♯
-    into x x∈ = recΩ ((x ∷ γ) ⊨ ∃̇∈ (var (sh 1 b)) (∃̇∈ (var (sh 2 f)) (sndEx i0 i1 intoBody))) put
+    into : ⟨ γ ⊨̃ intoAt v b f z N ⟩♯
+    into x x∈ = recΩ ((x ∷ γ) ⊨̃ ∃̇∈ (var (sh 1 b)) (∃̇∈ (var (sh 2 f)) (sndEx i0 i1 intoBody))) put
                   (Lset-out Bv (x .fst) (subst (λ u → x .fst ∈ᵗ u) vq x∈))
 ```
 
@@ -909,7 +910,7 @@ The function `put`{.Agda} must exhibit the witnesses that `intoAt`{.Agda} asks f
 ```agda
       where
       put : Σ[ δ ∶ V♯ ] (δ ∈ᵗ Bv × x .fst ∈ᵗ 𝒟ₒ (Lset δ))
-          → ⟨ (x ∷ γ) ⊨ ∃̇∈ (var (sh 1 b)) (∃̇∈ (var (sh 2 f)) (sndEx i0 i1 intoBody)) ⟩♯
+          → ⟨ (x ∷ γ) ⊨̃ ∃̇∈ (var (sh 1 b)) (∃̇∈ (var (sh 2 f)) (sndEx i0 i1 intoBody)) ⟩♯
 ```
 
 <!--en-->
@@ -977,7 +978,7 @@ To prove `hb`{.Agda} we apply the read lemma `defIn-in`{.Agda} at the canonical 
 <!--/-->
 
 ```agda
-        hb : ⟨ (w ∷ container q c w refl .fst ∷ q ∷ c ∷ x ∷ γ) ⊨ intoBody ⟩♯
+        hb : ⟨ (w ∷ container q c w refl .fst ∷ q ∷ c ∷ x ∷ γ) ⊨̃ intoBody ⟩♯
         hb = DefInRead.defIn-in i0 (sh 5 z) (shN 5 N) (var i8 ∈̇ var i0)
                (w ∷ container q c w refl .fst ∷ q ∷ c ∷ x ∷ γ) tg w refl
 ```
@@ -1005,7 +1006,7 @@ The conjunct `over`{.Agda} is the converse inclusion.
 <!--/-->
 
 ```agda
-    over : ⟨ γ ⊨ overAt v b f z N ⟩♯
+    over : ⟨ γ ⊨̃ overAt v b f z N ⟩♯
 ```
 
 <!--en-->
@@ -1150,7 +1151,7 @@ The formula `stepBody`{.Agda} is the step condition that `approxAt`{.Agda} place
 <!--/-->
 
 ```agda
-  approx-out : ⟨ γ ⊨ approxAt f b z N ⟩♯ → IsOrd Bv → Values (lookup f γ) Bv × Entries (lookup f γ) Bv
+  approx-out : ⟨ γ ⊨̃ approxAt f b z N ⟩♯ → IsOrd Bv → Values (lookup f γ) Bv × Entries (lookup f γ) Bv
 ```
 
 <!--en-->
@@ -1332,7 +1333,7 @@ Completeness below `Bv`{.Agda} follows: an entry exists at each index by `entryO
 ```agda
   approx-in : (ob : IsOrd Bv) → IsHier Bv (lookup f γ)
             → ((c : V♯) (oc : IsOrd c) → c ∈ᵗ Bv → Supply Zv c oc)
-            → ⟨ γ ⊨ approxAt f b z N ⟩♯
+            → ⟨ γ ⊨̃ approxAt f b z N ⟩♯
 ```
 
 <!--en-->
@@ -1372,7 +1373,7 @@ The domain condition at an index `c`{.Agda} below `Bv`{.Agda} is the entry `q`{.
 <!--/-->
 
 ```agda
-    dom : ⟨ γ ⊨ ∀̇∈ (var b) (∃̇∈ (var (sh 1 f)) (sndEx i0 i1 ⊤̇)) ⟩♯
+    dom : ⟨ γ ⊨̃ ∀̇∈ (var b) (∃̇∈ (var (sh 1 f)) (sndEx i0 i1 ⊤̇)) ⟩♯
     dom c c∈ = ∣ q , ( hin c c∈ , fillSnd i0 (q ∷ c ∷ γ) c w refl ⊤̇ (λ z → z) i1 refl ) ∣♯
 ```
 
@@ -1401,7 +1402,7 @@ For the step condition, take an entry `q`{.Agda}. The function `bothAll-in`{.Agd
 <!--/-->
 
 ```agda
-    steps : ⟨ γ ⊨ ∀̇∈ (var f) (bothAll i0 stepBody) ⟩♯
+    steps : ⟨ γ ⊨̃ ∀̇∈ (var f) (bothAll i0 stepBody) ⟩♯
     steps q q∈ = bothAll-in i0 stepBody (q ∷ γ) (λ c w s s∈ c∈s w∈s e →
 ```
 
@@ -1451,7 +1452,7 @@ The remaining hypotheses are completeness below `c`{.Agda}, from `hin`{.Agda}, a
 <!--zh-->
 其余假设是 `c`{.Agda} 之下的完备性，由 `hin`{.Agda} 给出，以及 `c`{.Agda} 之下的见证供给，它继承自 `Bv`{.Agda}，因为 `c`{.Agda} 属于 `Bv`{.Agda} 且 `Bv`{.Agda} 是传递的。
 <!--ja-->
-残りの仮定は、`c`{.Agda} より下での完全性 (`hin`{.Agda} から) と、`c`{.Agda} より下での証人の供給である。後者は、`c`{.Agda} が `Bv`{.Agda} に属し `Bv`{.Agda} が推移的なので、`Bv`{.Agda} から受け継がれる。
+残りの仮定は、`c`{.Agda} より下での完全性 (`hin`{.Agda} から) と、`c`{.Agda} より下での証人の供給である。証人の供給は、`c`{.Agda} が `Bv`{.Agda} に属し `Bv`{.Agda} が推移的なので、`Bv`{.Agda} から受け継がれる。
 <!--/-->
 
 ```agda
@@ -1508,7 +1509,7 @@ We name the underlying sets at the three positions.
 <!--/-->
 
 ```agda
-  hier-sound : ⟨ γ ⊨ hierAt a p f z N ⟩♯ → IsOrd Pv → Av ≡ Lset Pv
+  hier-sound : ⟨ γ ⊨̃ hierAt a p f z N ⟩♯ → IsOrd Pv → Av ≡ Lset Pv
 ```
 
 <!--en-->
@@ -1536,7 +1537,7 @@ We name the underlying sets at the three positions.
 ```agda
   hier-complete : (op : IsOrd Pv) → Av ≡ Lset Pv → IsHier Pv (lookup f γ)
                 → ((c : V♯) (oc : IsOrd c) → c ∈ᵗ Pv → Supply Zv c oc)
-                → ⟨ γ ⊨ hierAt a p f z N ⟩♯
+                → ⟨ γ ⊨̃ hierAt a p f z N ⟩♯
 ```
 
 <!--en-->
@@ -1660,7 +1661,7 @@ Outside this proof, the conjunction is taken apart and put together only through
 ```agda
   opaque
     unfolding inner
-    inner-out : (γ : Vec S 14) → ⟨ γ ⊨ inner ⟩♯ → ⟨ γ ⊨ pins N14 ⟩♯ × ⟨ γ ⊨ hierAt aa pp ff zz N14 ⟩♯
+    inner-out : (γ : Vec S 14) → ⟨ γ ⊨̃ inner ⟩♯ → ⟨ γ ⊨̃ pins N14 ⟩♯ × ⟨ γ ⊨̃ hierAt aa pp ff zz N14 ⟩♯
     inner-out γ h = h
 ```
 
@@ -1673,7 +1674,7 @@ The lemma `inner-in`{.Agda} puts the two satisfactions together.
 <!--/-->
 
 ```agda
-    inner-in : (γ : Vec S 14) → ⟨ γ ⊨ pins N14 ⟩♯ → ⟨ γ ⊨ hierAt aa pp ff zz N14 ⟩♯ → ⟨ γ ⊨ inner ⟩♯
+    inner-in : (γ : Vec S 14) → ⟨ γ ⊨̃ pins N14 ⟩♯ → ⟨ γ ⊨̃ hierAt aa pp ff zz N14 ⟩♯ → ⟨ γ ⊨̃ inner ⟩♯
     inner-in γ h1 h2 = h1 , h2
 ```
 
@@ -1828,8 +1829,8 @@ Two tools handle the bounded quantifiers added by `wrap`{.Agda}. The eliminator 
 
 ```agda
   unwrap : {n : ℕ} (φ : Formula S (suc (suc n))) (γ : Vec S (suc n)) {P : hProp (ℓ-suc ℓ)} → isNull ℓ P
-         → ((x : S) → x .fst ∈ᵗ (lookup (lastFin {n}) γ) .fst → ⟨ (x ∷ γ) ⊨ φ ⟩♯ → ⟨ P ⟩)
-         → ⟨ γ ⊨ wrap {n} φ ⟩♯ → ⟨ P ⟩
+         → ((x : S) → x .fst ∈ᵗ (lookup (lastFin {n}) γ) .fst → ⟨ (x ∷ γ) ⊨̃ φ ⟩♯ → ⟨ P ⟩)
+         → ⟨ γ ⊨̃ wrap {n} φ ⟩♯ → ⟨ P ⟩
   unwrap φ γ {P} nP k h = rec♯ P nP (λ { (x , xz , hx) → k x xz hx }) h
 ```
 
@@ -1843,7 +1844,7 @@ The introduction `wrap-in`{.Agda} gives the satisfaction of `wrap φ`{.Agda} fro
 
 ```agda
   wrap-in : {n : ℕ} (φ : Formula S (suc (suc n))) (γ : Vec S (suc n)) (x : S)
-          → x .fst ∈ᵗ (lookup (lastFin {n}) γ) .fst → ⟨ (x ∷ γ) ⊨ φ ⟩♯ → ⟨ γ ⊨ wrap {n} φ ⟩♯
+          → x .fst ∈ᵗ (lookup (lastFin {n}) γ) .fst → ⟨ (x ∷ γ) ⊨̃ φ ⟩♯ → ⟨ γ ⊨̃ wrap {n} φ ⟩♯
   wrap-in φ γ x m h = ∣ x , (m , h) ∣♯
 ```
 
@@ -1898,7 +1899,7 @@ Because `stageFo`{.Agda} has no constants, it can be interpreted in the hierarch
 
 ```agda
 read : {n : ℕ} {φ : Formula (⊥* {ℓ-suc ℓ}) n} → Δ₀ φ → (δ : Vec S n)
-     → (δ ⊨ embed φ) ≡ (map (λ p → p .fst) δ ⊨ₚ φ)
+     → (δ ⊨̃ embed φ) ≡ (map (λ p → p .fst) δ ⊨ₚ φ)
 ```
 
 <!--en-->
@@ -1923,7 +1924,7 @@ Second, the embedded formula is interpreted at the underlying sets of the enviro
 <!--/-->
 
 ```agda
-  ∙ embed-⊨ 𝒮ᵥ {K = S} (λ p → p .fst) φ (map (λ p → p .fst) δ)
+  ∙ embed-⊨ 𝒮̃ᵥ {K = S} (λ p → p .fst) φ (map (λ p → p .fst) δ)
 ```
 
 <!--en-->
@@ -1954,7 +1955,7 @@ The ordinal conjunct is read separately.
 <!--/-->
 
 ```agda
-ord-out : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ embed isOrd-at-p ⟩♯ → IsOrd (p .fst)
+ord-out : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ embed isOrd-at-p ⟩♯ → IsOrd (p .fst)
 ```
 
 <!--en-->
@@ -1993,7 +1994,7 @@ The second conjunct says that each member of `p`{.Agda} is transitive, which nee
 <!--/-->
 
 ```agda
-ord-in : (a p z : S) → IsOrd (p .fst) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ embed isOrd-at-p ⟩♯
+ord-in : (a p z : S) → IsOrd (p .fst) → ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ embed isOrd-at-p ⟩♯
 ord-in a p z op =
     (λ x x∈p y y∈x → op .fst {x = x .fst} {y = y .fst} y∈x x∈p)
   , (λ x x∈p y y∈x u u∈y → op .snd (x .fst) x∈p {x = y .fst} {y = u .fst} u∈y y∈x)
@@ -2042,7 +2043,7 @@ We open `Inner`{.Agda} to use its names.
 <!--/-->
 
 ```agda
-  finish : (γ : Vec S 14) → ⟨ γ ⊨ inner ⟩♯ → IsOrd ((lookup pp γ) .fst)
+  finish : (γ : Vec S 14) → ⟨ γ ⊨̃ inner ⟩♯ → IsOrd ((lookup pp γ) .fst)
          → (lookup aa γ) .fst ≡ Lset ((lookup pp γ) .fst)
 ```
 
@@ -2081,20 +2082,20 @@ The tags come from the pinning conjunct by `pins-out`{.Agda}.
 <!--/-->
 
 ```agda
-  sound-L : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨ embed stageFo ⟩♯ → a .fst ≡ Lset (p .fst)
+  sound-L : (a p z : S) → ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ embed stageFo ⟩♯ → a .fst ≡ Lset (p .fst)
 ```
 
 <!--en-->
-**Proof** The satisfaction is a pair of the ordinal part `ho`{.Agda} and the erased part `hφ`{.Agda}. By `erase-inv`{.Agda}, the erased part is a satisfaction of `three`{.Agda}, which `go`{.Agda} consumes.
+**Proof** The satisfaction is a pair of the ordinal part `ho`{.Agda} and the erased part `hφ`{.Agda}. By `Cnt.erase-inv`{.Agda}, the erased part is a satisfaction of `three`{.Agda}, which `go`{.Agda} consumes.
 <!--zh-->
-**证明** 满足关系是序数部分 `ho`{.Agda} 与擦除部分 `hφ`{.Agda} 的有序对。由 `erase-inv`{.Agda}，擦除部分是 `three`{.Agda} 的满足关系，由 `go`{.Agda} 消去。
+**证明** 满足关系是序数部分 `ho`{.Agda} 与擦除部分 `hφ`{.Agda} 的有序对。由 `Cnt.erase-inv`{.Agda}，擦除部分是 `three`{.Agda} 的满足关系，由 `go`{.Agda} 消去。
 <!--ja-->
-**証明** 充足関係は、順序数の部分 `ho`{.Agda} と消去された部分 `hφ`{.Agda} の対である。`erase-inv`{.Agda} により、消去された部分は `three`{.Agda} の充足関係であり、`go`{.Agda} がそれを消費する。
+**証明** 充足関係は、順序数の部分 `ho`{.Agda} と消去された部分 `hφ`{.Agda} の対である。`Cnt.erase-inv`{.Agda} により、消去された部分は `three`{.Agda} の充足関係であり、`go`{.Agda} がそれを消費する。
 <!--/-->
 
 ```agda
   sound-L a p z (ho , hφ) =
-    go (subst (λ ψ → ⟨ (a ∷ p ∷ z ∷ []) ⊨ ψ ⟩♯) (Cnt.erase-inv three count-three) hφ)
+    go (subst (λ ψ → ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ ψ ⟩♯) (Cnt.erase-inv three count-three) hφ)
     where
 ```
 
@@ -2136,7 +2137,7 @@ The function `go`{.Agda} unwraps the eleven bounded existentials of `three`{.Agd
 <!--/-->
 
 ```agda
-    go : ⟨ (a ∷ p ∷ z ∷ []) ⊨ three ⟩♯ → ⟨ G ⟩
+    go : ⟨ (a ∷ p ∷ z ∷ []) ⊨̃ three ⟩♯ → ⟨ G ⟩
     go =
       unwrap s4 (a ∷ p ∷ z ∷ []) {G} nG λ F mF →
       unwrap s5 (F ∷ a ∷ p ∷ z ∷ []) {G} nG λ x9 m9 →
@@ -2276,7 +2277,7 @@ The module `B`{.Agda} of the numeral bound shows that every numeral lies in `lam
 <!--/-->
 
 ```agda
-    module B = Bound lam ord succ ∅∈λ using ( num∈λ )
+    module B = Bound lam succ ∅∈λ using ( num∈λ )
 ```
 
 <!--en-->
@@ -2310,7 +2311,7 @@ Every numeral belongs to `K`{.Agda}. The numeral as a constructible set has the 
 <!--zh-->
 每个数码都属于 `K`{.Agda}。作为可构造集合的数码，与层级的数码有相同的底层集合 (`numeralL-fst`{.Agda})，而后者属于 `lam`{.Agda}。
 <!--ja-->
-すべての数項は `K`{.Agda} に属する。構成可能集合としての数項は、階層の数項と同じ基礎となる集合をもち (`numeralL-fst`{.Agda})、後者は `lam`{.Agda} に属する。
+すべての数項は `K`{.Agda} に属する。構成可能集合としての数項は、階層の数項と同じ基礎となる集合をもち (`numeralL-fst`{.Agda})、階層の数項は `lam`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -2429,7 +2430,7 @@ The numerals are pinned (`pins-in`{.Agda}, with the tags), and the hierarchy for
 <!--/-->
 
 ```agda
-  hm : ⟨ E ⊨ inner ⟩♯
+  hm : ⟨ E ⊨̃ inner ⟩♯
   hm = inner-in E (PinsRead.pins-in N14 E tg)
          (HierRead.hier-complete aa pp ff zz N14 E tg op refl (hierL-spec p (At.cL p op) op) sup)
 ```
@@ -2456,7 +2457,7 @@ The satisfaction of `three`{.Agda} is built from the outside inwards by eleven a
 <!--/-->
 
 ```agda
-  h3 : ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨ three ⟩♯
+  h3 : ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨̃ three ⟩♯
   h3 =
     wrap-in s4 (aS ∷ pS ∷ zS ∷ []) F FK (
     wrap-in s5 (F ∷ aS ∷ pS ∷ zS ∷ []) (nn 9) (num∈K 9) (
@@ -2495,16 +2496,16 @@ The numerals 2 and 1 follow, and the innermost application supplies the numeral 
 ```
 
 <!--en-->
-By `erase-inv`{.Agda}, the satisfaction of `three`{.Agda} is a satisfaction of the embedded erased formula.
+By `Cnt.erase-inv`{.Agda}, the satisfaction of `three`{.Agda} is a satisfaction of the embedded erased formula.
 <!--zh-->
-由 `erase-inv`{.Agda}，`three`{.Agda} 的满足关系就是嵌入后的擦除公式的满足关系。
+由 `Cnt.erase-inv`{.Agda}，`three`{.Agda} 的满足关系就是嵌入后的擦除公式的满足关系。
 <!--ja-->
-`erase-inv`{.Agda} により、`three`{.Agda} の充足関係は、埋め込まれた消去後の論理式の充足関係である。
+`Cnt.erase-inv`{.Agda} により、`three`{.Agda} の充足関係は、埋め込まれた消去後の論理式の充足関係である。
 <!--/-->
 
 ```agda
-  hφ : ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨ embed erased ⟩♯
-  hφ = subst (λ ψ → ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨ ψ ⟩♯) (sym (Cnt.erase-inv three count-three)) h3
+  hφ : ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨̃ embed erased ⟩♯
+  hφ = subst (λ ψ → ⟨ (aS ∷ pS ∷ zS ∷ []) ⊨̃ ψ ⟩♯) (sym (Cnt.erase-inv three count-three)) h3
 ```
 
 <!--en-->

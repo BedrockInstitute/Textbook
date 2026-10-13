@@ -12,31 +12,32 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves that the formula `envSetAt`{.Agda}, which describes a set of environments by its members, agrees with the constructed set `envSet`{.Agda}. A set that satisfies the description has exactly the members of `envSet`{.Agda}, and `envSet`{.Agda} itself satisfies the description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves that the formula `envSetAt`{.Agda}, which describes a set of environments by its members, agrees with the constructed set `envSet`{.Agda}. A set that satisfies the description has exactly the members of `envSet`{.Agda}, and `envSet`{.Agda} itself satisfies the description. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明按成员描述环境集的公式 `envSetAt`{.Agda} 与所构造的集合 `envSet`{.Agda} 相一致：满足该描述的集合，其成员恰是 `envSet`{.Agda} 的成员；而 `envSet`{.Agda} 自身也满足该描述。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明按成员描述环境集的公式 `envSetAt`{.Agda} 与所构造的集合 `envSet`{.Agda} 相一致：满足该描述的集合，其成员恰是 `envSet`{.Agda} 的成员；而 `envSet`{.Agda} 自身也满足该描述。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、環境の集合をその要素で記述する論理式 `envSetAt`{.Agda} が、構成された集合 `envSet`{.Agda} と一致することを証明する。この記述を満たす集合の要素は `envSet`{.Agda} の要素にちょうど一致し、`envSet`{.Agda} 自身もこの記述を満たす。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、環境の集合をその要素で記述する論理式 `envSetAt`{.Agda} が、構成された集合 `envSet`{.Agda} と一致することを証明する。この記述を満たす集合の要素は `envSet`{.Agda} の要素にちょうど一致し、`envSet`{.Agda} 自身もこの記述を満たす。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.EnvironmentAgreement {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.EnvironmentAgreement {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Model {ℓ} Ω♯r using ( envOverAt; envOverAt-transport )
 open import L.Coding.Expressions {ℓ} Ω♯r
   using ( envSetAt; extAt-out; extAt-in; extAt-in-both; nn )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r
   using ( envSet; envSet-in; envSet-out; envS; envOver; module Recover )
 ```
 
@@ -45,24 +46,24 @@ open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
 
 The constructed set `envSet B m`{.Agda} has as members the graphs of the environments of length `m`{.Agda} with values in `B`{.Agda}, and it was built with its membership proved from the outside. The formula `envSetAt Ei di bi`{.Agda}, on the other hand, speaks from the inside. It says of the set held in the slot `Ei`{.Agda} of an ambient environment that its members are exactly the sets for which the environment clause `envOverAt`{.Agda} holds, where the length slot `di`{.Agda} holds the numeral of the length and the base slot `bi`{.Agda} holds the base set. A clause that binds its own base and length refers to the environment set through such a formula, so the formula and the construction must say the same thing. We prove that they do, in two directions: a set that satisfies the description has exactly the members of `envSet B m`{.Agda}, and `envSet B m`{.Agda} itself satisfies the description.
 
-Two structures interpret the language, the hierarchy `𝒮ᵥ`{.Agda} and its restriction `𝒮ʟ`{.Agda} to the constructible sets. The class of constructible sets is transitive, and `L.Constructible`{.Agda} instantiates the absoluteness machinery at it once for all chapters, so that satisfaction `_⊨_`{.Agda} is read in the constructible universe, where every formula of this chapter lives. Membership in the hierarchy is `x ∈ᵗ y`{.Agda}.
+Two structures interpret the language, the hierarchy `𝒮̃ᵥ`{.Agda} and its restriction `𝒮̃ʟ`{.Agda} to the constructible sets. The class of constructible sets is transitive, and `L.Constructible`{.Agda} instantiates the absoluteness machinery at it once for all chapters, so that satisfaction `_⊨̃_`{.Agda} is read in the constructible universe, where every formula of this chapter lives. Membership in the hierarchy is `x ∈ᵗ y`{.Agda}.
 <!--zh-->
 ## 环境之集的两种描述
 
 所构造的集合 `envSet B m`{.Agda} 以长度为 `m`{.Agda}、取值于 `B`{.Agda} 的环境的图为成员，它的成员关系是从外部证明的。公式 `envSetAt Ei di bi`{.Agda} 则从内部发言。它对外围环境的槽位 `Ei`{.Agda} 所存的集合断言：其成员恰是使环境子句 `envOverAt`{.Agda} 成立的那些集合，其中长度槽位 `di`{.Agda} 存长度的数码，基槽位 `bi`{.Agda} 存基集。一条约束自己的基与长度的子句，通过这样一条公式来指称环境集，所以公式与构造必须说同一件事。我们分两个方向证明它们确实如此：满足该描述的集合恰有 `envSet B m`{.Agda} 的成员，而 `envSet B m`{.Agda} 自身也满足该描述。
 
-有两个结构解释这门语言：累积层级 `𝒮ᵥ`{.Agda} 及其对可构造集合的限制 `𝒮ʟ`{.Agda}，可构造集合的类是传递的，`L.Constructible`{.Agda} 为所有章节在它上面实例化一次绝对性设施，于是满足关系 `_⊨_`{.Agda} 在可构造宇宙中读出，本章的每条公式都位于其中。累积层级中的成员关系写作 `x ∈ᵗ y`{.Agda}。
+有两个结构解释这门语言：累积层级 `𝒮̃ᵥ`{.Agda} 及其对可构造集合的限制 `𝒮̃ʟ`{.Agda}，可构造集合的类是传递的，`L.Constructible`{.Agda} 为所有章节在它上面实例化一次绝对性设施，于是满足关系 `_⊨̃_`{.Agda} 在可构造宇宙中读出，本章的每条公式都位于其中。累积层级中的成员关系写作 `x ∈ᵗ y`{.Agda}。
 <!--ja-->
 ## 環境の集合の二つの記述
 
 構成された集合 `envSet B m`{.Agda} は、長さ `m`{.Agda} で値が `B`{.Agda} にある環境のグラフを要素とし、その帰属は外から証明された。一方、論理式 `envSetAt Ei di bi`{.Agda} は内側から語る。それは周囲の環境のスロット `Ei`{.Agda} が保持する集合について、その要素がちょうど環境の節 `envOverAt`{.Agda} が成り立つ集合であると述べる。ここで長さのスロット `di`{.Agda} は長さの数項を、基底のスロット `bi`{.Agda} は基底集合を保持する。自分の基底と長さを束縛する節は、環境の集合をそのような論理式を通して参照するので、論理式と構成は同じことを述べなければならない。二つの向きでそうであることを示す。この記述を満たす集合は `envSet B m`{.Agda} の要素をちょうど要素とし、`envSet B m`{.Agda} 自身もこの記述を満たす。
 
-二つの構造が言語を解釈する。階層 `𝒮ᵥ`{.Agda} と、構成可能集合への制限 `𝒮ʟ`{.Agda} である。構成可能集合のクラスは推移的で、`L.Constructible`{.Agda} がすべての章のために絶対性の仕組みをそれに対して一度だけ具体化するので、充足関係 `_⊨_`{.Agda} は構成可能宇宙で読まれ、本章のすべての論理式はそこにある。階層での帰属関係は `x ∈ᵗ y`{.Agda} と書く。
+二つの構造が言語を解釈する。階層 `𝒮̃ᵥ`{.Agda} と、構成可能集合への制限 `𝒮̃ʟ`{.Agda} である。構成可能集合のクラスは推移的で、`L.Constructible`{.Agda} がすべての章のために絶対性の仕組みをそれに対して一度だけ具体化するので、充足関係 `_⊨̃_`{.Agda} は構成可能宇宙で読まれ、本章のすべての論理式はそこにある。階層での帰属関係は `x ∈ᵗ y`{.Agda} と書く。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -84,7 +85,7 @@ The first module collects the data of one instance of the question. The set `B`{
 ```agda
 module Ambient (B : S) {k : ℕ} (γ : Vec S k) (Ei di bi : Fin k) (m : ℕ)
   (qd : (lookup di γ) .fst ≡ # m) (qb : (lookup bi γ) .fst ≡ B .fst)
-  (hE : ⟨ γ ⊨ envSetAt Ei di bi ⟩♯) where
+  (hE : ⟨ γ ⊨̃ envSetAt Ei di bi ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -126,7 +127,7 @@ The satisfaction `ov`{.Agda} is obtained from the hypothesis `hE`{.Agda} by `ext
 <!--/-->
 
 ```agda
-    ov : ⟨ (z ∷ γ) ⊨ envOverAt zero (suc di) (suc bi) ⟩♯
+    ov : ⟨ (z ∷ γ) ⊨̃ envOverAt zero (suc di) (suc bi) ⟩♯
     ov = extAt-out Ei (envOverAt zero (suc di) (suc bi)) γ hE z hz
 ```
 
@@ -144,21 +145,54 @@ The satisfaction `ov`{.Agda} is obtained from the hypothesis `hE`{.Agda} by `ext
 ```
 
 <!--en-->
-**Proof** Membership in the constructed set hands over only a sheaf existential: an environment `g`{.Agda} whose canonical graph is `z`{.Agda}, by `envSet-out`{.Agda}. The goal is a membership truth value, so `recΩ`{.Agda} opens the existential. The canonical environment of `g`{.Agda} satisfies the environment clause by `envOver`{.Agda}, in the environment whose three slots hold `B`{.Agda}, the numeral of `m`{.Agda}, and its graph. The transport lemma moves this satisfaction to the extended environment `z ∷ γ`{.Agda} along three equations, reading the graph as `z`{.Agda}, the numeral as the entry at `di`{.Agda}, and `B`{.Agda} as the entry at `bi`{.Agda}. The description then applies in its inward direction, by `extAt-in`{.Agda}, and concludes that `z`{.Agda} belongs to the set at `Ei`{.Agda}.
+**Proof** Membership in the constructed set hands over only a sheaf existential: an environment `g`{.Agda} whose canonical graph is `z`{.Agda}, by `envSet-out`{.Agda}. The goal is a membership truth value, so `recΩ`{.Agda} opens the existential.
 <!--zh-->
-**证明** 构造集合的成员关系只交出层化存在量化，即由 `envSet-out`{.Agda} 得到的、典范图为 `z`{.Agda} 的环境 `g`{.Agda}。目标是成员关系的真值，所以 `recΩ`{.Agda} 可以打开这个存在量化。`g`{.Agda} 的典范环境由 `envOver`{.Agda} 满足环境子句，其环境的三个槽位存着 `B`{.Agda}、`m`{.Agda} 的数码和它的图。传输引理沿三条等式把这个满足关系移到扩张后的环境 `z ∷ γ`{.Agda}，把图读作 `z`{.Agda}，把数码读作 `di`{.Agda} 处的项，把 `B`{.Agda} 读作 `bi`{.Agda} 处的项。然后描述以向内的方向 (`extAt-in`{.Agda}) 作用，得出 `z`{.Agda} 属于 `Ei`{.Agda} 处的集合。
+**证明** 构造集合的成员关系只交出层化存在量化，即由 `envSet-out`{.Agda} 得到的、典范图为 `z`{.Agda} 的环境 `g`{.Agda}。目标是成员关系的真值，所以 `recΩ`{.Agda} 可以打开这个存在量化。
 <!--ja-->
-**証明** 構成された集合への帰属は、`envSet-out`{.Agda} により、正準グラフが `z`{.Agda} である環境 `g`{.Agda} という層化存在量化しか渡さない。目標は帰属の真理値なので、`recΩ`{.Agda} が存在量化を開ける。`g`{.Agda} の正準環境は `envOver`{.Agda} により環境の節を充足し、その環境の三つのスロットは `B`{.Agda}、`m`{.Agda} の数項、そのグラフを保持する。輸送の補題は三つの等式に沿って、この充足を拡張された環境 `z ∷ γ`{.Agda} へ移し、グラフを `z`{.Agda} と、数項を `di`{.Agda} の項と、`B`{.Agda} を `bi`{.Agda} の項と読む。そこで記述が内向きに、`extAt-in`{.Agda} により適用され、`z`{.Agda} が `Ei`{.Agda} の集合に属することが得られる。
+**証明** 構成された集合への帰属は、`envSet-out`{.Agda} により、正準グラフが `z`{.Agda} である環境 `g`{.Agda} という層化存在量化しか渡さない。目標は帰属の真理値なので、`recΩ`{.Agda} が存在量化を開ける。
 <!--/-->
 
 ```agda
   outof z hz = recΩ (z .fst ∈ (lookup Ei γ) .fst)
     (λ { (g , eg) →
+```
+
+<!--en-->
+The description applies in its inward direction, by `extAt-in`{.Agda}, and concludes that `z`{.Agda} belongs to the set at `Ei`{.Agda}. It needs the environment clause in the extended environment `z ∷ γ`{.Agda}.
+<!--zh-->
+描述以向内的方向 (`extAt-in`{.Agda}) 作用，得出 `z`{.Agda} 属于 `Ei`{.Agda} 处的集合。它需要扩张后的环境 `z ∷ γ`{.Agda} 中的环境子句。
+<!--ja-->
+記述が内向きに、`extAt-in`{.Agda} により適用され、`z`{.Agda} が `Ei`{.Agda} の集合に属することが得られる。それには拡張された環境 `z ∷ γ`{.Agda} での環境の節が要る。
+<!--/-->
+
+```agda
       extAt-in Ei (envOverAt zero (suc di) (suc bi)) γ hE z
+```
+
+<!--en-->
+The canonical environment of `g`{.Agda} satisfies the environment clause by `envOver`{.Agda}, in the environment whose three slots hold `B`{.Agda}, the numeral of `m`{.Agda}, and its graph. The transport lemma moves this satisfaction to `z ∷ γ`{.Agda} along three equations, reading the graph as `z`{.Agda}, the numeral as the entry at `di`{.Agda}, and `B`{.Agda} as the entry at `bi`{.Agda}.
+<!--zh-->
+`g`{.Agda} 的典范环境由 `envOver`{.Agda} 满足环境子句，其环境的三个槽位存着 `B`{.Agda}、`m`{.Agda} 的数码和它的图。传输引理沿三条等式把这个满足关系移到 `z ∷ γ`{.Agda}，把图读作 `z`{.Agda}，把数码读作 `di`{.Agda} 处的项，把 `B`{.Agda} 读作 `bi`{.Agda} 处的项。
+<!--ja-->
+`g`{.Agda} の正準環境は `envOver`{.Agda} により環境の節を充足し、その環境の三つのスロットは `B`{.Agda}、`m`{.Agda} の数項、そのグラフを保持する。輸送の補題は三つの等式に沿って、この充足を `z ∷ γ`{.Agda} へ移し、グラフを `z`{.Agda} と、数項を `di`{.Agda} の項と、`B`{.Agda} を `bi`{.Agda} の項と読む。
+<!--/-->
+
+```agda
         (envOverAt-transport (B ∷ nn m ∷ envS B g ∷ []) (z ∷ γ)
           (suc (suc zero)) (suc zero) zero zero (suc di) (suc bi)
           (sym eg) (sym qd) (sym qb)
           (envOver B g)) })
+```
+
+<!--en-->
+The existential itself is `envSet-out`{.Agda} applied to the membership `hz`{.Agda}.
+<!--zh-->
+存在量化本身是 `envSet-out`{.Agda} 作用于成员关系 `hz`{.Agda}。
+<!--ja-->
+存在量化そのものは、帰属 `hz`{.Agda} に `envSet-out`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
     (envSet-out B m z hz)
 ```
 
@@ -191,15 +225,15 @@ module AmbientHolds (B : S) {k : ℕ} (γ : Vec S k) (Ei di bi : Fin k) (m : ℕ
 <div class="submodule-fold-content">
 
 <!--en-->
-**Lemma** (`holds`{.Agda}) The environment `γ`{.Agda} satisfies `envSetAt Ei di bi`{.Agda}. The description is an extensional one, built by `extAt`{.Agda}, and it is a conjunction of two universally quantified implications. They are proved separately as `fwd`{.Agda} and `bwd`{.Agda} and joined by `extAt-in-both`{.Agda}.
+**Lemma** (`holds`{.Agda}) The environment `γ`{.Agda} satisfies `envSetAt Ei di bi`{.Agda}. The description is an extensional one, built by [extAt](L.Coding.Expressions.html#extAt){.Agda}, and it is a conjunction of two universally quantified implications. They are proved separately as `fwd`{.Agda} and `bwd`{.Agda} and joined by `extAt-in-both`{.Agda}.
 <!--zh-->
-**引理** (`holds`{.Agda}) 环境 `γ`{.Agda} 满足 `envSetAt Ei di bi`{.Agda}。该描述是外延式的，由 `extAt`{.Agda} 构造，是两个全称量化的蕴涵的合取。它们分别作为 `fwd`{.Agda} 与 `bwd`{.Agda} 证明，再由 `extAt-in-both`{.Agda} 合并。
+**引理** (`holds`{.Agda}) 环境 `γ`{.Agda} 满足 `envSetAt Ei di bi`{.Agda}。该描述是外延式的，由 [extAt](L.Coding.Expressions.html#extAt){.Agda} 构造，是两个全称量化的蕴涵的合取。它们分别作为 `fwd`{.Agda} 与 `bwd`{.Agda} 证明，再由 `extAt-in-both`{.Agda} 合并。
 <!--ja-->
-**補題** (`holds`{.Agda}) 環境 `γ`{.Agda} は `envSetAt Ei di bi`{.Agda} を充足する。この記述は外延的で `extAt`{.Agda} によって作られ、二つの全称量化された含意の連言である。それらは `fwd`{.Agda} と `bwd`{.Agda} として別々に証明され、`extAt-in-both`{.Agda} で結ばれる。
+**補題** (`holds`{.Agda}) 環境 `γ`{.Agda} は `envSetAt Ei di bi`{.Agda} を充足する。この記述は外延的で [extAt](L.Coding.Expressions.html#extAt){.Agda} によって作られ、二つの全称量化された含意の連言である。それらは `fwd`{.Agda} と `bwd`{.Agda} として別々に証明され、`extAt-in-both`{.Agda} で結ばれる。
 <!--/-->
 
 ```agda
-  holds : ⟨ γ ⊨ envSetAt Ei di bi ⟩♯
+  holds : ⟨ γ ⊨̃ envSetAt Ei di bi ⟩♯
   holds = extAt-in-both Ei (envOverAt zero (suc di) (suc bi)) γ fwd bwd
     where
 ```
@@ -214,7 +248,7 @@ The forward implication is the producing direction: every member of the construc
 
 ```agda
     fwd : (z : S) → z .fst ∈ᵗ (lookup Ei γ) .fst
-        → ⟨ (z ∷ γ) ⊨ envOverAt zero (suc di) (suc bi) ⟩♯
+        → ⟨ (z ∷ γ) ⊨̃ envOverAt zero (suc di) (suc bi) ⟩♯
 ```
 
 <!--en-->
@@ -226,7 +260,7 @@ The forward implication is the producing direction: every member of the construc
 <!--/-->
 
 ```agda
-    fwd z hz = recΩ ((z ∷ γ) ⊨ envOverAt zero (suc di) (suc bi))
+    fwd z hz = recΩ ((z ∷ γ) ⊨̃ envOverAt zero (suc di) (suc bi))
       (λ { (g , eg) → envOverAt-transport (B ∷ nn m ∷ envS B g ∷ []) (z ∷ γ)
              (suc (suc zero)) (suc zero) zero zero (suc di) (suc bi)
              (sym eg) (sym qd) (sym qb) (envOver B g) })
@@ -242,7 +276,7 @@ The backward implication is the converse: every set that satisfies the clause ov
 <!--/-->
 
 ```agda
-    bwd : (z : S) → ⟨ (z ∷ γ) ⊨ envOverAt zero (suc di) (suc bi) ⟩♯
+    bwd : (z : S) → ⟨ (z ∷ γ) ⊨̃ envOverAt zero (suc di) (suc bi) ⟩♯
         → z .fst ∈ᵗ (lookup Ei γ) .fst
 ```
 

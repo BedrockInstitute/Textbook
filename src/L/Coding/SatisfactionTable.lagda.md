@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter builds, for each formula, the table `satTable`{.Agda} whose entries pair the key of each subformula with its set `Sat`{.Agda}, together with the slot `slot`{.Agda} of keys that indexes it. It proves that a key determines the value recorded beside it and computes which subkeys each constructor tag determines. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter builds, for each formula, the table `satTable`{.Agda} whose entries pair the key of each subformula with its set `Sat`{.Agda}, together with the slot `slot`{.Agda} of keys that indexes it. It proves that a key determines the value recorded beside it and computes which subkeys each constructor tag determines. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章对每条公式构造表 `satTable`{.Agda}，其条目把各子公式的键与它的集合 `Sat`{.Agda} 配成对，并构造给它编号的键槽位 `slot`{.Agda}。本章证明一个键决定记在它旁边的取值，并算出每个构造子标签所决定的子键。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章对每条公式构造表 `satTable`{.Agda}，其条目把各子公式的键与它的集合 `Sat`{.Agda} 配成对，并构造给它编号的键槽位 `slot`{.Agda}。本章证明一个键决定记在它旁边的取值，并算出每个构造子标签所决定的子键。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は各論理式に対して表 `satTable`{.Agda} を構成する。その項目は、各部分式の鍵とその集合 `Sat`{.Agda} の対であり、これに添字を与える鍵のスロット `slot`{.Agda} も構成する。ひとつの鍵がその横に記録された値を決定することを証明し、各構成子のタグが定める部分鍵を求める。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は各論理式に対して表 `satTable`{.Agda} を構成する。その項目は、各部分式の鍵とその集合 `Sat`{.Agda} の対であり、これに添字を与える鍵のスロット `slot`{.Agda} も構成する。ひとつの鍵がその横に記録された値を決定することを証明し、各構成子のタグが定める部分鍵を求める。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionTable {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.SatisfactionTable {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -32,36 +33,36 @@ open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; map♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; PathΩ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ; prʟ-fst )
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r
   using ( tree; Of; tree-inv )
   renaming ( module Parts to TreeParts )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r using ( Sat )
 ```
 
 <!--en-->
 ## Keys of formulas
 
-A satisfaction table records, for each subformula, the set of environments that satisfy it, and it must say which subformula an entry belongs to. The label is the key of the formula: the numeral of its arity paired with its code. The arity is part of the key because the code alone does not determine it, since the code of falsity, for one, does not mention the arity. We work in the constructible universe, where `S`{.Agda} is the carrier and `x ∈ᵗ y`{.Agda} is membership in the hierarchy. The path induction `J`{.Agda} is used once below, to transport along an equality of arities.
+A satisfaction table records, for each subformula, the set of environments that satisfy it, and it must say which subformula an entry belongs to. An entry is identified by the key of its formula: the numeral of its arity paired with its code. The arity is part of the key because the code alone does not determine it, since the code of falsity, for one, does not mention the arity. We work in the constructible universe, where `S`{.Agda} is the carrier and `x ∈ᵗ y`{.Agda} is membership in the hierarchy. The path induction `J`{.Agda} is used once below, to transport along an equality of arities.
 <!--zh-->
 ## 公式的键
 
-满足关系表为每个子公式记录满足它的环境之集，并且必须说明一个条目属于哪个子公式。标签就是公式的键：其元数的数码与其码配成的对。元数是键的一部分，因为仅凭码并不能确定元数，例如假的码就不提及元数。我们在可构造宇宙中工作，`S`{.Agda} 是它的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系。路径归纳 `J`{.Agda} 在下文只用一次，用来沿元数之间的等式传输。
+满足关系表为每个子公式记录满足它的环境之集，并且必须说明一个条目属于哪个子公式。条目由其公式的键来识别：键是其元数的数码与其码配成的对。元数是键的一部分，因为仅凭码并不能确定元数，例如假的码就不提及元数。我们在可构造宇宙中工作，`S`{.Agda} 是它的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系。路径归纳 `J`{.Agda} 在下文只用一次，用来沿元数之间的等式传输。
 <!--ja-->
 ## 論理式の鍵
 
-充足関係表は各部分式について、それを充足する環境の集合を記録し、項目がどの部分式に属するかを示さなければならない。ラベルは論理式の鍵、すなわちそのアリティの数項と符号の対である。符号だけではアリティが定まらない。たとえば偽の符号はアリティに言及しない。このためアリティを鍵に含める。構成可能宇宙で議論し、`S`{.Agda} はその台、`x ∈ᵗ y`{.Agda} は階層での帰属関係である。経路帰納法 `J`{.Agda} は以下で一度だけ、アリティの間の等式に沿った輸送に使う。
+充足関係表は各部分式について、それを充足する環境の集合を記録し、項目がどの部分式に属するかを示さなければならない。項目はその論理式の鍵で識別される。鍵とは、そのアリティの数項と符号の対である。符号だけではアリティが定まらない。たとえば偽の符号はアリティに言及しない。このためアリティを鍵に含める。構成可能宇宙で議論し、`S`{.Agda} はその台、`x ∈ᵗ y`{.Agda} は階層での帰属関係である。経路帰納法 `J`{.Agda} は以下で一度だけ、アリティの間の等式に沿った輸送に使う。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.Prelude using ( J )
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -155,11 +156,11 @@ The facts about trees are proved for an arbitrary function `f`{.Agda} of formula
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`Parts`{.Agda}) Opening the tree facts for `f`{.Agda} gives four membership facts. The value `f φ`{.Agda} belongs to the tree of `φ`{.Agda}, and the tree of each immediate subformula is included in the tree of the compound formula: `Parts.left`{.Agda} and `Parts.right`{.Agda} for the two subformulas of a binary connective, and `Parts.only`{.Agda} for the single subformula of a quantifier.
+**Construction** (`Parts`{.Agda}) Opening the tree facts for `f`{.Agda} gives four membership facts. The first, `Parts.self`{.Agda}, says that the value `f φ`{.Agda} belongs to the tree of `φ`{.Agda}. The other three include the tree of each immediate subformula in the tree of the compound formula: one each for the left and the right subformula of a binary connective, and one for the single subformula of a quantifier.
 <!--zh-->
-**构造** (`Parts`{.Agda}) 为 `f`{.Agda} 打开关于树的事实，得到四条成员关系事实。值 `f φ`{.Agda} 属于 `φ`{.Agda} 的树，每个直接子公式的树包含于复合公式的树：二元联结词的两个子公式用 `Parts.left`{.Agda} 与 `Parts.right`{.Agda}，量词的唯一子公式用 `Parts.only`{.Agda}。
+**构造** (`Parts`{.Agda}) 为 `f`{.Agda} 打开关于树的事实，得到四条成员关系事实。第一条 `Parts.self`{.Agda} 说值 `f φ`{.Agda} 属于 `φ`{.Agda} 的树。其余三条说每个直接子公式的树包含于复合公式的树：二元联结词的左、右子公式各有一条，量词的唯一子公式有一条。
 <!--ja-->
-**構成** (`Parts`{.Agda}) `f`{.Agda} に対して木についての事実を開くと、四つの帰属の事実が得られる。値 `f φ`{.Agda} は `φ`{.Agda} の木に属し、各直接の部分式の木は複合論理式の木に含まれる。二項結合子の二つの部分式には `Parts.left`{.Agda} と `Parts.right`{.Agda}、量化子の唯一の部分式には `Parts.only`{.Agda} を使う。
+**構成** (`Parts`{.Agda}) `f`{.Agda} に対して木についての事実を開くと、四つの帰属の事実が得られる。一つ目の `Parts.self`{.Agda} は、値 `f φ`{.Agda} が `φ`{.Agda} の木に属することを述べる。残りの三つは、各直接の部分式の木が複合論理式の木に含まれることを述べる。二項結合子の左と右の部分式に一つずつ、量化子の唯一の部分式に一つである。
 <!--/-->
 
 ```agda
@@ -327,20 +328,42 @@ The two directions between the table and the slot come first. A key of the slot 
 ```
 
 <!--en-->
-**Proof** The instance `slot-ent`{.Agda} gives a formula `χ`{.Agda} with `x`{.Agda} equal to the key of `χ`{.Agda} and the table of `χ`{.Agda} included in the table of `φ`{.Agda}. Take `y`{.Agda} to be `Sat B χ`{.Agda}. The entry of `χ`{.Agda} belongs to its own table by `Parts.self`{.Agda}, hence to the table of `φ`{.Agda} by the inclusion, and `prʟ-fst`{.Agda} converts the entry to the pair of the underlying sets. The result is built with `map♯`{.Agda}, since `slot-ent`{.Agda} provides `χ`{.Agda} only under a sheaf existential.
+**Proof** The instance `slot-ent`{.Agda} gives a formula `χ`{.Agda} with `x`{.Agda} equal to the key of `χ`{.Agda} and the table of `χ`{.Agda} included in the table of `φ`{.Agda}. It provides `χ`{.Agda} only under a sheaf existential, so the result is built with `map♯`{.Agda}. Take `y`{.Agda} to be `Sat B χ`{.Agda}.
 <!--zh-->
-**证明** 实例 `slot-ent`{.Agda} 给出公式 `χ`{.Agda}，使 `x`{.Agda} 等于 `χ`{.Agda} 的键，且 `χ`{.Agda} 的表包含于 `φ`{.Agda} 的表。取 `y`{.Agda} 为 `Sat B χ`{.Agda}。`χ`{.Agda} 的条目由 `Parts.self`{.Agda} 属于它自己的表，再由包含关系属于 `φ`{.Agda} 的表，`prʟ-fst`{.Agda} 把条目换成[底层]{.gloss}集合的对。结果用 `map♯`{.Agda} 构造，因为 `slot-ent`{.Agda} 只在层化存在量化之下给出 `χ`{.Agda}。
+**证明** 实例 `slot-ent`{.Agda} 给出公式 `χ`{.Agda}，使 `x`{.Agda} 等于 `χ`{.Agda} 的键，且 `χ`{.Agda} 的表包含于 `φ`{.Agda} 的表。它只在层化存在量化之下给出 `χ`{.Agda}，所以结果用 `map♯`{.Agda} 构造。取 `y`{.Agda} 为 `Sat B χ`{.Agda}。
 <!--ja-->
-**証明** 場合 `slot-ent`{.Agda} が論理式 `χ`{.Agda} を与え、`x`{.Agda} は `χ`{.Agda} の鍵に等しく、`χ`{.Agda} の表は `φ`{.Agda} の表に含まれる。`y`{.Agda} を `Sat B χ`{.Agda} ととる。`χ`{.Agda} の項目は `Parts.self`{.Agda} によってそれ自身の表に属し、包含により `φ`{.Agda} の表に属し、`prʟ-fst`{.Agda} が項目を基礎となる集合の対に変える。`slot-ent`{.Agda} は `χ`{.Agda} を層化存在量化の下でしか与えないので、結果は `map♯`{.Agda} で作る。
+**証明** 場合 `slot-ent`{.Agda} が論理式 `χ`{.Agda} を与え、`x`{.Agda} は `χ`{.Agda} の鍵に等しく、`χ`{.Agda} の表は `φ`{.Agda} の表に含まれる。それは `χ`{.Agda} を層化存在量化の下でしか与えないので、結果は `map♯`{.Agda} で作る。`y`{.Agda} を `Sat B χ`{.Agda} ととる。
 <!--/-->
 
 ```agda
   total φ x h = map♯
     (λ { (m , χ , (q , incl)) → Sat B χ
+```
+
+<!--en-->
+The entry of `χ`{.Agda} belongs to its own table by `Parts.self`{.Agda}, hence to the table of `φ`{.Agda} by the inclusion, and `prʟ-fst`{.Agda} converts the entry to the pair of the underlying sets. The equation `q`{.Agda} then replaces the key of `χ`{.Agda} by `x`{.Agda}.
+<!--zh-->
+`χ`{.Agda} 的条目由 `Parts.self`{.Agda} 属于它自己的表，再由包含关系属于 `φ`{.Agda} 的表，`prʟ-fst`{.Agda} 把条目换成[底层]{.gloss}集合的对。然后等式 `q`{.Agda} 把 `χ`{.Agda} 的键换成 `x`{.Agda}。
+<!--ja-->
+`χ`{.Agda} の項目は `Parts.self`{.Agda} によってそれ自身の表に属し、包含により `φ`{.Agda} の表に属し、`prʟ-fst`{.Agda} が項目を基礎となる集合の対に変える。そして等式 `q`{.Agda} が `χ`{.Agda} の鍵を `x`{.Agda} に置き換える。
+<!--/-->
+
+```agda
        , subst (λ w → pr w ((Sat B χ) .fst) ∈ᵗ (satTable φ) .fst) (sym q)
            (incl (pr ((keyʟ χ) .fst) ((Sat B χ) .fst))
              (subst (λ w → w ∈ᵗ (tree ent χ) .fst)
                (prʟ-fst (keyʟ χ) (Sat B χ)) (Parts.self ent χ))) })
+```
+
+<!--en-->
+The sheaf existential is `slot-ent`{.Agda} applied to the membership `h`{.Agda} of `x`{.Agda} in the slot.
+<!--zh-->
+这个层化存在量化就是 `slot-ent`{.Agda} 作用于 `x`{.Agda} 属于槽位的成员关系 `h`{.Agda}。
+<!--ja-->
+この層化存在量化は、`x`{.Agda} のスロットへの所属 `h`{.Agda} に `slot-ent`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
     (slot-ent φ x h)
 ```
 
@@ -358,19 +381,41 @@ The two directions between the table and the slot come first. A key of the slot 
 ```
 
 <!--en-->
-**Proof** The instance `ent-slot`{.Agda} writes the pair as the entry of some formula `χ`{.Agda} whose slot lies in the slot of `φ`{.Agda}. By `pr-inj`{.Agda}, the first component `x`{.Agda} is the key of `χ`{.Agda}, and `Parts.self`{.Agda} places that key in the slot of `χ`{.Agda}, hence in the slot of `φ`{.Agda}. The goal is a truth value, so `recΩ`{.Agda} opens the sheaf existential.
+**Proof** The goal is a truth value, so `recΩ`{.Agda} opens the sheaf existential in which the instance `ent-slot`{.Agda} writes the pair as the entry of some formula `χ`{.Agda} whose slot lies in the slot of `φ`{.Agda}.
 <!--zh-->
-**证明** 实例 `ent-slot`{.Agda} 把这个对写成某个公式 `χ`{.Agda} 的条目，`χ`{.Agda} 的槽位包含于 `φ`{.Agda} 的槽位。由 `pr-inj`{.Agda}，第一分量 `x`{.Agda} 是 `χ`{.Agda} 的键，`Parts.self`{.Agda} 把这个键放进 `χ`{.Agda} 的槽位，从而放进 `φ`{.Agda} 的槽位。目标是真值，所以 `recΩ`{.Agda} 可以打开这个层化存在量化。
+**证明** 目标是真值，所以 `recΩ`{.Agda} 可以打开层化存在量化，在其中实例 `ent-slot`{.Agda} 把这个对写成某个公式 `χ`{.Agda} 的条目，`χ`{.Agda} 的槽位包含于 `φ`{.Agda} 的槽位。
 <!--ja-->
-**証明** 場合 `ent-slot`{.Agda} は対を、あるスロットが `φ`{.Agda} のスロットに含まれる論理式 `χ`{.Agda} の項目として書く。`pr-inj`{.Agda} により第一成分 `x`{.Agda} は `χ`{.Agda} の鍵であり、`Parts.self`{.Agda} がその鍵を `χ`{.Agda} のスロットに、したがって `φ`{.Agda} のスロットに置く。目標は真理値なので、`recΩ`{.Agda} が層化存在量化を開ける。
+**証明** 目標は真理値なので、`recΩ`{.Agda} が層化存在量化を開ける。その中で場合 `ent-slot`{.Agda} は対を、あるスロットが `φ`{.Agda} のスロットに含まれる論理式 `χ`{.Agda} の項目として書く。
 <!--/-->
 
 ```agda
   inSlot φ x y h = recΩ (x ∈ (slot φ) .fst)
     (λ { (m , χ , (q , incl)) →
+```
+
+<!--en-->
+By `pr-inj`{.Agda}, the first component `x`{.Agda} is the key of `χ`{.Agda}, and `Parts.self`{.Agda} places that key in the slot of `χ`{.Agda}, hence in the slot of `φ`{.Agda}.
+<!--zh-->
+由 `pr-inj`{.Agda}，第一分量 `x`{.Agda} 是 `χ`{.Agda} 的键，`Parts.self`{.Agda} 把这个键放进 `χ`{.Agda} 的槽位，从而放进 `φ`{.Agda} 的槽位。
+<!--ja-->
+`pr-inj`{.Agda} により第一成分 `x`{.Agda} は `χ`{.Agda} の鍵であり、`Parts.self`{.Agda} がその鍵を `χ`{.Agda} のスロットに、したがって `φ`{.Agda} のスロットに置く。
+<!--/-->
+
+```agda
       subst (λ w → w ∈ᵗ (slot φ) .fst)
         (sym (pr-inj (q ∙ prʟ-fst (keyʟ χ) (Sat B χ)) .fst))
         (incl ((keyʟ χ) .fst) (Parts.self keyʟ χ)) })
+```
+
+<!--en-->
+The existential is `ent-slot`{.Agda} applied to the membership `h`{.Agda} of the pair in the table.
+<!--zh-->
+这个存在量化就是 `ent-slot`{.Agda} 作用于该对属于表的成员关系 `h`{.Agda}。
+<!--ja-->
+この存在量化は、対の表への所属 `h`{.Agda} に `ent-slot`{.Agda} を適用したものである。
+<!--/-->
+
+```agda
     (ent-slot φ (pr x y) h)
 ```
 

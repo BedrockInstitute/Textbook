@@ -9,15 +9,23 @@ links here for the complete treatment, preserved below in three parts.
 ## Approach
 
 The host is Cubical Agda. The metatheory assumes neither excluded middle nor a
-choice principle; its one principle beyond Cubical Agda is Ω♯⁺-resizing, the
-smallness of the truth values of the logic of ¬¬-sheaves. Classical logic holds
-inside: under resizing, excluded middle is a
-theorem of the logic of ¬¬-sheaves, whose truth values are the null propositions,
-and case distinction produces data in every sheaf. No result needs more: ZF for
-the cumulative hierarchy, and ZFC and GCH for `L`, are proved from resizing alone, and
-each model theorem records which half of the assumption every axiom consumes. The
+choice principle; beyond Cubical Agda it takes two principles, one of existence
+and one of size. The description principle says that the cumulative hierarchy
+`V♯` is a sheaf one level up: every set described uniquely up to double negation
+exists as data. Ω♯-resizing says that the small truth values, the stable
+propositions of a level, form a small type. Both follow from the familiar
+Ω⁺-resizing. Classical
+logic holds inside: the truth values of set theory are the stable propositions
+one level up, tested at their own level, and in this stable reading excluded
+middle is a theorem that needs no assumption. Reasoning by cases is free as well
+wherever the tests stay at a single level or a proposition has a small copy. No
+result needs more: ZF for the cumulative hierarchy, and ZFC and GCH for `L`, are
+proved from these two principles alone. Each module takes only the principles it
+consumes, and each model theorem keeps a per-axiom assumption ledger that
+records what every axiom consumes; many axioms consume nothing. The
 constructive/classical boundary is enforced by types, since classical reasoning
-applies exactly to null propositions, rather than tracked by module parameters.
+applies exactly to the stable propositions, rather than tracked by an
+excluded-middle parameter.
 
 The one choice everything else follows from is **host-language maximalism**. We
 do **not** transcribe the textbook ZF axioms verbatim and then bend the proof
@@ -42,16 +50,17 @@ hobbling the development for "formal purity":
   the substitution lemma and the preservation of formulas along translations are
   proved once for every such notion;
 - the constructible hierarchy is not arithmetised into Δ₀ formulas (the hardest
-  point, treated at Jech §13); instead the stages `L_α` are defined by
-  **structural ∈-recursion** into the cumulative hierarchy, and `L` is the class of
-  members of its stages.
+  point, treated at Jech §13); instead each stage `Lset α` is defined by
+  **∈-recursion** along the sheafified well-foundedness of membership, as the
+  union of the definable power sets of the earlier stages inside the cumulative
+  hierarchy, and `L` is the class of sets lying in a stage with an ordinal index.
 
 This is why the deeply embedded `Formula` is *not* an expressive device: the host
 language is strictly more expressive, and `Formula` appears only where first-order
-definability is itself the object of study (bridged to host predicates by
-reflection-driven *reification*). That bridge carries a machine-checked certificate
+definability is itself the object of study (each such formula is written down
+beside the host predicate it expresses). Each carries a machine-checked certificate
 that the formula means exactly its predicate (its *adequacy*), and the certificate
-is a literal `≡`, not a postulated bi-implication. The host language does the
+is a literal `≡` of truth values, not a postulated bi-implication. The host language does the
 *speaking*; `Formula` is what gets *studied*.
 
 ## Groundwork

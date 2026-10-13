@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the axiom of infinity in the constructible universe (`hasInfinityL`{.Agda}). The set `ω`{.Agda} of the hierarchy is constructible (`ω∈L`{.Agda}), and the resulting constructible set `ωʟ`{.Agda} has as members exactly the numerals of the constructible chain (`ω-specL`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter proves the axiom of infinity in the constructible universe (`hasInfinityL`{.Agda}). The set `ω`{.Agda} of the hierarchy is constructible (`ω∈L`{.Agda}), and the resulting constructible set `ωʟ`{.Agda} has as members exactly the numerals of the constructible chain (`ω-specL`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章在可构造宇宙中证明无穷公理 (`hasInfinityL`{.Agda})。累积层级中的集合 `ω`{.Agda} 是可构造的 (`ω∈L`{.Agda})，由此得到的可构造集合 `ωʟ`{.Agda} 恰以可构造链中的各数码为成员 (`ω-specL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在可构造宇宙中证明无穷公理 (`hasInfinityL`{.Agda})。累积层级中的集合 `ω`{.Agda} 是可构造的 (`ω∈L`{.Agda})，由此得到的可构造集合 `ωʟ`{.Agda} 恰以可构造链中的各数码为成员 (`ω-specL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は構成可能宇宙において無限公理を証明する (`hasInfinityL`{.Agda})。累積階層の集合 `ω`{.Agda} は構成可能であり (`ω∈L`{.Agda})、そこから得られる構成可能集合 `ωʟ`{.Agda} は、構成可能な鎖の数項をちょうど成員とする (`ω-specL`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は構成可能宇宙において無限公理を証明する (`hasInfinityL`{.Agda})。累積階層の集合 `ω`{.Agda} は構成可能であり (`ω∈L`{.Agda})、そこから得られる構成可能集合 `ωʟ`{.Agda} は、構成可能な鎖の数項をちょうど成員とする (`ω-specL`{.Agda})。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -30,10 +30,10 @@ module L.Axioms.Infinity {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf using ( Ω♯⁺; Ω♯⁺≡; ∣_∣♯; map♯; module Connectives )
 import FOL.ZFModel
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ω; ω→; ω← )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL )
-open import L.Ordinal {ℓ} Ω♯r using ( suc-ord; ω-ord )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL )
+open import V.Ordinal {ℓ} Ω♯r using ( suc-ord; ω-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( uniqueL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
@@ -42,22 +42,22 @@ open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 <!--en-->
 ## Collecting the numerals
 
-The preceding chapter produced the numerals of `L` one at a time, each as a constructible set. The axiom of infinity asks for more: a single set whose members are exactly these numerals. The hierarchy already has such a set, `ω`{.Agda}, so the task is to show that `ω`{.Agda} is constructible and that its members, read in `L`, are the numerals of `L`. We open the structure of `L`, the connectives of null propositions and the type `SetOf`{.Agda} of sets that realize a given class.
+The preceding chapter produced the numerals of `L` one at a time, each as a constructible set. The axiom of infinity asks for more: a single set whose members are exactly these numerals. The hierarchy already has such a set, `ω`{.Agda}, so the task is to show that `ω`{.Agda} is constructible and that its members, read in `L`, are the numerals of `L`. We open the structure of `L`, the connectives of null propositions, and the named axiom `Infinity`{.Agda}, which asks that the class of the numerals of a chain be realized by a unique set.
 <!--zh-->
 ## 收集数码
 
-上一章逐个产生了 `L` 的数码，每个都是可构造集合。无穷公理要求更多：存在一个集合，其成员恰是这些数码。[层级]{.term-ref #hierarchy}中已经有这样的集合 `ω`{.Agda}，所以任务是证明 `ω`{.Agda} 是可构造的，并证明它的成员在 `L` 中读出时就是 `L` 的数码。我们打开 `L` 的结构、零化命题的联结词，以及给定类的实现集合所属的类型 `SetOf`{.Agda}。
+上一章逐个产生了 `L` 的数码，每个都是可构造集合。无穷公理要求更多：存在一个集合，其成员恰是这些数码。[层级]{.term-ref #hierarchy}中已经有这样的集合 `ω`{.Agda}，所以任务是证明 `ω`{.Agda} 是可构造的，并证明它的成员在 `L` 中读出时就是 `L` 的数码。我们打开 `L` 的结构、零化命题的联结词，以及具名公理 `Infinity`{.Agda}：它要求一条链的数码所成的类由唯一的集合实现。
 <!--ja-->
 ## 数項を集める
 
-前章は `L` の数項を一つずつ、それぞれ構成可能集合として作った。無限公理が求めるのはそれ以上である。成員がちょうどこれらの数項であるような一つの集合が要る。階層にはすでにそのような集合 `ω`{.Agda} があるので、課題は、`ω`{.Agda} が構成可能であること、およびその成員を `L` で読むと `L` の数項になることを示すことである。`L` の構造、零化命題の結合子、与えられたクラスを実現する集合の型 `SetOf`{.Agda} を開く。
+前章は `L` の数項を一つずつ、それぞれ構成可能集合として作った。無限公理が求めるのはそれ以上である。成員がちょうどこれらの数項であるような一つの集合が要る。階層にはすでにそのような集合 `ω`{.Agda} があるので、課題は、`ω`{.Agda} が構成可能であること、およびその成員を `L` で読むと `L` の数項になることを示すことである。`L` の構造、零化命題の結合子、名前つきの公理 `Infinity`{.Agda} を開く。`Infinity`{.Agda} は、列の数項からなるクラスがただ一つの集合で実現されることを求める。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ
+open ZFStructure 𝒮̃ʟ
 open Connectives {ℓ}
-module ModelL = FOL.ZFModel 𝒮ʟ
-open ModelL using ( SetOf )
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
+open ModelL using ( Infinity )
 ```
 
 <!--en-->
@@ -136,11 +136,11 @@ isNumeralL x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeralL
 ```
 
 <!--en-->
-**Proof** Forward, a member `h`{.Agda} of `ω`{.Agda} is unfolded by `ω→`{.Agda} into a number `n`{.Agda} with `x`{.Agda} equal to `# n`{.Agda} in the hierarchy. Composing this equation with the reverse of `numeralL-fst`{.Agda} identifies `x`{.Agda} with `numeralL n`{.Agda}, and `map♯`{.Agda} applies this under the sheaf existential, after lifting `n`{.Agda}. Backward, a number `n`{.Agda} with `x`{.Agda} equal to `numeralL n`{.Agda} gives, by `numeralL-fst`{.Agda}, an equation of `x`{.Agda} with `# n`{.Agda}, and `ω←`{.Agda} turns it into membership in `ω`{.Agda}.
+**Proof** Forward, a member `h`{.Agda} of `ω`{.Agda} is unfolded by `ω→`{.Agda} into a number `n`{.Agda} with `x`{.Agda} equal to the numeral of `n`{.Agda} in the hierarchy. Composing this equation with the reverse of `numeralL-fst`{.Agda} identifies `x`{.Agda} with `numeralL n`{.Agda}, and `map♯`{.Agda} applies this under the sheaf existential, after lifting `n`{.Agda}. Backward, a number `n`{.Agda} with `x`{.Agda} equal to `numeralL n`{.Agda} gives, by `numeralL-fst`{.Agda}, an equation of `x`{.Agda} with the numeral of `n`{.Agda}, and `ω←`{.Agda} turns it into membership in `ω`{.Agda}.
 <!--zh-->
-**证明** 正向：`ω`{.Agda} 的成员 `h`{.Agda} 经 `ω→`{.Agda} 展开为一个数 `n`{.Agda}，使 `x`{.Agda} 在[层级]{.term-ref #hierarchy}中等于 `# n`{.Agda}。把这个等式与 `numeralL-fst`{.Agda} 的逆复合，就把 `x`{.Agda} 等同于 `numeralL n`{.Agda}，而 `map♯`{.Agda} 在提升 `n`{.Agda} 之后，把这一步施行于层化存在量化之下。反向：数 `n`{.Agda} 使 `x`{.Agda} 等于 `numeralL n`{.Agda}，由 `numeralL-fst`{.Agda} 得到 `x`{.Agda} 与 `# n`{.Agda} 的等式，再由 `ω←`{.Agda} 变成属于 `ω`{.Agda}。
+**证明** 正向：`ω`{.Agda} 的成员 `h`{.Agda} 经 `ω→`{.Agda} 展开为一个数 `n`{.Agda}，使 `x`{.Agda} 在[层级]{.term-ref #hierarchy}中等于 `n`{.Agda} 的数码。把这个等式与 `numeralL-fst`{.Agda} 的逆复合，就把 `x`{.Agda} 等同于 `numeralL n`{.Agda}，而 `map♯`{.Agda} 在提升 `n`{.Agda} 之后，把这一步施行于层化存在量化之下。反向：数 `n`{.Agda} 使 `x`{.Agda} 等于 `numeralL n`{.Agda}，由 `numeralL-fst`{.Agda} 得到 `x`{.Agda} 与 `n`{.Agda} 的数码之间的等式，再由 `ω←`{.Agda} 变成属于 `ω`{.Agda}。
 <!--ja-->
-**証明** 順方向では、`ω`{.Agda} の成員 `h`{.Agda} を `ω→`{.Agda} で展開すると、階層で `x`{.Agda} が `# n`{.Agda} に等しい数 `n`{.Agda} が得られる。この等式に `numeralL-fst`{.Agda} の逆を合成すると `x`{.Agda} が `numeralL n`{.Agda} と同一視され、`map♯`{.Agda} が、`n`{.Agda} を持ち上げたうえで、この操作を層化存在量化の下に適用する。逆方向では、`x`{.Agda} が `numeralL n`{.Agda} に等しい数 `n`{.Agda} から、`numeralL-fst`{.Agda} により `x`{.Agda} と `# n`{.Agda} の等式が得られ、`ω←`{.Agda} がそれを `ω`{.Agda} への所属に変える。
+**証明** 順方向では、`ω`{.Agda} の成員 `h`{.Agda} を `ω→`{.Agda} で展開すると、階層で `x`{.Agda} が `n`{.Agda} の数項に等しいような数 `n`{.Agda} が得られる。この等式に `numeralL-fst`{.Agda} の逆を合成すると `x`{.Agda} が `numeralL n`{.Agda} と同一視され、`map♯`{.Agda} が、`n`{.Agda} を持ち上げたうえで、この操作を層化存在量化の下に適用する。逆方向では、`x`{.Agda} が `numeralL n`{.Agda} に等しい数 `n`{.Agda} から、`numeralL-fst`{.Agda} により `x`{.Agda} と `n`{.Agda} の数項の等式が得られ、`ω←`{.Agda} がそれを `ω`{.Agda} への所属に変える。
 <!--/-->
 
 ```agda
@@ -170,6 +170,6 @@ The pair `ωʟ`{.Agda} with `ω-specL`{.Agda} realizes the class `isNumeralL`{.A
 <!--/-->
 
 ```agda
-hasInfinityL : isContr (SetOf isNumeralL)
+hasInfinityL : Infinity numeralL
 hasInfinityL = uniqueL isNumeralL (ωʟ , ω-specL)
 ```

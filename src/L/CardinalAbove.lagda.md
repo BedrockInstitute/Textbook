@@ -12,66 +12,71 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves that above every infinite cardinal of the constructible universe that is an ordinal there is a larger one that is also an ordinal (`CardAboveL`{.Agda}), stated with the sheaf existential. The larger cardinal is built from the Hartogs ordinal of the given one, an ordinal that does not inject into it, by separating the smaller cardinals, and ambient cardinals are transferred to internal ones (`ambient→internal`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves that above every ordinal of the constructible universe there is a cardinal that is also an ordinal (`CardAboveL`{.Agda}), stated with the sheaf existential. In the application the given ordinal is an infinite cardinal, but the proof does not use this. The larger cardinal is built from the Hartogs ordinal of the given one, an ordinal that does not inject into it, by separating the smaller cardinals, and ambient cardinals are transferred to internal ones (`ambient→internal`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
 No choice principle is available, so a set need not be well-ordered, and a larger cardinal cannot be found by well-ordering a power set. Hartogs' construction works for every set. It collects the transitive well-founded relations on the presentation of the set, collapses each of them to an ordinal, and bounds all the collapses by one ordinal. If that ordinal injected into the set, the injection would pull its membership relation back to one of the collected relations, and the bound would contain itself.
 <!--zh-->
-本章证明：在可构造宇宙中，任何作为序数的无穷基数之上，都有一个更大的、同样是序数的基数 (`CardAboveL`{.Agda})，该结论以层化存在量化陈述。较大的基数由给定序数的 Hartogs 序数构造，即不能单射到给定序数中的序数，并通过分离较小的基数得到；累积层级中的基数则被转移为内部的基数 (`ambient→internal`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明：在可构造宇宙中，任何序数之上都有一个同样是序数的基数 (`CardAboveL`{.Agda})，该结论以层化存在量化陈述。在应用中，给定的序数是无穷基数，但证明不用到这一点。较大的基数由给定序数的 Hartogs 序数构造，即不能单射到给定序数中的序数，并通过分离较小的基数得到；累积层级中的基数则被转移为内部的基数 (`ambient→internal`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 没有选择原理可用，集合不一定能被良序化，所以不能靠给幂集配上良序来找到更大的基数。Hartogs 的构造对每个集合都有效。它收集集合的呈现上的传递良基关系，把每个关系塌缩成序数，再取一个序数作为所有塌缩的上界。若这个序数能单射到该集合中，这个单射就会把它的成员关系拉回成被收集的某个关系，于是这个界会属于它自己。
 <!--ja-->
-本章は、構成可能宇宙において、順序数である任意の無限基数の上に、同じく順序数であるより大きい基数が存在すること (`CardAboveL`{.Agda}) を、層化存在量化で述べて証明する。より大きい基数は、与えられた順序数の Hartogs 順序数、すなわちそれへ単射に入らない順序数から、より小さい基数を分出して作られ、累積階層の基数は内部の基数へ移される (`ambient→internal`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能宇宙において、任意の順序数の上に、同じく順序数である基数が存在すること (`CardAboveL`{.Agda}) を、層化存在量化で述べて証明する。応用では与えられた順序数は無限基数であるが、証明はこのことを使わない。より大きい基数は、与えられた順序数の Hartogs 順序数、すなわちそれへ単射に入らない順序数から、より小さい基数を分出して作られ、累積階層の基数は内部の基数へ移される (`ambient→internal`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 選択原理は使えないので、集合が整列可能とは限らず、冪集合を整列して大きい基数を見つけることはできない。Hartogs の構成はすべての集合に対して働く。集合の提示の上の推移的で整礎な関係を集め、それぞれを順序数に崩壊させ、すべての崩壊の上界として一つの順序数をとる。その順序数が集合へ単射に入るなら、その単射は帰属関係を、集められた関係の一つへ引き戻し、上界は自分自身に属することになる。
 <!--/-->
 
 ```agda
-module L.CardinalAbove {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.CardinalAbove {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; isSheaf; sepSheaf; isSheafΣnull; isSheaf→null; Ω♯; ⟨_⟩♯
-        ; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( isSheaf; sepSheaf; isSheafΣnull; isSheaf→null; Ω♯; ⟨_⟩♯
+        ; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
+        ; isIrrefutable; glueSheaf; glueSheaf-β )
 open import Base.Resizing using ( module Encoding )
-open import Base.InternalLEM using ( hasSize; ∥∥♯-small )
+open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
-  using ( V♯; _∈_; sep; sett; trunc; 𝒮ᵥ; ∈-irrefl; foundationV; extensionality; ∈-smallNull )
+  using ( V♯; _∈_; sep; sett; trunc; 𝒮̃ᵥ; ∈-irrefl; foundationV; extensionality; ∈-smallNull )
 open import V.Presentation {ℓ} Ω♯r
   using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; _∈ₛ_; ∈∈ₛ; isSet⟪⟫; isSheaf⟪⟫ )
-open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV; ω; separateˢ; separateˢ→; separateˢ← )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; isTransV; isTransVₚ; nullIsTransV )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; boundingOrd )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; self∈sucV; separateˢ; separateˢ→; separateˢ← )
+open import V.Ordinal {ℓ} Ω♯r
+  using ( IsOrd; isTransV; isTransVₚ; nullIsTransV; mem-ord; suc-ord; boundingOrd )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Cardinal {ℓ} Ω♯r using ( IsCardinalL; _↪_ )
 open import L.CantorBernstein {ℓ} Ω♯r using ( readL )
 open import L.Mostowski {ℓ} Ω♯r using ( module Mostowski )
+open import V.Description using ( stable-small )
 ```
 
 <!--en-->
 ## Ambient cardinals
 
-The chapter works in two settings at once. The ambient hierarchy `V♯`{.Agda} carries the structure `𝒮ᵥ`{.Agda}, and the constructible universe carries `𝒮ʟ`{.Agda}. We open the latter as the module `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets, the sets together with a proof that they are constructible. Membership between ambient sets is written `_∈ᵗ_`{.Agda}; it is the underlying type of the null proposition `_∈_`{.Agda}.
+The chapter works in two settings at once. The ambient hierarchy `V♯`{.Agda} carries the structure `𝒮̃ᵥ`{.Agda}, and the constructible universe carries `𝒮̃ʟ`{.Agda}. We open the latter as the module `SL`{.Agda}, so that `SL.S`{.Agda} names the constructible sets, the sets together with a proof that they are constructible. Membership between ambient sets is written `_∈ᵗ_`{.Agda}; it is the underlying type of the null proposition `_∈_`{.Agda}. That being an ordinal is stable (`stableIsOrd`{.Agda}) comes from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
 ## 环境中的基数
 
-本章同时在两个背景下工作。环境层级 `V♯`{.Agda} 带有结构 `𝒮ᵥ`{.Agda}，可构造宇宙带有结构 `𝒮ʟ`{.Agda}。我们把后者打开为模块 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合，即带有可构造性证明的集合。环境集合之间的成员关系写作 `_∈ᵗ_`{.Agda}，它是零化命题 `_∈_`{.Agda} 的底层类型。
+本章同时在两个背景下工作。环境层级 `V♯`{.Agda} 带有结构 `𝒮̃ᵥ`{.Agda}，可构造宇宙带有结构 `𝒮̃ʟ`{.Agda}。我们把后者打开为模块 `SL`{.Agda}，于是 `SL.S`{.Agda} 表示可构造集合，即带有可构造性证明的集合。环境集合之间的成员关系写作 `_∈ᵗ_`{.Agda}，它是零化命题 `_∈_`{.Agda} 的底层类型。序数性是稳定的 (`stableIsOrd`{.Agda})，这来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
 ## 周囲の階層の基数
 
-本章は二つの場を同時に扱う。周囲の階層 `V♯`{.Agda} は構造 `𝒮ᵥ`{.Agda} を、構成可能宇宙は構造 `𝒮ʟ`{.Agda} をもつ。後者をモジュール `SL`{.Agda} として開くことで、`SL.S`{.Agda} は構成可能集合、すなわち構成可能であることの証明を伴う集合を表す。周囲の集合の間の帰属関係は `_∈ᵗ_`{.Agda} と書き、零化命題 `_∈_`{.Agda} の基礎型である。
+本章は二つの場を同時に扱う。周囲の階層 `V♯`{.Agda} は構造 `𝒮̃ᵥ`{.Agda} を、構成可能宇宙は構造 `𝒮̃ʟ`{.Agda} をもつ。構造 `𝒮̃ʟ`{.Agda} をモジュール `SL`{.Agda} として開くことで、`SL.S`{.Agda} は構成可能集合、すなわち構成可能であることの証明を伴う集合を表す。周囲の集合の間の帰属関係は `_∈ᵗ_`{.Agda} と書き、零化命題 `_∈_`{.Agda} の基礎型である。順序数であることが安定であること (`stableIsOrd`{.Agda}) は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
-module SL = ZFStructure 𝒮ʟ
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+module SL = ZFStructure 𝒮̃ʟ
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open V.Description.LeastOrdinal {ℓ} Ω♯r using ( stableIsOrd )
 ```
 
 <!--en-->
@@ -159,28 +164,27 @@ For injectivity, let `f m ≡ f n`{.Agda}. The fibre equations give `⟪ a ⟫�
 <!--en-->
 ## The statement and the transfer to the constructible universe
 
-The goal fixes what a larger cardinal means inside the constructible universe. For a constructible ordinal `κ`{.Agda} that is an internal cardinal and does not belong to `ω`{.Agda}, we ask for a constructible ordinal `θ`{.Agda} that is an internal cardinal with `κ`{.Agda} below it. Below means membership, as for von Neumann ordinals.
+The goal fixes what a larger cardinal means inside the constructible universe. For a constructible ordinal `κ`{.Agda}, we ask for a constructible ordinal `θ`{.Agda} that is an internal cardinal with `κ`{.Agda} below it. Below means membership, as for von Neumann ordinals. In the application `κ`{.Agda} is an internal cardinal that does not belong to `ω`{.Agda}, but the construction uses neither fact, so the statement does not assume them.
 
-**Definition** (`CardAboveLᵀ`{.Agda}) The conclusion is a sheaf existential. It says that such a `θ`{.Agda} exists, and no particular one can be extracted from it. The proof below consumes only the ordinality of `κ`{.Agda}; the other two hypotheses are part of the statement.
+**Definition** (`CardAboveLᵀ`{.Agda}) The conclusion is a sheaf existential. It says that such a `θ`{.Agda} exists, and no particular one can be extracted from it.
 <!--zh-->
 ## 陈述与向可构造宇宙的转移
 
-目标确定了在可构造宇宙内部，更大的基数意味着什么。对一个可构造的序数 `κ`{.Agda}，若它是内部基数且不属于 `ω`{.Agda}，我们要求一个可构造的序数 `θ`{.Agda}，它是内部基数，并且 `κ`{.Agda} 在它之下。这里的「在……之下」指成员关系，如同冯·诺伊曼序数那样。
+目标确定了在可构造宇宙内部，更大的基数意味着什么。对一个可构造的序数 `κ`{.Agda}，我们要求一个可构造的序数 `θ`{.Agda}，它是内部基数，并且 `κ`{.Agda} 在它之下。这里的「在……之下」指成员关系，如同冯·诺伊曼序数那样。在应用中，`κ`{.Agda} 是不属于 `ω`{.Agda} 的内部基数，但构造用不到这两个事实，所以陈述不假设它们。
 
-**定义** (`CardAboveLᵀ`{.Agda}) 结论是层化存在量化。它说这样的 `θ`{.Agda} 存在，并不能从中抽取任何特定的 `θ`{.Agda}。下面的证明只用到 `κ`{.Agda} 的序数性；另外两个假设属于陈述的一部分。
+**定义** (`CardAboveLᵀ`{.Agda}) 结论是层化存在量化。它说这样的 `θ`{.Agda} 存在，并不能从中抽取任何特定的 `θ`{.Agda}。
 <!--ja-->
 ## 主張と構成可能宇宙への移送
 
-目標は、構成可能宇宙の内部で「より大きい基数」が何を意味するかを定める。構成可能な順序数 `κ`{.Agda} が内部の基数であり `ω`{.Agda} に属さないとき、内部の基数である構成可能な順序数 `θ`{.Agda} で、`κ`{.Agda} がその下にあるものを求める。ここで「下にある」とは、フォン・ノイマン順序数のように帰属関係を指す。
+目標は、構成可能宇宙の内部で「より大きい基数」が何を意味するかを定める。構成可能な順序数 `κ`{.Agda} に対して、内部の基数である構成可能な順序数 `θ`{.Agda} で、`κ`{.Agda} がその下にあるものを求める。ここで「下にある」とは、フォン・ノイマン順序数のように帰属関係を指す。応用では `κ`{.Agda} は `ω`{.Agda} に属さない内部の基数であるが、構成はこの二つの事実をどちらも使わないので、主張はそれらを仮定しない。
 
-**定義** (`CardAboveLᵀ`{.Agda}) 結論は層化存在量化である。そのような `θ`{.Agda} が存在することを述べるだけで、特定の `θ`{.Agda} をそこから取り出すことはできない。以下の証明が使うのは `κ`{.Agda} の順序数性だけであり、他の二つの仮定は主張の一部である。
+**定義** (`CardAboveLᵀ`{.Agda}) 結論は層化存在量化である。そのような `θ`{.Agda} が存在することを述べるだけで、特定の `θ`{.Agda} をそこから取り出すことはできない。
 <!--/-->
 
 ```agda
 CardAboveLᵀ : Type (ℓ-suc ℓ)
 CardAboveLᵀ =
-    (κ : SL.S) → IsOrd (κ .fst) → IsCardinalL κ
-  → (κ .fst ∈ᵗ ω → ⊥₀)
+    (κ : SL.S) → IsOrd (κ .fst)
   → ∥ Σ[ θ ∶ SL.S ] (IsOrd (θ .fst) × IsCardinalL θ × (κ .fst ∈ᵗ θ .fst)) ∥♯[ ℓ ]
 ```
 
@@ -406,11 +410,11 @@ If `θ ≡ β`{.Agda}, transport gives `γ ∈ θ`{.Agda} from `γ ∈ β`{.Agda
 ```
 
 <!--en-->
-If `β ∈ θ`{.Agda}, then `θ ⊆ β`{.Agda} gives `β ∈ β`{.Agda}, which `∈-irrefl`{.Agda} excludes. Thus only the first case survives.
+If `β ∈ θ`{.Agda}, then the inclusion `θ⊆β`{.Agda} gives `β ∈ β`{.Agda}, which `∈-irrefl`{.Agda} excludes. Thus only the first case survives.
 <!--zh-->
-若 `β ∈ θ`{.Agda}，则由 `θ ⊆ β`{.Agda} 得到 `β ∈ β`{.Agda}，这被 `∈-irrefl`{.Agda} 排除。因此只有第一种情形成立。
+若 `β ∈ θ`{.Agda}，则由包含关系 `θ⊆β`{.Agda} 得到 `β ∈ β`{.Agda}，这被 `∈-irrefl`{.Agda} 排除。因此只有第一种情形成立。
 <!--ja-->
-`β ∈ θ`{.Agda} なら、`θ ⊆ β`{.Agda} から `β ∈ β`{.Agda} が得られるが、これは `∈-irrefl`{.Agda} が排除する。したがって第一の場合だけが残る。
+`β ∈ θ`{.Agda} なら、包含 `θ⊆β`{.Agda} から `β ∈ β`{.Agda} が得られるが、これは `∈-irrefl`{.Agda} が排除する。したがって第一の場合だけが残る。
 <!--/-->
 
 ```agda
@@ -595,7 +599,7 @@ ambientCardAbove ni a oa = map♯ (cardAboveAt a oa) (ni a oa)
 
 ```agda
 noInjOrd→CardAboveLᵀ : NoInjOrd → CardAboveLᵀ
-noInjOrd→CardAboveLᵀ ni κ oκ cκ κ∉ω = map♯ build (ambientCardAbove ni (κ .fst) oκ)
+noInjOrd→CardAboveLᵀ ni κ oκ = map♯ build (ambientCardAbove ni (κ .fst) oκ)
   where
 ```
 
@@ -616,46 +620,52 @@ noInjOrd→CardAboveLᵀ ni κ oκ cκ κ∉ω = map♯ build (ambientCardAbove 
 <!--en-->
 ## The Hartogs ordinal
 
-It remains to supply the Hartogs input: for any ambient set `a`{.Agda}, an ordinal `μ`{.Agda} with no injection of its presentation into that of `a`{.Agda}. Two resizing principles meet here, and each has a precise task.
+It remains to supply the Hartogs input: for any ambient set `a`{.Agda}, an ordinal `μ`{.Agda} with no injection of its presentation into that of `a`{.Agda}. Two principles meet here, and each has a precise task.
 
-Ω♯-resizing gives a small type `Ω`{.Agda} of codes for the truth values in `Ω♯ ℓ`{.Agda}, through the module `Encoding`{.Agda}. A relation on a presentation is a function into `Ω`{.Agda}, so the relations form a type at level `ℓ`{.Agda}. The relations that matter are the transitive and well-founded ones. That property, `Good R`{.Agda} below, is a null proposition at level `ℓ-suc ℓ`{.Agda}: accessibility evidence glues along irrefutable propositions of level `ℓ`{.Agda}, so it lives one level up. The collapses of these relations are to be bounded by `boundingOrd`{.Agda}, which bounds a family of ordinals indexed by a type of level `ℓ`{.Agda}. The type of well-founded relations must therefore be small, and this is what [null resizing]{.term-ref #null-resizing} provides. It is the only use of `nr`{.Agda} in this chapter.
+Ω♯-resizing gives a small type `Ω`{.Agda} of codes for the truth values in `Ω♯ ℓ`{.Agda}, through the module `Encoding`{.Agda}. A relation on a presentation is a function into `Ω`{.Agda}, so the relations form a type at level `ℓ`{.Agda}. The relations that matter are the transitive and well-founded ones. That property, `Good R`{.Agda} below, is a proposition at level `ℓ-suc ℓ`{.Agda}: accessibility evidence glues along irrefutable propositions of level `ℓ`{.Agda}, so it lives one level up. The collapses of these relations are to be bounded by `boundingOrd`{.Agda}, which bounds a family of ordinals indexed by a type of level `ℓ`{.Agda}, so the relations must be collected in a small type.
 
-**Construction** (`small`{.Agda}) A null proposition `P`{.Agda} at level `ℓ-suc ℓ`{.Agda} has a small copy `small P nP`{.Agda}, the first component of `nr P nP`{.Agda}. The four definitions of the block that begins here are opaque, so that later goals mention `small`{.Agda} and not the instance `nr`{.Agda}.
+The description principle does this in two steps. Well-foundedness is not known to be stable, so `Good R`{.Agda} itself has no small copy. Its double negation is stable, and [stable resizing]{.term-ref #stable-resizing}, which the description principle implies, gives that a small copy; a relation together with such a copy is collected. Such a relation is good only up to double negation, which is too weak to collapse it. But `Good R`{.Agda} is then irrefutable, and the description principle says that the hierarchy is a sheaf for the irrefutable propositions of level `ℓ-suc ℓ`{.Agda}. So the collapse images under all proofs of `Good R`{.Agda} glue to one set, and that set is what the bound collects. These are the two uses of `ds`{.Agda} in this chapter.
+
+**Construction** (`small`{.Agda}) A stable proposition `P`{.Agda} at level `ℓ-suc ℓ`{.Agda}, with stability `sP`{.Agda}, has a small copy `small P sP`{.Agda}, the first component of the copy that stable resizing gives to a stable proposition (`stable-small`{.Agda}). The four definitions of the block that begins here are opaque, so that later goals mention `small`{.Agda} and not the instance `ds`{.Agda}.
 <!--zh-->
 ## Hartogs 序数
 
-剩下要提供 Hartogs 输入：对任意环境集合 `a`{.Agda}，一个序数 `μ`{.Agda}，使它的呈现不能单射到 `a`{.Agda} 的呈现中。两条降级原理在这里相遇，各自承担确定的任务。
+剩下要提供 Hartogs 输入：对任意环境集合 `a`{.Agda}，一个序数 `μ`{.Agda}，使它的呈现不能单射到 `a`{.Agda} 的呈现中。两条原理在这里相遇，各自承担确定的任务。
 
-Ω♯ 降级通过模块 `Encoding`{.Agda}，给出 `Ω♯ ℓ`{.Agda} 中真值的编码所成的小类型 `Ω`{.Agda}。呈现上的关系是取值于 `Ω`{.Agda} 的函数，所以关系构成等级 `ℓ`{.Agda} 上的类型。我们关心的关系是传递且良基的那些。这一性质，即下面的 `Good R`{.Agda}，是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题：可及性的证据沿等级 `ℓ`{.Agda} 上的不可反驳命题粘合，因此位于高一级。这些关系的塌缩要由 `boundingOrd`{.Agda} 来取上界，它为由等级 `ℓ`{.Agda} 的类型索引的序数族取上界。所以良基关系的类型必须是小的，这正是[零化命题降级]{.term-ref #null-resizing}所提供的。它是本章对 `nr`{.Agda} 的唯一使用。
+Ω♯ 降级通过模块 `Encoding`{.Agda}，给出 `Ω♯ ℓ`{.Agda} 中真值的编码所成的小类型 `Ω`{.Agda}。呈现上的关系是取值于 `Ω`{.Agda} 的函数，所以关系构成等级 `ℓ`{.Agda} 上的类型。我们关心的关系是传递且良基的那些。这一性质，即下面的 `Good R`{.Agda}，是等级 `ℓ-suc ℓ`{.Agda} 上的命题：可及性的证据沿等级 `ℓ`{.Agda} 上的不可反驳命题粘合，因此位于高一级。这些关系的塌缩要由 `boundingOrd`{.Agda} 来取上界，它为由等级 `ℓ`{.Agda} 的类型索引的序数族取上界，所以这些关系必须收集在一个小类型中。
 
-**构造** (`small`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上的零化命题 `P`{.Agda} 有小副本 `small P nP`{.Agda}，即 `nr P nP`{.Agda} 的第一分量。从这里开始的块中的四个定义是不透明的，使后面的目标提到的是 `small`{.Agda}，而不是实例 `nr`{.Agda}。
+描述原理分两步做到这一点。良基性并不已知是稳定的，所以 `Good R`{.Agda} 本身没有小副本。它的双重否定是稳定的，描述原理所蕴涵的[稳定命题降级]{.term-ref #stable-resizing}为它提供小副本；我们收集的是关系连同这样一个副本。这样的关系只在双重否定的意义下是好的，这不足以塌缩它。但此时 `Good R`{.Agda} 不可反驳，而描述原理说累积层级相对于等级 `ℓ-suc ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}。于是在 `Good R`{.Agda} 的所有证明之下的塌缩像粘合成一个集合，上界收集的正是这个集合。这就是本章对 `ds`{.Agda} 的两处使用。
+
+**构造** (`small`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上带有稳定性 `sP`{.Agda} 的稳定命题 `P`{.Agda} 有小副本 `small P sP`{.Agda}，即稳定命题降级为稳定命题所给副本的第一分量 (`stable-small`{.Agda})。从这里开始的块中的四个定义是不透明的，使后面的目标提到的是 `small`{.Agda}，而不是实例 `ds`{.Agda}。
 <!--ja-->
 ## Hartogs 順序数
 
-残るのは Hartogs の入力を与えることである。任意の周囲の集合 `a`{.Agda} に対して、提示が `a`{.Agda} の提示へ単射に入らないような順序数 `μ`{.Agda} を作る。ここで二つのリサイズの原理が出会い、それぞれが定まった役割をもつ。
+残るのは Hartogs の入力を与えることである。任意の周囲の集合 `a`{.Agda} に対して、提示が `a`{.Agda} の提示へ単射に入らないような順序数 `μ`{.Agda} を作る。ここで二つの原理が出会い、それぞれが定まった役割をもつ。
 
-Ω♯ リサイズは、モジュール `Encoding`{.Agda} を通して、`Ω♯ ℓ`{.Agda} の真理値の符号からなる小さな型 `Ω`{.Agda} を与える。提示の上の関係は `Ω`{.Agda} に値をとる関数なので、関係はレベル `ℓ`{.Agda} の型をなす。重要なのは推移的で整礎な関係である。この性質、すなわち以下の `Good R`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の零化命題である。到達可能性の証拠はレベル `ℓ`{.Agda} の反論不能な命題に沿って貼り合わされるので、一つ上のレベルに住む。これらの関係の崩壊には `boundingOrd`{.Agda} で上界をとるが、これはレベル `ℓ`{.Agda} の型で添字づけられた順序数の族に上界を与える。したがって整礎な関係の型は小さくなければならず、それを与えるのが[零化命題リサイズ]{.term-ref #null-resizing}である。本章で `nr`{.Agda} を使うのはここだけである。
+Ω♯ リサイズは、モジュール `Encoding`{.Agda} を通して、`Ω♯ ℓ`{.Agda} の真理値の符号からなる小さな型 `Ω`{.Agda} を与える。提示の上の関係は `Ω`{.Agda} に値をとる関数なので、関係はレベル `ℓ`{.Agda} の型をなす。重要なのは推移的で整礎な関係である。この性質、すなわち以下の `Good R`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題である。到達可能性の証拠はレベル `ℓ`{.Agda} の反論不能な命題に沿って貼り合わされるので、一つ上のレベルに住む。これらの関係の崩壊には `boundingOrd`{.Agda} で上界をとるが、これはレベル `ℓ`{.Agda} の型で添字づけられた順序数の族に上界を与える。したがって関係は小さな型に集めなければならない。
 
-**構成** (`small`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の零化命題 `P`{.Agda} は小さな複製 `small P nP`{.Agda}、すなわち `nr P nP`{.Agda} の第一成分をもつ。ここから始まるブロックの四つの定義は不透明であり、後のゴールに現れるのは実例 `nr`{.Agda} ではなく `small`{.Agda} になる。
+記述原理はこれを二段階で行う。整礎性は安定であるとは分かっていないので、`Good R`{.Agda} 自身は小さな複製をもたない。その二重否定は安定であり、記述原理が導く[安定命題リサイズ]{.term-ref #stable-resizing}がそれに小さな複製を与える。集めるのは、関係とそのような複製の対である。このような関係は二重否定の意味で良いだけであり、それでは崩壊させるには弱すぎる。しかしこのとき `Good R`{.Agda} は反論不能であり、記述原理は、累積階層がレベル `ℓ-suc ℓ`{.Agda} の反論不能な命題に関して層であることを述べる。そこで `Good R`{.Agda} のすべての証明のもとでの崩壊の像は一つの集合に貼り合わされ、上界が集めるのはその集合である。これが本章での `ds`{.Agda} の二つの使い方である。
+
+**構成** (`small`{.Agda}) 安定性 `sP`{.Agda} をもつレベル `ℓ-suc ℓ`{.Agda} の安定な命題 `P`{.Agda} は、小さな複製 `small P sP`{.Agda}、すなわち安定命題リサイズが安定な命題に与える複製の第一成分をもつ (`stable-small`{.Agda})。ここから始まるブロックの四つの定義は不透明であり、後のゴールに現れるのは実例 `ds`{.Agda} ではなく `small`{.Agda} になる。
 <!--/-->
 
 ```agda
 opaque
-  small : (P : hProp (ℓ-suc ℓ)) → isNull ℓ P → hProp ℓ
-  small P nP = nr P nP .fst
+  small : (P : hProp (ℓ-suc ℓ)) → (⟨ ¬ ¬ P ⟩ → ⟨ P ⟩) → hProp ℓ
+  small P sP = stable-small ds P sP .fst
 ```
 
 <!--en-->
-**Lemma** (`smallEquiv`{.Agda}) The second component of `nr P nP`{.Agda} is an equivalence between `P`{.Agda} and its small copy.
+**Lemma** (`smallEquiv`{.Agda}) The second component of the copy is an equivalence between `P`{.Agda} and its small copy.
 <!--zh-->
-**引理** (`smallEquiv`{.Agda}) `nr P nP`{.Agda} 的第二分量是 `P`{.Agda} 与它的小副本之间的等价。
+**引理** (`smallEquiv`{.Agda}) 副本的第二分量是 `P`{.Agda} 与它的小副本之间的等价。
 <!--ja-->
-**補題** (`smallEquiv`{.Agda}) `nr P nP`{.Agda} の第二成分は、`P`{.Agda} とその小さな複製の間の同値である。
+**補題** (`smallEquiv`{.Agda}) 複製の第二成分は、`P`{.Agda} とその小さな複製の間の同値である。
 <!--/-->
 
 ```agda
-  smallEquiv : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ X ⟩ ≃ ⟨ small X nX ⟩
-  smallEquiv X nX = nr X nX .snd
+  smallEquiv : (X : hProp (ℓ-suc ℓ)) (sX : ⟨ ¬ ¬ X ⟩ → ⟨ X ⟩) → ⟨ X ⟩ ≃ ⟨ small X sX ⟩
+  smallEquiv X sX = stable-small ds X sX .snd
 ```
 
 <!--en-->
@@ -676,11 +686,11 @@ opaque
 <!--/-->
 
 ```agda
-  toSmall : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ X ⟩ → ⟨ small X nX ⟩
-  toSmall X nX = equivFun (smallEquiv X nX)
+  toSmall : (X : hProp (ℓ-suc ℓ)) (sX : ⟨ ¬ ¬ X ⟩ → ⟨ X ⟩) → ⟨ X ⟩ → ⟨ small X sX ⟩
+  toSmall X sX = equivFun (smallEquiv X sX)
 
-  fromSmall : (X : hProp (ℓ-suc ℓ)) (nX : isNull ℓ X) → ⟨ small X nX ⟩ → ⟨ X ⟩
-  fromSmall X nX = invEq (smallEquiv X nX)
+  fromSmall : (X : hProp (ℓ-suc ℓ)) (sX : ⟨ ¬ ¬ X ⟩ → ⟨ X ⟩) → ⟨ small X sX ⟩ → ⟨ X ⟩
+  fromSmall X sX = invEq (smallEquiv X sX)
 ```
 
 <!--en-->
@@ -738,11 +748,11 @@ module Hartogs (a : V♯) where
 ```
 
 <!--en-->
-**Definition** (`Good`{.Agda}) The relations to collect are the transitive and well-founded ones. Transitivity is the usual law for `Holds R`{.Agda}, and well-foundedness is the sheafified one, `Sheafified.WellFounded♯`{.Agda}, of the relation `Holds R`{.Agda} and the level `ℓ`{.Agda}. The pair is private, since only its small copy is used later.
+**Definition** (`Good`{.Agda}) The relations to collect are the transitive and well-founded ones. Transitivity is the usual law for `Holds R`{.Agda}, and well-foundedness is the sheafified one, `Sheafified.WellFounded♯`{.Agda}, of the relation `Holds R`{.Agda} and the level `ℓ`{.Agda}. The pair is private.
 <!--zh-->
-**定义** (`Good`{.Agda}) 要收集的关系是传递且良基的那些。传递性是 `Holds R`{.Agda} 的通常定律，良基性是关于关系 `Holds R`{.Agda} 与等级 `ℓ`{.Agda} 的层化良基性 `Sheafified.WellFounded♯`{.Agda}。这个二元组是私有的，因为后面只用到它的小副本。
+**定义** (`Good`{.Agda}) 要收集的关系是传递且良基的那些。传递性是 `Holds R`{.Agda} 的通常定律，良基性是关于关系 `Holds R`{.Agda} 与等级 `ℓ`{.Agda} 的层化良基性 `Sheafified.WellFounded♯`{.Agda}。这个二元组是私有的。
 <!--ja-->
-**定義** (`Good`{.Agda}) 集める関係は推移的で整礎なものである。推移性は `Holds R`{.Agda} についての通常の法則であり、整礎性は関係 `Holds R`{.Agda} とレベル `ℓ`{.Agda} についての層化された整礎性 `Sheafified.WellFounded♯`{.Agda} である。この対は非公開であり、後で使うのはその小さな複製だけである。
+**定義** (`Good`{.Agda}) 集める関係は推移的で整礎なものである。推移性は `Holds R`{.Agda} についての通常の法則であり、整礎性は関係 `Holds R`{.Agda} とレベル `ℓ`{.Agda} についての層化された整礎性 `Sheafified.WellFounded♯`{.Agda} である。この対は非公開である。
 <!--/-->
 
 ```agda
@@ -753,11 +763,11 @@ module Hartogs (a : V♯) where
 ```
 
 <!--en-->
-That the pair is a proposition has two sources. Transitivity is an implicit dependent function into propositions, because every decoded truth value is a proposition, and accessibility is a proposition by `isPropAcc♯`{.Agda}.
+That the pair is a proposition has two sources. Transitivity is an implicit dependent function into propositions, because every decoded truth value is a proposition, and accessibility is a proposition by `Sheafified.isPropAcc♯`{.Agda}.
 <!--zh-->
-这个二元组是命题，有两个来源。传递性是取值于命题的隐式依值函数，因为每个解码出的真值都是命题；可及性是命题，由 `isPropAcc♯`{.Agda} 保证。
+这个二元组是命题，有两个来源。传递性是取值于命题的隐式依值函数，因为每个解码出的真值都是命题；可及性是命题，由 `Sheafified.isPropAcc♯`{.Agda} 保证。
 <!--ja-->
-この対が命題であることには二つの源がある。推移性は命題に値をとる暗黙の依存関数であり、復号された真理値がすべて命題だからである。到達可能性は `isPropAcc♯`{.Agda} により命題である。
+この対が命題であることには二つの源がある。推移性は命題に値をとる暗黙の依存関数であり、復号された真理値がすべて命題だからである。到達可能性は `Sheafified.isPropAcc♯`{.Agda} により命題である。
 <!--/-->
 
 ```agda
@@ -767,74 +777,45 @@ That the pair is a proposition has two sources. Transitivity is an implicit depe
 ```
 
 <!--en-->
-**Lemma** (`nullGood`{.Agda}) For every relation `R`{.Agda}, the proposition `Good R`{.Agda} is null. Let `P`{.Agda} be irrefutable and let `f`{.Agda} give a proof of `Good R`{.Agda} under each proof of `P`{.Agda}. Transitivity is glued because the decoded truth value `decode (R x z)`{.Agda} is null, and well-foundedness is glued by the nullness of accessibility evidence, `nullAcc♯`{.Agda}. This nullness is what makes the resizing of `Good R`{.Agda} available.
+**Definition** (`WFR`{.Agda}) A well-founded relation is a relation together with an element of the small copy of `¬ ¬ Good R`{.Agda}. A double negation is stable, since a fourfold negation implies a double one, so the copy exists. Because it lives at level `ℓ`{.Agda}, the type `WFR`{.Agda} lives at level `ℓ`{.Agda} too, and this is the smallness that the bounding step needs.
 <!--zh-->
-**引理** (`nullGood`{.Agda}) 对每个关系 `R`{.Agda}，命题 `Good R`{.Agda} 是零化的。设 `P`{.Agda} 不可反驳，设 `f`{.Agda} 在 `P`{.Agda} 的每个证明之下给出 `Good R`{.Agda} 的证明。传递性可以粘合，因为解码出的真值 `decode (R x z)`{.Agda} 是零化的；良基性由可及性证据的零化性 `nullAcc♯`{.Agda} 粘合。正是这一零化性使 `Good R`{.Agda} 可以降级。
+**定义** (`WFR`{.Agda}) 良基关系是一个关系，连同 `¬ ¬ Good R`{.Agda} 的小副本中的一个元素。双重否定是稳定的，因为四重否定蕴涵双重否定，所以这个副本存在。因为它位于等级 `ℓ`{.Agda}，类型 `WFR`{.Agda} 也位于等级 `ℓ`{.Agda}，这正是取上界的步骤所需要的小性。
 <!--ja-->
-**補題** (`nullGood`{.Agda}) 任意の関係 `R`{.Agda} について、命題 `Good R`{.Agda} は零化命題である。`P`{.Agda} を反論不能とし、`f`{.Agda} が `P`{.Agda} の各証明のもとで `Good R`{.Agda} の証明を与えるとする。推移性が貼り合わされるのは、復号された真理値 `decode (R x z)`{.Agda} が零化命題だからであり、整礎性は到達可能性の証拠の零化性 `nullAcc♯`{.Agda} によって貼り合わされる。`Good R`{.Agda} のリサイズを可能にするのはこの零化性である。
-<!--/-->
-
-```agda
-    nullGood : (R : Rel) → isNull ℓ (Good R)
-    nullGood R P d f =
-        (λ {x} {y} {z} hxy hyz → decode (R x z) .snd P d λ p → f p .fst hxy hyz)
-      , λ x → Sheafified.nullAcc♯ (Holds R) ℓ x P d λ p → f p .snd x
-```
-
-<!--en-->
-**Definition** (`WFR`{.Agda}) A well-founded relation is a relation together with an element of the small copy of `Good R`{.Agda}. Because the copy lives at level `ℓ`{.Agda}, the type `WFR`{.Agda} lives at level `ℓ`{.Agda} too, and this is the smallness that the bounding step needs.
-<!--zh-->
-**定义** (`WFR`{.Agda}) 良基关系是一个关系，连同 `Good R`{.Agda} 的小副本中的一个元素。因为副本位于等级 `ℓ`{.Agda}，类型 `WFR`{.Agda} 也位于等级 `ℓ`{.Agda}，这正是取上界的步骤所需要的小性。
-<!--ja-->
-**定義** (`WFR`{.Agda}) 整礎な関係とは、関係と、`Good R`{.Agda} の小さな複製の要素との対である。複製がレベル `ℓ`{.Agda} にあるので、型 `WFR`{.Agda} もレベル `ℓ`{.Agda} にあり、これが上界をとる段階の必要とする小ささである。
+**定義** (`WFR`{.Agda}) 整礎な関係とは、関係と、`¬ ¬ Good R`{.Agda} の小さな複製の要素との対である。二重否定は安定である。四重の否定は二重の否定を導くからである。したがってこの複製は存在する。それがレベル `ℓ`{.Agda} にあるので、型 `WFR`{.Agda} もレベル `ℓ`{.Agda} にあり、これが上界をとる段階の必要とする小ささである。
 <!--/-->
 
 ```agda
   WFR : Type ℓ
-  WFR = Σ[ R ∶ Rel ] ⟨ small (Good R) (nullGood R) ⟩
+  WFR = Σ[ R ∶ Rel ] ⟨ small (¬ ¬ Good R) (λ f k → f λ g → g k) ⟩
 ```
 
 <!--en-->
-The second stage fixes one well-founded relation `w`{.Agda} and collapses it. The relation is the first component of `w`{.Agda}, and the small copy yields back the proof that it is transitive and well-founded.
+The second stage fixes a relation `R`{.Agda} together with a proof `good`{.Agda} that it is transitive and well-founded, and collapses it.
 <!--zh-->
-第二阶段固定一个良基关系 `w`{.Agda} 并塌缩它。关系是 `w`{.Agda} 的第一分量，小副本则还原出它传递且良基的证明。
+第二阶段固定一个关系 `R`{.Agda} 连同它传递且良基的证明 `good`{.Agda}，并塌缩它。
 <!--ja-->
-第二段階では一つの整礎な関係 `w`{.Agda} を固定して崩壊させる。関係は `w`{.Agda} の第一成分であり、小さな複製から、それが推移的で整礎であることの証明が回復される。
+第二段階では、関係 `R`{.Agda} と、それが推移的で整礎であることの証明 `good`{.Agda} を固定して崩壊させる。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module Col (w : WFR) where
+  module Col (R : Rel) (good : ⟨ Good R ⟩) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-The proof `good`{.Agda} that the relation is transitive and well-founded is recovered from the small copy by `fromSmall`{.Agda}, the resizing equivalence read from the small copy back to `Good R`{.Agda}.
+**Construction** (`_≺_`{.Agda}) The relation `x ≺ y`{.Agda} abbreviates `Holds R x y`{.Agda}.
 <!--zh-->
-关系传递且良基的证明 `good`{.Agda} 由 `fromSmall`{.Agda} 从小副本还原，也就是把降级等价从小副本读回 `Good R`{.Agda}。
+**构造** (`_≺_`{.Agda}) 关系 `x ≺ y`{.Agda} 是 `Holds R x y`{.Agda} 的简写。
 <!--ja-->
-関係が推移的で整礎であることの証明 `good`{.Agda} は、`fromSmall`{.Agda} によって小さな複製から回復される。これはリサイズの同値を、小さな複製から `Good R`{.Agda} へ読み戻すことである。
-<!--/-->
-
-```agda
-    private
-      good : ⟨ Good (w .fst) ⟩
-      good = fromSmall (Good (w .fst)) (nullGood (w .fst)) (w .snd)
-```
-
-<!--en-->
-**Construction** (`_≺_`{.Agda}) The relation `x ≺ y`{.Agda} abbreviates `Holds (w .fst) x y`{.Agda}.
-<!--zh-->
-**构造** (`_≺_`{.Agda}) 关系 `x ≺ y`{.Agda} 是 `Holds (w .fst) x y`{.Agda} 的简写。
-<!--ja-->
-**構成** (`_≺_`{.Agda}) 関係 `x ≺ y`{.Agda} は `Holds (w .fst) x y`{.Agda} の略記である。
+**構成** (`_≺_`{.Agda}) 関係 `x ≺ y`{.Agda} は `Holds R x y`{.Agda} の略記である。
 <!--/-->
 
 ```agda
     _≺_ : ⟪ a ⟫ → ⟪ a ⟫ → Type ℓ
-    x ≺ y = Holds (w .fst) x y
+    x ≺ y = Holds R x y
 ```
 
 <!--en-->
@@ -962,23 +943,77 @@ Given `p`{.Agda} and the equation `col p ≡ x`{.Agda}, the elimination rule `co
 </details>
 
 <!--en-->
-The third stage bounds the collapses. The type `WFR`{.Agda} is small, so the family `Col.ot`{.Agda} of collapse images, indexed by `WFR`{.Agda}, is a small family of ordinals. This is where the smallness of `WFR`{.Agda}, and with it null resizing, enters the construction.
-
-**Construction** (`bound`{.Agda}) The bounding principle `boundingOrd`{.Agda} returns a bounding ordinal `β`{.Agda} with `Col.ot w ∈ β`{.Agda} for every `w`{.Agda}, together with the proof that `β`{.Agda} is an ordinal. The bound is private, and the names below project its components.
+An element `w`{.Agda} of `WFR`{.Agda} carries only the small copy of `¬ ¬ Good R`{.Agda}, so the collapse cannot be applied to it directly. Read back by `fromSmall`{.Agda}, the copy says that `Good R`{.Agda} is irrefutable, which is the hypothesis `irr`{.Agda} below. Under every proof of `Good R`{.Agda} the collapse has an image, and the hierarchy is a sheaf for the irrefutable propositions of its own level `ℓ-suc ℓ`{.Agda}, which is what the description principle `ds`{.Agda} says. So these images glue to one set.
 <!--zh-->
-第三阶段为这些塌缩取上界。类型 `WFR`{.Agda} 是小的，所以由 `WFR`{.Agda} 索引的塌缩像族 `Col.ot`{.Agda} 是序数的小族。`WFR`{.Agda} 的小性，连同零化命题降级，正是在这里进入构造的。
-
-**构造** (`bound`{.Agda}) 上界原理 `boundingOrd`{.Agda} 返回一个上界序数 `β`{.Agda}，使对每个 `w`{.Agda} 都有 `Col.ot w ∈ β`{.Agda}，并附带 `β`{.Agda} 是序数的证明。这个界是私有的，下面的名字是它的各个分量的投影。
+`WFR`{.Agda} 的元素 `w`{.Agda} 只带有 `¬ ¬ Good R`{.Agda} 的小副本，所以塌缩不能直接作用于它。经 `fromSmall`{.Agda} 读回之后，副本说 `Good R`{.Agda} 不可反驳，这就是下面的前提 `irr`{.Agda}。在 `Good R`{.Agda} 的每个证明之下塌缩都有一个像，而累积层级相对于其自身等级 `ℓ-suc ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}，这正是描述原理 `ds`{.Agda} 所说的。于是这些像粘合成一个集合。
 <!--ja-->
-第三段階では崩壊の上界をとる。型 `WFR`{.Agda} は小さいので、`WFR`{.Agda} で添字づけられた崩壊の像の族 `Col.ot`{.Agda} は、順序数の小さな族である。`WFR`{.Agda} の小ささ、したがって零化命題リサイズは、ここで構成に入る。
-
-**構成** (`bound`{.Agda}) 上界の原理 `boundingOrd`{.Agda} は、すべての `w`{.Agda} について `Col.ot w ∈ β`{.Agda} となる上界順序数 `β`{.Agda} を、`β`{.Agda} が順序数であることの証明とともに返す。この上界は非公開であり、以下の名前はその成分の射影である。
+`WFR`{.Agda} の要素 `w`{.Agda} がもつのは `¬ ¬ Good R`{.Agda} の小さな複製だけなので、崩壊を直接適用することはできない。`fromSmall`{.Agda} で読み戻すと、複製は `Good R`{.Agda} が反論不能であることを述べる。これが以下の仮定 `irr`{.Agda} である。`Good R`{.Agda} の各証明のもとで崩壊は像をもち、累積階層は自分のレベル `ℓ-suc ℓ`{.Agda} の反論不能な命題に関して層である。これが記述原理 `ds`{.Agda} の述べることである。そこでこれらの像は一つの集合に貼り合わされる。
 <!--/-->
 
 ```agda
   private
-    bound : Σ[ β ∶ V♯ ] (IsOrd β × ((w : WFR) → Col.ot w ∈ᵗ β))
-    bound = boundingOrd WFR Col.ot Col.ot-ord
+    irr : (w : WFR) → isIrrefutable (Good (w .fst))
+    irr w = fromSmall (¬ ¬ Good (w .fst)) (λ f k → f λ g → g k) (w .snd)
+```
+
+<!--en-->
+**Construction** (`image`{.Agda}) The image of a well-founded relation is the gluing, by `glueSheaf`{.Agda} at `ds`{.Agda}, of the collapse images `Col.ot (w .fst)`{.Agda} along the irrefutable proposition `Good (w .fst)`{.Agda}.
+<!--zh-->
+**构造** (`image`{.Agda}) 良基关系的像，是用 `ds`{.Agda} 处的 `glueSheaf`{.Agda} 把塌缩像 `Col.ot (w .fst)`{.Agda} 沿不可反驳命题 `Good (w .fst)`{.Agda} 粘合的结果。
+<!--ja-->
+**構成** (`image`{.Agda}) 整礎な関係の像は、崩壊の像 `Col.ot (w .fst)`{.Agda} を、反論不能な命題 `Good (w .fst)`{.Agda} に沿って、`ds`{.Agda} での `glueSheaf`{.Agda} により貼り合わせたものである。
+<!--/-->
+
+```agda
+  image : WFR → V♯
+  image w = glueSheaf ds (Good (w .fst)) (irr w) (Col.ot (w .fst))
+```
+
+<!--en-->
+**Lemma** (`image-β`{.Agda}) Under a proof `g`{.Agda} of `Good (w .fst)`{.Agda}, the image is the collapse image `Col.ot (w .fst) g`{.Agda}. This is the computation law `glueSheaf-β`{.Agda} of the gluing.
+<!--zh-->
+**引理** (`image-β`{.Agda}) 在 `Good (w .fst)`{.Agda} 的证明 `g`{.Agda} 之下，像就是塌缩像 `Col.ot (w .fst) g`{.Agda}。这是粘合的计算律 `glueSheaf-β`{.Agda}。
+<!--ja-->
+**補題** (`image-β`{.Agda}) `Good (w .fst)`{.Agda} の証明 `g`{.Agda} のもとで、像は崩壊の像 `Col.ot (w .fst) g`{.Agda} である。これは貼り合わせの計算法則 `glueSheaf-β`{.Agda} である。
+<!--/-->
+
+```agda
+  image-β : (w : WFR) (g : ⟨ Good (w .fst) ⟩) → image w ≡ Col.ot (w .fst) g
+  image-β w = glueSheaf-β ds (Good (w .fst)) (irr w) (Col.ot (w .fst))
+```
+
+<!--en-->
+**Lemma** (`image-ord`{.Agda}) The image is an ordinal. Being an ordinal is stable (`stableIsOrd`{.Agda}), so it suffices to refute its failure. Under a proof `g`{.Agda} of the irrefutable `Good (w .fst)`{.Agda}, the image is the collapse image, which is an ordinal by `Col.ot-ord`{.Agda}.
+<!--zh-->
+**引理** (`image-ord`{.Agda}) 像是序数。是序数这一性质是稳定的 (`stableIsOrd`{.Agda})，所以只需反驳它不成立。在不可反驳的 `Good (w .fst)`{.Agda} 的证明 `g`{.Agda} 之下，像就是塌缩像，而塌缩像由 `Col.ot-ord`{.Agda} 是序数。
+<!--ja-->
+**補題** (`image-ord`{.Agda}) 像は順序数である。順序数であることは安定なので (`stableIsOrd`{.Agda})、それが成り立たないことを反駁すれば足りる。反論不能な `Good (w .fst)`{.Agda} の証明 `g`{.Agda} のもとで、像は崩壊の像であり、`Col.ot-ord`{.Agda} により順序数である。
+<!--/-->
+
+```agda
+  image-ord : (w : WFR) → IsOrd (image w)
+  image-ord w = stableIsOrd (image w) λ k →
+    irr w λ g → k (subst IsOrd (sym (image-β w g)) (Col.ot-ord (w .fst) g))
+```
+
+<!--en-->
+The third stage bounds the images. The type `WFR`{.Agda} is small, so the family `image`{.Agda}, indexed by `WFR`{.Agda}, is a small family of ordinals. This is where the smallness of `WFR`{.Agda}, and with it stable resizing, enters the construction.
+
+**Construction** (`bound`{.Agda}) The bounding principle `boundingOrd`{.Agda} returns a bounding ordinal `β`{.Agda} with `image w ∈ β`{.Agda} for every `w`{.Agda}, together with the proof that `β`{.Agda} is an ordinal. The bound is private, and the names below project its components.
+<!--zh-->
+第三阶段为这些像取上界。类型 `WFR`{.Agda} 是小的，所以由 `WFR`{.Agda} 索引的族 `image`{.Agda} 是序数的小族。`WFR`{.Agda} 的小性，连同稳定命题降级，正是在这里进入构造的。
+
+**构造** (`bound`{.Agda}) 上界原理 `boundingOrd`{.Agda} 返回一个上界序数 `β`{.Agda}，使对每个 `w`{.Agda} 都有 `image w ∈ β`{.Agda}，并附带 `β`{.Agda} 是序数的证明。这个界是私有的，下面的名字是它的各个分量的投影。
+<!--ja-->
+第三段階では像の上界をとる。型 `WFR`{.Agda} は小さいので、`WFR`{.Agda} で添字づけられた族 `image`{.Agda} は、順序数の小さな族である。`WFR`{.Agda} の小ささ、したがって安定命題リサイズは、ここで構成に入る。
+
+**構成** (`bound`{.Agda}) 上界の原理 `boundingOrd`{.Agda} は、すべての `w`{.Agda} について `image w ∈ β`{.Agda} となる上界順序数 `β`{.Agda} を、`β`{.Agda} が順序数であることの証明とともに返す。この上界は非公開であり、以下の名前はその成分の射影である。
+<!--/-->
+
+```agda
+  private
+    bound : Σ[ β ∶ V♯ ] (IsOrd β × ((w : WFR) → image w ∈ᵗ β))
+    bound = boundingOrd WFR image image-ord
 ```
 
 <!--en-->
@@ -1008,15 +1043,15 @@ The third stage bounds the collapses. The type `WFR`{.Agda} is small, so the fam
 ```
 
 <!--en-->
-**Lemma** (`ot∈μ`{.Agda}) The collapse image of every well-founded relation belongs to `μ`{.Agda}. This is half of the final contradiction, supplied in advance.
+**Lemma** (`ot∈μ`{.Agda}) The image of every well-founded relation belongs to `μ`{.Agda}. This is half of the final contradiction, supplied in advance.
 <!--zh-->
-**引理** (`ot∈μ`{.Agda}) 每个良基关系的塌缩像都属于 `μ`{.Agda}。这是最终矛盾的一半，预先备好。
+**引理** (`ot∈μ`{.Agda}) 每个良基关系的像都属于 `μ`{.Agda}。这是最终矛盾的一半，预先备好。
 <!--ja-->
-**補題** (`ot∈μ`{.Agda}) すべての整礎な関係の崩壊の像は `μ`{.Agda} に属する。これは最終的な矛盾の半分であり、あらかじめ用意される。
+**補題** (`ot∈μ`{.Agda}) すべての整礎な関係の像は `μ`{.Agda} に属する。これは最終的な矛盾の半分であり、あらかじめ用意される。
 <!--/-->
 
 ```agda
-  ot∈μ : (w : WFR) → Col.ot w ∈ᵗ μ
+  ot∈μ : (w : WFR) → image w ∈ᵗ μ
   ot∈μ = bound .snd .snd
 ```
 
@@ -1400,11 +1435,11 @@ Well-foundedness of `R`{.Agda} is proved with the sheafified accessibility of th
 ```
 
 <!--en-->
-The predicate is null by `nullAcc♯`{.Agda}, as the induction principle for null propositions requires.
+The predicate is null by `Sheafified.nullAcc♯`{.Agda}, as the induction principle for null propositions requires.
 <!--zh-->
-这个谓词由 `nullAcc♯`{.Agda} 是零化的，这正是针对零化命题的归纳原理所要求的。
+这个谓词由 `Sheafified.nullAcc♯`{.Agda} 是零化的，这正是针对零化命题的归纳原理所要求的。
 <!--ja-->
-この述語は `nullAcc♯`{.Agda} により零化的であり、零化命題に対する帰納法の原理が要求するのはこれである。
+この述語は `Sheafified.nullAcc♯`{.Agda} により零化的であり、零化命題に対する帰納法の原理が要求するのはこれである。
 <!--/-->
 
 ```agda
@@ -1455,28 +1490,40 @@ The fibre element `p r rr`{.Agda} over `r`{.Agda} comes from `R→Pre`{.Agda}.
 ```
 
 <!--en-->
-**Construction** (`w`{.Agda}) Transitivity and well-foundedness put the pulled-back relation into `WFR`{.Agda}: it is `R`{.Agda} together with the image of the pair `(R-trans , R-wf)`{.Agda} under `toSmall`{.Agda}, the resizing equivalence read toward the small copy.
+**Construction** (`good`{.Agda} `w`{.Agda})
+
+- `good`{.Agda} is the pair `(R-trans , R-wf)`{.Agda}: the pulled-back relation is transitive and well-founded.
+- `w`{.Agda} puts the relation into `WFR`{.Agda}: it is `R`{.Agda} together with the image under `toSmall`{.Agda}, the resizing equivalence read toward the small copy, of the double negation of `good`{.Agda}.
 <!--zh-->
-**构造** (`w`{.Agda}) 传递性与良基性把拉回的关系放进 `WFR`{.Agda}：它是 `R`{.Agda} 连同二元组 `(R-trans , R-wf)`{.Agda} 在 `toSmall`{.Agda} 下的像，即朝向小副本读取的降级等价。
+**构造** (`good`{.Agda} `w`{.Agda})
+
+- `good`{.Agda} 是二元组 `(R-trans , R-wf)`{.Agda}：拉回的关系是传递且良基的。
+- `w`{.Agda} 把这个关系放进 `WFR`{.Agda}：它是 `R`{.Agda} 连同 `good`{.Agda} 的双重否定在 `toSmall`{.Agda} 下的像，`toSmall`{.Agda} 即朝向小副本读取的降级等价。
 <!--ja-->
-**構成** (`w`{.Agda}) 推移性と整礎性により、引き戻された関係は `WFR`{.Agda} に入る。それは `R`{.Agda} と、対 `(R-trans , R-wf)`{.Agda} の `toSmall`{.Agda} による像との対であり、`toSmall`{.Agda} はリサイズの同値を小さな複製へ向けて読んだものである。
+**構成** (`good`{.Agda} `w`{.Agda})
+
+- `good`{.Agda} は対 `(R-trans , R-wf)`{.Agda} である。引き戻された関係は推移的で整礎である。
+- `w`{.Agda} はこの関係を `WFR`{.Agda} に入れる。それは `R`{.Agda} と、`good`{.Agda} の二重否定の `toSmall`{.Agda} による像との対であり、`toSmall`{.Agda} はリサイズの同値を小さな複製へ向けて読んだものである。
 <!--/-->
 
 ```agda
+    good : ⟨ Good R ⟩
+    good = R-trans , R-wf
+
     w : WFR
-    w = R , toSmall (Good R) (nullGood R) (R-trans , R-wf)
+    w = R , toSmall (¬ ¬ Good R) (λ f k → f λ g → g k) (λ k → k good)
 ```
 
 <!--en-->
-The collapse of `w`{.Agda} is opened again with its collapse, membership and image laws. It recovers the members of `μ`{.Agda}: it sends the image `F m`{.Agda} of an index `m`{.Agda} back to the set `⟪ μ ⟫↪ m`{.Agda}.
+The collapse of `R`{.Agda} at the proof `good`{.Agda} is opened again with its collapse, membership and image laws. It recovers the members of `μ`{.Agda}: it sends the image `F m`{.Agda} of an index `m`{.Agda} back to the set `⟪ μ ⟫↪ m`{.Agda}.
 <!--zh-->
-`w`{.Agda} 的塌缩连同其塌缩函数、成员关系定律与像再次打开。它还原 `μ`{.Agda} 的元素：把索引 `m`{.Agda} 的像 `F m`{.Agda} 送回集合 `⟪ μ ⟫↪ m`{.Agda}。
+`R`{.Agda} 在证明 `good`{.Agda} 处的塌缩连同其塌缩函数、成员关系定律与像再次打开。它还原 `μ`{.Agda} 的元素：把索引 `m`{.Agda} 的像 `F m`{.Agda} 送回集合 `⟪ μ ⟫↪ m`{.Agda}。
 <!--ja-->
-`w`{.Agda} の崩壊を、崩壊の関数、帰属の法則、像とともに再び開く。これは `μ`{.Agda} の要素を回復する。添字 `m`{.Agda} の像 `F m`{.Agda} を、集合 `⟪ μ ⟫↪ m`{.Agda} へ送り返す。
+証明 `good`{.Agda} での `R`{.Agda} の崩壊を、崩壊の関数、帰属の法則、像とともに再び開く。これは `μ`{.Agda} の要素を回復する。添字 `m`{.Agda} の像 `F m`{.Agda} を、集合 `⟪ μ ⟫↪ m`{.Agda} へ送り返す。
 <!--/-->
 
 ```agda
-    open Col w using ( col; col-in; col-out; ot; ot-in )
+    open Col R good using ( col; col-in; col-out; ot; ot-in )
 ```
 
 <!--en-->
@@ -1679,16 +1726,16 @@ The induction hypothesis at `k`{.Agda} identifies `col (F k)`{.Agda} with `⟪ �
 ```
 
 <!--en-->
-**Lemma** (`absurd`{.Agda}) An injection of `μ`{.Agda} into `a`{.Agda} yields a contradiction. The image `ot`{.Agda} of the collapse of `w`{.Agda} belongs to `μ`{.Agda} by `ot∈μ`{.Agda}, so `μ⊆ot`{.Agda} puts `ot`{.Agda} into `ot`{.Agda}, against `∈-irrefl`{.Agda}.
+**Lemma** (`absurd`{.Agda}) An injection of `μ`{.Agda} into `a`{.Agda} yields a contradiction. The image of `w`{.Agda} belongs to `μ`{.Agda} by `ot∈μ`{.Agda}, and it is the collapse image `ot`{.Agda} by `image-β`{.Agda} at `good`{.Agda}. So `μ⊆ot`{.Agda} puts `ot`{.Agda} into `ot`{.Agda}, against `∈-irrefl`{.Agda}.
 <!--zh-->
-**引理** (`absurd`{.Agda}) `μ`{.Agda} 到 `a`{.Agda} 的单射导致矛盾。`w`{.Agda} 的塌缩的像 `ot`{.Agda} 由 `ot∈μ`{.Agda} 属于 `μ`{.Agda}，所以 `μ⊆ot`{.Agda} 把 `ot`{.Agda} 放进 `ot`{.Agda}，这与 `∈-irrefl`{.Agda} 矛盾。
+**引理** (`absurd`{.Agda}) `μ`{.Agda} 到 `a`{.Agda} 的单射导致矛盾。`w`{.Agda} 的像由 `ot∈μ`{.Agda} 属于 `μ`{.Agda}，而由 `image-β`{.Agda} 在 `good`{.Agda} 处，它就是塌缩像 `ot`{.Agda}。所以 `μ⊆ot`{.Agda} 把 `ot`{.Agda} 放进 `ot`{.Agda}，这与 `∈-irrefl`{.Agda} 矛盾。
 <!--ja-->
-**補題** (`absurd`{.Agda}) `μ`{.Agda} から `a`{.Agda} への単射は矛盾を導く。`w`{.Agda} の崩壊の像 `ot`{.Agda} は `ot∈μ`{.Agda} により `μ`{.Agda} に属するので、`μ⊆ot`{.Agda} が `ot`{.Agda} を `ot`{.Agda} に入れ、`∈-irrefl`{.Agda} に反する。
+**補題** (`absurd`{.Agda}) `μ`{.Agda} から `a`{.Agda} への単射は矛盾を導く。`w`{.Agda} の像は `ot∈μ`{.Agda} により `μ`{.Agda} に属し、`good`{.Agda} での `image-β`{.Agda} によりそれは崩壊の像 `ot`{.Agda} である。そこで `μ⊆ot`{.Agda} が `ot`{.Agda} を `ot`{.Agda} に入れ、`∈-irrefl`{.Agda} に反する。
 <!--/-->
 
 ```agda
     absurd : ⊥₀
-    absurd = ∈-irrefl ot (μ⊆ot ot (ot∈μ w))
+    absurd = ∈-irrefl ot (μ⊆ot ot (subst (_∈ᵗ μ) (image-β w good) (ot∈μ w)))
 ```
 
 </div>
@@ -1736,11 +1783,11 @@ noInjOrd x ox = ∣ Hartogs.μ x , Hartogs.μ-ord x , Hartogs.noInj x ∣♯
 ```
 
 <!--en-->
-**Theorem** (`CardAboveL`{.Agda}) Above every infinite internal ordinal cardinal there is, in the sense of the sheaf existential, a larger one that is also an ordinal. It is the target statement, obtained from the Hartogs input by `noInjOrd→CardAboveLᵀ`{.Agda}.
+**Theorem** (`CardAboveL`{.Agda}) Above every constructible ordinal there is, in the sense of the sheaf existential, an internal cardinal that is also an ordinal. It is the target statement, obtained from the Hartogs input by `noInjOrd→CardAboveLᵀ`{.Agda}.
 <!--zh-->
-**定理** (`CardAboveL`{.Agda}) 在每个无穷的内部序数基数之上，在层化存在量化的意义下，都有一个更大的、同样是序数的基数。它就是目标陈述，由 `noInjOrd→CardAboveLᵀ`{.Agda} 从 Hartogs 输入得到。
+**定理** (`CardAboveL`{.Agda}) 在每个可构造序数之上，在层化存在量化的意义下，都有一个同样是序数的内部基数。它就是目标陈述，由 `noInjOrd→CardAboveLᵀ`{.Agda} 从 Hartogs 输入得到。
 <!--ja-->
-**定理** (`CardAboveL`{.Agda}) すべての無限な内部の順序数の基数の上には、層化存在量化の意味で、同じく順序数であるより大きい基数がある。これは目標の主張であり、`noInjOrd→CardAboveLᵀ`{.Agda} によって Hartogs の入力から得られる。
+**定理** (`CardAboveL`{.Agda}) すべての構成可能な順序数の上には、層化存在量化の意味で、同じく順序数である内部の基数がある。これは目標の主張であり、`noInjOrd→CardAboveLᵀ`{.Agda} によって Hartogs の入力から得られる。
 <!--/-->
 
 ```agda
@@ -1751,13 +1798,13 @@ CardAboveL = noInjOrd→CardAboveLᵀ noInjOrd
 <!--en-->
 ## Recap
 
-The chapter proved `CardAboveL`{.Agda}: above every infinite internal ordinal cardinal there is, in the sheaf-existential sense, a larger one that is also an ordinal. The proof uses only the ordinality of the given cardinal. The ambient cardinal comes from separation in the successor of a non-injectable ordinal (`cardAboveAt`{.Agda}), and `ambient→internal`{.Agda} moves it into the model. The non-injectable ordinal is the Hartogs ordinal `Hartogs.μ`{.Agda}: the bound of the collapses of all well-founded relations, which cannot inject because an injection would make its bound a member of itself. Thus the construction needs neither well-ordering of the set nor choice. It uses Ω♯-resizing for the presentations of sets and the small codes of relations, and it uses null resizing only in `small`{.Agda}, to make the type of well-founded relations small. The next chapter assembles the generalized continuum hypothesis for the constructible universe from four internal estimates and uses this chapter's `CardAboveL`{.Agda} for the existence of successor cardinals.
+The chapter proved `CardAboveL`{.Agda}: above every constructible ordinal there is, in the sheaf-existential sense, an internal cardinal that is also an ordinal. The given ordinal need not be a cardinal or infinite; the proof uses only its ordinality. The ambient cardinal comes from separation in the successor of a non-injectable ordinal (`cardAboveAt`{.Agda}), and `ambient→internal`{.Agda} moves it into the model. The non-injectable ordinal is the Hartogs ordinal `Hartogs.μ`{.Agda}: the bound of the collapses of all well-founded relations, which cannot inject because an injection would make its bound a member of itself. Thus the construction needs neither well-ordering of the set nor choice. It uses Ω♯-resizing for the presentations of sets and the small codes of relations, and it uses the description principle twice: stable resizing in `small`{.Agda}, to make the type of well-founded relations small, and the sheaf property of the hierarchy one level up in `image`{.Agda}, to collapse a relation that is well-founded only up to double negation. The next chapter assembles the generalized continuum hypothesis for the constructible universe from four internal estimates and uses this chapter's `CardAboveL`{.Agda} for the existence of successor cardinals.
 <!--zh-->
 ## 回顾
 
-本章证明了 `CardAboveL`{.Agda}：在每个无穷的内部序数基数之上，在层化存在量化的意义下，都有一个更大的、同样是序数的基数。证明只用到给定基数的序数性。环境基数来自在不可单射序数的后继中作分离 (`cardAboveAt`{.Agda})，`ambient→internal`{.Agda} 再把它移入模型。不可单射的序数是 Hartogs 序数 `Hartogs.μ`{.Agda}：所有良基关系的塌缩的界，它不能单射，因为单射会使它的界属于它自己。因此这一构造既不需要给集合配上良序，也不需要选择。它用 Ω♯ 降级来得到集合的呈现和关系的小编码，只在 `small`{.Agda} 中使用零化命题降级，使良基关系的类型变小。下一章由四条内部估计装配可构造宇宙的广义连续统假设，其中后继基数的存在用到本章的 `CardAboveL`{.Agda}。
+本章证明了 `CardAboveL`{.Agda}：在每个可构造序数之上，在层化存在量化的意义下，都有一个同样是序数的内部基数。给定的序数不必是基数，也不必无穷；证明只用到它的序数性。环境基数来自在不可单射序数的后继中作分离 (`cardAboveAt`{.Agda})，`ambient→internal`{.Agda} 再把它移入模型。不可单射的序数是 Hartogs 序数 `Hartogs.μ`{.Agda}：所有良基关系的塌缩的界，它不能单射，因为单射会使它的界属于它自己。因此这一构造既不需要给集合配上良序，也不需要选择。它用 Ω♯ 降级来得到集合的呈现和关系的小编码，并两次使用描述原理：在 `small`{.Agda} 中使用稳定命题降级，使良基关系的类型变小；在 `image`{.Agda} 中使用累积层级作为高一级[层]{.term-ref #sheaf}的性质，塌缩只在双重否定意义下良基的关系。下一章由四条内部估计装配可构造宇宙的广义连续统假设，其中后继基数的存在用到本章的 `CardAboveL`{.Agda}。
 <!--ja-->
 ## まとめ
 
-本章は `CardAboveL`{.Agda} を証明した。すなわち、すべての無限な内部の順序数の基数の上には、層化存在量化の意味で、同じく順序数であるより大きい基数がある。証明が使うのは、与えられた基数の順序数性だけである。周囲の基数は、単射に入らない順序数の後者での分出から得られ (`cardAboveAt`{.Agda})、`ambient→internal`{.Agda} がそれをモデルへ移す。単射に入らない順序数が Hartogs 順序数 `Hartogs.μ`{.Agda} であり、これはすべての整礎な関係の崩壊の上界である。単射があればその上界が自分自身に属してしまうので、単射には入れない。したがってこの構成は、集合の整列も選択も必要としない。Ω♯ リサイズは集合の提示と関係の小さな符号に使われ、零化命題リサイズは `small`{.Agda} の中だけで、整礎な関係の型を小さくするために使われる。次章は、構成可能宇宙の一般連続体仮説を四つの内部評価から組み立て、後続基数の存在に本章の `CardAboveL`{.Agda} を使う。
+本章は `CardAboveL`{.Agda} を証明した。すなわち、すべての構成可能な順序数の上には、層化存在量化の意味で、同じく順序数である内部の基数がある。与えられた順序数は基数である必要も無限である必要もなく、証明が使うのはその順序数性だけである。周囲の基数は、単射に入らない順序数の後者での分出から得られ (`cardAboveAt`{.Agda})、`ambient→internal`{.Agda} がそれをモデルへ移す。単射に入らない順序数が Hartogs 順序数 `Hartogs.μ`{.Agda} であり、これはすべての整礎な関係の崩壊の上界である。単射があればその上界が自分自身に属してしまうので、単射には入れない。したがってこの構成は、集合の整列も選択も必要としない。Ω♯ リサイズは集合の提示と関係の小さな符号に使われ、記述原理は二度使われる。`small`{.Agda} では安定命題リサイズとして、整礎な関係の型を小さくするために使われ、`image`{.Agda} では累積階層が一つ上のレベルで層であるという性質として、二重否定の意味でしか整礎でない関係を崩壊させるために使われる。次章は、構成可能宇宙の一般連続体仮説を四つの内部評価から組み立て、後続基数の存在に本章の `CardAboveL`{.Agda} を使う。
 <!--/-->

@@ -1,3 +1,0 @@
-SetOmegaData exit=0
-SetOmegaPath exit=42
-LocallySmall exit=42

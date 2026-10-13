@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter forms the Mostowski collapse of a small type with a well-founded transitive relation. The function `col`{.Agda}, defined by recursion on the relation, sends each point to the set of the collapse values of its predecessors; the chapter shows that membership between collapse values is exactly the relation (`col-in`{.Agda}, `col-out`{.Agda}) and that every collapse value is an ordinal (`col-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter forms the Mostowski collapse of a small type with a well-founded transitive relation. The function `col`{.Agda}, defined by recursion on the relation, sends each point to the set of the collapse values of its predecessors; the chapter shows that membership between collapse values is exactly the relation (`col-in`{.Agda}, `col-out`{.Agda}) and that every collapse value is an ordinal (`col-ord`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章对带有良基传递关系的小类型构造 Mostowski 塌缩。函数 `col`{.Agda} 沿该关系递归地定义，把每个点送到其各前驱的塌缩值所构成的集合；本章证明塌缩值之间的成员关系恰好就是该关系 (`col-in`{.Agda}、`col-out`{.Agda})，并证明每个塌缩值都是序数 (`col-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章对带有良基传递关系的小类型构造 Mostowski 塌缩。函数 `col`{.Agda} 沿该关系递归地定义，把每个点送到其各前驱的塌缩值所构成的集合；本章证明塌缩值之间的成员关系恰好就是该关系 (`col-in`{.Agda}、`col-out`{.Agda})，并证明每个塌缩值都是序数 (`col-ord`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は、整礎で推移的な関係をもつ小さい型に対して Mostowski 崩壊を構成する。関数 `col`{.Agda} はその関係に沿った再帰で定義され、各点をその前者たちの崩壊値の集合に送る。崩壊値の間の帰属関係がちょうどその関係であること (`col-in`{.Agda}、`col-out`{.Agda}) と、すべての崩壊値が順序数であること (`col-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は、整礎で推移的な関係をもつ小さい型に対して Mostowski 崩壊を構成する。関数 `col`{.Agda} はその関係に沿った再帰で定義され、各点をその前者たちの崩壊値の集合に送る。崩壊値の間の帰属関係がちょうどその関係であること (`col-in`{.Agda}、`col-out`{.Agda}) と、すべての崩壊値が順序数であること (`col-ord`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。Ω♯ リサイズは、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -31,9 +31,8 @@ module L.Mostowski {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∣_∣♯; rec♯; map♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import Base.SheafAccessibility using ( module Sheafified )
-open import V.Hierarchy {ℓ} using ( V♯; sett; trunc; 𝒮ᵥ; isSheafV♯ )
-open import L.Constructible {ℓ} Ω♯r
-  using ( IsOrd; IsOrdₚ; nullIsOrd; isTransV; isTransVₚ; nullIsTransV )
+open import V.Hierarchy {ℓ} using ( V♯; sett; trunc; 𝒮̃ᵥ; isSheafV♯ )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; nullIsOrd; isTransV; isTransVₚ; nullIsTransV )
 ```
 
 <!--en-->
@@ -57,16 +56,16 @@ A finite example shows the mechanism. Take three points `s`{.Agda}, `r`{.Agda} a
 <!--/-->
 
 <!--en-->
-The collapse lands in the carrier of the cumulative hierarchy, so its output consists of genuine sets and not of points of `A`{.Agda}. Opening the structure `𝒮ᵥ`{.Agda} gives the carrier `S`{.Agda}, which here is the type of sets of `V♯`{.Agda}, and its membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. The underlying type of that membership is written `b ∈ᵗ a`{.Agda}. These are the relation and type in which membership of collapse values is stated.
+The collapse lands in the carrier of the cumulative hierarchy, so its output consists of genuine sets and not of points of `A`{.Agda}. Opening the structure `𝒮̃ᵥ`{.Agda} gives the carrier `S`{.Agda}, which here is the type of sets of `V♯`{.Agda}, and its membership `_∈ˢ_`{.Agda}, whose truth values are null propositions. The underlying type of that membership is written `b ∈ᵗ a`{.Agda}. These are the relation and type in which membership of collapse values is stated.
 <!--zh-->
-塌缩落在累积层级的载体中，所以它的输出是真正的集合，而不是 `A`{.Agda} 的点。打开结构 `𝒮ᵥ`{.Agda} 就得到载体 `S`{.Agda}，它在这里是 `V♯`{.Agda} 的集合所成的类型，以及它的成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题。该成员关系的底层类型记作 `b ∈ᵗ a`{.Agda}。塌缩值的成员关系就用这个关系和这个类型陈述。
+塌缩落在累积层级的载体中，所以它的输出是真正的集合，而不是 `A`{.Agda} 的点。打开结构 `𝒮̃ᵥ`{.Agda} 就得到载体 `S`{.Agda}，它在这里是 `V♯`{.Agda} 的集合所成的类型，以及它的成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题。该成员关系的底层类型记作 `b ∈ᵗ a`{.Agda}。塌缩值的成员关系就用这个关系和这个类型陈述。
 <!--ja-->
-崩壊は累積階層の台に値をとるので、その出力は `A`{.Agda} の点ではなく本物の集合からなる。構造 `𝒮ᵥ`{.Agda} を開くと台 `S`{.Agda} が得られる。ここではそれは `V♯`{.Agda} の集合の型であり、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} も得られる。その帰属関係の基礎型を `b ∈ᵗ a`{.Agda} と書く。崩壊値の帰属は、この関係とこの型で述べられる。
+崩壊は累積階層の台に値をとるので、その出力は `A`{.Agda} の点ではなく本物の集合からなる。構造 `𝒮̃ᵥ`{.Agda} を開くと台 `S`{.Agda} が得られる。ここではそれは `V♯`{.Agda} の集合の型であり、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} も得られる。その帰属関係の基礎型を `b ∈ᵗ a`{.Agda} と書く。崩壊値の帰属は、この関係とこの型で述べられる。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ᵥ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ᵥ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -88,11 +87,11 @@ module Mostowski (A : Type ℓ) (_≺_ : A → A → Type ℓ)
 <div class="submodule-fold-content">
 
 <!--en-->
-The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at level `ℓ`{.Agda}: the recursion principle `Rec`{.Agda}, its computation law `RecLaw`{.Agda}, and the induction principle.
+The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at level `ℓ`{.Agda}: the recursion principle `W.Rec`{.Agda}, its computation law `W.RecLaw`{.Agda}, and the induction principle.
 <!--zh-->
-模块 `W`{.Agda} 汇集等级 `ℓ`{.Agda} 上 `_≺_`{.Agda} 的可及性概念：递归原理 `Rec`{.Agda}、它的计算律 `RecLaw`{.Agda}，以及归纳原理。
+模块 `W`{.Agda} 汇集等级 `ℓ`{.Agda} 上 `_≺_`{.Agda} 的可及性概念：递归原理 `W.Rec`{.Agda}、它的计算律 `W.RecLaw`{.Agda}，以及归纳原理。
 <!--ja-->
-モジュール `W`{.Agda} は、レベル `ℓ`{.Agda} での `_≺_`{.Agda} の到達可能性の概念、すなわち再帰の原理 `Rec`{.Agda}、その計算の法則 `RecLaw`{.Agda}、帰納の原理をまとめる。
+モジュール `W`{.Agda} は、レベル `ℓ`{.Agda} での `_≺_`{.Agda} の到達可能性の概念、すなわち再帰の原理 `W.Rec`{.Agda}、その計算の法則 `W.RecLaw`{.Agda}、帰納の原理をまとめる。
 <!--/-->
 
 ```agda
@@ -143,7 +142,7 @@ The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at l
 <!--zh-->
 **引理** (`col-eq`{.Agda}) 计算规则把 `col p`{.Agda} 与 `p`{.Agda} 的各前驱在 `col`{.Agda} 自身下的像等同起来。之后的成员关系证明用这个等式在递归定义的值和显式的像之间转换，后者的成员关系有 `sett`{.Agda} 所给的刻画。
 <!--ja-->
-**補題** (`col-eq`{.Agda}) 計算規則は、`col p`{.Agda} を、`p`{.Agda} の前者たちの `col`{.Agda} 自身による像と同一視する。以後の帰属の証明は、この等式を使って、再帰で定義された値と明示的な像の間を行き来する。後者の帰属には `sett`{.Agda} が与える特徴づけがある。
+**補題** (`col-eq`{.Agda}) 計算規則は、`col p`{.Agda} を、`p`{.Agda} の前者たちの `col`{.Agda} 自身による像と同一視する。以後の帰属の証明は、この等式を使って、再帰で定義された値と明示的な像の間を行き来する。明示的な像への帰属には `sett`{.Agda} が与える特徴づけがある。
 <!--/-->
 
 ```agda
@@ -151,11 +150,11 @@ The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at l
 ```
 
 <!--en-->
-**Proof** The computation law `rec-eq`{.Agda} says that `col p`{.Agda} is `colStep`{.Agda} applied to the recursive values at `access (wf p) z`{.Agda}, the accessibility evidence obtained from `wf p`{.Agda}.
+**Proof** The computation law `W.RecLaw.rec-eq`{.Agda} says that `col p`{.Agda} is `colStep`{.Agda} applied to the recursive values at `W.access (wf p) z`{.Agda}, the accessibility evidence obtained from `wf p`{.Agda}.
 <!--zh-->
-**证明** 计算律 `rec-eq`{.Agda} 说 `col p`{.Agda} 是 `colStep`{.Agda} 作用于递归在 `access (wf p) z`{.Agda} 处的值，这里的可及性证据是由 `wf p`{.Agda} 得到的。
+**证明** 计算律 `W.RecLaw.rec-eq`{.Agda} 说 `col p`{.Agda} 是 `colStep`{.Agda} 作用于递归在 `W.access (wf p) z`{.Agda} 处的值，这里的可及性证据是由 `wf p`{.Agda} 得到的。
 <!--ja-->
-**証明** 計算の法則 `rec-eq`{.Agda} は、`col p`{.Agda} が `colStep`{.Agda} を、`wf p`{.Agda} から得られる到達可能性の証拠 `access (wf p) z`{.Agda} での再帰の値に適用したものであると述べる。
+**証明** 計算の法則 `W.RecLaw.rec-eq`{.Agda} は、`col p`{.Agda} が `colStep`{.Agda} を、`wf p`{.Agda} から得られる到達可能性の証拠 `W.access (wf p) z`{.Agda} での再帰の値に適用したものであると述べる。
 <!--/-->
 
 ```agda
@@ -163,11 +162,11 @@ The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at l
 ```
 
 <!--en-->
-That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} uses. Accessibility evidence is a proposition, by `isPropAcc♯`{.Agda}, so the two recursive values agree, and congruence under `sett`{.Agda} finishes the equation.
+That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} uses. Accessibility evidence is a proposition, by `W.isPropAcc♯`{.Agda}, so the two recursive values agree, and congruence under `sett`{.Agda} finishes the equation.
 <!--zh-->
-这份证据与 `col`{.Agda} 所用的证据 `wf (z .fst)`{.Agda} 不同。可及性证据是命题，由 `isPropAcc♯`{.Agda}，所以两个递归值一致，再在 `sett`{.Agda} 之下取同余，等式即告完成。
+这份证据与 `col`{.Agda} 所用的证据 `wf (z .fst)`{.Agda} 不同。可及性证据是命题，由 `W.isPropAcc♯`{.Agda}，所以两个递归值一致，再在 `sett`{.Agda} 之下取同余，等式即告完成。
 <!--ja-->
-その証拠は、`col`{.Agda} が使う証拠 `wf (z .fst)`{.Agda} とは異なる。到達可能性の証拠は `isPropAcc♯`{.Agda} により命題なので、二つの再帰の値は一致し、`sett`{.Agda} の下での合同で等式が終わる。
+その証拠は、`col`{.Agda} が使う証拠 `wf (z .fst)`{.Agda} とは異なる。到達可能性の証拠は `W.isPropAcc♯`{.Agda} により命題なので、二つの再帰の値は一致し、`sett`{.Agda} の下での合同で等式が終わる。
 <!--/-->
 
 ```agda
@@ -192,7 +191,7 @@ That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} u
 <!--zh-->
 **证明** 见证是指标 `(r , rp)`{.Agda} 连同路径 `refl`{.Agda}，后者记录 `col r`{.Agda} 在这个指标处被命中。这是显式的像的一个成员，沿 `col-eq p`{.Agda} 传输 (用反过来的形式，因为这个等式是在另一个方向上证明的)，就把它移入类型 `col r ∈ᵗ col p`{.Agda}。
 <!--ja-->
-**証明** 証人は添字 `(r , rp)`{.Agda} とパス `refl`{.Agda} であり、後者は `col r`{.Agda} がこの添字で当たることを記録する。これは明示的な像の要素であり、`col-eq p`{.Agda} に沿って輸送すると、等式は逆向きに証明されているので逆の形で用いて、型 `col r ∈ᵗ col p`{.Agda} に移される。
+**証明** 証人は添字 `(r , rp)`{.Agda} とパス `refl`{.Agda} であり、このパスは `col r`{.Agda} がこの添字で当たることを記録する。これは明示的な像の要素であり、`col-eq p`{.Agda} に沿って輸送すると、等式は逆向きに証明されているので逆の形で用いて、型 `col r ∈ᵗ col p`{.Agda} に移される。
 <!--/-->
 
 ```agda
@@ -217,7 +216,7 @@ That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} u
 <!--zh-->
 **证明** 沿 `col-eq p`{.Agda} 把成员关系传输为属于显式的像，这是指标的层化存在量化。然后 `map♯`{.Agda} 把指标数据重新标记为一个前驱以及所需的等式。这里没有挑选任何具体的 `r`{.Agda}。
 <!--ja-->
-**証明** 帰属を `col-eq p`{.Agda} に沿って明示的な像への帰属に輸送すると、それは添字の層化存在量化である。そこで `map♯`{.Agda} が添字のデータを、前者と必要な等式として付け替える。特定の `r`{.Agda} を選ぶことはどこにもない。
+**証明** 帰属を `col-eq p`{.Agda} に沿って明示的な像への帰属に輸送すると、それは添字の層化存在量化である。そこで `map♯`{.Agda} が添字のデータを、前者 `r ≺ p`{.Agda} と必要な等式の組として付け替える。特定の `r`{.Agda} を選ぶことはどこにもない。
 <!--/-->
 
 ```agda
@@ -292,11 +291,11 @@ The elimination of the sheaf existential is legitimate because the target `isTra
 ```
 
 <!--en-->
-The second component proves that `col p`{.Agda} itself is transitive: given `y ∈ x`{.Agda} and `x ∈ col p`{.Agda}, show `y ∈ col p`{.Agda}. Here the hypothesis `≺-trans`{.Agda} is used. The goal `y ∈ col p`{.Agda} is a membership, hence a null proposition, so the sheaf existentials can be eliminated into it.
+The second component proves that `col p`{.Agda} itself is transitive: given `y ∈ᵗ x`{.Agda} and `x ∈ᵗ col p`{.Agda}, show `y ∈ᵗ col p`{.Agda}. Here the hypothesis `≺-trans`{.Agda} is used. The goal `y ∈ᵗ col p`{.Agda} is a membership, hence a null proposition, so the sheaf existentials can be eliminated into it.
 <!--zh-->
-第二个分量证明 `col p`{.Agda} 自身是传递的：给定 `y ∈ x`{.Agda} 和 `x ∈ col p`{.Agda}，要证 `y ∈ col p`{.Agda}。这里用到假设 `≺-trans`{.Agda}。目标 `y ∈ col p`{.Agda} 是成员关系，因而是零化命题，所以层化存在量化可以消去到其中。
+第二个分量证明 `col p`{.Agda} 自身是传递的：给定 `y ∈ᵗ x`{.Agda} 和 `x ∈ᵗ col p`{.Agda}，要证 `y ∈ᵗ col p`{.Agda}。这里用到假设 `≺-trans`{.Agda}。目标 `y ∈ᵗ col p`{.Agda} 是成员关系，因而是零化命题，所以层化存在量化可以消去到其中。
 <!--ja-->
-第二の成分は、`col p`{.Agda} 自身が推移的であることを示す。`y ∈ x`{.Agda} と `x ∈ col p`{.Agda} が与えられたとき、`y ∈ col p`{.Agda} を示す。ここで仮定 `≺-trans`{.Agda} が使われる。目標 `y ∈ col p`{.Agda} は帰属であり零化命題なので、層化存在量化をその中へ除去できる。
+第二の成分は、`col p`{.Agda} 自身が推移的であることを示す。`y ∈ᵗ x`{.Agda} と `x ∈ᵗ col p`{.Agda} が与えられたとき、`y ∈ᵗ col p`{.Agda} を示す。ここで仮定 `≺-trans`{.Agda} が使われる。目標 `y ∈ᵗ col p`{.Agda} は帰属であり零化命題なので、層化存在量化をその中へ除去できる。
 <!--/-->
 
 ```agda
@@ -304,11 +303,11 @@ The second component proves that `col p`{.Agda} itself is transitive: given `y �
 ```
 
 <!--en-->
-First, `col-out p x`{.Agda} peels `x ∈ col p`{.Agda} into a predecessor `r ≺ p`{.Agda} with `col r ≡ x`{.Agda}, in the sense of the sheaf existential.
+First, `col-out p x`{.Agda} peels `x ∈ᵗ col p`{.Agda} into a predecessor `r ≺ p`{.Agda} with `col r ≡ x`{.Agda}, in the sense of the sheaf existential.
 <!--zh-->
-首先，`col-out p x`{.Agda} 把 `x ∈ col p`{.Agda} 剥成一个前驱 `r ≺ p`{.Agda} 以及 `col r ≡ x`{.Agda}，这是层化存在量化意义下的。
+首先，`col-out p x`{.Agda} 把 `x ∈ᵗ col p`{.Agda} 剥成一个前驱 `r ≺ p`{.Agda} 以及 `col r ≡ x`{.Agda}，这是层化存在量化意义下的。
 <!--ja-->
-まず `col-out p x`{.Agda} が `x ∈ col p`{.Agda} を、前者 `r ≺ p`{.Agda} と `col r ≡ x`{.Agda} に、層化存在量化の意味で剥がす。
+まず `col-out p x`{.Agda} が `x ∈ᵗ col p`{.Agda} を、前者 `r ≺ p`{.Agda} と `col r ≡ x`{.Agda} に、層化存在量化の意味で剥がす。
 <!--/-->
 
 ```agda
@@ -321,7 +320,7 @@ The helper `outer`{.Agda} handles such a predecessor.
 <!--zh-->
 辅助函数 `outer`{.Agda} 处理这样的前驱。
 <!--ja-->
-補助関数 `outer`{.Agda} は、そのような前者を扱う。
+補助関数 `outer`{.Agda} は、そのような前者 `r`{.Agda} を扱う。
 <!--/-->
 
 ```agda
@@ -329,11 +328,11 @@ The helper `outer`{.Agda} handles such a predecessor.
 ```
 
 <!--en-->
-The equation transports the hypothesis `y ∈ x`{.Agda} into `y ∈ col r`{.Agda}. Then `col-out r y`{.Agda} gives, again in the sense of the sheaf existential, a predecessor of `r`{.Agda}, which the helper `inner`{.Agda} below handles.
+The equation transports the hypothesis `y ∈ᵗ x`{.Agda} into `y ∈ᵗ col r`{.Agda}. Then `col-out r y`{.Agda} gives, again in the sense of the sheaf existential, a predecessor of `r`{.Agda}, which the helper `inner`{.Agda} below handles.
 <!--zh-->
-等式把假设 `y ∈ x`{.Agda} 传输为 `y ∈ col r`{.Agda}。然后 `col-out r y`{.Agda} 同样在层化存在量化的意义下给出 `r`{.Agda} 的一个前驱，下面的辅助函数 `inner`{.Agda} 处理它。
+等式把假设 `y ∈ᵗ x`{.Agda} 传输为 `y ∈ᵗ col r`{.Agda}。然后 `col-out r y`{.Agda} 同样在层化存在量化的意义下给出 `r`{.Agda} 的一个前驱，下面的辅助函数 `inner`{.Agda} 处理它。
 <!--ja-->
-等式が仮定 `y ∈ x`{.Agda} を `y ∈ col r`{.Agda} に輸送する。そのうえで `col-out r y`{.Agda} が、ここでも層化存在量化の意味で、`r`{.Agda} の前者を与え、これを以下の補助関数 `inner`{.Agda} が扱う。
+等式が仮定 `y ∈ᵗ x`{.Agda} を `y ∈ᵗ col r`{.Agda} に輸送する。そのうえで `col-out r y`{.Agda} が、ここでも層化存在量化の意味で、`r`{.Agda} の前者を与え、これを以下の補助関数 `inner`{.Agda} が扱う。
 <!--/-->
 
 ```agda
@@ -356,11 +355,11 @@ The helper `inner`{.Agda} receives a predecessor `s ≺ r`{.Agda} with `col s �
 ```
 
 <!--en-->
-Now the chain closes. Transitivity of the relation composes `s ≺ r`{.Agda} with `r ≺ p`{.Agda} to give `s ≺ p`{.Agda}, and `col-in p s`{.Agda} promotes `col s`{.Agda} to a member of `col p`{.Agda}. Transport along the equation `e2`{.Agda} replaces `col s`{.Agda} by `y`{.Agda}, which delivers `y ∈ col p`{.Agda}.
+Now the chain closes. Transitivity of the relation composes `s ≺ r`{.Agda} with `r ≺ p`{.Agda} to give `s ≺ p`{.Agda}, and `col-in p s`{.Agda} promotes `col s`{.Agda} to a member of `col p`{.Agda}. Transport along the equation `e2`{.Agda} replaces `col s`{.Agda} by `y`{.Agda}, which delivers `y ∈ᵗ col p`{.Agda}.
 <!--zh-->
-现在链闭合了。关系的传递性把 `s ≺ r`{.Agda} 与 `r ≺ p`{.Agda} 复合为 `s ≺ p`{.Agda}，`col-in p s`{.Agda} 把 `col s`{.Agda} 提升为 `col p`{.Agda} 的成员。沿等式 `e2`{.Agda} 传输，把 `col s`{.Agda} 换成 `y`{.Agda}，就得到 `y ∈ col p`{.Agda}。
+现在链闭合了。关系的传递性把 `s ≺ r`{.Agda} 与 `r ≺ p`{.Agda} 复合为 `s ≺ p`{.Agda}，`col-in p s`{.Agda} 把 `col s`{.Agda} 提升为 `col p`{.Agda} 的成员。沿等式 `e2`{.Agda} 传输，把 `col s`{.Agda} 换成 `y`{.Agda}，就得到 `y ∈ᵗ col p`{.Agda}。
 <!--ja-->
-これで鎖が閉じる。関係の推移性が `s ≺ r`{.Agda} と `r ≺ p`{.Agda} を合成して `s ≺ p`{.Agda} を与え、`col-in p s`{.Agda} が `col s`{.Agda} を `col p`{.Agda} の要素に引き上げる。等式 `e2`{.Agda} に沿った輸送が `col s`{.Agda} を `y`{.Agda} に取り替え、`y ∈ col p`{.Agda} が得られる。
+これで鎖が閉じる。関係の推移性が `s ≺ r`{.Agda} と `r ≺ p`{.Agda} を合成して `s ≺ p`{.Agda} を与え、`col-in p s`{.Agda} が `col s`{.Agda} を `col p`{.Agda} の要素に引き上げる。等式 `e2`{.Agda} に沿った輸送が `col s`{.Agda} を `y`{.Agda} に取り替え、`y ∈ᵗ col p`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -381,5 +380,5 @@ Mostowski 塌缩把带有传递良基关系的小类型的每个点，送到其�
 <!--ja-->
 ## まとめ
 
-Mostowski 崩壊は、推移的で整礎な関係をもつ小さい型の各点を、その前者たちの崩壊値の集合に送る。関数 `col`{.Agda} は、層化された到達可能性に沿った再帰で、段階 `colStep`{.Agda} と計算規則 `col-eq`{.Agda} によって定義される。崩壊値の間の帰属関係はもとの関係である。`col-in`{.Agda} は前者から要素を与え、`col-out`{.Agda} は要素から、層化存在量化の意味で前者を返す。到達可能性についての帰納と関係の推移性により、すべての崩壊値は順序数である (`col-ord`{.Agda})。こうして、関係だけが、帰属のもとでその関係を再現する正準な順序数の族を決める。
+Mostowski 崩壊は、推移的で整礎な関係をもつ小さい型の各点を、その前者たちの崩壊値の集合に送る。関数 `col`{.Agda} は、層化された到達可能性に沿った再帰で、段階 `colStep`{.Agda} と計算規則 `col-eq`{.Agda} によって定義される。崩壊値の間の帰属関係はもとの関係である。`col-in`{.Agda} は各前者 `r ≺ p`{.Agda} から要素を与え、`col-out`{.Agda} は要素から、層化存在量化の意味で前者を返す。到達可能性についての帰納と関係の推移性により、すべての崩壊値は順序数である (`col-ord`{.Agda})。こうして、関係だけが、帰属のもとでその関係を再現する正準な順序数の族を決める。
 <!--/-->

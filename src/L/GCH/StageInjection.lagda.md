@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves the stage estimate used in GCH: for an infinite constructible ordinal, the corresponding stage admits an internal coded injection into the ordinal (`stage-counted`{.Agda}). The proof combines condensation of a Skolem hull, the counting of hulls and a cardinal representative of the ordinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. It uses neither directly. Both are passed on to the chapters it imports, where null resizing is spent, for instance, on counting a Skolem hull and on finding a cardinal representative (`cardOf`{.Agda}).
+This chapter proves the stage estimate used in GCH: for an infinite constructible ordinal, the corresponding stage admits an internal coded injection into the ordinal (`stage-counted`{.Agda}). The proof combines condensation of a Skolem hull, the counting of hulls and a cardinal representative of the ordinal. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. It uses neither directly. Both are passed on to the chapters it imports, where the description principle is spent, for instance, on counting a Skolem hull and on finding a cardinal representative (`cardOf`{.Agda}).
 <!--zh-->
-本章证明 GCH 所用的[层]{.term-ref #stage}估计：对无穷的可构造序数，相应的[层]{.term-ref #stage}有到该序数的内部编码单射 (`stage-counted`{.Agda})。证明结合 Skolem 壳的凝聚、壳的计数与该序数的基数代表。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。本章自身不直接使用它们，而是把两者传给所导入的各章；零化命题降级在那些章中用于计数 Skolem 壳和寻找基数代表 (`cardOf`{.Agda}) 等处。
+本章证明 GCH 所用的[层]{.term-ref #stage}估计：对无穷的可构造序数，相应的[层]{.term-ref #stage}有到该序数的内部编码单射 (`stage-counted`{.Agda})。证明结合 Skolem 壳的凝聚、壳的计数与该序数的基数代表。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。本章自身不直接使用它们，而是把两者传给所导入的各章；描述原理在那些章中用于计数 Skolem 壳和寻找基数代表 (`cardOf`{.Agda}) 等处。
 <!--ja-->
-本章は GCH に用いる段階の評価を証明する。無限な構成可能順序数に対して、対応する段階からその順序数への内部の符号化された単射が存在する (`stage-counted`{.Agda})。証明は、Skolem 包の凝縮、包の計数、その順序数の基数代表を組み合わせる。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。本章自身はどちらも直接には使わず、導入する各章へ渡す。それらの章では、零化命題リサイズがたとえば Skolem 包の計数や基数代表の探索 (`cardOf`{.Agda}) に使われる。
+本章は GCH に用いる段階の評価を証明する。無限な構成可能順序数に対して、対応する段階からその順序数への内部の符号化された単射が存在する (`stage-counted`{.Agda})。証明は、Skolem 包の凝縮、包の計数、その順序数の基数代表を組み合わせる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。本章自身はどちらも直接には使わず、導入する各章へ渡す。それらの章では、記述原理がたとえば Skolem 包の計数や基数代表の探索 (`cardOf`{.Agda}) に使われる。
 <!--/-->
 
 ```agda
-module L.GCH.StageInjection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.StageInjection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -32,28 +33,28 @@ open import Base.DoubleNegationSheaf using ( isNull; null∧; ⟨_⟩♯; rec♯
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; isSheafV♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; isSheafV♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; self∈sucV )
 open import V.Collapse {ℓ} Ω♯r using ( isExt )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω; suc-ord )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; L≡; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; suc-ord )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; ordL )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( sucʟ; sucʟ-fst )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
-open import L.GCH.Assembly {ℓ} nr Ω♯r using ( StageCountedCoded )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( inclusion-coded; injl-trans )
-open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
+open import L.GCH.Assembly {ℓ} ds Ω♯r using ( StageCountedCoded )
+open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl-trans )
+open import L.GCH.CardinalRepresentative {ℓ} ds Ω♯r using ( cardOf )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.SkolemHull {ℓ} Ω♯r
   using ( module Frame; module HullStage; module HullElemDown )
-open import L.GCH.ConstructibleHull {ℓ} nr Ω♯r using ( module PiIn; module Condense′ )
-open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( ω⊆; no-fin; module Shift )
-open import L.GCH.AdequateStages {ℓ} nr Ω♯r using ( superadequate-above; Superadequate )
-open import L.GCH.StageCountingTools {ℓ} nr Ω♯r using ( move )
-open import L.GCH.HullCounting {ℓ} nr Ω♯r using ( ord⊆Lset; module Count )
+open import L.GCH.ConstructibleHull {ℓ} ds Ω♯r using ( module PiIn; module Condense′ )
+open import L.GCH.CardinalSquareLaw {ℓ} ds Ω♯r using ( ω⊆; no-fin; module Shift )
+open import L.GCH.AdequateStages {ℓ} ds Ω♯r using ( superadequate-above; Superadequate )
+open import L.GCH.StageCountingTools {ℓ} ds Ω♯r using ( move )
+open import L.GCH.HullCounting {ℓ} ds Ω♯r using ( ord⊆Lset; module Count )
 ```
 
 <!--en-->
@@ -83,17 +84,17 @@ Two submodules carry out the plan. The module `Site`{.Agda} is stated for an arb
 <!--/-->
 
 <!--en-->
-The constructible universe has the carrier `S`{.Agda}, whose elements are sets of the cumulative hierarchy together with a proof of constructibility, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value of `V♯`{.Agda}. Formulas with constants from `S`{.Agda} are read by `_⊨_`{.Agda}, the satisfaction of the restriction of `V♯`{.Agda} to the constructible sets, which form a transitive class by `isL-trans`{.Agda}. The module `Ren`{.Agda} supplies the invariance of satisfaction under a renaming of variables, which the inverse of the collapse needs.
+The constructible universe has the carrier `S`{.Agda}, whose elements are sets of the cumulative hierarchy together with a proof of constructibility, and `x ∈ᵗ y`{.Agda} is the underlying type of the membership truth value of `V♯`{.Agda}. Formulas with constants from `S`{.Agda} are read by `_⊨̃_`{.Agda}, the satisfaction of the restriction of `V♯`{.Agda} to the constructible sets, which form a transitive class by `isL-trans`{.Agda}. The module `Ren`{.Agda} supplies the invariance of satisfaction under a renaming of variables, which the inverse of the collapse needs.
 <!--zh-->
-可构造宇宙的载体是 `S`{.Agda}，它的元素是累积层级中的集合连同其可构造性的证明；`x ∈ᵗ y`{.Agda} 是 `V♯`{.Agda} 中成员关系真值的底层类型。带有 `S`{.Agda} 中常元的公式由 `_⊨_`{.Agda} 解读，它是 `V♯`{.Agda} 限制到可构造集合上的满足关系，而可构造集合构成传递类，由 `isL-trans`{.Agda} 保证。模块 `Ren`{.Agda} 提供满足关系在变元改名下的不变性，塌缩的逆需要用到它。
+可构造宇宙的载体是 `S`{.Agda}，它的元素是累积层级中的集合连同其可构造性的证明；`x ∈ᵗ y`{.Agda} 是 `V♯`{.Agda} 中成员关系真值的底层类型。带有 `S`{.Agda} 中常元的公式由 `_⊨̃_`{.Agda} 解读，它是 `V♯`{.Agda} 限制到可构造集合上的满足关系，而可构造集合构成传递类，由 `isL-trans`{.Agda} 保证。模块 `Ren`{.Agda} 提供满足关系在变元改名下的不变性，塌缩的逆需要用到它。
 <!--ja-->
-構成可能宇宙の台は `S`{.Agda} であり、その要素は累積階層の集合とその構成可能性の証明の対である。`x ∈ᵗ y`{.Agda} は `V♯`{.Agda} の所属の真理値の基礎型である。`S`{.Agda} の定数をもつ論理式は `_⊨_`{.Agda} で読む。これは `V♯`{.Agda} を構成可能集合へ制限した構造の充足関係であり、構成可能集合が推移的クラスをなすことは `isL-trans`{.Agda} による。モジュール `Ren`{.Agda} は変数の改名のもとでの充足関係の不変性を与え、崩壊の逆写像を定義するときに必要になる。
+構成可能宇宙の台は `S`{.Agda} であり、その要素は累積階層の集合とその構成可能性の証明の対である。`x ∈ᵗ y`{.Agda} は `V♯`{.Agda} の所属の真理値の基礎型である。`S`{.Agda} の定数をもつ論理式は `_⊨̃_`{.Agda} で読む。これは `V♯`{.Agda} を構成可能集合へ制限した構造の充足関係であり、構成可能集合が推移的クラスをなすことは `isL-trans`{.Agda} による。モジュール `Ren`{.Agda} は変数の改名のもとでの充足関係の不変性を与え、崩壊の逆写像を定義するときに必要になる。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-module Ren = Sat 𝒮ʟ id using ( Agrees; ⊨-rename )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+module Ren = Sat 𝒮̃ʟ id using ( Agrees; ⊨-rename )
 ```
 
 <!--en-->
@@ -336,7 +337,7 @@ The environments `x ∷ v ∷ []`{.Agda} and `v ∷ x ∷ []`{.Agda} agree along
 <!--zh-->
 环境 `x ∷ v ∷ []`{.Agda} 与 `v ∷ x ∷ []`{.Agda} 沿 `ρ`{.Agda} 相符：前者每个位置上的值，等于后者在交换后位置上的值。这正是定理 `⊨-rename`{.Agda} 的假设。
 <!--ja-->
-環境 `x ∷ v ∷ []`{.Agda} と `v ∷ x ∷ []`{.Agda} は `ρ`{.Agda} に沿って一致する。前者の各位置の値は、後者の入れ替えた位置の値に等しい。これが定理 `⊨-rename`{.Agda} の仮定である。
+環境 `x ∷ v ∷ []`{.Agda} と `v ∷ x ∷ []`{.Agda} は `ρ`{.Agda} に沿って一致する。一つ目の環境の各位置の値は、二つ目の環境の入れ替えた位置の値に等しい。これが定理 `⊨-rename`{.Agda} の仮定である。
 <!--/-->
 
 ```agda
@@ -355,7 +356,7 @@ The environments `x ∷ v ∷ []`{.Agda} and `v ∷ x ∷ []`{.Agda} agree along
 <!--/-->
 
 ```agda
-    rn : (x v : S) → ⟨ (x ∷ v ∷ []) ⊨ renameFo ρ P.piFo ⟩♯ ≡ ⟨ (v ∷ x ∷ []) ⊨ P.piFo ⟩♯
+    rn : (x v : S) → ⟨ (x ∷ v ∷ []) ⊨̃ renameFo ρ P.piFo ⟩♯ ≡ ⟨ (v ∷ x ∷ []) ⊨̃ P.piFo ⟩♯
     rn x v = cong ⟨_⟩♯ (Ren.⊨-rename ρ P.piFo (x ∷ v ∷ []) (v ∷ x ∷ []) (ag x v))
 
   invFo : Formula S 2
@@ -372,8 +373,8 @@ The environments `x ∷ v ∷ []`{.Agda} and `v ∷ x ∷ []`{.Agda} agree along
 
 ```agda
   π-graph : (x : S) (mx : x .fst ∈ᵗ HS.M) (v : S) → HSC.π (x .fst) ≡ v .fst
-          → ⟨ (v ∷ x ∷ []) ⊨ P.piFo ⟩♯
-  π-graph x mx v e = rec♯ (((v ∷ x ∷ []) ⊨ P.piFo) .fst) (((v ∷ x ∷ []) ⊨ P.piFo) .snd) read M-isL
+          → ⟨ (v ∷ x ∷ []) ⊨̃ P.piFo ⟩♯
+  π-graph x mx v e = rec♯ (((v ∷ x ∷ []) ⊨̃ P.piFo) .fst) (((v ∷ x ∷ []) ⊨̃ P.piFo) .snd) read M-isL
     where
 ```
 
@@ -386,9 +387,9 @@ The environments `x ∷ v ∷ []`{.Agda} and `v ∷ x ∷ []`{.Agda} agree along
 <!--/-->
 
 ```agda
-    read : Σ[ α ∶ V♯ ] (IsOrd α × (HS.M ∈ᵗ Lset α)) → ⟨ (v ∷ x ∷ []) ⊨ P.piFo ⟩♯
+    read : Σ[ α ∶ V♯ ] (IsOrd α × (HS.M ∈ᵗ Lset α)) → ⟨ (v ∷ x ∷ []) ⊨̃ P.piFo ⟩♯
     read (α , oα , M∈Lα) =
-      subst2 (λ a b → ⟨ (a ∷ b ∷ []) ⊨ P.piFo ⟩♯)
+      subst2 (λ a b → ⟨ (a ∷ b ∷ []) ⊨̃ P.piFo ⟩♯)
         (L≡ {x = HSC.π (x .fst) , G .fst} {y = v} e) (L≡ {x = P.up (x .fst) mx} {y = x} refl)
         (G .snd mx)
 ```
@@ -404,7 +405,7 @@ The call to `good-at`{.Agda} is the term `G`{.Agda}. Its first component says th
 ```agda
       where
       G : Σ[ qL ∶ ⟨ isL (HSC.π (x .fst)) ⟩ ]
-            ((mq : x .fst ∈ᵗ HS.M) → ⟨ ((HSC.π (x .fst) , qL) ∷ P.up (x .fst) mq ∷ []) ⊨ P.piFo ⟩♯)
+            ((mq : x .fst ∈ᵗ HS.M) → ⟨ ((HSC.π (x .fst) , qL) ∷ P.up (x .fst) mq ∷ []) ⊨̃ P.piFo ⟩♯)
       G = P.good-at α oα (x .fst) mx (Lset-trans α {x = HS.M} {y = x .fst} mx M∈Lα)
 ```
 
@@ -417,7 +418,7 @@ The call to `good-at`{.Agda} is the term `G`{.Agda}. Its first component says th
 <!--/-->
 
 ```agda
-  defines : (v : S) (m : Mem v) → ⟨ (fn v m ∷ v ∷ []) ⊨ invFo ⟩♯
+  defines : (v : S) (m : Mem v) → ⟨ (fn v m ∷ v ∷ []) ⊨̃ invFo ⟩♯
   defines v m =
       subst (λ w → pre v m .fst ∈ᵗ w) (sym M≡) (pre v m .snd .fst)
     , transport (sym (rn (fn v m) v)) (π-graph (fn v m) (pre v m .snd .fst) v (pre v m .snd .snd))
@@ -432,7 +433,7 @@ The call to `good-at`{.Agda} is the term `G`{.Agda}. Its first component says th
 <!--/-->
 
 ```agda
-  only : (v : S) (m : Mem v) (x' : S) → ⟨ (x' ∷ v ∷ []) ⊨ invFo ⟩♯ → x' ≡ fn v m
+  only : (v : S) (m : Mem v) (x' : S) → ⟨ (x' ∷ v ∷ []) ⊨̃ invFo ⟩♯ → x' ≡ fn v m
   only v m x' (hx , hp) = L≡ (CI.π-inj (x' .fst) (pre v m .fst) mx' (pre v m .snd .fst)
     (sym (P.piFo-val x' mx' v (transport (rn x' v) hp)) ∙ sym (pre v m .snd .snd)))
     where
@@ -544,11 +545,11 @@ To find a stage index above `δ`{.Agda}, we need a stage that contains `δ`{.Agd
 ```
 
 <!--en-->
-The theorem `stage-mem`{.Agda} puts `δ`{.Agda} in `Lset α₀`{.Agda}. The function `superadequate-above`{.Agda} then produces a superadequate stage index above `α₀`{.Agda}. It is a tuple `sa`{.Agda} of an index `lam`{.Agda} with `α₀ ∈ lam`{.Agda}, a proof that `lam`{.Agda} satisfies `Adequate`{.Agda}, which includes closure under successor, and a proof that it satisfies `Superadequate`{.Agda}.
+The theorem `stage-mem`{.Agda} puts `δ`{.Agda} in `Lset α₀`{.Agda}. The function `superadequate-above`{.Agda} then produces a superadequate stage index above `α₀`{.Agda}. It is a tuple `sa`{.Agda} of an index `lam`{.Agda} with `α₀ ∈ lam`{.Agda}, a proof that `lam`{.Agda} satisfies [Adequate](L.GCH.AdequateStages.html#Adequate){.Agda}, which includes closure under successor, and a proof that it satisfies `Superadequate`{.Agda}.
 <!--zh-->
-定理 `stage-mem`{.Agda} 把 `δ`{.Agda} 放进 `Lset α₀`{.Agda}。函数 `superadequate-above`{.Agda} 随后产生 `α₀`{.Agda} 之上的超充分层索引。它是一个元组 `sa`{.Agda}，含索引 `lam`{.Agda} 及 `α₀ ∈ lam`{.Agda}、`lam`{.Agda} 满足 `Adequate`{.Agda} 的证明 (其中包括对后继封闭)，以及它满足 `Superadequate`{.Agda} 的证明。
+定理 `stage-mem`{.Agda} 把 `δ`{.Agda} 放进 `Lset α₀`{.Agda}。函数 `superadequate-above`{.Agda} 随后产生 `α₀`{.Agda} 之上的超充分层索引。它是一个元组 `sa`{.Agda}，含索引 `lam`{.Agda} 及 `α₀ ∈ lam`{.Agda}、`lam`{.Agda} 满足 [Adequate](L.GCH.AdequateStages.html#Adequate){.Agda} 的证明 (其中包括对后继封闭)，以及它满足 `Superadequate`{.Agda} 的证明。
 <!--ja-->
-定理 `stage-mem`{.Agda} は `δ`{.Agda} を `Lset α₀`{.Agda} に入れる。関数 `superadequate-above`{.Agda} は、`α₀`{.Agda} より上の強化された十分な段階の添字を作る。これは組 `sa`{.Agda} であり、添字 `lam`{.Agda} と `α₀ ∈ lam`{.Agda}、`lam`{.Agda} が `Adequate`{.Agda} を満たすという証明 (後者についての閉性を含む)、そして `Superadequate`{.Agda} を満たすという証明からなる。
+定理 `stage-mem`{.Agda} は `δ`{.Agda} を `Lset α₀`{.Agda} に入れる。関数 `superadequate-above`{.Agda} は、`α₀`{.Agda} より上の強化された十分な段階の添字を作る。これは組 `sa`{.Agda} であり、添字 `lam`{.Agda} と `α₀ ∈ lam`{.Agda}、`lam`{.Agda} が [Adequate](L.GCH.AdequateStages.html#Adequate){.Agda} を満たすという証明 (後者についての閉性を含む)、そして `Superadequate`{.Agda} を満たすという証明からなる。
 <!--/-->
 
 ```agda
@@ -580,7 +581,7 @@ The remaining projections are the closure of `lam`{.Agda} under successor, `succ
 <!--zh-->
 其余的投影是 `lam`{.Agda} 对后继的封闭 `succλ`{.Agda}，以及它的超充分性 `sup`{.Agda}；后者说，`lam`{.Agda} 的每个元素在层化存在量化的意义下，都落在某个更小的充分层索引之下。
 <!--ja-->
-残りの射影は、`lam`{.Agda} の後者についての閉性 `succλ`{.Agda} と、強化された十分性 `sup`{.Agda} である。後者は、`lam`{.Agda} の各要素が、層化存在量化の意味で、より小さい十分な添字の下にあることを述べる。
+残りの射影は、`lam`{.Agda} の後者についての閉性 `succλ`{.Agda} と、強化された十分性 `sup`{.Agda} である。強化された十分性は、`lam`{.Agda} の各要素が、層化存在量化の意味で、より小さい十分な添字の下にあることを述べる。
 <!--/-->
 
 ```agda
@@ -854,7 +855,7 @@ The remaining hypothesis of `At`{.Agda} is that `μ`{.Agda} is not in `ω`{.Agda
 
 ```agda
     μ∉ω : μ .fst ∈ᵗ ω → ⊥₀
-    μ∉ω h = no-fin δ μ oδ δ∉ω oμ h δ↪μ
+    μ∉ω h = no-fin δ μ oδ δ∉ω h δ↪μ
 ```
 
 <!--en-->

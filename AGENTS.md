@@ -8,10 +8,12 @@ website task merely because a historical report names a restart point.
 
 Bedrock is a trilingual mathematics textbook and a machine-checked development
 of set theory in Cubical Agda. On this branch the milestones are stated under
-two resizing atoms, `NullResizing` and `Ω♯Resizing`, with no excluded middle and no choice principle in the metatheory:
+two principles, the description principle `Description ℓ` (the cumulative
+hierarchy `V♯` is a sheaf one level up) and Ω♯-resizing `Ω♯Resizing ℓ`, with no
+excluded middle and no choice principle in the metatheory:
 `V⊨ZF` in `src/V/Model.lagda.md`, `L⊨ZFC` in `src/L/Model.lagda.md` and
-`L⊨GCH` in `src/L/GCH/Theorem.lagda.md`, re-exported with internal excluded
-middle by `src/Origin.lagda.md`. (`main` still states `L⊨ZFC` and `L⊨GCH` under
+`L⊨GCH` in `src/L/GCH/Theorem.lagda.md`, re-exported by
+`src/Origin.lagda.md`. (`main` still states `L⊨ZFC` and `L⊨GCH` under
 `LEM (ℓ-suc ℓ)`.) Preserve their statements, assumption ledgers, safety and
 opacity boundaries.
 
@@ -57,16 +59,21 @@ machine. `.worktrees/` is excluded locally, not ignored by the repository.
 - `main`: the published book.
 - `research/resizing` (`.worktrees/resizing`): the LEM-free categorical
   refactor.
-  - **Target.** The metatheory assumes at most the two resizing atoms
-    `NullResizing ℓ` and `Ω♯Resizing ℓ`, with no LEM and no choice, and each
-    part of the development takes only the atoms it consumes (see "Account for every use of an assumption"). Classical logic holds inside the universe of
-    ¬¬-sheaves, and first-order semantics goes through a hyperdoctrine
-    interface.
+  - **Target.** The metatheory assumes at most two principles, the
+    description principle `Description ℓ` and Ω♯-resizing `Ω♯Resizing ℓ`, with
+    no LEM and no choice, and each part of the development takes only what it
+    consumes (see "Account for every use of an assumption"). The truth values
+    of the models are read in the stable reading, the stable propositions
+    `Ω♯ (ℓ-suc ℓ)` tested at their own level, where classical logic is free;
+    first-order semantics goes through a hyperdoctrine interface.
   - **Staging.** Human-reviewed foundation chapters came first. Old and new
     chapters coexisted until the single W7 cutover, which removed
     `Base.Classical` and `V.Smallness`. On this branch, `V⊨ZF`, `L⊨ZFC` and
-    `L⊨GCH` take `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, with the proved
-    ledgers described below.
+    `L⊨GCH` take `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`, with the proved
+    ledgers described below. The route-2 migration (TASKS section 21) moved
+    the models to the stable reading; the Base layer is three chapters,
+    `Base.DoubleNegationSheaf`, `Base.InternalClassical` and `Base.Resizing`,
+    and material that left the book is kept under `dev/findings/`.
   - **Deletions.** Theorem 2 (`V⊨ZFC`) and `Base.Choice` are deleted.
   - **New code.** It adds no LEM or choice.
   - **Records.** The prototype, probes, research notes and the working task
@@ -142,11 +149,11 @@ make serve
   - The assumption gate is `scripts/gate/check-assumptions.py`
     (`make assumption-gate`), with its policy in `site/assumption-policy.json`.
     The metatheory assumes no excluded-middle or choice principle. Excluded
-    middle (`LEM`, `WLEM`, `LEM♯`, `LEM♯⁺` and names derived from
-    them) is studied only as an explicit hypothesis of lemmas, in the
-    allowlisted chapters `Base.InternalLEM` and `Base.ResizedLEM`. Their module
-    names contain `LEM`; the policy lists them as `chapter_names`, and a
-    reference to such a module name is not a mention. The gate
+    middle (`LEM`, `WLEM`, `LEM♯` and names derived from them) is studied only
+    as an explicit hypothesis of lemmas, in the allowlisted chapters
+    `Base.InternalClassical` and `Base.Resizing`. (The policy's
+    `chapter_names` would exempt references to an allowed chapter whose own
+    module name contains `LEM`; none does at present.) The gate
     fails on a module parameter that is such a principle or a choice principle,
     in any chapter; on any mention of excluded middle outside the allowlist,
     in code or inline `{.Agda}` prose; and on any `postulate`, `Base.Classical`,
@@ -211,19 +218,20 @@ Read the actual definition whenever an explanation depends on it, and inspect
 real consumers before changing an interface. Existing prose is not proof.
 Keep `--safe`; never introduce postulates, termination bypasses, `trustMe`,
 unsolved metas or holes into work reported as complete. Keep every metatheoretic
-assumption (`LEM` on `main`; only the resizing atoms in `research/resizing` code) an
+assumption (`LEM` on `main`; only the description principle and Ω♯-resizing in `research/resizing` code) an
 explicit module parameter, never an ambient axiom. On this branch an
 excluded-middle principle is never a module parameter; it appears only as a
 hypothesis of a lemma in the chapters allowed by the assumption gate.
 
-Account for every use of an assumption (owner decision, 2026-10-08):
+Account for every use of an assumption (owner decisions, 2026-10-08 and 2026-10-12):
 
 1. **One carrier.** A model has one carrier: `V♯`, with its identity type as equality. There is no second carrier of names or setoids.
-2. **Atomic assumptions** (owner decision, 2026-10-10). Only irreducible principles are concepts with Agda definitions: `NullResizing`, `StableResizing`, `Ω♯Resizing`, `CoveredResizing` and `Ω♭Resizing`, all in `Base.Resizing`. The book assumes two of them, null resizing and Ω♯-resizing, as separate parameters. Composite principles (propositional resizing, Ω-resizing, Ω⁺-resizing, Ω♯⁺-resizing and the like) are not defined; their equivalence with conjunctions of atoms is stated in prose only.
+2. **The assumed principles** (owner decision, 2026-10-12). `Base.Resizing` defines the resizing principles of its grid (`PropResizing`, `NullResizing`, `StableResizing`, `ΩResizing`, `Ω♯Resizing`), the sheaf lift `SheafLift` and the lemma `Separated`; `V.Description` defines the description principle `Description ℓ = isSheaf (ℓ-suc ℓ) V♯`. The book assumes `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)` as separate parameters. Stable resizing is derived from `ds` (`Description→StableResizing`) and passed as `sr : StableResizing ℓ` to the parts that use it alone. `NullResizing` is research content of `Base.Resizing` and a parameter nowhere. Ω⁺-resizing is not defined; that both assumptions follow from it is stated in prose.
 3. **An assumption ledger.** Every model theorem comes with a ledger that marks, axiom by axiom, which part of the assumption it consumes:
    - none;
    - Ω♯-resizing;
-   - null resizing.
+   - stable resizing (derived from the description principle);
+   - the description principle.
 
    The ledger is proved in code:
    - a weak model record holds the assumption-free axioms;
@@ -233,28 +241,32 @@ Account for every use of an assumption (owner decision, 2026-10-08):
 4. **Minimal assumptions throughout** (owner decision, 2026-10-08). Every module, lemma and theorem takes exactly the part of the assumption it transitively consumes, and nothing more:
    - nothing;
    - `Ω♯r : Ω♯Resizing ℓ` (Ω♯-resizing);
-   - `nr : NullResizing ℓ` (null resizing);
-   - both, `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`, only when both are consumed.
+   - `sr : StableResizing ℓ` (stable resizing, derived from `ds` by the caller);
+   - `ds : Description ℓ` (the description principle);
+   - both, `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`, only when both are consumed.
 
-   Never pass both atoms where one suffices, and never add a parameter "for uniformity". Prefer, in this order:
-   1. reasoning at a single level, which is free;
+   Never pass both principles where one suffices, pass `sr` rather than `ds` where stable resizing suffices, and never add a parameter "for uniformity". Prefer, in this order:
+   1. reasoning at a single level, which is free, including classical logic in the stable reading;
    2. small copies (`hasSize ℓ`, `byCasesˢ`, `null→stableˢ`), which turn bounded statements about sets into same-level ones;
-   3. null resizing, which is needed only where a proposition quantifies over the whole universe.
+   3. stable resizing, for small copies of stable propositions one level up;
+   4. the description principle, needed only where a set described uniquely up to double negation must be produced as data over the whole universe (a least stage, a least witness, the image in replacement).
 
-   Importers pass exactly the atoms that the imported module takes.
+   Importers pass exactly the principles that the imported module takes.
 
 - Milestones and Origin state the full results.
 - This applies to `V♯ ⊨ ZF`, `L ⊨ ZFC`, `L ⊨ GCH`, the forcing development, the geology goals and every future target.
 
-The proved ledgers (2026-10-08) are the reference for later work. Their tables are in the recaps of `V.Model` and `L.Model`.
+The proved ledgers (route 2, 2026-10-13) are the reference for later work. Their tables are in the recaps of `V.Model` and `L.Model`.
 
 - **V♯.**
-  - `V⊨ZF₀` needs nothing: extensionality, foundation, empty set, pairing, separation by small conditions and by `Δ₀` formulas, replacement and infinity.
+  - `V⊨ZF₀` needs nothing: extensionality, foundation, empty set, pairing, separation by `Δ₀` formulas and infinity. Separation by small conditions (`separationZ₀`) and replacement with its images given as data (`replacementZ`) also consume nothing and stand beside the records.
   - Union and power set consume Ω♯-resizing.
-  - Separation for every formula consumes null resizing.
+  - Separation for every formula consumes stable resizing.
+  - Replacement (internal hypothesis, data conclusion) consumes the description principle.
 - **L.**
   - The construction of `L` consumes Ω♯-resizing (small types of members), and with it alone `L⊨Basic` holds: extensionality, foundation, empty set, pairing, union, `Δ₀`-separation and infinity.
-  - Separation and replacement for every formula (through reflection), power set, choice and GCH consume null resizing, because their arguments quantify over the whole constructible universe.
+  - Separation and replacement for every formula (through reflection), power set, choice and GCH consume the description principle, because their arguments quantify over the whole constructible universe and find witnesses in least stages, which exist as data only by a definite description one level up.
+- **One logic, a strong form.** The model theorems are stated in the stable reading (`stableTruth`, in `Ω♯ (ℓ-suc ℓ)`), the logic of set theory. `sheafTruth` (in `Ω♯⁺ ℓ`) is not a second logic but the strong form of the same propositions that constructions provide; it implies the weak form for free (`∥∥♯→¬¬`), and the converse is not free in general. The L chapters prove the axioms in the strong form, and `L.Model` transfers them: the two forms agree with no assumption on `Δ₀` formulas (`agreeΔ₀`) and under the description principle in general (`agree`). Proofs keep the strong form wherever a construction gives it; prose says "strong form", not "sheaf reading" (TASKS 21.5, option C).
 - **Records.** `FOL.ZFModel` provides two ledger splits:
   - `isZF₀Model`, `ZFLift` and `assemble` for an assumption-free core;
   - `isBasicModel`, `BasicLift` and `assembleBasic` for an inner model whose construction already consumes part of the assumption.
@@ -414,9 +426,8 @@ interaction rather than applying a new design indiscriminately.
   in its body also navigates. Preserve dark/light loading and cancellation,
   including Safari layout.
 - Preserve automatic syntax help, glossary links, boilerplate source popups,
-  universe notation and the marked-operator face (exact clusters of a base with
-  a combining tilde, macron or dot) without changing copied code. Share palettes
-  across every code surface. Code spans the full containing
+  universe notation and the marked-operator face (exact clusters of a base with a combining tilde, macron or dot) without changing copied
+  code. Share palettes across every code surface. Code spans the full containing
   column without an outdent or external QED gutter. The exact rectangular `∎`
   is an absolute, noninteractive overlay at each compiler-certified definition's
   final line, at fixed opacity `.25`, even over code. Functions need an explicit

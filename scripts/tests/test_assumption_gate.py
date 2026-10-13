@@ -1,5 +1,6 @@
 """Tests for the assumption gate, scripts/gate/check-assumptions.py."""
 
+import dataclasses
 import importlib.util
 import sys
 import tempfile
@@ -17,7 +18,7 @@ sys.modules[SPEC.name] = CHECK
 SPEC.loader.exec_module(CHECK)
 
 POLICY = CHECK.load_policy()
-ALLOWED = "Base.ResizedLEM"
+ALLOWED = "Base.Resizing"
 
 
 def write(root: Path, name: str, code: str, prose: str = "") -> None:
@@ -27,13 +28,13 @@ def write(root: Path, name: str, code: str, prose: str = "") -> None:
 
 
 class AssumptionGateTests(unittest.TestCase):
-    def problems(self, files: dict[str, str | tuple[str, str]]) -> list[str]:
+    def problems(self, files: dict[str, str | tuple[str, str]], policy=POLICY) -> list[str]:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "src"
             for name, body in files.items():
                 code, prose = body if isinstance(body, tuple) else (body, "")
                 write(root, name, code, prose)
-            return CHECK.check(root, POLICY)
+            return CHECK.check(root, policy)
 
     def assertRule(self, problems: list[str], rule: str) -> None:
         self.assertTrue(any(f"[{rule}]" in p for p in problems), problems)
@@ -41,18 +42,29 @@ class AssumptionGateTests(unittest.TestCase):
     def test_real_tree_passes(self):
         self.assertEqual(CHECK.check(), [])
 
-    def test_policy_allows_exactly_the_resizing_chapters(self):
-        self.assertEqual(POLICY.em_allowed, {"Base.InternalLEM", "Base.ResizedLEM"})
+    def test_policy_allows_exactly_the_classical_and_resizing_chapters(self):
+        self.assertEqual(POLICY.em_allowed, {"Base.InternalClassical", "Base.Resizing"})
 
-    # Chapter names contain LEM; importing such a chapter is not a mention of a principle.
+    # No present chapter name contains LEM, so the chapter-name exemption is unused.
+    def test_no_present_chapter_name_needs_the_exemption(self):
+        self.assertEqual(POLICY.em_chapters, ())
+        self.assertFalse(any(CHECK.mentions_em(name, POLICY) for name in POLICY.em_allowed))
+
     def test_import_of_excluded_middle_chapter_passes(self):
-        problems = self.problems({"L.Other": "open import Base.ResizedLEM using ( module Classical )\n"
-                                             "open import Base.InternalLEM using ( byCases₀ )"})
+        problems = self.problems({"L.Other": "open import Base.Resizing using ( Separated )\n"
+                                             "open import Base.InternalClassical using ( byCases₀ )"})
         self.assertEqual(problems, [])
 
     def test_qualified_principle_through_chapter_name_fails(self):
-        problems = self.problems({"L.Other": "x = Base.ResizedLEM.LEM"})
+        problems = self.problems({"L.Other": "x = Base.InternalClassical.LEM"})
         self.assertRule(problems, "excluded-middle")
+
+    # The exemption mechanism for a chapter whose own name contains LEM.
+    def test_chapter_name_exemption_mechanism(self):
+        policy = dataclasses.replace(POLICY, em_allowed=frozenset({"Base.SomeLEM"}),
+                                     em_chapters=("Base.SomeLEM",))
+        self.assertEqual(self.problems({"L.Other": "open import Base.SomeLEM using ( x )"}, policy), [])
+        self.assertRule(self.problems({"L.Other": "y = Base.SomeLEM.LEM"}, policy), "excluded-middle")
 
     def test_lowercase_prefixed_principle_name_fails(self):
         problems = self.problems({"L.Other": "x = lowerLEM"})
@@ -68,7 +80,7 @@ class AssumptionGateTests(unittest.TestCase):
         self.assertRule(problems, "parameter")
 
     def test_derived_principle_parameter_fails(self):
-        for principle in ("LEM♯ ℓ", "LEM♯⁺ ℓ", "WLEM ℓ"):
+        for principle in ("LEM♯ ℓ", "LEM (ℓ-suc ℓ)", "WLEM ℓ"):
             with self.subTest(principle=principle):
                 problems = self.problems({ALLOWED: f"private module P (h : {principle}) where"})
                 self.assertRule(problems, "parameter")
@@ -95,7 +107,7 @@ class AssumptionGateTests(unittest.TestCase):
         self.assertRule(problems, "excluded-middle")
 
     def test_derived_name_outside_allowed_chapters_fails(self):
-        problems = self.problems({"Origin": "open import Base.ResizedLEM using ( LEM♯⁺↔NullResizing )"})
+        problems = self.problems({"Origin": "open import Base.Resizing using ( WLEM→StableResizing )"})
         self.assertRule(problems, "excluded-middle")
 
     def test_inline_span_outside_allowed_chapters_fails(self):
@@ -104,7 +116,7 @@ class AssumptionGateTests(unittest.TestCase):
         self.assertRule(problems, "excluded-middle")
 
     def test_theorem_names_and_comments_pass(self):
-        code = ("open import Base.ResizedLEM using ( module Classical )\nopen import Base.InternalLEM using ( excluded-middle₀ )\n"
+        code = ("open import Base.Resizing using ( Separated )\nopen import Base.InternalClassical using ( excluded-middle₀ )\n"
                 "-- LEM is not used here\n{- nor WLEM -}\nx = excluded-middle₀")
         self.assertEqual(self.problems({"Origin": code}), [])
 

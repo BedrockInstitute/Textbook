@@ -3,7 +3,7 @@
 This is the working task list for `research/resizing`, kept so that work can
 resume in a new session. The current user request always takes precedence.
 The approved plan is in the owner's plan file. The decisions behind it are in
-`dev/resizing/open-problems.md`, `dev/resizing/concept-interfaces-2026-10-08.md`
+`dev/findings/resizing/` (research results and open questions), `dev/resizing/concept-interfaces-2026-10-08.md`
 and the AGENTS.md rule "Account for every use of an assumption".
 
 ## Standing constraints
@@ -271,9 +271,11 @@ Do these after the prose and the renames:
 
 These items are working material for this refactor. Delete them once their lasting content has been promoted to `AGENTS.md`, `site/` or the book.
 
-- **`dev/resizing/`, the whole directory.** It holds the prototypes, probes and research reports, `stage3/` (this task list, the prose brief, the batch tooling and the reports), the baseline measurements and the open-problems note.
-  - Before deleting, decide whether `open-problems.md` and `literature/REPORT.md` (the gap analysis and references) should go into a durable research note or the book's bibliography.
+- **`dev/resizing/`, the whole directory.** It holds `stage3/` (this task list, the prose brief, the batch tooling and the reports), the baseline measurements, surveys and the route-2 handoff. The prototypes, probes, research reports and open problems moved to `dev/findings/resizing/` on 2026-10-12, and the literature survey to `dev/literature/resizing-free-set-theory-2026-10-08.md`.
   - Remove the `dev/resizing/` mention from the `research/resizing` entry in `AGENTS.md`. The ledger rule and the proved ledgers stay in `AGENTS.md`.
+  - Owner decisions deferred to the merge into `main` (2026-10-12):
+    - `surjective-obligation-deferred.md`, a trilingual draft of a `FOL.Hyperdoctrine` lemma that is not in the book: insert it into the chapter or drop it.
+    - Dangling references after the deletion: about 25 "archive:" citations of `stage3/reports/{perf-baseline,shared-satisfaction,formula-seals,redundancy}.md` in `dev/cubical-agda-performance.md`, the `aec30f8a` record in `baseline/README.md`, and 10 historical notes in `site/glossary.toml` citing `stage3/RENAME.md` and two stage-3 reports. Decide whether the handbook keeps the evidence inline and how the notes cite it.
 - **Session scratchpad.** It is not in Git and needs no action.
 
 These items are not temporary and stay:
@@ -327,7 +329,7 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - Keep all of `dev/literature/`; none of it is temporary.
 - The en avoid item "dense proposition" is added when `dev/resizing/` is deleted after the merge.
 - The V.Constructions en title becomes "…in the cumulative hierarchy", and the zh charter follows the 层 conventions; the rename pass handles both.
-- Open problem 7 (does pointwise resizing give universe smallness?) is recorded in `open-problems.md` and not pursued now.
+- Open problem 7 (does pointwise resizing give universe smallness?) is recorded in `dev/findings/resizing/open-questions.md` and not pursued now.
 
 ## 13. Final naming, assumption gate and the resizing map (owner, 2026-10-09; done in the working tree)
 
@@ -411,7 +413,459 @@ For each file in `dev/literature/`, the owner decides; see the coordinator's lis
 - `make site` exit 0; a fresh render (`make site-render SITE_OUT=_build/site-accept3`) has 265 modules × 3 languages, and `outcrop check-links` finds 0 broken links in 803 pages. The default `_build/site` still holds stale pages of deleted chapters (Base.Classical, Base.InternalClassical, V.Smallness), because rendering does not remove old outputs.
 - Fixtures (Playwright 1.60, Chromium 148 and desktop WebKit 26.4): all 13 pass in Chromium; WebKit passes 12, and mobile-reader stops at text-size-adjust, which desktop WebKit does not implement. Real iPhone Safari is not covered.
 - Affected chapters (Origin, the six Base chapters, L.Model, L.GCH.Theorem, L.GCH.SkolemHull) in both engines, three languages, 1280 and 390 px, light and dark: no page errors, no HTTP errors, no horizontal overflow, no figure overflow. ♭, ♯ and ⁺ render in code and figures.
-- **Open.**
-  - Outcrop: `deep-notation/universe.js` (`markCertifiedLevels`) throws on a detached `span.universe-parameter` whose parent is null (Chromium, universe fixture; no assertion fails). It belongs to the Outcrop repository.
-  - Bare ♭ and ♯ in prose (outside code spans) render small through a fallback font.
+- **Resolved on 2026-10-11** (Outcrop 7f72947): the detached-scope error in `deep-notation` and the small bare ♭ and ♯ in prose. See §20.
 
+## 20. Optimization, cleanup, terminology and Origin review (2026-10-11)
+
+**Performance.**
+- Commits 05f9ab8d to ca17df65, then 3f4819e6 and 19e66544. Reports in `reports/`: perf-baseline, redundancy, ledger-names, shared-satisfaction, formula-seals, cleanup.
+- Seven formula builders are sealed: DefAt, CodesAt, satGraphOn, towerAt, closedAt and tableAt. StepAt's seal was removed (handbook S-16).
+- L has one satisfaction instance, `AbsL`, in L.Constructible.
+- Measurements:
+  - cold typecheck about 123 to 132 s, depending on the day, against 194.6 s before;
+  - peak RSS 1.55 to 1.68 GiB;
+  - 26,922 code lines.
+- README records the latest figures only, by owner rule.
+- Handbook: rule S-16 and new evidence (5be2ec1a).
+
+**Cleanup.**
+- Duplicates unified: Holds, skip (was ρ) and ev-wk.
+- ZFLift and BasicLift lost their unused parameter.
+- Named axiom types are used in V.Model and most of L.Axioms. L separation and replacement keep their hand-written types, because the named spelling made CodeSet four times slower.
+- Unused hypotheses removed from SuccIntoPower, finite-excl-ω, CardAboveLᵀ, OneStep, step-count, SuccCardExists and no-fin.
+- §6 is done or answered in `reports/cleanup.md`.
+
+**Terminology.**
+- The owner answered every question in `reports/terminology-decisions.md`. It was applied in 2c20a21c and 9ae74ef5. Key rulings:
+  - the zh rendering of stage is unchanged;
+  - the term is the adjective irrefutable, with the proposition as a form;
+  - rank covers every well-founded measure, including FiniteStageOrders' table rank.
+- Outcrop's glossary matching is one model, `core/term_matching.py` (Outcrop 1a448b3), with `auto_phrases_<lang>`.
+- Fixed phrases are registered and several entries became automatic (2f29e49e, `reports/auto-phrases.md`).
+- §3 item 1 is done: all 119 fence-size findings were split and the audit reports 0 errors (f1316b4b, `reports/fence-splits.md`).
+
+**Origin and site texts, owner review in progress.**
+- The preface now:
+  - finds classical logic in double-negation sheaves;
+  - mentions resizing once and says that every milestone assumes it;
+  - accounts for the principles across the whole inquiry.
+- The milestones are Theorems 0 to 2: V⊨ZF, L⊨ZFC and L⊨GCH. L is introduced as an inner model of V♯, and there are no links on ZF, ZFC or GCH.
+- Former Theorem 0 (internal excluded middle one level up) is no longer a milestone. Citing chapters name `excluded-middle` instead.
+- The site description, the Ask AI project text, the README and the charter no longer count the resizing atoms.
+
+**Open.**
+- Stage 4, the merge into main, waits for the owner's final manual acceptance and for human review of the first ten Base chapters.
+
+**Closed later on 2026-10-11.** Remaining ja former/latter anaphora rewritten (b1d6ea6d, beb104ec); Δ₀ certificates for SatisfactionDescription and DefinablePowerSetDescription (4533cd6b); exported Answers/Below given one meaning each (4533cd6b); PinnedRecursion title aligned; all 1,289 inline Agda scope findings fixed and the rule set to error mode (e31c7801, 312513b5, 7d44a208, c1dfd6a8); subscript names and clash removal in the satisfaction clause chapters (ebfe3db2, 6c77feed). Remaining name: the public `At.qS` (tower entry) in L.Coding.SatisfactionClauseSemantics, used by CodeDomainAdequacy and ConstructibleHull, keeps its q.
+
+## 21. Route-2 migration of the whole library (owner, 2026-10-12; authorized)
+
+Owner decisions (2026-10-12), recorded in `dev/resizing/stable-truth-2026-10-12/HANDOFF.md` and
+the design page https://claude.ai/artifact/DP2aZiiZXzCALviQbUPVbP:
+
+- Truth values of the models: the stable reading `Ω♯ (ℓ-suc ℓ)` (∨, ∃ as ¬¬ forms).
+- The book assumes `(Description)(Ω♯Resizing)`; `Description = isSheaf (ℓ-suc ℓ) V♯`
+  (no abbreviation, see 21.1), defined in `V.Description`; `StableResizing` is derived
+  (`description→sr`) and passed only to modules that use it alone; `NullResizing` leaves the
+  milestones.
+- `FOL.ZFModel.Replacement`: internal hypothesis, data conclusion; ledger row "Description".
+- Base has three chapters: `Base.DoubleNegationSheaf` (minus `Ω♯⁺`, `Ω♯⁺≡`, `↑⁺`),
+  `Base.InternalClassical` (renamed from `Base.InternalLEM`; en "Internal classical logic"),
+  `Base.Resizing` (en "Resizing principles"); the zh and ja titles are applied to the catalog in wave M5.
+  `Base.ResizedLEM` is dissolved.
+- Everything not involving resizing goes to `Base.InternalClassical`: `LEM`, `WLEM`, `bit`,
+  `bit♯` and their characterizations, `LEM→WLEM`, `lowerLEM`, `lowerWLEM`, `hasSize` and the
+  small-copy lemmas, `Stable≡`, `Extraction`, `isSheaf⁺ ⟺ Extraction`. `Bool♯` moves to
+  dev/findings.
+- `Base.Resizing`: `isEssSmall`; the truth-value chain; `PropResizing` (defined, with
+  `PropResizing↔isEquivLift`), `NullResizing`, `StableResizing`; `ΩResizing` (defined),
+  `Ω♯Resizing`, `Encoding`; the grid implications; the sheaf lift: `SheafLift` (defined),
+  `NullResizing↔SheafLift`, `StableResizing ⟺ isSheaf⁺ (Ω♯ ℓ)`; the book's assumption.
+  `CoveredResizing`, `Ω♭`, `Ω♭Resizing`, `split`, `hProp≃ΣΩ♭`, the `↑⁺` factorization,
+  `LEM♯⁺`, `WLEM♯⁺`, `module Classical` move to dev/findings.
+- Assumption gate: allowed modules become `Base.InternalClassical` and `Base.Resizing`.
+
+Waves (each: one Opus implementer, coordinator verification, one local commit; budgets and
+stop rules from `dev/cubical-agda-performance.md`, at most one Agda process per agent and two
+machine-wide):
+
+| Wave | Content | Gate |
+| --- | --- | --- |
+| M0 | Base, additive: new content in InternalLEM and Resizing (stable connectives, `classical`, `Stable≡`, `Extraction`, `isSheaf⁺`, `PropResizing`, `ΩResizing`, `lift`, `SheafLift`, the new equivalences) with trilingual prose | `make check` |
+| M1 | FOL generic over truth values: `stableTruth`, `FOL.ZFModel` over `TruthValues`, replacement with an internal hypothesis, `FOL.Absoluteness`, `Pullback`; present consumers keep `sheafTruth` | `make check`, cold time within +5 % |
+| M1.5 | Remove the M0 aliases (21.1, step 1) before any later wave spreads them | `make check` |
+| M2 | `V.Description`; `V.Model` in the stable reading; `V⊨ZF (ds)(Ω♯r)` with its ledger | `make check` |
+| M3 | L core in the stable reading (reflection, axioms, `L.Model`, choice), `nr` replaced by `ds`/`sr` | `make check` |
+| M4 | L cardinal and GCH layer in the stable reading; `L⊨GCH (ds)(Ω♯r)`; Origin statements | `make check`, `make milestone-lint` |
+| M5 | Cleanup: remove `Ω♯⁺`, `↑⁺`, unused sheaf-reading pieces; dissolve `Base.ResizedLEM`; rename `Base.InternalLEM` to `Base.InternalClassical`; final Base layout; move removed material to dev/findings; assumption policy and its tests, AGENTS.md, site docs, glossary (delete and update entries), catalog, README, browser tests | `make check`, `make milestone-lint` |
+| M6 | Prose: the three Base chapters and every chapter whose statements changed, with the summary figures of the design page | literary audit, inline-LaTeX gate |
+| M7 | Full acceptance: re-measure cold build time (`make typecheck-cold`, one process), non-blank Agda line count and peak RSS (maximum over runs, H-14), and update the README figures in place; site build, links, browser regressions | recorded in this section |
+| M8 | Hand-off: one final local commit (no push); then notify the session on `research/forcing` to back-merge `research/resizing` and start its own migration onto the new foundation | message sent and acknowledged |
+
+### 21.1 Naming and the connectives (owner, 2026-10-12)
+
+- No names with a superscript plus in the book (code, prose, glossary, catalog): no `V⁺`, `∃⁺`,
+  `isSheaf⁺` and the like. Conversation and dev/findings may use them. `ˢ` is taken by the sheaf
+  reading and is not a replacement.
+- No alias families for existing vocabulary. M0's `_∧⁺_ _⇒⁺_ ¬⁺_ ∀⁺` are aliases of
+  `_∧̃_ _⇒̃_ ¬̃_ ∀̃`, and `isSheaf⁺` of `isSheaf (ℓ-suc ℓ)`.
+- One connective family on the stable propositions `Ω♯ k` of a single level, defined by one
+  principle: each connective is the reflection of its type former (`×`, `→`, `Π`, `¬`, `⊎`, `Σ`)
+  into `Ω♯ k`. At a single level the reflection is `¬¬`, packaged as one operator
+  (working name `¬¬♯ : Type k → Ω♯ k`). Stable propositions are closed under `×`, `→`, `Π`, so
+  `∧̃ ⇒̃ ∀̃ ¬̃` stay the type formers themselves (definitional); `∨̃ ∃̃` become
+  `¬¬♯ (A ⊎ B)` and `¬¬♯ (Σ x. φ)` (the negative translation). Short lemmas make the
+  uniformity visible: `¬¬♯` is the identity on stable types, and each of `∧̃ ⇒̃ ∀̃ ¬̃` equals the
+  reflection of its type former (a path in `Ω♯ k`).
+- `∥_∥♯[_]` stays as a type former with its eliminators (`rec♯`, `bind♯`, `extract`) and for
+  the membership characterizations of `V♯` (`pair→`, `⋃→`, `ω→`, ...); a lemma pair states that
+  at a single level it agrees with `¬¬`. It no longer defines connectives.
+- Steps. (1) Wave M1.5, after M1: delete `_∧⁺_ _⇒⁺_ ¬⁺_ ∀⁺` (use the tilde names) and
+  `isSheaf⁺` (write `isSheaf (ℓ-suc ℓ)`); the stable `∨`/`∃` live only as fields of
+  `stableTruth` until step 2; lemma names lose the plus. (2) Wave M5, after L has moved: verify
+  that FOL, V and L use no two-level connectives, restrict `Connectives` to one level, redefine
+  `∨̃ ∃̃` through `¬¬♯`, delete `sheafTruth` and the two-level variant (to dev/findings).
+- `Separated` (two points of a sheaf one level up, separated by a small predicate, give
+  `StableResizing`) becomes a visible named lemma in `Base.Resizing` (M5); `V.Description`
+  derives `Description → StableResizing` as its instance at `∅`, `{∅}`, `∅ ∈ _` (M2).
+
+### 21.2 Two readings stay; the remaining plus names (owner, 2026-10-13)
+
+- Option A adopted. M3 proved that under the description principle a sheaf existential over `L`
+  with a stable body is stable (`stable∃L`), so the sheaf and stable readings agree on every
+  formula over `L` (`agree`; `agreeΔ₀` with `Ω♯Resizing` alone). L's internal chapters keep the
+  sheaf reading (strong existence); the model theorems use the stable reading.
+- This replaces step (2) of 21.1: `Connectives` keeps its two levels and serves the sheaf reading;
+  `∨̃ ∃̃` keep their definitions through `∥_∥♯[_]`; `sheafTruth` stays. The stable reading has no
+  named connective family: `stableTruth` writes its disjunction and existence with `¬¬♯`. The
+  single principle is presented as: a connective is the reflection of its type former; the
+  reflector depends on the test level (the higher inductive `∥_∥♯[ ℓ ]` one level down, `¬¬` at
+  the same level).
+- The qualified modules `V.Description.Stable` and `L.Constructible.Stable` are the final names of
+  the stable-reading structures.
+- Wave M5b removes the remaining plus names from the book: `Ω♯⁺ ℓ` is written out as
+  `hProp♯ ℓ (ℓ-suc ℓ)` (no abbreviation, as for `isSheaf (ℓ-suc ℓ)`), `Ω♯⁺≡` and `inD⁺` get plain
+  names, and the reader term "Ω⁺-resizing" is deleted: the composite it named is
+  `PropResizing` together with `ΩResizing` (the top row of the grid, middle and right; de Jong and
+  Escardó's Ω-resizing), stated in prose without a symbol. The grid's top-right cell is
+  `ΩResizing` (`hProp ℓ` essentially small), which alone does not give the description principle.
+
+
+### 21.3 Acceptance (M7, 2026-10-13, at 2d2ee764 plus the fixture edits below)
+
+Logs, scripts and screenshots are under `_build/m7/`.
+
+**Measurements** (no other Agda process on the machine; one process from this wave).
+- `make typecheck-cold`, three sequential runs, each under `/usr/bin/time -l`, all exit 0.
+  Agda time from `_build/benchmarks/typecheck-cold.time`, RSS from the outer `time -l`:
+
+  | Run | Agda real | Outer real | Max RSS |
+  | --- | --- | --- | --- |
+  | 1 | 132.83 s | 133.04 s | 1,753,399,296 B (1.63 GiB) |
+  | 2 | 131.56 s | 131.74 s | 1,801,273,344 B (1.68 GiB) |
+  | 3 | 134.50 s | 134.69 s | 1,801,273,344 B (1.68 GiB) |
+
+  README figure: median 132.83 s, maximum RSS 1.68 GiB (H-14). Spread 2.2 %.
+- `.venv/bin/python scripts/gate/count-agda.py`: 123 modules, 27,479 nonblank code lines
+  (27,825 code, 147,000 physical).
+- Dependency graph: `scripts/README.md` documents no command for the graph figures. They were
+  computed with `outcrop.core.source_syntax.imports` and
+  `outcrop.site.dependency_graph.reduced_edges` over `src/` (script `_build/m7/graph_metrics.py`),
+  which reproduces the recorded 2026-10-11 figures exactly at 1c8c443c (123, 1,694, 231, 33).
+  Now: 123 chapters, 1,780 unique direct imports, 237 transitively reduced edges, longest chain
+  33 modules. The site build's depmap reports the same 1,780 edges.
+- `README.md`, `docs/zh/README.md` and `docs/ja/README.md`: the two metric paragraphs updated in
+  place, dated 2026-10-13. `make docs-prose-gate` exit 0.
+
+**Site build.** `make site SITE_OUT=_build/site-m7 AGDA_JOBS=1` exit 0, 1,091 s, peak RSS
+2.35 GiB (the cache found changed Agda inputs and rebuilt the compiler evidence and semantic
+products). 265 modules (123 internal) × 3 languages; runtime `0116a1f9f69bf7e3`.
+`outcrop check-links _build/site-m7` exit 0: 1,243,134 relative links across 803 pages,
+0 broken. `outcrop check-search _build/site-m7` exit 0: 55,410 entries, 93,054 destinations,
+0 broken.
+
+**Browser fixtures.** Server `scripts/tests/serve-boilerplate-regression.py --site
+_build/site-m7 --port 18791`; Playwright 1.56.1 headless Chromium 141.0.7390.37, 1280 × 900,
+run sequentially (`_build/m7/fixtures.cjs`). First run: 10 of 13 passed. Three fixtures asserted
+content that the route-2 waves removed; each target was replaced by a current equivalent, no
+assertion removed or loosened:
+- `browser-boilerplate.html`, "modal mirrors full article tables": the modal shows
+  `Base.DoubleNegationSheaf` (since e1618ff9) but the count was compared with the fixture's main
+  page, now `Base.Resizing`, which has no table since M6a. The comparison now uses the displayed
+  article (`sheafDoc`), still requiring equality and at least one table.
+- `browser-code-padding.html`: the nested anchor line `back : (u : Σ[ R ∶ Ω♯ ℓ ] Fibre R) →`
+  left the book in M5a (now `dev/findings/resizing/probes/OuterPart.agda`); replaced by the
+  nested line `glueHProp♯ : (P : hProp ℓ₀) → isIrrefutable P →` in
+  `Base.DoubleNegationSheaf`, which overflows in a fold at both 390 and 900 px.
+- `browser-mobile-reader.html`: the applied projection `nr A nA .fst` is gone from
+  `Base.Resizing` prose; replaced by `pr A .fst` there. The fullscreen and modal-restoration
+  section needs a chapter whose last AST code lies near the bottom; `Base.Resizing` now ends with
+  figures and prose (last leaf at 72 % of the page, the check needs 80 %), and its QED theorem
+  `WLEM♯⁺→StableResizing` left the book in M5a. The section now loads
+  `Base.InternalClassical` (last leaf at 88 %) with the QED theorem `LEM→WLEM`.
+
+Final run, all 13 pass:
+
+| Route | Result |
+| --- | --- |
+| /regression | PASS 134/134 |
+| /padding-regression | PASS 240/240, nested coverage |
+| /directory-regression | PASS 127/127 |
+| /appearance-regression | PASS 136/136 |
+| /universe-regression | PASS 72/72 |
+| /fonts-regression | PASS 15/15 |
+| /mobile-reader | PASS 73 |
+| /header-shell-regression | PASS |
+| /punctuation-regression | PASS |
+| /notes-regression | PASS |
+| /mathematical-notation-regression | PASS 77/77 |
+| /projection-regression (Outcrop) | PASS 606 |
+| /ask-ai-regression (Outcrop) | PASS 7/7 |
+
+The padding fixture's result POST exceeds the server's 64 KiB limit and gets HTTP 400 (console
+error only; the fixture result is unaffected).
+
+**Interactive acceptance** (`_build/m7/accept.cjs`, results in `_build/m7/accept.json`,
+screenshots in `_build/m7/shots/`, `_build/m7/shots-narrow/`, `_build/m7/sheets/`). Headless
+Chromium with real input events; the narrow runs use touch emulation. This is not real iPhone
+Safari evidence.
+- Pages: `Base.DoubleNegationSheaf`, `Base.InternalClassical`, `Base.Resizing`, `V.Description`,
+  `V.Model`, `L.Model`, `Origin` (`index`); en, zh, ja; 1280 × 900 desktop and 390 × 844 touch;
+  light and dark preference: 84 loads, all HTTP 200, dark applied exactly in the dark runs, no
+  page-level horizontal overflow, no broken images.
+- Code hover: three identifiers per load (mouse hover on desktop, tap on touch), 252 of 252
+  showed a type (name popup or type inspector); no first tap opened a modal.
+- Definition modal (desktop click on a code identifier): 42 loads, 41 ready on the first run with
+  the right localized title and URL unchanged; the 42nd (`V.Model`, zh, dark) hit a transient
+  local-server connection reset and passed on rerun.
+- Search, from `Base.Resizing`, desktop and touch, en/zh/ja, queries `Description`, `¬¬♯`,
+  `Separated`, `描述原理`: 24 of 24 returned results (first hits `V.Description` `Description`,
+  `Base.InternalClassical` `¬¬♯`, `Base.Resizing` `Separated`, zh `V.Description` chapter); the
+  first result navigated each time and the target anchor existed in all 18 results with a hash.
+- Figures: 8 figures (2 + 1 + 5) in the three Base chapters, screenshots for every language,
+  width and theme, reviewed visually; a geometry check compared every positioned label with the
+  SVG box containing it at 1600, 1280, 1024, 900, 768, 600, 480 and 390 px. Captions lie inside
+  their figures; no figure is clipped or leaves the page.
+
+**Defects found (not fixed).**
+- `Base.Resizing`, figure `fig-copies-and-sheaf-lifts`, en only, desktop widths 900 to 1600 px,
+  both themes: the second line of the `Separated` box (`isSheaf (ℓ+1) X, S a₀, ¬ S a₁ ⇒
+  StableResizing ℓ`) fills its 304 px box with 0.2 px margins (1.4 px at 900 px), so the text
+  touches both borders and the incoming arrowhead. zh and ja have wider columns and pass.
+  Screenshot `_build/m7/shots/Base.Resizing-en-desktop-light-fig2.png`, zoom
+  `_build/m7/sheets/zoom-fig2-en-desktop.png`.
+- `Base.Resizing`, figure `fig-base-summary`, 390 px, all languages: in the stacked layout the
+  arrows into and out of the dashed frames (`Description ℓ`, `Ω♯Resizing ℓ`) cross the dashed
+  border and touch the inner box (cosmetic). Zoom `_build/m7/sheets/zoom-fig4-en.png`.
+- `site/project.json` (Ask AI guide and project texts, lines 71, 79, 95, 111) still says the
+  milestones need null resizing `NullResizing ℓ` and Ω♯-resizing; the code assumes
+  `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`.
+- Observation: some definitions have no `data-name` on their defining anchors (for example
+  `isSheaf↔Extraction`, `LEM↔isEquivBit`, `classical`, `Extraction` in
+  `Base.InternalClassical`), while others do. Hover and the modal work for them; only fixtures
+  that look definitions up by `data-name` are affected. Not investigated further.
+
+**Not covered.** Real iPhone Safari and desktop WebKit (only Chromium ran); the dependency graph
+page, routes and Ask AI beyond their fixtures; keyboard-only navigation beyond the fixtures.
+Harness note: in headless Chromium, a Playwright element screenshot taller than the viewport
+overrides the device metrics and flips the `(hover: none), (pointer: coarse)` query to false,
+after which a tap behaves as a desktop click. Touch checks therefore ran before any figure
+screenshot, and narrow figure screenshots use a 390 × 1400 viewport.
+
+Coordinator follow-up (2026-10-13): defects 1 and 2 fixed in the figure generator (the `Separated`
+box widened from 330 to 400 units; the narrow chains of `fig-base-summary` spaced 26 instead of 18
+units so that arrows stop outside the dashed frames), re-placed into `Base.Resizing` and inspected
+in a semantics-free preview at 1280 and 390 px (en, light); defect 3 fixed in `site/project.json`
+(the Ask AI guide and project texts in en, zh, ja now name the description principle and
+Ω♯-resizing). Observation 4 (definitions without `data-name`) is left for an Outcrop review.
+
+### 21.4 Correction of the naming rule; single-reading assessment (owner, 2026-10-13)
+
+- The owner's rule was misread in 21.1/21.2. It means: do not add new names with a superscript plus
+  without need; it does not mean removing the plus names the book already had. Wave M5b removed
+  pre-existing names under the misreading; they are restored: `Ω♯⁺ ℓ = hProp♯ ℓ (ℓ-suc ℓ)` (591
+  occurrences before M5b), `Ω♯⁺≡` (234), `inD⁺` (13), and the reader term "Ω⁺-resizing"
+  (`proposition-universe-resizing`), together with prose that M5b reworded only because of the
+  rule. The other removals stand: M0's connective aliases (an alias family, removed in M1.5 for
+  that reason) and the material that left the book with `Base.ResizedLEM` (planned in 21).
+- The owner leans towards migrating L's internal chapters to the single stable reading (option B,
+  reversing 21.2 option A) and asks for an assessment first.
+
+- `isSheaf⁺` is not restored (owner, 2026-10-13): a concept gets its own name only when it is used
+  often and its arguments cannot simply be written or inferred. `isSheaf (ℓ-suc ℓ) X` occurs in 10
+  code lines (Base.Resizing 6, Base.InternalClassical 3, V.Description 1).
+
+### 21.5 Option C, C' and the strong/weak marks (owner, 2026-10-13)
+
+- Option C adopted (two forms in code, one logic in the exposition: the stable reading is the logic
+  of set theory, the sheaf reading is the strong form a construction provides). Option D (all
+  strong) is recorded in dev/findings (`principles/strong-reading-under-description.md`, probe
+  `StrongReadingV.agda`, commit 46e08dc5).
+- C': the theory of ordinals and rank moves to V regardless of C/D (it is about V♯, not L):
+  transitive sets and `IsOrd` from `L.Constructible`, `L.Ordinal`, `L.Ordinal.Linear`, `L.Rank`
+  become V chapters before `V.Description`; the least ordinal as data (`describeLeastOrd`, the
+  generic part of `L.Stage`) moves to `V.Description`.
+- Marks (scheme 1): a tilde marks the strong form (sheafification), a bar marks the weak form
+  (¬¬-closure), on exactly the notions that differ: `∨̃`/`∨̄`, `∃̃`/`∃̄`, satisfaction `⊨̃`/`⊨̄`,
+  semantic brackets `⟦_⟧̃`/`⟦_⟧̄`, structures `𝒮̃ᵥ`/`𝒮̄ᵥ` and `𝒮̃ʟ`/`𝒮̄ʟ` (strong side renamed too,
+  for symmetry). `∧̃ ⇒̃ ¬̃ ∀̃` are shared (the same function in both forms). Truth-value types stay
+  `Ω♯⁺ ℓ` and `Ω♯ (ℓ-suc ℓ)`. The `Stable.` prefixes and chapter-local aliases (`SV.stable∈`,
+  `⊨ᵐ`) go. Outcrop must render every mark exactly above its base (owner: `⊨̃` and `⟧̃` do not
+  without special handling): extend the operator font and the grapheme wrapper.
+- Order: W1 Outcrop rendering (with the choice between U+0304 and U+0305 for the bar) in parallel
+  with W2 (C'); then W3 the renames; W4 the option-C prose (Base chapters 1 and 2 from the reviewed
+  draft, then the other chapters' wording); then M7 re-measurement and acceptance; then M8.
+
+### 21.6 Acceptance after option C (M7 second pass, 2026-10-13, at bdd707a7 plus the fixture edits below)
+
+Logs, scripts, screenshots and contact sheets are under `_build/m7final/`.
+
+**Measurements** (no other Agda process on the machine before or during each run; one process
+from this wave).
+- `make typecheck-cold`, three sequential runs, each under `timeout 600 /usr/bin/time -l`
+  (`_build/m7final/cold3.sh`), all exit 0. Agda time from `_build/benchmarks/typecheck-cold.time`,
+  RSS from the outer `time -l`:
+
+  | Run | Agda real | Outer real | Max RSS |
+  | --- | --- | --- | --- |
+  | 1 | 128.25 s | 128.47 s | 1,812,250,624 B (1.69 GiB) |
+  | 2 | 123.34 s | 123.53 s | 1,849,524,224 B (1.72 GiB) |
+  | 3 | 123.86 s | 124.04 s | 1,849,540,608 B (1.72 GiB) |
+
+  README figure: median 123.86 s, maximum RSS 1.72 GiB (H-14). Spread 4.0 %.
+- `.venv/bin/python scripts/gate/count-agda.py`: 123 modules, 27,412 nonblank code lines
+  (27,758 code, 146,765 physical).
+- Dependency graph (`_build/m7/graph_metrics.py .`, the 21.3 method): 123 chapters, 1,782 unique
+  direct imports, 230 transitively reduced edges, longest chain 35 modules. The site build's
+  depmap reports the same 1,782 edges.
+- `README.md`, `docs/zh/README.md`, `docs/ja/README.md`: the two metric paragraphs updated in
+  place, dated 2026-10-13. `make docs-prose-gate` exit 0.
+
+**Site build.** `make site SITE_OUT=_build/site-final2 AGDA_JOBS=1` under `timeout 3000
+/usr/bin/time -l`: exit 0, 1,009.80 s, peak RSS 2,515,697,664 B (2.34 GiB). The cache could not
+relocate the compiler evidence ("position 6778 is outside Agda code"), so it rebuilt the evidence
+and the semantic products. 265 modules (123 internal) × 3 languages, 369 Markdown twins; runtime
+`a207ca1b2decad72`. `outcrop check-links _build/site-final2` exit 0: 1,239,384 relative links
+across 803 pages, 0 broken. `outcrop check-search _build/site-final2` exit 0: 55,356 entries,
+92,916 destinations, 0 broken.
+
+**Browser fixtures.** Server `scripts/tests/serve-boilerplate-regression.py --site
+_build/site-final2 --port 18797`; Playwright 1.56.1, 1280 × 900, run sequentially
+(`_build/m7final/fixtures.cjs`, results `_build/m7final/fixtures/`). Changes:
+- `serve-boilerplate-regression.py`: Outcrop's `tests/browser-marked-operators.html` registered
+  as `/marked-operators-regression` (W1 had left it unregistered).
+- `browser-mobile-reader.html`: the Origin milestone link used for the first L tap is now
+  `data-name="𝒮̄ʟ"`; W4 moved Origin's theorem links from `𝒮̃ʟ` to `𝒮̄ʟ` and no `𝒮̃ʟ` link remains
+  in `#milestones`. Same assertion, same chapter link target (`L.Constructible#25847`).
+- `/directory-regression` now has 126 checks (127 in 21.3): a committed fixture edit (R1) lists two
+  Origin term links instead of three. Not changed here.
+
+| Route | Chromium 141.0.7390.37 | WebKit 26.0 |
+| --- | --- | --- |
+| /regression | PASS 134/134 | PASS 134/134 |
+| /padding-regression | PASS 243/243, nested coverage | PASS 243/243, nested coverage |
+| /directory-regression | PASS 126/126 | PASS 126/126 |
+| /appearance-regression | PASS 136/136 | PASS 136/136 |
+| /universe-regression | PASS 72/72 | PASS 72/72 |
+| /fonts-regression | PASS 15/15 | PASS 15/15 |
+| /mobile-reader | PASS 73 (first run FAIL, fixed by the 𝒮̄ʟ edit) | FAIL at "ordinary disables automatic text inflation" |
+| /header-shell-regression | PASS | PASS |
+| /punctuation-regression | PASS | PASS |
+| /notes-regression | PASS | PASS |
+| /mathematical-notation-regression | PASS 77/77 | PASS 77/77 |
+| /projection-regression (Outcrop) | PASS 606 | PASS 606 |
+| /ask-ai-regression (Outcrop) | PASS 7/7 | PASS 7/7 |
+| /marked-operators-regression (Outcrop) | PASS 19/19 | PASS 19/19 |
+
+The WebKit mobile-reader failure is an engine limit, not a regression: desktop WebKit 26.0 does
+not support `text-size-adjust` (`CSS.supports` false for both spellings, computed value empty;
+probe `_build/m7final/wk-tsa.cjs`). Every earlier check of that fixture passed in WebKit,
+including the touch, rotation, modal and fullscreen sections. The assertion was not changed.
+
+**Interactive acceptance** (`_build/m7final/accept.cjs`, results `accept.json`, screenshots
+`shots/`). Headless Chromium 141 with real input events; the narrow runs use touch emulation.
+- Pages: `Base.DoubleNegationSheaf`, `Base.InternalClassical`, `Base.Resizing`, `V.Ordinal`,
+  `V.Rank`, `V.Description`, `V.Model`, `L.Constructible`, `L.Model`, `Origin` (`index`); en, zh,
+  ja; 1280 × 900 desktop and 390 × 844 touch; light and dark: 120 loads, all HTTP 200, dark
+  applied in all 60 dark loads, no page-level horizontal overflow, no broken image, no page error.
+- Code hover: 504 hovers or taps (the named definitions below plus three spread identifiers per
+  load); 498 showed a type. The 6 misses are one defect (below). No first tap opened a modal.
+  Named: `_∨̃_`, `∃̃[]-syntax` (DoubleNegationSheaf), `_∨̄_`, `∃̄[]-syntax` (InternalClassical),
+  `𝒮̃ᵥ` (V.Ordinal, V.Rank, V.Model), `𝒮̄ᵥ` (V.Description), `𝒮̃ʟ`, `𝒮̄ʟ` (L.Constructible,
+  L.Model): 144 of 144 showed their types. `_⊨̄_`, `_⊨̃_` occur in code only as infix `⊨̄`, `⊨̃`
+  and were hovered in the marks pass (types `(Formula K₁ n → Ω♯ (ℓ-suc ℓ))`, `Formula K₁ n →
+  Ω♯⁺ ℓ`).
+- Definition modal (desktop click on a cross-page identifier): 60 of 60 ready with the localized
+  title, page URL unchanged.
+- Search, from `Base.Resizing`, desktop and touch, en/zh/ja, queries `∨̄`, `Description`, `¬¬♯`,
+  `Separated`, `描述原理`, `V.Ordinal`: 36 of 36 returned results (first hits
+  `Base.InternalClassical` `_∨̄_`, `V.Description` `Description`, `Base.InternalClassical` `¬¬♯`,
+  `Base.Resizing` `Separated`, zh `V.Description` chapter, the `V.Ordinal` chapter in the current
+  language); the first result navigated every time and all 24 targets with a hash exist.
+- Mark wrapping: no `∨ ∃ ⊨ ⟧ 𝒮` cluster with a tilde or macron was left outside a
+  `.marked-operator` span on any of the 120 loads.
+- Figures: 96 figure screenshots; the overlap heuristic gives the same candidates as in 21.3
+  (KaTeX-internal nesting) except one more in `fig-internal-classical-summary` en, whose classical
+  box gained a second line in W4; reviewed visually, no overlap or clipping.
+
+**Marks** (`_build/m7final/marks.cjs`, `figmarks.cjs`, `sheets.py`; data `marks-chromium.json`,
+`marks-webkit.json`, `figmarks.json`, summary `centring-summary.txt`). At 4× device pixels,
+every marked span on the nine pages that have marks (`Base.Resizing` has none) in seven
+configurations (en/zh/ja desktop light, en desktop dark, en narrow light, zh and ja narrow dark),
+on code blocks, inline code, prose links, figures, hover popups (identifiers whose types carry
+marks), the definition modal (36 modals, all containing marks) and the search results for `∨̄`. A
+close-up with context is taken first; then all other text, backgrounds and borders are made
+transparent and the W1 split (mark band above a blank row, base band below; for `𝒮` the
+upper-half ink centroid) gives the offset.
+- Chromium: 2,480 samples (code 959, prose 483, inline 147, modal 692, figure 56, popup 59,
+  search 17). Every span uses the marked-operator face. Max |dx| 0.0098 em for `∨̃ ∨̄ ∃̃ ∃̄ ⊨̃ ⊨̄
+  ⟧̃ ⟧̄` and the shared marks, 0.0131 em for `𝒮̃ᵥ`, 0.0113 for `𝒮̄ᵥ`, 0.0073 for `𝒮̃ʟ` and `𝒮̄ʟ`;
+  minimum gap 0.047 em; every mark centre lies within its base. 67 samples were not measurable
+  (search rows and popup lines outside the visible scroll area: offscreen or no ink); harness.
+- WebKit 26.0 (en desktop light, ja narrow dark): 681 samples, max |dx| ≤ 0.016 em, except one
+  popup `𝒮̃ᵥ` (-0.139 em) where the line above intruded into the clip and 5 popup samples whose
+  clip met an AST outline; the close-ups of all six show the mark correctly placed.
+- Contact sheets: `_build/m7final/sheets/or.png`, `exists.png`, `sat.png`, `brackets.png`,
+  `S_V.png`, `S_L.png` (Outcrop face), `figures-katex.png` (KaTeX accents in figures and
+  figure-explanation math).
+
+**Defects found (not fixed).**
+- KaTeX accents in figures (book content). `Base.InternalClassical`, figure
+  `fig-internal-classical-summary`, box `classical`, all languages, widths and themes: in
+  `A \bar\vee B` the bar sits on the tips of ∨ (gap 0.025 to 0.07 em, merged in some narrow and
+  dark renderings), so the symbol reads as ∇ or ▽ rather than ∨̄. In the same figure and in
+  `Base.DoubleNegationSheaf` `fig-dns-summary`, the tilde of `\tilde\Rightarrow` (and at 390 px
+  of `\tilde\wedge`, `\tilde\vee`) touches the base. Close-ups `_build/m7final/figmarks/`, sheet
+  `sheets/figures-katex.png`, page shot `shots/Base.InternalClassical-en-desktop-light-fig0.png`.
+  The Outcrop marked-operator face does not apply inside KaTeX.
+- Links inside submodule fold headings (`summary.submodule-fold-heading`), for example
+  `Base.DoubleNegationSheaf` `module _ {ℓ} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) …`, all languages and
+  themes: a touch tap navigates to the target page at once (no persistent hover), and a desktop
+  click navigates instead of opening the definition modal. Steps: 390 px touch, tap `Type` in
+  that header, the page goes to `Base.Prelude#6230`. Reproduced for `Level`, `Type`, `isSheaf`,
+  `hProp`, `⟨` at fold depths 1 and 2; also present in the 21.3 build (`_build/site-m7`), so not
+  caused by the waves. Probes `_build/m7final/probe-type*.cjs`, screenshot
+  `probe-type-fresh.png`. Framework (Outcrop) behavior; it accounts for the 6 hover misses.
+- `scripts/README.md` lists only 8 of the 15 fixture routes (no `/header-shell-regression`,
+  `/punctuation-regression`, `/notes-regression`, `/mathematical-notation-regression`,
+  `/projection-regression`, `/marked-operators-regression`); outside this wave's writable paths.
+
+**Not covered.** Real iPhone Safari (Chromium and desktop WebKit only; touch is emulated);
+interactive acceptance and the full marks pass ran in Chromium, WebKit only for the fixtures and
+two marks configurations. Popups carrying `∨̃ ∨̄ ∃̃ ⟧̃ ⟧̄ 𝒮̃ʟ 𝒮̄ʟ` were not found by the sampled
+identifiers (popups carrying `∃̄ ⊨̃ ⊨̄ 𝒮̃ᵥ 𝒮̄ᵥ` were measured); search results carried `∨̄ ∃̄ ¬̃`
+only. The dependency graph page, routes and Ask AI only through their fixtures; keyboard-only
+navigation only through the fixtures.
+
+### 21.7 Close of the route-2 migration (2026-10-13)
+
+- W5 (bba146ff): marked operators in the Base figures drawn by the marked-operator face; verified on
+  a full production build (`make site SITE_OUT=_build/site-w5final`, exit 0; check-links 1,239,390
+  links, 0 broken; `Base.InternalClassical` figure in zh 1280 light and en 390 dark, 88 marked spans).
+- Figures of record are those of 21.6 (bdd707a7; W5 changed no Agda code): 27,412 nonblank code
+  lines, 123.86 s cold typecheck (median of three), 1.72 GiB peak RSS.
+- Open, outside the migration: the Outcrop fold-heading link defect (21.6, defect 2); whether
+  "strong form" becomes a glossary term (owner).
+- M8: final local commit; the `research/forcing` session is asked to back-merge `research/resizing`
+  and start its own migration onto this foundation. Nothing is pushed; the merge into `main` stays
+  gated on the owner's acceptance and the human review of the first ten Base chapters.

@@ -20,7 +20,7 @@ open import FOL.Syntax
 ```
 
 <!--en-->
-The preceding chapter fixed which formulas can be written; it did not say what makes one true. The book needs more than one notion of truth: the propositions of the host, and the propositions of the logic built on sheaves. Rather than fix one, this chapter states what any notion of truth must provide for first-order formulas to be interpreted, and proves once, for all such notions, the facts about interpretation that the later chapters use. We introduce substitutions of terms for variables, define [truth-value objects]{.term-ref #truth-value-object} and [hyperdoctrines]{.term-intro #hyperdoctrine}, interpret formulas and prove the substitution lemma, and show that a map between hyperdoctrines preserves the interpretation of a formula as soon as it commutes with the quantifiers in it. The chapter answers three questions:
+The preceding chapter fixed which formulas can be written; it did not say what makes one true. The book needs more than one notion of truth: the propositions of the host, and the propositions of the logic built on [sheaves]{.term-ref #sheaf}. Rather than fix one, this chapter states what any notion of truth must provide for first-order formulas to be interpreted, and proves once, for all such notions, the facts about interpretation that the later chapters use. We introduce substitutions of terms for variables, define [truth-value objects]{.term-ref #truth-value-object} and [hyperdoctrines]{.term-intro #hyperdoctrine}, interpret formulas and prove the [substitution lemma]{.term-ref #substitution}, and show that a map between hyperdoctrines preserves the interpretation of a formula as soon as it commutes with the quantifiers in it. The chapter answers three questions:
 
 - What structure on truth values is needed to interpret connectives and quantifiers?
 - How does substituting terms into a formula affect its interpretation?
@@ -28,7 +28,7 @@ The preceding chapter fixed which formulas can be written; it did not say what m
 
 The Prelude's names for the logical operations are hidden in this chapter, because the two interfaces below declare operations with the same names; outside them those operations are used with a module name in front.
 <!--zh-->
-上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在[层]{.term-ref #sheaf}之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明代入引理，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
+上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在[层]{.term-ref #sheaf}之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明[代入引理]{.term-ref #substitution}，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
 
 - 解释联结词与量化需要真值上的什么结构？
 - 把项代入公式会怎样影响它的解释？
@@ -36,7 +36,7 @@ The Prelude's names for the logical operations are hidden in this chapter, becau
 
 本章隐藏了基础词汇中逻辑运算的名字，因为下面两个接口声明了同名的运算；在接口之外使用这些运算时，前面要加上模块名。
 <!--ja-->
-前章は書ける論理式を定めたが、何が論理式を真にするかは述べなかった。本書は真の概念を一つ以上必要とする。ホストの命題と、[層]{.term-ref #sheaf}の上に築いた論理の命題である。本章はどれか一つに固定せず、一階論理式を解釈するためにどの真の概念も備えるべきものを述べ、後の章で使う解釈の性質を、そのようなすべての概念について一度に証明する。項の変数への代入を導入し、[真理値対象]{.term-ref #truth-value-object}と[ハイパードクトリン]{.term-intro #hyperdoctrine}を定義し、論理式を解釈して代入補題を証明し、ハイパードクトリンの間の写像が、論理式に現れる量化と可換でありさえすればその論理式の解釈を保つことを示す。本章は三つの問いに答える。
+前章は書ける論理式を定めたが、何が論理式を真にするかは述べなかった。本書は真の概念を一つ以上必要とする。ホストの命題と、[層]{.term-ref #sheaf}の上に築いた論理の命題である。本章はどれか一つに固定せず、一階論理式を解釈するためにどの真の概念も備えるべきものを述べ、後の章で使う解釈の性質を、そのようなすべての概念について一度に証明する。項の変数への代入を導入し、[真理値対象]{.term-ref #truth-value-object}と[ハイパードクトリン]{.term-intro #hyperdoctrine}を定義し、論理式を解釈して[代入補題]{.term-ref #substitution}を証明し、ハイパードクトリンの間の写像が、論理式に現れる量化と可換でありさえすればその論理式の解釈を保つことを示す。本章は三つの問いに答える。
 
 - 結合子と量化を解釈するには、真理値にどんな構造が必要か。
 - 論理式に項を代入すると、その解釈はどう変わるか。
@@ -272,19 +272,19 @@ Under a quantifier it continues with the lifted substitution `⇑ σ`{.Agda}; a 
 <!--en-->
 ## [Truth-value objects]{.term-intro #truth-value-object}
 
-The simplest notion of truth gives each formula, in each environment, a truth value. A truth-value object collects what such a set of truth values must provide: each truth value has an underlying proposition, the connectives have their introduction and elimination rules, and there are quantifiers over the carrier `S`{.Agda} of a structure. Disjunction and existence are eliminated only into truth values, which is exactly what both the host propositions and those of the sheaf logic allow.
+The simplest notion of truth gives each formula, in each environment, a truth value. A truth-value object collects what such a set of truth values must provide: each truth value has an underlying proposition, the connectives have their introduction and elimination rules, and there are quantifiers over the carrier `S`{.Agda} of a [structure]{.term-ref #structure}. Disjunction and existence are eliminated only into truth values, which is exactly what both the host propositions and those of the [sheaf logic]{.term-ref #sheaf} allow.
 
 **Definition** (`TruthValues`{.Agda}) A truth-value object over a carrier `S`{.Agda} is a set `Ω`{.Agda} with the following data.
 <!--zh-->
 ## [真值对象]{.term-intro #truth-value-object}
 
-最简单的真的概念是在每个环境中给每个公式一个真值。真值对象汇集这样一个真值集合必须提供的东西：每个真值有[底层]{.gloss}命题，联结词有各自的引入与消去规则，并且有结构载体 `S`{.Agda} 上的量化。析取与存在只消去到真值中，这正是宿主命题与[层]{.term-ref #sheaf}逻辑中的命题都允许的。
+最简单的真的概念是在每个环境中给每个公式一个真值。真值对象汇集这样一个真值集合必须提供的东西：每个真值有[底层]{.gloss}命题，联结词有各自的引入与消去规则，并且有[结构]{.term-ref #structure}载体 `S`{.Agda} 上的量化。析取与存在只消去到真值中，这正是宿主命题与[层]{.term-ref #sheaf}逻辑中的命题都允许的。
 
 **定义** (`TruthValues`{.Agda}) 载体 `S`{.Agda} 上的真值对象是一个带有以下资料的集合 `Ω`{.Agda}。
 <!--ja-->
 ## [真理値対象]{.term-intro #truth-value-object}
 
-最も単純な真の概念は、各環境で各論理式に真理値を与える。真理値対象は、そのような真理値の集合が備えるべきものをまとめる。各真理値には基礎命題があり、結合子にはそれぞれの導入則と除去則があり、構造の台 `S`{.Agda} の上の量化がある。選言と存在は真理値へのみ除去される。これはまさに、ホストの命題と[層]{.term-ref #sheaf}の論理の命題の両方が許すことである。
+最も単純な真の概念は、各環境で各論理式に真理値を与える。真理値対象は、そのような真理値の集合が備えるべきものをまとめる。各真理値には基礎命題があり、結合子にはそれぞれの導入則と除去則があり、[構造]{.term-ref #structure}の台 `S`{.Agda} の上の量化がある。選言と存在は真理値へのみ除去される。これはまさに、ホストの命題と[層]{.term-ref #sheaf}の論理の命題の両方が許すことである。
 
 **定義** (`TruthValues`{.Agda}) 台 `S`{.Agda} の上の真理値対象とは、次のデータをもつ集合 `Ω`{.Agda} である。
 <!--/-->
@@ -412,11 +412,11 @@ The quantifiers take a family of truth values over the carrier. The existential 
 ```
 
 <!--en-->
-The host propositions form a truth-value object over any carrier, and so do the propositions of the sheaf logic; when propositions are resized, the latter form a classical one.
+The host propositions form a truth-value object over any carrier, and so do the propositions of the [sheaf logic]{.term-ref #sheaf}; when propositions are resized, the latter form a classical one.
 
 ## Hyperdoctrines
 
-A truth-value object interprets a formula in one environment at a time. Collecting these values over all environments gives a predicate on the contexts of `n`{.Agda} variables. A hyperdoctrine takes such predicates as primitive: for each context it has a [Heyting algebra]{.term-intro #heyting-algebra} of predicates, it moves predicates between contexts along substitutions, and it has quantifiers that remove the last variable of a context. In categorical terms it is a [presheaf]{.term-intro #presheaf} of Heyting algebras over contexts whose quantifiers are adjoint to reindexing; the notion is due to Lawvere, under the name hyperdoctrine. The presentation below states every operation as a rule of the logic.
+A truth-value object interprets a formula in one environment at a time. Collecting these values over all environments gives a predicate on the contexts of `n`{.Agda} variables. A hyperdoctrine takes such predicates as primitive: for each context it has a [Heyting algebra]{.term-intro #heyting-algebra} of predicates, it moves predicates between contexts along substitutions, and it has quantifiers that remove the last variable of a context. In categorical terms it is a [presheaf]{.term-intro #presheaf} of Heyting algebras over contexts whose quantifiers are adjoint to [reindexing]{.term-ref #reindexing}; the notion is due to Lawvere, under the name hyperdoctrine. The presentation below states every operation as a rule of the logic.
 
 **Definition** (`Hyperdoctrine`{.Agda}) A first-order hyperdoctrine for the constants `K`{.Agda} consists of the following data.
 <!--zh-->
@@ -424,15 +424,15 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 ## 语境谓词预层
 
-真值对象一次在一个环境中解释公式。把所有环境上的这些值汇集起来，就得到含 `n`{.Agda} 个变元的语境上的谓词。语境谓词预层把这样的谓词当作原始概念：每个语境上有谓词构成的[海廷代数]{.term-intro #heyting-algebra}，谓词沿代入在语境之间移动，并且有去掉语境最后一个变元的量化。语境谓词预层是语境上的海廷代数的[预层]{.term-intro #presheaf}，量化是重新索引的伴随；这一概念由 Lawvere 提出，原名 hyperdoctrine。下面的表述把每个运算都写成逻辑规则。
+真值对象一次在一个环境中解释公式。把所有环境上的这些值汇集起来，就得到含 `n`{.Agda} 个变元的语境上的谓词。语境谓词预层把这样的谓词当作原始概念：每个语境上有谓词构成的[海廷代数]{.term-intro #heyting-algebra}，谓词沿代入在语境之间移动，并且有去掉语境最后一个变元的量化。语境谓词预层是语境上的海廷代数的[预层]{.term-intro #presheaf}，量化是[重新索引]{.term-ref #reindexing}的伴随；这一概念由 Lawvere 提出，原名 hyperdoctrine。下面的表述把每个运算都写成逻辑规则。
 
 **定义** (`Hyperdoctrine`{.Agda}) 常元为 `K`{.Agda} 的一阶语境谓词预层由以下资料构成。
 <!--ja-->
-ホストの命題は任意の台の上で真理値対象をなし、[層]{.term-ref #sheaf}の論理の命題も同様である。命題がリサイズできるとき、後者は古典的な真理値対象をなす。
+ホストの命題は任意の台の上で真理値対象をなし、[層]{.term-ref #sheaf}の論理の命題も同様である。命題がリサイズできるとき、[層]{.term-ref #sheaf}の論理の命題は古典的な真理値対象をなす。
 
 ## ハイパードクトリン
 
-真理値対象は、一度に一つの環境で論理式を解釈する。これらの値をすべての環境にわたって集めると、変数を `n`{.Agda} 個もつ文脈上の述語が得られる。ハイパードクトリンはそのような述語を原始概念とする。各文脈に述語の[ハイティング代数]{.term-intro #heyting-algebra}があり、述語を代入に沿って文脈の間で移し、文脈の最後の変数を取り除く量化をもつ。圏論の言葉では、文脈の上のハイティング代数の[前層]{.term-intro #presheaf}であり、その量化は再添字付けの随伴である。この概念は Lawvere による。以下の提示では、各演算を論理の規則として述べる。
+真理値対象は、一度に一つの環境で論理式を解釈する。これらの値をすべての環境にわたって集めると、変数を `n`{.Agda} 個もつ文脈上の述語が得られる。ハイパードクトリンはそのような述語を原始概念とする。各文脈に述語の[ハイティング代数]{.term-intro #heyting-algebra}があり、述語を代入に沿って文脈の間で移し、文脈の最後の変数を取り除く量化をもつ。圏論の言葉では、文脈の上のハイティング代数の[前層]{.term-intro #presheaf}であり、その量化は[再添字付け]{.term-ref #reindexing}の随伴である。この概念は Lawvere による。以下の提示では、各演算を論理の規則として述べる。
 
 **定義** (`Hyperdoctrine`{.Agda}) 定数 `K`{.Agda} に対する一階ハイパードクトリンは、次のデータからなる。
 <!--/-->
@@ -442,11 +442,11 @@ record Hyperdoctrine (K : Type ℓK) (ℓP ℓ≤ : Level) : Type (ℓ-max ℓK 
 ```
 
 <!--en-->
-Entailment binds more loosely than the connectives, and reindexing more tightly.
+Entailment binds more loosely than the connectives, and [reindexing]{.term-ref #reindexing} more tightly.
 <!--zh-->
-蕴含关系 `_≤_`{.Agda} 的结合比联结词松，重新索引的结合比联结词紧。
+蕴含关系 `_≤_`{.Agda} 的结合比联结词松，[重新索引]{.term-ref #reindexing}的结合比联结词紧。
 <!--ja-->
-含意関係 `_≤_`{.Agda} は結合子より弱く結合し、再添字付けは結合子より強く結合する。
+含意関係 `_≤_`{.Agda} は結合子より弱く結合し、[再添字付け]{.term-ref #reindexing}は結合子より強く結合する。
 <!--/-->
 
 ```agda
@@ -1132,21 +1132,21 @@ For the converse, introduce the universal; after weakening, `¬ ∃[ ¬ a ]`{.Ag
 <!--en-->
 ## Morphisms and preservation
 
-A translation between two notions of truth acts on predicates. If it respects reindexing, the connectives and the atoms, it carries the interpretation of a quantifier-free formula to the interpretation of the same formula. Quantifiers are a different matter: a translation from truth in a substructure to truth in the whole structure, for instance, need not preserve existence. The theorem below therefore asks for commutation with the quantifiers only where they occur in the formula, and the obligation can be discharged for a whole class of formulas at once.
+A translation between two notions of truth acts on predicates. If it respects reindexing, the connectives and the atoms, it carries the interpretation of a quantifier-free formula to the interpretation of the same formula. Quantifiers are a different matter: a translation from truth in a substructure to truth in the whole [structure]{.term-ref #structure}, for instance, need not preserve existence. The theorem below therefore asks for commutation with the quantifiers only where they occur in the formula, and the obligation can be discharged for a whole class of formulas at once.
 
-**Definition** (`FormulaClass`{.Agda}) A class of formulas is a family of types over formulas of every arity; its elements are the reasons a formula belongs to the class.
+**Definition** (`FormulaClass`{.Agda}) A class of formulas is a family of types over formulas of every [arity]{.term-intro #arity}; its elements are the reasons a formula belongs to the class.
 <!--zh-->
 ## 态射与保持
 
-两种真的概念之间的翻译作用在谓词上。若它尊重重新索引、联结词与原子，就把无量词公式的解释送到同一公式的解释。量词则不同：例如，从子结构中的真到整个结构中的真的翻译，不必保持存在。因此下面的定理只在公式中出现量词之处要求与量化交换，而这些义务可以对一整类公式一次性满足。
+两种真的概念之间的翻译作用在谓词上。若它尊重重新索引、联结词与原子，就把无量词公式的解释送到同一公式的解释。量词则不同：例如，从子结构中的真到整个[结构]{.term-ref #structure}中的真的翻译，不必保持存在。因此下面的定理只在公式中出现量词之处要求与量化交换，而这些义务可以对一整类公式一次性满足。
 
-**定义** (`FormulaClass`{.Agda}) 公式类是在各元数的公式上的类型族；它的元素是公式属于该类的理由。
+**定义** (`FormulaClass`{.Agda}) 公式类是在各[元数]{.term-intro #arity}的公式上的类型族；它的元素是公式属于该类的理由。
 <!--ja-->
 ## 射と保存
 
-二つの真の概念の間の翻訳は述語に作用する。再添字付け、結合子、原子を尊重するなら、量化子のない論理式の解釈を同じ論理式の解釈へ運ぶ。量化子は事情が異なる。たとえば部分構造での真から構造全体での真への翻訳は、存在を保つとは限らない。そこで下の定理は、論理式に量化子が現れる箇所でだけ量化との可換性を求め、この義務は論理式のクラス全体について一度に果たせるようにする。
+二つの真の概念の間の翻訳は述語に作用する。再添字付け、結合子、原子を尊重するなら、量化子のない論理式の解釈を同じ論理式の解釈へ運ぶ。量化子は事情が異なる。たとえば部分構造での真から[構造]{.term-ref #structure}全体での真への翻訳は、存在を保つとは限らない。そこで下の定理は、論理式に量化子が現れる箇所でだけ量化との可換性を求め、この義務は論理式のクラス全体について一度に果たせるようにする。
 
-**定義** (`FormulaClass`{.Agda}) 論理式のクラスとは、各アリティの論理式の上の型の族であり、その元は論理式がそのクラスに属する理由である。
+**定義** (`FormulaClass`{.Agda}) 論理式のクラスとは、各[アリティ]{.term-intro #arity}の論理式の上の型の族であり、その元は論理式がそのクラスに属する理由である。
 <!--/-->
 
 ```agda
@@ -1745,13 +1745,13 @@ An existential is the test itself; a universal uses the test at the negated body
 <!--en-->
 ## Recap
 
-Substitutions (`Subst`{.Agda}, `_⟪_⟫`{.Agda}) move formulas between contexts. A truth-value object (`TruthValues`{.Agda}) lists what a set of truth values provides, and a hyperdoctrine (`Hyperdoctrine`{.Agda}) lists what predicates over contexts provide: Heyting algebras, reindexing along substitutions, and quantifiers that obey natural deduction and the Beck–Chevalley condition. Formulas are interpreted by `⟦_⟧`{.Agda}, and the substitution lemma (`sub-lemma`{.Agda}) turns substitution into reindexing. A morphism (`Morphism`{.Agda}) preserves the interpretation of a formula when it commutes with the quantifiers that occur in it (`preserve`{.Agda}, `preservation`{.Agda}), preserves it in one direction under a weaker obligation (`preserve-up`{.Agda}), and preserves every formula between Boolean hyperdoctrines once it passes the Tarski–Vaught test (`elementary`{.Agda}). Thus the structure needed for interpretation is that of a hyperdoctrine, substitution is reindexing, and preservation reduces to commutation with quantifiers. The next chapter equips set-theoretic structures with truth values and obtains a hyperdoctrine from each.
+Substitutions (`Subst`{.Agda}, `_⟪_⟫`{.Agda}) move formulas between contexts. A truth-value object (`TruthValues`{.Agda}) lists what a set of truth values provides, and a hyperdoctrine (`Hyperdoctrine`{.Agda}) lists what predicates over contexts provide: Heyting algebras, reindexing along substitutions, and quantifiers that obey natural deduction and the Beck–Chevalley condition. Formulas are interpreted by `⟦_⟧`{.Agda}, and the substitution lemma (`sub-lemma`{.Agda}) turns substitution into reindexing. A morphism (`Morphism`{.Agda}) preserves the interpretation of a formula when it commutes with the quantifiers that occur in it (`preserve`{.Agda}, `preservation`{.Agda}), preserves it in one direction under a weaker obligation (`preserve-up`{.Agda}), and preserves every formula between Boolean hyperdoctrines once it passes the Tarski–Vaught test (`elementary`{.Agda}). Thus the structure needed for interpretation is that of a hyperdoctrine, substitution is reindexing, and preservation reduces to commutation with quantifiers. The next chapter equips set-theoretic [structures]{.term-ref #structure} with truth values and obtains a hyperdoctrine from each.
 <!--zh-->
 ## 小结
 
-代入 (`Subst`{.Agda}、`_⟪_⟫`{.Agda}) 在语境之间移动公式。真值对象 (`TruthValues`{.Agda}) 列出真值集合所提供的东西，语境谓词预层 (`Hyperdoctrine`{.Agda}) 列出语境上的谓词所提供的东西：海廷代数、沿代入的重新索引，以及服从自然演绎与 Beck–Chevalley 条件的量化。公式由 `⟦_⟧`{.Agda} 解释，代入引理 (`sub-lemma`{.Agda}) 把代入变为重新索引。态射 (`Morphism`{.Agda}) 只要与公式中出现的量化交换，就保持该公式的解释 (`preserve`{.Agda}、`preservation`{.Agda})；在较弱的义务下单向地保持它 (`preserve-up`{.Agda})；在布尔语境谓词预层之间，一旦通过塔斯基-沃特判别准则就保持每个公式 (`elementary`{.Agda})。因此，解释所需的结构就是语境谓词预层的结构，代入就是重新索引，保持归结为与量化交换。下一章为集合论结构配上真值，并由每个结构得到一个语境谓词预层。
+代入 (`Subst`{.Agda}、`_⟪_⟫`{.Agda}) 在语境之间移动公式。真值对象 (`TruthValues`{.Agda}) 列出真值集合所提供的东西，语境谓词预层 (`Hyperdoctrine`{.Agda}) 列出语境上的谓词所提供的东西：海廷代数、沿代入的重新索引，以及服从自然演绎与 Beck–Chevalley 条件的量化。公式由 `⟦_⟧`{.Agda} 解释，代入引理 (`sub-lemma`{.Agda}) 把代入变为重新索引。态射 (`Morphism`{.Agda}) 只要与公式中出现的量化交换，就保持该公式的解释 (`preserve`{.Agda}、`preservation`{.Agda})；在较弱的义务下单向地保持它 (`preserve-up`{.Agda})；在布尔语境谓词预层之间，一旦通过塔斯基-沃特判别准则就保持每个公式 (`elementary`{.Agda})。因此，解释所需的结构就是语境谓词预层的结构，代入就是重新索引，保持归结为与量化交换。下一章为集合论[结构]{.term-ref #structure}配上真值，并由每个[结构]{.term-ref #structure}得到一个语境谓词预层。
 <!--ja-->
 ## まとめ
 
-代入 (`Subst`{.Agda}、`_⟪_⟫`{.Agda}) は論理式を文脈の間で移す。真理値対象 (`TruthValues`{.Agda}) は真理値の集合が備えるものを並べ、ハイパードクトリン (`Hyperdoctrine`{.Agda}) は文脈上の述語が備えるものを並べる。すなわち、ハイティング代数、代入に沿った再添字付け、自然演繹と Beck–Chevalley 条件に従う量化である。論理式は `⟦_⟧`{.Agda} で解釈され、代入補題 (`sub-lemma`{.Agda}) が代入を再添字付けに変える。射 (`Morphism`{.Agda}) は、論理式に現れる量化と可換であればその解釈を保ち (`preserve`{.Agda}、`preservation`{.Agda})、より弱い義務のもとで一方向に保ち (`preserve-up`{.Agda})、ブール的なハイパードクトリンの間ではタルスキ-ヴォート判定法を満たせばすべての論理式を保つ (`elementary`{.Agda})。したがって、解釈に必要な構造はハイパードクトリンの構造であり、代入は再添字付けであり、保存は量化との可換性に帰着する。次章では、集合論的構造に真理値を備え、それぞれからハイパードクトリンを得る。
+代入 (`Subst`{.Agda}、`_⟪_⟫`{.Agda}) は論理式を文脈の間で移す。真理値対象 (`TruthValues`{.Agda}) は真理値の集合が備えるものを並べ、ハイパードクトリン (`Hyperdoctrine`{.Agda}) は文脈上の述語が備えるものを並べる。すなわち、ハイティング代数、代入に沿った再添字付け、自然演繹と Beck–Chevalley 条件に従う量化である。論理式は `⟦_⟧`{.Agda} で解釈され、代入補題 (`sub-lemma`{.Agda}) が代入を再添字付けに変える。射 (`Morphism`{.Agda}) は、論理式に現れる量化と可換であればその解釈を保ち (`preserve`{.Agda}、`preservation`{.Agda})、より弱い義務のもとで一方向に保ち (`preserve-up`{.Agda})、ブール的なハイパードクトリンの間ではタルスキ-ヴォート判定法を満たせばすべての論理式を保つ (`elementary`{.Agda})。したがって、解釈に必要な構造はハイパードクトリンの構造であり、代入は再添字付けであり、保存は量化との可換性に帰着する。次章では、集合論的[構造]{.term-ref #structure}に真理値を備え、それぞれからハイパードクトリンを得る。
 <!--/-->

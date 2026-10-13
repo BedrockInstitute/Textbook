@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-The stage that follows a stage in the constructible hierarchy is its definable power set, the collection of subsets that formulas cut out of it. To recognize this operation from inside the constructible universe, a first-order formula has to speak about codes of formulas and about satisfaction. This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+The stage that follows a stage in the constructible hierarchy is its definable power set, the collection of subsets that formulas cut out of it. To recognize this operation from inside the constructible universe, a first-order formula has to speak about codes of formulas and about satisfaction. This chapter writes `DefAt`{.Agda}, a formula that holds when one set is the definable power set of another, the carrier occupying a variable slot rather than a constant. Its members are the subsets cut out of the carrier by codes of one-variable formulas through uniform satisfaction, and `DefAt-stage`{.Agda} proves that at a stage of the constructible hierarchy the formula expresses exactly the definable power set of that stage. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-可构造层级中，一[层]{.term-ref #stage}之后的那一[层]{.term-ref #stage}是它的可定义幂集，即由公式从它截出的子集所成的集合。要从可构造宇宙内部识别这一运算，一条一阶公式必须谈论公式的码和满足关系。本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一[层]{.term-ref #stage}上，该公式所表达的恰是这一[层]{.term-ref #stage}的可定义幂集。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+可构造层级中，一[层]{.term-ref #stage}之后的那一[层]{.term-ref #stage}是它的可定义幂集，即由公式从它截出的子集所成的集合。要从可构造宇宙内部识别这一运算，一条一阶公式必须谈论公式的码和满足关系。本章写出 `DefAt`{.Agda}，这条公式在一个集合是另一个集合的可定义幂集时成立，其中载体占据变元槽位而不是常元。它的成员是由一元公式的码经一致满足关系从载体中截出的子集，而 `DefAt-stage`{.Agda} 证明：在可构造层级的某一[层]{.term-ref #stage}上，该公式所表达的恰是这一[层]{.term-ref #stage}的可定义幂集。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-構成可能階層で、ある段階の次の段階は、その定義可能な冪集合、すなわち論理式がそこから切り出す部分集合の集まりである。この操作を構成可能宇宙の内側から認識するには、一階の論理式が論理式の符号と充足関係について語らなければならない。本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+構成可能階層で、ある段階の次の段階は、その定義可能な冪集合、すなわち論理式がそこから切り出す部分集合の集まりである。この操作を構成可能宇宙の内側から認識するには、一階の論理式が論理式の符号と充足関係について語らなければならない。本章は論理式 `DefAt`{.Agda} を書き下す。これは、ある集合が別の集合の定義可能な冪集合であるときに成り立ち、台は定数ではなく変数のスロットに置かれる。その要素は、一変数の論理式の符号から一様な充足関係を通して台から切り出される部分集合であり、`DefAt-stage`{.Agda} は、構成可能階層のある段階でこの論理式が表すのがその段階の定義可能な冪集合ちょうどであることを証明する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.DefinablePowerSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.DefinablePowerSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -33,46 +34,47 @@ open import Base.DoubleNegationSheaf
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; Path♯; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨_ )
+  using ( 𝒮̃ʟ; isL; isL-trans; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨̃_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( 𝒟ₒ→isL; LsetS )
 open import L.Coding.Model {ℓ} Ω♯r using ( domAt-out )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( extAt; extAt-out; extAt-in; extAt-in-both; tagAtL; tagAtL-adequate; sh3 )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.FormulaRecovery {ℓ} Ω♯r using ( keyOf; keyOf-fst )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r
+open import L.Coding.CodeSet {ℓ} ds Ω♯r
   using ( keyArityAtL; keyArityAtL-in; keyArityAtL-out; hasWitnessAt
         ; codeS; keyS; witnessAt-in; witnessAt-out )
-open import L.Coding.SatisfactionGraph {ℓ} nr Ω♯r
+open import L.Coding.SatisfactionGraph {ℓ} ds Ω♯r
   using ( satGraphAt; GraphWitAt; graphAt-in; graphAt-out
         ; Bi; Ti; Ci; Ei; NN; ev; numν )
-open import L.Coding.EnvironmentTower {ℓ} nr Ω♯r using ( module Tower )
+open import L.Coding.EnvironmentTower {ℓ} ds Ω♯r using ( module Tower )
 open import L.Coding.Quantification {ℓ} Ω♯r using ( f0; f1; f2; f3; f4; f5; f6; f7; f8; f9 )
-open import L.Coding.PinnedRecursion {ℓ} nr Ω♯r using ( module SatSoundC; module SlotHolds )
-open import L.Coding.SatisfactionTable {ℓ} nr Ω♯r
+open import L.Coding.PinnedRecursion {ℓ} ds Ω♯r using ( module SatSoundC; module SlotHolds )
+open import L.Coding.SatisfactionTable {ℓ} ds Ω♯r
   using ( keyʟ; slot; satTable; entry-in )
-open import L.Coding.SlotClosure {ℓ} nr Ω♯r using ( slotClosed )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
-open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( asConst; defSet-Sat )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( keyBridge; fr; frTags; frTow; frDom )
+open import L.Coding.SlotClosure {ℓ} ds Ω♯r using ( slotClosed )
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r using ( asConst; defSet-Sat )
+open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( keyBridge; fr; frTags; frTow; frDom )
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. The connectives on truth values, among them the conjunction `_∧̃_`{.Agda}, come from the module `Connectives`{.Agda}.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. The connectives on truth values, among them the conjunction `_∧̃_`{.Agda}, come from the module `Connectives`{.Agda}.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。真值上的联结词，包括合取 `_∧̃_`{.Agda}，来自模块 `Connectives`{.Agda}。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。真值上的联结词，包括合取 `_∧̃_`{.Agda}，来自模块 `Connectives`{.Agda}。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨ φ`{.Agda} と書き、後者は `L.Constructible`{.Agda} から取り込む共有の充足関係である。真理値の結合子は、連言 `_∧̃_`{.Agda} を含めて、モジュール `Connectives`{.Agda} から来る。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。真理値の結合子は、連言 `_∧̃_`{.Agda} を含めて、モジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
 ```
 
@@ -81,11 +83,11 @@ open Connectives {ℓ}
 
 A formula with one free variable is evaluated at an environment that assigns a set to that variable. In the coding, an environment is a set of pairs, each pairing the numeral of a variable with its value, so the environment of a single variable assigned the set `y`{.Agda} has exactly one member, the pair of the numeral 0 and `y`{.Agda}. This section defines that environment and a formula that recognizes it.
 <!--zh-->
-## 单项环境
+## 单条目环境
 
 只有一个自由变元的公式，在给该变元指派一个集合的环境中求值。在编码里，环境是由对组成的集合，每个对把一个变元的数码与它的取值配对，所以把集合 `y`{.Agda} 指派给单个变元的环境恰有一个成员，即数码 0 与 `y`{.Agda} 的对。本节定义这个环境，以及识别它的一条公式。
 <!--ja-->
-## 単項の環境
+## 一項目の環境
 
 自由変数を一つもつ論理式は、その変数に集合を割り当てる環境で評価される。符号化では、環境は対の集合であり、各対は変数の数項とその値を組にするので、単一の変数に集合 `y`{.Agda} を割り当てる環境は、数項 0 と `y`{.Agda} の対というただ一つの要素をもつ。本節ではこの環境と、それを認識する論理式を定義する。
 <!--/-->
@@ -93,9 +95,9 @@ A formula with one free variable is evaluated at an environment that assigns a s
 <!--en-->
 **Construction** (`envOne`{.Agda}) The one-entry environment of the set `y`{.Agda} is the environment of the constant assignment on one variable.
 <!--zh-->
-**构造** (`envOne`{.Agda}) 集合 `y`{.Agda} 的单项环境，是一个变元上常值指派的环境。
+**构造** (`envOne`{.Agda}) 集合 `y`{.Agda} 的单条目环境，是一个变元上常值指派的环境。
 <!--ja-->
-**構成** (`envOne`{.Agda}) 集合 `y`{.Agda} の単項の環境は、一つの変数上の定値の割当ての環境である。
+**構成** (`envOne`{.Agda}) 集合 `y`{.Agda} の一項目の環境は、一つの変数上の定値の割当ての環境である。
 <!--/-->
 
 ```agda
@@ -106,9 +108,9 @@ envOne y = env {1} (λ _ → y)
 <!--en-->
 **Construction** (`envOneAt`{.Agda}) The formula `envOneAt e y`{.Agda} says that the set at position `e`{.Agda} is the one-entry environment of the set at position `y`{.Agda}. It describes the set by extension, through `extAt`{.Agda}: a set has exactly the members that are the pair of the numeral 0 with the entry at `y`{.Agda}, as the tag reader `tagAtL`{.Agda} expresses.
 <!--zh-->
-**构造** (`envOneAt`{.Agda}) 公式 `envOneAt e y`{.Agda} 说位置 `e`{.Agda} 处的集合是位置 `y`{.Agda} 处集合的单项环境。它通过 `extAt`{.Agda} 按外延描述这个集合：该集合恰以数码 0 与 `y`{.Agda} 处元素的对为成员，这一条件由标签读式 `tagAtL`{.Agda} 表达。
+**构造** (`envOneAt`{.Agda}) 公式 `envOneAt e y`{.Agda} 说位置 `e`{.Agda} 处的集合是位置 `y`{.Agda} 处集合的单条目环境。它通过 `extAt`{.Agda} 按外延描述这个集合：该集合恰以数码 0 与 `y`{.Agda} 处元素的对为成员，这一条件由标签读式 `tagAtL`{.Agda} 表达。
 <!--ja-->
-**構成** (`envOneAt`{.Agda}) 論理式 `envOneAt e y`{.Agda} は、位置 `e`{.Agda} の集合が位置 `y`{.Agda} の集合の単項の環境であることを述べる。それは `extAt`{.Agda} を通して集合を外延で記述する。集合の要素は、数項 0 と `y`{.Agda} の要素の対だけであり、これをタグの読解式 `tagAtL`{.Agda} が表現する。
+**構成** (`envOneAt`{.Agda}) 論理式 `envOneAt e y`{.Agda} は、位置 `e`{.Agda} の集合が位置 `y`{.Agda} の集合の一項目の環境であることを述べる。それは `extAt`{.Agda} を通して集合を外延で記述する。集合の要素は、数項 0 と `y`{.Agda} の要素の対だけであり、これをタグの読解式 `tagAtL`{.Agda} が表現する。
 <!--/-->
 
 ```agda
@@ -193,7 +195,7 @@ module _ {n : ℕ} (e y : Fin n) (γ : Vec S n) where
 <!--/-->
 
 ```agda
-  envOneAt-in : E .fst ≡ envOne v → ⟨ γ ⊨ envOneAt e y ⟩♯
+  envOneAt-in : E .fst ≡ envOne v → ⟨ γ ⊨̃ envOneAt e y ⟩♯
 ```
 
 <!--en-->
@@ -218,7 +220,7 @@ The direction `fwd`{.Agda} reads the entry with `readEntry`{.Agda}, after rewrit
 <!--/-->
 
 ```agda
-    fwd : (z : S) → z .fst ∈ᵗ E .fst → ⟨ (z ∷ γ) ⊨ tagAtL zero 0 (suc y) ⟩♯
+    fwd : (z : S) → z .fst ∈ᵗ E .fst → ⟨ (z ∷ γ) ⊨̃ tagAtL zero 0 (suc y) ⟩♯
     fwd z z∈ = subst ⟨_⟩♯ (sym (tagAtL-adequate zero 0 (suc y) (z ∷ γ)))
       (readEntry z (subst (λ w → z .fst ∈ᵗ w) q z∈))
 ```
@@ -232,7 +234,7 @@ The direction `bwd`{.Agda} goes the other way, with `entry∈`{.Agda}.
 <!--/-->
 
 ```agda
-    bwd : (z : S) → ⟨ (z ∷ γ) ⊨ tagAtL zero 0 (suc y) ⟩♯ → z .fst ∈ᵗ E .fst
+    bwd : (z : S) → ⟨ (z ∷ γ) ⊨̃ tagAtL zero 0 (suc y) ⟩♯ → z .fst ∈ᵗ E .fst
     bwd z h = subst (λ w → z .fst ∈ᵗ w) (sym q)
       (entry∈ z (subst ⟨_⟩♯ (tagAtL-adequate zero 0 (suc y) (z ∷ γ)) h))
 ```
@@ -246,7 +248,7 @@ The direction `bwd`{.Agda} goes the other way, with `entry∈`{.Agda}.
 <!--/-->
 
 ```agda
-  envOneAt-out : ⟨ γ ⊨ envOneAt e y ⟩♯ → E .fst ≡ envOne v
+  envOneAt-out : ⟨ γ ⊨̃ envOneAt e y ⟩♯ → E .fst ≡ envOne v
 ```
 
 <!--en-->
@@ -345,19 +347,19 @@ The subset of a set `w`{.Agda} cut out by a formula consists of the members `z`{
 <!--zh-->
 ## 由取值定义的集合
 
-公式从集合 `w`{.Agda} 截出的子集，由 `w`{.Agda} 中那些单项环境属于该公式满足集的成员 `z`{.Agda} 组成。公式 `DefinesAt`{.Agda} 对三个位置说出这一点：候选子集 `x`{.Agda}、载体 `w`{.Agda} 和取值 `v`{.Agda} (将被读作满足集)。
+公式从集合 `w`{.Agda} 截出的子集，由 `w`{.Agda} 中那些单条目环境属于该公式满足集的成员 `z`{.Agda} 组成。公式 `DefinesAt`{.Agda} 对三个位置说出这一点：候选子集 `x`{.Agda}、载体 `w`{.Agda} 和取值 `v`{.Agda} (将被读作满足集)。
 <!--ja-->
 ## 値が定義する集合
 
-集合 `w`{.Agda} から論理式が切り出す部分集合は、単項の環境がその論理式の充足集合に属する `w`{.Agda} の要素 `z`{.Agda} からなる。論理式 `DefinesAt`{.Agda} は、候補の部分集合 `x`{.Agda}、台 `w`{.Agda}、値 `v`{.Agda} (充足集合として読まれる) の三つの位置についてこれを述べる。
+集合 `w`{.Agda} から論理式が切り出す部分集合は、一項目の環境がその論理式の充足集合に属する `w`{.Agda} の要素 `z`{.Agda} からなる。論理式 `DefinesAt`{.Agda} は、候補の部分集合 `x`{.Agda}、台 `w`{.Agda}、値 `v`{.Agda} (充足集合として読まれる) の三つの位置についてこれを述べる。
 <!--/-->
 
 <!--en-->
 **Definition** (`DefinesAt`{.Agda}) The formula `DefinesAt x w v`{.Agda} describes the set at `x`{.Agda} by extension. A set `z`{.Agda} is a member when `z`{.Agda} belongs to the set at `w`{.Agda}, and some set that satisfies `envOneAt`{.Agda} for `z`{.Agda}, that is, the one-entry environment of `z`{.Agda}, belongs to the set at `v`{.Agda}.
 <!--zh-->
-**定义** (`DefinesAt`{.Agda}) 公式 `DefinesAt x w v`{.Agda} 按外延描述 `x`{.Agda} 处的集合。集合 `z`{.Agda} 是成员，当且仅当 `z`{.Agda} 属于 `w`{.Agda} 处的集合，并且某个对 `z`{.Agda} 满足 `envOneAt`{.Agda} 的集合，即 `z`{.Agda} 的单项环境，属于 `v`{.Agda} 处的集合。
+**定义** (`DefinesAt`{.Agda}) 公式 `DefinesAt x w v`{.Agda} 按外延描述 `x`{.Agda} 处的集合。集合 `z`{.Agda} 是成员，当且仅当 `z`{.Agda} 属于 `w`{.Agda} 处的集合，并且某个对 `z`{.Agda} 满足 `envOneAt`{.Agda} 的集合，即 `z`{.Agda} 的单条目环境，属于 `v`{.Agda} 处的集合。
 <!--ja-->
-**定義** (`DefinesAt`{.Agda}) 論理式 `DefinesAt x w v`{.Agda} は、`x`{.Agda} の集合を外延で記述する。集合 `z`{.Agda} が要素であるのは、`z`{.Agda} が `w`{.Agda} の集合に属し、かつ `z`{.Agda} について `envOneAt`{.Agda} を満たす集合、すなわち `z`{.Agda} の単項の環境が `v`{.Agda} の集合に属するときである。
+**定義** (`DefinesAt`{.Agda}) 論理式 `DefinesAt x w v`{.Agda} は、`x`{.Agda} の集合を外延で記述する。集合 `z`{.Agda} が要素であるのは、`z`{.Agda} が `w`{.Agda} の集合に属し、かつ `z`{.Agda} について `envOneAt`{.Agda} を満たす集合、すなわち `z`{.Agda} の一項目の環境が `v`{.Agda} の集合に属するときである。
 <!--/-->
 
 ```agda
@@ -391,12 +393,12 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--zh-->
 **构造** (`inner`{.Agda} `body`{.Agda}) 外延式 `DefinesAt`{.Agda} 对每个成员所施加的两个条件。
 
-- `inner`{.Agda} 候选元素的某个单项环境属于 `v`{.Agda} 处的集合。
+- `inner`{.Agda} 候选元素的某个单条目环境属于 `v`{.Agda} 处的集合。
 - `body`{.Agda} 候选元素属于 `w`{.Agda} 处的集合，并且 `inner`{.Agda} 成立。
 <!--ja-->
 **構成** (`inner`{.Agda} `body`{.Agda}) 外延式 `DefinesAt`{.Agda} が各要素に課す二つの条件。
 
-- `inner`{.Agda} 候補の単項の環境の一つが `v`{.Agda} の集合に属する。
+- `inner`{.Agda} 候補の一項目の環境の一つが `v`{.Agda} の集合に属する。
 - `body`{.Agda} 候補が `w`{.Agda} の集合に属し、かつ `inner`{.Agda} が成り立つ。
 <!--/-->
 
@@ -412,9 +414,9 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--en-->
 **Definition** (`Holds`{.Agda}) The host-level condition on `z`{.Agda}: it belongs to the set at `w`{.Agda}, and its one-entry environment belongs to the set at `v`{.Agda}.
 <!--zh-->
-**定义** (`Holds`{.Agda}) `z`{.Agda} 的宿主一侧条件：它属于 `w`{.Agda} 处的集合，并且它的单项环境属于 `v`{.Agda} 处的集合。
+**定义** (`Holds`{.Agda}) `z`{.Agda} 的宿主一侧条件：它属于 `w`{.Agda} 处的集合，并且它的单条目环境属于 `v`{.Agda} 处的集合。
 <!--ja-->
-**定義** (`Holds`{.Agda}) `z`{.Agda} についてのホスト側の条件。`z`{.Agda} は `w`{.Agda} の集合に属し、その単項の環境は `v`{.Agda} の集合に属する。
+**定義** (`Holds`{.Agda}) `z`{.Agda} についてのホスト側の条件。`z`{.Agda} は `w`{.Agda} の集合に属し、その一項目の環境は `v`{.Agda} の集合に属する。
 <!--/-->
 
 ```agda
@@ -426,13 +428,13 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--en-->
 **Lemma** (`readInner`{.Agda}) A satisfaction of `inner`{.Agda} at `z`{.Agda} gives the membership of the one-entry environment of `z`{.Agda} in the set at `v`{.Agda}.
 <!--zh-->
-**引理** (`readInner`{.Agda}) `inner`{.Agda} 在 `z`{.Agda} 处的满足，给出 `z`{.Agda} 的单项环境属于 `v`{.Agda} 处的集合。
+**引理** (`readInner`{.Agda}) `inner`{.Agda} 在 `z`{.Agda} 处的满足，给出 `z`{.Agda} 的单条目环境属于 `v`{.Agda} 处的集合。
 <!--ja-->
-**補題** (`readInner`{.Agda}) `z`{.Agda} での `inner`{.Agda} の充足は、`z`{.Agda} の単項の環境が `v`{.Agda} の集合に属することを与える。
+**補題** (`readInner`{.Agda}) `z`{.Agda} での `inner`{.Agda} の充足は、`z`{.Agda} の一項目の環境が `v`{.Agda} の集合に属することを与える。
 <!--/-->
 
 ```agda
-    readInner : (z : S) → ⟨ (z ∷ γ) ⊨ inner ⟩♯
+    readInner : (z : S) → ⟨ (z ∷ γ) ⊨̃ inner ⟩♯
               → envOne (z .fst) ∈ᵗ (lookup v γ) .fst
 ```
 
@@ -452,14 +454,14 @@ module _ {n : ℕ} (x w v : Fin n) (γ : Vec S n) where
 <!--en-->
 For a witness `E`{.Agda}, the lemma `envOneAt-out`{.Agda} identifies `E`{.Agda} with the one-entry environment of `z`{.Agda}, and we transport the membership of `E`{.Agda}.
 <!--zh-->
-对见证 `E`{.Agda}，引理 `envOneAt-out`{.Agda} 把 `E`{.Agda} 等同于 `z`{.Agda} 的单项环境，我们沿它传输 `E`{.Agda} 的成员关系。
+对见证 `E`{.Agda}，引理 `envOneAt-out`{.Agda} 把 `E`{.Agda} 等同于 `z`{.Agda} 的单条目环境，我们沿它传输 `E`{.Agda} 的成员关系。
 <!--ja-->
-証人 `E`{.Agda} について、補題 `envOneAt-out`{.Agda} が `E`{.Agda} を `z`{.Agda} の単項の環境と同一視し、それに沿って `E`{.Agda} の所属を輸送する。
+証人 `E`{.Agda} について、補題 `envOneAt-out`{.Agda} が `E`{.Agda} を `z`{.Agda} の一項目の環境と同一視し、それに沿って `E`{.Agda} の所属を輸送する。
 <!--/-->
 
 ```agda
       step : Σ[ E ∶ S ] ⟨ (E ∷ z ∷ γ)
-               ⊨ (envOneAt zero (suc zero) ∧̇ (var zero ∈̇ var (suc (suc v)))) ⟩♯
+               ⊨̃ (envOneAt zero (suc zero) ∧̇ (var zero ∈̇ var (suc (suc v)))) ⟩♯
            → envOne (z .fst) ∈ᵗ (lookup v γ) .fst
       step (E , (hE , E∈)) = subst (λ u → u ∈ᵗ (lookup v γ) .fst)
         (envOneAt-out zero (suc zero) (E ∷ z ∷ γ) hE) E∈
@@ -468,22 +470,22 @@ For a witness `E`{.Agda}, the lemma `envOneAt-out`{.Agda} identifies `E`{.Agda} 
 <!--en-->
 **Lemma** (`fillInner`{.Agda}) Conversely, the membership of the one-entry environment of `z`{.Agda} in the set at `v`{.Agda} gives a satisfaction of `inner`{.Agda} at `z`{.Agda}.
 <!--zh-->
-**引理** (`fillInner`{.Agda}) 反过来，`z`{.Agda} 的单项环境属于 `v`{.Agda} 处的集合，给出 `inner`{.Agda} 在 `z`{.Agda} 处的满足。
+**引理** (`fillInner`{.Agda}) 反过来，`z`{.Agda} 的单条目环境属于 `v`{.Agda} 处的集合，给出 `inner`{.Agda} 在 `z`{.Agda} 处的满足。
 <!--ja-->
-**補題** (`fillInner`{.Agda}) 逆に、`z`{.Agda} の単項の環境が `v`{.Agda} の集合に属するなら、`z`{.Agda} での `inner`{.Agda} の充足が得られる。
+**補題** (`fillInner`{.Agda}) 逆に、`z`{.Agda} の一項目の環境が `v`{.Agda} の集合に属するなら、`z`{.Agda} での `inner`{.Agda} の充足が得られる。
 <!--/-->
 
 ```agda
     fillInner : (z : S) → envOne (z .fst) ∈ᵗ (lookup v γ) .fst
-              → ⟨ (z ∷ γ) ⊨ inner ⟩♯
+              → ⟨ (z ∷ γ) ⊨̃ inner ⟩♯
 ```
 
 <!--en-->
 **Proof** The witness is the one-entry environment itself, with `envOneAt-in`{.Agda} and the hypothesis as its conditions.
 <!--zh-->
-**证明** 见证是单项环境本身，条件由 `envOneAt-in`{.Agda} 和假设给出。
+**证明** 见证是单条目环境本身，条件由 `envOneAt-in`{.Agda} 和假设给出。
 <!--ja-->
-**証明** 証人は単項の環境そのものであり、その条件は `envOneAt-in`{.Agda} と仮定が与える。
+**証明** 証人は一項目の環境そのものであり、その条件は `envOneAt-in`{.Agda} と仮定が与える。
 <!--/-->
 
 ```agda
@@ -516,7 +518,7 @@ The witness has to be an element of `S`{.Agda}. It is constructible, because it 
 <!--/-->
 
 ```agda
-  DefinesAt-out : ⟨ γ ⊨ DefinesAt x w v ⟩♯
+  DefinesAt-out : ⟨ γ ⊨̃ DefinesAt x w v ⟩♯
                 → (z : S) → z .fst ∈ᵗ (lookup x γ) .fst → Holds z
 ```
 
@@ -531,7 +533,7 @@ The witness has to be an element of `S`{.Agda}. It is constructible, because it 
 ```agda
   DefinesAt-out h z z∈ = hz .fst , readInner z (hz .snd)
     where
-    hz : ⟨ (z ∷ γ) ⊨ body ⟩♯
+    hz : ⟨ (z ∷ γ) ⊨̃ body ⟩♯
     hz = extAt-out x body γ h z z∈
 ```
 
@@ -544,7 +546,7 @@ The witness has to be an element of `S`{.Agda}. It is constructible, because it 
 <!--/-->
 
 ```agda
-  DefinesAt-in : ⟨ γ ⊨ DefinesAt x w v ⟩♯
+  DefinesAt-in : ⟨ γ ⊨̃ DefinesAt x w v ⟩♯
                → (z : S) → Holds z → z .fst ∈ᵗ (lookup x γ) .fst
 ```
 
@@ -572,7 +574,7 @@ The witness has to be an element of `S`{.Agda}. It is constructible, because it 
 ```agda
   DefinesAt-both : ((z : S) → z .fst ∈ᵗ (lookup x γ) .fst → Holds z)
                  → ((z : S) → Holds z → z .fst ∈ᵗ (lookup x γ) .fst)
-                 → ⟨ γ ⊨ DefinesAt x w v ⟩♯
+                 → ⟨ γ ⊨̃ DefinesAt x w v ⟩♯
 ```
 
 <!--en-->
@@ -647,7 +649,7 @@ module _ (A : S) where
   codeAt-in : ∀ {n} (c w : Fin n) (γ : Vec S n)
             → (lookup w γ) .fst ≡ A .fst
             → (ψ : Formula ⟪ A .fst ⟫ 1) → (lookup c γ) .fst ≡ (keyS A ψ) .fst
-            → ⟨ γ ⊨ isCodeAt c w ⟩♯
+            → ⟨ γ ⊨̃ isCodeAt c w ⟩♯
 ```
 
 <!--en-->
@@ -674,7 +676,7 @@ module _ (A : S) where
 ```agda
   codeAt-out : ∀ {n} (c w : Fin n) (γ : Vec S n)
              → (lookup w γ) .fst ≡ A .fst
-             → ⟨ γ ⊨ isCodeAt c w ⟩♯
+             → ⟨ γ ⊨̃ isCodeAt c w ⟩♯
              → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ]
                    ((lookup c γ) .fst ≡ (keyS A ψ) .fst)) ∥♯[ ℓ ]
 ```
@@ -760,15 +762,15 @@ module _ (B : S) where
                 → (lookup w γ) .fst ≡ B .fst
                 → (lookup c γ) .fst ≡ (keyʟ (toB ψ)) .fst
                 → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
-                → ⟨ γ ⊨ satGraphAt w c v ⟩♯
+                → ⟨ γ ⊨̃ satGraphAt w c v ⟩♯
 ```
 
 <!--en-->
-**Proof** We apply `graphAt-in`{.Agda} to the canonical frame of `toB ψ`{.Agda} over the environment `γ`{.Agda}, built exactly as for the constant carrier: the numerals as tags, the tower over `B`{.Agda}, the slot and the satisfaction table of `toB ψ`{.Agda}, and then the certificates `frTags`{.Agda}, `frTow`{.Agda}, `slotClosed`{.Agda} and `frDom`{.Agda}. Two components differ. The carrier equation is the reverse of the hypothesis on the position `w`{.Agda}, and the query entry is the entry of `toB ψ`{.Agda} transported along the equations on the positions `c`{.Agda} and `v`{.Agda}. The last component is the table specification `SlotHolds.holds`{.Agda}.
+**Proof** We apply `graphAt-in`{.Agda} to the canonical frame of `toB ψ`{.Agda} over the environment `γ`{.Agda}, built exactly as for the constant carrier: the numerals as tags, the tower over `B`{.Agda}, and the slot and the satisfaction table of `toB ψ`{.Agda}.
 <!--zh-->
-**证明** 我们把 `graphAt-in`{.Agda} 用于环境 `γ`{.Agda} 之上 `toB ψ`{.Agda} 的典范框架，其构造与常元载体的情形完全相同：标签为数码，塔是 `B`{.Agda} 上的塔，另有 `toB ψ`{.Agda} 的槽与满足关系表，然后是证书 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda} 和 `frDom`{.Agda}。有两个分量不同：载体等式是位置 `w`{.Agda} 上假设的反向，查询的表项则是 `toB ψ`{.Agda} 的条目沿位置 `c`{.Agda} 与 `v`{.Agda} 上的等式传输所得。最后一个分量是表规格 `SlotHolds.holds`{.Agda}。
+**证明** 我们把 `graphAt-in`{.Agda} 用于环境 `γ`{.Agda} 之上 `toB ψ`{.Agda} 的典范框架，其构造与常元载体的情形完全相同：标签为数码，塔是 `B`{.Agda} 上的塔，另有 `toB ψ`{.Agda} 的槽与满足关系表。
 <!--ja-->
-**証明** 環境 `γ`{.Agda} の上の `toB ψ`{.Agda} の標準的なフレームに `graphAt-in`{.Agda} を適用する。フレームは定数の台の場合とまったく同じに作る。タグは数項、塔は `B`{.Agda} 上の塔、それに `toB ψ`{.Agda} のスロットと充足関係表、続いて証明書 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda}、`frDom`{.Agda} である。二つの成分が異なる。台の等式は位置 `w`{.Agda} についての仮定の逆であり、問い合わせの項目は、`toB ψ`{.Agda} の項目を位置 `c`{.Agda} と `v`{.Agda} の等式に沿って輸送したものである。最後の成分は表の仕様 `SlotHolds.holds`{.Agda} である。
+**証明** 環境 `γ`{.Agda} の上の `toB ψ`{.Agda} の標準的なフレームに `graphAt-in`{.Agda} を適用する。フレームは定数の台の場合とまったく同じに作る。タグは数項、塔は `B`{.Agda} 上の塔、それに `toB ψ`{.Agda} のスロットと充足関係表である。
 <!--/-->
 
 ```agda
@@ -777,13 +779,46 @@ module _ (B : S) where
     , (Tower.tower B
     , (slot B φ
     , (satTable B φ
+```
+
+<!--en-->
+The carrier is `B`{.Agda}, and its equation is the first of two components that differ from the constant case: it is the reverse of the hypothesis on the position `w`{.Agda}.
+<!--zh-->
+载体是 `B`{.Agda}，它的等式是与常元情形不同的两个分量中的第一个：它是位置 `w`{.Agda} 上假设的反向。
+<!--ja-->
+台は `B`{.Agda} であり、その等式は定数の場合と異なる二つの成分の一つ目である。それは位置 `w`{.Agda} についての仮定の逆である。
+<!--/-->
+
+```agda
     , (B
     , (sym qw
+```
+
+<!--en-->
+Then come the certificates `frTags`{.Agda}, `frTow`{.Agda}, `slotClosed`{.Agda} and `frDom`{.Agda}, as for the constant carrier.
+<!--zh-->
+然后是证书 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda} 和 `frDom`{.Agda}，与常元载体的情形相同。
+<!--ja-->
+続いて、定数の台の場合と同じく、証明書 `frTags`{.Agda}、`frTow`{.Agda}、`slotClosed`{.Agda}、`frDom`{.Agda} が来る。
+<!--/-->
+
+```agda
     , (frTags B φ γ
     , (frTow B φ γ
     , (slotClosed B φ (Tower.tower B ∷ numν f0 ∷ numν f1 ∷ numν f2 ∷ numν f3
          ∷ numν f4 ∷ numν f5 ∷ numν f6 ∷ numν f7 ∷ numν f8 ∷ numν f9 ∷ γ)
     , (frDom B φ γ
+```
+
+<!--en-->
+The second component that differs is the query entry, which is the entry of `toB ψ`{.Agda} transported along the equations on the positions `c`{.Agda} and `v`{.Agda}. The last component is the table specification `SlotHolds.holds`{.Agda}.
+<!--zh-->
+另一个不同的分量是查询的条目，它是 `toB ψ`{.Agda} 的条目沿位置 `c`{.Agda} 与 `v`{.Agda} 上的等式传输所得。最后一个分量是表规格 `SlotHolds.holds`{.Agda}。
+<!--ja-->
+もう一つの異なる成分は問い合わせの項目で、`toB ψ`{.Agda} の項目を位置 `c`{.Agda} と `v`{.Agda} の等式に沿って輸送したものである。最後の成分は表の仕様 `SlotHolds.holds`{.Agda} である。
+<!--/-->
+
+```agda
     , (entry
     , SlotHolds.holds B Ti Bi Ci Ei NN (fr B φ γ) refl
         (frTags B φ γ) (frTow B φ γ) ψ refl refl)))))))))) ∣♯
@@ -818,7 +853,7 @@ The formula `φ`{.Agda} is the translation of `ψ`{.Agda}, and `entry`{.Agda} is
   graphAt-unique : ∀ {m n} (ψ : Formula ⟪ B .fst ⟫ m) (w c v : Fin n) (γ : Vec S n)
                  → (lookup w γ) .fst ≡ B .fst
                  → (lookup c γ) .fst ≡ (keyʟ (toB ψ)) .fst
-                 → ⟨ γ ⊨ satGraphAt w c v ⟩♯
+                 → ⟨ γ ⊨̃ satGraphAt w c v ⟩♯
                  → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
 ```
 
@@ -838,17 +873,28 @@ The formula `φ`{.Agda} is the translation of `ψ`{.Agda}, and `entry`{.Agda} is
 ```
 
 <!--en-->
-For a witness, the theorem `SatSoundC.pinned`{.Agda} says that the table it carries records `Sat B (toB ψ)`{.Agda} at the key of `ψ`{.Agda}, provided that this key lies in the key set and the entry of the key and the value lies in the table. Both follow from the query entry, with `domAt-out`{.Agda} for the key set, after converting between the two codings of the key by `keyBridge`{.Agda}.
+For a witness, the theorem `SatSoundC.pinned`{.Agda} says that the table it carries records `Sat B (toB ψ)`{.Agda} at the key of `ψ`{.Agda}, provided that this key lies in the key set and the entry of the key and the value lies in the table. Its carrier equation is `eb`{.Agda} followed by the hypothesis `qw`{.Agda}.
 <!--zh-->
-对一个见证，定理 `SatSoundC.pinned`{.Agda} 说：只要这个键属于键集，并且键与取值所成的对属于表，则它所携带的表在 `ψ`{.Agda} 的键处记录的就是 `Sat B (toB ψ)`{.Agda}。这两点都来自查询的表项，键集的部分用 `domAt-out`{.Agda}，并先用 `keyBridge`{.Agda} 在键的两种编码之间转换。
+对一个见证，定理 `SatSoundC.pinned`{.Agda} 说：只要这个键属于键集，并且键与取值所成的对属于表，则它所携带的表在 `ψ`{.Agda} 的键处记录的就是 `Sat B (toB ψ)`{.Agda}。它的载体等式是 `eb`{.Agda} 接上假设 `qw`{.Agda}。
 <!--ja-->
-証人については、定理 `SatSoundC.pinned`{.Agda} が、その鍵が鍵集合に属し、鍵と値の対が表に属するなら、それが運ぶ表は `ψ`{.Agda} の鍵で `Sat B (toB ψ)`{.Agda} を記録すると述べる。どちらも問い合わせの項目から従い、鍵集合については `domAt-out`{.Agda} を用いる。その前に `keyBridge`{.Agda} で鍵の二つの符号化の間を変換する。
+証人については、定理 `SatSoundC.pinned`{.Agda} が、その鍵が鍵集合に属し、鍵と値の対が表に属するなら、それが運ぶ表は `ψ`{.Agda} の鍵で `Sat B (toB ψ)`{.Agda} を記録すると述べる。その台の等式は、`eb`{.Agda} に仮定 `qw`{.Agda} を続けたものである。
 <!--/-->
 
 ```agda
     step : GraphWitAt w c v γ → (lookup v γ) .fst ≡ (Sat B (toB ψ)) .fst
     step (ν , (E , (C , (T , (b , (eb , (tg , (hE , (hc , (hd , (ha , h12)))))))))))
       = SatSoundC.pinned Ti Bi Ci Ei NN (ev ν E C T b γ) B (eb ∙ qw) tg hE hc h12
+```
+
+<!--en-->
+Both provisos follow from the query entry, with `domAt-out`{.Agda} for the key set, after converting between the two codings of the key by `keyBridge`{.Agda}.
+<!--zh-->
+这两点都来自查询的条目，键集的部分用 `domAt-out`{.Agda}，并先用 `keyBridge`{.Agda} 在键的两种编码之间转换。
+<!--ja-->
+どちらの条件も問い合わせの項目から従い、鍵集合については `domAt-out`{.Agda} を用いる。その前に `keyBridge`{.Agda} で鍵の二つの符号化の間を変換する。
+<!--/-->
+
+```agda
           ψ (subst (λ u → u ∈ᵗ C .fst) (qc ∙ sym (keyBridge B ψ))
                (domAt-out Ti Ci (ev ν E C T b γ) hd (lookup c γ) (lookup v γ) ha))
           (lookup v γ)
@@ -958,9 +1004,9 @@ module _ (A : S) where
 <!--en-->
 **Lemma** (`defined-membership`{.Agda}) For a formula `ψ`{.Agda} over `A`{.Agda} with one free variable, a set `y`{.Agda} belongs to the subset `DA.defSet ψ`{.Agda} exactly when it belongs to `A`{.Agda} and its one-entry environment belongs to `Sat A (toS ψ)`{.Agda}.
 <!--zh-->
-**引理** (`defined-membership`{.Agda}) 对 `A`{.Agda} 上的一元公式 `ψ`{.Agda}，集合 `y`{.Agda} 属于子集 `DA.defSet ψ`{.Agda}，当且仅当它属于 `A`{.Agda} 且它的单项环境属于 `Sat A (toS ψ)`{.Agda}。
+**引理** (`defined-membership`{.Agda}) 对 `A`{.Agda} 上的一元公式 `ψ`{.Agda}，集合 `y`{.Agda} 属于子集 `DA.defSet ψ`{.Agda}，当且仅当它属于 `A`{.Agda} 且它的单条目环境属于 `Sat A (toS ψ)`{.Agda}。
 <!--ja-->
-**補題** (`defined-membership`{.Agda}) `A`{.Agda} 上の一変数の論理式 `ψ`{.Agda} について、集合 `y`{.Agda} が部分集合 `DA.defSet ψ`{.Agda} に属するのは、それが `A`{.Agda} に属し、その単項の環境が `Sat A (toS ψ)`{.Agda} に属するときであり、かつそのときに限る。
+**補題** (`defined-membership`{.Agda}) `A`{.Agda} 上の一変数の論理式 `ψ`{.Agda} について、集合 `y`{.Agda} が部分集合 `DA.defSet ψ`{.Agda} に属するのは、それが `A`{.Agda} に属し、その一項目の環境が `Sat A (toS ψ)`{.Agda} に属するときであり、かつそのときに限る。
 <!--/-->
 
 ```agda
@@ -985,9 +1031,9 @@ module _ (A : S) where
 <!--en-->
 The comparison itself is done for a `y`{.Agda} that belongs to `A`{.Agda}. Then `y`{.Agda} is the member of `A`{.Agda} with some index `m`{.Agda} in its presentation, by `∈-asFiber`{.Agda}, and the theorem `defSet-Sat`{.Agda} at `m`{.Agda} compares membership in the defined subset with membership of the one-entry environment in the satisfaction set.
 <!--zh-->
-比较本身对属于 `A`{.Agda} 的 `y`{.Agda} 进行。由 `∈-asFiber`{.Agda}，这时 `y`{.Agda} 是 `A`{.Agda} 的呈现中某个下标 `m`{.Agda} 所指的成员，而 `m`{.Agda} 处的定理 `defSet-Sat`{.Agda} 把属于所定义子集与单项环境属于满足集作了比较。
+比较本身对属于 `A`{.Agda} 的 `y`{.Agda} 进行。由 `∈-asFiber`{.Agda}，这时 `y`{.Agda} 是 `A`{.Agda} 的呈现中某个下标 `m`{.Agda} 所指的成员，而 `m`{.Agda} 处的定理 `defSet-Sat`{.Agda} 把属于所定义子集与单条目环境属于满足集作了比较。
 <!--ja-->
-比較そのものは、`A`{.Agda} に属する `y`{.Agda} について行う。このとき `∈-asFiber`{.Agda} により、`y`{.Agda} は `A`{.Agda} の提示のある添字 `m`{.Agda} が指す要素であり、`m`{.Agda} での定理 `defSet-Sat`{.Agda} が、定義された部分集合への所属と、単項の環境の充足集合への所属を比べる。
+比較そのものは、`A`{.Agda} に属する `y`{.Agda} について行う。このとき `∈-asFiber`{.Agda} により、`y`{.Agda} は `A`{.Agda} の提示のある添字 `m`{.Agda} が指す要素であり、`m`{.Agda} での定理 `defSet-Sat`{.Agda} が、定義された部分集合への所属と、一項目の環境の充足集合への所属を比べる。
 <!--/-->
 
 ```agda
@@ -1047,7 +1093,7 @@ For `inn`{.Agda}, the membership in `A`{.Agda} is part of the hypothesis, and th
 ```agda
   fill : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
        → (z : S) (ψ : Formula ⟪ A .fst ⟫ 1) → DA.defSet ψ ≡ z .fst
-       → ⟨ (Sat A (toS ψ) ∷ keyS A ψ ∷ z ∷ γ) ⊨ DefBody w ⟩♯
+       → ⟨ (Sat A (toS ψ) ∷ keyS A ψ ∷ z ∷ γ) ⊨̃ DefBody w ⟩♯
 ```
 
 <!--en-->
@@ -1085,7 +1131,7 @@ The code condition is `codeAt-in`{.Agda} at the key of `ψ`{.Agda}.
 <!--/-->
 
 ```agda
-    hcode : ⟨ δ ⊨ isCodeAt (suc zero) (sh3 w) ⟩♯
+    hcode : ⟨ δ ⊨̃ isCodeAt (suc zero) (sh3 w) ⟩♯
     hcode = codeAt-in A (suc zero) (sh3 w) δ qw ψ refl
 ```
 
@@ -1098,7 +1144,7 @@ The graph condition is `graphAt-holds`{.Agda}, with `keyBridge`{.Agda} convertin
 <!--/-->
 
 ```agda
-    hgraph : ⟨ δ ⊨ satGraphAt (sh3 w) (suc zero) zero ⟩♯
+    hgraph : ⟨ δ ⊨̃ satGraphAt (sh3 w) (suc zero) zero ⟩♯
     hgraph = graphAt-holds A ψ (sh3 w) (suc zero) zero δ qw
                (keyBridge A ψ) refl
 ```
@@ -1157,7 +1203,7 @@ Finally, `DefinesAt-both`{.Agda} turns the two implications into the satisfactio
 <!--/-->
 
 ```agda
-    hdef : ⟨ δ ⊨ DefinesAt (suc (suc zero)) (sh3 w) zero ⟩♯
+    hdef : ⟨ δ ⊨̃ DefinesAt (suc (suc zero)) (sh3 w) zero ⟩♯
     hdef = DefinesAt-both (suc (suc zero)) (sh3 w) zero δ into back
 ```
 
@@ -1171,7 +1217,7 @@ Finally, `DefinesAt-both`{.Agda} turns the two implications into the satisfactio
 
 ```agda
   read : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
-       → (z c v : S) → ⟨ (v ∷ c ∷ z ∷ γ) ⊨ DefBody w ⟩♯
+       → (z c v : S) → ⟨ (v ∷ c ∷ z ∷ γ) ⊨̃ DefBody w ⟩♯
        → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥♯[ ℓ ]
 ```
 
@@ -1246,9 +1292,9 @@ The inclusion `into`{.Agda} takes a member of the defined subset to a member of 
 <!--en-->
 A member of the defined subset belongs to `A`{.Agda} and has its one-entry environment in `Sat A (toS ψ)`{.Agda} by `defined-membership`{.Agda}. After rewriting along the hypotheses on `w`{.Agda} and on the value, `DefinesAt-in`{.Agda} puts it in `z`{.Agda}.
 <!--zh-->
-所定义子集的成员，由 `defined-membership`{.Agda} 属于 `A`{.Agda}，且它的单项环境在 `Sat A (toS ψ)`{.Agda} 中。沿对 `w`{.Agda} 和对取值的假设改写之后，`DefinesAt-in`{.Agda} 把它放进 `z`{.Agda}。
+所定义子集的成员，由 `defined-membership`{.Agda} 属于 `A`{.Agda}，且它的单条目环境在 `Sat A (toS ψ)`{.Agda} 中。沿对 `w`{.Agda} 和对取值的假设改写之后，`DefinesAt-in`{.Agda} 把它放进 `z`{.Agda}。
 <!--ja-->
-定義された部分集合の要素は、`defined-membership`{.Agda} により `A`{.Agda} に属し、その単項の環境は `Sat A (toS ψ)`{.Agda} に属する。`w`{.Agda} と値についての仮定に沿って書き換えた後、`DefinesAt-in`{.Agda} がそれを `z`{.Agda} に入れる。
+定義された部分集合の要素は、`defined-membership`{.Agda} により `A`{.Agda} に属し、その一項目の環境は `Sat A (toS ψ)`{.Agda} に属する。`w`{.Agda} と値についての仮定に沿って書き換えた後、`DefinesAt-in`{.Agda} がそれを `z`{.Agda} に入れる。
 <!--/-->
 
 ```agda
@@ -1299,7 +1345,7 @@ The auxiliary fact `h`{.Agda} is `DefinesAt-out`{.Agda} at the member, which is 
 ```agda
   private
     describe : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
-             → (z : S) → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩♯
+             → (z : S) → ⟨ (z ∷ γ) ⊨̃ ∃̇ (∃̇ (DefBody w)) ⟩♯
              → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥♯[ ℓ ]
 ```
 
@@ -1339,7 +1385,7 @@ The step `viaValue`{.Agda} handles the second existential, whose witness is the 
 
 ```agda
       viaValue : (c : S)
-               → Σ[ v ∶ S ] ⟨ (v ∷ c ∷ z ∷ γ) ⊨ DefBody w ⟩♯ → Target
+               → Σ[ v ∶ S ] ⟨ (v ∷ c ∷ z ∷ γ) ⊨̃ DefBody w ⟩♯ → Target
       viaValue c (v , hv) = read w γ qw z c v hv
 ```
 
@@ -1352,7 +1398,7 @@ The step `viaCode`{.Agda} opens the first existential, whose witness is the code
 <!--/-->
 
 ```agda
-      viaCode : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨ ∃̇ (DefBody w) ⟩♯ → Target
+      viaCode : Σ[ c ∶ S ] ⟨ (c ∷ z ∷ γ) ⊨̃ ∃̇ (DefBody w) ⟩♯ → Target
       viaCode (c , hc) = bind♯ hc (viaValue c)
 ```
 
@@ -1368,7 +1414,7 @@ The step `viaCode`{.Agda} opens the first existential, whose witness is the code
     assemble : ∀ {n} (w : Fin n) (γ : Vec S n) → (lookup w γ) .fst ≡ A .fst
              → (z : S)
              → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)) ∥♯[ ℓ ]
-             → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩♯
+             → ⟨ (z ∷ γ) ⊨̃ ∃̇ (∃̇ (DefBody w)) ⟩♯
 ```
 
 <!--en-->
@@ -1380,7 +1426,7 @@ The step `viaCode`{.Agda} opens the first existential, whose witness is the code
 <!--/-->
 
 ```agda
-    assemble w γ qw z = recΩ ((z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w))) step
+    assemble w γ qw z = recΩ ((z ∷ γ) ⊨̃ ∃̇ (∃̇ (DefBody w))) step
       where
 ```
 
@@ -1394,7 +1440,7 @@ The step receives the defining formula and the equation that says it defines `z`
 
 ```agda
       step : Σ[ ψ ∶ Formula ⟪ A .fst ⟫ 1 ] (DA.defSet ψ ≡ z .fst)
-           → ⟨ (z ∷ γ) ⊨ ∃̇ (∃̇ (DefBody w)) ⟩♯
+           → ⟨ (z ∷ γ) ⊨̃ ∃̇ (∃̇ (DefBody w)) ⟩♯
       step (ψ , qψ) = ∣ keyS A ψ , ∣ Sat A (toS ψ) , fill w γ qw z ψ qψ ∣♯ ∣♯
 ```
 
@@ -1423,7 +1469,7 @@ The readings below unfold the opaque definition of `DefAt`{.Agda}.
     DefAt-in : ∀ {n} (u w : Fin n) (γ : Vec S n)
              → (lookup w γ) .fst ≡ A .fst
              → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
-             → ⟨ γ ⊨ DefAt u w ⟩♯
+             → ⟨ γ ⊨̃ DefAt u w ⟩♯
 ```
 
 <!--en-->
@@ -1461,7 +1507,7 @@ For `f`{.Agda}, a member of `𝒟ₒ A`{.Agda} is merely the set defined by some
 <!--/-->
 
 ```agda
-      f : (z : S) → z .fst ∈ᵗ (lookup u γ) .fst → ⟨ (z ∷ γ) ⊨ Φ ⟩♯
+      f : (z : S) → z .fst ∈ᵗ (lookup u γ) .fst → ⟨ (z ∷ γ) ⊨̃ Φ ⟩♯
       f z z∈ = assemble w γ qw z
         (𝒟ₒ-inv (A .fst) (z .fst) (subst (λ X → z .fst ∈ᵗ X) qu z∈))
 ```
@@ -1475,7 +1521,7 @@ For `g`{.Agda}, `describe`{.Agda} turns `Φ`{.Agda} into a defining formula, and
 <!--/-->
 
 ```agda
-      g : (z : S) → ⟨ (z ∷ γ) ⊨ Φ ⟩♯ → z .fst ∈ᵗ (lookup u γ) .fst
+      g : (z : S) → ⟨ (z ∷ γ) ⊨̃ Φ ⟩♯ → z .fst ∈ᵗ (lookup u γ) .fst
       g z hz = subst (λ X → z .fst ∈ᵗ X) (sym qu)
         (𝒟ₒ-intro (A .fst) (z .fst) (describe w γ qw z hz))
 ```
@@ -1491,7 +1537,7 @@ For `g`{.Agda}, `describe`{.Agda} turns `Φ`{.Agda} into a defining formula, and
 ```agda
     DefAt-out : ∀ {n} (u w : Fin n) (γ : Vec S n) → DefOK A
               → (lookup w γ) .fst ≡ A .fst
-              → ⟨ γ ⊨ DefAt u w ⟩♯
+              → ⟨ γ ⊨̃ DefAt u w ⟩♯
               → (lookup u γ) .fst ≡ 𝒟ₒ (A .fst)
 ```
 
@@ -1604,7 +1650,7 @@ At a stage of the constructible hierarchy both directions are available, so the 
 ```agda
 DefAt-stage : (β : V♯) (oβ : IsOrd β) → ∀ {n} (u w : Fin n) (γ : Vec S n)
             → (lookup w γ) .fst ≡ Lset β
-            → (γ ⊨ DefAt u w)
+            → (γ ⊨̃ DefAt u w)
               ≡ ( Path♯ ((lookup u γ) .fst) (𝒟ₒ (Lset β))
                 , nullPath ((lookup u γ) .fst) (𝒟ₒ (Lset β)) )
 ```

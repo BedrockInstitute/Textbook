@@ -46,7 +46,7 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.modal_delay <= 10:
         parser.error('--modal-delay must be between 0 and 10 seconds')
-    if not (args.site / 'zh/Base.ResizedLEM.html').is_file():
+    if not (args.site / 'zh/Base.Resizing.html').is_file():
         parser.error('build the trilingual site first')
 
     class Handler(http.server.SimpleHTTPRequestHandler):

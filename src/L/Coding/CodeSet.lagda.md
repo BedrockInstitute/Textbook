@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter constructs the set `AllCodes`{.Agda}, whose members are exactly the keys, at every arity, of formulas over the members of a given constructible set. Its membership theorems pass between a key, its arity numeral and the decoded formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter constructs the set `AllCodes`{.Agda}, whose members are exactly the keys, at every arity, of formulas over the members of a given constructible set. Its membership theorems pass between a key, its arity numeral and the decoded formula. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章构造集合 `AllCodes`{.Agda}，其成员恰是给定可构造集合的成员为常元的公式在每个元数下的键。其成员关系定理在键、其元数数码与解码所得的公式之间往返。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章构造集合 `AllCodes`{.Agda}，其成员恰是给定可构造集合的成员为常元的公式在每个元数下的键。其成员关系定理在键、其元数数码与解码所得的公式之间往返。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は集合 `AllCodes`{.Agda} を構成する。その要素は、与えられた構成可能集合の要素を定数とする論理式の、すべてのアリティにおける鍵にちょうど一致する。その所属に関する定理は、鍵、そのアリティの数項、復号された論理式の間を行き来する。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は集合 `AllCodes`{.Agda} を構成する。その要素は、与えられた構成可能集合の要素を定数とする論理式の、すべてのアリティにおける鍵にちょうど一致する。その所属に関する定理は、鍵、そのアリティの数項、復号された論理式の間を行き来する。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.Coding.CodeSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.CodeSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -34,13 +35,13 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 import FOL.ZFModel
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
-open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
+open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ; ω-specL )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate )
@@ -64,25 +65,25 @@ The decoding theorem for codes turns the second condition back into a formula, s
 <!--zh-->
 ## 方案
 
-对公式码的递归需要一个论域，它含有所有公式在每个元数下的键。元数不能事先固定，因为量词的主体是高一级元数的公式。固定可构造集合 `A`{.Agda} 作为常元的字母表。我们想要的集合含有 `A`{.Agda} 的成员为常元的每条公式的键，且不含别的东西。我们分两步构造它。
+对公式码的递归需要一个定义域，它含有所有公式在每个元数下的键。元数不能事先固定，因为量词的主体是高一级元数的公式。固定可构造集合 `A`{.Agda} 作为常元的字母表。我们想要的集合含有 `A`{.Agda} 的成员为常元的每条公式的键，且不含别的东西。我们分两步构造它。
 
-- 小论域原理 `smallDom`{.Agda} 给出一个可构造集合，它含有每条这样的公式的键，也含有许多别的集合。
+- 小定义域原理 `smallDom`{.Agda} 给出一个可构造集合，它含有每条这样的公式的键，也含有许多别的集合。
 - 随后用分离从中切出真正的键，所用的是含一个自由变元的公式 `isCodeAny`{.Agda}。它说：第一坐标是元数数码，并且该条目属于某个对子公式的键封闭、在 `A`{.Agda} 上良构的集合。
 
 码的解码定理把第二个条件转回公式，所以切出的集合恰含我们想要的键。公式在可构造集合上读出，[层级]{.term-ref #hierarchy}中的成员关系写作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 方針
 
-符号についての再帰には、すべての論理式の鍵をすべてのアリティで含む論域が要る。量化子の本体は一つ上のアリティの論理式なので、アリティを前もって固定することはできない。構成可能集合 `A`{.Agda} を定数のアルファベットとして固定する。求める集合は、`A`{.Agda} の要素を定数とするすべての論理式の鍵を含み、それ以外は含まない。これを二段階で作る。
+符号についての再帰には、すべての論理式の鍵をすべてのアリティで含む定義域が要る。量化子の本体は一つ上のアリティの論理式なので、アリティを前もって固定することはできない。構成可能集合 `A`{.Agda} を定数のアルファベットとして固定する。求める集合は、`A`{.Agda} の要素を定数とするすべての論理式の鍵を含み、それ以外は含まない。これを二段階で作る。
 
-- 小さな論域の原理 `smallDom`{.Agda} は、そのようなすべての論理式の鍵を含む構成可能集合を与える。それは他の多くの集合も含む。
+- 小さな定義域の原理 `smallDom`{.Agda} は、そのようなすべての論理式の鍵を含む構成可能集合を与える。それは他の多くの集合も含む。
 - 次に分出により、自由変数が一つの論理式 `isCodeAny`{.Agda} で本物の鍵を切り出す。この論理式は、第一座標がアリティの数項であり、その項目が部分式の鍵について閉じ `A`{.Agda} 上で整形式であるある集合に属することを述べる。
 
 符号の復号定理が第二の条件を論理式に戻すので、切り出した集合はちょうど求める鍵をもつ。論理式は構成可能集合上で読まれ、階層での所属は `_∈ᵗ_`{.Agda} と書く。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -94,20 +95,20 @@ The carrier `S`{.Agda} of the constructible universe and its membership `_∈ˢ_
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 open Connectives {ℓ}
 ```
 
 <!--en-->
-The type `SetOf`{.Agda} of a predicate collects the constructible sets whose members are exactly the elements satisfying it, which is the shape of the result of separation. The satisfaction relation `_⊨_`{.Agda} for formulas over `S`{.Agda} is the shared one, imported from `L.Constructible`{.Agda}.
+The type `SetOf`{.Agda} of a predicate collects the constructible sets whose members are exactly the elements satisfying it, which is the shape of the result of separation. The satisfaction relation `_⊨̃_`{.Agda} for formulas over `S`{.Agda} is the shared one, imported from `L.Constructible`{.Agda}.
 <!--zh-->
-谓词的类型 `SetOf`{.Agda} 收集以满足该谓词的元素为全部成员的可构造集合，这正是分离结果的形状。`S`{.Agda} 上公式的满足关系 `_⊨_`{.Agda} 是共用的那个，从 `L.Constructible`{.Agda} 导入。
+谓词的类型 `SetOf`{.Agda} 收集以满足该谓词的元素为全部成员的可构造集合，这正是分离结果的形状。`S`{.Agda} 上公式的满足关系 `_⊨̃_`{.Agda} 是共用的那个，从 `L.Constructible`{.Agda} 导入。
 <!--ja-->
-述語の型 `SetOf`{.Agda} は、その述語を満たす元をちょうど要素とする構成可能集合を集めたもので、分出の結果の形である。`S`{.Agda} 上の論理式の充足関係 `_⊨_`{.Agda} は共有のものであり、`L.Constructible`{.Agda} から取り込む。
+述語の型 `SetOf`{.Agda} は、その述語を満たす元をちょうど要素とする構成可能集合を集めたもので、分出の結果の形である。`S`{.Agda} 上の論理式の充足関係 `_⊨̃_`{.Agda} は共有のものであり、`L.Constructible`{.Agda} から取り込む。
 <!--/-->
 
 ```agda
-module ModelL = FOL.ZFModel 𝒮ʟ
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
 ```
 
@@ -146,7 +147,7 @@ keyArityAtL c k = ∃̇ (tagAtL (suc c) k zero)
 
 ```agda
 keyArityAtL-out : ∀ {n} (c : Fin n) (k : ℕ) (γ : Vec S n)
-                → ⟨ γ ⊨ keyArityAtL c k ⟩♯
+                → ⟨ γ ⊨̃ keyArityAtL c k ⟩♯
                 → ∥ (Σ[ z ∶ S ] ((lookup c γ) .fst ≡ pr (# k) (z .fst))) ∥♯[ ℓ ]
 ```
 
@@ -175,7 +176,7 @@ keyArityAtL-out c k γ = map♯
 ```agda
 keyArityAtL-in : ∀ {n} (c : Fin n) (k : ℕ) (γ : Vec S n) (z : S)
                → (lookup c γ) .fst ≡ pr (# k) (z .fst)
-               → ⟨ γ ⊨ keyArityAtL c k ⟩♯
+               → ⟨ γ ⊨̃ keyArityAtL c k ⟩♯
 ```
 
 <!--en-->
@@ -221,7 +222,7 @@ arityNumAtL c = ∃̇ (∃̇ (prAtL (suc (suc c)) (suc zero) zero
 
 ```agda
 arityNumAtL-out : ∀ {n} (c : Fin n) (γ : Vec S n)
-                → ⟨ γ ⊨ arityNumAtL c ⟩♯
+                → ⟨ γ ⊨̃ arityNumAtL c ⟩♯
                 → ∥ (Σ[ m ∶ ℕ ] Σ[ z ∶ S ]
                       ((lookup c γ) .fst ≡ pr (# m) (z .fst))) ∥♯[ ℓ ]
 ```
@@ -250,23 +251,34 @@ The function `go`{.Agda} receives the pair atom and the membership of the arity 
 
 ```agda
   go : (ar z : S)
-     → ⟨ (z ∷ ar ∷ γ) ⊨ prAtL (suc (suc c)) (suc zero) zero ⟩♯
+     → ⟨ (z ∷ ar ∷ γ) ⊨̃ prAtL (suc (suc c)) (suc zero) zero ⟩♯
      → ⟨ ar ∈ˢ ωʟ ⟩♯
      → ∥ (Σ[ m ∶ ℕ ] Σ[ z' ∶ S ]
            ((lookup c γ) .fst ≡ pr (# m) (z' .fst))) ∥♯[ ℓ ]
 ```
 
 <!--en-->
-Membership in `ωʟ`{.Agda} is itself a sheaf existential: by `ω-specL`{.Agda}, it is the statement that the arity is merely the numeral of some number. The function `map♯`{.Agda} acts on that number `m`{.Agda}. The pair atom gives an equation of the entry with the pair of the arity and `z`{.Agda}, and the equation of the arity with the numeral of `m`{.Agda}, composed with `numeralL-fst`{.Agda}, rewrites it to the pair of `# m`{.Agda} and `z`{.Agda}.
+Membership in `ωʟ`{.Agda} is itself a sheaf existential: by `ω-specL`{.Agda}, it is the statement that the arity is merely the numeral of some number. The function `map♯`{.Agda} acts on that number `m`{.Agda}, which together with `z`{.Agda} is the witness.
 <!--zh-->
-属于 `ωʟ`{.Agda} 本身就是层化存在量化：由 `ω-specL`{.Agda}，它说明元数仅仅是某个数的数码。函数 `map♯`{.Agda} 作用于这个数 `m`{.Agda}。对原子给出该条目等于元数与 `z`{.Agda} 的对的等式；元数等于 `m`{.Agda} 的数码的等式，与 `numeralL-fst`{.Agda} 复合后，把它改写为 `# m`{.Agda} 与 `z`{.Agda} 的对。
+属于 `ωʟ`{.Agda} 本身就是层化存在量化：由 `ω-specL`{.Agda}，它说明元数仅仅是某个数的数码。函数 `map♯`{.Agda} 作用于这个数 `m`{.Agda}，它与 `z`{.Agda} 一起构成见证。
 <!--ja-->
-`ωʟ`{.Agda} への所属はそれ自体が層化存在量化である。`ω-specL`{.Agda} により、それはアリティがある数の数項であるという主張である。関数 `map♯`{.Agda} はその数 `m`{.Agda} に作用する。対原子は項目がアリティと `z`{.Agda} の対に等しいという等式を与え、アリティが `m`{.Agda} の数項に等しいという等式を `numeralL-fst`{.Agda} と合成すると、それが `# m`{.Agda} と `z`{.Agda} の対に書き換わる。
+`ωʟ`{.Agda} への所属はそれ自体が層化存在量化である。`ω-specL`{.Agda} により、それはアリティがある数の数項であるという主張である。関数 `map♯`{.Agda} はその数 `m`{.Agda} に作用し、それが `z`{.Agda} とともに証人となる。
 <!--/-->
 
 ```agda
   go ar z hp hω = map♯
     (λ { (m , qm) → lower m , z
+```
+
+<!--en-->
+The pair atom gives an equation of the entry with the pair of the arity and `z`{.Agda}, and the equation of the arity with the numeral of `m`{.Agda}, composed with `numeralL-fst`{.Agda}, rewrites it to the pair of `# m`{.Agda} and `z`{.Agda}.
+<!--zh-->
+对原子给出该条目等于元数与 `z`{.Agda} 的对的等式；元数等于 `m`{.Agda} 的数码的等式，与 `numeralL-fst`{.Agda} 复合后，把它改写为 `# m`{.Agda} 与 `z`{.Agda} 的对。
+<!--ja-->
+対原子は項目がアリティと `z`{.Agda} の対に等しいという等式を与え、アリティが `m`{.Agda} の数項に等しいという等式を `numeralL-fst`{.Agda} と合成すると、それが `# m`{.Agda} と `z`{.Agda} の対に書き換わる。
+<!--/-->
+
+```agda
        , ( subst ⟨_⟩♯
              (prAtL-adequate (suc (suc c)) (suc zero) zero (z ∷ ar ∷ γ)) hp
          ∙ cong (λ w → pr w (z .fst)) (qm ∙ numeralL-fst (lower m)) ) })
@@ -284,7 +296,7 @@ Membership in `ωʟ`{.Agda} is itself a sheaf existential: by `ω-specL`{.Agda},
 ```agda
 arityNumAtL-in : ∀ {n} (c : Fin n) (γ : Vec S n) (m : ℕ) (z : S)
                → (lookup c γ) .fst ≡ pr (# m) (z .fst)
-               → ⟨ γ ⊨ arityNumAtL c ⟩♯
+               → ⟨ γ ⊨̃ arityNumAtL c ⟩♯
 ```
 
 <!--en-->
@@ -469,7 +481,7 @@ Transitivity of `L`{.Agda} (`isL-trans`{.Agda}) turns a member of the constructi
 
 ```agda
     sepAny : isContr
-      (SetOf (λ x → (x ∈ˢ smallAny .fst) ∧̃ ((x ∷ []) ⊨ isCodeAny A)))
+      (SetOf (λ x → (x ∈ˢ smallAny .fst) ∧̃ ((x ∷ []) ⊨̃ isCodeAny A)))
     sepAny = hasSeparationL (smallAny .fst) (isCodeAny A)
 ```
 
@@ -497,7 +509,7 @@ The second conjunct is proved once, at a variable arity, a variable alphabet pos
   witnessAt-in : ∀ {n k} (b c : Fin n) (γ : Vec S n) (φ : Formula ⟪ A .fst ⟫ k)
                → (lookup b γ) .fst ≡ A .fst
                → (lookup c γ) .fst ≡ (keyS φ) .fst
-               → ⟨ γ ⊨ hasWitnessAt b c ⟩♯
+               → ⟨ γ ⊨̃ hasWitnessAt b c ⟩♯
 ```
 
 <!--en-->
@@ -527,7 +539,18 @@ The second conjunct is proved once, at a variable arity, a variable alphabet pos
 ```agda
   witnessAt-out : ∀ {n} (b c : Fin n) (γ : Vec S n)
                 → (lookup b γ) .fst ≡ A .fst
-                → ⟨ γ ⊨ hasWitnessAt b c ⟩♯
+                → ⟨ γ ⊨̃ hasWitnessAt b c ⟩♯
+```
+
+<!--en-->
+The last hypothesis supplies the arity `k`{.Agda} from outside, as the shape of the entry at `c`{.Agda}. The conclusion is then a sheaf existential of a formula with `k`{.Agda} free variables whose key is that entry.
+<!--zh-->
+最后一个假设从外部提供元数 `k`{.Agda}，即 `c`{.Agda} 处条目的形状。于是结论是一个层化存在量化：存在一个带 `k`{.Agda} 个自由变元的公式，它的键就是该条目。
+<!--ja-->
+最後の仮定は、位置 `c`{.Agda} の項目の形として、アリティ `k`{.Agda} を外から与える。すると結論は、自由変数を `k`{.Agda} 個もちその鍵がその項目である論理式についての層化存在量化になる。
+<!--/-->
+
+```agda
                 → (k : ℕ) (z : S) → (lookup c γ) .fst ≡ pr (# k) (z .fst)
                 → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ k ]
                       ((lookup c γ) .fst ≡ (keyS ψ) .fst)) ∥♯[ ℓ ]
@@ -583,7 +606,7 @@ The type of `viaSlot`{.Agda} states the case: a set `C`{.Agda} that contains the
 <!--/-->
 
 ```agda
-    viaSlot : Σ[ C ∶ S ] ⟨ (C ∷ γ) ⊨ ((var (suc c) ∈̇ var zero)
+    viaSlot : Σ[ C ∶ S ] ⟨ (C ∷ γ) ⊨̃ ((var (suc c) ∈̇ var zero)
                 ∧̇ (closedAt zero ∧̇ shapedAt zero (suc b))) ⟩♯
             → Target
 ```
@@ -593,7 +616,7 @@ Given the set `C`{.Agda} with its three facts, the decoding theorem `Decode.reco
 <!--zh-->
 给定集合 `C`{.Agda} 及其三个事实，解码定理 `Decode.recover`{.Agda} 在数码 `k`{.Agda} 处适用。它需要封闭与良构的见证 `hcl`{.Agda} 和 `hsh`{.Agda}、覆盖性 `onto`{.Agda}，以及该条目属于 `C`{.Agda}，后者由第一个事实和等式 `qz`{.Agda} 得到。它的回答是一条公式 `ψ`{.Agda}，使该条目等于它的键，`map♯`{.Agda} 再把等式改写成 `Target`{.Agda} 的形式。
 <!--ja-->
-集合 `C`{.Agda} とそれに関する三つの事実が与えられたら、復号定理 `Decode.recover`{.Agda} が数項 `k`{.Agda} で適用される。それには、閉包と整形式の証人 `hcl`{.Agda} と `hsh`{.Agda}、被覆性 `onto`{.Agda}、そして項目が `C`{.Agda} に属することが要る。最後のものは第一の事実と等式 `qz`{.Agda} から得る。その答えは、項目がその鍵に等しい論理式 `ψ`{.Agda} であり、`map♯`{.Agda} が等式を `Target`{.Agda} の形に書き換える。
+集合 `C`{.Agda} とそれに関する三つの事実が与えられたら、復号定理 `Decode.recover`{.Agda} が数項 `k`{.Agda} で適用される。それには、閉性と整形式の証人 `hcl`{.Agda} と `hsh`{.Agda}、被覆性 `onto`{.Agda}、そして項目が `C`{.Agda} に属することが要る。最後のものは第一の事実と等式 `qz`{.Agda} から得る。その答えは、項目がその鍵に等しい論理式 `ψ`{.Agda} であり、`map♯`{.Agda} が等式を `Target`{.Agda} の形に書き換える。
 <!--/-->
 
 ```agda
@@ -614,7 +637,7 @@ The pinned form is the general one at the environment that the naming binder mak
 ```agda
   private
     witness-in : ∀ {n} (φ : Formula ⟪ A .fst ⟫ n)
-               → ⟨ (keyS φ ∷ []) ⊨ hasWitness A ⟩♯
+               → ⟨ (keyS φ ∷ []) ⊨̃ hasWitness A ⟩♯
     witness-in φ = ∣ A , ( refl
       , witnessAt-in zero (suc zero) (A ∷ keyS φ ∷ []) φ refl refl ) ∣♯
 ```
@@ -628,7 +651,7 @@ The pinned form is the general one at the environment that the naming binder mak
 <!--/-->
 
 ```agda
-    witness-out : (x : S) → ⟨ (x ∷ []) ⊨ hasWitness A ⟩♯
+    witness-out : (x : S) → ⟨ (x ∷ []) ⊨̃ hasWitness A ⟩♯
                 → (k : ℕ) (z : S) → x .fst ≡ pr (# k) (z .fst)
                 → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ k ] (x .fst ≡ (keyS ψ) .fst)) ∥♯[ ℓ ]
 ```
@@ -656,7 +679,7 @@ The type of `viaCarrier`{.Agda} states the case: a set `B`{.Agda} equal to the c
 
 ```agda
       viaCarrier : Σ[ B ∶ S ] ⟨ (B ∷ x ∷ [])
-                     ⊨ ((var zero ≐ con A) ∧̇ hasWitnessAt zero (suc zero)) ⟩♯
+                     ⊨̃ ((var zero ≐ con A) ∧̇ hasWitnessAt zero (suc zero)) ⟩♯
                  → ∥ (Σ[ ψ ∶ Formula ⟪ A .fst ⟫ k ] (x .fst ≡ (keyS ψ) .fst)) ∥♯[ ℓ ]
       viaCarrier (B , (qB , hB)) =
         witnessAt-out zero (suc zero) (B ∷ x ∷ []) qB hB k z qz
@@ -720,7 +743,7 @@ The class we want is described by a null proposition. It says that a set is mere
 <!--zh-->
 **证明** 由被分离出的集合的规格，属于 `AllCodes`{.Agda} 就是属于超集并且满足 `isCodeAny`{.Agda}。前者由 `smallAny`{.Agda} 给出。后者有两部分：元数条件，由 `arityNumAtL-in`{.Agda} 在 `n`{.Agda} 的数码和 `φ`{.Agda} 的码处给出；见证条件，由 `witness-in`{.Agda} 给出。
 <!--ja-->
-**証明** 分出された集合の仕様により、`AllCodes`{.Agda} への所属は、上位集合への所属と `isCodeAny`{.Agda} の充足の連言である。前者は `smallAny`{.Agda} が与える。後者は二つの部分からなる。アリティの条件は、`n`{.Agda} の数項と `φ`{.Agda} の符号での `arityNumAtL-in`{.Agda} により、証人の条件は `witness-in`{.Agda} による。
+**証明** 分出された集合の仕様により、`AllCodes`{.Agda} への所属は、上位集合への所属と `isCodeAny`{.Agda} の充足の連言である。上位集合への所属は `smallAny`{.Agda} が与える。`isCodeAny`{.Agda} の充足は二つの部分からなる。アリティの条件は、`n`{.Agda} の数項と `φ`{.Agda} の符号での `arityNumAtL-in`{.Agda} により、証人の条件は `witness-in`{.Agda} による。
 <!--/-->
 
 ```agda
@@ -767,7 +790,7 @@ The local definition `sat`{.Agda} reads the specification of the separated set a
 <!--/-->
 
 ```agda
-      sat : ⟨ (x ∷ []) ⊨ isCodeAny A ⟩♯
+      sat : ⟨ (x ∷ []) ⊨̃ isCodeAny A ⟩♯
       sat = subst ⟨_⟩♯ (sepAny .fst .snd x) x∈ .snd
 ```
 

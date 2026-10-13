@@ -30,13 +30,12 @@ checks exact coverage and prerequisite order. Origin is the explicitly labelled 
 ## Current modules
 
 `Origin.lagda.md` is the trophy case and reads first in the catalog: the
-storefront, before the foundations stage. It displays Theorem 0, `Classical.excluded-middle`
-(re-exported as `module Classical` of `Base.ResizedLEM`), followed by `V⊨ZF`, `L⊨ZFC` and
-`L⊨GCH`, each imported from its proving chapter. **Both `L` trophies are
+storefront, before the foundations stage. It displays Theorems 0 to 2, `V⊨ZF`, `L⊨ZFC` and `L⊨GCH`, each imported from its
+proving chapter; the preface states once that all three assume resizing principles. **Both `L` trophies are
 proved.** `L⊨GCH` was proved on 2026-09-05; its statement type is `GCHStatement` in
 `L/GCH.lagda.md` and its proof term is `L⊨GCH` in `L/GCH/Theorem.lagda.md`. The only
-hypotheses either takes are the two atoms `(nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ)`;
-`V⊨ZF` takes the same two, and Theorem 0 takes only `NullResizing ℓ`.
+hypotheses either takes are the description principle and Ω♯-resizing,
+`(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`; `V⊨ZF` takes the same two.
 
 The namespace tree is the structure catalog, derived and never hand-maintained. **The reading
 order is not the namespace order** (the two-catalog doctrine in
@@ -67,7 +66,7 @@ gates and supplemental literary audit. Source/semantic changes require a fresh
 
 Required by [site/STYLE-agda.md](../site/STYLE-agda.md) §5: one row per symbol introduced
 so far. Layers are the marking system of STYLE-agda §4 (① host, ③ structure fields,
-④ object syntax).
+④ object syntax, ♯ sheaf layer).
 
 | Symbol | Reading | Layer | Chapter | Input |
 |---|---|---|---|---|
@@ -82,6 +81,8 @@ so far. Layers are the marking system of STYLE-agda §4 (① host, ③ structure
 | `⊥` | false | ① | `Base.Prelude` (re-export) | `\bot` |
 | `∀[ x ] P x` | universal quantification (`∀[]-syntax`) | ① | `Base.Prelude` (re-export) | `\all` |
 | `∃[ x ] P x` | existential quantification (`∃[]-syntax`) | ① | `Base.Prelude` (re-export) | `\ex` |
+| `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃ ∀̃ ∃̃` | sheaf connectives; the tilde marks the strong form | ♯ | `Base.DoubleNegationSheaf` | base symbol + `\^~` |
+| `∨̄ ∃̄` | or, there exists, as double negations; the bar marks the weak form | ♯ | `Base.InternalClassical` | base symbol + `U+0304` (no Agda input sequence) |
 | `∈̇` | object membership | ④ | `FOL.Syntax` | `\in` `\^.` |
 | `≐` | object equality | ④ | `FOL.Syntax` | `\.=` |
 | `∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇` | dotted connectives | ④ | `FOL.Syntax` | base symbol + `\^.` |
@@ -94,6 +95,8 @@ so far. Layers are the marking system of STYLE-agda §4 (① host, ③ structure
 | `⟦_⟧` | the value of (evaluation) | ① | `FOL.Semantics` | `\[[` `\]]` |
 | `⊨` | satisfies | ① | `FOL.Semantics` | `\models` |
 | `⊨ᵛ ⊨ᵐ` | satisfies, evaluated outside / inside | ① | `FOL.Absoluteness` | `\models` + `\^v` / `\^m` |
+| `⊨̃ ⊨̄` | satisfies, sheaf (strong) / stable (weak) reading of the models | ① | `L.Constructible`, `V.Model` | `\models` + `\^~` / `U+0304` |
+| `⟦_⟧̃ ⟦_⟧̄` | the value of, sheaf / stable reading of the models | ① | `L.Constructible`, `V.Model` | `\[[` `\]]` + `\^~` / `U+0304` |
 | `⊨∘ ⊨∅` | satisfies, under the composite / the empty-domain entry | ① | `FOL.Manipulation.Relabelling` | `\models` + `\comp` / `\emptyset` |
 | `⊨ᴬ` | satisfies with quantifiers bounded by `A` | ① | `FOL.Manipulation.Relativization` | `\models` + `\^A` |
 | `℩` | that (description operator) | ① | `FOL.ZFModel` | `\riota` |
@@ -103,9 +106,10 @@ so far. Layers are the marking system of STYLE-agda §4 (① host, ③ structure
 | `∪` | binary union | ① | `ZF` | `\cup` |
 | `⁺` | successor | ① | `ZF` | `\^+` |
 | `𝒫` | power set | ① | `ZF` | `\McP` |
-| `𝒮ᵥ` | the cumulative-hierarchy structure | ③ | `V.Hierarchy` | `\McS` `\_v` |
+| `𝒮̃ᵥ` | the cumulative-hierarchy structure, strong form | ③ | `V.Hierarchy` | `\McS` `\^~` `\_v` |
+| `𝒮̄ᵥ` | the cumulative-hierarchy structure, stable reading | ③ | `V.Description` | `\McS` `U+0304` `\_v` |
 | `𝒟` | the definable-subsets operator | ① | `L.Constructible` | `\McD` |
-| `𝒮ʟ` | the constructible structure | ③ | `L.Constructible` | `\McS` `\_L` |
+| `𝒮̃ʟ 𝒮̄ʟ` | the constructible structure, sheaf / stable reading | ③ | `L.Constructible` | `\McS` `\^~` / `U+0304` `\_L` |
 | `∩` | binary intersection | ① | `ZF` | `\cap` |
 | `ω` | the set of numerals | ① | `ZF` | `\omega` |
 : Symbols, their conceptual layers, introducing modules and Agda input sequences

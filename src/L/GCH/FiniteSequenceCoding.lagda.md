@@ -12,19 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter counts the finite sequences over a constructible set. It collects them as one constructible set (`seqL`{.Agda}) and, for an infinite ordinal, proves an internal coded injection of the set of finite sequences over the ordinal into the ordinal (`seq-count`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. Neither is used by name in the proofs below. Both are passed on to the imported chapters; `nr`{.Agda} is consumed there wherever a statement quantifies over the whole constructible universe, as in separation by an arbitrary formula (`hasSeparationL`{.Agda}), and `Ω♯r`{.Agda} supplies the small types of members on which the constructible universe is built.
+This chapter counts the finite sequences over a constructible set. It collects them as one constructible set (`seqL`{.Agda}) and, for an infinite ordinal, proves an internal coded injection of the set of finite sequences over the ordinal into the ordinal (`seq-count`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing. Neither is used by name in the proofs below. Both are passed on to the imported chapters; `ds`{.Agda} is consumed there wherever a statement quantifies over the whole constructible universe, as in separation by an arbitrary formula (`hasSeparationL`{.Agda}), and `Ω♯r`{.Agda} supplies the small types of members on which the constructible universe is built.
 <!--zh-->
-本章对可构造集合上的有限序列计数。它把全部有限序列收集成一个可构造集合 (`seqL`{.Agda})，并对无穷序数证明：该序数上的有限序列之集有到该序数的内部编码单射 (`seq-count`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。下文的证明不直接使用这两个参数，而是把它们传给所导入的章节：凡是陈述对整个可构造宇宙量化的地方，例如对任意公式的分离 (`hasSeparationL`{.Agda})，所用的就是那里的 `nr`{.Agda}；`Ω♯r`{.Agda} 则提供构造可构造宇宙所依赖的小成员类型。
+本章对可构造集合上的有限序列计数。它把全部有限序列收集成一个可构造集合 (`seqL`{.Agda})，并对无穷序数证明：该序数上的有限序列之集有到该序数的内部编码单射 (`seq-count`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。下文的证明不直接使用这两个参数，而是把它们传给所导入的章节：凡是陈述对整个可构造宇宙量化的地方，例如对任意公式的分离 (`hasSeparationL`{.Agda})，所用的就是那里的 `ds`{.Agda}；`Ω♯r`{.Agda} 则提供构造可构造宇宙所依赖的小成员类型。
 <!--ja-->
-本章は、構成可能集合上の有限列を数える。すべての有限列を一つの構成可能集合にまとめ (`seqL`{.Agda})、無限順序数に対して、その順序数上の有限列の集合からその順序数への内部の符号化された単射があることを証明する (`seq-count`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。以下の証明はこの二つの引数を直接は使わず、インポートした章へ渡す。構成可能宇宙全体への量化を含む主張、たとえば任意の論理式による分出 (`hasSeparationL`{.Agda}) では、そこで `nr`{.Agda} が使われ、`Ω♯r`{.Agda} は構成可能宇宙の構築が依拠する小さな成員の型を与える。
+本章は、構成可能集合上の有限列を数える。すべての有限列を一つの構成可能集合にまとめ (`seqL`{.Agda})、無限順序数に対して、その順序数上の有限列の集合からその順序数への内部の符号化された単射があることを証明する (`seq-count`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。以下の証明はこの二つの引数を直接は使わず、インポートした章へ渡す。構成可能宇宙全体への量化を含む主張、たとえば任意の論理式による分出 (`hasSeparationL`{.Agda}) では、そこで `ds`{.Agda} が使われ、`Ω♯r`{.Agda} は構成可能宇宙の構築が依拠する小さな成員の型を与える。
 <!--/-->
 
 ```agda
-module L.GCH.FiniteSequenceCoding {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.FiniteSequenceCoding {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -32,16 +33,16 @@ open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_; ∀̇∈; ∃̇∈ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; ∈#-elim )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω; ∈#-elim )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-out; domAt; domAt-in
         ; domAt-out; domAt-intro; appAt; appAt-adequate; envOverAt; envOver-sv
@@ -49,14 +50,14 @@ open import L.Coding.Model {ℓ} Ω♯r
 open import L.Coding.Expressions {ℓ} Ω♯r using ( nn; sucAtL; sucAtL-adequate; i0; i1; i2; i3; i4; i5; i6; i7; i8 )
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; module Extract )
 open import L.Coding.Environment {ℓ} Ω♯r using ( lookup-spec )
-open import L.Coding.EnvironmentSet {ℓ} nr Ω♯r
+open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r
   using ( Ix; envS; envOver; envSet; envSet-in; envSet-out; module Recover )
-open import L.Recursion {ℓ} nr Ω♯r using ( Recursion; module Of; mereFunct; smallDom )
+open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of; mereFunct; smallDom )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL )
-open import L.InjectionComposition {ℓ} nr Ω♯r using ( injl-trans )
-open import L.GCH.CardinalRepresentative {ℓ} nr Ω♯r using ( cardOf )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap; module Inj )
-open import L.GCH.CardinalSquareLaw {ℓ} nr Ω♯r using ( prodL; prodL-in; prod-inj; no-fin; ω⊆; pair-law )
+open import L.InjectionComposition {ℓ} ds Ω♯r using ( injl-trans )
+open import L.GCH.CardinalRepresentative {ℓ} ds Ω♯r using ( cardOf )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
+open import L.GCH.CardinalSquareLaw {ℓ} ds Ω♯r using ( prodL; prodL-in; prod-inj; no-fin; ω⊆; pair-law )
 ```
 
 <!--en-->
@@ -78,20 +79,20 @@ Two descriptions of the same sets run side by side. A statement about sets is a 
 <!--en-->
 ## The constructible universe as a structure
 
-An element of the constructible universe is an element of `S`{.Agda}: a set of `V♯`{.Agda} paired with a proof that it is constructible. The structure `𝒮ʟ`{.Agda} interprets membership on `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x ∈ˢ y`{.Agda}. Truth values are combined by `_∧̃_`{.Agda}. A formula whose constants lie in `S`{.Agda} is evaluated inside the constructible universe by satisfaction, written `γ ⊨ φ`{.Agda} for an environment `γ`{.Agda}; this is the shared satisfaction relation of `L.Constructible`{.Agda}, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its underlying type.
+An element of the constructible universe is an element of `S`{.Agda}: a set of `V♯`{.Agda} paired with a proof that it is constructible. The structure `𝒮̃ʟ`{.Agda} interprets membership on `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x ∈ˢ y`{.Agda}. Truth values are combined by `_∧̃_`{.Agda}. A formula whose constants lie in `S`{.Agda} is evaluated inside the constructible universe by satisfaction, written `γ ⊨̃ φ`{.Agda} for an environment `γ`{.Agda}; this is the shared satisfaction relation of `L.Constructible`{.Agda}, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
 ## 作为结构的可构造宇宙
 
-可构造宇宙的元素是 `S`{.Agda} 的元素：`V♯`{.Agda} 的一个集合，配上它可构造的证明。结构 `𝒮ʟ`{.Agda} 在 `S`{.Agda} 上解释成员关系，`x ∈ᵗ y`{.Agda} 是 `x ∈ˢ y`{.Agda} 的真值的底层类型。真值的合取是 `_∧̃_`{.Agda}。常元取自 `S`{.Agda} 的公式，在可构造宇宙内部由满足关系求值，对环境 `γ`{.Agda} 记作 `γ ⊨ φ`{.Agda}；它就是来自 `L.Constructible`{.Agda} 的共用满足关系，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的底层类型。
+可构造宇宙的元素是 `S`{.Agda} 的元素：`V♯`{.Agda} 的一个集合，配上它可构造的证明。结构 `𝒮̃ʟ`{.Agda} 在 `S`{.Agda} 上解释成员关系，`x ∈ᵗ y`{.Agda} 是 `x ∈ˢ y`{.Agda} 的真值的底层类型。真值的合取是 `_∧̃_`{.Agda}。常元取自 `S`{.Agda} 的公式，在可构造宇宙内部由满足关系求值，对环境 `γ`{.Agda} 记作 `γ ⊨̃ φ`{.Agda}；它就是来自 `L.Constructible`{.Agda} 的共用满足关系，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
 ## 構造としての構成可能宇宙
 
-構成可能宇宙の要素は `S`{.Agda} の要素、すなわち `V♯`{.Agda} の集合とそれが構成可能であることの証明の対である。構造 `𝒮ʟ`{.Agda} が `S`{.Agda} の上の所属を解釈し、`x ∈ᵗ y`{.Agda} は `x ∈ˢ y`{.Agda} の真理値の基礎型である。真理値の連言は `_∧̃_`{.Agda} である。定数が `S`{.Agda} から取られる論理式は、構成可能宇宙の内部で充足関係によって評価され、環境 `γ`{.Agda} に対して `γ ⊨ φ`{.Agda} と書く。これは `L.Constructible`{.Agda} から来る共有の充足関係であり、`⟨ γ ⊨ φ ⟩♯`{.Agda} がその基礎型である。
+構成可能宇宙の要素は `S`{.Agda} の要素、すなわち `V♯`{.Agda} の集合とそれが構成可能であることの証明の対である。構造 `𝒮̃ʟ`{.Agda} が `S`{.Agda} の上の所属を解釈し、`x ∈ᵗ y`{.Agda} は `x ∈ˢ y`{.Agda} の真理値の基礎型である。真理値の連言は `_∧̃_`{.Agda} である。定数が `S`{.Agda} から取られる論理式は、構成可能宇宙の内部で充足関係によって評価され、環境 `γ`{.Agda} に対して `γ ⊨̃ φ`{.Agda} と書く。これは `L.Constructible`{.Agda} から来る共有の充足関係であり、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} がその基礎型である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
 ```
 
@@ -184,11 +185,11 @@ seqFo A = ∃̇∈ (con ωʟ) (∃̇ ( (var zero ≐ con A)
 ```
 
 <!--en-->
-**Definition** (`seqL`{.Agda}) Separation now removes the surplus elements of the container. The formula `seqFo A`{.Agda} quantifies over all of `L`{.Agda}, so this is separation for an arbitrary formula (`hasSeparationL`{.Agda}), where this chapter relies on null resizing through an imported chapter. The set `seqL A`{.Agda} contains exactly those elements of the container that satisfy the description. Keeping the definition opaque affects normalization only; the content is fixed by the membership equation that follows.
+**Definition** (`seqL`{.Agda}) Separation now removes the surplus elements of the container. The formula `seqFo A`{.Agda} quantifies over all of `L`{.Agda}, so this is separation for an arbitrary formula (`hasSeparationL`{.Agda}), where this chapter relies on the description principle through an imported chapter. The set `seqL A`{.Agda} contains exactly those elements of the container that satisfy the description. Keeping the definition opaque affects normalization only; the content is fixed by the membership equation that follows.
 <!--zh-->
-**定义** (`seqL`{.Agda}) 现在用分离去除容器中的多余元素。公式 `seqFo A`{.Agda} 对整个 `L`{.Agda} 量化，所以这是对任意公式的分离 (`hasSeparationL`{.Agda})，也是本章通过所导入的章节依赖零化命题降级的一处。集合 `seqL A`{.Agda} 恰好包含容器中满足该描述的元素。保持定义不透明只影响归一化；其内容由随后给出的成员关系等式完全确定。
+**定义** (`seqL`{.Agda}) 现在用分离去除容器中的多余元素。公式 `seqFo A`{.Agda} 对整个 `L`{.Agda} 量化，所以这是对任意公式的分离 (`hasSeparationL`{.Agda})，也是本章通过所导入的章节依赖描述原理的一处。集合 `seqL A`{.Agda} 恰好包含容器中满足该描述的元素。保持定义不透明只影响归一化；其内容由随后给出的成员关系等式完全确定。
 <!--ja-->
-**定義** (`seqL`{.Agda}) ここで分出を用いて、容器に含まれる余分な要素を除く。論理式 `seqFo A`{.Agda} は `L`{.Agda} 全体にわたって量化するので、これは任意の論理式による分出 (`hasSeparationL`{.Agda}) であり、本章がインポートした章を通じて零化命題リサイズに依拠する箇所の一つである。集合 `seqL A`{.Agda} は、容器の要素のうちこの記述を満たすものをちょうど含む。定義を不透明に保つことは正規化にだけ影響し、内容は続く所属の等式によって完全に定まる。
+**定義** (`seqL`{.Agda}) ここで分出を用いて、容器に含まれる余分な要素を除く。論理式 `seqFo A`{.Agda} は `L`{.Agda} 全体にわたって量化するので、これは任意の論理式による分出 (`hasSeparationL`{.Agda}) であり、本章がインポートした章を通じて記述原理に依拠する箇所の一つである。集合 `seqL A`{.Agda} は、容器の要素のうちこの記述を満たすものをちょうど含む。定義を不透明に保つことは正規化にだけ影響し、内容は続く所属の等式によって完全に定まる。
 <!--/-->
 
 ```agda
@@ -207,7 +208,7 @@ opaque
 
 ```agda
   seqL-spec : (A x : S) → (x ∈ˢ seqL A)
-            ≡ ((x ∈ˢ amb A) ∧̃ ((x ∷ []) ⊨ seqFo A))
+            ≡ ((x ∈ˢ amb A) ∧̃ ((x ∷ []) ⊨̃ seqFo A))
   seqL-spec A = hasSeparationL (amb A) (seqFo A) .fst .snd
 ```
 
@@ -293,7 +294,7 @@ Inside one branch, suppose the domain object `d`{.Agda} has been identified with
 
 ```agda
         → Σ[ b ∶ S ] ((b .fst ≡ A .fst)
-             × ⟨ (b ∷ d ∷ x ∷ []) ⊨ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯)
+             × ⟨ (b ∷ d ∷ x ∷ []) ⊨̃ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯)
         → ∥ Σ[ n ∶ ℕ ] x .fst ∈ᵗ (envSet A n) .fst ∥♯[ ℓ ]
   step2 d k q (b , eb , hov) =
     ∣ k , subst (λ w → w ∈ᵗ (envSet A k) .fst) (sym R.recovers) (envSet-in A R.g) ∣♯
@@ -324,7 +325,7 @@ The remaining step eliminates the membership of `d`{.Agda} in `ω`{.Agda}. A mem
 ```agda
   step1 : Σ[ d ∶ S ] (d .fst ∈ᵗ ω
             × ∥ Σ[ b ∶ S ] ((b .fst ≡ A .fst)
-                 × ⟨ (b ∷ d ∷ x ∷ []) ⊨ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯) ∥♯[ ℓ ])
+                 × ⟨ (b ∷ d ∷ x ∷ []) ⊨̃ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯) ∥♯[ ℓ ])
         → ∥ Σ[ n ∶ ℕ ] x .fst ∈ᵗ (envSet A n) .fst ∥♯[ ℓ ]
   step1 (d , d∈ω , h) =
 ```
@@ -360,9 +361,9 @@ Fix an infinite ordinal `α`{.Agda} and an internal coded injection of `prodL α
 ```agda
 module Code (α : S) (oα : IsOrd (α .fst)) (α∉ω : α .fst ∈ᵗ ω → ⊥₀)
             (F : S)
-            (sv : ⟨ (F ∷ prodL α ∷ []) ⊨ svAt zero ⟩♯)
-            (dm : ⟨ (F ∷ prodL α ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-            (ij : ⟨ (F ∷ prodL α ∷ []) ⊨ injAt zero ⟩♯)
+            (sv : ⟨ (F ∷ prodL α ∷ []) ⊨̃ svAt zero ⟩♯)
+            (dm : ⟨ (F ∷ prodL α ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+            (ij : ⟨ (F ∷ prodL α ∷ []) ⊨̃ injAt zero ⟩♯)
             (ran : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst
                  → y .fst ∈ᵗ α .fst) where
 ```
@@ -537,7 +538,7 @@ Evaluation keeps its contact with the internal graph. The lemma `app-graph`{.Agd
 <!--zh-->
 **引理** (`app-inj`{.Agda}) 若两次应用的取值相等，`F`{.Agda} 的单射性先使它们的输入，即对码，相等。有序对码的单射性 `pr-inj`{.Agda} 再把这条相等拆成第一坐标的相等与第二坐标的相等。因此可以剥去一层应用，而无需构造 `F`{.Agda} 的逆。
 <!--ja-->
-**補題** (`app-inj`{.Agda}) 二つの適用の値が等しければ、まず `F`{.Agda} の単射性によって、それらの入力である対の符号が等しくなる。次に順序対の符号の単射性 `pr-inj`{.Agda} が、この等しさを第一座標の等しさと第二座標の等しさに分ける。したがって、`F`{.Agda} の逆を構成せずに、適用を一層ずつ剥がせる。
+**補題** (`app-inj`{.Agda}) 二つの適用の値が等しければ、まず `F`{.Agda} の単射性によって、それらの入力である対の符号が等しくなる。次に順序対の符号の単射性 `pr-inj`{.Agda} が、この等しさを第一座標の等しさと第二座標の等しさに分ける。したがって、`F`{.Agda} の逆を構成せずに、適用を一段ずつ剥がせる。
 <!--/-->
 
 ```agda
@@ -772,7 +773,7 @@ Two clauses complete the transition. The trace `C`{.Agda} records the state `w`{
 <!--zh-->
 再有两条子句完成这次转移。轨迹 `C`{.Agda} 在 `j`{.Agda} 处记录状态 `w`{.Agda}，并且 `F`{.Agda} 把 `a`{.Agda} 与 `u`{.Agda} 的对映到 `w`{.Agda}，即 `a`{.Agda} 与 `u`{.Agda} 的对码同 `w`{.Agda} 构成的有序对属于 `F`{.Agda}。第二条子句就是写成图事实的递推等式。因此 `StepAt`{.Agda} 是下面的一阶步进公式所要表达的含义。
 <!--ja-->
-さらに二つの条件で遷移が完成する。軌跡 `C`{.Agda} が `j`{.Agda} に状態 `w`{.Agda} を記録し、`F`{.Agda} が `a`{.Agda} と `u`{.Agda} の対を `w`{.Agda} へ写す。すなわち `a`{.Agda} と `u`{.Agda} の対の符号と `w`{.Agda} の順序対が `F`{.Agda} に属する。後者の条件が、漸化式をグラフの事実として書いたものである。したがって `StepAt`{.Agda} は、下の一階のステップ論理式が表すべき意味である。
+さらに二つの条件で遷移が完成する。軌跡 `C`{.Agda} が `j`{.Agda} に状態 `w`{.Agda} を記録し、`F`{.Agda} が `a`{.Agda} と `u`{.Agda} の対を `w`{.Agda} へ写す。すなわち `a`{.Agda} と `u`{.Agda} の対の符号と `w`{.Agda} の順序対が `F`{.Agda} に属する。二つ目の条件が、漸化式をグラフの事実として書いたものである。したがって `StepAt`{.Agda} は、下の一階のステップ論理式が表すべき意味である。
 <!--/-->
 
 ```agda
@@ -805,7 +806,7 @@ Two clauses complete the transition. The trace `C`{.Agda} records the state `w`{
 
 ```agda
   EnvC : (m C : S) → Type (ℓ-suc ℓ)
-  EnvC m C = ⟨ (α ∷ m ∷ C ∷ []) ⊨ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯
+  EnvC m C = ⟨ (α ∷ m ∷ C ∷ []) ⊨̃ envOverAt (suc (suc zero)) (suc zero) zero ⟩♯
 ```
 
 <!--en-->
@@ -995,7 +996,7 @@ We first read `stepFo`{.Agda} outward. The goal `StepAt s C i`{.Agda} is a sheaf
 
 ```agda
       stepOut : (y s n m C b z i : S)
-              → ⟨ (i ∷ e7 y s n m C b z) ⊨ stepFo ⟩♯ → StepAt s C i
+              → ⟨ (i ∷ e7 y s n m C b z) ⊨̃ stepFo ⟩♯ → StepAt s C i
       stepOut y s n m C b z i h = bind♯ h (λ { (j , (ej , ha)) →
         bind♯ ha (λ { (a , hu) → bind♯ hu (λ { (u , hw) →
         bind♯ hw (λ { (w , hp) → bind♯ hp (λ { (p , (h1 , (h2 , (h3 , (h4 , h5))))) →
@@ -1041,7 +1042,7 @@ The outward reading of `finFo`{.Agda} obtains a state `v`{.Agda} and an auxiliar
 <!--/-->
 
 ```agda
-      finOut : (y s n m C b z : S) → ⟨ e7 y s n m C b z ⊨ finFo ⟩♯
+      finOut : (y s n m C b z : S) → ⟨ e7 y s n m C b z ⊨̃ finFo ⟩♯
              → ∥ Σ[ v ∶ S ] ( pr (n .fst) (v .fst) ∈ᵗ C .fst
                             × pr (pr (n .fst) (v .fst)) (y .fst) ∈ᵗ F .fst ) ∥♯[ ℓ ]
       finOut y s n m C b z h = bind♯ h (λ { (v , hq) →
@@ -1074,7 +1075,7 @@ The body has eight conjuncts. The first two identify the auxiliaries as `α`{.Ag
 
 ```agda
       bodyOut : (y s n m C b z : S) → n .fst ∈ᵗ ω
-              → ⟨ e7 y s n m C b z ⊨ body ⟩♯ → Wit y s
+              → ⟨ e7 y s n m C b z ⊨̃ body ⟩♯ → Wit y s
       bodyOut y s n m C b z n∈ω (eb , (ez , (em , (hd , (hE , (h0 , (hS , hF))))))) =
         ∣ n , m , C
         , ( n∈ω
@@ -1120,7 +1121,7 @@ The equation for the auxiliary zero turns the clause that the trace has the stat
 <!--/-->
 
 ```agda
-    fo-out : (y s : S) → ⟨ (y ∷ s ∷ []) ⊨ fo ⟩♯ → Wit y s
+    fo-out : (y s : S) → ⟨ (y ∷ s ∷ []) ⊨̃ fo ⟩♯ → Wit y s
     fo-out y s h = bind♯ h (λ { (n , (n∈ω , hm)) →
       bind♯ hm (λ { (m , hC) → bind♯ hC (λ { (C , hb) →
       bind♯ hb (λ { (b , hz) → bind♯ hz (λ { (z , hbody) →
@@ -1138,7 +1139,7 @@ The converse direction starts from the sheaf existential in `StepAt`{.Agda} and 
 ```agda
     private
       stepIn : (y s n m C i : S) → StepAt s C i
-             → ⟨ (i ∷ e7 y s n m C α (nn zero)) ⊨ stepFo ⟩♯
+             → ⟨ (i ∷ e7 y s n m C α (nn zero)) ⊨̃ stepFo ⟩♯
       stepIn y s n m C i = map♯ (λ { (j , a , u , w , (ej , ha , hu , hw , hF)) →
         let γ = prʟ a u ∷ w ∷ u ∷ a ∷ j ∷ i ∷ e7 y s n m C α (nn zero) in
 ```
@@ -1185,7 +1186,7 @@ The inward reading of `finFo`{.Agda} starts from a sheaf existential of a state 
       finIn : (y s n m C : S)
             → ∥ Σ[ v ∶ S ] ( pr (n .fst) (v .fst) ∈ᵗ C .fst
                            × pr (pr (n .fst) (v .fst)) (y .fst) ∈ᵗ F .fst ) ∥♯[ ℓ ]
-            → ⟨ e7 y s n m C α (nn zero) ⊨ finFo ⟩♯
+            → ⟨ e7 y s n m C α (nn zero) ⊨̃ finFo ⟩♯
       finIn y s n m C = map♯ (λ { (v , (hv , hy)) →
 ```
 
@@ -1242,7 +1243,7 @@ In the chosen environment `e7`{.Agda}, the two auxiliary entries are `α`{.Agda}
 <!--/-->
 
 ```agda
-             → ⟨ e7 y s n m C α (nn zero) ⊨ body ⟩♯
+             → ⟨ e7 y s n m C α (nn zero) ⊨̃ body ⟩♯
       bodyIn y s n m C em hd hE h0 hS hF =
         let γ = e7 y s n m C α (nn zero) in
           refl
@@ -1289,8 +1290,8 @@ The initial membership gives the sixth conjunct through application adequacy. Ea
 <!--/-->
 
 ```agda
-    fo-in : (y s : S) → Wit y s → ⟨ (y ∷ s ∷ []) ⊨ fo ⟩♯
-    fo-in y s = recΩ ((y ∷ s ∷ []) ⊨ fo)
+    fo-in : (y s : S) → Wit y s → ⟨ (y ∷ s ∷ []) ⊨̃ fo ⟩♯
+    fo-in y s = recΩ ((y ∷ s ∷ []) ⊨̃ fo)
       (λ { (n , m , C , (n∈ω , em , hd , hE , h0 , hS , hF)) →
         ∣ n , ( n∈ω
               , ∣ m , ∣ C , ∣ α , ∣ nn zero
@@ -1354,7 +1355,7 @@ The graph `envS α g`{.Agda} is an environment over `α`{.Agda} with domain `nn 
 <!--/-->
 
 ```agda
-      dom0 : ⟨ δ ⊨ domAt (suc (suc zero)) (suc zero) ⟩♯
+      dom0 : ⟨ δ ⊨̃ domAt (suc (suc zero)) (suc zero) ⟩♯
       dom0 = envOver-dom (suc (suc zero)) (suc zero) zero δ (envOver α g)
 ```
 
@@ -1884,11 +1885,11 @@ Membership in `seqL α`{.Agda} gives a representation. First `seqL-out`{.Agda} g
 ```
 
 <!--en-->
-The graph formula `fo`{.Agda} now defines a function on `seqL α`{.Agda}. The record `Recursion`{.Agda} needs, for every `s`{.Agda} in `seqL α`{.Agda}, a contractible type of outputs satisfying `fo`{.Agda}. Each representation `(n, g, e)`{.Agda} supplies the candidate `code n g`{.Agda} together with the proof that it is the only output. Mapping the sheaf existential `rep s m`{.Agda} of representations into this unique existence makes it a valid input to `mereFunct`{.Agda}, which concludes contractibility without choosing a representation.
+The graph formula `fo`{.Agda} now defines a function on `seqL α`{.Agda}. The record `Recursion`{.Agda} needs, for every `s`{.Agda} in `seqL α`{.Agda}, a contractible type of outputs satisfying `fo`{.Agda}. Each representation `(n , g , e)`{.Agda} supplies the candidate `code n g`{.Agda} together with the proof that it is the only output. Mapping the sheaf existential `rep s m`{.Agda} of representations into this unique existence makes it a valid input to `mereFunct`{.Agda}, which concludes contractibility without choosing a representation.
 <!--zh-->
-图公式 `fo`{.Agda} 现在在 `seqL α`{.Agda} 上定义了一个函数。记录 `Recursion`{.Agda} 要求：对 `seqL α`{.Agda} 中的每个 `s`{.Agda}，满足 `fo`{.Agda} 的输出所成的类型可缩。每个表示 `(n, g, e)`{.Agda} 都给出候选值 `code n g`{.Agda}，以及它是唯一输出的证明。把表示的层化存在量化 `rep s m`{.Agda} 映到这条唯一存在之中，它就成为 `mereFunct`{.Agda} 的合法输入，后者在不选定表示的情况下得出可缩性。
+图公式 `fo`{.Agda} 现在在 `seqL α`{.Agda} 上定义了一个函数。记录 `Recursion`{.Agda} 要求：对 `seqL α`{.Agda} 中的每个 `s`{.Agda}，满足 `fo`{.Agda} 的输出所成的类型可缩。每个表示 `(n , g , e)`{.Agda} 都给出候选值 `code n g`{.Agda}，以及它是唯一输出的证明。把表示的层化存在量化 `rep s m`{.Agda} 映到这条唯一存在之中，它就成为 `mereFunct`{.Agda} 的合法输入，后者在不选定表示的情况下得出可缩性。
 <!--ja-->
-こうして論理式 `fo`{.Agda} は `seqL α`{.Agda} の上の関数を定める。レコード `Recursion`{.Agda} は、`seqL α`{.Agda} の各 `s`{.Agda} に対し、`fo`{.Agda} を満たす出力の型が可縮であることを要求する。各表示 `(n, g, e)`{.Agda} は候補 `code n g`{.Agda} と、それが唯一の出力であることの証明を与える。表示の層化存在量化 `rep s m`{.Agda} をこの一意存在へ写すと、`mereFunct`{.Agda} の正しい入力になり、`mereFunct`{.Agda} は表示を選ぶことなく可縮性を結論する。
+こうして論理式 `fo`{.Agda} は `seqL α`{.Agda} の上の関数を定める。レコード `Recursion`{.Agda} は、`seqL α`{.Agda} の各 `s`{.Agda} に対し、`fo`{.Agda} を満たす出力の型が可縮であることを要求する。各表示 `(n , g , e)`{.Agda} は候補 `code n g`{.Agda} と、それが唯一の出力であることの証明を与える。表示の層化存在量化 `rep s m`{.Agda} をこの一意存在へ写すと、`mereFunct`{.Agda} の正しい入力になり、`mereFunct`{.Agda} は表示を選ぶことなく可縮性を結論する。
 <!--/-->
 
 ```agda
@@ -1954,11 +1955,11 @@ If `s`{.Agda} is represented by an environment `g`{.Agda} of length `n`{.Agda}, 
 ```
 
 <!--en-->
-The value of `fn`{.Agda} lies in `α`{.Agda}. The goal is a membership, hence a null proposition, so `recΩ`{.Agda} eliminates the representation `rep s m`{.Agda}. For a representative `(n, g)`{.Agda}, the second component of `code n g`{.Agda} proves membership in `α`{.Agda}, and `fn-code`{.Agda} moves it to `fn s m`{.Agda}.
+The value of `fn`{.Agda} lies in `α`{.Agda}. The goal is a membership, hence a null proposition, so `recΩ`{.Agda} eliminates the representation `rep s m`{.Agda}. For a representative `(n , g)`{.Agda}, the second component of `code n g`{.Agda} proves membership in `α`{.Agda}, and `fn-code`{.Agda} moves it to `fn s m`{.Agda}.
 <!--zh-->
-`fn`{.Agda} 的取值仍位于 `α`{.Agda} 中。目标是成员关系，也就是零化命题，所以 `recΩ`{.Agda} 消去表示 `rep s m`{.Agda}。对代表 `(n, g)`{.Agda}，`code n g`{.Agda} 的第二分量证明它属于 `α`{.Agda}，再由 `fn-code`{.Agda} 搬运到 `fn s m`{.Agda}。
+`fn`{.Agda} 的取值仍位于 `α`{.Agda} 中。目标是成员关系，也就是零化命题，所以 `recΩ`{.Agda} 消去表示 `rep s m`{.Agda}。对代表 `(n , g)`{.Agda}，`code n g`{.Agda} 的第二分量证明它属于 `α`{.Agda}，再由 `fn-code`{.Agda} 搬运到 `fn s m`{.Agda}。
 <!--ja-->
-`fn`{.Agda} の値は `α`{.Agda} の内部にとどまる。目標は所属、したがって零化命題なので、`recΩ`{.Agda} が表示 `rep s m`{.Agda} を除去する。代表 `(n, g)`{.Agda} については、`code n g`{.Agda} の第二成分が `α`{.Agda} への所属を証し、`fn-code`{.Agda} がそれを `fn s m`{.Agda} へ運ぶ。
+`fn`{.Agda} の値は `α`{.Agda} の内部にとどまる。目標は所属、したがって零化命題なので、`recΩ`{.Agda} が表示 `rep s m`{.Agda} を除去する。代表 `(n , g)`{.Agda} については、`code n g`{.Agda} の第二成分が `α`{.Agda} への所属を証し、`fn-code`{.Agda} がそれを `fn s m`{.Agda} へ運ぶ。
 <!--/-->
 
 ```agda
@@ -1985,11 +1986,11 @@ These facts form a `DefinableMap`{.Agda} from `seqL α`{.Agda} to `α`{.Agda}. T
 ```
 
 <!--en-->
-**Lemma** (`inj`{.Agda}) To prove injectivity, suppose two members of `seqL α`{.Agda} have equal values of `fn`{.Agda}. Their representations are sheaf existentials, but the equality of underlying sets we want is a null proposition, so `recPath`{.Agda} eliminates both and lets us compare arbitrary representatives `(n, g)`{.Agda} and `(n', g')`{.Agda}. The helper `go`{.Agda} does the comparison.
+**Lemma** (`inj`{.Agda}) To prove injectivity, suppose two members of `seqL α`{.Agda} have equal values of `fn`{.Agda}. Their representations are sheaf existentials, but the equality of underlying sets we want is a null proposition, so `recPath`{.Agda} eliminates both and lets us compare arbitrary representatives `(n , g)`{.Agda} and `(n' , g')`{.Agda}. The helper `go`{.Agda} does the comparison.
 <!--zh-->
-**引理** (`inj`{.Agda}) 为证明单射性，设 `seqL α`{.Agda} 的两个元素的 `fn`{.Agda} 取值相等。它们的表示是层化存在量化，但所求的底层集合的相等是零化命题，所以 `recPath`{.Agda} 可以同时消去两份，使我们比较任意代表 `(n, g)`{.Agda} 与 `(n', g')`{.Agda}。比较由辅助函数 `go`{.Agda} 完成。
+**引理** (`inj`{.Agda}) 为证明单射性，设 `seqL α`{.Agda} 的两个元素的 `fn`{.Agda} 取值相等。它们的表示是层化存在量化，但所求的底层集合的相等是零化命题，所以 `recPath`{.Agda} 可以同时消去两份，使我们比较任意代表 `(n , g)`{.Agda} 与 `(n' , g')`{.Agda}。比较由辅助函数 `go`{.Agda} 完成。
 <!--ja-->
-**補題** (`inj`{.Agda}) 単射性を示すため、`seqL α`{.Agda} の二つの要素が同じ `fn`{.Agda} の値をもつと仮定する。それぞれの表示は層化存在量化であるが、求める基礎となる集合の等式は零化命題なので、`recPath`{.Agda} で両方を除去し、任意の代表 `(n, g)`{.Agda} と `(n', g')`{.Agda} を比較できる。比較は補助関数 `go`{.Agda} が行う。
+**補題** (`inj`{.Agda}) 単射性を示すため、`seqL α`{.Agda} の二つの要素が同じ `fn`{.Agda} の値をもつと仮定する。それぞれの表示は層化存在量化であるが、求める基礎となる集合の等式は零化命題なので、`recPath`{.Agda} で両方を除去し、任意の代表 `(n , g)`{.Agda} と `(n' , g')`{.Agda} を比較できる。比較は補助関数 `go`{.Agda} が行う。
 <!--/-->
 
 ```agda
@@ -2146,5 +2147,5 @@ The square law needs `μ`{.Agda} to be infinite, that is, not a member of `ω`{.
 
 ```agda
       μ∉ω : μ .fst ∈ᵗ ω → ⊥₀
-      μ∉ω h = no-fin α μ oα α∉ω oμ h α↪μ
+      μ∉ω h = no-fin α μ oα α∉ω h α↪μ
 ```

@@ -153,20 +153,24 @@ controls; scrolling never toggles the search field. A code-block touch commits
 AST highlighting and its help only on a completed tap or stationary hold, not
 at touch-down when the gesture might become native scrolling.
 
-`inline_agda_scope` runs Outcrop's inline-Agda scope rule in `report` mode:
+`inline_agda_scope` runs Outcrop's inline-Agda scope rule in `error` mode:
 names in prose `{.Agda}` spans that are outside their chapter's compiler scope
-appear as lint warnings and do not fail `make check`. Placeholders are ignored.
+are lint errors and fail `make check`. Placeholders are ignored.
 Only chapters whose code matches the existing `_build/html` and
 `_build/types.json` evidence are checked; otherwise lint prints one summary
 warning. Lint never runs Agda for this rule. For the complete list, including
 chapters with stale evidence, run
 `.venv/bin/python -m outcrop lint --config site/project.json --project-root . --inline-agda-scope-inventory markdown`.
-Changing the mode to `error` is an editorial decision for the coordinator.
+The owner switched the mode to `error` on 2026-10-11, once the book had no finding left.
 
 `policies.level_name_convention: true` records the book-wide convention that `ℓ`
 with its supported suffixes denotes a universe-level parameter. Outcrop defaults
 this policy to false. Primitive shortening still needs semantic evidence; the
 convention does not authorize guessed AST nodes or change the original code.
+
+Deep notation is configured under `notation` in two layers. The global layer
+reaches prose as well as code and only wraps existing characters; the code layer
+reaches Agda code surfaces only.
 
 `notation.code.vectors` identifies `Cubical.Data.Vec.Base.Vec` and its
 `Base.Prelude.Vec` reexport for the shared superscript lens: `Vec A n` is displayed
@@ -179,6 +183,16 @@ Long names, other compound operands and raw-notation examples retain their sourc
 Short, closed, type-certified vector constructor chains use bracket notation;
 the Prelude also introduces this with raw/compact examples. Open tails and
 patterns remain raw. Outcrop's Markdown contract defines the conservative bounds.
+`notation.global.script_suffixes` lists the modal marks `♯` and `♭` as
+name-suffix subscripts and `⁺` as a superscript that may share their suffix
+cluster. Names such as `V♯`, `Acc♯`, `Ω♯Resizing` and `∥_∥♯[_]` show a lowered
+suffix in code, inline code and prose; a name that carries both kinds of mark,
+such as `Ω♯⁺`, keeps them in source order, because different orders would denote
+different objects.
+`notation.code.bracket_superscripts` names the sheaf existentials `∥_∥♯[_]` and
+`∥_∥♯ₚ[_]`: in code, `∥ X ∥♯[ ℓ ]` shows its level argument `[ℓ]` raised after
+the lowered `♯`. Prose and display formulas keep their own spelling. In both
+layers the characters, links and copied code are unchanged.
 All deep-notation rendering and styles are maintained through Outcrop's
 [`static/deep-notation/`](../outcrop/src/outcrop/site/resources/static/deep-notation/README.md)
 entry. This instance supplies policies, not a parallel implementation.
@@ -202,8 +216,8 @@ See the shared recipes rather than adding chapter-specific layout fixes.
 not browser-test the website. Its assumption gate (`make assumption-gate`,
 `scripts/gate/check-assumptions.py`) reads `assumption-policy.json`: no module
 takes an excluded-middle or choice principle as a parameter, and excluded
-middle is mentioned only as a lemma hypothesis in `Base.InternalLEM` and
-`Base.ResizedLEM`. `make milestone-lint` remains the additional Origin
+middle is mentioned only as a lemma hypothesis in `Base.InternalClassical` and
+`Base.Resizing`. `make milestone-lint` remains the additional Origin
 closure gate. A website change also needs fresh rendering, link/search validation
 and actual browser interaction against that output.
 

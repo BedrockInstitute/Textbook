@@ -12,38 +12,39 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-For a constructible set, this chapter collects the uniform satisfaction values into one element `pairs`{.Agda} of the constructible universe, whose members are exactly the ordered pairs of a code in `AllCodes`{.Agda} with its satisfaction value. This is an instance of replacement applied to the uniquely valued graph formula, and it gives uniform satisfaction an internal graph. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+For a constructible set, this chapter collects the uniform satisfaction values into one element `pairs`{.Agda} of the constructible universe, whose members are exactly the ordered pairs of a code in `AllCodes`{.Agda} with its satisfaction value. This is an instance of replacement applied to the uniquely valued graph formula, and it gives uniform satisfaction an internal graph. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 
-The uniform satisfaction table `Table`{.Agda} assigns to each code in `AllCodes`{.Agda} a value, but a rule that assigns values from outside is not an element of the constructible universe, and constructions inside the universe act on sets. The question is how to turn the rule into a set. The answer is the usual one for a function: its graph. The chapter's own declarations mention neither `nr`{.Agda} nor `Ω♯r`{.Agda}; both are passed on to the imported chapters. Those on codes, uniform satisfaction, recursions and graphs take both, and the chapters on ordered pairs and on constructibility take `Ω♯r`{.Agda}.
+The uniform satisfaction table `Table`{.Agda} assigns to each code in `AllCodes`{.Agda} a value, but a rule that assigns values from outside is not an element of the constructible universe, and constructions inside the universe act on sets. The question is how to turn the rule into a set. The answer is the usual one for a function: its graph. The chapter's own declarations mention neither `ds`{.Agda} nor `Ω♯r`{.Agda}; both are passed on to the imported chapters. Those on codes, uniform satisfaction, recursions and graphs take both, and the chapters on ordered pairs and on constructibility take `Ω♯r`{.Agda}.
 <!--zh-->
-对于一个可构造集合，本章把一致满足关系的各个取值汇集成可构造宇宙的一个元素 `pairs`{.Agda}，其成员恰是 `AllCodes`{.Agda} 中的码与它的满足关系取值所成的有序对。这是把替换公理用于取值唯一的图公式的一个实例，它给一致满足关系提供了内部的图。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+对于一个可构造集合，本章把一致满足关系的各个取值汇集成可构造宇宙的一个元素 `pairs`{.Agda}，其成员恰是 `AllCodes`{.Agda} 中的码与它的满足关系取值所成的有序对。这是把替换公理用于取值唯一的图公式的一个实例，它给一致满足关系提供了内部的图。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
-一致满足关系表 `Table`{.Agda} 给 `AllCodes`{.Agda} 中的每个码指定一个取值，但这条从外部指定取值的规则并不是可构造宇宙的元素，而宇宙内部的构造作用于集合。问题在于如何把这条规则变成集合。答案是处理函数的通常办法：取它的图。本章自己的声明既不提到 `nr`{.Agda}，也不提到 `Ω♯r`{.Agda}；两者都被传给所导入的各章。关于码、一致满足关系、递归与图的各章同时带有这两个参数，关于有序对与可构造性的各章带有 `Ω♯r`{.Agda}。
+一致满足关系表 `Table`{.Agda} 给 `AllCodes`{.Agda} 中的每个码指定一个取值，但这条从外部指定取值的规则并不是可构造宇宙的元素，而宇宙内部的构造作用于集合。问题在于如何把这条规则变成集合。答案是处理函数的通常办法：取它的图。本章自己的声明既不提到 `ds`{.Agda}，也不提到 `Ω♯r`{.Agda}；两者都被传给所导入的各章。关于码、一致满足关系、递归与图的各章同时带有这两个参数，关于有序对与可构造性的各章带有 `Ω♯r`{.Agda}。
 <!--ja-->
-構成可能集合に対して、本章は一様な充足関係の値を、構成可能宇宙の一つの要素 `pairs`{.Agda} に集める。その要素は、`AllCodes`{.Agda} の符号とその充足関係の値の順序対にちょうど一致する。これは値が一意なグラフの論理式に置換公理を適用した例であり、一様な充足関係に内部のグラフを与える。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+構成可能集合に対して、本章は一様な充足関係の値を、構成可能宇宙の一つの要素 `pairs`{.Agda} に集める。その要素は、`AllCodes`{.Agda} の符号とその充足関係の値の順序対にちょうど一致する。これは値が一意なグラフの論理式に置換公理を適用した例であり、一様な充足関係に内部のグラフを与える。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
-一様な充足関係表 `Table`{.Agda} は `AllCodes`{.Agda} の各符号に値を割り当てるが、外から値を割り当てる規則は構成可能宇宙の要素ではなく、宇宙の内部の構成は集合に働く。問題は、この規則をどう集合にするかである。答えは関数についての通常のやり方、すなわちそのグラフをとることである。本章自身の宣言は `nr`{.Agda} にも `Ω♯r`{.Agda} にも触れず、両方が取り込む各章に渡される。符号、一様な充足関係、再帰、グラフの各章は両方を引数にとり、順序対と構成可能性の各章は `Ω♯r`{.Agda} を引数にとる。
+一様な充足関係表 `Table`{.Agda} は `AllCodes`{.Agda} の各符号に値を割り当てるが、外から値を割り当てる規則は構成可能宇宙の要素ではなく、宇宙の内部の構成は集合に働く。問題は、この規則をどう集合にするかである。答えは関数についての通常のやり方、すなわちそのグラフをとることである。本章自身の宣言は `ds`{.Agda} にも `Ω♯r`{.Agda} にも触れず、両方が取り込む各章に渡される。符号、一様な充足関係、再帰、グラフの各章は両方を引数にとり、順序対と構成可能性の各章は `Ω♯r`{.Agda} を引数にとる。
 <!--/-->
 
 ```agda
-module L.Coding.SatisfactionGraphSet {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.Coding.SatisfactionGraphSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_] )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_ )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( AllCodes )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( AllCodes )
 open import FOL.Syntax using ( Formula )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( module Table )
-open import L.Recursion {ℓ} nr Ω♯r using ( Recursion )
-open import L.Recursion.Graph {ℓ} nr Ω♯r using () renaming ( module Graph to MapGraph )
+open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( module Table )
+open import L.Recursion {ℓ} ds Ω♯r using ( Recursion )
+open import L.Recursion.Graph {ℓ} ds Ω♯r using () renaming ( module Graph to MapGraph )
 ```
 
 <!--en-->
@@ -61,16 +62,16 @@ The elements of the constructible universe are sets together with a proof of con
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Formulas are read in the constructible universe by the shared satisfaction relation, imported from `L.Constructible`{.Agda}. It gives the satisfaction `_⊨_`{.Agda} of a formula under an environment as a null proposition. The structure is the ambient one restricted to the constructible sets, which is `𝒮ʟ`{.Agda}, and constants are interpreted by themselves. So `_⊨_`{.Agda} says directly that a formula holds in the constructible universe, with no comparison with the ambient semantics.
+Formulas are read in the constructible universe by the shared satisfaction relation, imported from `L.Constructible`{.Agda}. It gives the satisfaction `_⊨̃_`{.Agda} of a formula under an environment as a null proposition. The structure is the ambient one restricted to the constructible sets, which is `𝒮̃ʟ`{.Agda}, and constants are interpreted by themselves. So `_⊨̃_`{.Agda} says directly that a formula holds in the constructible universe, with no comparison with the ambient semantics.
 <!--zh-->
-公式在可构造宇宙中由共用的满足关系读取，该关系从 `L.Constructible`{.Agda} 导入。它把一条公式在某个环境下的满足关系 `_⊨_`{.Agda} 给成零化命题。这里的结构是限制到可构造集合上的环境结构，即 `𝒮ʟ`{.Agda}，常元由它们自身解释。所以 `_⊨_`{.Agda} 直接说明一条公式在可构造宇宙中成立，而不需要与环境语义作比较。
+公式在可构造宇宙中由共用的满足关系读取，该关系从 `L.Constructible`{.Agda} 导入。它把一条公式在某个环境下的满足关系 `_⊨̃_`{.Agda} 给成零化命题。这里的结构是限制到可构造集合上的环境结构，即 `𝒮̃ʟ`{.Agda}，常元由它们自身解释。所以 `_⊨̃_`{.Agda} 直接说明一条公式在可构造宇宙中成立，而不需要与环境语义作比较。
 <!--ja-->
-論理式は、`L.Constructible`{.Agda} から取り込む共有の充足関係によって構成可能宇宙で読まれる。これは、環境のもとでの論理式の充足関係 `_⊨_`{.Agda} を零化命題として与える。構造は周囲の構造を構成可能集合に制限したもの、すなわち `𝒮ʟ`{.Agda} であり、定数はそれ自身によって解釈される。したがって `_⊨_`{.Agda} は、論理式が構成可能宇宙で成り立つことを直接述べ、周囲の意味論との比較は要らない。
+論理式は、`L.Constructible`{.Agda} から取り込む共有の充足関係によって構成可能宇宙で読まれる。これは、環境のもとでの論理式の充足関係 `_⊨̃_`{.Agda} を零化命題として与える。構造は周囲の構造を構成可能集合に制限したもの、すなわち `𝒮̃ʟ`{.Agda} であり、定数はそれ自身によって解釈される。したがって `_⊨̃_`{.Agda} は、論理式が構成可能宇宙で成り立つことを直接述べ、周囲の意味論との比較は要らない。
 <!--/-->
 
 <!--en-->
@@ -153,7 +154,7 @@ Two facts make the graph formula functional. The first, existence, says that the
 <!--/-->
 
 ```agda
-      defines' : (x : S) (mx : x .fst ∈ᵗ (AllCodes W) .fst) → ⟨ (valOf x mx ∷ x ∷ []) ⊨ gr ⟩♯
+      defines' : (x : S) (mx : x .fst ∈ᵗ (AllCodes W) .fst) → ⟨ (valOf x mx ∷ x ∷ []) ⊨̃ gr ⟩♯
       defines' x mx = Table.funct W W x mx .fst .snd
 ```
 
@@ -172,7 +173,7 @@ The second fact, uniqueness, says that any other value satisfying the formula at
 <!--/-->
 
 ```agda
-      only' : (x : S) (mx : x .fst ∈ᵗ (AllCodes W) .fst) (y : S) → ⟨ (y ∷ x ∷ []) ⊨ gr ⟩♯ → y ≡ valOf x mx
+      only' : (x : S) (mx : x .fst ∈ᵗ (AllCodes W) .fst) (y : S) → ⟨ (y ∷ x ∷ []) ⊨̃ gr ⟩♯ → y ≡ valOf x mx
       only' x mx y h = sym (Table.val-uniq W W x mx y h)
 ```
 
@@ -189,15 +190,15 @@ The second fact, uniqueness, says that any other value satisfying the formula at
     M = record
       { dom = AllCodes W ; graph = gr
       ; funct = λ x mx → (valOf x mx , defines' x mx)
-          , λ { (y , h) → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨ gr) .fst .snd) (sym (only' x mx y h)) } }
+          , λ { (y , h) → Σ≡Prop (λ w → ((w ∷ x ∷ []) ⊨̃ gr) .fst .snd) (sym (only' x mx y h)) } }
 ```
 
 <!--en-->
-The module `Graph`{.Agda} of the chapter on graphs applies replacement to a recursion and collects the ordered pairs of an input and its value. We open it at `M`{.Agda} under the name `G`{.Agda}, keeping the set `F`{.Agda} of pairs and the two laws about it that the next declarations quote.
+The module [Graph](L.Recursion.Graph.html#Graph){.Agda} of the chapter on graphs, imported here as `MapGraph`{.Agda}, applies replacement to a recursion and collects the ordered pairs of an input and its value. We open it at `M`{.Agda} under the name `G`{.Agda}, keeping the set `F`{.Agda} of pairs and the two laws about it that the next declarations quote.
 <!--zh-->
-关于图的章节中的模块 `Graph`{.Agda} 把替换公理用于一个递归，收集输入与其取值的有序对。我们在 `M`{.Agda} 处以 `G`{.Agda} 之名打开它，保留有序对的集合 `F`{.Agda}，以及下面的声明所引用的关于它的两条定律。
+关于图的章节中的模块 [Graph](L.Recursion.Graph.html#Graph){.Agda} 在本章以 `MapGraph`{.Agda} 之名引入，它把替换公理用于一个递归，收集输入与其取值的有序对。我们在 `M`{.Agda} 处以 `G`{.Agda} 之名打开它，保留有序对的集合 `F`{.Agda}，以及下面的声明所引用的关于它的两条定律。
 <!--ja-->
-グラフの章のモジュール `Graph`{.Agda} は、再帰に置換を適用して、入力とその値の順序対を集める。これを `M`{.Agda} で `G`{.Agda} という名前で開き、順序対の集合 `F`{.Agda} と、以下の宣言が引用するそれについての二つの法則を残す。
+グラフの章のモジュール [Graph](L.Recursion.Graph.html#Graph){.Agda} は、本章では `MapGraph`{.Agda} という名前で読み込まれ、再帰に置換を適用して、入力とその値の順序対を集める。これを `M`{.Agda} で `G`{.Agda} という名前で開き、順序対の集合 `F`{.Agda} と、以下の宣言が引用するそれについての二つの法則を残す。
 <!--/-->
 
 ```agda

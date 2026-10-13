@@ -59,7 +59,7 @@ The gate adapters are grouped by responsibility:
 For a focused audit or metrics report:
 
 ```sh
-.venv/bin/python scripts/gate/check-literary-exposition.py --check src/Base/ResizedLEM.lagda.md
+.venv/bin/python scripts/gate/check-literary-exposition.py --check src/Base/Resizing.lagda.md
 .venv/bin/python scripts/gate/count-agda.py
 ```
 
@@ -124,12 +124,20 @@ tab active. The server routes are:
 | `/universe-regression` | Universe notation and recursive hover |
 | `/fonts-regression` | Selective mathematical fonts |
 | `/mobile-reader` | Touch selection, compact controls and landscape code reading |
+| `/header-shell-regression` | Compact header controls and centered captions at 390px before the reader script runs |
+| `/punctuation-regression` | Rejoining a stranded terminal period by bounded tracking, in both themes |
+| `/notes-regression` | Margin-note anchoring, wrapping and folded submodule notes |
+| `/mathematical-notation-regression` | Agda source previews and natural-number and `Fin` successor notation |
+| `/projection-regression` | Outcrop's projection, vector and suffix notation, using this build's runtime |
 | `/ask-ai-regression` | Outcrop's Ask AI selection-handle and desktop drag behavior, using this build's runtime |
+| `/marked-operators-regression` | Outcrop's marked-operator face and its wrapping of tilde, macron and dot clusters, using this build's runtime |
 
-`--modal-delay 2` can expose loading states. `browser-mobile-probe.js` is a
-test-only touch probe, not a production asset. Record browser, actions, output
-directory and runtime digest alongside results under `_build/`. These fixtures
-are not run by `make test`; simulated touch is not real iPhone Safari evidence.
+`/regression` and `/padding-regression` also post their results to `POST /results`,
+which the server prints to its log. `--modal-delay 2` can expose loading states.
+`browser-mobile-probe.js` is a test-only touch probe, not a production asset.
+Record browser, actions, output directory and runtime digest alongside results
+under `_build/`. These fixtures are not run by `make test`; simulated touch is
+not real iPhone Safari evidence.
 Use the full [acceptance matrix](../site/ARCHITECTURE.md#acceptance-matrix) for
 affected interactions and Outcrop's independent example for reusable behavior.
 

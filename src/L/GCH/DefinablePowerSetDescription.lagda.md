@@ -12,44 +12,47 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter describes by a bounded formula the definable power set of a constructible stage, the collection of its subsets that are first-order definable over it with parameters from it (`𝒟ₒ`{.Agda}), and proves the description correct in both directions (`def-sound`{.Agda} and `def-complete`{.Agda}) relative to the description of the satisfaction table. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter describes by a bounded formula the definable power set of a constructible stage, the collection of its subsets that are first-order definable over it with parameters from it (`𝒟ₒ`{.Agda}), and proves the description correct in both directions (`def-sound`{.Agda} and `def-complete`{.Agda}) relative to the description of the satisfaction table. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章用有界公式描述可构造[层]{.term-ref #stage}的可定义幂集，即该[层]{.term-ref #stage}中在其上以其元素为参数一阶可定义的全部子集 (`𝒟ₒ`{.Agda})，并相对于满足关系表的描述，证明该描述在两个方向上都正确 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章用有界公式描述可构造[层]{.term-ref #stage}的可定义幂集，即该[层]{.term-ref #stage}中在其上以其元素为参数一阶可定义的全部子集 (`𝒟ₒ`{.Agda})，并相对于满足关系表的描述，证明该描述在两个方向上都正确 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、構成可能段階の定義可能冪集合、すなわちその段階の要素をパラメータとして一階定義可能な部分集合全体 (`𝒟ₒ`{.Agda}) を有界論理式で記述し、充足関係表の記述に相対して、この記述が両方向で正しいことを証明する (`def-sound`{.Agda} と `def-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、構成可能段階の定義可能冪集合、すなわちその段階の要素をパラメータとして一階定義可能な部分集合全体 (`𝒟ₒ`{.Agda}) を有界論理式で記述し、充足関係表の記述に相対して、この記述が両方向で正しいことを証明する (`def-sound`{.Agda} と `def-complete`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.GCH.DefinablePowerSetDescription {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.GCH.DefinablePowerSetDescription {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇∈; ∀̇∈ )
+open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-∧; δ-⇒; δ-∀∈; δ-∃∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; recPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨_ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨̃_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; container )
-open import L.Coding.SatisfactionBridge {ℓ} nr Ω♯r using ( asConst; defSet-Sat )
-open import L.Coding.DefinablePowerSet {ℓ} nr Ω♯r using ( envOne )
-open import L.Coding.CodeSet {ℓ} nr Ω♯r using ( keyS; key∈AllCodes )
-open import L.Coding.UniformSatisfaction {ℓ} nr Ω♯r using ( module Table; val-at )
-open import L.Coding.Satisfaction {ℓ} nr Ω♯r using ( Sat )
+open import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r using ( asConst; defSet-Sat )
+open import L.Coding.DefinablePowerSet {ℓ} ds Ω♯r using ( envOne )
+open import L.Coding.CodeSet {ℓ} ds Ω♯r using ( keyS; key∈AllCodes )
+open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( module Table; val-at )
+open import L.Coding.Satisfaction {ℓ} ds Ω♯r using ( Sat )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( sh; i0; i1; i3; i6 )
 open import L.Coding.Quantification {ℓ} Ω♯r using
-  ( f0; f1; down; sndEx; sndAll; sndEx-out; sndAll-in; fillSnd; useSnd; pr-out; pr-in; sndS )
+  ( f0; f1; down; sndEx; sndAll; sndEx-out; sndAll-in; fillSnd; useSnd; pr-out; pr-in; sndS
+  ; Δ₀-prAtL; Δ₀-sndEx; Δ₀-sndAll )
 open import L.Coding.CodeDomain {ℓ} Ω♯r using ( Tags )
 open import L.Coding.CodeAlphabet {ℓ} Ω♯r using ( module Alphabet )
-open import L.GCH.SatisfactionDescription {ℓ} nr Ω♯r using ( satAt; module SatRead; module Match )
+open import L.GCH.SatisfactionDescription {ℓ} ds Ω♯r using ( satAt; module SatRead; module Match )
 ```
 
 <!--en-->
@@ -59,7 +62,7 @@ The definable power set `𝒟ₒ W`{.Agda} of a set `W`{.Agda} consists of the s
 
 The formula `defAt`{.Agda} does this with two clauses. The membership clause says that every member of `v`{.Agda} is cut out of `w`{.Agda} by the value recorded at some key of arity one. The covering clause says that, for every key of arity one, the value recorded there cuts out some member of `v`{.Agda}. Together with `satAt`{.Agda}, `defAt`{.Agda} holds exactly when the position `v`{.Agda} holds `𝒟ₒ W`{.Agda}, and the chapter proves the two directions of this statement (`def-sound`{.Agda} and `def-complete`{.Agda}).
 
-As in the preceding chapter, the data sit at positions of an environment `γ`{.Agda}: the candidate output at `v`{.Agda}, the carrier at `w`{.Agda}, the table at `T`{.Agda}, the set of keys at `C`{.Agda}, the tower at `E`{.Agda}, and the ten tag positions `N`{.Agda} (`Tags`{.Agda}). The tag zero is the index of the only entry of an environment of one variable, and the tag one is the arity of the formulas considered. The notation `S`{.Agda}, `x ∈ᵗ y`{.Agda} and `γ ⊨ φ`{.Agda} is the same as before.
+As in the preceding chapter, the data sit at positions of an environment `γ`{.Agda}: the candidate output at `v`{.Agda}, the carrier at `w`{.Agda}, the table at `T`{.Agda}, the set of keys at `C`{.Agda}, the tower at `E`{.Agda}, and the ten tag positions `N`{.Agda} (`Tags`{.Agda}). The tag zero is the index of the only entry of an environment of one variable, and the tag one is the arity of the formulas considered. The notation `S`{.Agda}, `x ∈ᵗ y`{.Agda} and `γ ⊨̃ φ`{.Agda} is the same as before.
 <!--zh-->
 ## 设定
 
@@ -67,7 +70,7 @@ As in the preceding chapter, the data sit at positions of an environment `γ`{.A
 
 公式 `defAt`{.Agda} 用两条子句完成这件事。成员子句说，`v`{.Agda} 的每个成员都由某个元数为一的键处记录的取值从 `w`{.Agda} 中截出。覆盖子句说，对每个元数为一的键，那里记录的取值都截出 `v`{.Agda} 的某个成员。在有 `satAt`{.Agda} 的前提下，`defAt`{.Agda} 成立当且仅当位置 `v`{.Agda} 保存 `𝒟ₒ W`{.Agda}，本章证明这一陈述的两个方向 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。
 
-和前一章一样，数据保存在环境 `γ`{.Agda} 的各位置上：候选的输出在 `v`{.Agda}，载体在 `w`{.Agda}，表在 `T`{.Agda}，键集在 `C`{.Agda}，塔在 `E`{.Agda}，另有十个标签位置 `N`{.Agda} (`Tags`{.Agda})。标签零是单变元环境唯一条目的下标，标签一是所考虑公式的元数。记号 `S`{.Agda}、`x ∈ᵗ y`{.Agda} 与 `γ ⊨ φ`{.Agda} 同前。
+和前一章一样，数据保存在环境 `γ`{.Agda} 的各位置上：候选的输出在 `v`{.Agda}，载体在 `w`{.Agda}，表在 `T`{.Agda}，键集在 `C`{.Agda}，塔在 `E`{.Agda}，另有十个标签位置 `N`{.Agda} (`Tags`{.Agda})。标签零是单变元环境唯一条目的下标，标签一是所考虑公式的元数。记号 `S`{.Agda}、`x ∈ᵗ y`{.Agda} 与 `γ ⊨̃ φ`{.Agda} 同前。
 <!--ja-->
 ## 設定
 
@@ -75,12 +78,12 @@ As in the preceding chapter, the data sit at positions of an environment `γ`{.A
 
 論理式 `defAt`{.Agda} は二つの節でこれを行う。帰属の節は、`v`{.Agda} の各要素が、あるアリティ一の鍵で記録された値によって `w`{.Agda} から切り出されることを述べる。被覆の節は、アリティ一の各鍵について、そこで記録された値が `v`{.Agda} のある要素を切り出すことを述べる。`satAt`{.Agda} のもとで、`defAt`{.Agda} が成り立つことは位置 `v`{.Agda} が `𝒟ₒ W`{.Agda} を保持することと同値であり、本章はこの主張の二つの方向を証明する (`def-sound`{.Agda} と `def-complete`{.Agda})。
 
-前の章と同じく、データは環境 `γ`{.Agda} の位置に置かれる。候補の出力は `v`{.Agda}、台は `w`{.Agda}、表は `T`{.Agda}、鍵の集合は `C`{.Agda}、塔は `E`{.Agda}、そして十個のタグの位置 `N`{.Agda} (`Tags`{.Agda}) である。タグ零は一変数の環境の唯一の項目の添字であり、タグ一は考える論理式のアリティである。記法 `S`{.Agda}、`x ∈ᵗ y`{.Agda}、`γ ⊨ φ`{.Agda} は前と同じである。
+前の章と同じく、データは環境 `γ`{.Agda} の位置に置かれる。候補の出力は `v`{.Agda}、台は `w`{.Agda}、表は `T`{.Agda}、鍵の集合は `C`{.Agda}、塔は `E`{.Agda}、そして十個のタグの位置 `N`{.Agda} (`Tags`{.Agda}) である。タグ零は一変数の環境の唯一の項目の添字であり、タグ一は考える論理式のアリティである。記法 `S`{.Agda}、`x ∈ᵗ y`{.Agda}、`γ ⊨̃ φ`{.Agda} は前と同じである。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -103,11 +106,24 @@ singleOf e N0 z = ∀̇∈ (var e) (prAtL i0 (sh 1 N0) (sh 1 z)) ∧̇ ∃̇∈ 
 ```
 
 <!--en-->
+**Lemma** (`Δ₀-singleOf`{.Agda}) The formula `singleOf e N0 z`{.Agda} is bounded. Both of its quantifiers range over the set at `e`{.Agda}, so the certificate is built from the constructors `δ-∀∈`{.Agda} and `δ-∃∈`{.Agda} for bounded quantifiers, `δ-∧`{.Agda} for the conjunction and the certificate `Δ₀-prAtL`{.Agda} of the pair atom. The certificates of the larger formulas below are assembled in the same way, one constructor for each connective or bounded quantifier, so no formula of this chapter has to be traversed by a decision procedure.
+<!--zh-->
+**引理** (`Δ₀-singleOf`{.Agda}) 公式 `singleOf e N0 z`{.Agda} 是有界的。它的两个量词都取遍 `e`{.Agda} 处的集合，所以证书由有界量词的构造子 `δ-∀∈`{.Agda} 与 `δ-∃∈`{.Agda}、合取的构造子 `δ-∧`{.Agda} 以及有序对原子的证书 `Δ₀-prAtL`{.Agda} 构成。下面那些更大的公式的证书也这样组装，每个联结词或有界量词对应一个构造子，所以本章没有哪条公式需要由判定程序遍历。
+<!--ja-->
+**補題** (`Δ₀-singleOf`{.Agda}) 論理式 `singleOf e N0 z`{.Agda} は有界である。二つの量化子はどちらも `e`{.Agda} の集合の上を走るので、証明書は有界量化子の構成子 `δ-∀∈`{.Agda} と `δ-∃∈`{.Agda}、連言の構成子 `δ-∧`{.Agda}、順序対の原子の証明書 `Δ₀-prAtL`{.Agda} から作られる。以下のより大きな論理式の証明書も同じように、結合子や有界量化子ごとに一つの構成子を使って組み立てる。そのため本章のどの論理式も、判定の手続きでたどる必要がない。
+<!--/-->
+
+```agda
+Δ₀-singleOf : ∀ {j} (e N0 z : Fin j) → Δ₀ (singleOf e N0 z)
+Δ₀-singleOf e N0 z = δ-∧ (δ-∀∈ (Δ₀-prAtL i0 (sh 1 N0) (sh 1 z))) (δ-∃∈ (Δ₀-prAtL i0 (sh 1 N0) (sh 1 z)))
+```
+
+<!--en-->
 **Construction** (`definesB`{.Agda}) The formula `definesB x w y N0`{.Agda} says that the set at `x`{.Agda} is cut out of the set at `w`{.Agda} by the set at `y`{.Agda}. The set `y`{.Agda} plays the role of a satisfaction set of a formula of one variable, whose members are environments, so a member `z`{.Agda} of `w`{.Agda} is selected when its one-entry environment is in `y`{.Agda}, which is the bounded existential over `y`{.Agda} with `singleOf`{.Agda}. The first conjunct says that every member of `x`{.Agda} lies in `w`{.Agda} and is selected. The second says that every member of `w`{.Agda} that is selected lies in `x`{.Agda}. Each bounded quantifier shifts the positions of the outer sets by `sh`{.Agda}.
 <!--zh-->
-**构造** (`definesB`{.Agda}) 公式 `definesB x w y N0`{.Agda} 说 `x`{.Agda} 处的集合由 `y`{.Agda} 处的集合从 `w`{.Agda} 处的集合中截出。集合 `y`{.Agda} 扮演一个单变元公式的满足关系集的角色，它的成员是环境，所以当 `w`{.Agda} 的成员 `z`{.Agda} 的单项环境属于 `y`{.Agda} 时，`z`{.Agda} 被选中，这就是借助 `singleOf`{.Agda} 对 `y`{.Agda} 所作的有界存在量词。第一个合取项说 `x`{.Agda} 的每个成员都属于 `w`{.Agda} 且被选中，第二个说 `w`{.Agda} 中每个被选中的成员都属于 `x`{.Agda}。每个有界量词都用 `sh`{.Agda} 移动外层集合的位置。
+**构造** (`definesB`{.Agda}) 公式 `definesB x w y N0`{.Agda} 说 `x`{.Agda} 处的集合由 `y`{.Agda} 处的集合从 `w`{.Agda} 处的集合中截出。集合 `y`{.Agda} 扮演一个单变元公式的满足关系集的角色，它的成员是环境，所以当 `w`{.Agda} 的成员 `z`{.Agda} 的单条目环境属于 `y`{.Agda} 时，`z`{.Agda} 被选中，这就是借助 `singleOf`{.Agda} 对 `y`{.Agda} 所作的有界存在量词。第一个合取项说 `x`{.Agda} 的每个成员都属于 `w`{.Agda} 且被选中，第二个说 `w`{.Agda} 中每个被选中的成员都属于 `x`{.Agda}。每个有界量词都用 `sh`{.Agda} 移动外层集合的位置。
 <!--ja-->
-**構成** (`definesB`{.Agda}) 論理式 `definesB x w y N0`{.Agda} は、`x`{.Agda} の集合が `y`{.Agda} の集合によって `w`{.Agda} の集合から切り出されることを述べる。集合 `y`{.Agda} は一変数の論理式の充足集合の役を果たし、その要素は環境である。そこで `w`{.Agda} の要素 `z`{.Agda} は、その単項の環境が `y`{.Agda} に属するときに選ばれる。これは `singleOf`{.Agda} による `y`{.Agda} 上の有界存在量化子である。第一の連言肢は、`x`{.Agda} のどの要素も `w`{.Agda} に属して選ばれることを述べ、第二の連言肢は、`w`{.Agda} の要素で選ばれるものはどれも `x`{.Agda} に属することを述べる。各有界量化子は、外側の集合の位置を `sh`{.Agda} でずらす。
+**構成** (`definesB`{.Agda}) 論理式 `definesB x w y N0`{.Agda} は、`x`{.Agda} の集合が `y`{.Agda} の集合によって `w`{.Agda} の集合から切り出されることを述べる。集合 `y`{.Agda} は一変数の論理式の充足集合の役を果たし、その要素は環境である。そこで `w`{.Agda} の要素 `z`{.Agda} は、その一項目の環境が `y`{.Agda} に属するときに選ばれる。これは `singleOf`{.Agda} による `y`{.Agda} 上の有界存在量化子である。第一の連言肢は、`x`{.Agda} のどの要素も `w`{.Agda} に属して選ばれることを述べ、第二の連言肢は、`w`{.Agda} の要素で選ばれるものはどれも `x`{.Agda} に属することを述べる。各有界量化子は、外側の集合の位置を `sh`{.Agda} でずらす。
 <!--/-->
 
 ```agda
@@ -115,6 +131,21 @@ definesB : ∀ {j} → Fin j → Fin j → Fin j → Fin j → Formula S j
 definesB x w y N0 =
     ∀̇∈ (var x) ((var i0 ∈̇ var (sh 1 w)) ∧̇ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1))
   ∧̇ ∀̇∈ (var w) (∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⇒̇ (var i0 ∈̇ var (sh 1 x)))
+```
+
+<!--en-->
+**Lemma** (`Δ₀-definesB`{.Agda}) The formula `definesB x w y N0`{.Agda} is bounded. Its outer quantifiers range over the sets at `x`{.Agda} and `w`{.Agda}, its inner existentials over the set at `y`{.Agda}, and its atoms are memberships, certified by `δ-∈`{.Agda}. The two occurrences of `singleOf`{.Agda} sit under two binders and receive `Δ₀-singleOf`{.Agda} at the shifted positions.
+<!--zh-->
+**引理** (`Δ₀-definesB`{.Agda}) 公式 `definesB x w y N0`{.Agda} 是有界的。它的外层量词取遍 `x`{.Agda} 与 `w`{.Agda} 处的集合，内层存在量词取遍 `y`{.Agda} 处的集合，原子公式都是成员关系，由 `δ-∈`{.Agda} 证明。`singleOf`{.Agda} 的两次出现都位于两个约束子之下，在移动后的位置上取得 `Δ₀-singleOf`{.Agda}。
+<!--ja-->
+**補題** (`Δ₀-definesB`{.Agda}) 論理式 `definesB x w y N0`{.Agda} は有界である。外側の量化子は `x`{.Agda} と `w`{.Agda} の集合の上を、内側の存在量化子は `y`{.Agda} の集合の上を走り、原子論理式は帰属であって `δ-∈`{.Agda} で証明される。`singleOf`{.Agda} の二つの出現はどちらも二つの束縛子の下にあり、ずらした位置で `Δ₀-singleOf`{.Agda} を受け取る。
+<!--/-->
+
+```agda
+Δ₀-definesB : ∀ {j} (x w y N0 : Fin j) → Δ₀ (definesB x w y N0)
+Δ₀-definesB x w y N0 =
+  δ-∧ (δ-∀∈ (δ-∧ δ-∈ (δ-∃∈ (Δ₀-singleOf i0 (sh 2 N0) i1))))
+      (δ-∀∈ (δ-⇒ (δ-∃∈ (Δ₀-singleOf i0 (sh 2 N0) i1)) δ-∈))
 ```
 
 <!--en-->
@@ -139,6 +170,21 @@ memAt v w T C N =
 ```
 
 <!--en-->
+**Lemma** (`Δ₀-memAt`{.Agda}) The membership clause is bounded. The certificate follows the formula from the outside in: `δ-∀∈`{.Agda} for the members of `v`{.Agda}, `δ-∃∈`{.Agda} for the keys, `Δ₀-sndEx`{.Agda} for the splitting of the key, `δ-∃∈`{.Agda} for the entries of the table, `Δ₀-sndEx`{.Agda} again for the splitting of the entry, and `Δ₀-definesB`{.Agda} for the body.
+<!--zh-->
+**引理** (`Δ₀-memAt`{.Agda}) 成员子句是有界的。证书由外向内跟随公式：`v`{.Agda} 的成员用 `δ-∀∈`{.Agda}，键用 `δ-∃∈`{.Agda}，拆开键用 `Δ₀-sndEx`{.Agda}，表的条目用 `δ-∃∈`{.Agda}，拆开条目再用 `Δ₀-sndEx`{.Agda}，公式体则用 `Δ₀-definesB`{.Agda}。
+<!--ja-->
+**補題** (`Δ₀-memAt`{.Agda}) 帰属の節は有界である。証明書は論理式を外側から内側へたどる。`v`{.Agda} の要素には `δ-∀∈`{.Agda}、鍵には `δ-∃∈`{.Agda}、鍵の分解には `Δ₀-sndEx`{.Agda}、表の項目には `δ-∃∈`{.Agda}、項目の分解には再び `Δ₀-sndEx`{.Agda}、本体には `Δ₀-definesB`{.Agda} を用いる。
+<!--/-->
+
+```agda
+Δ₀-memAt : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) → Δ₀ (memAt v w T C N)
+Δ₀-memAt v w T C N =
+  δ-∀∈ (δ-∃∈ (Δ₀-sndEx i0 (sh 2 (N f1))
+    (δ-∃∈ (Δ₀-sndEx i0 i3 (Δ₀-definesB i6 (sh 7 w) i0 (sh 7 (N f0)))))))
+```
+
+<!--en-->
 **Construction** (`allAt`{.Agda}) The covering clause runs in the converse direction. For every key `c`{.Agda} in the set of keys that `sndAll`{.Agda} splits as the numeral one paired with some code, there is a table entry pairing `c`{.Agda} with a value `y`{.Agda}, and a member `x`{.Agda} of `v`{.Agda} such that `definesB`{.Agda} holds for `x`{.Agda}, `w`{.Agda}, `y`{.Agda}. So every arity-one key contributes its cut-out set to `v`{.Agda}. That such keys are the keys of formulas of one variable is a fact about the set of keys, which `satAt`{.Agda} supplies later.
 <!--zh-->
 **构造** (`allAt`{.Agda}) 覆盖子句沿相反的方向进行。对键集中的每个键 `c`{.Agda}，只要 `sndAll`{.Agda} 把它拆成数码一与某个码的有序对，就有一个把 `c`{.Agda} 与取值 `y`{.Agda} 配成对的表条目，以及 `v`{.Agda} 的一个成员 `x`{.Agda}，使 `definesB`{.Agda} 对 `x`{.Agda}、`w`{.Agda}、`y`{.Agda} 成立。所以每个元数为一的键都为 `v`{.Agda} 贡献它所截出的集合。这样的键是单变元公式的键，这是关于键集的事实，由 `satAt`{.Agda} 在后面供给。
@@ -151,6 +197,21 @@ allAt : ∀ {m} → Fin m → Fin m → Fin m → Fin m → (Fin 10 → Fin m) �
 allAt v w T C N =
   ∀̇∈ (var C) (sndAll i0 (sh 1 (N f1))
     (∃̇∈ (var (sh 3 T)) (sndEx i0 i3 (∃̇∈ (var (sh 6 v)) (definesB i0 (sh 7 w) i1 (sh 7 (N f0)))))))
+```
+
+<!--en-->
+**Lemma** (`Δ₀-allAt`{.Agda}) The covering clause is bounded, by the same kind of certificate: `δ-∀∈`{.Agda} for the keys, `Δ₀-sndAll`{.Agda} for the splitting of the key, `δ-∃∈`{.Agda} and `Δ₀-sndEx`{.Agda} for the entry, `δ-∃∈`{.Agda} for the member of `v`{.Agda}, and `Δ₀-definesB`{.Agda} for the body.
+<!--zh-->
+**引理** (`Δ₀-allAt`{.Agda}) 覆盖子句是有界的，证书也是同一类：键用 `δ-∀∈`{.Agda}，拆开键用 `Δ₀-sndAll`{.Agda}，条目用 `δ-∃∈`{.Agda} 与 `Δ₀-sndEx`{.Agda}，`v`{.Agda} 的成员用 `δ-∃∈`{.Agda}，公式体用 `Δ₀-definesB`{.Agda}。
+<!--ja-->
+**補題** (`Δ₀-allAt`{.Agda}) 被覆の節も有界であり、証明書も同じ種類である。鍵には `δ-∀∈`{.Agda}、鍵の分解には `Δ₀-sndAll`{.Agda}、項目には `δ-∃∈`{.Agda} と `Δ₀-sndEx`{.Agda}、`v`{.Agda} の要素には `δ-∃∈`{.Agda}、本体には `Δ₀-definesB`{.Agda} を用いる。
+<!--/-->
+
+```agda
+Δ₀-allAt : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) → Δ₀ (allAt v w T C N)
+Δ₀-allAt v w T C N =
+  δ-∀∈ (Δ₀-sndAll i0 (sh 1 (N f1))
+    (δ-∃∈ (Δ₀-sndEx i0 i3 (δ-∃∈ (Δ₀-definesB i0 (sh 7 w) i1 (sh 7 (N f0)))))))
 ```
 
 <!--en-->
@@ -180,7 +241,7 @@ opaque
   unfolding defAt
 
   defAt-out : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-            → ⟨ γ ⊨ defAt v w T C N ⟩♯ → ⟨ γ ⊨ memAt v w T C N ⟩♯ × ⟨ γ ⊨ allAt v w T C N ⟩♯
+            → ⟨ γ ⊨̃ defAt v w T C N ⟩♯ → ⟨ γ ⊨̃ memAt v w T C N ⟩♯ × ⟨ γ ⊨̃ allAt v w T C N ⟩♯
   defAt-out v w T C N γ h = h
 ```
 
@@ -194,8 +255,21 @@ opaque
 
 ```agda
   defAt-in : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m)
-           → ⟨ γ ⊨ memAt v w T C N ⟩♯ → ⟨ γ ⊨ allAt v w T C N ⟩♯ → ⟨ γ ⊨ defAt v w T C N ⟩♯
+           → ⟨ γ ⊨̃ memAt v w T C N ⟩♯ → ⟨ γ ⊨̃ allAt v w T C N ⟩♯ → ⟨ γ ⊨̃ defAt v w T C N ⟩♯
   defAt-in v w T C N γ h1 h2 = h1 , h2
+```
+
+<!--en-->
+**Theorem** (`Δ₀-defAt`{.Agda}) The description `defAt`{.Agda} is a Δ₀ formula. Inside the block it is the conjunction of the two clauses, so `δ-∧`{.Agda} combines `Δ₀-memAt`{.Agda} and `Δ₀-allAt`{.Agda}. Like the other certificates, this classifies the shape of the formula only; what the formula says about sets is the content of the rest of the chapter.
+<!--zh-->
+**定理** (`Δ₀-defAt`{.Agda}) 描述 `defAt`{.Agda} 是 Δ₀ 公式。在这个块中它是两条子句的合取，所以 `δ-∧`{.Agda} 把 `Δ₀-memAt`{.Agda} 与 `Δ₀-allAt`{.Agda} 组合起来。和其他证书一样，这只是对公式形状的分类；公式关于集合说了什么，是本章其余部分的内容。
+<!--ja-->
+**定理** (`Δ₀-defAt`{.Agda}) 記述 `defAt`{.Agda} は Δ₀ 論理式である。このブロックの中ではそれは二つの節の連言なので、`δ-∧`{.Agda} が `Δ₀-memAt`{.Agda} と `Δ₀-allAt`{.Agda} を組み合わせる。他の証明書と同じく、これは論理式の形を分類するだけである。論理式が集合について何を述べるかは、本章の残りの内容である。
+<!--/-->
+
+```agda
+  Δ₀-defAt : ∀ {m} (v w T C : Fin m) (N : Fin 10 → Fin m) → Δ₀ (defAt v w T C N)
+  Δ₀-defAt v w T C N = δ-∧ (Δ₀-memAt v w T C N) (Δ₀-allAt v w T C N)
 ```
 
 <!--en-->
@@ -203,11 +277,11 @@ opaque
 
 The first building block is `singleOf`{.Agda}. Fix the positions `e`{.Agda}, `N0`{.Agda}, `z`{.Agda} of an environment `δ`{.Agda}, and assume that the position `N0`{.Agda} holds the numeral zero. Then the formula should say that the set at `e`{.Agda} is `envOne`{.Agda} of the set at `z`{.Agda}, and the assumption `q0`{.Agda} is what makes the pair in `singleOf`{.Agda} the pair of zero and the value. The two directions are proved in the fold below.
 <!--zh-->
-## 单项环境
+## 单条目环境
 
 第一个构件是 `singleOf`{.Agda}。固定环境 `δ`{.Agda} 的位置 `e`{.Agda}、`N0`{.Agda}、`z`{.Agda}，并假设位置 `N0`{.Agda} 保存数码零。于是这条公式应当说：`e`{.Agda} 处的集合是 `z`{.Agda} 处集合的 `envOne`{.Agda}，而假设 `q0`{.Agda} 使 `singleOf`{.Agda} 中的有序对成为零与取值的有序对。两个方向在下面的折叠中证明。
 <!--ja-->
-## 単項の環境
+## 一項目の環境
 
 最初の部品は `singleOf`{.Agda} である。環境 `δ`{.Agda} の位置 `e`{.Agda}、`N0`{.Agda}、`z`{.Agda} を固定し、位置 `N0`{.Agda} が数項零を保持すると仮定する。すると、この論理式は `e`{.Agda} の集合が `z`{.Agda} の集合の `envOne`{.Agda} であることを述べるはずであり、仮定 `q0`{.Agda} は、`singleOf`{.Agda} の中の対を零と値の対にする。二つの方向は、以下の折りたたみの中で証明する。
 <!--/-->
@@ -243,7 +317,7 @@ Write `E`{.Agda} and `Z`{.Agda} for the sets at the positions `e`{.Agda} and `z`
 <!--/-->
 
 ```agda
-  singleOf-out : ⟨ δ ⊨ singleOf e N0 z ⟩♯ → E ≡ envOne Z
+  singleOf-out : ⟨ δ ⊨̃ singleOf e N0 z ⟩♯ → E ≡ envOne Z
   singleOf-out (hall , hex) = extensionality E (envOne Z) fwd bwd
     where
 ```
@@ -265,9 +339,9 @@ Let `y`{.Agda} be a member of `E`{.Agda}. By `hall`{.Agda}, `y`{.Agda} is the pa
 <!--en-->
 Conversely, let `y`{.Agda} be a member of `envOne Z`{.Agda}. This membership is a sheaf existential of an index of the one-entry environment together with an equation `qy`{.Agda}. The goal is a membership proposition, so `recΩ`{.Agda} eliminates it, and an index other than zero is impossible, which is the last case. For the index zero, `hex`{.Agda} supplies a member `y'`{.Agda} of `E`{.Agda} that is the pair of the numeral at `N0`{.Agda} and `Z`{.Agda}.
 <!--zh-->
-反过来，设 `y`{.Agda} 是 `envOne Z`{.Agda} 的成员。这一成员关系是单项环境的某个下标与等式 `qy`{.Agda} 的层化存在量化。目标是成员关系命题，所以 `recΩ`{.Agda} 消去它，而零以外的下标是不可能的，这就是最后一种情形。对下标零，`hex`{.Agda} 给出 `E`{.Agda} 的一个成员 `y'`{.Agda}，它是 `N0`{.Agda} 处的数码与 `Z`{.Agda} 的有序对。
+反过来，设 `y`{.Agda} 是 `envOne Z`{.Agda} 的成员。这一成员关系是单条目环境的某个下标与等式 `qy`{.Agda} 的层化存在量化。目标是成员关系命题，所以 `recΩ`{.Agda} 消去它，而零以外的下标是不可能的，这就是最后一种情形。对下标零，`hex`{.Agda} 给出 `E`{.Agda} 的一个成员 `y'`{.Agda}，它是 `N0`{.Agda} 处的数码与 `Z`{.Agda} 的有序对。
 <!--ja-->
-逆に、`y`{.Agda} を `envOne Z`{.Agda} の要素とする。この帰属は、単項の環境の添字と等式 `qy`{.Agda} についての層化存在量化である。ゴールは帰属の命題なので `recΩ`{.Agda} がそれを除去し、零以外の添字は不可能であり、これが最後の場合である。添字が零のとき、`hex`{.Agda} は `E`{.Agda} の要素 `y'`{.Agda} で、`N0`{.Agda} の数項と `Z`{.Agda} の対であるものを与える。
+逆に、`y`{.Agda} を `envOne Z`{.Agda} の要素とする。この帰属は、一項目の環境の添字と等式 `qy`{.Agda} についての層化存在量化である。ゴールは帰属の命題なので `recΩ`{.Agda} がそれを除去し、零以外の添字は不可能であり、これが最後の場合である。添字が零のとき、`hex`{.Agda} は `E`{.Agda} の要素 `y'`{.Agda} で、`N0`{.Agda} の数項と `Z`{.Agda} の対であるものを与える。
 <!--/-->
 
 ```agda
@@ -312,7 +386,7 @@ The inner elimination is applied to `hex`{.Agda}. The remaining case is the inde
 <!--/-->
 
 ```agda
-  singleOf-in : E ≡ envOne Z → ⟨ δ ⊨ singleOf e N0 z ⟩♯
+  singleOf-in : E ≡ envOne Z → ⟨ δ ⊨̃ singleOf e N0 z ⟩♯
   singleOf-in q =
 ```
 
@@ -368,11 +442,11 @@ The cut relation says in the language of the hierarchy that a set is cut out by 
 <!--zh-->
 ## 语义上的截出
 
-截出关系用层级的语言说出一个集合被一个取值截出。对层级的集合 `X`{.Agda}、`Wv`{.Agda} 与 `Y`{.Agda}，**定义** (`Cuts`{.Agda}) `Cuts X Wv Y`{.Agda} 是关于 `S`{.Agda} 的元素 `z`{.Agda} 的两个条件的有序对。`X`{.Agda} 的每个成员都属于 `Wv`{.Agda}，且它的单项环境属于 `Y`{.Agda}；`Wv`{.Agda} 中单项环境属于 `Y`{.Agda} 的每个成员都属于 `X`{.Agda}。所以 `X`{.Agda} 由 `Wv`{.Agda} 中被 `Y`{.Agda} 选中的成员组成。量化取遍可构造集合，因为公式谈论的是 `S`{.Agda} 的元素。
+截出关系用层级的语言说出一个集合被一个取值截出。对层级的集合 `X`{.Agda}、`Wv`{.Agda} 与 `Y`{.Agda}，**定义** (`Cuts`{.Agda}) `Cuts X Wv Y`{.Agda} 是关于 `S`{.Agda} 的元素 `z`{.Agda} 的两个条件的有序对。`X`{.Agda} 的每个成员都属于 `Wv`{.Agda}，且它的单条目环境属于 `Y`{.Agda}；`Wv`{.Agda} 中单条目环境属于 `Y`{.Agda} 的每个成员都属于 `X`{.Agda}。所以 `X`{.Agda} 由 `Wv`{.Agda} 中被 `Y`{.Agda} 选中的成员组成。量化取遍可构造集合，因为公式谈论的是 `S`{.Agda} 的元素。
 <!--ja-->
 ## 意味論的に切り出す
 
-切り出しの関係は、集合が値によって切り出されることを階層の言葉で述べる。階層の集合 `X`{.Agda}、`Wv`{.Agda}、`Y`{.Agda} について、**定義** (`Cuts`{.Agda}) `Cuts X Wv Y`{.Agda} は、`S`{.Agda} の要素 `z`{.Agda} についての二つの条件の対である。`X`{.Agda} のどの要素も `Wv`{.Agda} に属してその単項の環境が `Y`{.Agda} に属し、`Wv`{.Agda} の要素でその単項の環境が `Y`{.Agda} に属するものはどれも `X`{.Agda} に属する。したがって `X`{.Agda} は、`Wv`{.Agda} の要素のうち `Y`{.Agda} が選ぶものからなる。論理式は `S`{.Agda} の要素について語るので、量化は構成可能集合の上を走る。
+切り出しの関係は、集合が値によって切り出されることを階層の言葉で述べる。階層の集合 `X`{.Agda}、`Wv`{.Agda}、`Y`{.Agda} について、**定義** (`Cuts`{.Agda}) `Cuts X Wv Y`{.Agda} は、`S`{.Agda} の要素 `z`{.Agda} についての二つの条件の対である。`X`{.Agda} のどの要素も `Wv`{.Agda} に属してその一項目の環境が `Y`{.Agda} に属し、`Wv`{.Agda} の要素でその一項目の環境が `Y`{.Agda} に属するものはどれも `X`{.Agda} に属する。したがって `X`{.Agda} は、`Wv`{.Agda} の要素のうち `Y`{.Agda} が選ぶものからなる。論理式は `S`{.Agda} の要素について語るので、量化は構成可能集合の上を走る。
 <!--/-->
 
 ```agda
@@ -402,7 +476,7 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--zh-->
 记三个位置上的集合为 `X`{.Agda}、`Wv`{.Agda} 与 `Y`{.Agda}，并把位置 `y`{.Agda} 记作 `S`{.Agda} 的元素 `YS`{.Agda}。后者是必要的，因为对 `y`{.Agda} 的有界存在量词必须把它的见证命名为 `S`{.Agda} 的元素。
 <!--ja-->
-三つの位置の集合を `X`{.Agda}、`Wv`{.Agda}、`Y`{.Agda} と書き、位置 `y`{.Agda} を `S`{.Agda} の要素として見たものを `YS`{.Agda} と書く。後者が必要なのは、`y`{.Agda} 上の有界存在量化子が、その証人を `S`{.Agda} の要素として名指さなければならないからである。
+三つの位置の集合を `X`{.Agda}、`Wv`{.Agda}、`Y`{.Agda} と書き、位置 `y`{.Agda} を `S`{.Agda} の要素として見たものを `YS`{.Agda} と書く。`YS`{.Agda} が必要なのは、`y`{.Agda} 上の有界存在量化子が、その証人を `S`{.Agda} の要素として名指さなければならないからである。
 <!--/-->
 
 ```agda
@@ -417,13 +491,13 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--en-->
 **Lemma** (`one-out`{.Agda}) If the bounded existential over `y`{.Agda} with `singleOf`{.Agda} is satisfied after adding a member `z`{.Agda}, then the one-entry environment of `z`{.Agda} lies in `Y`{.Agda}. **Proof** The witness is a member `e`{.Agda} of `Y`{.Agda} with `singleOf`{.Agda} satisfied, and `singleOf-out`{.Agda} identifies `e`{.Agda} with the one-entry environment of `z`{.Agda}. The goal is a membership proposition, so `recΩ`{.Agda} eliminates the witness and the membership of `e`{.Agda} is transported along that identification.
 <!--zh-->
-**引理** (`one-out`{.Agda}) 若加入成员 `z`{.Agda} 之后，对 `y`{.Agda} 带 `singleOf`{.Agda} 的有界存在量词被满足，则 `z`{.Agda} 的单项环境属于 `Y`{.Agda}。**证明** 见证是 `Y`{.Agda} 的一个成员 `e`{.Agda}，它使 `singleOf`{.Agda} 被满足，`singleOf-out`{.Agda} 把 `e`{.Agda} 等同于 `z`{.Agda} 的单项环境。目标是成员关系命题，所以 `recΩ`{.Agda} 消去见证，`e`{.Agda} 的成员关系沿这一等同传输。
+**引理** (`one-out`{.Agda}) 若加入成员 `z`{.Agda} 之后，对 `y`{.Agda} 带 `singleOf`{.Agda} 的有界存在量词被满足，则 `z`{.Agda} 的单条目环境属于 `Y`{.Agda}。**证明** 见证是 `Y`{.Agda} 的一个成员 `e`{.Agda}，它使 `singleOf`{.Agda} 被满足，`singleOf-out`{.Agda} 把 `e`{.Agda} 等同于 `z`{.Agda} 的单条目环境。目标是成员关系命题，所以 `recΩ`{.Agda} 消去见证，`e`{.Agda} 的成员关系沿这一等同传输。
 <!--ja-->
-**補題** (`one-out`{.Agda}) 要素 `z`{.Agda} を加えたとき、`y`{.Agda} 上の `singleOf`{.Agda} をもつ有界存在量化子が充足されるなら、`z`{.Agda} の単項の環境は `Y`{.Agda} に属する。**証明** 証人は `Y`{.Agda} の要素 `e`{.Agda} で `singleOf`{.Agda} を充足するものであり、`singleOf-out`{.Agda} が `e`{.Agda} を `z`{.Agda} の単項の環境と同一視する。ゴールは帰属の命題なので、`recΩ`{.Agda} が証人を除去し、`e`{.Agda} の帰属はこの同一視に沿って輸送される。
+**補題** (`one-out`{.Agda}) 要素 `z`{.Agda} を加えたとき、`y`{.Agda} 上の `singleOf`{.Agda} をもつ有界存在量化子が充足されるなら、`z`{.Agda} の一項目の環境は `Y`{.Agda} に属する。**証明** 証人は `Y`{.Agda} の要素 `e`{.Agda} で `singleOf`{.Agda} を充足するものであり、`singleOf-out`{.Agda} が `e`{.Agda} を `z`{.Agda} の一項目の環境と同一視する。ゴールは帰属の命題なので、`recΩ`{.Agda} が証人を除去し、`e`{.Agda} の帰属はこの同一視に沿って輸送される。
 <!--/-->
 
 ```agda
-    one-out : (z : S) → ⟨ (z ∷ δ) ⊨ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⟩♯ → envOne (z .fst) ∈ᵗ Y
+    one-out : (z : S) → ⟨ (z ∷ δ) ⊨̃ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⟩♯ → envOne (z .fst) ∈ᵗ Y
     one-out z = recΩ (envOne (z .fst) ∈ Y)
       (λ { (e , (e∈ , he)) → subst (λ u → u ∈ᵗ Y) (singleOf-out i0 (sh 2 N0) i1 (e ∷ z ∷ δ) q0 he) e∈ })
 ```
@@ -431,26 +505,26 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--en-->
 **Lemma** (`one-in`{.Agda}) Conversely, if the one-entry environment of `z`{.Agda} lies in `Y`{.Agda}, the bounded existential is satisfied. **Proof** The witness is that environment, presented as an element of `S`{.Agda} through `YS`{.Agda}, and `singleOf-in`{.Agda} verifies `singleOf`{.Agda} for it by `refl`{.Agda}.
 <!--zh-->
-**引理** (`one-in`{.Agda}) 反过来，若 `z`{.Agda} 的单项环境属于 `Y`{.Agda}，则该有界存在量词被满足。**证明** 见证就是这个环境，经 `YS`{.Agda} 呈现为 `S`{.Agda} 的元素，`singleOf-in`{.Agda} 以 `refl`{.Agda} 为它验证 `singleOf`{.Agda}。
+**引理** (`one-in`{.Agda}) 反过来，若 `z`{.Agda} 的单条目环境属于 `Y`{.Agda}，则该有界存在量词被满足。**证明** 见证就是这个环境，经 `YS`{.Agda} 呈现为 `S`{.Agda} 的元素，`singleOf-in`{.Agda} 以 `refl`{.Agda} 为它验证 `singleOf`{.Agda}。
 <!--ja-->
-**補題** (`one-in`{.Agda}) 逆に、`z`{.Agda} の単項の環境が `Y`{.Agda} に属するなら、その有界存在量化子は充足される。**証明** 証人はその環境であり、`YS`{.Agda} を通して `S`{.Agda} の要素として提示される。`singleOf-in`{.Agda} が `refl`{.Agda} によってそれについて `singleOf`{.Agda} を検証する。
+**補題** (`one-in`{.Agda}) 逆に、`z`{.Agda} の一項目の環境が `Y`{.Agda} に属するなら、その有界存在量化子は充足される。**証明** 証人はその環境であり、`YS`{.Agda} を通して `S`{.Agda} の要素として提示される。`singleOf-in`{.Agda} が `refl`{.Agda} によってそれについて `singleOf`{.Agda} を検証する。
 <!--/-->
 
 ```agda
-    one-in : (z : S) → envOne (z .fst) ∈ᵗ Y → ⟨ (z ∷ δ) ⊨ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⟩♯
+    one-in : (z : S) → envOne (z .fst) ∈ᵗ Y → ⟨ (z ∷ δ) ⊨̃ ∃̇∈ (var (sh 1 y)) (singleOf i0 (sh 2 N0) i1) ⟩♯
     one-in z h = ∣ down YS (envOne (z .fst)) h , (h , singleOf-in i0 (sh 2 N0) i1 (down YS (envOne (z .fst)) h ∷ z ∷ δ) q0 refl) ∣♯
 ```
 
 <!--en-->
 **Lemma** (`definesB-out`{.Agda}) If `definesB`{.Agda} is satisfied, the sets at the positions are related by `Cuts`{.Agda}. **Proof** The satisfaction of `definesB`{.Agda} is a pair `h1`{.Agda}, `h2`{.Agda}. The first conjunct gives, for a member `z`{.Agda} of `X`{.Agda}, its membership in `Wv`{.Agda} and the bounded existential, which `one-out`{.Agda} turns into membership of the one-entry environment in `Y`{.Agda}. The second conjunct is used on a member of `Wv`{.Agda} whose environment is in `Y`{.Agda}, with the existential supplied by `one-in`{.Agda}.
 <!--zh-->
-**引理** (`definesB-out`{.Agda}) 若 `definesB`{.Agda} 被满足，则这些位置上的集合满足关系 `Cuts`{.Agda}。**证明** `definesB`{.Agda} 的满足是有序对 `h1`{.Agda}、`h2`{.Agda}。第一个合取项对 `X`{.Agda} 的成员 `z`{.Agda} 给出它属于 `Wv`{.Agda} 以及有界存在量词，`one-out`{.Agda} 把后者变成单项环境属于 `Y`{.Agda}。第二个合取项用于 `Wv`{.Agda} 的这样一个成员：它的环境属于 `Y`{.Agda}，存在量词由 `one-in`{.Agda} 供给。
+**引理** (`definesB-out`{.Agda}) 若 `definesB`{.Agda} 被满足，则这些位置上的集合满足关系 `Cuts`{.Agda}。**证明** `definesB`{.Agda} 的满足是有序对 `h1`{.Agda}、`h2`{.Agda}。第一个合取项对 `X`{.Agda} 的成员 `z`{.Agda} 给出它属于 `Wv`{.Agda} 以及有界存在量词，`one-out`{.Agda} 把后者变成单条目环境属于 `Y`{.Agda}。第二个合取项用于 `Wv`{.Agda} 的这样一个成员：它的环境属于 `Y`{.Agda}，存在量词由 `one-in`{.Agda} 供给。
 <!--ja-->
-**補題** (`definesB-out`{.Agda}) `definesB`{.Agda} が充足されるなら、これらの位置の集合は `Cuts`{.Agda} で関係づけられる。**証明** `definesB`{.Agda} の充足は対 `h1`{.Agda}、`h2`{.Agda} である。第一の連言肢は、`X`{.Agda} の要素 `z`{.Agda} について、それが `Wv`{.Agda} に属することと有界存在量化子を与え、`one-out`{.Agda} が後者を単項の環境が `Y`{.Agda} に属することに変える。第二の連言肢は、環境が `Y`{.Agda} に属する `Wv`{.Agda} の要素に使い、存在量化子は `one-in`{.Agda} が供給する。
+**補題** (`definesB-out`{.Agda}) `definesB`{.Agda} が充足されるなら、これらの位置の集合は `Cuts`{.Agda} で関係づけられる。**証明** `definesB`{.Agda} の充足は対 `h1`{.Agda}、`h2`{.Agda} である。第一の連言肢は、`X`{.Agda} の要素 `z`{.Agda} について、それが `Wv`{.Agda} に属することと有界存在量化子を与え、`one-out`{.Agda} が有界存在量化子を一項目の環境が `Y`{.Agda} に属することに変える。第二の連言肢は、環境が `Y`{.Agda} に属する `Wv`{.Agda} の要素に使い、存在量化子は `one-in`{.Agda} が供給する。
 <!--/-->
 
 ```agda
-  definesB-out : ⟨ δ ⊨ definesB x w y N0 ⟩♯ → Cuts X Wv Y
+  definesB-out : ⟨ δ ⊨̃ definesB x w y N0 ⟩♯ → Cuts X Wv Y
   definesB-out (h1 , h2) = (λ z hz → h1 z hz .fst , one-out z (h1 z hz .snd)) , (λ z hw he → h2 z hw (one-in z he))
 ```
 
@@ -463,7 +537,7 @@ Write `X`{.Agda}, `Wv`{.Agda} and `Y`{.Agda} for the sets at the three positions
 <!--/-->
 
 ```agda
-  definesB-in : Cuts X Wv Y → ⟨ δ ⊨ definesB x w y N0 ⟩♯
+  definesB-in : Cuts X Wv Y → ⟨ δ ⊨̃ definesB x w y N0 ⟩♯
   definesB-in (o , i) = (λ z hz → o z hz .fst , one-in z (o z hz .snd)) , (λ z hw he → i z hw (one-out z he))
 ```
 
@@ -529,7 +603,7 @@ The set of keys is `Cv`{.Agda}, and `N1v`{.Agda} is the numeral that the positio
 <!--/-->
 
 ```agda
-  mem-out : ⟨ γ ⊨ memAt v w T C N ⟩♯ → (x : S) → x .fst ∈ᵗ Vv
+  mem-out : ⟨ γ ⊨̃ memAt v w T C N ⟩♯ → (x : S) → x .fst ∈ᵗ Vv
           → ∥ Σ[ c ∶ S ] Σ[ p ∶ S ] Σ[ y ∶ S ]
               ((c .fst ∈ᵗ Cv) × ((c .fst ≡ pr (# 1) (p .fst)) × ((pr (c .fst) (y .fst) ∈ᵗ Tv) × Cuts (x .fst) Wv (y .fst)))) ∥♯[ ℓ ]
 ```
@@ -622,7 +696,7 @@ The last line reads the entry `e`{.Agda} with `sndEx-out`{.Agda}, in the environ
   mem-in : ((x : S) → x .fst ∈ᵗ Vv
             → ∥ Σ[ c ∶ S ] Σ[ p ∶ S ] Σ[ y ∶ S ]
                 ((c .fst ∈ᵗ Cv) × ((c .fst ≡ pr (# 1) (p .fst)) × ((pr (c .fst) (y .fst) ∈ᵗ Tv) × Cuts (x .fst) Wv (y .fst)))) ∥♯[ ℓ ])
-         → ⟨ γ ⊨ memAt v w T C N ⟩♯
+         → ⟨ γ ⊨̃ memAt v w T C N ⟩♯
 ```
 
 <!--en-->
@@ -702,7 +776,7 @@ The last arguments of the outer `fillSnd`{.Agda} are the position of the numeral
 <!--/-->
 
 ```agda
-  all-out : ⟨ γ ⊨ allAt v w T C N ⟩♯ → (c p : S) → c .fst ∈ᵗ Cv → c .fst ≡ pr (# 1) (p .fst)
+  all-out : ⟨ γ ⊨̃ allAt v w T C N ⟩♯ → (c p : S) → c .fst ∈ᵗ Cv → c .fst ≡ pr (# 1) (p .fst)
           → ∥ Σ[ y ∶ S ] Σ[ x ∶ S ] ((pr (c .fst) (y .fst) ∈ᵗ Tv) × ((x .fst ∈ᵗ Vv) × Cuts (x .fst) Wv (y .fst))) ∥♯[ ℓ ]
 ```
 
@@ -778,7 +852,7 @@ The equation `ec'`{.Agda} turns the equation of the key with `# 1`{.Agda} into o
 ```agda
   all-in : ((c p : S) → c .fst ∈ᵗ Cv → c .fst ≡ pr (# 1) (p .fst)
             → ∥ Σ[ y ∶ S ] Σ[ x ∶ S ] ((pr (c .fst) (y .fst) ∈ᵗ Tv) × ((x .fst ∈ᵗ Vv) × Cuts (x .fst) Wv (y .fst))) ∥♯[ ℓ ])
-         → ⟨ γ ⊨ allAt v w T C N ⟩♯
+         → ⟨ γ ⊨̃ allAt v w T C N ⟩♯
 ```
 
 <!--en-->
@@ -852,22 +926,22 @@ The helper `sndAll-in'`{.Agda} fixes the first arguments of `sndAll-in`{.Agda}, 
 <!--en-->
 ## Correctness of the description
 
-With the clauses read as statements about sets, the description can be compared with the definable power set. The comparison needs more than `defAt`{.Agda}: the position `w`{.Agda} must hold a carrier `W`{.Agda}, the tags must hold their numerals, and `satAt`{.Agda} must hold, so that the set of keys and the table are the genuine ones. The module `DefRead`{.Agda} takes these as parameters and combines three readers. `SatRead`{.Agda} identifies the keys and the table values of the candidate with codes and satisfaction sets over `W`{.Agda}. `Read`{.Agda} turns the two clauses into records. `DefOf`{.Agda}, applied to the underlying set of `W`{.Agda}, provides for each formula `ψ`{.Agda} of one variable over the names of `W`{.Agda} its definable subset `defSet ψ`{.Agda}.
+With the clauses read as statements about sets, the description can be compared with the definable power set. The comparison needs more than `defAt`{.Agda}: the position `w`{.Agda} must hold a carrier `W`{.Agda}, the tags must hold their numerals, and `satAt`{.Agda} must hold, so that the set of keys and the table are the genuine ones. The module `DefRead`{.Agda} takes these as parameters and combines three readers. `SatRead`{.Agda} identifies the keys and the table values of the candidate with codes and satisfaction sets over `W`{.Agda}. `Read`{.Agda} turns the two clauses into records. `DefOf`{.Agda}, applied to the underlying set of `W`{.Agda} and opened as `DA`{.Agda}, provides for each formula `ψ`{.Agda} of one variable over the names of `W`{.Agda} its definable subset `DA.defSet ψ`{.Agda}.
 <!--zh-->
 ## 描述的正确性
 
-在把两条子句读成关于集合的陈述之后，就可以拿这条描述同可定义幂集作比较。比较所需要的不止 `defAt`{.Agda}：位置 `w`{.Agda} 必须保存一个载体 `W`{.Agda}，标签必须保存各自的数码，并且 `satAt`{.Agda} 必须成立，这样键集与表才是真正的那一个。模块 `DefRead`{.Agda} 把这些取作参数，并结合三个读取器。`SatRead`{.Agda} 把候选的键与表的取值等同于 `W`{.Agda} 上的码与满足关系集。`Read`{.Agda} 把两条子句变成记录。`DefOf`{.Agda} 作用于 `W`{.Agda} 的[底层]{.gloss}集合，对 `W`{.Agda} 的名字上每个单变元公式 `ψ`{.Agda}，提供它的可定义子集 `defSet ψ`{.Agda}。
+在把两条子句读成关于集合的陈述之后，就可以拿这条描述同可定义幂集作比较。比较所需要的不止 `defAt`{.Agda}：位置 `w`{.Agda} 必须保存一个载体 `W`{.Agda}，标签必须保存各自的数码，并且 `satAt`{.Agda} 必须成立，这样键集与表才是真正的那一个。模块 `DefRead`{.Agda} 把这些取作参数，并结合三个读取器。`SatRead`{.Agda} 把候选的键与表的取值等同于 `W`{.Agda} 上的码与满足关系集。`Read`{.Agda} 把两条子句变成记录。`DefOf`{.Agda} 作用于 `W`{.Agda} 的[底层]{.gloss}集合并打开为 `DA`{.Agda}，对 `W`{.Agda} 的名字上每个单变元公式 `ψ`{.Agda}，提供它的可定义子集 `DA.defSet ψ`{.Agda}。
 <!--ja-->
 ## 記述の正しさ
 
-二つの節を集合についての主張として読めるようになったので、記述を定義可能冪集合と比べられる。比較に必要なのは `defAt`{.Agda} だけではない。位置 `w`{.Agda} が台 `W`{.Agda} を保持し、タグがそれぞれの数項を保持し、さらに `satAt`{.Agda} が成り立って、鍵の集合と表が本物であることが要る。モジュール `DefRead`{.Agda} はこれらを引数にとり、三つの読み取りを組み合わせる。`SatRead`{.Agda} は候補の鍵と表の値を、`W`{.Agda} 上の符号と充足集合に同一視する。`Read`{.Agda} は二つの節を記録に変える。`DefOf`{.Agda} は `W`{.Agda} の基礎となる集合に適用され、`W`{.Agda} の名前の上の一変数の論理式 `ψ`{.Agda} のそれぞれに、その定義可能部分集合 `defSet ψ`{.Agda} を与える。
+二つの節を集合についての主張として読めるようになったので、記述を定義可能冪集合と比べられる。比較に必要なのは `defAt`{.Agda} だけではない。位置 `w`{.Agda} が台 `W`{.Agda} を保持し、タグがそれぞれの数項を保持し、さらに `satAt`{.Agda} が成り立って、鍵の集合と表が本物であることが要る。モジュール `DefRead`{.Agda} はこれらを引数にとり、三つの読み取りを組み合わせる。`SatRead`{.Agda} は候補の鍵と表の値を、`W`{.Agda} 上の符号と充足集合に同一視する。`Read`{.Agda} は二つの節を記録に変える。`DefOf`{.Agda} は `W`{.Agda} の基礎となる集合に適用されて `DA`{.Agda} として開かれ、`W`{.Agda} の名前の上の一変数の論理式 `ψ`{.Agda} のそれぞれに、その定義可能部分集合 `DA.defSet ψ`{.Agda} を与える。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
 module DefRead {m : ℕ} (v w T C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
-  (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N) (hs : ⟨ γ ⊨ satAt T w C E N ⟩♯) where
+  (qw : (lookup w γ) .fst ≡ W .fst) (tg : Tags γ N) (hs : ⟨ γ ⊨̃ satAt T w C E N ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -943,11 +1017,11 @@ The cut relation compares sets of the hierarchy with a satisfaction set, which i
 ```
 
 <!--en-->
-**Lemma** (`inSat`{.Agda}) If a formula `ψ`{.Agda} of one variable holds at the name `q`{.Agda}, the one-entry environment of the member `ι q`{.Agda} lies in the satisfaction set of `ψ`{.Agda}. **Proof** The bridge theorem `defSet-Sat`{.Agda} identifies membership of `ι q`{.Agda} in `defSet ψ`{.Agda} with membership of its one-entry environment in the satisfaction set. The former membership holds with the witness `q`{.Agda} and `hq`{.Agda}.
+**Lemma** (`inSat`{.Agda}) If a formula `ψ`{.Agda} of one variable holds at the name `q`{.Agda}, the one-entry environment of the member `ι q`{.Agda} lies in the satisfaction set of `ψ`{.Agda}. **Proof** The bridge theorem `defSet-Sat`{.Agda} identifies membership of `ι q`{.Agda} in `DA.defSet ψ`{.Agda} with membership of its one-entry environment in the satisfaction set. The former membership holds with the witness `q`{.Agda} and `hq`{.Agda}.
 <!--zh-->
-**引理** (`inSat`{.Agda}) 若单变元公式 `ψ`{.Agda} 在名字 `q`{.Agda} 处成立，则成员 `ι q`{.Agda} 的单项环境属于 `ψ`{.Agda} 的满足关系集。**证明** 桥接定理 `defSet-Sat`{.Agda} 把 `ι q`{.Agda} 属于 `defSet ψ`{.Agda} 等同于它的单项环境属于满足关系集。前一个成员关系由见证 `q`{.Agda} 与 `hq`{.Agda} 成立。
+**引理** (`inSat`{.Agda}) 若单变元公式 `ψ`{.Agda} 在名字 `q`{.Agda} 处成立，则成员 `ι q`{.Agda} 的单条目环境属于 `ψ`{.Agda} 的满足关系集。**证明** 桥接定理 `defSet-Sat`{.Agda} 把 `ι q`{.Agda} 属于 `DA.defSet ψ`{.Agda} 等同于它的单条目环境属于满足关系集。前一个成员关系由见证 `q`{.Agda} 与 `hq`{.Agda} 成立。
 <!--ja-->
-**補題** (`inSat`{.Agda}) 一変数の論理式 `ψ`{.Agda} が名前 `q`{.Agda} で成り立つなら、要素 `ι q`{.Agda} の単項の環境は `ψ`{.Agda} の充足集合に属する。**証明** 橋渡しの定理 `defSet-Sat`{.Agda} は、`ι q`{.Agda} が `defSet ψ`{.Agda} に属することを、その単項の環境が充足集合に属することと同一視する。前者の帰属は、証人 `q`{.Agda} と `hq`{.Agda} により成り立つ。
+**補題** (`inSat`{.Agda}) 一変数の論理式 `ψ`{.Agda} が名前 `q`{.Agda} で成り立つなら、要素 `ι q`{.Agda} の一項目の環境は `ψ`{.Agda} の充足集合に属する。**証明** 橋渡しの定理 `defSet-Sat`{.Agda} は、`ι q`{.Agda} が `DA.defSet ψ`{.Agda} に属することを、その一項目の環境が充足集合に属することと同一視する。`ι q`{.Agda} の `DA.defSet ψ`{.Agda} への帰属は、証人 `q`{.Agda} と `hq`{.Agda} により成り立つ。
 <!--/-->
 
 ```agda
@@ -957,11 +1031,11 @@ The cut relation compares sets of the hierarchy with a satisfaction set, which i
 ```
 
 <!--en-->
-**Lemma** (`cut≡`{.Agda}) If a set `x`{.Agda} is related by `Cuts`{.Agda} to the carrier and the satisfaction set of `ψ`{.Agda}, then the definable subset `defSet ψ`{.Agda} equals `x`{.Agda}. **Proof** By extensionality it suffices to compare members. The relation `Cuts`{.Agda} is the pair `o`{.Agda}, `i`{.Agda} of its two halves.
+**Lemma** (`cut≡`{.Agda}) If a set `x`{.Agda} is related by `Cuts`{.Agda} to the carrier and the satisfaction set of `ψ`{.Agda}, then the definable subset `DA.defSet ψ`{.Agda} equals `x`{.Agda}. **Proof** By extensionality it suffices to compare members. The relation `Cuts`{.Agda} is the pair `o`{.Agda}, `i`{.Agda} of its two halves.
 <!--zh-->
-**引理** (`cut≡`{.Agda}) 若集合 `x`{.Agda} 同载体与 `ψ`{.Agda} 的满足关系集满足 `Cuts`{.Agda}，则可定义子集 `defSet ψ`{.Agda} 等于 `x`{.Agda}。**证明** 由外延性，只需比较成员。关系 `Cuts`{.Agda} 是它两半 `o`{.Agda}、`i`{.Agda} 的有序对。
+**引理** (`cut≡`{.Agda}) 若集合 `x`{.Agda} 同载体与 `ψ`{.Agda} 的满足关系集满足 `Cuts`{.Agda}，则可定义子集 `DA.defSet ψ`{.Agda} 等于 `x`{.Agda}。**证明** 由外延性，只需比较成员。关系 `Cuts`{.Agda} 是它两半 `o`{.Agda}、`i`{.Agda} 的有序对。
 <!--ja-->
-**補題** (`cut≡`{.Agda}) 集合 `x`{.Agda} が台と `ψ`{.Agda} の充足集合に対して `Cuts`{.Agda} で関係づけられているなら、定義可能部分集合 `defSet ψ`{.Agda} は `x`{.Agda} に等しい。**証明** 外延性により、要素を比べれば十分である。関係 `Cuts`{.Agda} は二つの半分 `o`{.Agda}、`i`{.Agda} の対である。
+**補題** (`cut≡`{.Agda}) 集合 `x`{.Agda} が台と `ψ`{.Agda} の充足集合に対して `Cuts`{.Agda} で関係づけられているなら、定義可能部分集合 `DA.defSet ψ`{.Agda} は `x`{.Agda} に等しい。**証明** 外延性により、要素を比べれば十分である。関係 `Cuts`{.Agda} は二つの半分 `o`{.Agda}、`i`{.Agda} の対である。
 <!--/-->
 
 ```agda
@@ -971,11 +1045,11 @@ The cut relation compares sets of the hierarchy with a satisfaction set, which i
 ```
 
 <!--en-->
-Let `z`{.Agda} be a member of `defSet ψ`{.Agda}. This membership is a sheaf existential of a name `q`{.Agda} at which `ψ`{.Agda} holds, together with an equation `e`{.Agda} of `ι q`{.Agda} with `z`{.Agda}. The goal is a membership proposition, so `recΩ`{.Agda} eliminates it.
+Let `z`{.Agda} be a member of `DA.defSet ψ`{.Agda}. This membership is a sheaf existential of a name `q`{.Agda} at which `ψ`{.Agda} holds, together with an equation `e`{.Agda} of `ι q`{.Agda} with `z`{.Agda}. The goal is a membership proposition, so `recΩ`{.Agda} eliminates it.
 <!--zh-->
-设 `z`{.Agda} 是 `defSet ψ`{.Agda} 的成员。这一成员关系是使 `ψ`{.Agda} 成立的名字 `q`{.Agda} 与 `ι q`{.Agda} 同 `z`{.Agda} 的等式 `e`{.Agda} 的层化存在量化。目标是成员关系命题，所以 `recΩ`{.Agda} 消去它。
+设 `z`{.Agda} 是 `DA.defSet ψ`{.Agda} 的成员。这一成员关系是使 `ψ`{.Agda} 成立的名字 `q`{.Agda} 与 `ι q`{.Agda} 同 `z`{.Agda} 的等式 `e`{.Agda} 的层化存在量化。目标是成员关系命题，所以 `recΩ`{.Agda} 消去它。
 <!--ja-->
-`z`{.Agda} を `defSet ψ`{.Agda} の要素とする。この帰属は、`ψ`{.Agda} が成り立つ名前 `q`{.Agda} と、`ι q`{.Agda} が `z`{.Agda} に等しいという等式 `e`{.Agda} についての層化存在量化である。ゴールは帰属の命題なので、`recΩ`{.Agda} がそれを除去する。
+`z`{.Agda} を `DA.defSet ψ`{.Agda} の要素とする。この帰属は、`ψ`{.Agda} が成り立つ名前 `q`{.Agda} と、`ι q`{.Agda} が `z`{.Agda} に等しいという等式 `e`{.Agda} についての層化存在量化である。ゴールは帰属の命題なので、`recΩ`{.Agda} がそれを除去する。
 <!--/-->
 
 ```agda
@@ -987,9 +1061,9 @@ Let `z`{.Agda} be a member of `defSet ψ`{.Agda}. This membership is a sheaf exi
 <!--en-->
 The member `z`{.Agda} belongs to the carrier, because `ι q`{.Agda} does by `ι∈`{.Agda}, and its one-entry environment is in the satisfaction set by `inSat`{.Agda}, transported along `e`{.Agda}. The second half `i`{.Agda} of the relation then puts `z`{.Agda} in `x`{.Agda}.
 <!--zh-->
-成员 `z`{.Agda} 属于载体，因为 `ι q`{.Agda} 由 `ι∈`{.Agda} 属于载体；它的单项环境由 `inSat`{.Agda} 沿 `e`{.Agda} 传输后属于满足关系集。关系的后一半 `i`{.Agda} 于是把 `z`{.Agda} 放进 `x`{.Agda}。
+成员 `z`{.Agda} 属于载体，因为 `ι q`{.Agda} 由 `ι∈`{.Agda} 属于载体；它的单条目环境由 `inSat`{.Agda} 沿 `e`{.Agda} 传输后属于满足关系集。关系的后一半 `i`{.Agda} 于是把 `z`{.Agda} 放进 `x`{.Agda}。
 <!--ja-->
-要素 `z`{.Agda} は台に属する。`ι q`{.Agda} が `ι∈`{.Agda} により台に属するからである。その単項の環境は、`inSat`{.Agda} を `e`{.Agda} に沿って輸送することで充足集合に属する。すると関係の後半 `i`{.Agda} が `z`{.Agda} を `x`{.Agda} に入れる。
+要素 `z`{.Agda} は台に属する。`ι q`{.Agda} が `ι∈`{.Agda} により台に属するからである。その一項目の環境は、`inSat`{.Agda} を `e`{.Agda} に沿って輸送することで充足集合に属する。すると関係の後半 `i`{.Agda} が `z`{.Agda} を `x`{.Agda} に入れる。
 <!--/-->
 
 ```agda
@@ -1015,11 +1089,11 @@ Conversely, let `z`{.Agda} be a member of `x`{.Agda}. The first half `o`{.Agda} 
 ```
 
 <!--en-->
-Transport the environment membership along that path, apply `defSet-Sat`{.Agda} backwards to get the membership of `ι (fib .fst)`{.Agda} in `defSet ψ`{.Agda}, and transport back along the same path to conclude that `z`{.Agda} belongs to `defSet ψ`{.Agda}.
+Transport the environment membership along that path, apply `defSet-Sat`{.Agda} backwards to get the membership of `ι (fib .fst)`{.Agda} in `DA.defSet ψ`{.Agda}, and transport back along the same path to conclude that `z`{.Agda} belongs to `DA.defSet ψ`{.Agda}.
 <!--zh-->
-沿该路径传输环境的成员关系，反向使用 `defSet-Sat`{.Agda} 得到 `ι (fib .fst)`{.Agda} 属于 `defSet ψ`{.Agda}，再沿同一路径传回，便得到 `z`{.Agda} 属于 `defSet ψ`{.Agda}。
+沿该路径传输环境的成员关系，反向使用 `defSet-Sat`{.Agda} 得到 `ι (fib .fst)`{.Agda} 属于 `DA.defSet ψ`{.Agda}，再沿同一路径传回，便得到 `z`{.Agda} 属于 `DA.defSet ψ`{.Agda}。
 <!--ja-->
-環境の帰属をその経路に沿って輸送し、`defSet-Sat`{.Agda} を逆向きに使って `ι (fib .fst)`{.Agda} が `defSet ψ`{.Agda} に属することを得て、同じ経路に沿って戻せば、`z`{.Agda} が `defSet ψ`{.Agda} に属することが従う。
+環境の帰属をその経路に沿って輸送し、`defSet-Sat`{.Agda} を逆向きに使って `ι (fib .fst)`{.Agda} が `DA.defSet ψ`{.Agda} に属することを得て、同じ経路に沿って戻せば、`z`{.Agda} が `DA.defSet ψ`{.Agda} に属することが従う。
 <!--/-->
 
 ```agda
@@ -1029,11 +1103,11 @@ Transport the environment membership along that path, apply `defSet-Sat`{.Agda} 
 ```
 
 <!--en-->
-**Lemma** (`cuts-of`{.Agda}) Conversely, if `defSet ψ`{.Agda} equals `x`{.Agda}, then `x`{.Agda} is related by `Cuts`{.Agda} to the carrier and the satisfaction set of `ψ`{.Agda}. **Proof** We give the two halves `o`{.Agda} and `i`{.Agda}.
+**Lemma** (`cuts-of`{.Agda}) Conversely, if `DA.defSet ψ`{.Agda} equals `x`{.Agda}, then `x`{.Agda} is related by `Cuts`{.Agda} to the carrier and the satisfaction set of `ψ`{.Agda}. **Proof** We give the two halves `o`{.Agda} and `i`{.Agda}.
 <!--zh-->
-**引理** (`cuts-of`{.Agda}) 反过来，若 `defSet ψ`{.Agda} 等于 `x`{.Agda}，则 `x`{.Agda} 同载体与 `ψ`{.Agda} 的满足关系集满足 `Cuts`{.Agda}。**证明** 我们给出两半 `o`{.Agda} 与 `i`{.Agda}。
+**引理** (`cuts-of`{.Agda}) 反过来，若 `DA.defSet ψ`{.Agda} 等于 `x`{.Agda}，则 `x`{.Agda} 同载体与 `ψ`{.Agda} 的满足关系集满足 `Cuts`{.Agda}。**证明** 我们给出两半 `o`{.Agda} 与 `i`{.Agda}。
 <!--ja-->
-**補題** (`cuts-of`{.Agda}) 逆に、`defSet ψ`{.Agda} が `x`{.Agda} に等しいなら、`x`{.Agda} は台と `ψ`{.Agda} の充足集合に対して `Cuts`{.Agda} で関係づけられる。**証明** 二つの半分 `o`{.Agda} と `i`{.Agda} を与える。
+**補題** (`cuts-of`{.Agda}) 逆に、`DA.defSet ψ`{.Agda} が `x`{.Agda} に等しいなら、`x`{.Agda} は台と `ψ`{.Agda} の充足集合に対して `Cuts`{.Agda} で関係づけられる。**証明** 二つの半分 `o`{.Agda} と `i`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -1043,11 +1117,11 @@ Transport the environment membership along that path, apply `defSet-Sat`{.Agda} 
 ```
 
 <!--en-->
-For the first half, a member `z`{.Agda} of `x`{.Agda} is a member of `defSet ψ`{.Agda} by the equation, hence a name `q`{.Agda} at which `ψ`{.Agda} holds, with an equation `eq`{.Agda} of `ι q`{.Agda} and `z`{.Agda}. The half is a pair of two memberships, and both goals are membership propositions, so each is proved by its own `recΩ`{.Agda}. The first component says that `z`{.Agda} lies in the carrier, which holds because `ι q`{.Agda} does, by `ι∈`{.Agda}.
+For the first half, a member `z`{.Agda} of `x`{.Agda} is a member of `DA.defSet ψ`{.Agda} by the equation, hence a name `q`{.Agda} at which `ψ`{.Agda} holds, with an equation `eq`{.Agda} of `ι q`{.Agda} and `z`{.Agda}. The half is a pair of two memberships, and both goals are membership propositions, so each is proved by its own `recΩ`{.Agda}. The first component says that `z`{.Agda} lies in the carrier, which holds because `ι q`{.Agda} does, by `ι∈`{.Agda}.
 <!--zh-->
-对前一半，`x`{.Agda} 的成员 `z`{.Agda} 由该等式是 `defSet ψ`{.Agda} 的成员，因而有使 `ψ`{.Agda} 成立的名字 `q`{.Agda}，并有 `ι q`{.Agda} 与 `z`{.Agda} 的等式 `eq`{.Agda}。这一半是两个成员关系的有序对，两个目标都是成员关系命题，所以各用自己的 `recΩ`{.Agda} 证明。第一个分量说 `z`{.Agda} 属于载体，这成立是因为 `ι q`{.Agda} 由 `ι∈`{.Agda} 属于载体。
+对前一半，`x`{.Agda} 的成员 `z`{.Agda} 由该等式是 `DA.defSet ψ`{.Agda} 的成员，因而有使 `ψ`{.Agda} 成立的名字 `q`{.Agda}，并有 `ι q`{.Agda} 与 `z`{.Agda} 的等式 `eq`{.Agda}。这一半是两个成员关系的有序对，两个目标都是成员关系命题，所以各用自己的 `recΩ`{.Agda} 证明。第一个分量说 `z`{.Agda} 属于载体，这成立是因为 `ι q`{.Agda} 由 `ι∈`{.Agda} 属于载体。
 <!--ja-->
-前半では、`x`{.Agda} の要素 `z`{.Agda} は等式により `defSet ψ`{.Agda} の要素であり、したがって `ψ`{.Agda} が成り立つ名前 `q`{.Agda} と、`ι q`{.Agda} と `z`{.Agda} の等式 `eq`{.Agda} がある。この半分は二つの帰属の対であり、どちらのゴールも帰属の命題なので、それぞれ自分の `recΩ`{.Agda} で証明される。第一成分は `z`{.Agda} が台に属することを述べ、これは `ι q`{.Agda} が `ι∈`{.Agda} により台に属するから成り立つ。
+前半では、`x`{.Agda} の要素 `z`{.Agda} は等式により `DA.defSet ψ`{.Agda} の要素であり、したがって `ψ`{.Agda} が成り立つ名前 `q`{.Agda} と、`ι q`{.Agda} と `z`{.Agda} の等式 `eq`{.Agda} がある。この半分は二つの帰属の対であり、どちらのゴールも帰属の命題なので、それぞれ自分の `recΩ`{.Agda} で証明される。第一成分は `z`{.Agda} が台に属することを述べ、これは `ι q`{.Agda} が `ι∈`{.Agda} により台に属するから成り立つ。
 <!--/-->
 
 ```agda
@@ -1088,11 +1162,11 @@ For the second half, let `z`{.Agda} be in the carrier with its environment in th
 ```
 
 <!--en-->
-The membership of the environment of `ι (fib .fst)`{.Agda} in the satisfaction set gives, by `defSet-Sat`{.Agda} read backwards, the membership of `ι (fib .fst)`{.Agda} in `defSet ψ`{.Agda}. Transporting along the path of the fibre, and then along `e`{.Agda}, puts `z`{.Agda} in `x`{.Agda}.
+The membership of the environment of `ι (fib .fst)`{.Agda} in the satisfaction set gives, by `defSet-Sat`{.Agda} read backwards, the membership of `ι (fib .fst)`{.Agda} in `DA.defSet ψ`{.Agda}. Transporting along the path of the fibre, and then along `e`{.Agda}, puts `z`{.Agda} in `x`{.Agda}.
 <!--zh-->
-`ι (fib .fst)`{.Agda} 的环境属于满足关系集，由反向读取的 `defSet-Sat`{.Agda} 给出 `ι (fib .fst)`{.Agda} 属于 `defSet ψ`{.Agda}。沿纤维的路径传输，再沿 `e`{.Agda} 传输，就把 `z`{.Agda} 放进 `x`{.Agda}。
+`ι (fib .fst)`{.Agda} 的环境属于满足关系集，由反向读取的 `defSet-Sat`{.Agda} 给出 `ι (fib .fst)`{.Agda} 属于 `DA.defSet ψ`{.Agda}。沿纤维的路径传输，再沿 `e`{.Agda} 传输，就把 `z`{.Agda} 放进 `x`{.Agda}。
 <!--ja-->
-`ι (fib .fst)`{.Agda} の環境が充足集合に属することから、逆向きに読んだ `defSet-Sat`{.Agda} により、`ι (fib .fst)`{.Agda} が `defSet ψ`{.Agda} に属することが得られる。ファイバーの経路に沿って、続いて `e`{.Agda} に沿って輸送すれば、`z`{.Agda} が `x`{.Agda} に入る。
+`ι (fib .fst)`{.Agda} の環境が充足集合に属することから、逆向きに読んだ `defSet-Sat`{.Agda} により、`ι (fib .fst)`{.Agda} が `DA.defSet ψ`{.Agda} に属することが得られる。ファイバーの経路に沿って、続いて `e`{.Agda} に沿って輸送すれば、`z`{.Agda} が `x`{.Agda} に入る。
 <!--/-->
 
 ```agda
@@ -1111,7 +1185,7 @@ The membership of the environment of `ι (fib .fst)`{.Agda} in the satisfaction 
 <!--/-->
 
 ```agda
-  def-sound : ⟨ γ ⊨ defAt v w T C N ⟩♯ → Vv ≡ 𝒟ₒ (W .fst)
+  def-sound : ⟨ γ ⊨̃ defAt v w T C N ⟩♯ → Vv ≡ 𝒟ₒ (W .fst)
   def-sound hd = extensionality Vv (𝒟ₒ (W .fst)) fwd bwd
     where
     hm = defAt-out v w T C N γ hd .fst
@@ -1134,11 +1208,11 @@ For the first inclusion, let `x`{.Agda} be a member of the output. The membershi
 ```
 
 <!--en-->
-The key `c`{.Agda} is in the set of keys, hence a canonical code by `SR.C-out`{.Agda}, and it is the pair of `# 1`{.Agda} and `p`{.Agda}. So `decodeAll`{.Agda} gives merely a formula `ψ`{.Agda} of one variable with `p`{.Agda} equal to its code, by `qp`{.Agda}, and `c`{.Agda} is the key of `ψ`{.Agda}. The value `y`{.Agda} is then the satisfaction set of `ψ`{.Agda} by `valOf`{.Agda}, the relation `Cuts`{.Agda} is transported to that set, `cut≡`{.Agda} gives `defSet ψ ≡ x`{.Agda}, and the introduction rule `𝒟ₒ-intro`{.Agda} concludes.
+The key `c`{.Agda} is in the set of keys, hence a canonical code by `SR.C-out`{.Agda}, and it is the pair of `# 1`{.Agda} and `p`{.Agda}. So `decodeAll`{.Agda} gives merely a formula `ψ`{.Agda} of one variable with `p`{.Agda} equal to its code, by `qp`{.Agda}, and `c`{.Agda} is the key of `ψ`{.Agda}. The value `y`{.Agda} is then the satisfaction set of `ψ`{.Agda} by `valOf`{.Agda}, the relation `Cuts`{.Agda} is transported to that set, `cut≡`{.Agda} gives `DA.defSet ψ ≡ x`{.Agda}, and the introduction rule `𝒟ₒ-intro`{.Agda} concludes.
 <!--zh-->
-键 `c`{.Agda} 在键集中，因而由 `SR.C-out`{.Agda} 是典范的码，并且它是 `# 1`{.Agda} 与 `p`{.Agda} 的有序对。于是 `decodeAll`{.Agda} 仅仅给出一条单变元公式 `ψ`{.Agda}，使 `p`{.Agda} 等于它的码 (等式 `qp`{.Agda})，而 `c`{.Agda} 就是 `ψ`{.Agda} 的键。取值 `y`{.Agda} 于是由 `valOf`{.Agda} 是 `ψ`{.Agda} 的满足关系集，关系 `Cuts`{.Agda} 被传输到这个集合上，`cut≡`{.Agda} 给出 `defSet ψ ≡ x`{.Agda}，引入规则 `𝒟ₒ-intro`{.Agda} 即得结论。
+键 `c`{.Agda} 在键集中，因而由 `SR.C-out`{.Agda} 是典范的码，并且它是 `# 1`{.Agda} 与 `p`{.Agda} 的有序对。于是 `decodeAll`{.Agda} 仅仅给出一条单变元公式 `ψ`{.Agda}，使 `p`{.Agda} 等于它的码 (等式 `qp`{.Agda})，而 `c`{.Agda} 就是 `ψ`{.Agda} 的键。取值 `y`{.Agda} 于是由 `valOf`{.Agda} 是 `ψ`{.Agda} 的满足关系集，关系 `Cuts`{.Agda} 被传输到这个集合上，`cut≡`{.Agda} 给出 `DA.defSet ψ ≡ x`{.Agda}，引入规则 `𝒟ₒ-intro`{.Agda} 即得结论。
 <!--ja-->
-鍵 `c`{.Agda} は鍵の集合にあり、したがって `SR.C-out`{.Agda} により正準な符号であり、`# 1`{.Agda} と `p`{.Agda} の対である。そこで `decodeAll`{.Agda} が、`p`{.Agda} がその符号に等しい (等式 `qp`{.Agda}) ような一変数の論理式 `ψ`{.Agda} を単に与え、`c`{.Agda} は `ψ`{.Agda} の鍵となる。値 `y`{.Agda} は `valOf`{.Agda} により `ψ`{.Agda} の充足集合であり、関係 `Cuts`{.Agda} はその集合へ輸送され、`cut≡`{.Agda} が `defSet ψ ≡ x`{.Agda} を与え、導入規則 `𝒟ₒ-intro`{.Agda} が結論を出す。
+鍵 `c`{.Agda} は鍵の集合にあり、したがって `SR.C-out`{.Agda} により正準な符号であり、`# 1`{.Agda} と `p`{.Agda} の対である。そこで `decodeAll`{.Agda} が、`p`{.Agda} がその符号に等しい (等式 `qp`{.Agda}) ような一変数の論理式 `ψ`{.Agda} を単に与え、`c`{.Agda} は `ψ`{.Agda} の鍵となる。値 `y`{.Agda} は `valOf`{.Agda} により `ψ`{.Agda} の充足集合であり、関係 `Cuts`{.Agda} はその集合へ輸送され、`cut≡`{.Agda} が `DA.defSet ψ ≡ x`{.Agda} を与え、導入規則 `𝒟ₒ-intro`{.Agda} が結論を出す。
 <!--/-->
 
 ```agda
@@ -1180,11 +1254,11 @@ For the second inclusion, let `x`{.Agda} be a member of `𝒟ₒ W`{.Agda}. By `
 ```
 
 <!--en-->
-Suppose the covering clause has returned a value `y`{.Agda} in the table and a member `x'`{.Agda} of the output, with the relation `Cuts`{.Agda}. The key is the key of `ψ`{.Agda}, so `valOf`{.Agda} identifies `y`{.Agda} with the satisfaction set of `ψ`{.Agda}, and `cut≡`{.Agda} gives `defSet ψ ≡ x'`{.Agda}.
+Suppose the covering clause has returned a value `y`{.Agda} in the table and a member `x'`{.Agda} of the output, with the relation `Cuts`{.Agda}. The key is the key of `ψ`{.Agda}, so `valOf`{.Agda} identifies `y`{.Agda} with the satisfaction set of `ψ`{.Agda}, and `cut≡`{.Agda} gives `DA.defSet ψ ≡ x'`{.Agda}.
 <!--zh-->
-设覆盖子句返回了表中的一个取值 `y`{.Agda} 与输出的一个成员 `x'`{.Agda}，并带有关系 `Cuts`{.Agda}。这个键是 `ψ`{.Agda} 的键，所以 `valOf`{.Agda} 把 `y`{.Agda} 等同于 `ψ`{.Agda} 的满足关系集，`cut≡`{.Agda} 给出 `defSet ψ ≡ x'`{.Agda}。
+设覆盖子句返回了表中的一个取值 `y`{.Agda} 与输出的一个成员 `x'`{.Agda}，并带有关系 `Cuts`{.Agda}。这个键是 `ψ`{.Agda} 的键，所以 `valOf`{.Agda} 把 `y`{.Agda} 等同于 `ψ`{.Agda} 的满足关系集，`cut≡`{.Agda} 给出 `DA.defSet ψ ≡ x'`{.Agda}。
 <!--ja-->
-被覆の節が、表の値 `y`{.Agda} と、関係 `Cuts`{.Agda} をもつ出力の要素 `x'`{.Agda} を返したとする。この鍵は `ψ`{.Agda} の鍵なので、`valOf`{.Agda} が `y`{.Agda} を `ψ`{.Agda} の充足集合と同一視し、`cut≡`{.Agda} が `defSet ψ ≡ x'`{.Agda} を与える。
+被覆の節が、表の値 `y`{.Agda} と、関係 `Cuts`{.Agda} をもつ出力の要素 `x'`{.Agda} を返したとする。この鍵は `ψ`{.Agda} の鍵なので、`valOf`{.Agda} が `y`{.Agda} を `ψ`{.Agda} の充足集合と同一視し、`cut≡`{.Agda} が `DA.defSet ψ ≡ x'`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -1216,7 +1290,7 @@ Combined with `e`{.Agda}, this identifies `x'`{.Agda} with `x`{.Agda}, so the me
 <!--/-->
 
 ```agda
-  def-complete : Vv ≡ 𝒟ₒ (W .fst) → ⟨ γ ⊨ defAt v w T C N ⟩♯
+  def-complete : Vv ≡ 𝒟ₒ (W .fst) → ⟨ γ ⊨̃ defAt v w T C N ⟩♯
   def-complete qv = defAt-in v w T C N γ mem all
     where
 ```
@@ -1237,15 +1311,15 @@ Both clauses use the table entry of a formula `ψ`{.Agda} of one variable. The v
 ```
 
 <!--en-->
-For the membership clause, `mem-in`{.Agda} asks, for each member `x`{.Agda} of the output, for a record. The member `x`{.Agda} belongs to `𝒟ₒ W`{.Agda} by `qv`{.Agda}, so `𝒟ₒ-inv`{.Agda}, in the last line, gives merely a formula `ψ`{.Agda} with `e`{.Agda}: `defSet ψ ≡ x`{.Agda}. The record is built under `map♯`{.Agda}.
+For the membership clause, `mem-in`{.Agda} asks, for each member `x`{.Agda} of the output, for a record. The member `x`{.Agda} belongs to `𝒟ₒ W`{.Agda} by `qv`{.Agda}, so `𝒟ₒ-inv`{.Agda}, in the last line, gives merely a formula `ψ`{.Agda} with `e`{.Agda}: `DA.defSet ψ ≡ x`{.Agda}. The record is built under `map♯`{.Agda}.
 <!--zh-->
-对成员子句，`mem-in`{.Agda} 要求为输出的每个成员 `x`{.Agda} 给出一份记录。成员 `x`{.Agda} 由 `qv`{.Agda} 属于 `𝒟ₒ W`{.Agda}，所以最后一行的 `𝒟ₒ-inv`{.Agda} 仅仅给出一条公式 `ψ`{.Agda} 与等式 `e`{.Agda}：`defSet ψ ≡ x`{.Agda}。记录在 `map♯`{.Agda} 之下构造。
+对成员子句，`mem-in`{.Agda} 要求为输出的每个成员 `x`{.Agda} 给出一份记录。成员 `x`{.Agda} 由 `qv`{.Agda} 属于 `𝒟ₒ W`{.Agda}，所以最后一行的 `𝒟ₒ-inv`{.Agda} 仅仅给出一条公式 `ψ`{.Agda} 与等式 `e`{.Agda}：`DA.defSet ψ ≡ x`{.Agda}。记录在 `map♯`{.Agda} 之下构造。
 <!--ja-->
-帰属の節について、`mem-in`{.Agda} は出力の各要素 `x`{.Agda} に記録を求める。要素 `x`{.Agda} は `qv`{.Agda} により `𝒟ₒ W`{.Agda} に属するので、最後の行の `𝒟ₒ-inv`{.Agda} が、論理式 `ψ`{.Agda} と等式 `e`{.Agda} (`defSet ψ ≡ x`{.Agda}) を単に与える。記録は `map♯`{.Agda} の下で構成される。
+帰属の節について、`mem-in`{.Agda} は出力の各要素 `x`{.Agda} に記録を求める。要素 `x`{.Agda} は `qv`{.Agda} により `𝒟ₒ W`{.Agda} に属するので、最後の行の `𝒟ₒ-inv`{.Agda} が、論理式 `ψ`{.Agda} と等式 `e`{.Agda} (`DA.defSet ψ ≡ x`{.Agda}) を単に与える。記録は `map♯`{.Agda} の下で構成される。
 <!--/-->
 
 ```agda
-    mem : ⟨ γ ⊨ memAt v w T C N ⟩♯
+    mem : ⟨ γ ⊨̃ memAt v w T C N ⟩♯
     mem = RD.mem-in (λ x x∈ → map♯
       (λ { (ψ , e) →
 ```
@@ -1298,7 +1372,7 @@ For the covering clause, `all-in`{.Agda} asks, for each key `c`{.Agda} in the se
 <!--/-->
 
 ```agda
-    all : ⟨ γ ⊨ allAt v w T C N ⟩♯
+    all : ⟨ γ ⊨̃ allAt v w T C N ⟩♯
     all = RD.all-in (λ c p c∈ ec → map♯
       (λ { (ψ , qp) →
 ```
@@ -1317,11 +1391,11 @@ The equation `qp`{.Agda} turns the equation of `c`{.Agda} with the pair of `# 1`
 ```
 
 <!--en-->
-The member of the output is the definable subset `defSet ψ`{.Agda}. It belongs to `𝒟ₒ W`{.Agda} by the introduction rule `𝒟ₒ-intro`{.Agda}, with the witness `ψ`{.Agda}, hence to the position `v`{.Agda} by `qv`{.Agda}, and `down`{.Agda} presents it as an element `xS`{.Agda} of `S`{.Agda}.
+The member of the output is the definable subset `DA.defSet ψ`{.Agda}. It belongs to `𝒟ₒ W`{.Agda} by the introduction rule `𝒟ₒ-intro`{.Agda}, with the witness `ψ`{.Agda}, hence to the position `v`{.Agda} by `qv`{.Agda}, and `down`{.Agda} presents it as an element `xS`{.Agda} of `S`{.Agda}.
 <!--zh-->
-输出的成员是可定义子集 `defSet ψ`{.Agda}。它由引入规则 `𝒟ₒ-intro`{.Agda} (见证为 `ψ`{.Agda}) 属于 `𝒟ₒ W`{.Agda}，因而由 `qv`{.Agda} 属于位置 `v`{.Agda}，`down`{.Agda} 把它呈现为 `S`{.Agda} 的元素 `xS`{.Agda}。
+输出的成员是可定义子集 `DA.defSet ψ`{.Agda}。它由引入规则 `𝒟ₒ-intro`{.Agda} (见证为 `ψ`{.Agda}) 属于 `𝒟ₒ W`{.Agda}，因而由 `qv`{.Agda} 属于位置 `v`{.Agda}，`down`{.Agda} 把它呈现为 `S`{.Agda} 的元素 `xS`{.Agda}。
 <!--ja-->
-出力の要素は定義可能部分集合 `defSet ψ`{.Agda} である。それは導入規則 `𝒟ₒ-intro`{.Agda} (証人は `ψ`{.Agda}) により `𝒟ₒ W`{.Agda} に属し、したがって `qv`{.Agda} により位置 `v`{.Agda} に属する。`down`{.Agda} がそれを `S`{.Agda} の要素 `xS`{.Agda} として提示する。
+出力の要素は定義可能部分集合 `DA.defSet ψ`{.Agda} である。それは導入規則 `𝒟ₒ-intro`{.Agda} (証人は `ψ`{.Agda}) により `𝒟ₒ W`{.Agda} に属し、したがって `qv`{.Agda} により位置 `v`{.Agda} に属する。`down`{.Agda} がそれを `S`{.Agda} の要素 `xS`{.Agda} として提示する。
 <!--/-->
 
 ```agda
@@ -1344,11 +1418,11 @@ The record consists of the table value of `ψ`{.Agda} and the member `xS`{.Agda}
 ```
 
 <!--en-->
-The member `defSet ψ`{.Agda} is in the output, and the relation `Cuts`{.Agda} between `defSet ψ`{.Agda}, the carrier and the value is `cuts-of`{.Agda} at the trivial equation, transported along the identification of the value with the satisfaction set.
+The member `DA.defSet ψ`{.Agda} is in the output, and the relation `Cuts`{.Agda} between `DA.defSet ψ`{.Agda}, the carrier and the value is `cuts-of`{.Agda} at the trivial equation, transported along the identification of the value with the satisfaction set.
 <!--zh-->
-成员 `defSet ψ`{.Agda} 在输出中，`defSet ψ`{.Agda}、载体与取值之间的关系 `Cuts`{.Agda} 是在平凡等式处的 `cuts-of`{.Agda}，沿取值与满足关系集的等同传输。
+成员 `DA.defSet ψ`{.Agda} 在输出中，`DA.defSet ψ`{.Agda}、载体与取值之间的关系 `Cuts`{.Agda} 是在平凡等式处的 `cuts-of`{.Agda}，沿取值与满足关系集的等同传输。
 <!--ja-->
-要素 `defSet ψ`{.Agda} は出力にあり、`defSet ψ`{.Agda}、台、値の間の関係 `Cuts`{.Agda} は、自明な等式での `cuts-of`{.Agda} を、値と充足集合の同一視に沿って輸送したものである。
+要素 `DA.defSet ψ`{.Agda} は出力にあり、`DA.defSet ψ`{.Agda}、台、値の間の関係 `Cuts`{.Agda} は、自明な等式での `cuts-of`{.Agda} を、値と充足集合の同一視に沿って輸送したものである。
 <!--/-->
 
 ```agda
@@ -1393,8 +1467,8 @@ The two directions are exported as theorems about arbitrary positions. In both, 
 
 ```agda
 def-sound : ∀ {m} (v w T C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
-          → (lookup w γ) .fst ≡ W .fst → Tags γ N → ⟨ γ ⊨ satAt T w C E N ⟩♯
-          → ⟨ γ ⊨ defAt v w T C N ⟩♯ → (lookup v γ) .fst ≡ 𝒟ₒ (W .fst)
+          → (lookup w γ) .fst ≡ W .fst → Tags γ N → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
+          → ⟨ γ ⊨̃ defAt v w T C N ⟩♯ → (lookup v γ) .fst ≡ 𝒟ₒ (W .fst)
 def-sound v w T C E N γ W qw tg hs = DefRead.def-sound v w T C E N γ W qw tg hs
 ```
 
@@ -1408,21 +1482,21 @@ def-sound v w T C E N γ W qw tg hs = DefRead.def-sound v w T C E N γ W qw tg h
 
 ```agda
 def-complete : ∀ {m} (v w T C E : Fin m) (N : Fin 10 → Fin m) (γ : Vec S m) (W : S)
-             → (lookup w γ) .fst ≡ W .fst → Tags γ N → ⟨ γ ⊨ satAt T w C E N ⟩♯
-             → (lookup v γ) .fst ≡ 𝒟ₒ (W .fst) → ⟨ γ ⊨ defAt v w T C N ⟩♯
+             → (lookup w γ) .fst ≡ W .fst → Tags γ N → ⟨ γ ⊨̃ satAt T w C E N ⟩♯
+             → (lookup v γ) .fst ≡ 𝒟ₒ (W .fst) → ⟨ γ ⊨̃ defAt v w T C N ⟩♯
 def-complete v w T C E N γ W qw tg hs = DefRead.def-complete v w T C E N γ W qw tg hs
 ```
 
 <!--en-->
 ## Recap
 
-The bounded formula `defAt`{.Agda} says that a candidate set consists of the subsets of the carrier cut out by the satisfaction sets that the table records at keys of arity one. Its two clauses, membership and covering, are read as records of a key, a table entry and a cut relation, and the cut relation agrees with the definable subset of a formula. Under `satAt`{.Agda}, with the carrier and the tags calibrated, `defAt`{.Agda} holds exactly when the candidate is the definable power set (`def-sound`{.Agda} and `def-complete`{.Agda}). Both directions use the formula that decodes a key only as a sheaf existential, so no defining formula is chosen for a subset, and the power set described is the definable one, not the full internal power set. The next chapter defines [adequate stages]{.term-ref #adequate-stage}, which contain the witness sets used by these internal descriptions.
+The bounded formula `defAt`{.Agda}, certified by `Δ₀-defAt`{.Agda}, says that a candidate set consists of the subsets of the carrier cut out by the satisfaction sets that the table records at keys of arity one. Its two clauses, membership and covering, are read as records of a key, a table entry and a cut relation, and the cut relation agrees with the definable subset of a formula. Under `satAt`{.Agda}, with the carrier and the tags calibrated, `defAt`{.Agda} holds exactly when the candidate is the definable power set (`def-sound`{.Agda} and `def-complete`{.Agda}). Both directions use the formula that decodes a key only as a sheaf existential, so no defining formula is chosen for a subset, and the power set described is the definable one, not the full internal power set. The next chapter defines [adequate stages]{.term-ref #adequate-stage}, which contain the witness sets used by these internal descriptions.
 <!--zh-->
 ## 小结
 
-有界公式 `defAt`{.Agda} 说，候选集合由载体的这样一些子集组成：它们由表在元数为一的键处记录的满足关系集截出。它的两条子句，成员子句与覆盖子句，被读成由键、表条目与截出关系组成的记录，而截出关系同一条公式的可定义子集一致。在 `satAt`{.Agda} 之下，载体与标签已经校准时，`defAt`{.Agda} 成立当且仅当候选是可定义幂集 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。两个方向都只在层化存在量化之内解码键，所以没有为任何子集选定定义它的公式，所描述的幂集是可定义幂集，而不是完整的内部幂集。下一章定义[充分层]{.term-ref #adequate-stage}，它含有这些内部描述所用的见证集合。
+有界公式 `defAt`{.Agda} (其证书是 `Δ₀-defAt`{.Agda}) 说，候选集合由载体的这样一些子集组成：它们由表在元数为一的键处记录的满足关系集截出。它的两条子句，成员子句与覆盖子句，被读成由键、表条目与截出关系组成的记录，而截出关系同一条公式的可定义子集一致。在 `satAt`{.Agda} 之下，载体与标签已经校准时，`defAt`{.Agda} 成立当且仅当候选是可定义幂集 (`def-sound`{.Agda} 与 `def-complete`{.Agda})。两个方向都只在层化存在量化之内解码键，所以没有为任何子集选定定义它的公式，所描述的幂集是可定义幂集，而不是完整的内部幂集。下一章定义[充分层]{.term-ref #adequate-stage}，它含有这些内部描述所用的见证集合。
 <!--ja-->
 ## まとめ
 
-有界な論理式 `defAt`{.Agda} は、候補の集合が、表がアリティ一の鍵で記録する充足集合によって台から切り出される部分集合からなることを述べる。その二つの節、帰属と被覆は、鍵、表の項目、切り出しの関係の記録として読まれ、切り出しの関係は論理式の定義可能部分集合と一致する。`satAt`{.Agda} のもとで、台とタグが校正されているとき、`defAt`{.Agda} が成り立つことは候補が定義可能冪集合であることと同値である (`def-sound`{.Agda} と `def-complete`{.Agda})。どちらの方向も鍵を層化存在量化の内側でしか復号しないので、部分集合に定義する論理式は選ばれず、記述される冪集合は完全な内部の冪集合ではなく、定義可能なものである。次の章は[十分な段階]{.term-ref #adequate-stage}を定義する。それは、これらの内部記述が使う証人の集合を含む。
+有界な論理式 `defAt`{.Agda} (その証明書は `Δ₀-defAt`{.Agda}) は、候補の集合が、表がアリティ一の鍵で記録する充足集合によって台から切り出される部分集合からなることを述べる。その二つの節、帰属と被覆は、鍵、表の項目、切り出しの関係の記録として読まれ、切り出しの関係は論理式の定義可能部分集合と一致する。`satAt`{.Agda} のもとで、台とタグが校正されているとき、`defAt`{.Agda} が成り立つことは候補が定義可能冪集合であることと同値である (`def-sound`{.Agda} と `def-complete`{.Agda})。どちらの方向も鍵を層化存在量化の内側でしか復号しないので、部分集合に定義する論理式は選ばれず、記述される冪集合は完全な内部の冪集合ではなく、定義可能なものである。次の章は[十分な段階]{.term-ref #adequate-stage}を定義する。それは、これらの内部記述が使う証人の集合を含む。
 <!--/-->

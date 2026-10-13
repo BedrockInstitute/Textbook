@@ -12,76 +12,80 @@
 
 ```agda
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter shows that coded injections compose (`injl-trans`{.Agda}) and that an inclusion of sets is coded by the identity graph (`inclusion-coded`{.Agda}). It also shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `nr`{.Agda}, an instance of null resizing, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter shows that coded injections compose (`injl-trans`{.Agda}) and that an inclusion of sets is coded by the identity graph (`inclusion-coded`{.Agda}). It also shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}), and that internal injections are stable (`stableInjL`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章证明编码单射可以复合 (`injl-trans`{.Agda})，且集合的包含由恒等映射的图编码 (`inclusion-coded`{.Agda})。本章还证明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、零化命题降级 `nr`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章证明编码单射可以复合 (`injl-trans`{.Agda})，且集合的包含由恒等映射的图编码 (`inclusion-coded`{.Agda})。本章还证明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda})，并证明内部单射是稳定的 (`stableInjL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は、符号化された単射が合成できること (`injl-trans`{.Agda}) と、集合の包含が恒等写像のグラフで符号化されること (`inclusion-coded`{.Agda}) を示す。また `ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}) も示す。本章は宇宙レベル `ℓ`{.Agda}、零化命題リサイズ `nr`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は、符号化された単射が合成できること (`injl-trans`{.Agda}) と、集合の包含が恒等写像のグラフで符号化されること (`inclusion-coded`{.Agda}) を示す。また `ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}) と、内部の単射が安定であること (`stableInjL`{.Agda}) も示す。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
-module L.InjectionComposition {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module L.InjectionComposition {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; stable→null )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( ω-ord; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ω-ord; #∈ω )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
-open import L.Recursion {ℓ} nr Ω♯r using ( smallDom )
-open import L.Axioms.Full {ℓ} nr Ω♯r using ( hasSeparationL )
+open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
+open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Coding.Model {ℓ} Ω♯r
   using ( prAtL; prAtL-adequate; prʟ; prʟ-fst; svAt; svAt-in; svAt-out
         ; domAt; domAt-in; domAt-out; domAt-intro )
 open import L.Coding.Model {ℓ} Ω♯r using ( appC; appC-adequate ) public
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-out; injAt-in; module Small )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
-open import L.DefinableInjection {ℓ} nr Ω♯r using ( DefinableMap ) renaming ( module Inj to DefinableInj )
+open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap ) renaming ( module Inj to DefinableInj )
+open import L.ExistentialReflection {ℓ} ds Ω♯r using ( stable⊨ )
+open import L.Stage {ℓ} Ω♯r using ( stable∃L )
+import V.Description
 ```
 
 <!--en-->
 ## A common constructible bound
 
-Composition and inclusion produce new coded injections, so each of them has to build a new graph. A graph is a set of ordered pairs, and the way to build it inside `L` is to separate it from a set that contains every candidate pair. Separation for a formula of arbitrary complexity is available in `L` by null resizing, which this chapter receives as the parameter `nr`{.Agda}. What it needs from us is a single constructible set that bounds all candidates. The chapter also proves, independently of these constructions, that no injection exists from `ω`{.Agda} into the square of a finite ordinal.
+Composition and inclusion produce new coded injections, so each of them has to build a new graph. A graph is a set of ordered pairs, and the way to build it inside `L` is to separate it from a set that contains every candidate pair. Separation for a formula of arbitrary complexity is available in `L` by the description principle, which this chapter receives as the parameter `ds`{.Agda}. What it needs from us is a single constructible set that bounds all candidates. The chapter also proves, independently of these constructions, that no injection exists from `ω`{.Agda} into the square of a finite ordinal.
 
 As before, `S`{.Agda} is the carrier of the constructible structure and `x ∈ᵗ y`{.Agda} is the underlying type of membership in the hierarchy. The module `SQ`{.Agda} provides the finite side of the argument, and its submodule `FiniteBase`{.Agda} is opened.
 <!--zh-->
 ## 共同的可构造界
 
-复合与包含都产生新的编码单射，所以各自都要构造一张新的图。图是有序对的集合，在 `L` 内部构造它的办法，是从一个包含所有候选有序对的集合中把它分离出来。`L` 中对任意复杂度的公式都有分离，这依赖零化命题降级，本章以参数 `nr`{.Agda} 接收它。它要求我们提供的，只是一个界住所有候选者的可构造集合。本章还独立于这些构造证明：不存在从 `ω`{.Agda} 到有限序数之平方的单射。
+复合与包含都产生新的编码单射，所以各自都要构造一张新的图。图是有序对的集合，在 `L` 内部构造它的办法，是从一个包含所有候选有序对的集合中把它分离出来。`L` 中对任意复杂度的公式都有分离，这依赖描述原理，本章以参数 `ds`{.Agda} 接收它。它要求我们提供的，只是一个界住所有候选者的可构造集合。本章还独立于这些构造证明：不存在从 `ω`{.Agda} 到有限序数之平方的单射。
 
 如前，`S`{.Agda} 是可构造结构的载体，`x ∈ᵗ y`{.Agda} 是[层级]{.term-ref #hierarchy}成员关系的底层类型。模块 `SQ`{.Agda} 提供论证的有限部分，其子模块 `FiniteBase`{.Agda} 被打开。
 <!--ja-->
 ## 構成可能な共通の上界
 
-合成と包含はどちらも新しい符号化された単射を作るので、それぞれ新しいグラフを構成しなければならない。グラフは順序対の集合であり、`L` の内部でそれを作る方法は、すべての候補の対を含む集合から分出することである。`L` では任意の複雑さの論理式について分出が使えるが、それは零化命題リサイズによるものであり、本章はそれを引数 `nr`{.Agda} として受け取る。分出が私たちに求めるのは、すべての候補を抑える一つの構成可能集合だけである。本章はまた、これらの構成とは独立に、`ω`{.Agda} から有限順序数の平方への単射が存在しないことも示す。
+合成と包含はどちらも新しい符号化された単射を作るので、それぞれ新しいグラフを構成しなければならない。グラフは順序対の集合であり、`L` の内部でそれを作る方法は、すべての候補の対を含む集合から分出することである。`L` では任意の複雑さの論理式について分出が使えるが、それは記述原理によるものであり、本章はそれを引数 `ds`{.Agda} として受け取る。分出が私たちに求めるのは、すべての候補を抑える一つの構成可能集合だけである。本章はまた、これらの構成とは独立に、`ω`{.Agda} から有限順序数の平方への単射が存在しないことも示す。
 
 これまでどおり、`S`{.Agda} は構成可能構造の台であり、`x ∈ᵗ y`{.Agda} は階層の帰属関係の基礎型である。モジュール `SQ`{.Agda} は議論の有限の側を供給し、その部分モジュール `FiniteBase`{.Agda} を開く。
 <!--/-->
 
 ```agda
 open SQ using ( module FiniteBase )
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ using ( S )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction `γ ⊨ φ`{.Agda} is satisfaction in the constructible structure, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. Every graph below is described by formulas read against environments of elements of `S`{.Agda}.
+Satisfaction `γ ⊨̃ φ`{.Agda} is satisfaction in the constructible structure, so the unbounded quantifiers of `φ`{.Agda} range over `S`{.Agda}. It is the shared relation of the constructible universe, imported from `L.Constructible`{.Agda}. Every graph below is described by formulas read against environments of elements of `S`{.Agda}.
 <!--zh-->
-满足关系 `γ ⊨ φ`{.Agda} 是可构造结构中的满足关系，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。下面的每张图都由在 `S` 的元素所成环境中解读的公式描述。
+满足关系 `γ ⊨̃ φ`{.Agda} 是可构造结构中的满足关系，所以 `φ`{.Agda} 的无界量词取遍 `S`{.Agda}。它是各章共用的可构造宇宙的满足关系，从 `L.Constructible`{.Agda} 导入。下面的每张图都由在 `S` 的元素所成环境中解读的公式描述。
 <!--ja-->
-充足 `γ ⊨ φ`{.Agda} は構成可能構造での充足であり、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。以下のグラフはすべて、`S`{.Agda} の要素の環境で読まれる論理式によって記述される。
+充足 `γ ⊨̃ φ`{.Agda} は構成可能構造での充足であり、`φ`{.Agda} の非有界の量化子は `S`{.Agda} を走る。これは各章が共有する構成可能宇宙の充足関係であり、`L.Constructible`{.Agda} から取り込む。以下のグラフはすべて、`S`{.Agda} の要素の環境で読まれる論理式によって記述される。
 <!--/-->
 
 <!--en-->
@@ -260,15 +264,15 @@ no-inj-finite-ω n f finj =
 ```
 
 <!--en-->
-**Lemma** (`finite-excl-ω`{.Agda}) The exclusion extends to an arbitrary finite ordinal. Let `β`{.Agda} be an ordinal that belongs to `ω`{.Agda}, and let `f`{.Agda} be an injective function from the presentation of `ω`{.Agda} to the square of the presentation of `β`{.Agda}. The claim is a contradiction.
+**Lemma** (`finite-excl-ω`{.Agda}) The exclusion extends to an arbitrary finite ordinal. Let `β`{.Agda} be a member of `ω`{.Agda}, which is a finite ordinal, and let `f`{.Agda} be an injective function from the presentation of `ω`{.Agda} to the square of the presentation of `β`{.Agda}. The claim is a contradiction.
 <!--zh-->
-**引理** (`finite-excl-ω`{.Agda}) 排除结论推广到任意有限序数。设 `β`{.Agda} 是属于 `ω`{.Agda} 的序数，`f`{.Agda} 是从 `ω`{.Agda} 的呈现到 `β`{.Agda} 的呈现之平方的单射函数。要证的是矛盾。
+**引理** (`finite-excl-ω`{.Agda}) 排除结论推广到任意有限序数。设 `β`{.Agda} 是 `ω`{.Agda} 的成员，即一个有限序数，`f`{.Agda} 是从 `ω`{.Agda} 的呈现到 `β`{.Agda} 的呈现之平方的单射函数。要证的是矛盾。
 <!--ja-->
-**補題** (`finite-excl-ω`{.Agda}) 排除は任意の有限順序数に拡張される。`β`{.Agda} を `ω`{.Agda} に属する順序数とし、`f`{.Agda} を `ω`{.Agda} の提示から `β`{.Agda} の提示の平方への単射な関数とする。主張は矛盾である。
+**補題** (`finite-excl-ω`{.Agda}) 排除は任意の有限順序数に拡張される。`β`{.Agda} を `ω`{.Agda} の要素、すなわち有限順序数とし、`f`{.Agda} を `ω`{.Agda} の提示から `β`{.Agda} の提示の平方への単射な関数とする。主張は矛盾である。
 <!--/-->
 
 ```agda
-finite-excl-ω : (β : V♯) → IsOrd β → β ∈ᵗ ω
+finite-excl-ω : (β : V♯) → β ∈ᵗ ω
               → (f : ⟪ ω ⟫ → ⟪ β ⟫ × ⟪ β ⟫)
               → ((x y : ⟪ ω ⟫) → f x ≡ f y → x ≡ y) → ⊥₀
 ```
@@ -282,7 +286,7 @@ finite-excl-ω : (β : V♯) → IsOrd β → β ∈ᵗ ω
 <!--/-->
 
 ```agda
-finite-excl-ω β oβ β∈ω f finj =
+finite-excl-ω β β∈ω f finj =
   rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (go t)) (ω-mem→numeral β β∈ω) .lower
   where
 ```
@@ -536,8 +540,8 @@ A relation is carved from the bound given three pieces of data: a formula `φ`{.
 <summary class="submodule-fold-heading">
 ```agda
 module Relation (D C : S) (φ : Formula S 3) (P : S → S → Ω♯⁺ ℓ)
-                (read : (x y e : S) → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩♯ → ⟨ P x y ⟩♯)
-                (fill : (x y e : S) → ⟨ P x y ⟩♯ → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩♯) where
+                (read : (x y e : S) → ⟨ (y ∷ x ∷ e ∷ []) ⊨̃ φ ⟩♯ → ⟨ P x y ⟩♯)
+                (fill : (x y e : S) → ⟨ P x y ⟩♯ → ⟨ (y ∷ x ∷ e ∷ []) ⊨̃ φ ⟩♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -557,11 +561,11 @@ module Relation (D C : S) (φ : Formula S 3) (P : S → S → Ω♯⁺ ℓ)
 ```
 
 <!--en-->
-**Construction** (`rel`{.Agda}) Separation at the shared bound, applied to the one-variable formula `fo`{.Agda}, returns the relation as an element of `L`. This uses `hasSeparationL`{.Agda}, separation for a formula of arbitrary complexity, and so null resizing.
+**Construction** (`rel`{.Agda}) Separation at the shared bound, applied to the one-variable formula `fo`{.Agda}, returns the relation as an element of `L`. This uses `hasSeparationL`{.Agda}, separation for a formula of arbitrary complexity, and so the description principle.
 <!--zh-->
-**构造** (`rel`{.Agda}) 在共用的界上，对单变元公式 `fo`{.Agda} 作分离，把关系作为 `L` 的元素返回。这里用到 `hasSeparationL`{.Agda}，即对任意复杂度公式的分离，因而用到零化命题降级。
+**构造** (`rel`{.Agda}) 在共用的界上，对单变元公式 `fo`{.Agda} 作分离，把关系作为 `L` 的元素返回。这里用到 `hasSeparationL`{.Agda}，即对任意复杂度公式的分离，因而用到描述原理。
 <!--ja-->
-**構成** (`rel`{.Agda}) 共通の上界で一変数の論理式 `fo`{.Agda} による分出を行うと、関係が `L` の要素として得られる。ここでは任意の複雑さの論理式に対する分出 `hasSeparationL`{.Agda} を使い、したがって零化命題リサイズを使う。
+**構成** (`rel`{.Agda}) 共通の上界で一変数の論理式 `fo`{.Agda} による分出を行うと、関係が `L` の要素として得られる。ここでは任意の複雑さの論理式に対する分出 `hasSeparationL`{.Agda} を使い、したがって記述原理を使う。
 <!--/-->
 
 ```agda
@@ -747,13 +751,13 @@ Two coded injections compose when the codomain of the first is the domain of the
 <summary class="submodule-fold-heading">
 ```agda
 module Comp (D E C F H : S)
-            (svF : ⟨ (F ∷ D ∷ []) ⊨ svAt zero ⟩♯)
-            (dmF : ⟨ (F ∷ D ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-            (ijF : ⟨ (F ∷ D ∷ []) ⊨ injAt zero ⟩♯)
+            (svF : ⟨ (F ∷ D ∷ []) ⊨̃ svAt zero ⟩♯)
+            (dmF : ⟨ (F ∷ D ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+            (ijF : ⟨ (F ∷ D ∷ []) ⊨̃ injAt zero ⟩♯)
             (ranF : (x y : S) → pr (x .fst) (y .fst) ∈ᵗ F .fst → y .fst ∈ᵗ E .fst)
-            (svH : ⟨ (H ∷ E ∷ []) ⊨ svAt zero ⟩♯)
-            (dmH : ⟨ (H ∷ E ∷ []) ⊨ domAt zero (suc zero) ⟩♯)
-            (ijH : ⟨ (H ∷ E ∷ []) ⊨ injAt zero ⟩♯)
+            (svH : ⟨ (H ∷ E ∷ []) ⊨̃ svAt zero ⟩♯)
+            (dmH : ⟨ (H ∷ E ∷ []) ⊨̃ domAt zero (suc zero) ⟩♯)
+            (ijH : ⟨ (H ∷ E ∷ []) ⊨̃ injAt zero ⟩♯)
             (ranH : (y z : S) → pr (y .fst) (z .fst) ∈ᵗ H .fst → z .fst ∈ᵗ C .fst) where
 ```
 </summary>
@@ -834,7 +838,7 @@ module Comp (D E C F H : S)
 <!--/-->
 
 ```agda
-      read : (x z p : S) → ⟨ (z ∷ x ∷ p ∷ []) ⊨ body ⟩♯ → ⟨ Chain x z ⟩♯
+      read : (x z p : S) → ⟨ (z ∷ x ∷ p ∷ []) ⊨̃ body ⟩♯ → ⟨ Chain x z ⟩♯
       read x z p = map♯ (λ t → t .fst
         , subst ⟨_⟩♯ (appC-adequate F (suc (suc zero)) zero (t .fst ∷ z ∷ x ∷ p ∷ [])) (t .snd .fst)
         , subst ⟨_⟩♯ (appC-adequate H zero (suc zero) (t .fst ∷ z ∷ x ∷ p ∷ [])) (t .snd .snd))
@@ -849,7 +853,7 @@ module Comp (D E C F H : S)
 <!--/-->
 
 ```agda
-      fill : (x z p : S) → ⟨ Chain x z ⟩♯ → ⟨ (z ∷ x ∷ p ∷ []) ⊨ body ⟩♯
+      fill : (x z p : S) → ⟨ Chain x z ⟩♯ → ⟨ (z ∷ x ∷ p ∷ []) ⊨̃ body ⟩♯
       fill x z p = map♯ (λ t → t .fst
         , subst ⟨_⟩♯ (sym (appC-adequate F (suc (suc zero)) zero (t .fst ∷ z ∷ x ∷ p ∷ []))) (t .snd .fst)
         , subst ⟨_⟩♯ (sym (appC-adequate H zero (suc zero) (t .fst ∷ z ∷ x ∷ p ∷ []))) (t .snd .snd))
@@ -949,7 +953,7 @@ The composite must now satisfy the four conditions of a code, in the environment
 <!--/-->
 
 ```agda
-  svK : ⟨ γK ⊨ svAt zero ⟩♯
+  svK : ⟨ γK ⊨̃ svAt zero ⟩♯
 ```
 
 <!--en-->
@@ -1003,7 +1007,7 @@ The two scrutinees are the readings of the two composite pairs.
 <!--/-->
 
 ```agda
-  ijK : ⟨ γK ⊨ injAt zero ⟩♯
+  ijK : ⟨ γK ⊨̃ injAt zero ⟩♯
 ```
 
 <!--en-->
@@ -1057,7 +1061,7 @@ The scrutinees are again the readings of the two composite pairs.
 <!--/-->
 
 ```agda
-  dmK : ⟨ γK ⊨ domAt zero (suc zero) ⟩♯
+  dmK : ⟨ γK ⊨̃ domAt zero (suc zero) ⟩♯
 ```
 
 <!--en-->
@@ -1421,15 +1425,128 @@ module OrdIncl (C : S) (oC : IsOrd (C .fst)) (D : S) (D∈C : D .fst ∈ᵗ C .f
 </details>
 
 <!--en-->
+## Stability of internal injections
+
+Under the description principle an internal injection is a stable proposition: a double negation of `InjL a b`{.Agda} already gives `InjL a b`{.Agda}. The chapters on cardinals use this where a case distinction on an existence statement would otherwise be needed, and where a search over a small presentation asks for small copies of a statement about injections, which stable resizing supplies once the statement is stable. The argument has two steps. The code `InjCode F a b`{.Agda} is stable clause by clause, and `InjL a b`{.Agda} is a sheaf existential over the constructible sets with this stable body, which `stable∃L`{.Agda} of the chapter on stages makes stable. The stable reading of the hierarchy supplies the stability of membership, and the propositionality of a nested dependent function is a library lemma.
+<!--zh-->
+## 内部单射的稳定性
+
+在描述原理之下，内部单射是稳定命题：`InjL a b`{.Agda} 的双重否定已经给出 `InjL a b`{.Agda}。关于基数的各章在两处用到这一点：一处本来需要对一个存在陈述分情形讨论，另一处是在小呈现上的搜索要求关于单射的陈述有小副本，而陈述一旦稳定，稳定命题降级就提供这样的副本。论证分两步。编码 `InjCode F a b`{.Agda} 逐条款是稳定的，而 `InjL a b`{.Agda} 是可构造集合上以这个稳定命题为主体的层化存在量化，[层]{.term-ref #stage}一章的 `stable∃L`{.Agda} 使它稳定。累积层级的稳定读法提供成员关系的稳定性，嵌套依值函数的命题性则是库中的引理。
+<!--ja-->
+## 内部の単射の安定性
+
+記述原理のもとでは、内部の単射は安定な命題である。`InjL a b`{.Agda} の二重否定からすでに `InjL a b`{.Agda} が得られる。基数を扱う章はこれを二か所で使う。一つは存在の主張について場合分けが必要になるはずの箇所であり、もう一つは小さな提示の上の探索が単射についての主張の小さな複製を求める箇所である。主張が安定であれば、安定命題リサイズがその複製を与える。議論は二段階からなる。符号 `InjCode F a b`{.Agda} は条項ごとに安定であり、`InjL a b`{.Agda} は、この安定な命題を本体とする構成可能集合上の層化存在量化なので、段階の章の `stable∃L`{.Agda} によって安定になる。累積階層の安定な読み方が帰属の安定性を与え、入れ子の依存関数の命題性はライブラリの補題である。
+<!--/-->
+
+```agda
+open V.Description using ( stable∈ )
+open import Cubical.Foundations.HLevels using ( isPropΠ3 )
+```
+
+<!--en-->
+**Lemma** (`isPropInjCode`{.Agda}) The type `InjCode F a b`{.Agda} is a proposition.
+<!--zh-->
+**引理** (`isPropInjCode`{.Agda}) 类型 `InjCode F a b`{.Agda} 是命题。
+<!--ja-->
+**補題** (`isPropInjCode`{.Agda}) 型 `InjCode F a b`{.Agda} は命題である。
+<!--/-->
+
+```agda
+isPropInjCode : (F a b : S) → isProp (InjCode F a b)
+```
+
+<!--en-->
+**Proof** The type is a nested product of four propositions. The first three clauses are satisfactions of formulas, which are proofs of truth values and hence propositions. The fourth is a dependent function whose values are membership propositions, so `isPropΠ3`{.Agda} applies. The combinator `isProp×`{.Agda} assembles the product.
+<!--zh-->
+**证明** 这个类型是四个命题的嵌套积。前三条条款是公式的满足关系，即真值的证明，因而是命题。第四条是取值为成员关系命题的依值函数，所以可用 `isPropΠ3`{.Agda}。组合子 `isProp×`{.Agda} 把积装配起来。
+<!--ja-->
+**証明** この型は四つの命題の入れ子の積である。最初の三つの条項は論理式の充足、すなわち真理値の証明なので命題である。四つ目は値が帰属の命題である依存関数なので、`isPropΠ3`{.Agda} が使える。結合子 `isProp×`{.Agda} が積を組み立てる。
+<!--/-->
+
+```agda
+isPropInjCode F a b =
+  isProp× (((F ∷ a ∷ []) ⊨̃ svAt zero) .fst .snd)
+    (isProp× (((F ∷ a ∷ []) ⊨̃ domAt zero (suc zero)) .fst .snd)
+      (isProp× (((F ∷ a ∷ []) ⊨̃ injAt zero) .fst .snd)
+        (isPropΠ3 (λ _ y _ → (y .fst ∈ b .fst) .fst .snd))))
+```
+
+<!--en-->
+**Lemma** (`stableInjCode`{.Agda}) Under the description principle, the code of an injection is stable.
+<!--zh-->
+**引理** (`stableInjCode`{.Agda}) 在描述原理之下，单射的编码是稳定的。
+<!--ja-->
+**補題** (`stableInjCode`{.Agda}) 記述原理のもとで、単射の符号は安定である。
+<!--/-->
+
+```agda
+stableInjCode : (F a b : S) → ((InjCode F a b → ⊥₀) → ⊥₀) → InjCode F a b
+```
+
+<!--en-->
+**Proof** A double negation of a conjunction gives a double negation of each clause. The three satisfactions are then stable by `stable⊨`{.Agda}, the stability of satisfaction in the constructible universe. The range clause concludes a membership, which is stable by `stable∈`{.Agda}.
+<!--zh-->
+**证明** 合取的双重否定给出每个条款的双重否定。三个满足关系于是由 `stable⊨`{.Agda}，即可构造宇宙中满足关系的稳定性，得到。值域条款的结论是成员关系，它由 `stable∈`{.Agda} 是稳定的。
+<!--ja-->
+**証明** 連言の二重否定から各条項の二重否定が得られる。三つの充足は、構成可能宇宙での充足関係の安定性 `stable⊨`{.Agda} により得られる。値域の条項の結論は帰属であり、`stable∈`{.Agda} により安定である。
+<!--/-->
+
+```agda
+stableInjCode F a b nn =
+    stable⊨ (svAt zero) (F ∷ a ∷ []) (λ k → nn λ c → k (c .fst))
+  , stable⊨ (domAt zero (suc zero)) (F ∷ a ∷ []) (λ k → nn λ c → k (c .snd .fst))
+  , stable⊨ (injAt zero) (F ∷ a ∷ []) (λ k → nn λ c → k (c .snd .snd .fst))
+  , λ x y m → stable∈ (y .fst) (b .fst) λ k → nn λ c → k (c .snd .snd .snd x y m)
+```
+
+<!--en-->
+**Construction** (`InjCodeΩ`{.Agda}) The code of an injection as a truth value of `Ω♯⁺ ℓ`{.Agda}: it is a proposition by `isPropInjCode`{.Agda}, and it is null because it is stable (`stable→null`{.Agda}).
+<!--zh-->
+**构造** (`InjCodeΩ`{.Agda}) 单射的编码作为 `Ω♯⁺ ℓ`{.Agda} 的真值：由 `isPropInjCode`{.Agda} 它是命题，又因为它稳定，所以是零化的 (`stable→null`{.Agda})。
+<!--ja-->
+**構成** (`InjCodeΩ`{.Agda}) 単射の符号を `Ω♯⁺ ℓ`{.Agda} の真理値としたもの。`isPropInjCode`{.Agda} により命題であり、安定なので零化命題である (`stable→null`{.Agda})。
+<!--/-->
+
+```agda
+InjCodeΩ : (F a b : S) → Ω♯⁺ ℓ
+InjCodeΩ F a b = (InjCode F a b , isPropInjCode F a b)
+               , stable→null ℓ (InjCode F a b , isPropInjCode F a b) (stableInjCode F a b)
+```
+
+<!--en-->
+**Theorem** (`stableInjL`{.Agda}) Under the description principle, an internal injection is stable: a double negation of `InjL a b`{.Agda} gives `InjL a b`{.Agda}.
+<!--zh-->
+**定理** (`stableInjL`{.Agda}) 在描述原理之下，内部单射是稳定的：`InjL a b`{.Agda} 的双重否定给出 `InjL a b`{.Agda}。
+<!--ja-->
+**定理** (`stableInjL`{.Agda}) 記述原理のもとで、内部の単射は安定である。`InjL a b`{.Agda} の二重否定から `InjL a b`{.Agda} が得られる。
+<!--/-->
+
+```agda
+stableInjL : (a b : S) → ((InjL a b → ⊥₀) → ⊥₀) → InjL a b
+```
+
+<!--en-->
+**Proof** The internal injection is the sheaf existential of `InjCodeΩ`{.Agda} over the constructible sets, so `stable∃L`{.Agda} applies with the stability `stableInjCode`{.Agda}.
+<!--zh-->
+**证明** 内部单射就是 `InjCodeΩ`{.Agda} 在可构造集合上的层化存在量化，所以 `stable∃L`{.Agda} 连同稳定性 `stableInjCode`{.Agda} 即可应用。
+<!--ja-->
+**証明** 内部の単射は、構成可能集合上での `InjCodeΩ`{.Agda} の層化存在量化なので、安定性 `stableInjCode`{.Agda} とともに `stable∃L`{.Agda} が使える。
+<!--/-->
+
+```agda
+stableInjL a b = stable∃L ds (λ F → InjCodeΩ F a b) (λ F → stableInjCode F a b)
+```
+
+<!--en-->
 ## Recap
 
-The chapter builds coded injections inside `L` and proves a finite exclusion. A graph is carved by separation from a common bound: `StageBound`{.Agda} bounds any small family by one stage, `PairBound`{.Agda} applies it to the pairs of two presentations, and `Relation`{.Agda} separates a relation from that bound for a predicate and a formula that read each other, with separation for an arbitrary formula consuming null resizing. Composition `Comp`{.Agda} builds the composite graph `K`{.Agda} through the linking relation `Chain`{.Agda}, verifies single-valuedness, exact domain, injectivity and the range clause, and `injl-trans`{.Agda} lifts it to `InjL`{.Agda}. An inclusion is coded by the identity graph `InclGraph`{.Agda}, which `inclusion-coded`{.Agda} and `OrdIncl`{.Agda} lift and specialize. The finite exclusion shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}, `finite-excl-ω`{.Agda}): a member of `ω`{.Agda} is a numeral in the weak sense, and the abstract chase reduces any such injection to a forbidden injection from a larger finite set into a smaller one. Thus cardinal bounds can be built and compared entirely through graphs living inside `L`.
+The chapter builds coded injections inside `L` and proves a finite exclusion. A graph is carved by separation from a common bound: `StageBound`{.Agda} bounds any small family by one stage, `PairBound`{.Agda} applies it to the pairs of two presentations, and `Relation`{.Agda} separates a relation from that bound for a predicate and a formula that read each other, with separation for an arbitrary formula consuming the description principle. Composition `Comp`{.Agda} builds the composite graph `K`{.Agda} through the linking relation `Chain`{.Agda}, verifies single-valuedness, exact domain, injectivity and the range clause, and `injl-trans`{.Agda} lifts it to `InjL`{.Agda}. An inclusion is coded by the identity graph `InclGraph`{.Agda}, which `inclusion-coded`{.Agda} and `OrdIncl`{.Agda} lift and specialize. The finite exclusion shows that no injection exists from `ω`{.Agda} into the square of a finite ordinal (`no-inj-finite-ω`{.Agda}, `finite-excl-ω`{.Agda}): a member of `ω`{.Agda} is a numeral in the weak sense, and the abstract chase reduces any such injection to a forbidden injection from a larger finite set into a smaller one. Finally, under the description principle an internal injection is stable (`stableInjL`{.Agda}), because its code is stable clause by clause (`stableInjCode`{.Agda}) and `stable∃L`{.Agda} carries the stability through the sheaf existential. Thus cardinal bounds can be built and compared entirely through graphs living inside `L`.
 <!--zh-->
 ## 小结
 
-本章在 `L` 内部构造编码单射，并证明一个有限排除结论。图是从共同的界中用分离雕出的：`StageBound`{.Agda} 用一个[层]{.term-ref #stage}界住任意小族，`PairBound`{.Agda} 把它用于两个呈现的有序对，`Relation`{.Agda} 为互相对读的谓词和公式，从这个界中分离出一个关系，对任意公式的分离要用到零化命题降级。复合 `Comp`{.Agda} 通过连接关系 `Chain`{.Agda} 构造复合图 `K`{.Agda}，验证单值性、定义域恰当、单射性和值域条款，`injl-trans`{.Agda} 再把它提升到 `InjL`{.Agda}。包含由恒等图 `InclGraph`{.Agda} 编码，`inclusion-coded`{.Agda} 与 `OrdIncl`{.Agda} 对它作提升与特化。有限排除结论说明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda}、`finite-excl-ω`{.Agda})：`ω`{.Agda} 的成员在弱的意义下是数码，抽象的追逐把任何这样的单射化为一个从较大有限集到较小有限集的被禁止的单射。因此基数的界可以完全通过存在于 `L` 内部的图来构造和比较。
+本章在 `L` 内部构造编码单射，并证明一个有限排除结论。图是从共同的界中用分离雕出的：`StageBound`{.Agda} 用一个[层]{.term-ref #stage}界住任意小族，`PairBound`{.Agda} 把它用于两个呈现的有序对，`Relation`{.Agda} 为互相对读的谓词和公式，从这个界中分离出一个关系，对任意公式的分离要用到描述原理。复合 `Comp`{.Agda} 通过连接关系 `Chain`{.Agda} 构造复合图 `K`{.Agda}，验证单值性、定义域恰当、单射性和值域条款，`injl-trans`{.Agda} 再把它提升到 `InjL`{.Agda}。包含由恒等图 `InclGraph`{.Agda} 编码，`inclusion-coded`{.Agda} 与 `OrdIncl`{.Agda} 对它作提升与特化。有限排除结论说明不存在从 `ω`{.Agda} 到有限序数之平方的单射 (`no-inj-finite-ω`{.Agda}、`finite-excl-ω`{.Agda})：`ω`{.Agda} 的成员在弱的意义下是数码，抽象的追逐把任何这样的单射化为一个从较大有限集到较小有限集的被禁止的单射。最后，在描述原理之下内部单射是稳定的 (`stableInjL`{.Agda})，因为它的编码逐条款稳定 (`stableInjCode`{.Agda})，而 `stable∃L`{.Agda} 把稳定性带过层化存在量化。因此基数的界可以完全通过存在于 `L` 内部的图来构造和比较。
 <!--ja-->
 ## まとめ
 
-本章は `L` の内部で符号化された単射を作り、有限の排除を証明する。グラフは共通の上界から分出で切り出される。`StageBound`{.Agda} は小さな族を一つの[段階]{.term-ref #stage}で抑え、`PairBound`{.Agda} はそれを二つの提示の対に適用し、`Relation`{.Agda} は互いに読み合う述語と論理式について、その上界から関係を分出する。任意の論理式についての分出は零化命題リサイズを使う。合成 `Comp`{.Agda} は結びの関係 `Chain`{.Agda} を通して合成のグラフ `K`{.Agda} を作り、一価性、定義域が正確であること、単射性、値域の条項を検証し、`injl-trans`{.Agda} がそれを `InjL`{.Agda} へ持ち上げる。包含は恒等グラフ `InclGraph`{.Agda} で符号化され、`inclusion-coded`{.Agda} と `OrdIncl`{.Agda} がそれを持ち上げ、特化する。有限の排除は、`ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}、`finite-excl-ω`{.Agda}) を示す。`ω`{.Agda} の要素は弱い意味で数項であり、抽象的な追跡は、そのような単射を、より大きな有限集合からより小さな有限集合への禁じられた単射に帰着させる。こうして基数の上界は、`L` の内部にあるグラフだけを通して作り、比べられる。
+本章は `L` の内部で符号化された単射を作り、有限の排除を証明する。グラフは共通の上界から分出で切り出される。`StageBound`{.Agda} は小さな族を一つの[段階]{.term-ref #stage}で抑え、`PairBound`{.Agda} はそれを二つの提示の対に適用し、`Relation`{.Agda} は互いに読み合う述語と論理式について、その上界から関係を分出する。任意の論理式についての分出は記述原理を使う。合成 `Comp`{.Agda} は結びの関係 `Chain`{.Agda} を通して合成のグラフ `K`{.Agda} を作り、一価性、定義域が正確であること、単射性、値域の条項を検証し、`injl-trans`{.Agda} がそれを `InjL`{.Agda} へ持ち上げる。包含は恒等グラフ `InclGraph`{.Agda} で符号化され、`inclusion-coded`{.Agda} と `OrdIncl`{.Agda} がそれを持ち上げ、特化する。有限の排除は、`ω`{.Agda} から有限順序数の平方への単射が存在しないこと (`no-inj-finite-ω`{.Agda}、`finite-excl-ω`{.Agda}) を示す。`ω`{.Agda} の要素は弱い意味で数項であり、抽象的な追跡は、そのような単射を、より大きな有限集合からより小さな有限集合への禁じられた単射に帰着させる。最後に、記述原理のもとで内部の単射は安定である (`stableInjL`{.Agda})。その符号は条項ごとに安定であり (`stableInjCode`{.Agda})、`stable∃L`{.Agda} が安定性を層化存在量化の先へ運ぶからである。こうして基数の上界は、`L` の内部にあるグラフだけを通して作り、比べられる。
 <!--/-->

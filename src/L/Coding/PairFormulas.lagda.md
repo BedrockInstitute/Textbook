@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter writes the bounded formulas `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, which recognize by membership alone a singleton, an unordered pair and a Kuratowski ordered pair. Its adequacy theorem `prAt-adequate`{.Agda} identifies satisfaction of `prAt`{.Agda} with the proposition that one value is the pair `pr`{.Agda} of two others, and these readers are the basis of all later coding of environments and formulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter writes the bounded formulas `sglAt`{.Agda}, `pairAt`{.Agda} and `prAt`{.Agda}, which recognize by membership alone a singleton, an unordered pair and a Kuratowski ordered pair. Its adequacy theorem `prAt-adequate`{.Agda} identifies satisfaction of `prAt`{.Agda} with the proposition that one value is the pair `pr`{.Agda} of two others, and these readers are the basis of all later coding of environments and formulas. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章写出有界公式 `sglAt`{.Agda}、`pairAt`{.Agda} 和 `prAt`{.Agda}，它们仅凭成员关系识别单元素集、无序对和 Kuratowski 有序对。充分性定理 `prAt-adequate`{.Agda} 把 `prAt`{.Agda} 的满足关系等同于「某个值是另外两个值的对 `pr`{.Agda}」这一命题，这些读式是后文对环境与公式作编码的基础。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章写出有界公式 `sglAt`{.Agda}、`pairAt`{.Agda} 和 `prAt`{.Agda}，它们仅凭成员关系识别单元素集、无序对和 Kuratowski 有序对。充分性定理 `prAt-adequate`{.Agda} 把 `prAt`{.Agda} 的满足关系等同于「某个值是另外两个值的对 `pr`{.Agda}」这一命题，这些读式是后文对环境与公式作编码的基础。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は有界な論理式 `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} を書き下す。これらは所属だけで一元集合、非順序対、Kuratowski 順序対を認識する。妥当性定理 `prAt-adequate`{.Agda} は、`prAt`{.Agda} の充足関係を「ある値が他の二つの値の対 `pr`{.Agda} である」という命題と同一視し、これらの読解式が後の環境と論理式の符号化の基礎になる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は有界な論理式 `sglAt`{.Agda}、`pairAt`{.Agda}、`prAt`{.Agda} を書き下す。これらは所属だけで一元集合、非順序対、Kuratowski 順序対を認識する。妥当性定理 `prAt-adequate`{.Agda} は、`prAt`{.Agda} の充足関係を「ある値が他の二つの値の対 `pr`{.Agda} である」という命題と同一視し、これらの読解式が後の環境と論理式の符号化の基礎になる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -34,7 +34,7 @@ open import FOL.Syntax
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 import FOL.Semantics
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path♯; nullPath )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair→; pair←; ⁅_⁆s; singl→; singl← )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 ```
@@ -42,19 +42,19 @@ open import V.Coding {ℓ} Ω♯r using ( pr )
 <!--en-->
 ## Semantics over the hierarchy
 
-A first-order formula speaks only of membership and equality, so an object-language formula can recognize a set only by saying which members it has. The target of recognition is the Kuratowski pair `pr U W`{.Agda}, which is the unordered pair of the singleton of `U`{.Agda} and the unordered pair of `U`{.Agda} and `W`{.Agda}. The formulas are read in the hierarchy `𝒮ᵥ`{.Agda}, where the underlying type of membership is written `_∈ᵗ_`{.Agda}.
+A first-order formula speaks only of membership and equality, so an object-language formula can recognize a set only by saying which members it has. The target of recognition is the Kuratowski pair `pr U W`{.Agda}, which is the unordered pair of the singleton of `U`{.Agda} and the unordered pair of `U`{.Agda} and `W`{.Agda}. The formulas are read in the hierarchy `𝒮̃ᵥ`{.Agda}, where the underlying type of membership is written `_∈ᵗ_`{.Agda}.
 <!--zh-->
 ## [层级]{.term-ref #hierarchy}上的语义
 
-一阶公式只能谈论成员关系与等词，所以对象语言的公式只能通过说明一个集合有哪些成员来识别它。识别的目标是 Kuratowski 有序对 `pr U W`{.Agda}，即由 `U`{.Agda} 的单元素集与 `U`{.Agda}、`W`{.Agda} 的无序对所组成的无序对。这些公式在[层级]{.term-ref #hierarchy} `𝒮ᵥ`{.Agda} 中读出，其中成员关系的底层类型记作 `_∈ᵗ_`{.Agda}。
+一阶公式只能谈论成员关系与等词，所以对象语言的公式只能通过说明一个集合有哪些成员来识别它。识别的目标是 Kuratowski 有序对 `pr U W`{.Agda}，即由 `U`{.Agda} 的单元素集与 `U`{.Agda}、`W`{.Agda} 的无序对所组成的无序对。这些公式在[层级]{.term-ref #hierarchy} `𝒮̃ᵥ`{.Agda} 中读出，其中成员关系的底层类型记作 `_∈ᵗ_`{.Agda}。
 <!--ja-->
 ## 階層上の意味論
 
-一階の論理式が語れるのは所属と等号だけなので、対象言語の論理式は、集合がどのような成員をもつかを述べることでしか、その集合を認識できない。認識の対象は Kuratowski 順序対 `pr U W`{.Agda} であり、これは `U`{.Agda} の一元集合と `U`{.Agda}、`W`{.Agda} の非順序対からなる非順序対である。論理式は階層 `𝒮ᵥ`{.Agda} の中で読まれ、所属の基礎型は `_∈ᵗ_`{.Agda} と書かれる。
+一階の論理式が語れるのは所属と等号だけなので、対象言語の論理式は、集合がどのような成員をもつかを述べることでしか、その集合を認識できない。認識の対象は Kuratowski 順序対 `pr U W`{.Agda} であり、これは `U`{.Agda} の一元集合と `U`{.Agda}、`W`{.Agda} の非順序対からなる非順序対である。論理式は階層 `𝒮̃ᵥ`{.Agda} の中で読まれ、所属の基礎型は `_∈ᵗ_`{.Agda} と書かれる。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
@@ -70,15 +70,15 @@ open import Cubical.Data.Sum using () renaming ( map to sumMap )
 ```
 
 <!--en-->
-For satisfaction, we use the generic semantics `Sem`{.Agda} over `𝒮ᵥ`{.Agda}, with truth values in the null propositions through `sheafTruth V♯`{.Agda}. The constant interpretation is the identity: a constant is a set and denotes itself. So `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} in the environment `γ`{.Agda}, and `⟦ var k ⟧ γ`{.Agda} is the set that `γ`{.Agda} assigns to position `k`{.Agda}.
+For satisfaction, we use the generic semantics `Sem`{.Agda} over `𝒮̃ᵥ`{.Agda}, with truth values in the null propositions through `sheafTruth V♯`{.Agda}. The constant interpretation is the identity: a constant is a set and denotes itself. So `γ ⊨ φ`{.Agda} is the truth value of `φ`{.Agda} in the environment `γ`{.Agda}, and `⟦ var k ⟧ γ`{.Agda} is the set that `γ`{.Agda} assigns to position `k`{.Agda}.
 <!--zh-->
-关于满足关系，我们使用 `𝒮ᵥ`{.Agda} 上的泛型语义 `Sem`{.Agda}，真值经 `sheafTruth V♯`{.Agda} 取在零化命题中。常元解释是恒等函数：常元是集合，指它自身。于是 `γ ⊨ φ`{.Agda} 是 `φ`{.Agda} 在环境 `γ`{.Agda} 中的真值，`⟦ var k ⟧ γ`{.Agda} 是 `γ`{.Agda} 赋给位置 `k`{.Agda} 的集合。
+关于满足关系，我们使用 `𝒮̃ᵥ`{.Agda} 上的泛型语义 `Sem`{.Agda}，真值经 `sheafTruth V♯`{.Agda} 取在零化命题中。常元解释是恒等函数：常元是集合，指它自身。于是 `γ ⊨ φ`{.Agda} 是 `φ`{.Agda} 在环境 `γ`{.Agda} 中的真值，`⟦ var k ⟧ γ`{.Agda} 是 `γ`{.Agda} 赋给位置 `k`{.Agda} 的集合。
 <!--ja-->
-充足関係には、`𝒮ᵥ`{.Agda} 上の汎用の意味論 `Sem`{.Agda} を使い、真理値は `sheafTruth V♯`{.Agda} を通して零化命題にとる。定数解釈は恒等関数であり、定数は集合で、それ自身を指す。したがって `γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} での `φ`{.Agda} の真理値であり、`⟦ var k ⟧ γ`{.Agda} は `γ`{.Agda} が位置 `k`{.Agda} に割り当てる集合である。
+充足関係には、`𝒮̃ᵥ`{.Agda} 上の汎用の意味論 `Sem`{.Agda} を使い、真理値は `sheafTruth V♯`{.Agda} を通して零化命題にとる。定数解釈は恒等関数であり、定数は集合で、それ自身を指す。したがって `γ ⊨ φ`{.Agda} は環境 `γ`{.Agda} での `φ`{.Agda} の真理値であり、`⟦ var k ⟧ γ`{.Agda} は `γ`{.Agda} が位置 `k`{.Agda} に割り当てる集合である。
 <!--/-->
 
 ```agda
-module Sem = FOL.Semantics 𝒮ᵥ (sheafTruth V♯)
+module Sem = FOL.Semantics 𝒮̃ᵥ (sheafTruth V♯)
 open Sem.At V♯ id using ( _⊨_; ⟦_⟧ )
 ```
 
@@ -417,19 +417,41 @@ prChar-fwd : (Q U W : V♯)
 ```
 
 <!--en-->
-**Proof** The set `pr U W`{.Agda} is the pair of `⁅ U ⁆s`{.Agda} and `⁅ U , W ⁆`{.Agda}, so `pair-char`{.Agda} asks for three facts. The first hypothesis yields a member `w`{.Agda} of `Q`{.Agda} satisfying `SglOf U`{.Agda}; the equation `sglOf→≡`{.Agda} identifies it with the singleton, so the singleton belongs to `Q`{.Agda}. The second hypothesis does the same for the pair. Both eliminations are into membership in `Q`{.Agda}, a null proposition, so `rec♯`{.Agda} applies. For the third fact, `map♯`{.Agda} and `sumMap`{.Agda} convert the alternatives `SglOf`{.Agda} and `PairOf`{.Agda} of each member into the equations required by `pair-char`{.Agda}.
+**Proof** The set `pr U W`{.Agda} is the pair of `⁅ U ⁆s`{.Agda} and `⁅ U , W ⁆`{.Agda}, so `pair-char`{.Agda} asks for three facts. The first hypothesis yields a member `w`{.Agda} of `Q`{.Agda} satisfying `SglOf U`{.Agda}; the equation `sglOf→≡`{.Agda} identifies it with the singleton, so the singleton belongs to `Q`{.Agda}. The elimination is into membership in `Q`{.Agda}, a null proposition, so `rec♯`{.Agda} applies.
 <!--zh-->
-**证明** 集合 `pr U W`{.Agda} 是 `⁅ U ⁆s`{.Agda} 与 `⁅ U , W ⁆`{.Agda} 的无序对，所以 `pair-char`{.Agda} 要求三件事实。第一个假设给出 `Q`{.Agda} 的一个满足 `SglOf U`{.Agda} 的成员 `w`{.Agda}；等式 `sglOf→≡`{.Agda} 把它等同于单元素集，所以单元素集属于 `Q`{.Agda}。第二个假设对无序对作同样的事。这两处消去的目标都是属于 `Q`{.Agda}，它是零化命题，所以可用 `rec♯`{.Agda}。对第三件事实，`map♯`{.Agda} 与 `sumMap`{.Agda} 把每个成员的选项 `SglOf`{.Agda} 与 `PairOf`{.Agda} 转换为 `pair-char`{.Agda} 所需要的等式。
+**证明** 集合 `pr U W`{.Agda} 是 `⁅ U ⁆s`{.Agda} 与 `⁅ U , W ⁆`{.Agda} 的无序对，所以 `pair-char`{.Agda} 要求三件事实。第一个假设给出 `Q`{.Agda} 的一个满足 `SglOf U`{.Agda} 的成员 `w`{.Agda}；等式 `sglOf→≡`{.Agda} 把它等同于单元素集，所以单元素集属于 `Q`{.Agda}。这里消去的目标是属于 `Q`{.Agda}，它是零化命题，所以可用 `rec♯`{.Agda}。
 <!--ja-->
-**証明** 集合 `pr U W`{.Agda} は `⁅ U ⁆s`{.Agda} と `⁅ U , W ⁆`{.Agda} の非順序対なので、`pair-char`{.Agda} は三つの事実を要求する。第一の仮定は、`SglOf U`{.Agda} を満たす `Q`{.Agda} の成員 `w`{.Agda} を与える。等式 `sglOf→≡`{.Agda} がそれを一元集合と同一視するので、一元集合は `Q`{.Agda} に属する。第二の仮定は非順序対について同じことを行う。どちらの消去も目標は `Q`{.Agda} への所属で、これは零化命題なので `rec♯`{.Agda} が使える。第三の事実については、`map♯`{.Agda} と `sumMap`{.Agda} が、各成員の選択肢 `SglOf`{.Agda} と `PairOf`{.Agda} を `pair-char`{.Agda} が必要とする等式に変換する。
+**証明** 集合 `pr U W`{.Agda} は `⁅ U ⁆s`{.Agda} と `⁅ U , W ⁆`{.Agda} の非順序対なので、`pair-char`{.Agda} は三つの事実を要求する。第一の仮定は、`SglOf U`{.Agda} を満たす `Q`{.Agda} の成員 `w`{.Agda} を与える。等式 `sglOf→≡`{.Agda} がそれを一元集合と同一視するので、一元集合は `Q`{.Agda} に属する。この消去の目標は `Q`{.Agda} への所属で、これは零化命題なので `rec♯`{.Agda} が使える。
 <!--/-->
 
 ```agda
 prChar-fwd Q U W h₁ h₂ h₃ = pair-char Q ⁅ U ⁆s ⁅ U , W ⁆
   (rec♯ ((⁅ U ⁆s ∈ Q) .fst) ((⁅ U ⁆s ∈ Q) .snd)
     (λ t → subst (_∈ᵗ Q) (sglOf→≡ (t .snd .snd)) (t .snd .fst)) h₁)
+```
+
+<!--en-->
+The second hypothesis does the same for the pair, with `pairOf→≡`{.Agda}.
+<!--zh-->
+第二个假设借助 `pairOf→≡`{.Agda} 对无序对作同样的事。
+<!--ja-->
+第二の仮定は、`pairOf→≡`{.Agda} を用いて非順序対について同じことを行う。
+<!--/-->
+
+```agda
   (rec♯ ((⁅ U , W ⁆ ∈ Q) .fst) ((⁅ U , W ⁆ ∈ Q) .snd)
     (λ t → subst (_∈ᵗ Q) (pairOf→≡ (t .snd .snd)) (t .snd .fst)) h₂)
+```
+
+<!--en-->
+For the third fact, `map♯`{.Agda} and `sumMap`{.Agda} convert the alternatives `SglOf`{.Agda} and `PairOf`{.Agda} of each member into the equations required by `pair-char`{.Agda}.
+<!--zh-->
+对第三件事实，`map♯`{.Agda} 与 `sumMap`{.Agda} 把每个成员的选项 `SglOf`{.Agda} 与 `PairOf`{.Agda} 转换为 `pair-char`{.Agda} 所需要的等式。
+<!--ja-->
+第三の事実については、`map♯`{.Agda} と `sumMap`{.Agda} が、各成員の選択肢 `SglOf`{.Agda} と `PairOf`{.Agda} を `pair-char`{.Agda} が必要とする等式に変換する。
+<!--/-->
+
+```agda
   (λ y hy → map♯ (sumMap sglOf→≡ pairOf→≡) (h₃ y hy))
 ```
 
@@ -526,7 +548,7 @@ The three characterizations are now written as formulas. Positions are de Bruijn
 
 三つの特徴づけを論理式として書く。位置は環境への de Bruijn 添字である。有界量化子の内側では、束縛変数が添字零をとり、外側の位置はすべて `suc`{.Agda} だけずれる。
 
-**構成** (`sglAt`{.Agda}) 論理式 `sglAt k i`{.Agda} は、位置 `i`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、後者のすべての成員がそれに等しいことを述べる。これは条件 `SglOf`{.Agda} であり、一元集合の生成元が位置 `i`{.Agda} にある。
+**構成** (`sglAt`{.Agda}) 論理式 `sglAt k i`{.Agda} は、位置 `i`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、位置 `k`{.Agda} の集合のすべての成員がそれに等しいことを述べる。これは条件 `SglOf`{.Agda} であり、一元集合の生成元が位置 `i`{.Agda} にある。
 <!--/-->
 
 ```agda
@@ -539,7 +561,7 @@ sglAt k i = (var i ∈̇ var k) ∧̇ (∀̇∈ (var k) (var zero ≐ var (suc i
 <!--zh-->
 **构造** (`pairAt`{.Agda}) 公式 `pairAt k i j`{.Agda} 说：位置 `i`{.Agda} 与 `j`{.Agda} 处的集合属于位置 `k`{.Agda} 处的集合，并且后者的每个成员都等于二者之一。这就是条件 `PairOf`{.Agda}。其中的析取是公式联结词 `∨̇`{.Agda}，它的语义是层化析取，与 `PairOf`{.Agda} 中的层化存在量化相匹配。
 <!--ja-->
-**構成** (`pairAt`{.Agda}) 論理式 `pairAt k i j`{.Agda} は、位置 `i`{.Agda} と `j`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、後者のすべての成員がそのどちらかに等しいことを述べる。これは条件 `PairOf`{.Agda} である。選言は論理式の結合子 `∨̇`{.Agda} であり、その意味論は層化された選言で、`PairOf`{.Agda} の層化存在量化に対応する。
+**構成** (`pairAt`{.Agda}) 論理式 `pairAt k i j`{.Agda} は、位置 `i`{.Agda} と `j`{.Agda} の集合が位置 `k`{.Agda} の集合に属し、位置 `k`{.Agda} の集合のすべての成員がそのどちらかに等しいことを述べる。これは条件 `PairOf`{.Agda} である。選言は論理式の結合子 `∨̇`{.Agda} であり、その意味論は層化された選言で、`PairOf`{.Agda} の層化存在量化に対応する。
 <!--/-->
 
 ```agda
@@ -585,19 +607,19 @@ Every clause is an atom, a connective or a bounded quantifier, so the syntactic 
 <!--en-->
 ## Adequacy
 
-The theorem identifies satisfaction of `prAt q u v`{.Agda} with the proposition that the set at `q`{.Agda} equals the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. The right side is the equation as an element of `Ω♯⁺ ℓ`{.Agda}: the path type `Path♯`{.Agda}, with its nullness `nullPath`{.Agda}.
+The theorem identifies satisfaction of `prAt q u v`{.Agda} with the proposition that the set at `q`{.Agda} equals the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. The right side is the equation as an element of [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} at level `ℓ`{.Agda}: the path type `Path♯`{.Agda}, with its nullness `nullPath`{.Agda}.
 
 **Theorem** (`prAt-adequate`{.Agda}) For every environment `γ`{.Agda}, the satisfaction of `prAt q u v`{.Agda} equals the proposition that `⟦ var q ⟧ γ`{.Agda} is `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda}.
 <!--zh-->
 ## 充分性
 
-这个定理把 `prAt q u v`{.Agda} 的满足关系等同于这样一个命题：位置 `q`{.Agda} 处的集合等于位置 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。右边是作为 `Ω♯⁺ ℓ`{.Agda} 的元素的这个等式：路径类型 `Path♯`{.Agda}，连同它的零化性 `nullPath`{.Agda}。
+这个定理把 `prAt q u v`{.Agda} 的满足关系等同于这样一个命题：位置 `q`{.Agda} 处的集合等于位置 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。右边是作为等级 `ℓ`{.Agda} 上 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} 的元素的这个等式：路径类型 `Path♯`{.Agda}，连同它的零化性 `nullPath`{.Agda}。
 
 **定理** (`prAt-adequate`{.Agda}) 对每个环境 `γ`{.Agda}，`prAt q u v`{.Agda} 的满足关系等于命题「`⟦ var q ⟧ γ`{.Agda} 是 `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda}」。
 <!--ja-->
 ## 妥当性
 
-この定理は、`prAt q u v`{.Agda} の充足関係を、位置 `q`{.Agda} の集合が位置 `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対に等しいという命題と同一視する。右辺はこの等式を `Ω♯⁺ ℓ`{.Agda} の要素としたもので、パス型 `Path♯`{.Agda} とその零化性 `nullPath`{.Agda} からなる。
+この定理は、`prAt q u v`{.Agda} の充足関係を、位置 `q`{.Agda} の集合が位置 `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対に等しいという命題と同一視する。右辺はこの等式をレベル `ℓ`{.Agda} の [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} の要素としたもので、パス型 `Path♯`{.Agda} とその零化性 `nullPath`{.Agda} からなる。
 
 **定理** (`prAt-adequate`{.Agda}) 任意の環境 `γ`{.Agda} について、`prAt q u v`{.Agda} の充足関係は、`⟦ var q ⟧ γ`{.Agda} が `pr (⟦ var u ⟧ γ) (⟦ var v ⟧ γ)`{.Agda} であるという命題に等しい。
 <!--/-->

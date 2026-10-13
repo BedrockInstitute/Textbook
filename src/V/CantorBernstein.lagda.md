@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the Cantor–Schröder–Bernstein theorem for the small presentations of sets of `V♯`{.Agda}. Given injections in both directions between the member types of two sets, `cantor-bernstein`{.Agda} gives an injection from the first to the second that is surjective in the sense of the sheaf existential; the argument reasons classically inside the logic of sheaves, and `MutualInj`{.Agda} packages the result for any family of presented types. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter proves the Cantor–Schröder–Bernstein theorem for the small presentations of sets of `V♯`{.Agda}. Given injections in both directions between the member types of two sets, `cantor-bernstein`{.Agda} gives an injection from the first to the second that is surjective in the sense of the sheaf existential; the argument reasons classically inside the logic of sheaves, and `MutualInj`{.Agda} packages the result for any family of presented types. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章对 `V♯`{.Agda} 中集合的小呈现证明 Cantor–Schröder–Bernstein 定理。给定两个集合的成员类型之间双向的单射，`cantor-bernstein`{.Agda} 给出从前者到后者的一个单射，它在层化存在量化的意义下是满射；论证在[层]{.term-ref #sheaf}的逻辑内部作经典推理，而 `MutualInj`{.Agda} 把结果打包，适用于任何由呈现给出的类型族。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章对 `V♯`{.Agda} 中集合的小呈现证明 Cantor–Schröder–Bernstein 定理。给定两个集合的成员类型之间双向的单射，`cantor-bernstein`{.Agda} 给出从前者到后者的一个单射，它在层化存在量化的意义下是满射；论证在[层]{.term-ref #sheaf}的逻辑内部作经典推理，而 `MutualInj`{.Agda} 把结果打包，适用于任何由呈现给出的类型族。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は `V♯`{.Agda} の集合の小さい提示に対して Cantor–Schröder–Bernstein の定理を証明する。二つの集合の成員の型の間に両方向の単射があるとき、`cantor-bernstein`{.Agda} は前者から後者への単射で、層化存在量化の意味で全射であるものを与える。論証は層の論理の内部で古典的に推論し、`MutualInj`{.Agda} は結果を、提示で与えられる任意の型の族に対してまとめる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は `V♯`{.Agda} の集合の小さい提示に対して Cantor–Schröder–Bernstein の定理を証明する。二つの集合の成員の型の間に両方向の単射があるとき、`cantor-bernstein`{.Agda} は一つ目の集合の成員の型から二つ目の集合の成員の型への単射で、層化存在量化の意味で全射であるものを与える。論証は層の論理の内部で古典的に推論し、`MutualInj`{.Agda} は結果を、提示で与えられる任意の型の族に対してまとめる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -38,19 +38,19 @@ open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪
 <!--en-->
 ## The classical proof in the logic of sheaves
 
-The Cantor–Schröder–Bernstein theorem says that injections `f : A → B`{.Agda} and `g : B → A`{.Agda} yield a bijection between `A`{.Agda} and `B`{.Agda}. The classical proof sorts the elements of `A`{.Agda} into two classes. The class `C`{.Agda} consists of the elements reached from outside the image of `g`{.Agda} by iterating `g ∘ f`{.Agda}. An element of `C`{.Agda} is sent forward by `f`{.Agda}, and an element outside `C`{.Agda} is sent back along the inverse of `g`{.Agda}. Excluded middle is used twice, to decide whether an element lies in `C`{.Agda} and to choose a preimage under `g`{.Agda}.
+The Cantor–Schröder–Bernstein theorem says that injections `f : A → B`{.Agda} and `g : B → A`{.Agda} yield a bijection between `A`{.Agda} and `B`{.Agda}. The classical proof sorts the elements of `A`{.Agda} into two classes. The class `C`{.Agda} consists of the elements reached from outside the image of `g`{.Agda} by iterating `λ a → g (f a)`{.Agda}. An element of `C`{.Agda} is sent forward by `f`{.Agda}, and an element outside `C`{.Agda} is sent back along the inverse of `g`{.Agda}. Excluded middle is used twice, to decide whether an element lies in `C`{.Agda} and to choose a preimage under `g`{.Agda}.
 
 Here neither use is available as an external principle. Instead the two types are assumed to be sheaves at level `ℓ`{.Agda}, as the small presentations of sets are, and the logic of sheaves supplies two tools in place of excluded middle. A null proposition is stable under double negation: if its refutation is refuted, it holds. And in a sheaf, a case distinction on any proposition is available as data, glued along the irrefutable decision of that proposition. The module below takes the types `A`{.Agda} and `B`{.Agda} as sheaves at level `ℓ`{.Agda}, with `A`{.Agda} a set, and the two injections as functions with their injectivity proofs. The result is an injection that is surjective in the sense of the sheaf existential.
 <!--zh-->
 ## 层的逻辑中的经典证明
 
-Cantor–Schröder–Bernstein 定理说，单射 `f : A → B`{.Agda} 与 `g : B → A`{.Agda} 给出 `A`{.Agda} 与 `B`{.Agda} 之间的双射。经典证明把 `A`{.Agda} 的元素分成两类。类 `C`{.Agda} 由从 `g`{.Agda} 的像之外出发、反复施行 `g ∘ f`{.Agda} 所到达的元素组成。`C`{.Agda} 的元素由 `f`{.Agda} 向前送出，`C`{.Agda} 之外的元素沿 `g`{.Agda} 的逆送回。排中律被用了两次：判定一个元素是否属于 `C`{.Agda}，以及在 `g`{.Agda} 下选取原像。
+Cantor–Schröder–Bernstein 定理说，单射 `f : A → B`{.Agda} 与 `g : B → A`{.Agda} 给出 `A`{.Agda} 与 `B`{.Agda} 之间的双射。经典证明把 `A`{.Agda} 的元素分成两类。类 `C`{.Agda} 由从 `g`{.Agda} 的像之外出发、反复施行 `λ a → g (f a)`{.Agda} 所到达的元素组成。`C`{.Agda} 的元素由 `f`{.Agda} 向前送出，`C`{.Agda} 之外的元素沿 `g`{.Agda} 的逆送回。排中律被用了两次：判定一个元素是否属于 `C`{.Agda}，以及在 `g`{.Agda} 下选取原像。
 
 在这里两种用法都不能作为外部原理使用。取而代之的是，假设两个类型都是等级 `ℓ`{.Agda} 的[层]{.term-ref #sheaf}，正如集合的小呈现那样，而[层]{.term-ref #sheaf}的逻辑提供两个工具来代替排中律。零化命题对双重否定是稳定的：若它的反驳被反驳，则它成立。并且在[层]{.term-ref #sheaf}中，对任意命题的分情形都可以作为数据得到，它沿该命题的不可反驳的判定粘合。下面的模块把类型 `A`{.Agda} 与 `B`{.Agda} 取为等级 `ℓ`{.Agda} 的[层]{.term-ref #sheaf}，且 `A`{.Agda} 是集合，并把两个单射取为函数连同它们的单射性证明。结果是一个单射，它在层化存在量化的意义下是满射。
 <!--ja-->
 ## 層の論理における古典的な証明
 
-Cantor–Schröder–Bernstein の定理は、単射 `f : A → B`{.Agda} と `g : B → A`{.Agda} から `A`{.Agda} と `B`{.Agda} の間の全単射が得られると述べる。古典的な証明は `A`{.Agda} の要素を二つの類に分ける。類 `C`{.Agda} は、`g`{.Agda} の像の外から出発して `g ∘ f`{.Agda} を繰り返して到達される要素からなる。`C`{.Agda} の要素は `f`{.Agda} で前へ送られ、`C`{.Agda} の外の要素は `g`{.Agda} の逆に沿って戻される。排中律は二度使われる。要素が `C`{.Agda} に属するかを判定するときと、`g`{.Agda} による原像を選ぶときである。
+Cantor–Schröder–Bernstein の定理は、単射 `f : A → B`{.Agda} と `g : B → A`{.Agda} から `A`{.Agda} と `B`{.Agda} の間の全単射が得られると述べる。古典的な証明は `A`{.Agda} の要素を二つの類に分ける。類 `C`{.Agda} は、`g`{.Agda} の像の外から出発して `λ a → g (f a)`{.Agda} を繰り返して到達される要素からなる。`C`{.Agda} の要素は `f`{.Agda} で前へ送られ、`C`{.Agda} の外の要素は `g`{.Agda} の逆に沿って戻される。排中律は二度使われる。要素が `C`{.Agda} に属するかを判定するときと、`g`{.Agda} による原像を選ぶときである。
 
 ここでは、どちらの使い方も外部の原理としては使えない。代わりに二つの型は、集合の小さな提示がそうであるように、レベル `ℓ`{.Agda} の[層]{.term-ref #sheaf}であると仮定され、層の論理が排中律の代わりに二つの道具を与える。零化命題は二重否定について安定である。その反駁が反駁されるなら、それは成り立つ。そして層の中では、任意の命題についての場合分けがデータとして得られ、その命題の反論不能な判定に沿って貼り合わされる。次のモジュールは、型 `A`{.Agda} と `B`{.Agda} をレベル `ℓ`{.Agda} の[層]{.term-ref #sheaf}とし、`A`{.Agda} は集合であるとして、二つの単射を、単射性の証明をもつ関数として受け取る。結果は、層化存在量化の意味で全射である単射である。
 <!--/-->
@@ -155,11 +155,11 @@ module Bernstein {A B : Type ℓ} (setA : isSet A) (sA : isSheaf ℓ A) (sB : is
 ```
 
 <!--en-->
-**Definition** (`Cₙ`{.Agda}) Iterating the step from the base gives the chains of each length. An element of `Cₙ n`{.Agda} is reached from outside the image of `g`{.Agda} by `n`{.Agda} steps of `g ∘ f`{.Agda}.
+**Definition** (`Cₙ`{.Agda}) Iterating the step from the base gives the chains of each length. An element of `Cₙ n`{.Agda} is reached from outside the image of `g`{.Agda} by `n`{.Agda} steps of `λ a → g (f a)`{.Agda}.
 <!--zh-->
-**定义** (`Cₙ`{.Agda}) 从基础出发迭代这一步，得到各个长度的链。`Cₙ n`{.Agda} 的元素是从 `g`{.Agda} 的像之外出发、经 `n`{.Agda} 步 `g ∘ f`{.Agda} 所到达的。
+**定义** (`Cₙ`{.Agda}) 从基础出发迭代这一步，得到各个长度的链。`Cₙ n`{.Agda} 的元素是从 `g`{.Agda} 的像之外出发、经 `n`{.Agda} 步 `λ a → g (f a)`{.Agda} 所到达的。
 <!--ja-->
-**定義** (`Cₙ`{.Agda}) 基底からこの一歩を反復すると、各長さの鎖が得られる。`Cₙ n`{.Agda} の要素は、`g`{.Agda} の像の外から `g ∘ f`{.Agda} を `n`{.Agda} 回施して到達される。
+**定義** (`Cₙ`{.Agda}) 基底からこの一歩を反復すると、各長さの鎖が得られる。`Cₙ n`{.Agda} の要素は、`g`{.Agda} の像の外から `λ a → g (f a)`{.Agda} を `n`{.Agda} 回施して到達される。
 <!--/-->
 
 ```agda
@@ -233,11 +233,11 @@ Given a chain of length `n`{.Agda} ending at `x`{.Agda}, extend it by one step: 
 ```
 
 <!--en-->
-**Lemma** (`C-view`{.Agda}) Closure under `g ∘ f`{.Agda} says that membership in `C`{.Agda} propagates forward. To route elements through the map built below, we also need a look one step backward: an element of `C`{.Agda} is either outside the image of `g`{.Agda}, or of the form `g (f z)`{.Agda} with `z`{.Agda} in `C`{.Agda}. The target is itself a truncation, so eliminating into it is unproblematic although the case analysis on the length is genuine data.
+**Lemma** (`C-view`{.Agda}) Closure under `λ a → g (f a)`{.Agda} says that membership in `C`{.Agda} propagates forward. To route elements through the map built below, we also need a look one step backward: an element of `C`{.Agda} is either outside the image of `g`{.Agda}, or of the form `g (f z)`{.Agda} with `z`{.Agda} in `C`{.Agda}. The target is itself a truncation, so eliminating into it is unproblematic although the case analysis on the length is genuine data.
 <!--zh-->
-**引理** (`C-view`{.Agda}) 对 `g ∘ f`{.Agda} 封闭，说明属于 `C`{.Agda} 向前传播。为了让元素经过下面构造的映射，我们还需要向后看一步：`C`{.Agda} 的元素要么在 `g`{.Agda} 的像之外，要么形如 `g (f z)`{.Agda}，其中 `z`{.Agda} 属于 `C`{.Agda}。目标本身是截断，所以消去到其中没有问题，尽管对长度的分情形是真正的数据。
+**引理** (`C-view`{.Agda}) 对 `λ a → g (f a)`{.Agda} 封闭，说明属于 `C`{.Agda} 向前传播。为了让元素经过下面构造的映射，我们还需要向后看一步：`C`{.Agda} 的元素要么在 `g`{.Agda} 的像之外，要么形如 `g (f z)`{.Agda}，其中 `z`{.Agda} 属于 `C`{.Agda}。目标本身是截断，所以消去到其中没有问题，尽管对长度的分情形是真正的数据。
 <!--ja-->
-**補題** (`C-view`{.Agda}) `g ∘ f`{.Agda} について閉じていることは、`C`{.Agda} への帰属が前向きに伝わることを述べる。後で作る写像に要素を通すには、一歩後ろも見る必要がある。`C`{.Agda} の要素は、`g`{.Agda} の像の外にあるか、`z`{.Agda} が `C`{.Agda} に属する `g (f z)`{.Agda} の形をしているかのどちらかである。目標自身が切り詰めなので、そこへの除去に問題はなく、長さについての場合分けが真のデータであってもよい。
+**補題** (`C-view`{.Agda}) `λ a → g (f a)`{.Agda} について閉じていることは、`C`{.Agda} への帰属が前向きに伝わることを述べる。後で作る写像に要素を通すには、一歩後ろも見る必要がある。`C`{.Agda} の要素は、`g`{.Agda} の像の外にあるか、`z`{.Agda} が `C`{.Agda} に属する `g (f z)`{.Agda} の形をしているかのどちらかである。目標自身が切り詰めなので、そこへの除去に問題はなく、長さについての場合分けが真のデータであってもよい。
 <!--/-->
 
 ```agda
@@ -361,11 +361,11 @@ At length `suc n`{.Agda}, the stored witness is a triple with `g y ≡ x`{.Agda}
 ```
 
 <!--en-->
-When `x`{.Agda} is in `C`{.Agda} and `x'`{.Agda} is not, the hypothesis says `f x ≡ ginv nCx'`{.Agda}. Applying `g`{.Agda} and the spec of `ginv`{.Agda} gives `g (f x) ≡ x'`{.Agda}. Closure under `g ∘ f`{.Agda} puts `g (f x)`{.Agda} in `C`{.Agda}, and transporting along this path puts `x'`{.Agda} in `C`{.Agda}, contradicting `nCx'`{.Agda}.
+When `x`{.Agda} is in `C`{.Agda} and `x'`{.Agda} is not, the hypothesis says `f x ≡ ginv nCx'`{.Agda}. Applying `g`{.Agda} and the spec of `ginv`{.Agda} gives `g (f x) ≡ x'`{.Agda}. Closure under `λ a → g (f a)`{.Agda} puts `g (f x)`{.Agda} in `C`{.Agda}, and transporting along this path puts `x'`{.Agda} in `C`{.Agda}, contradicting `nCx'`{.Agda}.
 <!--zh-->
-当 `x`{.Agda} 属于 `C`{.Agda} 而 `x'`{.Agda} 不属于时，假设说 `f x ≡ ginv nCx'`{.Agda}。应用 `g`{.Agda} 和 `ginv`{.Agda} 的规格，得到 `g (f x) ≡ x'`{.Agda}。对 `g ∘ f`{.Agda} 封闭使 `g (f x)`{.Agda} 属于 `C`{.Agda}，沿这条路径传输使 `x'`{.Agda} 属于 `C`{.Agda}，与 `nCx'`{.Agda} 矛盾。
+当 `x`{.Agda} 属于 `C`{.Agda} 而 `x'`{.Agda} 不属于时，假设说 `f x ≡ ginv nCx'`{.Agda}。应用 `g`{.Agda} 和 `ginv`{.Agda} 的规格，得到 `g (f x) ≡ x'`{.Agda}。对 `λ a → g (f a)`{.Agda} 封闭使 `g (f x)`{.Agda} 属于 `C`{.Agda}，沿这条路径传输使 `x'`{.Agda} 属于 `C`{.Agda}，与 `nCx'`{.Agda} 矛盾。
 <!--ja-->
-`x`{.Agda} が `C`{.Agda} に属し `x'`{.Agda} が属さないとき、仮定は `f x ≡ ginv nCx'`{.Agda} を述べる。`g`{.Agda} と `ginv`{.Agda} の仕様を適用すると `g (f x) ≡ x'`{.Agda} が得られる。`g ∘ f`{.Agda} について閉じていることから `g (f x)`{.Agda} は `C`{.Agda} に属し、このパスに沿って輸送すると `x'`{.Agda} が `C`{.Agda} に属して、`nCx'`{.Agda} と矛盾する。
+`x`{.Agda} が `C`{.Agda} に属し `x'`{.Agda} が属さないとき、仮定は `f x ≡ ginv nCx'`{.Agda} を述べる。`g`{.Agda} と `ginv`{.Agda} の仕様を適用すると `g (f x) ≡ x'`{.Agda} が得られる。`λ a → g (f a)`{.Agda} について閉じていることから `g (f x)`{.Agda} は `C`{.Agda} に属し、このパスに沿って輸送すると `x'`{.Agda} が `C`{.Agda} に属して、`nCx'`{.Agda} と矛盾する。
 <!--/-->
 
 ```agda
@@ -709,13 +709,13 @@ module MutualInj {ℓ₁ ℓ₂ : Level} (C : Type ℓ₁) (P : C → Type ℓ)
 <!--en-->
 ## Recap
 
-The chapter proves the Cantor–Schröder–Bernstein theorem for sheaves. Under injections in both directions, the module `Bernstein`{.Agda} sorts the elements of `A`{.Agda} by the class `C`{.Agda}, built from the chains `Cₙ`{.Agda} that start outside the image `imG`{.Agda}, and shows that the class is closed under `g ∘ f`{.Agda} (`gf-closed`{.Agda}) and viewed one step back (`C-view`{.Agda}). The two classical uses of excluded middle are replaced by tools of the logic of sheaves: the stability of the null proposition `imG`{.Agda} gives preimages outside `C`{.Agda} (`notC→imG`{.Agda}, `ginv`{.Agda}), and the gluing of a case distinction in a sheaf (`caseSheaf`{.Agda}) turns the decision-relative map `h`{.Agda} into the single map `ĥ`{.Agda}, which is injective (`ĥ-inj`{.Agda}) and surjective in the sense of the sheaf existential (`ĥ-surj`{.Agda}). The theorem `cantor-bernstein`{.Agda} instantiates this at the presentations of two sets of `V♯`{.Agda}, and `MutualInj`{.Agda} packages it for any family of presented types, with mutual coded injections as data (`mutual→bijection`{.Agda}) or merely (`∃bijection`{.Agda}).
+The chapter proves the Cantor–Schröder–Bernstein theorem for sheaves. Under injections in both directions, the module `Bernstein`{.Agda} sorts the elements of `A`{.Agda} by the class `C`{.Agda}, built from the chains `Cₙ`{.Agda} that start outside the image `imG`{.Agda}, and shows that the class is closed under `λ a → g (f a)`{.Agda} (`gf-closed`{.Agda}) and viewed one step back (`C-view`{.Agda}). The two classical uses of excluded middle are replaced by tools of the logic of sheaves: the stability of the null proposition `imG`{.Agda} gives preimages outside `C`{.Agda} (`notC→imG`{.Agda}, `ginv`{.Agda}), and the gluing of a case distinction in a sheaf (`caseSheaf`{.Agda}) turns the decision-relative map `h`{.Agda} into the single map `ĥ`{.Agda}, which is injective (`ĥ-inj`{.Agda}) and surjective in the sense of the sheaf existential (`ĥ-surj`{.Agda}). The theorem `cantor-bernstein`{.Agda} instantiates this at the presentations of two sets of `V♯`{.Agda}, and `MutualInj`{.Agda} packages it for any family of presented types, with mutual coded injections as data (`mutual→bijection`{.Agda}) or merely (`∃bijection`{.Agda}).
 <!--zh-->
 ## 小结
 
-本章对[层]{.term-ref #sheaf}证明 Cantor–Schröder–Bernstein 定理。在两个方向都有单射的条件下，模块 `Bernstein`{.Agda} 按类 `C`{.Agda} 对 `A`{.Agda} 的元素分类，这个类由从像 `imG`{.Agda} 之外开始的链 `Cₙ`{.Agda} 构成，并证明它对 `g ∘ f`{.Agda} 封闭 (`gf-closed`{.Agda})，且可向后看一步 (`C-view`{.Agda})。排中律的两处经典用法被[层]{.term-ref #sheaf}的逻辑的工具所取代：零化命题 `imG`{.Agda} 的稳定性给出 `C`{.Agda} 之外的原像 (`notC→imG`{.Agda}、`ginv`{.Agda})，[层]{.term-ref #sheaf}中分情形的粘合 (`caseSheaf`{.Agda}) 把相对于判定的映射 `h`{.Agda} 变成单个映射 `ĥ`{.Agda}，它是单射 (`ĥ-inj`{.Agda})，并在层化存在量化的意义下是满射 (`ĥ-surj`{.Agda})。定理 `cantor-bernstein`{.Agda} 把这一切实例化到 `V♯`{.Agda} 中两个集合的呈现上，而 `MutualInj`{.Agda} 把它打包，适用于任何由呈现给出的类型族，互相的编码单射可以作为数据 (`mutual→bijection`{.Agda})，也可以只是存在 (`∃bijection`{.Agda})。
+本章对[层]{.term-ref #sheaf}证明 Cantor–Schröder–Bernstein 定理。在两个方向都有单射的条件下，模块 `Bernstein`{.Agda} 按类 `C`{.Agda} 对 `A`{.Agda} 的元素分类，这个类由从像 `imG`{.Agda} 之外开始的链 `Cₙ`{.Agda} 构成，并证明它对 `λ a → g (f a)`{.Agda} 封闭 (`gf-closed`{.Agda})，且可向后看一步 (`C-view`{.Agda})。排中律的两处经典用法被[层]{.term-ref #sheaf}的逻辑的工具所取代：零化命题 `imG`{.Agda} 的稳定性给出 `C`{.Agda} 之外的原像 (`notC→imG`{.Agda}、`ginv`{.Agda})，[层]{.term-ref #sheaf}中分情形的粘合 (`caseSheaf`{.Agda}) 把相对于判定的映射 `h`{.Agda} 变成单个映射 `ĥ`{.Agda}，它是单射 (`ĥ-inj`{.Agda})，并在层化存在量化的意义下是满射 (`ĥ-surj`{.Agda})。定理 `cantor-bernstein`{.Agda} 把这一切实例化到 `V♯`{.Agda} 中两个集合的呈现上，而 `MutualInj`{.Agda} 把它打包，适用于任何由呈现给出的类型族，互相的编码单射可以作为数据 (`mutual→bijection`{.Agda})，也可以只是存在 (`∃bijection`{.Agda})。
 <!--ja-->
 ## まとめ
 
-本章は層に対して Cantor–Schröder–Bernstein の定理を証明する。両方向に単射があるとき、モジュール `Bernstein`{.Agda} は像 `imG`{.Agda} の外から始まる鎖 `Cₙ`{.Agda} から作られる類 `C`{.Agda} によって `A`{.Agda} の要素を分け、この類が `g ∘ f`{.Agda} について閉じていること (`gf-closed`{.Agda}) と、一歩後ろを見られること (`C-view`{.Agda}) を示す。排中律の二つの古典的な使い方は、層の論理の道具に置き換えられる。零化命題 `imG`{.Agda} の安定性が `C`{.Agda} の外の原像を与え (`notC→imG`{.Agda}、`ginv`{.Agda})、層の中での場合分けの貼り合わせ (`caseSheaf`{.Agda}) が判定に相対的な写像 `h`{.Agda} を単一の写像 `ĥ`{.Agda} に変える。それは単射であり (`ĥ-inj`{.Agda})、層化存在量化の意味で全射である (`ĥ-surj`{.Agda})。定理 `cantor-bernstein`{.Agda} はこれを `V♯`{.Agda} の二つの集合の提示で具体化し、`MutualInj`{.Agda} は提示で与えられる任意の型の族に対してまとめ、相互の符号化された単射をデータとして (`mutual→bijection`{.Agda})、あるいは単なる存在として (`∃bijection`{.Agda}) 扱う。
+本章は層に対して Cantor–Schröder–Bernstein の定理を証明する。両方向に単射があるとき、モジュール `Bernstein`{.Agda} は像 `imG`{.Agda} の外から始まる鎖 `Cₙ`{.Agda} から作られる類 `C`{.Agda} によって `A`{.Agda} の要素を分け、この類が `λ a → g (f a)`{.Agda} について閉じていること (`gf-closed`{.Agda}) と、一歩後ろを見られること (`C-view`{.Agda}) を示す。排中律の二つの古典的な使い方は、層の論理の道具に置き換えられる。零化命題 `imG`{.Agda} の安定性が `C`{.Agda} の外の原像を与え (`notC→imG`{.Agda}、`ginv`{.Agda})、層の中での場合分けの貼り合わせ (`caseSheaf`{.Agda}) が判定に相対的な写像 `h`{.Agda} を単一の写像 `ĥ`{.Agda} に変える。それは単射であり (`ĥ-inj`{.Agda})、層化存在量化の意味で全射である (`ĥ-surj`{.Agda})。定理 `cantor-bernstein`{.Agda} はこれを `V♯`{.Agda} の二つの集合の提示で具体化し、`MutualInj`{.Agda} は提示で与えられる任意の型の族に対してまとめ、相互の符号化された単射をデータとして (`mutual→bijection`{.Agda})、あるいは単なる存在として (`∃bijection`{.Agda}) 扱う。
 <!--/-->

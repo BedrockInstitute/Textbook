@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the Cantor–Schröder–Bernstein theorem inside the constructible universe: if two constructible sets have coded injections in both directions (`InjL`{.Agda}), then `mutual-inj→bijection`{.Agda} gives a bijection between their member types, stated with the sheaf existential. It does so by reading each coded injection as a function of member types (`readL`{.Agda}) and applying the theorem proved for the hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter proves the Cantor–Schröder–Bernstein theorem inside the constructible universe: if two constructible sets have coded injections in both directions (`InjL`{.Agda}), then `mutual-inj→bijection`{.Agda} gives a bijection between their member types, stated with the sheaf existential. It does so by reading each coded injection as a function of member types (`readL`{.Agda}) and applying the theorem proved for the hierarchy. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章在可构造宇宙内部证明 Cantor–Schröder–Bernstein 定理：若两个可构造集合之间有双向的编码单射 (`InjL`{.Agda})，则 `mutual-inj→bijection`{.Agda} 给出它们成员类型之间的一个双射，以层化存在量化陈述。做法是把每个编码单射读作成员类型之间的函数 (`readL`{.Agda})，再应用为累积层级证明的定理。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在可构造宇宙内部证明 Cantor–Schröder–Bernstein 定理：若两个可构造集合之间有双向的编码单射 (`InjL`{.Agda})，则 `mutual-inj→bijection`{.Agda} 给出它们成员类型之间的一个双射，以层化存在量化陈述。做法是把每个编码单射读作成员类型之间的函数 (`readL`{.Agda})，再应用为累积层级证明的定理。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は構成可能宇宙の内部で Cantor–Schröder–Bernstein の定理を証明する。二つの構成可能集合の間に両方向の符号化された単射 (`InjL`{.Agda}) があるとき、`mutual-inj→bijection`{.Agda} はそれらの成員の型の間の全単射を層化存在量化で述べて与える。各符号化された単射を成員の型の間の関数として読み (`readL`{.Agda})、累積階層について証明した定理を適用する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は構成可能宇宙の内部で Cantor–Schröder–Bernstein の定理を証明する。二つの構成可能集合の間に両方向の符号化された単射 (`InjL`{.Agda}) があるとき、`mutual-inj→bijection`{.Agda} はそれらの成員の型の間の全単射を層化存在量化で述べて与える。各符号化された単射を成員の型の間の関数として読み (`readL`{.Agda})、累積階層について証明した定理を適用する。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∥_∥♯ₚ[_]; nu
 open import FOL.ZFStructure using ( ZFStructure )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪⟫ )
 open import V.CantorBernstein {ℓ} Ω♯r using ( module MutualInj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL )
 open import L.Coding.Injection {ℓ} Ω♯r using ( module Small )
 ```
@@ -54,11 +54,11 @@ The argument passes through two levels. A set `a`{.Agda} of `L` carries an under
 
 二つの構成可能集合の間に両方向の符号化された単射があるとする。すると、それらの要素の型の間に、層化存在量化の意味で全単射がある。これはここで用いる Cantor–Schröder–Bernstein の定理の内部の形である。仮定は `L` の言語で表され、得られる全単射は二つの集合を提示する通常の型を比べる。
 
-議論は二つの層を通る。`L` の集合 `a`{.Agda} は累積階層の基礎となる集合 `a .fst`{.Agda} をもち、その集合の要素が小さな型 `⟪ a .fst ⟫`{.Agda} をなす。符号化された単射は対象理論に属し、これらの要素の型の間の関数はメタ理論に属する。これまでどおり、`S`{.Agda} は構成可能構造の台である。
+議論は二つの段を通る。`L` の集合 `a`{.Agda} は累積階層の基礎となる集合 `a .fst`{.Agda} をもち、その集合の要素が小さな型 `⟪ a .fst ⟫`{.Agda} をなす。符号化された単射は対象理論に属し、これらの要素の型の間の関数はメタ理論に属する。これまでどおり、`S`{.Agda} は構成可能構造の台である。
 <!--/-->
 
 ```agda
-open ZFStructure 𝒮ʟ using ( S )
+open ZFStructure 𝒮̃ʟ using ( S )
 ```
 
 <!--en-->
@@ -88,11 +88,11 @@ readL : (a b : S) → Σ[ F ∶ S ] InjCode F a b
 ```
 
 <!--en-->
-**Proof** The module `Small`{.Agda} is applied to the graph and its four conditions. It supplies the function `small`{.Agda} between the presentations and its injectivity `small-inj`{.Agda}, which are the two components required.
+**Proof** The module `Small`{.Agda} is applied to the graph and its four conditions. It supplies the function `Small.small`{.Agda} between the presentations and its injectivity `Small.small-inj`{.Agda}, which are the two components required.
 <!--zh-->
-**证明** 把模块 `Small`{.Agda} 应用于该图及其四个条件。它提供呈现之间的函数 `small`{.Agda} 及其单射性 `small-inj`{.Agda}，正是所需的两个分量。
+**证明** 把模块 `Small`{.Agda} 应用于该图及其四个条件。它提供呈现之间的函数 `Small.small`{.Agda} 及其单射性 `Small.small-inj`{.Agda}，正是所需的两个分量。
 <!--ja-->
-**証明** モジュール `Small`{.Agda} を、グラフとその四つの条件に適用する。それが提示の間の関数 `small`{.Agda} とその単射性 `small-inj`{.Agda} を与え、これが求められる二つの成分である。
+**証明** モジュール `Small`{.Agda} を、グラフとその四つの条件に適用する。それが提示の間の関数 `Small.small`{.Agda} とその単射性 `Small.small-inj`{.Agda} を与え、これが求められる二つの成分である。
 <!--/-->
 
 ```agda
@@ -173,11 +173,11 @@ mutual-inj→bijection a b fwd bwd =
 ```
 
 <!--en-->
-Inside, `bwd`{.Agda} is opened in the same way. With both codes `u`{.Agda} and `v`{.Agda} in hand, `mutual→bijection`{.Agda} of the instantiated module builds the bijection, and `∣_∣♯`{.Agda} places it back under the sheaf existential.
+Inside, `bwd`{.Agda} is opened in the same way. With both codes `u`{.Agda} and `v`{.Agda} in hand, `MutualInjL.mutual→bijection`{.Agda} of the instantiated module builds the bijection, and `∣_∣♯`{.Agda} places it back under the sheaf existential.
 <!--zh-->
-在内部以同样的方式打开 `bwd`{.Agda}。有了两个编码 `u`{.Agda} 与 `v`{.Agda}，实例化模块的 `mutual→bijection`{.Agda} 构造出双射，`∣_∣♯`{.Agda} 把它放回层化存在量化之下。
+在内部以同样的方式打开 `bwd`{.Agda}。有了两个编码 `u`{.Agda} 与 `v`{.Agda}，实例化模块的 `MutualInjL.mutual→bijection`{.Agda} 构造出双射，`∣_∣♯`{.Agda} 把它放回层化存在量化之下。
 <!--ja-->
-内側で `bwd`{.Agda} を同じように開く。二つの符号 `u`{.Agda} と `v`{.Agda} が手元にあれば、具体化されたモジュールの `mutual→bijection`{.Agda} が全単射を作り、`∣_∣♯`{.Agda} がそれを層化存在量化の下へ戻す。
+内側で `bwd`{.Agda} を同じように開く。二つの符号 `u`{.Agda} と `v`{.Agda} が手元にあれば、具体化されたモジュールの `MutualInjL.mutual→bijection`{.Agda} が全単射を作り、`∣_∣♯`{.Agda} がそれを層化存在量化の下へ戻す。
 <!--/-->
 
 ```agda

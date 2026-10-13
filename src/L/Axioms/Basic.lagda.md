@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter proves the first axioms of set theory in the constructible universe, with its structure `𝒮ʟ`{.Agda}: extensionality (`extensionalL`{.Agda}), foundation (`foundationL`{.Agda}), and the existence of the empty set, pairs and unions (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}). The tools are that a definable subset of a stage is constructible (`𝒟ₒ→isL`{.Agda}), that the next stage consists of the definable subsets of the present one (`Lset-suc`{.Agda}), and that two ordinals have a common strict upper bound. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, null resizing, is not needed here.
+This chapter proves the first axioms of set theory in the constructible universe, with its structure `𝒮̃ʟ`{.Agda}: extensionality (`extensionalL`{.Agda}), foundation (`foundationL`{.Agda}), and the existence of the empty set, pairs and unions (`hasEmptyL`{.Agda}, `hasPairL`{.Agda}, `hasUnionL`{.Agda}). The tools are that a definable subset of a stage is constructible (`𝒟ₒ→isL`{.Agda}), that the next stage consists of the definable subsets of the present one (`Lset-suc`{.Agda}), and that two ordinals have a common strict upper bound. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
 <!--zh-->
-本章在可构造宇宙及其结构 `𝒮ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一[层]{.term-ref #stage}的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一[层]{.term-ref #stage}恰由本[层]{.term-ref #stage}的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条零化命题降级在这里用不到。
+本章在可构造宇宙及其结构 `𝒮̃ʟ`{.Agda} 中证明集合论的最初几条公理：外延性 (`extensionalL`{.Agda})、基础公理 (`foundationL`{.Agda})，以及空集、配对与并集的存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda})。所用的工具是：某一[层]{.term-ref #stage}的可定义子集是可构造的 (`𝒟ₒ→isL`{.Agda})，下一[层]{.term-ref #stage}恰由本[层]{.term-ref #stage}的可定义子集组成 (`Lset-suc`{.Agda})，以及两个序数有共同的严格上界。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
 <!--ja-->
-本章は構成可能宇宙とその構造 `𝒮ʟ`{.Agda} において、集合論の最初のいくつかの公理を証明する。外延性 (`extensionalL`{.Agda})、基礎の公理 (`foundationL`{.Agda})、および空集合、対、和集合の存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) である。用いる道具は、段階の定義可能部分集合が構成可能であること (`𝒟ₒ→isL`{.Agda})、次の段階が現在の段階の定義可能部分集合からなること (`Lset-suc`{.Agda})、そして二つの順序数が共通の真の上界をもつことである。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの零化命題リサイズはここでは必要ない。
+本章は構成可能宇宙とその構造 `𝒮̃ʟ`{.Agda} において、集合論の最初のいくつかの公理を証明する。外延性 (`extensionalL`{.Agda})、基礎の公理 (`foundationL`{.Agda})、および空集合、対、和集合の存在 (`hasEmptyL`{.Agda}、`hasPairL`{.Agda}、`hasUnionL`{.Agda}) である。用いる道具は、段階の定義可能部分集合が構成可能であること (`𝒟ₒ→isL`{.Agda})、次の段階が現在の段階の定義可能部分集合からなること (`Lset-suc`{.Agda})、そして二つの順序数が共通の真の上界をもつことである。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -37,60 +37,60 @@ open import FOL.ZFStructure
   using ( ZFStructure; sheafTruth; module TruthView; ↾-reflects )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; _∈_; 𝒮ᵥ; isSheafV♯; extensionality; extensionalV; ∈-induction )
+  using ( V♯; sett; _∈_; 𝒮̃ᵥ; isSheafV♯; extensionality; extensionalV; ∈-induction )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ⁅_,_⁆; pair→; pair←; ⁅_⁆s; ⋃_; ⋃→; ⋃←; sucV; ∈sucV→; self∈sucV; sett-out; pair-singleton )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∅-ord; suc-ord; bound2 )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-trans
+  using ( 𝒮̃ʟ; isL; nullIsL; isL-trans; Lset; Lset-trans
         ; 𝒟ₒ; 𝒟ₒ-intro; Lset-in; Lset-out; Lset⊆𝒟ₒ
         ; Lset-mono; Lset→isL )
-open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; suc-ord; bound2 )
 ```
 
 <!--en-->
 ## Constructible sets and definable subsets
 
-A set is constructible when it lies in some stage whose index is an ordinal, and each stage collects the definable subsets of the earlier ones. Two structures are in play. The first is the cumulative hierarchy with its structure `𝒮ᵥ`{.Agda}, whose membership type we write `x ∈ᵗ y`{.Agda}. The second is the constructible universe with its structure `𝒮ʟ`{.Agda}, whose elements are the sets of the hierarchy together with a proof of constructibility.
+A set is constructible when it lies in some stage whose index is an ordinal, and each stage collects the definable subsets of the earlier ones. Two structures are in play. The first is the cumulative hierarchy with its structure `𝒮̃ᵥ`{.Agda}, whose membership type we write `x ∈ᵗ y`{.Agda}. The second is the constructible universe with its structure `𝒮̃ʟ`{.Agda}, whose elements are the sets of the hierarchy together with a proof of constructibility.
 <!--zh-->
 ## 可构造集合与可定义子集
 
-集合是可构造的，当且仅当它落在某个以序数为索引的[层]{.term-ref #stage}中；每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。这里有两个结构。第一个是累积层级及其结构 `𝒮ᵥ`{.Agda}，其成员关系类型记作 `x ∈ᵗ y`{.Agda}。第二个是可构造宇宙及其结构 `𝒮ʟ`{.Agda}，它的元素是累积层级中的集合连同可构造性的证明。
+集合是可构造的，当且仅当它落在某个以序数为索引的[层]{.term-ref #stage}中；每一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}的可定义子集。这里有两个结构。第一个是累积层级及其结构 `𝒮̃ᵥ`{.Agda}，其成员关系类型记作 `x ∈ᵗ y`{.Agda}。第二个是可构造宇宙及其结构 `𝒮̃ʟ`{.Agda}，它的元素是累积层级中的集合连同可构造性的证明。
 <!--ja-->
 ## 構成可能集合と定義可能部分集合
 
-集合が構成可能であるとは、順序数を添字とするある段階に属することであり、各段階は先行する段階の定義可能部分集合を集める。ここでは二つの構造が働く。一つは累積階層とその構造 `𝒮ᵥ`{.Agda} で、その帰属の型を `x ∈ᵗ y`{.Agda} と書く。もう一つは構成可能宇宙とその構造 `𝒮ʟ`{.Agda} で、その要素は累積階層の集合と構成可能性の証明の組である。
+集合が構成可能であるとは、順序数を添字とするある段階に属することであり、各段階は先行する段階の定義可能部分集合を集める。ここでは二つの構造が働く。一つは累積階層とその構造 `𝒮̃ᵥ`{.Agda} で、その帰属の型を `x ∈ᵗ y`{.Agda} と書く。もう一つは構成可能宇宙とその構造 `𝒮̃ʟ`{.Agda} で、その要素は累積階層の集合と構成可能性の証明の組である。
 <!--/-->
 
 <!--en-->
-From here on `S`{.Agda} is the carrier of `𝒮ʟ`{.Agda}, so an element `a : S`{.Agda} is a set `a .fst`{.Agda} of the hierarchy with a proof `a .snd`{.Agda} that it is constructible. The relation `_∈ˢ_`{.Agda} and its type `LT._∈ᵗ_`{.Agda} are the membership of `𝒮ʟ`{.Agda}, while `_∈ᵗ_`{.Agda} remains the membership of the hierarchy, whose sets we write with the type `V♯`{.Agda}.
+From here on `S`{.Agda} is the carrier of `𝒮̃ʟ`{.Agda}, so an element `a : S`{.Agda} is a set `a .fst`{.Agda} of the hierarchy with a proof `a .snd`{.Agda} that it is constructible. The relation `_∈ˢ_`{.Agda} and its type `LT._∈ᵗ_`{.Agda} are the membership of `𝒮̃ʟ`{.Agda}, while `_∈ᵗ_`{.Agda} remains the membership of the hierarchy, whose sets we write with the type `V♯`{.Agda}.
 <!--zh-->
-此后 `S`{.Agda} 是 `𝒮ʟ`{.Agda} 的载体，所以元素 `a : S`{.Agda} 是累积层级中的集合 `a .fst`{.Agda}，连同它可构造的证明 `a .snd`{.Agda}。关系 `_∈ˢ_`{.Agda} 及其类型 `LT._∈ᵗ_`{.Agda} 是 `𝒮ʟ`{.Agda} 的成员关系，而 `_∈ᵗ_`{.Agda} 仍是累积层级的成员关系，其中的集合用类型 `V♯`{.Agda} 书写。
+此后 `S`{.Agda} 是 `𝒮̃ʟ`{.Agda} 的载体，所以元素 `a : S`{.Agda} 是累积层级中的集合 `a .fst`{.Agda}，连同它可构造的证明 `a .snd`{.Agda}。关系 `_∈ˢ_`{.Agda} 及其类型 `LT._∈ᵗ_`{.Agda} 是 `𝒮̃ʟ`{.Agda} 的成员关系，而 `_∈ᵗ_`{.Agda} 仍是累积层级的成员关系，其中的集合用类型 `V♯`{.Agda} 书写。
 <!--ja-->
-以降、`S`{.Agda} は `𝒮ʟ`{.Agda} の台であり、要素 `a : S`{.Agda} は累積階層の集合 `a .fst`{.Agda} とその構成可能性の証明 `a .snd`{.Agda} の組である。関係 `_∈ˢ_`{.Agda} とその型 `LT._∈ᵗ_`{.Agda} は `𝒮ʟ`{.Agda} の帰属であり、`_∈ᵗ_`{.Agda} は引き続き累積階層の帰属である。階層の集合は型 `V♯`{.Agda} で表す。
+以降、`S`{.Agda} は `𝒮̃ʟ`{.Agda} の台であり、要素 `a : S`{.Agda} は累積階層の集合 `a .fst`{.Agda} とその構成可能性の証明 `a .snd`{.Agda} の組である。関係 `_∈ˢ_`{.Agda} とその型 `LT._∈ᵗ_`{.Agda} は `𝒮̃ʟ`{.Agda} の帰属であり、`_∈ᵗ_`{.Agda} は引き続き累積階層の帰属である。階層の集合は型 `V♯`{.Agda} で表す。
 <!--/-->
 
 ```agda
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open ZFStructure 𝒮ʟ
-private module LT = TruthView 𝒮ʟ (sheafTruth _)
+open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̃ʟ
+private module LT = TruthView 𝒮̃ʟ (sheafTruth _)
 ```
 
 <!--en-->
-The axioms are stated with the connectives and quantifiers on null propositions, from the module `Connectives`{.Agda}. The module `ModelL`{.Agda} instantiates the vocabulary of models of set theory at `𝒮ʟ`{.Agda}. Its type `SetOf Q`{.Agda} consists of the sets `b`{.Agda} whose elements are exactly the `x`{.Agda} satisfying `Q x`{.Agda}, and `setOf-unique`{.Agda} says that, given extensionality, such a set is unique once it exists.
+The axioms are stated with the connectives and quantifiers on null propositions, from the module `Connectives`{.Agda}. The module `ModelL`{.Agda} instantiates the vocabulary of models of set theory at `𝒮̃ʟ`{.Agda}. Its type `SetOf Q`{.Agda} consists of the sets `b`{.Agda} whose elements are exactly the `x`{.Agda} satisfying `Q x`{.Agda}, and `setOf-unique`{.Agda} says that, given extensionality, such a set is unique once it exists. The same module names each axiom; the theorems of this chapter are stated as the named axioms `Extensionality`{.Agda}, `Foundation`{.Agda}, `EmptySet`{.Agda}, `Pairing`{.Agda} and `Union`{.Agda}.
 <!--zh-->
-公理用零化命题上的联结词与量词来陈述，它们来自模块 `Connectives`{.Agda}。模块 `ModelL`{.Agda} 在 `𝒮ʟ`{.Agda} 处实例化集合论模型的词汇。它的类型 `SetOf Q`{.Agda} 由这样的集合 `b`{.Agda} 组成：其元素恰是满足 `Q x`{.Agda} 的那些 `x`{.Agda}；而 `setOf-unique`{.Agda} 说，给定外延性，这样的集合一旦存在就是唯一的。
+公理用零化命题上的联结词与量词来陈述，它们来自模块 `Connectives`{.Agda}。模块 `ModelL`{.Agda} 在 `𝒮̃ʟ`{.Agda} 处实例化集合论模型的词汇。它的类型 `SetOf Q`{.Agda} 由这样的集合 `b`{.Agda} 组成：其元素恰是满足 `Q x`{.Agda} 的那些 `x`{.Agda}；而 `setOf-unique`{.Agda} 说，给定外延性，这样的集合一旦存在就是唯一的。同一个模块给每条公理起了名字；本章的定理就陈述为具名公理 `Extensionality`{.Agda}、`Foundation`{.Agda}、`EmptySet`{.Agda}、`Pairing`{.Agda} 与 `Union`{.Agda}。
 <!--ja-->
-公理は、モジュール `Connectives`{.Agda} にある零化命題上の結合子と量化子で述べられる。モジュール `ModelL`{.Agda} は、集合論のモデルの語彙を `𝒮ʟ`{.Agda} で具体化したものである。その型 `SetOf Q`{.Agda} は、要素がちょうど `Q x`{.Agda} を満たす `x`{.Agda} であるような集合 `b`{.Agda} からなり、`setOf-unique`{.Agda} は、外延性のもとでそのような集合は存在すれば一意であることを述べる。
+公理は、モジュール `Connectives`{.Agda} にある零化命題上の結合子と量化子で述べられる。モジュール `ModelL`{.Agda} は、集合論のモデルの語彙を `𝒮̃ʟ`{.Agda} で具体化したものである。その型 `SetOf Q`{.Agda} は、要素がちょうど `Q x`{.Agda} を満たす `x`{.Agda} であるような集合 `b`{.Agda} からなり、`setOf-unique`{.Agda} は、外延性のもとでそのような集合は存在すれば一意であることを述べる。同じモジュールは各公理に名前を与えており、本章の定理は名前つきの公理 `Extensionality`{.Agda}、`Foundation`{.Agda}、`EmptySet`{.Agda}、`Pairing`{.Agda}、`Union`{.Agda} として述べられる。
 <!--/-->
 
 ```agda
 open Connectives {ℓ}
 
-module ModelL = FOL.ZFModel 𝒮ʟ
-open ModelL using ( SetOf; setOf-unique )
+module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
+open ModelL using ( SetOf; setOf-unique; Extensionality; Foundation; EmptySet; Pairing; Union )
 ```
 
 <!--en-->
@@ -439,17 +439,28 @@ module FinOf (σ : V♯) (oσ : IsOrd σ) where
 ```
 
 <!--en-->
-For `suc n`{.Agda}, the hit is a sheaf existential of an index, eliminated into the null satisfaction proposition. If the index is `zero`{.Agda}, the first disjunct holds, by the equation. If the index is `suc i`{.Agda}, the element is hit by the tail of `g`{.Agda}, and the recursion gives the second disjunct.
+For `suc n`{.Agda}, the hit is a sheaf existential of an index, and `rec♯`{.Agda} eliminates it into the null satisfaction proposition.
 <!--zh-->
-对 `suc n`{.Agda}，命中是下标的层化存在量化，被消去到零化的满足命题中。若下标是 `zero`{.Agda}，由那条等式，第一个析取项成立。若下标是 `suc i`{.Agda}，则元素被 `g`{.Agda} 的尾部命中，递归给出第二个析取项。
+对 `suc n`{.Agda}，命中是下标的层化存在量化，`rec♯`{.Agda} 把它消去到零化的满足命题中。
 <!--ja-->
-`suc n`{.Agda} のとき、当たることは添字の層化存在量化であり、零化命題である充足の命題へ除去される。添字が `zero`{.Agda} なら、等式により第一の選言肢が成り立つ。添字が `suc i`{.Agda} なら、要素は `g`{.Agda} の残りに当たり、再帰が第二の選言肢を与える。
+`suc n`{.Agda} のとき、当たることは添字の層化存在量化であり、`rec♯`{.Agda} がそれを零化命題である充足の命題へ除去する。
 <!--/-->
 
 ```agda
     hits→sat (suc n) g m =
       rec♯ (((DefC.ι m ∷ []) DefC.⊨ᵐ finDisj (suc n) g) .fst)
            (((DefC.ι m ∷ []) DefC.⊨ᵐ finDisj (suc n) g) .snd)
+```
+
+<!--en-->
+If the index is `zero`{.Agda}, the first disjunct holds, by the equation. If the index is `suc i`{.Agda}, the element is hit by the tail of `g`{.Agda}, and the recursion gives the second disjunct.
+<!--zh-->
+若下标是 `zero`{.Agda}，由那条等式，第一个析取项成立。若下标是 `suc i`{.Agda}，则元素被 `g`{.Agda} 的尾部命中，递归给出第二个析取项。
+<!--ja-->
+添字が `zero`{.Agda} なら、等式により第一の選言肢が成り立つ。添字が `suc i`{.Agda} なら、要素は `g`{.Agda} の残りに当たり、再帰が第二の選言肢を与える。
+<!--/-->
+
+```agda
         (λ { (zero  , q) → ∣ inl (sym q) ∣♯
            ; (suc i , q) →
              ∣ inr (hits→sat n (λ j → g (suc j)) m ∣ i , q ∣♯) ∣♯ })
@@ -693,7 +704,7 @@ Two axioms pass from the hierarchy to the constructible universe. Constructible 
 <!--/-->
 
 ```agda
-extensionalL : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b
+extensionalL : Extensionality
 ```
 
 <!--en-->
@@ -706,7 +717,7 @@ extensionalL : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡
 
 ```agda
 extensionalL {a} {b} h =
-  ↾-reflects {𝒮 = 𝒮ᵥ} {M = isL} (extensionalV {a = a .fst} {b = b .fst} vwise)
+  ↾-reflects {𝒮 = 𝒮̃ᵥ} {M = isL} (extensionalV {a = a .fst} {b = b .fst} vwise)
   where
 ```
 
@@ -740,11 +751,11 @@ If `v`{.Agda} belongs to `a`{.Agda}, then `v`{.Agda} is itself constructible, be
 ```
 
 <!--en-->
-Foundation for the constructible universe is stated with the sheafified well-foundedness of the accessibility chapter. The module `WL`{.Agda} applies it to the membership of `𝒮ʟ`{.Agda}. An element is accessible when all elements below it are, with evidence that can be glued along irrefutable propositions.
+Foundation for the constructible universe is stated with the sheafified well-foundedness of the accessibility chapter. The module `WL`{.Agda} applies it to the membership of `𝒮̃ʟ`{.Agda}. An element is accessible when all elements below it are, with evidence that can be glued along irrefutable propositions.
 <!--zh-->
-可构造宇宙的基础公理，用层化可及性一章的层化良基性来陈述。模块 `WL`{.Agda} 把它用于 `𝒮ʟ`{.Agda} 的成员关系。一个元素是可及的，当且仅当它之下的所有元素都可及，且这种证据可以沿不可反驳命题粘合。
+可构造宇宙的基础公理，用层化可及性一章的层化良基性来陈述。模块 `WL`{.Agda} 把它用于 `𝒮̃ʟ`{.Agda} 的成员关系。一个元素是可及的，当且仅当它之下的所有元素都可及，且这种证据可以沿不可反驳命题粘合。
 <!--ja-->
-構成可能宇宙の基礎の公理は、到達可能性の章の層化された整礎性で述べられる。モジュール `WL`{.Agda} はそれを `𝒮ʟ`{.Agda} の帰属関係に適用する。元が到達可能であるとは、それより下のすべての元が到達可能なことであり、その証拠は反論不能な命題に沿って貼り合わせられる。
+構成可能宇宙の基礎の公理は、到達可能性の章の層化された整礎性で述べられる。モジュール `WL`{.Agda} はそれを `𝒮̃ʟ`{.Agda} の帰属関係に適用する。元が到達可能であるとは、それより下のすべての元が到達可能なことであり、その証拠は反論不能な命題に沿って貼り合わせられる。
 <!--/-->
 
 ```agda
@@ -752,15 +763,15 @@ private module WL = Sheafified LT._∈ᵗ_ ℓ
 ```
 
 <!--en-->
-**Theorem** (`foundationL`{.Agda}) Every element of `𝒮ʟ`{.Agda} is accessible for its membership.
+**Theorem** (`foundationL`{.Agda}) Every element of `𝒮̃ʟ`{.Agda} is accessible for its membership.
 <!--zh-->
-**定理** (`foundationL`{.Agda}) `𝒮ʟ`{.Agda} 的每个元素对其成员关系都是可及的。
+**定理** (`foundationL`{.Agda}) `𝒮̃ʟ`{.Agda} 的每个元素对其成员关系都是可及的。
 <!--ja-->
-**定理** (`foundationL`{.Agda}) `𝒮ʟ`{.Agda} のすべての要素は、その帰属関係について到達可能である。
+**定理** (`foundationL`{.Agda}) `𝒮̃ʟ`{.Agda} のすべての要素は、その帰属関係について到達可能である。
 <!--/-->
 
 ```agda
-foundationL : WL.WellFounded♯
+foundationL : Foundation
 ```
 
 <!--en-->
@@ -1054,7 +1065,7 @@ Both inclusions are vacuous. An element of the defined subset would satisfy `⊥
 <!--/-->
 
 ```agda
-hasEmptyL : isContr (SetOf (λ _ → ⊥̃))
+hasEmptyL : EmptySet
 hasEmptyL = realizeL _ ∅ʟ (λ x m → ⊥₀-rec (∅-empty (x .fst) m)) λ x ()
 ```
 
@@ -1274,11 +1285,11 @@ module PairOf (a b : S) where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Definition** (`Q`{.Agda}) A set belongs to the class when it equals `a`{.Agda} or equals `b`{.Agda}. The equality is that of `𝒮ʟ`{.Agda}, and the disjunction is the null disjunction.
+**Definition** (`Q`{.Agda}) A set belongs to the class when it equals `a`{.Agda} or equals `b`{.Agda}. The equality is that of `𝒮̃ʟ`{.Agda}, and the disjunction is the null disjunction.
 <!--zh-->
-**定义** (`Q`{.Agda}) 集合属于这个类，当且仅当它等于 `a`{.Agda} 或等于 `b`{.Agda}。这里的相等是 `𝒮ʟ`{.Agda} 的相等，析取是零化命题的析取。
+**定义** (`Q`{.Agda}) 集合属于这个类，当且仅当它等于 `a`{.Agda} 或等于 `b`{.Agda}。这里的相等是 `𝒮̃ʟ`{.Agda} 的相等，析取是零化命题的析取。
 <!--ja-->
-**定義** (`Q`{.Agda}) 集合がこのクラスに属するとは、`a`{.Agda} に等しいか `b`{.Agda} に等しいことである。等しさは `𝒮ʟ`{.Agda} のものであり、論理和は零化命題の論理和である。
+**定義** (`Q`{.Agda}) 集合がこのクラスに属するとは、`a`{.Agda} に等しいか `b`{.Agda} に等しいことである。等しさは `𝒮̃ʟ`{.Agda} のものであり、論理和は零化命題の論理和である。
 <!--/-->
 
 ```agda
@@ -1353,7 +1364,7 @@ The pair is an element of `S`{.Agda} because it is constructible. By `pair∈�
 <!--/-->
 
 ```agda
-hasPairL : (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) ∨̃ (x ≈ˢ b)))
+hasPairL : Pairing
 hasPairL a b = mere→uniqueL (PairOf.Q a b) (PairOf.build a b)
 ```
 
@@ -1494,11 +1505,11 @@ For the inclusion of `D`{.Agda} in the union, we use that an element of `D`{.Agd
 ```
 
 <!--en-->
-Let `t`{.Agda} be that element. By `DefA.sat→`{.Agda}, the satisfaction holds in the structure, so it is a sheaf existential of an element `u`{.Agda} of the stage with `u ∈ᵗ a .fst`{.Agda}, after transport along `qₐ`{.Agda}, and `t`{.Agda} an element of `u`{.Agda}. The goal is null, so `rec♯`{.Agda} lets us use `u`{.Agda}, and `⋃←`{.Agda} concludes that the element belongs to the union.
+The reader `sett-out`{.Agda} presents a member of the defined set as the image of an element `t`{.Agda} of the stage, with the equation `q`{.Agda}, so it suffices to place the image of `t`{.Agda} in the union. The goal is null, so `rec♯`{.Agda} may open the sheaf existential that the satisfaction provides.
 <!--zh-->
-设 `t`{.Agda} 是这个元素。由 `DefA.sat→`{.Agda}，满足关系在结构内成立，也就是：存在 (层化存在量化) 该[层]{.term-ref #stage}的元素 `u`{.Agda}，沿 `qₐ`{.Agda} 传输后有 `u ∈ᵗ a .fst`{.Agda}，并且 `t`{.Agda} 是 `u`{.Agda} 的元素。目标是零化命题，所以 `rec♯`{.Agda} 让我们可以使用 `u`{.Agda}，`⋃←`{.Agda} 得出该元素属于并集。
+读取 `sett-out`{.Agda} 把所定义集合的成员呈现为[层]{.term-ref #stage}的元素 `t`{.Agda} 的像，并给出等式 `q`{.Agda}，所以只需把 `t`{.Agda} 的像放进并集。目标是零化命题，所以 `rec♯`{.Agda} 可以打开满足关系所提供的层化存在量化。
 <!--ja-->
-その要素を `t`{.Agda} とする。`DefA.sat→`{.Agda} により充足は構造内で成り立ち、それは段階の要素 `u`{.Agda} の層化存在量化であって、`qₐ`{.Agda} に沿った輸送の後 `u ∈ᵗ a .fst`{.Agda} であり、`t`{.Agda} は `u`{.Agda} の要素である。ゴールは零化命題なので、`rec♯`{.Agda} により `u`{.Agda} を使え、`⋃←`{.Agda} がその要素が和集合に属することを結論する。
+読み取り `sett-out`{.Agda} は、定義された集合の成員を、段階の要素 `t`{.Agda} の像として等式 `q`{.Agda} とともに提示するので、`t`{.Agda} の像を和集合に入れれば足りる。ゴールは零化命題なので、`rec♯`{.Agda} が充足の与える層化存在量化を開ける。
 <!--/-->
 
 ```agda
@@ -1506,6 +1517,17 @@ Let `t`{.Agda} be that element. By `DefA.sat→`{.Agda}, the satisfaction holds 
         subst (_∈ᵗ ⋃ (a .fst)) q
           (rec♯ ((⟪ Lset σ ⟫↪ (t .fst) ∈ ⋃ (a .fst)) .fst)
                 ((⟪ Lset σ ⟫↪ (t .fst) ∈ ⋃ (a .fst)) .snd)
+```
+
+<!--en-->
+By `DefA.sat→`{.Agda}, the satisfaction holds in the structure, so it is a sheaf existential of an element `u`{.Agda} of the stage with `u ∈ᵗ a .fst`{.Agda}, after transport along `qₐ`{.Agda}, and `t`{.Agda} an element of `u`{.Agda}. Then `⋃←`{.Agda} concludes that the element belongs to the union.
+<!--zh-->
+由 `DefA.sat→`{.Agda}，满足关系在结构内成立，也就是：存在 (层化存在量化) 该[层]{.term-ref #stage}的元素 `u`{.Agda}，沿 `qₐ`{.Agda} 传输后有 `u ∈ᵗ a .fst`{.Agda}，并且 `t`{.Agda} 是 `u`{.Agda} 的元素。然后 `⋃←`{.Agda} 得出该元素属于并集。
+<!--ja-->
+`DefA.sat→`{.Agda} により充足は構造内で成り立ち、それは段階の要素 `u`{.Agda} の層化存在量化であって、`qₐ`{.Agda} に沿った輸送の後 `u ∈ᵗ a .fst`{.Agda} であり、`t`{.Agda} は `u`{.Agda} の要素である。そして `⋃←`{.Agda} がその要素が和集合に属することを結論する。
+<!--/-->
+
+```agda
             (λ u → ⋃← ∣ u .fst .fst
                       , ( subst (λ w → u .fst .fst ∈ᵗ w) qₐ (u .snd .fst)
                         , u .snd .snd ) ∣♯)
@@ -1691,7 +1713,7 @@ Conversely, `Q z`{.Agda} gives a sheaf existential of an element of `a`{.Agda} c
 <!--/-->
 
 ```agda
-hasUnionL : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))
+hasUnionL : Union
 hasUnionL a = mere→uniqueL (UnionOf.Q a) (UnionOf.build a)
 ```
 

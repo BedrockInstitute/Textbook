@@ -41,17 +41,17 @@ open import FOL.Syntax
 
 <!--en-->
 
-A model can quantify only over elements of its carrier, whereas terms and formulas initially live in the surrounding type theory. To make syntax available inside the model, this chapter assigns each term and formula an element of the carrier. A code is a tagged pair: the numeric tag identifies the outer constructor, and the payload contains the codes of its immediate parts. Set constants can appear directly as payloads because they already belong to the carrier.
+A [model]{.term-ref #model} can quantify only over elements of its carrier, whereas terms and formulas initially live in the surrounding type theory. To make syntax available inside the [model]{.term-ref #model}, this chapter assigns each term and formula an element of the carrier. A code is a tagged pair: the numeric [tag]{.term-intro #tag} identifies the outer constructor, and the [payload]{.term-intro #payload} contains the codes of its immediate parts. Set constants can appear directly as payloads because they already belong to the carrier.
 
 The construction assumes an injective pairing operation and an injective map from natural numbers. These hypotheses make both components recoverable from a tagged pair. The chapter first proves that term codes are injective, then defines formula codes for all ten constructors. Finally, a tag-indexed description of constructor shapes supports the proof that equal codes determine equal formulas of the same arity.
 <!--zh-->
 
-模型只能对其载体中的元素量化，而词项与公式起初存在于外部的类型论中。为了让模型内部能够使用语法，本章给每个词项和公式指派一个载体元素。一个码是带标签的对：数字标签识别最外层构造子，载荷保存各直接组成部分的码。集合常元已经属于载体，因此可以直接充当载荷。
+[模型]{.term-ref #model}只能对其载体中的元素量化，而词项与公式起初存在于外部的类型论中。为了让[模型]{.term-ref #model}内部能够使用语法，本章给每个词项和公式指派一个载体元素。一个码是带[标签]{.term-intro #tag}的对：[数码]{.term-ref #numeral}标签识别最外层构造子，[载荷]{.term-intro #payload}保存各直接组成部分的码。集合常元已经属于载体，因此可以直接充当载荷。
 
 构造假设有一个单射配对运算和一个从自然数出发的单射；这两个条件保证带标签对的两部分都能恢复。本章先证明词项编码为单射，再为公式的十个构造子定义编码。最后，由标签索引的构造子形状描述支撑如下证明：同一元数的公式若码相等，则公式相等。
 <!--ja-->
 
-モデルが量化できるのは台の元だけであるが、項と論理式は初め、外側の型理論にある。構文をモデルの内部で利用できるように、本章では各項と論理式に台の元を割り当てる。符号はタグ付きの対であり、数のタグが最外側の構成子を識別し、ペイロードが直下の部分の符号を保持する。集合定数はすでに台に属するので、そのままペイロードにできる。
+[モデル]{.term-ref #model}が量化できるのは台の元だけであるが、項と論理式は初め、外側の型理論にある。構文を[モデル]{.term-ref #model}の内部で利用できるように、本章では各項と論理式に台の元を割り当てる。符号は[タグ]{.term-intro #tag}付きの対であり、[数項]{.term-ref #numeral}のタグが最外側の構成子を識別し、[ペイロード]{.term-intro #payload}が直下の部分の符号を保持する。集合定数はすでに台に属するので、そのままペイロードにできる。
 
 構成では、単射な対の操作と自然数からの単射を仮定する。この二つの仮定により、タグ付き対の両成分を復元できる。まず項の符号化が単射であることを証明し、次に論理式の十個の構成子すべてに符号を定める。最後に、タグで添字付けた構成子形状の記述を用いて、同じアリティの論理式は符号が等しければ等しいことを証明する。
 <!--/-->
@@ -64,11 +64,11 @@ open import Cubical.Data.FinData using ( inj-toℕ )
 ```
 
 <!--en-->
-The two pieces of data are an injective pairing and an injective numeral map. `pr` takes two elements of the carrier `S` to their pair, and `pr-inj` says the pairing can be taken apart again: an equality `pr a b ≡ pr c d` returns both `a ≡ c` and `b ≡ d` as a pair of paths. `encℕ` sends each natural number to an element of `S`, and `encℕ-inj` says distinct numbers land at distinct elements. These are exactly the hypotheses the tagged-pair construction will consume; nothing else about `𝒮`{.Agda} enters the chapter.
+The two pieces of data are an injective pairing and an injective [numeral]{.term-ref #numeral} map. `pr` takes two elements of the carrier `S` to their pair, and `pr-inj` says the pairing can be taken apart again: an equality `pr a b ≡ pr c d` returns both `a ≡ c` and `b ≡ d` as a pair of paths. `encℕ` sends each natural number to an element of `S`, and `encℕ-inj` says distinct numbers land at distinct elements. These are exactly the hypotheses the tagged-pair construction will consume; nothing else about `𝒮`{.Agda} enters the chapter.
 <!--zh-->
-这两份数据是一个单射配对和一个单射数字映射。`pr` 把载体 `S` 的两个元素映为它们的序对，`pr-inj` 说这个配对可以重新拆开：等式 `pr a b ≡ pr c d` 给出 `a ≡ c` 与 `b ≡ d` 两条路径组成的对。`encℕ` 把每个自然数送到 `S` 的一个元素，`encℕ-inj` 说不同的数落在不同的元素上。带标签对的构造消耗的正是这些假设；本章不再使用 `𝒮`{.Agda} 的其他任何内容。
+这两份数据是一个单射配对和一个单射[数码]{.term-ref #numeral}映射。`pr` 把载体 `S` 的两个元素映为它们的序对，`pr-inj` 说这个配对可以重新拆开：等式 `pr a b ≡ pr c d` 给出 `a ≡ c` 与 `b ≡ d` 两条路径组成的对。`encℕ` 把每个自然数送到 `S` 的一个元素，`encℕ-inj` 说不同的数落在不同的元素上。带标签对的构造消耗的正是这些假设；本章不再使用 `𝒮`{.Agda} 的其他任何内容。
 <!--ja-->
-2 つのデータとは、単射な対の操作と単射な数の写像である。`pr` は台 `S` の 2 つの元をその対に写し、`pr-inj` はこの対がまた分解できることを述べる。つまり等式 `pr a b ≡ pr c d` から `a ≡ c` と `b ≡ d` という 2 つの道の組が得られる。`encℕ` は各自然数を `S` の元へ送り、`encℕ-inj` は異なる数が異なる元に写ることを述べる。タグ付き対の構成が消費するのはまさにこれらの仮定で、本章は `𝒮`{.Agda} のそれ以外の性質をまったく使わない。
+2 つのデータとは、単射な対の操作と単射な[数項]{.term-ref #numeral}の写像である。`pr` は台 `S` の 2 つの元をその対に写し、`pr-inj` はこの対がまた分解できることを述べる。つまり等式 `pr a b ≡ pr c d` から `a ≡ c` と `b ≡ d` という 2 つの道の組が得られる。`encℕ` は各自然数を `S` の元へ送り、`encℕ-inj` は異なる数が異なる元に写ることを述べる。タグ付き対の構成が消費するのはまさにこれらの仮定で、本章は `𝒮`{.Agda} のそれ以外の性質をまったく使わない。
 <!--/-->
 
 <!--en-->
@@ -84,11 +84,11 @@ open ZFStructure 𝒮 using ( S )
 ```
 
 <!--en-->
-Two small arithmetic facts support the injectivity proofs. First, structurally distinct numerals are never equal: the lemmas `znots` and `snotz` refute `0 ≡ suc k` and `suc j ≡ 0`, and these are exactly the clashes that occur when two formulas with different tags are assumed to share a code. Second, a variable index in `Fin n` is converted to a natural number by `toℕ`, and `inj-toℕ` records that this conversion is injective, so coding a variable by its index loses no information.
+Two small arithmetic facts support the injectivity proofs. First, structurally distinct [numerals]{.term-ref #numeral} are never equal: the lemmas `znots` and `snotz` refute `0 ≡ suc k` and `suc j ≡ 0`, and these are exactly the clashes that occur when two formulas with different tags are assumed to share a code. Second, a variable index in `Fin n` is converted to a natural number by `toℕ`, and `inj-toℕ` records that this conversion is injective, so coding a variable by its index loses no information.
 <!--zh-->
-两个小的算术事实支撑着单射性证明。其一，结构上不同的数字永不相等：引理 `znots` 与 `snotz` 分别否证 `0 ≡ suc k` 与 `suc j ≡ 0`，而带不同标签的两条公式被假设共享一个码时，产生的正是这类冲突。其二，`Fin n` 中的变元序号经 `toℕ` 转换为自然数，`inj-toℕ` 记录这一转换是单射的，因此按序号编码变元不会丢失信息。
+两个小的算术事实支撑着单射性证明。其一，结构上不同的[数码]{.term-ref #numeral}永不相等：引理 `znots` 与 `snotz` 分别否证 `0 ≡ suc k` 与 `suc j ≡ 0`，而带不同标签的两条公式被假设共享一个码时，产生的正是这类冲突。其二，`Fin n` 中的变元序号经 `toℕ` 转换为自然数，`inj-toℕ` 记录这一转换是单射的，因此按序号编码变元不会丢失信息。
 <!--ja-->
-単射性の証明を支えるのは、2 つの小さな算術的事実である。第一に、構造的に異なる数は決して等しくない。補題 `znots` と `snotz` がそれぞれ `0 ≡ suc k` と `suc j ≡ 0` を反駁し、異なるタグを持つ 2 つの論理式が同じ符号を共有すると仮定したときに生じる衝突は、まさにこの形をしている。第二に、`Fin n` の変数の添字は `toℕ` で自然数に変換され、`inj-toℕ` はこの変換が単射であることを記録する。したがって添字による変数の符号化で情報は失われない。
+単射性の証明を支えるのは、2 つの小さな算術的事実である。第一に、構造的に異なる[数項]{.term-ref #numeral}は決して等しくない。補題 `znots` と `snotz` がそれぞれ `0 ≡ suc k` と `suc j ≡ 0` を反駁し、異なるタグを持つ 2 つの論理式が同じ符号を共有すると仮定したときに生じる衝突は、まさにこの形をしている。第二に、`Fin n` の変数の添字は `toℕ` で自然数に変換され、`inj-toℕ` はこの変換が単射であることを記録する。したがって添字による変数の符号化で情報は失われない。
 <!--/-->
 
 <!--en-->
@@ -106,11 +106,11 @@ The one construction: a constructor index paired with a payload. Injectivity com
 <!--/-->
 
 <!--en-->
-The building block is `mkTag k x = pr (encℕ k) x`: the tag is the numeral of `k` and the payload is `x`, both elements of `S` since `pr` returns one. A small example shows how the tag separates shapes: the code of a constant will be `mkTag 0 x`, while the code of a variable with index `i` will be `mkTag 1 (encℕ (toℕ i))`. If two tagged pairs were equal, the tags would have to agree; `mkTag-inj` makes this precise, composing `pr-inj` and `encℕ-inj` to return `(j ≡ k) × (x ≡ y)`. Its dual, `clash`, handles the negative case: given a proof that the tags `j` and `k` cannot be equal, it extracts the tag equation from an equality of tagged pairs and contradicts that proof, concluding in any type `A` of the ambient level.
+The building block is `mkTag k x = pr (encℕ k) x`: the tag is the [numeral]{.term-ref #numeral} of `k` and the payload is `x`, both elements of `S` since `pr` returns one. A small example shows how the tag separates shapes: the code of a constant will be `mkTag 0 x`, while the code of a variable with index `i` will be `mkTag 1 (encℕ (toℕ i))`. If two tagged pairs were equal, the tags would have to agree; `mkTag-inj` makes this precise, composing `pr-inj` and `encℕ-inj` to return `(j ≡ k) × (x ≡ y)`. Its dual, `clash`, handles the negative case: given a proof that the tags `j` and `k` cannot be equal, it extracts the tag equation from an equality of tagged pairs and contradicts that proof, concluding in any type `A` of the ambient level.
 <!--zh-->
-基本构件是 `mkTag k x = pr (encℕ k) x`：标签是 `k` 的数字，载荷是 `x`，由于 `pr` 返回 `S` 的元素，二者都在 `S` 中。一个小例子可见标签如何区分形状：常元的码将是 `mkTag 0 x`，而序号为 `i` 的变元的码将是 `mkTag 1 (encℕ (toℕ i))`。若两个带标签对相等，标签必须一致；`mkTag-inj` 把这一点写清楚，复合 `pr-inj` 与 `encℕ-inj` 而返回 `(j ≡ k) × (x ≡ y)`。它的对偶 `clash` 处理否定情形：给定「标签 `j` 与 `k` 不可能相等」的证明，它从带标签对的等式中抽出标签等式，与该证明矛盾，从而在环境等级的任意类型 `A` 中得出结论。
+基本构件是 `mkTag k x = pr (encℕ k) x`：标签是 `k` 的[数码]{.term-ref #numeral}，载荷是 `x`，由于 `pr` 返回 `S` 的元素，二者都在 `S` 中。一个小例子可见标签如何区分形状：常元的码将是 `mkTag 0 x`，而序号为 `i` 的变元的码将是 `mkTag 1 (encℕ (toℕ i))`。若两个带标签对相等，标签必须一致；`mkTag-inj` 把这一点写清楚，复合 `pr-inj` 与 `encℕ-inj` 而返回 `(j ≡ k) × (x ≡ y)`。它的对偶 `clash` 处理否定情形：给定「标签 `j` 与 `k` 不可能相等」的证明，它从带标签对的等式中抽出标签等式，与该证明矛盾，从而在环境等级的任意类型 `A` 中得出结论。
 <!--ja-->
-基本の部品は `mkTag k x = pr (encℕ k) x` である。タグは `k` の数であり、ペイロードは `x` である。`pr` が `S` の元を返すため、両者とも `S` にある。小さな例で、タグが形をどう区別するかが分かる。定数の符号は `mkTag 0 x` になり、添字 `i` の変数の符号は `mkTag 1 (encℕ (toℕ i))` になる予定である。2 つのタグ付き対が等しければタグは一致しなければならず、`mkTag-inj` がこれを正確に述べる。`pr-inj` と `encℕ-inj` を合成して `(j ≡ k) × (x ≡ y)` を返す。その双対である `clash` は否定の場合を扱う。タグ `j` と `k` が等しくなりえないことの証明が与えられると、タグ付き対の等式からタグの等式を取り出してその証明と矛盾させ、周囲のレベルの任意の型 `A` で結論する。
+基本の部品は `mkTag k x = pr (encℕ k) x` である。タグは `k` の[数項]{.term-ref #numeral}であり、ペイロードは `x` である。`pr` が `S` の元を返すため、両者とも `S` にある。小さな例で、タグが形をどう区別するかが分かる。定数の符号は `mkTag 0 x` になり、添字 `i` の変数の符号は `mkTag 1 (encℕ (toℕ i))` になる予定である。2 つのタグ付き対が等しければタグは一致しなければならず、`mkTag-inj` がこれを正確に述べる。`pr-inj` と `encℕ-inj` を合成して `(j ≡ k) × (x ≡ y)` を返す。その双対である `clash` は否定の場合を扱う。タグ `j` と `k` が等しくなりえないことの証明が与えられると、タグ付き対の等式からタグの等式を取り出してその証明と矛盾させ、周囲のレベルの任意の型 `A` で結論する。
 <!--/-->
 
 ```agda
@@ -124,11 +124,11 @@ clash : ∀ {j k x y} {A : Type (ℓ-suc ℓ)} → (j ≡ k → ⊥₀) → mkTa
 ```
 
 <!--en-->
-The body of `clash` runs this argument in one line. `mkTag-inj p .fst` is the equation `j ≡ k` extracted from the assumed equality of codes; feeding it to the hypothesis `ne` yields an element of the empty type, and `⊥*-rec` eliminates that element to return a value of the arbitrary type `A`. Whenever two constructor shapes force numerals `0` and `suc _` to be equal, `clash` converts the arithmetic refutation into the needed conclusion.
+The body of `clash` runs this argument in one line. `mkTag-inj p .fst` is the equation `j ≡ k` extracted from the assumed equality of codes; feeding it to the hypothesis `ne` yields an element of the empty type, and `⊥*-rec` eliminates that element to return a value of the arbitrary type `A`. Whenever two constructor shapes force [numerals]{.term-ref #numeral} `0` and `suc _` to be equal, `clash` converts the arithmetic refutation into the needed conclusion.
 <!--zh-->
-`clash` 的主体把这一论证写成一行。`mkTag-inj p .fst` 是从假设的码等式中抽出的等式 `j ≡ k`；把它交给假设 `ne` 得到空类型的一个元素，`⊥*-rec` 消去该元素，返回任意类型 `A` 中的值。每当两个构造子形状迫使数字 `0` 与 `suc _` 相等时，`clash` 就把这一算术否证转化为所需的结论。
+`clash` 的主体把这一论证写成一行。`mkTag-inj p .fst` 是从假设的码等式中抽出的等式 `j ≡ k`；把它交给假设 `ne` 得到空类型的一个元素，`⊥*-rec` 消去该元素，返回任意类型 `A` 中的值。每当两个构造子形状迫使[数码]{.term-ref #numeral} `0` 与 `suc _` 相等时，`clash` 就把这一算术否证转化为所需的结论。
 <!--ja-->
-`clash` の本体はこの議論を 1 行にまとめる。`mkTag-inj p .fst` は仮定した符号の等式から取り出した等式 `j ≡ k` であり、それを仮定 `ne` に渡すと空型の元が得られ、`⊥*-rec` がその元を消去して任意の型 `A` の値を返す。2 つの構成子の形が数 `0` と `suc _` を等しくさせるたびに、`clash` はこの算術的反駁を必要な結論へ変換する。
+`clash` の本体はこの議論を 1 行にまとめる。`mkTag-inj p .fst` は仮定した符号の等式から取り出した等式 `j ≡ k` であり、それを仮定 `ne` に渡すと空型の元が得られ、`⊥*-rec` がその元を消去して任意の型 `A` の値を返す。2 つの構成子の形が[数項]{.term-ref #numeral} `0` と `suc _` を等しくさせるたびに、`clash` はこの算術的反駁を必要な結論へ変換する。
 <!--/-->
 
 ```agda
@@ -150,11 +150,11 @@ Terms first, where the promised elegance appears: a set constant needs no encodi
 <!--/-->
 
 <!--en-->
-A term in context `n` codes as an element of `S` by the two clauses above. A constant `con x` gets tag `0` and payload `x`, the set itself: the promised economy, since no encoding of the payload is needed. A variable `var i` gets tag `1` and payload the numeral of `toℕ i`, so the tag and the index live on different sides of the pair and cannot be confused. The injectivity proof splits by the constructors of both terms. In the constant-constant case only the payloads can differ, so `mkTag-inj p .snd` is directly `x ≡ y`, and `cong con` lifts it to `con x ≡ con y`.
+A term in context `n` codes as an element of `S` by the two clauses above. A constant `con x` gets tag `0` and payload `x`, the set itself: the promised economy, since no encoding of the payload is needed. A variable `var i` gets tag `1` and payload the [numeral]{.term-ref #numeral} of `toℕ i`, so the tag and the index live on different sides of the pair and cannot be confused. The injectivity proof splits by the constructors of both terms. In the constant-constant case only the payloads can differ, so `mkTag-inj p .snd` is directly `x ≡ y`, and `cong con` lifts it to `con x ≡ con y`.
 <!--zh-->
-语境 `n` 中的词项由上面两条子句编码为 `S` 的元素。常元 `con x` 得标签 `0`、载荷 `x`，即该集合本身：这正是前文所说的省事之处，载荷无须另行编码。变元 `var i` 得标签 `1`、载荷 `toℕ i` 的数字，于是标签与序号分处序对的两侧，不会混淆。单射性证明按两个词项的构造子分情形。在常元对常元的情形只有载荷可能不同，故 `mkTag-inj p .snd` 直接就是 `x ≡ y`，再由 `cong con` 提升为 `con x ≡ con y`。
+语境 `n` 中的词项由上面两条子句编码为 `S` 的元素。常元 `con x` 得标签 `0`、载荷 `x`，即该集合本身：这正是前文所说的省事之处，载荷无须另行编码。变元 `var i` 得标签 `1`、载荷 `toℕ i` 的[数码]{.term-ref #numeral}，于是标签与序号分处序对的两侧，不会混淆。单射性证明按两个词项的构造子分情形。在常元对常元的情形只有载荷可能不同，故 `mkTag-inj p .snd` 直接就是 `x ≡ y`，再由 `cong con` 提升为 `con x ≡ con y`。
 <!--ja-->
-文脈 `n` の項は、上の 2 つの節で `S` の元として符号化される。定数 `con x` はタグ `0` とペイロード `x`、すなわち集合そのものを取る。ここが前述の省力化で、ペイロードを別途符号化する必要がない。変数 `var i` はタグ `1` と `toℕ i` の数を取り、タグと添字が対の異なる側に置かれるため混同されない。単射性の証明は両項の構成子で場合分けする。定数対定数の場合、違い得るのはペイロードだけなので、`mkTag-inj p .snd` が直接 `x ≡ y` を与え、`cong con` がこれを `con x ≡ con y` へ持ち上げる。
+文脈 `n` の項は、上の 2 つの節で `S` の元として符号化される。定数 `con x` はタグ `0` とペイロード `x`、すなわち集合そのものを取る。ここが前述の省力化で、ペイロードを別途符号化する必要がない。変数 `var i` はタグ `1` と `toℕ i` の[数項]{.term-ref #numeral}を取り、タグと添字が対の異なる側に置かれるため混同されない。単射性の証明は両項の構成子で場合分けする。定数対定数の場合、違い得るのはペイロードだけなので、`mkTag-inj p .snd` が直接 `x ≡ y` を与え、`cong con` がこれを `con x ≡ con y` へ持ち上げる。
 <!--/-->
 
 ```agda
@@ -167,11 +167,11 @@ A term in context `n` codes as an element of `S` by the two clauses above. A con
 ```
 
 <!--en-->
-The remaining branches complete the argument. In a mixed case, an equality of codes would force the numerals `0` and `1` to be equal; since `1` is a successor, `znots` or `snotz` refutes this, and `clash` turns the refutation into an equality of terms. In the variable-variable case the payload equation says `encℕ (toℕ i) ≡ encℕ (toℕ j)`; `encℕ-inj` yields `toℕ i ≡ toℕ j`, and `inj-toℕ` promotes it to `i ≡ j`, from which `cong var` gives `var i ≡ var j`. Every branch ends in an equation of terms, so for each fixed `n` the code function is injective on `Term S n`. Note that `n` here is the number of available variable slots, not the number of variables a particular term actually uses.
+The remaining branches complete the argument. In a mixed case, an equality of codes would force the [numerals]{.term-ref #numeral} `0` and `1` to be equal; since `1` is a successor, `znots` or `snotz` refutes this, and `clash` turns the refutation into an equality of terms. In the variable-variable case the payload equation says `encℕ (toℕ i) ≡ encℕ (toℕ j)`; `encℕ-inj` yields `toℕ i ≡ toℕ j`, and `inj-toℕ` promotes it to `i ≡ j`, from which `cong var` gives `var i ≡ var j`. Every branch ends in an equation of terms, so for each fixed `n` the code function is injective on `Term S n`. Note that `n` here is the number of available variable slots, not the number of variables a particular term actually uses.
 <!--zh-->
-其余分支补完论证。混合情形中，码的相等将迫使数字 `0` 与 `1` 相等；由于 `1` 是后继，`znots` 或 `snotz` 恰好否证这一点，`clash` 再把否证转化为词项等式。变元对变元的情形，载荷等式说 `encℕ (toℕ i) ≡ encℕ (toℕ j)`；`encℕ-inj` 给出 `toℕ i ≡ toℕ j`，`inj-toℕ` 把它提升为 `i ≡ j`，再由 `cong var` 得 `var i ≡ var j`。每个分支都以词项等式收尾，故对每个固定的 `n`，码函数在 `Term S n` 上单射。注意这里的 `n` 是可用的变元槽位数，而不是某个具体词项实际使用的变元个数。
+其余分支补完论证。混合情形中，码的相等将迫使[数码]{.term-ref #numeral} `0` 与 `1` 相等；由于 `1` 是后继，`znots` 或 `snotz` 恰好否证这一点，`clash` 再把否证转化为词项等式。变元对变元的情形，载荷等式说 `encℕ (toℕ i) ≡ encℕ (toℕ j)`；`encℕ-inj` 给出 `toℕ i ≡ toℕ j`，`inj-toℕ` 把它提升为 `i ≡ j`，再由 `cong var` 得 `var i ≡ var j`。每个分支都以词项等式收尾，故对每个固定的 `n`，码函数在 `Term S n` 上单射。注意这里的 `n` 是可用的变元槽位数，而不是某个具体词项实际使用的变元个数。
 <!--ja-->
-残りの分岐が議論を完成させる。混在する場合、符号の等しさは数 `0` と `1` の等しさを強制する。`1` は後続者なので `znots` か `snotz` がこれを反駁し、`clash` がその反駁を項の等式へ変える。変数対変数の場合、ペイロードの等式は `encℕ (toℕ i) ≡ encℕ (toℕ j)` を意味し、`encℕ-inj` が `toℕ i ≡ toℕ j` を、`inj-toℕ` がさらに `i ≡ j` を与え、`cong var` によって `var i ≡ var j` が得られる。すべての分岐が項の等式で終わるため、固定した `n` ごとに符号関数は `Term S n` 上で単射である。ここでの `n` は利用できる変数スロットの個数であり、個々の項が実際に使う変数の個数ではない点に注意してほしい。
+残りの分岐が議論を完成させる。混在する場合、符号の等しさは[数項]{.term-ref #numeral} `0` と `1` の等しさを強制する。`1` は後続者なので `znots` か `snotz` がこれを反駁し、`clash` がその反駁を項の等式へ変える。変数対変数の場合、ペイロードの等式は `encℕ (toℕ i) ≡ encℕ (toℕ j)` を意味し、`encℕ-inj` が `toℕ i ≡ toℕ j` を、`inj-toℕ` がさらに `i ≡ j` を与え、`cong var` によって `var i ≡ var j` が得られる。すべての分岐が項の等式で終わるため、固定した `n` ごとに符号関数は `Term S n` 上で単射である。ここでの `n` は利用できる変数スロットの個数であり、個々の項が実際に使う変数の個数ではない点に注意してほしい。
 <!--/-->
 
 ```agda
@@ -189,11 +189,11 @@ Then formulas: ten constructors, ten tags. Binary constructors pair the two sub-
 <!--/-->
 
 <!--en-->
-Formulas use the same tagged-pair scheme, with tags `0` through `4` on the five binary constructors. A membership atom `t ∈̇ u` codes as tag `0` paired with the pair of the two term codes, and equality likewise at tag `1`; each connective pairs the codes of its two immediate subformulas. Compare this with terms: there the payload was a bare set or a numeral, here it may itself be a built-up code, so the whole structure of a formula nests inside payloads. The recursion happens on the host inductive types `Term`{.Agda} and `Formula`{.Agda}, never on the sets themselves.
+Formulas use the same tagged-pair scheme, with tags `0` through `4` on the five binary constructors. A membership atom `t ∈̇ u` codes as tag `0` paired with the pair of the two term codes, and equality likewise at tag `1`; each connective pairs the codes of its two immediate subformulas. Compare this with terms: there the payload was a bare set or a [numeral]{.term-ref #numeral}, here it may itself be a built-up code, so the whole structure of a formula nests inside payloads. The recursion happens on the host inductive types `Term`{.Agda} and `Formula`{.Agda}, never on the sets themselves.
 <!--zh-->
-公式沿用同样的带标签对方案，五个二元构造子分得标签 `0` 到 `4`。成员关系原子式 `t ∈̇ u` 以标签 `0` 配上两个词项码组成的对来编码，相等式同样在标签 `1`；每个联结词把两条直接子公式的码配成对。与词项对比：那里的载荷是裸集合或数字，而这里的载荷本身可以是由码搭建的复合物，公式的整个结构就这样嵌套在载荷之中。递归发生在宿主的归纳类型 `Term`{.Agda} 与 `Formula`{.Agda} 上，从不在集合自身上进行。
+公式沿用同样的带标签对方案，五个二元构造子分得标签 `0` 到 `4`。成员关系原子式 `t ∈̇ u` 以标签 `0` 配上两个词项码组成的对来编码，相等式同样在标签 `1`；每个联结词把两条直接子公式的码配成对。与词项对比：那里的载荷是裸集合或[数码]{.term-ref #numeral}，而这里的载荷本身可以是由码搭建的复合物，公式的整个结构就这样嵌套在载荷之中。递归发生在宿主的归纳类型 `Term`{.Agda} 与 `Formula`{.Agda} 上，从不在集合自身上进行。
 <!--ja-->
-論理式も同じタグ付き対の方式を使う。5 つの 2 項構成子にタグ `0` から `4` までを割り当てる。所属の原子式 `t ∈̇ u` はタグ `0` に 2 つの項の符号の対を組み合わせて符号化され、等号も同様にタグ `1` である。各結合子は 2 つの直接の部分論理式の符号を対にする。項と比べると、あちらのペイロードは生の集合か数であったが、こちらではペイロード自身が組み上がった符号であり得るので、論理式の構造全体がペイロードの中にネスティングする。再帰はホストの帰納型 `Term`{.Agda} と `Formula`{.Agda} の上で起こり、集合の上では決して起こらない。
+論理式も同じタグ付き対の方式を使う。5 つの 2 項構成子にタグ `0` から `4` までを割り当てる。所属の原子式 `t ∈̇ u` はタグ `0` に 2 つの項の符号の対を組み合わせて符号化され、等号も同様にタグ `1` である。各結合子は 2 つの直接の部分論理式の符号を対にする。項と比べると、あちらのペイロードは生の集合か[数項]{.term-ref #numeral}であったが、こちらではペイロード自身が組み上がった符号であり得るので、論理式の構造全体がペイロードの中にネスティングする。再帰はホストの帰納型 `Term`{.Agda} と `Formula`{.Agda} の上で起こり、集合の上では決して起こらない。
 <!--/-->
 
 ```agda
@@ -205,11 +205,11 @@ Formulas use the same tagged-pair scheme, with tags `0` through `4` on the five 
 ```
 
 <!--en-->
-Implication takes tag `4` like the other connectives. Falsity `⊥̇` is the one constructor with no parts: its tag `5` alone determines it, so the payload is the dummy numeral `encℕ 0`, present only so every code has the uniform form of a tagged pair. The unbounded quantifiers `∃̇` and `∀̇` are unary; their codes are tag `6` or `7` paired directly with the subformula's code.
+Implication takes tag `4` like the other connectives. Falsity `⊥̇` is the one constructor with no parts: its tag `5` alone determines it, so the payload is the dummy [numeral]{.term-ref #numeral} `encℕ 0`, present only so every code has the uniform form of a tagged pair. The unbounded quantifiers `∃̇` and `∀̇` are unary; their codes are tag `6` or `7` paired directly with the subformula's code.
 <!--zh-->
-蕴涵与其他联结词一样取标签 `4`。「假」`⊥̇` 是唯一没有部分的构造子：标签 `5` 本身已决定它，故载荷取虚设的数字 `encℕ 0`，只为让每个码都保持带标签对的统一形状。无界量词 `∃̇` 与 `∀̇` 是一元的，其码是标签 `6` 或 `7` 直接配上子公式的码。
+蕴涵与其他联结词一样取标签 `4`。「假」`⊥̇` 是唯一没有部分的构造子：标签 `5` 本身已决定它，故载荷取虚设的[数码]{.term-ref #numeral} `encℕ 0`，只为让每个码都保持带标签对的统一形状。无界量词 `∃̇` 与 `∀̇` 是一元的，其码是标签 `6` 或 `7` 直接配上子公式的码。
 <!--ja-->
-含意は他の結合子と同様にタグ `4` を取る。偽 `⊥̇` は部分を一切持たない唯一の構成子で、タグ `5` だけで決まるため、ペイロードは仮の数 `encℕ 0` である。これは、すべての符号をタグ付き対という統一した形に保つために置かれている。無界量化子 `∃̇` と `∀̇` は単項で、その符号はタグ `6` または `7` に部分論理式の符号を直接対にしたものである。
+含意は他の結合子と同様にタグ `4` を取る。偽 `⊥̇` は部分を一切持たない唯一の構成子で、タグ `5` だけで決まるため、ペイロードは仮の[数項]{.term-ref #numeral} `encℕ 0` である。これは、すべての符号をタグ付き対という統一した形に保つために置かれている。無界量化子 `∃̇` と `∀̇` は単項で、その符号はタグ `6` または `7` に部分論理式の符号を直接対にしたものである。
 <!--/-->
 
 ```agda
@@ -239,7 +239,7 @@ Two formulas of the same arity with the same code are equal. Rather than compare
 <!--zh-->
 ## 码决定公式
 
-同一元数、同一码的两条公式相等。证明不直接比较十个构造子的每一种配对，而是把公式码分成数字标签与载荷。一个由标签索引的类型族描述相应的构造子形状，配对的单射性则给出标签与载荷的相等。证明随后只沿载荷分量递归。
+同一元数、同一码的两条公式相等。证明不直接比较十个构造子的每一种配对，而是把公式码分成[数码]{.term-ref #numeral}标签与载荷。一个由标签索引的类型族描述相应的构造子形状，配对的单射性则给出标签与载荷的相等。证明随后只沿载荷分量递归。
 <!--ja-->
 ## 符号は論理式を一意に定める
 
@@ -296,11 +296,11 @@ payOf (a ∧̇ b)  = pr ⌜ a ⌝ ⌜ b ⌝
 ```
 
 <!--en-->
-Disjunction and implication pair the two sub-codes, and the unbounded quantifiers return the single sub-code. Falsity is the case where extraction must agree with construction by convention: since `⌜ ⊥̇ ⌝` named the dummy numeral `encℕ 0` as payload, `payOf ⊥̇` names the same value rather than omitting the clause.
+Disjunction and implication pair the two sub-codes, and the unbounded quantifiers return the single sub-code. Falsity is the case where extraction must agree with construction by convention: since `⌜ ⊥̇ ⌝` named the dummy [numeral]{.term-ref #numeral} `encℕ 0` as payload, `payOf ⊥̇` names the same value rather than omitting the clause.
 <!--zh-->
-析取与蕴涵把两个子码配成对，无界量词返回单个子码。「假」是抽取必须按约定与构造一致的情形：由于 `⌜ ⊥̇ ⌝` 以虚设数字 `encℕ 0` 为载荷，`payOf ⊥̇` 也取同一个值，而不是省去这条子句。
+析取与蕴涵把两个子码配成对，无界量词返回单个子码。「假」是抽取必须按约定与构造一致的情形：由于 `⌜ ⊥̇ ⌝` 以虚设[数码]{.term-ref #numeral} `encℕ 0` 为载荷，`payOf ⊥̇` 也取同一个值，而不是省去这条子句。
 <!--ja-->
-論理和と含意は 2 つの部分符号を対にし、無界量化子は単一の部分符号を返す。偽は、抽出が規約によって構成と一致しなければならない場合である。`⌜ ⊥̇ ⌝` が仮の数 `encℕ 0` をペイロードとして選んだので、`payOf ⊥̇` も節を省かずに同じ値を取る。
+論理和と含意は 2 つの部分符号を対にし、無界量化子は単一の部分符号を返す。偽は、抽出が規約によって構成と一致しなければならない場合である。`⌜ ⊥̇ ⌝` が仮の[数項]{.term-ref #numeral} `encℕ 0` をペイロードとして選んだので、`payOf ⊥̇` も節を省かずに同じ値を取る。
 <!--/-->
 
 ```agda
@@ -364,7 +364,7 @@ Match {n} 0  φ = Σ[ t ∶ Term S n ] (Σ[ u ∶ Term S n ] (φ ≡ (t ∈̇ u)
 <!--en-->
 Tags `2` through `4` repeat the pattern for the three binary connectives, each demanding two formulas of the same arity `n`. Tag `5` is the degenerate case: falsity has no slots, so `Match 5 φ` is just the single path `φ ≡ ⊥̇`, with no pair at all. This shows how the family adapts to the constructor's shape rather than imposing a uniform arity.
 <!--zh-->
-标签 `2` 到 `4` 为三个二元联结词重复同一模式，各自要求两条元数同为 `n` 的公式。标签 `5` 是退化情形：「假」没有槽位，故 `Match 5 φ` 就是单条路径 `φ ≡ ⊥̇`，根本没有序对。这表明该族随构造子形状而变化，并不强加统一的元数。
+标签 `2` 到 `4` 为三个二元联结词重复同一模式，各自要求两条元数同为 `n` 的公式。标签 `5` 是退化情形：「假」没有槽位，故 `Match 5 φ` 就是单条路径 `φ ≡ ⊥̇`，根本没[有序对]{.term-ref #ordered-pair}。这表明该族随构造子形状而变化，并不强加统一的元数。
 <!--ja-->
 タグ `2` から `4` は 3 つの 2 項結合子に対して同じパターンを繰り返し、それぞれアリティが同じ `n` の論理式を 2 つ要求する。タグ `5` は退化した場合である。偽にはスロットがないので、`Match 5 φ` は対をまったく持たず、単一の道 `φ ≡ ⊥̇` そのものである。この族が構成子の形に応じて変化し、統一したアリティを強制しないことが分かる。
 <!--/-->
