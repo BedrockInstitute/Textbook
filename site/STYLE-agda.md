@@ -290,7 +290,7 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 | ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
-| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `Ω♯⁺`, `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `hProp♯ ℓ₀ ℓ` (`Ω♯⁺ ℓ` and `Ω♯ ℓ` are instances), `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; relations `≈̃ ⊆̃` when needed |
 | interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
 - `Base.Prelude` re-exports the direct `hProp` operations
