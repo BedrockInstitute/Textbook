@@ -36,7 +36,7 @@ module L.GCH.Assembly {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizi
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ; stable→null )
+  using ( hProp♯; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ; stable→null )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
@@ -270,15 +270,15 @@ The module `LeastCardInjL`{.Agda} of the chapter on cardinals, applied to `θ`{.
 ```
 
 <!--en-->
-**Definition** (`Good`{.Agda}) An index `b`{.Agda} is a candidate when the set `up b`{.Agda} that it presents is an internal cardinal and `κ`{.Agda} belongs to it. Ordinality need not be recorded: every presented set belongs to the ordinal `sucV (θ .fst)`{.Agda}, so it is an ordinal. The candidate predicate is a truth value in `Ω♯⁺ ℓ`{.Agda}: a proposition, as a conjunction of two propositions, packaged with a proof that it is null, from `nullIsCardinalL`{.Agda} and the nullness of membership.
+**Definition** (`Good`{.Agda}) An index `b`{.Agda} is a candidate when the set `up b`{.Agda} that it presents is an internal cardinal and `κ`{.Agda} belongs to it. Ordinality need not be recorded: every presented set belongs to the ordinal `sucV (θ .fst)`{.Agda}, so it is an ordinal. The candidate predicate is a truth value in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}: a proposition, as a conjunction of two propositions, packaged with a proof that it is null, from `nullIsCardinalL`{.Agda} and the nullness of membership.
 <!--zh-->
-**定义** (`Good`{.Agda}) 索引 `b`{.Agda} 是候选，当它所呈现的集合 `up b`{.Agda} 是内部基数且 `κ`{.Agda} 属于它。不必记录序数性：每个被呈现的集合都属于序数 `sucV (θ .fst)`{.Agda}，所以是序数。候选谓词是 `Ω♯⁺ ℓ`{.Agda} 中的真值：它是命题，作为两个命题的合取，并带有它是零化命题的证明，该证明来自 `nullIsCardinalL`{.Agda} 与成员关系的零化性。
+**定义** (`Good`{.Agda}) 索引 `b`{.Agda} 是候选，当它所呈现的集合 `up b`{.Agda} 是内部基数且 `κ`{.Agda} 属于它。不必记录序数性：每个被呈现的集合都属于序数 `sucV (θ .fst)`{.Agda}，所以是序数。候选谓词是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的真值：它是命题，作为两个命题的合取，并带有它是零化命题的证明，该证明来自 `nullIsCardinalL`{.Agda} 与成员关系的零化性。
 <!--ja-->
-**定義** (`Good`{.Agda}) 添字 `b`{.Agda} が候補であるとは、それが提示する集合 `up b`{.Agda} が内部の基数であり、`κ`{.Agda} がそれに属することである。順序数性を記録する必要はない。提示された集合はどれも順序数 `sucV (θ .fst)`{.Agda} に属するので、順序数だからである。候補の述語は `Ω♯⁺ ℓ`{.Agda} の真理値である。二つの命題の連言として命題であり、`nullIsCardinalL`{.Agda} と帰属の零化性から得られる、零化命題であることの証明を伴う。
+**定義** (`Good`{.Agda}) 添字 `b`{.Agda} が候補であるとは、それが提示する集合 `up b`{.Agda} が内部の基数であり、`κ`{.Agda} がそれに属することである。順序数性を記録する必要はない。提示された集合はどれも順序数 `sucV (θ .fst)`{.Agda} に属するので、順序数だからである。候補の述語は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値である。二つの命題の連言として命題であり、`nullIsCardinalL`{.Agda} と帰属の零化性から得られる、零化命題であることの証明を伴う。
 <!--/-->
 
 ```agda
-  Good : A → Ω♯⁺ ℓ
+  Good : A → hProp♯ ℓ (ℓ-suc ℓ)
   Good b = ( (IsCardinalL (up b) × κ .fst ∈ᵗ (up b) .fst)
            , isProp× (isPropIsCardinalL (up b)) ((κ .fst ∈ (up b) .fst) .fst .snd) )
          , null∧ ℓ (IsCardinalL (up b) , isPropIsCardinalL (up b)) ((κ .fst ∈ (up b) .fst) .fst)
@@ -450,11 +450,11 @@ Fix an index `m`{.Agda} and a proof `lm`{.Agda} that `m`{.Agda} is a least candi
 ```
 
 <!--en-->
-**Lemma** (`leastness`{.Agda}) Local leastness gives the global clause of `SuccCardL δ κ`{.Agda}: for every ordinal internal cardinal `c`{.Agda} with `κ ∈ c`{.Agda}, the set `δ`{.Agda} is included in `c`{.Agda}. The inclusion is a truth value in `Ω♯⁺ ℓ`{.Agda}, so `recΩ`{.Agda} eliminates the trichotomy of the ordinals `δ`{.Agda} and `c`{.Agda}, a sheaf existential, into it. The three cases are treated by the function `go`{.Agda}.
+**Lemma** (`leastness`{.Agda}) Local leastness gives the global clause of `SuccCardL δ κ`{.Agda}: for every ordinal internal cardinal `c`{.Agda} with `κ ∈ c`{.Agda}, the set `δ`{.Agda} is included in `c`{.Agda}. The inclusion is a truth value in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, so `recΩ`{.Agda} eliminates the trichotomy of the ordinals `δ`{.Agda} and `c`{.Agda}, a sheaf existential, into it. The three cases are treated by the function `go`{.Agda}.
 <!--zh-->
-**引理** (`leastness`{.Agda}) 局部最小性给出 `SuccCardL δ κ`{.Agda} 的整体条款：对每个满足 `κ ∈ c`{.Agda} 的序数内部基数 `c`{.Agda}，集合 `δ`{.Agda} 包含于 `c`{.Agda}。这个包含是 `Ω♯⁺ ℓ`{.Agda} 中的真值，所以 `recΩ`{.Agda} 可以把序数 `δ`{.Agda} 与 `c`{.Agda} 的三分律，即一个层化存在量化，消去到其中。三种情形由函数 `go`{.Agda} 处理。
+**引理** (`leastness`{.Agda}) 局部最小性给出 `SuccCardL δ κ`{.Agda} 的整体条款：对每个满足 `κ ∈ c`{.Agda} 的序数内部基数 `c`{.Agda}，集合 `δ`{.Agda} 包含于 `c`{.Agda}。这个包含是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的真值，所以 `recΩ`{.Agda} 可以把序数 `δ`{.Agda} 与 `c`{.Agda} 的三分律，即一个层化存在量化，消去到其中。三种情形由函数 `go`{.Agda} 处理。
 <!--ja-->
-**補題** (`leastness`{.Agda}) 局所的な最小性は `SuccCardL δ κ`{.Agda} の大域的な条項を与える。`κ ∈ c`{.Agda} を満たすすべての順序数の内部の基数 `c`{.Agda} について、集合 `δ`{.Agda} は `c`{.Agda} に含まれる。この包含は `Ω♯⁺ ℓ`{.Agda} の真理値なので、`recΩ`{.Agda} が、順序数 `δ`{.Agda} と `c`{.Agda} の三分律、すなわち層化存在量化を、その中へ除去する。三つの場合は関数 `go`{.Agda} が扱う。
+**補題** (`leastness`{.Agda}) 局所的な最小性は `SuccCardL δ κ`{.Agda} の大域的な条項を与える。`κ ∈ c`{.Agda} を満たすすべての順序数の内部の基数 `c`{.Agda} について、集合 `δ`{.Agda} は `c`{.Agda} に含まれる。この包含は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値なので、`recΩ`{.Agda} が、順序数 `δ`{.Agda} と `c`{.Agda} の三分律、すなわち層化存在量化を、その中へ除去する。三つの場合は関数 `go`{.Agda} が扱う。
 <!--/-->
 
 ```agda

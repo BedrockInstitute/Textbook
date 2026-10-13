@@ -28,7 +28,7 @@ module L.Axioms.Infinity {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; Ω♯⁺≡; ∣_∣♯; map♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( hProp♯; hProp♯≡; ∣_∣♯; map♯; module Connectives )
 import FOL.ZFModel
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ω; ω→; ω← )
@@ -119,16 +119,16 @@ The class to be realized contains the sets that equal some numeral of `L`. It is
 <!--/-->
 
 ```agda
-isNumeralL : S → Ω♯⁺ ℓ
+isNumeralL : S → hProp♯ ℓ (ℓ-suc ℓ)
 isNumeralL x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeralL (lower n)
 ```
 
 <!--en-->
-**Lemma** (`ω-specL`{.Agda}) For every constructible set `x`{.Agda}, membership in `ωʟ`{.Agda} equals the proposition `isNumeralL x`{.Agda}. Since both sides are null propositions, an equation between them follows from a pair of implications, by `Ω♯⁺≡`{.Agda}.
+**Lemma** (`ω-specL`{.Agda}) For every constructible set `x`{.Agda}, membership in `ωʟ`{.Agda} equals the proposition `isNumeralL x`{.Agda}. Since both sides are null propositions, an equation between them follows from a pair of implications, by `hProp♯≡`{.Agda}.
 <!--zh-->
-**引理** (`ω-specL`{.Agda}) 对每个可构造集合 `x`{.Agda}，属于 `ωʟ`{.Agda} 与命题 `isNumeralL x`{.Agda} 相等。两边都是零化命题，所以由 `Ω♯⁺≡`{.Agda}，一对蕴含就给出它们之间的等式。
+**引理** (`ω-specL`{.Agda}) 对每个可构造集合 `x`{.Agda}，属于 `ωʟ`{.Agda} 与命题 `isNumeralL x`{.Agda} 相等。两边都是零化命题，所以由 `hProp♯≡`{.Agda}，一对蕴含就给出它们之间的等式。
 <!--ja-->
-**補題** (`ω-specL`{.Agda}) すべての構成可能集合 `x`{.Agda} について、`ωʟ`{.Agda} への所属は命題 `isNumeralL x`{.Agda} に等しい。両辺は零化命題なので、`Ω♯⁺≡`{.Agda} により、一対の含意から両者の間の等式が得られる。
+**補題** (`ω-specL`{.Agda}) すべての構成可能集合 `x`{.Agda} について、`ωʟ`{.Agda} への所属は命題 `isNumeralL x`{.Agda} に等しい。両辺は零化命題なので、`hProp♯≡`{.Agda} により、一対の含意から両者の間の等式が得られる。
 <!--/-->
 
 ```agda
@@ -144,7 +144,7 @@ isNumeralL x = ∃̃[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] x ≈ˢ numeralL
 <!--/-->
 
 ```agda
-ω-specL x = Ω♯⁺≡
+ω-specL x = hProp♯≡
   (λ h → map♯ (λ t → lift (t .fst) , (t .snd ∙ sym (numeralL-fst (t .fst)))) (ω→ h))
   (λ h → ω← (map♯ (λ t → lower (t .fst) , (t .snd ∙ numeralL-fst (lower (t .fst)))) h))
 ```

@@ -36,7 +36,7 @@ module L.GCH.SuccessorIntoPowerSet {ℓ : Level} (ds : Description ℓ) (Ω♯r 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
+  using ( isNull; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
         ; absurd♯; extract )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
@@ -596,7 +596,7 @@ Two elements of the source are related when both lie in `P`{.Agda}, `G`{.Agda} s
 <!--/-->
 
 ```agda
-  Readₚ : S → S → Ω♯⁺ ℓ
+  Readₚ : S → S → hProp♯ ℓ (ℓ-suc ℓ)
   Readₚ a b = ∥ Σ[ x ∶ S ] Σ[ y ∶ S ]
                 ( a .fst ∈ᵗ P .fst × b .fst ∈ᵗ P .fst
                 × Holds G a x × Holds G b y × x .fst ∈ᵗ y .fst ) ∥♯ₚ[ ℓ ]

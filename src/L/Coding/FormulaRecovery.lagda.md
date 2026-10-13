@@ -333,17 +333,17 @@ A peeled witness for the key of `z`{.Agda} carries an equation `(keyOf j z) .fst
 ```
 
 <!--en-->
-**Lemma** (`inD⁺`{.Agda}) The same holds at the successor arity: if `# i`{.Agda} is the arity entry and the pair `pr (sucV (N .fst)) (u .fst)`{.Agda} belongs to `D`{.Agda}, then `u`{.Agda} is well formed at arity `suc i`{.Agda}. Here the numeral `# (suc i)`{.Agda} is `sucV (# i)`{.Agda} by definition.
+**Lemma** (`inDSuc`{.Agda}) The same holds at the successor arity: if `# i`{.Agda} is the arity entry and the pair `pr (sucV (N .fst)) (u .fst)`{.Agda} belongs to `D`{.Agda}, then `u`{.Agda} is well formed at arity `suc i`{.Agda}. Here the numeral `# (suc i)`{.Agda} is `sucV (# i)`{.Agda} by definition.
 <!--zh-->
-**引理** (`inD⁺`{.Agda}) 在后继元数处同样成立：若 `# i`{.Agda} 是元数项，且有序对 `pr (sucV (N .fst)) (u .fst)`{.Agda} 属于 `D`{.Agda}，则 `u`{.Agda} 在元数 `suc i`{.Agda} 处合式。这里数码 `# (suc i)`{.Agda} 按定义就是 `sucV (# i)`{.Agda}。
+**引理** (`inDSuc`{.Agda}) 在后继元数处同样成立：若 `# i`{.Agda} 是元数项，且有序对 `pr (sucV (N .fst)) (u .fst)`{.Agda} 属于 `D`{.Agda}，则 `u`{.Agda} 在元数 `suc i`{.Agda} 处合式。这里数码 `# (suc i)`{.Agda} 按定义就是 `sucV (# i)`{.Agda}。
 <!--ja-->
-**補題** (`inD⁺`{.Agda}) 後者のアリティでも同じことが成り立つ。`# i`{.Agda} がアリティの項目であり、対 `pr (sucV (N .fst)) (u .fst)`{.Agda} が `D`{.Agda} に属するなら、`u`{.Agda} はアリティ `suc i`{.Agda} で適格である。ここで数項 `# (suc i)`{.Agda} は定義により `sucV (# i)`{.Agda} である。
+**補題** (`inDSuc`{.Agda}) 後者のアリティでも同じことが成り立つ。`# i`{.Agda} がアリティの項目であり、対 `pr (sucV (N .fst)) (u .fst)`{.Agda} が `D`{.Agda} に属するなら、`u`{.Agda} はアリティ `suc i`{.Agda} で適格である。ここで数項 `# (suc i)`{.Agda} は定義により `sucV (# i)`{.Agda} である。
 <!--/-->
 
 ```agda
-      inD⁺ : (i : ℕ) (N u : S) → # i ≡ N .fst
+      inDSuc : (i : ℕ) (N u : S) → # i ≡ N .fst
            → pr (sucV (N .fst)) (u .fst) ∈ᵗ D → Wf (suc i) u
-      inD⁺ i N u qN h = subst (λ w → w ∈ᵗ D)
+      inDSuc i N u qN h = subst (λ w → w ∈ᵗ D)
         (cong₂ pr (cong sucV (sym qN)) refl ∙ sym (keyOf-fst (suc i) u)) h
 ```
 
@@ -601,18 +601,18 @@ The fourth kind is the unbounded quantifiers, tags 6 and 7. They have one formul
 ```
 
 <!--en-->
-The part `a`{.Agda} has its key at the successor arity in `D`{.Agda}, which `inD⁺`{.Agda} turns into well-formedness at `suc j`{.Agda}. Its rank is below that of `z`{.Agda} by `payload≺`{.Agda}, transported along `qx`{.Agda}.
+The part `a`{.Agda} has its key at the successor arity in `D`{.Agda}, which `inDSuc`{.Agda} turns into well-formedness at `suc j`{.Agda}. Its rank is below that of `z`{.Agda} by `payload≺`{.Agda}, transported along `qx`{.Agda}.
 <!--zh-->
-部分 `a`{.Agda} 在后继元数处的键属于 `D`{.Agda}，由 `inD⁺`{.Agda} 化为 `suc j`{.Agda} 处的合式性。由 `payload≺`{.Agda}，沿 `qx`{.Agda} 传输后，它的秩低于 `z`{.Agda} 的秩。
+部分 `a`{.Agda} 在后继元数处的键属于 `D`{.Agda}，由 `inDSuc`{.Agda} 化为 `suc j`{.Agda} 处的合式性。由 `payload≺`{.Agda}，沿 `qx`{.Agda} 传输后，它的秩低于 `z`{.Agda} 的秩。
 <!--ja-->
-部分 `a`{.Agda} の後者のアリティでの鍵は `D`{.Agda} に属し、`inD⁺`{.Agda} がそれを `suc j`{.Agda} での適格性に変える。その階数は `payload≺`{.Agda} により、`qx`{.Agda} に沿って輸送されて、`z`{.Agda} の階数より小さい。
+部分 `a`{.Agda} の後者のアリティでの鍵は `D`{.Agda} に属し、`inDSuc`{.Agda} がそれを `suc j`{.Agda} での適格性に変える。その階数は `payload≺`{.Agda} により、`qx`{.Agda} に沿って輸送されて、`z`{.Agda} の階数より小さい。
 <!--/-->
 
 ```agda
         (rec (suc j) a
           (subst (λ w → rank (a .fst) ∈ᵗ rank w) (sym qx)
             (payload≺ (# k) (a .fst)))
-          (inD⁺ j N a qN ha))
+          (inDSuc j N a qN ha))
 ```
 
 <!--en-->
@@ -690,17 +690,17 @@ The formula `op t φ`{.Agda} has the code of `z`{.Agda}, by the same chain as fo
 ```
 
 <!--en-->
-The body `b`{.Agda} has its key at the successor arity in `D`{.Agda}, which `inD⁺`{.Agda} turns into well-formedness at `suc j`{.Agda}, and its rank is below that of `z`{.Agda} by `rightPart`{.Agda}. The call `rec`{.Agda} gives the formula `φ`{.Agda}.
+The body `b`{.Agda} has its key at the successor arity in `D`{.Agda}, which `inDSuc`{.Agda} turns into well-formedness at `suc j`{.Agda}, and its rank is below that of `z`{.Agda} by `rightPart`{.Agda}. The call `rec`{.Agda} gives the formula `φ`{.Agda}.
 <!--zh-->
-公式体 `b`{.Agda} 在后继元数处的键属于 `D`{.Agda}，由 `inD⁺`{.Agda} 化为 `suc j`{.Agda} 处的合式性，而它的秩由 `rightPart`{.Agda} 低于 `z`{.Agda} 的秩。调用 `rec`{.Agda} 给出公式 `φ`{.Agda}。
+公式体 `b`{.Agda} 在后继元数处的键属于 `D`{.Agda}，由 `inDSuc`{.Agda} 化为 `suc j`{.Agda} 处的合式性，而它的秩由 `rightPart`{.Agda} 低于 `z`{.Agda} 的秩。调用 `rec`{.Agda} 给出公式 `φ`{.Agda}。
 <!--ja-->
-本体 `b`{.Agda} の後者のアリティでの鍵は `D`{.Agda} に属し、`inD⁺`{.Agda} がそれを `suc j`{.Agda} での適格性に変え、その階数は `rightPart`{.Agda} により `z`{.Agda} の階数より小さい。呼び出し `rec`{.Agda} が論理式 `φ`{.Agda} を与える。
+本体 `b`{.Agda} の後者のアリティでの鍵は `D`{.Agda} に属し、`inDSuc`{.Agda} がそれを `suc j`{.Agda} での適格性に変え、その階数は `rightPart`{.Agda} により `z`{.Agda} の階数より小さい。呼び出し `rec`{.Agda} が論理式 `φ`{.Agda} を与える。
 <!--/-->
 
 ```agda
             (rec (suc j) b (subst (λ w → rank (b .fst) ∈ᵗ rank w) (sym qx)
                              (rightPart (# k) (a .fst) (b .fst)))
-                           (inD⁺ j N b qN hb)) })
+                           (inDSuc j N b qN hb)) })
 ```
 
 <!--en-->

@@ -28,7 +28,7 @@ module L.Choice.FirstIntersectionStage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯; extract )
+open import Base.DoubleNegationSheaf using ( isNull; null∧; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-irrefl )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ∈sucV→; self∈sucV; ω )
@@ -213,7 +213,7 @@ Fix a property `P`{.Agda} of sets whose values are null propositions. Call an or
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (P : S → Ω♯⁺ ℓ) where
+module _ (P : S → hProp♯ ℓ (ℓ-suc ℓ)) where
 ```
 </summary>
 <div class="submodule-fold-content">

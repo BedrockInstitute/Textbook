@@ -29,7 +29,7 @@ module L.Choice.FiniteStageOrders {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) whe
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
+  using ( isNull; null⊥; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; absurd♯ )
 open import Base.InternalClassical using ( hasSize; byCasesˢ; null→stableˢ; excluded-middleˢ; ∥∥♯-small; decided-small )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -814,7 +814,7 @@ Inside the submodule the fields of `w`{.Agda} are in scope: the relation `_<∙_
 <!--/-->
 
 ```agda
-  leastExistsˢ : {J : Type ℓ} → J ≃ A → (P : A → Ω♯⁺ ℓ) → ((a : A) → hasSize ℓ (P a .fst))
+  leastExistsˢ : {J : Type ℓ} → J ≃ A → (P : A → hProp♯ ℓ (ℓ-suc ℓ)) → ((a : A) → hasSize ℓ (P a .fst))
                → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → ∥ Σ[ a ∶ A ] IsLeast w P a ∥♯[ ℓ ]
   leastExistsˢ {J} e P sP = leastExistsBy w P λ a →
     excluded-middleˢ (Smaller w P a) (∥∥♯-small (Below a) (to a) (from a))

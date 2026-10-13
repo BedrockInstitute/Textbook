@@ -12,20 +12,20 @@
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( hProp♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 ```
 
 <!--en-->
-To encode syntax as sets, two operations on the carrier would suffice on their own, but injectivity is what makes decoding possible: if two pieces of syntax received the same set, the coding could not be inverted. This chapter therefore works over a structure `𝒮`{.Agda} of type `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda}, whose equality and membership take values in the null propositions `Ω♯⁺ ℓ`{.Agda}, and takes the encoding data as explicit module parameters. Every definition below is stated for an arbitrary structure with such data; the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} will supply an instance in a later chapter.
+To encode syntax as sets, two operations on the carrier would suffice on their own, but injectivity is what makes decoding possible: if two pieces of syntax received the same set, the coding could not be inverted. This chapter therefore works over a structure `𝒮`{.Agda} of type `ZFStructure (ℓ-suc ℓ) (hProp♯ ℓ (ℓ-suc ℓ))`{.Agda}, whose equality and membership take values in the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, and takes the encoding data as explicit module parameters. Every definition below is stated for an arbitrary structure with such data; the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} will supply an instance in a later chapter.
 <!--zh-->
-要把语法编码为集合，载体上的两个操作本身就够了，但真正让「解码」成为可能的是单射性：若两段语法得到同一个集合，编码就无法还原。因此本章在一个类型为 `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} 的结构 `𝒮`{.Agda} 中工作；其等词与成员关系取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，编码所需的数据则取作显式的模块参数。下面每个定义都对任意一个带这类数据的结构成立；[累积层级]{.term-ref #cumulative-hierarchy}会在后面的章节中给出实例。
+要把语法编码为集合，载体上的两个操作本身就够了，但真正让「解码」成为可能的是单射性：若两段语法得到同一个集合，编码就无法还原。因此本章在一个类型为 `ZFStructure (ℓ-suc ℓ) (hProp♯ ℓ (ℓ-suc ℓ))`{.Agda} 的结构 `𝒮`{.Agda} 中工作；其等词与成员关系取值于零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}，编码所需的数据则取作显式的模块参数。下面每个定义都对任意一个带这类数据的结构成立；[累积层级]{.term-ref #cumulative-hierarchy}会在后面的章节中给出实例。
 <!--ja-->
-構文を集合として符号化するには、台の上の 2 つの操作があれば足りるが、復号を可能にするのは単射性である。もし 2 つの構文が同じ集合に対応してしまったら、符号化を逆にたどれない。そこで本章は、等号と所属が零化命題 `Ω♯⁺ ℓ`{.Agda} に値を取る `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)`{.Agda} 型の構造 `𝒮`{.Agda} のもとで作業し、符号化に必要なデータを明示的なモジュール引数として取る。以下の定義はすべて、そのようなデータを持つ任意の構造に対して述べられ、[累積階層]{.term-ref #cumulative-hierarchy}が後の章で実例を供給する。
+構文を集合として符号化するには、台の上の 2 つの操作があれば足りるが、復号を可能にするのは単射性である。もし 2 つの構文が同じ集合に対応してしまったら、符号化を逆にたどれない。そこで本章は、等号と所属が零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} に値を取る `ZFStructure (ℓ-suc ℓ) (hProp♯ ℓ (ℓ-suc ℓ))`{.Agda} 型の構造 `𝒮`{.Agda} のもとで作業し、符号化に必要なデータを明示的なモジュール引数として取る。以下の定義はすべて、そのようなデータを持つ任意の構造に対して述べられ、[累積階層]{.term-ref #cumulative-hierarchy}が後の章で実例を供給する。
 <!--/-->
 
 ```agda
-module FOL.Coding {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
+module FOL.Coding {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (hProp♯ ℓ (ℓ-suc ℓ)))
   (pr       : ZFStructure.S 𝒮 → ZFStructure.S 𝒮 → ZFStructure.S 𝒮)
   (pr-inj   : ∀ {a b c d} → pr a b ≡ pr c d → (a ≡ c) × (b ≡ d))
   (encℕ     : ℕ → ZFStructure.S 𝒮)

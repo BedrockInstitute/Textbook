@@ -28,7 +28,7 @@ module L.Rank {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; ∣_∣♯; rec♯; Ω♯⁺≡ )
+open import Base.DoubleNegationSheaf using ( isNull; ∣_∣♯; rec♯; hProp♯≡ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
@@ -336,15 +336,15 @@ In the inductive step, we may assume `rank y ≡ y`{.Agda} for every element `y`
 ```
 
 <!--en-->
-Let `A`{.Agda} be an ordinal. By `extensionalV`{.Agda} it suffices to show, for each `x`{.Agda}, that the truth values of `x ∈ˢ rank A`{.Agda} and `x ∈ˢ A`{.Agda} are equal. For null truth values, logical equivalence is enough, by `Ω♯⁺≡`{.Agda}. The two implications are `toA`{.Agda} and `fromA`{.Agda}.
+Let `A`{.Agda} be an ordinal. By `extensionalV`{.Agda} it suffices to show, for each `x`{.Agda}, that the truth values of `x ∈ˢ rank A`{.Agda} and `x ∈ˢ A`{.Agda} are equal. For null truth values, logical equivalence is enough, by `hProp♯≡`{.Agda}. The two implications are `toA`{.Agda} and `fromA`{.Agda}.
 <!--zh-->
-设 `A`{.Agda} 是序数。由 `extensionalV`{.Agda}，只需对每个 `x`{.Agda} 证明 `x ∈ˢ rank A`{.Agda} 与 `x ∈ˢ A`{.Agda} 的真值相等。对零化命题的真值，逻辑等价就够了，这是 `Ω♯⁺≡`{.Agda}。两个方向分别是 `toA`{.Agda} 与 `fromA`{.Agda}。
+设 `A`{.Agda} 是序数。由 `extensionalV`{.Agda}，只需对每个 `x`{.Agda} 证明 `x ∈ˢ rank A`{.Agda} 与 `x ∈ˢ A`{.Agda} 的真值相等。对零化命题的真值，逻辑等价就够了，这是 `hProp♯≡`{.Agda}。两个方向分别是 `toA`{.Agda} 与 `fromA`{.Agda}。
 <!--ja-->
-`A`{.Agda} を順序数とする。`extensionalV`{.Agda} により、各 `x`{.Agda} について `x ∈ˢ rank A`{.Agda} と `x ∈ˢ A`{.Agda} の真理値が等しいことを示せば十分である。零化命題の真理値については、`Ω♯⁺≡`{.Agda} により論理的同値で足りる。二つの含意が `toA`{.Agda} と `fromA`{.Agda} である。
+`A`{.Agda} を順序数とする。`extensionalV`{.Agda} により、各 `x`{.Agda} について `x ∈ˢ rank A`{.Agda} と `x ∈ˢ A`{.Agda} の真理値が等しいことを示せば十分である。零化命題の真理値については、`hProp♯≡`{.Agda} により論理的同値で足りる。二つの含意が `toA`{.Agda} と `fromA`{.Agda} である。
 <!--/-->
 
 ```agda
-  step A IH ordA = extensionalV (λ x → Ω♯⁺≡ (toA x) (fromA x))
+  step A IH ordA = extensionalV (λ x → hProp♯≡ (toA x) (fromA x))
     where
 ```
 

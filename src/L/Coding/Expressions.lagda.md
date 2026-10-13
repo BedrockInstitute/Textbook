@@ -28,7 +28,7 @@ module L.Coding.Expressions {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; ∣_∣♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; Formula; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇∈ )
@@ -651,17 +651,17 @@ The set `s`{.Agda} is the first component of `c`{.Agda}, and `δ`{.Agda} is the 
 ```
 
 <!--en-->
-**Theorem** (`adequate`{.Agda}) The two directions assemble into an identification of truth values. Satisfaction of `read e ρ q`{.Agda} equals the proposition that the entry at `q`{.Agda} is the value of `e`{.Agda}, packaged as `PairIs`{.Agda}. The proof sends the two implications `out`{.Agda} and `into`{.Agda} to a path by `Ω♯⁺≡`{.Agda}.
+**Theorem** (`adequate`{.Agda}) The two directions assemble into an identification of truth values. Satisfaction of `read e ρ q`{.Agda} equals the proposition that the entry at `q`{.Agda} is the value of `e`{.Agda}, packaged as `PairIs`{.Agda}. The proof sends the two implications `out`{.Agda} and `into`{.Agda} to a path by `hProp♯≡`{.Agda}.
 <!--zh-->
-**定理** (`adequate`{.Agda}) 两个方向合成为真值之间的一个等同。`read e ρ q`{.Agda} 的满足关系等于命题「`q`{.Agda} 处的元素是 `e`{.Agda} 的值」，后者封装为 `PairIs`{.Agda}。证明用 `Ω♯⁺≡`{.Agda} 把两个蕴含 `out`{.Agda} 与 `into`{.Agda} 变成一条路径。
+**定理** (`adequate`{.Agda}) 两个方向合成为真值之间的一个等同。`read e ρ q`{.Agda} 的满足关系等于命题「`q`{.Agda} 处的元素是 `e`{.Agda} 的值」，后者封装为 `PairIs`{.Agda}。证明用 `hProp♯≡`{.Agda} 把两个蕴含 `out`{.Agda} 与 `into`{.Agda} 变成一条路径。
 <!--ja-->
-**定理** (`adequate`{.Agda}) 二つの向きは、真理値の間の同一視にまとまる。`read e ρ q`{.Agda} の充足は、`q`{.Agda} の要素が `e`{.Agda} の値であるという命題に等しく、この命題は `PairIs`{.Agda} として包まれる。証明は、二つの含意 `out`{.Agda} と `into`{.Agda} を `Ω♯⁺≡`{.Agda} でパスに変える。
+**定理** (`adequate`{.Agda}) 二つの向きは、真理値の間の同一視にまとまる。`read e ρ q`{.Agda} の充足は、`q`{.Agda} の要素が `e`{.Agda} の値であるという命題に等しく、この命題は `PairIs`{.Agda} として包まれる。証明は、二つの含意 `out`{.Agda} と `into`{.Agda} を `hProp♯≡`{.Agda} でパスに変える。
 <!--/-->
 
 ```agda
   adequate : ∀ {n m} (e : Expr n) (ρ : Fin n → Fin m) (q : Fin m) (γ : Vec S m)
             → (γ ⊨ read e ρ q) ≡ PairIs ((lookup q γ) .fst) (value e (λ i → (lookup (ρ i) γ) .fst))
-  adequate e ρ q γ = Ω♯⁺≡ (out e ρ q γ) (into e ρ q γ)
+  adequate e ρ q γ = hProp♯≡ (out e ρ q γ) (into e ρ q γ)
 ```
 
 <!--en-->

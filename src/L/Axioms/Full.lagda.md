@@ -30,7 +30,7 @@ module L.Axioms.Full {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizin
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; module Connectives )
+  using ( hProp♯; ⟨_⟩♯; hProp♯≡; ∣_∣♯; rec♯; map♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( con; Formula; ∃̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
@@ -261,17 +261,17 @@ Let `x`{.Agda} be an element of `a`{.Agda}. By `transIn`{.Agda}, `x`{.Agda} belo
 ```
 
 <!--en-->
-The two classes both have the form "belongs to `a`{.Agda} and satisfies a formula". Function extensionality and `Ω♯⁺≡`{.Agda} reduce their equality to two implications at each `x`{.Agda}. In both the first component, the membership in `a`{.Agda}, is kept, and the second is transported along `bridge x`{.Agda} forward or backward.
+The two classes both have the form "belongs to `a`{.Agda} and satisfies a formula". Function extensionality and `hProp♯≡`{.Agda} reduce their equality to two implications at each `x`{.Agda}. In both the first component, the membership in `a`{.Agda}, is kept, and the second is transported along `bridge x`{.Agda} forward or backward.
 <!--zh-->
-两个类的形式相同：「属于 `a`{.Agda} 且满足某个公式」。函数外延性与 `Ω♯⁺≡`{.Agda} 把它们的相等化为每个 `x`{.Agda} 处的两个蕴涵。在两个蕴涵中，第一分量，即属于 `a`{.Agda}，保持不变，第二分量沿 `bridge x`{.Agda} 正向或反向传输。
+两个类的形式相同：「属于 `a`{.Agda} 且满足某个公式」。函数外延性与 `hProp♯≡`{.Agda} 把它们的相等化为每个 `x`{.Agda} 处的两个蕴涵。在两个蕴涵中，第一分量，即属于 `a`{.Agda}，保持不变，第二分量沿 `bridge x`{.Agda} 正向或反向传输。
 <!--ja-->
-二つのクラスはどちらも「`a`{.Agda} に属し、ある論理式を満たす」という形をしている。関数外延性と `Ω♯⁺≡`{.Agda} により、それらの等式は各 `x`{.Agda} での二つの含意に帰着する。どちらでも第一成分、つまり `a`{.Agda} への所属は保たれ、第二成分は `bridge x`{.Agda} に沿って順方向または逆方向に輸送される。
+二つのクラスはどちらも「`a`{.Agda} に属し、ある論理式を満たす」という形をしている。関数外延性と `hProp♯≡`{.Agda} により、それらの等式は各 `x`{.Agda} での二つの含意に帰着する。どちらでも第一成分、つまり `a`{.Agda} への所属は保たれ、第二成分は `bridge x`{.Agda} に沿って順方向または逆方向に輸送される。
 <!--/-->
 
 ```agda
   Q≡ : (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))
      ≡ (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ relativize c φ))
-  Q≡ = funExt (λ x → Ω♯⁺≡
+  Q≡ = funExt (λ x → hProp♯≡
     (λ h → h .fst , subst ⟨_⟩♯ (bridge x (h .fst)) (h .snd))
     (λ h → h .fst , subst ⟨_⟩♯ (sym (bridge x (h .fst))) (h .snd)))
 ```
@@ -357,7 +357,7 @@ The class `Image`{.Agda} assigns to `y`{.Agda} the truth value that some `x`{.Ag
 <!--/-->
 
 ```agda
-    Image : S → Ω♯⁺ ℓ
+    Image : S → hProp♯ ℓ (ℓ-suc ℓ)
     Image y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)
 ```
 
@@ -383,21 +383,21 @@ The bounded image restricts the same description to the stage: `y`{.Agda} belong
 <!--/-->
 
 ```agda
-    BoundedImage : S → Ω♯⁺ ℓ
+    BoundedImage : S → hProp♯ ℓ (ℓ-suc ℓ)
     BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨ imageFo)
 ```
 
 <!--en-->
-The two classes are equal because they are functions into the null propositions, so function extensionality and `Ω♯⁺≡`{.Agda} reduce the equality to two implications at each `y`{.Agda}, named `into`{.Agda} and `out`{.Agda}.
+The two classes are equal because they are functions into the null propositions, so function extensionality and `hProp♯≡`{.Agda} reduce the equality to two implications at each `y`{.Agda}, named `into`{.Agda} and `out`{.Agda}.
 <!--zh-->
-两个类相等，因为它们是到零化命题的函数，于是函数外延性与 `Ω♯⁺≡`{.Agda} 把相等化为每个 `y`{.Agda} 处的两个蕴涵，分别命名为 `into`{.Agda} 与 `out`{.Agda}。
+两个类相等，因为它们是到零化命题的函数，于是函数外延性与 `hProp♯≡`{.Agda} 把相等化为每个 `y`{.Agda} 处的两个蕴涵，分别命名为 `into`{.Agda} 与 `out`{.Agda}。
 <!--ja-->
-二つのクラスは零化命題への関数なので、関数外延性と `Ω♯⁺≡`{.Agda} により等式は各 `y`{.Agda} での二つの含意に帰着する。それらを `into`{.Agda} と `out`{.Agda} と名付ける。
+二つのクラスは零化命題への関数なので、関数外延性と `hProp♯≡`{.Agda} により等式は各 `y`{.Agda} での二つの含意に帰着する。それらを `into`{.Agda} と `out`{.Agda} と名付ける。
 <!--/-->
 
 ```agda
     Q≡ : Image ≡ BoundedImage
-    Q≡ = funExt (λ y → Ω♯⁺≡ (into y) (out y))
+    Q≡ = funExt (λ y → hProp♯≡ (into y) (out y))
       where
 ```
 

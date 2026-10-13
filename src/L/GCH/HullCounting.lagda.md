@@ -30,7 +30,7 @@ module L.GCH.HullCounting {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Re
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
+  using ( isNull; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
         ; extract; stable→null )
 open import Base.InternalClassical using ( byCasesˢ; hasSize )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -2237,24 +2237,24 @@ The converse first removes the pin by `pin-out`{.Agda}, then reads the formula b
 **Construction** (`GWit`{.Agda} `GW`{.Agda})
 
 - `GWit`{.Agda} The type `GWit p z`{.Agda} of triples `s`{.Agda}, `e`{.Agda} with a proof that `p`{.Agda} is the ordered pair of `s`{.Agda} and `e`{.Agda} and a proof of `B.LeastWitness Z e s z`{.Agda}.
-- `GW`{.Agda} The truth value `GW p z`{.Agda}, the truncation of `GWit p z`{.Agda} as a null proposition of `Ω♯⁺ ℓ`{.Agda}, which records only that such a triple exists.
+- `GW`{.Agda} The truth value `GW p z`{.Agda}, the truncation of `GWit p z`{.Agda} as a null proposition of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, which records only that such a triple exists.
 <!--zh-->
 **构造** (`GWit`{.Agda} `GW`{.Agda})
 
 - `GWit`{.Agda} 类型 `GWit p z`{.Agda}，由三元组 `s`{.Agda}、`e`{.Agda} 连同「`p`{.Agda} 是 `s`{.Agda} 与 `e`{.Agda} 所成有序对」的证明，以及 `B.LeastWitness Z e s z`{.Agda} 的证明组成。
-- `GW`{.Agda} 真值 `GW p z`{.Agda}，即 `GWit p z`{.Agda} 作为 `Ω♯⁺ ℓ`{.Agda} 的零化命题的截断，只记录这样的三元组存在。
+- `GW`{.Agda} 真值 `GW p z`{.Agda}，即 `GWit p z`{.Agda} 作为 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的零化命题的截断，只记录这样的三元组存在。
 <!--ja-->
 **構成** (`GWit`{.Agda} `GW`{.Agda})
 
 - `GWit`{.Agda} 型 `GWit p z`{.Agda} は、`s`{.Agda}、`e`{.Agda} の組に、`p`{.Agda} が `s`{.Agda} と `e`{.Agda} の順序対であることの証明と `B.LeastWitness Z e s z`{.Agda} の証明を添えたものの型である。
-- `GW`{.Agda} 真理値 `GW p z`{.Agda} は `GWit p z`{.Agda} の切り詰めを `Ω♯⁺ ℓ`{.Agda} の零化命題としたもので、そのような組が存在することだけを記録する。
+- `GW`{.Agda} 真理値 `GW p z`{.Agda} は `GWit p z`{.Agda} の切り詰めを `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の零化命題としたもので、そのような組が存在することだけを記録する。
 <!--/-->
 
 ```agda
     GWit : (p z : S) → Type (ℓ-suc ℓ)
     GWit p z = Σ[ s ∶ S ] Σ[ e ∶ S ] ((p .fst ≡ pr (s .fst) (e .fst)) × B.LeastWitness Z e s z)
 
-    GW : (p z : S) → Ω♯⁺ ℓ
+    GW : (p z : S) → hProp♯ ℓ (ℓ-suc ℓ)
     GW p z = ∥ GWit p z ∥♯ₚ[ ℓ ] , null∥∥♯ _
 ```
 
@@ -2811,33 +2811,33 @@ The set `PB`{.Agda} is constructible, so it lies in a stage, and `LeastPre`{.Agd
 
 By `counted`{.Agda}, each step has a code of an injection into `κ`{.Agda}, but only as a sheaf existential. To glue the injections for all `n`{.Agda} we need the codes as data, and a sheaf existential cannot be opened to produce data. We therefore locate the codes. For each `n`{.Agda} we find, as data, the least stage index at which a code for `hullStep n`{.Agda} appears, and a bounding ordinal above all these indices gives one stage `Lset γ`{.Agda} that contains a code for every step.
 
-**Definition** (`HoldsAt`{.Agda}) For a number `n`{.Agda} and an ordinal `σ`{.Agda}, the truth value `HoldsAt n σ`{.Agda} says that the stage `Lset σ`{.Agda} contains a code of an injection of `hullStep n`{.Agda} into `κ`{.Agda}. The quantification over the codes in `S`{.Agda} makes it a null proposition of `Ω♯⁺ ℓ`{.Agda}, one level above `ℓ`{.Agda}.
+**Definition** (`HoldsAt`{.Agda}) For a number `n`{.Agda} and an ordinal `σ`{.Agda}, the truth value `HoldsAt n σ`{.Agda} says that the stage `Lset σ`{.Agda} contains a code of an injection of `hullStep n`{.Agda} into `κ`{.Agda}. The quantification over the codes in `S`{.Agda} makes it a null proposition of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, one level above `ℓ`{.Agda}.
 <!--zh-->
 ### 编码的公共层
 
 由 `counted`{.Agda}，每一步都有到 `κ`{.Agda} 的单射的码，但只是层化存在量化。要对所有 `n`{.Agda} 粘合这些单射，需要把码作为数据，而层化存在量化不能被打开去产生数据。因此我们去定位这些码。对每个 `n`{.Agda}，我们作为数据求出出现 `hullStep n`{.Agda} 的码的最小层索引，再用一个位于所有这些索引之上的上界序数，得到含有每一步的码的同一个层 `Lset γ`{.Agda}。
 
-**定义** (`HoldsAt`{.Agda}) 对数 `n`{.Agda} 与序数 `σ`{.Agda}，真值 `HoldsAt n σ`{.Agda} 说层 `Lset σ`{.Agda} 含有 `hullStep n`{.Agda} 到 `κ`{.Agda} 的单射的码。对 `S`{.Agda} 中的码作量化，使它成为 `Ω♯⁺ ℓ`{.Agda} 的零化命题，比 `ℓ`{.Agda} 高一级。
+**定义** (`HoldsAt`{.Agda}) 对数 `n`{.Agda} 与序数 `σ`{.Agda}，真值 `HoldsAt n σ`{.Agda} 说层 `Lset σ`{.Agda} 含有 `hullStep n`{.Agda} 到 `κ`{.Agda} 的单射的码。对 `S`{.Agda} 中的码作量化，使它成为 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的零化命题，比 `ℓ`{.Agda} 高一级。
 <!--ja-->
 ### 符号のための共通の段階
 
 `counted`{.Agda} により、各ステップは `κ`{.Agda} への単射の符号をもつが、それは層化存在量化としてにすぎない。すべての `n`{.Agda} について単射を貼り合わせるには符号をデータとして得る必要があり、層化存在量化を開いてデータを得ることはできない。そこで符号の位置を突き止める。各 `n`{.Agda} について、`hullStep n`{.Agda} の符号が現れる最小の段階の添字をデータとして求め、それらすべての添字より上にある上界順序数によって、すべてのステップの符号を含む一つの段階 `Lset γ`{.Agda} を得る。
 
-**定義** (`HoldsAt`{.Agda}) 数 `n`{.Agda} と順序数 `σ`{.Agda} について、真理値 `HoldsAt n σ`{.Agda} は、段階 `Lset σ`{.Agda} が `hullStep n`{.Agda} から `κ`{.Agda} への単射の符号を含むことを述べる。`S`{.Agda} の符号に関する量化により、これは `Ω♯⁺ ℓ`{.Agda} の零化命題、すなわち `ℓ`{.Agda} より一つ上のレベルの命題になる。
+**定義** (`HoldsAt`{.Agda}) 数 `n`{.Agda} と順序数 `σ`{.Agda} について、真理値 `HoldsAt n σ`{.Agda} は、段階 `Lset σ`{.Agda} が `hullStep n`{.Agda} から `κ`{.Agda} への単射の符号を含むことを述べる。`S`{.Agda} の符号に関する量化により、これは `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の零化命題、すなわち `ℓ`{.Agda} より一つ上のレベルの命題になる。
 <!--/-->
 
 ```agda
-  HoldsAt : ℕ → V♯ → Ω♯⁺ ℓ
+  HoldsAt : ℕ → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
   HoldsAt n σ = ∥ Σ[ F ∶ S ] ((F .fst ∈ᵗ Lset σ) × InjCode F (hullStep n) κ) ∥♯ₚ[ ℓ ]
               , null∥∥♯ _
 ```
 
 <!--en-->
-**Lemma** (`stableHoldsAt`{.Agda}) Under the description principle, `HoldsAt n σ`{.Agda} is stable. It is a sheaf existential over the constructible sets, and its body is stable: membership by the stability of membership in the hierarchy in the stable reading, and the code of an injection by `stableInjCode`{.Agda}. So `stable∃L`{.Agda} applies, with the body packaged as a truth value `Body`{.Agda} of `Ω♯⁺ ℓ`{.Agda}, null because it is stable.
+**Lemma** (`stableHoldsAt`{.Agda}) Under the description principle, `HoldsAt n σ`{.Agda} is stable. It is a sheaf existential over the constructible sets, and its body is stable: membership by the stability of membership in the hierarchy in the stable reading, and the code of an injection by `stableInjCode`{.Agda}. So `stable∃L`{.Agda} applies, with the body packaged as a truth value `Body`{.Agda} of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, null because it is stable.
 <!--zh-->
-**引理** (`stableHoldsAt`{.Agda}) 在描述原理之下，`HoldsAt n σ`{.Agda} 是稳定的。它是可构造集合上的层化存在量化，而它的主体是稳定的：成员关系由累积层级中成员关系的稳定性 (来自稳定读法)，单射的编码由 `stableInjCode`{.Agda}。于是 `stable∃L`{.Agda} 适用，其中主体被打包成 `Ω♯⁺ ℓ`{.Agda} 的真值 `Body`{.Agda}，它因稳定而是零化的。
+**引理** (`stableHoldsAt`{.Agda}) 在描述原理之下，`HoldsAt n σ`{.Agda} 是稳定的。它是可构造集合上的层化存在量化，而它的主体是稳定的：成员关系由累积层级中成员关系的稳定性 (来自稳定读法)，单射的编码由 `stableInjCode`{.Agda}。于是 `stable∃L`{.Agda} 适用，其中主体被打包成 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值 `Body`{.Agda}，它因稳定而是零化的。
 <!--ja-->
-**補題** (`stableHoldsAt`{.Agda}) 記述原理のもとで、`HoldsAt n σ`{.Agda} は安定である。これは構成可能集合上の層化存在量化であり、その本体は安定である。帰属は階層での帰属の安定性 (安定な読み方による) により、単射の符号は `stableInjCode`{.Agda} による。そこで本体を `Ω♯⁺ ℓ`{.Agda} の真理値 `Body`{.Agda} としてまとめれば (安定なので零化命題である)、`stable∃L`{.Agda} が使える。
+**補題** (`stableHoldsAt`{.Agda}) 記述原理のもとで、`HoldsAt n σ`{.Agda} は安定である。これは構成可能集合上の層化存在量化であり、その本体は安定である。帰属は階層での帰属の安定性 (安定な読み方による) により、単射の符号は `stableInjCode`{.Agda} による。そこで本体を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値 `Body`{.Agda} としてまとめれば (安定なので零化命題である)、`stable∃L`{.Agda} が使える。
 <!--/-->
 
 ```agda
@@ -2872,7 +2872,7 @@ The truth value `Body F`{.Agda} is the body with two certificates: it is a propo
 <!--/-->
 
 ```agda
-    Body : S → Ω♯⁺ ℓ
+    Body : S → hProp♯ ℓ (ℓ-suc ℓ)
     Body F = (In F , isProp× ((F .fst ∈ Lset σ) .fst .snd) (isPropInjCode F (hullStep n) κ))
            , stable→null ℓ (In F , isProp× ((F .fst ∈ Lset σ) .fst .snd) (isPropInjCode F (hullStep n) κ)) (stab F)
 ```
@@ -3130,15 +3130,15 @@ The reading `Iter-out`{.Agda} is the converse, in the sense of a sheaf existenti
 ```
 
 <!--en-->
-**Definition** (`TabP`{.Agda}) The same condition as a truth value of `Ω♯⁺ ℓ`{.Agda}: the conjunction `_∧̃_`{.Agda} of membership in `Lset γ`{.Agda} with the null sheaf existential.
+**Definition** (`TabP`{.Agda}) The same condition as a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}: the conjunction `_∧̃_`{.Agda} of membership in `Lset γ`{.Agda} with the null sheaf existential.
 <!--zh-->
-**定义** (`TabP`{.Agda}) 同一条件，作为 `Ω♯⁺ ℓ`{.Agda} 的真值：属于 `Lset γ`{.Agda} 与零化的层化存在量化的合取 `_∧̃_`{.Agda}。
+**定义** (`TabP`{.Agda}) 同一条件，作为 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值：属于 `Lset γ`{.Agda} 与零化的层化存在量化的合取 `_∧̃_`{.Agda}。
 <!--ja-->
-**定義** (`TabP`{.Agda}) 同じ条件を `Ω♯⁺ ℓ`{.Agda} の真理値として表したもの。`Lset γ`{.Agda} への帰属と零化的な層化存在量化の連言 `_∧̃_`{.Agda} である。
+**定義** (`TabP`{.Agda}) 同じ条件を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値として表したもの。`Lset γ`{.Agda} への帰属と零化的な層化存在量化の連言 `_∧̃_`{.Agda} である。
 <!--/-->
 
 ```agda
-  TabP : (F n : S) → Ω♯⁺ ℓ
+  TabP : (F n : S) → hProp♯ ℓ (ℓ-suc ℓ)
   TabP F n = (F .fst ∈ Lset γ)
            ∧̃ (∥ Σ[ Zn ∶ S ] (Holds Iter n Zn × InjCode F Zn κ) ∥♯ₚ[ ℓ ] , null∥∥♯ _)
 ```
@@ -3505,15 +3505,15 @@ The table `Te`{.Agda} lists a code for every step. An element `z`{.Agda} of the 
 ```
 
 <!--en-->
-The truth value `FinWit p z`{.Agda} is the sheaf existential of `FinW p z`{.Agda}, a null proposition of `Ω♯⁺ ℓ`{.Agda} that records only that such data exist.
+The truth value `FinWit p z`{.Agda} is the sheaf existential of `FinW p z`{.Agda}, a null proposition of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} that records only that such data exist.
 <!--zh-->
-真值 `FinWit p z`{.Agda} 是 `FinW p z`{.Agda} 的层化存在量化，是 `Ω♯⁺ ℓ`{.Agda} 的零化命题，只记录这样的数据存在。
+真值 `FinWit p z`{.Agda} 是 `FinW p z`{.Agda} 的层化存在量化，是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的零化命题，只记录这样的数据存在。
 <!--ja-->
-真理値 `FinWit p z`{.Agda} は `FinW p z`{.Agda} の層化存在量化であり、そのようなデータが存在することだけを記録する `Ω♯⁺ ℓ`{.Agda} の零化命題である。
+真理値 `FinWit p z`{.Agda} は `FinW p z`{.Agda} の層化存在量化であり、そのようなデータが存在することだけを記録する `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の零化命題である。
 <!--/-->
 
 ```agda
-  FinWit : (p z : S) → Ω♯⁺ ℓ
+  FinWit : (p z : S) → hProp♯ ℓ (ℓ-suc ℓ)
   FinWit p z = ∥ FinW p z ∥♯ₚ[ ℓ ] , null∥∥♯ _
 ```
 

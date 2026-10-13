@@ -30,7 +30,7 @@ module L.Definability {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
+  using ( hProp♯; ⟨_⟩♯; hProp♯≡; ∣_∣♯; rec♯; map♯; null¬; module Connectives )
 open import Base.InternalClassical using ( ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
 open import FOL.Syntax
@@ -181,7 +181,7 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 <!--/-->
 
 ```agda
-    allS : (B : SM → Ω♯⁺ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
+    allS : (B : SM → hProp♯ ℓ (ℓ-suc ℓ)) → ((x : SM) → hasSize ℓ (B x .fst))
          → hasSize ℓ ((∀̃[ x ∶ SM ] B x) .fst)
 ```
 
@@ -209,7 +209,7 @@ The truth value of a formula lives at level `ℓ-suc ℓ`{.Agda}, because its qu
 <!--/-->
 
 ```agda
-    someS : (B : SM → Ω♯⁺ ℓ) → ((x : SM) → hasSize ℓ (B x .fst))
+    someS : (B : SM → hProp♯ ℓ (ℓ-suc ℓ)) → ((x : SM) → hasSize ℓ (B x .fst))
           → hasSize ℓ ((∃̃[ x ∶ SM ] B x) .fst)
 ```
 
@@ -462,17 +462,17 @@ Dually, a bounded existential quantifier is an existential quantifier of a conju
 ```
 
 <!--en-->
-**Lemma** (`defSet-mem`{.Agda}) This is the membership theorem. A member `⟪ A ⟫↪ m`{.Agda} of `A`{.Agda} belongs to `defSet φ`{.Agda} exactly when `φ`{.Agda} is satisfied in the induced structure at `m`{.Agda}. By `Ω♯⁺≡`{.Agda}, the equality of the two truth values follows from an implication in each direction.
+**Lemma** (`defSet-mem`{.Agda}) This is the membership theorem. A member `⟪ A ⟫↪ m`{.Agda} of `A`{.Agda} belongs to `defSet φ`{.Agda} exactly when `φ`{.Agda} is satisfied in the induced structure at `m`{.Agda}. By `hProp♯≡`{.Agda}, the equality of the two truth values follows from an implication in each direction.
 <!--zh-->
-**引理** (`defSet-mem`{.Agda}) 这是成员关系定理。`A`{.Agda} 的成员 `⟪ A ⟫↪ m`{.Agda} 属于 `defSet φ`{.Agda}，当且仅当 `φ`{.Agda} 在诱导结构中于 `m`{.Agda} 处被满足。由 `Ω♯⁺≡`{.Agda}，两个真值的相等由两个方向的蕴涵得到。
+**引理** (`defSet-mem`{.Agda}) 这是成员关系定理。`A`{.Agda} 的成员 `⟪ A ⟫↪ m`{.Agda} 属于 `defSet φ`{.Agda}，当且仅当 `φ`{.Agda} 在诱导结构中于 `m`{.Agda} 处被满足。由 `hProp♯≡`{.Agda}，两个真值的相等由两个方向的蕴涵得到。
 <!--ja-->
-**補題** (`defSet-mem`{.Agda}) これが帰属関係の定理である。`A`{.Agda} の成員 `⟪ A ⟫↪ m`{.Agda} が `defSet φ`{.Agda} に属するのは、`φ`{.Agda} が誘導された構造の `m`{.Agda} で充足されるとき、かつそのときに限る。`Ω♯⁺≡`{.Agda} により、二つの真理値の等式は各向きの含意から従う。
+**補題** (`defSet-mem`{.Agda}) これが帰属関係の定理である。`A`{.Agda} の成員 `⟪ A ⟫↪ m`{.Agda} が `defSet φ`{.Agda} に属するのは、`φ`{.Agda} が誘導された構造の `m`{.Agda} で充足されるとき、かつそのときに限る。`hProp♯≡`{.Agda} により、二つの真理値の等式は各向きの含意から従う。
 <!--/-->
 
 ```agda
   defSet-mem : (φ : Formula ⟪ A ⟫ 1) (m : ⟪ A ⟫)
              → (⟪ A ⟫↪ m ∈ˢ defSet φ) ≡ ((ι m ∷ []) ⊨ᵐ φ)
-  defSet-mem φ m = Ω♯⁺≡ fwd bwd
+  defSet-mem φ m = hProp♯≡ fwd bwd
     where
 ```
 

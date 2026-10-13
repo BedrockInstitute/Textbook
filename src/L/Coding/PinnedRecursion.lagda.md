@@ -30,7 +30,7 @@ module L.Coding.PinnedRecursion {ℓ : Level} (ds : Description ℓ) (Ω♯r : �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; recΩ )
+  using ( hProp♯; ⟨_⟩♯; ∥_∥♯[_]; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇∈; ∀̇∈; ∃̇_; ∀̇_ )
@@ -1422,16 +1422,16 @@ The module `RR`{.Agda} reads and writes the relations of the ten tags in this fr
 ```
 
 <!--en-->
-The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is stated first as a truth value `GoalΩ`{.Agda} of the sheaf logic, an element of `Ω♯⁺ ℓ`{.Agda}, and then as the type `Goal`{.Agda} of its proofs. Being a truth value of the sheaf logic is what lets a sheaf existential be eliminated into the goal.
+The goal is that the relation of tag `k`{.Agda} holds in `frame`{.Agda}. It is stated first as a truth value `GoalΩ`{.Agda} of the sheaf logic, an element of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, and then as the type `Goal`{.Agda} of its proofs. Being a truth value of the sheaf logic is what lets a sheaf existential be eliminated into the goal.
 <!--zh-->
-目标是标签 `k`{.Agda} 的关系在 `frame`{.Agda} 中成立。它先被陈述为[层]{.term-ref #sheaf}逻辑的真值 `GoalΩ`{.Agda}，即 `Ω♯⁺ ℓ`{.Agda} 的元素，再被陈述为其证明的类型 `Goal`{.Agda}。正因为它是[层]{.term-ref #sheaf}逻辑的真值，层化存在量化才能被消去到这个目标上。
+目标是标签 `k`{.Agda} 的关系在 `frame`{.Agda} 中成立。它先被陈述为[层]{.term-ref #sheaf}逻辑的真值 `GoalΩ`{.Agda}，即 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的元素，再被陈述为其证明的类型 `Goal`{.Agda}。正因为它是[层]{.term-ref #sheaf}逻辑的真值，层化存在量化才能被消去到这个目标上。
 <!--ja-->
-目標は、タグ `k`{.Agda} の関係が `frame`{.Agda} で成り立つことである。これはまず層の論理の真理値 `GoalΩ`{.Agda}、すなわち `Ω♯⁺ ℓ`{.Agda} の要素として述べられ、次にその証明の型 `Goal`{.Agda} として述べられる。層の論理の真理値であるからこそ、層化存在量化をこの目標へ消去できる。
+目標は、タグ `k`{.Agda} の関係が `frame`{.Agda} で成り立つことである。これはまず層の論理の真理値 `GoalΩ`{.Agda}、すなわち `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の要素として述べられ、次にその証明の型 `Goal`{.Agda} として述べられる。層の論理の真理値であるからこそ、層化存在量化をこの目標へ消去できる。
 <!--/-->
 
 
 ```agda
-        GoalΩ : Ω♯⁺ ℓ
+        GoalΩ : hProp♯ ℓ (ℓ-suc ℓ)
         GoalΩ = frame ⊨ R.relN (toℕ k)
 
         Goal : Type (ℓ-suc ℓ)

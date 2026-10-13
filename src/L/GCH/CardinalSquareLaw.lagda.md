@@ -30,7 +30,7 @@ module L.GCH.CardinalSquareLaw {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives
+  using ( isNull; null∧; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives
         ; absurd♯; extract )
 open import Base.InternalClassical using ( byCasesˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -602,15 +602,15 @@ LtWit p q = Σ[ a ∶ S ] Σ[ b ∶ S ] Σ[ c ∶ S ] Σ[ d ∶ S ] Σ[ m ∶ S 
 ```
 
 <!--en-->
-**Definition** (`LtP`{.Agda}) The order itself asserts that such witnesses exist, as a sheaf existential. This is a null proposition, hence a truth value of the structure in `Ω♯⁺ ℓ`{.Agda}.
+**Definition** (`LtP`{.Agda}) The order itself asserts that such witnesses exist, as a sheaf existential. This is a null proposition, hence a truth value of the structure in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}.
 <!--zh-->
-**定义** (`LtP`{.Agda}) 序本身断言这样的见证存在，取层化存在量化的形式。这是零化命题，因而是该结构在 `Ω♯⁺ ℓ`{.Agda} 中的真值。
+**定义** (`LtP`{.Agda}) 序本身断言这样的见证存在，取层化存在量化的形式。这是零化命题，因而是该结构在 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的真值。
 <!--ja-->
-**定義** (`LtP`{.Agda}) 順序そのものは、そのような証人が存在することを層化存在量化として主張する。これは零化命題であり、したがって構造の `Ω♯⁺ ℓ`{.Agda} における真理値である。
+**定義** (`LtP`{.Agda}) 順序そのものは、そのような証人が存在することを層化存在量化として主張する。これは零化命題であり、したがって構造の `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} における真理値である。
 <!--/-->
 
 ```agda
-LtP : V♯ → V♯ → Ω♯⁺ ℓ
+LtP : V♯ → V♯ → hProp♯ ℓ (ℓ-suc ℓ)
 LtP p q = ∥ LtWit p q ∥♯ₚ[ ℓ ] , null∥∥♯ _
 ```
 

@@ -30,7 +30,7 @@ module L.Coding.EnvironmentTower {ℓ : Level} (ds : Description ℓ) (Ω♯r : 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; Ω♯⁺≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; null∥∥♯; null⊥
+  using ( ⟨_⟩♯; hProp♯≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; null∥∥♯; null⊥
         ; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
@@ -447,17 +447,17 @@ To prove `Eq`{.Agda}, we open the agreement module `Ambient`{.Agda} at the four-
 ```
 
 <!--en-->
-Extensionality inside the constructible universe, `extensionalL`{.Agda}, turns two sets with the same members into an equation. The pair of implications `into`{.Agda} and `outof`{.Agda} becomes an equation of membership truth values by `Ω♯⁺≡`{.Agda}, which is what `extensionalL`{.Agda} asks for.
+Extensionality inside the constructible universe, `extensionalL`{.Agda}, turns two sets with the same members into an equation. The pair of implications `into`{.Agda} and `outof`{.Agda} becomes an equation of membership truth values by `hProp♯≡`{.Agda}, which is what `extensionalL`{.Agda} asks for.
 <!--zh-->
-可构造宇宙内部的外延性 `extensionalL`{.Agda} 把成员相同的两个集合变成等式。蕴涵对 `into`{.Agda} 与 `outof`{.Agda} 经 `Ω♯⁺≡`{.Agda} 变成成员关系真值之间的等式，这正是 `extensionalL`{.Agda} 所要求的。
+可构造宇宙内部的外延性 `extensionalL`{.Agda} 把成员相同的两个集合变成等式。蕴涵对 `into`{.Agda} 与 `outof`{.Agda} 经 `hProp♯≡`{.Agda} 变成成员关系真值之间的等式，这正是 `extensionalL`{.Agda} 所要求的。
 <!--ja-->
-構成可能宇宙内部の外延性 `extensionalL`{.Agda} は、同じ要素をもつ二つの集合を等式にする。含意の対 `into`{.Agda} と `outof`{.Agda} は `Ω♯⁺≡`{.Agda} によって所属の真理値の間の等式になり、これが `extensionalL`{.Agda} の求めるものである。
+構成可能宇宙内部の外延性 `extensionalL`{.Agda} は、同じ要素をもつ二つの集合を等式にする。含意の対 `into`{.Agda} と `outof`{.Agda} は `hProp♯≡`{.Agda} によって所属の真理値の間の等式になり、これが `extensionalL`{.Agda} の求めるものである。
 <!--/-->
 
 ```agda
             Eq : F .fst ≡ (envSet W (lower k)) .fst
             Eq = cong (λ p → p .fst) (extensionalL {a = F} {b = envSet W (lower k)}
-              (λ z → Ω♯⁺≡ (Am.into z) (Am.outof z)))
+              (λ z → hProp♯≡ (Am.into z) (Am.outof z)))
 ```
 
 </div>

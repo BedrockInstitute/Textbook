@@ -29,7 +29,7 @@ module L.GCH.BoundedSubset {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯R
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∣_∣♯; rec♯ )
+open import Base.DoubleNegationSheaf using ( hProp♯≡; ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionalV )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ⁅_⁆s )
@@ -313,16 +313,16 @@ To count the start set we need the same union presented inside the constructible
 ```
 
 <!--en-->
-**Lemma** (`Xʟ-eq`{.Agda}) The internal union `Xʟ`{.Agda} has the same underlying set as `X`{.Agda}. **Proof** By extensionality of `V♯`{.Agda} (`extensionalV`{.Agda}) it suffices to compare memberships, and two truth values in [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} are equal when each implies the other (`Ω♯⁺≡`{.Agda}). So we prove the two implications `fwd`{.Agda} and `bwd`{.Agda}.
+**Lemma** (`Xʟ-eq`{.Agda}) The internal union `Xʟ`{.Agda} has the same underlying set as `X`{.Agda}. **Proof** By extensionality of `V♯`{.Agda} (`extensionalV`{.Agda}) it suffices to compare memberships, and two truth values in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} are equal when each implies the other (`hProp♯≡`{.Agda}). So we prove the two implications `fwd`{.Agda} and `bwd`{.Agda}.
 <!--zh-->
-**引理** (`Xʟ-eq`{.Agda}) 内部并 `Xʟ`{.Agda} 与 `X`{.Agda} 有相同的底层集合。**证明** 由 `V♯`{.Agda} 的外延性 (`extensionalV`{.Agda})，只需比较成员关系，而 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} 中的两个真值若互相蕴涵则相等 (`Ω♯⁺≡`{.Agda})。所以我们证明两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
+**引理** (`Xʟ-eq`{.Agda}) 内部并 `Xʟ`{.Agda} 与 `X`{.Agda} 有相同的底层集合。**证明** 由 `V♯`{.Agda} 的外延性 (`extensionalV`{.Agda})，只需比较成员关系，而 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的两个真值若互相蕴涵则相等 (`hProp♯≡`{.Agda})。所以我们证明两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
 <!--ja-->
-**補題** (`Xʟ-eq`{.Agda}) 内部の合併 `Xʟ`{.Agda} は `X`{.Agda} と基礎となる集合が等しい。**証明** `V♯`{.Agda} の外延性 (`extensionalV`{.Agda}) により、所属を比べれば十分であり、[Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} の二つの真理値は互いに他を含意すれば等しい (`Ω♯⁺≡`{.Agda})。そこで二つの含意 `fwd`{.Agda} と `bwd`{.Agda} を示す。
+**補題** (`Xʟ-eq`{.Agda}) 内部の合併 `Xʟ`{.Agda} は `X`{.Agda} と基礎となる集合が等しい。**証明** `V♯`{.Agda} の外延性 (`extensionalV`{.Agda}) により、所属を比べれば十分であり、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の二つの真理値は互いに他を含意すれば等しい (`hProp♯≡`{.Agda})。そこで二つの含意 `fwd`{.Agda} と `bwd`{.Agda} を示す。
 <!--/-->
 
 ```agda
   Xʟ-eq : Xʟ .fst ≡ X
-  Xʟ-eq = extensionalV {a = Xʟ .fst} {b = X} (λ z → Ω♯⁺≡ (fwd z) (bwd z))
+  Xʟ-eq = extensionalV {a = Xʟ .fst} {b = X} (λ z → hProp♯≡ (fwd z) (bwd z))
     where
 ```
 

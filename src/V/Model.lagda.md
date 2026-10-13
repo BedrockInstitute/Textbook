@@ -28,7 +28,7 @@ module V.Model {ℓ : Level} where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬
+  using ( isIrrefutable; isNull; hProp♯; ⟨_⟩♯; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬
         ; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; module Connectives; decProp
         ; irrefutableDec )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing; isEssSmall; lowerNull; liftΩ♯ )
@@ -442,15 +442,15 @@ separationZ₀ a Q = realize _ (separate₀ Q a)
 <!--en-->
 ## Bounded formulas
 
-Separation by a `Δ₀`{.Agda} formula needs a small copy of its truth value. In the stable reading the copies are `Stable.Δ₀-small`{.Agda} of the chapter on the description principle. The structure `𝒮ᵥ`{.Agda} of the hierarchy chapter reads formulas in the null propositions `Ω♯⁺ ℓ`{.Agda} through `sheafTruth`{.Agda}, and its `Δ₀`{.Agda} formulas have small copies as well. This section records them as `Δ₀-small`{.Agda}, by the same induction with sheaf existentials in place of double negations, inside the private module `SheafReading`{.Agda}, which opens the semantics of that reading.
+Separation by a `Δ₀`{.Agda} formula needs a small copy of its truth value. In the stable reading the copies are `Stable.Δ₀-small`{.Agda} of the chapter on the description principle. The structure `𝒮ᵥ`{.Agda} of the hierarchy chapter reads formulas in the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} through `sheafTruth`{.Agda}, and its `Δ₀`{.Agda} formulas have small copies as well. This section records them as `Δ₀-small`{.Agda}, by the same induction with sheaf existentials in place of double negations, inside the private module `SheafReading`{.Agda}, which opens the semantics of that reading.
 <!--zh-->
 ## 有界公式
 
-按 `Δ₀`{.Agda} 公式分离需要其真值的小副本。在稳定读法中，这些副本是描述原理一章的 `Stable.Δ₀-small`{.Agda}。累积层级一章的结构 `𝒮ᵥ`{.Agda} 经 `sheafTruth`{.Agda} 在零化命题 `Ω♯⁺ ℓ`{.Agda} 中读公式，它的 `Δ₀`{.Agda} 公式也有小副本。本节把它们记为 `Δ₀-small`{.Agda}，证明是同一个归纳，只是用层化存在量化代替双重否定；证明放在私有模块 `SheafReading`{.Agda} 中，它打开那种读法的语义。
+按 `Δ₀`{.Agda} 公式分离需要其真值的小副本。在稳定读法中，这些副本是描述原理一章的 `Stable.Δ₀-small`{.Agda}。累积层级一章的结构 `𝒮ᵥ`{.Agda} 经 `sheafTruth`{.Agda} 在零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中读公式，它的 `Δ₀`{.Agda} 公式也有小副本。本节把它们记为 `Δ₀-small`{.Agda}，证明是同一个归纳，只是用层化存在量化代替双重否定；证明放在私有模块 `SheafReading`{.Agda} 中，它打开那种读法的语义。
 <!--ja-->
 ## 有界な論理式
 
-`Δ₀`{.Agda} の論理式による分出には、その真理値の小さな複製が要る。安定な読み方では、複製は記述原理の章の `Stable.Δ₀-small`{.Agda} である。累積階層の章の構造 `𝒮ᵥ`{.Agda} は `sheafTruth`{.Agda} を通して零化命題 `Ω♯⁺ ℓ`{.Agda} で論理式を読み、その `Δ₀`{.Agda} の論理式も小さな複製をもつ。本節はそれを `Δ₀-small`{.Agda} として記録する。証明は、二重否定の代わりに層化存在量化を使う同じ帰納法であり、その読み方の意味論を開く private モジュール `SheafReading`{.Agda} の中に置く。
+`Δ₀`{.Agda} の論理式による分出には、その真理値の小さな複製が要る。安定な読み方では、複製は記述原理の章の `Stable.Δ₀-small`{.Agda} である。累積階層の章の構造 `𝒮ᵥ`{.Agda} は `sheafTruth`{.Agda} を通して零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} で論理式を読み、その `Δ₀`{.Agda} の論理式も小さな複製をもつ。本節はそれを `Δ₀-small`{.Agda} として記録する。証明は、二重否定の代わりに層化存在量化を使う同じ帰納法であり、その読み方の意味論を開く private モジュール `SheafReading`{.Agda} の中に置く。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -499,7 +499,7 @@ The module `Bounded`{.Agda} handles a set `v`{.Agda} that is given as `sett X ix
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-  module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X ix ≡ v) (B : S → Ω♯⁺ ℓ) (Q : (x : S) → hasSize ℓ (B x .fst)) where
+  module Bounded (v : V♯) (X : Type ℓ) (ix : X → V♯) (pv : sett X ix ≡ v) (B : S → hProp♯ ℓ (ℓ-suc ℓ)) (Q : (x : S) → hasSize ℓ (B x .fst)) where
 ```
 </summary>
 <div class="submodule-fold-content">

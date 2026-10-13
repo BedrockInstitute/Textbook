@@ -30,7 +30,7 @@ module L.Coding.CodeSet {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resi
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+  using ( hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
@@ -690,23 +690,23 @@ The type of `viaCarrier`{.Agda} states the case: a set `B`{.Agda} equal to the c
 
 The class we want is described by a null proposition. It says that a set is merely the key of some formula over the alphabet, at some arity.
 
-**Definition** (`IsKeyOverAny`{.Agda}) The proposition `IsKeyOverAny x`{.Agda} is the sheaf existential, over an arity `n`{.Agda} and a formula `ψ`{.Agda} at that arity, of the equation of `x`{.Agda} with the key of `ψ`{.Agda}. It is a null proposition by `null∥∥♯`{.Agda}, so it is an element of `Ω♯⁺ ℓ`{.Agda}.
+**Definition** (`IsKeyOverAny`{.Agda}) The proposition `IsKeyOverAny x`{.Agda} is the sheaf existential, over an arity `n`{.Agda} and a formula `ψ`{.Agda} at that arity, of the equation of `x`{.Agda} with the key of `ψ`{.Agda}. It is a null proposition by `null∥∥♯`{.Agda}, so it is an element of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}.
 <!--zh-->
 ## 每个元数下的集合
 
 我们想要的类由一个零化命题描述。它说，一个集合仅仅是某个元数下某条以该字母表为常元的公式的键。
 
-**定义** (`IsKeyOverAny`{.Agda}) 命题 `IsKeyOverAny x`{.Agda} 是关于元数 `n`{.Agda} 与该元数下的公式 `ψ`{.Agda} 的层化存在量化，内容是 `x`{.Agda} 与 `ψ`{.Agda} 的键相等。由 `null∥∥♯`{.Agda}，它是零化命题，因此是 `Ω♯⁺ ℓ`{.Agda} 的元素。
+**定义** (`IsKeyOverAny`{.Agda}) 命题 `IsKeyOverAny x`{.Agda} 是关于元数 `n`{.Agda} 与该元数下的公式 `ψ`{.Agda} 的层化存在量化，内容是 `x`{.Agda} 与 `ψ`{.Agda} 的键相等。由 `null∥∥♯`{.Agda}，它是零化命题，因此是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的元素。
 <!--ja-->
 ## すべてのアリティでの集合
 
 求めるクラスは零化命題で記述される。それは、集合が、あるアリティでのアルファベット上のある論理式の鍵であることを、層化存在量化の意味で述べる。
 
-**定義** (`IsKeyOverAny`{.Agda}) 命題 `IsKeyOverAny x`{.Agda} は、アリティ `n`{.Agda} とそのアリティでの論理式 `ψ`{.Agda} についての層化存在量化で、`x`{.Agda} が `ψ`{.Agda} の鍵に等しいことを述べる。`null∥∥♯`{.Agda} により零化命題なので、`Ω♯⁺ ℓ`{.Agda} の要素である。
+**定義** (`IsKeyOverAny`{.Agda}) 命題 `IsKeyOverAny x`{.Agda} は、アリティ `n`{.Agda} とそのアリティでの論理式 `ψ`{.Agda} についての層化存在量化で、`x`{.Agda} が `ψ`{.Agda} の鍵に等しいことを述べる。`null∥∥♯`{.Agda} により零化命題なので、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の要素である。
 <!--/-->
 
 ```agda
-  IsKeyOverAny : S → Ω♯⁺ ℓ
+  IsKeyOverAny : S → hProp♯ ℓ (ℓ-suc ℓ)
   IsKeyOverAny x =
     ∥ (Σ[ n ∶ ℕ ] Σ[ ψ ∶ Formula ⟪ A .fst ⟫ n ] (x .fst ≡ (keyS ψ) .fst)) ∥♯ₚ[ ℓ ]
     , null∥∥♯ _

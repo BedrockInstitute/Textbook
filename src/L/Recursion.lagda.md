@@ -30,7 +30,7 @@ module L.Recursion {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; sepSheaf; module Connectives; extract )
+  using ( isNull; null∧; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; sepSheaf; module Connectives; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.ZFModel
@@ -63,11 +63,11 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-A [class]{.term-ref #class} of `L` is a function `S → Ω♯⁺ ℓ`{.Agda}. The module `ModelL`{.Agda} provides `SetOf`{.Agda}: for a class `Q`{.Agda}, an element of `SetOf Q`{.Agda} is a constructible set together with the equality of its membership truth values with `Q`{.Agda}, that is, a set whose members are exactly the elements of the class. Replacement will return its values in this form.
+A [class]{.term-ref #class} of `L` is a function `S → hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}. The module `ModelL`{.Agda} provides `SetOf`{.Agda}: for a class `Q`{.Agda}, an element of `SetOf Q`{.Agda} is a constructible set together with the equality of its membership truth values with `Q`{.Agda}, that is, a set whose members are exactly the elements of the class. Replacement will return its values in this form.
 <!--zh-->
-`L` 的[类]{.term-ref #class}是函数 `S → Ω♯⁺ ℓ`{.Agda}。模块 `ModelL`{.Agda} 提供 `SetOf`{.Agda}：对类 `Q`{.Agda}，`SetOf Q`{.Agda} 的元素是一个可构造集合，连同它的成员关系真值与 `Q`{.Agda} 相等的证明，也就是成员恰为该类元素的集合。替换将以这种形式返回取值。
+`L` 的[类]{.term-ref #class}是函数 `S → hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}。模块 `ModelL`{.Agda} 提供 `SetOf`{.Agda}：对类 `Q`{.Agda}，`SetOf Q`{.Agda} 的元素是一个可构造集合，连同它的成员关系真值与 `Q`{.Agda} 相等的证明，也就是成员恰为该类元素的集合。替换将以这种形式返回取值。
 <!--ja-->
-`L` の[クラス]{.term-ref #class}は関数 `S → Ω♯⁺ ℓ`{.Agda} である。モジュール `ModelL`{.Agda} は `SetOf`{.Agda} を与える。クラス `Q`{.Agda} に対して `SetOf Q`{.Agda} の要素は、構成可能集合と、その帰属の真理値が `Q`{.Agda} に等しいことの証明の組であり、要素がちょうどそのクラスの元である集合にほかならない。置換は値をこの形で返す。
+`L` の[クラス]{.term-ref #class}は関数 `S → hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} である。モジュール `ModelL`{.Agda} は `SetOf`{.Agda} を与える。クラス `Q`{.Agda} に対して `SetOf Q`{.Agda} の要素は、構成可能集合と、その帰属の真理値が `Q`{.Agda} に等しいことの証明の組であり、要素がちょうどそのクラスの元である集合にほかならない。置換は値をこの形で返す。
 <!--/-->
 
 ```agda
@@ -235,7 +235,7 @@ The class `Image`{.Agda} is private, since users need only the set that realizes
 
 ```agda
   private
-    Image : S → Ω♯⁺ ℓ
+    Image : S → hProp♯ ℓ (ℓ-suc ℓ)
     Image y = ∃̃[ x ∶ S ] (x ∈ˢ dom) ∧̃ ((y ∷ x ∷ []) ⊨ graph)
 ```
 

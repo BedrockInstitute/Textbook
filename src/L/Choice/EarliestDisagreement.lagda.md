@@ -30,7 +30,7 @@ module L.Choice.EarliestDisagreement {ℓ : Level} (ds : Description ℓ) (Ω♯
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
+  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ¬̇_; ∃̇_; ∀̇∈; ∃̇∈ )
@@ -2329,16 +2329,16 @@ A member of `relAt k`{.Agda} gives, by `relAt-out`{.Agda}, a decomposition under
 ```
 
 <!--en-->
-The two implications make the truth values equal, by `Ω♯⁺≡`{.Agda}.
+The two implications make the truth values equal, by `hProp♯≡`{.Agda}.
 <!--zh-->
-两个蕴涵由 `Ω♯⁺≡`{.Agda} 使两个真值相等。
+两个蕴涵由 `hProp♯≡`{.Agda} 使两个真值相等。
 <!--ja-->
-二つの含意は、`Ω♯⁺≡`{.Agda} により二つの真理値を等しくする。
+二つの含意は、`hProp♯≡`{.Agda} により二つの真理値を等しくする。
 <!--/-->
 
 ```agda
     pt : (x : S) → (x ∈ˢ lookup v γ) ≡ (x ∈ˢ relAt k)
-    pt x = Ω♯⁺≡ (fwd x) (bwd x)
+    pt x = hProp♯≡ (fwd x) (bwd x)
 ```
 
 <!--en-->

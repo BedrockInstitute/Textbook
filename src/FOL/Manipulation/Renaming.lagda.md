@@ -13,7 +13,7 @@ module FOL.Manipulation.Renaming where
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( hProp♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import FOL.Syntax using ( Term; Formula; var )
 open import FOL.Hyperdoctrine using ( Subst; _⟨_⟩ₜ; _⟪_⟫; Hyperdoctrine )
@@ -97,21 +97,21 @@ skip (suc zero) = suc (suc zero)
 <!--en-->
 ## Satisfaction under renaming
 
-Does renaming preserve meaning? The formula `φ` lives in a context of `n` variables and is read in an environment `δ` of length `n`. The renamed formula lives in a context of `m` variables and is read in an environment `γ` of length `m`. The two readings should coincide when each variable of `φ` receives the same value in both: the variable at position `i` receives `lookup i δ` in the original, and after renaming it sits at position `ρ i` and receives `lookup (ρ i) γ`. The module `Sat`{.Agda} below fixes a structure whose truth values are the null propositions `Ω♯⁺ ℓ`{.Agda}, together with an interpretation `ι` of the constants in its carrier.
+Does renaming preserve meaning? The formula `φ` lives in a context of `n` variables and is read in an environment `δ` of length `n`. The renamed formula lives in a context of `m` variables and is read in an environment `γ` of length `m`. The two readings should coincide when each variable of `φ` receives the same value in both: the variable at position `i` receives `lookup i δ` in the original, and after renaming it sits at position `ρ i` and receives `lookup (ρ i) γ`. The module `Sat`{.Agda} below fixes a structure whose truth values are the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, together with an interpretation `ι` of the constants in its carrier.
 <!--zh-->
 ## 改名下的满足关系
 
-改名保持含义吗？公式 `φ` 位于含 `n` 个变元的语境中，在长度为 `n` 的环境 `δ` 中解读；改名后的公式位于含 `m` 个变元的语境中，在长度为 `m` 的环境 `γ` 中解读。当 `φ` 的每个变元在两边取到相同的值时，两种解读应当一致：位置 `i` 处的变元在原公式中取 `lookup i δ`，改名后它位于位置 `ρ i`，取 `lookup (ρ i) γ`。下面的模块 `Sat`{.Agda} 固定一个真值为零化命题 `Ω♯⁺ ℓ`{.Agda} 的结构，以及常元在其载体中的解释 `ι`。
+改名保持含义吗？公式 `φ` 位于含 `n` 个变元的语境中，在长度为 `n` 的环境 `δ` 中解读；改名后的公式位于含 `m` 个变元的语境中，在长度为 `m` 的环境 `γ` 中解读。当 `φ` 的每个变元在两边取到相同的值时，两种解读应当一致：位置 `i` 处的变元在原公式中取 `lookup i δ`，改名后它位于位置 `ρ i`，取 `lookup (ρ i) γ`。下面的模块 `Sat`{.Agda} 固定一个真值为零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的结构，以及常元在其载体中的解释 `ι`。
 <!--ja-->
 ## 改名の下での充足関係
 
-改名は意味を保つだろうか。論理式 `φ` は変数 `n` 個の文脈にあり、長さ `n` の環境 `δ` で読まれる。改名された論理式は変数 `m` 個の文脈にあり、長さ `m` の環境 `γ` で読まれる。`φ` の各変数が両側で同じ値を受け取るとき、二つの読み方は一致するはずである。位置 `i` の変数は元の論理式では `lookup i δ` を受け取り、改名後は位置 `ρ i` にあって `lookup (ρ i) γ` を受け取る。次のモジュール `Sat`{.Agda} は、真理値が零化命題 `Ω♯⁺ ℓ`{.Agda} である構造と、定数のその台への解釈 `ι` を固定する。
+改名は意味を保つだろうか。論理式 `φ` は変数 `n` 個の文脈にあり、長さ `n` の環境 `δ` で読まれる。改名された論理式は変数 `m` 個の文脈にあり、長さ `m` の環境 `γ` で読まれる。`φ` の各変数が両側で同じ値を受け取るとき、二つの読み方は一致するはずである。位置 `i` の変数は元の論理式では `lookup i δ` を受け取り、改名後は位置 `ρ i` にあって `lookup (ρ i) γ` を受け取る。次のモジュール `Sat`{.Agda} は、真理値が零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} である構造と、定数のその台への解釈 `ι` を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Sat {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
+module Sat {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (hProp♯ ℓ (ℓ-suc ℓ)))
            {ℓc} {K : Type ℓc} (ι : K → ZFStructure.S 𝒮) where
 ```
 </summary>
@@ -148,11 +148,11 @@ The proof passes through the semantic hyperdoctrine of the structure. Satisfacti
 ```
 
 <!--en-->
-**Theorem** (`⊨-rename`{.Agda}) If `δ`{.Agda} agrees with `γ`{.Agda} along `ρ`{.Agda}, then for every formula `φ`{.Agda} the renamed formula is satisfied in `γ`{.Agda} exactly as `φ`{.Agda} is in `δ`{.Agda}. The statement is a path between the two truth values in `Ω♯⁺ ℓ`{.Agda}, which is stronger than a logical equivalence of their underlying types.
+**Theorem** (`⊨-rename`{.Agda}) If `δ`{.Agda} agrees with `γ`{.Agda} along `ρ`{.Agda}, then for every formula `φ`{.Agda} the renamed formula is satisfied in `γ`{.Agda} exactly as `φ`{.Agda} is in `δ`{.Agda}. The statement is a path between the two truth values in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, which is stronger than a logical equivalence of their underlying types.
 <!--zh-->
-**定理** (`⊨-rename`{.Agda}) 若 `δ`{.Agda} 沿 `ρ`{.Agda} 与 `γ`{.Agda} 相符，则对每个公式 `φ`{.Agda}，改名后的公式在 `γ`{.Agda} 中被满足的方式，恰如 `φ`{.Agda} 在 `δ`{.Agda} 中。该陈述是 `Ω♯⁺ ℓ`{.Agda} 中两个真值之间的路径，比它们的底层类型的逻辑等价更强。
+**定理** (`⊨-rename`{.Agda}) 若 `δ`{.Agda} 沿 `ρ`{.Agda} 与 `γ`{.Agda} 相符，则对每个公式 `φ`{.Agda}，改名后的公式在 `γ`{.Agda} 中被满足的方式，恰如 `φ`{.Agda} 在 `δ`{.Agda} 中。该陈述是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中两个真值之间的路径，比它们的底层类型的逻辑等价更强。
 <!--ja-->
-**定理** (`⊨-rename`{.Agda}) `δ`{.Agda} が `ρ`{.Agda} に沿って `γ`{.Agda} と一致するなら、すべての論理式 `φ`{.Agda} について、改名された論理式が `γ`{.Agda} で充足されるさまは、`φ`{.Agda} が `δ`{.Agda} で充足されるさまとまったく同じである。主張は `Ω♯⁺ ℓ`{.Agda} における二つの真理値の間の経路であり、それらの基礎型の論理的同値より強い。
+**定理** (`⊨-rename`{.Agda}) `δ`{.Agda} が `ρ`{.Agda} に沿って `γ`{.Agda} と一致するなら、すべての論理式 `φ`{.Agda} について、改名された論理式が `γ`{.Agda} で充足されるさまは、`φ`{.Agda} が `δ`{.Agda} で充足されるさまとまったく同じである。主張は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} における二つの真理値の間の経路であり、それらの基礎型の論理的同値より強い。
 <!--/-->
 
 ```agda

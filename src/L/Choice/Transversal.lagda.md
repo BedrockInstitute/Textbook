@@ -30,7 +30,7 @@ module L.Choice.Transversal {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; absurd♯; isSheafΣnull )
+  using ( hProp♯; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; absurd♯; isSheafΣnull )
 open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_ )
@@ -236,7 +236,7 @@ From the model `zf`{.Agda} we use the intersection `_∩_`{.Agda} with its speci
 <!--/-->
 
 ```agda
-  Cell : S → Mem (Lset β) → Ω♯⁺ ℓ
+  Cell : S → Mem (Lset β) → hProp♯ ℓ (ℓ-suc ℓ)
   Cell x m = m .fst ∈ x .fst
 ```
 

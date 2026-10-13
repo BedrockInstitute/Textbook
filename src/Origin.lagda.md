@@ -27,7 +27,7 @@ Origin joins the beginning of the book to its end: first a reason for the journe
 
 Bedrock develops machine-checked set theory in Cubical Agda, as groundwork for questions about the universe of sets. Its first completed goal is that the constructible universe satisfies ZFC and GCH. The chapters build the language, models and proofs needed to reach these results; the milestones below give a view of the destination before the journey begins.
 
-The guiding choice is to express mathematics in the host language wherever possible, using a deeply embedded first-order language when formulas themselves are the objects of study. Classical logic is not assumed here; it is found in double-negation sheaves. Cubical type theory lets us construct the cumulative hierarchy as a higher inductive type built from double-negation sheaves, so that the universe of sets becomes a mathematical object of the host, to be built, compared and studied like any other. The set theory it carries is classical, while every proof about it stays constructive. Beyond Cubical Agda, the metatheory uses only certain resizing principles and one existence principle about the cumulative hierarchy, all of which follow from the familiar [Ω⁺-resizing]{.term-ref #proposition-universe-resizing}; every theorem among the milestones below assumes some of them. Throughout the inquiry the principles are spent sparingly and accounted for: each result depends only on the principles it actually uses, and many need none at all.
+The guiding choice is to express mathematics in the host language wherever possible, using a deeply embedded first-order language when formulas themselves are the objects of study. Classical logic is not assumed here; it is found in double-negation sheaves. Cubical type theory lets us construct the cumulative hierarchy as a higher inductive type built from double-negation sheaves, so that the universe of sets becomes a mathematical object of the host, to be built, compared and studied like any other. The set theory it carries is classical, while every proof about it stays constructive. Beyond Cubical Agda, the metatheory uses only certain resizing principles and one existence principle about the cumulative hierarchy, all of which follow from two familiar principles of the literature taken together, [propositional resizing]{.term-ref #propositional-resizing} and [Ω-resizing]{.term-ref #omega-resizing}; every theorem among the milestones below assumes some of them. Throughout the inquiry the principles are spent sparingly and accounted for: each result depends only on the principles it actually uses, and many need none at all.
 
 Beyond this first goal lie questions about forcing, inner models and the structure of 𝑉. They motivate the project, but are not results claimed by this book. The purpose is to provide verified groundwork for those questions.
 
@@ -37,7 +37,7 @@ Beyond this first goal lie questions about forcing, inner models and the structu
 
 Bedrock 在 Cubical Agda 中形式化构建集合论，并以机器检验其证明，为关于集合宇宙的探问提供基础。首个已经完成的目标是：可构造宇宙满足 ZFC 与 GCH。全书逐步建立抵达这些成果所需的语言、模型与证明；下面的里程碑则让我们在出发前先看见终点。
 
-这项工作的基本选择，是尽可能用宿主语言表达数学，只在公式本身成为研究对象时使用深嵌入的一阶语言。在这里，经典逻辑不是被假设的，而是在双重否定层中被找到。立方类型论允许我们把累积层级构造为由双重否定层搭建的高阶归纳类型，于是集合的宇宙本身成为宿主中的一个数学对象，可以像其他对象一样构造、比较和研究。它承载的集合论是经典的，而关于它的每个证明仍然是构造性的。在 Cubical Agda 之外，元理论只借助某些降级原理与一条关于累积层级的存在原理，它们都可由通常的 [Ω⁺ 降级]{.term-ref #proposition-universe-resizing}推出；下面里程碑中的定理都假设了其中的一部分。在整个探问中，这些原理都被节省地使用并逐项记账：每个结果只依赖它真正用到的原理，许多结果根本不需要它们。
+这项工作的基本选择，是尽可能用宿主语言表达数学，只在公式本身成为研究对象时使用深嵌入的一阶语言。在这里，经典逻辑不是被假设的，而是在双重否定层中被找到。立方类型论允许我们把累积层级构造为由双重否定层搭建的高阶归纳类型，于是集合的宇宙本身成为宿主中的一个数学对象，可以像其他对象一样构造、比较和研究。它承载的集合论是经典的，而关于它的每个证明仍然是构造性的。在 Cubical Agda 之外，元理论只借助某些降级原理与一条关于累积层级的存在原理，它们都可由文献中两条熟悉的原理合起来推出，即[命题降级]{.term-ref #propositional-resizing}与 [Ω 降级]{.term-ref #omega-resizing}；下面里程碑中的定理都假设了其中的一部分。在整个探问中，这些原理都被节省地使用并逐项记账：每个结果只依赖它真正用到的原理，许多结果根本不需要它们。
 
 越过首个目标，还有关于力迫、内模型和 𝑉 的结构的问题。它们是项目的动力，而不是本书已经宣告的成果。我们的目的，是为这些探问提供经过验证的根基。
 
@@ -47,7 +47,7 @@ Bedrock 在 Cubical Agda 中形式化构建集合论，并以机器检验其证�
 
 Bedrock は Cubical Agda で機械検証された集合論を展開し、集合宇宙についての問いに土台を与える。最初に達成した目標は、構成可能宇宙が ZFC と GCH を満たすことである。本書はそのための言語、モデル、証明を順に構築する。以下のマイルストーンは、出発前に到達点を見渡すためのものである。
 
-基本方針は、できる限りホスト言語で数学を表現し、式自体が研究対象となる場合に深く埋め込まれた一階言語を使うことである。ここでは、古典論理は仮定されるのではなく、二重否定層の中で見いだされる。立方型理論では累積階層を二重否定層から組み立てられた高階帰納型として構成できるので、集合の宇宙そのものがホストの中の一つの数学的対象となり、ほかの対象と同じように構成し、比較し、研究できる。それが担う集合論は古典的であり、しかもそれについての証明はすべて構成的なままである。Cubical Agda に加えて、メタ理論はいくつかのリサイズ原理と、累積階層についての一つの存在原理だけを用いる。それらはどれも通常の [Ω⁺ リサイズ]{.term-ref #proposition-universe-resizing}から従い、以下のマイルストーンの定理はどれもその一部を仮定する。探究全体を通して、これらの原理は節約して使われ、その収支が記録される。各結果は実際に使う原理だけに依存し、多くの結果はまったく必要としない。
+基本方針は、できる限りホスト言語で数学を表現し、式自体が研究対象となる場合に深く埋め込まれた一階言語を使うことである。ここでは、古典論理は仮定されるのではなく、二重否定層の中で見いだされる。立方型理論では累積階層を二重否定層から組み立てられた高階帰納型として構成できるので、集合の宇宙そのものがホストの中の一つの数学的対象となり、ほかの対象と同じように構成し、比較し、研究できる。それが担う集合論は古典的であり、しかもそれについての証明はすべて構成的なままである。Cubical Agda に加えて、メタ理論はいくつかのリサイズ原理と、累積階層についての一つの存在原理だけを用いる。それらはどれも、文献のよく知られた二つの原理である[命題リサイズ]{.term-ref #propositional-resizing}と [Ω リサイズ]{.term-ref #omega-resizing}を合わせたものから従い、以下のマイルストーンの定理はどれもその一部を仮定する。探究全体を通して、これらの原理は節約して使われ、その収支が記録される。各結果は実際に使う原理だけに依存し、多くの結果はまったく必要としない。
 
 最初の目標の先には、強制、内部モデル、𝑉 の構造についての問いがある。それらはプロジェクトの動機であって、本書ですでに得られた成果ではない。目指すのは、これらの問いに検証された土台を与えることである。
 

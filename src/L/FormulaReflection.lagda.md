@@ -30,7 +30,7 @@ module L.FormulaReflection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯R
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; module Connectives )
+  using ( null⊥; ⟨_⟩♯; hProp♯≡; ∣_∣♯; rec♯; map♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇
@@ -773,15 +773,15 @@ A member of a member of `Lset β`{.Agda} belongs to `Lset β`{.Agda}, by the tra
 ```
 
 <!--en-->
-**Proof** The equality of the two truth values is two implications, by `Ω♯⁺≡`{.Agda}.
+**Proof** The equality of the two truth values is two implications, by `hProp♯≡`{.Agda}.
 <!--zh-->
-**证明** 由 `Ω♯⁺≡`{.Agda}，两个真值的相等是两个蕴涵。
+**证明** 由 `hProp♯≡`{.Agda}，两个真值的相等是两个蕴涵。
 <!--ja-->
-**証明** `Ω♯⁺≡`{.Agda} により、二つの真理値の等式は二つの含意である。
+**証明** `hProp♯≡`{.Agda} により、二つの真理値の等式は二つの含意である。
 <!--/-->
 
 ```agda
-    reflect∃ χ cl an bd γ bγ = Ω♯⁺≡ fwd bwd
+    reflect∃ χ cl an bd γ bγ = hProp♯≡ fwd bwd
       where
 ```
 
@@ -832,15 +832,15 @@ For the backward direction, a witness in `Lset β`{.Agda} for the restricted rea
 ```
 
 <!--en-->
-**Proof** The equality is again two implications, by `Ω♯⁺≡`{.Agda}.
+**Proof** The equality is again two implications, by `hProp♯≡`{.Agda}.
 <!--zh-->
-**证明** 这个相等同样是两个蕴涵，由 `Ω♯⁺≡`{.Agda} 得到。
+**证明** 这个相等同样是两个蕴涵，由 `hProp♯≡`{.Agda} 得到。
 <!--ja-->
-**証明** この等式もまた `Ω♯⁺≡`{.Agda} により二つの含意である。
+**証明** この等式もまた `hProp♯≡`{.Agda} により二つの含意である。
 <!--/-->
 
 ```agda
-    reflect∀ χ cl an bd γ bγ = Ω♯⁺≡ fwd bwd
+    reflect∀ χ cl an bd γ bγ = hProp♯≡ fwd bwd
       where
 ```
 
@@ -1000,7 +1000,7 @@ A bounded universal quantifier needs no closedness.
 <!--/-->
 
 ```agda
-  reflectFo (∀̇∈ t χ) an bd γ bγ = Ω♯⁺≡ fwd bwd
+  reflectFo (∀̇∈ t χ) an bd γ bγ = hProp♯≡ fwd bwd
     where
 ```
 
@@ -1054,7 +1054,7 @@ A bounded existential quantifier is handled symmetrically.
 <!--/-->
 
 ```agda
-  reflectFo (∃̇∈ t χ) an bd γ bγ = Ω♯⁺≡ fwd bwd
+  reflectFo (∃̇∈ t χ) an bd γ bγ = hProp♯≡ fwd bwd
     where
 ```
 

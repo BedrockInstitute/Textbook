@@ -28,7 +28,7 @@ module L.Model {ℓ : Level} where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; Ω♯⁺; ⟨_⟩♯; Ω♯≡; Ω♯⁺≡; ∣_∣♯; map♯; ∥∥♯→¬¬; extract )
+  using ( Ω♯; hProp♯; ⟨_⟩♯; Ω♯≡; hProp♯≡; ∣_∣♯; map♯; ∥∥♯→¬¬; extract )
 open import Base.InternalClassical using ( hasSize; null→stableˢ; null→stable )
 open import Base.Resizing using ( Ω♯Resizing; lowerNull )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -150,7 +150,7 @@ Extensionality in the stable reading is extensionality in the sheaf reading: a p
   private
     extensionalSt : St.Extensionality
     extensionalSt h = AB.extensionalL λ x →
-      Ω♯⁺≡ (λ m → SV.∈→ (subst ⟨_⟩♯ (h x) (SV.∈← m))) (λ m → SV.∈→ (subst ⟨_⟩♯ (sym (h x)) (SV.∈← m)))
+      hProp♯≡ (λ m → SV.∈→ (subst ⟨_⟩♯ (h x) (SV.∈← m))) (λ m → SV.∈→ (subst ⟨_⟩♯ (sym (h x)) (SV.∈← m)))
 ```
 
 <!--en-->
@@ -162,7 +162,7 @@ Extensionality in the stable reading is extensionality in the sheaf reading: a p
 <!--/-->
 
 ```agda
-  transferSetOf : (P : S → Ω♯⁺ ℓ) (Q : S → Ω♯ (ℓ-suc ℓ)) → isContr (Sh.SetOf P)
+  transferSetOf : (P : S → hProp♯ ℓ (ℓ-suc ℓ)) (Q : S → Ω♯ (ℓ-suc ℓ)) → isContr (Sh.SetOf P)
                 → ((x : S) → ⟨ P x ⟩♯ → ⟨ Q x ⟩♯)
                 → ((x : S) → ⟨ Q x ⟩♯ → (⟨ P x ⟩♯ → ⊥₀) → ⊥₀)
                 → isContr (St.SetOf Q)

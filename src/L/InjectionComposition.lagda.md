@@ -30,7 +30,7 @@ module L.InjectionComposition {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω�
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; stable→null )
+  using ( null⊥; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; stable→null )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮ᵥ )
@@ -529,17 +529,17 @@ The family's value at this index is the coded pair of the realized elements. By 
 </details>
 
 <!--en-->
-A relation is carved from the bound given three pieces of data: a formula `φ`{.Agda} with three variables, a predicate `P`{.Agda} on pairs of elements, and the adequacy of `φ`{.Agda} for `P`{.Agda} in both directions, `read`{.Agda} and `fill`{.Agda}. The reading order of the formula is value, input, pair: at the environment `y ∷ x ∷ e ∷ []`{.Agda}, the formula is read as `P x y`{.Agda}. The predicate takes its values in the null propositions `Ω♯⁺ ℓ`{.Agda}.
+A relation is carved from the bound given three pieces of data: a formula `φ`{.Agda} with three variables, a predicate `P`{.Agda} on pairs of elements, and the adequacy of `φ`{.Agda} for `P`{.Agda} in both directions, `read`{.Agda} and `fill`{.Agda}. The reading order of the formula is value, input, pair: at the environment `y ∷ x ∷ e ∷ []`{.Agda}, the formula is read as `P x y`{.Agda}. The predicate takes its values in the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}.
 <!--zh-->
-关系是从界中雕出的，给定三项数据：一条含三个变元的公式 `φ`{.Agda}，一个作用于元素对的谓词 `P`{.Agda}，以及 `φ`{.Agda} 对 `P`{.Agda} 的双向充分性 `read`{.Agda} 与 `fill`{.Agda}。公式的读取次序是值、输入、序对：在环境 `y ∷ x ∷ e ∷ []`{.Agda} 中，公式读作 `P x y`{.Agda}。谓词的取值在零化命题 `Ω♯⁺ ℓ`{.Agda} 中。
+关系是从界中雕出的，给定三项数据：一条含三个变元的公式 `φ`{.Agda}，一个作用于元素对的谓词 `P`{.Agda}，以及 `φ`{.Agda} 对 `P`{.Agda} 的双向充分性 `read`{.Agda} 与 `fill`{.Agda}。公式的读取次序是值、输入、序对：在环境 `y ∷ x ∷ e ∷ []`{.Agda} 中，公式读作 `P x y`{.Agda}。谓词的取值在零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中。
 <!--ja-->
-関係は上界から、三つのデータを与えて切り出される。三つの変数をもつ論理式 `φ`{.Agda}、要素の対についての述語 `P`{.Agda}、そして `φ`{.Agda} の `P`{.Agda} に対する両方向の妥当性 `read`{.Agda} と `fill`{.Agda} である。論理式の読み順は値、入力、対であり、環境 `y ∷ x ∷ e ∷ []`{.Agda} では論理式は `P x y`{.Agda} と読まれる。述語は零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとる。
+関係は上界から、三つのデータを与えて切り出される。三つの変数をもつ論理式 `φ`{.Agda}、要素の対についての述語 `P`{.Agda}、そして `φ`{.Agda} の `P`{.Agda} に対する両方向の妥当性 `read`{.Agda} と `fill`{.Agda} である。論理式の読み順は値、入力、対であり、環境 `y ∷ x ∷ e ∷ []`{.Agda} では論理式は `P x y`{.Agda} と読まれる。述語は零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} に値をとる。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Relation (D C : S) (φ : Formula S 3) (P : S → S → Ω♯⁺ ℓ)
+module Relation (D C : S) (φ : Formula S 3) (P : S → S → hProp♯ ℓ (ℓ-suc ℓ))
                 (read : (x y e : S) → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩♯ → ⟨ P x y ⟩♯)
                 (fill : (x y e : S) → ⟨ P x y ⟩♯ → ⟨ (y ∷ x ∷ e ∷ []) ⊨ φ ⟩♯) where
 ```
@@ -811,7 +811,7 @@ module Comp (D E C F H : S)
 <!--/-->
 
 ```agda
-    Chain : S → S → Ω♯⁺ ℓ
+    Chain : S → S → hProp♯ ℓ (ℓ-suc ℓ)
     Chain x z = ∥ Σ[ y ∶ S ] Link x z y ∥♯ₚ[ ℓ ] , null∥∥♯ _
 ```
 
@@ -1512,17 +1512,17 @@ stableInjL : (a b : S) → ((InjL a b → ⊥₀) → ⊥₀) → InjL a b
 ```
 
 <!--en-->
-**Proof** The body `Code F`{.Agda} packages `InjCode F a b`{.Agda} as a truth value of `Ω♯⁺ ℓ`{.Agda}: it is a proposition by `isPropInjCode`{.Agda}, and it is null because it is stable (`stable→null`{.Agda}). The internal injection is the sheaf existential of this body over the constructible sets, so `stable∃L`{.Agda} applies with the stability `stableInjCode`{.Agda}.
+**Proof** The body `Code F`{.Agda} packages `InjCode F a b`{.Agda} as a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}: it is a proposition by `isPropInjCode`{.Agda}, and it is null because it is stable (`stable→null`{.Agda}). The internal injection is the sheaf existential of this body over the constructible sets, so `stable∃L`{.Agda} applies with the stability `stableInjCode`{.Agda}.
 <!--zh-->
-**证明** 主体 `Code F`{.Agda} 把 `InjCode F a b`{.Agda} 打包成 `Ω♯⁺ ℓ`{.Agda} 的真值：由 `isPropInjCode`{.Agda} 它是命题，又因为它稳定，所以是零化的 (`stable→null`{.Agda})。内部单射就是这个主体在可构造集合上的层化存在量化，所以 `stable∃L`{.Agda} 连同稳定性 `stableInjCode`{.Agda} 即可应用。
+**证明** 主体 `Code F`{.Agda} 把 `InjCode F a b`{.Agda} 打包成 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值：由 `isPropInjCode`{.Agda} 它是命题，又因为它稳定，所以是零化的 (`stable→null`{.Agda})。内部单射就是这个主体在可构造集合上的层化存在量化，所以 `stable∃L`{.Agda} 连同稳定性 `stableInjCode`{.Agda} 即可应用。
 <!--ja-->
-**証明** 本体 `Code F`{.Agda} は `InjCode F a b`{.Agda} を `Ω♯⁺ ℓ`{.Agda} の真理値としてまとめる。`isPropInjCode`{.Agda} により命題であり、安定なので零化命題である (`stable→null`{.Agda})。内部の単射は、構成可能集合上でのこの本体の層化存在量化なので、安定性 `stableInjCode`{.Agda} とともに `stable∃L`{.Agda} が使える。
+**証明** 本体 `Code F`{.Agda} は `InjCode F a b`{.Agda} を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値としてまとめる。`isPropInjCode`{.Agda} により命題であり、安定なので零化命題である (`stable→null`{.Agda})。内部の単射は、構成可能集合上でのこの本体の層化存在量化なので、安定性 `stableInjCode`{.Agda} とともに `stable∃L`{.Agda} が使える。
 <!--/-->
 
 ```agda
 stableInjL a b = stable∃L ds Code (λ F → stableInjCode F a b)
   where
-  Code : S → Ω♯⁺ ℓ
+  Code : S → hProp♯ ℓ (ℓ-suc ℓ)
   Code F = (InjCode F a b , isPropInjCode F a b)
          , stable→null ℓ (InjCode F a b , isPropInjCode F a b) (stableInjCode F a b)
 ```

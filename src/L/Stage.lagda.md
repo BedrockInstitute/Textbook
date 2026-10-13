@@ -29,7 +29,7 @@ module L.Stage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; null¬; stable→null; Ω♯; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
+  using ( isNull; null∧; null¬; stable→null; Ω♯; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
         ; absurd♯; extract; module Connectives )
 open import Base.InternalClassical using ( hasSize; byCasesˢ; ¬¬♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -106,7 +106,7 @@ The module below fixes a property `P`{.Agda} of sets whose values are null propo
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (P : S → Ω♯⁺ ℓ) where
+module _ (P : S → hProp♯ ℓ (ℓ-suc ℓ)) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -554,7 +554,7 @@ The search runs over the members of a stage. The function `elt`{.Agda} turns a m
 <!--/-->
 
 ```agda
-  stable∃L : (A : Σ[ x ∶ S ] ⟨ isL x ⟩ → Ω♯⁺ ℓ)
+  stable∃L : (A : Σ[ x ∶ S ] ⟨ isL x ⟩ → hProp♯ ℓ (ℓ-suc ℓ))
            → ((y : Σ[ x ∶ S ] ⟨ isL x ⟩) → ((⟨ A y ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A y ⟩♯)
            → ((⟨ ∃̃[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] A y ⟩♯ → ⊥₀) → ⊥₀) → ⟨ ∃̃[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] A y ⟩♯
   stable∃L A stab nn = null∥∥♯ _ R irr found
@@ -572,7 +572,7 @@ The search runs over the members of a stage. The function `elt`{.Agda} turns a m
 ```agda
     Some : S → hProp (ℓ-suc ℓ)
     Some σ = ∥ Σ[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] ((y .fst ∈ᵗ Lset σ) × ⟨ A y ⟩♯) ∥ₚ
-    Here : S → Ω♯⁺ ℓ
+    Here : S → hProp♯ ℓ (ℓ-suc ℓ)
     Here σ = ¬ ¬ Some σ , null¬ ℓ (¬ Some σ)
 ```
 

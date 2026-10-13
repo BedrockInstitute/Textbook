@@ -30,7 +30,7 @@ module L.Coding.SatisfactionClauseSemantics {ℓ : Level} (ds : Description ℓ)
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+  using ( hProp♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
@@ -59,19 +59,19 @@ import L.Coding.SatisfactionBridge {ℓ} ds Ω♯r as Semantic
 <!--en-->
 ## Reading satisfied formulas
 
-The table formula of the chapter on describing the satisfaction table is a formula over the constructible carrier `S`{.Agda}, and a formula is useful only through what its satisfaction says about sets. Here that statement hides behind several layers of bounded quantifiers over pair containers. This chapter proves, for each piece of the formula, a pair of readers. An outward reader, named with the suffix `-out`, turns satisfaction of the piece into a statement about the underlying sets of the elements involved. An inward reader, named with `-in`, rebuilds satisfaction from such a statement. Satisfaction is a truth value of `Ω♯⁺ ℓ`{.Agda} and its underlying type is `⟨ δ ⊨ φ ⟩♯`{.Agda}, so a reader is a function between that type and a type about sets. The second half of the chapter uses the readers to show that the sets of the semantic recursion satisfy the extensional condition of each constructor clause.
+The table formula of the chapter on describing the satisfaction table is a formula over the constructible carrier `S`{.Agda}, and a formula is useful only through what its satisfaction says about sets. Here that statement hides behind several layers of bounded quantifiers over pair containers. This chapter proves, for each piece of the formula, a pair of readers. An outward reader, named with the suffix `-out`, turns satisfaction of the piece into a statement about the underlying sets of the elements involved. An inward reader, named with `-in`, rebuilds satisfaction from such a statement. Satisfaction is a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} and its underlying type is `⟨ δ ⊨ φ ⟩♯`{.Agda}, so a reader is a function between that type and a type about sets. The second half of the chapter uses the readers to show that the sets of the semantic recursion satisfy the extensional condition of each constructor clause.
 
 Two facts about the natural numbers are needed to tell the tags 0 and 1 of term codes apart: `znots`{.Agda} and `snotz`{.Agda} say that zero is not a successor and a successor is not zero.
 <!--zh-->
 ## 读取被满足的公式
 
-描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干重以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的[底层]{.gloss}集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `Ω♯⁺ ℓ`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
+描述满足关系表那一章的表公式是可构造载体 `S`{.Agda} 上的公式，而公式的用处只在于它的满足关系对集合说了什么。这里，这个陈述藏在若干重以有序对容器为对象的有界量词后面。本章对公式的每个部分证明一对读取引理。以 `-out` 为后缀的外向读取，把该部分的被满足转成关于所涉元素的[底层]{.gloss}集合的陈述；以 `-in` 为后缀的内向读取，则由这样的陈述重建被满足。满足关系是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值，它的底层类型是 `⟨ δ ⊨ φ ⟩♯`{.Agda}，所以读取引理是这个类型与一个关于集合的类型之间的函数。本章后半部分用这些读取引理证明：语义递归所给出的集合满足每条构造子子句的外延条件。
 
 要区分词项码的标签 0 与 1，需要自然数的两条事实：`znots`{.Agda} 与 `snotz`{.Agda} 分别说零不是后继、后继不是零。
 <!--ja-->
 ## 充足される論理式を読む
 
-充足関係表を記述する章の表の論理式は構成可能な台 `S`{.Agda} 上の論理式であり、論理式が役に立つのは、その充足が集合について何を述べるかを通してだけである。ここではその主張が、対の容器を走る有界量化子の何重もの奥に隠れている。本章は論理式の各部分について一対の読み取り補題を証明する。接尾辞 `-out` をもつ外向きの読み取りは、その部分の充足を、関わる要素の基礎となる集合についての主張に変える。接尾辞 `-in` をもつ内向きの読み取りは、そのような主張から充足を作り直す。充足関係は `Ω♯⁺ ℓ`{.Agda} の真理値でその基礎型は `⟨ δ ⊨ φ ⟩♯`{.Agda} なので、読み取り補題はこの型と集合についての型との間の関数である。章の後半では、これらの読み取り補題を用いて、意味論的再帰の与える集合が各構成子の節の外延的条件を満たすことを示す。
+充足関係表を記述する章の表の論理式は構成可能な台 `S`{.Agda} 上の論理式であり、論理式が役に立つのは、その充足が集合について何を述べるかを通してだけである。ここではその主張が、対の容器を走る有界量化子の何重もの奥に隠れている。本章は論理式の各部分について一対の読み取り補題を証明する。接尾辞 `-out` をもつ外向きの読み取りは、その部分の充足を、関わる要素の基礎となる集合についての主張に変える。接尾辞 `-in` をもつ内向きの読み取りは、そのような主張から充足を作り直す。充足関係は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値でその基礎型は `⟨ δ ⊨ φ ⟩♯`{.Agda} なので、読み取り補題はこの型と集合についての型との間の関数である。章の後半では、これらの読み取り補題を用いて、意味論的再帰の与える集合が各構成子の節の外延的条件を満たすことを示す。
 
 項の符号のタグ 0 と 1 を区別するために、自然数についての二つの事実が必要である。`znots`{.Agda} と `snotz`{.Agda} は、零は後者でなく、後者は零でないことを述べる。
 <!--/-->
@@ -197,16 +197,16 @@ ext-unique : (y y' F : S) (P : S → Type (ℓ-suc ℓ))
 ```
 
 <!--en-->
-**Proof** By extensionality of the constructible universe, `extensionalL`{.Agda}, it suffices to show for each `z`{.Agda} that membership in `y`{.Agda} and in `y'`{.Agda} are equal truth values, and `Ω♯⁺≡`{.Agda} reduces this to an implication in each direction. A member of `y`{.Agda} lies in `F`{.Agda} and satisfies `P`{.Agda} by the first half of the fact for `y`{.Agda}, and then lies in `y'`{.Agda} by the second half of the fact for `y'`{.Agda}. The other direction is the same with the roles exchanged. The equality of elements of `S`{.Agda} is finally projected to their underlying sets by `cong`{.Agda}.
+**Proof** By extensionality of the constructible universe, `extensionalL`{.Agda}, it suffices to show for each `z`{.Agda} that membership in `y`{.Agda} and in `y'`{.Agda} are equal truth values, and `hProp♯≡`{.Agda} reduces this to an implication in each direction. A member of `y`{.Agda} lies in `F`{.Agda} and satisfies `P`{.Agda} by the first half of the fact for `y`{.Agda}, and then lies in `y'`{.Agda} by the second half of the fact for `y'`{.Agda}. The other direction is the same with the roles exchanged. The equality of elements of `S`{.Agda} is finally projected to their underlying sets by `cong`{.Agda}.
 <!--zh-->
-**证明** 由可构造宇宙的外延性 `extensionalL`{.Agda}，只需对每个 `z`{.Agda} 证明属于 `y`{.Agda} 与属于 `y'`{.Agda} 是相等的真值，而 `Ω♯⁺≡`{.Agda} 把这归结为两个方向上各一个蕴涵。`y`{.Agda} 的元素由关于 `y`{.Agda} 的事实的前一半属于 `F`{.Agda} 且满足 `P`{.Agda}，再由关于 `y'`{.Agda} 的事实的后一半属于 `y'`{.Agda}。另一个方向相同，只是两者的角色互换。最后用 `cong`{.Agda} 把 `S`{.Agda} 的元素的相等投影到它们的[底层]{.gloss}集合上。
+**证明** 由可构造宇宙的外延性 `extensionalL`{.Agda}，只需对每个 `z`{.Agda} 证明属于 `y`{.Agda} 与属于 `y'`{.Agda} 是相等的真值，而 `hProp♯≡`{.Agda} 把这归结为两个方向上各一个蕴涵。`y`{.Agda} 的元素由关于 `y`{.Agda} 的事实的前一半属于 `F`{.Agda} 且满足 `P`{.Agda}，再由关于 `y'`{.Agda} 的事实的后一半属于 `y'`{.Agda}。另一个方向相同，只是两者的角色互换。最后用 `cong`{.Agda} 把 `S`{.Agda} 的元素的相等投影到它们的[底层]{.gloss}集合上。
 <!--ja-->
-**証明** 構成可能宇宙の外延性 `extensionalL`{.Agda} により、各 `z`{.Agda} について `y`{.Agda} への所属と `y'`{.Agda} への所属が等しい真理値であることを示せば足りる。`Ω♯⁺≡`{.Agda} はこれを各向きの含意に帰着させる。`y`{.Agda} の要素は、`y`{.Agda} についての事実の前半によって `F`{.Agda} に属して `P`{.Agda} を満たし、`y'`{.Agda} についての事実の後半によって `y'`{.Agda} に属する。逆向きも役割を入れ替えて同様である。最後に `cong`{.Agda} で `S`{.Agda} の要素の等式を基礎となる集合の等式へ射影する。
+**証明** 構成可能宇宙の外延性 `extensionalL`{.Agda} により、各 `z`{.Agda} について `y`{.Agda} への所属と `y'`{.Agda} への所属が等しい真理値であることを示せば足りる。`hProp♯≡`{.Agda} はこれを各向きの含意に帰着させる。`y`{.Agda} の要素は、`y`{.Agda} についての事実の前半によって `F`{.Agda} に属して `P`{.Agda} を満たし、`y'`{.Agda} についての事実の後半によって `y'`{.Agda} に属する。逆向きも役割を入れ替えて同様である。最後に `cong`{.Agda} で `S`{.Agda} の要素の等式を基礎となる集合の等式へ射影する。
 <!--/-->
 
 ```agda
 ext-unique y y' F P (o1 , i1') (o2 , i2') =
-  cong (λ p → p .fst) (extensionalL {a = y} {b = y'} (λ z → Ω♯⁺≡
+  cong (λ p → p .fst) (extensionalL {a = y} {b = y'} (λ z → hProp♯≡
     (λ hz → i2' z (o1 z hz .fst) (o1 z hz .snd))
     (λ hz → i1' z (o2 z hz .fst) (o2 z hz .snd))))
 ```
@@ -1716,7 +1716,7 @@ Satisfaction in the inner structure is renamed `_⊨ᴮ_`{.Agda} and term evalua
 ```agda
   private
     open Sem.At DB.SM id using () renaming ( _⊨_ to _⊨ᴮ_ ; ⟦_⟧ to ⟦_⟧ᴮ )
-    Meaning : ∀ {n} → Formula Ab n → Vec DB.SM n → Ω♯⁺ ℓ
+    Meaning : ∀ {n} → Formula Ab n → Vec DB.SM n → hProp♯ ℓ (ℓ-suc ℓ)
     Meaning ψ ρ = ρ ⊨ᴮ mapFo DB.ι ψ
 ```
 
@@ -1807,7 +1807,7 @@ The condition `cond W (toS ψ)`{.Agda} that defines `SatW ψ`{.Agda} is a formul
 
 ```agda
   private
-    extension-path : ∀ {n} (ψ : Formula Ab n) (P : S → Ω♯⁺ ℓ)
+    extension-path : ∀ {n} (ψ : Formula Ab n) (P : S → hProp♯ ℓ (ℓ-suc ℓ))
                    → ((z : S) → ((z ∷ []) ⊨ cond W (toS ψ)) ≡ P z)
                    → ExtFact ((SatW ψ) .fst) ((envSet W n) .fst) (λ z → ⟨ P z ⟩♯)
 ```
@@ -1996,7 +1996,7 @@ The quantifier bridges and the atomic bridge share one argument, which decodes t
 
 ```agda
   private
-    direct-extension : ∀ {n} (ψ : Formula Ab n) (P : S → Ω♯⁺ ℓ)
+    direct-extension : ∀ {n} (ψ : Formula Ab n) (P : S → hProp♯ ℓ (ℓ-suc ℓ))
       → ((ρ : Vec DB.SM n) (z : S) → z .fst ≡ Semantic.graph W ρ → ⟨ Meaning ψ ρ ⟩♯ → ⟨ P z ⟩♯)
       → ((ρ : Vec DB.SM n) (z : S) → z .fst ≡ Semantic.graph W ρ → ⟨ P z ⟩♯ → ⟨ Meaning ψ ρ ⟩♯)
       → ExtFact ((SatW ψ) .fst) ((envSet W n) .fst) (λ z → ⟨ P z ⟩♯)
@@ -2062,15 +2062,15 @@ For the inward half, a member `z`{.Agda} of the environment set is again the gra
 ```
 
 <!--en-->
-**Proof** An equation of truth values follows from an implication in each direction, by `Ω♯⁺≡`{.Agda}. The two directions are named in the where-block.
+**Proof** An equation of truth values follows from an implication in each direction, by `hProp♯≡`{.Agda}. The two directions are named in the where-block.
 <!--zh-->
-**证明** 真值的等式由两个方向上各一个蕴涵得到，用的是 `Ω♯⁺≡`{.Agda}。这两个方向在 where 块中命名。
+**证明** 真值的等式由两个方向上各一个蕴涵得到，用的是 `hProp♯≡`{.Agda}。这两个方向在 where 块中命名。
 <!--ja-->
-**証明** 真理値の等式は、`Ω♯⁺≡`{.Agda} により各向きの含意から得られる。二つの向きは where ブロックで名付けられる。
+**証明** 真理値の等式は、`hProp♯≡`{.Agda} により各向きの含意から得られる。二つの向きは where ブロックで名付けられる。
 <!--/-->
 
 ```agda
-    child a ρ x γ zi y₁i qz qa = Ω♯⁺≡ out inn
+    child a ρ x γ zi y₁i qz qa = hProp♯≡ out inn
       where
 ```
 

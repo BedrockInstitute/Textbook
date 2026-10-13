@@ -42,7 +42,7 @@ module L.GCH.CardinalRepresentative {ℓ : Level} (ds : Description ℓ) (Ω♯r
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∣_∣♯; bind♯; squash♯; stable→null )
+  using ( hProp♯; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∣_∣♯; bind♯; squash♯; stable→null )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
@@ -164,15 +164,15 @@ The search space and its order come from the chapter on cardinals. The module `L
 ```
 
 <!--en-->
-**Definition** (`Good`{.Agda}) The index `b`{.Agda} is good when `InjL α (upL b)`{.Agda} holds: some coded injection leads from `α`{.Agda} into the ordinal that `b`{.Agda} names. The statement is a sheaf existential, so it is a proposition and a null proposition. Packaged with these two facts, `squash♯`{.Agda} and `null∥∥♯`{.Agda}, it is a truth value of `Ω♯⁺ ℓ`{.Agda}, which is what the least-element search takes as a predicate.
+**Definition** (`Good`{.Agda}) The index `b`{.Agda} is good when `InjL α (upL b)`{.Agda} holds: some coded injection leads from `α`{.Agda} into the ordinal that `b`{.Agda} names. The statement is a sheaf existential, so it is a proposition and a null proposition. Packaged with these two facts, `squash♯`{.Agda} and `null∥∥♯`{.Agda}, it is a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, which is what the least-element search takes as a predicate.
 <!--zh-->
-**定义** (`Good`{.Agda}) 当 `InjL α (upL b)`{.Agda} 成立时，指标 `b`{.Agda} 是好的：存在一个编码单射，从 `α`{.Agda} 通向 `b`{.Agda} 所命名的序数。这个陈述是层化存在量化，所以它是命题，也是零化命题。连同这两个事实 `squash♯`{.Agda} 与 `null∥∥♯`{.Agda} 一起打包，它就是 `Ω♯⁺ ℓ`{.Agda} 的一个真值，这正是极小元搜索作为谓词所取的东西。
+**定义** (`Good`{.Agda}) 当 `InjL α (upL b)`{.Agda} 成立时，指标 `b`{.Agda} 是好的：存在一个编码单射，从 `α`{.Agda} 通向 `b`{.Agda} 所命名的序数。这个陈述是层化存在量化，所以它是命题，也是零化命题。连同这两个事实 `squash♯`{.Agda} 与 `null∥∥♯`{.Agda} 一起打包，它就是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的一个真值，这正是极小元搜索作为谓词所取的东西。
 <!--ja-->
-**定義** (`Good`{.Agda}) 添字 `b`{.Agda} が良いとは、`InjL α (upL b)`{.Agda} が成り立つこと、すなわち `α`{.Agda} から `b`{.Agda} の名指す順序数への符号化された単射がある、ということである。この主張は層化存在量化なので、命題であり零化命題でもある。この二つの事実 `squash♯`{.Agda} と `null∥∥♯`{.Agda} とあわせてまとめると、それは `Ω♯⁺ ℓ`{.Agda} の真理値になり、これが最小要素の探索が述語としてとるものである。
+**定義** (`Good`{.Agda}) 添字 `b`{.Agda} が良いとは、`InjL α (upL b)`{.Agda} が成り立つこと、すなわち `α`{.Agda} から `b`{.Agda} の名指す順序数への符号化された単射がある、ということである。この主張は層化存在量化なので、命題であり零化命題でもある。この二つの事実 `squash♯`{.Agda} と `null∥∥♯`{.Agda} とあわせてまとめると、それは `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値になり、これが最小要素の探索が述語としてとるものである。
 <!--/-->
 
 ```agda
-  Good : ⟪ T ⟫ → Ω♯⁺ ℓ
+  Good : ⟪ T ⟫ → hProp♯ ℓ (ℓ-suc ℓ)
   Good b = (InjL α (upL b) , squash♯) , null∥∥♯ _
 ```
 

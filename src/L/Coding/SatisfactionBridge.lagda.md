@@ -30,7 +30,7 @@ module L.Coding.SatisfactionBridge {ℓ : Level} (ds : Description ℓ) (Ω♯r 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
+  using ( ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula
@@ -60,19 +60,19 @@ open import L.Coding.Satisfaction {ℓ} ds Ω♯r
 
 For a constructible set `B`{.Agda}, the set `Sat B φ`{.Agda} collects the coded environments that satisfy `φ`{.Agda}, but its membership condition `cond B φ`{.Agda} is itself a formula about codes. It is assembled from `tmIs`{.Agda}, `consAtL`{.Agda} and the sets `Sat B`{.Agda} of the subformulas, and it never mentions the structure that `φ`{.Agda} is supposed to describe. On the semantic side that structure is the set of members of `B`{.Agda}, with membership and equality inherited from the hierarchy, and an assignment satisfies `φ`{.Agda} in the ordinary way. The bridge shows that the two descriptions agree.
 
-Both descriptions are truth values, that is, null propositions, so agreement is an equation between truth values, and by `Ω♯⁺≡`{.Agda} it suffices to prove an implication in each direction. The elements of the carrier `S`{.Agda} of the constructible universe `𝒮ʟ`{.Agda} are sets together with a proof of constructibility. We write `x ∈ˢ y`{.Agda} for their membership as a truth value and `x ∈ᵗ y`{.Agda} for membership in the hierarchy. The connectives on truth values, `_∧̃_`{.Agda}, `_∨̃_`{.Agda} and `_⇒̃_`{.Agda}, come from `Connectives`{.Agda}.
+Both descriptions are truth values, that is, null propositions, so agreement is an equation between truth values, and by `hProp♯≡`{.Agda} it suffices to prove an implication in each direction. The elements of the carrier `S`{.Agda} of the constructible universe `𝒮ʟ`{.Agda} are sets together with a proof of constructibility. We write `x ∈ˢ y`{.Agda} for their membership as a truth value and `x ∈ᵗ y`{.Agda} for membership in the hierarchy. The connectives on truth values, `_∧̃_`{.Agda}, `_∨̃_`{.Agda} and `_⇒̃_`{.Agda}, come from `Connectives`{.Agda}.
 <!--zh-->
 ## 同一条真值条件的两种描述
 
 对可构造集合 `B`{.Agda}，集合 `Sat B φ`{.Agda} 收集满足 `φ`{.Agda} 的被编码环境，但它的成员关系条件 `cond B φ`{.Agda} 本身是一条关于码的公式。这条公式由 `tmIs`{.Agda}、`consAtL`{.Agda} 以及各子公式的集合 `Sat B`{.Agda} 拼成，从不提及 `φ`{.Agda} 本应描述的那个结构。语义一侧的结构是 `B`{.Agda} 的成员所成之集，成员关系与相等继承自累积层级，赋值按通常方式满足 `φ`{.Agda}。本章的桥梁证明这两种描述一致。
 
-两种描述都是真值，即零化命题，所以一致就是真值之间的等式，由 `Ω♯⁺≡`{.Agda} 只需在两个方向上各证一个蕴涵。可构造宇宙 `𝒮ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是带有可构造性证明的集合。我们用 `x ∈ˢ y`{.Agda} 表示它们作为真值的成员关系，用 `x ∈ᵗ y`{.Agda} 表示累积层级中的成员关系。真值上的联结词 `_∧̃_`{.Agda}、`_∨̃_`{.Agda} 与 `_⇒̃_`{.Agda} 取自 `Connectives`{.Agda}。
+两种描述都是真值，即零化命题，所以一致就是真值之间的等式，由 `hProp♯≡`{.Agda} 只需在两个方向上各证一个蕴涵。可构造宇宙 `𝒮ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是带有可构造性证明的集合。我们用 `x ∈ˢ y`{.Agda} 表示它们作为真值的成员关系，用 `x ∈ᵗ y`{.Agda} 表示累积层级中的成员关系。真值上的联结词 `_∧̃_`{.Agda}、`_∨̃_`{.Agda} 与 `_⇒̃_`{.Agda} 取自 `Connectives`{.Agda}。
 <!--ja-->
 ## 一つの真理条件の二つの記述
 
 構成可能集合 `B`{.Agda} に対し、集合 `Sat B φ`{.Agda} は `φ`{.Agda} を充足する符号化された環境を集めるが、その帰属条件 `cond B φ`{.Agda} はそれ自体が符号についての論理式である。それは `tmIs`{.Agda}、`consAtL`{.Agda} と各部分式の集合 `Sat B`{.Agda} から組み立てられ、`φ`{.Agda} が記述するはずの構造には一切触れない。意味の側の構造は `B`{.Agda} の要素からなる集合であり、帰属関係と等号は階層から引き継がれ、割当てが通常の仕方で `φ`{.Agda} を充足する。この橋は二つの記述が一致することを示す。
 
-どちらの記述も真理値、すなわち零化命題なので、一致とは真理値の間の等式であり、`Ω♯⁺≡`{.Agda} によって各向きの含意を示せば足りる。構成可能宇宙 `𝒮ʟ`{.Agda} の台 `S`{.Agda} の要素は、構成可能性の証明を伴う集合である。それらの真理値としての帰属関係を `x ∈ˢ y`{.Agda} と書き、階層での帰属関係を `x ∈ᵗ y`{.Agda} と書く。真理値の上の結合子 `_∧̃_`{.Agda}、`_∨̃_`{.Agda}、`_⇒̃_`{.Agda} は `Connectives`{.Agda} による。
+どちらの記述も真理値、すなわち零化命題なので、一致とは真理値の間の等式であり、`hProp♯≡`{.Agda} によって各向きの含意を示せば足りる。構成可能宇宙 `𝒮ʟ`{.Agda} の台 `S`{.Agda} の要素は、構成可能性の証明を伴う集合である。それらの真理値としての帰属関係を `x ∈ˢ y`{.Agda} と書き、階層での帰属関係を `x ∈ᵗ y`{.Agda} と書く。真理値の上の結合子 `_∧̃_`{.Agda}、`_∨̃_`{.Agda}、`_⇒̃_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
@@ -324,7 +324,7 @@ The membership equation `Sat-mem`{.Agda} says that membership in `Sat B φ`{.Agd
            → z .fst ≡ graph δ
            → (z ∈ˢ Sat B φ) ≡ ((z ∷ []) ⊨ cond B φ)
   Sat-cond φ δ z q =
-    Sat-mem B φ z ∙ Ω♯⁺≡ (λ p → p .snd) (λ h → graph-envSet δ z q , h)
+    Sat-mem B φ z ∙ hProp♯≡ (λ p → p .snd) (λ h → graph-envSet δ z q , h)
 ```
 
 <!--en-->
@@ -553,20 +553,20 @@ The proof follows the syntax: two atomic constructors, falsity, three connective
 <!--en-->
 The atomic formulas need the term readings, because their recursive conditions quantify over candidate values for the terms. For a membership atom `t ∈̇ u`{.Agda}, the condition provides, under a sheaf existential, candidate values `v`{.Agda} and `w`{.Agda}, readings of them as the evaluations of `t`{.Agda} and `u`{.Agda}, and a membership from `v .fst`{.Agda} to `w .fst`{.Agda}. The inner semantics states a membership directly between the actual evaluations, which the local names `T`{.Agda} and `U`{.Agda} abbreviate. The two directions of the equation follow.
 
-**Lemma** (`step∈`{.Agda}) For terms `t`{.Agda} and `u`{.Agda}, the atom `t ∈̇ u`{.Agda} is adequate. The equation of truth values is proved by `Ω♯⁺≡`{.Agda}, with a forward map `fwd`{.Agda} and a backward map `bwd`{.Agda}.
+**Lemma** (`step∈`{.Agda}) For terms `t`{.Agda} and `u`{.Agda}, the atom `t ∈̇ u`{.Agda} is adequate. The equation of truth values is proved by `hProp♯≡`{.Agda}, with a forward map `fwd`{.Agda} and a backward map `bwd`{.Agda}.
 <!--zh-->
 原子公式需要词项的读取，因为它们的递归条件对词项的候选取值量化。对成员关系原子 `t ∈̇ u`{.Agda}，该条件在层化存在量化之下提供候选取值 `v`{.Agda} 与 `w`{.Agda}、把它们读作 `t`{.Agda} 与 `u`{.Agda} 的求值的读取，以及从 `v .fst`{.Agda} 到 `w .fst`{.Agda} 的成员关系。内部语义则直接陈述实际求值结果之间的成员关系，局部名字 `T`{.Agda} 与 `U`{.Agda} 是这两个求值结果的简写。等式的两个方向随之而来。
 
-**引理** (`step∈`{.Agda}) 对词项 `t`{.Agda} 与 `u`{.Agda}，原子 `t ∈̇ u`{.Agda} 是充分的。真值的等式由 `Ω♯⁺≡`{.Agda} 证明，需要正向映射 `fwd`{.Agda} 与反向映射 `bwd`{.Agda}。
+**引理** (`step∈`{.Agda}) 对词项 `t`{.Agda} 与 `u`{.Agda}，原子 `t ∈̇ u`{.Agda} 是充分的。真值的等式由 `hProp♯≡`{.Agda} 证明，需要正向映射 `fwd`{.Agda} 与反向映射 `bwd`{.Agda}。
 <!--ja-->
 原子論理式には項の読み取りが必要である。それらの再帰条件が項の候補の値について量化するからである。帰属の原子 `t ∈̇ u`{.Agda} では、条件は層化存在量化の下で、候補の値 `v`{.Agda} と `w`{.Agda}、それらが `t`{.Agda} と `u`{.Agda} の評価であるという読み取り、`v .fst`{.Agda} から `w .fst`{.Agda} への帰属を与える。内部の意味論は実際の評価の間の帰属を直接述べ、局所名 `T`{.Agda} と `U`{.Agda} がその二つの評価の略記である。等式の二つの向きが続く。
 
-**補題** (`step∈`{.Agda}) 項 `t`{.Agda} と `u`{.Agda} に対し、原子 `t ∈̇ u`{.Agda} は妥当である。真理値の等式は `Ω♯⁺≡`{.Agda} で証明し、順方向の写像 `fwd`{.Agda} と逆方向の写像 `bwd`{.Agda} を要する。
+**補題** (`step∈`{.Agda}) 項 `t`{.Agda} と `u`{.Agda} に対し、原子 `t ∈̇ u`{.Agda} は妥当である。真理値の等式は `hProp♯≡`{.Agda} で証明し、順方向の写像 `fwd`{.Agda} と逆方向の写像 `bwd`{.Agda} を要する。
 <!--/-->
 
 ```agda
   step∈ : ∀ {n} (t u : Term DB.SM n) → Adequate (t ∈̇ u)
-  step∈ t u δ z q = Sat-cond (mapFo intoL (t ∈̇ u)) δ z q ∙ Ω♯⁺≡ fwd bwd
+  step∈ t u δ z q = Sat-cond (mapFo intoL (t ∈̇ u)) δ z q ∙ hProp♯≡ fwd bwd
     where
     T = ⟦ t ⟧ᴮ δ
     U = ⟦ u ⟧ᴮ δ
@@ -641,16 +641,16 @@ Backward direction. The evaluations themselves are the candidates. The map `into
 ```
 
 <!--en-->
-**Lemma** (`step≐`{.Agda}) The equality atom `t ≐ u`{.Agda} is adequate by the same plan, with equality as the relation between the candidates. The recursive condition supplies two candidate values, their readings, and a path between their underlying sets. The inner semantics asks for a path `T .fst ≡ U .fst`{.Agda}. As before, `Ω♯⁺≡`{.Agda} reduces adequacy to a forward map from candidates to evaluations and a backward construction that uses the evaluations as candidates.
+**Lemma** (`step≐`{.Agda}) The equality atom `t ≐ u`{.Agda} is adequate by the same plan, with equality as the relation between the candidates. The recursive condition supplies two candidate values, their readings, and a path between their underlying sets. The inner semantics asks for a path `T .fst ≡ U .fst`{.Agda}. As before, `hProp♯≡`{.Agda} reduces adequacy to a forward map from candidates to evaluations and a backward construction that uses the evaluations as candidates.
 <!--zh-->
-**引理** (`step≐`{.Agda}) 相等原子 `t ≐ u`{.Agda} 按同样的方案是充分的，只是候选取值之间的关系换成相等。递归条件给出两个候选取值、它们的读取，以及它们的[底层]{.gloss}集合之间的一条路径。内部语义要求一条路径 `T .fst ≡ U .fst`{.Agda}。与前面一样，`Ω♯⁺≡`{.Agda} 把充分性化归为两部分：从候选到求值结果的正向映射，以及以求值结果作候选的反向构造。
+**引理** (`step≐`{.Agda}) 相等原子 `t ≐ u`{.Agda} 按同样的方案是充分的，只是候选取值之间的关系换成相等。递归条件给出两个候选取值、它们的读取，以及它们的[底层]{.gloss}集合之间的一条路径。内部语义要求一条路径 `T .fst ≡ U .fst`{.Agda}。与前面一样，`hProp♯≡`{.Agda} 把充分性化归为两部分：从候选到求值结果的正向映射，以及以求值结果作候选的反向构造。
 <!--ja-->
-**補題** (`step≐`{.Agda}) 等号の原子 `t ≐ u`{.Agda} は、候補の間の関係を等号として、同じ方針で妥当である。再帰条件は二つの候補の値、それらの読み取り、基礎となる集合の間のパスを与える。内部の意味論はパス `T .fst ≡ U .fst`{.Agda} を求める。前と同様に、`Ω♯⁺≡`{.Agda} は妥当性を、候補から評価への順方向の写像と、評価を候補として使う逆方向の構成に帰着させる。
+**補題** (`step≐`{.Agda}) 等号の原子 `t ≐ u`{.Agda} は、候補の間の関係を等号として、同じ方針で妥当である。再帰条件は二つの候補の値、それらの読み取り、基礎となる集合の間のパスを与える。内部の意味論はパス `T .fst ≡ U .fst`{.Agda} を求める。前と同様に、`hProp♯≡`{.Agda} は妥当性を、候補から評価への順方向の写像と、評価を候補として使う逆方向の構成に帰着させる。
 <!--/-->
 
 ```agda
   step≐ : ∀ {n} (t u : Term DB.SM n) → Adequate (t ≐ u)
-  step≐ t u δ z q = Sat-cond (mapFo intoL (t ≐ u)) δ z q ∙ Ω♯⁺≡ fwd bwd
+  step≐ t u δ z q = Sat-cond (mapFo intoL (t ≐ u)) δ z q ∙ hProp♯≡ fwd bwd
     where
     T = ⟦ t ⟧ᴮ δ
     U = ⟦ u ⟧ᴮ δ
@@ -751,7 +751,7 @@ Both atomic leaves are now adequate, and the remaining cases are the quantifiers
 
 ```agda
   step∃ : ∀ {n} (a : Formula DB.SM (suc n)) → Adequate a → Adequate (∃̇ a)
-  step∃ a ia δ z q = Sat-cond (mapFo intoL (∃̇ a)) δ z q ∙ Ω♯⁺≡ fwd bwd
+  step∃ a ia δ z q = Sat-cond (mapFo intoL (∃̇ a)) δ z q ∙ hProp♯≡ fwd bwd
     where
 ```
 
@@ -834,7 +834,7 @@ The induction hypothesis is read backwards to turn inner satisfaction into membe
 
 ```agda
   step∀ : ∀ {n} (a : Formula DB.SM (suc n)) → Adequate a → Adequate (∀̇ a)
-  step∀ a ia δ z q = Sat-cond (mapFo intoL (∀̇ a)) δ z q ∙ Ω♯⁺≡ fwd bwd
+  step∀ a ia δ z q = Sat-cond (mapFo intoL (∀̇ a)) δ z q ∙ hProp♯≡ fwd bwd
     where
 ```
 
@@ -905,7 +905,7 @@ The inner satisfaction is the value of `k`{.Agda} at the inner element.
 ```agda
   step∃∈ : ∀ {n} (t : Term DB.SM n) (a : Formula DB.SM (suc n))
          → Adequate a → Adequate (∃̇∈ t a)
-  step∃∈ t a ia δ z q = Sat-cond (mapFo intoL (∃̇∈ t a)) δ z q ∙ Ω♯⁺≡ fwd bwd
+  step∃∈ t a ia δ z q = Sat-cond (mapFo intoL (∃̇∈ t a)) δ z q ∙ hProp♯≡ fwd bwd
     where
     T = ⟦ t ⟧ᴮ δ
 ```
@@ -1019,7 +1019,7 @@ The backward induction hypothesis turns the inner satisfaction `ha`{.Agda} into 
 ```agda
   step∀∈ : ∀ {n} (t : Term DB.SM n) (a : Formula DB.SM (suc n))
          → Adequate a → Adequate (∀̇∈ t a)
-  step∀∈ t a ia δ z q = Sat-cond (mapFo intoL (∀̇∈ t a)) δ z q ∙ Ω♯⁺≡ fwd bwd
+  step∀∈ t a ia δ z q = Sat-cond (mapFo intoL (∀̇∈ t a)) δ z q ∙ hProp♯≡ fwd bwd
     where
     T = ⟦ t ⟧ᴮ δ
 ```

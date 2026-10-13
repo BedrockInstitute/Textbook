@@ -29,7 +29,7 @@ module L.GCH.SkolemHull {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
+  using ( isNull; hProp♯; ⟨_⟩♯; hProp♯≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull; extract )
 open import Base.InternalClassical using ( hasSize; null→stableˢ; byCasesˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
@@ -67,15 +67,15 @@ open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( _∪_; cup-out; c
 <!--en-->
 ## Satisfaction in the cumulative hierarchy
 
-The [cumulative hierarchy]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} is a structure whose truth values are null propositions: `𝒮ᵥ`{.Agda} interprets equality and membership in `Ω♯⁺ ℓ`{.Agda}, and `sheafTruth V♯`{.Agda} supplies the connectives and quantifiers of the logic of null propositions. A formula therefore has a satisfaction in `V♯`{.Agda} with values in `Ω♯⁺ ℓ`{.Agda}, and this is the notion of truth that the hull and its collapse have to respect. Three `open` declarations fix the notation: the fields of `𝒮ᵥ`{.Agda}, including the carrier `S`{.Agda}; the underlying type `x ∈ᵗ y`{.Agda} of a membership truth value; and the connectives of null propositions.
+The [cumulative hierarchy]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} is a structure whose truth values are null propositions: `𝒮ᵥ`{.Agda} interprets equality and membership in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, and `sheafTruth V♯`{.Agda} supplies the connectives and quantifiers of the logic of null propositions. A formula therefore has a satisfaction in `V♯`{.Agda} with values in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, and this is the notion of truth that the hull and its collapse have to respect. Three `open` declarations fix the notation: the fields of `𝒮ᵥ`{.Agda}, including the carrier `S`{.Agda}; the underlying type `x ∈ᵗ y`{.Agda} of a membership truth value; and the connectives of null propositions.
 <!--zh-->
 ## 累积层级中的满足关系
 
-[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 是一个以零化命题为真值的结构：`𝒮ᵥ`{.Agda} 在 `Ω♯⁺ ℓ`{.Agda} 中解释相等与成员关系，`sheafTruth V♯`{.Agda} 提供零化命题逻辑的联结词与量词。因此，公式在 `V♯`{.Agda} 中有取值于 `Ω♯⁺ ℓ`{.Agda} 的满足关系，壳及其塌缩必须尊重的正是这种真。三个 `open` 声明固定了记号：`𝒮ᵥ`{.Agda} 的字段，其中包括载体 `S`{.Agda}；成员关系真值的底层类型 `x ∈ᵗ y`{.Agda}；以及零化命题的联结词。
+[累积层级]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} 是一个以零化命题为真值的结构：`𝒮ᵥ`{.Agda} 在 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中解释相等与成员关系，`sheafTruth V♯`{.Agda} 提供零化命题逻辑的联结词与量词。因此，公式在 `V♯`{.Agda} 中有取值于 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的满足关系，壳及其塌缩必须尊重的正是这种真。三个 `open` 声明固定了记号：`𝒮ᵥ`{.Agda} 的字段，其中包括载体 `S`{.Agda}；成员关系真值的底层类型 `x ∈ᵗ y`{.Agda}；以及零化命题的联结词。
 <!--ja-->
 ## 累積階層での充足関係
 
-[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} は、零化命題を真理値とする構造である。`𝒮ᵥ`{.Agda} は等号と所属を `Ω♯⁺ ℓ`{.Agda} で解釈し、`sheafTruth V♯`{.Agda} は零化命題の論理の結合子と量化子を供給する。したがって論理式は `V♯`{.Agda} で、`Ω♯⁺ ℓ`{.Agda} に値をとる充足関係をもち、包とその崩壊が尊重しなければならない真はこれである。三つの `open` 宣言が記法を定める。台 `S`{.Agda} を含む `𝒮ᵥ`{.Agda} のフィールド、所属の真理値の基礎型 `x ∈ᵗ y`{.Agda}、そして零化命題の結合子である。
+[累積階層]{.term-ref #cumulative-hierarchy} `V♯`{.Agda} は、零化命題を真理値とする構造である。`𝒮ᵥ`{.Agda} は等号と所属を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} で解釈し、`sheafTruth V♯`{.Agda} は零化命題の論理の結合子と量化子を供給する。したがって論理式は `V♯`{.Agda} で、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} に値をとる充足関係をもち、包とその崩壊が尊重しなければならない真はこれである。三つの `open` 宣言が記法を定める。台 `S`{.Agda} を含む `𝒮ᵥ`{.Agda} のフィールド、所属の真理値の基礎型 `x ∈ᵗ y`{.Agda}、そして零化命題の結合子である。
 <!--/-->
 
 ```agda
@@ -133,7 +133,7 @@ The module `TermAlgebra`{.Agda} works in this generality, with a structure `𝒮
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
+module TermAlgebra (𝒮 : ZFStructure (ℓ-suc ℓ) (hProp♯ ℓ (ℓ-suc ℓ)))
                    (toSet : ZFStructure.S 𝒮 → V♯)
                    (wo : SWO♯ (ZFStructure.S 𝒮))
                    (sheafS : isSheaf ℓ (ZFStructure.S 𝒮))
@@ -160,15 +160,15 @@ Inside the module, the carrier of `𝒮`{.Agda} is renamed `S𝒮`{.Agda}, so th
 ```
 
 <!--en-->
-**Definition** (`_⊨₀_`{.Agda}) The satisfaction `vs ⊨₀ φ`{.Agda} of a parameter-free formula `φ`{.Agda} with `n` free variables, at an environment `vs`{.Agda} of `n` elements of the carrier, is a truth value in `Ω♯⁺ ℓ`{.Agda}. The formulas that ask for witnesses below are all of this kind, so the hull needs no constants other than its generators.
+**Definition** (`_⊨₀_`{.Agda}) The satisfaction `vs ⊨₀ φ`{.Agda} of a parameter-free formula `φ`{.Agda} with `n` free variables, at an environment `vs`{.Agda} of `n` elements of the carrier, is a truth value in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}. The formulas that ask for witnesses below are all of this kind, so the hull needs no constants other than its generators.
 <!--zh-->
-**定义** (`_⊨₀_`{.Agda}) 含 `n` 个自由变元的无参公式 `φ`{.Agda} 在载体中 `n` 个元素的环境 `vs`{.Agda} 处的满足关系 `vs ⊨₀ φ`{.Agda}，是 `Ω♯⁺ ℓ`{.Agda} 中的一个真值。下面要求见证的公式都属于这一类，因此壳除了生成元之外不需要别的常元。
+**定义** (`_⊨₀_`{.Agda}) 含 `n` 个自由变元的无参公式 `φ`{.Agda} 在载体中 `n` 个元素的环境 `vs`{.Agda} 处的满足关系 `vs ⊨₀ φ`{.Agda}，是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的一个真值。下面要求见证的公式都属于这一类，因此壳除了生成元之外不需要别的常元。
 <!--ja-->
-**定義** (`_⊨₀_`{.Agda}) 自由変数を `n` 個もつパラメータなしの論理式 `φ`{.Agda} の、台の `n` 個の要素の環境 `vs`{.Agda} での充足関係 `vs ⊨₀ φ`{.Agda} は、`Ω♯⁺ ℓ`{.Agda} の真理値である。以下で証人を求める論理式はすべてこの種類なので、包には生成元以外の定数は要らない。
+**定義** (`_⊨₀_`{.Agda}) 自由変数を `n` 個もつパラメータなしの論理式 `φ`{.Agda} の、台の `n` 個の要素の環境 `vs`{.Agda} での充足関係 `vs ⊨₀ φ`{.Agda} は、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値である。以下で証人を求める論理式はすべてこの種類なので、包には生成元以外の定数は要らない。
 <!--/-->
 
 ```agda
-  _⊨₀_ : {n : ℕ} → Vec S𝒮 n → Formula (⊥* {ℓ}) n → Ω♯⁺ ℓ
+  _⊨₀_ : {n : ℕ} → Vec S𝒮 n → Formula (⊥* {ℓ}) n → hProp♯ ℓ (ℓ-suc ℓ)
   _⊨₀_ = At0._⊨_
 ```
 
@@ -223,7 +223,7 @@ A private block collects the auxiliary definitions. The predicate to be minimize
 
 ```agda
   private
-    Pred : (k : ℕ) → Formula (⊥* {ℓ}) (suc k) → Vec S𝒮 k → S𝒮 → Ω♯⁺ ℓ
+    Pred : (k : ℕ) → Formula (⊥* {ℓ}) (suc k) → Vec S𝒮 k → S𝒮 → hProp♯ ℓ (ℓ-suc ℓ)
     Pred k ψ vs a = (a ∷ vs) ⊨₀ ψ
 ```
 
@@ -539,19 +539,19 @@ The evaluation of a single code follows the two constructors.
 
 Two arguments below need the same principle, that a map between carriers preserves satisfaction. The inclusion of the hull into a stage is such a map, and the elementarity of the hull says that it preserves satisfaction. The Mostowski collapse is another, and the invariance of satisfaction under the collapse is the same statement. The setting is also the same. A class `MA`{.Agda} of sets and a set `B`{.Agda} give two structures, the restrictions of `V♯`{.Agda} to `MA`{.Agda} and to the members of `B`{.Agda}, with carriers `SA`{.Agda} and `SB`{.Agda}. A map `g : SA → SB`{.Agda} should satisfy `(δ ⊨ᴬ φ) ≡ (map g δ ⊨ᴮ mapFo g φ)`{.Agda} for every formula `φ`{.Agda} and environment `δ`{.Agda}.
 
-The module `SatTransfer`{.Agda} proves this once, from the agreement of the atomic formulas and one witness principle. The connectives are computed pointwise in `Ω♯⁺ ℓ`{.Agda}, so they cause no work. The quantifiers do: a target formula `∃̇ φ`{.Agda} needs a witness inside the image of `g`{.Agda}, and a target formula `∀̇ φ`{.Agda} ranges over elements that need not be images. The witness principle supplies the first, and the second reduces to it by double-negation elimination, which is available because satisfaction in the target has small copies.
+The module `SatTransfer`{.Agda} proves this once, from the agreement of the atomic formulas and one witness principle. The connectives are computed pointwise in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, so they cause no work. The quantifiers do: a target formula `∃̇ φ`{.Agda} needs a witness inside the image of `g`{.Agda}, and a target formula `∀̇ φ`{.Agda} ranges over elements that need not be images. The witness principle supplies the first, and the second reduces to it by double-negation elimination, which is available because satisfaction in the target has small copies.
 <!--zh-->
 ## 沿映射传递满足关系
 
 下面有两处论证需要同一条原理：载体之间的映射保持满足关系。壳到层的包含是这样的映射，壳的初等性说的就是它保持满足关系。Mostowski 塌缩是另一个，满足关系在塌缩下的不变性是同一个陈述。设定也相同。一个集合的类 `MA`{.Agda} 与一个集合 `B`{.Agda} 给出两个结构，即 `V♯`{.Agda} 限制到 `MA`{.Agda} 与限制到 `B`{.Agda} 的成员上，它们的载体是 `SA`{.Agda} 与 `SB`{.Agda}。映射 `g : SA → SB`{.Agda} 应当对每条公式 `φ`{.Agda} 与每个环境 `δ`{.Agda} 满足 `(δ ⊨ᴬ φ) ≡ (map g δ ⊨ᴮ mapFo g φ)`{.Agda}。
 
-模块 `SatTransfer`{.Agda} 一次性地证明这一点，只用原子公式的一致性和一条见证原理。联结词在 `Ω♯⁺ ℓ`{.Agda} 中逐点计算，不费力气。量词则不然：目标中的公式 `∃̇ φ`{.Agda} 需要一个落在 `g`{.Agda} 的像之内的见证，而目标中的公式 `∀̇ φ`{.Agda} 的取值范围包含不一定是像的元素。前者由见证原理提供，后者借双重否定消去归结到前者；这里可以消去双重否定，因为目标中的满足关系有小副本。
+模块 `SatTransfer`{.Agda} 一次性地证明这一点，只用原子公式的一致性和一条见证原理。联结词在 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中逐点计算，不费力气。量词则不然：目标中的公式 `∃̇ φ`{.Agda} 需要一个落在 `g`{.Agda} 的像之内的见证，而目标中的公式 `∀̇ φ`{.Agda} 的取值范围包含不一定是像的元素。前者由见证原理提供，后者借双重否定消去归结到前者；这里可以消去双重否定，因为目标中的满足关系有小副本。
 <!--ja-->
 ## 写像に沿った充足関係の移送
 
 以下の二つの議論は、台の間の写像が充足関係を保つという同じ原理を必要とする。包の段階への包含はそのような写像であり、包が初等的であるとは、これが充足関係を保つということである。Mostowski 崩壊も別の例で、崩壊のもとでの充足関係の不変性は同じ主張である。設定も同じである。集合のクラス `MA`{.Agda} と集合 `B`{.Agda} から、`V♯`{.Agda} を `MA`{.Agda} に制限した構造と `B`{.Agda} の要素に制限した構造の二つが得られ、その台が `SA`{.Agda} と `SB`{.Agda} である。写像 `g : SA → SB`{.Agda} は、すべての論理式 `φ`{.Agda} と環境 `δ`{.Agda} について `(δ ⊨ᴬ φ) ≡ (map g δ ⊨ᴮ mapFo g φ)`{.Agda} を満たすことが望まれる。
 
-モジュール `SatTransfer`{.Agda} は、原子論理式の一致と一つの証人の原理から、これを一度に証明する。結合子は `Ω♯⁺ ℓ`{.Agda} で各点ごとに計算されるので、手間がかからない。手間がかかるのは量化子である。目標の論理式 `∃̇ φ`{.Agda} には `g`{.Agda} の像の中にある証人が要り、目標の論理式 `∀̇ φ`{.Agda} は像とは限らない要素にわたる。`∃̇ φ`{.Agda} の証人は証人の原理が与え、`∀̇ φ`{.Agda} の場合は二重否定除去によって `∃̇ φ`{.Agda} の場合に帰着する。二重否定を除去できるのは、目標での充足関係が小さな複製をもつからである。
+モジュール `SatTransfer`{.Agda} は、原子論理式の一致と一つの証人の原理から、これを一度に証明する。結合子は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} で各点ごとに計算されるので、手間がかからない。手間がかかるのは量化子である。目標の論理式 `∃̇ φ`{.Agda} には `g`{.Agda} の像の中にある証人が要り、目標の論理式 `∀̇ φ`{.Agda} は像とは限らない要素にわたる。`∃̇ φ`{.Agda} の証人は証人の原理が与え、`∀̇ φ`{.Agda} の場合は二重否定除去によって `∃̇ φ`{.Agda} の場合に帰着する。二重否定を除去できるのは、目標での充足関係が小さな複製をもつからである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -627,11 +627,11 @@ The modules `At`{.Agda} are opened at the carriers themselves with the identity 
 ```
 
 <!--en-->
-**Definition** (`Agree`{.Agda}) A map `g`{.Agda} agrees with satisfaction when, for every formula `φ`{.Agda} over the constants of the source and every environment `δ`{.Agda} of the source, the truth value of `φ`{.Agda} at `δ`{.Agda} equals the truth value of the relabelled formula `mapFo g φ`{.Agda} at the mapped environment `map g δ`{.Agda}. The equality is an equality in `Ω♯⁺ ℓ`{.Agda}. Truth values whose underlying types are logically equivalent are equal (`Ω♯⁺≡`{.Agda}), so the equality is proved from two implications.
+**Definition** (`Agree`{.Agda}) A map `g`{.Agda} agrees with satisfaction when, for every formula `φ`{.Agda} over the constants of the source and every environment `δ`{.Agda} of the source, the truth value of `φ`{.Agda} at `δ`{.Agda} equals the truth value of the relabelled formula `mapFo g φ`{.Agda} at the mapped environment `map g δ`{.Agda}. The equality is an equality in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}. Truth values whose underlying types are logically equivalent are equal (`hProp♯≡`{.Agda}), so the equality is proved from two implications.
 <!--zh-->
-**定义** (`Agree`{.Agda}) 映射 `g`{.Agda} 与满足关系一致，当且仅当对源的常元上的每条公式 `φ`{.Agda} 和源的每个环境 `δ`{.Agda}，`φ`{.Agda} 在 `δ`{.Agda} 处的真值等于常元改名后的公式 `mapFo g φ`{.Agda} 在映射后的环境 `map g δ`{.Agda} 处的真值。这个等式是 `Ω♯⁺ ℓ`{.Agda} 中的等式。底层类型逻辑等价的真值相等 (`Ω♯⁺≡`{.Agda})，所以该等式由两个蕴涵证明。
+**定义** (`Agree`{.Agda}) 映射 `g`{.Agda} 与满足关系一致，当且仅当对源的常元上的每条公式 `φ`{.Agda} 和源的每个环境 `δ`{.Agda}，`φ`{.Agda} 在 `δ`{.Agda} 处的真值等于常元改名后的公式 `mapFo g φ`{.Agda} 在映射后的环境 `map g δ`{.Agda} 处的真值。这个等式是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的等式。底层类型逻辑等价的真值相等 (`hProp♯≡`{.Agda})，所以该等式由两个蕴涵证明。
 <!--ja-->
-**定義** (`Agree`{.Agda}) 写像 `g`{.Agda} が充足関係と一致するとは、源の定数の上の任意の論理式 `φ`{.Agda} と源の任意の環境 `δ`{.Agda} について、`φ`{.Agda} の `δ`{.Agda} での真理値が、定数を改名した論理式 `mapFo g φ`{.Agda} の写した環境 `map g δ`{.Agda} での真理値に等しいことである。この等式は `Ω♯⁺ ℓ`{.Agda} での等式である。基礎型が論理的に同値な真理値は等しい (`Ω♯⁺≡`{.Agda}) ので、この等式は二つの含意から証明される。
+**定義** (`Agree`{.Agda}) 写像 `g`{.Agda} が充足関係と一致するとは、源の定数の上の任意の論理式 `φ`{.Agda} と源の任意の環境 `δ`{.Agda} について、`φ`{.Agda} の `δ`{.Agda} での真理値が、定数を改名した論理式 `mapFo g φ`{.Agda} の写した環境 `map g δ`{.Agda} での真理値に等しいことである。この等式は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} での等式である。基礎型が論理的に同値な真理値は等しい (`hProp♯≡`{.Agda}) ので、この等式は二つの含意から証明される。
 <!--/-->
 
 ```agda
@@ -688,18 +688,18 @@ The module `Along`{.Agda} fixes a map `g`{.Agda} and the three hypotheses, and p
 ```
 
 <!--en-->
-The membership relations of the two restricted structures, as truth values in `Ω♯⁺ ℓ`{.Agda}, are named `_∈ᴬ_`{.Agda} and `_∈ᴮ_`{.Agda}, so that the lemmas on bounded quantifiers can mention them.
+The membership relations of the two restricted structures, as truth values in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, are named `_∈ᴬ_`{.Agda} and `_∈ᴮ_`{.Agda}, so that the lemmas on bounded quantifiers can mention them.
 <!--zh-->
-两个限制结构的成员关系作为 `Ω♯⁺ ℓ`{.Agda} 中的真值，分别命名为 `_∈ᴬ_`{.Agda} 与 `_∈ᴮ_`{.Agda}，以便关于有界量词的引理可以提到它们。
+两个限制结构的成员关系作为 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的真值，分别命名为 `_∈ᴬ_`{.Agda} 与 `_∈ᴮ_`{.Agda}，以便关于有界量词的引理可以提到它们。
 <!--ja-->
-二つの制限された構造の所属関係を、`Ω♯⁺ ℓ`{.Agda} の真理値として `_∈ᴬ_`{.Agda} と `_∈ᴮ_`{.Agda} と名付ける。有界量化子についての補題がそれらに言及できるようにするためである。
+二つの制限された構造の所属関係を、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値として `_∈ᴬ_`{.Agda} と `_∈ᴮ_`{.Agda} と名付ける。有界量化子についての補題がそれらに言及できるようにするためである。
 <!--/-->
 
 ```agda
-      _∈ᴬ_ : SA → SA → Ω♯⁺ ℓ
+      _∈ᴬ_ : SA → SA → hProp♯ ℓ (ℓ-suc ℓ)
       _∈ᴬ_ = let module ZA = ZFStructure (𝒮ᵥ ↾ MA) in ZA._∈ˢ_
 
-      _∈ᴮ_ : SB → SB → Ω♯⁺ ℓ
+      _∈ᴮ_ : SB → SB → hProp♯ ℓ (ℓ-suc ℓ)
       _∈ᴮ_ = let module ZB = ZFStructure (𝒮ᵥ ↾ MB) in ZB._∈ˢ_
 ```
 
@@ -793,7 +793,7 @@ For the existential quantifier, truth values are equal as soon as the underlying
 <!--/-->
 
 ```agda
-      go {n} (∃̇ φ) δ = Ω♯⁺≡ (map♯ fore) (λ h → map♯ back (wit n φ δ h))
+      go {n} (∃̇ φ) δ = hProp♯≡ (map♯ fore) (λ h → map♯ back (wit n φ δ h))
         where
 ```
 
@@ -832,7 +832,7 @@ The universal quantifier is the first clause that needs both the witness princip
 <!--/-->
 
 ```agda
-      go {n} (∀̇ φ) δ = Ω♯⁺≡ fwd bwd
+      go {n} (∀̇ φ) δ = hProp♯≡ fwd bwd
         where
         fwd : ⟨ δ ⊨ᴬ ∀̇ φ ⟩♯ → ⟨ map g δ ⊨ᴮ mapFo g (∀̇ φ) ⟩♯
 ```
@@ -898,7 +898,7 @@ The bounded universal quantifier `∀̇∈ t φ`{.Agda} is treated the same way,
 <!--/-->
 
 ```agda
-      go {n} (∀̇∈ t φ) δ = Ω♯⁺≡ fwd bwd
+      go {n} (∀̇∈ t φ) δ = hProp♯≡ fwd bwd
         where
         fwd : ⟨ δ ⊨ᴬ ∀̇∈ t φ ⟩♯ → ⟨ map g δ ⊨ᴮ mapFo g (∀̇∈ t φ) ⟩♯
 ```
@@ -967,7 +967,7 @@ The bounded existential quantifier `∃̇∈ t φ`{.Agda} needs no stability. Bo
 <!--/-->
 
 ```agda
-      go {n} (∃̇∈ t φ) δ = Ω♯⁺≡ (map♯ fore) (λ h → map♯ back (wit n ((var zero ∈̇ wkₜ t) ∧̇ φ) δ (map♯ toConj h)))
+      go {n} (∃̇∈ t φ) δ = hProp♯≡ (map♯ fore) (λ h → map♯ back (wit n ((var zero ∈̇ wkₜ t) ∧̇ φ) δ (map♯ toConj h)))
         where
 ```
 
@@ -1183,11 +1183,11 @@ The semantics of the substructure is the semantics of the structure `𝒮ᵥ ↾
 ```
 
 <!--en-->
-**Definition** (`Elementary`{.Agda}) The inclusion is elementary when satisfaction is unchanged by it: for every formula `φ`{.Agda} over the constants of the substructure and every environment `δ`{.Agda}, the truth value of `φ`{.Agda} at `δ`{.Agda} in the substructure equals the truth value of `mapFo inL φ`{.Agda} at `map inL δ`{.Agda} in the stage. The statement is an equality in `Ω♯⁺ ℓ`{.Agda}, which is the form in which the transfer module consumes it.
+**Definition** (`Elementary`{.Agda}) The inclusion is elementary when satisfaction is unchanged by it: for every formula `φ`{.Agda} over the constants of the substructure and every environment `δ`{.Agda}, the truth value of `φ`{.Agda} at `δ`{.Agda} in the substructure equals the truth value of `mapFo inL φ`{.Agda} at `map inL δ`{.Agda} in the stage. The statement is an equality in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, which is the form in which the transfer module consumes it.
 <!--zh-->
-**定义** (`Elementary`{.Agda}) 包含映射是初等的，当且仅当它不改变满足关系：对子结构常元上的每条公式 `φ`{.Agda} 与每个环境 `δ`{.Agda}，`φ`{.Agda} 在子结构中 `δ`{.Agda} 处的真值，等于 `mapFo inL φ`{.Agda} 在[层]{.term-ref #stage}中 `map inL δ`{.Agda} 处的真值。这个陈述是 `Ω♯⁺ ℓ`{.Agda} 中的等式，这正是传递模块使用它的形式。
+**定义** (`Elementary`{.Agda}) 包含映射是初等的，当且仅当它不改变满足关系：对子结构常元上的每条公式 `φ`{.Agda} 与每个环境 `δ`{.Agda}，`φ`{.Agda} 在子结构中 `δ`{.Agda} 处的真值，等于 `mapFo inL φ`{.Agda} 在[层]{.term-ref #stage}中 `map inL δ`{.Agda} 处的真值。这个陈述是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的等式，这正是传递模块使用它的形式。
 <!--ja-->
-**定義** (`Elementary`{.Agda}) 包含が初等的であるとは、それが充足関係を変えないことである。部分構造の定数の上の任意の論理式 `φ`{.Agda} と任意の環境 `δ`{.Agda} について、`φ`{.Agda} の部分構造での `δ`{.Agda} における真理値が、`mapFo inL φ`{.Agda} の段階での `map inL δ`{.Agda} における真理値に等しい。この主張は `Ω♯⁺ ℓ`{.Agda} での等式であり、移送のモジュールはこの形でそれを使う。
+**定義** (`Elementary`{.Agda}) 包含が初等的であるとは、それが充足関係を変えないことである。部分構造の定数の上の任意の論理式 `φ`{.Agda} と任意の環境 `δ`{.Agda} について、`φ`{.Agda} の部分構造での `δ`{.Agda} における真理値が、`mapFo inL φ`{.Agda} の段階での `map inL δ`{.Agda} における真理値に等しい。この主張は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} での等式であり、移送のモジュールはこの形でそれを使う。
 <!--/-->
 
 ```agda
@@ -1587,7 +1587,7 @@ The three hypotheses of `Along`{.Agda} for the map `g`{.Agda} are proved in a pr
 
 ```agda
     at∈ : (n : ℕ) (t u : Term SM n) (δ : Vec SM n) → (δ ⊨ᵐ (t ∈̇ u)) ≡ (map g δ ⊨ᵖᵐ mapFo g (t ∈̇ u))
-    at∈ n t u δ = Ω♯⁺≡
+    at∈ n t u δ = hProp♯≡
 ```
 
 <!--en-->
@@ -1628,7 +1628,7 @@ Backward, the two identifications move the membership of the mapped values back 
 
 ```agda
     at≐ : (n : ℕ) (t u : Term SM n) (δ : Vec SM n) → (δ ⊨ᵐ (t ≐ u)) ≡ (map g δ ⊨ᵖᵐ mapFo g (t ≐ u))
-    at≐ n t u δ = Ω♯⁺≡
+    at≐ n t u δ = hProp♯≡
 ```
 
 <!--en-->
@@ -2191,17 +2191,17 @@ Condensation needs the set of those members of a given set that are ordinals. To
 
 
 <!--en-->
-**Definition** (`_⊨ₚ_`{.Agda}) The satisfaction in `V♯`{.Agda} of a parameter-free formula at an environment of sets. The empty alphabet is taken at level `ℓ-suc ℓ`{.Agda}, the level of the carrier of `V♯`{.Agda}, and the truth value lies in `Ω♯⁺ ℓ`{.Agda}.
+**Definition** (`_⊨ₚ_`{.Agda}) The satisfaction in `V♯`{.Agda} of a parameter-free formula at an environment of sets. The empty alphabet is taken at level `ℓ-suc ℓ`{.Agda}, the level of the carrier of `V♯`{.Agda}, and the truth value lies in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}.
 <!--zh-->
-**定义** (`_⊨ₚ_`{.Agda}) 无参公式在集合的环境处于 `V♯`{.Agda} 中的满足关系。空字母表取在等级 `ℓ-suc ℓ`{.Agda}，即 `V♯`{.Agda} 的载体所在的等级，真值位于 `Ω♯⁺ ℓ`{.Agda}。
+**定义** (`_⊨ₚ_`{.Agda}) 无参公式在集合的环境处于 `V♯`{.Agda} 中的满足关系。空字母表取在等级 `ℓ-suc ℓ`{.Agda}，即 `V♯`{.Agda} 的载体所在的等级，真值位于 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}。
 <!--ja-->
-**定義** (`_⊨ₚ_`{.Agda}) パラメータをもたない論理式の、集合の環境での `V♯`{.Agda} における充足関係。空のアルファベットは、`V♯`{.Agda} の台のレベルである `ℓ-suc ℓ`{.Agda} でとり、真理値は `Ω♯⁺ ℓ`{.Agda} に属する。
+**定義** (`_⊨ₚ_`{.Agda}) パラメータをもたない論理式の、集合の環境での `V♯`{.Agda} における充足関係。空のアルファベットは、`V♯`{.Agda} の台のレベルである `ℓ-suc ℓ`{.Agda} でとり、真理値は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} に属する。
 <!--/-->
 
 ```agda
 module AtP = SemV.At (⊥* {ℓ-suc ℓ}) (λ b → ⊥*-rec b) using ( _⊨_ )
 
-_⊨ₚ_ : {n : ℕ} → Vec S n → Formula (⊥* {ℓ-suc ℓ}) n → Ω♯⁺ ℓ
+_⊨ₚ_ : {n : ℕ} → Vec S n → Formula (⊥* {ℓ-suc ℓ}) n → hProp♯ ℓ (ℓ-suc ℓ)
 _⊨ₚ_ = AtP._⊨_
 ```
 
@@ -2318,7 +2318,7 @@ module Amb where
 
 ```agda
 isOrdAt-small : (y : S) → hasSize ℓ (((y ∷ []) ⊨ₚ isOrdAt) .fst)
-isOrdAt-small y = subst (λ (P : Ω♯⁺ ℓ) → hasSize ℓ (P .fst)) atV
+isOrdAt-small y = subst (λ (P : hProp♯ ℓ (ℓ-suc ℓ)) → hasSize ℓ (P .fst)) atV
   (Δ₀-small (mapΔ₀ ⊥*-rec Δ₀-isOrdAt) (y ∷ []))
   where
 ```

@@ -17,7 +17,7 @@ open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isSheaf; isSheafFrom; glueSheaf; glueSheaf-β; sepSheaf
         ; stable→null; null⊤; null⊥; null¬
         ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; squash♯; irrefutable♯; rec♯; map♯; null∥∥♯; ∥∥♯→¬¬
-        ; decProp; irrefutableDec; Ω♯⁺; Ω♯; ⟨_⟩♯; Ω♯≡; module Connectives )
+        ; decProp; irrefutableDec; hProp♯; Ω♯; ⟨_⟩♯; Ω♯≡; module Connectives )
 ```
 
 <!--en-->
@@ -821,11 +821,11 @@ If `X`{.Agda} holds, truth is its copy; if `X`{.Agda} is refuted, falsity is. In
 ```
 
 <!--en-->
-Small copies of truth values in `Ω♯⁺ ℓ`{.Agda} combine along the connectives. The module below fixes the level and opens the connectives of `Ω♯⁺ ℓ`{.Agda}.
+Small copies of truth values in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} combine along the connectives. The module below fixes the level and opens the connectives of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}.
 <!--zh-->
-`Ω♯⁺ ℓ`{.Agda} 中真值的小副本可以沿联结词组合。下面的模块固定等级，并打开 `Ω♯⁺ ℓ`{.Agda} 的联结词。
+`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中真值的小副本可以沿联结词组合。下面的模块固定等级，并打开 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的联结词。
 <!--ja-->
-`Ω♯⁺ ℓ`{.Agda} の真理値の小さな複製は、結合子に沿って組み合わせられる。次のモジュールはレベルを固定し、`Ω♯⁺ ℓ`{.Agda} の結合子を開く。
+`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値の小さな複製は、結合子に沿って組み合わせられる。次のモジュールはレベルを固定し、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の結合子を開く。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -856,7 +856,7 @@ module _ {ℓ : Level} where
 
 ```agda
   opaque
-    sizeBy : (P : Ω♯⁺ ℓ) (Q : hProp ℓ) → (⟨ P ⟩♯ → ⟨ Q ⟩) → (⟨ Q ⟩ → ⟨ P ⟩♯) → hasSize ℓ (P .fst)
+    sizeBy : (P : hProp♯ ℓ (ℓ-suc ℓ)) (Q : hProp ℓ) → (⟨ P ⟩♯ → ⟨ Q ⟩) → (⟨ Q ⟩ → ⟨ P ⟩♯) → hasSize ℓ (P .fst)
     sizeBy P Q f g = Q , propBiimpl→Equiv ⟨ P .fst ⟩isProp ⟨ Q ⟩isProp f g
 ```
 
@@ -869,7 +869,7 @@ module _ {ℓ : Level} where
 <!--/-->
 
 ```agda
-    ∧̃-small : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∧̃ Q) .fst)
+    ∧̃-small : (P Q : hProp♯ ℓ (ℓ-suc ℓ)) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∧̃ Q) .fst)
     ∧̃-small P Q sP sQ = sizeBy (P ∧̃ Q) (sP .fst ∧ sQ .fst)
       (λ h → equivFun (sP .snd) (h .fst) , equivFun (sQ .snd) (h .snd))
       (λ q → invEq (sP .snd) (q .fst) , invEq (sQ .snd) (q .snd))
@@ -884,7 +884,7 @@ module _ {ℓ : Level} where
 <!--/-->
 
 ```agda
-    ∨̃-small : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∨̃ Q) .fst)
+    ∨̃-small : (P Q : hProp♯ ℓ (ℓ-suc ℓ)) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∨̃ Q) .fst)
     ∨̃-small P Q sP sQ = ∥∥♯-small (⟨ sP .fst ⟩ ⊎ ⟨ sQ .fst ⟩)
       (⊎-rec (λ a → inl (equivFun (sP .snd) a)) (λ b → inr (equivFun (sQ .snd) b)))
       (⊎-rec (λ a → inl (invEq (sP .snd) a)) (λ b → inr (invEq (sQ .snd) b)))
@@ -899,7 +899,7 @@ module _ {ℓ : Level} where
 <!--/-->
 
 ```agda
-    ⇒̃-small : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ⇒̃ Q) .fst)
+    ⇒̃-small : (P Q : hProp♯ ℓ (ℓ-suc ℓ)) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ⇒̃ Q) .fst)
     ⇒̃-small P Q sP sQ = sizeBy (P ⇒̃ Q) (sP .fst ⇒ sQ .fst)
       (λ h q → equivFun (sQ .snd) (h (invEq (sP .snd) q)))
       (λ k a → invEq (sQ .snd) (k (equivFun (sP .snd) a)))
@@ -925,19 +925,19 @@ Everything above holds for propositions tested at their own level, and for propo
 <!--en-->
 ## Truth values one level up, tested at their own level
 
-The gap of the preceding section lies between two levels: the truth values `Ω♯⁺ ℓ`{.Agda} sit at level `ℓ-suc ℓ`{.Agda}, and their tests at level `ℓ`{.Agda}. Nothing forces the tests to stay below. The propositions at level `ℓ-suc ℓ`{.Agda} that are null for the irrefutable propositions at their own level are the small truth values of the next level, `Ω♯ (ℓ-suc ℓ)`{.Agda}, and everything this chapter proved at a single level applies to them. It remains to choose their connectives, and one principle chooses all of them. Each connective applies a type former, the product, the function type, the dependent function type, negation, the sum type or the Σ type, and then reflects the resulting type back into the truth values. At a single level this reflection is double negation, and on a type that is already a truth value it changes nothing. Products, function types and dependent function types of truth values are again truth values, so conjunction, implication, negation and universal quantification are the type formers themselves, exactly as in `Connectives`{.Agda}. A sum or a Σ type of truth values is in general not even a proposition, so disjunction and existence are the double negations of a sum and of a Σ type. Reading logic in `Ω♯ (ℓ-suc ℓ)`{.Agda} with these connectives is the [stable reading]{.term-intro #stable-reading}. Its disjunction and existence are those of the negative translation of Gödel and Gentzen. The sheaf existentials of `Connectives`{.Agda} would give equivalent disjunction and existence, but they quantify over the tests and therefore lie one level higher, at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}.
+The gap of the preceding section lies between two levels: the truth values `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} sit at level `ℓ-suc ℓ`{.Agda}, and their tests at level `ℓ`{.Agda}. Nothing forces the tests to stay below. The propositions at level `ℓ-suc ℓ`{.Agda} that are null for the irrefutable propositions at their own level are the small truth values of the next level, `Ω♯ (ℓ-suc ℓ)`{.Agda}, and everything this chapter proved at a single level applies to them. It remains to choose their connectives, and one principle chooses all of them. Each connective applies a type former, the product, the function type, the dependent function type, negation, the sum type or the Σ type, and then reflects the resulting type back into the truth values. At a single level this reflection is double negation, and on a type that is already a truth value it changes nothing. Products, function types and dependent function types of truth values are again truth values, so conjunction, implication, negation and universal quantification are the type formers themselves, exactly as in `Connectives`{.Agda}. A sum or a Σ type of truth values is in general not even a proposition, so disjunction and existence are the double negations of a sum and of a Σ type. Reading logic in `Ω♯ (ℓ-suc ℓ)`{.Agda} with these connectives is the [stable reading]{.term-intro #stable-reading}. Its disjunction and existence are those of the negative translation of Gödel and Gentzen. The sheaf existentials of `Connectives`{.Agda} would give equivalent disjunction and existence, but they quantify over the tests and therefore lie one level higher, at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}.
 
 **Lemma** (`null→stable`{.Agda}) A proposition that is null for the irrefutable propositions at its own level is stable. Write the truth value as a proposition `A`{.Agda} with its nullness `nA`{.Agda}. Under a proof of `¬ ¬ A`{.Agda}, the proposition `A`{.Agda} is itself an irrefutable test at the right level, and `nA`{.Agda} glues the identity map from `A`{.Agda} to `A`{.Agda} to a proof of `A`{.Agda}.
 <!--zh-->
 ## 在自身等级上检验的高一级真值
 
-上一节的缺口位于两个等级之间：真值 `Ω♯⁺ ℓ`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}，检验它们的命题却位于等级 `ℓ`{.Agda}。没有什么迫使检验停留在低一级。等级 `ℓ-suc ℓ`{.Agda} 上相对于自身等级的不可反驳命题为零化的命题，就是下一个等级的小真值 `Ω♯ (ℓ-suc ℓ)`{.Agda}，本章在同一等级上证明的一切都适用于它们。剩下的是为它们选定联结词，而一条原理就选定了全部联结词。每个联结词先作用一个类型构造，即积、函数类型、依值函数类型、否定、和类型或 Σ 类型，再把所得的类型反射回真值之中。在同一个等级上，这个反射就是双重否定；对本身已是真值的类型，它什么也不改变。真值的积、函数类型与依值函数类型仍是真值，所以合取、蕴涵、否定与全称量化就是类型构造本身，与 `Connectives`{.Agda} 中完全相同。真值的和类型或 Σ 类型一般连命题都不是，所以析取与存在是和类型与 Σ 类型的双重否定。用这些联结词在 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中读逻辑，就是[稳定读法]{.term-intro #stable-reading}。它的析取与存在正是 Gödel 与 Gentzen 的否定翻译所用的形式。`Connectives`{.Agda} 中的层化存在量化也会给出等价的析取与存在，但它们量化检验，因而高出一级，位于等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}。
+上一节的缺口位于两个等级之间：真值 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}，检验它们的命题却位于等级 `ℓ`{.Agda}。没有什么迫使检验停留在低一级。等级 `ℓ-suc ℓ`{.Agda} 上相对于自身等级的不可反驳命题为零化的命题，就是下一个等级的小真值 `Ω♯ (ℓ-suc ℓ)`{.Agda}，本章在同一等级上证明的一切都适用于它们。剩下的是为它们选定联结词，而一条原理就选定了全部联结词。每个联结词先作用一个类型构造，即积、函数类型、依值函数类型、否定、和类型或 Σ 类型，再把所得的类型反射回真值之中。在同一个等级上，这个反射就是双重否定；对本身已是真值的类型，它什么也不改变。真值的积、函数类型与依值函数类型仍是真值，所以合取、蕴涵、否定与全称量化就是类型构造本身，与 `Connectives`{.Agda} 中完全相同。真值的和类型或 Σ 类型一般连命题都不是，所以析取与存在是和类型与 Σ 类型的双重否定。用这些联结词在 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中读逻辑，就是[稳定读法]{.term-intro #stable-reading}。它的析取与存在正是 Gödel 与 Gentzen 的否定翻译所用的形式。`Connectives`{.Agda} 中的层化存在量化也会给出等价的析取与存在，但它们量化检验，因而高出一级，位于等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}。
 
 **引理** (`null→stable`{.Agda}) 相对于自身等级的不可反驳命题为零化的命题是稳定命题。把真值写成命题 `A`{.Agda} 及其零化性 `nA`{.Agda}。在 `¬ ¬ A`{.Agda} 的证明之下，命题 `A`{.Agda} 本身就是恰当等级上的不可反驳检验，`nA`{.Agda} 把从 `A`{.Agda} 到 `A`{.Agda} 的恒等映射粘合成 `A`{.Agda} 的证明。
 <!--ja-->
 ## 自分のレベルで検査される一つ上の真理値
 
-前節の隔たりは二つのレベルの間にある。真理値 `Ω♯⁺ ℓ`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にあり、その検査はレベル `ℓ`{.Agda} にある。検査を下にとどめておく必要はない。レベル `ℓ-suc ℓ`{.Agda} の命題で、自分のレベルの反論不能な命題に関して零化命題であるものは、次のレベルの小さな真理値 `Ω♯ (ℓ-suc ℓ)`{.Agda} であり、本章が同じレベルで示したことはすべてそれに当てはまる。残るのはその結合子を選ぶことであり、一つの原理がそのすべてを選ぶ。各結合子は、積、関数型、依存関数型、否定、直和型、Σ 型のいずれかの型の構成を施し、得られた型を真理値の中へ反射し戻す。同じレベルではこの反射は二重否定であり、すでに真理値である型に対しては何も変えない。真理値の積、関数型、依存関数型はふたたび真理値なので、連言、含意、否定、全称量化は型の構成そのものであり、`Connectives`{.Agda} のものとまったく同じである。真理値の直和型や Σ 型は一般に命題ですらないので、選言と存在は直和型と Σ 型の二重否定である。これらの結合子を用いて `Ω♯ (ℓ-suc ℓ)`{.Agda} で論理を読むことを[安定な読み方]{.term-intro #stable-reading}と呼ぶ。その選言と存在は、Gödel と Gentzen の否定翻訳のものである。`Connectives`{.Agda} の層化存在量化も同値な選言と存在を与えるが、それらは検査を量化するので一つ上のレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にある。
+前節の隔たりは二つのレベルの間にある。真理値 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にあり、その検査はレベル `ℓ`{.Agda} にある。検査を下にとどめておく必要はない。レベル `ℓ-suc ℓ`{.Agda} の命題で、自分のレベルの反論不能な命題に関して零化命題であるものは、次のレベルの小さな真理値 `Ω♯ (ℓ-suc ℓ)`{.Agda} であり、本章が同じレベルで示したことはすべてそれに当てはまる。残るのはその結合子を選ぶことであり、一つの原理がそのすべてを選ぶ。各結合子は、積、関数型、依存関数型、否定、直和型、Σ 型のいずれかの型の構成を施し、得られた型を真理値の中へ反射し戻す。同じレベルではこの反射は二重否定であり、すでに真理値である型に対しては何も変えない。真理値の積、関数型、依存関数型はふたたび真理値なので、連言、含意、否定、全称量化は型の構成そのものであり、`Connectives`{.Agda} のものとまったく同じである。真理値の直和型や Σ 型は一般に命題ですらないので、選言と存在は直和型と Σ 型の二重否定である。これらの結合子を用いて `Ω♯ (ℓ-suc ℓ)`{.Agda} で論理を読むことを[安定な読み方]{.term-intro #stable-reading}と呼ぶ。その選言と存在は、Gödel と Gentzen の否定翻訳のものである。`Connectives`{.Agda} の層化存在量化も同値な選言と存在を与えるが、それらは検査を量化するので一つ上のレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にある。
 
 **補題** (`null→stable`{.Agda}) 自分のレベルの反論不能な命題に関して零化命題である命題は安定である。真理値を命題 `A`{.Agda} とその零化性 `nA`{.Agda} の対として書く。`¬ ¬ A`{.Agda} の証明のもとでは、命題 `A`{.Agda} 自身が適切なレベルの反論不能な検査であり、`nA`{.Agda} が `A`{.Agda} から `A`{.Agda} への恒等写像を貼り合わせて `A`{.Agda} の証明にする。
 <!--/-->
@@ -1047,25 +1047,31 @@ The two kinds of truth values at level `ℓ-suc ℓ`{.Agda} differ only in the l
 
 | Truth values | Tested at level | Disjunction and existence | Excluded middle |
 | --- | --- | --- | --- |
-| `Ω♯⁺ ℓ`{.Agda} | `ℓ`{.Agda} | sheaf existentials at level `ℓ`{.Agda} | not given by this chapter |
+| `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | sheaf existentials at level `ℓ`{.Agda} | not given by this chapter |
 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | double negations (`¬¬♯`{.Agda}) | free (`classical`{.Agda}) |
 : Tested at their own level, the truth values of set theory obey classical logic at no cost
+
+Both rows follow the principle of the chapter on double-negation sheaves: a connective is the reflection of its type former, and only the reflection of a sum and of a Σ type depends on the level of the tests. Tested one level down, the reflection is the higher inductive sheaf existential `∥ X ∥♯[ ℓ ]`{.Agda}, and the connectives of `Connectives`{.Agda} give the sheaf reading. Tested at their own level, the reflection is `¬¬♯`{.Agda}, and the stable reading writes disjunction and existence with it. The two readings stay side by side: constructions use the strong existence of the sheaf reading, and the main theorems read their truth values in the stable reading.
 <!--zh-->
 等级 `ℓ-suc ℓ`{.Agda} 上的两种真值只在检验所在的等级上不同。
 
 | 真值 | 检验所在等级 | 析取与存在 | 排中律 |
 | --- | --- | --- | --- |
-| `Ω♯⁺ ℓ`{.Agda} | `ℓ`{.Agda} | 等级 `ℓ`{.Agda} 的层化存在量化 | 本章不提供 |
+| `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | 等级 `ℓ`{.Agda} 的层化存在量化 | 本章不提供 |
 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | 双重否定 (`¬¬♯`{.Agda}) | 免费成立 (`classical`{.Agda}) |
 : 在自身等级上检验时，集合论的真值无需代价地服从经典逻辑
+
+两行都遵循双重否定层一章的原理：联结词是其类型构造的反射，只有和类型与 Σ 类型的反射取决于检验所在的等级。在低一级检验时，反射是高阶归纳的层化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda}，`Connectives`{.Agda} 的联结词给出层读法。在自身等级上检验时，反射是 `¬¬♯`{.Agda}，稳定读法用它写出析取与存在。两种读法并存：构造使用层读法的强存在，主要定理的真值则按稳定读法来读。
 <!--ja-->
 レベル `ℓ-suc ℓ`{.Agda} の二種類の真理値は、検査のレベルだけが異なる。
 
 | 真理値 | 検査のレベル | 選言と存在 | 排中律 |
 | --- | --- | --- | --- |
-| `Ω♯⁺ ℓ`{.Agda} | `ℓ`{.Agda} | レベル `ℓ`{.Agda} の層化存在量化 | 本章では得られない |
+| `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | レベル `ℓ`{.Agda} の層化存在量化 | 本章では得られない |
 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | 二重否定 (`¬¬♯`{.Agda}) | 無償で成り立つ (`classical`{.Agda}) |
 : 自分のレベルで検査すると、集合論の真理値は代価なしに古典論理に従う
+
+二つの行はどちらも二重否定層の章の原理に従う。結合子はその型の構成の反射であり、検査のレベルによって変わるのは直和型と Σ 型の反射だけである。一つ下のレベルで検査するとき、反射は高階帰納型である層化存在量化 `∥ X ∥♯[ ℓ ]`{.Agda} であり、`Connectives`{.Agda} の結合子が層の読み方を与える。自分のレベルで検査するとき、反射は `¬¬♯`{.Agda} であり、安定な読み方は選言と存在をそれで書く。二つの読み方は並んで残る。構成は層の読み方の強い存在を使い、主要な定理の真理値は安定な読み方で読む。
 <!--/-->
 
 <!--en-->

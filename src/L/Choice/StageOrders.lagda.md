@@ -47,7 +47,7 @@ module L.Choice.StageOrders {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
+  using ( isNull; null⊥; hProp♯; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
         ; ∣_∣♯; rec♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -230,27 +230,27 @@ birth-in γ ordγ x p h = rec♯ ((birth x p ∈ γ) .fst) ((birth x p ∈ γ) .
 <!--en-->
 ## Orders as sheaf-valued data
 
-The order of a stage will be defined by recursion along membership, and the recursor of `V♯`{.Agda} (`∈-rec`{.Agda}) produces values only in a type that is an h-set and a [sheaf]{.term-ref #sheaf}. A strict well-order in the sense of `SWO♯`{.Agda} has a relation with values in arbitrary types of `Type (ℓ-suc ℓ)`{.Agda}, which is neither. We therefore take the relation to be valued in the null propositions `Ω♯⁺ ℓ`{.Agda} and collect the four laws into one proposition `IsSWO`{.Agda}. That proposition is null, so the pairs of a relation and a proof of `IsSWO`{.Agda}, the order data, form an h-set and a sheaf, and `toSWO`{.Agda} turns order data back into a record `SWO♯`{.Agda}.
+The order of a stage will be defined by recursion along membership, and the recursor of `V♯`{.Agda} (`∈-rec`{.Agda}) produces values only in a type that is an h-set and a [sheaf]{.term-ref #sheaf}. A strict well-order in the sense of `SWO♯`{.Agda} has a relation with values in arbitrary types of `Type (ℓ-suc ℓ)`{.Agda}, which is neither. We therefore take the relation to be valued in the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} and collect the four laws into one proposition `IsSWO`{.Agda}. That proposition is null, so the pairs of a relation and a proof of `IsSWO`{.Agda}, the order data, form an h-set and a sheaf, and `toSWO`{.Agda} turns order data back into a record `SWO♯`{.Agda}.
 
-The module below fixes a type `A`{.Agda} and a relation `R`{.Agda} valued in `Ω♯⁺ ℓ`{.Agda}; inside it, `a < b`{.Agda} abbreviates the type underlying `R a b`{.Agda}.
+The module below fixes a type `A`{.Agda} and a relation `R`{.Agda} valued in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}; inside it, `a < b`{.Agda} abbreviates the type underlying `R a b`{.Agda}.
 <!--zh-->
 ## 取值于[层]{.term-ref #sheaf}的次序数据
 
-[层]{.term-ref #stage}的序将由沿成员关系的递归定义，而 `V♯`{.Agda} 的递归子 (`∈-rec`{.Agda}) 只在既是 h-集合又是[层]{.term-ref #sheaf}的类型中取值。`SWO♯`{.Agda} 意义下的严格良序，其关系取值于 `Type (ℓ-suc ℓ)`{.Agda} 中的任意类型，这两条都不满足。因此我们让关系取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，并把四条定律收集成一个命题 `IsSWO`{.Agda}。这个命题是零化的，所以关系与 `IsSWO`{.Agda} 的证明所成的对，即次序数据，构成 h-集合与[层]{.term-ref #sheaf}，而 `toSWO`{.Agda} 把次序数据变回记录 `SWO♯`{.Agda}。
+[层]{.term-ref #stage}的序将由沿成员关系的递归定义，而 `V♯`{.Agda} 的递归子 (`∈-rec`{.Agda}) 只在既是 h-集合又是[层]{.term-ref #sheaf}的类型中取值。`SWO♯`{.Agda} 意义下的严格良序，其关系取值于 `Type (ℓ-suc ℓ)`{.Agda} 中的任意类型，这两条都不满足。因此我们让关系取值于零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}，并把四条定律收集成一个命题 `IsSWO`{.Agda}。这个命题是零化的，所以关系与 `IsSWO`{.Agda} 的证明所成的对，即次序数据，构成 h-集合与[层]{.term-ref #sheaf}，而 `toSWO`{.Agda} 把次序数据变回记录 `SWO♯`{.Agda}。
 
-下面的模块固定一个类型 `A`{.Agda} 和一个取值于 `Ω♯⁺ ℓ`{.Agda} 的关系 `R`{.Agda}；在其中，`a < b`{.Agda} 是 `R a b`{.Agda} 的底层类型的缩写。
+下面的模块固定一个类型 `A`{.Agda} 和一个取值于 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的关系 `R`{.Agda}；在其中，`a < b`{.Agda} 是 `R a b`{.Agda} 的底层类型的缩写。
 <!--ja-->
 ## 層に値をとる順序のデータ
 
-段階の順序は帰属に沿った再帰で定義され、`V♯`{.Agda} の再帰子 (`∈-rec`{.Agda}) は、h-集合であり[層]{.term-ref #sheaf}でもある型にしか値をとらない。`SWO♯`{.Agda} の意味での狭義整列順序は、`Type (ℓ-suc ℓ)`{.Agda} の任意の型に値をとる関係をもち、そのどちらでもない。そこで関係を零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとるものとし、四つの法則を一つの命題 `IsSWO`{.Agda} にまとめる。この命題は零化的なので、関係と `IsSWO`{.Agda} の証明の対、すなわち順序のデータは h-集合かつ層をなし、`toSWO`{.Agda} は順序のデータをレコード `SWO♯`{.Agda} に戻す。
+段階の順序は帰属に沿った再帰で定義され、`V♯`{.Agda} の再帰子 (`∈-rec`{.Agda}) は、h-集合であり[層]{.term-ref #sheaf}でもある型にしか値をとらない。`SWO♯`{.Agda} の意味での狭義整列順序は、`Type (ℓ-suc ℓ)`{.Agda} の任意の型に値をとる関係をもち、そのどちらでもない。そこで関係を零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} に値をとるものとし、四つの法則を一つの命題 `IsSWO`{.Agda} にまとめる。この命題は零化的なので、関係と `IsSWO`{.Agda} の証明の対、すなわち順序のデータは h-集合かつ層をなし、`toSWO`{.Agda} は順序のデータをレコード `SWO♯`{.Agda} に戻す。
 
-以下のモジュールは型 `A`{.Agda} と、`Ω♯⁺ ℓ`{.Agda} に値をとる関係 `R`{.Agda} を固定する。その中で `a < b`{.Agda} は `R a b`{.Agda} の基礎型の略記である。
+以下のモジュールは型 `A`{.Agda} と、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} に値をとる関係 `R`{.Agda} を固定する。その中で `a < b`{.Agda} は `R a b`{.Agda} の基礎型の略記である。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {A : Type (ℓ-suc ℓ)} (R : A → A → Ω♯⁺ ℓ) where
+module _ {A : Type (ℓ-suc ℓ)} (R : A → A → hProp♯ ℓ (ℓ-suc ℓ)) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -398,16 +398,16 @@ The remaining components, in order, are irreflexivity, transitivity and well-fou
 </details>
 
 <!--en-->
-**Definition** (`OrderData`{.Agda}) Order data on a type `A`{.Agda} is a relation valued in `Ω♯⁺ ℓ`{.Agda} together with a proof of `IsSWO`{.Agda}.
+**Definition** (`OrderData`{.Agda}) Order data on a type `A`{.Agda} is a relation valued in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} together with a proof of `IsSWO`{.Agda}.
 <!--zh-->
-**定义** (`OrderData`{.Agda}) 类型 `A`{.Agda} 上的次序数据，是一个取值于 `Ω♯⁺ ℓ`{.Agda} 的关系，连同 `IsSWO`{.Agda} 的证明。
+**定义** (`OrderData`{.Agda}) 类型 `A`{.Agda} 上的次序数据，是一个取值于 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的关系，连同 `IsSWO`{.Agda} 的证明。
 <!--ja-->
-**定義** (`OrderData`{.Agda}) 型 `A`{.Agda} 上の順序のデータは、`Ω♯⁺ ℓ`{.Agda} に値をとる関係と、`IsSWO`{.Agda} の証明の組である。
+**定義** (`OrderData`{.Agda}) 型 `A`{.Agda} 上の順序のデータは、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} に値をとる関係と、`IsSWO`{.Agda} の証明の組である。
 <!--/-->
 
 ```agda
 OrderData : Type (ℓ-suc ℓ) → Type (ℓ-suc (ℓ-suc ℓ))
-OrderData A = Σ[ R ∶ (A → A → Ω♯⁺ ℓ) ] IsSWO R
+OrderData A = Σ[ R ∶ (A → A → hProp♯ ℓ (ℓ-suc ℓ)) ] IsSWO R
 ```
 
 <!--en-->
@@ -424,11 +424,11 @@ order o = toSWO (o .fst) (o .snd)
 ```
 
 <!--en-->
-**Lemma** (`isSetOrderData`{.Agda}) Order data is an h-set. The relations are functions into the set `Ω♯⁺ ℓ`{.Agda} (`isSetHProp♯`{.Agda}, `isSetΠ2`{.Agda}), and `IsSWO`{.Agda} is a proposition, hence a set.
+**Lemma** (`isSetOrderData`{.Agda}) Order data is an h-set. The relations are functions into the set `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} (`isSetHProp♯`{.Agda}, `isSetΠ2`{.Agda}), and `IsSWO`{.Agda} is a proposition, hence a set.
 <!--zh-->
-**引理** (`isSetOrderData`{.Agda}) 次序数据是 h-集合。关系是到集合 `Ω♯⁺ ℓ`{.Agda} 的函数 (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})，而 `IsSWO`{.Agda} 是命题，因而是集合。
+**引理** (`isSetOrderData`{.Agda}) 次序数据是 h-集合。关系是到集合 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的函数 (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})，而 `IsSWO`{.Agda} 是命题，因而是集合。
 <!--ja-->
-**補題** (`isSetOrderData`{.Agda}) 順序のデータは h-集合である。関係は集合 `Ω♯⁺ ℓ`{.Agda} への関数であり (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})、`IsSWO`{.Agda} は命題なので集合である。
+**補題** (`isSetOrderData`{.Agda}) 順序のデータは h-集合である。関係は集合 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} への関数であり (`isSetHProp♯`{.Agda}、`isSetΠ2`{.Agda})、`IsSWO`{.Agda} は命題なので集合である。
 <!--/-->
 
 ```agda
@@ -748,7 +748,7 @@ The names over `Lset δ`{.Agda} and their order come from `Naming`{.Agda}, appli
 <!--/-->
 
 ```agda
-  denotesAt : S → NM.Name → Ω♯⁺ ℓ
+  denotesAt : S → NM.Name → hProp♯ ℓ (ℓ-suc ℓ)
   denotesAt x = NM.Denotes x
 ```
 
@@ -833,7 +833,7 @@ The names over `Lset δ`{.Agda} and their order come from `Naming`{.Agda}, appli
 <!--/-->
 
 ```agda
-    R : New δ → New δ → Ω♯⁺ ℓ
+    R : New δ → New δ → hProp♯ ℓ (ℓ-suc ℓ)
     R a b = ∥ ByName a b ∥♯ₚ[ ℓ ] , null∥∥♯ _
 ```
 
@@ -1280,7 +1280,7 @@ Each member of `Lset γ`{.Agda} has a birth stage, and the birth stage is packag
 <!--/-->
 
 ```agda
-  famRel : Member → Member → Ω♯⁺ ℓ
+  famRel : Member → Member → hProp♯ ℓ (ℓ-suc ℓ)
   famRel a b = ∥ Before a b ∥♯ₚ[ ℓ ] , null∥∥♯ _
 ```
 

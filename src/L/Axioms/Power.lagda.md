@@ -29,7 +29,7 @@ module L.Axioms.Power {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizi
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; stable→null; module Connectives )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; stable→null; module Connectives )
 open import V.Description using ( Description→StableResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; ∀̇∈ )
@@ -325,17 +325,17 @@ hasPowerL a =
 ```
 
 <!--en-->
-Both classes are functions into the null propositions, so function extensionality reduces the equality to a pointwise equality of truth values, and `Ω♯⁺≡`{.Agda} reduces that to two implications. If `x`{.Agda} belongs to `Lset β`{.Agda} and satisfies `subFo a`{.Agda}, then the satisfaction is `x ⊆ˢ a`{.Agda} itself, which is the second component. Conversely, `Bound.below a x x⊆a`{.Agda} places `x`{.Agda} in `Lset β`{.Agda}, and `x⊆a`{.Agda} is the satisfaction.
+Both classes are functions into the null propositions, so function extensionality reduces the equality to a pointwise equality of truth values, and `hProp♯≡`{.Agda} reduces that to two implications. If `x`{.Agda} belongs to `Lset β`{.Agda} and satisfies `subFo a`{.Agda}, then the satisfaction is `x ⊆ˢ a`{.Agda} itself, which is the second component. Conversely, `Bound.below a x x⊆a`{.Agda} places `x`{.Agda} in `Lset β`{.Agda}, and `x⊆a`{.Agda} is the satisfaction.
 <!--zh-->
-两个类都是到零化命题的函数，所以函数外延性把这个等式化为真值的逐点等式，而 `Ω♯⁺≡`{.Agda} 又把它化为两个蕴涵。若 `x`{.Agda} 属于 `Lset β`{.Agda} 且满足 `subFo a`{.Agda}，则这个满足关系就是 `x ⊆ˢ a`{.Agda} 本身，即第二分量。反过来，`Bound.below a x x⊆a`{.Agda} 把 `x`{.Agda} 放入 `Lset β`{.Agda}，而 `x⊆a`{.Agda} 就是满足关系。
+两个类都是到零化命题的函数，所以函数外延性把这个等式化为真值的逐点等式，而 `hProp♯≡`{.Agda} 又把它化为两个蕴涵。若 `x`{.Agda} 属于 `Lset β`{.Agda} 且满足 `subFo a`{.Agda}，则这个满足关系就是 `x ⊆ˢ a`{.Agda} 本身，即第二分量。反过来，`Bound.below a x x⊆a`{.Agda} 把 `x`{.Agda} 放入 `Lset β`{.Agda}，而 `x⊆a`{.Agda} 就是满足关系。
 <!--ja-->
-二つのクラスはどちらも零化命題への関数なので、関数外延性により等式は真理値の各点ごとの等式に帰着し、`Ω♯⁺≡`{.Agda} がそれを二つの含意に帰着させる。`x`{.Agda} が `Lset β`{.Agda} に属して `subFo a`{.Agda} を満たすなら、その充足は `x ⊆ˢ a`{.Agda} そのものであり、それが第二成分である。逆に `Bound.below a x x⊆a`{.Agda} が `x`{.Agda} を `Lset β`{.Agda} に入れ、`x⊆a`{.Agda} が充足である。
+二つのクラスはどちらも零化命題への関数なので、関数外延性により等式は真理値の各点ごとの等式に帰着し、`hProp♯≡`{.Agda} がそれを二つの含意に帰着させる。`x`{.Agda} が `Lset β`{.Agda} に属して `subFo a`{.Agda} を満たすなら、その充足は `x ⊆ˢ a`{.Agda} そのものであり、それが第二成分である。逆に `Bound.below a x x⊆a`{.Agda} が `x`{.Agda} を `Lset β`{.Agda} に入れ、`x⊆a`{.Agda} が充足である。
 <!--/-->
 
 ```agda
   Q≡ : (λ x → (x ∈ˢ LsetS (Bound.β a) (Bound.oβ a)) ∧̃ ((x ∷ []) ⊨ subFo a))
      ≡ (λ x → x ⊆ˢ a)
-  Q≡ = funExt (λ x → Ω♯⁺≡ (λ h → h .snd) (λ x⊆a → Bound.below a x x⊆a , x⊆a))
+  Q≡ = funExt (λ x → hProp♯≡ (λ h → h .snd) (λ x⊆a → Bound.below a x x⊆a , x⊆a))
 ```
 
 <!--en-->
