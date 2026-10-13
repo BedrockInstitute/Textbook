@@ -8,7 +8,7 @@ module Forcing.CompletionCertificate {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ∃̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_; ℩; ℩-spec )
@@ -20,6 +20,7 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Pt≡; Lattice; Complement; 
 import Forcing.RegularOpenCompletion
 import Forcing.OrdinaryOperations
 import Compatibility.CompletionCertificate
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -203,7 +204,7 @@ module WithOperations
       ; embedding = embedding
       }
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPower; hasSeparation )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)

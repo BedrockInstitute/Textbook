@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
 module Forcing.BooleanCheckCardinality {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; ∃̇_ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -21,11 +21,12 @@ import Forcing.UltrafilterConsequence
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.Generic 𝒮 using ( Positive )
 import Forcing.BooleanCheckFunctions
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Functions = Forcing.BooleanCheckFunctions.FromZFC 𝒮 model describes using ( module AtAlgebra; module Checks )
   module Checks = Functions.Checks using ( check; check-name )

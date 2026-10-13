@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.UltrafilterConsequence {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -15,7 +15,6 @@ open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Generic 𝒮 using ( Positive; Filter; Truth )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮 using ( Lattice; Complement; CodedComplete )
-open import Forcing.SheafQuotient using ( isSheaf/♯ )
 import FOL.Semantics
 import Forcing.OrdinaryTheory
 import Forcing.OrdinaryOperations
@@ -25,11 +24,13 @@ import Forcing.Logic
 import Forcing.BooleanOrder
 import Forcing.BooleanOrderReflection
 import Forcing.OrdinaryQuotient
+import Forcing.Extraction
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; stable; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional )
 
@@ -56,7 +57,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
       Consequence : ∀ {n} → Formula K n → Formula K n → Type (ℓ-max (ℓ-suc (ℓ-suc ℓ)) κ)
       Consequence {n} φ ψ = (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) → Forcing.OrdinaryTheory.OrdinaryZFC 𝒯
-        → isSheaf (ℓ-suc ℓ) (ZFStructure.S 𝒯) → (ι : K → ZFStructure.S 𝒯) (η : Vec (ZFStructure.S 𝒯) n)
+        → Forcing.Extraction.DefinableDescription 𝒯 → (ι : K → ZFStructure.S 𝒯) (η : Vec (ZFStructure.S 𝒯) n)
         → ⟨ FOL.Semantics.At._⊨_ 𝒯 (stableTruth _) K ι η φ ⟩♯ → ⟨ FOL.Semantics.At._⊨_ 𝒯 (stableTruth _) K ι η ψ ⟩♯
 
       private
@@ -82,7 +83,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
             filter = Decoding.decoded U good
 
             module Point = Quotients.AtUltrafilter (_∈ˢ U) filter (Reflection.Supplier.decides U good)
-              using ( structure; ordinaryZFC; value; values; names; module Extension )
+              using ( structure; ordinaryZFC; describesQ; value; values; names; module Extension )
             module Truths = Point.Extension.WithConstants K ν using ( canonical-truth; module Model )
 
             γ′ : Vec ValidName n
@@ -101,7 +102,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
             reached : ⟨ Truth (_∈ˢ U) (Forces ψ (Point.names γ′)) ⟩♯
             reached = subst ⟨_⟩♯ (sym (holds ψ))
-              (consequence Point.structure Point.ordinaryZFC isSheaf/♯ (λ c → Point.value (ν c)) (Point.values γ′) (subst ⟨_⟩♯ (holds φ) source))
+              (consequence Point.structure Point.ordinaryZFC Point.describesQ (λ c → Point.value (ν c)) (Point.values γ′) (subst ⟨_⟩♯ (holds φ) source))
 
             conclude : (r : S) → ⟨ r ∈ˢ U ⟩♯ → ⟨ Forces ψ γ r ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
             conclude r hr f = rec¬¬ ⊥̃ (λ { (s , hs , sq , sr) → ⊥₀-rec (none ∣ s , sq ,

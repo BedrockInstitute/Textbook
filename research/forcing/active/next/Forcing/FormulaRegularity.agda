@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.FormulaRegularity {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; isSheaf )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
@@ -20,6 +20,7 @@ import Forcing.Logic
 import Forcing.AtomicEquivalence
 import Forcing.AtomicRegularity
 import Forcing.OrdinaryOperations
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -105,7 +106,7 @@ module WithOperations
             (Regular.lower (conjunction-regular (Mem t γ x) (Forces φ (x ∷ γ)) (mem-regular x (Source.⟦ weaken t ⟧ (x ∷ γ)))
               (regular φ (x ∷ γ) (push γ named x hx))))))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)

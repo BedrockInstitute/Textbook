@@ -19,10 +19,10 @@ import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryHartogs
 import Forcing.HartogsSyntax
 
-module Ground = K11.LCountableTransitive {ℓ} ds Ω♯r using ( Carrier; structure; describes; enumeration; covers )
+module Ground = K11.LCountableTransitive {ℓ} ds Ω♯r using ( Carrier; structure; describes; describesHost; enumeration; covers )
 
 private module Operations = K11.LGroundOperations {ℓ} ds Ω♯r using ( hasSeparation )
-private module Bridge = K11.GenericBridge Ground.structure Ground.describes Ground.enumeration Ground.covers using ( module WithSeparation )
+private module Bridge = K11.GenericBridge Ground.structure Ground.describesHost Ground.enumeration Ground.covers using ( module WithSeparation )
 private module Separated = Bridge.WithSeparation Operations.hasSeparation using ( module AtOrder )
 private module Theory = K11.LGroundTheory {ℓ} ds Ω♯r using ( ordinaryZFC; module WellOrders )
 private module Embeddings = Forcing.GroundEmbedding.FromZFC Ground.structure Theory.ordinaryZFC Ground.describes using ( module AtGeneric )
@@ -34,7 +34,7 @@ module OnPositiveOrder (B R z : Ground.Carrier)
   open Separated.AtOrder B R z order base base-positive public using ( filter; generic )
 
   private module Embedded = Embeddings.AtGeneric B R z order filter generic using ( module Extension )
-  module Extension = Embedded.Extension using ( Carrier; structure; sheafQ; module Theory; module WithChoice )
+  module Extension = Embedded.Extension using ( Carrier; structure; describesQ; module Theory; module WithChoice )
   private module Chosen = Extension.WithChoice Theory.WellOrders.hasWellOrder using ( ordinaryZFC )
 
   model : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
@@ -43,8 +43,8 @@ module OnPositiveOrder (B R z : Ground.Carrier)
   model-ordinary-zfc : Extension.Theory.OrdinaryZFC
   model-ordinary-zfc = Chosen.ordinaryZFC
 
-  module Naturals = Forcing.OrdinaryNaturals.FromZFC model model-ordinary-zfc Extension.sheafQ using ( omega-natural; ω; natural-unique )
-  module Hartogs = Forcing.OrdinaryHartogs.FromZFC model model-ordinary-zfc Extension.sheafQ using ( hartogs; hartogs-law; hartogs-unique )
+  module Naturals = Forcing.OrdinaryNaturals.FromZFC model model-ordinary-zfc Extension.describesQ using ( omega-natural; ω; natural-unique )
+  module Hartogs = Forcing.OrdinaryHartogs.FromZFC model model-ordinary-zfc Extension.describesQ using ( hartogs; hartogs-law; hartogs-unique )
 
   model-hartogs : Extension.Carrier → Extension.Carrier
   model-hartogs = Hartogs.hartogs

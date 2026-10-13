@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.NoNewOrdinals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_; ∀̇_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name; Support )
@@ -33,12 +33,13 @@ import Forcing.WellOrder
 import Forcing.OrdinalSubsetCases
 import Forcing.OrdinalRanks
 import Forcing.NameValueGraphs
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 private module SourceOrdinals = Forcing.OrdinalSyntax 𝒮 using ( Ordinal )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasSeparation; hasUnion )
@@ -53,7 +54,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Sequences = Values.AtGeneric B R z order U generic using ( Value; module AtBase; module Choice; module Extension )
-    module Extension = Sequences.Extension using ( sheafQ; Carrier; ValidName; membership; modelsZF; representative; structure; value; value-entry-reading; value-membership )
+    module Extension = Sequences.Extension using ( describesQ; Carrier; ValidName; membership; modelsZF; representative; structure; value; value-entry-reading; value-membership )
     private module Model = ZFStructure Extension.structure using ( _∈ˢ_; _≈ˢ_ )
     private module Codes = Forcing.Coding Extension.structure using ( Entry; entryAt; unary; unary-reading )
     private module TargetOrdinals = Forcing.OrdinalSyntax Extension.structure using ( Ordinal; ordinal-transitive; ordinalAt )
@@ -64,8 +65,8 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       target-ZF : Forcing.OrdinaryTheory.ModelsZF Extension.structure
       target-ZF = Extension.modelsZF
 
-    private module Target = Forcing.OrdinaryOrdinals.FromZFC Extension.structure target-model Extension.sheafQ using ( member-ordinal )
-    private module TargetInduction = Forcing.OrdinaryInduction.FromZFC Extension.structure target-model Extension.sheafQ using ( membership-induction )
+    private module Target = Forcing.OrdinaryOrdinals.FromZFC Extension.structure target-model Extension.describesQ using ( member-ordinal )
+    private module TargetInduction = Forcing.OrdinaryInduction.FromZFC Extension.structure target-model Extension.describesQ using ( membership-induction )
     private module Entries = Forcing.EntryInduction.WithInduction Extension.structure TargetInduction.membership-induction using ( entry-induction )
     private module Semantics = FOL.Semantics.At Extension.structure (stableTruth _) Extension.Carrier id using ( _⊨_ )
     private module TargetSets = FOL.ZFModel Extension.structure stableTruth using ( _⊆ˢ_ )
@@ -74,14 +75,14 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       subset-cases : (x y : Extension.Carrier) → ⟨ TargetOrdinals.Ordinal x ⟩♯
         → ⟨ TargetOrdinals.Ordinal y ⟩♯ → ⟨ TargetSets._⊆ˢ_ x y ⟩♯
         → ⟨ Model._≈ˢ_ x y ∨̄ Model._∈ˢ_ x y ⟩♯
-      subset-cases = Forcing.OrdinalSubsetCases.FromZFC.subset-cases Extension.structure target-model Extension.sheafQ
+      subset-cases = Forcing.OrdinalSubsetCases.FromZFC.subset-cases Extension.structure target-model Extension.describesQ
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
       module Ground = Sequences.AtBase.Ground b hb using ( embed; image-kpair; injective; membership-reading; value-reading; checked-value )
       open Ground using ( embed )
       private module Maps = Forcing.GroundFunctions.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) embed Ground.injective Ground.membership-reading Ground.image-kpair using ( entry-reading; image-entry; image-member )
-      private module Images = Forcing.GroundOrdinals.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) target-ZF Extension.sheafQ embed Ground.injective Ground.membership-reading using ( image-ordinal )
+      private module Images = Forcing.GroundOrdinals.WithEmbedding 𝒮 Extension.structure equality-reflects (λ x y equal → equal) (λ x y equal → equal) target-ZF Extension.describesQ embed Ground.injective Ground.membership-reading using ( image-ordinal )
 
       private
         boundSchema : Formula Extension.Carrier 4

@@ -8,7 +8,7 @@ module Geology.GroundReflect {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯ )
+  using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( var; _∈̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( checkΔ₀ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
@@ -19,11 +19,12 @@ open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import FOL.ZFModel
 import Forcing.Coding
 import Geology.GroundTransfer
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Transfers = Geology.GroundTransfer.FromZFC 𝒮 model describes using ( module AtGeneric )
 

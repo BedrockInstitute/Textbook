@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CCCCardinals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
 open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE )
@@ -31,6 +31,7 @@ import Forcing.HartogsSyntax
 import Forcing.FirstHartogsProducts
 import Forcing.FunctionSyntax
 import Forcing.CardinalSyntax
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -38,7 +39,7 @@ open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Covers = Forcing.CCCSetCover.FromTheory 𝒮 reflect realize models describes choice using ( cartesian; cartesian-reading; module AtGeneric )
   private module Hartogs = Forcing.OrdinaryHartogs.FromTheory 𝒮 reflect realize models describes using ( hartogs; hartogs-cardinal; hartogs-law; not-injection; hartogs-unique )
@@ -52,13 +53,13 @@ module FromTheory
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Cover = Covers.AtGeneric B R z order U generic using ( module AtBase; module Extension )
-    module Extension = Cover.Extension using ( sheafQ; Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
+    module Extension = Cover.Extension using ( describesQ; Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
     private module Model = ZFStructure Extension.structure using ( S; _∈ˢ_ )
     private module Targets = Forcing.FunctionSyntax Extension.structure using ( CardinalLE )
     private module Cardinals = Forcing.CardinalSyntax Extension.structure using ( Cardinal )
     private module TargetTheory = Forcing.OrdinaryTheory Extension.structure using ( module FromOperations )
     private module Actual = TargetTheory.FromOperations (λ x y equal → equal) (λ x y equal → equal) (λ {a} {b} agree → Extension.extensional a b agree) Extension.hasEmpty Extension.hasPair Extension.hasUnion Extension.hasPower Extension.hasSeparation Extension.hasCollection Extension.hasInfinity Extension.hasFoundation using ( modelsZF )
-    private module TargetCardinals = Forcing.OrdinaryCardinals.FromTheory Extension.structure (λ x y equal → equal) (λ x y equal → equal) Actual.modelsZF Extension.sheafQ using ( hartogs-bound )
+    private module TargetCardinals = Forcing.OrdinaryCardinals.FromTheory Extension.structure (λ x y equal → equal) (λ x y equal → equal) Actual.modelsZF Extension.describesQ using ( hartogs-bound )
     private module TargetHartogs = Forcing.HartogsSyntax Extension.structure using ( Hartogs )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
@@ -145,7 +146,7 @@ module FromTheory
         chain (Hartogs.hartogs-law (Hartogs.hartogs ω))
         (Squares.OnNaturals.OnHartogs.mixed-bound ω natural (Hartogs.hartogs ω) (Hartogs.hartogs-law ω))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

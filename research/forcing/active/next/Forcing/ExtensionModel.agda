@@ -7,10 +7,10 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.ExtensionModel {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; ⊥̇ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_; setOf-unique )
 open import Forcing.AxiomSyntax using ( Sentence; ZFAxiom; ZFCAxiom; zfSentence; choiceSentence )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Filter; Generic )
@@ -18,7 +18,6 @@ open import Forcing.EntryInduction 𝒮 using ( MembershipInduction )
 open import Forcing.Collection 𝒮 using ( HasCollection )
 open import Forcing.Infinity 𝒮 using ( HasInfinity )
 open import Forcing.WellOrder 𝒮 using ( HasWellOrder )
-open import Forcing.SheafQuotient using ( isSheaf/♯ )
 import FOL.Semantics
 import FOL.ZFModel
 import Forcing.AxiomSyntax
@@ -41,7 +40,10 @@ import Forcing.SeparationSchema
 import Forcing.CollectionSchema
 import Forcing.ReplacementSchema
 import Forcing.ChoiceSchema
+import Forcing.Extraction
+import Forcing.IotaName
 open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -56,7 +58,7 @@ module WithOperations
   (separate : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
-  (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) (describes : DefinableDescription) where
 
   private
     module Truths = Forcing.Truth.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtMeets )
@@ -82,6 +84,11 @@ module WithOperations
 
       e-empty : (q : S) → ⟨ q ∈ˢ e ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
       e-empty q member = snd (subst ⟨_⟩♯ (℩-spec (separate B ⊥̇) q) member)
+
+    ground-models : Forcing.OrdinaryTheory.ModelsZF 𝒮
+    ground-models = Forcing.OrdinaryTheory.FromOperations.modelsZF 𝒮 reflect realize ground-extensional
+      (setOf-unique ground-extensional (λ _ → ⊥̃) (e , λ x → Ω♯≡ (e-empty x) ⊥*-rec))
+      pairing unite power separate collect infinity (Forcing.Foundation.WithInduction.hasFoundation 𝒮 induction)
 
     abstract
       valid : (axiom : ZFAxiom) → V.Valid (zfSentence axiom)
@@ -120,10 +127,15 @@ module WithOperations
     module Theory = Forcing.OrdinaryTheory structure using ( ModelsZF; ModelsZFC; OrdinaryZFC )
     module Pure = FOL.Semantics.At structure (stableTruth _) ⊥₀ (⊥₀-rec {A = Carrier}) using ( _⊨_ )
     module V = Forcing.Validity.AtOrder 𝒮 B R z using ( Valid; valid-true )
-    private module Order = AtOrder B R z order using ( valid; module WithChoice )
+    private module Order = AtOrder B R z order using ( valid; ground-models; module WithChoice )
 
-    sheafQ : isSheaf (ℓ-suc ℓ) Carrier
-    sheafQ = isSheaf/♯
+    private module Iotas = Forcing.IotaName.WithOperations 𝒮 reflect realize pairing separate unite power Order.ground-models describes using ( module AtMeets )
+
+    Described : Type (ℓ-suc ℓ)
+    Described = Forcing.Extraction.DefinableDescription structure
+
+    describesQ : Described
+    describesQ = Iotas.AtMeets.definable B R z order U filter m
 
     private module Sentences = Extension.WithConstants ⊥₀ ⊥₀-rec using ( forcing-truth )
 
@@ -135,7 +147,7 @@ module WithOperations
       modelsZF : Theory.ModelsZF
       modelsZF axiom = GT-⊤ (zfSentence axiom) (Order.valid axiom)
 
-    private module Operations = Forcing.OrdinaryOperations.FromTheory structure (λ x y equal → equal) modelsZF sheafQ using ( hasEmpty; hasPair; hasUnion; hasPower; hasSeparation; hasReplacement; hasCollection; hasInfinity; hasFoundation )
+    private module Operations = Forcing.OrdinaryOperations.FromTheory structure (λ x y equal → equal) modelsZF describesQ using ( hasEmpty; hasPair; hasUnion; hasPower; hasSeparation; hasReplacement; hasCollection; hasInfinity; hasFoundation )
     open Operations public
       using ( hasEmpty; hasPair; hasUnion; hasPower; hasSeparation; hasReplacement; hasCollection; hasInfinity; hasFoundation )
 
@@ -146,7 +158,7 @@ module WithOperations
 
       private
         module Choice = Forcing.Choice structure using ( HasChoice; module WithEquality )
-        module UniqueChoice = Choice.WithEquality (λ x y equal → equal) sheafQ using ( HasUniqueChoice; unique-choice )
+        module UniqueChoice = Choice.WithEquality (λ x y equal → equal) describesQ using ( HasUniqueChoice; unique-choice )
 
       abstract
         modelsZFC : Theory.ModelsZFC
@@ -176,6 +188,6 @@ module WithOperations
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership
             ; representative; point; names; values; EnvVal; env-cons
             ; env-values; lift-environment; names-vec; lift-formula; literal-truth; module WithConstants
-            ; module Theory; sheafQ; GT-⊤; modelsZF; hasEmpty; hasPair; hasUnion; hasPower; hasSeparation
+            ; module Theory; describesQ; GT-⊤; modelsZF; hasEmpty; hasPair; hasUnion; hasPower; hasSeparation
             ; hasReplacement; hasCollection; hasInfinity; hasFoundation; FoundationWitness; module WithChoice )
     open Extensionalities.AtGeneric B R z order U generic public using ( extensional; value-entry-reading )

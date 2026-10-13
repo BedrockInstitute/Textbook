@@ -11,7 +11,7 @@ open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec )
 open import Forcing.Generic 𝒮 using ( Generic )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
-open import Forcing.Extraction 𝒮 using ( rec≡ )
+open import Forcing.Extraction 𝒮 using ( rec≡; fromSheaf )
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
 import Forcing.RegularOpenExamples
@@ -23,16 +23,16 @@ open import Forcing.Stable using ( _∨̄_; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describesHost : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private
-    module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion )
-    module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
-    module Examples = Forcing.RegularOpenExamples.FromZFC 𝒮 model describes using ( module IndiscreteOnSet; module TwoConditions )
-    module Realizers = Forcing.InternalGenericRealization.FromZFC 𝒮 model describes using ( module AtGeneric )
-    module Pushes = Forcing.PushPoint.FromZFC 𝒮 model describes using ( module AtOrder )
-    module Models = Forcing.ExtensionModel.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity describes using ( module AtPoint )
+    module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model (fromSheaf describesHost) using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion )
+    module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model (fromSheaf describesHost) using ( membership-induction )
+    module Examples = Forcing.RegularOpenExamples.FromZFC 𝒮 model (fromSheaf describesHost) using ( module IndiscreteOnSet; module TwoConditions )
+    module Realizers = Forcing.InternalGenericRealization.FromZFC 𝒮 model describesHost using ( module AtGeneric )
+    module Pushes = Forcing.PushPoint.FromZFC 𝒮 model (fromSheaf describesHost) using ( module AtOrder )
+    module Models = Forcing.ExtensionModel.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection Sets.hasInfinity (fromSheaf describesHost) using ( module AtPoint )
 
   module OnSet (B b : S) (hb : ⟨ b ∈ˢ B ⟩♯) where
 
@@ -89,6 +89,6 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   module TwoConditions where
 
-    private module Bits = Forcing.Cohen.FromZFC 𝒮 model describes using ( bits; zero-bit; zero-member )
+    private module Bits = Forcing.Cohen.FromZFC 𝒮 model (fromSheaf describesHost) using ( bits; zero-bit; zero-member )
     module Example = OnSet Bits.bits Bits.zero-bit Bits.zero-member using ( order; U; generic; module Extension; module BooleanQuotient )
     open Examples.TwoConditions public using ( distinct; identified )

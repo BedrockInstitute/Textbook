@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CCCSetCover {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.PossibleValueSyntax 𝒮 using ( Value; Collision; Possible )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -31,6 +31,7 @@ import Forcing.Coding
 import Forcing.FunctionSyntax
 import Forcing.PairProperties
 import FOL.ZFModel
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -38,7 +39,7 @@ open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : DefinableDescription) (choice : HasChoice) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasSeparation )
   private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( compose; restrict )
@@ -50,7 +51,7 @@ module FromTheory
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Reading = Readings.AtGeneric B R z order U generic using ( module AtBase; module Extension )
-    module Extension = Reading.Extension using ( sheafQ; Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
+    module Extension = Reading.Extension using ( describesQ; Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Neg )
     private module Bounds = Covers.AtOrder B R z order using ( module AtCondition )
     private module Values = Forcing.PossibleValueSyntax.AtOrder 𝒮 B R z order using ( value-lower )
@@ -173,7 +174,7 @@ module FromTheory
           (λ { (G , second) → Functions.compose Y (cartesian κ μ) C F G first second }) compressed })
         (injection-bound μ κ A Y chain indexed small)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

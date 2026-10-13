@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 
 module Forcing.CohenCompletionCCC {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮 using ( Lattice )
 open import Forcing.ChainCondition 𝒮 using ( CountableChainCondition )
@@ -14,10 +14,11 @@ import Forcing.OrdinaryNaturals
 import Forcing.CohenCCC
 import Forcing.CohenCompletion
 import Forcing.RegularOpenCCC
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 
 open ZFStructure 𝒮 using ( S )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( ω )
   private module Ground = Forcing.CohenCCC.FromZFC 𝒮 model describes using ( module OnCardinal )

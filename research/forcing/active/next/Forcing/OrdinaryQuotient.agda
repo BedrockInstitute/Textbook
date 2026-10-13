@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.OrdinaryQuotient {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
@@ -30,6 +30,7 @@ import Forcing.ExtensionModel
 import Forcing.UltrafilterPoint
 import Forcing.UltrafilterAcceptance
 import Forcing.FormulaFullnessConstruction
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_; _≈ˢ_ )
@@ -43,7 +44,7 @@ module WithOperations
   (separate : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
-  (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) (describes : isSheaf (ℓ-suc ℓ) S)
+  (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) (describes : DefinableDescription)
   (wellOrders : HasWellOrder) where
 
   private
@@ -68,8 +69,8 @@ module WithOperations
 
       private module Constructed = Ultrafilters.AtUltrafilter U filter decides fullness using ( meets )
       module Extension = Models.AtMeets B R Ultrafilters.z Ultrafilters.order U filter Constructed.meets
-        using ( ValidName; Carrier; value; structure; names; values; EnvVal; names-vec; literal-truth; sheafQ; GT-⊤; module WithConstants; module WithChoice )
-      open Extension public using ( ValidName; Carrier; value; structure; names; values; EnvVal; sheafQ; GT-⊤ )
+        using ( ValidName; Carrier; value; structure; names; values; EnvVal; names-vec; literal-truth; describesQ; GT-⊤; module WithConstants; module WithChoice )
+      open Extension public using ( ValidName; Carrier; value; structure; names; values; EnvVal; describesQ; GT-⊤ )
       module Choice = Extension.WithChoice wellOrders using ( modelsZFC; ordinaryZFC )
       open Choice public using ( modelsZFC; ordinaryZFC )
 
@@ -113,7 +114,7 @@ module WithOperations
       literal-truth φ η = map¬¬ (λ { (ψ , γ , formula-path , parameters , truth) →
         ψ , γ , formula-path , parameters , Literal.accepted ψ γ ∙ truth }) (Extension.literal-truth φ η)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
 

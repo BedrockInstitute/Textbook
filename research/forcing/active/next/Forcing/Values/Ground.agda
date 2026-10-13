@@ -23,6 +23,7 @@ import Forcing.Doctrine.Regular
 import Forcing.RegularOpen
 import Forcing.RegularOpenCompletion
 import Forcing.Truth
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )

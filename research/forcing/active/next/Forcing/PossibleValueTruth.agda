@@ -8,7 +8,7 @@ module Forcing.PossibleValueTruth {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Generic )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
@@ -21,6 +21,7 @@ import Forcing.CheckForcing
 import Forcing.GroundEmbedding
 import Forcing.Coding
 import Forcing.PairProperties
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -28,7 +29,7 @@ open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
   private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models describes using ( membership-induction )
@@ -42,7 +43,7 @@ module FromTheory
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Maps = Embeddings.AtGeneric B R z order U generic using ( member-at; member-witness; module AtBase; module Extension )
-    module Extension = Maps.Extension using ( sheafQ; Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
+    module Extension = Maps.Extension using ( describesQ; Carrier; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; representative; structure; value; value-membership )
     private module Codes = Forcing.Coding Extension.structure using ( Entry )
     private module Unique = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality Extension.structure (λ x y equal → equal) (λ x y equal → equal) Extension.hasPair (λ {x} {y} → Extension.extensional x y) using ( kpair-unique )
     open Generic generic using ( proper )
@@ -86,7 +87,7 @@ module FromTheory
           in Maps.member-witness name f source at-name
             (λ p hp forced → ∣ p , hp , ∣ a , ∣ fst name , old-pair , checked , forced ∣¬¬ ∣¬¬ ∣¬¬) })
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

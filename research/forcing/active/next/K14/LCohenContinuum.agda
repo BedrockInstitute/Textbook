@@ -8,7 +8,7 @@ module K14.LCohenContinuum {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯R
 
 open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
-open import K14.LCohenModel ds Ω♯r using ( structure; ordinaryZFC; sheafQ; not-continuum )
+open import K14.LCohenModel ds Ω♯r using ( structure; ordinaryZFC; describesQ; not-continuum )
 open import Forcing.AxiomSyntax using ( PureFormula )
 open import FOL.Semantics structure (stableTruth (ZFStructure.S structure)) using ( module At )
 import Forcing.OmegaContinuum
@@ -29,14 +29,15 @@ NotOmegaContinuum = ⟨ Forcing.OmegaContinuum.OmegaContinuum structure ⇒̃ �
 NotGeneralizedContinuum : Type (ℓ-suc ℓ)
 NotGeneralizedContinuum = ⟨ Forcing.GeneralizedContinuum.GeneralizedContinuum structure ⇒̃ ⊥̃ ⟩♯
 
+private module Omega = Forcing.OmegaContinuum.FromZFC structure ordinaryZFC describesQ using ( not-continuum-implies-not-omega )
+private module Generalized = Forcing.GeneralizedContinuum.FromZFC structure ordinaryZFC describesQ using ( not-continuum-implies-not-generalized )
+
 abstract
   not-omega-continuum : NotOmegaContinuum
-  not-omega-continuum = Forcing.OmegaContinuum.FromZFC.not-continuum-implies-not-omega
-    structure ordinaryZFC sheafQ not-continuum
+  not-omega-continuum = Omega.not-continuum-implies-not-omega not-continuum
 
   not-generalized-continuum : NotGeneralizedContinuum
-  not-generalized-continuum = Forcing.GeneralizedContinuum.FromZFC.not-continuum-implies-not-generalized
-    structure ordinaryZFC sheafQ not-continuum
+  not-generalized-continuum = Generalized.not-continuum-implies-not-generalized not-continuum
 
   models-not-omega-continuum : ⟨ [] ⊨ omegaSentence ⟩♯
   models-not-omega-continuum = subst ⟨_⟩♯

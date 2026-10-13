@@ -173,7 +173,7 @@ module WithOperations
             (λ x hx → every (x ∷ γ) (named∷ γ named x hx)))
 
       abstract
-        collection-schema-forcing : → ∀ {n} (φ : Formula ⊥₀ (2 + n)) (p : S)
+        collection-schema-forcing : ∀ {n} (φ : Formula ⊥₀ (2 + n)) (p : S)
           → ⟨ Forces (close (collectionCore φ)) [] p ⟩♯
         collection-schema-forcing φ p = close-forcing (collectionCore φ) p
           (λ γ named → General.AtFormula.collection-forcing φ γ named p)

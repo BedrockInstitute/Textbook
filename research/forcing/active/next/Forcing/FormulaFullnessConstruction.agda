@@ -28,6 +28,7 @@ import Forcing.Logic
 import Forcing.MinimalSelection
 import Forcing.NameFamilies
 import Forcing.Values.Boolean
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬; bind¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_; _≈ˢ_ )

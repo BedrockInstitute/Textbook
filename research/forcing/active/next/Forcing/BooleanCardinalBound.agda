@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
 module Forcing.BooleanCardinalBound {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; ∃̇_; ¬̇_ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -25,11 +25,12 @@ import Forcing.ConditionOrder
 import Forcing.ProductBounds
 import Forcing.FormulaInference
 import Forcing.FormulaRegularity
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional )
   module Checks = Forcing.CheckForcing.FromZFC 𝒮 model describes using ( check; checked; check-name )

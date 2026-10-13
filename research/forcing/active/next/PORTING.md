@@ -1155,6 +1155,39 @@ Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner
     gives no `ι-spec` for `ExtensionModel.AtMeets`/`AtPoint`, `OrdinaryQuotient.AtUltrafilter`,
     `CohenOrdinaryNotCH.AtUltrafilter` or `K14.LCohenModel`; see the lane A3 open items.
 
+87. The extension's description principle (decision 86; lane A4). `Forcing.ExtensionModel.AtMeets` (and
+    `AtGeneric`, `AtPoint`) export `describesQ : Forcing.Extraction.DefinableDescription structure`
+    (`Forcing.IotaName.WithOperations.AtMeets.definable`) in place of `sheafQ`, typed by the named
+    statement `Described = Forcing.Extraction.DefinableDescription structure` (C-31: a consumer that
+    applies a `DefinableDescription 𝒯` binder at a body-written `structure` otherwise unfolds the
+    description at every leaf; `UltrafilterConsequence.reached` 426 ms to under 30 ms); the name `sheafQ` is gone,
+    and so is `isSheaf/♯`. Re-exports follow: `OrdinaryQuotient.…AtUltrafilter`,
+    `CohenOrdinaryNotCH.…AtUltrafilter`, `K14.LCohenModel` export `describesQ`. Consumers replace
+    `Extension.sheafQ` (and `Reflection.Truth.sheafQ`, `sheafQ` in `using` lists) by `describesQ`;
+    argument positions are unchanged (the weak binder of 83). `ExtensionModel.AtGeneric` still
+    re-exports `extensional` and `value-entry-reading` from `GenericExtensionality`.
+
+88. Proposed by lane B4 (2026-10-14), not applied: `Forcing.Extraction`, `QuotientCarrier` and the
+    seven application sites belong to neither phase-4 lane; coordinator decision. Seal
+    `DefinableDescription` (S-1): `opaque DefinableDescription = Describing` with the transparent
+    `Describing` (the present Π type), and in one `opaque unfolding DefinableDescription` block the
+    eliminator `describe : DefinableDescription → Describing` and the introduction
+    `describing : Describing → DefinableDescription` (names are placeholders). Sites: `fromSheaf`,
+    `uniquely` (inside `Extraction`), `QuotientCarrier.WithIota.definable` (`describing`), and
+    `describe describes …` in `OrdinaryNaturals:159`, `NameMapConstruction:177`, `CheckForcing:83`,
+    `Choice:55`, `OrdinalMaximum:76`, `IotaName:235`. Cause (Q-1, C-1, A-1): a consumer that passes
+    `Extension.describesQ` to a library module (`OrdinaryNaturals.FromZFC model … Extension.describesQ`)
+    compares `DefinableDescription model` with the copied type of `describesQ`; the two structure
+    spellings are convertible at once (`refl` between them costs nothing, probe `ProbeB4/DQ7`), but
+    `DefinableDescription` is transparent, so both sides unfold to the Π with `_⊨_` and
+    `stableTruth (S _)` and are compared there: 0.21 to 0.23 s per site with variable arguments at
+    `ExtensionModel.AtMeets`/`AtGeneric` (`ProbeB4/DQ2`), 0.73 to 0.78 s per site at `K11.LGeneric`
+    (`ProbeB4/LGen5`, `LGen7`; `Typing.CheckRHS`). Two spellings of `Described` compare for free.
+    Measured in a scratch copy of the tree with the seal (lane B4 scratch `laneB4/tree2`, own
+    interface removed, imports warm, minimum of two): `K11.LGeneric` 1.860 to 0.393 s (baseline
+    0.279), `Geology.SmallForcing` 2.508 to 1.184 s (1.209), `Geology.Definability` 2.708 to 2.016 s
+    (2.304); every other measured module unchanged within 0.1 s.
+
 Open item (coordinator or owner decision; not settled by the design): the `src` syntax lemmas
 `FOL.Manipulation.Renaming.Sat` (`⊨-rename`), `FOL.Manipulation.Relabelling` (`⊨-map`, `embed-⊨`),
 `FOL.Manipulation.ParameterAbstraction` (`⊨-abs`), `FOL.Manipulation.Relativization.Correct` and
@@ -1825,3 +1858,367 @@ ratios `CheckForcing` 1.17, `ChainConditionTransfer` 1.12, `OrdinaryOperations` 
   the remaining `isSheafL`), the `sheafT`/`target-sheaf` quantifiers of the Boolean rule modules and
   `UltrafilterConsequence`, and every `sheafQ` site (lane A's extension `DefinableDescription`).
 - Stopping point: items 1 to 4 are done; nothing pending in lane B3.
+
+## Route-2 lane B4 log
+
+Phase 4 (2026-10-13): the 59 modules of `route2-forcing/laneB4.txt`, in dependency order. Times:
+`gate.py -n 2` (own interface removed, imports warm, minimum of two runs). Each module checks with
+`check.py` (one process, `--safe`, timeout 300, exit 0, no warning).
+
+| Module | Base s | New s | Ratio | Edits beyond the codemod |
+| --- | ---: | ---: | ---: | --- |
+| `CheckFormulas` | 0.417 | 0.406 | 0.97 | binder (83) |
+| `CollectionWitnesses` | 0.730 | 0.729 | 1.00 | none |
+| `FormulaCongruence` | 0.608 | 0.601 | 0.99 | binder (83) |
+| `FormulaRegularity` | 0.477 | 0.439 | 0.92 | binder (83) |
+| `FoundationForcing` | 0.807 | 0.736 | 0.91 | none |
+| `OneCondition` | 0.192 | 0.158 | 0.82 | `sheafLogic` to `stableLogic` (78) |
+| `ExtensionalityForcing` | 0.455 | 0.448 | 0.98 | none |
+| `FormulaTransport` | 0.114 | 0.111 | 0.97 | none |
+| `MinSelection` | 0.264 | 0.267 | 1.01 | none |
+| `SeparationForcing` | 0.655 | 0.651 | 0.99 | none |
+| `CheckBounded` | 0.955 | 0.982 | 1.03 | binder (83) |
+| `CollectionForcing` | 0.857 | 0.817 | 0.95 | none |
+| `InfinityForcing` | 0.799 | 0.811 | 1.02 | binder (83) |
+| `NameChoices` | 0.453 | 0.445 | 0.98 | none |
+| `PowerNormalization` | 0.232 | 0.220 | 0.95 | none |
+| `ReplacementBounds` | 0.928 | 0.978 | 1.05 | none |
+| `SeparationSchema` | 0.372 | 0.370 | 0.99 | none |
+| `CheckAbsoluteness` | 1.168 | 1.138 | 0.97 | binder (83); codemod defect `: →` |
+| `ChoiceForcing` | 0.777 | 0.783 | 1.01 | none |
+| `CollectionSchema` | 0.805 | 0.839 | 1.04 | codemod defect `: →` |
+| `PowerForcing` | 0.704 | 0.697 | 0.99 | none |
+| `ReplacementImages` | 0.598 | 0.596 | 1.00 | none |
+| `CheckFormulaLifting` | 0.167 | 0.154 | 0.92 | binder (83) |
+| `ChoiceSchema` | 0.900 | 0.868 | 0.96 | none |
+| `ReplacementSchema` | 1.111 | 1.114 | 1.00 | codemod defect `: →` |
+
+Slice of the first 25: 15.358 s against 15.545 s (0.99x).
+
+- announced: Forcing.CheckFormulas
+- announced: Forcing.CollectionWitnesses
+- announced: Forcing.FormulaCongruence
+- announced: Forcing.FormulaRegularity
+- announced: Forcing.FoundationForcing
+- announced: Forcing.OneCondition
+- announced: Forcing.ExtensionalityForcing
+- announced: Forcing.FormulaTransport
+- announced: Forcing.MinSelection
+- announced: Forcing.SeparationForcing
+- announced: Forcing.CheckBounded
+- announced: Forcing.CollectionForcing
+- announced: Forcing.InfinityForcing
+- announced: Forcing.NameChoices
+- announced: Forcing.PowerNormalization
+- announced: Forcing.ReplacementBounds
+- announced: Forcing.SeparationSchema
+- announced: Forcing.CheckAbsoluteness
+- announced: Forcing.ChoiceForcing
+- announced: Forcing.CollectionSchema
+- announced: Forcing.PowerForcing
+- announced: Forcing.ReplacementImages
+- announced: Forcing.CheckFormulaLifting
+- announced: Forcing.ChoiceSchema
+- announced: Forcing.ReplacementSchema
+
+Upper modules (lane-A dependency `ExtensionModel` announced 2026-10-13 23:32). All 32 check; gate run
+with no other Agda process on the machine (a first run under contention read the same figures):
+
+| Module | Base s | New s | Ratio | Edits beyond the codemod |
+| --- | ---: | ---: | ---: | --- |
+| `GroundEmbedding` | 2.233 | 1.962 | 0.88 | binder (83); `describesQ` (87) |
+| `GenericFunction` | 1.428 | 1.670 | 1.17 | binder (83) |
+| `NameValueGraphs` | 1.541 | 1.920 | 1.25 FAIL | binder (83); `describesQ` re-export |
+| `PossibleValueTruth` | 0.363 | 0.385 | 1.06 | binder (83); `describesQ` re-export |
+| `Geology.GroundTransfer` | 0.821 | 0.865 | 1.05 | binder (83); `Pullback` with `stableTruth`/`stableUniform` (72) |
+| `Geology.SmallApproximation` | 4.640 | 4.319 | 0.93 | binder (83) |
+| `CCCSetCover` | 0.881 | 1.030 | 1.17 | binder (83); `describesQ` |
+| `CheckRelationName` | 0.237 | 0.246 | 1.04 | binder (83) |
+| `CohenFamily` | 3.071 | 5.408 | 1.76 FAIL | binder (83); `describesQ` |
+| `ExistentialExamples` | 0.291 | 0.286 | 0.98 | binder (83); `describesQ` re-export |
+| `GenericName` | 0.365 | 0.381 | 1.04 | binder (83); `describesQ` re-export |
+| `NoNewOrdinals` | 1.612 | 2.369 | 1.47 FAIL | binder (83); `describesQ` |
+| `Geology.GroundReflect` | 0.790 | 0.791 | 1.00 | binder (83) |
+| `CCCCardinals` | 0.553 | 0.714 | 1.29 | binder (83); `describesQ` |
+| `CheckRelationForcing` | 0.341 | 0.362 | 1.06 | binder (83) |
+| `Geology.GroundClosure` | 2.513 | 2.166 | 0.86 | binder (83) |
+| `K11.LGroundTheory` | 0.682 | 0.936 | 1.37 | `reflect`/`realize` through `≈→`/`≈←` (82) |
+| `CohenNotCH` | 2.237 | 3.688 | 1.65 FAIL | binder (83); `describesQ`; named `embedded-injection` (E-8, I-7: the untyped `∣ … ∣¬¬` under `subst` ran past 300 s) |
+| `Geology.SmallForcing` | 1.209 | 2.508 | 2.07 STOP | binder (83); `describesQ` |
+| `K11.LGroundOperations` | 0.016 | 0.017 | 1.06 | none |
+| `CohenGenericConsequences` | 0.834 | 1.780 | 2.13 STOP | binder (83); `describesQ` |
+| `CohenOrdinals` | 0.363 | 0.392 | 1.08 | binder (83); `describesQ` re-export |
+| `Geology.GroundCandidate` | 3.725 | 3.747 | 1.01 | binder (83); `describesQ` |
+| `Geology.GroundCodes` | 4.421 | 4.679 | 1.06 | binder (83); `describesQ` |
+| `K11.LGeneric` | 0.279 | 1.860 | 6.67 STOP | `describesQ`; `Ground.describesHost` to `GenericBridge` (83) |
+| `CohenGroundBoundary` | 0.341 | 0.384 | 1.13 | binder (83); `describesQ` re-export |
+| `Geology.Definability` | 2.304 | 2.708 | 1.18 FAIL | binder (83); `describesQ` |
+| `K11.LCohen` | 7.495 | 11.207 | 1.50 FAIL | none |
+| `Geology.GroundDefinability` | 0.102 | 0.091 | 0.89 | binder (83); codemod defect `(Ω♯ (ℓ-suc ℓ)′)` to `(Ω♯ (ℓ-suc ℓ′))` |
+| `K11.LCohenGroundBoundary` | 0.248 | 0.335 | 1.35 | none |
+| `Geology.CohenGround` | 0.759 | 0.630 | 0.83 | binder (83) |
+| `Geology.LCohenGround` | 0.213 | 0.198 | 0.93 | none |
+
+Slice of the 32: 60.034 s against 46.908 s (1.28x, FAIL). 23 pass; FAIL `NameValueGraphs` (1.25),
+`CohenFamily` (1.76), `NoNewOrdinals` (1.47), `CohenNotCH` (1.65), `Definability` (1.18), `K11.LCohen`
+(1.50); STOP `SmallForcing` (2.07), `CohenGenericConsequences` (2.13), `K11.LGeneric` (6.67).
+
+Diagnosis (Q-1 per definition and `--profile=internal`; the legacy tree's interfaces copied into the
+lane's scratch `laneB4/old` for paired profiles of the committed sources):
+- Class 1, module applications that receive `Extension.describesQ`: each such application or argument
+  site compares the transparent `DefinableDescription` at two spellings of the structure and unfolds
+  both (proposal 88). `K11.LGeneric`: 0.75 s for each of its two applications (`Naturals`, `Hartogs`),
+  nothing in definitions. With 88 in a scratch copy: `LGeneric` 0.393 s, `SmallForcing` 1.184 s,
+  `Definability` 2.016 s, all within their bounds.
+- Class 2, the extension's terms are heavier: the same definitions take about twice as long as in the
+  committed tree (`CohenFamily` `Typing.CheckRHS` 1.39 to 2.59 s: `row-member` 274 to 547 ms,
+  `row-reading` 236 to 379 ms, `same` 187 to 377 ms, `edge` 151 to 334 ms; `CohenNotCH` 0.42 to 1.19 s,
+  `embedded-first-hartogs` 208 to 356 ms, `embedded-second-hartogs` 166 to 403 ms), and serialization
+  and dead-code passes grow (`NameValueGraphs` serialization 0.18 to 0.38 s; `CohenNotCH` 0.88 to
+  1.03 s and 0.23 to 0.51 s) at equal interface sizes. The compared atoms are the set-quotient
+  carrier's `membership` (`rec2` with its two congruence proofs) and the copied structures of two
+  module chains (`OrdinarySemanticInvariants` with `refl` fields in `CohenNotCH`). Sealing
+  `QuotientCarrier.Structure.membership` (with `value-membership` under `unfolding`; three sites in
+  `GenericExtensionality` and two in `GroundEmbedding` then read through `value-membership`) on top of
+  88, in the same scratch copy: `CohenFamily` 4.92 s, `CohenNotCH` 3.60, `NoNewOrdinals` 2.22,
+  `CohenGenericConsequences` 1.64, `K11.LCohen` 10.12, `NameValueGraphs` 1.85, `SmallForcing` 0.82,
+  `Definability` 1.83, `LGeneric` 0.36: not enough for class 2. No local spelling cure was found in
+  the consumers (their definitions use the extension's readings as they did before); the cost sits in
+  the carrier (`QuotientCarrier`, `GenericQuotient`, lane A3's modules). Open for the coordinator.
+
+- announced: Forcing.GroundEmbedding
+- announced: Forcing.GenericFunction
+- announced: Forcing.PossibleValueTruth
+- announced: Geology.GroundTransfer
+- announced: Geology.SmallApproximation
+- announced: Forcing.CCCSetCover
+- announced: Forcing.CheckRelationName
+- announced: Forcing.ExistentialExamples
+- announced: Forcing.GenericName
+- announced: Geology.GroundReflect
+- announced: Forcing.CCCCardinals
+- announced: Forcing.CheckRelationForcing
+- announced: Geology.GroundClosure
+- announced: K11.LGroundTheory
+- announced: K11.LGroundOperations
+- announced: Forcing.CohenOrdinals
+- announced: Geology.GroundCandidate
+- announced: Geology.GroundCodes
+- announced: Forcing.CohenGroundBoundary
+- announced: Geology.GroundDefinability
+- announced: K11.LCohenGroundBoundary
+- announced: Geology.CohenGround
+- announced: Geology.LCohenGround
+- checked, not announced (gate FAIL, diagnosed above; no further lane-B4 edit planned, so lane A can
+  build on it if the coordinator accepts the class-2 regression): Forcing.NameValueGraphs
+
+Last two modules (after `CohenBooleanRows`, `CohenBooleanNotCH`, `K14.LCohenModel` and
+`K14.LCohenContinuum` were announced):
+
+| Module | Base s | New s | Ratio | Edits beyond the codemod |
+| --- | ---: | ---: | ---: | --- |
+| `K11.CountableCohenPresentations` | 1.098 | 1.430 | 1.30 FAIL | full form `describesHost` passed to `GenericBridge`, private `describes = fromSheaf describesHost` for the rest (83); `BooleanModel` spelled at `Boolean.structure` with `(stableTruth _)` instead of the alias `boolean-model` (C-31: `models` 3.42 s to 0.03 s; the whole module 4.42 s to 1.43 s) |
+| `K15.SemanticIndependence` | 0.323 | 0.325 | 1.01 | none |
+
+`CountableCohenPresentations` is 0.03 s above its bound (1.398 s); its definitions are now faster
+than in the committed tree (`models` 356 ms there), and the remainder is in module applications and
+serialization (`Typing` without `CheckRHS` 0.63 s against 0.46 s, serialization 0.18 against 0.05 s):
+class 2 above. Witnesses `poset-not-continuum`, `boolean-not-continuum` unchanged.
+
+- announced: K15.SemanticIndependence
+- checked, not announced (gate FAIL): K11.CountableCohenPresentations
+
+Closing (lane B4):
+- All 59 modules of `laneB4.txt` check with `check.py` (one process, `--safe`, timeout 300, exit 0, no
+  warning); no postulate, hole, pragma, `trustMe`, `Dec`, `lem`, `NullResizing`, `Base.ResizedLEM`,
+  `Base.InternalLEM`, `sheafTruth`, `SheafQuotient`, `ClassicalSheaf`, `sheafQ`, `Ω♯⁺`, `rec♯`, `recΩ` or
+  `open Connectives` in them (grep). `route2-forcing/laneB3/reach2.py` on the tree: 39 site modules, 146
+  reached, 0 reached modules binding `isSheaf (ℓ-suc ℓ)`.
+- Gate: 49 of 59 pass. Lane B4 slice (59 with a baseline): 77.147 s against 63.874 s (1.21x). Below
+  `ExtensionModel` (25): 0.99x. Above: the classes of the diagnosis; proposal 88 cures class 1.
+- Design decision 6 (`StrongTheory.FromModel` reads replacement from `isZFModel.hasReplacement`): not
+  applied, for R6. `OrdinaryTheory.FromOperations` (not a lane-B4 file) takes `collect` and derives
+  both the collection sentence and replacement from it; `FromModel` must keep `collection` for the
+  collection sentence, so reading replacement from the record needs a `replace` parameter in
+  `FromOperations` first. `StrongTheory` unchanged.
+- Acceptance witnesses: every witness of the 59 modules keeps its module and name; statements changed
+  only by the branch-wide substitutions.
+- Stopping point: the list is done. Open: proposal 88 (coordinator), class-2 regression of the
+  set-quotient carrier (10 modules over their gate: `NameValueGraphs`, `CohenFamily`, `NoNewOrdinals`,
+  `CohenNotCH`, `SmallForcing`, `CohenGenericConsequences`, `K11.LGeneric`, `Geology.Definability`,
+  `K11.LCohen`, and `K11.CountableCohenPresentations` by 0.03 s), decision 6 for R6.
+
+## Route-2 lane A4 log
+
+Phase 4 (2026-10-13): decision 86 in `Forcing.IotaName`, the `VStage` move, and the 44 modules of
+`route2-forcing/laneA4.txt`, in dependency order. Times: `gate.py` (own interface removed, imports
+warm). Each module also checks with `check.py`-equivalent flags (one process, `--safe`, timeout 300).
+
+| Module | Base s | New s | Ratio | Edits beyond the codemod |
+| --- | ---: | ---: | ---: | --- |
+| `GroundHierarchy` | 0.839 (B3) | 1.408 | - | receives `VStage`, `vstageAt`, `vstage-reading`, `stages-agree`, `vstage-total`, `vstage-unique`, `vstage-match`, `rank-stage` |
+| `Geology.ClosurePoint` | 2.047 | 1.265 | 0.62 | the block above removed; re-exports `VStage`, `vstage-match`, `rank-stage` |
+| `IotaName` | 2.087 (A3) | 2.781 | - | decision 86: forcing-level specification, `AtMeets`; 418 lines (345 nonblank) |
+| `GroundHierarchy` (again) | 0.839 (B3) | 1.732 | - | `FromTheory equality-reflects equality-realizes models describes` (ZF level) with `FromZFC` wrapper; `rank-stage` by ∈-induction and collection, no `OrdinalRanks`/`OrdinalSubsetCases` (see note) |
+| `IotaName` (again) | 2.087 (A3) | 3.162 | - | `WithOperations` (ops, `models : ModelsZF`, `describes`) with `FromZFC` wrapper; 432 lines (357 nonblank) |
+| `RegularOpenCompletion` | 0.709 | 0.681 | 0.96 | binder (83) |
+| `CohenCompletion` | 0.374 | 0.342 | 0.91 | binder (83) |
+| `CompletionCertificate` | 2.705 | 2.494 | 0.92 | binder (83) |
+| `RegularOpenCCC` | 0.232 | 0.215 | 0.93 | binder (83) |
+| `RegularOpenDensity` | 1.075 | 1.042 | 0.97 | binder (83) |
+| `RegularOpenExamples` | 0.222 | 0.182 | 0.82 | binder (83) |
+| `Values.Ground` | 0.357 | 0.360 | 1.01 | none |
+| `CohenCompletionCCC` | 0.077 | 0.069 | 0.90 | binder (83) |
+| `PushPoint` | 1.074 | 0.882 | 0.82 | binder (83) |
+| `Values.Boolean` | 0.881 | 0.812 | 0.92 | none |
+| `BooleanMixing` | 0.480 | 0.485 | 1.01 | none |
+| `ValueLaws` | 1.385 | 1.172 | 0.85 | none |
+| `FormulaFullnessConstruction` | 1.584 | 1.511 | 0.95 | none |
+| `ExtensionModel` | 1.237 | 1.387 | 1.12 | binder (83); `describesQ` from `IotaName.WithOperations…AtMeets.definable` (87); `ground-models` rebuilt by `OrdinaryTheory.FromOperations` (empty from `separate B ⊥̇`, foundation from `induction`); `SheafQuotient` import gone |
+| `OrdinaryQuotient` | 0.991 | 0.961 | 0.97 | binder (83); re-exports `describesQ` (87) |
+| `UltrafilterConsequence` | 0.561 | 0.596 | 1.06 | binder (83); `Consequence` quantifies `Forcing.Extraction.DefinableDescription 𝒯`; passes `Point.describesQ`; `SheafQuotient` import gone |
+| `BooleanCheckFunctions` | 0.352 | 0.369 | 1.05 | binder (83) |
+| `BooleanCheckNaturals` | 0.179 | 0.189 | 1.06 | binder (83) |
+| `BooleanCheckOrdinals` | 0.166 | 0.174 | 1.05 | binder (83) |
+| `BooleanContinuum` | 0.346 | 0.377 | 1.09 | binder (83); `⊨-rename 𝒯 (stableTruth _)` |
+| `BooleanFiberRules` | 0.178 | 0.183 | 1.03 | binder (83) |
+| `BooleanFunctionRules` | 0.287 | 0.310 | 1.08 | binder (83) |
+| `BooleanCheckCardinality` | 0.239 | 0.243 | 1.02 | binder (83) |
+| `BooleanCheckPairs` | 0.396 | 0.427 | 1.08 | binder (83) |
+| `BooleanEntryValues` | 0.273 | 0.294 | 1.08 | binder (83) |
+| `BooleanInjectionBound` | 1.032 | 1.078 | 1.04 | binder (83) |
+| `BooleanCardinalBound` | 0.275 | 0.291 | 1.06 | binder (83) |
+| `BooleanHartogsBounds` | 0.106 | 0.123 | 1.16 | binder (83) (within baseline + 0.3 s) |
+| `BooleanHartogsPreservation` | 0.491 | 0.501 | 1.02 | binder (83) |
+| `RegularOpenRelation` | 0.591 | 0.609 | 1.03 | binder (83) |
+| `CohenBooleanRows` | 1.028 | 0.987 | 0.96 | binder (83) |
+| `CohenBooleanGraph` | 1.399 | 1.365 | 0.98 | binder (83) |
+| `CohenBooleanFibers` | 1.452 | 1.252 | 0.86 | binder (83) |
+| `CohenBooleanSeparation` | 1.444 | 1.333 | 0.92 | binder (83) |
+| `CohenBooleanNotCH` | 1.064 | 0.910 | 0.86 | binder (83) |
+| `CohenBooleanValues` | 0.227 | 0.215 | 0.95 | binder (83) |
+| `CohenOrdinaryNotCH` | 0.123 | 0.847 | 6.89 | **over budget (STOP rule), diagnosed, kept**: binder (83); `describesQ : DefinableDescription structure` retyped at the module's own `structure` alias (545 ms, see note) |
+| `K14.LCohenGround` | 0.113 | 0.105 | 0.93 | `definableL ds` for `describesL ds`/`isSheafL` (83); `stableTruth` import moved before use |
+| `K14.LCohenCertificate` | 1.039 | 1.127 | 1.08 | `definableL ds` (83) |
+| `K14.LCohenModel` | 0.271 | 0.215 | 0.79 | `definableL ds` (83); re-exports `describesQ` (87) |
+| `K14.LCohenContinuum` | 0.067 | 0.056 | 0.84 | `describesQ` (87) |
+| `K14.LCohenCompatibility` | 0.056 | 0.054 | 0.96 | `describesQ` (87) |
+| `InternalGenericRealization` | 1.715 | 2.425 | 1.41 | **FAIL, recorded** (coordinator: class-1 mechanism of 88): full form `describesHost` (83), `fromSheaf describesHost` to the weak modules; `fiber` by `Forcing.Extraction.extracts describesHost (λ a → embed a Model.≈ˢ y)` (the extension's identity is its stable atom, no `sepSheaf`); `Extension.describesQ` (87). Profile: `AtGraphs.all` 396 ms (entry induction from `OrdinaryInduction.FromTheory Extension.structure … Extension.describesQ`), `bound-reading` 228 ms |
+| `NonseparativeExamples` | 0.424 | 0.531 | 1.25 | full form `describesHost` (passes it to `InternalGenericRealization`), `(fromSheaf describesHost)` at the other applications (within baseline + 0.3 s) |
+
+- Move (item 2): `VStage`, `vstageAt`, `vstage-reading`, `rank-stage`, `vstage-unique` and their
+  helpers `stages-agree`, `vstage-total`, `vstage-match` (with `agreeSchema`, `rankStageSchema`) are
+  now in `Forcing.GroundHierarchy` (`VStage` written with `Graph … ∧̃ Coverage …` in place of
+  `Geology.ClosurePoint.Stages`, definitionally the same; `OnOrdinal.Stages` would clash with a
+  top-level `Stages`). The pair sums 2.673 s against 2.684 s before. `Geology.ClosurePoint` keeps
+  `Stages` and re-exports `VStage` (top level) and `vstage-match`, `rank-stage` (`FromZFC`) for
+  `Geology.Definability`, whose body names `Geology.ClosurePoint.VStage` and `Points.rank-stage`
+  (lane B's body; the re-exports can go in R6). No `Forcing.*` module imports `Geology.*` (grep).
+- Decision 86 (item 1), done. `Forcing.IotaName.FromZFC model describes`:
+  - `AtOrder B R z order .Iota ψ ν` builds `E` (unchanged construction) and proves
+    `membership-forced : (x : S) → Name B x → (p : S) → Positive B z p → MemForce B R z p x (fst E) ≡
+    Forces (θ ψ) (x ∷ []) p`, i.e. every condition forces `∀w (w ∈ E ↔ θ w)`. (→): an entry `⟨a , b⟩`
+    of `E` below which `r ⊩ x = a` gives `r ⊩ θ(a)` by lowering, then `r ⊩ θ(x)` by
+    `FormulaCongruence.forces-congr-below`; density closes by `FormulaRegularity.regular`. (←): below
+    `p ⊩ θ(x)`, the forced `∃ y` gives `r ⊩ ψ(y) ∧ unique ∧ x ∈ y`; `r ∈ Dom`, so the stage holds `y′`
+    with `r ⊩ ψ(y′)`, uniqueness gives `r ⊩ y′ = y`, so `r ⊩ x ∈ y′`; its entries `⟨a , b⟩` with
+    `s ⊩ x = a` lie in the transitive stage, hence `a ∈ W`, `s ⊩ θ(a)`, `⟨a , s⟩ ∈ E`, and `s ⊩ x ∈ E`
+    (`membership-entry`, `membership-left`); `membership-dense` closes.
+  - `AtMeets B R z order U filter m` (any `Meets` point): `membership-E` from `membership-forced` and
+    `Truth.AtMeets.WithConstants.canonical-truth` (for `var₀ ∈̇ var₁` and `θ ψ`); carrier extensionality
+    from the forced extensionality sentence (`ExtensionalityForcing`, `Validity.valid-true`), no
+    `GenericExtensionality`; then `ι-name`, `ι-resp`, `ι-spec`, `definable` as before.
+  - `AtGeneric … = AtMeets … (FromGeneric.meets …)`. `θ` is top level now (syntax only). No generic
+    hypothesis enters the ultrafilter routes. New lane-B imports: `FormulaRegularity`,
+    `FormulaCongruence`, `ExtensionalityForcing` (announced by B4).
+- Parameters of the ι-name (found at `ExtensionModel`). `ExtensionModel.WithOperations` has the ground's
+  operations, `induction`, `collect`, `infinity` and `describes`, but no `OrdinaryZFC` (its caller
+  `GroundEmbedding.FromTheory` has only `ModelsZF`, no choice), and its `structure` is built from the
+  operations it receives, so `describesQ` must come from an ι-name over the same operations.
+  `Forcing.IotaName.WithOperations` therefore takes the operations (for the quotient, the truth lemma and
+  `NameConstruction`) plus `models : ModelsZF` and `describes` (for the ground construction of the
+  stage); `FromZFC` instantiates it. The ground construction needs `rank-stage` at ZF level, so
+  `Forcing.GroundHierarchy` became `FromTheory … models describes` with a `FromZFC` wrapper (its
+  consumers unchanged), and `rank-stage` is now proved by membership induction on "x lies in some
+  stage", collection over the members, the union `σ` of the collected ordinals and the stage `V_{σ+1}`
+  (`OnOrdinal.AtStages.in-stage`, `vstage-match`), instead of through `OrdinalRanks.AtHull` and
+  `OrdinalSubsetCases`, which exist only as `FromZFC` and are not lane A's files. `ExtensionModel`
+  rebuilds the ground's `ModelsZF` from its operations (`OrdinaryTheory.FromOperations`).
+- announced: Forcing.RegularOpenCompletion
+- announced: Forcing.CohenCompletion
+- announced: Forcing.CompletionCertificate
+- announced: Forcing.RegularOpenCCC
+- announced: Forcing.RegularOpenDensity
+- announced: Forcing.RegularOpenExamples
+- announced: Forcing.Values.Ground
+- announced: Forcing.CohenCompletionCCC
+- announced: Forcing.PushPoint
+- announced: Forcing.Values.Boolean
+- announced: Forcing.BooleanMixing
+- announced: Forcing.ValueLaws
+- announced: Forcing.FormulaFullnessConstruction
+- announced: Forcing.IotaName (decision 86; not on either list)
+- announced: Forcing.ExtensionModel (exports `describesQ`, decision 87)
+- announced: Forcing.OrdinaryQuotient
+- Probe for consumers of `describesQ` (lane A4 scratch `laneA4/probe/ProbeA4/{M,G}.agda`, 2026-10-14):
+  from `ExtensionModel.WithOperations.AtMeets` and `.AtGeneric`, passing `Extension.describesQ` to
+  `OrdinaryNaturals.FromTheory Extension.structure … Extension.modelsZF Extension.describesQ`, both as a
+  module application (`N.ω`) and as a fully applied function in a body, costs under the profile
+  threshold (module totals 2.16 s and 2.14 s, all in imports). The slow case met in this lane was a
+  body application through the longer `OrdinaryQuotient.…AtUltrafilter` chain before `Described`
+  existed (426 ms per use).
+- announced: Forcing.UltrafilterConsequence
+- announced: Forcing.BooleanCheckFunctions
+- announced: Forcing.BooleanCheckNaturals
+- announced: Forcing.BooleanCheckOrdinals
+- announced: Forcing.BooleanContinuum
+- announced: Forcing.BooleanFiberRules
+- announced: Forcing.BooleanFunctionRules
+- announced: Forcing.BooleanCheckCardinality
+- announced: Forcing.BooleanCheckPairs
+- announced: Forcing.BooleanEntryValues
+- announced: Forcing.BooleanInjectionBound
+- announced: Forcing.BooleanCardinalBound
+- announced: Forcing.BooleanHartogsBounds
+- announced: Forcing.BooleanHartogsPreservation
+- `CohenOrdinaryNotCH` overrun, diagnosis (Q-1, C-1/C-31). The module defines a real alias
+  `structure = Quotient.structure` (pre-existing; removing it and re-exporting `Quotient.structure` made
+  the module run past the 300 s timeout, so the alias is load-bearing). `describesQ` re-exported from
+  `Quotient` is typed at the other spelling, and every K14 consumer that applies an ordinary-library
+  lemma to `structure ordinaryZFC describesQ` then unfolds `DefinableDescription` at each leaf:
+  `K14.LCohenContinuum` 2.86 s and `K14.LCohenCompatibility` 4.35 s against baselines 0.067 and 0.056.
+  Retyping `describesQ : DefinableDescription structure` once in `CohenOrdinaryNotCH` (545 ms) brings
+  them to 0.056 and 0.054. Measured alternatives: `describesQ` typed `DefinableDescription structure`
+  without `Described` in `ExtensionModel` (retype 250 ms, module 0.517 s, but `UltrafilterConsequence`
+  0.959 s FAIL); retype in `K14.LCohenModel` instead (0.890 s STOP); transport along
+  `refl : Quotient.structure ≡ structure` (no gain, the two spellings of the structure compare in
+  about 250 ms by record eta). Chain `ExtensionModel … K14.LCohenCompatibility`: 4.08 s against
+  3.31 s. A rigid head would remove the cost class: `Forcing.Extraction.DefinableDescription` as a
+  one-field record (a phase-3 module, not lane A's; coordinator decision).
+- Note for lane B: between about 00:45 and 01:10 (2026-10-14) `ExtensionModel.describesQ` was briefly typed without `Described` for the measurements above; it is back to `describesQ : Described` (decision 87). Times of `ExtensionModel` consumers taken in that window may differ.
+- announced: Forcing.RegularOpenRelation
+- announced: Forcing.CohenBooleanRows
+- announced: Forcing.CohenBooleanGraph
+- announced: Forcing.CohenBooleanFibers
+- announced: Forcing.CohenBooleanSeparation
+- announced: Forcing.CohenBooleanNotCH
+- announced: Forcing.CohenBooleanValues
+- announced: Forcing.CohenOrdinaryNotCH (over budget, see note)
+- announced: K14.LCohenGround
+- announced: K14.LCohenCertificate
+- announced: K14.LCohenModel
+- announced: K14.LCohenContinuum
+- announced: K14.LCohenCompatibility
+- announced: Forcing.InternalGenericRealization (over the time gate, see table)
+- announced: Forcing.NonseparativeExamples
+- Phase 4 lane A done: items 1 to 3, all 44 modules of `laneA4.txt` check (one process each,
+  `--safe`, no warning in the gate logs). Slice of the 44 plus `Geology.ClosurePoint` (latest gate run
+  each): 30.988 s against 31.324 s (0.99x); with `Forcing.GroundHierarchy` against the baseline of
+  `Geology.GroundHierarchy`: 32.720 s against 32.304 s (1.01x); `IotaName` (new) 3.162 s. Over the
+  per-module bound: `CohenOrdinaryNotCH` (0.847, STOP rule, diagnosed above) and
+  `InternalGenericRealization` (2.425, 1.41x). `reach2.py` on the tree: 146 modules reached, 0 binding
+  `isSheaf (ℓ-suc ℓ)`. Forbidden constructs (postulate, holes, pragmas, `trustMe`, `NullResizing`,
+  `sheafTruth`, `SheafQuotient`, `isSheaf/♯`, `sheafQ`, `describesL`, `isSheafL`): none in the lane's
+  files (grep). Decision-6 gate: `SetQuotients`, `recVec`, `eq/`, `ι-name` only in `QuotientCarrier`,
+  `GenericQuotient`, `IotaName`.
+

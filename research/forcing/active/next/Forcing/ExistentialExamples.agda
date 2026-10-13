@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.ExistentialExamples {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; ∃̇_ )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -16,18 +16,19 @@ open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import FOL.ZFModel
 import FOL.Semantics
 import Forcing.NameValueGraphs
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _⇒̃_; _∨̄_; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Models = Forcing.NameValueGraphs.FromZFC 𝒮 model describes using ( module AtGeneric )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
-    module Extension = Models.AtGeneric.Extension B R z order U generic using ( sheafQ; Carrier; EnvVal; ValidName; hasEmpty; hasPair; literal-truth; membership; names; structure; value; module WithConstants )
+    module Extension = Models.AtGeneric.Extension B R z order U generic using ( describesQ; Carrier; EnvVal; ValidName; hasEmpty; hasPair; literal-truth; membership; names; structure; value; module WithConstants )
     private module Target = ZFStructure Extension.structure using ( _≈ˢ_ )
     private module Sets = FOL.ZFModel Extension.structure stableTruth using ( ℩; ℩-spec )
     private module Literal = FOL.Semantics.At Extension.structure (stableTruth _) Extension.Carrier id using ( _⊨_ )

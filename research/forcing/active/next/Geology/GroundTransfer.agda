@@ -6,8 +6,8 @@ open import FOL.ZFStructure using ( ZFStructure )
 
 module Geology.GroundTransfer {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( stableTruth; module Pullback )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+open import FOL.ZFStructure using ( stableTruth; stableUniform; module Pullback )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; wkₜ )
 open import FOL.Syntax using ( Formula; Term; con; var )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
@@ -17,6 +17,7 @@ open import Forcing.Generic 𝒮 using ( Generic )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import FOL.Semantics
 import Forcing.GroundEmbedding
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ¬¬♯; rec¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -34,7 +35,7 @@ module Embedded (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) {ℓK} 
   (members : (a : S) (v : ZFStructure.S 𝒯) → ⟨ ZFStructure._∈ˢ_ 𝒯 v (g a) ⟩♯ → ⟨ ¬¬♯ (Σ[ c ∶ S ] g c ≡ v) ⟩♯) where
 
   private
-    module P = Pullback {K = K} 𝒮 𝒯 ι ιᵀ
+    module P = Pullback {K = K} 𝒮 𝒯 (stableTruth S) (stableTruth (ZFStructure.S 𝒯)) (stableUniform S (ZFStructure.S 𝒯)) ι ιᵀ
     module Hs = P.Sem₁
     module Ht = P.Sem₂
     module Ds = Hyperdoctrine Hs.hyperdoctrine
@@ -104,7 +105,7 @@ module Embedded (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) {ℓK} 
     transfer φ d η = sym (At′.agree φ (map g η)) ∙ cong Dt.⟦ φ ⟧ (look-g η)
       ∙ cong (λ h → h (As.look η)) (preservation Δ₀ obligation d) ∙ As.agree φ η
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Embeddings = Forcing.GroundEmbedding.FromZFC 𝒮 model describes using ( module AtGeneric )
@@ -113,7 +114,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     module Embedding = Embeddings.AtGeneric B R z order U generic using ( module AtBase; module Extension )
-    module Truth = Embedding.Extension using ( module WithConstants; module WithChoice; sheafQ; ValidName; Carrier; value; structure; extensional; representative; membership )
+    module Truth = Embedding.Extension using ( module WithConstants; module WithChoice; describesQ; ValidName; Carrier; value; structure; extensional; representative; membership )
 
     private
       emptyName : ⊥₀ → Truth.ValidName

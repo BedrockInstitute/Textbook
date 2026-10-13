@@ -213,7 +213,7 @@ module WithOperations
             (λ x hx → every (x ∷ γ) (named∷ γ named x hx)))
 
       abstract
-        replacement-schema-forcing : → ∀ {n} (φ : Formula ⊥₀ (2 + n)) (p : S)
+        replacement-schema-forcing : ∀ {n} (φ : Formula ⊥₀ (2 + n)) (p : S)
           → ⟨ Forces (close (replacementCore φ)) [] p ⟩♯
         replacement-schema-forcing φ p = close-forcing (replacementCore φ) p
           (λ γ named → General.AtFormula.replacement-forcing φ γ named p)

@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
 module Forcing.BooleanCheckNaturals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Renaming using ( renameFo )
@@ -24,11 +24,12 @@ import Forcing.BooleanOrder
 import Forcing.UltrafilterConsequence
 import Forcing.NaturalCriteria
 import Forcing.CheckFormulaLifting
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional )
   private module GroundCriteria = Forcing.NaturalCriteria.FromZFC 𝒮 model describes using ( natural-to-bounded )

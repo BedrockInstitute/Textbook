@@ -8,7 +8,7 @@ module Geology.GroundCandidate {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -48,11 +48,12 @@ import Geology.GroundClosure
 import Geology.SmallForcing
 import Geology.SmallApproximation
 import Geology.Operations
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Hierarchy = Forcing.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
@@ -117,8 +118,8 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
     module VW = Forcing.WellOrder Reflection.𝒱 using ( WellOrder )
     module VT = Forcing.OrderTypeSyntax Reflection.𝒱 using ( Collapse; Body )
     module VS = FOL.ZFModel Reflection.𝒱 stableTruth using ( _⊆ˢ_ )
-    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( compose-le )
-    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( not-injection )
+    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.describesQ using ( compose-le )
+    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.describesQ using ( not-injection )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 

@@ -7,17 +7,17 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CohenGroundBoundary {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Generic )
 import Forcing.CohenNotCH
 import Forcing.CohenOrdinals
 import Forcing.GenericName
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Ordinals = Forcing.CohenOrdinals.FromZFC 𝒮 model describes using ( module OnCardinal )
   private module Names = Forcing.GenericName.FromZFC 𝒮 model describes using ( module AtGeneric )
@@ -34,7 +34,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       private module Theorem = Theorems.OnCardinal.AtGeneric κ U generic using ( module Family )
       private module Filters = Names.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic using ( module AtBase; module Extension )
       private module FilterName = Filters.AtBase Cohen.base Theorem.Family.base-generic using ( generic-name-reading; generic-set; module Ground )
-      module Extension = Coverage.Extension using ( sheafQ; Carrier; ValidName; membership; representative; structure; value; value-membership )
+      module Extension = Coverage.Extension using ( describesQ; Carrier; ValidName; membership; representative; structure; value; value-membership )
       module Ground = Coverage.Ground using ( embed; value-reading; checked-value )
       private module Model = ZFStructure Extension.structure using ( _≈ˢ_; isSetS )
       open Coverage public using ( no-new-ordinals )

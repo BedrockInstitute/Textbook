@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
 module Forcing.BooleanContinuum {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; _∧̇_ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
@@ -23,6 +23,7 @@ import Forcing.Continuum
 import Forcing.OrdinaryHartogs
 import Forcing.UltrafilterConsequence
 import Forcing.FormulaCode
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
@@ -30,7 +31,7 @@ open ZFStructure 𝒮 using ( S; _∈ˢ_ )
 criterionAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K n
 criterionAt W H J = naturalAt W ∧̇ (hartogsAt H W ∧̇ (hartogsAt J H ∧̇ powerInjectionAt J W))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
@@ -56,7 +57,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
         consequence : ∀ {n} (W H J : Fin n)
           → Transfer.Consequence (criterionAt W H J) (liftedSentence n)
         consequence W H J 𝒯 target sheafT ι η (natural , first , second , many) = subst ⟨_⟩♯
-          (sym (FOL.Manipulation.Renaming.Sat.⊨-rename 𝒯 ι empty-index
+          (sym (FOL.Manipulation.Renaming.Sat.⊨-rename 𝒯 (stableTruth _) ι empty-index
             (Forcing.Continuum.notContinuumSentence 𝒯) η [] (λ ())))
           (subst ⟨_⟩♯ (sym (Forcing.Continuum.WithConstants.not-continuum-reading 𝒯 K ι)) not-ch)
           where

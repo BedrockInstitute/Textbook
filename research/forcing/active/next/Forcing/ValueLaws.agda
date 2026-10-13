@@ -22,6 +22,7 @@ import Forcing.BooleanPredicateClauses
 import Forcing.Doctrine.Regular
 import Forcing.Values.Boolean
 import Compatibility.FormulaLaws
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )

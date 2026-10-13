@@ -8,7 +8,7 @@ module Forcing.GenericName {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-s
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; var )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading )
@@ -23,6 +23,7 @@ import Forcing.GenericFunction
 import Forcing.OrdinaryOperations
 import Forcing.NameConstruction
 import Forcing.NameFamilies
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -41,7 +42,7 @@ formula-reading b s p = instantiate-reading swap (Forcing.GenericFunction.checkF
   (p ∷ s ∷ []) (s ∷ p ∷ []) (λ { zero → refl ; (suc zero) → refl })
   ∙ Forcing.GenericFunction.check-reading 𝒮 b s p
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
@@ -53,7 +54,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Maps = Functions.AtGeneric B R z order U generic using ( module Extension )
-    module Extension = Maps.Extension using ( sheafQ; Carrier; ValidName; membership; representative; structure; value; value-entry-reading; value-membership )
+    module Extension = Maps.Extension using ( describesQ; Carrier; ValidName; membership; representative; structure; value; value-entry-reading; value-membership )
     private module Model = ZFStructure Extension.structure using ( _≈ˢ_ )
     open Generic generic using ( proper )
 

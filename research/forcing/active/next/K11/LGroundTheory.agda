@@ -10,6 +10,7 @@ open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import Forcing.AxiomSyntax using ( zfSentence; zfcSentence )
 open import V.Hierarchy {ℓ} using ( _∈_ )
+open import V.Description using ( ≈→; ≈← )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ )
 import FOL.Semantics
 import FOL.ZFModel
@@ -37,10 +38,10 @@ private module SemL = FOL.Semantics 𝒮̄ʟ (stableTruth _) using ( module At )
 open ZFStructure Ground.structure using ( S; _≈ˢ_ )
 
 reflect : (a b : S) → ⟨ a ≈ˢ b ⟩♯ → a ≡ b
-reflect a b = Σ≡Prop (λ x → snd (fst (x ∈ Ground.ground)))
+reflect a b e = Σ≡Prop (λ x → snd (fst (x ∈ Ground.ground))) (≈→ e)
 
 realize : (a b : S) → a ≡ b → ⟨ a ≈ˢ b ⟩♯
-realize a b = cong fst
+realize a b e = ≈← (cong fst e)
 
 modelsZF : Theory.ModelsZF
 modelsZF axiom = Ground.At.transfer ⊥₀ ⊥₀-rec (zfSentence axiom) []

@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 module Forcing.BooleanFunctionRules {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; ∀̇∈; ∃̇∈ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; kPairAt )
@@ -22,6 +22,7 @@ import Forcing.OrdinaryOperations
 import Forcing.PairProperties
 import Forcing.SetFunctions
 import Forcing.UltrafilterConsequence
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
@@ -29,7 +30,7 @@ open ZFStructure 𝒮 using ( S; _∈ˢ_ )
 typedTotalAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K n
 typedTotalAt A D F = ∀̇∈ (var A) (∃̇∈ (var (suc D)) (entryAt (suc zero) zero (suc (suc F))))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)

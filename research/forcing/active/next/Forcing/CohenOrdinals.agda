@@ -7,17 +7,18 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CohenOrdinals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Generic )
 import Forcing.OrdinalSyntax
 import Forcing.CohenNotCH
 import Forcing.NoNewOrdinals
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module CohenTheorem = Forcing.CohenNotCH.FromZFC 𝒮 model describes using ( module OnCardinal )
   private module Ordinals = Forcing.NoNewOrdinals.FromZFC 𝒮 model describes using ( module AtGeneric )
@@ -31,7 +32,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
       private module Theorem = CohenTheorem.OnCardinal.AtGeneric κ U generic using ( module Extension; module Family; module Ground )
-      module Extension = Theorem.Extension using ( sheafQ; Carrier; ValidName; membership; representative; structure; value; value-membership )
+      module Extension = Theorem.Extension using ( describesQ; Carrier; ValidName; membership; representative; structure; value; value-membership )
       module Ground = Theorem.Ground using ( embed; value-reading; checked-value )
       private module Native = Ordinals.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic using ( module AtBase )
       private module Model = ZFStructure Extension.structure using ( _≈ˢ_; isSetS )

@@ -8,7 +8,7 @@ module Geology.SmallForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯ )
+  using ( ⟨_⟩♯ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Generic )
@@ -37,6 +37,7 @@ import Geology.Hessenberg
 import Geology.GroundReflect
 import Geology.Regularity
 import Geology.SimultaneousCover
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -48,7 +49,7 @@ structure-path : (T : Type (ℓ-suc ℓ)) (setT : isSet T) (eq m₁ m₂ : T →
     (record { S = T ; isSetS = setT ; _≈ˢ_ = eq ; _∈ˢ_ = m₂ })
 structure-path T setT eq m₁ m₂ p i = record { S = T ; isSetS = setT ; _≈ˢ_ = eq ; _∈ˢ_ = λ x y → p x y i }
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Hart = Forcing.OrdinaryHartogs.FromZFC 𝒮 model describes using ( hartogs; hartogs-law )
   private module Cards = Forcing.OrdinaryCardinals.FromZFC 𝒮 model describes using ( compose-le; order-injection )
@@ -120,11 +121,11 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       Vmodel : Forcing.OrdinaryTheory.OrdinaryZFC Reflection.𝒱
       Vmodel = Reflection.Truth.WithChoice.ordinaryZFC WellOrders.hasWellOrder
 
-    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( hartogs-cardinal; hartogs-unique; hartogs )
-    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( hartogs-successor )
-    private module VOrds = Forcing.OrdinaryOrdinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( member-ordinal )
-    private module VNaturals = Forcing.OrdinaryNaturals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( ω; omega-natural; natural-unique )
-    private module VRegular = Geology.Regularity.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( regular )
+    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.describesQ using ( hartogs-cardinal; hartogs-unique; hartogs )
+    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.describesQ using ( hartogs-successor )
+    private module VOrds = Forcing.OrdinaryOrdinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.describesQ using ( member-ordinal )
+    private module VNaturals = Forcing.OrdinaryNaturals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.describesQ using ( ω; omega-natural; natural-unique )
+    private module VRegular = Geology.Regularity.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.describesQ using ( regular )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
@@ -172,5 +173,5 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
         successor : ⟨ VCardinalSyntax.SuccessorCardinal (embed D) (embed δ) ⟩♯
         successor = subst (λ w → ⟨ VCardinalSyntax.SuccessorCardinal w (embed δ) ⟩♯)
           (VHart.hartogs-unique (VHart.hartogs (embed δ)) (embed D) (embed δ)
-            (Forcing.OrdinaryHartogs.FromZFC.hartogs-law Reflection.𝒱 Vmodel Reflection.Truth.sheafQ (embed δ)) Dᵛ-law)
+            (Forcing.OrdinaryHartogs.FromZFC.hartogs-law Reflection.𝒱 Vmodel Reflection.Truth.describesQ (embed δ)) Dᵛ-law)
           (VCards.hartogs-successor (embed δ) (fst δᵛ-law))

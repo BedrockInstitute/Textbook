@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CohenGenericConsequences {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Generic 𝒮 using ( Generic )
 import FOL.Semantics
@@ -18,11 +18,12 @@ import Forcing.HartogsSyntax
 import Forcing.Continuum
 import Forcing.OmegaContinuum
 import Forcing.GeneralizedContinuum
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _⇒̃_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Source = Forcing.CohenNotCH.FromZFC 𝒮 model describes using ( first-hartogs; second-hartogs; module Naturals; module OnCardinal )
 
@@ -34,10 +35,10 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
       private module Conclusion = Source.OnCardinal.AtGeneric κ U generic using ( NotContinuum; embedded-first-hartogs; embedded-second-hartogs; not-continuum; module Extension; module Family; module Ground )
-      module Extension = Conclusion.Extension using ( sheafQ; Carrier; structure )
+      module Extension = Conclusion.Extension using ( describesQ; Carrier; structure )
       module Ground = Conclusion.Ground using ( embed )
-      private module Naturals = Forcing.OrdinaryNaturals.FromZFC Extension.structure Conclusion.Family.Choice.ordinaryZFC Extension.sheafQ using ( natural-unique; omega-natural; ω )
-      private module Hartogs = Forcing.OrdinaryHartogs.FromZFC Extension.structure Conclusion.Family.Choice.ordinaryZFC Extension.sheafQ using ( hartogs; hartogs-law; hartogs-unique )
+      private module Naturals = Forcing.OrdinaryNaturals.FromZFC Extension.structure Conclusion.Family.Choice.ordinaryZFC Extension.describesQ using ( natural-unique; omega-natural; ω )
+      private module Hartogs = Forcing.OrdinaryHartogs.FromZFC Extension.structure Conclusion.Family.Choice.ordinaryZFC Extension.describesQ using ( hartogs; hartogs-law; hartogs-unique )
       private module Target = FOL.Semantics.At Extension.structure (stableTruth (ZFStructure.S Extension.structure)) ⊥₀ (⊥₀-rec {A = ZFStructure.S Extension.structure}) using ( _⊨_ )
       open Ground using ( embed )
 
@@ -87,7 +88,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
       not-omega-continuum : NotOmegaContinuumLaw
       not-omega-continuum same = Forcing.OmegaContinuum.FromZFC.not-continuum-implies-not-omega
-        Extension.structure Conclusion.Family.Choice.ordinaryZFC Extension.sheafQ (not-continuum same)
+        Extension.structure Conclusion.Family.Choice.ordinaryZFC Extension.describesQ (not-continuum same)
 
       NotGeneralizedContinuumLaw : Type _
       NotGeneralizedContinuumLaw = κ ≡ Source.second-hartogs
@@ -95,7 +96,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
       not-generalized-continuum : NotGeneralizedContinuumLaw
       not-generalized-continuum same = Forcing.GeneralizedContinuum.FromZFC.not-continuum-implies-not-generalized
-        Extension.structure Conclusion.Family.Choice.ordinaryZFC Extension.sheafQ (not-continuum same)
+        Extension.structure Conclusion.Family.Choice.ordinaryZFC Extension.describesQ (not-continuum same)
 
       ModelsNotOmegaContinuum : Type _
       ModelsNotOmegaContinuum = κ ≡ Source.second-hartogs

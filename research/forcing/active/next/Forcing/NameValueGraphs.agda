@@ -8,7 +8,7 @@ module Forcing.NameValueGraphs {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∧̇_; ∃̇_; ∃̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -31,7 +31,7 @@ import Forcing.NameFamilies
 import Forcing.Coding
 import Forcing.PairProperties
 
-open import Forcing.Extraction 𝒮 using ( rec≡; null≡ )
+open import Forcing.Extraction 𝒮 using ( rec≡; null≡; DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -64,7 +64,7 @@ pool-reading : (A B b q : S) → ((q ∷ []) ⊨ poolFormula A B b)
   ≡ (∃̄[ s ∶ S ] (s ∈ˢ A) ∧̃ Output B b q s)
 pool-reading A B b q = unary-reading poolSchema (A ∷ B ∷ b ∷ []) q
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion )
@@ -101,7 +101,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership
             ; representative; point; extensional; value-entry-reading; names; values; EnvVal; env-cons
             ; env-values; lift-environment; names-vec; lift-formula; literal-truth; module WithConstants
-            ; module Theory; sheafQ; modelsZF; hasEmpty; hasPair; hasUnion; hasPower; hasSeparation
+            ; module Theory; describesQ; modelsZF; hasEmpty; hasPair; hasUnion; hasPower; hasSeparation
             ; hasReplacement; hasCollection; hasInfinity; hasFoundation; FoundationWitness )
     module Choice = GroundMaps.Extension.WithChoice Orders.hasWellOrder using ( modelsZFC; hasChoice; hasUniqueChoice; ordinaryZFC )
 

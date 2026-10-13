@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.InfinityForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
@@ -26,6 +26,7 @@ import Forcing.ConditionOrder
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.Infinity 𝒮 using ( Successor; Inductive; HasInfinity )
 open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -40,7 +41,7 @@ module WithOperations
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
-  (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) (describes : DefinableDescription) where
 
   private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect describes using ( module AtOrder; module Checks )
   private module Formulas = Forcing.CheckFormulas.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect describes using ( module AtOrder )

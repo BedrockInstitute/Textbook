@@ -8,7 +8,7 @@ module Geology.GroundClosure {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯ )
+  using ( ⟨_⟩♯ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -26,11 +26,12 @@ import Geology.Operations
 import Forcing.OrdinaryNaturals
 import Forcing.OrderTypeSyntax
 import Forcing.RecursionSyntax
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Reflections = Geology.GroundReflect.FromZFC 𝒮 model describes using ( module AtGeneric )
   private module Hierarchy = Forcing.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )

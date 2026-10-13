@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Geology.Definability {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.ZFStructure using ( stableTruth )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
@@ -48,6 +48,7 @@ import Forcing.CardinalSyntax
 import Geology.GroundCoding
 import FOL.Semantics
 import Geology.CandidateSyntax
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -56,7 +57,7 @@ private
   uniform : (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) → Geology.CandidateSyntax.groundFormula 𝒯 ≡ Geology.CandidateSyntax.groundFormula 𝒮
   uniform 𝒯 = refl
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasSeparation; hasUnion )
@@ -143,9 +144,9 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
     module VCand = Geology.Candidate Reflection.𝒱 using ( GroundPredicate; Candidate; BaseP; Limit; base-record; base-predicate )
     private module VOrd = Forcing.OrdinalSyntax Reflection.𝒱 using ( Ordinal; ordinal-transitive )
     private module VInf = Forcing.Infinity Reflection.𝒱 using ( Successor )
-    private module VSets = Forcing.OrdinaryOperations.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( hasFoundation )
-    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( successor-unique )
-    private module VBounded = Geology.BoundedSets.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( inclusion )
+    private module VSets = Forcing.OrdinaryOperations.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.describesQ using ( hasFoundation )
+    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.describesQ using ( successor-unique )
+    private module VBounded = Geology.BoundedSets.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.describesQ using ( inclusion )
     private module VPairs = Forcing.PairProperties.WithEquality Reflection.𝒱 (λ x y e → e) (λ x y e → e) using ( kPair-injective )
     private module VCodes = Geology.Codes Reflection.𝒱 using ( Codes )
     private

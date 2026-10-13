@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CohenOrdinaryNotCH {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -20,12 +20,14 @@ import FOL.Semantics
 import Forcing.Continuum
 import Forcing.Validity
 import Forcing.OrdinaryQuotient
+import Forcing.Extraction
 import Forcing.CohenBooleanValues
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; _∨̄_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Source = Forcing.CohenBooleanValues.FromZFC 𝒮 model describes using ( H; module OnCardinal )
   open Source using ( H )
@@ -43,11 +45,14 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       module AtUltrafilter (U : S → Ω♯ (ℓ-suc ℓ)) (filter : Filter B R (fst (Lattice.⊥ᴮ lattice)) U)
         (decides : (b : Pt B) → ⟨ U (fst b) ∨̄ U (fst (Complement.¬ᴮ_ complement b)) ⟩♯) where
 
-        private module Quotient = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter 𝒮 model describes B lattice complement complete R reading U filter decides using ( Carrier; structure; modelsZFC; ordinaryZFC; sheafQ; GT-⊤ )
-        open Quotient public using ( Carrier; modelsZFC; ordinaryZFC; sheafQ )
+        private module Quotient = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter 𝒮 model describes B lattice complement complete R reading U filter decides using ( Carrier; structure; modelsZFC; ordinaryZFC; describesQ; GT-⊤ )
+        open Quotient public using ( Carrier; modelsZFC; ordinaryZFC )
 
         structure : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
         structure = Quotient.structure
+
+        describesQ : Forcing.Extraction.DefinableDescription structure
+        describesQ = Quotient.describesQ
 
         module Model = FOL.Semantics.At structure (stableTruth (ZFStructure.S structure)) ⊥₀ (⊥₀-rec {A = ZFStructure.S structure}) using ( _⊨_ )
 

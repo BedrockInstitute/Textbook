@@ -12,7 +12,7 @@ open import FOL.Hyperdoctrine using ( Hyperdoctrine )
 open import Forcing.AxiomSyntax using ( Sentence; zfcSentence )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Doctrine.Frame using ( Site; Filter; oneSite; oneFrame )
-open import Forcing.Doctrine.Realize using ( sheafLogic )
+open import Forcing.Doctrine.Realize using ( stableLogic )
 import FOL.Semantics
 import Forcing.Doctrine.Regular
 import Forcing.Doctrine.Generic
@@ -26,8 +26,8 @@ private
   ι₀ : ⊥₀ → S
   ι₀ = ⊥₀-rec
 
-  site = oneSite (sheafLogic ℓ) S _∈ˢ_ _≈ˢ_
-  frame = oneFrame (sheafLogic ℓ) S ι₀ _∈ˢ_ _≈ˢ_
+  site = oneSite (stableLogic ℓ) S _∈ˢ_ _≈ˢ_
+  frame = oneFrame (stableLogic ℓ) S ι₀ _∈ˢ_ _≈ˢ_
   module D = Forcing.Doctrine.Regular frame using ( Reg; Neg; neg-in; neg-out )
   module GP = Forcing.Doctrine.Generic frame using ( Meets )
   module Agree = FOL.Semantics.Agree 𝒮 (stableTruth (ZFStructure.S 𝒮)) ⊥₀ ι₀ using ( agree; look )
@@ -36,7 +36,7 @@ private
   reg : (A : Ω♯ (ℓ-suc ℓ)) → D.Reg (λ _ → A)
   reg A = (λ _ _ _ x → x) , λ _ h → stable A λ k → ⊥*-rec (h tt* tt* λ _ _ a → ⊥₀-rec (k a))
 
-  𝒻 : Filter (sheafLogic ℓ) (Site.Below site)
+  𝒻 : Filter (stableLogic ℓ) (Site.Below site)
   𝒻 = record { G = λ _ → ⊤̃ ; G-pos = λ _ → tt* ; G-inh = λ h → h tt* tt* ; G-dir = λ _ _ h → h tt* tt* tt* tt* }
   open Filter 𝒻 using ( Gt; gt-in; gt-out )
 

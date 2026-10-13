@@ -8,7 +8,7 @@ module Forcing.GenericFunction {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (�
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
@@ -31,6 +31,7 @@ import Forcing.NameConstruction
 import Forcing.NameFamilies
 import Forcing.Coding
 import Forcing.FunctionSyntax
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -62,7 +63,7 @@ source-reading b s p = binary-reading sourceSchema (b ∷ []) p s
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
+  (models : ModelsZF) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
   private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models describes using ( membership-induction )
@@ -100,7 +101,7 @@ module FromTheory
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module GroundMaps = Embeddings.AtGeneric B R z order U generic using ( member-at; member-witness; equal-witness; module AtBase; module Extension )
-    module Extension = GroundMaps.Extension using ( Carrier; FoundationWitness; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasReplacement; hasSeparation; hasUnion; membership; modelsZF; point; representative; sheafQ; structure; value; value-entry-reading; value-equality; value-membership; module Theory; module WithChoice; module WithConstants )
+    module Extension = GroundMaps.Extension using ( Carrier; FoundationWitness; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasReplacement; hasSeparation; hasUnion; membership; modelsZF; point; representative; describesQ; structure; value; value-entry-reading; value-equality; value-membership; module Theory; module WithChoice; module WithConstants )
     private module Model = ZFStructure Extension.structure using ( _≈ˢ_ )
     private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair )
     private module Functions = Forcing.FunctionSyntax Extension.structure using ( Function; Functional; Relation )
@@ -235,7 +236,7 @@ module FromTheory
             extend-entry : (r p : S) → ⟨ Entry r p R ⟩♯ → (a c : S) → ⟨ Entry a c p ⟩♯ → ⟨ Entry a c r ⟩♯
             extend-entry r p hrp a c = map¬¬ (λ { (v , hv , pair) → v , monotone r p hrp v hv , pair })
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes

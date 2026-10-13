@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CohenFamily {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
@@ -27,12 +27,13 @@ import Forcing.PairProperties
 import Forcing.Coding
 import Forcing.FunctionSyntax
 import Forcing.Fibers
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion )
   private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
@@ -50,13 +51,13 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
     module AtGeneric (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
       private module Constructor = Functions.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic using ( module AtBase; module Extension )
-      module Extension = Constructor.Extension using ( sheafQ; Carrier; FoundationWitness; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; modelsZF; point; representative; structure; value; value-membership; module Theory; module WithConstants )
+      module Extension = Constructor.Extension using ( describesQ; Carrier; FoundationWitness; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; modelsZF; point; representative; structure; value; value-membership; module Theory; module WithConstants )
       module Choice = Constructor.Extension.WithChoice WellOrders.hasWellOrder using ( hasChoice; hasUniqueChoice; modelsZFC; ordinaryZFC )
       private module Model = ZFStructure Extension.structure using ( _≈ˢ_ ) renaming ( _∈ˢ_ to _∈ᴱ_ )
       private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair; binary; binary-reading; entryAt; kPairAt )
       private module FunctionSyntax = Forcing.FunctionSyntax Extension.structure using ( Function; Injection; Injective )
       private module Semantics = FOL.Semantics.At Extension.structure (stableTruth (ZFStructure.S Extension.structure)) (ZFStructure.S Extension.structure) id using ( _⊨_ )
-      private module Fibers = Forcing.Fibers.FromZFC Extension.structure Choice.ordinaryZFC Extension.sheafQ using ( module Family )
+      private module Fibers = Forcing.Fibers.FromZFC Extension.structure Choice.ordinaryZFC Extension.describesQ using ( module Family )
       private module Fibered = Forcing.Fibers Extension.structure using ( Fiber )
       private module Equality = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal) using ( module WithPairing )
       private module Pairing = Equality.WithPairing Extension.hasPair using ( module WithExtensionality )
@@ -116,7 +117,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       embedded-omega-natural = Forcing.GroundNaturals.FromTheory.image-natural
         𝒮 Extension.structure (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
         (λ axiom → OrdinaryZFC.axioms model (Forcing.AxiomSyntax.zf axiom)) describes
-        (λ x y equal → equal) (λ x y equal → equal) Extension.modelsZF Extension.sheafQ
+        (λ x y equal → equal) (λ x y equal → equal) Extension.modelsZF Extension.describesQ
         Naturals.ω Naturals.omega-natural embed
         members
 

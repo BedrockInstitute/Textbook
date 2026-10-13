@@ -8,7 +8,7 @@ module Forcing.InternalGenericRealization {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; sepSheaf; extract; ⟨_⟩♯; Ω♯≡ )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _⇒̇_; ∀̇_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Support )
@@ -28,24 +28,25 @@ import Forcing.GroundFunctions
 import K11.SemanticTransport
 import Forcing.InternalNameValues
 import Forcing.NameValueGraphs
+open import Forcing.Extraction 𝒮 using ( fromSheaf; extracts )
 open import Forcing.Stable using ( _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describesHost : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasSeparation; hasUnion )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model (fromSheaf describesHost) using ( hasPair; hasSeparation; hasUnion )
   private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range )
   private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes using ( support-entry )
-  private module Values = Forcing.InternalNameValues.FromZFC 𝒮 model describes using ( module AtSupport )
-  private module Sequences = Forcing.NameValueGraphs.FromZFC 𝒮 model describes using ( module AtGeneric )
+  private module Values = Forcing.InternalNameValues.FromZFC 𝒮 model (fromSheaf describesHost) using ( module AtSupport )
+  private module Sequences = Forcing.NameValueGraphs.FromZFC 𝒮 model (fromSheaf describesHost) using ( module AtGeneric )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
     (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Graphs = Sequences.AtGeneric B R z order U generic using ( Value; value-intro; module AtBase; module Extension )
-    module Extension = Graphs.Extension using ( Carrier; ValidName; extensional; membership; modelsZF; representative; sheafQ; structure; value; value-entry-reading )
+    module Extension = Graphs.Extension using ( Carrier; ValidName; extensional; membership; modelsZF; representative; describesQ; structure; value; value-entry-reading )
     private module Model = ZFStructure Extension.structure using ( _∈ˢ_; _≈ˢ_; isSetS )
     private module Codes = Forcing.Coding Extension.structure using ( Entry; entryAt; unary; unary-reading )
     private module Semantics = FOL.Semantics.At Extension.structure (stableTruth _) Extension.Carrier id using ( _⊨_ )
@@ -54,7 +55,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
       target-ZF : Forcing.OrdinaryTheory.ModelsZF Extension.structure
       target-ZF = Extension.modelsZF
 
-    private module Induction = Forcing.OrdinaryInduction.FromTheory Extension.structure (λ x y equal → equal) (λ x y equal → equal) target-ZF Extension.sheafQ using ( membership-induction )
+    private module Induction = Forcing.OrdinaryInduction.FromTheory Extension.structure (λ x y equal → equal) (λ x y equal → equal) target-ZF Extension.describesQ using ( membership-induction )
     private module Entries = Forcing.EntryInduction.WithInduction Extension.structure Induction.membership-induction using ( entry-induction )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
@@ -203,10 +204,8 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
         private
           fiber : (y : Extension.Carrier) → Σ[ a ∶ S ] (embed a ≡ y)
-          fiber y = extract describes (λ a → (embed a ≡ y) , Model.isSetS (embed a) y)
-            (λ a P d f → sepSheaf Extension.sheafQ P d _ _ f)
-            (λ a c first second → Ground.injective a c (first ∙ sym second))
-            (onto y)
+          fiber y = extracts describesHost (λ a → embed a Model.≈ˢ y)
+            (λ a c first second → Ground.injective a c (first ∙ sym second)) (onto y)
 
         inverse : Extension.Carrier → S
         inverse y = fst (fiber y)

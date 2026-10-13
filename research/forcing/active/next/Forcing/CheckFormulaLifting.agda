@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.CheckFormulaLifting {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.LevyHierarchy using ( Δ₀ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
@@ -21,6 +21,7 @@ import Forcing.OrdinaryInduction
 import Forcing.CheckAbsoluteness
 import Forcing.FormulaCode
 import Forcing.FormulaConstantMapping
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
@@ -30,7 +31,7 @@ private
 
 module Ground = At ⊥₀ empty-interpretation using ( _⊨_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )

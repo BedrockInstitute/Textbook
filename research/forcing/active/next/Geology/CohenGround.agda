@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Geology.CohenGround {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯≡; isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯≡; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_; _⇒̇_; ⊥̇ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec )
@@ -22,6 +22,7 @@ import Forcing.CohenCoordinates
 import Forcing.GenericName
 import Geology.GroundTransfer
 import Geology.GroundDefinability
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -34,7 +35,7 @@ private
   missing-formula-reading : (a q : S) → ((q ∷ []) ⊨ missingFormula a) ≡ ((q ∈ˢ a) ⇒̃ ⊥̃)
   missing-formula-reading a q = Ω♯≡ (λ h → h) (λ h → h)
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasSeparation )
   private module Bits = Forcing.Cohen.FromZFC 𝒮 model describes using ( one-bit; one-member; zero-bit; zero-member; module OnCardinal )

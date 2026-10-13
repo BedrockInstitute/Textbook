@@ -8,7 +8,7 @@ module Forcing.RegularOpenCompletion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; null⇒; null⊥; ⟨_⟩♯; Ω♯≡ )
+  using ( null⇒; null⊥; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; var; con )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
@@ -23,6 +23,7 @@ import Forcing.ConditionOrder
 import Forcing.Logic
 import Forcing.RegularOpen
 import Forcing.OrdinaryOperations
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 
@@ -196,7 +197,7 @@ module WithOperations
         forward nonzero = byCases (Compatible p q) (Compatible p q) (λ common → common)
           λ absent → ⊥*-rec (nonzero (incompatible-meet p q hp hq absent))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPower; hasSeparation )
   open WithOperations Operations.extensional Operations.hasSeparation Operations.hasPower public

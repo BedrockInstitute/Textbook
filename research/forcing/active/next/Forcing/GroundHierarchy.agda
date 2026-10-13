@@ -9,14 +9,16 @@ module Forcing.GroundHierarchy {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (�
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
   using ( ⟨_⟩♯; Ω♯≡ )
-open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
+open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; Pair; Singleton; entryAt; unary; unary-reading )
-open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal; ordinal-transitive )
+open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal; ordinal-transitive; ordinalAt; module WithConstants )
 open import Forcing.Transitivity 𝒮 using ( Transitive )
-open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
-open import Forcing.RecursionSyntax 𝒮 using ( Domain; Result; Graph; Coverage; Compatible; Operator )
+open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC; ModelsZF )
+open import Forcing.RecursionSyntax 𝒮 using ( Domain; Result; Graph; Coverage; Compatible; Operator; graphAt; graph-reading )
+open import Forcing.OrderTypeSyntax 𝒮 using ( coverageAt )
+open import Forcing.Infinity 𝒮 using ( Successor; successorAt; successor-reading )
 import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryOrdinals
@@ -26,11 +28,13 @@ import Forcing.BoundedInduction
 import Forcing.GraphOperations
 import Forcing.PairProperties
 import Forcing.ProductBounds
-open import Forcing.Extraction 𝒮 using ( DefinableDescription )
-open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
+import Forcing.OrdinaryInduction
+open import Forcing.Extraction 𝒮 using ( rec≡; DefinableDescription )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; byCases; rec¬¬; ∣_∣¬¬; map¬¬; bind¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open At S id using ( _⊨_ )
+private module OrdinalReading = WithConstants S id using ( ordinal-reading )
 
 Layer : S → S → S → Ω♯ (ℓ-suc ℓ)
 Layer F x z = ∃̄[ β ∶ S ] (β ∈ˢ x) ∧̃ (∃̄[ s ∶ S ] Entry β s F ∧̃ (z ⊆ˢ s))
@@ -63,16 +67,39 @@ cumulativeStep = ∀̇ (((var zero ∈̇ var one) ⇒̇ levelAt three two zero)
 cumulative-step-reading : (F x t : S) → Result cumulativeStep F x t ≡ CumulativeStep F x t
 cumulative-step-reading F x t = Ω♯≡ (λ h → h) (λ h → h)
 
-module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
+VStage : S → S → Ω♯ (ℓ-suc ℓ)
+VStage β v = ∃̄[ D ∶ S ] ∃̄[ G ∶ S ] Successor β D ∧̃ ((Graph D cumulativeStep G ∧̃ Coverage G D) ∧̃ Entry β v G)
 
-  open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+private
+  four : ∀ {n} → Fin (5 + n)
+  four = suc three
+
+  agreeSchema : Formula S 3
+  agreeSchema = ∀̇ (∀̇ (entryAt two one three ⇒̇ (entryAt two zero four ⇒̇ (var one ≐ var zero))))
+
+
+vstageAt : ∀ {n} → Fin n → Fin n → Formula S n
+vstageAt β v = ∃̇ (∃̇ (successorAt (suc (suc β)) one ∧̇ ((graphAt one cumulativeStep zero ∧̇ coverageAt zero one)
+  ∧̇ entryAt (suc (suc β)) (suc (suc v)) zero)))
+
+vstage-reading : ∀ {n} (β v : Fin n) (γ : Vec S n) → (γ ⊨ vstageAt β v) ≡ VStage (lookup β γ) (lookup v γ)
+vstage-reading β v γ = cong (λ P → ∃̄[ D ∶ S ] ∃̄[ G ∶ S ] P D G) (funExt (λ D → funExt (λ G →
+  cong₂ _∧̃_ (successor-reading (suc (suc β)) one (G ∷ D ∷ γ))
+    (cong (_∧̃ Entry (lookup β γ) (lookup v γ) G)
+      (cong (_∧̃ Coverage G D) (graph-reading one cumulativeStep zero (G ∷ D ∷ γ)))))))
+module FromTheory
+  (equality-reflects : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
+  (equality-realizes : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
+  (models : ModelsZF) (describes : DefinableDescription) where
+
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 equality-reflects models describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion; hasCollection )
   private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( range; range-reading; entry-range; union; union-reading )
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model describes using ( member-ordinal; trichotomy )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( successor; successor-spec )
-  private module Induction = Forcing.BoundedInduction.FromZFC 𝒮 model describes using ( formula-induction )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 equality-reflects equality-realizes models describes using ( member-ordinal; trichotomy; successor-ordinal; union-ordinal; proper-subset-member )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 equality-reflects equality-realizes models describes using ( successor; successor-spec; successor-law; successor-unique )
+  private module Induction = Forcing.BoundedInduction.FromTheory 𝒮 equality-reflects models describes using ( formula-induction )
   private module Equality = Forcing.PairProperties.WithEquality 𝒮 equality-reflects equality-realizes using ( module WithPairing )
-  private module Products = Forcing.ProductBounds.FromZFC 𝒮 model describes using ( cartesian; cartesian-reading )
+  private module Products = Forcing.ProductBounds.FromTheory 𝒮 equality-reflects equality-realizes models describes using ( cartesian; cartesian-reading )
+  private module Inductions = Forcing.OrdinaryInduction.FromTheory 𝒮 equality-reflects equality-realizes models describes using ( membership-induction )
   open Naturals using ( successor )
 
   private
@@ -137,7 +164,7 @@ module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
   module OnOrdinal (θ : S) (ordinal : ⟨ Ordinal θ ⟩♯) where
 
     module Recursion = Forcing.BoundedRecursion.FromTheory 𝒮 equality-reflects equality-realizes
-      (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes θ (ordinal-transitive θ ordinal)
+      models describes θ (ordinal-transitive θ ordinal)
       cumulativeStep (cumulative-operator θ) using ( complete; graph-domain; unique )
 
     Stages : S → Ω♯ (ℓ-suc ℓ)
@@ -352,3 +379,109 @@ module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
                   ∣ s , Graphs.entry-range F β s es , sub y hy ∣¬¬ }) rest })
               inside) ,
            subst ⟨_⟩♯ (sym (unary-reading levelSchema (F ∷ θ ∷ []) z)) inside))
+
+  stages-agree : (D₁ D₂ F₁ F₂ : S) → ⟨ Ordinal D₁ ⟩♯ → ⟨ D₁ ⊆ˢ D₂ ⟩♯ → ⟨ Graph D₁ cumulativeStep F₁ ∧̃ Coverage F₁ D₁ ⟩♯ → ⟨ Graph D₂ cumulativeStep F₂ ∧̃ Coverage F₂ D₂ ⟩♯
+    → (β s s′ : S) → ⟨ β ∈ˢ D₁ ⟩♯ → ⟨ Entry β s F₁ ⟩♯ → ⟨ Entry β s′ F₂ ⟩♯ → s ≡ s′
+  stages-agree D₁ D₂ F₁ F₂ ord₁ sub (graph₁ , cover₁) (graph₂ , cover₂) β s s′ hβ es es′ =
+    equality-reflects s s′ (subst ⟨_⟩♯ (reading β)
+      (Induction.formula-induction D₁ (ordinal-transitive D₁ ord₁) (unary agreeSchema (F₁ ∷ F₂ ∷ []))
+        (λ β hβ ih → subst ⟨_⟩♯ (sym (reading β)) (at β hβ (λ γ hγ → subst ⟨_⟩♯ (reading γ) (ih γ hγ)))) β hβ) s s′ es es′)
+    where
+    Agree : S → Ω♯ (ℓ-suc ℓ)
+    Agree β = ∀̃[ s ∶ S ] ∀̃[ s′ ∶ S ] Entry β s F₁ ⇒̃ (Entry β s′ F₂ ⇒̃ (s ≈ˢ s′))
+    reading : (β : S) → ((β ∷ []) ⊨ unary agreeSchema (F₁ ∷ F₂ ∷ [])) ≡ Agree β
+    reading β = unary-reading agreeSchema (F₁ ∷ F₂ ∷ []) β
+    layer : (G₁ G₂ T : S) (β : S) → ⟨ β ∈ˢ D₁ ⟩♯ → ⟨ Coverage G₂ T ⟩♯ → ⟨ D₁ ⊆ˢ T ⟩♯
+      → ((γ t t′ : S) → ⟨ γ ∈ˢ β ⟩♯ → ⟨ Entry γ t G₁ ⟩♯ → ⟨ Entry γ t′ G₂ ⟩♯ → t ≡ t′)
+      → (z : S) → ⟨ Layer G₁ β z ⟩♯ → ⟨ Layer G₂ β z ⟩♯
+    layer G₁ G₂ T β hβ cover₂′ sub′ agree z = rec¬¬ (Layer G₂ β z)
+      (λ { (γ , hγ , rest) → rec¬¬ (Layer G₂ β z)
+        (λ { (t , et , zt) → map¬¬ (λ { (t′ , et′) → γ , hγ , ∣ t′ , et′ , subst (λ w → ⟨ z ⊆ˢ w ⟩♯) (agree γ t t′ hγ et et′) zt ∣¬¬ })
+          (cover₂′ γ (sub′ γ (ordinal-transitive D₁ ord₁ β hβ γ hγ))) })
+        rest })
+    at : (β : S) → ⟨ β ∈ˢ D₁ ⟩♯ → ((γ : S) → ⟨ γ ∈ˢ β ⟩♯ → ⟨ Agree γ ⟩♯) → ⟨ Agree β ⟩♯
+    at β hβ ih s s′ es es′ = equality-realizes s s′ (Sets.extensional (λ z → Ω♯≡
+      (λ hz → snd (step₂ z) (layer F₁ F₂ D₂ β hβ cover₂ sub (λ γ t t′ hγ et et′ → equality-reflects t t′ (ih γ hγ t t′ et et′)) z (fst (step₁ z) hz)))
+      (λ hz → snd (step₁ z) (layer F₂ F₁ D₁ β hβ cover₁ (λ x hx → hx) (λ γ t t′ hγ et et′ → sym (equality-reflects t′ t (ih γ hγ t′ t et′ et))) z (fst (step₂ z) hz)))))
+      where
+      step₁ = snd (snd graph₁ β s es)
+      step₂ = snd (snd graph₂ β s′ es′)
+
+  vstage-total : (β : S) → ⟨ Ordinal β ⟩♯ → ⟨ ∃̄[ v ∶ S ] VStage β v ⟩♯
+  vstage-total β ordinal = rec¬¬ target
+    (λ { (G , graph , coverage) → map¬¬ (λ { (v , ev) → v , ∣ D , ∣ G , Naturals.successor-law β , (graph , coverage) , ev ∣¬¬ ∣¬¬ })
+      (coverage β (subst ⟨_⟩♯ (sym (Naturals.successor-spec β β)) ∣ inr (equality-realizes β β refl) ∣¬¬)) })
+    (OnOrdinal.Recursion.complete D (Ordinals.successor-ordinal β ordinal))
+    where
+    target = ∃̄[ v ∶ S ] VStage β v
+    D = Naturals.successor β
+
+  vstage-unique : (β v v′ : S) → ⟨ Ordinal β ⟩♯ → ⟨ VStage β v ⟩♯ → ⟨ VStage β v′ ⟩♯ → v ≡ v′
+  vstage-unique β v v′ ordinal first second = rec≡ equality-reflects equality-realizes
+    (λ { (D , rest) → rec≡ equality-reflects equality-realizes
+      (λ { (G , succ , stages , ev) → rec≡ equality-reflects equality-realizes
+        (λ { (D′ , rest′) → rec≡ equality-reflects equality-realizes
+          (λ { (G′ , succ′ , stages′ , ev′) → let
+              DD′ = Naturals.successor-unique β D succ ∙ sym (Naturals.successor-unique β D′ succ′)
+              ordD = subst (λ w → ⟨ Ordinal w ⟩♯) (sym (Naturals.successor-unique β D succ)) (Ordinals.successor-ordinal β ordinal)
+            in stages-agree D D′ G G′ ordD (subst (λ w → ⟨ D ⊆ˢ w ⟩♯) DD′ (λ x hx → hx)) stages stages′ β v v′
+              (snd (succ β) ∣ inr (equality-realizes β β refl) ∣¬¬) ev ev′ })
+          rest′ })
+        second })
+      rest })
+    first
+
+  vstage-match : (θ F β s v : S) → ⟨ Ordinal θ ⟩♯ → ⟨ Graph θ cumulativeStep F ∧̃ Coverage F θ ⟩♯ → ⟨ β ∈ˢ θ ⟩♯ → ⟨ Entry β s F ⟩♯ → ⟨ VStage β v ⟩♯ → v ≡ s
+  vstage-match θ F β s v ordinal stages hβ es = rec≡ equality-reflects equality-realizes
+    (λ { (D , rest) → rec≡ equality-reflects equality-realizes
+      (λ { (G , succ , stagesG , ev) → let
+          ordβ = Ordinals.member-ordinal θ β ordinal hβ
+          ordD = subst (λ w → ⟨ Ordinal w ⟩♯) (sym (Naturals.successor-unique β D succ)) (Ordinals.successor-ordinal β ordβ)
+          sub : ⟨ D ⊆ˢ θ ⟩♯
+          sub x hx = rec¬¬ (x ∈ˢ θ)
+            (λ { (inl below) → ordinal-transitive θ ordinal β hβ x below
+               ; (inr same) → subst (λ w → ⟨ w ∈ˢ θ ⟩♯) (sym (equality-reflects x β same)) hβ })
+            (fst (succ x) hx)
+        in stages-agree D θ G F ordD sub stagesG stages β v s (snd (succ β) ∣ inr (equality-realizes β β refl) ∣¬¬) ev es })
+      rest })
+
+  private
+    rankedBody : Formula S 2
+    rankedBody = ordinalAt zero ∧̇ ∃̇ (vstageAt (suc zero) zero ∧̇ ∀̇∈ (var (suc (suc zero))) (var zero ∈̇ var (suc zero)))
+
+    Ranked : S → S → Ω♯ (ℓ-suc ℓ)
+    Ranked y ρ = Ordinal ρ ∧̃ (∃̄[ v ∶ S ] VStage ρ v ∧̃ (y ⊆ˢ v))
+
+    ranked-reading : (ρ y : S) → ((ρ ∷ y ∷ []) ⊨ rankedBody) ≡ Ranked y ρ
+    ranked-reading ρ y = cong₂ _∧̃_ (OrdinalReading.ordinal-reading zero (ρ ∷ y ∷ []))
+      (cong (λ (P : S → Ω♯ (ℓ-suc ℓ)) → ∃̄[ v ∶ S ] P v ∧̃ (y ⊆ˢ v)) (funExt λ v → vstage-reading (suc zero) zero (v ∷ ρ ∷ y ∷ [])))
+
+    ranked-step : (x : S) → ((y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ (y ∷ []) ⊨ ∃̇ rankedBody ⟩♯) → ⟨ (x ∷ []) ⊨ ∃̇ rankedBody ⟩♯
+    ranked-step x ih = bind¬¬ (Sets.hasCollection x rankedBody ih) λ { (C , collects) → let
+        O = ℩ (Sets.hasSeparation C (ordinalAt zero))
+        O-spec = ℩-spec (Sets.hasSeparation C (ordinalAt zero))
+        oσ = Ordinals.union-ordinal O λ ρ h → subst ⟨_⟩♯ (OrdinalReading.ordinal-reading zero (ρ ∷ [])) (snd (subst ⟨_⟩♯ (O-spec ρ) h))
+        σ = Graphs.union O
+        Λ = Naturals.successor σ
+        oΛ = Ordinals.successor-ordinal σ oσ
+        inside : (w : S) → ⟨ VStage Λ w ⟩♯ → ⟨ x ⊆ˢ w ⟩♯
+        inside w hw y hy = rec¬¬ (y ∈ˢ w) (λ { (ρ , hρC , body) → let
+            oρ = fst (subst ⟨_⟩♯ (ranked-reading ρ y) body)
+            ρO = subst ⟨_⟩♯ (sym (O-spec ρ)) (hρC , subst ⟨_⟩♯ (sym (OrdinalReading.ordinal-reading zero (ρ ∷ []))) oρ)
+            ρΛ = subst ⟨_⟩♯ (sym (Naturals.successor-spec σ ρ)) (byCases (ρ ≈ˢ σ) ((ρ ∈ˢ σ) ∨̄ (ρ ≈ˢ σ)) (λ e → ∣ inr e ∣¬¬)
+              λ ne → ∣ inl (Ordinals.proper-subset-member ρ σ oρ oσ (λ z hz → subst ⟨_⟩♯ (sym (Graphs.union-reading O z)) ∣ ρ , ρO , hz ∣¬¬) ne) ∣¬¬)
+          in rec¬¬ (y ∈ˢ w) (λ { (v , hv , yv) → rec¬¬ (y ∈ˢ w) (λ { (D , rest) → rec¬¬ (y ∈ˢ w) (λ { (G , succ , stages , ew) → let
+              ordD = subst (λ u → ⟨ Ordinal u ⟩♯) (sym (Naturals.successor-unique Λ D succ)) (Ordinals.successor-ordinal Λ oΛ)
+              ρD = snd (succ ρ) ∣ inl ρΛ ∣¬¬
+            in rec¬¬ (y ∈ˢ w) (λ { (s , es) → OnOrdinal.AtStages.in-stage D ordD G stages Λ w y ew
+              ∣ ρ , ρΛ , ∣ s , es , subst (λ u → ⟨ y ⊆ˢ u ⟩♯) (vstage-match D G ρ s v ordD stages ρD es hv) yv ∣¬¬ ∣¬¬ }) (snd stages ρ ρD) })
+              rest }) hw }) (snd (subst ⟨_⟩♯ (ranked-reading ρ y) body)) }) (collects y hy)
+      in map¬¬ (λ { (w , hw) → Λ , subst ⟨_⟩♯ (sym (ranked-reading Λ x)) (oΛ , ∣ w , hw , inside w hw ∣¬¬) }) (vstage-total Λ oΛ) }
+
+  rank-stage : (a : S) → ⟨ ∃̄[ ρ ∶ S ] Ordinal ρ ∧̃ (∃̄[ v ∶ S ] VStage ρ v ∧̃ (a ⊆ˢ v)) ⟩♯
+  rank-stage a = map¬¬ (λ { (ρ , h) → ρ , subst ⟨_⟩♯ (ranked-reading ρ a) h }) (Inductions.membership-induction (∃̇ rankedBody) ranked-step a)
+
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
+
+  open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
+  open FromTheory equality-reflects equality-realizes (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

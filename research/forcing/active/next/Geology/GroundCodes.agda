@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Geology.GroundCodes {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_ )
 open import FOL.LevyHierarchy using ( checkΔ₀ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
@@ -46,6 +46,7 @@ import Forcing.OrdinaryOrdinals
 import Forcing.BoundedInduction
 import Forcing.ProductBounds
 import Forcing.OrdinaryNaturals
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -74,7 +75,7 @@ private
   matrixAt = kPairAt zero two three ∧̇ (kPairAt one four five ∧̇ (maximumAt two three six
     ∧̇ (maximumAt four five seven ∧̇ lexAt six seven (lexAt two four (var three ∈̇ var five)))))
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Reflections = Geology.GroundReflect.FromZFC 𝒮 model describes using ( module AtGeneric )
@@ -122,11 +123,11 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
     module VPS = Forcing.OrdinalPairSyntax Reflection.𝒱 using ( CanonicalLess; Maximum; Lex )
     module VCodes = Geology.Codes Reflection.𝒱 using ( Mark; DecodeStep; DecodingGraph; CanonicalOn; Codes )
     module VRel = Geology.Relations Reflection.𝒱 using ( Pairs )
-    private module VSets = Forcing.OrdinaryOperations.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( hasPair; extensional )
+    private module VSets = Forcing.OrdinaryOperations.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.describesQ using ( hasPair; extensional )
     private module VEquality = Forcing.PairProperties.WithEquality Reflection.𝒱 (λ x y e → e) (λ x y e → e) using ( module WithPairing )
     private module VUnique = VEquality.WithPairing.WithExtensionality VSets.hasPair VSets.extensional using ( kpair-unique )
-    private module VUniqueness = Geology.CodeUniqueness.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( codes-agree )
-    private module VOrdinals = Forcing.OrdinaryOrdinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.sheafQ using ( member-ordinal )
+    private module VUniqueness = Geology.CodeUniqueness.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.describesQ using ( codes-agree )
+    private module VOrdinals = Forcing.OrdinaryOrdinals.FromZFC Reflection.𝒱 Small.Vmodel Reflection.Truth.describesQ using ( member-ordinal )
     module VOrd = Forcing.OrdinalSyntax Reflection.𝒱 using ( Ordinal )
     module VB = Geology.BoundedSets Reflection.𝒱 using ( Decodes; Coded )
     module VPair = Geology.PairProperties Reflection.𝒱 using ( Bounded )

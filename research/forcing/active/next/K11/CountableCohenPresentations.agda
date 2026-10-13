@@ -9,6 +9,7 @@ module K11.CountableCohenPresentations {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
+open import Forcing.Extraction 𝒮 using ( DefinableDescription; fromSheaf )
 open import Forcing.AxiomSyntax using ( Sentence )
 import FOL.Semantics
 import Forcing.OrdinaryTheory
@@ -26,14 +27,17 @@ open import Forcing.Stable using ( ¬¬♯ )
 
 open ZFStructure 𝒮 using ( S )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S)
+module FromZFC (model : OrdinaryZFC) (describesHost : isSheaf (ℓ-suc ℓ) S)
   (enumeration : ℕ → S)
   (covers : (x : S) → ⟨ ¬¬♯ (Σ[ n ∶ ℕ ] (enumeration n ≡ x)) ⟩♯) where
 
   private
+    describes : DefinableDescription
+    describes = fromSheaf describesHost
+
     module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasSeparation )
     module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model describes using ( hasWellOrder )
-    module Bridge = K11.GenericBridge 𝒮 describes enumeration covers using ( module WithSeparation )
+    module Bridge = K11.GenericBridge 𝒮 describesHost enumeration covers using ( module WithSeparation )
     module Separated = Bridge.WithSeparation Sets.hasSeparation using ( module AtOrder )
     module Theorem = Forcing.CohenNotCH.FromZFC 𝒮 model describes using ( first-hartogs; second-hartogs; module Hartogs; module OnCardinal )
     module Embeddings = Forcing.GroundEmbedding.FromZFC 𝒮 model describes using ( module AtGeneric )
@@ -68,7 +72,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S)
   boolean-ordinary-zfc : Forcing.OrdinaryTheory.OrdinaryZFC boolean-model
   boolean-ordinary-zfc = Chosen.ordinaryZFC
 
-  module BooleanModel = FOL.Semantics.At boolean-model (stableTruth (ZFStructure.S boolean-model)) ⊥₀ (⊥₀-rec {A = ZFStructure.S boolean-model}) using ( _⊨_ )
+  module BooleanModel = FOL.Semantics.At Boolean.structure (stableTruth _) ⊥₀ (⊥₀-rec {A = ZFStructure.S Boolean.structure}) using ( _⊨_ )
 
   NotContinuumSentence : Type (ℓ-suc ℓ)
   NotContinuumSentence = ⟨ BooleanModel._⊨_ [] (Forcing.Continuum.notContinuumSentence boolean-model) ⟩♯

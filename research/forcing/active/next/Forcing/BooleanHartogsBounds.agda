@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
 module Forcing.BooleanHartogsBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( ¬̇_ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
@@ -21,11 +21,12 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Lattice; Complement; CodedComple
 import Forcing.SetFunctions
 import Forcing.BooleanCardinalBound
 import Forcing.HartogsProductObstructions
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model describes using ( inclusion )
   private module Obstructions = Forcing.HartogsProductObstructions.FromZFC 𝒮 model describes using ( module OnNaturals )

@@ -6,7 +6,7 @@ open import FOL.ZFStructure using ( ZFStructure )
 
 module Forcing.CohenBooleanFibers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈ )
 open import Forcing.AxiomSyntax using ( iff )
 open import Forcing.Coding 𝒮 using ( entryAt )
@@ -23,10 +23,11 @@ import Forcing.BooleanEntryValues
 import Forcing.CheckBounded
 import Forcing.FormulaInference
 import Forcing.CohenBooleanGraph
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
-module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
+module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )

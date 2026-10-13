@@ -20,6 +20,7 @@ import Forcing.Logic
 import Forcing.Mixing
 import Forcing.FormulaCongruence
 import Forcing.Values.Boolean
+open import Forcing.Extraction 𝒮 using ( DefinableDescription )
 open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_; _≈ˢ_ )
