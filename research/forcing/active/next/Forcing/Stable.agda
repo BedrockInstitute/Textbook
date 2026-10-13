@@ -3,27 +3,12 @@
 module Forcing.Stable where
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf
-  using ( isSheaf; isIrrefutable; isSheafFrom; glueSheaf; glueSheaf-β; sepSheaf; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥∥♯→¬¬
-        ; module Connectives )
+open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥∥♯→¬¬; module Connectives )
 open import Base.InternalClassical public using ( _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯ )
 open import Base.InternalClassical using ( null→stable; Stable≡ )
-open import Base.Resizing using ( liftHProp )
 
 module _ {ℓ : Level} where
   open Connectives {ℓ-suc ℓ} {ℓ-suc ℓ} public using ( ⊤̃; ⊥̃; _∧̃_; _⇒̃_; ¬̃_; ∀̃[]-syntax; ∀̃[∶]-syntax )
-
-lowerSheaf : ∀ {ℓ ℓx} {X : Type ℓx} → isSheaf (ℓ-suc ℓ) X → isSheaf ℓ X
-lowerSheaf {ℓ} {X = X} s = isSheafFrom g β sp
-  where
-  irr : (P : hProp ℓ) → isIrrefutable P → isIrrefutable (liftHProp P)
-  irr P d k = d λ p → k (lift p)
-  g : (P : hProp ℓ) → isIrrefutable P → (⟨ P ⟩ → X) → X
-  g P d h = glueSheaf s (liftHProp P) (irr P d) (λ p → h (lower p))
-  β : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
-  β P d h p = glueSheaf-β s (liftHProp P) (irr P d) (λ p → h (lower p)) (lift p)
-  sp : (P : hProp ℓ) → isIrrefutable P → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
-  sp P d a b k = sepSheaf s (liftHProp P) (irr P d) a b (λ p → k (lower p))
 
 stable : ∀ {ℓ} (Q : Ω♯ ℓ) → ((⟨ Q ⟩♯ → ⊥₀) → ⊥₀) → ⟨ Q ⟩♯
 stable = null→stable

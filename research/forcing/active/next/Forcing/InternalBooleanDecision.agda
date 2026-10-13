@@ -36,7 +36,7 @@ module WithSeparation
 
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
     module Extension = Forcing.InternalBooleanExtension.WithSeparation.AtAlgebra
-      𝒮 reflect extensional separate B L Cm using ( AdjoinMember; Maximal; MeetBelow; adjoin; adjoin-reading; adjoinAt; decides-maximal; meetBelow-bound; meetBelow-from-bound; module Filters; module OnFilter; module WithLEM )
+      𝒮 reflect extensional separate B L Cm using ( AdjoinMember; Maximal; MeetBelow; adjoin; adjoin-reading; adjoinAt; decides-maximal; maximal-decides; meetBelow-bound; meetBelow-from-bound; module Filters; module OnFilter )
     open Extension using ( MeetBelow; AdjoinMember; adjoinAt; adjoin; adjoin-reading; Maximal )
     open Extension.Filters using ( IsFilter; Proper; filterFormula; properFormula )
 
@@ -142,21 +142,19 @@ module WithSeparation
     next-reading : (F b G : S) → ((G ∷ b ∷ F ∷ []) ⊨ nextFormula) ≡ Next F b G
     next-reading F b G = Ω♯≡ (λ h → h) (λ h → h)
 
-    module WithLEM where
+    maximal-ultrafilter : (F : S) → Maximal F ≡ IsUltrafilter F
+    maximal-ultrafilter F = Ω♯≡
+      (λ maximal → fst maximal , fst (snd maximal) ,
+        (λ b hb c complement → subst
+          (λ t → ⟨ (b ∈ˢ F) ∨̄ (t ∈ˢ F) ⟩♯)
+          (sym (coded-complement-unique (b , hb) c complement))
+          (Extension.maximal-decides F maximal (b , hb))))
+      (λ good → Extension.decides-maximal F (fst good) (fst (snd good)) (ultrafilter-decides F good))
 
-      maximal-ultrafilter : (F : S) → Maximal F ≡ IsUltrafilter F
-      maximal-ultrafilter F = Ω♯≡
-        (λ maximal → fst maximal , fst (snd maximal) ,
-          (λ b hb c complement → subst
-            (λ t → ⟨ (b ∈ˢ F) ∨̄ (t ∈ˢ F) ⟩♯)
-            (sym (coded-complement-unique (b , hb) c complement))
-            (Extension.WithLEM.maximal-decides F maximal (b , hb))))
-        (λ good → Extension.decides-maximal F (fst good) (fst (snd good)) (ultrafilter-decides F good))
-
-      next-exists : (F : S) (b : Pt B) → ⟨ ∃̄[ G ∶ S ] Next F (fst b) G ⟩♯
-      next-exists F b = byCases (fst (¬ᴮ b) ∈ˢ F) (∃̄[ G ∶ S ] Next F (fst b) G)
-        (λ member → ∣ F , ∣ fst (¬ᴮ b) , complement-good b , ∣ inl (member , realize F F refl) ∣¬¬ ∣¬¬ ∣¬¬)
-        λ absent → ∣ adjoin F b , ∣ fst (¬ᴮ b) , complement-good b , ∣ inr (absent , adjoined-self F b) ∣¬¬ ∣¬¬ ∣¬¬
+    next-exists : (F : S) (b : Pt B) → ⟨ ∃̄[ G ∶ S ] Next F (fst b) G ⟩♯
+    next-exists F b = byCases (fst (¬ᴮ b) ∈ˢ F) (∃̄[ G ∶ S ] Next F (fst b) G)
+      (λ member → ∣ F , ∣ fst (¬ᴮ b) , complement-good b , ∣ inl (member , realize F F refl) ∣¬¬ ∣¬¬ ∣¬¬)
+      λ absent → ∣ adjoin F b , ∣ fst (¬ᴮ b) , complement-good b , ∣ inr (absent , adjoined-self F b) ∣¬¬ ∣¬¬ ∣¬¬
 
     Branch : S → S → S → S → Ω♯ (ℓ-suc ℓ)
     Branch F b c G = ((c ∈ˢ F) ∧̃ (G ≈ˢ F)) ∨̄ (((c ∈ˢ F) ⇒̃ ⊥̃) ∧̃ Adjoined F b G)

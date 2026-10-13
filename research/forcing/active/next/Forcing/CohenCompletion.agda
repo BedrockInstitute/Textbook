@@ -34,7 +34,7 @@ module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
   module OnCardinal (κ : S) where
 
     module Cohen = Conditions.OnCardinal κ using ( base; base-positive; carrier; order; positive; relation )
-    module Completion = Completions.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order using ( Nonzero; graphFormula; principal; principal-nonzero; principal-only; principal-total; module Algebra; module WithClassical )
+    module Completion = Completions.AtOrder Cohen.carrier Cohen.relation Cohen.carrier Cohen.order using ( Nonzero; graphFormula; principal; principal-nonzero; principal-only; principal-total; module Algebra )
     module Algebra = Completion.Algebra using ( bottom-empty; complement; complete; completion; lattice; positives-reading; top; bottom )
 
     B : S

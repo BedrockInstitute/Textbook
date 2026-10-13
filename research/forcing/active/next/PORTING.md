@@ -956,6 +956,8 @@ Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner
     `bind¬¬`, `absurd¬¬`, `strong→weak`. No `decide`: a decision into a described type along a
     level-(ℓ+1) proposition is `caseSheaf P describes f g` with `caseSheaf-yes`/`caseSheaf-no` (no alias
     for existing vocabulary). Marks: tilde = strong, macron = weak, only where they differ.
+    `lowerSheaf` was removed in R6 (no consumer; R6 cleanup log); the `lowerSheaf describes` sites
+    of 69 and 76 have none left.
 67. Truncations (design 2.2, owner decision 8). `∥ X ∥♯[ ℓ ]` is `⟨ ¬¬♯ X ⟩♯`; `∥ X ∥♯ₚ[ ℓ ] , null∥∥♯ _`
     is `¬¬♯ X`; `∣ x ∣♯`, `recΩ`, `map♯`, `bind♯`, `absurd♯` are `∣ x ∣¬¬`, `rec¬¬`, `map¬¬`, `bind¬¬`,
     `absurd¬¬`; `rec♯ (E .fst) (E .snd)` is `rec¬¬ E`; `rec♯ ∥ X ∥♯ₚ[ ℓ ] (null∥∥♯ _)` is
@@ -1194,6 +1196,32 @@ Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner
     `CohenOrdinaryNotCH` is kept: without it the module plus `K14.LCohenContinuum` and
     `K14.LCohenCompatibility` take 0.411 s against 0.387 s with it (minimum of five). Figures in the
     decision-88 log.
+
+89. A facade exports real definitions, not module-application copies (coordinator, 2026-10-14; class-2
+    diagnosis). Cause (C-31, A-5, M-6): `Forcing.GenericQuotient.WithOperations.AtFilter` exported
+    `membership`, `structure`, `value-membership` and `value-equality` by `open Carried public`, with
+    `Carried = Classes.Structure …` and `Classes = Forcing.QuotientCarrier …`. Agda inlines a copy in a
+    body, so every consumer use of `Extension.structure` or `membership` expanded to
+    `QuotientCarrier.Structure.structure` with six arguments (`ValidName`, `NameEquality`, the
+    equivalence, `NameMembership`, two congruence lambdas), each carrying the 14 facade parameters;
+    the retired `SheafQuotient` facade exported real definitions, so inlining stopped at
+    `AtFilter.structure` and its parameters. The bigger terms cost in every conversion, in
+    serialization, dead-code analysis and `InstantiateFull` (probe `CF2`: 0.899 s on the old tree,
+    3.332 s on the new, 0.806 s cured; conversion counts +17 % while the time doubled). Rule: a facade
+    over a nested module application re-exports only what must stay a copy and wraps every other
+    export in a real definition. Cure: `open Carried public` keeps `Sat` and `module WithIota`;
+    `membership`, `structure`, `value-membership`, `value-equality` are definitions whose reading
+    statements are restated in facade terms (definitionally the same; +13 −1 lines, no consumer
+    edits). Did not pay (S-15): sealing `membership`, `stable≡Q` or `value-equality` (`CohenFamily`
+    5.35 to 5.30 s); naming the congruence arguments (4.97 s). `identity` cannot be sealed: consumers
+    rely on `⟨ x ≈ y ⟩♯` being `x ≡ y` definitionally. The eight class-2 misses and two class-1
+    modules of 88 (gate seconds, baseline / before / after): `NameValueGraphs` 1.541 / 1.911 / 1.564,
+    `CohenFamily` 3.071 / 5.351 / 2.861, `NoNewOrdinals` 1.612 / 2.386 / 1.581, `CohenNotCH` 2.237 / 3.829 / 2.111,
+    `CohenGenericConsequences` 0.834 / 1.783 / 0.777, `InternalGenericRealization` 1.715 / 2.317 /
+    1.706, `K11.LCohen` 7.495 / 11.603 / 7.312, `K11.CountableCohenPresentations` 1.098 / 1.465 /
+    0.834, `K11.LGeneric` 0.279 / 0.399 / 0.249, `Geology.Definability` 2.304 / 2.060 / 2.073. All 74
+    facade dependents with a baseline pass; their slice is 69.7 s against 74.4 s (0.94x), highest
+    ratio 1.12 (`K11.LGroundOperations`, 0.018 s).
 
 Open item (coordinator or owner decision; not settled by the design): the `src` syntax lemmas
 `FOL.Manipulation.Renaming.Sat` (`⊨-rename`), `FOL.Manipulation.Relabelling` (`⊨-map`, `embed-⊨`),
@@ -2265,6 +2293,32 @@ exit 0, 192.8 s, 274 modules rechecked, peak RSS 3.85 GB, no warning.
   `K11.CountableCohenPresentations`; moved by at most 0.15 s, so their remaining cost is class 2 (lane
   B4 diagnosis, set-quotient carrier), not class 1.
 
+## Route-2 R6 cleanup log
+
+2026-10-14. M-14 names that suggested assumptions the tree no longer makes (design R6 row).
+
+- `Forcing.Stable`: `lowerSheaf` deleted (no consumer), with the imports only it used
+  (`isSheaf`, `isIrrefutable`, `isSheafFrom`, `glueSheaf`, `glueSheaf-β`, `sepSheaf`, `liftHProp`).
+- Flattened parameter-free wrappers (wrapper line removed, body dedented, names unchanged):
+  `RegularOpenCompletion.…AtOrder.WithClassical` (`regularize-dense`, `dense-reading`,
+  `principal-dense`, `compatibility-reading`), `InternalBooleanExtension.…AtAlgebra.WithLEM`
+  (`maximal-decides`), `InternalBooleanDecision.…AtAlgebra.WithLEM` (`maximal-ultrafilter`,
+  `next-exists`). No name clash.
+- Consumers: `module WithClassical`/`module WithLEM` in `using` lists replaced by the names used,
+  and the aliases `Classical` (`RegularOpenDensity`, `CompletionCertificate`, `PushPoint`), `Density`
+  (`RegularOpenCCC`) and `NextValues` (`InternalBooleanRecursion`) removed in favour of the
+  restricted application they aliased; `InternalBooleanDecision` reads `Extension.maximal-decides`;
+  `CohenCompletion` drops its unused `module WithClassical`. No acceptance witness is affected.
+- Gate (own interface removed, imports warm, minimum of two), seconds: `RegularOpenCompletion` 0.694
+  (base 0.709), `InternalBooleanExtension` 0.430 (0.426), `InternalBooleanDecision` 0.444 (0.457),
+  `InternalBooleanRecursion` 0.435 (0.467), `RegularOpenDensity` 1.058 (1.075),
+  `CompletionCertificate` 2.563 (2.705), `RegularOpenCCC` 0.213 (0.232), `CohenCompletion` 0.352
+  (0.374), `PushPoint` 0.883 (1.074), `Stable` 0.023 (no baseline); slice 7.072 against 7.519 (0.94x).
+- Whole tree with decision 89 applied (343 modules, entry `route2-forcing/verifyR6/PhaseR6All.agda`,
+  one process, `--safe`, timeout 3000): exit 0, 152.8 s, 254 modules rechecked, peak RSS 2.78 GB,
+  no warning. `acceptance.py verify`: 343 sources, 37 requirements, 0 problems (its gate record is
+  stale for the new source set until `regress`).
+
 ## Route-2 closing summary
 
 What the tree is now (343 modules; design `dev/forcing-route2-migration-2026-10.md`, revised by
@@ -2293,9 +2347,12 @@ What the tree is now (343 modules; design `dev/forcing-route2-migration-2026-10.
   point, generic or ultrafilter, with no hypothesis on the extension.
 - Modules. New: `Forcing.{Stable, QuotientCarrier, IotaName}`, `K10.LDescribes`. Deleted:
   `Forcing.{SheafQuotient, ClassicalSheaf}`. Moved: `Geology.GroundHierarchy` to
-  `Forcing.GroundHierarchy`. Rewritten: `Forcing.{Extraction, Surjective}`.
+  `Forcing.GroundHierarchy`. Rewritten: `Forcing.{Extraction, Surjective}`. Cleaned in R6:
+  `Forcing.Stable.lowerSheaf` removed; the parameter-free wrappers `WithClassical`
+  (`RegularOpenCompletion`) and `WithLEM` (`InternalBooleanExtension`, `InternalBooleanDecision`)
+  flattened into their parents (R6 cleanup log).
 
-Decisions 65 to 88, grouped:
+Decisions 65 to 89, grouped:
 
 - Reading and vocabulary: 65 stable reading throughout; 66 one connective import,
   `Forcing.Stable`; 67 strong truncations become `¬¬♯` and its eliminators; 68 `byCases` and
@@ -2308,10 +2365,12 @@ Decisions 65 to 88, grouped:
   `DefinableDescription` as a one-field record (rigid head).
 - Layers and carrier: 73 `¬¬`-onto surjections; 74 D3 layers on `stableLogic`; 75 Scott carrier
   (superseded by 84); 76 the manual sites of the codemod; 78 D3 core interfaces; 84 set-quotient
-  carrier; 85 the ι-name; 86 forcing-level specification of `E` and `AtMeets`; 87 `ExtensionModel` exports `describesQ`.
+  carrier; 85 the ι-name; 86 forcing-level specification of `E` and `AtMeets`; 87 `ExtensionModel` exports `describesQ`;
+  89 the `GenericQuotient` facade exports real definitions, not module-application copies.
 
 Settled open items: the `src` syntax lemmas (G1); the ultrafilter (`Meets`) routes' description
-principle (86); the codemod defects `: →`; the class-1 gate misses (88).
+principle (86); the codemod defects `: →`; the class-1 gate misses (88); the class-2 gate misses
+(89); the M-14 names `lowerSheaf`, `WithClassical`, `WithLEM` (R6 cleanup log).
 
 Open items:
 
@@ -2327,16 +2386,6 @@ Open items:
   `describing`, `describe`, `describesHost`, `definableL`, `describesQ`, `Described` (extension
   design decision 4, decision 88); the `¬¬` eliminators `rec¬¬`, `map¬¬`, `bind¬¬`, `∣_∣¬¬`,
   `absurd¬¬` as `src` candidates (design decision 12).
-- Class-2 gate misses (cost of the set-quotient carrier's terms; lane B4 diagnosis, no consumer-side
-  cure found): after 88, `InternalGenericRealization` 1.34x, `CohenGenericConsequences` 2.10x
-  (stop rule), `K11.CountableCohenPresentations` 1.33x; in the lane B4 run, before 88 and not
-  re-measured after it, `NameValueGraphs` 1.25x, `CohenFamily` 1.76x, `NoNewOrdinals` 1.47x,
-  `CohenNotCH` 1.65x, `K11.LCohen` 1.50x.
-- M-14 candidates, not deleted: `Forcing.Stable.lowerSheaf` (no consumer);
-  `Forcing.RegularOpenCompletion.WithClassical`, now a parameter-free wrapper, with `dense-reading`
-  unconsumed and an unused `module WithClassical` re-export in `Forcing.CohenCompletion`; the
-  parameter-free `WithLEM` wrappers of `Forcing.InternalBooleanExtension` and
-  `Forcing.InternalBooleanDecision` (consumed, but named after a retired principle).
 
 Figures (R6 measurement):
 

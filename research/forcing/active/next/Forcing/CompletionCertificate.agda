@@ -40,9 +40,8 @@ module WithOperations
   module AtOrder (P T w : S) (given : ConditionOrder P T w)
     (inhabited : ⟨ ∃̄[ p ∶ S ] Positive P w p ⟩♯) where
 
-    module Completion = Completions.AtOrder P T w given using ( compatible-meet; graphFormula; principal; principal-bound; principal-monotone; principal-nonzero; principal-only; principal-self; principal-total; module Algebra; module WithClassical )
+    module Completion = Completions.AtOrder P T w given using ( compatible-meet; graphFormula; principal; principal-bound; principal-monotone; principal-nonzero; principal-only; principal-self; principal-total; compatibility-reading; module Algebra )
     module Algebra = Completion.Algebra using ( bottom; complement; complete; completion; lattice; positive-member; ≤-antisym )
-    private module Classical = Completion.WithClassical using ( compatibility-reading )
 
     positive-carrier : S
     positive-carrier = ℩ (separate P (positiveFormula P w))
@@ -176,7 +175,7 @@ module WithOperations
       ; i-compat← = λ p q nonzero → map¬¬ (λ { (r , first , second) →
           (r , subst ⟨_⟩♯ (sym (positive-reading r)) (fst first , fst (snd first))) ,
           snd (snd first) , snd (snd second) })
-          (subst ⟨_⟩♯ (Classical.compatibility-reading (fst p) (fst q) (positive p) (positive q)) nonzero)
+          (subst ⟨_⟩♯ (Completion.compatibility-reading (fst p) (fst q) (positive p) (positive q)) nonzero)
       ; below = below
       ; below-sub = below-sub
       ; below-spec = below-spec

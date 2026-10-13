@@ -171,31 +171,29 @@ module WithOperations
         (subst ⟨_⟩♯ (sym (meet-reading (principal p) (principal q) r))
           (principal-member p r hp hrp , principal-member q r hq hrq))) }) common
 
-    module WithClassical where
+    regularize-dense : (P : S → Ω♯ (ℓ-suc ℓ)) (p : S) → ⟨ N (N P) p ⟩♯ → ⟨ Dense P p ⟩♯
+    regularize-dense P p h q hq = byCases (∃̄[ r ∶ S ] Below B R z r q ∧̃ P r) (∃̄[ r ∶ S ] Below B R z r q ∧̃ P r)
+      (λ found → found)
+      λ absent → ⊥*-rec (h q hq (λ r hr member → ⊥*-rec (absent ∣ r , hr , member ∣¬¬)))
 
-      regularize-dense : (P : S → Ω♯ (ℓ-suc ℓ)) (p : S) → ⟨ N (N P) p ⟩♯ → ⟨ Dense P p ⟩♯
-      regularize-dense P p h q hq = byCases (∃̄[ r ∶ S ] Below B R z r q ∧̃ P r) (∃̄[ r ∶ S ] Below B R z r q ∧̃ P r)
-        (λ found → found)
-        λ absent → ⊥*-rec (h q hq (λ r hr member → ⊥*-rec (absent ∣ r , hr , member ∣¬¬)))
+    dense-reading : (P : S → Ω♯ (ℓ-suc ℓ)) (p : S) → N (N P) p ≡ Dense P p
+    dense-reading P p = Ω♯≡ (regularize-dense P p) (dense-regularize P p)
 
-      dense-reading : (P : S → Ω♯ (ℓ-suc ℓ)) (p : S) → N (N P) p ≡ Dense P p
-      dense-reading P p = Ω♯≡ (regularize-dense P p) (dense-regularize P p)
+    principal-dense : (u : Pt completion) → ⟨ Nonzero u ⟩♯
+      → ⟨ ∃̄[ p ∶ S ] Positive B z p ∧̃ (principal p ≤ᴮ u) ⟩♯
+    principal-dense u nonzero = byCases (∃̄[ p ∶ S ] p ∈ˢ fst u) (∃̄[ p ∶ S ] Positive B z p ∧̃ (principal p ≤ᴮ u))
+      (map¬¬ (λ { (p , member) → p , positive-member u p member ,
+        subst ⟨_⟩♯ (sym (principal-bound p (positive-member u p member) u)) member }))
+      λ absent → ⊥*-rec (nonzero (≤-antisym u bottom
+        (λ p member → ⊥*-rec (absent ∣ p , member ∣¬¬)) (Lattice.⊥-least Algebra.lattice u)))
 
-      principal-dense : (u : Pt completion) → ⟨ Nonzero u ⟩♯
-        → ⟨ ∃̄[ p ∶ S ] Positive B z p ∧̃ (principal p ≤ᴮ u) ⟩♯
-      principal-dense u nonzero = byCases (∃̄[ p ∶ S ] p ∈ˢ fst u) (∃̄[ p ∶ S ] Positive B z p ∧̃ (principal p ≤ᴮ u))
-        (map¬¬ (λ { (p , member) → p , positive-member u p member ,
-          subst ⟨_⟩♯ (sym (principal-bound p (positive-member u p member) u)) member }))
-        λ absent → ⊥*-rec (nonzero (≤-antisym u bottom
-          (λ p member → ⊥*-rec (absent ∣ p , member ∣¬¬)) (Lattice.⊥-least Algebra.lattice u)))
-
-      compatibility-reading : (p q : S) → ⟨ Positive B z p ⟩♯ → ⟨ Positive B z q ⟩♯
-        → Nonzero (meet (principal p) (principal q)) ≡ Compatible p q
-      compatibility-reading p q hp hq = Ω♯≡ forward (compatible-meet p q hp hq)
-        where
-        forward : ⟨ Nonzero (meet (principal p) (principal q)) ⟩♯ → ⟨ Compatible p q ⟩♯
-        forward nonzero = byCases (Compatible p q) (Compatible p q) (λ common → common)
-          λ absent → ⊥*-rec (nonzero (incompatible-meet p q hp hq absent))
+    compatibility-reading : (p q : S) → ⟨ Positive B z p ⟩♯ → ⟨ Positive B z q ⟩♯
+      → Nonzero (meet (principal p) (principal q)) ≡ Compatible p q
+    compatibility-reading p q hp hq = Ω♯≡ forward (compatible-meet p q hp hq)
+      where
+      forward : ⟨ Nonzero (meet (principal p) (principal q)) ⟩♯ → ⟨ Compatible p q ⟩♯
+      forward nonzero = byCases (Compatible p q) (Compatible p q) (λ common → common)
+        λ absent → ⊥*-rec (nonzero (incompatible-meet p q hp hq absent))
 
 module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 

@@ -41,8 +41,7 @@ module FromTheory
     module Chains = Forcing.InternalBooleanChains.WithSeparation.AtAlgebra
       𝒮 reflect Sets.extensional Sets.hasSeparation B L Cm using ( SeedMember; join; join-reading; module OnChain; Chain )
     module Decisions = Forcing.InternalBooleanDecision.WithSeparation.AtAlgebra
-      𝒮 reflect realize Sets.extensional Sets.hasSeparation B L Cm using ( ComplementOf; Decides; IsUltrafilter; Next; coded-complement-unique; complementAt; next-reading; next-unique; next-good; nextFormula; StepGood; module Extension; module WithLEM )
-    module NextValues = Decisions.WithLEM using ( next-exists )
+      𝒮 reflect realize Sets.extensional Sets.hasSeparation B L Cm using ( ComplementOf; Decides; IsUltrafilter; Next; coded-complement-unique; complementAt; next-exists; next-reading; next-unique; next-good; nextFormula; StepGood; module Extension )
 
     Joined : S → S → Ω♯ (ℓ-suc ℓ)
     Joined C H = ∀̃[ p ∶ S ]
@@ -92,7 +91,7 @@ module FromTheory
 
     step-total : (F x : S) → ⟨ x ∈ˢ B ⟩♯ → ⟨ ∃̄[ t ∶ S ] Step F x t ⟩♯
     step-total F x hx = map¬¬ (λ { (t , next) → t , ∣ C , range , ∣ H , joined-self C , next ∣¬¬ ∣¬¬ })
-      (NextValues.next-exists H (x , hx))
+      (Decisions.next-exists H (x , hx))
       where
       C = RangeValues.value F x
       H = Chains.join seed C

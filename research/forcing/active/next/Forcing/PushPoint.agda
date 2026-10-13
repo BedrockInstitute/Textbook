@@ -45,8 +45,7 @@ module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
     private
       open Density using ( reading; principal-member; principal-positive; principal-below; principal-monotone; principal-dense; compatible-from-below )
       module Completion = Density.Completion using ( principal-self; principal-bound; principal-reading; principalFormula
-        ; graphFormula; principal-total; principal-only; module Algebra; module WithClassical )
-      module Classical = Completion.WithClassical using ( regularize-dense )
+        ; graphFormula; principal-total; principal-only; regularize-dense; module Algebra )
       module Source = Forcing.ConditionOrder.AtOrder 𝒮 P T w given using ( below-refl; below-trans )
       module Target = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( below-refl; below-trans )
       module SourcePoint = Forcing.Point.AtOrder 𝒮 P T w given using ( Point; mkPoint; module FromGeneric )
@@ -128,7 +127,7 @@ module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
       recover : (p : S) → ⟨ Positive P w p ⟩♯ → ⟨ forward U (principal p) ⟩♯ → ⟨ U p ⟩♯
       recover p hp (_ , t) = rec¬¬ (U p) (λ { (q , hq , m) → rec¬¬ (U p) (λ { (r , hr , hrp) → G.upward r p hr hp (snd (snd hrp)) })
         (Pick.generic-pick (λ r → Below P T w r p) (cone p) q hq
-          (Classical.regularize-dense (λ r → Below P T w r p) q (snd (subst ⟨_⟩♯ (Completion.principal-reading p q) m)))) }) t
+          (Completion.regularize-dense (λ r → Below P T w r p) q (snd (subst ⟨_⟩♯ (Completion.principal-reading p q) m)))) }) t
 
       image-filter : Filter B R z (forward U)
       image-filter = record

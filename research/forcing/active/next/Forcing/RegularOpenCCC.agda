@@ -40,9 +40,8 @@ module FromTheory
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
-    private module Completion = Completions.AtOrder B R z order using ( principal; principal-bound; principal-nonzero; principal-self; module Algebra; module WithClassical )
+    private module Completion = Completions.AtOrder B R z order using ( principal; principal-bound; principal-dense; principal-nonzero; principal-self; module Algebra )
     private module Algebra = Completion.Algebra using ( bottom; completion; positive-member; regular )
-    private module Density = Completion.WithClassical using ( principal-dense )
 
     private
       C : S
@@ -61,7 +60,7 @@ module FromTheory
         → ⟨ ∃̄[ p ∶ S ] (p ∈ˢ B) ∧̃ ((u ∷ p ∷ []) ⊨ memberFormula) ⟩♯
       total u hu = map¬¬ (λ { (p , hp , bound) → p , fst hp ,
         bound p (Completion.principal-self p hp) })
-        (Density.principal-dense (u , fst hu)
+        (Completion.principal-dense (u , fst hu)
           (λ same → snd hu (realize u w (cong fst same))))
 
       positive : (u p : S) → ⟨ Positive C w u ⟩♯

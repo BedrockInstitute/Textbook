@@ -185,17 +185,15 @@ module WithSeparation
     Maximal F = IsFilter F ∧̃ (Proper F ∧̃
       (∀̃[ G ∶ S ] IsFilter G ⇒̃ (Proper G ⇒̃ ((F ⊆ˢ G) ⇒̃ (G ⊆ˢ F)))))
 
-    module WithLEM where
-
-      maximal-decides : (F : S) → ⟨ Maximal F ⟩♯
-        → (b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F) ⟩♯
-      maximal-decides F maximal b = byCases (fst (¬ᴮ b) ∈ˢ F) ((fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F))
-        (λ hc → ∣ inr hc ∣¬¬) λ absent → ∣ inl
-        (snd (snd maximal) (adjoin F b) (Extension.adjoin-filter b)
-          (subst ⟨_⟩♯ (sym (Extension.adjoin-proper b)) absent)
-          (Extension.adjoin-contains b) (fst b) (Extension.adjoin-generator b)) ∣¬¬
-        where
-        module Extension = OnFilter F (fst maximal) using ( adjoin-contains; adjoin-filter; adjoin-generator; adjoin-proper )
+    maximal-decides : (F : S) → ⟨ Maximal F ⟩♯
+      → (b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F) ⟩♯
+    maximal-decides F maximal b = byCases (fst (¬ᴮ b) ∈ˢ F) ((fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F))
+      (λ hc → ∣ inr hc ∣¬¬) λ absent → ∣ inl
+      (snd (snd maximal) (adjoin F b) (Extension.adjoin-filter b)
+        (subst ⟨_⟩♯ (sym (Extension.adjoin-proper b)) absent)
+        (Extension.adjoin-contains b) (fst b) (Extension.adjoin-generator b)) ∣¬¬
+      where
+      module Extension = OnFilter F (fst maximal) using ( adjoin-contains; adjoin-filter; adjoin-generator; adjoin-proper )
 
     decides-maximal : (F : S) → ⟨ IsFilter F ⟩♯ → ⟨ Proper F ⟩♯
       → ((b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F) ⟩♯) → ⟨ Maximal F ⟩♯

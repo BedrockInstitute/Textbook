@@ -90,7 +90,7 @@ module WithOperations
 
     private module Classes = Forcing.QuotientCarrier ValidName NameEquality (Q.Congruence.equivalence congruence) using ( Q; stable≡Q; representative; Rel; rel-lookup; module Structure )
     private module Carried = Classes.Structure NameMembership (λ {x} {x'} {y} → Q.Congruence.∈-left congruence {x} {x'} {y}) (λ {x} {y} {y'} → Q.Congruence.∈-right congruence {x} {y} {y'}) using ( membership; structure; value-equality; value-membership; Sat; module WithIota )
-    open Carried public using ( membership; structure; value-equality; value-membership; Sat; module WithIota )
+    open Carried public using ( Sat; module WithIota )
     open Classes public using ( Rel; rel-lookup )
 
     Carrier : Type (ℓ-suc ℓ)
@@ -98,6 +98,18 @@ module WithOperations
 
     value : ValidName → Carrier
     value = [_]
+
+    membership : Carrier → Carrier → Ω♯ (ℓ-suc ℓ)
+    membership = Carried.membership
+
+    structure : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
+    structure = Carried.structure
+
+    value-membership : (s t : ValidName) → membership (value s) (value t) ≡ NameMembership s t
+    value-membership = Carried.value-membership
+
+    value-equality : (s t : ValidName) → ZFStructure._≈ˢ_ structure (value s) (value t) ≡ NameEquality s t
+    value-equality = Carried.value-equality
 
     stable-identity : Stable≡ Carrier
     stable-identity = Classes.stable≡Q

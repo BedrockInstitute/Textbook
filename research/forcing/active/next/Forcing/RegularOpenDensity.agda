@@ -36,7 +36,6 @@ module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
 
     module Completion = Completions.AtOrder P T w given
     private module Algebra = Completion.Algebra using ( bottom; completion; lattice; meet; ≤-antisym )
-    private module Classical = Completion.WithClassical using ( compatibility-reading; principal-dense )
 
     B : S
     B = Algebra.completion
@@ -83,14 +82,14 @@ module FromZFC (model : OrdinaryZFC) (describes : DefinableDescription) where
         → ⟨ ∃̄[ p ∶ S ] Positive P w p ∧̃ Below B R z (principal p) u ⟩♯
       principal-dense u positive = map¬¬ (λ { (p , hp , bound) → p , hp ,
         principal-below p u hp (fst positive) bound })
-        (Classical.principal-dense (u , fst positive)
+        (Completion.principal-dense (u , fst positive)
           (λ same → snd positive (equality-realizes u z (cong fst same))))
 
       compatible-from-below : (p q u : S) → ⟨ Positive P w p ⟩♯ → ⟨ Positive P w q ⟩♯
         → ⟨ Below B R z u (principal p) ⟩♯ → ⟨ Below B R z u (principal q) ⟩♯
         → ⟨ Compatible P T w p q ⟩♯
       compatible-from-below p q u hp hq hup huq = subst ⟨_⟩♯
-        (Classical.compatibility-reading p q hp hq) nonzero
+        (Completion.compatibility-reading p q hp hq) nonzero
         where
         belowMeet : ⟨ (u , fst hup) ≤ᴮ Algebra.meet (Completion.principal p) (Completion.principal q) ⟩♯
         belowMeet = Lattice.∧̃-glb Algebra.lattice (Completion.principal p) (Completion.principal q)
