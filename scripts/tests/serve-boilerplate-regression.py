@@ -25,6 +25,7 @@ FIXTURES = {
     '/punctuation-regression': 'browser-punctuation-wrap.html',
     '/notes-regression': 'browser-notes.html',
     '/mathematical-notation-regression': 'browser-mathematical-notation.html',
+    '/fold-heading-regression': 'browser-fold-headings.html',
 }
 OUTCROP_FIXTURES = {
     '/projection-regression': ROOT / 'outcrop/tests/browser-projections.html',

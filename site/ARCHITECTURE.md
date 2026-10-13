@@ -93,7 +93,7 @@ completed migration scripts are not part of the build or test workflow.
 | Hover | ancestor delays, downward positioning, persistent touch, smaller/larger nodes, cleanup | lifecycle contracts; sequential browser fixtures |
 | Definitions and prose links | full page, target history, redirect identity, code/prose alignment, Prelude import section alignment, loading cancellation, theme, native navigation exceptions | modal contracts; browser regression and manual navigation |
 | Navigation | sidebar/sticky tree hit regions, drawer focus, routes, completion, tabs, languages | directory fixture and direct keyboard/click tests |
-| Content | terms, notes, QED, folds, gutters, source text, Unicode fonts, diagrams | existing renderer gates; padding/fonts fixtures; direct animations |
+| Content | terms, notes, QED, folds, gutters, source text, Unicode fonts, diagrams | existing renderer gates; padding/fonts/fold-heading fixtures; direct animations |
 | Search | cross-language prose/terms/sections/all Agda and Cubical, worker, empty/error states | index checker; direct multilingual/code search |
 | Appearance | prepaint, all palettes, independent light/dark preference, dynamic/modal inheritance | appearance fixture; direct toggle |
 | Agent layer | Ask AI, selection, passage anchors, Markdown, llms, sitemap, redirects | unit contracts; direct Ask AI and generated-link verification |

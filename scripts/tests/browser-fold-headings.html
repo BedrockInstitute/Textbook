@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Fold heading links</title>
+<style>body{font:15px/1.6 system-ui;margin:1rem}iframe{display:block;border:1px solid #888;margin-top:.5rem}pre{white-space:pre-wrap}</style>
+<h2 id="test-status">RUNNING fold heading link regression</h2>
+<p>Code links in submodule fold headings, nested one and two levels deep: desktop click opens
+the definition modal; simulated touch first opens a persistent hover whose explicit action opens
+the modal; the heading itself still toggles the fold. The desktop section requires a fine pointer.
+Simulated touch is not evidence from an iPhone.</p>
+<pre id="report"></pre><iframe title="Reader" id="reader"></iframe>
+<script>
+const frame=document.querySelector('#reader'),results=[];
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+function check(ok,name,detail){
+ results.push({ok:!!ok,name,detail});
+ document.querySelector('#report').textContent=JSON.stringify(results,null,2);
+ if(!ok)throw Error(name+': '+JSON.stringify(detail));
+}
+async function until(fn,label){for(let i=0;i<160;i++){const value=fn();if(value)return value;await pause(50)}throw Error('Timeout '+(label||fn.toString()))}
+async function load(path,touch,width,height){
+ const target=new URL(path,location.href);if(touch)target.searchParams.set('reader-test','touch');
+ frame.style.width=width+'px';frame.style.height=height+'px';
+ const loaded=new Promise(resolve=>frame.onload=resolve);frame.src=target.href;await loaded;
+ await until(()=>frame.contentDocument.documentElement.dataset.outcropReaderReady==='true'
+   &&frame.contentDocument.querySelector('.type-inspector'),'reader ready');
+ return frame.contentWindow;
+}
+const visible=(w,el)=>el&&!el.hidden&&el.getClientRects().length&&w.getComputedStyle(el).visibility!=='hidden';
+const popups=w=>[...w.document.querySelectorAll('.type-inspector, .name-hover-popup')].filter(el=>visible(w,el));
+const foldsOf=(d,node)=>[...d.querySelectorAll('details.submodule-fold')].filter(f=>f.contains(node));
+/* One semantic heading link per nesting depth whose folds are all open. */
+function headingLinks(d){
+ const out={};
+ for(const a of d.querySelectorAll('summary.submodule-fold-heading pre.Agda a[href][data-type]')){
+  if(a.classList.contains('Bound')||a.classList.contains('universe-parameter'))continue;
+  const folds=foldsOf(d,a);
+  if(!out[folds.length]&&folds.every(f=>f.open))out[folds.length]=a;
+ }
+ return out;
+}
+const tap=(w,node)=>{node.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true,pointerType:'touch'}));node.click()};
+/* A code tap is the whole touch sequence: an expression leaf commits its hover on touchend. */
+function tapCode(w,node){
+ const r=node.getBoundingClientRect(),x=r.left+2,y=r.top+2;
+ const touch=type=>{const e=new w.Event(type,{bubbles:true,cancelable:true});e.touches=type==='touchend'?[]:[{clientX:x,clientY:y}];node.dispatchEvent(e)};
+ node.dispatchEvent(new w.PointerEvent('pointerdown',{bubbles:true,pointerType:'touch'}));
+ touch('touchstart');touch('touchend');node.click();
+}
+async function closeModal(w,label){
+ w.document.querySelector('.definition-modal-close').click();
+ await until(()=>!w.document.querySelector('.definition-modal'),label+' modal closes');
+}
+async function toggleFold(w,link,label){
+ const summary=link.closest('summary'),details=summary.parentElement;
+ const content=details.querySelector(':scope > .submodule-fold-content');
+ summary.click();await pause(450);
+ check(!details.open&&details.dataset.foldExpanded==='false',label+' heading click folds the module');
+ summary.click();await pause(450);
+ check(details.open&&details.dataset.foldExpanded==='true'&&!content.style.height&&!content.style.overflow
+   &&!details.classList.contains('submodule-closing'),label+' heading click unfolds it to natural height');
+}
+async function desktop(path){
+ const w=await load(path,false,1000,780),d=w.document;
+ check(!w.matchMedia('(hover: none), (pointer: coarse)').matches,path+' desktop section runs with a fine pointer');
+ const links=headingLinks(d);
+ check(links[1]&&links[2],path+' has semantic heading links at depths 1 and 2',Object.keys(links));
+ for(const depth of [1,2]){
+  const link=links[depth],label=path+' depth '+depth+' '+link.textContent,before=w.location.href;
+  const folds=foldsOf(d,link);
+  link.scrollIntoView({block:'center'});
+  link.click();
+  await until(()=>d.querySelector('.definition-modal-frame.is-ready')||w.location.href!==before,label+' click result');
+  check(w.location.href===before&&d.querySelector('.definition-modal-frame.is-ready'),label+' desktop click opens the definition modal in place');
+  check(folds.every(f=>f.open),label+' link click leaves its folds open');
+  await closeModal(w,label);
+  await toggleFold(w,link,label);
+ }
+}
+async function touch(path){
+ const w=await load(path,true,390,844),d=w.document;
+ check(w.matchMedia('(hover: none), (pointer: coarse)').matches,path+' touch section uses the compact pointer');
+ const links=headingLinks(d);
+ check(links[1]&&links[2],path+' touch page has heading links at depths 1 and 2',Object.keys(links));
+ for(const depth of [1,2]){
+  const link=links[depth],label=path+' touch depth '+depth+' '+link.textContent,before=w.location.href;
+  const folds=foldsOf(d,link);
+  link.scrollIntoView({block:'center'});
+  tapCode(w,link);
+  check(w.location.href===before&&!d.querySelector('.definition-modal'),label+' first tap neither navigates nor opens a modal');
+  check(folds.every(f=>f.open),label+' link tap leaves its folds open');
+  const action=await until(()=>popups(w).map(p=>p.querySelector('.type-definition-link:not([hidden])')).find(Boolean),label+' hover action');
+  await pause(700);
+  check(popups(w).length&&!d.querySelector('.definition-modal'),label+' touch hover persists');
+  tap(w,action);
+  await until(()=>d.querySelector('.definition-modal-frame.is-ready'),label+' explicit action modal');
+  check(w.location.href===before,label+' explicit hover action opens the modal in place');
+  await closeModal(w,label);
+  tapCode(w,link);
+  await until(()=>popups(w).length,label+' hover reopens');
+  const outside=[...d.querySelectorAll('article p')].find(p=>visible(w,p)&&!p.closest('.type-inspector, .name-hover-popup'));
+  tap(w,outside);await pause(300);
+  check(!popups(w).length,label+' outside touch dismisses the heading hover');
+  await toggleFold(w,link,label);
+ }
+ check(w.__mobileProbe.errors.length===0,path+' touch interactions have no unhandled errors',w.__mobileProbe.errors);
+}
+(async()=>{
+ try{
+  for(const path of ['/en/Base.DoubleNegationSheaf.html','/en/L.Hierarchy.html']){await desktop(path);await touch(path);}
+  document.querySelector('#test-status').textContent='PASS '+results.length;
+ }catch(error){document.querySelector('#test-status').textContent='FAIL '+error.message;console.error(error)}
+})();
+</script></html>

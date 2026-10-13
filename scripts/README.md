@@ -131,6 +131,7 @@ tab active. The server routes are:
 | `/projection-regression` | Outcrop's projection, vector and suffix notation, using this build's runtime |
 | `/ask-ai-regression` | Outcrop's Ask AI selection-handle and desktop drag behavior, using this build's runtime |
 | `/marked-operators-regression` | Outcrop's marked-operator face and its wrapping of tilde, macron and dot clusters, using this build's runtime |
+| `/fold-heading-regression` | Links in submodule fold headings: desktop click opens the definition modal, touch tap opens a persistent hover whose action opens the modal, and the fold still toggles |
 
 `/regression` and `/padding-regression` also post their results to `POST /results`,
 which the server prints to its log. `--modal-delay 2` can expose loading states.
