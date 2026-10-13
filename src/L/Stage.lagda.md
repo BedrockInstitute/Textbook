@@ -70,11 +70,11 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `stable∈`{.Agda} says that membership is stable.
+The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `SV.stable∈`{.Agda} says that membership is stable.
 <!--zh-->
-累积层级的稳定读法经一个私有缩写来引用；其中的引理 `stable∈`{.Agda} 说成员关系是稳定的。
+累积层级的稳定读法经一个私有缩写来引用；其中的引理 `SV.stable∈`{.Agda} 说成员关系是稳定的。
 <!--ja-->
-累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `stable∈`{.Agda} は、帰属が安定であることを述べる。
+累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `SV.stable∈`{.Agda} は、帰属が安定であることを述べる。
 <!--/-->
 
 ```agda
@@ -82,11 +82,11 @@ private module SV = V.Description.Stable {ℓ}
 ```
 
 <!--en-->
-**Lemma** (`stableIsOrd`{.Agda}) Being an ordinal is stable. Both components conclude a membership, and membership is stable by `stable∈`{.Agda}; a double negation of the ordinal property gives a double negation of each such membership.
+**Lemma** (`stableIsOrd`{.Agda}) Being an ordinal is stable. Both components conclude a membership, and membership is stable by `SV.stable∈`{.Agda}; a double negation of the ordinal property gives a double negation of each such membership.
 <!--zh-->
-**引理** (`stableIsOrd`{.Agda}) 是序数这一性质是稳定的。两个分量的结论都是成员关系，而成员关系由 `stable∈`{.Agda} 是稳定的；序数性质的双重否定给出每个这样的成员关系的双重否定。
+**引理** (`stableIsOrd`{.Agda}) 是序数这一性质是稳定的。两个分量的结论都是成员关系，而成员关系由 `SV.stable∈`{.Agda} 是稳定的；序数性质的双重否定给出每个这样的成员关系的双重否定。
 <!--ja-->
-**補題** (`stableIsOrd`{.Agda}) 順序数であることは安定である。二つの成分の結論はどちらも帰属であり、帰属は `stable∈`{.Agda} により安定である。順序数であることの二重否定から、そのような帰属のそれぞれの二重否定が得られる。
+**補題** (`stableIsOrd`{.Agda}) 順序数であることは安定である。二つの成分の結論はどちらも帰属であり、帰属は `SV.stable∈`{.Agda} により安定である。順序数であることの二重否定から、そのような帰属のそれぞれの二重否定が得られる。
 <!--/-->
 
 ```agda
@@ -531,11 +531,11 @@ module _ (ds : Description ℓ) where
 ```
 
 <!--en-->
-The search runs over the members of a stage. The function `elt`{.Agda} turns a member of the presentation of `Lset σ`{.Agda} into a constructible set, and the sheaf existential `∃̃`{.Agda} is opened for the statement below.
+The search runs over the members of a stage. The function `elt`{.Agda} turns a member of the presentation of `Lset σ`{.Agda} into a constructible set, and the sheaf existential `∃̃[∶]-syntax`{.Agda} is opened for the statement below.
 <!--zh-->
-搜索在一个[层]{.term-ref #stage}的成员中进行。函数 `elt`{.Agda} 把 `Lset σ`{.Agda} 的呈现中的成员变成可构造集合；为了下面的陈述，打开层化存在量化 `∃̃`{.Agda}。
+搜索在一个[层]{.term-ref #stage}的成员中进行。函数 `elt`{.Agda} 把 `Lset σ`{.Agda} 的呈现中的成员变成可构造集合；为了下面的陈述，打开层化存在量化 `∃̃[∶]-syntax`{.Agda}。
 <!--ja-->
-探索は一つの段階の要素の上で行う。関数 `elt`{.Agda} は、`Lset σ`{.Agda} の提示の要素を構成可能な集合に変える。下の主張のために、層化存在量化 `∃̃`{.Agda} を開く。
+探索は一つの段階の要素の上で行う。関数 `elt`{.Agda} は、`Lset σ`{.Agda} の提示の要素を構成可能な集合に変える。下の主張のために、層化存在量化 `∃̃[∶]-syntax`{.Agda} を開く。
 <!--/-->
 
 ```agda

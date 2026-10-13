@@ -113,15 +113,15 @@ open ToL public using ( liftFo; Δ₀-liftFo )
 <!--en-->
 ## The transfer theorem
 
-Let `φ`{.Agda} be a formula over `V♯`{.Agda} with `n`{.Agda} free variables, let `h`{.Agda} certify that all its constants are constructible, and let it be Δ₀. For an environment `γ`{.Agda} of elements of `S`{.Agda}, the theorem states that the relabelled formula `liftFo φ h`{.Agda} is satisfied in `L` exactly as `φ`{.Agda} is satisfied in the hierarchy, with the environment read through first projections. The statement is a path of truth values in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, not merely a logical equivalence.
+Let `φ`{.Agda} be a formula over `V♯`{.Agda} with `n`{.Agda} free variables, let `h`{.Agda} certify that all its constants are constructible, and let it be Δ₀. For an environment `γ`{.Agda} of elements of `S`{.Agda}, the theorem states that the relabelled formula `liftFo φ h`{.Agda} is satisfied in `L` exactly as `φ`{.Agda} is satisfied in the hierarchy, with the environment read through first projections. The statement is a path between null propositions one level up, not merely a logical equivalence.
 <!--zh-->
 ## 转移定理
 
-设 `φ`{.Agda} 是 `V♯`{.Agda} 上带 `n`{.Agda} 个自由变元的公式，`h`{.Agda} 证明它的所有常元都是可构造的，并设它是 Δ₀ 的。对 `S`{.Agda} 中元素组成的环境 `γ`{.Agda}，定理断言：改名后的公式 `liftFo φ h`{.Agda} 在 `L` 中的满足情况，与 `φ`{.Agda} 在[层级]{.term-ref #hierarchy}中的满足情况相同，其中环境经第一投影读出。这个陈述是`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中真值之间的路径，而不仅是逻辑等价。
+设 `φ`{.Agda} 是 `V♯`{.Agda} 上带 `n`{.Agda} 个自由变元的公式，`h`{.Agda} 证明它的所有常元都是可构造的，并设它是 Δ₀ 的。对 `S`{.Agda} 中元素组成的环境 `γ`{.Agda}，定理断言：改名后的公式 `liftFo φ h`{.Agda} 在 `L` 中的满足情况，与 `φ`{.Agda} 在[层级]{.term-ref #hierarchy}中的满足情况相同，其中环境经第一投影读出。这个陈述是高一级的零化命题之间的路径，而不仅是逻辑等价。
 <!--ja-->
 ## 転送定理
 
-`φ`{.Agda} を `V♯`{.Agda} 上の自由変数 `n`{.Agda} 個の論理式とし、`h`{.Agda} をその定数がすべて構成可能であることの証明書、さらにそれは Δ₀ であるとする。`S`{.Agda} の要素からなる環境 `γ`{.Agda} に対して、定理は次を主張する。改名後の論理式 `liftFo φ h`{.Agda} の `L` での充足は、`φ`{.Agda} の階層での充足と同じであり、環境は第一射影を通して読まれる。この主張は`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値の間のパスであり、単なる論理的同値ではない。
+`φ`{.Agda} を `V♯`{.Agda} 上の自由変数 `n`{.Agda} 個の論理式とし、`h`{.Agda} をその定数がすべて構成可能であることの証明書、さらにそれは Δ₀ であるとする。`S`{.Agda} の要素からなる環境 `γ`{.Agda} に対して、定理は次を主張する。改名後の論理式 `liftFo φ h`{.Agda} の `L` での充足は、`φ`{.Agda} の階層での充足と同じであり、環境は第一射影を通して読まれる。この主張は一つ上の零化命題の間のパスであり、単なる論理的同値ではない。
 <!--/-->
 
 <!--en-->

@@ -137,11 +137,11 @@ extensionalZ {a} {b} h = extensionality a b
 ```
 
 <!--en-->
-**Lemma** (`foundationZ`{.Agda}) Foundation asks for the sheafified well-foundedness `WellFounded♯`{.Agda} of the stable membership at level `ℓ`{.Agda}. The hierarchy chapter proved it for its own membership (`foundationV`{.Agda}), and the two relations have the same proofs. An accessibility proof for the one relation is turned into one for the other by induction on accessibility (`ElimProp.elim`{.Agda}): a stable predecessor is a predecessor after `Stable.∈→`{.Agda}, and a gluing is sent to a gluing.
+**Lemma** (`foundationZ`{.Agda}) Foundation asks for the sheafified well-foundedness `Reading.WellFounded♯`{.Agda} of the stable membership at level `ℓ`{.Agda}. The hierarchy chapter proved it for its own membership (`foundationV`{.Agda}), and the two relations have the same proofs. An accessibility proof for the one relation is turned into one for the other by induction on accessibility (`Hierarchy.ElimProp.elim`{.Agda}): a stable predecessor is a predecessor after `Stable.∈→`{.Agda}, and a gluing is sent to a gluing.
 <!--zh-->
-**引理** (`foundationZ`{.Agda}) 基础公理要求稳定成员关系在等级 `ℓ`{.Agda} 上的层化良基性 `WellFounded♯`{.Agda}。累积层级一章对它自己的成员关系证明了这一点 (`foundationV`{.Agda})，而两个关系有相同的证明。对可及性作归纳 (`ElimProp.elim`{.Agda})，就把一个关系的可及性证明变成另一个关系的：稳定的前驱经 `Stable.∈→`{.Agda} 成为前驱，粘合被送到粘合。
+**引理** (`foundationZ`{.Agda}) 基础公理要求稳定成员关系在等级 `ℓ`{.Agda} 上的层化良基性 `Reading.WellFounded♯`{.Agda}。累积层级一章对它自己的成员关系证明了这一点 (`foundationV`{.Agda})，而两个关系有相同的证明。对可及性作归纳 (`Hierarchy.ElimProp.elim`{.Agda})，就把一个关系的可及性证明变成另一个关系的：稳定的前驱经 `Stable.∈→`{.Agda} 成为前驱，粘合被送到粘合。
 <!--ja-->
-**補題** (`foundationZ`{.Agda}) 基礎の公理は、安定な帰属のレベル `ℓ`{.Agda} での層化された整礎性 `WellFounded♯`{.Agda} を求める。累積階層の章は自分の帰属についてそれを証明しており (`foundationV`{.Agda})、二つの関係は同じ証明をもつ。到達可能性についての帰納法 (`ElimProp.elim`{.Agda}) で、一方の関係の到達可能性の証明を他方のものに変える。安定な先行者は `Stable.∈→`{.Agda} によって先行者となり、貼り合わせは貼り合わせへ送られる。
+**補題** (`foundationZ`{.Agda}) 基礎の公理は、安定な帰属のレベル `ℓ`{.Agda} での層化された整礎性 `Reading.WellFounded♯`{.Agda} を求める。累積階層の章は自分の帰属についてそれを証明しており (`foundationV`{.Agda})、二つの関係は同じ証明をもつ。到達可能性についての帰納法 (`Hierarchy.ElimProp.elim`{.Agda}) で、一方の関係の到達可能性の証明を他方のものに変える。安定な先行者は `Stable.∈→`{.Agda} によって先行者となり、貼り合わせは貼り合わせへ送られる。
 <!--/-->
 
 ```agda
@@ -856,11 +856,11 @@ The chapter on set constructions provides the union `⋃_`{.Agda} and the power 
 ```
 
 <!--en-->
-**Lemma** (`powerZ`{.Agda}) The set `𝒫V a`{.Agda} realizes the inclusion `x ⊆ˢ a`{.Agda} of the stable reading, a function between stable memberships. The laws `power→`{.Agda} and `power←`{.Agda} relate membership in `𝒫V a`{.Agda} to the inclusion of membership types, and the read lemmas convert each membership.
+**Lemma** (`powerZ`{.Agda}) The set `𝒫V a`{.Agda} realizes the condition of being included in `a`{.Agda} in the stable reading (`Model._⊆ˢ_`{.Agda}), a function between stable memberships. The laws `power→`{.Agda} and `power←`{.Agda} relate membership in `𝒫V a`{.Agda} to the inclusion of membership types, and the read lemmas convert each membership.
 <!--zh-->
-**引理** (`powerZ`{.Agda}) 集合 `𝒫V a`{.Agda} 实现稳定读法中的包含 `x ⊆ˢ a`{.Agda}，即稳定成员关系之间的函数。规律 `power→`{.Agda} 与 `power←`{.Agda} 把属于 `𝒫V a`{.Agda} 的成员关系与成员关系类型之间的包含联系起来，读取引理转换每一个成员关系。
+**引理** (`powerZ`{.Agda}) 集合 `𝒫V a`{.Agda} 实现稳定读法中「包含于 `a`{.Agda}」这一条件 (`Model._⊆ˢ_`{.Agda})，即稳定成员关系之间的函数。规律 `power→`{.Agda} 与 `power←`{.Agda} 把属于 `𝒫V a`{.Agda} 的成员关系与成员关系类型之间的包含联系起来，读取引理转换每一个成员关系。
 <!--ja-->
-**補題** (`powerZ`{.Agda}) 集合 `𝒫V a`{.Agda} は安定な読み方の包含 `x ⊆ˢ a`{.Agda}、すなわち安定な帰属の間の関数を実現する。法則 `power→`{.Agda} と `power←`{.Agda} は `𝒫V a`{.Agda} への帰属を帰属の型の包含に結びつけ、読み取りの補題が各帰属を変換する。
+**補題** (`powerZ`{.Agda}) 集合 `𝒫V a`{.Agda} は、安定な読み方で `a`{.Agda} に含まれるという条件 (`Model._⊆ˢ_`{.Agda})、すなわち安定な帰属の間の関数を実現する。法則 `power→`{.Agda} と `power←`{.Agda} は `𝒫V a`{.Agda} への帰属を帰属の型の包含に結びつけ、読み取りの補題が各帰属を変換する。
 <!--/-->
 
 ```agda

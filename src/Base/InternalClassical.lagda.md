@@ -1065,19 +1065,19 @@ Both rows follow the principle of the chapter on double-negation sheaves: a conn
 <!--en-->
 ## Extraction one level up
 
-The preceding chapter took the unique element of a sheaf out of a sheaf existential (`extract`{.Agda}). In the stable reading, existence is irrefutability, and the same question becomes: when does an irrefutable existence of a uniquely described element give that element as data? For a set whose paths are stable propositions, the answer is the sheaf condition at the level of the set itself.
+The preceding chapter took the unique element of a sheaf out of a sheaf existential. In the stable reading, existence is irrefutability, and the same question becomes: when does an irrefutable existence of a uniquely described element give that element as data? For a set whose paths are stable propositions, the answer is the sheaf condition at the level of the set itself.
 
 **Definition** (`Stable≡`{.Agda}) A type has stable identity when each of its path types satisfies double-negation elimination: two elements that are not unequal are equal.
 <!--zh-->
 ## 高一级的提取
 
-上一章从层化存在量化中取出了[层]{.term-ref #sheaf}的唯一元素 (`extract`{.Agda})。在稳定读法中，存在就是不可反驳，同一个问题于是变成：被唯一刻画的元素的不可反驳存在，何时把这个元素作为数据给出？对路径都是稳定命题的集合，答案是集合自身等级上的[层]{.term-ref #sheaf}条件。
+上一章从层化存在量化中取出了[层]{.term-ref #sheaf}的唯一元素。在稳定读法中，存在就是不可反驳，同一个问题于是变成：被唯一刻画的元素的不可反驳存在，何时把这个元素作为数据给出？对路径都是稳定命题的集合，答案是集合自身等级上的[层]{.term-ref #sheaf}条件。
 
 **定义** (`Stable≡`{.Agda}) 若一个类型的每个路径类型都满足双重否定消除，就说它有稳定的相等：不是不相等的两个元素相等。
 <!--ja-->
 ## 一つ上のレベルでの抽出
 
-前章は、層の一意な元を層化存在量化から取り出した (`extract`{.Agda})。安定な読み方では存在は反論不能性であり、同じ問いは次のようになる。一意に記述される元の反論不能な存在は、いつその元をデータとして与えるか。パスが安定な命題である集合については、答えは集合自身のレベルでの層条件である。
+前章は、層の一意な元を層化存在量化から取り出した。安定な読み方では存在は反論不能性であり、同じ問いは次のようになる。一意に記述される元の反論不能な存在は、いつその元をデータとして与えるか。パスが安定な命題である集合については、答えは集合自身のレベルでの層条件である。
 
 **定義** (`Stable≡`{.Agda}) 型のすべてのパス型が二重否定除去を満たすとき、その型は安定な相等をもつという。等しくないことのない二つの元は等しい。
 <!--/-->

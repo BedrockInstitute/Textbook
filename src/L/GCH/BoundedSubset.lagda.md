@@ -313,11 +313,11 @@ To count the start set we need the same union presented inside the constructible
 ```
 
 <!--en-->
-**Lemma** (`Xʟ-eq`{.Agda}) The internal union `Xʟ`{.Agda} has the same underlying set as `X`{.Agda}. **Proof** By extensionality of `V♯`{.Agda} (`extensionalV`{.Agda}) it suffices to compare memberships, and two truth values in `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} are equal when each implies the other (`hProp♯≡`{.Agda}). So we prove the two implications `fwd`{.Agda} and `bwd`{.Agda}.
+**Lemma** (`Xʟ-eq`{.Agda}) The internal union `Xʟ`{.Agda} has the same underlying set as `X`{.Agda}. **Proof** By extensionality of `V♯`{.Agda} (`extensionalV`{.Agda}) it suffices to compare memberships, and two null propositions one level up are equal when each implies the other (`hProp♯≡`{.Agda}). So we prove the two implications `fwd`{.Agda} and `bwd`{.Agda}.
 <!--zh-->
-**引理** (`Xʟ-eq`{.Agda}) 内部并 `Xʟ`{.Agda} 与 `X`{.Agda} 有相同的底层集合。**证明** 由 `V♯`{.Agda} 的外延性 (`extensionalV`{.Agda})，只需比较成员关系，而 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的两个真值若互相蕴涵则相等 (`hProp♯≡`{.Agda})。所以我们证明两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
+**引理** (`Xʟ-eq`{.Agda}) 内部并 `Xʟ`{.Agda} 与 `X`{.Agda} 有相同的底层集合。**证明** 由 `V♯`{.Agda} 的外延性 (`extensionalV`{.Agda})，只需比较成员关系，而两个高一级的零化命题若互相蕴涵则相等 (`hProp♯≡`{.Agda})。所以我们证明两个蕴涵 `fwd`{.Agda} 与 `bwd`{.Agda}。
 <!--ja-->
-**補題** (`Xʟ-eq`{.Agda}) 内部の合併 `Xʟ`{.Agda} は `X`{.Agda} と基礎となる集合が等しい。**証明** `V♯`{.Agda} の外延性 (`extensionalV`{.Agda}) により、所属を比べれば十分であり、`hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の二つの真理値は互いに他を含意すれば等しい (`hProp♯≡`{.Agda})。そこで二つの含意 `fwd`{.Agda} と `bwd`{.Agda} を示す。
+**補題** (`Xʟ-eq`{.Agda}) 内部の合併 `Xʟ`{.Agda} は `X`{.Agda} と基礎となる集合が等しい。**証明** `V♯`{.Agda} の外延性 (`extensionalV`{.Agda}) により、所属を比べれば十分であり、一つ上の二つの零化命題は互いに他を含意すれば等しい (`hProp♯≡`{.Agda})。そこで二つの含意 `fwd`{.Agda} と `bwd`{.Agda} を示す。
 <!--/-->
 
 ```agda

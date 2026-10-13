@@ -66,11 +66,11 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `stable∈`{.Agda} says that membership is stable.
+The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `SV.stable∈`{.Agda} says that membership is stable.
 <!--zh-->
-累积层级的稳定读法经一个私有缩写来引用；其中的引理 `stable∈`{.Agda} 说成员关系是稳定的。
+累积层级的稳定读法经一个私有缩写来引用；其中的引理 `SV.stable∈`{.Agda} 说成员关系是稳定的。
 <!--ja-->
-累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `stable∈`{.Agda} は、帰属が安定であることを述べる。
+累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `SV.stable∈`{.Agda} は、帰属が安定であることを述べる。
 <!--/-->
 
 ```agda
@@ -182,11 +182,11 @@ stable⊨ : ∀ {n} (φ : Formula S n) (γ : Vec S n) → ((⟨ γ ⊨ φ ⟩♯
 ```
 
 <!--en-->
-**Proof** By induction on `φ`{.Agda}. The atomic formulas are membership, stable by `stable∈`{.Agda}, and equality, stable by `stable≡V♯`{.Agda}; both are read on the underlying sets.
+**Proof** By induction on `φ`{.Agda}. The atomic formulas are membership, stable by `SV.stable∈`{.Agda}, and equality, stable by `stable≡V♯`{.Agda}; both are read on the underlying sets.
 <!--zh-->
-**证明** 对 `φ`{.Agda} 归纳。原子公式是成员关系与等词，分别由 `stable∈`{.Agda} 与 `stable≡V♯`{.Agda} 知其稳定；两者都在[底层]{.gloss}集合上读取。
+**证明** 对 `φ`{.Agda} 归纳。原子公式是成员关系与等词，分别由 `SV.stable∈`{.Agda} 与 `stable≡V♯`{.Agda} 知其稳定；两者都在[底层]{.gloss}集合上读取。
 <!--ja-->
-**証明** `φ`{.Agda} についての帰納による。原子論理式は帰属と等号であり、それぞれ `stable∈`{.Agda} と `stable≡V♯`{.Agda} により安定である。どちらも基礎の集合で読む。
+**証明** `φ`{.Agda} についての帰納による。原子論理式は帰属と等号であり、それぞれ `SV.stable∈`{.Agda} と `stable≡V♯`{.Agda} により安定である。どちらも基礎の集合で読む。
 <!--/-->
 
 ```agda
@@ -224,11 +224,11 @@ stable⊨ (∃̇ φ) γ nn = stable∃L ds (λ x → (x ∷ γ) ⊨ φ) (λ x �
 ```
 
 <!--en-->
-For the bounded existential the body is a conjunction: membership in the bound, stable by `stable∈`{.Agda}, and the satisfaction of the body.
+For the bounded existential the body is a conjunction: membership in the bound, stable by `SV.stable∈`{.Agda}, and the satisfaction of the body.
 <!--zh-->
-对有界存在量词，主体是一个合取：界中的成员关系由 `stable∈`{.Agda} 是稳定的，另一项是主体的满足。
+对有界存在量词，主体是一个合取：界中的成员关系由 `SV.stable∈`{.Agda} 是稳定的，另一项是主体的满足。
 <!--ja-->
-有界な存在量化子では、本体は連言である。上界への帰属は `stable∈`{.Agda} により安定であり、もう一方は本体の充足である。
+有界な存在量化子では、本体は連言である。上界への帰属は `SV.stable∈`{.Agda} により安定であり、もう一方は本体の充足である。
 <!--/-->
 
 ```agda

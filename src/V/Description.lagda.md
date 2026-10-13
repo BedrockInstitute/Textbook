@@ -69,15 +69,15 @@ stable≡V♯ x y = null→stableˢ (Path♯ x y) (locallySmall x y) (nullPath x
 <!--en-->
 ## The stable structure
 
-The hierarchy chapter made `V♯`{.Agda} a structure `𝒮ᵥ`{.Agda} whose truth values are the null propositions `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, tested at level `ℓ`{.Agda}. The stable reading needs a second structure on the same carrier, with truth values in `Ω♯ (ℓ-suc ℓ)`{.Agda}. Its names are collected in the module `Stable`{.Agda}, which fixes the level `ℓ`{.Agda}; outside the module they are written with the prefix, as in `Stable.𝒮ᵥ`{.Agda}, which keeps them apart from the names of the hierarchy chapter.
+The hierarchy chapter made `V♯`{.Agda} a structure `𝒮ᵥ`{.Agda} whose truth values are the null propositions one level up, tested at level `ℓ`{.Agda}. The stable reading needs a second structure on the same carrier, with truth values in `Ω♯ (ℓ-suc ℓ)`{.Agda}. Its names are collected in the module `Stable`{.Agda}, which fixes the level `ℓ`{.Agda}; outside the module they are written with the prefix, as in `Stable.𝒮ᵥ`{.Agda}, which keeps them apart from the names of the hierarchy chapter.
 <!--zh-->
 ## 稳定结构
 
-累积层级一章把 `V♯`{.Agda} 做成结构 `𝒮ᵥ`{.Agda}，其真值是在等级 `ℓ`{.Agda} 上检验的零化命题 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}。稳定读法需要同一载体上的第二个结构，其真值位于 `Ω♯ (ℓ-suc ℓ)`{.Agda}。它的名字都收在固定等级 `ℓ`{.Agda} 的模块 `Stable`{.Agda} 中；在模块之外，这些名字带着前缀书写，例如 `Stable.𝒮ᵥ`{.Agda}，从而与累积层级一章的名字区分开。
+累积层级一章把 `V♯`{.Agda} 做成结构 `𝒮ᵥ`{.Agda}，其真值是在等级 `ℓ`{.Agda} 上检验的高一级零化命题。稳定读法需要同一载体上的第二个结构，其真值位于 `Ω♯ (ℓ-suc ℓ)`{.Agda}。它的名字都收在固定等级 `ℓ`{.Agda} 的模块 `Stable`{.Agda} 中；在模块之外，这些名字带着前缀书写，例如 `Stable.𝒮ᵥ`{.Agda}，从而与累积层级一章的名字区分开。
 <!--ja-->
 ## 安定な構造
 
-累積階層の章は `V♯`{.Agda} を、レベル `ℓ`{.Agda} で検査される零化命題 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} を真理値とする構造 `𝒮ᵥ`{.Agda} にした。安定な読み方には、同じ台の上の、`Ω♯ (ℓ-suc ℓ)`{.Agda} に真理値をとる第二の構造が要る。その名前はレベル `ℓ`{.Agda} を固定するモジュール `Stable`{.Agda} にまとめる。モジュールの外では `Stable.𝒮ᵥ`{.Agda} のように接頭辞をつけて書き、累積階層の章の名前と区別する。
+累積階層の章は `V♯`{.Agda} を、レベル `ℓ`{.Agda} で検査される一つ上の零化命題を真理値とする構造 `𝒮ᵥ`{.Agda} にした。安定な読み方には、同じ台の上の、`Ω♯ (ℓ-suc ℓ)`{.Agda} に真理値をとる第二の構造が要る。その名前はレベル `ℓ`{.Agda} を固定するモジュール `Stable`{.Agda} にまとめる。モジュールの外では `Stable.𝒮ᵥ`{.Agda} のように接頭辞をつけて書き、累積階層の章の名前と区別する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -89,11 +89,11 @@ module Stable {ℓ : Level} where
 <div class="submodule-fold-content">
 
 <!--en-->
-Membership in the hierarchy chapter is the null proposition `x ∈ y`{.Agda} of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, and `x ∈ᵗ y`{.Agda} is its underlying type. That type is taken from the truth-value view of the structure `V.Hierarchy.𝒮ᵥ`{.Agda}; the module defines its own membership below, so it refers to that structure by its full name.
+Membership in the hierarchy chapter is the null proposition `x ∈ y`{.Agda} one level up, and `x ∈ᵗ y`{.Agda} is its underlying type. That type is taken from the truth-value view of the structure `V.Hierarchy.𝒮ᵥ`{.Agda}; the module defines its own membership below, so it refers to that structure by its full name.
 <!--zh-->
-在累积层级一章中，成员关系是 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 中的零化命题 `x ∈ y`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是它的底层类型。这个类型取自结构 `V.Hierarchy.𝒮ᵥ`{.Agda} 的真值视图；由于本模块在下面定义自己的成员关系，它用全名引用那个结构。
+在累积层级一章中，成员关系是高一级的零化命题 `x ∈ y`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是它的底层类型。这个类型取自结构 `V.Hierarchy.𝒮ᵥ`{.Agda} 的真值视图；由于本模块在下面定义自己的成员关系，它用全名引用那个结构。
 <!--ja-->
-累積階層の章では、帰属は `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の零化命題 `x ∈ y`{.Agda} であり、`x ∈ᵗ y`{.Agda} はその基礎型である。この型は構造 `V.Hierarchy.𝒮ᵥ`{.Agda} の真理値の見方から取る。このモジュールは以下で自分の帰属を定義するので、その構造を完全な名前で参照する。
+累積階層の章では、帰属は一つ上の零化命題 `x ∈ y`{.Agda} であり、`x ∈ᵗ y`{.Agda} はその基礎型である。この型は構造 `V.Hierarchy.𝒮ᵥ`{.Agda} の真理値の見方から取る。このモジュールは以下で自分の帰属を定義するので、その構造を完全な名前で参照する。
 <!--/-->
 
 ```agda
