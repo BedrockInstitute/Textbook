@@ -1,14 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.NoNewOrdinals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.NoNewOrdinals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_; ∀̇_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name; Support )
@@ -34,24 +33,24 @@ import Forcing.WellOrder
 import Forcing.OrdinalSubsetCases
 import Forcing.OrdinalRanks
 import Forcing.NameValueGraphs
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 private module SourceOrdinals = Forcing.OrdinalSyntax 𝒮 using ( Ordinal )
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasPair; hasSeparation; hasUnion )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( hasHulls )
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model sheafS nr using ( member-ordinal )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( hasHulls )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model describes using ( member-ordinal )
   private module Operations = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range )
   private module Names = Forcing.Names.WithEquality 𝒮 equality-reflects equality-realizes using ( support-entry )
-  private module Ranks = Forcing.OrdinalRanks.FromZFC 𝒮 model sheafS nr using ( module AtHull )
-  private module Values = Forcing.NameValueGraphs.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
+  private module Ranks = Forcing.OrdinalRanks.FromZFC 𝒮 model describes using ( module AtHull )
+  private module Values = Forcing.NameValueGraphs.FromZFC 𝒮 model describes using ( module AtGeneric )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
-    (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
+    (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Sequences = Values.AtGeneric B R z order U generic using ( Value; module AtBase; module Choice; module Extension )
     module Extension = Sequences.Extension using ( sheafQ; Carrier; ValidName; membership; modelsZF; representative; structure; value; value-entry-reading; value-membership )
@@ -65,17 +64,17 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       target-ZF : Forcing.OrdinaryTheory.ModelsZF Extension.structure
       target-ZF = Extension.modelsZF
 
-    private module Target = Forcing.OrdinaryOrdinals.FromZFC Extension.structure target-model Extension.sheafQ nr using ( member-ordinal )
-    private module TargetInduction = Forcing.OrdinaryInduction.FromZFC Extension.structure target-model Extension.sheafQ nr using ( membership-induction )
+    private module Target = Forcing.OrdinaryOrdinals.FromZFC Extension.structure target-model Extension.sheafQ using ( member-ordinal )
+    private module TargetInduction = Forcing.OrdinaryInduction.FromZFC Extension.structure target-model Extension.sheafQ using ( membership-induction )
     private module Entries = Forcing.EntryInduction.WithInduction Extension.structure TargetInduction.membership-induction using ( entry-induction )
-    private module Semantics = FOL.Semantics.At Extension.structure (sheafTruth _) Extension.Carrier id using ( _⊨_ )
-    private module TargetSets = FOL.ZFModel Extension.structure using ( _⊆ˢ_ )
+    private module Semantics = FOL.Semantics.At Extension.structure (stableTruth _) Extension.Carrier id using ( _⊨_ )
+    private module TargetSets = FOL.ZFModel Extension.structure stableTruth using ( _⊆ˢ_ )
 
     private
       subset-cases : (x y : Extension.Carrier) → ⟨ TargetOrdinals.Ordinal x ⟩♯
         → ⟨ TargetOrdinals.Ordinal y ⟩♯ → ⟨ TargetSets._⊆ˢ_ x y ⟩♯
-        → ⟨ Model._≈ˢ_ x y ∨̃ Model._∈ˢ_ x y ⟩♯
-      subset-cases = Forcing.OrdinalSubsetCases.FromZFC.subset-cases Extension.structure target-model Extension.sheafQ nr
+        → ⟨ Model._≈ˢ_ x y ∨̄ Model._∈ˢ_ x y ⟩♯
+      subset-cases = Forcing.OrdinalSubsetCases.FromZFC.subset-cases Extension.structure target-model Extension.sheafQ
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
@@ -91,7 +90,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
             (Codes.entryAt (suc (suc zero)) zero (suc (suc (suc (suc (suc zero))))) ⇒̇
               (TargetOrdinals.ordinalAt (suc zero) ⇒̇ Forcing.WellOrder.subsetAt Extension.structure (suc zero) zero))))
 
-        Bound : (A F : S) → Extension.Carrier → Extension.Carrier → Ω♯⁺ ℓ
+        Bound : (A F : S) → Extension.Carrier → Extension.Carrier → Ω♯ (ℓ-suc ℓ)
         Bound A F V a = (Model._∈ˢ_ a (embed A)) ⇒̃ (∀̃[ y ∶ Extension.Carrier ] ∀̃[ β ∶ Extension.Carrier ]
           Codes.Entry a y V ⇒̃ (Codes.Entry a β (embed F) ⇒̃
             (TargetOrdinals.Ordinal y ⇒̃ TargetSets._⊆ˢ_ y β)))
@@ -110,8 +109,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
         private
           typed : ⟨ Relation D (Operations.range F) F ⟩♯
-          typed q hq = map♯ (λ { (x , rest) → x , map♯ (λ { (r , hx , pair) → r , hx ,
-            Operations.entry-range F x r ∣ q , hq , pair ∣♯ , pair }) rest }) (fst (fst complete) q hq)
+          typed q hq = map¬¬ (λ { (x , rest) → x , map¬¬ (λ { (r , hx , pair) → r , hx ,
+            Operations.entry-range F x r ∣ q , hq , pair ∣¬¬ , pair }) rest }) (fst (fst complete) q hq)
 
         module AtSupport (A : S) (includes : (s : S) → ⟨ s ∈ˢ A ⟩♯ → ⟨ s ∈ˢ D ⟩♯)
           (supported : ⟨ Support B A ⟩♯) (V : Extension.Carrier)
@@ -120,20 +119,20 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           private
             value-entry : (s : S) → ⟨ s ∈ˢ A ⟩♯ → (y : Extension.Carrier)
               → ⟨ Sequences.Value s y ⟩♯ → ⟨ Codes.Entry (embed s) y V ⟩♯
-            value-entry s hs y valued = subst ⟨_⟩♯ (sym (reading (embed s) y)) ∣ s , hs , refl , valued ∣♯
+            value-entry s hs y valued = subst ⟨_⟩♯ (sym (reading (embed s) y)) ∣ s , hs , refl , valued ∣¬¬
 
             recover-value : (s : S) (y : Extension.Carrier)
               → ⟨ Codes.Entry (embed s) y V ⟩♯ → ⟨ Sequences.Value s y ⟩♯
-            recover-value s y entry = recΩ (Sequences.Value s y)
+            recover-value s y entry = rec¬¬ (Sequences.Value s y)
               (λ { (t , ht , same , valued) → subst (λ t → ⟨ Sequences.Value t y ⟩♯)
                 (Ground.injective t s same) valued }) (subst ⟨_⟩♯ (reading (embed s) y) entry)
 
             step : (a : Extension.Carrier)
               → ((v c : Extension.Carrier) → ⟨ Codes.Entry v c a ⟩♯ → ⟨ Bound A F V v ⟩♯)
               → ⟨ Bound A F V a ⟩♯
-            step a ih ha y β ay aβ ordinal = recΩ (TargetSets._⊆ˢ_ y β)
-              (λ { (s , hs , same) → recΩ (TargetSets._⊆ˢ_ y β)
-                (λ { (t , rest) → recΩ (TargetSets._⊆ˢ_ y β)
+            step a ih ha y β ay aβ ordinal = rec¬¬ (TargetSets._⊆ˢ_ y β)
+              (λ { (s , hs , same) → rec¬¬ (TargetSets._⊆ˢ_ y β)
+                (λ { (t , rest) → rec¬¬ (TargetSets._⊆ˢ_ y β)
                   (λ { (γ , rankT , input , output) → subst
                     (λ β → ⟨ TargetSets._⊆ˢ_ y β ⟩♯) output
                     (bound s hs y (recover-value s y (subst (λ a → ⟨ Codes.Entry a y V ⟩♯) (sym same) ay))
@@ -146,9 +145,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
                 → ⟨ Sequences.Value s y ⟩♯ → (γ : S) → ⟨ Entry s γ F ⟩♯ → ⟨ TargetOrdinals.Ordinal y ⟩♯
                 → ((v c : Extension.Carrier) → ⟨ Codes.Entry v c (embed s) ⟩♯ → ⟨ Bound A F V v ⟩♯)
                 → ⟨ TargetSets._⊆ˢ_ y (embed γ) ⟩♯
-              bound s hs y valued γ rankS ordinalY below δ member = recΩ (Model._∈ˢ_ δ (embed γ))
-                (λ { (d , code , same) → recΩ (Model._∈ˢ_ δ (embed γ))
-                  (λ { (v , rest) → recΩ (Model._∈ˢ_ δ (embed γ))
+              bound s hs y valued γ rankS ordinalY below δ member = rec¬¬ (Model._∈ˢ_ δ (embed γ))
+                (λ { (d , code , same) → rec¬¬ (Model._∈ˢ_ δ (embed γ))
+                  (λ { (v , rest) → rec¬¬ (Model._∈ˢ_ δ (embed γ))
                     (λ { (c , edge , accepted , equal) → descend v c
                       (subst (λ s → ⟨ Entry (fst v) c s ⟩♯) code edge) equal }) rest })
                   (subst ⟨_⟩♯ (Extension.value-entry-reading d δ)
@@ -158,14 +157,14 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
                 descend : (v : Extension.ValidName) (c : S) → ⟨ Entry (fst v) c s ⟩♯
                   → Extension.value v ≡ δ → ⟨ Model._∈ˢ_ δ (embed γ) ⟩♯
-                descend v c edge equal = recΩ (Model._∈ˢ_ δ (embed γ)) from-rank
+                descend v c edge equal = rec¬¬ (Model._∈ˢ_ δ (embed γ)) from-rank
                   (snd complete (fst v) (includes (fst v) child))
                   where
                   child = fst (Names.support-entry B A s (fst v) c supported hs edge)
                   ordinalγ = Images.image-ordinal γ (Rank.ordinal-output F complete s γ rankS)
 
                   from-rank : Σ[ ε ∶ S ] ⟨ Entry (fst v) ε F ⟩♯ → ⟨ Model._∈ˢ_ δ (embed γ) ⟩♯
-                  from-rank (ε , rankV) = recΩ (Model._∈ˢ_ δ (embed γ))
+                  from-rank (ε , rankV) = rec¬¬ (Model._∈ˢ_ δ (embed γ))
                     (λ { (inl same) → subst (λ x → ⟨ Model._∈ˢ_ x (embed γ) ⟩♯) (sym same) rankBelow
                        ; (inr smaller) → TargetOrdinals.ordinal-transitive (embed γ) ordinalγ
                          (embed ε) rankBelow δ smaller })
@@ -178,8 +177,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
                     subset : ⟨ TargetSets._⊆ˢ_ δ (embed ε) ⟩♯
                     subset = below (embed (fst v)) (embed c) (Maps.image-entry (fst v) c s edge)
                       (subst ⟨_⟩♯ (sym (Ground.membership-reading A (embed (fst v))))
-                        ∣ fst v , child , refl ∣♯) δ (embed ε)
-                      (value-entry (fst v) child δ ∣ v , refl , equal ∣♯)
+                        ∣ fst v , child , refl ∣¬¬) δ (embed ε)
+                      (value-entry (fst v) child δ ∣ v , refl , equal ∣¬¬)
                       (Maps.image-entry (fst v) ε F rankV) ordinalδ
 
           all : (a : Extension.Carrier) → ⟨ Bound A F V a ⟩♯
@@ -192,25 +191,25 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
             → (y : Extension.Carrier) → ⟨ Sequences.Value s y ⟩♯ → ⟨ TargetOrdinals.Ordinal y ⟩♯
             → ⟨ TargetSets._⊆ˢ_ y (embed γ) ⟩♯
           ordinal-bound s hs γ rankS y valued ordinal = all (embed s)
-            (subst ⟨_⟩♯ (sym (Ground.membership-reading A (embed s))) ∣ s , hs , refl ∣♯)
+            (subst ⟨_⟩♯ (sym (Ground.membership-reading A (embed s))) ∣ s , hs , refl ∣¬¬)
             y (embed γ) (value-entry s hs y valued) (Maps.image-entry s γ F rankS) ordinal
 
       no-new-ordinals : (y : Extension.Carrier) → ⟨ TargetOrdinals.Ordinal y ⟩♯
-        → ⟨ ∃̃[ α ∶ S ] SourceOrdinals.Ordinal α ∧̃ Model._≈ˢ_ (embed α) y ⟩♯
-      no-new-ordinals y ordinal = recΩ Result
-        (λ { (t , same) → recΩ Result
-          (λ { (A , ht , supported) → recΩ Result
+        → ⟨ ∃̄[ α ∶ S ] SourceOrdinals.Ordinal α ∧̃ Model._≈ˢ_ (embed α) y ⟩♯
+      no-new-ordinals y ordinal = rec¬¬ Result
+        (λ { (t , same) → rec¬¬ Result
+          (λ { (A , ht , supported) → rec¬¬ Result
             (λ { (D , hA , trans) → with-hull t same A ht supported D hA trans }) (Induction.hasHulls A) })
           (snd t) }) (Extension.representative y)
         where
-        Result : Ω♯⁺ ℓ
-        Result = ∃̃[ α ∶ S ] SourceOrdinals.Ordinal α ∧̃ Model._≈ˢ_ (embed α) y
+        Result : Ω♯ (ℓ-suc ℓ)
+        Result = ∃̄[ α ∶ S ] SourceOrdinals.Ordinal α ∧̃ Model._≈ˢ_ (embed α) y
 
         with-hull : (t : Extension.ValidName) → Extension.value t ≡ y
           → (A : S) → ⟨ fst t ∈ˢ A ⟩♯ → ⟨ Support B A ⟩♯
           → (D : S) → ⟨ A ∈ˢ D ⟩♯ → ⟨ Transitive D ⟩♯ → ⟨ Result ⟩♯
-        with-hull t same A ht supported D hA trans = recΩ Result
-          (λ { (F , complete) → recΩ Result
+        with-hull t same A ht supported D hA trans = rec¬¬ Result
+          (λ { (F , complete) → rec¬¬ Result
             (λ { (V , reading) → finish F complete V reading }) (Sequences.AtBase.AtSupport.exists b hb A supported) })
           (Ranks.AtHull.exists D trans)
           where
@@ -219,13 +218,13 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
           finish : (F : S) → ⟨ Ranks.AtHull.CompleteGraph D trans F ⟩♯ → (V : Extension.Carrier)
             → Sequences.AtBase.AtSupport.GraphReading b hb A supported V → ⟨ Result ⟩♯
-          finish F complete V reading = recΩ Result with-rank
+          finish F complete V reading = rec¬¬ Result with-rank
             (snd complete (fst t) (includes (fst t) ht))
             where
             with-rank : Σ[ γ ∶ S ] ⟨ Entry (fst t) γ F ⟩♯ → ⟨ Result ⟩♯
-            with-rank (γ , rankT) = recΩ Result
-              (λ { (inl equal) → ∣ γ , groundOrdinal , sym equal ∣♯
-                 ; (inr member) → map♯ (λ { (α , hα , same) → α ,
+            with-rank (γ , rankT) = rec¬¬ Result
+              (λ { (inl equal) → ∣ γ , groundOrdinal , sym equal ∣¬¬
+                 ; (inr member) → map¬¬ (λ { (α , hα , same) → α ,
                    Ordinals.member-ordinal γ α groundOrdinal hα , same })
                    (subst ⟨_⟩♯ (Ground.membership-reading γ y) member) })
               (subset-cases y (embed γ) ordinal (Images.image-ordinal γ groundOrdinal) bound)
@@ -235,4 +234,4 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
               bound : ⟨ TargetSets._⊆ˢ_ y (embed γ) ⟩♯
               bound = AtRankGraph.AtSupport.ordinal-bound D trans F complete A includes supported V reading
-                (fst t) ht γ rankT y ∣ t , refl , same ∣♯ ordinal
+                (fst t) ht γ rankT y ∣ t , refl , same ∣¬¬ ordinal

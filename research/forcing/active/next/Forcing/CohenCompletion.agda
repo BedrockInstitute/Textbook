@@ -1,15 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CohenCompletion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CohenCompletion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; module Connectives )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement; CodedComplete )
@@ -18,16 +17,16 @@ import Forcing.RegularOpenCompletion
 import Forcing.OrdinaryOperations
 import Forcing.BooleanOrder
 import Forcing.BinaryRelations
+open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model sheafS nr using ( module OnCardinal )
-  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model sheafS using ( module AtOrder )
+  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Conditions = Forcing.Cohen.FromZFC 𝒮 model describes using ( module OnCardinal )
+  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model describes using ( module AtOrder )
   private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Operations.hasPair Operations.hasSeparation Operations.hasUnion Operations.hasPower using ( entry-reading; relation; module AtLattice )
   private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Operations.hasPair Operations.hasSeparation Operations.hasUnion Operations.hasPower using ( module FromFormula )
 
@@ -60,7 +59,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
     map-reading : (p v : S) → Entry p v principal-graph
       ≡ ((p ∈ˢ Cohen.carrier) ∧̃ (v ≈ˢ fst (Completion.principal p)))
-    map-reading p v = Map.entry-reading p v ∙ Ω♯⁺≡
+    map-reading p v = Map.entry-reading p v ∙ Ω♯≡
       (λ { (hp , hv , graph) → hp , OrdinaryZFC.equality-realizes model v
         (fst (Completion.principal p)) (Completion.principal-only p v graph) })
       (λ { (hp , equal) → hp ,

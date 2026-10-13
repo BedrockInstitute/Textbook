@@ -1,31 +1,31 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.RegularOpenSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.RegularOpenSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ¬̇_; ⊥̇; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; belowAt )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits )
 open import Forcing.Generic 𝒮 using ( Positive )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Neg : (B R z : S) → (S → Ω♯⁺ ℓ) → S → Ω♯⁺ ℓ
+Neg : (B R z : S) → (S → Ω♯ (ℓ-suc ℓ)) → S → Ω♯ (ℓ-suc ℓ)
 Neg B R z P p = ∀̃[ q ∶ S ] Below B R z q p ⇒̃ (P q ⇒̃ ⊥̃)
 
-LowerSet : (B R z X : S) → Ω♯⁺ ℓ
+LowerSet : (B R z X : S) → Ω♯ (ℓ-suc ℓ)
 LowerSet B R z X = ∀̃[ p ∶ S ] ∀̃[ q ∶ S ] (p ∈ˢ B)
   ⇒̃ (Below B R z q p ⇒̃ ((p ∈ˢ X) ⇒̃ (q ∈ˢ X)))
 
-RegularSet : (B R z X : S) → Ω♯⁺ ℓ
+RegularSet : (B R z X : S) → Ω♯ (ℓ-suc ℓ)
 RegularSet B R z X = LowerSet B R z X ∧̃ (∀̃[ p ∶ S ] Positive B z p
   ⇒̃ (Neg B R z (Neg B R z (λ q → q ∈ˢ X)) p ⇒̃ (p ∈ˢ X)))
 
@@ -34,7 +34,7 @@ positiveAt B z p = (var p ∈̇ var B) ∧̇ ¬̇ (var p ≐ var z)
 
 positive-reading : ∀ {n} (B z p : Fin n) (γ : Vec S n)
   → (γ ⊨ positiveAt B z p) ≡ Positive (lookup B γ) (lookup z γ) (lookup p γ)
-positive-reading B z p γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+positive-reading B z p γ = Ω♯≡ (λ h → h) (λ h → h)
 
 negativeAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Fin n → Formula S n
 negativeAt B R z X p = ∀̇ (belowAt (suc B) (suc R) (suc z) zero (suc p)
@@ -57,20 +57,20 @@ regularAt B R z X = lowerAt B R z X ∧̇ (∀̇ (positiveAt (suc B) (suc z) zer
 negative-reading : ∀ {n} (B R z X p : Fin n) (γ : Vec S n)
   → (γ ⊨ negativeAt B R z X p)
     ≡ Neg (lookup B γ) (lookup R γ) (lookup z γ) (λ q → q ∈ˢ lookup X γ) (lookup p γ)
-negative-reading B R z X p γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+negative-reading B R z X p γ = Ω♯≡ (λ h → h) (λ h → h)
 
 regularize-reading : ∀ {n} (B R z X p : Fin n) (γ : Vec S n)
   → (γ ⊨ regularizeAt B R z X p)
     ≡ Neg (lookup B γ) (lookup R γ) (lookup z γ)
       (Neg (lookup B γ) (lookup R γ) (lookup z γ) (λ q → q ∈ˢ lookup X γ)) (lookup p γ)
-regularize-reading B R z X p γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+regularize-reading B R z X p γ = Ω♯≡ (λ h → h) (λ h → h)
 
 regular-reading : ∀ {n} (B R z X : Fin n) (γ : Vec S n)
   → (γ ⊨ regularAt B R z X)
     ≡ RegularSet (lookup B γ) (lookup R γ) (lookup z γ) (lookup X γ)
-regular-reading B R z X γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+regular-reading B R z X γ = Ω♯≡ (λ h → h) (λ h → h)
 
-Principal : (B R z p r : S) → Ω♯⁺ ℓ
+Principal : (B R z p r : S) → Ω♯ (ℓ-suc ℓ)
 Principal B R z p r = Neg B R z (Neg B R z (λ s → Below B R z s p)) r
 
 principalAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Fin n → Formula S n
@@ -78,7 +78,7 @@ principalAt B R z p r = ∀̇ (belowAt (suc B) (suc R) (suc z) zero (suc r)
   ⇒̇ ((∀̇ (belowAt (suc (suc B)) (suc (suc R)) (suc (suc z)) zero (suc zero)
     ⇒̇ (belowAt (suc (suc B)) (suc (suc R)) (suc (suc z)) zero (suc (suc p)) ⇒̇ ⊥̇))) ⇒̇ ⊥̇))
 
-PrincipalGraph : (B R z p v : S) → Ω♯⁺ ℓ
+PrincipalGraph : (B R z p v : S) → Ω♯ (ℓ-suc ℓ)
 PrincipalGraph B R z p v = ∀̃[ r ∶ S ]
   ((r ∈ˢ v) ⇒̃ (Positive B z r ∧̃ Principal B R z p r))
   ∧̃ ((Positive B z r ∧̃ Principal B R z p r) ⇒̃ (r ∈ˢ v))
@@ -92,7 +92,7 @@ principalGraphAt B R z p v = ∀̇ ((member ⇒̇ body) ∧̇ (body ⇒̇ member
 principal-graph-reading : ∀ {n} (B R z p v : Fin n) (γ : Vec S n)
   → (γ ⊨ principalGraphAt B R z p v)
     ≡ PrincipalGraph (lookup B γ) (lookup R γ) (lookup z γ) (lookup p γ) (lookup v γ)
-principal-graph-reading B R z p v γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+principal-graph-reading B R z p v γ = Ω♯≡ (λ h → h) (λ h → h)
 
 module AtParameters (B R z : S) where
 

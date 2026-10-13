@@ -4,8 +4,7 @@ open import Base.Prelude
   hiding ( ⟨_⟩; ⟨_⟩isProp; ⊤; ⊥; _∧_; _∨_; _⇒_; ¬_
          ; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetHProp♯; isSheafHProp♯; isSheafΠ; sepSheaf )
-open import Base.Resizing using ( NullResizing )
+  using ( Ω♯; ⟨_⟩♯; Ω♯≡; isSetHProp♯; isSheafHProp♯; isSheafΠ; sepSheaf )
 open import FOL.Syntax using ( Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine )
 open import FOL.ZFStructure using ( ZFStructure )
@@ -30,7 +29,7 @@ module AtFilter (𝔖 : Site (sheafLogic ℓ)) (isSetN : isSet (Site.N 𝔖)) (�
   open Site 𝔖 using ( N; memF; eqF )
   open Filter 𝒻 using ( Gt )
 
-  _≈ᴳ_ _∈ᴳ_ : N → N → Ω♯⁺ ℓ
+  _≈ᴳ_ _∈ᴳ_ : N → N → Ω♯ (ℓ-suc ℓ)
   x ≈ᴳ y = Gt (eqF x y)
   x ∈ᴳ y = Gt (memF x y)
 
@@ -51,21 +50,21 @@ module AtFilter (𝔖 : Site (sheafLogic ℓ)) (isSetN : isSet (Site.N 𝔖)) (�
     Q = _/♯_ {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} N _≈ᴳ_
 
     private
-      setΩ = isSetHProp♯ ℓ (ℓ-suc ℓ)
-      sheafΩ = isSheafHProp♯ {ℓ} {ℓ-suc ℓ}
+      setΩ = isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ)
+      sheafΩ = isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ}
 
-      memˡ : N → Q → Ω♯⁺ ℓ
+      memˡ : N → Q → Ω♯ (ℓ-suc ℓ)
       memˡ x = rec/♯ {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = _≈ᴳ_} setΩ sheafΩ (x ∈ᴳ_)
-        λ y y' r → Ω♯⁺≡ (∈-right r) (∈-right (sym♯ r))
+        λ y y' r → Ω♯≡ (∈-right r) (∈-right (sym♯ r))
 
       memˡ-resp : (x x' : N) → ⟨ x ≈ᴳ x' ⟩♯ → memˡ x ≡ memˡ x'
       memˡ-resp x x' r = funExt (elimNull/♯ {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = _≈ᴳ_} (λ _ → setΩ _ _)
-        (λ v P d k → sepSheaf sheafΩ P d _ _ k) λ y → Ω♯⁺≡ (∈-left r) (∈-left (sym♯ r)))
+        (λ v P d k → sepSheaf sheafΩ P d _ _ k) λ y → Ω♯≡ (∈-left r) (∈-left (sym♯ r)))
 
-    membership : Q → Q → Ω♯⁺ ℓ
+    membership : Q → Q → Ω♯ (ℓ-suc ℓ)
     membership = rec/♯ {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = _≈ᴳ_} (isSetΠ λ _ → setΩ) (isSheafΠ λ _ → sheafΩ) memˡ memˡ-resp
 
-    𝒬 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
+    𝒬 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
     𝒬 = record
       { S = Q ; isSetS = squash ; _∈ˢ_ = membership
       ; _≈ˢ_ = λ u v → ((u ≡ v) , squash u v) , λ P d k → sep P d u v k }
@@ -80,7 +79,7 @@ module AtFilter (𝔖 : Site (sheafLogic ℓ)) (isSetN : isSet (Site.N 𝔖)) (�
       classes : Sur.StrongHom
       classes = record
         { g = [_] ; g-con = λ _ → refl ; g-∈ = λ _ _ → refl
-        ; g-≈ = λ x y → Ω♯⁺≡ (Effective.effective {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = _≈ᴳ_} equivalence) (eq/ x y)
+        ; g-≈ = λ x y → Ω♯≡ (Effective.effective {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = _≈ᴳ_} equivalence) (eq/ x y)
         ; g-onto = []-surjective {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = _≈ᴳ_} }
 
 module AtGeneric {ℓK ℓA : Level} {𝔖 : Site (sheafLogic ℓ)} {K : Type ℓK} {ι : K → Site.N 𝔖} (F : Frame (sheafLogic ℓ) 𝔖 K ι ℓA)
@@ -95,15 +94,15 @@ module AtGeneric {ℓK ℓA : Level} {𝔖 : Site (sheafLogic ℓ)} {K : Type �
   open GP.AtGeneric memReg eqReg 𝒻 𝓂 public using ( truth; module H₁ )
   module R = Forcing.Doctrine.Realize.Names N isSetN (λ x y → Gt (memF x y)) (λ x y → Gt (eqF x y)) using ( 𝒩; module WithConstants )
 
-  module Into (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) (ι𝒮 : K → ZFStructure.S 𝒮) where
+  module Into (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) (ι𝒮 : K → ZFStructure.S 𝒮) where
 
     module Sur = Forcing.Surjective R.𝒩 𝒮 ι ι𝒮 using ( StrongHom; module Sem₂; module Onto )
 
-    module _ (nr : NullResizing ℓ) (h : Sur.StrongHom) where
+    module _ (h : Sur.StrongHom) where
       open Sur.StrongHom h using ( g )
 
       private
-        module RR = R.WithConstants.WithResizing ι nr
+        module RR = R.WithConstants.WithResizing ι
           (λ x y → GP.AtFilter.gt-reg 𝒻 (memF x y)) (λ x y → GP.AtFilter.gt-reg 𝒻 (eqF x y)) using ( realize; module D )
         module H₂ = Hyperdoctrine (GP.AtGeneric.H₂.forcing memReg eqReg 𝒻 𝓂) using ( ⟦_⟧ )
         module D = Hyperdoctrine RR.D.forcing using ( ⟦_⟧; _∧_; _∨_; _⇒_; ∃[_]; ∀[_]; bound )

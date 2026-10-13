@@ -1,22 +1,22 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.AtomicRegularity {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.AtomicRegularity {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; map♯; recΩ; module Connectives )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.AtomicLocality 𝒮 using ( EqMatch; EqWitness )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 import Forcing.ConditionOrder
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-WeightsIn : S → S → Ω♯⁺ ℓ
+WeightsIn : S → S → Ω♯ (ℓ-suc ℓ)
 WeightsIn B s = ∀̃[ a ∶ S ] ∀̃[ b ∶ S ] Entry a b s ⇒̃ (b ∈ˢ B)
 
 module AtOrder (B R z : S) (order : ConditionOrder B R z) where
@@ -31,17 +31,17 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
   membership-dense : (s t p : S) → ⟨ p ∈ˢ B ⟩♯
     → ⟨ Dense (λ q → MemForce B R z q s t) p ⟩♯ → ⟨ MemForce B R z p s t ⟩♯
-  membership-dense s t p hp h = hp , λ q hq → recΩ
-    (∃̃[ v ∶ S ] ∃̃[ a ∶ S ] ∃̃[ b ∶ S ] Below B R z v q
+  membership-dense s t p hp h = hp , λ q hq → rec¬¬
+    (∃̄[ v ∶ S ] ∃̄[ a ∶ S ] ∃̄[ b ∶ S ] Below B R z v q
       ∧̃ (Entry a b t ∧̃ (Entry v b R ∧̃ EqForce B R z v s a)))
-    (λ { (r , hr , hmem) → map♯ (λ { (v , ha) → v , map♯
-      (λ { (a , hb) → a , map♯ (λ { (b , hv , hab , hvb , he) →
+    (λ { (r , hr , hmem) → map¬¬ (λ { (v , ha) → v , map¬¬
+      (λ { (a , hb) → a , map¬¬ (λ { (b , hv , hab , hvb , he) →
         b , below-trans q r v (fst hq) hv hr , hab , hvb , he }) hb }) ha })
       (snd hmem r (below-refl r (fst hr) (fst (snd hr)))) }) (h q hq)
 
   membership-regular : (s t p : S) → ⟨ p ∈ˢ B ⟩♯
     → MemForce B R z p s t ≡ Dense (λ q → MemForce B R z q s t) p
-  membership-regular s t p hp = Ω♯⁺≡
+  membership-regular s t p hp = Ω♯≡
     (dense-intro (λ q → MemForce B R z q s t) (membership-lower s t) p hp)
     (membership-dense s t p hp)
 
@@ -62,10 +62,10 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
     match-dense : (k : Bool) (u v : S) → ⟨ WeightsIn B u ⟩♯ → (p : S)
       → ⟨ Dense (λ r → EqMatch k B R z r u v) p ⟩♯ → ⟨ EqMatch k B R z p u v ⟩♯
-    match-dense k u v weights p h a b hab q hq hqb = recΩ
+    match-dense k u v weights p h a b hab q hq hqb = rec¬¬
       (EqWitness k B R z q a v)
-      (λ { (r , hr , hm) → map♯ (λ { (w , hd) → w , map♯ (λ { (d , hc) → d ,
-        map♯ (λ { (c , hw , hdc , hwc , he) → c ,
+      (λ { (r , hr , hm) → map¬¬ (λ { (w , hd) → w , map¬¬ (λ { (d , hc) → d ,
+        map¬¬ (λ { (c , hw , hdc , hwc , he) → c ,
           below-trans q r w (fst hq) hw hr , hdc , hwc , he }) hc }) hd })
         (hm a b hab r (below-refl r (fst hr) (fst (snd hr)))
           (transitive r q b (fst hr) (fst hq) (weights a b hab) (snd (snd hr)) hqb)) })
@@ -75,14 +75,14 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
       → ⟨ Dense (λ q → EqForce B R z q s t) p ⟩♯ → ⟨ EqForce B R z p s t ⟩♯
     equality-dense p hp h = subst ⟨_⟩♯ (sym (equation p))
       (hp , match-dense false s t left-weights p
-        (λ q hq → map♯ (λ { (r , hr , he) → r , hr ,
+        (λ q hq → map¬¬ (λ { (r , hr , he) → r , hr ,
           fst (snd (subst ⟨_⟩♯ (equation r) he)) }) (h q hq)) ,
       match-dense true t s right-weights p
-        (λ q hq → map♯ (λ { (r , hr , he) → r , hr ,
+        (λ q hq → map¬¬ (λ { (r , hr , he) → r , hr ,
           snd (snd (subst ⟨_⟩♯ (equation r) he)) }) (h q hq)))
 
     equality-regular : (p : S) → ⟨ p ∈ˢ B ⟩♯
       → EqForce B R z p s t ≡ Dense (λ q → EqForce B R z q s t) p
-    equality-regular p hp = Ω♯⁺≡
+    equality-regular p hp = Ω♯≡
       (dense-intro (λ q → EqForce B R z q s t) equality-lower p hp)
       (equality-dense p hp)

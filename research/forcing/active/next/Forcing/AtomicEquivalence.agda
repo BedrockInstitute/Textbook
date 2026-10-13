@@ -1,17 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.AtomicEquivalence {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.AtomicEquivalence {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺≡; sepSheaf; isSetHProp♯; isSheafHProp♯; ⟨_⟩♯; ∣_∣♯; rec♯; map♯; recΩ; module Connectives )
+  using ( Ω♯≡; sepSheaf; isSetHProp♯; isSheafHProp♯; ⟨_⟩♯; rec♯ )
 open import FOL.Syntax using ( Formula; Term; con; var; _≐_; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; instantiate )
 open import Forcing.AtomicSyntax 𝒮
   using ( Below; Match; MatchWitness; Bisim; Rel; EqForce; MemForce; eqForceAt )
@@ -23,9 +23,9 @@ import Forcing.AtomicRegularity
 import Forcing.Names
 import Forcing.Relations
 import Forcing.ConditionOrder
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -58,26 +58,26 @@ flipFormula B R z = instantiate (parameters B R z) (eqForceAt i₅ i₄ i₃ i�
 
 flip-reading : (B R z p s t : S)
   → ((p ∷ s ∷ t ∷ []) ⊨ flipFormula B R z) ≡ EqForce B R z p t s
-flip-reading B R z p s t = Ω♯⁺≡ (λ h → h) (λ h → h)
+flip-reading B R z p s t = Ω♯≡ (λ h → h) (λ h → h)
 
-Composition : S → S → S → S → S → S → Ω♯⁺ ℓ
-Composition B R z p s v = ∃̃[ t ∶ S ] Name B t ∧̃ (EqForce B R z p s t ∧̃ EqForce B R z p t v)
+Composition : S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
+Composition B R z p s v = ∃̄[ t ∶ S ] Name B t ∧̃ (EqForce B R z p s t ∧̃ EqForce B R z p t v)
 
 compositionFormula : (B R z : S) → Formula S 3
 compositionFormula B R z = instantiate (parameters B R z) compositionSchema
 
 composition-reading : (B R z p s v : S)
   → ((p ∷ s ∷ v ∷ []) ⊨ compositionFormula B R z) ≡ Composition B R z p s v
-composition-reading B R z p s v = Ω♯⁺≡ (λ h → h) (λ h → h)
+composition-reading B R z p s v = Ω♯≡ (λ h → h) (λ h → h)
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S)
-    → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+    → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   module Names = Forcing.Names.WithEquality 𝒮 reflect realize
@@ -93,8 +93,8 @@ module WithOperations
     unfold : (p s t : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯
       → EqForce B R z p s t
         ≡ ((p ∈ˢ B) ∧̃ (EqMatch false B R z p s t ∧̃ EqMatch true B R z p t s))
-    unfold p s t hs ht = rec♯ (_ , isSetHProp♯ ℓ (ℓ-suc ℓ) _ _)
-      (λ P d → sepSheaf (isSheafHProp♯ {ℓ} {ℓ-suc ℓ}) P d _ _)
+    unfold p s t hs ht = rec♯ (_ , isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ) _ _)
+      (λ P d → sepSheaf (isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ}) P d _ _)
       (λ { (A , hsA , htA , supported) → Locality.OnClosedNames.eqForce-unfold
         B R z A (Names.support-closed B A supported) p s t hsA htA }) (Supports.common-support B s t hs ht)
 
@@ -119,7 +119,7 @@ module WithOperations
       closed = Names.support-closed B A supported
 
       as-name : (s : S) → ⟨ s ∈ˢ A ⟩♯ → ⟨ Name B s ⟩♯
-      as-name s hs = ∣ A , hs , supported ∣♯
+      as-name s hs = ∣ A , hs , supported ∣¬¬
 
       module Diagonal = Relations.FromFormula B A diagonalFormula using ( rel-reading; relation )
       module Flip = Relations.FromFormula B A (flipFormula B R z) using ( rel-reading; relation )
@@ -142,10 +142,10 @@ module WithOperations
       diagonal-match : (k : Bool) (p s : S) → ⟨ s ∈ˢ A ⟩♯ → ⟨ Match k B R z Diagonal.relation p s s ⟩♯
       diagonal-match false p s hs a b hab q hq hqb = ∣ q , ∣ a , ∣ b ,
         below-refl q (fst hq) (fst (snd hq)) , hab , hqb ,
-        diagonal-at q a (fst hq) (closed s hs a b hab) ∣♯ ∣♯ ∣♯
+        diagonal-at q a (fst hq) (closed s hs a b hab) ∣¬¬ ∣¬¬ ∣¬¬
       diagonal-match true p s hs a b hab q hq hqb = ∣ q , ∣ a , ∣ b ,
         below-refl q (fst hq) (fst (snd hq)) , hab , hqb ,
-        diagonal-at q a (fst hq) (closed s hs a b hab) ∣♯ ∣♯ ∣♯
+        diagonal-at q a (fst hq) (closed s hs a b hab) ∣¬¬ ∣¬¬ ∣¬¬
 
       diagonal-bisim : ⟨ Bisim B R z Diagonal.relation ⟩♯
       diagonal-bisim p s t h = subst
@@ -157,13 +157,13 @@ module WithOperations
 
       flip-bisim : ⟨ Bisim B R z Flip.relation ⟩♯
       flip-bisim p s t h =
-        (λ a b hab q hq hqb → map♯ (λ { (r , hd) → r , map♯ (λ { (d , hc) → d ,
-          map♯ (λ { (c , hr , hdc , hrc , he) → c , hr , hdc , hrc ,
+        (λ a b hab q hq hqb → map¬¬ (λ { (r , hd) → r , map¬¬ (λ { (d , hc) → d ,
+          map¬¬ (λ { (c , hr , hdc , hrc , he) → c , hr , hdc , hrc ,
             subst ⟨_⟩♯ (sym (flip-rel r a d))
               (fst hr , closed s hs a b hab , closed t ht d c hdc , he) }) hc }) hd })
           (snd (snd expanded) a b hab q hq hqb)) ,
-        (λ a b hab q hq hqb → map♯ (λ { (r , hd) → r , map♯ (λ { (d , hc) → d ,
-          map♯ (λ { (c , hr , hdc , hrc , he) → c , hr , hdc , hrc ,
+        (λ a b hab q hq hqb → map¬¬ (λ { (r , hd) → r , map¬¬ (λ { (d , hc) → d ,
+          map¬¬ (λ { (c , hr , hdc , hrc , he) → c , hr , hdc , hrc ,
             subst ⟨_⟩♯ (sym (flip-rel r d a))
               (fst hr , closed s hs d c hdc , closed t ht a b hab , he) }) hc }) hd })
           (fst (snd expanded) a b hab q hq hqb))
@@ -174,7 +174,7 @@ module WithOperations
         expanded = subst ⟨_⟩♯ (unfold p t s (as-name t ht) (as-name s hs)) (snd (snd (snd decoded)))
 
       compose-bisim : ⟨ Bisim B R z Compose.relation ⟩♯
-      compose-bisim p s v h = recΩ (Match false B R z Compose.relation p s v ∧̃ Match true B R z Compose.relation p v s)
+      compose-bisim p s v h = rec¬¬ (Match false B R z Compose.relation p s v ∧̃ Match true B R z Compose.relation p v s)
         middle (snd (snd (snd decoded)))
         where
         decoded = subst ⟨_⟩♯ (compose-rel p s v) h
@@ -192,56 +192,56 @@ module WithOperations
           expanded-k = subst ⟨_⟩♯ (unfold p t v ht hvN) k
 
           left : ⟨ Match false B R z Compose.relation p s v ⟩♯
-          left a b hab q hq hqb = recΩ (MatchWitness false B R z Compose.relation q a v)
-            (λ { (r , hd) → recΩ (MatchWitness false B R z Compose.relation q a v)
-              (λ { (d , hc) → recΩ (MatchWitness false B R z Compose.relation q a v)
-                (λ { (c , hr , hdc , hrc , had) → map♯ (λ { (w , he) → w , map♯ (λ { (e , hf) → e ,
-                  map♯ (λ { (f , hw , hef , hwf , hde) → f , below-trans q r w (fst hq) hw hr , hef , hwf ,
+          left a b hab q hq hqb = rec¬¬ (MatchWitness false B R z Compose.relation q a v)
+            (λ { (r , hd) → rec¬¬ (MatchWitness false B R z Compose.relation q a v)
+              (λ { (d , hc) → rec¬¬ (MatchWitness false B R z Compose.relation q a v)
+                (λ { (c , hr , hdc , hrc , had) → map¬¬ (λ { (w , he) → w , map¬¬ (λ { (e , hf) → e ,
+                  map¬¬ (λ { (f , hw , hef , hwf , hde) → f , below-trans q r w (fst hq) hw hr , hef , hwf ,
                     subst ⟨_⟩♯ (sym (compose-rel w a e))
                       (fst hw , closed s hs a b hab , closed v hv e f hef ,
                         ∣ d , fst (Names.name-entry B t d c ht hdc) ,
                           equality-lower a d (fst (Names.name-entry B s a b hsN hab))
-                            (fst (Names.name-entry B t d c ht hdc)) r w (fst hr) hw had , hde ∣♯) }) hf }) he })
+                            (fst (Names.name-entry B t d c ht hdc)) r w (fst hr) hw had , hde ∣¬¬) }) hf }) he })
                   (fst (snd expanded-k) d c hdc r (below-trans p q r hp hr hq) hrc) }) hc }) hd })
             (fst (snd expanded-h) a b hab q hq hqb)
 
           right : ⟨ Match true B R z Compose.relation p v s ⟩♯
-          right a b hab q hq hqb = recΩ (MatchWitness true B R z Compose.relation q a s)
-            (λ { (r , hd) → recΩ (MatchWitness true B R z Compose.relation q a s)
-              (λ { (d , hc) → recΩ (MatchWitness true B R z Compose.relation q a s)
-                (λ { (c , hr , hdc , hrc , hda) → map♯ (λ { (w , he) → w , map♯ (λ { (e , hf) → e ,
-                  map♯ (λ { (f , hw , hef , hwf , hed) → f , below-trans q r w (fst hq) hw hr , hef , hwf ,
+          right a b hab q hq hqb = rec¬¬ (MatchWitness true B R z Compose.relation q a s)
+            (λ { (r , hd) → rec¬¬ (MatchWitness true B R z Compose.relation q a s)
+              (λ { (d , hc) → rec¬¬ (MatchWitness true B R z Compose.relation q a s)
+                (λ { (c , hr , hdc , hrc , hda) → map¬¬ (λ { (w , he) → w , map¬¬ (λ { (e , hf) → e ,
+                  map¬¬ (λ { (f , hw , hef , hwf , hed) → f , below-trans q r w (fst hq) hw hr , hef , hwf ,
                     subst ⟨_⟩♯ (sym (compose-rel w e a))
                       (fst hw , closed s hs e f hef , closed v hv a b hab ,
                         ∣ d , fst (Names.name-entry B t d c ht hdc) , hed ,
                           equality-lower d a (fst (Names.name-entry B t d c ht hdc))
-                            (fst (Names.name-entry B v a b hvN hab)) r w (fst hr) hw hda ∣♯) }) hf }) he })
+                            (fst (Names.name-entry B v a b hvN hab)) r w (fst hr) hw hda ∣¬¬) }) hf }) he })
                   (snd (snd expanded-h) d c hdc r (below-trans p q r hp hr hq) hrc) }) hc }) hd })
             (snd (snd expanded-k) a b hab q hq hqb)
 
     reflexive : (p s : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ Name B s ⟩♯ → ⟨ EqForce B R z p s s ⟩♯
-    reflexive p s hp hs = recΩ (EqForce B R z p s s)
+    reflexive p s hp hs = rec¬¬ (EqForce B R z p s s)
       (λ { (A , hsA , supported) → hp , ∣ OnSupport.Diagonal.relation A supported ,
-        OnSupport.diagonal-bisim A supported , OnSupport.diagonal-at A supported p s hp hsA ∣♯ }) hs
+        OnSupport.diagonal-bisim A supported , OnSupport.diagonal-at A supported p s hp hsA ∣¬¬ }) hs
 
     symmetric : (p s t : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯
       → ⟨ EqForce B R z p s t ⟩♯ → ⟨ EqForce B R z p t s ⟩♯
-    symmetric p s t hs ht h = recΩ (EqForce B R z p t s)
+    symmetric p s t hs ht h = rec¬¬ (EqForce B R z p t s)
       (λ { (A , hsA , htA , supported) → fst h , ∣ OnSupport.Flip.relation A supported ,
         OnSupport.flip-bisim A supported , subst ⟨_⟩♯ (sym (OnSupport.flip-rel A supported p t s))
-          (fst h , htA , hsA , h) ∣♯ }) (Supports.common-support B s t hs ht)
+          (fst h , htA , hsA , h) ∣¬¬ }) (Supports.common-support B s t hs ht)
 
     transitive : (p s t v : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯ → ⟨ Name B v ⟩♯
       → ⟨ EqForce B R z p s t ⟩♯ → ⟨ EqForce B R z p t v ⟩♯ → ⟨ EqForce B R z p s v ⟩♯
-    transitive p s t v hs ht hv h k = recΩ (EqForce B R z p s v)
+    transitive p s t v hs ht hv h k = rec¬¬ (EqForce B R z p s v)
       (λ { (A , hsA , hvA , supported) → fst h , ∣ OnSupport.Compose.relation A supported ,
         OnSupport.compose-bisim A supported , subst ⟨_⟩♯ (sym (OnSupport.compose-rel A supported p s v))
-          (fst h , hsA , hvA , ∣ t , ht , h , k ∣♯) ∣♯ }) (Supports.common-support B s v hs hv)
+          (fst h , hsA , hvA , ∣ t , ht , h , k ∣¬¬) ∣¬¬ }) (Supports.common-support B s v hs hv)
 
     membership-left : (p s t v : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯ → ⟨ Name B v ⟩♯
       → ⟨ EqForce B R z p s t ⟩♯ → ⟨ MemForce B R z p s v ⟩♯ → ⟨ MemForce B R z p t v ⟩♯
-    membership-left p s t v hs ht hv h k = fst k , λ q hq → map♯
-      (λ { (r , ha) → r , map♯ (λ { (a , hb) → a , map♯
+    membership-left p s t v hs ht hv h k = fst k , λ q hq → map¬¬
+      (λ { (r , ha) → r , map¬¬ (λ { (a , hb) → a , map¬¬
         (λ { (b , hr , hab , hrb , he) → b , hr , hab , hrb ,
           transitive r t s a ht hs (fst (Names.name-entry B v a b hv hab))
             (symmetric r s t hs ht (equality-lower s t hs ht p r (fst h)
@@ -249,14 +249,14 @@ module WithOperations
 
     membership-right : (p s t v : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯ → ⟨ Name B v ⟩♯
       → ⟨ EqForce B R z p t v ⟩♯ → ⟨ MemForce B R z p s t ⟩♯ → ⟨ MemForce B R z p s v ⟩♯
-    membership-right p s t v hs ht hv h k = fst h , λ q hq → recΩ (∃̃[ w ∶ S ] ∃̃[ d ∶ S ] ∃̃[ c ∶ S ] Below B R z w q
+    membership-right p s t v hs ht hv h k = fst h , λ q hq → rec¬¬ (∃̄[ w ∶ S ] ∃̄[ d ∶ S ] ∃̄[ c ∶ S ] Below B R z w q
         ∧̃ (Entry d c v ∧̃ (Entry w c R ∧̃ EqForce B R z w s d)))
-      (λ { (r , ha) → recΩ (∃̃[ w ∶ S ] ∃̃[ d ∶ S ] ∃̃[ c ∶ S ] Below B R z w q
+      (λ { (r , ha) → rec¬¬ (∃̄[ w ∶ S ] ∃̄[ d ∶ S ] ∃̄[ c ∶ S ] Below B R z w q
           ∧̃ (Entry d c v ∧̃ (Entry w c R ∧̃ EqForce B R z w s d)))
-        (λ { (a , hb) → recΩ (∃̃[ w ∶ S ] ∃̃[ d ∶ S ] ∃̃[ c ∶ S ] Below B R z w q
+        (λ { (a , hb) → rec¬¬ (∃̄[ w ∶ S ] ∃̄[ d ∶ S ] ∃̄[ c ∶ S ] Below B R z w q
             ∧̃ (Entry d c v ∧̃ (Entry w c R ∧̃ EqForce B R z w s d)))
-          (λ { (b , hr , hab , hrb , he) → map♯ (λ { (w , hd) → w , map♯
-            (λ { (d , hc) → d , map♯ (λ { (c , hw , hdc , hwc , had) → c ,
+          (λ { (b , hr , hab , hrb , he) → map¬¬ (λ { (w , hd) → w , map¬¬
+            (λ { (d , hc) → d , map¬¬ (λ { (c , hw , hdc , hwc , had) → c ,
               below-trans q r w (fst hq) hw hr , hdc , hwc ,
               transitive w s a d hs (fst (Names.name-entry B t a b ht hab))
                 (fst (Names.name-entry B v d c hv hdc))
@@ -272,4 +272,4 @@ module WithOperations
     membership-entry p s t b hp hs hb hab hpb = hp , λ q hq → ∣ q , ∣ s , ∣ b ,
       below-refl q (fst hq) (fst (snd hq)) , hab ,
       ConditionOrder.transitive order q p b (fst hq) hp hb (snd (snd hq)) hpb ,
-      reflexive q s (fst hq) hs ∣♯ ∣♯ ∣♯
+      reflexive q s (fst hq) hs ∣¬¬ ∣¬¬ ∣¬¬

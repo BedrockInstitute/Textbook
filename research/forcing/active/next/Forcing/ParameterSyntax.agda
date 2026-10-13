@@ -6,12 +6,13 @@ open import Base.Prelude
 open import FOL.Syntax
   using ( Term; Formula; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo; mapTm-comp; mapFo-comp )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; module Connectives )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.Manipulation.Relabelling using ( ⊨-map )
 open import Forcing.AxiomSyntax using ( PureFormula )
 open import Cubical.Data.Vec using ( _++_ )
 import FOL.Semantics
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 left : ∀ {m} (n : ℕ) → Fin m → Fin (m + n)
 left n zero = zero
@@ -123,18 +124,17 @@ pureFormula (∀̇ φ) = ∀̇ pureFormula φ
 pureFormula (∀̇∈ t φ) = ∀̇∈ (pureTerm t) (pureFormula φ)
 pureFormula (∃̇∈ t φ) = ∃̇∈ (pureTerm t) (pureFormula φ)
 
-module Semantics {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Semantics {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
   open ZFStructure 𝒮 using ( S; _∈ˢ_; _≈ˢ_ )
-  open Connectives {ℓ} {ℓ-suc ℓ}
-  open FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+  open FOL.Semantics 𝒮 (stableTruth _) using ( module At )
   private module Pure = At ⊥₀ (⊥₀-rec {A = S}) using ( _⊨_; ⟦_⟧ )
   private module Literal = At S id using ( _⊨_ )
 
   finiteTerm : ∀ {m n} → Vec S m → Vec S n → Term (Fin m) n → S
   finiteTerm {m} δ γ t = At.⟦_⟧ (Fin m) (λ i → lookup i δ) t γ
 
-  finiteSat : ∀ {m n} → Vec S m → Vec S n → Formula (Fin m) n → Ω♯⁺ ℓ
+  finiteSat : ∀ {m n} → Vec S m → Vec S n → Formula (Fin m) n → Ω♯ (ℓ-suc ℓ)
   finiteSat {m} δ γ φ = At._⊨_ (Fin m) (λ i → lookup i δ) γ φ
 
   term-reading : ∀ {m n} (t : Term (Fin m) n) (γ : Vec S n) (δ : Vec S m)
@@ -147,17 +147,17 @@ module Semantics {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
   formula-reading (t ∈̇ u) γ δ = cong₂ _∈ˢ_ (term-reading t γ δ) (term-reading u γ δ)
   formula-reading (t ≐ u) γ δ = cong₂ _≈ˢ_ (term-reading t γ δ) (term-reading u γ δ)
   formula-reading (φ ∧̇ ψ) γ δ = cong₂ _∧̃_ (formula-reading φ γ δ) (formula-reading ψ γ δ)
-  formula-reading (φ ∨̇ ψ) γ δ = cong₂ _∨̃_ (formula-reading φ γ δ) (formula-reading ψ γ δ)
+  formula-reading (φ ∨̇ ψ) γ δ = cong₂ _∨̄_ (formula-reading φ γ δ) (formula-reading ψ γ δ)
   formula-reading (φ ⇒̇ ψ) γ δ = cong₂ _⇒̃_ (formula-reading φ γ δ) (formula-reading ψ γ δ)
   formula-reading ⊥̇ γ δ = refl
-  formula-reading (∃̇ φ) γ δ = cong (λ P → ∃̃[ x ∶ S ] P x)
+  formula-reading (∃̇ φ) γ δ = cong (λ P → ∃̄[ x ∶ S ] P x)
     (funExt (λ x → formula-reading φ (x ∷ γ) δ))
   formula-reading (∀̇ φ) γ δ = cong (λ P → ∀̃[ x ∶ S ] P x)
     (funExt (λ x → formula-reading φ (x ∷ γ) δ))
   formula-reading (∀̇∈ t φ) γ δ = cong (λ P → ∀̃[ x ∶ S ] P x)
     (funExt (λ x → cong₂ _⇒̃_ (cong (x ∈ˢ_) (term-reading t γ δ))
       (formula-reading φ (x ∷ γ) δ)))
-  formula-reading (∃̇∈ t φ) γ δ = cong (λ P → ∃̃[ x ∶ S ] P x)
+  formula-reading (∃̇∈ t φ) γ δ = cong (λ P → ∃̄[ x ∶ S ] P x)
     (funExt (λ x → cong₂ _∧̃_ (cong (x ∈ˢ_) (term-reading t γ δ))
       (formula-reading φ (x ∷ γ) δ)))
 

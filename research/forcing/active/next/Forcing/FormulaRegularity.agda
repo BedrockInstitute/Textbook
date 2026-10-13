@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.FormulaRegularity {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.FormulaRegularity {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; isSheaf; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; isSheaf )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce )
 open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -20,17 +20,17 @@ import Forcing.Logic
 import Forcing.AtomicEquivalence
 import Forcing.AtomicRegularity
 import Forcing.OrdinaryOperations
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
@@ -73,10 +73,10 @@ module WithOperations
           ; closed = λ p hp → Equality.equality-dense s t hs ht p (fst hp) }
 
       private
-        Mem : ∀ {n} → Term K n → Vec S n → S → S → Ω♯⁺ ℓ
+        Mem : ∀ {n} → Term K n → Vec S n → S → S → Ω♯ (ℓ-suc ℓ)
         Mem t γ x q = MemForce B R z q x (Source.⟦ weaken t ⟧ (x ∷ γ))
 
-        Both : ∀ {n} → Term K n → Formula K (suc n) → Vec S n → S → S → Ω♯⁺ ℓ
+        Both : ∀ {n} → Term K n → Formula K (suc n) → Vec S n → S → S → Ω♯ (ℓ-suc ℓ)
         Both t φ γ x r = Mem t γ x r ∧̃ Forces φ (x ∷ γ) r
 
       opaque
@@ -105,8 +105,8 @@ module WithOperations
             (Regular.lower (conjunction-regular (Mem t γ x) (Forces φ (x ∷ γ)) (mem-regular x (Source.⟦ weaken t ⟧ (x ∷ γ)))
               (regular φ (x ∷ γ) (push γ named x hx))))))
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

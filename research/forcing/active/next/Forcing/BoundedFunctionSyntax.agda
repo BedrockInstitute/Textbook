@@ -1,47 +1,47 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.BoundedFunctionSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BoundedFunctionSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡; isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.Renaming using ( renameFo )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt )
 open import Forcing.FunctionSyntax 𝒮 using ( Relation; Function; Injection )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 import Forcing.AxiomSyntax
 import Forcing.SetFunctions
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-BoundedRelation : S → S → S → Ω♯⁺ ℓ
+BoundedRelation : S → S → S → Ω♯ (ℓ-suc ℓ)
 BoundedRelation A D F = ∀̃[ p ∶ S ] (p ∈ˢ F) ⇒̃
-  (∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ (∃̃[ y ∶ S ] (y ∈ˢ D) ∧̃ KPair p x y))
+  (∃̄[ x ∶ S ] (x ∈ˢ A) ∧̃ (∃̄[ y ∶ S ] (y ∈ˢ D) ∧̃ KPair p x y))
 
-TypedTotal : S → S → S → Ω♯⁺ ℓ
-TypedTotal A D F = ∀̃[ x ∶ S ] (x ∈ˢ A) ⇒̃ (∃̃[ y ∶ S ] (y ∈ˢ D) ∧̃ Entry x y F)
+TypedTotal : S → S → S → Ω♯ (ℓ-suc ℓ)
+TypedTotal A D F = ∀̃[ x ∶ S ] (x ∈ˢ A) ⇒̃ (∃̄[ y ∶ S ] (y ∈ˢ D) ∧̃ Entry x y F)
 
-BoundedFunctional : S → S → S → Ω♯⁺ ℓ
+BoundedFunctional : S → S → S → Ω♯ (ℓ-suc ℓ)
 BoundedFunctional A D F = ∀̃[ x ∶ S ] (x ∈ˢ A) ⇒̃
   (∀̃[ y ∶ S ] (y ∈ˢ D) ⇒̃ (∀̃[ z ∶ S ] (z ∈ˢ D) ⇒̃
     ((Entry x y F ∧̃ Entry x z F) ⇒̃ (y ≈ˢ z))))
 
-BoundedInjective : S → S → S → Ω♯⁺ ℓ
+BoundedInjective : S → S → S → Ω♯ (ℓ-suc ℓ)
 BoundedInjective A D F = ∀̃[ x ∶ S ] (x ∈ˢ A) ⇒̃
   (∀̃[ y ∶ S ] (y ∈ˢ A) ⇒̃ (∀̃[ z ∶ S ] (z ∈ˢ D) ⇒̃
     ((Entry x z F ∧̃ Entry y z F) ⇒̃ (x ≈ˢ y))))
 
-BoundedFunction : S → S → S → Ω♯⁺ ℓ
+BoundedFunction : S → S → S → Ω♯ (ℓ-suc ℓ)
 BoundedFunction A D F = BoundedRelation A D F ∧̃ (TypedTotal A D F ∧̃ BoundedFunctional A D F)
 
-BoundedInjection : S → S → S → Ω♯⁺ ℓ
+BoundedInjection : S → S → S → Ω♯ (ℓ-suc ℓ)
 BoundedInjection A D F = BoundedFunction A D F ∧̃ BoundedInjective A D F
 
 boundedRelationAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K n
@@ -87,30 +87,30 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   function-reading : ∀ {n} (A D F : Fin n) (γ : Vec S n)
     → (γ ⊨ boundedFunctionAt A D F) ≡ BoundedFunction (lookup A γ) (lookup D γ) (lookup F γ)
-  function-reading A D F γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  function-reading A D F γ = Ω♯≡ (λ h → h) (λ h → h)
 
   injection-reading : ∀ {n} (A D F : Fin n) (γ : Vec S n)
     → (γ ⊨ boundedInjectionAt A D F) ≡ BoundedInjection (lookup A γ) (lookup D γ) (lookup F γ)
-  injection-reading A D F γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  injection-reading A D F γ = Ω♯≡ (λ h → h) (λ h → h)
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( entry-bounds )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( entry-bounds )
 
   relation-out : (A D F : S) → ⟨ BoundedRelation A D F ⟩♯ → ⟨ Relation A D F ⟩♯
-  relation-out A D F bounded p hp = map♯
-    (λ { (x , hx , ys) → x , map♯ (λ { (y , hy , pair) → y , hx , hy , pair }) ys }) (bounded p hp)
+  relation-out A D F bounded p hp = map¬¬
+    (λ { (x , hx , ys) → x , map¬¬ (λ { (y , hy , pair) → y , hx , hy , pair }) ys }) (bounded p hp)
 
   relation-in : (A D F : S) → ⟨ Relation A D F ⟩♯ → ⟨ BoundedRelation A D F ⟩♯
-  relation-in A D F relation p hp = recΩ (∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ (∃̃[ y ∶ S ] (y ∈ˢ D) ∧̃ KPair p x y))
-    (λ { (x , ys) → map♯ (λ { (y , hx , hy , pair) → x , hx , ∣ y , hy , pair ∣♯ }) ys }) (relation p hp)
+  relation-in A D F relation p hp = rec¬¬ (∃̄[ x ∶ S ] (x ∈ˢ A) ∧̃ (∃̄[ y ∶ S ] (y ∈ˢ D) ∧̃ KPair p x y))
+    (λ { (x , ys) → map¬¬ (λ { (y , hx , hy , pair) → x , hx , ∣ y , hy , pair ∣¬¬ }) ys }) (relation p hp)
 
   function-out : (A D F : S) → ⟨ BoundedFunction A D F ⟩♯ → ⟨ Function A D F ⟩♯
   function-out A D F bounded = relation ,
-    (λ x hx → map♯ (λ { (y , hy , entry) → y , entry }) (fst (snd bounded) x hx)) ,
+    (λ x hx → map¬¬ (λ { (y , hy , entry) → y , entry }) (fst (snd bounded) x hx)) ,
     λ x y z (left , right) → snd (snd bounded) x
       (fst (Functions.entry-bounds A D F x y relation left)) y
       (snd (Functions.entry-bounds A D F x y relation left)) z
@@ -121,7 +121,7 @@ module FromTheory
 
   function-in : (A D F : S) → ⟨ Function A D F ⟩♯ → ⟨ BoundedFunction A D F ⟩♯
   function-in A D F function = relation-in A D F (fst function) ,
-    (λ x hx → map♯ (λ { (y , entry) → y , snd (Functions.entry-bounds A D F x y (fst function) entry) , entry })
+    (λ x hx → map¬¬ (λ { (y , entry) → y , snd (Functions.entry-bounds A D F x y (fst function) entry) , entry })
       (fst (snd function) x hx)) ,
     λ x hx y hy z hz entries → snd (snd function) x y z entries
 
@@ -138,8 +138,8 @@ module FromTheory
   injection-in A D F injection = function-in A D F (fst injection) ,
     λ x hx y hy z hz entries → snd injection x y z entries
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

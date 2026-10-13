@@ -1,31 +1,31 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Compatibility.CardinalSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Compatibility.CardinalSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax
   using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ¬̇_; ∃̇_; ∀̇_
         ; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 Ω : Type (ℓ-suc (ℓ-suc ℓ))
-Ω = Ω♯⁺ ℓ
+Ω = Ω♯ (ℓ-suc ℓ)
 
 ⋀ : (A : Type (ℓ-suc ℓ)) → (A → Ω) → Ω
 ⋀ A P = ∀̃[ x ∶ A ] P x
 
 ⋁ : (A : Type (ℓ-suc ℓ)) → (A → Ω) → Ω
-⋁ A P = ∃̃[ x ∶ A ] P x
+⋁ A P = ∃̄[ x ∶ A ] P x
 
 iff : Ω → Ω → Ω
 iff P Q = (P ⇒̃ Q) ∧̃ (Q ⇒̃ P)
@@ -39,7 +39,7 @@ _↔̇_ : ∀ {ℓk} {K : Type ℓk} {n : ℕ} → Formula K n → Formula K n �
 φ ↔̇ ψ = (φ ⇒̇ ψ) ∧̇ (ψ ⇒̇ φ)
 
 ¬-as-⇒⊥ : (P : Ω) → (¬̃ P) ≡ (P ⇒̃ ⊥̃)
-¬-as-⇒⊥ P = Ω♯⁺≡ (λ h → h) (λ h → h)
+¬-as-⇒⊥ P = Ω♯≡ (λ h → h) (λ h → h)
 
 same : (P : Ω) → P ≡ P
 same _ = refl
@@ -52,7 +52,7 @@ isSubset : S → S → Ω
 isSubset x y = ⋀ S (λ z → (z ∈ˢ x) ⇒̃ (z ∈ˢ y))
 
 Subset-bridge : (x y : S) → ((x ∷ y ∷ []) ⊨ Subsetφ) ≡ (isSubset x y)
-Subset-bridge x y = Ω♯⁺≡ (λ h → h) (λ h → h)
+Subset-bridge x y = Ω♯≡ (λ h → h) (λ h → h)
 
 IsSingletonφ : Formula S 2
 IsSingletonφ =
@@ -65,7 +65,7 @@ isSingleton t x =
 
 IsSingleton-bridge : (t x : S)
   → ((t ∷ x ∷ []) ⊨ IsSingletonφ) ≡ (isSingleton t x)
-IsSingleton-bridge t x = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsSingleton-bridge t x = Ω♯≡ (λ h → h) (λ h → h)
 
 IsPairφ : Formula S 3
 IsPairφ =
@@ -78,11 +78,11 @@ IsPairφ =
 isPair : S → S → S → Ω
 isPair t x y =
   (x ∈ˢ t) ∧̃ ((y ∈ˢ t)
-  ∧̃ (⋀ S (λ u → (u ∈ˢ t) ⇒̃ ((u ≈ˢ x) ∨̃ (u ≈ˢ y)))))
+  ∧̃ (⋀ S (λ u → (u ∈ˢ t) ⇒̃ ((u ≈ˢ x) ∨̄ (u ≈ˢ y)))))
 
 IsPair-bridge : (t x y : S)
   → ((t ∷ x ∷ y ∷ []) ⊨ IsPairφ) ≡ (isPair t x y)
-IsPair-bridge t x y = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsPair-bridge t x y = Ω♯≡ (λ h → h) (λ h → h)
 
 PairφK : Formula S 3
 PairφK =
@@ -97,11 +97,11 @@ PairφK =
 
 isKPair : S → S → S → Ω
 isKPair p x y =
-  ⋀ S (λ t → iff (t ∈ˢ p) ((isSingleton t x) ∨̃ (isPair t x y)))
+  ⋀ S (λ t → iff (t ∈ˢ p) ((isSingleton t x) ∨̄ (isPair t x y)))
 
 PairφK-bridge : (p x y : S)
   → ((p ∷ x ∷ y ∷ []) ⊨ PairφK) ≡ (isKPair p x y)
-PairφK-bridge p x y = Ω♯⁺≡ (λ h → h) (λ h → h)
+PairφK-bridge p x y = Ω♯≡ (λ h → h) (λ h → h)
 
 rel-emb : Fin 3 → Fin 4
 rel-emb zero              = suc (suc zero)
@@ -122,7 +122,7 @@ rel-emb-agrees p x y r (suc zero)        = refl
 rel-emb-agrees p x y r (suc (suc zero))  = refl
 
 IsRelation-bridge : (r : S) → ((r ∷ []) ⊨ IsRelationφ) ≡ (isRelation r)
-IsRelation-bridge r = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsRelation-bridge r = Ω♯≡ (λ h → h) (λ h → h)
 
 fn-pair₁ : Fin 3 → Fin 6
 fn-pair₁ zero              = suc (suc (suc (suc zero)))
@@ -163,7 +163,7 @@ fn-pair₂-agrees p q x y z f (suc zero)        = refl
 fn-pair₂-agrees p q x y z f (suc (suc zero))  = refl
 
 IsFunction-bridge : (f : S) → ((f ∷ []) ⊨ IsFunctionφ) ≡ (isFunction f)
-IsFunction-bridge f = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsFunction-bridge f = Ω♯≡ (λ h → h) (λ h → h)
 
 inj-fun : Fin 1 → Fin 3
 inj-fun zero = zero
@@ -259,28 +259,28 @@ InjDom-bridge : (f a b : S)
   → ((f ∷ a ∷ b ∷ []) ⊨ InjDomφ)
     ≡ (⋀ S (λ x → (x ∈ˢ a) ⇒̃ (⋁ S (λ y → ⋁ S (λ p →
          (p ∈ˢ f) ∧̃ (isKPair p x y))))))
-InjDom-bridge f a b = Ω♯⁺≡ (λ h → h) (λ h → h)
+InjDom-bridge f a b = Ω♯≡ (λ h → h) (λ h → h)
 
 InjRan-bridge : (f a b : S)
   → ((f ∷ a ∷ b ∷ []) ⊨ InjRanφ)
     ≡ (⋀ S (λ p → (p ∈ˢ f) ⇒̃ (⋀ S (λ x → ⋀ S (λ y →
          (isKPair p x y) ⇒̃ (y ∈ˢ b))))))
-InjRan-bridge f a b = Ω♯⁺≡ (λ h → h) (λ h → h)
+InjRan-bridge f a b = Ω♯≡ (λ h → h) (λ h → h)
 
 InjPair-bridge : (f a b : S)
   → ((f ∷ a ∷ b ∷ []) ⊨ InjPairφ)
     ≡ (⋀ S (λ p → (p ∈ˢ f) ⇒̃ (⋀ S (λ q → (q ∈ˢ f) ⇒̃
          (⋀ S (λ x → ⋀ S (λ y → ⋀ S (λ z →
            ((isKPair p x y) ∧̃ (isKPair q z y)) ⇒̃ (x ≈ˢ z)))))))))
-InjPair-bridge f a b = Ω♯⁺≡ (λ h → h) (λ h → h)
+InjPair-bridge f a b = Ω♯≡ (λ h → h) (λ h → h)
 
 InjFun-bridge : (f a b : S)
   → ((f ∷ a ∷ b ∷ []) ⊨ (renameFo inj-fun IsFunctionφ)) ≡ (isFunction f)
-InjFun-bridge f a b = Ω♯⁺≡ (λ h → h) (λ h → h)
+InjFun-bridge f a b = Ω♯≡ (λ h → h) (λ h → h)
 
 IsInjection-bridge : (f a b : S)
   → ((f ∷ a ∷ b ∷ []) ⊨ IsInjectionφ) ≡ (isInjection f a b)
-IsInjection-bridge f a b = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsInjection-bridge f a b = Ω♯≡ (λ h → h) (λ h → h)
 
 Injectableφ : Formula S 2
 Injectableφ = ∃̇ IsInjectionφ
@@ -290,7 +290,7 @@ injectable x y = ⋁ S (λ f → isInjection f x y)
 
 Injectable-bridge : (x y : S)
   → ((x ∷ y ∷ []) ⊨ Injectableφ) ≡ (injectable x y)
-Injectable-bridge x y = Ω♯⁺≡ (λ h → h) (λ h → h)
+Injectable-bridge x y = Ω♯≡ (λ h → h) (λ h → h)
 
 IsSuccOfφ : Formula S 2
 IsSuccOfφ =
@@ -304,11 +304,11 @@ isSuccOf : S → S → Ω
 isSuccOf y x =
   (x ∈ˢ y)
   ∧̃ ((⋀ S (λ z → (z ∈ˢ x) ⇒̃ (z ∈ˢ y)))
-  ∧̃ (⋀ S (λ z → (z ∈ˢ y) ⇒̃ ((z ∈ˢ x) ∨̃ (z ≈ˢ x)))))
+  ∧̃ (⋀ S (λ z → (z ∈ˢ y) ⇒̃ ((z ∈ˢ x) ∨̄ (z ≈ˢ x)))))
 
 IsSuccOf-bridge : (y x : S)
   → ((y ∷ x ∷ []) ⊨ IsSuccOfφ) ≡ (isSuccOf y x)
-IsSuccOf-bridge y x = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsSuccOf-bridge y x = Ω♯≡ (λ h → h) (λ h → h)
 
 wk2 : Fin 2 → Fin 3
 wk2 zero       = zero
@@ -330,7 +330,7 @@ isInductive u =
   ∧̃ (⋀ S (λ x → (x ∈ˢ u) ⇒̃ (⋁ S (λ y → (y ∈ˢ u) ∧̃ (isSuccOf y x)))))
 
 IsInductive-bridge : (u : S) → ((u ∷ []) ⊨ IsInductiveφ) ≡ (isInductive u)
-IsInductive-bridge u = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsInductive-bridge u = Ω♯≡ (λ h → h) (λ h → h)
 
 wk1 : Fin 1 → Fin 2
 wk1 zero = zero
@@ -350,7 +350,7 @@ isOmega w =
   ∧̃ (⋀ S (λ i → (isInductive i) ⇒̃ (⋀ S (λ v → (v ∈ˢ w) ⇒̃ (v ∈ˢ i)))))
 
 IsOmega-bridge : (w : S) → ((w ∷ []) ⊨ IsOmegaφ) ≡ (isOmega w)
-IsOmega-bridge w = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsOmega-bridge w = Ω♯≡ (λ h → h) (λ h → h)
 
 pow-emb : Fin 2 → Fin 3
 pow-emb zero       = zero
@@ -370,7 +370,7 @@ pow-emb-agrees x p a (suc zero) = refl
 
 IsPowerSet-bridge : (p a : S)
   → ((p ∷ a ∷ []) ⊨ IsPowerSetφ) ≡ (isPowerSet p a)
-IsPowerSet-bridge p a = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsPowerSet-bridge p a = Ω♯≡ (λ h → h) (λ h → h)
 
 IsTransitiveφ : Formula S 1
 IsTransitiveφ =
@@ -382,7 +382,7 @@ isTransitiveSet a =
 
 IsTransitive-bridge : (a : S)
   → ((a ∷ []) ⊨ IsTransitiveφ) ≡ (isTransitiveSet a)
-IsTransitive-bridge a = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsTransitive-bridge a = Ω♯≡ (λ h → h) (λ h → h)
 
 IsOrdinalφ : Formula S 1
 IsOrdinalφ =
@@ -397,11 +397,11 @@ isOrdinal : S → Ω
 isOrdinal α =
   (isTransitiveSet α)
   ∧̃ (⋀ S (λ x → (x ∈ˢ α) ⇒̃ (⋀ S (λ y → (y ∈ˢ α) ⇒̃
-       ((x ∈ˢ y) ∨̃ ((x ≈ˢ y) ∨̃ (y ∈ˢ x)))))))
+       ((x ∈ˢ y) ∨̄ ((x ≈ˢ y) ∨̄ (y ∈ˢ x)))))))
 
 IsOrdinal-bridge : (α : S)
   → ((α ∷ []) ⊨ IsOrdinalφ) ≡ (isOrdinal α)
-IsOrdinal-bridge α = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsOrdinal-bridge α = Ω♯≡ (λ h → h) (λ h → h)
 
 swap21 : Fin 2 → Fin 2
 swap21 zero       = suc zero
@@ -424,7 +424,7 @@ swap21-agrees κ β (suc zero) = refl
 
 IsCardinal-bridge : (κ : S)
   → ((κ ∷ []) ⊨ IsCardinalφ) ≡ (isCardinal κ)
-IsCardinal-bridge κ = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsCardinal-bridge κ = Ω♯≡ (λ h → h) (λ h → h)
 
 sc-emb : Fin 1 → Fin 2
 sc-emb zero = zero
@@ -446,7 +446,7 @@ isSuccCardinal δ κ =
   (isCardinal δ)
   ∧̃ ((κ ∈ˢ δ)
   ∧̃ (⋀ S (λ μ → ((isCardinal μ) ∧̃ (κ ∈ˢ μ))
-       ⇒̃ ((δ ≈ˢ μ) ∨̃ (δ ∈ˢ μ)))))
+       ⇒̃ ((δ ≈ˢ μ) ∨̄ (δ ∈ˢ μ)))))
 
 sc-emb-agrees : (δ κ : S) → Ren.Agrees sc-emb (δ ∷ κ ∷ []) (δ ∷ [])
 sc-emb-agrees δ κ zero = refl
@@ -457,4 +457,4 @@ sc-emb-mu-agrees μ δ κ zero = refl
 
 IsSuccCardinal-bridge : (δ κ : S)
   → ((δ ∷ κ ∷ []) ⊨ IsSuccCardinalφ) ≡ (isSuccCardinal δ κ)
-IsSuccCardinal-bridge δ κ = Ω♯⁺≡ (λ h → h) (λ h → h)
+IsSuccCardinal-bridge δ κ = Ω♯≡ (λ h → h) (λ h → h)

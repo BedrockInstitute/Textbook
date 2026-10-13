@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.RegularOpenRelation {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.RegularOpenRelation {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ⊥̇; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; MemForce )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -22,9 +21,9 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Lattice )
 import Forcing.ConditionOrder
 import Forcing.RegularOpenDensity
 import Forcing.CheckRelationForcing
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -44,11 +43,11 @@ private
   body-fits p v a zero = refl
   body-fits p v a (suc zero) = refl
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Densities = Forcing.RegularOpenDensity.FromZFC 𝒮 model sheafS nr using ( module AtOrder )
-  private module Constructors = Forcing.CheckRelationForcing.FromZFC 𝒮 model sheafS nr using ( module AtOrder; module Checks )
+  private module Densities = Forcing.RegularOpenDensity.FromZFC 𝒮 model describes using ( module AtOrder )
+  private module Constructors = Forcing.CheckRelationForcing.FromZFC 𝒮 model describes using ( module AtOrder; module Checks )
   module Checks = Constructors.Checks using ( check; check-name )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
@@ -73,17 +72,17 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     coefficientFormula φ = ∃̇ (((var zero ∈̇ con P) ∧̇ ((var zero ≐ con w) ⇒̇ ⊥̇)) ∧̇
       (instantiate graphParameters Completion.graphFormula ∧̇ instantiate bodyParameters φ))
 
-    CoefficientSource : Formula S 2 → S → S → Ω♯⁺ ℓ
-    CoefficientSource φ v a = ∃̃[ p ∶ S ] Positive P w p ∧̃
+    CoefficientSource : Formula S 2 → S → S → Ω♯ (ℓ-suc ℓ)
+    CoefficientSource φ v a = ∃̄[ p ∶ S ] Positive P w p ∧̃
       ((v ≈ˢ principal p) ∧̃ ((p ∷ a ∷ []) ⊨ φ))
 
     abstract
       coefficient-reading : (φ : Formula S 2) (v a : S)
         → ((v ∷ a ∷ []) ⊨ coefficientFormula φ) ≡ CoefficientSource φ v a
-      coefficient-reading φ v a = cong (λ Q → ∃̃[ p ∶ S ] Positive P w p ∧̃ Q p)
+      coefficient-reading φ v a = cong (λ Q → ∃̄[ p ∶ S ] Positive P w p ∧̃ Q p)
         (funExt (λ p → cong₂ _∧̃_
           (instantiate-reading graphParameters Completion.graphFormula (p ∷ v ∷ a ∷ [])
-            (p ∷ v ∷ []) (graph-fits p v a) ∙ Ω♯⁺≡
+            (p ∷ v ∷ []) (graph-fits p v a) ∙ Ω♯≡
               {A = (p ∷ v ∷ []) ⊨ Completion.graphFormula} {B = v ≈ˢ principal p}
               (λ graph → equality-realizes v (principal p) (Completion.principal-only p v graph))
               (λ equal → subst (λ c → ⟨ (p ∷ c ∷ []) ⊨ Completion.graphFormula ⟩♯)
@@ -101,34 +100,34 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           → ⟨ (p ∷ a ∷ []) ⊨ φ ⟩♯ → ⟨ Entry (Checks.check b a) (principal p) name ⟩♯
         principal-entry a p ha hp body = Relation.Data.entry-in a (principal p) ha (principal-member p)
           (subst ⟨_⟩♯ (sym (coefficient-reading φ (principal p) a))
-            ∣ p , hp , equality-realizes (principal p) (principal p) refl , body ∣♯)
+            ∣ p , hp , equality-realizes (principal p) (principal p) refl , body ∣¬¬)
 
         principal-membership : (a p : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ Positive P w p ⟩♯
           → ⟨ (p ∷ a ∷ []) ⊨ φ ⟩♯ → ⟨ MemForce B R z (principal p) (Checks.check b a) name ⟩♯
         principal-membership a p ha hp body = Relation.coefficient-member a (principal p) (principal-member p)
           (ha , ∣ principal p , principal-member p ,
             subst ⟨_⟩♯ (sym (coefficient-reading φ (principal p) a))
-              ∣ p , hp , equality-realizes (principal p) (principal p) refl , body ∣♯ ,
-            ConditionOrder.reflexive order (principal p) (principal-member p) ∣♯)
+              ∣ p , hp , equality-realizes (principal p) (principal p) refl , body ∣¬¬ ,
+            ConditionOrder.reflexive order (principal p) (principal-member p) ∣¬¬)
 
         coefficient-origin : (a u : S) → ⟨ Relation.Coefficient a u ⟩♯
-          → ⟨ ∃̃[ p ∶ S ] Positive P w p ∧̃
+          → ⟨ ∃̄[ p ∶ S ] Positive P w p ∧̃
             (((p ∷ a ∷ []) ⊨ φ) ∧̃ Entry u (principal p) R) ⟩♯
-        coefficient-origin a u (ha , coefficients) = recΩ target
-          (λ { (v , hv , body , huv) → map♯ (λ { (p , hp , same , source) → p , hp , source ,
+        coefficient-origin a u (ha , coefficients) = rec¬¬ target
+          (λ { (v , hv , body , huv) → map¬¬ (λ { (p , hp , same , source) → p , hp , source ,
             subst (λ c → ⟨ Entry u c R ⟩♯) (equality-reflects v (principal p) same) huv })
             (subst ⟨_⟩♯ (coefficient-reading φ v a) body) }) coefficients
           where
-          target : Ω♯⁺ ℓ
-          target = ∃̃[ p ∶ S ] Positive P w p ∧̃ (((p ∷ a ∷ []) ⊨ φ) ∧̃ Entry u (principal p) R)
+          target : Ω♯ (ℓ-suc ℓ)
+          target = ∃̄[ p ∶ S ] Positive P w p ∧̃ (((p ∷ a ∷ []) ⊨ φ) ∧̃ Entry u (principal p) R)
 
         incompatible-nonmember : (a p : S) → ⟨ Positive P w p ⟩♯
           → ((q : S) → ⟨ Positive P w q ⟩♯ → ⟨ (q ∷ a ∷ []) ⊨ φ ⟩♯
             → ⟨ Compatible P T w p q ⇒̃ ⊥̃ ⟩♯)
           → (u : S) → ⟨ Below B R z u (principal p) ⟩♯
-          → ⟨ MemForce B R z u (Checks.check b a) name ⟩♯ → ⟨ ⊥̃ ⟩♯
-        incompatible-nonmember a p hp incompatible u hu member = recΩ ⊥̃
-          (λ { (v , hv , coefficient) → recΩ ⊥̃
+          → ⟨ MemForce B R z u (Checks.check b a) name ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+        incompatible-nonmember a p hp incompatible u hu member = rec¬¬ ⊥̃
+          (λ { (v , hv , coefficient) → rec¬¬ ⊥̃
             (λ { (q , hq , body , hvq) → incompatible q hq body
               (Density.compatible-from-below p q v hp hq
                 (Conditions.below-trans (principal p) u v (principal-member p) hv hu)

@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.FinitePredicateAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.FinitePredicateAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
@@ -21,9 +20,9 @@ import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryFinite
 import Forcing.FiniteInduction
 import Compatibility.FiniteSyntax
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 private module Old = Compatibility.FiniteSyntax 𝒮 using ( adjoinPred; closedPred; finiteIn; subsetAtˢ )
 
@@ -43,25 +42,25 @@ private
   finite-reading : (ω A : S) → ((A ∷ []) ⊨ finiteFormula ω) ≡ Finite ω A
   finite-reading ω A = unary-reading (finiteAt (suc zero) zero) (ω ∷ []) A
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPower; hasSeparation )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( zero-empty; zero-set )
-  private module FiniteSets = Forcing.OrdinaryFinite.FromZFC 𝒮 model sheafS nr using ( insert; insert-reading; module OnNaturals )
-  private module Induction = Forcing.FiniteInduction.FromZFC 𝒮 model sheafS nr using ( module OnNaturals )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPower; hasSeparation )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( zero-empty; zero-set )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromZFC 𝒮 model describes using ( insert; insert-reading; module OnNaturals )
+  private module Induction = Forcing.FiniteInduction.FromZFC 𝒮 model describes using ( module OnNaturals )
 
   abstract
     insert-adjoin : (A x : S) → ⟨ Old.adjoinPred (FiniteSets.insert A x) A x ⟩♯
     insert-adjoin A x =
-      subst ⟨_⟩♯ (sym (FiniteSets.insert-reading A x x)) ∣ inr (equality-realizes x x refl) ∣♯ ,
-      (λ z hz → subst ⟨_⟩♯ (sym (FiniteSets.insert-reading A x z)) ∣ inl hz ∣♯) ,
+      subst ⟨_⟩♯ (sym (FiniteSets.insert-reading A x x)) ∣ inr (equality-realizes x x refl) ∣¬¬ ,
+      (λ z hz → subst ⟨_⟩♯ (sym (FiniteSets.insert-reading A x z)) ∣ inl hz ∣¬¬) ,
       λ z hz → subst ⟨_⟩♯ (FiniteSets.insert-reading A x z) hz
 
     adjoin-unique : (B A x : S) → ⟨ Old.adjoinPred B A x ⟩♯ → B ≡ FiniteSets.insert A x
-    adjoin-unique B A x law = Sets.extensional (λ z → Ω♯⁺≡
+    adjoin-unique B A x law = Sets.extensional (λ z → Ω♯≡
       (λ hz → subst ⟨_⟩♯ (sym (FiniteSets.insert-reading A x z)) (snd (snd law) z hz))
-      (λ hz → recΩ (z ∈ˢ B)
+      (λ hz → rec¬¬ (z ∈ˢ B)
         (λ { (inl ha) → fst (snd law) z ha
            ; (inr same) → subst (λ t → ⟨ t ∈ˢ B ⟩♯) (sym (equality-reflects z x same)) (fst law) })
         (subst ⟨_⟩♯ (FiniteSets.insert-reading A x z) hz)))
@@ -99,7 +98,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         λ A member x hx B adjoin →
           let read = subst ⟨_⟩♯ (finite-subsets-reading X A) member
           in subst ⟨_⟩♯ (sym (finite-subsets-reading X B))
-            ((λ z hz → recΩ (z ∈ˢ X)
+            ((λ z hz → rec¬¬ (z ∈ˢ X)
               (λ { (inl ha) → fst read z ha
                  ; (inr equal) → subst (λ t → ⟨ t ∈ˢ X ⟩♯) (sym (equality-reflects z x equal)) hx })
               (snd (snd adjoin) z hz)) ,
@@ -111,5 +110,5 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         (snd finite (finiteSubsets X) (finite-subsets-closed X))
 
       finite-agreement : (X A : S) → Old.finiteIn X A ≡ ((A ⊆ˢ X) ∧̃ Finite ω A)
-      finite-agreement X A = Ω♯⁺≡ (closure-to-native X A)
+      finite-agreement X A = Ω♯≡ (closure-to-native X A)
         (λ { (subset , finite) → native-to-closure X A subset finite })

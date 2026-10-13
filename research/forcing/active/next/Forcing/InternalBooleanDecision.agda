@@ -1,30 +1,28 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.InternalBooleanDecision {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.InternalBooleanDecision {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.WellOrder 𝒮 using ( subsetAt )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement; _≤ᴮ_; ≤ᴮ-refl )
 import Forcing.BooleanImplication
 import Forcing.InternalBooleanExtension
 import Forcing.OrdinaryOperations
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open import Forcing.Extraction 𝒮 using ( rec≡ )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -42,7 +40,7 @@ module WithSeparation
     open Extension using ( MeetBelow; AdjoinMember; adjoinAt; adjoin; adjoin-reading; Maximal )
     open Extension.Filters using ( IsFilter; Proper; filterFormula; properFormula )
 
-    ComplementOf : S → S → Ω♯⁺ ℓ
+    ComplementOf : S → S → Ω♯ (ℓ-suc ℓ)
     ComplementOf b c = (c ∈ˢ B) ∧̃ (MeetBelow b c (fst ⊥ᴮ) ∧̃
       (∀̃[ t ∶ S ] (t ∈ˢ B) ⇒̃ (MeetBelow b t (fst ⊥ᴮ) ⇒̃ (t ⊆ˢ c))))
 
@@ -57,7 +55,7 @@ module WithSeparation
 
     complement-reading : ∀ {n} (b c : Fin n) (γ : Vec S n)
       → (γ ⊨ complementAt b c) ≡ ComplementOf (lookup b γ) (lookup c γ)
-    complement-reading b c γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+    complement-reading b c γ = Ω♯≡ (λ h → h) (λ h → h)
 
     complement-good : (b : Pt B) → ⟨ ComplementOf (fst b) (fst (¬ᴮ b)) ⟩♯
     complement-good b = snd (¬ᴮ b) , below , greatest
@@ -81,9 +79,9 @@ module WithSeparation
       where
       c′ = c , fst good
 
-    Decides : S → Ω♯⁺ ℓ
+    Decides : S → Ω♯ (ℓ-suc ℓ)
     Decides F = ∀̃[ b ∶ S ] (b ∈ˢ B) ⇒̃
-      (∀̃[ c ∶ S ] ComplementOf b c ⇒̃ ((b ∈ˢ F) ∨̃ (c ∈ˢ F)))
+      (∀̃[ c ∶ S ] ComplementOf b c ⇒̃ ((b ∈ˢ F) ∨̄ (c ∈ˢ F)))
 
     decidesAt : ∀ {n} → Fin n → Formula S n
     decidesAt F = ∀̇∈ (con B) (∀̇
@@ -92,22 +90,22 @@ module WithSeparation
 
     decides-reading : ∀ {n} (F : Fin n) (γ : Vec S n)
       → (γ ⊨ decidesAt F) ≡ Decides (lookup F γ)
-    decides-reading F γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+    decides-reading F γ = Ω♯≡ (λ h → h) (λ h → h)
 
-    IsUltrafilter : S → Ω♯⁺ ℓ
+    IsUltrafilter : S → Ω♯ (ℓ-suc ℓ)
     IsUltrafilter F = IsFilter F ∧̃ (Proper F ∧̃ Decides F)
 
     ultrafilterFormula : Formula S 1
     ultrafilterFormula = filterFormula ∧̇ (properFormula ∧̇ decidesAt zero)
 
     ultrafilter-reading : (F : S) → ((F ∷ []) ⊨ ultrafilterFormula) ≡ IsUltrafilter F
-    ultrafilter-reading F = Ω♯⁺≡ (λ h → h) (λ h → h)
+    ultrafilter-reading F = Ω♯≡ (λ h → h) (λ h → h)
 
     ultrafilter-decides : (F : S) → ⟨ IsUltrafilter F ⟩♯
-      → (b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̃ (fst (¬ᴮ b) ∈ˢ F) ⟩♯
+      → (b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F) ⟩♯
     ultrafilter-decides F good b = snd (snd good) (fst b) (snd b) (fst (¬ᴮ b)) (complement-good b)
 
-    Adjoined : S → S → S → Ω♯⁺ ℓ
+    Adjoined : S → S → S → Ω♯ (ℓ-suc ℓ)
     Adjoined F b G = ∀̃[ p ∶ S ]
       (((p ∈ˢ G) ⇒̃ ((p ∈ˢ B) ∧̃ AdjoinMember F b p)) ∧̃
         (((p ∈ˢ B) ∧̃ AdjoinMember F b p) ⇒̃ (p ∈ˢ G)))
@@ -119,20 +117,20 @@ module WithSeparation
 
     adjoined-reading : ∀ {n} (F b G : Fin n) (γ : Vec S n)
       → (γ ⊨ adjoinedAt F b G) ≡ Adjoined (lookup F γ) (lookup b γ) (lookup G γ)
-    adjoined-reading F b G γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+    adjoined-reading F b G γ = Ω♯≡ (λ h → h) (λ h → h)
 
     adjoined-self : (F : S) (b : Pt B) → ⟨ Adjoined F (fst b) (adjoin F b) ⟩♯
     adjoined-self F b p = subst ⟨_⟩♯ (adjoin-reading F b p) , subst ⟨_⟩♯ (sym (adjoin-reading F b p))
 
     adjoined-equality : (F : S) (b : Pt B) (G : S)
       → ⟨ Adjoined F (fst b) G ⟩♯ → G ≡ adjoin F b
-    adjoined-equality F b G good = extensional (λ p → Ω♯⁺≡
+    adjoined-equality F b G good = extensional (λ p → Ω♯≡
       (λ hp → subst ⟨_⟩♯ (sym (adjoin-reading F b p)) (fst (good p) hp))
       (λ hp → snd (good p) (subst ⟨_⟩♯ (adjoin-reading F b p) hp)))
 
-    Next : S → S → S → Ω♯⁺ ℓ
-    Next F b G = ∃̃[ c ∶ S ] ComplementOf b c ∧̃
-      (((c ∈ˢ F) ∧̃ (G ≈ˢ F)) ∨̃ (((c ∈ˢ F) ⇒̃ ⊥̃) ∧̃ Adjoined F b G))
+    Next : S → S → S → Ω♯ (ℓ-suc ℓ)
+    Next F b G = ∃̄[ c ∶ S ] ComplementOf b c ∧̃
+      (((c ∈ˢ F) ∧̃ (G ≈ˢ F)) ∨̄ (((c ∈ˢ F) ⇒̃ ⊥̃) ∧̃ Adjoined F b G))
 
     nextFormula : Formula S 3
     nextFormula = ∃̇ (complementAt (suc (suc zero)) zero ∧̇
@@ -142,26 +140,26 @@ module WithSeparation
           adjoinedAt (suc (suc (suc zero))) (suc (suc zero)) (suc zero))))
 
     next-reading : (F b G : S) → ((G ∷ b ∷ F ∷ []) ⊨ nextFormula) ≡ Next F b G
-    next-reading F b G = Ω♯⁺≡ (λ h → h) (λ h → h)
+    next-reading F b G = Ω♯≡ (λ h → h) (λ h → h)
 
-    module WithLEM (nr : NullResizing ℓ) where
+    module WithLEM where
 
       maximal-ultrafilter : (F : S) → Maximal F ≡ IsUltrafilter F
-      maximal-ultrafilter F = Ω♯⁺≡
+      maximal-ultrafilter F = Ω♯≡
         (λ maximal → fst maximal , fst (snd maximal) ,
           (λ b hb c complement → subst
-            (λ t → ⟨ (b ∈ˢ F) ∨̃ (t ∈ˢ F) ⟩♯)
+            (λ t → ⟨ (b ∈ˢ F) ∨̄ (t ∈ˢ F) ⟩♯)
             (sym (coded-complement-unique (b , hb) c complement))
-            (Extension.WithLEM.maximal-decides nr F maximal (b , hb))))
+            (Extension.WithLEM.maximal-decides F maximal (b , hb))))
         (λ good → Extension.decides-maximal F (fst good) (fst (snd good)) (ultrafilter-decides F good))
 
-      next-exists : (F : S) (b : Pt B) → ⟨ ∃̃[ G ∶ S ] Next F (fst b) G ⟩♯
-      next-exists F b = byCases♯ nr (fst (¬ᴮ b) ∈ˢ F) (∃̃[ G ∶ S ] Next F (fst b) G)
-        (λ member → ∣ F , ∣ fst (¬ᴮ b) , complement-good b , ∣ inl (member , realize F F refl) ∣♯ ∣♯ ∣♯)
-        λ absent → ∣ adjoin F b , ∣ fst (¬ᴮ b) , complement-good b , ∣ inr (absent , adjoined-self F b) ∣♯ ∣♯ ∣♯
+      next-exists : (F : S) (b : Pt B) → ⟨ ∃̄[ G ∶ S ] Next F (fst b) G ⟩♯
+      next-exists F b = byCases (fst (¬ᴮ b) ∈ˢ F) (∃̄[ G ∶ S ] Next F (fst b) G)
+        (λ member → ∣ F , ∣ fst (¬ᴮ b) , complement-good b , ∣ inl (member , realize F F refl) ∣¬¬ ∣¬¬ ∣¬¬)
+        λ absent → ∣ adjoin F b , ∣ fst (¬ᴮ b) , complement-good b , ∣ inr (absent , adjoined-self F b) ∣¬¬ ∣¬¬ ∣¬¬
 
-    Branch : S → S → S → S → Ω♯⁺ ℓ
-    Branch F b c G = ((c ∈ˢ F) ∧̃ (G ≈ˢ F)) ∨̃ (((c ∈ˢ F) ⇒̃ ⊥̃) ∧̃ Adjoined F b G)
+    Branch : S → S → S → S → Ω♯ (ℓ-suc ℓ)
+    Branch F b c G = ((c ∈ˢ F) ∧̃ (G ≈ˢ F)) ∨̄ (((c ∈ˢ F) ⇒̃ ⊥̃) ∧̃ Adjoined F b G)
 
     next-unique : (F : S) (b : Pt B) (G H : S)
       → ⟨ Next F (fst b) G ⟩♯ → ⟨ Next F (fst b) H ⟩♯ → G ≡ H
@@ -180,27 +178,27 @@ module WithSeparation
                   ; (inr (nd , adjoined′)) → adjoined-equality F b G adjoined
                     ∙ sym (adjoined-equality F b H adjoined′) }) branchH }) branchG
 
-    StepGood : S → Pt B → S → Ω♯⁺ ℓ
+    StepGood : S → Pt B → S → Ω♯ (ℓ-suc ℓ)
     StepGood F b G = IsFilter G ∧̃ (Proper G ∧̃ ((F ⊆ˢ G) ∧̃
-      ((fst b ∈ˢ G) ∨̃ (fst (¬ᴮ b) ∈ˢ G))))
+      ((fst b ∈ˢ G) ∨̄ (fst (¬ᴮ b) ∈ˢ G))))
 
     next-good : (F : S) → ⟨ IsFilter F ⟩♯ → ⟨ Proper F ⟩♯
       → (b : Pt B) (G : S) → ⟨ Next F (fst b) G ⟩♯ → ⟨ StepGood F b G ⟩♯
-    next-good F filter proper b G next = recΩ (StepGood F b G)
-      (λ { (c , cc , branch) → recΩ (StepGood F b G)
+    next-good F filter proper b G next = rec¬¬ (StepGood F b G)
+      (λ { (c , cc , branch) → rec¬¬ (StepGood F b G)
         (λ { (inl (hc , same)) → subst (λ H → ⟨ StepGood F b H ⟩♯) (sym (reflect G F same))
                (filter , proper , (λ p hp → hp) ,
-                 ∣ inr (subst (λ t → ⟨ t ∈ˢ F ⟩♯) (coded-complement-unique b c cc) hc) ∣♯)
+                 ∣ inr (subst (λ t → ⟨ t ∈ˢ F ⟩♯) (coded-complement-unique b c cc) hc) ∣¬¬)
            ; (inr (nc , adjoined)) → subst (λ H → ⟨ StepGood F b H ⟩♯) (sym (adjoined-equality F b G adjoined))
                (Generated.adjoin-filter b ,
                  subst ⟨_⟩♯ (sym (Generated.adjoin-proper b))
                    (λ h → nc (subst (λ t → ⟨ t ∈ˢ F ⟩♯) (sym (coded-complement-unique b c cc)) h)) ,
-                 Generated.adjoin-contains b , ∣ inl (Generated.adjoin-generator b) ∣♯) }) branch }) next
+                 Generated.adjoin-contains b , ∣ inl (Generated.adjoin-generator b) ∣¬¬) }) branch }) next
       where
       module Generated = Extension.OnFilter F filter using ( adjoin-contains; adjoin-filter; adjoin-generator; adjoin-proper )
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasSeparation )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model)
     (OrdinaryZFC.equality-realizes model) Sets.extensional Sets.hasSeparation public

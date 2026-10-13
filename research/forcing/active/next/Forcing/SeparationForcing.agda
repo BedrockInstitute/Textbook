@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.SeparationForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.SeparationForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.AtomicLocality 𝒮 using ( EqWitness )
@@ -25,18 +25,18 @@ import Forcing.AtomicEquivalence
 import Forcing.FormulaRegularity
 import Forcing.FormulaCongruence
 import Forcing.Logic
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private module Roots = Forcing.NameSeparations.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtParameters )
@@ -54,7 +54,7 @@ module WithOperations
     private
       source-member : (t a p q : S) → ⟨ Name B t ⟩♯ → ⟨ q ∈ˢ B ⟩♯ → ⟨ Entry q p R ⟩♯
         → ⟨ Source B R z t a p ⟩♯ → ⟨ Name B a ∧̃ MemForce B R z q a t ⟩♯
-      source-member t a p q ht hq hqp = recΩ (Name B a ∧̃ MemForce B R z q a t)
+      source-member t a p q ht hq hqp = rec¬¬ (Name B a ∧̃ MemForce B R z q a t)
         (λ { (b , entry , below) →
           let info = Names.name-entry B t a b ht entry
           in fst info , Atomic.membership-entry q a t b hq (fst info) (snd info) entry
@@ -91,15 +91,15 @@ module WithOperations
           → (p x : S) → ⟨ Name B x ⟩♯ → ⟨ Name B t ⟩♯
           → ⟨ MemForce B R z p x (separationRoot A t φ γ) ⟩♯
           → ⟨ Conditions.Dense (λ r → MemForce B R z r x t ∧̃ Forces φ (x ∷ γ) r) p ⟩♯
-        member-density A t φ γ named p x hx ht member q hq = recΩ target
-          (λ { (r , children) → recΩ target
-            (λ { (a , weights) → map♯
+        member-density A t φ γ named p x hx ht member q hq = rec¬¬ target
+          (λ { (r , children) → rec¬¬ target
+            (λ { (a , weights) → map¬¬
               (λ { (b , hr , entry , hrb , equal) → r , hr , follow r a b hr entry hrb equal }) weights }) children })
           (snd member q hq)
           where
           root = separationRoot A t φ γ
-          target : Ω♯⁺ ℓ
-          target = ∃̃[ r ∶ S ] Below B R z r q ∧̃ (MemForce B R z r x t ∧̃ Forces φ (x ∷ γ) r)
+          target : Ω♯ (ℓ-suc ℓ)
+          target = ∃̄[ r ∶ S ] Below B R z r q ∧̃ (MemForce B R z r x t ∧̃ Forces φ (x ∷ γ) r)
 
           follow : (r a b : S) → ⟨ Below B R z r q ⟩♯ → ⟨ Entry a b root ⟩♯
             → ⟨ Entry r b R ⟩♯ → ⟨ EqForce B R z r x a ⟩♯
@@ -123,12 +123,12 @@ module WithOperations
           → ⟨ MemForce B R z p x t ⟩♯ → ⟨ Forces φ (x ∷ γ) p ⟩♯
           → ⟨ MemForce B R z p x (separationRoot A t φ γ) ⟩♯
         member-intro A t φ γ named supported htA p x hx ht member body = fst member , λ q hq →
-          recΩ (EqWitness false B R z q x root)
-            (λ { (r , children) → recΩ (EqWitness false B R z q x root)
-              (λ { (a , weights) → map♯
+          rec¬¬ (EqWitness false B R z q x root)
+            (λ { (r , children) → rec¬¬ (EqWitness false B R z q x root)
+              (λ { (a , weights) → map¬¬
                 (λ { (b , hr , entry , hrb , equal) → r , ∣ a , ∣ r , hr ,
                   new-entry q hq r a b hr entry hrb equal ,
-                  ConditionOrder.reflexive order r (fst hr) , equal ∣♯ ∣♯ }) weights }) children })
+                  ConditionOrder.reflexive order r (fst hr) , equal ∣¬¬ ∣¬¬ }) weights }) children })
             (snd member q hq)
           where
           root = separationRoot A t φ γ
@@ -139,7 +139,7 @@ module WithOperations
           new-entry q hq r a b hr entry hrb equal = subst ⟨_⟩♯
             (sym (Separation.separation-root-entry A t φ γ a r))
             (fst (Names.support-entry B A t a b supported htA entry) , fst hr ,
-              ∣ b , entry , fst hr , fst (snd hr) , hrb ∣♯ ,
+              ∣ b , entry , fst hr , fst (snd hr) , hrb ∣¬¬ ,
               subst ⟨_⟩♯ (body-congr φ γ named r x a (fst hr , fst (snd hr)) hx ha equal) forced)
             where
             ha : ⟨ Name B a ⟩♯
@@ -154,15 +154,15 @@ module WithOperations
           → ⟨ Name B x ⟩♯ → ⟨ Name B t ⟩♯
           → MemForce B R z p x (separationRoot A t φ γ)
             ≡ (MemForce B R z p x t ∧̃ Forces φ (x ∷ γ) p)
-        separation-member A t φ γ named supported htA p x positive hx ht = Ω♯⁺≡ forward
+        separation-member A t φ γ named supported htA p x positive hx ht = Ω♯≡ forward
           (λ { (member , body) → member-intro A t φ γ named supported htA p x hx ht member body })
           where
           forward : ⟨ MemForce B R z p x (separationRoot A t φ γ) ⟩♯
             → ⟨ MemForce B R z p x t ∧̃ Forces φ (x ∷ γ) p ⟩♯
           forward member = Atomic.Regularity.membership-dense x t p (fst positive)
-            (λ q hq → map♯ (λ { (r , hr , pair) → r , hr , fst pair }) (dense q hq)) ,
+            (λ q hq → map¬¬ (λ { (r , hr , pair) → r , hr , fst pair }) (dense q hq)) ,
             Logic.Regular.closed (Formulas.regular φ (x ∷ γ) (push-named γ named x hx)) p positive
-              (λ q hq → map♯ (λ { (r , hr , pair) → r , hr , snd pair }) (dense q hq))
+              (λ q hq → map¬¬ (λ { (r , hr , pair) → r , hr , snd pair }) (dense q hq))
             where
             dense : ⟨ Conditions.Dense (λ r → MemForce B R z r x t ∧̃ Forces φ (x ∷ γ) r) p ⟩♯
             dense = member-density A t φ γ named p x hx ht member

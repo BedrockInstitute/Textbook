@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.GenericName {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.GenericName {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; var )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading )
 open import Forcing.CheckSyntax 𝒮 using ( Check )
 open import Forcing.Names 𝒮 using ( Name )
@@ -24,9 +23,9 @@ import Forcing.GenericFunction
 import Forcing.OrdinaryOperations
 import Forcing.NameConstruction
 import Forcing.NameFamilies
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -42,16 +41,16 @@ formula-reading b s p = instantiate-reading swap (Forcing.GenericFunction.checkF
   (p ∷ s ∷ []) (s ∷ p ∷ []) (λ { zero → refl ; (suc zero) → refl })
   ∙ Forcing.GenericFunction.check-reading 𝒮 b s p
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Functions = Forcing.GenericFunction.FromZFC 𝒮 model sheafS nr using ( module AtGeneric; module CheckImage )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Functions = Forcing.GenericFunction.FromZFC 𝒮 model describes using ( module AtGeneric; module CheckImage )
   private module Construction = Forcing.NameConstruction.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( comprehend; entry-reading; member-product; name-bounded )
   private module Families = Forcing.NameFamilies.WithOperations 𝒮 Sets.hasSeparation Sets.hasUnion Sets.hasCollection using ( family-support )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
-    (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
+    (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Maps = Functions.AtGeneric B R z order U generic using ( module Extension )
     module Extension = Maps.Extension using ( sheafQ; Carrier; ValidName; membership; representative; structure; value; value-entry-reading; value-membership )
@@ -60,7 +59,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
-      private module GroundMaps = Forcing.GroundEmbedding.FromZFC.AtGeneric 𝒮 model sheafS nr nr B R z order U generic using ( module AtBase )
+      private module GroundMaps = Forcing.GroundEmbedding.FromZFC.AtGeneric 𝒮 model describes B R z order U generic using ( module AtBase )
       module Ground = GroundMaps.AtBase b hb using ( checkName; embed; value-reading; checked-value )
       open Ground using ( embed )
       private module Image = Functions.CheckImage b B using ( image; image-member; image-names )
@@ -70,9 +69,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         root = Construction.comprehend Image.image B (formula b)
 
         valid : ⟨ Name B root ⟩♯
-        valid = recΩ (Name B root)
+        valid = rec¬¬ (Name B root)
           (λ { (A , includes , supported) → Construction.name-bounded A B root supported
-            (λ q hq → map♯ (λ { (s , hs , rest) → s , includes s hs , rest })
+            (λ q hq → map¬¬ (λ { (s , hs , rest) → s , includes s hs , rest })
               (Construction.member-product Image.image B (formula b) q hq)) })
           (Families.family-support B Image.image (Image.image-names B (fst (proper b hb))))
 
@@ -85,27 +84,27 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
         generic-name-reading : (y : Extension.Carrier)
           → Extension.membership y generic-set
-            ≡ (∃̃[ p ∶ S ] U p ∧̃ Model._≈ˢ_ (embed p) y)
-        generic-name-reading y = Ω♯⁺≡ forward backward
+            ≡ (∃̄[ p ∶ S ] U p ∧̃ Model._≈ˢ_ (embed p) y)
+        generic-name-reading y = Ω♯≡ forward backward
           where
-          Target : Ω♯⁺ ℓ
-          Target = ∃̃[ p ∶ S ] U p ∧̃ Model._≈ˢ_ (embed p) y
+          Target : Ω♯ (ℓ-suc ℓ)
+          Target = ∃̄[ p ∶ S ] U p ∧̃ Model._≈ˢ_ (embed p) y
 
           forward : ⟨ Extension.membership y generic-set ⟩♯ → ⟨ Target ⟩♯
-          forward member = recΩ Target
-            (λ { (d , rest) → map♯ (λ { (p , entry , hp , same) → p , hp ,
+          forward member = rec¬¬ Target
+            (λ { (d , rest) → map¬¬ (λ { (p , entry , hp , same) → p , hp ,
               sym (Ground.value-reading p d
                 (subst ⟨_⟩♯ (formula-reading b (fst d) p)
                   (snd (snd (subst ⟨_⟩♯ (Construction.entry-reading Image.image B (formula b) (fst d) p) entry)))))
                 ∙ same }) rest }) (subst ⟨_⟩♯ (Extension.value-entry-reading name y) member)
 
           backward : ⟨ Target ⟩♯ → ⟨ Extension.membership y generic-set ⟩♯
-          backward = recΩ (Extension.membership y generic-set)
+          backward = rec¬¬ (Extension.membership y generic-set)
             (λ { (p , hp , same) → subst ⟨_⟩♯ (sym (Extension.value-entry-reading name y))
               ∣ Ground.checkName p , ∣ p , subst ⟨_⟩♯
                 (sym (Construction.entry-reading Image.image B (formula b) (fst (Ground.checkName p)) p))
                 (Image.image-member p (fst (proper p hp)) , fst (proper p hp) ,
                   subst ⟨_⟩♯ (sym (formula-reading b (fst (Ground.checkName p)) p))
-                    (Forcing.CheckForcing.FromZFC.checked 𝒮 model sheafS nr b p)) , hp ,
-                Ground.value-reading p (Ground.checkName p) (Forcing.CheckForcing.FromZFC.checked 𝒮 model sheafS nr b p)
-                  ∙ same ∣♯ ∣♯ })
+                    (Forcing.CheckForcing.FromZFC.checked 𝒮 model describes b p)) , hp ,
+                Ground.value-reading p (Ground.checkName p) (Forcing.CheckForcing.FromZFC.checked 𝒮 model describes b p)
+                  ∙ same ∣¬¬ ∣¬¬ })

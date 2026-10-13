@@ -1,24 +1,24 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.BooleanSupremum {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanSupremum {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.BooleanOrder 𝒮 using ( subsetAt )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; CodedComplete; _≤ᴮ_ )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-UpperBound : S → S → Ω♯⁺ ℓ
+UpperBound : S → S → Ω♯ (ℓ-suc ℓ)
 UpperBound X v = ∀̃[ u ∶ S ] (u ∈ˢ X) ⇒̃ (u ⊆ˢ v)
 
 upperBoundAt : ∀ {n} → Fin n → Fin n → Formula S n
@@ -26,9 +26,9 @@ upperBoundAt X v = ∀̇ ((var zero ∈̇ var (suc X)) ⇒̇ subsetAt zero (suc 
 
 upperBound-reading : ∀ {n} (X v : Fin n) (γ : Vec S n)
   → (γ ⊨ upperBoundAt X v) ≡ UpperBound (lookup X γ) (lookup v γ)
-upperBound-reading X v γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+upperBound-reading X v γ = Ω♯≡ (λ h → h) (λ h → h)
 
-Supremum : S → S → S → Ω♯⁺ ℓ
+Supremum : S → S → S → Ω♯ (ℓ-suc ℓ)
 Supremum B X v = (v ∈ˢ B) ∧̃ (UpperBound X v
   ∧̃ (∀̃[ w ∶ S ] (w ∈ˢ B) ⇒̃ (UpperBound X w ⇒̃ (v ⊆ˢ w))))
 
@@ -38,7 +38,7 @@ supremumAt B X v = (var v ∈̇ var B) ∧̇ (upperBoundAt X v
 
 supremum-reading : ∀ {n} (B X v : Fin n) (γ : Vec S n)
   → (γ ⊨ supremumAt B X v) ≡ Supremum (lookup B γ) (lookup X γ) (lookup v γ)
-supremum-reading B X v γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+supremum-reading B X v γ = Ω♯≡ (λ h → h) (λ h → h)
 
 module AtComplete
   (extensional : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b)
@@ -54,7 +54,7 @@ module AtComplete
 
   supremum-only : (X : S) (bounded : ⟨ X ⊆ˢ B ⟩♯) (v : S)
     → ⟨ Supremum B X v ⟩♯ → v ≡ fst (supᴮ X bounded)
-  supremum-only X bounded v (hv , upper , least) = extensional (λ x → Ω♯⁺≡
+  supremum-only X bounded v (hv , upper , least) = extensional (λ x → Ω♯≡
     (least (fst value) (snd value) (fst (snd (supremum-total X bounded))) x)
     (sup-lub X bounded (v , hv) (λ u hu → upper (fst u) hu) x))
     where

@@ -1,33 +1,33 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.RecursionSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.RecursionSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt; instantiate; instantiate-reading )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Result : Formula S 3 → S → S → S → Ω♯⁺ ℓ
+Result : Formula S 3 → S → S → S → Ω♯ (ℓ-suc ℓ)
 Result φ F x t = (t ∷ x ∷ F ∷ []) ⊨ φ
 
-Coverage : S → S → Ω♯⁺ ℓ
-Coverage F A = ∀̃[ y ∶ S ] (y ∈ˢ A) ⇒̃ (∃̃[ s ∶ S ] Entry y s F)
+Coverage : S → S → Ω♯ (ℓ-suc ℓ)
+Coverage F A = ∀̃[ y ∶ S ] (y ∈ˢ A) ⇒̃ (∃̄[ s ∶ S ] Entry y s F)
 
 membership : Formula S 2
 membership = var zero ∈̇ var (suc zero)
 
 module WithRelation (ρ : Formula S 2) where
 
-  Before : S → S → Ω♯⁺ ℓ
+  Before : S → S → Ω♯ (ℓ-suc ℓ)
   Before y x = (y ∷ x ∷ []) ⊨ ρ
 
   private
@@ -44,27 +44,27 @@ module WithRelation (ρ : Formula S 2) where
     (lookup y γ ∷ lookup x γ ∷ [])
     (λ { zero → refl ; (suc zero) → refl })
 
-  Domain : S → S → Ω♯⁺ ℓ
-  Domain F x = ∀̃[ y ∶ S ] Before y x ⇒̃ (∃̃[ s ∶ S ] Entry y s F)
+  Domain : S → S → Ω♯ (ℓ-suc ℓ)
+  Domain F x = ∀̃[ y ∶ S ] Before y x ⇒̃ (∃̄[ s ∶ S ] Entry y s F)
 
-  Step : Formula S 3 → S → S → S → Ω♯⁺ ℓ
+  Step : Formula S 3 → S → S → S → Ω♯ (ℓ-suc ℓ)
   Step φ F x t = Domain F x ∧̃ Result φ F x t
 
-  Graph : S → Formula S 3 → S → Ω♯⁺ ℓ
+  Graph : S → Formula S 3 → S → Ω♯ (ℓ-suc ℓ)
   Graph D φ F = (∀̃[ p ∶ S ] (p ∈ˢ F) ⇒̃
-    (∃̃[ x ∶ S ] ∃̃[ t ∶ S ] (x ∈ˢ D) ∧̃ KPair p x t))
+    (∃̄[ x ∶ S ] ∃̄[ t ∶ S ] (x ∈ˢ D) ∧̃ KPair p x t))
     ∧̃ (∀̃[ x ∶ S ] ∀̃[ t ∶ S ] Entry x t F ⇒̃ Step φ F x t)
 
-  Check : S → Formula S 3 → S → S → Ω♯⁺ ℓ
-  Check D φ x t = ∃̃[ F ∶ S ] Graph D φ F ∧̃ Entry x t F
+  Check : S → Formula S 3 → S → S → Ω♯ (ℓ-suc ℓ)
+  Check D φ x t = ∃̄[ F ∶ S ] Graph D φ F ∧̃ Entry x t F
 
-  Compatible : S → S → S → Ω♯⁺ ℓ
+  Compatible : S → S → S → Ω♯ (ℓ-suc ℓ)
   Compatible F G x = ∀̃[ y ∶ S ] (Before y x) ⇒̃
     (∀̃[ s ∶ S ] ∀̃[ t ∶ S ] (Entry y s F ∧̃ Entry y t G) ⇒̃ (s ≈ˢ t))
 
   record Operator (D : S) (φ : Formula S 3) : Type (ℓ-suc ℓ) where
     field
-      total : (F x : S) → ⟨ x ∈ˢ D ⟩♯ → ⟨ Domain F x ⟩♯ → ⟨ ∃̃[ t ∶ S ] Result φ F x t ⟩♯
+      total : (F x : S) → ⟨ x ∈ˢ D ⟩♯ → ⟨ Domain F x ⟩♯ → ⟨ ∃̄[ t ∶ S ] Result φ F x t ⟩♯
       relocate : (F G x t : S) → ⟨ x ∈ˢ D ⟩♯ → ⟨ Domain F x ⟩♯ → ⟨ Domain G x ⟩♯
         → ⟨ Compatible F G x ⟩♯ → ⟨ Result φ F x t ⟩♯ → ⟨ Result φ G x t ⟩♯
       functional : (F x s t : S) → ⟨ x ∈ˢ D ⟩♯ → ⟨ Domain F x ⟩♯
@@ -76,7 +76,7 @@ module WithRelation (ρ : Formula S 2) where
   domain-reading : ∀ {n} (F x : Fin n) (γ : Vec S n)
     → (γ ⊨ domainAt F x) ≡ Domain (lookup F γ) (lookup x γ)
   domain-reading F x γ = cong (λ P → ∀̃[ y ∶ S ] P y)
-    (funExt (λ y → cong (_⇒̃ (∃̃[ s ∶ S ] Entry y s (lookup F γ)))
+    (funExt (λ y → cong (_⇒̃ (∃̄[ s ∶ S ] Entry y s (lookup F γ)))
       (before-reading zero (suc x) (y ∷ γ))))
 
   private
@@ -110,7 +110,7 @@ module WithRelation (ρ : Formula S 2) where
   graph-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (F : Fin n) (γ : Vec S n)
     → (γ ⊨ graphAt D φ F) ≡ Graph (lookup D γ) φ (lookup F γ)
   graph-reading D φ F γ = cong ((∀̃[ p ∶ S ] (p ∈ˢ lookup F γ) ⇒̃
-    (∃̃[ x ∶ S ] ∃̃[ t ∶ S ] (x ∈ˢ lookup D γ) ∧̃ KPair p x t)) ∧̃_)
+    (∃̄[ x ∶ S ] ∃̄[ t ∶ S ] (x ∈ˢ lookup D γ) ∧̃ KPair p x t)) ∧̃_)
     (cong (λ P → ∀̃[ x ∶ S ] ∀̃[ t ∶ S ] P x t)
     (funExt (λ x → funExt (λ t → cong (Entry x t (lookup F γ) ⇒̃_)
       (step-reading φ (suc (suc F)) (suc zero) zero (t ∷ x ∷ γ))))))
@@ -120,11 +120,11 @@ module WithRelation (ρ : Formula S 2) where
 
   check-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (x t : Fin n) (γ : Vec S n)
     → (γ ⊨ checkAt D φ x t) ≡ Check (lookup D γ) φ (lookup x γ) (lookup t γ)
-  check-reading D φ x t γ = cong (λ P → ∃̃[ F ∶ S ] P F)
+  check-reading D φ x t γ = cong (λ P → ∃̄[ F ∶ S ] P F)
     (funExt (λ F → cong (_∧̃ Entry (lookup x γ) (lookup t γ) F)
       (graph-reading (suc D) φ zero (F ∷ γ))))
 
-  Unique : S → Formula S 3 → S → Ω♯⁺ ℓ
+  Unique : S → Formula S 3 → S → Ω♯ (ℓ-suc ℓ)
   Unique D φ x = ∀̃[ s ∶ S ] ∀̃[ t ∶ S ] (Check D φ x s ∧̃ Check D φ x t) ⇒̃ (s ≈ˢ t)
 
   uniqueAt : ∀ {n} → Fin n → Formula S 3 → Fin n → Formula S n
@@ -143,8 +143,8 @@ module WithRelation (ρ : Formula S 2) where
   existsAt D φ x = ∃̇ (checkAt (suc D) φ (suc x) zero)
 
   exists-reading : ∀ {n} (D : Fin n) (φ : Formula S 3) (x : Fin n) (γ : Vec S n)
-    → (γ ⊨ existsAt D φ x) ≡ (∃̃[ t ∶ S ] Check (lookup D γ) φ (lookup x γ) t)
-  exists-reading D φ x γ = cong (λ P → ∃̃[ t ∶ S ] P t)
+    → (γ ⊨ existsAt D φ x) ≡ (∃̄[ t ∶ S ] Check (lookup D γ) φ (lookup x γ) t)
+  exists-reading D φ x γ = cong (λ P → ∃̄[ t ∶ S ] P t)
     (funExt (λ t → check-reading (suc D) φ (suc x) zero (t ∷ γ)))
 
 open WithRelation membership public

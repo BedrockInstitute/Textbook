@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.BooleanFunctionRules {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanFunctionRules {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; ∀̇∈; ∃̇∈ )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; kPairAt )
 open import Forcing.FunctionSyntax 𝒮 using ( functionAt; injectionAt )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce )
@@ -23,20 +22,20 @@ import Forcing.OrdinaryOperations
 import Forcing.PairProperties
 import Forcing.SetFunctions
 import Forcing.UltrafilterConsequence
+open import Forcing.Stable using ( _∧̃_; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
 typedTotalAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K n
 typedTotalAt A D F = ∀̇∈ (var A) (∃̇∈ (var (suc D)) (entryAt (suc zero) zero (suc (suc F))))
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ∧̃ ((q ∈ˢ B) ∧̃ (p ⊆ˢ q)))) where
 
-    private module Models = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra 𝒮 model sheafS nr B L Cm Kc R reading using ( ValidName; module WithConstants )
+    private module Models = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra 𝒮 model describes B L Cm Kc R reading using ( ValidName; module WithConstants )
 
     module WithConstants {κ} (K : Type κ) (ν : K → Models.ValidName) where
 
@@ -58,7 +57,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
         entry-member-consequence : ∀ {n} (a x y F : Fin n)
           → Transfer.Consequence (kPairAt a x y ∧̇ entryAt x y F) (var a ∈̇ var F)
-        entry-member-consequence a x y F 𝒯 theory sheafT ι η (pair , entry) = recΩ (ZFStructure._∈ˢ_ 𝒯 (lookup a η) (lookup F η))
+        entry-member-consequence a x y F 𝒯 theory sheafT ι η (pair , entry) = rec¬¬ (ZFStructure._∈ˢ_ 𝒯 (lookup a η) (lookup F η))
           (λ { (q , member , other) → subst
             (λ v → ⟨ ZFStructure._∈ˢ_ 𝒯 v (lookup F η) ⟩♯)
             (Pairs.kpair-unique q (lookup a η) (lookup x η) (lookup y η) other pair) member }) entry
@@ -69,11 +68,11 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
         member-entry-consequence : ∀ {n} (a x y F : Fin n)
           → Transfer.Consequence (kPairAt a x y ∧̇ (var a ∈̇ var F)) (entryAt x y F)
-        member-entry-consequence a x y F 𝒯 theory sheafT ι η (pair , member) = ∣ lookup a η , member , pair ∣♯
+        member-entry-consequence a x y F 𝒯 theory sheafT ι η (pair , member) = ∣ lookup a η , member , pair ∣¬¬
 
         typed-consequence : ∀ {n} (A D F : Fin n)
           → Transfer.Consequence (functionAt A D F) (typedTotalAt A D F)
-        typed-consequence A D F 𝒯 theory sheafT ι η function x hx = map♯
+        typed-consequence A D F 𝒯 theory sheafT ι η function x hx = map¬¬
           (λ { (y , entry) → y , snd (Functions.entry-bounds
             (lookup A η) (lookup D η) (lookup F η) x y (fst function) entry) , entry })
           (fst (snd function) x hx)
@@ -105,7 +104,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
            → ⟨ Forces (kPairAt a x y) γ p ⟩♯
            → Forces (entryAt x y F) γ p
              ≡ MemForce B R (fst (Lattice.⊥ᴮ L)) p (lookup a γ) (lookup F γ)
-         entry-membership a x y F γ named p positive pair = Ω♯⁺≡
+         entry-membership a x y F γ named p positive pair = Ω♯≡
            {A = Forces (entryAt x y F) γ p}
            {B = MemForce B R (fst (Lattice.⊥ᴮ L)) p (lookup a γ) (lookup F γ)}
            (λ entry → subst ⟨_⟩♯ (Compiled.mem-reading (var a) (var F) γ p)

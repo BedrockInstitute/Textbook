@@ -1,29 +1,28 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.Coding {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.Coding {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇
         ; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.LevyHierarchy
   using ( Δ₀; checkΔ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_; ⟦_⟧ )
 
 singletonAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Formula K n
 singletonAt w u = (var u ∈̇ var w)
   ∧̇ (∀̇∈ (var w) (var zero ≐ var (suc u)))
 
-Singleton : S → S → Ω♯⁺ ℓ
+Singleton : S → S → Ω♯ (ℓ-suc ℓ)
 Singleton w u = (u ∈ˢ w) ∧̃ (∀̃[ x ∶ S ] (x ∈ˢ w) ⇒̃ (x ≈ˢ u))
 
 singleton-reading : ∀ {n} (w u : Fin n) (γ : Vec S n)
@@ -37,9 +36,9 @@ pairAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K 
 pairAt w u v = (var u ∈̇ var w) ∧̇ ((var v ∈̇ var w)
   ∧̇ (∀̇∈ (var w) ((var zero ≐ var (suc u)) ∨̇ (var zero ≐ var (suc v)))))
 
-Pair : S → S → S → Ω♯⁺ ℓ
+Pair : S → S → S → Ω♯ (ℓ-suc ℓ)
 Pair w u v = (u ∈ˢ w) ∧̃ ((v ∈ˢ w)
-  ∧̃ (∀̃[ x ∶ S ] (x ∈ˢ w) ⇒̃ ((x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  ∧̃ (∀̃[ x ∶ S ] (x ∈ˢ w) ⇒̃ ((x ≈ˢ u) ∨̄ (x ≈ˢ v))))
 
 pair-reading : ∀ {n} (w u v : Fin n) (γ : Vec S n)
   → (γ ⊨ pairAt w u v) ≡ Pair (lookup w γ) (lookup u γ) (lookup v γ)
@@ -53,10 +52,10 @@ kPairAt q u v = (∃̇∈ (var q) (singletonAt zero (suc u)))
   ∧̇ ((∃̇∈ (var q) (pairAt zero (suc u) (suc v)))
   ∧̇ (∀̇∈ (var q) (singletonAt zero (suc u) ∨̇ pairAt zero (suc u) (suc v))))
 
-KPair : S → S → S → Ω♯⁺ ℓ
-KPair q u v = (∃̃[ w ∶ S ] (w ∈ˢ q) ∧̃ Singleton w u)
-  ∧̃ ((∃̃[ w ∶ S ] (w ∈ˢ q) ∧̃ Pair w u v)
-  ∧̃ (∀̃[ w ∶ S ] (w ∈ˢ q) ⇒̃ (Singleton w u ∨̃ Pair w u v)))
+KPair : S → S → S → Ω♯ (ℓ-suc ℓ)
+KPair q u v = (∃̄[ w ∶ S ] (w ∈ˢ q) ∧̃ Singleton w u)
+  ∧̃ ((∃̄[ w ∶ S ] (w ∈ˢ q) ∧̃ Pair w u v)
+  ∧̃ (∀̃[ w ∶ S ] (w ∈ˢ q) ⇒̃ (Singleton w u ∨̄ Pair w u v)))
 
 kPair-reading : ∀ {n} (q u v : Fin n) (γ : Vec S n)
   → (γ ⊨ kPairAt q u v) ≡ KPair (lookup q γ) (lookup u γ) (lookup v γ)
@@ -68,8 +67,8 @@ kPair-bounded q u v = checkΔ₀ (kPairAt q u v) tt
 entryAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K n
 entryAt u v r = ∃̇∈ (var r) (kPairAt zero (suc u) (suc v))
 
-Entry : S → S → S → Ω♯⁺ ℓ
-Entry u v r = ∃̃[ q ∶ S ] (q ∈ˢ r) ∧̃ KPair q u v
+Entry : S → S → S → Ω♯ (ℓ-suc ℓ)
+Entry u v r = ∃̄[ q ∶ S ] (q ∈ˢ r) ∧̃ KPair q u v
 
 entry-reading : ∀ {n} (u v r : Fin n) (γ : Vec S n)
   → (γ ⊨ entryAt u v r) ≡ Entry (lookup u γ) (lookup v γ) (lookup r γ)
@@ -152,11 +151,11 @@ instantiate-reading σ (t ≐ u) γ δ fi =
 instantiate-reading σ (φ ∧̇ ψ) γ δ fi =
   cong₂ _∧̃_ (instantiate-reading σ φ γ δ fi) (instantiate-reading σ ψ γ δ fi)
 instantiate-reading σ (φ ∨̇ ψ) γ δ fi =
-  cong₂ _∨̃_ (instantiate-reading σ φ γ δ fi) (instantiate-reading σ ψ γ δ fi)
+  cong₂ _∨̄_ (instantiate-reading σ φ γ δ fi) (instantiate-reading σ ψ γ δ fi)
 instantiate-reading σ (φ ⇒̇ ψ) γ δ fi =
   cong₂ _⇒̃_ (instantiate-reading σ φ γ δ fi) (instantiate-reading σ ψ γ δ fi)
 instantiate-reading σ ⊥̇ γ δ fi = refl
-instantiate-reading σ (∃̇ φ) γ δ fi = cong (λ P → ∃̃[ x ∶ S ] P x)
+instantiate-reading σ (∃̇ φ) γ δ fi = cong (λ P → ∃̄[ x ∶ S ] P x)
   (funExt (λ x → instantiate-reading (liftSubstitution σ) φ
     (x ∷ γ) (x ∷ δ) (fits-cons x fi)))
 instantiate-reading σ (∀̇ φ) γ δ fi = cong (λ P → ∀̃[ x ∶ S ] P x)
@@ -166,7 +165,7 @@ instantiate-reading σ (∀̇∈ t φ) γ δ fi = cong (λ P → ∀̃[ x ∶ S 
   (funExt (λ x → cong₂ _⇒̃_
     (cong (x ∈ˢ_) (instantiateTerm-reading σ t γ δ fi))
     (instantiate-reading (liftSubstitution σ) φ (x ∷ γ) (x ∷ δ) (fits-cons x fi))))
-instantiate-reading σ (∃̇∈ t φ) γ δ fi = cong (λ P → ∃̃[ x ∶ S ] P x)
+instantiate-reading σ (∃̇∈ t φ) γ δ fi = cong (λ P → ∃̄[ x ∶ S ] P x)
   (funExt (λ x → cong₂ _∧̃_
     (cong (x ∈ˢ_) (instantiateTerm-reading σ t γ δ fi))
     (instantiate-reading (liftSubstitution σ) φ (x ∷ γ) (x ∷ δ) (fits-cons x fi))))

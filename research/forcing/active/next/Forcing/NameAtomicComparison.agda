@@ -1,26 +1,26 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.NameAtomicComparison {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.NameAtomicComparison {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ⊥̇; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; eqForceAt )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.Names 𝒮 using ( Name; nameAt )
 open import Forcing.NameMapSyntax 𝒮 using ( Mapped; mappedAt )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-EqualityComparison : (P T w B R z K s : S) → Ω♯⁺ ℓ
+EqualityComparison : (P T w B R z K s : S) → Ω♯ (ℓ-suc ℓ)
 EqualityComparison P T w B R z K s = ∀̃[ t ∶ S ] ∀̃[ s′ ∶ S ] ∀̃[ t′ ∶ S ] ∀̃[ p ∶ S ] ∀̃[ u ∶ S ]
   Name P s ⇒̃ (Name P t ⇒̃ (Mapped K s s′ ⇒̃ (Mapped K t t′ ⇒̃ (Positive P w p ⇒̃ (Entry p u K ⇒̃
     ((EqForce P T w p s t ⇒̃ EqForce B R z u s′ t′)
@@ -52,7 +52,7 @@ comparison-reading : ∀ {n} (P T w B R z K s : Fin n) (γ : Vec S n)
   → (γ ⊨ comparisonAt P T w B R z K s)
     ≡ EqualityComparison (lookup P γ) (lookup T γ) (lookup w γ) (lookup B γ)
       (lookup R γ) (lookup z γ) (lookup K γ) (lookup s γ)
-comparison-reading P T w B R z K s γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+comparison-reading P T w B R z K s γ = Ω♯≡ (λ h → h) (λ h → h)
 
 private
   j₀ j₁ j₂ j₃ j₄ j₅ j₆ j₇ : Fin 8

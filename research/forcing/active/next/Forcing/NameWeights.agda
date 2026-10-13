@@ -1,30 +1,30 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.NameWeights {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.NameWeights {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading )
 open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; CodedComplete; _≤ᴮ_ )
 import Forcing.Names
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Child : S → S → Ω♯⁺ ℓ
-Child n a = ∃̃[ b ∶ S ] Entry a b n
+Child : S → S → Ω♯ (ℓ-suc ℓ)
+Child n a = ∃̄[ b ∶ S ] Entry a b n
 
-Range : S → S → Ω♯⁺ ℓ
-Range n b = ∃̃[ a ∶ S ] Entry a b n
+Range : S → S → Ω♯ (ℓ-suc ℓ)
+Range n b = ∃̄[ a ∶ S ] Entry a b n
 
 rangeSchema : Formula S 2
 rangeSchema = ∃̇ (entryAt zero (suc zero) (suc (suc zero)))
@@ -60,31 +60,31 @@ module WithOperations
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S)
-    → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))) where
+    → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))) where
 
   module Names = Forcing.Names.WithEquality 𝒮 reflect realize
 
   union : S → S
   union n = ℩ (unite n)
 
-  union-reading : (n a : S) → (a ∈ˢ union n) ≡ (∃̃[ q ∶ S ] (q ∈ˢ n) ∧̃ (a ∈ˢ q))
+  union-reading : (n a : S) → (a ∈ˢ union n) ≡ (∃̄[ q ∶ S ] (q ∈ˢ n) ∧̃ (a ∈ˢ q))
   union-reading n a = ℩-spec (unite n) a
 
   entry-child-bound : (n a b : S) → ⟨ Entry a b n ⟩♯ → ⟨ a ∈ˢ union (union n) ⟩♯
-  entry-child-bound n a b = recΩ (a ∈ˢ union (union n))
-    (λ { (q , hq , hp) → recΩ (a ∈ˢ union (union n))
+  entry-child-bound n a b = rec¬¬ (a ∈ˢ union (union n))
+    (λ { (q , hq , hp) → rec¬¬ (a ∈ˢ union (union n))
       (λ { (w , hw , ha , _) → subst ⟨_⟩♯ (sym (union-reading (union n) a))
-        ∣ w , subst ⟨_⟩♯ (sym (union-reading n w)) ∣ q , hq , hw ∣♯ , ha ∣♯ }) (fst hp) })
+        ∣ w , subst ⟨_⟩♯ (sym (union-reading n w)) ∣ q , hq , hw ∣¬¬ , ha ∣¬¬ }) (fst hp) })
 
   child-bound : (n a : S) → ⟨ Child n a ⟩♯ → ⟨ a ∈ˢ union (union n) ⟩♯
-  child-bound n a = recΩ (a ∈ˢ union (union n))
+  child-bound n a = rec¬¬ (a ∈ˢ union (union n))
     (λ { (b , hab) → entry-child-bound n a b hab })
 
   entry-coefficient-bound : (n a b : S) → ⟨ Entry a b n ⟩♯ → ⟨ b ∈ˢ union (union n) ⟩♯
-  entry-coefficient-bound n a b = recΩ (b ∈ˢ union (union n))
-    (λ { (q , hq , hp) → recΩ (b ∈ˢ union (union n))
+  entry-coefficient-bound n a b = rec¬¬ (b ∈ˢ union (union n))
+    (λ { (q , hq , hp) → rec¬¬ (b ∈ˢ union (union n))
       (λ { (w , hw , pair) → subst ⟨_⟩♯ (sym (union-reading (union n) b))
-        ∣ w , subst ⟨_⟩♯ (sym (union-reading n w)) ∣ q , hq , hw ∣♯ , fst (snd pair) ∣♯ })
+        ∣ w , subst ⟨_⟩♯ (sym (union-reading n w)) ∣ q , hq , hw ∣¬¬ , fst (snd pair) ∣¬¬ })
       (fst (snd hp)) })
 
   range : S → S
@@ -93,11 +93,11 @@ module WithOperations
   range-reading : (n b : S) → (b ∈ˢ range n) ≡ Range n b
   range-reading n b = ℩-spec (separate (union (union n)) (rangeFormula n)) b
     ∙ cong ((b ∈ˢ union (union n)) ∧̃_) (rangeFormula-reading n b)
-    ∙ Ω♯⁺≡ snd (λ h → recΩ (b ∈ˢ union (union n))
+    ∙ Ω♯≡ snd (λ h → rec¬¬ (b ∈ˢ union (union n))
       (λ { (a , entry) → entry-coefficient-bound n a b entry }) h , h)
 
   entry-range : (n a b : S) → ⟨ Entry a b n ⟩♯ → ⟨ b ∈ˢ range n ⟩♯
-  entry-range n a b entry = subst ⟨_⟩♯ (sym (range-reading n b)) ∣ a , entry ∣♯
+  entry-range n a b entry = subst ⟨_⟩♯ (sym (range-reading n b)) ∣ a , entry ∣¬¬
 
   children : S → S
   children n = ℩ (separate (union (union n)) (childFormula n))
@@ -105,13 +105,13 @@ module WithOperations
   children-reading : (n a : S) → (a ∈ˢ children n) ≡ Child n a
   children-reading n a = ℩-spec (separate (union (union n)) (childFormula n)) a
     ∙ cong ((a ∈ˢ union (union n)) ∧̃_) (childFormula-reading n a)
-    ∙ Ω♯⁺≡ snd (λ h → child-bound n a h , h)
+    ∙ Ω♯≡ snd (λ h → child-bound n a h , h)
 
   entry-child : (n a b : S) → ⟨ Entry a b n ⟩♯ → ⟨ a ∈ˢ children n ⟩♯
-  entry-child n a b h = subst ⟨_⟩♯ (sym (children-reading n a)) ∣ b , h ∣♯
+  entry-child n a b h = subst ⟨_⟩♯ (sym (children-reading n a)) ∣ b , h ∣¬¬
 
   child-name : (B n a : S) → ⟨ Name B n ⟩♯ → ⟨ a ∈ˢ children n ⟩♯ → ⟨ Name B a ⟩♯
-  child-name B n a hn ha = recΩ (Name B a)
+  child-name B n a hn ha = rec¬¬ (Name B a)
     (λ { (b , hab) → fst (Names.name-entry B n a b hn hab) })
     (subst ⟨_⟩♯ (children-reading n a) ha)
 

@@ -1,15 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.BooleanContinuum {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanContinuum {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; recΩ; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; _∧̇_ )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Names 𝒮 using ( Name )
@@ -24,20 +23,20 @@ import Forcing.Continuum
 import Forcing.OrdinaryHartogs
 import Forcing.UltrafilterConsequence
 import Forcing.FormulaCode
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
 criterionAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Formula K n
 criterionAt W H J = naturalAt W ∧̇ (hartogsAt H W ∧̇ (hartogsAt J H ∧̇ powerInjectionAt J W))
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ∧̃ ((q ∈ˢ B) ∧̃ (p ⊆ˢ q)))) where
 
-    private module Models = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra 𝒮 model sheafS nr B L Cm Kc R reading using ( ValidName; module WithConstants )
+    private module Models = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra 𝒮 model describes B L Cm Kc R reading using ( ValidName; module WithConstants )
 
     module WithConstants {κ} (K : Type κ) (ν : K → Models.ValidName) where
 
@@ -61,11 +60,11 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
             (Forcing.Continuum.notContinuumSentence 𝒯) η [] (λ ())))
           (subst ⟨_⟩♯ (sym (Forcing.Continuum.WithConstants.not-continuum-reading 𝒯 K ι)) not-ch)
           where
-          module Continuum = Forcing.Continuum.FromZFC 𝒯 target sheafT nr using ( not-continuum )
-          module Hartogs = Forcing.OrdinaryHartogs.FromZFC 𝒯 target sheafT nr using ( not-injection )
+          module Continuum = Forcing.Continuum.FromZFC 𝒯 target sheafT using ( not-continuum )
+          module Hartogs = Forcing.OrdinaryHartogs.FromZFC 𝒯 target sheafT using ( not-injection )
 
           not-ch : ⟨ Forcing.Continuum.Continuum 𝒯 ⇒̃ ⊥̃ ⟩♯
-          not-ch = recΩ (Forcing.Continuum.Continuum 𝒯 ⇒̃ ⊥̃)
+          not-ch = rec¬¬ (Forcing.Continuum.Continuum 𝒯 ⇒̃ ⊥̃)
             (λ { (P , power , injection) → Continuum.not-continuum
               (lookup W η) P (lookup H η) (lookup J η) natural power first injection
               (Hartogs.not-injection (lookup J η) (lookup H η) second) }) many

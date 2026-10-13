@@ -1,14 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.CohenBooleanNotCH {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CohenBooleanNotCH {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.Names 𝒮 using ( Name )
@@ -28,15 +27,15 @@ import Forcing.BooleanCheckNaturals
 import Forcing.CohenCompletionCCC
 import Forcing.BooleanContinuum
 import Forcing.CohenBooleanSeparation
+open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( omega-natural; ω )
-  private module HartogsNumbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model sheafS nr using ( hartogs; hartogs-law )
-  private module Separated = Forcing.CohenBooleanSeparation.FromZFC 𝒮 model sheafS nr using ( module Checks; module OnCardinal )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( omega-natural; ω )
+  private module HartogsNumbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model describes using ( hartogs; hartogs-law )
+  private module Separated = Forcing.CohenBooleanSeparation.FromZFC 𝒮 model describes using ( module Checks; module OnCardinal )
   open Separated public using ( module Checks )
 
   ω : S
@@ -59,9 +58,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩♯) where
 
         private module Injection = Source.WithConstants K ν using ( power-injection; module Compiled )
-        private module Natural = Forcing.BooleanCheckNaturals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model sheafS nr B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( check-natural; module Compiled )
-        private module Preserved = Forcing.BooleanHartogsPreservation.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model sheafS nr B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( first-hartogs; second-hartogs; module Compiled )
-        private module Continuum = Forcing.BooleanContinuum.FromZFC.AtAlgebra.WithConstants 𝒮 model sheafS nr B Algebra.lattice Algebra.complement Algebra.complete R reading K ν using ( not-continuum; module Compiled )
+        private module Natural = Forcing.BooleanCheckNaturals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model describes B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( check-natural; module Compiled )
+        private module Preserved = Forcing.BooleanHartogsPreservation.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model describes B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( first-hartogs; second-hartogs; module Compiled )
+        private module Continuum = Forcing.BooleanContinuum.FromZFC.AtAlgebra.WithConstants 𝒮 model describes B Algebra.lattice Algebra.complement Algebra.complete R reading K ν using ( not-continuum; module Compiled )
         module Compiled = Continuum.Compiled using ( Forces )
         open Compiled using ( Forces )
 
@@ -79,10 +78,10 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
               (Natural.check-natural W γ named ω p Naturals.omega-natural atW (below-top p positive))
               (Preserved.first-hartogs F W γ named ω H p Naturals.omega-natural
                 (HartogsNumbers.hartogs-law ω) atF atW (below-top p positive)
-                (Forcing.CohenCompletionCCC.FromZFC.OnCardinal.countable-chain-condition 𝒮 model sheafS nr κ))
+                (Forcing.CohenCompletionCCC.FromZFC.OnCardinal.countable-chain-condition 𝒮 model describes κ))
               (Preserved.second-hartogs J F γ named ω H κ p Naturals.omega-natural
                 (HartogsNumbers.hartogs-law ω) second atJ atF (below-top p positive)
-                (Forcing.CohenCompletionCCC.FromZFC.OnCardinal.countable-chain-condition 𝒮 model sheafS nr κ))
+                (Forcing.CohenCompletionCCC.FromZFC.OnCardinal.countable-chain-condition 𝒮 model describes κ))
               (Injection.power-injection J W G γ named p atJ atW atG positive)
 
         private

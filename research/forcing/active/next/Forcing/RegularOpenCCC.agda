@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.RegularOpenCCC {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.RegularOpenCCC {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; map♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -23,26 +22,26 @@ import Forcing.OrdinaryOperations
 import Forcing.RegularOpenCompletion
 import Forcing.BooleanOrder
 import Forcing.ChainConditionTransfer
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (choice : HasChoice) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
   private module Completions = Forcing.RegularOpenCompletion.WithOperations 𝒮 Sets.extensional Sets.hasSeparation Sets.hasPower using ( module AtOrder )
   private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( entry-reading; relation )
-  private module Transfer = Forcing.ChainConditionTransfer.FromTheory 𝒮 reflect realize models sheafS choice using ( module AlongRelation )
+  private module Transfer = Forcing.ChainConditionTransfer.FromTheory 𝒮 reflect realize models describes choice using ( module AlongRelation )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
     private module Completion = Completions.AtOrder B R z order using ( principal; principal-bound; principal-nonzero; principal-self; module Algebra; module WithClassical )
     private module Algebra = Completion.Algebra using ( bottom; completion; positive-member; regular )
-    private module Density = Completion.WithClassical nr using ( principal-dense )
+    private module Density = Completion.WithClassical using ( principal-dense )
 
     private
       C : S
@@ -58,8 +57,8 @@ module FromTheory
       memberFormula = var (suc zero) ∈̇ var zero
 
       total : (u : S) → ⟨ Positive C w u ⟩♯
-        → ⟨ ∃̃[ p ∶ S ] (p ∈ˢ B) ∧̃ ((u ∷ p ∷ []) ⊨ memberFormula) ⟩♯
-      total u hu = map♯ (λ { (p , hp , bound) → p , fst hp ,
+        → ⟨ ∃̄[ p ∶ S ] (p ∈ˢ B) ∧̃ ((u ∷ p ∷ []) ⊨ memberFormula) ⟩♯
+      total u hu = map¬¬ (λ { (p , hp , bound) → p , fst hp ,
         bound p (Completion.principal-self p hp) })
         (Density.principal-dense (u , fst hu)
           (λ same → snd hu (realize u w (cong fst same))))
@@ -71,7 +70,7 @@ module FromTheory
       compatible : (u v p q : S) → ⟨ Positive C w u ⟩♯ → ⟨ Positive C w v ⟩♯
         → ⟨ (u ∷ p ∷ []) ⊨ memberFormula ⟩♯ → ⟨ (v ∷ q ∷ []) ⊨ memberFormula ⟩♯
         → ⟨ Compatible B R z p q ⟩♯ → ⟨ Compatible C T w u v ⟩♯
-      compatible u v p q hu hv memberU memberV = map♯ common
+      compatible u v p q hu hv memberU memberV = map¬¬ common
         where
         hp = positive u p hu memberU
         hq = positive v q hv memberV
@@ -107,8 +106,8 @@ module FromTheory
       countable-chain-condition = Transfer.AlongRelation.countable-chain-condition
         B R z order C T w memberFormula total positive compatible
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS (axioms Forcing.AxiomSyntax.choice) nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes (axioms Forcing.AxiomSyntax.choice) public

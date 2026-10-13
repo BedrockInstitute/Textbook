@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CompletionCertificate {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CompletionCertificate {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_; ℩; ℩-spec )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_; ℩; ℩-spec )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Positive; positiveFormula; positiveFormula-reading )
@@ -21,9 +20,9 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Pt≡; Lattice; Complement; 
 import Forcing.RegularOpenCompletion
 import Forcing.OrdinaryOperations
 import Compatibility.CompletionCertificate
+open import Forcing.Stable using ( ⊥̃; _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -37,12 +36,12 @@ module WithOperations
   module Certificates = Compatibility.CompletionCertificate 𝒮 extensional reflect realize using ( BoundedLattice; CompleteForCoded; IsBoolean; Nontrivial; Presentation; Pt; module Nonzero; module Over )
   private module Completions = Forcing.RegularOpenCompletion.WithOperations 𝒮 extensional separate power using ( module AtOrder )
 
-  module AtOrder (nr : NullResizing ℓ) (P T w : S) (given : ConditionOrder P T w)
-    (inhabited : ⟨ ∃̃[ p ∶ S ] Positive P w p ⟩♯) where
+  module AtOrder (P T w : S) (given : ConditionOrder P T w)
+    (inhabited : ⟨ ∃̄[ p ∶ S ] Positive P w p ⟩♯) where
 
     module Completion = Completions.AtOrder P T w given using ( compatible-meet; graphFormula; principal; principal-bound; principal-monotone; principal-nonzero; principal-only; principal-self; principal-total; module Algebra; module WithClassical )
     module Algebra = Completion.Algebra using ( bottom; complement; complete; completion; lattice; positive-member; ≤-antisym )
-    private module Classical = Completion.WithClassical nr using ( compatibility-reading )
+    private module Classical = Completion.WithClassical using ( compatibility-reading )
 
     positive-carrier : S
     positive-carrier = ℩ (separate P (positiveFormula P w))
@@ -50,7 +49,7 @@ module WithOperations
     positive-reading : (p : S) → (p ∈ˢ positive-carrier) ≡ Positive P w p
     positive-reading p = ℩-spec (separate P (positiveFormula P w)) p
       ∙ cong ((p ∈ˢ P) ∧̃_) (positiveFormula-reading P w p)
-      ∙ Ω♯⁺≡ snd (λ h → fst h , h)
+      ∙ Ω♯≡ snd (λ h → fst h , h)
 
     presentation : Certificates.Presentation
     presentation = record
@@ -63,7 +62,7 @@ module WithOperations
           (fst (subst ⟨_⟩♯ (positive-reading (fst p)) (snd p)))
           (fst (subst ⟨_⟩♯ (positive-reading (fst q)) (snd q)))
           (fst (subst ⟨_⟩♯ (positive-reading (fst r)) (snd r))) first second
-      ; inhabited = map♯ (λ { (p , hp) → p , subst ⟨_⟩♯ (sym (positive-reading p)) hp }) inhabited
+      ; inhabited = map¬¬ (λ { (p , hp) → p , subst ⟨_⟩♯ (sym (positive-reading p)) hp }) inhabited
       }
 
     module Source = Certificates.Over presentation using ( CertifiedCompletion; Embedding; compare; compare-id; module CertifiedCompletion )
@@ -114,7 +113,7 @@ module WithOperations
 
     below-spec : (b : Pt Algebra.completion) (p : Pt positive-carrier)
       → (fst p ∈ˢ below b) ≡ (Completion.principal (fst p) ≤ᴮ b)
-    below-spec b p = Ω♯⁺≡
+    below-spec b p = Ω♯≡
       (λ member → subst ⟨_⟩♯ (sym (Completion.principal-bound (fst p) (positive p) b))
         (snd (subst ⟨_⟩♯ (℩-spec (separate positive-carrier (var zero ∈̇ con (fst b))) (fst p)) member)))
       (λ bound → subst ⟨_⟩♯ (sym (℩-spec (separate positive-carrier (var zero ∈̇ con (fst b))) (fst p)))
@@ -130,13 +129,13 @@ module WithOperations
     image-sub d bound u hu = fst (subst ⟨_⟩♯ (℩-spec (separate Algebra.completion (imageFormula d)) u) hu)
 
     image-spec : (d : S) (u : Pt Algebra.completion)
-      → (fst u ∈ˢ image d) ≡ (∃̃[ p ∶ Pt positive-carrier ] (fst p ∈ˢ d) ∧̃ (fst u ≈ˢ fst (Completion.principal (fst p))))
-    image-spec d u = Ω♯⁺≡
-      (λ member → map♯ (λ { (p , hd , hp , graph) → (p , hp) , hd ,
+      → (fst u ∈ˢ image d) ≡ (∃̄[ p ∶ Pt positive-carrier ] (fst p ∈ˢ d) ∧̃ (fst u ≈ˢ fst (Completion.principal (fst p))))
+    image-spec d u = Ω♯≡
+      (λ member → map¬¬ (λ { (p , hd , hp , graph) → (p , hp) , hd ,
         realize (fst u) (fst (Completion.principal p)) (Completion.principal-only p (fst u) graph) })
         (snd (subst ⟨_⟩♯ (℩-spec (separate Algebra.completion (imageFormula d)) (fst u)) member)))
       (λ values → subst ⟨_⟩♯ (sym (℩-spec (separate Algebra.completion (imageFormula d)) (fst u)))
-        (snd u , map♯ (λ { (p , hd , equal) → fst p , hd , snd p ,
+        (snd u , map¬¬ (λ { (p , hd , equal) → fst p , hd , snd p ,
           subst (λ v → ⟨ (fst p ∷ v ∷ []) ⊨ Completion.graphFormula ⟩♯)
             (sym (reflect (fst u) (fst (Completion.principal (fst p))) equal))
             (Completion.principal-total (fst p)) }) values))
@@ -148,7 +147,7 @@ module WithOperations
       supremum = CodedComplete.supᴮ Algebra.complete (image (below b)) (image-sub (below b) (below-sub b))
       down : ⟨ supremum ≤ᴮ b ⟩♯
       down = CodedComplete.sup-lub Algebra.complete (image (below b)) (image-sub (below b) (below-sub b)) b
-        (λ u member → recΩ (u ≤ᴮ b)
+        (λ u member → rec¬¬ (u ≤ᴮ b)
           (λ { (p , hp , equal) → subst (λ v → ⟨ v ≤ᴮ b ⟩♯)
             (sym (Pt≡ {a = Algebra.completion} {u = u} {v = Completion.principal (fst p)} (reflect (fst u) (fst (Completion.principal (fst p))) equal)))
             (subst ⟨_⟩♯ (below-spec b p) hp) })
@@ -158,7 +157,7 @@ module WithOperations
         (image-sub (below b) (below-sub b)) (Completion.principal r)
         (subst ⟨_⟩♯ (sym (image-spec (below b) (Completion.principal r)))
           ∣ p , subst ⟨_⟩♯ (sym (below-spec b p))
-            (subst ⟨_⟩♯ (sym (Completion.principal-bound r hp b)) member) , realize (fst (Completion.principal r)) (fst (Completion.principal r)) refl ∣♯)
+            (subst ⟨_⟩♯ (sym (Completion.principal-bound r hp b)) member) , realize (fst (Completion.principal r)) (fst (Completion.principal r)) refl ∣¬¬)
         r (Completion.principal-self r hp)
         where
         hp = Algebra.positive-member b r member
@@ -171,9 +170,9 @@ module WithOperations
       ; i-mono = λ {p} {q} edge → Completion.principal-monotone (fst q) (fst p) (positive q) (positive p) edge
       ; i-pos = λ p → Completion.principal-nonzero (fst p) (positive p)
       ; i-compat→ = λ p q common → Completion.compatible-meet (fst p) (fst q) (positive p) (positive q)
-          (map♯ (λ { (r , first , second) → fst r ,
+          (map¬¬ (λ { (r , first , second) → fst r ,
             (fst (positive r) , snd (positive r) , first) , (fst (positive r) , snd (positive r) , second) }) common)
-      ; i-compat← = λ p q nonzero → map♯ (λ { (r , first , second) →
+      ; i-compat← = λ p q nonzero → map¬¬ (λ { (r , first , second) →
           (r , subst ⟨_⟩♯ (sym (positive-reading r)) (fst first , fst (snd first))) ,
           snd (snd first) , snd (snd second) })
           (subst ⟨_⟩♯ (Classical.compatibility-reading (fst p) (fst q) (positive p) (positive q)) nonzero)
@@ -187,7 +186,7 @@ module WithOperations
       }
 
     nontrivial : Certificates.Nontrivial Algebra.completion lattice
-    nontrivial equal = recΩ ⊥̃
+    nontrivial equal = rec¬¬ ⊥̃
       (λ { (p , hp) → Completion.principal-nonzero p hp
         (Algebra.≤-antisym (Completion.principal p) Algebra.bottom
           (subst (λ v → ⟨ Completion.principal p ≤ᴮ v ⟩♯) (sym equal)
@@ -204,8 +203,8 @@ module WithOperations
       ; embedding = embedding
       }
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPower; hasSeparation )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPower; hasSeparation )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.extensional Sets.hasSeparation Sets.hasPower public

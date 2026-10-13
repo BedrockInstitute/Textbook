@@ -1,14 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 import FOL.ZFModel
 import Forcing.BooleanAlgebra
 import Forcing.Coding
+open import Forcing.Stable using ( ⊥̃; _∧̃_ )
 
-module Forcing.BooleanPredicateClauses {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) (nr : NullResizing ℓ)
+module Forcing.BooleanPredicateClauses {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ)))
   (reflect : (x y : ZFStructure.S 𝒮) → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩♯ → x ≡ y)
   (realize : (x y : ZFStructure.S 𝒮) → x ≡ y → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩♯)
   (extensional : {a b : ZFStructure.S 𝒮} → ((x : ZFStructure.S 𝒮)
@@ -19,23 +19,21 @@ module Forcing.BooleanPredicateClauses {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (
   (Kc : Forcing.BooleanAlgebra.CodedComplete 𝒮 B L)
   (R : ZFStructure.S 𝒮)
   (reading : (p q : ZFStructure.S 𝒮) → Forcing.Coding.Entry 𝒮 p q R
-    ≡ Connectives._∧̃_ {ℓ} {ℓ-suc ℓ} (ZFStructure._∈ˢ_ 𝒮 p B)
-      (Connectives._∧̃_ {ℓ} {ℓ-suc ℓ} (ZFStructure._∈ˢ_ 𝒮 q B) (FOL.ZFModel._⊆ˢ_ 𝒮 p q))) where
+    ≡ _∧̃_ (ZFStructure._∈ˢ_ 𝒮 p B)
+      (_∧̃_ (ZFStructure._∈ˢ_ 𝒮 q B) (FOL.ZFModel._⊆ˢ_ 𝒮 stableTruth p q))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.ResizedLEM using ( module Classical )
+open import FOL.ZFStructure using ( stableTruth )
 open import Forcing.Extraction 𝒮 using ( null≡ )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Pt≡; isSetPt; _≤ᴮ_; ≤ᴮ-refl; ⊆ˢ-trans )
 open import Forcing.BooleanImplication 𝒮 extensional B L Cm
 import Forcing.BooleanDensity
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module Density = Forcing.BooleanDensity 𝒮 nr reflect realize extensional B L Cm Kc using ( Nonzero; module AtRelation )
+module Density = Forcing.BooleanDensity 𝒮 reflect realize extensional B L Cm Kc using ( Nonzero; module AtRelation )
 module Relation = Density.AtRelation R reading using ( below-nonzero; below-order; positive-below; module Conditions; module Order )
 open Density using ( Nonzero )
 open Relation.Conditions using ( Neg )
@@ -54,17 +52,17 @@ positive-extensional u v agree = ≤ᴮ-antisym
   (positive-bound v u (λ p hp → subst ⟨_⟩♯ (sym (agree p hp))))
 
 meet-order : (p u v : Pt B) → (p ≤ᴮ (u ⊓ᴮ v)) ≡ ((p ≤ᴮ u) ∧̃ (p ≤ᴮ v))
-meet-order p u v = Ω♯⁺≡
+meet-order p u v = Ω♯≡
   (λ h → ⊆ˢ-trans h (∧̃-lb₁ u v) , ⊆ˢ-trans h (∧̃-lb₂ u v))
   (λ h → ∧̃-glb u v p (fst h) (snd h))
 
 false-order : (p : Pt B) → ⟨ Nonzero p ⟩♯ → (p ≤ᴮ ⊥ᴮ) ≡ ⊥̃
-false-order p hp = Ω♯⁺≡ (λ h → hp (≤⊥→≡⊥ p h)) ⊥*-rec
+false-order p hp = Ω♯≡ (λ h → hp (≤⊥→≡⊥ p h)) ⊥*-rec
 
-negative-order : (P : S → Ω♯⁺ ℓ) (u : Pt B)
+negative-order : (P : S → Ω♯ (ℓ-suc ℓ)) (u : Pt B)
   → ((p : Pt B) → ⟨ Nonzero p ⟩♯ → (p ≤ᴮ u) ≡ P (fst p))
   → (p : Pt B) → ⟨ Nonzero p ⟩♯ → (p ≤ᴮ (¬ᴮ u)) ≡ Neg P (fst p)
-negative-order P u agree p hp = Ω♯⁺≡ forward backward
+negative-order P u agree p hp = Ω♯≡ forward backward
   where
   forward : ⟨ p ≤ᴮ (¬ᴮ u) ⟩♯ → ⟨ Neg P (fst p) ⟩♯
   forward h q hq member = Relation.below-nonzero (q , fst hq) p hq

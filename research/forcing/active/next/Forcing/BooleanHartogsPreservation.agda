@@ -1,15 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.BooleanHartogsPreservation {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanHartogsPreservation {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∧̇_; ¬̇_; ∀̇∈ )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -30,18 +29,18 @@ import Forcing.OrdinalCriteria
 import Forcing.BooleanCheckCardinality
 import Forcing.BooleanCheckOrdinals
 import Forcing.BooleanHartogsBounds
+open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( membership-induction )
-  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection sheafS using ( module AtOrder )
-  private module GroundCriteria = Forcing.OrdinalCriteria.FromZFC 𝒮 model sheafS nr using ( hartogs-to-bounds )
-  private module Cardinals = Forcing.BooleanCheckCardinality.FromZFC 𝒮 model sheafS nr using ( module AtAlgebra; module Checks )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
+  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection describes using ( module AtOrder )
+  private module GroundCriteria = Forcing.OrdinalCriteria.FromZFC 𝒮 model describes using ( hartogs-to-bounds )
+  private module Cardinals = Forcing.BooleanCheckCardinality.FromZFC 𝒮 model describes using ( module AtAlgebra; module Checks )
   module Checks = Cardinals.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
@@ -60,9 +59,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       module WithConstants {κ} (K : Type κ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩♯) where
 
         private module Card = CardinalAlgebra.WithBase.WithConstants b hb K ν using ( Named; check-cardinality; module Compiled )
-        private module Ord = Forcing.BooleanCheckOrdinals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model sheafS nr B L Cm Kc R reading b hb K ν using ( check-ordinal; module Compiled )
-        private module Exclusions = Forcing.BooleanHartogsBounds.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model sheafS nr B L Cm Kc R reading b hb K ν using ( first-hartogs-exclusion; second-hartogs-exclusion; module Compiled )
-        private module Transfer = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra.WithConstants 𝒮 model sheafS nr B L Cm Kc R reading K ν using ( Consequence; forcing-on-names )
+        private module Ord = Forcing.BooleanCheckOrdinals.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model describes B L Cm Kc R reading b hb K ν using ( check-ordinal; module Compiled )
+        private module Exclusions = Forcing.BooleanHartogsBounds.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model describes B L Cm Kc R reading b hb K ν using ( first-hartogs-exclusion; second-hartogs-exclusion; module Compiled )
+        private module Transfer = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra.WithConstants 𝒮 model describes B L Cm Kc R reading K ν using ( Consequence; forcing-on-names )
         private module Quantified = Quantifiers.AtOrder.WithConstants B R z Order.order K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( module AtTerm )
         module Compiled = Card.Compiled using ( Forces )
         open Compiled using ( Forces )
@@ -112,7 +111,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           criterion-consequence : ∀ {n} (A D : Fin n)
             → Transfer.Consequence (hartogsCriterionAt A D) (hartogsAt A D)
           criterion-consequence A D 𝒯 target sheafT ι η criterion =
-            Forcing.OrdinalCriteria.FromZFC.hartogs-from-bounds 𝒯 target sheafT nr (lookup A η) (lookup D η)
+            Forcing.OrdinalCriteria.FromZFC.hartogs-from-bounds 𝒯 target sheafT (lookup A η) (lookup D η)
               (fst criterion) (fst (snd criterion)) (snd (snd criterion))
 
           universal-checks : ∀ {n} (A : Fin n) (γ : Vec S n) → Named γ → (H : S)

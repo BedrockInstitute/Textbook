@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.RelationFibers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.RelationFibers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.AxiomSyntax using ( iff )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; binary; binary-reading )
 open import Forcing.PowerSyntax 𝒮 using ( Power; powerAt )
@@ -18,25 +18,25 @@ open import Forcing.FunctionSyntax 𝒮 using ( Injection; CardinalLE; cardinalL
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import Forcing.OrdinaryOperations
 import Forcing.Fibers
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-RelationFiber : S → S → S → S → Ω♯⁺ ℓ
+RelationFiber : S → S → S → S → Ω♯ (ℓ-suc ℓ)
 RelationFiber W G i D = (D ⊆ˢ W) ∧̃ (∀̃[ n ∶ S ] (n ∈ˢ W) ⇒̃
   ((Entry i n G ⇒̃ (n ∈ˢ D)) ∧̃ ((n ∈ˢ D) ⇒̃ Entry i n G)))
 
-RowAgreement : S → S → S → S → Ω♯⁺ ℓ
+RowAgreement : S → S → S → S → Ω♯ (ℓ-suc ℓ)
 RowAgreement W G i j = ∀̃[ n ∶ S ] (n ∈ˢ W) ⇒̃
   ((Entry i n G ⇒̃ Entry j n G) ∧̃ (Entry j n G ⇒̃ Entry i n G))
 
-SeparatedRows : S → S → S → Ω♯⁺ ℓ
+SeparatedRows : S → S → S → Ω♯ (ℓ-suc ℓ)
 SeparatedRows A W G = ∀̃[ i ∶ S ] (i ∈ˢ A) ⇒̃
   (∀̃[ j ∶ S ] (j ∈ˢ A) ⇒̃ (RowAgreement W G i j ⇒̃ (i ≈ˢ j)))
 
-PowerInjection : S → S → Ω♯⁺ ℓ
-PowerInjection A W = ∃̃[ P ∶ S ] Power P W ∧̃ CardinalLE A P
+PowerInjection : S → S → Ω♯ (ℓ-suc ℓ)
+PowerInjection A W = ∃̄[ P ∶ S ] Power P W ∧̃ CardinalLE A P
 
 relationFiberAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Fin n → Fin n → Formula K n
 relationFiberAt W G i D = (∀̇∈ (var D) (var zero ∈̇ var (suc W))) ∧̇
@@ -60,26 +60,26 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
   fiber-reading : ∀ {n} (W G i D : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (relationFiberAt W G i D)
       ≡ RelationFiber (lookup W γ) (lookup G γ) (lookup i γ) (lookup D γ)
-  fiber-reading W G i D γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  fiber-reading W G i D γ = Ω♯≡ (λ h → h) (λ h → h)
 
   agreement-reading : ∀ {n} (W G i j : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (rowAgreementAt W G i j)
       ≡ RowAgreement (lookup W γ) (lookup G γ) (lookup i γ) (lookup j γ)
-  agreement-reading W G i j γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  agreement-reading W G i j γ = Ω♯≡ (λ h → h) (λ h → h)
 
   separated-reading : ∀ {n} (A W G : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (separatedRowsAt A W G) ≡ SeparatedRows (lookup A γ) (lookup W γ) (lookup G γ)
-  separated-reading A W G γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  separated-reading A W G γ = Ω♯≡ (λ h → h) (λ h → h)
 
   injection-reading : ∀ {n} (A W : Fin n) (γ : Vec S n)
     → Semantics._⊨_ γ (powerInjectionAt A W) ≡ PowerInjection (lookup A γ) (lookup W γ)
-  injection-reading A W γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  injection-reading A W γ = Ω♯≡ (λ h → h) (λ h → h)
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional )
-  private module Fibers = Forcing.Fibers.FromZFC 𝒮 model sheafS using ( module Family )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional )
+  private module Fibers = Forcing.Fibers.FromZFC 𝒮 model describes using ( module Family )
 
   entryFormula : S → Formula S 2
   entryFormula G = binary (entryAt zero (suc zero) (suc (suc zero))) (G ∷ [])
@@ -97,7 +97,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
     fiber-equality : (W G i j D E : S) → ⟨ RelationFiber W G i D ⟩♯
       → ⟨ RelationFiber W G j E ⟩♯ → ⟨ RowAgreement W G i j ⟩♯ → ⟨ D ≈ˢ E ⟩♯
     fiber-equality W G i j D E left right agree = equality-realizes D E
-      (Sets.extensional (λ n → Ω♯⁺≡
+      (Sets.extensional (λ n → Ω♯≡
         (λ hD → let hn = fst left n hD in fst (snd right n hn)
           (fst (agree n hn) (snd (snd left n hn) hD)))
         (λ hE → let hn = fst right n hE in fst (snd left n hn)
@@ -111,7 +111,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
 
     separated-injection : (A W G : S) → ⟨ SeparatedRows A W G ⟩♯ → ⟨ PowerInjection A W ⟩♯
     separated-injection A W G separated = ∣ Family.power , Family.power-law ,
-      ∣ Family.graph , Family.function , injective ∣♯ ∣♯
+      ∣ Family.graph , Family.function , injective ∣¬¬ ∣¬¬
       where
       module Family = Fibers.Family A W (entryFormula G) using ( entry-reading; function; graph; power; power-law )
 

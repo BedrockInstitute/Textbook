@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.BooleanCheckNaturals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanCheckNaturals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo )
 open import FOL.Manipulation.Renaming using ( renameFo )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -25,15 +24,15 @@ import Forcing.BooleanOrder
 import Forcing.UltrafilterConsequence
 import Forcing.NaturalCriteria
 import Forcing.CheckFormulaLifting
+open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional )
-  private module GroundCriteria = Forcing.NaturalCriteria.FromZFC 𝒮 model sheafS nr using ( natural-to-bounded )
-  private module FormulaLift = Forcing.CheckFormulaLifting.FromZFC 𝒮 model sheafS nr using ( module AtOrder; module Checks )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional )
+  private module GroundCriteria = Forcing.NaturalCriteria.FromZFC 𝒮 model describes using ( natural-to-bounded )
+  private module FormulaLift = Forcing.CheckFormulaLifting.FromZFC 𝒮 model describes using ( module AtOrder; module Checks )
   module Checks = FormulaLift.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
@@ -45,7 +44,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       z = fst (Lattice.⊥ᴮ L)
 
     module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional (OrdinaryZFC.equality-realizes model) reading using ( order )
-    private module Models = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra 𝒮 model sheafS nr B L Cm Kc R reading using ( module WithConstants )
+    private module Models = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra 𝒮 model describes B L Cm Kc R reading using ( module WithConstants )
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩♯) where
 
@@ -73,7 +72,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           bounded-consequence : ∀ {n} (A : Fin n)
             → Transfer.Consequence (boundedNaturalAt A) (naturalAt A)
           bounded-consequence A 𝒯 target sheafT ι η bounded =
-            Forcing.NaturalCriteria.FromZFC.natural-from-bounded 𝒯 target sheafT nr (lookup A η) bounded
+            Forcing.NaturalCriteria.FromZFC.natural-from-bounded 𝒯 target sheafT (lookup A η) bounded
 
           consequence : ∀ {n} (φ ψ : Formula K n) → Transfer.Consequence φ ψ
             → (γ : Vec S n) → Named γ → (p : S) → ⟨ Positive B z p ⟩♯

@@ -1,19 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Compatibility.OrdinaryTheory {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Compatibility.OrdinaryTheory {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω; ⋀; ⋁ )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; _∨̄_; ¬¬♯ )
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 iff : Ω → Ω → Ω
@@ -30,7 +30,7 @@ spec-to-iff b Q sp =
 
 iff-to-spec : (a b : S) → ⟨ ⋀ S (λ z → iff (z ∈ˢ a) (z ∈ˢ b)) ⟩♯
             → (z : S) → (z ∈ˢ a) ≡ (z ∈ˢ b)
-iff-to-spec a b h z = Ω♯⁺≡ (h z .fst) (h z .snd)
+iff-to-spec a b h z = Ω♯≡ (h z .fst) (h z .snd)
 
 Extensionality : Type (ℓ-suc ℓ)
 Extensionality =
@@ -39,7 +39,7 @@ Extensionality =
 Pairing : Type (ℓ-suc ℓ)
 Pairing =
   (a b : S)
-    → ⟨ ⋁ S (λ p → ⋀ S (λ x → iff (x ∈ˢ p) ((x ≈ˢ a) ∨̃ (x ≈ˢ b)))) ⟩♯
+    → ⟨ ⋁ S (λ p → ⋀ S (λ x → iff (x ∈ˢ p) ((x ≈ˢ a) ∨̄ (x ≈ˢ b)))) ⟩♯
 
 Union : Type (ℓ-suc ℓ)
 Union =
@@ -80,9 +80,9 @@ FoundationInduction =
 ChoiceSet : Type (ℓ-suc ℓ)
 ChoiceSet =
   (a : S)
-    → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ])
+    → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ ¬¬♯ (Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯) ⟩♯)
     → ((x y : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ y ∈ˢ a ⟩♯
-         → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩♯ × ⟨ z ∈ˢ y ⟩♯) ∥♯[ ℓ ] → x ≡ y)
+         → ⟨ ¬¬♯ (Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩♯ × ⟨ z ∈ˢ y ⟩♯)) ⟩♯ → x ≡ y)
     → ⟨ ⋁ S (λ c → ⋀ S (λ x → (x ∈ˢ a) ⇒̃
          ( (⋁ S (λ z → (z ∈ˢ c) ∧̃ (z ∈ˢ x)))
          ∧̃ (⋀ S (λ z → ⋀ S (λ z' → (((z ∈ˢ c) ∧̃ (z ∈ˢ x)) ∧̃ ((z' ∈ˢ c) ∧̃ (z' ∈ˢ x)))

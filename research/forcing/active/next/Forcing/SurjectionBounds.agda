@@ -1,15 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.SurjectionBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.SurjectionBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; binary; binary-reading )
@@ -19,9 +19,9 @@ import Forcing.OrdinaryOperations
 import Forcing.SetFunctions
 import Forcing.Uniformization
 import Forcing.GraphOperations
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -38,22 +38,22 @@ inverse-formula-reading F y x = binary-reading inverseSchema (F ∷ []) y x
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (choice : HasChoice) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( hasPair; hasSeparation; hasUnion )
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( entry-bounds )
-  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models sheafS choice using ( uniformize-formula )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasPair; hasSeparation; hasUnion )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( entry-bounds )
+  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models describes choice using ( uniformize-formula )
   private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range; range-reading )
   open Graphs public using ( range; range-reading )
 
   inverse : (A B F : S) → ⟨ Function A B F ⟩♯ → ⟨ Surjective A B F ⟩♯
-    → ⟨ ∃̃[ G ∶ S ] Injection B A G ∧̃
+    → ⟨ ∃̄[ G ∶ S ] Injection B A G ∧̃
       (∀̃[ y ∶ S ] ∀̃[ x ∶ S ] Entry y x G ⇒̃ Entry x y F) ⟩♯
-  inverse A B F function onto = map♯ (λ { (G , inverseFunction , correct) →
+  inverse A B F function onto = map¬¬ (λ { (G , inverseFunction , correct) →
     G , (inverseFunction , λ y z x (hy , hz) → snd (snd function) x y z
       (reading correct y x hy , reading correct z x hz)) , reading correct })
     (Selection.uniformize-formula B A (inverseFormula F)
-      (λ y hy → map♯ (λ { (x , hx , entry) → x , hx ,
+      (λ y hy → map¬¬ (λ { (x , hx , entry) → x , hx ,
         subst ⟨_⟩♯ (sym (inverse-formula-reading F y x)) entry }) (onto y hy)))
     where
     reading : {G : S}
@@ -63,24 +63,24 @@ module FromTheory
 
   surjection-bound : (A B F : S) → ⟨ Function A B F ⟩♯ → ⟨ Surjective A B F ⟩♯
     → ⟨ CardinalLE B A ⟩♯
-  surjection-bound A B F function onto = map♯ (λ { (G , injection , correct) → G , injection })
+  surjection-bound A B F function onto = map¬¬ (λ { (G , injection , correct) → G , injection })
     (inverse A B F function onto)
 
   range-bound : (A B F : S) → ⟨ Function A B F ⟩♯ → ⟨ CardinalLE (range F) A ⟩♯
   range-bound A B F function = surjection-bound A (range F) F rangeFunction onto
     where
     rangeFunction : ⟨ Function A (range F) F ⟩♯
-    rangeFunction = (λ p hp → map♯ (λ { (x , values) → x , map♯
-      (λ { (y , hx , hy , pair) → y , hx , Graphs.entry-range F x y ∣ p , hp , pair ∣♯ , pair }) values })
+    rangeFunction = (λ p hp → map¬¬ (λ { (x , values) → x , map¬¬
+      (λ { (y , hx , hy , pair) → y , hx , Graphs.entry-range F x y ∣ p , hp , pair ∣¬¬ , pair }) values })
       (fst function p hp)) , snd function
 
     onto : ⟨ Surjective A (range F) F ⟩♯
-    onto y hy = map♯ (λ { (x , entry) → x ,
+    onto y hy = map¬¬ (λ { (x , entry) → x ,
       fst (Functions.entry-bounds A B F x y (fst function) entry) , entry })
       (subst ⟨_⟩♯ (range-reading F y) hy)
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS (axioms Forcing.AxiomSyntax.choice) public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes (axioms Forcing.AxiomSyntax.choice) public

@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.ExtensionModel {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.ExtensionModel {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
-open import Base.Resizing using ( NullResizing )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; ⊥̇ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.AxiomSyntax using ( Sentence; ZFAxiom; ZFCAxiom; zfSentence; choiceSentence )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Filter; Generic )
@@ -43,9 +42,9 @@ import Forcing.CollectionSchema
 import Forcing.ReplacementSchema
 import Forcing.ChoiceSchema
 open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 private module Axiom = Forcing.AxiomSyntax using ( choice; collection; empty; extensionality; foundation; infinity; pairing; power; replacement; separation; union; zf )
 
@@ -53,11 +52,11 @@ module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
   (ground-extensional : {s t : S} → ((p : S) → (p ∈ˢ s) ≡ (p ∈ˢ t)) → s ≡ t)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
-  (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) (sheafS : isSheaf ℓ S) where
+  (induction : MembershipInduction) (collect : HasCollection) (infinity : HasInfinity) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   private
     module Truths = Forcing.Truth.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtMeets )
@@ -67,13 +66,13 @@ module WithOperations
     module Pairs = Forcing.PairingForcing.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
     module Unions = Forcing.UnionForcing.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
     module Powers = Forcing.PowerForcing.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
-    module Infinities = Forcing.InfinityForcing.WithOperations 𝒮 reflect realize ground-extensional pairing separate unite power induction collect infinity sheafS using ( module AtOrder )
+    module Infinities = Forcing.InfinityForcing.WithOperations 𝒮 reflect realize ground-extensional pairing separate unite power induction collect infinity describes using ( module AtOrder )
     module Foundations = Forcing.FoundationForcing.WithOperations 𝒮 reflect realize pairing separate unite power induction using ( module AtOrder )
     module Separations = Forcing.SeparationSchema.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
     module Collections = Forcing.CollectionSchema.WithOperations 𝒮 reflect realize pairing separate unite power collect using ( module AtOrder )
     module Replacements = Forcing.ReplacementSchema.WithOperations 𝒮 reflect realize pairing separate unite power collect using ( module AtOrder )
 
-  module AtOrder (nr : NullResizing ℓ) (B R z : S) (order : ConditionOrder B R z) where
+  module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
     module V = Forcing.Validity.AtOrder 𝒮 B R z using ( Valid; valid-true )
 
@@ -81,21 +80,21 @@ module WithOperations
       e : S
       e = ℩ (separate B ⊥̇)
 
-      e-empty : (q : S) → ⟨ q ∈ˢ e ⟩♯ → ⟨ ⊥̃ ⟩♯
+      e-empty : (q : S) → ⟨ q ∈ˢ e ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
       e-empty q member = snd (subst ⟨_⟩♯ (℩-spec (separate B ⊥̇) q) member)
 
     abstract
       valid : (axiom : ZFAxiom) → V.Valid (zfSentence axiom)
       valid Axiom.extensionality = Extensionality.AtOrder.extensionality-forcing B R z order
       valid Axiom.empty = Empties.AtOrder.empty-sentence-forcing B R z order e e-empty
-      valid Axiom.pairing = Pairs.AtOrder.pairing-forcing B R z order nr
-      valid Axiom.union = Unions.AtOrder.union-forcing B R z order nr
+      valid Axiom.pairing = Pairs.AtOrder.pairing-forcing B R z order
+      valid Axiom.union = Unions.AtOrder.union-forcing B R z order
       valid Axiom.power p _ = Powers.AtOrder.power-forcing B R z order p
-      valid Axiom.infinity p _ = Infinities.AtOrder.infinity-forcing B R z order nr p
-      valid Axiom.foundation = Foundations.AtOrder.foundation-forcing nr B R z order
+      valid Axiom.infinity p _ = Infinities.AtOrder.infinity-forcing B R z order p
+      valid Axiom.foundation = Foundations.AtOrder.foundation-forcing B R z order
       valid (Axiom.separation n φ) p _ = Separations.AtOrder.Pure.separation-schema-forcing B R z order φ p
-      valid (Axiom.collection n φ) p _ = Collections.AtOrder.Pure.collection-schema-forcing B R z order nr φ p
-      valid (Axiom.replacement n φ) p _ = Replacements.AtOrder.Pure.replacement-schema-forcing B R z order nr φ p
+      valid (Axiom.collection n φ) p _ = Collections.AtOrder.Pure.collection-schema-forcing B R z order φ p
+      valid (Axiom.replacement n φ) p _ = Replacements.AtOrder.Pure.replacement-schema-forcing B R z order φ p
 
     module WithChoice (well-order : HasWellOrder) where
 
@@ -103,12 +102,12 @@ module WithOperations
 
       abstract
         valid-choice : V.Valid choiceSentence
-        valid-choice p _ = Choices.AtOrder.WithConstants.choice-forcing B R z order ⊥₀ ⊥₀-rec ⊥₀-elim nr p
+        valid-choice p _ = Choices.AtOrder.WithConstants.choice-forcing B R z order ⊥₀ ⊥₀-rec ⊥₀-elim p
 
-  module AtMeets (nr : NullResizing ℓ) (B R z : S) (order : ConditionOrder B R z)
-    (U : S → Ω♯⁺ ℓ) (filter : Filter B R z U) (m : Forcing.Point.AtOrder.Meets 𝒮 B R z order U filter) where
+  module AtMeets (B R z : S) (order : ConditionOrder B R z)
+    (U : S → Ω♯ (ℓ-suc ℓ)) (filter : Filter B R z U) (m : Forcing.Point.AtOrder.Meets 𝒮 B R z order U filter) where
 
-    module Extension = Truths.AtMeets nr B R z order U filter m
+    module Extension = Truths.AtMeets B R z order U filter m
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership
             ; representative; point; names; values; EnvVal; env-cons
             ; env-values; lift-environment; names-vec; lift-formula; literal-truth; module WithConstants )
@@ -119,17 +118,17 @@ module WithOperations
     module WithConstants {κ} (K : Type κ) (ν : K → ValidName) = Extension.WithConstants K ν
       using ( module Compiled; module Model; termName; agree; gt-truth; forcing-truth; canonical-truth )
     module Theory = Forcing.OrdinaryTheory structure using ( ModelsZF; ModelsZFC; OrdinaryZFC )
-    module Pure = FOL.Semantics.At structure (sheafTruth _) ⊥₀ (⊥₀-rec {A = Carrier}) using ( _⊨_ )
+    module Pure = FOL.Semantics.At structure (stableTruth _) ⊥₀ (⊥₀-rec {A = Carrier}) using ( _⊨_ )
     module V = Forcing.Validity.AtOrder 𝒮 B R z using ( Valid; valid-true )
-    private module Order = AtOrder nr B R z order using ( valid; module WithChoice )
+    private module Order = AtOrder B R z order using ( valid; module WithChoice )
 
-    sheafQ : isSheaf ℓ Carrier
+    sheafQ : isSheaf (ℓ-suc ℓ) Carrier
     sheafQ = isSheaf/♯
 
     private module Sentences = Extension.WithConstants ⊥₀ ⊥₀-rec using ( forcing-truth )
 
     GT-⊤ : (φ : Sentence) → V.Valid φ → ⟨ Pure._⊨_ [] φ ⟩♯
-    GT-⊤ φ v = subst ⟨_⟩♯ (Sentences.forcing-truth φ [] [] (λ ()) ∙ cong (λ κ → FOL.Semantics.At._⊨_ structure (sheafTruth _) ⊥₀ κ [] φ) (funExt λ ()))
+    GT-⊤ φ v = subst ⟨_⟩♯ (Sentences.forcing-truth φ [] [] (λ ()) ∙ cong (λ κ → FOL.Semantics.At._⊨_ structure (stableTruth _) ⊥₀ κ [] φ) (funExt λ ()))
       (V.valid-true U filter φ v)
 
     abstract
@@ -140,7 +139,7 @@ module WithOperations
     open Operations public
       using ( hasEmpty; hasPair; hasUnion; hasPower; hasSeparation; hasReplacement; hasCollection; hasInfinity; hasFoundation )
 
-    FoundationWitness : Carrier → Carrier → Ω♯⁺ ℓ
+    FoundationWitness : Carrier → Carrier → Ω♯ (ℓ-suc ℓ)
     FoundationWitness = Forcing.Foundation.Minimum structure
 
     module WithChoice (well-order : HasWellOrder) where
@@ -162,21 +161,21 @@ module WithOperations
 
       ordinaryZFC : Theory.OrdinaryZFC
       ordinaryZFC = record
-        { point = FOL.ZFModel.℩ structure hasEmpty
+        { point = FOL.ZFModel.℩ structure stableTruth hasEmpty
         ; equality-reflects = λ x y equal → equal
         ; equality-realizes = λ x y equal → equal
         ; axioms = modelsZFC
         }
 
-  module AtPoint (nr : NullResizing ℓ) (B R z : S) (order : ConditionOrder B R z) (π : Forcing.Point.AtOrder.Point 𝒮 B R z order) =
-    AtMeets nr B R z order (Forcing.Point.AtOrder.Point.U π) (Forcing.Point.AtOrder.Point.filter π) (Forcing.Point.AtOrder.Point.meets π)
+  module AtPoint (B R z : S) (order : ConditionOrder B R z) (π : Forcing.Point.AtOrder.Point 𝒮 B R z order) =
+    AtMeets B R z order (Forcing.Point.AtOrder.Point.U π) (Forcing.Point.AtOrder.Point.filter π) (Forcing.Point.AtOrder.Point.meets π)
 
-  module AtGeneric (nr : NullResizing ℓ) (B R z : S) (order : ConditionOrder B R z) (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
+  module AtGeneric (B R z : S) (order : ConditionOrder B R z) (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
-    open AtMeets nr B R z order U (Generic.filter generic) (Forcing.Point.AtOrder.FromGeneric.meets 𝒮 B R z order separate nr U generic) public
+    open AtMeets B R z order U (Generic.filter generic) (Forcing.Point.AtOrder.FromGeneric.meets 𝒮 B R z order separate U generic) public
       using ( ValidName; Carrier; value; membership; structure; value-equality; value-membership
             ; representative; point; names; values; EnvVal; env-cons
             ; env-values; lift-environment; names-vec; lift-formula; literal-truth; module WithConstants
             ; module Theory; sheafQ; GT-⊤; modelsZF; hasEmpty; hasPair; hasUnion; hasPower; hasSeparation
             ; hasReplacement; hasCollection; hasInfinity; hasFoundation; FoundationWitness; module WithChoice )
-    open Extensionalities.AtGeneric nr B R z order U generic public using ( extensional; value-entry-reading )
+    open Extensionalities.AtGeneric B R z order U generic public using ( extensional; value-entry-reading )

@@ -1,14 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CohenFamily {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CohenFamily {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; KPair )
@@ -28,28 +27,27 @@ import Forcing.PairProperties
 import Forcing.Coding
 import Forcing.FunctionSyntax
 import Forcing.Fibers
+open import Forcing.Stable using ( ⊥̃; _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( membership-induction )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( omega-natural; ω; natural-unique )
-  private module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model sheafS nr using ( hasWellOrder )
-  private module Application = Forcing.Cohen.FromZFC 𝒮 model sheafS nr using ( bit-distinct; bits; one-bit; zero-bit; zero-member; module OnCardinal )
-  private module Coordinates = Forcing.CohenCoordinates.FromZFC 𝒮 model sheafS nr using ( module OnCardinal )
-  private module Functions = Forcing.GenericFunction.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( omega-natural; ω; natural-unique )
+  private module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model describes using ( hasWellOrder )
+  private module Application = Forcing.Cohen.FromZFC 𝒮 model describes using ( bit-distinct; bits; one-bit; zero-bit; zero-member; module OnCardinal )
+  private module Coordinates = Forcing.CohenCoordinates.FromZFC 𝒮 model describes using ( module OnCardinal )
+  private module Functions = Forcing.GenericFunction.FromZFC 𝒮 model describes using ( module AtGeneric )
 
   module OnCardinal (κ : S) where
 
     module Cohen = Application.OnCardinal κ
     private module Rows = Coordinates.OnCardinal κ using ( module AtGeneric )
 
-    module AtGeneric (U : S → Ω♯⁺ ℓ) (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
+    module AtGeneric (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic Cohen.carrier Cohen.relation Cohen.carrier U) where
 
       private module Constructor = Functions.AtGeneric Cohen.carrier Cohen.relation Cohen.carrier Cohen.order U generic using ( module AtBase; module Extension )
       module Extension = Constructor.Extension using ( sheafQ; Carrier; FoundationWitness; ValidName; extensional; hasCollection; hasEmpty; hasFoundation; hasInfinity; hasPair; hasPower; hasSeparation; hasUnion; membership; modelsZF; point; representative; structure; value; value-membership; module Theory; module WithConstants )
@@ -57,7 +55,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       private module Model = ZFStructure Extension.structure using ( _≈ˢ_ ) renaming ( _∈ˢ_ to _∈ᴱ_ )
       private module Codes = Forcing.Coding Extension.structure using ( Entry; KPair; binary; binary-reading; entryAt; kPairAt )
       private module FunctionSyntax = Forcing.FunctionSyntax Extension.structure using ( Function; Injection; Injective )
-      private module Semantics = FOL.Semantics.At Extension.structure (sheafTruth (ZFStructure.S Extension.structure)) (ZFStructure.S Extension.structure) id using ( _⊨_ )
+      private module Semantics = FOL.Semantics.At Extension.structure (stableTruth (ZFStructure.S Extension.structure)) (ZFStructure.S Extension.structure) id using ( _⊨_ )
       private module Fibers = Forcing.Fibers.FromZFC Extension.structure Choice.ordinaryZFC Extension.sheafQ using ( module Family )
       private module Fibered = Forcing.Fibers Extension.structure using ( Fiber )
       private module Equality = Forcing.PairProperties.WithEquality Extension.structure (λ x y equal → equal) (λ x y equal → equal) using ( module WithPairing )
@@ -68,7 +66,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       open Generic generic using ( inhabited; proper; upward )
 
       base-generic : ⟨ U Cohen.base ⟩♯
-      base-generic = recΩ (U Cohen.base)
+      base-generic = rec¬¬ (U Cohen.base)
         (λ { (p , hp) → upward p Cohen.base hp Cohen.base-positive (Cohen.greatest p (fst (proper p hp))) }) inhabited
 
       module Function = Constructor.AtBase Cohen.base base-generic Cohen.coordinates Application.bits
@@ -81,7 +79,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       private
         members : (a : S) (v : Extension.Carrier)
           → Extension.membership v (embed a)
-            ≡ (∃̃[ c ∶ S ] (c ∈ˢ a) ∧̃ Model._≈ˢ_ (embed c) v)
+            ≡ (∃̄[ c ∶ S ] (c ∈ˢ a) ∧̃ Model._≈ˢ_ (embed c) v)
         members a v = Ground.membership-reading a v
 
         image-kpair : (a i n : S) → ⟨ KPair a i n ⟩♯ → ⟨ Codes.KPair (embed a) (embed i) (embed n) ⟩♯
@@ -106,8 +104,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
       row-reading : (o F i n : Extension.Carrier)
         → Semantics._⊨_ (i ∷ n ∷ []) (rowFormula o F) ≡
-          (∃̃[ a ∶ Extension.Carrier ] Codes.KPair a i n ∧̃ Codes.Entry a o F)
-      row-reading o F i n = Ω♯⁺≡ (λ h → h) (λ h → h)
+          (∃̄[ a ∶ Extension.Carrier ] Codes.KPair a i n ∧̃ Codes.Entry a o F)
+      row-reading o F i n = Ω♯≡ (λ h → h) (λ h → h)
 
       module Family = Fibers.Family (embed κ) (embed Naturals.ω) (rowFormula (embed Application.one-bit) Function.graph) using ( entry-reading; function; graph; power; power-law )
 
@@ -117,8 +115,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       embedded-omega-natural : EmbeddedOmegaNatural
       embedded-omega-natural = Forcing.GroundNaturals.FromTheory.image-natural
         𝒮 Extension.structure (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
-        (λ axiom → OrdinaryZFC.axioms model (Forcing.AxiomSyntax.zf axiom)) sheafS
-        (λ x y equal → equal) (λ x y equal → equal) Extension.modelsZF Extension.sheafQ nr
+        (λ axiom → OrdinaryZFC.axioms model (Forcing.AxiomSyntax.zf axiom)) describes
+        (λ x y equal → equal) (λ x y equal → equal) Extension.modelsZF Extension.sheafQ
         Naturals.ω Naturals.omega-natural embed
         members
 
@@ -129,7 +127,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       power-law = Family.power-law
 
       private
-        RowFiber : Extension.Carrier → Extension.Carrier → Ω♯⁺ ℓ
+        RowFiber : Extension.Carrier → Extension.Carrier → Ω♯ (ℓ-suc ℓ)
         RowFiber x D = Model._∈ᴱ_ x (embed κ) ∧̃ Fibered.Fiber (rowFormula (embed Application.one-bit) Function.graph) (embed Naturals.ω) x D
 
         entry-law : (x D : Extension.Carrier) → ⟨ Codes.Entry x D Family.graph ⟩♯ → ⟨ RowFiber x D ⟩♯
@@ -137,14 +135,14 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
         member-at : (o F W x y z D : Extension.Carrier) → ⟨ Fibered.Fiber (rowFormula o F) W x D ⟩♯
           → ⟨ Model._∈ᴱ_ y W ⟩♯ → ⟨ Codes.KPair z x y ⟩♯ → Extension.membership y D ≡ Codes.Entry z o F
-        member-at o F W x y z D law hy pair = Ω♯⁺≡ forward backward
+        member-at o F W x y z D law hy pair = Ω♯≡ forward backward
           where
           forward : ⟨ Extension.membership y D ⟩♯ → ⟨ Codes.Entry z o F ⟩♯
-          forward member = recΩ (Codes.Entry z o F)
+          forward member = rec¬¬ (Codes.Entry z o F)
             (λ { (q , hq , edge) → subst (λ w → ⟨ Codes.Entry w o F ⟩♯) (Unique.kpair-unique q z x y hq pair) edge })
             (subst ⟨_⟩♯ (row-reading o F x y) (snd (fst (law y) member)))
           backward : ⟨ Codes.Entry z o F ⟩♯ → ⟨ Extension.membership y D ⟩♯
-          backward edge = snd (law y) (hy , subst ⟨_⟩♯ (sym (row-reading o F x y)) ∣ z , pair , edge ∣♯)
+          backward edge = snd (law y) (hy , subst ⟨_⟩♯ (sym (row-reading o F x y)) ∣ z , pair , edge ∣¬¬)
 
       row-member : (i n a : S) → ⟨ n ∈ˢ Naturals.ω ⟩♯ → ⟨ KPair a i n ⟩♯
         → (D : Extension.Carrier) → ⟨ Codes.Entry (embed i) D Family.graph ⟩♯
@@ -154,14 +152,14 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
       edge : (p a c : S) → ⟨ U p ⟩♯ → ⟨ Entry a c p ⟩♯ → ⟨ Codes.Entry (embed a) (embed c) Function.graph ⟩♯
       edge p a c hp entry = subst ⟨_⟩♯ (sym (Function.entry-reading (embed a) (embed c)))
-        ∣ p , hp , ∣ a , ∣ c , entry , refl , refl ∣♯ ∣♯ ∣♯
+        ∣ p , hp , ∣ a , ∣ c , entry , refl , refl ∣¬¬ ∣¬¬ ∣¬¬
 
       private
         split-contradiction : (i j n a c p : S) → ⟨ n ∈ˢ Naturals.ω ⟩♯
           → ⟨ KPair a i n ⟩♯ → ⟨ KPair c j n ⟩♯ → ⟨ U p ⟩♯
           → ⟨ Entry a Application.zero-bit p ⟩♯ → ⟨ Entry c Application.one-bit p ⟩♯
           → (D : Extension.Carrier) → ⟨ Codes.Entry (embed i) D Family.graph ⟩♯
-          → ⟨ Codes.Entry (embed j) D Family.graph ⟩♯ → ⟨ ⊥̃ ⟩♯
+          → ⟨ Codes.Entry (embed j) D Family.graph ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
         split-contradiction i j n a c p hn pairI pairJ hp zeroEntry oneEntry D first second =
           Application.bit-distinct (OrdinaryZFC.equality-realizes model Application.zero-bit Application.one-bit
             (Ground.injective Application.zero-bit Application.one-bit same))
@@ -179,24 +177,24 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
         split-impossible : (i j : S) (D : Extension.Carrier)
           → ⟨ Codes.Entry (embed i) D Family.graph ⟩♯ → ⟨ Codes.Entry (embed j) D Family.graph ⟩♯
-          → ⟨ ∃̃[ p ∶ S ] U p ∧̃ Forcing.CohenCoordinates.Split 𝒮
-            Naturals.ω i j Application.zero-bit Application.one-bit p ⟩♯ → ⟨ ⊥̃ ⟩♯
-        split-impossible i j D first second = recΩ ⊥̃
+          → ⟨ ∃̄[ p ∶ S ] U p ∧̃ Forcing.CohenCoordinates.Split 𝒮
+            Naturals.ω i j Application.zero-bit Application.one-bit p ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+        split-impossible i j D first second = rec¬¬ ⊥̃
           (λ { (p , hp , split) → at-condition p hp split })
           where
           at-condition : (p : S) → ⟨ U p ⟩♯ → ⟨ Forcing.CohenCoordinates.Split 𝒮
-            Naturals.ω i j Application.zero-bit Application.one-bit p ⟩♯ → ⟨ ⊥̃ ⟩♯
-          at-condition p hp = recΩ ⊥̃ (λ { (n , rest) → at-natural n rest })
+            Naturals.ω i j Application.zero-bit Application.one-bit p ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+          at-condition p hp = rec¬¬ ⊥̃ (λ { (n , rest) → at-natural n rest })
             where
-            at-natural : (n : S) → ⟨ ∃̃[ a ∶ S ] ∃̃[ c ∶ S ]
+            at-natural : (n : S) → ⟨ ∃̄[ a ∶ S ] ∃̄[ c ∶ S ]
               (n ∈ˢ Naturals.ω) ∧̃ (KPair a i n ∧̃ (KPair c j n ∧̃
-                (Entry a Application.zero-bit p ∧̃ Entry c Application.one-bit p))) ⟩♯ → ⟨ ⊥̃ ⟩♯
-            at-natural n = recΩ ⊥̃ (λ { (a , rest) → at-coordinate a rest })
+                (Entry a Application.zero-bit p ∧̃ Entry c Application.one-bit p))) ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+            at-natural n = rec¬¬ ⊥̃ (λ { (a , rest) → at-coordinate a rest })
               where
-              at-coordinate : (a : S) → ⟨ ∃̃[ c ∶ S ] (n ∈ˢ Naturals.ω) ∧̃
+              at-coordinate : (a : S) → ⟨ ∃̄[ c ∶ S ] (n ∈ˢ Naturals.ω) ∧̃
                 (KPair a i n ∧̃ (KPair c j n ∧̃
-                  (Entry a Application.zero-bit p ∧̃ Entry c Application.one-bit p))) ⟩♯ → ⟨ ⊥̃ ⟩♯
-              at-coordinate a = recΩ ⊥̃
+                  (Entry a Application.zero-bit p ∧̃ Entry c Application.one-bit p))) ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+              at-coordinate a = rec¬¬ ⊥̃
                 (λ { (c , hn , pairI , pairJ , zeroEntry , oneEntry) →
                   split-contradiction i j n a c p hn pairI pairJ hp zeroEntry oneEntry D first second })
 
@@ -204,12 +202,12 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           → (D : Extension.Carrier) → ⟨ Codes.Entry (embed i) D Family.graph ⟩♯
           → ⟨ Codes.Entry (embed j) D Family.graph ⟩♯ → i ≡ j
         row-injective i j hi hj D first second = OrdinaryZFC.equality-reflects model i j
-          (byCases♯ nr (i ≈ˢ j) (i ≈ˢ j) (λ same → same)
+          (byCases (i ≈ˢ j) (i ≈ˢ j) (λ same → same)
             (λ different → ⊥*-rec (split-impossible i j D first second (Splitting.rows-split i j hi hj different))))
 
         injective : ⟨ FunctionSyntax.Injective Family.graph ⟩♯
-        injective x y D (first , second) = recΩ (Model._≈ˢ_ x y)
-          (λ { (i , hi , ix) → recΩ (Model._≈ˢ_ x y)
+        injective x y D (first , second) = rec¬¬ (Model._≈ˢ_ x y)
+          (λ { (i , hi , ix) → rec¬¬ (Model._≈ˢ_ x y)
             (λ { (j , hj , jy) → sym ix ∙ cong embed (row-injective i j hi hj D
               (subst (λ v → ⟨ Codes.Entry v D Family.graph ⟩♯) (sym ix) first)
               (subst (λ v → ⟨ Codes.Entry v D Family.graph ⟩♯) (sym jy) second)) ∙ jy })

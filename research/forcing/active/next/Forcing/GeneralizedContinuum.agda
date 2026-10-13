@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.GeneralizedContinuum {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.GeneralizedContinuum {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; _∧̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
 open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE; cardinalLEAt )
@@ -26,17 +25,17 @@ import Forcing.OrdinaryOrdinals
 import Forcing.OmegaCardinal
 import Forcing.SetFunctions
 import Forcing.OmegaContinuum
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-InfiniteCardinal : S → S → Ω♯⁺ ℓ
+InfiniteCardinal : S → S → Ω♯ (ℓ-suc ℓ)
 InfiniteCardinal ω κ = Cardinal κ ∧̃ CardinalLE ω κ
 
-GeneralizedContinuum : Ω♯⁺ ℓ
+GeneralizedContinuum : Ω♯ (ℓ-suc ℓ)
 GeneralizedContinuum = ∀̃[ ω ∶ S ] ∀̃[ κ ∶ S ] ∀̃[ P ∶ S ]
   (NaturalNumbers ω ∧̃ (InfiniteCardinal ω κ ∧̃ Power P κ)) ⇒̃
-    (∃̃[ H ∶ S ] SuccessorCardinal H κ ∧̃ (CardinalLE P H ∧̃ CardinalLE H P))
+    (∃̄[ H ∶ S ] SuccessorCardinal H κ ∧̃ (CardinalLE P H ∧̃ CardinalLE H P))
 
 generalizedContinuumSentence : ∀ {κ} {K : Type κ} → Formula K zero
 generalizedContinuumSentence = ∀̇ (∀̇ (∀̇
@@ -54,36 +53,36 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
   open At K ι using ( _⊨_ )
 
   generalized-continuum-reading : ([] ⊨ generalizedContinuumSentence) ≡ GeneralizedContinuum
-  generalized-continuum-reading = Ω♯⁺≡ (λ h → h) (λ h → h)
+  generalized-continuum-reading = Ω♯≡ (λ h → h) (λ h → h)
 
   not-generalized-continuum-reading : ([] ⊨ notGeneralizedContinuumSentence)
     ≡ (GeneralizedContinuum ⇒̃ ⊥̃)
-  not-generalized-continuum-reading = Ω♯⁺≡ (λ h → h) (λ h → h)
+  not-generalized-continuum-reading = Ω♯≡ (λ h → h) (λ h → h)
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (choice : HasChoice) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
 
-  private module Cardinals = Forcing.OrdinaryCardinals.FromTheory 𝒮 reflect realize models sheafS nr using ( order-injection )
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models sheafS nr using ( trichotomy )
-  private module Omega = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models sheafS nr using ( module OnNaturals )
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( inclusion )
-  private module Continuum = Forcing.OmegaContinuum.FromTheory 𝒮 reflect realize models sheafS choice nr using ( omega-implies-continuum )
+  private module Cardinals = Forcing.OrdinaryCardinals.FromTheory 𝒮 reflect realize models describes using ( order-injection )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models describes using ( trichotomy )
+  private module Omega = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models describes using ( module OnNaturals )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( inclusion )
+  private module Continuum = Forcing.OmegaContinuum.FromTheory 𝒮 reflect realize models describes choice using ( omega-implies-continuum )
 
   infinite-cardinal-equivalence : (ω κ : S) → ⟨ NaturalNumbers ω ⟩♯
     → InfiniteCardinal ω κ ≡ (Cardinal κ ∧̃ ((κ ∈ˢ ω) ⇒̃ ⊥̃))
-  infinite-cardinal-equivalence ω κ natural = Ω♯⁺≡ forward backward
+  infinite-cardinal-equivalence ω κ natural = Ω♯≡ forward backward
     where
     forward : ⟨ InfiniteCardinal ω κ ⟩♯ → ⟨ Cardinal κ ∧̃ ((κ ∈ˢ ω) ⇒̃ ⊥̃) ⟩♯
     forward (cardinal , bound) = cardinal , λ finite →
       Omega.OnNaturals.no-finite-injection ω natural κ finite bound
 
     backward : ⟨ Cardinal κ ∧̃ ((κ ∈ˢ ω) ⇒̃ ⊥̃) ⟩♯ → ⟨ InfiniteCardinal ω κ ⟩♯
-    backward (cardinal , infinite) = cardinal , recΩ (CardinalLE ω κ)
-      (λ { (inl same) → Cardinals.order-injection ω κ (fst cardinal) ∣ inl same ∣♯
-         ; (inr comparison) → recΩ (CardinalLE ω κ)
-           (λ { (inl below) → Cardinals.order-injection ω κ (fst cardinal) ∣ inr below ∣♯
+    backward (cardinal , infinite) = cardinal , rec¬¬ (CardinalLE ω κ)
+      (λ { (inl same) → Cardinals.order-injection ω κ (fst cardinal) ∣ inl same ∣¬¬
+         ; (inr comparison) → rec¬¬ (CardinalLE ω κ)
+           (λ { (inl below) → Cardinals.order-injection ω κ (fst cardinal) ∣ inr below ∣¬¬
               ; (inr finite) → ⊥*-rec (infinite finite) }) comparison })
       (Ordinals.trichotomy ω κ (fst (Omega.OnNaturals.cardinal ω natural)) (fst cardinal))
 
@@ -98,9 +97,9 @@ module FromTheory
     → ⟨ GeneralizedContinuum ⇒̃ ⊥̃ ⟩♯
   not-continuum-implies-not-generalized negative gch = negative (generalized-implies-continuum gch)
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasChoice )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasChoice )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS Sets.hasChoice nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes Sets.hasChoice public

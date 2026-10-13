@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CohenBooleanRows {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CohenBooleanRows {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; kPairAt; entryAt; binary; binary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -26,9 +25,9 @@ import Forcing.ConditionOrder
 import Forcing.Cohen
 import Forcing.CohenCoordinates
 import Forcing.RegularOpenRelation
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -39,20 +38,20 @@ private
 rowFormula : S → S → Formula S 2
 rowFormula i o = binary rowSchema (i ∷ o ∷ [])
 
-Row : S → S → S → S → Ω♯⁺ ℓ
-Row i o p n = ∃̃[ a ∶ S ] KPair a i n ∧̃ Entry a o p
+Row : S → S → S → S → Ω♯ (ℓ-suc ℓ)
+Row i o p n = ∃̄[ a ∶ S ] KPair a i n ∧̃ Entry a o p
 
 row-reading : (i o p n : S) → ((p ∷ n ∷ []) ⊨ rowFormula i o) ≡ Row i o p n
 row-reading i o p n = binary-reading rowSchema (i ∷ o ∷ []) p n
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( ω )
-  private module Application = Forcing.Cohen.FromZFC 𝒮 model sheafS nr using ( one-bit; zero-bit; module OnCardinal )
-  private module Coordinates = Forcing.CohenCoordinates.FromZFC 𝒮 model sheafS nr using ( module OnCardinal )
-  private module Constructors = Forcing.RegularOpenRelation.FromZFC 𝒮 model sheafS nr using ( module AtOrder; module Checks )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( ω )
+  private module Application = Forcing.Cohen.FromZFC 𝒮 model describes using ( one-bit; zero-bit; module OnCardinal )
+  private module Coordinates = Forcing.CohenCoordinates.FromZFC 𝒮 model describes using ( module OnCardinal )
+  private module Constructors = Forcing.RegularOpenRelation.FromZFC 𝒮 model describes using ( module AtOrder; module Checks )
   private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtOrder )
   private module Unique = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.extensional using ( kpair-unique )
   open Constructors public using ( module Checks )
@@ -101,15 +100,15 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         → ⟨ Positive Cohen.carrier Cohen.carrier p ⟩♯ → ⟨ Entry a Application.one-bit p ⟩♯
         → ⟨ MemForce B R z (principal p) (Checks.check b n) (row-name i) ⟩♯
       one-member i n a p hn pair hp entry = Rows.principal-membership i n p hn hp
-        (subst ⟨_⟩♯ (sym (row-reading i Application.one-bit p n)) ∣ a , pair , entry ∣♯)
+        (subst ⟨_⟩♯ (sym (row-reading i Application.one-bit p n)) ∣ a , pair , entry ∣¬¬)
 
       zero-nonmember : (i n a p : S) → ⟨ KPair a i n ⟩♯
         → ⟨ Positive Cohen.carrier Cohen.carrier p ⟩♯ → ⟨ Entry a Application.zero-bit p ⟩♯
         → (u : S) → ⟨ Below B R z u (principal p) ⟩♯
-        → ⟨ MemForce B R z u (Checks.check b n) (row-name i) ⟩♯ → ⟨ ⊥̃ ⟩♯
+        → ⟨ MemForce B R z u (Checks.check b n) (row-name i) ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
       zero-nonmember i n a p pair hp zeroEntry = Rows.incompatible-nonmember i n p hp
-        (λ q hq body compatible → recΩ ⊥̃
-          (λ { (c , other , oneEntry) → recΩ ⊥̃
+        (λ q hq body compatible → rec¬¬ ⊥̃
+          (λ { (c , other , oneEntry) → rec¬¬ ⊥̃
             (λ { (r , hrp , hrq) → Cohen.opposite-incompatible r p q a (fst hrp)
               (snd (snd hrp)) (snd (snd hrq)) zeroEntry
               (subst (λ x → ⟨ Entry x Application.one-bit q ⟩♯)
@@ -119,10 +118,10 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     private
       split-refutes-equality : (i j p : S) → ⟨ Positive Cohen.carrier Cohen.carrier p ⟩♯
         → ⟨ Forcing.CohenCoordinates.Split 𝒮 Naturals.ω i j Application.zero-bit Application.one-bit p ⟩♯
-        → ⟨ EqForce B R z (principal p) (row-name i) (row-name j) ⟩♯ → ⟨ ⊥̃ ⟩♯
-      split-refutes-equality i j p hp split equal = recΩ ⊥̃
-        (λ { (n , rest) → recΩ ⊥̃
-          (λ { (a , more) → recΩ ⊥̃
+        → ⟨ EqForce B R z (principal p) (row-name i) (row-name j) ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+      split-refutes-equality i j p hp split equal = rec¬¬ ⊥̃
+        (λ { (n , rest) → rec¬¬ ⊥̃
+          (λ { (a , more) → rec¬¬ ⊥̃
             (λ { (c , hn , pairI , pairJ , zeroEntry , oneEntry) →
               zero-nonmember i n a p pairI hp zeroEntry (principal p)
                 (Conditions.below-refl (principal p) (fst positive) (snd positive))
@@ -137,9 +136,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     abstract
       distinct-rows : (i j : S) → ⟨ i ∈ˢ κ ⟩♯ → ⟨ j ∈ˢ κ ⟩♯
         → ⟨ (i ≈ˢ j) ⇒̃ ⊥̃ ⟩♯ → (u : S) → ⟨ Positive B z u ⟩♯
-        → ⟨ EqForce B R z u (row-name i) (row-name j) ⟩♯ → ⟨ ⊥̃ ⟩♯
-      distinct-rows i j hi hj different u positive equal = recΩ ⊥̃
-        (λ { (v , hv , witness) → recΩ ⊥̃
+        → ⟨ EqForce B R z u (row-name i) (row-name j) ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+      distinct-rows i j hi hj different u positive equal = rec¬¬ ⊥̃
+        (λ { (v , hv , witness) → rec¬¬ ⊥̃
           (λ { (p , hp , same , splitMember) → split-refutes-equality i j p hp
             (snd (subst ⟨_⟩♯ (RawRows.split-set-reading i j p) splitMember))
             (Atomic.equality-lower (row-name i) (row-name j) (row-valid i) (row-valid j) u (principal p)

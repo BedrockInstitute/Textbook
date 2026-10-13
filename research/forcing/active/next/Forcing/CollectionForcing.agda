@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CollectionForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CollectionForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.Names 𝒮 using ( Name; Support )
@@ -24,18 +23,18 @@ import Forcing.Names
 import Forcing.FormulaTransport
 import Forcing.AtomicEquivalence
 import Forcing.ConditionOrder
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
@@ -65,15 +64,15 @@ module WithOperations
 
         private module Pools = Candidates.AtFormula φ η using ( Pool; pool-witness; supported-pool )
 
-        Total : (t p : S) → Ω♯⁺ ℓ
+        Total : (t p : S) → Ω♯ (ℓ-suc ℓ)
         Total t p = ∀̃[ q ∶ S ] Below B R z q p ⇒̃
           (∀̃[ x ∶ S ] Name B x ⇒̃ (MemForce B R z q x t ⇒̃
             Conditions.Dense (Inference.Witnesses φ (x ∷ η)) q))
 
-        Results : (C x p : S) → Ω♯⁺ ℓ
-        Results C x p = ∃̃[ v ∶ S ] Name B v ∧̃ (MemForce B R z p v C ∧̃ Forces φ (v ∷ x ∷ η) p)
+        Results : (C x p : S) → Ω♯ (ℓ-suc ℓ)
+        Results C x p = ∃̄[ v ∶ S ] Name B v ∧̃ (MemForce B R z p v C ∧̃ Forces φ (v ∷ x ∷ η) p)
 
-        Collects : (C t p : S) → Ω♯⁺ ℓ
+        Collects : (C t p : S) → Ω♯ (ℓ-suc ℓ)
         Collects C t p = ∀̃[ q ∶ S ] Below B R z q p ⇒̃
           (∀̃[ x ∶ S ] Name B x ⇒̃ (MemForce B R z q x t ⇒̃ Conditions.Dense (Results C x) q))
 
@@ -101,26 +100,26 @@ module WithOperations
           module Root = Roots.AtPool F D bounded closed (fst pool) using ( collectionRoot; witness-member; collection-root-name )
           collection-forcing : (b : S) → ⟨ Positive B z b ⟩♯ → ⟨ Total t b ⟩♯
             → ⟨ Collects (Root.collectionRoot b) t b ⟩♯
-          collection-forcing b positive total q hq x hx member r hr = recΩ target
-            (λ { (s , children) → recΩ target
-              (λ { (a , weights) → recΩ target
+          collection-forcing b positive total q hq x hx member r hr = rec¬¬ target
+            (λ { (s , children) → rec¬¬ target
+              (λ { (a , weights) → rec¬¬ target
                 (λ { (c , hs , entry , hsc , equal) → from-entry s a c hs entry hsc equal }) weights }) children })
             (snd member r hr)
             where
             C : S
             C = Root.collectionRoot b
-            target : Ω♯⁺ ℓ
-            target = ∃̃[ u ∶ S ] Below B R z u r ∧̃ Results C x u
+            target : Ω♯ (ℓ-suc ℓ)
+            target = ∃̄[ u ∶ S ] Below B R z u r ∧̃ Results C x u
 
             from-entry : (s a c : S) → ⟨ Below B R z s r ⟩♯ → ⟨ Entry a c t ⟩♯
               → ⟨ Entry s c R ⟩♯ → ⟨ EqForce B R z s x a ⟩♯ → ⟨ target ⟩♯
-            from-entry s a c hs entry hsc equal = recΩ target
-              (λ { (u , hu , witnesses) → recΩ target
-                (λ { (w , hw , body) → map♯
+            from-entry s a c hs entry hsc equal = rec¬¬ target
+              (λ { (u , hu , witnesses) → rec¬¬ target
+                (λ { (w , hw , body) → map¬¬
                   (λ { (v , hvF , hv , selected) → u , Conditions.below-trans r s u (fst hr) hu hs ,
                     ∣ v , hv , root-member v hvF hv u hu ,
                       subst ⟨_⟩♯ (sym (body-along v x a u hv hx ha (fst hu , fst (snd hu))
-                        (Atomic.equality-lower x a hx ha s u (fst hs) hu equal))) selected ∣♯ })
+                        (Atomic.equality-lower x a hx ha s u (fst hs) hu equal))) selected ∣¬¬ })
                   (Pools.pool-witness A F pool a u w (fst info) (fst hu) hw body) }) witnesses })
               (total s hsb a ha (Atomic.membership-entry s a t c (fst hs) ha (snd info) entry hsc)
                 s (Conditions.below-refl s (fst hs) (fst (snd hs))))
@@ -128,7 +127,7 @@ module WithOperations
               info : ⟨ (a ∈ˢ A) ∧̃ (c ∈ˢ B) ⟩♯
               info = Names.support-entry B A t a c supported htA entry
               ha : ⟨ Name B a ⟩♯
-              ha = ∣ A , fst info , supported ∣♯
+              ha = ∣ A , fst info , supported ∣¬¬
               hsb : ⟨ Below B R z s b ⟩♯
               hsb = Conditions.below-trans b q s (fst positive)
                 (Conditions.below-trans q r s (fst hq) hs hr) hq
@@ -137,16 +136,16 @@ module WithOperations
                 → ⟨ Below B R z u s ⟩♯ → ⟨ MemForce B R z u v C ⟩♯
               root-member v hvF hv u hu = Root.witness-member b v u (fst positive) (fst hu)
                 (snd (snd (Conditions.below-trans b s u (fst positive) hu hsb))) hv
-                ∣ v , hvF , Atomic.reflexive u v (fst hu) hv ∣♯
+                ∣ v , hvF , Atomic.reflexive u v (fst hu) hv ∣¬¬
 
         abstract
-          collection-name : (nr : NullResizing ℓ) (t b : S) → ⟨ Name B t ⟩♯ → ⟨ Positive B z b ⟩♯
-            → ⟨ Total t b ⟩♯ → ⟨ ∃̃[ C ∶ S ] Name B C ∧̃ Collects C t b ⟩♯
-          collection-name nr t b ht positive total = recΩ (∃̃[ C ∶ S ] Name B C ∧̃ Collects C t b)
-            (λ { (A , htA , supported) → recΩ (∃̃[ C ∶ S ] Name B C ∧̃ Collects C t b)
-              (λ { (F , pool , supports) → map♯
+          collection-name : (t b : S) → ⟨ Name B t ⟩♯ → ⟨ Positive B z b ⟩♯
+            → ⟨ Total t b ⟩♯ → ⟨ ∃̄[ C ∶ S ] Name B C ∧̃ Collects C t b ⟩♯
+          collection-name t b ht positive total = rec¬¬ (∃̄[ C ∶ S ] Name B C ∧̃ Collects C t b)
+            (λ { (A , htA , supported) → rec¬¬ (∃̄[ C ∶ S ] Name B C ∧̃ Collects C t b)
+              (λ { (F , pool , supports) → map¬¬
                 (λ { (D , bounded , closed) → assemble A htA supported F pool D bounded closed }) supports })
-              (Pools.supported-pool nr A) }) ht
+              (Pools.supported-pool A) }) ht
             where
             assemble : (A : S) (htA : ⟨ t ∈ˢ A ⟩♯) (supported : ⟨ Support B A ⟩♯)
               (F : S) (pool : ⟨ Pools.Pool A F ⟩♯)

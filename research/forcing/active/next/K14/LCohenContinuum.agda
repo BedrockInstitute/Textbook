@@ -1,19 +1,20 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 
-module K14.LCohenContinuum {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module K14.LCohenContinuum {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives )
-open import K14.LCohenModel nr Ω♯r using ( structure; ordinaryZFC; sheafQ; not-continuum )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
+open import K14.LCohenModel ds Ω♯r using ( structure; ordinaryZFC; sheafQ; not-continuum )
 open import Forcing.AxiomSyntax using ( PureFormula )
-open import FOL.Semantics structure (sheafTruth (ZFStructure.S structure)) using ( module At )
+open import FOL.Semantics structure (stableTruth (ZFStructure.S structure)) using ( module At )
 import Forcing.OmegaContinuum
 import Forcing.GeneralizedContinuum
+open import Forcing.Stable using ( ⊥̃; _⇒̃_ )
 
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At ⊥₀ (⊥₀-rec {A = ZFStructure.S structure}) using ( _⊨_ )
 
 omegaSentence : PureFormula zero
@@ -31,11 +32,11 @@ NotGeneralizedContinuum = ⟨ Forcing.GeneralizedContinuum.GeneralizedContinuum 
 abstract
   not-omega-continuum : NotOmegaContinuum
   not-omega-continuum = Forcing.OmegaContinuum.FromZFC.not-continuum-implies-not-omega
-    structure ordinaryZFC sheafQ nr not-continuum
+    structure ordinaryZFC sheafQ not-continuum
 
   not-generalized-continuum : NotGeneralizedContinuum
   not-generalized-continuum = Forcing.GeneralizedContinuum.FromZFC.not-continuum-implies-not-generalized
-    structure ordinaryZFC sheafQ nr not-continuum
+    structure ordinaryZFC sheafQ not-continuum
 
   models-not-omega-continuum : ⟨ [] ⊨ omegaSentence ⟩♯
   models-not-omega-continuum = subst ⟨_⟩♯

@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CheckForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CheckForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; extract; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡; extract )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; _⇒̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; unary; unary-reading )
 open import Forcing.CheckSyntax 𝒮 using ( Check; checkAt; child )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce; belowAt; eqForceAt )
@@ -28,12 +27,13 @@ import Forcing.CheckRecursion
 import Forcing.CheckProperties
 import Forcing.AtomicEquivalence
 import Forcing.ConditionOrder
+open import Forcing.Extraction 𝒮 using ( extracts )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Reflection : S → S → S → S → S → Ω♯⁺ ℓ
+Reflection : S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 Reflection B R z b x = ∀̃[ y ∶ S ] ∀̃[ s ∶ S ] ∀̃[ t ∶ S ] ∀̃[ p ∶ S ]
   (Check b x s ∧̃ (Check b y t ∧̃ (Below B R z p b ∧̃ EqForce B R z p s t))) ⇒̃ (x ≈ˢ y)
 
@@ -66,12 +66,12 @@ module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
   (extensional : {s t : S} → ((p : S) → (p ∈ˢ s) ≡ (p ∈ˢ t)) → s ≡ t)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
-  (induction : MembershipInduction) (collect : HasCollection) (sheafS : isSheaf ℓ S) where
+  (induction : MembershipInduction) (collect : HasCollection) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 reflect realize extensional induction using ( unique; module WithOperations )
   private module Checks = Recursion.WithOperations pairing separate unite power collect using ( exists; name )
@@ -80,7 +80,7 @@ module WithOperations
 
   opaque
     checkWitness : (b x : S) → Σ[ t ∶ S ] ⟨ Check b x t ⟩♯
-    checkWitness b x = extract sheafS (λ t → fst (Check b x t)) (λ t → snd (Check b x t))
+    checkWitness b x = extracts describes (λ t → Check b x t)
       (Recursion.unique b x) (Checks.exists b x)
 
     check : S → S → S
@@ -105,37 +105,37 @@ module WithOperations
       step : (x : S) → ((a : S) → ⟨ a ∈ˢ x ⟩♯ → ⟨ Reflection B R z b a ⟩♯)
         → ⟨ Reflection B R z b x ⟩♯
       step x ih y s t p (hs , ht , hp , equal) = realize x y (extensional
-        (λ a → Ω♯⁺≡ (forward a) (backward a)))
+        (λ a → Ω♯≡ (forward a) (backward a)))
         where
         expanded = subst ⟨_⟩♯ (Atomic.unfold p s t
           (Checks.name B b x s hb hs) (Checks.name B b y t hb ht)) equal
 
         forward : (a : S) → ⟨ a ∈ˢ x ⟩♯ → ⟨ a ∈ˢ y ⟩♯
-        forward a ha = recΩ (a ∈ˢ y)
-          (λ { (v , hv) → recΩ (a ∈ˢ y)
-            (λ { (r , rest) → recΩ (a ∈ˢ y)
-              (λ { (w , rest) → recΩ (a ∈ˢ y)
-                (λ { (c , hr , hw , hrc , same) → recΩ (a ∈ˢ y)
+        forward a ha = rec¬¬ (a ∈ˢ y)
+          (λ { (v , hv) → rec¬¬ (a ∈ˢ y)
+            (λ { (r , rest) → rec¬¬ (a ∈ˢ y)
+              (λ { (w , rest) → rec¬¬ (a ∈ˢ y)
+                (λ { (c , hr , hw , hrc , same) → rec¬¬ (a ∈ˢ y)
                   (λ { (d , hd , checkedW) → subst (λ k → ⟨ k ∈ˢ y ⟩♯)
                     (sym (reflect a d (ih a ha d v w r (hv , checkedW ,
                       Conditions.below-trans b p r hb hr hp , same)))) hd })
                   (snd (Properties.entry-out b y t w c ht hw)) }) rest }) rest })
             (fst (snd expanded) v b
-              (Properties.entry-in b x s v b hs (realize b b refl , ∣ a , ha , hv ∣♯))
+              (Properties.entry-in b x s v b hs (realize b b refl , ∣ a , ha , hv ∣¬¬))
               p (Conditions.below-refl p (fst hp) (fst (snd hp))) (snd (snd hp))) }) (child b x s a hs ha)
 
         backward : (a : S) → ⟨ a ∈ˢ y ⟩♯ → ⟨ a ∈ˢ x ⟩♯
-        backward a ha = recΩ (a ∈ˢ x)
-          (λ { (v , hv) → recΩ (a ∈ˢ x)
-            (λ { (r , rest) → recΩ (a ∈ˢ x)
-              (λ { (w , rest) → recΩ (a ∈ˢ x)
-                (λ { (c , hr , hw , hrc , same) → recΩ (a ∈ˢ x)
+        backward a ha = rec¬¬ (a ∈ˢ x)
+          (λ { (v , hv) → rec¬¬ (a ∈ˢ x)
+            (λ { (r , rest) → rec¬¬ (a ∈ˢ x)
+              (λ { (w , rest) → rec¬¬ (a ∈ˢ x)
+                (λ { (c , hr , hw , hrc , same) → rec¬¬ (a ∈ˢ x)
                   (λ { (d , hd , checkedW) → subst (λ k → ⟨ k ∈ˢ x ⟩♯)
                     (reflect d a (ih d hd a w v r (checkedW , hv ,
                       Conditions.below-trans b p r hb hr hp , same))) hd })
                   (snd (Properties.entry-out b x s w c hs hw)) }) rest }) rest })
             (snd (snd expanded) v b
-              (Properties.entry-in b y t v b ht (realize b b refl , ∣ a , ha , hv ∣♯))
+              (Properties.entry-in b y t v b ht (realize b b refl , ∣ a , ha , hv ∣¬¬))
               p (Conditions.below-refl p (fst hp) (fst (snd hp))) (snd (snd hp))) }) (child b y t a ht ha)
 
       all : (x : S) → ⟨ Reflection B R z b x ⟩♯
@@ -149,15 +149,15 @@ module WithOperations
       → ⟨ Entry p b R ⟩♯ → ⟨ x ∈ˢ y ⟩♯ → ⟨ MemForce B R z p s t ⟩♯
     membership-forces b hb x y s t p hs ht hp hpb hxy = Atomic.membership-entry p s t b hp
       (Checks.name B b x s hb hs) hb
-      (Properties.entry-in b y t s b ht (realize b b refl , ∣ x , hxy , hs ∣♯)) hpb
+      (Properties.entry-in b y t s b ht (realize b b refl , ∣ x , hxy , hs ∣¬¬)) hpb
 
     membership-reflects : (b : S) → ⟨ b ∈ˢ B ⟩♯ → (x y s t p : S)
       → ⟨ Check b x s ⟩♯ → ⟨ Check b y t ⟩♯ → ⟨ Below B R z p b ⟩♯
       → ⟨ MemForce B R z p s t ⟩♯ → ⟨ x ∈ˢ y ⟩♯
-    membership-reflects b hb x y s t p hs ht hp member = recΩ (x ∈ˢ y)
-      (λ { (r , rest) → recΩ (x ∈ˢ y)
-        (λ { (a , rest) → recΩ (x ∈ˢ y)
-          (λ { (c , hr , entry , hrc , equal) → recΩ (x ∈ˢ y)
+    membership-reflects b hb x y s t p hs ht hp member = rec¬¬ (x ∈ˢ y)
+      (λ { (r , rest) → rec¬¬ (x ∈ˢ y)
+        (λ { (a , rest) → rec¬¬ (x ∈ˢ y)
+          (λ { (c , hr , entry , hrc , equal) → rec¬¬ (x ∈ˢ y)
             (λ { (v , hv , checkedA) → subst (λ k → ⟨ k ∈ˢ y ⟩♯)
               (sym (equality-reflects b hb x v s a r hs checkedA
                 (Conditions.below-trans b p r hb hr hp) equal)) hv })
@@ -167,15 +167,15 @@ module WithOperations
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
-  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models sheafS nr using ( membership-induction )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
+  private module Induction = Forcing.OrdinaryInduction.FromTheory 𝒮 reflect realize models describes using ( membership-induction )
   open WithOperations reflect realize Sets.extensional Sets.hasPair Sets.hasSeparation
-    Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection sheafS public
+    Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection describes public
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

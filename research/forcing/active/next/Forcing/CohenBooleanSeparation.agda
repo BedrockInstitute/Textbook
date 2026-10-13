@@ -1,13 +1,12 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CohenBooleanSeparation {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CohenBooleanSeparation {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _≐_; _⇒̇_; ∀̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AxiomSyntax using ( iff )
@@ -15,7 +14,6 @@ open import Forcing.AtomicSyntax 𝒮 using ( EqForce )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
-open import Forcing.ClassicalSheaf using ( stable♯ )
 open import Forcing.RelationFibers 𝒮 using ( relationFiberAt; rowAgreementAt; separatedRowsAt; powerInjectionAt )
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
@@ -25,19 +23,19 @@ import Forcing.CheckBounded
 import Forcing.FormulaInference
 import Forcing.BooleanFiberRules
 import Forcing.CohenBooleanFibers
+open import Forcing.Stable using ( ⊥̃; stable )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( membership-induction )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( ω )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( ω )
   private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module AtOrder )
-  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection sheafS using ( module AtOrder )
-  private module Fibers = Forcing.CohenBooleanFibers.FromZFC 𝒮 model sheafS nr using ( module Checks; module OnCardinal )
+  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection describes using ( module AtOrder )
+  private module Fibers = Forcing.CohenBooleanFibers.FromZFC 𝒮 model describes using ( module Checks; module OnCardinal )
   open Fibers public using ( module Checks )
 
   module OnCardinal (κ : S) where
@@ -51,7 +49,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩♯) where
 
       private module Rows = Core.WithConstants K ν using ( Named; fiber; module Compiled )
-      private module Rules = Forcing.BooleanFiberRules.FromZFC.AtAlgebra.WithConstants 𝒮 model sheafS nr B Algebra.lattice Algebra.complement Algebra.complete R reading K ν using ( fiber-equality; separated-injection; module Compiled )
+      private module Rules = Forcing.BooleanFiberRules.FromZFC.AtAlgebra.WithConstants 𝒮 model describes B Algebra.lattice Algebra.complement Algebra.complete R reading K ν using ( fiber-equality; separated-injection; module Compiled )
       private module Quantified = Quantifiers.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( module AtTerm )
       private module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K (λ c → fst (ν c)) using ( implication-intro; module Compiled )
       module Compiled = Rows.Compiled using ( Forces; eq-reading )
@@ -122,8 +120,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           (universal-checks A γ named X atX φ p positive all)
 
         equality-or-contradiction : (i j : S)
-          → ((⟨ i ≈ˢ j ⟩♯ → ⊥₀) → ⟨ ⊥̃ ⟩♯) → i ≡ j
-        equality-or-contradiction i j refute = equality-reflects i j (stable♯ nr (i ≈ˢ j) λ different → ⊥*-rec (refute different))
+          → ((⟨ i ≈ˢ j ⟩♯ → ⊥₀) → ⟨ ⊥̃ {ℓ} ⟩♯) → i ≡ j
+        equality-or-contradiction i j refute = equality-reflects i j (stable (i ≈ˢ j) λ different → ⊥*-rec (refute different))
 
         equality-along : (p t u v w : S) → t ≡ v → u ≡ w
           → ⟨ EqForce B R z p t u ⟩♯ → ⟨ EqForce B R z p v w ⟩♯

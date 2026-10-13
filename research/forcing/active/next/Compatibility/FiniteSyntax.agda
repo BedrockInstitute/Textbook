@@ -1,21 +1,21 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Compatibility.FiniteSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Compatibility.FiniteSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax
   using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω; ⋀; iff; _↔̇_ )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; _∨̄_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 subsetAtˢ : ∀ {n} → Fin n → Fin n → Formula S n
@@ -29,14 +29,14 @@ subsetΔ a b = ⋀ S (λ x → (x ∈ˢ a) ⇒̃ (x ∈ˢ b))
 
 subsetAtˢ-reading : ∀ {n} (a b : Fin n) (γ : Vec S n)
                   → (γ ⊨ subsetAtˢ a b) ≡ subsetΔ (lookup a γ) (lookup b γ)
-subsetAtˢ-reading a b γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+subsetAtˢ-reading a b γ = Ω♯≡ (λ h → h) (λ h → h)
 
 emptyPred : S → Ω
 emptyPred e = ⋀ S (λ z → (z ∈ˢ e) ⇒̃ ⊥̃)
 
 adjoinPred : S → S → S → Ω
 adjoinPred b a x = (x ∈ˢ b) ∧̃ (subsetΔ a b
-  ∧̃ (⋀ S (λ z → (z ∈ˢ b) ⇒̃ ((z ∈ˢ a) ∨̃ (z ≈ˢ x)))))
+  ∧̃ (⋀ S (λ z → (z ∈ˢ b) ⇒̃ ((z ∈ˢ a) ∨̄ (z ≈ˢ x)))))
 
 closedPred : S → S → Ω
 closedPred F X =
@@ -70,20 +70,20 @@ finiteAt X a = subsetAtˢ a X ∧̇
 
 empty-reading : ∀ {n} (e : Fin n) (γ : Vec S n)
   → (γ ⊨ emptyAt e) ≡ emptyPred (lookup e γ)
-empty-reading e γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+empty-reading e γ = Ω♯≡ (λ h → h) (λ h → h)
 
 adjoin-reading : ∀ {n} (b a x : Fin n) (γ : Vec S n)
   → (γ ⊨ adjoinAt b a x)
     ≡ adjoinPred (lookup b γ) (lookup a γ) (lookup x γ)
-adjoin-reading b a x γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+adjoin-reading b a x γ = Ω♯≡ (λ h → h) (λ h → h)
 
 closed-reading : ∀ {n} (F X : Fin n) (γ : Vec S n)
   → (γ ⊨ closedAt F X) ≡ closedPred (lookup F γ) (lookup X γ)
-closed-reading F X γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+closed-reading F X γ = Ω♯≡ (λ h → h) (λ h → h)
 
 finite-reading : ∀ {n} (X a : Fin n) (γ : Vec S n)
   → (γ ⊨ finiteAt X a) ≡ finiteIn (lookup X γ) (lookup a γ)
-finite-reading X a γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+finite-reading X a γ = Ω♯≡ (λ h → h) (λ h → h)
 
 empty-bounded : ∀ {n} (e : Fin n) → Δ₀ (emptyAt e)
 empty-bounded e = checkΔ₀ (emptyAt e) tt
@@ -92,7 +92,7 @@ adjoin-bounded : ∀ {n} (b a x : Fin n) → Δ₀ (adjoinAt b a x)
 adjoin-bounded b a x = checkΔ₀ (adjoinAt b a x) tt
 
 unionPred : S → S → S → Ω
-unionPred u a b = ⋀ S (λ z → iff (z ∈ˢ u) ((z ∈ˢ a) ∨̃ (z ∈ˢ b)))
+unionPred u a b = ⋀ S (λ z → iff (z ∈ˢ u) ((z ∈ˢ a) ∨̄ (z ∈ˢ b)))
 
 unionAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 unionAt u a b = ∀̇ ((var zero ∈̇ var (suc u)) ↔̇
@@ -101,4 +101,4 @@ unionAt u a b = ∀̇ ((var zero ∈̇ var (suc u)) ↔̇
 union-reading : ∀ {n} (u a b : Fin n) (γ : Vec S n)
   → (γ ⊨ unionAt u a b)
     ≡ unionPred (lookup u γ) (lookup a γ) (lookup b γ)
-union-reading u a b γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+union-reading u a b γ = Ω♯≡ (λ h → h) (λ h → h)

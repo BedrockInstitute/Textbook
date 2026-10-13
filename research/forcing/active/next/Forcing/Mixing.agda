@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.Mixing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.Mixing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; Below )
 open import Forcing.AtomicLocality 𝒮 using ( EqMatch; EqWitness )
@@ -23,18 +23,18 @@ import Forcing.NameConstruction
 import Forcing.Names
 import Forcing.ConditionOrder
 import Forcing.OrdinaryOperations
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
@@ -86,11 +86,11 @@ module WithOperations
 
     module OnSelection (W : S) (supported : ⟨ Support B W ⟩♯) (φ : Formula S 2) where
 
-      Selected : S → S → Ω♯⁺ ℓ
+      Selected : S → S → Ω♯ (ℓ-suc ℓ)
       Selected s p = (p ∷ s ∷ []) ⊨ φ
 
-      Body : S → S → Ω♯⁺ ℓ
-      Body a d = ∃̃[ s ∶ S ] ∃̃[ p ∶ S ] ∃̃[ b ∶ S ] (s ∈ˢ W) ∧̃ ((p ∈ˢ B)
+      Body : S → S → Ω♯ (ℓ-suc ℓ)
+      Body a d = ∃̄[ s ∶ S ] ∃̄[ p ∶ S ] ∃̄[ b ∶ S ] (s ∈ˢ W) ∧̃ ((p ∈ˢ B)
         ∧̃ (Selected s p ∧̃ (Below B R z d p ∧̃ (Entry a b s ∧̃ Entry d b R))))
 
       mixFormula : Formula S 2
@@ -99,7 +99,7 @@ module WithOperations
           ∧̇ (entryAt i₄ i₀ i₂ ∧̇ relationFormula i₃ i₀)))))))
 
       body-reading : (a d : S) → ((d ∷ a ∷ []) ⊨ mixFormula) ≡ Body a d
-      body-reading a d = cong (λ P → ∃̃[ s ∶ S ] ∃̃[ p ∶ S ] ∃̃[ b ∶ S ]
+      body-reading a d = cong (λ P → ∃̄[ s ∶ S ] ∃̄[ p ∶ S ] ∃̄[ b ∶ S ]
         (s ∈ˢ W) ∧̃ ((p ∈ˢ B) ∧̃ P s p b))
         (funExt (λ s → funExt (λ p → funExt (λ b → cong₂ _∧̃_
           (instantiate-reading selectionParameters φ (b ∷ p ∷ s ∷ d ∷ a ∷ [])
@@ -118,11 +118,11 @@ module WithOperations
         ∙ cong (λ P → (a ∈ˢ W) ∧̃ ((d ∈ˢ B) ∧̃ P)) (body-reading a d)
 
       entry-origin : (a d : S) → ⟨ Entry a d mixed ⟩♯
-        → ⟨ ∃̃[ s ∶ S ] ∃̃[ b ∶ S ] (s ∈ˢ W) ∧̃ Entry a b s ⟩♯
-      entry-origin a d entry = recΩ (∃̃[ s ∶ S ] ∃̃[ b ∶ S ] (s ∈ˢ W) ∧̃ Entry a b s)
-        (λ { (s , hp) → recΩ (∃̃[ s ∶ S ] ∃̃[ b ∶ S ] (s ∈ˢ W) ∧̃ Entry a b s)
-          (λ { (p , hb) → map♯ (λ { (b , hs , hp , chosen , below , hab , hdb) →
-            s , ∣ b , hs , hab ∣♯ }) hb }) hp }) (snd (snd (subst ⟨_⟩♯ (entry-reading a d) entry)))
+        → ⟨ ∃̄[ s ∶ S ] ∃̄[ b ∶ S ] (s ∈ˢ W) ∧̃ Entry a b s ⟩♯
+      entry-origin a d entry = rec¬¬ (∃̄[ s ∶ S ] ∃̄[ b ∶ S ] (s ∈ˢ W) ∧̃ Entry a b s)
+        (λ { (s , hp) → rec¬¬ (∃̄[ s ∶ S ] ∃̄[ b ∶ S ] (s ∈ˢ W) ∧̃ Entry a b s)
+          (λ { (p , hb) → map¬¬ (λ { (b , hs , hp , chosen , below , hab , hdb) →
+            s , ∣ b , hs , hab ∣¬¬ }) hb }) hp }) (snd (snd (subst ⟨_⟩♯ (entry-reading a d) entry)))
 
       Overlap : Type (ℓ-suc ℓ)
       Overlap = (p q s t r : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ q ∈ˢ B ⟩♯
@@ -135,24 +135,24 @@ module WithOperations
         (sym (Equality.unfold p mixed t mixed-name t-name)) (hp , left , right)
         where
         t-name : ⟨ Name B t ⟩♯
-        t-name = ∣ W , ht , supported ∣♯
+        t-name = ∣ W , ht , supported ∣¬¬
 
         left : ⟨ EqMatch false B R z p mixed t ⟩♯
-        left a d entry q hq hqd = recΩ (EqWitness false B R z q a t) first
+        left a d entry q hq hqd = rec¬¬ (EqWitness false B R z q a t) first
           (snd (snd (subst ⟨_⟩♯ (entry-reading a d) entry)))
           where
           hd = fst (snd (subst ⟨_⟩♯ (entry-reading a d) entry))
-          first : Σ[ s ∶ S ] ⟨ ∃̃[ r ∶ S ] ∃̃[ b ∶ S ] (s ∈ˢ W) ∧̃ ((r ∈ˢ B)
+          first : Σ[ s ∶ S ] ⟨ ∃̄[ r ∶ S ] ∃̄[ b ∶ S ] (s ∈ˢ W) ∧̃ ((r ∈ˢ B)
             ∧̃ (Selected s r ∧̃ (Below B R z d r ∧̃ (Entry a b s ∧̃ Entry d b R)))) ⟩♯
             → ⟨ EqWitness false B R z q a t ⟩♯
-          first (s , rest) = recΩ (EqWitness false B R z q a t)
-            (λ { (r , hb) → recΩ (EqWitness false B R z q a t)
+          first (s , rest) = rec¬¬ (EqWitness false B R z q a t)
+            (λ { (r , hb) → rec¬¬ (EqWitness false B R z q a t)
               (λ { (b , hs , hr , chosen , hdr , hab , hdb) →
                 let hbB = snd (Names.support-entry B W s a b supported hs hab)
                     hqr = Conditions.below-trans r d q hr (fst hq , fst (snd hq) , hqd) hdr
                     hqb = ConditionOrder.transitive order q d b (fst hq) hd hbB hqd hdb
                     he = compatible r p s t q hr hp hs ht chosen selected hqr hq
-                    expanded = subst ⟨_⟩♯ (Equality.unfold q s t ∣ W , hs , supported ∣♯ t-name) he
+                    expanded = subst ⟨_⟩♯ (Equality.unfold q s t ∣ W , hs , supported ∣¬¬ t-name) he
                 in fst (snd expanded) a b hab q
                   (Conditions.below-refl q (fst hq) (fst (snd hq))) hqb }) hb }) rest
 
@@ -160,14 +160,14 @@ module WithOperations
         right a b hab q hq hqb = ∣ q , ∣ a , ∣ q ,
           Conditions.below-refl q (fst hq) (fst (snd hq)) ,
           subst ⟨_⟩♯ (sym (entry-reading a q))
-            (ha , fst hq , ∣ t , ∣ p , ∣ b , ht , hp , selected , hq , hab , hqb ∣♯ ∣♯ ∣♯) ,
+            (ha , fst hq , ∣ t , ∣ p , ∣ b , ht , hp , selected , hq , hab , hqb ∣¬¬ ∣¬¬ ∣¬¬) ,
           ConditionOrder.reflexive order q (fst hq) ,
-          Equality.reflexive q a (fst hq) ∣ W , ha , supported ∣♯ ∣♯ ∣♯ ∣♯
+          Equality.reflexive q a (fst hq) ∣ W , ha , supported ∣¬¬ ∣¬¬ ∣¬¬ ∣¬¬
           where
           ha = fst (Names.support-entry B W t a b supported ht hab)
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasPower; hasSeparation; hasUnion )
   open WithOperations (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower public

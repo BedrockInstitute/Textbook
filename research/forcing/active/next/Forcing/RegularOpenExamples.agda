@@ -1,14 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.RegularOpenExamples {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.RegularOpenExamples {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( ⊤̇ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -19,16 +18,16 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
 import Forcing.RegularOpenCompletion
 import Forcing.Cohen
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasPair; hasPower; hasSeparation; hasUnion )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( no-self-member )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( no-self-member )
   private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model) Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
-  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model sheafS using ( module AtOrder )
+  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model describes using ( module AtOrder )
 
   module IndiscreteOnSet (B : S) where
 
@@ -38,7 +37,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
     R = Built.relation
 
     entry-reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ∧̃ (q ∈ˢ B))
-    entry-reading p q = Built.entry-reading p q ∙ Ω♯⁺≡
+    entry-reading p q = Built.entry-reading p q ∙ Ω♯≡
       (λ { (hp , hq , _) → hp , hq }) (λ { (hp , hq) → hp , hq , id })
 
     positive : (p : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ Positive B B p ⟩♯
@@ -65,9 +64,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
           subst ⟨_⟩♯ (sym (entry-reading r p))
             (fst (subst ⟨_⟩♯ (Algebra.positives-reading r) hr) , hp)))
 
-  module TwoConditions (nr : NullResizing ℓ) where
+  module TwoConditions where
 
-    private module Bits = Forcing.Cohen.FromZFC 𝒮 model sheafS nr using ( bit-distinct; bits; one-bit; one-member; zero-bit; zero-member )
+    private module Bits = Forcing.Cohen.FromZFC 𝒮 model describes using ( bit-distinct; bits; one-bit; one-member; zero-bit; zero-member )
     module Indiscrete = IndiscreteOnSet Bits.bits using ( R; entry-reading; principal-top; module Completion )
 
     p q : S

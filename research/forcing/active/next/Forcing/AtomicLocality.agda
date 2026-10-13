@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.AtomicLocality {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.AtomicLocality {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth; module TruthView )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth; module TruthView )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮
   using ( Triple; Rel; Below; OrientedRel; Match; MatchWitness; Bisim; EqForce
@@ -18,41 +18,41 @@ open import Forcing.AtomicSyntax 𝒮
 import Forcing.PairProperties
 import Forcing.Products
 import Forcing.AtomicClosure
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open TruthView 𝒮 (sheafTruth _) using ( Transitive )
-open Connectives {ℓ} {ℓ-suc ℓ}
+open TruthView 𝒮 (stableTruth _) using ( Transitive )
 open At S id using ( _⊨_ )
 
-ClosedNames : S → Ω♯⁺ ℓ
+ClosedNames : S → Ω♯ (ℓ-suc ℓ)
 ClosedNames A = ∀̃[ s ∶ S ] (s ∈ˢ A)
   ⇒̃ (∀̃[ a ∶ S ] ∀̃[ b ∶ S ] Entry a b s ⇒̃ (a ∈ˢ A))
 
 transitive-closed : (A : S) → Transitive (λ s → (s ∈ˢ A) .fst) → ⟨ ClosedNames A ⟩♯
-transitive-closed A trans s hs a b = recΩ (a ∈ˢ A)
-  (λ { (q , hq , hp) → recΩ (a ∈ˢ A)
+transitive-closed A trans s hs a b = rec¬¬ (a ∈ˢ A)
+  (λ { (q , hq , hp) → rec¬¬ (a ∈ˢ A)
     (λ { (w , hw , ha) → trans (fst ha) (trans hw (trans hq hs)) }) (fst hp) })
 
-OrientedEq : Bool → S → S → S → S → S → S → Ω♯⁺ ℓ
+OrientedEq : Bool → S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 OrientedEq false B R z r a d = EqForce B R z r a d
 OrientedEq true B R z r a d = EqForce B R z r d a
 
-EqWitness : Bool → S → S → S → S → S → S → Ω♯⁺ ℓ
-EqWitness k B R z q a t = ∃̃[ r ∶ S ] ∃̃[ d ∶ S ] ∃̃[ c ∶ S ]
+EqWitness : Bool → S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
+EqWitness k B R z q a t = ∃̄[ r ∶ S ] ∃̄[ d ∶ S ] ∃̄[ c ∶ S ]
   Below B R z r q ∧̃ (Entry d c t ∧̃ (Entry r c R ∧̃ OrientedEq k B R z r a d))
 
-EqMatch : Bool → S → S → S → S → S → S → Ω♯⁺ ℓ
+EqMatch : Bool → S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 EqMatch k B R z p s t = ∀̃[ a ∶ S ] ∀̃[ b ∶ S ] Entry a b s
   ⇒̃ (∀̃[ q ∶ S ] Below B R z q p ⇒̃ (Entry q b R ⇒̃ EqWitness k B R z q a t))
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S)
-    → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+    → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; triple-injective; module WithPairing )
@@ -78,7 +78,7 @@ module WithOperations
 
     maximum-unfold : (p s t : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ s ∈ˢ A ⟩♯ → ⟨ t ∈ˢ A ⟩♯
       → Rel maximum p s t ≡ (Match false B R z maximum p s t ∧̃ Match true B R z maximum p t s)
-    maximum-unfold p s t hp hs ht = Ω♯⁺≡ (maximum-bisim p s t) backward
+    maximum-unfold p s t hp hs ht = Ω♯≡ (maximum-bisim p s t) backward
       where
       q : S
       q = Pairing.triple p s t
@@ -94,7 +94,7 @@ module WithOperations
           in subst2 (λ a b → ⟨ Match false B R z maximum p′ a b ∧̃ Match true B R z maximum p′ b a ⟩♯)
               (fst (snd e)) (snd (snd e))
               (subst (λ a → ⟨ Match false B R z maximum a s t ∧̃ Match true B R z maximum a t s ⟩♯)
-                (fst e) h)) ∣♯
+                (fst e) h)) ∣¬¬
 
     restricted : S → S
     restricted F = ℩ (separate F (var zero ∈̇ con X))
@@ -107,7 +107,7 @@ module WithOperations
 
     restrict-rel : (F p s t : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ s ∈ˢ A ⟩♯ → ⟨ t ∈ˢ A ⟩♯
       → ⟨ Rel F p s t ⟩♯ → ⟨ Rel (restricted F) p s t ⟩♯
-    restrict-rel F p s t hp hs ht = map♯ (λ { (q , hq , hF) → q , hq ,
+    restrict-rel F p s t hp hs ht = map¬¬ (λ { (q , hq , hF) → q , hq ,
       subst ⟨_⟩♯ (sym (restricted-reading F q)) (hF , carrier-in q p s t hp hs ht hq) })
 
     restrict-oriented : (k : Bool) (F r a d : S)
@@ -118,29 +118,29 @@ module WithOperations
 
     restrict-match : (k : Bool) (F p s t : S) → ⟨ s ∈ˢ A ⟩♯ → ⟨ t ∈ˢ A ⟩♯
       → ⟨ Match k B R z F p s t ⟩♯ → ⟨ Match k B R z (restricted F) p s t ⟩♯
-    restrict-match k F p s t hs ht h a b hab q hq hqb = map♯ (λ { (r , hd) → r ,
-      map♯ (λ { (d , hc) → d , map♯ (λ { (c , hr , hdc , hrc , hF) →
+    restrict-match k F p s t hs ht h a b hab q hq hqb = map¬¬ (λ { (r , hd) → r ,
+      map¬¬ (λ { (d , hc) → d , map¬¬ (λ { (c , hr , hdc , hrc , hF) →
         c , hr , hdc , hrc , restrict-oriented k F r a d (fst hr)
           (closed s hs a b hab) (closed t ht d c hdc) hF }) hc }) hd }) (h a b hab q hq hqb)
 
     restricted-bisim : (F : S) → ⟨ Bisim B R z F ⟩♯ → ⟨ Bisim B R z (restricted F) ⟩♯
-    restricted-bisim F h p s t = recΩ
+    restricted-bisim F h p s t = rec¬¬
       (Match false B R z (restricted F) p s t ∧̃ Match true B R z (restricted F) p t s)
       (λ { (q , hq , hG) →
         let hi = subst ⟨_⟩♯ (restricted-reading F q) hG
             ps = carrier-components q p s t hq (snd hi)
-            hm = h p s t ∣ q , hq , fst hi ∣♯
+            hm = h p s t ∣ q , hq , fst hi ∣¬¬
         in restrict-match false F p s t (fst (snd ps)) (snd (snd ps)) (fst hm) ,
            restrict-match true F p t s (snd (snd ps)) (fst (snd ps)) (snd hm) })
 
     eqForce-local : (p s t : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ s ∈ˢ A ⟩♯ → ⟨ t ∈ˢ A ⟩♯
       → EqForce B R z p s t ≡ Rel maximum p s t
-    eqForce-local p s t hp hs ht = Ω♯⁺≡
-      (λ { (hp , h) → recΩ (Rel maximum p s t)
+    eqForce-local p s t hp hs ht = Ω♯≡
+      (λ { (hp , h) → rec¬¬ (Rel maximum p s t)
         (λ { (F , hF , hRel) → rel-monotone (restricted F) maximum
           (greatest-bisim (restricted F) (restricted-subset F) (restricted-bisim F hF)) p s t
           (restrict-rel F p s t hp hs ht hRel) }) h })
-      (λ h → hp , ∣ maximum , maximum-bisim , h ∣♯)
+      (λ h → hp , ∣ maximum , maximum-bisim , h ∣¬¬)
 
     oriented-local : (k : Bool) (r a d : S)
       → ⟨ r ∈ˢ B ⟩♯ → ⟨ a ∈ˢ A ⟩♯ → ⟨ d ∈ˢ A ⟩♯
@@ -150,14 +150,14 @@ module WithOperations
 
     match-local : (k : Bool) (p s t : S) → ⟨ s ∈ˢ A ⟩♯ → ⟨ t ∈ˢ A ⟩♯
       → Match k B R z maximum p s t ≡ EqMatch k B R z p s t
-    match-local k p s t hs ht = Ω♯⁺≡
-      (λ h a b hab q hq hqb → map♯ (λ { (r , hd) → r ,
-        map♯ (λ { (d , hc) → d , map♯ (λ { (c , hr , hdc , hrc , hRel) →
+    match-local k p s t hs ht = Ω♯≡
+      (λ h a b hab q hq hqb → map¬¬ (λ { (r , hd) → r ,
+        map¬¬ (λ { (d , hc) → d , map¬¬ (λ { (c , hr , hdc , hrc , hRel) →
           c , hr , hdc , hrc , subst ⟨_⟩♯
             (sym (oriented-local k r a d (fst hr) (closed s hs a b hab) (closed t ht d c hdc)))
             hRel }) hc }) hd }) (h a b hab q hq hqb))
-      (λ h a b hab q hq hqb → map♯ (λ { (r , hd) → r ,
-        map♯ (λ { (d , hc) → d , map♯ (λ { (c , hr , hdc , hrc , hEq) →
+      (λ h a b hab q hq hqb → map¬¬ (λ { (r , hd) → r ,
+        map¬¬ (λ { (d , hc) → d , map¬¬ (λ { (c , hr , hdc , hrc , hEq) →
           c , hr , hdc , hrc , subst ⟨_⟩♯
             (oriented-local k r a d (fst hr) (closed s hs a b hab) (closed t ht d c hdc))
             hEq }) hc }) hd }) (h a b hab q hq hqb))
@@ -165,7 +165,7 @@ module WithOperations
     eqForce-unfold : (p s t : S) → ⟨ s ∈ˢ A ⟩♯ → ⟨ t ∈ˢ A ⟩♯
       → EqForce B R z p s t
         ≡ ((p ∈ˢ B) ∧̃ (EqMatch false B R z p s t ∧̃ EqMatch true B R z p t s))
-    eqForce-unfold p s t hs ht = Ω♯⁺≡
+    eqForce-unfold p s t hs ht = Ω♯≡
       (λ h → fst h , subst ⟨_⟩♯ (reading (fst h)) h)
       (λ { (hp , h) → subst ⟨_⟩♯ (sym (reading hp)) h })
       where

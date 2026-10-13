@@ -1,27 +1,28 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 
-module K11.LCountableTransitive {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module K11.LCountableTransitive {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView; _↾_ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth; module TruthView; _↾_ )
 open import FOL.Syntax using ( Formula; con; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_ )
 import FOL.Semantics
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; squash♯; null∥∥♯; map♯; rec♯; recΩ; isSheaf; sepSheaf
-        ; isSheafΣnull; extract )
-open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮ᵥ; _∈_; isSheafV♯ )
+  using ( Ω♯; ⟨_⟩♯; Ω♯≡; squash♯; rec♯; isSheaf; sepSheaf; isSheafΣnull; extract )
+open import V.Hierarchy {ℓ} using ( V♯; sett; 𝒮̃ᵥ; _∈_; isSheafV♯ )
 open import V.Collapse {ℓ} Ω♯r using ( module Collapse; isExt; isTrans )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; nullIsL; isSheafL; L≡ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; isL; nullIsL; isSheafL; L≡ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import K11.NatCoding using ( Tree )
 import K11.LSkolemHull
 import K11.SemanticTransport
+open import Forcing.Stable using ( ¬¬♯; rec¬¬; map¬¬ )
 
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open TruthView 𝒮̃ᵥ (stableTruth V♯) using ( _∈ᵗ_ )
 
-module Hull = K11.LSkolemHull.Canonical {ℓ} nr Ω♯r using ( Carrier; Hull; covers; enumeration; structure; value; module At )
+module Hull = K11.LSkolemHull.Canonical {ℓ} ds Ω♯r using ( Carrier; Hull; covers; enumeration; structure; value; module At )
 
 private
   underlying : Hull.Carrier → V♯
@@ -38,20 +39,20 @@ member-constructible x = rec♯ (isL x) (nullIsL x)
   (λ { (t , ht) → subst (λ y → ⟨ isL y ⟩) ht (snd (Hull.value (lower t))) })
 
 member-hull : (x : V♯) → x ∈ᵗ uncollapsed → Hull.Carrier
-member-hull x hx = a , map♯ into hx
+member-hull x hx = a , map¬¬ into hx
   where
   a = x , member-constructible x hx
   into : Σ[ t ∶ Lift {ℓ-zero} {ℓ} Tree ] (index t ≡ x) → Σ[ t ∶ Tree ] (Hull.value t ≡ a)
   into (t , ht) = lower t , L≡ ht
 
 hull-member : (a : Hull.Carrier) → underlying a ∈ᵗ uncollapsed
-hull-member a = map♯ (λ { (t , ht) → lift t , cong fst ht }) (snd a)
+hull-member a = map¬¬ (λ { (t , ht) → lift t , cong fst ht }) (snd a)
 
-private module SemH = FOL.Semantics Hull.structure (sheafTruth _) using ( module At )
+private module SemH = FOL.Semantics Hull.structure (stableTruth _) using ( module At )
 
 uncollapsed-extensional : isExt uncollapsed
 uncollapsed-extensional x y hx hy xy yx = cong fst
-  (extensionalL {a = fst a} {b = fst b} (λ z → Ω♯⁺≡ (outer z .fst) (outer z .snd)))
+  (extensionalL {a = fst a} {b = fst b} (λ z → Ω♯≡ (outer z .fst) (outer z .snd)))
   where
   a = member-hull x hx
   b = member-hull y hy
@@ -71,14 +72,14 @@ ground = C.πX
 ground-transitive : isTrans ground
 ground-transitive = C.πX-trans
 
-structure : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
-structure = 𝒮ᵥ ↾ (λ x → fst (x ∈ ground))
+structure : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
+structure = 𝒮̃ᵥ ↾ (λ x → fst (x ∈ ground))
 
 Carrier : Type (ℓ-suc ℓ)
 Carrier = ZFStructure.S structure
 
-sheafS : isSheaf ℓ Carrier
-sheafS = isSheafΣnull isSheafV♯ (λ x → fst (x ∈ ground)) (λ x → snd (x ∈ ground))
+describes : isSheaf (ℓ-suc ℓ) Carrier
+describes = isSheafΣnull isSheafV♯ (λ x → fst (x ∈ ground)) (λ x → snd (x ∈ ground))
 
 embedding : Hull.Carrier → Carrier
 embedding a = C.π (underlying a) , C.πX-intro (underlying a) (hull-member a)
@@ -87,39 +88,39 @@ embedding-injective : (a b : Hull.Carrier) → embedding a ≡ embedding b → a
 embedding-injective a b h = Σ≡Prop (λ _ → squash♯)
   (L≡ (I.π-inj (underlying a) (underlying b) (hull-member a) (hull-member b) (cong fst h)))
 
-embedding-onto : (b : Carrier) → ∥ Σ[ a ∶ Hull.Carrier ] (embedding a ≡ b) ∥♯[ ℓ ]
-embedding-onto (b , hb) = map♯ (λ { (x , hx , path) → member-hull x hx
+embedding-onto : (b : Carrier) → ⟨ ¬¬♯ (Σ[ a ∶ Hull.Carrier ] (embedding a ≡ b)) ⟩♯
+embedding-onto (b , hb) = map¬¬ (λ { (x , hx , path) → member-hull x hx
   , Σ≡Prop (λ y → snd (fst (y ∈ ground))) path }) (C.πX-member b hb)
 
 membership : (a b : Hull.Carrier)
   → ZFStructure._∈ˢ_ Hull.structure a b
     ≡ ZFStructure._∈ˢ_ structure (embedding a) (embedding b)
-membership a b = Ω♯⁺≡
+membership a b = Ω♯≡
   (λ h → C.π∈-fwd (underlying b) (underlying a) h (hull-member a))
   (I.π∈-bwd (underlying b) (underlying a) (hull-member b) (hull-member a))
 
 enumeration : ℕ → Carrier
 enumeration n = embedding (Hull.enumeration n)
 
-covers : (b : Carrier) → ∥ Σ[ n ∶ ℕ ] (enumeration n ≡ b) ∥♯[ ℓ ]
-covers b = recΩ target (λ { (a , path) → map♯
+covers : (b : Carrier) → ⟨ ¬¬♯ (Σ[ n ∶ ℕ ] (enumeration n ≡ b)) ⟩♯
+covers b = rec¬¬ target (λ { (a , path) → map¬¬
   (λ { (n , hn) → n , cong embedding hn ∙ path }) (Hull.covers a) })
   (embedding-onto b)
   where
-  target : Ω♯⁺ ℓ
-  target = ∥ Σ[ n ∶ ℕ ] (enumeration n ≡ b) ∥♯ₚ[ ℓ ] , null∥∥♯ _
+  target : Ω♯ (ℓ-suc ℓ)
+  target = ¬¬♯ (Σ[ n ∶ ℕ ] (enumeration n ≡ b))
 
 equality : (a b : Hull.Carrier)
   → ZFStructure._≈ˢ_ Hull.structure a b
     ≡ ZFStructure._≈ˢ_ structure (embedding a) (embedding b)
-equality a b = Ω♯⁺≡ (cong C.π)
+equality a b = Ω♯≡ (cong C.π)
   (I.π-inj (underlying a) (underlying b) (hull-member a) (hull-member b))
 
 opaque
   inverse-data : (b : Carrier) → Σ[ a ∶ Hull.Carrier ] (embedding a ≡ b)
   inverse-data b = extract (isSheafΣnull isSheafL (λ x → fst (Hull.Hull x)) (λ x → snd (Hull.Hull x)))
     (λ a → (embedding a ≡ b) , ZFStructure.isSetS structure _ _)
-    (λ a P d f → sepSheaf sheafS P d _ _ f)
+    (λ a P d f → sepSheaf describes P d _ _ f)
     (λ a a' p p' → embedding-injective a a' (p ∙ sym p'))
     (embedding-onto b)
 
@@ -129,12 +130,12 @@ inverse b = fst (inverse-data b)
 inverse-hit : (b : Carrier) → embedding (inverse b) ≡ b
 inverse-hit b = snd (inverse-data b)
 
-intoL : Carrier → ZFStructure.S 𝒮ʟ
+intoL : Carrier → ZFStructure.S 𝒮̄ʟ
 intoL b = fst (inverse b)
 
 private module Transport = K11.SemanticTransport Hull.structure structure embedding embedding-onto equality membership using ( module At )
-private module SemG = FOL.Semantics structure (sheafTruth _) using ( module At )
-private module SemL = FOL.Semantics 𝒮ʟ (sheafTruth _) using ( module At )
+private module SemG = FOL.Semantics structure (stableTruth _) using ( module At )
+private module SemL = FOL.Semantics 𝒮̄ʟ (stableTruth _) using ( module At )
 
 private
   environment-hit : ∀ {n} (γ : Vec Carrier n)

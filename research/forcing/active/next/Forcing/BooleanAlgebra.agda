@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.BooleanAlgebra {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanAlgebra {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Cubical.Foundations.HLevels using ( isSetΣSndProp )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
 Pt : S → Type (ℓ-suc ℓ)
 Pt a = Σ[ x ∶ S ] ⟨ x ∈ˢ a ⟩♯
@@ -25,7 +24,7 @@ Pt≡ {a} = Σ≡Prop (λ x → snd (fst (x ∈ˢ a)))
 
 infix 20 _≤ᴮ_
 
-_≤ᴮ_ : {a : S} → Pt a → Pt a → Ω♯⁺ ℓ
+_≤ᴮ_ : {a : S} → Pt a → Pt a → Ω♯ (ℓ-suc ℓ)
 u ≤ᴮ v = fst u ⊆ˢ fst v
 
 ≤ᴮ-refl : {a : S} (u : Pt a) → ⟨ u ≤ᴮ u ⟩♯

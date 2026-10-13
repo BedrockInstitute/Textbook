@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CollectionSchema {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CollectionSchema {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AxiomSyntax using ( binaryUnderOne; binaryUnderTwo; collectionCore; close )
 open import Forcing.AtomicSyntax 𝒮 using ( MemForce )
@@ -24,18 +23,18 @@ import Forcing.FormulaRegularity
 import Forcing.FormulaCode
 import Forcing.CollectionForcing
 open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
@@ -69,7 +68,7 @@ module WithOperations
         witness-intro ψ γ named p hp v hv body = Inference.existential-from-density ψ γ p
           (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) ,
             ∣ v , hv , Logic.Regular.lower (Formulas.regular ψ (v ∷ γ) (push-named γ named v hv))
-              p q hp hq body ∣♯ ∣♯)
+              p q hp hq body ∣¬¬ ∣¬¬)
 
       memberBody : ∀ {n} → Formula K (2 + n)
       memberBody = var zero ∈̇ var (suc zero)
@@ -106,12 +105,12 @@ module WithOperations
              (Renaming.forces-rename binaryUnderTwo φ (v ∷ x ∷ C ∷ t ∷ η) (v ∷ x ∷ η)
                (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
 
-          total-reading : (nr : NullResizing ℓ) (t b : S) → ⟨ Name B t ⟩♯ → ⟨ Positive B z b ⟩♯
+          total-reading : (t b : S) → ⟨ Name B t ⟩♯ → ⟨ Positive B z b ⟩♯
             → ⟨ Forces (leftBody φ) (t ∷ η) b ⟩♯ → ⟨ Actual.Total t b ⟩♯
-          total-reading nr t b ht positive forced q hq x hx member r hr = map♯
-            (λ { (s , hs , found) → s , hs , map♯
+          total-reading t b ht positive forced q hq x hx member r hr = map¬¬
+            (λ { (s , hs , found) → s , hs , map¬¬
               (λ { (v , hv , body) → v , hv , subst ⟨_⟩♯ (left-reading v x t s) body }) found })
-            (Inference.existential-density nr (renameFo binaryUnderOne φ) (x ∷ t ∷ η) q existence r hr)
+            (Inference.existential-density (renameFo binaryUnderOne φ) (x ∷ t ∷ η) q existence r hr)
             where
             named-t : Named (t ∷ η)
             named-t = push-named η named t ht
@@ -134,25 +133,25 @@ module WithOperations
               ∙ Inference.Compiled.universal-reading ((var zero ∈̇ var (suc (suc zero))) ⇒̇ ∃̇ resultBody φ) (C ∷ t ∷ η) b))
             (λ x hx → Inference.implication-intro (var zero ∈̇ var (suc (suc zero))) (∃̇ resultBody φ) (x ∷ C ∷ t ∷ η) b
               (λ q hq member → Inference.existential-from-density (resultBody φ) (x ∷ C ∷ t ∷ η) q
-                (λ r hr → map♯ (λ { (s , hs , found) → s , hs , map♯
+                (λ r hr → map¬¬ (λ { (s , hs , found) → s , hs , map¬¬
                   (λ { (v , hv , body) → v , hv , subst ⟨_⟩♯ (sym (result-reading v x C t s)) body }) found })
                   (collected q hq x hx
                     (subst ⟨_⟩♯ (Compiled.mem-reading (var zero) (var (suc (suc zero))) (x ∷ C ∷ t ∷ η) q) member) r hr))))
 
-          implication-forcing : (nr : NullResizing ℓ) (t p : S) → ⟨ Name B t ⟩♯
+          implication-forcing : (t p : S) → ⟨ Name B t ⟩♯
             → ⟨ Forces (leftBody φ ⇒̇ ∃̇ rightBody φ) (t ∷ η) p ⟩♯
-          implication-forcing nr t p ht = Inference.implication-intro (leftBody φ) (∃̇ rightBody φ) (t ∷ η) p
-            (λ q hq antecedent → recΩ (Forces (∃̇ rightBody φ) (t ∷ η) q)
+          implication-forcing t p ht = Inference.implication-intro (leftBody φ) (∃̇ rightBody φ) (t ∷ η) p
+            (λ q hq antecedent → rec¬¬ (Forces (∃̇ rightBody φ) (t ∷ η) q)
               (λ { (C , hC , collected) → witness-intro (rightBody φ) (t ∷ η) (push-named η named t ht)
                 q (fst hq) C hC (collects-reading C t q collected) })
-              (Actual.collection-name nr t q ht (fst hq , fst (snd hq))
-                (total-reading nr t q ht (fst hq , fst (snd hq)) antecedent)))
+              (Actual.collection-name t q ht (fst hq , fst (snd hq))
+                (total-reading t q ht (fst hq , fst (snd hq)) antecedent)))
 
         abstract
-          collection-forcing : (nr : NullResizing ℓ) (p : S) → ⟨ Forces (core φ) η p ⟩♯
-          collection-forcing nr p = subst ⟨_⟩♯
+          collection-forcing : (p : S) → ⟨ Forces (core φ) η p ⟩♯
+          collection-forcing p = subst ⟨_⟩♯
             (sym (Inference.Compiled.universal-reading (leftBody φ ⇒̇ ∃̇ rightBody φ) η p))
-            (λ t ht → implication-forcing nr t p ht)
+            (λ t ht → implication-forcing t p ht)
 
     module Pure where
 
@@ -174,7 +173,7 @@ module WithOperations
             (λ x hx → every (x ∷ γ) (named∷ γ named x hx)))
 
       abstract
-        collection-schema-forcing : (nr : NullResizing ℓ) → ∀ {n} (φ : Formula ⊥₀ (2 + n)) (p : S)
+        collection-schema-forcing : → ∀ {n} (φ : Formula ⊥₀ (2 + n)) (p : S)
           → ⟨ Forces (close (collectionCore φ)) [] p ⟩♯
-        collection-schema-forcing nr φ p = close-forcing (collectionCore φ) p
-          (λ γ named → General.AtFormula.collection-forcing φ γ named nr p)
+        collection-schema-forcing φ p = close-forcing (collectionCore φ) p
+          (λ γ named → General.AtFormula.collection-forcing φ γ named p)

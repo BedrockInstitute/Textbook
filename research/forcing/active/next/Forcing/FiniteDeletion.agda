@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.FiniteDeletion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.FiniteDeletion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading; binary; binary-reading )
 open import Forcing.FunctionSyntax 𝒮 using ( Injection; CardinalLE )
@@ -21,14 +20,13 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
 import Forcing.GraphOperations
 import Forcing.SetFunctions
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Erase : S → S → S → Ω♯⁺ ℓ
+Erase : S → S → S → Ω♯ (ℓ-suc ℓ)
 Erase a X Y = ∀̃[ x ∶ S ]
   (((x ∈ˢ Y) ⇒̃ ((x ∈ˢ X) ∧̃ ((x ≈ˢ a) ⇒̃ ⊥̃))) ∧̃
     (((x ∈ˢ X) ∧̃ ((x ≈ˢ a) ⇒̃ ⊥̃)) ⇒̃ (x ∈ˢ Y)))
@@ -40,23 +38,23 @@ eraseAt a X Y = ∀̇
 
 erase-at-reading : ∀ {n} (a X Y : Fin n) (γ : Vec S n)
   → (γ ⊨ eraseAt a X Y) ≡ Erase (lookup a γ) (lookup X γ) (lookup Y γ)
-erase-at-reading a X Y γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+erase-at-reading a X Y γ = Ω♯≡ (λ h → h) (λ h → h)
 
 module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   erase-constant-reading : ∀ {n} (a X Y : Fin n) (γ : Vec S n)
     → At._⊨_ K ι γ (eraseAt a X Y) ≡ Erase (lookup a γ) (lookup X γ) (lookup Y γ)
-  erase-constant-reading a X Y γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  erase-constant-reading a X Y γ = Ω♯≡ (λ h → h) (λ h → h)
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( extensional; hasPair; hasReplacement; hasSeparation; hasUnion )
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models sheafS using ( successor; successor-spec; natural-unique )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasPair; hasReplacement; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( successor; successor-spec; natural-unique )
   private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( insert; insert-reading )
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( entry-bounds; module Defined )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( entry-bounds; module Defined )
 
   private
     exclusionSchema : Formula S 2
@@ -79,7 +77,7 @@ module FromTheory
   erase-law X a x = subst ⟨_⟩♯ (erase-reading X a x) , subst ⟨_⟩♯ (sym (erase-reading X a x))
 
   erase-unique : (a X Y : S) → ⟨ Erase a X Y ⟩♯ → Y ≡ erase X a
-  erase-unique a X Y law = Sets.extensional (λ x → Ω♯⁺≡
+  erase-unique a X Y law = Sets.extensional (λ x → Ω♯≡
     (λ hy → snd (erase-law X a x) (fst (law x) hy))
     (λ hy → snd (law x) (fst (erase-law X a x) hy)))
 
@@ -88,15 +86,15 @@ module FromTheory
 
   reinsert : (X a : S) → ⟨ a ∈ˢ X ⟩♯ → Operations.insert (erase X a) a ≡ X
   reinsert X a ha = Sets.extensional (λ x → Operations.insert-reading (erase X a) a x
-    ∙ Ω♯⁺≡
-      (recΩ (x ∈ˢ X)
+    ∙ Ω♯≡
+      (rec¬¬ (x ∈ˢ X)
         (λ { (inl member) → erase-subset X a x member
            ; (inr same) → subst (λ v → ⟨ v ∈ˢ X ⟩♯) (sym (reflect x a same)) ha }))
       (backward x))
     where
-    backward : (x : S) → ⟨ x ∈ˢ X ⟩♯ → ⟨ (x ∈ˢ erase X a) ∨̃ (x ≈ˢ a) ⟩♯
-    backward x hx = byCases♯ nr (x ≈ˢ a) ((x ∈ˢ erase X a) ∨̃ (x ≈ˢ a)) (λ same → ∣ inr same ∣♯)
-      λ different → ∣ inl (snd (erase-law X a x) (hx , different)) ∣♯
+    backward : (x : S) → ⟨ x ∈ˢ X ⟩♯ → ⟨ (x ∈ˢ erase X a) ∨̄ (x ≈ˢ a) ⟩♯
+    backward x hx = byCases (x ≈ˢ a) ((x ∈ˢ erase X a) ∨̄ (x ≈ˢ a)) (λ same → ∣ inr same ∣¬¬)
+      λ different → ∣ inl (snd (erase-law X a x) (hx , different)) ∣¬¬
 
   private
     movedSchema : Formula S 5
@@ -108,8 +106,8 @@ module FromTheory
     movedFormula : S → S → S → Formula S 2
     movedFormula n k F = binary movedSchema (n ∷ k ∷ F ∷ [])
 
-    Moved : S → S → S → S → S → Ω♯⁺ ℓ
-    Moved n k F x y = (Entry x n F ∧̃ (y ≈ˢ k)) ∨̃ (Entry x y F ∧̃ ((y ≈ˢ n) ⇒̃ ⊥̃))
+    Moved : S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
+    Moved n k F x y = (Entry x n F ∧̃ (y ≈ˢ k)) ∨̄ (Entry x y F ∧̃ ((y ≈ˢ n) ⇒̃ ⊥̃))
 
     moved-reading : (n k F x y : S) → ((x ∷ y ∷ []) ⊨ movedFormula n k F) ≡ Moved n k F x y
     moved-reading n k F x y = binary-reading movedSchema (n ∷ k ∷ F ∷ []) x y
@@ -123,7 +121,7 @@ module FromTheory
       original = fst injection
 
       before : (x y : S) → ⟨ Entry x y F ⟩♯ → ⟨ (y ≈ˢ n) ⇒̃ ⊥̃ ⟩♯ → ⟨ y ∈ˢ n ⟩♯
-      before x y entry different = recΩ (y ∈ˢ n)
+      before x y entry different = rec¬¬ (y ∈ˢ n)
         (λ { (inl member) → member ; (inr same) → ⊥*-rec (different same) })
         (subst ⟨_⟩♯ (Naturals.successor-spec n y)
           (snd (Functions.entry-bounds X (Naturals.successor n) F x y (fst original) entry)))
@@ -132,35 +130,35 @@ module FromTheory
       moved-before x hx xn = before a k incoming (λ same → snd (fst (erased x) hx)
         (snd injection x a n (xn , subst (λ v → ⟨ Entry a v F ⟩♯) (reflect k n same) incoming)))
 
-      total : (x : S) → ⟨ x ∈ˢ Y ⟩♯ → ⟨ ∃̃[ y ∶ S ] (y ∈ˢ n) ∧̃ ((x ∷ y ∷ []) ⊨ movedFormula n k F) ⟩♯
-      total x hx = recΩ Goal pick (fst (snd original) x (fst (fst (erased x) hx)))
+      total : (x : S) → ⟨ x ∈ˢ Y ⟩♯ → ⟨ ∃̄[ y ∶ S ] (y ∈ˢ n) ∧̃ ((x ∷ y ∷ []) ⊨ movedFormula n k F) ⟩♯
+      total x hx = rec¬¬ Goal pick (fst (snd original) x (fst (fst (erased x) hx)))
         where
-        Goal = ∃̃[ y ∶ S ] (y ∈ˢ n) ∧̃ ((x ∷ y ∷ []) ⊨ movedFormula n k F)
+        Goal = ∃̄[ y ∶ S ] (y ∈ˢ n) ∧̃ ((x ∷ y ∷ []) ⊨ movedFormula n k F)
         pick : Σ[ y ∶ S ] ⟨ Entry x y F ⟩♯ → ⟨ Goal ⟩♯
-        pick (y , entry) = byCases♯ nr (y ≈ˢ n) Goal
+        pick (y , entry) = byCases (y ≈ˢ n) Goal
           (λ same → let xn = subst (λ v → ⟨ Entry x v F ⟩♯) (reflect y n same) entry in
             ∣ k , moved-before x hx xn ,
-              subst ⟨_⟩♯ (sym (moved-reading n k F x k)) ∣ inl (xn , realize k k refl) ∣♯ ∣♯)
+              subst ⟨_⟩♯ (sym (moved-reading n k F x k)) ∣ inl (xn , realize k k refl) ∣¬¬ ∣¬¬)
           λ different → ∣ y , before x y entry different ,
-            subst ⟨_⟩♯ (sym (moved-reading n k F x y)) ∣ inr (entry , different) ∣♯ ∣♯
+            subst ⟨_⟩♯ (sym (moved-reading n k F x y)) ∣ inr (entry , different) ∣¬¬ ∣¬¬
 
       unique-selected : (x y z : S) → ⟨ Moved n k F x y ⟩♯ → ⟨ Moved n k F x z ⟩♯ → ⟨ y ≈ˢ z ⟩♯
-      unique-selected x y z first second = recΩ (y ≈ˢ z)
-        (λ { (inl (xn , yk)) → recΩ (y ≈ˢ z)
+      unique-selected x y z first second = rec¬¬ (y ≈ˢ z)
+        (λ { (inl (xn , yk)) → rec¬¬ (y ≈ˢ z)
           (λ { (inl (other , zk)) → realize y z (reflect y k yk ∙ sym (reflect z k zk))
              ; (inr (xz , different)) → ⊥*-rec (different (snd (snd original) x z n (xz , xn))) }) second
-           ; (inr (xy , different)) → recΩ (y ≈ˢ z)
+           ; (inr (xy , different)) → rec¬¬ (y ≈ˢ z)
              (λ { (inl (xn , zk)) → ⊥*-rec (different (snd (snd original) x y n (xy , xn)))
                 ; (inr (xz , other)) → snd (snd original) x y z (xy , xz) }) second }) first
 
       injective-selected : (x y t : S) → ⟨ x ∈ˢ Y ⟩♯ → ⟨ y ∈ˢ Y ⟩♯
         → ⟨ Moved n k F x t ⟩♯ → ⟨ Moved n k F y t ⟩♯ → ⟨ x ≈ˢ y ⟩♯
-      injective-selected x y t hx hy first second = recΩ (x ≈ˢ y)
-        (λ { (inl (xn , tk)) → recΩ (x ≈ˢ y)
+      injective-selected x y t hx hy first second = rec¬¬ (x ≈ˢ y)
+        (λ { (inl (xn , tk)) → rec¬¬ (x ≈ˢ y)
           (λ { (inl (yn , other)) → snd injection x y n (xn , yn)
              ; (inr (yt , different)) → ⊥*-rec (snd (fst (erased y) hy)
                (snd injection y a k (subst (λ v → ⟨ Entry y v F ⟩♯) (reflect t k tk) yt , incoming))) }) second
-           ; (inr (xt , different)) → recΩ (x ≈ˢ y)
+           ; (inr (xt , different)) → rec¬¬ (x ≈ˢ y)
              (λ { (inl (yn , tk)) → ⊥*-rec (snd (fst (erased x) hx)
                (snd injection x a k (subst (λ v → ⟨ Entry x v F ⟩♯) (reflect t k tk) xt , incoming)))
                 ; (inr (yt , other)) → snd injection x y t (xt , yt) }) second }) first
@@ -178,8 +176,8 @@ module FromTheory
 
   delete-bound : (X Y a n : S) → ⟨ CardinalLE X (Naturals.successor n) ⟩♯
     → ⟨ a ∈ˢ X ⟩♯ → ⟨ Erase a X Y ⟩♯ → ⟨ CardinalLE Y n ⟩♯
-  delete-bound X Y a n graphs ha erased = recΩ (CardinalLE Y n)
-    (λ { (F , injection) → map♯ (λ { (k , incoming) → AtValue.graph X Y a n F k injection incoming erased ,
+  delete-bound X Y a n graphs ha erased = rec¬¬ (CardinalLE Y n)
+    (λ { (F , injection) → map¬¬ (λ { (k , incoming) → AtValue.graph X Y a n F k injection incoming erased ,
       AtValue.graph-injection X Y a n F k injection incoming erased })
       (fst (snd (fst injection)) a ha) }) graphs
 
@@ -203,8 +201,8 @@ module FromTheory
     image : S
     image = ℩ supplier
 
-    image-reading : (Y : S) → (Y ∈ˢ image) ≡ (∃̃[ X ∶ S ] (X ∈ˢ A) ∧̃ Erase a X Y)
-    image-reading Y = ℩-spec supplier Y ∙ cong (λ P → ∃̃[ X ∶ S ] (X ∈ˢ A) ∧̃ P X)
+    image-reading : (Y : S) → (Y ∈ˢ image) ≡ (∃̄[ X ∶ S ] (X ∈ˢ A) ∧̃ Erase a X Y)
+    image-reading Y = ℩-spec supplier Y ∙ cong (λ P → ∃̄[ X ∶ S ] (X ∈ˢ A) ∧̃ P X)
       (funExt (λ X → image-formula-reading X Y))
 
     private
@@ -217,9 +215,9 @@ module FromTheory
     private module Graph = Functions.Defined A image relationFormula using ( entry-reading; function; graph )
     private
       total : (X : S) → ⟨ X ∈ˢ A ⟩♯
-        → ⟨ ∃̃[ Y ∶ S ] (Y ∈ˢ image) ∧̃ ((X ∷ Y ∷ []) ⊨ relationFormula) ⟩♯
-      total X hX = ∣ erase X a , subst ⟨_⟩♯ (sym (image-reading (erase X a))) ∣ X , hX , erase-law X a ∣♯ ,
-        subst ⟨_⟩♯ (sym (relation-reading X (erase X a))) (erase-law X a) ∣♯
+        → ⟨ ∃̄[ Y ∶ S ] (Y ∈ˢ image) ∧̃ ((X ∷ Y ∷ []) ⊨ relationFormula) ⟩♯
+      total X hX = ∣ erase X a , subst ⟨_⟩♯ (sym (image-reading (erase X a))) ∣ X , hX , erase-law X a ∣¬¬ ,
+        subst ⟨_⟩♯ (sym (relation-reading X (erase X a))) (erase-law X a) ∣¬¬
 
       unique : (X Y Z : S) → ⟨ X ∈ˢ A ⟩♯ → ⟨ (X ∷ Y ∷ []) ⊨ relationFormula ⟩♯
         → ⟨ (X ∷ Z ∷ []) ⊨ relationFormula ⟩♯ → ⟨ Y ≈ˢ Z ⟩♯
@@ -243,10 +241,10 @@ module FromTheory
     graph-injection = Graph.function total unique , injective
 
     family-bound : ⟨ CardinalLE A image ⟩♯
-    family-bound = ∣ graph , graph-injection ∣♯
+    family-bound = ∣ graph , graph-injection ∣¬¬
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

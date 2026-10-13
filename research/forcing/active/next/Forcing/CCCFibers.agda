@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CCCFibers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CCCFibers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; _∧̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; binary; binary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; belowAt )
 open import Forcing.PossibleValueSyntax 𝒮 using ( Value; Collision; Possible; valueAt )
@@ -26,11 +25,10 @@ import Forcing.SetFunctions
 import Forcing.GraphOperations
 import Forcing.ConditionOrder
 import Forcing.PossibleValueSyntax
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases≡; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases≡ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -60,11 +58,11 @@ condition-reading B R z b f p x y q = binary-reading conditionSchema
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (choice : HasChoice) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( hasPair; hasSeparation; hasUnion )
-  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models sheafS choice using ( uniformize-formula )
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( compose; entry-bounds )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasPair; hasSeparation; hasUnion )
+  private module Selection = Forcing.Uniformization.FromTheory 𝒮 reflect realize models describes choice using ( uniformize-formula )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( compose; entry-bounds )
   private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( entry-range; range; range-reading )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
@@ -77,19 +75,19 @@ module FromTheory
       → ⟨ Conditions.Neg (Collision B R z b f X Y) p ⟩♯
       → ((y : S) → (y ∈ˢ D) ≡ ((y ∈ˢ Y) ∧̃ Possible B R z b f p y x))
       → ⟨ CardinalLE D μ ⟩♯
-    fiber-bound μ b f p X Y x D chain hp hx no-collision law = recΩ (CardinalLE D μ)
+    fiber-bound μ b f p X Y x D chain hp hx no-collision law = rec¬¬ (CardinalLE D μ)
       selected (Selection.uniformize-formula D B (conditionFormula B R z b f p x) total)
       where
       total : (y : S) → ⟨ y ∈ˢ D ⟩♯
-        → ⟨ ∃̃[ q ∶ S ] (q ∈ˢ B) ∧̃ ((y ∷ q ∷ []) ⊨ conditionFormula B R z b f p x) ⟩♯
-      total y hy = map♯ (λ { (q , hq , value) → q , fst hq ,
+        → ⟨ ∃̄[ q ∶ S ] (q ∈ˢ B) ∧̃ ((y ∷ q ∷ []) ⊨ conditionFormula B R z b f p x) ⟩♯
+      total y hy = map¬¬ (λ { (q , hq , value) → q , fst hq ,
         subst ⟨_⟩♯ (sym (condition-reading B R z b f p x y q)) (hq , value) })
         (snd (subst ⟨_⟩♯ (law y) hy))
 
       selected : Σ[ g ∶ S ] ⟨ Function D B g ∧̃
         (∀̃[ y ∶ S ] ∀̃[ q ∶ S ] Entry y q g ⇒̃ ((y ∷ q ∷ []) ⊨ conditionFormula B R z b f p x)) ⟩♯
         → ⟨ CardinalLE D μ ⟩♯
-      selected (g , function , correct) = recΩ (CardinalLE D μ)
+      selected (g , function , correct) = rec¬¬ (CardinalLE D μ)
         (λ { (F , bound) → Functions.compose D A μ g F injection bound }) (chain A (positive , antichain))
         where
         A = Graphs.range g
@@ -103,27 +101,27 @@ module FromTheory
 
         compatible-injective : (y v q r : S) → ⟨ Entry y q g ⟩♯ → ⟨ Entry v r g ⟩♯
           → ⟨ Compatible B R z q r ⟩♯ → y ≡ v
-        compatible-injective y v q r hy hv compatible = byCases≡ nr isSetS sheafS (y ≈ˢ v) (reflect y v) distinct
+        compatible-injective y v q r hy hv compatible = byCases≡ isSetS describes (y ≈ˢ v) (reflect y v) distinct
           where
           hq = chosen y q hy
           hr = chosen v r hv
 
           distinct : ⟨ ¬̃ (y ≈ˢ v) ⟩♯ → y ≡ v
-          distinct distinct = ⊥*-rec (recΩ ⊥̃
+          distinct distinct = ⊥*-rec (rec¬¬ ⊥̃
             (λ { (w , hwq , hwr) → no-collision w
               (Conditions.below-trans p q w hp hwq (fst hq))
               ∣ x , ∣ y , ∣ v , hx , source-member y q hy , source-member v r hv , distinct ,
                 Values.value-lower b f y x q w (fst (fst hq)) hwq (snd hq) ,
-                Values.value-lower b f v x r w (fst (fst hr)) hwr (snd hr) ∣♯ ∣♯ ∣♯ }) compatible)
+                Values.value-lower b f v x r w (fst (fst hr)) hwr (snd hr) ∣¬¬ ∣¬¬ ∣¬¬ }) compatible)
 
         positive : ⟨ PositiveSubset B z A ⟩♯
-        positive q hq = recΩ ((q ∈ˢ B) ∧̃ ((q ≈ˢ z) ⇒̃ ⊥̃))
+        positive q hq = rec¬¬ ((q ∈ˢ B) ∧̃ ((q ≈ˢ z) ⇒̃ ⊥̃))
           (λ { (y , entry) → fst (fst (chosen y q entry)) , fst (snd (fst (chosen y q entry))) })
           (subst ⟨_⟩♯ (Graphs.range-reading g q) hq)
 
         antichain : ⟨ Antichain B R z A ⟩♯
-        antichain q hq r hr compatible = recΩ (q ≈ˢ r)
-          (λ { (y , hy) → recΩ (q ≈ˢ r)
+        antichain q hq r hr compatible = rec¬¬ (q ≈ˢ r)
+          (λ { (y , hy) → rec¬¬ (q ≈ˢ r)
             (λ { (v , hv) → snd (snd function) y q r
               (hy , subst (λ a → ⟨ Entry a r g ⟩♯)
                 (sym (compatible-injective y v q r hy hv compatible)) hv) })
@@ -135,15 +133,15 @@ module FromTheory
           ∣ q , Conditions.below-refl q (fst (fst (chosen y q hy)))
             (fst (snd (fst (chosen y q hy)))) ,
             Conditions.below-refl q (fst (fst (chosen y q hy)))
-              (fst (snd (fst (chosen y q hy)))) ∣♯)
+              (fst (snd (fst (chosen y q hy)))) ∣¬¬)
 
         injection : ⟨ Injection D A g ⟩♯
-        injection = ((λ t ht → map♯ (λ { (y , rest) → y , map♯
-          (λ { (q , hy , hq , pair) → q , hy , Graphs.entry-range g y q ∣ t , ht , pair ∣♯ , pair }) rest })
+        injection = ((λ t ht → map¬¬ (λ { (y , rest) → y , map¬¬
+          (λ { (q , hy , hq , pair) → q , hy , Graphs.entry-range g y q ∣ t , ht , pair ∣¬¬ , pair }) rest })
           (fst function t ht)) , snd function) , injective
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS (axioms Forcing.AxiomSyntax.choice) nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes (axioms Forcing.AxiomSyntax.choice) public

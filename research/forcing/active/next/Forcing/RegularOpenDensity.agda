@@ -1,15 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.RegularOpenDensity {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.RegularOpenDensity {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -21,22 +20,22 @@ import Forcing.OrdinaryOperations
 import Forcing.RegularOpenCompletion
 import Forcing.BooleanOrder
 import Forcing.ConditionOrder
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model sheafS using ( module AtOrder )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Completions = Forcing.RegularOpenCompletion.FromZFC 𝒮 model describes using ( module AtOrder )
   private module Orders = Forcing.BooleanOrder.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( entry-reading; relation; module AtLattice )
 
   module AtOrder (P T w : S) (given : ConditionOrder P T w) where
 
     module Completion = Completions.AtOrder P T w given
     private module Algebra = Completion.Algebra using ( bottom; completion; lattice; meet; ≤-antisym )
-    private module Classical = Completion.WithClassical nr using ( compatibility-reading; principal-dense )
+    private module Classical = Completion.WithClassical using ( compatibility-reading; principal-dense )
 
     B : S
     B = Algebra.completion
@@ -80,8 +79,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         (Completion.principal-monotone p q hp hq hpq)
 
       principal-dense : (u : S) → ⟨ Positive B z u ⟩♯
-        → ⟨ ∃̃[ p ∶ S ] Positive P w p ∧̃ Below B R z (principal p) u ⟩♯
-      principal-dense u positive = map♯ (λ { (p , hp , bound) → p , hp ,
+        → ⟨ ∃̄[ p ∶ S ] Positive P w p ∧̃ Below B R z (principal p) u ⟩♯
+      principal-dense u positive = map¬¬ (λ { (p , hp , bound) → p , hp ,
         principal-below p u hp (fst positive) bound })
         (Classical.principal-dense (u , fst positive)
           (λ same → snd positive (equality-realizes u z (cong fst same))))
@@ -103,19 +102,19 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
             (subst (λ v → ⟨ (u , fst hup) ≤ᴮ v ⟩♯) same belowMeet)
             (Lattice.⊥-least Algebra.lattice (u , fst hup)))))
 
-    PrincipalWitness : (S → Ω♯⁺ ℓ) → S → Ω♯⁺ ℓ
-    PrincipalWitness D u = ∃̃[ p ∶ S ] Positive P w p ∧̃ ((u ≈ˢ principal p) ∧̃ D p)
+    PrincipalWitness : (S → Ω♯ (ℓ-suc ℓ)) → S → Ω♯ (ℓ-suc ℓ)
+    PrincipalWitness D u = ∃̄[ p ∶ S ] Positive P w p ∧̃ ((u ≈ˢ principal p) ∧̃ D p)
 
     abstract
-      transfer-density : (D : S → Ω♯⁺ ℓ)
-        → ((p : S) → ⟨ Positive P w p ⟩♯ → ⟨ ∃̃[ q ∶ S ] Below P T w q p ∧̃ D q ⟩♯)
+      transfer-density : (D : S → Ω♯ (ℓ-suc ℓ))
+        → ((p : S) → ⟨ Positive P w p ⟩♯ → ⟨ ∃̄[ q ∶ S ] Below P T w q p ∧̃ D q ⟩♯)
         → (u : S) → ⟨ Conditions.Dense (PrincipalWitness D) u ⟩♯
-      transfer-density D dense u v hv = recΩ target
-        (λ { (p , hp , belowV) → map♯ (λ { (q , hq , member) → principal q ,
+      transfer-density D dense u v hv = rec¬¬ target
+        (λ { (p , hp , belowV) → map¬¬ (λ { (q , hq , member) → principal q ,
           Conditions.below-trans v (principal p) (principal q) (fst hv)
             (principal-monotone q p (fst hq , fst (snd hq)) hp (snd (snd hq))) belowV ,
-          ∣ q , (fst hq , fst (snd hq)) , equality-realizes (principal q) (principal q) refl , member ∣♯ })
+          ∣ q , (fst hq , fst (snd hq)) , equality-realizes (principal q) (principal q) refl , member ∣¬¬ })
           (dense p hp) }) (principal-dense v (fst hv , fst (snd hv)))
         where
-        target : Ω♯⁺ ℓ
-        target = ∃̃[ r ∶ S ] Below B R z r v ∧̃ PrincipalWitness D r
+        target : Ω♯ (ℓ-suc ℓ)
+        target = ∃̄[ r ∶ S ] Below B R z r v ∧̃ PrincipalWitness D r

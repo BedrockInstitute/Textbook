@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.ChoiceSchema {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.ChoiceSchema {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AxiomSyntax using ( nonemptyAt; disjointAt; transversalAt; choiceSentence )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
@@ -23,18 +22,18 @@ import Forcing.ConditionOrder
 import Forcing.FormulaRegularity
 import Forcing.ChoiceForcing
 import Forcing.FormulaInference
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (well-order : HasWellOrder) where
 
@@ -67,7 +66,7 @@ module WithOperations
         witness-intro ψ γ named p hp v hv body = Inference.existential-from-density ψ γ p
           (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) ,
             ∣ v , hv , Logic.Regular.lower (Formulas.regular ψ (v ∷ γ) (push-named γ named v hv))
-              p q hp hq body ∣♯ ∣♯)
+              p q hp hq body ∣¬¬ ∣¬¬)
 
       private
         member : ∀ {n} → Formula K (2 + n)
@@ -85,13 +84,13 @@ module WithOperations
         one : (x : S) → ⟨ Name B x ⟩♯ → Named (x ∷ [])
         one x hx zero = hx
 
-        nonempty-out : (nr : NullResizing ℓ) (τ b : S) → ⟨ Name B τ ⟩♯ → ⟨ Positive B z b ⟩♯
+        nonempty-out : (τ b : S) → ⟨ Name B τ ⟩♯ → ⟨ Positive B z b ⟩♯
           → ⟨ Forces (nonemptyAt zero) (τ ∷ []) b ⟩♯ → ⟨ Actual.Nonempty τ b ⟩♯
-        nonempty-out nr τ b hτ positive forced p hp t ht member-t q hq = map♯
-          (λ { (r , hr , found) → r , hr , map♯
+        nonempty-out τ b hτ positive forced p hp t ht member-t q hq = map¬¬
+          (λ { (r , hr , found) → r , hr , map¬¬
             (λ { (v , hv , body) → v , hv , subst ⟨_⟩♯
               (Compiled.mem-reading (var zero) (var (suc zero)) (v ∷ t ∷ τ ∷ []) r) body }) found })
-          (Inference.existential-density nr member (t ∷ τ ∷ []) p exists q hq)
+          (Inference.existential-density member (t ∷ τ ∷ []) p exists q hq)
           where
           named : Named (t ∷ τ ∷ [])
           named = push-named (τ ∷ []) (one τ hτ) t ht
@@ -174,7 +173,7 @@ module WithOperations
 
         selected-in : (τ C t p : S) → ⟨ Actual.Selected C t p ⟩♯
           → ⟨ Inference.Witnesses selectedBody (t ∷ C ∷ τ ∷ []) p ⟩♯
-        selected-in τ C t p = map♯ (λ { (v , hv , member-pair , unique) → v , hv ,
+        selected-in τ C t p = map¬¬ (λ { (v , hv , member-pair , unique) → v , hv ,
           subst ⟨_⟩♯ (sym (Inference.Compiled.conjunction-reading ((var zero ∈̇ var (suc (suc zero))) ∧̇ (var zero ∈̇ var (suc zero)))
             (∀̇ uniqueBody) (v ∷ t ∷ C ∷ τ ∷ []) p))
           (subst ⟨_⟩♯ (sym (Inference.Compiled.conjunction-reading (var zero ∈̇ var (suc (suc zero))) (var zero ∈̇ var (suc zero))
@@ -190,27 +189,27 @@ module WithOperations
           (sym (Inference.Compiled.universal-reading transversalFirst (C ∷ τ ∷ []) b))
           (λ t ht → Inference.implication-intro (var zero ∈̇ var (suc (suc zero))) (∃̇ selectedBody) (t ∷ C ∷ τ ∷ []) b
             (λ p hp member-t → Inference.existential-from-density selectedBody (t ∷ C ∷ τ ∷ []) p
-              (λ q hq → map♯ (λ { (r , hr , selected) → r , hr , selected-in τ C t r selected })
+              (λ q hq → map¬¬ (λ { (r , hr , selected) → r , hr , selected-in τ C t r selected })
                 (transversal p hp t ht
                   (subst ⟨_⟩♯ (Compiled.mem-reading (var zero) (var (suc (suc zero))) (t ∷ C ∷ τ ∷ []) p) member-t) q hq)))))
 
-        choice-at-name : (nr : NullResizing ℓ) (τ p : S) → ⟨ Name B τ ⟩♯
+        choice-at-name : (τ p : S) → ⟨ Name B τ ⟩♯
           → ⟨ Forces ((nonemptyAt zero) ⇒̇ ((disjointAt zero) ⇒̇ ∃̇ transversalAt (suc zero) zero)) (τ ∷ []) p ⟩♯
-        choice-at-name nr τ p hτ = Inference.implication-intro (nonemptyAt zero)
+        choice-at-name τ p hτ = Inference.implication-intro (nonemptyAt zero)
           ((disjointAt zero) ⇒̇ ∃̇ transversalAt (suc zero) zero) (τ ∷ []) p
           (λ q hq inhabited → Inference.implication-intro (disjointAt zero)
             (∃̇ transversalAt (suc zero) zero) (τ ∷ []) q
-            (λ r hr disjoint → recΩ (Forces (∃̇ transversalAt (suc zero) zero) (τ ∷ []) r)
+            (λ r hr disjoint → rec¬¬ (Forces (∃̇ transversalAt (suc zero) zero) (τ ∷ []) r)
               (λ { (C , hC , transversal) → witness-intro (transversalAt (suc zero) zero) (τ ∷ []) (one τ hτ)
                 r (fst hr) C hC (transversal-in τ C r transversal) })
               (Actual.choice-name well-order τ r hτ (fst hr , fst (snd hr))
-                (nonempty-out nr τ r hτ (fst hr , fst (snd hr))
+                (nonempty-out τ r hτ (fst hr , fst (snd hr))
                   (Logic.Regular.lower (Formulas.regular (nonemptyAt zero) (τ ∷ []) (one τ hτ)) q r (fst hq) hr inhabited))
                 (disjoint-out τ r hτ (fst hr , fst (snd hr)) disjoint))))
 
       abstract
-        choice-forcing : (nr : NullResizing ℓ) (p : S) → ⟨ Forces choiceSentence [] p ⟩♯
-        choice-forcing nr p = subst ⟨_⟩♯
+        choice-forcing : (p : S) → ⟨ Forces choiceSentence [] p ⟩♯
+        choice-forcing p = subst ⟨_⟩♯
           (sym (Inference.Compiled.universal-reading
             ((nonemptyAt zero) ⇒̇ ((disjointAt zero) ⇒̇ ∃̇ transversalAt (suc zero) zero)) [] p))
-          (λ τ hτ → choice-at-name nr τ p hτ)
+          (λ τ hτ → choice-at-name τ p hτ)

@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.OrdinalCriteria {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.OrdinalCriteria {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; isSheaf; ⟨_⟩♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡; isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import FOL.Manipulation.Renaming using ( renameFo )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Transitivity 𝒮 using ( Transitive; transitiveAt )
 open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal; MembershipLinear; linearAt; ordinalAt; ordinal-transitive )
 open import Forcing.FunctionSyntax 𝒮 using ( CardinalLE; cardinalLEAt )
@@ -22,13 +21,13 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryOrdinals
 import Forcing.OrdinaryHartogs
 import Forcing.SetFunctions
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
-BoundedOrdinal : S → Ω♯⁺ ℓ
+BoundedOrdinal : S → Ω♯ (ℓ-suc ℓ)
 BoundedOrdinal A = Transitive A ∧̃ MembershipLinear A
 
-PredecessorBounds : S → S → Ω♯⁺ ℓ
+PredecessorBounds : S → S → Ω♯ (ℓ-suc ℓ)
 PredecessorBounds H A = ∀̃[ x ∶ S ] (x ∈ˢ H) ⇒̃ CardinalLE x A
 
 boundedOrdinalAt : ∀ {κ} {K : Type κ} {n} → Fin n → Formula K n
@@ -53,18 +52,18 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   ordinal-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ boundedOrdinalAt A) ≡ BoundedOrdinal (lookup A γ)
-  ordinal-reading A γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  ordinal-reading A γ = Ω♯≡ (λ h → h) (λ h → h)
 
   predecessor-reading : ∀ {n} (H A : Fin n) (γ : Vec S n)
     → (γ ⊨ predecessorBoundsAt H A) ≡ PredecessorBounds (lookup H γ) (lookup A γ)
-  predecessor-reading H A γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  predecessor-reading H A γ = Ω♯≡ (λ h → h) (λ h → h)
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasFoundation )
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model sheafS nr using ( member-ordinal; trichotomy )
-  private module HartogsNumbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model sheafS nr using ( not-injection )
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model sheafS using ( restrict )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasFoundation )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model describes using ( member-ordinal; trichotomy )
+  private module HartogsNumbers = Forcing.OrdinaryHartogs.FromZFC 𝒮 model describes using ( not-injection )
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model describes using ( restrict )
 
   ordinal-from-bounded : (A : S) → ⟨ BoundedOrdinal A ⟩♯ → ⟨ Ordinal A ⟩♯
   ordinal-from-bounded A bounded = fst bounded , snd bounded , λ D body → Sets.hasFoundation D (snd body)
@@ -73,20 +72,20 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
   ordinal-to-bounded A ordinal = fst ordinal , fst (snd ordinal)
 
   hartogs-from-bounds : (H A : S) → ⟨ Ordinal H ⟩♯ → ⟨ PredecessorBounds H A ⟩♯
-    → (⟨ CardinalLE H A ⟩♯ → ⟨ ⊥̃ ⟩♯) → ⟨ Hartogs H A ⟩♯
+    → (⟨ CardinalLE H A ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯) → ⟨ Hartogs H A ⟩♯
   hartogs-from-bounds H A ordinal predecessors absent = ordinal , λ α ordα →
-    predecessors α , λ bound → recΩ (α ∈ˢ H)
+    predecessors α , λ bound → rec¬¬ (α ∈ˢ H)
       (λ { (inl equal) → ⊥*-rec (absent
           (subst (λ X → ⟨ CardinalLE X A ⟩♯) (OrdinaryZFC.equality-reflects model α H equal) bound))
-         ; (inr alternatives) → recΩ (α ∈ˢ H)
+         ; (inr alternatives) → rec¬¬ (α ∈ˢ H)
            (λ { (inl member) → member
-              ; (inr member) → ⊥*-rec (absent (recΩ (CardinalLE H A)
+              ; (inr member) → ⊥*-rec (absent (rec¬¬ (CardinalLE H A)
                 (λ { (F , injection) → Functions.restrict H α A F
                   (ordinal-transitive α ordα H member) injection }) bound)) }) alternatives })
       (Ordinals.trichotomy α H ordα ordinal)
 
   hartogs-to-bounds : (H A : S) → ⟨ Hartogs H A ⟩♯
-    → ⟨ PredecessorBounds H A ⟩♯ × (⟨ CardinalLE H A ⟩♯ → ⟨ ⊥̃ ⟩♯)
+    → ⟨ PredecessorBounds H A ⟩♯ × (⟨ CardinalLE H A ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯)
   hartogs-to-bounds H A law =
     (λ α member → fst (snd law α (Ordinals.member-ordinal H α (fst law) member)) member) ,
     HartogsNumbers.not-injection H A law

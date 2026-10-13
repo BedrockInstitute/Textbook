@@ -1,23 +1,23 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Geology.GroundTransfer {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Geology.GroundTransfer {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth; module Pullback )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; map♯; recΩ )
+open import FOL.ZFStructure using ( stableTruth; module Pullback )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism; wkₜ )
 open import FOL.Syntax using ( Formula; Term; con; var )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Generic )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 import FOL.Semantics
 import Forcing.GroundEmbedding
+open import Forcing.Stable using ( ¬¬♯; rec¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
@@ -27,11 +27,11 @@ private
 
 module Source = At ⊥₀ empty using ( _⊨_ )
 
-module Embedded (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) {ℓK} {K : Type ℓK}
+module Embedded (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) {ℓK} {K : Type ℓK}
   (ι : K → S) (ιᵀ : K → ZFStructure.S 𝒯) (g : S → ZFStructure.S 𝒯) (g-con : (c : K) → g (ι c) ≡ ιᵀ c)
   (g-∈ : (x y : S) → ZFStructure._∈ˢ_ 𝒯 (g x) (g y) ≡ (x ∈ˢ y))
   (g-≈ : (x y : S) → ZFStructure._≈ˢ_ 𝒯 (g x) (g y) ≡ (x ≈ˢ y))
-  (members : (a : S) (v : ZFStructure.S 𝒯) → ⟨ ZFStructure._∈ˢ_ 𝒯 v (g a) ⟩♯ → ∥ Σ[ c ∶ S ] g c ≡ v ∥♯[ ℓ ]) where
+  (members : (a : S) (v : ZFStructure.S 𝒯) → ⟨ ZFStructure._∈ˢ_ 𝒯 v (g a) ⟩♯ → ⟨ ¬¬♯ (Σ[ c ∶ S ] g c ≡ v) ⟩♯) where
 
   private
     module P = Pullback {K = K} 𝒮 𝒯 ι ιᵀ
@@ -39,8 +39,8 @@ module Embedded (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) {ℓK} {K : Ty
     module Ht = P.Sem₂
     module Ds = Hyperdoctrine Hs.hyperdoctrine
     module Dt = Hyperdoctrine Ht.hyperdoctrine
-    module As = FOL.Semantics.Agree 𝒮 (sheafTruth (ZFStructure.S 𝒮)) K ι using ( agree; look )
-    module At′ = FOL.Semantics.Agree 𝒯 (sheafTruth (ZFStructure.S 𝒯)) K ιᵀ using ( agree; look )
+    module As = FOL.Semantics.Agree 𝒮 (stableTruth (ZFStructure.S 𝒮)) K ι using ( agree; look )
+    module At′ = FOL.Semantics.Agree 𝒯 (stableTruth (ZFStructure.S 𝒯)) K ιᵀ using ( agree; look )
     open Morphism (P.Along.morphism g g-con g-∈ g-≈) using ( Obligation; preservation )
 
     gs : ∀ {n} → Hs.Env n → Ht.Env n
@@ -58,7 +58,7 @@ module Embedded (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) {ℓK} {K : Ty
     wk-ev (var i) v ρ = refl
 
     inside : ∀ {n} (t : Term K n) (ρ : Hs.Env n) (v : ZFStructure.S 𝒯)
-      → ⟨ ZFStructure._∈ˢ_ 𝒯 v (Ht.⟦ wkₜ t ⟧ₜ (Ht.cons v (gs ρ))) ⟩♯ → ∥ Σ[ c ∶ S ] g c ≡ v ∥♯[ ℓ ]
+      → ⟨ ZFStructure._∈ˢ_ 𝒯 v (Ht.⟦ wkₜ t ⟧ₜ (Ht.cons v (gs ρ))) ⟩♯ → ⟨ ¬¬♯ (Σ[ c ∶ S ] g c ≡ v) ⟩♯
     inside t ρ v hv = members (Hs.⟦ t ⟧ₜ ρ) v
       (subst (λ s → ⟨ ZFStructure._∈ˢ_ 𝒯 v s ⟩♯) (wk-ev t v (gs ρ) ∙ term-g t ρ) hv)
 
@@ -72,24 +72,24 @@ module Embedded (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) {ℓK} {K : Ty
     obligation (δ-∨ d e) = obligation d , obligation e
     obligation (δ-⇒ d e) = obligation d , obligation e
     obligation δ-⊥ = tt*
-    obligation (δ-∀∈ {t = t} {φ = φ} d) = obligation d , funExt λ ρ → Ω♯⁺≡ (fwd ρ) (bwd ρ)
+    obligation (δ-∀∈ {t = t} {φ = φ} d) = obligation d , funExt λ ρ → Ω♯≡ (fwd ρ) (bwd ρ)
       where
       B : Dt.Pred _
       B = Dt.bound t Dt.⇒ Dt.⟦ φ ⟧
       fwd : (ρ : Hs.Env _) → ⟨ Dt.∀[ B ] (gs ρ) ⟩♯ → ⟨ Ds.∀[ (λ σ → B (gs σ)) ] ρ ⟩♯
       fwd ρ h x = subst (λ r → ⟨ B r ⟩♯) (sym (cons-g x ρ)) (h (g x))
       bwd : (ρ : Hs.Env _) → ⟨ Ds.∀[ (λ σ → B (gs σ)) ] ρ ⟩♯ → ⟨ Dt.∀[ B ] (gs ρ) ⟩♯
-      bwd ρ h v hv = recΩ (Dt.⟦ φ ⟧ (Ht.cons v (gs ρ)))
+      bwd ρ h v hv = rec¬¬ (Dt.⟦ φ ⟧ (Ht.cons v (gs ρ)))
         (λ { (c , e) → subst (λ r → ⟨ B r ⟩♯) (moved ρ c v e) (h c) hv }) (inside t ρ v hv)
-    obligation (δ-∃∈ {t = t} {φ = φ} d) = obligation d , funExt λ ρ → Ω♯⁺≡ (fwd ρ) (bwd ρ)
+    obligation (δ-∃∈ {t = t} {φ = φ} d) = obligation d , funExt λ ρ → Ω♯≡ (fwd ρ) (bwd ρ)
       where
       C : Dt.Pred _
       C = Dt.bound t Dt.∧ Dt.⟦ φ ⟧
       fwd : (ρ : Hs.Env _) → ⟨ Dt.∃[ C ] (gs ρ) ⟩♯ → ⟨ Ds.∃[ (λ σ → C (gs σ)) ] ρ ⟩♯
-      fwd ρ = recΩ (Ds.∃[ (λ σ → C (gs σ)) ] ρ) λ { (v , w) → map♯
+      fwd ρ = rec¬¬ (Ds.∃[ (λ σ → C (gs σ)) ] ρ) λ { (v , w) → map¬¬
         (λ { (c , e) → c , subst (λ r → ⟨ C r ⟩♯) (sym (moved ρ c v e)) w }) (inside t ρ v (fst w)) }
       bwd : (ρ : Hs.Env _) → ⟨ Ds.∃[ (λ σ → C (gs σ)) ] ρ ⟩♯ → ⟨ Dt.∃[ C ] (gs ρ) ⟩♯
-      bwd ρ = map♯ λ { (x , w) → g x , subst (λ r → ⟨ C r ⟩♯) (cons-g x ρ) w }
+      bwd ρ = map¬¬ λ { (x , w) → g x , subst (λ r → ⟨ C r ⟩♯) (cons-g x ρ) w }
 
     look-g : ∀ {n} (η : Vec S n) → At′.look (map g η) ≡ gs (As.look η)
     look-g η = funExt λ i → go i η
@@ -100,26 +100,26 @@ module Embedded (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) {ℓK} {K : Ty
 
   opaque
     transfer : ∀ {n} (φ : Formula K n) → Δ₀ φ → (η : Vec S n)
-      → FOL.Semantics.At._⊨_ 𝒯 (sheafTruth (ZFStructure.S 𝒯)) K ιᵀ (map g η) φ ≡ At._⊨_ K ι η φ
+      → FOL.Semantics.At._⊨_ 𝒯 (stableTruth (ZFStructure.S 𝒯)) K ιᵀ (map g η) φ ≡ At._⊨_ K ι η φ
     transfer φ d η = sym (At′.agree φ (map g η)) ∙ cong Dt.⟦ φ ⟧ (look-g η)
       ∙ cong (λ h → h (As.look η)) (preservation Δ₀ obligation d) ∙ As.agree φ η
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Embeddings = Forcing.GroundEmbedding.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
+  private module Embeddings = Forcing.GroundEmbedding.FromZFC 𝒮 model describes using ( module AtGeneric )
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
-    (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
+    (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
-    module Embedding = Embeddings.AtGeneric nr B R z order U generic using ( module AtBase; module Extension )
+    module Embedding = Embeddings.AtGeneric B R z order U generic using ( module AtBase; module Extension )
     module Truth = Embedding.Extension using ( module WithConstants; module WithChoice; sheafQ; ValidName; Carrier; value; structure; extensional; representative; membership )
 
     private
       emptyName : ⊥₀ → Truth.ValidName
       emptyName ()
 
-    module Target = FOL.Semantics.At Truth.structure (sheafTruth _) ⊥₀ (λ c → Truth.value (emptyName c)) using ( _⊨_ )
+    module Target = FOL.Semantics.At Truth.structure (stableTruth _) ⊥₀ (λ c → Truth.value (emptyName c)) using ( _⊨_ )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
@@ -128,11 +128,11 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
       private
         equality : (x y : S) → ZFStructure._≈ˢ_ Truth.structure (embed x) (embed y) ≡ (x ≈ˢ y)
-        equality x y = Ω♯⁺≡ (λ e → equality-realizes x y (Ground.injective x y e))
+        equality x y = Ω♯≡ (λ e → equality-realizes x y (Ground.injective x y e))
           (λ e → cong embed (equality-reflects x y e))
 
-        members : (a : S) (v : Truth.Carrier) → ⟨ Truth.membership v (embed a) ⟩♯ → ∥ Σ[ c ∶ S ] embed c ≡ v ∥♯[ ℓ ]
-        members a v hv = map♯ (λ { (c , _ , e) → c , e }) (subst ⟨_⟩♯ (Ground.membership-reading a v) hv)
+        members : (a : S) (v : Truth.Carrier) → ⟨ Truth.membership v (embed a) ⟩♯ → ⟨ ¬¬♯ (Σ[ c ∶ S ] embed c ≡ v) ⟩♯
+        members a v hv = map¬¬ (λ { (c , _ , e) → c , e }) (subst ⟨_⟩♯ (Ground.membership-reading a v) hv)
 
         module Absolute = Embedded Truth.structure empty (λ c → Truth.value (emptyName c)) embed (λ ())
           Ground.ground-membership equality members using ( transfer )

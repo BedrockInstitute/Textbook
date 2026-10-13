@@ -1,11 +1,10 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; Ω♯⁺≡; isSheaf; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯; Ω♯≡; isSheaf; ⟨_⟩♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.OrdinarySemanticInvariants {ℓ} (𝒜 ℬ : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
+module Forcing.OrdinarySemanticInvariants {ℓ} (𝒜 ℬ : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ)))
   (f : ZFStructure.S 𝒜 → ZFStructure.S ℬ)
   (g : ZFStructure.S ℬ → ZFStructure.S 𝒜)
   (source-roundtrip : (a : ZFStructure.S 𝒜) → g (f a) ≡ a)
@@ -26,8 +25,8 @@ import Forcing.OrdinaryModelTransport
 private
   A = ZFStructure.S 𝒜
 
-  carried : {P Q : Ω♯⁺ ℓ} → ⟨ P ⟩♯ ≡ ⟨ Q ⟩♯ → P ≡ Q
-  carried e = Ω♯⁺≡ (transport e) (transport (sym e))
+  carried : {P Q : Ω♯ (ℓ-suc ℓ)} → ⟨ P ⟩♯ ≡ ⟨ Q ⟩♯ → P ≡ Q
+  carried e = Ω♯≡ (transport e) (transport (sym e))
 private module Transfer = Forcing.OrdinaryModelTransport 𝒜 ℬ f g source-roundtrip target-roundtrip equality membership using ( pure-agreement; module FromZFC )
 
 natural : (ω : A) → Forcing.OrdinaryNaturals.NaturalNumbers 𝒜 ω
@@ -41,7 +40,7 @@ hartogs H X = carried (cong ⟨_⟩♯ (Transfer.pure-agreement (Forcing.Hartogs
 power : (P X : A) → Forcing.PowerSyntax.Power 𝒜 P X ≡ Forcing.PowerSyntax.Power ℬ (f P) (f X)
 power P X = Transfer.pure-agreement (Forcing.PowerSyntax.powerAt 𝒜 zero (suc zero)) (P ∷ X ∷ [])
 
-TargetInjection : (X Y F : A) → Ω♯⁺ ℓ
+TargetInjection : (X Y F : A) → Ω♯ (ℓ-suc ℓ)
 TargetInjection X Y F = Forcing.FunctionSyntax.Injection ℬ (f X) (f Y) (f F)
 
 injection : (X Y F : A) → Forcing.FunctionSyntax.Injection 𝒜 X Y F ≡ TargetInjection X Y F
@@ -60,16 +59,16 @@ cardinal-le : (X Y : A) → Forcing.FunctionSyntax.CardinalLE 𝒜 X Y
   ≡ Forcing.FunctionSyntax.CardinalLE ℬ (f X) (f Y)
 cardinal-le X Y = Transfer.pure-agreement (Forcing.FunctionSyntax.cardinalLEAt 𝒜 zero (suc zero)) (X ∷ Y ∷ [])
 
-module FromZFC (model : Forcing.OrdinaryTheory.OrdinaryZFC 𝒜) (sheafS : isSheaf ℓ A)
-  (target-sheaf : isSheaf ℓ (ZFStructure.S ℬ)) (nr : NullResizing ℓ) where
+module FromZFC (model : Forcing.OrdinaryTheory.OrdinaryZFC 𝒜) (describes : isSheaf (ℓ-suc ℓ) A)
+  (target-sheaf : isSheaf (ℓ-suc ℓ) (ZFStructure.S ℬ)) where
 
   target-model : Forcing.OrdinaryTheory.OrdinaryZFC ℬ
   target-model = Transfer.FromZFC.ordinaryZFC model
 
-  private module SourceNaturals = Forcing.OrdinaryNaturals.FromZFC 𝒜 model sheafS using ( omega-natural; ω )
+  private module SourceNaturals = Forcing.OrdinaryNaturals.FromZFC 𝒜 model describes using ( omega-natural; ω )
   private module TargetNaturals = Forcing.OrdinaryNaturals.FromZFC ℬ target-model target-sheaf using ( natural-unique; omega-natural; ω )
-  private module SourceHartogs = Forcing.OrdinaryHartogs.FromZFC 𝒜 model sheafS nr using ( hartogs; hartogs-law )
-  private module TargetHartogs = Forcing.OrdinaryHartogs.FromZFC ℬ target-model target-sheaf nr using ( hartogs; hartogs-law; hartogs-unique )
+  private module SourceHartogs = Forcing.OrdinaryHartogs.FromZFC 𝒜 model describes using ( hartogs; hartogs-law )
+  private module TargetHartogs = Forcing.OrdinaryHartogs.FromZFC ℬ target-model target-sheaf using ( hartogs; hartogs-law; hartogs-unique )
 
   omega : f SourceNaturals.ω ≡ TargetNaturals.ω
   omega = TargetNaturals.natural-unique (f SourceNaturals.ω) TargetNaturals.ω

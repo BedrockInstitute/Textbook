@@ -44,7 +44,7 @@ for module in sys.argv[1:]:
         str(root / "_build/outcrop-agda/bin/outcrop-agda"),
         "--no-libraries", "--safe", "--cubical", "--guardedness",
         "--no-import-sorts", "-WnoUnsupportedIndexedMatch",
-        "-i", str(root / "_build/next-typecheck/src"),
+        "-i", str(root / "_build/route2-typecheck/src"),
         "-i", str(base), "-i", str(root / "_build/dependencies/cubical-0.9"),
         str(source),
     ]

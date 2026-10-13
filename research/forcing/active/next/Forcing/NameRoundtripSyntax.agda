@@ -1,25 +1,24 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.NameRoundtripSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.NameRoundtripSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; eqForceAt )
 open import Forcing.Names 𝒮 using ( Name; nameAt )
 open import Forcing.NameMapSyntax 𝒮 using ( Mapped; mappedAt )
+open import Forcing.Stable using ( _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Roundtrip : (B R z K J x : S) → Ω♯⁺ ℓ
+Roundtrip : (B R z K J x : S) → Ω♯ (ℓ-suc ℓ)
 Roundtrip B R z K J x = ∀̃[ p ∶ S ] ∀̃[ m ∶ S ] ∀̃[ t ∶ S ]
   Name B x ⇒̃ ((p ∈ˢ B) ⇒̃ (Mapped J x m ⇒̃ (Mapped K m t ⇒̃ EqForce B R z p t x)))
 

@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.SubsetOrder {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.SubsetOrder {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; isSheaf; ⟨_⟩♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡; isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -19,24 +19,24 @@ import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
 import Forcing.BinaryRelations
+open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 reverseSubsetFormula : Formula S 2
 reverseSubsetFormula = ∀̇∈ (var (suc zero)) (var zero ∈̇ var (suc zero))
 
 reverse-subset-reading : (p q : S) → ((p ∷ q ∷ []) ⊨ reverseSubsetFormula) ≡ (q ⊆ˢ p)
-reverse-subset-reading p q = Ω♯⁺≡ (λ h → h) (λ h → h)
+reverse-subset-reading p q = Ω♯≡ (λ h → h) (λ h → h)
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( hasPair; hasPower; hasSeparation; hasUnion )
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models sheafS using ( no-self-member; natural-unique )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasPair; hasPower; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( no-self-member; natural-unique )
   private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
 
   module OnSet (B : S) where
@@ -62,8 +62,8 @@ module FromTheory
     ConditionOrder.zero-only order p hp incoming = ⊥*-rec
       (Naturals.no-self-member B (fst (snd (subst ⟨_⟩♯ (entry-reading p B) incoming))))
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

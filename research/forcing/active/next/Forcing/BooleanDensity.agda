@@ -1,13 +1,12 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 import Forcing.BooleanAlgebra
 
 module Forcing.BooleanDensity
-  {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) (nr : NullResizing ℓ)
+  {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ)))
   (reflect : (x y : ZFStructure.S 𝒮) → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩♯ → x ≡ y)
   (realize : (x y : ZFStructure.S 𝒮) → x ≡ y → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩♯)
   (extensional : {a b : ZFStructure.S 𝒮}
@@ -18,24 +17,22 @@ module Forcing.BooleanDensity
   (Cm : Forcing.BooleanAlgebra.Complement 𝒮 B L)
   (Kc : Forcing.BooleanAlgebra.CodedComplete 𝒮 B L) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( null⇒; null⊥; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+  using ( null⇒; null⊥; ⟨_⟩♯; Ω♯≡ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Pt≡; isSetPt; _≤ᴮ_; ≤ᴮ-refl; ⊆ˢ-trans )
 open import Forcing.BooleanInfinitary 𝒮 extensional B L Cm Kc
-open import Base.ResizedLEM using ( module Classical )
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 import Forcing.BooleanOrder
 import Forcing.ConditionOrder
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-Nonzero : Pt B → Ω♯⁺ ℓ
-Nonzero p = (Zero ⇒ ⊥ {ℓ-suc ℓ}) , null⇒ ℓ Zero ⊥ (null⊥ ℓ)
+Nonzero : Pt B → Ω♯ (ℓ-suc ℓ)
+Nonzero p = (Zero ⇒ ⊥ {ℓ-suc ℓ}) , null⇒ (ℓ-suc ℓ) Zero ⊥ (null⊥ (ℓ-suc ℓ))
   where
   Zero : hProp (ℓ-suc ℓ)
   Zero = (p ≡ ⊥ᴮ) , isSetPt B p ⊥ᴮ
@@ -59,33 +56,33 @@ module AtRelation (R : S)
   below-nonzero : (p q : Pt B) → ⟨ Below B R (fst ⊥ᴮ) (fst p) (fst q) ⟩♯ → ⟨ Nonzero p ⟩♯
   below-nonzero p q h e = fst (snd h) (realize (fst p) (fst ⊥ᴮ) (cong fst e))
 
-  dense-bound : (P : S → Ω♯⁺ ℓ) (p u : Pt B)
+  dense-bound : (P : S → Ω♯ (ℓ-suc ℓ)) (p u : Pt B)
     → ((r : Pt B) → ⟨ P (fst r) ⟩♯ → ⟨ r ≤ᴮ u ⟩♯)
     → ⟨ Dense P (fst p) ⟩♯ → ⟨ p ≤ᴮ u ⟩♯
-  dense-bound P p u upper dense = byCases♯ nr (p ≤ᴮ u) (p ≤ᴮ u) (λ h → h) λ hn → refute λ h → ⊥*-rec (hn h)
+  dense-bound P p u upper dense = byCases (p ≤ᴮ u) (p ≤ᴮ u) (λ h → h) λ hn → refute λ h → ⊥*-rec (hn h)
     where
     difference = p ⊓ᴮ (¬ᴮ u)
 
     refute : (⟨ p ≤ᴮ u ⟩♯ → ⊥₀) → ⟨ p ≤ᴮ u ⟩♯
-    refute hn = recΩ (p ≤ᴮ u)
+    refute hn = rec¬¬ (p ≤ᴮ u)
       (λ { (r , hr , hP) → ⊥*-rec (below-nonzero (r , fst hr) difference hr
         (≤-both-⊥ (r , fst hr) u (upper (r , fst hr) hP)
           (⊆ˢ-trans (below-order (r , fst hr) difference hr) (∧̃-lb₂ p (¬ᴮ u))))) })
       (dense (fst difference) (positive-below difference p
         (λ e → ⊥₀-rec (hn (⊥-as-≤ p u e))) (∧̃-lb₁ p (¬ᴮ u))))
 
-  module OnSet (X : S) (bounded : ⟨ X ⊆ˢ B ⟩♯) (P : S → Ω♯⁺ ℓ)
+  module OnSet (X : S) (bounded : ⟨ X ⊆ˢ B ⟩♯) (P : S → Ω♯ (ℓ-suc ℓ))
     (members : (p : Pt B) → (fst p ∈ˢ X) ≡ P (fst p)) where
 
     sup-dense : ⟨ Lower P ⟩♯ → (p : Pt B)
       → ⟨ p ≤ᴮ supᴮ X bounded ⟩♯ → ⟨ Dense P (fst p) ⟩♯
-    sup-dense lower p hp q hq = byCases♯ nr Target Target (λ h → h) λ hn → impossible λ h → ⊥*-rec (hn h)
+    sup-dense lower p hp q hq = byCases Target Target (λ h → h) λ hn → impossible λ h → ⊥*-rec (hn h)
       where
       qᴮ : Pt B
       qᴮ = q , fst hq
 
-      Target : Ω♯⁺ ℓ
-      Target = ∃̃[ r ∶ S ] Below B R (fst ⊥ᴮ) r q ∧̃ P r
+      Target : Ω♯ (ℓ-suc ℓ)
+      Target = ∃̄[ r ∶ S ] Below B R (fst ⊥ᴮ) r q ∧̃ P r
 
       impossible : (⟨ Target ⟩♯ → ⊥₀) → ⟨ Target ⟩♯
       impossible noTarget = ⊥*-rec (below-nonzero qᴮ p hq zero-q)
@@ -98,7 +95,7 @@ module AtRelation (R : S)
             positive-below (qᴮ ⊓ᴮ u) qᴮ (λ e → ⊥₀-rec (hn e)) (∧̃-lb₁ qᴮ u) ,
             lower (fst u) (fst (qᴮ ⊓ᴮ u)) (snd u)
               (positive-below (qᴮ ⊓ᴮ u) u (λ e → ⊥₀-rec (hn e)) (∧̃-lb₂ qᴮ u))
-              (subst ⟨_⟩♯ (members u) hu) ∣♯)
+              (subst ⟨_⟩♯ (members u) hu) ∣¬¬)
 
         zero-q : qᴮ ≡ ⊥ᴮ
         zero-q = ≤⊥→≡⊥ qᴮ (subst (λ v → ⟨ v ≤ᴮ ⊥ᴮ ⟩♯)
@@ -111,10 +108,10 @@ module AtRelation (R : S)
 
     density-reading : ⟨ Lower P ⟩♯ → (p : Pt B)
       → (p ≤ᴮ supᴮ X bounded) ≡ Dense P (fst p)
-    density-reading lower p = Ω♯⁺≡ (sup-dense lower p) (dense-sup p)
+    density-reading lower p = Ω♯≡ (sup-dense lower p) (dense-sup p)
 
     regular-reading : ⟨ Lower P ⟩♯
       → ((p : Pt B) → ⟨ Dense P (fst p) ⟩♯ → ⟨ P (fst p) ⟩♯)
       → (p : Pt B) → (p ≤ᴮ supᴮ X bounded) ≡ P (fst p)
-    regular-reading lower regular p = density-reading lower p ∙ Ω♯⁺≡
+    regular-reading lower regular p = density-reading lower p ∙ Ω♯≡
       (regular p) (Conditions.dense-intro P lower (fst p) (snd p))

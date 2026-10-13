@@ -1,24 +1,24 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Compatibility.ContinuumSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Compatibility.ContinuumSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax
   using ( Formula; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Compatibility.CardinalSyntax 𝒮
   using ( Ω; ⋀; ⋁; module Ren; IsOmegaφ; IsPowerSetφ; Injectableφ; isOmega; isPowerSet
         ; injectable; IsOmega-bridge; IsPowerSet-bridge; Injectable-bridge; ¬-as-⇒⊥
         ; IsSuccCardinalφ; isSuccCardinal; IsSuccCardinal-bridge )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ¬̃_; _∨̄_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 open Ren using ( ⊨-rename )
@@ -76,13 +76,13 @@ chValue : Ω
 chValue =
   ⋀ S (λ w → ⋀ S (λ p → ((isOmega w) ∧̃ (isPowerSet p w))
     ⇒̃ (⋀ S (λ x → ((injectable w x) ∧̃ (injectable x p))
-         ⇒̃ ((injectable x w) ∨̃ (injectable p x))))))
+         ⇒̃ ((injectable x w) ∨̄ (injectable p x))))))
 
 CH-agrees : ([] ⊨ CHsent) ≡ chValue
-CH-agrees = Ω♯⁺≡ (λ h → h) (λ h → h)
+CH-agrees = Ω♯≡ (λ h → h) (λ h → h)
 
 ¬CH-agrees : ([] ⊨ ¬CHsent) ≡ (¬̃ chValue)
-¬CH-agrees = Ω♯⁺≡ (λ h → h) (λ h → h)
+¬CH-agrees = Ω♯≡ (λ h → h) (λ h → h)
 
 sc-dw : Fin 2 → Fin 3
 sc-dw zero       = zero
@@ -122,4 +122,4 @@ gchωValue =
          ∧̃ ((injectable p d) ∧̃ (injectable d p))))))
 
 GCHω-agrees : ([] ⊨ GCHωsent) ≡ gchωValue
-GCHω-agrees = Ω♯⁺≡ (λ h → h) (λ h → h)
+GCHω-agrees = Ω♯≡ (λ h → h) (λ h → h)

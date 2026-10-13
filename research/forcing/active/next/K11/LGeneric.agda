@@ -1,12 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 
-module K11.LGeneric {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module K11.LGeneric {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 
 open import FOL.ZFStructure using ( ZFStructure )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯ )
 import K11.LCountableTransitive
 import K11.LGroundOperations
 import K11.GenericBridge
@@ -18,13 +19,13 @@ import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryHartogs
 import Forcing.HartogsSyntax
 
-module Ground = K11.LCountableTransitive {ℓ} nr Ω♯r using ( Carrier; structure; sheafS; enumeration; covers )
+module Ground = K11.LCountableTransitive {ℓ} ds Ω♯r using ( Carrier; structure; describes; enumeration; covers )
 
-private module Operations = K11.LGroundOperations {ℓ} nr Ω♯r using ( hasSeparation )
-private module Bridge = K11.GenericBridge Ground.structure Ground.sheafS nr Ground.enumeration Ground.covers using ( module WithSeparation )
+private module Operations = K11.LGroundOperations {ℓ} ds Ω♯r using ( hasSeparation )
+private module Bridge = K11.GenericBridge Ground.structure Ground.describes Ground.enumeration Ground.covers using ( module WithSeparation )
 private module Separated = Bridge.WithSeparation Operations.hasSeparation using ( module AtOrder )
-private module Theory = K11.LGroundTheory {ℓ} nr Ω♯r using ( ordinaryZFC; module WellOrders )
-private module Embeddings = Forcing.GroundEmbedding.FromZFC Ground.structure Theory.ordinaryZFC Ground.sheafS nr using ( module AtGeneric )
+private module Theory = K11.LGroundTheory {ℓ} ds Ω♯r using ( ordinaryZFC; module WellOrders )
+private module Embeddings = Forcing.GroundEmbedding.FromZFC Ground.structure Theory.ordinaryZFC Ground.describes using ( module AtGeneric )
 
 module OnPositiveOrder (B R z : Ground.Carrier)
   (order : Forcing.ConditionOrder.ConditionOrder Ground.structure B R z)
@@ -32,18 +33,18 @@ module OnPositiveOrder (B R z : Ground.Carrier)
 
   open Separated.AtOrder B R z order base base-positive public using ( filter; generic )
 
-  private module Embedded = Embeddings.AtGeneric nr B R z order filter generic using ( module Extension )
+  private module Embedded = Embeddings.AtGeneric B R z order filter generic using ( module Extension )
   module Extension = Embedded.Extension using ( Carrier; structure; sheafQ; module Theory; module WithChoice )
   private module Chosen = Extension.WithChoice Theory.WellOrders.hasWellOrder using ( ordinaryZFC )
 
-  model : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
+  model : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
   model = Extension.structure
 
   model-ordinary-zfc : Extension.Theory.OrdinaryZFC
   model-ordinary-zfc = Chosen.ordinaryZFC
 
   module Naturals = Forcing.OrdinaryNaturals.FromZFC model model-ordinary-zfc Extension.sheafQ using ( omega-natural; ω; natural-unique )
-  module Hartogs = Forcing.OrdinaryHartogs.FromZFC model model-ordinary-zfc Extension.sheafQ nr using ( hartogs; hartogs-law; hartogs-unique )
+  module Hartogs = Forcing.OrdinaryHartogs.FromZFC model model-ordinary-zfc Extension.sheafQ using ( hartogs; hartogs-law; hartogs-unique )
 
   model-hartogs : Extension.Carrier → Extension.Carrier
   model-hartogs = Hartogs.hartogs

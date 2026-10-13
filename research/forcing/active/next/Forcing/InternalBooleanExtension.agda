@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.InternalBooleanExtension {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.InternalBooleanExtension {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.WellOrder 𝒮 using ( subsetAt )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -21,11 +20,10 @@ open import Forcing.BooleanAlgebra 𝒮
 import Forcing.BooleanImplication
 import Forcing.InternalBooleanFilter
 import Forcing.OrdinaryOperations
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -41,7 +39,7 @@ module WithSeparation
       𝒮 reflect extensional separate B L Cm using ( IsFilter; Nonzero; Proper; filterFormula; principal; principal-filter; principal-proper; principal-self; properFormula; module OnSet )
     open Filters using ( IsFilter; Proper; module OnSet )
 
-    MeetBelow : S → S → S → Ω♯⁺ ℓ
+    MeetBelow : S → S → S → Ω♯ (ℓ-suc ℓ)
     MeetBelow s b p = ∀̃[ r ∶ S ] (r ∈ˢ B) ⇒̃
       ((r ⊆ˢ s) ⇒̃ ((r ⊆ˢ b) ⇒̃ (r ⊆ˢ p)))
 
@@ -51,7 +49,7 @@ module WithSeparation
 
     meetBelow-reading : ∀ {n} (s b p : Fin n) (γ : Vec S n)
       → (γ ⊨ meetBelowAt s b p) ≡ MeetBelow (lookup s γ) (lookup b γ) (lookup p γ)
-    meetBelow-reading s b p γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+    meetBelow-reading s b p γ = Ω♯≡ (λ h → h) (λ h → h)
 
     meetBelow-bound : (s b p : Pt B)
       → ⟨ MeetBelow (fst s) (fst b) (fst p) ⟩♯ → ⟨ (s ⊓ᴮ b) ≤ᴮ p ⟩♯
@@ -61,15 +59,15 @@ module WithSeparation
       → ⟨ (s ⊓ᴮ b) ≤ᴮ p ⟩♯ → ⟨ MeetBelow (fst s) (fst b) (fst p) ⟩♯
     meetBelow-from-bound s b p bound r hr rs rb = ⊆ˢ-trans (∧̃-glb s b (r , hr) rs rb) bound
 
-    AdjoinMember : S → S → S → Ω♯⁺ ℓ
-    AdjoinMember F b p = ∃̃[ s ∶ S ] (s ∈ˢ F) ∧̃ MeetBelow s b p
+    AdjoinMember : S → S → S → Ω♯ (ℓ-suc ℓ)
+    AdjoinMember F b p = ∃̄[ s ∶ S ] (s ∈ˢ F) ∧̃ MeetBelow s b p
 
     adjoinAt : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
     adjoinAt F b p = ∃̇∈ (var F) (meetBelowAt zero (suc b) (suc p))
 
     adjoinAt-reading : ∀ {n} (F b p : Fin n) (γ : Vec S n)
       → (γ ⊨ adjoinAt F b p) ≡ AdjoinMember (lookup F γ) (lookup b γ) (lookup p γ)
-    adjoinAt-reading F b p γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+    adjoinAt-reading F b p γ = Ω♯≡ (λ h → h) (λ h → h)
 
     adjoinSchema : Formula S 3
     adjoinSchema = adjoinAt (suc (suc zero)) (suc zero) zero
@@ -95,11 +93,11 @@ module WithSeparation
 
       adjoin-contains : (b : Pt B) → ⟨ F ⊆ˢ adjoin F b ⟩♯
       adjoin-contains b p hp = subst ⟨_⟩♯ (sym (adjoin-reading F b p))
-        (fst filter p hp , ∣ p , hp , (λ r hr rp rb → rp) ∣♯)
+        (fst filter p hp , ∣ p , hp , (λ r hr rp rb → rp) ∣¬¬)
 
       adjoin-generator : (b : Pt B) → ⟨ fst b ∈ˢ adjoin F b ⟩♯
       adjoin-generator b = subst ⟨_⟩♯ (sym (adjoin-reading F b (fst b)))
-        (snd b , ∣ fst ⊤ᴮ , Members.contains-top , (λ r hr rt rb → rb) ∣♯)
+        (snd b , ∣ fst ⊤ᴮ , Members.contains-top , (λ r hr rt rb → rb) ∣¬¬)
 
       adjoin-filter : (b : Pt B) → ⟨ IsFilter (adjoin F b) ⟩♯
       adjoin-filter b = bounded , top , upward , directed
@@ -113,16 +111,16 @@ module WithSeparation
         upward : (p : S) → ⟨ p ∈ˢ adjoin F b ⟩♯ → (q : S)
           → ⟨ q ∈ˢ B ⟩♯ → ⟨ p ⊆ˢ q ⟩♯ → ⟨ q ∈ˢ adjoin F b ⟩♯
         upward p hp q hq pq = subst ⟨_⟩♯ (sym (adjoin-reading F b q))
-          (hq , map♯ (λ { (s , hs , below) → s , hs ,
+          (hq , map¬¬ (λ { (s , hs , below) → s , hs ,
             (λ r hr rs rb → ⊆ˢ-trans (below r hr rs rb) pq) })
             (snd (subst ⟨_⟩♯ (adjoin-reading F b p) hp)))
 
         directed : (p : S) → ⟨ p ∈ˢ adjoin F b ⟩♯ → (q : S)
           → ⟨ q ∈ˢ adjoin F b ⟩♯
-          → ⟨ ∃̃[ r ∶ S ] (r ∈ˢ adjoin F b) ∧̃ ((r ⊆ˢ p) ∧̃ (r ⊆ˢ q)) ⟩♯
-        directed p hp q hq = recΩ (∃̃[ r ∶ S ]
+          → ⟨ ∃̄[ r ∶ S ] (r ∈ˢ adjoin F b) ∧̃ ((r ⊆ˢ p) ∧̃ (r ⊆ˢ q)) ⟩♯
+        directed p hp q hq = rec¬¬ (∃̄[ r ∶ S ]
           (r ∈ˢ adjoin F b) ∧̃ ((r ⊆ˢ p) ∧̃ (r ⊆ˢ q)))
-          (λ { (s , hs , sp) → recΩ (∃̃[ r ∶ S ]
+          (λ { (s , hs , sp) → rec¬¬ (∃̄[ r ∶ S ]
             (r ∈ˢ adjoin F b) ∧̃ ((r ⊆ˢ p) ∧̃ (r ⊆ˢ q)))
             (λ { (t , ht , tq) → finish s hs sp t ht tq })
             (snd (subst ⟨_⟩♯ (adjoin-reading F b q) hq)) })
@@ -130,8 +128,8 @@ module WithSeparation
           where
           finish : (s : S) → ⟨ s ∈ˢ F ⟩♯ → ⟨ MeetBelow s (fst b) p ⟩♯
             → (t : S) → ⟨ t ∈ˢ F ⟩♯ → ⟨ MeetBelow t (fst b) q ⟩♯
-            → ⟨ ∃̃[ r ∶ S ] (r ∈ˢ adjoin F b) ∧̃ ((r ⊆ˢ p) ∧̃ (r ⊆ˢ q)) ⟩♯
-          finish s hs sp t ht tq = ∣ fst w , member , ∧̃-lb₁ p′ q′ , ∧̃-lb₂ p′ q′ ∣♯
+            → ⟨ ∃̄[ r ∶ S ] (r ∈ˢ adjoin F b) ∧̃ ((r ⊆ˢ p) ∧̃ (r ⊆ˢ q)) ⟩♯
+          finish s hs sp t ht tq = ∣ fst w , member , ∧̃-lb₁ p′ q′ , ∧̃-lb₂ p′ q′ ∣¬¬
             where
             s′ = s , fst filter s hs
             t′ = t , fst filter t ht
@@ -144,11 +142,11 @@ module WithSeparation
               (snd w , ∣ fst (s′ ⊓ᴮ t′) , Members.contains-meet s′ t′ hs ht ,
                 (λ r hr rst rb → ∧̃-glb p′ q′ (r , hr)
                   (sp r hr (⊆ˢ-trans rst (∧̃-lb₁ s′ t′)) rb)
-                  (tq r hr (⊆ˢ-trans rst (∧̃-lb₂ s′ t′)) rb)) ∣♯)
+                  (tq r hr (⊆ˢ-trans rst (∧̃-lb₂ s′ t′)) rb)) ∣¬¬)
 
       adjoin-least : (b : Pt B) (G : S) → ⟨ IsFilter G ⟩♯
         → ⟨ F ⊆ˢ G ⟩♯ → ⟨ fst b ∈ˢ G ⟩♯ → ⟨ adjoin F b ⊆ˢ G ⟩♯
-      adjoin-least b G good contains generator p hp = recΩ (p ∈ˢ G)
+      adjoin-least b G good contains generator p hp = rec¬¬ (p ∈ˢ G)
         (λ { (s , hs , below) → Target.contains-upward (s′ s hs ⊓ᴮ b) p′
           (Target.contains-meet (s′ s hs) b (contains s hs) generator)
           (meetBelow-bound (s′ s hs) b p′ below) })
@@ -160,11 +158,11 @@ module WithSeparation
         s′ s hs = s , fst filter s hs
 
       adjoin-fixed : (b : Pt B) → ⟨ fst b ∈ˢ F ⟩♯ → adjoin F b ≡ F
-      adjoin-fixed b hb = extensional (λ p → Ω♯⁺≡
+      adjoin-fixed b hb = extensional (λ p → Ω♯≡
         (adjoin-least b F filter (λ s hs → hs) hb p) (adjoin-contains b p))
 
       adjoin-proper : (b : Pt B) → Proper (adjoin F b) ≡ ((fst (¬ᴮ b) ∈ˢ F) ⇒̃ ⊥̃)
-      adjoin-proper b = Ω♯⁺≡ forward backward
+      adjoin-proper b = Ω♯≡ forward backward
         where
         forward : ⟨ Proper (adjoin F b) ⟩♯ → ⟨ (fst (¬ᴮ b) ∈ˢ F) ⇒̃ ⊥̃ ⟩♯
         forward proper hc = proper
@@ -173,7 +171,7 @@ module WithSeparation
               (adjoin-generator b) (adjoin-contains b (fst (¬ᴮ b)) hc)))
 
         backward : ⟨ (fst (¬ᴮ b) ∈ˢ F) ⇒̃ ⊥̃ ⟩♯ → ⟨ Proper (adjoin F b) ⟩♯
-        backward absent member = recΩ ⊥̃
+        backward absent member = rec¬¬ ⊥̃
           (λ { (s , hs , below) → absent (Members.contains-upward (s′ s hs) (¬ᴮ b) hs
             (∧̃⊥→≤¬ (s′ s hs) b
               (≤⊥→≡⊥ (s′ s hs ⊓ᴮ b) (meetBelow-bound (s′ s hs) b ⊥ᴮ below)))) })
@@ -182,29 +180,29 @@ module WithSeparation
           s′ : (s : S) → ⟨ s ∈ˢ F ⟩♯ → Pt B
           s′ s hs = s , fst filter s hs
 
-    Maximal : S → Ω♯⁺ ℓ
+    Maximal : S → Ω♯ (ℓ-suc ℓ)
     Maximal F = IsFilter F ∧̃ (Proper F ∧̃
       (∀̃[ G ∶ S ] IsFilter G ⇒̃ (Proper G ⇒̃ ((F ⊆ˢ G) ⇒̃ (G ⊆ˢ F)))))
 
-    module WithLEM (nr : NullResizing ℓ) where
+    module WithLEM where
 
       maximal-decides : (F : S) → ⟨ Maximal F ⟩♯
-        → (b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̃ (fst (¬ᴮ b) ∈ˢ F) ⟩♯
-      maximal-decides F maximal b = byCases♯ nr (fst (¬ᴮ b) ∈ˢ F) ((fst b ∈ˢ F) ∨̃ (fst (¬ᴮ b) ∈ˢ F))
-        (λ hc → ∣ inr hc ∣♯) λ absent → ∣ inl
+        → (b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F) ⟩♯
+      maximal-decides F maximal b = byCases (fst (¬ᴮ b) ∈ˢ F) ((fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F))
+        (λ hc → ∣ inr hc ∣¬¬) λ absent → ∣ inl
         (snd (snd maximal) (adjoin F b) (Extension.adjoin-filter b)
           (subst ⟨_⟩♯ (sym (Extension.adjoin-proper b)) absent)
-          (Extension.adjoin-contains b) (fst b) (Extension.adjoin-generator b)) ∣♯
+          (Extension.adjoin-contains b) (fst b) (Extension.adjoin-generator b)) ∣¬¬
         where
         module Extension = OnFilter F (fst maximal) using ( adjoin-contains; adjoin-filter; adjoin-generator; adjoin-proper )
 
     decides-maximal : (F : S) → ⟨ IsFilter F ⟩♯ → ⟨ Proper F ⟩♯
-      → ((b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̃ (fst (¬ᴮ b) ∈ˢ F) ⟩♯) → ⟨ Maximal F ⟩♯
+      → ((b : Pt B) → ⟨ (fst b ∈ˢ F) ∨̄ (fst (¬ᴮ b) ∈ˢ F) ⟩♯) → ⟨ Maximal F ⟩♯
     decides-maximal F filter proper decides = filter , proper , maximal
       where
       maximal : (G : S) → ⟨ IsFilter G ⟩♯ → ⟨ Proper G ⟩♯
         → ⟨ F ⊆ˢ G ⟩♯ → ⟨ G ⊆ˢ F ⟩♯
-      maximal G good properG contains p hp = recΩ (p ∈ˢ F)
+      maximal G good properG contains p hp = rec¬¬ (p ∈ˢ F)
         (λ { (inl member) → member
            ; (inr complement) → ⊥*-rec (properG
                (subst (λ b → ⟨ fst b ∈ˢ G ⟩♯) (¬-∧̃ p′)
@@ -213,7 +211,7 @@ module WithSeparation
         where
         p′ = p , fst good p hp
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasSeparation )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model) Sets.extensional Sets.hasSeparation public

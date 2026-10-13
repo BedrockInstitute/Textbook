@@ -1,47 +1,48 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 
-module K15.LOmegaContinuum {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module K15.LOmegaContinuum {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth; module TruthView )
 import FOL.ZFModel
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; map♯; module Connectives )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-irrefl )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-irrefl )
 open import V.Constructions {ℓ} Ω♯r using ( ω )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; L≡ )
-open import L.Ordinal {ℓ} Ω♯r using ( ω-ord )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; IsOrd; L≡ )
+open import V.Ordinal {ℓ} Ω♯r using ( ω-ord )
 open import L.Cardinal {ℓ} Ω♯r public using ( IsCardinalL; InjL; SuccCardL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Model {ℓ} using ( L⊨ZF )
 open import L.GCH {ℓ} Ω♯r using ( GCHStatement )
-open import L.GCH.Theorem {ℓ} nr Ω♯r using ( L⊨GCH )
+open import L.GCH.Theorem {ℓ} ds Ω♯r using ( L⊨GCH )
 
-open import Compatibility.CardinalSyntax 𝒮ʟ
+open import Compatibility.CardinalSyntax 𝒮̄ʟ
   using ( Ω; ⋁; isOmega; isPowerSet; isSuccCardinal; injectable )
-open import Compatibility.ContinuumSyntax 𝒮ʟ using ( GCHωsent; gchωValue; GCHω-agrees )
+open import Compatibility.ContinuumSyntax 𝒮̄ʟ using ( GCHωsent; gchωValue; GCHω-agrees )
 import K15.PairComparison
 import K15.OrdinalComparison
 import K15.InjectionComparison
 import K15.OmegaPowerComparison
+open import Forcing.Stable using ( _∧̃_; map¬¬ )
 
-open ZFStructure 𝒮ʟ using ( S )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧̃_ )
+open ZFStructure 𝒮̄ʟ using ( S )
+open TruthView 𝒮̃ᵥ (stableTruth V♯) using ( _∈ᵗ_ )
 
-module ModelL = FOL.ZFModel 𝒮ʟ using ( module isZFModel; isZFModel )
+module ModelL = FOL.ZFModel 𝒮̄ʟ stableTruth using ( module isZFModel; isZFModel )
 
-open import FOL.Semantics 𝒮ʟ (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮̄ʟ (stableTruth _) using ( module At )
 open At S (λ x → x) using ( _⊨_ )
 
 private module PC = K15.PairComparison {ℓ} Ω♯r using ( pair-to-pr; pr-to-pair )
 private module OC = K15.OrdinalComparison {ℓ} Ω♯r using ( ord-to; ord-from )
-private module Inj = K15.InjectionComparison {ℓ} nr Ω♯r using ( module Compare )
+private module Inj = K15.InjectionComparison {ℓ} ds Ω♯r using ( module Compare )
 private module Cmp = Inj.Compare PC.pair-to-pr PC.pr-to-pair OC.ord-to OC.ord-from using ( injectable-from; succ-from )
 
 zfL : ModelL.isZFModel
-zfL = L⊨ZF nr Ω♯r
+zfL = L⊨ZF ds Ω♯r
 
 open ModelL.isZFModel zfL using ( 𝒫; hasPower )
 open K15.OmegaPowerComparison {ℓ} Ω♯r public using ( ωʟ-fst; isOmega-pins )
@@ -72,7 +73,7 @@ Target : S → S → Ω
 Target κ p = ⋁ S (λ d → (isSuccCardinal d κ) ∧̃ ((injectable p d) ∧̃ (injectable d p)))
 
 translate : (κ : S) → IsOrd (fst κ) → IsCardinalL κ → (fst κ ∈ᵗ ω → ⊥₀) → ⟨ Target κ (𝒫 κ) ⟩♯
-translate κ oκ card infinite = map♯ step (gch κ oκ card infinite)
+translate κ oκ card infinite = map¬¬ step (gch κ oκ card infinite)
   where
   step : Σ[ δ ∶ S ] (SuccCardL δ κ × InjL (𝒫 κ) δ × InjL δ (𝒫 κ))
        → Σ[ d ∶ S ] ⟨ (isSuccCardinal d κ) ∧̃ ((injectable (𝒫 κ) d) ∧̃ (injectable d (𝒫 κ))) ⟩♯

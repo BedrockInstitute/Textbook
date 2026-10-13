@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.ReplacementImages {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.ReplacementImages {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; MemForce )
 open import Forcing.Names 𝒮 using ( Name; Support )
@@ -22,18 +21,18 @@ import Forcing.ConditionOrder
 import Forcing.FormulaCode
 import Forcing.ReplacementBounds
 import Forcing.SeparationForcing
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
@@ -86,27 +85,27 @@ module WithOperations
              (Renaming.forces-rename imageMap φ (x ∷ y ∷ t ∷ η) (y ∷ x ∷ η)
                (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
 
-        image-reading : (nr : NullResizing ℓ) (t y p : S)
+        image-reading : (t y p : S)
           → Forces (imageFormula φ) (y ∷ t ∷ η) p ≡ Image t y p
-        image-reading nr t y p = Ω♯⁺≡
-          (λ forced q hq → map♯ (λ { (r , hr , found) → r , hr , map♯
+        image-reading t y p = Ω♯≡
+          (λ forced q hq → map¬¬ (λ { (r , hr , found) → r , hr , map¬¬
             (λ { (x , hx , piece) → x , hx , subst ⟨_⟩♯ (body-reading x y t r) piece }) found })
-            (Inference.existential-density nr (body φ) (y ∷ t ∷ η) p forced q hq))
+            (Inference.existential-density (body φ) (y ∷ t ∷ η) p forced q hq))
           (λ image → Inference.existential-from-density (body φ) (y ∷ t ∷ η) p
-            (λ q hq → map♯ (λ { (r , hr , found) → r , hr , map♯
+            (λ q hq → map¬¬ (λ { (r , hr , found) → r , hr , map¬¬
               (λ { (x , hx , piece) → x , hx , subst ⟨_⟩♯ (sym (body-reading x y t r)) piece }) found }) (image q hq)))
 
-        ImageSet : (t s b : S) → Ω♯⁺ ℓ
+        ImageSet : (t s b : S) → Ω♯ (ℓ-suc ℓ)
         ImageSet t s b = ∀̃[ p ∶ S ] Below B R z p b ⇒̃
           (∀̃[ y ∶ S ] Name B y ⇒̃
             ((MemForce B R z p y s ⇒̃ Image t y p) ∧̃ (Image t y p ⇒̃ MemForce B R z p y s)))
 
         private
-          separate-image : (nr : NullResizing ℓ) (t C b : S) → ⟨ Name B t ⟩♯ → ⟨ Name B C ⟩♯
+          separate-image : (t C b : S) → ⟨ Name B t ⟩♯ → ⟨ Name B C ⟩♯
             → ⟨ Actual.BoundedImage t C b ⟩♯
             → (D : S) → ⟨ C ∈ˢ D ⟩♯ → ⟨ Support B D ⟩♯
             → Σ[ s ∶ S ] ⟨ Name B s ∧̃ ImageSet t s b ⟩♯
-          separate-image nr t C b ht hC bounded D hCD supported = s ,
+          separate-image t C b ht hC bounded D hCD supported = s ,
             Separation.Separation.separation-root-name D C (imageFormula φ) (t ∷ η) supported ,
             λ p hp y hy →
               (λ member → snd (subst ⟨_⟩♯ (reading p hp y hy) member)) ,
@@ -119,12 +118,12 @@ module WithOperations
               → MemForce B R z p y s ≡ (MemForce B R z p y C ∧̃ Image t y p)
             reading p hp y hy = Separation.separation-member D C (imageFormula φ) (t ∷ η)
               (named-t t ht) supported hCD p y (fst hp , fst (snd hp)) hy hC
-              ∙ cong (MemForce B R z p y C ∧̃_) (image-reading nr t y p)
+              ∙ cong (MemForce B R z p y C ∧̃_) (image-reading t y p)
 
         abstract
-          image-name : (nr : NullResizing ℓ) (t b : S) → ⟨ Name B t ⟩♯ → ⟨ Positive B z b ⟩♯
-            → ⟨ Functional b ⟩♯ → ⟨ ∃̃[ s ∶ S ] Name B s ∧̃ ImageSet t s b ⟩♯
-          image-name nr t b ht positive functional = recΩ (∃̃[ s ∶ S ] Name B s ∧̃ ImageSet t s b)
-            (λ { (C , hC , bounded) → map♯
-              (λ { (D , hCD , supported) → separate-image nr t C b ht hC bounded D hCD supported }) hC })
-            (Actual.image-bound nr t b ht positive functional)
+          image-name : (t b : S) → ⟨ Name B t ⟩♯ → ⟨ Positive B z b ⟩♯
+            → ⟨ Functional b ⟩♯ → ⟨ ∃̄[ s ∶ S ] Name B s ∧̃ ImageSet t s b ⟩♯
+          image-name t b ht positive functional = rec¬¬ (∃̄[ s ∶ S ] Name B s ∧̃ ImageSet t s b)
+            (λ { (C , hC , bounded) → map¬¬
+              (λ { (D , hCD , supported) → separate-image t C b ht hC bounded D hCD supported }) hC })
+            (Actual.image-bound t b ht positive functional)

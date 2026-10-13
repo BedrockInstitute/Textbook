@@ -1,13 +1,12 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CohenBooleanFibers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CohenBooleanFibers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈ )
 open import Forcing.AxiomSyntax using ( iff )
 open import Forcing.Coding 𝒮 using ( entryAt )
@@ -26,17 +25,16 @@ import Forcing.FormulaInference
 import Forcing.CohenBooleanGraph
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( membership-induction )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( ω )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( ω )
   private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair using ( ordered-pair )
-  private module Graphs = Forcing.CohenBooleanGraph.FromZFC 𝒮 model sheafS nr using ( module Checks; module OnCardinal )
-  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection sheafS using ( module AtOrder )
+  private module Graphs = Forcing.CohenBooleanGraph.FromZFC 𝒮 model describes using ( module Checks; module OnCardinal )
+  private module Quantifiers = Forcing.CheckBounded.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection describes using ( module AtOrder )
   open Graphs public using ( module Checks )
 
   module OnCardinal (κ : S) where
@@ -49,7 +47,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
     module WithConstants {λℓ} (K : Type λℓ) (ν : K → Σ[ t ∶ S ] ⟨ Name B t ⟩♯) where
 
-      private module Entries = Forcing.BooleanEntryValues.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model sheafS nr B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( checked-pair-entry )
+      private module Entries = Forcing.BooleanEntryValues.FromZFC.AtAlgebra.WithBase.WithConstants 𝒮 model describes B Algebra.lattice Algebra.complement Algebra.complete R reading b hb K ν using ( checked-pair-entry )
       private module Quantified = Quantifiers.AtOrder.WithConstants B R z order K (λ c → fst (ν c)) (λ c → snd (ν c)) using ( module AtTerm )
       private module Inference = Forcing.FormulaInference.AtOrder.WithConstants 𝒮 B R z order K (λ c → fst (ν c)) using ( implication-intro; module Compiled )
       module Compiled = Inference.Compiled using ( Forces; eq-reading; mem-reading )

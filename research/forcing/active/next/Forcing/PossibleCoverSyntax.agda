@@ -1,19 +1,18 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.PossibleCoverSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.PossibleCoverSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading; binary; binary-reading )
 open import Forcing.PossibleValueSyntax 𝒮 using ( Collision; Possible; collisionAt; possibleAt )
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -56,5 +55,5 @@ coverFormula B R z b f p A = unary coverSchema (B ∷ R ∷ z ∷ b ∷ f ∷ p 
 
 cover-reading : (B R z b f p A y : S)
   → ((y ∷ []) ⊨ coverFormula B R z b f p A)
-    ≡ (∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ Possible B R z b f p y x)
+    ≡ (∃̄[ x ∶ S ] (x ∈ˢ A) ∧̃ Possible B R z b f p y x)
 cover-reading B R z b f p A y = unary-reading coverSchema (B ∷ R ∷ z ∷ b ∷ f ∷ p ∷ A ∷ []) y

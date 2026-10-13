@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.ValueLaws {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.ValueLaws {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives )
-open import Base.Resizing using ( NullResizing )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; MemForce; EqForce )
 open import Forcing.Names 𝒮 using ( Name )
@@ -23,30 +22,30 @@ import Forcing.BooleanPredicateClauses
 import Forcing.Doctrine.Regular
 import Forcing.Values.Boolean
 import Compatibility.FormulaLaws
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
   (extensional : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private
     module Booleans = Forcing.Values.Boolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
     module Atomics = Forcing.AtomicBoolean.WithOperations 𝒮 reflect realize extensional pairing separate unite power using ( module AtAlgebra )
 
-  module AtAlgebra (nr : NullResizing ℓ) (B : S) (L : Lattice B) (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
+  module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ∧̃ ((q ∈ˢ B) ∧̃ (p ⊆ˢ q)))) where
 
     open Forcing.BooleanImplication 𝒮 extensional B L Cm
       using ( ⊥ᴮ; _⊓ᴮ_; _⊔ᴮ_; ¬ᴮ_; _⇒̃ᴮ_; ∧̃-lb₁; ∧̃-lb₂; ∧̃-glb; ≤⊥→≡⊥; ≤-both-⊥; ∧̃⊥→≤¬; De-Morgan-∨̃; ¬ᴮ-invol; ⇒̃ᴮ-curry; ⇒̃ᴮ-mp )
-    module Atomic = Atomics.AtAlgebra nr B L Cm Kc R reading using ( equality; membership; membership-reading; name-equality-reading )
+    module Atomic = Atomics.AtAlgebra B L Cm Kc R reading using ( equality; membership; membership-reading; name-equality-reading )
     module Interface = Compatibility.FormulaLaws.AtAlgebra 𝒮 extensional B L Cm (Name B) using ( Name; Src; Env; module AtValues )
     open Interface using ( Src; Env )
 
@@ -54,8 +53,8 @@ module WithOperations
     noName ()
 
     private
-      module Predicates = Forcing.BooleanPredicateClauses 𝒮 nr reflect realize extensional B L Cm Kc R reading using ( positive-bound; module Density; module Relation )
-      module Algebra = Booleans.AtAlgebra nr B L Cm Kc R reading using ( module WithConstants )
+      module Predicates = Forcing.BooleanPredicateClauses 𝒮 reflect realize extensional B L Cm Kc R reading using ( positive-bound; module Density; module Relation )
+      module Algebra = Booleans.AtAlgebra B L Cm Kc R reading using ( module WithConstants )
       module Coded = Algebra.WithConstants (⊥* {ℓ}) noName using ( ⟦_⟧ᴾ; _∋_; value; value-in; value-out; code-ext; codes; value-∃-ub; value-∃-lub; value-∀-lb; value-∀-glb; module G )
       module D = Forcing.Doctrine.Regular (Coded.G.Logic.Ground.frame (⊥* {ℓ}) noName) using ( ∃ᶠ; ∀ᶠ )
       open Coded.G.Logic using ( Cond )
@@ -74,10 +73,10 @@ module WithOperations
       le : (u v : Pt B) → ((c : Cond) → ⟨ u ∋ c ⟩♯ → ⟨ v ∋ c ⟩♯) → ⟨ u ≤ᴮ v ⟩♯
       le u v h = Predicates.positive-bound u v λ p hp → h (fst p , snd p , λ e → hp (Pt≡ (reflect (fst p) (fst ⊥ᴮ) e)))
 
-      clash : (w : Pt B) (d c : Cond) → ⟨ Below B R (fst ⊥ᴮ) (fst d) (fst c) ⟩♯ → ⟨ w ∋ d ⟩♯ → ⟨ pt d ≤ᴮ (¬ᴮ w) ⟩♯ → ⟨ ⊥̃ ⟩♯
+      clash : (w : Pt B) (d c : Cond) → ⟨ Below B R (fst ⊥ᴮ) (fst d) (fst c) ⟩♯ → ⟨ w ∋ d ⟩♯ → ⟨ pt d ≤ᴮ (¬ᴮ w) ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
       clash w d c b m k = below-nonzero (pt d) (pt c) b (≤-both-⊥ (pt d) w m k)
 
-      refute : (u : Pt B) (c : Cond) → ((d : Cond) → ⟨ Below B R (fst ⊥ᴮ) (fst d) (fst c) ⟩♯ → ⟨ u ∋ d ⟩♯ → ⟨ ⊥̃ ⟩♯)
+      refute : (u : Pt B) (c : Cond) → ((d : Cond) → ⟨ Below B R (fst ⊥ᴮ) (fst d) (fst c) ⟩♯ → ⟨ u ∋ d ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯)
         → ⟨ pt c ≤ᴮ (¬ᴮ u) ⟩♯
       refute u c h = ∧̃⊥→≤¬ (pt c) u (≤⊥→≡⊥ (pt c ⊓ᴮ u) (le (pt c ⊓ᴮ u) ⊥ᴮ λ d m → ⊥*-rec
         (h d (positive-below (pt d) (pt c) (nonzero d) (⊆ˢ-trans m (∧̃-lb₁ (pt c) u))) (⊆ˢ-trans m (∧̃-lb₂ (pt c) u)))))

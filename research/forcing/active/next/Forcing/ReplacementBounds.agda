@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.ReplacementBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.ReplacementBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.Names 𝒮 using ( Name; Support )
@@ -25,18 +24,18 @@ import Forcing.FormulaTransport
 import Forcing.AtomicEquivalence
 import Forcing.FormulaRegularity
 import Forcing.ConditionOrder
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
@@ -69,18 +68,18 @@ module WithOperations
 
         private module Pools = Candidates.AtFormula φ η using ( Pool; pool-witness; supported-pool )
 
-        Functional : S → Ω♯⁺ ℓ
+        Functional : S → Ω♯ (ℓ-suc ℓ)
         Functional b = ∀̃[ p ∶ S ] Below B R z p b ⇒̃
           (∀̃[ x ∶ S ] Name B x ⇒̃ (∀̃[ y ∶ S ] Name B y ⇒̃ (∀̃[ v ∶ S ] Name B v ⇒̃
             (Forces φ (y ∷ x ∷ η) p ⇒̃ (Forces φ (v ∷ x ∷ η) p ⇒̃ EqForce B R z p y v)))))
 
-        ImageWitness : (t y p : S) → Ω♯⁺ ℓ
-        ImageWitness t y p = ∃̃[ x ∶ S ] Name B x ∧̃ (MemForce B R z p x t ∧̃ Forces φ (y ∷ x ∷ η) p)
+        ImageWitness : (t y p : S) → Ω♯ (ℓ-suc ℓ)
+        ImageWitness t y p = ∃̄[ x ∶ S ] Name B x ∧̃ (MemForce B R z p x t ∧̃ Forces φ (y ∷ x ∷ η) p)
 
-        Image : (t y p : S) → Ω♯⁺ ℓ
+        Image : (t y p : S) → Ω♯ (ℓ-suc ℓ)
         Image t y p = Conditions.Dense (ImageWitness t y) p
 
-        BoundedImage : (t C b : S) → Ω♯⁺ ℓ
+        BoundedImage : (t C b : S) → Ω♯ (ℓ-suc ℓ)
         BoundedImage t C b = ∀̃[ p ∶ S ] Below B R z p b ⇒̃
           (∀̃[ y ∶ S ] Name B y ⇒̃ (Image t y p ⇒̃ MemForce B R z p y C))
 
@@ -112,28 +111,28 @@ module WithOperations
             → ⟨ MemForce B R z p y (Root.collectionRoot b) ⟩♯
           single-image-member b positive functional p x y hp hx hy member body =
             Atomic.Regularity.membership-dense y (Root.collectionRoot b) p (fst hp)
-              (λ q hq → recΩ (target q)
-                (λ { (r , children) → recΩ (target q)
-                  (λ { (a , weights) → recΩ (target q)
+              (λ q hq → rec¬¬ (target q)
+                (λ { (r , children) → rec¬¬ (target q)
+                  (λ { (a , weights) → rec¬¬ (target q)
                     (λ { (c , hr , entry , hrc , equal) → follow q hq r a c hr entry equal }) weights }) children })
                 (snd member q hq))
             where
-            target : S → Ω♯⁺ ℓ
-            target q = ∃̃[ r ∶ S ] Below B R z r q ∧̃ MemForce B R z r y (Root.collectionRoot b)
+            target : S → Ω♯ (ℓ-suc ℓ)
+            target q = ∃̄[ r ∶ S ] Below B R z r q ∧̃ MemForce B R z r y (Root.collectionRoot b)
 
             follow : (q : S) → ⟨ Below B R z q p ⟩♯ → (r a c : S)
               → ⟨ Below B R z r q ⟩♯ → ⟨ Entry a c t ⟩♯ → ⟨ EqForce B R z r x a ⟩♯
               → ⟨ target q ⟩♯
-            follow q hq r a c hr entry equal = map♯
+            follow q hq r a c hr entry equal = map¬¬
               (λ { (v , hvF , hv , selected) → r , hr , Root.witness-member b y r
                 (fst positive) (fst hr) (snd (snd hrb)) hy
-                ∣ v , hvF , functional r hrb a ha y hy v hv body-a selected ∣♯ })
+                ∣ v , hvF , functional r hrb a ha y hy v hv body-a selected ∣¬¬ })
               (Pools.pool-witness A F pool a r y (fst info) (fst hr) hy body-a)
               where
               info : ⟨ (a ∈ˢ A) ∧̃ (c ∈ˢ B) ⟩♯
               info = Names.support-entry B A t a c supported htA entry
               ha : ⟨ Name B a ⟩♯
-              ha = ∣ A , fst info , supported ∣♯
+              ha = ∣ A , fst info , supported ∣¬¬
               hrp : ⟨ Below B R z r p ⟩♯
               hrp = Conditions.below-trans p q r (fst hp) hr hq
               hrb : ⟨ Below B R z r b ⟩♯
@@ -146,24 +145,24 @@ module WithOperations
             → ⟨ BoundedImage t (Root.collectionRoot b) b ⟩♯
           bounded-image b positive functional p hp y hy image =
             Atomic.Regularity.membership-dense y (Root.collectionRoot b) p (fst hp)
-              (λ q hq → recΩ (target q)
-                (λ { (r , hr , found) → map♯
+              (λ q hq → rec¬¬ (target q)
+                (λ { (r , hr , found) → map¬¬
                   (λ { (x , hx , member , body) → r , hr , single-image-member b positive functional r x y
                     (Conditions.below-trans b p r (fst positive)
                       (Conditions.below-trans p q r (fst hp) hr hq) hp) hx hy member body }) found })
                 (image q hq))
             where
-            target : S → Ω♯⁺ ℓ
-            target q = ∃̃[ r ∶ S ] Below B R z r q ∧̃ MemForce B R z r y (Root.collectionRoot b)
+            target : S → Ω♯ (ℓ-suc ℓ)
+            target q = ∃̄[ r ∶ S ] Below B R z r q ∧̃ MemForce B R z r y (Root.collectionRoot b)
 
         abstract
-          image-bound : (nr : NullResizing ℓ) (t b : S) → ⟨ Name B t ⟩♯ → ⟨ Positive B z b ⟩♯
-            → ⟨ Functional b ⟩♯ → ⟨ ∃̃[ C ∶ S ] Name B C ∧̃ BoundedImage t C b ⟩♯
-          image-bound nr t b ht positive functional = recΩ (∃̃[ C ∶ S ] Name B C ∧̃ BoundedImage t C b)
-            (λ { (A , htA , supported) → recΩ (∃̃[ C ∶ S ] Name B C ∧̃ BoundedImage t C b)
-              (λ { (F , pool , supports) → map♯
+          image-bound : (t b : S) → ⟨ Name B t ⟩♯ → ⟨ Positive B z b ⟩♯
+            → ⟨ Functional b ⟩♯ → ⟨ ∃̄[ C ∶ S ] Name B C ∧̃ BoundedImage t C b ⟩♯
+          image-bound t b ht positive functional = rec¬¬ (∃̄[ C ∶ S ] Name B C ∧̃ BoundedImage t C b)
+            (λ { (A , htA , supported) → rec¬¬ (∃̄[ C ∶ S ] Name B C ∧̃ BoundedImage t C b)
+              (λ { (F , pool , supports) → map¬¬
                 (λ { (D , bounded , closed) → assemble A htA supported F pool D bounded closed }) supports })
-              (Pools.supported-pool nr A) }) ht
+              (Pools.supported-pool A) }) ht
             where
             assemble : (A : S) (htA : ⟨ t ∈ˢ A ⟩♯) (supported : ⟨ Support B A ⟩♯)
               (F : S) (pool : ⟨ Pools.Pool A F ⟩♯)

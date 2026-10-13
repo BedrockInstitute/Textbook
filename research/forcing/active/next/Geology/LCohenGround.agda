@@ -1,21 +1,22 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 
-module Geology.LCohenGround {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module Geology.LCohenGround {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 
 open import FOL.ZFStructure using ( ZFStructure )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 import K11.LCohen
 import Geology.CohenGround
 import Forcing.OrdinalSyntax
+open import Forcing.Stable using ( ⊥̃ )
 
-private module Original = K11.LCohen {ℓ} nr Ω♯r using ( first-hartogs; first-hartogs-reading; second-hartogs; second-hartogs-reading; module Generic; module Ground; module Theory )
+private module Original = K11.LCohen {ℓ} ds Ω♯r using ( first-hartogs; first-hartogs-reading; second-hartogs; second-hartogs-reading; module Generic; module Ground; module Theory )
 open ZFStructure Original.Ground.structure using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-private module Instance = Geology.CohenGround.FromZFC Original.Ground.structure Original.Theory.ordinaryZFC Original.Ground.sheafS nr using ( module OnCardinal )
+private module Instance = Geology.CohenGround.FromZFC Original.Ground.structure Original.Theory.ordinaryZFC Original.Ground.describes using ( module OnCardinal )
 module Extension = Instance.OnCardinal.AtGeneric Original.second-hartogs Original.Generic.filter Original.Generic.generic using ( Ground; embed; generic-set; generic-not-ground; ground-definable; proper-ground; _⊨ⱽ_ )
 
 private
@@ -30,5 +31,5 @@ private
 
 open Extension public using ( Ground; embed; generic-set; ground-definable; _⊨ⱽ_ )
 
-generic-not-ground : ⟨ Ground generic-set ⟩♯ → ⟨ ⊥̃ ⟩♯
+generic-not-ground : ⟨ Ground generic-set ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
 generic-not-ground = Extension.generic-not-ground Original.first-hartogs first-below-second

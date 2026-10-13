@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CheckRecursion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CheckRecursion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; unary; unary-reading; binary; binary-reading )
 open import Forcing.CheckSyntax 𝒮 using ( Weighted; Step; Graph; Check; weightedAt; graphAt; checkAt )
 open import Forcing.EntryInduction 𝒮 using ( MembershipInduction )
@@ -22,15 +22,15 @@ import Forcing.GraphOperations
 import Forcing.NameWeights
 
 open import Forcing.Extraction 𝒮 using ( rec≡ )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Body : S → S → S → Ω♯⁺ ℓ
-Body b x p = ∃̃[ y ∶ S ] (y ∈ˢ x) ∧̃ (∃̃[ s ∶ S ] Check b y s ∧̃ KPair p s b)
+Body : S → S → S → Ω♯ (ℓ-suc ℓ)
+Body b x p = ∃̄[ y ∶ S ] (y ∈ˢ x) ∧̃ (∃̄[ s ∶ S ] Check b y s ∧̃ KPair p s b)
 
-Unique : S → S → Ω♯⁺ ℓ
+Unique : S → S → Ω♯ (ℓ-suc ℓ)
 Unique b x = ∀̃[ s ∶ S ] ∀̃[ t ∶ S ] (Check b x s ∧̃ Check b x t) ⇒̃ (s ≈ˢ t)
 
 private
@@ -59,20 +59,20 @@ module WithInduction
   unique b x s t hs ht = reflect s t (all x s t (hs , ht))
     where
     step : (x : S) → ((y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ Unique b y ⟩♯) → ⟨ Unique b x ⟩♯
-    step x ih s t (hs , ht) = recΩ (s ≈ˢ t)
-      (λ { (F , goodF , rootF) → recΩ (s ≈ˢ t)
+    step x ih s t (hs , ht) = rec¬¬ (s ≈ˢ t)
+      (λ { (F , goodF , rootF) → rec¬¬ (s ≈ˢ t)
         (λ { (G , goodG , rootG) → realize s t (extensional
-          (λ p → Ω♯⁺≡ (into F G s t goodF goodG rootF rootG p)
+          (λ p → Ω♯≡ (into F G s t goodF goodG rootF rootG p)
             (into G F t s goodG goodF rootG rootF p))) }) ht }) hs
       where
       into : (F G s t : S) → ⟨ Graph b F ⟩♯ → ⟨ Graph b G ⟩♯
         → ⟨ Entry x s F ⟩♯ → ⟨ Entry x t G ⟩♯ → (p : S) → ⟨ p ∈ˢ s ⟩♯ → ⟨ p ∈ˢ t ⟩♯
-      into F G s t goodF goodG rootF rootG p hp = recΩ (p ∈ˢ t)
-        (λ { (y , hy , outputs) → recΩ (p ∈ˢ t)
-          (λ { (a , ha , pair) → recΩ (p ∈ˢ t)
+      into F G s t goodF goodG rootF rootG p hp = rec¬¬ (p ∈ˢ t)
+        (λ { (y , hy , outputs) → rec¬¬ (p ∈ˢ t)
+          (λ { (a , ha , pair) → rec¬¬ (p ∈ˢ t)
             (λ { (c , hc) → snd (snd (snd goodG x t rootG) p)
               ∣ y , hy , ∣ c , hc , subst (λ w → ⟨ KPair p w b ⟩♯)
-                (reflect a c (ih y hy a c (∣ F , goodF , ha ∣♯ , ∣ G , goodG , hc ∣♯))) pair ∣♯ ∣♯ })
+                (reflect a c (ih y hy a c (∣ F , goodF , ha ∣¬¬ , ∣ G , goodG , hc ∣¬¬))) pair ∣¬¬ ∣¬¬ })
             (fst (snd goodG x t rootG) y hy) }) outputs })
         (fst (snd (snd goodF x s rootF) p) hp)
 
@@ -82,31 +82,31 @@ module WithInduction
         (step y (λ z hz → subst ⟨_⟩♯ (unique-reading b z) (ih z hz)))) x)
 
   member-out : (b x t p : S) → ⟨ Check b x t ⟩♯ → ⟨ p ∈ˢ t ⟩♯ → ⟨ Body b x p ⟩♯
-  member-out b x t p c hp = recΩ (Body b x p)
-    (λ { (F , good , root) → map♯ (λ { (y , hy , outputs) → y , hy ,
-      map♯ (λ { (s , entry , pair) → s , ∣ F , good , entry ∣♯ , pair }) outputs })
+  member-out b x t p c hp = rec¬¬ (Body b x p)
+    (λ { (F , good , root) → map¬¬ (λ { (y , hy , outputs) → y , hy ,
+      map¬¬ (λ { (s , entry , pair) → s , ∣ F , good , entry ∣¬¬ , pair }) outputs })
       (fst (snd (snd good x t root) p) hp) }) c
 
   member-in : (b x t p : S) → ⟨ Check b x t ⟩♯ → ⟨ Body b x p ⟩♯ → ⟨ p ∈ˢ t ⟩♯
-  member-in b x t p c body = recΩ (p ∈ˢ t)
-    (λ { (F , good , root) → recΩ (p ∈ˢ t)
-      (λ { (y , hy , outputs) → recΩ (p ∈ˢ t)
-        (λ { (s , checked , pair) → recΩ (p ∈ˢ t)
+  member-in b x t p c body = rec¬¬ (p ∈ˢ t)
+    (λ { (F , good , root) → rec¬¬ (p ∈ˢ t)
+      (λ { (y , hy , outputs) → rec¬¬ (p ∈ˢ t)
+        (λ { (s , checked , pair) → rec¬¬ (p ∈ˢ t)
           (λ { (a , entry) → snd (snd (snd good x t root) p)
             ∣ y , hy , ∣ a , entry , subst (λ w → ⟨ KPair p w b ⟩♯)
-              (unique b y s a checked ∣ F , good , entry ∣♯) pair ∣♯ ∣♯ })
+              (unique b y s a checked ∣ F , good , entry ∣¬¬) pair ∣¬¬ ∣¬¬ })
           (fst (snd good x t root) y hy) }) outputs }) body }) c
 
   member-reading : (b x t p : S) → ⟨ Check b x t ⟩♯ → (p ∈ˢ t) ≡ Body b x p
-  member-reading b x t p checked = Ω♯⁺≡
+  member-reading b x t p checked = Ω♯≡
     (member-out b x t p checked) (member-in b x t p checked)
 
   module WithOperations
-    (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+    (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
     (separate : (a : S) (φ : Formula S 1)
       → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
     (unite : (a : S)
-      → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+      → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
     (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
     (collect : HasCollection) where
 
@@ -121,23 +121,23 @@ module WithInduction
     union-good : (b C : S) → ((F : S) → ⟨ F ∈ˢ C ⟩♯ → ⟨ Graph b F ⟩♯)
       → ⟨ Graph b (Sets.union C) ⟩♯
     union-good b C good =
-      (λ p hp → recΩ (∃̃[ x ∶ S ] ∃̃[ t ∶ S ] KPair p x t)
+      (λ p hp → rec¬¬ (∃̄[ x ∶ S ] ∃̄[ t ∶ S ] KPair p x t)
         (λ { (F , hF , hp) → fst (good F hF) p hp }) (subst ⟨_⟩♯ (Sets.union-reading C p) hp)) ,
-      λ x t root → recΩ (Step b (Sets.union C) x t)
+      λ x t root → rec¬¬ (Step b (Sets.union C) x t)
         (λ { (F , hF , rootF) →
-          (λ y hy → map♯ (λ { (s , entry) → s , union-entry-in C y s ∣ F , hF , entry ∣♯ })
+          (λ y hy → map¬¬ (λ { (s , entry) → s , union-entry-in C y s ∣ F , hF , entry ∣¬¬ })
             (fst (snd (good F hF) x t rootF) y hy)) ,
           (λ p →
-            (λ hp → map♯ (λ { (y , hy , outputs) → y , hy , map♯
-              (λ { (s , entry , pair) → s , union-entry-in C y s ∣ F , hF , entry ∣♯ , pair }) outputs })
+            (λ hp → map¬¬ (λ { (y , hy , outputs) → y , hy , map¬¬
+              (λ { (s , entry , pair) → s , union-entry-in C y s ∣ F , hF , entry ∣¬¬ , pair }) outputs })
               (fst (snd (snd (good F hF) x t rootF) p) hp)) ,
-            recΩ (p ∈ˢ t) (λ { (y , hy , outputs) → recΩ (p ∈ˢ t)
-              (λ { (s , entry , pair) → recΩ (p ∈ˢ t)
-                (λ { (H , hH , entryH) → recΩ (p ∈ˢ t)
+            rec¬¬ (p ∈ˢ t) (λ { (y , hy , outputs) → rec¬¬ (p ∈ˢ t)
+              (λ { (s , entry , pair) → rec¬¬ (p ∈ˢ t)
+                (λ { (H , hH , entryH) → rec¬¬ (p ∈ˢ t)
                   (λ { (a , entryF) → snd (snd (snd (good F hF) x t rootF) p)
                     ∣ y , hy , ∣ a , entryF , subst (λ w → ⟨ KPair p w b ⟩♯)
-                      (unique b y s a ∣ H , good H hH , entryH ∣♯ ∣ F , good F hF , entryF ∣♯)
-                      pair ∣♯ ∣♯ }) (fst (snd (good F hF) x t rootF) y hy) })
+                      (unique b y s a ∣ H , good H hH , entryH ∣¬¬ ∣ F , good F hF , entryF ∣¬¬)
+                      pair ∣¬¬ ∣¬¬ }) (fst (snd (good F hF) x t rootF) y hy) })
                 (union-entry-out C y s entry) }) outputs })) })
         (union-entry-out C x t root)
 
@@ -145,48 +145,48 @@ module WithInduction
       open Graphs using ( insert; insert-reading; inserted-entry )
 
       step-unique : (b F x s t : S) → ⟨ Step b F x s ⟩♯ → ⟨ Step b F x t ⟩♯ → s ≡ t
-      step-unique b F x s t hs ht = extensional (λ p → Ω♯⁺≡
+      step-unique b F x s t hs ht = extensional (λ p → Ω♯≡
         (λ hp → snd (snd ht p) (fst (snd hs p) hp))
         (λ hp → snd (snd hs p) (fst (snd ht p) hp)))
 
     adjoin : (b F x t : S) → ⟨ Graph b F ⟩♯ → ⟨ Step b F x t ⟩♯ → ⟨ Check b x t ⟩♯
     adjoin b F x t good next = ∣ G , graph ,
       subst ⟨_⟩♯ (sym (inserted-entry F x t x t))
-        ∣ inr (realize x x refl , realize t t refl) ∣♯ ∣♯
+        ∣ inr (realize x x refl , realize t t refl) ∣¬¬ ∣¬¬
       where
       p = Pairing.ordered x t
       G = insert F p
 
       old : (y s : S) → ⟨ Entry y s F ⟩♯ → ⟨ Entry y s G ⟩♯
-      old y s entry = subst ⟨_⟩♯ (sym (inserted-entry F x t y s)) ∣ inl entry ∣♯
+      old y s entry = subst ⟨_⟩♯ (sym (inserted-entry F x t y s)) ∣ inl entry ∣¬¬
 
       agrees : (y s a : S) → ⟨ Entry y s G ⟩♯ → ⟨ Entry y a F ⟩♯ → s ≡ a
       agrees y s a hs ha = rec≡ reflect realize
-        (λ { (inl entry) → unique b y s a ∣ F , good , entry ∣♯ ∣ F , good , ha ∣♯
+        (λ { (inl entry) → unique b y s a ∣ F , good , entry ∣¬¬ ∣ F , good , ha ∣¬¬
            ; (inr (yx , st)) → reflect s t st ∙ step-unique b F x t a next
                (snd good x a (subst (λ v → ⟨ Entry v a F ⟩♯) (reflect y x yx) ha)) })
         (subst ⟨_⟩♯ (inserted-entry F x t y s) hs)
 
       lifted : (y s : S) → ⟨ Step b F y s ⟩♯ → ⟨ Step b G y s ⟩♯
       lifted y s local =
-        (λ z hz → map♯ (λ { (a , ha) → a , old z a ha }) (fst local z hz)) ,
+        (λ z hz → map¬¬ (λ { (a , ha) → a , old z a ha }) (fst local z hz)) ,
         λ q →
-          (λ hq → map♯ (λ { (z , hz , outputs) → z , hz , map♯
+          (λ hq → map¬¬ (λ { (z , hz , outputs) → z , hz , map¬¬
             (λ { (a , ha , pair) → a , old z a ha , pair }) outputs }) (fst (snd local q) hq)) ,
-          recΩ (q ∈ˢ s) (λ { (z , hz , outputs) → recΩ (q ∈ˢ s)
-            (λ { (a , ha , pair) → recΩ (q ∈ˢ s)
+          rec¬¬ (q ∈ˢ s) (λ { (z , hz , outputs) → rec¬¬ (q ∈ˢ s)
+            (λ { (a , ha , pair) → rec¬¬ (q ∈ˢ s)
               (λ { (c , hc) → snd (snd local q) ∣ z , hz , ∣ c , hc ,
-                subst (λ w → ⟨ KPair q w b ⟩♯) (agrees z a c ha hc) pair ∣♯ ∣♯ })
+                subst (λ w → ⟨ KPair q w b ⟩♯) (agrees z a c ha hc) pair ∣¬¬ ∣¬¬ })
               (fst local z hz) }) outputs })
 
       graph : ⟨ Graph b G ⟩♯
       graph =
-        (λ q hq → recΩ (∃̃[ y ∶ S ] ∃̃[ s ∶ S ] KPair q y s)
+        (λ q hq → rec¬¬ (∃̄[ y ∶ S ] ∃̄[ s ∶ S ] KPair q y s)
           (λ { (inl hq) → fst good q hq
              ; (inr equal) → ∣ x , ∣ t , subst (λ w → ⟨ KPair w x t ⟩♯)
-                 (sym (reflect q p equal)) (Pairing.ordered-pair x t) ∣♯ ∣♯ })
+                 (sym (reflect q p equal)) (Pairing.ordered-pair x t) ∣¬¬ ∣¬¬ })
           (subst ⟨_⟩♯ (insert-reading F p q) hq)) ,
-        λ y s entry → recΩ (Step b G y s)
+        λ y s entry → rec¬¬ (Step b G y s)
           (λ { (inl oldEntry) → lifted y s (snd good y s oldEntry)
              ; (inr (yx , st)) → subst2 (λ a v → ⟨ Step b G a v ⟩♯)
                  (sym (reflect y x yx)) (sym (reflect s t st)) (lifted x t next) })
@@ -207,7 +207,7 @@ module WithInduction
       graphsFormula b = binary graphsSchema (b ∷ [])
 
       graphs-reading : (b F y : S)
-        → ((F ∷ y ∷ []) ⊨ graphsFormula b) ≡ (Graph b F ∧̃ (∃̃[ t ∶ S ] Entry y t F))
+        → ((F ∷ y ∷ []) ⊨ graphsFormula b) ≡ (Graph b F ∧̃ (∃̄[ t ∶ S ] Entry y t F))
       graphs-reading b F y = binary-reading graphsSchema (b ∷ []) F y
 
       weightedFormula : S → S → S → Formula S 1
@@ -224,16 +224,16 @@ module WithInduction
     step-name-reading : (b F x p : S) → (p ∈ˢ stepName b F x) ≡ Weighted b F x p
     step-name-reading b F x p = ℩-spec supplier p
       ∙ cong ((p ∈ˢ pool) ∧̃_) (weightedFormula-reading b F x p)
-      ∙ Ω♯⁺≡ snd (λ h → bounded h , h)
+      ∙ Ω♯≡ snd (λ h → bounded h , h)
       where
       pool = Products.cartesian (Sets.range F) (Pairing.unordered b b)
       supplier = separate pool (weightedFormula b F x)
 
       bounded : ⟨ Weighted b F x p ⟩♯ → ⟨ p ∈ˢ pool ⟩♯
-      bounded = recΩ (p ∈ˢ pool) (λ { (y , hy , outputs) →
+      bounded = rec¬¬ (p ∈ˢ pool) (λ { (y , hy , outputs) →
         subst ⟨_⟩♯ (sym (Products.cartesian-reading (Sets.range F) (Pairing.unordered b b) p))
-          (map♯ (λ { (s , entry , pair) → s , Sets.entry-range F y s entry ,
-            ∣ b , fst (Pairing.unordered-pair b b) , pair ∣♯ }) outputs) })
+          (map¬¬ (λ { (s , entry , pair) → s , Sets.entry-range F y s entry ,
+            ∣ b , fst (Pairing.unordered-pair b b) , pair ∣¬¬ }) outputs) })
 
     private
       existsSchema : Formula S 2
@@ -243,28 +243,28 @@ module WithInduction
       existsFormula b = unary existsSchema (b ∷ [])
 
       exists-reading : (b x : S)
-        → ((x ∷ []) ⊨ existsFormula b) ≡ (∃̃[ t ∶ S ] Check b x t)
+        → ((x ∷ []) ⊨ existsFormula b) ≡ (∃̄[ t ∶ S ] Check b x t)
       exists-reading b x = unary-reading existsSchema (b ∷ []) x
 
-    exists : (b x : S) → ⟨ ∃̃[ t ∶ S ] Check b x t ⟩♯
+    exists : (b x : S) → ⟨ ∃̄[ t ∶ S ] Check b x t ⟩♯
     exists b x = subst ⟨_⟩♯ (exists-reading b x)
       (induction (existsFormula b) (λ y ih → subst ⟨_⟩♯ (sym (exists-reading b y))
         (step y (λ z hz → subst ⟨_⟩♯ (exists-reading b z) (ih z hz)))) x)
       where
-      step : (x : S) → ((y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ ∃̃[ t ∶ S ] Check b y t ⟩♯)
-        → ⟨ ∃̃[ t ∶ S ] Check b x t ⟩♯
-      step x ih = recΩ (∃̃[ t ∶ S ] Check b x t) assembled
+      step : (x : S) → ((y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ ∃̄[ t ∶ S ] Check b y t ⟩♯)
+        → ⟨ ∃̄[ t ∶ S ] Check b x t ⟩♯
+      step x ih = rec¬¬ (∃̄[ t ∶ S ] Check b x t) assembled
         (collect x (graphsFormula b) total)
         where
-        total : (y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ ∃̃[ F ∶ S ] ((F ∷ y ∷ []) ⊨ graphsFormula b) ⟩♯
-        total y hy = recΩ (∃̃[ F ∶ S ] ((F ∷ y ∷ []) ⊨ graphsFormula b))
-          (λ { (t , checked) → map♯ (λ { (F , good , entry) → F ,
-            subst ⟨_⟩♯ (sym (graphs-reading b F y)) (good , ∣ t , entry ∣♯) }) checked }) (ih y hy)
+        total : (y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ ∃̄[ F ∶ S ] ((F ∷ y ∷ []) ⊨ graphsFormula b) ⟩♯
+        total y hy = rec¬¬ (∃̄[ F ∶ S ] ((F ∷ y ∷ []) ⊨ graphsFormula b))
+          (λ { (t , checked) → map¬¬ (λ { (F , good , entry) → F ,
+            subst ⟨_⟩♯ (sym (graphs-reading b F y)) (good , ∣ t , entry ∣¬¬) }) checked }) (ih y hy)
 
         assembled : Σ[ D ∶ S ] ((y : S) → ⟨ y ∈ˢ x ⟩♯
-          → ⟨ ∃̃[ F ∶ S ] (F ∈ˢ D) ∧̃ ((F ∷ y ∷ []) ⊨ graphsFormula b) ⟩♯)
-          → ⟨ ∃̃[ t ∶ S ] Check b x t ⟩♯
-        assembled (D , collected) = ∣ t , adjoin b F x t good (domain , description) ∣♯
+          → ⟨ ∃̄[ F ∶ S ] (F ∈ˢ D) ∧̃ ((F ∷ y ∷ []) ⊨ graphsFormula b) ⟩♯)
+          → ⟨ ∃̄[ t ∶ S ] Check b x t ⟩♯
+        assembled (D , collected) = ∣ t , adjoin b F x t good (domain , description) ∣¬¬
           where
           C = ℩ (separate D (graphFormula b))
           F = Sets.union C
@@ -277,12 +277,12 @@ module WithInduction
           good : ⟨ Graph b F ⟩♯
           good = union-good b C goodC
 
-          domain : (y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ ∃̃[ s ∶ S ] Entry y s F ⟩♯
-          domain y hy = recΩ (∃̃[ s ∶ S ] Entry y s F)
+          domain : (y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ ∃̄[ s ∶ S ] Entry y s F ⟩♯
+          domain y hy = rec¬¬ (∃̄[ s ∶ S ] Entry y s F)
             (λ { (G , hG , body) → let decoded = subst ⟨_⟩♯ (graphs-reading b G y) body
-              in map♯ (λ { (s , entry) → s , union-entry-in C y s
+              in map¬¬ (λ { (s , entry) → s , union-entry-in C y s
               ∣ G , subst ⟨_⟩♯ (sym (℩-spec (separate D (graphFormula b)) G))
-                (hG , subst ⟨_⟩♯ (sym (graphFormula-reading b G)) (fst decoded)) , entry ∣♯ })
+                (hG , subst ⟨_⟩♯ (sym (graphFormula-reading b G)) (fst decoded)) , entry ∣¬¬ })
                 (snd decoded) }) (collected y hy)
 
           description : (p : S) → ⟨ ((p ∈ˢ t) ⇒̃ Weighted b F x p) ∧̃ (Weighted b F x p ⇒̃ (p ∈ˢ t)) ⟩♯
@@ -290,11 +290,11 @@ module WithInduction
             subst ⟨_⟩♯ (sym (step-name-reading b F x p))
 
     name : (B b x t : S) → ⟨ b ∈ˢ B ⟩♯ → ⟨ Check b x t ⟩♯ → ⟨ Name B t ⟩♯
-    name B b x t hb = recΩ (Name B t) (λ { (F , good , root) →
+    name B b x t hb = rec¬¬ (Name B t) (λ { (F , good , root) →
       ∣ Sets.range F , Sets.entry-range F x t root ,
-        (λ s hs p hp → recΩ (SupportEntry B (Sets.range F) p)
-          (λ { (y , entry) → recΩ (SupportEntry B (Sets.range F) p)
-            (λ { (z , hz , outputs) → map♯ (λ { (a , child , pair) → a ,
-              ∣ b , pair , Sets.entry-range F z a child , hb ∣♯ }) outputs })
+        (λ s hs p hp → rec¬¬ (SupportEntry B (Sets.range F) p)
+          (λ { (y , entry) → rec¬¬ (SupportEntry B (Sets.range F) p)
+            (λ { (z , hz , outputs) → map¬¬ (λ { (a , child , pair) → a ,
+              ∣ b , pair , Sets.entry-range F z a child , hb ∣¬¬ }) outputs })
             (fst (snd (snd good y s entry) p) hp) })
-          (subst ⟨_⟩♯ (Sets.range-reading F s) hs)) ∣♯ })
+          (subst ⟨_⟩♯ (Sets.range-reading F s) hs)) ∣¬¬ })

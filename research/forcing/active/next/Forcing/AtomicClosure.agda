@@ -1,24 +1,24 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.AtomicClosure {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.AtomicClosure {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.AtomicSyntax 𝒮
   using ( Rel; Match; Bisim; Step; EqForce; MemForce; postAt; stepAt; eqForceAt; memForceAt
         ; step-monotone; eqForce-reading; memForce-reading; post-reading; step-reading )
 import K10.DefinableFixedPoint
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -67,7 +67,7 @@ module WithSeparation
   equalityConditions-reading B R z s t p =
     ℩-spec (separate B (eqForceFormula B R z s t)) p
     ∙ cong ((p ∈ˢ B) ∧̃_) (eqForceFormula-reading B R z s t p)
-    ∙ Ω♯⁺≡ snd (λ h → fst h , h)
+    ∙ Ω♯≡ snd (λ h → fst h , h)
 
   equalityConditions-bounded : (B R z s t : S) → ⟨ equalityConditions B R z s t ⊆ˢ B ⟩♯
   equalityConditions-bounded B R z s t p h = fst
@@ -81,7 +81,7 @@ module WithSeparation
   membershipConditions-reading B R z s t p =
     ℩-spec (separate B (memForceFormula B R z s t)) p
     ∙ cong ((p ∈ˢ B) ∧̃_) (memForceFormula-reading B R z s t p)
-    ∙ Ω♯⁺≡ snd (λ h → fst h , h)
+    ∙ Ω♯≡ snd (λ h → fst h , h)
 
   membershipConditions-bounded : (B R z s t : S) → ⟨ membershipConditions B R z s t ⊆ˢ B ⟩♯
   membershipConditions-bounded B R z s t p h = fst
@@ -91,7 +91,7 @@ module WithOperations
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S)
-    → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+    → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   module Operations = K10.DefinableFixedPoint.WithOperations 𝒮 separate unite power
@@ -123,7 +123,7 @@ module WithOperations
       using ( maximum; maximum-bounded; maximum-postfixed; fixed )
 
     maximum-bisim : ⟨ Bisim B R z maximum ⟩♯
-    maximum-bisim p s t = recΩ
+    maximum-bisim p s t = rec¬¬
       (Match false B R z maximum p s t ∧̃ Match true B R z maximum p t s)
       (λ { (q , htr , hq) →
       snd (maximum-postfixed q hq) p s t htr })
@@ -131,4 +131,4 @@ module WithOperations
     greatest-bisim : (F : S) → ⟨ F ⊆ˢ X ⟩♯ → ⟨ Bisim B R z F ⟩♯
       → ⟨ F ⊆ˢ maximum ⟩♯
     greatest-bisim F sub h = FixedPoint.greatest F sub
-      (λ q hq → sub q hq , λ p s t htr → h p s t ∣ q , htr , hq ∣♯)
+      (λ q hq → sub q hq , λ p s t htr → h p s t ∣ q , htr , hq ∣¬¬)

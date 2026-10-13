@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.FoundationForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.FoundationForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading )
 open import Forcing.Names 𝒮 using ( Name; Support; nameAt )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; belowAt; MemForce; memForceAt )
@@ -25,12 +24,12 @@ import Forcing.EntryInduction
 import Forcing.AtomicEquivalence
 import Forcing.AtomicRegularity
 import Forcing.FormulaInference
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-MinName : (B R z p a t : S) → Ω♯⁺ ℓ
+MinName : (B R z p a t : S) → Ω♯ (ℓ-suc ℓ)
 MinName B R z p a t = Name B a ∧̃ (MemForce B R z p a t
   ∧̃ (∀̃[ s ∶ S ] ∀̃[ b ∶ S ] Entry s b a
     ⇒̃ (∀̃[ q ∶ S ] Below B R z q p ⇒̃ (MemForce B R z q s t ⇒̃ ⊥̃))))
@@ -42,8 +41,8 @@ minNameAt B R z p a t = nameAt B a ∧̇ (memForceAt B R z p a t
       zero (suc (suc (suc p))) ⇒̇ (memForceAt (suc (suc (suc B))) (suc (suc (suc R)))
         (suc (suc (suc z))) zero (suc (suc zero)) (suc (suc (suc t))) ⇒̇ ⊥̇)))))))
 
-Possible : (B R z q a t : S) → Ω♯⁺ ℓ
-Possible B R z q a t = ∃̃[ r ∶ S ] Below B R z r q ∧̃ MemForce B R z r a t
+Possible : (B R z q a t : S) → Ω♯ (ℓ-suc ℓ)
+Possible B R z q a t = ∃̄[ r ∶ S ] Below B R z r q ∧̃ MemForce B R z r a t
 
 possibleAt : ∀ {n} → (B R z q a t : Fin n) → Formula S n
 possibleAt B R z q a t = ∃̇ (belowAt (suc B) (suc R) (suc z) zero (suc q)
@@ -62,7 +61,7 @@ minimumFormula : (B R z t : S) → Formula S 1
 minimumFormula B R z t = unary (∃̇ minNameAt i₅ i₄ i₃ i₁ i₀ i₂) (t ∷ z ∷ R ∷ B ∷ [])
 
 minimum-reading : (B R z t p : S)
-  → ((p ∷ []) ⊨ minimumFormula B R z t) ≡ (∃̃[ a ∶ S ] MinName B R z p a t)
+  → ((p ∷ []) ⊨ minimumFormula B R z t) ≡ (∃̄[ a ∶ S ] MinName B R z p a t)
 minimum-reading B R z t p = unary-reading (∃̇ minNameAt i₅ i₄ i₃ i₁ i₀ i₂)
   (t ∷ z ∷ R ∷ B ∷ []) p
 
@@ -77,10 +76,10 @@ possible-reading B R z q t a = unary-reading (possibleAt i₅ i₄ i₃ i₂ i�
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (induction : MembershipInduction) where
 
@@ -88,7 +87,7 @@ module WithOperations
   private module Induction = Forcing.EntryInduction.WithInduction 𝒮 induction using ( entry-minimum )
   private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
 
-  module AtOrder (nr : NullResizing ℓ) (B R z : S) (order : ConditionOrder B R z) where
+  module AtOrder (B R z : S) (order : ConditionOrder B R z) where
 
     private module Conditions = Forcing.ConditionOrder.AtOrder 𝒮 B R z order using ( Dense; below-refl; below-trans )
     private module Atomic = Equivalence.AtOrder B R z order using ( membership-entry; membership-left )
@@ -97,52 +96,52 @@ module WithOperations
     module Compiled = Inference.Compiled
     open Compiled using ( Forces )
 
-    Minima : S → S → Ω♯⁺ ℓ
-    Minima t p = ∃̃[ a ∶ S ] MinName B R z p a t
+    Minima : S → S → Ω♯ (ℓ-suc ℓ)
+    Minima t p = ∃̄[ a ∶ S ] MinName B R z p a t
 
     abstract
       minimum-density : (t A : S) → ⟨ Support B A ⟩♯ → ⟨ t ∈ˢ A ⟩♯
         → (s b : S) → ⟨ Entry s b t ⟩♯ → ⟨ b ∈ˢ B ⟩♯
         → ⟨ Conditions.Dense (Minima t) b ⟩♯
-      minimum-density t A supported htA s b entry hb q hq = recΩ target
+      minimum-density t A supported htA s b entry hb q hq = rec¬¬ target
         (λ { (a , haD , minimum) →
           let decoded = subst ⟨_⟩♯ (reading a) haD
               haA = fst decoded
-          in recΩ target
-          (λ { (r , hrq , ham) → ∣ r , hrq , ∣ a , ∣ A , haA , supported ∣♯ , ham ,
+          in rec¬¬ target
+          (λ { (r , hrq , ham) → ∣ r , hrq , ∣ a , ∣ A , haA , supported ∣¬¬ , ham ,
             (λ c d hcd v hvr hcm → minimum c d hcd
               (subst ⟨_⟩♯ (sym (reading c))
                 (fst (Names.support-entry B A a c d supported haA hcd) ,
-                ∣ v , Conditions.below-trans q r v (fst hq) hvr hrq , hcm ∣♯))) ∣♯ ∣♯ }) (snd decoded) })
-        (Induction.entry-minimum nr D ∣ s , subst ⟨_⟩♯ (sym (reading s))
+                ∣ v , Conditions.below-trans q r v (fst hq) hvr hrq , hcm ∣¬¬))) ∣¬¬ ∣¬¬ }) (snd decoded) })
+        (Induction.entry-minimum D ∣ s , subst ⟨_⟩♯ (sym (reading s))
           (fst (Names.support-entry B A t s b supported htA entry) ,
           ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) ,
             Atomic.membership-entry q s t b (fst hq)
-              ∣ A , fst (Names.support-entry B A t s b supported htA entry) , supported ∣♯ hb
-              entry (snd (snd hq)) ∣♯) ∣♯)
+              ∣ A , fst (Names.support-entry B A t s b supported htA entry) , supported ∣¬¬ hb
+              entry (snd (snd hq)) ∣¬¬) ∣¬¬)
         where
         D : S
         D = ℩ (separate A (possibleFormula B R z q t))
         reading : (a : S) → (a ∈ˢ D) ≡ ((a ∈ˢ A) ∧̃ Possible B R z q a t)
         reading a = ℩-spec (separate A (possibleFormula B R z q t)) a
           ∙ cong ((a ∈ˢ A) ∧̃_) (possible-reading B R z q t a)
-        target : Ω♯⁺ ℓ
-        target = ∃̃[ r ∶ S ] Below B R z r q ∧̃ Minima t r
+        target : Ω♯ (ℓ-suc ℓ)
+        target = ∃̄[ r ∶ S ] Below B R z r q ∧̃ Minima t r
 
       member-minimum-density : (t s p : S) → ⟨ Name B t ⟩♯ → ⟨ MemForce B R z p s t ⟩♯
         → ⟨ Conditions.Dense (Minima t) p ⟩♯
-      member-minimum-density t s p ht member q hq = recΩ target
-        (λ { (A , htA , supported) → recΩ target
-          (λ { (r , children) → recΩ target
-            (λ { (a , weights) → recΩ target
-              (λ { (b , hrq , entry , hrb , equal) → map♯
+      member-minimum-density t s p ht member q hq = rec¬¬ target
+        (λ { (A , htA , supported) → rec¬¬ target
+          (λ { (r , children) → rec¬¬ target
+            (λ { (a , weights) → rec¬¬ target
+              (λ { (b , hrq , entry , hrb , equal) → map¬¬
                 (λ { (v , hvr , minimum) → v , Conditions.below-trans q r v (fst hq) hvr hrq , minimum })
                 (minimum-density t A supported htA a b entry
                   (snd (Names.support-entry B A t a b supported htA entry))
                   r (fst hrq , fst (snd hrq) , hrb)) }) weights }) children }) (snd member q hq) }) ht
         where
-        target : Ω♯⁺ ℓ
-        target = ∃̃[ r ∶ S ] Below B R z r q ∧̃ Minima t r
+        target : Ω♯ (ℓ-suc ℓ)
+        target = ∃̄[ r ∶ S ] Below B R z r q ∧̃ Minima t r
 
     private
       memberBody : Formula ⊥₀ 2
@@ -160,10 +159,10 @@ module WithOperations
 
       reject-common : (p a t y q : S) → ⟨ Name B a ⟩♯ → ⟨ Name B t ⟩♯ → ⟨ Name B y ⟩♯
         → ⟨ MinName B R z p a t ⟩♯ → ⟨ Below B R z q p ⟩♯
-        → ⟨ MemForce B R z q y t ⟩♯ → ⟨ MemForce B R z q y a ⟩♯ → ⟨ ⊥̃ ⟩♯
-      reject-common p a t y q ha ht hy minimum hqp hyt hya = recΩ ⊥̃
-        (λ { (r , children) → recΩ ⊥̃
-          (λ { (c , weights) → recΩ ⊥̃
+        → ⟨ MemForce B R z q y t ⟩♯ → ⟨ MemForce B R z q y a ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+      reject-common p a t y q ha ht hy minimum hqp hyt hya = rec¬¬ ⊥̃
+        (λ { (r , children) → rec¬¬ ⊥̃
+          (λ { (c , weights) → rec¬¬ ⊥̃
             (λ { (b , hrq , entry , hrb , equal) → snd (snd minimum) c b entry r
               (Conditions.below-trans p q r (fst (fst (snd minimum))) hrq hqp)
               (Atomic.membership-left r y c t hy (fst (Names.name-entry B a c b ha entry)) ht equal
@@ -192,19 +191,19 @@ module WithOperations
       foundation-witness-density : (t p : S) → ⟨ Name B t ⟩♯
         → ⟨ Forces (∃̇ memberBody) (t ∷ []) p ⟩♯
         → ⟨ Conditions.Dense (Inference.Witnesses minimumBody (t ∷ [])) p ⟩♯
-      foundation-witness-density t p ht nonempty q hq = recΩ target
-        (λ { (r , hrq , witnesses) → recΩ target
-          (λ { (s , hs , forced) → map♯
+      foundation-witness-density t p ht nonempty q hq = rec¬¬ target
+        (λ { (r , hrq , witnesses) → rec¬¬ target
+          (λ { (s , hs , forced) → map¬¬
             (λ { (v , hvr , minima) → v , Conditions.below-trans q r v (fst hq) hvr hrq ,
-              map♯ (λ { (a , minimum) → a , fst minimum ,
+              map¬¬ (λ { (a , minimum) → a , fst minimum ,
                 minimum-forces v a t (fst hvr , fst (snd hvr)) ht minimum }) minima })
             (member-minimum-density t s r ht
               (subst ⟨_⟩♯ (Compiled.mem-reading (var zero) (var (suc zero)) (s ∷ t ∷ []) r) forced)
               r (Conditions.below-refl r (fst hrq) (fst (snd hrq)))) }) witnesses })
-        (Inference.existential-density nr memberBody (t ∷ []) p nonempty q hq)
+        (Inference.existential-density memberBody (t ∷ []) p nonempty q hq)
         where
-        target : Ω♯⁺ ℓ
-        target = ∃̃[ r ∶ S ] Below B R z r q ∧̃ Inference.Witnesses minimumBody (t ∷ []) r
+        target : Ω♯ (ℓ-suc ℓ)
+        target = ∃̄[ r ∶ S ] Below B R z r q ∧̃ Inference.Witnesses minimumBody (t ∷ []) r
 
       foundation-forcing : (p : S) → ⟨ Positive B z p ⟩♯ → ⟨ Forces foundationSentence [] p ⟩♯
       foundation-forcing p positive = subst ⟨_⟩♯

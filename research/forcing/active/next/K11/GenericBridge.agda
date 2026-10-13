@@ -1,20 +1,19 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; isSheaf; ∥_∥♯[_] )
+open import Base.DoubleNegationSheaf using ( Ω♯; isSheaf; ⟨_⟩♯ )
 open import FOL.ZFStructure using ( ZFStructure )
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-module K11.GenericBridge {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) (sheafS : isSheaf ℓ (ZFStructure.S 𝒮))
-  (nr : NullResizing ℓ)
+module K11.GenericBridge {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) (describes : isSheaf (ℓ-suc ℓ) (ZFStructure.S 𝒮))
   (enumeration : ℕ → ZFStructure.S 𝒮)
-  (covers : (x : ZFStructure.S 𝒮) → ∥ Σ[ n ∶ ℕ ] (enumeration n ≡ x) ∥♯[ ℓ ]) where
+  (covers : (x : ZFStructure.S 𝒮) → ⟨ ¬¬♯ (Σ[ n ∶ ℕ ] (enumeration n ≡ x)) ⟩♯) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -24,7 +23,6 @@ import Forcing.Definability
 import K11.CountablePoset
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -42,9 +40,9 @@ module WithSeparation
     carrier-reading : (p : S) → (p ∈ˢ carrier) ≡ Positive B z p
     carrier-reading = PositiveSets.positiveCarrier-reading B z
 
-    module Poset = K11.CountablePoset 𝒮 sheafS nr enumeration covers carrier using ( Condition; module WithOrder )
+    module Poset = K11.CountablePoset 𝒮 describes enumeration covers carrier using ( Condition; module WithOrder )
 
-    condition-order : Poset.Condition → Poset.Condition → Ω♯⁺ ℓ
+    condition-order : Poset.Condition → Poset.Condition → Ω♯ (ℓ-suc ℓ)
     condition-order p q = Entry (fst p) (fst q) R
 
     reflexive : (p : Poset.Condition) → ⟨ condition-order p p ⟩♯
@@ -64,21 +62,21 @@ module WithSeparation
     module Chain = Poset.WithOrder condition-order reflexive transitive base-condition using ( directed; generic; inhabited; meets; upward )
 
     abstract
-      filter : S → Ω♯⁺ ℓ
-      filter p = ∃̃[ hp ∶ ⟨ p ∈ˢ carrier ⟩♯ ] Chain.generic (p , hp)
+      filter : S → Ω♯ (ℓ-suc ℓ)
+      filter p = ∃̄[ hp ∶ ⟨ p ∈ˢ carrier ⟩♯ ] Chain.generic (p , hp)
 
-      filter-reading : (p : S) → filter p ≡ (∃̃[ hp ∶ ⟨ p ∈ˢ carrier ⟩♯ ] Chain.generic (p , hp))
-      filter-reading p = Ω♯⁺≡ (λ h → h) (λ h → h)
+      filter-reading : (p : S) → filter p ≡ (∃̄[ hp ∶ ⟨ p ∈ˢ carrier ⟩♯ ] Chain.generic (p , hp))
+      filter-reading p = Ω♯≡ (λ h → h) (λ h → h)
 
       proper : (p : S) → ⟨ filter p ⟩♯ → ⟨ Positive B z p ⟩♯
-      proper p = recΩ (Positive B z p)
+      proper p = rec¬¬ (Positive B z p)
         (λ { (hp , hg) → subst ⟨_⟩♯ (carrier-reading p) hp })
 
-      inhabited : ⟨ ∃̃[ p ∶ S ] filter p ⟩♯
-      inhabited = map♯ (λ { (p , hp) → fst p , ∣ snd p , hp ∣♯ }) Chain.inhabited
+      inhabited : ⟨ ∃̄[ p ∶ S ] filter p ⟩♯
+      inhabited = map¬¬ (λ { (p , hp) → fst p , ∣ snd p , hp ∣¬¬ }) Chain.inhabited
 
       upward : (p q : S) → ⟨ filter p ⟩♯ → ⟨ Positive B z q ⟩♯ → ⟨ Entry p q R ⟩♯ → ⟨ filter q ⟩♯
-      upward p q hp hq hpq = map♯ (λ { (hp , hg) → hq′ , Chain.upward (p , hp) (q , hq′) hg hpq }) hp
+      upward p q hp hq hpq = map¬¬ (λ { (hp , hg) → hq′ , Chain.upward (p , hp) (q , hq′) hg hpq }) hp
         where
         hq′ : ⟨ q ∈ˢ carrier ⟩♯
         hq′ = subst ⟨_⟩♯ (sym (carrier-reading q)) hq
@@ -90,18 +88,18 @@ module WithSeparation
         positive = subst ⟨_⟩♯ (carrier-reading (fst p)) (snd p)
 
       directed : (p q : S) → ⟨ filter p ⟩♯ → ⟨ filter q ⟩♯
-        → ⟨ ∃̃[ r ∶ S ] filter r ∧̃ (Below B R z r p ∧̃ Below B R z r q) ⟩♯
-      directed p q hp hq = recΩ Target
-        (λ { (hp , hg) → recΩ Target
-          (λ { (hq , hk) → map♯ (λ { (r , hr , hrp , hrq) → fst r , ∣ snd r , hr ∣♯ ,
+        → ⟨ ∃̄[ r ∶ S ] filter r ∧̃ (Below B R z r p ∧̃ Below B R z r q) ⟩♯
+      directed p q hp hq = rec¬¬ Target
+        (λ { (hp , hg) → rec¬¬ Target
+          (λ { (hq , hk) → map¬¬ (λ { (r , hr , hrp , hrq) → fst r , ∣ snd r , hr ∣¬¬ ,
             below r (p , hp) hrp , below r (q , hq) hrq }) (Chain.directed (p , hp) (q , hq) hg hk) }) hq }) hp
         where
-        Target : Ω♯⁺ ℓ
-        Target = ∃̃[ r ∶ S ] filter r ∧̃ (Below B R z r p ∧̃ Below B R z r q)
+        Target : Ω♯ (ℓ-suc ℓ)
+        Target = ∃̄[ r ∶ S ] filter r ∧̃ (Below B R z r p ∧̃ Below B R z r q)
 
-      meets : (D : S) → ⟨ GlobalDense B R z D ⟩♯ → ⟨ ∃̃[ p ∶ S ] filter p ∧̃ (p ∈ˢ D) ⟩♯
-      meets D dense = map♯ (λ { (p , hp , hD) → fst p , ∣ snd p , hp ∣♯ , hD })
-        (Chain.meets D (λ p → map♯ (λ { (q , hq , hD) →
+      meets : (D : S) → ⟨ GlobalDense B R z D ⟩♯ → ⟨ ∃̄[ p ∶ S ] filter p ∧̃ (p ∈ˢ D) ⟩♯
+      meets D dense = map¬¬ (λ { (p , hp , hD) → fst p , ∣ snd p , hp ∣¬¬ , hD })
+        (Chain.meets D (λ p → map¬¬ (λ { (q , hq , hD) →
           (q , subst ⟨_⟩♯ (sym (carrier-reading q)) (fst hq , fst (snd hq))) , snd (snd hq) , hD })
           (dense (fst p) (subst ⟨_⟩♯ (carrier-reading (fst p)) (snd p)))))
 
@@ -118,6 +116,6 @@ module WithSeparation
 
     module Definitions = Forcing.Definability.AtOrder 𝒮 B R z order using ( module WithSeparation )
     module Sets = Definitions.WithSeparation separate using ( module AtGeneric )
-    module Truth = Sets.AtGeneric nr filter generic using ( generic-conjunction; generic-decide; generic-dense; generic-negative; generic-pick )
+    module Truth = Sets.AtGeneric filter generic using ( generic-conjunction; generic-decide; generic-dense; generic-negative; generic-pick )
 
     open Truth public using ( generic-pick; generic-decide; generic-negative; generic-dense; generic-conjunction )

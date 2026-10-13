@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.PartialMapAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.PartialMapAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
 open import Forcing.FunctionSyntax 𝒮 using ( Relation; Functional )
@@ -25,9 +24,9 @@ import Compatibility.CodedRelations
 import Compatibility.FiniteSyntax
 import Compatibility.MapSyntax
 import Forcing.FinitePredicateAlignment
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 private module Coded = Compatibility.CodedRelations 𝒮 using ( isKPairΔ; refinesΔ )
 private module Old = Compatibility.MapSyntax 𝒮 using ( agrees; domainPred; functional )
 private module Closure = Compatibility.FiniteSyntax 𝒮 using ( finiteIn )
@@ -38,30 +37,30 @@ entry-agreement F x y = refl
 pair-agreement : (p x y : S) → Coded.isKPairΔ p x y ≡ KPair p x y
 pair-agreement p x y = refl
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair; hasPower; hasSeparation; hasUnion )
   private module Products = Forcing.Products.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model sheafS using ( entry-bounds )
-  private module Partial = Forcing.PartialFunctions.FromZFC 𝒮 model sheafS nr using ( module OnSets )
-  private module Finite = Forcing.FinitePredicateAlignment.FromZFC 𝒮 model sheafS nr using ( module OnNaturals )
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model describes using ( entry-bounds )
+  private module Partial = Forcing.PartialFunctions.FromZFC 𝒮 model describes using ( module OnSets )
+  private module Finite = Forcing.FinitePredicateAlignment.FromZFC 𝒮 model describes using ( module OnNaturals )
 
   open Products public using ( cartesian; cartesian-reading )
 
   abstract
     relation-agreement : (X Y F : S) → (F ⊆ˢ cartesian X Y) ≡ Relation X Y F
-    relation-agreement X Y F = Ω♯⁺≡
-      (λ subset p hp → recΩ (∃̃[ x ∶ S ] ∃̃[ y ∶ S ] (x ∈ˢ X) ∧̃ ((y ∈ˢ Y) ∧̃ KPair p x y))
-        (λ { (x , hx , values) → ∣ x , map♯ (λ { (y , hy , pair) → y , hx , hy , pair }) values ∣♯ })
+    relation-agreement X Y F = Ω♯≡
+      (λ subset p hp → rec¬¬ (∃̄[ x ∶ S ] ∃̄[ y ∶ S ] (x ∈ˢ X) ∧̃ ((y ∈ˢ Y) ∧̃ KPair p x y))
+        (λ { (x , hx , values) → ∣ x , map¬¬ (λ { (y , hy , pair) → y , hx , hy , pair }) values ∣¬¬ })
         (subst ⟨_⟩♯ (cartesian-reading X Y p) (subset p hp)))
       (λ relation p hp → subst ⟨_⟩♯ (sym (cartesian-reading X Y p))
-        (recΩ (Forcing.Products.Product 𝒮 X Y p)
-          (λ { (x , values) → recΩ (Forcing.Products.Product 𝒮 X Y p)
-            (λ { (y , hx , hy , pair) → ∣ x , hx , ∣ y , hy , pair ∣♯ ∣♯ }) values }) (relation p hp)))
+        (rec¬¬ (Forcing.Products.Product 𝒮 X Y p)
+          (λ { (x , values) → rec¬¬ (Forcing.Products.Product 𝒮 X Y p)
+            (λ { (y , hx , hy , pair) → ∣ x , hx , ∣ y , hy , pair ∣¬¬ ∣¬¬ }) values }) (relation p hp)))
 
     functional-agreement : (X Y F : S) → ⟨ Relation X Y F ⟩♯ → Old.functional X Y F ≡ Functional F
-    functional-agreement X Y F relation = Ω♯⁺≡
+    functional-agreement X Y F relation = Ω♯≡
       (λ old x y z (first , second) → old x
         (fst (Functions.entry-bounds X Y F x y relation first)) y
         (snd (Functions.entry-bounds X Y F x y relation first)) z
@@ -70,7 +69,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
     agreement-agreement : (X Y F G : S) → ⟨ Relation X Y F ⟩♯ → ⟨ Relation X Y G ⟩♯
       → Old.agrees X Y F G ≡ Agree F G
-    agreement-agreement X Y F G relationF relationG = Ω♯⁺≡
+    agreement-agreement X Y F G relationF relationG = Ω♯≡
       (λ old x y z first second → old x
         (fst (Functions.entry-bounds X Y F x y relationF first)) y
         (snd (Functions.entry-bounds X Y F x y relationF first)) z
@@ -78,17 +77,17 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       (λ agreeing x hx y hy z hz entries → agreeing x y z (fst entries) (snd entries))
 
     domain-agreement : (X Y F x : S) → ⟨ Relation X Y F ⟩♯
-      → Old.domainPred Y F x ≡ (∃̃[ y ∶ S ] Entry x y F)
-    domain-agreement X Y F x relation = Ω♯⁺≡
-      (map♯ (λ { (y , hy , entry) → y , entry }))
-      (map♯ (λ { (y , entry) → y , snd (Functions.entry-bounds X Y F x y relation entry) , entry }))
+      → Old.domainPred Y F x ≡ (∃̄[ y ∶ S ] Entry x y F)
+    domain-agreement X Y F x relation = Ω♯≡
+      (map¬¬ (λ { (y , hy , entry) → y , entry }))
+      (map¬¬ (λ { (y , entry) → y , snd (Functions.entry-bounds X Y F x y relation entry) , entry }))
 
   module OnNaturals (ω : S) (natural : ⟨ NaturalNumbers ω ⟩♯) where
 
     abstract
       finite-map-agreement : (X Y F : S)
         → (Closure.finiteIn (cartesian X Y) F ∧̃ Old.functional X Y F) ≡ FiniteFunction ω X Y F
-      finite-map-agreement X Y F = Ω♯⁺≡
+      finite-map-agreement X Y F = Ω♯≡
         (λ { (closed , function) →
           let read = Finite.OnNaturals.closure-to-native ω natural (cartesian X Y) F closed
               relation = subst ⟨_⟩♯ (relation-agreement X Y F) (fst read)

@@ -1,31 +1,31 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.PairProperties {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.PairProperties {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ; module Connectives )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec )
+  using ( isNull; null∧; ⟨_⟩♯; Ω♯≡; rec♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec )
 open import Forcing.Coding 𝒮 using ( Singleton; Pair; KPair )
 open import Forcing.AtomicSyntax 𝒮 using ( Triple )
 open import Forcing.Extraction 𝒮 using ( rec≡; null≡ )
+open import Forcing.Stable using ( _∨̄_; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
 module WithEquality
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯) where
 
   private
-    recPath : ∀ {ℓx} {X : Type ℓx} {x y : S} → (X → x ≡ y) → ∥ X ∥♯[ ℓ ] → x ≡ y
+    recPath : ∀ {ℓx} {X : Type ℓx} {x y : S} → (X → x ≡ y) → ⟨ ¬¬♯ X ⟩♯ → x ≡ y
     recPath = rec≡ reflect realize
 
   first-in-member : (q u v w : S) → ⟨ KPair q u v ⟩♯ → ⟨ w ∈ˢ q ⟩♯ → ⟨ u ∈ˢ w ⟩♯
-  first-in-member q u v w h hw = recΩ (u ∈ˢ w)
+  first-in-member q u v w h hw = rec¬¬ (u ∈ˢ w)
     (λ { (inl hs) → fst hs ; (inr hp) → fst hp }) (snd (snd h) w hw)
 
   first-equal : (q u v u′ v′ : S) → ⟨ KPair q u v ⟩♯ → ⟨ KPair q u′ v′ ⟩♯ → u ≡ u′
@@ -83,29 +83,29 @@ module WithEquality
     x ≡ₚ y = (x ≡ y) , isSetS x y
     Target : hProp (ℓ-suc ℓ)
     Target = (p ≡ₚ p′) ∧ ((s ≡ₚ s′) ∧ (t ≡ₚ t′))
-    nTarget : isNull ℓ Target
-    nTarget = null∧ ℓ (p ≡ₚ p′) ((s ≡ₚ s′) ∧ (t ≡ₚ t′)) (null≡ reflect realize p p′)
-      (null∧ ℓ (s ≡ₚ s′) (t ≡ₚ t′) (null≡ reflect realize s s′) (null≡ reflect realize t t′))
+    nTarget : isNull (ℓ-suc ℓ) Target
+    nTarget = null∧ (ℓ-suc ℓ) (p ≡ₚ p′) ((s ≡ₚ s′) ∧ (t ≡ₚ t′)) (null≡ reflect realize p p′)
+      (null∧ (ℓ-suc ℓ) (s ≡ₚ s′) (t ≡ₚ t′) (null≡ reflect realize s s′) (null≡ reflect realize t t′))
 
   module WithPairing
-    (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v)))) where
+    (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v)))) where
 
     unordered : S → S → S
     unordered u v = ℩ (pairing u v)
 
     unordered-spec : (u v x : S)
-      → (x ∈ˢ unordered u v) ≡ ((x ≈ˢ u) ∨̃ (x ≈ˢ v))
+      → (x ∈ˢ unordered u v) ≡ ((x ≈ˢ u) ∨̄ (x ≈ˢ v))
     unordered-spec u v = ℩-spec (pairing u v)
 
     unordered-pair : (u v : S) → ⟨ Pair (unordered u v) u v ⟩♯
     unordered-pair u v =
-      subst ⟨_⟩♯ (sym (unordered-spec u v u)) ∣ inl (realize u u refl) ∣♯ ,
-      subst ⟨_⟩♯ (sym (unordered-spec u v v)) ∣ inr (realize v v refl) ∣♯ ,
+      subst ⟨_⟩♯ (sym (unordered-spec u v u)) ∣ inl (realize u u refl) ∣¬¬ ,
+      subst ⟨_⟩♯ (sym (unordered-spec u v v)) ∣ inr (realize v v refl) ∣¬¬ ,
       λ x hx → subst ⟨_⟩♯ (unordered-spec u v x) hx
 
     unordered-singleton : (u : S) → ⟨ Singleton (unordered u u) u ⟩♯
     unordered-singleton u = fst (unordered-pair u u) , λ x hx →
-      recΩ (x ≈ˢ u) (λ { (inl h) → h ; (inr h) → h })
+      rec¬¬ (x ≈ˢ u) (λ { (inl h) → h ; (inr h) → h })
         (subst ⟨_⟩♯ (unordered-spec u u x) hx)
 
     ordered : S → S → S
@@ -113,9 +113,9 @@ module WithEquality
 
     ordered-pair : (u v : S) → ⟨ KPair (ordered u v) u v ⟩♯
     ordered-pair u v =
-      ∣ unordered u u , fst outer , unordered-singleton u ∣♯ ,
-      ∣ unordered u v , fst (snd outer) , unordered-pair u v ∣♯ ,
-      λ w hw → map♯ (λ { (inl e) → inl
+      ∣ unordered u u , fst outer , unordered-singleton u ∣¬¬ ,
+      ∣ unordered u v , fst (snd outer) , unordered-pair u v ∣¬¬ ,
+      λ w hw → map¬¬ (λ { (inl e) → inl
         (subst (λ a → ⟨ Singleton a u ⟩♯) (sym (reflect w (unordered u u) e))
           (unordered-singleton u))
         ; (inr e) → inr
@@ -129,31 +129,31 @@ module WithEquality
       (extensional : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b) where
 
       unordered-unique : (p u v : S) → ⟨ Pair p u v ⟩♯ → p ≡ unordered u v
-      unordered-unique p u v pair = extensional (λ x → Ω♯⁺≡
+      unordered-unique p u v pair = extensional (λ x → Ω♯≡
         (λ hx → subst ⟨_⟩♯ (sym (unordered-spec u v x)) (snd (snd pair) x hx))
-        (λ hx → recΩ (x ∈ˢ p)
+        (λ hx → rec¬¬ (x ∈ˢ p)
           (λ { (inl same) → subst (λ a → ⟨ a ∈ˢ p ⟩♯) (sym (reflect x u same)) (fst pair)
              ; (inr same) → subst (λ a → ⟨ a ∈ˢ p ⟩♯) (sym (reflect x v same)) (fst (snd pair)) })
           (subst ⟨_⟩♯ (unordered-spec u v x) hx)))
 
       singleton-unique : (p u : S) → ⟨ Singleton p u ⟩♯ → p ≡ unordered u u
       singleton-unique p u singleton = unordered-unique p u u
-        (fst singleton , fst singleton , λ x hx → ∣ inl (snd singleton x hx) ∣♯)
+        (fst singleton , fst singleton , λ x hx → ∣ inl (snd singleton x hx) ∣¬¬)
 
       ordered-unique : (q u v : S) → ⟨ KPair q u v ⟩♯ → q ≡ ordered u v
       ordered-unique q u v pair = unordered-unique q (unordered u u) (unordered u v)
-        (single-in , pair-in , λ w hw → map♯
+        (single-in , pair-in , λ w hw → map¬¬
           (λ { (inl single) → inl (realize w (unordered u u) (singleton-unique w u single))
              ; (inr both) → inr (realize w (unordered u v) (unordered-unique w u v both)) })
           (snd (snd pair) w hw))
         where
         single-in : ⟨ unordered u u ∈ˢ q ⟩♯
-        single-in = recΩ (unordered u u ∈ˢ q)
+        single-in = rec¬¬ (unordered u u ∈ˢ q)
           (λ { (w , hw , single) → subst (λ a → ⟨ a ∈ˢ q ⟩♯) (singleton-unique w u single) hw })
           (fst pair)
 
         pair-in : ⟨ unordered u v ∈ˢ q ⟩♯
-        pair-in = recΩ (unordered u v ∈ˢ q)
+        pair-in = rec¬¬ (unordered u v ∈ˢ q)
           (λ { (w , hw , both) → subst (λ a → ⟨ a ∈ˢ q ⟩♯) (unordered-unique w u v both) hw })
           (fst (snd pair))
 
@@ -164,4 +164,4 @@ module WithEquality
     triple p s t = ordered p (ordered s t)
 
     triple-spec : (p s t : S) → ⟨ Triple (triple p s t) p s t ⟩♯
-    triple-spec p s t = ∣ ordered s t , ordered-pair s t , ordered-pair p (ordered s t) ∣♯
+    triple-spec p s t = ∣ ordered s t , ordered-pair s t , ordered-pair p (ordered s t) ∣¬¬

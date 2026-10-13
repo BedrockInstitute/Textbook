@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.BooleanCheckPairs {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanCheckPairs {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
 open import FOL.LevyHierarchy using ( checkΔ₀ )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; kPairAt )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce )
 open import Forcing.Names 𝒮 using ( Name )
@@ -25,18 +24,18 @@ open import Forcing.FunctionRenaming 𝒮 using ( pair-renaming )
 import Forcing.FormulaCode
 import Forcing.CheckAbsoluteness
 import Forcing.BooleanFunctionRules
+open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( membership-induction )
-  private module Absoluteness = Forcing.CheckAbsoluteness.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection sheafS using ( module AtOrder )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasCollection; hasPair; hasPower; hasSeparation; hasUnion )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
+  private module Absoluteness = Forcing.CheckAbsoluteness.WithOperations 𝒮 equality-reflects equality-realizes Sets.extensional Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower Induction.membership-induction Sets.hasCollection describes using ( module AtOrder )
   private module Pairs = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair using ( ordered; ordered-pair )
-  module Checks = Forcing.CheckForcing.FromZFC 𝒮 model sheafS nr using ( check; checked; check-name )
+  module Checks = Forcing.CheckForcing.FromZFC 𝒮 model describes using ( check; checked; check-name )
   open Pairs public using ( ordered; ordered-pair )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
@@ -44,7 +43,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ∧̃ ((q ∈ˢ B) ∧̃ (p ⊆ˢ q)))) where
 
     module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional equality-realizes reading using ( order )
-    private module Rules = Forcing.BooleanFunctionRules.FromZFC.AtAlgebra 𝒮 model sheafS nr B L Cm Kc R reading using ( module WithConstants )
+    private module Rules = Forcing.BooleanFunctionRules.FromZFC.AtAlgebra 𝒮 model describes B L Cm Kc R reading using ( module WithConstants )
 
     module WithBase (b : S) (hb : ⟨ b ∈ˢ B ⟩♯) where
 
@@ -72,7 +71,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
              → ⟨ Forces (kPairAt zero (suc zero) (suc (suc zero)))
                (Checks.check b a ∷ Checks.check b x ∷ Checks.check b y ∷ []) p ⟩♯
            checked-pair a x y p pair positive = subst ⟨_⟩♯
-             (sym (Delta.agreement nr triple (checkΔ₀ triple tt) (a ∷ x ∷ y ∷ []) p positive)) pair
+             (sym (Delta.agreement triple (checkΔ₀ triple tt) (a ∷ x ∷ y ∷ []) p positive)) pair
 
         abstract
           check-pair : ∀ {n} (a x y : Fin n) (γ : Vec S n) (w u v p : S)

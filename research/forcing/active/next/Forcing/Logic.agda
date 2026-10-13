@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.Logic {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.Logic {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; absurd♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; con; var; _∧̇_; _⇒̇_; ⊥̇ )
 open import FOL.Hyperdoctrine using ( Subst )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.Names 𝒮 using ( Name )
@@ -22,9 +22,9 @@ import Forcing.ConditionOrder
 import Forcing.Generic
 import Forcing.FormulaCode
 open import Forcing.FormulaCode 𝒮 using ( negCode; impCode; allCode )
+open import Forcing.Stable using ( ⊤̃; ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; rec¬¬; map¬¬; absurd¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_; ⟦_⟧ )
 
 ValidName : S → Type (ℓ-suc ℓ)
@@ -37,44 +37,44 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
   module Codes = Forcing.FormulaCode.Parameters 𝒮 B R z using ( Imp; Neg; All; Code; frame; imp-reading; neg-reading; all-reading; some-reading; defined-code; module WithConstants )
   open Codes using ( Imp; Neg; All; Code )
 
-  record Regular (P : S → Ω♯⁺ ℓ) : Type (ℓ-suc ℓ) where
+  record Regular (P : S → Ω♯ (ℓ-suc ℓ)) : Type (ℓ-suc ℓ) where
     field
       lower : ⟨ Lower P ⟩♯
       closed : (p : S) → ⟨ Positive B z p ⟩♯ → ⟨ Dense P p ⟩♯ → ⟨ P p ⟩♯
 
-  implication-regular : (P Q : S → Ω♯⁺ ℓ) → ⟨ Lower P ⟩♯ → Regular Q → Regular (Imp P Q)
+  implication-regular : (P Q : S → Ω♯ (ℓ-suc ℓ)) → ⟨ Lower P ⟩♯ → Regular Q → Regular (Imp P Q)
   implication-regular P Q lowerP regular = record
     { lower = λ p q hp hq h r hr → h r (below-trans p q r hp hr hq)
-    ; closed = λ p hp dense q hq hP → Regular.closed regular q (fst hq , fst (snd hq)) λ r hr → map♯
+    ; closed = λ p hp dense q hq hP → Regular.closed regular q (fst hq , fst (snd hq)) λ r hr → map¬¬
         (λ { (s , hs , h) → s , hs , h s (below-refl s (fst hs) (fst (snd hs)))
             (lowerP q s (fst hq) (below-trans q r s (fst hq) hs hr) hP) })
         (dense r (below-trans p q r (fst hp) hr hq)) }
 
-  negative-regular : (P : S → Ω♯⁺ ℓ) → ⟨ Lower P ⟩♯ → Regular (Neg P)
+  negative-regular : (P : S → Ω♯ (ℓ-suc ℓ)) → ⟨ Lower P ⟩♯ → Regular (Neg P)
   negative-regular P lowerP = implication-regular P (λ _ → ⊥̃) lowerP record
     { lower = λ p q hp hq h → h
-    ; closed = λ p hp dense → recΩ ⊥̃ (λ { (r , hr , h) → h }) (dense p (below-refl p (fst hp) (snd hp))) }
+    ; closed = λ p hp dense → rec¬¬ ⊥̃ (λ { (r , hr , h) → h }) (dense p (below-refl p (fst hp) (snd hp))) }
 
   false-regular : Regular (λ p → ⊥̃)
   false-regular = record
     { lower = λ p q hp hq h → h
-    ; closed = λ p hp dense → recΩ ⊥̃ (λ { (r , hr , h) → h }) (dense p (below-refl p (fst hp) (snd hp))) }
+    ; closed = λ p hp dense → rec¬¬ ⊥̃ (λ { (r , hr , h) → h }) (dense p (below-refl p (fst hp) (snd hp))) }
 
-  conjunction-regular : (P Q : S → Ω♯⁺ ℓ) → Regular P → Regular Q → Regular (λ p → P p ∧̃ Q p)
+  conjunction-regular : (P Q : S → Ω♯ (ℓ-suc ℓ)) → Regular P → Regular Q → Regular (λ p → P p ∧̃ Q p)
   conjunction-regular P Q left right = record
     { lower = λ p q hp hq h → Regular.lower left p q hp hq (fst h) , Regular.lower right p q hp hq (snd h)
     ; closed = λ p hp dense →
-        Regular.closed left p hp (λ q hq → map♯ (λ { (r , hr , hP , hQ) → r , hr , hP }) (dense q hq)) ,
-        Regular.closed right p hp (λ q hq → map♯ (λ { (r , hr , hP , hQ) → r , hr , hQ }) (dense q hq)) }
+        Regular.closed left p hp (λ q hq → map¬¬ (λ { (r , hr , hP , hQ) → r , hr , hP }) (dense q hq)) ,
+        Regular.closed right p hp (λ q hq → map¬¬ (λ { (r , hr , hP , hQ) → r , hr , hQ }) (dense q hq)) }
 
-  AllNames : (S → S → Ω♯⁺ ℓ) → S → Ω♯⁺ ℓ
+  AllNames : (S → S → Ω♯ (ℓ-suc ℓ)) → S → Ω♯ (ℓ-suc ℓ)
   AllNames P p = All (λ x → P x p)
 
-  all-regular : (P : S → S → Ω♯⁺ ℓ) → ((x : S) → ⟨ Name B x ⟩♯ → Regular (P x)) → Regular (AllNames P)
+  all-regular : (P : S → S → Ω♯ (ℓ-suc ℓ)) → ((x : S) → ⟨ Name B x ⟩♯ → Regular (P x)) → Regular (AllNames P)
   all-regular P family = record
     { lower = λ p q hp hq all x hx → Regular.lower (family x hx) p q hp hq (all x hx)
     ; closed = λ p hp dense x hx → Regular.closed (family x hx) p hp
-        (λ q hq → map♯ (λ { (r , hr , all) → r , hr , all x hx }) (dense q hq)) }
+        (λ q hq → map¬¬ (λ { (r , hr , all) → r , hr , all x hx }) (dense q hq)) }
 
   Cond : Type (ℓ-suc ℓ)
   Cond = Σ[ p ∶ S ] ⟨ Positive B z p ⟩♯
@@ -82,10 +82,10 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
   Name♯ : Type (ℓ-suc ℓ)
   Name♯ = ValidName B
 
-  Below♯ : Cond → Cond → Ω♯⁺ ℓ
+  Below♯ : Cond → Cond → Ω♯ (ℓ-suc ℓ)
   Below♯ q p = Below B R z (fst q) (fst p)
 
-  memF eqF : Name♯ → Name♯ → Cond → Ω♯⁺ ℓ
+  memF eqF : Name♯ → Name♯ → Cond → Ω♯ (ℓ-suc ℓ)
   memF x y c = MemForce B R z (fst c) (fst x) (fst y)
   eqF x y c = EqForce B R z (fst c) (fst x) (fst y)
 
@@ -104,15 +104,15 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
   lookup-vec zero ρ = refl
   lookup-vec (suc i) ρ = lookup-vec i (λ j → ρ (suc j))
 
-  kripke≡ : (P Q : S → Ω♯⁺ ℓ) (f g : Cond → Ω♯⁺ ℓ) → ((c : Cond) → P (fst c) ≡ f c) → ((c : Cond) → Q (fst c) ≡ g c)
+  kripke≡ : (P Q : S → Ω♯ (ℓ-suc ℓ)) (f g : Cond → Ω♯ (ℓ-suc ℓ)) → ((c : Cond) → P (fst c) ≡ f c) → ((c : Cond) → Q (fst c) ≡ g c)
     → (c : Cond) → Imp P Q (fst c) ≡ (∀̃[ d ∶ Cond ] Below♯ d c ⇒̃ (f d ⇒̃ g d))
-  kripke≡ P Q f g e e' c = Ω♯⁺≡
+  kripke≡ P Q f g e e' c = Ω♯≡
     (λ h d b x → subst ⟨_⟩♯ (e' d) (h (fst d) b (subst ⟨_⟩♯ (sym (e d)) x)))
     (λ h q b x → subst ⟨_⟩♯ (sym (e' (q , fst b , fst (snd b))))
       (h (q , fst b , fst (snd b)) b (subst ⟨_⟩♯ (e (q , fst b , fst (snd b))) x)))
 
-  all≡ : (P : S → Ω♯⁺ ℓ) (f : Name♯ → Ω♯⁺ ℓ) → ((x : Name♯) → P (fst x) ≡ f x) → All P ≡ (∀̃[ x ∶ Name♯ ] f x)
-  all≡ P f e = Ω♯⁺≡ (λ h x → subst ⟨_⟩♯ (e x) (h (fst x) (snd x))) (λ h x hx → subst ⟨_⟩♯ (sym (e (x , hx))) (h (x , hx)))
+  all≡ : (P : S → Ω♯ (ℓ-suc ℓ)) (f : Name♯ → Ω♯ (ℓ-suc ℓ)) → ((x : Name♯) → P (fst x) ≡ f x) → All P ≡ (∀̃[ x ∶ Name♯ ] f x)
+  all≡ P f e = Ω♯≡ (λ h x → subst ⟨_⟩♯ (e x) (h (fst x) (snd x))) (λ h x hx → subst ⟨_⟩♯ (sym (e (x , hx))) (h (x , hx)))
 
   module Ground {κ} (K : Type κ) (ν : K → Name♯) where
 
@@ -122,7 +122,7 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
     private variable n m : ℕ
 
     Fam : ℕ → Type (ℓ-suc (ℓ-suc ℓ))
-    Fam n = Env ν n → Cond → Ω♯⁺ ℓ
+    Fam n = Env ν n → Cond → Ω♯ (ℓ-suc ℓ)
 
     Adm : Fam n → Type (ℓ-suc (ℓ-suc ℓ))
     Adm {n} a = ∥ Σ[ C ∶ Formula S (4 + n) ] ((ρ : Env ν n) (c : Cond) → Code C (vec ρ) (fst c) ≡ a ρ c) ∥₁
@@ -152,7 +152,7 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
       Reads n C a = (ρ : Env ν n) (c : Cond) → Code C (vec ρ) (fst c) ≡ a ρ c
 
       reads-⊤ : (n : ℕ) → Reads n (⊥̇ ⇒̇ ⊥̇) (λ _ _ → ⊤̃)
-      reads-⊤ n ρ c = Ω♯⁺≡ (λ _ → tt*) (λ _ x → x)
+      reads-⊤ n ρ c = Ω♯≡ (λ _ → tt*) (λ _ x → x)
 
       reads-neg : (n : ℕ) (C : Formula S (4 + n)) (a : Fam n) → Reads n C a
         → Reads n (negCode C) (λ ρ p → ∀̃[ q ∶ Cond ] Below♯ q p ⇒̃ (a ρ q ⇒̃ ⊥̃))
@@ -218,11 +218,11 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
       { Adm = Adm ; isPropAdm = λ _ → squash₁ ; adm-⊤ = adm-⊤′ ; adm-neg = adm-neg′ ; adm-∧ = adm-∧′
       ; adm-⇒ = adm-⇒′ ; adm-∀ = adm-∀′ ; adm-sub = adm-sub′ ; adm-∈ = adm-∈′ ; adm-≈ = adm-≈′ }
 
-  filter : (U : S → Ω♯⁺ ℓ) → Forcing.Generic.Filter 𝒮 B R z U → Filter (sheafLogic ℓ) Below♯
+  filter : (U : S → Ω♯ (ℓ-suc ℓ)) → Forcing.Generic.Filter 𝒮 B R z U → Filter (sheafLogic ℓ) Below♯
   filter U 𝒻 = record
     { G = λ c → U (fst c)
     ; G-pos = λ {c} _ → below-refl (fst c) (fst (snd c)) (snd (snd c))
-    ; G-inh = λ h → absurd♯ (λ { (p , hp) → h (p , proper p hp) hp }) inhabited
-    ; G-dir = λ {p} {q} gp gq h → absurd♯ (λ { (r , hr , hrp , hrq) → h (r , proper r hr) hr hrp hrq })
+    ; G-inh = λ h → absurd¬¬ (λ { (p , hp) → h (p , proper p hp) hp }) inhabited
+    ; G-dir = λ {p} {q} gp gq h → absurd¬¬ (λ { (r , hr , hrp , hrq) → h (r , proper r hr) hr hrp hrq })
         (directed (fst p) (fst q) gp gq) }
     where open Forcing.Generic.Filter 𝒻

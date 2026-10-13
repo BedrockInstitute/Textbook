@@ -1,22 +1,22 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Compatibility.MapSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Compatibility.MapSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax
   using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Compatibility.CodedRelations 𝒮 using ( refinesΔ; orderAtˢ; prAtˢ; isKPairΔ )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω; ⋀; ⋁ )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 functional : S → S → S → Ω
@@ -49,12 +49,12 @@ domainAt Y f x = ∃̇∈ (var Y) (orderAtˢ (suc f) (suc x) zero)
 functional-reading : ∀ {n} (X Y f : Fin n) (γ : Vec S n)
   → (γ ⊨ functionalAt X Y f)
     ≡ functional (lookup X γ) (lookup Y γ) (lookup f γ)
-functional-reading X Y f γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+functional-reading X Y f γ = Ω♯≡ (λ h → h) (λ h → h)
 
 domain-reading : ∀ {n} (Y f x : Fin n) (γ : Vec S n)
   → (γ ⊨ domainAt Y f x)
     ≡ domainPred (lookup Y γ) (lookup f γ) (lookup x γ)
-domain-reading Y f x γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+domain-reading Y f x γ = Ω♯≡ (λ h → h) (λ h → h)
 
 functional-bounded : ∀ {n} (X Y f : Fin n) → Δ₀ (functionalAt X Y f)
 functional-bounded X Y f = checkΔ₀ (functionalAt X Y f) tt

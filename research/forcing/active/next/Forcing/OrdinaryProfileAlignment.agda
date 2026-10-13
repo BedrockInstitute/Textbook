@@ -1,58 +1,57 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.OrdinaryProfileAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.OrdinaryProfileAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
-open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( Transversal )
 import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryInduction
 import Compatibility.OrdinaryTheory
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 private module Old = Compatibility.OrdinaryTheory 𝒮 using ( ChoiceSet; Infinity; OrdinaryZF; OrdinaryZFC; Separation; spec-to-iff )
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( axioms ) renaming ( equality-reflects to reflect; equality-realizes to realize )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasChoice; hasCollection; hasInfinity; hasSeparation )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( membership-induction )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasChoice; hasCollection; hasInfinity; hasSeparation )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
 
   infinity : Old.Infinity
-  infinity = map♯ (λ { (I , empty , next) → I , empty , λ x hx → map♯
-    (λ { (s , hs , law) → s , hs , snd (law x) ∣ inr (realize x x refl) ∣♯ }) (next x hx) })
+  infinity = map¬¬ (λ { (I , empty , next) → I , empty , λ x hx → map¬¬
+    (λ { (s , hs , law) → s , hs , snd (law x) ∣ inr (realize x x refl) ∣¬¬ }) (next x hx) })
     Sets.hasInfinity
 
   separation : Old.Separation
   separation a φ = ∣ ℩ supplier , Old.spec-to-iff (℩ supplier)
-    (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)) (℩-spec supplier) ∣♯
+    (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ)) (℩-spec supplier) ∣¬¬
     where supplier = Sets.hasSeparation a φ
 
   private
     choice-reading : (A C : S) → ⟨ Transversal A C ⟩♯ → (x : S) → ⟨ x ∈ˢ A ⟩♯
-      → ⟨ (∃̃[ z ∶ S ] (z ∈ˢ C) ∧̃ (z ∈ˢ x))
+      → ⟨ (∃̄[ z ∶ S ] (z ∈ˢ C) ∧̃ (z ∈ˢ x))
         ∧̃ (∀̃[ z ∶ S ] ∀̃[ t ∶ S ] (((z ∈ˢ C) ∧̃ (z ∈ˢ x)) ∧̃ ((t ∈ˢ C) ∧̃ (t ∈ˢ x))) ⇒̃ (z ≈ˢ t)) ⟩♯
     choice-reading A C transversal x hx =
-      map♯ (λ { (z , member , unique) → z , member }) (transversal x hx) ,
-      λ z t (first , second) → recΩ (z ≈ˢ t)
+      map¬¬ (λ { (z , member , unique) → z , member }) (transversal x hx) ,
+      λ z t (first , second) → rec¬¬ (z ≈ˢ t)
         (λ { (w , member , unique) → realize z t
           (reflect z w (unique z first) ∙ sym (reflect t w (unique t second))) }) (transversal x hx)
 
   choice : Old.ChoiceSet
-  choice A inhabited disjoint = map♯ (λ { (C , transversal) → C , choice-reading A C transversal })
+  choice A inhabited disjoint = map¬¬ (λ { (C , transversal) → C , choice-reading A C transversal })
     (Sets.hasChoice A inhabited (λ x hx y hy z first second →
-      realize x y (disjoint x y hx hy ∣ z , first , second ∣♯)))
+      realize x y (disjoint x y hx hy ∣ z , first , second ∣¬¬)))
 
   ordinaryZF : Old.OrdinaryZF
   ordinaryZF = record

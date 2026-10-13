@@ -934,3 +934,135 @@ file records the interface decisions that later waves must follow.
   12.56). Files `sheafify/wave6v/` (`m-new.txt`, `m-legacy.txt`, tools `chk.sh`, `measure.py`, versions `ValueLaws.v*.agda`).
 - Atoms: `nr` only (through `Values.Boolean.AtAlgebra`, `AtomicBoolean.AtAlgebra`, `BooleanPredicateClauses.positive-bound`);
   no `sheafS` (no `FromZFC`), no `Ω♯r`. Stopping point: wave 6v done.
+
+## Route-2 interface decisions
+
+Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner decisions 1 to 14 of
+2026-10-13). They supersede the decisions named in each item where they conflict.
+
+65. Reading (design 4.1, owner decision 1). The whole tree reads truth values stably: structures
+    `ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))`, semantics `FOL.Semantics 𝒮 (stableTruth _)`,
+    `TruthView 𝒮 (stableTruth _)`, models `FOL.ZFModel 𝒮 stableTruth` (qualified
+    `FOL.ZFModel.X 𝒮 stableTruth`), paths of truth values `Ω♯≡`. Supersedes 1, 2 (connectives), 4.
+66. One connective import (owner decision 13). A tree module writes one line
+    `open import Forcing.Stable using ( … )` and neither opens `Connectives` nor imports connectives
+    from `Base.InternalClassical`. `Forcing.Stable` is atom-free and has no module parameter: its
+    definitions are level-polymorphic, and `⊤̃ ⊥̃ _∧̃_ _⇒̃_ ¬̃_ ∀̃[]-syntax ∀̃[∶]-syntax` are copies of
+    `Connectives {ℓ-suc ℓ} {ℓ-suc ℓ}` with `ℓ` implicit and inferred from the arguments (copies are
+    inlined, so they meet `stableTruth`'s own connectives syntactically, C-31). A nullary connective
+    with no expected type to fix its level is written `⊥̃ {ℓ}` / `⊤̃ {ℓ}` (`⟨ ⊥̃ {ℓ} ⟩♯`; I-4).
+    Exports: the connectives above, `_∨̄_ ∃̄[]-syntax ∃̄[∶]-syntax ¬¬♯` (re-exported from
+    `Base.InternalClassical`), `lowerSheaf`, `stable`, `byCases`, `byCases≡`, `rec¬¬`, `∣_∣¬¬`, `map¬¬`,
+    `bind¬¬`, `absurd¬¬`, `strong→weak`. No `decide`: a decision into a described type along a
+    level-(ℓ+1) proposition is `caseSheaf P describes f g` with `caseSheaf-yes`/`caseSheaf-no` (no alias
+    for existing vocabulary). Marks: tilde = strong, macron = weak, only where they differ.
+67. Truncations (design 2.2, owner decision 8). `∥ X ∥♯[ ℓ ]` is `⟨ ¬¬♯ X ⟩♯`; `∥ X ∥♯ₚ[ ℓ ] , null∥∥♯ _`
+    is `¬¬♯ X`; `∣ x ∣♯`, `recΩ`, `map♯`, `bind♯`, `absurd♯` are `∣ x ∣¬¬`, `rec¬¬`, `map¬¬`, `bind¬¬`,
+    `absurd¬¬`; `rec♯ (E .fst) (E .snd)` is `rec¬¬ E`; `rec♯ ∥ X ∥♯ₚ[ ℓ ] (null∥∥♯ _)` is
+    `rec¬¬ (¬¬♯ X)` (name the target where it is compared, E-8, refines 23). `rec¬¬` and `stable` take a
+    target of any level. A strong form stays only where `src` supplies it and the tree consumes it as
+    data (`isSheafL`, `Sheafified` accessibility), converted by `strong→weak`. Supersedes 4, 11 (level),
+    13, 31 (truncations).
+68. Classical steps (design 3). `byCases♯ nr` is `byCases` and `stable♯ nr` is `stable`, with the same
+    branch types (`byCases Q Z f g`, negative branch `⟨ ¬̃ Q ⟩♯ → ⟨ Z ⟩♯`; `Q : Ω♯ (ℓ-suc ℓ)`).
+    `byCases≡ st Q f g` takes `st : Stable≡ Y` (the ground's from `Forcing.Extraction.stable≡ reflect
+    realize`) and the same negative branch. Host-path decisions (decision 18,
+    `Base.ResizedLEM.Classical.byCases nr`, 5 sites) become `byCases≡` on the stable identity of the
+    ground. `Forcing.ClassicalSheaf` has no importer (retired in R6). Supersedes 6, 18, 33 (atom).
+69. Assumptions (owner decisions 2, 3). `NullResizing` is gone. Every telescope `(sheafS : isSheaf ℓ S)
+    (nr : NullResizing ℓ)` becomes `(describes : isSheaf (ℓ-suc ℓ) S)` at the position of `sheafS`; the
+    argument order of decisions 15, 21, 25 is otherwise kept, with `nr` deleted. Other sheaf hypotheses
+    (`target-sheaf`, `sheafQ`) keep their names at `isSheaf (ℓ-suc ℓ)`. At a `src` consumer along a
+    level-ℓ proposition use `lowerSheaf describes`. L instances take `(ds : Description ℓ)
+    (Ω♯r : Ω♯Resizing ℓ)` (`nr Ω♯r` becomes `ds Ω♯r`) and supply `describesL ds` where they supplied
+    `isSheafL nr`; `describesL` is defined once in `K10.LOrdinaryZFC` from `L.Stage.stableIsL` (design
+    5), and a module keeps `ds` only where it is consumed. Supersedes 6, 15 (`sheafS`), 21, 25, 26,
+    34 (atoms), 57.
+70. `Forcing.Extraction 𝒮` (design 4.2, 5): `stable≡ reflect realize : Stable≡ S`; `rec≡ reflect realize`
+    (same shape, `¬¬` input); `null≡ reflect realize x y : isNull (ℓ-suc ℓ) ((x ≡ y) , isSetS x y)`;
+    `Describes Q b` (named level-(ℓ+1) description); opaque `extracts : isSheaf (ℓ-suc ℓ) S → Extracts
+    (stableTruth S)` and `uniquely : isSheaf (ℓ-suc ℓ) S → Extensionality → (Q : S → Ω♯ (ℓ-suc ℓ)) →
+    ⟨ ¬¬♯ (SetOf Q) ⟩♯ → isContr (SetOf Q)` (through `Describes`). `extract sheafS (λ v → fst (P v))
+    (λ v → snd (P v)) unique t` is `extracts describes P unique t`, sealed at birth as before (S-1).
+    Supersedes 5.
+71. Hand-built truth values carry nullness one level up: `isNull (ℓ-suc ℓ)`, `null∧ (ℓ-suc ℓ)`,
+    `null⇒ (ℓ-suc ℓ) Zero ⊥ (null⊥ (ℓ-suc ℓ))` (refines 16), `isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ)`,
+    `isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ}`. Decisions 14 and 24 read `Ω♯≡ (λ h → h) (λ h → h)`.
+72. Names from the new `src` (design 2.1): `𝒮̄ʟ` for `𝒮ʟ`; `L.Constructible._⊨̄_` for `_⊨_`;
+    `V.Ordinal`, `V.Ordinal.Linear` for `L.Ordinal`, `L.Ordinal.Linear`, and `IsOrd`, `IsOrdₚ`,
+    `nullIsOrd`, `isTransV` come from `V.Ordinal {ℓ} Ω♯r`; `Base.InternalClassical` for
+    `Base.InternalLEM`; least witnesses in L by `L.Choice.FiniteStageOrders.leastExistsˢ` with
+    `stable-small ds`, then `L.WellOrder.Base.extractLeast` (no `Least`). The codemod renames `𝒮ᵥ` to
+    `𝒮̃ᵥ` (the same strong structure); where a stable reading of `V♯` is wanted use
+    `V.Description.𝒮̄ᵥ`. `FOL.ZFStructure.Pullback 𝒮₁ 𝒮₂ (stableTruth (S 𝒮₁)) (stableTruth (S 𝒮₂))
+    (stableUniform (S 𝒮₁) (S 𝒮₂)) ι₁ ι₂`.
+73. `Forcing.Surjective`: `g-onto : (y) → ⟨ ¬¬♯ (Σ[ x ∶ S 𝒮₁ ] (g x ≡ y)) ⟩♯`; `∃-commutes` by
+    `bind¬¬`/`map¬¬`, `∀-commutes` by `rec¬¬` into the stable target; `elementary` unchanged.
+74. Layers above (design 4.2, binding for R2 and R3): `Doctrine.Realize` instantiates the D3 doctrine at
+    `stableLogic` (`WithResizing nr` becomes `Realization`: `stable`, `NegOr→∨̄`, `Sem.boolean
+    classical`); `Doctrine.{Frame, Regular, Generic}` unchanged; `Doctrine.Quotient.Into` drops `nr`;
+    `Truth.AtOrder` drops `nr` (`memReg`/`eqReg` by `stable`), `Generic.Truth U P = ∃̄[ p ] U p ∧̃ P p`,
+    `Point.Meets.decide` ends in `∨̄`, `Values.Boolean.AtAlgebra` and `OrdinaryQuotient` drop `nr`
+    (`decides` in `∨̄`, `fullness` in `¬¬`), `ExtensionModel.AtOrder` drops `nr`. Statements keep their
+    names and shapes up to the marks.
+75. Extension carrier (owner decisions 4, 5, 14): the Scott subclass of the ground in the new
+    `Forcing.ScottCarrier` (R2), `describesQ = isSheafΣnull describes IsScott …`, behind the unchanged
+    `GenericQuotient` interface (`value`, `value-equality`, `representative`, membership). Ranks,
+    stages, `scott` and `IsScott` appear only in `Forcing.ScottCarrier` and the facade (R2 grep gate).
+    `Geology.GroundHierarchy` moves to `Forcing.` (M-17, R1b). `Forcing.SheafQuotient` stays unchanged
+    until it is retired in R6.
+76. Sites the codemod leaves (a rule that needs reading per site is not a regex): `rec♯` with a named
+    target or a path target (use `rec¬¬` into a stable truth value, `rec≡`, or `Ω♯≡`), strong
+    truncations at another level (`Forcing.FiniteSyntax.Along` at `ℓ₀`) or in `hProp` form, `nr` used as
+    a function (small copies: decide along the level-(ℓ+1) proposition with `caseSheaf … describes`),
+    host-path decisions (decision 68), `Classical.excluded-middle` and `WithResizing` (decision 74),
+    `src` sheaf consumers handed `describes` (`lowerSheaf describes` or a level-(ℓ+1) proposition),
+    sheaf-property definitions now typed at `isSheaf (ℓ-suc ℓ)`, `Pullback` sites, `𝒮̃ᵥ` with
+    `stableTruth`, the V.Ordinal name moves, `describesL ds` (R1c), and the `where open Connectives` of
+    `Doctrine.Realize`. The list with file and line is `route2-forcing/r0/manual-sites.tsv` in the
+    coordinator's scratch.
+
+Open item (coordinator or owner decision; not settled by the design): the `src` syntax lemmas
+`FOL.Manipulation.Renaming.Sat` (`⊨-rename`), `FOL.Manipulation.Relabelling` (`⊨-map`, `embed-⊨`),
+`FOL.Manipulation.ParameterAbstraction` (`⊨-abs`), `FOL.Manipulation.Relativization.Correct` and
+`FOL.Coding` are still stated for `ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)` with `sheafTruth`. The tree in the
+stable reading cannot apply them (14 sites in 10 modules, among them `Compatibility.CardinalSyntax`,
+`Forcing.OrdinaryTheory`, `Forcing.Collection`, `Forcing.EntryInduction`, `Forcing.Truth`, upstream of
+most of R1a). Their proofs are generic over the truth-value object (`FOL.Semantics.Agree` already
+is), so either `src` takes a truth-value parameter there, as `FOL.Semantics` and `FOL.ZFModel` do, or
+the tree carries stable copies. `FOL.Coding` uses only the carrier; `K11.LSkolemHull` can keep its code
+carrier over `Ω♯⁺ ℓ-zero`.
+
+## Route-2 lane R0 log
+
+- New-`src` build root `_build/route2-typecheck/` (`bedrock.agda-lib` from `next-typecheck`, `src/` =
+  the 123 `.lagda.md` of `src` at `e16e0d27`, `entry/SrcEntry.agda` importing the 46 `src` modules
+  the ported tree uses, including `V.Description`, `V.Ordinal`, `V.Ordinal.Linear`, `V.Rank`,
+  `Base.InternalClassical`, `L.Choice.FiniteStageOrders`). One process, `--safe`, timeout 900:
+  exit 0, 141.5 s wall, peak RSS 1.75 GB (1,751,662,592 bytes), 122 `src` modules checked.
+  `_build/next-typecheck/` untouched.
+- Tools (`_build/forcing-validation/next/tools/`): `check.py` now includes `_build/route2-typecheck/src`
+  (only change); `run2.sh` (`run.sh` against the new `src`); `gate.py [-n R] Module …` (own interface
+  removed, imports warm, `--profile=modules`, minimum of R runs, table against the coordinator's
+  baseline, slice sum, exit 1 on a gate failure, 2 on a stop); `codemod2.py` (`--dry`, `--head`,
+  `--apply-head`; applied from the committed sources, idempotent: a second run changes nothing).
+- `Forcing.Stable` (new, 41 nonblank lines), `Forcing.Extraction` (rewritten, 33), `Forcing.Surjective`
+  (`¬¬` onto, 65): `--safe`, no postulate, hole, pragma or `trustMe`. Module times (`gate.py -n 2`):
+  0.040 s, 0.048 s (baseline 0.027), 0.394 s (0.348): 0.48 s together.
+- Codemod over 330 of the 336 other modules (excluded: the three above, `Forcing.SheafQuotient`,
+  `Forcing.ClassicalSheaf`): nonblank lines 40,239 to 40,075 for the 341 committed files. No `Ω♯⁺`,
+  `sheafTruth`, `NullResizing` binder, `Base.ResizedLEM` or `ClassicalSheaf` import is left in a
+  codemodded module; one `open Connectives` is left (`Doctrine.Realize`, a `where` clause, R2).
+  Manual sites: 109 (decision 76 and the open item).
+- Smoke test (one process at a time, timeout 300): 25 codemodded modules of depth 0 and 1 attempted,
+  14 pass. Failures: 6 from the open item (`Compatibility.CardinalSyntax`, `Forcing.Collection`
+  directly; `Compatibility.{CodedRelations, ContinuumSyntax, FiniteSyntax, OrdinaryTheory}` through
+  `CardinalSyntax`), and one each at listed manual sites: `Forcing.FiniteSyntax` (strong cover at
+  `ℓ₀`), `K11.CountablePoset` (`nr` small copy), `K11.LWitness` (`Least`), `K15.OmegaCardinal`
+  (`𝒮̃ᵥ` with `stableTruth`), `Forcing.Choice` (`rec♯` with a path target). `Forcing.SheafQuotient`
+  (unchanged) checks against the new `src`.
+- Gate of the 14 passing modules plus `Extraction`, `Surjective`, `SheafQuotient` (`gate.py -n 2`): every
+  module passes its bound; slice sum 3.269 s against 2.931 s (1.12x, above the 1.10x slice bound;
+  largest ratios `Compatibility.ForcingNotion` 1.38x, `K11.SemanticTransport` 1.18x,
+  `Forcing.BooleanAlgebra` 1.17x, all under the 0.3 s allowance). Unchanged sources measure 0.99x to
+  1.02x, so the method agrees with the baseline's.

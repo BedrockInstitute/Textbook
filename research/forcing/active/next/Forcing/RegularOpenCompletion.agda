@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.RegularOpenCompletion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.RegularOpenCompletion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; null⇒; null⊥; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; null⇒; null⊥; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; var; con )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading; Entry; instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; belowAt )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -24,11 +23,10 @@ import Forcing.ConditionOrder
 import Forcing.Logic
 import Forcing.RegularOpen
 import Forcing.OrdinaryOperations
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
@@ -46,14 +44,14 @@ module WithOperations
     open Algebra using ( completion; N; normalized; normalized-reading; regular; regularize-intro
       ; regularize-monotone; positive-member; bottom; bottom-empty; meet; meet-reading; ≤-antisym )
 
-    Nonzero : Pt completion → Ω♯⁺ ℓ
-    Nonzero u = (Zero ⇒ ⊥ {ℓ-suc ℓ}) , null⇒ ℓ Zero ⊥ (null⊥ ℓ)
+    Nonzero : Pt completion → Ω♯ (ℓ-suc ℓ)
+    Nonzero u = (Zero ⇒ ⊥ {ℓ-suc ℓ}) , null⇒ (ℓ-suc ℓ) Zero ⊥ (null⊥ (ℓ-suc ℓ))
       where
       Zero : hProp (ℓ-suc ℓ)
       Zero = (u ≡ bottom) , isSetPt completion u bottom
 
-    Compatible : S → S → Ω♯⁺ ℓ
-    Compatible p q = ∃̃[ r ∶ S ] Below B R z r p ∧̃ Below B R z r q
+    Compatible : S → S → Ω♯ (ℓ-suc ℓ)
+    Compatible p q = ∃̄[ r ∶ S ] Below B R z r p ∧̃ Below B R z r q
 
     principalFormula : S → Formula S 1
     principalFormula p = unary (belowAt (suc zero) (suc (suc zero))
@@ -98,7 +96,7 @@ module WithOperations
       (λ r → subst ⟨_⟩♯ (principal-reading p r) , subst ⟨_⟩♯ (sym (principal-reading p r)))
 
     principal-only : (p v : S) → ⟨ (p ∷ v ∷ []) ⊨ graphFormula ⟩♯ → v ≡ fst (principal p)
-    principal-only p v h = extensional (λ r → Ω♯⁺≡
+    principal-only p v h = extensional (λ r → Ω♯≡
       (λ member → subst ⟨_⟩♯ (sym (principal-reading p r)) (fst (law r) member))
       (λ member → snd (law r) (subst ⟨_⟩♯ (principal-reading p r) member)))
       where
@@ -126,7 +124,7 @@ module WithOperations
 
     principal-bound : (p : S) → ⟨ Positive B z p ⟩♯ → (u : Pt completion)
       → (principal p ≤ᴮ u) ≡ (p ∈ˢ fst u)
-    principal-bound p hp u = Ω♯⁺≡ (λ bound → bound p (principal-self p hp))
+    principal-bound p hp u = Ω♯≡ (λ bound → bound p (principal-self p hp))
       (λ member r h → snd (regular u) r (fst (parsed r h))
         (regularize-monotone (λ s → Below B R z s p) (λ s → s ∈ˢ fst u)
           (λ s hs below → fst (regular u) p s (fst hp) below member)
@@ -141,8 +139,8 @@ module WithOperations
     principal-monotone p q hp hq below = subst ⟨_⟩♯ (sym (principal-bound p hp (principal q)))
       (principal-member q p hq (fst hp , snd hp , below))
 
-    dense-regularize : (P : S → Ω♯⁺ ℓ) (p : S) → ⟨ Dense P p ⟩♯ → ⟨ N (N P) p ⟩♯
-    dense-regularize P p dense q hq absent = recΩ ⊥̃
+    dense-regularize : (P : S → Ω♯ (ℓ-suc ℓ)) (p : S) → ⟨ Dense P p ⟩♯ → ⟨ N (N P) p ⟩♯
+    dense-regularize P p dense q hq absent = rec¬¬ ⊥̃
       (λ { (r , hr , member) → absent r hr member }) (dense q hq)
 
     density-regular : (u : Pt completion) → Logic.Regular (λ p → p ∈ˢ fst u)
@@ -159,7 +157,7 @@ module WithOperations
       forward : ⟨ meet (principal p) (principal q) ≤ᴮ bottom ⟩♯
       forward r h = ⊥*-rec (snd left r (below-refl r (fst (fst left)) (snd (fst left)))
         (λ s hsr hsp → snd right s hsr (λ t hts htq → incompatible ∣ t ,
-          below-trans p s t (fst hp) hts hsp , htq ∣♯)))
+          below-trans p s t (fst hp) hts hsp , htq ∣¬¬)))
         where
         pair = subst ⟨_⟩♯ (meet-reading (principal p) (principal q) r) h
         left = subst ⟨_⟩♯ (principal-reading p r) (fst pair)
@@ -167,38 +165,38 @@ module WithOperations
 
     compatible-meet : (p q : S) → ⟨ Positive B z p ⟩♯ → ⟨ Positive B z q ⟩♯
       → ⟨ Compatible p q ⟩♯ → ⟨ Nonzero (meet (principal p) (principal q)) ⟩♯
-    compatible-meet p q hp hq common same = recΩ ⊥̃
+    compatible-meet p q hp hq common same = rec¬¬ ⊥̃
       (λ { (r , hrp , hrq) → bottom-empty r (subst (λ u → ⟨ r ∈ˢ fst u ⟩♯) same
         (subst ⟨_⟩♯ (sym (meet-reading (principal p) (principal q) r))
           (principal-member p r hp hrp , principal-member q r hq hrq))) }) common
 
-    module WithClassical (nr : NullResizing ℓ) where
+    module WithClassical where
 
-      regularize-dense : (P : S → Ω♯⁺ ℓ) (p : S) → ⟨ N (N P) p ⟩♯ → ⟨ Dense P p ⟩♯
-      regularize-dense P p h q hq = byCases♯ nr (∃̃[ r ∶ S ] Below B R z r q ∧̃ P r) (∃̃[ r ∶ S ] Below B R z r q ∧̃ P r)
+      regularize-dense : (P : S → Ω♯ (ℓ-suc ℓ)) (p : S) → ⟨ N (N P) p ⟩♯ → ⟨ Dense P p ⟩♯
+      regularize-dense P p h q hq = byCases (∃̄[ r ∶ S ] Below B R z r q ∧̃ P r) (∃̄[ r ∶ S ] Below B R z r q ∧̃ P r)
         (λ found → found)
-        λ absent → ⊥*-rec (h q hq (λ r hr member → ⊥*-rec (absent ∣ r , hr , member ∣♯)))
+        λ absent → ⊥*-rec (h q hq (λ r hr member → ⊥*-rec (absent ∣ r , hr , member ∣¬¬)))
 
-      dense-reading : (P : S → Ω♯⁺ ℓ) (p : S) → N (N P) p ≡ Dense P p
-      dense-reading P p = Ω♯⁺≡ (regularize-dense P p) (dense-regularize P p)
+      dense-reading : (P : S → Ω♯ (ℓ-suc ℓ)) (p : S) → N (N P) p ≡ Dense P p
+      dense-reading P p = Ω♯≡ (regularize-dense P p) (dense-regularize P p)
 
       principal-dense : (u : Pt completion) → ⟨ Nonzero u ⟩♯
-        → ⟨ ∃̃[ p ∶ S ] Positive B z p ∧̃ (principal p ≤ᴮ u) ⟩♯
-      principal-dense u nonzero = byCases♯ nr (∃̃[ p ∶ S ] p ∈ˢ fst u) (∃̃[ p ∶ S ] Positive B z p ∧̃ (principal p ≤ᴮ u))
-        (map♯ (λ { (p , member) → p , positive-member u p member ,
+        → ⟨ ∃̄[ p ∶ S ] Positive B z p ∧̃ (principal p ≤ᴮ u) ⟩♯
+      principal-dense u nonzero = byCases (∃̄[ p ∶ S ] p ∈ˢ fst u) (∃̄[ p ∶ S ] Positive B z p ∧̃ (principal p ≤ᴮ u))
+        (map¬¬ (λ { (p , member) → p , positive-member u p member ,
           subst ⟨_⟩♯ (sym (principal-bound p (positive-member u p member) u)) member }))
         λ absent → ⊥*-rec (nonzero (≤-antisym u bottom
-          (λ p member → ⊥*-rec (absent ∣ p , member ∣♯)) (Lattice.⊥-least Algebra.lattice u)))
+          (λ p member → ⊥*-rec (absent ∣ p , member ∣¬¬)) (Lattice.⊥-least Algebra.lattice u)))
 
       compatibility-reading : (p q : S) → ⟨ Positive B z p ⟩♯ → ⟨ Positive B z q ⟩♯
         → Nonzero (meet (principal p) (principal q)) ≡ Compatible p q
-      compatibility-reading p q hp hq = Ω♯⁺≡ forward (compatible-meet p q hp hq)
+      compatibility-reading p q hp hq = Ω♯≡ forward (compatible-meet p q hp hq)
         where
         forward : ⟨ Nonzero (meet (principal p) (principal q)) ⟩♯ → ⟨ Compatible p q ⟩♯
-        forward nonzero = byCases♯ nr (Compatible p q) (Compatible p q) (λ common → common)
+        forward nonzero = byCases (Compatible p q) (Compatible p q) (λ common → common)
           λ absent → ⊥*-rec (nonzero (incompatible-meet p q hp hq absent))
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPower; hasSeparation )
+  private module Operations = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPower; hasSeparation )
   open WithOperations Operations.extensional Operations.hasSeparation Operations.hasPower public

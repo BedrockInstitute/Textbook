@@ -1,13 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 import Forcing.BooleanAlgebra
 import Forcing.BooleanImplication
 
 module Forcing.BooleanInfinitary
-  {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
+  {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ)))
   (extensional : {a b : ZFStructure.S 𝒮}
     → ((x : ZFStructure.S 𝒮) → ZFStructure._∈ˢ_ 𝒮 x a ≡ ZFStructure._∈ˢ_ 𝒮 x b)
     → a ≡ b)
@@ -17,12 +17,12 @@ module Forcing.BooleanInfinitary
   (Kc : Forcing.BooleanAlgebra.CodedComplete 𝒮 B L)
   where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
+open import Forcing.Stable using ( ⊥̃ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
 open Forcing.BooleanAlgebra 𝒮
   using ( Pt; isSetPt; Pt≡; _≤ᴮ_; ≤ᴮ-refl; ⊆ˢ-trans
@@ -60,13 +60,13 @@ inf-irr : (X : S) (h h' : ⟨ X ⊆ˢ B ⟩♯) → infᴮ X h ≡ infᴮ X h'
 inf-irr X h h' = inf-cong X X h h' (λ b → refl)
 
 sup-empty : (X : S) (hX : ⟨ X ⊆ˢ B ⟩♯)
-          → ((b : S) → ⟨ b ∈ˢ X ⟩♯ → ⟨ ⊥̃ ⟩♯) → supᴮ X hX ≡ ⊥ᴮ
+          → ((b : S) → ⟨ b ∈ˢ X ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯) → supᴮ X hX ≡ ⊥ᴮ
 sup-empty X hX e =
   ≤ᴮ-antisym (sup-lub X hX ⊥ᴮ (λ u hu → ⊥*-rec (e (fst u) hu)))
              (⊥-least (supᴮ X hX))
 
 inf-empty : (X : S) (hX : ⟨ X ⊆ˢ B ⟩♯)
-          → ((b : S) → ⟨ b ∈ˢ X ⟩♯ → ⟨ ⊥̃ ⟩♯) → infᴮ X hX ≡ ⊤ᴮ
+          → ((b : S) → ⟨ b ∈ˢ X ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯) → infᴮ X hX ≡ ⊤ᴮ
 inf-empty X hX e =
   ≤ᴮ-antisym (⊤-greatest (infᴮ X hX))
              (inf-glb X hX ⊤ᴮ (λ u hu → ⊥*-rec (e (fst u) hu)))
@@ -117,7 +117,7 @@ ArchInfResidual = (X : S) (h : ⟨ X ⊆ˢ B ⟩♯) (a v : Pt B)
 
 arch-collapses : ArchInfResidual
                → (X : S) (h : ⟨ X ⊆ˢ B ⟩♯)
-               → ((b : S) → ⟨ b ∈ˢ X ⟩♯ → ⟨ ⊥̃ ⟩♯)
+               → ((b : S) → ⟨ b ∈ˢ X ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯)
                → (a v : Pt B) → ⟨ a ≤ᴮ v ⟩♯
 arch-collapses ir X h e a v =
   subst (λ z → ⟨ a ≤ᴮ z ⟩♯)
@@ -126,7 +126,7 @@ arch-collapses ir X h e a v =
 
 arch-inf-residual-degenerate : ArchInfResidual
                              → (X : S) (h : ⟨ X ⊆ˢ B ⟩♯)
-                             → ((b : S) → ⟨ b ∈ˢ X ⟩♯ → ⟨ ⊥̃ ⟩♯)
+                             → ((b : S) → ⟨ b ∈ˢ X ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯)
                              → ⊥ᴮ ≡ ⊤ᴮ
 arch-inf-residual-degenerate ir X h e =
   sym (≤⊥→≡⊥ ⊤ᴮ (arch-collapses ir X h e ⊤ᴮ ⊥ᴮ))

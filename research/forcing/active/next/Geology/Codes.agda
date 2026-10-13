@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Geology.Codes {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Geology.Codes {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( null∥∥♯; isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∃̇_; ∀̇_; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt; instantiate; instantiate-reading; unary; unary-reading )
 open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal; ordinal-transitive )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -27,29 +26,29 @@ import Forcing.OrdinaryOperations
 import Forcing.GraphOperations
 import Forcing.WellOrderRecursion
 import Forcing.BoundedInduction
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Mark : S → S → S → S → Ω♯⁺ ℓ
-Mark c A γ β = ∃̃[ q ∶ S ] ∃̃[ n ∶ S ] KPair q γ β ∧̃ (Entry q n c ∧̃ (n ∈ˢ A))
+Mark : S → S → S → S → Ω♯ (ℓ-suc ℓ)
+Mark c A γ β = ∃̄[ q ∶ S ] ∃̄[ n ∶ S ] KPair q γ β ∧̃ (Entry q n c ∧̃ (n ∈ˢ A))
 
-DecodeStep : S → S → S → S → S → Ω♯⁺ ℓ
-DecodeStep c A G β v = ∀̃[ w ∶ S ] ((w ∈ˢ v) ⇒̃ (∃̃[ γ ∶ S ] (γ ∈ˢ β) ∧̃ (Mark c A γ β ∧̃ Entry γ w G)))
-  ∧̃ ((∃̃[ γ ∶ S ] (γ ∈ˢ β) ∧̃ (Mark c A γ β ∧̃ Entry γ w G)) ⇒̃ (w ∈ˢ v))
+DecodeStep : S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
+DecodeStep c A G β v = ∀̃[ w ∶ S ] ((w ∈ˢ v) ⇒̃ (∃̄[ γ ∶ S ] (γ ∈ˢ β) ∧̃ (Mark c A γ β ∧̃ Entry γ w G)))
+  ∧̃ ((∃̄[ γ ∶ S ] (γ ∈ˢ β) ∧̃ (Mark c A γ β ∧̃ Entry γ w G)) ⇒̃ (w ∈ˢ v))
 
-DecodingGraph : S → S → S → S → Ω♯⁺ ℓ
-DecodingGraph κ c A G = (∀̃[ p ∶ S ] (p ∈ˢ G) ⇒̃ (∃̃[ β ∶ S ] ∃̃[ v ∶ S ] (β ∈ˢ κ) ∧̃ KPair p β v))
+DecodingGraph : S → S → S → S → Ω♯ (ℓ-suc ℓ)
+DecodingGraph κ c A G = (∀̃[ p ∶ S ] (p ∈ˢ G) ⇒̃ (∃̄[ β ∶ S ] ∃̄[ v ∶ S ] (β ∈ˢ κ) ∧̃ KPair p β v))
   ∧̃ (Coverage G κ ∧̃ (∀̃[ β ∶ S ] ∀̃[ v ∶ S ] Entry β v G ⇒̃ DecodeStep c A G β v))
 
-CanonicalOn : S → S → S → Ω♯⁺ ℓ
+CanonicalOn : S → S → S → Ω♯ (ℓ-suc ℓ)
 CanonicalOn κ P Wc = Cartesian κ κ P ∧̃ (Pairs Wc ∧̃ (∀̃[ p ∶ S ] ∀̃[ q ∶ S ]
   (Entry p q Wc ⇒̃ ((p ∈ˢ P) ∧̃ ((q ∈ˢ P) ∧̃ CanonicalLess p q)))
   ∧̃ (((p ∈ˢ P) ∧̃ ((q ∈ˢ P) ∧̃ CanonicalLess p q)) ⇒̃ Entry p q Wc)))
 
-Codes : S → S → S → Ω♯⁺ ℓ
-Codes A κ x = ∃̃[ P ∶ S ] ∃̃[ Wc ∶ S ] ∃̃[ c ∶ S ] ∃̃[ G ∶ S ] ∃̃[ β₀ ∶ S ]
+Codes : S → S → S → Ω♯ (ℓ-suc ℓ)
+Codes A κ x = ∃̄[ P ∶ S ] ∃̄[ Wc ∶ S ] ∃̄[ c ∶ S ] ∃̄[ G ∶ S ] ∃̄[ β₀ ∶ S ]
   CanonicalOn κ P Wc ∧̃ (Collapse P Wc c ∧̃ (DecodingGraph κ c A G ∧̃ ((β₀ ∈ˢ κ) ∧̃ Entry β₀ x G)))
 
 private
@@ -96,14 +95,14 @@ decode-reading c A G β t = instantiate-reading (positions c A) stepSchema
   (λ { zero → refl ; (suc zero) → refl ; (suc (suc zero)) → refl
      ; (suc (suc (suc zero))) → refl ; (suc (suc (suc (suc zero)))) → refl })
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model sheafS nr using ( membership-graph; membership-reading; coded-well-order )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPair; hasSeparation; hasUnion )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model describes using ( membership-graph; membership-reading; coded-well-order )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair; hasSeparation; hasUnion )
   private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( range; entry-range )
-  private module Recursion = Forcing.WellOrderRecursion.FromZFC 𝒮 model sheafS nr using ( module On )
-  private module Induction = Forcing.BoundedInduction.FromZFC 𝒮 model sheafS nr using ( formula-induction )
+  private module Recursion = Forcing.WellOrderRecursion.FromZFC 𝒮 model describes using ( module On )
+  private module Induction = Forcing.BoundedInduction.FromZFC 𝒮 model describes using ( formula-induction )
 
   module OnOrdinal (κ c A : S) (ordinal : ⟨ Ordinal κ ⟩♯) where
 
@@ -118,19 +117,19 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         where
         hγκ = ordinal-transitive κ ordinal β hβ γ hγ
 
-      Member : S → S → S → Ω♯⁺ ℓ
-      Member G β w = ∃̃[ γ ∶ S ] (γ ∈ˢ β) ∧̃ (Mark c A γ β ∧̃ Entry γ w G)
+      Member : S → S → S → Ω♯ (ℓ-suc ℓ)
+      Member G β w = ∃̄[ γ ∶ S ] (γ ∈ˢ β) ∧̃ (Mark c A γ β ∧̃ Entry γ w G)
 
       relocate-member : (G H β w : S) → ⟨ β ∈ˢ κ ⟩♯ → ⟨ WithRelation.Domain ρ H β ⟩♯
         → ⟨ WithRelation.Compatible ρ G H β ⟩♯ → ⟨ Member G β w ⟩♯ → ⟨ Member H β w ⟩♯
-      relocate-member G H β w hβ domain compatible = recΩ (Member H β w)
-        (λ { (γ , hγ , mark , entry) → recΩ (Member H β w)
+      relocate-member G H β w hβ domain compatible = rec¬¬ (Member H β w)
+        (λ { (γ , hγ , mark , entry) → rec¬¬ (Member H β w)
           (λ { (u , found) → ∣ γ , hγ , mark , subst (λ x → ⟨ Entry γ x H ⟩♯)
-            (sym (equality-reflects w u (compatible γ (before γ β hβ hγ) w u (entry , found)))) found ∣♯ })
+            (sym (equality-reflects w u (compatible γ (before γ β hβ hγ) w u (entry , found)))) found ∣¬¬ })
           (domain γ (before γ β hβ hγ)) })
 
-      total : (G β : S) → ⟨ β ∈ˢ κ ⟩♯ → ⟨ WithRelation.Domain ρ G β ⟩♯ → ⟨ ∃̃[ t ∶ S ] Result φ G β t ⟩♯
-      total G β _ _ = ∣ t , subst ⟨_⟩♯ (sym (decode-reading c A G β t)) step ∣♯
+      total : (G β : S) → ⟨ β ∈ˢ κ ⟩♯ → ⟨ WithRelation.Domain ρ G β ⟩♯ → ⟨ ∃̄[ t ∶ S ] Result φ G β t ⟩♯
+      total G β _ _ = ∣ t , subst ⟨_⟩♯ (sym (decode-reading c A G β t)) step ∣¬¬
         where
         supplier = Sets.hasSeparation (Graphs.range G) (unary imageSchema (G ∷ β ∷ c ∷ A ∷ []))
         t = ℩ supplier
@@ -138,12 +137,12 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         reading w = ℩-spec supplier w ∙ cong ((w ∈ˢ Graphs.range G) ∧̃_) (unary-reading imageSchema (G ∷ β ∷ c ∷ A ∷ []) w)
         step : ⟨ DecodeStep c A G β t ⟩♯
         step w = (λ hw → snd (subst ⟨_⟩♯ (reading w) hw)) ,
-          (λ member → subst ⟨_⟩♯ (sym (reading w)) (recΩ (w ∈ˢ Graphs.range G)
+          (λ member → subst ⟨_⟩♯ (sym (reading w)) (rec¬¬ (w ∈ˢ Graphs.range G)
             (λ { (γ , _ , _ , entry) → Graphs.entry-range G γ w entry }) member , member))
 
       functional : (G β s t : S) → ⟨ β ∈ˢ κ ⟩♯ → ⟨ WithRelation.Domain ρ G β ⟩♯
         → ⟨ Result φ G β s ⟩♯ → ⟨ Result φ G β t ⟩♯ → ⟨ s ≈ˢ t ⟩♯
-      functional G β s t _ _ rs rt = equality-realizes s t (Sets.extensional (λ w → Ω♯⁺≡
+      functional G β s t _ _ rs rt = equality-realizes s t (Sets.extensional (λ w → Ω♯≡
         (λ hw → snd (subst ⟨_⟩♯ (decode-reading c A G β t) rt w) (fst (subst ⟨_⟩♯ (decode-reading c A G β s) rs w) hw))
         (λ hw → snd (subst ⟨_⟩♯ (decode-reading c A G β s) rs w) (fst (subst ⟨_⟩♯ (decode-reading c A G β t) rt w) hw))))
 
@@ -164,16 +163,16 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
       module Values = Recursion.On κ E (Ordinals.coded-well-order κ ordinal) φ operator using ( complete )
 
-    decode-exists : ⟨ ∃̃[ G ∶ S ] DecodingGraph κ c A G ⟩♯
-    decode-exists = map♯
+    decode-exists : ⟨ ∃̄[ G ∶ S ] DecodingGraph κ c A G ⟩♯
+    decode-exists = map¬¬
       (λ { (G , graph , coverage) → G ,
-        (λ p hp → map♯ (λ { (β , rest) → β , map♯ (λ { (v , hβ , pair) → v , hβ , pair }) rest }) (fst graph p hp)) ,
+        (λ p hp → map¬¬ (λ { (β , rest) → β , map¬¬ (λ { (v , hβ , pair) → v , hβ , pair }) rest }) (fst graph p hp)) ,
         coverage ,
         (λ β v entry → subst ⟨_⟩♯ (decode-reading c A G β v) (snd (snd graph β v entry))) })
       Values.complete
 
     private
-      Agree : S → S → S → Ω♯⁺ ℓ
+      Agree : S → S → S → Ω♯ (ℓ-suc ℓ)
       Agree G H β = ∀̃[ v ∶ S ] ∀̃[ v′ ∶ S ] Entry β v G ⇒̃ (Entry β v′ H ⇒̃ (v ≈ˢ v′))
 
       agreeSchema : Formula S 3
@@ -188,7 +187,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       reading : (β : S) → ((β ∷ []) ⊨ unary agreeSchema (G ∷ H ∷ [])) ≡ Agree G H β
       reading β = unary-reading agreeSchema (G ∷ H ∷ []) β
       at : (β : S) → ⟨ β ∈ˢ κ ⟩♯ → ((γ : S) → ⟨ γ ∈ˢ β ⟩♯ → ⟨ Agree G H γ ⟩♯) → ⟨ Agree G H β ⟩♯
-      at β hβ ih u u′ eu eu′ = equality-realizes u u′ (Sets.extensional (λ w → Ω♯⁺≡ (into G H w eu eu′ stepG stepH coverH ih′) (into H G w eu′ eu stepH stepG coverG ih″)))
+      at β hβ ih u u′ eu eu′ = equality-realizes u u′ (Sets.extensional (λ w → Ω♯≡ (into G H w eu eu′ stepG stepH coverH ih′) (into H G w eu′ eu stepH stepG coverG ih″)))
         where
         ih′ : (γ x y : S) → ⟨ γ ∈ˢ β ⟩♯ → ⟨ Entry γ x G ⟩♯ → ⟨ Entry γ y H ⟩♯ → x ≡ y
         ih′ γ x y hγ ex ey = equality-reflects x y (ih γ hγ x y ex ey)
@@ -201,8 +200,8 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           → ((γ x y : S) → ⟨ γ ∈ˢ β ⟩♯ → ⟨ Entry γ x G₁ ⟩♯ → ⟨ Entry γ y G₂ ⟩♯ → x ≡ y)
           → ⟨ w ∈ˢ u₁ ⟩♯ → ⟨ w ∈ˢ u₂ ⟩♯
         into G₁ G₂ w {u₁} {u₂} e₁ e₂ step₁ step₂ cover₂ agree hw = snd (step₂ β u₂ e₂ w)
-          (rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-            (λ { (γ , hγ , mark , entry) → map♯
+          (rec¬¬ (¬¬♯ _)
+            (λ { (γ , hγ , mark , entry) → map¬¬
               (λ { (y , found) → γ , hγ , mark , subst (λ x → ⟨ Entry γ x G₂ ⟩♯) (sym (agree γ w y hγ entry found)) found })
               (cover₂ γ (ordinal-transitive κ ordinal β hβ γ hγ)) })
             (fst (step₁ β u₁ e₁ w) hw))

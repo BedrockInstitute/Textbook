@@ -1,26 +1,26 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.FormulaCode {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.FormulaCode {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax
   using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Hyperdoctrine using ( Subst; _⟨_⟩ₜ; _⟪_⟫; wkₜ; ⇑ )
 open import FOL.Manipulation.Renaming using ( ren; renameFo )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( instantiate; instantiate-reading; Fits; unary; unary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce; Below; eqForceAt; memForceAt; belowAt )
 open import Forcing.Names 𝒮 using ( Name; nameAt )
 open import Forcing.Definability 𝒮 using ( Defined; from-reading )
 open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_; ⟦_⟧ )
 
 private
@@ -60,19 +60,19 @@ someCode C = ∃̇ (nameAt i₄ i₀ ∧̇ instantiate namedPermutation C)
 
 module Parameters (B R z : S) where
 
-  Imp : (S → Ω♯⁺ ℓ) → (S → Ω♯⁺ ℓ) → S → Ω♯⁺ ℓ
+  Imp : (S → Ω♯ (ℓ-suc ℓ)) → (S → Ω♯ (ℓ-suc ℓ)) → S → Ω♯ (ℓ-suc ℓ)
   Imp P Q p = ∀̃[ q ∶ S ] Below B R z q p ⇒̃ (P q ⇒̃ Q q)
 
-  Neg : (S → Ω♯⁺ ℓ) → S → Ω♯⁺ ℓ
+  Neg : (S → Ω♯ (ℓ-suc ℓ)) → S → Ω♯ (ℓ-suc ℓ)
   Neg P = Imp P (λ _ → ⊥̃)
 
-  All : (S → Ω♯⁺ ℓ) → Ω♯⁺ ℓ
+  All : (S → Ω♯ (ℓ-suc ℓ)) → Ω♯ (ℓ-suc ℓ)
   All P = ∀̃[ x ∶ S ] Name B x ⇒̃ P x
 
   frame : ∀ {n} → Vec S n → S → Vec S (4 + n)
   frame γ p = p ∷ z ∷ R ∷ B ∷ γ
 
-  Code : ∀ {n} → Formula S (4 + n) → Vec S n → S → Ω♯⁺ ℓ
+  Code : ∀ {n} → Formula S (4 + n) → Vec S n → S → Ω♯ (ℓ-suc ℓ)
   Code C γ p = frame γ p ⊨ C
 
   defined-code : ∀ {n} (C : Formula S (4 + n)) (γ : Vec S n) → Defined (Code C γ)
@@ -91,24 +91,24 @@ module Parameters (B R z : S) where
     named-fits γ p x (suc (suc (suc (suc zero)))) = refl
     named-fits γ p x (suc (suc (suc (suc (suc i))))) = refl
 
-  imp-reading : ∀ {n} (C D : Formula S (4 + n)) (γ : Vec S n) (P Q : S → Ω♯⁺ ℓ)
+  imp-reading : ∀ {n} (C D : Formula S (4 + n)) (γ : Vec S n) (P Q : S → Ω♯ (ℓ-suc ℓ))
     → ((q : S) → Code C γ q ≡ P q) → ((q : S) → Code D γ q ≡ Q q) → (p : S) → Code (impCode C D) γ p ≡ Imp P Q p
   imp-reading C D γ P Q e f p = cong (λ F → ∀̃[ q ∶ S ] Below B R z q p ⇒̃ F q) (funExt λ q → cong₂ _⇒̃_
     (instantiate-reading recondition C (q ∷ frame γ p) (frame γ q) (recondition-fits γ p q) ∙ e q)
     (instantiate-reading recondition D (q ∷ frame γ p) (frame γ q) (recondition-fits γ p q) ∙ f q))
 
-  neg-reading : ∀ {n} (C : Formula S (4 + n)) (γ : Vec S n) (P : S → Ω♯⁺ ℓ)
+  neg-reading : ∀ {n} (C : Formula S (4 + n)) (γ : Vec S n) (P : S → Ω♯ (ℓ-suc ℓ))
     → ((q : S) → Code C γ q ≡ P q) → (p : S) → Code (negCode C) γ p ≡ Neg P p
   neg-reading C γ P e = imp-reading C ⊥̇ γ P (λ _ → ⊥̃) e (λ _ → refl)
 
-  all-reading : ∀ {n} (C : Formula S (5 + n)) (γ : Vec S n) (P : S → S → Ω♯⁺ ℓ)
+  all-reading : ∀ {n} (C : Formula S (5 + n)) (γ : Vec S n) (P : S → S → Ω♯ (ℓ-suc ℓ))
     → ((x q : S) → Code C (x ∷ γ) q ≡ P x q) → (p : S) → Code (allCode C) γ p ≡ All (λ x → P x p)
   all-reading C γ P e p = cong (λ F → ∀̃[ x ∶ S ] Name B x ⇒̃ F x) (funExt λ x →
     instantiate-reading namedPermutation C (x ∷ frame γ p) (frame (x ∷ γ) p) (named-fits γ p x) ∙ e x p)
 
   some-reading : ∀ {n} (C : Formula S (5 + n)) (γ : Vec S n) (p : S)
-    → Code (someCode C) γ p ≡ (∃̃[ x ∶ S ] Name B x ∧̃ Code C (x ∷ γ) p)
-  some-reading C γ p = cong (λ F → ∃̃[ x ∶ S ] Name B x ∧̃ F x) (funExt λ x →
+    → Code (someCode C) γ p ≡ (∃̄[ x ∶ S ] Name B x ∧̃ Code C (x ∷ γ) p)
+  some-reading C γ p = cong (λ F → ∃̄[ x ∶ S ] Name B x ∧̃ F x) (funExt λ x →
     instantiate-reading namedPermutation C (x ∷ frame γ p) (frame (x ∷ γ) p) (named-fits γ p x))
 
   module WithConstants {κ} (K : Type κ) (ι : K → S) where
@@ -180,7 +180,7 @@ module Parameters (B R z : S) where
     forceCode (∃̇∈ t φ) = negCode (allCode (negCode (memCode (var zero) (weaken t) ∧̇ forceCode φ)))
 
     opaque
-      Forces : ∀ {n} → Formula K n → Vec S n → S → Ω♯⁺ ℓ
+      Forces : ∀ {n} → Formula K n → Vec S n → S → Ω♯ (ℓ-suc ℓ)
       Forces (t ∈̇ u) γ p = MemForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
       Forces (t ≐ u) γ p = EqForce B R z p (Source.⟦ t ⟧ γ) (Source.⟦ u ⟧ γ)
       Forces (φ ∧̇ ψ) γ p = Forces φ γ p ∧̃ Forces ψ γ p
@@ -285,16 +285,16 @@ module Parameters (B R z : S) where
         go′ σ (t ∈̇ u) γ δ h p = cong₂ (MemForce B R z p) (tm σ γ δ h t) (tm σ γ δ h u)
         go′ σ (t ≐ u) γ δ h p = cong₂ (EqForce B R z p) (tm σ γ δ h t) (tm σ γ δ h u)
         go′ σ (φ ∧̇ ψ) γ δ h p = cong₂ _∧̃_ (go′ σ φ γ δ h p) (go′ σ ψ γ δ h p)
-        go′ σ (φ ∨̇ ψ) γ δ h p = cong₂ (λ (F G : S → Ω♯⁺ ℓ) → Neg (λ q → Neg F q ∧̃ Neg G q) p)
+        go′ σ (φ ∨̇ ψ) γ δ h p = cong₂ (λ (F G : S → Ω♯ (ℓ-suc ℓ)) → Neg (λ q → Neg F q ∧̃ Neg G q) p)
           (funExt (go′ σ φ γ δ h)) (funExt (go′ σ ψ γ δ h))
-        go′ σ (φ ⇒̇ ψ) γ δ h p = cong₂ (λ (F G : S → Ω♯⁺ ℓ) → Imp F G p) (funExt (go′ σ φ γ δ h)) (funExt (go′ σ ψ γ δ h))
+        go′ σ (φ ⇒̇ ψ) γ δ h p = cong₂ (λ (F G : S → Ω♯ (ℓ-suc ℓ)) → Imp F G p) (funExt (go′ σ φ γ δ h)) (funExt (go′ σ ψ γ δ h))
         go′ σ ⊥̇ γ δ h p = refl
-        go′ σ (∃̇ φ) γ δ h p = cong (λ (F : S → S → Ω♯⁺ ℓ) → Neg (λ q → All (λ x → Neg (F x) q)) p)
+        go′ σ (∃̇ φ) γ δ h p = cong (λ (F : S → S → Ω♯ (ℓ-suc ℓ)) → Neg (λ q → All (λ x → Neg (F x) q)) p)
           (funExt λ x → funExt (go′ (⇑ σ) φ (x ∷ γ) (x ∷ δ) (up σ γ δ h x)))
         go′ σ (∀̇ φ) γ δ h p = cong All (funExt λ x → go′ (⇑ σ) φ (x ∷ γ) (x ∷ δ) (up σ γ δ h x) p)
-        go′ σ (∀̇∈ t φ) γ δ h p = cong₂ (λ (M : S → S) (F : S → S → Ω♯⁺ ℓ) → All (λ x → Imp (λ q → MemForce B R z q x (M x)) (F x) p))
+        go′ σ (∀̇∈ t φ) γ δ h p = cong₂ (λ (M : S → S) (F : S → S → Ω♯ (ℓ-suc ℓ)) → All (λ x → Imp (λ q → MemForce B R z q x (M x)) (F x) p))
           (funExt (bt σ γ δ h t)) (funExt λ x → funExt (go′ (⇑ σ) φ (x ∷ γ) (x ∷ δ) (up σ γ δ h x)))
-        go′ σ (∃̇∈ t φ) γ δ h p = cong₂ (λ (M : S → S) (F : S → S → Ω♯⁺ ℓ) → Neg (λ q → All (λ x → Neg (λ r → MemForce B R z r x (M x) ∧̃ F x r) q)) p)
+        go′ σ (∃̇∈ t φ) γ δ h p = cong₂ (λ (M : S → S) (F : S → S → Ω♯ (ℓ-suc ℓ)) → Neg (λ q → All (λ x → Neg (λ r → MemForce B R z r x (M x) ∧̃ F x r) q)) p)
           (funExt (bt σ γ δ h t)) (funExt λ x → funExt (go′ (⇑ σ) φ (x ∷ γ) (x ∷ δ) (up σ γ δ h x)))
 
     code-forces : ∀ {n} (φ ψ : Formula K n) → forceCode φ ≡ forceCode ψ → (γ : Vec S n) (p : S)

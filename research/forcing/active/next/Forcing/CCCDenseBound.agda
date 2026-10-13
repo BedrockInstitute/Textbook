@@ -1,15 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CCCDenseBound {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CCCDenseBound {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; recΩ; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.PossibleValueSyntax 𝒮 using ( Value; Collision )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -21,17 +20,17 @@ import Forcing.AxiomSyntax
 import Forcing.SetFunctions
 import Forcing.ConditionOrder
 import Forcing.CCCPossibleCover
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (choice : HasChoice) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
 
-  private module Covers = Forcing.CCCPossibleCover.FromTheory 𝒮 reflect realize models sheafS choice nr using ( cartesian; module AtOrder )
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( restrict )
+  private module Covers = Forcing.CCCPossibleCover.FromTheory 𝒮 reflect realize models describes choice using ( cartesian; module AtOrder )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( restrict )
   open Covers public using ( cartesian )
 
   module AtOrder (B R z : S) (order : ConditionOrder B R z) where
@@ -41,26 +40,26 @@ module FromTheory
 
     module AtCondition (b f p A X : S) (positive : ⟨ Positive B z p ⟩♯)
       (total : (y : S) → ⟨ y ∈ˢ X ⟩♯
-        → ⟨ Conditions.Dense (λ q → ∃̃[ x ∶ S ] (x ∈ˢ A) ∧̃ Value B R z b f q y x) p ⟩♯) where
+        → ⟨ Conditions.Dense (λ q → ∃̄[ x ∶ S ] (x ∈ˢ A) ∧̃ Value B R z b f q y x) p ⟩♯) where
 
       private module Pool = Pools.AtCondition b f p A X using ( bound; cover; value-member )
 
       abstract
         covers-all : ⟨ X ⊆ˢ Pool.cover ⟩♯
-        covers-all y hy = recΩ (y ∈ˢ Pool.cover)
-          (λ { (q , below , values) → recΩ (y ∈ˢ Pool.cover)
+        covers-all y hy = rec¬¬ (y ∈ˢ Pool.cover)
+          (λ { (q , below , values) → rec¬¬ (y ∈ˢ Pool.cover)
             (λ { (x , hx , value) → Pool.value-member y x q hy hx below value }) values })
           (total y hy p (Conditions.below-refl p (fst positive) (snd positive)))
 
         injection-bound : (μ κ : S) → ⟨ CountableChainCondition μ B R z ⟩♯ → ⟨ CardinalLE A κ ⟩♯
           → ⟨ Conditions.Neg (Collision B R z b f A X) p ⟩♯
           → ⟨ CardinalLE X (cartesian κ μ) ⟩♯
-        injection-bound μ κ chain indexed absent = recΩ (CardinalLE X (cartesian κ μ))
+        injection-bound μ κ chain indexed absent = rec¬¬ (CardinalLE X (cartesian κ μ))
           (λ { (F , injection) → Functions.restrict X Pool.cover (cartesian κ μ) F covers-all injection })
           (Pool.bound μ κ chain indexed (fst positive) absent)
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS (axioms Forcing.AxiomSyntax.choice) nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes (axioms Forcing.AxiomSyntax.choice) public

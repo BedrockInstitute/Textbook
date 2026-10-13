@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Geology.SmallForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Geology.SmallForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; ∣_∣♯; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+  using ( isSheaf; ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Generic )
 open import Forcing.ChainCondition 𝒮 using ( CountableChainCondition )
@@ -38,29 +37,29 @@ import Geology.Hessenberg
 import Geology.GroundReflect
 import Geology.Regularity
 import Geology.SimultaneousCover
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-structure-path : (T : Type (ℓ-suc ℓ)) (setT : isSet T) (eq m₁ m₂ : T → T → Ω♯⁺ ℓ)
+structure-path : (T : Type (ℓ-suc ℓ)) (setT : isSet T) (eq m₁ m₂ : T → T → Ω♯ (ℓ-suc ℓ))
   → ((x y : T) → m₁ x y ≡ m₂ x y)
-  → _≡_ {A = ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)}
+  → _≡_ {A = ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))}
     (record { S = T ; isSetS = setT ; _≈ˢ_ = eq ; _∈ˢ_ = m₁ })
     (record { S = T ; isSetS = setT ; _≈ˢ_ = eq ; _∈ˢ_ = m₂ })
 structure-path T setT eq m₁ m₂ p i = record { S = T ; isSetS = setT ; _≈ˢ_ = eq ; _∈ˢ_ = λ x y → p x y i }
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Hart = Forcing.OrdinaryHartogs.FromZFC 𝒮 model sheafS nr using ( hartogs; hartogs-law )
-  private module Cards = Forcing.OrdinaryCardinals.FromZFC 𝒮 model sheafS nr using ( compose-le; order-injection )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( ω; omega-natural )
-  private module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model sheafS nr using ( hasWellOrder )
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model sheafS using ( inclusion )
-  private module Products = Forcing.ProductBounds.FromZFC 𝒮 model sheafS using ( cartesian; product-bound )
-  private module Squares = Geology.Hessenberg.FromZFC 𝒮 model sheafS nr using ( hessenberg )
-  private module Preservations = Forcing.CCCCardinals.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
-  private module Novelty = Forcing.NoNewOrdinals.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
-  private module Reflections = Geology.GroundReflect.FromZFC 𝒮 model sheafS nr using ( module AtGeneric )
+  private module Hart = Forcing.OrdinaryHartogs.FromZFC 𝒮 model describes using ( hartogs; hartogs-law )
+  private module Cards = Forcing.OrdinaryCardinals.FromZFC 𝒮 model describes using ( compose-le; order-injection )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( ω; omega-natural )
+  private module WellOrders = Forcing.OrdinaryWellOrder.FromZFC 𝒮 model describes using ( hasWellOrder )
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model describes using ( inclusion )
+  private module Products = Forcing.ProductBounds.FromZFC 𝒮 model describes using ( cartesian; product-bound )
+  private module Squares = Geology.Hessenberg.FromZFC 𝒮 model describes using ( hessenberg )
+  private module Preservations = Forcing.CCCCardinals.FromZFC 𝒮 model describes using ( module AtGeneric )
+  private module Novelty = Forcing.NoNewOrdinals.FromZFC 𝒮 model describes using ( module AtGeneric )
+  private module Reflections = Geology.GroundReflect.FromZFC 𝒮 model describes using ( module AtGeneric )
   open Naturals using ( ω )
 
   module Ground (κ₀ : S) (ordinal : ⟨ Ordinal κ₀ ⟩♯) (infinite : ⟨ ω ⊆ˢ κ₀ ⟩♯) where
@@ -92,11 +91,11 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     δ-compressed : ⟨ CardinalLE (Products.cartesian δ κ₀) δ ⟩♯
     δ-compressed = Cards.compose-le _ (Products.cartesian δ δ) δ
       (Products.product-bound δ κ₀ δ δ (Functions.inclusion δ δ (λ x hx → hx))
-        (Cards.order-injection κ₀ δ (fst δ-law) ∣ inr κ₀∈δ ∣♯))
+        (Cards.order-injection κ₀ δ (fst δ-law) ∣ inr κ₀∈δ ∣¬¬))
       (Squares.hessenberg δ (fst δ-law) infiniteδ)
 
   module AtGeneric (B R z : S) (order : ConditionOrder B R z)
-    (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) where
+    (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) where
 
     private module Preserve = Preservations.AtGeneric B R z order U generic using ( module AtBase )
     private module NoNew = Novelty.AtGeneric B R z order U generic using ( module Extension; target-model; module AtBase )
@@ -106,14 +105,14 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     module VHartogsSyntax = Forcing.HartogsSyntax Reflection.𝒱 using ( Hartogs )
     module VCardinalSyntax = Forcing.CardinalSyntax Reflection.𝒱 using ( Cardinal; SuccessorCardinal )
     module VFunctions = Forcing.FunctionSyntax Reflection.𝒱 using ( CardinalLE )
-    module VSets = FOL.ZFModel Reflection.𝒱 using ( _⊆ˢ_ )
+    module VSets = FOL.ZFModel Reflection.𝒱 stableTruth using ( _⊆ˢ_ )
     module VCover = Geology.SimultaneousCover Reflection.𝒱 using ( Regular )
 
     private
       member-bridge : (x y : V.S) → NoNew.Extension.membership x y ≡ (x V.∈ˢ y)
       member-bridge x y = refl
 
-    bridge : _≡_ {A = ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)} NoNew.Extension.structure Reflection.𝒱
+    bridge : _≡_ {A = ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))} NoNew.Extension.structure Reflection.𝒱
     bridge = structure-path _ (ZFStructure.isSetS NoNew.Extension.structure) (ZFStructure._≈ˢ_ NoNew.Extension.structure)
       NoNew.Extension.membership (V._∈ˢ_) member-bridge
 
@@ -121,11 +120,11 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       Vmodel : Forcing.OrdinaryTheory.OrdinaryZFC Reflection.𝒱
       Vmodel = Reflection.Truth.WithChoice.ordinaryZFC WellOrders.hasWellOrder
 
-    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr using ( hartogs-cardinal; hartogs-unique; hartogs )
-    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr using ( hartogs-successor )
-    private module VOrds = Forcing.OrdinaryOrdinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr using ( member-ordinal )
+    private module VHart = Forcing.OrdinaryHartogs.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( hartogs-cardinal; hartogs-unique; hartogs )
+    private module VCards = Forcing.OrdinaryCardinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( hartogs-successor )
+    private module VOrds = Forcing.OrdinaryOrdinals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( member-ordinal )
     private module VNaturals = Forcing.OrdinaryNaturals.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( ω; omega-natural; natural-unique )
-    private module VRegular = Geology.Regularity.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr using ( regular )
+    private module VRegular = Geology.Regularity.FromZFC Reflection.𝒱 Vmodel Reflection.Truth.sheafQ using ( regular )
 
     module AtBase (b : S) (hb : ⟨ U b ⟩♯) where
 
@@ -134,7 +133,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       private module Novel = NoNew.AtBase b hb using ( no-new-ordinals )
       open Reflected.Ground using ( embed )
 
-      no-new-ordinals : (y : V.S) → ⟨ VOrdinals.Ordinal y ⟩♯ → ⟨ ∃̃[ α ∶ S ] Ordinal α ∧̃ (embed α V.≈ˢ y) ⟩♯
+      no-new-ordinals : (y : V.S) → ⟨ VOrdinals.Ordinal y ⟩♯ → ⟨ ∃̄[ α ∶ S ] Ordinal α ∧̃ (embed α V.≈ˢ y) ⟩♯
       no-new-ordinals y ordinal = Novel.no-new-ordinals y
         (transport (λ i → ⟨ Forcing.OrdinalSyntax.Ordinal (sym bridge i) y ⟩♯) ordinal)
 
@@ -173,5 +172,5 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         successor : ⟨ VCardinalSyntax.SuccessorCardinal (embed D) (embed δ) ⟩♯
         successor = subst (λ w → ⟨ VCardinalSyntax.SuccessorCardinal w (embed δ) ⟩♯)
           (VHart.hartogs-unique (VHart.hartogs (embed δ)) (embed D) (embed δ)
-            (Forcing.OrdinaryHartogs.FromZFC.hartogs-law Reflection.𝒱 Vmodel Reflection.Truth.sheafQ nr (embed δ)) Dᵛ-law)
+            (Forcing.OrdinaryHartogs.FromZFC.hartogs-law Reflection.𝒱 Vmodel Reflection.Truth.sheafQ (embed δ)) Dᵛ-law)
           (VCards.hartogs-successor (embed δ) (fst δᵛ-law))

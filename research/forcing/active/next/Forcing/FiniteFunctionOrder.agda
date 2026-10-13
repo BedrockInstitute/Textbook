@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.FiniteFunctionOrder {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.FiniteFunctionOrder {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
 open import Forcing.PartialFunctions 𝒮 using ( FiniteFunction; Agree )
@@ -24,15 +23,14 @@ import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
 import Forcing.PartialFunctions
 import Forcing.SubsetOrder
+open import Forcing.Stable using ( ⊥̃; _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Covered : S → S → Ω♯⁺ ℓ
-Covered x F = ∃̃[ y ∶ S ] Entry x y F
+Covered : S → S → Ω♯ (ℓ-suc ℓ)
+Covered x F = ∃̄[ y ∶ S ] Entry x y F
 
 private
   coveredSchema : Formula S 2
@@ -47,12 +45,12 @@ covered-reading x F = unary-reading coveredSchema (x ∷ []) F
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( hasSeparation )
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models sheafS using ( zero-empty; zero-set; natural-unique )
-  private module Functions = Forcing.PartialFunctions.FromTheory 𝒮 reflect realize models sheafS nr using ( module OnSets )
-  private module Orders = Forcing.SubsetOrder.FromTheory 𝒮 reflect realize models sheafS using ( module OnSet )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasSeparation )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( zero-empty; zero-set; natural-unique )
+  private module Functions = Forcing.PartialFunctions.FromTheory 𝒮 reflect realize models describes using ( module OnSets )
+  private module Orders = Forcing.SubsetOrder.FromTheory 𝒮 reflect realize models describes using ( module OnSet )
 
   module OnSets (ω X Y : S) (natural : ⟨ NaturalNumbers ω ⟩♯) where
 
@@ -92,7 +90,7 @@ module FromTheory
       λ x hx → ⊥*-rec (Naturals.zero-empty x hx))
 
     entry-monotone : (q p x y : S) → ⟨ Entry q p relation ⟩♯ → ⟨ Entry x y p ⟩♯ → ⟨ Entry x y q ⟩♯
-    entry-monotone q p x y below = map♯ (λ { (a , ha , pair) → a ,
+    entry-monotone q p x y below = map¬¬ (λ { (a , ha , pair) → a ,
       snd (snd (subst ⟨_⟩♯ (entry-reading q p) below)) a ha , pair })
 
     common-value : (r p q x y t : S) → ⟨ r ∈ˢ carrier ⟩♯
@@ -102,12 +100,12 @@ module FromTheory
       x y t (entry-monotone r p x y first hy , entry-monotone r q x t second ht)
 
     common-extension : (p q : S) → ⟨ p ∈ˢ carrier ⟩♯ → ⟨ q ∈ˢ carrier ⟩♯ → ⟨ Agree p q ⟩♯
-      → ⟨ ∃̃[ r ∶ S ] Below carrier relation carrier r p ∧̃ Below carrier relation carrier r q ⟩♯
+      → ⟨ ∃̄[ r ∶ S ] Below carrier relation carrier r p ∧̃ Below carrier relation carrier r q ⟩♯
     common-extension p q hp hq agreeing = ∣ Joined.graph ,
       (Joined.member , snd (positive Joined.graph Joined.member) ,
         subst ⟨_⟩♯ (sym (entry-reading Joined.graph p)) (Joined.member , hp , Joined.extends-left)) ,
       (Joined.member , snd (positive Joined.graph Joined.member) ,
-        subst ⟨_⟩♯ (sym (entry-reading Joined.graph q)) (Joined.member , hq , Joined.extends-right)) ∣♯
+        subst ⟨_⟩♯ (sym (entry-reading Joined.graph q)) (Joined.member , hq , Joined.extends-right)) ∣¬¬
       where
       module Joined = Maps.Merge p q (subst ⟨_⟩♯ (carrier-reading p) hp) (subst ⟨_⟩♯ (carrier-reading q) hq) agreeing using ( extends-left; extends-right; graph; member )
 
@@ -120,39 +118,39 @@ module FromTheory
 
     coordinate-dense : (x y : S) → ⟨ x ∈ˢ X ⟩♯ → ⟨ y ∈ˢ Y ⟩♯
       → ⟨ GlobalDense carrier relation carrier (coordinate-set x) ⟩♯
-    coordinate-dense x y hx hy p hp = byCases♯ nr (Covered x p) target
+    coordinate-dense x y hx hy p hp = byCases (Covered x p) target
       (λ covered → ∣ p , (fst hp , snd hp , ConditionOrder.reflexive order p (fst hp)) ,
-        subst ⟨_⟩♯ (sym (coordinate-set-reading x p)) (fst hp , covered) ∣♯)
-      λ missing → extend (λ t entry → missing ∣ t , entry ∣♯)
+        subst ⟨_⟩♯ (sym (coordinate-set-reading x p)) (fst hp , covered) ∣¬¬)
+      λ missing → extend (λ t entry → missing ∣ t , entry ∣¬¬)
       where
-      target = ∃̃[ q ∶ S ] Below carrier relation carrier q p ∧̃ (q ∈ˢ coordinate-set x)
+      target = ∃̄[ q ∶ S ] Below carrier relation carrier q p ∧̃ (q ∈ˢ coordinate-set x)
 
-      extend : ((t : S) → ⟨ Entry x t p ⟩♯ → ⟨ ⊥̃ ⟩♯) → ⟨ target ⟩♯
+      extend : ((t : S) → ⟨ Entry x t p ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯) → ⟨ target ⟩♯
       extend fresh = ∣ Inserted.graph ,
         (Inserted.member , snd (positive Inserted.graph Inserted.member) ,
           subst ⟨_⟩♯ (sym (entry-reading Inserted.graph p)) (Inserted.member , fst hp , Inserted.extends)) ,
         subst ⟨_⟩♯ (sym (coordinate-set-reading x Inserted.graph))
-          (Inserted.member , ∣ y , Inserted.inserted ∣♯) ∣♯
+          (Inserted.member , ∣ y , Inserted.inserted ∣¬¬) ∣¬¬
         where
         module Inserted = Maps.Insert p x y (subst ⟨_⟩♯ (carrier-reading p) (fst hp)) hx hy fresh using ( extends; graph; inserted; member )
 
-    module AtGeneric (U : S → Ω♯⁺ ℓ) (generic : Generic carrier relation carrier U) where
+    module AtGeneric (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic carrier relation carrier U) where
 
       coordinate-value : (x y : S) → ⟨ x ∈ˢ X ⟩♯ → ⟨ y ∈ˢ Y ⟩♯
-        → ⟨ ∃̃[ p ∶ S ] U p ∧̃ Covered x p ⟩♯
-      coordinate-value x y hx hy = map♯ (λ { (p , hp , hd) → p , hp ,
+        → ⟨ ∃̄[ p ∶ S ] U p ∧̃ Covered x p ⟩♯
+      coordinate-value x y hx hy = map¬¬ (λ { (p , hp , hd) → p , hp ,
         snd (subst ⟨_⟩♯ (coordinate-set-reading x p) hd) })
         (Generic.meets generic (coordinate-set x) (coordinate-dense x y hx hy))
 
       unique-value : (p q x y t : S) → ⟨ U p ⟩♯ → ⟨ U q ⟩♯
         → ⟨ Entry x y p ⟩♯ → ⟨ Entry x t q ⟩♯ → ⟨ y ≈ˢ t ⟩♯
-      unique-value p q x y t hp hq first second = recΩ (y ≈ˢ t)
+      unique-value p q x y t hp hq first second = rec¬¬ (y ≈ˢ t)
         (λ { (r , hr , rp , rq) → common-value r p q x y t (fst (Generic.proper generic r hr))
           (snd (snd rp)) (snd (snd rq)) first second })
         (Generic.directed generic p q hp hq)
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CheckBounded {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CheckBounded {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce; Below )
 open import Forcing.Names 𝒮 using ( Name )
@@ -25,23 +24,23 @@ import Forcing.AtomicEquivalence
 import Forcing.FormulaRegularity
 import Forcing.FormulaTransport
 import Forcing.ConditionOrder
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
   (extensional : {s t : S} → ((p : S) → (p ∈ˢ s) ≡ (p ∈ˢ t)) → s ≡ t)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
-  (induction : MembershipInduction) (collect : HasCollection) (sheafS : isSheaf ℓ S) where
+  (induction : MembershipInduction) (collect : HasCollection) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect sheafS using ( module AtOrder; module Checks )
+  private module Members = Forcing.CheckMembership.WithOperations 𝒮 reflect realize extensional pairing separate unite power induction collect describes using ( module AtOrder; module Checks )
   private module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
   private module Regularities = Forcing.FormulaRegularity.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
   private module Transports = Forcing.FormulaTransport.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
@@ -105,9 +104,9 @@ module WithOperations
             → ⟨ Forces memberFormula (Checks.check b y ∷ γ) p ⟩♯
           checked-member y p hy hp hpb = subst ⟨_⟩♯ (sym (member-reading (Checks.check b y) p))
             (Core.witness-member b x (Checks.check b y) p hb hp hpb (Checks.check-name B b y hb)
-              ∣ y , hy , Atomic.reflexive p (Checks.check b y) hp (Checks.check-name B b y hb) ∣♯)
+              ∣ y , hy , Atomic.reflexive p (Checks.check b y) hp (Checks.check-name B b y hb) ∣¬¬)
 
-        AllChecked : Formula K (suc n) → S → Ω♯⁺ ℓ
+        AllChecked : Formula K (suc n) → S → Ω♯ (ℓ-suc ℓ)
         AllChecked φ p = ∀̃[ y ∶ S ] (y ∈ˢ x) ⇒̃ Forces φ (Checks.check b y ∷ γ) p
 
         opaque
@@ -118,8 +117,8 @@ module WithOperations
            (sym (Inference.Compiled.universal-reading (memberFormula ⇒̇ φ) γ p))
            (λ a ha → Inference.implication-intro memberFormula φ (a ∷ γ) p
              (λ q hq member → Regular.closed (Formulas.regular φ (a ∷ γ) (named-head a ha)) q
-               (fst hq , fst (snd hq)) (λ r hr → recΩ (target a r)
-                 (λ { (s , hs , found) → map♯ (λ { (y , hy , equal) → s , hs ,
+               (fst hq , fst (snd hq)) (λ r hr → rec¬¬ (target a r)
+                 (λ { (s , hs , found) → map¬¬ (λ { (y , hy , equal) → s , hs ,
                    subst ⟨_⟩♯ (sym (head-agreement φ a y s ha (fst hs , fst (snd hs)) equal))
                      (Regular.lower (Formulas.regular φ (Checks.check b y ∷ γ)
                        (named-head (Checks.check b y) (Checks.check-name B b y hb))) p s (fst positive)
@@ -127,8 +126,8 @@ module WithOperations
                          (Conditions.below-trans q r s (fst hq) hs hr) hq) (all y hy)) }) found })
                  (Core.member-density b x a q (subst ⟨_⟩♯ (member-reading a q) member) r hr))))
            where
-           target : S → S → Ω♯⁺ ℓ
-           target a r = ∃̃[ s ∶ S ] Below B R z s r ∧̃ Forces φ (a ∷ γ) s
+           target : S → S → Ω♯ (ℓ-suc ℓ)
+           target a r = ∃̄[ s ∶ S ] Below B R z s r ∧̃ Forces φ (a ∷ γ) s
 
         opaque
          unfolding Forces
@@ -145,31 +144,31 @@ module WithOperations
           universal-reading : (φ : Formula K (suc n)) (p : S)
             → ⟨ Positive B z p ⟩♯ → ⟨ Entry p b R ⟩♯
             → Forces (∀̇∈ t φ) γ p ≡ AllChecked φ p
-          universal-reading φ p positive hpb = Ω♯⁺≡
+          universal-reading φ p positive hpb = Ω♯≡
             (universal-out φ p positive hpb) (universal-in φ p positive)
 
-        SomeChecked : Formula K (suc n) → S → Ω♯⁺ ℓ
-        SomeChecked φ p = ∃̃[ y ∶ S ] (y ∈ˢ x) ∧̃ Forces φ (Checks.check b y ∷ γ) p
+        SomeChecked : Formula K (suc n) → S → Ω♯ (ℓ-suc ℓ)
+        SomeChecked φ p = ∃̄[ y ∶ S ] (y ∈ˢ x) ∧̃ Forces φ (Checks.check b y ∷ γ) p
 
         opaque
          unfolding Forces
-         existential-density : (nr : NullResizing ℓ) (φ : Formula K (suc n)) (p : S)
+         existential-density : (φ : Formula K (suc n)) (p : S)
            → ⟨ Forces (∃̇∈ t φ) γ p ⟩♯ → ⟨ Conditions.Dense (SomeChecked φ) p ⟩♯
-         existential-density nr φ p forced q hq = recΩ target
-           (λ { (r , hr , names) → recΩ target (at-name r hr) names })
-           (Inference.existential-density nr (memberFormula ∧̇ φ) γ p forced q hq)
+         existential-density φ p forced q hq = rec¬¬ target
+           (λ { (r , hr , names) → rec¬¬ target (at-name r hr) names })
+           (Inference.existential-density (memberFormula ∧̇ φ) γ p forced q hq)
            where
-           target : Ω♯⁺ ℓ
-           target = ∃̃[ r ∶ S ] Below B R z r q ∧̃ SomeChecked φ r
+           target : Ω♯ (ℓ-suc ℓ)
+           target = ∃̄[ r ∶ S ] Below B R z r q ∧̃ SomeChecked φ r
 
            opaque
             unfolding Forces
             at-name : (r : S) → ⟨ Below B R z r q ⟩♯
               → Σ[ a ∶ S ] ⟨ Name B a ∧̃ Forces (memberFormula ∧̇ φ) (a ∷ γ) r ⟩♯
               → ⟨ target ⟩♯
-            at-name r hr (a , ha , member , body) = map♯
+            at-name r hr (a , ha , member , body) = map¬¬
               (λ { (s , hs , found) → s , Conditions.below-trans q r s (fst hq) hs hr ,
-                map♯ (λ { (y , hy , equal) → y , hy ,
+                map¬¬ (λ { (y , hy , equal) → y , hy ,
                   subst ⟨_⟩♯ (head-agreement φ a y s ha (fst hs , fst (snd hs)) equal)
                     (Regular.lower (Formulas.regular φ (a ∷ γ) (named-head a ha)) r s
                       (fst hr) hs body) }) found })
@@ -183,7 +182,7 @@ module WithOperations
            → ⟨ Conditions.Dense (SomeChecked φ) p ⟩♯ → ⟨ Forces (∃̇∈ t φ) γ p ⟩♯
          existential-from-density φ p positive hpb dense =
            Inference.existential-from-density (memberFormula ∧̇ φ) γ p
-             (λ q hq → map♯ (λ { (r , hr , found) → r , hr , map♯
+             (λ q hq → map¬¬ (λ { (r , hr , found) → r , hr , map¬¬
                (λ { (y , hy , body) → Checks.check b y , Checks.check-name B b y hb ,
                  checked-member y r hy (fst hr)
                    (ConditionOrder.transitive order r p b (fst hr) (fst positive) hb
@@ -191,8 +190,8 @@ module WithOperations
                (dense q hq))
 
         abstract
-          existential-reading : (nr : NullResizing ℓ) (φ : Formula K (suc n)) (p : S)
+          existential-reading : (φ : Formula K (suc n)) (p : S)
             → ⟨ Positive B z p ⟩♯ → ⟨ Entry p b R ⟩♯
             → Forces (∃̇∈ t φ) γ p ≡ Conditions.Dense (SomeChecked φ) p
-          existential-reading nr φ p positive hpb = Ω♯⁺≡
-            (existential-density nr φ p) (existential-from-density φ p positive hpb)
+          existential-reading φ p positive hpb = Ω♯≡
+            (existential-density φ p) (existential-from-density φ p positive hpb)

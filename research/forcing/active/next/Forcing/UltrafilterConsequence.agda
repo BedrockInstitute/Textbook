@@ -1,22 +1,20 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.UltrafilterConsequence {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.UltrafilterConsequence {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; recΩ; module Connectives )
-open import Base.Resizing using ( NullResizing )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Generic 𝒮 using ( Positive; Filter; Truth )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.BooleanAlgebra 𝒮 using ( Lattice; Complement; CodedComplete )
-open import Forcing.ClassicalSheaf using ( stable♯ )
 open import Forcing.SheafQuotient using ( isSheaf/♯ )
 import FOL.Semantics
 import Forcing.OrdinaryTheory
@@ -27,13 +25,13 @@ import Forcing.Logic
 import Forcing.BooleanOrder
 import Forcing.BooleanOrderReflection
 import Forcing.OrdinaryQuotient
+open import Forcing.Stable using ( ⊥̃; _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; stable; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ∧̃ ((q ∈ˢ B) ∧̃ (p ⊆ˢ q)))) where
@@ -41,10 +39,10 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     private
       module Order = Forcing.BooleanOrder.FromReading 𝒮 B R L Sets.extensional (OrdinaryZFC.equality-realizes model) reading using ( order )
       module Logic = Forcing.Logic.AtOrder 𝒮 B R (fst (Lattice.⊥ᴮ L)) Order.order using ( module Regular )
-      module Reflection = Forcing.BooleanOrderReflection.FromZFC.AtAlgebra 𝒮 model sheafS nr B L Cm using ( contains-point; module Supplier )
+      module Reflection = Forcing.BooleanOrderReflection.FromZFC.AtAlgebra 𝒮 model describes B L Cm using ( contains-point; module Supplier )
       module Decoding = Reflection.Supplier.AtRelation R reading using ( decoded )
-      module Quotients = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra 𝒮 model sheafS nr B L Cm Kc R reading using ( module AtUltrafilter )
-      module Regularity = Forcing.FormulaRegularity.FromZFC.AtOrder 𝒮 model sheafS B R (fst (Lattice.⊥ᴮ L)) Order.order using ( module WithConstants )
+      module Quotients = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra 𝒮 model describes B L Cm Kc R reading using ( module AtUltrafilter )
+      module Regularity = Forcing.FormulaRegularity.FromZFC.AtOrder 𝒮 model describes B R (fst (Lattice.⊥ᴮ L)) Order.order using ( module WithConstants )
 
     ValidName : Type (ℓ-suc ℓ)
     ValidName = Forcing.Logic.ValidName 𝒮 B
@@ -57,9 +55,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       open Regular public using ( Named )
 
       Consequence : ∀ {n} → Formula K n → Formula K n → Type (ℓ-max (ℓ-suc (ℓ-suc ℓ)) κ)
-      Consequence {n} φ ψ = (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) → Forcing.OrdinaryTheory.OrdinaryZFC 𝒯
-        → isSheaf ℓ (ZFStructure.S 𝒯) → (ι : K → ZFStructure.S 𝒯) (η : Vec (ZFStructure.S 𝒯) n)
-        → ⟨ FOL.Semantics.At._⊨_ 𝒯 (sheafTruth _) K ι η φ ⟩♯ → ⟨ FOL.Semantics.At._⊨_ 𝒯 (sheafTruth _) K ι η ψ ⟩♯
+      Consequence {n} φ ψ = (𝒯 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) → Forcing.OrdinaryTheory.OrdinaryZFC 𝒯
+        → isSheaf (ℓ-suc ℓ) (ZFStructure.S 𝒯) → (ι : K → ZFStructure.S 𝒯) (η : Vec (ZFStructure.S 𝒯) n)
+        → ⟨ FOL.Semantics.At._⊨_ 𝒯 (stableTruth _) K ι η φ ⟩♯ → ⟨ FOL.Semantics.At._⊨_ 𝒯 (stableTruth _) K ι η ψ ⟩♯
 
       private
         pack : ∀ {n} (γ : Vec S n) → Named γ → Vec ValidName n
@@ -72,13 +70,13 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           → ⟨ Forces φ γ p ⟩♯ → ⟨ Forces ψ γ p ⟩♯
         forcing-on-names {n} φ ψ consequence γ named p positive antecedent =
           Logic.Regular.closed (Regular.regular ψ γ named) p positive λ q below →
-            stable♯ nr (∃̃[ r ∶ S ] Below B R (fst (Lattice.⊥ᴮ L)) r q ∧̃ Forces ψ γ r) λ none →
-              ⊥*-rec (recΩ ⊥̃ (refute q below none) (Reflection.contains-point (q , fst below)
+            stable (∃̄[ r ∶ S ] Below B R (fst (Lattice.⊥ᴮ L)) r q ∧̃ Forces ψ γ r) λ none →
+              ⊥*-rec (rec¬¬ ⊥̃ (refute q below none) (Reflection.contains-point (q , fst below)
                 λ e → ⊥*-rec (fst (snd below) (OrdinaryZFC.equality-realizes model q (fst (Lattice.⊥ᴮ L)) (cong fst e)))))
           where
-          refute : (q : S) → ⟨ Below B R (fst (Lattice.⊥ᴮ L)) q p ⟩♯ → (⟨ ∃̃[ r ∶ S ] Below B R (fst (Lattice.⊥ᴮ L)) r q ∧̃ Forces ψ γ r ⟩♯ → ⊥₀)
-            → Σ[ U ∶ S ] ⟨ Reflection.Supplier.Predicate U ∧̃ (q ∈ˢ U) ⟩♯ → ⟨ ⊥̃ ⟩♯
-          refute q below none (U , good , member) = recΩ ⊥̃ pick reached
+          refute : (q : S) → ⟨ Below B R (fst (Lattice.⊥ᴮ L)) q p ⟩♯ → (⟨ ∃̄[ r ∶ S ] Below B R (fst (Lattice.⊥ᴮ L)) r q ∧̃ Forces ψ γ r ⟩♯ → ⊥₀)
+            → Σ[ U ∶ S ] ⟨ Reflection.Supplier.Predicate U ∧̃ (q ∈ˢ U) ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+          refute q below none (U , good , member) = rec¬¬ ⊥̃ pick reached
             where
             filter : Filter B R (fst (Lattice.⊥ᴮ L)) (_∈ˢ U)
             filter = Decoding.decoded U good
@@ -96,7 +94,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
             source : ⟨ Truth (_∈ˢ U) (Forces φ (Point.names γ′)) ⟩♯
             source = subst (λ δ → ⟨ Truth (_∈ˢ U) (Forces φ δ) ⟩♯) (sym (unpack γ named))
-              ∣ q , member , Logic.Regular.lower (Regular.regular φ γ named) p q (fst positive) below antecedent ∣♯
+              ∣ q , member , Logic.Regular.lower (Regular.regular φ γ named) p q (fst positive) below antecedent ∣¬¬
 
             holds : (χ : Formula K n) → Truth (_∈ˢ U) (Forces χ (Point.names γ′)) ≡ Truths.Model._⊨_ (Point.values γ′) χ
             holds χ = Truths.canonical-truth χ γ′
@@ -105,10 +103,10 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
             reached = subst ⟨_⟩♯ (sym (holds ψ))
               (consequence Point.structure Point.ordinaryZFC isSheaf/♯ (λ c → Point.value (ν c)) (Point.values γ′) (subst ⟨_⟩♯ (holds φ) source))
 
-            conclude : (r : S) → ⟨ r ∈ˢ U ⟩♯ → ⟨ Forces ψ γ r ⟩♯ → ⟨ ⊥̃ ⟩♯
-            conclude r hr f = recΩ ⊥̃ (λ { (s , hs , sq , sr) → ⊥₀-rec (none ∣ s , sq ,
-                Logic.Regular.lower (Regular.regular ψ γ named) r s (fst (Filter.proper filter r hr)) sr f ∣♯) })
+            conclude : (r : S) → ⟨ r ∈ˢ U ⟩♯ → ⟨ Forces ψ γ r ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+            conclude r hr f = rec¬¬ ⊥̃ (λ { (s , hs , sq , sr) → ⊥₀-rec (none ∣ s , sq ,
+                Logic.Regular.lower (Regular.regular ψ γ named) r s (fst (Filter.proper filter r hr)) sr f ∣¬¬) })
               (Filter.directed filter q r member hr)
 
-            pick : Σ[ r ∶ S ] ⟨ (r ∈ˢ U) ∧̃ Forces ψ (Point.names γ′) r ⟩♯ → ⟨ ⊥̃ ⟩♯
+            pick : Σ[ r ∶ S ] ⟨ (r ∈ˢ U) ∧̃ Forces ψ (Point.names γ′) r ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
             pick (r , hr , f) = conclude r hr (subst (λ δ → ⟨ Forces ψ δ r ⟩♯) (unpack γ named) f)

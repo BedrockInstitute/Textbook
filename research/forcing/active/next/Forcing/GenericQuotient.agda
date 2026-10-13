@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.GenericQuotient {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.GenericQuotient {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Filter; Generic )
@@ -21,24 +21,24 @@ import Forcing.AtomicRegularity
 import Forcing.Names
 import Forcing.Logic
 import Forcing.Doctrine.Quotient
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   module Equivalence = Forcing.AtomicEquivalence.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
   module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; module WithOperations )
   module Supports = Names.WithOperations pairing unite using ( name-empty )
 
-  module AtFilter (B R z : S) (order : ConditionOrder B R z) (U : S → Ω♯⁺ ℓ) (filter : Filter B R z U) where
+  module AtFilter (B R z : S) (order : ConditionOrder B R z) (U : S → Ω♯ (ℓ-suc ℓ)) (filter : Filter B R z U) where
 
     module Equality = Equivalence.AtOrder B R z order using ( equality-lower; membership-left; membership-right; reflexive; symmetric; transitive; membership-entry )
     module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R z order using ( membership-lower )
@@ -54,7 +54,7 @@ module WithOperations
     open Forcing.Doctrine.Frame.Filter 𝒻 using ( G-inh; G-dir; gt-in; gt-out )
     module Q = Forcing.Doctrine.Quotient.AtFilter {ℓ} Logic.site isSetValidName 𝒻 using ( _≈ᴳ_; _∈ᴳ_; Congruence; Q; membership; 𝒬 )
 
-    NameEquality NameMembership : ValidName → ValidName → Ω♯⁺ ℓ
+    NameEquality NameMembership : ValidName → ValidName → Ω♯ (ℓ-suc ℓ)
     NameEquality = Q._≈ᴳ_
     NameMembership = Q._∈ᴳ_
 
@@ -91,23 +91,23 @@ module WithOperations
     value : ValidName → Carrier
     value = [_]
 
-    membership : Carrier → Carrier → Ω♯⁺ ℓ
+    membership : Carrier → Carrier → Ω♯ (ℓ-suc ℓ)
     membership = Q.membership congruence
 
-    structure : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
+    structure : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
     structure = Q.𝒬 congruence
 
     value-equality : (s t : ValidName) → ZFStructure._≈ˢ_ structure (value s) (value t) ≡ NameEquality s t
-    value-equality s t = Ω♯⁺≡ (Effective.effective {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = Q._≈ᴳ_} (Q.Congruence.equivalence congruence)) (eq/ s t)
+    value-equality s t = Ω♯≡ (Effective.effective {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = Q._≈ᴳ_} (Q.Congruence.equivalence congruence)) (eq/ s t)
 
     value-membership : (s t : ValidName) → membership (value s) (value t) ≡ NameMembership s t
     value-membership s t = refl
 
-    representative : (x : Carrier) → ∥ Σ[ s ∶ ValidName ] (value s ≡ x) ∥♯[ ℓ ]
+    representative : (x : Carrier) → ⟨ ¬¬♯ (Σ[ s ∶ ValidName ] (value s ≡ x)) ⟩♯
     representative = []-surjective {ℓ₀ = ℓ} {ℓr = ℓ-suc ℓ} {R = Q._≈ᴳ_}
 
-    point : (e : S) → ((q : S) → ⟨ q ∈ˢ e ⟩♯ → ⟨ ⊥̃ ⟩♯) → Carrier
+    point : (e : S) → ((q : S) → ⟨ q ∈ˢ e ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯) → Carrier
     point e empty = value (e , Supports.name-empty B e empty)
 
-  module AtGeneric (B R z : S) (order : ConditionOrder B R z) (U : S → Ω♯⁺ ℓ) (generic : Generic B R z U) =
+  module AtGeneric (B R z : S) (order : ConditionOrder B R z) (U : S → Ω♯ (ℓ-suc ℓ)) (generic : Generic B R z U) =
     AtFilter B R z order U (Generic.filter generic)

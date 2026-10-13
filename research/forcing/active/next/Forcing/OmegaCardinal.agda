@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.OmegaCardinal {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.OmegaCardinal {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; unary; unary-reading; binary; binary-reading )
 open import Forcing.FunctionSyntax 𝒮 using ( Injection; CardinalLE; cardinalLEAt )
@@ -23,15 +22,14 @@ import Forcing.AxiomSyntax
 import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryOrdinals
 import Forcing.SetFunctions
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Skip : S → S → S → Ω♯⁺ ℓ
-Skip i x y = ((x ∈ˢ i) ∧̃ (y ≈ˢ x)) ∨̃ (((x ∈ˢ i) ⇒̃ ⊥̃) ∧̃ Successor x y)
+Skip : S → S → S → Ω♯ (ℓ-suc ℓ)
+Skip i x y = ((x ∈ˢ i) ∧̃ (y ≈ˢ x)) ∨̄ (((x ∈ˢ i) ⇒̃ ⊥̃) ∧̃ Successor x y)
 
 private
   skipSchema : Formula S 3
@@ -47,15 +45,15 @@ skip-reading i x y = binary-reading skipSchema (i ∷ []) x y
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models sheafS using ( formula-induction; no-self-member; omega-natural; omega-successor; omega-zero; successor; successor-law; successor-spec; successor-unique; zero-empty; zero-set; ω; natural-unique )
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models sheafS nr using ( natural-ordinal; omega-ordinal; successor-injective; trichotomy )
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( compose; entry-bounds; inclusion; retarget; module Composition; module Defined )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( formula-induction; no-self-member; omega-natural; omega-successor; omega-zero; successor; successor-law; successor-spec; successor-unique; zero-empty; zero-set; ω; natural-unique )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models describes using ( natural-ordinal; omega-ordinal; successor-injective; trichotomy )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( compose; entry-bounds; inclusion; retarget; module Composition; module Defined )
 
   private
     predecessor-member : (x y : S) → ⟨ Successor x y ⟩♯ → ⟨ x ∈ˢ y ⟩♯
-    predecessor-member x y law = snd (law x) ∣ inr (realize x x refl) ∣♯
+    predecessor-member x y law = snd (law x) ∣ inr (realize x x refl) ∣¬¬
 
   module AtIndex (i : S) (hi : ⟨ i ∈ˢ Naturals.ω ⟩♯) where
 
@@ -63,33 +61,33 @@ module FromTheory
 
     private
       total : (x : S) → ⟨ x ∈ˢ Naturals.ω ⟩♯
-        → ⟨ ∃̃[ y ∶ S ] (y ∈ˢ Naturals.ω) ∧̃ ((x ∷ y ∷ []) ⊨ skipFormula i) ⟩♯
-      total x hx = byCases♯ nr (x ∈ˢ i) (∃̃[ y ∶ S ] (y ∈ˢ Naturals.ω) ∧̃ ((x ∷ y ∷ []) ⊨ skipFormula i))
+        → ⟨ ∃̄[ y ∶ S ] (y ∈ˢ Naturals.ω) ∧̃ ((x ∷ y ∷ []) ⊨ skipFormula i) ⟩♯
+      total x hx = byCases (x ∈ˢ i) (∃̄[ y ∶ S ] (y ∈ˢ Naturals.ω) ∧̃ ((x ∷ y ∷ []) ⊨ skipFormula i))
         (λ before → ∣ x , hx , subst ⟨_⟩♯ (sym (skip-reading i x x))
-          ∣ inl (before , realize x x refl) ∣♯ ∣♯)
+          ∣ inl (before , realize x x refl) ∣¬¬ ∣¬¬)
         λ after → ∣ Naturals.successor x , Naturals.omega-successor x hx ,
           subst ⟨_⟩♯ (sym (skip-reading i x (Naturals.successor x)))
-            ∣ inr (after , Naturals.successor-law x) ∣♯ ∣♯
+            ∣ inr (after , Naturals.successor-law x) ∣¬¬ ∣¬¬
 
       unique-selected : (x y z : S) → ⟨ Skip i x y ⟩♯ → ⟨ Skip i x z ⟩♯ → ⟨ y ≈ˢ z ⟩♯
-      unique-selected x y z first second = recΩ (y ≈ˢ z)
-        (λ { (inl (before , yx)) → recΩ (y ≈ˢ z)
+      unique-selected x y z first second = rec¬¬ (y ≈ˢ z)
+        (λ { (inl (before , yx)) → rec¬¬ (y ≈ˢ z)
           (λ { (inl (other , zx)) → realize y z (reflect y x yx ∙ sym (reflect z x zx))
              ; (inr (after , law)) → ⊥*-rec (after before) }) second
-           ; (inr (after , lawY)) → recΩ (y ≈ˢ z)
+           ; (inr (after , lawY)) → rec¬¬ (y ≈ˢ z)
              (λ { (inl (before , zx)) → ⊥*-rec (after before)
                 ; (inr (other , lawZ)) → realize y z
                   (Naturals.successor-unique x y lawY ∙ sym (Naturals.successor-unique x z lawZ)) }) second }) first
 
       injective-selected : (x y z : S) → ⟨ x ∈ˢ Naturals.ω ⟩♯ → ⟨ y ∈ˢ Naturals.ω ⟩♯
         → ⟨ Skip i x z ⟩♯ → ⟨ Skip i y z ⟩♯ → ⟨ x ≈ˢ y ⟩♯
-      injective-selected x y z hx hy first second = recΩ (x ≈ˢ y)
-        (λ { (inl (before , zx)) → recΩ (x ≈ˢ y)
+      injective-selected x y z hx hy first second = rec¬¬ (x ≈ˢ y)
+        (λ { (inl (before , zx)) → rec¬¬ (x ≈ˢ y)
           (λ { (inl (other , zy)) → realize x y (sym (reflect z x zx) ∙ reflect z y zy)
              ; (inr (after , law)) → ⊥*-rec (after
                (ordinal-transitive i (Ordinals.natural-ordinal i hi) x before y
                  (subst (λ a → ⟨ y ∈ˢ a ⟩♯) (reflect z x zx) (predecessor-member y z law)))) }) second
-           ; (inr (after , lawX)) → recΩ (x ≈ˢ y)
+           ; (inr (after , lawX)) → rec¬¬ (x ≈ˢ y)
              (λ { (inl (before , zy)) → ⊥*-rec (after
                (ordinal-transitive i (Ordinals.natural-ordinal i hi) y before x
                  (subst (λ a → ⟨ x ∈ˢ a ⟩♯) (reflect z y zy) (predecessor-member x z lawX))))
@@ -109,8 +107,8 @@ module FromTheory
         (subst ⟨_⟩♯ (skip-reading i x z) (snd (snd (subst ⟨_⟩♯ (Graph.entry-reading x z) hx))))
         (subst ⟨_⟩♯ (skip-reading i y z) (snd (snd (subst ⟨_⟩♯ (Graph.entry-reading y z) hy))))
 
-    skipped : (x : S) → ⟨ Entry x i graph ⟩♯ → ⟨ ⊥̃ ⟩♯
-    skipped x entry = recΩ ⊥̃
+    skipped : (x : S) → ⟨ Entry x i graph ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+    skipped x entry = rec¬¬ ⊥̃
       (λ { (inl (before , equal)) → Naturals.no-self-member i
         (subst (λ a → ⟨ a ∈ˢ i ⟩♯) (sym (reflect i x equal)) before)
          ; (inr (after , law)) → after (predecessor-member x i law) })
@@ -127,39 +125,39 @@ module FromTheory
     excluded-reading n = unary-reading excludedSchema (Naturals.ω ∷ []) n
 
     empty-excluded : ⟨ CardinalLE Naturals.ω Naturals.zero-set ⇒̃ ⊥̃ ⟩♯
-    empty-excluded = recΩ ⊥̃
-      (λ { (F , injection) → recΩ ⊥̃
+    empty-excluded = rec¬¬ ⊥̃
+      (λ { (F , injection) → rec¬¬ ⊥̃
         (λ { (y , entry) → Naturals.zero-empty y
           (snd (Functions.entry-bounds Naturals.ω Naturals.zero-set F Naturals.zero-set y (fst (fst injection)) entry)) })
         (fst (snd (fst injection)) Naturals.zero-set Naturals.omega-zero) })
 
     successor-excluded : (n : S) → ⟨ n ∈ˢ Naturals.ω ⟩♯
       → ⟨ CardinalLE Naturals.ω n ⇒̃ ⊥̃ ⟩♯ → ⟨ CardinalLE Naturals.ω (Naturals.successor n) ⇒̃ ⊥̃ ⟩♯
-    successor-excluded n hn excluded = recΩ ⊥̃ reduce
+    successor-excluded n hn excluded = rec¬¬ ⊥̃ reduce
       where
-      reduce : Σ[ F ∶ S ] ⟨ Injection Naturals.ω (Naturals.successor n) F ⟩♯ → ⟨ ⊥̃ ⟩♯
-      reduce (F , injection) = byCases♯ nr (∃̃[ i ∶ S ] Entry i n F) (⊥̃)
-        (λ hit → recΩ ⊥̃ remove-hit hit)
-        λ missing → excluded ∣ F , Functions.retarget Naturals.ω (Naturals.successor n) n F injection (outputs missing) ∣♯
+      reduce : Σ[ F ∶ S ] ⟨ Injection Naturals.ω (Naturals.successor n) F ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+      reduce (F , injection) = byCases (∃̄[ i ∶ S ] Entry i n F) (⊥̃)
+        (λ hit → rec¬¬ ⊥̃ remove-hit hit)
+        λ missing → excluded ∣ F , Functions.retarget Naturals.ω (Naturals.successor n) n F injection (outputs missing) ∣¬¬
         where
-        outputs : ⟨ ¬̃ (∃̃[ i ∶ S ] Entry i n F) ⟩♯ → (x y : S) → ⟨ Entry x y F ⟩♯ → ⟨ y ∈ˢ n ⟩♯
-        outputs missing x y entry = recΩ (y ∈ˢ n)
+        outputs : ⟨ ¬̃ (∃̄[ i ∶ S ] Entry i n F) ⟩♯ → (x y : S) → ⟨ Entry x y F ⟩♯ → ⟨ y ∈ˢ n ⟩♯
+        outputs missing x y entry = rec¬¬ (y ∈ˢ n)
           (λ { (inl member) → member
-             ; (inr same) → ⊥*-rec (missing ∣ x , subst (λ a → ⟨ Entry x a F ⟩♯) (reflect y n same) entry ∣♯) })
+             ; (inr same) → ⊥*-rec (missing ∣ x , subst (λ a → ⟨ Entry x a F ⟩♯) (reflect y n same) entry ∣¬¬) })
           (subst ⟨_⟩♯ (Naturals.successor-spec n y)
             (snd (Functions.entry-bounds Naturals.ω (Naturals.successor n) F x y (fst (fst injection)) entry)))
-        remove-hit : Σ[ i ∶ S ] ⟨ Entry i n F ⟩♯ → ⟨ ⊥̃ ⟩♯
+        remove-hit : Σ[ i ∶ S ] ⟨ Entry i n F ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
         remove-hit (i , incoming) = excluded ∣ Combined.graph ,
-          Functions.retarget Naturals.ω (Naturals.successor n) n Combined.graph Combined.injection outputs′ ∣♯
+          Functions.retarget Naturals.ω (Naturals.successor n) n Combined.graph Combined.injection outputs′ ∣¬¬
           where
           module Skipped = AtIndex i (fst (Functions.entry-bounds Naturals.ω (Naturals.successor n) F i n (fst (fst injection)) incoming)) using ( graph; injection; skipped )
           module Combined = Functions.Composition Naturals.ω Naturals.ω (Naturals.successor n)
             Skipped.graph F Skipped.injection injection using ( entry-reading; graph; injection )
 
           outputs′ : (x y : S) → ⟨ Entry x y Combined.graph ⟩♯ → ⟨ y ∈ˢ n ⟩♯
-          outputs′ x y entry = recΩ (y ∈ˢ n)
+          outputs′ x y entry = rec¬¬ (y ∈ˢ n)
             (λ { (inl member) → member
-               ; (inr same) → recΩ (y ∈ˢ n)
+               ; (inr same) → rec¬¬ (y ∈ˢ n)
                  (λ { (a , xa , ay) → ⊥*-rec (Skipped.skipped x
                    (subst (λ v → ⟨ Entry x v Skipped.graph ⟩♯)
                      (reflect a i (snd injection a i n
@@ -192,25 +190,25 @@ module FromTheory
     cardinal = subst (λ a → ⟨ Cardinal a ⟩♯) same omega-cardinal
 
     finite-ordinal-member : (A : S) → ⟨ Ordinal A ⟩♯ → ⟨ Finite ω A ⟩♯ → ⟨ A ∈ˢ ω ⟩♯
-    finite-ordinal-member A ordinal finite = recΩ (A ∈ˢ ω)
+    finite-ordinal-member A ordinal finite = rec¬¬ (A ∈ˢ ω)
       (λ { (inl equal) → ⊥*-rec (exclude
             (subst (λ a → ⟨ CardinalLE ω a ⟩♯) (sym (reflect A ω equal))
               (Functions.inclusion ω ω (λ x hx → hx))))
-         ; (inr comparison) → recΩ (A ∈ˢ ω)
+         ; (inr comparison) → rec¬¬ (A ∈ˢ ω)
            (λ { (inl member) → member
               ; (inr above) → ⊥*-rec (exclude
                 (Functions.inclusion ω A (ordinal-transitive A ordinal ω above))) }) comparison })
       (Ordinals.trichotomy A ω ordinal (fst cardinal))
       where
-      exclude : ⟨ CardinalLE ω A ⟩♯ → ⟨ ⊥̃ ⟩♯
-      exclude toA = recΩ ⊥̃
+      exclude : ⟨ CardinalLE ω A ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+      exclude toA = rec¬¬ ⊥̃
         (λ { (n , hn , toN) → no-finite-injection n hn
-          (recΩ (CardinalLE ω n)
-            (λ { (F , first) → recΩ (CardinalLE ω n)
+          (rec¬¬ (CardinalLE ω n)
+            (λ { (F , first) → rec¬¬ (CardinalLE ω n)
               (λ { (G , second) → Functions.compose ω A n F G first second }) toN }) toA) }) finite
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CohenBooleanGraph {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CohenBooleanGraph {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; binary; binary-reading )
 open import Forcing.AtomicSyntax 𝒮 using ( MemForce )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -21,9 +20,9 @@ import Forcing.OrdinaryNaturals
 import Forcing.PairProperties
 import Forcing.Cohen
 import Forcing.CohenBooleanRows
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 graphFormula : S → Formula S 2
@@ -32,13 +31,13 @@ graphFormula o = binary (entryAt (suc zero) (suc (suc zero)) zero) (o ∷ [])
 graph-reading : (o p a : S) → ((p ∷ a ∷ []) ⊨ graphFormula o) ≡ Entry a o p
 graph-reading o p a = binary-reading (entryAt (suc zero) (suc (suc zero)) zero) (o ∷ []) p a
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPair )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( ω )
-  private module Application = Forcing.Cohen.FromZFC 𝒮 model sheafS nr using ( one-bit )
-  private module Families = Forcing.CohenBooleanRows.FromZFC 𝒮 model sheafS nr using ( module Checks; module OnCardinal )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( ω )
+  private module Application = Forcing.Cohen.FromZFC 𝒮 model describes using ( one-bit )
+  private module Families = Forcing.CohenBooleanRows.FromZFC 𝒮 model describes using ( module Checks; module OnCardinal )
   private module Pairing = Forcing.PairProperties.WithEquality.WithPairing 𝒮 equality-reflects equality-realizes Sets.hasPair using ( ordered-pair; module WithExtensionality )
   private module Unique = Pairing.WithExtensionality Sets.extensional using ( kpair-unique )
   open Families public using ( module Checks )
@@ -56,10 +55,10 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       coordinate-body : (i n a p : S) → ⟨ KPair a i n ⟩♯
         → ((p ∷ a ∷ []) ⊨ graphFormula Application.one-bit)
           ≡ ((p ∷ n ∷ []) ⊨ rowFormula i Application.one-bit)
-      coordinate-body i n a p pair = graph-reading Application.one-bit p a ∙ Ω♯⁺≡
+      coordinate-body i n a p pair = graph-reading Application.one-bit p a ∙ Ω♯≡
         {A = Entry a Application.one-bit p} {B = Row i Application.one-bit p n}
-        (λ entry → ∣ a , pair , entry ∣♯)
-        (recΩ (Entry a Application.one-bit p)
+        (λ entry → ∣ a , pair , entry ∣¬¬)
+        (rec¬¬ (Entry a Application.one-bit p)
           (λ { (c , other , entry) → subst (λ x → ⟨ Entry x Application.one-bit p ⟩♯)
             (Unique.kpair-unique c a i n other pair) entry }))
         ∙ sym (row-reading i Application.one-bit p n)
@@ -68,7 +67,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         → ((v ∷ a ∷ []) ⊨ Weighted.coefficientFormula (graphFormula Application.one-bit))
           ≡ ((v ∷ n ∷ []) ⊨ Weighted.coefficientFormula (rowFormula i Application.one-bit))
       weighted-body i n a v pair = Weighted.coefficient-reading (graphFormula Application.one-bit) v a
-        ∙ cong (λ Q → ∃̃[ p ∶ S ] Positive Cohen.carrier Cohen.carrier p ∧̃
+        ∙ cong (λ Q → ∃̄[ p ∶ S ] Positive Cohen.carrier Cohen.carrier p ∧̃
             ((v ≈ˢ principal p) ∧̃ Q p))
           (funExt (λ p → coordinate-body i n a p pair))
         ∙ sym (Weighted.coefficient-reading (rowFormula i Application.one-bit) v n)
@@ -81,12 +80,12 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
       coefficient-map : (i n a u : S) → ⟨ i ∈ˢ κ ⟩♯ → ⟨ n ∈ˢ Naturals.ω ⟩♯ → ⟨ KPair a i n ⟩♯
         → ⟨ Graph.Relation.Coefficient a u ⟩♯ → ⟨ Family.Rows.Relation.Coefficient i n u ⟩♯
-      coefficient-map i n a u hi hn pair (_ , values) = hn , map♯ (λ { (c , hc , body , entry) →
+      coefficient-map i n a u hi hn pair (_ , values) = hn , map¬¬ (λ { (c , hc , body , entry) →
         c , hc , subst ⟨_⟩♯ (weighted-body i n a c pair) body , entry }) values
 
       coefficient-back : (i n a u : S) → ⟨ i ∈ˢ κ ⟩♯ → ⟨ n ∈ˢ Naturals.ω ⟩♯ → ⟨ KPair a i n ⟩♯
         → ⟨ Family.Rows.Relation.Coefficient i n u ⟩♯ → ⟨ Graph.Relation.Coefficient a u ⟩♯
-      coefficient-back i n a u hi hn pair (_ , values) = coordinate-member i n a hi hn pair , map♯ (λ { (c , hc , body , entry) →
+      coefficient-back i n a u hi hn pair (_ , values) = coordinate-member i n a hi hn pair , map¬¬ (λ { (c , hc , body , entry) →
         c , hc , subst ⟨_⟩♯ (sym (weighted-body i n a c pair)) body , entry }) values
 
     abstract
@@ -94,10 +93,10 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         → ⟨ KPair a i n ⟩♯ → ⟨ Positive B z p ⟩♯
         → MemForce B R z p (Checks.check b a) graph-name
           ≡ MemForce B R z p (Checks.check b n) (Family.row-name i)
-      row-membership i n a p hi hn pair positive = Ω♯⁺≡
+      row-membership i n a p hi hn pair positive = Ω♯≡
         (λ m → subst ⟨_⟩♯ (sym (Family.Rows.Relation.checked-membership-reading i n p (Weighted.below-top p positive)))
-          λ q hq → map♯ (λ { (r , hr , c) → r , hr , coefficient-map i n a r hi hn pair c })
+          λ q hq → map¬¬ (λ { (r , hr , c) → r , hr , coefficient-map i n a r hi hn pair c })
             (subst ⟨_⟩♯ (Graph.Relation.checked-membership-reading a p (Weighted.below-top p positive)) m q hq))
         (λ m → subst ⟨_⟩♯ (sym (Graph.Relation.checked-membership-reading a p (Weighted.below-top p positive)))
-          λ q hq → map♯ (λ { (r , hr , c) → r , hr , coefficient-back i n a r hi hn pair c })
+          λ q hq → map¬¬ (λ { (r , hr , c) → r , hr , coefficient-back i n a r hi hn pair c })
             (subst ⟨_⟩♯ (Family.Rows.Relation.checked-membership-reading i n p (Weighted.below-top p positive)) m q hq))

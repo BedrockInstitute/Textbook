@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.PowerForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.PowerForcing {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _⇒̇_; ∀̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
 open import Forcing.Names 𝒮 using ( Name; Support )
 open import Forcing.Generic 𝒮 using ( Positive )
@@ -28,18 +28,18 @@ import Forcing.NameConstruction
 import Forcing.PowerNormalization
 import Forcing.NamePowers
 open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private module Normalizations = Forcing.PowerNormalization.WithOperations 𝒮 reflect realize pairing separate unite power using ( module AtOrder )
@@ -121,11 +121,11 @@ module WithOperations
       subname-member : (s t p x : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯ → ⟨ Name B x ⟩♯
         → ⟨ SubName B R z t s ⟩♯ → ⟨ MemForce B R z p x s ⟩♯ → ⟨ MemForce B R z p x t ⟩♯
       subname-member s t p x hs ht hx sub member = Atomic.Regularity.membership-dense x t p (fst member)
-        (λ q hq → recΩ (target q)
-          (λ { (r , children) → recΩ (target q)
-            (λ { (a , weights) → map♯
+        (λ q hq → rec¬¬ (target q)
+          (λ { (r , children) → rec¬¬ (target q)
+            (λ { (a , weights) → map¬¬
               (λ { (b , hr , entry , hrb , equal) → r , hr ,
-                recΩ (MemForce B R z r x t)
+                rec¬¬ (MemForce B R z r x t)
                   (λ { (c , child , below) →
                     let info = Names.name-entry B t a c ht child
                     in Atomic.membership-left r a x t (fst info) hx ht
@@ -135,17 +135,17 @@ module WithOperations
                           hrb (snd (snd below)))) }) (sub a b entry) }) weights }) children })
           (snd member q hq))
         where
-        target : S → Ω♯⁺ ℓ
-        target q = ∃̃[ r ∶ S ] Below B R z r q ∧̃ MemForce B R z r x t
+        target : S → Ω♯ (ℓ-suc ℓ)
+        target q = ∃̄[ r ∶ S ] Below B R z r q ∧̃ MemForce B R z r x t
 
       power-member-subset : (A t b s p : S) → ⟨ Support B A ⟩♯ → ⟨ Name B t ⟩♯ → ⟨ Name B s ⟩♯
         → ⟨ Positive B z p ⟩♯ → ⟨ MemForce B R z p s (Powers.powerRoot A t b) ⟩♯
         → ⟨ Forces subsetBody (s ∷ Powers.powerRoot A t b ∷ t ∷ []) p ⟩♯
       power-member-subset A t b s p supported ht hs positive member = Logic.Regular.closed
         (Rules.regular subsetBody (s ∷ root ∷ t ∷ []) (named-three s root t hs hroot ht)) p positive
-        (λ q hq → recΩ (target q)
-          (λ { (r , children) → recΩ (target q)
-            (λ { (u , weights) → map♯
+        (λ q hq → rec¬¬ (target q)
+          (λ { (r , children) → rec¬¬ (target q)
+            (λ { (u , weights) → map¬¬
               (λ { (c , hr , entry , hrc , equal) → r , hr , follow r u c hr entry equal }) weights }) children })
           (snd member q hq))
         where
@@ -153,8 +153,8 @@ module WithOperations
         root = Powers.powerRoot A t b
         hroot : ⟨ Name B root ⟩♯
         hroot = Powers.power-root-name A t b supported
-        target : S → Ω♯⁺ ℓ
-        target q = ∃̃[ r ∶ S ] Below B R z r q ∧̃ Forces subsetBody (s ∷ root ∷ t ∷ []) r
+        target : S → Ω♯ (ℓ-suc ℓ)
+        target q = ∃̄[ r ∶ S ] Below B R z r q ∧̃ Forces subsetBody (s ∷ root ∷ t ∷ []) r
 
         follow : (r u c : S) → ∀ {q} → ⟨ Below B R z r q ⟩♯ → ⟨ Entry u c root ⟩♯
           → ⟨ EqForce B R z r s u ⟩♯ → ⟨ Forces subsetBody (s ∷ root ∷ t ∷ []) r ⟩♯
@@ -218,9 +218,9 @@ module WithOperations
       power-forcing : (p : S) → ⟨ Forces powerSentence [] p ⟩♯
       power-forcing p = subst ⟨_⟩♯
         (sym (Inference.Compiled.universal-reading (∃̇ allBody) [] p))
-        (λ t ht → recΩ (Forces (∃̇ allBody) (t ∷ []) p)
+        (λ t ht → rec¬¬ (Forces (∃̇ allBody) (t ∷ []) p)
           (λ { (A , htA , supported) → Inference.existential-from-density allBody (t ∷ []) p
             (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) ,
               ∣ Powers.powerRoot A t q , Powers.power-root-name A t q supported ,
                 all-forcing A t q q supported htA ht (fst hq) (fst hq)
-                  (ConditionOrder.reflexive order q (fst hq)) ∣♯ ∣♯) }) ht)
+                  (ConditionOrder.reflexive order q (fst hq)) ∣¬¬ ∣¬¬) }) ht)

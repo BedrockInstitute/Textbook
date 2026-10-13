@@ -1,25 +1,26 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 
-module K10.LCollection {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module K10.LCollection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; module Connectives )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; Lset; Lset-mono; Lset-trans; IsOrd; _⊨_ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth; module TruthView )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
+open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; Lset; Lset-mono; Lset-trans; IsOrd; _⊨̄_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
-open import L.ExistentialReflection {ℓ} nr Ω♯r using ( pickStage; pickWitness; indexEnv; module Single )
-open import Forcing.Collection 𝒮ʟ using ( HasCollection )
+open import L.ExistentialReflection {ℓ} ds Ω♯r using ( pickStage; pickWitness; indexEnv; module Single )
+open import Forcing.Collection 𝒮̄ʟ using ( HasCollection )
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; ∣_∣¬¬; map¬¬ )
 
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
+open ZFStructure 𝒮̄ʟ using ( S; _∈ˢ_ )
+open TruthView 𝒮̃ᵥ (stableTruth V♯) using ( _∈ᵗ_ )
 
 hasCollection : HasCollection
-hasCollection A φ total = ∣ LsetS τ oτ , witnesses ∣♯
+hasCollection A φ total = ∣ LsetS τ oτ , witnesses ∣¬¬
   where
   σ : V♯
   σ = stage (fst A) (snd A)
@@ -43,7 +44,7 @@ hasCollection A φ total = ∣ LsetS τ oτ , witnesses ∣♯
     indices = indexEnv σ oσ (x ∷ []) (below , tt*)
 
   witnesses : (x : S) → ⟨ x ∈ˢ A ⟩♯
-    → ⟨ ∃̃[ y ∶ S ] (y ∈ˢ LsetS τ oτ) ∧̃ ((y ∷ x ∷ []) ⊨ φ) ⟩♯
-  witnesses x hx = map♯
+    → ⟨ ∃̄[ y ∶ S ] (y ∈ˢ LsetS τ oτ) ∧̃ ((y ∷ x ∷ []) ⊨̄ φ) ⟩♯
+  witnesses x hx = map¬¬
     (λ { (y , hy , body) → y , Lset-mono (land x hx) hy , body })
     (pickWitness φ (x ∷ []) (total x hx))

@@ -5,19 +5,19 @@ open import Base.Resizing using ( Ω♯Resizing )
 
 module K15.OrdinalComparison {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; module Connectives )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth; module TruthView )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; ∈-induction )
 open import Cubical.Foundations.HLevels using ( isPropΠ3 )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; IsOrdₚ; nullIsOrd; isTransV; isL-trans )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; IsOrd; IsOrdₚ; nullIsOrd; isTransV; isL-trans )
+open import V.Ordinal {ℓ} Ω♯r using ( mem-ord )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 
-open import Compatibility.CardinalSyntax 𝒮ʟ using ( isOrdinal; isTransitiveSet )
+open import Compatibility.CardinalSyntax 𝒮̄ʟ using ( isOrdinal; isTransitiveSet )
+open import Forcing.Stable using ( _∨̄_; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_; _≈ˢ_ )
-open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ} {ℓ-suc ℓ} using ( _∨̃_ )
+open ZFStructure 𝒮̄ʟ using ( S; _∈ˢ_; _≈ˢ_ )
+open TruthView 𝒮̃ᵥ (stableTruth V♯) using ( _∈ᵗ_ )
 
 no2 : (x y : V♯) → x ∈ᵗ y → y ∈ᵗ x → ⊥₀
 no2 = ∈-induction Cyc2 (λ x P d f y a b → d λ p → f p y a b) step
@@ -54,7 +54,7 @@ ord-to α (tr , lin) = trans-α , mem-trans
     yᴸ = memᴸ xᴸ y y∈x
 
   mem-trans : (x : V♯) → x ∈ᵗ fst α → isTransV x
-  mem-trans x x∈α {y} {z} z∈y y∈x = rec♯ ((z ∈ x) .fst) ((z ∈ x) .snd) outer compared
+  mem-trans x x∈α {y} {z} z∈y y∈x = rec¬¬ (z ∈ x) outer compared
     where
     y∈α : y ∈ᵗ fst α
     y∈α = trans-α y∈x x∈α
@@ -72,9 +72,9 @@ ord-to α (tr , lin) = trans-α , mem-trans
     inner (inl z≡x) = ⊥₀-rec (no2 x y (subst (_∈ᵗ y) z≡x z∈y) y∈x)
     inner (inr x∈z) = ⊥₀-rec (no3 x z y x∈z z∈y y∈x)
 
-    outer : (z ∈ᵗ x) ⊎ ⟨ (zᴸ ≈ˢ xᴸ) ∨̃ (xᴸ ∈ˢ zᴸ) ⟩♯ → z ∈ᵗ x
+    outer : (z ∈ᵗ x) ⊎ ⟨ (zᴸ ≈ˢ xᴸ) ∨̄ (xᴸ ∈ˢ zᴸ) ⟩♯ → z ∈ᵗ x
     outer (inl z∈x) = z∈x
-    outer (inr rest) = rec♯ ((z ∈ x) .fst) ((z ∈ x) .snd) inner rest
+    outer (inr rest) = rec¬¬ (z ∈ x) inner rest
 
     compared = lin zᴸ z∈α xᴸ x∈α
 
@@ -85,8 +85,8 @@ ord-from α ordα = trans-int , lin-int
   trans-int x x∈α y y∈x = fst ordα y∈x x∈α
 
   lin-int : (x : S) → ⟨ x ∈ˢ α ⟩♯ → (y : S) → ⟨ y ∈ˢ α ⟩♯
-          → ⟨ (x ∈ˢ y) ∨̃ ((x ≈ˢ y) ∨̃ (y ∈ˢ x)) ⟩♯
-  lin-int x x∈α y y∈α = map♯ inject (ord-tri (fst x) ordx (fst y) ordy)
+          → ⟨ (x ∈ˢ y) ∨̄ ((x ≈ˢ y) ∨̄ (y ∈ˢ x)) ⟩♯
+  lin-int x x∈α y y∈α = map¬¬ inject (ord-tri (fst x) ordx (fst y) ordy)
     where
     ordx : IsOrd (fst x)
     ordx = mem-ord {A = fst α} ordα (fst x) x∈α
@@ -94,10 +94,10 @@ ord-from α ordα = trans-int , lin-int
     ordy : IsOrd (fst y)
     ordy = mem-ord {A = fst α} ordα (fst y) y∈α
 
-    inject : Tri (fst x) (fst y) → ⟨ x ∈ˢ y ⟩♯ ⊎ ⟨ (x ≈ˢ y) ∨̃ (y ∈ˢ x) ⟩♯
+    inject : Tri (fst x) (fst y) → ⟨ x ∈ˢ y ⟩♯ ⊎ ⟨ (x ≈ˢ y) ∨̄ (y ∈ˢ x) ⟩♯
     inject (inl x∈y)       = inl x∈y
-    inject (inr (inl x≡y)) = inr ∣ inl x≡y ∣♯
-    inject (inr (inr y∈x)) = inr ∣ inr y∈x ∣♯
+    inject (inr (inl x≡y)) = inr ∣ inl x≡y ∣¬¬
+    inject (inr (inr y∈x)) = inr ∣ inr y∈x ∣¬¬
 
 ord-agrees : (α : S) → isOrdinal α ≡ (IsOrdₚ (fst α) , nullIsOrd (fst α))
-ord-agrees α = Ω♯⁺≡ (ord-to α) (ord-from α)
+ord-agrees α = Ω♯≡ (ord-to α) (ord-from α)

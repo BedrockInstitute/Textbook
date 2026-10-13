@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.ReplacementSchema {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.ReplacementSchema {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∃̇_; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.AxiomSyntax using ( iff; firstOutput; secondOutput; imageBody; replacementCore; close )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
@@ -24,18 +23,18 @@ import Forcing.FormulaRegularity
 import Forcing.FormulaCode
 import Forcing.ReplacementImages
 open import Cubical.Data.Empty using () renaming ( elim to ⊥₀-elim )
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
@@ -69,7 +68,7 @@ module WithOperations
         witness-intro ψ γ named p hp v hv body = Inference.existential-from-density ψ γ p
           (λ q hq → ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) ,
             ∣ v , hv , Logic.Regular.lower (Formulas.regular ψ (v ∷ γ) (push-named γ named v hv))
-              p q hp hq body ∣♯ ∣♯)
+              p q hp hq body ∣¬¬ ∣¬¬)
 
       equalityBody : ∀ {n} → Formula K (3 + n)
       equalityBody = var (suc zero) ≐ var zero
@@ -152,46 +151,46 @@ module WithOperations
               (Renaming.forces-rename imageBody φ (x ∷ y ∷ s ∷ t ∷ η) (y ∷ x ∷ η)
                 (λ { zero → refl ; (suc zero) → refl ; (suc (suc i)) → refl }) p)
 
-          result-reading : (nr : NullResizing ℓ) (y s t p : S)
+          result-reading : (y s t p : S)
             → Forces (resultBody φ) (y ∷ s ∷ t ∷ η) p ≡ Actual.Image t y p
-          result-reading nr y s t p =
+          result-reading y s t p =
             Inference.Compiled.bounded-existential-reading (var (suc (suc zero))) (renameFo imageBody φ) (y ∷ s ∷ t ∷ η) p
-            ∙ Ω♯⁺≡
-              (λ forced q hq → map♯ (λ { (r , hr , found) → r , hr , map♯
+            ∙ Ω♯≡
+              (λ forced q hq → map¬¬ (λ { (r , hr , found) → r , hr , map¬¬
                 (λ { (x , hx , piece) → x , hx , subst ⟨_⟩♯ (result-witness-reading x y s t r) piece }) found })
-                (Inference.existential-density nr resultWitness (y ∷ s ∷ t ∷ η) p forced q hq))
+                (Inference.existential-density resultWitness (y ∷ s ∷ t ∷ η) p forced q hq))
               (λ image → Inference.existential-from-density resultWitness (y ∷ s ∷ t ∷ η) p
-                (λ q hq → map♯ (λ { (r , hr , found) → r , hr , map♯
+                (λ q hq → map¬¬ (λ { (r , hr , found) → r , hr , map¬¬
                   (λ { (x , hx , piece) → x , hx , subst ⟨_⟩♯ (sym (result-witness-reading x y s t r)) piece }) found }) (image q hq)))
 
-          all-forcing : (nr : NullResizing ℓ) (t s b : S) → ⟨ Actual.ImageSet t s b ⟩♯
+          all-forcing : (t s b : S) → ⟨ Actual.ImageSet t s b ⟩♯
             → ⟨ Forces (allBody φ) (s ∷ t ∷ η) b ⟩♯
-          all-forcing nr t s b image = subst ⟨_⟩♯
+          all-forcing t s b image = subst ⟨_⟩♯
             (sym (Inference.Compiled.universal-reading (iff memberBody (resultBody φ)) (s ∷ t ∷ η) b))
             (λ y hy → subst ⟨_⟩♯ (sym (Inference.Compiled.conjunction-reading
                 (memberBody ⇒̇ resultBody φ) (resultBody φ ⇒̇ memberBody) (y ∷ s ∷ t ∷ η) b))
               (Inference.implication-intro memberBody (resultBody φ) (y ∷ s ∷ t ∷ η) b
-                (λ p hp member → subst ⟨_⟩♯ (sym (result-reading nr y s t p))
+                (λ p hp member → subst ⟨_⟩♯ (sym (result-reading y s t p))
                   (fst (image p hp y hy) (subst ⟨_⟩♯
                     (Compiled.mem-reading (var zero) (var (suc zero)) (y ∷ s ∷ t ∷ η) p) member))) ,
               Inference.implication-intro (resultBody φ) memberBody (y ∷ s ∷ t ∷ η) b
                 (λ p hp exists → subst ⟨_⟩♯
                   (sym (Compiled.mem-reading (var zero) (var (suc zero)) (y ∷ s ∷ t ∷ η) p))
-                  (snd (image p hp y hy) (subst ⟨_⟩♯ (result-reading nr y s t p) exists)))))
+                  (snd (image p hp y hy) (subst ⟨_⟩♯ (result-reading y s t p) exists)))))
 
-          output-forcing : (nr : NullResizing ℓ) (b : S) → ⟨ Positive B z b ⟩♯
+          output-forcing : (b : S) → ⟨ Positive B z b ⟩♯
             → ⟨ Actual.Functional b ⟩♯ → ⟨ Forces (outputBody φ) η b ⟩♯
-          output-forcing nr b positive functional = subst ⟨_⟩♯
+          output-forcing b positive functional = subst ⟨_⟩♯
             (sym (Inference.Compiled.universal-reading (∃̇ allBody φ) η b))
-            (λ t ht → recΩ (Forces (∃̇ allBody φ) (t ∷ η) b)
+            (λ t ht → rec¬¬ (Forces (∃̇ allBody φ) (t ∷ η) b)
               (λ { (s , hs , image) → witness-intro (allBody φ) (t ∷ η) (push-named η named t ht)
-                b (fst positive) s hs (all-forcing nr t s b image) })
-              (Actual.image-name nr t b ht positive functional))
+                b (fst positive) s hs (all-forcing t s b image) })
+              (Actual.image-name t b ht positive functional))
 
         abstract
-          replacement-forcing : (nr : NullResizing ℓ) (p : S) → ⟨ Forces (core φ) η p ⟩♯
-          replacement-forcing nr p = Inference.implication-intro (functionalBody φ) (outputBody φ) η p
-            (λ q hq forced → output-forcing nr q (fst hq , fst (snd hq))
+          replacement-forcing : (p : S) → ⟨ Forces (core φ) η p ⟩♯
+          replacement-forcing p = Inference.implication-intro (functionalBody φ) (outputBody φ) η p
+            (λ q hq forced → output-forcing q (fst hq , fst (snd hq))
               (functional-reading q (fst hq , fst (snd hq)) forced))
 
     module Pure where
@@ -214,7 +213,7 @@ module WithOperations
             (λ x hx → every (x ∷ γ) (named∷ γ named x hx)))
 
       abstract
-        replacement-schema-forcing : (nr : NullResizing ℓ) → ∀ {n} (φ : Formula ⊥₀ (2 + n)) (p : S)
+        replacement-schema-forcing : → ∀ {n} (φ : Formula ⊥₀ (2 + n)) (p : S)
           → ⟨ Forces (close (replacementCore φ)) [] p ⟩♯
-        replacement-schema-forcing nr φ p = close-forcing (replacementCore φ) p
-          (λ γ named → General.AtFormula.replacement-forcing φ γ named nr p)
+        replacement-schema-forcing φ p = close-forcing (replacementCore φ) p
+          (λ γ named → General.AtFormula.replacement-forcing φ γ named p)

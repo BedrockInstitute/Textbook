@@ -1,15 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CohenOrdinaryNotCH {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CohenOrdinaryNotCH {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Lattice; Complement )
@@ -22,13 +21,13 @@ import Forcing.Continuum
 import Forcing.Validity
 import Forcing.OrdinaryQuotient
 import Forcing.CohenBooleanValues
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; _∨̄_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Source = Forcing.CohenBooleanValues.FromZFC 𝒮 model sheafS nr using ( H; module OnCardinal )
+  private module Source = Forcing.CohenBooleanValues.FromZFC 𝒮 model describes using ( H; module OnCardinal )
   open Source using ( H )
 
   module OnCardinal (κ : S) where
@@ -41,16 +40,16 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
       private module Booleans = Cohen.WithReading reading using ( valid )
 
-      module AtUltrafilter (U : S → Ω♯⁺ ℓ) (filter : Filter B R (fst (Lattice.⊥ᴮ lattice)) U)
-        (decides : (b : Pt B) → ⟨ U (fst b) ∨̃ U (fst (Complement.¬ᴮ_ complement b)) ⟩♯) where
+      module AtUltrafilter (U : S → Ω♯ (ℓ-suc ℓ)) (filter : Filter B R (fst (Lattice.⊥ᴮ lattice)) U)
+        (decides : (b : Pt B) → ⟨ U (fst b) ∨̄ U (fst (Complement.¬ᴮ_ complement b)) ⟩♯) where
 
-        private module Quotient = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter 𝒮 model sheafS nr B lattice complement complete R reading U filter decides using ( Carrier; structure; modelsZFC; ordinaryZFC; sheafQ; GT-⊤ )
+        private module Quotient = Forcing.OrdinaryQuotient.FromZFC.AtAlgebra.AtUltrafilter 𝒮 model describes B lattice complement complete R reading U filter decides using ( Carrier; structure; modelsZFC; ordinaryZFC; sheafQ; GT-⊤ )
         open Quotient public using ( Carrier; modelsZFC; ordinaryZFC; sheafQ )
 
-        structure : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)
+        structure : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))
         structure = Quotient.structure
 
-        module Model = FOL.Semantics.At structure (sheafTruth (ZFStructure.S structure)) ⊥₀ (⊥₀-rec {A = ZFStructure.S structure}) using ( _⊨_ )
+        module Model = FOL.Semantics.At structure (stableTruth (ZFStructure.S structure)) ⊥₀ (⊥₀-rec {A = ZFStructure.S structure}) using ( _⊨_ )
 
         negativeSentence : PureFormula zero
         negativeSentence = notContinuumSentence structure

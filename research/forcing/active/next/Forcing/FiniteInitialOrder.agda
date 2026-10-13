@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.FiniteInitialOrder {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.FiniteInitialOrder {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; binary; binary-reading )
 open import Forcing.FunctionSyntax 𝒮 using ( Injection; CardinalLE )
@@ -25,9 +24,9 @@ import Forcing.OrdinaryFinite
 import Forcing.OmegaCardinal
 import Forcing.Fibers
 import Forcing.WellOrderCollapse
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -43,13 +42,13 @@ private
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( module Defined )
-  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models sheafS nr using ( module OnNaturals )
-  private module Naturals = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models sheafS nr using ( module OnNaturals )
-  private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models sheafS using ( module Family )
-  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models sheafS nr using ( module On )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( module Defined )
+  private module FiniteSets = Forcing.OrdinaryFinite.FromTheory 𝒮 reflect realize models describes using ( module OnNaturals )
+  private module Naturals = Forcing.OmegaCardinal.FromTheory 𝒮 reflect realize models describes using ( module OnNaturals )
+  private module Fibers = Forcing.Fibers.FromTheory 𝒮 reflect realize models describes using ( module Family )
+  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models describes using ( module On )
 
   predecessors : S → S → S → S
   predecessors D W = Fibers.Family.fiber D D (inverseFormula W)
@@ -81,8 +80,8 @@ module FromTheory
 
           private
             total : (z : S) → ⟨ z ∈ˢ t ⟩♯
-              → ⟨ ∃̃[ y ∶ S ] (y ∈ˢ P) ∧̃ ((z ∷ y ∷ []) ⊨ inverseFormula F) ⟩♯
-            total z hz = map♯ (λ { (y , hy , before , entry) → y ,
+              → ⟨ ∃̄[ y ∶ S ] (y ∈ˢ P) ∧̃ ((z ∷ y ∷ []) ⊨ inverseFormula F) ⟩♯
+            total z hz = map¬¬ (λ { (y , hy , before , entry) → y ,
               subst ⟨_⟩♯ (sym (predecessor-reading D W x y)) (hy , before) ,
               subst ⟨_⟩♯ (sym (inverse-formula-reading F z y)) entry }) (Original.member-out x t z root hz)
 
@@ -101,7 +100,7 @@ module FromTheory
                   (snd (snd (subst ⟨_⟩♯ (Inverse.entry-reading v y) hv)))))
 
           finite : ⟨ Finite ω t ⟩♯
-          finite = Finite.finite-bound t P ∣ Inverse.graph , inverse-injection ∣♯
+          finite = Finite.finite-bound t P ∣ Inverse.graph , inverse-injection ∣¬¬
             (finitePredecessors x (Original.domain x t root))
 
           natural-member : ⟨ t ∈ˢ ω ⟩♯
@@ -115,7 +114,7 @@ module FromTheory
 
         graph-injection : ⟨ Injection D ω graph ⟩♯
         graph-injection = Built.function
-          (λ x hx → map♯ (λ { (t , root) → t , AtValue.natural-member x t root ,
+          (λ x hx → map¬¬ (λ { (t , root) → t , AtValue.natural-member x t root ,
             subst ⟨_⟩♯ (sym (entry-reading F x t)) root }) (fst (snd collapsed) x hx))
           (λ x t u hx ht hu → realize t u (Original.functional x t u
             (subst ⟨_⟩♯ (entry-reading F x t) ht) (subst ⟨_⟩♯ (entry-reading F x u) hu))) ,
@@ -124,8 +123,8 @@ module FromTheory
             (subst ⟨_⟩♯ (entry-reading F y t) (snd (snd (subst ⟨_⟩♯ (Built.entry-reading y t) hy)))) refl)
 
       bound : ⟨ CardinalLE D ω ⟩♯
-      bound = recΩ (CardinalLE D ω)
-        (λ { (A , ordinal , type) → map♯ (λ { (F , collapsed , range) →
+      bound = rec¬¬ (CardinalLE D ω)
+        (λ { (A , ordinal , type) → map¬¬ (λ { (F , collapsed , range) →
           AtCollapse.graph F collapsed , AtCollapse.graph-injection F collapsed }) type }) Order.hasOrderType
 
     finite-initial-order-bound : (D W : S) → ⟨ WellOrder D W ⟩♯
@@ -133,8 +132,8 @@ module FromTheory
       → ⟨ CardinalLE D ω ⟩♯
     finite-initial-order-bound D W order finitePredecessors = OnOrder.bound D W order finitePredecessors
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

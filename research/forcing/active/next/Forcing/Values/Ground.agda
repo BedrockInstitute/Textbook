@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.Values.Ground {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.Values.Ground {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
-open import Base.Resizing using ( NullResizing )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -24,9 +23,9 @@ import Forcing.Doctrine.Regular
 import Forcing.RegularOpen
 import Forcing.RegularOpenCompletion
 import Forcing.Truth
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module AtOrder
@@ -70,7 +69,7 @@ module AtOrder
 
     private module RO = Forcing.RegularOpen.WithOperations.AtOrder 𝒮 extensional separate power B R z order using ( completion; regular; positive-member; positives-reading; in-completion; ≤-antisym )
 
-    _∋_ : Pt RO.completion → Cond → Ω♯⁺ ℓ
+    _∋_ : Pt RO.completion → Cond → Ω♯ (ℓ-suc ℓ)
     u ∋ c = fst c ∈ˢ fst u
 
     code-ext : {u v : Pt RO.completion} → ((c : Cond) → ⟨ u ∋ c ⟩♯ → ⟨ v ∋ c ⟩♯) → ((c : Cond) → ⟨ v ∋ c ⟩♯ → ⟨ u ∋ c ⟩♯) → u ≡ v
@@ -94,16 +93,16 @@ module AtOrder
 
     algebra : V.Codes (ℓ-suc ℓ)
     algebra = record { Code = Pt RO.completion ; _∋_ = _∋_ ; code-ext = code-ext ; code-reg = code-reg
-      ; code-adm = λ u → ∣ var zero ∈̇ con (fst u) , (λ σ c → Ω♯⁺≡ (λ h → h) (λ h → h)) ∣₁ ; coded = coded }
+      ; code-adm = λ u → ∣ var zero ∈̇ con (fst u) , (λ σ c → Ω♯≡ (λ h → h) (λ h → h)) ∣₁ ; coded = coded }
 
     open V.AtCodes algebra public
 
     module WithTruth (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y) (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-      (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
-      (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))) (nr : NullResizing ℓ) where
+      (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
+      (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)))) where
 
       private
-        module Agree = Forcing.Truth.WithOperations.AtOrder.WithConstants 𝒮 reflect realize pairing separate unite power nr B R z order K ν using ( ⟦_⟧ᴾ; agree; module Compiled )
+        module Agree = Forcing.Truth.WithOperations.AtOrder.WithConstants 𝒮 reflect realize pairing separate unite power B R z order K ν using ( ⟦_⟧ᴾ; agree; module Compiled )
         module Completion = Forcing.RegularOpenCompletion.WithOperations.AtOrder 𝒮 extensional separate power B R z order using ( principal; principal-bound )
       open Agree public using ( ⟦_⟧ᴾ; module Compiled )
       open Completion public using ( principal )

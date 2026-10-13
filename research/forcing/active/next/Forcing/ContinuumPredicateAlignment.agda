@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.ContinuumPredicateAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.ContinuumPredicateAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf )
 open import FOL.Syntax using ( ¬̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.PowerSyntax 𝒮 using ( Power )
 open import Forcing.OrdinaryNaturals 𝒮 using ( NaturalNumbers )
@@ -20,32 +19,32 @@ import Forcing.CardinalPredicateAlignment
 import Forcing.OrdinalPredicateAlignment
 import Compatibility.CardinalSyntax
 import Compatibility.ContinuumSyntax
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 private module Old = Compatibility.ContinuumSyntax 𝒮 using ( CH-agrees; CHsent; GCHω-agrees; GCHωsent; chValue; gchωValue; ¬CHsent )
 private module Cardinals = Compatibility.CardinalSyntax 𝒮 using ( injectable; isSuccCardinal )
 
-CHSentence NotCHSentence GCHωSentence NotGCHωSentence : Ω♯⁺ ℓ
+CHSentence NotCHSentence GCHωSentence NotGCHωSentence : Ω♯ (ℓ-suc ℓ)
 CHSentence = [] ⊨ Old.CHsent
 NotCHSentence = [] ⊨ Old.¬CHsent
 GCHωSentence = [] ⊨ Old.GCHωsent
 NotGCHωSentence = [] ⊨ ¬̇ Old.GCHωsent
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Comparisons = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model sheafS using ( cardinal-agreement; omega-agreement )
-  private module Ordinals = Forcing.OrdinalPredicateAlignment.FromZFC 𝒮 model sheafS nr using ( successor-cardinal-agreement )
+  private module Comparisons = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model describes using ( cardinal-agreement; omega-agreement )
+  private module Ordinals = Forcing.OrdinalPredicateAlignment.FromZFC 𝒮 model describes using ( successor-cardinal-agreement )
 
   private
-    continuumSchema : (S → Ω♯⁺ ℓ) → (S → S → Ω♯⁺ ℓ) → Ω♯⁺ ℓ
+    continuumSchema : (S → Ω♯ (ℓ-suc ℓ)) → (S → S → Ω♯ (ℓ-suc ℓ)) → Ω♯ (ℓ-suc ℓ)
     continuumSchema natural le = ∀̃[ ω ∶ S ] ∀̃[ P ∶ S ] (natural ω ∧̃ Power P ω) ⇒̃
-      (∀̃[ X ∶ S ] (le ω X ∧̃ le X P) ⇒̃ (le X ω ∨̃ le P X))
+      (∀̃[ X ∶ S ] (le ω X ∧̃ le X P) ⇒̃ (le X ω ∨̄ le P X))
 
-    omegaSchema : (S → Ω♯⁺ ℓ) → (S → S → Ω♯⁺ ℓ) → (S → S → Ω♯⁺ ℓ) → Ω♯⁺ ℓ
+    omegaSchema : (S → Ω♯ (ℓ-suc ℓ)) → (S → S → Ω♯ (ℓ-suc ℓ)) → (S → S → Ω♯ (ℓ-suc ℓ)) → Ω♯ (ℓ-suc ℓ)
     omegaSchema natural le successor = ∀̃[ ω ∶ S ] ∀̃[ P ∶ S ] (natural ω ∧̃ Power P ω) ⇒̃
-      (∃̃[ H ∶ S ] successor H ω ∧̃ (le P H ∧̃ le H P))
+      (∃̄[ H ∶ S ] successor H ω ∧̃ (le P H ∧̃ le H P))
 
   abstract
     continuum-agreement : Old.chValue ≡ Continuum

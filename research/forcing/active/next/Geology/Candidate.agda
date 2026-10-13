@@ -1,14 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Geology.Candidate {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Geology.Candidate {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( KPair )
 open import Forcing.Infinity 𝒮 using ( Successor )
 open import Forcing.OrdinalSyntax 𝒮 using ( Ordinal )
@@ -18,27 +18,27 @@ open import Geology.Relations 𝒮
   using ( ImageClosed; ConverseClosed; CompositeClosed; MembershipClosed; CollapseClosed; SubsetAgreement; SuccessorWitnesses; Closed )
 open import Geology.BoundedSets 𝒮 using ( Base; Coded )
 open import Geology.Codes 𝒮 using ( Codes )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-Limit : S → Ω♯⁺ ℓ
-Limit θ = ∀̃[ β ∶ S ] (β ∈ˢ θ) ⇒̃ (∃̃[ s ∶ S ] (s ∈ˢ θ) ∧̃ Successor β s)
+Limit : S → Ω♯ (ℓ-suc ℓ)
+Limit θ = ∀̃[ β ∶ S ] (β ∈ˢ θ) ⇒̃ (∃̄[ s ∶ S ] (s ∈ˢ θ) ∧̃ Successor β s)
 
-ClosedP : S → S → Ω♯⁺ ℓ
+ClosedP : S → S → Ω♯ (ℓ-suc ℓ)
 ClosedP M δ = ImageClosed M ∧̃ (ConverseClosed M ∧̃ (CompositeClosed M ∧̃ (MembershipClosed M
   ∧̃ (CollapseClosed M δ ∧̃ (IntersectionClosed M ∧̃ RestrictionClosed M)))))
 
-BaseP : S → S → S → S → S → Ω♯⁺ ℓ
+BaseP : S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 BaseP M δ θ r D = (θ ⊆ˢ M) ∧̃ (ClosedP M δ ∧̃ (Cover M δ θ ∧̃ (Approximation M δ θ
   ∧̃ (SubsetAgreement M δ r ∧̃ SuccessorWitnesses M δ D))))
 
-Candidate : S → S → S → S → S → Ω♯⁺ ℓ
+Candidate : S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 Candidate M θ δ r D = Ordinal θ ∧̃ (Limit θ ∧̃ (SuccessorCardinal D δ ∧̃ ((D ∈ˢ θ)
   ∧̃ (BaseP M δ θ r D ∧̃ Coded Codes M θ))))
 
-GroundPredicate : S → S → Ω♯⁺ ℓ
-GroundPredicate x r = ∃̃[ θ ∶ S ] ∃̃[ M ∶ S ] ∃̃[ δ ∶ S ] ∃̃[ r₀ ∶ S ] ∃̃[ D ∶ S ]
+GroundPredicate : S → S → Ω♯ (ℓ-suc ℓ)
+GroundPredicate x r = ∃̄[ θ ∶ S ] ∃̄[ M ∶ S ] ∃̄[ δ ∶ S ] ∃̄[ r₀ ∶ S ] ∃̄[ D ∶ S ]
   KPair r δ r₀ ∧̃ (Candidate M θ δ r₀ D ∧̃ (x ∈ˢ M))
 
 closed-record : (M δ : S) → ⟨ ClosedP M δ ⟩♯ → Closed M δ

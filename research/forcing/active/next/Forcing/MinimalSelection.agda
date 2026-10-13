@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.MinimalSelection {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.MinimalSelection {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; var; con; _∈̇_; _∧̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; instantiate; instantiate-reading; Fits )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
@@ -21,9 +21,9 @@ import Forcing.RegularOpenSyntax
 import Forcing.OrdinaryOperations
 
 open import Forcing.Extraction 𝒮 using ( rec≡ )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -71,13 +71,13 @@ module WithSeparation
     module OnFamily (A T : S) (well : ⟨ WellOrder A T ⟩♯) (ψ : Formula S 2)
       (lower : (s : S) → ⟨ s ∈ˢ A ⟩♯ → ⟨ Conditions.Lower (λ p → (p ∷ s ∷ []) ⊨ ψ) ⟩♯) where
 
-      Predicate : S → S → Ω♯⁺ ℓ
+      Predicate : S → S → Ω♯ (ℓ-suc ℓ)
       Predicate s p = (p ∷ s ∷ []) ⊨ ψ
 
-      Possible : S → S → Ω♯⁺ ℓ
-      Possible s p = ∃̃[ r ∶ S ] Below B R z r p ∧̃ Predicate s r
+      Possible : S → S → Ω♯ (ℓ-suc ℓ)
+      Possible s p = ∃̄[ r ∶ S ] Below B R z r p ∧̃ Predicate s r
 
-      Chosen : S → S → Ω♯⁺ ℓ
+      Chosen : S → S → Ω♯ (ℓ-suc ℓ)
       Chosen s p = (s ∈ˢ A) ∧̃ (Predicate s p ∧̃
         (∀̃[ t ∶ S ] (t ∈ˢ A) ⇒̃ (Entry t s T ⇒̃ (Possible t p ⇒̃ ⊥̃))))
 
@@ -86,7 +86,7 @@ module WithSeparation
         ∧̇ instantiate (parameters zero (suc (suc zero))) ψ)
 
       possible-reading : (s p : S) → ((p ∷ s ∷ []) ⊨ possibleFormula) ≡ Possible s p
-      possible-reading s p = cong (λ P → ∃̃[ r ∶ S ] P r)
+      possible-reading s p = cong (λ P → ∃̄[ r ∶ S ] P r)
         (funExt (λ r → cong₂ _∧̃_
           (Syntax.below-formula-reading zero (suc zero) (r ∷ p ∷ s ∷ []))
           (instantiate-reading (parameters zero (suc (suc zero))) ψ
@@ -111,7 +111,7 @@ module WithSeparation
 
       possible-extends : (s p q : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ Below B R z q p ⟩♯
         → ⟨ Possible s q ⟩♯ → ⟨ Possible s p ⟩♯
-      possible-extends s p q hp below = map♯ (λ { (r , hr , forced) →
+      possible-extends s p q hp below = map¬¬ (λ { (r , hr , forced) →
         r , Conditions.below-trans p q r hp hr below , forced })
 
       chosen-lower : (s : S) → ⟨ Conditions.Lower (Chosen s) ⟩♯
@@ -126,9 +126,9 @@ module WithSeparation
           (λ { (inl same) → reflect s t same
              ; (inr compared) → rec≡ reflect realize
                  (λ { (inl earlier) → ⊥*-rec (right-first s hs earlier
-                   ∣ r , hrq , lower s hs p r hp hrp left ∣♯)
+                   ∣ r , hrq , lower s hs p r hp hrp left ∣¬¬)
                     ; (inr earlier) → ⊥*-rec (left-first t ht earlier
-                   ∣ r , hrp , lower t ht q r hq hrq right ∣♯) }) compared })
+                   ∣ r , hrp , lower t ht q r hq hrq right ∣¬¬) }) compared })
           (fst (snd (snd well)) s hs t ht)
 
       private
@@ -150,32 +150,32 @@ module WithSeparation
             (candidate-fit p s) ∙ possible-reading s p)
 
       chosen-dense : (s p : S) → ⟨ s ∈ˢ A ⟩♯ → ⟨ p ∈ˢ B ⟩♯ → ⟨ Predicate s p ⟩♯
-        → ⟨ Conditions.Dense (λ q → ∃̃[ t ∶ S ] Chosen t q) p ⟩♯
-      chosen-dense s p hs hp forced q hq = recΩ Result minimum
+        → ⟨ Conditions.Dense (λ q → ∃̄[ t ∶ S ] Chosen t q) p ⟩♯
+      chosen-dense s p hs hp forced q hq = rec¬¬ Result minimum
         (snd (snd (snd well)) (candidates q) (bounded , nonempty))
         where
-        Result = ∃̃[ r ∶ S ] Below B R z r q ∧̃ (∃̃[ t ∶ S ] Chosen t r)
+        Result = ∃̄[ r ∶ S ] Below B R z r q ∧̃ (∃̄[ t ∶ S ] Chosen t r)
 
         bounded : ⟨ candidates q ⊆ˢ A ⟩♯
         bounded t ht = fst (subst ⟨_⟩♯ (candidates-reading q t) ht)
 
-        nonempty : ⟨ ∃̃[ t ∶ S ] t ∈ˢ candidates q ⟩♯
+        nonempty : ⟨ ∃̄[ t ∶ S ] t ∈ˢ candidates q ⟩♯
         nonempty = ∣ s , subst ⟨_⟩♯ (sym (candidates-reading q s))
-          (hs , ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) , lower s hs p q hp hq forced ∣♯) ∣♯
+          (hs , ∣ q , Conditions.below-refl q (fst hq) (fst (snd hq)) , lower s hs p q hp hq forced ∣¬¬) ∣¬¬
 
         minimum : Σ[ t ∶ S ] (⟨ t ∈ˢ candidates q ⟩♯ ×
-          ((u : S) → ⟨ u ∈ˢ candidates q ⟩♯ → ⟨ Entry u t T ⟩♯ → ⟨ ⊥̃ ⟩♯)) → ⟨ Result ⟩♯
-        minimum (t , ht , earliest) = map♯
+          ((u : S) → ⟨ u ∈ˢ candidates q ⟩♯ → ⟨ Entry u t T ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯)) → ⟨ Result ⟩♯
+        minimum (t , ht , earliest) = map¬¬
           (λ { (r , hr , body) → r , hr , ∣ t , member , body ,
             (λ u hu before possible → earliest u
               (subst ⟨_⟩♯ (sym (candidates-reading q u))
-                (hu , possible-extends u q r (fst hq) hr possible)) before) ∣♯ })
+                (hu , possible-extends u q r (fst hq) hr possible)) before) ∣¬¬ })
           (snd (subst ⟨_⟩♯ (candidates-reading q t) ht))
           where
           member = fst (subst ⟨_⟩♯ (candidates-reading q t) ht)
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasSeparation )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model) (OrdinaryZFC.equality-realizes model)
     Sets.hasSeparation public

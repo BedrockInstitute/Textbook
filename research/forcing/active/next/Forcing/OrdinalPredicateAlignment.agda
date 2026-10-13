@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.OrdinalPredicateAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.OrdinalPredicateAlignment {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; con; var; _≐_; _∧̇_; _⇒̇_; ⊥̇ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.OrdinalSyntax 𝒮
   using ( Ordinal; RelationTransitive; Comparable; ordinal-comparable )
@@ -21,21 +20,21 @@ import Forcing.OrdinaryNaturals
 import Forcing.OrdinaryInduction
 import Compatibility.CardinalSyntax
 import Forcing.CardinalPredicateAlignment
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 private module Old = Compatibility.CardinalSyntax 𝒮 using ( injectable; isCardinal; isOrdinal; isSuccCardinal; ¬-as-⇒⊥ )
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using () renaming ( equality-reflects to reflect; equality-realizes to realize )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasFoundation )
-  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model sheafS using ( no-self-member )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( membership-induction )
-  private module Cardinal = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model sheafS using ( cardinal-agreement )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasFoundation )
+  private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( no-self-member )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
+  private module Cardinal = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model describes using ( cardinal-agreement )
 
-  no-two-cycle : (x y : S) → ⟨ x ∈ˢ y ⟩♯ → ⟨ y ∈ˢ x ⟩♯ → ⟨ ⊥̃ ⟩♯
+  no-two-cycle : (x y : S) → ⟨ x ∈ˢ y ⟩♯ → ⟨ y ∈ˢ x ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
   no-two-cycle x y xy yx = fst (Induction.membership-induction φ step x) (realize x x refl)
     where
     φ : Formula S 1
@@ -46,7 +45,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       (λ same → snd (ih y (subst (λ a → ⟨ y ∈ˢ a ⟩♯) (sym (reflect t x same)) yx)) (realize y y refl)) ,
       (λ same → fst (ih x (subst (λ a → ⟨ x ∈ˢ a ⟩♯) (sym (reflect t y same)) xy)) (realize x x refl))
 
-  no-three-cycle : (x y z : S) → ⟨ x ∈ˢ y ⟩♯ → ⟨ y ∈ˢ z ⟩♯ → ⟨ z ∈ˢ x ⟩♯ → ⟨ ⊥̃ ⟩♯
+  no-three-cycle : (x y z : S) → ⟨ x ∈ˢ y ⟩♯ → ⟨ y ∈ˢ z ⟩♯ → ⟨ z ∈ˢ x ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
   no-three-cycle x y z xy yz zx = fst (Induction.membership-induction φ step x) (realize x x refl)
     where
     φ : Formula S 1
@@ -65,28 +64,28 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     λ D premise → Sets.hasFoundation D (snd premise)
     where
     transitive : ⟨ RelationTransitive A ⟩♯
-    transitive x hx y hy z hz xy yz = recΩ (x ∈ˢ z)
+    transitive x hx y hy z hz xy yz = rec¬¬ (x ∈ˢ z)
       (λ { (inl xz) → xz
-         ; (inr other) → recΩ (x ∈ˢ z)
+         ; (inr other) → rec¬¬ (x ∈ˢ z)
            (λ { (inl equal) → ⊥*-rec (no-two-cycle x y xy
              (subst (λ a → ⟨ y ∈ˢ a ⟩♯) (sym (reflect x z equal)) yz))
               ; (inr zx) → ⊥*-rec (no-three-cycle x y z xy yz zx) }) other }) (snd old x hx z hz)
 
     comparable : ⟨ Comparable A ⟩♯
-    comparable x hx y hy = recΩ ((x ≈ˢ y) ∨̃ ((x ∈ˢ y) ∨̃ (y ∈ˢ x)))
-      (λ { (inl xy) → ∣ inr ∣ inl xy ∣♯ ∣♯
-         ; (inr other) → map♯ (λ { (inl equal) → inl equal ; (inr yx) → inr ∣ inr yx ∣♯ }) other })
+    comparable x hx y hy = rec¬¬ ((x ≈ˢ y) ∨̄ ((x ∈ˢ y) ∨̄ (y ∈ˢ x)))
+      (λ { (inl xy) → ∣ inr ∣ inl xy ∣¬¬ ∣¬¬
+         ; (inr other) → map¬¬ (λ { (inl equal) → inl equal ; (inr yx) → inr ∣ inr yx ∣¬¬ }) other })
       (snd old x hx y hy)
 
   ordinal-to-old : (A : S) → ⟨ Ordinal A ⟩♯ → ⟨ Old.isOrdinal A ⟩♯
   ordinal-to-old A ordinal = fst ordinal , λ x hx y hy →
-    recΩ ((x ∈ˢ y) ∨̃ ((x ≈ˢ y) ∨̃ (y ∈ˢ x)))
-      (λ { (inl equal) → ∣ inr ∣ inl equal ∣♯ ∣♯
-         ; (inr other) → map♯ (λ { (inl xy) → inl xy ; (inr yx) → inr ∣ inr yx ∣♯ }) other })
+    rec¬¬ ((x ∈ˢ y) ∨̄ ((x ≈ˢ y) ∨̄ (y ∈ˢ x)))
+      (λ { (inl equal) → ∣ inr ∣ inl equal ∣¬¬ ∣¬¬
+         ; (inr other) → map¬¬ (λ { (inl xy) → inl xy ; (inr yx) → inr ∣ inr yx ∣¬¬ }) other })
       (ordinal-comparable A ordinal x hx y hy)
 
   ordinal-agreement : (A : S) → Old.isOrdinal A ≡ Ordinal A
-  ordinal-agreement A = Ω♯⁺≡ (ordinal-from-old A) (ordinal-to-old A)
+  ordinal-agreement A = Ω♯≡ (ordinal-from-old A) (ordinal-to-old A)
 
   cardinal-agreement : (A : S) → Old.isCardinal A ≡ Cardinal A
   cardinal-agreement A = cong₂ _∧̃_ (ordinal-agreement A)
@@ -97,5 +96,5 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
   successor-cardinal-agreement : (D A : S) → Old.isSuccCardinal D A ≡ SuccessorCardinal D A
   successor-cardinal-agreement D A = cong
     (λ P → P D ∧̃ ((A ∈ˢ D) ∧̃
-      (∀̃[ B ∶ S ] (P B ∧̃ (A ∈ˢ B)) ⇒̃ ((D ≈ˢ B) ∨̃ (D ∈ˢ B)))))
+      (∀̃[ B ∶ S ] (P B ∧̃ (A ∈ˢ B)) ⇒̃ ((D ≈ˢ B) ∨̄ (D ∈ˢ B)))))
     (funExt cardinal-agreement)

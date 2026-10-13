@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.InternalBooleanChains {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.InternalBooleanChains {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; isSheaf; ⟨_⟩♯; ∣_∣♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡; isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∨̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( unary; unary-reading )
 open import Forcing.WellOrder 𝒮 using ( subsetAt )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -19,9 +19,9 @@ open import Forcing.BooleanAlgebra 𝒮
 import Forcing.BooleanImplication
 import Forcing.InternalBooleanFilter
 import Forcing.OrdinaryOperations
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithSeparation
@@ -37,9 +37,9 @@ module WithSeparation
       𝒮 reflect extensional separate B L Cm using ( IsFilter; Nonzero; Proper; principal; principal-filter; principal-proper; principal-self; module OnSet )
     open Filters using ( IsFilter; Proper; module OnSet )
 
-    Chain : S → Ω♯⁺ ℓ
+    Chain : S → Ω♯ (ℓ-suc ℓ)
     Chain C = ∀̃[ G ∶ S ] (G ∈ˢ C) ⇒̃
-      (∀̃[ H ∶ S ] (H ∈ˢ C) ⇒̃ ((G ⊆ˢ H) ∨̃ (H ⊆ˢ G)))
+      (∀̃[ H ∶ S ] (H ∈ˢ C) ⇒̃ ((G ⊆ˢ H) ∨̄ (H ⊆ˢ G)))
 
     chainAt : ∀ {n} → Fin n → Formula S n
     chainAt C = ∀̇∈ (var C) (∀̇∈ (var (suc C))
@@ -47,10 +47,10 @@ module WithSeparation
 
     chain-reading : ∀ {n} (C : Fin n) (γ : Vec S n)
       → (γ ⊨ chainAt C) ≡ Chain (lookup C γ)
-    chain-reading C γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+    chain-reading C γ = Ω♯≡ (λ h → h) (λ h → h)
 
-    SeedMember : S → S → S → Ω♯⁺ ℓ
-    SeedMember F C p = (p ∈ˢ F) ∨̃ (∃̃[ G ∶ S ] (G ∈ˢ C) ∧̃ (p ∈ˢ G))
+    SeedMember : S → S → S → Ω♯ (ℓ-suc ℓ)
+    SeedMember F C p = (p ∈ˢ F) ∨̄ (∃̄[ G ∶ S ] (G ∈ˢ C) ∧̃ (p ∈ˢ G))
 
     joinSchema : Formula S 3
     joinSchema = (var zero ∈̇ var (suc (suc zero))) ∨̇
@@ -75,17 +75,17 @@ module WithSeparation
 
     join-contains-seed : (F C : S) → ⟨ F ⊆ˢ B ⟩♯ → ⟨ F ⊆ˢ join F C ⟩♯
     join-contains-seed F C bounded p hp =
-      subst ⟨_⟩♯ (sym (join-reading F C p)) (bounded p hp , ∣ inl hp ∣♯)
+      subst ⟨_⟩♯ (sym (join-reading F C p)) (bounded p hp , ∣ inl hp ∣¬¬)
 
     join-contains-member : (F C G : S) → ⟨ G ∈ˢ C ⟩♯ → ⟨ G ⊆ˢ B ⟩♯ → ⟨ G ⊆ˢ join F C ⟩♯
     join-contains-member F C G member bounded p hp =
-      subst ⟨_⟩♯ (sym (join-reading F C p)) (bounded p hp , ∣ inr ∣ G , member , hp ∣♯ ∣♯)
+      subst ⟨_⟩♯ (sym (join-reading F C p)) (bounded p hp , ∣ inr ∣ G , member , hp ∣¬¬ ∣¬¬)
 
     join-least : (F C H : S) → ⟨ F ⊆ˢ H ⟩♯
       → ((G : S) → ⟨ G ∈ˢ C ⟩♯ → ⟨ G ⊆ˢ H ⟩♯) → ⟨ join F C ⊆ˢ H ⟩♯
-    join-least F C H seed upper p hp = recΩ (p ∈ˢ H)
+    join-least F C H seed upper p hp = rec¬¬ (p ∈ˢ H)
       (λ { (inl member) → seed p member
-         ; (inr members) → recΩ (p ∈ˢ H)
+         ; (inr members) → rec¬¬ (p ∈ˢ H)
              (λ { (G , hG , member) → upper G hG p member }) members })
       (snd (subst ⟨_⟩♯ (join-reading F C p) hp))
 
@@ -104,28 +104,28 @@ module WithSeparation
 
       join-upward : (p q : Pt B) → ⟨ fst p ∈ˢ join F C ⟩♯
         → ⟨ p ≤ᴮ q ⟩♯ → ⟨ fst q ∈ˢ join F C ⟩♯
-      join-upward p q hp below = recΩ (fst q ∈ˢ join F C)
+      join-upward p q hp below = rec¬¬ (fst q ∈ˢ join F C)
         (λ { (inl member) → contains-seed (fst q) (OnSet.contains-upward F seed p q member below)
-           ; (inr family) → recΩ (fst q ∈ˢ join F C)
+           ; (inr family) → rec¬¬ (fst q ∈ˢ join F C)
                (λ { (G , hG , member) → contains-member G hG (fst q)
                  (OnSet.contains-upward G (members G hG) p q member below) }) family })
         (snd (subst ⟨_⟩♯ (join-reading F C (fst p)) hp))
 
       join-meet : (p q : Pt B) → ⟨ fst p ∈ˢ join F C ⟩♯
         → ⟨ fst q ∈ˢ join F C ⟩♯ → ⟨ fst (p ⊓ᴮ q) ∈ˢ join F C ⟩♯
-      join-meet p q hp hq = recΩ (fst (p ⊓ᴮ q) ∈ˢ join F C)
-        (λ { (inl pF) → recΩ (fst (p ⊓ᴮ q) ∈ˢ join F C)
+      join-meet p q hp hq = rec¬¬ (fst (p ⊓ᴮ q) ∈ˢ join F C)
+        (λ { (inl pF) → rec¬¬ (fst (p ⊓ᴮ q) ∈ˢ join F C)
             (λ { (inl qF) → contains-seed (fst (p ⊓ᴮ q)) (OnSet.contains-meet F seed p q pF qF)
-               ; (inr family) → recΩ (fst (p ⊓ᴮ q) ∈ˢ join F C)
+               ; (inr family) → rec¬¬ (fst (p ⊓ᴮ q) ∈ˢ join F C)
                    (λ { (G , hG , qG) → contains-member G hG (fst (p ⊓ᴮ q))
                      (OnSet.contains-meet G (members G hG) p q (extends-seed G hG (fst p) pF) qG) }) family })
             q-members
-           ; (inr family) → recΩ (fst (p ⊓ᴮ q) ∈ˢ join F C)
-               (λ { (G , hG , pG) → recΩ (fst (p ⊓ᴮ q) ∈ˢ join F C)
+           ; (inr family) → rec¬¬ (fst (p ⊓ᴮ q) ∈ˢ join F C)
+               (λ { (G , hG , pG) → rec¬¬ (fst (p ⊓ᴮ q) ∈ˢ join F C)
                  (λ { (inl qF) → contains-member G hG (fst (p ⊓ᴮ q))
                      (OnSet.contains-meet G (members G hG) p q pG (extends-seed G hG (fst q) qF))
-                    ; (inr others) → recΩ (fst (p ⊓ᴮ q) ∈ˢ join F C)
-                        (λ { (H , hH , qH) → recΩ (fst (p ⊓ᴮ q) ∈ˢ join F C)
+                    ; (inr others) → rec¬¬ (fst (p ⊓ᴮ q) ∈ˢ join F C)
+                        (λ { (H , hH , qH) → rec¬¬ (fst (p ⊓ᴮ q) ∈ˢ join F C)
                           (λ { (inl GH) → contains-member H hH (fst (p ⊓ᴮ q))
                               (OnSet.contains-meet H (members H hH) p q (GH (fst p) pG) qH)
                              ; (inr HG) → contains-member G hG (fst (p ⊓ᴮ q))
@@ -139,19 +139,19 @@ module WithSeparation
       join-filter = join-bounded F C , contains-seed (fst ⊤ᴮ) (fst (snd seed)) ,
         (λ p hp q hq below → join-upward (p , join-bounded F C p hp) (q , hq) hp below) ,
         (λ p hp q hq → ∣ fst (p′ p hp ⊓ᴮ p′ q hq) , join-meet (p′ p hp) (p′ q hq) hp hq ,
-          ∧̃-lb₁ (p′ p hp) (p′ q hq) , ∧̃-lb₂ (p′ p hp) (p′ q hq) ∣♯)
+          ∧̃-lb₁ (p′ p hp) (p′ q hq) , ∧̃-lb₂ (p′ p hp) (p′ q hq) ∣¬¬)
         where
         p′ : (p : S) → ⟨ p ∈ˢ join F C ⟩♯ → Pt B
         p′ p hp = p , join-bounded F C p hp
 
       join-proper : ⟨ Proper (join F C) ⟩♯
-      join-proper bottom = recΩ ⊥̃
+      join-proper bottom = rec¬¬ ⊥̃
         (λ { (inl member) → proper-seed member
-           ; (inr family) → recΩ ⊥̃
+           ; (inr family) → rec¬¬ ⊥̃
                (λ { (G , hG , member) → proper-members G hG member }) family })
         (snd (subst ⟨_⟩♯ (join-reading F C (fst ⊥ᴮ)) bottom))
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasSeparation )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasSeparation )
   open WithSeparation (OrdinaryZFC.equality-reflects model) Sets.extensional Sets.hasSeparation public

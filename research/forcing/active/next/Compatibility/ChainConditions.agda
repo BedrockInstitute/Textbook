@@ -1,22 +1,22 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Compatibility.ChainConditions {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Compatibility.ChainConditions {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω; ⋀; ⋁; injectable )
 open import Compatibility.CodedRelations 𝒮 using ( refinesΔ; orderAtˢ )
 open import Compatibility.FiniteSyntax 𝒮 using ( subsetΔ )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 compatAtˢ : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
@@ -34,7 +34,7 @@ compatAtˢ-reading : ∀ {n} (c o p q : Fin n) (γ : Vec S n)
                   → (γ ⊨ compatAtˢ c o p q)
                     ≡ compatibleΔ (lookup c γ) (lookup o γ)
                                   (lookup p γ) (lookup q γ)
-compatAtˢ-reading c o p q γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+compatAtˢ-reading c o p q γ = Ω♯≡ (λ h → h) (λ h → h)
 
 predenseAtˢ : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 predenseAtˢ c o d =
@@ -52,7 +52,7 @@ predenseΔ c o d =
 predenseAtˢ-reading : ∀ {n} (c o d : Fin n) (γ : Vec S n)
                     → (γ ⊨ predenseAtˢ c o d)
                       ≡ predenseΔ (lookup c γ) (lookup o γ) (lookup d γ)
-predenseAtˢ-reading c o d γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+predenseAtˢ-reading c o d γ = Ω♯≡ (λ h → h) (λ h → h)
 
 antichainAtˢ : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
 antichainAtˢ c o d =
@@ -76,7 +76,7 @@ antichainΔ c o d =
 antichainAtˢ-reading : ∀ {n} (c o d : Fin n) (γ : Vec S n)
                      → (γ ⊨ antichainAtˢ c o d)
                        ≡ antichainΔ (lookup c γ) (lookup o γ) (lookup d γ)
-antichainAtˢ-reading c o d γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+antichainAtˢ-reading c o d γ = Ω♯≡ (λ h → h) (λ h → h)
 
 maximalΔ : S → S → S → Ω
 maximalΔ c o d = antichainΔ c o d ∧̃ predenseΔ c o d

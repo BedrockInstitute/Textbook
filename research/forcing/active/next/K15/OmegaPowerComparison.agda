@@ -6,18 +6,19 @@ open import Base.Resizing using ( Ω♯Resizing )
 module K15.OmegaPowerComparison {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 open import FOL.ZFStructure using ( ZFStructure )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
+open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; Ω♯≡ )
 import FOL.ZFModel
 open import V.Constructions {ℓ} Ω♯r using ( ω )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; L≡ )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; L≡ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ω-specL; ωʟ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-zero; numeralL-suc )
-open import Compatibility.CardinalSyntax 𝒮ʟ using ( ⋀; ⋁; isSuccOf; isInductive; isOmega; isPowerSet )
+open import Compatibility.CardinalSyntax 𝒮̄ʟ using ( ⋀; ⋁; isSuccOf; isInductive; isOmega; isPowerSet )
+open import FOL.ZFStructure using ( stableTruth )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; rec¬¬; ∣_∣¬¬ )
 
-open ZFStructure 𝒮ʟ using ( S; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
-open FOL.ZFModel 𝒮ʟ using ( ℩; ℩-spec; PowerSet )
+open ZFStructure 𝒮̄ʟ using ( S; _∈ˢ_; _≈ˢ_ )
+open FOL.ZFModel 𝒮̄ʟ stableTruth using ( ℩; ℩-spec; PowerSet )
 
 ωʟ-fst : fst ωʟ ≡ ω
 ωʟ-fst = refl
@@ -25,8 +26,8 @@ open FOL.ZFModel 𝒮ʟ using ( ℩; ℩-spec; PowerSet )
 private
   numeral-succ : (n : ℕ) → ⟨ isSuccOf (numeralL (suc n)) (numeralL n) ⟩♯
   numeral-succ n =
-      numeralL-suc n (numeralL n) .snd ∣ inr refl ∣♯
-    , ( (λ z z∈n → numeralL-suc n z .snd ∣ inl z∈n ∣♯)
+      numeralL-suc n (numeralL n) .snd ∣ inr refl ∣¬¬
+    , ( (λ z z∈n → numeralL-suc n z .snd ∣ inl z∈n ∣¬¬)
       , (λ z → numeralL-suc n z .fst) )
 
   omega-inductive : ⟨ isInductive ωʟ ⟩♯
@@ -34,37 +35,37 @@ private
     where
     zero-member : ⟨ ⋁ S (λ e → (e ∈ˢ ωʟ) ∧̃ (⋀ S (λ w → (w ∈ˢ e) ⇒̃ ⊥̃))) ⟩♯
     zero-member = ∣ numeralL zero
-      , subst ⟨_⟩♯ (sym (ω-specL (numeralL zero))) ∣ lift zero , refl ∣♯
-      , (λ w w∈zero → ⊥₀-rec (numeralL-zero w w∈zero)) ∣♯
+      , subst ⟨_⟩♯ (sym (ω-specL (numeralL zero))) ∣ lift zero , refl ∣¬¬
+      , (λ w w∈zero → ⊥₀-rec (numeralL-zero w w∈zero)) ∣¬¬
 
     successor-closed : ⟨ ⋀ S (λ x → (x ∈ˢ ωʟ) ⇒̃ (⋁ S (λ y → (y ∈ˢ ωʟ) ∧̃ (isSuccOf y x)))) ⟩♯
-    successor-closed x x∈ω = recΩ (target x) step (subst ⟨_⟩♯ (ω-specL x) x∈ω)
+    successor-closed x x∈ω = rec¬¬ (target x) step (subst ⟨_⟩♯ (ω-specL x) x∈ω)
       where
-      target : S → Ω♯⁺ ℓ
+      target : S → Ω♯ (ℓ-suc ℓ)
       target t = ⋁ S (λ y → (y ∈ˢ ωʟ) ∧̃ (isSuccOf y t))
 
       step : Σ[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] ⟨ x ≈ˢ numeralL (lower n) ⟩♯ → ⟨ target x ⟩♯
       step (n , x≡n) = subst (λ t → ⟨ target t ⟩♯) (sym (L≡ {x} {numeralL (lower n)} x≡n))
         ∣ numeralL (suc (lower n))
-        , subst ⟨_⟩♯ (sym (ω-specL (numeralL (suc (lower n))))) ∣ lift (suc (lower n)) , refl ∣♯
-        , numeral-succ (lower n) ∣♯
+        , subst ⟨_⟩♯ (sym (ω-specL (numeralL (suc (lower n))))) ∣ lift (suc (lower n)) , refl ∣¬¬
+        , numeral-succ (lower n) ∣¬¬
 
   empty-in-inductive : (i : S) → ⟨ isInductive i ⟩♯ → ⟨ numeralL zero ∈ˢ i ⟩♯
-  empty-in-inductive i ind = recΩ (numeralL zero ∈ˢ i) take-empty (ind .fst)
+  empty-in-inductive i ind = rec¬¬ (numeralL zero ∈ˢ i) take-empty (ind .fst)
     where
-    take-empty : Σ[ e ∶ S ] (⟨ e ∈ˢ i ⟩♯ × ((w : S) → ⟨ w ∈ˢ e ⟩♯ → ⟨ ⊥̃ ⟩♯))
+    take-empty : Σ[ e ∶ S ] (⟨ e ∈ˢ i ⟩♯ × ((w : S) → ⟨ w ∈ˢ e ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯))
                → ⟨ numeralL zero ∈ˢ i ⟩♯
     take-empty (e , e∈i , empty-e) = subst (λ t → ⟨ t ∈ˢ i ⟩♯) e≡zero e∈i
       where
       e≡zero : e ≡ numeralL zero
-      e≡zero = extensionalL (λ z → Ω♯⁺≡
+      e≡zero = extensionalL (λ z → Ω♯≡
         (λ z∈e → ⊥*-rec (empty-e z z∈e))
         (λ z∈zero → ⊥₀-rec (numeralL-zero z z∈zero)))
 
   successor-in-inductive : (i : S) → ⟨ isInductive i ⟩♯ → (n : ℕ)
     → ⟨ numeralL n ∈ˢ i ⟩♯ → ⟨ numeralL (suc n) ∈ˢ i ⟩♯
   successor-in-inductive i ind n n∈i =
-    recΩ (numeralL (suc n) ∈ˢ i) take-successor (ind .snd (numeralL n) n∈i)
+    rec¬¬ (numeralL (suc n) ∈ˢ i) take-successor (ind .snd (numeralL n) n∈i)
     where
     take-successor : Σ[ y ∶ S ] (⟨ y ∈ˢ i ⟩♯ × ⟨ isSuccOf y (numeralL n) ⟩♯)
                    → ⟨ numeralL (suc n) ∈ˢ i ⟩♯
@@ -75,9 +76,9 @@ private
       cases z (inr z≡n) = subst (λ t → ⟨ t ∈ˢ y ⟩♯) (sym (L≡ {z} {numeralL n} z≡n)) (succ-y .fst)
 
       y≡succ : y ≡ numeralL (suc n)
-      y≡succ = extensionalL (λ z → Ω♯⁺≡
+      y≡succ = extensionalL (λ z → Ω♯≡
         (λ z∈y → numeralL-suc n z .snd (succ-y .snd .snd z z∈y))
-        (λ z∈succ → recΩ (z ∈ˢ y) (cases z) (numeralL-suc n z .fst z∈succ)))
+        (λ z∈succ → rec¬¬ (z ∈ˢ y) (cases z) (numeralL-suc n z .fst z∈succ)))
 
   numeral-in-inductive : (i : S) → ⟨ isInductive i ⟩♯ → (n : ℕ) → ⟨ numeralL n ∈ˢ i ⟩♯
   numeral-in-inductive i ind zero = empty-in-inductive i ind
@@ -85,7 +86,7 @@ private
     successor-in-inductive i ind n (numeral-in-inductive i ind n)
 
   omega-minimal : ⟨ ⋀ S (λ i → (isInductive i) ⇒̃ (⋀ S (λ v → (v ∈ˢ ωʟ) ⇒̃ (v ∈ˢ i)))) ⟩♯
-  omega-minimal i ind v v∈ω = recΩ (v ∈ˢ i) take-numeral (subst ⟨_⟩♯ (ω-specL v) v∈ω)
+  omega-minimal i ind v v∈ω = rec¬¬ (v ∈ˢ i) take-numeral (subst ⟨_⟩♯ (ω-specL v) v∈ω)
     where
     take-numeral : Σ[ n ∶ Lift {ℓ-zero} {ℓ-suc ℓ} ℕ ] ⟨ v ≈ˢ numeralL (lower n) ⟩♯ → ⟨ v ∈ˢ i ⟩♯
     take-numeral (n , v≡n) = subst (λ t → ⟨ t ∈ˢ i ⟩♯) (sym (L≡ {v} {numeralL (lower n)} v≡n))
@@ -95,7 +96,7 @@ private
 ωʟ-isOmega = omega-inductive , omega-minimal
 
 isOmega-pins : (w : S) → ⟨ isOmega w ⟩♯ → fst w ≡ ω
-isOmega-pins w w-isOmega = cong fst (extensionalL {a = w} {b = ωʟ} (λ x → Ω♯⁺≡
+isOmega-pins w w-isOmega = cong fst (extensionalL {a = w} {b = ωʟ} (λ x → Ω♯≡
   (λ x∈w → w-isOmega .snd ωʟ omega-inductive x x∈w)
   (λ x∈ω → omega-minimal w (w-isOmega .fst) x x∈ω)))
 
@@ -110,6 +111,6 @@ module Power (hasPower : PowerSet) where
     , (λ x⊆a → subst ⟨_⟩♯ (sym (℩-spec (hasPower a) x)) x⊆a)
 
   isPowerSet-pins : (p a : S) → ⟨ isPowerSet p a ⟩♯ → ⟨ p ≈ˢ 𝒫 a ⟩♯
-  isPowerSet-pins p a p-isPower = cong fst (extensionalL {a = p} {b = 𝒫 a} (λ x → Ω♯⁺≡
+  isPowerSet-pins p a p-isPower = cong fst (extensionalL {a = p} {b = 𝒫 a} (λ x → Ω♯≡
     (λ x∈p → subst ⟨_⟩♯ (sym (℩-spec (hasPower a) x)) (p-isPower x .fst x∈p))
     (λ x∈power → p-isPower x .snd (subst ⟨_⟩♯ (℩-spec (hasPower a) x) x∈power))))

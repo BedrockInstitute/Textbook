@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Geology.CandidateSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Geology.CandidateSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.AxiomSyntax using ( PureFormula; successorAt )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt; kPairAt )
 open import Forcing.Infinity 𝒮 using ( Successor )
@@ -32,9 +32,8 @@ open import Geology.Codes 𝒮 using ( Mark; DecodeStep; DecodingGraph; Canonica
 open import Geology.Candidate 𝒮 using ( Limit; ClosedP; BaseP; Candidate; GroundPredicate )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-Sat : ∀ {κ} {K : Type κ} → (K → S) → ∀ {n} → Vec S n → Formula K n → Ω♯⁺ ℓ
+Sat : ∀ {κ} {K : Type κ} → (K → S) → ∀ {n} → Vec S n → Formula K n → Ω♯ (ℓ-suc ℓ)
 Sat {K = K} ι γ φ = At._⊨_ K ι γ φ
 
 private
@@ -242,7 +241,7 @@ open Syntax public
 module Readings {κ} {K : Type κ} (ι : K → S) where
 
   subset-reading : ∀ {n} (D A : Fin n) (γ : Vec S n) → Sat ι γ (subsetAt′ D A) ≡ (lookup D γ ⊆ˢ lookup A γ)
-  subset-reading D A γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  subset-reading D A γ = Ω♯≡ (λ h → h) (λ h → h)
 
   well-order-reading′ : ∀ {n} (A W : Fin n) (γ : Vec S n) → Sat ι γ (wellOrderAt′ A W) ≡ WellOrder (lookup A γ) (lookup W γ)
   well-order-reading′ A W γ = refl
@@ -251,111 +250,111 @@ module Readings {κ} {K : Type κ} (ι : K → S) where
   collapse-reading′ D W F γ = refl
 
   limit-reading : ∀ {n} (θ : Fin n) (γ : Vec S n) → Sat ι γ (limitAt θ) ≡ Limit (lookup θ γ)
-  limit-reading θ γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  limit-reading θ γ = Ω♯≡ (λ h → h) (λ h → h)
 
   pairs-reading : ∀ {n} (X : Fin n) (γ : Vec S n) → Sat ι γ (pairsAt X) ≡ Pairs (lookup X γ)
-  pairs-reading X γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  pairs-reading X γ = Ω♯≡ (λ h → h) (λ h → h)
 
   pairs-over-reading : ∀ {n} (δ X : Fin n) (γ : Vec S n) → Sat ι γ (pairsOverAt δ X) ≡ PairsOver (lookup δ γ) (lookup X γ)
-  pairs-over-reading δ X γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  pairs-over-reading δ X γ = Ω♯≡ (λ h → h) (λ h → h)
 
   image-reading : ∀ {n} (F X Y : Fin n) (γ : Vec S n) → Sat ι γ (imageAt F X Y) ≡ Image (lookup F γ) (lookup X γ) (lookup Y γ)
-  image-reading F X Y γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  image-reading F X Y γ = Ω♯≡ (λ h → h) (λ h → h)
 
   converse-reading : ∀ {n} (F G : Fin n) (γ : Vec S n) → Sat ι γ (converseAt F G) ≡ Converse (lookup F γ) (lookup G γ)
-  converse-reading F G γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  converse-reading F G γ = Ω♯≡ (λ h → h) (λ h → h)
 
   composite-reading : ∀ {n} (F G H : Fin n) (γ : Vec S n) → Sat ι γ (compositeAt F G H) ≡ Composite (lookup F γ) (lookup G γ) (lookup H γ)
-  composite-reading F G H γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  composite-reading F G H γ = Ω♯≡ (λ h → h) (λ h → h)
 
   membership-on-reading : ∀ {n} (C E : Fin n) (γ : Vec S n) → Sat ι γ (membershipOnAt C E) ≡ MembershipOn (lookup C γ) (lookup E γ)
-  membership-on-reading C E γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  membership-on-reading C E γ = Ω♯≡ (λ h → h) (λ h → h)
 
   image-closed-reading : ∀ {n} (M : Fin n) (γ : Vec S n) → Sat ι γ (imageClosedAt M) ≡ ImageClosed (lookup M γ)
-  image-closed-reading M γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  image-closed-reading M γ = Ω♯≡ (λ h → h) (λ h → h)
 
   converse-closed-reading : ∀ {n} (M : Fin n) (γ : Vec S n) → Sat ι γ (converseClosedAt M) ≡ ConverseClosed (lookup M γ)
-  converse-closed-reading M γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  converse-closed-reading M γ = Ω♯≡ (λ h → h) (λ h → h)
 
   composite-closed-reading : ∀ {n} (M : Fin n) (γ : Vec S n) → Sat ι γ (compositeClosedAt M) ≡ CompositeClosed (lookup M γ)
-  composite-closed-reading M γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  composite-closed-reading M γ = Ω♯≡ (λ h → h) (λ h → h)
 
   membership-closed-reading : ∀ {n} (M : Fin n) (γ : Vec S n) → Sat ι γ (membershipClosedAt M) ≡ MembershipClosed (lookup M γ)
-  membership-closed-reading M γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  membership-closed-reading M γ = Ω♯≡ (λ h → h) (λ h → h)
 
   collapse-closed-reading : ∀ {n} (M δ : Fin n) (γ : Vec S n) → Sat ι γ (collapseClosedAt M δ) ≡ CollapseClosed (lookup M γ) (lookup δ γ)
-  collapse-closed-reading M δ γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  collapse-closed-reading M δ γ = Ω♯≡ (λ h → h) (λ h → h)
 
   intersection-reading : ∀ {n} (A C D : Fin n) (γ : Vec S n) → Sat ι γ (intersectionAt A C D) ≡ Intersection (lookup A γ) (lookup C γ) (lookup D γ)
-  intersection-reading A C D γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  intersection-reading A C D γ = Ω♯≡ (λ h → h) (λ h → h)
 
   intersection-closed-reading : ∀ {n} (M : Fin n) (γ : Vec S n) → Sat ι γ (intersectionClosedAt M) ≡ IntersectionClosed (lookup M γ)
-  intersection-closed-reading M γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  intersection-closed-reading M γ = Ω♯≡ (λ h → h) (λ h → h)
 
   starts-reading : ∀ {n} (p A : Fin n) (γ : Vec S n) → Sat ι γ (startsAt p A) ≡ Starts (lookup p γ) (lookup A γ)
-  starts-reading p A γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  starts-reading p A γ = Ω♯≡ (λ h → h) (λ h → h)
 
   restriction-reading : ∀ {n} (F A G : Fin n) (γ : Vec S n) → Sat ι γ (restrictionAt F A G) ≡ Restriction (lookup F γ) (lookup A γ) (lookup G γ)
-  restriction-reading F A G γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  restriction-reading F A G γ = Ω♯≡ (λ h → h) (λ h → h)
 
   restriction-closed-reading : ∀ {n} (M : Fin n) (γ : Vec S n) → Sat ι γ (restrictionClosedAt M) ≡ RestrictionClosed (lookup M γ)
-  restriction-closed-reading M γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  restriction-closed-reading M γ = Ω♯≡ (λ h → h) (λ h → h)
 
   closed-reading : ∀ {n} (M δ : Fin n) (γ : Vec S n) → Sat ι γ (closedAt M δ) ≡ ClosedP (lookup M γ) (lookup δ γ)
-  closed-reading M δ γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  closed-reading M δ γ = Ω♯≡ (λ h → h) (λ h → h)
 
   small-reading : ∀ {n} (δ B : Fin n) (γ : Vec S n) → Sat ι γ (smallAt δ B) ≡ Small (lookup δ γ) (lookup B γ)
-  small-reading δ B γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  small-reading δ B γ = Ω♯≡ (λ h → h) (λ h → h)
 
   small-in-reading : ∀ {n} (M δ B : Fin n) (γ : Vec S n) → Sat ι γ (smallInAt M δ B) ≡ SmallIn (lookup M γ) (lookup δ γ) (lookup B γ)
-  small-in-reading M δ B γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  small-in-reading M δ B γ = Ω♯≡ (λ h → h) (λ h → h)
 
   bounded-reading : ∀ {n} (θ A : Fin n) (γ : Vec S n) → Sat ι γ (boundedAt′ θ A) ≡ Bounded (lookup θ γ) (lookup A γ)
-  bounded-reading θ A γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  bounded-reading θ A γ = Ω♯≡ (λ h → h) (λ h → h)
 
   cover-reading : ∀ {n} (M δ θ : Fin n) (γ : Vec S n) → Sat ι γ (coverAt M δ θ) ≡ Cover (lookup M γ) (lookup δ γ) (lookup θ γ)
-  cover-reading M δ θ γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  cover-reading M δ θ γ = Ω♯≡ (λ h → h) (λ h → h)
 
   approximation-reading : ∀ {n} (M δ θ : Fin n) (γ : Vec S n) → Sat ι γ (approximationAt M δ θ) ≡ Approximation (lookup M γ) (lookup δ γ) (lookup θ γ)
-  approximation-reading M δ θ γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  approximation-reading M δ θ γ = Ω♯≡ (λ h → h) (λ h → h)
 
   subset-agreement-reading : ∀ {n} (M δ r : Fin n) (γ : Vec S n) → Sat ι γ (subsetAgreementAt M δ r) ≡ SubsetAgreement (lookup M γ) (lookup δ γ) (lookup r γ)
-  subset-agreement-reading M δ r γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  subset-agreement-reading M δ r γ = Ω♯≡ (λ h → h) (λ h → h)
 
   successor-witnesses-reading : ∀ {n} (M δ D : Fin n) (γ : Vec S n) → Sat ι γ (successorWitnessesAt M δ D) ≡ SuccessorWitnesses (lookup M γ) (lookup δ γ) (lookup D γ)
-  successor-witnesses-reading M δ D γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  successor-witnesses-reading M δ D γ = Ω♯≡ (λ h → h) (λ h → h)
 
   base-reading : ∀ {n} (M δ θ r D : Fin n) (γ : Vec S n)
     → Sat ι γ (basePAt M δ θ r D) ≡ BaseP (lookup M γ) (lookup δ γ) (lookup θ γ) (lookup r γ) (lookup D γ)
-  base-reading M δ θ r D γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  base-reading M δ θ r D γ = Ω♯≡ (λ h → h) (λ h → h)
 
   mark-reading : ∀ {n} (c A γ′ β : Fin n) (γ : Vec S n) → Sat ι γ (markAt c A γ′ β) ≡ Mark (lookup c γ) (lookup A γ) (lookup γ′ γ) (lookup β γ)
-  mark-reading c A γ′ β γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  mark-reading c A γ′ β γ = Ω♯≡ (λ h → h) (λ h → h)
 
   decode-step-reading : ∀ {n} (c A G β v : Fin n) (γ : Vec S n)
     → Sat ι γ (decodeStepAt c A G β v) ≡ DecodeStep (lookup c γ) (lookup A γ) (lookup G γ) (lookup β γ) (lookup v γ)
-  decode-step-reading c A G β v γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  decode-step-reading c A G β v γ = Ω♯≡ (λ h → h) (λ h → h)
 
   decoding-graph-reading : ∀ {n} (κ′ c A G : Fin n) (γ : Vec S n)
     → Sat ι γ (decodingGraphAt κ′ c A G) ≡ DecodingGraph (lookup κ′ γ) (lookup c γ) (lookup A γ) (lookup G γ)
-  decoding-graph-reading κ′ c A G γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  decoding-graph-reading κ′ c A G γ = Ω♯≡ (λ h → h) (λ h → h)
 
   canonical-on-reading : ∀ {n} (κ′ P Wc : Fin n) (γ : Vec S n)
     → Sat ι γ (canonicalOnAt κ′ P Wc) ≡ CanonicalOn (lookup κ′ γ) (lookup P γ) (lookup Wc γ)
-  canonical-on-reading κ′ P Wc γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  canonical-on-reading κ′ P Wc γ = Ω♯≡ (λ h → h) (λ h → h)
 
   codes-reading : ∀ {n} (A κ′ x : Fin n) (γ : Vec S n) → Sat ι γ (codesAt A κ′ x) ≡ Codes (lookup A γ) (lookup κ′ γ) (lookup x γ)
-  codes-reading A κ′ x γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  codes-reading A κ′ x γ = Ω♯≡ (λ h → h) (λ h → h)
 
   coded-reading : ∀ {n} (M θ : Fin n) (γ : Vec S n) → Sat ι γ (codedAt M θ) ≡ Coded Codes (lookup M γ) (lookup θ γ)
-  coded-reading M θ γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  coded-reading M θ γ = Ω♯≡ (λ h → h) (λ h → h)
 
   candidate-reading : ∀ {n} (M θ δ r D : Fin n) (γ : Vec S n)
     → Sat ι γ (candidateAt M θ δ r D) ≡ Candidate (lookup M γ) (lookup θ γ) (lookup δ γ) (lookup r γ) (lookup D γ)
-  candidate-reading M θ δ r D γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  candidate-reading M θ δ r D γ = Ω♯≡ (λ h → h) (λ h → h)
 
   ground-at-reading : ∀ {n} (x r : Fin n) (γ : Vec S n) → Sat ι γ (groundAt x r) ≡ GroundPredicate (lookup x γ) (lookup r γ)
-  ground-at-reading x r γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  ground-at-reading x r γ = Ω♯≡ (λ h → h) (λ h → h)
 
 open Readings public
 
@@ -364,4 +363,4 @@ groundFormula = groundAt zero (suc zero)
 
 ground-reading : (ι : ⊥₀ → S) (x r : S)
   → At._⊨_ ⊥₀ ι (x ∷ r ∷ []) groundFormula ≡ GroundPredicate x r
-ground-reading ι x r = Ω♯⁺≡ (λ h → h) (λ h → h)
+ground-reading ι x r = Ω♯≡ (λ h → h) (λ h → h)

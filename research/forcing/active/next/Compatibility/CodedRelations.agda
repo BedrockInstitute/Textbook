@@ -1,21 +1,21 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Compatibility.CodedRelations {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Compatibility.CodedRelations {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( Ω♯≡ )
 open import FOL.Syntax
   using ( Formula; var; _∈̇_; _≐_; _∧̇_; _∨̇_; ∀̇∈; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.LevyHierarchy using ( Δ₀; checkΔ₀ )
 open import Compatibility.CardinalSyntax 𝒮 using ( Ω; ⋀; ⋁ )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; _∨̄_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 sglAtˢ : ∀ {n} → Fin n → Fin n → Formula S n
@@ -29,7 +29,7 @@ isSglΔ w u = (u ∈ˢ w) ∧̃ (⋀ S (λ x → (x ∈ˢ w) ⇒̃ (x ≈ˢ u)))
 
 sglAtˢ-reading : ∀ {n} (w u : Fin n) (γ : Vec S n)
                → (γ ⊨ sglAtˢ w u) ≡ isSglΔ (lookup w γ) (lookup u γ)
-sglAtˢ-reading w u γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+sglAtˢ-reading w u γ = Ω♯≡ (λ h → h) (λ h → h)
 
 
 pairAtˢ : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
@@ -42,7 +42,7 @@ isPairΔ : S → S → S → Ω
 isPairΔ w u v =
     (u ∈ˢ w)
   ∧̃ ((v ∈ˢ w)
-  ∧̃ (⋀ S (λ x → (x ∈ˢ w) ⇒̃ ((x ≈ˢ u) ∨̃ (x ≈ˢ v)))))
+  ∧̃ (⋀ S (λ x → (x ∈ˢ w) ⇒̃ ((x ≈ˢ u) ∨̄ (x ≈ˢ v)))))
 
 Δ₀-pairAtˢ : ∀ {n} (w u v : Fin n) → Δ₀ (pairAtˢ w u v)
 Δ₀-pairAtˢ w u v = checkΔ₀ (pairAtˢ w u v) tt
@@ -50,7 +50,7 @@ isPairΔ w u v =
 pairAtˢ-reading : ∀ {n} (w u v : Fin n) (γ : Vec S n)
                 → (γ ⊨ pairAtˢ w u v)
                   ≡ isPairΔ (lookup w γ) (lookup u γ) (lookup v γ)
-pairAtˢ-reading w u v γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+pairAtˢ-reading w u v γ = Ω♯≡ (λ h → h) (λ h → h)
 
 
 
@@ -64,7 +64,7 @@ isKPairΔ : S → S → S → Ω
 isKPairΔ q u v =
     (⋁ S (λ w → (w ∈ˢ q) ∧̃ isSglΔ w u))
   ∧̃ ((⋁ S (λ w → (w ∈ˢ q) ∧̃ isPairΔ w u v))
-  ∧̃ (⋀ S (λ w → (w ∈ˢ q) ⇒̃ (isSglΔ w u ∨̃ isPairΔ w u v))))
+  ∧̃ (⋀ S (λ w → (w ∈ˢ q) ⇒̃ (isSglΔ w u ∨̄ isPairΔ w u v))))
 
 Δ₀-prAtˢ : ∀ {n} (q u v : Fin n) → Δ₀ (prAtˢ q u v)
 Δ₀-prAtˢ q u v = checkΔ₀ (prAtˢ q u v) tt
@@ -72,7 +72,7 @@ isKPairΔ q u v =
 prAtˢ-reading : ∀ {n} (q u v : Fin n) (γ : Vec S n)
               → (γ ⊨ prAtˢ q u v)
                 ≡ isKPairΔ (lookup q γ) (lookup u γ) (lookup v γ)
-prAtˢ-reading q u v γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+prAtˢ-reading q u v γ = Ω♯≡ (λ h → h) (λ h → h)
 
 
 
@@ -88,4 +88,4 @@ refinesΔ o p q = ⋁ S (λ z → (z ∈ˢ o) ∧̃ isKPairΔ z p q)
 orderAtˢ-reading : ∀ {n} (o p q : Fin n) (γ : Vec S n)
                  → (γ ⊨ orderAtˢ o p q)
                    ≡ refinesΔ (lookup o γ) (lookup p γ) (lookup q γ)
-orderAtˢ-reading o p q γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+orderAtˢ-reading o p q γ = Ω♯≡ (λ h → h) (λ h → h)

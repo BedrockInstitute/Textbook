@@ -1,21 +1,21 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.AtomicSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.AtomicSyntax {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; map♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax
   using ( Formula; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ¬̇_; ∃̇_; ∀̇_; ∀̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( KPair; kPairAt; Entry; entryAt; entry-reading )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -28,8 +28,8 @@ private
   shift₄ : ∀ {n} → Fin n → Fin (suc (suc (suc (suc n))))
   shift₄ i = suc (shift₃ i)
 
-Triple : S → S → S → S → Ω♯⁺ ℓ
-Triple q p s t = ∃̃[ a ∶ S ] KPair a s t ∧̃ KPair q p a
+Triple : S → S → S → S → Ω♯ (ℓ-suc ℓ)
+Triple q p s t = ∃̄[ a ∶ S ] KPair a s t ∧̃ KPair q p a
 
 tripleAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
 tripleAt q p s t = ∃̇ (kPairAt zero (suc s) (suc t)
@@ -40,8 +40,8 @@ triple-reading : ∀ {n} (q p s t : Fin n) (γ : Vec S n)
     ≡ Triple (lookup q γ) (lookup p γ) (lookup s γ) (lookup t γ)
 triple-reading q p s t γ = refl
 
-Rel : S → S → S → S → Ω♯⁺ ℓ
-Rel F p s t = ∃̃[ q ∶ S ] Triple q p s t ∧̃ (q ∈ˢ F)
+Rel : S → S → S → S → Ω♯ (ℓ-suc ℓ)
+Rel F p s t = ∃̄[ q ∶ S ] Triple q p s t ∧̃ (q ∈ˢ F)
 
 relAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Formula S n
 relAt F p s t = ∃̇ (tripleAt zero (suc p) (suc s) (suc t)
@@ -52,7 +52,7 @@ rel-reading : ∀ {n} (F p s t : Fin n) (γ : Vec S n)
     ≡ Rel (lookup F γ) (lookup p γ) (lookup s γ) (lookup t γ)
 rel-reading F p s t γ = refl
 
-Below : S → S → S → S → S → Ω♯⁺ ℓ
+Below : S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 Below B R z q p = (q ∈ˢ B) ∧̃ (((q ≈ˢ z) ⇒̃ ⊥̃) ∧̃ Entry q p R)
 
 belowAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Fin n → Formula S n
@@ -64,7 +64,7 @@ below-reading : ∀ {n} (B R z q p : Fin n) (γ : Vec S n)
     ≡ Below (lookup B γ) (lookup R γ) (lookup z γ) (lookup q γ) (lookup p γ)
 below-reading B R z q p γ = refl
 
-OrientedRel : Bool → S → S → S → S → Ω♯⁺ ℓ
+OrientedRel : Bool → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 OrientedRel false F r a d = Rel F r a d
 OrientedRel true F r a d = Rel F r d a
 
@@ -72,8 +72,8 @@ orientedRelAt : ∀ {n} → Bool → Fin n → Fin n → Fin n → Fin n → For
 orientedRelAt false F r a d = relAt F r a d
 orientedRelAt true F r a d = relAt F r d a
 
-MatchWitness : Bool → S → S → S → S → S → S → S → Ω♯⁺ ℓ
-MatchWitness k B R z F q a t = ∃̃[ r ∶ S ] ∃̃[ d ∶ S ] ∃̃[ c ∶ S ]
+MatchWitness : Bool → S → S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
+MatchWitness k B R z F q a t = ∃̄[ r ∶ S ] ∃̄[ d ∶ S ] ∃̄[ c ∶ S ]
   Below B R z r q ∧̃ (Entry d c t ∧̃ (Entry r c R ∧̃ OrientedRel k F r a d))
 
 matchWitnessAt : ∀ {n} → Bool → Fin n → Fin n → Fin n → Fin n
@@ -91,7 +91,7 @@ matchWitness-reading : ∀ {n} (k : Bool) (B R z F q a t : Fin n) (γ : Vec S n)
 matchWitness-reading false B R z F q a t γ = refl
 matchWitness-reading true B R z F q a t γ = refl
 
-Match : Bool → S → S → S → S → S → S → S → Ω♯⁺ ℓ
+Match : Bool → S → S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 Match k B R z F p s t = ∀̃[ a ∶ S ] ∀̃[ b ∶ S ] Entry a b s
   ⇒̃ (∀̃[ q ∶ S ] Below B R z q p ⇒̃ (Entry q b R ⇒̃ MatchWitness k B R z F q a t))
 
@@ -111,7 +111,7 @@ match-reading : ∀ {n} (k : Bool) (B R z F p s t : Fin n) (γ : Vec S n)
 match-reading false B R z F p s t γ = refl
 match-reading true B R z F p s t γ = refl
 
-Bisim : S → S → S → S → Ω♯⁺ ℓ
+Bisim : S → S → S → S → Ω♯ (ℓ-suc ℓ)
 Bisim B R z F = ∀̃[ p ∶ S ] ∀̃[ s ∶ S ] ∀̃[ t ∶ S ] Rel F p s t
   ⇒̃ (Match false B R z F p s t ∧̃ Match true B R z F p t s)
 
@@ -141,8 +141,8 @@ bisim-reading B R z F γ = cong (λ P → ∀̃[ p ∶ S ] ∀̃[ s ∶ S ] ∀�
     (rel-reading (shift₃ F) (suc (suc zero)) (suc zero) zero (t ∷ s ∷ p ∷ γ))
     (matches-reading B R z F γ p s t))
 
-EqForce : S → S → S → S → S → S → Ω♯⁺ ℓ
-EqForce B R z p s t = (p ∈ˢ B) ∧̃ (∃̃[ F ∶ S ] Bisim B R z F ∧̃ Rel F p s t)
+EqForce : S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
+EqForce B R z p s t = (p ∈ˢ B) ∧̃ (∃̄[ F ∶ S ] Bisim B R z F ∧̃ Rel F p s t)
 
 eqForceAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Fin n → Fin n → Formula S n
 eqForceAt B R z p s t = (var p ∈̇ var B) ∧̇ (∃̇
@@ -152,13 +152,13 @@ eqForce-reading : ∀ {n} (B R z p s t : Fin n) (γ : Vec S n)
   → (γ ⊨ eqForceAt B R z p s t)
     ≡ EqForce (lookup B γ) (lookup R γ) (lookup z γ)
       (lookup p γ) (lookup s γ) (lookup t γ)
-eqForce-reading B R z p s t γ = cong (λ P → (lookup p γ ∈ˢ lookup B γ) ∧̃ (∃̃[ F ∶ S ] P F))
+eqForce-reading B R z p s t γ = cong (λ P → (lookup p γ ∈ˢ lookup B γ) ∧̃ (∃̄[ F ∶ S ] P F))
   (funExt λ F → cong₂ _∧̃_ (bisim-reading (suc B) (suc R) (suc z) zero (F ∷ γ))
     (rel-reading zero (suc p) (suc s) (suc t) (F ∷ γ)))
 
-MemForce : S → S → S → S → S → S → Ω♯⁺ ℓ
+MemForce : S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 MemForce B R z p s t = (p ∈ˢ B) ∧̃ (∀̃[ q ∶ S ] Below B R z q p
-  ⇒̃ (∃̃[ r ∶ S ] ∃̃[ a ∶ S ] ∃̃[ b ∶ S ] Below B R z r q
+  ⇒̃ (∃̄[ r ∶ S ] ∃̄[ a ∶ S ] ∃̄[ b ∶ S ] Below B R z r q
     ∧̃ (Entry a b t ∧̃ (Entry r b R ∧̃ EqForce B R z r s a))))
 
 memForceAt : ∀ {n} → Fin n → Fin n → Fin n → Fin n → Fin n → Fin n → Formula S n
@@ -176,14 +176,14 @@ memForce-reading : ∀ {n} (B R z p s t : Fin n) (γ : Vec S n)
       (lookup p γ) (lookup s γ) (lookup t γ)
 memForce-reading B R z p s t γ = cong ((lookup p γ ∈ˢ lookup B γ) ∧̃_) (cong (λ P → ∀̃[ q ∶ S ] P q)
   (funExt λ q → cong₂ _⇒̃_ (below-reading (suc B) (suc R) (suc z) zero (suc p) (q ∷ γ))
-    (cong (λ P → ∃̃[ r ∶ S ] ∃̃[ a ∶ S ] ∃̃[ b ∶ S ] P r a b) (funExt λ r → funExt λ a → funExt λ b → cong₂ _∧̃_
+    (cong (λ P → ∃̄[ r ∶ S ] ∃̄[ a ∶ S ] ∃̄[ b ∶ S ] P r a b) (funExt λ r → funExt λ a → funExt λ b → cong₂ _∧̃_
       (below-reading (shift₄ B) (shift₄ R) (shift₄ z) (suc (suc zero)) (suc (suc (suc zero))) (b ∷ a ∷ r ∷ q ∷ γ))
       (cong₂ _∧̃_ (entry-reading (suc zero) zero (shift₄ t) (b ∷ a ∷ r ∷ q ∷ γ))
         (cong₂ _∧̃_ (entry-reading (suc (suc zero)) zero (shift₄ R) (b ∷ a ∷ r ∷ q ∷ γ))
           (eqForce-reading (shift₄ B) (shift₄ R) (shift₄ z) (suc (suc zero)) (shift₄ s) (suc zero)
             (b ∷ a ∷ r ∷ q ∷ γ))))))))
 
-Step : S → S → S → S → S → S → Ω♯⁺ ℓ
+Step : S → S → S → S → S → S → Ω♯ (ℓ-suc ℓ)
 Step B R z X F q = (q ∈ˢ X) ∧̃ (∀̃[ p ∶ S ] ∀̃[ s ∶ S ] ∀̃[ t ∶ S ] Triple q p s t
   ⇒̃ (Match false B R z F p s t ∧̃ Match true B R z F p t s))
 
@@ -216,7 +216,7 @@ post-reading B R z X F γ = cong (λ P → ∀̃[ q ∶ S ] (q ∈ˢ lookup F γ
 
 rel-monotone : (F G : S) → ⟨ F ⊆ˢ G ⟩♯ → (p s t : S)
   → ⟨ Rel F p s t ⟩♯ → ⟨ Rel G p s t ⟩♯
-rel-monotone F G sub p s t = map♯ (λ { (q , htr , hq) → q , htr , sub q hq })
+rel-monotone F G sub p s t = map¬¬ (λ { (q , htr , hq) → q , htr , sub q hq })
 
 orientedRel-monotone : (k : Bool) (F G : S) → ⟨ F ⊆ˢ G ⟩♯ → (r a d : S)
   → ⟨ OrientedRel k F r a d ⟩♯ → ⟨ OrientedRel k G r a d ⟩♯
@@ -225,8 +225,8 @@ orientedRel-monotone true F G sub r a d = rel-monotone F G sub r d a
 
 matchWitness-monotone : (k : Bool) (B R z F G : S) → ⟨ F ⊆ˢ G ⟩♯ → (q a t : S)
   → ⟨ MatchWitness k B R z F q a t ⟩♯ → ⟨ MatchWitness k B R z G q a t ⟩♯
-matchWitness-monotone k B R z F G sub q a t = map♯ (λ { (r , hd) → r ,
-  map♯ (λ { (d , hc) → d , map♯ (λ { (c , hr , hdc , hrc , hF) →
+matchWitness-monotone k B R z F G sub q a t = map¬¬ (λ { (r , hd) → r ,
+  map¬¬ (λ { (d , hc) → d , map¬¬ (λ { (c , hr , hdc , hrc , hF) →
     c , hr , hdc , hrc , orientedRel-monotone k F G sub r a d hF }) hc }) hd })
 
 match-monotone : (k : Bool) (B R z F G : S) → ⟨ F ⊆ˢ G ⟩♯ → (p s t : S)

@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CollectionWitnesses {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CollectionWitnesses {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( null∥∥♯; ⟨_⟩♯; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; recΩ; module Connectives )
+  using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; con; var; _∧̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( KPair; kPairAt; unary; unary-reading; instantiate; instantiate-reading; Fits )
 open import Forcing.Names 𝒮 using ( Name; nameAt )
 open import Forcing.Collection 𝒮 using ( HasCollection )
@@ -21,11 +20,10 @@ import Forcing.Products
 import Forcing.Names
 import Forcing.NameFamilies
 import Forcing.FormulaCode
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -44,10 +42,10 @@ private
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
-  (unite : (a : S) → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+  (unite : (a : S) → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   (collect : HasCollection) where
 
@@ -61,7 +59,7 @@ module WithOperations
       e : S
       e = ℩ (separate B ⊥̇)
 
-      empty : (q : S) → ⟨ q ∈ˢ e ⟩♯ → ⟨ ⊥̃ ⟩♯
+      empty : (q : S) → ⟨ q ∈ˢ e ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
       empty q member = snd (subst ⟨_⟩♯ (℩-spec (separate B ⊥̇) q) member)
 
       empty-name : ⟨ Name B e ⟩♯
@@ -118,8 +116,8 @@ module WithOperations
           named-reading v γ = instantiate-reading (namedParameters v) (nameAt (suc zero) zero)
             γ (lookup v γ ∷ B ∷ []) (λ { zero → refl ; (suc zero) → refl })
 
-        Witness : S → S → Ω♯⁺ ℓ
-        Witness k v = ∃̃[ a ∶ S ] ∃̃[ p ∶ S ] KPair k a p ∧̃ (Name B v ∧̃
+        Witness : S → S → Ω♯ (ℓ-suc ℓ)
+        Witness k v = ∃̄[ a ∶ S ] ∃̄[ p ∶ S ] KPair k a p ∧̃ (Name B v ∧̃
           (∀̃[ w ∶ S ] Name B w ⇒̃ (Compiled.Forces φ (w ∷ a ∷ η) p
             ⇒̃ Compiled.Forces φ (v ∷ a ∷ η) p)))
 
@@ -129,7 +127,7 @@ module WithOperations
             ⇒̇ forceFormula (suc i₂) (suc i₁) (suc i₀)))))))
 
         witness-reading : (k v : S) → ((v ∷ k ∷ []) ⊨ witnessFormula) ≡ Witness k v
-        witness-reading k v = cong (λ P → ∃̃[ a ∶ S ] ∃̃[ p ∶ S ] KPair k a p ∧̃ P a p)
+        witness-reading k v = cong (λ P → ∃̄[ a ∶ S ] ∃̄[ p ∶ S ] KPair k a p ∧̃ P a p)
           (funExt (λ a → funExt (λ p → cong₂ _∧̃_
             (named-reading i₂ (p ∷ a ∷ v ∷ k ∷ []))
             (cong (λ Q → ∀̃[ w ∶ S ] Q w)
@@ -137,32 +135,32 @@ module WithOperations
                 (cong₂ _⇒̃_ (force-formula-reading zero (suc i₁) (suc i₀) (w ∷ p ∷ a ∷ v ∷ k ∷ []))
                   (force-formula-reading (suc i₂) (suc i₁) (suc i₀) (w ∷ p ∷ a ∷ v ∷ k ∷ [])))))))))
 
-        witness-total : (nr : NullResizing ℓ) (A k : S)
-          → ⟨ k ∈ˢ Products.cartesian A B ⟩♯ → ⟨ ∃̃[ v ∶ S ] ((v ∷ k ∷ []) ⊨ witnessFormula) ⟩♯
-        witness-total nr A k member = rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
-          (λ { (a , ha , hp) → rec♯ ∥ _ ∥♯ₚ[ ℓ ] (null∥∥♯ _)
+        witness-total : (A k : S)
+          → ⟨ k ∈ˢ Products.cartesian A B ⟩♯ → ⟨ ∃̄[ v ∶ S ] ((v ∷ k ∷ []) ⊨ witnessFormula) ⟩♯
+        witness-total A k member = rec¬¬ (¬¬♯ _)
+          (λ { (a , ha , hp) → rec¬¬ (¬¬♯ _)
             (λ { (p , hp , pair) → choose a p pair }) hp })
           (subst ⟨_⟩♯ (Products.cartesian-reading A B k) member)
           where
           choose : (a p : S) → ⟨ KPair k a p ⟩♯
-            → ⟨ ∃̃[ v ∶ S ] ((v ∷ k ∷ []) ⊨ witnessFormula) ⟩♯
-          choose a p pair = byCases♯ nr (∃̃[ v ∶ S ] Name B v ∧̃ Compiled.Forces φ (v ∷ a ∷ η) p) (∃̃[ v ∶ S ] ((v ∷ k ∷ []) ⊨ witnessFormula))
-            (λ found → map♯ (λ { (v , hv , body) → v , subst ⟨_⟩♯
-              (sym (witness-reading k v)) ∣ a , ∣ p , pair , hv , (λ w hw forced → body) ∣♯ ∣♯ }) found)
+            → ⟨ ∃̄[ v ∶ S ] ((v ∷ k ∷ []) ⊨ witnessFormula) ⟩♯
+          choose a p pair = byCases (∃̄[ v ∶ S ] Name B v ∧̃ Compiled.Forces φ (v ∷ a ∷ η) p) (∃̄[ v ∶ S ] ((v ∷ k ∷ []) ⊨ witnessFormula))
+            (λ found → map¬¬ (λ { (v , hv , body) → v , subst ⟨_⟩♯
+              (sym (witness-reading k v)) ∣ a , ∣ p , pair , hv , (λ w hw forced → body) ∣¬¬ ∣¬¬ }) found)
             λ absent → ∣ e , subst ⟨_⟩♯ (sym (witness-reading k e))
               ∣ a , ∣ p , pair , empty-name ,
-                (λ w hw forced → ⊥*-rec (absent ∣ w , hw , forced ∣♯)) ∣♯ ∣♯ ∣♯
+                (λ w hw forced → ⊥*-rec (absent ∣ w , hw , forced ∣¬¬)) ∣¬¬ ∣¬¬ ∣¬¬
 
-        Pool : S → S → Ω♯⁺ ℓ
+        Pool : S → S → Ω♯ (ℓ-suc ℓ)
         Pool A F = (∀̃[ v ∶ S ] (v ∈ˢ F) ⇒̃ Name B v)
           ∧̃ (∀̃[ k ∶ S ] (k ∈ˢ Products.cartesian A B) ⇒̃
-            (∃̃[ v ∶ S ] (v ∈ˢ F) ∧̃ Witness k v))
+            (∃̄[ v ∶ S ] (v ∈ˢ F) ∧̃ Witness k v))
 
-        pool-exists : (nr : NullResizing ℓ) (A : S) → ⟨ ∃̃[ F ∶ S ] Pool A F ⟩♯
-        pool-exists nr A = map♯ build (collect (Products.cartesian A B) witnessFormula (witness-total nr A))
+        pool-exists : (A : S) → ⟨ ∃̄[ F ∶ S ] Pool A F ⟩♯
+        pool-exists A = map¬¬ build (collect (Products.cartesian A B) witnessFormula (witness-total A))
           where
           build : Σ[ T ∶ S ] ((k : S) → ⟨ k ∈ˢ Products.cartesian A B ⟩♯
-            → ⟨ ∃̃[ v ∶ S ] (v ∈ˢ T) ∧̃ ((v ∷ k ∷ []) ⊨ witnessFormula) ⟩♯)
+            → ⟨ ∃̄[ v ∶ S ] (v ∈ˢ T) ∧̃ ((v ∷ k ∷ []) ⊨ witnessFormula) ⟩♯)
             → Σ[ F ∶ S ] ⟨ Pool A F ⟩♯
           build (T , collected) = F , names , covered
             where
@@ -177,30 +175,30 @@ module WithOperations
             names v hv = snd (subst ⟨_⟩♯ (member v) hv)
 
             covered : (k : S) → ⟨ k ∈ˢ Products.cartesian A B ⟩♯
-              → ⟨ ∃̃[ v ∶ S ] (v ∈ˢ F) ∧̃ Witness k v ⟩♯
-            covered k hk = map♯ (λ { (v , hv , body) →
+              → ⟨ ∃̄[ v ∶ S ] (v ∈ˢ F) ∧̃ Witness k v ⟩♯
+            covered k hk = map¬¬ (λ { (v , hv , body) →
               let witness = subst ⟨_⟩♯ (witness-reading k v) body
-                  named = recΩ (Name B v) (λ { (a , found) → recΩ (Name B v)
+                  named = rec¬¬ (Name B v) (λ { (a , found) → rec¬¬ (Name B v)
                     (λ { (p , pair , name , selected) → name }) found }) witness
               in v , subst ⟨_⟩♯ (sym (member v)) (hv , named) , witness }) (collected k hk)
 
-        supported-pool : (nr : NullResizing ℓ) (A : S) → ⟨ ∃̃[ F ∶ S ] Pool A F ∧̃ FamilySupport B F ⟩♯
-        supported-pool nr A = map♯ (λ { (F , pool) → F , pool , Families.family-support B F (fst pool) })
-          (pool-exists nr A)
+        supported-pool : (A : S) → ⟨ ∃̄[ F ∶ S ] Pool A F ∧̃ FamilySupport B F ⟩♯
+        supported-pool A = map¬¬ (λ { (F , pool) → F , pool , Families.family-support B F (fst pool) })
+          (pool-exists A)
 
         pool-witness : (A F : S) → ⟨ Pool A F ⟩♯ → (a p w : S)
           → ⟨ a ∈ˢ A ⟩♯ → ⟨ p ∈ˢ B ⟩♯ → ⟨ Name B w ⟩♯
           → ⟨ Compiled.Forces φ (w ∷ a ∷ η) p ⟩♯
-          → ⟨ ∃̃[ v ∶ S ] (v ∈ˢ F) ∧̃ (Name B v ∧̃ Compiled.Forces φ (v ∷ a ∷ η) p) ⟩♯
-        pool-witness A F pool a p w ha hp hw forced = recΩ target
-          (λ { (v , hv , witness) → recΩ target
-            (λ { (a′ , found) → recΩ target
+          → ⟨ ∃̄[ v ∶ S ] (v ∈ˢ F) ∧̃ (Name B v ∧̃ Compiled.Forces φ (v ∷ a ∷ η) p) ⟩♯
+        pool-witness A F pool a p w ha hp hw forced = rec¬¬ target
+          (λ { (v , hv , witness) → rec¬¬ target
+            (λ { (a′ , found) → rec¬¬ target
               (λ { (p′ , pair , named , selected) → finish v hv a′ p′ pair named selected }) found }) witness })
           (snd pool k (subst ⟨_⟩♯ (sym (Products.cartesian-reading A B k))
-            ∣ a , ha , ∣ p , hp , Products.Pairing.ordered-pair a p ∣♯ ∣♯))
+            ∣ a , ha , ∣ p , hp , Products.Pairing.ordered-pair a p ∣¬¬ ∣¬¬))
           where
-          target : Ω♯⁺ ℓ
-          target = ∃̃[ v ∶ S ] (v ∈ˢ F) ∧̃ (Name B v ∧̃ Compiled.Forces φ (v ∷ a ∷ η) p)
+          target : Ω♯ (ℓ-suc ℓ)
+          target = ∃̄[ v ∶ S ] (v ∈ˢ F) ∧̃ (Name B v ∧̃ Compiled.Forces φ (v ∷ a ∷ η) p)
           k : S
           k = Products.Pairing.ordered a p
 
@@ -212,7 +210,7 @@ module WithOperations
             subst (λ q → ⟨ Compiled.Forces φ (v ∷ a ∷ η) q ⟩♯) (sym (snd identity))
               (subst (λ x → ⟨ Compiled.Forces φ (v ∷ x ∷ η) p′ ⟩♯) (sym (fst identity))
                 (selected w hw (subst (λ q → ⟨ Compiled.Forces φ (w ∷ a′ ∷ η) q ⟩♯) (snd identity)
-                  (subst (λ x → ⟨ Compiled.Forces φ (w ∷ x ∷ η) p ⟩♯) (fst identity) forced)))) ∣♯
+                  (subst (λ x → ⟨ Compiled.Forces φ (w ∷ x ∷ η) p ⟩♯) (fst identity) forced)))) ∣¬¬
             where
             identity : (a ≡ a′) × (p ≡ p′)
             identity = Products.Equality.kPair-injective k a p a′ p′ (Products.Pairing.ordered-pair a p) pair

@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.CCCEquivalence {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.CCCEquivalence {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; con; ∃̇∈ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; binary; binary-reading )
 open import Forcing.FunctionSyntax 𝒮 using ( Function; CardinalLE )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
@@ -23,30 +22,30 @@ import Forcing.SetFunctions
 import Forcing.Uniformization
 import Forcing.SurjectionBounds
 import Forcing.MaximalAntichains
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 private module Old = Compatibility.ChainConditions 𝒮 using ( CCC₁ᴵ; CCC₂ᴵ; CCC₃ᴵ; antichainΔ; compatibleΔ; countableΔ; predenseΔ )
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( hasSeparation )
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model sheafS using ( compose; entry-bounds; restrict )
-  private module Cardinals = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model sheafS using ( cardinal-agreement )
-  private module Selection = Forcing.Uniformization.FromZFC 𝒮 model sheafS using ( uniformize-formula )
-  private module Images = Forcing.SurjectionBounds.FromZFC 𝒮 model sheafS using ( range-bound; range-reading; range )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasSeparation )
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model describes using ( compose; entry-bounds; restrict )
+  private module Cardinals = Forcing.CardinalPredicateAlignment.FromZFC 𝒮 model describes using ( cardinal-agreement )
+  private module Selection = Forcing.Uniformization.FromZFC 𝒮 model describes using ( uniformize-formula )
+  private module Images = Forcing.SurjectionBounds.FromZFC 𝒮 model describes using ( range-bound; range-reading; range )
 
   private
     compose-le : (A B C : S) → ⟨ CardinalLE A B ⟩♯ → ⟨ CardinalLE B C ⟩♯ → ⟨ CardinalLE A C ⟩♯
-    compose-le A B C first second = recΩ (CardinalLE A C)
-      (λ { (F , hf) → recΩ (CardinalLE A C)
+    compose-le A B C first second = rec¬¬ (CardinalLE A C)
+      (λ { (F , hf) → rec¬¬ (CardinalLE A C)
         (λ { (G , hg) → Functions.compose A B C F G hf hg }) second }) first
 
     countable-subset : (A D ω : S) → ⟨ A ⊆ˢ D ⟩♯ → ⟨ Old.countableΔ ω D ⟩♯ → ⟨ Old.countableΔ ω A ⟩♯
     countable-subset A D ω subset count = subst ⟨_⟩♯ (sym (Cardinals.cardinal-agreement A ω))
-      (recΩ (CardinalLE A ω) (λ { (F , injection) → Functions.restrict A D ω F subset injection })
+      (rec¬¬ (CardinalLE A ω) (λ { (F , injection) → Functions.restrict A D ω F subset injection })
         (subst ⟨_⟩♯ (Cardinals.cardinal-agreement D ω) count))
 
   module AtPreorder (B R : S)
@@ -54,20 +53,20 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     (transitive : (p q r : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ q ∈ˢ B ⟩♯ → ⟨ r ∈ˢ B ⟩♯
       → ⟨ Entry p q R ⟩♯ → ⟨ Entry q r R ⟩♯ → ⟨ Entry p r R ⟩♯) where
 
-    private module Maximal = Forcing.MaximalAntichains.FromZFC.AtPreorder 𝒮 model sheafS nr B R reflexive using ( PredenseIn; hasAntichain; maximal-extension )
+    private module Maximal = Forcing.MaximalAntichains.FromZFC.AtPreorder 𝒮 model describes B R reflexive using ( PredenseIn; hasAntichain; maximal-extension )
 
     ccc₂→ccc₁ : (ω : S) → ⟨ Old.CCC₂ᴵ B R ω ⟩♯ → ⟨ Old.CCC₁ᴵ B R ω ⟩♯
     ccc₂→ccc₁ ω ccc A (subset , chain , dense) = ccc A (subset , chain)
 
     ccc₁→ccc₂ : (ω : S) → ⟨ Old.CCC₁ᴵ B R ω ⟩♯ → ⟨ Old.CCC₂ᴵ B R ω ⟩♯
-    ccc₁→ccc₂ ω ccc A (subset , chain) = recΩ (Old.countableΔ ω A)
+    ccc₁→ccc₂ ω ccc A (subset , chain) = rec¬¬ (Old.countableΔ ω A)
       (λ { (E , extends , bounded , maximal) → countable-subset A E ω extends (ccc E (bounded , maximal)) })
       (Maximal.maximal-extension A subset chain)
 
     ccc₃→ccc₁ : (ω : S) → ⟨ Old.CCC₃ᴵ B R ω ⟩♯ → ⟨ Old.CCC₁ᴵ B R ω ⟩♯
-    ccc₃→ccc₁ ω ccc A (subset , chain , dense) = recΩ (Old.countableΔ ω A)
+    ccc₃→ccc₁ ω ccc A (subset , chain , dense) = rec¬¬ (Old.countableΔ ω A)
       (λ { (E , (bounded , predense) , count) → countable-subset A E ω
-        (λ q hq → recΩ (q ∈ˢ E) (λ { (p , hp , compatible) →
+        (λ q hq → rec¬¬ (q ∈ˢ E) (λ { (p , hp , compatible) →
           subst (λ x → ⟨ x ∈ˢ E ⟩♯)
             (equality-reflects p q (chain p (subset p (bounded p hp)) (bounded p hp) q (subset q hq) hq compatible)) hp })
           (predense q (subset q hq))) count }) (ccc A (subset , dense))
@@ -88,9 +87,9 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
       lowerClosure : S
       lowerClosure = ℩ (Sets.hasSeparation B lowerClosureFormula)
 
-      lowerClosure-reading : (p : S) → (p ∈ˢ lowerClosure) ≡ ((p ∈ˢ B) ∧̃ (∃̃[ d ∶ S ] (d ∈ˢ D) ∧̃ Entry p d R))
+      lowerClosure-reading : (p : S) → (p ∈ˢ lowerClosure) ≡ ((p ∈ˢ B) ∧̃ (∃̄[ d ∶ S ] (d ∈ˢ D) ∧̃ Entry p d R))
       lowerClosure-reading p = ℩-spec (Sets.hasSeparation B lowerClosureFormula) p
-        ∙ cong ((p ∈ˢ B) ∧̃_) (cong (λ P → ∃̃[ d ∶ S ] (d ∈ˢ D) ∧̃ P d)
+        ∙ cong ((p ∈ˢ B) ∧̃_) (cong (λ P → ∃̄[ d ∶ S ] (d ∈ˢ D) ∧̃ P d)
           (funExt (λ d → binary-reading (entryAt (suc zero) zero (suc (suc zero))) (R ∷ []) d p)))
 
       lowerClosure-bounded : ⟨ lowerClosure ⊆ˢ B ⟩♯
@@ -103,14 +102,14 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
         antichain-bounded p hp = lowerClosure-bounded p (subsetA p hp)
 
         antichain-predense : ⟨ Old.predenseΔ B R A ⟩♯
-        antichain-predense q hq = recΩ (∃̃[ a ∶ S ] (a ∈ˢ A) ∧̃ Old.compatibleΔ B R a q)
-          (λ { (d , hd , compatible) → recΩ (∃̃[ a ∶ S ] (a ∈ˢ A) ∧̃ Old.compatibleΔ B R a q)
-            (λ { (r , hr , rd , rq) → map♯ (λ { (a , ha , joined) → a , ha ,
-              map♯ (λ { (s , hs , sa , sr) → s , hs , sa , transitive s r q hs hr hq sr rq }) joined })
-              (dominatesA r (subst ⟨_⟩♯ (sym (lowerClosure-reading r)) (hr , ∣ d , hd , rd ∣♯))) }) compatible }) (denseD q hq)
+        antichain-predense q hq = rec¬¬ (∃̄[ a ∶ S ] (a ∈ˢ A) ∧̃ Old.compatibleΔ B R a q)
+          (λ { (d , hd , compatible) → rec¬¬ (∃̄[ a ∶ S ] (a ∈ˢ A) ∧̃ Old.compatibleΔ B R a q)
+            (λ { (r , hr , rd , rq) → map¬¬ (λ { (a , ha , joined) → a , ha ,
+              map¬¬ (λ { (s , hs , sa , sr) → s , hs , sa , transitive s r q hs hr hq sr rq }) joined })
+              (dominatesA r (subst ⟨_⟩♯ (sym (lowerClosure-reading r)) (hr , ∣ d , hd , rd ∣¬¬))) }) compatible }) (denseD q hq)
 
-        total : (a : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ ∃̃[ d ∶ S ] (d ∈ˢ D) ∧̃ ((a ∷ d ∷ []) ⊨ refinement) ⟩♯
-        total a ha = map♯ (λ { (d , hd , below) → d , hd , subst ⟨_⟩♯ (sym (refinement-reading a d)) below })
+        total : (a : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ ∃̄[ d ∶ S ] (d ∈ˢ D) ∧̃ ((a ∷ d ∷ []) ⊨ refinement) ⟩♯
+        total a ha = map¬¬ (λ { (d , hd , below) → d , hd , subst ⟨_⟩♯ (sym (refinement-reading a d)) below })
           (snd (subst ⟨_⟩♯ (lowerClosure-reading a) (subsetA a ha)))
 
         module FromSelection (F : S) (function : ⟨ Function A D F ⟩♯)
@@ -120,15 +119,15 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
           selected = Images.range F
 
           selected-subset : ⟨ selected ⊆ˢ D ⟩♯
-          selected-subset d hd = recΩ (d ∈ˢ D)
+          selected-subset d hd = rec¬¬ (d ∈ˢ D)
             (λ { (a , entry) → snd (Functions.entry-bounds A D F a d (fst function) entry) })
             (subst ⟨_⟩♯ (Images.range-reading F d) hd)
 
           selected-predense : ⟨ Old.predenseΔ B R selected ⟩♯
-          selected-predense q hq = recΩ (∃̃[ d ∶ S ] (d ∈ˢ selected) ∧̃ Old.compatibleΔ B R d q)
-            (λ { (a , ha , compatible) → map♯ (λ { (d , entry) → d ,
-              subst ⟨_⟩♯ (sym (Images.range-reading F d)) ∣ a , entry ∣♯ ,
-              map♯ (λ { (r , hr , ra , rq) → r , hr ,
+          selected-predense q hq = rec¬¬ (∃̄[ d ∶ S ] (d ∈ˢ selected) ∧̃ Old.compatibleΔ B R d q)
+            (λ { (a , ha , compatible) → map¬¬ (λ { (d , entry) → d ,
+              subst ⟨_⟩♯ (sym (Images.range-reading F d)) ∣ a , entry ∣¬¬ ,
+              map¬¬ (λ { (r , hr , ra , rq) → r , hr ,
                 transitive r a d hr (antichain-bounded a ha)
                   (subsetD d (snd (Functions.entry-bounds A D F a d (fst function) entry))) ra
                   (subst ⟨_⟩♯ (refinement-reading a d) (correct a d entry)) , rq }) compatible })
@@ -140,15 +139,15 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
               (subst ⟨_⟩♯ (Cardinals.cardinal-agreement A ω) count))
 
         hasSelection : (ω : S) → ⟨ Old.countableΔ ω A ⟩♯
-          → ⟨ ∃̃[ E ∶ S ] ((E ⊆ˢ D) ∧̃ Old.predenseΔ B R E) ∧̃ Old.countableΔ ω E ⟩♯
-        hasSelection ω count = map♯ (λ { (F , function , correct) → FromSelection.selected F function correct ,
+          → ⟨ ∃̄[ E ∶ S ] ((E ⊆ˢ D) ∧̃ Old.predenseΔ B R E) ∧̃ Old.countableΔ ω E ⟩♯
+        hasSelection ω count = map¬¬ (λ { (F , function , correct) → FromSelection.selected F function correct ,
           (FromSelection.selected-subset F function correct , FromSelection.selected-predense F function correct) ,
           FromSelection.selected-countable F function correct ω count })
           (Selection.uniformize-formula A D refinement total)
 
       countable-refinement : (ω : S) → ⟨ Old.CCC₂ᴵ B R ω ⟩♯
-        → ⟨ ∃̃[ E ∶ S ] ((E ⊆ˢ D) ∧̃ Old.predenseΔ B R E) ∧̃ Old.countableΔ ω E ⟩♯
-      countable-refinement ω ccc = recΩ (∃̃[ E ∶ S ] ((E ⊆ˢ D) ∧̃ Old.predenseΔ B R E) ∧̃ Old.countableΔ ω E)
+        → ⟨ ∃̄[ E ∶ S ] ((E ⊆ˢ D) ∧̃ Old.predenseΔ B R E) ∧̃ Old.countableΔ ω E ⟩♯
+      countable-refinement ω ccc = rec¬¬ (∃̄[ E ∶ S ] ((E ⊆ˢ D) ∧̃ Old.predenseΔ B R E) ∧̃ Old.countableΔ ω E)
         (λ { (A , bounded , chain , dominates) → FromAntichain.hasSelection A bounded chain dominates ω
           (ccc A ((λ p hp → lowerClosure-bounded p (bounded p hp)) , chain)) }) (Maximal.hasAntichain lowerClosure lowerClosure-bounded)
 
@@ -156,10 +155,10 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
     ccc₂→ccc₃ ω ccc D (subset , dense) = BelowPredense.countable-refinement D subset dense ω ccc
 
     ccc₁≡ccc₂ : (ω : S) → Old.CCC₁ᴵ B R ω ≡ Old.CCC₂ᴵ B R ω
-    ccc₁≡ccc₂ ω = Ω♯⁺≡ (ccc₁→ccc₂ ω) (ccc₂→ccc₁ ω)
+    ccc₁≡ccc₂ ω = Ω♯≡ (ccc₁→ccc₂ ω) (ccc₂→ccc₁ ω)
 
     ccc₂≡ccc₃ : (ω : S) → Old.CCC₂ᴵ B R ω ≡ Old.CCC₃ᴵ B R ω
-    ccc₂≡ccc₃ ω = Ω♯⁺≡ (ccc₂→ccc₃ ω) (λ h → ccc₁→ccc₂ ω (ccc₃→ccc₁ ω h))
+    ccc₂≡ccc₃ ω = Ω♯≡ (ccc₂→ccc₃ ω) (λ h → ccc₁→ccc₂ ω (ccc₃→ccc₁ ω h))
 
     ccc₁≡ccc₃ : (ω : S) → Old.CCC₁ᴵ B R ω ≡ Old.CCC₃ᴵ B R ω
     ccc₁≡ccc₃ ω = ccc₁≡ccc₂ ω ∙ ccc₂≡ccc₃ ω

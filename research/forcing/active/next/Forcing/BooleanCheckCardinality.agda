@@ -1,15 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.BooleanCheckCardinality {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanCheckCardinality {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; recΩ; module Connectives )
-open import Base.Resizing using ( NullResizing )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; ∃̇_ )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Names 𝒮 using ( Name )
@@ -22,13 +21,13 @@ import Forcing.UltrafilterConsequence
 open import FOL.Manipulation.Renaming using ( renameFo )
 open import Forcing.Generic 𝒮 using ( Positive )
 import Forcing.BooleanCheckFunctions
+open import Forcing.Stable using ( _∧̃_; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Functions = Forcing.BooleanCheckFunctions.FromZFC 𝒮 model sheafS nr using ( module AtAlgebra; module Checks )
+  private module Functions = Forcing.BooleanCheckFunctions.FromZFC 𝒮 model describes using ( module AtAlgebra; module Checks )
   module Checks = Functions.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
@@ -49,7 +48,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
         private module Checked = CheckFunctions.WithBase.WithConstants b hb K ν using ( module Compiled; check-injection )
         private module Renaming = Forcing.FormulaCode.Parameters.WithConstants 𝒮 B R z K (λ c → fst (ν c)) using ( forces-rename )
-        private module Transfer = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra.WithConstants 𝒮 model sheafS nr B L Cm Kc R reading K ν using ( Consequence; forcing-on-names )
+        private module Transfer = Forcing.UltrafilterConsequence.FromZFC.AtAlgebra.WithConstants 𝒮 model describes B L Cm Kc R reading K ν using ( Consequence; forcing-on-names )
         module Compiled = Checked.Compiled using ( Forces )
         open Compiled using ( Forces )
 
@@ -67,7 +66,7 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
 
           injection-consequence : ∀ {n} (A D F : Fin n)
             → Transfer.Consequence (injectionAt A D F) (cardinalLEAt A D)
-          injection-consequence A D F 𝒯 target sheafT ι η injection = ∣ lookup F η , injection ∣♯
+          injection-consequence A D F 𝒯 target sheafT ι η injection = ∣ lookup F η , injection ∣¬¬
 
           consequence : ∀ {n} (φ ψ : Formula K n) → Transfer.Consequence φ ψ
             → (γ : Vec S n) → Named γ → (p : S) → ⟨ Positive B z p ⟩♯
@@ -117,5 +116,5 @@ module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing
             → ⟨ CardinalLE X Y ⟩♯ → lookup A γ ≡ Checks.check b X
             → lookup D γ ≡ Checks.check b Y → ⟨ Below B R z p b ⟩♯
             → ⟨ Forces (cardinalLEAt A D) γ p ⟩♯
-          check-cardinality A D γ named X Y p bound atA atD below = recΩ (Forces (cardinalLEAt A D) γ p)
+          check-cardinality A D γ named X Y p bound atA atD below = rec¬¬ (Forces (cardinalLEAt A D) γ p)
             (λ { (f , injection) → with-injection A D γ named X Y f p injection atA atD below }) bound

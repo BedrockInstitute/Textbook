@@ -1,12 +1,12 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 import Forcing.BooleanAlgebra
 
 module Forcing.BooleanImplication
-  {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
+  {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ)))
   (extensional : {a b : ZFStructure.S 𝒮}
     → ((x : ZFStructure.S 𝒮) → ZFStructure._∈ˢ_ 𝒮 x a ≡ ZFStructure._∈ˢ_ 𝒮 x b)
     → a ≡ b)
@@ -15,12 +15,11 @@ module Forcing.BooleanImplication
   (Cm : Forcing.BooleanAlgebra.Complement 𝒮 B L)
   where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
 open Forcing.BooleanAlgebra 𝒮
   using ( Pt; isSetPt; Pt≡; _≤ᴮ_; ≤ᴮ-refl; ⊆ˢ-trans
@@ -30,7 +29,7 @@ open Lattice L public
 open Complement Cm public
 
 ≤ᴮ-antisym : {a : S} {u v : Pt a} → ⟨ u ≤ᴮ v ⟩♯ → ⟨ v ≤ᴮ u ⟩♯ → u ≡ v
-≤ᴮ-antisym h k = Pt≡ (extensional (λ x → Ω♯⁺≡ (h x) (k x)))
+≤ᴮ-antisym h k = Pt≡ (extensional (λ x → Ω♯≡ (h x) (k x)))
 
 ∧̃-idem : (u : Pt B) → (u ⊓ᴮ u) ≡ u
 ∧̃-idem u = ≤ᴮ-antisym (∧̃-lb₁ u u) (∧̃-glb u u u (≤ᴮ-refl u) (≤ᴮ-refl u))

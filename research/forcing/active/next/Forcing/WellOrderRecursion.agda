@@ -1,16 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.WellOrderRecursion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.WellOrderRecursion {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; binary; binary-reading )
 open import Forcing.WellOrder 𝒮 using ( WellOrder )
@@ -18,9 +17,9 @@ open import Forcing.RecursionSyntax 𝒮 using ( module WithRelation )
 import Forcing.AxiomSyntax
 import Forcing.DefinableRecursion
 import Forcing.WellOrderInduction
+open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 private
@@ -38,9 +37,9 @@ predecessor-reading D W y x = binary-reading predecessorSchema (D ∷ W ∷ []) 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module OrderInduction = Forcing.WellOrderInduction.FromTheory 𝒮 reflect models sheafS nr using ( formula-induction )
+  private module OrderInduction = Forcing.WellOrderInduction.FromTheory 𝒮 reflect models describes using ( formula-induction )
 
   module On (D W : S) (order : ⟨ WellOrder D W ⟩♯)
     (φ : Formula S 3)
@@ -58,11 +57,11 @@ module FromTheory
           (fst (subst ⟨_⟩♯ (predecessor-reading D W y x) hy))
           (snd (subst ⟨_⟩♯ (predecessor-reading D W y x) hy))))
 
-    open Forcing.DefinableRecursion.FromTheory 𝒮 reflect realize models sheafS D ρ
+    open Forcing.DefinableRecursion.FromTheory 𝒮 reflect realize models describes D ρ
       bounded induction φ operator public
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

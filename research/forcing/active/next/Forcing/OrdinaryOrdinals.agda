@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.OrdinaryOrdinals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.OrdinaryOrdinals {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( con; var; _∈̇_; _⇒̇_; ⊥̇ )
-open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Transitivity 𝒮 using ( Transitive )
 open import Forcing.Infinity 𝒮 using ( Empty )
@@ -25,18 +24,17 @@ import Forcing.OrdinaryNaturals
 import Forcing.GraphOperations
 import Forcing.BinaryRelations
 import Forcing.WellOrder
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( extensional; hasFoundation; hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models sheafS using ( formula-induction; natural-transitive; no-self-member; omega-transitive; successor; successor-spec; successor-transitive; zero-empty; zero-set; ω; natural-unique )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasFoundation; hasPair; hasPower; hasSeparation; hasUnion; hasReplacement )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( formula-induction; natural-transitive; no-self-member; omega-transitive; successor; successor-spec; successor-transitive; zero-empty; zero-set; ω; natural-unique )
   private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( union; union-reading; range )
   private module Relations = Forcing.BinaryRelations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( module FromFormula )
   private module Orders = Forcing.WellOrder 𝒮 using ( WellOrder )
@@ -86,19 +84,19 @@ module FromTheory
     difference-reading A B x = ℩-spec (Sets.hasSeparation B ((var zero ∈̇ con A) ⇒̇ ⊥̇)) x
 
     proper-nonempty : (A B : S) → ⟨ A ⊆ˢ B ⟩♯
-      → (⟨ A ≈ˢ B ⟩♯ → ⟨ ⊥̃ ⟩♯) → ⟨ ∃̃[ x ∶ S ] x ∈ˢ difference A B ⟩♯
-    proper-nonempty A B subset different = byCases♯ nr Target Target (λ nonempty → nonempty)
+      → (⟨ A ≈ˢ B ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯) → ⟨ ∃̄[ x ∶ S ] x ∈ˢ difference A B ⟩♯
+    proper-nonempty A B subset different = byCases Target Target (λ nonempty → nonempty)
       λ absent → ⊥*-rec (different (realize A B (Sets.extensional
-        (λ x → Ω♯⁺≡ (subset x) (reverse absent x)))))
+        (λ x → Ω♯≡ (subset x) (reverse absent x)))))
       where
-      Target = ∃̃[ x ∶ S ] x ∈ˢ difference A B
+      Target = ∃̄[ x ∶ S ] x ∈ˢ difference A B
       reverse : ⟨ ¬̃ Target ⟩♯ → (x : S) → ⟨ x ∈ˢ B ⟩♯ → ⟨ x ∈ˢ A ⟩♯
-      reverse absent x hx = byCases♯ nr (x ∈ˢ A) (x ∈ˢ A) (λ member → member)
-        λ absentA → ⊥*-rec (absent ∣ x , subst ⟨_⟩♯ (sym (difference-reading A B x)) (hx , absentA) ∣♯)
+      reverse absent x hx = byCases (x ∈ˢ A) (x ∈ˢ A) (λ member → member)
+        λ absentA → ⊥*-rec (absent ∣ x , subst ⟨_⟩♯ (sym (difference-reading A B x)) (hx , absentA) ∣¬¬)
 
   proper-subset-member : (A B : S) → ⟨ Ordinal A ⟩♯ → ⟨ Ordinal B ⟩♯
-    → ⟨ A ⊆ˢ B ⟩♯ → (⟨ A ≈ˢ B ⟩♯ → ⟨ ⊥̃ ⟩♯) → ⟨ A ∈ˢ B ⟩♯
-  proper-subset-member A B ordinalA ordinalB subset different = recΩ (A ∈ˢ B)
+    → ⟨ A ⊆ˢ B ⟩♯ → (⟨ A ≈ˢ B ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯) → ⟨ A ∈ˢ B ⟩♯
+  proper-subset-member A B ordinalA ordinalB subset different = rec¬¬ (A ∈ˢ B)
     identify (ordinal-minimum B ordinalB D
       ((λ x hx → fst (subst ⟨_⟩♯ (difference-reading A B x) hx)) , proper-nonempty A B subset different))
     where
@@ -111,25 +109,25 @@ module FromTheory
       cell = subst ⟨_⟩♯ (difference-reading A B x) hx
 
       into : (y : S) → ⟨ y ∈ˢ A ⟩♯ → ⟨ y ∈ˢ x ⟩♯
-      into y hy = recΩ (y ∈ˢ x)
+      into y hy = rec¬¬ (y ∈ˢ x)
         (λ { (inl same) → ⊥*-rec (snd cell
             (subst (λ z → ⟨ z ∈ˢ A ⟩♯) (reflect y x same) hy))
-           ; (inr lower) → recΩ (y ∈ˢ x)
+           ; (inr lower) → rec¬¬ (y ∈ˢ x)
              (λ { (inl member) → member
                 ; (inr upper) → ⊥*-rec (snd cell (ordinal-transitive A ordinalA y hy x upper)) }) lower })
         (ordinal-comparable B ordinalB y (subset y hy) x (fst cell))
 
       out : (y : S) → ⟨ y ∈ˢ x ⟩♯ → ⟨ y ∈ˢ A ⟩♯
-      out y hy = byCases♯ nr (y ∈ˢ A) (y ∈ˢ A) (λ member → member)
+      out y hy = byCases (y ∈ˢ A) (y ∈ˢ A) (λ member → member)
         λ absent → ⊥*-rec (minimum y
         (subst ⟨_⟩♯ (sym (difference-reading A B y))
           (ordinal-transitive B ordinalB x (fst cell) y hy , absent)) hy)
 
       equal : A ≡ x
-      equal = Sets.extensional (λ y → Ω♯⁺≡ (into y) (out y))
+      equal = Sets.extensional (λ y → Ω♯≡ (into y) (out y))
 
   trichotomy : (A B : S) → ⟨ Ordinal A ⟩♯ → ⟨ Ordinal B ⟩♯
-    → ⟨ (A ≈ˢ B) ∨̃ ((A ∈ˢ B) ∨̃ (B ∈ˢ A)) ⟩♯
+    → ⟨ (A ≈ˢ B) ∨̄ ((A ∈ˢ B) ∨̄ (B ∈ˢ A)) ⟩♯
   trichotomy A B ordinalA ordinalB = compare
     where
     supplier = Sets.hasSeparation A (var zero ∈̇ con B)
@@ -148,19 +146,19 @@ module FromTheory
 
     ordinalI = transitive-subset A I ordinalA subsetA trans
 
-    compare : ⟨ (A ≈ˢ B) ∨̃ ((A ∈ˢ B) ∨̃ (B ∈ˢ A)) ⟩♯
-    compare = byCases♯ nr (I ≈ˢ A) Goal
-      (λ sameI → byCases♯ nr (A ≈ˢ B) Goal (λ same → ∣ inl same ∣♯)
+    compare : ⟨ (A ≈ˢ B) ∨̄ ((A ∈ˢ B) ∨̄ (B ∈ˢ A)) ⟩♯
+    compare = byCases (I ≈ˢ A) Goal
+      (λ sameI → byCases (A ≈ˢ B) Goal (λ same → ∣ inl same ∣¬¬)
         λ different → ∣ inr ∣ inl (proper-subset-member A B ordinalA ordinalB
-          (subst (λ v → ⟨ v ⊆ˢ B ⟩♯) (reflect I A sameI) subsetB) different) ∣♯ ∣♯)
-      λ differentA → byCases♯ nr (I ≈ˢ B) Goal
+          (subst (λ v → ⟨ v ⊆ˢ B ⟩♯) (reflect I A sameI) subsetB) different) ∣¬¬ ∣¬¬)
+      λ differentA → byCases (I ≈ˢ B) Goal
         (λ sameB → ∣ inr ∣ inr (subst (λ v → ⟨ v ∈ˢ A ⟩♯) (reflect I B sameB)
-          (proper-subset-member I A ordinalI ordinalA subsetA differentA)) ∣♯ ∣♯)
+          (proper-subset-member I A ordinalI ordinalA subsetA differentA)) ∣¬¬ ∣¬¬)
         λ differentB → ⊥*-rec (Naturals.no-self-member I
           (subst ⟨_⟩♯ (sym (℩-spec supplier I))
             (proper-subset-member I A ordinalI ordinalA subsetA differentA ,
               proper-subset-member I B ordinalI ordinalB subsetB differentB)))
-      where Goal = (A ≈ˢ B) ∨̃ ((A ∈ˢ B) ∨̃ (B ∈ˢ A))
+      where Goal = (A ≈ˢ B) ∨̄ ((A ∈ˢ B) ∨̄ (B ∈ˢ A))
 
   from-ordinal-members : (A : S) → ⟨ Transitive A ⟩♯
     → ((x : S) → ⟨ x ∈ˢ A ⟩♯ → ⟨ Ordinal x ⟩♯) → ⟨ Ordinal A ⟩♯
@@ -173,56 +171,56 @@ module FromTheory
     (Naturals.successor-transitive A (ordinal-transitive A ordinal)) hereditary comparable
     where
     hereditary : (x : S) → ⟨ x ∈ˢ Naturals.successor A ⟩♯ → ⟨ Transitive x ⟩♯
-    hereditary x hx = recΩ (Transitive x)
+    hereditary x hx = rec¬¬ (Transitive x)
       (λ { (inl member) → member-transitive A x ordinal member
          ; (inr same) → subst (λ v → ⟨ Transitive v ⟩♯) (sym (reflect x A same))
            (ordinal-transitive A ordinal) }) (subst ⟨_⟩♯ (Naturals.successor-spec A x) hx)
 
     comparable : ⟨ Comparable (Naturals.successor A) ⟩♯
-    comparable x hx y hy = recΩ ((x ≈ˢ y) ∨̃ ((x ∈ˢ y) ∨̃ (y ∈ˢ x)))
-      (λ { (inl memberX) → recΩ ((x ≈ˢ y) ∨̃ ((x ∈ˢ y) ∨̃ (y ∈ˢ x)))
+    comparable x hx y hy = rec¬¬ ((x ≈ˢ y) ∨̄ ((x ∈ˢ y) ∨̄ (y ∈ˢ x)))
+      (λ { (inl memberX) → rec¬¬ ((x ≈ˢ y) ∨̄ ((x ∈ˢ y) ∨̄ (y ∈ˢ x)))
         (λ { (inl memberY) → ordinal-comparable A ordinal x memberX y memberY
            ; (inr sameY) → ∣ inr ∣ inl (subst (λ v → ⟨ x ∈ˢ v ⟩♯)
-             (sym (reflect y A sameY)) memberX) ∣♯ ∣♯ }) (subst ⟨_⟩♯ (Naturals.successor-spec A y) hy)
-         ; (inr sameX) → recΩ ((x ≈ˢ y) ∨̃ ((x ∈ˢ y) ∨̃ (y ∈ˢ x)))
+             (sym (reflect y A sameY)) memberX) ∣¬¬ ∣¬¬ }) (subst ⟨_⟩♯ (Naturals.successor-spec A y) hy)
+         ; (inr sameX) → rec¬¬ ((x ≈ˢ y) ∨̄ ((x ∈ˢ y) ∨̄ (y ∈ˢ x)))
            (λ { (inl memberY) → ∣ inr ∣ inr (subst (λ v → ⟨ y ∈ˢ v ⟩♯)
-               (sym (reflect x A sameX)) memberY) ∣♯ ∣♯
-              ; (inr sameY) → ∣ inl (realize x y (reflect x A sameX ∙ sym (reflect y A sameY))) ∣♯ })
+               (sym (reflect x A sameX)) memberY) ∣¬¬ ∣¬¬
+              ; (inr sameY) → ∣ inl (realize x y (reflect x A sameX ∙ sym (reflect y A sameY))) ∣¬¬ })
            (subst ⟨_⟩♯ (Naturals.successor-spec A y) hy) }) (subst ⟨_⟩♯ (Naturals.successor-spec A x) hx)
 
   successor-injective : (A B : S) → ⟨ Ordinal A ⟩♯ → ⟨ Ordinal B ⟩♯
     → Naturals.successor A ≡ Naturals.successor B → A ≡ B
   successor-injective A B ordinalA ordinalB equal = reflect A B
-    (recΩ (A ≈ˢ B)
+    (rec¬¬ (A ≈ˢ B)
       (λ { (inl same) → same
-         ; (inr lower) → recΩ (A ≈ˢ B)
+         ; (inr lower) → rec¬¬ (A ≈ˢ B)
            (λ { (inl member) → ⊥*-rec (strict-impossible A B ordinalB member equal)
               ; (inr member) → ⊥*-rec (strict-impossible B A ordinalA member (sym equal)) }) lower })
       (trichotomy A B ordinalA ordinalB))
     where
     strict-impossible : (X Y : S) → ⟨ Ordinal Y ⟩♯ → ⟨ X ∈ˢ Y ⟩♯
-      → Naturals.successor X ≡ Naturals.successor Y → ⟨ ⊥̃ ⟩♯
-    strict-impossible X Y ordinal member same = recΩ ⊥̃
+      → Naturals.successor X ≡ Naturals.successor Y → ⟨ ⊥̃ {ℓ} ⟩♯
+    strict-impossible X Y ordinal member same = rec¬¬ ⊥̃
       (λ { (inl reverse) → Naturals.no-self-member Y (ordinal-transitive Y ordinal X member Y reverse)
          ; (inr equalYX) → Naturals.no-self-member X
            (subst (λ a → ⟨ X ∈ˢ a ⟩♯) (reflect Y X equalYX) member) })
       (subst ⟨_⟩♯ (Naturals.successor-spec X Y)
         (subst (λ a → ⟨ Y ∈ˢ a ⟩♯) (sym same)
-          (subst ⟨_⟩♯ (sym (Naturals.successor-spec Y Y)) ∣ inr (realize Y Y refl) ∣♯)))
+          (subst ⟨_⟩♯ (sym (Naturals.successor-spec Y Y)) ∣ inr (realize Y Y refl) ∣¬¬)))
 
   union-ordinal : (A : S) → ((x : S) → ⟨ x ∈ˢ A ⟩♯ → ⟨ Ordinal x ⟩♯)
     → ⟨ Ordinal (union A) ⟩♯
   union-ordinal A ordinals = from-members (union A) trans hereditary comparable
     where
     member : (x : S) → ⟨ x ∈ˢ union A ⟩♯ → ⟨ Ordinal x ⟩♯
-    member x hx = recΩ (Ordinal x)
+    member x hx = rec¬¬ (Ordinal x)
       (λ { (B , hB , hx) → member-ordinal B x (ordinals B hB) hx })
       (subst ⟨_⟩♯ (union-reading A x) hx)
 
     trans : ⟨ Transitive (union A) ⟩♯
-    trans x hx y hy = recΩ (y ∈ˢ union A)
+    trans x hx y hy = rec¬¬ (y ∈ˢ union A)
       (λ { (B , hB , hx) → subst ⟨_⟩♯ (sym (union-reading A y))
-        ∣ B , hB , ordinal-transitive B (ordinals B hB) x hx y hy ∣♯ })
+        ∣ B , hB , ordinal-transitive B (ordinals B hB) x hx y hy ∣¬¬ })
       (subst ⟨_⟩♯ (union-reading A x) hx)
 
     hereditary : (x : S) → ⟨ x ∈ˢ union A ⟩♯ → ⟨ Transitive x ⟩♯
@@ -256,20 +254,20 @@ module FromTheory
       (hx , hz , ordinal-relation-transitive A ordinal x hx y hy z hz
         (snd (snd (subst ⟨_⟩♯ (membership-reading A x y) xy)))
         (snd (snd (subst ⟨_⟩♯ (membership-reading A y z) yz))))) ,
-    (λ x hx y hy → recΩ ((x ≈ˢ y) ∨̃ (Entry x y (membership-graph A) ∨̃ Entry y x (membership-graph A)))
-      (λ { (inl equal) → ∣ inl equal ∣♯
-         ; (inr comparison) → map♯
-           (λ { (inl xy) → inr ∣ inl (subst ⟨_⟩♯ (sym (membership-reading A x y)) (hx , hy , xy)) ∣♯
-              ; (inr yx) → inr ∣ inr (subst ⟨_⟩♯ (sym (membership-reading A y x)) (hy , hx , yx)) ∣♯ }) comparison })
+    (λ x hx y hy → rec¬¬ ((x ≈ˢ y) ∨̄ (Entry x y (membership-graph A) ∨̄ Entry y x (membership-graph A)))
+      (λ { (inl equal) → ∣ inl equal ∣¬¬
+         ; (inr comparison) → map¬¬
+           (λ { (inl xy) → inr ∣ inl (subst ⟨_⟩♯ (sym (membership-reading A x y)) (hx , hy , xy)) ∣¬¬
+              ; (inr yx) → inr ∣ inr (subst ⟨_⟩♯ (sym (membership-reading A y x)) (hy , hx , yx)) ∣¬¬ }) comparison })
       (ordinal-comparable A ordinal x hx y hy)) ,
-    λ D body → map♯ (λ { (x , hx , minimum) → x , hx , λ y hy entry → minimum y hy
+    λ D body → map¬¬ (λ { (x , hx , minimum) → x , hx , λ y hy entry → minimum y hy
       (snd (snd (subst ⟨_⟩♯ (membership-reading A y x) entry))) }) (ordinal-minimum A ordinal D body)
 
   omega-coded-well-order : ⟨ Orders.WellOrder Naturals.ω (membership-graph Naturals.ω) ⟩♯
   omega-coded-well-order = coded-well-order Naturals.ω omega-ordinal
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

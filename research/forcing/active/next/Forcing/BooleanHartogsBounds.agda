@@ -1,15 +1,14 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.BooleanHartogsBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanHartogsBounds {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; module Connectives )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( ¬̇_ )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
 open import Forcing.Names 𝒮 using ( Name )
@@ -22,15 +21,15 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Lattice; Complement; CodedComple
 import Forcing.SetFunctions
 import Forcing.BooleanCardinalBound
 import Forcing.HartogsProductObstructions
+open import Forcing.Stable using ( _∧̃_ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model sheafS using ( inclusion )
-  private module Obstructions = Forcing.HartogsProductObstructions.FromZFC 𝒮 model sheafS nr using ( module OnNaturals )
-  module Bounds = Forcing.BooleanCardinalBound.FromZFC 𝒮 model sheafS nr using ( module AtAlgebra; module Checks )
+  private module Functions = Forcing.SetFunctions.FromZFC 𝒮 model describes using ( inclusion )
+  private module Obstructions = Forcing.HartogsProductObstructions.FromZFC 𝒮 model describes using ( module OnNaturals )
+  module Bounds = Forcing.BooleanCardinalBound.FromZFC 𝒮 model describes using ( module AtAlgebra; module Checks )
   module Checks = Bounds.Checks using ( check; check-name )
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)

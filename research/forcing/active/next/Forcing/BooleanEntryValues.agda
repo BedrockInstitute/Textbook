@@ -1,14 +1,13 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 
-module Forcing.BooleanEntryValues {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.BooleanEntryValues {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; recΩ; module Connectives )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; entryAt )
 open import Forcing.CheckSyntax 𝒮 using ( Check )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; MemForce )
@@ -23,34 +22,34 @@ import Forcing.PairProperties
 open import Forcing.FunctionRenaming 𝒮 using ( entry-renaming )
 import Forcing.FormulaCode
 import Forcing.BooleanCheckPairs
+open import Forcing.Stable using ( _∧̃_; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model sheafS using ( extensional; hasPair )
-  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model sheafS nr using ( membership-induction )
+  private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( extensional; hasPair )
+  private module Induction = Forcing.OrdinaryInduction.FromZFC 𝒮 model describes using ( membership-induction )
   private module Recursion = Forcing.CheckRecursion.WithInduction 𝒮 equality-reflects equality-realizes Sets.extensional Induction.membership-induction using ( unique )
   private module Pairs = Forcing.PairProperties.WithEquality.WithPairing.WithExtensionality 𝒮 equality-reflects equality-realizes Sets.hasPair Sets.extensional using ( ordered-unique )
-  private module Checked = Forcing.BooleanCheckPairs.FromZFC 𝒮 model sheafS nr using ( ordered; ordered-pair; module AtAlgebra; module Checks )
+  private module Checked = Forcing.BooleanCheckPairs.FromZFC 𝒮 model describes using ( ordered; ordered-pair; module AtAlgebra; module Checks )
   module Checks = Checked.Checks using ( check; check-name; checked )
   open Checked public using ( ordered; ordered-pair )
 
   abstract
     canonical-value : (B R z b f p x y : S)
       → Value B R z b f p x y ≡ MemForce B R z p (Checks.check b (ordered x y)) f
-    canonical-value B R z b f p x y = Ω♯⁺≡
+    canonical-value B R z b f p x y = Ω♯≡
       {A = Value B R z b f p x y}
       {B = MemForce B R z p (Checks.check b (ordered x y)) f}
-      (recΩ (MemForce B R z p (Checks.check b (ordered x y)) f)
-        (λ { (a , rest) → recΩ (MemForce B R z p (Checks.check b (ordered x y)) f)
+      (rec¬¬ (MemForce B R z p (Checks.check b (ordered x y)) f)
+        (λ { (a , rest) → rec¬¬ (MemForce B R z p (Checks.check b (ordered x y)) f)
           (λ { (s , pair , checked , member) → subst (λ t → ⟨ MemForce B R z p t f ⟩♯)
             (Recursion.unique b a s (Checks.check b a) checked (Checks.checked b a)
               ∙ cong (Checks.check b) (Pairs.ordered-unique a x y pair)) member }) rest }))
       (λ member → ∣ ordered x y , ∣ Checks.check b (ordered x y) , ordered-pair x y ,
-        Checks.checked b (ordered x y) , member ∣♯ ∣♯)
+        Checks.checked b (ordered x y) , member ∣¬¬ ∣¬¬)
 
   module AtAlgebra (B : S) (L : Lattice B) (Cm : Complement B L)
     (Kc : CodedComplete B L) (R : S)

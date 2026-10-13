@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.PartialFunctionCCC {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.PartialFunctionCCC {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; recΩ; module Connectives )
+  using ( isSheaf; ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula; con; var; _≐_; _∧̇_; _⇒̇_; ∀̇_; ∀̇∈; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
 open import Forcing.Coding 𝒮 using ( Entry; KPair; kPairAt; entryAt; unary; unary-reading )
@@ -31,22 +30,21 @@ import Forcing.PartialFunctions
 import Forcing.FiniteFunctionOrder
 import Forcing.FiniteDeletion
 import Forcing.CountableBounds
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
-open import Forcing.ClassicalSheaf using ( byCases♯ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-FunctionAntichain : S → Ω♯⁺ ℓ
+FunctionAntichain : S → Ω♯ (ℓ-suc ℓ)
 FunctionAntichain A = ∀̃[ p ∶ S ] (p ∈ˢ A) ⇒̃
   (∀̃[ q ∶ S ] (q ∈ˢ A) ⇒̃ (Agree p q ⇒̃ (p ≈ˢ q)))
 
-Bounded : S → S → S → S → Ω♯⁺ ℓ
+Bounded : S → S → S → S → Ω♯ (ℓ-suc ℓ)
 Bounded X Y n A = (∀̃[ p ∶ S ] (p ∈ˢ A) ⇒̃ (PartialFunction X Y p ∧̃ CardinalLE p n))
   ∧̃ FunctionAntichain A
 
-CountableBound : S → S → S → S → Ω♯⁺ ℓ
+CountableBound : S → S → S → S → Ω♯ (ℓ-suc ℓ)
 CountableBound ω X Y n = ∀̃[ A ∶ S ] Bounded X Y n A ⇒̃ CardinalLE A ω
 
 functionAntichainAt : ∀ {κ} {K : Type κ} {n} → Fin n → Formula K n
@@ -63,11 +61,11 @@ module WithConstants {κ} (K : Type κ) (ι : K → S) where
 
   antichain-reading : ∀ {n} (A : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ functionAntichainAt A) ≡ FunctionAntichain (lookup A γ)
-  antichain-reading A γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  antichain-reading A γ = Ω♯≡ (λ h → h) (λ h → h)
 
   bounded-reading : ∀ {n} (X Y k A : Fin n) (γ : Vec S n)
     → (γ ⊨ᵏ boundedAt X Y k A) ≡ Bounded (lookup X γ) (lookup Y γ) (lookup k γ) (lookup A γ)
-  bounded-reading X Y k A γ = Ω♯⁺≡ (λ h → h) (λ h → h)
+  bounded-reading X Y k A γ = Ω♯≡ (λ h → h) (λ h → h)
 
 private
   boundSchema : Formula S 4
@@ -80,8 +78,8 @@ boundFormula ω X Y = unary boundSchema (ω ∷ X ∷ Y ∷ [])
 bound-reading : (ω X Y n : S) → ((n ∷ []) ⊨ boundFormula ω X Y) ≡ CountableBound ω X Y n
 bound-reading ω X Y n = unary-reading boundSchema (ω ∷ X ∷ Y ∷ []) n
 
-Cover : S → S → Ω♯⁺ ℓ
-Cover j q = ∃̃[ c ∶ S ] ∃̃[ v ∶ S ] ∃̃[ x ∶ S ] ∃̃[ w ∶ S ]
+Cover : S → S → Ω♯ (ℓ-suc ℓ)
+Cover j q = ∃̄[ c ∶ S ] ∃̄[ v ∶ S ] ∃̄[ x ∶ S ] ∃̄[ w ∶ S ]
   KPair j c v ∧̃ (KPair c x w ∧̃ Entry x v q)
 
 coverAt : ∀ {κ} {K : Type κ} {n} → Fin n → Fin n → Formula K n
@@ -91,31 +89,31 @@ coverAt j q = ∃̇ (∃̇ (∃̇ (∃̇
       entryAt (suc zero) (suc (suc zero)) (suc (suc (suc (suc q)))))))))
 
 cover-reading : (j q : S) → ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)) ≡ Cover j q
-cover-reading j q = Ω♯⁺≡ (λ h → h) (λ h → h)
+cover-reading j q = Ω♯≡ (λ h → h) (λ h → h)
 
 private
-  foldCover : {P : Ω♯⁺ ℓ} (j q : S)
+  foldCover : {P : Ω♯ (ℓ-suc ℓ)} (j q : S)
     → ((c v x w : S) → ⟨ KPair j c v ⟩♯ → ⟨ KPair c x w ⟩♯ → ⟨ Entry x v q ⟩♯ → ⟨ P ⟩♯)
     → ⟨ Cover j q ⟩♯ → ⟨ P ⟩♯
-  foldCover {P} j q use = recΩ P (λ { (c , rest) → recΩ P
-    (λ { (v , rest) → recΩ P (λ { (x , rest) → recΩ P
+  foldCover {P} j q use = rec¬¬ P (λ { (c , rest) → rec¬¬ P
+    (λ { (v , rest) → rec¬¬ P (λ { (x , rest) → rec¬¬ P
       (λ { (w , pairJ , pairC , entry) → use c v x w pairJ pairC entry }) rest }) rest }) rest })
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (choice : HasChoice) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) (choice : HasChoice) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( extensional; hasPair )
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models sheafS using ( formula-induction; inductive-successor; inductive-zero; natural-unique; omega-natural; successor; zero-empty; zero-set; ω )
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( compose; entry-bounds; inclusion; module Defined )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( extensional; hasPair )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( formula-induction; inductive-successor; inductive-zero; natural-unique; omega-natural; successor; zero-empty; zero-set; ω )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( compose; entry-bounds; inclusion; module Defined )
   private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
   private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair; module WithExtensionality )
   private module Unique = Pairing.WithExtensionality Sets.extensional using ( ordered-unique )
-  private module Maps = Forcing.PartialFunctions.FromTheory 𝒮 reflect realize models sheafS nr using ( agree-restore; partial-subset )
-  private module Orders = Forcing.FiniteFunctionOrder.FromTheory 𝒮 reflect realize models sheafS nr using ( module OnSets )
-  private module Deletion = Forcing.FiniteDeletion.FromTheory 𝒮 reflect realize models sheafS nr using ( delete-bound; erase-unique; module FamilyImage )
-  private module CountableSets = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models sheafS choice nr using ( cartesian-reading; module OnNaturals; cartesian )
+  private module Maps = Forcing.PartialFunctions.FromTheory 𝒮 reflect realize models describes using ( agree-restore; partial-subset )
+  private module Orders = Forcing.FiniteFunctionOrder.FromTheory 𝒮 reflect realize models describes using ( module OnSets )
+  private module Deletion = Forcing.FiniteDeletion.FromTheory 𝒮 reflect realize models describes using ( delete-bound; erase-unique; module FamilyImage )
+  private module CountableSets = Forcing.CountableBounds.FromTheory 𝒮 reflect realize models describes choice using ( cartesian-reading; module OnNaturals; cartesian )
 
   module OnSets (ω X Y : S) (natural : ⟨ NaturalNumbers ω ⟩♯) (smallY : ⟨ CardinalLE Y ω ⟩♯) where
 
@@ -128,20 +126,20 @@ module FromTheory
 
       bound : ⟨ CardinalLE A ω ⟩♯
       bound = ∣ Graph.graph , Graph.function
-        (λ p hp → ∣ Naturals.zero-set , Naturals.inductive-zero ω (fst natural) , realize Naturals.zero-set Naturals.zero-set refl ∣♯)
+        (λ p hp → ∣ Naturals.zero-set , Naturals.inductive-zero ω (fst natural) , realize Naturals.zero-set Naturals.zero-set refl ∣¬¬)
         (λ p y z hp hy hz → realize y z
           (reflect y Naturals.zero-set hy ∙ sym (reflect z Naturals.zero-set hz))) ,
         (λ p q y (hp , hq) → same p q
-          (fst (subst ⟨_⟩♯ (Graph.entry-reading p y) hp)) (fst (subst ⟨_⟩♯ (Graph.entry-reading q y) hq))) ∣♯
+          (fst (subst ⟨_⟩♯ (Graph.entry-reading p y) hp)) (fst (subst ⟨_⟩♯ (Graph.entry-reading q y) hq))) ∣¬¬
 
     private
       zero-case : ⟨ CountableBound ω X Y Naturals.zero-set ⟩♯
       zero-case A bounded = Subsingleton.bound A (λ p q hp hq → realize p q
-        (Sets.extensional (λ c → Ω♯⁺≡ (λ hc → ⊥*-rec (empty p hp c hc)) (λ hc → ⊥*-rec (empty q hq c hc)))))
+        (Sets.extensional (λ c → Ω♯≡ (λ hc → ⊥*-rec (empty p hp c hc)) (λ hc → ⊥*-rec (empty q hq c hc)))))
         where
-        empty : (p : S) → ⟨ p ∈ˢ A ⟩♯ → (c : S) → ⟨ c ∈ˢ p ⟩♯ → ⟨ ⊥̃ ⟩♯
-        empty p hp c hc = recΩ ⊥̃
-          (λ { (F , injection) → recΩ ⊥̃
+        empty : (p : S) → ⟨ p ∈ˢ A ⟩♯ → (c : S) → ⟨ c ∈ˢ p ⟩♯ → ⟨ ⊥̃ {ℓ} ⟩♯
+        empty p hp c hc = rec¬¬ ⊥̃
+          (λ { (F , injection) → rec¬¬ ⊥̃
             (λ { (v , entry) → Naturals.zero-empty v
               (snd (Functions.entry-bounds p Naturals.zero-set F c v (fst (fst injection)) entry)) })
             (fst (snd (fst injection)) c hc) }) (snd (fst bounded p hp))
@@ -155,15 +153,15 @@ module FromTheory
         image-bounded = typed-bound , antichain
           where
           typed-bound : (r : S) → ⟨ r ∈ˢ Image.image ⟩♯ → ⟨ PartialFunction X Y r ∧̃ CardinalLE r n ⟩♯
-          typed-bound r hr = recΩ (PartialFunction X Y r ∧̃ CardinalLE r n)
+          typed-bound r hr = rec¬¬ (PartialFunction X Y r ∧̃ CardinalLE r n)
             (λ { (q , hq , erased) → Maps.partial-subset X Y q r (fst (fst bounded q hq))
                 (λ c hc → fst (fst (erased c) hc)) ,
               Deletion.delete-bound q r a n (snd (fst bounded q hq)) (contains q hq) erased })
             (subst ⟨_⟩♯ (Image.image-reading r) hr)
 
           antichain : ⟨ FunctionAntichain Image.image ⟩♯
-          antichain r hr t ht agreeing = recΩ (r ≈ˢ t)
-            (λ { (q , hq , erasedR) → recΩ (r ≈ˢ t)
+          antichain r hr t ht agreeing = rec¬¬ (r ≈ˢ t)
+            (λ { (q , hq , erasedR) → rec¬¬ (r ≈ˢ t)
               (λ { (p , hp , erasedT) →
                 let same = snd bounded q hq p hp
                       (Maps.agree-restore q p r t a x v pair (snd (fst (fst bounded q hq)))
@@ -174,8 +172,8 @@ module FromTheory
               (subst ⟨_⟩♯ (Image.image-reading t) ht) }) (subst ⟨_⟩♯ (Image.image-reading r) hr)
 
       bound : ⟨ CardinalLE D ω ⟩♯
-      bound = recΩ (CardinalLE D ω)
-        (λ { (F , first) → recΩ (CardinalLE D ω)
+      bound = rec¬¬ (CardinalLE D ω)
+        (λ { (F , first) → rec¬¬ (CardinalLE D ω)
           (λ { (G , second) → Functions.compose D Image.image ω F G first second }) (previous Image.image image-bounded) })
         Image.family-bound
 
@@ -183,7 +181,7 @@ module FromTheory
 
       private module InFamily (A : S) (bounded : ⟨ Bounded X Y (Naturals.successor n) A ⟩♯) where
 
-        private module NonemptyPoint (p : S) (hp : ⟨ p ∈ˢ A ⟩♯) (nonempty : ⟨ ∃̃[ c ∶ S ] c ∈ˢ p ⟩♯) where
+        private module NonemptyPoint (p : S) (hp : ⟨ p ∈ˢ A ⟩♯) (nonempty : ⟨ ∃̄[ c ∶ S ] c ∈ˢ p ⟩♯) where
 
           private
             J = CountableSets.cartesian p Y
@@ -191,7 +189,7 @@ module FromTheory
             indexed : ⟨ CardinalLE J ω ⟩♯
             indexed = Countable.countable-product-bound p Y
               (Countable.finite-countable-bound p ∣ Naturals.successor n ,
-                Naturals.inductive-successor ω (fst natural) n hn , snd (fst bounded p hp) ∣♯) smallY
+                Naturals.inductive-successor ω (fst natural) n hn , snd (fst bounded p hp) ∣¬¬) smallY
 
           private module AtIndex (j c v x w : S) (pairJ : ⟨ KPair j c v ⟩♯) (pairC : ⟨ KPair c x w ⟩♯) where
 
@@ -199,7 +197,7 @@ module FromTheory
 
               private
                 reading : (q : S) → (q ∈ˢ D) ≡ ((q ∈ˢ A) ∧̃ Entry x v q)
-                reading q = Ω♯⁺≡ forward backward
+                reading q = Ω♯≡ forward backward
                   where
                   forward : ⟨ q ∈ˢ D ⟩♯ → ⟨ (q ∈ˢ A) ∧̃ Entry x v q ⟩♯
                   forward hq = fst body , foldCover {P = Entry x v q} j q
@@ -215,12 +213,12 @@ module FromTheory
 
                   backward : ⟨ (q ∈ˢ A) ∧̃ Entry x v q ⟩♯ → ⟨ q ∈ˢ D ⟩♯
                   backward (hq , entry) = snd (law q) (hq , subst ⟨_⟩♯ (sym (cover-reading j q))
-                    ∣ c , ∣ v , ∣ x , ∣ w , pairJ , pairC , entry ∣♯ ∣♯ ∣♯ ∣♯)
+                    ∣ c , ∣ v , ∣ x , ∣ w , pairJ , pairC , entry ∣¬¬ ∣¬¬ ∣¬¬ ∣¬¬)
 
                 a = Pairing.ordered x v
 
                 contains : (q : S) → ⟨ q ∈ˢ D ⟩♯ → ⟨ a ∈ˢ q ⟩♯
-                contains q hq = recΩ (a ∈ˢ q)
+                contains q hq = rec¬¬ (a ∈ˢ q)
                   (λ { (b , hb , pair) → subst (λ z → ⟨ z ∈ˢ q ⟩♯) (Unique.ordered-unique b x v pair) hb })
                   (snd (subst ⟨_⟩♯ (reading q) hq))
 
@@ -235,50 +233,50 @@ module FromTheory
           private
             small : (j : S) → ⟨ j ∈ˢ J ⟩♯ → (D : S) → ⟨ Fiber (coverAt zero (suc zero)) A j D ⟩♯
               → ⟨ CardinalLE D ω ⟩♯
-            small j hj D law = recΩ (CardinalLE D ω)
-              (λ { (c , hc , rest) → recΩ (CardinalLE D ω)
-                (λ { (v , hv , pairJ) → recΩ (CardinalLE D ω)
-                  (λ { (x , values) → recΩ (CardinalLE D ω)
+            small j hj D law = rec¬¬ (CardinalLE D ω)
+              (λ { (c , hc , rest) → rec¬¬ (CardinalLE D ω)
+                (λ { (v , hv , pairJ) → rec¬¬ (CardinalLE D ω)
+                  (λ { (x , values) → rec¬¬ (CardinalLE D ω)
                     (λ { (w , hx , hw , pairC) → AtIndex.AtFiber.bound j c v x w pairJ pairC D law }) values })
                   (fst (fst (fst bounded p hp)) c hc) }) rest })
               (subst ⟨_⟩♯ (CountableSets.cartesian-reading p Y j) hj)
 
-            Hit : S → Ω♯⁺ ℓ
-            Hit q = ∃̃[ c ∶ S ] ∃̃[ v ∶ S ] ∃̃[ x ∶ S ] ∃̃[ w ∶ S ]
+            Hit : S → Ω♯ (ℓ-suc ℓ)
+            Hit q = ∃̄[ c ∶ S ] ∃̄[ v ∶ S ] ∃̄[ x ∶ S ] ∃̄[ w ∶ S ]
               (c ∈ˢ p) ∧̃ ((v ∈ˢ Y) ∧̃ (KPair c x w ∧̃ Entry x v q))
 
             self-hit : ⟨ Hit p ⟩♯
-            self-hit = recΩ (Hit p)
-              (λ { (c , hc) → recΩ (Hit p)
-                (λ { (x , rest) → map♯ (λ { (w , hx , hw , pair) →
-                  c , ∣ w , ∣ x , ∣ w , hc , hw , pair , ∣ c , hc , pair ∣♯ ∣♯ ∣♯ ∣♯ }) rest })
+            self-hit = rec¬¬ (Hit p)
+              (λ { (c , hc) → rec¬¬ (Hit p)
+                (λ { (x , rest) → map¬¬ (λ { (w , hx , hw , pair) →
+                  c , ∣ w , ∣ x , ∣ w , hc , hw , pair , ∣ c , hc , pair ∣¬¬ ∣¬¬ ∣¬¬ ∣¬¬ }) rest })
                 (fst (fst (fst bounded p hp)) c hc) }) nonempty
 
             hit : (q : S) → ⟨ q ∈ˢ A ⟩♯ → ⟨ Hit q ⟩♯
-            hit q hq = byCases♯ nr (Hit q) (Hit q)
+            hit q hq = byCases (Hit q) (Hit q)
               (λ found → found)
               λ absent → ⊥*-rec (absent
                 (subst (λ z → ⟨ Hit z ⟩♯) (reflect p q (same absent)) self-hit))
               where
               agreeing : ⟨ ¬̃ (Hit q) ⟩♯ → ⟨ Agree p q ⟩♯
-              agreeing absent x y v first second = recΩ (y ≈ˢ v)
+              agreeing absent x y v first second = rec¬¬ (y ≈ˢ v)
                 (λ { (c , hc , pair) → ⊥*-rec (absent ∣ c , ∣ v , ∣ x , ∣ y , hc ,
                   snd (Functions.entry-bounds X Y q x v (fst (fst (fst bounded q hq))) second) ,
-                  pair , second ∣♯ ∣♯ ∣♯ ∣♯) }) first
+                  pair , second ∣¬¬ ∣¬¬ ∣¬¬ ∣¬¬) }) first
 
               same : ⟨ ¬̃ (Hit q) ⟩♯ → ⟨ p ≈ˢ q ⟩♯
               same absent = snd bounded p hp q hq (agreeing absent)
 
             covered : (q : S) → ⟨ q ∈ˢ A ⟩♯
-              → ⟨ ∃̃[ j ∶ S ] (j ∈ˢ J) ∧̃ ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)) ⟩♯
-            covered q hq = recΩ (∃̃[ j ∶ S ] (j ∈ˢ J) ∧̃ ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)))
-              (λ { (c , rest) → recΩ (∃̃[ j ∶ S ] (j ∈ˢ J) ∧̃ ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)))
-                (λ { (v , rest) → recΩ (∃̃[ j ∶ S ] (j ∈ˢ J) ∧̃ ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)))
-                  (λ { (x , rest) → map♯ (λ { (w , hc , hv , pairC , entry) → Pairing.ordered c v ,
+              → ⟨ ∃̄[ j ∶ S ] (j ∈ˢ J) ∧̃ ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)) ⟩♯
+            covered q hq = rec¬¬ (∃̄[ j ∶ S ] (j ∈ˢ J) ∧̃ ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)))
+              (λ { (c , rest) → rec¬¬ (∃̄[ j ∶ S ] (j ∈ˢ J) ∧̃ ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)))
+                (λ { (v , rest) → rec¬¬ (∃̄[ j ∶ S ] (j ∈ˢ J) ∧̃ ((j ∷ q ∷ []) ⊨ coverAt zero (suc zero)))
+                  (λ { (x , rest) → map¬¬ (λ { (w , hc , hv , pairC , entry) → Pairing.ordered c v ,
                     subst ⟨_⟩♯ (sym (CountableSets.cartesian-reading p Y (Pairing.ordered c v)))
-                      ∣ c , hc , ∣ v , hv , Pairing.ordered-pair c v ∣♯ ∣♯ ,
+                      ∣ c , hc , ∣ v , hv , Pairing.ordered-pair c v ∣¬¬ ∣¬¬ ,
                     subst ⟨_⟩♯ (sym (cover-reading (Pairing.ordered c v) q))
-                      ∣ c , ∣ v , ∣ x , ∣ w , Pairing.ordered-pair c v , pairC , entry ∣♯ ∣♯ ∣♯ ∣♯ }) rest }) rest }) rest })
+                      ∣ c , ∣ v , ∣ x , ∣ w , Pairing.ordered-pair c v , pairC , entry ∣¬¬ ∣¬¬ ∣¬¬ ∣¬¬ }) rest }) rest }) rest })
               (hit q hq)
 
           bound : ⟨ CardinalLE A ω ⟩♯
@@ -287,19 +285,19 @@ module FromTheory
         private module AtPoint (p : S) (hp : ⟨ p ∈ˢ A ⟩♯) where
 
           bound : ⟨ CardinalLE A ω ⟩♯
-          bound = byCases♯ nr (∃̃[ c ∶ S ] c ∈ˢ p) (CardinalLE A ω)
+          bound = byCases (∃̄[ c ∶ S ] c ∈ˢ p) (CardinalLE A ω)
             (λ nonempty → NonemptyPoint.bound p hp nonempty)
             λ absent → Subsingleton.bound A (λ q r hq hr → realize q r
               (sym (reflect p q ((same absent) q hq)) ∙ reflect p r ((same absent) r hr)))
             where
-            same : ⟨ ¬̃ (∃̃[ c ∶ S ] c ∈ˢ p) ⟩♯ → (q : S) → ⟨ q ∈ˢ A ⟩♯ → ⟨ p ≈ˢ q ⟩♯
-            same absent q hq = snd bounded p hp q hq (λ x y v first second → recΩ (y ≈ˢ v)
-              (λ { (c , hc , pair) → ⊥*-rec (absent ∣ c , hc ∣♯) }) first)
+            same : ⟨ ¬̃ (∃̄[ c ∶ S ] c ∈ˢ p) ⟩♯ → (q : S) → ⟨ q ∈ˢ A ⟩♯ → ⟨ p ≈ˢ q ⟩♯
+            same absent q hq = snd bounded p hp q hq (λ x y v first second → rec¬¬ (y ≈ˢ v)
+              (λ { (c , hc , pair) → ⊥*-rec (absent ∣ c , hc ∣¬¬) }) first)
 
         bound : ⟨ CardinalLE A ω ⟩♯
-        bound = byCases♯ nr (∃̃[ p ∶ S ] p ∈ˢ A) (CardinalLE A ω)
-          (λ nonempty → recΩ (CardinalLE A ω) (λ { (p , hp) → AtPoint.bound p hp }) nonempty)
-          λ absent → Subsingleton.bound A (λ p q hp hq → ⊥*-rec (absent ∣ p , hp ∣♯))
+        bound = byCases (∃̄[ p ∶ S ] p ∈ˢ A) (CardinalLE A ω)
+          (λ nonempty → rec¬¬ (CardinalLE A ω) (λ { (p , hp) → AtPoint.bound p hp }) nonempty)
+          λ absent → Subsingleton.bound A (λ p q hp hq → ⊥*-rec (absent ∣ p , hp ∣¬¬))
 
       result : ⟨ CountableBound ω X Y (Naturals.successor n) ⟩♯
       result A bounded = InFamily.bound A bounded
@@ -329,7 +327,7 @@ module FromTheory
           λ p hp q hq → antichain p (fst (fst (law p) hp)) q (fst (fst (law q) hq)))
 
       covered : (p : S) → ⟨ p ∈ˢ A ⟩♯
-        → ⟨ ∃̃[ n ∶ S ] (n ∈ˢ ω) ∧̃ ((n ∷ p ∷ []) ⊨ cardinalLEAt (suc zero) zero) ⟩♯
+        → ⟨ ∃̄[ n ∶ S ] (n ∈ˢ ω) ∧̃ ((n ∷ p ∷ []) ⊨ cardinalLEAt (suc zero) zero) ⟩♯
       covered p hp = snd (finite p hp)
 
     countable-chain-condition : ⟨ CountableChainCondition ω Order.carrier Order.relation Order.carrier ⟩♯
@@ -338,8 +336,8 @@ module FromTheory
       (λ p hp q hq agreeing → antichain p hp q hq
         (Order.common-extension p q (fst (positive p hp)) (fst (positive q hq)) agreeing))
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS (axioms Forcing.AxiomSyntax.choice) nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes (axioms Forcing.AxiomSyntax.choice) public

@@ -1,9 +1,10 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing; Ω♯Resizing )
+open import Base.Resizing using ( Ω♯Resizing )
+open import V.Description using ( Description )
 
-module K11.LCohen {ℓ : Level} (nr : NullResizing ℓ) (Ω♯r : Ω♯Resizing ℓ) where
+module K11.LCohen {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 
 open import FOL.ZFStructure using ( ZFStructure )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
@@ -16,8 +17,8 @@ import Forcing.CohenNotCH
 import K11.LGroundTheory
 import K11.LGeneric
 
-module Theory = K11.LGroundTheory {ℓ} nr Ω♯r using ( ordinaryZFC; module CohenFamily; module Ground; module Hartogs; module Naturals )
-module Ground = Theory.Ground using ( Carrier; structure; sheafS )
+module Theory = K11.LGroundTheory {ℓ} ds Ω♯r using ( ordinaryZFC; module CohenFamily; module Ground; module Hartogs; module Naturals )
+module Ground = Theory.Ground using ( Carrier; structure; describes )
 open ZFStructure Ground.structure using ( S )
 
 abstract
@@ -33,10 +34,10 @@ abstract
   second-hartogs-reading : second-hartogs ≡ Theory.Hartogs.hartogs first-hartogs
   second-hartogs-reading = refl
 
-private module NonCH = Forcing.CohenNotCH.FromZFC Ground.structure Theory.ordinaryZFC Ground.sheafS nr using ( first-hartogs; second-hartogs; module OnCardinal )
+private module NonCH = Forcing.CohenNotCH.FromZFC Ground.structure Theory.ordinaryZFC Ground.describes using ( first-hartogs; second-hartogs; module OnCardinal )
 private module NonCHκ = NonCH.OnCardinal second-hartogs using ( module Cohen; module AtGeneric )
 private module Cohen = NonCHκ.Cohen using ( base; base-positive; carrier; order; relation )
-module Generic = K11.LGeneric.OnPositiveOrder {ℓ} nr Ω♯r
+module Generic = K11.LGeneric.OnPositiveOrder {ℓ} ds Ω♯r
   Cohen.carrier Cohen.relation Cohen.carrier Cohen.order Cohen.base Cohen.base-positive using ( filter; generic; model; model-first-hartogs; model-hartogs-law; model-omega; model-omega-natural; model-ordinary-zfc; model-second-hartogs; module Hartogs; module Naturals )
 private module Conclusion = NonCHκ.AtGeneric Generic.filter Generic.generic using ( embedded-first-hartogs; embedded-second-hartogs; not-continuum-sentence; module Extension )
 private module FamilyCardinal = Theory.CohenFamily.OnCardinal second-hartogs using ( module AtGeneric )

@@ -1,16 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.NameChoices {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.NameChoices {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; _∧̇_; ∃̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; binary; binary-reading )
 open import Forcing.Names 𝒮 using ( Name; Support )
 open import Forcing.AtomicSyntax 𝒮 using ( Below; EqForce; MemForce )
@@ -26,13 +26,13 @@ import Forcing.NameConstruction
 import Forcing.Names
 
 open import Forcing.Extraction 𝒮 using ( rec≡ )
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-Selection : (B R z A W τ s p : S) → Ω♯⁺ ℓ
-Selection B R z A W τ s p = ∃̃[ t ∶ S ] Source B R z τ t p ∧̃ MinMember B R z A W p s t
+Selection : (B R z A W τ s p : S) → Ω♯ (ℓ-suc ℓ)
+Selection B R z A W τ s p = ∃̄[ t ∶ S ] Source B R z τ t p ∧̃ MinMember B R z A W p s t
 
 private
   i₀ i₁ i₂ i₃ i₄ i₅ i₆ i₇ i₈ : Fin 9
@@ -60,11 +60,11 @@ selection-reading B R z A W τ s p = binary-reading
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S)
-    → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+    → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a)))
   where
 
@@ -112,38 +112,38 @@ module WithOperations
       minimum-member : (p s t : S) → ⟨ Source B R z τ t p ⟩♯ → ⟨ MinMember B R z A W p s t ⟩♯
         → ⟨ MemForce B R z p s choiceRoot ⟩♯
       minimum-member p s t source minimum = Atomic.membership-entry p s choiceRoot p
-        (fst (fst (snd minimum))) ∣ A , fst minimum , supported ∣♯ (fst (fst (snd minimum)))
+        (fst (fst (snd minimum))) ∣ A , fst minimum , supported ∣¬¬ (fst (fst (snd minimum)))
         (subst ⟨_⟩♯ (sym (choice-root-entry s p))
-          (fst minimum , fst (fst (snd minimum)) , ∣ t , source , minimum ∣♯))
+          (fst minimum , fst (fst (snd minimum)) , ∣ t , source , minimum ∣¬¬))
         (ConditionOrder.reflexive order p (fst (fst (snd minimum))))
 
-      Witness : (y p : S) → Ω♯⁺ ℓ
-      Witness y p = ∃̃[ s ∶ S ] ∃̃[ t ∶ S ] EqForce B R z p y s ∧̃
+      Witness : (y p : S) → Ω♯ (ℓ-suc ℓ)
+      Witness y p = ∃̄[ s ∶ S ] ∃̄[ t ∶ S ] EqForce B R z p y s ∧̃
         (Source B R z τ t p ∧̃ MinMember B R z A W p s t)
 
       private
         source-lower : (t p q : S) → ⟨ p ∈ˢ B ⟩♯ → ⟨ Below B R z q p ⟩♯
           → ⟨ Source B R z τ t p ⟩♯ → ⟨ Source B R z τ t q ⟩♯
-        source-lower t p q hp hq = map♯ (λ { (c , entry , below) → c , entry ,
+        source-lower t p q hp hq = map¬¬ (λ { (c , entry , below) → c , entry ,
           fst hq , fst (snd hq) , ConditionOrder.transitive order q p c (fst hq) hp
             (snd (Names.name-entry B τ t c named-source entry)) (snd (snd hq)) (snd (snd below)) })
 
       member-density : (y p : S) → ⟨ MemForce B R z p y choiceRoot ⟩♯
         → ⟨ Conditions.Dense (Witness y) p ⟩♯
-      member-density y p member q hq = recΩ target
-        (λ { (r , children) → recΩ target
-          (λ { (s , weights) → recΩ target
+      member-density y p member q hq = rec¬¬ target
+        (λ { (r , children) → rec¬¬ target
+          (λ { (s , weights) → rec¬¬ target
             (λ { (c , hr , entry , hrc , equal) → follow r s c hr entry hrc equal }) weights }) children })
         (snd member q hq)
         where
-        target : Ω♯⁺ ℓ
-        target = ∃̃[ r ∶ S ] Below B R z r q ∧̃ Witness y r
+        target : Ω♯ (ℓ-suc ℓ)
+        target = ∃̄[ r ∶ S ] Below B R z r q ∧̃ Witness y r
         follow : (r s c : S) → ⟨ Below B R z r q ⟩♯ → ⟨ Entry s c choiceRoot ⟩♯
           → ⟨ Entry r c R ⟩♯ → ⟨ EqForce B R z r y s ⟩♯ → ⟨ target ⟩♯
-        follow r s c hr entry hrc equal = map♯
+        follow r s c hr entry hrc equal = map¬¬
           (λ { (t , source , minimum) → r , hr , ∣ s , ∣ t , equal ,
             source-lower t c r (fst (snd reading)) (fst hr , fst (snd hr) , hrc) source ,
             Minimum.minimum-lower A W s t c r (fst (snd reading))
-              (fst hr , fst (snd hr) , hrc) minimum ∣♯ ∣♯ }) (snd (snd reading))
+              (fst hr , fst (snd hr) , hrc) minimum ∣¬¬ ∣¬¬ }) (snd (snd reading))
           where
           reading = subst ⟨_⟩♯ (choice-root-entry s c) entry

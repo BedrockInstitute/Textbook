@@ -1,18 +1,17 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.AtomicBoolean {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.AtomicBoolean {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
+open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( sepSheaf; isSetHProp♯; isSheafHProp♯; ⟨_⟩♯; rec♯; module Connectives )
+  using ( sepSheaf; isSetHProp♯; isSheafHProp♯; ⟨_⟩♯; rec♯ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce )
 open import Forcing.AtomicLocality 𝒮 using ( ClosedNames )
@@ -25,20 +24,20 @@ import Forcing.AtomicLocality
 import Forcing.AtomicRegularity
 import Forcing.BooleanDensity
 import Forcing.Names
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
   (extensional : {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a ≡ b)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S)
-    → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+    → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   module Sets = Forcing.AtomicValueGraphs.WithSeparation 𝒮 extensional separate using ( equalityConditions; equalityConditions-bounded; equalityConditions-reading; membershipConditions; membershipConditions-bounded; membershipConditions-reading )
@@ -47,13 +46,13 @@ module WithOperations
   module Names = Forcing.Names.WithEquality 𝒮 reflect realize using ( name-entry; name-weights; support-closed; module WithOperations )
   module Supports = Names.WithOperations pairing unite using ( common-support )
 
-  module AtAlgebra (nr : NullResizing ℓ) (B : S) (L : Lattice B)
+  module AtAlgebra (B : S) (L : Lattice B)
     (Cm : Complement B L) (Kc : CodedComplete B L) (R : S)
     (reading : (p q : S) → Entry p q R ≡ ((p ∈ˢ B) ∧̃ ((q ∈ˢ B) ∧̃ (p ⊆ˢ q)))) where
 
     open Lattice L
     open CodedComplete Kc
-    module Density = Forcing.BooleanDensity 𝒮 nr reflect realize extensional B L Cm Kc using ( Nonzero; module AtRelation )
+    module Density = Forcing.BooleanDensity 𝒮 reflect realize extensional B L Cm Kc using ( Nonzero; module AtRelation )
     module Relation = Density.AtRelation R reading using ( below-nonzero; below-order; dense-bound; positive-below; module OnSet; module Order )
     module Regularity = Forcing.AtomicRegularity.AtOrder 𝒮 B R (fst ⊥ᴮ) Relation.Order.order using ( membership-dense; membership-lower; module ForNames )
 
@@ -104,7 +103,7 @@ module WithOperations
 
     name-equality-reading : (s t : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯ → (p : Pt B)
       → (p ≤ᴮ equality s t) ≡ EqForce B R (fst ⊥ᴮ) (fst p) s t
-    name-equality-reading s t hs ht p = rec♯ (_ , isSetHProp♯ ℓ (ℓ-suc ℓ) _ _) (λ P d → sepSheaf (isSheafHProp♯ {ℓ} {ℓ-suc ℓ}) P d _ _)
+    name-equality-reading s t hs ht p = rec♯ (_ , isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ) _ _) (λ P d → sepSheaf (isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ}) P d _ _)
       (λ { (A , hsA , htA , supported) → OnClosedNames.ForNames.equality-reading
         A (Names.support-closed B A supported) s t hsA htA
         (Names.name-weights B s hs) (Names.name-weights B t ht) p })

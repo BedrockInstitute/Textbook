@@ -1,17 +1,16 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.Resizing using ( NullResizing )
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.OrdinaryHartogs {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.OrdinaryHartogs {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯; ∣_∣♯; map♯; recΩ; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( isSheaf; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Coding 𝒮 using ( KPair; unary; unary-reading; binary; binary-reading )
 open import Forcing.FunctionSyntax 𝒮 using ( Relation; Injection; CardinalLE )
@@ -35,35 +34,35 @@ import Forcing.OrderTypeSyntax
 import Forcing.CardinalSyntax
 
 open import Forcing.Extraction 𝒮 using ( rec≡ )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 private module Types = Forcing.OrderTypeSyntax 𝒮 using ( OrderType )
 
 module FromTheory
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (models : ModelsZF) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+  (models : ModelsZF) (describes : isSheaf (ℓ-suc ℓ) S) where
 
-  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models sheafS using ( hasPair; hasPower; hasReplacement; hasSeparation; hasUnion )
-  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models sheafS using ( no-self-member; successor; successor-law; successor-spec; successor-unique; natural-unique )
-  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models sheafS nr using ( member-ordinal; successor-ordinal; trichotomy; union-ordinal )
+  private module Sets = Forcing.OrdinaryOperations.FromTheory 𝒮 reflect models describes using ( hasPair; hasPower; hasReplacement; hasSeparation; hasUnion )
+  private module Naturals = Forcing.OrdinaryNaturals.FromTheory 𝒮 reflect realize models describes using ( no-self-member; successor; successor-law; successor-spec; successor-unique; natural-unique )
+  private module Ordinals = Forcing.OrdinaryOrdinals.FromTheory 𝒮 reflect realize models describes using ( member-ordinal; successor-ordinal; trichotomy; union-ordinal )
   private module Equality = Forcing.PairProperties.WithEquality 𝒮 reflect realize using ( kPair-injective; module WithPairing )
   private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair )
   private module Products = Forcing.Products.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion Sets.hasPower using ( cartesian; cartesian-reading )
   private module Operations = Forcing.GraphOperations.WithOperations 𝒮 reflect realize Sets.hasPair Sets.hasSeparation Sets.hasUnion using ( union; union-reading )
-  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models sheafS using ( compose; inclusion; restrict )
-  private module Realizations = Forcing.OrdinalInjection.FromTheory 𝒮 reflect realize models sheafS using ( module On )
-  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models sheafS nr using ( module On )
-  private module Inverses = Forcing.OrderTypeFunctions.FromTheory 𝒮 reflect realize models sheafS nr using ( inverse-injection )
+  private module Functions = Forcing.SetFunctions.FromTheory 𝒮 reflect realize models describes using ( compose; inclusion; restrict )
+  private module Realizations = Forcing.OrdinalInjection.FromTheory 𝒮 reflect realize models describes using ( module On )
+  private module Collapses = Forcing.WellOrderCollapse.FromTheory 𝒮 reflect realize models describes using ( module On )
+  private module Inverses = Forcing.OrderTypeFunctions.FromTheory 𝒮 reflect realize models describes using ( inverse-injection )
 
   not-injection : (H A : S) → ⟨ Hartogs H A ⟩♯ → ⟨ CardinalLE H A ⇒̃ ⊥̃ ⟩♯
   not-injection H A law injection = Naturals.no-self-member H (snd (snd law H (fst law)) injection)
 
   hartogs-cardinal : (H A : S) → ⟨ Hartogs H A ⟩♯ → ⟨ Forcing.CardinalSyntax.Cardinal 𝒮 H ⟩♯
-  hartogs-cardinal H A law = fst law , λ α member incoming → recΩ ⊥̃
-    (λ { (F , first) → recΩ ⊥̃
+  hartogs-cardinal H A law = fst law , λ α member incoming → rec¬¬ ⊥̃
+    (λ { (F , first) → rec¬¬ ⊥̃
       (λ { (G , second) → not-injection H A law (Functions.compose H α A F G first second) })
       (fst (snd law α (Ordinals.member-ordinal H α (fst law) member)) member) }) incoming
 
@@ -106,16 +105,16 @@ module FromTheory
         ∙ successor-value-reading (suc (suc zero)) (suc zero) zero (t ∷ q ∷ A ∷ [])
 
       value-unique : (q s t : S) → ⟨ SuccessorValue A q s ⟩♯ → ⟨ SuccessorValue A q t ⟩♯ → ⟨ s ≈ˢ t ⟩♯
-      value-unique q s t hs ht = recΩ (s ≈ˢ t)
-        (λ { (D , relations) → recΩ (s ≈ˢ t)
-          (λ { (W , types) → recΩ (s ≈ˢ t)
+      value-unique q s t hs ht = rec¬¬ (s ≈ˢ t)
+        (λ { (D , relations) → rec¬¬ (s ≈ˢ t)
+          (λ { (W , types) → rec¬¬ (s ≈ˢ t)
             (λ { (α , pair , subset , order , type , successor) → compare D W α pair order type successor }) types }) relations }) hs
         where
         compare : (D W α : S) → ⟨ KPair q D W ⟩♯ → ⟨ WellOrder D W ⟩♯
           → ⟨ Types.OrderType D W α ⟩♯ → ⟨ Successor α s ⟩♯ → ⟨ s ≈ˢ t ⟩♯
-        compare D W α pair order type successor = recΩ (s ≈ˢ t)
-          (λ { (E , relations) → recΩ (s ≈ˢ t)
-            (λ { (V , types) → recΩ (s ≈ˢ t)
+        compare D W α pair order type successor = rec¬¬ (s ≈ˢ t)
+          (λ { (E , relations) → rec¬¬ (s ≈ˢ t)
+            (λ { (V , types) → rec¬¬ (s ≈ˢ t)
               (λ { (β , pairEV , subset , otherOrder , otherType , otherSuccessor) →
                 let equal = Equality.kPair-injective q D W E V pair pairEV
                     same = Collapses.On.order-type-unique D W order α β type
@@ -128,20 +127,20 @@ module FromTheory
           (subst ⟨_⟩♯ (valueFormula-reading s q) hs) (subst ⟨_⟩♯ (valueFormula-reading t q) ht))
       successors = ℩ successorsSupplier
 
-      successors-reading : (t : S) → (t ∈ˢ successors) ≡ (∃̃[ q ∶ S ] (q ∈ˢ codes) ∧̃ SuccessorValue A q t)
+      successors-reading : (t : S) → (t ∈ˢ successors) ≡ (∃̄[ q ∶ S ] (q ∈ˢ codes) ∧̃ SuccessorValue A q t)
       successors-reading t = ℩-spec successorsSupplier t
-        ∙ cong (λ P → ∃̃[ q ∶ S ] (q ∈ˢ codes) ∧̃ P q) (funExt (valueFormula-reading t))
+        ∙ cong (λ P → ∃̄[ q ∶ S ] (q ∈ˢ codes) ∧̃ P q) (funExt (valueFormula-reading t))
 
       value-ordinal : (q t : S) → ⟨ SuccessorValue A q t ⟩♯ → ⟨ Ordinal t ⟩♯
-      value-ordinal q t = recΩ (Ordinal t)
-        (λ { (D , relations) → recΩ (Ordinal t)
-          (λ { (W , types) → recΩ (Ordinal t)
+      value-ordinal q t = rec¬¬ (Ordinal t)
+        (λ { (D , relations) → rec¬¬ (Ordinal t)
+          (λ { (W , types) → rec¬¬ (Ordinal t)
             (λ { (α , pair , subset , order , type , successor) →
               subst (λ v → ⟨ Ordinal v ⟩♯) (sym (Naturals.successor-unique α t successor))
                 (Ordinals.successor-ordinal α (fst type)) }) types }) relations })
 
       successors-ordinal : (t : S) → ⟨ t ∈ˢ successors ⟩♯ → ⟨ Ordinal t ⟩♯
-      successors-ordinal t member = recΩ (Ordinal t)
+      successors-ordinal t member = rec¬¬ (Ordinal t)
         (λ { (q , hq , value) → value-ordinal q t value }) (subst ⟨_⟩♯ (successors-reading t) member)
 
     number : S
@@ -154,46 +153,46 @@ module FromTheory
       code-in : (D W q : S) → ⟨ KPair q D W ⟩♯ → ⟨ D ⊆ˢ A ⟩♯
         → ⟨ WellOrder D W ⟩♯ → ⟨ Relation D D W ⟩♯ → ⟨ q ∈ˢ codes ⟩♯
       code-in D W q pair subset order typed = subst ⟨_⟩♯ (sym (codes-reading q))
-        (member , ∣ D , ∣ W , pair , subset , order ∣♯ ∣♯)
+        (member , ∣ D , ∣ W , pair , subset , order ∣¬¬ ∣¬¬)
         where
         relation-subset : ⟨ W ⊆ˢ X ⟩♯
         relation-subset p hp = subst ⟨_⟩♯ (sym (Products.cartesian-reading A A p))
-          (map♯ (λ { (x , values) → x , subset x (recΩ (x ∈ˢ D)
+          (map¬¬ (λ { (x , values) → x , subset x (rec¬¬ (x ∈ˢ D)
               (λ { (y , hx , hy , pairXY) → hx }) values) ,
-            map♯ (λ { (y , hx , hy , pairXY) → y , subset y hy , pairXY }) values }) (typed p hp))
+            map¬¬ (λ { (y , hx , hy , pairXY) → y , subset y hy , pairXY }) values }) (typed p hp))
 
         member : ⟨ q ∈ˢ space ⟩♯
         member = subst ⟨_⟩♯ (sym (Products.cartesian-reading P Q q))
           ∣ D , subst ⟨_⟩♯ (sym (℩-spec (Sets.hasPower A) D)) subset ,
-            ∣ W , subst ⟨_⟩♯ (sym (℩-spec (Sets.hasPower X) W)) relation-subset , pair ∣♯ ∣♯
+            ∣ W , subst ⟨_⟩♯ (sym (℩-spec (Sets.hasPower X) W)) relation-subset , pair ∣¬¬ ∣¬¬
 
     forward : (α : S) → ⟨ Ordinal α ⟩♯ → ⟨ CardinalLE α A ⟩♯ → ⟨ α ∈ˢ number ⟩♯
-    forward α ordinal = recΩ (α ∈ˢ number) build
+    forward α ordinal = rec¬¬ (α ∈ˢ number) build
       where
       build : Σ[ F ∶ S ] ⟨ Injection α A F ⟩♯ → ⟨ α ∈ˢ number ⟩♯
       build (F , injection) = subst ⟨_⟩♯ (sym (Operations.union-reading successors α))
         ∣ Naturals.successor α , subst ⟨_⟩♯ (sym (successors-reading (Naturals.successor α)))
           ∣ q , code-in Image.image Image.order q pair Image.image-subset Image.well-order Image.order-typed ,
             ∣ Image.image , ∣ Image.order , ∣ α , pair , Image.image-subset , Image.well-order ,
-              Image.order-type , Naturals.successor-law α ∣♯ ∣♯ ∣♯ ∣♯ ,
-          subst ⟨_⟩♯ (sym (Naturals.successor-spec α α)) ∣ inr (realize α α refl) ∣♯ ∣♯
+              Image.order-type , Naturals.successor-law α ∣¬¬ ∣¬¬ ∣¬¬ ∣¬¬ ,
+          subst ⟨_⟩♯ (sym (Naturals.successor-spec α α)) ∣ inr (realize α α refl) ∣¬¬ ∣¬¬
         where
         module Image = Realizations.On α A F ordinal injection using ( image; image-subset; order; order-type; order-typed; well-order )
         q = Pairing.ordered Image.image Image.order
         pair = Pairing.ordered-pair Image.image Image.order
 
     backward : (α : S) → ⟨ Ordinal α ⟩♯ → ⟨ α ∈ˢ number ⟩♯ → ⟨ CardinalLE α A ⟩♯
-    backward α ordinal member = recΩ (CardinalLE α A)
-      (λ { (t , ht , member) → recΩ (CardinalLE α A)
+    backward α ordinal member = rec¬¬ (CardinalLE α A)
+      (λ { (t , ht , member) → rec¬¬ (CardinalLE α A)
         (λ { (q , hq , value) → below q t value member }) (subst ⟨_⟩♯ (successors-reading t) ht) })
       (subst ⟨_⟩♯ (Operations.union-reading successors α) member)
       where
       below : (q t : S) → ⟨ SuccessorValue A q t ⟩♯ → ⟨ α ∈ˢ t ⟩♯ → ⟨ CardinalLE α A ⟩♯
-      below q t value member = recΩ (CardinalLE α A)
-        (λ { (D , relations) → recΩ (CardinalLE α A)
-          (λ { (W , types) → recΩ (CardinalLE α A)
-            (λ { (β , pair , subset , order , type , successor) → recΩ (CardinalLE α A)
-              (λ { (inl smaller) → recΩ (CardinalLE α A)
+      below q t value member = rec¬¬ (CardinalLE α A)
+        (λ { (D , relations) → rec¬¬ (CardinalLE α A)
+          (λ { (W , types) → rec¬¬ (CardinalLE α A)
+            (λ { (β , pair , subset , order , type , successor) → rec¬¬ (CardinalLE α A)
+              (λ { (inl smaller) → rec¬¬ (CardinalLE α A)
                 (λ { (F , injection) → Functions.restrict α β A F
                   (ordinal-transitive β (fst type) α smaller) injection })
                 (Inverses.inverse-injection D W β A order subset type)
@@ -219,11 +218,11 @@ module FromTheory
   cardinal-above α ordinal = snd (snd (hartogs-law α) α ordinal)
     (Functions.inclusion α α (λ x hx → hx)) , hartogs-cardinal (hartogs α) α (hartogs-law α)
 
-  hasHartogs : (A : S) → ⟨ ∃̃[ H ∶ S ] Hartogs H A ⟩♯
-  hasHartogs A = ∣ hartogs A , hartogs-law A ∣♯
+  hasHartogs : (A : S) → ⟨ ∃̄[ H ∶ S ] Hartogs H A ⟩♯
+  hasHartogs A = ∣ hartogs A , hartogs-law A ∣¬¬
 
-module FromZFC (model : OrdinaryZFC) (sheafS : isSheaf ℓ S) (nr : NullResizing ℓ) where
+module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes; axioms )
   open FromTheory equality-reflects equality-realizes
-    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) sheafS nr public
+    (λ axiom → axioms (Forcing.AxiomSyntax.zf axiom)) describes public

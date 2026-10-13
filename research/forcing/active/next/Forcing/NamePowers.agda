@@ -1,28 +1,28 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.NamePowers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module Forcing.NamePowers {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; con; var; _∈̇_; _≐_; _∧̇_; _⇒̇_; ∀̇_ )
-open import FOL.Semantics 𝒮 (sheafTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
+open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
+open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec; _⊆ˢ_ )
 open import Forcing.Coding 𝒮 using ( Entry; entryAt; unary; unary-reading; instantiate; instantiate-reading; Fits )
 open import Forcing.Names 𝒮 using ( Name; Support )
 open import Forcing.NameSeparations 𝒮 using ( Source; sourceAt )
 open import Forcing.Products 𝒮 using ( Product )
 import Forcing.NameConstruction
 import Forcing.Products
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ}
 open At S id using ( _⊨_ )
 
-SubName : (B R z t s : S) → Ω♯⁺ ℓ
+SubName : (B R z t s : S) → Ω♯ (ℓ-suc ℓ)
 SubName B R z t s = ∀̃[ a ∶ S ] ∀̃[ b ∶ S ] Entry a b s ⇒̃ Source B R z t a b
 
 subNameAt : ∀ {n} → (B R z t s : Fin n) → Formula S n
@@ -65,11 +65,11 @@ power-reading B R z t K b s p = cong ((p ≈ˢ b) ∧̃_)
 module WithOperations
   (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y)
   (realize : (x y : S) → x ≡ y → ⟨ x ≈ˢ y ⟩♯)
-  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̃ (x ≈ˢ v))))
+  (pairing : (u v : S) → isContr (SetOf (λ x → (x ≈ˢ u) ∨̄ (x ≈ˢ v))))
   (separate : (a : S) (φ : Formula S 1)
     → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨ φ))))
   (unite : (a : S)
-    → isContr (SetOf (λ x → ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
+    → isContr (SetOf (λ x → ∃̄[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y))))
   (power : (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))) where
 
   private module Construction = Forcing.NameConstruction.WithOperations 𝒮 reflect realize pairing separate unite power using ( comprehend; entry-reading; name-comprehension; adjoin; adjoin-right; adjoin-support )
@@ -91,7 +91,7 @@ module WithOperations
     pool-member-name : (A : S) → ⟨ Support B A ⟩♯ → (s : S)
       → ⟨ s ∈ˢ pool A ⟩♯ → ⟨ Name B s ⟩♯
     pool-member-name A supported s member = ∣ poolSupport A ,
-      Construction.adjoin-right A (pool A) s member , pool-supported A supported ∣♯
+      Construction.adjoin-right A (pool A) s member , pool-supported A supported ∣¬¬
 
     pool-intro : (A s : S) → ((q : S) → ⟨ q ∈ˢ s ⟩♯ → ⟨ Product A B q ⟩♯)
       → ⟨ s ∈ˢ pool A ⟩♯

@@ -1,17 +1,15 @@
 {-# OPTIONS --cubical --safe --guardedness #-}
 
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import Base.Resizing using ( NullResizing )
+open import Base.DoubleNegationSheaf using ( Ω♯ )
 open import FOL.ZFStructure using ( ZFStructure )
 
-module Forcing.OneCondition {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) (nr : NullResizing ℓ) where
+module Forcing.OneCondition {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
-open import FOL.ZFStructure using ( sheafTruth )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; module Connectives )
+open import FOL.ZFStructure using ( stableTruth )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine )
 open import Forcing.AxiomSyntax using ( Sentence; zfcSentence )
-open import Forcing.ClassicalSheaf using ( stable♯ )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.Doctrine.Frame using ( Site; Filter; oneSite; oneFrame )
 open import Forcing.Doctrine.Realize using ( sheafLogic )
@@ -20,9 +18,9 @@ import Forcing.Doctrine.Regular
 import Forcing.Doctrine.Generic
 import Forcing.Doctrine.Quotient
 open import Cubical.Data.Unit using ( tt* )
+open import Forcing.Stable using ( ⊤̃; stable; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
-open Connectives {ℓ} {ℓ-suc ℓ} using ( ⊤̃ )
 
 private
   ι₀ : ⊥₀ → S
@@ -32,11 +30,11 @@ private
   frame = oneFrame (sheafLogic ℓ) S ι₀ _∈ˢ_ _≈ˢ_
   module D = Forcing.Doctrine.Regular frame using ( Reg; Neg; neg-in; neg-out )
   module GP = Forcing.Doctrine.Generic frame using ( Meets )
-  module Agree = FOL.Semantics.Agree 𝒮 (sheafTruth (ZFStructure.S 𝒮)) ⊥₀ ι₀ using ( agree; look )
-  module Pure = FOL.Semantics.At 𝒮 (sheafTruth (ZFStructure.S 𝒮)) ⊥₀ ι₀ using ( _⊨_ )
+  module Agree = FOL.Semantics.Agree 𝒮 (stableTruth (ZFStructure.S 𝒮)) ⊥₀ ι₀ using ( agree; look )
+  module Pure = FOL.Semantics.At 𝒮 (stableTruth (ZFStructure.S 𝒮)) ⊥₀ ι₀ using ( _⊨_ )
 
-  reg : (A : Ω♯⁺ ℓ) → D.Reg (λ _ → A)
-  reg A = (λ _ _ _ x → x) , λ _ h → stable♯ nr A λ k → ⊥*-rec (h tt* tt* λ _ _ a → ⊥₀-rec (k a))
+  reg : (A : Ω♯ (ℓ-suc ℓ)) → D.Reg (λ _ → A)
+  reg A = (λ _ _ _ x → x) , λ _ h → stable A λ k → ⊥*-rec (h tt* tt* λ _ _ a → ⊥₀-rec (k a))
 
   𝒻 : Filter (sheafLogic ℓ) (Site.Below site)
   𝒻 = record { G = λ _ → ⊤̃ ; G-pos = λ _ → tt* ; G-inh = λ h → h tt* tt* ; G-dir = λ _ _ h → h tt* tt* tt* tt* }
@@ -51,15 +49,15 @@ private
   module I = FT.Into 𝒮 ι₀ using ( forcing-theorem; module Sur )
   module H₁ = Hyperdoctrine FT.H₁.forcing using ( ⊤; _≤_; ⟦_⟧ )
 
-  gt≡ : (A : Ω♯⁺ ℓ) → A ≡ Gt (λ _ → A)
-  gt≡ A = Ω♯⁺≡ (λ a → gt-in {f = λ _ → A} λ H → H tt* tt* a) λ t → stable♯ nr A λ k → gt-out {f = λ _ → A} t λ _ _ a → k a
+  gt≡ : (A : Ω♯ (ℓ-suc ℓ)) → A ≡ Gt (λ _ → A)
+  gt≡ A = Ω♯≡ (λ a → gt-in {f = λ _ → A} λ H → H tt* tt* a) λ t → stable A λ k → gt-out {f = λ _ → A} t λ _ _ a → k a
 
 identity : I.Sur.StrongHom
 identity = record { g = λ x → x ; g-con = λ () ; g-∈ = λ x y → gt≡ (x ∈ˢ y) ; g-≈ = λ x y → gt≡ (x ≈ˢ y)
-                  ; g-onto = λ y → ∣ y , refl ∣♯ }
+                  ; g-onto = λ y → ∣ y , refl ∣¬¬ }
 
 transfer : (φ : Sentence) → Gt (H₁.⟦ φ ⟧ .fst (Agree.look [])) ≡ (Pure._⊨_ [] φ)
-transfer φ = I.forcing-theorem nr identity φ (Agree.look []) ∙ Agree.agree φ []
+transfer φ = I.forcing-theorem identity φ (Agree.look []) ∙ Agree.agree φ []
 
 valid→true : (φ : Sentence) → H₁.⊤ H₁.≤ H₁.⟦ φ ⟧ → ⟨ Pure._⊨_ [] φ ⟩♯
 valid→true φ v = subst ⟨_⟩♯ (transfer φ) (gt-in {f = H₁.⟦ φ ⟧ .fst (Agree.look [])} λ H → H tt* tt* (v (Agree.look []) tt* tt*))
