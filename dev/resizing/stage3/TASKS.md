@@ -694,3 +694,24 @@ in a semantics-free preview at 1280 and 390 px (en, light); defect 3 fixed in `s
 - `isSheaf⁺` is not restored (owner, 2026-10-13): a concept gets its own name only when it is used
   often and its arguments cannot simply be written or inferred. `isSheaf (ℓ-suc ℓ) X` occurs in 10
   code lines (Base.Resizing 6, Base.InternalClassical 3, V.Description 1).
+
+### 21.5 Option C, C' and the strong/weak marks (owner, 2026-10-13)
+
+- Option C adopted (two forms in code, one logic in the exposition: the stable reading is the logic
+  of set theory, the sheaf reading is the strong form a construction provides). Option D (all
+  strong) is recorded in dev/findings (`principles/strong-reading-under-description.md`, probe
+  `StrongReadingV.agda`, commit 46e08dc5).
+- C': the theory of ordinals and rank moves to V regardless of C/D (it is about V♯, not L):
+  transitive sets and `IsOrd` from `L.Constructible`, `L.Ordinal`, `L.Ordinal.Linear`, `L.Rank`
+  become V chapters before `V.Description`; the least ordinal as data (`describeLeastOrd`, the
+  generic part of `L.Stage`) moves to `V.Description`.
+- Marks (scheme 1): a tilde marks the strong form (sheafification), a bar marks the weak form
+  (¬¬-closure), on exactly the notions that differ: `∨̃`/`∨̄`, `∃̃`/`∃̄`, satisfaction `⊨̃`/`⊨̄`,
+  semantic brackets `⟦_⟧̃`/`⟦_⟧̄`, structures `𝒮̃ᵥ`/`𝒮̄ᵥ` and `𝒮̃ʟ`/`𝒮̄ʟ` (strong side renamed too,
+  for symmetry). `∧̃ ⇒̃ ¬̃ ∀̃` are shared (the same function in both forms). Truth-value types stay
+  `Ω♯⁺ ℓ` and `Ω♯ (ℓ-suc ℓ)`. The `Stable.` prefixes and chapter-local aliases (`SV.stable∈`,
+  `⊨ᵐ`) go. Outcrop must render every mark exactly above its base (owner: `⊨̃` and `⟧̃` do not
+  without special handling): extend the operator font and the grapheme wrapper.
+- Order: W1 Outcrop rendering (with the choice between U+0304 and U+0305 for the bar) in parallel
+  with W2 (C'); then W3 the renames; W4 the option-C prose (Base chapters 1 and 2 from the reviewed
+  draft, then the other chapters' wording); then M7 re-measurement and acceptance; then M8.
