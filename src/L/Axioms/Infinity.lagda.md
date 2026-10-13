@@ -33,7 +33,7 @@ import FOL.ZFModel
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ω; ω→; ω← )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL )
-open import L.Ordinal {ℓ} Ω♯r using ( suc-ord; ω-ord )
+open import V.Ordinal {ℓ} Ω♯r using ( suc-ord; ω-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( uniqueL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )

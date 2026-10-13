@@ -44,7 +44,7 @@ open import L.Coding.Closure {ℓ} Ω♯r
 open import L.Coding.CodeConstructibility {ℓ} Ω♯r using ( key; codeL; codeTmL; closure-inv )
 open import L.Coding.SubformulaClosure {ℓ} Ω♯r using ( clo )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
-open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
+open import V.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 ```
 
 <!--en-->

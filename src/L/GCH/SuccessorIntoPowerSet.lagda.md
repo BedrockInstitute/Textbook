@@ -47,10 +47,10 @@ import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; foundationV )
 open import V.Presentation {ℓ} Ω♯r using ( extract⟪⟫ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; isTransV; nullIsTransV; isTransVₚ; mem-ord )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; IsOrd; isTransV; nullIsTransV; isTransVₚ; isSheafL; L≡; _⊨_; module Stable )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+  using ( 𝒮ʟ; isSheafL; L≡; _⊨_; module Stable )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; SuccCardL )
 open import L.InjectionComposition {ℓ} ds Ω♯r using ( appC; appC-adequate; inclusion-coded; injl-trans; module Relation )

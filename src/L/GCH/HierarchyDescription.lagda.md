@@ -40,9 +40,9 @@ import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; trunc; sep; ∈-induction; extensionality )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; sucV; ω )
 open import V.Coding {ℓ} Ω♯r using ( pr )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; #∈ω )
 open import L.Constructible {ℓ} Ω♯r using
-  ( 𝒮ʟ; isL; IsOrd; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; _⊨_; abs₀ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; #∈ω )
+  ( 𝒮ʟ; isL; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; _⊨_; abs₀ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; Lset-suc )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL-fst )
 open import L.Coding.Expressions {ℓ} Ω♯r using

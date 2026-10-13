@@ -43,11 +43,11 @@ open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ⁅_,_⁆; pair→; pair←; ⁅_⁆s; ⋃_; ⋃→; ⋃←; sucV; ∈sucV→; self∈sucV; sett-out; pair-singleton )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∅-ord; suc-ord; bound2 )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-trans
+  using ( 𝒮ʟ; isL; nullIsL; isL-trans; Lset; Lset-trans
         ; 𝒟ₒ; 𝒟ₒ-intro; Lset-in; Lset-out; Lset⊆𝒟ₒ
         ; Lset-mono; Lset→isL )
-open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; suc-ord; bound2 )
 ```
 
 <!--en-->

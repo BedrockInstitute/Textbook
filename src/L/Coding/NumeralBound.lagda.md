@@ -31,9 +31,9 @@ module L.Coding.NumeralBound {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; #_; sucV )
-open import L.Constructible {ℓ} Ω♯r using ( IsOrd; Lset; Lset-mono )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; numeral-ord )
+open import L.Constructible {ℓ} Ω♯r using ( Lset; Lset-mono )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
-open import L.Ordinal {ℓ} Ω♯r using ( numeral-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 ```
 

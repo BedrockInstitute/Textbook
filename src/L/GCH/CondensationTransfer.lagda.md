@@ -36,9 +36,9 @@ open import FOL.Syntax using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ∃̇
 open import FOL.Manipulation.ConstantMapping using ( mapFo; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; sucV )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord )
 open import L.Constructible {ℓ} Ω♯r using
-  ( IsOrd; isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
+  ( isL; Lset; Lset-out; Lset-mono; Lset→isL; 𝒟ₒ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc; ord∈Lset→∈ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
 open import L.GCH.SkolemHull {ℓ} Ω♯r using

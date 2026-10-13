@@ -29,7 +29,7 @@ module L.Constructible {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; nullΠ; null∧; Ω♯⁺; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯
+  using ( isNull; Ω♯⁺; Ω♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯
         ; isSheaf; glueSheaf; glueSheaf-β; sepSheaf )
 open import FOL.ZFStructure
   using ( ZFStructure; sheafTruth; sheafUniform; stableTruth; stableUniform; module TruthView; _↾_ )
@@ -37,25 +37,27 @@ open import FOL.Syntax using ( Formula )
 import FOL.Absoluteness
 import V.Description
 open import V.Hierarchy {ℓ}
-  using ( V♯; trunc; 𝒮ᵥ; isSheafV♯; ∈-rec; ∈-rec-eq; ∈-induction; isProp∈ᵗ )
+  using ( V♯; trunc; 𝒮ᵥ; isSheafV♯; ∈-rec; ∈-rec-eq; ∈-induction )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
+open import V.Constructions {ℓ} Ω♯r using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
+open import V.Ordinal {ℓ} Ω♯r using ( isTransV; isTransVₚ; nullIsTransV; setUnion-trans; IsOrd )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 ```
 
 <!--en-->
-## Definable subsets and transitive sets
+## Definable subsets
 
-A stage of the constructible hierarchy collects the subsets that the preceding stages define. Whether the stages are transitive depends on the operator `DefOf.Def`{.Agda} of the definability chapter and on the closure of transitivity under unions. We prepare these facts first, and the last section also needs `isoToIsEquiv`{.Agda} to show that the constructible sets form a sheaf.
+A stage of the constructible hierarchy collects the subsets that the preceding stages define. Whether the stages are transitive depends on the operator `DefOf.Def`{.Agda} of the definability chapter, and on the transitive sets of the chapter on ordinals, whose unions of small families are transitive (`setUnion-trans`{.Agda}). We prepare the definable subsets first, and the last section also needs `isoToIsEquiv`{.Agda} to show that the constructible sets form a sheaf.
 <!--zh-->
-## 可定义子集与传递集
+## 可定义子集
 
-可构造层级的一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}所定义的子集。各[层]{.term-ref #stage}是否传递，取决于可定义性一章的算子 `DefOf.Def`{.Agda}，以及传递性对并的封闭。我们先准备这些事实；最后一节还要用 `isoToIsEquiv`{.Agda} 来证明可构造集合构成一个[层]{.term-ref #sheaf}。
+可构造层级的一[层]{.term-ref #stage}收集前面各[层]{.term-ref #stage}所定义的子集。各[层]{.term-ref #stage}是否传递，取决于可定义性一章的算子 `DefOf.Def`{.Agda}，以及序数一章的传递集：传递集的小族之并是传递的 (`setUnion-trans`{.Agda})。我们先准备可定义子集；最后一节还要用 `isoToIsEquiv`{.Agda} 来证明可构造集合构成一个[层]{.term-ref #sheaf}。
 <!--ja-->
-## 定義可能部分集合と推移的集合
+## 定義可能部分集合
 
-構成可能階層の一つの段階は、先行する段階が定義する部分集合を集める。段階が推移的であるかどうかは、定義可能性の章の作用素 `DefOf.Def`{.Agda} と、推移性が和集合で保たれることによる。まずこれらの事実を用意する。最後の節では、構成可能な集合が層をなすことを示すために `isoToIsEquiv`{.Agda} も使う。
+構成可能階層の一つの段階は、先行する段階が定義する部分集合を集める。段階が推移的であるかどうかは、定義可能性の章の作用素 `DefOf.Def`{.Agda} と、順序数の章の推移的集合による。推移的集合の小さな族の和集合は推移的である (`setUnion-trans`{.Agda})。まず定義可能部分集合を用意する。最後の節では、構成可能な集合が層をなすことを示すために `isoToIsEquiv`{.Agda} も使う。
 <!--/-->
+
 
 ```agda
 open import Cubical.Foundations.Isomorphism using ( isoToIsEquiv )
@@ -88,71 +90,6 @@ open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 ```
 
 <!--en-->
-**Definition** (`isTransV`{.Agda}) A set `A`{.Agda} is transitive when every member of a member of `A`{.Agda} is a member of `A`{.Agda}. This is `Transitive`{.Agda} at the class of members of `A`{.Agda}. It lives at level `ℓ-suc ℓ`{.Agda}, because it quantifies over the carrier.
-<!--zh-->
-**定义** (`isTransV`{.Agda}) 集合 `A`{.Agda} 是传递的，当且仅当 `A`{.Agda} 的成员的每个成员都是 `A`{.Agda} 的成员。这就是 `Transitive`{.Agda} 在 `A`{.Agda} 的成员所成之类上的实例。它位于等级 `ℓ-suc ℓ`{.Agda}，因为它对载体量化。
-<!--ja-->
-**定義** (`isTransV`{.Agda}) 集合 `A`{.Agda} が推移的であるとは、`A`{.Agda} の成員の成員がすべて `A`{.Agda} の成員であることをいう。これは `A`{.Agda} の成員のクラスでの `Transitive`{.Agda} である。台について量化するので、レベル `ℓ-suc ℓ`{.Agda} にある。
-<!--/-->
-
-```agda
-isTransV : S → Type (ℓ-suc ℓ)
-isTransV A = Transitive (λ x → (x ∈ˢ A) .fst)
-```
-
-<!--en-->
-**Lemma** (`isPropIsTransV`{.Agda}) Transitivity is a proposition. Two proofs have the same conclusion `y ∈ᵗ A`{.Agda} at every pair of memberships, and a membership is a proposition by `isProp∈ᵗ`{.Agda}.
-<!--zh-->
-**引理** (`isPropIsTransV`{.Agda}) 传递性是命题。两个证明在每对成员关系处的结论都是同一个 `y ∈ᵗ A`{.Agda}，而成员关系由 `isProp∈ᵗ`{.Agda} 是命题。
-<!--ja-->
-**補題** (`isPropIsTransV`{.Agda}) 推移性は命題である。二つの証明は、帰属関係の各組で同じ結論 `y ∈ᵗ A`{.Agda} をもち、帰属関係は `isProp∈ᵗ`{.Agda} により命題である。
-<!--/-->
-
-```agda
-isPropIsTransV : (A : S) → isProp (isTransV A)
-isPropIsTransV A p q i {x} {y} y∈x x∈A = isProp∈ᵗ y A (p y∈x x∈A) (q y∈x x∈A) i
-```
-
-<!--en-->
-**Construction** (`isTransVₚ`{.Agda}) We package transitivity as a proposition of level `ℓ-suc ℓ`{.Agda}, so that nullness can be stated for it.
-<!--zh-->
-**构造** (`isTransVₚ`{.Agda}) 我们把传递性打包成等级 `ℓ-suc ℓ`{.Agda} 的命题，以便陈述它的零化性。
-<!--ja-->
-**構成** (`isTransVₚ`{.Agda}) 推移性をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめ、その零化性を述べられるようにする。
-<!--/-->
-
-```agda
-isTransVₚ : S → hProp (ℓ-suc ℓ)
-isTransVₚ A = isTransV A , isPropIsTransV A
-```
-
-<!--en-->
-**Lemma** (`nullIsTransV`{.Agda}) Transitivity is a null proposition. Let an irrefutable proposition `P`{.Agda} and a proof of transitivity for each point of `P`{.Agda} be given. For fixed memberships, the conclusion `y ∈ˢ A`{.Agda} is null, because membership is, and it follows by gluing along `P`{.Agda}.
-<!--zh-->
-**引理** (`nullIsTransV`{.Agda}) 传递性是零化命题。给定不可反驳命题 `P`{.Agda}，以及 `P`{.Agda} 的每个点处的传递性证明。对固定的成员关系，结论 `y ∈ˢ A`{.Agda} 是零化命题，因为成员关系是，所以它沿 `P`{.Agda} 粘合而得。
-<!--ja-->
-**補題** (`nullIsTransV`{.Agda}) 推移性は零化命題である。反論不能な命題 `P`{.Agda} と、`P`{.Agda} の各点での推移性の証明が与えられたとする。帰属関係を固定すると結論 `y ∈ˢ A`{.Agda} は零化命題である。帰属関係がそうだからであり、`P`{.Agda} に沿った貼り合わせから従う。
-<!--/-->
-
-```agda
-nullIsTransV : (A : S) → isNull ℓ (isTransVₚ A)
-nullIsTransV A P d f {x} {y} y∈x x∈A = (y ∈ˢ A) .snd P d λ p → f p y∈x x∈A
-```
-
-<!--en-->
-**Lemma** (`∅-trans`{.Agda}) The empty set is transitive: it has no member `x`{.Agda}, by `∅-empty`{.Agda}.
-<!--zh-->
-**引理** (`∅-trans`{.Agda}) 空集是传递的：由 `∅-empty`{.Agda}，它没有成员 `x`{.Agda}。
-<!--ja-->
-**補題** (`∅-trans`{.Agda}) 空集合は推移的である。`∅-empty`{.Agda} により、成員 `x`{.Agda} が存在しない。
-<!--/-->
-
-```agda
-∅-trans : isTransV ∅
-∅-trans {x} y∈x x∈∅ = ⊥₀-rec (∅-empty x x∈∅)
-```
-
-<!--en-->
 **Lemma** (`𝒟-trans`{.Agda}) The definable power set of a transitive set is transitive. Let `y`{.Agda} belong to `x`{.Agda}, and `x`{.Agda} to `𝒟 A`{.Agda}. A member of `𝒟 A`{.Agda} is a subset of `A`{.Agda} by `DefOf.Def∋⊆A`{.Agda}, so `y`{.Agda} belongs to `A`{.Agda}. A transitive `A`{.Agda} is included in `𝒟 A`{.Agda} by `DefOf.Refine.A⊆Def`{.Agda}, so `y`{.Agda} belongs to `𝒟 A`{.Agda}.
 <!--zh-->
 **引理** (`𝒟-trans`{.Agda}) 传递集的可定义幂集是传递的。设 `y`{.Agda} 属于 `x`{.Agda}，`x`{.Agda} 属于 `𝒟 A`{.Agda}。由 `DefOf.Def∋⊆A`{.Agda}，`𝒟 A`{.Agda} 的成员是 `A`{.Agda} 的子集，所以 `y`{.Agda} 属于 `A`{.Agda}。传递的 `A`{.Agda} 由 `DefOf.Refine.A⊆Def`{.Agda} 包含于 `𝒟 A`{.Agda}，所以 `y`{.Agda} 属于 `𝒟 A`{.Agda}。
@@ -164,101 +101,6 @@ nullIsTransV A P d f {x} {y} y∈x x∈A = (y ∈ˢ A) .snd P d λ p → f p y�
 𝒟-trans : ∀ {A} → isTransV A → isTransV (𝒟 A)
 𝒟-trans {A} Atr {x} {y} y∈x x∈𝒟A =
   DefOf.Refine.A⊆Def A Atr y (DefOf.Def∋⊆A A x x∈𝒟A y y∈x)
-```
-
-<!--en-->
-**Lemma** (`setUnion-trans`{.Agda}) The union of a small family of transitive sets is transitive.
-<!--zh-->
-**引理** (`setUnion-trans`{.Agda}) 传递集的小族之并是传递的。
-<!--ja-->
-**補題** (`setUnion-trans`{.Agda}) 推移的集合の小さな族の和集合は推移的である。
-<!--/-->
-
-```agda
-setUnion-trans : (X : Type ℓ) (f : X → S) → ((x : X) → isTransV (f x))
-               → isTransV (⋃ᶠ X f)
-```
-
-<!--en-->
-**Proof** Let `v`{.Agda} belong to `u`{.Agda}, and `u`{.Agda} to the union. By `⋃ᶠ→`{.Agda}, `u`{.Agda} merely belongs to some `f x`{.Agda}. The goal that `v`{.Agda} belongs to the union is null, so `rec♯`{.Agda} eliminates the sheaf existential. Transitivity of `f x`{.Agda} puts `v`{.Agda} in `f x`{.Agda}, and `⋃ᶠ←`{.Agda} puts it in the union.
-<!--zh-->
-**证明** 设 `v`{.Agda} 属于 `u`{.Agda}，`u`{.Agda} 属于并集。由 `⋃ᶠ→`{.Agda}，`u`{.Agda} 仅仅属于某个 `f x`{.Agda}。目标「`v`{.Agda} 属于并集」是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化。`f x`{.Agda} 的传递性把 `v`{.Agda} 放进 `f x`{.Agda}，`⋃ᶠ←`{.Agda} 再把它放进并集。
-<!--ja-->
-**証明** `v`{.Agda} が `u`{.Agda} に、`u`{.Agda} が和集合に属するとする。`⋃ᶠ→`{.Agda} により、`u`{.Agda} は単にある `f x`{.Agda} に属する。目標「`v`{.Agda} が和集合に属する」は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去する。`f x`{.Agda} の推移性が `v`{.Agda} を `f x`{.Agda} に入れ、`⋃ᶠ←`{.Agda} がそれを和集合に入れる。
-<!--/-->
-
-```agda
-setUnion-trans X f hf {u} {v} v∈u u∈⋃ =
-  rec♯ ((v ∈ˢ ⋃ᶠ X f) .fst) ((v ∈ˢ ⋃ᶠ X f) .snd)
-    (λ t → ⋃ᶠ← ∣ t .fst , hf (t .fst) v∈u (t .snd) ∣♯)
-    (⋃ᶠ→ u∈⋃)
-```
-
-<!--en-->
-## Ordinals
-
-The indices of the tower are the ordinals of the hierarchy. Membership in the hierarchy is already extensional and well-founded, so an ordinal is simply a transitive set whose members are transitive.
-
-**Definition** (`IsOrd`{.Agda}) A set `A`{.Agda} is an ordinal when it is transitive and every member of `A`{.Agda} is transitive.
-<!--zh-->
-## 序数
-
-塔的索引是累积层级的序数。累积层级的成员关系本来就是外延的、良基的，所以序数就是其成员也传递的传递集。
-
-**定义** (`IsOrd`{.Agda}) 集合 `A`{.Agda} 是序数，当且仅当它传递，且 `A`{.Agda} 的每个成员都传递。
-<!--ja-->
-## 順序数
-
-塔の添字は階層の順序数である。階層の帰属関係はもともと外延的かつ整礎的なので、順序数とは、成員も推移的であるような推移的集合にほかならない。
-
-**定義** (`IsOrd`{.Agda}) 集合 `A`{.Agda} が順序数であるとは、推移的で、かつ `A`{.Agda} のすべての成員が推移的であることをいう。
-<!--/-->
-
-```agda
-IsOrd : S → Type (ℓ-suc ℓ)
-IsOrd A = isTransV A × ((x : S) → x ∈ᵗ A → isTransV x)
-```
-
-<!--en-->
-**Lemma** (`isPropIsOrd`{.Agda}) Being an ordinal is a proposition, because both components are: transitivity by `isPropIsTransV`{.Agda}, and the second by closure under dependent functions.
-<!--zh-->
-**引理** (`isPropIsOrd`{.Agda}) 是序数是命题，因为两个分量都是命题：传递性由 `isPropIsTransV`{.Agda}，第二个由对依值函数的封闭性。
-<!--ja-->
-**補題** (`isPropIsOrd`{.Agda}) 順序数であることは命題である。二つの成分がともに命題だからであり、推移性は `isPropIsTransV`{.Agda} により、第二成分は依存関数についての閉性による。
-<!--/-->
-
-```agda
-isPropIsOrd : (A : S) → isProp (IsOrd A)
-isPropIsOrd A = isProp× (isPropIsTransV A)
-                  (isPropΠ λ x → isPropΠ λ _ → isPropIsTransV x)
-```
-
-<!--en-->
-**Construction** (`IsOrdₚ`{.Agda}) We package the ordinal predicate as a proposition of level `ℓ-suc ℓ`{.Agda}.
-<!--zh-->
-**构造** (`IsOrdₚ`{.Agda}) 我们把序数谓词打包成等级 `ℓ-suc ℓ`{.Agda} 的命题。
-<!--ja-->
-**構成** (`IsOrdₚ`{.Agda}) 順序数の述語をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめる。
-<!--/-->
-
-```agda
-IsOrdₚ : S → hProp (ℓ-suc ℓ)
-IsOrdₚ A = IsOrd A , isPropIsOrd A
-```
-
-<!--en-->
-**Lemma** (`nullIsOrd`{.Agda}) Being an ordinal is a null proposition. It is the conjunction of transitivity, null by `nullIsTransV`{.Agda}, and the statement that every member is transitive, null by closure under dependent functions (`nullΠ`{.Agda}). Conjunctions of null propositions are null by `null∧`{.Agda}.
-<!--zh-->
-**引理** (`nullIsOrd`{.Agda}) 是序数是零化命题。它是传递性与「每个成员都传递」的合取，前者由 `nullIsTransV`{.Agda} 是零化命题，后者由对依值函数的封闭性 (`nullΠ`{.Agda}) 是零化命题。零化命题的合取由 `null∧`{.Agda} 是零化命题。
-<!--ja-->
-**補題** (`nullIsOrd`{.Agda}) 順序数であることは零化命題である。これは、推移性と「どの成員も推移的である」という主張の連言であり、推移性は `nullIsTransV`{.Agda} により、成員についての主張は依存関数についての閉性 (`nullΠ`{.Agda}) により零化命題である。零化命題の連言は `null∧`{.Agda} により零化命題である。
-<!--/-->
-
-```agda
-nullIsOrd : (A : S) → isNull ℓ (IsOrdₚ A)
-nullIsOrd A = null∧ ℓ (isTransVₚ A) (∀[ x ∶ S ] ((x ∈ˢ A) .fst ⇒ isTransVₚ x))
-  (nullIsTransV A)
-  (nullΠ ℓ (λ x → (x ∈ˢ A) .fst ⇒ isTransVₚ x) λ x P d f r → nullIsTransV x P d λ p → f p r)
 ```
 
 <!--en-->
@@ -795,13 +637,13 @@ open AbsL public using ( abs₀ ) renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to �
 <!--en-->
 ## Recap
 
-The definable power set `𝒟`{.Agda} preserves transitivity (`𝒟-trans`{.Agda}), as do the empty set (`∅-trans`{.Agda}) and unions of small families (`setUnion-trans`{.Agda}). The tower `Lset`{.Agda} is defined by recursion on membership from the step `LsetStep`{.Agda}, and its computation rule `Lset-compute`{.Agda} shows that every stage is transitive (`Lset-trans`{.Agda}) and that stages grow along membership (`Lset-in`{.Agda}, `Lset-out`{.Agda}, `Lset-mono`{.Agda}). A set is constructible (`isL`{.Agda}) when it merely belongs to a stage with an ordinal index (`IsOrd`{.Agda}). The class is transitive (`isL-trans`{.Agda}), and restricting `𝒮ᵥ`{.Agda} to it gives the structure `𝒮ʟ`{.Agda} of the constructible universe, whose carrier is a sheaf (`isSheafL`{.Agda}). Thus the constructible universe is a transitive class of the hierarchy, with the structure `𝒮ʟ`{.Agda}. The single instance `AbsL`{.Agda} of the absoluteness machinery at this class supplies the satisfaction relation `_⊨_`{.Agda} that all later chapters share. The module `Stable`{.Agda} reads the same class in the stable reading (`Stable.𝒮ʟ`{.Agda}, with its own satisfaction relation), the reading of the theorems that it satisfies ZF.
+The definable power set `𝒟`{.Agda} preserves the transitivity of the chapter on ordinals (`𝒟-trans`{.Agda}). The tower `Lset`{.Agda} is defined by recursion on membership from the step `LsetStep`{.Agda}, and its computation rule `Lset-compute`{.Agda} shows that every stage is transitive (`Lset-trans`{.Agda}) and that stages grow along membership (`Lset-in`{.Agda}, `Lset-out`{.Agda}, `Lset-mono`{.Agda}). A set is constructible (`isL`{.Agda}) when it merely belongs to a stage with an ordinal index (`IsOrd`{.Agda}). The class is transitive (`isL-trans`{.Agda}), and restricting `𝒮ᵥ`{.Agda} to it gives the structure `𝒮ʟ`{.Agda} of the constructible universe, whose carrier is a sheaf (`isSheafL`{.Agda}). Thus the constructible universe is a transitive class of the hierarchy, with the structure `𝒮ʟ`{.Agda}. The single instance `AbsL`{.Agda} of the absoluteness machinery at this class supplies the satisfaction relation `_⊨_`{.Agda} that all later chapters share. The module `Stable`{.Agda} reads the same class in the stable reading (`Stable.𝒮ʟ`{.Agda}, with its own satisfaction relation), the reading of the theorems that it satisfies ZF.
 <!--zh-->
 ## 小结
 
-可定义幂集 `𝒟`{.Agda} 保持传递性 (`𝒟-trans`{.Agda})，空集 (`∅-trans`{.Agda}) 与小族之并 (`setUnion-trans`{.Agda}) 也是如此。塔 `Lset`{.Agda} 由步函数 `LsetStep`{.Agda} 沿成员关系递归定义，其计算规则 `Lset-compute`{.Agda} 说明每一[层]{.term-ref #stage}都是传递的 (`Lset-trans`{.Agda})，并且各[层]{.term-ref #stage}沿成员关系递增 (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合是可构造的 (`isL`{.Agda})，当且仅当它仅仅属于某个以序数 (`IsOrd`{.Agda}) 为索引的[层]{.term-ref #stage}。这个类是传递的 (`isL-trans`{.Agda})，把 `𝒮ᵥ`{.Agda} 限制到它上面便得到可构造宇宙的结构 `𝒮ʟ`{.Agda}，其载体是[层]{.term-ref #sheaf} (`isSheafL`{.Agda})。因此可构造宇宙是累积层级的一个传递类，带有结构 `𝒮ʟ`{.Agda}。绝对性设施在这个类上的唯一实例 `AbsL`{.Agda} 提供了后续各章共用的满足关系 `_⊨_`{.Agda}。模块 `Stable`{.Agda} 在稳定读法中解释同一个类 (`Stable.𝒮ʟ`{.Agda}，连同它自己的满足关系)，这是关于它满足 ZF 的定理所用的读法。
+可定义幂集 `𝒟`{.Agda} 保持序数一章意义下的传递性 (`𝒟-trans`{.Agda})。塔 `Lset`{.Agda} 由步函数 `LsetStep`{.Agda} 沿成员关系递归定义，其计算规则 `Lset-compute`{.Agda} 说明每一[层]{.term-ref #stage}都是传递的 (`Lset-trans`{.Agda})，并且各[层]{.term-ref #stage}沿成员关系递增 (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合是可构造的 (`isL`{.Agda})，当且仅当它仅仅属于某个以序数 (`IsOrd`{.Agda}) 为索引的[层]{.term-ref #stage}。这个类是传递的 (`isL-trans`{.Agda})，把 `𝒮ᵥ`{.Agda} 限制到它上面便得到可构造宇宙的结构 `𝒮ʟ`{.Agda}，其载体是[层]{.term-ref #sheaf} (`isSheafL`{.Agda})。因此可构造宇宙是累积层级的一个传递类，带有结构 `𝒮ʟ`{.Agda}。绝对性设施在这个类上的唯一实例 `AbsL`{.Agda} 提供了后续各章共用的满足关系 `_⊨_`{.Agda}。模块 `Stable`{.Agda} 在稳定读法中解释同一个类 (`Stable.𝒮ʟ`{.Agda}，连同它自己的满足关系)，这是关于它满足 ZF 的定理所用的读法。
 <!--ja-->
 ## まとめ
 
-定義可能冪集合 `𝒟`{.Agda} は推移性を保ち (`𝒟-trans`{.Agda})、空集合 (`∅-trans`{.Agda}) と小さな族の和集合 (`setUnion-trans`{.Agda}) も同様である。塔 `Lset`{.Agda} はステップ `LsetStep`{.Agda} から帰属関係に沿った再帰で定義され、その計算規則 `Lset-compute`{.Agda} により、各段階は推移的であり (`Lset-trans`{.Agda})、段階は帰属関係に沿って増大する (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合が構成可能である (`isL`{.Agda}) とは、添字が順序数 (`IsOrd`{.Agda}) であるようなある段階に単に属することである。このクラスは推移的であり (`isL-trans`{.Agda})、`𝒮ᵥ`{.Agda} をそれに制限すると構成可能宇宙の構造 `𝒮ʟ`{.Agda} が得られ、その台は層である (`isSheafL`{.Agda})。したがって、構成可能宇宙は階層の推移的なクラスであり、構造 `𝒮ʟ`{.Agda} をもつ。このクラスでの絶対性の仕組みの唯一の実例 `AbsL`{.Agda} が、後の章すべてが共有する充足関係 `_⊨_`{.Agda} を与える。モジュール `Stable`{.Agda} は同じクラスを安定な読み方で読む (`Stable.𝒮ʟ`{.Agda} と、それ自身の充足関係)。これが、それが ZF を満たすという定理の読み方である。
+定義可能冪集合 `𝒟`{.Agda} は順序数の章の意味での推移性を保つ (`𝒟-trans`{.Agda})。塔 `Lset`{.Agda} はステップ `LsetStep`{.Agda} から帰属関係に沿った再帰で定義され、その計算規則 `Lset-compute`{.Agda} により、各段階は推移的であり (`Lset-trans`{.Agda})、段階は帰属関係に沿って増大する (`Lset-in`{.Agda}、`Lset-out`{.Agda}、`Lset-mono`{.Agda})。集合が構成可能である (`isL`{.Agda}) とは、添字が順序数 (`IsOrd`{.Agda}) であるようなある段階に単に属することである。このクラスは推移的であり (`isL-trans`{.Agda})、`𝒮ᵥ`{.Agda} をそれに制限すると構成可能宇宙の構造 `𝒮ʟ`{.Agda} が得られ、その台は層である (`isSheafL`{.Agda})。したがって、構成可能宇宙は階層の推移的なクラスであり、構造 `𝒮ʟ`{.Agda} をもつ。このクラスでの絶対性の仕組みの唯一の実例 `AbsL`{.Agda} が、後の章すべてが共有する充足関係 `_⊨_`{.Agda} を与える。モジュール `Stable`{.Agda} は同じクラスを安定な読み方で読む (`Stable.𝒮ʟ`{.Agda} と、それ自身の充足関係)。これが、それが ZF を満たすという定理の読み方である。
 <!--/-->

@@ -60,7 +60,7 @@ open import L.Coding.CodeShape {ℓ} Ω♯r using
   ( shapedAt; shaped-in; ShapeWit; BinWit; bothTm; fstTm; noneB; isTmAt )
 open import L.Coding.CodeSet {ℓ} ds Ω♯r using
   ( AllCodes; AllCodes-out; key∈AllCodes; keyS; codeS; witnessAt-out )
-open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
+open import V.Ordinal {ℓ} Ω♯r using ( ∈#-elim )
 ```
 
 <!--en-->

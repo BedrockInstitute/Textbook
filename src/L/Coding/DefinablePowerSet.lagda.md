@@ -38,8 +38,9 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨_ )
+  using ( 𝒮ʟ; isL; isL-trans; Lset; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; _⊨_ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( 𝒟ₒ→isL; LsetS )
 open import L.Coding.Model {ℓ} Ω♯r using ( domAt-out )

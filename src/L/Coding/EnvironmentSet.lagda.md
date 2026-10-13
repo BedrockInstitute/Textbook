@@ -37,9 +37,9 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; extensionality; Path
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; #-inj′; #mono; pr-inj )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; boundingOrd; ∈#-elim )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; IsOrd; Lset; Lset-mono; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( boundingOrd; ∈#-elim )
+  using ( 𝒮ʟ; isL; isL-trans; isSheafL; Lset; Lset-mono; _⊨_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )

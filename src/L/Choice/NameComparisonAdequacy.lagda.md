@@ -38,7 +38,7 @@ open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈
 open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( #∈ω; ω-ord )
+open import V.Ordinal {ℓ} Ω♯r using ( #∈ω; ω-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; LsetS )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.Model {ℓ} Ω♯r using ( envOverAt; envOverAt-transport; domAt )

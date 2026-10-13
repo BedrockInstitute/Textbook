@@ -37,9 +37,9 @@ open import FOL.Syntax using ( Formula )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; ∈-induction; extensionality; PathΩ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; IsOrd; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
+  using ( 𝒮ʟ; isL; isL-trans; isSheafL; 𝒟ₒ; Lset; Lset-in; Lset-out; _⊨_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; isL-𝒟ₒ; extensionalL )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasReplacementL )
 open import L.Recursion {ℓ} ds Ω♯r using ( mereFunct )

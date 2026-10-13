@@ -42,10 +42,10 @@ import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; ω-ord )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; IsOrd; Lset; Lset-mono; isL; isL-trans; module Stable )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+  using ( 𝒮ʟ; Lset; Lset-mono; isL; isL-trans; module Stable )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; module SWO♯ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 open import V.Description using ( stable-small )

@@ -45,9 +45,9 @@ open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅ )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∅-ord; boundingOrd; bound2 )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-trans; Lset-mono; 𝒟ₒ; 𝒟ₒ-intro; Lset→isL; _⊨_; abs₀ )
-open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; boundingOrd; bound2 )
+  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-trans; Lset-mono; 𝒟ₒ; 𝒟ₒ-intro; Lset→isL; _⊨_; abs₀ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; 𝒟ₒ→isL; uniqueL )
 ```

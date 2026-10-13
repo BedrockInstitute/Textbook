@@ -33,9 +33,9 @@ open import Base.DoubleNegationSheaf
   using ( isNull; null∥∥♯; squash♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; ∈-induction; ∈-irrefl )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; isL )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; SuccCardL; IsCardinalL )
 open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl-trans; stableInjL )
 ```

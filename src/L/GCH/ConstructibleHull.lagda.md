@@ -51,9 +51,9 @@ open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
 open import V.Collapse {ℓ} Ω♯r using ( module Collapse )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; #∈ω )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; nullIsL; isL-trans; IsOrd; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; #∈ω )
+  using ( 𝒮ʟ; isL; nullIsL; isL-trans; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡; _⊨_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ; extensionalL )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )

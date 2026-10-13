@@ -1603,7 +1603,7 @@ matching = "auto"
 recap_en = "A von Neumann natural number inside a model: `∅`{.Agda}, its successor, the successor of that, and so on. In the hierarchy the numeral of `n`{.Agda} is `# n`{.Agda}."
 recap_zh = "模型内部的冯·诺伊曼自然数：`∅`{.Agda}、它的后继、后继的后继，如此继续。在层级中，`n`{.Agda} 的数码是 `# n`{.Agda}。"
 recap_ja = "モデルの内部のフォン・ノイマンの自然数。`∅`{.Agda}、その後者、さらにその後者と続く。階層では `n`{.Agda} の数項は `# n`{.Agda} である。"
-notes = "The von Neumann naturals inside a model; ZF field numeral, axiom type Infinity. Japanese 数項 (numeral) is directly attested for arithmetic syntax in Terui’s notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf . Here the finite ordinal supplies the set-theoretic interpretation of that numeral. Also the abstract numeral map encℕ of FOL.Coding, which V.Coding instantiates with #_ (D6, 2026-10-11). Chapters that use numerals without FOL.ZFModel in their prerequisites (FOL.Coding, V.Constructions, V.Coding, L.Ordinal, L.Ordinal.SquareLaw, L.Coding.Environment, L.Coding.Descent) link them with explicit term-ref markers."
+notes = "The von Neumann naturals inside a model; ZF field numeral, axiom type Infinity. Japanese 数項 (numeral) is directly attested for arithmetic syntax in Terui’s notes, https://www.kurims.kyoto-u.ac.jp/~terui/cs2012ch1.pdf . Here the finite ordinal supplies the set-theoretic interpretation of that numeral. Also the abstract numeral map encℕ of FOL.Coding, which V.Coding instantiates with #_ (D6, 2026-10-11). Chapters that use numerals without FOL.ZFModel in their prerequisites (FOL.Coding, V.Constructions, V.Coding, V.Ordinal, L.Ordinal.SquareLaw, L.Coding.Environment, L.Coding.Descent) link them with explicit term-ref markers."
 
 [[term]]
 category = "Set theory"
@@ -3004,10 +3004,10 @@ en = "rank"
 forms_en = ["ranks"]
 zh = "秩"
 ja = "階数"
-introduced_in = "L.Rank"
+introduced_in = "V.Rank"
 matching = "auto"
 auto_exclude_ja = ["段階数"]
 recap_en = "The rank of an element under a well-founded relation: a measure that strictly increases along the relation. For membership it is the ordinal `rank x`{.Agda} of a set `x`{.Agda}, the union of the successors of the ranks of its members. The L-rank of the literature is not a stage but what this book calls the [birth stage]{.term-ref #birth-stage}."
 recap_zh = "元素在良基关系下的秩：沿该关系严格递增的度量。对成员关系而言，它就是集合 `x`{.Agda} 的序数 `rank x`{.Agda}，即其各元素之秩的后继的并。文献中的 L-秩不是[层]{.term-ref #stage}，而是本书的[诞生层]{.term-ref #birth-stage}。"
 recap_ja = "整礎関係のもとでの要素の階数。関係に沿って真に増加する尺度である。帰属関係については、集合 `x`{.Agda} の順序数 `rank x`{.Agda}、すなわち各要素の階数の後者の和集合である。文献の L-階数は段階ではなく、本書の[誕生段階]{.term-ref #birth-stage}にあたる。"
-notes = "Von Neumann rank (L.Rank), an ordinal assigned to a set. ja 階数 per F10 (2026-10-11), as in ja Wikipedia フォン・ノイマン宇宙 (整礎集合の階数 (rank)) and 構成可能集合 (L-階数 (L-rank)); zh 秩 (zh Wikipedia 叠 (数学), 集合的秩), zh Wikipedia 冯·诺伊曼全集 also writes 階. The L-rank ρ(x) of the literature (Kunen VI 1.7 via Paulson, arXiv:2104.12674: the least α with x ∈ L_{α+1}) is the birth stage birth x p of this book, not the set Lset α; a stage is never called a rank. Explicit matching, because L.Choice.FiniteStageOrders also uses rank for the position count of a table entry. Automatic since 2026-10-11: the table-entry count of L.Choice.FiniteStageOrders, formerly also called rank, is now height (高度 / 高さ); the Japanese 段階数 (number of steps) in L.GCH.FiniteSequenceCoding is excluded."
+notes = "Von Neumann rank (V.Rank), an ordinal assigned to a set. ja 階数 per F10 (2026-10-11), as in ja Wikipedia フォン・ノイマン宇宙 (整礎集合の階数 (rank)) and 構成可能集合 (L-階数 (L-rank)); zh 秩 (zh Wikipedia 叠 (数学), 集合的秩), zh Wikipedia 冯·诺伊曼全集 also writes 階. The L-rank ρ(x) of the literature (Kunen VI 1.7 via Paulson, arXiv:2104.12674: the least α with x ∈ L_{α+1}) is the birth stage birth x p of this book, not the set Lset α; a stage is never called a rank. Explicit matching, because L.Choice.FiniteStageOrders also uses rank for the position count of a table entry. Automatic since 2026-10-11: the table-entry count of L.Choice.FiniteStageOrders, formerly also called rank, is now height (高度 / 高さ); the Japanese 段階数 (number of steps) in L.GCH.FiniteSequenceCoding is excluded."

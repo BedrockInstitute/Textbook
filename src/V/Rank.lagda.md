@@ -16,15 +16,15 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter defines the von Neumann [rank]{.term-intro #rank} `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the description principle, is not needed here.
+This chapter defines the von Neumann [rank]{.term-intro #rank} `rank`{.Agda} of a set by recursion on membership, as the union of the successors of the ranks of its elements. It proves that rank increases strictly along membership (`rank-mono`{.Agda}), that every rank is an ordinal (`rank-ord`{.Agda}), that a rank is included in any ordinal containing the ranks of all the elements (`rank-upper`{.Agda}), and that an ordinal is its own rank (`rank-fix`{.Agda}). The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章沿成员关系递归地定义集合的冯·诺伊曼[秩]{.term-intro #rank} `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条描述原理在这里用不到。
+本章沿成员关系递归地定义集合的冯·诺伊曼[秩]{.term-intro #rank} `rank`{.Agda}，它是其各元素的秩的后继的并。本章证明秩沿成员关系严格递增 (`rank-mono`{.Agda})，每个秩都是序数 (`rank-ord`{.Agda})，秩包含于任何含有全体元素之秩的序数 (`rank-upper`{.Agda})，以及序数的秩就是它自身 (`rank-fix`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は、集合のフォン・ノイマンの[階数]{.term-intro #rank} `rank`{.Agda} を、各要素の階数の後者の和集合として、帰属関係に沿った再帰で定義する。階数が帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべての階数が順序数であること (`rank-ord`{.Agda})、階数が全要素の階数を含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数の階数がそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの記述原理はここでは必要ない。
+本章は、集合のフォン・ノイマンの[階数]{.term-intro #rank} `rank`{.Agda} を、各要素の階数の後者の和集合として、帰属関係に沿った再帰で定義する。階数が帰属関係に沿って真に増大すること (`rank-mono`{.Agda})、すべての階数が順序数であること (`rank-ord`{.Agda})、階数が全要素の階数を含む任意の順序数に含まれること (`rank-upper`{.Agda})、順序数の階数がそれ自身であること (`rank-fix`{.Agda}) を示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
-module L.Rank {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
+module V.Rank {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
@@ -34,8 +34,7 @@ open import V.Hierarchy {ℓ}
   using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; extensionalV; ∈-rec; ∈-rec-eq; ∈-induction )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ∈sucV→; self∈sucV )
-open import L.Constructible {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; nullIsOrd )
-open import L.Ordinal {ℓ} Ω♯r using ( suc-ord; setUnion-ord; mem-ord )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; nullIsOrd; suc-ord; setUnion-ord; mem-ord )
 ```
 
 <!--en-->

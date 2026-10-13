@@ -38,10 +38,10 @@ import V.Description
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ← )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∅-ord; boundingOrd; bound2; setUnion-ord )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; IsOrd; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL; _⊨_; ⟦_⟧ )
-open import L.Ordinal {ℓ} Ω♯r using ( ∅-ord; boundingOrd; bound2; setUnion-ord )
-open import L.Stage {ℓ} Ω♯r using ( LeastOrd; describeLeastOrd; stable∃L )
+  using ( 𝒮ʟ; isL; Lset; Lset-mono; Lset-in; Lset-out; Lset→isL; _⊨_; ⟦_⟧ )
+open import L.Stage {ℓ} Ω♯r using ( stable∃L )
 ```
 
 <!--en-->
@@ -65,15 +65,16 @@ open Connectives {ℓ}
 ```
 
 <!--en-->
-The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `SV.stable∈`{.Agda} says that membership is stable.
+The stable reading of the hierarchy is referred to through a private abbreviation; its lemma `SV.stable∈`{.Agda} says that membership is stable. The least ordinals `LeastOrd`{.Agda} and `describeLeastOrd`{.Agda} come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
-累积层级的稳定读法经一个私有缩写来引用；其中的引理 `SV.stable∈`{.Agda} 说成员关系是稳定的。
+累积层级的稳定读法经一个私有缩写来引用；其中的引理 `SV.stable∈`{.Agda} 说成员关系是稳定的。最小序数 `LeastOrd`{.Agda} 与 `describeLeastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
-累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `SV.stable∈`{.Agda} は、帰属が安定であることを述べる。
+累積階層の安定な読み方は、非公開の略記を通して参照する。その補題 `SV.stable∈`{.Agda} は、帰属が安定であることを述べる。最小の順序数 `LeastOrd`{.Agda} と `describeLeastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
 private module SV = V.Description.Stable {ℓ}
+open V.Description.LeastOrdinal {ℓ} Ω♯r using ( LeastOrd; describeLeastOrd )
 ```
 
 <!--en-->

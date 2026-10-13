@@ -139,9 +139,10 @@ module Subclass (P : V⁺ → Ω⁺) where
 -- (A3) the constructible class of V⁺ through the stages of V♯ (Ω♯r, as today)
 
 module Constructible (Ω♯r : Ω♯Resizing ℓ) where
+  open import V.Ordinal {ℓ} Ω♯r using ( isTransV; IsOrd; IsOrdₚ )
   open import L.Constructible {ℓ} Ω♯r
-    using ( isTransV; IsOrd; IsOrdₚ; Lset; Lset-trans; isL; Lset→isL )
-  open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+    using ( Lset; Lset-trans; isL; Lset→isL )
+  open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 
   -- transitivity and ordinality are stable at ℓ+1, because membership has small copies
   stableTrans : (A : V♯) → ((isTransV A → ⊥₀) → ⊥₀) → isTransV A

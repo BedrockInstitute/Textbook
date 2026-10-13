@@ -41,10 +41,8 @@ import V.Description
 import V.Model
 import V.Presentation
 import V.Constructions
-import L.Constructible
-import L.Ordinal
-import L.Rank
-import L.Stage
+import V.Ordinal
+import V.Rank
 
 open import Cubical.Foundations.Equiv using ( fiber )
 open import Cubical.Foundations.Prelude using ( isPropIsContr )
@@ -181,10 +179,9 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
   open V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∃∈-small )
   open V.Constructions {ℓ} Ω♯r
     using ( ⋃ᶠ; ⋃ᶠ←; ⋃_; ⋃→; ⋃←; sucV; self∈sucV; 𝒫V; power→; power←; separateˢ; separateˢ→; separateˢ← )
-  open L.Constructible {ℓ} Ω♯r using ( IsOrd )
-  open L.Ordinal {ℓ} Ω♯r using ( suc-ord )
-  open L.Rank {ℓ} Ω♯r using ( rank; rank-mono; rank-ord )
-  open L.Stage {ℓ} Ω♯r using ( LeastOrd; describeLeastOrd )
+  open V.Ordinal {ℓ} Ω♯r using ( IsOrd; suc-ord )
+  open V.Rank {ℓ} Ω♯r using ( rank; rank-mono; rank-ord )
+  open V.Description.LeastOrdinal {ℓ} Ω♯r using ( LeastOrd; describeLeastOrd )
 
   -- the stage of x is the union of the power sets of the stages of the members of x
   stageStep : (x : V♯) → ((y : V♯) → y ∈ᵗ x → V♯) → V♯

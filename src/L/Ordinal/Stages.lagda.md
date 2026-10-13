@@ -38,12 +38,12 @@ open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ; extensionality; ∈-inducti
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; isTransV; mem-ord; suc-ord )
+open import V.Rank {ℓ} Ω♯r using ( rank; rank-upper; rank-ord; rank-fix )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( IsOrd; isTransV; Lset; Lset-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; Lset-mono; Lset-in; Lset-out
+  using ( Lset; Lset-trans; 𝒟ₒ; 𝒟ₒ-intro; 𝒟ₒ-inv; Lset-mono; Lset-in; Lset-out
         ; isL; Lset→isL )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
-open import L.Rank {ℓ} Ω♯r using ( rank; rank-upper; rank-ord; rank-fix )
 ```
 
 <!--en-->

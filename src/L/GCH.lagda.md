@@ -33,7 +33,8 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ω )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; IsOrd; module Stable )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; module Stable )
 open import L.Cardinal {ℓ} Ω♯r using ( IsCardinalL; InjL; SuccCardL )
 ```
 

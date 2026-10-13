@@ -38,9 +38,9 @@ open import FOL.Syntax
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; ∈-small; locallySmall; recPath )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; #_ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; #∈ω; boundingOrd )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; #∈ω; boundingOrd )
+  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡; _⊨_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( Lset-cumul; ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; ∅ʟ )
 open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL )
@@ -59,7 +59,7 @@ open import L.InjectionComposition {ℓ} ds Ω♯r
 open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.LeastWitnessMap {ℓ} ds Ω♯r using ( module Least )
 open import L.GCH.CardinalSquareLaw {ℓ} ds Ω♯r using ( prodL; prodL-in; prod-inj; ω⊆; pair-law )
-open import L.Stage {ℓ} Ω♯r using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem; stable∃L )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem; stable∃L )
 open import V.Description using ( stable-small )
 import V.Description
 open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet; envSet-in )
@@ -113,21 +113,22 @@ The two assumptions enter as follows. Ω♯-resizing `Ω♯r`{.Agda} is passed o
 <!--en-->
 ## Notation
 
-The carrier `S`{.Agda} of the constructible structure consists of the constructible sets of the hierarchy, each paired with its proof of constructibility; `x .fst`{.Agda} is the underlying set of `x : S`{.Agda}. Membership between underlying sets is a null proposition, and `x ∈ᵗ y`{.Agda} is its type of proofs. For elements of `S` the same relation is the truth value `x ∈ˢ y`{.Agda}, and `_∧̃_`{.Agda} conjoins two such truth values. The satisfaction `γ ⊨ φ`{.Agda} evaluates the formula `φ`{.Agda} in the environment `γ`{.Agda} inside the constructible structure, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its type of proofs.
+The carrier `S`{.Agda} of the constructible structure consists of the constructible sets of the hierarchy, each paired with its proof of constructibility; `x .fst`{.Agda} is the underlying set of `x : S`{.Agda}. Membership between underlying sets is a null proposition, and `x ∈ᵗ y`{.Agda} is its type of proofs. For elements of `S` the same relation is the truth value `x ∈ˢ y`{.Agda}, and `_∧̃_`{.Agda} conjoins two such truth values. The satisfaction `γ ⊨ φ`{.Agda} evaluates the formula `φ`{.Agda} in the environment `γ`{.Agda} inside the constructible structure, and `⟨ γ ⊨ φ ⟩♯`{.Agda} is its type of proofs. The least ordinals `LeastOrd`{.Agda} and `leastOrd`{.Agda} come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
 ## 记号
 
-可构造结构的载体 `S`{.Agda} 由层级中的可构造集合组成，每个集合都配有它可构造的证明；`x .fst`{.Agda} 是 `x : S`{.Agda} 的底层集合。底层集合之间的成员关系是零化命题，`x ∈ᵗ y`{.Agda} 是它的证明类型。对 `S` 的元素，同一关系是真值 `x ∈ˢ y`{.Agda}，`_∧̃_`{.Agda} 把两个这样的真值合取。满足关系 `γ ⊨ φ`{.Agda} 在可构造结构内部，于环境 `γ`{.Agda} 中对公式 `φ`{.Agda} 求值，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的证明类型。
+可构造结构的载体 `S`{.Agda} 由层级中的可构造集合组成，每个集合都配有它可构造的证明；`x .fst`{.Agda} 是 `x : S`{.Agda} 的底层集合。底层集合之间的成员关系是零化命题，`x ∈ᵗ y`{.Agda} 是它的证明类型。对 `S` 的元素，同一关系是真值 `x ∈ˢ y`{.Agda}，`_∧̃_`{.Agda} 把两个这样的真值合取。满足关系 `γ ⊨ φ`{.Agda} 在可构造结构内部，于环境 `γ`{.Agda} 中对公式 `φ`{.Agda} 求值，`⟨ γ ⊨ φ ⟩♯`{.Agda} 是它的证明类型。最小序数 `LeastOrd`{.Agda} 与 `leastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
 ## 記法
 
-構成可能構造の台 `S`{.Agda} は、階層の構成可能集合からなり、各集合は構成可能であることの証明を伴う。`x .fst`{.Agda} は `x : S`{.Agda} の基礎となる集合である。基礎となる集合の間の帰属は零化命題であり、`x ∈ᵗ y`{.Agda} はその証明の型である。`S` の要素については、同じ関係が真理値 `x ∈ˢ y`{.Agda} であり、`_∧̃_`{.Agda} は二つの真理値の連言をとる。充足 `γ ⊨ φ`{.Agda} は、論理式 `φ`{.Agda} を環境 `γ`{.Agda} で構成可能構造の内部において評価し、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその証明の型である。
+構成可能構造の台 `S`{.Agda} は、階層の構成可能集合からなり、各集合は構成可能であることの証明を伴う。`x .fst`{.Agda} は `x : S`{.Agda} の基礎となる集合である。基礎となる集合の間の帰属は零化命題であり、`x ∈ᵗ y`{.Agda} はその証明の型である。`S` の要素については、同じ関係が真理値 `x ∈ˢ y`{.Agda} であり、`_∧̃_`{.Agda} は二つの真理値の連言をとる。充足 `γ ⊨ φ`{.Agda} は、論理式 `φ`{.Agda} を環境 `γ`{.Agda} で構成可能構造の内部において評価し、`⟨ γ ⊨ φ ⟩♯`{.Agda} はその証明の型である。最小の順序数 `LeastOrd`{.Agda} と `leastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ʟ public using ( S; isSetS; _∈ˢ_ )
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ} using ( _∧̃_ )
+open V.Description.LeastOrdinal {ℓ} Ω♯r using ( LeastOrd; leastOrd )
 ```
 
 <!--en-->

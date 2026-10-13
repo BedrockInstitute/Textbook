@@ -51,10 +51,10 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮ᵥ; nullPath; rec
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∈#-elim; mem-ord; ω-ord )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Constructible {ℓ} Ω♯r
-  using ( 𝒮ʟ; isL; isL-trans; IsOrd; Lset; Lset-mono; Lset→isL; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim; mem-ord; ω-ord )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
+  using ( 𝒮ʟ; isL; isL-trans; Lset; Lset-mono; Lset→isL; _⊨_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡; isL-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )

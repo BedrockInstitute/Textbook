@@ -54,7 +54,7 @@ open import V.Presentation {ℓ} Ω♯r
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import V.Constructions {ℓ} Ω♯r using ( sucV )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset→isL; nullPathL; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( suc-ord )
+open import V.Ordinal {ℓ} Ω♯r using ( suc-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Recursion {ℓ} ds Ω♯r using ( Recursion; module Of; mereFunct )
 open import L.Recursion.Graph {ℓ} ds Ω♯r

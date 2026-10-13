@@ -61,7 +61,7 @@ module LeastInternal (Ord : V♯ → Ω⁺)
 -- the instance for the book's ordinals: trichotomy from L.Ordinal.Linear, read in ¬¬
 module LeastL (Ω♯r : Ω♯Resizing ℓ) where
   open Constructible Ω♯r using ( Ord )
-  open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
+  open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 
   tri : (x y : V♯) → ⟨ Ord x ⟩♯ → ⟨ Ord y ⟩♯ → (((x ∈ᵗ y) ⊎ ((x ≡ y) ⊎ (y ∈ᵗ x))) → ⊥₀) → ⊥₀
   tri x y ox oy k = ∥∥♯→¬¬ (ord-tri x ox y oy) (rec₁ isProp⊥ k)

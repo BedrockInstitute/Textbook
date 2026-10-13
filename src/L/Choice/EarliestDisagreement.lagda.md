@@ -38,9 +38,9 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
 open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; IsOrd; Lset-mono; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using
-  ( numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
+open import V.Ordinal {ℓ} Ω♯r
+  using ( IsOrd; numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; Lset; Lset→isL; Lset-mono; _⊨_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r
   using ( extensionalL; LsetS; ∅ʟ; finSet; finSet-in; finSet-out; module FinOf )

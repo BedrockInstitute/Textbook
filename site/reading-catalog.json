@@ -59,17 +59,20 @@
         "ja": "周囲のモデル"
       },
       "description": {
-        "en": "The sheaf cumulative hierarchy, small presentations, set constructions, the model, and concrete codes.",
-        "zh": "累积层级、小呈现、集合构造、模型与具体编码。",
-        "ja": "累積階層，小さな提示，集合の構成，モデル，具体的な符号を学びます。"
+        "en": "The sheaf cumulative hierarchy, small presentations, set constructions, concrete codes, ordinals and rank, the description principle, and the model.",
+        "zh": "累积层级、小呈现、集合构造、具体编码、序数与秩、描述原理与模型。",
+        "ja": "累積階層，小さな提示，集合の構成，具体的な符号，順序数と階数，記述原理，モデルを学びます。"
       },
       "chapters": [
         "V.Hierarchy",
         "V.Presentation",
-        "V.Description",
         "V.Constructions",
-        "V.Model",
-        "V.Coding"
+        "V.Coding",
+        "V.Ordinal",
+        "V.Rank",
+        "V.Ordinal.Linear",
+        "V.Description",
+        "V.Model"
       ]
     },
     {
@@ -87,9 +90,6 @@
       "chapters": [
         "L.Definability",
         "L.Constructible",
-        "L.Ordinal",
-        "L.Rank",
-        "L.Ordinal.Linear",
         "L.Ordinal.Stages",
         "L.Stage",
         "L.Axioms.Basic",
@@ -716,25 +716,6 @@
       "human_reviewed": false
     },
     {
-      "id": "V.Description",
-      "title": {
-        "en": "The description principle",
-        "zh": "描述原理",
-        "ja": "記述原理"
-      },
-      "stage": {
-        "en": "The ambient hierarchy",
-        "zh": "环境层级",
-        "ja": "周囲の累積階層"
-      },
-      "description": {
-        "en": "The stable structure of the hierarchy and the description principle",
-        "zh": "累积层级的稳定结构与描述原理",
-        "ja": "累積階層の安定な構造と記述原理"
-      },
-      "human_reviewed": false
-    },
-    {
       "id": "V.Constructions",
       "title": {
         "en": "Set constructions in the cumulative hierarchy",
@@ -754,25 +735,6 @@
       "human_reviewed": false
     },
     {
-      "id": "V.Model",
-      "title": {
-        "en": "The cumulative hierarchy models ZF",
-        "zh": "累积层级是 ZF 的模型",
-        "ja": "累積階層は ZF のモデル"
-      },
-      "stage": {
-        "en": "The ambient hierarchy",
-        "zh": "环境层级",
-        "ja": "周囲の累積階層"
-      },
-      "description": {
-        "en": "The cumulative hierarchy models ZF",
-        "zh": "累积层级是 ZF 的模型",
-        "ja": "累積階層は ZF のモデル"
-      },
-      "human_reviewed": false
-    },
-    {
       "id": "V.Coding",
       "title": {
         "en": "Coding inside the cumulative hierarchy",
@@ -788,6 +750,101 @@
         "en": "Coding inside the cumulative hierarchy",
         "zh": "累积层级内的符号化",
         "ja": "累積階層の内部での符号化"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Ordinal",
+      "title": {
+        "en": "Ordinals",
+        "zh": "序数",
+        "ja": "順序数"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "Transitive sets and ordinals, their closure under the empty set, successors and unions, finite ordinals and ω",
+        "zh": "传递集与序数，序数对空集、后继与并的封闭性，有限序数与 ω",
+        "ja": "推移的集合と順序数、空集合・後者・和集合についての閉性、有限順序数と ω"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Rank",
+      "title": {
+        "en": "Von Neumann rank",
+        "zh": "Von Neumann 秩",
+        "ja": "von Neumann 階数"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "Von Neumann rank",
+        "zh": "Von Neumann 秩",
+        "ja": "von Neumann 階数"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Ordinal.Linear",
+      "title": {
+        "en": "Ordinals are linearly ordered by membership",
+        "zh": "序数由成员关系线性排序",
+        "ja": "順序数は所属によって線形に順序付けられる"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "Ordinals are linearly ordered by membership",
+        "zh": "序数由成员关系线性排序",
+        "ja": "順序数は所属によって線形に順序付けられる"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Description",
+      "title": {
+        "en": "The description principle",
+        "zh": "描述原理",
+        "ja": "記述原理"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "The stable structure of the hierarchy, the description principle and least ordinals",
+        "zh": "累积层级的稳定结构、描述原理与最小序数",
+        "ja": "累積階層の安定な構造、記述原理と最小の順序数"
+      },
+      "human_reviewed": false
+    },
+    {
+      "id": "V.Model",
+      "title": {
+        "en": "The cumulative hierarchy models ZF",
+        "zh": "累积层级是 ZF 的模型",
+        "ja": "累積階層は ZF のモデル"
+      },
+      "stage": {
+        "en": "The ambient hierarchy",
+        "zh": "环境层级",
+        "ja": "周囲の累積階層"
+      },
+      "description": {
+        "en": "The cumulative hierarchy models ZF",
+        "zh": "累积层级是 ZF 的模型",
+        "ja": "累積階層は ZF のモデル"
       },
       "human_reviewed": false
     },
@@ -826,63 +883,6 @@
         "en": "The constructible hierarchy and universe",
         "zh": "可构造层级与可构造宇宙",
         "ja": "構成可能階層と構成可能宇宙"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "L.Ordinal",
-      "title": {
-        "en": "Ordinal closure and finite ordinals",
-        "zh": "序数的封闭性与有限序数",
-        "ja": "順序数の閉性と有限順序数"
-      },
-      "stage": {
-        "en": "Constructible stages and the axioms",
-        "zh": "可构造层与公理",
-        "ja": "構成可能段階と公理"
-      },
-      "description": {
-        "en": "Ordinal closure and finite ordinals",
-        "zh": "序数的封闭性与有限序数",
-        "ja": "順序数の閉性と有限順序数"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "L.Rank",
-      "title": {
-        "en": "Von Neumann rank",
-        "zh": "Von Neumann 秩",
-        "ja": "von Neumann 階数"
-      },
-      "stage": {
-        "en": "Constructible stages and the axioms",
-        "zh": "可构造层与公理",
-        "ja": "構成可能段階と公理"
-      },
-      "description": {
-        "en": "Von Neumann rank",
-        "zh": "Von Neumann 秩",
-        "ja": "von Neumann 階数"
-      },
-      "human_reviewed": false
-    },
-    {
-      "id": "L.Ordinal.Linear",
-      "title": {
-        "en": "Ordinals are linearly ordered by membership",
-        "zh": "序数由成员关系线性排序",
-        "ja": "順序数は所属によって線形に順序付けられる"
-      },
-      "stage": {
-        "en": "Constructible stages and the axioms",
-        "zh": "可构造层与公理",
-        "ja": "構成可能段階と公理"
-      },
-      "description": {
-        "en": "Ordinals are linearly ordered by membership",
-        "zh": "序数由成员关系线性排序",
-        "ja": "順序数は所属によって線形に順序付けられる"
       },
       "human_reviewed": false
     },

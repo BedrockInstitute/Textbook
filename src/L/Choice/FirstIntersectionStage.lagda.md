@@ -32,11 +32,13 @@ open import Base.DoubleNegationSheaf using ( isNull; null∧; Ω♯⁺; ⟨_⟩�
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-irrefl )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ∈sucV→; self∈sucV; ω )
+open import V.Ordinal {ℓ} Ω♯r
+  using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; mem-ord; suc-ord; bound2; ω-ord )
+import V.Description
 open import L.Constructible {ℓ} Ω♯r
-  using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; isL; Lset; Lset-trans; Lset-out; Lset-mono )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; bound2; ω-ord )
+  using ( isL; Lset; Lset-trans; Lset-out; Lset-mono )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( suc∈or≡ )
-open import L.Stage {ℓ} Ω♯r using ( isLeastOrd; stage; stage-ord; stage-mem )
+open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
 ```
 
@@ -45,24 +47,25 @@ open import L.Axioms.Basic {ℓ} Ω♯r using ( Lset-suc )
 
 Why is the ordinal at which a set first appears among the stages a successor? A member of `Lset σ`{.Agda} is formed in the definable power set of some earlier stage, and for an ordinal `δ`{.Agda} the stage `Lset (sucV δ)`{.Agda} is exactly the definable power set of `Lset δ`{.Agda}. To make this precise we need the notion of a predecessor, together with the fact that a predecessor, once it exists, is unique; uniqueness is what lets a predecessor known only as a [sheaf existential]{.term-ref #sheaf-existential} be read off as data. This section proves the elementary facts about predecessors that make that possible, and the next one gives the answer.
 
-We work in the hierarchy `V♯`{.Agda} with its structure `𝒮ᵥ`{.Agda}. Its carrier is `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the type of proofs that `x`{.Agda} belongs to `y`{.Agda}.
+We work in the hierarchy `V♯`{.Agda} with its structure `𝒮ᵥ`{.Agda}. Its carrier is `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the type of proofs that `x`{.Agda} belongs to `y`{.Agda}. Leastness of an ordinal for a property, `isLeastOrd`{.Agda}, comes from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
 ## 序数的前驱
 
 为什么集合在各[层]{.term-ref #stage}中首次出现的序数是后继序数？`Lset σ`{.Agda} 的元素形成于某个更早的[层]{.term-ref #stage}的可定义幂集之中；而对序数 `δ`{.Agda}，[层]{.term-ref #stage} `Lset (sucV δ)`{.Agda} 恰是 `Lset δ`{.Agda} 的可定义幂集。要把这一点说精确，需要前驱的概念，以及「前驱一旦存在便唯一」这一事实；唯一性使得只以[层化存在量化]{.term-ref #sheaf-existential}形式已知的前驱可以作为数据读出。本节证明关于前驱的若干基本事实，使这一点成为可能；下一节给出回答。
 
-我们在[层级]{.term-ref #hierarchy} `V♯`{.Agda} 及其结构 `𝒮ᵥ`{.Agda} 中工作。它的载体是 `S`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」的证明所构成的类型。
+我们在[层级]{.term-ref #hierarchy} `V♯`{.Agda} 及其结构 `𝒮ᵥ`{.Agda} 中工作。它的载体是 `S`{.Agda}，而 `x ∈ᵗ y`{.Agda} 是「`x`{.Agda} 属于 `y`{.Agda}」的证明所构成的类型。序数对某性质的最小性 `isLeastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
 ## 順序数の前者
 
 なぜ集合が諸段階の中で最初に現れる順序数は後者順序数なのか。`Lset σ`{.Agda} の要素は、より早い段階の定義可能冪集合の中で作られる。そして順序数 `δ`{.Agda} に対し、段階 `Lset (sucV δ)`{.Agda} はまさに `Lset δ`{.Agda} の定義可能冪集合である。これを正確にするには前者の概念と、前者は存在すれば一意であるという事実が要る。一意性があるから、[層化存在量化]{.term-ref #sheaf-existential}としてしか知られていない前者をデータとして読み出せる。この節は、それを可能にする前者についての基本的な事実を証明し、次の節がその答えを与える。
 
-階層 `V♯`{.Agda} とその構造 `𝒮ᵥ`{.Agda} の中で議論する。台は `S`{.Agda} であり、`x ∈ᵗ y`{.Agda} は「`x`{.Agda} が `y`{.Agda} に属する」ことの証明の型である。
+階層 `V♯`{.Agda} とその構造 `𝒮ᵥ`{.Agda} の中で議論する。台は `S`{.Agda} であり、`x ∈ᵗ y`{.Agda} は「`x`{.Agda} が `y`{.Agda} に属する」ことの証明の型である。ある性質について順序数が最小であること `isLeastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮ᵥ
 open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
+open V.Description.LeastOrdinal {ℓ} Ω♯r using ( isLeastOrd )
 ```
 
 <!--en-->

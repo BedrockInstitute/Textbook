@@ -43,10 +43,10 @@ open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ω; sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( ord-suc-inj )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; IsOrd; isSheafL; nullPathL; L≡; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; ω-ord; #∈ω )
+open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; isSheafL; nullPathL; L≡; _⊨_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
-open import L.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.WellOrder.Base {ℓ} using ( lt; eq; gt ) renaming ( Tri to TriW )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ )

@@ -40,6 +40,7 @@ open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Description using ( Description )
 import V.Description
 import V.Model
+import V.Ordinal
 import FOL.ZFModel
 import L.Constructible
 import L.Ordinal.Stages
@@ -746,11 +747,11 @@ open TruthView SV.𝒮ᵥ (stableTruth V♯) using ( Transitive )
 ```
 
 <!--en-->
-The ordinal predicate `IsOrd`{.Agda} belongs to the chapter on the constructible universe, which takes an instance `Ω♯r`{.Agda} of Ω♯-resizing as its parameter. The definition is therefore stated in a block with that parameter. The instance serves only to name the ordinals: `IsOrd`{.Agda} is built from transitivity and does not use it.
+The ordinal predicate `IsOrd`{.Agda} belongs to the chapter on the ordinals of the cumulative hierarchy, which takes an instance `Ω♯r`{.Agda} of Ω♯-resizing as its parameter. The definition is therefore stated in a block with that parameter. The instance serves only to name the ordinals: `IsOrd`{.Agda} is built from transitivity and does not use it.
 <!--zh-->
-序数谓词 `IsOrd`{.Agda} 属于可构造宇宙一章，而该章以 Ω♯ 降级的实例 `Ω♯r`{.Agda} 为参数。因此这个定义写在带有该参数的块中。这个实例只用来指称序数：`IsOrd`{.Agda} 由传递性构成，并不使用它。
+序数谓词 `IsOrd`{.Agda} 属于累积层级的序数一章，而该章以 Ω♯ 降级的实例 `Ω♯r`{.Agda} 为参数。因此这个定义写在带有该参数的块中。这个实例只用来指称序数：`IsOrd`{.Agda} 由传递性构成，并不使用它。
 <!--ja-->
-順序数の述語 `IsOrd`{.Agda} は構成可能宇宙の章に属し、その章は Ω♯ リサイズの実例 `Ω♯r`{.Agda} を引数にとる。そのため、この定義はその引数をもつブロックの中で述べる。この実例は順序数を名指すためだけにある。`IsOrd`{.Agda} は推移性から作られていて、それを使わない。
+順序数の述語 `IsOrd`{.Agda} は累積階層の順序数の章に属し、その章は Ω♯ リサイズの実例 `Ω♯r`{.Agda} を引数にとる。そのため、この定義はその引数をもつブロックの中で述べる。この実例は順序数を名指すためだけにある。`IsOrd`{.Agda} は推移性から作られていて、それを使わない。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -770,7 +771,7 @@ Opening that chapter at `Ω♯r`{.Agda} brings `IsOrd`{.Agda} into scope: a set 
 <!--/-->
 
 ```agda
-  open L.Constructible {ℓ} Ω♯r using ( IsOrd )
+  open V.Ordinal {ℓ} Ω♯r using ( IsOrd )
 ```
 
 <!--en-->

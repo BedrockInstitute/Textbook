@@ -39,7 +39,7 @@ open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; me
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; ω; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; isL; isL-trans; Lset; _⊨_ )
-open import L.Ordinal {ℓ} Ω♯r using ( ∈#-elim; #∈#-elim )
+open import V.Ordinal {ℓ} Ω♯r using ( ∈#-elim; #∈#-elim )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; extensionalL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
