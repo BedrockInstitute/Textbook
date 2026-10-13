@@ -1321,7 +1321,7 @@ The definable subsets of `B`{.Agda} are those of `DefOf`{.Agda}, defined by sati
 ```agda
   defSet-Sat ψ m =
       DB.defSet-mem ψ m
-    ∙ sym (⊨-map DB.𝒮M DB.ι id ψ (DB.ι m ∷ []))
+    ∙ sym (⊨-map DB.𝒮M (sheafTruth _) DB.ι id ψ (DB.ι m ∷ []))
 ```
 
 <!--en-->

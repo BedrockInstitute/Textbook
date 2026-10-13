@@ -1924,7 +1924,7 @@ Second, the embedded formula is interpreted at the underlying sets of the enviro
 <!--/-->
 
 ```agda
-  ∙ embed-⊨ 𝒮̃ᵥ {K = S} (λ p → p .fst) φ (map (λ p → p .fst) δ)
+  ∙ embed-⊨ 𝒮̃ᵥ (sheafTruth _) {K = S} (λ p → p .fst) φ (map (λ p → p .fst) δ)
 ```
 
 <!--en-->

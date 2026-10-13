@@ -13,8 +13,8 @@ module FOL.Manipulation.ParameterAbstraction where
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺; module Connectives )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
+open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.Syntax using
   ( Term; con; var
   ; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -212,19 +212,19 @@ absFo {n = n} φ = placeFo φ (padLeft n)
 
 Adequacy compares the original formula under a constant interpretation with its abstraction under an extended variable environment. When each placed variable contains the interpretation of its recorded constant, term denotation and formula satisfaction agree by structural induction.
 
-The comparison is stated inside a structure `𝒮` with carrier `S`, under one interpretation `ι : K → S` of the original constants. Two semantic readings are set up side by side: `_⊨_` and `⟦_⟧` for formulas and terms over `K` under `ι`, and their renamed copies `_⊨₀_`, `⟦_⟧₀` for the abstraction's constant domain `⊥*`. The parameter-free side needs no genuine interpretation, since `⊥*` is empty, but the semantics module requires the data, and `⊥*-rec` supplies it vacuously.
+The comparison is stated inside a structure `𝒮` with carrier `S`, whose truth values are read through a truth-value object `𝒯` over `S`, under one interpretation `ι : K → S` of the original constants. The book uses two truth-value objects: `stableTruth` gives the [stable reading]{.term-ref #stable-reading}, the logic in which the book states set theory, and `sheafTruth` gives the strong form that constructions provide; the comparison holds for both. Two semantic readings are set up side by side: `_⊨_` and `⟦_⟧` for formulas and terms over `K` under `ι`, and their renamed copies `_⊨₀_`, `⟦_⟧₀` for the abstraction's constant domain `⊥*`. The parameter-free side needs no genuine interpretation, since `⊥*` is empty, but the semantics module requires the data, and `⊥*-rec` supplies it vacuously.
 <!--zh-->
 ## 充分性
 
 充分性比较常元解释下的原公式与扩展变元环境下的抽象公式。只要安置后的每个变元都带有其所记录常元的解释，词项释义与公式满足关系便依结构归纳相符。
 
-这一比较在载体为 `S` 的结构 `𝒮` 内、在原常元的一个解释 `ι : K → S` 之下陈述。两种语义读法并排建立：`_⊨_` 与 `⟦_⟧` 对应 `K` 上、`ι` 之下的公式与词项；其更名副本 `_⊨₀_`、`⟦_⟧₀` 对应抽象的常元域 `⊥*`。无参一侧不需要真正的解释，因为 `⊥*` 为空，但语义模块要求这份资料，`⊥*-rec` 空虚地供给了它。
+这一比较在载体为 `S`、真值经 `S` 上的真值对象 `𝒯` 来读的结构 `𝒮` 内，在原常元的一个解释 `ι : K → S` 之下陈述。本书用到两个真值对象：`stableTruth` 给出[稳定读法]{.term-ref #stable-reading}，即本书陈述集合论所用的逻辑；`sheafTruth` 给出构造所提供的强形式；这一比较对两者都成立。两种语义读法并排建立：`_⊨_` 与 `⟦_⟧` 对应 `K` 上、`ι` 之下的公式与词项；其更名副本 `_⊨₀_`、`⟦_⟧₀` 对应抽象的常元域 `⊥*`。无参一侧不需要真正的解释，因为 `⊥*` 为空，但语义模块要求这份资料，`⊥*-rec` 空虚地供给了它。
 <!--ja-->
 ## 妥当性
 
 妥当性は、定数解釈の下にある元の論理式と、拡張した変数環境の下にある抽象化後の論理式を比較する。配置された各変数が記録済みの定数の解釈を持つなら、項の表示と論理式の充足関係は構造帰納法で一致する。
 
-この比較は、台が `S` である構造 `𝒮` の中で、元の定数の一つの解釈 `ι : K → S` の下に述べられる。二つの意味論の読み方が並べて用意される。`_⊨_` と `⟦_⟧` は `K` 上、`ι` の下の論理式と項に対応し、その改名されたコピー `_⊨₀_`・`⟦_⟧₀` は抽象化の定数域 `⊥*` に対応する。`⊥*` は空なので無パラメータの側に本物の解釈は要らないが、意味論のモジュールはこのデータを要求するため、`⊥*-rec` が空虚にそれを供給する。
+この比較は、台が `S` であり、真理値が `S` の上の真理値対象 `𝒯` を通して読まれる構造 `𝒮` の中で、元の定数の一つの解釈 `ι : K → S` の下に述べられる。本書は真理値対象を二つ使う。`stableTruth` は本書が集合論を述べる論理である[安定な読み方]{.term-ref #stable-reading}を与え、`sheafTruth` は構成が与える強い形を与える。この比較は両方について成り立つ。二つの意味論の読み方が並べて用意される。`_⊨_` と `⟦_⟧` は `K` 上、`ι` の下の論理式と項に対応し、その改名されたコピー `_⊨₀_`・`⟦_⟧₀` は抽象化の定数域 `⊥*` に対応する。`⊥*` は空なので無パラメータの側に本物の解釈は要らないが、意味論のモジュールはこのデータを要求するため、`⊥*-rec` が空虚にそれを供給する。
 <!--/-->
 
 <!--en-->
@@ -238,16 +238,17 @@ Adequacy is the statement that the abstraction does not change meaning. It compa
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ)) where
+module _ {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
+         (𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT) where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 ```agda
   open ZFStructure 𝒮
-  open Connectives {ℓ}
+  private module T = TruthValues 𝒯
 
-  private module Sem = FOL.Semantics 𝒮 (sheafTruth _)
+  private module Sem = FOL.Semantics 𝒮 𝒯
 ```
 
 <!--en-->
@@ -420,7 +421,7 @@ Conjunction is the first purely propositional clause. The semantics defines sati
         (leftHalf θ γ σ (constantsTm t) (constantsTm u) h))
       (⟦⟧-place u (λ j → θ (padLeft (countTm t) j)) γ σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsTm u) h))
-    ⊨-place (φ ∧̇ ψ) θ γ σ h = cong₂ _∧̃_
+    ⊨-place (φ ∧̇ ψ) θ γ σ h = cong₂ T._∧_
 ```
 
 <!--en-->
@@ -436,7 +437,7 @@ Disjunction repeats the pattern with propositional disjunction `∨`, and implic
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
-    ⊨-place (φ ∨̇ ψ) θ γ σ h = cong₂ _∨̃_
+    ⊨-place (φ ∨̇ ψ) θ γ σ h = cong₂ T._∨_
 ```
 
 <!--en-->
@@ -452,7 +453,7 @@ At this point the pattern is worth stating once: every remaining clause either a
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
-    ⊨-place (φ ⇒̇ ψ) θ γ σ h = cong₂ _⇒̃_
+    ⊨-place (φ ⇒̇ ψ) θ γ σ h = cong₂ T._⇒_
 ```
 
 <!--en-->
@@ -480,11 +481,11 @@ The unbounded quantifier `∃̇ φ` is the binder case, and its content is that 
 <!--/-->
 
 ```agda
-    ⊨-place (∃̇ φ)   θ γ σ h = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x →
+    ⊨-place (∃̇ φ)   θ γ σ h = cong T.∃[_] (funExt (λ x →
       ⊨-place φ (λ j → suc (θ j)) (x ∷ γ) σ h))
-    ⊨-place (∀̇ φ)   θ γ σ h = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x →
+    ⊨-place (∀̇ φ)   θ γ σ h = cong T.∀[_] (funExt (λ x →
       ⊨-place φ (λ j → suc (θ j)) (x ∷ γ) σ h))
-    ⊨-place (∀̇∈ t φ) θ γ σ h = cong (λ P → ∀̃[ x ∶ S ] P x) (funExt (λ x → cong₂ _⇒̃_
+    ⊨-place (∀̇∈ t φ) θ γ σ h = cong T.∀[_] (funExt (λ x → cong₂ T._⇒_
 ```
 
 <!--en-->
@@ -500,7 +501,7 @@ The universal quantifier `∀̇` is the same argument with the algebra's univers
         (leftHalf θ γ σ (constantsTm t) (constantsFo φ) h)))
       (⊨-place φ (λ j → suc (θ (padLeft (countTm t) j))) (x ∷ γ) σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsFo φ) h))))
-    ⊨-place (∃̇∈ t φ) θ γ σ h = cong (λ P → ∃̃[ x ∶ S ] P x) (funExt (λ x → cong₂ _∧̃_
+    ⊨-place (∃̇∈ t φ) θ γ σ h = cong T.∃[_] (funExt (λ x → cong₂ T._∧_
 ```
 
 <!--en-->

@@ -60,7 +60,7 @@ A recursion in the constructible universe gives a unique value at every point of
 open ZFStructure 𝒮̃ʟ
 open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 
-module Ren = Sat 𝒮̃ʟ id using ( ⊨-skip )
+module Ren = Sat 𝒮̃ʟ (sheafTruth _) id using ( ⊨-skip )
 ```
 
 <!--en-->

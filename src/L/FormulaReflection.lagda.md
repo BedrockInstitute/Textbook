@@ -84,7 +84,7 @@ For an ordinal `β`{.Agda}, the module `Cor`{.Agda} instantiates the correctness
 <!--/-->
 
 ```agda
-module Cor (β : V♯) (oβ : IsOrd β) = Correct 𝒮̃ʟ id (LsetS β oβ)
+module Cor (β : V♯) (oβ : IsOrd β) = Correct 𝒮̃ʟ (sheafTruth _) id (LsetS β oβ)
 ```
 
 <!--en-->

@@ -13,19 +13,18 @@ module FOL.Manipulation.Renaming where
 
 ```agda
 open import Base.Prelude
-open import Base.DoubleNegationSheaf using ( Ω♯⁺ )
-open import FOL.ZFStructure using ( ZFStructure; sheafTruth )
+open import FOL.ZFStructure using ( ZFStructure )
 open import FOL.Syntax using ( Term; Formula; var )
-open import FOL.Hyperdoctrine using ( Subst; _⟨_⟩ₜ; _⟪_⟫; Hyperdoctrine )
+open import FOL.Hyperdoctrine using ( Subst; _⟨_⟩ₜ; _⟪_⟫; TruthValues; Hyperdoctrine )
 import FOL.Semantics
 ```
 
 <!--en-->
-A map between finite variable contexts acts on terms and formulas by renaming free variables, through `renameTm`{.Agda} and `renameFo`{.Agda}. The theorem `⊨-rename`{.Agda} shows that, when two environments agree along the map, the renamed formula and the original have the same truth value in a structure whose truth values are null propositions. We first obtain renaming as the special case of substitution in which every assigned term is a variable, and then show that this special case needs no semantic argument of its own: the substitution lemma of hyperdoctrines already says everything.
+A map between finite variable contexts acts on terms and formulas by renaming free variables, through `renameTm`{.Agda} and `renameFo`{.Agda}. The theorem `⊨-rename`{.Agda} shows that, when two environments agree along the map, the renamed formula and the original have the same truth value in any structure, whatever truth-value object reads its truth values. We first obtain renaming as the special case of substitution in which every assigned term is a variable, and then show that this special case needs no semantic argument of its own: the substitution lemma of hyperdoctrines already says everything.
 <!--zh-->
-有限变元语境之间的映射通过 `renameTm`{.Agda} 和 `renameFo`{.Agda} 改名自由变元，从而作用于词项与公式。定理 `⊨-rename`{.Agda} 表明：只要两个环境沿该映射相符，改名后的公式与原公式在真值为零化命题的结构中取相同的真值。我们先把改名取为代入的特例，即所指派的项都是变元；随后说明这一特例不需要自己的语义论证，语境谓词预层的代入引理已经说明了一切。
+有限变元语境之间的映射通过 `renameTm`{.Agda} 和 `renameFo`{.Agda} 改名自由变元，从而作用于词项与公式。定理 `⊨-rename`{.Agda} 表明：只要两个环境沿该映射相符，改名后的公式与原公式在任何结构中取相同的真值，无论用哪个真值对象来读这些真值。我们先把改名取为代入的特例，即所指派的项都是变元；随后说明这一特例不需要自己的语义论证，语境谓词预层的代入引理已经说明了一切。
 <!--ja-->
-有限な変数文脈の間の写像は、`renameTm`{.Agda} と `renameFo`{.Agda} によって自由変数を改名し、項と論理式に作用する。定理 `⊨-rename`{.Agda} は、二つの環境がその写像に沿って一致するとき、改名された論理式と元の論理式が、真理値が零化命題である構造において同じ真理値をもつことを示す。まず改名を、割り当てる項がすべて変数である代入の特別な場合として得る。次に、この特別な場合には固有の意味論的議論が要らないこと、すなわちハイパードクトリンの代入補題がすべてを述べていることを示す。
+有限な変数文脈の間の写像は、`renameTm`{.Agda} と `renameFo`{.Agda} によって自由変数を改名し、項と論理式に作用する。定理 `⊨-rename`{.Agda} は、二つの環境がその写像に沿って一致するとき、改名された論理式と元の論理式が、どの構造においても、その真理値をどの真理値対象で読んでも、同じ真理値をもつことを示す。まず改名を、割り当てる項がすべて変数である代入の特別な場合として得る。次に、この特別な場合には固有の意味論的議論が要らないこと、すなわちハイパードクトリンの代入補題がすべてを述べていることを示す。
 <!--/-->
 
 <!--en-->
@@ -97,21 +96,22 @@ skip (suc zero) = suc (suc zero)
 <!--en-->
 ## Satisfaction under renaming
 
-Does renaming preserve meaning? The formula `φ` lives in a context of `n` variables and is read in an environment `δ` of length `n`. The renamed formula lives in a context of `m` variables and is read in an environment `γ` of length `m`. The two readings should coincide when each variable of `φ` receives the same value in both: the variable at position `i` receives `lookup i δ` in the original, and after renaming it sits at position `ρ i` and receives `lookup (ρ i) γ`. The module `Sat`{.Agda} below fixes a structure whose truth values are the null propositions `Ω♯⁺ ℓ`{.Agda}, together with an interpretation `ι` of the constants in its carrier.
+Does renaming preserve meaning? The formula `φ` lives in a context of `n` variables and is read in an environment `δ` of length `n`. The renamed formula lives in a context of `m` variables and is read in an environment `γ` of length `m`. The two readings should coincide when each variable of `φ` receives the same value in both: the variable at position `i` receives `lookup i δ` in the original, and after renaming it sits at position `ρ i` and receives `lookup (ρ i) γ`. The module `Sat`{.Agda} below fixes a structure `𝒮` whose relations take values in a type `Ω` of truth values, a truth-value object `𝒯` over its carrier, as in the semantics chapter, and an interpretation `ι` of the constants in the carrier. The book uses two such objects: `stableTruth` gives the [stable reading]{.term-ref #stable-reading}, the logic in which the book states set theory, and `sheafTruth` gives the strong form that constructions provide. The lemmas below hold for both.
 <!--zh-->
 ## 改名下的满足关系
 
-改名保持含义吗？公式 `φ` 位于含 `n` 个变元的语境中，在长度为 `n` 的环境 `δ` 中解读；改名后的公式位于含 `m` 个变元的语境中，在长度为 `m` 的环境 `γ` 中解读。当 `φ` 的每个变元在两边取到相同的值时，两种解读应当一致：位置 `i` 处的变元在原公式中取 `lookup i δ`，改名后它位于位置 `ρ i`，取 `lookup (ρ i) γ`。下面的模块 `Sat`{.Agda} 固定一个真值为零化命题 `Ω♯⁺ ℓ`{.Agda} 的结构，以及常元在其载体中的解释 `ι`。
+改名保持含义吗？公式 `φ` 位于含 `n` 个变元的语境中，在长度为 `n` 的环境 `δ` 中解读；改名后的公式位于含 `m` 个变元的语境中，在长度为 `m` 的环境 `γ` 中解读。当 `φ` 的每个变元在两边取到相同的值时，两种解读应当一致：位置 `i` 处的变元在原公式中取 `lookup i δ`，改名后它位于位置 `ρ i`，取 `lookup (ρ i) γ`。下面的模块 `Sat`{.Agda} 固定一个关系取值于真值类型 `Ω` 的结构 `𝒮`，与语义一章相同地固定其载体上的真值对象 `𝒯`，再固定常元在载体中的解释 `ι`。本书用到两个这样的对象：`stableTruth` 给出[稳定读法]{.term-ref #stable-reading}，即本书陈述集合论所用的逻辑；`sheafTruth` 给出构造所提供的强形式。下面的引理对两者都成立。
 <!--ja-->
 ## 改名の下での充足関係
 
-改名は意味を保つだろうか。論理式 `φ` は変数 `n` 個の文脈にあり、長さ `n` の環境 `δ` で読まれる。改名された論理式は変数 `m` 個の文脈にあり、長さ `m` の環境 `γ` で読まれる。`φ` の各変数が両側で同じ値を受け取るとき、二つの読み方は一致するはずである。位置 `i` の変数は元の論理式では `lookup i δ` を受け取り、改名後は位置 `ρ i` にあって `lookup (ρ i) γ` を受け取る。次のモジュール `Sat`{.Agda} は、真理値が零化命題 `Ω♯⁺ ℓ`{.Agda} である構造と、定数のその台への解釈 `ι` を固定する。
+改名は意味を保つだろうか。論理式 `φ` は変数 `n` 個の文脈にあり、長さ `n` の環境 `δ` で読まれる。改名された論理式は変数 `m` 個の文脈にあり、長さ `m` の環境 `γ` で読まれる。`φ` の各変数が両側で同じ値を受け取るとき、二つの読み方は一致するはずである。位置 `i` の変数は元の論理式では `lookup i δ` を受け取り、改名後は位置 `ρ i` にあって `lookup (ρ i) γ` を受け取る。次のモジュール `Sat`{.Agda} は、関係が真理値の型 `Ω` に値をとる構造 `𝒮`、意味論の章と同じくその台の上の真理値対象 `𝒯`、そして定数の台への解釈 `ι` を固定する。本書はそのような対象を二つ使う。`stableTruth` は本書が集合論を述べる論理である[安定な読み方]{.term-ref #stable-reading}を与え、`sheafTruth` は構成が与える強い形を与える。以下の補題は両方について成り立つ。
 <!--/-->
 
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module Sat {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯⁺ ℓ))
+module Sat {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
+           (𝒯 : TruthValues (ZFStructure.S 𝒮) Ω ℓT)
            {ℓc} {K : Type ℓc} (ι : K → ZFStructure.S 𝒮) where
 ```
 </summary>
@@ -128,7 +128,7 @@ The proof passes through the semantic hyperdoctrine of the structure. Satisfacti
 ```agda
   open ZFStructure 𝒮
 
-  private module Sem = FOL.Semantics 𝒮 (sheafTruth _)
+  private module Sem = FOL.Semantics 𝒮 𝒯
   open Sem.At K ι using ( _⊨_ )
   private module A = Sem.Agree K ι
   private module HD = Hyperdoctrine A.H.hyperdoctrine
@@ -143,16 +143,16 @@ The proof passes through the semantic hyperdoctrine of the structure. Satisfacti
 <!--/-->
 
 ```agda
-  Agrees : ∀ {n m} → (Fin n → Fin m) → Vec S m → Vec S n → Type (ℓ-suc ℓ)
+  Agrees : ∀ {n m} → (Fin n → Fin m) → Vec S m → Vec S n → Type ℓ
   Agrees ρ γ δ = ∀ i → lookup (ρ i) γ ≡ lookup i δ
 ```
 
 <!--en-->
-**Theorem** (`⊨-rename`{.Agda}) If `δ`{.Agda} agrees with `γ`{.Agda} along `ρ`{.Agda}, then for every formula `φ`{.Agda} the renamed formula is satisfied in `γ`{.Agda} exactly as `φ`{.Agda} is in `δ`{.Agda}. The statement is a path between the two truth values in `Ω♯⁺ ℓ`{.Agda}, which is stronger than a logical equivalence of their underlying types.
+**Theorem** (`⊨-rename`{.Agda}) If `δ`{.Agda} agrees with `γ`{.Agda} along `ρ`{.Agda}, then for every formula `φ`{.Agda} the renamed formula is satisfied in `γ`{.Agda} exactly as `φ`{.Agda} is in `δ`{.Agda}. The statement is a path between the two truth values in `Ω`{.Agda}, which is stronger than a logical equivalence of their underlying types.
 <!--zh-->
-**定理** (`⊨-rename`{.Agda}) 若 `δ`{.Agda} 沿 `ρ`{.Agda} 与 `γ`{.Agda} 相符，则对每个公式 `φ`{.Agda}，改名后的公式在 `γ`{.Agda} 中被满足的方式，恰如 `φ`{.Agda} 在 `δ`{.Agda} 中。该陈述是 `Ω♯⁺ ℓ`{.Agda} 中两个真值之间的路径，比它们的底层类型的逻辑等价更强。
+**定理** (`⊨-rename`{.Agda}) 若 `δ`{.Agda} 沿 `ρ`{.Agda} 与 `γ`{.Agda} 相符，则对每个公式 `φ`{.Agda}，改名后的公式在 `γ`{.Agda} 中被满足的方式，恰如 `φ`{.Agda} 在 `δ`{.Agda} 中。该陈述是 `Ω`{.Agda} 中两个真值之间的路径，比它们的底层类型的逻辑等价更强。
 <!--ja-->
-**定理** (`⊨-rename`{.Agda}) `δ`{.Agda} が `ρ`{.Agda} に沿って `γ`{.Agda} と一致するなら、すべての論理式 `φ`{.Agda} について、改名された論理式が `γ`{.Agda} で充足されるさまは、`φ`{.Agda} が `δ`{.Agda} で充足されるさまとまったく同じである。主張は `Ω♯⁺ ℓ`{.Agda} における二つの真理値の間の経路であり、それらの基礎型の論理的同値より強い。
+**定理** (`⊨-rename`{.Agda}) `δ`{.Agda} が `ρ`{.Agda} に沿って `γ`{.Agda} と一致するなら、すべての論理式 `φ`{.Agda} について、改名された論理式が `γ`{.Agda} で充足されるさまは、`φ`{.Agda} が `δ`{.Agda} で充足されるさまとまったく同じである。主張は `Ω`{.Agda} における二つの真理値の間の経路であり、それらの基礎型の論理的同値より強い。
 <!--/-->
 
 ```agda
@@ -212,13 +212,13 @@ The proof passes through the semantic hyperdoctrine of the structure. Satisfacti
 <!--en-->
 ## Recap
 
-Renaming is substitution along variables: `ren`{.Agda} turns a map of positions into a substitution, and `renameTm`{.Agda} and `renameFo`{.Agda} apply it to terms and formulas. In a structure with null truth values, `⊨-rename`{.Agda} shows that a renamed formula is satisfied in an environment exactly as the original is in any environment that agrees with it along the map. Thus the semantic content of renaming is the substitution lemma of hyperdoctrines read through satisfaction. Particular maps give the usual structural moves of a context: shifting every position by one adds an unused variable, permuting positions exchanges variables, and sending two positions to one identifies two variables. One such map, `skip`{.Agda}, comes with its own reading `⊨-skip`{.Agda}: a formula with two variables keeps its meaning when a new variable is placed between them.
+Renaming is substitution along variables: `ren`{.Agda} turns a map of positions into a substitution, and `renameTm`{.Agda} and `renameFo`{.Agda} apply it to terms and formulas. In any structure, whatever its truth-value object, `⊨-rename`{.Agda} shows that a renamed formula is satisfied in an environment exactly as the original is in any environment that agrees with it along the map. Thus the semantic content of renaming is the substitution lemma of hyperdoctrines read through satisfaction. Particular maps give the usual structural moves of a context: shifting every position by one adds an unused variable, permuting positions exchanges variables, and sending two positions to one identifies two variables. One such map, `skip`{.Agda}, comes with its own reading `⊨-skip`{.Agda}: a formula with two variables keeps its meaning when a new variable is placed between them.
 <!--zh-->
 ## 小结
 
-改名是沿变元的代入：`ren`{.Agda} 把位置之间的映射变为代入，`renameTm`{.Agda} 与 `renameFo`{.Agda} 再把它作用于词项与公式。在真值为零化命题的结构中，`⊨-rename`{.Agda} 表明：改名后的公式在某个环境中被满足的方式，恰如原公式在任何沿该映射与之相符的环境中。因此改名的语义内容就是语境谓词预层的代入引理经由满足关系读出的结果。取特定的映射，便得到语境的常见结构操作：把每个位置移动一位，就加入一个未使用的变元；置换位置，就交换变元；把两个位置送到同一位置，就等同两个变元。其中的映射 `skip`{.Agda} 带有自己的读法 `⊨-skip`{.Agda}：在含两个变元的公式的两个变元之间插入一个新变元，公式的含义不变。
+改名是沿变元的代入：`ren`{.Agda} 把位置之间的映射变为代入，`renameTm`{.Agda} 与 `renameFo`{.Agda} 再把它作用于词项与公式。在任何结构中，无论其真值对象为何，`⊨-rename`{.Agda} 都表明：改名后的公式在某个环境中被满足的方式，恰如原公式在任何沿该映射与之相符的环境中。因此改名的语义内容就是语境谓词预层的代入引理经由满足关系读出的结果。取特定的映射，便得到语境的常见结构操作：把每个位置移动一位，就加入一个未使用的变元；置换位置，就交换变元；把两个位置送到同一位置，就等同两个变元。其中的映射 `skip`{.Agda} 带有自己的读法 `⊨-skip`{.Agda}：在含两个变元的公式的两个变元之间插入一个新变元，公式的含义不变。
 <!--ja-->
 ## まとめ
 
-改名は変数に沿った代入である。`ren`{.Agda} は位置の写像を代入に変え、`renameTm`{.Agda} と `renameFo`{.Agda} がそれを項と論理式に適用する。真理値が零化命題である構造において、`⊨-rename`{.Agda} は、改名された論理式がある環境で充足されるさまが、その写像に沿ってそれと一致する任意の環境で元の論理式が充足されるさまに等しいことを示す。したがって改名の意味論的内容は、ハイパードクトリンの代入補題を充足関係を通して読んだものにほかならない。特定の写像を取れば、文脈の通常の構造的操作が得られる。すべての位置を一つずらせば使われない変数が加わり、位置を置換すれば変数が交換され、二つの位置を一つへ送れば二つの変数が同一視される。そのような写像の一つ `skip`{.Agda} には専用の読み `⊨-skip`{.Agda} がある。変数を二つもつ論理式は、その二つの変数の間に新しい変数を置いても意味を変えない。
+改名は変数に沿った代入である。`ren`{.Agda} は位置の写像を代入に変え、`renameTm`{.Agda} と `renameFo`{.Agda} がそれを項と論理式に適用する。どの構造においても、その真理値対象が何であれ、`⊨-rename`{.Agda} は、改名された論理式がある環境で充足されるさまが、その写像に沿ってそれと一致する任意の環境で元の論理式が充足されるさまに等しいことを示す。したがって改名の意味論的内容は、ハイパードクトリンの代入補題を充足関係を通して読んだものにほかならない。特定の写像を取れば、文脈の通常の構造的操作が得られる。すべての位置を一つずらせば使われない変数が加わり、位置を置換すれば変数が交換され、二つの位置を一つへ送れば二つの変数が同一視される。そのような写像の一つ `skip`{.Agda} には専用の読み `⊨-skip`{.Agda} がある。変数を二つもつ論理式は、その二つの変数の間に新しい変数を置いても意味を変えない。
 <!--/-->

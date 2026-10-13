@@ -75,7 +75,7 @@ Formulas are interpreted in `𝒮̃ʟ`{.Agda} by the satisfaction relation `γ �
 ```agda
 module ModelL = FOL.ZFModel 𝒮̃ʟ sheafTruth
 open ModelL using ( SetOf )
-module Ren = Sat 𝒮̃ʟ id
+module Ren = Sat 𝒮̃ʟ (sheafTruth _) id
 ```
 
 <!--en-->

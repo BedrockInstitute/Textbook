@@ -2074,7 +2074,7 @@ The second step is parameter abstraction `⊨-abs`{.Agda}, read backwards: the f
 <!--/-->
 
 ```agda
-        ∙ sym (⊨-abs ASt.AbsL.𝒮M A.inL ψ (b ∷ map A.inL δ))
+        ∙ sym (⊨-abs ASt.AbsL.𝒮M (sheafTruth _) A.inL ψ (b ∷ map A.inL δ))
 ```
 
 <!--en-->
@@ -2086,7 +2086,7 @@ The third step is relabelling `⊨-map`{.Agda}, read backwards: reading `ψ`{.Ag
 <!--/-->
 
 ```agda
-        ∙ sym (⊨-map ASt.AbsL.𝒮M A.inL id ψ (b ∷ map A.inL δ))
+        ∙ sym (⊨-map ASt.AbsL.𝒮M (sheafTruth _) A.inL id ψ (b ∷ map A.inL δ))
 ```
 
 <!--en-->
@@ -3309,7 +3309,7 @@ The second step is `embed-⊨`{.Agda}, which removes the relabelling of the embe
 <!--/-->
 
 ```agda
-    ∙ embed-⊨ 𝒮̃ᵥ {K = Ab.SM} (λ p → p .fst) φ (map (λ p → p .fst) δ)
+    ∙ embed-⊨ 𝒮̃ᵥ (sheafTruth _) {K = Ab.SM} (λ p → p .fst) φ (map (λ p → p .fst) δ)
 ```
 
 <!--en-->

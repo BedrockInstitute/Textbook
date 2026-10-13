@@ -766,9 +766,9 @@ The name of `φ`{.Agda} must denote the set `DA.defSet φ`{.Agda} that `φ`{.Agd
 
 ```agda
     absSat φ m =
-        embed-⊨ DA.𝒮M DA.ι (absFo φ) (environment (nameOf φ) m)
+        embed-⊨ DA.𝒮M (sheafTruth _) DA.ι (absFo φ) (environment (nameOf φ) m)
       ∙ cong (λ f → emptySat f (environment (nameOf φ) m) (absFo φ)) sameReading
-      ∙ sym (⊨-abs₁ DA.𝒮M DA.ι φ (DA.ι m))
+      ∙ sym (⊨-abs₁ DA.𝒮M (sheafTruth _) DA.ι φ (DA.ι m))
 ```
 
 <!--en-->
