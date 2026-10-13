@@ -1,12 +1,23 @@
 # Research inventory and acceptance audit
 
-On 2026-10-12 the research tree moved to `active/next/`: every module was ported onto the
-LEM-free foundation (null resizing and Ω♯-resizing as the only atoms) with forcing defined as
-the D3 doctrine, in categorical layers. All 341 sources pass the safe regression and the 37
-acceptance requirements verify, eight of them remapped with the owner's approval. The plan, the
-measured gains and the decisions are in `dev/forcing-sheafification-assessment-2026-10.md`,
-`dev/forcing-categorical-architecture-2026-10.md` and `active/next/PORTING.md`. The legacy tree
-`active/current/` was retired; the text below describes it as of 2026-10-07.
+The research tree is `active/next/` (343 sources) on the branch's route-2 foundation, with
+forcing defined as the D3 doctrine in categorical layers. Truth values are read stably
+(`Ω♯ (ℓ-suc ℓ)`, `stableTruth`). Abstract theorems take an ordinary ZF(C) ground and one
+description hypothesis on it: the definable description principle `DefinableDescription` on the
+extension path, or the full form `describesHost : isSheaf (ℓ-suc ℓ) S` in the few ground-side
+modules. The extension's carrier is the set quotient of valid names, and its own
+`DefinableDescription` is a theorem (canonical ι-names, `Forcing.IotaName`). The L instances,
+among them `K14.LCohenModel` and `K15.SemanticIndependence`, take only
+`(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)`. No `NullResizing` and no excluded middle remain.
+All 343 sources check together in one safe process (`active/next/PORTING.md`, decision-88 log),
+and the 37 acceptance requirements verify statically; the regression gate is recorded in
+`dev/forcing-acceptance/acceptance.json`. The design and decisions are in
+`dev/forcing-route2-migration-2026-10.md`, `dev/forcing-route2-extension-2026-10.md` and
+`active/next/PORTING.md` (decisions 65 to 88, closing summary at the end). The earlier port of
+2026-10-12 onto null resizing and Ω♯-resizing, in which eight requirements were remapped with the
+owner's approval, is recorded in `dev/forcing-sheafification-assessment-2026-10.md` and
+`dev/forcing-categorical-architecture-2026-10.md`. The legacy tree `active/current/` was retired;
+the text below describes it as of 2026-10-07.
 
 The original K10-K15 research interfaces are complete. On 2026-10-06 the
 branch merged main and adapted every research source to its generalized
@@ -689,7 +700,7 @@ Paragraphs above it record their own earlier checkpoints.
 | K12a | Full finite-formula truncated fullness from ordinary ground ZFC, actual supported pools, internal least selection, coherent mixing and full congruence; actual Cohen/L consuming endpoints checked | Accepted at the 409-source gate |
 | K12b | Finite filter/ultrafilter/complement and recursive step codes; actual generated deciding extensions, internal proper-chain unions, all-element recursion and stage induction; internal ordinary-ultrafilter existence and actual L witness extraction/decoding | Accepted at the 409-source gate |
 | K13 | Effective proper-filter quotient, Boolean acceptance laws, fullness-based quantifier truth, all-formula ordinary-ultrafilter truth, bounded/literal clauses and ordinary-ground-ZFC supplier checked; actual L data, full truth, literal lifting and pure-value agreement pass the 210-source regression | Accepted at the 409-source gate |
-| K14 | Original actual non-CH instance: K14.LCohenModel and K14.LCohenCompatibility | Accepted at the 409-source gate, with only LEM (ℓ-suc ℓ) |
+| K14 | Original actual non-CH instance: K14.LCohenModel and K14.LCohenCompatibility | Accepted at the 409-source gate, then with only LEM (ℓ-suc ℓ); on the current tree with only `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)` |
 | K15 | Semantic CH independence: K15.LContinuum and K15.SemanticIndependence | Accepted at the 417-source gate; production integration gates remain separate |
 : Preserved work packages and their qualifications at the 409-source research acceptance
 

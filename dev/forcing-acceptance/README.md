@@ -5,8 +5,9 @@ Status: active on branch `research/forcing`; temporary.
 ## Purpose
 
 The forcing research tree (`tree` in `acceptance.json`, now
-`research/forcing/active/next` on the LEM-free foundation) is not part of
-`src/`, so `make check`, `make milestone-lint` and CI do not typecheck it.
+`research/forcing/active/next` on the route-2 foundation: stable truth values,
+with only the description principle and Ω♯-resizing at the L instances) is not
+part of `src/`, so `make check`, `make milestone-lint` and CI do not typecheck it.
 Until it is merged, this directory records what its acceptance means and how
 to reproduce it:
 
@@ -17,11 +18,13 @@ to reproduce it:
 - `acceptance.py verify` checks the exact safe header and forbidden constructs
   in every research source, the presence of every listed module, witness and
   input, and whether the recorded gate matches the current source set.
-  Forbidden constructs include `Base.Classical`, `LEM` and `lem`.
+  Forbidden constructs include `Base.Classical`, `LEM` and `lem`, and the
+  route-2 retirements `NullResizing`, `Base.ResizedLEM`, `Base.InternalLEM`,
+  `SheafQuotient`, `/♯` and `sheafTruth`.
 - `acceptance.py regress` typechecks every research source through the
-  tree's `check.py`, then records the gate. `next/check.py` reads the new
-  `src` interfaces from `_build/next-typecheck/` (see `next/PORTING.md`,
-  section Build).
+  tree's `check.py`, then records the gate. `next/check.py` reads the
+  `src` interfaces from `_build/route2-typecheck/src` (see `next/PORTING.md`,
+  Route-2 lane R0 log).
 
 The typecheck is the proof evidence. The witness check only confirms that the
 named declarations exist. Logs stay under ignored `_build/forcing-validation/`.

@@ -31,6 +31,7 @@ forbidden = re.compile(
     r"\bpostulate\b|TERMINATING|NO_POSITIVITY_CHECK|NO_UNIVERSE_CHECK"
     r"|INJECTIVE|trustMe|\{!|--rewriting|--type-in-type|--allow-unsolved"
     r"|Base\.Classical|\bLEM\b|\blem\b"
+    r"|\bNullResizing\b|Base\.ResizedLEM|Base\.InternalLEM|\bSheafQuotient\b|/♯|\bsheafTruth\b"
 )
 
 

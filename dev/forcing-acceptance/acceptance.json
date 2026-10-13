@@ -7,7 +7,7 @@
     "module": "K14.LCohenModel",
     "compatibility": "K14.LCohenCompatibility",
     "parameters": [
-      "nr : NullResizing ℓ",
+      "ds : Description ℓ",
       "Ω♯r : Ω♯Resizing ℓ"
     ],
     "host": "Cubical Agda with --safe; no postulates, excluded middle, host choice or supplied ground, generic or ultrafilter",
@@ -79,7 +79,7 @@
         "image-spec",
         "recover"
       ],
-      "scope": "Actual regular-open certificate over explicit weak set operations; positive source witness and explicit LEM for compatibility."
+      "scope": "Actual regular-open certificate over explicit weak set operations; positive source witness; the compatibility reading is classical reasoning on stable truth values and takes no principle."
     },
     {
       "id": "certificate-calculus",
@@ -264,7 +264,7 @@
         "ccc₂→ccc₃",
         "ccc₃→ccc₁"
       ],
-      "scope": "Three historical chain-condition variants agree under explicit ordinary ZFC and LEM."
+      "scope": "Three historical chain-condition variants agree over an explicit ordinary ZFC ground with its definable description principle."
     },
     {
       "id": "cohen-finite-maps",
@@ -339,7 +339,7 @@
         "models-not-generalized-continuum",
         "embedded-second-hartogs-canonical"
       ],
-      "scope": "Ordinary-ZFC ground, explicit LEM and supplied generic; Cohen cardinal equals the ground second Hartogs. Native and object-language negative CH/GCH consequences."
+      "scope": "Ordinary-ZFC ground with its definable description principle and a supplied generic; Cohen cardinal equals the ground second Hartogs. Native and object-language negative CH/GCH consequences."
     },
     {
       "id": "countable-constructor",
@@ -367,7 +367,7 @@
         "model-ordinary-zfc",
         "model-not-continuum"
       ],
-      "scope": "Actual L-derived countable transitive ground and generic, only original successor-universe LEM."
+      "scope": "Actual L-derived countable transitive ground and generic, only the description principle and Ω♯-resizing."
     },
     {
       "id": "l-ground-boundary",
@@ -404,7 +404,7 @@
         "OnSeed",
         "extend"
       ],
-      "scope": "Internal ordinary-ultrafilter extension of any coded proper seed from ground ZFC and explicit LEM."
+      "scope": "Internal ordinary-ultrafilter extension of any coded proper seed from ground ZFC and the ground's definable description principle."
     },
     {
       "id": "ultrafilter-decode",
@@ -472,7 +472,7 @@
         "ordinaryZFC",
         "models-not-continuum"
       ],
-      "scope": "Actual ordinary model from L, with its own internal ultrafilter and justified unique/canonical L witness extraction; only the two resizing atoms, no supplied ground/G/U/countability/host choice."
+      "scope": "Actual ordinary model from L, with its own internal ultrafilter and justified unique/canonical L witness extraction; only the description principle and Ω♯-resizing, no supplied ground/G/U/countability/host choice."
     },
     {
       "id": "historical-sentences",
@@ -510,7 +510,7 @@
         "L-gchω",
         "L-GCHωsent"
       ],
-      "scope": "The unchanged L⊨GCH yields the historical GCH-omega sentence at the constructible structure, with only LEM (ℓ-suc ℓ)."
+      "scope": "The branch src's L⊨GCH yields the historical GCH-omega sentence at the constructible structure, with only the description principle and Ω♯-resizing."
     },
     {
       "id": "l-continuum",
@@ -541,7 +541,7 @@
         "ch-independence",
         "gch-omega-independence"
       ],
-      "scope": "Ordinary ZFC models of CH (L) and of not CH (the Cohen quotient), over the same ZFC sentences and the same CH sentence, and likewise for GCH-omega; only LEM (ℓ-suc ℓ)."
+      "scope": "Ordinary ZFC models of CH (L) and of not CH (the Cohen quotient), over the same ZFC sentences and the same CH sentence, and likewise for GCH-omega; only the description principle and Ω♯-resizing."
     }
   ],
   "gate": {

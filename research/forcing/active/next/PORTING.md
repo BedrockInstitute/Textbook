@@ -1155,6 +1155,14 @@ Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner
     gives no `ι-spec` for `ExtensionModel.AtMeets`/`AtPoint`, `OrdinaryQuotient.AtUltrafilter`,
     `CohenOrdinaryNotCH.AtUltrafilter` or `K14.LCohenModel`; see the lane A3 open items.
 
+86. The ι-name at every `Meets` point (coordinator, phase 4; lane A4). `Forcing.IotaName` proves the
+    ι-name's specification at the forcing level, `1 ⊩ ∀w (w ∈ E ↔ θ w)` (`AtOrder.Iota.membership-forced`),
+    and derives `membership-E` at any `Meets` point from `Truth.AtMeets`'s `canonical-truth`, with
+    carrier extensionality from the forced extensionality sentence; `AtMeets` exports `definable`, and
+    `AtGeneric` is its instance at `FromGeneric.meets`. No generic hypothesis enters the L or ultrafilter
+    routes. `IotaName` is ZF level (`WithOperations ops models describes`, `FromZFC` wrapper); 432 lines,
+    3.16 s. Details in the lane A4 log.
+
 87. The extension's description principle (decision 86; lane A4). `Forcing.ExtensionModel.AtMeets` (and
     `AtGeneric`, `AtPoint`) export `describesQ : Forcing.Extraction.DefinableDescription structure`
     (`Forcing.IotaName.WithOperations.AtMeets.definable`) in place of `sheafQ`, typed by the named
@@ -2256,3 +2264,84 @@ exit 0, 192.8 s, 274 modules rechecked, peak RSS 3.85 GB, no warning.
 - Left over the gate: `InternalGenericRealization`, `CohenGenericConsequences`,
   `K11.CountableCohenPresentations`; moved by at most 0.15 s, so their remaining cost is class 2 (lane
   B4 diagnosis, set-quotient carrier), not class 1.
+
+## Route-2 closing summary
+
+What the tree is now (343 modules; design `dev/forcing-route2-migration-2026-10.md`, revised by
+`dev/forcing-route2-extension-2026-10.md`):
+
+- Foundation. `src` is the branch's route-2 `src` (merged from `research/resizing`, with the
+  generic `FOL.Manipulation` semantics of G1); `check.py` reads its interfaces from
+  `_build/route2-typecheck/src` (the Build section at the top describes the first campaign).
+  Truth values are stable (`Ω♯ (ℓ-suc ℓ)`, `stableTruth`), classical steps are free, and
+  `NullResizing`, `Base.ResizedLEM`, `Base.InternalLEM`, `sheafTruth`, `SheafQuotient` and `/♯`
+  occur nowhere (`dev/forcing-acceptance/acceptance.py` forbids them).
+- Assumptions. Abstract theorems take an ordinary ZF(C) ground (`OrdinaryZFC`, or `ModelsZF` with
+  operations) and one description hypothesis: `describes : DefinableDescription` on the extension
+  path, `describesHost : isSheaf (ℓ-suc ℓ) S` only where a host predicate is extracted or a
+  decision lands in the ground (`InternalGenericRealization`, `NonseparativeExamples`,
+  `K11.{CountablePoset, GenericBridge, LCountableTransitive, CountableCohenPresentations}`). The L
+  instances take `(ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ)` and pass `definableL ds` or
+  `describesL ds` (`K10.LDescribes`).
+- Carrier. The extension is the set quotient `ValidName / ≈ᴳ` (`Forcing.QuotientCarrier`) behind
+  the unchanged `Forcing.GenericQuotient` facade. The HIT quotient of `Forcing.SheafQuotient` and
+  `Forcing.ClassicalSheaf` are deleted; the Scott carrier was refuted over a ground with a supplied
+  generic (lane A2) and not written.
+- ι-name. `Forcing.IotaName` builds, for a formula with name parameters, the canonical name `E`
+  of its unique solution and proves that every condition forces `∀w (w ∈ E ↔ θ w)`. Hence the
+  extension's `DefinableDescription` (`ExtensionModel.describesQ`) is a theorem at every `Meets`
+  point, generic or ultrafilter, with no hypothesis on the extension.
+- Modules. New: `Forcing.{Stable, QuotientCarrier, IotaName}`, `K10.LDescribes`. Deleted:
+  `Forcing.{SheafQuotient, ClassicalSheaf}`. Moved: `Geology.GroundHierarchy` to
+  `Forcing.GroundHierarchy`. Rewritten: `Forcing.{Extraction, Surjective}`.
+
+Decisions 65 to 88, grouped:
+
+- Reading and vocabulary: 65 stable reading throughout; 66 one connective import,
+  `Forcing.Stable`; 67 strong truncations become `¬¬♯` and its eliminators; 68 `byCases` and
+  `stable` replace the `nr` steps; 71 hand-built truth values null one level up; 72 names from the
+  new `src`; 77 `¬¬` eliminators stated with an unfolded Π result type.
+- Assumptions: 69 `describes` replaces `sheafS` and `nr`, L instances take `ds Ω♯r`; 70
+  `Forcing.Extraction`; 79 `describesL` in `K10.LDescribes`; 80 host-path decisions by `stable`
+  and `stable≡`; 81 `K11.LWitness.select` by the `src` least-witness recipe; 82 L instances at the
+  strong-form boundary; 83 weak `DefinableDescription` against full `describesHost`; 88
+  `DefinableDescription` as a one-field record (rigid head).
+- Layers and carrier: 73 `¬¬`-onto surjections; 74 D3 layers on `stableLogic`; 75 Scott carrier
+  (superseded by 84); 76 the manual sites of the codemod; 78 D3 core interfaces; 84 set-quotient
+  carrier; 85 the ι-name; 86 forcing-level specification of `E` and `AtMeets`; 87 `ExtensionModel` exports `describesQ`.
+
+Settled open items: the `src` syntax lemmas (G1); the ultrafilter (`Meets`) routes' description
+principle (86); the codemod defects `: →`; the class-1 gate misses (88).
+
+Open items:
+
+- Design decision 6 (`StrongTheory.FromModel` reads replacement from `isZFModel.hasReplacement`)
+  is not applied: `OrdinaryTheory.FromOperations` takes `collect` and needs a `replace` parameter
+  first (lanes B2, B4).
+- Design decision 7 (`ExtensionModel` emits `FOL.ZFModel.isZFModel`) stays deferred until a
+  consumer exists.
+- `Geology.ClosurePoint` re-exports `VStage`, `vstage-match` and `rank-stage` for
+  `Geology.Definability`; re-point that consumer to `Forcing.GroundHierarchy` and drop the
+  re-exports (lane A4).
+- Placeholder names for the owner's naming review: `DefinableDescription`, `Describing`,
+  `describing`, `describe`, `describesHost`, `definableL`, `describesQ`, `Described` (extension
+  design decision 4, decision 88); the `¬¬` eliminators `rec¬¬`, `map¬¬`, `bind¬¬`, `∣_∣¬¬`,
+  `absurd¬¬` as `src` candidates (design decision 12).
+- Class-2 gate misses (cost of the set-quotient carrier's terms; lane B4 diagnosis, no consumer-side
+  cure found): after 88, `InternalGenericRealization` 1.34x, `CohenGenericConsequences` 2.10x
+  (stop rule), `K11.CountableCohenPresentations` 1.33x; in the lane B4 run, before 88 and not
+  re-measured after it, `NameValueGraphs` 1.25x, `CohenFamily` 1.76x, `NoNewOrdinals` 1.47x,
+  `CohenNotCH` 1.65x, `K11.LCohen` 1.50x.
+- M-14 candidates, not deleted: `Forcing.Stable.lowerSheaf` (no consumer);
+  `Forcing.RegularOpenCompletion.WithClassical`, now a parameter-free wrapper, with `dense-reading`
+  unconsumed and an unused `module WithClassical` re-export in `Forcing.CohenCompletion`; the
+  parameter-free `WithLEM` wrappers of `Forcing.InternalBooleanExtension` and
+  `Forcing.InternalBooleanDecision` (consumed, but named after a retired principle).
+
+Figures (R6 measurement):
+
+| Quantity | Value |
+| --- | --- |
+| Whole-tree cold check (one process, three runs, median) | TBD |
+| Peak RSS | TBD |
+| Nonblank lines of the 343 `.agda` files | TBD |
