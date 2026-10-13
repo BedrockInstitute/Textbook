@@ -29,8 +29,8 @@ module L.Axioms.Power {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizi
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; stable→null; module Connectives )
-open import V.Description using ( Description→StableResizing )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; hProp♯≡; module Connectives )
+open import V.Description using ( stable-small )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; ∀̇∈ )
 import FOL.ZFModel
@@ -134,16 +134,16 @@ module Bound (a : S) where
 ```
 
 <!--en-->
-For every set `v`{.Agda}, constructibility `isL v`{.Agda} is stable by `stableIsL`{.Agda}, hence null at its own level. Stable resizing, obtained from `ds`{.Agda} by `Description→StableResizing`{.Agda}, therefore gives a proposition of the small universe `hProp ℓ`{.Agda} together with an equivalence between its underlying type and `⟨ isL v ⟩`{.Agda}. The function `rsz`{.Agda} returns this pair.
+For every set `v`{.Agda}, constructibility `isL v`{.Agda} is stable by `stableIsL`{.Agda}. Stable resizing, obtained from `ds`{.Agda} in the form `stable-small`{.Agda}, therefore gives a proposition of the small universe `hProp ℓ`{.Agda} together with an equivalence between its underlying type and `⟨ isL v ⟩`{.Agda}. The function `rsz`{.Agda} returns this pair.
 <!--zh-->
-对每个集合 `v`{.Agda}，可构造性 `isL v`{.Agda} 由 `stableIsL`{.Agda} 是稳定的，因而在自身等级上是零化的。因此由 `Description→StableResizing`{.Agda} 从 `ds`{.Agda} 得到的稳定命题降级给出小宇宙 `hProp ℓ`{.Agda} 中的一个命题，以及它的底层类型与 `⟨ isL v ⟩`{.Agda} 之间的类型等价。函数 `rsz`{.Agda} 返回这一对。
+对每个集合 `v`{.Agda}，可构造性 `isL v`{.Agda} 由 `stableIsL`{.Agda} 是稳定的。因此以 `stable-small`{.Agda} 的形式从 `ds`{.Agda} 得到的稳定命题降级给出小宇宙 `hProp ℓ`{.Agda} 中的一个命题，以及它的底层类型与 `⟨ isL v ⟩`{.Agda} 之间的类型等价。函数 `rsz`{.Agda} 返回这一对。
 <!--ja-->
-任意の集合 `v`{.Agda} について、構成可能性 `isL v`{.Agda} は `stableIsL`{.Agda} により安定であり、したがって自分のレベルで零化的である。そこで `Description→StableResizing`{.Agda} により `ds`{.Agda} から得る安定命題リサイズが、小さな宇宙 `hProp ℓ`{.Agda} の命題と、その基礎型と `⟨ isL v ⟩`{.Agda} の間の型同値を与える。関数 `rsz`{.Agda} はこの対を返す。
+任意の集合 `v`{.Agda} について、構成可能性 `isL v`{.Agda} は `stableIsL`{.Agda} により安定である。そこで `stable-small`{.Agda} の形で `ds`{.Agda} から得る安定命題リサイズが、小さな宇宙 `hProp ℓ`{.Agda} の命題と、その基礎型と `⟨ isL v ⟩`{.Agda} の間の型同値を与える。関数 `rsz`{.Agda} はこの対を返す。
 <!--/-->
 
 ```agda
     rsz : (v : V♯) → Σ[ Q ∶ hProp ℓ ] (⟨ isL v ⟩ ≃ ⟨ Q ⟩)
-    rsz v = Description→StableResizing ds (isL v) (stable→null (ℓ-suc ℓ) (isL v) (stableIsL ds v))
+    rsz v = stable-small ds (isL v) (stableIsL ds v)
 ```
 
 <!--en-->

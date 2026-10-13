@@ -29,14 +29,13 @@ module L.Model {ℓ : Level} where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( Ω♯; hProp♯; ⟨_⟩♯; Ω♯≡; hProp♯≡; ∣_∣♯; map♯; ∥∥♯→¬¬; extract )
-open import Base.InternalClassical using ( hasSize; null→stableˢ; null→stable )
+open import Base.InternalClassical using ( null→stable )
 open import Base.Resizing using ( Ω♯Resizing; lowerNull )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.ZFStructure using ( ZFStructure; module TruthView; sheafTruth; stableTruth; Extracts; _↾_ )
 open import FOL.Syntax using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
-open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐; δ-∧; δ-∨; δ-⇒; δ-⊥; δ-∀∈; δ-∃∈ )
-open import FOL.Manipulation.Relabelling using ( ⊨-map; mapΔ₀ )
+open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-≐ )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Description using ( Description )
 import V.Description
@@ -142,8 +141,8 @@ The modules are opened at `Ω♯r`{.Agda}. The constructible universe `C`{.Agda}
 <!--/-->
 
 ```agda
-  private module C  = L.Constructible {ℓ} Ω♯r
-  private module AB = L.Axioms.Basic {ℓ} Ω♯r
+  private module C  = L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_; ⟦_⟧; abs₀; module Stable )
+  private module AB = L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL; foundationL; hasEmptyL; hasPairL; hasUnionL )
 ```
 
 <!--en-->
@@ -155,24 +154,24 @@ The numerals `AN`{.Agda}, infinity `AI`{.Agda} and separation by `Δ₀`{.Agda} 
 <!--/-->
 
 ```agda
-  private module AN = L.Axioms.Numerals {ℓ} Ω♯r
-  private module AI = L.Axioms.Infinity {ℓ} Ω♯r
-  private module AS = L.Axioms.Separation {ℓ} Ω♯r
+  private module AN = L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-zero; numeralL-suc )
+  private module AI = L.Axioms.Infinity {ℓ} Ω♯r using ( hasInfinityL )
+  private module AS = L.Axioms.Separation {ℓ} Ω♯r using ( separateΔ₀ )
 ```
 
 <!--en-->
-The vocabulary of models over the two structures of the constructible universe is `Sh`{.Agda}, for the sheaf reading of the axiom chapters, and `St`{.Agda}, for the stable reading of the theorems. The record `isBasicModel`{.Agda} of the stable reading collects the axioms that hold once the construction is given; each of its fields has as its type one of the named axioms of `FOL.ZFModel`{.Agda}. We open the carrier `S`{.Agda} of constructible sets with the stable membership `_∈ˢ_`{.Agda} and equality `_≈ˢ_`{.Agda}, and take the membership type `_∈ᵗ_`{.Agda} of the hierarchy.
+The vocabulary of models over the two structures of the constructible universe is `Sh`{.Agda}, for the sheaf reading of the axiom chapters, and `St`{.Agda}, for the stable reading of the theorems. The record `isBasicModel`{.Agda} of the stable reading collects the axioms that hold once the construction is given; each of its fields has as its type one of the named axioms of `FOL.ZFModel`{.Agda}. We open the carrier `S`{.Agda} of constructible sets with the stable membership `_∈ˢ_`{.Agda}, and take the membership type `_∈ᵗ_`{.Agda} of the hierarchy.
 <!--zh-->
-可构造宇宙两种结构之上的模型词汇是 `Sh`{.Agda} 与 `St`{.Agda}：前者对应各公理章节的层读法，后者对应定理的稳定读法。稳定读法的 record `isBasicModel`{.Agda} 汇集构造一经给出就成立的那些公理；它的每个字段都以 `FOL.ZFModel`{.Agda} 的某条具名公理为类型。我们打开可构造集合的载体 `S`{.Agda} 及其稳定的成员关系 `_∈ˢ_`{.Agda} 与等词 `_≈ˢ_`{.Agda}，并取用累积层级的成员关系类型 `_∈ᵗ_`{.Agda}。
+可构造宇宙两种结构之上的模型词汇是 `Sh`{.Agda} 与 `St`{.Agda}：前者对应各公理章节的层读法，后者对应定理的稳定读法。稳定读法的 record `isBasicModel`{.Agda} 汇集构造一经给出就成立的那些公理；它的每个字段都以 `FOL.ZFModel`{.Agda} 的某条具名公理为类型。我们打开可构造集合的载体 `S`{.Agda} 及其稳定的成员关系 `_∈ˢ_`{.Agda}，并取用累积层级的成员关系类型 `_∈ᵗ_`{.Agda}。
 <!--ja-->
-構成可能宇宙の二つの構造の上のモデルの語彙は、公理の章の層の読み方については `Sh`{.Agda}、定理の安定な読み方については `St`{.Agda} である。安定な読み方の record `isBasicModel`{.Agda} は、構成が与えられればただちに成り立つ公理を集める。そのフィールドの型は、どれも `FOL.ZFModel`{.Agda} の名前つきの公理の一つである。構成可能な集合の台 `S`{.Agda} と、安定な帰属 `_∈ˢ_`{.Agda}、等号 `_≈ˢ_`{.Agda} を開き、階層の帰属の型 `_∈ᵗ_`{.Agda} を取る。
+構成可能宇宙の二つの構造の上のモデルの語彙は、公理の章の層の読み方については `Sh`{.Agda}、定理の安定な読み方については `St`{.Agda} である。安定な読み方の record `isBasicModel`{.Agda} は、構成が与えられればただちに成り立つ公理を集める。そのフィールドの型は、どれも `FOL.ZFModel`{.Agda} の名前つきの公理の一つである。構成可能な集合の台 `S`{.Agda} と安定な帰属 `_∈ˢ_`{.Agda} を開き、階層の帰属の型 `_∈ᵗ_`{.Agda} を取る。
 <!--/-->
 
 ```agda
-  private module Sh = FOL.ZFModel C.𝒮ʟ sheafTruth
-  private module St = FOL.ZFModel C.Stable.𝒮ʟ stableTruth
+  private module Sh = FOL.ZFModel C.𝒮ʟ sheafTruth using ( SetOf )
+  private module St = FOL.ZFModel C.Stable.𝒮ʟ stableTruth using ( isBasicModel; Extensionality; Foundation; SetOf; setOf-unique )
   open St using ( isBasicModel )
-  open ZFStructure C.Stable.𝒮ʟ using ( S; _∈ˢ_; _≈ˢ_ )
+  open ZFStructure C.Stable.𝒮ʟ using ( S; _∈ˢ_ )
   open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
@@ -291,147 +290,19 @@ The two relations are the membership of constructible sets in the sheaf reading,
 ```
 
 <!--en-->
-A `Δ₀`{.Agda} formula has a small copy in the sheaf reading. The absoluteness of `Δ₀`{.Agda} formulas, `C.abs₀`{.Agda}, moves its satisfaction to the hierarchy, relabelling the constants by the first projection with `⊨-map`{.Agda} keeps it `Δ₀`{.Agda} (`mapΔ₀`{.Agda}), and the chapter on the model of the hierarchy gives the copy (`V.Model.Δ₀-small`{.Agda}).
+**Lemma** (`agreeΔ₀`{.Agda}) The sheaf reading and the stable reading of a `Δ₀`{.Agda} formula imply each other, with Ω♯-resizing alone. **Proof** The absoluteness of `Δ₀`{.Agda} formulas moves the satisfaction to the hierarchy, in the sheaf reading by `C.abs₀`{.Agda} and in the stable reading by `C.Stable.abs₀`{.Agda}; both read the constants through the first projection. In the hierarchy the two readings of a `Δ₀`{.Agda} formula imply each other (`V.Model.agreeΔ₀`{.Agda}), at that interpretation of constants.
 <!--zh-->
-`Δ₀`{.Agda} 公式在层读法中有小副本。`Δ₀`{.Agda} 公式的绝对性 `C.abs₀`{.Agda} 把它的满足搬到累积层级中；用 `⊨-map`{.Agda} 经第一投影给常元改名后，它仍是 `Δ₀`{.Agda} 的 (`mapΔ₀`{.Agda})；累积层级模型一章给出副本 (`V.Model.Δ₀-small`{.Agda})。
+**引理** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} 公式的层读法与稳定读法互相蕴涵，只需 Ω♯ 降级。**证明** `Δ₀`{.Agda} 公式的绝对性把满足搬到累积层级中：层读法由 `C.abs₀`{.Agda}，稳定读法由 `C.Stable.abs₀`{.Agda}；两者都经第一投影读取常元。在累积层级中，`Δ₀`{.Agda} 公式的两种读法在这种常元解释下互相蕴涵 (`V.Model.agreeΔ₀`{.Agda})。
 <!--ja-->
-`Δ₀`{.Agda} の論理式は層の読み方で小さな複製をもつ。`Δ₀`{.Agda} の論理式の絶対性 `C.abs₀`{.Agda} がその充足を階層へ移し、`⊨-map`{.Agda} で定数を第一射影によって付け替えても `Δ₀`{.Agda} のままであり (`mapΔ₀`{.Agda})、累積階層のモデルの章が複製を与える (`V.Model.Δ₀-small`{.Agda})。
-<!--/-->
-
-```agda
-  private
-    smallΔ₀ : ∀ {n} {φ : Formula S n} → Δ₀ φ → (γ : Vec S n) → hasSize ℓ ((γ C.⊨ φ) .fst)
-    smallΔ₀ {φ = φ} dφ γ = subst (λ A → hasSize ℓ (A .fst))
-      (⊨-map 𝒮ᵥ (λ p → p .fst) (λ x → x) φ (map (λ p → p .fst) γ) ∙ sym (C.abs₀ dφ γ))
-      (V.Model.Δ₀-small {ℓ} (mapΔ₀ (λ p → p .fst) dφ) (map (λ p → p .fst) γ))
-```
-
-<!--en-->
-Hence the sheaf reading of a `Δ₀`{.Agda} formula is stable: a null proposition with a small copy is stable, by `null→stableˢ`{.Agda}.
-<!--zh-->
-因此 `Δ₀`{.Agda} 公式的层读法是稳定的：有小副本的零化命题由 `null→stableˢ`{.Agda} 是稳定的。
-<!--ja-->
-したがって `Δ₀`{.Agda} の論理式の層の読み方は安定である。小さな複製をもつ零化命題は `null→stableˢ`{.Agda} により安定だからである。
-<!--/-->
-
-```agda
-    stableΔ₀ : ∀ {n} {φ : Formula S n} → Δ₀ φ → (γ : Vec S n) → ((⟨ γ C.⊨ φ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ γ C.⊨ φ ⟩♯
-    stableΔ₀ {φ = φ} dφ γ = null→stableˢ ((γ C.⊨ φ) .fst) (smallΔ₀ dφ γ) ((γ C.⊨ φ) .snd)
-```
-
-<!--en-->
-**Lemma** (`agreeΔ₀`{.Agda}) The sheaf reading and the stable reading of a `Δ₀`{.Agda} formula imply each other, with Ω♯-resizing alone.
-<!--zh-->
-**引理** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} 公式的层读法与稳定读法互相蕴涵，只需 Ω♯ 降级。
-<!--ja-->
-**補題** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} の論理式の層の読み方と安定な読み方は、Ω♯ リサイズだけで互いを導く。
+**補題** (`agreeΔ₀`{.Agda}) `Δ₀`{.Agda} の論理式の層の読み方と安定な読み方は、Ω♯ リサイズだけで互いを導く。**証明** `Δ₀`{.Agda} の論理式の絶対性が充足を階層へ移す。層の読み方では `C.abs₀`{.Agda}、安定な読み方では `C.Stable.abs₀`{.Agda} による。どちらも定数を第一射影で読む。階層では、`Δ₀`{.Agda} の論理式の二つの読み方が、その定数の解釈のもとで互いを導く (`V.Model.agreeΔ₀`{.Agda})。
 <!--/-->
 
 ```agda
   agreeΔ₀ : ∀ {n} {φ : Formula S n} → Δ₀ φ → (γ : Vec S n)
           → (⟨ γ C.⊨ φ ⟩♯ → ⟨ γ C.Stable.⊨ φ ⟩♯) × (⟨ γ C.Stable.⊨ φ ⟩♯ → ⟨ γ C.⊨ φ ⟩♯)
-```
-
-<!--en-->
-**Proof** By induction on the derivation of `Δ₀ φ`{.Agda}. The atomic formulas are the same types in both readings, once the stable atoms are unsealed and the values of the terms are identified by `sameValue`{.Agda}.
-<!--zh-->
-**证明** 对 `Δ₀ φ`{.Agda} 的推导归纳。把稳定原子解封、并用 `sameValue`{.Agda} 等同各项的值之后，原子公式在两种读法中是同一个类型。
-<!--ja-->
-**証明** `Δ₀ φ`{.Agda} の導出についての帰納による。安定な原子の封を解き、項の値を `sameValue`{.Agda} で同一視すれば、原子論理式は二つの読み方で同じ型である。
-<!--/-->
-
-```agda
-  agreeΔ₀ (δ-∈ {t = t} {u}) γ =
-      (λ m → subst2 (λ v w → ⟨ v ∈ˢ w ⟩♯) (sameValue t γ) (sameValue u γ) (SV.∈← m))
-    , (λ m → SV.∈→ (subst2 (λ v w → ⟨ v ∈ˢ w ⟩♯) (sym (sameValue t γ)) (sym (sameValue u γ)) m))
-```
-
-<!--en-->
-Equality is read in the same way, with `SV.≈←`{.Agda} and `SV.≈→`{.Agda}.
-<!--zh-->
-等词以同样方式用 `SV.≈←`{.Agda} 与 `SV.≈→`{.Agda} 来读。
-<!--ja-->
-等号も同じように `SV.≈←`{.Agda} と `SV.≈→`{.Agda} で読む。
-<!--/-->
-
-```agda
-  agreeΔ₀ (δ-≐ {t = t} {u}) γ =
-      (λ p → subst2 (λ v w → ⟨ v ≈ˢ w ⟩♯) (sameValue t γ) (sameValue u γ) (SV.≈← p))
-    , (λ p → SV.≈→ (subst2 (λ v w → ⟨ v ≈ˢ w ⟩♯) (sym (sameValue t γ)) (sym (sameValue u γ)) p))
-```
-
-<!--en-->
-Conjunction, implication and falsity are the same type formers in both readings, so the two directions are assembled from those of the parts.
-<!--zh-->
-合取、蕴涵与假在两种读法中是相同的类型构造，所以两个方向由各部分的方向组装而成。
-<!--ja-->
-連言、含意、偽は二つの読み方で同じ型の構成なので、二つの方向は部分の方向から組み立てる。
-<!--/-->
-
-```agda
-  agreeΔ₀ (δ-∧ dφ dψ) γ =
-      (λ h → agreeΔ₀ dφ γ .fst (h .fst) , agreeΔ₀ dψ γ .fst (h .snd))
-    , (λ h → agreeΔ₀ dφ γ .snd (h .fst) , agreeΔ₀ dψ γ .snd (h .snd))
-```
-
-<!--en-->
-For an implication the antecedent is converted in the opposite direction, and falsity is empty in both readings.
-<!--zh-->
-对蕴涵，前件按相反的方向转换；假在两种读法中都是空的。
-<!--ja-->
-含意では前件を逆向きに変換する。偽はどちらの読み方でも空である。
-<!--/-->
-
-```agda
-  agreeΔ₀ (δ-⇒ dφ dψ) γ =
-      (λ f a → agreeΔ₀ dψ γ .fst (f (agreeΔ₀ dφ γ .snd a)))
-    , (λ f a → agreeΔ₀ dψ γ .snd (f (agreeΔ₀ dφ γ .fst a)))
-  agreeΔ₀ δ-⊥ γ = (λ b → ⊥*-rec b) , (λ b → ⊥*-rec b)
-```
-
-<!--en-->
-A bounded universal quantifier is a function in both readings, and membership in the bound is read with `SV.∈←`{.Agda}, `SV.∈→`{.Agda} and `sameValue`{.Agda}.
-<!--zh-->
-有界全称量词在两种读法中都是函数，界中的成员关系用 `SV.∈←`{.Agda}、`SV.∈→`{.Agda} 与 `sameValue`{.Agda} 来读。
-<!--ja-->
-有界な全称量化子はどちらの読み方でも関数であり、上界への帰属は `SV.∈←`{.Agda}、`SV.∈→`{.Agda}、`sameValue`{.Agda} で読む。
-<!--/-->
-
-```agda
-  agreeΔ₀ (δ-∀∈ {t = t} dφ) γ =
-      (λ h x m → agreeΔ₀ dφ (x ∷ γ) .fst (h x (SV.∈→ (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sym (sameValue t γ)) m))))
-    , (λ h x m → agreeΔ₀ dφ (x ∷ γ) .snd (h x (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sameValue t γ) (SV.∈← m))))
-```
-
-<!--en-->
-Disjunction and the bounded existential quantifier are double negations in the stable reading. From the sheaf reading to the stable one, a sheaf existential implies its double negation (`∥∥♯→¬¬`{.Agda}). Back, the double negation gives the double negation of the sheaf formula, which is stable because it has a small copy (`stableΔ₀`{.Agda}).
-<!--zh-->
-析取与有界存在量词在稳定读法中是双重否定。从层读法到稳定读法，层化存在量化蕴涵它的双重否定 (`∥∥♯→¬¬`{.Agda})。反过来，双重否定给出层读法公式的双重否定，而层读法公式因有小副本而稳定 (`stableΔ₀`{.Agda})。
-<!--ja-->
-選言と有界な存在量化子は、安定な読み方では二重否定である。層の読み方から安定な読み方へは、層化存在量化がその二重否定を導く (`∥∥♯→¬¬`{.Agda})。戻りは、二重否定から層の読み方の論理式の二重否定が得られ、その論理式は小さな複製をもつので安定である (`stableΔ₀`{.Agda})。
-<!--/-->
-
-```agda
-  agreeΔ₀ (δ-∨ dφ dψ) γ =
-      (λ s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ a → inl (agreeΔ₀ dφ γ .fst a)) (λ b → inr (agreeΔ₀ dψ γ .fst b))) s))
-    , (λ nn → stableΔ₀ (δ-∨ dφ dψ) γ λ k → nn (rec₁ isProp⊥ λ s →
-        k ∣ ⊎-rec (λ a → inl (agreeΔ₀ dφ γ .snd a)) (λ b → inr (agreeΔ₀ dψ γ .snd b)) s ∣♯))
-```
-
-<!--en-->
-The bounded existential is treated in the same way, with the membership in its bound converted through `sameValue`{.Agda}.
-<!--zh-->
-有界存在量词以同样方式处理，界中的成员关系经 `sameValue`{.Agda} 转换。
-<!--ja-->
-有界な存在量化子も同じように扱い、上界への帰属は `sameValue`{.Agda} を通して変換する。
-<!--/-->
-
-```agda
-  agreeΔ₀ (δ-∃∈ {t = t} dφ) γ =
-      (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sameValue t γ) (SV.∈← m)
-                                              , agreeΔ₀ dφ (x ∷ γ) .fst h) s))
-    , (λ nn → stableΔ₀ (δ-∃∈ {t = t} dφ) γ λ k → nn (rec₁ isProp⊥ λ (x , m , h) →
-        k ∣ x , SV.∈→ (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sym (sameValue t γ)) m) , agreeΔ₀ dφ (x ∷ γ) .snd h ∣♯))
+  agreeΔ₀ dφ γ = (λ h → subst ⟨_⟩♯ (sym (C.Stable.abs₀ dφ γ)) (ag .fst (subst ⟨_⟩♯ (C.abs₀ dφ γ) h)))
+                , (λ h → subst ⟨_⟩♯ (sym (C.abs₀ dφ γ)) (ag .snd (subst ⟨_⟩♯ (C.Stable.abs₀ dφ γ) h)))
+    where ag = V.Model.agreeΔ₀ {ℓ} (λ p → p .fst) dφ (map (λ p → p .fst) γ)
 ```
 
 <!--en-->
@@ -569,25 +440,25 @@ The chapters of the lift take both assumptions, the description principle `ds`{.
 <!--/-->
 
 ```agda
-  private module C  = L.Constructible {ℓ} Ω♯r
-  private module ER = L.ExistentialReflection {ℓ} ds Ω♯r
-  private module AF = L.Axioms.Full {ℓ} ds Ω♯r
-  private module AP = L.Axioms.Power {ℓ} ds Ω♯r
-  private module CT = L.Choice.Transversal {ℓ} ds Ω♯r
+  private module C  = L.Constructible {ℓ} Ω♯r using ( 𝒮ʟ; _⊨_; isSheafL; L≡; module Stable )
+  private module ER = L.ExistentialReflection {ℓ} ds Ω♯r using ( stable⊨ )
+  private module AF = L.Axioms.Full {ℓ} ds Ω♯r using ( hasSeparationL; hasReplacementL )
+  private module AP = L.Axioms.Power {ℓ} ds Ω♯r using ( hasPowerL )
+  private module CT = L.Choice.Transversal {ℓ} ds Ω♯r using ( hasChoiceL )
 ```
 
 <!--en-->
-The structure is that of the basic model at the same `Ω♯r`{.Agda}, with its carrier, stable membership and equality, and the membership type of the hierarchy.
+The structure is that of the basic model at the same `Ω♯r`{.Agda}, with its carrier, stable membership, and the membership type of the hierarchy.
 <!--zh-->
-结构与同一个 `Ω♯r`{.Agda} 处的基本模型相同，连同它的载体、稳定的成员关系与等词，以及累积层级的成员关系类型。
+结构与同一个 `Ω♯r`{.Agda} 处的基本模型相同，连同它的载体、稳定的成员关系，以及累积层级的成员关系类型。
 <!--ja-->
-構造は同じ `Ω♯r`{.Agda} での基本モデルの構造であり、その台、安定な帰属と等号、そして階層の帰属の型を伴う。
+構造は同じ `Ω♯r`{.Agda} での基本モデルの構造であり、その台、安定な帰属、そして階層の帰属の型を伴う。
 <!--/-->
 
 ```agda
-  private module St = FOL.ZFModel C.Stable.𝒮ʟ stableTruth
+  private module St = FOL.ZFModel C.Stable.𝒮ʟ stableTruth using ( isZFModel; isZFCModel; BasicLift; assembleBasic; replacement-from-data; SetOf )
   open St using ( isZFModel; isZFCModel; BasicLift; assembleBasic; replacement-from-data )
-  open ZFStructure C.Stable.𝒮ʟ using ( S; _∈ˢ_; _≈ˢ_ )
+  open ZFStructure C.Stable.𝒮ʟ using ( S; _∈ˢ_ )
   open TruthView 𝒮ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 

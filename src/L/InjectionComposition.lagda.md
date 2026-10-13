@@ -1500,6 +1500,20 @@ stableInjCode F a b nn =
 ```
 
 <!--en-->
+**Construction** (`InjCodeΩ`{.Agda}) The code of an injection as a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}: it is a proposition by `isPropInjCode`{.Agda}, and it is null because it is stable (`stable→null`{.Agda}).
+<!--zh-->
+**构造** (`InjCodeΩ`{.Agda}) 单射的编码作为 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值：由 `isPropInjCode`{.Agda} 它是命题，又因为它稳定，所以是零化的 (`stable→null`{.Agda})。
+<!--ja-->
+**構成** (`InjCodeΩ`{.Agda}) 単射の符号を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値としたもの。`isPropInjCode`{.Agda} により命題であり、安定なので零化命題である (`stable→null`{.Agda})。
+<!--/-->
+
+```agda
+InjCodeΩ : (F a b : S) → hProp♯ ℓ (ℓ-suc ℓ)
+InjCodeΩ F a b = (InjCode F a b , isPropInjCode F a b)
+               , stable→null ℓ (InjCode F a b , isPropInjCode F a b) (stableInjCode F a b)
+```
+
+<!--en-->
 **Theorem** (`stableInjL`{.Agda}) Under the description principle, an internal injection is stable: a double negation of `InjL a b`{.Agda} gives `InjL a b`{.Agda}.
 <!--zh-->
 **定理** (`stableInjL`{.Agda}) 在描述原理之下，内部单射是稳定的：`InjL a b`{.Agda} 的双重否定给出 `InjL a b`{.Agda}。
@@ -1512,19 +1526,15 @@ stableInjL : (a b : S) → ((InjL a b → ⊥₀) → ⊥₀) → InjL a b
 ```
 
 <!--en-->
-**Proof** The body `Code F`{.Agda} packages `InjCode F a b`{.Agda} as a truth value of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}: it is a proposition by `isPropInjCode`{.Agda}, and it is null because it is stable (`stable→null`{.Agda}). The internal injection is the sheaf existential of this body over the constructible sets, so `stable∃L`{.Agda} applies with the stability `stableInjCode`{.Agda}.
+**Proof** The internal injection is the sheaf existential of `InjCodeΩ`{.Agda} over the constructible sets, so `stable∃L`{.Agda} applies with the stability `stableInjCode`{.Agda}.
 <!--zh-->
-**证明** 主体 `Code F`{.Agda} 把 `InjCode F a b`{.Agda} 打包成 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值：由 `isPropInjCode`{.Agda} 它是命题，又因为它稳定，所以是零化的 (`stable→null`{.Agda})。内部单射就是这个主体在可构造集合上的层化存在量化，所以 `stable∃L`{.Agda} 连同稳定性 `stableInjCode`{.Agda} 即可应用。
+**证明** 内部单射就是 `InjCodeΩ`{.Agda} 在可构造集合上的层化存在量化，所以 `stable∃L`{.Agda} 连同稳定性 `stableInjCode`{.Agda} 即可应用。
 <!--ja-->
-**証明** 本体 `Code F`{.Agda} は `InjCode F a b`{.Agda} を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値としてまとめる。`isPropInjCode`{.Agda} により命題であり、安定なので零化命題である (`stable→null`{.Agda})。内部の単射は、構成可能集合上でのこの本体の層化存在量化なので、安定性 `stableInjCode`{.Agda} とともに `stable∃L`{.Agda} が使える。
+**証明** 内部の単射は、構成可能集合上での `InjCodeΩ`{.Agda} の層化存在量化なので、安定性 `stableInjCode`{.Agda} とともに `stable∃L`{.Agda} が使える。
 <!--/-->
 
 ```agda
-stableInjL a b = stable∃L ds Code (λ F → stableInjCode F a b)
-  where
-  Code : S → hProp♯ ℓ (ℓ-suc ℓ)
-  Code F = (InjCode F a b , isPropInjCode F a b)
-         , stable→null ℓ (InjCode F a b , isPropInjCode F a b) (stableInjCode F a b)
+stableInjL a b = stable∃L ds (λ F → InjCodeΩ F a b) (λ F → stableInjCode F a b)
 ```
 
 <!--en-->

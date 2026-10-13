@@ -38,7 +38,7 @@ module L.CardinalAbove {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resiz
 open import Base.DoubleNegationSheaf
   using ( isSheaf; sepSheaf; isSheafΣnull; isSheaf→null; Ω♯; ⟨_⟩♯
         ; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
-        ; isIrrefutable; stable→null; glueSheaf; glueSheaf-β )
+        ; isIrrefutable; glueSheaf; glueSheaf-β )
 open import Base.Resizing using ( module Encoding )
 open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -56,7 +56,7 @@ open import L.Cardinal {ℓ} Ω♯r using ( IsCardinalL; _↪_ )
 open import L.CantorBernstein {ℓ} Ω♯r using ( readL )
 open import L.Mostowski {ℓ} Ω♯r using ( module Mostowski )
 open import L.Stage {ℓ} Ω♯r using ( stableIsOrd )
-open import V.Description using ( Description→StableResizing )
+open import V.Description using ( stable-small )
 ```
 
 <!--en-->
@@ -625,7 +625,7 @@ It remains to supply the Hartogs input: for any ambient set `a`{.Agda}, an ordin
 
 The description principle does this in two steps. Well-foundedness is not known to be stable, so `Good R`{.Agda} itself has no small copy. Its double negation is stable, and [stable resizing]{.term-ref #stable-resizing}, which the description principle implies, gives that a small copy; a relation together with such a copy is collected. Such a relation is good only up to double negation, which is too weak to collapse it. But `Good R`{.Agda} is then irrefutable, and the description principle says that the hierarchy is a sheaf for the irrefutable propositions of level `ℓ-suc ℓ`{.Agda}. So the collapse images under all proofs of `Good R`{.Agda} glue to one set, and that set is what the bound collects. These are the two uses of `ds`{.Agda} in this chapter.
 
-**Construction** (`small`{.Agda}) A stable proposition `P`{.Agda} at level `ℓ-suc ℓ`{.Agda}, with stability `sP`{.Agda}, has a small copy `small P sP`{.Agda}, the first component of the copy that stable resizing gives (`Description→StableResizing`{.Agda}). Stable resizing asks for nullness at level `ℓ-suc ℓ`{.Agda}, which stability provides (`stable→null`{.Agda}). The four definitions of the block that begins here are opaque, so that later goals mention `small`{.Agda} and not the instance `ds`{.Agda}.
+**Construction** (`small`{.Agda}) A stable proposition `P`{.Agda} at level `ℓ-suc ℓ`{.Agda}, with stability `sP`{.Agda}, has a small copy `small P sP`{.Agda}, the first component of the copy that stable resizing gives to a stable proposition (`stable-small`{.Agda}). The four definitions of the block that begins here are opaque, so that later goals mention `small`{.Agda} and not the instance `ds`{.Agda}.
 <!--zh-->
 ## Hartogs 序数
 
@@ -635,7 +635,7 @@ The description principle does this in two steps. Well-foundedness is not known 
 
 描述原理分两步做到这一点。良基性并不已知是稳定的，所以 `Good R`{.Agda} 本身没有小副本。它的双重否定是稳定的，描述原理所蕴涵的[稳定命题降级]{.term-ref #stable-resizing}为它提供小副本；我们收集的是关系连同这样一个副本。这样的关系只在双重否定的意义下是好的，这不足以塌缩它。但此时 `Good R`{.Agda} 不可反驳，而描述原理说累积层级相对于等级 `ℓ-suc ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}。于是在 `Good R`{.Agda} 的所有证明之下的塌缩像粘合成一个集合，上界收集的正是这个集合。这就是本章对 `ds`{.Agda} 的两处使用。
 
-**构造** (`small`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上带有稳定性 `sP`{.Agda} 的稳定命题 `P`{.Agda} 有小副本 `small P sP`{.Agda}，即稳定命题降级 (`Description→StableResizing`{.Agda}) 所给副本的第一分量。稳定命题降级要求等级 `ℓ-suc ℓ`{.Agda} 上的零化性，这由稳定性提供 (`stable→null`{.Agda})。从这里开始的块中的四个定义是不透明的，使后面的目标提到的是 `small`{.Agda}，而不是实例 `ds`{.Agda}。
+**构造** (`small`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上带有稳定性 `sP`{.Agda} 的稳定命题 `P`{.Agda} 有小副本 `small P sP`{.Agda}，即稳定命题降级为稳定命题所给副本的第一分量 (`stable-small`{.Agda})。从这里开始的块中的四个定义是不透明的，使后面的目标提到的是 `small`{.Agda}，而不是实例 `ds`{.Agda}。
 <!--ja-->
 ## Hartogs 順序数
 
@@ -645,13 +645,13 @@ The description principle does this in two steps. Well-foundedness is not known 
 
 記述原理はこれを二段階で行う。整礎性は安定であるとは分かっていないので、`Good R`{.Agda} 自身は小さな複製をもたない。その二重否定は安定であり、記述原理が導く[安定命題リサイズ]{.term-ref #stable-resizing}がそれに小さな複製を与える。集めるのは、関係とそのような複製の対である。このような関係は二重否定の意味で良いだけであり、それでは崩壊させるには弱すぎる。しかしこのとき `Good R`{.Agda} は反論不能であり、記述原理は、累積階層がレベル `ℓ-suc ℓ`{.Agda} の反論不能な命題に関して層であることを述べる。そこで `Good R`{.Agda} のすべての証明のもとでの崩壊の像は一つの集合に貼り合わされ、上界が集めるのはその集合である。これが本章での `ds`{.Agda} の二つの使い方である。
 
-**構成** (`small`{.Agda}) 安定性 `sP`{.Agda} をもつレベル `ℓ-suc ℓ`{.Agda} の安定な命題 `P`{.Agda} は、小さな複製 `small P sP`{.Agda}、すなわち安定命題リサイズ (`Description→StableResizing`{.Agda}) が与える複製の第一成分をもつ。安定命題リサイズはレベル `ℓ-suc ℓ`{.Agda} での零化性を求めるが、それは安定性が与える (`stable→null`{.Agda})。ここから始まるブロックの四つの定義は不透明であり、後のゴールに現れるのは実例 `ds`{.Agda} ではなく `small`{.Agda} になる。
+**構成** (`small`{.Agda}) 安定性 `sP`{.Agda} をもつレベル `ℓ-suc ℓ`{.Agda} の安定な命題 `P`{.Agda} は、小さな複製 `small P sP`{.Agda}、すなわち安定命題リサイズが安定な命題に与える複製の第一成分をもつ (`stable-small`{.Agda})。ここから始まるブロックの四つの定義は不透明であり、後のゴールに現れるのは実例 `ds`{.Agda} ではなく `small`{.Agda} になる。
 <!--/-->
 
 ```agda
 opaque
   small : (P : hProp (ℓ-suc ℓ)) → (⟨ ¬ ¬ P ⟩ → ⟨ P ⟩) → hProp ℓ
-  small P sP = Description→StableResizing ds P (stable→null (ℓ-suc ℓ) P sP) .fst
+  small P sP = stable-small ds P sP .fst
 ```
 
 <!--en-->
@@ -664,7 +664,7 @@ opaque
 
 ```agda
   smallEquiv : (X : hProp (ℓ-suc ℓ)) (sX : ⟨ ¬ ¬ X ⟩ → ⟨ X ⟩) → ⟨ X ⟩ ≃ ⟨ small X sX ⟩
-  smallEquiv X sX = Description→StableResizing ds X (stable→null (ℓ-suc ℓ) X sX) .snd
+  smallEquiv X sX = stable-small ds X sX .snd
 ```
 
 <!--en-->

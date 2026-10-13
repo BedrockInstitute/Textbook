@@ -654,17 +654,17 @@ The stable structure of the hierarchy is referred to through a private abbreviat
 ```
 
 <!--en-->
-Satisfaction in the stable reading comes from the absoluteness machinery of the first-order part, instantiated at the stable structure with the truth values `stableTruth`{.Agda}, uniform by `stableUniform`{.Agda}. The class is transitive for the stable membership as well: `isL-trans`{.Agda} applies once the sealed membership is read back with `SV.∈→`{.Agda}. The module exports the satisfaction relation `_⊨ᵐ_`{.Agda} and the value `⟦_⟧ᵐ`{.Agda} of a term of this instance, renamed to the usual symbols; other chapters reach them through the prefix `Stable`{.Agda}.
+Satisfaction in the stable reading comes from the absoluteness machinery of the first-order part, instantiated at the stable structure with the truth values `stableTruth`{.Agda}, uniform by `stableUniform`{.Agda}. The class is transitive for the stable membership as well: `isL-trans`{.Agda} applies once the sealed membership is read back with `SV.∈→`{.Agda}. The module exports the satisfaction relation `_⊨ᵐ_`{.Agda} and the value `⟦_⟧ᵐ`{.Agda} of a term of this instance, renamed to the usual symbols, together with the absoluteness `abs₀`{.Agda} of Δ₀ formulas; other chapters reach them through the prefix `Stable`{.Agda}.
 <!--zh-->
-稳定读法中的满足关系来自一阶逻辑部分的绝对性设施，实例化在稳定结构上，真值取 `stableTruth`{.Agda}，由 `stableUniform`{.Agda} 知它是一致的。对稳定的成员关系，这个类同样是传递的：把封住的成员关系用 `SV.∈→`{.Agda} 读回之后，`isL-trans`{.Agda} 即可应用。本模块把这个实例的满足关系 `_⊨ᵐ_`{.Agda} 与项的值 `⟦_⟧ᵐ`{.Agda} 改用通常的符号导出；其他章经前缀 `Stable`{.Agda} 使用它们。
+稳定读法中的满足关系来自一阶逻辑部分的绝对性设施，实例化在稳定结构上，真值取 `stableTruth`{.Agda}，由 `stableUniform`{.Agda} 知它是一致的。对稳定的成员关系，这个类同样是传递的：把封住的成员关系用 `SV.∈→`{.Agda} 读回之后，`isL-trans`{.Agda} 即可应用。本模块把这个实例的满足关系 `_⊨ᵐ_`{.Agda} 与项的值 `⟦_⟧ᵐ`{.Agda} 改用通常的符号导出，并导出 Δ₀ 公式的绝对性 `abs₀`{.Agda}；其他章经前缀 `Stable`{.Agda} 使用它们。
 <!--ja-->
-安定な読み方での充足関係は、一階論理の部の絶対性の仕組みを、真理値 `stableTruth`{.Agda} (`stableUniform`{.Agda} により一様である) とともに安定な構造で実例化して得る。このクラスは安定な帰属についても推移的である。封じられた帰属を `SV.∈→`{.Agda} で読み戻せば `isL-trans`{.Agda} が使える。このモジュールは、この実例の充足関係 `_⊨ᵐ_`{.Agda} と項の値 `⟦_⟧ᵐ`{.Agda} を通常の記号に改名して公開する。他の章は接頭辞 `Stable`{.Agda} を通してそれらを使う。
+安定な読み方での充足関係は、一階論理の部の絶対性の仕組みを、真理値 `stableTruth`{.Agda} (`stableUniform`{.Agda} により一様である) とともに安定な構造で実例化して得る。このクラスは安定な帰属についても推移的である。封じられた帰属を `SV.∈→`{.Agda} で読み戻せば `isL-trans`{.Agda} が使える。このモジュールは、この実例の充足関係 `_⊨ᵐ_`{.Agda} と項の値 `⟦_⟧ᵐ`{.Agda} を通常の記号に改名し、Δ₀ 論理式の絶対性 `abs₀`{.Agda} とともに公開する。他の章は接頭辞 `Stable`{.Agda} を通してそれらを使う。
 <!--/-->
 
 ```agda
   module AbsL = FOL.Absoluteness.Single SV.𝒮ᵥ stableTruth stableUniform isL
-    (λ m → isL-trans (SV.∈→ m)) using ( _⊨ᵐ_; ⟦_⟧ᵐ )
-  open AbsL public using () renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
+    (λ m → isL-trans (SV.∈→ m)) using ( _⊨ᵐ_; ⟦_⟧ᵐ; abs₀ )
+  open AbsL public using ( abs₀ ) renaming ( _⊨ᵐ_ to _⊨_ ; ⟦_⟧ᵐ to ⟦_⟧ )
 ```
 
 </div>

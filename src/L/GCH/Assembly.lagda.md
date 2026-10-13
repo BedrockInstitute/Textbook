@@ -36,7 +36,7 @@ module L.GCH.Assembly {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizi
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( hProp♯; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ; stable→null )
+  using ( hProp♯; ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; map♯; bind♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
 import FOL.ZFModel
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮ᵥ )
@@ -48,7 +48,7 @@ open import L.Ordinal {ℓ} Ω♯r using ( mem-ord; suc-ord; ω-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.WellOrder.Base {ℓ} using ( SWO♯; IsLeast; module SWO♯ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
-open import V.Description using ( Description→StableResizing )
+open import V.Description using ( stable-small )
 import V.Description
 open import Base.InternalClassical using ( hasSize )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( isL-Lset )
@@ -314,16 +314,16 @@ The index `self`{.Agda} presents a constructible set whose underlying set is `θ
 ```
 
 <!--en-->
-**Lemma** (`goodCopy`{.Agda}) Under the description principle, every candidate predicate `Good b`{.Agda} has a small copy. It is stable without any assumption: internal cardinality is a negation, and membership is stable by `SV.stable∈`{.Agda}. Stable resizing, which the description principle implies (`Description→StableResizing`{.Agda}), gives the copy. This is the only direct use of the description principle in the chapter.
+**Lemma** (`goodCopy`{.Agda}) Under the description principle, every candidate predicate `Good b`{.Agda} has a small copy. It is stable without any assumption: internal cardinality is a negation, and membership is stable by `SV.stable∈`{.Agda}. Stable resizing, which the description principle implies, gives the copy (`stable-small`{.Agda}). This is the only direct use of the description principle in the chapter.
 <!--zh-->
-**引理** (`goodCopy`{.Agda}) 在描述原理之下，每个候选谓词 `Good b`{.Agda} 都有小副本。它无需任何假设就是稳定的：内部基数性是否定，成员关系由 `SV.stable∈`{.Agda} 是稳定的。描述原理所蕴涵的稳定命题降级 (`Description→StableResizing`{.Agda}) 提供副本。这是本章对描述原理的唯一直接使用。
+**引理** (`goodCopy`{.Agda}) 在描述原理之下，每个候选谓词 `Good b`{.Agda} 都有小副本。它无需任何假设就是稳定的：内部基数性是否定，成员关系由 `SV.stable∈`{.Agda} 是稳定的。描述原理所蕴涵的稳定命题降级提供副本 (`stable-small`{.Agda})。这是本章对描述原理的唯一直接使用。
 <!--ja-->
-**補題** (`goodCopy`{.Agda}) 記述原理のもとで、各候補の述語 `Good b`{.Agda} は小さな複製をもつ。これは仮定なしに安定である。内部の基数性は否定であり、帰属は `SV.stable∈`{.Agda} により安定である。記述原理が導く安定命題リサイズ (`Description→StableResizing`{.Agda}) が複製を与える。本章が記述原理を直接使うのはここだけである。
+**補題** (`goodCopy`{.Agda}) 記述原理のもとで、各候補の述語 `Good b`{.Agda} は小さな複製をもつ。これは仮定なしに安定である。内部の基数性は否定であり、帰属は `SV.stable∈`{.Agda} により安定である。記述原理が導く安定命題リサイズが複製を与える (`stable-small`{.Agda})。本章が記述原理を直接使うのはここだけである。
 <!--/-->
 
 ```agda
   goodCopy : (b : A) → hasSize ℓ (Good b .fst)
-  goodCopy b = Description→StableResizing ds (Good b .fst) (stable→null (ℓ-suc ℓ) (Good b .fst) stab)
+  goodCopy b = stable-small ds (Good b .fst) stab
 ```
 
 <!--en-->

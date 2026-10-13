@@ -30,14 +30,14 @@ module L.Stage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isNull; null∧; null¬; stable→null; Ω♯; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
-        ; absurd♯; extract; module Connectives )
-open import Base.InternalClassical using ( hasSize; byCasesˢ; ¬¬♯ )
+        ; absurd♯; extract; ∥∥♯→¬¬; map♯; module Connectives )
+open import Base.InternalClassical using ( hasSize; byCasesˢ; ¬¬♯; null→stableˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮ᵥ; isSheafV♯; ∈-induction; ∈-small )
-open import V.Description using ( Description; describe; Description→StableResizing )
+open import V.Description using ( Description; describe; stable-small )
 import V.Description
-open import V.Presentation {ℓ} Ω♯r using ( ∃∈-small; ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import L.Constructible {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; Lset; isL; Lset→isL )
+open import V.Presentation {ℓ} Ω♯r using ( ∃∈-small )
+open import L.Constructible {ℓ} Ω♯r using ( IsOrd; IsOrdₚ; isPropIsOrd; nullIsOrd; Lset; isL )
 open import L.Ordinal {ℓ} Ω♯r using ( mem-ord )
 open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 ```
@@ -345,11 +345,11 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
 ```
 
 <!--en-->
-**Theorem** (`describeLeastOrd`{.Agda}) Under the description principle, if the values of `P`{.Agda} are stable and it is not refutable that some ordinal satisfies `P`{.Agda}, then there is a least ordinal for `P`{.Agda}, as data. No small copies are needed, and the hypothesis is a double negation rather than a sheaf existential. An unbounded property has no small copies, so the search of `leastOrdBelow`{.Agda} cannot run; the description principle replaces the search by a definite description one level up.
+**Theorem** (`describeLeastOrd`{.Agda}) Under the description principle, if the values of `P`{.Agda} are stable and it is not refutable that some ordinal satisfies `P`{.Agda}, then there is a least ordinal for `P`{.Agda}, as data. The hypothesis is a double negation rather than a sheaf existential, so the search of `leastOrdBelow`{.Agda} yields a least witness only up to double negation; the description principle turns it into data by a definite description one level up.
 <!--zh-->
-**定理** (`describeLeastOrd`{.Agda}) 在描述原理之下，若 `P`{.Agda} 的值都是稳定的，并且「某个序数满足 `P`{.Agda}」不可反驳，则存在 `P`{.Agda} 的最小序数，并且是作为数据给出的。这里不需要小副本，前提是双重否定而不是层化存在量化。无界的性质没有小副本，所以 `leastOrdBelow`{.Agda} 的搜索无法进行；描述原理以高一级的限定摹状词代替了搜索。
+**定理** (`describeLeastOrd`{.Agda}) 在描述原理之下，若 `P`{.Agda} 的值都是稳定的，并且「某个序数满足 `P`{.Agda}」不可反驳，则存在 `P`{.Agda} 的最小序数，并且是作为数据给出的。前提是双重否定而不是层化存在量化，所以 `leastOrdBelow`{.Agda} 的搜索只在双重否定的意义下给出最小见证；描述原理用高一级的限定摹状词把它变成数据。
 <!--ja-->
-**定理** (`describeLeastOrd`{.Agda}) 記述原理のもとで、`P`{.Agda} の値が安定であり、ある順序数が `P`{.Agda} を満たすことが反論不能なら、`P`{.Agda} について最小の順序数がデータとして存在する。小さな複製は要らず、仮定は層化存在量化ではなく二重否定である。有界でない性質は小さな複製をもたないので、`leastOrdBelow`{.Agda} の探索は進められない。記述原理は探索を一つ上のレベルの確定記述で置き換える。
+**定理** (`describeLeastOrd`{.Agda}) 記述原理のもとで、`P`{.Agda} の値が安定であり、ある順序数が `P`{.Agda} を満たすことが反論不能なら、`P`{.Agda} について最小の順序数がデータとして存在する。仮定は層化存在量化ではなく二重否定なので、`leastOrdBelow`{.Agda} の探索は最小の証人を二重否定の意味でしか与えない。記述原理は一つ上のレベルの確定記述によってそれをデータにする。
 <!--/-->
 
 ```agda
@@ -377,33 +377,16 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
 ```
 
 <!--en-->
-Two least witnesses are equal by `least-unique`{.Agda}. It remains to show that a least witness exists up to double negation. If there were none, induction along membership would show that no ordinal satisfies `P`{.Agda}: an ordinal satisfying `P`{.Agda} all of whose ordinal elements fail `P`{.Agda} is a least witness. The induction targets a negation, which is null.
+Two least witnesses are equal by `least-unique`{.Agda}. It remains to show that a least witness exists up to double negation. Under the double negation of the hypothesis an ordinal satisfying `P`{.Agda} is given, and the search `leastOrdBelow`{.Agda} below it finds a least witness as a sheaf existential, which implies its double negation (`∥∥♯→¬¬`{.Agda}). The search needs small copies of the values of `P`{.Agda}; they are stable, so the description principle gives them (`stable-small`{.Agda}).
 <!--zh-->
-两个最小见证由 `least-unique`{.Agda} 相等。剩下要证明，在双重否定的意义下最小见证存在。若不存在，沿成员关系的归纳便说明没有序数满足 `P`{.Agda}：一个满足 `P`{.Agda}、而其序数元素都不满足 `P`{.Agda} 的序数就是最小见证。归纳的目标是否定，因而是零化命题。
+两个最小见证由 `least-unique`{.Agda} 相等。剩下要证明，在双重否定的意义下最小见证存在。在前提的双重否定之下给定一个满足 `P`{.Agda} 的序数，在它下面进行的搜索 `leastOrdBelow`{.Agda} 以层化存在量化的形式找到最小见证，而层化存在量化蕴涵它的双重否定 (`∥∥♯→¬¬`{.Agda})。搜索需要 `P`{.Agda} 的值的小副本；这些值是稳定的，所以描述原理给出它们 (`stable-small`{.Agda})。
 <!--ja-->
-二つの最小の証人は `least-unique`{.Agda} により等しい。残るのは、二重否定の意味で最小の証人が存在することである。存在しないとすると、帰属関係に沿った帰納により、`P`{.Agda} を満たす順序数はないことになる。`P`{.Agda} を満たし、その順序数である要素がどれも `P`{.Agda} を満たさない順序数は最小の証人だからである。帰納の目標は否定なので零化命題である。
+二つの最小の証人は `least-unique`{.Agda} により等しい。残るのは、二重否定の意味で最小の証人が存在することである。仮定の二重否定のもとで `P`{.Agda} を満たす順序数が与えられ、その下での探索 `leastOrdBelow`{.Agda} が最小の証人を層化存在量化として見つける。層化存在量化はその二重否定を導く (`∥∥♯→¬¬`{.Agda})。探索には `P`{.Agda} の値の小さな複製が要る。それらは安定なので、記述原理が与える (`stable-small`{.Agda})。
 <!--/-->
 
 ```agda
-      none : (LeastOrd → ⊥₀) → (α : S) → IsOrd α → ⟨ P α ⟩♯ → ⊥₀
-      none k α o p = ∈-induction (λ α → ¬ OP α) (λ α → null¬ ℓ (OP α))
-        (λ α ih (o , p) → k (α , o , p , λ γ oγ pγ m → ih γ m (oγ , pγ))) α (o , p)
-        where
-```
-
-<!--en-->
-The induction targets the negation of `OP α`{.Agda}, the conjunction of the two conditions packaged as a proposition.
-<!--zh-->
-归纳的目标是 `OP α`{.Agda} 的否定，`OP α`{.Agda} 是把两个条件打包而成的命题。
-<!--ja-->
-帰納の目標は `OP α`{.Agda} の否定であり、`OP α`{.Agda} は二つの条件を命題としてまとめたものである。
-<!--/-->
-
-```agda
-        OP : S → hProp (ℓ-suc ℓ)
-        OP α = (IsOrd α × ⟨ P α ⟩♯) , isProp× (isPropIsOrd α) (P α .fst .snd)
       exists : ⟨ ¬¬♯ (Σ[ α ∶ S ] ⟨ LeastΩ α ⟩♯) ⟩♯
-      exists k = nn λ (α , o , p) → none (λ l → k ∣ l ∣₁) α o p
+      exists k = nn λ (α , o , p) → ∥∥♯→¬¬ (leastOrdBelow (λ β → stable-small ds (P β .fst) (stab β)) α o p) k
 ```
 
 </div>
@@ -531,17 +514,14 @@ module _ (ds : Description ℓ) where
 ```
 
 <!--en-->
-The search runs over the members of a stage. The function `elt`{.Agda} turns a member of the presentation of `Lset σ`{.Agda} into a constructible set, and the sheaf existential `∃̃[∶]-syntax`{.Agda} is opened for the statement below.
+The sheaf existential `∃̃[∶]-syntax`{.Agda} is opened for the statement below.
 <!--zh-->
-搜索在一个[层]{.term-ref #stage}的成员中进行。函数 `elt`{.Agda} 把 `Lset σ`{.Agda} 的呈现中的成员变成可构造集合；为了下面的陈述，打开层化存在量化 `∃̃[∶]-syntax`{.Agda}。
+为了下面的陈述，打开层化存在量化 `∃̃[∶]-syntax`{.Agda}。
 <!--ja-->
-探索は一つの段階の要素の上で行う。関数 `elt`{.Agda} は、`Lset σ`{.Agda} の提示の要素を構成可能な集合に変える。下の主張のために、層化存在量化 `∃̃[∶]-syntax`{.Agda} を開く。
+下の主張のために、層化存在量化 `∃̃[∶]-syntax`{.Agda} を開く。
 <!--/-->
 
 ```agda
-  private
-    elt : (σ : S) → IsOrd σ → ⟪ Lset σ ⟫ → Σ[ x ∶ S ] ⟨ isL x ⟩
-    elt σ oσ m = ⟪ Lset σ ⟫↪ m , Lset→isL σ oσ (⟪ Lset σ ⟫↪ m) (member (Lset σ) m)
   open Connectives {ℓ} using ( ∃̃[∶]-syntax )
 ```
 
@@ -557,16 +537,28 @@ The search runs over the members of a stage. The function `elt`{.Agda} turns a m
   stable∃L : (A : Σ[ x ∶ S ] ⟨ isL x ⟩ → hProp♯ ℓ (ℓ-suc ℓ))
            → ((y : Σ[ x ∶ S ] ⟨ isL x ⟩) → ((⟨ A y ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A y ⟩♯)
            → ((⟨ ∃̃[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] A y ⟩♯ → ⊥₀) → ⊥₀) → ⟨ ∃̃[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] A y ⟩♯
-  stable∃L A stab nn = null∥∥♯ _ R irr found
+```
+
+<!--en-->
+**Proof** The search runs through the least stage that may contain a witness. A stable proposition `X`{.Agda} about that stage, defined below, follows from the hypothesis, and it gives the sheaf existential over the constructible sets.
+<!--zh-->
+**证明** 搜索在可能含有见证的最小[层]{.term-ref #stage}中进行。下面定义的关于这一[层]{.term-ref #stage}的稳定命题 `X`{.Agda} 由前提得出，并且它给出可构造集合上的层化存在量化。
+<!--ja-->
+**証明** 探索は、証人を含みうる最小の段階を通る。下で定義するその段階についての安定な命題 `X`{.Agda} が仮定から従い、それが構成可能集合上の層化存在量化を与える。
+<!--/-->
+
+```agda
+  stable∃L A stab nn = map♯ (λ (z , _ , p , a) → (z , p) , a) (null→stableˢ X (∃∈-small (Lset α) B small) (null∥∥♯ _)
+    λ k → least .snd .snd .fst (rec₁ isProp⊥ λ (y , m , a) → k ∣ y .fst , m , y .snd , a ∣♯))
     where
 ```
 
 <!--en-->
-**Proof** The property `Here σ`{.Agda} is the double negation of `Some σ`{.Agda}: it says, up to double negation, that some member of `Lset σ`{.Agda} satisfies the body. It is stable, being a double negation, and some ordinal satisfies it up to double negation, because every constructible set lies in a stage. So `describeLeastOrd`{.Agda} gives an ordinal `α`{.Agda} with `Here α`{.Agda}, as data.
+The property `Here σ`{.Agda} is the double negation of `Some σ`{.Agda}: it says, up to double negation, that some member of `Lset σ`{.Agda} satisfies the body. It is stable, being a double negation, and some ordinal satisfies it up to double negation, because every constructible set lies in a stage. So `describeLeastOrd`{.Agda} gives an ordinal `α`{.Agda} with `Here α`{.Agda}, as data.
 <!--zh-->
-**证明** 性质 `Here σ`{.Agda} 是 `Some σ`{.Agda} 的双重否定，它在双重否定的意义下说：`Lset σ`{.Agda} 的某个成员满足主体。它作为双重否定是稳定的；并且在双重否定的意义下有序数满足它，因为每个可构造集合都落在某一[层]{.term-ref #stage}中。于是 `describeLeastOrd`{.Agda} 给出满足 `Here α`{.Agda} 的序数 `α`{.Agda}，并且是数据。
+性质 `Here σ`{.Agda} 是 `Some σ`{.Agda} 的双重否定，它在双重否定的意义下说：`Lset σ`{.Agda} 的某个成员满足主体。它作为双重否定是稳定的；并且在双重否定的意义下有序数满足它，因为每个可构造集合都落在某一[层]{.term-ref #stage}中。于是 `describeLeastOrd`{.Agda} 给出满足 `Here α`{.Agda} 的序数 `α`{.Agda}，并且是数据。
 <!--ja-->
-**証明** 性質 `Here σ`{.Agda} は `Some σ`{.Agda} の二重否定であり、二重否定の意味で、`Lset σ`{.Agda} のある要素が本体を満たすことを述べる。これは二重否定なので安定であり、二重否定の意味である順序数がそれを満たす。構成可能な集合はどれもある段階に属するからである。そこで `describeLeastOrd`{.Agda} が、`Here α`{.Agda} を満たす順序数 `α`{.Agda} をデータとして与える。
+性質 `Here σ`{.Agda} は `Some σ`{.Agda} の二重否定であり、二重否定の意味で、`Lset σ`{.Agda} のある要素が本体を満たすことを述べる。これは二重否定なので安定であり、二重否定の意味である順序数がそれを満たす。構成可能な集合はどれもある段階に属するからである。そこで `describeLeastOrd`{.Agda} が、`Here α`{.Agda} を満たす順序数 `α`{.Agda} をデータとして与える。
 <!--/-->
 
 ```agda
@@ -603,62 +595,45 @@ The property `Here`{.Agda} is stable, since a fourfold negation implies a double
 ```
 
 <!--en-->
-We name this ordinal `α`{.Agda} and its proof of ordinality `oα`{.Agda}; the search below runs through the stage `Lset α`{.Agda}.
+We name this ordinal `α`{.Agda}; the search below runs through the stage `Lset α`{.Agda}. Over the sets of the hierarchy the body becomes the property `B`{.Agda}: constructibility together with the body at the resulting constructible set.
 <!--zh-->
-我们把这个序数记作 `α`{.Agda}，把它是序数的证明记作 `oα`{.Agda}；下面的搜索在[层]{.term-ref #stage} `Lset α`{.Agda} 中进行。
+我们把这个序数记作 `α`{.Agda}；下面的搜索在[层]{.term-ref #stage} `Lset α`{.Agda} 中进行。在累积层级的集合上，主体变成性质 `B`{.Agda}：可构造性，连同主体在所得可构造集合处成立。
 <!--ja-->
-この順序数を `α`{.Agda}、それが順序数であることの証明を `oα`{.Agda} と名付ける。以下の探索は段階 `Lset α`{.Agda} の中で行う。
+この順序数を `α`{.Agda} と名付ける。以下の探索は段階 `Lset α`{.Agda} の中で行う。累積階層の集合の上では、本体は性質 `B`{.Agda} になる。構成可能性と、それで得られる構成可能集合での本体である。
 <!--/-->
 
 ```agda
     α : S
     α = least .fst
-    oα : IsOrd α
-    oα = least .snd .fst
+    B : V♯ → hProp (ℓ-suc ℓ)
+    B v = (Σ[ p ∶ ⟨ isL v ⟩ ] ⟨ A (v , p) ⟩♯) , isPropΣ (isL v .snd) λ p → A (v , p) .fst .snd
 ```
 
 <!--en-->
-Stable resizing, which the description principle implies, gives each body over a member of `Lset α`{.Agda} a small copy. The proposition `R`{.Agda}, that some member satisfies the copy, lies at level `ℓ`{.Agda}; it is irrefutable because `Here α`{.Agda} holds, and it implies the sheaf existential. A sheaf existential is null at level `ℓ`{.Agda}, so it follows from the irrefutable `R`{.Agda}.
+The property `B`{.Agda} is stable: constructibility by `stableIsL`{.Agda}, and the body by hypothesis, after the proof of constructibility is identified with the one inside the double negation. So stable resizing, which the description principle implies, gives it small copies (`stable-small`{.Agda}).
 <!--zh-->
-描述原理蕴涵稳定命题降级，它给 `Lset α`{.Agda} 的成员处的每个主体一个小副本。命题 `R`{.Agda} 说某个成员满足副本，它位于等级 `ℓ`{.Agda}；由于 `Here α`{.Agda} 成立，它不可反驳，并且它蕴涵层化存在量化。层化存在量化在等级 `ℓ`{.Agda} 上是零化的，所以它由不可反驳的 `R`{.Agda} 得出。
+性质 `B`{.Agda} 是稳定的：可构造性由 `stableIsL`{.Agda}，主体由前提，只需把可构造性的证明与双重否定之内的证明等同起来。所以描述原理所蕴涵的稳定命题降级给出它的小副本 (`stable-small`{.Agda})。
 <!--ja-->
-記述原理が導く安定命題リサイズは、`Lset α`{.Agda} の要素での各本体に小さな複製を与える。ある要素が複製を満たすという命題 `R`{.Agda} はレベル `ℓ`{.Agda} にある。`Here α`{.Agda} が成り立つのでそれは反論不能であり、層化存在量化を導く。層化存在量化はレベル `ℓ`{.Agda} で零化的なので、反論不能な `R`{.Agda} から従う。
+性質 `B`{.Agda} は安定である。構成可能性は `stableIsL`{.Agda} により、本体は仮定による。そのとき構成可能性の証明を二重否定の内側のものと同一視する。そこで記述原理が導く安定命題リサイズが、小さな複製を与える (`stable-small`{.Agda})。
 <!--/-->
 
 ```agda
-    copy : (m : ⟪ Lset α ⟫) → hasSize ℓ (A (elt α oα m) .fst)
-    copy m = Description→StableResizing ds (A (elt α oα m) .fst)
-      (stable→null (ℓ-suc ℓ) (A (elt α oα m) .fst) (stab (elt α oα m)))
-    R : hProp ℓ
-    R = ∥ Σ[ m ∶ ⟪ Lset α ⟫ ] ⟨ copy m .fst ⟩ ∥ₚ
+    small : (v : V♯) → hasSize ℓ (B v)
+    small v = stable-small ds (B v) λ nb → let p = stableIsL v λ k → nb λ b → k (b .fst) in
+      p , stab (v , p) λ k → nb λ b → k (subst (λ q → ⟨ A (v , q) ⟩♯) (isL v .snd (b .fst) p) (b .snd))
 ```
 
 <!--en-->
-The proposition `R`{.Agda} is irrefutable. Up to double negation, `Here α`{.Agda} gives a member `y`{.Agda} of `Lset α`{.Agda} with the body; the presentation names it by an index (`∈-asFiber`{.Agda}), and the body at that index holds through its copy.
+The proposition `X`{.Agda}, that some member of `Lset α`{.Agda} satisfies `B`{.Agda}, is a sheaf existential bounded by a set, so it is null and has a small copy (`∃∈-small`{.Agda}); a null proposition with a small copy is stable (`null→stableˢ`{.Agda}). Its double negation is `Here α`{.Agda}, read on the underlying sets, and `X`{.Agda} gives the sheaf existential over the constructible sets.
 <!--zh-->
-命题 `R`{.Agda} 不可反驳。在双重否定的意义下，`Here α`{.Agda} 给出 `Lset α`{.Agda} 中满足主体的成员 `y`{.Agda}；呈现用一个下标指称它 (`∈-asFiber`{.Agda})，该下标处的主体经由副本成立。
+命题 `X`{.Agda} 说 `Lset α`{.Agda} 的某个成员满足 `B`{.Agda}；它是以集合为界的层化存在量化，所以是零化的并且有小副本 (`∃∈-small`{.Agda})；有小副本的零化命题是稳定的 (`null→stableˢ`{.Agda})。它的双重否定就是在底层集合上读出的 `Here α`{.Agda}，而 `X`{.Agda} 给出可构造集合上的层化存在量化。
 <!--ja-->
-命題 `R`{.Agda} は反論不能である。二重否定の意味で、`Here α`{.Agda} は本体を満たす `Lset α`{.Agda} の要素 `y`{.Agda} を与える。提示はそれを添字で名指し (`∈-asFiber`{.Agda})、その添字での本体は複製を通して成り立つ。
+`Lset α`{.Agda} のある要素が `B`{.Agda} を満たすという命題 `X`{.Agda} は、集合で上界づけられた層化存在量化なので、零化的であり小さな複製をもつ (`∃∈-small`{.Agda})。小さな複製をもつ零化命題は安定である (`null→stableˢ`{.Agda})。その二重否定は基礎の集合で読んだ `Here α`{.Agda} であり、`X`{.Agda} は構成可能集合上の層化存在量化を与える。
 <!--/-->
 
 ```agda
-    irr : ⟨ ¬ ¬ R ⟩
-    irr k = least .snd .snd .fst (rec₁ isProp⊥ λ (y , y∈ , a) → k ∣ ∈-asFiber y∈ .fst
-      , equivFun (copy (∈-asFiber y∈ .fst) .snd)
-          (subst (λ z → ⟨ A z ⟩♯) (sym (Σ≡Prop (λ v → isL v .snd) (∈-asFiber y∈ .snd))) a) ∣₁)
-```
-
-<!--en-->
-Conversely `R`{.Agda} implies the sheaf existential: an index and its copy give a constructible witness, read back through the equivalence of the copy.
-<!--zh-->
-反过来，`R`{.Agda} 蕴涵层化存在量化：一个下标及其副本给出可构造的见证，经副本的等价读回。
-<!--ja-->
-逆に `R`{.Agda} は層化存在量化を導く。添字とその複製が構成可能な証人を与え、複製の同値を通して読み戻される。
-<!--/-->
-
-```agda
-    found : ⟨ R ⟩ → ⟨ ∃̃[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] A y ⟩♯
-    found = rec₁ (∥_∥♯ₚ[_] _ ℓ .snd) λ (m , q) → ∣ elt α oα m , invEq (copy m .snd) q ∣♯
+    X : hProp (ℓ-suc ℓ)
+    X = ∥ Σ[ z ∶ V♯ ] ((z ∈ᵗ Lset α) × ⟨ B z ⟩) ∥♯ₚ[ ℓ ]
 ```
 
 </div>

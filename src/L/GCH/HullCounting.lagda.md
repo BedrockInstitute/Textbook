@@ -30,8 +30,7 @@ module L.GCH.HullCounting {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Re
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives
-        ; extract; stable→null )
+  using ( isNull; hProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; extract )
 open import Base.InternalClassical using ( byCasesˢ; hasSize )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
@@ -56,12 +55,12 @@ open import L.Coding.CodeConstructibility {ℓ} Ω♯r
 open import L.Coding.Injection {ℓ} Ω♯r using ( injAt; injAt-out; module Extract )
 open import L.Cardinal {ℓ} Ω♯r using ( InjCode; InjL; IsCardinalL )
 open import L.InjectionComposition {ℓ} ds Ω♯r
-  using ( inclusion-coded; injl-trans; appC; appC-adequate; module Relation; isPropInjCode; stableInjCode )
+  using ( inclusion-coded; injl-trans; appC; appC-adequate; module Relation; isPropInjCode; stableInjCode; InjCodeΩ )
 open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Inj )
 open import L.GCH.LeastWitnessMap {ℓ} ds Ω♯r using ( module Least )
 open import L.GCH.CardinalSquareLaw {ℓ} ds Ω♯r using ( prodL; prodL-in; prod-inj; ω⊆; pair-law )
 open import L.Stage {ℓ} Ω♯r using ( LeastOrd; leastOrd; stage; stage-ord; stage-mem; stable∃L )
-open import V.Description using ( Description→StableResizing )
+open import V.Description using ( stable-small )
 import V.Description
 open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet; envSet-in )
 open import L.GCH.AdequateStages {ℓ} ds Ω♯r using ( Superadequate )
@@ -2833,62 +2832,31 @@ By `counted`{.Agda}, each step has a code of an injection into `κ`{.Agda}, but 
 ```
 
 <!--en-->
-**Lemma** (`stableHoldsAt`{.Agda}) Under the description principle, `HoldsAt n σ`{.Agda} is stable. It is a sheaf existential over the constructible sets, and its body is stable: membership by the stability of membership in the hierarchy in the stable reading, and the code of an injection by `stableInjCode`{.Agda}. So `stable∃L`{.Agda} applies, with the body packaged as a truth value `Body`{.Agda} of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, null because it is stable.
+**Lemma** (`stableHoldsAt`{.Agda}) Under the description principle, `HoldsAt n σ`{.Agda} is stable. It is a sheaf existential over the constructible sets, and its body is stable: membership by the stability of membership in the hierarchy in the stable reading, and the code of an injection by `stableInjCode`{.Agda}. So `stable∃L`{.Agda} applies, with the body written as the conjunction of the membership and the truth value `InjCodeΩ`{.Agda} of the code.
 <!--zh-->
-**引理** (`stableHoldsAt`{.Agda}) 在描述原理之下，`HoldsAt n σ`{.Agda} 是稳定的。它是可构造集合上的层化存在量化，而它的主体是稳定的：成员关系由累积层级中成员关系的稳定性 (来自稳定读法)，单射的编码由 `stableInjCode`{.Agda}。于是 `stable∃L`{.Agda} 适用，其中主体被打包成 `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} 的真值 `Body`{.Agda}，它因稳定而是零化的。
+**引理** (`stableHoldsAt`{.Agda}) 在描述原理之下，`HoldsAt n σ`{.Agda} 是稳定的。它是可构造集合上的层化存在量化，而它的主体是稳定的：成员关系由累积层级中成员关系的稳定性 (来自稳定读法)，单射的编码由 `stableInjCode`{.Agda}。于是 `stable∃L`{.Agda} 适用，其中主体写成成员关系与编码的真值 `InjCodeΩ`{.Agda} 的合取。
 <!--ja-->
-**補題** (`stableHoldsAt`{.Agda}) 記述原理のもとで、`HoldsAt n σ`{.Agda} は安定である。これは構成可能集合上の層化存在量化であり、その本体は安定である。帰属は階層での帰属の安定性 (安定な読み方による) により、単射の符号は `stableInjCode`{.Agda} による。そこで本体を `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} の真理値 `Body`{.Agda} としてまとめれば (安定なので零化命題である)、`stable∃L`{.Agda} が使える。
+**補題** (`stableHoldsAt`{.Agda}) 記述原理のもとで、`HoldsAt n σ`{.Agda} は安定である。これは構成可能集合上の層化存在量化であり、その本体は安定である。帰属は階層での帰属の安定性 (安定な読み方による) により、単射の符号は `stableInjCode`{.Agda} による。そこで本体を帰属と符号の真理値 `InjCodeΩ`{.Agda} の連言として書けば、`stable∃L`{.Agda} が使える。
 <!--/-->
 
 ```agda
   stableHoldsAt : (n : ℕ) (σ : V♯) → ((⟨ HoldsAt n σ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ HoldsAt n σ ⟩♯
-  stableHoldsAt n σ = stable∃L ds Body stab
-    where
-    module SV = V.Description.Stable {ℓ}
+  stableHoldsAt n σ = stable∃L ds (λ F → (F .fst ∈ Lset σ) ∧̃ InjCodeΩ F (hullStep n) κ) λ F nn →
+      SV.stable∈ (F .fst) (Lset σ) (λ k → nn λ h → k (h .fst)) , stableInjCode F (hullStep n) κ (λ k → nn λ h → k (h .snd))
+    where module SV = V.Description.Stable {ℓ}
 ```
 
 <!--en-->
-The body `In F`{.Agda} pairs the membership of the code `F`{.Agda} in the stage with the code itself, and `stab`{.Agda} proves it stable component by component.
+**Construction** (`copyAt`{.Agda}) For every `n`{.Agda} and `σ`{.Agda}, the property `HoldsAt n σ`{.Agda} has a small copy: stable resizing, which the description principle implies, applies to it because it is stable (`stable-small`{.Agda}).
 <!--zh-->
-主体 `In F`{.Agda} 把编码 `F`{.Agda} 属于该[层]{.term-ref #stage}与编码本身配成对，`stab`{.Agda} 逐分量证明它是稳定的。
+**构造** (`copyAt`{.Agda}) 对每个 `n`{.Agda} 与 `σ`{.Agda}，性质 `HoldsAt n σ`{.Agda} 有小副本：它是稳定的，所以描述原理所蕴涵的稳定命题降级适用于它 (`stable-small`{.Agda})。
 <!--ja-->
-本体 `In F`{.Agda} は、符号 `F`{.Agda} が段階に属することと符号そのものを対にし、`stab`{.Agda} はそれが成分ごとに安定であることを示す。
-<!--/-->
-
-```agda
-    In : S → Type (ℓ-suc ℓ)
-    In F = (F .fst ∈ᵗ Lset σ) × InjCode F (hullStep n) κ
-    stab : (F : S) → ((In F → ⊥₀) → ⊥₀) → In F
-    stab F nn = SV.stable∈ (F .fst) (Lset σ) (λ k → nn λ h → k (h .fst))
-              , stableInjCode F (hullStep n) κ (λ k → nn λ h → k (h .snd))
-```
-
-<!--en-->
-The truth value `Body F`{.Agda} is the body with two certificates: it is a proposition by `isProp×`{.Agda} and `isPropInjCode`{.Agda}, and it is null because it is stable (`stable→null`{.Agda}).
-<!--zh-->
-真值 `Body F`{.Agda} 是带有两个证书的主体：由 `isProp×`{.Agda} 与 `isPropInjCode`{.Agda} 它是命题，又因为它稳定，所以是零化的 (`stable→null`{.Agda})。
-<!--ja-->
-真理値 `Body F`{.Agda} は二つの証明書を伴う本体である。`isProp×`{.Agda} と `isPropInjCode`{.Agda} により命題であり、安定なので零化命題である (`stable→null`{.Agda})。
-<!--/-->
-
-```agda
-    Body : S → hProp♯ ℓ (ℓ-suc ℓ)
-    Body F = (In F , isProp× ((F .fst ∈ Lset σ) .fst .snd) (isPropInjCode F (hullStep n) κ))
-           , stable→null ℓ (In F , isProp× ((F .fst ∈ Lset σ) .fst .snd) (isPropInjCode F (hullStep n) κ)) (stab F)
-```
-
-<!--en-->
-**Construction** (`copyAt`{.Agda}) For every `n`{.Agda} and `σ`{.Agda}, the property `HoldsAt n σ`{.Agda} has a small copy: stable resizing, which the description principle implies (`Description→StableResizing`{.Agda}), applies to it because it is stable.
-<!--zh-->
-**构造** (`copyAt`{.Agda}) 对每个 `n`{.Agda} 与 `σ`{.Agda}，性质 `HoldsAt n σ`{.Agda} 有小副本：它是稳定的，所以描述原理所蕴涵的稳定命题降级 (`Description→StableResizing`{.Agda}) 适用于它。
-<!--ja-->
-**構成** (`copyAt`{.Agda}) 各 `n`{.Agda} と `σ`{.Agda} について、性質 `HoldsAt n σ`{.Agda} は小さな複製をもつ。これは安定なので、記述原理が導く安定命題リサイズ (`Description→StableResizing`{.Agda}) が適用できる。
+**構成** (`copyAt`{.Agda}) 各 `n`{.Agda} と `σ`{.Agda} について、性質 `HoldsAt n σ`{.Agda} は小さな複製をもつ。これは安定なので、記述原理が導く安定命題リサイズが適用できる (`stable-small`{.Agda})。
 <!--/-->
 
 ```agda
   copyAt : (n : ℕ) (σ : V♯) → hasSize ℓ (HoldsAt n σ .fst)
-  copyAt n σ = Description→StableResizing ds (HoldsAt n σ .fst)
-    (stable→null (ℓ-suc ℓ) (HoldsAt n σ .fst) (stableHoldsAt n σ))
+  copyAt n σ = stable-small ds (HoldsAt n σ .fst) (stableHoldsAt n σ)
 ```
 
 <!--en-->

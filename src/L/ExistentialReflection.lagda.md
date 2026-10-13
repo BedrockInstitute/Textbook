@@ -13,7 +13,7 @@
 ```agda
 open import Base.Prelude
 open import Base.Resizing using ( Ω♯Resizing )
-open import V.Description using ( Description; Description→StableResizing; stable≡V♯ )
+open import V.Description using ( Description; stable-small; stable≡V♯ )
 ```
 
 <!--en-->
@@ -30,9 +30,8 @@ module L.ExistentialReflection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( hProp♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; absurd♯; stable→null
-        ; module Connectives )
-open import Base.InternalClassical using ( hasSize )
+  using ( hProp♯; ⟨_⟩♯; hProp♯≡; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; absurd♯; module Connectives )
+open import Base.InternalClassical using ( null→stableˢ; ∨̃-small )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 import V.Description
@@ -112,61 +111,18 @@ The search for an answering stage below decides, in effect, whether a witness ex
 <!--/-->
 
 <!--en-->
-**Lemma** (`stable∨`{.Agda}) The sheaf disjunction of two stable propositions is stable. The proof glues along a small proposition `R`{.Agda}: it is irrefutable under the hypothesis and implies the sheaf disjunction, which is null at level `ℓ`{.Agda}.
+**Lemma** (`stable∨`{.Agda}) The sheaf disjunction of two stable propositions is stable. Each disjunct has a small copy (`stable-small`{.Agda}), so the disjunction has one (`∨̃-small`{.Agda}); a null proposition with a small copy is stable (`null→stableˢ`{.Agda}).
 <!--zh-->
-**引理** (`stable∨`{.Agda}) 两个稳定命题的层化析取是稳定的。证明沿一个小命题 `R`{.Agda} 粘合：它在前提之下不可反驳，并且蕴涵层化析取，而层化析取在等级 `ℓ`{.Agda} 上是零化的。
+**引理** (`stable∨`{.Agda}) 两个稳定命题的层化析取是稳定的。每个析取支都有小副本 (`stable-small`{.Agda})，所以析取也有小副本 (`∨̃-small`{.Agda})；有小副本的零化命题是稳定的 (`null→stableˢ`{.Agda})。
 <!--ja-->
-**補題** (`stable∨`{.Agda}) 二つの安定な命題の層化選言は安定である。証明は小さな命題 `R`{.Agda} に沿って貼り合わせる。それは仮定のもとで反論不能であり、層化選言を導く。層化選言はレベル `ℓ`{.Agda} で零化的である。
+**補題** (`stable∨`{.Agda}) 二つの安定な命題の層化選言は安定である。各選言肢は小さな複製をもつ (`stable-small`{.Agda}) ので、選言も小さな複製をもつ (`∨̃-small`{.Agda})。小さな複製をもつ零化命題は安定である (`null→stableˢ`{.Agda})。
 <!--/-->
 
 ```agda
 stable∨ : (A B : hProp♯ ℓ (ℓ-suc ℓ)) → (((⟨ A ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A ⟩♯) → (((⟨ B ⟩♯ → ⊥₀) → ⊥₀) → ⟨ B ⟩♯)
         → ((⟨ A ∨̃ B ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A ∨̃ B ⟩♯
-stable∨ A B sA sB nn = null∥∥♯ _ R irr found
-  where
-```
-
-<!--en-->
-Stable resizing, which the description principle implies (`Description→StableResizing`{.Agda}), gives small copies `a'`{.Agda} and `b'`{.Agda} of the two disjuncts; a stable proposition is null at its own level.
-<!--zh-->
-描述原理蕴涵稳定命题降级 (`Description→StableResizing`{.Agda})，它给出两个析取支的小副本 `a'`{.Agda} 与 `b'`{.Agda}；稳定命题在自身等级上是零化的。
-<!--ja-->
-記述原理が導く安定命題リサイズ (`Description→StableResizing`{.Agda}) が、二つの選言肢の小さな複製 `a'`{.Agda}、`b'`{.Agda} を与える。安定な命題は自分のレベルで零化的である。
-<!--/-->
-
-```agda
-  a' : hasSize ℓ (A .fst)
-  a' = Description→StableResizing ds (A .fst) (stable→null (ℓ-suc ℓ) (A .fst) sA)
-  b' : hasSize ℓ (B .fst)
-  b' = Description→StableResizing ds (B .fst) (stable→null (ℓ-suc ℓ) (B .fst) sB)
-```
-
-<!--en-->
-The proposition `R`{.Agda} is the truncated sum of the copies, at level `ℓ`{.Agda}. A refutation of `R`{.Agda} refutes the sheaf disjunction, so the hypothesis makes `R`{.Agda} irrefutable.
-<!--zh-->
-命题 `R`{.Agda} 是两个副本之和的截断，位于等级 `ℓ`{.Agda}。对 `R`{.Agda} 的反驳就反驳了层化析取，所以前提使 `R`{.Agda} 不可反驳。
-<!--ja-->
-命題 `R`{.Agda} は複製の直和の切り詰めであり、レベル `ℓ`{.Agda} にある。`R`{.Agda} の反駁は層化選言を反駁するので、仮定により `R`{.Agda} は反論不能である。
-<!--/-->
-
-```agda
-  R : hProp ℓ
-  R = ∥ ⟨ a' .fst ⟩ ⊎ ⟨ b' .fst ⟩ ∥ₚ
-  irr : ⟨ ¬ ¬ R ⟩
-  irr k = nn (absurd♯ λ s → k ∣ ⊎-rec (λ a → inl (equivFun (a' .snd) a)) (λ b → inr (equivFun (b' .snd) b)) s ∣₁)
-```
-
-<!--en-->
-Conversely `R`{.Agda} implies the sheaf disjunction, by reading the copies back.
-<!--zh-->
-反过来，把副本读回，`R`{.Agda} 就蕴涵层化析取。
-<!--ja-->
-逆に、複製を読み戻せば、`R`{.Agda} は層化選言を導く。
-<!--/-->
-
-```agda
-  found : ⟨ R ⟩ → ⟨ A ∨̃ B ⟩♯
-  found = rec₁ (∥_∥♯ₚ[_] _ ℓ .snd) λ s → ∣ ⊎-rec (λ a → inl (invEq (a' .snd) a)) (λ b → inr (invEq (b' .snd) b)) s ∣♯
+stable∨ A B sA sB = null→stableˢ ((A ∨̃ B) .fst)
+  (∨̃-small A B (stable-small ds (A .fst) sA) (stable-small ds (B .fst) sB)) ((A ∨̃ B) .snd)
 ```
 
 <!--en-->

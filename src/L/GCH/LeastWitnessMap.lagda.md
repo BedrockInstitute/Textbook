@@ -35,7 +35,7 @@ module L.GCH.LeastWitnessMap {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω�
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( hProp♯; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull; stable→null )
+open import Base.DoubleNegationSheaf using ( hProp♯; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; rec♯; map♯; isSheafΣnull )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∀̇∈ )
 open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
@@ -52,7 +52,7 @@ open import L.DefinableInjection {ℓ} ds Ω♯r using ( DefinableMap; module Gr
 open import L.ExistentialReflection {ℓ} ds Ω♯r using ( stable⊨ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫≃ )
-open import V.Description using ( Description→StableResizing )
+open import V.Description using ( stable-small )
 open import Base.InternalClassical using ( hasSize )
 open import L.Coding.Model {ℓ} Ω♯r using ( appC; appC-adequate )
 open import L.Coding.Expressions {ℓ} Ω♯r using ( i0; i1 )
@@ -294,17 +294,16 @@ Both are truth values of `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda}, the form of the fa
 ```
 
 <!--en-->
-**Lemma** (`goodCopy`{.Agda}) Under the description principle, every truth value `Good x c`{.Agda} has a small copy. Satisfaction in the constructible universe is stable (`stable⊨`{.Agda}), and stable resizing, which the description principle implies (`Description→StableResizing`{.Agda}), gives a stable proposition at level `ℓ-suc ℓ`{.Agda} a copy at level `ℓ`{.Agda}. This is where the chapter spends its assumption. The search below descends along the order, and at each element it asks whether some smaller element is good. The stage `Lset γ`{.Agda} has a small presentation, so with these copies the question has a small copy, and the free excluded middle for such propositions decides it.
+**Lemma** (`goodCopy`{.Agda}) Under the description principle, every truth value `Good x c`{.Agda} has a small copy. Satisfaction in the constructible universe is stable (`stable⊨`{.Agda}), and under the description principle a stable proposition at level `ℓ-suc ℓ`{.Agda} has a copy at level `ℓ`{.Agda} (`stable-small`{.Agda}). This is where the chapter spends its assumption. The search below descends along the order, and at each element it asks whether some smaller element is good. The stage `Lset γ`{.Agda} has a small presentation, so with these copies the question has a small copy, and the free excluded middle for such propositions decides it.
 <!--zh-->
-**引理** (`goodCopy`{.Agda}) 在描述原理之下，每个真值 `Good x c`{.Agda} 都有小副本。可构造宇宙中的满足关系是稳定的 (`stable⊨`{.Agda})，而描述原理蕴涵的稳定命题降级 (`Description→StableResizing`{.Agda}) 为等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题提供等级 `ℓ`{.Agda} 上的副本。本章正是在这里用掉它的假设。下面的搜索沿着序下降，在每个元素处问：是否有更小的元素是合格的。[层]{.term-ref #stage} `Lset γ`{.Agda} 有小呈现，所以有了这些副本，这个问题就有小副本，于是对这类命题免费的排中律就能判定它。
+**引理** (`goodCopy`{.Agda}) 在描述原理之下，每个真值 `Good x c`{.Agda} 都有小副本。可构造宇宙中的满足关系是稳定的 (`stable⊨`{.Agda})，而在描述原理之下，等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题有等级 `ℓ`{.Agda} 上的副本 (`stable-small`{.Agda})。本章正是在这里用掉它的假设。下面的搜索沿着序下降，在每个元素处问：是否有更小的元素是合格的。[层]{.term-ref #stage} `Lset γ`{.Agda} 有小呈现，所以有了这些副本，这个问题就有小副本，于是对这类命题免费的排中律就能判定它。
 <!--ja-->
-**補題** (`goodCopy`{.Agda}) 記述原理のもとで、各真理値 `Good x c`{.Agda} は小さな複製をもつ。構成可能宇宙での充足関係は安定であり (`stable⊨`{.Agda})、記述原理が導く安定命題リサイズ (`Description→StableResizing`{.Agda}) は、レベル `ℓ-suc ℓ`{.Agda} の安定な命題にレベル `ℓ`{.Agda} の複製を与える。本章が仮定を使うのはここである。以下の探索は順序に沿って降下し、各要素で、より小さい良い要素があるかを問う。段階 `Lset γ`{.Agda} は小さな提示をもつので、これらの複製があればこの問いは小さな複製をもち、そのような命題についての無償の排中律がそれを判定する。
+**補題** (`goodCopy`{.Agda}) 記述原理のもとで、各真理値 `Good x c`{.Agda} は小さな複製をもつ。構成可能宇宙での充足関係は安定であり (`stable⊨`{.Agda})、記述原理のもとでレベル `ℓ-suc ℓ`{.Agda} の安定な命題はレベル `ℓ`{.Agda} の複製をもつ (`stable-small`{.Agda})。本章が仮定を使うのはここである。以下の探索は順序に沿って降下し、各要素で、より小さい良い要素があるかを問う。段階 `Lset γ`{.Agda} は小さな提示をもつので、これらの複製があればこの問いは小さな複製をもち、そのような命題についての無償の排中律がそれを判定する。
 <!--/-->
 
 ```agda
     goodCopy : (x : S) (c : Mγ) → hasSize ℓ (Good x c .fst)
-    goodCopy x c = Description→StableResizing ds (Good x c .fst)
-      (stable→null (ℓ-suc ℓ) (Good x c .fst) (stable⊨ P (memS c ∷ x ∷ [])))
+    goodCopy x c = stable-small ds (Good x c .fst) (stable⊨ P (memS c ∷ x ∷ []))
 ```
 
 <!--en-->

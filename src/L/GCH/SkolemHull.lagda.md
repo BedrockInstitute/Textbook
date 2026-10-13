@@ -2309,44 +2309,16 @@ module Amb where
 </details>
 
 <!--en-->
-**Lemma** (`isOrdAt-small`{.Agda}) The truth value of `isOrdAt`{.Agda} at a set `y`{.Agda} has a small copy. **Proof** The lemma `Δ₀-small`{.Agda} gives the copy for the formula embedded into the ambient structure, read with the identity interpretation, and the derivation is `Δ₀-isOrdAt`{.Agda} relabelled by `mapΔ₀`{.Agda}. The next two steps identify this reading with `_⊨ₚ_`{.Agda}, so that the copy can be transported along the identification.
+**Lemma** (`isOrdAt-small`{.Agda}) The truth value of `isOrdAt`{.Agda} at a set `y`{.Agda} has a small copy. **Proof** The lemma `Δ₀-small`{.Agda} gives it, at the interpretation `⊥*-rec`{.Agda} of the empty alphabet that defines `_⊨ₚ_`{.Agda}, with the derivation `Δ₀-isOrdAt`{.Agda}.
 <!--zh-->
-**引理** (`isOrdAt-small`{.Agda}) `isOrdAt`{.Agda} 在集合 `y`{.Agda} 处的真值有小副本。**证明** 引理 `Δ₀-small`{.Agda} 对嵌入外围结构、以恒等解释读取的公式给出副本，所用的推导是经 `mapΔ₀`{.Agda} 改名的 `Δ₀-isOrdAt`{.Agda}。接下来两步把这种读法与 `_⊨ₚ_`{.Agda} 等同起来，副本便可沿这个等同传递。
+**引理** (`isOrdAt-small`{.Agda}) `isOrdAt`{.Agda} 在集合 `y`{.Agda} 处的真值有小副本。**证明** 引理 `Δ₀-small`{.Agda} 给出它：取定义 `_⊨ₚ_`{.Agda} 所用的空字母表的解释 `⊥*-rec`{.Agda}，推导为 `Δ₀-isOrdAt`{.Agda}。
 <!--ja-->
-**補題** (`isOrdAt-small`{.Agda}) 集合 `y`{.Agda} での `isOrdAt`{.Agda} の真理値は小さな複製をもつ。**証明** 補題 `Δ₀-small`{.Agda} が、外側の構造に埋め込み恒等の解釈で読んだ論理式に複製を与える。導出は `mapΔ₀`{.Agda} で改名した `Δ₀-isOrdAt`{.Agda} である。続く二つの段階でこの読み方を `_⊨ₚ_`{.Agda} と同一視し、複製を同一視に沿って移せるようにする。
+**補題** (`isOrdAt-small`{.Agda}) 集合 `y`{.Agda} での `isOrdAt`{.Agda} の真理値は小さな複製をもつ。**証明** 補題 `Δ₀-small`{.Agda} がそれを与える。解釈は `_⊨ₚ_`{.Agda} を定める空のアルファベットの解釈 `⊥*-rec`{.Agda} であり、導出は `Δ₀-isOrdAt`{.Agda} である。
 <!--/-->
 
 ```agda
 isOrdAt-small : (y : S) → hasSize ℓ (((y ∷ []) ⊨ₚ isOrdAt) .fst)
-isOrdAt-small y = subst (λ (P : hProp♯ ℓ (ℓ-suc ℓ)) → hasSize ℓ (P .fst)) atV
-  (Δ₀-small (mapΔ₀ ⊥*-rec Δ₀-isOrdAt) (y ∷ []))
-  where
-```
-
-<!--en-->
-The first identification is `embed-⊨`{.Agda}, which removes the relabelling by the empty map when a parameter-free formula is embedded.
-<!--zh-->
-第一个等同是 `embed-⊨`{.Agda}，它在无参公式被嵌入时去掉沿空映射的常元改名。
-<!--ja-->
-第一の同一視は `embed-⊨`{.Agda} で、パラメータなしの論理式を埋め込んだときの、空写像による定数の改名を取り除く。
-<!--/-->
-
-```agda
-  atV : (let module I = SemV.At S id in (y ∷ []) I.⊨ embed isOrdAt) ≡ ((y ∷ []) ⊨ₚ isOrdAt)
-  atV = embed-⊨ 𝒮ᵥ {K = S} id isOrdAt (y ∷ [])
-```
-
-<!--en-->
-The second identification replaces the interpretation of the constants. Any two maps out of the empty type are equal by function extensionality, so the identity interpretation and `⊥*-rec`{.Agda} give the same satisfaction.
-<!--zh-->
-第二个等同替换常元的解释。从空类型出发的任意两个映射由函数外延性相等，所以恒等解释与 `⊥*-rec`{.Agda} 给出相同的满足关系。
-<!--ja-->
-第二の同一視は定数の解釈を取り替える。空の型からの二つの写像は関数外延性により等しいので、恒等の解釈と `⊥*-rec`{.Agda} は同じ充足関係を与える。
-<!--/-->
-
-```agda
-      ∙ cong (λ ι → let module I = SemV.At (⊥* {ℓ-suc ℓ}) ι in (y ∷ []) I.⊨ isOrdAt)
-             (funExt (λ b → ⊥*-rec b))
+isOrdAt-small y = Δ₀-small (λ b → ⊥*-rec b) Δ₀-isOrdAt (y ∷ [])
 ```
 
 <!--en-->

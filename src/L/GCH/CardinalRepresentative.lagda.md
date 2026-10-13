@@ -42,7 +42,7 @@ module L.GCH.CardinalRepresentative {ℓ : Level} (ds : Description ℓ) (Ω♯r
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( hProp♯; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∣_∣♯; bind♯; squash♯; stable→null )
+  using ( hProp♯; ⟨_⟩♯; null∥∥♯; ∥_∥♯[_]; ∣_∣♯; bind♯; squash♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
@@ -53,7 +53,7 @@ open import L.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 open import L.Cardinal {ℓ} Ω♯r using ( InjL; IsCardinalL; module LeastCardInjL )
 open import L.WellOrder.Base {ℓ} using ( IsLeast; module SWO♯ )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( leastExistsˢ )
-open import V.Description using ( Description→StableResizing )
+open import V.Description using ( stable-small )
 open import Base.InternalClassical using ( hasSize )
 open import L.InjectionComposition {ℓ} ds Ω♯r using ( inclusion-coded; injl-trans; stableInjL )
 ```
@@ -206,17 +206,16 @@ The search space and its order come from the chapter on cardinals. The module `L
 ```
 
 <!--en-->
-**Lemma** (`goodCopy`{.Agda}) Under the description principle, goodness has small copies. An internal injection is stable (`stableInjL`{.Agda}), and stable resizing, which the description principle implies (`Description→StableResizing`{.Agda}), gives a stable proposition at level `ℓ-suc ℓ`{.Agda} a copy at level `ℓ`{.Agda}.
+**Lemma** (`goodCopy`{.Agda}) Under the description principle, goodness has small copies. An internal injection is stable (`stableInjL`{.Agda}), and under the description principle a stable proposition at level `ℓ-suc ℓ`{.Agda} has a copy at level `ℓ`{.Agda} (`stable-small`{.Agda}).
 <!--zh-->
-**引理** (`goodCopy`{.Agda}) 在描述原理之下，好性有小副本。内部单射是稳定的 (`stableInjL`{.Agda})，而描述原理所蕴涵的稳定命题降级 (`Description→StableResizing`{.Agda}) 为等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题提供等级 `ℓ`{.Agda} 上的副本。
+**引理** (`goodCopy`{.Agda}) 在描述原理之下，好性有小副本。内部单射是稳定的 (`stableInjL`{.Agda})，而在描述原理之下，等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题有等级 `ℓ`{.Agda} 上的副本 (`stable-small`{.Agda})。
 <!--ja-->
-**補題** (`goodCopy`{.Agda}) 記述原理のもとで、良さは小さな複製をもつ。内部の単射は安定であり (`stableInjL`{.Agda})、記述原理が導く安定命題リサイズ (`Description→StableResizing`{.Agda}) は、レベル `ℓ-suc ℓ`{.Agda} の安定な命題にレベル `ℓ`{.Agda} の複製を与える。
+**補題** (`goodCopy`{.Agda}) 記述原理のもとで、良さは小さな複製をもつ。内部の単射は安定であり (`stableInjL`{.Agda})、記述原理のもとでレベル `ℓ-suc ℓ`{.Agda} の安定な命題はレベル `ℓ`{.Agda} の複製をもつ (`stable-small`{.Agda})。
 <!--/-->
 
 ```agda
   goodCopy : (b : ⟪ T ⟫) → hasSize ℓ (Good b .fst)
-  goodCopy b = Description→StableResizing ds (Good b .fst)
-    (stable→null (ℓ-suc ℓ) (Good b .fst) (stableInjL α (upL b)))
+  goodCopy b = stable-small ds (Good b .fst) (stableInjL α (upL b))
 ```
 
 <!--en-->
