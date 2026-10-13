@@ -36,7 +36,7 @@ import Forcing.PairProperties
 import Forcing.GroundOrdinals
 import Geology.Candidate
 import Geology.BoundedSets
-import Geology.GroundHierarchy
+import Forcing.GroundHierarchy
 import Geology.GroundReflect
 import Geology.GroundClosure
 import Geology.GroundCandidate
@@ -125,7 +125,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
   private module CodesN = Geology.GroundCodes.FromZFC 𝒮 model describes using ( module AtGeneric )
   private module Closures = Geology.GroundClosure.FromZFC 𝒮 model describes using ( module AtGeneric )
   private module Points = Geology.ClosurePoint.FromZFC 𝒮 model describes using ( closure-point; rank-stage; vstage-match )
-  private module Hierarchy = Geology.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
+  private module Hierarchy = Forcing.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
 
   private
     successor-member : (β : S) → ⟨ β ∈ˢ successor β ⟩♯

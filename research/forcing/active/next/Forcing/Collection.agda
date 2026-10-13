@@ -28,7 +28,7 @@ collectionSentence A φ = (∀̇∈ (con A) (∃̇ φ)) ⇒̇
 module WithConstants {ℓc} (K : Type ℓc) (ι : K → S) where
 
   open At K ι using ( _⊨_ )
-  private module Renaming = FOL.Manipulation.Renaming.Sat 𝒮 ι using ( ⊨-rename )
+  private module Renaming = FOL.Manipulation.Renaming.Sat 𝒮 (stableTruth _) ι using ( ⊨-rename )
 
   Total : Formula K 2 → S → Ω♯ (ℓ-suc ℓ)
   Total φ A = ∀̃[ x ∶ S ] (x ∈ˢ A) ⇒̃ (∃̄[ y ∶ S ] ((y ∷ x ∷ []) ⊨ φ))

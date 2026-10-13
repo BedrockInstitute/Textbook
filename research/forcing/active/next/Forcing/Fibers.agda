@@ -40,7 +40,7 @@ fiber-constant-reading : ∀ {κ} {K : Type κ} (ι : K → S) (φ : Formula K 2
   → Fiber (mapFo ι φ) X i D ≡ FiberWithConstants ι φ X i D
 fiber-constant-reading ι φ X i D = cong
   (λ P → ∀̃[ x ∶ S ] ((x ∈ˢ D) ⇒̃ ((x ∈ˢ X) ∧̃ P x)) ∧̃ (((x ∈ˢ X) ∧̃ P x) ⇒̃ (x ∈ˢ D)))
-  (funExt (λ x → ⊨-map 𝒮 ι id φ (i ∷ x ∷ [])))
+  (funExt (λ x → ⊨-map 𝒮 (stableTruth _) ι id φ (i ∷ x ∷ [])))
 
 private
   positions : Fin 2 → Term S 3

@@ -101,11 +101,11 @@ module FromTheory
       → ((X a : S) → ⟨ Finite ω X ⟩♯ → ⟨ At._⊨_ K ι (X ∷ []) φ ⟩♯
         → ⟨ At._⊨_ K ι (insert X a ∷ []) φ ⟩♯)
       → (X : S) → ⟨ Finite ω X ⟩♯ → ⟨ At._⊨_ K ι (X ∷ []) φ ⟩♯
-    inductionWithConstants ι φ base step X finite = subst ⟨_⟩♯ (⊨-map 𝒮 ι id φ (X ∷ []))
+    inductionWithConstants ι φ base step X finite = subst ⟨_⟩♯ (⊨-map 𝒮 (stableTruth _) ι id φ (X ∷ []))
       (formula-induction (mapFo ι φ)
-        (subst ⟨_⟩♯ (sym (⊨-map 𝒮 ι id φ (Naturals.zero-set ∷ []))) base)
-        (λ Y a finite body → subst ⟨_⟩♯ (sym (⊨-map 𝒮 ι id φ (insert Y a ∷ [])))
-          (step Y a finite (subst ⟨_⟩♯ (⊨-map 𝒮 ι id φ (Y ∷ [])) body))) X finite)
+        (subst ⟨_⟩♯ (sym (⊨-map 𝒮 (stableTruth _) ι id φ (Naturals.zero-set ∷ []))) base)
+        (λ Y a finite body → subst ⟨_⟩♯ (sym (⊨-map 𝒮 (stableTruth _) ι id φ (insert Y a ∷ [])))
+          (step Y a finite (subst ⟨_⟩♯ (⊨-map 𝒮 (stableTruth _) ι id φ (Y ∷ [])) body))) X finite)
 
 module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 

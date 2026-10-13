@@ -271,7 +271,7 @@ module WithOperations
         (mapFo value ψ ≡ φ) × EnvVal γ η × (Truth U (Named.Compiled.Forces ψ (names γ)) ≡ Literals._⊨_ η φ)) ⟩♯
     literal-truth φ η = bind¬¬ (lift-formula φ) λ { (ψ , formula-path) → map¬¬ (λ { (γ , parameters) →
       ψ , γ , formula-path , parameters , (Named.forcing-truth ψ γ η parameters
-        ∙ sym (⊨-map structure value (λ x → x) ψ η) ∙ cong (Literals._⊨_ η) formula-path) }) (lift-environment η) }
+        ∙ sym (⊨-map structure (stableTruth _) value (λ x → x) ψ η) ∙ cong (Literals._⊨_ η) formula-path) }) (lift-environment η) }
 
   module AtPoint (B R z : S) (order : ConditionOrder B R z) (π : Forcing.Point.AtOrder.Point 𝒮 B R z order) =
     AtMeets B R z order (Forcing.Point.AtOrder.Point.U π) (Forcing.Point.AtOrder.Point.filter π)

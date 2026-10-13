@@ -1074,6 +1074,18 @@ Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner
     exit. The strong predicate `(element x ∷ γ) ⊨̃ φ : Ω♯⁺ ℓ` stays inside the module (strong-form
     boundary of 67: `leastExistsˢ` and `pickWitness` supply and consume it).
 
+82. L instances at the strong-form boundary (refines 67, 72; lane B2). Over `𝒮̄ʟ = 𝒮̄ᵥ ↾ isL` the atoms are
+    the opaque stable atoms of `V.Description`: `⟨ x ∈ˢ y ⟩♯` is no longer definitionally `fst x ∈ᵗ fst y`
+    and `⟨ x ≈ˢ y ⟩♯` is no longer a path. Where a strong `src` L lemma is fed or read, convert with
+    `V.Description.{∈→, ∈←, ≈→, ≈←}`. Write the strong membership of `V♯` as `⟨ x ∈ y ⟩♯`
+    (`V.Hierarchy._∈_`): `TruthView 𝒮̃ᵥ (stableTruth V♯)` is ill-typed and `TruthView 𝒮̃ᵥ (sheafTruth V♯)`
+    names `sheafTruth`. Weaken `src` outputs by `strong→weak`; produce a strong membership from a weak
+    hypothesis by `V.Description.stable∈`, a strong existential over L by `L.Stage.stable∃L ds`. Where
+    `src` states the stable form, use it instead of converting the strong lemma: `L.Model.L⊨Basic Ω♯r`
+    (`extensional`, `numeral-zero`, `numeral-suc`) and `L.Model.agree ds Ω♯r` for `⊨̃`/`⊨̄`. Strong
+    eliminators (`recΩ`, `map♯`, `rec♯`, `∣_∣♯`) stay only on strong data from `src` into strong `src`
+    inputs. Binding for the K14 consumers in R5.
+
 Open item (coordinator or owner decision; not settled by the design): the `src` syntax lemmas
 `FOL.Manipulation.Renaming.Sat` (`⊨-rename`), `FOL.Manipulation.Relabelling` (`⊨-map`, `embed-⊨`),
 `FOL.Manipulation.ParameterAbstraction` (`⊨-abs`), `FOL.Manipulation.Relativization.Correct` and
@@ -1262,3 +1274,267 @@ of the tree that differs only by decision 77 in `Forcing.Stable` ("77"). Baselin
 | `Forcing.NameCollections` | 0.229 | 0.221 | 0.97 | codemod only |
 | `Forcing.NamePairs` | 0.279 | 0.281 | 1.01 | codemod only |
 | `K10.LDescribes` | - | 0.010 | - | new (decision 79), 11 nonblank lines |
+
+## Route-2 lane A2 log
+
+Phase 2 (2026-10-13): the 19 modules of `route2-forcing/A2.txt`, the move of `Geology.GroundHierarchy`
+to `Forcing.GroundHierarchy`, the new `Forcing.ScottCarrier`. Times: `gate.py -n 2` (own interface
+removed, imports warm, minimum of two runs). A module is announced as soon as it passes its gate.
+
+| Module | Base s | New s | Ratio | Edits beyond the codemod |
+| --- | ---: | ---: | ---: | --- |
+| `Collection` | 0.049 | 0.053 | 1.08 | `Renaming.Sat 𝒮 (stableTruth _) ι` |
+| `EntryInduction` | 0.105 | 0.104 | 0.99 | `Renaming.Sat 𝒮 (stableTruth _) id` |
+| `ParameterSyntax` | 0.276 | 0.267 | 0.97 | `⊨-map 𝒮 (stableTruth _)` (2) |
+| `Foundation` | 0.053 | 0.058 | 1.09 | codemod only |
+| `OrdinaryTheory` | 0.521 | 0.582 | 1.12 | `Renaming.Sat 𝒮 (stableTruth _)` (2), `⊨-map 𝒮 (stableTruth _)` (2) |
+| `OrdinaryOperations` | 0.281 | 0.276 | 0.98 | codemod only |
+| `BoundedInduction` | 0.079 | 0.089 | 1.13 | codemod only |
+| `OrdinaryNaturals` | 0.333 | 0.372 | 1.12 | codemod only |
+| `SetFunctions` | 0.360 | 0.387 | 1.08 | codemod only |
+| `ProductBounds` | 0.419 | 0.443 | 1.06 | codemod only |
+| `DefinableRecursion` | 0.654 | 0.708 | 1.08 | codemod only |
+| `OrdinaryOrdinals` | 0.437 | 0.460 | 1.05 | codemod only |
+| `BoundedRecursion` | 0.025 | 0.028 | 1.12 | codemod only |
+| `TransitiveHull` | 0.350 | 0.405 | 1.16 | codemod only (within baseline + 0.3 s) |
+| `OrdinalRanks` | 0.467 | 0.486 | 1.04 | codemod only |
+| `GroundHierarchy` (moved) | 0.980 | 0.909 | 0.93 | `Geology.GroundHierarchy` moved to `Forcing.GroundHierarchy` (M-17), module line only; baseline of the old name |
+
+- `Geology.GroundHierarchy` is now `Forcing.GroundHierarchy` (file moved, stale interface removed).
+  Its six consumers `Geology.{ClosurePoint, Definability, GroundClosure, GroundCodes, GroundCoding,
+  GroundCandidate}` were re-pointed on the import lines and the `private module Hierarchy =
+  Forcing.GroundHierarchy.FromZFC …` lines only (nothing else changed there).
+
+- Slice of the 16 gated modules: 5.627 s against 5.389 s (1.04x); every module within its bound.
+  `dev/forcing-acceptance/acceptance.json` still names `Geology/GroundHierarchy.agda` (R6).
+- STOP at item 3 (`Forcing.ScottCarrier`), design stop rule; items 4 and 5 (`GenericQuotient`,
+  `GenericExtensionality`, `Truth`) not started, since their carrier is the open question. The Scott
+  carrier cannot be built over the abstract ground from `(model : OrdinaryZFC) (describes : isSheaf
+  (ℓ-suc ℓ) S)`. The Scott set of a class is `{ v ∈ stage | Mem x v }` with `Mem x v` built from
+  `_≈ᴳ_ = Gt (eqF …)`, which depends on the generic predicate `U`; the ground offers separation only
+  for formulas of `Formula S 1` (`OrdinaryOperations.hasSeparation`, `Generic.WithSeparation`), and
+  `U` is no formula. No tree module supplies separation by an arbitrary stable predicate (grep), the
+  ingredient design section 6 lists as present. Nor can any hypothesis on the ground supply it
+  consistently with generic filters: in a classical host, take a countable ground `M` (it satisfies
+  `OrdinaryZFC` and, classically, `describes`), Cohen forcing coded with all conditions of one rank,
+  and an `M`-generic `U` (Rasiowa-Sikorski). With `x_p = {(∅̌ , p)}`, `x_p ≈ᴳ 1̌` iff `U p`, and all
+  `x_p` and `1̌` have the minimal rank of their class, so `U = { p ∈ B | x_p ∈ scott 1̌ }` would be a
+  set of `M` by formula separation with the parameter `scott 1̌ ∈ M`; a generic over an atomless
+  order is never a ground set (it misses the dense set `B ∖ U`). So `scott` with the specification
+  of round 6 (G1) exists only for grounds with separation by host predicates (round 6 instantiated it
+  at `V♯` with `sr`), which excludes L as a ground whenever the host has a generic over L.
+  Re-plan needed (coordinator, owner): options seen here, none tried: (a) keep the HIT
+  `ValidName /♯ ≈ᴳ` behind the facade (about 50 lines: the former `Doctrine.Quotient` carrier
+  block, R♯ by `lowerNull`, carrier identity `Ω♯`-valued through P6's `stable≡Q`); it gives no
+  `isSheaf (ℓ-suc ℓ) Carrier`, which `ExtensionModel`, `GroundEmbedding`, `K11.LGeneric`,
+  `OrdinaryQuotient` and geology consume; (b) replace the extension's `describes` by extraction of
+  formula-defined, uniquely existing sets obtained through the forcing theorem and fullness
+  (mixing), if every consumer of `describesQ` uses `extracts` only on formula predicates (not
+  checked); (c) a ground hypothesis of predicate separation, which by the argument above makes every
+  generic over an atomless order contradictory.
+
+- announced: Forcing.Collection
+- announced: Forcing.EntryInduction
+- announced: Forcing.ParameterSyntax
+- announced: Forcing.Foundation
+- announced: Forcing.OrdinaryTheory
+- announced: Forcing.OrdinaryOperations
+- announced: Forcing.BoundedInduction
+- announced: Forcing.OrdinaryNaturals
+- announced: Forcing.SetFunctions
+- announced: Forcing.ProductBounds
+- announced: Forcing.DefinableRecursion
+- announced: Forcing.OrdinaryOrdinals
+- announced: Forcing.BoundedRecursion
+- announced: Forcing.TransitiveHull
+- announced: Forcing.OrdinalRanks
+- announced: Forcing.GroundHierarchy (was Geology.GroundHierarchy)
+
+## Route-2 lane B2 log
+
+Phase 2 (2026-10-13): the 124 modules of `route2-forcing/nonabove.txt`. All 124 check (`check.py` under
+`timeout 300`, one process, `--safe`), started in dependency order as lane A announced the ordinary
+library. No module of the list mentions `NullResizing`, `Base.ResizedLEM`, `Base.InternalLEM`,
+`sheafTruth`, `ClassicalSheaf`, `SheafQuotient`, `open Connectives`, `Dec`, `lem`, a postulate, a hole, a
+pragma or `trustMe` (grep). The only strong-form names are at the `src` boundary of the L instances
+(decision 82): `Ω♯⁺ ℓ` for the predicate of `L.InjectionComposition.Relation` in
+`K15.InjectionComparison`, and `∣_∣♯`, `map♯`, `recΩ`, `rec♯` on strong data that `src` supplies and
+consumes there.
+
+Edits beyond the codemod, by kind (count of modules):
+
+- `src` G1 signatures, `(stableTruth _)` after the structure: `Renaming.Sat` (`Compatibility.CardinalSyntax`),
+  `⊨-map` (`Forcing.{Fibers, FiniteInduction, CoverBounds}`), `⊨-map`, `embed-⊨`, `⊨-abs`
+  (`K11.LSkolemHull`): 5.
+- `byCases≡ isSetS describes` (codemod defect) to `byCases≡ (stable≡ reflect realize)` (decision 68):
+  `Forcing.CCCFibers`, 1.
+- `Forcing.StrongTheory`: the membership-induction predicate is null at `ℓ` by `stable→null ℓ … (stable …)`
+  (a stable truth value is null at every level); `hasChoice` reads `src`'s new choice field, whose cells
+  are `∃!ˢ` truth values rather than contractible fibres: 1.
+- L instances at the `src` boundary (decision 82): opaque stable atoms through `∈→ ∈← ≈→ ≈←`, strong
+  membership of `V♯` written `⟨ x ∈ y ⟩♯`, `IsOrd` from `V.Ordinal`, `strong→weak` on `src` outputs,
+  `stable∈` or `stable∃L ds` where a strong target must be produced from a weak input, the stable
+  records `L⊨Basic Ω♯r` (`extensional`, `numeral-zero`, `numeral-suc`) and `L.Model.agree ds Ω♯r`
+  where the strong `src` lemma has a stable counterpart: `K10.{LCollection, LOrdinaryZFC}`,
+  `K11.{LSkolemHull, LCountableTransitive}`, `K15.{OrdinalComparison, PairComparison,
+  OmegaPowerComparison, InjectionComparison, LOmegaContinuum, LContinuum}`: 10.
+- Statement changes (all in L instances, no consumer outside the module except as noted):
+  - `K15.OrdinalComparison.ord-agrees`: right side `IsOrdₚ (fst α) , stable→null (ℓ-suc ℓ) _
+    (stableIsOrd (fst α))` (was `nullIsOrd`, a level-`ℓ` nullness that no longer fits `Ω♯ (ℓ-suc ℓ)`).
+  - `K15.InjectionComparison.Compare.injectable-to`: result `⟨ ¬¬♯ (Σ[ F ∶ S ] InjCode F a b) ⟩♯`
+    instead of the strong `InjL a b` (weak to strong is not free for this data); its only consumer
+    `cardinal-from` eliminates it into `⊥`.
+  - `K15.OmegaPowerComparison.isPowerSet-pins` keeps `⟨ p ≈ˢ 𝒫 a ⟩♯` (now opaque); its consumer
+    `K15.LOmegaContinuum.power-pin` reads it with `≈→`.
+  - `K11.LSkolemHull.choose`: `caseSheaf (fst (γ ⊨̄ ∃̇ matrix φ)) (describesL ds)` along the stable
+    truth value (design 3; the `nr` small copy `small` is gone); the enumeration's sheaf is
+    `isSheafΣnull (describesL ds) Hull`; `well-founded` runs `foundationL` on the strong relation
+    `λ y z → ⟨ fst y ∈ fst z ⟩♯`.
+  - `K11.LCountableTransitive`: `structure = 𝒮̄ᵥ ↾ (λ x → fst (x ∈ ground))` (was `𝒮̃ᵥ`, ill-typed
+    against its declared `Ω♯ (ℓ-suc ℓ)`); `describes = isSheafΣnull ds … (stable→null (ℓ-suc ℓ) _
+    (stable∈ x ground))` (was a level-`ℓ` sheaf under the level-`(ℓ+1)` type); `inverse-data` by
+    `sheaf→extraction` from the weak `embedding-onto` (opaque, as before).
+  - `K15.InjectionComparison.Repair.P` is a hand-built strong conjunction (`_∧_` with `null∧ ℓ`), the
+    predicate type `L.InjectionComposition.Relation` takes.
+
+Gate (`gate.py -n 2`, own interface removed, imports warm, minimum of two runs):
+
+| Module | Base s | New s | Ratio | Edits beyond the codemod |
+| --- | ---: | ---: | ---: | --- |
+| `Compatibility.CardinalSyntax` | 0.623 | 0.654 | 1.05 | `Renaming.Sat 𝒮 (stableTruth _) id` |
+| `Compatibility.CodedRelations` | 0.071 | 0.071 | 1.00 | codemod only |
+| `Compatibility.ContinuumSyntax` | 0.401 | 0.444 | 1.11 | codemod only |
+| `Compatibility.FiniteSyntax` | 0.092 | 0.092 | 1.00 | codemod only |
+| `Compatibility.OrdinaryTheory` | 0.075 | 0.074 | 0.99 | codemod only |
+| `K10.LCollection` | 0.065 | 0.072 | 1.11 | 82: `agree ds Ω♯r` both ways, `∈→`/`∈←`, `IsOrd` from `V.Ordinal` |
+| `K15.InjectionComparison` | 0.693 | 0.746 | 1.08 | 82: rewrite at the boundary; strong `Repair.P`; `stable∃L ds` in `from-injection`; `injectable-to` in `¬¬` form |
+| `K15.OmegaPowerComparison` | 0.152 | 0.151 | 0.99 | 82: `L⊨Basic Ω♯r` (`extensional`, `numeral-zero`, `numeral-suc`); `ω-specL` read through `∈→`/`∈←` |
+| `K15.OrdinalComparison` | 0.106 | 0.118 | 1.11 | 82: atoms through `∈→ ∈← ≈→ ≈←`; `ord-agrees` nullness by `stableIsOrd` |
+| `K15.PairComparison` | 0.142 | 0.166 | 1.17 | 82: atoms converted; strong membership targets by `stable∈` (local `rec∈`) |
+| `Compatibility.ChainConditions` | 0.074 | 0.087 | 1.18 | codemod only |
+| `Compatibility.MapSyntax` | 0.051 | 0.056 | 1.10 | codemod only |
+| `K11.LSkolemHull` | 0.486 | 0.447 | 0.92 | `choose` by `caseSheaf … (describesL ds)` (`small` gone); `⊨-map`/`embed-⊨`/`⊨-abs` with `stableTruth`; enumeration sheaf `describesL ds`; strong relation for `foundationL` |
+| `K15.LOmegaContinuum` | 0.465 | 0.473 | 1.02 | 82: `strong→weak` on `L⊨GCH`; `≈→` in `power-pin` |
+| `K11.LCountableTransitive` | 0.237 | 0.240 | 1.01 | 82: `𝒮̄ᵥ ↾`; `describes` from `ds`; `L⊨Basic` `extensional`; `inverse-data` by `sheaf→extraction` |
+| `Forcing.OrdinaryModelTransport` | 0.073 | 0.084 | 1.15 | codemod only |
+| `Forcing.StrongTheory` | 0.100 | 0.088 | 0.88 | induction predicate null at `ℓ` by `stable→null`; `hasChoice` from `src`'s `∃!ˢ` cells |
+| `Geology.PairProperties` | 0.181 | 0.182 | 1.01 | codemod only |
+| `Forcing.GroundOrdinals` | 0.186 | 0.206 | 1.11 | codemod only |
+| `Forcing.InternalBooleanFilter` | 0.240 | 0.266 | 1.11 | codemod only |
+| `Forcing.MinimalSelection` | 0.568 | 0.631 | 1.11 | codemod only |
+| `Forcing.RegularOpen` | 0.754 | 0.843 | 1.12 | codemod only |
+| `Forcing.WellOrderInduction` | 0.094 | 0.107 | 1.14 | codemod only |
+| `Geology.Relations` | 0.142 | 0.150 | 1.06 | codemod only |
+| `K10.LOrdinaryZFC` | 0.011 | 0.013 | 1.18 | 82: `reflect`/`realize` through `≈→`/`≈←` |
+| `Forcing.BoundedFunctionSyntax` | 0.206 | 0.212 | 1.03 | codemod only |
+| `Forcing.CanonicalPairOrder` | 1.053 | 1.255 | 1.19 | codemod only |
+| `Forcing.Cantor` | 0.179 | 0.204 | 1.14 | codemod only |
+| `Forcing.CardinalPredicateAlignment` | 0.277 | 0.301 | 1.09 | codemod only |
+| `Forcing.GroundNaturals` | 0.287 | 0.315 | 1.10 | codemod only |
+| `Forcing.InternalBooleanChains` | 0.332 | 0.354 | 1.07 | codemod only |
+| `Forcing.InternalBooleanExtension` | 0.426 | 0.461 | 1.08 | codemod only |
+| `Forcing.OrderPullback` | 0.309 | 0.358 | 1.16 | codemod only |
+| `Forcing.SubsetOrder` | 0.073 | 0.073 | 1.00 | codemod only |
+| `Geology.Uniqueness` | 0.124 | 0.122 | 0.98 | codemod only |
+| `Forcing.InternalBooleanDecision` | 0.457 | 0.498 | 1.09 | codemod only |
+| `Forcing.NameFamilies` | 0.191 | 0.199 | 1.04 | codemod only |
+| `Forcing.Mixing` | 0.472 | 0.538 | 1.14 | codemod only |
+| `Forcing.CheckRecursion` | 1.279 | 1.414 | 1.11 | codemod only |
+| `Forcing.Fibers` | 0.237 | 0.265 | 1.12 | `⊨-map 𝒮 (stableTruth _)` (1) |
+| `Forcing.FiniteDeletion` | 0.463 | 0.489 | 1.06 | codemod only |
+| `Forcing.NameMapRecursion` | 0.454 | 0.435 | 0.96 | codemod only |
+| `Forcing.OrdinalInjection` | 0.478 | 0.531 | 1.11 | codemod only |
+| `Forcing.OrdinaryChoice` | 0.552 | 0.644 | 1.17 | codemod only |
+| `Forcing.RecursionRange` | 0.184 | 0.208 | 1.13 | codemod only |
+| `Geology.Operations` | 0.471 | 0.452 | 0.96 | codemod only |
+| `Forcing.CheckProperties` | 0.208 | 0.232 | 1.12 | codemod only |
+| `Forcing.EnumerationStep` | 0.313 | 0.345 | 1.10 | codemod only |
+| `Forcing.InternalBooleanRecursion` | 0.467 | 0.512 | 1.10 | codemod only |
+| `Forcing.OmegaCardinal` | 0.379 | 0.391 | 1.03 | codemod only |
+| `Forcing.OrdinalSubsetCases` | 0.020 | 0.020 | 1.00 | codemod only |
+| `Forcing.OrdinaryFinite` | 0.272 | 0.295 | 1.08 | codemod only |
+| `Forcing.RelationFibers` | 0.185 | 0.205 | 1.11 | codemod only |
+| `Forcing.Uniformization` | 0.248 | 0.269 | 1.08 | codemod only |
+| `Forcing.WellOrderRecursion` | 0.073 | 0.073 | 1.00 | codemod only |
+| `Geology.Lexicographic` | 0.699 | 0.653 | 0.93 | codemod only |
+| `Forcing.CCCFibers` | 0.752 | 0.743 | 0.99 | `byCases≡ (stable≡ reflect realize)` (codemod defect) |
+| `Forcing.ChainConditionTransfer` | 0.220 | 0.264 | 1.20 | codemod only |
+| `Forcing.FiniteAvoidance` | 0.090 | 0.094 | 1.04 | codemod only |
+| `Forcing.FiniteInduction` | 0.184 | 0.203 | 1.10 | `⊨-map 𝒮 (stableTruth _)` (4) |
+| `Forcing.GreedyIndependent` | 0.496 | 0.532 | 1.07 | codemod only |
+| `Forcing.SurjectionBounds` | 0.104 | 0.109 | 1.05 | codemod only |
+| `Forcing.UnionBounds` | 0.595 | 0.654 | 1.10 | codemod only |
+| `Forcing.WellOrderCollapse` | 0.529 | 0.569 | 1.08 | codemod only |
+| `Geology.Codes` | 0.983 | 0.872 | 0.89 | codemod only |
+| `Geology.SimultaneousCover` | 2.289 | 2.206 | 0.96 | codemod only |
+| `Forcing.CoverBounds` | 0.212 | 0.230 | 1.08 | `⊨-map 𝒮 (stableTruth _)` (1) |
+| `Forcing.FiniteInitialOrder` | 0.218 | 0.214 | 0.98 | codemod only |
+| `Forcing.FinitePredicateAlignment` | 0.174 | 0.157 | 0.90 | codemod only |
+| `Forcing.FiniteUnions` | 0.477 | 0.487 | 1.02 | codemod only |
+| `Forcing.InitialOrderBounds` | 0.217 | 0.226 | 1.04 | codemod only |
+| `Forcing.OrderTypeFunctions` | 0.212 | 0.236 | 1.11 | codemod only |
+| `Forcing.OrdinaryInduction` | 0.031 | 0.031 | 1.00 | codemod only |
+| `Geology.CodeUniqueness` | 0.664 | 0.607 | 0.91 | codemod only |
+| `Forcing.CCCPossibleCover` | 0.175 | 0.177 | 1.01 | codemod only |
+| `Forcing.CheckForcing` | 0.560 | 0.602 | 1.07 | codemod only |
+| `Forcing.FiniteProducts` | 0.496 | 0.567 | 1.14 | codemod only |
+| `Forcing.InternalNameValues` | 0.274 | 0.261 | 0.95 | codemod only |
+| `Forcing.NameMapConstruction` | 0.663 | 0.591 | 0.89 | codemod only |
+| `Forcing.NameMapProperties` | 0.118 | 0.100 | 0.85 | codemod only |
+| `Forcing.OrdinalPredicateAlignment` | 0.169 | 0.149 | 0.88 | codemod only |
+| `Forcing.OrdinaryHartogs` | 0.536 | 0.566 | 1.06 | codemod only |
+| `Forcing.OrdinaryProfileAlignment` | 0.071 | 0.065 | 0.92 | codemod only |
+| `Forcing.PartialFunctions` | 0.668 | 0.690 | 1.03 | codemod only |
+| `Geology.SmallSets` | 3.516 | 3.476 | 0.99 | codemod only |
+| `Forcing.CCCDenseBound` | 0.073 | 0.076 | 1.04 | codemod only |
+| `Forcing.CheckMembership` | 0.249 | 0.261 | 1.05 | codemod only |
+| `Forcing.FiniteFunctionOrder` | 0.271 | 0.295 | 1.09 | codemod only |
+| `Forcing.OmegaProducts` | 0.112 | 0.117 | 1.04 | codemod only |
+| `Forcing.OrdinalCriteria` | 0.105 | 0.103 | 0.98 | codemod only |
+| `Forcing.OrdinalEnumeration` | 0.247 | 0.259 | 1.05 | codemod only |
+| `Forcing.OrdinarySemanticInvariants` | 0.349 | 0.331 | 0.95 | codemod only |
+| `Forcing.PartialMapAlignment` | 0.164 | 0.144 | 0.88 | codemod only |
+| `Geology.BoundedSets` | 0.124 | 0.101 | 0.81 | codemod only |
+| `Forcing.BoundedConstantMapping` | 0.025 | 0.026 | 1.04 | codemod only |
+| `Forcing.CheckSuccessors` | 0.206 | 0.228 | 1.11 | codemod only |
+| `Forcing.Cohen` | 0.150 | 0.156 | 1.04 | codemod only |
+| `Forcing.CountableBounds` | 0.081 | 0.084 | 1.04 | codemod only |
+| `Forcing.FiniteMapPresentation` | 0.382 | 0.361 | 0.95 | codemod only |
+| `Forcing.NaturalCriteria` | 0.145 | 0.150 | 1.03 | codemod only |
+| `Forcing.OrdinaryWellOrder` | 0.229 | 0.225 | 0.98 | codemod only |
+| `Geology.Candidate` | 0.055 | 0.049 | 0.89 | codemod only |
+| `Forcing.CohenCoordinates` | 0.558 | 0.643 | 1.15 | codemod only |
+| `Forcing.CountableInsert` | 0.140 | 0.145 | 1.04 | codemod only |
+| `Forcing.InternalBooleanUltrafilter` | 0.717 | 0.762 | 1.06 | codemod only |
+| `Forcing.MaximalAntichains` | 0.279 | 0.306 | 1.10 | codemod only |
+| `Forcing.OrdinaryCardinals` | 0.205 | 0.211 | 1.03 | codemod only |
+| `Forcing.PartialFunctionCCC` | 1.205 | 1.211 | 1.00 | codemod only |
+| `Geology.CandidateSyntax` | 3.071 | 2.815 | 0.92 | codemod only |
+| `Forcing.CCCEquivalence` | 0.339 | 0.345 | 1.02 | codemod only |
+| `Forcing.CohenCCC` | 0.055 | 0.052 | 0.95 | codemod only |
+| `Forcing.Continuum` | 0.470 | 0.472 | 1.00 | codemod only |
+| `Forcing.FirstHartogsProducts` | 0.115 | 0.117 | 1.02 | codemod only |
+| `Forcing.InternalBooleanSupplier` | 0.082 | 0.083 | 1.01 | codemod only |
+| `Geology.GroundCoding` | 1.572 | 1.422 | 0.90 | codemod only |
+| `Geology.Hessenberg` | 1.251 | 1.059 | 0.85 | codemod only |
+| `Forcing.BooleanOrderReflection` | 0.099 | 0.110 | 1.11 | codemod only |
+| `Forcing.HartogsProductObstructions` | 0.041 | 0.043 | 1.05 | codemod only |
+| `Forcing.OmegaContinuum` | 0.295 | 0.282 | 0.96 | codemod only |
+| `Geology.ClosurePoint` | 2.047 | 1.901 | 0.93 | codemod only |
+| `Geology.Regularity` | 0.707 | 0.683 | 0.97 | codemod only |
+| `Forcing.ContinuumPredicateAlignment` | 0.060 | 0.053 | 0.88 | codemod only |
+| `Forcing.GeneralizedContinuum` | 0.331 | 0.338 | 1.02 | codemod only |
+| `K15.LContinuum` | 0.562 | 0.566 | 1.01 | `describesL` import (79) |
+
+Every module passes its bound. Slice of the 124: 51.047 s against 50.311 s (1.015x); largest ratios
+`Forcing.ChainConditionTransfer` 1.20, `Forcing.CanonicalPairOrder` 1.19, `Compatibility.ChainConditions`
+1.18, `K10.LOrdinaryZFC` 1.18, all within the 0.3 s allowance. Measured in five runs while the other
+lane and another session held Agda slots.
+
+Open items:
+- Design decision 6 (`StrongTheory.FromModel` reads replacement from `isZFModel.hasReplacement` and
+  drops `collection` for it) is not applied: `Forcing.OrdinaryTheory.FromOperations` still takes
+  `collect`, so `FromModel` keeps its `collection` argument.
+- The open item above on the `src` syntax lemmas is settled by `src` G1 (`af9f7490`): the uses in
+  this list (five modules) pass `(stableTruth _)`.
+- Stopping point: the list is done. Nothing pending in lane B2 except what the gate table marks.

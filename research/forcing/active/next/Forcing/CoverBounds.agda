@@ -109,7 +109,7 @@ module FromTheory
   coverWithConstants ι φ J X κ μ indexed small covered = actual-cover-bound J X κ μ (mapFo ι φ) indexed
     (λ i hi D law → small i hi D (subst ⟨_⟩♯ (fiber-constant-reading ι φ X i D) law))
     (λ x hx → map¬¬ (λ { (i , hi , body) → i , hi ,
-      subst ⟨_⟩♯ (sym (⊨-map 𝒮 ι id φ (i ∷ x ∷ []))) body }) (covered x hx))
+      subst ⟨_⟩♯ (sym (⊨-map 𝒮 (stableTruth _) ι id φ (i ∷ x ∷ []))) body }) (covered x hx))
 
 module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 

@@ -21,7 +21,7 @@ open import Forcing.OrderTypeSyntax 𝒮 using ( Collapse )
 import Geology.PairProperties
 import Geology.Relations
 import Geology.GroundReflect
-import Geology.GroundHierarchy
+import Forcing.GroundHierarchy
 import Geology.Operations
 import Forcing.OrdinaryNaturals
 import Forcing.OrderTypeSyntax
@@ -33,7 +33,7 @@ open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   private module Reflections = Geology.GroundReflect.FromZFC 𝒮 model describes using ( module AtGeneric )
-  private module Hierarchy = Geology.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
+  private module Hierarchy = Forcing.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
   private module Ops = Geology.Operations.FromZFC 𝒮 model describes using ( carrier; image; image-law; image-below; converse; converse-law; converse-below; composite; composite-law; composite-below; membership; membership-law; membership-below; meet; meet-law; meet-below; restriction; restriction-law; restriction-below; cartesian )
   private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( successor )
 

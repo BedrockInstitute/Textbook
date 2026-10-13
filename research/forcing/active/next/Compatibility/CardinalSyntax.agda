@@ -30,7 +30,7 @@ open At S id using ( _⊨_ )
 iff : Ω → Ω → Ω
 iff P Q = (P ⇒̃ Q) ∧̃ (Q ⇒̃ P)
 
-module Ren = Sat 𝒮 id using ( Agrees; ⊨-rename )
+module Ren = Sat 𝒮 (stableTruth _) id using ( Agrees; ⊨-rename )
 open Ren using ( Agrees; ⊨-rename )
 
 infixr 11 _↔̇_

@@ -30,8 +30,8 @@ open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀�
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 private module Pure = At ⊥₀ (⊥₀-rec {A = S}) using ( _⊨_ )
 private module Literal = At S id using ( _⊨_ )
-private module Renaming = FOL.Manipulation.Renaming.Sat 𝒮 (⊥₀-rec {A = S}) using ( ⊨-rename )
-private module LiteralRenaming = FOL.Manipulation.Renaming.Sat 𝒮 id using ( ⊨-rename )
+private module Renaming = FOL.Manipulation.Renaming.Sat 𝒮 (stableTruth _) (⊥₀-rec {A = S}) using ( ⊨-rename )
+private module LiteralRenaming = FOL.Manipulation.Renaming.Sat 𝒮 (stableTruth _) id using ( ⊨-rename )
 private module Syntax = Forcing.AxiomSyntax using ( choice; collection; empty; extensionality; foundation; infinity; pairing; power; replacement; separation; union; zf )
 open Pure using ( _⊨_ )
 
@@ -62,7 +62,7 @@ unaryFormula φ γ = unary (mapFo ⊥₀-rec φ) γ
 unaryFormula-reading : ∀ {n} (φ : PureFormula (suc n)) (γ : Vec S n) (x : S)
   → Literal._⊨_ (x ∷ []) (unaryFormula φ γ) ≡ ((x ∷ γ) ⊨ φ)
 unaryFormula-reading φ γ x = unary-reading (mapFo ⊥₀-rec φ) γ x
-  ∙ ⊨-map 𝒮 ⊥₀-rec id φ (x ∷ γ)
+  ∙ ⊨-map 𝒮 (stableTruth _) ⊥₀-rec id φ (x ∷ γ)
 
 binaryFormula : ∀ {n} → PureFormula (2 + n) → Vec S n → Formula S 2
 binaryFormula φ γ = binary (mapFo ⊥₀-rec φ) γ
@@ -70,7 +70,7 @@ binaryFormula φ γ = binary (mapFo ⊥₀-rec φ) γ
 binaryFormula-reading : ∀ {n} (φ : PureFormula (2 + n)) (γ : Vec S n) (y x : S)
   → Literal._⊨_ (y ∷ x ∷ []) (binaryFormula φ γ) ≡ ((y ∷ x ∷ γ) ⊨ φ)
 binaryFormula-reading φ γ y x = binary-reading (mapFo ⊥₀-rec φ) γ y x
-  ∙ ⊨-map 𝒮 ⊥₀-rec id φ (y ∷ x ∷ γ)
+  ∙ ⊨-map 𝒮 (stableTruth _) ⊥₀-rec id φ (y ∷ x ∷ γ)
 
 Separation : ∀ {n} → PureFormula (suc n) → Vec S n → Ω♯ (ℓ-suc ℓ)
 Separation φ γ = ∀̃[ a ∶ S ] ∃̄[ b ∶ S ] ∀̃[ x ∶ S ]

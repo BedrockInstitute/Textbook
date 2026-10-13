@@ -23,7 +23,7 @@ open import Geology.GroundCoding 𝒮 using ( CodingClosed )
 open import Forcing.OrdinaryTheory 𝒮 using ( OrdinaryZFC )
 open import Forcing.RecursionSyntax 𝒮 using ( Graph; Coverage; graphAt; graph-reading )
 open import Forcing.OrderTypeSyntax 𝒮 using ( coverageAt )
-open import Geology.GroundHierarchy 𝒮 using ( CumulativeStep; cumulativeStep; Layer )
+open import Forcing.GroundHierarchy 𝒮 using ( CumulativeStep; cumulativeStep; Layer )
 import Forcing.OrdinaryOrdinals
 import Forcing.OrdinaryOperations
 import Forcing.OrdinaryNaturals
@@ -36,7 +36,7 @@ import Forcing.SetFunctions
 import Forcing.OrdinaryInduction
 import Forcing.OrdinalRanks
 import Forcing.OrdinalSubsetCases
-import Geology.GroundHierarchy
+import Forcing.GroundHierarchy
 
 open import Forcing.Extraction 𝒮 using ( rec≡ )
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
@@ -119,7 +119,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
   private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model describes using ( member-ordinal; successor-ordinal )
   private module Naturals = Forcing.OrdinaryNaturals.FromZFC 𝒮 model describes using ( successor; successor-spec; successor-law; successor-unique )
   private module Induction = Forcing.BoundedInduction.FromZFC 𝒮 model describes using ( formula-induction )
-  private module Hierarchy = Geology.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
+  private module Hierarchy = Forcing.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
   private module SetsAll = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasSeparation; hasUnion )
   private module Graphs = Forcing.GraphOperations.WithOperations 𝒮 equality-reflects equality-realizes SetsAll.hasPair SetsAll.hasSeparation SetsAll.hasUnion using ( range; range-reading; entry-range; union; union-reading; insert; insert-reading )
   private module Hart = Forcing.OrdinaryHartogs.FromZFC 𝒮 model describes using ( hartogs; hartogs-law; hartogs-unique )

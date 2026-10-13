@@ -17,7 +17,7 @@ open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀�
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open At S id using ( _⊨_ )
-private module Renaming = FOL.Manipulation.Renaming.Sat 𝒮 id using ( ⊨-rename )
+private module Renaming = FOL.Manipulation.Renaming.Sat 𝒮 (stableTruth _) id using ( ⊨-rename )
 
 memberIndex : Fin 1 → Fin 2
 memberIndex zero = zero

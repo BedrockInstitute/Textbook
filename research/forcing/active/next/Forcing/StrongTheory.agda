@@ -7,9 +7,9 @@ open import FOL.ZFStructure using ( ZFStructure )
 module Forcing.StrongTheory {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import FOL.ZFStructure using ( stableTruth; module TruthView )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; stable→null )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
-open import FOL.ZFModel 𝒮 stableTruth using ( isZFCModel; ℩; ℩-spec )
+open import FOL.ZFModel 𝒮 stableTruth using ( isZFCModel; ℩; ℩-spec; ∃!ˢ )
 open import Forcing.Collection 𝒮 using ( HasCollection )
 open import Forcing.Extraction 𝒮 using ( rec≡ )
 import Forcing.EntryInduction
@@ -18,7 +18,7 @@ import Forcing.Infinity
 import Forcing.Choice
 import Forcing.OrdinaryTheory
 open import Base.SheafAccessibility using ( module Sheafified )
-open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; ∣_∣¬¬; map¬¬ )
+open import Forcing.Stable using ( _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; ¬¬♯; ∣_∣¬¬; map¬¬; stable )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open At S id using ( _⊨_ )
@@ -38,7 +38,7 @@ module FromModel
 
   membership-induction : Induction.MembershipInduction
   membership-induction φ = Sheafified.induction (TruthView._∈ᵗ_ 𝒮 (stableTruth _)) ℓ Strong.foundation
-    (λ t → fst ((t ∷ []) ⊨ φ)) (λ t → snd ((t ∷ []) ⊨ φ))
+    (λ t → fst ((t ∷ []) ⊨ φ)) (λ t → stable→null ℓ (fst ((t ∷ []) ⊨ φ)) (stable ((t ∷ []) ⊨ φ)))
 
   private module Minimal = Foundation.WithInduction membership-induction using ( hasFoundation )
   private module Chain = Infinity.WithChain reflect realize Strong.numeral Strong.numeral-zero Strong.numeral-suc Strong.ω (℩-spec Strong.hasInfinity) using ( hasInfinity )
@@ -52,19 +52,15 @@ module FromModel
     overlap-equal a b ha hb = rec≡ reflect realize
       (λ { (x , hx , hy) → reflect a b (disjoint a ha b hb x hx hy) })
 
-    convert : Σ[ C ∶ S ] ((a : S) → ⟨ a ∈ˢ A ⟩♯
-        → isContr (Σ[ x ∶ S ] ⟨ x ∈ˢ Strong._∩_ C a ⟩♯))
+    convert : Σ[ C ∶ S ] ((a : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ ∃!ˢ (λ x → x ∈ˢ Strong._∩_ C a) ⟩♯)
       → Σ[ C ∶ S ] ⟨ Choice.Transversal A C ⟩♯
-    convert (C , fibers) = C , cell
+    convert (C , cells) = C , cell
       where
       cell : (a : S) → ⟨ a ∈ˢ A ⟩♯ → ⟨ ∃̄[ x ∶ S ] ((x ∈ˢ C) ∧̃ (x ∈ˢ a))
         ∧̃ (∀̃[ y ∶ S ] ((y ∈ˢ C) ∧̃ (y ∈ˢ a)) ⇒̃ (y ≈ˢ x)) ⟩♯
-      cell a ha = ∣ fst (fst fiber) ,
-        subst ⟨_⟩♯ (Strong.∩-spec C a (fst (fst fiber))) (snd (fst fiber)) ,
-        (λ y hy → realize y (fst (fst fiber))
-          (sym (cong fst (snd fiber
-            (y , subst ⟨_⟩♯ (sym (Strong.∩-spec C a y)) hy))))) ∣¬¬
-        where fiber = fibers a ha
+      cell a ha = map¬¬ (λ { (x , hx) → x , subst ⟨_⟩♯ (Strong.∩-spec C a x) hx
+          , λ y hy → snd (cells a ha) y x (subst ⟨_⟩♯ (sym (Strong.∩-spec C a y)) hy , hx) })
+        (fst (cells a ha))
 
   modelsZF : Theory.ModelsZF
   modelsZF = Operations.modelsZF

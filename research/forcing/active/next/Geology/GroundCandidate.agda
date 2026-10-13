@@ -42,7 +42,7 @@ import Forcing.RecursionSyntax
 import Geology.PairProperties
 import Geology.Relations
 import Geology.BoundedSets
-import Geology.GroundHierarchy
+import Forcing.GroundHierarchy
 import Geology.GroundReflect
 import Geology.GroundClosure
 import Geology.SmallForcing
@@ -55,7 +55,7 @@ open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
 
   open OrdinaryZFC model using ( equality-reflects; equality-realizes )
-  private module Hierarchy = Geology.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
+  private module Hierarchy = Forcing.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
   private module Ops = Geology.Operations.FromZFC 𝒮 model describes using ( cartesian; cartesian-reading; meet; meet-law; meet-below )
   private module Ordinals = Forcing.OrdinaryOrdinals.FromZFC 𝒮 model describes using ( member-ordinal; trichotomy )
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair; hasPower; hasSeparation; hasUnion )

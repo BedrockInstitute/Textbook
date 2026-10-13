@@ -18,11 +18,13 @@ open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs )
 import FOL.Coding
 import FOL.Semantics
 import K11.Elementarity
+open import V.Description using ( ∈→ )
+open import V.Hierarchy {ℓ} using ( _∈_ )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; isSheafL; _⊨̄_ )
+open import K10.LDescribes {ℓ} Ω♯r using ( describesL )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; foundationL )
 open import K11.LWitness {ℓ} ds Ω♯r using ( select )
 open import K11.NatCoding
-open import Cubical.Foundations.Equiv using ( invEq; equivFun )
 open import Cubical.Data.Nat using ( isSetℕ )
 open import Cubical.Data.Vec using ( replicate; _++_ )
 open import Forcing.Stable using ( ⊥̃; ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬ )
@@ -68,9 +70,6 @@ private
     ∙ cong (mapFo down) (Coding.⌜⌝-inj (mapFo up φ) (mapFo up ψ) (cong up p))
     ∙ lowerFo ψ
 
-  small : (Q : Ω♯ (ℓ-suc ℓ)) → Σ[ R ∶ hProp ℓ ] (⟨ Q ⟩♯ ≃ ⟨ R ⟩)
-  small Q = nr (Q .fst) (Q .snd)
-
   map-concat : ∀ {ℓa ℓb} {A : Type ℓa} {B : Type ℓb} {n m}
     (f : A → B) (xs : Vec A n) (ys : Vec A m)
     → map f (xs ++ ys) ≡ map f xs ++ map f ys
@@ -89,15 +88,15 @@ module FromSeed (seed : ℕ → S) where
   matrix = mapFo seed
 
   choose : ∀ {n} → Formula ℕ (suc n) → Vec S n → S
-  choose φ γ = caseSheaf (small (γ ⊨̄ ∃̇ matrix φ) .fst) isSheafL
-    (λ h → fst (select (matrix φ) γ (invEq (small (γ ⊨̄ ∃̇ matrix φ) .snd) h))) (λ _ → seed zero)
+  choose φ γ = caseSheaf (fst (γ ⊨̄ ∃̇ matrix φ)) (describesL ds)
+    (λ h → fst (select (matrix φ) γ h)) (λ _ → seed zero)
 
   choose-spec : ∀ {n} (φ : Formula ℕ (suc n)) (γ : Vec S n)
     → ⟨ γ ⊨̄ ∃̇ matrix φ ⟩♯
     → ⟨ (choose φ γ ∷ γ) ⊨̄ matrix φ ⟩♯
   choose-spec φ γ h = subst (λ x → ⟨ (x ∷ γ) ⊨̄ matrix φ ⟩♯)
-    (sym (caseSheaf-yes (small (γ ⊨̄ ∃̇ matrix φ) .fst) isSheafL _ _ (equivFun (small (γ ⊨̄ ∃̇ matrix φ) .snd) h)))
-    (snd (select (matrix φ) γ _))
+    (sym (caseSheaf-yes (fst (γ ⊨̄ ∃̇ matrix φ)) (describesL ds) _ _ h))
+    (snd (select (matrix φ) γ h))
 
   apply : (n : ℕ) → ℕ → Vec S n → S
   apply n c γ = Decoder.Into.decode (code n) (code-inj n) isSheafL (λ φ → choose φ γ) (seed zero) c
@@ -143,7 +142,7 @@ module FromSeed (seed : ℕ → S) where
   element : Tree → Carrier
   element t = value t , ∣ t , refl ∣¬¬
 
-  private module Enumeration = Decoder.Into encodeTree encodeTree-inj (isSheafΣnull isSheafL (λ x → fst (Hull x)) (λ x → snd (Hull x))) element (element (leaf zero)) using ( decode; decode-encode )
+  private module Enumeration = Decoder.Into encodeTree encodeTree-inj (isSheafΣnull (describesL ds) (λ x → fst (Hull x)) (λ x → snd (Hull x))) element (element (leaf zero)) using ( decode; decode-encode )
 
   enumeration : ℕ → Carrier
   enumeration = Enumeration.decode
@@ -190,8 +189,8 @@ module FromSeed (seed : ℕ → S) where
     where
     path : ∀ {n} (ψ : Formula (⊥* {ℓ-zero}) n) (δ : Vec S n)
       → (δ ⊨̄ matrix (embed ψ)) ≡ SemL.At._⊨_ _ ⊥*-rec δ ψ
-    path ψ δ = ⊨-map 𝒮̄ʟ seed (λ x → x) (embed ψ) δ
-      ∙ embed-⊨ 𝒮̄ʟ seed ψ δ
+    path ψ δ = ⊨-map 𝒮̄ʟ (stableTruth _) seed (λ x → x) (embed ψ) δ
+      ∙ embed-⊨ 𝒮̄ʟ (stableTruth _) seed ψ δ
       ∙ cong (λ ι → SemL.At._⊨_ _ ι δ ψ) (funExt (λ ()))
 
   module At {ℓc} (K : Type ℓc) (ι : K → Carrier) where
@@ -222,7 +221,7 @@ module FromSeed (seed : ℕ → S) where
           ≡ SemL.At._⊨_ K ιᴸ (x ∷ map fst γ) φ
       body-path x = cong
         (λ δ → SemL.At._⊨_ _ ⊥*-rec (x ∷ δ) (absFo φ)) parameters-path
-        ∙ sym (⊨-abs 𝒮̄ʟ ιᴸ φ (x ∷ map fst γ))
+        ∙ sym (⊨-abs 𝒮̄ʟ (stableTruth _) ιᴸ φ (x ∷ map fst γ))
 
     private module E = C.FromWitness witnesses using ( agree )
     private module SemH = FOL.Semantics structure (stableTruth _) using ( module At )
@@ -236,7 +235,7 @@ module FromSeed (seed : ℕ → S) where
       → ⟨ SemH.At._⊨_ K ι γ φ ⟩♯
     transfer φ γ = subst ⟨_⟩♯ (sym (elementary φ γ))
 
-  private module WL = Sheafified (TruthView._∈ᵗ_ 𝒮̄ʟ (stableTruth _)) ℓ using ( induction )
+  private module WL = Sheafified (λ (y z : S) → ⟨ fst y ∈ fst z ⟩♯) ℓ using ( induction )
   private module WH = Sheafified (TruthView._∈ᵗ_ structure (stableTruth _)) ℓ using ( WellFounded♯; Acc♯; acc; isPropAcc♯; nullAcc♯ )
 
   well-founded : WH.WellFounded♯
@@ -246,7 +245,7 @@ module FromSeed (seed : ℕ → S) where
     Z y = ((h : ⟨ Hull y ⟩♯) → WH.Acc♯ (y , h)) , isPropΠ λ _ → WH.isPropAcc♯
     nullZ : (y : S) → _
     nullZ y P d f h = WH.nullAcc♯ (y , h) P d λ p → f p h
-    step : (y : S) → ((z : S) → TruthView._∈ᵗ_ 𝒮̄ʟ (stableTruth _) z y → ⟨ Z z ⟩) → ⟨ Z y ⟩
-    step y IH h = WH.acc (λ z z∈ → IH (fst z) z∈ (snd z))
+    step : (y : S) → ((z : S) → ⟨ fst z ∈ fst y ⟩♯ → ⟨ Z z ⟩) → ⟨ Z y ⟩
+    step y IH h = WH.acc (λ z z∈ → IH (fst z) (∈→ z∈) (snd z))
 
 module Canonical = FromSeed (λ _ → ∅ʟ)

@@ -39,7 +39,7 @@ import Forcing.OrderTypeFunctions
 import Geology.Codes
 import Geology.CodeUniqueness
 import Geology.Lexicographic
-import Geology.GroundHierarchy
+import Forcing.GroundHierarchy
 open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
@@ -96,7 +96,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
   private module Witnesses = Geology.CodeUniqueness.FromZFC 𝒮 model describes using ( canonical; canonical-on; canonical-order )
   private module Decoding = Geology.Codes.FromZFC 𝒮 model describes using ( module OnOrdinal )
   private module Lex = Geology.Lexicographic.FromZFC 𝒮 model describes using ( module OnOrder )
-  private module Hierarchy = Geology.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
+  private module Hierarchy = Forcing.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
 
   private
     absurd : {A : Type ℓ} → ⟨ ⊥̃ {ℓ} ⟩♯ → A

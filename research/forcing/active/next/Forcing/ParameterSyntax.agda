@@ -172,5 +172,5 @@ module Semantics {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) 
   parameterize : ∀ {κ} {K : Type κ} {n} (ι : K → S) (φ : Formula K n) → Parameters ι φ
   parameterize ι φ with formula (mapFo ι φ)
   ... | formula-presentation m δ ψ decode = parameters m δ (pureFormula ψ) (λ γ →
-    formula-reading ψ γ δ ∙ sym (⊨-map 𝒮 (λ i → lookup i δ) id ψ γ)
-      ∙ cong (λ χ → Literal._⊨_ γ χ) decode ∙ ⊨-map 𝒮 ι id φ γ)
+    formula-reading ψ γ δ ∙ sym (⊨-map 𝒮 (stableTruth _) (λ i → lookup i δ) id ψ γ)
+      ∙ cong (λ χ → Literal._⊨_ γ χ) decode ∙ ⊨-map 𝒮 (stableTruth _) ι id φ γ)

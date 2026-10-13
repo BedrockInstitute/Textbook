@@ -5,21 +5,25 @@ open import Base.Resizing using ( Ω♯Resizing )
 
 module K15.PairComparison {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
-open import FOL.ZFStructure using ( ZFStructure; stableTruth; module TruthView )
-open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
-open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality )
+open import FOL.ZFStructure using ( ZFStructure )
+open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∣_∣♯ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; extensionality )
+open import V.Description using ( ∈→; ∈←; ≈→; ≈←; stable∈ )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_⁆s; singl→; singl←; ⁅_,_⁆; pair→; pair←; pair-singleton )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; isL-trans )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( pairʟ; pairʟ-fst )
-open import Forcing.Stable using ( _∨̄_; rec¬¬; ∣_∣¬¬; map¬¬ )
+open import Forcing.Stable using ( ¬¬♯; _∨̄_; rec¬¬; ∣_∣¬¬; map¬¬; absurd¬¬; strong→weak )
 
-open ZFStructure 𝒮̄ʟ using ( S )
-open TruthView 𝒮̃ᵥ (stableTruth V♯) using ( _∈ᵗ_ )
+open ZFStructure 𝒮̄ʟ using ( S; _∈ˢ_ )
 
 open import Compatibility.CardinalSyntax 𝒮̄ʟ using ( isSingleton; isPair; isKPair )
 
-member : (p : S) (w : V♯) → w ∈ᵗ fst p → S
+private
+  rec∈ : ∀ {ℓx} {X : Type ℓx} (w a : V♯) → (X → ⟨ w ∈ a ⟩♯) → ⟨ ¬¬♯ X ⟩♯ → ⟨ w ∈ a ⟩♯
+  rec∈ w a f nn = stable∈ w a λ k → absurd¬¬ (λ x → k (f x)) nn
+
+member : (p : S) (w : V♯) → ⟨ w ∈ fst p ⟩♯ → S
 member p w h = w , isL-trans h (snd p)
 
 pairS : S → S → S
@@ -36,57 +40,61 @@ sglS-fst x = pairʟ-fst x x ∙ pair-singleton (fst x)
 
 singleton-shape : (t x : S) → ⟨ isSingleton t x ⟩♯ → fst t ≡ ⁅ fst x ⁆s
 singleton-shape t x (x∈t , uniq) = extensionality (fst t) ⁅ fst x ⁆s
-  (λ w h → singl← (uniq (member t w h) h))
-  (λ w h → subst (_∈ᵗ fst t) (sym (singl→ h)) x∈t)
+  (λ w h → singl← (≈→ (uniq (member t w h) (∈← h))))
+  (λ w h → subst (λ v → ⟨ v ∈ fst t ⟩♯) (sym (singl→ h)) (∈→ x∈t))
 
 shape-singleton : (t x : S) → fst t ≡ ⁅ fst x ⁆s → ⟨ isSingleton t x ⟩♯
 shape-singleton t x e =
-    subst (fst x ∈ᵗ_) (sym e) (singl← refl)
-  , (λ u u∈ → singl→ (subst (fst u ∈ᵗ_) e u∈))
+    ∈← (subst (λ v → ⟨ fst x ∈ v ⟩♯) (sym e) (singl← refl))
+  , (λ u u∈ → ≈← (singl→ (subst (λ v → ⟨ fst u ∈ v ⟩♯) e (∈→ u∈))))
 
 pair-shape : (t x y : S) → ⟨ isPair t x y ⟩♯ → fst t ≡ ⁅ fst x , fst y ⁆
 pair-shape t x y (x∈t , y∈t , alt) = extensionality (fst t) ⁅ fst x , fst y ⁆
-  (λ w h → pair← (alt (member t w h) h))
-  (λ w h → rec¬¬ (w ∈ fst t)
-    (⊎-rec (λ e → subst (_∈ᵗ fst t) (sym e) x∈t) (λ e → subst (_∈ᵗ fst t) (sym e) y∈t)) (pair→ h))
+  (λ w h → rec∈ w ⁅ fst x , fst y ⁆ (λ c → pair← ∣ ⊎-rec (λ e → inl (≈→ e)) (λ e → inr (≈→ e)) c ∣♯)
+    (alt (member t w h) (∈← h)))
+  (λ w h → rec∈ w (fst t)
+    (⊎-rec (λ e → subst (λ v → ⟨ v ∈ fst t ⟩♯) (sym e) (∈→ x∈t))
+           (λ e → subst (λ v → ⟨ v ∈ fst t ⟩♯) (sym e) (∈→ y∈t)))
+    (strong→weak (pair→ h)))
 
 shape-pair : (t x y : S) → fst t ≡ ⁅ fst x , fst y ⁆ → ⟨ isPair t x y ⟩♯
 shape-pair t x y e =
-    subst (fst x ∈ᵗ_) (sym e) (pair← ∣ inl refl ∣¬¬)
-  , subst (fst y ∈ᵗ_) (sym e) (pair← ∣ inr refl ∣¬¬)
-  , (λ u u∈ → pair→ (subst (fst u ∈ᵗ_) e u∈))
+    ∈← (subst (λ v → ⟨ fst x ∈ v ⟩♯) (sym e) (pair← ∣ inl refl ∣♯))
+  , ∈← (subst (λ v → ⟨ fst y ∈ v ⟩♯) (sym e) (pair← ∣ inr refl ∣♯))
+  , (λ u u∈ → map¬¬ (⊎-rec (λ q → inl (≈← q)) (λ q → inr (≈← q)))
+      (strong→weak (pair→ (subst (λ v → ⟨ fst u ∈ v ⟩♯) e (∈→ u∈)))))
 
-sgl∈p : (p x y : S) → ⟨ isKPair p x y ⟩♯ → ⁅ fst x ⁆s ∈ᵗ fst p
-sgl∈p p x y h = subst (_∈ᵗ fst p) (sglS-fst x)
-  (h (sglS x) .snd ∣ inl (shape-singleton (sglS x) x (sglS-fst x)) ∣¬¬)
+sgl∈p : (p x y : S) → ⟨ isKPair p x y ⟩♯ → ⟨ ⁅ fst x ⁆s ∈ fst p ⟩♯
+sgl∈p p x y h = subst (λ v → ⟨ v ∈ fst p ⟩♯) (sglS-fst x)
+  (∈→ (h (sglS x) .snd ∣ inl (shape-singleton (sglS x) x (sglS-fst x)) ∣¬¬))
 
-pair∈p : (p x y : S) → ⟨ isKPair p x y ⟩♯ → ⁅ fst x , fst y ⁆ ∈ᵗ fst p
-pair∈p p x y h = subst (_∈ᵗ fst p) (pairS-fst x y)
-  (h (pairS x y) .snd ∣ inr (shape-pair (pairS x y) x y (pairS-fst x y)) ∣¬¬)
+pair∈p : (p x y : S) → ⟨ isKPair p x y ⟩♯ → ⟨ ⁅ fst x , fst y ⁆ ∈ fst p ⟩♯
+pair∈p p x y h = subst (λ v → ⟨ v ∈ fst p ⟩♯) (pairS-fst x y)
+  (∈→ (h (pairS x y) .snd ∣ inr (shape-pair (pairS x y) x y (pairS-fst x y)) ∣¬¬))
 
 pair-to-pr : (p x y : S) → ⟨ isKPair p x y ⟩♯ → fst p ≡ pr (fst x) (fst y)
 pair-to-pr p x y h = extensionality (fst p) (pr (fst x) (fst y)) to from
   where
-  to : (w : V♯) → w ∈ᵗ fst p → w ∈ᵗ pr (fst x) (fst y)
-  to w w∈ = rec¬¬ (w ∈ pr (fst x) (fst y))
-    (⊎-rec (λ s → pair← ∣ inl (singleton-shape (member p w w∈) x s) ∣¬¬)
-           (λ q → pair← ∣ inr (pair-shape (member p w w∈) x y q) ∣¬¬))
-    (h (member p w w∈) .fst w∈)
+  to : (w : V♯) → ⟨ w ∈ fst p ⟩♯ → ⟨ w ∈ pr (fst x) (fst y) ⟩♯
+  to w w∈ = rec∈ w (pr (fst x) (fst y))
+    (⊎-rec (λ s → pair← ∣ inl (singleton-shape (member p w w∈) x s) ∣♯)
+           (λ q → pair← ∣ inr (pair-shape (member p w w∈) x y q) ∣♯))
+    (h (member p w w∈) .fst (∈← w∈))
 
-  from : (w : V♯) → w ∈ᵗ pr (fst x) (fst y) → w ∈ᵗ fst p
-  from w w∈ = rec¬¬ (w ∈ fst p)
-    (⊎-rec (λ e → subst (_∈ᵗ fst p) (sym e) (sgl∈p p x y h))
-           (λ e → subst (_∈ᵗ fst p) (sym e) (pair∈p p x y h)))
-    (pair→ w∈)
+  from : (w : V♯) → ⟨ w ∈ pr (fst x) (fst y) ⟩♯ → ⟨ w ∈ fst p ⟩♯
+  from w w∈ = rec∈ w (fst p)
+    (⊎-rec (λ e → subst (λ v → ⟨ v ∈ fst p ⟩♯) (sym e) (sgl∈p p x y h))
+           (λ e → subst (λ v → ⟨ v ∈ fst p ⟩♯) (sym e) (pair∈p p x y h)))
+    (strong→weak (pair→ w∈))
 
 pr-to-pair : (p x y : S) → fst p ≡ pr (fst x) (fst y) → ⟨ isKPair p x y ⟩♯
 pr-to-pair p x y e t = fwd , bwd
   where
-  fwd : fst t ∈ᵗ fst p → ⟨ isSingleton t x ∨̄ isPair t x y ⟩♯
+  fwd : ⟨ t ∈ˢ p ⟩♯ → ⟨ isSingleton t x ∨̄ isPair t x y ⟩♯
   fwd t∈ = map¬¬ (⊎-rec (λ q → inl (shape-singleton t x q)) (λ q → inr (shape-pair t x y q)))
-    (pair→ (subst (fst t ∈ᵗ_) e t∈))
+    (strong→weak (pair→ (subst (λ v → ⟨ fst t ∈ v ⟩♯) e (∈→ t∈))))
 
-  bwd : ⟨ isSingleton t x ∨̄ isPair t x y ⟩♯ → fst t ∈ᵗ fst p
-  bwd = rec¬¬ (fst t ∈ fst p)
-    (⊎-rec (λ s → subst (fst t ∈ᵗ_) (sym e) (pair← ∣ inl (singleton-shape t x s) ∣¬¬))
-           (λ q → subst (fst t ∈ᵗ_) (sym e) (pair← ∣ inr (pair-shape t x y q) ∣¬¬)))
+  bwd : ⟨ isSingleton t x ∨̄ isPair t x y ⟩♯ → ⟨ t ∈ˢ p ⟩♯
+  bwd = rec¬¬ (t ∈ˢ p)
+    (⊎-rec (λ s → ∈← (subst (λ v → ⟨ fst t ∈ v ⟩♯) (sym e) (pair← ∣ inl (singleton-shape t x s) ∣♯)))
+           (λ q → ∈← (subst (λ v → ⟨ fst t ∈ v ⟩♯) (sym e) (pair← ∣ inr (pair-shape t x y q) ∣♯))))

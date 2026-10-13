@@ -8,7 +8,8 @@ module K15.LContinuum {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizi
 
 open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; isSheafL )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ )
+open import K10.LDescribes {ℓ} Ω♯r using ( describesL )
 open import Forcing.OrdinaryTheory 𝒮̄ʟ using ( OrdinaryZFC )
 open import Forcing.Continuum 𝒮̄ʟ using ( Continuum; continuumSentence )
 open import Forcing.OmegaContinuum 𝒮̄ʟ using ( OmegaContinuum; omegaContinuumSentence )

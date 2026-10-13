@@ -36,7 +36,7 @@ import Geology.Relations
 import Geology.GroundReflect
 import Geology.GroundClosure
 import Geology.SmallForcing
-import Geology.GroundHierarchy
+import Forcing.GroundHierarchy
 import Geology.CodeUniqueness
 import Geology.BoundedSets
 import Geology.GroundCoding
@@ -82,7 +82,7 @@ module FromZFC (model : OrdinaryZFC) (describes : isSheaf (ℓ-suc ℓ) S) where
   private module Sets = Forcing.OrdinaryOperations.FromZFC 𝒮 model describes using ( hasPair )
   private module Equality = Forcing.PairProperties.WithEquality 𝒮 equality-reflects equality-realizes using ( module WithPairing )
   private module Pairing = Equality.WithPairing Sets.hasPair using ( ordered; ordered-pair )
-  private module Hierarchy = Geology.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
+  private module Hierarchy = Forcing.GroundHierarchy.FromZFC 𝒮 model describes using ( module OnOrdinal )
   private module Closures = Geology.GroundClosure.FromZFC 𝒮 model describes using ( module AtGeneric )
   private module Witnesses = Geology.CodeUniqueness.FromZFC 𝒮 model describes using ( canonical; canonical-on; code-witnesses )
   private module Coding = Geology.GroundCoding.FromZFC 𝒮 model describes using ( module OnHierarchy )

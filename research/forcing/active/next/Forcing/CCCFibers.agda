@@ -18,6 +18,7 @@ open import Forcing.ChainCondition 𝒮 using ( Compatible; Antichain; PositiveS
 open import Forcing.FunctionSyntax 𝒮 using ( Function; Injection; Injective; CardinalLE )
 open import Forcing.OrdinaryTheory 𝒮 using ( ModelsZF; OrdinaryZFC )
 open import Forcing.Choice 𝒮 using ( HasChoice )
+open import Forcing.Extraction 𝒮 using ( stable≡ )
 import Forcing.AxiomSyntax
 import Forcing.OrdinaryOperations
 import Forcing.Uniformization
@@ -101,7 +102,7 @@ module FromTheory
 
         compatible-injective : (y v q r : S) → ⟨ Entry y q g ⟩♯ → ⟨ Entry v r g ⟩♯
           → ⟨ Compatible B R z q r ⟩♯ → y ≡ v
-        compatible-injective y v q r hy hv compatible = byCases≡ isSetS describes (y ≈ˢ v) (reflect y v) distinct
+        compatible-injective y v q r hy hv compatible = byCases≡ (stable≡ reflect realize) (y ≈ˢ v) (reflect y v) distinct
           where
           hq = chosen y q hy
           hr = chosen v r hv

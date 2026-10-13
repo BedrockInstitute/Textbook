@@ -6,13 +6,14 @@ open import V.Description using ( Description )
 
 module K15.LOmegaContinuum {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing ℓ) where
 
-open import FOL.ZFStructure using ( ZFStructure; stableTruth; module TruthView )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 import FOL.ZFModel
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-irrefl )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_; ∈-irrefl )
+open import V.Description using ( ≈→ )
 open import V.Constructions {ℓ} Ω♯r using ( ω )
-open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; IsOrd; L≡ )
-open import V.Ordinal {ℓ} Ω♯r using ( ω-ord )
+open import L.Constructible {ℓ} Ω♯r using ( 𝒮̄ʟ; L≡ )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ω-ord )
 open import L.Cardinal {ℓ} Ω♯r public using ( IsCardinalL; InjL; SuccCardL )
 open import L.Axioms.Infinity {ℓ} Ω♯r using ( ωʟ )
 open import L.Model {ℓ} using ( L⊨ZF )
@@ -26,10 +27,9 @@ import K15.PairComparison
 import K15.OrdinalComparison
 import K15.InjectionComparison
 import K15.OmegaPowerComparison
-open import Forcing.Stable using ( _∧̃_; map¬¬ )
+open import Forcing.Stable using ( _∧̃_; map¬¬; strong→weak )
 
 open ZFStructure 𝒮̄ʟ using ( S )
-open TruthView 𝒮̃ᵥ (stableTruth V♯) using ( _∈ᵗ_ )
 
 module ModelL = FOL.ZFModel 𝒮̄ʟ stableTruth using ( module isZFModel; isZFModel )
 
@@ -60,20 +60,20 @@ gch = L⊨GCH
 ωʟ-ord : IsOrd (fst ωʟ)
 ωʟ-ord = subst IsOrd (sym ωʟ-fst) ω-ord
 
-ωʟ-infinite : fst ωʟ ∈ᵗ ω → ⊥₀
-ωʟ-infinite h = ∈-irrefl ω (subst (_∈ᵗ ω) ωʟ-fst h)
+ωʟ-infinite : ⟨ fst ωʟ ∈ ω ⟩♯ → ⊥₀
+ωʟ-infinite h = ∈-irrefl ω (subst (λ v → ⟨ v ∈ ω ⟩♯) ωʟ-fst h)
 
 omega-pin : (w : S) → ⟨ isOmega w ⟩♯ → w ≡ ωʟ
 omega-pin w h = L≡ {w} {ωʟ} (isOmega-pins w h ∙ sym ωʟ-fst)
 
 power-pin : (q a : S) → ⟨ isPowerSet q a ⟩♯ → q ≡ 𝒫 a
-power-pin q a h = L≡ {q} {𝒫 a} (isPowerSet-pins q a h)
+power-pin q a h = L≡ {q} {𝒫 a} (≈→ (isPowerSet-pins q a h))
 
 Target : S → S → Ω
 Target κ p = ⋁ S (λ d → (isSuccCardinal d κ) ∧̃ ((injectable p d) ∧̃ (injectable d p)))
 
-translate : (κ : S) → IsOrd (fst κ) → IsCardinalL κ → (fst κ ∈ᵗ ω → ⊥₀) → ⟨ Target κ (𝒫 κ) ⟩♯
-translate κ oκ card infinite = map¬¬ step (gch κ oκ card infinite)
+translate : (κ : S) → IsOrd (fst κ) → IsCardinalL κ → (⟨ fst κ ∈ ω ⟩♯ → ⊥₀) → ⟨ Target κ (𝒫 κ) ⟩♯
+translate κ oκ card infinite = map¬¬ step (strong→weak (gch κ oκ card infinite))
   where
   step : Σ[ δ ∶ S ] (SuccCardL δ κ × InjL (𝒫 κ) δ × InjL δ (𝒫 κ))
        → Σ[ d ∶ S ] ⟨ (isSuccCardinal d κ) ∧̃ ((injectable (𝒫 κ) d) ∧̃ (injectable d (𝒫 κ))) ⟩♯
@@ -93,8 +93,8 @@ L-gchω card w p (w-omega , p-power) =
   w-card : IsCardinalL w
   w-card = subst IsCardinalL (sym w≡ωʟ) card
 
-  w-infinite : fst w ∈ᵗ ω → ⊥₀
-  w-infinite = subst (λ t → fst t ∈ᵗ ω → ⊥₀) (sym w≡ωʟ) ωʟ-infinite
+  w-infinite : ⟨ fst w ∈ ω ⟩♯ → ⊥₀
+  w-infinite = subst (λ t → ⟨ fst t ∈ ω ⟩♯ → ⊥₀) (sym w≡ωʟ) ωʟ-infinite
 
   p≡𝒫w : p ≡ 𝒫 w
   p≡𝒫w = power-pin p w p-power
