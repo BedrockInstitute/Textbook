@@ -241,6 +241,25 @@ def evidence_documents(modules) -> list[Path]:
     return [path for module in sorted(seen) for path in available[module]]
 
 
+def prune_compiler_documents(modules) -> list[Path]:
+    """Remove highlighted documents of modules outside the current module set.
+
+    Agda never deletes the output of a chapter that has since been removed or
+    renamed. The current set is the link closure of the present chapters, which
+    contains every module the compiler documents for them: each import is a
+    link. Only module documents in the compiler output directory are removed.
+    """
+    reachable = set(evidence_documents(modules))
+    stale = [path for path in sorted((*HTML.glob('*.md'), *HTML.glob('*.html')))
+             if path.is_file() and path not in reachable]
+    for path in stale:
+        path.unlink()
+    if stale:
+        print(f'site cache: removed {len(stale)} compiler document(s) of modules '
+              'outside the current module set', flush=True)
+    return stale
+
+
 def apply_rebases(paths: dict[str, Path], current: dict[str, dict],
                   previous: dict[str, dict], changed: set[str]) -> None:
     """Move compiler positions and inbound links before re-extracting expressions."""
@@ -456,14 +475,21 @@ def prepare_backend(args, paths: dict[str, Path], current: dict[str, dict],
     if code_changed or external_rebuild or rebased or adopted:
         write_state(BACKEND_STATE, backend)
 
+    # Whichever path produced the compiler evidence, semantic products and
+    # pages derive from exactly the current module set. The identifier
+    # extractor reads every document in the directory, so products extracted
+    # while removed documents were present are refreshed.
+    pruned = bool(prune_compiler_documents(paths))
+
     missing_types = any(not path.is_file() for path in TYPES)
     extractor_changed = previous_extractor != extractor
-    if rebuilt or missing_types or extractor_changed:
+    if rebuilt or missing_types or extractor_changed or pruned:
         # A failed extractor must not certify leftover files from an older
         # compilation. The raw target cannot re-enter Make's timestamp check.
         backend['extractor'] = None
         write_state(BACKEND_STATE, backend)
-        print('site cache: refreshing semantic products (rebuilt, missing or changed extractor)', flush=True)
+        print('site cache: refreshing semantic products '
+              '(rebuilt, missing, changed extractor or removed modules)', flush=True)
         run(make_command(args, '_types'))
         backend['extractor'] = extractor
         write_state(BACKEND_STATE, backend)
@@ -474,7 +500,7 @@ def prepare_backend(args, paths: dict[str, Path], current: dict[str, dict],
         backend['extractor'] = extractor
         write_state(BACKEND_STATE, backend)
 
-    if not (rebuilt or missing_types or extractor_changed or rebased):
+    if not (rebuilt or missing_types or extractor_changed or rebased or pruned):
         print('site cache: compiler evidence and semantic products are current', flush=True)
 
     return backend

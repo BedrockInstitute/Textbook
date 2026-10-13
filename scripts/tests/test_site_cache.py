@@ -250,15 +250,51 @@ class CacheWorkflowTests(unittest.TestCase):
 
     def test_removed_chapter_output_does_not_block_relocation(self):
         orphan = self.removed_chapter_links_to_old_position()
-        before = orphan.read_bytes()
         self.source.write_text('Introduction.\n\n' + self.source.read_text())
         current = cache.source_inventory(cache.source_paths())['Sample']
         cache.build(self.args)
-        self.assertEqual([call.args[0][1] for call in self.run.call_args_list],
-                         ['types-local-expressions'])
+        # The orphan is not relocated; it is pruned, and the identifier types
+        # extracted while it was present are refreshed without the compiler.
+        self.assertEqual([call.args[0][1] for call in self.run.call_args_list], ['_types'])
         self.assertIn(f'id="{current["spans"][0][0]}"', (cache.HTML / 'Sample.md').read_text())
-        self.assertEqual(orphan.read_bytes(), before)
+        self.assertFalse(orphan.exists())
         self.assertEqual(cache.read_state(cache.BACKEND_STATE)['sources']['Sample'], current)
+
+    def test_backend_step_prunes_removed_module_documents_only(self):
+        self.warm()
+        (cache.HTML / 'Sample.md').write_text(
+            '<pre class="Agda"><a id="9">x</a> = <a href="Lib.Nat.html#1">1</a>\n</pre>\n\nOld prose.\n')
+        library = cache.HTML / 'Lib.Nat.html'
+        library.write_text('<pre class="Agda"><a href="Lib.Base.html#3">n</a></pre>')
+        (cache.HTML / 'Lib.Base.html').write_text('<pre class="Agda">base</pre>')
+        removed = [cache.HTML / 'Removed.md', cache.HTML / 'Removed.Lib.html']
+        removed[0].write_text('<pre class="Agda"><a href="Removed.Lib.html#1">r</a></pre>')
+        removed[1].write_text('<pre class="Agda">r</pre>')
+        kept = [cache.HTML / 'Agda.css', cache.STAMP, cache.TRACE]
+        (cache.HTML / 'Agda.css').write_text('.Agda {}')
+        outside = cache.BUILD / 'Removed.md'
+        outside.write_text('not compiler output')
+        cache.build(self.args)
+        # Refreshed semantic products change the render key: pages follow.
+        self.assertEqual([call.args[0][1] for call in self.run.call_args_list],
+                         ['_types', 'scripts/site/render-site.py'])
+        self.assertFalse(any(path.exists() for path in removed))
+        for path in (cache.HTML / 'Sample.md', library, cache.HTML / 'Lib.Base.html', *kept, outside):
+            self.assertTrue(path.exists(), path)
+        # A second step finds nothing to prune or refresh.
+        self.run.reset_mock()
+        cache.build(self.args)
+        self.run.assert_not_called()
+
+    def test_prune_follows_import_links_from_every_present_chapter(self):
+        (self.source.parent / 'Other.lagda.md').write_text('```agda\ny\n```\n')
+        (cache.HTML / 'Other.md').write_text('<pre class="Agda"><a href="Dep.html#1">y</a>\n</pre>')
+        (cache.HTML / 'Dep.html').write_text('dep')
+        (cache.HTML / 'Gone.md').write_text('<pre class="Agda"><a href="Dep.html#1">g</a></pre>')
+        removed = cache.prune_compiler_documents(cache.source_paths())
+        self.assertEqual(removed, [cache.HTML / 'Gone.md'])
+        self.assertEqual(sorted(path.name for path in cache.HTML.iterdir()),
+                         ['.bedrock-checked', 'Dep.html', 'Other.md', 'Sample.md'])
 
     def test_prose_round_trip_restores_compiler_bytes(self):
         self.args.backend_only = True

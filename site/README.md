@@ -81,6 +81,14 @@ repartitioning retain unchanged compiler evidence: the cache relocates certified
 anchors and source ranges, then refreshes the expression normalizer and pages.
 Changed Agda code, compiler inputs, unsafe fence splits, or missing cache
 artifacts trigger the complete backend path.
+After every backend step the cache removes highlighted documents in
+`_build/html` that the current chapters no longer reach through their import
+links, so a removed or renamed chapter leaves no compiler output for the
+extractors; when it removed any, the semantic products are re-extracted.
+A complete render replaces `SITE_OUT` with a freshly staged tree (Outcrop's
+`StagedOutput`), so pages, twins and type data of removed chapters never survive
+into a preview or deployment; an incremental update keeps the same module set.
+`SITE_OUT` must be new, empty or an earlier site output.
 GitHub Actions uses the same content checks in its backend job and separately
 caches the Pages and Cloudflare renders. `make clean` removes the local cache.
 `make site-render SITE_OUT=...` deliberately rerenders
