@@ -895,9 +895,9 @@ zh = "稳定命题降级"
 ja = "安定命題リサイズ"
 introduced_in = "Base.Resizing"
 matching = "auto"
-recap_en = "Stable resizing gives every stable proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}. It is null resizing with the irrefutable hypotheses at the level of the propositions they test, and it follows from null resizing."
-recap_zh = "稳定命题降级为等级 `ℓ-suc ℓ`{.Agda} 上的每个稳定命题提供等级 `ℓ`{.Agda} 上的等价命题。它是把不可反驳的假设放到所检验命题的等级上的零化命题降级，并由零化命题降级推出。"
-recap_ja = "安定命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} のすべての安定な命題にレベル `ℓ`{.Agda} の同値な命題を与える。反論不能な仮定を検査される命題のレベルに置いた零化命題リサイズであり、零化命題リサイズから従う。"
+recap_en = "Stable resizing gives every stable proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}. It is null resizing with the irrefutable hypotheses at the level of the propositions they test, and it follows from null resizing. The book does not assume it but derives it from the description principle."
+recap_zh = "稳定命题降级为等级 `ℓ-suc ℓ`{.Agda} 上的每个稳定命题提供等级 `ℓ`{.Agda} 上的等价命题。它是把不可反驳的假设放到所检验命题的等级上的零化命题降级，并由零化命题降级推出。本书不假设它，而是由描述原理推出它。"
+recap_ja = "安定命題リサイズは、レベル `ℓ-suc ℓ`{.Agda} のすべての安定な命題にレベル `ℓ`{.Agda} の同値な命題を与える。反論不能な仮定を検査される命題のレベルに置いた零化命題リサイズであり、零化命題リサイズから従う。本書はこれを仮定せず、記述原理から導く。"
 notes = "Owner-approved final form 2026-10-09: code name StableResizing ℓ = (A : hProp (ℓ-suc ℓ)) → isNull (ℓ-suc ℓ) A → hasSize ℓ A, the exact parallel of NullResizing (at a single level null is the same as stable). Pointwise half of the smallness of the stable propositions one level up (together with Ω♯-resizing). The weaker variation of propositional resizing for ¬¬-stable propositions mentioned after Proposition 2.5 of de Jong and Escardó (https://arxiv.org/abs/2111.00482 ). zh and ja name the propositions resized, 稳定命题 / 安定命題, so that the longer form wins over 命题降级 / 命題リサイズ in automatic matching, as for null resizing. Route-2 wave M5a (2026-10-13): that smallness principle left the book, so the remark about its pointwise half is historical. In the book stable resizing is derived from the description principle (V.Description, Description→StableResizing, through the lemma Separated of Base.Resizing) and is the sheaf condition one level up on Ω♯ ℓ."
 
 [[term]]
@@ -2321,7 +2321,7 @@ show_original = ["zh"]
 recap_en = "Marked by the subscript `♯`{.Agda}: the form of a notion that lives among null propositions and sheaves, such as the sheaf existential or sheafified accessibility. Sheafifying a type `X`{.Agda} adds the elements glued along irrefutable propositions."
 recap_zh = "以下标 `♯`{.Agda} 标记：属于零化命题与[层]{.term-ref #sheaf}这一侧的概念形式，例如层化存在量化与层化可及性。把类型 `X`{.Agda} 层化，就是添入沿不可反驳命题粘合而得的元素。"
 recap_ja = "下付きの `♯`{.Agda} で表される、零化命題と層の側に属する概念の形。層化存在量化や層化された到達可能性がその例である。型 `X`{.Agda} を層化すると、反論不能な命題に沿って貼り合わされた元が加わる。"
-notes = "Attested: zh 层化 and ja 層化 for sheafification (https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). Chinese and Japanese use one word for the operation (as in the sheafified Booleans Bool♯, Base.Resizing) and for the ♯ form of a notion; the entry covers both. The longer compounds 层化存在量化 and 层化可及性 are separate terms (层化命题宇宙降级 was one until the 2026-10-08 rename; that principle has since left the book) and win the automatic match; prerequisite lint still counts the inner 层化, which is harmless because Base.DoubleNegationSheaf precedes every chapter that uses them. Route-2 wave M5a (2026-10-13): the sheafified Booleans Bool♯ left the book (dev/findings/resizing/probes/SheafifiedBooleans.agda); the entry keeps covering the ♯ form of a notion."
+notes = "Attested: zh 层化 and ja 層化 for sheafification (https://zh.wikipedia.org/wiki/层_(数学), https://ja.wikipedia.org/wiki/層_(数学)). Chinese and Japanese use one word for the operation (as in the sheafified Booleans, now kept in dev/findings) and for the ♯ form of a notion; the entry covers both. The longer compounds 层化存在量化 and 层化可及性 are separate terms (层化命题宇宙降级 was one until the 2026-10-08 rename; that principle has since left the book) and win the automatic match; prerequisite lint still counts the inner 层化, which is harmless because Base.DoubleNegationSheaf precedes every chapter that uses them. Route-2 wave M5a (2026-10-13): the sheafified Booleans Bool♯ left the book (dev/findings/resizing/probes/SheafifiedBooleans.agda); the entry keeps covering the ♯ form of a notion."
 
 [[term]]
 category = "Logic"

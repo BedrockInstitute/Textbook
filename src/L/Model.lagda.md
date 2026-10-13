@@ -15,11 +15,11 @@ open import Base.Prelude
 ```
 
 <!--en-->
-This chapter assembles the axioms proved in the preceding chapters into `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}: the constructible universe, read in the stable reading with its structure `Stable.𝒮ʟ`{.Agda}, is a model of Zermelo-Fraenkel set theory and, with the axiom of choice ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}), of ZFC. The preceding chapters prove the axioms in the sheaf reading of [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda}; this chapter carries them over to the stable reading. Like the theorem for the cumulative hierarchy, the result carries a ledger of the assumption it consumes. The construction of the constructible universe uses Ω♯-resizing, through the small types of members of sets, and with that alone the basic axioms already hold (`L⊨Basic`{.Agda}). The description principle is spent only on separation, replacement and the power set (`liftL`{.Agda}), and on choice. The chapter closes by defining an [inner model]{.term-ref #inner-model} of the cumulative hierarchy and proving that the constructible universe is one (`isInnerModelL`{.Agda}), under the same assumptions as `L⊨ZF`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda}; its theorems take the assumptions they consume, Ω♯-resizing alone or the description principle together with Ω♯-resizing, as explicit arguments.
+The constructible universe was built inside the cumulative hierarchy from definable subsets, and the preceding chapters proved its axioms one at a time. This chapter assembles them into `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}: the constructible universe, read in the stable reading with its structure `Stable.𝒮ʟ`{.Agda}, is a model of Zermelo-Fraenkel set theory and, with the axiom of choice ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}), of ZFC. The preceding chapters prove the axioms in the sheaf reading of [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda}; this chapter carries them over to the stable reading. Like the theorem for the cumulative hierarchy, the result carries a ledger of the assumption it consumes. The construction of the constructible universe uses Ω♯-resizing, through the small types of members of sets, and with that alone the basic axioms already hold (`L⊨Basic`{.Agda}). The description principle is spent only on separation, replacement and the power set (`liftL`{.Agda}), and on choice. The chapter closes by defining an [inner model]{.term-ref #inner-model} of the cumulative hierarchy and proving that the constructible universe is one (`isInnerModelL`{.Agda}), under the same assumptions as `L⊨ZF`{.Agda}. The chapter is parameterized by a universe level `ℓ`{.Agda}; its theorems take the assumptions they consume, Ω♯-resizing alone or the description principle together with Ω♯-resizing, as explicit arguments.
 <!--zh-->
-本章把前面各章证明的公理汇集为 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}：在稳定读法中以结构 `Stable.𝒮ʟ`{.Agda} 解释的可构造宇宙是 ZF 的模型，加上选择公理 ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}) 后是 ZFC 的模型。前面各章在 [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} 的层读法中证明这些公理；本章把它们搬到稳定读法中。与累积层级的定理一样，这个结论附有它所消耗的假设的账目。可构造宇宙的构造经由集合的小成员类型使用 Ω♯ 降级，仅凭这一点，基本公理就已经成立 (`L⊨Basic`{.Agda})。描述原理只花在分离、替换与幂集上 (`liftL`{.Agda})，以及选择上。本章最后定义累积层级的[内模型]{.term-ref #inner-model}，并在与 `L⊨ZF`{.Agda} 相同的假设下证明可构造宇宙就是其中之一 (`isInnerModelL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数；其定理把所消耗的假设，即单独的 Ω♯ 降级，或描述原理连同 Ω♯ 降级，作为显式参数。
+可构造宇宙是在累积层级内部由可定义子集构造出来的，前面各章逐条证明了它的公理。本章把这些公理汇集为 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}：在稳定读法中以结构 `Stable.𝒮ʟ`{.Agda} 解释的可构造宇宙是 ZF 的模型，加上选择公理 ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}) 后是 ZFC 的模型。前面各章在 [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} 的层读法中证明这些公理；本章把它们搬到稳定读法中。与累积层级的定理一样，这个结论附有它所消耗的假设的账目。可构造宇宙的构造经由集合的小成员类型使用 Ω♯ 降级，仅凭这一点，基本公理就已经成立 (`L⊨Basic`{.Agda})。描述原理只花在分离、替换与幂集上 (`liftL`{.Agda})，以及选择上。本章最后定义累积层级的[内模型]{.term-ref #inner-model}，并在与 `L⊨ZF`{.Agda} 相同的假设下证明可构造宇宙就是其中之一 (`isInnerModelL`{.Agda})。本章以宇宙等级 `ℓ`{.Agda} 为参数；其定理把所消耗的假设，即单独的 Ω♯ 降级，或描述原理连同 Ω♯ 降级，作为显式参数。
 <!--ja-->
-本章は前の諸章で証明された公理を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} にまとめる。安定な読み方で構造 `Stable.𝒮ʟ`{.Agda} によって読んだ構成可能宇宙は ZF のモデルであり、選択公理 ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}) を加えて ZFC のモデルである。前の諸章はこれらの公理を [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} の層の読み方で証明しており、本章はそれを安定な読み方へ移す。累積階層についての定理と同様に、この結論は自らが消費する仮定の帳簿を携える。構成可能宇宙の構成は、集合の小さな成員の型を通して Ω♯ リサイズを使い、それだけで基本公理はすでに成り立つ (`L⊨Basic`{.Agda})。記述原理は、分出、置換、冪集合 (`liftL`{.Agda}) と選択にだけ使われる。本章の最後では、累積階層の[内部モデル]{.term-ref #inner-model}を定義し、構成可能宇宙がその一つであること (`isInnerModelL`{.Agda}) を、`L⊨ZF`{.Agda} と同じ仮定のもとで示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。その定理は消費する仮定、すなわち Ω♯ リサイズだけ、または記述原理と Ω♯ リサイズの両方を明示的な引数としてとる。
+構成可能宇宙は累積階層の内部で定義可能部分集合から構成され、前の諸章はその公理を一つずつ証明した。本章は前の諸章で証明された公理を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} にまとめる。安定な読み方で構造 `Stable.𝒮ʟ`{.Agda} によって読んだ構成可能宇宙は ZF のモデルであり、選択公理 ([hasChoiceL](L.Choice.Transversal.html#hasChoiceL){.Agda}) を加えて ZFC のモデルである。前の諸章はこれらの公理を [𝒮ʟ](L.Constructible.html#𝒮ʟ){.Agda} の層の読み方で証明しており、本章はそれを安定な読み方へ移す。累積階層についての定理と同様に、この結論は自らが消費する仮定の帳簿を携える。構成可能宇宙の構成は、集合の小さな成員の型を通して Ω♯ リサイズを使い、それだけで基本公理はすでに成り立つ (`L⊨Basic`{.Agda})。記述原理は、分出、置換、冪集合 (`liftL`{.Agda}) と選択にだけ使われる。本章の最後では、累積階層の[内部モデル]{.term-ref #inner-model}を定義し、構成可能宇宙がその一つであること (`isInnerModelL`{.Agda}) を、`L⊨ZF`{.Agda} と同じ仮定のもとで示す。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。その定理は消費する仮定、すなわち Ω♯ リサイズだけ、または記述原理と Ω♯ リサイズの両方を明示的な引数としてとる。
 <!--/-->
 
 ```agda
@@ -66,6 +66,44 @@ The stable reading of the hierarchy is referred to through a private abbreviatio
 ```agda
 private module SV = V.Description.Stable {ℓ}
 ```
+
+<!--en-->
+## Two readings
+
+The chapters on the constructible universe and this chapter read the same formulas in two ways, and this chapter is where the two readings meet. Both have the constructible sets as carrier and the same membership; they differ in the level at which their truth values are tested, and so in disjunction and existence. As the chapter on internal classical logic explains, a connective is the reflection of its type former, and only the reflection of a sum and of a Σ type depends on that level.
+
+| Reading | Truth values | Tested at | Disjunction and existence | Used by |
+| --- | --- | --- | --- | --- |
+| sheaf reading | `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | sheaf existential `∥_∥♯[ ℓ ]`{.Agda} | the chapters on the axioms |
+| stable reading | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | double negation `¬¬♯`{.Agda} | the theorems of this chapter |
+: The two readings of the constructible universe
+
+The axiom chapters need the sheaf reading because its existence is strong: a sheaf existential can be eliminated into any null proposition, so a witness found in a stage can be used, and in a sheaf a unique witness becomes data by definite description. The model theorems need the stable reading because there every truth value stays at its own level and classical logic costs nothing, as for the cumulative hierarchy. A sheaf existential implies its double negation, so the sheaf reading of a formula always implies the stable one. The way back is the real question. For `Δ₀`{.Agda} formulas it needs only Ω♯-resizing (`agreeΔ₀`{.Agda}). For every formula it needs the description principle (`agree`{.Agda}), because an existence over the whole constructible universe becomes stable once the least stage that may contain a witness exists as data (`stable∃L`{.Agda}). The lemma `transferSetOf`{.Agda} then carries each set specified in the sheaf reading over to the stable reading.
+<!--zh-->
+## 两种读法
+
+可构造宇宙各章与本章用两种方式读同样的公式，本章是两种读法交汇之处。两者以可构造集合为载体，成员关系也相同；它们的区别在于真值在哪个等级上接受检验，因而在于析取与存在。正如内部经典逻辑一章所说，联结词是其类型构造的反射，只有和类型与 Σ 类型的反射取决于检验所在的等级。
+
+| 读法 | 真值 | 检验所在等级 | 析取与存在 | 使用者 |
+| --- | --- | --- | --- | --- |
+| 层读法 | `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | 层化存在量化 `∥_∥♯[ ℓ ]`{.Agda} | 各公理章 |
+| 稳定读法 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | 双重否定 `¬¬♯`{.Agda} | 本章的定理 |
+: 可构造宇宙的两种读法
+
+公理各章需要层读法，因为它的存在是强的：层化存在量化可以消去到任何零化命题中，所以在某一层中找到的见证可以拿来使用，而在[层]{.term-ref #sheaf}中，唯一的见证借助限定摹状词成为数据。模型定理需要稳定读法，因为在那里每个真值都留在自身的等级上，经典逻辑不花任何代价，这与累积层级的情形相同。层化存在量化蕴涵它的双重否定，所以公式的层读法总蕴涵其稳定读法。真正的问题是反方向。对 `Δ₀`{.Agda} 公式，它只需要 Ω♯ 降级 (`agreeΔ₀`{.Agda})。对每个公式，它需要描述原理 (`agree`{.Agda})，因为一旦可能含有见证的最小层作为数据存在，对整个可构造宇宙的存在就是稳定的 (`stable∃L`{.Agda})。引理 `transferSetOf`{.Agda} 再把每个在层读法中被刻画的集合带到稳定读法中。
+<!--ja-->
+## 二つの読み方
+
+構成可能宇宙の各章と本章は、同じ論理式を二通りに読む。本章は二つの読み方が出会う場所である。どちらも構成可能集合を台とし、帰属も同じである。違いは真理値がどのレベルで検査されるかにあり、したがって選言と存在にある。内部古典論理の章で述べたとおり、結合子はその型の構成の反射であり、検査のレベルによって変わるのは直和型と Σ 型の反射だけである。
+
+| 読み方 | 真理値 | 検査のレベル | 選言と存在 | 使う側 |
+| --- | --- | --- | --- | --- |
+| 層の読み方 | `hProp♯ ℓ (ℓ-suc ℓ)`{.Agda} | `ℓ`{.Agda} | 層化存在量化 `∥_∥♯[ ℓ ]`{.Agda} | 公理の各章 |
+| 安定な読み方 | `Ω♯ (ℓ-suc ℓ)`{.Agda} | `ℓ-suc ℓ`{.Agda} | 二重否定 `¬¬♯`{.Agda} | 本章の定理 |
+: 構成可能宇宙の二つの読み方
+
+公理の各章が層の読み方を必要とするのは、その存在が強いからである。層化存在量化は任意の零化命題へ除去できるので、ある段階で見つけた証人を使うことができ、層の中では一意な証人が確定記述によってデータになる。モデルの定理が安定な読み方を必要とするのは、そこではすべての真理値が自分のレベルにとどまり、古典論理に代価がかからないからである。これは累積階層の場合と同じである。層化存在量化はその二重否定を導くので、論理式の層の読み方はつねに安定な読み方を導く。本当の問題は逆向きである。`Δ₀`{.Agda} の論理式については Ω♯ リサイズだけで足りる (`agreeΔ₀`{.Agda})。すべての論理式については記述原理が要る (`agree`{.Agda})。証人を含みうる最小の段階がデータとして存在すれば、構成可能宇宙全体にわたる存在は安定になるからである (`stable∃L`{.Agda})。そのうえで補題 `transferSetOf`{.Agda} が、層の読み方で指定された各集合を安定な読み方へ移す。
+<!--/-->
 
 <!--en-->
 ## The basic axioms

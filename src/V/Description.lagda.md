@@ -28,11 +28,11 @@ open import V.Hierarchy
 ```
 
 <!--en-->
-The cumulative hierarchy `V♯`{.Agda} lives at level `ℓ-suc ℓ`{.Agda}, and its gluing constructor glues a family of sets along any irrefutable proposition of level `ℓ`{.Agda}. The stable reading takes truth values at the level of the sets themselves, in `Ω♯ (ℓ-suc ℓ)`{.Agda}, where classical logic holds at no cost. This chapter reads the hierarchy in that logic and asks what the reading costs. Logic and the atomic truth values cost nothing. Membership and equality of sets have small copies, so they are stable propositions at level `ℓ-suc ℓ`{.Agda}, and the truth values of formulas with only bounded quantifiers keep small copies. Existence is different. A set that is described uniquely up to double negation is a solution of a predicate whose solutions form a proposition of level `ℓ-suc ℓ`{.Agda}, and the hierarchy has no constructor that glues along propositions of that level. The [description principle]{.term-intro #description-principle} assumes exactly this gluing: the hierarchy is a sheaf one level up. The chapter states the principle, shows that it is equivalent to obtaining every uniquely described set as data, and places it between two resizing principles: null resizing implies it, and it implies stable resizing. The chapter has no parameters; its definitions fix a universe level `ℓ`{.Agda} where they need one.
+The cumulative hierarchy `V♯`{.Agda} lives at level `ℓ-suc ℓ`{.Agda}, and its gluing constructor glues a family of sets along any irrefutable proposition of level `ℓ`{.Agda}. The stable reading takes truth values at the level of the sets themselves, in `Ω♯ (ℓ-suc ℓ)`{.Agda}, where classical logic holds at no cost. This chapter reads the hierarchy in that logic and asks what the reading costs. Logic and the atomic truth values cost nothing. Membership and equality of sets have small copies, so they are stable propositions at level `ℓ-suc ℓ`{.Agda}, and the truth values of formulas with only bounded quantifiers keep small copies. Existence is different. A set that is described uniquely up to double negation is a solution of a predicate whose solutions form a proposition of level `ℓ-suc ℓ`{.Agda}, and the hierarchy has no constructor that glues along propositions of that level. The [description principle]{.term-intro #description-principle} assumes exactly this gluing: the hierarchy is a sheaf one level up. The chapter states the principle, shows that it is equivalent to obtaining every uniquely described set as data, and places it between two resizing principles: null resizing implies it, and it implies stable resizing. The book assumes this principle, together with Ω♯-resizing; null resizing is not assumed, and stable resizing is obtained from the principle wherever it is used. The chapter has no parameters; its definitions fix a universe level `ℓ`{.Agda} where they need one.
 <!--zh-->
-累积层级 `V♯`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}，它的粘合构造子沿等级 `ℓ`{.Agda} 上任意不可反驳命题粘合一族集合。稳定读法把真值取在集合本身所在的等级，即 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中，在那里经典逻辑无需代价地成立。本章在这种逻辑中阅读累积层级，并追问这种读法的代价。逻辑与原子真值不花任何代价。集合之间的成员关系与相等都有小副本，所以它们是等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题；只含有界量词的公式，其真值也保有小副本。存在则不同。在双重否定意义下被唯一刻画的集合，是某个谓词的解，而这个谓词的解构成等级 `ℓ-suc ℓ`{.Agda} 上的命题；累积层级没有沿该等级的命题粘合的构造子。[描述原理]{.term-intro #description-principle}所假设的正是这种粘合：累积层级是高一级的层。本章陈述这条原理，证明它等价于把每个被唯一刻画的集合作为数据给出，并把它放在两条降级原理之间：零化命题降级蕴涵它，它又蕴涵稳定命题降级。本章没有参数；各定义在需要时自己固定宇宙等级 `ℓ`{.Agda}。
+累积层级 `V♯`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}，它的粘合构造子沿等级 `ℓ`{.Agda} 上任意不可反驳命题粘合一族集合。稳定读法把真值取在集合本身所在的等级，即 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中，在那里经典逻辑无需代价地成立。本章在这种逻辑中阅读累积层级，并追问这种读法的代价。逻辑与原子真值不花任何代价。集合之间的成员关系与相等都有小副本，所以它们是等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题；只含有界量词的公式，其真值也保有小副本。存在则不同。在双重否定意义下被唯一刻画的集合，是某个谓词的解，而这个谓词的解构成等级 `ℓ-suc ℓ`{.Agda} 上的命题；累积层级没有沿该等级的命题粘合的构造子。[描述原理]{.term-intro #description-principle}所假设的正是这种粘合：累积层级是高一级的层。本章陈述这条原理，证明它等价于把每个被唯一刻画的集合作为数据给出，并把它放在两条降级原理之间：零化命题降级蕴涵它，它又蕴涵稳定命题降级。本书假设这条原理以及 Ω♯ 降级；零化命题降级不被假设，稳定命题降级则在用到之处由这条原理推出。本章没有参数；各定义在需要时自己固定宇宙等级 `ℓ`{.Agda}。
 <!--ja-->
-累積階層 `V♯`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にあり、その貼り合わせの構成子は、レベル `ℓ`{.Agda} の任意の反論不能な命題に沿って集合の族を貼り合わせる。安定な読み方は真理値を集合そのもののレベル、すなわち `Ω♯ (ℓ-suc ℓ)`{.Agda} にとり、そこでは古典論理が代価なしに成り立つ。本章はその論理で累積階層を読み、その読み方の代価を問う。論理と原子的な真理値には代価がない。集合の帰属と等しさは小さな複製をもつので、レベル `ℓ-suc ℓ`{.Agda} の安定な命題であり、有界量化子だけをもつ論理式の真理値も小さな複製を保つ。存在は事情が異なる。二重否定の意味で一意に記述される集合は、ある述語の解であり、その述語の解はレベル `ℓ-suc ℓ`{.Agda} の命題をなす。累積階層には、そのレベルの命題に沿って貼り合わせる構成子がない。[記述原理]{.term-intro #description-principle}が仮定するのは、まさにこの貼り合わせ、すなわち累積階層が一つ上のレベルの層であることである。本章はこの原理を述べ、それが一意に記述されるすべての集合をデータとして得ることと同値であることを示し、二つのリサイズ原理の間に位置づける。零化命題リサイズはそれを導き、それは安定命題リサイズを導く。本章はパラメータをもたない。各定義は必要なところで宇宙レベル `ℓ`{.Agda} を固定する。
+累積階層 `V♯`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にあり、その貼り合わせの構成子は、レベル `ℓ`{.Agda} の任意の反論不能な命題に沿って集合の族を貼り合わせる。安定な読み方は真理値を集合そのもののレベル、すなわち `Ω♯ (ℓ-suc ℓ)`{.Agda} にとり、そこでは古典論理が代価なしに成り立つ。本章はその論理で累積階層を読み、その読み方の代価を問う。論理と原子的な真理値には代価がない。集合の帰属と等しさは小さな複製をもつので、レベル `ℓ-suc ℓ`{.Agda} の安定な命題であり、有界量化子だけをもつ論理式の真理値も小さな複製を保つ。存在は事情が異なる。二重否定の意味で一意に記述される集合は、ある述語の解であり、その述語の解はレベル `ℓ-suc ℓ`{.Agda} の命題をなす。累積階層には、そのレベルの命題に沿って貼り合わせる構成子がない。[記述原理]{.term-intro #description-principle}が仮定するのは、まさにこの貼り合わせ、すなわち累積階層が一つ上のレベルの層であることである。本章はこの原理を述べ、それが一意に記述されるすべての集合をデータとして得ることと同値であることを示し、二つのリサイズ原理の間に位置づける。零化命題リサイズはそれを導き、それは安定命題リサイズを導く。本書はこの原理と Ω♯ リサイズを仮定する。零化命題リサイズは仮定せず、安定命題リサイズは使う場所でこの原理から得る。本章はパラメータをもたない。各定義は必要なところで宇宙レベル `ℓ`{.Agda} を固定する。
 <!--/-->
 
 <!--en-->
@@ -516,19 +516,19 @@ describe ds = Description↔Extraction .fst ds
 <!--en-->
 ## Between two resizing principles
 
-The description principle is not a resizing principle: it speaks about one carrier, not about a universe of propositions. It nevertheless sits between two of them.
+The description principle is not a resizing principle: it speaks about one carrier, not about a universe of propositions. It nevertheless sits between two of them. The book assumes the principle itself rather than null resizing, since only the hierarchy has to be a sheaf one level up, and it derives stable resizing from the principle.
 
 **Theorem** (`NullResizing→Description`{.Agda}) Null resizing implies the description principle. Under null resizing, every set with stable identity that is a sheaf at level `ℓ`{.Agda} is a sheaf one level up (`NullResizing↔SheafLift`{.Agda}). The hierarchy is such a set, a sheaf at level `ℓ`{.Agda} by `isSheafV♯`{.Agda}.
 <!--zh-->
 ## 两条降级原理之间
 
-描述原理不是降级原理：它谈论的是一个载体，而不是命题的宇宙。尽管如此，它位于两条降级原理之间。
+描述原理不是降级原理：它谈论的是一个载体，而不是命题的宇宙。尽管如此，它位于两条降级原理之间。本书假设的是这条原理本身，而不是零化命题降级，因为只有累积层级需要是高一级的层；稳定命题降级则由这条原理推出。
 
 **定理** (`NullResizing→Description`{.Agda}) 零化命题降级蕴涵描述原理。在零化命题降级之下，每个有稳定相等、且在等级 `ℓ`{.Agda} 上是[层]{.term-ref #sheaf}的集合，都是高一级的层 (`NullResizing↔SheafLift`{.Agda})。累积层级就是这样的集合，它由 `isSheafV♯`{.Agda} 是等级 `ℓ`{.Agda} 上的[层]{.term-ref #sheaf}。
 <!--ja-->
 ## 二つのリサイズ原理の間
 
-記述原理はリサイズ原理ではない。それが語るのは命題の宇宙ではなく一つの台である。それでも記述原理は二つのリサイズ原理の間にある。
+記述原理はリサイズ原理ではない。それが語るのは命題の宇宙ではなく一つの台である。それでも記述原理は二つのリサイズ原理の間にある。本書が仮定するのは零化命題リサイズではなくこの原理そのものである。一つ上のレベルの層である必要があるのは累積階層だけだからである。安定命題リサイズはこの原理から導く。
 
 **定理** (`NullResizing→Description`{.Agda}) 零化命題リサイズは記述原理を導く。零化命題リサイズのもとでは、安定な相等をもち、レベル `ℓ`{.Agda} で層である集合はどれも一つ上のレベルの層である (`NullResizing↔SheafLift`{.Agda})。累積階層はそのような集合であり、`isSheafV♯`{.Agda} によりレベル `ℓ`{.Agda} で層である。
 <!--/-->
@@ -595,7 +595,7 @@ The predicate fails at `∅`{.Agda}: a member of the empty set would have an ind
 <!--en-->
 ## Recap
 
-The stable reading of the hierarchy costs nothing at the level of truth values: equality and membership are stable because they have small copies, the module `Stable`{.Agda} packages them as the structure `Stable.𝒮ᵥ`{.Agda}, and every `Δ₀`{.Agda} formula keeps a small copy. What the reading cannot provide for free is unbounded existence as data. The description principle `Description ℓ`{.Agda} supplies it: the hierarchy is a sheaf one level up, which is the same as the extraction principle for `V♯`{.Agda} and gives the definite descriptions `describe`{.Agda}. It is a property of one carrier, placed between two principles about propositions.
+The stable reading of the hierarchy costs nothing at the level of truth values: equality and membership are stable because they have small copies, the module `Stable`{.Agda} packages them as the structure `Stable.𝒮ᵥ`{.Agda}, and every `Δ₀`{.Agda} formula keeps a small copy. What the reading cannot provide for free is unbounded existence as data. The description principle `Description ℓ`{.Agda} supplies it: the hierarchy is a sheaf one level up, which is the same as the extraction principle for `V♯`{.Agda} and gives the definite descriptions `describe`{.Agda}. It is a property of one carrier, placed between two principles about propositions: null resizing implies it (`NullResizing→Description`{.Agda}), and it implies stable resizing (`Description→StableResizing`{.Agda}). The book assumes the principle itself, together with Ω♯-resizing; both follow from propositional resizing and Ω-resizing taken together.
 
 | Statement | Cost |
 | --- | --- |
@@ -603,13 +603,12 @@ The stable reading of the hierarchy costs nothing at the level of truth values: 
 | stable atoms and `Stable.𝒮ᵥ`{.Agda} | none |
 | small copies of `Δ₀`{.Agda} formulas `Stable.Δ₀-small`{.Agda} | none |
 | definite descriptions `describe`{.Agda} | the description principle |
-| `NullResizing→Description`{.Agda} | null resizing gives the description principle |
-| `Description→StableResizing`{.Agda} | the description principle gives stable resizing |
+| stable resizing `Description→StableResizing`{.Agda} | the description principle |
 : What the stable reading of the hierarchy costs
 <!--zh-->
 ## 小结
 
-累积层级的稳定读法在真值层面不花任何代价：相等与成员关系有小副本，因而是稳定的；模块 `Stable`{.Agda} 把它们包装为结构 `Stable.𝒮ᵥ`{.Agda}；每个 `Δ₀`{.Agda} 公式都保有小副本。这种读法不能免费提供的，是作为数据的无界存在。描述原理 `Description ℓ`{.Agda} 提供它：累积层级是高一级的层，这与 `V♯`{.Agda} 的提取原理相同，并给出限定摹状词 `describe`{.Agda}。它是一个载体的性质，位于两条关于命题的原理之间。
+累积层级的稳定读法在真值层面不花任何代价：相等与成员关系有小副本，因而是稳定的；模块 `Stable`{.Agda} 把它们包装为结构 `Stable.𝒮ᵥ`{.Agda}；每个 `Δ₀`{.Agda} 公式都保有小副本。这种读法不能免费提供的，是作为数据的无界存在。描述原理 `Description ℓ`{.Agda} 提供它：累积层级是高一级的层，这与 `V♯`{.Agda} 的提取原理相同，并给出限定摹状词 `describe`{.Agda}。它是一个载体的性质，位于两条关于命题的原理之间：零化命题降级蕴涵它 (`NullResizing→Description`{.Agda})，它又蕴涵稳定命题降级 (`Description→StableResizing`{.Agda})。本书假设的是这条原理本身，以及 Ω♯ 降级；二者都由命题降级与 Ω 降级合起来推出。
 
 | 陈述 | 代价 |
 | --- | --- |
@@ -617,13 +616,12 @@ The stable reading of the hierarchy costs nothing at the level of truth values: 
 | 稳定原子与 `Stable.𝒮ᵥ`{.Agda} | 无 |
 | `Δ₀`{.Agda} 公式的小副本 `Stable.Δ₀-small`{.Agda} | 无 |
 | 限定摹状词 `describe`{.Agda} | 描述原理 |
-| `NullResizing→Description`{.Agda} | 零化命题降级给出描述原理 |
-| `Description→StableResizing`{.Agda} | 描述原理给出稳定命题降级 |
+| 稳定命题降级 `Description→StableResizing`{.Agda} | 描述原理 |
 : 累积层级的稳定读法的代价
 <!--ja-->
 ## まとめ
 
-累積階層の安定な読み方は、真理値の段では代価がない。相等と帰属は小さな複製をもつので安定であり、モジュール `Stable`{.Agda} がそれらを構造 `Stable.𝒮ᵥ`{.Agda} にまとめ、`Δ₀`{.Agda} の論理式はどれも小さな複製を保つ。この読み方が無償で与えられないのは、データとしての有界でない存在である。記述原理 `Description ℓ`{.Agda} がそれを与える。累積階層は一つ上のレベルの層であり、これは `V♯`{.Agda} の抽出原理と同じことであって、確定記述 `describe`{.Agda} を与える。それは一つの台の性質であり、命題についての二つの原理の間に位置する。
+累積階層の安定な読み方は、真理値の段では代価がない。相等と帰属は小さな複製をもつので安定であり、モジュール `Stable`{.Agda} がそれらを構造 `Stable.𝒮ᵥ`{.Agda} にまとめ、`Δ₀`{.Agda} の論理式はどれも小さな複製を保つ。この読み方が無償で与えられないのは、データとしての有界でない存在である。記述原理 `Description ℓ`{.Agda} がそれを与える。累積階層は一つ上のレベルの層であり、これは `V♯`{.Agda} の抽出原理と同じことであって、確定記述 `describe`{.Agda} を与える。それは一つの台の性質であり、命題についての二つの原理の間に位置する。零化命題リサイズはそれを導き (`NullResizing→Description`{.Agda})、それは安定命題リサイズを導く (`Description→StableResizing`{.Agda})。本書が仮定するのはこの原理そのものと Ω♯ リサイズであり、どちらも命題リサイズと Ω リサイズを合わせたものから従う。
 
 | 言明 | 代価 |
 | --- | --- |
@@ -631,7 +629,6 @@ The stable reading of the hierarchy costs nothing at the level of truth values: 
 | 安定な原子と `Stable.𝒮ᵥ`{.Agda} | なし |
 | `Δ₀`{.Agda} の論理式の小さな複製 `Stable.Δ₀-small`{.Agda} | なし |
 | 確定記述 `describe`{.Agda} | 記述原理 |
-| `NullResizing→Description`{.Agda} | 零化命題リサイズが記述原理を与える |
-| `Description→StableResizing`{.Agda} | 記述原理が安定命題リサイズを与える |
+| 安定命題リサイズ `Description→StableResizing`{.Agda} | 記述原理 |
 : 累積階層の安定な読み方の代価
 <!--/-->

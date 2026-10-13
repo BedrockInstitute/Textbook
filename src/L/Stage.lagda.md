@@ -345,11 +345,11 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
 ```
 
 <!--en-->
-**Theorem** (`describeLeastOrd`{.Agda}) Under the description principle, if the values of `P`{.Agda} are stable and it is not refutable that some ordinal satisfies `P`{.Agda}, then there is a least ordinal for `P`{.Agda}, as data. No small copies are needed, and the hypothesis is a double negation rather than a sheaf existential. This is the place where an unbounded search would need null resizing; the description principle replaces the search by a definite description one level up.
+**Theorem** (`describeLeastOrd`{.Agda}) Under the description principle, if the values of `P`{.Agda} are stable and it is not refutable that some ordinal satisfies `P`{.Agda}, then there is a least ordinal for `P`{.Agda}, as data. No small copies are needed, and the hypothesis is a double negation rather than a sheaf existential. An unbounded property has no small copies, so the search of `leastOrdBelow`{.Agda} cannot run; the description principle replaces the search by a definite description one level up.
 <!--zh-->
-**定理** (`describeLeastOrd`{.Agda}) 在描述原理之下，若 `P`{.Agda} 的值都是稳定的，并且「某个序数满足 `P`{.Agda}」不可反驳，则存在 `P`{.Agda} 的最小序数，并且是作为数据给出的。这里不需要小副本，前提是双重否定而不是层化存在量化。无界的搜索在这里本需要零化命题降级；描述原理以高一级的限定摹状词代替了搜索。
+**定理** (`describeLeastOrd`{.Agda}) 在描述原理之下，若 `P`{.Agda} 的值都是稳定的，并且「某个序数满足 `P`{.Agda}」不可反驳，则存在 `P`{.Agda} 的最小序数，并且是作为数据给出的。这里不需要小副本，前提是双重否定而不是层化存在量化。无界的性质没有小副本，所以 `leastOrdBelow`{.Agda} 的搜索无法进行；描述原理以高一级的限定摹状词代替了搜索。
 <!--ja-->
-**定理** (`describeLeastOrd`{.Agda}) 記述原理のもとで、`P`{.Agda} の値が安定であり、ある順序数が `P`{.Agda} を満たすことが反論不能なら、`P`{.Agda} について最小の順序数がデータとして存在する。小さな複製は要らず、仮定は層化存在量化ではなく二重否定である。有界でない探索はここで零化命題リサイズを必要とするはずの場所であり、記述原理は探索を一つ上のレベルの確定記述で置き換える。
+**定理** (`describeLeastOrd`{.Agda}) 記述原理のもとで、`P`{.Agda} の値が安定であり、ある順序数が `P`{.Agda} を満たすことが反論不能なら、`P`{.Agda} について最小の順序数がデータとして存在する。小さな複製は要らず、仮定は層化存在量化ではなく二重否定である。有界でない性質は小さな複製をもたないので、`leastOrdBelow`{.Agda} の探索は進められない。記述原理は探索を一つ上のレベルの確定記述で置き換える。
 <!--/-->
 
 ```agda

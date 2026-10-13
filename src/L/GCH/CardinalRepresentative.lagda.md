@@ -21,19 +21,19 @@ For each ordinal of the constructible universe, this chapter shows that a cardin
 
 An ordinal need not be a cardinal, because it may inject into a smaller ordinal. The ordinals into which it injects form a nonempty collection, since it injects into itself, and the least member `μ`{.Agda} of this collection is a cardinal: if `μ`{.Agda} injected into one of its members `δ`{.Agda}, composition would make `δ`{.Agda} a smaller member of the collection. The question is how to find this least member. We search over the small type of indices of the successor of the ordinal, ordered by membership, and ask of each index whether the ordinal injects into the ordinal that it names. We then show that the least such index names a cardinal, contained in the ordinal and injectable in both directions, and assemble the representative.
 
-The search must decide, at each index, whether some smaller index is good. That is a statement about coded injections, which quantify over all constructible sets, so it lives one level above `ℓ`{.Agda}, and no tool of a single level decides it outright. Under the description principle the statement is stable (`stableInjL`{.Agda}), so stable resizing, which the description principle implies, gives it a small copy, and the free excluded middle for propositions with small copies decides it. This is the one place where the description principle `ds`{.Agda} is consumed directly. The imported results on composition of injections come from a chapter that is itself parameterized by both atoms.
+The search must decide, at each index, whether some smaller index is good. That is a statement about coded injections, which quantify over all constructible sets, so it lives one level above `ℓ`{.Agda}, and no tool of a single level decides it outright. Under the description principle the statement is stable (`stableInjL`{.Agda}), so stable resizing, which the description principle implies, gives it a small copy, and the free excluded middle for propositions with small copies decides it. This is the one place where the description principle `ds`{.Agda} is consumed directly. The imported results on composition of injections come from a chapter that is itself parameterized by both principles.
 <!--zh-->
 本章对可构造宇宙的每个序数，在层化存在量化的意义下证明存在基数代表：它是包含于该序数的内部基数，并与该序数之间有两个方向的内部编码单射 (`cardOf`{.Agda})。这个代表取为该序数能够单射到的最小序数。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 序数不一定是基数，因为它可能单射到更小的序数中。它所能单射到的序数构成一个非空的集合，因为它能单射到自身；这个集合的最小成员 `μ`{.Agda} 是基数：若 `μ`{.Agda} 单射到它的某个成员 `δ`{.Agda} 中，复合会使 `δ`{.Agda} 成为该集合中更小的成员。问题是如何找到这个最小成员。我们在该序数的后继的指标所成的小类型上搜索，指标按成员关系定序，并对每个指标询问：该序数是否单射到这个指标所命名的序数中。然后证明最小的这样的指标命名一个基数，它包含于该序数，并且两个方向都有单射，最后装配出代表。
 
-搜索必须在每个指标处判定是否存在更小的好指标。这是关于编码单射的陈述，而编码单射对全体可构造集合量化，所以它位于 `ℓ`{.Agda} 之上一个等级，单一等级上的工具不能直接判定它。在描述原理之下这个陈述是稳定的 (`stableInjL`{.Agda})，所以描述原理所蕴涵的稳定命题降级为它提供小副本，再由对有小副本的命题免费的排中律判定它。这是直接用到描述原理 `ds`{.Agda} 的唯一之处。所导入的关于单射复合的结果，来自一个本身以两个原子为参数的章节。
+搜索必须在每个指标处判定是否存在更小的好指标。这是关于编码单射的陈述，而编码单射对全体可构造集合量化，所以它位于 `ℓ`{.Agda} 之上一个等级，单一等级上的工具不能直接判定它。在描述原理之下这个陈述是稳定的 (`stableInjL`{.Agda})，所以描述原理所蕴涵的稳定命题降级为它提供小副本，再由对有小副本的命题免费的排中律判定它。这是直接用到描述原理 `ds`{.Agda} 的唯一之处。所导入的关于单射复合的结果，来自一个本身以这两条原理为参数的章节。
 <!--ja-->
 本章は、構成可能宇宙の各順序数について、層化存在量化の意味で基数代表が存在することを示す。それはその順序数に含まれる内部基数であり、順序数との間に両方向の内部の符号化された単射がある (`cardOf`{.Agda})。この代表は、その順序数が単射する最小の順序数として得られる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 順序数は基数であるとは限らない。より小さい順序数への単射をもつことがあるからである。順序数が単射する順序数は空でない集まりをなす。自分自身への単射があるからである。この集まりの最小の要素 `μ`{.Agda} は基数である。`μ`{.Agda} がその要素 `δ`{.Agda} の一つへ単射するなら、合成によって `δ`{.Agda} が集まりのより小さい要素になってしまうからである。問題は、この最小の要素をどう見つけるかである。順序数の後者の添字がなす小さな型の上で、帰属による順序に従って探索し、各添字について、その順序数がその添字の名指す順序数へ単射するかどうかを問う。次に、そのような最小の添字が、順序数に含まれ、両方向に単射をもつ基数を名指すことを示し、代表を組み立てる。
 
-探索は各添字で、より小さな良い添字があるかどうかを判定しなければならない。これは符号化された単射についての主張であり、符号化された単射はすべての構成可能集合について量化するので `ℓ`{.Agda} より一つ上のレベルにあり、一つのレベルの道具だけではそのまま判定できない。記述原理のもとではこの主張は安定なので (`stableInjL`{.Agda})、記述原理が導く安定命題リサイズがその小さな複製を与え、小さな複製をもつ命題についての無償の排中律がそれを判定する。これが記述原理 `ds`{.Agda} が直接消費される唯一の場所である。取り込まれる単射の合成についての結果は、それ自身が二つの原子を引数にとる章から来る。
+探索は各添字で、より小さな良い添字があるかどうかを判定しなければならない。これは符号化された単射についての主張であり、符号化された単射はすべての構成可能集合について量化するので `ℓ`{.Agda} より一つ上のレベルにあり、一つのレベルの道具だけではそのまま判定できない。記述原理のもとではこの主張は安定なので (`stableInjL`{.Agda})、記述原理が導く安定命題リサイズがその小さな複製を与え、小さな複製をもつ命題についての無償の排中律がそれを判定する。これが記述原理 `ds`{.Agda} が直接消費される唯一の場所である。取り込まれる単射の合成についての結果は、それ自身がこの二つの原理を引数にとる章から来る。
 <!--/-->
 
 ```agda

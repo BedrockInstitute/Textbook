@@ -54,11 +54,11 @@ Comparing two ordinals needs one classical step: if `A`{.Agda} is not included i
 <!--/-->
 
 <!--en-->
-We work in the cumulative hierarchy with its structure `𝒮ᵥ`{.Agda}, and write `x ∈ᵗ y`{.Agda} for the membership type. Membership and inclusion are propositions at level `ℓ-suc ℓ`{.Agda}, but they have small copies: membership by the local smallness of the hierarchy (`∈-small`{.Agda}), and inclusion because a set has a small type of members `⟪ A ⟫`{.Agda}. Classical reasoning about them therefore needs no resizing of null propositions: `byCasesˢ`{.Agda} and `null→stableˢ`{.Agda} decide them through their copies. `propBiimpl→Equiv`{.Agda} builds the equivalence of a copy from two implications.
+We work in the cumulative hierarchy with its structure `𝒮ᵥ`{.Agda}, and write `x ∈ᵗ y`{.Agda} for the membership type. Membership and inclusion are propositions at level `ℓ-suc ℓ`{.Agda}, but they have small copies: membership by the local smallness of the hierarchy (`∈-small`{.Agda}), and inclusion because a set has a small type of members `⟪ A ⟫`{.Agda}. Classical reasoning about them therefore needs no assumption beyond the presentations of sets: `byCasesˢ`{.Agda} and `null→stableˢ`{.Agda} decide them through their copies. `propBiimpl→Equiv`{.Agda} builds the equivalence of a copy from two implications.
 <!--zh-->
-我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。成员关系与包含关系是等级 `ℓ-suc ℓ`{.Agda} 上的命题，但它们有小副本：成员关系的小副本来自[层级]{.term-ref #hierarchy}的局部小性 (`∈-small`{.Agda})，包含关系的小副本来自集合有小的成员类型 `⟪ A ⟫`{.Agda}。因此关于它们的经典推理不需要零化命题降级：`byCasesˢ`{.Agda} 与 `null→stableˢ`{.Agda} 经由副本来判定它们。`propBiimpl→Equiv`{.Agda} 由两个蕴涵构造副本的等价。
+我们在累积层级及其结构 `𝒮ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的类型。成员关系与包含关系是等级 `ℓ-suc ℓ`{.Agda} 上的命题，但它们有小副本：成员关系的小副本来自[层级]{.term-ref #hierarchy}的局部小性 (`∈-small`{.Agda})，包含关系的小副本来自集合有小的成员类型 `⟪ A ⟫`{.Agda}。因此关于它们的经典推理除了集合的呈现之外不需要任何假设：`byCasesˢ`{.Agda} 与 `null→stableˢ`{.Agda} 经由副本来判定它们。`propBiimpl→Equiv`{.Agda} 由两个蕴涵构造副本的等价。
 <!--ja-->
-累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。帰属と包含はレベル `ℓ-suc ℓ`{.Agda} の命題であるが、小さな複製をもつ。帰属は階層の局所的な小ささにより (`∈-small`{.Agda})、包含は集合が小さな成員の型 `⟪ A ⟫`{.Agda} をもつことによる。したがってそれらについての古典的な推論には零化命題リサイズは要らない。`byCasesˢ`{.Agda} と `null→stableˢ`{.Agda} が複製を通してそれらを判定する。`propBiimpl→Equiv`{.Agda} は二つの含意から複製の同値を作る。
+累積階層とその構造 `𝒮ᵥ`{.Agda} の中で議論し、帰属の型を `x ∈ᵗ y`{.Agda} と書く。帰属と包含はレベル `ℓ-suc ℓ`{.Agda} の命題であるが、小さな複製をもつ。帰属は階層の局所的な小ささにより (`∈-small`{.Agda})、包含は集合が小さな成員の型 `⟪ A ⟫`{.Agda} をもつことによる。したがってそれらについての古典的な推論には、集合の提示のほかに仮定は要らない。`byCasesˢ`{.Agda} と `null→stableˢ`{.Agda} が複製を通してそれらを判定する。`propBiimpl→Equiv`{.Agda} は二つの含意から複製の同値を作る。
 <!--/-->
 
 ```agda
@@ -462,13 +462,13 @@ The alternative `a ∈ᵗ B`{.Agda} contradicts `¬a∈B`{.Agda}. If `a ≡ B`{.
 <!--en-->
 ## Recap
 
-Of any two ordinals, one belongs to the other or the two are equal, as a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership, and its classical input is confined to `null→stableˢ`{.Agda}, which yields `¬⊆ᵇ→witness`{.Agda}, and to `byCasesˢ`{.Agda}. Both apply to membership and inclusion through their small copies, so the argument needs no resizing of null propositions: Ω♯-resizing, which gives every set its small type of members, is enough.
+Of any two ordinals, one belongs to the other or the two are equal, as a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership, and its classical input is confined to `null→stableˢ`{.Agda}, which yields `¬⊆ᵇ→witness`{.Agda}, and to `byCasesˢ`{.Agda}. Both apply to membership and inclusion through their small copies, so the argument needs nothing beyond Ω♯-resizing, which gives every set its small type of members.
 <!--zh-->
 ## 小结
 
-任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化陈述 (`ord-tri`{.Agda})。证明是沿成员关系的双重归纳，其中经典的输入只限于 `null→stableˢ`{.Agda} (它给出 `¬⊆ᵇ→witness`{.Agda}) 与 `byCasesˢ`{.Agda}。二者都经由小副本作用于成员关系与包含关系，所以论证不需要零化命题降级：为每个集合提供小成员类型的 Ω♯ 降级就足够了。
+任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化陈述 (`ord-tri`{.Agda})。证明是沿成员关系的双重归纳，其中经典的输入只限于 `null→stableˢ`{.Agda} (它给出 `¬⊆ᵇ→witness`{.Agda}) 与 `byCasesˢ`{.Agda}。二者都经由小副本作用于成员关系与包含关系，所以论证只需要为每个集合提供小成员类型的 Ω♯ 降级，此外别无所需。
 <!--ja-->
 ## まとめ
 
-任意の二つの順序数について、一方が他方に属するか二つが等しい。これは層化存在量化で述べられる (`ord-tri`{.Agda})。証明は帰属関係に沿った二重帰納であり、古典的な入力は `null→stableˢ`{.Agda} (これが `¬⊆ᵇ→witness`{.Agda} を与える) と `byCasesˢ`{.Agda} に限られる。どちらも小さな複製を通して帰属と包含に適用されるので、論証に零化命題リサイズは要らない。すべての集合に小さな成員の型を与える Ω♯ リサイズで足りる。
+任意の二つの順序数について、一方が他方に属するか二つが等しい。これは層化存在量化で述べられる (`ord-tri`{.Agda})。証明は帰属関係に沿った二重帰納であり、古典的な入力は `null→stableˢ`{.Agda} (これが `¬⊆ᵇ→witness`{.Agda} を与える) と `byCasesˢ`{.Agda} に限られる。どちらも小さな複製を通して帰属と包含に適用されるので、論証に要るのは、すべての集合に小さな成員の型を与える Ω♯ リサイズだけである。
 <!--/-->

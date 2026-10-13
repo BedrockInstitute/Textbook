@@ -21,19 +21,19 @@ This chapter constructs order types inside the constructible universe: a well-fo
 
 A relation coded in `L` is a constructible set of ordered pairs whose endpoints lie in a constructible domain. The collapse assigns to each point of the domain an ordinal that records its position in the relation, and the set of these ordinals is the order type of the relation. The question is whether `L` itself contains this set, together with the assignment from the domain to it, as constructible sets. We answer in three steps. First the relation is collapsed to ordinals by recursion along it, carried out over a small presentation of the domain. Then the collapse is described by a formula of the first-order language of sets, so that replacement collects its values and its graph into sets of `L`. Finally, trichotomy of the relation makes the graph injective, which makes it a coded injection, and a converse construction runs this injection backwards on any set of collapse values that have preimages.
 
-Replacement for formulas of this kind consumes the description principle, and the chapters on recursion, on graphs of recursions and on definable injections that supply it take both atoms as parameters. The one case distinction in the existence proof for correct tables is decided differently, by a small copy of membership in a set of the hierarchy, so it spends no further resizing.
+Replacement for formulas of this kind consumes the description principle, and the chapters on recursion, on graphs of recursions and on definable injections that supply it take both principles as parameters. The one case distinction in the existence proof for correct tables is decided differently, by a small copy of membership in a set of the hierarchy, so it consumes no further assumption.
 <!--zh-->
 本章在可构造宇宙内部构造序型：把其中编码的良基关系塌缩到序数上，将塌缩的精确值域 (`otL`{.Agda}) 与塌缩的图 (`colTable`{.Agda}) 分别收集为集合；当三分律成立时，这张图便是从原定义域到该值域的编码单射 (`Code`{.Agda})。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
 在 `L` 中编码的关系，是端点落在某个可构造定义域中的有序对所构成的可构造集合。塌缩给定义域的每个点指派一个序数，它记录该点在关系中的位置，这些序数所成的集合就是关系的序型。问题在于，`L` 本身是否把这个集合，连同从定义域到它的指派，当作可构造集合包含在内。我们分三步回答。首先沿关系递归，把关系塌缩到序数上，递归在定义域的一个小呈现上进行。然后用一阶集合论语言的公式描述这个塌缩，使替换把它的取值和它的图收集为 `L` 的集合。最后，关系的三分律使图成为单射，从而成为编码单射；一个逆向构造则把这个单射反过来用在任何有原像的塌缩值的集合上。
 
-这类公式的替换要用到描述原理，提供替换的递归、递归的图和可定义单射这几章都取两个原子为参数。在证明正确表存在时，唯一的一次情形区分是另行判定的，用的是层级中集合的成员关系的小副本，所以不再花费降级。
+这类公式的替换要用到描述原理，提供替换的递归、递归的图和可定义单射这几章都取这两条原理为参数。在证明正确表存在时，唯一的一次情形区分是另行判定的，用的是层级中集合的成员关系的小副本，所以不再消耗任何假设。
 <!--ja-->
 本章は、構成可能宇宙の内部で順序型を構成する。そこで符号化された整礎関係を順序数へ崩壊させ、崩壊の正確な値域 (`otL`{.Agda}) と崩壊のグラフ (`colTable`{.Agda}) をそれぞれ集合として集める。三分律が成り立つとき、このグラフは元の定義域からその値域への符号化された単射になる (`Code`{.Agda})。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
 `L` で符号化された関係は、両端が構成可能な定義域に属する順序対からなる構成可能集合である。崩壊は定義域の各点に、関係の中でのその点の位置を記録する順序数を割り当て、これらの順序数の集合が関係の順序型である。問いは、`L` 自身がこの集合と、定義域からそこへの割り当てを、構成可能集合として含むかどうかである。三段階で答える。まず関係に沿った再帰で関係を順序数へ崩壊させる。この再帰は定義域の小さな提示の上で行う。次に崩壊を一階の集合論の言語の論理式で記述し、置換によってその値とグラフが `L` の集合に集められるようにする。最後に、関係の三分律によってグラフは単射になり、符号化された単射になる。逆向きの構成は、この単射を、原像をもつ崩壊値の任意の集合の上で逆に走らせる。
 
-この種の論理式についての置換は記述原理を消費し、それを供給する再帰、再帰のグラフ、定義可能な単射の各章は、二つの原子を引数にとる。正しい表の存在証明に現れる唯一の場合分けは別の仕方で判定され、階層の集合への帰属の小さな複製を使うので、リサイズをさらに消費することはない。
+この種の論理式についての置換は記述原理を消費し、それを供給する再帰、再帰のグラフ、定義可能な単射の各章は、二つの原理を引数にとる。正しい表の存在証明に現れる唯一の場合分けは別の仕方で判定され、階層の集合への帰属の小さな複製を使うので、仮定をさらに消費することはない。
 <!--/-->
 
 ```agda

@@ -9,22 +9,23 @@ links here for the complete treatment, preserved below in three parts.
 ## Approach
 
 The host is Cubical Agda. The metatheory assumes neither excluded middle nor a
-choice principle; its only principles beyond Cubical Agda are resizing atoms.
-Null resizing gives every null proposition one level up a copy at the level
-below, and Ω♯-resizing says that the small truth values, the stable propositions
-of a level, form a small type. Together they amount to Ω♯⁺-resizing, the
-smallness of the truth values of the logic of ¬¬-sheaves, and both follow from
-the familiar Ω⁺-resizing. Classical logic holds inside: excluded middle is a
-theorem of the logic of ¬¬-sheaves, whose truth values are the null propositions.
-At a single level it needs no assumption; one level up, where the truth values of
-set theory live, it is equivalent to null resizing. Case distinction produces data
-in every sheaf. No result needs more: ZF for the cumulative hierarchy, and ZFC and
-GCH for `L`, are proved from these atoms alone. Each module takes only the atoms
-it consumes, and each model theorem keeps a per-axiom assumption ledger that
-records which atom every axiom consumes; many consume neither. The
+choice principle; beyond Cubical Agda it takes two principles, one of existence
+and one of size. The description principle says that the cumulative hierarchy
+`V♯` is a sheaf one level up: every set described uniquely up to double negation
+exists as data. Ω♯-resizing says that the small truth values, the stable
+propositions of a level, form a small type. Both follow from two familiar
+principles taken together, propositional resizing and Ω-resizing. Classical
+logic holds inside: the truth values of set theory are the stable propositions
+one level up, tested at their own level, and in this stable reading excluded
+middle is a theorem that needs no assumption. Reasoning by cases is free as well
+wherever the tests stay at a single level or a proposition has a small copy. No
+result needs more: ZF for the cumulative hierarchy, and ZFC and GCH for `L`, are
+proved from these two principles alone. Each module takes only the principles it
+consumes, and each model theorem keeps a per-axiom assumption ledger that
+records what every axiom consumes; many axioms consume nothing. The
 constructive/classical boundary is enforced by types, since classical reasoning
-applies exactly to null propositions, rather than tracked by an excluded-middle
-parameter.
+applies exactly to the stable propositions, rather than tracked by an
+excluded-middle parameter.
 
 The one choice everything else follows from is **host-language maximalism**. We
 do **not** transcribe the textbook ZF axioms verbatim and then bend the proof

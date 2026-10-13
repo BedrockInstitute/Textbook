@@ -17,11 +17,11 @@ open import V.Description using ( Description )
 ```
 
 <!--en-->
-This chapter proves the power set axiom in the constructible universe (`hasPowerL`{.Agda}). The constructible subsets of a set lie among the members of its power set in the hierarchy; constructibility is stable under the description principle, so stable resizing makes it small, so their stages are bounded below a single ordinal, and separating the subsets out of the stage above it gives the power set. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
+This chapter proves the power set axiom in the constructible universe (`hasPowerL`{.Agda}). The constructible subsets of a set lie among the members of its power set in the hierarchy, which are indexed by a small type. To bound their stages below a single ordinal, constructibility must be selected by a small condition. It is a statement about the whole constructible universe, but under the description principle it is stable, and stable resizing, which the description principle implies, gives it a small copy. Separating the subsets out of the stage at that ordinal then gives the power set. The chapter is parameterized by a universe level `ℓ`{.Agda} and by the two principles the development assumes beyond Cubical Agda: `ds`{.Agda}, an instance of the description principle, and `Ω♯r`{.Agda}, an instance of Ω♯-resizing.
 <!--zh-->
-本章在可构造宇宙中证明幂集公理 (`hasPowerL`{.Agda})。一个集合的可构造子集都是它在累积层级中的幂集的成员；在描述原理之下可构造性是稳定的，所以稳定命题降级使它成为小的，于是它们所在的[层]{.term-ref #stage}被界定在同一个序数之下，再从该序数所对应的[层]{.term-ref #stage}中分离出这些子集，便得到幂集。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
+本章在可构造宇宙中证明幂集公理 (`hasPowerL`{.Agda})。一个集合的可构造子集都是它在累积层级中的幂集的成员，而这些成员由一个小类型索引。要把它们所在的[层]{.term-ref #stage}界定在同一个序数之下，可构造性必须由一个小条件选出。它是关于整个可构造宇宙的陈述，但在描述原理之下它是稳定的，而描述原理所蕴涵的稳定命题降级为它提供小副本。再从该序数所对应的[层]{.term-ref #stage}中分离出这些子集，便得到幂集。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 <!--ja-->
-本章は構成可能宇宙において冪集合の公理を証明する (`hasPowerL`{.Agda})。集合の構成可能な部分集合は、累積階層における冪集合の成員の中にある。記述原理のもとで構成可能性は安定なので、安定命題リサイズによって小さくなり、それらの段階は一つの順序数の下に抑えられ、その順序数に対応する段階からこれらの部分集合を分出すると冪集合が得られる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
+本章は構成可能宇宙において冪集合の公理を証明する (`hasPowerL`{.Agda})。集合の構成可能な部分集合は、累積階層における冪集合の成員の中にあり、その成員は小さな型で添字づけられる。それらの段階を一つの順序数の下に抑えるには、構成可能性を小さな条件で選び出さなければならない。構成可能性は構成可能宇宙全体についての主張であるが、記述原理のもとでは安定であり、記述原理が導く安定命題リサイズがその小さな複製を与える。そのうえで、その順序数に対応する段階からこれらの部分集合を分出すると冪集合が得られる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 <!--/-->
 
 ```agda
