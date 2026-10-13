@@ -679,3 +679,15 @@ in a semantics-free preview at 1280 and 390 px (en, light); defect 3 fixed in `s
 (the Ask AI guide and project texts in en, zh, ja now name the description principle and
 Ω♯-resizing). Observation 4 (definitions without `data-name`) is left for an Outcrop review.
 
+### 21.4 Correction of the naming rule; single-reading assessment (owner, 2026-10-13)
+
+- The owner's rule was misread in 21.1/21.2. It means: do not add new names with a superscript plus
+  without need; it does not mean removing the plus names the book already had. Wave M5b removed
+  pre-existing names under the misreading; they are restored: `Ω♯⁺ ℓ = hProp♯ ℓ (ℓ-suc ℓ)` (591
+  occurrences before M5b), `Ω♯⁺≡` (234), `inD⁺` (13), and the reader term "Ω⁺-resizing"
+  (`proposition-universe-resizing`), together with prose that M5b reworded only because of the
+  rule. The other removals stand: M0's connective aliases (an alias family, removed in M1.5 for
+  that reason) and the material that left the book with `Base.ResizedLEM` (planned in 21).
+- The owner leans towards migrating L's internal chapters to the single stable reading (option B,
+  reversing 21.2 option A) and asks for an assessment first.
+
