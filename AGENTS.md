@@ -426,9 +426,8 @@ interaction rather than applying a new design indiscriminately.
   in its body also navigates. Preserve dark/light loading and cancellation,
   including Safari layout.
 - Preserve automatic syntax help, glossary links, boilerplate source popups,
-  universe notation and the marked-operator face (exact clusters of a base with
-  a combining tilde, macron or dot) without changing copied code. Share palettes
-  across every code surface. Code spans the full containing
+  universe notation and the marked-operator face (exact clusters of a base with a combining tilde, macron or dot) without changing copied
+  code. Share palettes across every code surface. Code spans the full containing
   column without an outdent or external QED gutter. The exact rectangular `∎`
   is an absolute, noninteractive overlay at each compiler-certified definition's
   final line, at fixed opacity `.25`, even over code. Functions need an explicit
