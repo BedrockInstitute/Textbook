@@ -528,3 +528,25 @@ machine-wide):
 - `Separated` (two points of a sheaf one level up, separated by a small predicate, give
   `StableResizing`) becomes a visible named lemma in `Base.Resizing` (M5); `V.Description`
   derives `Description → StableResizing` as its instance at `∅`, `{∅}`, `∅ ∈ _` (M2).
+
+### 21.2 Two readings stay; the remaining plus names (owner, 2026-10-13)
+
+- Option A adopted. M3 proved that under the description principle a sheaf existential over `L`
+  with a stable body is stable (`stable∃L`), so the sheaf and stable readings agree on every
+  formula over `L` (`agree`; `agreeΔ₀` with `Ω♯Resizing` alone). L's internal chapters keep the
+  sheaf reading (strong existence); the model theorems use the stable reading.
+- This replaces step (2) of 21.1: `Connectives` keeps its two levels and serves the sheaf reading;
+  `∨̃ ∃̃` keep their definitions through `∥_∥♯[_]`; `sheafTruth` stays. The stable reading has no
+  named connective family: `stableTruth` writes its disjunction and existence with `¬¬♯`. The
+  single principle is presented as: a connective is the reflection of its type former; the
+  reflector depends on the test level (the higher inductive `∥_∥♯[ ℓ ]` one level down, `¬¬` at
+  the same level).
+- The qualified modules `V.Description.Stable` and `L.Constructible.Stable` are the final names of
+  the stable-reading structures.
+- Wave M5b removes the remaining plus names from the book: `Ω♯⁺ ℓ` is written out as
+  `hProp♯ ℓ (ℓ-suc ℓ)` (no abbreviation, as for `isSheaf (ℓ-suc ℓ)`), `Ω♯⁺≡` and `inD⁺` get plain
+  names, and the reader term "Ω⁺-resizing" is deleted: the composite it named is
+  `PropResizing` together with `ΩResizing` (the top row of the grid, middle and right; de Jong and
+  Escardó's Ω-resizing), stated in prose without a symbol. The grid's top-right cell is
+  `ΩResizing` (`hProp ℓ` essentially small), which alone does not give the description principle.
+
