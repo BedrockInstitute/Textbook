@@ -45,7 +45,7 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
       λ q hq all → rec¬¬ ⊥̃ (λ { (r , hr , witnesses) → rec¬¬ ⊥̃
         (λ { (x , hx , body) → all x hx r hr body }) witnesses }) (dense q hq)
 
-    existential-density : → ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (p : S)
+    existential-density : ∀ {n} (φ : Formula K (suc n)) (γ : Vec S n) (p : S)
       → ⟨ Forces (∃̇ φ) γ p ⟩♯ → ⟨ Conditions.Dense (Witnesses φ γ) p ⟩♯
     existential-density φ γ p forced q hq = stable (∃̄[ r ∶ S ] Below B R z r q ∧̃ Witnesses φ γ r)
       λ missing → ⊥*-rec (subst ⟨_⟩♯ (existential-reading φ γ p) forced q hq
@@ -57,7 +57,7 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
       λ q hq both → rec¬¬ ⊥̃ (λ { (r , hr , choices) → rec¬¬ ⊥̃
         (λ { (inl left) → fst both r hr left ; (inr right) → snd both r hr right }) choices }) (dense q hq)
 
-    disjunction-density : → ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
+    disjunction-density : ∀ {n} (φ ψ : Formula K n) (γ : Vec S n) (p : S)
       → ⟨ Forces (φ ∨̇ ψ) γ p ⟩♯ → ⟨ Conditions.Dense (λ q → Forces φ γ q ∨̄ Forces ψ γ q) p ⟩♯
     disjunction-density φ ψ γ p forced q hq = stable
       (∃̄[ r ∶ S ] Below B R z r q ∧̃ (Forces φ γ r ∨̄ Forces ψ γ r))

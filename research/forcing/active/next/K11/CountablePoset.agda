@@ -10,12 +10,12 @@ module K11.CountablePoset {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-su
   (covers : (x : ZFStructure.S 𝒮) → ⟨ ¬¬♯ (Σ[ n ∶ ℕ ] (enumeration n ≡ x)) ⟩♯)
   (carrier : ZFStructure.S 𝒮) where
 
-open import Base.DoubleNegationSheaf
-  using ( isNull; ∥_∥♯ₚ[_]; null∥∥♯; rec♯; sepSheaf; isSheafΣnull; caseSheaf; caseSheaf-yes; caseSheaf-no; extract )
-open import L.WellOrder.Base {ℓ} using ( natOrder; IsLeast; leastExists )
-open import Cubical.Foundations.Equiv using ( invEq; equivFun )
+open import Base.DoubleNegationSheaf using ( sepSheaf; isSheafΣnull; caseSheaf; caseSheaf-yes; caseSheaf-no )
+open import Base.InternalClassical using ( Stable≡; sheaf→extraction )
 open import Cubical.Data.Nat using ( +-comm )
+open import Cubical.Data.Nat.Order using ( _<_; <-wellfounded )
 open import Cubical.Foundations.HLevels using ( isSetΣSndProp )
+open import Cubical.Induction.WellFounded using ( module WFI )
 import Cubical.Data.Nat.Order as NatOrder
 
 open ZFStructure 𝒮 using ( S; _∈ˢ_ )
@@ -27,32 +27,33 @@ private
   sheafC : isSheaf (ℓ-suc ℓ) Condition
   sheafC = isSheafΣnull describes (λ p → fst (p ∈ˢ carrier)) (λ p → snd (p ∈ˢ carrier))
 
-  module Case {ℓy} {Y : Type ℓy} (sY : isSheaf (ℓ-suc ℓ) Y) (Q : Ω♯ (ℓ-suc ℓ)) (f : ⟨ Q ⟩♯ → Y) (g : (⟨ Q ⟩♯ → ⊥₀) → Y) where
-    private
-      R = nr (Q .fst) (Q .snd)
+  stableC : Stable≡ Condition
+  stableC c c' nn = sepSheaf sheafC ((c ≡ c') , isSetΣSndProp (ZFStructure.isSetS 𝒮) (λ x → snd (fst (x ∈ˢ carrier))) c c') nn c c' (λ e → e)
 
-    value : Y
-    value = caseSheaf (R .fst) sY (λ r → f (invEq (R .snd) r)) (λ n → g λ q → n (equivFun (R .snd) q))
+  Least : (ℕ → Ω♯ (ℓ-suc ℓ)) → ℕ → Type (ℓ-suc ℓ)
+  Least P j = ⟨ P j ⟩♯ × ((k : ℕ) → ⟨ P k ⟩♯ → k < j → ⊥₀)
 
-    yes : (q : ⟨ Q ⟩♯) → value ≡ f q
-    yes q = caseSheaf-yes (R .fst) sY _ _ (equivFun (R .snd) q) ∙ cong f (Q .fst .snd _ _)
-
-    no : (n : ⟨ Q ⟩♯ → ⊥₀) → value ≡ g n
-    no n = caseSheaf-no (R .fst) sY _ _ (λ r → n (invEq (R .snd) r)) ∙ cong g (isPropΠ (λ _ → isProp⊥) _ _)
+  least : (P : ℕ → Ω♯ (ℓ-suc ℓ)) → ⟨ ¬¬♯ (Σ[ j ∶ ℕ ] ⟨ P j ⟩♯) ⟩♯ → ⟨ ¬¬♯ (Σ[ j ∶ ℕ ] Least P j) ⟩♯
+  least P = rec¬¬ goal λ { (j , pj) → WFI.induction <-wellfounded step j pj }
+    where
+    goal : Ω♯ (ℓ-suc ℓ)
+    goal = ¬¬♯ (Σ[ j ∶ ℕ ] Least P j)
+    step : (j : ℕ) → ((k : ℕ) → k < j → ⟨ P k ⟩♯ → ⟨ goal ⟩♯) → ⟨ P j ⟩♯ → ⟨ goal ⟩♯
+    step j ih pj = byCases (¬¬♯ (Σ[ k ∶ ℕ ] ((k < j) × ⟨ P k ⟩♯))) goal
+      (rec¬¬ goal λ { (k , k<j , pk) → ih k k<j pk })
+      (λ nq → ∣ j , pj , (λ k pk k<j → ⊥*-rec (nq ∣ k , k<j , pk ∣¬¬)) ∣¬¬)
 
 module WithOrder (_≤_ : Condition → Condition → Ω♯ (ℓ-suc ℓ))
   (reflexive : (p : Condition) → ⟨ p ≤ p ⟩♯)
   (transitive : (p q r : Condition) → ⟨ p ≤ q ⟩♯ → ⟨ q ≤ r ⟩♯ → ⟨ p ≤ r ⟩♯)
   (base : Condition) where
 
-  private module Member (n : ℕ) = Case sheafC (enumeration n ∈ˢ carrier) (λ h → enumeration n , h) (λ _ → base) using ( value; yes )
-
   condition : ℕ → Condition
-  condition n = Member.value n
+  condition n = caseSheaf (fst (enumeration n ∈ˢ carrier)) sheafC (λ h → enumeration n , h) (λ _ → base)
 
   condition-at : (n : ℕ) (h : ⟨ enumeration n ∈ˢ carrier ⟩♯)
     → condition n ≡ (enumeration n , h)
-  condition-at n h = Member.yes n h
+  condition-at n h = caseSheaf-yes (fst (enumeration n ∈ˢ carrier)) sheafC _ _ h
 
   condition-covers : (p : Condition) → ⟨ ¬¬♯ (Σ[ n ∶ ℕ ] (condition n ≡ p)) ⟩♯
   condition-covers (p , hp) = map¬¬ (λ { (n , hn) → n
@@ -65,18 +66,16 @@ module WithOrder (_≤_ : Condition → Condition → Ω♯ (ℓ-suc ℓ))
   carrier-dense : ⟨ Dense carrier ⟩♯
   carrier-dense p = ∣ p , reflexive p , snd p ∣¬¬
 
-  private module Densify (n : ℕ) = Case describes (Dense (enumeration n)) (λ _ → enumeration n) (λ _ → carrier) using ( value; yes; no )
-
   dense : ℕ → S
-  dense n = Densify.value n
+  dense n = caseSheaf (fst (Dense (enumeration n))) describes (λ _ → enumeration n) (λ _ → carrier)
 
   dense-at : (n : ℕ) → ⟨ Dense (enumeration n) ⟩♯ → dense n ≡ enumeration n
-  dense-at n h = Densify.yes n h
+  dense-at n h = caseSheaf-yes (fst (Dense (enumeration n))) describes _ _ h
 
   dense-valid : (n : ℕ) → ⟨ Dense (dense n) ⟩♯
-  dense-valid n = byCases (Dense (enumeration n) .fst) (Dense (dense n) .fst) (Dense (dense n) .snd)
+  dense-valid n = byCases (Dense (enumeration n)) (Dense (dense n))
     (λ h → subst (λ x → ⟨ Dense x ⟩♯) (sym (dense-at n h)) h)
-    (λ nh → subst (λ x → ⟨ Dense x ⟩♯) (sym (Densify.no n λ h → nh h)) carrier-dense)
+    (λ nh → subst (λ x → ⟨ Dense x ⟩♯) (sym (caseSheaf-no (fst (Dense (enumeration n))) describes _ _ λ h → ⊥*-rec (nh h))) carrier-dense)
 
   candidate : ℕ → Condition → ℕ → Ω♯ (ℓ-suc ℓ)
   candidate n p j = (condition j ≤ p) ∧̃ (fst (condition j) ∈ˢ dense n)
@@ -90,36 +89,29 @@ module WithOrder (_≤_ : Condition → Condition → Ω♯ (ℓ-suc ℓ))
     target = ¬¬♯ (Σ[ j ∶ ℕ ] ⟨ candidate n p j ⟩♯)
 
   private
-    least-unique : (P : ℕ → Ω♯ (ℓ-suc ℓ)) (j j' : ℕ) → IsLeast natOrder P j → IsLeast natOrder P j' → j ≡ j'
+    least-unique : (P : ℕ → Ω♯ (ℓ-suc ℓ)) (j j' : ℕ) → Least P j → Least P j' → j ≡ j'
     least-unique P j j' lj lj' with j NatOrder.≟ j'
-    ... | NatOrder.lt h = ⊥₀-rec (snd lj' j (fst lj) (lift h))
+    ... | NatOrder.lt h = ⊥₀-rec (snd lj' j (fst lj) h)
     ... | NatOrder.eq e = e
-    ... | NatOrder.gt h = ⊥₀-rec (snd lj j' (fst lj') (lift h))
+    ... | NatOrder.gt h = ⊥₀-rec (snd lj j' (fst lj') h)
 
-    Steps : ℕ → Condition → Condition → hProp (ℓ-suc ℓ)
-    Steps n p c = ∥ Σ[ j ∶ ℕ ] (IsLeast natOrder (candidate n p) j × (condition j ≡ c)) ∥♯ₚ[ ℓ ]
+    Steps : ℕ → Condition → Condition → Ω♯ (ℓ-suc ℓ)
+    Steps n p c = ¬¬♯ (Σ[ j ∶ ℕ ] (Least (candidate n p) j × (condition j ≡ c)))
 
-    pathC : Condition → Condition → hProp (ℓ-suc ℓ)
-    pathC c c' = (c ≡ c') , isSetΣSndProp (ZFStructure.isSetS 𝒮) (λ x → snd (fst (x ∈ˢ carrier))) c c'
-
-    unique : (n : ℕ) (p c c' : Condition) → ⟨ Steps n p c ⟩ → ⟨ Steps n p c' ⟩ → c ≡ c'
-    unique n p c c' s s' = rec♯ (pathC c c') nullC (λ u → rec♯ (pathC c c') nullC (both u) s') s
+    unique : (n : ℕ) (p c c' : Condition) → ⟨ Steps n p c ⟩♯ → ⟨ Steps n p c' ⟩♯ → c ≡ c'
+    unique n p c c' s s' = stableC c c' λ ne → s (rec₁ isProp⊥ λ u → s' (rec₁ isProp⊥ λ u' → ne (both u u')))
       where
-      nullC : isNull (ℓ-suc ℓ) (pathC c c')
-      nullC P d = sepSheaf sheafC P d c c'
       Data : Condition → Type (ℓ-suc ℓ)
-      Data e = Σ[ j ∶ ℕ ] (IsLeast natOrder (candidate n p) j × (condition j ≡ e))
+      Data e = Σ[ j ∶ ℕ ] (Least (candidate n p) j × (condition j ≡ e))
       both : Data c → Data c' → c ≡ c'
       both (j , lj , e) (j' , lj' , e') = sym e ∙ cong condition (least-unique (candidate n p) j j' lj lj') ∙ e'
 
-    exists : (n : ℕ) (p : Condition) → ⟨ ¬¬♯ (Σ[ c ∶ Condition ] ⟨ Steps n p c ⟩) ⟩♯
-    exists n p = map¬¬ (λ { (j , lj) → condition j , ∣ j , lj , refl ∣¬¬ })
-      (leastExists natOrder (λ Q → byCases Q (∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ]) (null∥∥♯ _) (λ q → ∣ inl q ∣¬¬) (λ nq → ∣ inr nq ∣¬¬))
-        (candidate n p) (candidates n p))
+    exists : (n : ℕ) (p : Condition) → ⟨ ∃̄[ c ∶ Condition ] Steps n p c ⟩♯
+    exists n p = map¬¬ (λ { (j , lj) → condition j , ∣ j , lj , refl ∣¬¬ }) (least (candidate n p) (candidates n p))
 
   opaque
-    stepData : (n : ℕ) (p : Condition) → Σ[ c ∶ Condition ] ⟨ Steps n p c ⟩
-    stepData n p = extract sheafC (Steps n p) (λ _ → null∥∥♯ _) (unique n p) (exists n p)
+    stepData : (n : ℕ) (p : Condition) → Σ[ c ∶ Condition ] ⟨ Steps n p c ⟩♯
+    stepData n p = sheaf→extraction Condition sheafC (Steps n p) (unique n p) (exists n p)
 
   step : ℕ → Condition → Condition
   step n p = fst (stepData n p)

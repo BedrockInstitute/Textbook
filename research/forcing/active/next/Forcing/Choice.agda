@@ -8,7 +8,7 @@ module Forcing.Choice {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc �
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; sepSheaf; extract; ⟨_⟩♯; rec♯ )
+  using ( isSheaf; sepSheaf; ⟨_⟩♯ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import Forcing.AxiomSyntax public using ( nonemptyAt; disjointAt; transversalAt; choiceSentence )
 open import Forcing.Extraction 𝒮 using ( extracts )
@@ -48,9 +48,8 @@ module WithEquality (reflect : (x y : S) → ⟨ x ≈ˢ y ⟩♯ → x ≡ y) (
       where
       same : (u v : Fiber C a) → u ≡ v
       same (x , hx) (y , hy) = Σ≡Prop (λ v → ⟨ ((v ∈ˢ C) ∧̃ (v ∈ˢ a)) .fst ⟩isProp)
-        (rec♯ ((x ≡ y) , isSetS x y) (λ P d f → sepSheaf describes P d x y f)
-          (λ { (z , _ , unique) → reflect x z (unique x hx) ∙ sym (reflect y z (unique y hy)) })
-          (transversal a ha))
+        (sepSheaf describes ∥ _ ∥ₚ (transversal a ha) x y (rec₁ (isSetS x y)
+          λ { (z , _ , unique) → reflect x z (unique x hx) ∙ sym (reflect y z (unique y hy)) }))
 
       center : Fiber C a
       center = extracts describes (λ x → (x ∈ˢ C) ∧̃ (x ∈ˢ a))

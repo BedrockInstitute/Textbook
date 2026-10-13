@@ -1021,6 +1021,58 @@ Binding for every route-2 lane (`dev/forcing-route2-migration-2026-10.md`, owner
     `stableTruth`, the V.Ordinal name moves, `describesL ds` (R1c), and the `where open Connectives` of
     `Doctrine.Realize`. The list with file and line is `route2-forcing/r0/manual-sites.tsv` in the
     coordinator's scratch.
+77. Adopted by the coordinator (2026-10-13; proposed by lane A). State the results of `∣_∣¬¬`, `map¬¬` and `bind¬¬` in the unfolded form
+    `(∥ Y ∥₁ → ⊥₀) → ⊥₀` (definitionally `⟨ ¬¬♯ Y ⟩♯`; bodies unchanged). Cause: a target `⟨ ¬¬♯ ?Y ⟩♯`
+    has a defined head, so Agda checks the arguments before the target and infers the payload `?Y`
+    from an untyped tuple or a pattern lambda (I-7); the old HIT target `∥ ?Y ∥♯[ ℓ ]` was a data type and
+    fixed `?Y` from the expected type first. A Π target is rigid and is unified first. Evidence (lane A,
+    one process, own interface removed, imports warm): with the codemod's `Forcing.Stable`,
+    `Forcing.AtomicEquivalence` 57.13 s (baseline 1.167; `symmetric` 51.6 s alone), `UnionForcing` 1.875
+    (0.659), `PairingForcing` 0.887 (0.381), `AtomicRegularity` 0.534 (0.157), `AtomicLocality` 1.403
+    (0.630); with the unfolded result types in a scratch copy of the tree and nothing else changed: 1.251,
+    0.673, 0.398, 0.159, 0.641, and 14 measured modules within 0.97x to 1.11x of the baseline. Every
+    consumer checked unchanged. Until it is applied, a site can be cured by writing the payload type
+    (`witness : Σ[ F ∶ S ] ⟨ … ⟩♯`, then `∣ witness ∣¬¬`), but that is per site and the profile shows
+    the cost spread over every `map¬¬` chain (6x to 7x on `left`, `right`, `flip-bisim`).
+78. D3 core interfaces after lane A (refines 74, 75). `Forcing.Doctrine.Realize`: `stableLogic ℓ` (was
+    `sheafLogic`; `Forcing.OneCondition` still names `sheafLogic` and needs the rename);
+    `Names.WithConstants.Realization memReg eqReg` (was `WithResizing`, no `nr`), with `∨̄→NegOr`,
+    `∃̄→NegEx`, `NegOr→∨̄`. `Forcing.Doctrine.Quotient.AtFilter` keeps `_≈ᴳ_`, `_∈ᴳ_`, `R.𝒩` and
+    `Congruence`, whose field `equivalence` is now `BinaryRelation.isEquivRel (λ x y → ⟨ x ≈ᴳ y ⟩♯)` of
+    `Cubical.Relation.Binary.Base` (fields `reflexive`, `symmetric`, `transitive`, explicit arguments;
+    the `isEquivRel♯` of `Forcing.SheafQuotient` takes a relation null at level ℓ and no longer fits).
+    The carrier `Q`, `membership`, `𝒬` and `value-equality` are gone; `classes` moved to
+    `AtFilter.WithCarrier 𝒬 value value-membership value-equality representative .WithConstants ι`, which
+    takes the facade's data (`value-membership`, `value-equality` as paths of truth values,
+    `representative` in `¬¬` form) and returns the `StrongHom`. What `GenericQuotient` must provide (R2):
+    `structure`, `value`, those three facts, and a `Congruence` record with the new field names; `Truth`
+    builds `classes` through `WithCarrier` (it uses `AtFilter.WithConstants.classes … congruence ν` today).
+    `Forcing.FiniteSyntax.Along f cover` takes `cover : (b) → ⟨ ¬¬♯ (Σ[ a ∶ A ] f a ≡ b) ⟩♯` and returns
+    `¬¬` lifts (no level `ℓ₀`). A path target from a `¬¬` existence over a carrier described at
+    `ℓ-suc ℓ` is `sepSheaf describes ∥ _ ∥ₚ h x y (rec₁ (isSetS x y) …)` (`Forcing.Choice`; the same with
+    `isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ}` for truth values in `Forcing.AtomicEquivalence.unfold`).
+
+79. `describesL` (refines 69, which named `K10.LOrdinaryZFC`): defined once in the new module
+    `K10.LDescribes {ℓ} (Ω♯r : Ω♯Resizing ℓ)`, `describesL : Description ℓ → isSheaf (ℓ-suc ℓ)
+    (ZFStructure.S 𝒮̄ʟ)`, `describesL ds = isSheafΣnull ds isL λ x → stable→null (ℓ-suc ℓ) (isL x)
+    (stableIsL ds x)` (`L.Stage`). No lane-B module consumes it (none passes a ground sheaf hypothesis
+    over L). Consumers write `open import K10.LDescribes {ℓ} Ω♯r using ( describesL )` and keep the
+    codemod's `describesL ds`; where an L instance still hands `isSheafL` to a `FromZFC`/`WithOperations`
+    telescope (`K14.LCohenCertificate:19,34`, `K14.LCohenGround:36,70-73`) it becomes `describesL ds`.
+80. Host-path decisions (refines 68 for the five sites of design section 3). A decision on a path of
+    Boolean points needs no principle and no `Ω♯` proposition: into a truth value `Z` write
+    `stable Z λ nz → …` (the former negative branch, its path hypothesis refuted through `nz`), into a
+    path of the ground write `stable≡ reflect realize x y λ ne → …` (`Forcing.Extraction`). `byCases≡`
+    takes an `Ω♯` proposition and does not fit a path proposition. Applied in
+    `Compatibility.CompletionCertificate` (2), `Forcing.BooleanDensity` (1),
+    `Forcing.BooleanPredicateClauses` (2).
+81. `K11.LWitness.select φ γ : ⟨ γ ⊨̄ ∃̇ φ ⟩♯ → Σ[ x ∶ S ] ⟨ (x ∷ γ) ⊨̄ φ ⟩♯` over `𝒮̄ʟ` (stable on both
+    sides; the strong `SatEx` argument is gone), as `K11.LSkolemHull` and `K14.LCohenModel` already
+    call it. Inside: the stage `pickStage`/`pickWitness` of `L.ExistentialReflection ds Ω♯r`, then the
+    `src` recipe `extractLeast … (leastExistsˢ (orderAt α oα) ⟪ Lset α ⟫≃ predicate (λ x → stable-small
+    ds _ (stable⊨ φ _)) …)`, sealed at birth (`least`, S-1), with `L.Model.agree ds Ω♯r` at entry and
+    exit. The strong predicate `(element x ∷ γ) ⊨̃ φ : Ω♯⁺ ℓ` stays inside the module (strong-form
+    boundary of 67: `leastExistsˢ` and `pickWitness` supply and consume it).
 
 Open item (coordinator or owner decision; not settled by the design): the `src` syntax lemmas
 `FOL.Manipulation.Renaming.Sat` (`⊨-rename`), `FOL.Manipulation.Relabelling` (`⊨-map`, `embed-⊨`),
@@ -1066,3 +1118,147 @@ carrier over `Ω♯⁺ ℓ-zero`.
   largest ratios `Compatibility.ForcingNotion` 1.38x, `K11.SemanticTransport` 1.18x,
   `Forcing.BooleanAlgebra` 1.17x, all under the 0.3 s allowance). Unchanged sources measure 0.99x to
   1.02x, so the method agrees with the baseline's.
+
+## Route-2 lane A log
+
+Phase 1 (2026-10-13): the 36 modules of `route2-forcing/laneA.txt`. All 36 check (`check.py`, one
+process, `--safe`, timeout 300); none mentions `NullResizing`, `Base.ResizedLEM`, `sheafTruth`, `Ω♯⁺`,
+a strong truncation, `Connectives`, `ClassicalSheaf`, `SheafQuotient`, a postulate, a hole or a pragma
+(grep). Times: `gate.py -n 2` on the tree as it stands ("tree"), and the same method on a scratch copy
+of the tree that differs only by decision 77 in `Forcing.Stable` ("77"). Baseline sum of the 36:
+16.803 s; tree 76.904 s (4.58x; 19.772 s or 1.26x without `AtomicEquivalence`); with 77: 16.825 s
+(1.00x), every module within its bound.
+
+| Module | Base s | Tree s | Ratio | With 77 s | Edits beyond the codemod |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `AxiomSyntax` | 0.078 | 0.078 | 1.00 | 0.076 | none |
+| `Coding` | 0.336 | 0.369 | 1.10 | 0.350 | none |
+| `Doctrine.Frame` | 0.160 | 0.167 | 1.04 | 0.173 | none |
+| `FiniteSyntax` | 0.075 | 0.112 | 1.49 | 0.070 | `Along` on a `¬¬` cover (strong truncation at `ℓ₀`) |
+| `AtomicSyntax` | 0.735 | 0.843 | 1.15 | 0.763 | none |
+| `Choice` | 0.057 | 0.058 | 1.02 | 0.055 | path target: `sepSheaf describes ∥ _ ∥ₚ` |
+| `Doctrine.Regular` | 0.385 | 0.380 | 0.99 | 0.383 | none |
+| `Infinity` | 0.059 | 0.074 | 1.25 | 0.063 | none |
+| `AtomicClosure` | 0.399 | 0.389 | 0.97 | 0.385 | none |
+| `ConditionOrder` | 0.066 | 0.085 | 1.29 | 0.070 | none |
+| `Doctrine.Generic` | 1.252 | 1.265 | 1.01 | 1.175 | none |
+| `Doctrine.Realize` | 0.515 | 0.391 | 0.76 | 0.363 | `stableLogic`, `Realization`, `classical` (78) |
+| `Generic` | 0.064 | 0.067 | 1.05 | 0.063 | none |
+| `PairProperties` | 0.211 | 0.231 | 1.09 | 0.211 | named target `Target : Ω♯ (ℓ-suc ℓ)` for `rec¬¬` |
+| `Definability` | 0.553 | 0.741 | 1.34 | 0.561 | none |
+| `Doctrine.Quotient` | 1.570 | 1.569 | 1.00 | 1.477 | carrier out, `WithCarrier`, `isEquivRel` (78) |
+| `Products` | 0.331 | 0.556 | 1.68 | 0.355 | none |
+| `AtomicLocality` | 0.630 | 1.403 | 2.23 STOP | 0.641 | none |
+| `Relations` | 0.184 | 0.211 | 1.15 | 0.186 | none |
+| `AtomicRegularity` | 0.157 | 0.534 | 3.40 STOP | 0.156 | none |
+| `Names` | 0.206 | 0.395 | 1.92 | 0.225 | none |
+| `AtomicEquivalence` | 1.167 | 57.132 | 48.96 STOP | 1.312 | truth-value path: `sepSheaf isSheafHProp♯ ∥ _ ∥ₚ` |
+| `FormulaCode` | 1.327 | 1.243 | 0.94 | 1.245 | none |
+| `AtomicWitness` | 0.537 | 0.866 | 1.61 FAIL | 0.577 | none |
+| `FormulaConstantMapping` | 1.918 | 1.919 | 1.00 | 2.045 | none |
+| `FormulaInference` | 0.106 | 0.147 | 1.39 | 0.118 | codemod defect `: →` (2 sites) |
+| `Logic` | 1.468 | 1.410 | 0.96 | 1.342 | `stableLogic` |
+| `NameSeparations` | 0.228 | 0.224 | 0.98 | 0.227 | none |
+| `Validity` | 0.022 | 0.029 | 1.32 | 0.026 | none |
+| `EmptyForcing` | 0.134 | 0.154 | 1.15 | 0.147 | none |
+| `NamePowers` | 0.340 | 0.390 | 1.15 | 0.373 | none |
+| `NameUnions` | 0.070 | 0.078 | 1.11 | 0.074 | none |
+| `PairingForcing` | 0.381 | 0.887 | 2.33 STOP | 0.447 | codemod defect `: →` (3 sites) |
+| `Point` | 0.103 | 0.180 | 1.75 | 0.106 | none |
+| `UltrafilterPoint` | 0.320 | 0.452 | 1.41 | 0.305 | none |
+| `UnionForcing` | 0.659 | 1.875 | 2.85 STOP | 0.680 | none |
+
+- Diagnosis of the stops (Part 0, Q-1 then I-7): per-definition profile of `AtomicEquivalence`: `symmetric`
+  51.6 s of 60.7 s, `OnSupport.left` 5.1 s; the committed module against the old `src`: `left` 92 ms,
+  `right` 122 ms, `flip-bisim` 65 ms, `symmetric` under 22 ms. Writing the payload type of the
+  `∣ … ∣¬¬` tuple in `symmetric` took it to under 50 ms, and in `left` from 4.8 s to 0.7 s; giving
+  `map¬¬` a Π result type locally took `flip-bisim` from 468 to 88 ms. Hence decision 77; the per-site
+  experiments were reverted, so the tree holds the plain port and the stops stand until 77 is applied.
+- Decisions added: 77 (proposal for `Forcing.Stable`), 78 (D3 core interfaces). Open needs for
+  modules outside lane A: `Forcing.OneCondition` (`sheafLogic`), `Forcing.GenericQuotient` and
+  `Forcing.Truth` (decision 78), and the codemod defect `: →` left by a deleted `nr` binder in
+  `Forcing.CollectionSchema:176`, `Forcing.CheckAbsoluteness:121`, `Forcing.ReplacementSchema:216`.
+- Stopping point: the list is done. Gate-blocked on decision 77: `AtomicLocality`, `AtomicRegularity`,
+  `AtomicEquivalence`, `AtomicWitness`, `PairingForcing`, `UnionForcing` (and the slice sum). After 77
+  is applied, re-run `gate.py -n 2` on the 36 modules; nothing else is pending in lane A.
+
+## Route-2 lane B log
+
+- Scope: the 55 modules of `route2-forcing/laneB.txt` plus the new `K10.LDescribes`. All 56 check
+  (`check.py` under `timeout 300`, one process, `--safe`); no postulate, hole, pragma, `trustMe`, `Dec`,
+  `NullResizing`, `Base.ResizedLEM`, `sheafTruth` or warning. The only strong form left is the
+  `Ω♯⁺ ℓ` predicate inside `K11.LWitness` (decision 81).
+- Gate after decision 77 (`gate.py -n 2`, all 55 with a baseline): every module passes; slice sum
+  16.976 s against 17.596 s (0.96x). Table below (new = that run).
+- Before decision 77 the same modules measured a slice of 1.15x to 1.19x with `gate.py`. Diagnosis (Q-1,
+  C-1, I-7): per definition the cost sat in `map¬¬` chains (`NameConstruction.adjoin-support` 27 ms legacy,
+  149 ms new; `AtomicExtensionality…right` 29 ms, 249 ms). In a probe copy of `NameConstruction`,
+  writing `{Y}` cut `adjoin-support` to 84 ms, `{X}` alone did nothing, and the eliminators stated with
+  the unfolded type `(∥ Y ∥₁ → ⊥₀) → ⊥₀` gave 25 ms (the hProp spelling `⟨ ¬ ¬ ∥ Y ∥ₚ ⟩` 137 ms):
+  the same cause as decision 77, which removed it. Part of the earlier excess was also contention with
+  the other lane's process: a same-session paired run of the legacy sources (copies of the baseline tree
+  and the legacy `src` interfaces in the lane's scratch, `pairgate.py`) put `CompletionCertificate` at
+  1.05x where `gate.py` read 1.14x to 1.16x.
+- Stopping point: the list is done; nothing pending in lane B. Consumers outside the list that must
+  follow decisions 79 and 81 when they are unblocked: `K10.LOrdinaryZFC`, `K11.LSkolemHull`,
+  `K11.LCountableTransitive`, `K14.{LCohenCertificate, LCohenGround, LCohenModel}`, `K15.LContinuum`
+  (import `describesL`; `isSheafL` as a ground hypothesis becomes `describesL ds`).
+
+| Module | Baseline s | New s | Ratio | Edits beyond the codemod |
+| --- | ---: | ---: | ---: | --- |
+| `Compatibility.TruthAlgebra` | 0.015 | 0.013 | 0.87 | codemod only |
+| `Forcing.BooleanAlgebra` | 0.086 | 0.092 | 1.07 | codemod only |
+| `Forcing.Transitivity` | 0.018 | 0.019 | 1.06 | codemod only |
+| `K10.DefinableFixedPoint` | 0.120 | 0.130 | 1.08 | codemod only |
+| `K11.CountablePoset` | 0.333 | 0.253 | 0.76 | rework (design 3, decision 11): `Case` removed, `caseSheaf` along level-(ℓ+1) propositions with `sheafC`/`describes`; local `Least`, `least` (¬¬ least index by `WFI.induction <-wellfounded` and `byCases`); `Steps` in `¬¬♯`; `stableC` by `sepSheaf`; `stepData` by `sheaf→extraction Condition sheafC` (opaque) |
+| `K11.LWitness` | 0.053 | 0.067 | 1.26 | `src` least-witness recipe, `select` in the stable reading (decision 81) |
+| `K11.NatCoding` | 0.069 | 0.053 | 0.77 | codemod only |
+| `K11.SemanticTransport` | 0.245 | 0.251 | 1.02 | codemod only |
+| `K15.OmegaCardinal` | 0.130 | 0.117 | 0.90 | `TruthView 𝒮̃ᵥ (stableTruth V♯)` (ill-typed) replaced by `⟨ δ ∈ ω ⟩♯` of `V.Hierarchy._∈_`; `strong→weak` at the two `src` inputs (`∈#-elim`, `ω→`) |
+| `Compatibility.CompilerInterface` | 0.026 | 0.026 | 1.00 | codemod only |
+| `Compatibility.ForcingNotion` | 0.123 | 0.138 | 1.12 | codemod only |
+| `Forcing.BooleanImplication` | 0.268 | 0.277 | 1.03 | codemod only |
+| `Forcing.CheckSyntax` | 0.136 | 0.141 | 1.04 | codemod only |
+| `Forcing.DefinableValueImages` | 0.144 | 0.143 | 0.99 | codemod only |
+| `Forcing.NameMapSyntax` | 0.229 | 0.205 | 0.90 | codemod only |
+| `Forcing.OrdinalPairSyntax` | 0.098 | 0.101 | 1.03 | codemod only |
+| `Forcing.OrdinalSyntax` | 0.085 | 0.084 | 0.99 | codemod only |
+| `Forcing.PowerSyntax` | 0.031 | 0.029 | 0.94 | codemod only |
+| `Forcing.RecursionSyntax` | 0.252 | 0.275 | 1.09 | codemod only |
+| `Forcing.WellOrder` | 0.121 | 0.126 | 1.04 | codemod only |
+| `K11.Elementarity` | 0.301 | 0.255 | 0.85 | codemod only |
+| `Compatibility.CompletionCertificate` | 2.795 | 2.777 | 0.99 | two host-path decisions by `stable` (decision 80) |
+| `Compatibility.FormulaLaws` | 0.126 | 0.129 | 1.02 | codemod only |
+| `Forcing.BooleanInfinitary` | 0.159 | 0.163 | 1.03 | codemod only |
+| `Forcing.FunctionSyntax` | 0.187 | 0.199 | 1.06 | codemod only |
+| `Forcing.OrderTypeSyntax` | 0.125 | 0.125 | 1.00 | codemod only |
+| `Forcing.OrdinalMaximum` | 0.179 | 0.174 | 0.97 | codemod only |
+| `Forcing.Values` | 0.382 | 0.362 | 0.95 | codemod only |
+| `Forcing.AtomicValueGraphs` | 3.427 | 3.537 | 1.03 | codemod only |
+| `Forcing.CardinalSyntax` | 0.172 | 0.170 | 0.99 | codemod only |
+| `Forcing.ChainCondition` | 0.124 | 0.126 | 1.02 | codemod only |
+| `Forcing.FiniteSets` | 0.059 | 0.061 | 1.03 | codemod only |
+| `Forcing.FunctionRenaming` | 0.029 | 0.028 | 0.97 | codemod only |
+| `Forcing.GroundFunctions` | 0.278 | 0.272 | 0.98 | codemod only |
+| `Forcing.HartogsSyntax` | 0.215 | 0.222 | 1.03 | codemod only |
+| `Forcing.RegularOpenSyntax` | 0.268 | 0.253 | 0.94 | codemod only |
+| `Forcing.UltrafilterAcceptance` | 0.221 | 0.218 | 0.99 | codemod only |
+| `Forcing.BinaryRelations` | 0.140 | 0.140 | 1.00 | codemod only |
+| `Forcing.HartogsTransport` | 0.014 | 0.014 | 1.00 | codemod only |
+| `K11.GenericBridge` | 0.300 | 0.243 | 0.81 | codemod only |
+| `Forcing.BooleanOrder` | 0.166 | 0.165 | 0.99 | codemod only |
+| `Forcing.BooleanDensity` | 0.238 | 0.228 | 0.96 | one host-path decision by `stable` with a typed helper `zero≤` (decision 80) |
+| `Forcing.BooleanSupremum` | 0.065 | 0.070 | 1.08 | codemod only |
+| `Forcing.PossibleValueSyntax` | 0.501 | 0.509 | 1.02 | codemod only |
+| `Forcing.AtomicBoolean` | 0.284 | 0.292 | 1.03 | `rec♯` into a path of truth values replaced by `Ω♯≡` of two `rec¬¬` with a typed `read` |
+| `Forcing.BooleanPredicateClauses` | 0.189 | 0.172 | 0.91 | host-path decisions by `stable` and `stable≡` (decision 80); `stableTruth` moved into the pre-declaration import (the codemod used it in the telescope before importing it) |
+| `Forcing.NameAtomicComparison` | 1.988 | 1.587 | 0.80 | codemod only |
+| `Forcing.NameConstruction` | 0.239 | 0.237 | 0.99 | codemod only |
+| `Forcing.NameRoundtripSyntax` | 0.432 | 0.298 | 0.69 | codemod only |
+| `Forcing.NameWeights` | 0.187 | 0.194 | 1.04 | codemod only |
+| `Forcing.PossibleCoverSyntax` | 0.452 | 0.455 | 1.01 | codemod only |
+| `Forcing.AtomicExtensionality` | 0.149 | 0.140 | 0.94 | codemod only |
+| `Forcing.GraphOperations` | 0.115 | 0.119 | 1.03 | codemod only |
+| `Forcing.NameCollections` | 0.229 | 0.221 | 0.97 | codemod only |
+| `Forcing.NamePairs` | 0.279 | 0.281 | 1.01 | codemod only |
+| `K10.LDescribes` | - | 0.010 | - | new (decision 79), 11 nonblank lines |

@@ -2,11 +2,11 @@
 
 open import Base.Prelude
 open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯ )
-open import FOL.ZFStructure using ( ZFStructure )
+open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 import FOL.ZFModel
 import Forcing.BooleanAlgebra
 import Forcing.Coding
-open import Forcing.Stable using ( ⊥̃; _∧̃_ )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; stable )
 
 module Forcing.BooleanPredicateClauses {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ)))
   (reflect : (x y : ZFStructure.S 𝒮) → ⟨ ZFStructure._≈ˢ_ 𝒮 x y ⟩♯ → x ≡ y)
@@ -22,8 +22,7 @@ module Forcing.BooleanPredicateClauses {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (
     ≡ _∧̃_ (ZFStructure._∈ˢ_ 𝒮 p B)
       (_∧̃_ (ZFStructure._∈ˢ_ 𝒮 q B) (FOL.ZFModel._⊆ˢ_ 𝒮 stableTruth p q))) where
 
-open import FOL.ZFStructure using ( stableTruth )
-open import Forcing.Extraction 𝒮 using ( null≡ )
+open import Forcing.Extraction 𝒮 using ( stable≡ )
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.ZFModel 𝒮 stableTruth using ( _⊆ˢ_ )
 open import Forcing.AtomicSyntax 𝒮 using ( Below )
@@ -41,9 +40,8 @@ open Relation.Conditions using ( Neg )
 positive-bound : (u v : Pt B)
   → ((p : Pt B) → ⟨ Nonzero p ⟩♯ → ⟨ p ≤ᴮ u ⟩♯ → ⟨ p ≤ᴮ v ⟩♯)
   → ⟨ u ≤ᴮ v ⟩♯
-positive-bound u v bound = Classical.byCases nr ((u ≡ ⊥ᴮ) , isSetPt B u ⊥ᴮ) (fst (u ≤ᴮ v)) (snd (u ≤ᴮ v))
-  (λ zero-u → subst (λ w → ⟨ w ≤ᴮ v ⟩♯) (sym zero-u) (⊥-least v))
-  λ nonzero-u → bound u (λ same → ⊥₀-rec (nonzero-u same)) (≤ᴮ-refl u)
+positive-bound u v bound = stable (u ≤ᴮ v) λ nz → nz (bound u
+  (λ zero-u → ⊥₀-rec (nz (subst (λ w → ⟨ w ≤ᴮ v ⟩♯) (sym zero-u) (⊥-least v)))) (≤ᴮ-refl u))
 
 positive-extensional : (u v : Pt B)
   → ((p : Pt B) → ⟨ Nonzero p ⟩♯ → (p ≤ᴮ u) ≡ (p ≤ᴮ v)) → u ≡ v
@@ -71,10 +69,8 @@ negative-order P u agree p hp = Ω♯≡ forward backward
       (⊆ˢ-trans (Relation.below-order (q , fst hq) p hq) h))
 
   backward : ⟨ Neg P (fst p) ⟩♯ → ⟨ p ≤ᴮ (¬ᴮ u) ⟩♯
-  backward absent = ∧̃⊥→≤¬ p u (Pt≡ (Classical.byCases nr ((w ≡ ⊥ᴮ) , isSetPt B w ⊥ᴮ)
-    ((fst w ≡ fst ⊥ᴮ) , isSetS _ _) (null≡ reflect realize (fst w) (fst ⊥ᴮ)) (cong fst)
-    λ nonzero-w → ⊥*-rec (absent (fst w)
-      (Relation.positive-below w p (λ same → ⊥₀-rec (nonzero-w same)) (∧̃-lb₁ p u))
-      (subst ⟨_⟩♯ (agree w (λ same → ⊥₀-rec (nonzero-w same))) (∧̃-lb₂ p u)))))
+  backward absent = ∧̃⊥→≤¬ p u (Pt≡ (stable≡ reflect realize (fst w) (fst ⊥ᴮ) λ ne → ⊥*-rec (absent (fst w)
+    (Relation.positive-below w p (λ same → ⊥₀-rec (ne (cong fst same))) (∧̃-lb₁ p u))
+    (subst ⟨_⟩♯ (agree w (λ same → ⊥₀-rec (ne (cong fst same)))) (∧̃-lb₂ p u)))))
     where
     w = p ⊓ᴮ u

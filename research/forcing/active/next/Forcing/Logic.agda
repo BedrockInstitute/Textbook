@@ -17,7 +17,7 @@ open import Forcing.Names 𝒮 using ( Name )
 open import Forcing.ConditionOrder 𝒮 using ( ConditionOrder )
 open import Forcing.Generic 𝒮 using ( Positive )
 open import Forcing.Doctrine.Frame using ( NegLogic; Site; Frame; Filter; Env; cons; term; env )
-open import Forcing.Doctrine.Realize using ( sheafLogic )
+open import Forcing.Doctrine.Realize using ( stableLogic )
 import Forcing.ConditionOrder
 import Forcing.Generic
 import Forcing.FormulaCode
@@ -89,7 +89,7 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
   memF x y c = MemForce B R z (fst c) (fst x) (fst y)
   eqF x y c = EqForce B R z (fst c) (fst x) (fst y)
 
-  site : Site (sheafLogic ℓ)
+  site : Site (stableLogic ℓ)
   site = record
     { C = Cond ; Below = Below♯
     ; below-trans = λ {p} {q} {r} rq qp → below-trans (fst p) (fst q) (fst r) (fst (snd p)) rq qp
@@ -179,7 +179,7 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
         (Codes.frame (vec (env ν σ ρ)) (fst c)) (shift-fits σ ρ (fst c)) ∙ e (env ν σ ρ) c
 
     private
-      module L = NegLogic (sheafLogic ℓ) using ( Π; _⇒_; _∧_; ⊥; ⊤ )
+      module L = NegLogic (stableLogic ℓ) using ( Π; _⇒_; _∧_; ⊥; ⊤ )
 
       adm-⊤′ : {n : ℕ} → Adm {n} (λ _ _ → L.⊤)
       adm-⊤′ {n} = ∣ (⊥̇ ⇒̇ ⊥̇) , reads-⊤ n ∣₁
@@ -213,12 +213,12 @@ module AtOrder (B R z : S) (order : ConditionOrder B R z) where
       adm-≈′ : Adm {2} (λ ρ → eqF (ρ zero) (ρ (suc zero)))
       adm-≈′ = ∣ Compiled.eqCode (var zero) (var (suc zero)) , reads-≈ ∣₁
 
-    frame : Frame (sheafLogic ℓ) site K ν (ℓ-suc (ℓ-suc ℓ))
+    frame : Frame (stableLogic ℓ) site K ν (ℓ-suc (ℓ-suc ℓ))
     frame = record
       { Adm = Adm ; isPropAdm = λ _ → squash₁ ; adm-⊤ = adm-⊤′ ; adm-neg = adm-neg′ ; adm-∧ = adm-∧′
       ; adm-⇒ = adm-⇒′ ; adm-∀ = adm-∀′ ; adm-sub = adm-sub′ ; adm-∈ = adm-∈′ ; adm-≈ = adm-≈′ }
 
-  filter : (U : S → Ω♯ (ℓ-suc ℓ)) → Forcing.Generic.Filter 𝒮 B R z U → Filter (sheafLogic ℓ) Below♯
+  filter : (U : S → Ω♯ (ℓ-suc ℓ)) → Forcing.Generic.Filter 𝒮 B R z U → Filter (stableLogic ℓ) Below♯
   filter U 𝒻 = record
     { G = λ c → U (fst c)
     ; G-pos = λ {c} _ → below-refl (fst c) (fst (snd c)) (snd (snd c))

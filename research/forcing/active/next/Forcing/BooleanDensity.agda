@@ -27,7 +27,7 @@ open import Forcing.BooleanAlgebra 𝒮 using ( Pt; Pt≡; isSetPt; _≤ᴮ_; �
 open import Forcing.BooleanInfinitary 𝒮 extensional B L Cm Kc
 import Forcing.BooleanOrder
 import Forcing.ConditionOrder
-open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; byCases; rec¬¬; ∣_∣¬¬ )
+open import Forcing.Stable using ( _∧̃_; ∃̄[]-syntax; ∃̄[∶]-syntax; stable; byCases; rec¬¬; ∣_∣¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 
@@ -88,14 +88,14 @@ module AtRelation (R : S)
       impossible noTarget = ⊥*-rec (below-nonzero qᴮ p hq zero-q)
         where
         disjoint : (u : Pt B) → ⟨ fst u ∈ˢ X ⟩♯ → ⟨ (qᴮ ⊓ᴮ u) ≤ᴮ ⊥ᴮ ⟩♯
-        disjoint u hu = Classical.byCases nr ((qᴮ ⊓ᴮ u ≡ ⊥ᴮ) , isSetPt B (qᴮ ⊓ᴮ u) ⊥ᴮ)
-          (fst ((qᴮ ⊓ᴮ u) ≤ᴮ ⊥ᴮ)) (snd ((qᴮ ⊓ᴮ u) ≤ᴮ ⊥ᴮ))
-          (λ e → subst (λ v → ⟨ (qᴮ ⊓ᴮ u) ≤ᴮ v ⟩♯) e (≤ᴮ-refl (qᴮ ⊓ᴮ u)))
-          λ hn → ⊥₀-rec (noTarget ∣ fst (qᴮ ⊓ᴮ u) ,
-            positive-below (qᴮ ⊓ᴮ u) qᴮ (λ e → ⊥₀-rec (hn e)) (∧̃-lb₁ qᴮ u) ,
+        disjoint u hu = stable ((qᴮ ⊓ᴮ u) ≤ᴮ ⊥ᴮ) λ nz → noTarget ∣ fst (qᴮ ⊓ᴮ u) ,
+            positive-below (qᴮ ⊓ᴮ u) qᴮ (λ e → ⊥₀-rec (nz (zero≤ e))) (∧̃-lb₁ qᴮ u) ,
             lower (fst u) (fst (qᴮ ⊓ᴮ u)) (snd u)
-              (positive-below (qᴮ ⊓ᴮ u) u (λ e → ⊥₀-rec (hn e)) (∧̃-lb₂ qᴮ u))
-              (subst ⟨_⟩♯ (members u) hu) ∣¬¬)
+              (positive-below (qᴮ ⊓ᴮ u) u (λ e → ⊥₀-rec (nz (zero≤ e))) (∧̃-lb₂ qᴮ u))
+              (subst ⟨_⟩♯ (members u) hu) ∣¬¬
+          where
+          zero≤ : qᴮ ⊓ᴮ u ≡ ⊥ᴮ → ⟨ (qᴮ ⊓ᴮ u) ≤ᴮ ⊥ᴮ ⟩♯
+          zero≤ e = subst (λ v → ⟨ (qᴮ ⊓ᴮ u) ≤ᴮ v ⟩♯) e (≤ᴮ-refl (qᴮ ⊓ᴮ u))
 
         zero-q : qᴮ ≡ ⊥ᴮ
         zero-q = ≤⊥→≡⊥ qᴮ (subst (λ v → ⟨ v ≤ᴮ ⊥ᴮ ⟩♯)

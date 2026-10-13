@@ -7,8 +7,7 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯ )
 
 module K15.OmegaCardinal {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
-open import FOL.ZFStructure using ( stableTruth; module TruthView )
-open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
+open import V.Hierarchy {ℓ} using ( V♯; _∈_ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
 open import V.Constructions {ℓ} Ω♯r using ( ω; #_; ω→ )
 open import V.Coding {ℓ} Ω♯r using ( #-inj′ )
@@ -21,9 +20,7 @@ import L.CardinalAbove
 import Cubical.Data.Fin.Base as FB
 open import Cubical.Data.Fin.Properties using ( pigeonhole-special )
 open import Cubical.Data.Nat.Order using ( _<_; <-split; ¬-<-zero )
-open import Forcing.Stable using ( ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬; absurd¬¬ )
-
-open TruthView 𝒮̃ᵥ (stableTruth V♯) using ( _∈ᵗ_ )
+open import Forcing.Stable using ( ¬¬♯; rec¬¬; ∣_∣¬¬; map¬¬; absurd¬¬; strong→weak )
 
 ωIx : ℕ → ⟪ ω ⟫
 ωIx n = ∈-asFiber (#∈ω n) .fst
@@ -53,7 +50,7 @@ boundedNoInj n g inj = clash .snd .snd .fst (inj _ _ (clash .snd .snd .snd))
   choices zero = ∣ (λ k k<0 → ⊥₀-rec (¬-<-zero k<0)) ∣¬¬
   choices (suc j) = rec¬¬ (¬¬♯ (Choice (suc j)))
     (λ c → map¬¬ (λ here k k<sj → ⊎-rec (c k) (λ e → subst Idx (sym e) here) (<-split k<sj))
-      (∈#-elim n (⟪ # n ⟫↪ (f (ωIx j))) (member (# n) (f (ωIx j)))))
+      (strong→weak (∈#-elim n (⟪ # n ⟫↪ (f (ωIx j))) (member (# n) (f (ωIx j))))))
     (choices j)
 
   clash : Choice (suc n) → ⊥₀
@@ -66,9 +63,9 @@ boundedNoInj n g inj = clash .snd .snd .fst (inj _ _ (clash .snd .snd .snd))
     ginj a b e = FB.toℕ-injective (ωIx-inj (fst a) (fst b) (finj _ _ (↪-inj
       (c (fst a) (snd a) .snd .snd ∙ cong #_ (cong fst e) ∙ sym (c (fst b) (snd b) .snd .snd)))))
 
-ω-noInj : (δ : V♯) → δ ∈ᵗ ω → (⟪ ω ⟫ ↪ ⟪ δ ⟫) → ⊥₀
+ω-noInj : (δ : V♯) → ⟨ δ ∈ ω ⟩♯ → (⟪ ω ⟫ ↪ ⟪ δ ⟫) → ⊥₀
 ω-noInj δ δ∈ω h = absurd¬¬ (λ { (k , e) → ω↪numeral-absurd k (subst (λ t → ⟪ ω ⟫ ↪ ⟪ t ⟫) e h) })
-  (ω→ δ∈ω)
+  (strong→weak (ω→ δ∈ω))
 
 module Internal (ds : Description ℓ) where
 

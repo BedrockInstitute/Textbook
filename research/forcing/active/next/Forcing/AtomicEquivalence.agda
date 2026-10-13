@@ -8,7 +8,7 @@ module Forcing.AtomicEquivalence {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ 
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( Ω♯≡; sepSheaf; isSetHProp♯; isSheafHProp♯; ⟨_⟩♯; rec♯ )
+  using ( Ω♯≡; sepSheaf; isSetHProp♯; isSheafHProp♯; ⟨_⟩♯ )
 open import FOL.Syntax using ( Formula; Term; con; var; _≐_; _∧̇_; ∃̇_ )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
@@ -93,10 +93,9 @@ module WithOperations
     unfold : (p s t : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯
       → EqForce B R z p s t
         ≡ ((p ∈ˢ B) ∧̃ (EqMatch false B R z p s t ∧̃ EqMatch true B R z p t s))
-    unfold p s t hs ht = rec♯ (_ , isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ) _ _)
-      (λ P d → sepSheaf (isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ}) P d _ _)
-      (λ { (A , hsA , htA , supported) → Locality.OnClosedNames.eqForce-unfold
-        B R z A (Names.support-closed B A supported) p s t hsA htA }) (Supports.common-support B s t hs ht)
+    unfold p s t hs ht = sepSheaf (isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ}) ∥ _ ∥ₚ (Supports.common-support B s t hs ht) _ _
+      (rec₁ (isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ) _ _) λ { (A , hsA , htA , supported) → Locality.OnClosedNames.eqForce-unfold
+        B R z A (Names.support-closed B A supported) p s t hsA htA })
 
     equality-lower : (s t : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯ → (p q : S)
       → ⟨ p ∈ˢ B ⟩♯ → ⟨ Below B R z q p ⟩♯ → ⟨ EqForce B R z p s t ⟩♯ → ⟨ EqForce B R z q s t ⟩♯

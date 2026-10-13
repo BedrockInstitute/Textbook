@@ -7,7 +7,7 @@ open import FOL.ZFStructure using ( ZFStructure; stableTruth )
 module Forcing.PairProperties {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ-suc ℓ))) where
 
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; ⟨_⟩♯; Ω♯≡; rec♯ )
+  using ( null∧; ⟨_⟩♯; Ω♯≡ )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; ℩; ℩-spec )
 open import Forcing.Coding 𝒮 using ( Singleton; Pair; KPair )
 open import Forcing.AtomicSyntax 𝒮 using ( Triple )
@@ -72,8 +72,8 @@ module WithEquality
   triple-injective : (q p s t p′ s′ t′ : S)
     → ⟨ Triple q p s t ⟩♯ → ⟨ Triple q p′ s′ t′ ⟩♯
     → (p ≡ p′) × ((s ≡ s′) × (t ≡ t′))
-  triple-injective q p s t p′ s′ t′ h h′ = rec♯ Target nTarget
-    (λ { (a , ha , hq) → rec♯ Target nTarget (λ { (a′ , ha′ , hq′) →
+  triple-injective q p s t p′ s′ t′ h h′ = rec¬¬ Target
+    (λ { (a , ha , hq) → rec¬¬ Target (λ { (a′ , ha′ , hq′) →
       fst (kPair-injective q p a p′ a′ hq hq′) ,
       kPair-injective a′ s t s′ t′
         (subst (λ w → ⟨ KPair w s t ⟩♯) (snd (kPair-injective q p a p′ a′ hq hq′)) ha)
@@ -81,10 +81,8 @@ module WithEquality
     where
     _≡ₚ_ : S → S → hProp (ℓ-suc ℓ)
     x ≡ₚ y = (x ≡ y) , isSetS x y
-    Target : hProp (ℓ-suc ℓ)
-    Target = (p ≡ₚ p′) ∧ ((s ≡ₚ s′) ∧ (t ≡ₚ t′))
-    nTarget : isNull (ℓ-suc ℓ) Target
-    nTarget = null∧ (ℓ-suc ℓ) (p ≡ₚ p′) ((s ≡ₚ s′) ∧ (t ≡ₚ t′)) (null≡ reflect realize p p′)
+    Target : Ω♯ (ℓ-suc ℓ)
+    Target = (p ≡ₚ p′) ∧ ((s ≡ₚ s′) ∧ (t ≡ₚ t′)) , null∧ (ℓ-suc ℓ) (p ≡ₚ p′) ((s ≡ₚ s′) ∧ (t ≡ₚ t′)) (null≡ reflect realize p p′)
       (null∧ (ℓ-suc ℓ) (s ≡ₚ s′) (t ≡ₚ t′) (null≡ reflect realize s s′) (null≡ reflect realize t t′))
 
   module WithPairing

@@ -38,13 +38,13 @@ byCases≡ st Q {x} {y} f g = st x y λ ne → ne (g λ q → ⊥₀-rec (ne (f 
 rec¬¬ : ∀ {ℓ ℓx} {X : Type ℓx} (T : Ω♯ ℓ) → (X → ⟨ T ⟩♯) → ⟨ ¬¬♯ X ⟩♯ → ⟨ T ⟩♯
 rec¬¬ T f nn = stable T λ nt → nn (rec₁ isProp⊥ λ x → nt (f x))
 
-∣_∣¬¬ : ∀ {ℓx} {X : Type ℓx} → X → ⟨ ¬¬♯ X ⟩♯
+∣_∣¬¬ : ∀ {ℓx} {X : Type ℓx} → X → (∥ X ∥₁ → ⊥₀) → ⊥₀
 ∣ x ∣¬¬ k = k ∣ x ∣₁
 
-map¬¬ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} → (X → Y) → ⟨ ¬¬♯ X ⟩♯ → ⟨ ¬¬♯ Y ⟩♯
+map¬¬ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} → (X → Y) → ⟨ ¬¬♯ X ⟩♯ → (∥ Y ∥₁ → ⊥₀) → ⊥₀
 map¬¬ f nn k = nn λ t → k (map₁ f t)
 
-bind¬¬ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} → ⟨ ¬¬♯ X ⟩♯ → (X → ⟨ ¬¬♯ Y ⟩♯) → ⟨ ¬¬♯ Y ⟩♯
+bind¬¬ : ∀ {ℓx ℓy} {X : Type ℓx} {Y : Type ℓy} → ⟨ ¬¬♯ X ⟩♯ → (X → ⟨ ¬¬♯ Y ⟩♯) → (∥ Y ∥₁ → ⊥₀) → ⊥₀
 bind¬¬ nn f k = nn (rec₁ isProp⊥ λ x → f x k)
 
 absurd¬¬ : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ⟨ ¬¬♯ X ⟩♯ → ⊥₀

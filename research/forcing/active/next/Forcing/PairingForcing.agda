@@ -111,7 +111,7 @@ module WithOperations
           (member-choices p x s t
             (subst ⟨_⟩♯ (Compiled.mem-reading (var zero) (var (suc zero)) (γ x s t) p) member) q hq))
 
-      disjunction-member : → (p x s t : S) → ⟨ Positive B z p ⟩♯
+      disjunction-member : (p x s t : S) → ⟨ Positive B z p ⟩♯
         → ⟨ Forces choicesBody (γ x s t) p ⟩♯ → ⟨ Forces memberBody (γ x s t) p ⟩♯
       disjunction-member p x s t positive choices = subst ⟨_⟩♯
         (sym (Compiled.mem-reading (var zero) (var (suc zero)) (γ x s t) p))
@@ -123,7 +123,7 @@ module WithOperations
                 (Compiled.eq-reading (var zero) (var (suc (suc zero))) (γ x s t) r) equal) }) branches })
             (Inference.disjunction-density leftBody rightBody (γ x s t) p choices q hq)))
 
-      pair-body-forcing : → (p s t : S) → ⟨ Positive B z p ⟩♯
+      pair-body-forcing : (p s t : S) → ⟨ Positive B z p ⟩♯
         → ⟨ Forces pairBody (Pairs.pairRoot B s t ∷ t ∷ s ∷ []) p ⟩♯
       pair-body-forcing p s t positive = subst ⟨_⟩♯
         (sym (Inference.Compiled.universal-reading (iff memberBody choicesBody)
@@ -136,7 +136,7 @@ module WithOperations
             (λ q hq → disjunction-member q x s t (fst hq , fst (snd hq)))))
 
     abstract
-      pairing-forcing : → (p : S) → ⟨ Positive B z p ⟩♯ → ⟨ Forces pairingSentence [] p ⟩♯
+      pairing-forcing : (p : S) → ⟨ Positive B z p ⟩♯ → ⟨ Forces pairingSentence [] p ⟩♯
       pairing-forcing p positive = subst ⟨_⟩♯
         (sym (Inference.Compiled.universal-reading (∀̇ (∃̇ pairBody)) [] p))
         (λ s hs → subst ⟨_⟩♯

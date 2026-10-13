@@ -4,7 +4,7 @@ open import Base.Prelude
   hiding ( ⟨_⟩; ⟨_⟩isProp; ⊤; ⊥; _∧_; _∨_; _⇒_; ¬_
          ; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
 open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; Ω♯≡; isSetHProp♯ )
-open import Base.InternalClassical using ( null→stableˢ )
+open import Base.InternalClassical using ( classical )
 open import FOL.Syntax using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 open import FOL.Hyperdoctrine using ( Hyperdoctrine; Morphism )
 open import FOL.ZFStructure using ( ZFStructure; stableTruth; module Semantic )
@@ -13,16 +13,15 @@ import Forcing.Doctrine.Regular
 open import Cubical.Data.Unit using ( tt; tt* )
 
 module Forcing.Doctrine.Realize where
-open import Forcing.Stable using ( ⊤̃; ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬; ∣_∣¬¬ )
+open import Forcing.Stable using ( ⊤̃; ⊥̃; _∧̃_; _⇒̃_; ∀̃[]-syntax; ∀̃[∶]-syntax; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; stable; rec¬¬; ∣_∣¬¬ )
 
-sheafLogic : (ℓ : Level) → NegLogic (ℓ-suc (ℓ-suc ℓ)) (ℓ-suc ℓ) (ℓ-suc ℓ)
-sheafLogic ℓ = record
+stableLogic : (ℓ : Level) → NegLogic (ℓ-suc (ℓ-suc ℓ)) (ℓ-suc ℓ) (ℓ-suc ℓ)
+stableLogic ℓ = record
   { Ω = Ω♯ (ℓ-suc ℓ) ; isSetΩ = isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → a .fst .snd
   ; Ω-ext = Ω♯≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _⇒_ = _⇒̃_
   ; ⊤-in = tt* ; ⊥-out = ⊥*-rec ; ∧-in = _,_ ; ∧-fst = fst ; ∧-snd = snd
   ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
   ; Π = λ f → ∀̃[ x ∶ _ ] f x ; Π-intro = λ f → f ; Π-elim = λ f → f }
-  where open Connectives {ℓ} {ℓ-suc ℓ}
 
 module Names {ℓ : Level} (S : Type (ℓ-suc ℓ)) (isSetN : isSet S) (_∈ˢ_ _≈ˢ_ : S → S → Ω♯ (ℓ-suc ℓ)) where
 
@@ -33,7 +32,7 @@ module Names {ℓ : Level} (S : Type (ℓ-suc ℓ)) (isSetN : isSet S) (_∈ˢ_ 
 
     module Sem = Semantic 𝒩 (stableTruth (ZFStructure.S 𝒩)) ι
     module H = Hyperdoctrine Sem.hyperdoctrine
-    module T = Forcing.Doctrine.Regular (oneFrame (sheafLogic ℓ) S ι _∈ˢ_ _≈ˢ_)
+    module T = Forcing.Doctrine.Regular (oneFrame (stableLogic ℓ) S ι _∈ˢ_ _≈ˢ_)
 
     private variable n : ℕ
 
@@ -50,24 +49,21 @@ module Names {ℓ : Level} (S : Type (ℓ-suc ℓ)) (isSetN : isSet S) (_∈ˢ_ 
     NegEx : (S → Ω♯ (ℓ-suc ℓ)) → Ω♯ (ℓ-suc ℓ)
     NegEx f = T.Neg (λ q → T.Π (λ x → T.Neg (λ _ → f x) q)) tt*
 
-    ∨̃→NegOr : (A B : Ω♯ (ℓ-suc ℓ)) → ⟨ A ∨̄ B ⟩♯ → ⟨ NegOr A B ⟩♯
-    ∨̃→NegOr A B = rec¬¬ (NegOr A B) (⊎-rec
+    ∨̄→NegOr : (A B : Ω♯ (ℓ-suc ℓ)) → ⟨ A ∨̄ B ⟩♯ → ⟨ NegOr A B ⟩♯
+    ∨̄→NegOr A B = rec¬¬ (NegOr A B) (⊎-rec
       (λ a q _ y → y .fst q tt* a) (λ b q _ y → y .snd q tt* b))
 
-    ∃̃→NegEx : (f : S → Ω♯ (ℓ-suc ℓ)) → ⟨ ∃̄[]-syntax f ⟩♯ → ⟨ NegEx f ⟩♯
-    ∃̃→NegEx f = rec¬¬ (NegEx f) λ w q _ y → y (w .fst) q tt* (w .snd)
+    ∃̄→NegEx : (f : S → Ω♯ (ℓ-suc ℓ)) → ⟨ ∃̄[]-syntax f ⟩♯ → ⟨ NegEx f ⟩♯
+    ∃̄→NegEx f = rec¬¬ (NegEx f) λ w q _ y → y (w .fst) q tt* (w .snd)
 
-    module WithResizing
+    module Realization
       (memReg : (x y : S) → T.Reg (λ _ → x ∈ˢ y)) (eqReg : (x y : S) → T.Reg (λ _ → x ≈ˢ y)) where
-
-      stable : (A : Ω♯ (ℓ-suc ℓ)) → ((⟨ A ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A ⟩♯
-      stable A = null→stableˢ (A .fst) (nr (A .fst) (A .snd)) (A .snd)
 
       reg : (A : Ω♯ (ℓ-suc ℓ)) → T.Reg (λ _ → A)
       reg A = (λ _ _ _ x → x) , λ _ h → stable A λ na → ⊥*-rec (h tt* tt* λ _ _ a → ⊥₀-rec (na a))
 
-      NegOr→∨̃ : (A B : Ω♯ (ℓ-suc ℓ)) → ⟨ NegOr A B ⟩♯ → ⟨ A ∨̄ B ⟩♯
-      NegOr→∨̃ A B h = stable (A ∨̄ B) λ k → ⊥*-rec (h tt* tt*
+      NegOr→∨̄ : (A B : Ω♯ (ℓ-suc ℓ)) → ⟨ NegOr A B ⟩♯ → ⟨ A ∨̄ B ⟩♯
+      NegOr→∨̄ A B h = stable (A ∨̄ B) λ k → ⊥*-rec (h tt* tt*
         ((λ _ _ a → ⊥₀-rec (k ∣ inl a ∣¬¬)) , (λ _ _ b → ⊥₀-rec (k ∣ inr b ∣¬¬))))
 
       module D = T.Doctrine memReg eqReg
@@ -82,7 +78,7 @@ module Names {ℓ : Level} (S : Type (ℓ-suc ℓ)) (isSetN : isSet S) (_∈ˢ_ 
         ; act-⊤  = T.Pred≡' refl
         ; act-⊥  = T.Pred≡ (λ ρ p x → ⊥*-rec x) (λ ρ p x → x tt* tt* tt*)
         ; act-∧  = λ a b → T.Pred≡' refl
-        ; act-∨  = λ a b → T.Pred≡ (λ ρ _ → ∨̃→NegOr (a ρ) (b ρ)) (λ ρ _ → NegOr→∨̃ (a ρ) (b ρ))
+        ; act-∨  = λ a b → T.Pred≡ (λ ρ _ → ∨̄→NegOr (a ρ) (b ρ)) (λ ρ _ → NegOr→∨̄ (a ρ) (b ρ))
         ; act-⇒  = λ a b → T.Pred≡ (λ ρ _ f _ _ → f) (λ ρ _ h → h tt* tt*)
         ; act-∈  = T.Pred≡' refl
         ; act-≈  = T.Pred≡' refl
@@ -105,4 +101,4 @@ module Names {ℓ : Level} (S : Type (ℓ-suc ℓ)) (isSetN : isSet S) (_∈ˢ_ 
         bwd ρ p h = stable (H.∃[ P ] ρ) λ k → ⊥*-rec (h tt* tt* λ x _ _ px → ⊥₀-rec (k ∣ x , back x ρ px ∣¬¬))
 
       realize : (φ : Formula K n) → act H.⟦ φ ⟧ ≡ Hyperdoctrine.⟦_⟧ D.forcing φ
-      realize = Elementary.elementary (Sem.boolean (Classical.excluded-middle nr)) D.boolean (λ ψ → ∃-obligation H.⟦ ψ ⟧)
+      realize = Elementary.elementary (Sem.boolean classical) D.boolean (λ ψ → ∃-obligation H.⟦ ψ ⟧)

@@ -8,7 +8,7 @@ module Forcing.AtomicBoolean {ℓ} (𝒮 : ZFStructure (ℓ-suc ℓ) (Ω♯ (ℓ
 
 open import FOL.ZFStructure using ( stableTruth )
 open import Base.DoubleNegationSheaf
-  using ( sepSheaf; isSetHProp♯; isSheafHProp♯; ⟨_⟩♯; rec♯ )
+  using ( ⟨_⟩♯; Ω♯≡ )
 open import FOL.Syntax using ( Formula )
 open import FOL.Semantics 𝒮 (stableTruth _) using ( module At )
 open import FOL.ZFModel 𝒮 stableTruth using ( SetOf; _⊆ˢ_ )
@@ -16,7 +16,7 @@ open import Forcing.Coding 𝒮 using ( Entry )
 open import Forcing.AtomicSyntax 𝒮 using ( EqForce; MemForce )
 open import Forcing.AtomicLocality 𝒮 using ( ClosedNames )
 open import Forcing.AtomicRegularity 𝒮 using ( WeightsIn )
-open import Forcing.Names 𝒮 using ( Name )
+open import Forcing.Names 𝒮 using ( Name; Support )
 open import Forcing.BooleanAlgebra 𝒮
   using ( Pt; Lattice; Complement; CodedComplete; _≤ᴮ_; ≤ᴮ-refl )
 import Forcing.AtomicValueGraphs
@@ -24,7 +24,7 @@ import Forcing.AtomicLocality
 import Forcing.AtomicRegularity
 import Forcing.BooleanDensity
 import Forcing.Names
-open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax )
+open import Forcing.Stable using ( _∧̃_; _∨̄_; ∃̄[]-syntax; ∃̄[∶]-syntax; rec¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open At S id using ( _⊨_ )
@@ -103,8 +103,11 @@ module WithOperations
 
     name-equality-reading : (s t : S) → ⟨ Name B s ⟩♯ → ⟨ Name B t ⟩♯ → (p : Pt B)
       → (p ≤ᴮ equality s t) ≡ EqForce B R (fst ⊥ᴮ) (fst p) s t
-    name-equality-reading s t hs ht p = rec♯ (_ , isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ) _ _) (λ P d → sepSheaf (isSheafHProp♯ {ℓ-suc ℓ} {ℓ-suc ℓ}) P d _ _)
-      (λ { (A , hsA , htA , supported) → OnClosedNames.ForNames.equality-reading
+    name-equality-reading s t hs ht p = Ω♯≡
+      (λ h → rec¬¬ (EqForce B R (fst ⊥ᴮ) (fst p) s t) (λ w → subst ⟨_⟩♯ (read w) h) (Supports.common-support B s t hs ht))
+      (λ h → rec¬¬ (p ≤ᴮ equality s t) (λ w → subst ⟨_⟩♯ (sym (read w)) h) (Supports.common-support B s t hs ht))
+      where
+      read : Σ[ A ∶ S ] ⟨ (s ∈ˢ A) ∧̃ ((t ∈ˢ A) ∧̃ Support B A) ⟩♯ → (p ≤ᴮ equality s t) ≡ EqForce B R (fst ⊥ᴮ) (fst p) s t
+      read (A , hsA , htA , supported) = OnClosedNames.ForNames.equality-reading
         A (Names.support-closed B A supported) s t hsA htA
-        (Names.name-weights B s hs) (Names.name-weights B t ht) p })
-      (Supports.common-support B s t hs ht)
+        (Names.name-weights B s hs) (Names.name-weights B t ht) p

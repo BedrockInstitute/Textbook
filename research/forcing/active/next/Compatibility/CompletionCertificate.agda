@@ -20,7 +20,7 @@ open import Cubical.Foundations.HLevels using ( isSetΣSndProp )
 open import Cubical.Foundations.Equiv using ( _≃_; propBiimpl→Equiv )
 open import Cubical.Data.Sigma using ( Σ≡Prop )
 import Compatibility.ForcingNotion as FN
-open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
+open import Forcing.Stable using ( ⊥̃; _∧̃_; _⇒̃_; ¬̃_; stable; byCases; rec¬¬; ∣_∣¬¬; map¬¬ )
 
 open ZFStructure 𝒮 using ( S; isSetS; _∈ˢ_; _≈ˢ_ )
 open FN {ℓ} using ( Ω; ⋀; ⋁ )
@@ -367,9 +367,8 @@ module Over (𝔓 : Presentation) where
 
         backward : ⟨ ⋀ (Pt carrier) (λ r → (r ≼ q) ⇒̃ compatible r p) ⟩♯
                  → ⟨ i q ≤ᴮ i p ⟩♯
-        backward h = byCases (((i q) ⊓ᴮ (¬ᴮ (i p)) ≡ ⊥ᴮ) , isSetPt B _ _)
-          ((i q ≤ᴮ i p) .fst) ((i q ≤ᴮ i p) .snd) (⊥-as-≤ (i q) (i p))
-          λ ne → rec¬¬ (i q ≤ᴮ i p) step (dense-form ((i q) ⊓ᴮ (¬ᴮ (i p))) λ e → ⊥₀-rec (ne e))
+        backward h = stable (i q ≤ᴮ i p) λ nz → nz (rec¬¬ (i q ≤ᴮ i p) step
+          (dense-form ((i q) ⊓ᴮ (¬ᴮ (i p))) λ e → ⊥₀-rec (nz (⊥-as-≤ (i q) (i p) e))))
           where
 
             step : Σ[ r ∶ Pt carrier ] ⟨ i r ≤ᴮ ((i q) ⊓ᴮ (¬ᴮ (i p))) ⟩♯
@@ -518,9 +517,8 @@ module Over (𝔓 : Presentation) where
 
             sdisj : (s : Pt carrier) → ⟨ C.i s ≤ᴮ b ⟩♯
                   → ⟨ D.i s ≤ᴮ (D.¬ᴮ (D.i r)) ⟩♯
-            sdisj s hs = byCases (((D.i s) D.⊓ᴮ (D.i r) ≡ D.⊥ᴮ) , isSetPt D.B _ _)
-              ((D.i s ≤ᴮ (D.¬ᴮ (D.i r))) .fst) ((D.i s ≤ᴮ (D.¬ᴮ (D.i r))) .snd) (D.⊓⊥→≤¬ (D.i s) (D.i r))
-              λ nz → ⊥*-rec (ncomp s hs (D.i-compat← s r (λ e → ⊥₀-rec (nz e))))
+            sdisj s hs = stable (D.i s ≤ᴮ (D.¬ᴮ (D.i r))) λ nz →
+              ⊥*-rec (ncomp s hs (D.i-compat← s r λ e → ⊥₀-rec (nz (D.⊓⊥→≤¬ (D.i s) (D.i r) e))))
 
             rzero : D.i r ≡ D.⊥ᴮ
             rzero = sym (D.⊓-idem (D.i r)) ∙ D.≤¬→⊓⊥ (D.i r) (D.i r)
