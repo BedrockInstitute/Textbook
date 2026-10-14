@@ -27,11 +27,12 @@ module V.Hierarchy {ℓ : Level} where
 ```
 
 ```agda
-open import Base.InternalClassical using ( hasSize; isPropHasSize )
+open import Base.InternalClassical using ( hasSize; isPropHasSize; ¬¬♯ )
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; isSheaf; nullΠ; null∧; null¬; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetHProp♯
+  using ( isIrrefutable; isNull; isSheaf; null∧; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetHProp♯
         ; glueHProp♯; glueHProp♯-β; sepHProp♯; Ω♯; Ω♯≡
-        ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; irrefutable♯; null∥∥♯; rec♯; recΩ; bind♯; map♯ )
+        ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; irrefutable♯; null∥∥♯; rec♯; recΩ; bind♯; map♯; absurd♯
+        ; module Connectives )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 ```
@@ -531,16 +532,19 @@ extensionality : (x y : V♯)
 ```
 
 <!--en-->
-**Proof** Eliminate on `x`{.Agda} into the null propositions `∀[ y ] Ext x y`{.Agda}, so that only the case of a presented set `sett X ix`{.Agda} remains.
+**Proof** Eliminate on `x`{.Agda} into the null propositions `ExtAll x`{.Agda}, so that only the case of a presented set `sett X ix`{.Agda} remains. The proposition `ExtAll x`{.Agda} says that `Ext x y`{.Agda} holds for every `y`{.Agda}; it is the universal quantification `∀̃[ y ∶ V♯ ] (Ext x y , nullExt x y)`{.Agda} of `Connectives`{.Agda}, null because each instance is.
 <!--zh-->
-**证明** 对 `x`{.Agda} 消去到零化命题 `∀[ y ] Ext x y`{.Agda}，于是只剩呈现集合 `sett X ix`{.Agda} 的情形。
+**证明** 对 `x`{.Agda} 消去到零化命题 `ExtAll x`{.Agda}，于是只剩呈现集合 `sett X ix`{.Agda} 的情形。命题 `ExtAll x`{.Agda} 说 `Ext x y`{.Agda} 对每个 `y`{.Agda} 成立；它是 `Connectives`{.Agda} 的全称量化 `∀̃[ y ∶ V♯ ] (Ext x y , nullExt x y)`{.Agda}，因为每个实例都是零化的，所以它是零化的。
 <!--ja-->
-**証明** `x`{.Agda} について零化命題 `∀[ y ] Ext x y`{.Agda} へ除去すれば、提示された集合 `sett X ix`{.Agda} の場合だけが残る。
+**証明** `x`{.Agda} について零化命題 `ExtAll x`{.Agda} へ除去すれば、提示された集合 `sett X ix`{.Agda} の場合だけが残る。命題 `ExtAll x`{.Agda} は、すべての `y`{.Agda} について `Ext x y`{.Agda} が成り立つことを述べる。これは `Connectives`{.Agda} の全称量化 `∀̃[ y ∶ V♯ ] (Ext x y , nullExt x y)`{.Agda} であり、各実例が零化的なので零化的である。
 <!--/-->
 
 ```agda
-extensionality = elimNull (λ x → ∀[ y ∶ V♯ ] Ext x y) (λ x → nullΠ ℓ (Ext x) (nullExt x)) settCase
+extensionality = elimNull (λ x → ExtAll x .fst) (λ x → ExtAll x .snd) settCase
   where
+  open Connectives {ℓ} {ℓ-suc ℓ} using ( ∀̃[∶]-syntax )
+  ExtAll : V♯ → Ω♯⁺ ℓ
+  ExtAll x = ∀̃[ y ∶ V♯ ] (Ext x y , nullExt x y)
 ```
 
 <!--en-->
@@ -552,8 +556,8 @@ For `sett X ix`{.Agda}, eliminate on `y`{.Agda} in the same way, so that `y`{.Ag
 <!--/-->
 
 ```agda
-  settCase : (X : Type ℓ) (ix : X → V♯) → ((x : X) → ⟨ ∀[ y ∶ V♯ ] Ext (ix x) y ⟩)
-           → ⟨ ∀[ y ∶ V♯ ] Ext (sett X ix) y ⟩
+  settCase : (X : Type ℓ) (ix : X → V♯) → ((x : X) → ⟨ ExtAll (ix x) ⟩♯)
+           → ⟨ ExtAll (sett X ix) ⟩♯
   settCase X ix _ = elimNull (Ext (sett X ix)) (nullExt (sett X ix)) λ Y iy _ s t →
     seteq X Y ix iy (λ a → s (ix a) ∣ a , refl ∣♯) (λ b → t (iy b) ∣ b , refl ∣♯)
 ```
@@ -777,41 +781,16 @@ Equality of sets, `Path♯ x y`{.Agda}, is a proposition at level `ℓ-suc ℓ`{
 <!--en-->
 ### Small truth values
 
-The bisimulation needs a few operations on `Ω♯ ℓ`{.Agda}. They are the operations of the large truth values `Ω♯⁺ ℓ`{.Agda} restricted to level `ℓ`{.Agda}, and they are private to the chapter. We begin with falsity, which is null at every level.
+The bisimulation needs a few operations on `Ω♯ ℓ`{.Agda}. Gluing and separation are the operations of the large truth values `Ω♯⁺ ℓ`{.Agda} restricted to level `ℓ`{.Agda}, and they are private to the chapter.
 <!--zh-->
 ### 小真值
 
-互模拟需要 `Ω♯ ℓ`{.Agda} 上的几个运算。它们是大真值 `Ω♯⁺ ℓ`{.Agda} 的运算限制到等级 `ℓ`{.Agda} 的结果，并且是本章私有的。我们从假开始，它在每个等级上都是零化的。
+互模拟需要 `Ω♯ ℓ`{.Agda} 上的几个运算。粘合与分离是大真值 `Ω♯⁺ ℓ`{.Agda} 的运算限制到等级 `ℓ`{.Agda} 的结果，并且是本章私有的。
 <!--ja-->
 ### 小さな真理値
 
-双模倣は `Ω♯ ℓ`{.Agda} 上のいくつかの演算を必要とする。それらは大きな真理値 `Ω♯⁺ ℓ`{.Agda} の演算をレベル `ℓ`{.Agda} に制限したものであり、本章の私的な定義である。まず、どのレベルでも零化的な偽から始める。
+双模倣は `Ω♯ ℓ`{.Agda} 上のいくつかの演算を必要とする。貼り合わせと分離は、大きな真理値 `Ω♯⁺ ℓ`{.Agda} の演算をレベル `ℓ`{.Agda} に制限したものであり、本章の私的な定義である。
 <!--/-->
-
-<!--en-->
-**Construction** (`⊥ₚ`{.Agda} `null⊥₀`{.Agda}) The empty type as a proposition, and its nullness.
-
-- `⊥ₚ`{.Agda} is the empty type with its proof of being a proposition.
-- `null⊥₀`{.Agda} says that it is null: a function from an irrefutable proposition into the empty type refutes the irrefutability.
-<!--zh-->
-**构造** (`⊥ₚ`{.Agda} `null⊥₀`{.Agda}) 作为命题的空类型，以及它的零化性。
-
-- `⊥ₚ`{.Agda} 是空类型连同它是命题的证明。
-- `null⊥₀`{.Agda} 说它是零化的：从不可反驳命题到空类型的函数反驳了不可反驳性。
-<!--ja-->
-**構成** (`⊥ₚ`{.Agda} `null⊥₀`{.Agda}) 命題としての空型と、その零化性。
-
-- `⊥ₚ`{.Agda} は空型であり、それが命題であることの証明をもつ。
-- `null⊥₀`{.Agda} はそれが零化的であることを述べる。反論不能な命題から空型への関数は、その反論不能性を反証する。
-<!--/-->
-
-```agda
-private
-  ⊥ₚ : hProp ℓ-zero
-  ⊥ₚ = ⊥₀ , isProp⊥
-  null⊥₀ : isNull ℓ ⊥ₚ
-  null⊥₀ P d h = d h
-```
 
 <!--en-->
 **Construction** (`glue₀`{.Agda} `glue₀-β`{.Agda}) Small truth values glue along irrefutable propositions as the large ones do. The irrefutable hypothesis and the values are both taken at level `ℓ`{.Agda}.
@@ -831,6 +810,7 @@ private
 <!--/-->
 
 ```agda
+private
   glue₀ : (P : hProp ℓ) → isIrrefutable P → (⟨ P ⟩ → Ω♯ ℓ) → Ω♯ ℓ
   glue₀ = glueHProp♯ {ℓ} {ℓ}
   glue₀-β : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Ω♯ ℓ) (p : ⟨ P ⟩) → glue₀ P d h ≡ h p
@@ -851,43 +831,15 @@ private
 ```
 
 <!--en-->
-**Construction** (`nn`{.Agda}) The double negation of a type at level `ℓ`{.Agda} is a small truth value, because every negation is null (`null¬`{.Agda}). It is the existence that the bisimulation uses.
+The logical operations need no new definitions. Existence is taken in the double-negation form `¬¬♯`{.Agda} of the chapter on internal classical logic: for a type `A`{.Agda} at level `ℓ`{.Agda}, `¬¬♯ A`{.Agda} is the double negation of its truncation, a small truth value because every negation is null. It is the existence that the bisimulation uses. Conjunction and universal quantification over a type at level `ℓ`{.Agda} are `_∧̃_`{.Agda} and `∀̃[∶]-syntax`{.Agda} of `Connectives`{.Agda}, with both of its levels at `ℓ`{.Agda}.
 <!--zh-->
-**构造** (`nn`{.Agda}) 等级 `ℓ`{.Agda} 上类型的双重否定是小真值，因为每个否定都是零化的 (`null¬`{.Agda})。互模拟用的存在就是它。
+逻辑运算不需要新的定义。存在取内部经典逻辑一章的双重否定形式 `¬¬♯`{.Agda}：对等级 `ℓ`{.Agda} 上的类型 `A`{.Agda}，`¬¬♯ A`{.Agda} 是其截断的双重否定，因为每个否定都是零化的，所以它是小真值。互模拟用的存在就是它。合取以及对等级 `ℓ`{.Agda} 上类型的全称量化，是两个等级都取 `ℓ`{.Agda} 时 `Connectives`{.Agda} 的 `_∧̃_`{.Agda} 与 `∀̃[∶]-syntax`{.Agda}。
 <!--ja-->
-**構成** (`nn`{.Agda}) レベル `ℓ`{.Agda} の型の二重否定は小さな真理値である。どの否定も零化的だからである (`null¬`{.Agda})。双模倣が用いる存在はこれである。
+論理演算には新しい定義は要らない。存在は、内部古典論理の章の二重否定の形 `¬¬♯`{.Agda} で取る。レベル `ℓ`{.Agda} の型 `A`{.Agda} に対し、`¬¬♯ A`{.Agda} はその切り詰めの二重否定であり、どの否定も零化的なので小さな真理値である。双模倣が用いる存在はこれである。連言と、レベル `ℓ`{.Agda} の型にわたる全称量化は、二つのレベルをともに `ℓ`{.Agda} とした `Connectives`{.Agda} の `_∧̃_`{.Agda} と `∀̃[∶]-syntax`{.Agda} である。
 <!--/-->
 
 ```agda
-  nn : Type ℓ → Ω♯ ℓ
-  nn A = ¬ NA , null¬ ℓ NA
-    where
-    NA : hProp ℓ
-    NA = (A → ⊥₀) , isPropΠ λ _ → isProp⊥
-```
-
-<!--en-->
-**Construction** (`_∧₀_`{.Agda} `∀₀`{.Agda}) Conjunction and universal quantification over a type at level `ℓ`{.Agda} preserve small truth values.
-
-- `_∧₀_`{.Agda} is conjunction, null by `null∧`{.Agda}.
-- `∀₀`{.Agda} is universal quantification, null by `nullΠ`{.Agda}.
-<!--zh-->
-**构造** (`_∧₀_`{.Agda} `∀₀`{.Agda}) 合取以及对等级 `ℓ`{.Agda} 上类型的全称量化保持小真值。
-
-- `_∧₀_`{.Agda} 是合取，由 `null∧`{.Agda} 是零化的。
-- `∀₀`{.Agda} 是全称量化，由 `nullΠ`{.Agda} 是零化的。
-<!--ja-->
-**構成** (`_∧₀_`{.Agda} `∀₀`{.Agda}) 連言と、レベル `ℓ`{.Agda} の型にわたる全称量化は、小さな真理値を保つ。
-
-- `_∧₀_`{.Agda} は連言であり、`null∧`{.Agda} により零化的である。
-- `∀₀`{.Agda} は全称量化であり、`nullΠ`{.Agda} により零化的である。
-<!--/-->
-
-```agda
-  _∧₀_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
-  A ∧₀ B = (A .fst ∧ B .fst) , null∧ ℓ (A .fst) (B .fst) (A .snd) (B .snd)
-  ∀₀ : {X : Type ℓ} → (X → Ω♯ ℓ) → Ω♯ ℓ
-  ∀₀ {X} F = (∀[ x ∶ X ] F x .fst) , nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
+open Connectives {ℓ} {ℓ} using ( _∧̃_; ∀̃[∶]-syntax )
 ```
 
 <!--en-->
@@ -913,17 +865,17 @@ private module Inner (X : Type ℓ) (r : X → V♯ → Ω♯ ℓ) where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`Rel`{.Agda}) For a presentation `iy`{.Agda} indexed by `Y`{.Agda}, `Rel Y iy`{.Agda} says that every index `x`{.Agda} has a counterpart `y`{.Agda} with `r x (iy y)`{.Agda}, and every index `y`{.Agda} has a counterpart `x`{.Agda}. Existence is taken in the double-negation form `nn`{.Agda}, and the two clauses are joined by `_∧₀_`{.Agda}.
+**Construction** (`Rel`{.Agda}) For a presentation `iy`{.Agda} indexed by `Y`{.Agda}, `Rel Y iy`{.Agda} says that every index `x`{.Agda} has a counterpart `y`{.Agda} with `r x (iy y)`{.Agda}, and every index `y`{.Agda} has a counterpart `x`{.Agda}. Existence is taken in the double-negation form `¬¬♯`{.Agda}, and the two clauses are joined by `_∧̃_`{.Agda}.
 <!--zh-->
-**构造** (`Rel`{.Agda}) 对由 `Y`{.Agda} 索引的呈现 `iy`{.Agda}，`Rel Y iy`{.Agda} 说：每个指标 `x`{.Agda} 都有对应者 `y`{.Agda} 使 `r x (iy y)`{.Agda}，并且每个指标 `y`{.Agda} 都有对应者 `x`{.Agda}。存在取双重否定的形式 `nn`{.Agda}，两个子句由 `_∧₀_`{.Agda} 连接。
+**构造** (`Rel`{.Agda}) 对由 `Y`{.Agda} 索引的呈现 `iy`{.Agda}，`Rel Y iy`{.Agda} 说：每个指标 `x`{.Agda} 都有对应者 `y`{.Agda} 使 `r x (iy y)`{.Agda}，并且每个指标 `y`{.Agda} 都有对应者 `x`{.Agda}。存在取双重否定的形式 `¬¬♯`{.Agda}，两个子句由 `_∧̃_`{.Agda} 连接。
 <!--ja-->
-**構成** (`Rel`{.Agda}) `Y`{.Agda} で添字づけられた提示 `iy`{.Agda} に対し、`Rel Y iy`{.Agda} は、各添字 `x`{.Agda} が `r x (iy y)`{.Agda} を満たす対応者 `y`{.Agda} をもち、各添字 `y`{.Agda} も対応者 `x`{.Agda} をもつ、と述べる。存在は二重否定の形 `nn`{.Agda} で取り、二つの節は `_∧₀_`{.Agda} で結ばれる。
+**構成** (`Rel`{.Agda}) `Y`{.Agda} で添字づけられた提示 `iy`{.Agda} に対し、`Rel Y iy`{.Agda} は、各添字 `x`{.Agda} が `r x (iy y)`{.Agda} を満たす対応者 `y`{.Agda} をもち、各添字 `y`{.Agda} も対応者 `x`{.Agda} をもつ、と述べる。存在は二重否定の形 `¬¬♯`{.Agda} で取り、二つの節は `_∧̃_`{.Agda} で結ばれる。
 <!--/-->
 
 ```agda
   Rel : (Y : Type ℓ) (iy : Y → V♯) → Ω♯ ℓ
-  Rel Y iy = (∀₀ λ x → nn (Σ[ y ∶ Y ] ⟨ r x (iy y) ⟩♯))
-           ∧₀ (∀₀ λ y → nn (Σ[ x ∶ X ] ⟨ r x (iy y) ⟩♯))
+  Rel Y iy = (∀̃[ x ∶ X ] ¬¬♯ (Σ[ y ∶ Y ] ⟨ r x (iy y) ⟩♯))
+           ∧̃ (∀̃[ y ∶ Y ] ¬¬♯ (Σ[ x ∶ X ] ⟨ r x (iy y) ⟩♯))
 ```
 
 <!--en-->
@@ -955,17 +907,17 @@ private module Inner (X : Type ℓ) (r : X → V♯ → Ω♯ ℓ) where
 ```
 
 <!--en-->
-Let an index `x`{.Agda} and a refutation `k`{.Agda} of counterparts in `Y'`{.Agda} be given. A counterpart `u`{.Agda} in `Y`{.Agda} would give, through the covering `f`{.Agda}, an index of `Y'`{.Agda} with the same value, merely in the sense of the sheaf existential. Since the empty type is null, `rec♯`{.Agda} lets us use that index, and `k`{.Agda} refutes the original assumption.
+Let an index `x`{.Agda} and a refutation `k`{.Agda} of counterparts in `Y'`{.Agda} be given. A counterpart `u`{.Agda} in `Y`{.Agda} would give, through the covering `f`{.Agda}, an index of `Y'`{.Agda} with the same value, merely in the sense of the sheaf existential. Each such index is a counterpart in `Y'`{.Agda}, which `k`{.Agda} refutes, so `absurd♯`{.Agda} refutes the sheaf existential, and with it the original assumption.
 <!--zh-->
-设给定指标 `x`{.Agda} 以及对 `Y'`{.Agda} 中对应者的反驳 `k`{.Agda}。`Y`{.Agda} 中的对应者 `u`{.Agda} 会经由覆盖 `f`{.Agda} 给出 `Y'`{.Agda} 的一个取值相同的指标，这在层化存在量化的意义下仅仅存在。因为空类型是零化的，`rec♯`{.Agda} 允许我们使用这个指标，于是 `k`{.Agda} 反驳了原来的假设。
+设给定指标 `x`{.Agda} 以及对 `Y'`{.Agda} 中对应者的反驳 `k`{.Agda}。`Y`{.Agda} 中的对应者 `u`{.Agda} 会经由覆盖 `f`{.Agda} 给出 `Y'`{.Agda} 的一个取值相同的指标，这在层化存在量化的意义下仅仅存在。每个这样的指标都是 `Y'`{.Agda} 中的对应者，而 `k`{.Agda} 反驳了它，所以 `absurd♯`{.Agda} 反驳了这个层化存在量化，从而反驳了原来的假设。
 <!--ja-->
-指標 `x`{.Agda} と、`Y'`{.Agda} の対応者の反証 `k`{.Agda} が与えられたとする。`Y`{.Agda} の対応者 `u`{.Agda} があれば、被覆 `f`{.Agda} を通して、同じ値をもつ `Y'`{.Agda} の添字が層化存在量化の意味で得られる。空型は零化的なので、`rec♯`{.Agda} によりその添字を使え、`k`{.Agda} がもとの仮定を反証する。
+指標 `x`{.Agda} と、`Y'`{.Agda} の対応者の反証 `k`{.Agda} が与えられたとする。`Y`{.Agda} の対応者 `u`{.Agda} があれば、被覆 `f`{.Agda} を通して、同じ値をもつ `Y'`{.Agda} の添字が層化存在量化の意味で得られる。そのような添字はどれも `Y'`{.Agda} の対応者であり、`k`{.Agda} がそれを反証するので、`absurd♯`{.Agda} がこの層化存在量化を反証し、したがってもとの仮定を反証する。
 <!--/-->
 
 ```agda
-    a' : (x : X) → ((Σ[ y' ∶ Y' ] ⟨ r x (iy' y') ⟩♯) → ⊥₀) → ⊥₀
-    a' x k = a x λ u → rec♯ ⊥ₚ null⊥₀
-      (λ v → k (v .fst , subst (λ w → ⟨ r x w ⟩♯) (sym (v .snd)) (u .snd))) (f (u .fst))
+    a' : (x : X) → ⟨ ¬¬♯ (Σ[ y' ∶ Y' ] ⟨ r x (iy' y') ⟩♯) ⟩♯
+    a' x k = a x (rec₁ isProp⊥ λ u → absurd♯
+      (λ v → k ∣ v .fst , subst (λ w → ⟨ r x w ⟩♯) (sym (v .snd)) (u .snd) ∣₁) (f (u .fst)))
 ```
 
 <!--en-->
@@ -977,9 +929,10 @@ The second clause is symmetric. For an index `y'`{.Agda} of `Y'`{.Agda}, the cov
 <!--/-->
 
 ```agda
-    b' : (y' : Y') → ((Σ[ x ∶ X ] ⟨ r x (iy' y') ⟩♯) → ⊥₀) → ⊥₀
-    b' y' k = rec♯ ⊥ₚ null⊥₀
-      (λ v → b (v .fst) λ u → k (u .fst , subst (λ w → ⟨ r (u .fst) w ⟩♯) (v .snd) (u .snd))) (g y')
+    b' : (y' : Y') → ⟨ ¬¬♯ (Σ[ x ∶ X ] ⟨ r x (iy' y') ⟩♯) ⟩♯
+    b' y' k = absurd♯
+      (λ v → b (v .fst) (rec₁ isProp⊥ λ u →
+        k ∣ u .fst , subst (λ w → ⟨ r (u .fst) w ⟩♯) (v .snd) (u .snd) ∣₁)) (g y')
 ```
 
 <!--en-->
@@ -1058,17 +1011,18 @@ private module InnerExt (X : Type ℓ) (r : X → V♯ → Ω♯ ℓ) (X' : Type
 ```
 
 <!--en-->
-The first clause is as just described, with the covering used under `rec♯`{.Agda} and the equality of relations transported by `subst`{.Agda}.
+The first clause is as just described, with the covering refuted by `absurd♯`{.Agda} and the equality of relations transported by `subst`{.Agda}.
 <!--zh-->
-第一个子句如上所述：覆盖在 `rec♯`{.Agda} 之下使用，关系的相等由 `subst`{.Agda} 传输。
+第一个子句如上所述：覆盖由 `absurd♯`{.Agda} 反驳，关系的相等由 `subst`{.Agda} 传输。
 <!--ja-->
-第一の節は今述べたとおりで、被覆を `rec♯`{.Agda} の下で使い、関係の等しさを `subst`{.Agda} で輸送する。
+第一の節は今述べたとおりで、被覆を `absurd♯`{.Agda} で反証し、関係の等しさを `subst`{.Agda} で輸送する。
 <!--/-->
 
 ```agda
-    a' : (x' : X') → ((Σ[ y ∶ Y ] ⟨ r' x' (iy y) ⟩♯) → ⊥₀) → ⊥₀
-    a' x' k = rec♯ ⊥ₚ null⊥₀
-      (λ v → a (v .fst) λ u → k (u .fst , subst (λ R → ⟨ R (iy (u .fst)) ⟩♯) (v .snd) (u .snd)))
+    a' : (x' : X') → ⟨ ¬¬♯ (Σ[ y ∶ Y ] ⟨ r' x' (iy y) ⟩♯) ⟩♯
+    a' x' k = absurd♯
+      (λ v → a (v .fst) (rec₁ isProp⊥ λ u →
+        k ∣ u .fst , subst (λ R → ⟨ R (iy (u .fst)) ⟩♯) (v .snd) (u .snd) ∣₁))
       (H' x')
 ```
 
@@ -1081,10 +1035,10 @@ In the second clause the roles are exchanged. A counterpart `u`{.Agda} of an ind
 <!--/-->
 
 ```agda
-    b' : (y : Y) → ((Σ[ x' ∶ X' ] ⟨ r' x' (iy y) ⟩♯) → ⊥₀) → ⊥₀
-    b' y k = b y λ u → rec♯ ⊥ₚ null⊥₀
-      (λ v → k (v .fst , subst (λ R → ⟨ R (iy y) ⟩♯) (sym (v .snd)) (u .snd)))
-      (H (u .fst))
+    b' : (y : Y) → ⟨ ¬¬♯ (Σ[ x' ∶ X' ] ⟨ r' x' (iy y) ⟩♯) ⟩♯
+    b' y k = b y (rec₁ isProp⊥ λ u → absurd♯
+      (λ v → k ∣ v .fst , subst (λ R → ⟨ R (iy y) ⟩♯) (sym (v .snd)) (u .snd) ∣₁)
+      (H (u .fst)))
 ```
 
 <!--en-->
@@ -1326,7 +1280,7 @@ private
 
 ```agda
   ~refl = elimProp (λ x → ⟨ (x ~ x) .fst ⟩isProp)
-    (λ X ix ih → (λ x k → k (x , ih x)) , (λ x k → k (x , ih x)))
+    (λ X ix ih → (λ x k → k ∣ x , ih x ∣₁) , (λ x k → k ∣ x , ih x ∣₁))
     (λ P d h ih p → subst ⟨_⟩♯ (sym (~glue (h p) P d h))
        (λ p' → subst (λ z → ⟨ h p ~ z ⟩♯) (cong h (⟨ P ⟩isProp p p')) (ih p)))
 ```
@@ -1425,7 +1379,7 @@ The covering `fw`{.Agda} of an element `ix x`{.Agda} is a sheaf existential. The
 
 ```agda
       fw : (x : X) → ∥ fiber iy (ix x) ∥♯[ ℓ ]
-      fw x = irrefutable♯ ∥ Σ[ y ∶ Y ] ⟨ ix x ~ iy y ⟩♯ ∥ₚ (λ k → a x λ u → k ∣ u ∣₁)
+      fw x = irrefutable♯ ∥ Σ[ y ∶ Y ] ⟨ ix x ~ iy y ⟩♯ ∥ₚ (a x)
         (rec₁ squash♯ λ u → ∣ u .fst , sym (ih x (iy (u .fst)) (u .snd)) ∣♯)
 ```
 
@@ -1439,7 +1393,7 @@ The covering `bw`{.Agda} in the other direction is symmetric, using the second c
 
 ```agda
       bw : (y : Y) → ∥ fiber ix (iy y) ∥♯[ ℓ ]
-      bw y = irrefutable♯ ∥ Σ[ x ∶ X ] ⟨ ix x ~ iy y ⟩♯ ∥ₚ (λ k → b y λ u → k ∣ u ∣₁)
+      bw y = irrefutable♯ ∥ Σ[ x ∶ X ] ⟨ ix x ~ iy y ⟩♯ ∥ₚ (b y)
         (rec₁ squash♯ λ u → ∣ u .fst , ih (u .fst) (iy y) (u .snd) ∣♯)
 ```
 
@@ -1509,22 +1463,22 @@ Membership is small as well. A set `z`{.Agda} belongs to `sett X ix`{.Agda} when
 ```agda
 private
   ∈sett≃ : (z : V♯) (X : Type ℓ) (ix : X → V♯)
-         → (z ∈ᵗ sett X ix) ≃ ⟨ nn (Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) ⟩♯
+         → (z ∈ᵗ sett X ix) ≃ ⟨ ¬¬♯ (Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) ⟩♯
   ∈sett≃ z X ix = propBiimpl→Equiv squash♯ (isPropΠ λ _ → isProp⊥) to from
     where
 ```
 
 <!--en-->
-Let a membership `m`{.Agda} and a refutation `k`{.Agda} of the existence be given. Eliminating the sheaf existential into the null empty type gives an index with a path to `z`{.Agda}, which `≡→~`{.Agda} turns into a bisimilarity, and `k`{.Agda} refutes it.
+Let a membership `m`{.Agda} and a refutation `k`{.Agda} of the existence be given. The membership is a sheaf existential of an index with a path to `z`{.Agda}; `≡→~`{.Agda} turns each such index into a bisimilar one, which `k`{.Agda} refutes, so `absurd♯`{.Agda} refutes the membership.
 <!--zh-->
-给定成员关系 `m`{.Agda} 与对该存在的反驳 `k`{.Agda}。把层化存在量化消去到零化的空类型，得到一个带有通往 `z`{.Agda} 的路径的指标，`≡→~`{.Agda} 把它变成互模拟，于是 `k`{.Agda} 反驳了它。
+给定成员关系 `m`{.Agda} 与对该存在的反驳 `k`{.Agda}。这个成员关系是带有通往 `z`{.Agda} 的路径的指标的层化存在量化；`≡→~`{.Agda} 把每个这样的指标变成互模拟的指标，而 `k`{.Agda} 反驳了它，所以 `absurd♯`{.Agda} 反驳了这个成员关系。
 <!--ja-->
-帰属 `m`{.Agda} と、その存在の反証 `k`{.Agda} が与えられたとする。層化存在量化を零化的な空型へ除去すると、`z`{.Agda} への経路をもつ添字が得られ、`≡→~`{.Agda} がそれを双模倣に変え、`k`{.Agda} がそれを反証する。
+帰属 `m`{.Agda} と、その存在の反証 `k`{.Agda} が与えられたとする。この帰属は、`z`{.Agda} への経路をもつ添字の層化存在量化である。`≡→~`{.Agda} はそのような添字をどれも双模倣な添字に変え、`k`{.Agda} がそれを反証するので、`absurd♯`{.Agda} がこの帰属を反証する。
 <!--/-->
 
 ```agda
-    to : z ∈ᵗ sett X ix → ((Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) → ⊥₀) → ⊥₀
-    to m k = rec♯ ⊥ₚ null⊥₀ (λ u → k (u .fst , ≡→~ (u .snd))) m
+    to : z ∈ᵗ sett X ix → ⟨ ¬¬♯ (Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) ⟩♯
+    to m k = absurd♯ (λ u → k ∣ u .fst , ≡→~ (u .snd) ∣₁) m
 ```
 
 <!--en-->
@@ -1536,8 +1490,8 @@ In the other direction the double negation is turned into the sheaf existential.
 <!--/-->
 
 ```agda
-    from : (((Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) → ⊥₀) → ⊥₀) → z ∈ᵗ sett X ix
-    from nnu = irrefutable♯ ∥ Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯ ∥ₚ (λ k → nnu λ u → k ∣ u ∣₁)
+    from : ⟨ ¬¬♯ (Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) ⟩♯ → z ∈ᵗ sett X ix
+    from nnu = irrefutable♯ ∥ Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯ ∥ₚ nnu
       (rec₁ squash♯ λ u → ∣ u .fst , ~→≡ _ _ (u .snd) ∣♯)
 ```
 
@@ -1570,7 +1524,7 @@ The clauses of the definition are the two cases of `elimProp`{.Agda}.
 
 ```agda
   ∈-small z = elimProp (λ v → isPropHasSize ℓ ((z ∈ v) .fst))
-    (λ X ix _ → nn (Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) .fst , ∈sett≃ z X ix)
+    (λ X ix _ → ¬¬♯ (Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) .fst , ∈sett≃ z X ix)
     (λ P d h ih → (∀[ p ∶ ⟨ P ⟩ ] ih p .fst) , equivΠCod λ p → ih p .snd)
 ```
 

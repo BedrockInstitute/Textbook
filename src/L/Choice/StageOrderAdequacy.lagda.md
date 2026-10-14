@@ -30,7 +30,7 @@ module L.Choice.StageOrderAdequacy {ℓ : Level} (ds : Description ℓ) (Ω♯r 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
+  using ( absurd♯; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
@@ -341,16 +341,16 @@ The element `z`{.Agda} belongs to the definable power set of `Lset β`{.Agda}, w
 ```
 
 <!--en-->
-The last case of the trichotomy needs the lemma `early`{.Agda}: the least stage of `z`{.Agda} cannot lie below `sucV β`{.Agda}. A member of `sucV β`{.Agda} is a member of `β`{.Agda} or equal to `β`{.Agda}, which `∈sucV→`{.Agda} gives as a sheaf existential of a sum. Since the target is the empty type, a null proposition, we eliminate this existential and then the sum, with the two cases `below`{.Agda} and `same`{.Agda}.
+The last case of the trichotomy needs the lemma `early`{.Agda}: the least stage of `z`{.Agda} cannot lie below `sucV β`{.Agda}. A member of `sucV β`{.Agda} is a member of `β`{.Agda} or equal to `β`{.Agda}, which `∈sucV→`{.Agda} gives as a sheaf existential of a sum. It is refuted by `absurd♯`{.Agda} once both summands are refuted, by the two cases `below`{.Agda} and `same`{.Agda}.
 <!--zh-->
-三分律的最后一种情形需要引理 `early`{.Agda}：`z`{.Agda} 的最早[层]{.term-ref #stage}不可能低于 `sucV β`{.Agda}。`sucV β`{.Agda} 的元素或者是 `β`{.Agda} 的元素，或者等于 `β`{.Agda}，`∈sucV→`{.Agda} 把它作为一个和的层化存在量化给出。目标是空类型，即零化命题，所以我们先消去这个存在量化，再消去和，得到 `below`{.Agda} 与 `same`{.Agda} 两种情形。
+三分律的最后一种情形需要引理 `early`{.Agda}：`z`{.Agda} 的最早[层]{.term-ref #stage}不可能低于 `sucV β`{.Agda}。`sucV β`{.Agda} 的元素或者是 `β`{.Agda} 的元素，或者等于 `β`{.Agda}，`∈sucV→`{.Agda} 把它作为一个和的层化存在量化给出。只要两个加项都被反驳，`absurd♯`{.Agda} 就反驳了它；两个加项分别由 `below`{.Agda} 与 `same`{.Agda} 两种情形反驳。
 <!--ja-->
-三分律の最後の場合には補題 `early`{.Agda} が要る。`z`{.Agda} の最初の段階が `sucV β`{.Agda} より下にあることはない。`sucV β`{.Agda} の要素は `β`{.Agda} の要素か `β`{.Agda} に等しく、`∈sucV→`{.Agda} がこれを和の層化存在量化として与える。目標は空型、すなわち零化命題なので、この存在量化を除去し、続いて和を除去して、`below`{.Agda} と `same`{.Agda} の二つの場合を得る。
+三分律の最後の場合には補題 `early`{.Agda} が要る。`z`{.Agda} の最初の段階が `sucV β`{.Agda} より下にあることはない。`sucV β`{.Agda} の要素は `β`{.Agda} の要素か `β`{.Agda} に等しく、`∈sucV→`{.Agda} がこれを和の層化存在量化として与える。二つの成分がともに反駁されれば `absurd♯`{.Agda} がそれを反駁する。二つの成分は、`below`{.Agda} と `same`{.Agda} の二つの場合がそれぞれ反駁する。
 <!--/-->
 
 ```agda
       early : stage (z .fst) (z .snd) ∈ᵗ sucV β → ⊥₀
-      early h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (⊎-rec below same t)) (∈sucV→ h) .lower
+      early h = absurd♯ (⊎-rec below same) (∈sucV→ h)
         where
 ```
 

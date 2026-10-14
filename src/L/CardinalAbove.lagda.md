@@ -37,7 +37,7 @@ module L.CardinalAbove {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resiz
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isSheaf; sepSheaf; isSheafΣnull; isSheaf→null; Ω♯; ⟨_⟩♯
-        ; null⊥; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
+        ; absurd♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; isIrrefutable; glueSheaf; glueSheaf-β )
 open import Base.Resizing using ( module Encoding )
 open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
@@ -191,21 +191,21 @@ CardAboveLᵀ =
 <!--en-->
 The construction produces ambient cardinals, so it needs a passage to internal ones. A coded injection exists only in the sheaf-existential sense, whereas an ambient cardinal is refuted by an actual injection of presentations. Only one direction of the comparison is needed.
 
-**Lemma** (`ambient→internal`{.Agda}) An ambient cardinal that is constructible is an internal cardinal. Let `δ`{.Agda} be a member of `κ`{.Agda} and let `h`{.Agda} merely be a coded injection of `κ`{.Agda} into `δ`{.Agda}; the goal is the empty type. The empty proposition is null (`null⊥`{.Agda}), so the sheaf existential can be eliminated into it by `rec♯`{.Agda}, and we may use an actual coded injection `w`{.Agda}. The reading lemma `readL`{.Agda} turns `w`{.Agda} into an injection of presentations, which the ambient cardinality `c`{.Agda} refutes. The functions `lift`{.Agda} and `.lower`{.Agda} only pass between `⊥₀`{.Agda} and the underlying type of the empty proposition.
+**Lemma** (`ambient→internal`{.Agda}) An ambient cardinal that is constructible is an internal cardinal. Let `δ`{.Agda} be a member of `κ`{.Agda} and let `h`{.Agda} merely be a coded injection of `κ`{.Agda} into `δ`{.Agda}; the goal is the empty type. By `absurd♯`{.Agda} it suffices to refute every actual coded injection `w`{.Agda}. The reading lemma `readL`{.Agda} turns `w`{.Agda} into an injection of presentations, which the ambient cardinality `c`{.Agda} refutes.
 <!--zh-->
 这个构造产生的是环境中的基数，所以需要一条通往内部基数的途径。编码单射只在层化存在量化的意义下存在，而环境基数被呈现之间的实际单射所反驳。只需要比较的一个方向。
 
-**引理** (`ambient→internal`{.Agda}) 可构造的环境基数是内部基数。设 `δ`{.Agda} 是 `κ`{.Agda} 的元素，并设 `h`{.Agda} 表示仅仅存在从 `κ`{.Agda} 到 `δ`{.Agda} 的编码单射；目标是空类型。空命题是零化的 (`null⊥`{.Agda})，所以层化存在量化可以由 `rec♯`{.Agda} 消去到它之中，于是可以使用一个实际的编码单射 `w`{.Agda}。读引理 `readL`{.Agda} 把 `w`{.Agda} 变成呈现之间的单射，它被环境基数性 `c`{.Agda} 所反驳。函数 `lift`{.Agda} 与 `.lower`{.Agda} 只是在 `⊥₀`{.Agda} 与空命题的底层类型之间转换。
+**引理** (`ambient→internal`{.Agda}) 可构造的环境基数是内部基数。设 `δ`{.Agda} 是 `κ`{.Agda} 的元素，并设 `h`{.Agda} 表示仅仅存在从 `κ`{.Agda} 到 `δ`{.Agda} 的编码单射；目标是空类型。由 `absurd♯`{.Agda}，只需反驳每个实际的编码单射 `w`{.Agda}。读引理 `readL`{.Agda} 把 `w`{.Agda} 变成呈现之间的单射，它被环境基数性 `c`{.Agda} 所反驳。
 <!--ja-->
 この構成が作るのは周囲の基数なので、内部の基数への移行が要る。符号化された単射は層化存在量化の意味でしか存在しないが、周囲の基数は提示の間の実際の単射によって反証される。必要なのは比較の一方向だけである。
 
-**補題** (`ambient→internal`{.Agda}) 構成可能な周囲の基数は内部の基数である。`δ`{.Agda} を `κ`{.Agda} の要素とし、`κ`{.Agda} から `δ`{.Agda} への符号化された単射が単に存在するとして `h`{.Agda} をとる。目標は空型である。空命題は零化命題なので (`null⊥`{.Agda})、層化存在量化は `rec♯`{.Agda} でその中へ除去でき、実際の符号化された単射 `w`{.Agda} を使ってよい。読み補題 `readL`{.Agda} は `w`{.Agda} を提示の間の単射に変え、それを周囲の基数性 `c`{.Agda} が反証する。関数 `lift`{.Agda} と `.lower`{.Agda} は、`⊥₀`{.Agda} と空命題の基礎型の間を行き来するだけである。
+**補題** (`ambient→internal`{.Agda}) 構成可能な周囲の基数は内部の基数である。`δ`{.Agda} を `κ`{.Agda} の要素とし、`κ`{.Agda} から `δ`{.Agda} への符号化された単射が単に存在するとして `h`{.Agda} をとる。目標は空型である。`absurd♯`{.Agda} により、実際の符号化された単射 `w`{.Agda} をどれも反証すれば足りる。読み補題 `readL`{.Agda} は `w`{.Agda} を提示の間の単射に変え、それを周囲の基数性 `c`{.Agda} が反証する。
 <!--/-->
 
 ```agda
 ambient→internal : (κ : SL.S) → IsCardinal (κ .fst) → IsCardinalL κ
 ambient→internal κ c δ δ∈κ h =
-  rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ w → lift (c (δ .fst) δ∈κ (readL κ δ w))) h .lower
+  absurd♯ (λ w → c (δ .fst) δ∈κ (readL κ δ w)) h
 ```
 
 <!--en-->
@@ -397,16 +397,15 @@ If `θ ∈ β`{.Agda}, there is nothing to prove.
 ```
 
 <!--en-->
-If `θ ≡ β`{.Agda}, transport gives `γ ∈ θ`{.Agda} from `γ ∈ β`{.Agda}. Then `θ-inj`{.Agda} says that `γ`{.Agda} merely injects into `a`{.Agda}. We eliminate this into the empty proposition, which is null, and obtain the contradiction from the hypothesis `noinj`{.Agda}.
+If `θ ≡ β`{.Agda}, transport gives `γ ∈ θ`{.Agda} from `γ ∈ β`{.Agda}. Then `θ-inj`{.Agda} says that `γ`{.Agda} merely injects into `a`{.Agda}. The hypothesis `noinj`{.Agda} refutes every injection, so `absurd♯`{.Agda} refutes this sheaf existential, and the contradiction concludes the case.
 <!--zh-->
-若 `θ ≡ β`{.Agda}，传输把 `γ ∈ β`{.Agda} 变成 `γ ∈ θ`{.Agda}。于是 `θ-inj`{.Agda} 说明 `γ`{.Agda} 仅仅单射到 `a`{.Agda}。我们把它消去到零化的空命题之中，由假设 `noinj`{.Agda} 得到矛盾。
+若 `θ ≡ β`{.Agda}，传输把 `γ ∈ β`{.Agda} 变成 `γ ∈ θ`{.Agda}。于是 `θ-inj`{.Agda} 说明 `γ`{.Agda} 仅仅单射到 `a`{.Agda}。假设 `noinj`{.Agda} 反驳每个单射，所以 `absurd♯`{.Agda} 反驳这个层化存在量化，由矛盾完成这一情形。
 <!--ja-->
-`θ ≡ β`{.Agda} なら、輸送により `γ ∈ β`{.Agda} から `γ ∈ θ`{.Agda} が得られる。すると `θ-inj`{.Agda} は、`γ`{.Agda} が `a`{.Agda} へ単に単射に入ることを述べる。これを零化命題である空命題へ除去し、仮定 `noinj`{.Agda} から矛盾を得る。
+`θ ≡ β`{.Agda} なら、輸送により `γ ∈ β`{.Agda} から `γ ∈ θ`{.Agda} が得られる。すると `θ-inj`{.Agda} は、`γ`{.Agda} が `a`{.Agda} へ単に単射に入ることを述べる。仮定 `noinj`{.Agda} はどの単射も反証するので、`absurd♯`{.Agda} がこの層化存在量化を反証し、その矛盾でこの場合が終わる。
 <!--/-->
 
 ```agda
-    go (inr (inl e))   = ⊥₀-rec (rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ i → lift (noinj i))
-                           (θ-inj γ (subst (γ ∈ᵗ_) (sym e) γ∈β)) .lower)
+    go (inr (inl e))   = ⊥₀-rec (absurd♯ noinj (θ-inj γ (subst (γ ∈ᵗ_) (sym e) γ∈β)))
 ```
 
 <!--en-->

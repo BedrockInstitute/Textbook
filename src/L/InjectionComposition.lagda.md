@@ -30,7 +30,7 @@ module L.InjectionComposition {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω�
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; stable→null )
+  using ( absurd♯; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; stable→null )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ )
@@ -278,16 +278,16 @@ finite-excl-ω : (β : V♯) → β ∈ᵗ ω
 ```
 
 <!--en-->
-**Proof** The membership of `β`{.Agda} in `ω`{.Agda} yields a numeral with which `β`{.Agda} is identified, in the weak sense of a sheaf existential. It is enough to refute the numeral case, because the empty type is a null proposition, so the existential can be eliminated into it.
+**Proof** The membership of `β`{.Agda} in `ω`{.Agda} yields a numeral with which `β`{.Agda} is identified, in the weak sense of a sheaf existential. It is enough to refute the numeral case, because refuting every witness refutes the sheaf existential (`absurd♯`{.Agda}).
 <!--zh-->
-**证明** `β`{.Agda} 属于 `ω`{.Agda}，给出一个与 `β`{.Agda} 等同的数码，是层化存在量化意义下的。只需驳斥数码的情形，因为空类型是零化命题，所以可以把存在量化消去到其中。
+**证明** `β`{.Agda} 属于 `ω`{.Agda}，给出一个与 `β`{.Agda} 等同的数码，是层化存在量化意义下的。只需驳斥数码的情形，因为驳斥每个见证就驳斥了层化存在量化 (`absurd♯`{.Agda})。
 <!--ja-->
-**証明** `β`{.Agda} が `ω`{.Agda} に属することは、`β`{.Agda} と同一視される数項を、層化存在量化の弱い意味で与える。数項の場合を反駁すれば足りる。空型は零化命題なので、存在量化をその中へ除去できるからである。
+**証明** `β`{.Agda} が `ω`{.Agda} に属することは、`β`{.Agda} と同一視される数項を、層化存在量化の弱い意味で与える。数項の場合を反駁すれば足りる。すべての証人を反駁すれば層化存在量化が反駁されるからである (`absurd♯`{.Agda})。
 <!--/-->
 
 ```agda
 finite-excl-ω β β∈ω f finj =
-  rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (go t)) (ω-mem→numeral β β∈ω) .lower
+  absurd♯ go (ω-mem→numeral β β∈ω)
   where
 ```
 

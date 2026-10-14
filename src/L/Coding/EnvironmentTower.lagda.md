@@ -30,7 +30,7 @@ module L.Coding.EnvironmentTower {ℓ : Level} (ds : Description ℓ) (Ω♯r : 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; Ω♯⁺≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; bind♯; null∥∥♯; null⊥
+  using ( ⟨_⟩♯; Ω♯⁺≡; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; map♯; bind♯; null∥∥♯; absurd♯
         ; module Connectives; recΩ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using
@@ -80,20 +80,6 @@ The vocabulary is that of the neighbouring chapters. The carrier `S`{.Agda} hold
 open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 open Connectives {ℓ}
-```
-
-<!--en-->
-**Lemma** (`recEmpty`{.Agda}) If a type maps to the empty type, then its sheaf existential is empty as well. The elimination `rec♯`{.Agda} applies because the empty type is a null proposition, by `null⊥`{.Agda}. Environments of length zero have no members, and this lemma is the form in which that fact is used below.
-<!--zh-->
-**引理** (`recEmpty`{.Agda}) 若一个类型映到空类型，则它的层化存在量化也是空的。消去 `rec♯`{.Agda} 可以使用，因为空类型由 `null⊥`{.Agda} 是零化命题。长度为零的环境没有成员，这条引理就是下面使用这一事实的形式。
-<!--ja-->
-**補題** (`recEmpty`{.Agda}) 型が空型へ写るなら、その層化存在量化もまた空である。空型は `null⊥`{.Agda} により零化命題なので、除去 `rec♯`{.Agda} が使える。長さ 0 の環境は要素をもたず、この補題は以下でその事実が使われる形である。
-<!--/-->
-
-```agda
-private
-  recEmpty : ∀ {ℓx} {X : Type ℓx} → (X → ⊥₀) → ∥ X ∥♯[ ℓ ] → ⊥₀
-  recEmpty f t = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ x → lift (f x)) t .lower
 ```
 
 <!--en-->
@@ -733,18 +719,18 @@ module EnvFacts (W : S) where
 ```
 
 <!--en-->
-**Lemma** (`noMembers→env0`{.Agda}) A set with no members is the graph of the environment of length zero. By extensionality it suffices to compare members, and neither side has any: the left side by hypothesis, the right side because its index type `Fin 0`{.Agda} is empty, which `recEmpty`{.Agda} turns into a contradiction.
+**Lemma** (`noMembers→env0`{.Agda}) A set with no members is the graph of the environment of length zero. By extensionality it suffices to compare members, and neither side has any: the left side by hypothesis, the right side because its index type `Fin 0`{.Agda} is empty, which `absurd♯`{.Agda} turns into a contradiction.
 <!--zh-->
-**引理** (`noMembers→env0`{.Agda}) 没有成员的集合是长度为零的环境的图。由外延性只需比较成员，而两边都没有成员：左边由假设，右边因为它的下标类型 `Fin 0`{.Agda} 为空，`recEmpty`{.Agda} 把这一点变成矛盾。
+**引理** (`noMembers→env0`{.Agda}) 没有成员的集合是长度为零的环境的图。由外延性只需比较成员，而两边都没有成员：左边由假设，右边因为它的下标类型 `Fin 0`{.Agda} 为空，`absurd♯`{.Agda} 把这一点变成矛盾。
 <!--ja-->
-**補題** (`noMembers→env0`{.Agda}) 要素をもたない集合は、長さ 0 の環境のグラフである。外延性により要素を比べればよく、どちらの側も要素をもたない。左側は仮定により、右側は添字型 `Fin 0`{.Agda} が空であることにより、そうである。`Fin 0`{.Agda} が空であることは `recEmpty`{.Agda} が矛盾に変える。
+**補題** (`noMembers→env0`{.Agda}) 要素をもたない集合は、長さ 0 の環境のグラフである。外延性により要素を比べればよく、どちらの側も要素をもたない。左側は仮定により、右側は添字型 `Fin 0`{.Agda} が空であることにより、そうである。`Fin 0`{.Agda} が空であることは `absurd♯`{.Agda} が矛盾に変える。
 <!--/-->
 
 ```agda
   noMembers→env0 : (z : V♯) → ((y : V♯) → y ∈ᵗ z → ⊥₀) → z ≡ (envS W g0) .fst
   noMembers→env0 z k = extensionality z ((envS W g0) .fst)
     (λ y hy → ⊥₀-rec (k y hy))
-    (λ y hy → ⊥₀-rec (recEmpty (λ { (lift () , _) }) hy))
+    (λ y hy → ⊥₀-rec (absurd♯ (λ { (lift () , _) }) hy))
 ```
 
 <!--en-->
@@ -757,21 +743,21 @@ module EnvFacts (W : S) where
 
 ```agda
   envAny0-noMembers : (g : Ix W 0) (y : V♯) → y ∈ᵗ (envS W g) .fst → ⊥₀
-  envAny0-noMembers g y = recEmpty (λ { (lift () , _) })
+  envAny0-noMembers g y = absurd♯ (λ { (lift () , _) })
 ```
 
 <!--en-->
-**Lemma** (`envSet0-out`{.Agda}) Every member of `envSet W 0`{.Agda} has no members. By `envSet-out`{.Agda}, a member is merely the graph of an environment of length zero, and `recEmpty`{.Agda} eliminates this sheaf existential into the empty type, using `envAny0-noMembers`{.Agda}.
+**Lemma** (`envSet0-out`{.Agda}) Every member of `envSet W 0`{.Agda} has no members. By `envSet-out`{.Agda}, a member is merely the graph of an environment of length zero, and `absurd♯`{.Agda} refutes this sheaf existential, since `envAny0-noMembers`{.Agda} refutes each witness.
 <!--zh-->
-**引理** (`envSet0-out`{.Agda}) `envSet W 0`{.Agda} 的每个成员都没有成员。由 `envSet-out`{.Agda}，成员仅仅是长度为零的某个环境的图，`recEmpty`{.Agda} 利用 `envAny0-noMembers`{.Agda}，把这个层化存在量化消去到空类型。
+**引理** (`envSet0-out`{.Agda}) `envSet W 0`{.Agda} 的每个成员都没有成员。由 `envSet-out`{.Agda}，成员仅仅是长度为零的某个环境的图，`envAny0-noMembers`{.Agda} 反驳每个见证，所以 `absurd♯`{.Agda} 反驳了这个层化存在量化。
 <!--ja-->
-**補題** (`envSet0-out`{.Agda}) `envSet W 0`{.Agda} の各要素は要素をもたない。`envSet-out`{.Agda} により、要素は長さ 0 のある環境のグラフであり、`recEmpty`{.Agda} が `envAny0-noMembers`{.Agda} を使って、この層化存在量化を空型へ除去する。
+**補題** (`envSet0-out`{.Agda}) `envSet W 0`{.Agda} の各要素は要素をもたない。`envSet-out`{.Agda} により、要素は長さ 0 のある環境のグラフであり、`envAny0-noMembers`{.Agda} がどの証人も反駁するので、`absurd♯`{.Agda} がこの層化存在量化を反駁する。
 <!--/-->
 
 ```agda
   envSet0-out : (z : V♯) → z ∈ᵗ (envSet W 0) .fst
               → (y : V♯) → y ∈ᵗ z → ⊥₀
-  envSet0-out z hz y hy = recEmpty
+  envSet0-out z hz y hy = absurd♯
     (λ { (g , e) → envAny0-noMembers g y (subst (λ u → y ∈ᵗ u) e hy) })
     (envSet-out W 0 (down (envSet W 0) z hz) hz)
 ```

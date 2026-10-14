@@ -30,7 +30,7 @@ module L.FormulaReflection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯R
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null⊥; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; rec♯; map♯; module Connectives )
+  using ( absurd♯; ⟨_⟩♯; Ω♯⁺≡; ∣_∣♯; map♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ¬̇_; ⊥̇
@@ -871,31 +871,30 @@ For the backward direction, let the restricted statement hold and let `x`{.Agda}
 ```
 
 <!--en-->
-Suppose the body fails at `x`{.Agda}, as `nsat`{.Agda} says. Then a witness for the negated body exists, so by closedness of `β`{.Agda} there is a witness `q`{.Agda} in `Lset β`{.Agda} where the body fails. The empty type is a null proposition, so `rec♯`{.Agda} eliminates this sheaf existential with `collide`{.Agda}, defined below.
+Suppose the body fails at `x`{.Agda}, as `nsat`{.Agda} says. Then a witness for the negated body exists, so by closedness of `β`{.Agda} there is a witness `q`{.Agda} in `Lset β`{.Agda} where the body fails. The function `collide`{.Agda}, defined below, refutes every such witness, so `absurd♯`{.Agda} refutes this sheaf existential.
 <!--zh-->
-设主体在 `x`{.Agda} 处不成立，如 `nsat`{.Agda} 所说。那么否定主体有见证，于是由 `β`{.Agda} 的封闭性，在 `Lset β`{.Agda} 中有见证 `q`{.Agda}，主体在 `q`{.Agda} 处不成立。空类型是零化命题，所以 `rec♯`{.Agda} 借助下面定义的 `collide`{.Agda} 消去这个层化存在量化。
+设主体在 `x`{.Agda} 处不成立，如 `nsat`{.Agda} 所说。那么否定主体有见证，于是由 `β`{.Agda} 的封闭性，在 `Lset β`{.Agda} 中有见证 `q`{.Agda}，主体在 `q`{.Agda} 处不成立。下面定义的函数 `collide`{.Agda} 反驳每个这样的见证，所以 `absurd♯`{.Agda} 反驳这个层化存在量化。
 <!--ja-->
-`nsat`{.Agda} が述べるように、本体が `x`{.Agda} で成り立たないとする。すると否定した本体に証人が存在するので、`β`{.Agda} が閉じていることから、`Lset β`{.Agda} の中に本体が成り立たない証人 `q`{.Agda} がある。空型は零化命題なので、`rec♯`{.Agda} が下で定義する `collide`{.Agda} によりこの層化存在量化を除去する。
+`nsat`{.Agda} が述べるように、本体が `x`{.Agda} で成り立たないとする。すると否定した本体に証人が存在するので、`β`{.Agda} が閉じていることから、`Lset β`{.Agda} の中に本体が成り立たない証人 `q`{.Agda} がある。下で定義する関数 `collide`{.Agda} がそのような証人をどれも反駁するので、`absurd♯`{.Agda} がこの層化存在量化を反駁する。
 <!--/-->
 
 ```agda
-        rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) collide
-          (cl γ bγ ∣ x , (λ sat → lift (nsat sat)) ∣♯) .lower
+        absurd♯ collide (cl γ bγ ∣ x , (λ sat → lift (nsat sat)) ∣♯)
         where
 ```
 
 <!--en-->
-This is the contradiction. The restricted statement holds at `q`{.Agda} and, by the induction hypothesis, so does the body in the constructible universe, which refutes the failure of the body at `q`{.Agda}. Falsity is a null proposition, so `rec♯`{.Agda} can eliminate the existence of the witness into it, and the contradiction is complete.
+This is the contradiction. The restricted statement holds at `q`{.Agda} and, by the induction hypothesis, so does the body in the constructible universe, which refutes the failure of the body at `q`{.Agda}. Since every witness is refuted, so is its existence, and the contradiction is complete.
 <!--zh-->
-矛盾由此得到。受限的陈述在 `q`{.Agda} 处成立，由归纳假设，主体在可构造宇宙中也在 `q`{.Agda} 处成立，这反驳了主体在 `q`{.Agda} 处不成立。伪是零化命题，所以 `rec♯`{.Agda} 可以把见证的存在消去到其中，矛盾即告完成。
+矛盾由此得到。受限的陈述在 `q`{.Agda} 处成立，由归纳假设，主体在可构造宇宙中也在 `q`{.Agda} 处成立，这反驳了主体在 `q`{.Agda} 处不成立。每个见证都被反驳，所以见证的存在也被反驳，矛盾即告完成。
 <!--ja-->
-ここで矛盾が得られる。制限した主張は `q`{.Agda} で成り立ち、帰納法の仮定により、構成可能宇宙でも本体は `q`{.Agda} で成り立つ。これは本体が `q`{.Agda} で成り立たないことに反する。偽は零化命題なので、`rec♯`{.Agda} が証人の存在をそこへ除去でき、矛盾が完成する。
+ここで矛盾が得られる。制限した主張は `q`{.Agda} で成り立ち、帰納法の仮定により、構成可能宇宙でも本体は `q`{.Agda} で成り立つ。これは本体が `q`{.Agda} で成り立たないことに反する。どの証人も反駁されるので、証人の存在も反駁され、矛盾が完成する。
 <!--/-->
 
 ```agda
-        collide : Σ[ q ∶ S ] ((q .fst ∈ᵗ Lset β) × ⟨ (q ∷ γ) ⊨̃ (¬̇ χ) ⟩♯) → ⟨ ⊥ {ℓ-zero} ⟩
-        collide (q , (fq∈ , refute)) = lift (lower (refute (subst ⟨_⟩♯
-          (sym (reflectFo χ an bd (q ∷ γ) (fq∈ , bγ))) (H q fq∈))))
+        collide : Σ[ q ∶ S ] ((q .fst ∈ᵗ Lset β) × ⟨ (q ∷ γ) ⊨̃ (¬̇ χ) ⟩♯) → ⊥₀
+        collide (q , (fq∈ , refute)) = lower (refute (subst ⟨_⟩♯
+          (sym (reflectFo χ an bd (q ∷ γ) (fq∈ , bγ))) (H q fq∈)))
 ```
 
 <!--en-->

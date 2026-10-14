@@ -47,8 +47,8 @@ module L.Choice.StageOrders {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; Ω♯⁺; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
-        ; ∣_∣♯; rec♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull )
+  using ( isNull; Ω♯⁺; ⟨_⟩♯; isSetHProp♯; isSheaf; isSheafΠ; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯
+        ; ∣_∣♯; rec♯; recΩ; absurd♯; map♯; bind♯; isSheafHProp♯; isSheafΣnull; module Connectives )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; ∈-irrefl; ∈-induction; ∈-rec; ∈-rec-eq )
@@ -780,18 +780,18 @@ The names over `Lset δ`{.Agda} and their order come from `Naming`{.Agda}, appli
 ```
 
 <!--en-->
-**Lemma** (`uniq`{.Agda}) The least name of a set is unique, in a form that can be used under any null goal `G`{.Agda}: if `t`{.Agda} and `t'`{.Agda} are least names of `x`{.Agda}, it suffices to prove `G`{.Agda} assuming `t ≡ t'`{.Agda}. The trichotomy of names is a sheaf existential, and `G`{.Agda} is null, so `rec♯`{.Agda} eliminates it into the helper `decide`{.Agda}.
+**Lemma** (`uniq`{.Agda}) The least name of a set is unique, in a form that can be used under any null goal `G`{.Agda} in `Ω♯⁺ ℓ`{.Agda}: if `t`{.Agda} and `t'`{.Agda} are least names of `x`{.Agda}, it suffices to prove `G`{.Agda} assuming `t ≡ t'`{.Agda}. The trichotomy of names is a sheaf existential, and `G`{.Agda} is null, so `recΩ`{.Agda} eliminates it into the helper `decide`{.Agda}.
 <!--zh-->
-**引理** (`uniq`{.Agda}) 集合的最小名字是唯一的，其形式可用于任何零化目标 `G`{.Agda}：若 `t`{.Agda} 与 `t'`{.Agda} 是 `x`{.Agda} 的最小名字，则只需在假设 `t ≡ t'`{.Agda} 之下证明 `G`{.Agda}。名字的三分律是层化存在量化，而 `G`{.Agda} 是零化的，所以 `rec♯`{.Agda} 把它消去到辅助函数 `decide`{.Agda} 中。
+**引理** (`uniq`{.Agda}) 集合的最小名字是唯一的，其形式可用于 `Ω♯⁺ ℓ`{.Agda} 中的任何零化目标 `G`{.Agda}：若 `t`{.Agda} 与 `t'`{.Agda} 是 `x`{.Agda} 的最小名字，则只需在假设 `t ≡ t'`{.Agda} 之下证明 `G`{.Agda}。名字的三分律是层化存在量化，而 `G`{.Agda} 是零化的，所以 `recΩ`{.Agda} 把它消去到辅助函数 `decide`{.Agda} 中。
 <!--ja-->
-**補題** (`uniq`{.Agda}) 集合の最小の名前は一意であり、その形は任意の零化的な目標 `G`{.Agda} の下で使える。`t`{.Agda} と `t'`{.Agda} が `x`{.Agda} の最小の名前なら、`t ≡ t'`{.Agda} を仮定して `G`{.Agda} を証明すれば足りる。名前の三分律は層化存在量化であり、`G`{.Agda} は零化的なので、`rec♯`{.Agda} がそれを補助関数 `decide`{.Agda} へ除去する。
+**補題** (`uniq`{.Agda}) 集合の最小の名前は一意であり、その形は `Ω♯⁺ ℓ`{.Agda} の任意の零化的な目標 `G`{.Agda} の下で使える。`t`{.Agda} と `t'`{.Agda} が `x`{.Agda} の最小の名前なら、`t ≡ t'`{.Agda} を仮定して `G`{.Agda} を証明すれば足りる。名前の三分律は層化存在量化であり、`G`{.Agda} は零化的なので、`recΩ`{.Agda} がそれを補助関数 `decide`{.Agda} へ除去する。
 <!--/-->
 
 ```agda
   private
-    uniq : ∀ {ℓg} (G : hProp ℓg) → isNull ℓ G → (x : S) (t t' : NM.Name)
-         → IsLeastName t x → IsLeastName t' x → (t ≡ t' → ⟨ G ⟩) → ⟨ G ⟩
-    uniq G nG x t t' h h' k = rec♯ G nG decide (NM.≺ₙ-tri t t')
+    uniq : (G : Ω♯⁺ ℓ) (x : S) (t t' : NM.Name)
+         → IsLeastName t x → IsLeastName t' x → (t ≡ t' → ⟨ G ⟩♯) → ⟨ G ⟩♯
+    uniq G x t t' h h' k = recΩ G decide (NM.≺ₙ-tri t t')
       where
 ```
 
@@ -804,7 +804,7 @@ The names over `Lset δ`{.Agda} and their order come from `Naming`{.Agda}, appli
 <!--/-->
 
 ```agda
-      decide : Tri (t NM.≺ₙ t') (t ≡ t') (t' NM.≺ₙ t) → ⟨ G ⟩
+      decide : Tri (t NM.≺ₙ t') (t ≡ t') (t' NM.≺ₙ t) → ⟨ G ⟩♯
       decide (lt l) = ⊥₀-rec (h' .snd t (h .fst) l)
       decide (eq e) = k e
       decide (gt g) = ⊥₀-rec (h .snd t' (h' .fst) g)
@@ -896,19 +896,31 @@ If the first name is below the second, the pair of least names is a witness for 
 ```
 
 <!--en-->
-**Lemma** (`irr`{.Agda}) No member is below itself. The hypothesis `R a a`{.Agda} is a sheaf existential, and the goal `⊥₀`{.Agda} is null, so `rec♯`{.Agda} yields two least names of `a`{.Agda} with the first below the second. By `uniq`{.Agda} they are equal, and then the first would be below itself, against the irreflexivity of the order of names.
+**Lemma** (`irr`{.Agda}) No member is below itself.
 <!--zh-->
-**引理** (`irr`{.Agda}) 没有元素在自身之下。假设 `R a a`{.Agda} 是层化存在量化，而目标 `⊥₀`{.Agda} 是零化的，所以 `rec♯`{.Agda} 给出 `a`{.Agda} 的两个最小名字，且第一个在第二个之下。由 `uniq`{.Agda} 二者相等，这时第一个就在自身之下，与名字的序的非自反性矛盾。
+**引理** (`irr`{.Agda}) 没有元素在自身之下。
 <!--ja-->
-**補題** (`irr`{.Agda}) どの要素も自分自身の下にはない。仮定 `R a a`{.Agda} は層化存在量化であり、目標 `⊥₀`{.Agda} は零化的なので、`rec♯`{.Agda} は `a`{.Agda} の二つの最小の名前を、第一が第二の下にある形で与える。`uniq`{.Agda} によりそれらは等しく、すると第一の名前が自分自身の下にあることになり、名前の順序の非反射性に反する。
+**補題** (`irr`{.Agda}) どの要素も自分自身の下にはない。
 <!--/-->
 
 ```agda
     irr : (a : New δ) → ⟨ R a a ⟩♯ → ⊥₀
-    irr a h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ)
-      (λ t → uniq (⊥ {ℓ-zero}) (null⊥ ℓ) (a .fst) (t .fst) (t .snd .fst) (t .snd .snd .fst) (t .snd .snd .snd .fst)
-               λ e → lift (NM.≺ₙ-irr (t .fst) (subst (t .fst NM.≺ₙ_) (sym e) (t .snd .snd .snd .snd))))
-      h .lower
+```
+
+<!--en-->
+**Proof** The hypothesis `R a a`{.Agda} is a sheaf existential, and `absurd♯`{.Agda} refutes it once every witness is refuted: two least names of `a`{.Agda} with the first below the second. By `uniq`{.Agda}, used at the null falsity `⊥̃`{.Agda} of `Connectives`{.Agda}, they are equal, and then the first would be below itself, against the irreflexivity of the order of names.
+<!--zh-->
+**证明** 假设 `R a a`{.Agda} 是层化存在量化，只要反驳每个见证，`absurd♯`{.Agda} 就反驳了它；见证是 `a`{.Agda} 的两个最小名字，且第一个在第二个之下。把 `uniq`{.Agda} 用于 `Connectives`{.Agda} 的零化的假 `⊥̃`{.Agda}，可知二者相等，这时第一个就在自身之下，与名字的序的非自反性矛盾。
+<!--ja-->
+**証明** 仮定 `R a a`{.Agda} は層化存在量化であり、すべての証人を反駁すれば `absurd♯`{.Agda} がそれを反駁する。証人は `a`{.Agda} の二つの最小の名前で、第一が第二の下にあるものである。`Connectives`{.Agda} の零化的な偽 `⊥̃`{.Agda} で `uniq`{.Agda} を使うとそれらは等しく、すると第一の名前が自分自身の下にあることになり、名前の順序の非反射性に反する。
+<!--/-->
+
+```agda
+    irr a h = absurd♯
+      (λ t → uniq ⊥̃ (a .fst) (t .fst) (t .snd .fst) (t .snd .snd .fst) (t .snd .snd .snd .fst)
+               (λ e → lift (NM.≺ₙ-irr (t .fst) (subst (t .fst NM.≺ₙ_) (sym e) (t .snd .snd .snd .snd)))) .lower)
+      h
+      where open Connectives {ℓ} {ℓ-suc ℓ} using ( ⊥̃ )
 ```
 
 <!--en-->
@@ -936,7 +948,7 @@ The two witnesses carry two least names `t₂`{.Agda} and `t₂'`{.Agda} of the 
 ```agda
       join : ByName a b → ByName b c → ⟨ R a c ⟩♯
       join (t₁ , t₂ , h₁ , h₂ , l) (t₂' , t₃ , h₂' , h₃ , l') =
-        uniq (R a c .fst) (R a c .snd) (b .fst) t₂ t₂' h₂ h₂'
+        uniq (R a c) (b .fst) t₂ t₂' h₂ h₂'
           λ e → ∣ t₁ , t₃ , h₁ , h₃ , NM.≺ₙ-trans t₁ t₂ t₃ l (subst (NM._≺ₙ t₃) (sym e) l') ∣♯
 ```
 
@@ -1005,7 +1017,7 @@ At the induction step, let `c`{.Agda} have least name `t`{.Agda}. Accessibility 
 ```agda
       step : (t : NM.Name) → ((t' : NM.Name) → t' NM.≺ₙ t → ⟨ Z t' ⟩) → ⟨ Z t ⟩
       step t ih c hc = WR.acc λ b r → rec♯ (WR.Acc♯ b , WR.isPropAcc♯) (WR.nullAcc♯ b)
-        (λ u → uniq (WR.Acc♯ b , WR.isPropAcc♯) (WR.nullAcc♯ b) (c .fst) (u .snd .fst) t (u .snd .snd .snd .fst) hc
+        (λ u → uniq ((WR.Acc♯ b , WR.isPropAcc♯) , WR.nullAcc♯ b) (c .fst) (u .snd .fst) t (u .snd .snd .snd .fst) hc
                  λ e → ih (u .fst) (subst (u .fst NM.≺ₙ_) e (u .snd .snd .snd .snd)) b (u .snd .snd .fst))
         r
 ```
@@ -1076,8 +1088,8 @@ The witness is a sheaf existential of the quadruple.
 
 ```agda
     stepAt-read a b t₁ t₂ h₁ h₂ = rec♯ ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) λ u →
-      uniq ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (a .fst) (u .fst) t₁ (u .snd .snd .fst) h₁ λ e₁ →
-      uniq ∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (b .fst) (u .snd .fst) t₂ (u .snd .snd .snd .fst) h₂ λ e₂ →
+      uniq (∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] , null∥∥♯ _) (a .fst) (u .fst) t₁ (u .snd .snd .fst) h₁ λ e₁ →
+      uniq (∥ t₁ NM.≺ₙ t₂ ∥♯ₚ[ ℓ ] , null∥∥♯ _) (b .fst) (u .snd .fst) t₂ (u .snd .snd .snd .fst) h₂ λ e₂ →
       ∣ subst2 NM._≺ₙ_ e₁ e₂ (u .snd .snd .snd .snd) ∣♯
 ```
 
@@ -1339,16 +1351,16 @@ We write `a ≺ b`{.Agda} for the type underlying `famRel a b`{.Agda}. It is pri
 ```
 
 <!--en-->
-**Lemma** (`≺-irr`{.Agda}) No member is below itself. The hypothesis is a sheaf existential and the goal `⊥₀`{.Agda} is null, so `rec♯`{.Agda} opens it, and the helper `go`{.Agda} treats the two summands of `Before a a`{.Agda}.
+**Lemma** (`≺-irr`{.Agda}) No member is below itself. The hypothesis is a sheaf existential, which `absurd♯`{.Agda} refutes once every witness is refuted, and the helper `go`{.Agda} refutes the two summands of `Before a a`{.Agda}.
 <!--zh-->
-**引理** (`≺-irr`{.Agda}) 没有元素在自身之下。假设是层化存在量化，目标 `⊥₀`{.Agda} 是零化的，所以 `rec♯`{.Agda} 打开它，辅助函数 `go`{.Agda} 处理 `Before a a`{.Agda} 的两个加项。
+**引理** (`≺-irr`{.Agda}) 没有元素在自身之下。假设是层化存在量化，只要反驳每个见证，`absurd♯`{.Agda} 就反驳了它，辅助函数 `go`{.Agda} 反驳 `Before a a`{.Agda} 的两个加项。
 <!--ja-->
-**補題** (`≺-irr`{.Agda}) どの要素も自分自身の下にはない。仮定は層化存在量化で、目標 `⊥₀`{.Agda} は零化的なので、`rec♯`{.Agda} がそれを開き、補助関数 `go`{.Agda} が `Before a a`{.Agda} の二つの直和成分を扱う。
+**補題** (`≺-irr`{.Agda}) どの要素も自分自身の下にはない。仮定は層化存在量化であり、すべての証人を反駁すれば `absurd♯`{.Agda} がそれを反駁する。補助関数 `go`{.Agda} が `Before a a`{.Agda} の二つの直和成分を反駁する。
 <!--/-->
 
 ```agda
     ≺-irr : (a : Member) → a ≺ a → ⊥₀
-    ≺-irr a h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ b → lift (go b)) h .lower
+    ≺-irr a h = absurd♯ go h
       where
 ```
 

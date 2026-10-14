@@ -29,7 +29,8 @@ module V.Constructions {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ; ⟨_⟩♯ )
+open import Base.DoubleNegationSheaf
+  using ( isNull; Ω♯⁺; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; recΩ; ⟨_⟩♯; absurd♯; module Connectives )
 open import Base.Resizing using ( module Encoding )
 open import Base.InternalClassical using ( hasSize )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
@@ -121,16 +122,16 @@ The first sets have the smallest index types. For each of them we characterize m
 ```
 
 <!--en-->
-**Lemma** (`∅-empty`{.Agda}) Nothing belongs to `∅`{.Agda}. By `sett-out`{.Agda} it suffices to refute an index, and the absurd pattern `λ ()`{.Agda} does so because the index type is empty. The target `⊥₀`{.Agda} is null: given an irrefutable proposition `P`{.Agda} and a function `f`{.Agda} from `P`{.Agda} to `⊥₀`{.Agda}, applying the irrefutability `d`{.Agda} to `f`{.Agda} gives a contradiction.
+**Lemma** (`∅-empty`{.Agda}) Nothing belongs to `∅`{.Agda}. A membership in `∅`{.Agda} is a sheaf existential of an index in the empty type `⊥* {ℓ}`{.Agda}, and `absurd♯`{.Agda} refutes it once every index is refuted, which `⊥*-rec`{.Agda} does.
 <!--zh-->
-**引理** (`∅-empty`{.Agda}) 没有任何东西属于 `∅`{.Agda}。由 `sett-out`{.Agda}，只需反驳一个索引，而索引类型为空，所以荒谬模式 `λ ()`{.Agda} 就完成了反驳。目标 `⊥₀`{.Agda} 是零化命题：给定不可反驳命题 `P`{.Agda} 和从 `P`{.Agda} 到 `⊥₀`{.Agda} 的函数 `f`{.Agda}，把不可反驳性 `d`{.Agda} 作用于 `f`{.Agda} 就得到矛盾。
+**引理** (`∅-empty`{.Agda}) 没有任何东西属于 `∅`{.Agda}。属于 `∅`{.Agda} 的成员关系是空类型 `⊥* {ℓ}`{.Agda} 中索引的层化存在量化；只要反驳每个索引，`absurd♯`{.Agda} 就反驳了它，而 `⊥*-rec`{.Agda} 正是这样反驳索引的。
 <!--ja-->
-**補題** (`∅-empty`{.Agda}) `∅`{.Agda} には何も属さない。`sett-out`{.Agda} により添字を反駁すれば十分であり、添字型が空なので不条理パターン `λ ()`{.Agda} がそれを行う。目標 `⊥₀`{.Agda} は零化命題である。反論不能な命題 `P`{.Agda} と `P`{.Agda} から `⊥₀`{.Agda} への関数 `f`{.Agda} が与えられたとき、反論不能性 `d`{.Agda} を `f`{.Agda} に適用すれば矛盾が得られる。
+**補題** (`∅-empty`{.Agda}) `∅`{.Agda} には何も属さない。`∅`{.Agda} への帰属は空型 `⊥* {ℓ}`{.Agda} の添字の層化存在量化であり、すべての添字を反駁すれば `absurd♯`{.Agda} がそれを反駁する。添字の反駁は `⊥*-rec`{.Agda} が行う。
 <!--/-->
 
 ```agda
 ∅-empty : (z : V♯) → z ∈ᵗ ∅ → ⊥₀
-∅-empty z = sett-out (⊥₀ , isProp⊥) (λ P d f → d f) λ ()
+∅-empty z = absurd♯ λ u → ⊥*-rec (u .fst)
 ```
 
 <!--en-->
@@ -602,18 +603,44 @@ The helper `small-φ`{.Agda} gives, for a member `m`{.Agda} of the presentation 
 ```
 
 <!--en-->
-**Lemma** (`separateˢ→`{.Agda}) A member `z`{.Agda} of the separated set belongs to `v`{.Agda} and satisfies `φ`{.Agda}. The target is a conjunction of two null propositions, hence null, so `sett-out`{.Agda} applies. Given an index `t`{.Agda} and a path `p`{.Agda} from its image to `z`{.Agda}, membership in `v`{.Agda} is `member`{.Agda} transported along `p`{.Agda}. The condition is the small copy at `t`{.Agda}, carried back by the inverse of the equivalence of `sφ`{.Agda} and then transported along `p`{.Agda}.
+**Lemma** (`separateˢ→`{.Agda}) A member `z`{.Agda} of the separated set belongs to `v`{.Agda} and satisfies `φ`{.Agda}.
 <!--zh-->
-**引理** (`separateˢ→`{.Agda}) 分离出的集合的成员 `z`{.Agda} 属于 `v`{.Agda} 并满足 `φ`{.Agda}。目标是两个零化命题的合取，因而是零化命题，所以可用 `sett-out`{.Agda}。给定索引 `t`{.Agda} 以及从它的像到 `z`{.Agda} 的路径 `p`{.Agda}，属于 `v`{.Agda} 的证明是沿 `p`{.Agda} 传输的 `member`{.Agda}。条件则是 `t`{.Agda} 处的小副本，先经 `sφ`{.Agda} 给出的等价的逆映射带回，再沿 `p`{.Agda} 传输。
+**引理** (`separateˢ→`{.Agda}) 分离出的集合的成员 `z`{.Agda} 属于 `v`{.Agda} 并满足 `φ`{.Agda}。
 <!--ja-->
-**補題** (`separateˢ→`{.Agda}) 分出された集合の成員 `z`{.Agda} は `v`{.Agda} に属し、`φ`{.Agda} を満たす。目標は二つの零化命題の連言なので零化命題であり、`sett-out`{.Agda} が使える。添字 `t`{.Agda} と、その像から `z`{.Agda} へのパス `p`{.Agda} が与えられたとき、`v`{.Agda} への帰属は `member`{.Agda} を `p`{.Agda} に沿って輸送したものである。条件は `t`{.Agda} での小さな複製を、`sφ`{.Agda} が与える同値の逆写像で戻し、`p`{.Agda} に沿って輸送したものである。
+**補題** (`separateˢ→`{.Agda}) 分出された集合の成員 `z`{.Agda} は `v`{.Agda} に属し、`φ`{.Agda} を満たす。
 <!--/-->
 
 ```agda
   separateˢ→ : {z : V♯} → z ∈ᵗ separateˢ → (z ∈ᵗ v) × ⟨ φ z ⟩
-  separateˢ→ {z} = sett-out ((z ∈ v) .fst ∧ φ z) (null∧ ℓ ((z ∈ v) .fst) (φ z) ((z ∈ v) .snd) (nφ z)) λ t p →
+```
+
+<!--en-->
+**Proof** The target is a null proposition `Goal`{.Agda}, defined below, so `sett-out`{.Agda} applies. Given an index `t`{.Agda} and a path `p`{.Agda} from its image to `z`{.Agda}, membership in `v`{.Agda} is `member`{.Agda} transported along `p`{.Agda}. The condition is the small copy at `t`{.Agda}, carried back by the inverse of the equivalence of `sφ`{.Agda} and then transported along `p`{.Agda}.
+<!--zh-->
+**证明** 目标是下面定义的零化命题 `Goal`{.Agda}，所以可用 `sett-out`{.Agda}。给定索引 `t`{.Agda} 以及从它的像到 `z`{.Agda} 的路径 `p`{.Agda}，属于 `v`{.Agda} 的证明是沿 `p`{.Agda} 传输的 `member`{.Agda}。条件则是 `t`{.Agda} 处的小副本，先经 `sφ`{.Agda} 给出的等价的逆映射带回，再沿 `p`{.Agda} 传输。
+<!--ja-->
+**証明** 目標は下で定義する零化命題 `Goal`{.Agda} なので、`sett-out`{.Agda} が使える。添字 `t`{.Agda} と、その像から `z`{.Agda} へのパス `p`{.Agda} が与えられたとき、`v`{.Agda} への帰属は `member`{.Agda} を `p`{.Agda} に沿って輸送したものである。条件は `t`{.Agda} での小さな複製を、`sφ`{.Agda} が与える同値の逆写像で戻し、`p`{.Agda} に沿って輸送したものである。
+<!--/-->
+
+```agda
+  separateˢ→ {z} = sett-out (Goal .fst) (Goal .snd) λ t p →
       subst (_∈ᵗ v) p (member v (t .fst))
     , subst (λ w → ⟨ φ w ⟩) p (invEq (sφ (⟪ v ⟫↪ (t .fst)) .snd) (t .snd))
+    where
+```
+
+<!--en-->
+The target `Goal`{.Agda} is the conjunction `(z ∈ v) ∧̃ (φ z , nφ z)`{.Agda} of the two null propositions, taken from `Connectives`{.Agda}; its first component is the conjunction of membership and the condition, and its second component is the nullness that `sett-out`{.Agda} needs.
+<!--zh-->
+目标 `Goal`{.Agda} 是取自 `Connectives`{.Agda} 的两个零化命题的合取 `(z ∈ v) ∧̃ (φ z , nφ z)`{.Agda}；它的第一分量是成员关系与条件的合取，第二分量是 `sett-out`{.Agda} 所需的零化性。
+<!--ja-->
+目標 `Goal`{.Agda} は、`Connectives`{.Agda} の二つの零化命題の連言 `(z ∈ v) ∧̃ (φ z , nφ z)`{.Agda} である。その第一成分は帰属と条件の連言であり、第二成分は `sett-out`{.Agda} が必要とする零化性である。
+<!--/-->
+
+```agda
+    open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧̃_ )
+    Goal : Ω♯⁺ ℓ
+    Goal = (z ∈ v) ∧̃ (φ z , nφ z)
 ```
 
 <!--en-->

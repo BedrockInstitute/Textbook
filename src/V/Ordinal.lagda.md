@@ -29,7 +29,7 @@ module V.Ordinal {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; nullΠ; null∧; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-irrefl; isProp∈ᵗ )
 open import V.Constructions {ℓ} Ω♯r
@@ -211,18 +211,18 @@ IsOrdₚ A = IsOrd A , isPropIsOrd A
 ```
 
 <!--en-->
-**Lemma** (`nullIsOrd`{.Agda}) Being an ordinal is a null proposition. It is the conjunction of transitivity, null by `nullIsTransV`{.Agda}, and the statement that every member is transitive, null by closure under dependent functions (`nullΠ`{.Agda}). Conjunctions of null propositions are null by `null∧`{.Agda}.
+**Lemma** (`nullIsOrd`{.Agda}) Being an ordinal is a null proposition. Transitivity is null by `nullIsTransV`{.Agda}, and the connectives of `Connectives`{.Agda} assemble the ordinal predicate from it: the conjunction `_∧̃_`{.Agda} of transitivity with the statement that every member is transitive, a universal quantification `∀̃[∶]-syntax`{.Agda} of implications `_⇒̃_`{.Agda}. Its underlying proposition is `IsOrdₚ A`{.Agda}, and its second component is the nullness.
 <!--zh-->
-**引理** (`nullIsOrd`{.Agda}) 是序数是零化命题。它是传递性与「每个成员都传递」的合取，前者由 `nullIsTransV`{.Agda} 是零化命题，后者由对依值函数的封闭性 (`nullΠ`{.Agda}) 是零化命题。零化命题的合取由 `null∧`{.Agda} 是零化命题。
+**引理** (`nullIsOrd`{.Agda}) 是序数是零化命题。传递性由 `nullIsTransV`{.Agda} 是零化命题，`Connectives`{.Agda} 的联结词由它组装出序数谓词：传递性与「每个成员都传递」的合取 `_∧̃_`{.Agda}，后者是蕴涵 `_⇒̃_`{.Agda} 的全称量化 `∀̃[∶]-syntax`{.Agda}。它的底层命题就是 `IsOrdₚ A`{.Agda}，它的第二分量就是零化性。
 <!--ja-->
-**補題** (`nullIsOrd`{.Agda}) 順序数であることは零化命題である。これは、推移性と「どの成員も推移的である」という主張の連言であり、推移性は `nullIsTransV`{.Agda} により、成員についての主張は依存関数についての閉性 (`nullΠ`{.Agda}) により零化命題である。零化命題の連言は `null∧`{.Agda} により零化命題である。
+**補題** (`nullIsOrd`{.Agda}) 順序数であることは零化命題である。推移性は `nullIsTransV`{.Agda} により零化命題であり、`Connectives`{.Agda} の結合子がそこから順序数の述語を組み立てる。すなわち、推移性と「どの成員も推移的である」という主張の連言 `_∧̃_`{.Agda} であり、後者は含意 `_⇒̃_`{.Agda} の全称量化 `∀̃[∶]-syntax`{.Agda} である。その基礎の命題が `IsOrdₚ A`{.Agda} であり、第二成分が零化性である。
 <!--/-->
 
 ```agda
 nullIsOrd : (A : S) → isNull ℓ (IsOrdₚ A)
-nullIsOrd A = null∧ ℓ (isTransVₚ A) (∀[ x ∶ S ] ((x ∈ˢ A) .fst ⇒ isTransVₚ x))
-  (nullIsTransV A)
-  (nullΠ ℓ (λ x → (x ∈ˢ A) .fst ⇒ isTransVₚ x) λ x P d f r → nullIsTransV x P d λ p → f p r)
+nullIsOrd A = ((isTransVₚ A , nullIsTransV A)
+  ∧̃ (∀̃[ x ∶ S ] ((x ∈ˢ A) ⇒̃ (isTransVₚ x , nullIsTransV x)))) .snd
+  where open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧̃_; _⇒̃_; ∀̃[∶]-syntax )
 ```
 
 <!--en-->

@@ -1705,16 +1705,16 @@ nullPrecedes R A x y = null∥∥♯ _
 ```
 
 <!--en-->
-**Lemma** (`precedes-irrefl`{.Agda}) No set precedes itself. A witness for `x`{.Agda} against `x`{.Agda} would give a point `z`{.Agda} that belongs to `x`{.Agda} and does not belong to `x`{.Agda}. The goal is the empty type, which is null, so `rec♯`{.Agda} eliminates the sheaf existential, and the hypothesis on the base order is not needed.
+**Lemma** (`precedes-irrefl`{.Agda}) No set precedes itself. A witness for `x`{.Agda} against `x`{.Agda} would give a point `z`{.Agda} that belongs to `x`{.Agda} and does not belong to `x`{.Agda}. Refuting every witness refutes the sheaf existential (`absurd♯`{.Agda}), and the hypothesis on the base order is not needed.
 <!--zh-->
-**引理** (`precedes-irrefl`{.Agda}) 没有集合先于自身。`x`{.Agda} 对 `x`{.Agda} 的见证会给出一个点 `z`{.Agda}，它既属于 `x`{.Agda} 又不属于 `x`{.Agda}。目标是空类型，它是零化的，所以 `rec♯`{.Agda} 可以消去层化存在量化，而且不需要关于基序的任何假设。
+**引理** (`precedes-irrefl`{.Agda}) 没有集合先于自身。`x`{.Agda} 对 `x`{.Agda} 的见证会给出一个点 `z`{.Agda}，它既属于 `x`{.Agda} 又不属于 `x`{.Agda}。反驳每个见证就反驳了层化存在量化 (`absurd♯`{.Agda})，而且不需要关于基序的任何假设。
 <!--ja-->
-**補題** (`precedes-irrefl`{.Agda}) どの集合も自分自身に先行しない。`x`{.Agda} の `x`{.Agda} に対する証人があれば、`x`{.Agda} に属しかつ属さない点 `z`{.Agda} が得られる。ゴールは空型で零化命題なので、`rec♯`{.Agda} が層化存在量化を除去でき、基底の順序についての仮定は要らない。
+**補題** (`precedes-irrefl`{.Agda}) どの集合も自分自身に先行しない。`x`{.Agda} の `x`{.Agda} に対する証人があれば、`x`{.Agda} に属しかつ属さない点 `z`{.Agda} が得られる。すべての証人を反駁すれば層化存在量化が反駁され (`absurd♯`{.Agda})、基底の順序についての仮定は要らない。
 <!--/-->
 
 ```agda
 precedes-irrefl : (R : S → S → hProp (ℓ-suc ℓ)) (A x : S) → ⟨ precedes R A x x ⟩ → ⊥₀
-precedes-irrefl R A x h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (t .snd .snd .snd .fst (t .snd .snd .fst))) h .lower
+precedes-irrefl R A x h = absurd♯ (λ t → t .snd .snd .snd .fst (t .snd .snd .fst)) h
 ```
 
 <!--en-->
@@ -2052,17 +2052,16 @@ The two outcomes are built in the same way, and the clause below shows the case 
 ```
 
 <!--en-->
-**Fact** (`m∉y`{.Agda}) If `m`{.Agda} belongs to `x`{.Agda}, it does not belong to `y`{.Agda}. The apartness of `m`{.Agda} is a sheaf existential, and it is eliminated into the empty type, which is null. In the left alternative the refutation of `m ∈ y`{.Agda} is carried by the witness itself, and in the right alternative the refutation of `m ∈ x`{.Agda} clashes with the assumption.
+**Fact** (`m∉y`{.Agda}) If `m`{.Agda} belongs to `x`{.Agda}, it does not belong to `y`{.Agda}. The apartness of `m`{.Agda} is a sheaf existential, and `absurd♯`{.Agda} refutes it by refuting both alternatives. In the left alternative the refutation of `m ∈ y`{.Agda} is carried by the witness itself, and in the right alternative the refutation of `m ∈ x`{.Agda} clashes with the assumption.
 <!--zh-->
-**事实** (`m∉y`{.Agda}) 若 `m`{.Agda} 属于 `x`{.Agda}，则它不属于 `y`{.Agda}。`m`{.Agda} 的分离性是一个层化存在量化，它被消去到空类型中，空类型是零化的。在左边的可能性中，对 `m ∈ y`{.Agda} 的反驳由见证本身携带，在右边的可能性中，对 `m ∈ x`{.Agda} 的反驳与假设相冲突。
+**事实** (`m∉y`{.Agda}) 若 `m`{.Agda} 属于 `x`{.Agda}，则它不属于 `y`{.Agda}。`m`{.Agda} 的分离性是一个层化存在量化，`absurd♯`{.Agda} 通过反驳两种可能性来反驳它。在左边的可能性中，对 `m ∈ y`{.Agda} 的反驳由见证本身携带，在右边的可能性中，对 `m ∈ x`{.Agda} 的反驳与假设相冲突。
 <!--ja-->
-**事実** (`m∉y`{.Agda}) `m`{.Agda} が `x`{.Agda} に属するなら、`y`{.Agda} には属さない。`m`{.Agda} が分離することは層化存在量化であり、零化命題である空型へ除去される。左の場合は `m ∈ y`{.Agda} の反駁が証人自身に含まれ、右の場合は `m ∈ x`{.Agda} の反駁が仮定と衝突する。
+**事実** (`m∉y`{.Agda}) `m`{.Agda} が `x`{.Agda} に属するなら、`y`{.Agda} には属さない。`m`{.Agda} が分離することは層化存在量化であり、`absurd♯`{.Agda} が二つの場合をともに反駁してそれを反駁する。左の場合は `m ∈ y`{.Agda} の反駁が証人自身に含まれ、右の場合は `m ∈ x`{.Agda} の反駁が仮定と衝突する。
 <!--/-->
 
 ```agda
       m∉y : (f : Found) → f .fst ∈ᵗ x → f .fst ∈ᵗ y → ⊥₀
-      m∉y f mx my = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ)
-        (⊎-rec (λ u → lift (u .snd my)) (λ u → lift (u .fst mx))) (f .snd .snd .fst) .lower
+      m∉y f mx my = absurd♯ (⊎-rec (λ u → u .snd my) (λ u → u .fst mx)) (f .snd .snd .fst)
 ```
 
 <!--en-->
@@ -2203,17 +2202,16 @@ before-irrefl (suc n) x h = precedes-irrefl (before n) (finiteStage n) x h
 ```
 
 <!--en-->
-**Lemma** (`zero-empty`{.Agda}) The stage zero has no members. By `Lset-out`{.Agda}, a membership in `Lset (# zero)`{.Agda} gives, in the sheaf existential, a member of the numeral zero, which is impossible by `∅-empty`{.Agda}. The goal is the empty type, which is null, so the sheaf existential can be eliminated.
+**Lemma** (`zero-empty`{.Agda}) The stage zero has no members. By `Lset-out`{.Agda}, a membership in `Lset (# zero)`{.Agda} gives, in the sheaf existential, a member of the numeral zero, which is impossible by `∅-empty`{.Agda}. Refuting every such member refutes the sheaf existential (`absurd♯`{.Agda}).
 <!--zh-->
-**引理** (`zero-empty`{.Agda}) 零[层]{.term-ref #stage}没有成员。由 `Lset-out`{.Agda}，`Lset (# zero)`{.Agda} 中的一个成员关系在层化存在量化之中给出数码零的一个成员，这由 `∅-empty`{.Agda} 知不可能。目标是空类型，它是零化的，所以可以消去层化存在量化。
+**引理** (`zero-empty`{.Agda}) 零[层]{.term-ref #stage}没有成员。由 `Lset-out`{.Agda}，`Lset (# zero)`{.Agda} 中的一个成员关系在层化存在量化之中给出数码零的一个成员，这由 `∅-empty`{.Agda} 知不可能。反驳每个这样的成员就反驳了层化存在量化 (`absurd♯`{.Agda})。
 <!--ja-->
-**補題** (`zero-empty`{.Agda}) 段階零には要素がない。`Lset-out`{.Agda} により、`Lset (# zero)`{.Agda} への所属は層化存在量化の中で数項零の要素を与えるが、これは `∅-empty`{.Agda} によって不可能である。ゴールは空型で零化命題なので、層化存在量化を除去できる。
+**補題** (`zero-empty`{.Agda}) 段階零には要素がない。`Lset-out`{.Agda} により、`Lset (# zero)`{.Agda} への所属は層化存在量化の中で数項零の要素を与えるが、これは `∅-empty`{.Agda} によって不可能である。そのような要素をどれも反駁すれば層化存在量化が反駁される (`absurd♯`{.Agda})。
 <!--/-->
 
 ```agda
 zero-empty : (x : S) → x ∈ᵗ finiteStage zero → ⊥₀
-zero-empty x h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (∅-empty (t .fst) (t .snd .fst)))
-  (Lset-out (# zero) x h) .lower
+zero-empty x h = absurd♯ (λ t → ∅-empty (t .fst) (t .snd .fst)) (Lset-out (# zero) x h)
 ```
 
 <!--en-->
@@ -2734,16 +2732,16 @@ a ≺ b = ∥ Σ[ ka ∶ ℕ ] Σ[ kb ∶ ℕ ] (IsFirstStage a ka × IsFirstSta
 ```
 
 <!--en-->
-**Lemma** (`limit-irrefl`{.Agda}) No member comes before itself. The goal is the empty type, which is null, so `rec♯`{.Agda} unpacks the sheaf existential into two first-appearance stages and a comparison, and the local function `go`{.Agda} refutes the comparison.
+**Lemma** (`limit-irrefl`{.Agda}) No member comes before itself. A witness of the sheaf existential consists of two first-appearance stages and a comparison, and the local function `go`{.Agda} refutes every such witness, so `absurd♯`{.Agda} refutes the sheaf existential.
 <!--zh-->
-**引理** (`limit-irrefl`{.Agda}) 没有成员先于自身。目标是空类型，它是零化的，所以 `rec♯`{.Agda} 把层化存在量化拆成两个首现层和一个比较，局部函数 `go`{.Agda} 反驳这个比较。
+**引理** (`limit-irrefl`{.Agda}) 没有成员先于自身。层化存在量化的见证由两个首现层和一个比较组成，局部函数 `go`{.Agda} 反驳每个这样的见证，所以 `absurd♯`{.Agda} 反驳了这个层化存在量化。
 <!--ja-->
-**補題** (`limit-irrefl`{.Agda}) どの要素も自分自身に先行しない。ゴールは空型で零化命題なので、`rec♯`{.Agda} が層化存在量化を二つの水準と一つの比較に開き、局所関数 `go`{.Agda} がその比較を反駁する。
+**補題** (`limit-irrefl`{.Agda}) どの要素も自分自身に先行しない。層化存在量化の証人は二つの水準と一つの比較からなり、局所関数 `go`{.Agda} がそのような証人をどれも反駁するので、`absurd♯`{.Agda} が層化存在量化を反駁する。
 <!--/-->
 
 ```agda
 limit-irrefl : (a : Limit) → a ≺ a → ⊥₀
-limit-irrefl a h = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (go t)) h .lower
+limit-irrefl a h = absurd♯ go h
   where
 ```
 

@@ -178,21 +178,6 @@ realize Q b to from = setOf-unique extensionalZ Q
 ```
 
 <!--en-->
-A membership in a set of the form `sett X ix`{.Agda} is a sheaf existential over a fibre, and `rec♯`{.Agda} eliminates it into null propositions. The private helper `sett-out`{.Agda} reads an index and its path off a point of the fibre.
-<!--zh-->
-形如 `sett X ix`{.Agda} 的集合中的成员关系是纤维上的层化存在量化，`rec♯`{.Agda} 把它消去到零化命题中。私有的辅助函数 `sett-out`{.Agda} 从纤维的一点读出索引与路径。
-<!--ja-->
-`sett X ix`{.Agda} の形の集合への帰属関係はファイバー上の層化存在量化であり、`rec♯`{.Agda} がそれを零化命題へ除去する。private の補助関数 `sett-out`{.Agda} は、ファイバーの点から添字とパスを読み取る。
-<!--/-->
-
-```agda
-private
-  sett-out : ∀ {ℓq} {X : Type ℓ} {ix : X → V♯} {z : V♯} (Q : hProp ℓq) → isNull ℓ Q
-           → ((x : X) → ix x ≡ z → ⟨ Q ⟩) → z ∈ᵗ sett X ix → ⟨ Q ⟩
-  sett-out Q n f = rec♯ Q n λ u → f (u .fst) (u .snd)
-```
-
-<!--en-->
 ## The weak model
 
 The empty set, pairs and the numerals are sets with explicit index types. A numeral `# n`{.Agda} is indexed by `Fin n`{.Agda}, so no presentation of an earlier numeral is needed.
@@ -335,16 +320,16 @@ The function `back`{.Agda} goes the other way: the left alternative uses the ind
 ```
 
 <!--en-->
-**Lemma** (`numeral-zero`{.Agda}) Nothing belongs to the numeral `# 0`{.Agda}. Read through `∈→`{.Agda}, a membership has an index in the lift of `Fin 0`{.Agda}, which is empty, so `sett-out`{.Agda} applies with the absurd pattern `lift ()`{.Agda}. The target `⊥₀`{.Agda} is null, as in the chapter on set constructions.
+**Lemma** (`numeral-zero`{.Agda}) Nothing belongs to the numeral `# 0`{.Agda}. Read through `∈→`{.Agda}, a membership is a sheaf existential of an index in the lift of `Fin 0`{.Agda}, which is empty, so `absurd♯`{.Agda} refutes it with the absurd pattern `lift ()`{.Agda}.
 <!--zh-->
-**引理** (`numeral-zero`{.Agda}) 没有东西属于数码 `# 0`{.Agda}。经 `∈→`{.Agda} 读出后，成员关系有一个位于 `Fin 0`{.Agda} 的提升中的索引，而它是空的，所以 `sett-out`{.Agda} 配合荒谬模式 `lift ()`{.Agda} 适用。目标 `⊥₀`{.Agda} 是零化的，与集合构造一章相同。
+**引理** (`numeral-zero`{.Agda}) 没有东西属于数码 `# 0`{.Agda}。经 `∈→`{.Agda} 读出后，成员关系是 `Fin 0`{.Agda} 的提升中索引的层化存在量化，而这个提升是空的，所以 `absurd♯`{.Agda} 配合荒谬模式 `lift ()`{.Agda} 反驳了它。
 <!--ja-->
-**補題** (`numeral-zero`{.Agda}) 数項 `# 0`{.Agda} に属するものはない。`∈→`{.Agda} で読むと、帰属は `Fin 0`{.Agda} の持ち上げの中に添字をもつが、それは空であるから、`sett-out`{.Agda} が不合理パターン `lift ()`{.Agda} とともに適用できる。目標 `⊥₀`{.Agda} は、集合の構成の章と同じく零化的である。
+**補題** (`numeral-zero`{.Agda}) 数項 `# 0`{.Agda} に属するものはない。`∈→`{.Agda} で読むと、帰属は `Fin 0`{.Agda} の持ち上げの中の添字の層化存在量化であり、その持ち上げは空であるから、`absurd♯`{.Agda} が不合理パターン `lift ()`{.Agda} とともにそれを反駁する。
 <!--/-->
 
 ```agda
 numeral-zero : NumeralZero #_
-numeral-zero z m = sett-out (⊥₀ , isProp⊥) (λ P d f → d f) (λ { (lift ()) }) (∈→ m)
+numeral-zero z m = absurd♯ (λ { (lift () , _) }) (∈→ m)
 ```
 
 <!--en-->

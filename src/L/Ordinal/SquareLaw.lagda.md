@@ -29,7 +29,7 @@ module L.Ordinal.SquareLaw {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isSheaf; sepSheaf; null⊥; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; irrefutableDec; caseSheaf
+  using ( isSheaf; sepSheaf; absurd♯; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; irrefutableDec; caseSheaf
         ; caseSheaf-yes; caseSheaf-no )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -1233,17 +1233,16 @@ The submodule `NoInj`{.Agda} takes a type `A`{.Agda} with an injection `into m`{
 ```
 
 <!--en-->
-**Theorem** (`no-inj`{.Agda}) No function from `A`{.Agda} to `E n × E n`{.Agda} is injective. The goal is the empty type, which is null, so `rec♯`{.Agda} opens the sheaf existential that the finite choice below provides.
+**Theorem** (`no-inj`{.Agda}) No function from `A`{.Agda} to `E n × E n`{.Agda} is injective. The finite choice below provides a sheaf existential of choices, and `absurd♯`{.Agda} refutes it once every choice `k`{.Agda} is refuted.
 <!--zh-->
-**定理** (`no-inj`{.Agda}) 从 `A`{.Agda} 到 `E n × E n`{.Agda} 的函数都不是单射。目标是空类型，它是零化命题，所以 `rec♯`{.Agda} 可以打开下面的有限选取所给出的层化存在量化。
+**定理** (`no-inj`{.Agda}) 从 `A`{.Agda} 到 `E n × E n`{.Agda} 的函数都不是单射。下面的有限选取给出选取的层化存在量化，只要反驳每个选取 `k`{.Agda}，`absurd♯`{.Agda} 就反驳了它。
 <!--ja-->
-**定理** (`no-inj`{.Agda}) `A`{.Agda} から `E n × E n`{.Agda} への関数は単射でない。目標は空型で零化命題なので、`rec♯`{.Agda} は、下の有限の選択が与える層化存在量化を開ける。
+**定理** (`no-inj`{.Agda}) `A`{.Agda} から `E n × E n`{.Agda} への関数は単射でない。下の有限の選択は選択の層化存在量化を与え、すべての選択 `k`{.Agda} を反駁すれば `absurd♯`{.Agda} がそれを反駁する。
 <!--/-->
 
 ```agda
       no-inj : (n : ℕ) → (f : A → E n × E n) → ((x y : A) → f x ≡ f y → x ≡ y) → ⊥₀
-      no-inj n f finj = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ k → lift (no-inj-Fin (n · n) (g k) (g-inj k)))
-        (finChoice N B onto) .lower
+      no-inj n f finj = absurd♯ (λ k → no-inj-Fin (n · n) (g k) (g-inj k)) (finChoice N B onto)
         where
 ```
 

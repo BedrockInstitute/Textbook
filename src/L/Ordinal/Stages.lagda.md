@@ -29,7 +29,7 @@ module L.Ordinal.Stages {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯ )
+  using ( isNull; absurd♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _∈̇_; _∧̇_; ∀̇∈ )
 open import FOL.LevyHierarchy using ( Δ₀; δ-∈; δ-∧; δ-∀∈ )
@@ -152,19 +152,19 @@ private
 ```
 
 <!--en-->
-**Lemma** (`overshoot`{.Agda}) Let `α`{.Agda} be an ordinal with `β ∈ᵗ α`{.Agda}. Then `α ∈ᵗ sucV β`{.Agda} is absurd. Membership in the successor is a sheaf existential of two cases, by `∈sucV→`{.Agda}, and the empty proposition is null, so `rec♯`{.Agda} treats each. If `α ∈ᵗ β`{.Agda}, the transitivity of `α`{.Agda} with `β ∈ᵗ α`{.Agda} gives `α ∈ᵗ α`{.Agda}. If `α ≡ β`{.Agda}, then `β ∈ᵗ α`{.Agda} becomes `α ∈ᵗ α`{.Agda}. Both contradict `∈-irrefl`{.Agda}.
+**Lemma** (`overshoot`{.Agda}) Let `α`{.Agda} be an ordinal with `β ∈ᵗ α`{.Agda}. Then `α ∈ᵗ sucV β`{.Agda} is absurd. Membership in the successor is a sheaf existential of two cases, by `∈sucV→`{.Agda}, and `absurd♯`{.Agda} refutes it once each case is refuted. If `α ∈ᵗ β`{.Agda}, the transitivity of `α`{.Agda} with `β ∈ᵗ α`{.Agda} gives `α ∈ᵗ α`{.Agda}. If `α ≡ β`{.Agda}, then `β ∈ᵗ α`{.Agda} becomes `α ∈ᵗ α`{.Agda}. Both contradict `∈-irrefl`{.Agda}.
 <!--zh-->
-**引理** (`overshoot`{.Agda}) 设 `α`{.Agda} 是序数且 `β ∈ᵗ α`{.Agda}。则 `α ∈ᵗ sucV β`{.Agda} 不可能成立。属于后继是两种情形的层化存在量化，由 `∈sucV→`{.Agda} 给出；空命题是零化命题，所以 `rec♯`{.Agda} 逐个处理。若 `α ∈ᵗ β`{.Agda}，则 `α`{.Agda} 的传递性与 `β ∈ᵗ α`{.Agda} 给出 `α ∈ᵗ α`{.Agda}。若 `α ≡ β`{.Agda}，则 `β ∈ᵗ α`{.Agda} 变成 `α ∈ᵗ α`{.Agda}。二者都与 `∈-irrefl`{.Agda} 矛盾。
+**引理** (`overshoot`{.Agda}) 设 `α`{.Agda} 是序数且 `β ∈ᵗ α`{.Agda}。则 `α ∈ᵗ sucV β`{.Agda} 不可能成立。属于后继是两种情形的层化存在量化，由 `∈sucV→`{.Agda} 给出；只要逐个反驳这两种情形，`absurd♯`{.Agda} 就反驳了它。若 `α ∈ᵗ β`{.Agda}，则 `α`{.Agda} 的传递性与 `β ∈ᵗ α`{.Agda} 给出 `α ∈ᵗ α`{.Agda}。若 `α ≡ β`{.Agda}，则 `β ∈ᵗ α`{.Agda} 变成 `α ∈ᵗ α`{.Agda}。二者都与 `∈-irrefl`{.Agda} 矛盾。
 <!--ja-->
-**補題** (`overshoot`{.Agda}) `α`{.Agda} を順序数とし、`β ∈ᵗ α`{.Agda} とする。このとき `α ∈ᵗ sucV β`{.Agda} は成り立たない。後者への所属は `∈sucV→`{.Agda} により二つの場合の層化存在量化であり、空命題は零化命題なので、`rec♯`{.Agda} がそれぞれを扱う。`α ∈ᵗ β`{.Agda} なら、`α`{.Agda} の推移性と `β ∈ᵗ α`{.Agda} から `α ∈ᵗ α`{.Agda} が得られる。`α ≡ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} が `α ∈ᵗ α`{.Agda} になる。どちらも `∈-irrefl`{.Agda} に反する。
+**補題** (`overshoot`{.Agda}) `α`{.Agda} を順序数とし、`β ∈ᵗ α`{.Agda} とする。このとき `α ∈ᵗ sucV β`{.Agda} は成り立たない。後者への所属は `∈sucV→`{.Agda} により二つの場合の層化存在量化であり、それぞれの場合を反駁すれば `absurd♯`{.Agda} がそれを反駁する。`α ∈ᵗ β`{.Agda} なら、`α`{.Agda} の推移性と `β ∈ᵗ α`{.Agda} から `α ∈ᵗ α`{.Agda} が得られる。`α ≡ β`{.Agda} なら、`β ∈ᵗ α`{.Agda} が `α ∈ᵗ α`{.Agda} になる。どちらも `∈-irrefl`{.Agda} に反する。
 <!--/-->
 
 ```agda
   overshoot : (β α : S) → IsOrd α → β ∈ᵗ α → α ∈ᵗ sucV β → ⊥₀
-  overshoot β α ordα β∈α α∈sβ = rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ)
-    (⊎-rec (λ α∈β → lift (∈-irrefl α (ordα .fst α∈β β∈α)))
-           (λ α≡β → lift (∈-irrefl α (subst (_∈ᵗ α) (sym α≡β) β∈α))))
-    (∈sucV→ α∈sβ) .lower
+  overshoot β α ordα β∈α α∈sβ = absurd♯
+    (⊎-rec (λ α∈β → ∈-irrefl α (ordα .fst α∈β β∈α))
+           (λ α≡β → ∈-irrefl α (subst (_∈ᵗ α) (sym α≡β) β∈α)))
+    (∈sucV→ α∈sβ)
 ```
 
 <!--en-->

@@ -14,8 +14,8 @@ module V.Description where
 ```agda
 open import Base.Prelude
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; Ω♯⁺; ⟨_⟩♯; isSheaf; isNull; null∧; stable→null; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
-        ; absurd♯; extract; ∥∥♯→¬¬ )
+  using ( Ω♯; Ω♯⁺; ⟨_⟩♯; isSheaf; isNull; stable→null; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯
+        ; absurd♯; extract; ∥∥♯→¬¬; module Connectives )
 open import Base.InternalClassical
   using ( hasSize; null→stable; null→stableˢ; Stable≡; Extraction; isSheaf↔Extraction; byCasesˢ; ∃̄[∶]-syntax )
 open import Base.Resizing
@@ -494,18 +494,18 @@ The module below fixes a property `P`{.Agda} of sets whose values are null propo
 ```
 
 <!--en-->
-**Lemma** (`nullLeast`{.Agda}) The proposition `Least α`{.Agda} is null. The first two components are null by `nullIsOrd`{.Agda} and by the nullness of the values of `P`{.Agda}. The third is a negation, and a negation is null: given a family `f`{.Agda} over an irrefutable proposition `Q`{.Agda}, the function `λ q → f q γ o p m`{.Agda} refutes `Q`{.Agda}, which irrefutability excludes.
+**Lemma** (`nullLeast`{.Agda}) The proposition `Least α`{.Agda} is null. The first two components are null by `nullIsOrd`{.Agda} and by the nullness of the values of `P`{.Agda}. The third is a negation, and a negation is null: given a family `f`{.Agda} over an irrefutable proposition `Q`{.Agda}, the function `λ q → f q γ o p m`{.Agda} refutes `Q`{.Agda}, which irrefutability excludes. Joined by the conjunction `_∧̃_`{.Agda} of `Connectives`{.Agda}, the three null propositions form one whose underlying proposition is `Least α`{.Agda}, and its second component is the nullness.
 <!--zh-->
-**引理** (`nullLeast`{.Agda}) 命题 `Least α`{.Agda} 是零化命题。前两个分量分别由 `nullIsOrd`{.Agda} 以及 `P`{.Agda} 取值的零化性知是零化命题。第三个分量是否定，而否定是零化命题：给定不可反驳命题 `Q`{.Agda} 上的族 `f`{.Agda}，函数 `λ q → f q γ o p m`{.Agda} 反驳 `Q`{.Agda}，而不可反驳性排除了这一点。
+**引理** (`nullLeast`{.Agda}) 命题 `Least α`{.Agda} 是零化命题。前两个分量分别由 `nullIsOrd`{.Agda} 以及 `P`{.Agda} 取值的零化性知是零化命题。第三个分量是否定，而否定是零化命题：给定不可反驳命题 `Q`{.Agda} 上的族 `f`{.Agda}，函数 `λ q → f q γ o p m`{.Agda} 反驳 `Q`{.Agda}，而不可反驳性排除了这一点。用 `Connectives`{.Agda} 的合取 `_∧̃_`{.Agda} 把这三个零化命题连起来，得到一个底层命题为 `Least α`{.Agda} 的零化命题，它的第二分量就是零化性。
 <!--ja-->
-**補題** (`nullLeast`{.Agda}) 命題 `Least α`{.Agda} は零化命題である。最初の二つの成分は、`nullIsOrd`{.Agda} と `P`{.Agda} の値の零化性により零化命題である。第三の成分は否定であり、否定は零化命題である。反論不能な命題 `Q`{.Agda} 上の族 `f`{.Agda} に対し、関数 `λ q → f q γ o p m`{.Agda} は `Q`{.Agda} を反駁するが、反論不能性がそれを排除する。
+**補題** (`nullLeast`{.Agda}) 命題 `Least α`{.Agda} は零化命題である。最初の二つの成分は、`nullIsOrd`{.Agda} と `P`{.Agda} の値の零化性により零化命題である。第三の成分は否定であり、否定は零化命題である。反論不能な命題 `Q`{.Agda} 上の族 `f`{.Agda} に対し、関数 `λ q → f q γ o p m`{.Agda} は `Q`{.Agda} を反駁するが、反論不能性がそれを排除する。`Connectives`{.Agda} の連言 `_∧̃_`{.Agda} でこの三つの零化命題を結ぶと、基礎の命題が `Least α`{.Agda} である零化命題が得られ、その第二成分が零化性である。
 <!--/-->
 
 ```agda
       nullLeast : (α : S) → isNull ℓ (Least α)
-      nullLeast α = null∧ ℓ (IsOrdₚ α) (P α .fst ∧ (isLeastOrd α , isPropIsLeastOrd α)) (nullIsOrd α)
-        (null∧ ℓ (P α .fst) (isLeastOrd α , isPropIsLeastOrd α) (P α .snd)
-          λ Q d f γ o p m → d λ q → f q γ o p m)
+      nullLeast α = ((IsOrdₚ α , nullIsOrd α) ∧̃ P α
+        ∧̃ ((isLeastOrd α , isPropIsLeastOrd α) , λ Q d f γ o p m → d λ q → f q γ o p m)) .snd
+        where open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧̃_ )
 ```
 
 <!--en-->

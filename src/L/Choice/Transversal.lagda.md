@@ -30,7 +30,7 @@ module L.Choice.Transversal {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( Ω♯⁺; ⟨_⟩♯; null⊥; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; absurd♯; isSheafΣnull )
+  using ( Ω♯⁺; ⟨_⟩♯; isSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; absurd♯; isSheafΣnull )
 open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_; ¬̇_; ∃̇_ )
@@ -425,16 +425,16 @@ The representing set reflects the order: `B.orderL-rep`{.Agda} turns the members
 ```
 
 <!--en-->
-A predecessor that merely exists is refuted too. The goal is the empty type, which is null (`null⊥`{.Agda}), so `rec♯`{.Agda} eliminates the sheaf existential into `noPredecessor`{.Agda}, and the result is lifted to the level of the truth values of `S`{.Agda}.
+A predecessor that merely exists is refuted too: `noPredecessor`{.Agda} refutes every witness, so `absurd♯`{.Agda} refutes the sheaf existential, and the result is lifted to the level of the truth values of `S`{.Agda}.
 <!--zh-->
-仅仅存在的前驱同样被反驳。目标是空类型，它是零化命题 (`null⊥`{.Agda})，所以 `rec♯`{.Agda} 把层化存在量化消去到 `noPredecessor`{.Agda} 中，结果再抬升到 `S`{.Agda} 的真值所在的等级。
+仅仅存在的前驱同样被反驳：`noPredecessor`{.Agda} 反驳每个见证，所以 `absurd♯`{.Agda} 反驳这个层化存在量化，结果再抬升到 `S`{.Agda} 的真值所在的等级。
 <!--ja-->
-単に存在する前者もやはり反駁される。目標は空型で零化命題 (`null⊥`{.Agda}) なので、`rec♯`{.Agda} が層化存在量化を `noPredecessor`{.Agda} へ除去し、結果は `S`{.Agda} の真理値のレベルへ持ち上げられる。
+単に存在する前者もやはり反駁される。`noPredecessor`{.Agda} がどの証人も反駁するので、`absurd♯`{.Agda} が層化存在量化を反駁し、結果は `S`{.Agda} の真理値のレベルへ持ち上げられる。
 <!--/-->
 
 ```agda
       neg : ∥ Σ[ w ∶ S ] Predecessor x z w ∥♯[ ℓ ] → Lift {j = ℓ-suc ℓ} ⊥₀
-      neg q = lift (rec♯ (⊥ {ℓ-zero}) (null⊥ ℓ) (λ t → lift (noPredecessor t)) q .lower)
+      neg q = lift (absurd♯ noPredecessor q)
 ```
 
 <!--en-->
