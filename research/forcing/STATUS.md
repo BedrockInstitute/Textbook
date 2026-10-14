@@ -13,11 +13,64 @@ All 343 sources check together in one safe process (`active/next/PORTING.md`, de
 and the 37 acceptance requirements verify statically; the regression gate is recorded in
 `dev/forcing-acceptance/acceptance.json`. The design and decisions are in
 `dev/forcing-route2-migration-2026-10.md`, `dev/forcing-route2-extension-2026-10.md` and
-`active/next/PORTING.md` (decisions 65 to 88, closing summary at the end). The earlier port of
+`active/next/PORTING.md` (decisions 65 to 89, closing summary at the end). The earlier port of
 2026-10-12 onto null resizing and Ω♯-resizing, in which eight requirements were remapped with the
 owner's approval, is recorded in `dev/forcing-sheafification-assessment-2026-10.md` and
 `dev/forcing-categorical-architecture-2026-10.md`. The legacy tree `active/current/` was retired;
 the text below describes it as of 2026-10-07.
+
+## Deferred until the decision to merge into main
+
+The owner decided on 2026-10-14 that the following items wait until a merge into `main` is
+decided; none of them blocks the research tree, which is complete and accepted as described
+above. Do them before that merge, in roughly this order.
+
+Prerequisites and owner decisions:
+
+- `research/resizing` merges into `main` first: this branch's `src` comes from it. That merge
+  waits for the owner's final manual acceptance and the human review of the first ten Base
+  chapters.
+- Owner's manual acceptance of the route-2 statement changes. Statements changed only by the
+  branch-wide substitutions (stable reading, `¬¬` forms, `nr` removed, `ds` at the L instances).
+  The one weakened result is `K15.InjectionComparison.Compare.injectable-to`, now in `¬¬` form; its
+  only consumer eliminates into the empty type (`active/next/PORTING.md`, lane B log).
+- Naming review of the placeholder names: `DefinableDescription`, `Describing`, `describe`,
+  `describing`, `describesHost`, `definableL`, `describesQ`, `Described`, and the `¬¬`
+  eliminators `rec¬¬`, `map¬¬`, `bind¬¬`, `∣_∣¬¬`, `absurd¬¬`.
+- Whether the `¬¬` eliminators move to `src` (design decision 12).
+- Optional, not yet requested: a compatibility witness from the old assumption `nr` through the
+  new theorems to the old statements.
+- Pushing `research/forcing` (local commits since `origin/research/forcing`, through `7fa7e1bc`
+  on 2026-10-14). Scan the pending commits for names that must not be published before pushing.
+
+Code:
+
+- Design decision 6: `Forcing.StrongTheory.FromModel` reads replacement from
+  `isZFModel.hasReplacement`. First give `OrdinaryTheory.FromOperations` a `replace` parameter
+  (it derives both collection and replacement from `collect` now).
+- Design decision 7: `ExtensionModel` emits `FOL.ZFModel.isZFModel` for the extension; only if a
+  consumer needs it.
+- Re-point `Geology.Definability` to `Forcing.GroundHierarchy` and drop the re-exports of
+  `VStage`, `vstage-match` and `rank-stage` from `Geology.ClosurePoint`.
+- Delete the unconsumed `Forcing.RegularOpenCompletion.dense-reading`.
+- Apply the naming review's renames throughout, then rerun the acceptance gate.
+
+Records and tooling:
+
+- Add decisions 88 and 89 to the performance handbook `dev/cubical-agda-performance.md`, after
+  merging main's revised handbook: a transparent hypothesis type passed between two spellings of
+  a structure unfolds on both sides (give it a rigid head, a one-field record); a facade that
+  re-exports a nested module application's definitions by `open … public` makes consumers inline
+  the whole application (export real definitions).
+- Build roots: `active/next/check.py` and the acceptance README read the ad hoc
+  `_build/route2-typecheck/`; `PORTING.md`'s Build section still names the retired
+  `_build/next-typecheck/`. Point the checks at the repository's standard build when the tree
+  enters `src`, and remove the ad hoc roots.
+- The untracked route-2 handoff package `dev/resizing/stable-truth-2026-10-12/` belongs to the
+  `research/resizing` session; commit it there or drop it.
+- `dev/forcing-acceptance/` is temporary: carry its requirement-to-theorem correspondence into
+  the source exposition or `site/` and delete it once the results are in `src` (its README,
+  section Lifecycle).
 
 The original K10-K15 research interfaces are complete. On 2026-10-06 the
 branch merged main and adapted every research source to its generalized

@@ -14,6 +14,9 @@ remain open. The legacy LEM tree `active/current/` was retired; Git history
 retains it, and historical reports may still link to it.
 Run `python3 dev/forcing-acceptance/acceptance.py verify` from the repository
 root before a completion claim; that temporary record is removed after merge.
+Owner decisions, code and record tasks deferred until a merge into `main` is
+decided are listed in `STATUS.md`, section "Deferred until the decision to
+merge into main"; do not start them before that decision.
 
 * Edit research proofs in `active/`. Do not change `objects/`, `manifest.json`,
   `containers.json`, or `provenance.json`; they preserve original external bytes.

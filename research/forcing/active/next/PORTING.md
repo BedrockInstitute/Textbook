@@ -1668,7 +1668,7 @@ Every module passes its bound. Slice of the 124: 51.047 s against 50.311 s (1.01
 1.18, `K10.LOrdinaryZFC` 1.18, all within the 0.3 s allowance. Measured in five runs while the other
 lane and another session held Agda slots.
 
-Open items:
+Open items (all deferred until the decision to merge into main; the full list, with the owner decisions and record tasks, is in `research/forcing/STATUS.md`, section "Deferred until the decision to merge into main"):
 - Design decision 6 (`StrongTheory.FromModel` reads replacement from `isZFModel.hasReplacement` and
   drops `collection` for it) is not applied: `Forcing.OrdinaryTheory.FromOperations` still takes
   `collect`, so `FromModel` keeps its `collection` argument.
