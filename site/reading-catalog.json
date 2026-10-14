@@ -295,7 +295,7 @@
         "zh": "全书已经证明的最终成果，以及通往各项定理的阅读路线。",
         "ja": "本書で証明された到達点と、各定理へ至る読書ルート。"
       },
-      "human_reviewed": false
+      "human_reviewed": true
     },
     {
       "id": "Base.Prelude",
