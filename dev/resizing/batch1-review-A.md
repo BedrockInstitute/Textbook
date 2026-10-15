@@ -15,7 +15,7 @@
 Status 2026-10-06. Batch-1 code is in the overlay `dev/resizing/next/`, written
 as plain `.agda` without prose. Module paths match `src/`. Nothing in `src/` has
 been changed yet. In 1b each module becomes a trilingual `.lagda.md` in `src/`,
-written following `dev/craft-base-classical-choice.md`.
+written following `dev/prose-craft.md`.
 
 ## 1. Verification of 1a
 
@@ -452,7 +452,7 @@ concrete need appears.
     - General `♯`, reintroduced only on concrete need.
     - The prototypes keep their old names.
 13. **Next steps.** One consolidated overlay check, then 1b: glossary research,
-    trilingual prose following `craft-base-classical-choice.md`, and
+    trilingual prose following `prose-craft.md`, and
     integration into `src`. After that comes 1c, the full gates, then review
     point B.
 

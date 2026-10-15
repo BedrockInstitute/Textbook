@@ -38,7 +38,7 @@ Read the relevant specifications before changing an area:
 | Mathematical modules and dependencies | Actual definitions and imports under `src/`; `site/TEACHING.md` for the parallel teaching architecture |
 | Agda conventions and notation | `site/STYLE-agda.md`, `src/README.md` |
 | Trilingual literary exposition | `site/STYLE-i18n.md` |
-| The owner's prose-craft preferences | `dev/craft-base-classical-choice.md` |
+| The owner's prose-craft preferences | `dev/prose-craft.md` |
 | Cubical Agda typechecking time and memory | `dev/cubical-agda-performance.md` |
 | Terminology and reader introductions | `site/glossary.toml`, `site/GLOSSARY.md` |
 | Chapter order, routes, titles and review status | `site/reading-catalog.json` |

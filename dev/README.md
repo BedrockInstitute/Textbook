@@ -30,7 +30,7 @@ rules, and update them when new evidence or new owner decisions arrive.
   - **Update it** when a measurement confirms, refutes or refines a rule, and
     record the new evidence with the rule. New evidence comes with an example in
     the project, never with a reference to the book's modules.
-- [craft-base-classical-choice.md](craft-base-classical-choice.md) is the
+- [prose-craft.md](prose-craft.md) is the
   owner's prose-craft guide. Its Do and Don't lessons are distilled from the
   owner's own revisions of human-reviewed chapters.
   - **Read it** before writing or revising the book's exposition, and include

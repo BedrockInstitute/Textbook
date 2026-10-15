@@ -281,7 +281,7 @@ These items are working material for this refactor. Delete them once their lasti
 These items are not temporary and stay:
 
 - `dev/README.md`, the workspace guide, which is referenced by `README.md` and `docs/*/README.md`;
-- `dev/cubical-agda-performance.md` and `dev/craft-base-classical-choice.md`, the two living handbooks (owner decision, 2026-10-08), which stay in the root of `dev/`.
+- `dev/cubical-agda-performance.md` and `dev/prose-craft.md`, the two living handbooks (owner decision, 2026-10-08), which stay in the root of `dev/`.
 
 For each file in `dev/literature/`, the owner decides; see the coordinator's list from 2026-10-08.
 
