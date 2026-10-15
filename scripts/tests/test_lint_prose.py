@@ -59,8 +59,10 @@ class BedrockProsePolicyTests(unittest.TestCase):
         # (DoubleNegationSheaf 12 to 21, InternalClassical 0 to 24, Resizing
         # 27 to 85). Wave W5 wrote the marked operators of the two summary
         # paragraphs as inline Agda instead of KaTeX accents
-        # (DoubleNegationSheaf 21 to 15, InternalClassical 24 to 15).
-        self.assertEqual((figure_count, approved_count), (115, 9))
+        # (DoubleNegationSheaf 21 to 15, InternalClassical 24 to 15). The craft
+        # revision after the prose-craft guide rewrote figure paragraphs
+        # (DoubleNegationSheaf 15 to 18, Resizing 85 to 81).
+        self.assertEqual((figure_count, approved_count), (114, 9))
 
     def test_inline_math_deferrals_end_on_human_review_not_content_edits(self):
         root = Path(__file__).resolve().parents[2]

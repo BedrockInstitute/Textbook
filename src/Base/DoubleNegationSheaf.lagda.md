@@ -16,21 +16,27 @@ open import Base.Prelude
 ```
 
 <!--en-->
-Classical mathematics proves a proposition by refuting its negation. The foundation of this book does not assume excluded middle, so this rule is not available in general, and the question of this chapter is where classical reasoning can still take place. Some propositions obey the rule for a structural reason, with no axiom at all: they hold as soon as they follow from a hypothesis that cannot be refuted. We take the [irrefutable propositions]{.term-ref #irrefutable-proposition} of a fixed level as tests and study what passes them. A proposition that passes every test is a [null proposition]{.term-ref #null-proposition}. A type in which every family indexed by a test glues to exactly one element is a [sheaf]{.term-ref #sheaf}, and for propositions the two notions agree. We then define, construct and eliminate inside these notions: logical operations and an existential quantification that stay among these propositions, case distinction into [sheaves]{.term-ref #sheaf}, the [sheaves]{.term-ref #sheaf} forming a [sheaf]{.term-ref #sheaf} themselves, and the extraction of a uniquely described element. Three questions guide the chapter:
+The Prelude introduced types and propositions, but no logical connectives on propositions. This chapter builds the connectives of the book's propositional logic from the Prelude's type formers. Classical mathematics proves a proposition by refuting its negation. The foundation of this book does not assume excluded middle, so this rule is not available in general, and the question of this chapter is where classical reasoning can still take place.
 
-- Which propositions admit double-negation elimination without any axiom?
+Some propositions satisfy a closely related rule with no axiom at all: they hold as soon as they follow from a hypothesis that cannot be refuted. We take the [irrefutable propositions]{.term-ref #irrefutable-proposition} of a fixed level as tests and study what passes them. A proposition that passes every test is a [null proposition]{.term-ref #null-proposition}. A type in which every family indexed by a test glues to exactly one element is a [sheaf]{.term-ref #sheaf}, and for propositions the two notions agree. We first characterize the propositions that pass every test, the type formers that keep them and the [sheaves]{.term-ref #sheaf}. We then construct an existential quantification that stays among them, distinguish cases into [sheaves]{.term-ref #sheaf}, show that the [sheaves]{.term-ref #sheaf} form a [sheaf]{.term-ref #sheaf}, extract uniquely described elements and collect the connectives. Three questions guide the chapter:
+
+- Which propositions can use a hypothesis that cannot be refuted as if it were proved, without any axiom?
 - A sum or a Σ type of such propositions is in general not even a proposition. Can disjunction and existential quantification be formed so that they stay among them?
 - Can a case distinction on an undecided proposition produce data?
 <!--zh-->
-经典数学通过反驳一个命题的否定来证明它。本书的基础不假设排中律，所以这条规则一般不可用；本章要问的是，经典推理还能在哪里进行。有些命题出于结构上的原因，无需任何公理就服从这条规则：只要它们能从一个无法被反驳的假设推出，它们就成立。我们把某个固定等级上的[不可反驳命题]{.term-ref #irrefutable-proposition}当作检验，研究经得起这些检验的对象。经得起每个检验的命题是[零化命题]{.term-ref #null-proposition}。若以检验为索引的每个族都恰好[粘合]{.term-ref #gluing}成一个元素，这样的类型就是[层]{.term-ref #sheaf}；对命题而言，这两个概念一致。随后我们在其中定义、构造与消去：始终停留在这类命题之中的逻辑运算与存在量化，落到[层]{.term-ref #sheaf}上的分情形，[层]{.term-ref #sheaf}本身构成[层]{.term-ref #sheaf}，以及取出被唯一刻画的元素。贯穿本章的有三个问题：
+基础词汇介绍了类型与命题，但没有给出命题上的逻辑联结词。本章从基础词汇中的类型构造出发，构建本书命题逻辑的联结词。经典数学通过反驳一个命题的否定来证明它。本书的基础不假设排中律，所以这条规则一般不可用；本章要问的是，经典推理还能在哪里进行。
 
-- 哪些命题无需任何公理就能消去双重否定？
+有些命题无需任何公理，就满足一条与之密切相关的规则：只要它们能从一个无法被反驳的假设推出，它们就成立。我们把某个固定等级上的[不可反驳命题]{.term-ref #irrefutable-proposition}当作检验，研究经得起这些检验的对象。经得起每个检验的命题是[零化命题]{.term-ref #null-proposition}。若以检验为索引的每个族都恰好[粘合]{.term-ref #gluing}成一个元素，这样的类型就是[层]{.term-ref #sheaf}；对命题而言，这两个概念一致。我们先刻画经得起每个检验的命题、保持它们的类型构造与[层]{.term-ref #sheaf}，再构造始终停留在这类命题之中的存在量化，在[层]{.term-ref #sheaf}中分情形，证明[层]{.term-ref #sheaf}本身构成[层]{.term-ref #sheaf}，取出被唯一刻画的元素，最后汇集联结词。贯穿本章的有三个问题：
+
+- 哪些命题无需任何公理，就能把无法被反驳的假设当作已证明的命题来使用？
 - 这类命题的和类型或 Σ 类型一般连命题都不是。能否构造始终停留在这类命题之中的析取与存在量化？
 - 对一个未被判定的命题分情形，能否产生数据？
 <!--ja-->
-古典数学は、命題をその否定の反駁によって証明する。本書の基礎は排中律を仮定しないので、この規則は一般には使えない。本章が問うのは、古典的推論がなおどこで行えるかである。ある種の命題は、構造上の理由から公理なしでこの規則に従う。反駁できない仮定から導かれさえすれば、それらは成り立つのである。固定したレベルの[反論不能な命題]{.term-ref #irrefutable-proposition}を検査とみなし、検査に通るものを調べる。すべての検査に通る命題が[零化命題]{.term-ref #null-proposition}である。検査で添字付けられたどの族もちょうど一つの元に貼り合わさる型が[層]{.term-ref #sheaf}であり、命題については二つの概念は一致する。続いてその中で定義し、構成し、除去する。そのような命題の中にとどまる論理演算と存在量化、[層]{.term-ref #sheaf}への場合分け、[層]{.term-ref #sheaf}全体が[層]{.term-ref #sheaf}をなすこと、一意に記述される元の取り出しである。本章を導く問いは三つである。
+基礎語彙は型と命題を導入したが、命題の上の論理結合子は与えなかった。本章は基礎語彙の型の構成から、本書の命題論理の結合子を組み立てる。古典数学は、命題をその否定の反駁によって証明する。本書の基礎は排中律を仮定しないので、この規則は一般には使えない。本章が問うのは、古典的推論がなおどこで行えるかである。
 
-- どの命題が、公理なしで二重否定を除去できるか。
+ある種の命題は、公理なしでこれと密接に関係する規則に従う。反駁できない仮定から導かれさえすれば、それらは成り立つのである。固定したレベルの[反論不能な命題]{.term-ref #irrefutable-proposition}を検査とみなし、検査に通るものを調べる。すべての検査に通る命題が[零化命題]{.term-ref #null-proposition}である。検査で添字付けられたどの族もちょうど一つの元に貼り合わさる型が[層]{.term-ref #sheaf}であり、命題については二つの概念は一致する。まずすべての検査に通る命題、それを保つ型の構成、[層]{.term-ref #sheaf}を特徴づける。続いてそのような命題の中にとどまる存在量化を構成し、[層]{.term-ref #sheaf}への場合分けを行い、[層]{.term-ref #sheaf}全体が[層]{.term-ref #sheaf}をなすことを示し、一意に記述される元を取り出し、最後に結合子をまとめる。本章を導く問いは三つである。
+
+- どの命題が、公理なしに、反駁できない仮定を証明済みの命題として使えるか。
 - そのような命題の直和型や Σ 型は、一般には命題ですらない。そのような命題の中にとどまる選言と存在量化を作れるか。
 - 判定されていない命題についての場合分けは、データを作れるか。
 <!--/-->
@@ -63,17 +69,23 @@ isIrrefutable X = (X → ⊥₀) → ⊥₀
 <!--en-->
 ## [Null propositions]{.term-intro #null-proposition}
 
+This section defines nullness and the type of null propositions, then asks which type formers keep nullness and how null propositions glue along a test.
+
 Double-negation elimination asks that `isIrrefutable ⟨ Q ⟩`{.Agda} imply `⟨ Q ⟩`{.Agda}. A closely related requirement mentions only irrefutable hypotheses: `Q`{.Agda} holds whenever it follows from one. The irrefutable hypotheses are taken at a fixed level `ℓ₀`{.Agda}, because the propositions of all levels together do not form a type.
 
 **Definition** (`isNull`{.Agda}) Let `ℓ₀`{.Agda} be a level. A proposition `Q`{.Agda} is null for `ℓ₀`{.Agda} when, for every irrefutable `P : hProp ℓ₀`{.Agda}, every function `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} yields a proof of `Q`{.Agda}. In homotopy type theory this is nullness with respect to the irrefutable propositions: since `Q`{.Agda} is a proposition, the condition says that the constant map from `⟨ Q ⟩`{.Agda} to `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} is an equivalence. The name says that, from the point of view of a null proposition `Q`{.Agda}, every irrefutable proposition is nullified to the true one: deriving `Q`{.Agda} from an irrefutable proposition is as good as proving `Q`{.Agda} outright.
 <!--zh-->
 ## [零化命题]{.term-intro #null-proposition}
 
+本节先定义零化性与零化命题的类型，再考察哪些类型构造保持零化性，以及零化命题如何沿检验[粘合]{.term-ref #gluing}。
+
 双重否定消去要求由 `isIrrefutable ⟨ Q ⟩`{.Agda} 推出 `⟨ Q ⟩`{.Agda}。一个与之密切相关的要求只涉及不可反驳的假设：只要 `Q`{.Agda} 能从某个不可反驳的假设推出，它就成立。不可反驳的假设取在一个固定等级 `ℓ₀`{.Agda} 上，因为所有等级的命题合在一起并不构成一个类型。
 
 **定义** (`isNull`{.Agda}) 设 `ℓ₀`{.Agda} 为一个等级。若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，每个函数 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 都给出 `Q`{.Agda} 的证明，就称命题 `Q`{.Agda} 相对于 `ℓ₀`{.Agda} 是零化的。在同伦类型论中，这正是相对于不可反驳命题的零化性：由于 `Q`{.Agda} 是命题，这个条件等于说从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⟩ → ⟨ Q ⟩`{.Agda} 的常值映射是等价。顾名思义，在零化命题 `Q`{.Agda} 看来，每个不可反驳命题都被「零化」成了真命题：从不可反驳命题推出 `Q`{.Agda}，就等于直接证明了 `Q`{.Agda}。
 <!--ja-->
 ## [零化命題]{.term-intro #null-proposition}
+
+本節では零化性と零化命題の型を定義し、続いてどの型の構成が零化性を保つか、零化命題が検査に沿ってどう貼り合わさるかを調べる。
 
 二重否定除去は、`isIrrefutable ⟨ Q ⟩`{.Agda} から `⟨ Q ⟩`{.Agda} が導かれることを求める。これと密接に関係する要請は、反論不能な仮定だけに言及する。すなわち、`Q`{.Agda} は反論不能な仮定から導かれさえすれば成り立つ。反論不能な仮定は固定したレベル `ℓ₀`{.Agda} でとる。すべてのレベルの命題を合わせたものは型をなさないからである。
 
@@ -90,7 +102,7 @@ isNull ℓ₀ Q = (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ 
 <!--zh-->
 **事实** (`isPropIsNull`{.Agda}) 零化性本身是命题：这个条件是一个函数，其值落在命题 `⟨ Q ⟩`{.Agda} 中。
 <!--ja-->
-**事実** (`isPropIsNull`{.Agda}) 零化命題であることは命題である。この条件は、値が命題 `⟨ Q ⟩`{.Agda} に属する関数だからである。
+**事実** (`isPropIsNull`{.Agda}) 零化性は命題である。この条件は、値が命題 `⟨ Q ⟩`{.Agda} に属する関数だからである。
 <!--/-->
 
 ```agda
@@ -126,11 +138,11 @@ hProp♯ ℓ₀ ℓ = Σ[ Q ∶ hProp (ℓ-max ℓ₀ ℓ) ] isNull ℓ₀ Q
 ```
 
 <!--en-->
-**Fact** (`isSetHProp♯`{.Agda}) The type of null propositions is a set. Its first components form the universe of propositions, which is itself an h-set: `isSetHProp`{.Agda} allows propositions to differ, while ensuring that equality proofs between propositions contain no distinguishable higher structure. Its second components are propositions, so `isSetΣ`{.Agda} applies.
+**Fact** (`isSetHProp♯`{.Agda}) The type of null propositions is an h-set. Its first components lie in the universe of propositions, which is an h-set by `isSetHProp`{.Agda}. Its second components are propositions and hence h-sets, so `isSetΣ`{.Agda} applies.
 <!--zh-->
-**事实** (`isSetHProp♯`{.Agda}) 零化命题的类型是集合。它的第一分量取自命题宇宙，而命题宇宙本身是 h-集合：`isSetHProp`{.Agda} 允许不同命题彼此有别，同时保证命题之间的相等证明不再含有可区分的更高结构。第二分量都是命题，所以 `isSetΣ`{.Agda} 适用。
+**事实** (`isSetHProp♯`{.Agda}) 零化命题的类型是 h-集合。它的第一分量取自命题宇宙，由 `isSetHProp`{.Agda} 知命题宇宙是 h-集合。第二分量都是命题，因而是 h-集合，所以 `isSetΣ`{.Agda} 适用。
 <!--ja-->
-**事実** (`isSetHProp♯`{.Agda}) 零化命題の型は集合である。第一成分は命題の宇宙からとられ、命題の宇宙自身は h-集合である。`isSetHProp`{.Agda} は異なる命題を区別できるままにしつつ、命題間の等しさの証明には区別できる高次の構造が残らないことを保証する。第二成分はすべて命題なので、`isSetΣ`{.Agda} が使える。
+**事実** (`isSetHProp♯`{.Agda}) 零化命題の型は h-集合である。第一成分は命題の宇宙からとられ、命題の宇宙は `isSetHProp`{.Agda} によって h-集合である。第二成分はすべて命題なので h-集合であり、`isSetΣ`{.Agda} が使える。
 <!--/-->
 
 ```agda
@@ -155,11 +167,11 @@ hProp♯≡ {ℓ₀} f g = Σ≡Prop (isPropIsNull ℓ₀) (⇔toPath f g)
 ```
 
 <!--en-->
-**Lemma** (`stable→null`{.Agda}) Call `Q`{.Agda} a [stable proposition]{.term-intro #stable-proposition} when `isIrrefutable ⟨ Q ⟩`{.Agda} implies `⟨ Q ⟩`{.Agda}. Every stable proposition is null, at every level `ℓ₀`{.Agda}.
+**Lemma** (`stable→null`{.Agda}) Call `Q`{.Agda} a [stable proposition]{.term-intro #stable-proposition} when it admits double-negation elimination: `isIrrefutable ⟨ Q ⟩`{.Agda} implies `⟨ Q ⟩`{.Agda}. Every stable proposition is null, at every level `ℓ₀`{.Agda}.
 <!--zh-->
-**引理** (`stable→null`{.Agda}) 若 `isIrrefutable ⟨ Q ⟩`{.Agda} 蕴涵 `⟨ Q ⟩`{.Agda}，就称 `Q`{.Agda} 为[稳定命题]{.term-intro #stable-proposition}。每个稳定命题在任意等级 `ℓ₀`{.Agda} 上都是零化命题。
+**引理** (`stable→null`{.Agda}) 若 `Q`{.Agda} 能消去双重否定，即 `isIrrefutable ⟨ Q ⟩`{.Agda} 蕴涵 `⟨ Q ⟩`{.Agda}，就称 `Q`{.Agda} 为[稳定命题]{.term-intro #stable-proposition}。每个稳定命题在任意等级 `ℓ₀`{.Agda} 上都是零化命题。
 <!--ja-->
-**補題** (`stable→null`{.Agda}) `isIrrefutable ⟨ Q ⟩`{.Agda} が `⟨ Q ⟩`{.Agda} を含意するとき、`Q`{.Agda} を[安定な命題]{.term-intro #stable-proposition}と呼ぶ。安定な命題は、どのレベル `ℓ₀`{.Agda} についても零化命題である。
+**補題** (`stable→null`{.Agda}) `Q`{.Agda} が二重否定を除去できるとき、すなわち `isIrrefutable ⟨ Q ⟩`{.Agda} が `⟨ Q ⟩`{.Agda} を含意するとき、`Q`{.Agda} を[安定な命題]{.term-intro #stable-proposition}と呼ぶ。安定な命題は、どのレベル `ℓ₀`{.Agda} についても零化命題である。
 <!--/-->
 
 ```agda
@@ -187,7 +199,7 @@ stable→null ℓ₀ Q st P d f = st λ nq → d λ p → nq (f p)
 <!--/-->
 
 <!--en-->
-Logical operations on propositions arise from the type formers of the Prelude. To say that every `a`{.Agda} satisfies `Q a`{.Agda} is to give a dependent function, and to say that both `Q`{.Agda} and `R`{.Agda} hold is to give a pair; an implication is a function, truth is the unit type, falsity is the empty type and a refutation is a function into it. Each of these type formers turns propositions into a proposition with no further construction, and each also keeps nullness. In every case below, a function from an irrefutable `⟨ P ⟩`{.Agda} into the compound type is taken apart into functions into its components, and the nullness of the components is applied to those. The proposition built by a type former is written together with its certificate, the closure property of the Prelude that makes it a proposition.
+Logical operations on propositions arise from the type formers of the Prelude. To say that every `a`{.Agda} satisfies `Q a`{.Agda} is to give a dependent function, and to say that both `Q`{.Agda} and `R`{.Agda} hold is to give a pair. An implication is a function, truth is the unit type, falsity is the empty type and a refutation is a function into it. Each of these type formers turns propositions into a proposition with no further construction, and each also keeps nullness. In every case below, a function from an irrefutable `⟨ P ⟩`{.Agda} into the compound type is taken apart into functions into its components, and the nullness of the components is applied to those. The proposition built by a type former is written together with its certificate, the closure property of the Prelude that makes it a proposition.
 
 **Lemma** (`nullΠ`{.Agda}) For a family of propositions `Q : A → hProp ℓ`{.Agda}, universal quantification is the Π type: a proof is a dependent function that supplies a proof of `Q a`{.Agda} for every `a : A`{.Agda}. It is a proposition, since any two dependent functions agree pointwise and are equal by function extensionality; this is `isPropΠ`{.Agda}. It is null when every `Q a`{.Agda} is: given an irrefutable `P`{.Agda} and a function `f`{.Agda} into the Π type, for each `a`{.Agda} the function `λ p → f p a`{.Agda} supplies the hypothesis that the nullness of `Q a`{.Agda} needs.
 <!--zh-->
@@ -208,11 +220,11 @@ nullΠ ℓ₀ Q n P d f a = n a P d λ p → f p a
 ```
 
 <!--en-->
-**Lemma** (`null×`{.Agda}) Conjunction is the product, the non-dependent case of the Σ type: a proof that both `Q`{.Agda} and `R`{.Agda} hold is a pair of a proof of each. Since each component is already a proposition, any two first components are equal and any two second components are equal, so any two pairs are equal; this is `isProp×`{.Agda}. The pair keeps both proofs and needs no further construction. It is null when both components are: the function `f`{.Agda} into the pair is composed with the two projections, and each component is obtained from its own nullness.
+**Lemma** (`null×`{.Agda}) Conjunction is the product, the non-dependent case of the Σ type: a proof that both `Q`{.Agda} and `R`{.Agda} hold is a pair of a proof of each. Since each component is already a proposition, any two first components are equal and any two second components are equal, so any two pairs are equal; this is `isProp×`{.Agda}. It is null when both components are: the function `f`{.Agda} into the pair is composed with the two projections, and each component is obtained from its own nullness.
 <!--zh-->
-**引理** (`null×`{.Agda}) 合取就是积，即 Σ 类型不带依赖时的特例：「`Q`{.Agda} 与 `R`{.Agda} 都成立」的证明，是分别包含两者证明的一对资料。因为两个分量本来都是命题，任意两个第一分量彼此相等，任意两个第二分量也彼此相等，所以任意两对资料相等；这正是 `isProp×`{.Agda}。这一对保留了两边的证明，无须进一步构造。只要两个分量都是零化命题，积就是零化命题：把到序对的函数 `f`{.Agda} 分别与两个投影复合，每个分量由各自的零化性得到。
+**引理** (`null×`{.Agda}) 合取就是积，即 Σ 类型不带依赖时的特例：「`Q`{.Agda} 与 `R`{.Agda} 都成立」的证明，是由两者的证明组成的序对。因为两个分量本来都是命题，任意两个第一分量彼此相等，任意两个第二分量也彼此相等，所以任意两个序对相等；这正是 `isProp×`{.Agda}。只要两个分量都是零化命题，积就是零化命题：把到序对的函数 `f`{.Agda} 分别与两个投影复合，每个分量由各自的零化性得到。
 <!--ja-->
-**補題** (`null×`{.Agda}) 連言は積、すなわち Σ 型の依存しない特別な場合である。`Q`{.Agda} と `R`{.Agda} がともに成り立つことの証明は、それぞれの証明を一つずつ収めた対である。各成分がすでに命題なので、二つの第一成分は等しく、二つの第二成分も等しく、したがって二つの対も等しい。これが `isProp×`{.Agda} である。対は両方の証明を保持し、それ以上の構成は要らない。二つの成分が零化命題なら、積も零化命題である。対への関数 `f`{.Agda} を二つの射影とそれぞれ合成し、各成分をそれ自身の零化性から得る。
+**補題** (`null×`{.Agda}) 連言は積、すなわち Σ 型の依存しない特別な場合である。`Q`{.Agda} と `R`{.Agda} がともに成り立つことの証明は、それぞれの証明を一つずつ収めた対である。各成分がすでに命題なので、二つの第一成分は等しく、二つの第二成分も等しく、したがって二つの対も等しい。これが `isProp×`{.Agda} である。二つの成分が零化命題なら、積も零化命題である。対への関数 `f`{.Agda} を二つの射影とそれぞれ合成し、各成分をそれ自身の零化性から得る。
 <!--/-->
 
 ```agda
@@ -223,11 +235,11 @@ null× ℓ₀ Q R nQ nR P d f = nQ P d (λ p → f p .fst) , nR P d (λ p → f 
 ```
 
 <!--en-->
-**Lemma** (`null→`{.Agda}) Implication is the function type, the non-dependent case of the Π type: a proof that `X`{.Agda} implies `R`{.Agda} takes each element of `X`{.Agda} to a proof of `R`{.Agda}. Because `R`{.Agda} is a proposition, any two such functions agree at every input, so the function type is a proposition however many elements `X`{.Agda} has; this is `isProp→`{.Agda}, and the premise `X`{.Agda} may be any type. For the same reason the function type is null as soon as its conclusion is: given an element `x`{.Agda} of the premise, the function `λ p → f p x`{.Agda} leads from the irrefutable hypothesis to the conclusion.
+**Lemma** (`null→`{.Agda}) Implication is the function type, the non-dependent case of the Π type: a proof that `X`{.Agda} implies `R`{.Agda} takes each element of `X`{.Agda} to a proof of `R`{.Agda}. Because `R`{.Agda} is a proposition, any two such functions agree at every input, so the function type is a proposition however many elements `X`{.Agda} has; this is `isProp→`{.Agda}. Likewise the function type is null as soon as its conclusion is: given an element `x`{.Agda} of the premise, the function `λ p → f p x`{.Agda} leads from the irrefutable hypothesis to the conclusion.
 <!--zh-->
-**引理** (`null→`{.Agda}) 蕴涵就是函数类型，即 Π 类型不带依赖时的特例：「`X`{.Agda} 蕴涵 `R`{.Agda}」的证明把 `X`{.Agda} 的每个元素变成 `R`{.Agda} 的证明。由于 `R`{.Agda} 是命题，任意两个这样的函数在每个输入上都给出相等的结果，所以无论 `X`{.Agda} 有多少元素，函数类型都是命题；这正是 `isProp→`{.Agda}，前提 `X`{.Agda} 可以是任意类型。同样，只要结论是零化命题，函数类型就是零化命题：给定前提的元素 `x`{.Agda}，函数 `λ p → f p x`{.Agda} 便从不可反驳的假设通向结论。
+**引理** (`null→`{.Agda}) 蕴涵就是函数类型，即 Π 类型不带依赖时的特例：「`X`{.Agda} 蕴涵 `R`{.Agda}」的证明把 `X`{.Agda} 的每个元素变成 `R`{.Agda} 的证明。由于 `R`{.Agda} 是命题，任意两个这样的函数在每个输入上都给出相等的结果，所以无论 `X`{.Agda} 有多少元素，函数类型都是命题；这正是 `isProp→`{.Agda}。同样，只要结论是零化命题，函数类型就是零化命题：给定前提的元素 `x`{.Agda}，函数 `λ p → f p x`{.Agda} 便从不可反驳的假设通向结论。
 <!--ja-->
-**補題** (`null→`{.Agda}) 含意は関数型、すなわち Π 型の依存しない特別な場合である。`X`{.Agda} が `R`{.Agda} を含意することの証明は、`X`{.Agda} の各元を `R`{.Agda} の証明へ送る。`R`{.Agda} が命題なので、そのような二つの関数は各入力で等しい結果を与え、`X`{.Agda} にいくつ元があっても関数型は命題である。これが `isProp→`{.Agda} であり、前提 `X`{.Agda} は任意の型でよい。同じ理由で、関数型は結論が零化命題であれば零化命題である。前提の元 `x`{.Agda} が与えられれば、関数 `λ p → f p x`{.Agda} が反論不能な仮定から結論へ導く。
+**補題** (`null→`{.Agda}) 含意は関数型、すなわち Π 型の依存しない特別な場合である。`X`{.Agda} が `R`{.Agda} を含意することの証明は、`X`{.Agda} の各元を `R`{.Agda} の証明へ送る。`R`{.Agda} が命題なので、そのような二つの関数は各入力で等しい結果を与え、`X`{.Agda} にいくつ元があっても関数型は命題である。これが `isProp→`{.Agda} である。同様に、関数型は結論が零化命題であれば零化命題である。前提の元 `x`{.Agda} が与えられれば、関数 `λ p → f p x`{.Agda} が反論不能な仮定から結論へ導く。
 <!--/-->
 
 ```agda
@@ -262,7 +274,7 @@ null⊥ ℓ₀ P d f = ⊥₀-rec (d λ p → ⊥*-rec (f p))
 ```
 
 <!--en-->
-**Lemma** (`null¬`{.Agda}) The type `X → ⊥₀`{.Agda} of refutations of a type `X`{.Agda} is null, whatever `X`{.Agda} is; it need not even be a proposition. The type of refutations is a function type into the proposition `⊥₀`{.Agda}, so it is a proposition by `isProp→`{.Agda} and `isProp⊥`{.Agda}. Given an element `x`{.Agda}, the function `λ p → f p x`{.Agda} refutes `P`{.Agda}, which irrefutability excludes. In particular every double negation `isIrrefutable X`{.Agda} is null, being the type of refutations of `X → ⊥₀`{.Agda}.
+**Lemma** (`null¬`{.Agda}) The type `X → ⊥₀`{.Agda} of refutations of a type `X`{.Agda} is null, whatever `X`{.Agda} is; `X`{.Agda} need not even be a proposition. The type of refutations is a function type into the proposition `⊥₀`{.Agda}, so it is a proposition by `isProp→`{.Agda} and `isProp⊥`{.Agda}. Given an element `x`{.Agda}, the function `λ p → f p x`{.Agda} refutes `P`{.Agda}, which irrefutability excludes. In particular every double negation `isIrrefutable X`{.Agda} is null, being the type of refutations of `X → ⊥₀`{.Agda}.
 <!--zh-->
 **引理** (`null¬`{.Agda}) 无论类型 `X`{.Agda} 是什么，它的反驳构成的类型 `X → ⊥₀`{.Agda} 都是零化命题；`X`{.Agda} 甚至不必是命题。反驳的类型是到命题 `⊥₀`{.Agda} 的函数类型，所以由 `isProp→`{.Agda} 与 `isProp⊥`{.Agda} 知是命题。给定元素 `x`{.Agda}，函数 `λ p → f p x`{.Agda} 反驳了 `P`{.Agda}，而不可反驳性排除了这一点。特别地，每个双重否定 `isIrrefutable X`{.Agda} 都是零化命题，因为它就是 `X → ⊥₀`{.Agda} 的反驳构成的类型。
 <!--ja-->
@@ -289,9 +301,9 @@ Two type formers remain, and they behave differently. Evidence for a disjunction
 | dependent pair type | `Σ[ a ∶ A ] ⟨ Q a ⟩`{.Agda} | not even a proposition in general |
 : Type formers whose evidence is a function or a pair keep propositionhood and nullness; sums and Σ types record a choice
 
-Forgetting the choice would make them propositions, but not yet null ones. For a proposition `Q`{.Agda} at level `ℓ₀`{.Agda}, the two sides of the sum `⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀)`{.Agda} exclude each other, so it records no choice and is already a proposition (`decProp`{.Agda} below); it is also irrefutable (`irrefutableDec`{.Agda} below). If it were null, it would follow from itself and decide `Q`{.Agda}. Disjunction and existential quantification therefore need a construction that both forgets the choice and makes the result null. This is the subject of the second opening question, and the [sheaf existential]{.term-ref #sheaf-existential} below answers it.
+Forgetting the choice would make them propositions, but not yet null ones. For a proposition `Q`{.Agda} at level `ℓ₀`{.Agda}, the two sides of the sum `⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀)`{.Agda} exclude each other, so it records no choice and is already a proposition (`decProp`{.Agda} below); it is also irrefutable (`irrefutableDec`{.Agda} below). If it were null, it would follow from itself and decide `Q`{.Agda}. Double negation, on the other hand, makes any type a null proposition by `null¬`{.Agda}, but its proofs are built from refutations and contain no witness. Disjunction and existential quantification therefore need a construction generated by the witnesses that forgets which one was given and makes the result null. The [sheaf existential]{.term-ref #sheaf-existential} below is such a construction, and it answers the second opening question.
 <!--zh-->
-剩下的两种类型构造表现不同。析取的证据属于和类型：`inl q`{.Agda} 记录 `Q`{.Agda} 的证明 `q`{.Agda}，`inr r`{.Agda} 记录 `R`{.Agda} 的证明 `r`{.Agda}。即使 `Q`{.Agda} 与 `R`{.Agda} 都是命题，这个和类型也未必是命题；当两边都成立时，左右两个构造子仍然记录着可区分的选择。存在量化的证据属于 Σ 类型：其依值对同时包含[见证]{.term-ref #witness} `a : A`{.Agda} 与 `Q a`{.Agda} 的证明。即使每个 `Q a`{.Agda} 都是命题，`A`{.Agda} 中的见证仍可能彼此不同，所以这个 Σ 类型未必是命题。与上面的类型构造不同，这两种构造除了陈述成立之外还携带资料：所选的一侧，或所选的见证。下表汇总这些结果。
+剩下的两种类型构造表现不同。析取的证据属于和类型：`inl q`{.Agda} 记录 `Q`{.Agda} 的证明 `q`{.Agda}，`inr r`{.Agda} 记录 `R`{.Agda} 的证明 `r`{.Agda}。即使 `Q`{.Agda} 与 `R`{.Agda} 都是命题，这个和类型也未必是命题；当两边都成立时，左右两个构造子仍然记录着可区分的选择。存在量化的证据属于 Σ 类型：其依值对同时包含[见证]{.term-ref #witness} `a : A`{.Agda} 与 `Q a`{.Agda} 的证明。即使每个 `Q a`{.Agda} 都是命题，`A`{.Agda} 中的见证仍可能彼此不同，所以这个 Σ 类型未必是命题。与上面的类型构造不同，这两种构造除了陈述成立之外还携带数据：所选的一侧，或所选的见证。下表汇总这些结果。
 
 | 类型构造 | 类型 | 对每个 `ℓ₀`{.Agda} 都是零化命题 |
 | --- | --- | --- |
@@ -305,7 +317,7 @@ Forgetting the choice would make them propositions, but not yet null ones. For a
 | 依值对类型 | `Σ[ a ∶ A ] ⟨ Q a ⟩`{.Agda} | 一般连命题都不是 |
 : 以函数或序对为证据的类型构造保持命题性与零化性；和类型与 Σ 类型记录了选择
 
-忘掉选择会使它们成为命题，但还不能使它们成为零化命题。对等级 `ℓ₀`{.Agda} 上的命题 `Q`{.Agda}，和类型 `⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀)`{.Agda} 的两边互相排斥，所以它不记录任何选择，本身已是命题 (下文的 `decProp`{.Agda})；它还是不可反驳的 (下文的 `irrefutableDec`{.Agda})。若它是零化命题，它就能从自身推出，从而判定 `Q`{.Agda}。因此，析取与存在量化需要一个既忘掉选择、又使结果成为零化命题的构造。这正是开篇第二个问题所关心的，下文的[层化存在量化]{.term-ref #sheaf-existential}给出了回答。
+忘掉选择会使它们成为命题，但还不能使它们成为零化命题。对等级 `ℓ₀`{.Agda} 上的命题 `Q`{.Agda}，和类型 `⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀)`{.Agda} 的两边互相排斥，所以它不记录任何选择，本身已是命题 (下文的 `decProp`{.Agda})；它还是不可反驳的 (下文的 `irrefutableDec`{.Agda})。若它是零化命题，它就能从自身推出，从而判定 `Q`{.Agda}。另一方面，由 `null¬`{.Agda}，双重否定能使任何类型成为零化命题，但它的证明由反驳构成，不含见证。因此，析取与存在量化需要一个由见证生成的构造，它忘掉给出的是哪个见证，并使结果成为零化命题。下文的[层化存在量化]{.term-ref #sheaf-existential}正是这样的构造，它回答了开篇的第二个问题。
 <!--ja-->
 残る二つの型の構成は振る舞いが異なる。選言の証拠は直和型に属する。`inl q`{.Agda} は `Q`{.Agda} の証明 `q`{.Agda} を、`inr r`{.Agda} は `R`{.Agda} の証明 `r`{.Agda} を記録する。`Q`{.Agda} と `R`{.Agda} がともに命題でも、この直和型は命題とは限らない。両方が成り立つとき、左右の構成子はなお区別できる選択を記録するからである。存在量化の証拠は Σ 型に属する。その依存対は、[証人]{.term-ref #witness} `a : A`{.Agda} と `Q a`{.Agda} の証明をともに含む。各 `Q a`{.Agda} が命題でも、`A`{.Agda} の証人どうしは区別できるかもしれないため、この Σ 型は命題とは限らない。上の型の構成と異なり、この二つは主張が成り立つこと以上のデータ、すなわち選ばれた側や選ばれた証人をもつ。次の表は結果をまとめたものである。
 
@@ -321,15 +333,27 @@ Forgetting the choice would make them propositions, but not yet null ones. For a
 | 依存対型 | `Σ[ a ∶ A ] ⟨ Q a ⟩`{.Agda} | 一般には命題ですらない |
 : 関数または対を証拠とする型の構成は命題性と零化性を保つ。直和型と Σ 型は選択を記録する
 
-選択を忘れれば命題にはなるが、まだ零化命題にはならない。レベル `ℓ₀`{.Agda} の命題 `Q`{.Agda} について、直和型 `⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀)`{.Agda} の二つの側は互いに排反なので、選択を記録せず、すでに命題である (後述の `decProp`{.Agda})。しかも反論不能である (後述の `irrefutableDec`{.Agda})。これが零化命題なら自分自身から導かれ、`Q`{.Agda} を判定してしまう。したがって選言と存在量化には、選択を忘れ、しかも結果を零化命題にする構成が必要である。これが冒頭の第二の問いの対象であり、後で導入する[層化存在量化]{.term-ref #sheaf-existential}がそれに答える。
+選択を忘れれば命題にはなるが、まだ零化命題にはならない。レベル `ℓ₀`{.Agda} の命題 `Q`{.Agda} について、直和型 `⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀)`{.Agda} の二つの側は互いに排反なので、選択を記録せず、すでに命題である (後述の `decProp`{.Agda})。しかも反論不能である (後述の `irrefutableDec`{.Agda})。これが零化命題なら自分自身から導かれ、`Q`{.Agda} を判定してしまう。一方、二重否定は `null¬`{.Agda} によってどんな型も零化命題にするが、その証明は反駁から作られ、証人を含まない。したがって選言と存在量化には、証人から生成され、どの証人が与えられたかを忘れ、しかも結果を零化命題にする構成が必要である。後で導入する[層化存在量化]{.term-ref #sheaf-existential}がそのような構成であり、冒頭の第二の問いに答える。
 <!--/-->
 
 <!--en-->
-Null propositions can themselves be glued along an irrefutable proposition. A family of null propositions indexed by an irrefutable `⟨ P ⟩`{.Agda} has a single null proposition that agrees with each member, and two null propositions that agree under such a hypothesis are equal. The law needs two facts about contractible types. A proposition with a known proof has exactly one element up to paths, so it is contractible; `inhProp→isContr`{.Agda} builds the contractibility proof from the proof and the propositionhood certificate. A dependent function whose argument type is contractible carries no more information than its value at the centre: `Π-contractDom`{.Agda} sends a contractibility proof `c`{.Agda} to the equivalence between `(x : A) → B x`{.Agda} and `B (c .fst)`{.Agda} that evaluates at the centre. Together they show that a function out of a proposition with a known proof `p`{.Agda} is determined by its value at `p`{.Agda}.
+### [Gluing]{.term-intro #gluing} null propositions
+
+A family of null propositions indexed by an irrefutable `⟨ P ⟩`{.Agda} determines a single null proposition that agrees with each member. Combining the family into it is called gluing. Two laws describe gluing. Once a proof of `P`{.Agda} is given, the glued proposition equals the member at that proof. Two null propositions that are equal under an irrefutable hypothesis are equal; this second law is called *separation*.
+
+The first law rests on contractibility. A proposition with a known proof has exactly one element up to paths, so it is contractible; `inhProp→isContr`{.Agda} builds the contractibility proof from the proof and the propositionhood certificate. A dependent function on a contractible type carries no more information than its value at the centre: `Π-contractDom`{.Agda} sends a contractibility proof `c`{.Agda} to the equivalence between `(x : A) → B x`{.Agda} and `B (c .fst)`{.Agda} that evaluates at the centre. Together they show that a function out of a proposition with a known proof `p`{.Agda} is determined by its value at `p`{.Agda}.
 <!--zh-->
-零化命题本身也可以沿不可反驳命题[粘合]{.term-ref #gluing}。以不可反驳的 `⟨ P ⟩`{.Agda} 为索引的零化命题族，有唯一一个与每个成员一致的零化命题；在这样的假设下一致的两个零化命题相等。这条定律需要关于可缩类型的两个事实。已知证明的命题在路径意义下恰有一个元素，因而是可缩的；`inhProp→isContr`{.Agda} 由这个证明和命题性证书构造可缩性证明。参数类型可缩的依值函数所含的信息不多于它在中心处的值：`Π-contractDom`{.Agda} 把可缩性证明 `c`{.Agda} 送到 `(x : A) → B x`{.Agda} 与 `B (c .fst)`{.Agda} 之间、在中心处取值的等价。二者合起来表明，从已知证明 `p`{.Agda} 的命题出发的函数由它在 `p`{.Agda} 处的值决定。
+### [粘合]{.term-intro #gluing}零化命题
+
+以不可反驳的 `⟨ P ⟩`{.Agda} 为索引的零化命题族决定唯一一个与每个成员一致的零化命题。把族合成这个命题称为粘合。粘合由两条定律刻画。一旦给出 `P`{.Agda} 的证明，粘合所得的命题就等于该证明处的成员。在不可反驳的假设下相等的两个零化命题相等；第二条定律称为*分离*。
+
+第一条定律依赖可缩性。已知证明的命题在路径意义下恰有一个元素，因而是可缩的；`inhProp→isContr`{.Agda} 由这个证明和命题性证书构造可缩性证明。可缩类型上的依值函数所含的信息不多于它在中心处的值：`Π-contractDom`{.Agda} 把可缩性证明 `c`{.Agda} 送到 `(x : A) → B x`{.Agda} 与 `B (c .fst)`{.Agda} 之间、在中心处取值的等价。二者合起来表明，从已知证明 `p`{.Agda} 的命题出发的函数由它在 `p`{.Agda} 处的值决定。
 <!--ja-->
-零化命題そのものも、反論不能な命題に沿って[貼り合わせ]{.term-ref #gluing}られる。反論不能な `⟨ P ⟩`{.Agda} で添字付けられた零化命題の族には、各成員と一致する零化命題がただ一つあり、そのような仮定のもとで一致する二つの零化命題は等しい。この法則には、可縮な型についての二つの事実が要る。証明がわかっている命題は、パスの意味でちょうど一つの要素をもつので可縮である。`inhProp→isContr`{.Agda} は、その証明と命題性の証明書から可縮性の証明を作る。引数の型が可縮な依存関数は、中心での値以上の情報をもたない。`Π-contractDom`{.Agda} は可縮性の証明 `c`{.Agda} を、`(x : A) → B x`{.Agda} と `B (c .fst)`{.Agda} の間の、中心で評価する同値へ送る。両者を合わせると、証明 `p`{.Agda} がわかっている命題からの関数は、`p`{.Agda} での値によって決まる。
+### 零化命題の[貼り合わせ]{.term-intro #gluing}
+
+反論不能な `⟨ P ⟩`{.Agda} で添字付けられた零化命題の族は、各成員と一致する零化命題をただ一つ定める。族をこの命題にまとめることを貼り合わせと呼ぶ。貼り合わせは二つの法則で記述される。`P`{.Agda} の証明が与えられれば、貼り合わせた命題はその証明での成員に等しい。反論不能な仮定のもとで等しい二つの零化命題は等しい。この第二の法則を*分離*と呼ぶ。
+
+第一の法則は可縮性に基づく。証明がわかっている命題は、パスの意味でちょうど一つの元をもつので可縮である。`inhProp→isContr`{.Agda} は、その証明と命題性の証明書から可縮性の証明を作る。可縮な型上の依存関数は、中心での値以上の情報をもたない。`Π-contractDom`{.Agda} は可縮性の証明 `c`{.Agda} を、`(x : A) → B x`{.Agda} と `B (c .fst)`{.Agda} の間の、中心で評価する同値へ送る。両者を合わせると、証明 `p`{.Agda} がわかっている命題からの関数は、`p`{.Agda} での値によって決まる。
 <!--/-->
 
 ```agda
@@ -337,11 +361,11 @@ open import Cubical.Foundations.HLevels using ( inhProp→isContr; Π-contractDo
 ```
 
 <!--en-->
-The following module fixes the two levels.
+In an ordinary proof we would say "let `ℓ₀`{.Agda} and `ℓ`{.Agda} be levels" once and prove the three results below under that convention. Agda expresses the same arrangement with a module whose parameters are the two levels. The declarations inside it use `ℓ₀`{.Agda} and `ℓ`{.Agda} freely; outside it, each of them takes the two levels as implicit arguments. The underscore leaves the module unnamed, so its declarations are used without a prefix.
 <!--zh-->
-下面的模块固定两个等级。
+通常的数学证明会先说一次「设 `ℓ₀`{.Agda} 与 `ℓ`{.Agda} 为等级」，再在这一约定下证明下面三个结果。Agda 用以这两个等级为参数的模块表达同样的做法。模块内的声明可以直接使用 `ℓ₀`{.Agda} 与 `ℓ`{.Agda}；在模块外，每个声明都以这两个等级为隐式参数。下划线表示模块没有名字，所以使用其中的声明时无需前缀。
 <!--ja-->
-次のモジュールは二つのレベルを固定する。
+通常の数学の証明なら、「`ℓ₀`{.Agda} と `ℓ`{.Agda} をレベルとする」と一度述べ、以下の三つの結果をその約束のもとで示す。Agda では同じことを、この二つのレベルを引数とするモジュールで表す。モジュールの中の宣言は `ℓ₀`{.Agda} と `ℓ`{.Agda} を自由に使い、モジュールの外ではどの宣言もこの二つのレベルを暗黙引数としてとる。アンダースコアはモジュールに名前を付けないことを表すので、その宣言は接頭辞なしで使える。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -402,21 +426,21 @@ module _ {ℓ₀ ℓ : Level} where
 <!--en-->
 ## [Sheaves]{.term-ref #sheaf}
 
-[Gluing]{.term-intro #gluing} and separation make sense for every type, not only for propositions. A type behaves like a null proposition when every family indexed by an irrefutable proposition is constant at exactly one element.
+Gluing and separation make sense for every type, not only for propositions. Given a test `P`{.Agda} and a family `h : ⟨ P ⟩ → Y`{.Agda}, is there exactly one `y : Y`{.Agda} whose constant family `λ _ → y`{.Agda} equals `h`{.Agda}?
 
-**Definition** (`isSheaf`{.Agda}) A type `Y`{.Agda} is a [sheaf]{.term-intro #sheaf} for `ℓ₀`{.Agda} when, for every irrefutable `P : hProp ℓ₀`{.Agda}, the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence. In topos theory these are the sheaves for the double-negation topology.
+**Definition** (`isSheaf`{.Agda}) A type `Y`{.Agda} is a [sheaf]{.term-intro #sheaf} for `ℓ₀`{.Agda} when the answer is yes for every irrefutable `P : hProp ℓ₀`{.Agda}: the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence, so every family has a unique preimage under it. In topos theory these are the sheaves for the double-negation topology.
 <!--zh-->
 ## [层]{.term-ref #sheaf}
 
-[粘合]{.term-intro #gluing}与分离对每个类型都有意义，而不只是对命题。当以不可反驳命题为索引的每个族都恰好在一个元素处为常值时，类型的行为就与零化命题相似。
+粘合与分离对每个类型都有意义，而不只是对命题。给定检验 `P`{.Agda} 与族 `h : ⟨ P ⟩ → Y`{.Agda}，是否恰有一个 `y : Y`{.Agda}，其常值族 `λ _ → y`{.Agda} 等于 `h`{.Agda}？
 
-**定义** (`isSheaf`{.Agda}) 若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射都是等价，就称类型 `Y`{.Agda} 是相对于 `ℓ₀`{.Agda} 的[层]{.term-intro #sheaf}。在拓扑斯理论中，它们就是双重否定拓扑的[层]{.term-ref #sheaf}。
+**定义** (`isSheaf`{.Agda}) 若对每个不可反驳的 `P : hProp ℓ₀`{.Agda}，答案都是肯定的，就称类型 `Y`{.Agda} 是相对于 `ℓ₀`{.Agda} 的[层]{.term-intro #sheaf}：从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射是等价，因而每个族在它之下都有唯一的原像。在拓扑斯理论中，它们就是双重否定拓扑的[层]{.term-ref #sheaf}。
 <!--ja-->
-## [層]{.term-intro #sheaf}
+## [層]{.term-ref #sheaf}
 
-[貼り合わせ]{.term-intro #gluing}と分離は、命題に限らずすべての型について意味をもつ。反論不能な命題で添字付けられたどの族もちょうど一つの元で定値になるとき、型は零化命題と同じように振る舞う。
+貼り合わせと分離は、命題に限らずすべての型について意味をもつ。検査 `P`{.Agda} と族 `h : ⟨ P ⟩ → Y`{.Agda} が与えられたとき、定値族 `λ _ → y`{.Agda} が `h`{.Agda} に等しい `y : Y`{.Agda} はちょうど一つあるだろうか。
 
-**定義** (`isSheaf`{.Agda}) 各反論不能な `P : hProp ℓ₀`{.Agda} について、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像が同値であるとき、型 `Y`{.Agda} を `ℓ₀`{.Agda} に関する層と呼ぶ。トポス理論では、これは二重否定位相に関する層である。
+**定義** (`isSheaf`{.Agda}) 各反論不能な `P : hProp ℓ₀`{.Agda} について答えが肯定的であるとき、型 `Y`{.Agda} を `ℓ₀`{.Agda} に関する[層]{.term-intro #sheaf}と呼ぶ。すなわち、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像が同値であり、どの族もこの写像のもとでただ一つの逆像をもつ。トポス理論では、これは二重否定位相に関する層である。
 <!--/-->
 
 ```agda
@@ -473,11 +497,11 @@ module _ {ℓ ℓ₀ : Level} {Y : Type ℓ} (s : isSheaf ℓ₀ Y) where
 ```
 
 <!--en-->
-**Lemma** (`glueSheaf-β`{.Agda}) The glued element agrees with the family at every proof `p`{.Agda}. This is the section law of the equivalence, an equation between functions, evaluated at `p`{.Agda} by `funExt⁻`{.Agda}.
+**Lemma** (`glueSheaf-β`{.Agda}) The glued element agrees with the family at every proof `p`{.Agda}. This is a round-trip law of the equivalence, an equation between functions, evaluated at `p`{.Agda} by `funExt⁻`{.Agda}.
 <!--zh-->
-**引理** (`glueSheaf-β`{.Agda}) 粘合所得的元素在每个证明 `p`{.Agda} 处与族一致。这是等价的截面律，一个函数之间的等式，由 `funExt⁻`{.Agda} 在 `p`{.Agda} 处取值。
+**引理** (`glueSheaf-β`{.Agda}) 粘合所得的元素在每个证明 `p`{.Agda} 处与族一致。这是等价的一条往返律，即函数之间的等式，由 `funExt⁻`{.Agda} 在 `p`{.Agda} 处取值。
 <!--ja-->
-**補題** (`glueSheaf-β`{.Agda}) 貼り合わせた元は、各証明 `p`{.Agda} で族と一致する。これは同値の切断則、すなわち関数の間の等式を、`funExt⁻`{.Agda} によって `p`{.Agda} で評価したものである。
+**補題** (`glueSheaf-β`{.Agda}) 貼り合わせた元は、各証明 `p`{.Agda} で族と一致する。これは同値の往復則の一つ、すなわち関数の間の等式を、`funExt⁻`{.Agda} によって `p`{.Agda} で評価したものである。
 <!--/-->
 
 ```agda
@@ -524,11 +548,11 @@ isSheafFrom : ∀ {ℓ ℓ₀} {Y : Type ℓ}
 ```
 
 <!--en-->
-**Proof** Let an irrefutable `P`{.Agda} be given. Then `g P d`{.Agda} inverts the constant map. One composite is `β`{.Agda} read pointwise. The other is `sp`{.Agda}, because `g P d (λ _ → y)`{.Agda} agrees with `y`{.Agda} under every proof of `P`{.Agda}.
+**Proof** Let an irrefutable `P`{.Agda} with irrefutability proof `d`{.Agda} be given. Then `g P d`{.Agda} inverts the constant map, and the two round-trip laws remain. One is `β`{.Agda} read pointwise. The other is `sp`{.Agda}, because `g P d (λ _ → y)`{.Agda} agrees with `y`{.Agda} under every proof of `P`{.Agda}.
 <!--zh-->
-**证明** 给定不可反驳的 `P`{.Agda}。这时 `g P d`{.Agda} 是常值映射的逆。一个复合逐点由 `β`{.Agda} 给出；另一个由 `sp`{.Agda} 给出，因为 `g P d (λ _ → y)`{.Agda} 在 `P`{.Agda} 的每个证明下都与 `y`{.Agda} 一致。
+**证明** 给定带不可反驳性证明 `d`{.Agda} 的不可反驳命题 `P`{.Agda}。这时 `g P d`{.Agda} 是常值映射的逆，还需验证两条往返律。一条逐点由 `β`{.Agda} 给出；另一条由 `sp`{.Agda} 给出，因为 `g P d (λ _ → y)`{.Agda} 在 `P`{.Agda} 的每个证明下都与 `y`{.Agda} 一致。
 <!--ja-->
-**証明** 反論不能な `P`{.Agda} が与えられたとする。このとき `g P d`{.Agda} は定値写像の逆になる。一方の合成は `β`{.Agda} を各点で読んだものである。もう一方は `sp`{.Agda} による。`g P d (λ _ → y)`{.Agda} は `P`{.Agda} のどの証明のもとでも `y`{.Agda} と一致するからである。
+**証明** 反論不能性の証明 `d`{.Agda} をもつ反論不能な `P`{.Agda} が与えられたとする。このとき `g P d`{.Agda} は定値写像の逆になり、残るのは二つの往復則である。一方は `β`{.Agda} を各点で読んだものである。もう一方は `sp`{.Agda} による。`g P d (λ _ → y)`{.Agda} は `P`{.Agda} のどの証明のもとでも `y`{.Agda} と一致するからである。
 <!--/-->
 
 ```agda
@@ -540,7 +564,7 @@ isSheafFrom g β sp P d = isoToIsEquiv (iso (λ y _ → y) (g P d) (λ h → fun
 <!--en-->
 **Lemma** (`isSheafHProp♯`{.Agda}) The null propositions themselves form a sheaf: `glueHProp♯`{.Agda}, `glueHProp♯-β`{.Agda} and `sepHProp♯`{.Agda} are exactly the data that `isSheafFrom`{.Agda} asks for.
 <!--zh-->
-**引理** (`isSheafHProp♯`{.Agda}) 零化命题本身构成一个[层]{.term-ref #sheaf}：`glueHProp♯`{.Agda}、`glueHProp♯-β`{.Agda} 和 `sepHProp♯`{.Agda} 恰好就是 `isSheafFrom`{.Agda} 所要求的资料。
+**引理** (`isSheafHProp♯`{.Agda}) 零化命题本身构成一个[层]{.term-ref #sheaf}：`glueHProp♯`{.Agda}、`glueHProp♯-β`{.Agda} 和 `sepHProp♯`{.Agda} 恰好就是 `isSheafFrom`{.Agda} 所要求的数据。
 <!--ja-->
 **補題** (`isSheafHProp♯`{.Agda}) 零化命題そのものが層をなす。`glueHProp♯`{.Agda}、`glueHProp♯-β`{.Agda}、`sepHProp♯`{.Agda} は、まさに `isSheafFrom`{.Agda} が要求するデータである。
 <!--/-->
@@ -564,11 +588,11 @@ isSheafΠ : ∀ {ℓ ℓ'} {ℓ₀ : Level} {A : Type ℓ'} {B : A → Type ℓ}
 ```
 
 <!--en-->
-**Proof** Let an irrefutable `P`{.Agda} be given. The constant map on `(a : A) → B a`{.Agda} is the composite of two equivalences. First, applying the constant map of each fibre pointwise is an equivalence by `equivΠCod`{.Agda}; it produces a function of type `(a : A) → ⟨ P ⟩ → B a`{.Agda}. Second, swapping the two arguments is an isomorphism, whose two composites are the identity by definition.
+**Proof** Let an irrefutable `P`{.Agda} be given. The constant map on `(a : A) → B a`{.Agda} is the composite of two equivalences. First, applying the constant map of each `B a`{.Agda} pointwise is an equivalence by `equivΠCod`{.Agda}; it produces a function of type `(a : A) → ⟨ P ⟩ → B a`{.Agda}. Second, swapping the two arguments is an isomorphism, whose round-trip laws hold by `refl`{.Agda}.
 <!--zh-->
-**证明** 给定不可反驳的 `P`{.Agda}。`(a : A) → B a`{.Agda} 上的常值映射是两个等价的复合。第一步，逐点作用各纤维上的常值映射，由 `equivΠCod`{.Agda} 知这是等价，得到类型为 `(a : A) → ⟨ P ⟩ → B a`{.Agda} 的函数。第二步，交换两个参数是同构，它的两个复合按定义就是恒等。
+**证明** 给定不可反驳的 `P`{.Agda}。`(a : A) → B a`{.Agda} 上的常值映射是两个等价的复合。第一步，逐点作用每个 `B a`{.Agda} 上的常值映射，由 `equivΠCod`{.Agda} 知这是等价，得到类型为 `(a : A) → ⟨ P ⟩ → B a`{.Agda} 的函数。第二步，交换两个参数是同构，它的往返律都由 `refl`{.Agda} 成立。
 <!--ja-->
-**証明** 反論不能な `P`{.Agda} が与えられたとする。`(a : A) → B a`{.Agda} 上の定値写像は二つの同値の合成である。第一に、各ファイバーの定値写像を各点で適用することは、`equivΠCod`{.Agda} により同値であり、型 `(a : A) → ⟨ P ⟩ → B a`{.Agda} の関数を与える。第二に、二つの引数の入れ替えは同型であり、その二つの合成は定義上恒等である。
+**証明** 反論不能な `P`{.Agda} が与えられたとする。`(a : A) → B a`{.Agda} 上の定値写像は二つの同値の合成である。第一に、各 `B a`{.Agda} の定値写像を各点で適用することは、`equivΠCod`{.Agda} により同値であり、型 `(a : A) → ⟨ P ⟩ → B a`{.Agda} の関数を与える。第二に、二つの引数の入れ替えは同型であり、その往復則はどちらも `refl`{.Agda} で成り立つ。
 <!--/-->
 
 ```agda
@@ -659,7 +683,7 @@ The second components lie in propositions, so `Σ≡Prop`{.Agda} reduces both la
 <!--en-->
 ## The [sheaf existential]{.term-intro #sheaf-existential}
 
-The table above shows that a sum or a Σ type must be reflected into the null propositions before it can serve as a disjunction or an existential quantification: the choice it records must be forgotten, and the result must be null. One type does both. It is given not by a single construction rule but by generators, and it is a [higher inductive type]{.term-intro #higher-inductive-type}, abbreviated HIT: its generators include not only points but also paths between points, and here also elements glued along irrefutable propositions.
+A sum or a Σ type must be turned into a null proposition before it can serve as a disjunction or an existential quantification: the choice it records must be forgotten, and the result must be null. One type does both. Like the sum type, it is an inductive type given by constructors, but one of its constructors produces paths between elements rather than elements. Such a type is called a [higher inductive type]{.term-intro #higher-inductive-type}, abbreviated HIT. Here a further constructor produces elements glued along irrefutable propositions.
 
 **Definition** (`∥_∥♯[_]`{.Agda}) The sheaf existential `∥ X ∥♯[ ℓ₀ ]`{.Agda} of a type `X`{.Agda} is the higher inductive type with three constructors:
 
@@ -671,11 +695,11 @@ Its defining rules are
 
 $$\frac{x:X}{|x|_\sharp:\|X\|_\sharp[\ell_0]}\qquad\frac{a,b:\|X\|_\sharp[\ell_0]}{\mathsf{squash}_\sharp\,a\,b:a\equiv b}$$
 
-$$\frac{P:\operatorname{hProp}\,\ell_0\qquad d:\neg\neg P\qquad h:P\to\|X\|_\sharp[\ell_0]}{\mathsf{irrefutable}_\sharp\,P\,d\,h:\|X\|_\sharp[\ell_0]}$$
+$$\frac{P:\operatorname{hProp}\,\ell_0\qquad d:\operatorname{isIrrefutable}\,P\qquad h:P\to\|X\|_\sharp[\ell_0]}{\mathsf{irrefutable}_\sharp\,P\,d\,h:\|X\|_\sharp[\ell_0]}$$
 <!--zh-->
 ## [层化存在量化]{.term-intro #sheaf-existential}
 
-上表表明，和类型或 Σ 类型必须先反射到零化命题之中，才能充当析取或存在量化：它所记录的选择必须被忘掉，结果还必须是零化命题。一个类型同时做到这两点。它不是由单条构造规则给出，而是由生成元给出，是一种[高阶归纳类型]{.term-intro #higher-inductive-type}，简称 HIT：生成它的不仅有点，还有点之间的路径，这里还有沿不可反驳命题粘合出的元素。
+和类型或 Σ 类型必须先变成零化命题，才能充当析取或存在量化：它所记录的选择必须被忘掉，结果还必须是零化命题。一个类型同时做到这两点。它与和类型一样，是由构造子给出的归纳类型，但其中一个构造子产生的不是元素，而是元素之间的路径。这样的类型称为[高阶归纳类型]{.term-intro #higher-inductive-type}，简称 HIT。这里还有一个构造子，产生沿不可反驳命题粘合出的元素。
 
 **定义** (`∥_∥♯[_]`{.Agda}) 类型 `X`{.Agda} 的层化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} 是具有三个构造子的高阶归纳类型：
 
@@ -687,11 +711,11 @@ $$\frac{P:\operatorname{hProp}\,\ell_0\qquad d:\neg\neg P\qquad h:P\to\|X\|_\sha
 
 $$\frac{x:X}{|x|_\sharp:\|X\|_\sharp[\ell_0]}\qquad\frac{a,b:\|X\|_\sharp[\ell_0]}{\mathsf{squash}_\sharp\,a\,b:a\equiv b}$$
 
-$$\frac{P:\operatorname{hProp}\,\ell_0\qquad d:\neg\neg P\qquad h:P\to\|X\|_\sharp[\ell_0]}{\mathsf{irrefutable}_\sharp\,P\,d\,h:\|X\|_\sharp[\ell_0]}$$
+$$\frac{P:\operatorname{hProp}\,\ell_0\qquad d:\operatorname{isIrrefutable}\,P\qquad h:P\to\|X\|_\sharp[\ell_0]}{\mathsf{irrefutable}_\sharp\,P\,d\,h:\|X\|_\sharp[\ell_0]}$$
 <!--ja-->
 ## [層化存在量化]{.term-intro #sheaf-existential}
 
-上の表が示すように、直和型や Σ 型は、選言や存在量化として使う前に零化命題の中へ反射しなければならない。記録された選択を忘れ、しかも結果を零化命題にする必要がある。一つの型がその両方を行う。それは一つの構成規則ではなく生成子によって与えられる[高階帰納型]{.term-intro #higher-inductive-type}、略して HIT である。その生成子には点だけでなく点の間のパスも含まれ、ここではさらに反論不能な命題に沿って貼り合わせた元も含まれる。
+直和型や Σ 型は、選言や存在量化として使う前に零化命題にしなければならない。記録された選択を忘れ、しかも結果を零化命題にする必要がある。一つの型がその両方を行う。それは直和型と同じく構成子で与えられる帰納型であるが、構成子の一つは元ではなく元の間のパスを作る。このような型を[高階帰納型]{.term-intro #higher-inductive-type}、略して HIT と呼ぶ。ここではさらに、反論不能な命題に沿って貼り合わせた元を作る構成子もある。
 
 **定義** (`∥_∥♯[_]`{.Agda}) 型 `X`{.Agda} の層化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} は、三つの構成子をもつ高階帰納型である。
 
@@ -703,7 +727,7 @@ $$\frac{P:\operatorname{hProp}\,\ell_0\qquad d:\neg\neg P\qquad h:P\to\|X\|_\sha
 
 $$\frac{x:X}{|x|_\sharp:\|X\|_\sharp[\ell_0]}\qquad\frac{a,b:\|X\|_\sharp[\ell_0]}{\mathsf{squash}_\sharp\,a\,b:a\equiv b}$$
 
-$$\frac{P:\operatorname{hProp}\,\ell_0\qquad d:\neg\neg P\qquad h:P\to\|X\|_\sharp[\ell_0]}{\mathsf{irrefutable}_\sharp\,P\,d\,h:\|X\|_\sharp[\ell_0]}$$
+$$\frac{P:\operatorname{hProp}\,\ell_0\qquad d:\operatorname{isIrrefutable}\,P\qquad h:P\to\|X\|_\sharp[\ell_0]}{\mathsf{irrefutable}_\sharp\,P\,d\,h:\|X\|_\sharp[\ell_0]}$$
 <!--/-->
 
 ```agda
@@ -714,7 +738,7 @@ data ∥_∥♯[_] {ℓ} (X : Type ℓ) (ℓ₀ : Level) : Type (ℓ-max ℓ (�
 ```
 
 <!--en-->
-The path constructor `squash♯`{.Agda} is what forgets the choice of witness. In the figure, the elements `a`{.Agda} and `b`{.Agda} of `X`{.Agda} may well differ, yet their witnesses `∣ a ∣♯`{.Agda} and `∣ b ∣♯`{.Agda} are joined by the path `squash♯ ∣ a ∣♯ ∣ b ∣♯`{.Agda}, so the sheaf existential keeps only that a witness exists.
+The path constructor `squash♯`{.Agda} forgets the choice of witness. In the figure, the elements `a`{.Agda} and `b`{.Agda} of `X`{.Agda} may well differ, yet their witnesses `∣ a ∣♯`{.Agda} and `∣ b ∣♯`{.Agda} are joined by the path `squash♯ ∣ a ∣♯ ∣ b ∣♯`{.Agda}, so the sheaf existential keeps only that a witness exists.
 <!--zh-->
 路径构造子 `squash♯`{.Agda} 负责忘掉见证的选择。图中的 `a`{.Agda} 与 `b`{.Agda} 是 `X`{.Agda} 的元素，它们可能不同，但它们的见证 `∣ a ∣♯`{.Agda} 与 `∣ b ∣♯`{.Agda} 由路径 `squash♯ ∣ a ∣♯ ∣ b ∣♯`{.Agda} 相连，所以层化存在量化只保留「有见证」这一点。
 <!--ja-->
@@ -855,15 +879,15 @@ $$\operatorname{rec}_{\sharp}\,Q\,n_Q\,f\,(|x|_{\sharp}) = f(x) \qquad (x : X)$$
 </figure>
 
 <!--en-->
-The usual operations of existential quantification follow from the eliminator, because the sheaf existential is itself null.
+The sheaf existential is itself null, and every map from `X`{.Agda} into a null proposition factors through it; it is therefore called the *reflection* of `X`{.Agda} into the null propositions. The usual operations of existential quantification follow from the eliminator.
 
 **Construction** (`bind♯`{.Agda}) A sheaf existential is continued by a function that produces another one: the target `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} is null by `null∥∥♯`{.Agda}, so `rec♯`{.Agda} applies.
 <!--zh-->
-由于层化存在量化本身是零化命题，存在量化的常用运算都可以由消去子得到。
+层化存在量化本身是零化命题，而从 `X`{.Agda} 到零化命题的每个映射都经由它分解；因此称它为 `X`{.Agda} 到零化命题之中的*反射*。存在量化的常用运算都可以由消去子得到。
 
 **构造** (`bind♯`{.Agda}) 用一个产生另一层化存在量化的函数来接续一个层化存在量化：目标 `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} 由 `null∥∥♯`{.Agda} 知是零化命题，所以可以使用 `rec♯`{.Agda}。
 <!--ja-->
-層化存在量化そのものが零化命題なので、存在量化の通常の演算は除去子から得られる。
+層化存在量化はそれ自身零化命題であり、`X`{.Agda} から零化命題へのどの写像もそれを経由して分解する。そこでこれを、`X`{.Agda} の零化命題への*反射*と呼ぶ。存在量化の通常の演算は除去子から得られる。
 
 **構成** (`bind♯`{.Agda}) 層化存在量化は、別の層化存在量化を作る関数で継続できる。終域 `∥ Y ∥♯ₚ[ ℓ₀ ]`{.Agda} は `null∥∥♯`{.Agda} によって零化命題なので、`rec♯`{.Agda} が使える。
 <!--/-->
@@ -952,11 +976,11 @@ module _ {ℓ₀ : Level} (P : hProp ℓ₀) where
 ```
 
 <!--en-->
-**Lemma** (`irrefutableDec`{.Agda}) The decision proposition is irrefutable, constructively. Let a refutation `k`{.Agda} of the sum be given. Composing `k`{.Agda} with `inl`{.Agda} refutes `P`{.Agda}; that refutation, passed to `k`{.Agda} through `inr`{.Agda}, is a contradiction.
+**Lemma** (`irrefutableDec`{.Agda}) The decision proposition is irrefutable, with no assumption. Let a refutation `k`{.Agda} of the sum be given. Composing `k`{.Agda} with `inl`{.Agda} refutes `P`{.Agda}; that refutation, passed to `k`{.Agda} through `inr`{.Agda}, is a contradiction.
 <!--zh-->
-**引理** (`irrefutableDec`{.Agda}) 判定命题是不可反驳的，而且这是构造性的。给定这个和的反驳 `k`{.Agda}。把 `k`{.Agda} 与 `inl`{.Agda} 复合便反驳了 `P`{.Agda}；再把这个反驳经 `inr`{.Agda} 交给 `k`{.Agda}，就得到矛盾。
+**引理** (`irrefutableDec`{.Agda}) 判定命题无需任何假设就是不可反驳的。给定这个和的反驳 `k`{.Agda}。把 `k`{.Agda} 与 `inl`{.Agda} 复合便反驳了 `P`{.Agda}；再把这个反驳经 `inr`{.Agda} 交给 `k`{.Agda}，就得到矛盾。
 <!--ja-->
-**補題** (`irrefutableDec`{.Agda}) 判定の命題は構成的に反論不能である。直和の反駁 `k`{.Agda} が与えられたとする。`k`{.Agda} を `inl`{.Agda} と合成すると `P`{.Agda} の反駁が得られ、その反駁を `inr`{.Agda} を通して `k`{.Agda} に渡すと矛盾になる。
+**補題** (`irrefutableDec`{.Agda}) 判定の命題は、仮定なしに反論不能である。直和の反駁 `k`{.Agda} が与えられたとする。`k`{.Agda} を `inl`{.Agda} と合成すると `P`{.Agda} の反駁が得られ、その反駁を `inr`{.Agda} を通して `k`{.Agda} に渡すと矛盾になる。
 <!--/-->
 
 ```agda
@@ -1026,7 +1050,7 @@ The two branches are given as maps from `⟨ P ⟩`{.Agda} and from `⟨ P ⟩ �
 </details>
 
 <!--en-->
-The case distinction does not decide `P`{.Agda}. It produces one element of `Y`{.Agda}, and the two lemmas say what that element is once either branch becomes available; no branch is ever selected. This answers the third opening question: a case distinction on an undecided proposition produces data, provided the data lives in a sheaf.
+The case distinction does not decide `P`{.Agda}. It produces one element of `Y`{.Agda}, and the two lemmas say what that element is once either branch becomes available; no branch is ever selected. This answers the third opening question: a case distinction on an undecided proposition produces data, provided the data lies in a sheaf.
 <!--zh-->
 分情形并没有判定 `P`{.Agda}。它产生 `Y`{.Agda} 的一个元素，两条引理说明一旦某个分支可用，这个元素是什么；分支从未被选中。这回答了开篇的第三个问题：只要数据位于[层]{.term-ref #sheaf}中，对未被判定的命题分情形就能产生数据。
 <!--ja-->
@@ -1036,19 +1060,19 @@ The case distinction does not decide `P`{.Agda}. It produces one element of `Y`{
 <!--en-->
 ## The [universe of sheaves]{.term-intro #universe-of-sheaves}
 
-Case distinction can also produce types and structures, because the sheaves themselves form a sheaf.
+Case distinction can also produce types, because the sheaves themselves form a sheaf.
 
 **Definition** (`𝔅`{.Agda}) The universe of sheaves `𝔅 ℓ₀ ℓ`{.Agda} pairs a type at level `ℓ-max ℓ₀ ℓ`{.Agda} with a proof that it is a sheaf for `ℓ₀`{.Agda}.
 <!--zh-->
 ## [层宇宙]{.term-intro #universe-of-sheaves}
 
-分情形还能产生类型与结构，因为[层]{.term-ref #sheaf}本身构成一个[层]{.term-ref #sheaf}。
+分情形还能产生类型，因为[层]{.term-ref #sheaf}本身构成一个[层]{.term-ref #sheaf}。
 
 **定义** (`𝔅`{.Agda}) 层宇宙 `𝔅 ℓ₀ ℓ`{.Agda} 把等级 `ℓ-max ℓ₀ ℓ`{.Agda} 上的类型与「它相对于 `ℓ₀`{.Agda} 是[层]{.term-ref #sheaf}」的证明配成一对。
 <!--ja-->
 ## [層の宇宙]{.term-intro #universe-of-sheaves}
 
-層そのものが層をなすので、場合分けは型や構造も作れる。
+層そのものが層をなすので、場合分けは型も作れる。
 
 **定義** (`𝔅`{.Agda}) 層の宇宙 `𝔅 ℓ₀ ℓ`{.Agda} は、レベル `ℓ-max ℓ₀ ℓ`{.Agda} の型と、それが `ℓ₀`{.Agda} に関して層であることの証明を対にする。
 <!--/-->
@@ -1059,11 +1083,11 @@ Case distinction can also produce types and structures, because the sheaves them
 ```
 
 <!--en-->
-The gluing in `𝔅`{.Agda} is the dependent function type over the irrefutable proposition, and [univalence]{.term-intro #univalence} turns the required equivalences of types into paths. The module below fixes the two levels.
+The gluing in `𝔅`{.Agda} is the dependent function type over the irrefutable proposition. Its laws are equalities between types. In cubical type theory, `ua`{.Agda} turns an equivalence of types into a path between them; this principle is called [univalence]{.term-intro #univalence}. The module below fixes the two levels, this time as explicit parameters, so that outside it the levels are written out, as in `isSheaf𝔅 ℓ₀ ℓ`{.Agda}.
 <!--zh-->
-`𝔅`{.Agda} 中的粘合就是不可反驳命题上的依值函数类型，[泛等性]{.term-intro #univalence}把所需的类型等价变成路径。下面的模块固定两个等级。
+`𝔅`{.Agda} 中的粘合就是不可反驳命题上的依值函数类型。它的规律是类型之间的等式。在立方类型论中，`ua`{.Agda} 把类型之间的等价变成它们之间的路径；这一原理称为[泛等性]{.term-intro #univalence}。下面的模块固定两个等级，这次作为显式参数，所以在模块外要写出这两个等级，例如 `isSheaf𝔅 ℓ₀ ℓ`{.Agda}。
 <!--ja-->
-`𝔅`{.Agda} での貼り合わせは反論不能な命題上の依存関数型であり、[一価性]{.term-intro #univalence}が必要な型同値をパスに変える。次のモジュールは二つのレベルを固定する。
+`𝔅`{.Agda} での貼り合わせは反論不能な命題上の依存関数型である。その法則は型の間の等式である。立方型理論では、`ua`{.Agda} が型の間の同値をそれらの間のパスに変える。この原理を[一価性]{.term-intro #univalence}と呼ぶ。次のモジュールは二つのレベルを、今度は明示的な引数として固定する。そのためモジュールの外では、`isSheaf𝔅 ℓ₀ ℓ`{.Agda} のようにレベルを書き出す。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1088,11 +1112,11 @@ module _ (ℓ₀ ℓ : Level) where
 ```
 
 <!--en-->
-**Lemma** (`glue𝔅-β`{.Agda}) Gluing and then restricting returns the family. At a proof `p`{.Agda}, the domain `⟨ P ⟩`{.Agda} is contractible, so `Π-contractDom`{.Agda} gives an equivalence from the glued type to `F p .fst`{.Agda}; univalence makes it a path, and `Σ≡Prop`{.Agda} ignores the sheaf proofs.
+**Lemma** (`glue𝔅-β`{.Agda}) The constant family at the glued type is the given family `F`{.Agda}. By function extensionality it suffices to compare them at each proof `p`{.Agda}. There the domain `⟨ P ⟩`{.Agda} is contractible, so `Π-contractDom`{.Agda} gives an equivalence from the glued type to `F p .fst`{.Agda}; univalence makes it a path, and `Σ≡Prop`{.Agda} ignores the sheaf proofs.
 <!--zh-->
-**引理** (`glue𝔅-β`{.Agda}) 先粘合再限制，得回原来的族。在证明 `p`{.Agda} 处，定义域 `⟨ P ⟩`{.Agda} 可缩，所以 `Π-contractDom`{.Agda} 给出从粘合所得类型到 `F p .fst`{.Agda} 的等价；泛等性把它变成路径，`Σ≡Prop`{.Agda} 则忽略[层]{.term-ref #sheaf}性的证明。
+**引理** (`glue𝔅-β`{.Agda}) 以粘合所得类型为值的常值族就是给定的族 `F`{.Agda}。由函数外延性，只需在每个证明 `p`{.Agda} 处比较二者。此时定义域 `⟨ P ⟩`{.Agda} 可缩，所以 `Π-contractDom`{.Agda} 给出从粘合所得类型到 `F p .fst`{.Agda} 的等价；泛等性把它变成路径，`Σ≡Prop`{.Agda} 则忽略[层]{.term-ref #sheaf}性的证明。
 <!--ja-->
-**補題** (`glue𝔅-β`{.Agda}) 貼り合わせてから制限すると、元の族に戻る。証明 `p`{.Agda} では定義域 `⟨ P ⟩`{.Agda} が可縮なので、`Π-contractDom`{.Agda} が貼り合わせた型から `F p .fst`{.Agda} への同値を与える。[一価性]{.term-ref #univalence}がそれをパスに変え、`Σ≡Prop`{.Agda} が層であることの証明を無視する。
+**補題** (`glue𝔅-β`{.Agda}) 貼り合わせた型を値とする定値族は、与えられた族 `F`{.Agda} に等しい。関数外延性により、各証明 `p`{.Agda} で両者を比べればよい。そこでは定義域 `⟨ P ⟩`{.Agda} が可縮なので、`Π-contractDom`{.Agda} が貼り合わせた型から `F p .fst`{.Agda} への同値を与える。[一価性]{.term-ref #univalence}がそれをパスに変え、`Σ≡Prop`{.Agda} が層であることの証明を無視する。
 <!--/-->
 
 ```agda
@@ -1104,11 +1128,11 @@ module _ (ℓ₀ ℓ : Level) where
 ```
 
 <!--en-->
-**Lemma** (`glue𝔅-const`{.Agda}) Gluing a constant family returns its value. For a sheaf `Y`{.Agda}, the constant map from `Y`{.Agda} to `⟨ P ⟩ → Y`{.Agda} is an equivalence by assumption, and its inverse, made a path by univalence, identifies the glued type with `Y`{.Agda}.
+**Lemma** (`glue𝔅-const`{.Agda}) Gluing the constant family at a sheaf `Y`{.Agda} returns `Y`{.Agda}. The glued type is `⟨ P ⟩ → Y`{.Agda}, and the constant map from `Y`{.Agda} to it is an equivalence because `Y`{.Agda} is a sheaf. Univalence turns the inverse equivalence into a path from the glued type to `Y`{.Agda}.
 <!--zh-->
-**引理** (`glue𝔅-const`{.Agda}) 粘合常值族得回其值。对[层]{.term-ref #sheaf} `Y`{.Agda}，从 `Y`{.Agda} 到 `⟨ P ⟩ → Y`{.Agda} 的常值映射按假设是等价，它的逆经泛等性成为路径，把粘合所得类型等同于 `Y`{.Agda}。
+**引理** (`glue𝔅-const`{.Agda}) 粘合取值为[层]{.term-ref #sheaf} `Y`{.Agda} 的常值族，得回 `Y`{.Agda}。粘合所得类型是 `⟨ P ⟩ → Y`{.Agda}，因为 `Y`{.Agda} 是[层]{.term-ref #sheaf}，从 `Y`{.Agda} 到它的常值映射是等价。泛等性把逆等价变成从粘合所得类型到 `Y`{.Agda} 的路径。
 <!--ja-->
-**補題** (`glue𝔅-const`{.Agda}) 定値の族を貼り合わせると、その値に戻る。層 `Y`{.Agda} では、`Y`{.Agda} から `⟨ P ⟩ → Y`{.Agda} への定値写像は仮定により同値であり、その逆を[一価性]{.term-ref #univalence}でパスにすると、貼り合わせた型が `Y`{.Agda} と同一視される。
+**補題** (`glue𝔅-const`{.Agda}) 層 `Y`{.Agda} を値とする定値族を貼り合わせると、`Y`{.Agda} に戻る。貼り合わせた型は `⟨ P ⟩ → Y`{.Agda} であり、`Y`{.Agda} が層なので、`Y`{.Agda} からそれへの定値写像は同値である。[一価性]{.term-ref #univalence}がその逆の同値を、貼り合わせた型から `Y`{.Agda} へのパスに変える。
 <!--/-->
 
 ```agda
@@ -1119,11 +1143,11 @@ module _ (ℓ₀ ℓ : Level) where
 ```
 
 <!--en-->
-**Theorem** (`isSheaf𝔅`{.Agda}) The universe of sheaves is a sheaf. The two lemmas are the two round-trip laws of an isomorphism between `𝔅 ℓ₀ ℓ`{.Agda} and its functions out of an irrefutable `⟨ P ⟩`{.Agda}, whose forward map is the constant map.
+**Theorem** (`isSheaf𝔅`{.Agda}) The universe of sheaves is a sheaf. For a test `P`{.Agda}, the constant map from `𝔅 ℓ₀ ℓ`{.Agda} to the functions from `⟨ P ⟩`{.Agda} into it has the inverse `glue𝔅 P d`{.Agda}, and the two lemmas are the two round-trip laws of this isomorphism.
 <!--zh-->
-**定理** (`isSheaf𝔅`{.Agda}) 层宇宙是[层]{.term-ref #sheaf}。两条引理正是 `𝔅 ℓ₀ ℓ`{.Agda} 与从不可反驳的 `⟨ P ⟩`{.Agda} 出发到它的函数之间一个同构的两条往返律，这个同构的正向映射就是常值映射。
+**定理** (`isSheaf𝔅`{.Agda}) 层宇宙是[层]{.term-ref #sheaf}。给定检验 `P`{.Agda}，常值映射把 `𝔅 ℓ₀ ℓ`{.Agda} 送入从 `⟨ P ⟩`{.Agda} 出发、取值于 `𝔅 ℓ₀ ℓ`{.Agda} 的函数，它以 `glue𝔅 P d`{.Agda} 为逆；两条引理正是这个同构的两条往返律。
 <!--ja-->
-**定理** (`isSheaf𝔅`{.Agda}) 層の宇宙は層である。二つの補題は、`𝔅 ℓ₀ ℓ`{.Agda} と、反論不能な `⟨ P ⟩`{.Agda} からそれへの関数との間の同型の二つの往復則であり、この同型の順方向の写像が定値写像である。
+**定理** (`isSheaf𝔅`{.Agda}) 層の宇宙は層である。検査 `P`{.Agda} について、`𝔅 ℓ₀ ℓ`{.Agda} を `⟨ P ⟩`{.Agda} から `𝔅 ℓ₀ ℓ`{.Agda} への関数の型へ送る定値写像は `glue𝔅 P d`{.Agda} を逆にもち、二つの補題はこの同型の二つの往復則である。
 <!--/-->
 
 ```agda
@@ -1133,6 +1157,14 @@ module _ (ℓ₀ ℓ : Level) where
 
 </div>
 </details>
+
+<!--en-->
+With `isSheaf𝔅`{.Agda}, the case distinction `caseSheaf`{.Agda} applies to `𝔅 ℓ₀ ℓ`{.Agda} itself: a sheaf can be defined by cases on an undecided proposition, and it equals the branch that becomes available.
+<!--zh-->
+有了 `isSheaf𝔅`{.Agda}，分情形 `caseSheaf`{.Agda} 就可以作用于 `𝔅 ℓ₀ ℓ`{.Agda} 本身：[层]{.term-ref #sheaf}可以对未被判定的命题分情形来定义，并且等于可用的那个分支。
+<!--ja-->
+`isSheaf𝔅`{.Agda} により、場合分け `caseSheaf`{.Agda} は `𝔅 ℓ₀ ℓ`{.Agda} そのものに適用できる。層は判定されていない命題についての場合分けで定義でき、使えるようになった分岐に等しい。
+<!--/-->
 
 <!--en-->
 ## [Definite description]{.term-ref #definite-description}
@@ -1199,29 +1231,29 @@ module _ {ℓ₀ ℓy ℓp : Level} {Y : Type ℓy} (sY : isSheaf ℓ₀ Y) (φ 
 </details>
 
 <!--en-->
-The sheaf existential at level `ℓ₀`{.Agda} can be eliminated into any null proposition, whatever its level, and uniqueness makes the type of witnesses such a proposition. So the witness is obtained with no assumption, even when `Y`{.Agda} and `φ`{.Agda} live at levels above `ℓ₀`{.Agda}.
+The sheaf existential at level `ℓ₀`{.Agda} can be eliminated into any null proposition, whatever its level, and uniqueness together with the sheaf condition makes the type of witnesses such a proposition. So the witness is obtained with no assumption, even when `Y`{.Agda} and `φ`{.Agda} live at levels above `ℓ₀`{.Agda}.
 <!--zh-->
-等级 `ℓ₀`{.Agda} 上的层化存在量化可以消去到任何零化命题之中，不论其等级如何，而唯一性使见证的类型成为这样的命题。所以即使 `Y`{.Agda} 与 `φ`{.Agda} 位于高于 `ℓ₀`{.Agda} 的等级，见证也无需任何假设即可取得。
+等级 `ℓ₀`{.Agda} 上的层化存在量化可以消去到任何零化命题之中，不论其等级如何，而唯一性与[层]{.term-ref #sheaf}条件使见证的类型成为这样的命题。所以即使 `Y`{.Agda} 与 `φ`{.Agda} 位于高于 `ℓ₀`{.Agda} 的等级，见证也无需任何假设即可取得。
 <!--ja-->
-レベル `ℓ₀`{.Agda} の層化存在量化は、レベルにかかわらず任意の零化命題へ除去でき、一意性が証人の型をそのような命題にする。したがって `Y`{.Agda} と `φ`{.Agda} が `ℓ₀`{.Agda} より上のレベルにあっても、証人は仮定なしに得られる。
+レベル `ℓ₀`{.Agda} の層化存在量化は、レベルにかかわらず任意の零化命題へ除去でき、一意性と層の条件が証人の型をそのような命題にする。したがって `Y`{.Agda} と `φ`{.Agda} が `ℓ₀`{.Agda} より上のレベルにあっても、証人は仮定なしに得られる。
 <!--/-->
 
 <!--en-->
 ## Truth values and connectives
 
-Set theory at level `ℓ`{.Agda} has its sets in `Type (ℓ-suc ℓ)`{.Agda} and its truth values in `hProp (ℓ-suc ℓ)`{.Agda}. The irrefutable hypotheses are taken one level lower.
+At which level should the truth values lie, relative to their tests? The sheaf existential at level `ℓ₀`{.Agda} quantifies over `hProp ℓ₀`{.Agda}, a type at level `ℓ-suc ℓ₀`{.Agda}, so a disjunction or an existential quantification of propositions at level `ℓ`{.Agda} lies at level `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}. It stays at level `ℓ`{.Agda} exactly when `ℓ`{.Agda} is at least `ℓ-suc ℓ₀`{.Agda}. One level above the tests is therefore the lowest level at which every connective below keeps the level of its operands.
 
 **Definition** (`Ω♯⁺`{.Agda}) The truth values of the logic of null propositions at level `ℓ`{.Agda} are the null propositions one level up: the propositions at level `ℓ-suc ℓ`{.Agda} that are null for irrefutable propositions at level `ℓ`{.Agda}.
 <!--zh-->
 ## 真值与联结词
 
-等级 `ℓ`{.Agda} 上的集合论，其集合位于 `Type (ℓ-suc ℓ)`{.Agda}，其真值位于 `hProp (ℓ-suc ℓ)`{.Agda}。不可反驳的假设取在低一级的等级上。
+真值应当相对于检验位于哪个等级？等级 `ℓ₀`{.Agda} 上的层化存在量化以 `hProp ℓ₀`{.Agda} 为量化范围，这是等级 `ℓ-suc ℓ₀`{.Agda} 上的类型，所以等级 `ℓ`{.Agda} 上命题的析取或存在量化位于等级 `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}。它恰好在 `ℓ`{.Agda} 不低于 `ℓ-suc ℓ₀`{.Agda} 时留在等级 `ℓ`{.Agda}。因此，要让下面的每个联结词都保持运算对象的等级，命题最低要比检验高一级。
 
 **定义** (`Ω♯⁺`{.Agda}) 等级 `ℓ`{.Agda} 上零化命题逻辑的真值，是高一级的零化命题：等级 `ℓ-suc ℓ`{.Agda} 上、相对于等级 `ℓ`{.Agda} 的不可反驳命题为零化的命题。
 <!--ja-->
 ## 真理値と結合子
 
-レベル `ℓ`{.Agda} の集合論では、集合は `Type (ℓ-suc ℓ)`{.Agda} に、真理値は `hProp (ℓ-suc ℓ)`{.Agda} に属する。反論不能な仮定は一つ低いレベルでとる。
+真理値は、その検査に対してどのレベルにあるべきだろうか。レベル `ℓ₀`{.Agda} の層化存在量化は、レベル `ℓ-suc ℓ₀`{.Agda} の型 `hProp ℓ₀`{.Agda} を量化するので、レベル `ℓ`{.Agda} の命題の選言や存在量化はレベル `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda} にある。これがレベル `ℓ`{.Agda} にとどまるのは、`ℓ`{.Agda} が `ℓ-suc ℓ₀`{.Agda} 以上のときに限る。したがって、以下のどの結合子も被演算子のレベルを保つ最も低いレベルは、検査より一つ上のレベルである。
 
 **定義** (`Ω♯⁺`{.Agda}) レベル `ℓ`{.Agda} における零化命題の論理の真理値とは、一つ上の零化命題、すなわちレベル `ℓ-suc ℓ`{.Agda} の命題のうち、レベル `ℓ`{.Agda} の反論不能な命題に関して零化命題であるものである。
 <!--/-->
@@ -1258,15 +1290,15 @@ recΩ T = rec♯ (T .fst) (T .snd)
 ```
 
 <!--en-->
-The truth values of `Ω♯⁺ ℓ`{.Agda} sit one level above the irrefutable hypotheses that test them. Taking both at the same level gives a second, smaller collection.
+Taking the propositions at the same level as their tests gives a second type of truth values, one level lower. Its disjunction and existential quantification lie one level up, in `Ω♯⁺`{.Agda}.
 
 **Definition** (`Ω♯`{.Agda}) The *small truth values* at level `ℓ`{.Agda} are the propositions at level `ℓ`{.Agda} that are null for irrefutable propositions at the same level `ℓ`{.Agda}.
 <!--zh-->
-`Ω♯⁺ ℓ`{.Agda} 的真值比检验它们的不可反驳的假设高一个等级。把两者取在同一等级上，就得到第二个、更小的集合。
+把命题取在与检验相同的等级上，就得到第二种真值类型，它低一个等级。它的析取与存在量化位于高一级的 `Ω♯⁺`{.Agda} 中。
 
 **定义** (`Ω♯`{.Agda}) 等级 `ℓ`{.Agda} 上的*小真值*，是等级 `ℓ`{.Agda} 上、相对于同一等级 `ℓ`{.Agda} 的不可反驳命题为零化的命题。
 <!--ja-->
-`Ω♯⁺ ℓ`{.Agda} の真理値は、それを検査する反論不能な仮定より一つ上のレベルにある。両者を同じレベルにとると、二つ目の、より小さな集まりが得られる。
+命題を検査と同じレベルにとると、一つ低いレベルにある第二の真理値の型が得られる。その選言と存在量化は、一つ上の `Ω♯⁺`{.Agda} にある。
 
 **定義** (`Ω♯`{.Agda}) レベル `ℓ`{.Agda} の*小さな真理値*とは、レベル `ℓ`{.Agda} の命題のうち、同じレベル `ℓ`{.Agda} の反論不能な命題に関して零化命題であるものである。
 <!--/-->
@@ -1290,17 +1322,17 @@ The truth values of `Ω♯⁺ ℓ`{.Agda} sit one level above the irrefutable hy
 ```
 
 <!--en-->
-The connectives of this logic are collected in a module that fixes two levels: the level `ℓ₀`{.Agda} of the irrefutable hypotheses and the level `ℓ`{.Agda} of the propositions. The truth values `Ω♯⁺ ℓ₀`{.Agda} are the case where `ℓ`{.Agda} is `ℓ-suc ℓ₀`{.Agda}, and the small truth values `Ω♯ ℓ₀`{.Agda} are the case where the two levels agree. Disjunction and existential quantification carry a tilde above the symbol: the chapter on internal classical logic gives these two a second, weaker form, and the tilde marks the strong form defined here. The other connectives have only one form and keep the plain symbols.
+The connectives of this logic are collected in a module that fixes two levels: the level `ℓ₀`{.Agda} of the irrefutable hypotheses and the level `ℓ`{.Agda} of the propositions. The truth values `Ω♯⁺ ℓ₀`{.Agda} are the case where `ℓ`{.Agda} is `ℓ-suc ℓ₀`{.Agda}, and the small truth values `Ω♯ ℓ₀`{.Agda} are the case where the two levels agree. Unlike the modules above, this one has a name, `Connectives`{.Agda}, so that its connectives can be opened together at any pair of levels.
 
-One principle stands behind these connectives, the one developed with the closure results above: each applies a type former, the product, the function type, the dependent function type, the function type into the empty type, the sum type or the Σ type, and reflects the result back into the null propositions. Null propositions are closed under the first four, and under the unit and empty types, so truth, falsity, conjunction, implication, universal quantification and negation need no reflection: they are the type formers themselves, with the closure lemmas as their proofs of nullness. A sum or a Σ type is in general not even a proposition. Its reflection here is the sheaf existential `∥ X ∥♯[ ℓ₀ ]`{.Agda}, whose gluing constructor quantifies over the tests at level `ℓ₀`{.Agda}. This is why disjunction and existential quantification lie at level `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}: for the truth values `Ω♯⁺ ℓ₀`{.Agda} the level does not change, while the disjunction of two small truth values lies one level above them. This is the logic of null propositions. Its existential quantification is given directly by constructions and eliminates into every null goal; when the solution is unique, it also eliminates into a sheaf, from which the data can be taken out. None of this needs an assumption.
+Each connective applies a type former to underlying types. Truth, falsity, conjunction, implication, negation and universal quantification use type formers that keep nullness, and the closure lemmas above are their proofs of nullness. Disjunction and existential quantification apply the sheaf existential to a sum or a Σ type. These two also have a weaker form, the double negation of the same sum or Σ type, which is null by `null¬`{.Agda} and follows from the strong form by `∥∥♯→¬¬`{.Agda}. A tilde above the symbol marks the strong form defined here. The other connectives have only one form and keep the plain symbols.
 <!--zh-->
-这一逻辑的联结词收在一个固定两个等级的模块中：不可反驳的假设所在的等级 `ℓ₀`{.Agda}，以及命题所在的等级 `ℓ`{.Agda}。真值 `Ω♯⁺ ℓ₀`{.Agda} 是 `ℓ`{.Agda} 取 `ℓ-suc ℓ₀`{.Agda} 的情形，小真值 `Ω♯ ℓ₀`{.Agda} 是两个等级相同的情形。析取与存在量化的符号在正上方加波浪号：内部经典逻辑一章会给这两个联结词第二种较弱的形式，波浪号标记这里定义的强形式。其余联结词只有一种形式，使用不带标记的符号。
+这一逻辑的联结词收在一个固定两个等级的模块中：不可反驳的假设所在的等级 `ℓ₀`{.Agda}，以及命题所在的等级 `ℓ`{.Agda}。真值 `Ω♯⁺ ℓ₀`{.Agda} 是 `ℓ`{.Agda} 取 `ℓ-suc ℓ₀`{.Agda} 的情形，小真值 `Ω♯ ℓ₀`{.Agda} 是两个等级相同的情形。与上面的模块不同，这个模块有名字 `Connectives`{.Agda}，所以可以在任意一对等级上一并打开其中的联结词。
 
-这些联结词背后是同一条原理，也就是上面随封闭性结果展开的原理：每个联结词先作用一个类型构造，即积、函数类型、依值函数类型、到空类型的函数类型、和类型或 Σ 类型，再把结果反射回零化命题之中。零化命题对前四种构造以及单元类型与空类型封闭，所以真、假、合取、蕴涵、全称量化与否定不需要反射：它们就是类型构造本身，其零化性由封闭性引理给出。和类型与 Σ 类型一般连命题都不是。它们在这里的反射是层化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda}，它的粘合构造子量化等级 `ℓ₀`{.Agda} 上的检验。正因如此，析取与存在量化位于等级 `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}：对真值 `Ω♯⁺ ℓ₀`{.Agda} 而言等级不变，两个小真值的析取则位于比它们高一级的地方。这就是零化命题的逻辑。它的存在量化由构造直接给出，可以消去到任何零化的目标；当解唯一时，还能消去到[层]{.term-ref #sheaf}，从中取出数据。这些都不需要任何假设。
+每个联结词都对底层类型作用一个类型构造。真、假、合取、蕴涵、否定与全称量化使用保持零化性的类型构造，上面的封闭性引理就是它们的零化性证明。析取与存在量化则对和类型或 Σ 类型取层化存在量化。这两者还有较弱的形式，即同一个和类型或 Σ 类型的双重否定：由 `null¬`{.Agda} 知它是零化命题，由 `∥∥♯→¬¬`{.Agda} 知它可由强形式推出。符号正上方的波浪号标记这里定义的强形式。其余联结词只有一种形式，使用不带标记的符号。
 <!--ja-->
-この論理の結合子は、二つのレベルを固定したモジュールにまとめる。反論不能な仮定のレベル `ℓ₀`{.Agda} と、命題のレベル `ℓ`{.Agda} である。真理値 `Ω♯⁺ ℓ₀`{.Agda} は `ℓ`{.Agda} が `ℓ-suc ℓ₀`{.Agda} である場合であり、小さな真理値 `Ω♯ ℓ₀`{.Agda} は二つのレベルが一致する場合である。選言と存在量化の記号には真上にチルダを付ける。内部古典論理の章はこの二つに第二の弱い形を与え、チルダはここで定義する強い形を表す。ほかの結合子は一つの形しかもたず、印のない記号を用いる。
+この論理の結合子は、二つのレベルを固定したモジュールにまとめる。反論不能な仮定のレベル `ℓ₀`{.Agda} と、命題のレベル `ℓ`{.Agda} である。真理値 `Ω♯⁺ ℓ₀`{.Agda} は `ℓ`{.Agda} が `ℓ-suc ℓ₀`{.Agda} である場合であり、小さな真理値 `Ω♯ ℓ₀`{.Agda} は二つのレベルが一致する場合である。上のモジュールと異なり、このモジュールには `Connectives`{.Agda} という名前があるので、その結合子を任意の二つのレベルでまとめて開ける。
 
-これらの結合子の背後には、上の閉性の結果とともに展開した一つの原理がある。各結合子は、積、関数型、依存関数型、空型への関数型、直和型、Σ 型のいずれかの型の構成を施し、その結果を零化命題の中へ反射し戻す。零化命題は最初の四つと単元型、空型について閉じているので、真、偽、連言、含意、全称量化、否定には反射が要らない。それらは型の構成そのものであり、その零化性は閉性の補題が与える。直和型や Σ 型は一般に命題ですらない。ここでのその反射は層化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} であり、その貼り合わせの構成子はレベル `ℓ₀`{.Agda} の検査を量化する。そのため選言と存在量化はレベル `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda} にある。真理値 `Ω♯⁺ ℓ₀`{.Agda} ではレベルは変わらないが、二つの小さな真理値の選言はそれらより一つ上のレベルにある。これが零化命題の論理である。その存在量化は構成から直接与えられ、零化命題であるどの目標へも除去できる。解が一意なときは層へも除去でき、そこからデータを取り出せる。これらはどれも仮定を必要としない。
+各結合子は、基礎型に型の構成を施す。真、偽、連言、含意、否定、全称量化は零化性を保つ型の構成を用い、上の閉性の補題がそれらの零化性の証明である。選言と存在量化は、直和型や Σ 型に層化存在量化を施す。この二つにはより弱い形もある。それは同じ直和型や Σ 型の二重否定で、`null¬`{.Agda} によって零化命題であり、`∥∥♯→¬¬`{.Agda} によって強い形から導かれる。記号の真上のチルダは、ここで定義する強い形を表す。ほかの結合子は一つの形しかもたず、印のない記号を用いる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1312,11 +1344,11 @@ module Connectives {ℓ₀ ℓ : Level} where
 <div class="submodule-fold-content">
 
 <!--en-->
-The connectives take the precedences of logic: negation binds most tightly, then conjunction and disjunction, then implication, and the binary connectives group to the right. Thus `¬ A ∧ B ⇒ C`{.Agda} reads as `((¬ A) ∧ B) ⇒ C`{.Agda}.
+The connectives take the precedences of logic: negation binds most tightly, then conjunction and disjunction, then implication, and the binary connectives group to the right. Thus `¬ A ∧ B ⇒ C`{.Agda} reads as `((¬ A) ∧ B) ⇒ C`{.Agda}. Quantification binds most loosely, so in `∀[ x ] P`{.Agda} and `∃̃[ x ] P`{.Agda} the proposition `P`{.Agda} extends as far to the right as possible.
 <!--zh-->
-这些联结词采用逻辑中的优先级：否定结合得最紧，其次是合取与析取，再次是蕴涵；二元联结词向右结合。因此 `¬ A ∧ B ⇒ C`{.Agda} 读作 `((¬ A) ∧ B) ⇒ C`{.Agda}。
+这些联结词采用逻辑中的优先级：否定结合得最紧，其次是合取与析取，再次是蕴涵；二元联结词向右结合。因此 `¬ A ∧ B ⇒ C`{.Agda} 读作 `((¬ A) ∧ B) ⇒ C`{.Agda}。量化结合得最松，所以在 `∀[ x ] P`{.Agda} 与 `∃̃[ x ] P`{.Agda} 中，命题 `P`{.Agda} 尽可能向右延伸。
 <!--ja-->
-これらの結合子は論理の優先順位に従う。否定が最も強く結合し、次に連言と選言、その次が含意であり、二項結合子は右に結合する。したがって `¬ A ∧ B ⇒ C`{.Agda} は `((¬ A) ∧ B) ⇒ C`{.Agda} と読む。
+これらの結合子は論理の優先順位に従う。否定が最も強く結合し、次に連言と選言、その次が含意であり、二項結合子は右に結合する。したがって `¬ A ∧ B ⇒ C`{.Agda} は `((¬ A) ∧ B) ⇒ C`{.Agda} と読む。量化は最も弱く結合するので、`∀[ x ] P`{.Agda} や `∃̃[ x ] P`{.Agda} の命題 `P`{.Agda} はできるだけ右まで及ぶ。
 <!--/-->
 
 ```agda
@@ -1374,11 +1406,11 @@ The connectives take the precedences of logic: negation binds most tightly, then
 ```
 
 <!--en-->
-**Construction** (`_∨̃_`{.Agda}) Disjunction is the sheaf existential of the sum of the two underlying types. The sheaf existential at level `ℓ₀`{.Agda} quantifies over `hProp ℓ₀`{.Agda}, so the disjunction lies at level `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}. For the truth values `Ω♯⁺ ℓ₀`{.Agda} this is the level of the operands; the disjunction of two small truth values lies one level up, in `Ω♯⁺ ℓ₀`{.Agda}.
+**Construction** (`_∨̃_`{.Agda}) Disjunction is the sheaf existential of the sum of the two underlying types. It lies at level `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}: for the truth values `Ω♯⁺ ℓ₀`{.Agda} this is the level of the operands, while the disjunction of two small truth values lies one level up, in `Ω♯⁺ ℓ₀`{.Agda}.
 <!--zh-->
-**构造** (`_∨̃_`{.Agda}) 析取是两个底层类型之和的层化存在量化。等级 `ℓ₀`{.Agda} 上的层化存在量化量化 `hProp ℓ₀`{.Agda}，所以析取位于等级 `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}。对真值 `Ω♯⁺ ℓ₀`{.Agda} 而言，这就是运算对象所在的等级；两个小真值的析取则位于高一级的 `Ω♯⁺ ℓ₀`{.Agda} 中。
+**构造** (`_∨̃_`{.Agda}) 析取是两个底层类型之和的层化存在量化。它位于等级 `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}。对真值 `Ω♯⁺ ℓ₀`{.Agda} 而言，这就是运算对象所在的等级；两个小真值的析取则位于高一级的 `Ω♯⁺ ℓ₀`{.Agda} 中。
 <!--ja-->
-**構成** (`_∨̃_`{.Agda}) 選言は、二つの基礎型の直和の層化存在量化である。レベル `ℓ₀`{.Agda} の層化存在量化は `hProp ℓ₀`{.Agda} を量化するので、選言はレベル `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda} にある。真理値 `Ω♯⁺ ℓ₀`{.Agda} では、これは被演算子のレベルにほかならない。二つの小さな真理値の選言は、一つ上の `Ω♯⁺ ℓ₀`{.Agda} にある。
+**構成** (`_∨̃_`{.Agda}) 選言は、二つの基礎型の直和の層化存在量化である。これはレベル `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda} にある。真理値 `Ω♯⁺ ℓ₀`{.Agda} では、これは被演算子のレベルにほかならない。二つの小さな真理値の選言は、一つ上の `Ω♯⁺ ℓ₀`{.Agda} にある。
 <!--/-->
 
 ```agda
@@ -1400,17 +1432,17 @@ The connectives take the precedences of logic: negation binds most tightly, then
 ```
 
 <!--en-->
-**Construction** (`∀[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) Quantification ranges over types at the level `ℓ`{.Agda} of the propositions; for `Ω♯⁺ ℓ₀`{.Agda} this is the level `ℓ-suc ℓ₀`{.Agda} of the sets.
+**Construction** (`∀[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) Quantification ranges over types at the level `ℓ`{.Agda} of the propositions; for `Ω♯⁺ ℓ₀`{.Agda} this is the level `ℓ-suc ℓ₀`{.Agda}, where `hProp ℓ₀`{.Agda} itself lies.
 
 - `∀[]-syntax`{.Agda} is universal quantification, the dependent function type, null by `nullΠ`{.Agda}.
 - `∃̃[]-syntax`{.Agda} is the sheaf existential of the dependent pair type. Like disjunction, it lies at level `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}.
 <!--zh-->
-**构造** (`∀[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) 量化的范围是命题所在等级 `ℓ`{.Agda} 上的类型；对 `Ω♯⁺ ℓ₀`{.Agda} 而言，这就是集合所在的等级 `ℓ-suc ℓ₀`{.Agda}。
+**构造** (`∀[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) 量化的范围是命题所在等级 `ℓ`{.Agda} 上的类型；对 `Ω♯⁺ ℓ₀`{.Agda} 而言，这就是 `hProp ℓ₀`{.Agda} 本身所在的等级 `ℓ-suc ℓ₀`{.Agda}。
 
 - `∀[]-syntax`{.Agda} 是全称量化，即依值函数类型，由 `nullΠ`{.Agda} 知其为零化命题。
 - `∃̃[]-syntax`{.Agda} 是依值对类型的层化存在量化。与析取一样，它位于等级 `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda}。
 <!--ja-->
-**構成** (`∀[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) 量化は、命題のレベル `ℓ`{.Agda} の型を範囲とする。`Ω♯⁺ ℓ₀`{.Agda} では、これは集合のレベル `ℓ-suc ℓ₀`{.Agda} である。
+**構成** (`∀[]-syntax`{.Agda} `∃̃[]-syntax`{.Agda}) 量化は、命題のレベル `ℓ`{.Agda} の型を範囲とする。`Ω♯⁺ ℓ₀`{.Agda} では、これは `hProp ℓ₀`{.Agda} 自身が属するレベル `ℓ-suc ℓ₀`{.Agda} である。
 
 - `∀[]-syntax`{.Agda} は全称量化、すなわち依存関数型であり、`nullΠ`{.Agda} によって零化命題である。
 - `∃̃[]-syntax`{.Agda} は依存対型の層化存在量化である。選言と同じく、レベル `ℓ-max ℓ (ℓ-suc ℓ₀)`{.Agda} にある。
@@ -1425,11 +1457,11 @@ The connectives take the precedences of logic: negation binds most tightly, then
 ```
 
 <!--en-->
-Each form of quantification has two notations: `∀[ x ] P`{.Agda} leaves the type of `x`{.Agda} to inference, and `∀[ x ∶ X ] P`{.Agda} states it. The second form is the same function under another name.
+Each form of quantification has two notations: `∀[ x ] P`{.Agda} leaves the type of `x`{.Agda} to inference, and `∀[ x ∶ X ] P`{.Agda} states it. A syntax declaration attaches one notation to one name, so the second notation needs the same function under a second name.
 <!--zh-->
-每种量化有两种记法：`∀[ x ] P`{.Agda} 让 Agda 推断 `x`{.Agda} 的类型，`∀[ x ∶ X ] P`{.Agda} 则写明这个类型。第二种形式是换了名字的同一个函数。
+每种量化有两种记法：`∀[ x ] P`{.Agda} 让 Agda 推断 `x`{.Agda} 的类型，`∀[ x ∶ X ] P`{.Agda} 则写明这个类型。一条 syntax 声明只能把一种记法附加到一个名字上，所以第二种记法需要换一个名字的同一个函数。
 <!--ja-->
-各量化には二つの記法がある。`∀[ x ] P`{.Agda} は `x`{.Agda} の型を推論に任せ、`∀[ x ∶ X ] P`{.Agda} はそれを明示する。型を明示する記法は、同じ関数に別の名前を付けたものである。
+各量化には二つの記法がある。`∀[ x ] P`{.Agda} は `x`{.Agda} の型を推論に任せ、`∀[ x ∶ X ] P`{.Agda} はそれを明示する。一つの syntax 宣言は一つの名前に一つの記法しか付けられないので、型を明示する記法には、同じ関数に別の名前を付けたものが必要である。
 <!--/-->
 
 ```agda
@@ -1460,21 +1492,21 @@ syntax 宣言は、基礎語彙が `Σ[∶]-syntax`{.Agda} に対して行うの
 <!--en-->
 ## Recap
 
-We took the irrefutable propositions of a level as tests (`isIrrefutable`{.Agda}). The propositions that pass every test are the null propositions (`isNull`{.Agda}, `hProp♯`{.Agda}). Every stable proposition is null (`stable→null`{.Agda}), null propositions are closed under the type formers whose evidence is a function or a pair, namely dependent functions, products, functions, the unit and empty types and refutations (`nullΠ`{.Agda}, `null×`{.Agda}, `null→`{.Agda}, `null⊤`{.Agda}, `null⊥`{.Agda}, `null¬`{.Agda}), and they glue along tests (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). The types in which every family indexed by a test glues to exactly one element are the sheaves (`isSheaf`{.Agda}, `glueSheaf`{.Agda}, `sepSheaf`{.Agda}, `isSheafFrom`{.Agda}). They are closed under dependent functions and under restriction by null predicates (`isSheafΠ`{.Agda}, `isSheafΣnull`{.Agda}), the null propositions form one (`isSheafHProp♯`{.Agda}), and for propositions the two notions agree (`null→isSheaf`{.Agda}, `isSheaf→null`{.Agda}). The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) reflects sums and Σ types, which record a choice, into the null propositions and eliminates into every null proposition. With no assumption, a case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), and a unique element of a sheaf is extracted from its sheaf existential (`extract`{.Agda}). The truth values one level up and the small truth values (`Ω♯⁺`{.Agda}, `Ω♯`{.Agda}) carry the connectives of `Connectives`{.Agda}, each the reflection of a type former into the null propositions. Thus null propositions answer the first opening question, the sheaf existential the second, and gluing in sheaves the third: classical reasoning lives among the null propositions and the sheaves.
+We took the irrefutable propositions of a level as tests (`isIrrefutable`{.Agda}). The propositions that pass every test are the null propositions (`isNull`{.Agda}, `hProp♯`{.Agda}). Every stable proposition is null (`stable→null`{.Agda}). Null propositions are closed under the type formers whose evidence is a function or a pair, namely dependent functions, products, functions, the unit and empty types and refutations (`nullΠ`{.Agda}, `null×`{.Agda}, `null→`{.Agda}, `null⊤`{.Agda}, `null⊥`{.Agda}, `null¬`{.Agda}), and they glue along tests (`glueHProp♯`{.Agda}, `sepHProp♯`{.Agda}). The types in which every family indexed by a test glues to exactly one element are the sheaves (`isSheaf`{.Agda}, `glueSheaf`{.Agda}, `sepSheaf`{.Agda}, `isSheafFrom`{.Agda}). The null propositions form a sheaf (`isSheafHProp♯`{.Agda}), sheaves are closed under dependent functions (`isSheafΠ`{.Agda}), for propositions the two notions agree (`null→isSheaf`{.Agda}, `isSheaf→null`{.Agda}), and restricting a sheaf by a null predicate gives a sheaf (`isSheafΣnull`{.Agda}). The sheaf existential (`∥_∥♯[_]`{.Agda}, `rec♯`{.Agda}) reflects sums and Σ types, which record a choice, into the null propositions. With no assumption, a case distinction on any proposition produces data in a sheaf (`caseSheaf`{.Agda}), the universe of sheaves is a sheaf (`isSheaf𝔅`{.Agda}), and a unique element of a sheaf is extracted from its sheaf existential (`extract`{.Agda}). The truth values one level up and the small truth values (`Ω♯⁺`{.Agda}, `Ω♯`{.Agda}) carry the connectives of `Connectives`{.Agda}: type formers that keep nullness, and the sheaf existential of a sum or a Σ type. Thus the null propositions are those that can use an irrefutable hypothesis as if it were proved. The sheaf existential supplies a disjunction and an existential quantification among them, and gluing in a sheaf turns a case distinction on an undecided proposition into data. Classical reasoning takes place among the null propositions and the sheaves.
 
-The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition at level `ℓ₀`{.Agda} with `isIrrefutable ⟨ P ⟩`{.Agda}; dashed lines join it to the two notions it judges. The left column holds the propositions that pass every test, the right column the types that glue along every test, and the sign between the first two boxes marks their agreement for propositions. The rows give what the chapter defines, constructs and eliminates. In the figure, `⊤`{.Agda} to `∃̃[]-syntax`{.Agda} are the connectives of `Connectives`{.Agda}, and $\mathfrak{B}\,\ell_0\,\ell$ is the universe of sheaves.
+The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition at level `ℓ₀`{.Agda} with `isIrrefutable ⟨ P ⟩`{.Agda}; dashed lines join it to the two notions it judges. The left column holds the propositions that pass every test, the right column the types that glue along every test, and the sign between the first two boxes marks their agreement for propositions. The rows give what the chapter defines, constructs and eliminates. In the figure, the middle box on the left lists the type formers that keep nullness, the sheaf existential $\|X\|_\sharp[\ell_0]$ and the connectives built from them, and $\mathfrak{B}\,\ell_0\,\ell$ is the universe of sheaves.
 <!--zh-->
 ## 小结
 
-我们把一个等级上的不可反驳命题当作检验 (`isIrrefutable`{.Agda})。经得起每个检验的命题是零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})。每个稳定命题都是零化命题 (`stable→null`{.Agda})，零化命题对以函数或序对为证据的类型构造封闭，即依值函数、积、函数、单元类型、空类型与反驳 (`nullΠ`{.Agda}、`null×`{.Agda}、`null→`{.Agda}、`null⊤`{.Agda}、`null⊥`{.Agda}、`null¬`{.Agda})，并且可以沿检验粘合 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。以检验为索引的每个族都恰好粘合成一个元素的类型是[层]{.term-ref #sheaf} (`isSheaf`{.Agda}、`glueSheaf`{.Agda}、`sepSheaf`{.Agda}、`isSheafFrom`{.Agda})。[层]{.term-ref #sheaf}对依值函数以及按零化谓词的限制封闭 (`isSheafΠ`{.Agda}、`isSheafΣnull`{.Agda})，零化命题本身构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，对命题而言两个概念一致 (`null→isSheaf`{.Agda}、`isSheaf→null`{.Agda})。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 把记录了选择的和类型与 Σ 类型反射到零化命题之中，并可以消去到每个零化命题之中。无需任何假设，对任意命题分情形都能在[层]{.term-ref #sheaf}中产生数据 (`caseSheaf`{.Agda})，层宇宙是[层]{.term-ref #sheaf} (`isSheaf𝔅`{.Agda})，[层]{.term-ref #sheaf}中的唯一元素可以从它的层化存在量化中取出 (`extract`{.Agda})。高一级的真值与小真值 (`Ω♯⁺`{.Agda}、`Ω♯`{.Agda}) 都带有 `Connectives`{.Agda} 中的联结词，每个联结词都是某个类型构造到零化命题中的反射。因此，零化命题回答了开篇的第一个问题，层化存在量化回答了第二个问题，[层]{.term-ref #sheaf}中的粘合回答了第三个问题：经典推理住在零化命题与[层]{.term-ref #sheaf}之中。
+我们把一个等级上的不可反驳命题当作检验 (`isIrrefutable`{.Agda})。经得起每个检验的命题是零化命题 (`isNull`{.Agda}、`hProp♯`{.Agda})。每个稳定命题都是零化命题 (`stable→null`{.Agda})。零化命题对以函数或序对为证据的类型构造封闭，即依值函数、积、函数、单元类型、空类型与反驳 (`nullΠ`{.Agda}、`null×`{.Agda}、`null→`{.Agda}、`null⊤`{.Agda}、`null⊥`{.Agda}、`null¬`{.Agda})，并且可以沿检验粘合 (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。以检验为索引的每个族都恰好粘合成一个元素的类型是[层]{.term-ref #sheaf} (`isSheaf`{.Agda}、`glueSheaf`{.Agda}、`sepSheaf`{.Agda}、`isSheafFrom`{.Agda})。零化命题本身构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，[层]{.term-ref #sheaf}对依值函数封闭 (`isSheafΠ`{.Agda})，对命题而言两个概念一致 (`null→isSheaf`{.Agda}、`isSheaf→null`{.Agda})，把[层]{.term-ref #sheaf}限制到零化谓词上仍得到[层]{.term-ref #sheaf} (`isSheafΣnull`{.Agda})。层化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) 把记录了选择的和类型与 Σ 类型反射到零化命题之中。无需任何假设，对任意命题分情形都能在[层]{.term-ref #sheaf}中产生数据 (`caseSheaf`{.Agda})，层宇宙是[层]{.term-ref #sheaf} (`isSheaf𝔅`{.Agda})，[层]{.term-ref #sheaf}中的唯一元素可以从它的层化存在量化中取出 (`extract`{.Agda})。高一级的真值与小真值 (`Ω♯⁺`{.Agda}、`Ω♯`{.Agda}) 都带有 `Connectives`{.Agda} 中的联结词：保持零化性的类型构造，以及和类型或 Σ 类型的层化存在量化。因此，零化命题正是能把不可反驳的假设当作已证明的命题来使用的命题，层化存在量化在它们之中给出析取与存在量化，而[层]{.term-ref #sheaf}中的粘合把对未被判定的命题的分情形变成数据：经典推理在零化命题与[层]{.term-ref #sheaf}之中进行。
 
-下图汇总本章。顶部是一个检验 `P`{.Agda}，即等级 `ℓ₀`{.Agda} 上满足 `isIrrefutable ⟨ P ⟩`{.Agda} 的命题；虚线把它与它所检验的两个概念相连。左列是经得起每个检验的命题，右列是沿每个检验粘合的类型，前两个框之间的记号表示两者在命题上一致。各行依次是本章定义、构造与消去的东西。图中的 `⊤`{.Agda} 至 `∃̃[]-syntax`{.Agda} 是 `Connectives`{.Agda} 中的联结词，$\mathfrak{B}\,\ell_0\,\ell$ 是层宇宙。
+下图汇总本章。顶部是一个检验 `P`{.Agda}，即等级 `ℓ₀`{.Agda} 上满足 `isIrrefutable ⟨ P ⟩`{.Agda} 的命题；虚线把它与它所检验的两个概念相连。左列是经得起每个检验的命题，右列是沿每个检验粘合的类型，前两个框之间的记号表示两者在命题上一致。各行依次是本章定义、构造与消去的东西。图中的左列中间一框列出保持零化性的类型构造、层化存在量化 $\|X\|_\sharp[\ell_0]$ 以及由它们构成的联结词，$\mathfrak{B}\,\ell_0\,\ell$ 是层宇宙。
 <!--ja-->
 ## まとめ
 
-あるレベルの反論不能な命題を検査とみなした (`isIrrefutable`{.Agda})。すべての検査に通る命題が零化命題である (`isNull`{.Agda}、`hProp♯`{.Agda})。安定な命題はすべて零化命題であり (`stable→null`{.Agda})、零化命題は、証拠が関数または対である型の構成、すなわち依存関数、積、関数、単元型、空型、反駁について閉じ (`nullΠ`{.Agda}、`null×`{.Agda}、`null→`{.Agda}、`null⊤`{.Agda}、`null⊥`{.Agda}、`null¬`{.Agda})、検査に沿って貼り合わせられる (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。検査で添字付けられたどの族もちょうど一つの元に貼り合わさる型が層である (`isSheaf`{.Agda}、`glueSheaf`{.Agda}、`sepSheaf`{.Agda}、`isSheafFrom`{.Agda})。層は依存関数と零化命題の述語による制限について閉じ (`isSheafΠ`{.Agda}、`isSheafΣnull`{.Agda})、零化命題そのものが層をなし (`isSheafHProp♯`{.Agda})、命題については二つの概念は一致する (`null→isSheaf`{.Agda}、`isSheaf→null`{.Agda})。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は選択を記録する直和型と Σ 型を零化命題の中へ反射し、すべての零化命題へ除去できる。仮定なしに、任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層であり (`isSheaf𝔅`{.Agda})、層の一意な元はその層化存在量化から取り出せる (`extract`{.Agda})。一つ上の真理値と小さな真理値 (`Ω♯⁺`{.Agda}、`Ω♯`{.Agda}) は `Connectives`{.Agda} の結合子をもち、各結合子は型の構成の零化命題への反射である。したがって、零化命題が冒頭の第一の問いに、層化存在量化が第二の問いに、層の中での貼り合わせが第三の問いに答える。古典的推論は零化命題と層の中で行われる。
+あるレベルの反論不能な命題を検査とみなした (`isIrrefutable`{.Agda})。すべての検査に通る命題が零化命題である (`isNull`{.Agda}、`hProp♯`{.Agda})。安定な命題はすべて零化命題である (`stable→null`{.Agda})。零化命題は、証拠が関数または対である型の構成、すなわち依存関数、積、関数、単元型、空型、反駁について閉じ (`nullΠ`{.Agda}、`null×`{.Agda}、`null→`{.Agda}、`null⊤`{.Agda}、`null⊥`{.Agda}、`null¬`{.Agda})、検査に沿って貼り合わせられる (`glueHProp♯`{.Agda}、`sepHProp♯`{.Agda})。検査で添字付けられたどの族もちょうど一つの元に貼り合わさる型が層である (`isSheaf`{.Agda}、`glueSheaf`{.Agda}、`sepSheaf`{.Agda}、`isSheafFrom`{.Agda})。零化命題そのものが層をなし (`isSheafHProp♯`{.Agda})、層は依存関数について閉じ (`isSheafΠ`{.Agda})、命題については二つの概念は一致し (`null→isSheaf`{.Agda}、`isSheaf→null`{.Agda})、層を零化命題の述語で制限したものは層である (`isSheafΣnull`{.Agda})。層化存在量化 (`∥_∥♯[_]`{.Agda}、`rec♯`{.Agda}) は選択を記録する直和型と Σ 型を零化命題の中へ反射する。仮定なしに、任意の命題についての場合分けは層の中にデータを作り (`caseSheaf`{.Agda})、層の宇宙は層であり (`isSheaf𝔅`{.Agda})、層の一意な元はその層化存在量化から取り出せる (`extract`{.Agda})。一つ上の真理値と小さな真理値 (`Ω♯⁺`{.Agda}、`Ω♯`{.Agda}) は `Connectives`{.Agda} の結合子をもつ。それらは零化性を保つ型の構成と、直和型や Σ 型の層化存在量化である。したがって、零化命題とは反論不能な仮定を証明済みの命題として使える命題であり、層化存在量化はその中で選言と存在量化を与え、層の中での貼り合わせは判定されていない命題についての場合分けをデータに変える。古典的推論は零化命題と層の中で行われる。
 
-次の図は本章をまとめたものである。上端は検査 `P`{.Agda}、すなわち `isIrrefutable ⟨ P ⟩`{.Agda} を満たすレベル `ℓ₀`{.Agda} の命題であり、破線がそれを、それが検査する二つの概念と結ぶ。左の列はすべての検査に通る命題、右の列はすべての検査に沿って貼り合わさる型であり、最初の二つの枠の間の記号は、命題については両者が一致することを表す。各行は、本章が定義し、構成し、除去するものである。図中の `⊤`{.Agda} から `∃̃[]-syntax`{.Agda} は `Connectives`{.Agda} の結合子であり、$\mathfrak{B}\,\ell_0\,\ell$ は層の宇宙である。
+次の図は本章をまとめたものである。上端は検査 `P`{.Agda}、すなわち `isIrrefutable ⟨ P ⟩`{.Agda} を満たすレベル `ℓ₀`{.Agda} の命題であり、破線がそれを、それが検査する二つの概念と結ぶ。左の列はすべての検査に通る命題、右の列はすべての検査に沿って貼り合わさる型であり、最初の二つの枠の間の記号は、命題については両者が一致することを表す。各行は、本章が定義し、構成し、除去するものである。図中の左側中段の枠は、零化性を保つ型の構成、層化存在量化 $\|X\|_\sharp[\ell_0]$、それらから作られる結合子を挙げる。$\mathfrak{B}\,\ell_0\,\ell$ は層の宇宙である。
 <!--/-->
 
 <figure class="book-diagram" id="fig-dns-summary" aria-describedby="fig-dns-summary-caption">
@@ -1500,7 +1532,7 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <!--ja-->
 <span class="factorization-label" style="left:55.5263%;top:6.1538%">検査：反論不能な命題</span>
 <!--/-->
-<span class="factorization-label" style="left:55.5263%;top:10.5769%">$P : \operatorname{hProp}\,\ell_0,\quad \neg\,\neg\,P$</span>
+<span class="factorization-label" style="left:55.5263%;top:10.5769%">$P : \operatorname{hProp}\,\ell_0,\quad \operatorname{isIrrefutable}\,\langle P\rangle$</span>
 <!--en-->
 <span class="factorization-label" style="left:33.5526%;top:24.0385%">propositions that pass every test</span>
 <!--zh-->
@@ -1562,7 +1594,7 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <!--ja-->
 <span class="factorization-label" style="left:33.5526%;top:51.3462%">零化命題の論理</span>
 <!--/-->
-<span class="factorization-label" style="left:33.5526%;top:55.1923%">$\scriptstyle \Pi\ \ \times\ \ \to\ \ \top\ \ \bot\ \ \neg$</span>
+<span class="factorization-label" style="left:33.5526%;top:55.1923%">$\scriptstyle \Pi\ \ \times\ \ \to\ \ \top^{*}\ \ \bot^{*}\ \ {-}{\to}\bot_0$</span>
 <span class="factorization-label" style="left:33.5526%;top:59.6154%">$\|X\|_\sharp[\ell_0]$</span>
 <!--en-->
 <span class="factorization-label" style="left:33.5526%;top:64.0385%"><small>⊤ ⊥ ∧ ∨̃ ⇒ ¬ ∀ ∃̃</small></span>
@@ -1629,7 +1661,7 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <!--ja-->
 <span class="factorization-label" style="left:50%;top:4.5374%">検査：反論不能な命題</span>
 <!--/-->
-<span class="factorization-label" style="left:50%;top:7.8292%">$P : \operatorname{hProp}\,\ell_0,\quad \neg\,\neg\,P$</span>
+<span class="factorization-label" style="left:50%;top:7.8292%">$P : \operatorname{hProp}\,\ell_0,\quad \operatorname{isIrrefutable}\,\langle P\rangle$</span>
 <!--en-->
 <span class="factorization-label" style="left:25.5882%;top:18.1495%">propositions</span>
 <!--zh-->
@@ -1685,7 +1717,7 @@ The figure collects the chapter. At the top is a test `P`{.Agda}, a proposition 
 <!--ja-->
 <span class="factorization-label" style="left:25.5882%;top:53.8256%">論理</span>
 <!--/-->
-<span class="factorization-label" style="left:25.5882%;top:56.6726%">$\scriptstyle \Pi\ \times\ \to\ \top\ \bot\ \neg$</span>
+<span class="factorization-label" style="left:25.5882%;top:56.6726%">$\scriptstyle \Pi\ \times\ \to\ \top^{*}\ \bot^{*}\ {-}{\to}\bot_0$</span>
 <span class="factorization-label" style="left:25.5882%;top:59.9644%">$\|X\|_\sharp[\ell_0]$</span>
 <!--en-->
 <span class="factorization-label" style="left:25.5882%;top:63.2562%"><small>∧ ∨̃ ⇒ ¬ ∀ ∃̃</small></span>

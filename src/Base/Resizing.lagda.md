@@ -56,49 +56,49 @@ For example, suppose we define a proposition `R`{.Agda} by saying that every `Q 
 <!--/-->
 
 <!--en-->
-The preceding chapter showed which classical reasoning is free and left two things that are not: external excluded middle, and extraction one level up. This chapter places both among the resizing principles. We ask three questions of a universe of truth values, for all propositions and for the stable ones:
+Such a lower representative is a small copy in the sense of the preceding chapter, which decided propositions one level up through their small copies with no assumption. That chapter also left two things that are not free: external excluded middle, and extraction one level up. Both become questions about a type of truth values. We ask three of them, once for all propositions and once for the stable ones:
 
 - Is it the two-element type?
-- Does it stay the same one level up, that is, is the lift from level `ℓ`{.Agda} to level `ℓ-suc ℓ`{.Agda} an equivalence?
+- Is it invariant one level up, that is, is the lift from level `ℓ`{.Agda} to level `ℓ-suc ℓ`{.Agda} an equivalence?
 - Is it small, that is, equivalent to a type at its own level?
 
-The first question is external excluded middle, which the preceding chapter answered with `bit`{.Agda} and `bit♯`{.Agda}. This chapter states the principles that answer yes to the other two. For invariance they are [propositional resizing]{.term-ref #propositional-resizing} and [stable resizing]{.term-ref #stable-resizing}, with [null resizing]{.term-ref #null-resizing} between them; for smallness they are [Ω-resizing]{.term-ref #omega-resizing} and [Ω♯-resizing]{.term-ref #omega-not-not-resizing}. Excluded middle implies each principle of its row. The invariance principles then turn out to be statements about objects: they say which sets are sheaves one level up, which is exactly when extraction one level up holds. The book's assumption is one principle of each kind: the [description principle]{.term-ref #description-principle}, that the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} is a sheaf one level up, and [Ω♯-resizing]{.term-ref #omega-not-not-resizing}.
+The preceding chapter answered the first question with `bit`{.Agda} and `bit♯`{.Agda}: it is external excluded middle. This chapter states the principles that answer yes to the other two. For invariance they are [propositional resizing]{.term-ref #propositional-resizing} and [stable resizing]{.term-ref #stable-resizing}, with [null resizing]{.term-ref #null-resizing} between them; for smallness they are [Ω-resizing]{.term-ref #omega-resizing} and [Ω♯-resizing]{.term-ref #omega-not-not-resizing}. We then show that excluded middle implies each of them, and read the invariance principles as conditions on objects: they say which h-sets are sheaves one level up, and for an h-set with stable identity this is exactly extraction one level up. The principles fill a grid, in which the book assumes one principle of each kind: the [description principle]{.term-ref #description-principle}, that the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} is a sheaf one level up, and [Ω♯-resizing]{.term-ref #omega-not-not-resizing}.
 <!--zh-->
-上一章说明了哪些经典推理是免费的，并留下两件不免费的事：外部排中律，以及高一级的提取。本章把这两件事放到降级原理之中。对一个真值宇宙，无论取所有命题还是只取稳定命题，我们都问三个问题：
+这样的低等级代表，就是上一章意义下的小副本：借助它，高一级的命题无需假设就能判定。上一章还留下两件不免费的事：外部排中律，以及高一级的提取。两者都化为关于真值类型的问题。我们先对所有命题、再对稳定命题，各问三个问题：
 
 - 它是否就是二元类型？
 - 抬一级之后它是否不变，即从等级 `ℓ`{.Agda} 到等级 `ℓ-suc ℓ`{.Agda} 的抬升是否是等价？
 - 它是否是小的，即是否等价于它自身等级上的一个类型？
 
-第一个问题就是外部排中律，上一章已借 `bit`{.Agda} 与 `bit♯`{.Agda} 回答。本章陈述对另外两个问题回答「是」的原理。关于不变的是[命题降级]{.term-ref #propositional-resizing}与[稳定命题降级]{.term-ref #stable-resizing}，两者之间还有[零化命题降级]{.term-ref #null-resizing}；关于小的是 [Ω 降级]{.term-ref #omega-resizing}与 [Ω♯ 降级]{.term-ref #omega-not-not-resizing}。排中律蕴涵它所在那一行的每条原理。随后可以看到，不变性原理其实是关于对象的陈述：它们说明哪些集合是高一级的层，而这恰好就是高一级的提取成立之时。本书的假设是每类各一条原理：[描述原理]{.term-ref #description-principle}，即[累积层级]{.term-ref #cumulative-hierarchy}是高一级的层，以及 [Ω♯ 降级]{.term-ref #omega-not-not-resizing}。
+上一章借 `bit`{.Agda} 与 `bit♯`{.Agda} 回答了第一个问题：它就是外部排中律。本章陈述对另外两个问题回答「是」的原理。关于不变性的是[命题降级]{.term-ref #propositional-resizing}与[稳定命题降级]{.term-ref #stable-resizing}，两者之间还有[零化命题降级]{.term-ref #null-resizing}；关于小性的是 [Ω 降级]{.term-ref #omega-resizing}与 [Ω♯ 降级]{.term-ref #omega-not-not-resizing}。接着证明排中律蕴涵其中每一条，再把不变性原理读作关于对象的条件：它们说明哪些 h-集合是高一级的层，而对有稳定相等的 h-集合，这恰好就是高一级的提取。这些原理排成一个格局，本书在其中每类各假设一条：[描述原理]{.term-ref #description-principle}，即[累积层级]{.term-ref #cumulative-hierarchy}是高一级的层，以及 [Ω♯ 降级]{.term-ref #omega-not-not-resizing}。
 <!--ja-->
-前章は、どの古典的推論が無償であるかを示し、無償でない二つのこと、すなわち外部の排中律と一つ上のレベルでの抽出を残した。本章はその二つをリサイズの原理の間に位置づける。真理値の宇宙について、すべての命題をとる場合と安定な命題だけをとる場合のそれぞれに、三つの問いを立てる。
+このような下位の代表は、前章の意味での小さな複製であり、それを通せば一つ上のレベルの命題を仮定なしに判定できる。前章はまた、無償でない二つのこと、すなわち外部の排中律と一つ上のレベルでの抽出を残した。どちらも真理値の型についての問いになる。すべての命題をとる場合と安定な命題だけをとる場合のそれぞれに、三つの問いを立てる。
 
 - それは二元型か。
-- 一つ上のレベルでも変わらないか。すなわち、レベル `ℓ`{.Agda} からレベル `ℓ-suc ℓ`{.Agda} への持ち上げは同値か。
+- 一つ上のレベルで不変か。すなわち、レベル `ℓ`{.Agda} からレベル `ℓ-suc ℓ`{.Agda} への持ち上げは同値か。
 - それは小さいか。すなわち、自分のレベルの型と同値か。
 
-第一の問いは外部の排中律であり、前章で `bit`{.Agda} と `bit♯`{.Agda} によって答えた。本章は、残る二つの問いに「はい」と答える原理を述べる。不変性については[命題リサイズ]{.term-ref #propositional-resizing}と[安定命題リサイズ]{.term-ref #stable-resizing}があり、その間に[零化命題リサイズ]{.term-ref #null-resizing}がある。小ささについては [Ω リサイズ]{.term-ref #omega-resizing}と [Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}がある。排中律は、その行のそれぞれの原理を含意する。続いて、不変性の原理が実は対象についての主張であることがわかる。それらはどの集合が一つ上のレベルの層であるかを述べ、それはちょうど一つ上のレベルでの抽出が成り立つときである。本書の仮定は各種類から一つずつの原理である。[累積階層]{.term-ref #cumulative-hierarchy}が一つ上のレベルの層であるという[記述原理]{.term-ref #description-principle}と、[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}である。
+前章は第一の問いに `bit`{.Agda} と `bit♯`{.Agda} によって答えた。それは外部の排中律である。本章は、残る二つの問いに「はい」と答える原理を述べる。不変性については[命題リサイズ]{.term-ref #propositional-resizing}と[安定命題リサイズ]{.term-ref #stable-resizing}があり、その間に[零化命題リサイズ]{.term-ref #null-resizing}がある。小ささについては [Ω リサイズ]{.term-ref #omega-resizing}と [Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}がある。続いて、排中律がそのそれぞれを含意することを示し、不変性の原理を対象についての条件として読む。それらはどの h-集合が一つ上のレベルの層であるかを述べ、安定な相等をもつ h-集合については、これはちょうど一つ上のレベルでの抽出である。これらの原理は一つの表を埋め、本書はその中から各種類一つずつの原理を仮定する。[累積階層]{.term-ref #cumulative-hierarchy}が一つ上のレベルの層であるという[記述原理]{.term-ref #description-principle}と、[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}である。
 <!--/-->
 
 <!--en-->
 ## Essentially small types
 
-The preceding chapter measured the size of one proposition by its small copy (`hasSize`{.Agda}). The size of a whole type is measured in the same way. The universes of propositions below are types one level above their members, and the question is whether they have a copy one level down.
+A small copy (`hasSize`{.Agda}) measures the size of one proposition. The universes of propositions studied below are types one level above their members, and we ask whether such a type, as a whole, has a copy at the level of its members.
 
-**Definition** (`isEssSmall`{.Agda}) A type at level `ℓ-suc ℓ`{.Agda} is essentially small when it is equivalent to a type at level `ℓ`{.Agda}.
+**Definition** (`isEssSmall`{.Agda}) For a type `A : Type (ℓ-suc ℓ)`{.Agda}, the type `isEssSmall A`{.Agda} pairs a type `X : Type ℓ`{.Agda} with an equivalence `X ≃ A`{.Agda}. When it has an element, `A`{.Agda} is called **essentially small**.
 <!--zh-->
 ## 本质上小的类型
 
-上一章用小副本 (`hasSize`{.Agda}) 度量单个命题的尺寸。整个类型的尺寸也以同样的方式度量。下面的命题宇宙都是比其成员高一个等级的类型，问题在于它们在低一级是否有副本。
+小副本 (`hasSize`{.Agda}) 度量单个命题的尺寸。下面研究的命题宇宙都是比其成员高一级的类型；我们要问，这样的类型作为整体，能否在其成员的等级上有副本。
 
-**定义** (`isEssSmall`{.Agda}) 等级 `ℓ-suc ℓ`{.Agda} 上的类型若等价于等级 `ℓ`{.Agda} 上的类型，就称它本质上是小的。
+**定义** (`isEssSmall`{.Agda}) 给定类型 `A : Type (ℓ-suc ℓ)`{.Agda}，类型 `isEssSmall A`{.Agda} 由类型 `X : Type ℓ`{.Agda} 与等价 `X ≃ A`{.Agda} 配对而成。它有元素时，称 `A`{.Agda} 是**本质上小的**。
 <!--ja-->
 ## 本質的に小さな型
 
-前章は、一つの命題の大きさをその小さな複製 (`hasSize`{.Agda}) によって測った。型全体の大きさも同じように測る。以下の命題の宇宙はどれもその成員より一つ上のレベルの型であり、問題はそれらが一つ下のレベルに複製をもつかどうかである。
+小さな複製 (`hasSize`{.Agda}) は一つの命題の大きさを測る。以下で調べる命題の宇宙は、どれもその成員より一つ上のレベルの型である。そのような型が全体として、成員のレベルに複製をもつかどうかを問う。
 
-**定義** (`isEssSmall`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の型は、レベル `ℓ`{.Agda} の型と同値であるとき、本質的に小さいという。
+**定義** (`isEssSmall`{.Agda}) 型 `A : Type (ℓ-suc ℓ)`{.Agda} に対し、型 `isEssSmall A`{.Agda} は型 `X : Type ℓ`{.Agda} と同値 `X ≃ A`{.Agda} の対からなる。これが元をもつとき、`A`{.Agda} を**本質的に小さな**型と呼ぶ。
 <!--/-->
 
 ```agda
@@ -107,11 +107,17 @@ isEssSmall {ℓ} A = Σ[ X ∶ Type ℓ ] (X ≃ A)
 ```
 
 <!--en-->
-**Lemma** (`isPropIsEssSmall`{.Agda}) Being essentially small is a proposition. Two small copies are equivalent through `A`{.Agda}; univalence turns that equivalence into a path, and `ua→`{.Agda} shows that the two equivalences to `A`{.Agda} agree along it.
+The pair records a chosen copy. Can two choices differ?
+
+**Lemma** (`isPropIsEssSmall`{.Agda}) Being essentially small is a proposition: any two small copies of `A`{.Agda}, together with their equivalences, are equal.
 <!--zh-->
-**引理** (`isPropIsEssSmall`{.Agda}) 本质上是小的这一性质是命题。两个小副本经由 `A`{.Agda} 等价；泛等性把这个等价变成路径，`ua→`{.Agda} 则说明两个到 `A`{.Agda} 的等价沿这条路径一致。
+这个对记录了选定的副本。两种选择会不同吗？
+
+**引理** (`isPropIsEssSmall`{.Agda}) 本质上是小的这一性质是命题：`A`{.Agda} 的任意两个小副本连同各自的等价都相等。
 <!--ja-->
-**補題** (`isPropIsEssSmall`{.Agda}) 本質的に小さいことは命題である。二つの小さな複製は `A`{.Agda} を通して同値である。[一価性]{.term-ref #univalence}がその同値をパスに変え、`ua→`{.Agda} は `A`{.Agda} への二つの同値がそのパスに沿って一致することを示す。
+この対は選んだ複製を記録している。二つの選び方は異なりうるだろうか。
+
+**補題** (`isPropIsEssSmall`{.Agda}) 本質的に小さいことは命題である。`A`{.Agda} の任意の二つの小さな複製は、それぞれの同値も含めて等しい。
 <!--/-->
 
 ```agda
@@ -123,11 +129,11 @@ isPropIsEssSmall : ∀ {ℓ} (A : Type (ℓ-suc ℓ)) → isProp (isEssSmall A)
 ```
 
 <!--en-->
-The first components are identified by `ua`{.Agda} applied to the composite of the two equivalences. For the second components, `equivPathP`{.Agda} reduces the claim to a pointwise statement, which `ua→`{.Agda} proves from the section law of `e'`{.Agda}.
+**Proof** Let two small copies `(X , e)`{.Agda} and `(X' , e')`{.Agda} be given. They are equivalent through `A`{.Agda}, by the composite `compEquiv e (invEquiv e')`{.Agda}, and univalence turns this equivalence into a path `ua (compEquiv e (invEquiv e'))`{.Agda} from `X`{.Agda} to `X'`{.Agda}. This identifies the first components. Along this path, the two equivalences agree as soon as their maps do (`equivPathP`{.Agda}), and `ua→`{.Agda} reduces this to a pointwise equation. For each `s : X`{.Agda}, the goal becomes that `equivFun e s`{.Agda} equals `equivFun e' (invEq e' (equivFun e s))`{.Agda}, which is the section law `secEq e'`{.Agda} read backwards.
 <!--zh-->
-第一分量由 `ua`{.Agda} 作用于两个等价的复合而被等同。对于第二分量，`equivPathP`{.Agda} 把论断化归为逐点的陈述，`ua→`{.Agda} 再由 `e'`{.Agda} 的截面律证明它。
+**证明** 给定两个小副本 `(X , e)`{.Agda} 与 `(X' , e')`{.Agda}。它们经由 `A`{.Agda} 的复合 `compEquiv e (invEquiv e')`{.Agda} 等价，泛等性把这个等价变成从 `X`{.Agda} 到 `X'`{.Agda} 的路径 `ua (compEquiv e (invEquiv e'))`{.Agda}，从而等同第一分量。沿这条路径，两个等价只要映射一致就一致 (`equivPathP`{.Agda})，`ua→`{.Agda} 再把这一点化为逐点的等式。对每个 `s : X`{.Agda}，目标化为 `equivFun e s`{.Agda} 等于 `equivFun e' (invEq e' (equivFun e s))`{.Agda}，这正是反过来读的截面律 `secEq e'`{.Agda}。
 <!--ja-->
-第一成分は、二つの同値の合成に `ua`{.Agda} を適用して同一視される。第二成分については、`equivPathP`{.Agda} が主張を各点での主張に帰着させ、`ua→`{.Agda} が `e'`{.Agda} の切断則からそれを証明する。
+**証明** 二つの小さな複製 `(X , e)`{.Agda} と `(X' , e')`{.Agda} が与えられたとする。それらは `A`{.Agda} を通して合成 `compEquiv e (invEquiv e')`{.Agda} により同値であり、[一価性]{.term-ref #univalence}がこの同値を `X`{.Agda} から `X'`{.Agda} へのパス `ua (compEquiv e (invEquiv e'))`{.Agda} に変える。これで第一成分が同一視される。このパスに沿って、二つの同値は写像が一致すれば一致し (`equivPathP`{.Agda})、`ua→`{.Agda} がこれを各点の等式に帰着させる。各 `s : X`{.Agda} について、ゴールは `equivFun e s`{.Agda} が `equivFun e' (invEq e' (equivFun e s))`{.Agda} に等しいことになる。これは切断則 `secEq e'`{.Agda} を逆向きに読んだものである。
 <!--/-->
 
 ```agda
@@ -138,30 +144,30 @@ isPropIsEssSmall A (X , e) (X' , e') =
 <!--en-->
 ## The chain of truth values
 
-Two rows of truth values are compared, all propositions and the stable ones. In each row the Booleans map to the truth values at level `ℓ`{.Agda}, by `bit`{.Agda} and `bit♯`{.Agda} of the preceding chapter, and these lift to the truth values at level `ℓ-suc ℓ`{.Agda}. The stable propositions at level `ℓ-suc ℓ`{.Agda} are `Ω♯ (ℓ-suc ℓ)`{.Agda}: at its own level a null proposition is stable (`null→stable`{.Agda}), and conversely every stable proposition is null. They are the truth values of the stable reading.
+The three questions concern two rows of truth values, all propositions and the stable ones. In each row the Booleans map to the truth values at level `ℓ`{.Agda}, by `bit`{.Agda} and `bit♯`{.Agda} of the preceding chapter, and these lift to the truth values at level `ℓ-suc ℓ`{.Agda}. In the second row the target is `Ω♯ (ℓ-suc ℓ)`{.Agda}, the truth values of the stable reading: tested at their own level, the null propositions are exactly the stable ones (`null→stable`{.Agda} and its converse).
 
-**Construction** (`liftHProp`{.Agda} `liftΩ♯`{.Agda}) The two lifts of the chain:
+**Construction** (`liftHProp`{.Agda} `liftΩ♯`{.Agda}) For a level `ℓ`{.Agda}, the two lifts copy a truth value at level `ℓ`{.Agda} to level `ℓ-suc ℓ`{.Agda} by `Lift`{.Agda}.
 
-- `liftHProp`{.Agda} lifts a proposition at level `ℓ`{.Agda} to level `ℓ-suc ℓ`{.Agda} by `Lift`{.Agda};
-- `liftΩ♯`{.Agda} lifts a small truth value `Q`{.Agda} in the same way, and the lift is null at its own level. Under an irrefutable `P`{.Agda} with a map `f`{.Agda} into the lift, `Q`{.Agda} itself is irrefutable, since a refutation of `Q`{.Agda} composed with `f`{.Agda} refutes `P`{.Agda}; the nullness of `Q`{.Agda}, applied to `Q`{.Agda}, then proves `Q`{.Agda}.
+- `liftHProp`{.Agda} lifts a proposition, with the propositionhood certificate `isOfHLevelLift 1 ⟨ Q ⟩isProp`{.Agda}.
+- `liftΩ♯`{.Agda} lifts a small truth value `Q`{.Agda} in the same way, and the lift is null at its own level. Let an irrefutable `P`{.Agda} and a map `f`{.Agda} from `⟨ P ⟩`{.Agda} into the lift be given. Then `Q`{.Agda} is irrefutable, since a refutation of `Q`{.Agda}, composed with `f`{.Agda} and `lower`{.Agda}, refutes `P`{.Agda}. The nullness of `Q`{.Agda}, applied to `Q`{.Agda} itself and the identity map, then proves `Q`{.Agda}.
 <!--zh-->
 ## 真值的链
 
-我们比较两行真值：所有命题与稳定命题。在每一行中，布尔值经上一章的 `bit`{.Agda} 与 `bit♯`{.Agda} 映到等级 `ℓ`{.Agda} 上的真值，这些真值再抬升到等级 `ℓ-suc ℓ`{.Agda} 上的真值。等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题是 `Ω♯ (ℓ-suc ℓ)`{.Agda}：在自身等级上，零化命题是稳定的 (`null→stable`{.Agda})，反过来每个稳定命题都是零化命题。它们就是稳定读法的真值。
+这三个问题涉及两行真值：所有命题与稳定命题。在每一行中，布尔值经上一章的 `bit`{.Agda} 与 `bit♯`{.Agda} 映到等级 `ℓ`{.Agda} 上的真值，这些真值再抬升到等级 `ℓ-suc ℓ`{.Agda} 上的真值。第二行的终点是 `Ω♯ (ℓ-suc ℓ)`{.Agda}，即稳定读法的真值：在自身等级上接受检验时，零化命题恰好就是稳定命题 (`null→stable`{.Agda} 及其逆)。
 
-**构造** (`liftHProp`{.Agda} `liftΩ♯`{.Agda}) 链上的两个抬升：
+**构造** (`liftHProp`{.Agda} `liftΩ♯`{.Agda}) 给定等级 `ℓ`{.Agda}，两个抬升都用 `Lift`{.Agda} 把等级 `ℓ`{.Agda} 上的真值复制到等级 `ℓ-suc ℓ`{.Agda}。
 
-- `liftHProp`{.Agda} 用 `Lift`{.Agda} 把等级 `ℓ`{.Agda} 上的命题抬升到等级 `ℓ-suc ℓ`{.Agda}；
-- `liftΩ♯`{.Agda} 以同样的方式抬升小真值 `Q`{.Agda}，抬升后在自身等级上是零化的。设 `P`{.Agda} 不可反驳，并有映到抬升的映射 `f`{.Agda}，则 `Q`{.Agda} 本身不可反驳，因为 `Q`{.Agda} 的反驳与 `f`{.Agda} 复合后就反驳了 `P`{.Agda}；于是把 `Q`{.Agda} 的零化性作用于 `Q`{.Agda} 便证明了 `Q`{.Agda}。
+- `liftHProp`{.Agda} 抬升命题，命题性证书是 `isOfHLevelLift 1 ⟨ Q ⟩isProp`{.Agda}。
+- `liftΩ♯`{.Agda} 以同样的方式抬升小真值 `Q`{.Agda}，抬升后在自身等级上是零化的。给定不可反驳的 `P`{.Agda}，以及从 `⟨ P ⟩`{.Agda} 到抬升的映射 `f`{.Agda}。这时 `Q`{.Agda} 不可反驳，因为 `Q`{.Agda} 的反驳与 `f`{.Agda} 及 `lower`{.Agda} 复合后就反驳了 `P`{.Agda}。于是把 `Q`{.Agda} 的零化性作用于 `Q`{.Agda} 本身与恒等映射，便证明了 `Q`{.Agda}。
 <!--ja-->
 ## 真理値の鎖
 
-すべての命題と安定な命題という、真理値の二つの行を比べる。各行で、ブール値は前章の `bit`{.Agda} と `bit♯`{.Agda} によってレベル `ℓ`{.Agda} の真理値へ写り、それらはレベル `ℓ-suc ℓ`{.Agda} の真理値へ持ち上がる。レベル `ℓ-suc ℓ`{.Agda} の安定な命題は `Ω♯ (ℓ-suc ℓ)`{.Agda} である。自分のレベルでは零化命題は安定であり (`null→stable`{.Agda})、逆に安定な命題はすべて零化命題だからである。これらが安定な読み方の真理値である。
+三つの問いは、すべての命題と安定な命題という真理値の二つの行にかかわる。各行で、ブール値は前章の `bit`{.Agda} と `bit♯`{.Agda} によってレベル `ℓ`{.Agda} の真理値へ写り、それらはレベル `ℓ-suc ℓ`{.Agda} の真理値へ持ち上がる。第二の行の行き先は、安定な読み方の真理値 `Ω♯ (ℓ-suc ℓ)`{.Agda} である。自分のレベルで検査すると、零化命題はちょうど安定な命題である (`null→stable`{.Agda} とその逆)。
 
-**構成** (`liftHProp`{.Agda} `liftΩ♯`{.Agda}) 鎖の二つの持ち上げ。
+**構成** (`liftHProp`{.Agda} `liftΩ♯`{.Agda}) レベル `ℓ`{.Agda} に対し、二つの持ち上げはどちらも `Lift`{.Agda} によってレベル `ℓ`{.Agda} の真理値をレベル `ℓ-suc ℓ`{.Agda} へ複製する。
 
-- `liftHProp`{.Agda} は、レベル `ℓ`{.Agda} の命題を `Lift`{.Agda} によってレベル `ℓ-suc ℓ`{.Agda} へ持ち上げる。
-- `liftΩ♯`{.Agda} は小さな真理値 `Q`{.Agda} を同じように持ち上げ、その持ち上げは自分のレベルで零化命題である。反論不能な `P`{.Agda} と持ち上げへの写像 `f`{.Agda} が与えられたとき、`Q`{.Agda} そのものが反論不能である。`Q`{.Agda} の反駁を `f`{.Agda} と合成すると `P`{.Agda} の反駁になるからである。そこで `Q`{.Agda} の零化性を `Q`{.Agda} に適用すれば `Q`{.Agda} が証明される。
+- `liftHProp`{.Agda} は命題を持ち上げる。命題性の証明書は `isOfHLevelLift 1 ⟨ Q ⟩isProp`{.Agda} である。
+- `liftΩ♯`{.Agda} は小さな真理値 `Q`{.Agda} を同じように持ち上げ、その持ち上げは自分のレベルで零化命題である。反論不能な `P`{.Agda} と、`⟨ P ⟩`{.Agda} から持ち上げへの写像 `f`{.Agda} が与えられたとする。このとき `Q`{.Agda} は反論不能である。`Q`{.Agda} の反駁を `f`{.Agda} と `lower`{.Agda} に合成すると `P`{.Agda} の反駁になるからである。そこで `Q`{.Agda} の零化性を `Q`{.Agda} 自身と恒等写像に適用すれば、`Q`{.Agda} が証明される。
 <!--/-->
 
 ```agda
@@ -174,17 +180,17 @@ liftΩ♯ {ℓ} (Q , n) = (Lift {ℓ} {ℓ-suc ℓ} ⟨ Q ⟩ , isOfHLevelLift 1
 ```
 
 <!--en-->
-For each row, the three questions of this chapter ask whether the map from the Booleans is an equivalence (the preceding chapter: `LEM`{.Agda} and `WLEM`{.Agda}), whether the lift is an equivalence, and whether the middle type, `hProp ℓ`{.Agda} or `Ω♯ ℓ`{.Agda}, is equivalent to a type at level `ℓ`{.Agda}.
+In each row the three questions become questions about the chain: whether the map from the Booleans is an equivalence (`LEM`{.Agda} and `WLEM`{.Agda} in the preceding chapter), whether the lift is an equivalence, and whether the middle type, `hProp ℓ`{.Agda} or `Ω♯ ℓ`{.Agda}, is equivalent to a type at level `ℓ`{.Agda}.
 
-In the figure, the rows are all propositions and the stable ones, and the columns are the Booleans, level $\ell$ and level $\ell+1$, where $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The horizontal arrows are `bit`{.Agda}, `bit♯`{.Agda}, `liftHProp`{.Agda} and `liftΩ♯`{.Agda}; below each arrow is the principle that holds exactly when it is an equivalence. The vertical arrows forget the proof of nullness, and each middle type carries the principle that makes it essentially small. The first column was settled in the preceding chapter; the rest of this chapter proves the other labels.
+In the figure, the rows are all propositions and the stable ones, and the columns are the Booleans, level $\ell$ and level $\ell+1$, where $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The horizontal arrows are `bit`{.Agda}, `bit♯`{.Agda}, `liftHProp`{.Agda} and `liftΩ♯`{.Agda}; below each arrow is the principle that holds exactly when it is an equivalence. The vertical arrows forget the proof of nullness, and each middle type carries the principle stating that it is essentially small. The first column was settled in the preceding chapter; the rest of this chapter proves the other labels.
 <!--zh-->
-对每一行，本章的三个问题分别问：来自布尔值的映射是否为等价 (上一章：`LEM`{.Agda} 与 `WLEM`{.Agda})，抬升是否为等价，以及中间的类型 `hProp ℓ`{.Agda} 或 `Ω♯ ℓ`{.Agda} 是否等价于等级 `ℓ`{.Agda} 上的一个类型。
+在每一行中，三个问题都成为关于这条链的问题：来自布尔值的映射是否为等价 (上一章的 `LEM`{.Agda} 与 `WLEM`{.Agda})，抬升是否为等价，以及中间的类型 `hProp ℓ`{.Agda} 或 `Ω♯ ℓ`{.Agda} 是否等价于等级 `ℓ`{.Agda} 上的一个类型。
 
-图中的两行是所有命题与稳定命题，三列是布尔值、等级 $\ell$ 与等级 $\ell+1$，其中 $\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。横向箭头是 `bit`{.Agda}、`bit♯`{.Agda}、`liftHProp`{.Agda} 与 `liftΩ♯`{.Agda}；每个箭头下方写着恰好在它是等价时成立的原理。纵向箭头忘掉零化性的证明，中间的每个类型旁写着使它本质上小的原理。第一列已在上一章解决；本章其余部分证明其他标注。
+图中的两行是所有命题与稳定命题，三列是布尔值、等级 $\ell$ 与等级 $\ell+1$，其中 $\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。横向箭头是 `bit`{.Agda}、`bit♯`{.Agda}、`liftHProp`{.Agda} 与 `liftΩ♯`{.Agda}；每个箭头下方写着恰好在它是等价时成立的原理。纵向箭头忘掉零化性的证明，中间的每个类型旁写着断言它本质上小的原理。第一列已在上一章解决；本章其余部分证明其他标注。
 <!--ja-->
-各行について、本章の三つの問いは、ブール値からの写像が同値であるか (前章の `LEM`{.Agda} と `WLEM`{.Agda})、持ち上げが同値であるか、そして中央の型 `hProp ℓ`{.Agda} あるいは `Ω♯ ℓ`{.Agda} がレベル `ℓ`{.Agda} の型と同値であるかを問う。
+各行で、三つの問いは鎖についての問いになる。ブール値からの写像が同値であるか (前章の `LEM`{.Agda} と `WLEM`{.Agda})、持ち上げが同値であるか、そして中央の型 `hProp ℓ`{.Agda} あるいは `Ω♯ ℓ`{.Agda} がレベル `ℓ`{.Agda} の型と同値であるかである。
 
-図中の二つの行はすべての命題と安定な命題であり、三つの列はブール値、レベル $\ell$、レベル $\ell+1$ である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。横の矢印は `bit`{.Agda}、`bit♯`{.Agda}、`liftHProp`{.Agda}、`liftΩ♯`{.Agda} であり、各矢印の下には、それが同値であるときにちょうど成り立つ原理を書く。縦の矢印は零化性の証明を忘れ、中央の各型には、それを本質的に小さくする原理を添える。第一の列は前章で決着しており、本章の残りが他の書き込みを証明する。
+図中の二つの行はすべての命題と安定な命題であり、三つの列はブール値、レベル $\ell$、レベル $\ell+1$ である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。横の矢印は `bit`{.Agda}、`bit♯`{.Agda}、`liftHProp`{.Agda}、`liftΩ♯`{.Agda} であり、各矢印の下には、それが同値であるときにちょうど成り立つ原理を書く。縦の矢印は零化性の証明を忘れ、中央の各型には、それが本質的に小さいことを述べる原理を添える。第一の列は前章で決着しており、本章の残りが他の書き込みを証明する。
 <!--/-->
 
 <figure class="book-diagram" id="fig-truth-value-chain" aria-describedby="fig-truth-value-chain-caption">
@@ -359,21 +365,21 @@ Three questions of a type of truth values: is it the Booleans, is it invariant o
 <!--en-->
 ## Invariance one level up
 
-The lift of all propositions is an equivalence exactly when every proposition one level up has a copy at level `ℓ`{.Agda}.
+When is the lift `liftHProp`{.Agda} of all propositions an equivalence? Its inverse would send each proposition one level up to a proposition at level `ℓ`{.Agda} with the same content, so every proposition one level up needs a small copy.
 
-**Definition** (`PropResizing`{.Agda}) [Propositional resizing]{.term-intro #propositional-resizing} at level `ℓ`{.Agda} gives every proposition at level `ℓ-suc ℓ`{.Agda} a small copy at level `ℓ`{.Agda}.
+**Definition** (`PropResizing`{.Agda}) For a level `ℓ`{.Agda}, `PropResizing ℓ`{.Agda} gives every proposition `A : hProp (ℓ-suc ℓ)`{.Agda} a small copy `hasSize ℓ A`{.Agda}. This principle is called [propositional resizing]{.term-intro #propositional-resizing} at level `ℓ`{.Agda}.
 <!--zh-->
 ## 抬一级的不变性
 
-所有命题的抬升是等价，恰好当高一级的每个命题都在等级 `ℓ`{.Agda} 上有副本。
+所有命题的抬升 `liftHProp`{.Agda} 何时是等价？它的逆必须把高一级的每个命题送到等级 `ℓ`{.Agda} 上内容相同的命题，所以高一级的每个命题都需要小副本。
 
-**定义** (`PropResizing`{.Agda}) 等级 `ℓ`{.Agda} 上的[命题降级]{.term-intro #propositional-resizing}为等级 `ℓ-suc ℓ`{.Agda} 上的每个命题提供等级 `ℓ`{.Agda} 上的小副本。
+**定义** (`PropResizing`{.Agda}) 给定等级 `ℓ`{.Agda}，`PropResizing ℓ`{.Agda} 为每个命题 `A : hProp (ℓ-suc ℓ)`{.Agda} 提供小副本 `hasSize ℓ A`{.Agda}。这条原理称为等级 `ℓ`{.Agda} 上的[命题降级]{.term-intro #propositional-resizing}。
 <!--ja-->
 ## 一つ上のレベルでの不変性
 
-すべての命題の持ち上げが同値であるのは、ちょうど一つ上のレベルのすべての命題がレベル `ℓ`{.Agda} に複製をもつときである。
+すべての命題の持ち上げ `liftHProp`{.Agda} は、いつ同値になるだろうか。その逆は、一つ上のレベルの各命題を、内容が同じレベル `ℓ`{.Agda} の命題に送らなければならない。したがって、一つ上のレベルのすべての命題に小さな複製が必要である。
 
-**定義** (`PropResizing`{.Agda}) レベル `ℓ`{.Agda} の[命題リサイズ]{.term-intro #propositional-resizing}は、レベル `ℓ-suc ℓ`{.Agda} のすべての命題にレベル `ℓ`{.Agda} の小さな複製を与える。
+**定義** (`PropResizing`{.Agda}) レベル `ℓ`{.Agda} に対し、`PropResizing ℓ`{.Agda} はすべての命題 `A : hProp (ℓ-suc ℓ)`{.Agda} に小さな複製 `hasSize ℓ A`{.Agda} を与える。この原理をレベル `ℓ`{.Agda} の[命題リサイズ]{.term-intro #propositional-resizing}と呼ぶ。
 <!--/-->
 
 ```agda
@@ -382,27 +388,38 @@ PropResizing ℓ = (A : hProp (ℓ-suc ℓ)) → hasSize ℓ A
 ```
 
 <!--en-->
-**Lemma** (`PropResizing→isEquivLiftHProp`{.Agda}) Under propositional resizing, `liftHProp`{.Agda} is an equivalence. Its inverse sends a proposition `A`{.Agda} to its small copy `pr A .fst`{.Agda}.
+**Lemma** (`PropResizing→isEquivLiftHProp`{.Agda}) Under propositional resizing, `liftHProp`{.Agda} is an equivalence.
 <!--zh-->
-**引理** (`PropResizing→isEquivLiftHProp`{.Agda}) 在命题降级之下，`liftHProp`{.Agda} 是等价。它的逆把命题 `A`{.Agda} 送到它的小副本 `pr A .fst`{.Agda}。
+**引理** (`PropResizing→isEquivLiftHProp`{.Agda}) 在命题降级之下，`liftHProp`{.Agda} 是等价。
 <!--ja-->
-**補題** (`PropResizing→isEquivLiftHProp`{.Agda}) 命題リサイズのもとで、`liftHProp`{.Agda} は同値である。その逆は命題 `A`{.Agda} をその小さな複製 `pr A .fst`{.Agda} に送る。
+**補題** (`PropResizing→isEquivLiftHProp`{.Agda}) 命題リサイズのもとで、`liftHProp`{.Agda} は同値である。
 <!--/-->
 
 ```agda
 open import Cubical.Foundations.Equiv using ( isEquiv; secEq; invEquiv; propBiimpl→Equiv )
 
 PropResizing→isEquivLiftHProp : ∀ {ℓ} → PropResizing ℓ → isEquiv (liftHProp {ℓ})
+```
+
+<!--en-->
+**Proof** Let `pr`{.Agda} be given. The inverse sends a proposition `A`{.Agda} to its small copy `pr A .fst`{.Agda}, and `isoToEquiv`{.Agda} turns the two maps into an equivalence once the two round-trip laws `up-down`{.Agda} and `down-up`{.Agda} hold.
+<!--zh-->
+**证明** 给定 `pr`{.Agda}。逆映射把命题 `A`{.Agda} 送到它的小副本 `pr A .fst`{.Agda}；只要两条往返律 `up-down`{.Agda} 与 `down-up`{.Agda} 成立，`isoToEquiv`{.Agda} 就把这两个映射变成等价。
+<!--ja-->
+**証明** `pr`{.Agda} が与えられたとする。逆写像は命題 `A`{.Agda} をその小さな複製 `pr A .fst`{.Agda} に送る。二つの往復則 `up-down`{.Agda} と `down-up`{.Agda} が成り立てば、`isoToEquiv`{.Agda} がこの二つの写像を同値にする。
+<!--/-->
+
+```agda
 PropResizing→isEquivLiftHProp {ℓ} pr = isoToEquiv (iso liftHProp (λ A → pr A .fst) up-down down-up) .snd
   where
 ```
 
 <!--en-->
-Both round trips are logical equivalences read off the equivalence supplied by `pr`{.Agda} and the maps `lift`{.Agda} and `lower`{.Agda}; `⇔toPath`{.Agda} turns them into paths of propositions.
+Each round-trip law is a path between propositions, so by `⇔toPath`{.Agda} it suffices to give maps in both directions. They come from the equivalence `pr A .snd`{.Agda} between `A`{.Agda} and its copy, together with `lift`{.Agda} and `lower`{.Agda}: `up-down`{.Agda} compares the lifted copy of `A`{.Agda} with `A`{.Agda}, and `down-up`{.Agda} compares the copy of a lifted `Q`{.Agda} with `Q`{.Agda}.
 <!--zh-->
-两个往返都是逻辑等价，可以从 `pr`{.Agda} 提供的等价以及映射 `lift`{.Agda} 与 `lower`{.Agda} 读出；`⇔toPath`{.Agda} 把它们变成命题之间的路径。
+每条往返律都是命题之间的路径，所以由 `⇔toPath`{.Agda}，只需给出两个方向的映射。它们来自 `A`{.Agda} 与其副本之间的等价 `pr A .snd`{.Agda}，以及 `lift`{.Agda} 与 `lower`{.Agda}：`up-down`{.Agda} 比较 `A`{.Agda} 的副本抬升后与 `A`{.Agda}，`down-up`{.Agda} 比较抬升后的 `Q`{.Agda} 的副本与 `Q`{.Agda}。
 <!--ja-->
-二つの往復はどちらも論理的同値であり、`pr`{.Agda} の与える同値と写像 `lift`{.Agda}、`lower`{.Agda} から読み取れる。`⇔toPath`{.Agda} がそれらを命題の間のパスに変える。
+各往復則は命題の間のパスなので、`⇔toPath`{.Agda} により両方向の写像を与えればよい。それらは `A`{.Agda} とその複製の間の同値 `pr A .snd`{.Agda} と、`lift`{.Agda}、`lower`{.Agda} から得られる。`up-down`{.Agda} は `A`{.Agda} の複製を持ち上げたものと `A`{.Agda} を比べ、`down-up`{.Agda} は持ち上げた `Q`{.Agda} の複製と `Q`{.Agda} を比べる。
 <!--/-->
 
 ```agda
@@ -414,26 +431,37 @@ Both round trips are logical equivalences read off the equivalence supplied by `
 ```
 
 <!--en-->
-**Lemma** (`isEquivLiftHProp→PropResizing`{.Agda}) Conversely, if `liftHProp`{.Agda} is an equivalence, propositional resizing holds. For a proposition `A`{.Agda} at level `ℓ-suc ℓ`{.Agda}, the inverse gives a proposition `Q`{.Agda} at level `ℓ`{.Agda} together with a path `p`{.Agda} from the lift of `Q`{.Agda} to `A`{.Agda}, and `Q`{.Agda} is the copy. A proof of `A`{.Agda} is transported back along `p`{.Agda} and lowered, and a proof of the copy is lifted and transported forward.
+**Lemma** (`isEquivLiftHProp→PropResizing`{.Agda}) Conversely, if `liftHProp`{.Agda} is an equivalence, propositional resizing holds.
 <!--zh-->
-**引理** (`isEquivLiftHProp→PropResizing`{.Agda}) 反过来，若 `liftHProp`{.Agda} 是等价，则命题降级成立。对等级 `ℓ-suc ℓ`{.Agda} 上的命题 `A`{.Agda}，逆映射给出等级 `ℓ`{.Agda} 上的命题 `Q`{.Agda}，以及从 `Q`{.Agda} 的抬升到 `A`{.Agda} 的路径 `p`{.Agda}；`Q`{.Agda} 就是副本。`A`{.Agda} 的证明沿 `p`{.Agda} 反向搬运后再降下来，副本的证明则先抬升，再沿 `p`{.Agda} 正向搬运。
+**引理** (`isEquivLiftHProp→PropResizing`{.Agda}) 反过来，若 `liftHProp`{.Agda} 是等价，则命题降级成立。
 <!--ja-->
-**補題** (`isEquivLiftHProp→PropResizing`{.Agda}) 逆に、`liftHProp`{.Agda} が同値であれば命題リサイズが成り立つ。レベル `ℓ-suc ℓ`{.Agda} の命題 `A`{.Agda} について、逆写像はレベル `ℓ`{.Agda} の命題 `Q`{.Agda} と、`Q`{.Agda} の持ち上げから `A`{.Agda} へのパス `p`{.Agda} を与え、`Q`{.Agda} が複製である。`A`{.Agda} の証明は `p`{.Agda} に沿って逆向きに運んでから下ろし、複製の証明は持ち上げてから `p`{.Agda} に沿って順向きに運ぶ。
+**補題** (`isEquivLiftHProp→PropResizing`{.Agda}) 逆に、`liftHProp`{.Agda} が同値であれば命題リサイズが成り立つ。
 <!--/-->
 
 ```agda
 isEquivLiftHProp→PropResizing : ∀ {ℓ} → isEquiv (liftHProp {ℓ}) → PropResizing ℓ
+```
+
+<!--en-->
+**Proof** Let `h`{.Agda} say that `liftHProp`{.Agda} is an equivalence, and fix a proposition `A`{.Agda} at level `ℓ-suc ℓ`{.Agda}. Its preimage `Q`{.Agda} at level `ℓ`{.Agda} is the copy, and a path `p`{.Agda} leads from the lift of `Q`{.Agda} to `A`{.Agda}. Both are propositions, so `propBiimpl→Equiv`{.Agda} needs only maps in both directions. A proof of `A`{.Agda} is transported back along `p`{.Agda} and lowered; a proof of `Q`{.Agda} is lifted and transported forward.
+<!--zh-->
+**证明** 设 `h`{.Agda} 说明 `liftHProp`{.Agda} 是等价，并固定等级 `ℓ-suc ℓ`{.Agda} 上的命题 `A`{.Agda}。它在等级 `ℓ`{.Agda} 上的原像 `Q`{.Agda} 就是副本，并有从 `Q`{.Agda} 的抬升到 `A`{.Agda} 的路径 `p`{.Agda}。两者都是命题，所以 `propBiimpl→Equiv`{.Agda} 只需两个方向的映射。`A`{.Agda} 的证明先沿 `p`{.Agda} 反向搬运，再降下来；`Q`{.Agda} 的证明先抬升，再沿 `p`{.Agda} 正向搬运。
+<!--ja-->
+**証明** `h`{.Agda} が `liftHProp`{.Agda} は同値であることを述べるとし、レベル `ℓ-suc ℓ`{.Agda} の命題 `A`{.Agda} を固定する。そのレベル `ℓ`{.Agda} の逆像 `Q`{.Agda} が複製であり、パス `p`{.Agda} が `Q`{.Agda} の持ち上げから `A`{.Agda} へ至る。どちらも命題なので、`propBiimpl→Equiv`{.Agda} には両方向の写像を与えればよい。`A`{.Agda} の証明は `p`{.Agda} に沿って逆向きに運んでから下ろし、`Q`{.Agda} の証明は持ち上げてから `p`{.Agda} に沿って順向きに運ぶ。
+<!--/-->
+
+```agda
 isEquivLiftHProp→PropResizing {ℓ} h A = Q , propBiimpl→Equiv ⟨ A ⟩isProp ⟨ Q ⟩isProp
     (λ a → lower (subst ⟨_⟩ (sym p) a)) (λ q → subst ⟨_⟩ p (lift q))
   where
 ```
 
 <!--en-->
-Here `Q`{.Agda} is the preimage and `p`{.Agda} the path given by `secEq`{.Agda}.
+The preimage `Q`{.Agda} is given by the inverse `invEq`{.Agda}, and the path `p`{.Agda} by the section law `secEq`{.Agda}.
 <!--zh-->
-这里 `Q`{.Agda} 是原像，`p`{.Agda} 是 `secEq`{.Agda} 给出的路径。
+原像 `Q`{.Agda} 由逆映射 `invEq`{.Agda} 给出，路径 `p`{.Agda} 由截面律 `secEq`{.Agda} 给出。
 <!--ja-->
-ここで `Q`{.Agda} は逆像、`p`{.Agda} は `secEq`{.Agda} が与えるパスである。
+逆像 `Q`{.Agda} は逆写像 `invEq`{.Agda} が与え、パス `p`{.Agda} は切断則 `secEq`{.Agda} が与える。
 <!--/-->
 
 ```agda
@@ -457,17 +485,17 @@ PropResizing↔isEquivLiftHProp = PropResizing→isEquivLiftHProp , isEquivLiftH
 ```
 
 <!--en-->
-The truth values of set theory need copies only of some propositions one level up. A weaker principle asks only for the propositions at level `ℓ-suc ℓ`{.Agda} that are null for the irrefutable propositions at level `ℓ`{.Agda}, tested one level below.
+Set theory needs copies only of its truth values. These are the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} of the stable reading, and the propositions of their strong form, which constructions provide: the propositions at level `ℓ-suc ℓ`{.Agda} that are null for the irrefutable propositions at level `ℓ`{.Agda}. A weaker principle asks for copies of the strong form only.
 
-**Definition** (`NullResizing`{.Agda}) [Null resizing]{.term-intro #null-resizing} at level `ℓ`{.Agda} gives every null proposition at level `ℓ-suc ℓ`{.Agda} an equivalent proposition at level `ℓ`{.Agda}.
+**Definition** (`NullResizing`{.Agda}) For a level `ℓ`{.Agda}, `NullResizing ℓ`{.Agda} gives every proposition `A : hProp (ℓ-suc ℓ)`{.Agda} that is null for level `ℓ`{.Agda} a small copy at level `ℓ`{.Agda}. This principle is called [null resizing]{.term-intro #null-resizing} at level `ℓ`{.Agda}.
 <!--zh-->
-集合论的真值只需要高一级的部分命题的副本。一条较弱的原理只对等级 `ℓ-suc ℓ`{.Agda} 上、相对于等级 `ℓ`{.Agda} 的不可反驳命题为零化的命题要求副本，这些命题在低一级接受检验。
+集合论只需要它的真值的副本。这些真值是稳定读法中的稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，以及由构造给出的强形式中的命题，即等级 `ℓ-suc ℓ`{.Agda} 上相对于等级 `ℓ`{.Agda} 的不可反驳命题为零化的命题。一条较弱的原理只要求强形式中的命题有副本。
 
-**定义** (`NullResizing`{.Agda}) 等级 `ℓ`{.Agda} 上的[零化命题降级]{.term-intro #null-resizing}为等级 `ℓ-suc ℓ`{.Agda} 上的每个零化命题提供等级 `ℓ`{.Agda} 上的一个等价命题。
+**定义** (`NullResizing`{.Agda}) 给定等级 `ℓ`{.Agda}，`NullResizing ℓ`{.Agda} 为每个相对于等级 `ℓ`{.Agda} 为零化的命题 `A : hProp (ℓ-suc ℓ)`{.Agda} 提供等级 `ℓ`{.Agda} 上的小副本。这条原理称为等级 `ℓ`{.Agda} 上的[零化命题降级]{.term-intro #null-resizing}。
 <!--ja-->
-集合論の真理値に必要なのは、一つ上のレベルの命題の一部の複製だけである。より弱い原理は、レベル `ℓ-suc ℓ`{.Agda} の命題のうち、レベル `ℓ`{.Agda} の反論不能な命題に関して零化命題であるもの、すなわち一つ下のレベルで検査されるものだけに複製を求める。
+集合論に必要なのは、その真理値の複製だけである。真理値は、安定な読み方の安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} と、構成が与える強い形の命題、すなわちレベル `ℓ-suc ℓ`{.Agda} の命題でレベル `ℓ`{.Agda} の反論不能な命題に関して零化命題であるものである。より弱い原理は、強い形の命題だけに複製を求める。
 
-**定義** (`NullResizing`{.Agda}) レベル `ℓ`{.Agda} の[零化命題リサイズ]{.term-intro #null-resizing}は、レベル `ℓ-suc ℓ`{.Agda} のすべての零化命題に、レベル `ℓ`{.Agda} の同値な命題を与える。
+**定義** (`NullResizing`{.Agda}) レベル `ℓ`{.Agda} に対し、`NullResizing ℓ`{.Agda} は、レベル `ℓ`{.Agda} に関して零化命題であるすべての命題 `A : hProp (ℓ-suc ℓ)`{.Agda} に、レベル `ℓ`{.Agda} の小さな複製を与える。この原理をレベル `ℓ`{.Agda} の[零化命題リサイズ]{.term-intro #null-resizing}と呼ぶ。
 <!--/-->
 
 ```agda
@@ -489,17 +517,17 @@ PropResizing→NullResizing pr A _ = pr A
 ```
 
 <!--en-->
-Testing the same propositions at their own level leaves fewer of them: the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}. The principle for them is null resizing with the irrefutable hypotheses moved up to the level of the propositions they test.
+Testing propositions at their own level leaves fewer of them: only the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} pass. The principle for them is null resizing with the irrefutable hypotheses moved up to the level of the propositions they test.
 
-**Definition** (`StableResizing`{.Agda}) [Stable resizing]{.term-intro #stable-resizing} at level `ℓ`{.Agda} gives every stable proposition at level `ℓ-suc ℓ`{.Agda}, presented as a proposition null for the irrefutable propositions at its own level, an equivalent proposition at level `ℓ`{.Agda}.
+**Definition** (`StableResizing`{.Agda}) For a level `ℓ`{.Agda}, `StableResizing ℓ`{.Agda} gives every proposition `A : hProp (ℓ-suc ℓ)`{.Agda} that is null for level `ℓ-suc ℓ`{.Agda}, that is, every stable proposition one level up, a small copy at level `ℓ`{.Agda}. This principle is called [stable resizing]{.term-intro #stable-resizing} at level `ℓ`{.Agda}.
 <!--zh-->
-在自身等级上检验同样的命题，剩下的就少了：稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}。关于它们的原理就是零化命题降级，只是把不可反驳的假设升到它们所检验的命题所在的等级。
+在自身等级上检验命题，通过的就少了：只剩稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}。关于它们的原理就是零化命题降级，只是把不可反驳的假设升到它们所检验的命题所在的等级。
 
-**定义** (`StableResizing`{.Agda}) 等级 `ℓ`{.Agda} 上的[稳定命题降级]{.term-intro #stable-resizing}为等级 `ℓ-suc ℓ`{.Agda} 上的每个稳定命题 (呈现为相对于自身等级的不可反驳命题为零化的命题) 提供等级 `ℓ`{.Agda} 上的一个等价命题。
+**定义** (`StableResizing`{.Agda}) 给定等级 `ℓ`{.Agda}，`StableResizing ℓ`{.Agda} 为每个相对于等级 `ℓ-suc ℓ`{.Agda} 为零化的命题 `A : hProp (ℓ-suc ℓ)`{.Agda}，即高一级的每个稳定命题，提供等级 `ℓ`{.Agda} 上的小副本。这条原理称为等级 `ℓ`{.Agda} 上的[稳定命题降级]{.term-intro #stable-resizing}。
 <!--ja-->
-同じ命題を自分のレベルで検査すると、残るものは少なくなる。安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} である。それについての原理は、反論不能な仮定を、それが検査する命題のレベルまで上げた零化命題リサイズである。
+命題を自分のレベルで検査すると、通るものは少なくなる。安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} だけが残る。それについての原理は、反論不能な仮定を、それが検査する命題のレベルまで上げた零化命題リサイズである。
 
-**定義** (`StableResizing`{.Agda}) レベル `ℓ`{.Agda} の[安定命題リサイズ]{.term-intro #stable-resizing}は、レベル `ℓ-suc ℓ`{.Agda} のすべての安定な命題 (自分のレベルの反論不能な命題に関する零化命題として提示されたもの) に、レベル `ℓ`{.Agda} の同値な命題を与える。
+**定義** (`StableResizing`{.Agda}) レベル `ℓ`{.Agda} に対し、`StableResizing ℓ`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} に関して零化命題であるすべての命題 `A : hProp (ℓ-suc ℓ)`{.Agda}、すなわち一つ上のレベルのすべての安定な命題に、レベル `ℓ`{.Agda} の小さな複製を与える。この原理をレベル `ℓ`{.Agda} の[安定命題リサイズ]{.term-intro #stable-resizing}と呼ぶ。
 <!--/-->
 
 ```agda
@@ -510,19 +538,30 @@ StableResizing ℓ = (A : hProp (ℓ-suc ℓ)) → isNull (ℓ-suc ℓ) A → ha
 <!--en-->
 A stable proposition one level up is also null for the tests at level `ℓ`{.Agda}, because an irrefutable proposition at level `ℓ`{.Agda} stays irrefutable when it is lifted.
 
-**Lemma** (`lowerNull`{.Agda}) A proposition that is null for the irrefutable propositions at level `ℓ-suc ℓ`{.Agda} is null for those at level `ℓ`{.Agda}. Given an irrefutable `P : hProp ℓ`{.Agda} and a map from `⟨ P ⟩`{.Agda} into `A`{.Agda}, the lift of `P`{.Agda} is irrefutable at level `ℓ-suc ℓ`{.Agda}, and composing with `lower`{.Agda} gives a map from the lift into `A`{.Agda}; the nullness of `A`{.Agda} at level `ℓ-suc ℓ`{.Agda} then proves `A`{.Agda}.
+**Lemma** (`lowerNull`{.Agda}) A proposition `A`{.Agda} that is null for level `ℓ-suc ℓ`{.Agda} is null for level `ℓ`{.Agda}.
 <!--zh-->
-高一级的稳定命题相对于等级 `ℓ`{.Agda} 上的检验也是零化的，因为等级 `ℓ`{.Agda} 上的不可反驳命题在升级之后仍然不可反驳。
+高一级的稳定命题相对于等级 `ℓ`{.Agda} 上的检验也是零化的，因为等级 `ℓ`{.Agda} 上的不可反驳命题在抬升之后仍然不可反驳。
 
-**引理** (`lowerNull`{.Agda}) 相对于等级 `ℓ-suc ℓ`{.Agda} 的不可反驳命题为零化的命题，相对于等级 `ℓ`{.Agda} 的不可反驳命题也是零化的。给定不可反驳的 `P : hProp ℓ`{.Agda} 以及从 `⟨ P ⟩`{.Agda} 到 `A`{.Agda} 的映射，`P`{.Agda} 的抬升在等级 `ℓ-suc ℓ`{.Agda} 上不可反驳，与 `lower`{.Agda} 复合便得到从这个抬升到 `A`{.Agda} 的映射；于是 `A`{.Agda} 在等级 `ℓ-suc ℓ`{.Agda} 上的零化性证明了 `A`{.Agda}。
+**引理** (`lowerNull`{.Agda}) 相对于等级 `ℓ-suc ℓ`{.Agda} 为零化的命题 `A`{.Agda}，相对于等级 `ℓ`{.Agda} 也是零化的。
 <!--ja-->
 一つ上のレベルの安定な命題は、レベル `ℓ`{.Agda} の検査に関しても零化命題である。レベル `ℓ`{.Agda} の反論不能な命題は、持ち上げても反論不能なままだからである。
 
-**補題** (`lowerNull`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} の反論不能な命題に関して零化命題であるものは、レベル `ℓ`{.Agda} の反論不能な命題に関しても零化命題である。反論不能な `P : hProp ℓ`{.Agda} と `⟨ P ⟩`{.Agda} から `A`{.Agda} への写像が与えられたとき、`P`{.Agda} の持ち上げはレベル `ℓ-suc ℓ`{.Agda} で反論不能であり、`lower`{.Agda} と合成すれば持ち上げから `A`{.Agda} への写像が得られる。そこで `A`{.Agda} のレベル `ℓ-suc ℓ`{.Agda} での零化性が `A`{.Agda} を証明する。
+**補題** (`lowerNull`{.Agda}) レベル `ℓ-suc ℓ`{.Agda} に関して零化命題である命題 `A`{.Agda} は、レベル `ℓ`{.Agda} に関しても零化命題である。
 <!--/-->
 
 ```agda
 lowerNull : ∀ {ℓ ℓa} (A : hProp ℓa) → isNull (ℓ-suc ℓ) A → isNull ℓ A
+```
+
+<!--en-->
+**Proof** Let an irrefutable `P : hProp ℓ`{.Agda}, with irrefutability `d`{.Agda}, and a map `f`{.Agda} from `⟨ P ⟩`{.Agda} into `A`{.Agda} be given. We test `A`{.Agda} with the lift of `P`{.Agda} to level `ℓ-suc ℓ`{.Agda}. The lift is irrefutable: a refutation `k`{.Agda} of it gives the refutation `λ p → k (lift p)`{.Agda} of `P`{.Agda}, which `d`{.Agda} excludes. Composing `f`{.Agda} with `lower`{.Agda} gives a map from the lift into `A`{.Agda}, so the nullness of `A`{.Agda} at level `ℓ-suc ℓ`{.Agda} proves `A`{.Agda}.
+<!--zh-->
+**证明** 给定不可反驳的 `P : hProp ℓ`{.Agda} 及其不可反驳性 `d`{.Agda}，以及从 `⟨ P ⟩`{.Agda} 到 `A`{.Agda} 的映射 `f`{.Agda}。我们用 `P`{.Agda} 抬升到等级 `ℓ-suc ℓ`{.Agda} 后的命题来检验 `A`{.Agda}。这个抬升不可反驳：它的反驳 `k`{.Agda} 给出 `P`{.Agda} 的反驳 `λ p → k (lift p)`{.Agda}，而 `d`{.Agda} 排除了这一点。`f`{.Agda} 与 `lower`{.Agda} 复合，得到从这个抬升到 `A`{.Agda} 的映射，于是 `A`{.Agda} 在等级 `ℓ-suc ℓ`{.Agda} 上的零化性证明了 `A`{.Agda}。
+<!--ja-->
+**証明** 反論不能な `P : hProp ℓ`{.Agda} とその反論不能性 `d`{.Agda}、そして `⟨ P ⟩`{.Agda} から `A`{.Agda} への写像 `f`{.Agda} が与えられたとする。`P`{.Agda} をレベル `ℓ-suc ℓ`{.Agda} へ持ち上げた命題で `A`{.Agda} を検査する。この持ち上げは反論不能である。その反駁 `k`{.Agda} は `P`{.Agda} の反駁 `λ p → k (lift p)`{.Agda} を与え、これは `d`{.Agda} が排除する。`f`{.Agda} を `lower`{.Agda} と合成すると持ち上げから `A`{.Agda} への写像が得られるので、`A`{.Agda} のレベル `ℓ-suc ℓ`{.Agda} での零化性が `A`{.Agda} を証明する。
+<!--/-->
+
+```agda
 lowerNull {ℓ} A nA P d f =
   nA (Lift {ℓ} {ℓ-suc ℓ} ⟨ P ⟩ , isOfHLevelLift 1 ⟨ P ⟩isProp) (λ k → d λ p → k (lift p)) λ q → f (lower q)
 ```
@@ -556,29 +595,40 @@ PropResizing→StableResizing pr A _ = pr A
 <!--en-->
 Stable resizing has the same characterization as propositional resizing, now through the lift `liftΩ♯`{.Agda}.
 
-**Lemma** (`StableResizing→isEquivLiftΩ♯`{.Agda}) Under stable resizing, `liftΩ♯`{.Agda} is an equivalence. Its inverse `down`{.Agda} sends a stable proposition `A`{.Agda} to its small copy `sr A nA .fst`{.Agda}. The copy is null at level `ℓ`{.Agda}: `lowerNull`{.Agda} moves the nullness of `A`{.Agda} down to level `ℓ`{.Agda}, and it passes along the equivalence.
+**Lemma** (`StableResizing→isEquivLiftΩ♯`{.Agda}) Under stable resizing, `liftΩ♯`{.Agda} is an equivalence.
 <!--zh-->
 稳定命题降级有与命题降级同样的刻画，只是现在经由抬升 `liftΩ♯`{.Agda}。
 
-**引理** (`StableResizing→isEquivLiftΩ♯`{.Agda}) 在稳定命题降级之下，`liftΩ♯`{.Agda} 是等价。它的逆 `down`{.Agda} 把稳定命题 `A`{.Agda} 送到它的小副本 `sr A nA .fst`{.Agda}。这个副本在等级 `ℓ`{.Agda} 上是零化的：`lowerNull`{.Agda} 把 `A`{.Agda} 的零化性降到等级 `ℓ`{.Agda}，零化性再沿等价传递。
+**引理** (`StableResizing→isEquivLiftΩ♯`{.Agda}) 在稳定命题降级之下，`liftΩ♯`{.Agda} 是等价。
 <!--ja-->
 安定命題リサイズにも命題リサイズと同じ特徴づけがある。今度は持ち上げ `liftΩ♯`{.Agda} を通す。
 
-**補題** (`StableResizing→isEquivLiftΩ♯`{.Agda}) 安定命題リサイズのもとでは、`liftΩ♯`{.Agda} は同値である。その逆 `down`{.Agda} は安定な命題 `A`{.Agda} をその小さな複製 `sr A nA .fst`{.Agda} に送る。この複製はレベル `ℓ`{.Agda} で零化命題である。`lowerNull`{.Agda} が `A`{.Agda} の零化性をレベル `ℓ`{.Agda} へ下げ、それが同値に沿って移る。
+**補題** (`StableResizing→isEquivLiftΩ♯`{.Agda}) 安定命題リサイズのもとでは、`liftΩ♯`{.Agda} は同値である。
 <!--/-->
 
 ```agda
 StableResizing→isEquivLiftΩ♯ : ∀ {ℓ} → StableResizing ℓ → isEquiv (liftΩ♯ {ℓ})
+```
+
+<!--en-->
+**Proof** Let `sr`{.Agda} be given. As for `liftHProp`{.Agda}, the inverse `down`{.Agda} sends a stable proposition `A`{.Agda} with nullness `nA`{.Agda} to its small copy `sr A nA .fst`{.Agda}, and `isoToEquiv`{.Agda} assembles the equivalence from the two round-trip laws. The copy must now also be a small truth value, null for level `ℓ`{.Agda}.
+<!--zh-->
+**证明** 给定 `sr`{.Agda}。与 `liftHProp`{.Agda} 的情形一样，逆映射 `down`{.Agda} 把带零化性 `nA`{.Agda} 的稳定命题 `A`{.Agda} 送到它的小副本 `sr A nA .fst`{.Agda}，`isoToEquiv`{.Agda} 再由两条往返律组装出等价。现在副本还必须是小真值，即相对于等级 `ℓ`{.Agda} 为零化。
+<!--ja-->
+**証明** `sr`{.Agda} が与えられたとする。`liftHProp`{.Agda} の場合と同じく、逆写像 `down`{.Agda} は零化性 `nA`{.Agda} をもつ安定な命題 `A`{.Agda} をその小さな複製 `sr A nA .fst`{.Agda} に送り、`isoToEquiv`{.Agda} が二つの往復則から同値を組み立てる。今度は複製が小さな真理値、すなわちレベル `ℓ`{.Agda} に関して零化命題でもなければならない。
+<!--/-->
+
+```agda
 StableResizing→isEquivLiftΩ♯ {ℓ} sr = isoToEquiv (iso liftΩ♯ down up-down down-up) .snd
   where
 ```
 
 <!--en-->
-The map `down`{.Agda} pairs the small copy with its nullness, here lowered first by `lowerNull`{.Agda}.
+The nullness of the copy comes from that of `A`{.Agda}. Given a test `P`{.Agda} and a map `f`{.Agda} into the copy, the inverse of the equivalence `sr A nA .snd`{.Agda} turns `f`{.Agda} into a map into `A`{.Agda}; `lowerNull`{.Agda} lets the nullness of `A`{.Agda} answer the test at level `ℓ`{.Agda}, and the forward map carries the proof of `A`{.Agda} back to the copy.
 <!--zh-->
-映射 `down`{.Agda} 把小副本与它的零化性配成一对，只是这里先用 `lowerNull`{.Agda} 降低零化性。
+副本的零化性来自 `A`{.Agda} 的零化性。给定检验 `P`{.Agda} 以及映到副本的映射 `f`{.Agda}，等价 `sr A nA .snd`{.Agda} 的逆把 `f`{.Agda} 变成映到 `A`{.Agda} 的映射；`lowerNull`{.Agda} 使 `A`{.Agda} 的零化性能回应等级 `ℓ`{.Agda} 上的检验，正向映射再把 `A`{.Agda} 的证明带回副本。
 <!--ja-->
-写像 `down`{.Agda} は小さな複製とその零化性を対にする。ここでは先に `lowerNull`{.Agda} で零化性を下げる。
+複製の零化性は `A`{.Agda} の零化性から得られる。検査 `P`{.Agda} と複製への写像 `f`{.Agda} が与えられると、同値 `sr A nA .snd`{.Agda} の逆が `f`{.Agda} を `A`{.Agda} への写像に変える。`lowerNull`{.Agda} によって `A`{.Agda} の零化性がレベル `ℓ`{.Agda} の検査に答え、順方向の写像が `A`{.Agda} の証明を複製へ戻す。
 <!--/-->
 
 ```agda
@@ -604,26 +654,37 @@ The two round trips are logical equivalences read off the equivalence supplied b
 ```
 
 <!--en-->
-**Lemma** (`isEquivLiftΩ♯→StableResizing`{.Agda}) Conversely, if `liftΩ♯`{.Agda} is an equivalence, stable resizing holds, by the argument of `isEquivLiftHProp→PropResizing`{.Agda}: the preimage of a stable proposition `A`{.Agda} is a small truth value whose proposition is a copy of `A`{.Agda}.
+**Lemma** (`isEquivLiftΩ♯→StableResizing`{.Agda}) Conversely, if `liftΩ♯`{.Agda} is an equivalence, stable resizing holds.
 <!--zh-->
-**引理** (`isEquivLiftΩ♯→StableResizing`{.Agda}) 反过来，若 `liftΩ♯`{.Agda} 是等价，则稳定命题降级成立，论证与 `isEquivLiftHProp→PropResizing`{.Agda} 相同：稳定命题 `A`{.Agda} 的原像是一个小真值，它的命题就是 `A`{.Agda} 的副本。
+**引理** (`isEquivLiftΩ♯→StableResizing`{.Agda}) 反过来，若 `liftΩ♯`{.Agda} 是等价，则稳定命题降级成立。
 <!--ja-->
-**補題** (`isEquivLiftΩ♯→StableResizing`{.Agda}) 逆に、`liftΩ♯`{.Agda} が同値であれば、`isEquivLiftHProp→PropResizing`{.Agda} と同じ議論によって安定命題リサイズが成り立つ。安定な命題 `A`{.Agda} の逆像は小さな真理値であり、その命題が `A`{.Agda} の複製である。
+**補題** (`isEquivLiftΩ♯→StableResizing`{.Agda}) 逆に、`liftΩ♯`{.Agda} が同値であれば安定命題リサイズが成り立つ。
 <!--/-->
 
 ```agda
 isEquivLiftΩ♯→StableResizing : ∀ {ℓ} → isEquiv (liftΩ♯ {ℓ}) → StableResizing ℓ
+```
+
+<!--en-->
+**Proof** The argument of `isEquivLiftHProp→PropResizing`{.Agda} applies. The preimage `T`{.Agda} of a stable proposition `A`{.Agda} with nullness `nA`{.Agda} is a small truth value, and its proposition `T .fst`{.Agda} is the copy of `A`{.Agda}. Proofs are transported along the path `p`{.Agda} from the lift of `T`{.Agda} to `(A , nA)`{.Agda}, now through the underlying types `⟨_⟩♯`{.Agda} of small truth values.
+<!--zh-->
+**证明** `isEquivLiftHProp→PropResizing`{.Agda} 的论证同样适用。带零化性 `nA`{.Agda} 的稳定命题 `A`{.Agda} 的原像 `T`{.Agda} 是小真值，它的命题 `T .fst`{.Agda} 就是 `A`{.Agda} 的副本。证明沿从 `T`{.Agda} 的抬升到 `(A , nA)`{.Agda} 的路径 `p`{.Agda} 搬运，现在经由小真值的底层类型 `⟨_⟩♯`{.Agda}。
+<!--ja-->
+**証明** `isEquivLiftHProp→PropResizing`{.Agda} の議論がそのまま使える。零化性 `nA`{.Agda} をもつ安定な命題 `A`{.Agda} の逆像 `T`{.Agda} は小さな真理値であり、その命題 `T .fst`{.Agda} が `A`{.Agda} の複製である。証明は `T`{.Agda} の持ち上げから `(A , nA)`{.Agda} へのパス `p`{.Agda} に沿って運ぶ。今度は小さな真理値の基礎型 `⟨_⟩♯`{.Agda} を通す。
+<!--/-->
+
+```agda
 isEquivLiftΩ♯→StableResizing {ℓ} h A nA = T .fst , propBiimpl→Equiv ⟨ A ⟩isProp ⟨ T .fst ⟩isProp
     (λ a → lower (subst ⟨_⟩♯ (sym p) a)) (λ t → subst ⟨_⟩♯ p (lift t))
   where
 ```
 
 <!--en-->
-As before, `T`{.Agda} is the preimage and `p`{.Agda} the path given by `secEq`{.Agda}.
+As before, `T`{.Agda} is given by the inverse `invEq`{.Agda} and `p`{.Agda} by the section law `secEq`{.Agda}.
 <!--zh-->
-与前面一样，`T`{.Agda} 是原像，`p`{.Agda} 是 `secEq`{.Agda} 给出的路径。
+与前面一样，`T`{.Agda} 由逆映射 `invEq`{.Agda} 给出，`p`{.Agda} 由截面律 `secEq`{.Agda} 给出。
 <!--ja-->
-前と同じく、`T`{.Agda} は逆像、`p`{.Agda} は `secEq`{.Agda} の与えるパスである。
+前と同じく、`T`{.Agda} は逆写像 `invEq`{.Agda} が与え、`p`{.Agda} は切断則 `secEq`{.Agda} が与える。
 <!--/-->
 
 ```agda
@@ -647,31 +708,31 @@ StableResizing↔isEquivLiftΩ♯ = StableResizing→isEquivLiftΩ♯ , isEquivL
 ```
 
 <!--en-->
-Null resizing lies between the two principles of this section. It has no lift of its own in the chain: its characterization is by objects, in the section on sheaves one level up below.
+Null resizing lies between the two principles of this section, but no lift in the chain characterizes it. Its characterization is a sheaf condition on sets, in the section on sheaves one level up below.
 <!--zh-->
-零化命题降级介于本节的两条原理之间。它在链上没有自己的抬升：它的刻画借助对象给出，见下文关于高一级的层的一节。
+零化命题降级介于本节的两条原理之间，但链上没有刻画它的抬升。它的刻画是关于集合的[层]{.term-ref #sheaf}条件，见下文关于高一级的层的一节。
 <!--ja-->
-零化命題リサイズは本節の二つの原理の間にある。それは鎖の上に自分の持ち上げをもたず、その特徴づけは対象によって与えられる。下の一つ上のレベルの層についての節で述べる。
+零化命題リサイズは本節の二つの原理の間にあるが、鎖の上にそれを特徴づける持ち上げはない。その特徴づけは集合についての層条件であり、下の一つ上のレベルの層についての節で述べる。
 <!--/-->
 
 <!--en-->
 ## Small types of truth values
 
-The third question asks for a size, not for copies: a type at level `ℓ`{.Agda} that presents all truth values of a row at once.
+The third question asks for a size, not for copies: a type at level `ℓ`{.Agda} that presents all the truth values of a row at once.
 
-**Definition** (`ΩResizing`{.Agda}) [Ω-resizing]{.term-intro #omega-resizing} at level `ℓ`{.Agda} says that `hProp ℓ`{.Agda} is essentially small.
+**Definition** (`ΩResizing`{.Agda}) For a level `ℓ`{.Agda}, `ΩResizing ℓ`{.Agda} says that `hProp ℓ`{.Agda} is essentially small: some type at level `ℓ`{.Agda} is equivalent to it. Every proposition at level `ℓ`{.Agda} then has a code in that type, and every code decodes to such a proposition. This principle is called [Ω-resizing]{.term-intro #omega-resizing} at level `ℓ`{.Agda}.
 <!--zh-->
 ## 小的真值类型
 
 第三个问题要求的是尺寸，而不是副本：等级 `ℓ`{.Agda} 上的一个类型，一次呈现一行中的所有真值。
 
-**定义** (`ΩResizing`{.Agda}) 等级 `ℓ`{.Agda} 上的 [Ω 降级]{.term-intro #omega-resizing}说 `hProp ℓ`{.Agda} 本质上是小的。
+**定义** (`ΩResizing`{.Agda}) 给定等级 `ℓ`{.Agda}，`ΩResizing ℓ`{.Agda} 说 `hProp ℓ`{.Agda} 本质上是小的：等级 `ℓ`{.Agda} 上有一个类型与它等价。于是等级 `ℓ`{.Agda} 上的每个命题在这个类型中都有编码，每个编码也都解码为这样的命题。这条原理称为等级 `ℓ`{.Agda} 上的 [Ω 降级]{.term-intro #omega-resizing}。
 <!--ja-->
 ## 小さな真理値の型
 
 第三の問いが求めるのは複製ではなく大きさである。一つの行のすべての真理値を一度に提示する、レベル `ℓ`{.Agda} の型である。
 
-**定義** (`ΩResizing`{.Agda}) レベル `ℓ`{.Agda} の [Ω リサイズ]{.term-intro #omega-resizing}は、`hProp ℓ`{.Agda} が本質的に小さいことを述べる。
+**定義** (`ΩResizing`{.Agda}) レベル `ℓ`{.Agda} に対し、`ΩResizing ℓ`{.Agda} は `hProp ℓ`{.Agda} が本質的に小さいこと、すなわちレベル `ℓ`{.Agda} のある型がそれと同値であることを述べる。このときレベル `ℓ`{.Agda} の各命題はその型に符号をもち、各符号はそのような命題へ復号される。この原理をレベル `ℓ`{.Agda} の [Ω リサイズ]{.term-intro #omega-resizing}と呼ぶ。
 <!--/-->
 
 ```agda
@@ -680,11 +741,11 @@ The third question asks for a size, not for copies: a type at level `ℓ`{.Agda}
 ```
 
 <!--en-->
-**Definition** (`Ω♯Resizing`{.Agda}) [Ω♯-resizing]{.term-intro #omega-not-not-resizing} is the statement `Ω♯Resizing ℓ`{.Agda} that the small truth values `Ω♯ ℓ`{.Agda} form an essentially small type.
+**Definition** (`Ω♯Resizing`{.Agda}) For a level `ℓ`{.Agda}, `Ω♯Resizing ℓ`{.Agda} says that the small truth values `Ω♯ ℓ`{.Agda} form an essentially small type. This principle is called [Ω♯-resizing]{.term-intro #omega-not-not-resizing} at level `ℓ`{.Agda}.
 <!--zh-->
-**定义** (`Ω♯Resizing`{.Agda}) [Ω♯ 降级]{.term-intro #omega-not-not-resizing}是小真值 `Ω♯ ℓ`{.Agda} 构成本质上小的类型这一陈述 `Ω♯Resizing ℓ`{.Agda}。
+**定义** (`Ω♯Resizing`{.Agda}) 给定等级 `ℓ`{.Agda}，`Ω♯Resizing ℓ`{.Agda} 说小真值 `Ω♯ ℓ`{.Agda} 构成本质上小的类型。这条原理称为等级 `ℓ`{.Agda} 上的 [Ω♯ 降级]{.term-intro #omega-not-not-resizing}。
 <!--ja-->
-**定義** (`Ω♯Resizing`{.Agda}) [Ω♯ リサイズ]{.term-intro #omega-not-not-resizing}とは、小さな真理値 `Ω♯ ℓ`{.Agda} が本質的に小さな型をなすという主張 `Ω♯Resizing ℓ`{.Agda} である。
+**定義** (`Ω♯Resizing`{.Agda}) レベル `ℓ`{.Agda} に対し、`Ω♯Resizing ℓ`{.Agda} は小さな真理値 `Ω♯ ℓ`{.Agda} が本質的に小さな型をなすことを述べる。この原理をレベル `ℓ`{.Agda} の [Ω♯ リサイズ]{.term-intro #omega-not-not-resizing}と呼ぶ。
 <!--/-->
 
 ```agda
@@ -693,15 +754,15 @@ The third question asks for a size, not for copies: a type at level `ℓ`{.Agda}
 ```
 
 <!--en-->
-The small truth values are the stable propositions at level `ℓ`{.Agda}, so Ω♯-resizing says that the stable propositions of a level are small; de Jong and Escardó call it Ω¬¬-resizing. The statement is itself a null proposition: if a small copy of `Ω♯ ℓ`{.Agda} exists under every proof of an irrefutable proposition, gluing those copies gives one outright. Its internal form therefore says nothing less than the external one.
+The small truth values are the stable propositions at level `ℓ`{.Agda}, so Ω♯-resizing says that the stable propositions of a level form a small type; de Jong and Escardó call it Ω¬¬-resizing. The statement is itself null for level `ℓ`{.Agda}. Suppose that `Ω♯ ℓ`{.Agda} has a small copy under every proof of an irrefutable `P`{.Agda}. The dependent functions over the proofs of `P`{.Agda}, with values in these copies, then form a small copy outright, since `Ω♯ ℓ`{.Agda} is a sheaf. Assuming Ω♯-resizing under an irrefutable hypothesis is therefore as strong as assuming it.
 
 Copies one level down and smallness ask for different data. In the figure, null resizing `nr`{.Agda} sends each null proposition $(P_i, n_i)$ of $\operatorname{hProp}_{\sharp}\,\ell\,(\ell+1)$, a proposition one level up with its proof of nullness, to a small proposition $Q_i$ and an equivalence $e_i$; Ω♯-resizing gives one type $\Omega$ at level $\ell$ and one equivalence $e$, under which each small truth value $T_i$ has a code $c_i$.
 <!--zh-->
-小真值就是等级 `ℓ`{.Agda} 上的稳定命题，所以 Ω♯ 降级说的是一个等级上的稳定命题是小的；de Jong 与 Escardó 称之为 Ω¬¬ 降级。这个陈述本身是零化命题：如果在某个不可反驳命题的每个证明之下，`Ω♯ ℓ`{.Agda} 都有小副本，那么把这些副本粘合起来就直接得到一个。因此它的内部形式说的并不比外部形式少。
+小真值就是等级 `ℓ`{.Agda} 上的稳定命题，所以 Ω♯ 降级说的是，一个等级上的稳定命题构成小类型；de Jong 与 Escardó 称之为 Ω¬¬ 降级。这个陈述本身相对于等级 `ℓ`{.Agda} 是零化的。设在不可反驳命题 `P`{.Agda} 的每个证明之下，`Ω♯ ℓ`{.Agda} 都有小副本。由于 `Ω♯ ℓ`{.Agda} 是[层]{.term-ref #sheaf}，以 `P`{.Agda} 的证明为定义域、取值于这些副本的依值函数便直接构成一个小副本。因此，在不可反驳的假设下假设 Ω♯ 降级，与直接假设它一样强。
 
 低一级的副本与小，要求的是不同的数据。图中的零化命题降级 `nr`{.Agda} 把 $\operatorname{hProp}_{\sharp}\,\ell\,(\ell+1)$ 的每个零化命题 $(P_i, n_i)$ (高一级的命题连同它的零化性证明) 送到小命题 $Q_i$ 与等价 $e_i$；Ω♯ 降级则给出等级 $\ell$ 上的一个类型 $\Omega$ 与一个等价 $e$，在它之下每个小真值 $T_i$ 都有编码 $c_i$。
 <!--ja-->
-小さな真理値はレベル `ℓ`{.Agda} の安定な命題なので、Ω♯ リサイズは、一つのレベルの安定な命題が小さいことを述べる。de Jong と Escardó はこれを Ω¬¬ リサイズと呼ぶ。この主張はそれ自体が零化命題である。反論不能な命題のどの証明のもとでも `Ω♯ ℓ`{.Agda} に小さな複製があるなら、それらを貼り合わせると直接一つ得られる。したがってその内部の形は外部の形より少ないことを述べてはいない。
+小さな真理値はレベル `ℓ`{.Agda} の安定な命題なので、Ω♯ リサイズは、一つのレベルの安定な命題が小さな型をなすことを述べる。de Jong と Escardó はこれを Ω¬¬ リサイズと呼ぶ。この主張はそれ自体がレベル `ℓ`{.Agda} に関して零化命題である。反論不能な `P`{.Agda} のどの証明のもとでも `Ω♯ ℓ`{.Agda} に小さな複製があるとする。`Ω♯ ℓ`{.Agda} は層なので、`P`{.Agda} の証明の上でそれらの複製に値をとる依存関数が、そのまま一つの小さな複製をなす。したがって、反論不能な仮定のもとで Ω♯ リサイズを仮定することは、それを直接仮定することと同じ強さである。
 
 一つ下のレベルの複製と小ささは、異なるデータを求める。図中の零化命題リサイズ `nr`{.Agda} は、$\operatorname{hProp}_{\sharp}\,\ell\,(\ell+1)$ の各零化命題 $(P_i, n_i)$、すなわち一つ上のレベルの命題とその零化性の証明を、小さな命題 $Q_i$ と同値 $e_i$ に送る。Ω♯ リサイズは、レベル $\ell$ の一つの型 $\Omega$ と一つの同値 $e$ を与え、そのもとで各小さな真理値 $T_i$ は符号 $c_i$ をもつ。
 <!--/-->
@@ -954,23 +1015,20 @@ module Encoding {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`Ω`{.Agda} `decode`{.Agda} `code`{.Agda})
+**Construction** (`Ω`{.Agda} `decode`{.Agda})
 
 - `Ω`{.Agda} is the small type given by `Ω♯r`{.Agda}.
-- `decode`{.Agda} is the forward map of its equivalence with `Ω♯ ℓ`{.Agda}.
-- `code`{.Agda} is the inverse map.
+- `decode`{.Agda} is the forward map of its equivalence with `Ω♯ ℓ`{.Agda}: it reads a point of `Ω`{.Agda} as a small truth value.
 <!--zh-->
-**构造** (`Ω`{.Agda} `decode`{.Agda} `code`{.Agda})
+**构造** (`Ω`{.Agda} `decode`{.Agda})
 
 - `Ω`{.Agda} 是 `Ω♯r`{.Agda} 给出的小类型。
-- `decode`{.Agda} 是它与 `Ω♯ ℓ`{.Agda} 之间等价的正向映射。
-- `code`{.Agda} 是逆映射。
+- `decode`{.Agda} 是它与 `Ω♯ ℓ`{.Agda} 之间等价的正向映射：它把 `Ω`{.Agda} 的点读作小真值。
 <!--ja-->
-**構成** (`Ω`{.Agda} `decode`{.Agda} `code`{.Agda})
+**構成** (`Ω`{.Agda} `decode`{.Agda})
 
 - `Ω`{.Agda} は `Ω♯r`{.Agda} の与える小さな型である。
-- `decode`{.Agda} は `Ω♯ ℓ`{.Agda} との同値の順方向の写像である。
-- `code`{.Agda} は逆写像である。
+- `decode`{.Agda} は `Ω♯ ℓ`{.Agda} との同値の順方向の写像であり、`Ω`{.Agda} の点を小さな真理値として読む。
 <!--/-->
 
 ```agda
@@ -982,11 +1040,11 @@ module Encoding {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 ```
 
 <!--en-->
-The map `code`{.Agda} is the inverse of that equivalence.
+**Construction** (`code`{.Agda}) The inverse map `code`{.Agda} gives each small truth value `Q`{.Agda} its code `code Q`{.Agda} in `Ω`{.Agda}. A construction that has to stay at level `ℓ`{.Agda} uses the code in place of the truth value.
 <!--zh-->
-映射 `code`{.Agda} 是这个等价的逆。
+**构造** (`code`{.Agda}) 逆映射 `code`{.Agda} 给每个小真值 `Q`{.Agda} 指定它在 `Ω`{.Agda} 中的编码 `code Q`{.Agda}。必须停留在等级 `ℓ`{.Agda} 的构造用编码代替真值。
 <!--ja-->
-写像 `code`{.Agda} は、その同値の逆である。
+**構成** (`code`{.Agda}) 逆写像 `code`{.Agda} は、各小さな真理値 `Q`{.Agda} に `Ω`{.Agda} での符号 `code Q`{.Agda} を与える。レベル `ℓ`{.Agda} にとどまらなければならない構成は、真理値の代わりに符号を使う。
 <!--/-->
 
 ```agda
@@ -998,17 +1056,17 @@ The map `code`{.Agda} is the inverse of that equivalence.
 **Construction** (`decode-code`{.Agda} `isSetΩ`{.Agda})
 
 - `decode-code`{.Agda} says that decoding a code returns the truth value, by `secEq`{.Agda}.
-- `isSetΩ`{.Agda} says that `Ω`{.Agda} is a set, because it is equivalent to the set `Ω♯ ℓ`{.Agda}.
+- `isSetΩ`{.Agda} says that `Ω`{.Agda} is an h-set, because it is equivalent to the h-set `Ω♯ ℓ`{.Agda}.
 <!--zh-->
 **构造** (`decode-code`{.Agda} `isSetΩ`{.Agda})
 
 - `decode-code`{.Agda} 说明，由 `secEq`{.Agda}，对编码解码得回原来的真值。
-- `isSetΩ`{.Agda} 说明 `Ω`{.Agda} 是集合，因为它等价于集合 `Ω♯ ℓ`{.Agda}。
+- `isSetΩ`{.Agda} 说明 `Ω`{.Agda} 是 h-集合，因为它等价于 h-集合 `Ω♯ ℓ`{.Agda}。
 <!--ja-->
 **構成** (`decode-code`{.Agda} `isSetΩ`{.Agda})
 
-- `decode-code`{.Agda} は、`secEq`{.Agda} により、符号を復号するともとの真理値に戻ることである。
-- `isSetΩ`{.Agda} は、`Ω`{.Agda} が集合 `Ω♯ ℓ`{.Agda} と同値なので集合であることである。
+- `decode-code`{.Agda} は、符号を復号するともとの真理値に戻ることを `secEq`{.Agda} によって示す。
+- `isSetΩ`{.Agda} は、`Ω`{.Agda} が h-集合であることを示す。h-集合 `Ω♯ ℓ`{.Agda} と同値だからである。
 <!--/-->
 
 ```agda
@@ -1025,25 +1083,25 @@ The map `code`{.Agda} is the inverse of that equivalence.
 <!--en-->
 ## Excluded middle and resizing
 
-The first column implies the principles of its row. A type equivalent to the Booleans is small, so the external principles at level `ℓ`{.Agda} give smallness; taken one level up, they give invariance.
+Excluded middle, the first column of the chain, implies the other principles of its row. A type equivalent to the Booleans is small, so the external principles at level `ℓ`{.Agda} give smallness; taken one level up, they give invariance.
 
 **Construction** (`LEM→ΩResizing`{.Agda} `WLEM→Ω♯Resizing`{.Agda}) Excluded middle and its weak form at level `ℓ`{.Agda} give the smallness of their row, with the Booleans lifted to level `ℓ`{.Agda} as the small copy.
 
-- `LEM→ΩResizing`{.Agda} uses `bit`{.Agda}, an equivalence onto `hProp ℓ`{.Agda} under excluded middle (`LEM→isEquivBit`{.Agda});
+- `LEM→ΩResizing`{.Agda} uses `bit`{.Agda}, an equivalence onto `hProp ℓ`{.Agda} under excluded middle (`LEM→isEquivBit`{.Agda}).
 - `WLEM→Ω♯Resizing`{.Agda} uses `bit♯`{.Agda}, an equivalence onto `Ω♯ ℓ`{.Agda} under weak excluded middle (`WLEM→isEquivBit♯`{.Agda}).
 <!--zh-->
 ## 排中律与降级
 
-第一列蕴涵它所在那一行的原理。与布尔值等价的类型是小的，所以等级 `ℓ`{.Agda} 上的外部原理给出小性；取在高一级时，它们给出不变性。
+排中律，即链的第一列，蕴涵它所在那一行的其他原理。与布尔值等价的类型是小的，所以等级 `ℓ`{.Agda} 上的外部原理给出小性；取在高一级时，它们给出不变性。
 
 **构造** (`LEM→ΩResizing`{.Agda} `WLEM→Ω♯Resizing`{.Agda}) 等级 `ℓ`{.Agda} 上的排中律及其弱形式给出它们那一行的小性，小副本是抬升到等级 `ℓ`{.Agda} 的布尔值。
 
-- `LEM→ΩResizing`{.Agda} 使用 `bit`{.Agda}，它在排中律之下是到 `hProp ℓ`{.Agda} 的等价 (`LEM→isEquivBit`{.Agda})；
+- `LEM→ΩResizing`{.Agda} 使用 `bit`{.Agda}，它在排中律之下是到 `hProp ℓ`{.Agda} 的等价 (`LEM→isEquivBit`{.Agda})。
 - `WLEM→Ω♯Resizing`{.Agda} 使用 `bit♯`{.Agda}，它在弱排中律之下是到 `Ω♯ ℓ`{.Agda} 的等价 (`WLEM→isEquivBit♯`{.Agda})。
 <!--ja-->
 ## 排中律とリサイズ
 
-第一の列は、その行の原理を含意する。ブール値と同値な型は小さいので、レベル `ℓ`{.Agda} の外部の原理は小ささを与え、一つ上のレベルでとれば不変性を与える。
+鎖の第一の列である排中律は、その行の他の原理を含意する。ブール値と同値な型は小さいので、レベル `ℓ`{.Agda} の外部の原理は小ささを与え、一つ上のレベルでとれば不変性を与える。
 
 **構成** (`LEM→ΩResizing`{.Agda} `WLEM→Ω♯Resizing`{.Agda}) レベル `ℓ`{.Agda} の排中律とその弱い形は、その行の小ささを与える。小さな複製は、レベル `ℓ`{.Agda} へ持ち上げたブール値である。
 
@@ -1086,9 +1144,9 @@ WLEM→StableResizing wem A nA = decided-small A (lowerNull A nA)
 ```
 
 <!--en-->
-So in each row excluded middle implies the resizing principles of its row: at level `ℓ`{.Agda} smallness, and at level `ℓ-suc ℓ`{.Agda}, which also gives level `ℓ`{.Agda}, both smallness and invariance.
+Thus in each row excluded middle implies the resizing principles of its row: taken at level `ℓ`{.Agda} it gives smallness, and taken at level `ℓ-suc ℓ`{.Agda}, which also gives it at level `ℓ`{.Agda}, it gives both smallness and invariance.
 <!--zh-->
-所以在每一行中，排中律蕴涵它那一行的降级原理：取在等级 `ℓ`{.Agda} 时给出小性；取在等级 `ℓ-suc ℓ`{.Agda} 时，由于它也给出等级 `ℓ`{.Agda} 上的排中律，所以同时给出小性与不变性。
+因此在每一行中，排中律蕴涵它那一行的降级原理：取在等级 `ℓ`{.Agda} 时给出小性；取在等级 `ℓ-suc ℓ`{.Agda} 时，由于它也给出等级 `ℓ`{.Agda} 上的排中律，所以同时给出小性与不变性。
 <!--ja-->
 したがって各行で、排中律はその行のリサイズの原理を含意する。レベル `ℓ`{.Agda} でとれば小ささを、レベル `ℓ-suc ℓ`{.Agda} でとれば、それはレベル `ℓ`{.Agda} の排中律も与えるので、小ささと不変性の両方を与える。
 <!--/-->
@@ -1096,21 +1154,21 @@ So in each row excluded middle implies the resizing principles of its row: at le
 <!--en-->
 ## Sheaves one level up and resizing
 
-The preceding chapter showed that, for a set with stable identity, the extraction principle is the sheaf condition one level up. An irrefutable proposition at level `ℓ`{.Agda} stays irrefutable when it is lifted, so a sheaf one level up is also a sheaf for level `ℓ`{.Agda}. The converse is the question of this section: when does a sheaf for level `ℓ`{.Agda} at level `ℓ-suc ℓ`{.Agda} remain a sheaf for the tests at its own level? Asked of every set with stable identity at once, the answer is null resizing; asked of the small truth values `Ω♯ ℓ`{.Agda} alone, it is stable resizing. Asked of the [cumulative hierarchy]{.term-ref #cumulative-hierarchy}, it is the [description principle]{.term-ref #description-principle}, one of the two assumptions of the book.
+The preceding chapter showed that, for an h-set with stable identity, the extraction principle is the sheaf condition one level up. An irrefutable proposition at level `ℓ`{.Agda} stays irrefutable when it is lifted, so a sheaf one level up is also a sheaf for level `ℓ`{.Agda}. The converse is the question of this section: when does a type at level `ℓ-suc ℓ`{.Agda} that is a sheaf for level `ℓ`{.Agda} remain a sheaf for the tests at its own level? Asked of every h-set with stable identity at once, the answer is null resizing; asked of the small truth values `Ω♯ ℓ`{.Agda} alone, it is stable resizing. Asked of the [cumulative hierarchy]{.term-ref #cumulative-hierarchy}, the question is the [description principle]{.term-ref #description-principle}, one of the two assumptions of the book.
 
-**Definition** (`SheafLift`{.Agda}) The [sheaf lift]{.term-intro #sheaf-lift} at level `ℓ`{.Agda} says that every set at level `ℓ-suc ℓ`{.Agda} with stable identity that is a sheaf for level `ℓ`{.Agda} is a sheaf one level up.
+**Definition** (`SheafLift`{.Agda}) For a level `ℓ`{.Agda}, `SheafLift ℓ`{.Agda} says that every h-set `X`{.Agda} at level `ℓ-suc ℓ`{.Agda} with stable identity that is a sheaf for level `ℓ`{.Agda} is a sheaf one level up. This principle is called the [sheaf lift]{.term-intro #sheaf-lift} at level `ℓ`{.Agda}.
 <!--zh-->
 ## 高一级的层与降级
 
-上一章证明了：对有稳定相等的集合，提取原理就是在高一级上的[层]{.term-ref #sheaf}条件。等级 `ℓ`{.Agda} 上的不可反驳命题抬升后仍不可反驳，所以高一级的层也是相对于等级 `ℓ`{.Agda} 的[层]{.term-ref #sheaf}。本节的问题是反方向：等级 `ℓ-suc ℓ`{.Agda} 上相对于等级 `ℓ`{.Agda} 的[层]{.term-ref #sheaf}，何时对自身等级上的检验仍是[层]{.term-ref #sheaf}？若对所有有稳定相等的集合同时提问，答案是零化命题降级；若只对小真值 `Ω♯ ℓ`{.Agda} 提问，答案是稳定命题降级。若对[累积层级]{.term-ref #cumulative-hierarchy}提问，答案就是本书的两个假设之一，[描述原理]{.term-ref #description-principle}。
+上一章证明了：对有稳定相等的 h-集合，提取原理就是在高一级上的[层]{.term-ref #sheaf}条件。等级 `ℓ`{.Agda} 上的不可反驳命题抬升后仍不可反驳，所以高一级的层也是相对于等级 `ℓ`{.Agda} 的[层]{.term-ref #sheaf}。本节的问题是反方向：等级 `ℓ-suc ℓ`{.Agda} 上相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的类型，何时对自身等级上的检验仍是[层]{.term-ref #sheaf}？若对所有有稳定相等的 h-集合同时提问，答案是零化命题降级；若只对小真值 `Ω♯ ℓ`{.Agda} 提问，答案是稳定命题降级。若对[累积层级]{.term-ref #cumulative-hierarchy}提问，这个问题就是本书的两个假设之一，[描述原理]{.term-ref #description-principle}。
 
-**定义** (`SheafLift`{.Agda}) 等级 `ℓ`{.Agda} 上的[层抬升]{.term-intro #sheaf-lift}说：等级 `ℓ-suc ℓ`{.Agda} 上每个有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的集合，都是高一级的层。
+**定义** (`SheafLift`{.Agda}) 给定等级 `ℓ`{.Agda}，`SheafLift ℓ`{.Agda} 说：等级 `ℓ-suc ℓ`{.Agda} 上每个有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的 h-集合 `X`{.Agda}，都是高一级的层。这条原理称为等级 `ℓ`{.Agda} 上的[层抬升]{.term-intro #sheaf-lift}。
 <!--ja-->
 ## 一つ上のレベルの層とリサイズ
 
-前章では、安定な相等をもつ集合について、抽出原理が一つ上のレベルでの層条件であることを示した。レベル `ℓ`{.Agda} の反論不能な命題は持ち上げても反論不能なので、一つ上のレベルの層はレベル `ℓ`{.Agda} に関する層でもある。本節の問いはその逆である。レベル `ℓ-suc ℓ`{.Agda} にあるレベル `ℓ`{.Agda} に関する層は、いつ自分のレベルの検査に関しても層であり続けるか。安定な相等をもつすべての集合について一度に問えば、答えは零化命題リサイズである。小さな真理値 `Ω♯ ℓ`{.Agda} だけについて問えば、答えは安定命題リサイズである。[累積階層]{.term-ref #cumulative-hierarchy}について問えば、答えは本書の二つの仮定の一つ、[記述原理]{.term-ref #description-principle}である。
+前章では、安定な相等をもつ h-集合について、抽出原理が一つ上のレベルでの層条件であることを示した。レベル `ℓ`{.Agda} の反論不能な命題は持ち上げても反論不能なので、一つ上のレベルの層はレベル `ℓ`{.Agda} に関する層でもある。本節の問いはその逆である。レベル `ℓ-suc ℓ`{.Agda} の型でレベル `ℓ`{.Agda} に関して層であるものは、いつ自分のレベルの検査に関しても層であり続けるだろうか。安定な相等をもつすべての h-集合について一度に問えば、答えは零化命題リサイズである。小さな真理値 `Ω♯ ℓ`{.Agda} だけについて問えば、答えは安定命題リサイズである。[累積階層]{.term-ref #cumulative-hierarchy}について問えば、この問い自体が本書の二つの仮定の一つ、[記述原理]{.term-ref #description-principle}である。
 
-**定義** (`SheafLift`{.Agda}) レベル `ℓ`{.Agda} の[層の持ち上げ]{.term-intro #sheaf-lift}とは、レベル `ℓ-suc ℓ`{.Agda} の集合で、安定な相等をもちレベル `ℓ`{.Agda} に関して層であるものが、すべて一つ上のレベルの層であることをいう。
+**定義** (`SheafLift`{.Agda}) レベル `ℓ`{.Agda} に対し、`SheafLift ℓ`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の h-集合 `X`{.Agda} で、安定な相等をもちレベル `ℓ`{.Agda} に関して層であるものが、すべて一つ上のレベルの層であることを述べる。この原理をレベル `ℓ`{.Agda} の[層の持ち上げ]{.term-intro #sheaf-lift}と呼ぶ。
 <!--/-->
 
 ```agda
@@ -1131,11 +1189,11 @@ NullResizing→SheafLift : ∀ {ℓ} → NullResizing ℓ → SheafLift ℓ
 ```
 
 <!--en-->
-**Proof** Let `X`{.Agda} be a set with stable identity that is a sheaf for level `ℓ`{.Agda}. By `extraction→sheaf`{.Agda} it suffices to prove the extraction principle for `X`{.Agda}.
+**Proof** Let `X`{.Agda} be an h-set with stable identity that is a sheaf for level `ℓ`{.Agda}. By `extraction→sheaf`{.Agda} it suffices to prove the extraction principle for `X`{.Agda}.
 <!--zh-->
-**证明** 设 `X`{.Agda} 是有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的集合。由 `extraction→sheaf`{.Agda}，只需对 `X`{.Agda} 证明提取原理。
+**证明** 设 `X`{.Agda} 是有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的 h-集合。由 `extraction→sheaf`{.Agda}，只需对 `X`{.Agda} 证明提取原理。
 <!--ja-->
-**証明** `X`{.Agda} を、安定な相等をもちレベル `ℓ`{.Agda} に関して層である集合とする。`extraction→sheaf`{.Agda} により、`X`{.Agda} について抽出原理を示せばよい。
+**証明** `X`{.Agda} を、安定な相等をもちレベル `ℓ`{.Agda} に関して層である h-集合とする。`extraction→sheaf`{.Agda} により、`X`{.Agda} について抽出原理を示せばよい。
 <!--/-->
 
 ```agda
@@ -1144,11 +1202,11 @@ NullResizing→SheafLift {ℓ} nr X setX sX st = extraction→sheaf X setX st ex
 ```
 
 <!--en-->
-Let a unique predicate `φ`{.Agda}, with uniqueness `u`{.Agda}, and an irrefutable existence `nn`{.Agda} be given. The proposition `W`{.Agda} of its solutions is null for level `ℓ`{.Agda}, as shown below, and null resizing gives it a small copy; `null→stableˢ`{.Agda} then removes the double negation from `nn`{.Agda}, a proof of `isIrrefutable ⟨ W ⟩`{.Agda}.
+Let a unique predicate `φ`{.Agda}, with uniqueness `u`{.Agda}, and an irrefutable existence `nn`{.Agda} be given; the goal is a solution as data. The proposition `W`{.Agda} of its solutions is null for level `ℓ`{.Agda}, as shown below, and null resizing gives it a small copy. Its existence `nn`{.Agda} is a proof of `isIrrefutable ⟨ W ⟩`{.Agda}, and `null→stableˢ`{.Agda} removes the double negation through the copy.
 <!--zh-->
-给定唯一谓词 `φ`{.Agda} 及其唯一性 `u`{.Agda}，以及不可反驳的存在 `nn`{.Agda}。由下文，其解构成的命题 `W`{.Agda} 相对于等级 `ℓ`{.Agda} 是零化命题，零化命题降级为它提供小副本；于是 `null→stableˢ`{.Agda} 去掉 `nn`{.Agda} 上的双重否定，`nn`{.Agda} 是 `isIrrefutable ⟨ W ⟩`{.Agda} 的证明。
+给定唯一谓词 `φ`{.Agda} 及其唯一性 `u`{.Agda}，以及不可反驳的存在 `nn`{.Agda}；目标是作为数据的解。由下文，其解构成的命题 `W`{.Agda} 相对于等级 `ℓ`{.Agda} 是零化命题，零化命题降级为它提供小副本。存在 `nn`{.Agda} 是 `isIrrefutable ⟨ W ⟩`{.Agda} 的证明，`null→stableˢ`{.Agda} 借助副本去掉其中的双重否定。
 <!--ja-->
-一意性 `u`{.Agda} をもつ述語 `φ`{.Agda} と、反論不能な存在 `nn`{.Agda} が与えられたとする。その解の命題 `W`{.Agda} は、下で示すようにレベル `ℓ`{.Agda} に関して零化命題であり、零化命題リサイズがそれに小さな複製を与える。そこで `null→stableˢ`{.Agda} が、`isIrrefutable ⟨ W ⟩`{.Agda} の証明 `nn`{.Agda} から二重否定を外す。
+一意性 `u`{.Agda} をもつ述語 `φ`{.Agda} と、反論不能な存在 `nn`{.Agda} が与えられたとする。ゴールはデータとしての解である。その解の命題 `W`{.Agda} は、下で示すようにレベル `ℓ`{.Agda} に関して零化命題であり、零化命題リサイズがそれに小さな複製を与える。存在 `nn`{.Agda} は `isIrrefutable ⟨ W ⟩`{.Agda} の証明であり、`null→stableˢ`{.Agda} が複製を通してその二重否定を外す。
 <!--/-->
 
 ```agda
@@ -1185,11 +1243,11 @@ SheafLift→NullResizing : ∀ {ℓ} → SheafLift ℓ → NullResizing ℓ
 ```
 
 <!--en-->
-**Proof** Let `A`{.Agda} be a null proposition at level `ℓ-suc ℓ`{.Agda}. Its decision `D`{.Agda} in the sheaf existential at level `ℓ`{.Agda} is a proposition at level `ℓ-suc ℓ`{.Agda}. As a type it is a set, a sheaf for level `ℓ`{.Agda}, and it has stable identity, since any two of its elements are equal. The sheaf lift makes it a sheaf one level up, so `D`{.Agda} is null at its own level and therefore stable (`null→stable`{.Agda}). It is irrefutable, so it holds, and `decided-small`{.Agda} gives the copy of `A`{.Agda}.
+**Proof** Let `A`{.Agda} be a null proposition at level `ℓ-suc ℓ`{.Agda}. Its decision `D`{.Agda} in the sheaf existential at level `ℓ`{.Agda} is a proposition at level `ℓ-suc ℓ`{.Agda}. As a type it is an h-set, a sheaf for level `ℓ`{.Agda}, and it has stable identity, since any two of its elements are equal. The sheaf lift makes it a sheaf one level up, so `D`{.Agda} is null at its own level and therefore stable (`null→stable`{.Agda}). It is irrefutable, so it holds, and `decided-small`{.Agda} gives the copy of `A`{.Agda}.
 <!--zh-->
-**证明** 设 `A`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。它在等级 `ℓ`{.Agda} 的层化存在量化中的判定 `D`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。作为类型，它是集合，相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}，并且有稳定相等，因为它的任意两个元素都相等。层抬升使它成为高一级的层，所以 `D`{.Agda} 在自身等级上是零化的，因而是稳定的 (`null→stable`{.Agda})。它不可反驳，所以成立，`decided-small`{.Agda} 便给出 `A`{.Agda} 的副本。
+**证明** 设 `A`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题。它在等级 `ℓ`{.Agda} 的层化存在量化中的判定 `D`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的命题。作为类型，它是 h-集合，相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}，并且有稳定相等，因为它的任意两个元素都相等。层抬升使它成为高一级的层，所以 `D`{.Agda} 在自身等级上是零化的，因而是稳定的 (`null→stable`{.Agda})。它不可反驳，所以成立，`decided-small`{.Agda} 便给出 `A`{.Agda} 的副本。
 <!--ja-->
-**証明** `A`{.Agda} をレベル `ℓ-suc ℓ`{.Agda} の零化命題とする。レベル `ℓ`{.Agda} の層化存在量化におけるその判定 `D`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題である。型としては集合であり、レベル `ℓ`{.Agda} に関して層であり、任意の二つの元が等しいので安定な相等をもつ。層の持ち上げによって `D`{.Agda} は一つ上のレベルの層になるので、自分のレベルで零化命題であり、したがって安定である (`null→stable`{.Agda})。`D`{.Agda} は反論不能なので成り立ち、`decided-small`{.Agda} が `A`{.Agda} の複製を与える。
+**証明** `A`{.Agda} をレベル `ℓ-suc ℓ`{.Agda} の零化命題とする。レベル `ℓ`{.Agda} の層化存在量化におけるその判定 `D`{.Agda} は、レベル `ℓ-suc ℓ`{.Agda} の命題である。型としては h-集合であり、レベル `ℓ`{.Agda} に関して層であり、任意の二つの元が等しいので安定な相等をもつ。層の持ち上げによって `D`{.Agda} は一つ上のレベルの層になるので、自分のレベルで零化命題であり、したがって安定である (`null→stable`{.Agda})。`D`{.Agda} は反論不能なので成り立ち、`decided-small`{.Agda} が `A`{.Agda} の複製を与える。
 <!--/-->
 
 ```agda
@@ -1226,22 +1284,33 @@ NullResizing↔SheafLift = NullResizing→SheafLift , SheafLift→NullResizing
 ```
 
 <!--en-->
-The sheaf lift asks for the sheaf condition on every set at once. Asked of one set, it can be weaker. A sheaf one level up with two points that a small predicate separates already gives stable resizing: glue the two points along the decision of a stable proposition, and read off the predicate at the glued point.
+The sheaf lift asks for the sheaf condition one level up on every h-set with stable identity that is a sheaf for level `ℓ`{.Agda}. Asked of one type, the condition can be weaker and still give stable resizing. It suffices that the type is a sheaf one level up with two points that a small predicate separates: glue the two points along the decision of a stable proposition, and read off the predicate at the glued point.
 
-**Lemma** (`Separated`{.Agda}) Let `X`{.Agda} be a sheaf one level up, `a₀`{.Agda} and `a₁`{.Agda} two of its points, and `S`{.Agda} a predicate with values in `hProp ℓ`{.Agda} that holds at `a₀`{.Agda} and is refuted at `a₁`{.Agda}. Then stable resizing holds. For a stable proposition `A`{.Agda}, the copy is `S x`{.Agda} at the point `x`{.Agda} glued from `a₀`{.Agda} under a proof of `A`{.Agda} and from `a₁`{.Agda} under a refutation.
+**Lemma** (`Separated`{.Agda}) Let `X`{.Agda} be a sheaf one level up, `a₀`{.Agda} and `a₁`{.Agda} two of its points, and `S`{.Agda} a predicate with values in `hProp ℓ`{.Agda} that holds at `a₀`{.Agda} and is refuted at `a₁`{.Agda}. Then stable resizing holds.
 <!--zh-->
-层抬升同时对所有集合要求[层]{.term-ref #sheaf}条件。只对一个集合提出时，要求可以更弱。一个高一级的层，若有两个点被一个小谓词分开，就已经给出稳定命题降级：沿一个稳定命题的判定粘合这两个点，再在粘合所得的点处读出谓词。
+层抬升对每个有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的 h-集合，都要求高一级的[层]{.term-ref #sheaf}条件。只对一个类型提出时，条件可以更弱，却仍给出稳定命题降级。只要这个类型是高一级的层，并有两个点被一个小谓词分开：沿一个稳定命题的判定粘合这两个点，再在粘合所得的点处读出谓词。
 
-**引理** (`Separated`{.Agda}) 设 `X`{.Agda} 是高一级的层，`a₀`{.Agda} 与 `a₁`{.Agda} 是它的两个点，`S`{.Agda} 是取值于 `hProp ℓ`{.Agda}、在 `a₀`{.Agda} 处成立而在 `a₁`{.Agda} 处被反驳的谓词，则稳定命题降级成立。对稳定命题 `A`{.Agda}，副本是 `S x`{.Agda}，其中点 `x`{.Agda} 在 `A`{.Agda} 的证明之下由 `a₀`{.Agda}、在反驳之下由 `a₁`{.Agda} 粘合而得。
+**引理** (`Separated`{.Agda}) 设 `X`{.Agda} 是高一级的层，`a₀`{.Agda} 与 `a₁`{.Agda} 是它的两个点，`S`{.Agda} 是取值于 `hProp ℓ`{.Agda}、在 `a₀`{.Agda} 处成立而在 `a₁`{.Agda} 处被反驳的谓词，则稳定命题降级成立。
 <!--ja-->
-層の持ち上げは、すべての集合について一度に層条件を求める。一つの集合だけについて求めるなら、より弱くなりうる。小さな述語で分けられる二点をもつ一つ上のレベルの層は、すでに安定命題リサイズを与える。安定な命題の判定に沿って二点を貼り合わせ、貼り合わせた点で述語を読み取ればよい。
+層の持ち上げは、安定な相等をもちレベル `ℓ`{.Agda} に関して層であるすべての h-集合について、一つ上のレベルでの層条件を求める。一つの型だけについて求めるなら、条件はより弱くても安定命題リサイズを与えうる。その型が一つ上のレベルの層であり、小さな述語で分けられる二点をもてばよい。安定な命題の判定に沿って二点を貼り合わせ、貼り合わせた点で述語を読み取るのである。
 
-**補題** (`Separated`{.Agda}) `X`{.Agda} を一つ上のレベルの層、`a₀`{.Agda} と `a₁`{.Agda} をその二点、`S`{.Agda} を `hProp ℓ`{.Agda} に値をとり、`a₀`{.Agda} で成り立ち `a₁`{.Agda} で反駁される述語とする。このとき安定命題リサイズが成り立つ。安定な命題 `A`{.Agda} について、複製は `S x`{.Agda} である。ここで点 `x`{.Agda} は、`A`{.Agda} の証明のもとでは `a₀`{.Agda} から、反駁のもとでは `a₁`{.Agda} から貼り合わされる。
+**補題** (`Separated`{.Agda}) `X`{.Agda} を一つ上のレベルの層、`a₀`{.Agda} と `a₁`{.Agda} をその二点、`S`{.Agda} を `hProp ℓ`{.Agda} に値をとり、`a₀`{.Agda} で成り立ち `a₁`{.Agda} で反駁される述語とする。このとき安定命題リサイズが成り立つ。
 <!--/-->
 
 ```agda
 Separated : ∀ {ℓ} (X : Type (ℓ-suc ℓ)) → isSheaf (ℓ-suc ℓ) X → (a₀ a₁ : X)
           → (S : X → hProp ℓ) → ⟨ S a₀ ⟩ → (⟨ S a₁ ⟩ → ⊥₀) → StableResizing ℓ
+```
+
+<!--en-->
+**Proof** Let a stable proposition `A`{.Agda}, with nullness `nA`{.Agda}, be given. We glue a point `x`{.Agda} of `X`{.Agda} from `a₀`{.Agda} under a proof of `A`{.Agda} and from `a₁`{.Agda} under a refutation, and take `S x`{.Agda}, a proposition at level `ℓ`{.Agda}, as the copy of `A`{.Agda}. Both are propositions, so it remains to give maps `to`{.Agda} and `from`{.Agda} in both directions.
+<!--zh-->
+**证明** 给定带零化性 `nA`{.Agda} 的稳定命题 `A`{.Agda}。我们在 `A`{.Agda} 的证明之下由 `a₀`{.Agda}、在反驳之下由 `a₁`{.Agda} 粘合出 `X`{.Agda} 的点 `x`{.Agda}，并取等级 `ℓ`{.Agda} 上的命题 `S x`{.Agda} 作为 `A`{.Agda} 的副本。两者都是命题，所以接下来只需给出两个方向的映射 `to`{.Agda} 与 `from`{.Agda}。
+<!--ja-->
+**証明** 零化性 `nA`{.Agda} をもつ安定な命題 `A`{.Agda} が与えられたとする。`A`{.Agda} の証明のもとでは `a₀`{.Agda} から、反駁のもとでは `a₁`{.Agda} から、`X`{.Agda} の点 `x`{.Agda} を貼り合わせ、レベル `ℓ`{.Agda} の命題 `S x`{.Agda} を `A`{.Agda} の複製とする。どちらも命題なので、あとは両方向の写像 `to`{.Agda} と `from`{.Agda} を与えればよい。
+<!--/-->
+
+```agda
 Separated X s a₀ a₁ S s₀ s₁ A nA = S x , propBiimpl→Equiv ⟨ A ⟩isProp ⟨ S x ⟩isProp to from
   where
 ```
@@ -1290,15 +1359,15 @@ A proof `a`{.Agda} of `A`{.Agda} makes `x`{.Agda} equal to `a₀`{.Agda}, where 
 ```
 
 <!--en-->
-The lemma has two instances in the book. In this chapter the sheaf is the small truth values `Ω♯ ℓ`{.Agda}, the points are truth and falsity, and the predicate is the proposition of a truth value. In [V♯](V.Hierarchy.html#V♯){.Agda}, the type of sets of the later chapters, the points are the empty set and the set whose only member is the empty set, and the predicate is a small copy of membership of the empty set; this is how the chapter on the [description principle]{.term-ref #description-principle} derives stable resizing from it.
+The lemma has two instances. In the first, the sheaf is the small truth values `Ω♯ ℓ`{.Agda}, the points are truth and falsity, and the predicate is the proposition of a truth value. In the second, the sheaf is the [cumulative hierarchy]{.term-ref #cumulative-hierarchy} [V♯](V.Hierarchy.html#V♯){.Agda}, assumed to be a sheaf one level up. Its points are the set whose only member is the empty set, and the empty set; the predicate at a set is a small copy of the proposition that the empty set belongs to it.
 
 **Lemma** (`isSheafΩ♯→StableResizing`{.Agda}) If the small truth values `Ω♯ ℓ`{.Agda} form a sheaf one level up, stable resizing holds. Truth and falsity are two points of `Ω♯ ℓ`{.Agda}, separated by the proposition of a truth value itself.
 <!--zh-->
-这个引理在本书中有两个实例。在本章中，层是小真值 `Ω♯ ℓ`{.Agda}，两个点是真与假，谓词是真值自身的命题。在后面各章的集合类型 [V♯](V.Hierarchy.html#V♯){.Agda} 中，两个点是空集与仅以空集为元素的集合，谓词是空集成员关系的小副本；关于[描述原理]{.term-ref #description-principle}的一章正是这样由它推出稳定命题降级。
+这个引理有两个实例。在第一个实例中，层是小真值 `Ω♯ ℓ`{.Agda}，两个点是真与假，谓词是真值自身的命题。在第二个实例中，层是[累积层级]{.term-ref #cumulative-hierarchy} [V♯](V.Hierarchy.html#V♯){.Agda}，并假设它是高一级的层。两个点是仅以空集为元素的集合与空集；谓词在一个集合处的值，是「空集属于它」这一成员关系命题的小副本。
 
 **引理** (`isSheafΩ♯→StableResizing`{.Agda}) 若小真值 `Ω♯ ℓ`{.Agda} 构成高一级的层，则稳定命题降级成立。真与假是 `Ω♯ ℓ`{.Agda} 的两个点，由真值自身的命题分开。
 <!--ja-->
-この補題には本書で二つの実例がある。本章では、層は小さな真理値 `Ω♯ ℓ`{.Agda} であり、二点は真と偽、述語は真理値そのものの命題である。後の章の集合の型 [V♯](V.Hierarchy.html#V♯){.Agda} では、二点は空集合と空集合だけを要素とする集合であり、述語は空集合の帰属の小さな複製である。[記述原理]{.term-ref #description-principle}の章は、このようにしてそれから安定命題リサイズを導く。
+この補題には二つの実例がある。第一の実例では、層は小さな真理値 `Ω♯ ℓ`{.Agda} であり、二点は真と偽、述語は真理値そのものの命題である。第二の実例では、層は一つ上のレベルの層であると仮定した[累積階層]{.term-ref #cumulative-hierarchy} [V♯](V.Hierarchy.html#V♯){.Agda} である。二点は空集合だけを要素とする集合と空集合であり、ある集合での述語の値は、空集合がその集合に属するという帰属命題の小さな複製である。
 
 **補題** (`isSheafΩ♯→StableResizing`{.Agda}) 小さな真理値 `Ω♯ ℓ`{.Agda} が一つ上のレベルの層をなすならば、安定命題リサイズが成り立つ。真と偽は `Ω♯ ℓ`{.Agda} の二点であり、真理値そのものの命題によって分けられる。
 <!--/-->
@@ -1336,17 +1405,17 @@ StableResizing↔isSheafΩ♯ = StableResizing→isSheafΩ♯ , isSheafΩ♯→S
 ```
 
 <!--en-->
-The type [V♯](V.Hierarchy.html#V♯){.Agda} of sets of the later chapters is a set with stable identity and a sheaf for level `ℓ`{.Agda}. The [description principle]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} says that it is a sheaf one level up. It is defined there, with its two relations to this section: the sheaf lift gives it, and it gives stable resizing through `Separated`{.Agda}. The converse of the first is not expected: a Kripke [model]{.term-ref #model} with a constant small universe satisfies the principle, stable resizing and Ω♯-resizing, but not null resizing. The book does not formalize it.
+The [cumulative hierarchy]{.term-ref #cumulative-hierarchy} [V♯](V.Hierarchy.html#V♯){.Agda} is an h-set with stable identity and a sheaf for level `ℓ`{.Agda}. The [description principle]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} says that it is a sheaf one level up. This principle has two relations to this section. The sheaf lift gives it, by taking the instance [V♯](V.Hierarchy.html#V♯){.Agda}. It gives stable resizing through `Separated`{.Agda}, by the second instance above. The converse of the first relation is expected to fail: in a Kripke semantics with a constant small universe, the principle, stable resizing and Ω♯-resizing hold, while null resizing fails. This semantics is a construction on paper; the book does not formalize it.
 
-The principles of the middle column are thus sheaf conditions one level up, for every set with stable identity, for [V♯](V.Hierarchy.html#V♯){.Agda}, or for one small set. In the figure, the left column holds the three principles that give copies one level down, each named by the propositions it copies: all propositions at level $\ell+1$, those null for level $\ell$, and those null for level $\ell+1$, where $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The right column reads the same principles as sheaf conditions one level up: the sheaf lift for every set with stable identity that is a sheaf for level $\ell$, the [description principle]{.term-ref #description-principle} for $V_\sharp$, and the small truth values. The sign between two boxes is an equivalence of this section, and an arrow is an implication: down the left column `PropResizing→NullResizing`{.Agda} and `NullResizing→StableResizing`{.Agda}, and from the sheaf lift to the condition on $V_\sharp$ by taking that instance. At the bottom is the lemma `Separated`{.Agda} with its two instances, the points $\top$ and $\bot$ of `Ω♯ ℓ`{.Agda} and the points $\varnothing$ and $\{\varnothing\}$ of $V_\sharp$. Propositional resizing is not the sheaf condition of one object, so the top right cell is empty. The dashed frame marks the condition on $V_\sharp$, an assumption of the book.
+Null resizing and stable resizing are thus sheaf conditions one level up: the first on every h-set with stable identity that is a sheaf for level `ℓ`{.Agda}, the second on the small truth values `Ω♯ ℓ`{.Agda}. The [description principle]{.term-ref #description-principle} is the same condition on [V♯](V.Hierarchy.html#V♯){.Agda}, and lies between them. In the figure, the rows are named by what the principles concern: all propositions at level $\ell+1$, those null for level $\ell$, the sets $V_\sharp$, and the stable propositions, those null for level $\ell+1$; here $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The left column holds the three principles that give copies one level down, and the right column reads them as sheaf conditions one level up. The sign between two boxes is an equivalence of this section, and an arrow is an implication: down the left column `PropResizing→NullResizing`{.Agda} and `NullResizing→StableResizing`{.Agda}, and from the sheaf lift to the [description principle]{.term-ref #description-principle} by taking the instance $V_\sharp$. At the bottom is the lemma `Separated`{.Agda}. Two arrows enter it from the sheaves it is applied to, labelled by their points, $\top$ and $\bot$ of `Ω♯ ℓ`{.Agda} and $\{\varnothing\}$ and $\varnothing$ of $V_\sharp$, and one arrow leaves it for stable resizing. Propositional resizing is not the sheaf condition of one type, so the top right cell is empty. The dashed frame marks the [description principle]{.term-ref #description-principle}, an assumption of the book.
 <!--zh-->
-后面各章的集合类型 [V♯](V.Hierarchy.html#V♯){.Agda} 是有稳定相等的集合，并且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}。[描述原理]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} 说它是高一级的层。它在那里定义，连同它与本节的两个关系：层抬升给出它，它又经由 `Separated`{.Agda} 给出稳定命题降级。第一个关系的逆预计不成立：一个具有恒定小宇宙的 Kripke [模型]{.term-ref #model}满足这条原理、稳定命题降级与 Ω♯ 降级，却不满足零化命题降级。本书不形式化它。
+[累积层级]{.term-ref #cumulative-hierarchy} [V♯](V.Hierarchy.html#V♯){.Agda} 是有稳定相等的 h-集合，并且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}。[描述原理]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} 说它是高一级的层。这条原理与本节有两个关系。层抬升取实例 [V♯](V.Hierarchy.html#V♯){.Agda}，就给出这条原理。这条原理又经由 `Separated`{.Agda} 的上述第二个实例给出稳定命题降级。第一个关系的逆预计不成立：在具有恒定小宇宙的 Kripke 语义中，这条原理、稳定命题降级与 Ω♯ 降级都成立，零化命题降级却不成立。这一语义只在纸面上构造，本书不将其形式化。
 
-于是，中间一列的原理都是在高一级上的[层]{.term-ref #sheaf}条件，分别针对所有有稳定相等的集合、[V♯](V.Hierarchy.html#V♯){.Agda}，或者一个小集合。图中的左列是给出低一级副本的三条原理，各按它所复制的命题命名：等级 $\ell+1$ 上的所有命题、相对于等级 $\ell$ 的零化命题，以及相对于等级 $\ell+1$ 的零化命题，其中 $\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。右列把同样的原理读作高一级的[层]{.term-ref #sheaf}条件：对每个有稳定相等、且相对于等级 $\ell$ 是[层]{.term-ref #sheaf}的集合的层抬升，对 $V_\sharp$ 的[描述原理]{.term-ref #description-principle}，以及对小真值的条件。两个框之间的记号是本节的等价，箭头是蕴涵：左列向下是 `PropResizing→NullResizing`{.Agda} 与 `NullResizing→StableResizing`{.Agda}，从层抬升到 $V_\sharp$ 上的条件则是取这个实例。最下面是引理 `Separated`{.Agda} 及其两个实例：`Ω♯ ℓ`{.Agda} 的两点 $\top$ 与 $\bot$，以及 $V_\sharp$ 的两点 $\varnothing$ 与 $\{\varnothing\}$。命题降级不是某一个对象的[层]{.term-ref #sheaf}条件，所以右上一格是空的。虚线框标出 $V_\sharp$ 上的条件，它是本书的假设之一。
+于是，零化命题降级与稳定命题降级都是在高一级上的[层]{.term-ref #sheaf}条件：前者针对每个有稳定相等、且相对于等级 `ℓ`{.Agda} 是[层]{.term-ref #sheaf}的 h-集合，后者针对小真值 `Ω♯ ℓ`{.Agda}。[描述原理]{.term-ref #description-principle}是针对 [V♯](V.Hierarchy.html#V♯){.Agda} 的同一条件，介于两者之间。图中的各行按原理所涉及的对象命名：等级 $\ell+1$ 上的所有命题、相对于等级 $\ell$ 的零化命题、集合 $V_\sharp$，以及稳定命题，即相对于等级 $\ell+1$ 的零化命题；其中 $\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。左列是给出低一级副本的三条原理，右列把它们读作高一级的[层]{.term-ref #sheaf}条件。两个框之间的记号是本节的等价，箭头是蕴涵：左列向下是 `PropResizing→NullResizing`{.Agda} 与 `NullResizing→StableResizing`{.Agda}，从层抬升到[描述原理]{.term-ref #description-principle}则是取实例 $V_\sharp$。最下面是引理 `Separated`{.Agda}。两个箭头从它所应用的[层]{.term-ref #sheaf}进入它，标着各自的两点：`Ω♯ ℓ`{.Agda} 的 $\top$ 与 $\bot$，以及 $V_\sharp$ 的 $\{\varnothing\}$ 与 $\varnothing$；一个箭头从它指向稳定命题降级。命题降级不是某一个类型的[层]{.term-ref #sheaf}条件，所以右上一格是空的。虚线框标出[描述原理]{.term-ref #description-principle}，它是本书的假设之一。
 <!--ja-->
-後の章の集合の型 [V♯](V.Hierarchy.html#V♯){.Agda} は、安定な相等をもち、レベル `ℓ`{.Agda} に関して層である集合である。[記述原理]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} は、それが一つ上のレベルの層であることを述べる。それはそこで定義され、本節との二つの関係も示される。層の持ち上げはそれを与え、それは `Separated`{.Agda} を通して安定命題リサイズを与える。第一の関係の逆は期待されない。一定の小さな宇宙をもつ Kripke [モデル]{.term-ref #model}は、この原理、安定命題リサイズ、Ω♯ リサイズを満たすが、零化命題リサイズを満たさない。本書はそれを形式化しない。
+[累積階層]{.term-ref #cumulative-hierarchy} [V♯](V.Hierarchy.html#V♯){.Agda} は、安定な相等をもち、レベル `ℓ`{.Agda} に関して層である h-集合である。[記述原理]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} は、それが一つ上のレベルの層であることを述べる。この原理は本節と二つの関係をもつ。層の持ち上げは、実例 [V♯](V.Hierarchy.html#V♯){.Agda} をとればこの原理を与える。この原理は、上の第二の実例として `Separated`{.Agda} を通し、安定命題リサイズを与える。第一の関係の逆は成り立たないと見込まれる。一定の小さな宇宙をもつ Kripke 意味論では、この原理、安定命題リサイズ、Ω♯ リサイズが成り立ち、零化命題リサイズは成り立たない。この意味論は紙の上の構成であり、本書では形式化しない。
 
-こうして中央の列の原理は、安定な相等をもつすべての集合、[V♯](V.Hierarchy.html#V♯){.Agda}、あるいは一つの小さな集合についての、一つ上のレベルでの層条件である。図中の左の列は、一つ下のレベルの複製を与える三つの原理であり、それぞれ複製する命題によって名付けられている。レベル $\ell+1$ のすべての命題、レベル $\ell$ に関する零化命題、レベル $\ell+1$ に関する零化命題である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。右の列は同じ原理を一つ上のレベルでの層条件として読む。安定な相等をもちレベル $\ell$ に関して層であるすべての集合についての層の持ち上げ、$V_\sharp$ についての[記述原理]{.term-ref #description-principle}、そして小さな真理値についての条件である。二つの枠の間の記号は本節の同値であり、矢印は含意である。左の列を下る `PropResizing→NullResizing`{.Agda} と `NullResizing→StableResizing`{.Agda}、そして層の持ち上げから実例 $V_\sharp$ をとって $V_\sharp$ についての条件へ至る含意である。最下段は補題 `Separated`{.Agda} とその二つの実例、`Ω♯ ℓ`{.Agda} の二点 $\top$ と $\bot$、$V_\sharp$ の二点 $\varnothing$ と $\{\varnothing\}$ である。命題リサイズは一つの対象の層条件ではないので、右上の枠は空である。破線の枠は $V_\sharp$ についての条件を示し、これは本書の仮定の一つである。
+こうして零化命題リサイズと安定命題リサイズは、一つ上のレベルでの層条件である。前者は安定な相等をもちレベル `ℓ`{.Agda} に関して層であるすべての h-集合について、後者は小さな真理値 `Ω♯ ℓ`{.Agda} についての条件である。[記述原理]{.term-ref #description-principle}は [V♯](V.Hierarchy.html#V♯){.Agda} についての同じ条件であり、二つの間にある。図中の各行は、原理が関わる対象によって名付けられている。レベル $\ell+1$ のすべての命題、レベル $\ell$ に関する零化命題、集合 $V_\sharp$、そして安定な命題、すなわちレベル $\ell+1$ に関する零化命題である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。左の列は一つ下のレベルの複製を与える三つの原理であり、右の列はそれらを一つ上のレベルでの層条件として読む。二つの枠の間の記号は本節の同値であり、矢印は含意である。左の列を下る `PropResizing→NullResizing`{.Agda} と `NullResizing→StableResizing`{.Agda}、そして層の持ち上げから実例 $V_\sharp$ をとって[記述原理]{.term-ref #description-principle}へ至る含意である。最下段は補題 `Separated`{.Agda} である。二本の矢印が、それを適用する層から入り、それぞれの二点、`Ω♯ ℓ`{.Agda} の $\top$ と $\bot$、$V_\sharp$ の $\{\varnothing\}$ と $\varnothing$ が添えられている。一本の矢印がそこから安定命題リサイズへ出る。命題リサイズは一つの型の層条件ではないので、右上の枠は空である。破線の枠は[記述原理]{.term-ref #description-principle}を示し、これは本書の仮定の一つである。
 <!--/-->
 
 <figure class="book-diagram" id="fig-copies-and-sheaf-lifts" aria-describedby="fig-copies-and-sheaf-lifts-caption">
@@ -1431,7 +1500,7 @@ The principles of the middle column are thus sheaf conditions one level up, for 
 <span class="factorization-label" style="left:55.0633%;top:33.3333%">$\Leftrightarrow$</span>
 <span class="factorization-label" style="left:55.0633%;top:66.6667%">$\Leftrightarrow$</span>
 <span class="factorization-label" style="left:55.6962%;top:85.8333%">$\operatorname{Separated}$</span>
-<span class="factorization-label" style="left:55.6962%;top:89.6667%">$\scriptstyle \operatorname{isSheaf}\,(\ell+1)\,X,\ \ S\,a_0,\ \ \neg\,S\,a_1\ \ \Rightarrow\ \ \operatorname{StableResizing}\,\ell$</span>
+<span class="factorization-label" style="left:55.6962%;top:89.6667%">$\scriptstyle \operatorname{isSheaf}\,(\ell+1)\,X,\ \ S\,a_0,\ \ S\,a_1\to\bot_0\ \ \Rightarrow\ \ \operatorname{StableResizing}\,\ell$</span>
 <!--en-->
 <span class="factorization-label" style="left:8.8608%;top:87.5%">the lemma</span>
 <!--zh-->
@@ -1440,7 +1509,7 @@ The principles of the middle column are thus sheaf conditions one level up, for 
 <span class="factorization-label" style="left:8.8608%;top:87.5%">補題</span>
 <!--/-->
 <span class="factorization-label" style="left:75.443%;top:77%">$\scriptstyle\top,\ \bot$</span>
-<span class="factorization-label" style="left:89.1139%;top:78%">$\scriptstyle\varnothing,\ \{\varnothing\}$</span>
+<span class="factorization-label" style="left:89.1139%;top:78%">$\scriptstyle\{\varnothing\},\ \varnothing$</span>
 <!--en-->
 <span class="factorization-label" style="left:55.6962%;top:97.5%">dashed frame: assumed by the book</span>
 <!--zh-->
@@ -1525,11 +1594,11 @@ The principles of the middle column are thus sheaf conditions one level up, for 
 <span class="factorization-label" style="left:74.7059%;top:79.7872%">$\operatorname{Description}\,\ell$</span>
 <span class="factorization-label" style="left:74.7059%;top:83.7234%">$\scriptstyle =\operatorname{isSheaf}\,(\ell+1)\,V_\sharp$</span>
 <span class="factorization-label" style="left:25.2941%;top:79.7872%">$\operatorname{Separated}$</span>
-<span class="factorization-label" style="left:25.2941%;top:83.7234%">$\scriptstyle S\,a_0,\ \neg\,S\,a_1$</span>
+<span class="factorization-label" style="left:25.2941%;top:83.7234%">$\scriptstyle S\,a_0,\ S\,a_1\to\bot_0$</span>
 <span class="factorization-label" style="left:50%;top:38.5106%">$\scriptstyle\Leftrightarrow$</span>
 <span class="factorization-label" style="left:50%;top:59.3617%">$\scriptstyle\Leftrightarrow$</span>
 <span class="factorization-label" style="left:42.3529%;top:69.5745%">$\scriptstyle\top,\ \bot$</span>
-<span class="factorization-label" style="left:50%;top:91.0638%">$\scriptstyle\varnothing,\ \{\varnothing\}$</span>
+<span class="factorization-label" style="left:50%;top:91.0638%">$\scriptstyle\{\varnothing\},\ \varnothing$</span>
 <!--en-->
 <span class="factorization-label" style="left:50%;top:96.1702%">dashed frame: assumed by the book</span>
 <!--zh-->
@@ -1542,11 +1611,11 @@ The principles of the middle column are thus sheaf conditions one level up, for 
 </div>
 <figcaption id="fig-copies-and-sheaf-lifts-caption">
 <!--en-->
-Each copying principle of the middle column is a sheaf condition one level up, and a sheaf one level up with two separated points gives stable resizing
+Null resizing, the [description principle]{.term-ref #description-principle} and stable resizing are sheaf conditions one level up; a sheaf one level up with two separated points gives stable resizing
 <!--zh-->
-中间一列的每条复制原理都是高一级的层条件，而有两个被分开的点的高一级的层给出稳定命题降级
+零化命题降级、[描述原理]{.term-ref #description-principle}与稳定命题降级都是高一级的层条件；有两个被分开的点的高一级的层给出稳定命题降级
 <!--ja-->
-中央の列の複製の原理はそれぞれ一つ上のレベルでの層条件であり、分けられた二点をもつ一つ上のレベルの層は安定命題リサイズを与える
+零化命題リサイズ、[記述原理]{.term-ref #description-principle}、安定命題リサイズは一つ上のレベルでの層条件であり、分けられた二点をもつ一つ上のレベルの層は安定命題リサイズを与える
 <!--/-->
 </figcaption>
 </figure>
@@ -1556,9 +1625,9 @@ Each copying principle of the middle column is a sheaf condition one level up, a
 
 The principles of this chapter fill a grid. Its columns are the three questions. Its rows are all propositions and the stable ones, and the middle column has two more principles between them: null resizing and the [description principle]{.term-ref #description-principle}.
 
-In each column every principle implies those below it: in the first column excluded middle implies its weak form, by the preceding chapter; in the second `PropResizing→NullResizing`{.Agda}, then the two relations of the [description principle]{.term-ref #description-principle} to null resizing and stable resizing shown in its chapter; `ΩResizing→Ω♯Resizing`{.Agda} in the third. In each row excluded middle implies the other two principles of its row (`LEM→ΩResizing`{.Agda}, `LEM→PropResizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda}, `WLEM→StableResizing`{.Agda}), invariance from excluded middle one level up. The first column is neither provable nor assumed; it anchors the grid in the familiar principles.
+In each column every principle implies those below it. In the first column, excluded middle implies its weak form, by the preceding chapter. In the second, `PropResizing→NullResizing`{.Agda} is followed by the two relations of the [description principle]{.term-ref #description-principle} stated above, to null resizing and to stable resizing. In the third, `ΩResizing→Ω♯Resizing`{.Agda}. In each row excluded middle implies the other two principles of its row (`LEM→ΩResizing`{.Agda}, `LEM→PropResizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda}, `WLEM→StableResizing`{.Agda}), where invariance needs excluded middle one level up. The first column is neither provable nor assumed; it shows where the familiar classical principles stand.
 
-The top row holds the principles of the literature, studied by de Jong and Escardó in [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023). In their naming the right cell `ΩResizing ℓ`{.Agda}, the smallness of `hProp ℓ`{.Agda}, is Ω-resizing for a single universe, and their Ω¬¬-resizing is the bottom right cell, Ω♯-resizing. The smallness of `hProp (ℓ-suc ℓ)`{.Agda} at level `ℓ`{.Agda}, their Ω-resizing from the universe one level up into level `ℓ`{.Agda}, is what this book writes [Ω⁺-resizing]{.term-intro #proposition-universe-resizing}. It is equivalent to propositional resizing and Ω-resizing together, the middle and right cells of the top row, and so gives every principle of the grid outside the first column, and with them both assumptions of the book: propositional resizing gives the [description principle]{.term-ref #description-principle} through null resizing, and Ω-resizing gives Ω♯-resizing. Ω-resizing alone gives Ω♯-resizing; the [description principle]{.term-ref #description-principle} comes from the middle column.
+The top row holds the principles of the literature, studied by de Jong and Escardó in [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023). In their naming the right cell `ΩResizing ℓ`{.Agda}, the smallness of `hProp ℓ`{.Agda}, is Ω-resizing for a single universe, and their Ω¬¬-resizing is the bottom right cell, Ω♯-resizing. Their Ω-resizing from the universe one level up into level `ℓ`{.Agda}, the smallness of `hProp (ℓ-suc ℓ)`{.Agda} at level `ℓ`{.Agda}, is what this book calls [Ω⁺-resizing]{.term-intro #proposition-universe-resizing}. It is equivalent to the middle and right cells of the top row together, propositional resizing and Ω-resizing. Given both, `liftHProp`{.Agda} identifies `hProp (ℓ-suc ℓ)`{.Agda} with `hProp ℓ`{.Agda}, which is small. Conversely, suppose that `hProp (ℓ-suc ℓ)`{.Agda} is equivalent to a small type, and code its propositions there. A proposition `A`{.Agda} one level up then has a small copy: the type of paths from the code of truth to the code of `A`{.Agda}, which lies at level `ℓ`{.Agda}. So propositional resizing holds, and `hProp ℓ`{.Agda} is small through `liftHProp`{.Agda}. Ω⁺-resizing therefore gives every principle of the grid outside the first column, and with them both assumptions of the book: propositional resizing gives the [description principle]{.term-ref #description-principle} through null resizing, and Ω-resizing gives Ω♯-resizing.
 
 In the figure, the columns are the three questions and the rows the propositions or sets concerned; $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. Each box names its principle and the characterization proved for it. An arrow is an implication: down each column, and from excluded middle to the other principles of its row, where the arrows marked $\ell+1$ start from excluded middle one level up. The dashed frames mark the two assumptions of the book.
 <!--zh-->
@@ -1566,9 +1635,9 @@ In the figure, the columns are the three questions and the rows the propositions
 
 本章的原理排成一个格局。它的三列是三个问题；它的行是所有命题与稳定命题，中间一列在两行之间另有两条原理：零化命题降级与[描述原理]{.term-ref #description-principle}。
 
-在每一列中，每条原理都蕴涵它下面的原理：第一列中，排中律蕴涵它的弱形式，见上一章；第二列是 `PropResizing→NullResizing`{.Agda}，以及[描述原理]{.term-ref #description-principle}一章中它与零化命题降级、稳定命题降级的两个关系；第三列是 `ΩResizing→Ω♯Resizing`{.Agda}。在每一行中，排中律蕴涵该行的另外两条原理 (`LEM→ΩResizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`WLEM→StableResizing`{.Agda})，其中不变性来自高一级的排中律。第一列既无法证明，也不被假设；它把格局锚定在熟悉的原理上。
+在每一列中，每条原理都蕴涵它下面的原理。第一列中，排中律蕴涵它的弱形式，见上一章。第二列中，`PropResizing→NullResizing`{.Agda} 之后是上文所述[描述原理]{.term-ref #description-principle}与零化命题降级、稳定命题降级的两个关系。第三列是 `ΩResizing→Ω♯Resizing`{.Agda}。在每一行中，排中律蕴涵该行的另外两条原理 (`LEM→ΩResizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`WLEM→StableResizing`{.Agda})，其中不变性需要高一级的排中律。第一列既无法证明，也不被假设；它标出熟悉的经典原理在格局中的位置。
 
-最上面一行是文献中的原理，de Jong 与 Escardó 在 [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) 中研究了它们。按他们的说法，右边一格 `ΩResizing ℓ`{.Agda}，即 `hProp ℓ`{.Agda} 是小的，是单个宇宙的 Ω-resizing；他们的 Ω¬¬-resizing 就是右下一格，即 Ω♯ 降级。`hProp (ℓ-suc ℓ)`{.Agda} 在等级 `ℓ`{.Agda} 上是小的，即他们从高一级的宇宙到等级 `ℓ`{.Agda} 的 Ω-resizing，本书记作 [Ω⁺ 降级]{.term-intro #proposition-universe-resizing}。它等价于命题降级与 Ω 降级合起来，即最上面一行的中间与右边两格，所以给出格局中第一列以外的每条原理，从而给出本书的两个假设：命题降级经由零化命题降级给出[描述原理]{.term-ref #description-principle}，Ω 降级给出 Ω♯ 降级。单独的 Ω 降级给出 Ω♯ 降级；[描述原理]{.term-ref #description-principle}则来自中间一列。
+最上面一行是文献中的原理，de Jong 与 Escardó 在 [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) 中研究了它们。按他们的说法，右边一格 `ΩResizing ℓ`{.Agda}，即 `hProp ℓ`{.Agda} 是小的，是单个宇宙的 Ω-resizing；他们的 Ω¬¬-resizing 就是右下一格，即 Ω♯ 降级。他们从高一级的宇宙到等级 `ℓ`{.Agda} 的 Ω-resizing，即 `hProp (ℓ-suc ℓ)`{.Agda} 在等级 `ℓ`{.Agda} 上是小的，本书称为 [Ω⁺ 降级]{.term-intro #proposition-universe-resizing}。它等价于最上面一行的中间与右边两格合起来，即命题降级与 Ω 降级。若两者都成立，`liftHProp`{.Agda} 把 `hProp (ℓ-suc ℓ)`{.Agda} 等同于小的 `hProp ℓ`{.Agda}。反过来，设 `hProp (ℓ-suc ℓ)`{.Agda} 等价于一个小类型，并在其中为它的命题编码。高一级的命题 `A`{.Agda} 便有小副本：从真命题的编码到 `A`{.Agda} 的编码的路径类型，它位于等级 `ℓ`{.Agda}。所以命题降级成立，`hProp ℓ`{.Agda} 也经由 `liftHProp`{.Agda} 成为小的。因此 Ω⁺ 降级给出格局中第一列以外的每条原理，从而给出本书的两个假设：命题降级经由零化命题降级给出[描述原理]{.term-ref #description-principle}，Ω 降级给出 Ω♯ 降级。
 
 图中的三列是三个问题，各行是所涉及的命题或集合；$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。每个框写出它的原理以及为它证明的刻画。箭头是蕴涵：沿每一列向下，以及从排中律到同一行的其他原理，其中标有 $\ell+1$ 的箭头从高一级的排中律出发。虚线框标出本书的两个假设。
 <!--ja-->
@@ -1576,9 +1645,9 @@ In the figure, the columns are the three questions and the rows the propositions
 
 本章の原理は一つの表を埋める。列は三つの問いであり、行はすべての命題と安定な命題である。中央の列には、二つの行の間にさらに二つの原理、零化命題リサイズと[記述原理]{.term-ref #description-principle}がある。
 
-各列では、どの原理もその下の原理を含意する。第一の列では前章により排中律がその弱い形を含意し、第二の列では `PropResizing→NullResizing`{.Agda} と、[記述原理]{.term-ref #description-principle}の章で示す零化命題リサイズ、安定命題リサイズとの二つの関係、第三の列では `ΩResizing→Ω♯Resizing`{.Agda} である。各行では、排中律がその行の残る二つの原理を含意する (`LEM→ΩResizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`WLEM→StableResizing`{.Agda})。不変性は一つ上のレベルの排中律から得る。第一の列は証明できず、仮定もしない。それはこの表をよく知られた原理につなぎ留める。
+各列では、どの原理もその下の原理を含意する。第一の列では、前章により排中律がその弱い形を含意する。第二の列では、`PropResizing→NullResizing`{.Agda} に続いて、上で述べた[記述原理]{.term-ref #description-principle}と零化命題リサイズ、安定命題リサイズとの二つの関係がある。第三の列は `ΩResizing→Ω♯Resizing`{.Agda} である。各行では、排中律がその行の残る二つの原理を含意する (`LEM→ΩResizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`WLEM→StableResizing`{.Agda})。不変性には一つ上のレベルの排中律が要る。第一の列は証明できず、仮定もしない。それは、よく知られた古典的な原理が表のどこに位置するかを示す。
 
-最上段の行は文献の原理であり、de Jong と Escardó が [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) で調べている。その用語では、右の枠 `ΩResizing ℓ`{.Agda}、すなわち `hProp ℓ`{.Agda} が小さいことは一つの宇宙についての Ω-resizing であり、その Ω¬¬-resizing は右下の枠、すなわち Ω♯ リサイズである。`hProp (ℓ-suc ℓ)`{.Agda} がレベル `ℓ`{.Agda} で小さいこと、すなわち一つ上の宇宙からレベル `ℓ`{.Agda} への彼らの Ω-resizing を、本書は [Ω⁺ リサイズ]{.term-intro #proposition-universe-resizing}と書く。それは命題リサイズと Ω リサイズを合わせたもの、すなわち最上段の中央と右の枠と同値であり、したがって第一の列以外の表のすべての原理を与え、それを通して本書の二つの仮定を与える。命題リサイズは零化命題リサイズを通して[記述原理]{.term-ref #description-principle}を与え、Ω リサイズは Ω♯ リサイズを与える。Ω リサイズ単独から得られるのは Ω♯ リサイズであり、[記述原理]{.term-ref #description-principle}は中央の列から来る。
+最上段の行は文献の原理であり、de Jong と Escardó が [*On Small Types in Univalent Foundations*](https://arxiv.org/abs/2111.00482) (LMCS 19:2, 2023) で調べている。その用語では、右の枠 `ΩResizing ℓ`{.Agda}、すなわち `hProp ℓ`{.Agda} が小さいことは一つの宇宙についての Ω-resizing であり、その Ω¬¬-resizing は右下の枠、すなわち Ω♯ リサイズである。一つ上の宇宙からレベル `ℓ`{.Agda} への彼らの Ω-resizing、すなわち `hProp (ℓ-suc ℓ)`{.Agda} がレベル `ℓ`{.Agda} で小さいことを、本書は [Ω⁺ リサイズ]{.term-intro #proposition-universe-resizing}と呼ぶ。これは最上段の中央と右の枠を合わせたもの、すなわち命題リサイズと Ω リサイズと同値である。両方が成り立てば、`liftHProp`{.Agda} は `hProp (ℓ-suc ℓ)`{.Agda} を小さな `hProp ℓ`{.Agda} と同一視する。逆に、`hProp (ℓ-suc ℓ)`{.Agda} が小さな型と同値であるとし、その命題をそこで符号化する。すると一つ上のレベルの命題 `A`{.Agda} は小さな複製をもつ。真の命題の符号から `A`{.Agda} の符号へのパスの型であり、これはレベル `ℓ`{.Agda} にある。したがって命題リサイズが成り立ち、`hProp ℓ`{.Agda} も `liftHProp`{.Agda} を通して小さい。こうして Ω⁺ リサイズは第一の列以外の表のすべての原理を与え、それを通して本書の二つの仮定を与える。命題リサイズは零化命題リサイズを通して[記述原理]{.term-ref #description-principle}を与え、Ω リサイズは Ω♯ リサイズを与える。
 
 図中の三つの列は三つの問いであり、各行は関係する命題または集合である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。各枠には、その原理と、それについて証明した特徴づけを書く。矢印は含意であり、各列を下る含意と、排中律からその行の他の原理への含意である。$\ell+1$ と記した矢印は一つ上のレベルの排中律から出る。破線の枠は本書の二つの仮定を示す。
 <!--/-->
@@ -1834,31 +1903,31 @@ The grid of resizing principles: implications run down each column and from excl
 </figure>
 
 <!--en-->
-The book assumes one principle from each of the last two columns: the [description principle]{.term-ref #description-principle}, that [V♯](V.Hierarchy.html#V♯){.Agda} is a sheaf one level up, and Ω♯-resizing, taken as two separate parameters of types [Description](V.Description.html#Description){.Agda} and `Ω♯Resizing ℓ`{.Agda}. Stable resizing is derived from the first and passed to the parts that use it alone. Null resizing, propositional resizing, Ω-resizing and excluded middle are studied in this chapter but assumed nowhere. Both assumptions follow from Ω⁺-resizing, and neither is a principle of logic: the truth values of set theory are read in the stable reading, which is classical at no cost. Each part of the development takes only what it uses. Presentations of sets need only Ω♯-resizing, and the [description principle]{.term-ref #description-principle} enters only where a set described uniquely up to double negation must be produced as data.
+The book assumes one principle from each of the last two columns, as two separate hypotheses: the [description principle]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda}, that [V♯](V.Hierarchy.html#V♯){.Agda} is a sheaf one level up, and Ω♯-resizing `Ω♯Resizing ℓ`{.Agda}. Stable resizing follows from the first. Null resizing, propositional resizing, Ω-resizing and excluded middle in both forms are studied in this chapter but assumed nowhere. Both assumptions follow from Ω⁺-resizing, and neither is a principle of logic: the truth values of set theory are read in the stable reading, which is classical at no cost. Read through extraction, the [description principle]{.term-ref #description-principle} says that a set described uniquely up to double negation exists as data.
 <!--zh-->
-本书在后两列中各假设一条原理：[描述原理]{.term-ref #description-principle}，即 [V♯](V.Hierarchy.html#V♯){.Agda} 是高一级的层，以及 Ω♯ 降级，作为类型分别为 [Description](V.Description.html#Description){.Agda} 与 `Ω♯Resizing ℓ`{.Agda} 的两个分开的参数。稳定命题降级由前者推出，并传给只用到它的部分。零化命题降级、命题降级、Ω 降级与排中律在本章中得到研究，但在任何地方都不被假设。两条假设都由 Ω⁺ 降级推出，而且都不是逻辑原理：集合论的真值按稳定读法来读，它无需代价就是经典的。本书的每一部分只取它用到的假设。集合的呈现只需要 Ω♯ 降级；[描述原理]{.term-ref #description-principle}只在必须把一个在双重否定意义下被唯一刻画的集合作为数据给出时才进场。
+本书在后两列中各假设一条原理，作为两个分开的假设：[描述原理]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda}，即 [V♯](V.Hierarchy.html#V♯){.Agda} 是高一级的层，以及 Ω♯ 降级 `Ω♯Resizing ℓ`{.Agda}。稳定命题降级由前者推出。零化命题降级、命题降级、Ω 降级以及两种形式的排中律在本章中得到研究，但在任何地方都不被假设。两条假设都由 Ω⁺ 降级推出，而且都不是逻辑原理：集合论的真值按稳定读法来读，它无需代价就是经典的。经由提取来读，[描述原理]{.term-ref #description-principle}说的是：在双重否定意义下被唯一刻画的集合作为数据存在。
 <!--ja-->
-本書は後ろの二つの列から一つずつ原理を仮定する。[V♯](V.Hierarchy.html#V♯){.Agda} が一つ上のレベルの層であるという[記述原理]{.term-ref #description-principle}と、Ω♯ リサイズであり、型 [Description](V.Description.html#Description){.Agda} と `Ω♯Resizing ℓ`{.Agda} の別々の引数としてとる。安定命題リサイズは前者から導き、それだけを使う部分に渡す。零化命題リサイズ、命題リサイズ、Ω リサイズ、排中律は本章で調べるが、どこでも仮定しない。二つの仮定はどちらも Ω⁺ リサイズから従い、どちらも論理の原理ではない。集合論の真理値は安定な読み方で読まれ、それは代価なしに古典的である。展開の各部分は、自分が使う仮定だけをとる。集合の提示に要るのは Ω♯ リサイズだけであり、[記述原理]{.term-ref #description-principle}は、二重否定の意味で一意に記述される集合をデータとして与えなければならないところでだけ現れる。
+本書は後ろの二つの列から一つずつ原理を、別々の仮定として仮定する。[V♯](V.Hierarchy.html#V♯){.Agda} が一つ上のレベルの層であるという[記述原理]{.term-ref #description-principle} [Description](V.Description.html#Description){.Agda} と、Ω♯ リサイズ `Ω♯Resizing ℓ`{.Agda} である。安定命題リサイズは前者から従う。零化命題リサイズ、命題リサイズ、Ω リサイズ、二つの形の排中律は本章で調べるが、どこでも仮定しない。二つの仮定はどちらも Ω⁺ リサイズから従い、どちらも論理の原理ではない。集合論の真理値は安定な読み方で読まれ、それは代価なしに古典的である。抽出を通して読めば、[記述原理]{.term-ref #description-principle}は、二重否定の意味で一意に記述される集合がデータとして存在することを述べる。
 <!--/-->
 
 <!--en-->
 ## Recap
 
-Essential smallness is measured by equivalence (`isEssSmall`{.Agda}, `isPropIsEssSmall`{.Agda}). Two rows of truth values, all propositions and the stable ones, form a chain from the Booleans through level `ℓ`{.Agda} to level `ℓ-suc ℓ`{.Agda} (`liftHProp`{.Agda}, `liftΩ♯`{.Agda}), and the chapter asked three questions of it. Whether a type of truth values is the Booleans is external excluded middle, settled in the preceding chapter. Invariance one level up is propositional resizing for all propositions (`PropResizing`{.Agda}, `PropResizing↔isEquivLiftHProp`{.Agda}) and stable resizing for the stable ones (`StableResizing`{.Agda}, `StableResizing↔isEquivLiftΩ♯`{.Agda}), with null resizing between them (`NullResizing`{.Agda}, `PropResizing→NullResizing`{.Agda}, `lowerNull`{.Agda}, `NullResizing→StableResizing`{.Agda}, `PropResizing→StableResizing`{.Agda}). Smallness at level `ℓ`{.Agda} is Ω-resizing and Ω♯-resizing (`ΩResizing`{.Agda}, `Ω♯Resizing`{.Agda}, `ΩResizing→Ω♯Resizing`{.Agda}), and Ω♯-resizing gives the small truth values small codes (`Encoding`{.Agda}). Excluded middle implies the principles of its row (`LEM→ΩResizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda}, `LEM→PropResizing`{.Agda}, `WLEM→StableResizing`{.Agda}). Read on objects, the invariance principles say which sets are sheaves one level up: null resizing is the sheaf lift (`SheafLift`{.Agda}, `NullResizing↔SheafLift`{.Agda}), two points that a small predicate separates in a sheaf one level up give stable resizing (`Separated`{.Agda}), and stable resizing is the sheaf condition one level up on the small truth values (`isSheafΩ♯→StableResizing`{.Agda}, `StableResizing↔isSheafΩ♯`{.Agda}). Thus the two things that the preceding chapter left are the first column of the grid and its middle column read on objects, and the book assumes one principle from each of the last two columns: the [description principle]{.term-ref #description-principle} and Ω♯-resizing.
+Essential smallness is measured by equivalence (`isEssSmall`{.Agda}, `isPropIsEssSmall`{.Agda}). Two rows of truth values, all propositions and the stable ones, form a chain from the Booleans through level `ℓ`{.Agda} to level `ℓ-suc ℓ`{.Agda} (`liftHProp`{.Agda}, `liftΩ♯`{.Agda}), and the chapter asked three questions of it. Whether a type of truth values is the Booleans is external excluded middle, settled in the preceding chapter. Invariance one level up is propositional resizing for all propositions (`PropResizing`{.Agda}, `PropResizing↔isEquivLiftHProp`{.Agda}) and stable resizing for the stable ones (`StableResizing`{.Agda}, `StableResizing↔isEquivLiftΩ♯`{.Agda}), with null resizing between them (`NullResizing`{.Agda}, `PropResizing→NullResizing`{.Agda}, `lowerNull`{.Agda}, `NullResizing→StableResizing`{.Agda}, `PropResizing→StableResizing`{.Agda}). Smallness at level `ℓ`{.Agda} is Ω-resizing and Ω♯-resizing (`ΩResizing`{.Agda}, `Ω♯Resizing`{.Agda}, `ΩResizing→Ω♯Resizing`{.Agda}), and Ω♯-resizing gives the small truth values small codes (`Encoding`{.Agda}). Excluded middle implies the other principles of its row (`LEM→ΩResizing`{.Agda}, `WLEM→Ω♯Resizing`{.Agda}, `LEM→PropResizing`{.Agda}, `WLEM→StableResizing`{.Agda}). Read on objects, the invariance principles say which h-sets are sheaves one level up: null resizing is the sheaf lift (`SheafLift`{.Agda}, `NullResizing↔SheafLift`{.Agda}), two points that a small predicate separates in a sheaf one level up give stable resizing (`Separated`{.Agda}), and stable resizing is the sheaf condition one level up on the small truth values (`isSheafΩ♯→StableResizing`{.Agda}, `StableResizing↔isSheafΩ♯`{.Agda}). Thus the two things that the preceding chapter left are the first column of the grid and its middle column read on objects, and the book assumes one principle from each of the last two columns: the [description principle]{.term-ref #description-principle} and Ω♯-resizing.
 
-This chapter and the two before it fit into one figure. In the figure, the first band is the chapter on double-negation sheaves: a test and the two notions it judges, null propositions and sheaves, which agree for propositions. The second band is the chapter on internal classical logic. It separates the reasoning that is free, at the level of the tests, through a small copy, or one level up in the stable reading, from the two things that are not free, and dashed lines carry these into the third band. There they become the first column and the middle column of the grid of this chapter. As in the grid, $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}, an arrow is an implication, and the dashed frames mark the assumption of the book.
+This chapter and the two before it fit into one figure. In the figure, $\ell_0$ is the level of the tests. The first band is the chapter on double-negation sheaves: a test and the two notions it judges, null propositions and sheaves, which agree for propositions. The second band is the chapter on internal classical logic. It separates the reasoning that is free, at the level of the tests, through a small copy, or one level up in the stable reading, from the two things that are not free, and dashed lines carry these into the third band. There they become the first column and the middle column of the grid of this chapter. As in the grid, $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}, an arrow is an implication, and the dashed frames mark the assumption of the book.
 <!--zh-->
 ## 小结
 
-本质上小由等价来衡量 (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。所有命题与稳定命题这两行真值，构成从布尔值经等级 `ℓ`{.Agda} 到等级 `ℓ-suc ℓ`{.Agda} 的链 (`liftHProp`{.Agda}、`liftΩ♯`{.Agda})，本章对它提出了三个问题。真值类型是否就是布尔值，这是外部排中律，已在上一章解决。抬一级的不变性，对所有命题是命题降级 (`PropResizing`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})，对稳定命题是稳定命题降级 (`StableResizing`{.Agda}、`StableResizing↔isEquivLiftΩ♯`{.Agda})，零化命题降级介于两者之间 (`NullResizing`{.Agda}、`PropResizing→NullResizing`{.Agda}、`lowerNull`{.Agda}、`NullResizing→StableResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。在本级是小的，就是 Ω 降级与 Ω♯ 降级 (`ΩResizing`{.Agda}、`Ω♯Resizing`{.Agda}、`ΩResizing→Ω♯Resizing`{.Agda})，Ω♯ 降级为小真值提供小编码 (`Encoding`{.Agda})。排中律蕴涵它那一行的原理 (`LEM→ΩResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→StableResizing`{.Agda})。在对象上读，不变性原理说的是哪些集合是高一级的[层]{.term-ref #sheaf}：零化命题降级就是层抬升 (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})，高一级的层中被小谓词分开的两个点给出稳定命题降级 (`Separated`{.Agda})，而稳定命题降级就是小真值上在高一级的[层]{.term-ref #sheaf}条件 (`isSheafΩ♯→StableResizing`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。因此，上一章留下的两件事，一件是格局的第一列，另一件是在对象上读出的中间一列；本书在后两列中各假设一条原理：[描述原理]{.term-ref #description-principle}与 Ω♯ 降级。
+本质上小由等价来衡量 (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。所有命题与稳定命题这两行真值，构成从布尔值经等级 `ℓ`{.Agda} 到等级 `ℓ-suc ℓ`{.Agda} 的链 (`liftHProp`{.Agda}、`liftΩ♯`{.Agda})，本章对它提出了三个问题。真值类型是否就是布尔值，这是外部排中律，已在上一章解决。抬一级的不变性，对所有命题是命题降级 (`PropResizing`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})，对稳定命题是稳定命题降级 (`StableResizing`{.Agda}、`StableResizing↔isEquivLiftΩ♯`{.Agda})，零化命题降级介于两者之间 (`NullResizing`{.Agda}、`PropResizing→NullResizing`{.Agda}、`lowerNull`{.Agda}、`NullResizing→StableResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。在本级是小的，就是 Ω 降级与 Ω♯ 降级 (`ΩResizing`{.Agda}、`Ω♯Resizing`{.Agda}、`ΩResizing→Ω♯Resizing`{.Agda})，Ω♯ 降级为小真值提供小编码 (`Encoding`{.Agda})。排中律蕴涵它那一行的其他原理 (`LEM→ΩResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→StableResizing`{.Agda})。在对象上读，不变性原理说的是哪些 h-集合是高一级的[层]{.term-ref #sheaf}：零化命题降级就是层抬升 (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})，高一级的层中被小谓词分开的两个点给出稳定命题降级 (`Separated`{.Agda})，而稳定命题降级就是小真值上在高一级的[层]{.term-ref #sheaf}条件 (`isSheafΩ♯→StableResizing`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。因此，上一章留下的两件事，一件是格局的第一列，另一件是在对象上读出的中间一列；本书在后两列中各假设一条原理：[描述原理]{.term-ref #description-principle}与 Ω♯ 降级。
 
-本章与前两章可以合成一张图。图中的第一带是双重否定层一章：一个检验，以及它所检验的两个概念，即零化命题与[层]{.term-ref #sheaf}，二者在命题上一致。第二带是内部经典逻辑一章。它把免费的推理，即在检验所在的等级上、借助小副本、或在高一级的稳定读法中的推理，与两件不免费的事分开，虚线把这两件事带到第三带。在那里，它们成为本章格局的第一列与中间一列。与格局图一样，$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}，箭头是蕴涵，虚线框标出本书的假设。
+本章与前两章可以合成一张图。图中的 $\ell_0$ 是检验所在的等级。第一带是双重否定层一章：一个检验，以及它所检验的两个概念，即零化命题与[层]{.term-ref #sheaf}，二者在命题上一致。第二带是内部经典逻辑一章。它把免费的推理，即在检验所在的等级上、借助小副本、或在高一级的稳定读法中的推理，与两件不免费的事分开，虚线把这两件事带到第三带。在那里，它们成为本章格局的第一列与中间一列。与格局图一样，$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}，箭头是蕴涵，虚线框标出本书的假设。
 <!--ja-->
 ## まとめ
 
-本質的な小ささは同値によって測られる (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。すべての命題と安定な命題という真理値の二つの行は、ブール値からレベル `ℓ`{.Agda} を経てレベル `ℓ-suc ℓ`{.Agda} に至る鎖をなし (`liftHProp`{.Agda}、`liftΩ♯`{.Agda})、本章はそれに三つの問いを立てた。真理値の型がブール値であるかどうかは外部の排中律であり、前章で決着した。一つ上のレベルでの不変性は、すべての命題については命題リサイズであり (`PropResizing`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})、安定な命題については安定命題リサイズであり (`StableResizing`{.Agda}、`StableResizing↔isEquivLiftΩ♯`{.Agda})、零化命題リサイズがその間にある (`NullResizing`{.Agda}、`PropResizing→NullResizing`{.Agda}、`lowerNull`{.Agda}、`NullResizing→StableResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。自分のレベルで小さいことは Ω リサイズと Ω♯ リサイズであり (`ΩResizing`{.Agda}、`Ω♯Resizing`{.Agda}、`ΩResizing→Ω♯Resizing`{.Agda})、Ω♯ リサイズは小さな真理値に小さな符号を与える (`Encoding`{.Agda})。排中律はその行の原理を含意する (`LEM→ΩResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→StableResizing`{.Agda})。対象の上で読むと、不変性の原理はどの集合が一つ上のレベルの層であるかを述べる。零化命題リサイズは層の持ち上げであり (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})、一つ上のレベルの層で小さな述語が分ける二点は安定命題リサイズを与え (`Separated`{.Agda})、安定命題リサイズは小さな真理値についての一つ上のレベルでの層条件である (`isSheafΩ♯→StableResizing`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。したがって、前章が残した二つのことは、表の第一の列と、対象の上で読んだ中央の列であり、本書は後ろの二つの列から一つずつ原理を仮定する。[記述原理]{.term-ref #description-principle}と Ω♯ リサイズである。
+本質的な小ささは同値によって測られる (`isEssSmall`{.Agda}、`isPropIsEssSmall`{.Agda})。すべての命題と安定な命題という真理値の二つの行は、ブール値からレベル `ℓ`{.Agda} を経てレベル `ℓ-suc ℓ`{.Agda} に至る鎖をなし (`liftHProp`{.Agda}、`liftΩ♯`{.Agda})、本章はそれに三つの問いを立てた。真理値の型がブール値であるかどうかは外部の排中律であり、前章で決着した。一つ上のレベルでの不変性は、すべての命題については命題リサイズであり (`PropResizing`{.Agda}、`PropResizing↔isEquivLiftHProp`{.Agda})、安定な命題については安定命題リサイズであり (`StableResizing`{.Agda}、`StableResizing↔isEquivLiftΩ♯`{.Agda})、零化命題リサイズがその間にある (`NullResizing`{.Agda}、`PropResizing→NullResizing`{.Agda}、`lowerNull`{.Agda}、`NullResizing→StableResizing`{.Agda}、`PropResizing→StableResizing`{.Agda})。自分のレベルで小さいことは Ω リサイズと Ω♯ リサイズであり (`ΩResizing`{.Agda}、`Ω♯Resizing`{.Agda}、`ΩResizing→Ω♯Resizing`{.Agda})、Ω♯ リサイズは小さな真理値に小さな符号を与える (`Encoding`{.Agda})。排中律はその行の他の原理を含意する (`LEM→ΩResizing`{.Agda}、`WLEM→Ω♯Resizing`{.Agda}、`LEM→PropResizing`{.Agda}、`WLEM→StableResizing`{.Agda})。対象の上で読むと、不変性の原理はどの h-集合が一つ上のレベルの層であるかを述べる。零化命題リサイズは層の持ち上げであり (`SheafLift`{.Agda}、`NullResizing↔SheafLift`{.Agda})、一つ上のレベルの層で小さな述語が分ける二点は安定命題リサイズを与え (`Separated`{.Agda})、安定命題リサイズは小さな真理値についての一つ上のレベルでの層条件である (`isSheafΩ♯→StableResizing`{.Agda}、`StableResizing↔isSheafΩ♯`{.Agda})。したがって、前章が残した二つのことは、表の第一の列と、対象の上で読んだ中央の列であり、本書は後ろの二つの列から一つずつ原理を仮定する。[記述原理]{.term-ref #description-principle}と Ω♯ リサイズである。
 
-本章と前の二つの章は一枚の図にまとまる。図中の第一の帯は二重否定層の章であり、検査と、それが検査する二つの概念、すなわち零化命題と層を示す。二つは命題については一致する。第二の帯は内部古典論理の章である。検査のレベルで、小さな複製を通して、あるいは一つ上の安定な読み方で行う無償の推論を、無償でない二つのことから分け、破線がその二つを第三の帯へ運ぶ。そこでそれらは本章の表の第一の列と中央の列になる。表の図と同じく、$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表し、矢印は含意であり、破線の枠は本書の仮定を示す。
+本章と前の二つの章は一枚の図にまとまる。図中の $\ell_0$ は検査のレベルである。第一の帯は二重否定層の章であり、検査と、それが検査する二つの概念、すなわち零化命題と層を示す。二つは命題については一致する。第二の帯は内部古典論理の章である。検査のレベルで、小さな複製を通して、あるいは一つ上の安定な読み方で行う無償の推論を、無償でない二つのことから分け、破線がその二つを第三の帯へ運ぶ。そこでそれらは本章の表の第一の列と中央の列になる。表の図と同じく、$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表し、矢印は含意であり、破線の枠は本書の仮定を示す。
 <!--/-->
 
 <figure class="book-diagram" id="fig-base-summary" aria-describedby="fig-base-summary-caption">
@@ -1911,11 +1980,11 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <path class="diagram-map-tip" d="M647.2 785.6 L655 788 L649.2 793.7"/>
 </svg>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:3.2%">Chapter 1: double-negation sheaves</span>
+<span class="factorization-label" style="left:50%;top:3.2%">Double-negation sheaves</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:3.2%">第 1 章：双重否定层</span>
+<span class="factorization-label" style="left:50%;top:3.2%">双重否定层</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:3.2%">第 1 章：二重否定層</span>
+<span class="factorization-label" style="left:50%;top:3.2%">二重否定層</span>
 <!--/-->
 <!--en-->
 <span class="factorization-label" style="left:26.9737%;top:8.2286%">test</span>
@@ -1931,11 +2000,11 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <span class="factorization-label" style="left:86.1842%;top:11.2%">$\scriptstyle \operatorname{caseSheaf},\ \mathfrak{B}\,\ell_0\,\ell,\ \operatorname{extract}$</span>
 <span class="factorization-label" style="left:72.0395%;top:9.7143%">$\Leftrightarrow$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:18.2857%">Chapter 2: internal classical logic</span>
+<span class="factorization-label" style="left:50%;top:18.2857%">Internal classical logic</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:18.2857%">第 2 章：内部经典逻辑</span>
+<span class="factorization-label" style="left:50%;top:18.2857%">内部经典逻辑</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:18.2857%">第 2 章：内部古典論理</span>
+<span class="factorization-label" style="left:50%;top:18.2857%">内部古典論理</span>
 <!--/-->
 <!--en-->
 <span class="factorization-label" style="left:5.2632%;top:24.5714%">free</span>
@@ -1955,7 +2024,7 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <!--en-->
 <span class="factorization-label" style="left:26.9737%;top:26.0571%">same level</span>
 <!--zh-->
-<span class="factorization-label" style="left:26.9737%;top:26.0571%">同层</span>
+<span class="factorization-label" style="left:26.9737%;top:26.0571%">同一等级</span>
 <!--ja-->
 <span class="factorization-label" style="left:26.9737%;top:26.0571%">同じレベル</span>
 <!--/-->
@@ -1980,11 +2049,11 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <span class="factorization-label" style="left:86.1842%;top:33.7143%">$\operatorname{Extraction}\,X$</span>
 <span class="factorization-label" style="left:86.1842%;top:36.3429%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:43.4286%">Chapter 3: resizing principles</span>
+<span class="factorization-label" style="left:50%;top:43.4286%">Resizing principles</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:43.4286%">第 3 章：降级原理</span>
+<span class="factorization-label" style="left:50%;top:43.4286%">降级原理</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:43.4286%">第 3 章：リサイズ原理</span>
+<span class="factorization-label" style="left:50%;top:43.4286%">リサイズ原理</span>
 <!--/-->
 <!--en-->
 <span class="factorization-label" style="left:26.9737%;top:48.5714%">the Booleans?</span>
@@ -2061,11 +2130,11 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <path class="diagram-guide" d="M20 1111 H320 V1157 H20 V1111"/>
 </svg>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:1.9934%">Chapter 1: double-negation sheaves</span>
+<span class="factorization-label" style="left:50%;top:1.9934%">Double-negation sheaves</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:1.9934%">第 1 章：双重否定层</span>
+<span class="factorization-label" style="left:50%;top:1.9934%">双重否定层</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:1.9934%">第 1 章：二重否定層</span>
+<span class="factorization-label" style="left:50%;top:1.9934%">二重否定層</span>
 <!--/-->
 <!--en-->
 <span class="factorization-label" style="left:50%;top:5.2741%">test</span>
@@ -2081,11 +2150,11 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <span class="factorization-label" style="left:74.1176%;top:12.1678%">$\scriptstyle \operatorname{caseSheaf},\ \mathfrak{B},\ \operatorname{extract}$</span>
 <span class="factorization-label" style="left:50%;top:11.2957%">$\scriptstyle\Leftrightarrow$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:16.4452%">Chapter 2: internal classical logic</span>
+<span class="factorization-label" style="left:50%;top:16.4452%">Internal classical logic</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:16.4452%">第 2 章：内部经典逻辑</span>
+<span class="factorization-label" style="left:50%;top:16.4452%">内部经典逻辑</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:16.4452%">第 2 章：内部古典論理</span>
+<span class="factorization-label" style="left:50%;top:16.4452%">内部古典論理</span>
 <!--/-->
 <!--en-->
 <span class="factorization-label" style="left:50%;top:18.6047%">free</span>
@@ -2098,7 +2167,7 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <!--en-->
 <span class="factorization-label" style="left:50%;top:22.799%">same level</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:22.799%">同层</span>
+<span class="factorization-label" style="left:50%;top:22.799%">同一等级</span>
 <!--ja-->
 <span class="factorization-label" style="left:50%;top:22.799%">同じレベル</span>
 <!--/-->
@@ -2130,11 +2199,11 @@ This chapter and the two before it fit into one figure. In the figure, the first
 <span class="factorization-label" style="left:50%;top:43.5216%">$\operatorname{Extraction}\,X$</span>
 <span class="factorization-label" style="left:50%;top:45.0581%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:49.3355%">Chapter 3: resizing principles</span>
+<span class="factorization-label" style="left:50%;top:49.3355%">Resizing principles</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:49.3355%">第 3 章：降级原理</span>
+<span class="factorization-label" style="left:50%;top:49.3355%">降级原理</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:49.3355%">第 3 章：リサイズ原理</span>
+<span class="factorization-label" style="left:50%;top:49.3355%">リサイズ原理</span>
 <!--/-->
 <!--en-->
 <span class="factorization-label" style="left:50%;top:51.495%">the Booleans?</span>
