@@ -314,7 +314,7 @@
         "zh": "基础词汇",
         "ja": "基礎語彙"
       },
-      "human_reviewed": false
+      "human_reviewed": true
     },
     {
       "id": "Base.DoubleNegationSheaf",
