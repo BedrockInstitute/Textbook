@@ -25,34 +25,23 @@ open import FOL.Manipulation.ConstantOccurrences using
 ```
 
 <!--en-->
+A formula can refer to a fixed object in two ways. A constant can name the object, and a constant interpretation gives its value. A free variable can leave a place for the object, and the [environment]{.term-ref #variable-environment} gives its value. In set theory, definability from parameters is commonly stated the second way. A set is *definable from parameters* when a parameter-free formula defines it once fixed objects, the parameters, are assigned to some of its free variables. A formula over a constant domain `K`{.Agda} may instead mention such objects as constants. Can every formula with constants be rewritten as a parameter-free formula, with the constants supplied by the environment, without changing its truth value?
 
-A formula with constants can be converted into a parameter-free formula by replacing each constant occurrence with a fresh variable and recording the constants in a vector. Supplying that vector through the environment preserves satisfaction, which makes formulas with parameters available to later coding arguments.
+This chapter shows that it can. We replace each occurrence of a constant by a new free variable, placed after the original free variables. We first define this replacement, then prove that the new formula, read in the environment extended by the interpreted constants, has the same truth value as the original.
 
-This chapter builds the replacement itself. The occurrence count from FOL.Manipulation.ConstantOccurrences fixes how many new variables are needed, and a placement decides which variable slot each occurrence receives. The substitution runs in a single structural pass, and the adequacy theorem at the end identifies satisfaction before and after, which is what later coding of formulas will rely on.
+The new variables correspond to occurrences, not to distinct constants. A formula that mentions a constant `a`{.Agda} twice receives two new variables, and both take the value `ι a`{.Agda}. One variable for each distinct constant would require deciding whether two constant names are equal. The constant domain is an arbitrary type, and its equality need not be decidable. The occurrences are those that `countFo`{.Agda} counts and `constantsFo`{.Agda} lists from left to right. A formula `φ`{.Agda} thus receives `countFo φ`{.Agda} new variables, and `constantsFo φ`{.Agda} records the constant that each of them replaces. The values of the new variables form a vector, which the concatenation `_++_`{.Agda} appends to the original environment.
 <!--zh-->
+公式可以用两种方式指称一个固定的对象：一是用常元名指称它，其值来自常元解释；二是为它留一个自由变元，其值由[环境]{.term-ref #variable-environment}提供。在集合论中，带参数的可定义性通常按第二种方式陈述：把一些固定对象，即「参数」，指派给某条无参公式的若干自由变元后，如果这条公式定义出某个集合，就说这个集合「带参数可定义」。而常元域 `K`{.Agda} 上的公式可以把这样的对象写成常元。能否把每条带常元的公式改写为一条无参公式，由环境提供原来的常元，而不改变它的真值？
 
-带常元的公式可通过将每次常元出现替换为新变元，并把这些常元记录在向量中，转成无参公式。通过环境供给该向量会保持满足关系，从而使带参数公式可用于后续符号化论证。
+本章给出肯定的回答。我们把常元的每次出现替换为一个新的自由变元，放在原有自由变元之后。先定义这种替换，再证明：在以经解释的常元扩张后的环境中读新公式，所得真值与原公式的真值相同。
 
-本章构造这个替换本身。FOL.Manipulation.ConstantOccurrences 中的出现计数决定了需要多少个新变元，而安置决定每次出现获得哪个变元位。替换只做一次结构遍历；章末的充分性定理识别替换前后的满足关系，这正是后续对公式符号化时所依赖的事实。
+新变元对应的是常元的出现，而不是互不相同的常元。两次提到常元 `a`{.Agda} 的公式会得到两个新变元，它们都取值 `ι a`{.Agda}。若要让每个不同的常元只对应一个变元，就得判断两个常元名是否相等；而常元域是任意类型，其上的相等未必可判定。这里的出现，正是 `countFo`{.Agda} 所数、`constantsFo`{.Agda} 自左向右列出的那些出现。于是公式 `φ`{.Agda} 得到 `countFo φ`{.Agda} 个新变元，`constantsFo φ`{.Agda} 记录每个新变元所替换的常元。新变元的值组成一个向量，由拼接 `_++_`{.Agda} 接在原环境之后。
 <!--ja-->
+論理式が固定された対象を指す方法は二つある。定数名で名指して、その値を定数解釈から得るか、自由変数を残して、その値を[環境]{.term-ref #variable-environment}から得るかである。集合論では、パラメータ付きの定義可能性はふつう後者の方法で述べられる。パラメータを持たない論理式のいくつかの自由変数に、パラメータと呼ばれる固定された対象を割り当てたとき、その論理式がある集合を定義するなら、その集合は「パラメータ付きで定義可能」であるという。一方、定数域 `K`{.Agda} 上の論理式は、そのような対象を定数として書くことができる。定数を含むどの論理式も、真理値を変えずに、定数を環境から与えるパラメータを持たない論理式に書き換えられるだろうか。
 
-定数を含む論理式は、定数の各出現を新しい変数で置き換え、その定数をベクトルに記録することで、パラメータを持たない論理式へ変換できる。そのベクトルを環境から与えても充足関係は保存されるため、パラメータ付き論理式を後の符号化に利用できる。
+本章はこの問いに肯定的に答える。定数の各出現を新しい自由変数に置き換え、元の自由変数の後ろに置く。まずこの置き換えを定義し、次に、解釈した定数で拡張した環境で新しい論理式を読むと、元の論理式と同じ真理値が得られることを証明する。
 
-本章ではこの置換そのものを構成する。FOL.Manipulation.ConstantOccurrences の出現数え上げが新しく必要な変数の個数を決め、配置が各出現にどの変数の枠を与えるかを決める。置換は構造的な一回の走査で済み、章末の妥当性定理が置換前後の充足関係を同一視する。これが後で論理式を符号化するときに用いる事実である。
-<!--/-->
-
-<!--en-->
-Chapter introductions of formulas often need constants: to say that a set $a$ is definable from parameters, one writes a formula mentioning $a$ by name. For coding arguments, however, it is convenient to work with parameter-free formulas only. Parameter abstraction is the translation that makes this possible: replace each constant occurrence by a fresh variable, and record the constants in a vector that the environment will supply.
-
-The replacement works occurrence by occurrence, not constant by constant. If the constant $c$ appears twice, it is recorded twice and receives two variables. Recording occurrences this way means the translation never has to decide whether two names are equal, so the alphabet `K` needs no decidable equality; the positional count from the chapter on constant occurrences does all the bookkeeping.
-<!--zh-->
-公式的章首引言常常需要常元：要说集合 $a$ 可由参数定义，人们会写下提到 $a$ 的公式。但对编码论证而言，只使用无参公式会更方便。参数抽象正是使这成为可能的翻译：把每次常元出现换成新变元，并把诸常元记录在一个向量中，交给环境供给。
-
-这个替换按出现逐一进行，而不是按常元本身。若常元 $c$ 出现两次，它就被记录两次、获得两个变元。按出现记录意味着翻译无须判断两个名字是否相等，因此字母表 `K` 不需要可判定相等；常元出现一章的位置计数完成了全部簿记。
-<!--ja-->
-論理式を使う議論では定数が要る。集合 $a$ がパラメータ付きで定義可能だと言うには、$a$ を名前で言及する論理式を書くからである。しかし符号化の議論では、パラメータを持たない論理式だけを扱えると便利である。パラメータ抽象はそれを可能にする翻訳である。定数の各出現を新しい変数に置き換え、定数をベクトルに記録して環境から供給できるようにする。
-
-この置き換えは定数ごとではなく、出現ごとに行われる。定数 $c$ が二度現れれば、二度記録され、二つの変数を受け取る。出現単位で記録するため、翻訳は二つの名前が等しいかを判定する必要がなく、アルファベット `K` に可判定な等式は要らない。定数の出現を数える章の位置的な数え上げが簿記のすべてを担う。
+新しい変数は、相異なる定数ではなく出現に対応する。定数 `a`{.Agda} に二度言及する論理式は新しい変数を二つ受け取り、どちらも値 `ι a`{.Agda} をとる。相異なる定数ごとに変数を一つにするには、二つの定数名が等しいかを判定しなければならないが、定数域は任意の型であり、その等しさは判定可能とは限らない。ここでの出現は、`countFo`{.Agda} が数え、`constantsFo`{.Agda} が左から右へ並べるものである。したがって論理式 `φ`{.Agda} は新しい変数を `countFo φ`{.Agda} 個受け取り、`constantsFo φ`{.Agda} はそれぞれが置き換える定数を記録する。新しい変数の値はベクトルをなし、連結 `_++_`{.Agda} によって元の環境の後ろにつながれる。
 <!--/-->
 
 ```agda
@@ -60,74 +49,64 @@ open import Cubical.Data.Vec using ( _++_ )
 ```
 
 <!--en-->
-Concretely, the translation consumes two pieces of data prepared in "Constants by occurrence": the number of constant occurrences, which fixes how many fresh variables are needed, and the recorded vector of constants, which fixes what those variables will stand for once interpreted. The replacement itself is described by a placement, a function deciding which variable slot each occurrence receives.
+## Replacing constants by variables
 
-The whole construction is one structural pass over the formula. Its adequacy theorem, proved at the end of the chapter, identifies satisfaction of the original formula under a constant interpretation with satisfaction of the abstraction under the extended environment, and this identification is what later coding arguments rely on.
+Which variable should replace a given occurrence? In the formula we aim at, occurrence `j`{.Agda} of `φ : Formula K n`{.Agda} becomes the variable at position `padLeft n j`{.Agda}, past the `n`{.Agda} original positions. A recursion on `φ`{.Agda} cannot produce this final form directly. In a conjunction `φ ∧̇ ψ`{.Agda}, the occurrences of `ψ`{.Agda} follow those of `φ`{.Agda}, so occurrence `j`{.Agda} of `ψ`{.Agda} must become the variable at position `padLeft n (padLeft (countFo φ) j)`{.Agda}. This position lies in the context `n + (countFo φ + countFo ψ)`{.Agda}, not in the context `n + countFo ψ`{.Agda} that `ψ`{.Agda} alone would give. The recursion therefore also receives the target context `n + k`{.Agda} and the choice of positions. A function `θ`{.Agda} that assigns to each occurrence a variable position of the target context is called a **placement**. We first define the replacement for an arbitrary placement, then take the placement that puts the new variables after the original ones.
+
+**Construction** (`placeTm`{.Agda} `placeFo`{.Agda}) For a placement `θ`{.Agda} into the context `n + k`{.Agda}, the two traversals replace each occurrence by the variable that `θ`{.Agda} assigns to it. They keep every original variable at its position, and their results are parameter-free.
+
+- `placeTm`{.Agda} For a term `t : Term K n`{.Agda} and a placement `θ : Fin (countTm t) → Fin (n + k)`{.Agda}, it gives a term in `Term ⊥* (n + k)`{.Agda}.
+- `placeFo`{.Agda} For a formula `φ : Formula K n`{.Agda} and a placement `θ : Fin (countFo φ) → Fin (n + k)`{.Agda}, it gives a formula in `Formula ⊥* (n + k)`{.Agda}.
 <!--zh-->
-具体地，这个翻译消耗「逐次出现地处理常元」一章准备好的两份数据：常元出现的数目，它决定需要多少个新变元；以及记录下来的常元向量，它决定这些变元在解释之后代表什么。替换本身由一个安置描述，即一个函数，决定每次出现获得哪个变元位。
+## 用变元替换常元
 
-整个构造是对公式的一次结构性遍历。章末证明的充分性定理把原公式在常元解释下的满足，与抽象在扩张环境下的满足等同起来；后续编码论证所依赖的正是这一等同。
+某次出现应当由哪个变元替换？在我们要得到的公式中，`φ : Formula K n`{.Agda} 的出现 `j`{.Agda} 变为位置 `padLeft n j`{.Agda} 上的变元，这个位置越过了 `n`{.Agda} 个原有位置。但对 `φ`{.Agda} 的递归不能直接产生这种最终形式。在合取 `φ ∧̇ ψ`{.Agda} 中，`ψ`{.Agda} 的出现排在 `φ`{.Agda} 的出现之后，所以 `ψ`{.Agda} 的出现 `j`{.Agda} 必须变为位置 `padLeft n (padLeft (countFo φ) j)`{.Agda} 上的变元。这个位置属于语境 `n + (countFo φ + countFo ψ)`{.Agda}，而不属于单看 `ψ`{.Agda} 时得到的语境 `n + countFo ψ`{.Agda}。因此递归还要接受目标语境 `n + k`{.Agda} 与位置的选择。为每次出现指定目标语境中一个变元位置的函数 `θ`{.Agda} 称为**安置**。我们先对任意安置定义替换，再取把新变元放在原变元之后的那个安置。
+
+**构造** (`placeTm`{.Agda} `placeFo`{.Agda}) 给定到语境 `n + k`{.Agda} 中的安置 `θ`{.Agda}，下面两个遍历把每次出现替换为 `θ`{.Agda} 指定的变元，并让每个原有变元留在原位。结果都是无参的。
+
+- `placeTm`{.Agda} 给定词项 `t : Term K n`{.Agda} 与安置 `θ : Fin (countTm t) → Fin (n + k)`{.Agda}，给出 `Term ⊥* (n + k)`{.Agda} 中的词项。
+- `placeFo`{.Agda} 给定公式 `φ : Formula K n`{.Agda} 与安置 `θ : Fin (countFo φ) → Fin (n + k)`{.Agda}，给出 `Formula ⊥* (n + k)`{.Agda} 中的公式。
 <!--ja-->
-具体的には、この翻訳は前の章で用意された二つのデータを使う。定数の出現の個数は新しく必要な変数の数を決め、記録された定数のベクトルは、解釈の後でそれらの変数が何を表すかを決める。置き換えそのものは配置と呼ばれる関数で記述され、各出現がどの変数の枠を受け取るかを決める。
+## 定数を変数に置き換える
 
-構成全体は論理式の上の一度の構造的な走査である。章の末尾で証明される妥当性の定理は、定数解釈の下での元の論理式の充足と、拡張された環境の下での抽象化の充足を同一視する。後の符号化の議論が依拠するのはまさにこの同一視である。
-<!--/-->
+ある出現は、どの変数で置き換えるべきだろうか。目指す論理式では、`φ : Formula K n`{.Agda} の出現 `j`{.Agda} は位置 `padLeft n j`{.Agda} の変数になる。この位置は元の `n`{.Agda} 個の位置を越えた先にある。しかし `φ`{.Agda} についての再帰では、この最終形を直接作れない。連言 `φ ∧̇ ψ`{.Agda} では `ψ`{.Agda} の出現が `φ`{.Agda} の出現の後に並ぶので、`ψ`{.Agda} の出現 `j`{.Agda} は位置 `padLeft n (padLeft (countFo φ) j)`{.Agda} の変数にならなければならない。この位置は文脈 `n + (countFo φ + countFo ψ)`{.Agda} に属し、`ψ`{.Agda} だけから得られる文脈 `n + countFo ψ`{.Agda} には属さない。そこで再帰は、目標の文脈 `n + k`{.Agda} と位置の選び方も受け取る。各出現に目標の文脈の変数位置を割り当てる関数 `θ`{.Agda} を**配置**と呼ぶ。まず任意の配置について置き換えを定義し、次に新しい変数を元の変数の後ろに置く配置をとる。
 
-<!--en-->
-Since every constant occurrence becomes a variable, the translated formula contains no constants at all: it lives over an alphabet with no inhabitants. The code uses the empty type `⊥*` as that alphabet. No interpretation of it is ever demanded, because there is nothing to interpret; the type only has to exist so the translated syntax has a well-formed carrier.
-<!--zh-->
-由于每次常元出现都成为变元，翻译后的公式完全不含常元：它定义在一个没有元素的字母表上。代码以空类型 `⊥*` 充当这个字母表。永远不会向它索要解释，因为无可解释之物；这个类型只需存在，使翻译后的语法有一个良构的载体。
-<!--ja-->
-定数の出現はすべて変数になるため、翻訳後の論理式には定数がまったく含まれない。つまり、元をひとつも持たないアルファベットの上にある。コードでは空の型 `⊥*` がこのアルファベットの役を担う。解釈すべきものがないので、この解釈が実際に要求されることはなく、型が存在して翻訳後の構文に well-formed な台を与えるだけで十分である。
-<!--/-->
+**構成** (`placeTm`{.Agda} `placeFo`{.Agda}) 文脈 `n + k`{.Agda} への配置 `θ`{.Agda} に対し、次の二つの走査は各出現を `θ`{.Agda} が割り当てる変数に置き換え、元の変数をそれぞれの位置に残す。結果は無パラメータの項と論理式である。
 
-<!--en-->
-## The abstraction
-
-A placement assigns each constant occurrence a variable in a larger context. `placeFo` performs this replacement structurally, and `absFo` chooses the consecutive block after the original free variables, whose length is the occurrence count.
-
-The traversal is stated for an arbitrary placement `θ`, and that generality is forced by the recursion: the placements used at a subformula are produced inside the traversal, so the induction hypothesis must be about all of them. Keeping `θ` abstract also keeps the proof of adequacy modular. This section builds the two traversals, over terms first and then formulas.
-<!--zh-->
-## 抽象
-
-安置为每次常元出现指派较大语境中的一个变元。`placeFo` 按结构执行替换，而 `absFo` 选择原自由变元之后的连续区块，其长度正是出现次数。
-
-遍历针对任意安置 `θ` 陈述，这种泛型是递归强加的：子公式处使用的安置就在遍历内部产生，归纳假设因此必须对所有安置成立。让 `θ` 保持抽象也使充分性证明保持模块化。本节先对词项、再对公式构造这两个遍历。
-<!--ja-->
-## 抽象化
-
-配置は定数の各出現に、より大きな文脈の変数を割り当てる。`placeFo`{.Agda} はこの置換を構造的に行い、`absFo`{.Agda} は元の自由変数の直後にある、出現回数と同じ長さの連続した領域を選ぶ。
-
-走査は任意の配置 `θ` に対して述べられる。この一般性は再帰から強制される。部分論理式で用いられる配置は走査の内部で作られるため、帰納法の仮定はすべての配置について成り立つ必要がある。`θ` を抽象的なまま保つことで、妥当性の証明もモジュール的に保たれる。本節では項について、次に論理式について、この二つの走査を構成する。
-<!--/-->
-
-<!--en-->
-The general form of the replacement is a traversal that takes, besides the formula, a placement `θ : Fin (countTm t) → Fin (n + k)`: it reads the occurrence slots of `t` in the order the counting chapter enumerates them, and for each one names a variable slot among the `n + k` available, of which `n` are the original free variables and `k` are the fresh parameter slots. The output is a term over the empty alphabet `⊥*`, since no constant survives.
-<!--zh-->
-替换的一般形式是一个遍历，除公式外还接受一个安置 `θ : Fin (countTm t) → Fin (n + k)`：它按计数章枚举的次序读取 `t` 的诸出现位，并为每一次出现指名 `n + k` 个可用位中的一个，其中 `n` 个是原自由变元，`k` 个是新的参数位。输出是空字母表 `⊥*` 上的词项，因为没有常元存活下来。
-<!--ja-->
-置き換えの一般形は走査で、論理式のほかに配置 `θ : Fin (countTm t) → Fin (n + k)` を受け取る。`θ` は数え上げの章で列挙された順に `t` の出現の枠を読み、それぞれに対して利用可能な `n + k` 個の枠の一つを指名する。このうち `n` 個は元の自由変数、`k` 個は新しいパラメータの枠である。出力は空のアルファベット `⊥*` の上の項である。生き残る定数はないからである。
+- `placeTm`{.Agda} 項 `t : Term K n`{.Agda} と配置 `θ : Fin (countTm t) → Fin (n + k)`{.Agda} に対し、`Term ⊥* (n + k)`{.Agda} の項を与える。
+- `placeFo`{.Agda} 論理式 `φ : Formula K n`{.Agda} と配置 `θ : Fin (countFo φ) → Fin (n + k)`{.Agda} に対し、`Formula ⊥* (n + k)`{.Agda} の論理式を与える。
 <!--/-->
 
 ```agda
 placeTm : ∀ {ℓz ℓc} {K : Type ℓc} {n k} (t : Term K n)
         → (Fin (countTm t) → Fin (n + k)) → Term (⊥* {ℓz}) (n + k)
+```
+
+<!--en-->
+A constant `con c`{.Agda} is a single occurrence, the occurrence `zero`{.Agda}, and becomes `var (θ zero)`{.Agda}. A variable `var i`{.Agda} contains no occurrence and keeps its position: `padRight k i`{.Agda} is the position `i`{.Agda} among the first `n`{.Agda} positions of the larger context. The type of `placeFo`{.Agda} has the same shape as that of `placeTm`{.Agda}.
+<!--zh-->
+常元 `con c`{.Agda} 恰是一次出现，即出现 `zero`{.Agda}，它变为 `var (θ zero)`{.Agda}。变元 `var i`{.Agda} 不含出现，位置也不变：`padRight k i`{.Agda} 就是较大语境前 `n`{.Agda} 个位置中的位置 `i`{.Agda}。`placeFo`{.Agda} 的类型与 `placeTm`{.Agda} 的类型形状相同。
+<!--ja-->
+定数 `con c`{.Agda} はちょうど一つの出現、すなわち出現 `zero`{.Agda} であり、`var (θ zero)`{.Agda} になる。変数 `var i`{.Agda} は出現を含まず、位置も変わらない。`padRight k i`{.Agda} は、大きな文脈の先頭 `n`{.Agda} 個の位置のうちの位置 `i`{.Agda} である。`placeFo`{.Agda} の型は `placeTm`{.Agda} の型と同じ形をしている。
+<!--/-->
+
+```agda
 placeTm         (con c) θ = var (θ zero)
 placeTm {k = k} (var i) θ = var (padRight k i)
 
 placeFo : ∀ {ℓz ℓc} {K : Type ℓc} {n k} (φ : Formula K n)
+        → (Fin (countFo φ) → Fin (n + k)) → Formula (⊥* {ℓz}) (n + k)
 ```
 
 <!--en-->
-The term cases show the two moves. A constant `con c` has one occurrence, namely slot zero, and the placement says which variable replaces it: `var (θ zero)`. A variable `var i` contributes no occurrence, so the placement is unused, but the context has grown from `n` to `n + k` and the old index must be re-embedded: `padRight k` sends `i` to the same slot among the first `n`, which by the pad law keeps its value in a concatenated environment.
+An atom `t ∈̇ u`{.Agda} lists the occurrences of `t`{.Agda} before those of `u`{.Agda}, as `constantsFo`{.Agda} does. The term `t`{.Agda} therefore receives `θ`{.Agda} read through `padRight (countTm u)`{.Agda}, which sends the occurrences of `t`{.Agda} to the first part of the list. The term `u`{.Agda} receives `θ`{.Agda} read through `padLeft (countTm t)`{.Agda}, which skips the occurrences of `t`{.Agda}. For instance, `con c ∈̇ con d`{.Agda} has two occurrences, `c`{.Agda} first and `d`{.Agda} second, and becomes `var (θ zero) ∈̇ var (θ (suc zero))`{.Agda}. The equality atom is replaced in the same way.
 <!--zh-->
-词项的两个情形展示了两种手法。常元 `con c` 恰有一次出现，即第零位，安置指出由哪个变元取代它：`var (θ zero)`。变元 `var i` 不贡献出现，故安置不被使用，但语境已从 `n` 增长为 `n + k`，旧序号必须重新嵌入：`padRight k` 把 `i` 送到前 `n` 个位中的同一位，由补位定律，它在拼接环境中仍取原值。
+原子 `t ∈̇ u`{.Agda} 先列 `t`{.Agda} 的出现，再列 `u`{.Agda} 的出现，与 `constantsFo`{.Agda} 一致。因此词项 `t`{.Agda} 得到经 `padRight (countTm u)`{.Agda} 读取的 `θ`{.Agda}，它把 `t`{.Agda} 的出现送到列表的前一部分；词项 `u`{.Agda} 得到经 `padLeft (countTm t)`{.Agda} 读取的 `θ`{.Agda}，它跳过 `t`{.Agda} 的出现。例如 `con c ∈̇ con d`{.Agda} 有两次出现，`c`{.Agda} 在前，`d`{.Agda} 在后，它变为 `var (θ zero) ∈̇ var (θ (suc zero))`{.Agda}。相等原子按同样的方式替换。
 <!--ja-->
-項の二つの場合が、二つの基本的な動きを示す。定数 `con c` は出現をちょうど一つ、すなわち第 0 枠に持ち、配置がどの変数で置き換えるかを決める。それが `var (θ zero)` である。変数 `var i` は出現を持たないので配置は使われないが、文脈は `n` から `n + k` へ伸びたため、古い添字を埋め込み直す必要がある。`padRight k` は `i` を先頭 `n` 枠の中の同じ位置へ送り、参照法則により連結された環境でも値は保たれる。
+原子 `t ∈̇ u`{.Agda} は、`constantsFo`{.Agda} と同じく、`t`{.Agda} の出現を `u`{.Agda} の出現より先に並べる。そこで項 `t`{.Agda} は、`padRight (countTm u)`{.Agda} を通して読んだ `θ`{.Agda} を受け取る。これは `t`{.Agda} の出現をリストの前の部分へ送る。項 `u`{.Agda} は、`padLeft (countTm t)`{.Agda} を通して読んだ `θ`{.Agda} を受け取る。これは `t`{.Agda} の出現を飛ばす。たとえば `con c ∈̇ con d`{.Agda} には出現が二つあり、`c`{.Agda} が先、`d`{.Agda} が後である。これは `var (θ zero) ∈̇ var (θ (suc zero))`{.Agda} になる。等号の原子も同じように置き換える。
 <!--/-->
 
 ```agda
-        → (Fin (countFo φ) → Fin (n + k)) → Formula (⊥* {ℓz}) (n + k)
 placeFo (t ∈̇ u)  θ = placeTm t (λ i → θ (padRight (countTm u) i))
                    ∈̇ placeTm u (λ j → θ (padLeft (countTm t) j))
 placeFo (t ≐ u)  θ = placeTm t (λ i → θ (padRight (countTm u) i))
@@ -135,11 +114,11 @@ placeFo (t ≐ u)  θ = placeTm t (λ i → θ (padRight (countTm u) i))
 ```
 
 <!--en-->
-At a binary node the occurrence list splits, and the placement arithmetic appears. Consider the atom `t ∈̇ u` where `t = con c` and `u = con d`: the occurrence list is `c ∷ d ∷ []`, with `c` at index 0 and `d` at index 1. The left term must therefore read the placement through `padRight`, skipping past the `countTm u` slots that belong to `u`, while the right term reads it through `padLeft`, stepping over the `countTm t` slots that belong to `t`. Each subterm then sees a placement on its own occurrence slots, and the two translated subterms recombine with the original connective.
+Conjunction and disjunction split the occurrences between their two subformulas in the same way, with `countFo`{.Agda} in place of `countTm`{.Agda}.
 <!--zh-->
-在二元节点处出现表发生分裂，安置算术由此登场。考虑原子 `t ∈̇ u`，取 `t = con c`、`u = con d`：出现表是 `c ∷ d ∷ []`，`c` 在序号 0，`d` 在序号 1。于是左词项须经 `padRight` 读取安置，跳过属于 `u` 的 `countTm u` 个位；右词项须经 `padLeft` 读取，跨过属于 `t` 的 `countTm t` 个位。这样每个子词项看到的都是作用于自身出现位的安置，两个翻译后的子词项以原来的联结词重新组合。
+合取与析取以同样的方式在两个子公式之间分配出现，只是用 `countFo`{.Agda} 代替 `countTm`{.Agda}。
 <!--ja-->
-二項ノードでは出現リストが分裂し、ここで配置の算術が現れる。原子 `t ∈̇ u` を、`t = con c`、`u = con d` とすると、出現リストは `c ∷ d ∷ []` で、`c` は添字 0、`d` は添字 1 にある。そこで左の項は `padRight` を通して配置を読み、`u` に属する `countTm u` 個の枠を飛び越える。右の項は `padLeft` を通して読み、`t` に属する `countTm t` 個の枠をまたぐ。こうして各部分項は自分の出現の枠だけに働く配置を受け取り、翻訳された二つの部分項が元の接続詞で再結合される。
+連言と選言も、同じ方法で二つの部分論理式に出現を分ける。ただし `countTm`{.Agda} の代わりに `countFo`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -147,59 +126,62 @@ placeFo (φ ∧̇ ψ)  θ = placeFo φ (λ i → θ (padRight (countFo ψ) i))
                    ∧̇ placeFo ψ (λ j → θ (padLeft (countFo φ) j))
 placeFo (φ ∨̇ ψ)  θ = placeFo φ (λ i → θ (padRight (countFo ψ) i))
                    ∨̇ placeFo ψ (λ j → θ (padLeft (countFo φ) j))
-placeFo (φ ⇒̇ ψ)  θ = placeFo φ (λ i → θ (padRight (countFo ψ) i))
 ```
 
 <!--en-->
-The formula traversal generalizes this example by structural recursion. Every two-part constructor, atom or propositional, splits its occurrence list in exactly this way: the first factor's occurrences precede the second's, so the left traversal composes `θ` with `padRight` past the right count and the right traversal with `padLeft` past the left count. Falsity `⊥̇` has no occurrences at all and translates to itself. No clause needs a second pass or a renaming lemma: composing the placements before recursing keeps the whole translation to one structural traversal.
+Implication splits them in the same way as well. Falsity contains no occurrence and is replaced by itself.
 <!--zh-->
-公式遍历以结构递归推广了这个例子。每个由两部分构成的构造子，无论原子还是命题联结词，都恰以这种方式分裂其出现表：第一个因子的出现在前，第二个的在后，故左支的遍历把 `θ` 与越过右侧计数的 `padRight` 复合，右支则与越过左侧计数的 `padLeft` 复合。假值 `⊥̇` 没有任何出现，翻译为自身。没有哪条子句需要第二次遍历或改名引理：在递归之前先复合安置，使整个翻译保持为一次结构性遍历。
+蕴涵也这样分配出现。假不含出现，替换后仍是自身。
 <!--ja-->
-論理式の走査は、この例を構造的再帰で一般化したものである。二つの部分からなる構成子は、原子であれ命題的な接続詞であれ、出現リストをまさにこの方法で分割する。第一因子の出現が第二因子の出現に先立ち、左の走査は `θ` に右側の個数を越える `padRight` を、右の走査は左側の個数を越える `padLeft` を合成する。偽 `⊥̇` は出現をまったく持たず、自分自身に翻訳される。どの節も二度目の走査や改名の補題を要しない。再帰の前に配置を合成しておくことで、翻訳全体が一度の構造的走査に保たれる。
+含意も同じように出現を分ける。偽は出現を含まず、それ自身に置き換えられる。
 <!--/-->
 
 ```agda
+placeFo (φ ⇒̇ ψ)  θ = placeFo φ (λ i → θ (padRight (countFo ψ) i))
                    ⇒̇ placeFo ψ (λ j → θ (padLeft (countFo φ) j))
 placeFo ⊥̇        θ = ⊥̇
-placeFo (∃̇ φ)    θ = ∃̇ placeFo φ (λ j → suc (θ j))
-placeFo (∀̇ φ)    θ = ∀̇ placeFo φ (λ j → suc (θ j))
-placeFo (∀̇∈ t φ) θ = ∀̇∈ (placeTm t (λ i → θ (padRight (countFo φ) i)))
 ```
 
 <!--en-->
-Under a binder the context grows by one, and this is the second recurring move. In `∃̇∈ t φ`, the bound variable is consed onto the left of the environment when the semantics evaluates the body, so every parameter slot shifts up by one: the body is traversed under the placement `suc ∘ θ`, adjusted further by `padLeft` past the term's occurrence, while the term itself is placed at the front by `padRight` past the body's occurrences. The unbounded quantifiers `∃̇` and `∀̇` carry only the shift, and with these clauses the traversal covers all ten formula constructors.
+A quantifier opens a new position 0 for its bound variable, and every outer position moves up by one. The body `φ : Formula K (suc n)`{.Agda} becomes a formula in the context `suc n + k`{.Agda}, which computes to `suc (n + k)`{.Agda}. Each occurrence must therefore go to the position after the one that `θ`{.Agda} assigns, and the body receives the placement `λ j → suc (θ j)`{.Agda}. The variables of the body need no adjustment, since `padRight k`{.Agda} keeps the bound variable at position 0 and the outer variables at their shifted positions.
 <!--zh-->
-在约束子之下语境增一，这是第二种反复出现的手法。在 `∃̇∈ t φ` 中，语义求值公式体时会把界定变元前置到环境左侧，故每个参数位都上移一：公式体在安置 `suc ∘ θ` 之下遍历，再经 `padLeft` 越过词项的出现而调整；词项本身则以越过公式体出现的 `padRight` 安置在前段。无界量词 `∃̇` 与 `∀̇` 只带移位。这些子句合起来覆盖了全部十个公式构造子。
+量词为约束变元开辟新的 0 号位置，外层位置都上移一位。公式体 `φ : Formula K (suc n)`{.Agda} 替换后成为语境 `suc n + k`{.Agda} 中的公式，按计算这个语境就是 `suc (n + k)`{.Agda}。因此每次出现都应去往 `θ`{.Agda} 所指定位置的下一个位置，公式体得到的安置是 `λ j → suc (θ j)`{.Agda}。公式体中的变元无须调整，因为 `padRight k`{.Agda} 让约束变元留在 0 号位置，让外层变元留在上移后的位置。
 <!--ja-->
-束縛子の下では文脈が一つ伸ぶ。これが二つ目の繰り返し現れる動きである。`∃̇∈ t φ` では、意味論が本体を評価するときに束縛変数を環境の左に追加するため、パラメータの枠はすべて一つずれる。本体は配置 `suc ∘ θ` の下で走査され、さらに項の出現を越える `padLeft` で調整される。項そのものは本体の出現を越える `padRight` で前の方に配置される。非有界の量化子 `∃̇` と `∀̇` はずらしだけを持つ。これらの節で十個の論理式の構成子がすべてカバーされる。
+量化子は束縛変数のために新しい 0 番の位置を開き、外側の位置はすべて一つずれる。本体 `φ : Formula K (suc n)`{.Agda} は置き換えにより文脈 `suc n + k`{.Agda} の論理式になり、この文脈は計算により `suc (n + k)`{.Agda} である。したがって各出現は `θ`{.Agda} が割り当てる位置の次の位置へ行くべきであり、本体は配置 `λ j → suc (θ j)`{.Agda} を受け取る。本体の変数は調整を要しない。`padRight k`{.Agda} は束縛変数を 0 番の位置に、外側の変数をずれた後の位置に保つからである。
 <!--/-->
 
 ```agda
+placeFo (∃̇ φ)    θ = ∃̇ placeFo φ (λ j → suc (θ j))
+placeFo (∀̇ φ)    θ = ∀̇ placeFo φ (λ j → suc (θ j))
+```
+
+<!--en-->
+A bounded quantifier combines both moves. Its bound `t`{.Agda} is written before the new position opens, so it is replaced in the outer context. The occurrences of the bound come first, and the bound receives `θ`{.Agda} read through `padRight (countFo φ)`{.Agda}. The body is replaced with `θ`{.Agda} read through `padLeft (countTm t)`{.Agda}, which skips the occurrences of the bound, and then shifted by `suc`{.Agda}. Every clause adjusts the placement before its recursive call, so a replaced subformula never needs a renaming afterwards.
+<!--zh-->
+有界量词结合了这两种处理。它的界限 `t`{.Agda} 写在新位置开辟之前，所以在外层语境中替换，所用安置是经 `padRight (countFo φ)`{.Agda} 读取的 `θ`{.Agda}；界限的出现排在前面。公式体所用的安置先经 `padLeft (countTm t)`{.Agda} 读取 `θ`{.Agda}，跳过界限的出现，再以 `suc`{.Agda} 上移。每条子句都在递归调用之前调整安置，所以替换后的子公式事后不需要任何改名。
+<!--ja-->
+有界量化子は二つの動きを組み合わせる。限界 `t`{.Agda} は新しい位置が開く前に書かれるので、外側の文脈で、`padRight (countFo φ)`{.Agda} を通して読んだ `θ`{.Agda} によって置き換えられる。限界の出現が先に来る。本体は、限界の出現を飛ばす `padLeft (countTm t)`{.Agda} を通して `θ`{.Agda} を読み、さらに `suc`{.Agda} でずらした配置で置き換えられる。どの節も再帰呼び出しの前に配置を調整するので、置き換えた部分論理式を後から改名する必要はない。
+<!--/-->
+
+```agda
+placeFo (∀̇∈ t φ) θ = ∀̇∈ (placeTm t (λ i → θ (padRight (countFo φ) i)))
                         (placeFo φ (λ j → suc (θ (padLeft (countTm t) j))))
 placeFo (∃̇∈ t φ) θ = ∃̇∈ (placeTm t (λ i → θ (padRight (countFo φ) i)))
                         (placeFo φ (λ j → suc (θ (padLeft (countTm t) j))))
 ```
 
 <!--en-->
-The instance is the one the rest of the book will use: take the budget to be exactly the occurrence count and the placement to be the block that follows the variables. This is the required abstraction, and its type states the chapter's main result: a formula over `K` with `n` free variables becomes a parameter-free formula with `n + countFo φ` of them.
+The abstraction itself uses the placement that puts the new variables right after the original ones, exactly one for each occurrence.
 
-`padLeft n` is exactly the placement that sends occurrence `j` to slot `n + j`, so each recorded constant receives the first free slot after the original variables, in the order `constantsFo φ` lists them. Nothing else needs to be chosen.
+**Definition** (`absFo`{.Agda}) For a formula `φ : Formula K n`{.Agda}, its **parameter abstraction** `absFo φ`{.Agda} is the parameter-free formula `placeFo φ (padLeft n)`{.Agda} in the context `n + countFo φ`{.Agda}. The placement `padLeft n`{.Agda} sends occurrence `j`{.Agda} past the `n`{.Agda} original positions, so the new variables follow the original ones in the order in which `constantsFo φ`{.Agda} lists their constants.
 <!--zh-->
-本书余下部分使用的实例取如下参数：参数位的数目恰好等于出现次数，安置则取紧随原变元之后的那一段。这就是所需的抽象，其类型可以概括为：`K` 上带 `n` 个自由变元的公式，变为带 `n + countFo φ` 个自由变元的无参公式。
+抽象本身所用的安置把新变元紧接着放在原变元之后，每次出现恰占一个位置。
 
-`padLeft n` 恰是把出现 `j` 送到第 `n + j` 位的那个安置，于是每个被记录的常元、按 `constantsFo φ` 列出它们的次序，分别获得原变元之后第一个空闲位。除此之外无须再做任何选择。
+**定义** (`absFo`{.Agda}) 给定公式 `φ : Formula K n`{.Agda}，它的**参数抽象** `absFo φ`{.Agda} 是语境 `n + countFo φ`{.Agda} 中的无参公式 `placeFo φ (padLeft n)`{.Agda}。安置 `padLeft n`{.Agda} 让出现 `j`{.Agda} 越过 `n`{.Agda} 个原有位置，所以新变元排在原变元之后，次序与 `constantsFo φ`{.Agda} 列出其常元的次序相同。
 <!--ja-->
-本の残りの部分で使うのは次のインスタンスである。予算を出現回数ちょうどにとり、配置は変数の直後に続く領域とする。これが求める抽象化であり、その型が本章の主結果を述べる。`K` 上の自由変数 `n` 個の論理式が、自由変数 `n + countFo φ` 個の無パラメータ論理式になる。
+抽象化そのものは、新しい変数を元の変数のすぐ後ろに、出現ごとにちょうど一つずつ置く配置を使う。
 
-`padLeft n` は出現 `j` を枠 `n + j` へ送る配置そのものなので、記録された各定数は、`constantsFo φ` が並べる順に、元の変数の後ろの最初の空き枠を受け取る。他に選ぶべきものはない。
-<!--/-->
-
-<!--en-->
-The definition is a single call: `absFo φ = placeFo φ (padLeft n)`. All the index arithmetic was already folded into the traversal, so the abstraction itself carries no cases of its own. Because the budget equals the count, the placement is a bijection between occurrence slots and parameter slots in effect, though the code never needs to say so.
-<!--zh-->
-定义只是一次调用：`absFo φ = placeFo φ (padLeft n)`。全部序号算术都已折入遍历之中，抽象本身没有任何情形需要处理。由于预算恰等于计数，安置实际上给出了出现位与参数位之间的双射，不过代码从不需要把这一点说出来。
-<!--ja-->
-定義は一度の呼び出しだけである。`absFo φ = placeFo φ (padLeft n)`。添字の算術はすべて走査の内側に繰り込まれているため、抽象化自身は場合分けを持たない。予算が数え上げと一致するため、配置は事実上、出現の枠とパラメータの枠の間の全単射になるが、コードがそのことを述べる必要はない。
+**定義** (`absFo`{.Agda}) 論理式 `φ : Formula K n`{.Agda} に対し、その**パラメータ抽象** `absFo φ`{.Agda} を、文脈 `n + countFo φ`{.Agda} の無パラメータ論理式 `placeFo φ (padLeft n)`{.Agda} と定める。配置 `padLeft n`{.Agda} は出現 `j`{.Agda} を元の `n`{.Agda} 個の位置の先へ送るので、新しい変数は元の変数の後ろに、`constantsFo φ`{.Agda} が定数を並べる順に並ぶ。
 <!--/-->
 
 ```agda
@@ -208,31 +190,52 @@ absFo {n = n} φ = placeFo φ (padLeft n)
 ```
 
 <!--en-->
-## Adequacy
+For example, let `a`{.Agda} and `b`{.Agda} be constants, and take the formula `var zero ∈̇ con a ∧̇ con a ∈̇ con b`{.Agda} in the context of length one. It has three occurrences, which `constantsFo`{.Agda} lists as `a ∷ a ∷ b ∷ []`{.Agda}. Its abstraction has four variable positions. Position 0 keeps the original variable, and positions 1, 2 and 3 replace the occurrences, as the table shows. The first atom of the abstraction compares positions 0 and 1, and the second compares positions 2 and 3. The constant `a`{.Agda} has become two different variables.
 
-Adequacy compares the original formula under a constant interpretation with its abstraction under an extended variable environment. When each placed variable contains the interpretation of its recorded constant, term denotation and formula satisfaction agree by structural induction.
-
-The comparison is stated inside a structure `𝒮` with carrier `S`, whose truth values are read through a truth-value object `𝒯` over `S`, under one interpretation `ι : K → S` of the original constants. The book uses two truth-value objects: `stableTruth` gives the [stable reading]{.term-ref #stable-reading}, the logic in which the book states set theory, and `sheafTruth` gives the strong form that constructions provide; the comparison holds for both. Two semantic readings are set up side by side: `_⊨_` and `⟦_⟧` for formulas and terms over `K` under `ι`, and their renamed copies `_⊨₀_`, `⟦_⟧₀` for the abstraction's constant domain `⊥*`. The parameter-free side needs no genuine interpretation, since `⊥*` is empty, but the semantics module requires the data, and `⊥*-rec` supplies it vacuously.
+| Occurrence | Constant | Variable position |
+| --- | --- | --- |
+| 0 | `a`{.Agda} | 1 |
+| 1 | `a`{.Agda} | 2 |
+| 2 | `b`{.Agda} | 3 |
+: Each occurrence of a constant receives its own variable position after the original variable
 <!--zh-->
-## 充分性
+例如，设 `a`{.Agda} 与 `b`{.Agda} 是常元，取长度为一的语境中的公式 `var zero ∈̇ con a ∧̇ con a ∈̇ con b`{.Agda}。它有三次出现，`constantsFo`{.Agda} 把它们列为 `a ∷ a ∷ b ∷ []`{.Agda}。它的抽象有四个变元位置：0 号位置保留原变元，1、2、3 号位置替换各次出现，如下表所示。抽象的第一个原子比较 0 号与 1 号位置，第二个原子比较 2 号与 3 号位置。常元 `a`{.Agda} 变成了两个不同的变元。
 
-充分性比较常元解释下的原公式与扩展变元环境下的抽象公式。只要安置后的每个变元都带有其所记录常元的解释，词项释义与公式满足关系便依结构归纳相符。
-
-这一比较在载体为 `S`、真值经 `S` 上的真值对象 `𝒯` 来读的结构 `𝒮` 内，在原常元的一个解释 `ι : K → S` 之下陈述。本书用到两个真值对象：`stableTruth` 给出[稳定读法]{.term-ref #stable-reading}，即本书陈述集合论所用的逻辑；`sheafTruth` 给出构造所提供的强形式；这一比较对两者都成立。两种语义读法并排建立：`_⊨_` 与 `⟦_⟧` 对应 `K` 上、`ι` 之下的公式与词项；其更名副本 `_⊨₀_`、`⟦_⟧₀` 对应抽象的常元域 `⊥*`。无参一侧不需要真正的解释，因为 `⊥*` 为空，但语义模块要求这份资料，`⊥*-rec` 空虚地供给了它。
+| 出现 | 常元 | 变元位置 |
+| --- | --- | --- |
+| 0 | `a`{.Agda} | 1 |
+| 1 | `a`{.Agda} | 2 |
+| 2 | `b`{.Agda} | 3 |
+: 常元的每次出现各得一个变元位置，排在原变元之后
 <!--ja-->
-## 妥当性
+たとえば `a`{.Agda} と `b`{.Agda} を定数とし、長さ一の文脈の論理式 `var zero ∈̇ con a ∧̇ con a ∈̇ con b`{.Agda} をとる。出現は三つあり、`constantsFo`{.Agda} はそれらを `a ∷ a ∷ b ∷ []`{.Agda} と並べる。抽象化の変数位置は四つである。表のとおり、0 番の位置は元の変数を保ち、1、2、3 番の位置が各出現を置き換える。抽象化の最初の原子は 0 番と 1 番の位置を比べ、二番目の原子は 2 番と 3 番の位置を比べる。定数 `a`{.Agda} は二つの異なる変数になった。
 
-妥当性は、定数解釈の下にある元の論理式と、拡張した変数環境の下にある抽象化後の論理式を比較する。配置された各変数が記録済みの定数の解釈を持つなら、項の表示と論理式の充足関係は構造帰納法で一致する。
-
-この比較は、台が `S` であり、真理値が `S` の上の真理値対象 `𝒯` を通して読まれる構造 `𝒮` の中で、元の定数の一つの解釈 `ι : K → S` の下に述べられる。本書は真理値対象を二つ使う。`stableTruth` は本書が集合論を述べる論理である[安定な読み方]{.term-ref #stable-reading}を与え、`sheafTruth` は構成が与える強い形を与える。この比較は両方について成り立つ。二つの意味論の読み方が並べて用意される。`_⊨_` と `⟦_⟧` は `K` 上、`ι` の下の論理式と項に対応し、その改名されたコピー `_⊨₀_`・`⟦_⟧₀` は抽象化の定数域 `⊥*` に対応する。`⊥*` は空なので無パラメータの側に本物の解釈は要らないが、意味論のモジュールはこのデータを要求するため、`⊥*-rec` が空虚にそれを供給する。
+| 出現 | 定数 | 変数位置 |
+| --- | --- | --- |
+| 0 | `a`{.Agda} | 1 |
+| 1 | `a`{.Agda} | 2 |
+| 2 | `b`{.Agda} | 3 |
+: 定数の各出現は、元の変数の後ろにそれぞれ自分の変数位置を受け取る
 <!--/-->
 
 <!--en-->
-Adequacy is the statement that the abstraction does not change meaning. It compares two evaluations of the same formula: the original syntax over `K`{.Agda} with its constants interpreted by a map `ι : K → S`{.Agda}, against the translated syntax over the empty alphabet evaluated in the concatenated environment `γ ++ σ`{.Agda}, where `γ`{.Agda} holds the values of the original free variables and `σ`{.Agda} holds the interpretations of the recorded constants. Here `S`{.Agda} is the carrier of a proposition-valued structure `𝒮`{.Agda}, and `Vec S n`{.Agda} is the type of environments of length `n`{.Agda}.
+## Adequacy
+
+Does the abstraction say what the original formula says? Read the original formula `φ : Formula K n`{.Agda} in an environment `γ : Vec S n`{.Agda}, with its constants interpreted by `ι : K → S`{.Agda}. Read its abstraction in the environment `γ ++ map ι (constantsFo φ)`{.Agda}, which appends the interpreted constants to `γ`{.Agda} in the order of their occurrences. The **adequacy** of the abstraction states that the two truth values are equal. We first state the corresponding equality for an arbitrary placement and prove it by induction on terms and formulas, then specialize it to the placement of `absFo`{.Agda}.
+
+Fix a [structure]{.term-ref #structure} `𝒮`{.Agda}, whose relations take values in a type `Ω`{.Agda}, and a truth-value object `𝒯`{.Agda} over its carrier `S`{.Agda}. Each step of the proof applies an operation of `𝒯`{.Agda} or a relation of `𝒮`{.Agda} to equal inputs, and no law of `𝒯`{.Agda} is used. The result therefore holds for every truth-value object, in the [stable reading]{.term-ref #stable-reading} and in the strong form alike. Inside the module we open `𝒮`{.Agda}, write `T`{.Agda} for the truth-value object as in the semantics chapter, and write `Sem`{.Agda} for the semantics of `𝒮`{.Agda} and `𝒯`{.Agda}.
 <!--zh-->
-充分性是说抽象不改变意义。它比较同一公式的两种求值：`K`{.Agda} 上的原语法、其常元由映射 `ι : K → S`{.Agda} 解释；对空字母表上的翻译语法，在拼接环境 `γ ++ σ`{.Agda} 中求值，其中 `γ`{.Agda} 存放原自由变元的值，`σ`{.Agda} 存放所记录常元的解释。这里 `S`{.Agda} 是命题值结构 `𝒮`{.Agda} 的载体，`Vec S n`{.Agda} 是长度为 `n`{.Agda} 的环境的类型。
+## 充分性
+
+抽象所说的与原公式相同吗？在环境 `γ : Vec S n`{.Agda} 中读原公式 `φ : Formula K n`{.Agda}，其常元由 `ι : K → S`{.Agda} 解释；在环境 `γ ++ map ι (constantsFo φ)`{.Agda} 中读它的抽象，这个环境按出现的次序把经解释的常元接在 `γ`{.Agda} 之后。抽象的**充分性**是说这两个真值相等。我们先对任意安置陈述相应的等式，并对词项与公式归纳证明，再把它特化到 `absFo`{.Agda} 所用的安置。
+
+固定一个[结构]{.term-ref #structure} `𝒮`{.Agda}，它的关系取值于类型 `Ω`{.Agda}；再固定其载体 `S`{.Agda} 上的真值对象 `𝒯`{.Agda}。证明的每一步都只是把 `𝒯`{.Agda} 的运算或 `𝒮`{.Agda} 的关系作用于相等的输入，不用到 `𝒯`{.Agda} 的任何规律。因此结论对每个真值对象都成立，对[稳定读法]{.term-ref #stable-reading}与强形式同样适用。在模块内部，我们打开 `𝒮`{.Agda}，与语义一章一样把真值对象记作 `T`{.Agda}，并把 `𝒮`{.Agda} 与 `𝒯`{.Agda} 的语义记作 `Sem`{.Agda}。
 <!--ja-->
-妥当性とは、抽象化が意味を変えないという主張である。同じ論理式の二つの評価を比較する。一方は `K`{.Agda} 上の元の構文で、定数は写像 `ι : K → S`{.Agda} によって解釈される。他方は空のアルファベット上の翻訳後の構文で、連結された環境 `γ ++ σ`{.Agda} の中で評価される。`γ`{.Agda} は元の自由変数の値を、`σ`{.Agda} は記録された定数の解釈を保持する。ここで `S`{.Agda} は命題値の構造 `𝒮`{.Agda} の台であり、`Vec S n`{.Agda} は長さ `n`{.Agda} の環境の型である。
+## 妥当性
+
+抽象化は元の論理式と同じことを述べているだろうか。元の論理式 `φ : Formula K n`{.Agda} を環境 `γ : Vec S n`{.Agda} で読み、その定数を `ι : K → S`{.Agda} で解釈する。その抽象化は環境 `γ ++ map ι (constantsFo φ)`{.Agda} で読む。この環境は、解釈した定数を出現の順に `γ`{.Agda} の後ろへつないだものである。抽象化の**妥当性**とは、この二つの真理値が等しいという主張である。まず任意の配置について対応する等式を述べ、項と論理式についての帰納法で証明し、次にそれを `absFo`{.Agda} の配置に特殊化する。
+
+[構造]{.term-ref #structure} `𝒮`{.Agda} を固定する。その関係は型 `Ω`{.Agda} に値をとる。さらにその台 `S`{.Agda} の上の真理値対象 `𝒯`{.Agda} を固定する。証明の各段階は、`𝒯`{.Agda} の演算か `𝒮`{.Agda} の関係を等しい入力に適用するだけで、`𝒯`{.Agda} の法則は一つも使わない。したがって結果はどの真理値対象についても成り立ち、[安定な読み方]{.term-ref #stable-reading}にも強い形にも同じように当てはまる。モジュールの中では `𝒮`{.Agda} を開き、意味論の章と同じく真理値対象を `T`{.Agda} と書き、`𝒮`{.Agda} と `𝒯`{.Agda} の意味論を `Sem`{.Agda} と書く。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -252,11 +255,11 @@ module _ {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
 ```
 
 <!--en-->
-The comparison rests on a single hypothesis connecting the two sides: for every occurrence, the variable the placement named holds the interpretation of the constant recorded there, that is, `lookup (θ j) (γ ++ σ) ≡ ι (lookup j (constantsFo φ))`. All that follows is structural induction on the syntax with this hypothesis maintained. Since the translated syntax lives over the empty alphabet, its reading `_⊨₀_` and `⟦_⟧₀` needs no genuine constant interpretation, though the semantics module requires one as data; the elimination of the empty type supplies it vacuously.
+Fix also a constant domain `K`{.Agda} and a constant interpretation `ι : K → S`{.Agda}. Two readings are needed. Formulas over `K`{.Agda} are read by the satisfaction `_⊨_`{.Agda} and the term evaluation `⟦_⟧`{.Agda} of `Sem.At K ι`{.Agda}. Parameter-free formulas are read by `_⊨₀_`{.Agda} and `⟦_⟧₀`{.Agda}, satisfaction and evaluation over the empty constant domain, still read as *satisfies* and *the value of*. The subscript marks that no constant is interpreted. The semantics nevertheless requires a constant interpretation `⊥* → S`{.Agda}. The eliminator `⊥*-rec`{.Agda} provides it, and it is never applied, because a parameter-free formula contains no constant.
 <!--zh-->
-这一比较只依赖一条连接两侧的假设：对每次出现，安置所指名的变元持有该处所记录常元的解释，即 `lookup (θ j) (γ ++ σ) ≡ ι (lookup j (constantsFo φ))`。以下的一切都是在此假设之下对语法的结构归纳。由于翻译后的语法定义在空字母表上，其读法 `_⊨₀_` 与 `⟦_⟧₀` 不需要真正的常元解释，尽管语义模块要求这份资料；空类型的消去空虚地供给了它。
+再固定常元域 `K`{.Agda} 与常元解释 `ι : K → S`{.Agda}。这里需要两种读法。`K`{.Agda} 上的公式由 `Sem.At K ι`{.Agda} 的满足关系 `_⊨_`{.Agda} 与词项求值 `⟦_⟧`{.Agda} 来读。无参公式由 `_⊨₀_`{.Agda} 与 `⟦_⟧₀`{.Agda} 来读，它们是空常元域上的满足关系与求值，仍读作「满足」与「……的值」。下标表示没有常元需要解释。语义仍要求一个常元解释 `⊥* → S`{.Agda}。消去子 `⊥*-rec`{.Agda} 提供了它，而它从不被调用，因为无参公式不含常元。
 <!--ja-->
-この比較は、両側をつなぐただ一つの仮定に依存する。各出現について、配置の指名した変数がそこに記録された定数の解釈を保持する、すなわち `lookup (θ j) (γ ++ σ) ≡ ι (lookup j (constantsFo φ))` というものである。この後のすべては、この仮定を保ちながら構文に対する構造的帰納法である。翻訳後の構文は空のアルファベットの上にあるため、その読み方 `_⊨₀_` と `⟦_⟧₀` には本物の定数解釈は要らない。ただし意味論のモジュールはこのデータを要求するため、空の型の消去が空虚にそれを供給する。
+さらに定数域 `K`{.Agda} と定数解釈 `ι : K → S`{.Agda} を固定する。ここでは二つの読み方が要る。`K`{.Agda} 上の論理式は、`Sem.At K ι`{.Agda} の充足関係 `_⊨_`{.Agda} と項の評価 `⟦_⟧`{.Agda} で読む。無パラメータ論理式は、空の定数域の上の充足関係と評価である `_⊨₀_`{.Agda} と `⟦_⟧₀`{.Agda} で読み、やはり「満たす」と「…の値」と読む。添字は解釈すべき定数がないことを示す。それでも意味論は定数解釈 `⊥* → S`{.Agda} を要求する。除去子 `⊥*-rec`{.Agda} がそれを与え、しかも一度も適用されない。無パラメータ論理式は定数を含まないからである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -274,25 +277,29 @@ The comparison rests on a single hypothesis connecting the two sides: for every 
 ```
 
 <!--en-->
-The statement is generic in the placement, and it has to be, because the recursion's placements are built at the recursive calls. It is stated at a **variable** environment `γ` and a **variable** parameter environment `σ`, constrained by one hypothesis: at every occurrence, the slot the placement names holds the interpretation of the constant the collection recorded there. That hypothesis is the whole content of "the constants are supplied in the environment", and stating it as a hypothesis rather than substituting a concrete environment is what keeps every clause from normalizing a vector.
+The equality for an arbitrary placement `θ`{.Agda} needs a hypothesis that ties `θ`{.Agda} to the environment. Let `γ : Vec S n`{.Agda} hold the values of the original variables and `σ : Vec S k`{.Agda} values for the new positions. The hypothesis says that at every occurrence `j`{.Agda}, the position `θ j`{.Agda} of `γ ++ σ`{.Agda} holds the interpretation of the constant recorded at `j`{.Agda}:
 
-Splitting the hypothesis is the only bookkeeping the two-part constructors need, and each half is one composition with a pad law.
+<div class="single-line-code"><code>`lookup (θ j) (γ ++ σ) ≡ ι (lookup j (constantsFo φ))`{.Agda}</code></div>
+
+At a node with two parts, the list of occurrences is a concatenation `p ++ q`{.Agda}, and each part needs the hypothesis for its own occurrences. Two private lemmas restrict it.
+
+**Lemma** (`leftHalf`{.Agda}) Let `p : Vec K a`{.Agda} and `q : Vec K b`{.Agda}. Given a placement `θ : Fin (a + b) → Fin (n + k)`{.Agda} on the occurrences `p ++ q`{.Agda} and the hypothesis `h`{.Agda} for `p ++ q`{.Agda}, the hypothesis holds for `p`{.Agda} with `θ`{.Agda} read through `padRight b`{.Agda}. At an occurrence `i`{.Agda} of `p`{.Agda}, apply `h`{.Agda} at `padRight b i`{.Agda}. The law `lookup-padRight`{.Agda} identifies the entry of `p ++ q`{.Agda} found there with `lookup i p`{.Agda}, and `cong ι`{.Agda} turns this into an identification of the images under `ι`{.Agda}.
 <!--zh-->
-这一陈述对安置是泛型的，也必须如此，因为递归中的诸安置是在递归调用处产生的。它陈述在**变元**环境 `γ` 与**变元**参数环境 `σ` 处，受一条假设约束：在每次出现处，安置所指名的那个位置存放着在该处记录的诸常元的解释。这条假设就是「常元由环境供给」的全部内容；把它取作假设、而不是代入一个具体环境，正是让每条子句都不必归一化一个向量的原因。
+对任意安置 `θ`{.Agda} 的等式需要一条把 `θ`{.Agda} 与环境联系起来的假设。设 `γ : Vec S n`{.Agda} 存放原变元的值，`σ : Vec S k`{.Agda} 存放新位置的值。这条假设说：在每次出现 `j`{.Agda} 处，`γ ++ σ`{.Agda} 的位置 `θ j`{.Agda} 上存放着在 `j`{.Agda} 处记录的常元的解释：
 
-对由两部分构成的构造子，唯一要做的处理就是拆分这条假设，拆出的每一半各与补位定律复合一次。
+<div class="single-line-code"><code>`lookup (θ j) (γ ++ σ) ≡ ι (lookup j (constantsFo φ))`{.Agda}</code></div>
+
+在由两部分构成的节点处，出现列表是拼接 `p ++ q`{.Agda}，每一部分都需要关于自身出现的假设。下面两个私有引理负责限制这条假设。
+
+**引理** (`leftHalf`{.Agda}) 给定 `p : Vec K a`{.Agda}、`q : Vec K b`{.Agda}、出现 `p ++ q`{.Agda} 上的安置 `θ : Fin (a + b) → Fin (n + k)`{.Agda} 以及关于 `p ++ q`{.Agda} 的假设 `h`{.Agda}，则对 `p`{.Agda} 和经 `padRight b`{.Agda} 读取的 `θ`{.Agda}，假设成立。在 `p`{.Agda} 的出现 `i`{.Agda} 处，把 `h`{.Agda} 用于 `padRight b i`{.Agda}。定律 `lookup-padRight`{.Agda} 把在那里找到的 `p ++ q`{.Agda} 的分量等同于 `lookup i p`{.Agda}，`cong ι`{.Agda} 再把这一等同移到 `ι`{.Agda} 的像之间。
 <!--ja-->
-この主張は配置 `θ` に関して汎用的である。しかも汎用的でなければならない。再帰における配置は再帰呼び出しの箇所で作られるからである。主張は**変数に依存しない形で**与えた環境 `γ` とパラメータ環境 `σ` の上で述べられ、ただ一つの仮定で制約される。すなわち、出現のたびに、配置の指す位置にはその位置に記録された定数の解釈が入っている、というものである。この仮定こそ「定数が環境から供給される」の全内容であり、具体的な環境を代入するのではなく仮定として述べることで、どの節もベクトルを正規化する必要がなくなる。
+任意の配置 `θ`{.Agda} についての等式には、`θ`{.Agda} を環境に結び付ける仮定が要る。`γ : Vec S n`{.Agda} が元の変数の値を、`σ : Vec S k`{.Agda} が新しい位置の値を保持するとする。仮定は、各出現 `j`{.Agda} で、`γ ++ σ`{.Agda} の位置 `θ j`{.Agda} に `j`{.Agda} で記録された定数の解釈が入っている、というものである。
 
-二つの部分からなる構成子に必要な準備は、この仮定を二つに分けることだけである。分かれた各半分は、それぞれ補埋の法則との一度の合成になる。
-<!--/-->
+<div class="single-line-code"><code>`lookup (θ j) (γ ++ σ) ≡ ι (lookup j (constantsFo φ))`{.Agda}</code></div>
 
-<!--en-->
-The induction's invariant is the hypothesis `h` about the full occurrence vector, and the only new work is splitting it when a binary constructor divides that vector into a left part `p` and a right part `q`. Suppose `h` says that in `γ ++ σ`, slot `θ j` holds the interpretation of the `j`-th entry of `p ++ q`. The left operand needs this only for indices `j` below `length p`, and reading such an index through `padRight` past `q` recovers exactly the entry of `p`: `lookup-padRight` is that law. Composing it with `h` and then applying `ι` gives the left premise of the recursive call.
-<!--zh-->
-归纳的不变量是关于完整出现向量的假设 `h`，唯一的新工作是在二元构造子把该向量分成左半 `p` 与右半 `q` 时拆分它。设 `h` 说在 `γ ++ σ` 中，位 `θ j` 存放 `p ++ q` 第 `j` 个条目的解释。左运算项只需要 `j` 小于 `p` 长度的那些序号，而经越过 `q` 的 `padRight` 读取这样的序号恰恢复 `p` 的对应条目：`lookup-padRight` 正是这条定律。把它与 `h` 复合、再施加 `ι`，便得到递归调用所需的左前提。
-<!--ja-->
-帰納法の不変条件は、出現ベクトル全体に関する仮定 `h` である。新しく必要な仕事は、二項の構成子がこのベクトルを左の部分 `p` と右の部分 `q` に分けるときに、それを分割することだけである。`h` が、`γ ++ σ` の中の枠 `θ j` に `p ++ q` の第 `j` 項の解釈が入っていると述べているとする。左の被演算子に必要なのは `p` の長さより小さい添字 `j` だけで、そのような添字を `q` を越える `padRight` を通して読めば、`p` の対応する項がちょうど回復する。それが法則 `lookup-padRight` である。これを `h` と合成し、続けて `ι` を施せば、再帰呼び出しの左の前提が得られる。
+二つの部分からなる節点では、出現のリストは連結 `p ++ q`{.Agda} であり、それぞれの部分は自分の出現についての仮定を必要とする。次の二つの非公開の補題がこの仮定を制限する。
+
+**補題** (`leftHalf`{.Agda}) `p : Vec K a`{.Agda}、`q : Vec K b`{.Agda}、出現 `p ++ q`{.Agda} の上の配置 `θ : Fin (a + b) → Fin (n + k)`{.Agda}、`p ++ q`{.Agda} についての仮定 `h`{.Agda} に対し、`p`{.Agda} と、`padRight b`{.Agda} を通して読んだ `θ`{.Agda} について仮定が成り立つ。`p`{.Agda} の出現 `i`{.Agda} では、`h`{.Agda} を `padRight b i`{.Agda} に適用する。法則 `lookup-padRight`{.Agda} がそこで見つかる `p ++ q`{.Agda} の成分を `lookup i p`{.Agda} と同一視し、`cong ι`{.Agda} がこの同一視を `ι`{.Agda} による像の同一視に移す。
 <!--/-->
 
 ```agda
@@ -304,11 +311,11 @@ The induction's invariant is the hypothesis `h` about the full occurrence vector
 ```
 
 <!--en-->
-The right half is the mirror image: indices of `q` are read through `padLeft`, which steps over exactly the `a` slots of `p`, and `lookup-padLeft` identifies the entry found in the concatenation with the entry of `q`. Note that `a` is an explicit argument of `rightHalf` while it was implicit in `leftHalf`: the placement's domain `Fin (a + b)` does not by itself determine `a`, whereas `padLeft` must be told precisely how many slots to step over.
+**Lemma** (`rightHalf`{.Agda}) For the same data, the hypothesis holds for `q`{.Agda} with `θ`{.Agda} read through `padLeft a`{.Agda}, which skips the `a`{.Agda} occurrences of `p`{.Agda}.
 <!--zh-->
-右半是其镜像：`q` 的序号经 `padLeft` 读取，它恰跨过 `p` 的 `a` 个位，而 `lookup-padLeft` 把在拼接中读到的条目等同于 `q` 的对应条目。注意 `a` 在 `rightHalf` 中是显式参数，而在 `leftHalf` 中是隐式的：安置的定义域 `Fin (a + b)` 本身不足以确定 `a`，而 `padLeft` 必须被确切告知要跨过多少个位。
+**引理** (`rightHalf`{.Agda}) 对同样的数据，假设对 `q`{.Agda} 和经 `padLeft a`{.Agda} 读取的 `θ`{.Agda} 成立；`padLeft a`{.Agda} 跳过 `p`{.Agda} 的 `a`{.Agda} 次出现。
 <!--ja-->
-右半分はその鏡像である。`q` の添字は `padLeft` を通して読まれ、これは `p` の `a` 個の枠をちょうどまたぐ。そして `lookup-padLeft` が、連結の中で読み取った項を `q` の対応する項と同一視する。`a` が `rightHalf` では明示的な引数で `leftHalf` では暗黙だったことに注意してほしい。配置の定義域 `Fin (a + b)` だけでは `a` は定まらないが、`padLeft` はいくつの枠をまたぐかを正確に知らされる必要があるからである。
+**補題** (`rightHalf`{.Agda}) 同じデータに対し、`q`{.Agda} と、`padLeft a`{.Agda} を通して読んだ `θ`{.Agda} について仮定が成り立つ。`padLeft a`{.Agda} は `p`{.Agda} の `a`{.Agda} 個の出現を飛ばす。
 <!--/-->
 
 ```agda
@@ -321,11 +328,11 @@ The right half is the mirror image: indices of `q` are read through `padLeft`, w
 ```
 
 <!--en-->
-With `leftHalf` and `rightHalf` in place, the splitting invariant is established once and for all. Every binary clause of the induction below restricts the joint hypothesis through one of these two lemmas, and no clause ever looks inside the concatenated environment again.
+**Proof** At an occurrence `j`{.Agda} of `q`{.Agda}, apply `h`{.Agda} at `padLeft a j`{.Agda}. The law `lookup-padLeft`{.Agda} identifies the entry found there with `lookup j q`{.Agda}, and `cong ι`{.Agda} carries this to the images under `ι`{.Agda}, as before. The induction below uses `leftHalf`{.Agda} for the first part and `rightHalf`{.Agda} for the second part of every node with two parts.
 <!--zh-->
-有了 `leftHalf` 与 `rightHalf`，拆分的不变量便一劳永逸地建立起来。下面归纳的每条二元子句都经这两个引理之一限制合并的假设，此后再没有子句需要查看拼接环境的内部。
+**证明** 在 `q`{.Agda} 的出现 `j`{.Agda} 处，把 `h`{.Agda} 用于 `padLeft a j`{.Agda}。定律 `lookup-padLeft`{.Agda} 把在那里找到的分量等同于 `lookup j q`{.Agda}，`cong ι`{.Agda} 再像前面一样把它移到 `ι`{.Agda} 的像之间。下面的归纳在每个由两部分构成的节点处，对前一部分用 `leftHalf`{.Agda}，对后一部分用 `rightHalf`{.Agda}。
 <!--ja-->
-`leftHalf` と `rightHalf` が揃えば、分割の不変条件は一度限り確立される。以下の帰納法の二項の節はすべて、この二つの補題のどちらかを通して結合仮定を制限するだけで、どの節も再び連結された環境の内部を見ることはない。
+**証明** `q`{.Agda} の出現 `j`{.Agda} では、`h`{.Agda} を `padLeft a j`{.Agda} に適用する。法則 `lookup-padLeft`{.Agda} がそこで見つかる成分を `lookup j q`{.Agda} と同一視し、先ほどと同じく `cong ι`{.Agda} がそれを `ι`{.Agda} による像の同一視に移す。以下の帰納法は、二つの部分からなるすべての節点で、前の部分に `leftHalf`{.Agda} を、後の部分に `rightHalf`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -333,19 +340,11 @@ With `leftHalf` and `rightHalf` in place, the splitting invariant is established
 ```
 
 <!--en-->
-Terms first, two cases and both immediate. A constant's value is what the hypothesis says the slot holds; a variable's value is untouched, and the pad law finds it again in the extended environment.
+**Lemma** (`⟦⟧-place`{.Agda}) For a term `t : Term K n`{.Agda}, a placement `θ`{.Agda}, environments `γ : Vec S n`{.Agda} and `σ : Vec S k`{.Agda}, and the hypothesis for `constantsTm t`{.Agda}, the value of `t`{.Agda} at `γ`{.Agda} equals the value of `placeTm t θ`{.Agda} at `γ ++ σ`{.Agda}.
 <!--zh-->
-先看词项，两个情形都立即成立。常元的取值正是假设所述那个位置上的解释；变元的取值不变，补位定律保证它在扩张后的环境中仍取原值。
+**引理** (`⟦⟧-place`{.Agda}) 给定词项 `t : Term K n`{.Agda}、安置 `θ`{.Agda}、环境 `γ : Vec S n`{.Agda} 与 `σ : Vec S k`{.Agda}，以及关于 `constantsTm t`{.Agda} 的假设，则 `t`{.Agda} 在 `γ`{.Agda} 处的值等于 `placeTm t θ`{.Agda} 在 `γ ++ σ`{.Agda} 处的值。
 <!--ja-->
-まず項から始める。二つの場合はいずれもすぐに示せる。定数の値は、仮定がその位置に述べている解釈そのものである。変数の値は変化せず、補埋の法則が拡張された環境の中でそれを再び見つけ出す。
-<!--/-->
-
-<!--en-->
-The induction starts at terms, where the invariant already does all the work. The claim is that the value of `t` in `γ` under the interpretation `ι` equals the value of the translated term in `γ ++ σ` over the empty alphabet, whenever `h` fills the placed slots correctly. For a constant `con c` the translation is `var (θ zero)`, whose value in `γ ++ σ` is `lookup (θ zero) (γ ++ σ)`; the hypothesis `h zero` identifies it with `ι c`, which is exactly the claim, up to the direction in which the equation is stated.
-<!--zh-->
-归纳从词项开始，这里不变量已经完成了全部工作。命题是：只要 `h` 正确填好诸安置位，`t` 在解释 `ι` 之下于 `γ` 中的取值，就等于翻译后的词项在空字母表上于 `γ ++ σ` 中的取值。对常元 `con c`，翻译是 `var (θ zero)`，它在 `γ ++ σ` 中的取值是 `lookup (θ zero) (γ ++ σ)`；假设 `h zero` 把它等同于 `ι c`，这恰是命题，只是等式的方向相反。
-<!--ja-->
-帰納法は項から始まる。ここでは不変条件がすでにすべての仕事をしている。主張はこうである。`h` が配置された枠を正しく埋めているなら、解釈 `ι` の下で `t` の `γ` における値は、空のアルファベットの上で翻訳後の項の `γ ++ σ` における値に等しい。定数 `con c` の翻訳は `var (θ zero)` で、その `γ ++ σ` での値は `lookup (θ zero) (γ ++ σ)` である。仮定 `h zero` がこれを `ι c` と同一視する。これはまさに主張であり、等式の向きが逆なだけである。
+**補題** (`⟦⟧-place`{.Agda}) 項 `t : Term K n`{.Agda}、配置 `θ`{.Agda}、環境 `γ : Vec S n`{.Agda} と `σ : Vec S k`{.Agda}、`constantsTm t`{.Agda} についての仮定に対し、`γ`{.Agda} での `t`{.Agda} の値は、`γ ++ σ`{.Agda} での `placeTm t θ`{.Agda} の値に等しい。
 <!--/-->
 
 ```agda
@@ -353,35 +352,27 @@ The induction starts at terms, where the invariant already does all the work. Th
                (γ : Vec S n) (σ : Vec S k)
              → (∀ j → lookup (θ j) (γ ++ σ) ≡ ι (lookup j (constantsTm t)))
              → ⟦ t ⟧ γ ≡ ⟦ placeTm t θ ⟧₀ (γ ++ σ)
-    ⟦⟧-place (con c) θ γ σ h = sym (h zero)
 ```
 
 <!--en-->
-For a variable `var i` nothing was replaced, only re-indexed: the translation moved it to `padRight k i`, the same slot in the wider context, and the pad law shows that looking it up in `γ ++ σ` recovers the original value. With the constant and variable cases settled, every remaining constructor is either a two-part node handled by the splitting invariant or a binder, and the formula-level induction follows the same pattern.
+**Proof** Split on `t`{.Agda}. For a constant `con c`{.Agda}, the left side is `ι c`{.Agda} and the right side is the entry of `γ ++ σ`{.Agda} at `θ zero`{.Agda}. The hypothesis at the only occurrence `zero`{.Agda} equates them in the opposite direction, so `sym (h zero)`{.Agda} proves this case. For a variable `var i`{.Agda}, the left side is `lookup i γ`{.Agda} and the right side is the entry at `padRight k i`{.Agda}. The law `lookup-padRight`{.Agda} equates them, again in the opposite direction.
 <!--zh-->
-对变元 `var i`，没有任何东西被替换，只是重新编号：翻译把它移到 `padRight k i`，即较宽语境中的同一位，补位定律表明在 `γ ++ σ` 中查出即可恢复原值。常元与变元两个情形解决后，其余构造子要么是由拆分不变量处理的二元节点，要么是约束子，公式层面的归纳遵循同一模式。
+**证明** 对 `t`{.Agda} 分情形。对常元 `con c`{.Agda}，左边是 `ι c`{.Agda}，右边是 `γ ++ σ`{.Agda} 在 `θ zero`{.Agda} 处的分量。唯一一次出现 `zero`{.Agda} 处的假设以相反的方向等同二者，所以 `sym (h zero)`{.Agda} 证明这一情形。对变元 `var i`{.Agda}，左边是 `lookup i γ`{.Agda}，右边是位置 `padRight k i`{.Agda} 上的分量。定律 `lookup-padRight`{.Agda} 等同二者，方向同样相反。
 <!--ja-->
-変数 `var i` では何も置き換えられず、付け替えられただけである。翻訳はそれを `padRight k i`、すなわち広い文脈の中の同じ枠へ移し、補埋の法則により `γ ++ σ` で調べれば元の値が回復する。定数と変数の場合が済むと、残りの構成子は分割の不変条件で扱われる二項ノードか束縛子のどちらかで、論理式レベルの帰納法も同じ型に従う。
+**証明** `t`{.Agda} について場合分けする。定数 `con c`{.Agda} では、左辺は `ι c`{.Agda}、右辺は `γ ++ σ`{.Agda} の `θ zero`{.Agda} での成分である。ただ一つの出現 `zero`{.Agda} での仮定が両者を逆向きに等しいとするので、`sym (h zero)`{.Agda} がこの場合を証明する。変数 `var i`{.Agda} では、左辺は `lookup i γ`{.Agda}、右辺は位置 `padRight k i`{.Agda} の成分である。法則 `lookup-padRight`{.Agda} が両者を、やはり逆向きに等しいとする。
 <!--/-->
 
 ```agda
+    ⟦⟧-place (con c) θ γ σ h = sym (h zero)
     ⟦⟧-place (var i) θ γ σ h = sym (lookup-padRight γ σ i)
 ```
 
 <!--en-->
-Then the twelve cases of the induction, ten formula cases here and the two term cases just discharged. Every primitive propositional clause is a congruence, because the semantics assigns its constructor exactly the corresponding logical operation and there is no translation layer to cross. The four binding clauses push a value onto the environment and appeal to the induction hypothesis at the extended one, and the hypothesis about the parameter slots travels **unchanged**: consing on the left and shifting the placement by `suc` cancel each other by computation, so the binders need no lemma of their own. The two bounded clauses split, term on the left and body on the right, exactly as their constructors do.
+**Lemma** (`⊨-place`{.Agda}) For a formula `φ : Formula K n`{.Agda}, a placement `θ`{.Agda}, environments `γ`{.Agda} and `σ`{.Agda}, and the hypothesis for `constantsFo φ`{.Agda}, the truth value `γ ⊨ φ`{.Agda} equals the truth value of `placeFo φ θ`{.Agda} at `γ ++ σ`{.Agda}. The equality is a path in `Ω`{.Agda}.
 <!--zh-->
-然后是归纳的十二个情形：十个公式情形在此处理，两个词项情形刚刚证毕。命题的每条原语子句都是同余，因为语义为每个构造子指派的恰是相应的逻辑运算，中间无须任何转换。四条约束子句向环境添加一个取值，并在扩张后的环境处援引归纳假设，而关于诸参数位的那条假设**原样**适用：左侧的前置与安置的 `suc` 移位由计算相互抵消，于是约束子不需要自己的引理。两条有界子句照它们的构造子那样一分为二，词项在左，公式体在右。
+**引理** (`⊨-place`{.Agda}) 给定公式 `φ : Formula K n`{.Agda}、安置 `θ`{.Agda}、环境 `γ`{.Agda} 与 `σ`{.Agda}，以及关于 `constantsFo φ`{.Agda} 的假设，则真值 `γ ⊨ φ`{.Agda} 等于 `placeFo φ θ`{.Agda} 在 `γ ++ σ`{.Agda} 处的真值。这里的相等是 `Ω`{.Agda} 中的路径。
 <!--ja-->
-続いて帰納法の十二の場合である。ここで十個の論理式の場合を扱い、二つの項の場合は先ほど証明済みである。命題の各原始節はすべて合同である。意味論が各構成子に割り当てるのは対応する論理演算そのものであり、間に変換を挟まないからである。四つの束縛節は環境に値を一つ追加し、拡張後の環境で帰納法の仮定を用いるが、パラメータ位置に関する仮定は**そのまま**通用する。左側への要素の追加と配置の `suc` による移し替えは計算によって打ち消し合うので、束縛子は固有の補題を必要としない。二つの有界節は、その構成子と同じく左に項、右に本体という形で二分割される。
-<!--/-->
-
-<!--en-->
-The formula-level statement `⊨-place` has the same shape as the term lemma, with satisfaction in place of denotation: under the hypothesis `h` about the placed slots, `(γ ⊨ φ)` equals `((γ ++ σ) ⊨₀ placeFo φ θ)`. The representative atom is membership `t ∈̇ u`: satisfaction of an atom is a congruence of the two term values along the structure's membership, so the clause applies the term lemma to each operand, at the placements the traversal actually used.
-<!--zh-->
-公式层面的陈述 `⊨-place` 与词项引理形状相同，只是以满足关系取代取值：在关于诸安置位的假设 `h` 之下，`(γ ⊨ φ)` 等于 `((γ ++ σ) ⊨₀ placeFo φ θ)`。代表性的原子是成员关系 `t ∈̇ u`：原子的满足是两个词项取值沿结构成员关系的同余，故该子句在遍历实际使用的安置处对两个运算项各施词项引理。
-<!--ja-->
-論理式レベルの主張 `⊨-place` は項の補題と同じ形をしている。表示の代わりに充足が現れる。配置された枠に関する仮定 `h` の下で、`(γ ⊨ φ)` は `((γ ++ σ) ⊨₀ placeFo φ θ)` に等しい。代表的な原子は所属 `t ∈̇ u` である。原子の充足は二つの項の値の、構造の所属関係に沿った合同なので、この節は走査が実際に用いた配置で各被演算子に項の補題を適用する。
+**補題** (`⊨-place`{.Agda}) 論理式 `φ : Formula K n`{.Agda}、配置 `θ`{.Agda}、環境 `γ`{.Agda} と `σ`{.Agda}、`constantsFo φ`{.Agda} についての仮定に対し、真理値 `γ ⊨ φ`{.Agda} は、`γ ++ σ`{.Agda} での `placeFo φ θ`{.Agda} の真理値に等しい。この等しさは `Ω`{.Agda} のパスである。
 <!--/-->
 
 ```agda
@@ -389,130 +380,130 @@ The formula-level statement `⊨-place` has the same shape as the term lemma, wi
               (γ : Vec S n) (σ : Vec S k)
             → (∀ j → lookup (θ j) (γ ++ σ) ≡ ι (lookup j (constantsFo φ)))
             → (γ ⊨ φ) ≡ ((γ ++ σ) ⊨₀ placeFo φ θ)
+```
+
+<!--en-->
+**Proof** By induction on `φ`{.Agda}, for arbitrary `θ`{.Agda}, `γ`{.Agda} and `σ`{.Agda}. For an atom `t ∈̇ u`{.Agda}, both sides apply `∈ˢ`{.Agda} to the values of two terms, so by `cong₂ _∈ˢ_`{.Agda} the goal becomes two equalities of values. The term lemma proves each of them at the placement that `placeFo`{.Agda} used for that term. The hypothesis is restricted by `leftHalf`{.Agda} for `t`{.Agda} and by `rightHalf`{.Agda} for `u`{.Agda}.
+<!--zh-->
+**证明** 对 `φ`{.Agda} 归纳，`θ`{.Agda}、`γ`{.Agda} 与 `σ`{.Agda} 任意。对原子 `t ∈̇ u`{.Agda}，两边都把 `∈ˢ`{.Agda} 作用于两个词项的值，所以经 `cong₂ _∈ˢ_`{.Agda}，目标化为两个值的相等。词项引理在 `placeFo`{.Agda} 为相应词项所用的安置处证明每个相等。假设对 `t`{.Agda} 经 `leftHalf`{.Agda} 限制，对 `u`{.Agda} 经 `rightHalf`{.Agda} 限制。
+<!--ja-->
+**証明** 任意の `θ`{.Agda}、`γ`{.Agda}、`σ`{.Agda} について、`φ`{.Agda} についての帰納法で示す。原子 `t ∈̇ u`{.Agda} では、両辺とも二つの項の値に `∈ˢ`{.Agda} を適用するので、`cong₂ _∈ˢ_`{.Agda} によりゴールは二つの値の等しさとなる。項の補題が、`placeFo`{.Agda} がその項に用いた配置で、それぞれを証明する。仮定は、`t`{.Agda} については `leftHalf`{.Agda} で、`u`{.Agda} については `rightHalf`{.Agda} で制限する。
+<!--/-->
+
+```agda
     ⊨-place (t ∈̇ u) θ γ σ h = cong₂ _∈ˢ_
-```
-
-<!--en-->
-The per-operand hypothesis is precisely what the splitting invariant supplies: the joint hypothesis `h` for `constantsTm t ++ constantsTm u`, restricted on the left by `padRight` and on the right by `padLeft`. The equality atom `t ≐ u` is handled identically, with the structure's equality `≈ˢ` in place of membership, and the two propositional connectives that follow need only the formula-level induction in place of the term lemma.
-<!--zh-->
-每个运算项的假设恰由拆分不变量供给：针对 `constantsTm t ++ constantsTm u` 的合并假设 `h`，左侧经 `padRight` 限制，右侧经 `padLeft` 限制。相等原子 `t ≐ u` 的处理完全相同，只是以结构的相等 `≈ˢ` 代替属于；随后的命题联结词只需把词项引理换成对公式的归纳。
-<!--ja-->
-各被演算子の仮定は、分割の不変条件が供給するものそのものである。`constantsTm t ++ constantsTm u` に対する結合仮定 `h` を、左では `padRight` で、右では `padLeft` で制限したものである。等号の原子 `t ≐ u` もまったく同様に扱われ、所属の代わりに構造の等号 `≈ˢ` が現れる。続く命題的な接続詞では、項の補題を論理式レベルの帰納に置き換えるだけである。
-<!--/-->
-
-```agda
       (⟦⟧-place t (λ i → θ (padRight (countTm u) i)) γ σ
         (leftHalf θ γ σ (constantsTm t) (constantsTm u) h))
       (⟦⟧-place u (λ j → θ (padLeft (countTm t) j)) γ σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsTm u) h))
+```
+
+<!--en-->
+The equality atom is the same, with `≈ˢ`{.Agda} in place of `∈ˢ`{.Agda}.
+<!--zh-->
+相等原子的情形相同，只是以 `≈ˢ`{.Agda} 代替 `∈ˢ`{.Agda}。
+<!--ja-->
+等号の原子も同様であり、`∈ˢ`{.Agda} の代わりに `≈ˢ`{.Agda} を使う。
+<!--/-->
+
+```agda
     ⊨-place (t ≐ u) θ γ σ h = cong₂ _≈ˢ_
-```
-
-<!--en-->
-Conjunction is the first purely propositional clause. The semantics defines satisfaction of `φ ∧̇ ψ` by applying propositional conjunction `_∧_` to the two satisfaction values, so the clause is `cong₂ _∧_` under the two induction hypotheses, with `h` split between `constantsFo φ` and `constantsFo ψ`. The proof treats `(γ ⊨ φ) ∧ (γ ⊨ ψ)` simply as a proposition in `hProp ℓ`: it uses congruence alone, without assuming or decomposing any pair representation.
-<!--zh-->
-合取是第一条纯命题子句。语义把 `φ ∧̇ ψ` 的满足定义为将命题合取 `_∧_` 施于两个满足值，故该子句是在两条归纳假设之下的 `cong₂ _∧_`，其中 `h` 在 `constantsFo φ` 与 `constantsFo ψ` 之间拆分。证明只把 `(γ ⊨ φ) ∧ (γ ⊨ ψ)` 当作 `hProp ℓ` 中的命题，并且只使用同余，不假定它具有对的表示，也不将其拆解。
-<!--ja-->
-連言が最初の純粋に命題的な節である。意味論は `φ ∧̇ ψ` の充足を、二つの充足値に命題の連言 `_∧_` を施したものとして定義するので、この節は二つの帰納法の仮定の下での `cong₂ _∧_` になり、`h` は `constantsFo φ` と `constantsFo ψ` の間で分割される。証明は `(γ ⊨ φ) ∧ (γ ⊨ ψ)` を単に `hProp ℓ` の命題として扱い、合同だけを用いる。対による表現を仮定することも、それを分解することもない。
-<!--/-->
-
-```agda
       (⟦⟧-place t (λ i → θ (padRight (countTm u) i)) γ σ
         (leftHalf θ γ σ (constantsTm t) (constantsTm u) h))
       (⟦⟧-place u (λ j → θ (padLeft (countTm t) j)) γ σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsTm u) h))
+```
+
+<!--en-->
+For a conjunction `φ ∧̇ ψ`{.Agda}, both sides combine the readings of the two parts with `T._∧_`{.Agda}. With the hypothesis split between `constantsFo φ`{.Agda} and `constantsFo ψ`{.Agda}, the induction hypotheses for `φ`{.Agda} and `ψ`{.Agda} give the goal by `cong₂ T._∧_`{.Agda}.
+<!--zh-->
+对合取 `φ ∧̇ ψ`{.Agda}，两边都用 `T._∧_`{.Agda} 组合两部分的读法。把假设在 `constantsFo φ`{.Agda} 与 `constantsFo ψ`{.Agda} 之间拆分后，`φ`{.Agda} 与 `ψ`{.Agda} 的归纳假设经 `cong₂ T._∧_`{.Agda} 给出目标。
+<!--ja-->
+連言 `φ ∧̇ ψ`{.Agda} では、両辺とも二つの部分の読みを `T._∧_`{.Agda} で組み合わせる。仮定を `constantsFo φ`{.Agda} と `constantsFo ψ`{.Agda} に分ければ、`φ`{.Agda} と `ψ`{.Agda} についての帰納法の仮定から、`cong₂ T._∧_`{.Agda} によってゴールが得られる。
+<!--/-->
+
+```agda
     ⊨-place (φ ∧̇ ψ) θ γ σ h = cong₂ T._∧_
-```
-
-<!--en-->
-Disjunction repeats the pattern with propositional disjunction `∨`, and implication with propositional implication `⇒`. The three propositional clauses differ only in which logical operation `cong₂` is applied to; everything else, including the split hypothesis, is identical.
-<!--zh-->
-析取以命题析取 `∨` 重复同一模式，蕴涵则使用其蕴涵运算 `⇒`。三条命题子句只在 `cong₂` 所施加的逻辑运算上不同；包括拆分后的假设在内，其余完全一致。
-<!--ja-->
-選言は命題の選言 `∨` で、含意はその含意の演算 `⇒` で同じパターンを繰り返す。三つの命題的な節が違うのは、`cong₂` が施される論理演算だけである。分割された仮定を含め、その他の部分はまったく同じである。
-<!--/-->
-
-```agda
       (⊨-place φ (λ i → θ (padRight (countFo ψ) i)) γ σ
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
+```
+
+<!--en-->
+Disjunction is the same, with `T._∨_`{.Agda}.
+<!--zh-->
+析取的情形相同，只是换成 `T._∨_`{.Agda}。
+<!--ja-->
+選言も同様であり、`T._∨_`{.Agda} を使う。
+<!--/-->
+
+```agda
     ⊨-place (φ ∨̇ ψ) θ γ σ h = cong₂ T._∨_
-```
-
-<!--en-->
-At this point the pattern is worth stating once: every remaining clause either applies a congruence at the logical operation the semantics chose for its constructor, or pushes a value onto the environment and recurses. No clause needs a new idea.
-<!--zh-->
-至此值得把这个模式一次性说清：余下的每条子句，要么在其构造子所对应的逻辑运算处施加同余，要么向环境添加一个取值后递归。没有哪条子句需要新的想法。
-<!--ja-->
-ここでパターンを一度まとめておく。残りの各節は、その構成子に意味論が割り当てた論理演算で合同を取るか、環境に値を一つ追加して再帰するかのどちらかであり、新しい発想を必要とする節はない。
-<!--/-->
-
-```agda
       (⊨-place φ (λ i → θ (padRight (countFo ψ) i)) γ σ
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
+```
+
+<!--en-->
+Implication is the same, with `T._⇒_`{.Agda}.
+<!--zh-->
+蕴涵的情形相同，只是换成 `T._⇒_`{.Agda}。
+<!--ja-->
+含意も同様であり、`T._⇒_`{.Agda} を使う。
+<!--/-->
+
+```agda
     ⊨-place (φ ⇒̇ ψ) θ γ σ h = cong₂ T._⇒_
-```
-
-<!--en-->
-Falsity confirms this. Both sides of the equation are the false proposition whatever the environment or placement may be, so the clause is `refl`. It is also the one constructor whose translation never mentions the parameter block.
-<!--zh-->
-假值印证了这一点。无论环境或安置如何，等式两边都是假命题 `⊥`，故该子句就是 `refl`。它也是唯一一个翻译后根本不提及参数块的构造子。
-<!--ja-->
-偽がこれを裏付ける。環境や配置がどうであれ、等式の両辺は偽命題 `⊥`なので、この節は `refl` で済む。翻訳がパラメータ領域にまったく言及しない唯一の構成子でもある。
-<!--/-->
-
-```agda
       (⊨-place φ (λ i → θ (padRight (countFo ψ) i)) γ σ
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
         (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
-    ⊨-place ⊥̇       θ γ σ h = refl
 ```
 
 <!--en-->
-The unbounded quantifier `∃̇ φ` is the binder case, and its content is that the shift cancels. The traversal placed the body under `suc ∘ θ`, because consing the bound value onto the left moves every parameter slot up by one; the semantics quantifies over `x ∷ γ`. The recursive claim is therefore invoked at `x ∷ γ`, and there `lookup (suc (θ j)) (x ∷ γ ++ σ)` computes to `lookup (θ j) (γ ++ σ)`, which is exactly `h`. The cancellation is definitional, so no shifting lemma appears anywhere in the proof.
+Falsity is `T.⊥`{.Agda} on both sides, so `refl`{.Agda} proves it. For `∃̇ φ`{.Agda}, both sides apply `T.∃[_]`{.Agda} to a function of `x : S`{.Agda}, so by function extensionality the goal becomes the equality of the two bodies at each `x`{.Agda}. The left body is read at `x ∷ γ`{.Agda}. The right body is the replacement at the placement `λ j → suc (θ j)`{.Agda}, read at `x ∷ (γ ++ σ)`{.Agda}, which is `(x ∷ γ) ++ σ`{.Agda} by the definition of `_++_`{.Agda}. Looking up `suc (θ j)`{.Agda} there computes to looking up `θ j`{.Agda} in `γ ++ σ`{.Agda}, so the induction hypothesis at `x ∷ γ`{.Agda} applies with the same `h`{.Agda}. The universal quantifier is the same, with `T.∀[_]`{.Agda}.
 <!--zh-->
-无界量词 `∃̇ φ` 是约束子情形，其内容是移位相互抵消。遍历把公式体置于 `suc ∘ θ` 之下，因为把界定值前置到左侧使每个参数位上移一；语义则对 `x ∷ γ` 量化。于是递归命题在 `x ∷ γ` 处被援引，在那里 `lookup (suc (θ j)) (x ∷ γ ++ σ)` 由计算化归为 `lookup (θ j) (γ ++ σ)`，恰是 `h`。这个抵消是定义性的，因此证明中不出现任何移位引理。
+假在两边都是 `T.⊥`{.Agda}，由 `refl`{.Agda} 证明。对 `∃̇ φ`{.Agda}，两边都把 `T.∃[_]`{.Agda} 作用于 `x : S`{.Agda} 的函数，所以由函数外延性，目标化为两个公式体在每个 `x`{.Agda} 处的相等。左边的公式体在 `x ∷ γ`{.Agda} 处读。右边的公式体是安置 `λ j → suc (θ j)`{.Agda} 下的替换结果，在 `x ∷ (γ ++ σ)`{.Agda} 处读；按 `_++_`{.Agda} 的定义，这就是 `(x ∷ γ) ++ σ`{.Agda}。在那里查 `suc (θ j)`{.Agda}，按计算就是在 `γ ++ σ`{.Agda} 中查 `θ j`{.Agda}，所以 `x ∷ γ`{.Agda} 处的归纳假设可以沿用同一个 `h`{.Agda}。全称量词的情形相同，只是换成 `T.∀[_]`{.Agda}。
 <!--ja-->
-非有界の量化子 `∃̇ φ` が束縛子の場合で、その内容はずらしが打ち消し合うことである。走査は本体を `suc ∘ θ` の下に置いた。束縛値を左に追加するとすべてのパラメータ枠が一つずれるからである。一方、意味論は `x ∷ γ` の上で量化する。そこで再帰的主張は `x ∷ γ` で用いられ、そこでは `lookup (suc (θ j)) (x ∷ γ ++ σ)` が計算によって `lookup (θ j) (γ ++ σ)` に化け、これはちょうど `h` である。この打ち消しは定義的なので、証明のどこにもずらしのための補題は現れない。
+偽は両辺とも `T.⊥`{.Agda} なので、`refl`{.Agda} で証明できる。`∃̇ φ`{.Agda} では、両辺とも `x : S`{.Agda} の関数に `T.∃[_]`{.Agda} を適用するので、関数外延性により、ゴールは各 `x`{.Agda} での二つの本体の等しさとなる。左辺の本体は `x ∷ γ`{.Agda} で読む。右辺の本体は配置 `λ j → suc (θ j)`{.Agda} での置き換えの結果であり、`x ∷ (γ ++ σ)`{.Agda} で読む。これは `_++_`{.Agda} の定義により `(x ∷ γ) ++ σ`{.Agda} である。そこで `suc (θ j)`{.Agda} を参照することは、計算により `γ ++ σ`{.Agda} で `θ j`{.Agda} を参照することになるので、`x ∷ γ`{.Agda} での帰納法の仮定は同じ `h`{.Agda} のまま使える。全称量化子も `T.∀[_]`{.Agda} で同様である。
 <!--/-->
 
 ```agda
+    ⊨-place ⊥̇       θ γ σ h = refl
     ⊨-place (∃̇ φ)   θ γ σ h = cong T.∃[_] (funExt (λ x →
       ⊨-place φ (λ j → suc (θ j)) (x ∷ γ) σ h))
     ⊨-place (∀̇ φ)   θ γ σ h = cong T.∀[_] (funExt (λ x →
       ⊨-place φ (λ j → suc (θ j)) (x ∷ γ) σ h))
+```
+
+<!--en-->
+For `∀̇∈ t φ`{.Agda}, the body at each `x`{.Agda} is an implication whose premise is the guard `x ∈ˢ ⟦ t ⟧ γ`{.Agda}. With the hypothesis restricted by `leftHalf`{.Agda}, the term lemma rewrites the value of the bound. With the hypothesis restricted by `rightHalf`{.Agda}, the induction hypothesis at `x ∷ γ`{.Agda} rewrites the body, where the shift by `suc`{.Agda} cancels as before. Congruence of `T._⇒_`{.Agda} joins the two parts.
+<!--zh-->
+对 `∀̇∈ t φ`{.Agda}，每个 `x`{.Agda} 处的公式体是以守卫 `x ∈ˢ ⟦ t ⟧ γ`{.Agda} 为前提的蕴涵。把假设经 `leftHalf`{.Agda} 限制后，词项引理改写界限的值；把假设经 `rightHalf`{.Agda} 限制后，`x ∷ γ`{.Agda} 处的归纳假设改写公式体，其中 `suc`{.Agda} 的移位同前面一样抵消。`T._⇒_`{.Agda} 的同余合并两部分。
+<!--ja-->
+`∀̇∈ t φ`{.Agda} では、各 `x`{.Agda} での本体は、ガード `x ∈ˢ ⟦ t ⟧ γ`{.Agda} を前提とする含意である。仮定を `leftHalf`{.Agda} で制限すれば、項の補題が限界の値を書き換える。仮定を `rightHalf`{.Agda} で制限すれば、`x ∷ γ`{.Agda} での帰納法の仮定が本体を書き換え、`suc`{.Agda} によるずれは先ほどと同じく打ち消される。`T._⇒_`{.Agda} の合同性が二つの部分を合わせる。
+<!--/-->
+
+```agda
     ⊨-place (∀̇∈ t φ) θ γ σ h = cong T.∀[_] (funExt (λ x → cong₂ T._⇒_
-```
-
-<!--en-->
-The universal quantifier `∀̇` is the same argument with the algebra's universal-quantification operation `∀[ x ] P x` in place of its existential-quantification operation `∃[ x ] P x`; the outer `cong` is the only place the operation is named, and the induction underneath is identical.
-<!--zh-->
-全称量词 `∀̇` 的论证相同，只是以代数的全称量化运算 `∀[ x ] P x` 代替存在量化运算 `∃[ x ] P x`；外层的 `cong` 是唯一指名该运算之处，其下的归纳毫无二致。
-<!--ja-->
-全称量化子 `∀̇` の議論も同じで、代数の存在量化の演算 `∃[ x ] P x` の代わりに全称量化の演算 `∀[ x ] P x` が現れるだけである。演算が名指しされるのは外側の `cong` の一点だけで、その下の帰納は同一である。
-<!--/-->
-
-```agda
       (cong (x ∈ˢ_) (⟦⟧-place t (λ i → θ (padRight (countFo φ) i)) γ σ
         (leftHalf θ γ σ (constantsTm t) (constantsFo φ) h)))
       (⊨-place φ (λ j → suc (θ (padLeft (countTm t) j))) (x ∷ γ) σ
         (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsFo φ) h))))
+```
+
+<!--en-->
+The bounded existential is the same, with `T.∃[_]`{.Agda} and `T._∧_`{.Agda}. Thus satisfaction is preserved for every formula and every placement that satisfies the hypothesis.
+<!--zh-->
+有界存在量词的情形相同，只是换成 `T.∃[_]`{.Agda} 与 `T._∧_`{.Agda}。因此，对每条公式以及满足假设的每个安置，满足关系都得到保持。
+<!--ja-->
+有界な存在量化子も同様であり、`T.∃[_]`{.Agda} と `T._∧_`{.Agda} を使う。したがって、すべての論理式と、仮定を満たすすべての配置について、充足関係は保たれる。
+<!--/-->
+
+```agda
     ⊨-place (∃̇∈ t φ) θ γ σ h = cong T.∃[_] (funExt (λ x → cong₂ T._∧_
-```
-
-<!--en-->
-The bounded quantifiers combine the two moves. For `∀̇∈ t φ` the traversal abstracted the term `t` at the front of the context, through `padRight` past the body's occurrences, and shifted the body's placement by `suc` composed with `padLeft` past the term's occurrence. The clause is accordingly a `cong₂ _⇒_` of `x`'s membership in the abstracted bound, via the term lemma, and the recursive claim at `x ∷ γ`, via the shifted induction; `leftHalf` and `rightHalf` split `h` between `constantsTm t` and `constantsFo φ`. The existential bounded quantifier `∃̇∈` mirrors it with `∧` in place of `⇒`. Every constructor of the language is now covered by the same invariant.
-<!--zh-->
-有界量词把两种手法合起来。对 `∀̇∈ t φ`，遍历把词项 `t` 在语境前段抽象，经越过公式体出现的 `padRight`；并把公式体的安置经 `padLeft` 越过词项出现后再移位 `suc`。相应地，该子句是二者的 `cong₂ _⇒_`：一侧经词项引理得到 `x` 属于抽象后界定项，另一侧经移位后的归纳得到在 `x ∷ γ` 处的递归命题；`leftHalf` 与 `rightHalf` 把 `h` 在 `constantsTm t` 与 `constantsFo φ` 之间拆分。存在型有界量词 `∃̇∈` 以 `∧` 代替 `⇒` 与之互为镜像。至此，语言的每个构造子都由同一不变量覆盖。
-<!--ja-->
-有界量化子は二つの動きを組み合わせる。`∀̇∈ t φ` では、走査は項 `t` を文脈の前の方で、本体の出現を越える `padRight` によって抽象化し、本体の配置は項の出現を越える `padLeft` との合成によって `suc` だけずらした。したがってこの節は `cong₂ _⇒_` である。一方は項の補題によって `x` が抽象化された界に属することを、他方はずらした帰納によって `x ∷ γ` での再帰的主張を結ぶ。`leftHalf` と `rightHalf` が `h` を `constantsTm t` と `constantsFo φ` の間で分割する。存在形の有界量化子 `∃̇∈` は `⇒` の代わりに `∧` を用いる鏡像である。これで言語のすべての構成子が同じ不変条件で扱われた。
-<!--/-->
-
-```agda
       (cong (x ∈ˢ_) (⟦⟧-place t (λ i → θ (padRight (countFo φ) i)) γ σ
         (leftHalf θ γ σ (constantsTm t) (constantsFo φ) h)))
       (⊨-place φ (λ j → suc (θ (padLeft (countTm t) j))) (x ∷ γ) σ
@@ -520,69 +511,70 @@ The bounded quantifiers combine the two moves. For `∀̇∈ t φ` the traversal
 ```
 
 <!--en-->
-The adequacy proper follows by choosing the placement the abstraction chose and the parameter environment the collection prescribes: the constants themselves, interpreted. Its hypothesis is then the two pad laws in sequence, and the theorem states exactly this. Satisfaction of the original at `γ` is satisfaction of the abstraction at `γ` extended by the collected constants.
-<!--zh-->
-名副其实的充分性随之而来：安置取抽象所取的那一个，参数环境取收集所规定的那一个，即诸常元自身经解释之后的样子。它的假设正是两条补位定律的延续，而定理的内容也一如所述：原公式在 `γ` 处的满足，就是抽象在「`γ` 被收集来的诸常元扩张之后」的满足。
-<!--ja-->
-妥当性そのものは、抽象化が選んだ配置と、収集が指定するパラメータ環境、すなわち解釈済みの定数そのものを選べば直ちに従う。仮定は二つの補埋め法則を順につなげたものになり、定理はまさにこの主張を述べる。元の論理式の `γ` での充足は、収集された定数で `γ` を拡張した後の抽象化の充足と一致する。
-<!--/-->
+The abstraction uses the placement `padLeft n`{.Agda}, and its parameters are the interpreted constants. For these choices the hypothesis is no longer an assumption: it follows from the laws `lookup-padLeft`{.Agda} and `lookup-map`{.Agda}.
 
-<!--en-->
-The main theorem instantiates the induction once. Since `absFo φ` was produced by the traversal at the placement `padLeft n`, that placement is the one to apply `⊨-place` at, and the parameter environment is chosen to be `map ι (constantsFo φ)`: the recorded constants, in order, each interpreted. The resulting theorem says that satisfaction of the original formula at `γ` is satisfaction of the abstraction at `γ` extended by these interpreted constants.
+**Theorem** (`⊨-abs`{.Agda}) For a formula `φ : Formula K n`{.Agda} and an environment `γ : Vec S n`{.Agda}, the truth value `γ ⊨ φ`{.Agda} equals the truth value of `absFo φ`{.Agda} at `γ ++ map ι (constantsFo φ)`{.Agda}.
 <!--zh-->
-主定理把归纳实例化一次。由于 `absFo φ` 是在安置 `padLeft n` 处的遍历产生的，就该在那个安置处应用 `⊨-place`，而参数环境取为 `map ι (constantsFo φ)`：按次序排列的被记录常元，逐一经解释。所得定理说：原公式在 `γ` 处的满足，就是抽象在「`γ` 被这些经解释常元扩张之后」的满足。
+抽象使用安置 `padLeft n`{.Agda}，其参数是经解释的常元。对这样的选择，假设不再是前提，而是由定律 `lookup-padLeft`{.Agda} 与 `lookup-map`{.Agda} 得到。
+
+**定理** (`⊨-abs`{.Agda}) 给定公式 `φ : Formula K n`{.Agda} 与环境 `γ : Vec S n`{.Agda}，真值 `γ ⊨ φ`{.Agda} 等于 `absFo φ`{.Agda} 在 `γ ++ map ι (constantsFo φ)`{.Agda} 处的真值。
 <!--ja-->
-主定理は帰納法を一度だけ具体化する。`absFo φ` は配置 `padLeft n` での走査によって作られたので、`⊨-place` はまさにその配置で用い、パラメータ環境は `map ι (constantsFo φ)`、すなわち記録された定数を順に解釈したものと取る。得られる定理は次を述べている。元の論理式の `γ` での充足は、これらの解釈済み定数で `γ` を拡張した後の抽象化の充足と一致する。
+抽象化は配置 `padLeft n`{.Agda} を使い、そのパラメータは解釈した定数である。この選び方では、仮定はもはや前提ではなく、法則 `lookup-padLeft`{.Agda} と `lookup-map`{.Agda} から従う。
+
+**定理** (`⊨-abs`{.Agda}) 論理式 `φ : Formula K n`{.Agda} と環境 `γ : Vec S n`{.Agda} に対し、真理値 `γ ⊨ φ`{.Agda} は、`γ ++ map ι (constantsFo φ)`{.Agda} での `absFo φ`{.Agda} の真理値に等しい。
 <!--/-->
 
 ```agda
     ⊨-abs : ∀ {n} (φ : Formula K n) (γ : Vec S n)
           → (γ ⊨ φ) ≡ ((γ ++ map ι (constantsFo φ)) ⊨₀ absFo φ)
-    ⊨-abs {n} φ γ = ⊨-place φ (padLeft n) γ (map ι (constantsFo φ)) hyp
-      where
-      hyp : ∀ j → lookup (padLeft n j) (γ ++ map ι (constantsFo φ))
 ```
 
 <!--en-->
-It remains to see that this choice of `σ` discharges the hypothesis. The placement `padLeft n` sends occurrence `j` to the entry `n + j`, which falls in the second half of the concatenation; `lookup-padLeft` identifies the entry with `lookup j (map ι (constantsFo φ))`, and `lookup-map` pulls the interpretation through, giving exactly `ι (lookup j (constantsFo φ))`. The two laws composed are the hypothesis, and with it `⊨-place` yields the theorem. Mathematically: a parameter-free formula together with a finite ordered vector of parameters has the same extension as the original formula with constants.
+**Proof** Apply `⊨-place`{.Agda} at the placement `padLeft n`{.Agda}, which defines `absFo φ`{.Agda}, with `σ`{.Agda} taken to be `map ι (constantsFo φ)`{.Agda}. It remains to prove the hypothesis, called `hyp`{.Agda}: at each occurrence `j`{.Agda}, the entry of the extended environment at `padLeft n j`{.Agda} is `ι (lookup j (constantsFo φ))`{.Agda}.
 <!--zh-->
-剩下的只是看到这一 `σ` 的选择如何清偿假设。安置 `padLeft n` 把出现 `j` 送到条目 `n + j`，它落在拼接的后半段；`lookup-padLeft` 把该条目等同于 `lookup j (map ι (constantsFo φ))`，`lookup-map` 再让解释穿过，恰得 `ι (lookup j (constantsFo φ))`。两条定律复合即为假设，有了它 `⊨-place` 便给出定理。数学上说：一条无参公式加上一个有限的有序参数向量，与原带常元公式具有相同的外延。
+**证明** 在定义 `absFo φ`{.Agda} 的安置 `padLeft n`{.Agda} 处应用 `⊨-place`{.Agda}，并取 `σ`{.Agda} 为 `map ι (constantsFo φ)`{.Agda}。接下来要证明这条假设，记作 `hyp`{.Agda}：在每次出现 `j`{.Agda} 处，扩张后的环境在 `padLeft n j`{.Agda} 处的分量是 `ι (lookup j (constantsFo φ))`{.Agda}。
 <!--ja-->
-残るのは、この `σ` の選択が仮定を果たすことを見ることである。配置 `padLeft n` は出現 `j` を項 `n + j` へ送るが、これは連結の後半に落ちる。`lookup-padLeft` がその項を `lookup j (map ι (constantsFo φ))` と同一視し、`lookup-map` が解釈を引き抜いて、ちょうど `ι (lookup j (constantsFo φ))` を与える。二つの法則を合成したものが仮定であり、それを満たせば `⊨-place` が定理を与える。数学的に言えば、パラメータを持たない論理式と有限で順序づけられたパラメータのベクトルの組は、定数付きの元の論理式と同じ外延を持つ。
+**証明** `absFo φ`{.Agda} を定める配置 `padLeft n`{.Agda} で `⊨-place`{.Agda} を適用し、`σ`{.Agda} として `map ι (constantsFo φ)`{.Agda} をとる。残るのは仮定 `hyp`{.Agda} の証明である。すなわち各出現 `j`{.Agda} で、拡張した環境の `padLeft n j`{.Agda} での成分が `ι (lookup j (constantsFo φ))`{.Agda} であることを示す。
 <!--/-->
 
 ```agda
+    ⊨-abs {n} φ γ = ⊨-place φ (padLeft n) γ (map ι (constantsFo φ)) hyp
+      where
+      hyp : ∀ j → lookup (padLeft n j) (γ ++ map ι (constantsFo φ))
                 ≡ ι (lookup j (constantsFo φ))
+```
+
+<!--en-->
+The law `lookup-padLeft`{.Agda} finds this entry at `j`{.Agda} in the appended vector `map ι (constantsFo φ)`{.Agda}, and `lookup-map`{.Agda} moves `ι`{.Agda} outside the lookup.
+<!--zh-->
+定律 `lookup-padLeft`{.Agda} 在接上的向量 `map ι (constantsFo φ)`{.Agda} 的位置 `j`{.Agda} 处找到这个分量，`lookup-map`{.Agda} 再把 `ι`{.Agda} 移到查找之外。
+<!--ja-->
+法則 `lookup-padLeft`{.Agda} がこの成分を、つないだベクトル `map ι (constantsFo φ)`{.Agda} の位置 `j`{.Agda} に見つけ、`lookup-map`{.Agda} が `ι`{.Agda} を参照の外へ出す。
+<!--/-->
+
+```agda
       hyp j = lookup-padLeft n γ (map ι (constantsFo φ)) j
             ∙ lookup-map ι (constantsFo φ) j
 ```
 
 <!--en-->
-## What a definable subset is
+In the example of the previous section, take `γ = x ∷ []`{.Agda}. The extended environment is `x ∷ ι a ∷ ι a ∷ ι b ∷ []`{.Agda}, and on both sides the truth value is the conjunction, in `𝒯`{.Agda}, of `x ∈ˢ ι a`{.Agda} and `ι a ∈ˢ ι b`{.Agda}.
 
-Parameter abstraction isolates the data behind a definable subset: a parameter-free formula, its finite vector of parameters, and the variable at which membership is tested. Adequacy shows that this presentation has exactly the same extension as the original formula with constants.
+A formula with one free variable is how set theory defines a subset: its elements are the objects that satisfy the formula. For this case the theorem gives the form of definability from parameters with which the chapter began. The element under test comes first, and the parameters follow.
 
-One point of shape, and the reason the arity-one case is worth writing down: at arity one the extended environment is `x ∷ map ι p`, a single member followed by the parameters, which is the very shape a one-entry environment has everywhere else in the book.
+**Corollary** (`⊨-abs₁`{.Agda}) For a formula `φ : Formula K 1`{.Agda} and an element `x : S`{.Agda}, the truth value of `φ`{.Agda} at `x ∷ []`{.Agda} equals the truth value of `absFo φ`{.Agda} at `x ∷ map ι (constantsFo φ)`{.Agda}. It is the theorem at `γ = x ∷ []`{.Agda}, since `(x ∷ []) ++ σ`{.Agda} computes to `x ∷ σ`{.Agda}.
 <!--zh-->
-## 何谓可定义子集
+在上一节的例子中取 `γ = x ∷ []`{.Agda}。扩张后的环境是 `x ∷ ι a ∷ ι a ∷ ι b ∷ []`{.Agda}，两边的真值都是 `x ∈ˢ ι a`{.Agda} 与 `ι a ∈ˢ ι b`{.Agda} 在 `𝒯`{.Agda} 中的合取。
 
-参数抽象把可定义子集背后的数据拆开列出：一条无参公式、一个有限参数向量，以及用于检验成员关系的变元。充分性表明，这种呈现与原带常元公式具有完全相同的外延。
+集合论正是用含一个自由变元的公式来定义子集：子集的元素就是满足该公式的对象。对这种情形，定理给出本章开头所说的带参数可定义的形式：受检验的元素在前，参数在后。
 
-还有一处形状，也是元数一的情形值得单写的理由：在元数一处，扩张后的环境是 `x ∷ map ι p`，一个元素后接诸参数，而那正是本书别处每一个单条目环境的形状。
+**推论** (`⊨-abs₁`{.Agda}) 给定公式 `φ : Formula K 1`{.Agda} 与元素 `x : S`{.Agda}，`φ`{.Agda} 在 `x ∷ []`{.Agda} 处的真值等于 `absFo φ`{.Agda} 在 `x ∷ map ι (constantsFo φ)`{.Agda} 处的真值。这就是定理在 `γ = x ∷ []`{.Agda} 处的情形，因为 `(x ∷ []) ++ σ`{.Agda} 按计算就是 `x ∷ σ`{.Agda}。
 <!--ja-->
-## 定義可能な部分集合とは何か
+前節の例で `γ = x ∷ []`{.Agda} とする。拡張した環境は `x ∷ ι a ∷ ι a ∷ ι b ∷ []`{.Agda} であり、両辺の真理値はどちらも `x ∈ˢ ι a`{.Agda} と `ι a ∈ˢ ι b`{.Agda} の `𝒯`{.Agda} における連言である。
 
-パラメータ抽象は、定義可能な部分集合を与えるデータを分離する。すなわち、パラメータを持たない論理式、有限なパラメータベクトル、そして所属を判定する変数である。妥当性により、この提示は元の定数付き論理式とまったく同じ外延を持つ。
+集合論は、自由変数を一つ持つ論理式によって部分集合を定義する。その要素は、論理式を満たす対象である。この場合について、定理は本章の初めに述べたパラメータ付きの定義可能性の形を与える。検査される要素が先に来て、パラメータがその後に続く。
 
-ここには形状上の要点が一つあり、それがアリティ 1 の場合をわざわざ書き下す理由である。アリティ 1 では拡張後の環境は `x ∷ map ι p`、つまり一つの要素の後にパラメータが続く形になり、これは本書の他のどこでも一項目の環境が持つのと同じ形である。
-<!--/-->
-
-<!--en-->
-For definable subsets of one variable, the corollary fixes the environment to `x ∷ []`: a formula of arity one is tested at the single member `x`, and the theorem gives the abstraction tested at `x` followed by the interpreted parameters. Because the statement is a path between propositions, the two readings of membership are interchangeable, and later chapters coding definable subsets may work with the parameter-free formula plus the parameter vector `map ι (constantsFo φ)` directly, without renaming constants or modifying the formula.
-<!--zh-->
-对一元可定义子集，这条推论把环境固定为 `x ∷ []`：元数为一的公式在唯一元素 `x` 处检验，定理给出抽象在 `x` 后接诸经解释参数处的检验。由于该陈述是命题之间的路径，两种对成员关系的读法可以互换；后续为可定义子集编码的章节可以直接使用无参公式加参数向量 `map ι (constantsFo φ)`，既无须重标常元，也无须改动公式。
-<!--ja-->
-一変数の定義可能な部分集合のために、この系は環境を `x ∷ []` と固定する。アリティ 1 の論理式はただ一つの要素 `x` で判定され、定理は `x` に解釈済みのパラメータを続けた環境での抽象化の判定を与える。この主張は命題の間の道の等式なので、所属の二つの読み方は取り替えて使える。定義可能な部分集合を符号化する後の章は、定数の改名も論理式の変更もせず、パラメータを持たない論理式とパラメータベクトル `map ι (constantsFo φ)` を直接扱って構わない。
+**系** (`⊨-abs₁`{.Agda}) 論理式 `φ : Formula K 1`{.Agda} と要素 `x : S`{.Agda} に対し、`x ∷ []`{.Agda} での `φ`{.Agda} の真理値は、`x ∷ map ι (constantsFo φ)`{.Agda} での `absFo φ`{.Agda} の真理値に等しい。これは `γ = x ∷ []`{.Agda} での定理である。`(x ∷ []) ++ σ`{.Agda} は計算により `x ∷ σ`{.Agda} になるからである。
 <!--/-->
 
 ```agda
@@ -599,13 +591,13 @@ For definable subsets of one variable, the corollary fixes the environment to `x
 <!--en-->
 ## Recap
 
-`absFo` removes constants by adding one variable per occurrence, and `⊨-abs` identifies satisfaction after the recorded constants are appended to the environment. This is the finite parameter presentation used when formulas themselves must be coded.
+`placeTm`{.Agda} and `placeFo`{.Agda} replace each constant occurrence by the variable that a placement assigns to it, and keep every original variable in place. `absFo`{.Agda} uses the placement that puts one new variable for each occurrence after the original ones, so no equality of constant names is ever decided. For every placement, `⟦⟧-place`{.Agda} and `⊨-place`{.Agda} show that the replacement preserves values and truth values, provided the new positions hold the interpreted constants. `⊨-abs`{.Agda} establishes this proviso for the abstraction, whose environment is extended by the interpreted constants in order. Thus every formula with constants has the same truth value as a parameter-free formula whose parameters are its interpreted constants. `⊨-abs₁`{.Agda} gives this form for formulas with one free variable.
 <!--zh-->
 ## 小结
 
-`absFo` 为每次常元出现增加一个变元以消去常元，`⊨-abs` 则在把记录的常元附加到环境后识别满足关系。这就是公式本身需要符号化时所用的有限参数呈现。
+`placeTm`{.Agda} 与 `placeFo`{.Agda} 把常元的每次出现替换为安置所指定的变元，并让每个原有变元留在原位。`absFo`{.Agda} 所用的安置为每次出现在原变元之后放一个新变元，因此从不需要判断常元名是否相等。对每个安置，只要新位置上存放着经解释的常元，`⟦⟧-place`{.Agda} 与 `⊨-place`{.Agda} 就表明替换保持值与真值。`⊨-abs`{.Agda} 对抽象确立了这个条件，抽象的环境按次序接上经解释的常元。因此每条带常元的公式都与一条无参公式具有相同的真值，这条无参公式的参数就是原公式经解释的常元；`⊨-abs₁`{.Agda} 对含一个自由变元的公式给出这种形式。
 <!--ja-->
 ## まとめ
 
-`absFo` は定数の出現ごとに変数を一つ加えて定数を除き、`⊨-abs` は記録した定数を環境へ付け加えた後の充足関係を同定する。これは論理式そのものを符号化するときに使う有限パラメータの提示である。
+`placeTm`{.Agda} と `placeFo`{.Agda} は、定数の各出現を配置が割り当てる変数に置き換え、元の変数はそれぞれの位置に残す。`absFo`{.Agda} は、出現ごとに新しい変数を一つずつ元の変数の後ろに置く配置を使うので、定数名の等しさを判定する必要は一度も生じない。新しい位置に解釈した定数が入っていれば、どの配置についても、`⟦⟧-place`{.Agda} と `⊨-place`{.Agda} は置き換えが値と真理値を保つことを示す。`⊨-abs`{.Agda} は抽象化についてこの条件を確かめる。抽象化の環境には、解釈した定数が順に付け加えられる。したがって、定数を含むどの論理式も、解釈した定数をパラメータとする無パラメータ論理式と同じ真理値を持つ。`⊨-abs₁`{.Agda} は、自由変数を一つ持つ論理式についてこの形を与える。
 <!--/-->

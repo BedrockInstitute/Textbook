@@ -23,63 +23,48 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 
 <!--en-->
 
-A formula is bounded by a predicate when every constant occurrence satisfies that predicate. These structural certificates support weakening along predicate implication and allow a partially defined constant map to relabel exactly the formulas on which it is defined.
+The map `mapFo f`{.Agda} replaces every constant of a formula along a function `f : K → K'`{.Agda}. Sometimes the replacement is defined only for some constants. A predicate `P : K → Type ℓp`{.Agda} then marks the constants that have an image, and the image of `c`{.Agda} is computed from a proof `p : P c`{.Agda}. Such a partial map can act only on a formula whose constants all satisfy `P`{.Agda}, and at each constant it needs the proof. How should a formula carry these proofs?
 
-This chapter is that certificate. `BoundedFo P φ` records, occurrence by occurrence, that every constant appearing in `φ` satisfies `P`. It is defined by the same case analysis as the formula it inspects, so it splits automatically under pattern matching, and no proof ever has to reason about a list of the constants of a formula. Being pure syntax, the chapter mentions neither hierarchies nor stages, and introduces no extra cost.
-
-The companion is monotonicity. A certificate for a narrower predicate is one for a wider predicate, which is how certificates written against different stages are brought to a common one before being used together.
+We answer with a certificate that follows the construction of terms and formulas. We define it, show that a certificate for `P`{.Agda} also serves for every predicate that `P`{.Agda} implies, and then apply a partial map to a certified formula. The result agrees with the original once both are mapped into a common constant domain, and it keeps the original's Δ₀ witness. Everything in this chapter is syntax; no constant is given a meaning.
 <!--zh-->
 
-当公式中每次出现的常元都满足一个谓词时，称该公式受此谓词约束。这些结构化证书可随谓词的蕴含而放宽，并使部分定义的常元映射恰好能对其定义域内的公式作常元改名。
+`mapFo f`{.Agda} 沿函数 `f : K → K'`{.Agda} 替换公式中的每个常元。有时这种替换只对一部分常元有定义：谓词 `P : K → Type ℓp`{.Agda} 标出有像的常元，而 `c`{.Agda} 的像要由一个证明 `p : P c`{.Agda} 算出。这样的部分映射只能作用于常元都满足 `P`{.Agda} 的公式，并且在每个常元处都需要相应的证明。公式应当怎样携带这些证明？
 
-本章就是那份证书。`BoundedFo P φ` 逐次出现地记录：`φ` 中出现的每个常元都满足 `P`。它按被检查公式所用的同一套分情形定义，故在模式匹配下自动拆开，任何证明都不必对「公式的常元列表」作推理。由于是纯语法，本章既不提[层级]{.term-ref #hierarchy}也不提[层]{.term-ref #stage}，也不引入额外代价。
-
-配套的是单调性。窄谓词的证书同时就是宽谓词的证书；这正是把针对不同[层]{.term-ref #stage}写下的证书转到公共[层]{.term-ref #stage}、以便一并使用的办法。
+我们的回答是一份随词项与公式的构造而定的证书。我们先定义它，再证明 `P`{.Agda} 的证书也是 `P`{.Agda} 所蕴涵的任何谓词的证书，最后把部分映射作用于带证书的公式。把结果与原公式都映入一个公共常元域后，二者相同；结果还保留原公式的 Δ₀ 见证。本章只涉及语法，不为任何常元指定含义。
 <!--ja-->
 
-論理式に現れる定数がすべて与えられた述語を満たすとき、その論理式はその述語で有界である。この構造的な証明書は述語の含意に沿って弱められ、部分的に定義された定数写像を、その定義域に収まる論理式へ適用できるようにする。
+`mapFo f`{.Agda} は、関数 `f : K → K'`{.Agda} に沿って論理式のすべての定数を置き換える。置き換えが一部の定数にしか定義されていないこともある。そのときは述語 `P : K → Type ℓp`{.Agda} が像をもつ定数を指定し、`c`{.Agda} の像は証明 `p : P c`{.Agda} から計算される。このような部分写像が作用できるのは、定数がすべて `P`{.Agda} を満たす論理式だけであり、しかも各定数でその証明を必要とする。論理式はこれらの証明をどのように携えればよいだろうか。
 
-本章はその証明書そのものである。`BoundedFo P φ` は、`φ` に現れるすべての定数の出現ごとに `P` を満たすことを記録する。証明書は検査対象の論理式と同じ場合分けで定義されるため、パターン照合の下で自動的に分解され、いかなる証明も「論理式の定数のリスト」について推論する必要はない。純粋な構文だけを扱うので、本章は[階層]{.term-ref #hierarchy}も段階も言及せず、追加のコストも生じない。
-
-これに伴うのが単調性である。より狭い述語に対する証明書は、より広い述語に対する証明書でもある。異なる段階に対して書かれた証明書を、共通のものへ移してから併せて使うのが、まさにこの仕組みである。
-<!--/-->
-
-<!--en-->
-Why should a formula come with a certificate about its constants? Consider a map on constants that is only partially defined: it sends a constant `c` to a new constant exactly when `c` satisfies some predicate `P`. Such a map cannot act on an arbitrary formula, because the formula might mention a constant outside its domain. But if we are handed, for each constant occurrence in the formula, a proof that this occurrence lies in the domain, then the map can act everywhere the formula needs it to. The question this chapter answers is: what is the right shape for that per-occurrence evidence, and what does it buy us?
-<!--zh-->
-为什么公式要附带一份关于其常元的证书？设想一个只被部分定义的常元映射：当常元 `c` 满足某个谓词 `P` 时，它把 `c` 送到新的常元。这样的映射无法作用于任意公式，因为公式可能提到定义域之外的常元。但若我们对公式中的每次常元出现都拿到一份「该出现落在定义域内」的证明，映射就能在公式需要之处处处作用。本章要回答的问题是：这种逐出现证据应取什么形状，它又能带来什么？
-<!--ja-->
-なぜ論理式は定数についての証明書を伴うべきなのであろうか。部分的にしか定義されていない定数上の写像を考えてみてほしい。定数 `c` が述語 `P` を満たすときに限り、その写像は `c` を新しい定数へ送る。このような写像は任意の論理式に適用できるとは限らない。式が定義域の外の定数を含むかもしれないからである。しかし、式の中の各定数の出現について「この出現は定義域に収まる」という証明が揃っていれば、写像は式が必要とするすべての場所で作用できる。本章が答える問いは、この出現ごとの証拠はどのような形をすべきか、そしてそれから何が得られるか、ということである。
-<!--/-->
-
-<!--en-->
-The answer is a definition that follows the shape of the syntax itself. A term is either a constant, which must come with a proof of `P`, or a variable, which mentions no constant and so imposes no condition; a formula is built from these, and its certificate is assembled from the certificates of its parts. Because the certificate mirrors the constructor structure of `Term K n` and `Formula K n`, matching against it delivers exactly the domain proof at each constant occurrence. Two later uses shape the design: the monotonicity section transports certificates along an implication of predicates, and the relabelling section feeds them to the partial map; the Δ₀ constructors are imported so the relabelled formula can keep its Lévy-hierarchy witness, and the unit type supplies the trivial certificate carried by anything with no constants.
-<!--zh-->
-答案是一个随语法形状而定的定义。词项要么是常元，必须附带 `P` 的证明；要么是变元，不含常元，因此不施加任何条件。公式由这些构造而成，其证书也由各部分的证书组装而成。由于证书镜像了 `Term K n` 与 `Formula K n` 的构造子结构，对其作匹配就会在每次常元出现处恰好交付定义域证明。两处后续用途塑造了设计：单调性一节沿谓词间的蕴含传递证书，改名一节把证书交给部分映射；引入 Δ₀ 构造子是为了让改名后的公式保住其 Lévy 层谱见证，而 `⊤*` 则为一切不含常元者提供平凡证书。
-<!--ja-->
-その答えが、構文の形そのものに沿った定義である。項は定数であるなら `P` の証明を伴わねばならず、変数なら定数を含まないので条件を課さない。論理式はこれらから組み立てられ、その証明書も各部分の証明書から組み上がる。証明書は `Term K n` と `Formula K n` の構成子構造を写しているので、それに対する照合は各定数の出現箇所で定義域の証明をちょうど届けてくれる。設計を形づくるのは二つの後の用途である。単調性の節は述語の含意に沿って証明書を移し、改名の節は証明書を部分写像に渡す。Δ₀ の構成子は、改名後の論理式が Lévy 階層の証拠を保てるように読み込まれ、`⊤*` は定数を含まないものが持つ自明な証明書を供給する。
+答えは、項と論理式の構成に沿って定まる証明書である。まずこれを定義し、次に `P`{.Agda} の証明書が `P`{.Agda} から含意される任意の述語の証明書にもなることを示し、最後に部分写像を証明書付きの論理式に適用する。結果と元の論理式をともに共通の定数域へ写すと両者は一致し、結果は元の論理式の Δ₀ の証拠も保つ。本章は構文だけを扱い、どの定数にも意味を与えない。
 <!--/-->
 
 <!--en-->
 ## The certificate
 
-`BoundedTm P`{.Agda} and `BoundedFo P`{.Agda} mirror the syntax: constants carry proofs of `P`, variables carry trivial data, and compound formulas pair the certificates of their parts. Pattern matching therefore exposes precisely the evidence needed at each constant occurrence.
+What must accompany a term before the partial map can act on it? A constant `con c`{.Agda} needs a proof of `P c`{.Agda}, while a variable `var i`{.Agda} contains no constant and needs nothing. A formula needs these proofs for each of its terms, including the bound of a bounded quantifier; its connectives and quantifiers add no requirement of their own. A certificate that collects the proofs in this way is defined by recursion on the term or formula.
+
+**Construction** (`BoundedTm`{.Agda} `BoundedFo`{.Agda}) For a predicate `P : K → Type ℓp`{.Agda} on a constant domain `K`{.Agda}, define the certificates for terms and formulas of every [arity]{.term-ref #arity} `n`{.Agda}, with values in `Type ℓp`{.Agda}.
+
+- `BoundedTm`{.Agda} gives `P c`{.Agda} for a constant `con c`{.Agda}, and the unit type `⊤*`{.Agda} at level `ℓp`{.Agda} for a variable.
+- `BoundedFo`{.Agda} gives the product of the certificates of the parts of a formula. The parts are the two terms of an atomic formula, the two subformulas of a connective, or the bound and the body of a bounded quantifier. Falsity `⊥̇`{.Agda} gives `⊤*`{.Agda}, and an unbounded quantifier gives the certificate of its body.
 <!--zh-->
 ## 证书
 
-`BoundedTm P`{.Agda} 与 `BoundedFo P`{.Agda} 随语法结构而定：常元携带 `P` 的证明，变元携带平凡数据，复合公式则配有其各部分的证书。因此，模式匹配会在每次常元出现处恰好给出所需证据。
+部分映射作用于词项之前，词项必须附带什么？常元 `con c`{.Agda} 需要 `P c`{.Agda} 的证明；变元 `var i`{.Agda} 不含常元，什么也不需要。公式对它的每个词项都需要这些证明，有界量词的界限也包括在内；联结词与量词本身不增加要求。按这种方式收集证明的证书，对词项或公式递归定义。
+
+**构造** (`BoundedTm`{.Agda} `BoundedFo`{.Agda}) 给定常元域 `K`{.Agda} 上的谓词 `P : K → Type ℓp`{.Agda}，对各[元数]{.term-ref #arity} `n`{.Agda} 的词项与公式定义证书，其值位于 `Type ℓp`{.Agda}。
+
+- `BoundedTm`{.Agda} 对常元 `con c`{.Agda} 给出 `P c`{.Agda}，对变元给出等级 `ℓp`{.Agda} 上的单元类型 `⊤*`{.Agda}。
+- `BoundedFo`{.Agda} 给出公式各部分证书的积，这些部分是原子公式的两个词项、联结词的两个子公式，或有界量词的界限与公式体。假 `⊥̇`{.Agda} 给出 `⊤*`{.Agda}，无界量词给出其公式体的证书。
 <!--ja-->
 ## 証明書
 
-`BoundedTm P`{.Agda} と `BoundedFo P`{.Agda} は構文をそのまま映する。定数は `P` の証明を持ち、変数は自明なデータを持ち、複合論理式は各部分の証明書を組にする。そのため、パターン照合によって各定数の出現箇所で必要な証拠だけが得られる。
-<!--/-->
+部分写像を項に適用する前に、項には何が添えられていなければならないか。定数 `con c`{.Agda} には `P c`{.Agda} の証明が要り、変数 `var i`{.Agda} は定数を含まないので何も要らない。論理式は、有界量化子の限界も含めて、そのすべての項についてこれらの証明を必要とする。結合子と量化子そのものは要求を加えない。このように証明を集める証明書を、項または論理式についての再帰で定める。
 
-<!--en-->
-Start with terms, where the condition is simplest. Take a predicate `P` on constants and a term such as `c ∈̇ var i` built from a constant `c` and a variable. The certificate `BoundedTm P t` is defined by recursion on `t`: for `con c` it is `P c` itself, the domain proof at that occurrence, while for `var i` it is `⊤*`, the unit type raised to the level of `P c` so that both cases have type `Type ℓp`. A variable asks for nothing; its trivial certificate simply fills the slot.
-<!--zh-->
-从条件最简单的词项入手。取常元上的谓词 `P` 和一个由常元 `c` 与变元构成的词项，如 `c ∈̇ var i`。证书 `BoundedTm P t` 对 `t` 递归定义：对 `con c`，证书就是 `P c` 本身，即该出现处的定义域证明；对 `var i`，证书是 `⊤*`，即提升到 `P c` 所在等级的单元素类型，使两种情形类型均为 `Type ℓp`。变元一无所求；其平凡证书只是把空位填上。
-<!--ja-->
-条件が最も単純な項から始めよう。定数上の述語 `P` と、定数 `c` と変数からなる `c ∈̇ var i` のような項を取る。証明書 `BoundedTm P t` は `t` に対する再帰で定義される。`con c` に対しては証明書は `P c` そのものであり、これがその出現での定義域の証明である。`var i` に対しては `⊤*`、すなわち `P c` と同じレベルへ持ち上げた単元型であり、両方の場合が型 `Type ℓp` を持つようにする。変数は何も要求しないので、その自明な証明書が空所を埋めるだけである。
+**構成** (`BoundedTm`{.Agda} `BoundedFo`{.Agda}) 定数域 `K`{.Agda} 上の述語 `P : K → Type ℓp`{.Agda} に対し、各[アリティ]{.term-ref #arity} `n`{.Agda} の項と論理式の証明書を、`Type ℓp`{.Agda} に値をとるものとして定める。
+
+- `BoundedTm`{.Agda} は、定数 `con c`{.Agda} には `P c`{.Agda} を、変数にはレベル `ℓp`{.Agda} の単元型 `⊤*`{.Agda} を与える。
+- `BoundedFo`{.Agda} は、論理式の各部分の証明書の積を与える。部分とは、原子論理式の二つの項、結合子の二つの部分論理式、または有界量化子の限界と本体である。偽 `⊥̇`{.Agda} には `⊤*`{.Agda} を、非有界量化子には本体の証明書を与える。
 <!--/-->
 
 ```agda
@@ -92,11 +77,11 @@ BoundedFo P (t ∈̇ u)  = BoundedTm P t × BoundedTm P u
 ```
 
 <!--en-->
-The recursion pattern is uniform: whenever a constructor has term or formula arguments, its certificate is the product of theirs; whenever a constructor mentions no constant, its certificate is trivial. For example, in `(c ∈̇ d) ∧̇ ∃̇ (var 0 ≐ c)` with two occurrences of the constant `c`, the certificate is a fourfold pairing that ends in two copies of the proof `P c`: one per occurrence, in the position where the occurrence sits. In contrast, `⊥̇` and bare variables carry nothing but `⊤*`. So the certificate follows occurrences, not the constant symbols abstractly: the same constant occurring twice contributes two proofs.
+The second kind of atomic formula and the propositional forms follow; a connective pairs the certificates of its two subformulas.
 <!--zh-->
-递归模式是统一的：凡构造子带有词项或公式参数，其证书就是各参数证书的乘积；凡构造子不提及常元，其证书就是平凡的。例如在 `(c ∈̇ d) ∧̇ ∃̇ (var 0 ≐ c)` 中常元 `c` 出现两次，证书是一个四重配对，末端是两份 `P c` 的证明：每次出现一份，位置与出现的位置对应。相反，`⊥̇` 与裸变元只携带 `⊤*`。所以证书跟随的是出现，而不是抽象的常元符号：同一常元出现两次就贡献两份证明。
+接下来是第二种原子公式与命题形式；联结词把两个子公式的证书配成对。
 <!--ja-->
-再帰のパターンは一様である。構成子が項や論理式の引数を持つなら、その証明書は引数の証明書の積になり、構成子が定数に触れないなら、その証明書は自明である。たとえば `(c ∈̇ d) ∧̇ ∃̇ (var 0 ≐ c)` では定数 `c` が二回現れるが、証明書は四重の組であり、その末端に証明 `P c` が二部、それぞれの出現の位置に対応して入る。逆に `⊥̇` や素の変数が持つのは `⊤*` だけである。つまり証明書は抽象的な定数記号ではなく出現に従い、同じ定数が二回現れれば証明も二部になる。
+続いて第二の原子論理式と命題の形式である。結合子は二つの部分論理式の証明書を組にする。
 <!--/-->
 
 ```agda
@@ -108,11 +93,11 @@ BoundedFo P ⊥̇        = ⊤*
 ```
 
 <!--en-->
-Quantifiers bind variables and therefore leave constants untouched, so the unbounded forms pass their body's certificate through unchanged. A bounded quantifier, however, carries a bounding term that may mention constants: for `∀̇∈ t φ` the certificate pairs the term certificate for `t` with the formula certificate for `φ`, exactly as our example formula `∃̇ (var 0 ≐ c)` shows, where the outer body's certificate is just the certificate of `var 0 ≐ c`. These clauses exhaust the constructors of `Formula K n`, and each clause is read off the shape of the formula rather than computed by searching it.
+A quantifier binds a variable and adds no constant. An unbounded quantifier therefore passes on the certificate of its body, and a bounded quantifier also carries the certificate of its bound.
 <!--zh-->
-量词约束的是变元，因此不触及常元，无界形式就把主体的证书原样传出。但带界量词携带一个可能提及常元的界定词项：对 `∀̇∈ t φ`，证书把 `t` 的词项证书与 `φ` 的公式证书配对，正如例式 `∃̇ (var 0 ≐ c)` 所示，其主体的证书就是 `var 0 ≐ c` 的证书。这些子句穷尽了 `Formula K n` 的构造子，而且每条子句都是从公式形状直接读出的，不是靠搜索计算出来的。
+量词约束一个变元，不增加常元，所以无界量词沿用公式体的证书；有界量词还带上界限的证书。
 <!--ja-->
-量化子は変数を束縛するので定数には触れず、非有界の形式は本体の証明書をそのまま通す。しかし有界量化子は定数を含みうる界の項を伴うので、`∀̇∈ t φ` の証明書は `t` の項の証明書と `φ` の論理式の証明書の組になる。例の式 `∃̇ (var 0 ≐ c)` が示すとおり、その本体の証明書は `var 0 ≐ c` の証明書にほかならない。これらの節は `Formula K n` の全構成子を尽くし、各節は式の形から直接読み取られるのであって、探索によって計算されるのではない。
+量化子は変数を一つ束縛するだけで定数を加えないので、非有界量化子は本体の証明書をそのまま用いる。有界量化子は限界の証明書も伴う。
 <!--/-->
 
 ```agda
@@ -123,25 +108,31 @@ BoundedFo P (∃̇∈ t φ) = BoundedTm P t × BoundedFo P φ
 ```
 
 <!--en-->
-## Monotonicity
+For example, take constants `c`{.Agda} and `d`{.Agda} and the formula `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda}. Its certificate type computes to `(P c × P d) × (⊤* × P c)`{.Agda}. The constant `c`{.Agda} occurs twice and receives two proofs, one at each occurrence; the bound variable contributes only `⊤*`{.Agda}.
 
-If `P` implies `Q`, every `P`-bounded term or formula is also `Q`-bounded. The proof follows the certificate structure and later lets bounds established at smaller stages be reused at larger stages.
+Why one proof per occurrence, rather than one per constant? Collecting the constants of `φ`{.Agda} without repetition would require deciding whether two occurrences are the same constant, and equality on `K`{.Agda} need not be decidable. The certificate makes no such comparison. It needs no search either. Since `BoundedFo P φ`{.Agda} is computed from `φ`{.Agda}, a function that splits on `φ`{.Agda} sees the certificate become a pair, or a proof of `P c`{.Agda} at a constant. It takes the components it needs.
 <!--zh-->
-## 单调性
+例如，取常元 `c`{.Agda} 与 `d`{.Agda}，以及公式 `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda}。它的证书类型计算为 `(P c × P d) × (⊤* × P c)`{.Agda}。常元 `c`{.Agda} 出现两次，得到两份证明，每次出现各一份；约束变元只贡献 `⊤*`{.Agda}。
 
-若 `P` 蕴含 `Q`，则每个受 `P` 约束的词项或公式也受 `Q` 约束。证明沿证书结构进行，随后可将在较小[层]{.term-ref #stage}建立的界复用于较大[层]{.term-ref #stage}。
+为什么每次出现各要一份证明，而不是每个常元一份？若要不重复地收集 `φ`{.Agda} 的常元，就得判定两次出现是否是同一个常元，而 `K`{.Agda} 上的相等未必可判定。证书不作这种比较，也不需要搜索。由于 `BoundedFo P φ`{.Agda} 由 `φ`{.Agda} 计算而来，对 `φ`{.Agda} 分情形的函数会看到证书变成一个对，或在常元处变成 `P c`{.Agda} 的证明，再从中取出所需的分量。
 <!--ja-->
-## 単調性
+たとえば定数 `c`{.Agda} と `d`{.Agda}、および論理式 `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} をとる。その証明書の型は `(P c × P d) × (⊤* × P c)`{.Agda} と計算される。定数 `c`{.Agda} は二回現れ、出現ごとに一つずつ、二つの証明を受け取る。束縛変数が寄与するのは `⊤*`{.Agda} だけである。
 
-`P` が `Q` を含意するなら、`P` で有界な項や論理式は `Q` でも有界である。証明は証明書の構造に従い、後には小さい段階で得た有界性を大きい段階で再利用できる。
+なぜ定数ごとではなく出現ごとに証明を一つ求めるのか。`φ`{.Agda} の定数を重複なく集めるには、二つの出現が同じ定数かどうかを判定しなければならないが、`K`{.Agda} の等しさが決定可能とは限らない。証明書はそのような比較をしない。探索も要らない。`BoundedFo P φ`{.Agda} は `φ`{.Agda} から計算されるので、`φ`{.Agda} で場合分けする関数には証明書が対として、定数では `P c`{.Agda} の証明として見え、必要な成分をそこから取り出せる。
 <!--/-->
 
 <!--en-->
-Certificates are only useful if they can be moved between predicates. Think of a predicate as restricting which constants are allowed: widening `P` to `Q` along a pointwise implication `P⊆Q` cannot invalidate any certificate, since every occurrence accepted by `P` is still accepted by `Q`. For a single constant this is one application: `P⊆Q c` turns the proof `P c` into `Q c`. `BoundedTm-mono` extends this to whole terms by recursion: the constant case performs that single application, and the variable case passes through, since `⊤*` is inhabited regardless of the predicate.
+## Monotonicity
+
+A certificate is written for one predicate. If every constant that satisfies `P`{.Agda} also satisfies `Q`{.Agda}, can a `P`{.Agda}-certificate be used where a `Q`{.Agda}-certificate is required? The proofs sit at the constants, so it suffices to convert each of them. The submodule below fixes predicates `P`{.Agda} and `Q`{.Agda} on `K`{.Agda}, whose values may lie at different levels. It also fixes a pointwise implication `P⊆Q`{.Agda}, which turns each proof of `P c`{.Agda} into one of `Q c`{.Agda}.
 <!--zh-->
-证书只有在能于谓词之间移动时才有用。把谓词想成对允许常元的限制：沿逐点蕴含 `P⊆Q` 把 `P` 放宽为 `Q` 不会使任何证书失效，因为被 `P` 接受的每次出现仍被 `Q` 接受。对单个常元这是一次应用：`P⊆Q c` 把证明 `P c` 变成 `Q c`。`BoundedTm-mono` 对整个词项递归地扩展这一点：常元情形做那一次应用，变元情形直接通过，因为 `⊤*` 无论谓词如何都有元素。
+## 单调性
+
+证书是针对一个谓词写下的。若满足 `P`{.Agda} 的常元都满足 `Q`{.Agda}，那么 `P`{.Agda} 的证书能否用在需要 `Q`{.Agda} 的证书之处？证明都位于常元处，所以只需逐一转换。下面的子模块固定 `K`{.Agda} 上的谓词 `P`{.Agda} 与 `Q`{.Agda} (二者的值可以位于不同等级)，以及逐点蕴涵 `P⊆Q`{.Agda}，它把 `P c`{.Agda} 的每个证明变为 `Q c`{.Agda} 的证明。
 <!--ja-->
-証明書は、述語の間で移せてこそ有用である。述語を許される定数の制限と考えれば、各点的含意 `P⊆Q` に沿って `P` を `Q` へ広げても証明書は無効にならない。`P` が受け入れる出現は `Q` も受け入れるからである。単一の定数に対してはこれは一度の適用にすぎず、`P⊆Q c` が証明 `P c` を `Q c` へ変える。`BoundedTm-mono` はこれを項全体へ再帰で拡張する。定数の場合はその一度の適用を行い、変数の場合は素通りする。`⊤*` は述語にかかわらず要素を持つからである。
+## 単調性
+
+証明書は一つの述語に対して書かれる。`P`{.Agda} を満たす定数がすべて `Q`{.Agda} を満たすなら、`Q`{.Agda} の証明書が必要な場所で `P`{.Agda} の証明書を使えるだろうか。証明は定数の位置にあるので、それぞれを変換すれば足りる。次の部分モジュールは、`K`{.Agda} 上の述語 `P`{.Agda} と `Q`{.Agda} (値は異なるレベルにあってよい) と、`P c`{.Agda} の各証明を `Q c`{.Agda} の証明に変える各点の含意 `P⊆Q`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -153,6 +144,20 @@ module _ {ℓk ℓp ℓq} {K : Type ℓk} {P : K → Type ℓp} {Q : K → Type 
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+**Lemma** (`BoundedTm-mono`{.Agda}) For a term `t`{.Agda}, every `P`{.Agda}-certificate of `t`{.Agda} gives a `Q`{.Agda}-certificate of `t`{.Agda}.
+
+**Proof** Split on `t`{.Agda}. For a constant `con c`{.Agda}, the certificate is a proof of `P c`{.Agda}, and `P⊆Q c`{.Agda} converts it. For a variable, the goal is `⊤*`{.Agda} at the level of `Q`{.Agda}, and `tt*`{.Agda} fills it.
+<!--zh-->
+**引理** (`BoundedTm-mono`{.Agda}) 给定词项 `t`{.Agda}，`t`{.Agda} 的每个 `P`{.Agda} 证书都给出 `t`{.Agda} 的一个 `Q`{.Agda} 证书。
+
+**证明** 对 `t`{.Agda} 分情形。对常元 `con c`{.Agda}，证书是 `P c`{.Agda} 的证明，由 `P⊆Q c`{.Agda} 转换。对变元，目标是 `Q`{.Agda} 所在等级上的 `⊤*`{.Agda}，由 `tt*`{.Agda} 给出。
+<!--ja-->
+**補題** (`BoundedTm-mono`{.Agda}) 項 `t`{.Agda} に対し、`t`{.Agda} の `P`{.Agda} の証明書はどれも `t`{.Agda} の `Q`{.Agda} の証明書を与える。
+
+**証明** `t`{.Agda} で場合分けする。定数 `con c`{.Agda} では証明書は `P c`{.Agda} の証明であり、`P⊆Q c`{.Agda} がそれを変換する。変数ではゴールは `Q`{.Agda} のレベルの `⊤*`{.Agda} であり、`tt*`{.Agda} がそれを与える。
+<!--/-->
+
 ```agda
   BoundedTm-mono : ∀ {n} (t : Term K n) → BoundedTm P t → BoundedTm Q t
   BoundedTm-mono (con c) p = P⊆Q c p
@@ -160,44 +165,55 @@ module _ {ℓk ℓp ℓq} {K : Type ℓk} {P : K → Type ℓp} {Q : K → Type 
 ```
 
 <!--en-->
-The same argument lifts to formulas through their certificates' products. For our example `(c ∈̇ d) ∧̇ ∃̇ (var 0 ≐ c)`, a `P`-certificate is four proofs against `P`; applying `BoundedTm-mono` to each term slot and the recursion to each subformula turns them into four proofs against `Q`, and the formula's shape never changes.
+**Lemma** (`BoundedFo-mono`{.Agda}) For a formula `φ`{.Agda}, every `P`{.Agda}-certificate of `φ`{.Agda} gives a `Q`{.Agda}-certificate of the same formula.
 <!--zh-->
-同一论证经证书的乘积提升到公式。以例式 `(c ∈̇ d) ∧̇ ∃̇ (var 0 ≐ c)` 为例，一份 `P` 证书是四份关于 `P` 的证明；对每个词项空位施加 `BoundedTm-mono`、对每个子公式施加递归，就把它们变成四份关于 `Q` 的证明，而公式的形状自始至终不变。
+**引理** (`BoundedFo-mono`{.Agda}) 给定公式 `φ`{.Agda}，`φ`{.Agda} 的每个 `P`{.Agda} 证书都给出同一公式的一个 `Q`{.Agda} 证书。
 <!--ja-->
-同じ議論は、証明書の積を通じて論理式へ持ち上がる。例の `(c ∈̇ d) ∧̇ ∃̇ (var 0 ≐ c)` では、`P` の証明書は `P` についての四つの証明である。各項の空所に `BoundedTm-mono` を、各部分式に再帰を適用すれば、それらは `Q` についての四つの証明になり、式の形は终始変わらない。
+**補題** (`BoundedFo-mono`{.Agda}) 論理式 `φ`{.Agda} に対し、`φ`{.Agda} の `P`{.Agda} の証明書はどれも同じ論理式の `Q`{.Agda} の証明書を与える。
 <!--/-->
 
 ```agda
   BoundedFo-mono : ∀ {n} (φ : Formula K n) → BoundedFo P φ → BoundedFo Q φ
+```
+
+<!--en-->
+**Proof** By induction on `φ`{.Agda}. For an atomic formula, the certificate is a pair of term certificates, and `BoundedTm-mono`{.Agda} converts each of them.
+<!--zh-->
+**证明** 对 `φ`{.Agda} 归纳。对原子公式，证书是两个词项证书组成的对，`BoundedTm-mono`{.Agda} 分别转换它们。
+<!--ja-->
+**証明** `φ`{.Agda} についての帰納法による。原子論理式では証明書は二つの項の証明書の対であり、`BoundedTm-mono`{.Agda} がそれぞれを変換する。
+<!--/-->
+
+```agda
   BoundedFo-mono (t ∈̇ u)  (ht , hu) = BoundedTm-mono t ht , BoundedTm-mono u hu
   BoundedFo-mono (t ≐ u)  (ht , hu) = BoundedTm-mono t ht , BoundedTm-mono u hu
+```
+
+<!--en-->
+For a connective, the induction hypotheses convert the certificates of both subformulas. Falsity needs only `tt*`{.Agda}.
+<!--zh-->
+对联结词，归纳假设转换两个子公式的证书。假只需要 `tt*`{.Agda}。
+<!--ja-->
+結合子では、帰納法の仮定が二つの部分論理式の証明書を変換する。偽には `tt*`{.Agda} だけで足りる。
+<!--/-->
+
+```agda
   BoundedFo-mono (φ ∧̇ ψ)  (hφ , hψ) = BoundedFo-mono φ hφ , BoundedFo-mono ψ hψ
   BoundedFo-mono (φ ∨̇ ψ)  (hφ , hψ) = BoundedFo-mono φ hφ , BoundedFo-mono ψ hψ
-```
-
-<!--en-->
-Nothing about this conversion is special to any connective: the atomic and propositional cases each split the certificate into its two factors, convert the factors, and re-pair them, while `⊥̇` needs only the trivial inhabitant. Conjunction, disjunction and implication are three spellings of one step.
-<!--zh-->
-这一转换对任何联结词都没有特殊性：原子式与命题联结词的情形都是把证书拆成两个因子、转换因子、再重新配对，而 `⊥̇` 只需平凡证据。合取、析取、蕴涵是同一步骤的三种写法。
-<!--ja-->
-この変換はどの接続詞にとっても特別ではない。原子式と命題接続詞の場合はいずれも証明書を二つの因子に分け、因子を変換してから組み直すだけで、`⊥̇` は自明な証拠を渡すだけである。連言、選言、含意は同じ一歩を三通りに綴ったものである。
-<!--/-->
-
-```agda
   BoundedFo-mono (φ ⇒̇ ψ)  (hφ , hψ) = BoundedFo-mono φ hφ , BoundedFo-mono ψ hψ
   BoundedFo-mono ⊥̇        _         = tt*
-  BoundedFo-mono (∃̇ φ)    hφ        = BoundedFo-mono φ hφ
 ```
 
 <!--en-->
-The quantifier cases finish the induction. Under `∃̇` or `∀̇` the body is converted recursively; under a bounded quantifier the bounding term's certificate is converted too, since the term may hold constants of its own. The result: widening the predicate widens every certificate, which is what lets bounds proved at one stage be quoted at another.
+An unbounded quantifier converts the certificate of its body by the induction hypothesis. A bounded quantifier also converts the certificate of its bound with `BoundedTm-mono`{.Agda}, since the bound may contain constants. Thus every certificate for `P`{.Agda} becomes one for `Q`{.Agda}.
 <!--zh-->
-量词情形完成归纳。在 `∃̇` 或 `∀̇` 之下，主体被递归转换；在带界量词之下，界定词项的证书也被转换，因为该词项可能自带常元。结论是：放宽谓词就放宽了所有证书，这正是使在一[层]{.term-ref #stage}证明的界能在另一[层]{.term-ref #stage}引用的原因。
+无界量词经归纳假设转换公式体的证书。有界量词还要用 `BoundedTm-mono`{.Agda} 转换界限的证书，因为界限可能含有常元。因此，`P`{.Agda} 的每份证书都变为 `Q`{.Agda} 的证书。
 <!--ja-->
-量化子の場合で帰納が終わる。`∃̇` や `∀̇` の下では本体が再帰的に変換され、有界量化子の下では界の項が自らの定数を持ちうるため、その証明書も変換される。結論として、述語を広げればすべての証明書が広がり、ある段階で示した有界性を別の段階で引用できるのはこのためである。
+非有界量化子は、帰納法の仮定によって本体の証明書を変換する。有界量化子では、限界が定数を含みうるので、その証明書も `BoundedTm-mono`{.Agda} で変換する。したがって、`P`{.Agda} のどの証明書も `Q`{.Agda} の証明書になる。
 <!--/-->
 
 ```agda
+  BoundedFo-mono (∃̇ φ)    hφ        = BoundedFo-mono φ hφ
   BoundedFo-mono (∀̇ φ)    hφ        = BoundedFo-mono φ hφ
   BoundedFo-mono (∀̇∈ t φ) (ht , hφ) = BoundedTm-mono t ht , BoundedFo-mono φ hφ
   BoundedFo-mono (∃̇∈ t φ) (ht , hφ) = BoundedTm-mono t ht , BoundedFo-mono φ hφ
@@ -206,31 +222,29 @@ The quantifier cases finish the induction. Under `∃̇` or `∀̇` the body is 
 </details>
 
 <!--en-->
-## Relabelling, partially
+## Relabelling along a partial map
 
-A partial map can relabel a bounded formula because its certificate supplies the domain proof at every constant occurrence. The resulting formula agrees after both source and target are mapped into a common type, and its Lévy witness is preserved.
+We now apply a partial map to a certified formula. We first define the application on terms and formulas. We then show that the result agrees with the original in a common constant domain, and finally that it keeps the original's Δ₀ witness.
 
-The interface is stated in the generality its user needs. Two domains, a common world they both map into, a predicate on the source, a partial map defined under it, and the equation saying the partial map agrees with the two projections. In the intended instance the source is the [model]{.term-ref #model}'s carrier, the target is a stage's member type, the world is the hierarchy, and the equation is the fact that a member of a stage, viewed as a set, is the set it was.
+The data are as follows. A predicate `P`{.Agda} on the source constant domain `K`{.Agda} and a map `down : (c : K) → P c → K'`{.Agda} into the target constant domain `K'`{.Agda} form the partial map. A map defined on all of `K`{.Agda} would not do. If `K'`{.Agda} consists of the pairs of a constant `c`{.Agda} and a proof of `P c`{.Agda}, a constant without such a proof has no image. To compare a formula over `K`{.Agda} with one over `K'`{.Agda}, we also fix a common constant domain `W`{.Agda} with maps `proj : K → W`{.Agda} and `up : K' → W`{.Agda}. The partial map must respect them: `down-correct`{.Agda} gives, for every `c`{.Agda} and `p : P c`{.Agda}, a path `up (down c p) ≡ proj c`{.Agda}.
+
+For example, take `K'`{.Agda} to be `Σ[ c ∶ K ] P c`{.Agda}, `W`{.Agda} to be `K`{.Agda} itself, `proj`{.Agda} to be `id`{.Agda}, and `up`{.Agda} to be the first projection `λ x → x .fst`{.Agda}. The partial map `λ c p → c , p`{.Agda} pairs a constant with its proof, and `down-correct`{.Agda} holds by `refl`{.Agda}, since the first projection of `(c , p)`{.Agda} is `c`{.Agda}. The submodule `Relabel`{.Agda} fixes these data in general.
 <!--zh-->
-## 部分常元改名
+## 沿部分映射作常元改名
 
-部分映射能为有界公式作常元改名，因为证书在每次常元出现处提供定义域证明。将源与目标都映入同一类型后，所得公式与原式相符，并且其 Lévy 见证得以保持。
+现在把部分映射作用于带证书的公式。我们先在词项与公式上定义这一作用，再证明结果在公共常元域中与原公式相符，最后证明它保留原公式的 Δ₀ 见证。
 
-接口按使用者所需的一般性陈述：给定两个域、它们共同映入的一个世界、源上的一个谓词，以及在该谓词之下有定义的一个部分映射，另有一条等式说明该部分映射与两个投影相符。在预期的实例中，源是[模型]{.term-ref #model}的载体，目标是某一[层]{.term-ref #stage}的元素类型，世界是[层级]{.term-ref #hierarchy}，而那条等式表达的是「[层]{.term-ref #stage}的元素作为集合来看，仍是它原本那个集合」这一事实。
+所需的数据如下。源常元域 `K`{.Agda} 上的谓词 `P`{.Agda}，与映到目标常元域 `K'`{.Agda} 的映射 `down : (c : K) → P c → K'`{.Agda}，一起构成部分映射。在整个 `K`{.Agda} 上有定义的映射不够用：若 `K'`{.Agda} 由常元 `c`{.Agda} 与 `P c`{.Agda} 的证明组成的对构成，没有这种证明的常元就没有像。为了比较 `K`{.Agda} 上的公式与 `K'`{.Agda} 上的公式，我们还固定一个公共常元域 `W`{.Agda} 以及映射 `proj : K → W`{.Agda} 与 `up : K' → W`{.Agda}。部分映射必须与它们相容：`down-correct`{.Agda} 对每个 `c`{.Agda} 与 `p : P c`{.Agda} 给出路径 `up (down c p) ≡ proj c`{.Agda}。
+
+例如，取 `K'`{.Agda} 为 `Σ[ c ∶ K ] P c`{.Agda}，`W`{.Agda} 为 `K`{.Agda} 本身，`proj`{.Agda} 为 `id`{.Agda}，`up`{.Agda} 为第一投影 `λ x → x .fst`{.Agda}。部分映射 `λ c p → c , p`{.Agda} 把常元与其证明配成对；由于 `(c , p)`{.Agda} 的第一投影就是 `c`{.Agda}，`down-correct`{.Agda} 由 `refl`{.Agda} 成立。子模块 `Relabel`{.Agda} 一般地固定这些数据。
 <!--ja-->
-## 部分的な定数の改名
+## 部分写像に沿った定数の改名
 
-部分写像は、有界性の証明書から各定数の出現箇所で定義域の証明を受け取り、有界な論理式の定数を改名できる。始域と終域を共通の型へ写せば結果は元の論理式と一致し、Lévy の証人も保存される。
+ここで部分写像を証明書付きの論理式に適用する。まず項と論理式に対するこの作用を定義し、次に結果が共通の定数域で元の論理式と一致することを示し、最後に元の論理式の Δ₀ の証拠が保たれることを示す。
 
-このインターフェイスは、利用者が必要とする一般性で述べられている。二つの定義域、両者がともに写し込まれる共通の世界、始域上の述語、その述語の下で定義された部分写像、そして部分写像が二つの射影と一致することを言う等式である。意図された具体例では、始域は[モデル]{.term-ref #model}の台、終域はある段階のメンバー型、世界は[階層]{.term-ref #hierarchy}であり、等式は「段階のメンバーを集合として見れば、それは元の集合そのものである」という事実である。
-<!--/-->
+必要なデータは次のとおりである。源の定数域 `K`{.Agda} 上の述語 `P`{.Agda} と、目標の定数域 `K'`{.Agda} への写像 `down : (c : K) → P c → K'`{.Agda} が部分写像をなす。`K`{.Agda} 全体で定義された写像では足りない。`K'`{.Agda} が定数 `c`{.Agda} と `P c`{.Agda} の証明の対からなる場合、そのような証明をもたない定数には像がないからである。`K`{.Agda} 上の論理式と `K'`{.Agda} 上の論理式を比べるために、さらに共通の定数域 `W`{.Agda} と写像 `proj : K → W`{.Agda}、`up : K' → W`{.Agda} を固定する。部分写像はこれらと整合しなければならない。`down-correct`{.Agda} は、各 `c`{.Agda} と `p : P c`{.Agda} に対してパス `up (down c p) ≡ proj c`{.Agda} を与える。
 
-<!--en-->
-Now the certificate meets its consumer. A partial constant map is given by a domain predicate `P` on a source set `K` of constants and an assignment `down` defined only on `P`. To relabel a whole formula we also need a target set `K'` of constants and a world `W` into which both `K` and `K'` map. The mathematical condition on this data is a commuting triangle: each source constant `c` with `p : P c` lands, via `down` and then the target's map, on the same world element as `c` itself reaches by the source's map. When such a triangle is supplied, the relabelling it induces can be checked to agree with the original after both are read in `W`.
-<!--zh-->
-现在证书遇到了它的使用者。部分常元映射由源常元集 `K` 上的定义域谓词 `P` 与只在 `P` 上有定义的赋值 `down` 给出。要对整条公式改名，还需要目标常元集 `K'`，以及一个 `K` 与 `K'` 都映入的世界 `W`。对这些数据的数学条件是一个交换三角：对满足 `p : P c` 的每个源常元 `c`，先经 `down` 再经目标映射所落之处，与 `c` 经源映射所到之处是同一个世界元素。供给了这样的三角，由此诱导的改名在与原式都读入 `W` 之后便可验证相符。
-<!--ja-->
-いま証明書がその利用者に出会う。部分的な定数写像は、源の定数集合 `K` 上の定義域述語 `P` と、`P` の上でのみ定義された割り当て `down` で与えられる。論理式全体を改名するには、さらに先の定数集合 `K'` と、`K` と `K'` の双方が写し込まれる世界 `W` が必要である。このデータへの数学的な条件は可換な三角形である。`p : P c` を満たす各源の定数 `c` は、`down` を経て先の写像に渡った先が、`c` が源の写像で到達する世界の要素と一致しなければならない。この三角形が与えられれば、そこから誘導される改名は、元の式とともに `W` で読んだとき一致すると検証できる。
+たとえば `K'`{.Agda} を `Σ[ c ∶ K ] P c`{.Agda}、`W`{.Agda} を `K`{.Agda} 自身、`proj`{.Agda} を `id`{.Agda}、`up`{.Agda} を第一射影 `λ x → x .fst`{.Agda} とする。部分写像 `λ c p → c , p`{.Agda} は定数とその証明を組にし、`(c , p)`{.Agda} の第一射影は `c`{.Agda} なので、`down-correct`{.Agda} は `refl`{.Agda} で成り立つ。部分モジュール `Relabel`{.Agda} は、これらのデータを一般に固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -252,19 +266,20 @@ module Relabel
 <div class="submodule-fold-content">
 
 <!--en-->
-The triangle appears here as the parameter `down-correct`: for every `c` and `p : P c`, the path `up (down c p) ≡ proj c`. This is the only correctness obligation on the data; everything else about the relabelling will follow from it occurrence by occurrence. Note that `down` needs the proof `p` as an argument: the certificate is what makes the partial map applicable, supplying its domain condition exactly where the formula mentions a constant.
-<!--zh-->
-这个三角在此以参数 `down-correct` 出现：对每个 `c` 与 `p : P c`，有一条路径 `up (down c p) ≡ proj c`。这是对数据的唯一正确性义务；改名的一切其余性质都将逐出现地从它推出。注意 `down` 需要证明 `p` 作为参数：证书正是使部分映射可施用的东西，恰在公式提及常元之处供给其定义域条件。
-<!--ja-->
-この三角形はここではパラメータ `down-correct` として現れる。すべての `c` と `p : P c` に対するパス `up (down c p) ≡ proj c` である。これがデータへの唯一の正しさの義務であり、改名に関するそれ以外のことはすべて、出現ごとにここから従う。`down` が証明 `p` を引数として要求する点に注意してほしい。部分写像を適用可能にするのは証明書であり、式が定数に触れるその箇所で定義域の条件を供給するのである。
-<!--/-->
+**Construction** (`liftTm`{.Agda} `liftFo`{.Agda}) For a term or formula over `K`{.Agda} with a `P`{.Agda}-certificate, define a term or formula over `K'`{.Agda} of the same [arity]{.term-ref #arity}. It replaces each constant by its image under `down`{.Agda}.
 
-<!--en-->
-Relabelling a term now just threads the certificate through. `liftTm` takes `t` together with `h : BoundedTm P t`; matching `h` at the constant node hands over precisely the proof `p : P c` that `down c` requires, so the node becomes `con (down c p)`. At a variable, `h` is trivial and the node passes through. The partial map has become total, but only on terms that present their domain proofs.
+- `liftTm`{.Agda} sends `con c`{.Agda} with certificate `p : P c`{.Agda} to `con (down c p)`{.Agda}, and returns a variable unchanged.
+- `liftFo`{.Agda} applies `liftTm`{.Agda} to each term of a formula, with the certificate of that term, and keeps every connective and quantifier.
 <!--zh-->
-对词项改名只需把证书穿起来。`liftTm` 接受 `t` 连同 `h : BoundedTm P t`；在常元结点对 `h` 作匹配，恰好交出 `down c` 所需的证明 `p : P c`，于是结点变成 `con (down c p)`。在变元处，`h` 是平凡的，结点原样通过。部分映射变成了全映射，但只对出示定义域证明的词项如此。
+**构造** (`liftTm`{.Agda} `liftFo`{.Agda}) 给定 `K`{.Agda} 上带 `P`{.Agda} 证书的词项或公式，定义 `K'`{.Agda} 上[元数]{.term-ref #arity}相同的词项或公式，它把每个常元换成该常元在 `down`{.Agda} 下的像。
+
+- `liftTm`{.Agda} 把带证书 `p : P c`{.Agda} 的 `con c`{.Agda} 送到 `con (down c p)`{.Agda}，变元原样返回。
+- `liftFo`{.Agda} 用每个词项自己的证书对它施加 `liftTm`{.Agda}，并保留每个联结词与量词。
 <!--ja-->
-項の改名は、証明書を通して配線するだけである。`liftTm` は `t` と `h : BoundedTm P t` を受け取り、定数の節点で `h` を照合すれば、`down c` が必要とする証明 `p : P c` がちょうど渡され、節点は `con (down c p)` になる。変数では `h` は自明で、節点はそのまま通る。部分写像は全域的になるが、それは定義域の証明を提示する項の上でのみである。
+**構成** (`liftTm`{.Agda} `liftFo`{.Agda}) `K`{.Agda} 上の項または論理式とその `P`{.Agda} の証明書に対し、各定数を `down`{.Agda} による像に置き換えた、同じ[アリティ]{.term-ref #arity}の `K'`{.Agda} 上の項または論理式を定める。
+
+- `liftTm`{.Agda} は、証明書 `p : P c`{.Agda} をもつ `con c`{.Agda} を `con (down c p)`{.Agda} に送り、変数はそのまま返す。
+- `liftFo`{.Agda} は、論理式の各項にその項の証明書を添えて `liftTm`{.Agda} を適用し、結合子と量化子はすべて保つ。
 <!--/-->
 
 ```agda
@@ -276,11 +291,11 @@ Relabelling a term now just threads the certificate through. `liftTm` takes `t` 
 ```
 
 <!--en-->
-For a formula, `liftFo` applies `liftTm` at the term slots and recurses elsewhere. In our running example, the two occurrences of `c` are replaced by `down c` at its two proofs, `d` likewise, and the bound variable structure is untouched: relabelling only rewrites constants, never de Bruijn indices, so the free-variable count stays `n`.
+An atomic formula is rebuilt from its two relabelled terms, and a connective from its two relabelled subformulas; each part receives its own component of the certificate.
 <!--zh-->
-对公式，`liftFo` 在词项空位施加 `liftTm`，其余处递归。在前面的例子中，`c` 的两次出现被替换为 `down c` 在其两份证明处的值，`d` 同理，而约束变元结构不受影响：改名只改写常元，从不触及 de Bruijn 指标，因此自由变元个数仍为 `n`。
+原子公式由改名后的两个词项重建，联结词由改名后的两个子公式重建；每个部分取证书中属于自己的分量。
 <!--ja-->
-論理式に対しては、`liftFo` が項の空所に `liftTm` を適用し、その他の場所では再帰する。先の例では、`c` の二つの出現がその二つの証明における `down c` の値に置き換えられ、`d` も同様で、束縛変数の構造はそのままである。改名が書き換えるのは定数だけで、de Bruijn 指標には触れないので、自由変数の個数は `n` のままである。
+原子論理式は改名した二つの項から、結合子は改名した二つの部分論理式から組み立て直される。各部分は証明書のうち自分の成分を受け取る。
 <!--/-->
 
 ```agda
@@ -292,11 +307,11 @@ For a formula, `liftFo` applies `liftTm` at the term slots and recurses elsewher
 ```
 
 <!--en-->
-The bounded quantifiers repeat the same two-part shape, relabelling their bounding term and recursing into their body, while `⊥̇` and the unbounded quantifiers contribute no constants to relabel. So `liftFo φ h` is always defined for a certified formula, and the agreement theorem of the next section says precisely in what sense it is the same formula as `φ`.
+Falsity has no constants. A quantifier keeps its position, and a bounded quantifier also receives its relabelled bound.
 <!--zh-->
-带界量词重复同样的两件套形状：对界定词项改名并对主体递归；`⊥̇` 与无界量词则没有可改名的常元。于是对任何携带证书的公式，`liftFo φ h` 总有定义，下一节的相符定理将精确说明它在何种意义上与 `φ` 是同一条公式。
+假不含常元。量词留在原位，有界量词还得到改名后的界限。
 <!--ja-->
-有界量化子は同じ二部構成を繰り返し、界の項の定数を改名して本体に再帰する。`⊥̇` と非有界量化子は改名すべき定数を持たない。したがって証明書を持つ論理式に対しては `liftFo φ h` はつねに定義され、次の節の一致定理が、それがどの意味で `φ` と同じ論理式なのかを正確に述べる。
+偽は定数を含まない。量化子は元の位置にとどまり、有界量化子は改名した限界も受け取る。
 <!--/-->
 
 ```agda
@@ -308,19 +323,79 @@ The bounded quantifiers repeat the same two-part shape, relabelling their boundi
 ```
 
 <!--en-->
-Correctness says the relabelling changed nothing that matters: pushing the result into the common world `W` along `up` gives the same formula as pushing the original along `proj`. That is the equation at which the two branches of an absoluteness argument meet, and it holds occurrence by occurrence for exactly the reason the interface `down-correct` demanded. The Δ₀ witness survives as well: the certificate records quantifier structure only, so it transfers unchanged under a relabelling of constants.
+In the example `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} with certificate `((p₁ , q) , (tt* , p₂))`{.Agda}, `liftFo`{.Agda} gives `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda}. Variables and the quantifier are untouched. The two occurrences of `c`{.Agda} receive the images of two proofs. Since `P c`{.Agda} need not be a proposition, `down c p₁`{.Agda} and `down c p₂`{.Agda} may differ in `K'`{.Agda}.
+
+### Agreement with the original
+
+Is `liftFo φ h`{.Agda} the same formula as `φ`{.Agda}? The two lie over different constant domains, so no path can compare them directly. We map both into `W`{.Agda} with `mapFo`{.Agda}: the relabelled formula along `up`{.Agda}, and the original along `proj`{.Agda}. At a single constant, `down-correct`{.Agda} already says that the two routes agree. In the example, `down c p₁`{.Agda} and `down c p₂`{.Agda} may differ, but their images `up (down c p₁)`{.Agda} and `up (down c p₂)`{.Agda} both equal `proj c`{.Agda}.
+
+In the figure, the top map sends a formula `φ`{.Agda} with certificate `h`{.Agda} to `liftFo φ h`{.Agda}, the right map is `mapFo up`{.Agda}, and the diagonal map is `mapFo proj`{.Agda}. The top map applies only to a formula with a certificate, which is shown above the triangle. The two lemmas below say that the two routes from `φ`{.Agda} to `Formula W n`{.Agda} agree.
 <!--zh-->
-正确性说明这次常元改名没有改变任何要紧的东西：沿 `up` 把结果推进共同世界 `W`，与沿 `proj` 把原式推进去，得到的是同一条公式。那正是绝对性论证中两条途径会合时所需的等式，而它逐次出现地成立，理由正是接口 `down-correct` 所索取的那一条。Δ₀ 见证同样得以保留：该证书记录的只是量词结构，在常元改名之下原样转移。
+在例子 `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} 中，取证书 `((p₁ , q) , (tt* , p₂))`{.Agda}，`liftFo`{.Agda} 给出 `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda}。变元与量词不变。`c`{.Agda} 的两次出现得到两份证明的像。由于 `P c`{.Agda} 未必是命题，`down c p₁`{.Agda} 与 `down c p₂`{.Agda} 在 `K'`{.Agda} 中可能不同。
+
+### 与原公式相符
+
+`liftFo φ h`{.Agda} 与 `φ`{.Agda} 是同一条公式吗？二者位于不同的常元域上，无法直接用路径比较。我们用 `mapFo`{.Agda} 把二者都映入 `W`{.Agda}：改名后的公式沿 `up`{.Agda}，原公式沿 `proj`{.Agda}。在单个常元处，`down-correct`{.Agda} 已经说明两条路线一致。在例子中，`down c p₁`{.Agda} 与 `down c p₂`{.Agda} 可能不同，但它们的像 `up (down c p₁)`{.Agda} 与 `up (down c p₂)`{.Agda} 都等于 `proj c`{.Agda}。
+
+图中的上方映射把带证书 `h`{.Agda} 的公式 `φ`{.Agda} 送到 `liftFo φ h`{.Agda}，右侧映射是 `mapFo up`{.Agda}，斜向映射是 `mapFo proj`{.Agda}。上方映射只适用于带证书的公式，证书写在三角形上方。下面两条引理说的是，从 `φ`{.Agda} 到 `Formula W n`{.Agda} 的两条路线一致。
 <!--ja-->
-正しさとは、定数の改名が本質的な何も変えていないことを言う。`up` に沿って結果を共通の世界 `W` へ押し込んだものが、`proj` に沿って元の論理式を押し込んだものと同じ論理式になる、ということである。これは絶対性の議論で二つの経路が合流する等式であり、各出現ごとに、インターフェース `down-correct` が要求した理由によってまさに成立する。Δ₀ の証拠もまた保存される。この証拠が記録するのは量化子構造だけなので、定数の改名の下でそのまま移る。
+例の `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} に証明書 `((p₁ , q) , (tt* , p₂))`{.Agda} を添えると、`liftFo`{.Agda} は `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda} を与える。変数と量化子は変わらない。`c`{.Agda} の二つの出現は二つの証明の像を受け取る。`P c`{.Agda} は命題とは限らないので、`down c p₁`{.Agda} と `down c p₂`{.Agda} は `K'`{.Agda} で異なりうる。
+
+### 元の論理式との一致
+
+`liftFo φ h`{.Agda} は `φ`{.Agda} と同じ論理式だろうか。両者は異なる定数域の上にあるので、パスで直接比べることはできない。そこで `mapFo`{.Agda} によって両方を `W`{.Agda} へ写す。改名した論理式は `up`{.Agda} に沿って、元の論理式は `proj`{.Agda} に沿って写す。一つの定数については、`down-correct`{.Agda} がすでに二つの経路の一致を述べている。例では `down c p₁`{.Agda} と `down c p₂`{.Agda} が異なりうるが、その像 `up (down c p₁)`{.Agda} と `up (down c p₂)`{.Agda} はどちらも `proj c`{.Agda} に等しい。
+
+図中の上の写像は、証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} を `liftFo φ h`{.Agda} へ送り、右の写像は `mapFo up`{.Agda}、斜めの写像は `mapFo proj`{.Agda} である。上の写像は証明書をもつ論理式にだけ適用でき、その証明書は三角形の上に示してある。次の二つの補題は、`φ`{.Agda} から `Formula W n`{.Agda} への二つの経路が一致することを述べる。
 <!--/-->
 
+<figure class="book-diagram type-comparison" id="fig-partial-relabelling" aria-describedby="fig-partial-relabelling-caption">
+<div class="diagram-framed type-comparison-panel">
+
+$$h : \mathsf{BoundedFo}\;P\;\varphi$$
+
+<div class="factorization-stage">
+<svg viewBox="0 0 500 230" aria-hidden="true" focusable="false">
+<path class="diagram-map-line" d="M150 50 H275"/>
+<path class="diagram-map-tip" d="M266 45 L275 50 L266 55"/>
+<path class="diagram-map-line" d="M375 76 V160"/>
+<path class="diagram-map-tip" d="M370 151 L375 160 L380 151"/>
+<path class="diagram-map-line" d="M95 74 L285 165"/>
+<path class="diagram-map-tip" d="M273 167 L285 165 L278 155"/>
+</svg>
+<span class="factorization-label" style="left:12%;top:21.7%">$\mathsf{Formula}\;K\;n$</span>
+<span class="factorization-label" style="left:75%;top:21.7%">$\mathsf{Formula}\;K'\;n$</span>
+<span class="factorization-label" style="left:75%;top:82.6%">$\mathsf{Formula}\;W\;n$</span>
+<span class="factorization-label" style="left:42.5%;top:10%">$\mathsf{liftFo}\;{-}\;h$</span>
+<span class="factorization-label factorization-long-map">$\mathsf{mapFo}\;\mathit{proj}$</span>
+<span class="factorization-label" style="left:89%;top:52%">$\mathsf{mapFo}\;\mathit{up}$</span>
+</div>
+
+$$\mathsf{mapFo}\;\mathit{up}\;(\mathsf{liftFo}\;\varphi\;h) \equiv \mathsf{mapFo}\;\mathit{proj}\;\varphi$$
+
+</div>
+<figcaption id="fig-partial-relabelling-caption">
 <!--en-->
-Two facts close the story of the triangle. First, relabelling the lifted term into the common constant domain `W` along `up` yields the same term as relabelling the original along `proj`; second, relabelling preserves the Δ₀ certificate, since it changes constants but no quantifier structure. The base case is a term. For the constant `con c`, the certificate provides `p : P c`, and the desired path is just the triangle's edge `down-correct c p` placed under `cong con`. For `var i` both sides compute to `mapTm _ (var i)` applied to the same variable, so the path is `refl`.
+Relabelling a certified formula and then mapping it into `W`{.Agda} gives the original formula mapped into `W`{.Agda}
 <!--zh-->
-两件事实为三角的故事收尾。其一，把提升后的词项沿 `up` 改名到共同常元域 `W`，与把原词项沿 `proj` 改名所得的词项相同；其二，改名保持 Δ₀ 证书，因为它改动的是常元而非量词结构。基例是词项。对常元 `con c`，证书提供 `p : P c`，所需路径就是把三角的边 `down-correct c p` 经 `cong con` 放置。对 `var i`，两边都计算为对同一变元的 `mapTm _ (var i)`，故路径是 `refl`。
+对带证书的公式先作常元改名、再映入 `W`{.Agda}，得到的就是原公式映入 `W`{.Agda} 的结果
 <!--ja-->
-三角形の物語を閉じるのは二つの事実である。第一に、持ち上げた項を `up` に沿って共通の定数域 `W` へ改名したものは、元の項を `proj` に沿って改名した項と一致する。第二に、改名は Δ₀ の証明書を保存する。変わるのは定数であって量化子構造ではないからである。基底は項である。定数 `con c` では証明書が `p : P c` を供給し、求めるパスは三角形の辺 `down-correct c p` を `cong con` の下に置いたものである。`var i` では両辺とも同じ変数に対する `mapTm _ (var i)` に計算されるので、パスは `refl` である。
+証明書をもつ論理式の定数を改名してから `W`{.Agda} へ写すと、元の論理式を `W`{.Agda} へ写したものが得られる
+<!--/-->
+</figcaption>
+</figure>
+
+<!--en-->
+**Lemma** (`liftTm-correct`{.Agda}) For a term `t`{.Agda} with certificate `h`{.Agda}, mapping `liftTm t h`{.Agda} along `up`{.Agda} gives the same term over `W`{.Agda} as mapping `t`{.Agda} along `proj`{.Agda}. The equality is a path in `Term W n`{.Agda}.
+
+**Proof** Split on `t`{.Agda}. For a constant `con c`{.Agda} with certificate `p`{.Agda}, the goal is `con (up (down c p)) ≡ con (proj c)`{.Agda}, and `cong con`{.Agda} applied to `down-correct c p`{.Agda} gives it. For a variable, both sides compute to the same variable, and the path is `refl`{.Agda}.
+<!--zh-->
+**引理** (`liftTm-correct`{.Agda}) 给定带证书 `h`{.Agda} 的词项 `t`{.Agda}，沿 `up`{.Agda} 映射 `liftTm t h`{.Agda} 与沿 `proj`{.Agda} 映射 `t`{.Agda}，得到 `W`{.Agda} 上的同一个词项。这里的相等是 `Term W n`{.Agda} 中的路径。
+
+**证明** 对 `t`{.Agda} 分情形。对带证书 `p`{.Agda} 的常元 `con c`{.Agda}，目标是 `con (up (down c p)) ≡ con (proj c)`{.Agda}，把 `cong con`{.Agda} 作用于 `down-correct c p`{.Agda} 即得。对变元，两边计算为同一个变元，路径是 `refl`{.Agda}。
+<!--ja-->
+**補題** (`liftTm-correct`{.Agda}) 証明書 `h`{.Agda} をもつ項 `t`{.Agda} に対し、`liftTm t h`{.Agda} を `up`{.Agda} に沿って写したものと、`t`{.Agda} を `proj`{.Agda} に沿って写したものは、`W`{.Agda} 上の同じ項である。この等しさは `Term W n`{.Agda} のパスである。
+
+**証明** `t`{.Agda} で場合分けする。証明書 `p`{.Agda} をもつ定数 `con c`{.Agda} では、ゴールは `con (up (down c p)) ≡ con (proj c)`{.Agda} であり、`down-correct c p`{.Agda} に `cong con`{.Agda} を適用すれば得られる。変数では両辺が同じ変数に計算されるので、パスは `refl`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -333,15 +408,26 @@ Two facts close the story of the triangle. First, relabelling the lifted term in
 ```
 
 <!--en-->
-The formula-level statement compares the two composites `mapFo up ∘ liftFo` and `mapFo proj` applied to `φ`. An atomic formula such as `t ∈̇ u` already shows the mechanism: the goal splits into the two term goals for `t` and `u`, which the base case supplies, and `cong₂ _∈̇_` places them under the membership symbol.
+**Lemma** (`liftFo-correct`{.Agda}) For a formula `φ`{.Agda} with certificate `h`{.Agda}, mapping `liftFo φ h`{.Agda} along `up`{.Agda} gives the same formula over `W`{.Agda} as mapping `φ`{.Agda} along `proj`{.Agda}.
 <!--zh-->
-公式层面的陈述比较作用于 `φ` 的两个复合 `mapFo up ∘ liftFo` 与 `mapFo proj`。像 `t ∈̇ u` 这样的原子式已经显出机制：目标拆成对 `t` 与 `u` 的两个词项目标，由基例供给，`cong₂ _∈̇_` 把它们放到属于符号之下。
+**引理** (`liftFo-correct`{.Agda}) 给定带证书 `h`{.Agda} 的公式 `φ`{.Agda}，沿 `up`{.Agda} 映射 `liftFo φ h`{.Agda} 与沿 `proj`{.Agda} 映射 `φ`{.Agda}，得到 `W`{.Agda} 上的同一条公式。
 <!--ja-->
-論理式の水準での主張は、`φ` に適用された二つの合成 `mapFo up ∘ liftFo` と `mapFo proj` を比べるものである。`t ∈̇ u` のような原子式がすでに仕組みを示す。目標は `t` と `u` に対する二つの項の目標に分かれ、それらは基底の場合が供給し、`cong₂ _∈̇_` が所属記号の下に置く。
+**補題** (`liftFo-correct`{.Agda}) 証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} に対し、`liftFo φ h`{.Agda} を `up`{.Agda} に沿って写したものと、`φ`{.Agda} を `proj`{.Agda} に沿って写したものは、`W`{.Agda} 上の同じ論理式である。
 <!--/-->
 
 ```agda
                  → mapFo up (liftFo φ h) ≡ mapFo proj φ
+```
+
+<!--en-->
+**Proof** By induction on `φ`{.Agda}. For an atomic formula `t ∈̇ u`{.Agda}, the goal compares the two mapped atoms, and `cong₂ _∈̇_`{.Agda} combines the paths that `liftTm-correct`{.Agda} gives for `t`{.Agda} and `u`{.Agda}. Equality atoms use `cong₂ _≐_`{.Agda}.
+<!--zh-->
+**证明** 对 `φ`{.Agda} 归纳。对原子公式 `t ∈̇ u`{.Agda}，目标比较映射后的两个原子，`cong₂ _∈̇_`{.Agda} 把 `liftTm-correct`{.Agda} 对 `t`{.Agda} 与 `u`{.Agda} 给出的路径合在一起。相等原子用 `cong₂ _≐_`{.Agda}。
+<!--ja-->
+**証明** `φ`{.Agda} についての帰納法による。原子論理式 `t ∈̇ u`{.Agda} では、ゴールは写した二つの原子を比べるものであり、`liftTm-correct`{.Agda} が `t`{.Agda} と `u`{.Agda} について与えるパスを `cong₂ _∈̇_`{.Agda} がまとめる。等号の原子では `cong₂ _≐_`{.Agda} を使う。
+<!--/-->
+
+```agda
   liftFo-correct (t ∈̇ u) (ht , hu) =
     cong₂ _∈̇_ (liftTm-correct t ht) (liftTm-correct u hu)
   liftFo-correct (t ≐ u) (ht , hu) =
@@ -349,11 +435,11 @@ The formula-level statement compares the two composites `mapFo up ∘ liftFo` an
 ```
 
 <!--en-->
-Compound formulas add nothing new: each binary connective case applies `cong₂` to the symbol and the two recursive paths from the subformulas. The induction simply follows the certificate's own pairing structure, which is why the certificate was designed to mirror the syntax.
+A conjunction or disjunction combines the induction hypotheses for its two subformulas in the same way.
 <!--zh-->
-复合公式没有新内容：每个二元联结词情形都对符号施加 `cong₂`，并配上来自子公式的两条递归路径。归纳只是跟随证书自身的配对结构，这正是当初把证书设计成镜像语法的原因。
+合取与析取以同样的方式合并两个子公式的归纳假设。
 <!--ja-->
-複合論理式で新しいことは何も起きない。各二項接続詞の場合は記号に `cong₂` を適用し、部分式からの二つの再帰パスを渡すだけである。帰納は証明書自身の組の構造をたどるだけで、証明書を構文の鏡として設計したのはこのためである。
+連言と選言は、二つの部分論理式についての帰納法の仮定を同じようにまとめる。
 <!--/-->
 
 ```agda
@@ -361,52 +447,81 @@ Compound formulas add nothing new: each binary connective case applies `cong₂`
     cong₂ _∧̇_ (liftFo-correct φ hφ) (liftFo-correct ψ hψ)
   liftFo-correct (φ ∨̇ ψ) (hφ , hψ) =
     cong₂ _∨̇_ (liftFo-correct φ hφ) (liftFo-correct ψ hψ)
-  liftFo-correct (φ ⇒̇ ψ) (hφ , hψ) =
 ```
 
 <!--en-->
-Constant-free forms are even easier. `⊥̇` maps to itself on both routes, giving `refl`; the unbounded quantifier cases each wrap one recursive path in `cong` on the quantifier symbol, since a prefix introduces no constants.
+Implication is handled in the same way. Falsity contains no constants, both routes give `⊥̇`{.Agda}, and the path is `refl`{.Agda}. An unbounded quantifier applies `cong`{.Agda} to the induction hypothesis for its body.
 <!--zh-->
-不含常元的形式更容易：`⊥̇` 在两条途径下都映到自身，给出 `refl`；无界量词情形各用 `cong` 把唯一一条递归路径包在量词符号之下，因为前缀不引入常元。
+蕴涵同理。假不含常元，两条路线都得到 `⊥̇`{.Agda}，路径是 `refl`{.Agda}。无界量词把 `cong`{.Agda} 作用于公式体的归纳假设。
 <!--ja-->
-定数を含まない形式はさらに容易である。`⊥̇` はどちらの経路でも自身に写るので `refl` となり、非有界量化子の場合は前置が定数を導入しないため、唯一の再帰パスを量化子記号の `cong` で包むだけである。
+含意も同様である。偽は定数を含まず、どちらの経路でも `⊥̇`{.Agda} になるので、パスは `refl`{.Agda} である。非有界量化子は、本体についての帰納法の仮定に `cong`{.Agda} を適用する。
 <!--/-->
 
 ```agda
+  liftFo-correct (φ ⇒̇ ψ) (hφ , hψ) =
     cong₂ _⇒̇_ (liftFo-correct φ hφ) (liftFo-correct ψ hψ)
   liftFo-correct ⊥̇ _ = refl
   liftFo-correct (∃̇ φ) hφ = cong ∃̇_ (liftFo-correct φ hφ)
   liftFo-correct (∀̇ φ) hφ = cong ∀̇_ (liftFo-correct φ hφ)
-  liftFo-correct (∀̇∈ t φ) (ht , hφ) =
 ```
 
 <!--en-->
-A bounded quantifier combines the two kinds of case: its term path and its body path are joined by `cong₂` under the quantifier constructor, completing the induction. The declaration `Δ₀-liftFo` then turns to the second promised fact. Its statement is a transfer: given a boundedness certificate `h` for `φ` and a Δ₀ witness for `φ`, it returns a Δ₀ witness for `liftFo φ h`. The base case is the atomic witness `δ-∈`, which carries no data and survives untouched.
+A bounded quantifier combines the path for its bound, given by `liftTm-correct`{.Agda}, with the induction hypothesis for its body. Thus the two routes agree for every certified formula.
 <!--zh-->
-带界量词把两类情形合在一起：其词项路径与主体路径经 `cong₂` 在量词构造子之下合并，归纳至此完成。声明 `Δ₀-liftFo` 转向第二件被允诺的事实。其陈述是一次转移：给定 `φ` 的有界证书 `h` 与 `φ` 的一个 Δ₀ 见证，它返回 `liftFo φ h` 的一个 Δ₀ 见证。基例是原子见证 `δ-∈`，它不携带数据，原样保留。
+有界量词把 `liftTm-correct`{.Agda} 给出的界限路径与公式体的归纳假设合在一起。因此，对每条带证书的公式，两条路线都一致。
 <!--ja-->
-有界量化子は二種類の場合を結合する。項のパスと本体のパスを量化子の構成子の下で `cong₂` によってつなげば帰納は完了である。宣言 `Δ₀-liftFo` はここから二つ目の事実に向かう。その主張は転送である。`φ` の有界性の証明書 `h` と `φ` の Δ₀ 証拠を受け取り、`liftFo φ h` に対する Δ₀ 証拠を返す。基底は原子の証拠 `δ-∈` で、データを持たないためそのまま生き残る。
+有界量化子は、`liftTm-correct`{.Agda} による限界のパスと、本体についての帰納法の仮定をまとめる。したがって、証明書をもつすべての論理式について二つの経路は一致する。
 <!--/-->
 
 ```agda
+  liftFo-correct (∀̇∈ t φ) (ht , hφ) =
     cong₂ ∀̇∈ (liftTm-correct t ht) (liftFo-correct φ hφ)
   liftFo-correct (∃̇∈ t φ) (ht , hφ) =
     cong₂ ∃̇∈ (liftTm-correct t ht) (liftFo-correct φ hφ)
 
   Δ₀-liftFo : ∀ {n} {φ : Formula K n} (h : BoundedFo P φ) → Δ₀ φ → Δ₀ (liftFo φ h)
-  Δ₀-liftFo (ht , hu) δ-∈       = δ-∈
 ```
 
 <!--en-->
-The recursion runs over the Δ₀ witness, not the formula; the certificate is split only to reach the sub-certificates paired with each sub-witness. Connectives rebuild their constructor from the transferred sub-witnesses, and falsity returns `δ-⊥` directly.
+### The Δ₀ witness
+
+Does the relabelled formula keep the original's Δ₀ witness? For a map defined on every constant, [mapΔ₀](FOL.Manipulation.Relabelling.html#mapΔ₀){.Agda} carries a Δ₀ witness along `mapFo f`{.Agda}, because replacing constants moves no quantifier. The same holds here.
+
+**Lemma** (`Δ₀-liftFo`{.Agda}) For a formula `φ`{.Agda} with certificate `h`{.Agda}, a Δ₀ witness for `φ`{.Agda} gives one for `liftFo φ h`{.Agda}.
+
+**Proof** By recursion on the Δ₀ witness. The witness fixes the shape of `φ`{.Agda}, and with it the shape of `h`{.Agda}, which is split only to reach the certificates of the parts. An atomic witness has no arguments, and the relabelled formula is again atomic, so `δ-∈`{.Agda} is again a witness; likewise `δ-≐`{.Agda}.
 <!--zh-->
-递归沿 Δ₀ 见证而非公式进行；证书被拆开只是为了取到与每个子见证配对的子证书。联结词情形用转移后的子见证重建其构造子，假则直接返回 `δ-⊥`。
+### Δ₀ 见证
+
+改名后的公式是否保留原公式的 Δ₀ 见证？对在每个常元上都有定义的映射，[mapΔ₀](FOL.Manipulation.Relabelling.html#mapΔ₀){.Agda} 沿 `mapFo f`{.Agda} 搬运 Δ₀ 见证，因为替换常元不移动任何量词。这里也是如此。
+
+**引理** (`Δ₀-liftFo`{.Agda}) 给定带证书 `h`{.Agda} 的公式 `φ`{.Agda}，`φ`{.Agda} 的 Δ₀ 见证给出 `liftFo φ h`{.Agda} 的 Δ₀ 见证。
+
+**证明** 对 Δ₀ 见证递归。见证确定了 `φ`{.Agda} 的形状，从而确定了 `h`{.Agda} 的形状；拆开 `h`{.Agda} 只是为了取得各部分的证书。原子见证不带参数，改名后的公式仍是原子公式，所以 `δ-∈`{.Agda} 仍是见证；`δ-≐`{.Agda} 同理。
 <!--ja-->
-再帰は論理式ではなく Δ₀ の証拠の上を走る。証明書を分解するのは、各下位の証拠と組になった下位の証明書に届くためだけである。接続詞は転送された下位の証拠から自身の構成子を組み立て直し、偽は `δ-⊥` を直接返す。
+### Δ₀ の証拠
+
+改名した論理式は、元の論理式の Δ₀ の証拠を保つだろうか。すべての定数で定義された写像については、[mapΔ₀](FOL.Manipulation.Relabelling.html#mapΔ₀){.Agda} が Δ₀ の証拠を `mapFo f`{.Agda} に沿って移す。定数を置き換えても量化子は動かないからである。ここでも同じことが成り立つ。
+
+**補題** (`Δ₀-liftFo`{.Agda}) 証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} に対し、`φ`{.Agda} の Δ₀ の証拠から `liftFo φ h`{.Agda} の Δ₀ の証拠が得られる。
+
+**証明** Δ₀ の証拠についての再帰による。証拠が `φ`{.Agda} の形を定め、それによって `h`{.Agda} の形も定まる。`h`{.Agda} を分解するのは、各部分の証明書を取り出すためだけである。原子の証拠は引数をもたず、改名した論理式もまた原子論理式なので、`δ-∈`{.Agda} がふたたび証拠になる。`δ-≐`{.Agda} も同様である。
 <!--/-->
 
 ```agda
+  Δ₀-liftFo (ht , hu) δ-∈       = δ-∈
   Δ₀-liftFo (ht , hu) δ-≐       = δ-≐
+```
+
+<!--en-->
+A connective rebuilds its witness from the witnesses for its two relabelled subformulas, and falsity keeps `δ-⊥`{.Agda}.
+<!--zh-->
+联结词用改名后两个子公式的见证重建自己的见证，假保留 `δ-⊥`{.Agda}。
+<!--ja-->
+結合子は、改名した二つの部分論理式の証拠から自分の証拠を組み立て直し、偽は `δ-⊥`{.Agda} のままである。
+<!--/-->
+
+```agda
   Δ₀-liftFo (hφ , hψ) (δ-∧ c d) = δ-∧ (Δ₀-liftFo hφ c) (Δ₀-liftFo hψ d)
   Δ₀-liftFo (hφ , hψ) (δ-∨ c d) = δ-∨ (Δ₀-liftFo hφ c) (Δ₀-liftFo hψ d)
   Δ₀-liftFo (hφ , hψ) (δ-⇒ c d) = δ-⇒ (Δ₀-liftFo hφ c) (Δ₀-liftFo hψ d)
@@ -414,11 +529,11 @@ The recursion runs over the Δ₀ witness, not the formula; the certificate is s
 ```
 
 <!--en-->
-The bounded quantifier witnesses finish the recursion: each wraps one transferred sub-witness in `δ-∀∈` or `δ-∃∈`. Since every Δ₀ constructor has been handled, the transfer is total, and a formula's Δ₀ status is untouched by relabelling its constants.
+A bounded quantifier wraps the witness for its relabelled body. The certificate of its bound is not used here, because a Δ₀ witness places no condition on the bound. `Δ₀`{.Agda} has no constructor for an unbounded quantifier, so these are all the cases. Thus relabelling along a partial map keeps a formula's Δ₀ witness.
 <!--zh-->
-带界量词见证完成递归：各自把一个转移后的子见证包入 `δ-∀∈` 或 `δ-∃∈`。由于每个 Δ₀ 构造子都已处理，转移是全的，公式的 Δ₀ 身份不因常元改名而改变。
+有界量词包装改名后公式体的见证。这里用不到界限的证书，因为 Δ₀ 见证对界限没有要求。`Δ₀`{.Agda} 没有无界量词的构造子，所以情形到此为止。因此，沿部分映射作常元改名保留公式的 Δ₀ 见证。
 <!--ja-->
-有界量化子の証拠が再帰を閉じる。それぞれ転送された下位の証拠を `δ-∀∈` か `δ-∃∈` で包む。Δ₀ の全構成子が扱われたので転送は全域的であり、論理式の Δ₀ であることは定数の改名によって損なわれない。
+有界量化子は、改名した本体の証拠を包む。Δ₀ の証拠は限界に条件を課さないので、ここでは限界の証明書を使わない。`Δ₀`{.Agda} には非有界量化子の構成子がないので、場合はこれで尽きる。したがって、部分写像に沿った定数の改名は、論理式の Δ₀ の証拠を保つ。
 <!--/-->
 
 ```agda
@@ -431,13 +546,13 @@ The bounded quantifier witnesses finish the recursion: each wraps one transferre
 <!--en-->
 ## Recap
 
-Constant-bounded syntax packages the evidence needed by a partial constant map. Monotonicity transports that evidence along a pointwise implication of predicates. The functions `liftTm` and `liftFo`, their agreement lemmas, and `Δ₀-liftFo` then carry out certified constant relabelling while preserving the displayed syntax-level properties.
+A certificate `BoundedFo P φ`{.Agda} holds one proof of `P`{.Agda} for each occurrence of a constant in `φ`{.Agda}, at the place of the occurrence. No two constants are ever compared. A certificate for `P`{.Agda} also serves for every predicate that `P`{.Agda} implies. Given a partial map `down`{.Agda} that respects the maps into a common constant domain, `liftFo`{.Agda} replaces the constants of a certified formula. Mapped into the common constant domain, the result is the original formula mapped there, and a Δ₀ witness carries over. Thus a partial map of constants acts on every formula whose constants all lie in its domain. The next chapter counts and lists the constant occurrences of a formula.
 <!--zh-->
 ## 小结
 
-常元有界语法打包了部分常元映射所需的证据。单调性沿谓词间的逐点蕴涵传递这些证据。随后，`liftTm` 与 `liftFo`、它们的相符性引理以及 `Δ₀-liftFo` 完成带证书的常元改名，并保持这里陈述的语法性质。
+证书 `BoundedFo P φ`{.Agda} 为 `φ`{.Agda} 中常元的每次出现保存一份 `P`{.Agda} 的证明，放在该出现所在的位置，因此从不需要比较两个常元。`P`{.Agda} 的证书也是 `P`{.Agda} 所蕴涵的任何谓词的证书。给定与公共常元域的映射相容的部分映射 `down`{.Agda}，`liftFo`{.Agda} 替换带证书公式中的常元。映入公共常元域后，结果就是原公式映入那里的像，Δ₀ 见证也随之保留。因此，部分常元映射可作用于常元都在其定义域内的每条公式。下一章计数并列出公式中常元的各次出现。
 <!--ja-->
 ## まとめ
 
-定数有界な構文は、部分的な定数写像に必要な証拠をまとめる。単調性は述語間の各点的含意に沿ってその証拠を移す。続いて `liftTm` と `liftFo`、それらの一致補題、`Δ₀-liftFo` が、ここで述べた構文上の性質を保ちながら、証明書付きの定数改名を実行する。
+証明書 `BoundedFo P φ`{.Agda} は、`φ`{.Agda} における定数の各出現について `P`{.Agda} の証明を一つずつ、その出現の位置に保持する。そのため二つの定数を比べることはない。`P`{.Agda} の証明書は、`P`{.Agda} から含意される任意の述語の証明書にもなる。共通の定数域への写像と整合する部分写像 `down`{.Agda} が与えられれば、`liftFo`{.Agda} は証明書付きの論理式の定数を置き換える。共通の定数域へ写すと、結果は元の論理式をそこへ写したものに一致し、Δ₀ の証拠も引き継がれる。したがって、定数の部分写像は、定数がすべてその定義域にあるどの論理式にも作用する。次章では、論理式における定数の出現を数え、列挙する。
 <!--/-->

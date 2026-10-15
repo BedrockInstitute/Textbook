@@ -19,120 +19,140 @@ open import FOL.Syntax using
 
 <!--en-->
 
-A function between constant domains acts on first-order syntax by replacing every constant symbol and leaving every variable untouched. This chapter defines that action on terms and formulas, proves that it respects composition, and specializes the formula map to carry parameter-free formulas, whose constant domain is the empty type, into formulas over any constant domain.
+So far each formula has been written over one constant domain `K`{.Agda} and one context of `n`{.Agda} variable positions, and [satisfaction]{.term-ref #formula-satisfaction} has read it in one [structure]{.term-ref #structure}. Arguments about [models]{.term-ref #model} move formulas between such settings. They read a parameter-free formula with the elements of a carrier as constants, place a formula in a longer context or under a new quantifier, restrict its quantifiers to the members of a set, and replace its constants by variables. Each of these operations rewrites the formula, and each raises the same question: how does the rewriting change what the formula says? Such operations on formulas are the subject from here on. This chapter begins with the one that changes only the constants, and studies it as syntax.
 <!--zh-->
 
-常元域之间的函数作用于一阶语法的方式是：替换每个常元符号，而保持每个变元不变。本章在词项与公式上定义这个作用，证明它与复合相容，并把公式映射特殊化：以空类型为常元域的无参公式可由此进入任意常元域上的公式。
+到目前为止，每个公式都写在一个常元域 `K`{.Agda} 和一个含 `n`{.Agda} 个变元位置的语境之上，[满足关系]{.term-ref #formula-satisfaction}在一个[结构]{.term-ref #structure}中解读它。关于[模型]{.term-ref #model}的论证要在不同的设定之间移动公式：用载体的元素作常元来解读无参公式，把公式放进更长的语境或新的量词之下，把它的量词限制在某个集合的元素上，或把它的常元换成变元。每种操作都改写公式，也都引出同一个问题：改写怎样改变公式所说的内容？从这里开始讨论的就是这些公式操作。本章先看只改变常元的操作，并把它当作语法来研究。
 <!--ja-->
 
-定数域の間の関数は、各定数記号を置き換え、変数をそのままにすることで一階の構文に作用する。本章では項と論理式に対するこの作用を定義して合成との両立を証明し、さらに論理式の写像を特殊化して、定数域が空型である無パラメータ論理式を任意の定数域上の論理式へ移す。
+ここまで論理式は、一つの定数域 `K`{.Agda} と、`n`{.Agda} 個の変数位置からなる一つの文脈の上で書かれ、[充足関係]{.term-ref #formula-satisfaction}が一つの[構造]{.term-ref #structure}の中でそれを読んできた。[モデル]{.term-ref #model}についての論証では、論理式をこうした設定の間で移す。台の元を定数に使ってパラメータを持たない論理式を読み、論理式をより長い文脈や新しい量化子の下に置き、量化子をある集合の元に制限し、定数を変数に置き換える。どの操作も論理式を書き換え、同じ問いを生む。書き換えは論理式の述べる内容をどう変えるのだろうか。ここからは、このような論理式の操作を扱う。本章ではまず、定数だけを変える操作を構文として調べる。
 <!--/-->
 
 <!--en-->
-A formula such as `var 0 ∈̇ con k` names two things in two different ways: `var 0` refers through the free variables, while `con k` refers through the constant domain, some type `K`. Now suppose we are given a function `f : K → K'`. What should the relabelled formula look like? The natural answer is that only the constant moves: `con k` becomes `con (f k)`, while the variable, the membership relation, and the overall shape of the formula stay exactly as they were. This chapter defines that relabelling on terms and then on formulas, working with the types `Term` and `Formula` from the syntax chapter and their full stock of constructors: the atomic relations `_∈̇_` and `_≐_`, the connectives, and the quantifiers including the bounded forms `∀̇∈` and `∃̇∈`.
+Let `f : K → K'`{.Agda} be a function between constant domains. A formula such as `var i ∈̇ con k`{.Agda} refers to one object through the variable position `i`{.Agda} and to another through the constant name `k`{.Agda}. What should the corresponding formula over `K'`{.Agda} be? Only the constant should change: `con k`{.Agda} becomes `con (f k)`{.Agda}, while the variable, the membership sign and the shape of the formula stay as they are. We define this action on terms and formulas, prove that mapping along two functions in turn is mapping once along their composite, and use the action to carry parameter-free formulas into every constant domain.
 <!--zh-->
-取公式 `var 0 ∈̇ con k` 这样的例子，它用两种方式指称两个对象：`var 0` 经自由变元指称，`con k` 则经常元域指称，这个常元域是某个类型 `K`。现在给定函数 `f : K → K'`，改名后的公式应当是什么样？自然的回答是：只有常元移动。`con k` 变为 `con (f k)`，而变元、成员关系与公式的整体形状保持原样。本章先在词项上、再在公式上定义这种改名，所用的类型 `Term` 与 `Formula` 及其全部构造子来自语法章：原子关系 `_∈̇_` 与 `_≐_`，联结词，以及包括有界形式 `∀̇∈`、`∃̇∈` 在内的量词。
+设 `f : K → K'`{.Agda} 是常元域之间的函数。公式 `var i ∈̇ con k`{.Agda} 通过变元位置 `i`{.Agda} 指代一个对象，通过常元名 `k`{.Agda} 指代另一个对象。`K'`{.Agda} 上与之对应的公式应当是什么？应当只有常元改变：`con k`{.Agda} 变为 `con (f k)`{.Agda}，变元、成员关系记号和公式的形状都保持原样。我们先在词项与公式上定义这个作用，再证明先后沿两个函数映射等于沿它们的复合一次映射，最后用它把无参公式送入任意常元域。
 <!--ja-->
-`var 0 ∈̇ con k` という論理式は、二つの対象を二つの仕方で指している。`var 0` は自由変数を経由し、`con k` は定数域、つまりある型 `K` を経由して指すのである。ここで関数 `f : K → K'` が与えられたとき、改名後の論理式はどんな形になるべきであろうか。自然な答えは、動くのは定数だけ、というものである。`con k` は `con (f k)` になり、変数・所属関係・論理式全体の形はそのまま保たれる。本章ではまず項の上で、次に論理式の上でこの改名を定義する。使うのは構文の章の型 `Term` と `Formula` とそのすべての構成子、すなわち原子関係 `_∈̇_` と `_≐_`、論理結合子、そして束縛形式 `∀̇∈` と `∃̇∈` を含む量化子である。
+`f : K → K'`{.Agda} を定数域の間の関数とする。論理式 `var i ∈̇ con k`{.Agda} は、変数位置 `i`{.Agda} を通して一つの対象を、定数名 `k`{.Agda} を通してもう一つの対象を指す。`K'`{.Agda} の上でこれに対応する論理式はどうあるべきだろうか。変わるのは定数だけであるべきである。`con k`{.Agda} は `con (f k)`{.Agda} になり、変数、所属の記号、論理式の形はそのまま残る。まずこの作用を項と論理式の上で定義し、次に二つの関数に沿って順に写すことはその合成に沿って一度写すことに等しいと証明し、最後にこの作用を使ってパラメータを持たない論理式を任意の定数域へ移す。
 <!--/-->
 
 <!--en-->
-One special choice of domain will deserve its own attention: the empty type `⊥*`. A formula whose constant domain is `⊥*` contains no constants at all, and the end of this chapter studies how such formulas map into formulas over any `K`. Until then, everything takes place for an arbitrary function between constant domains.
+## Mapping terms and formulas
+
+On a term there is nothing to decide: a constant `con k`{.Agda} becomes `con (f k)`{.Agda}, and a variable `var i`{.Agda} stays `var i`{.Agda} in the same context `n`{.Agda}. A formula is mapped by mapping the terms in it, while its constructors are rebuilt unchanged around the mapped parts.
+
+**Construction** (`mapTm`{.Agda} `mapFo`{.Agda}) For a function `f : K → K'`{.Agda}, define its action on terms and on formulas in a context `n`{.Agda}.
+
+- `mapTm`{.Agda} sends a term `t : Term K n`{.Agda} to `mapTm f t : Term K' n`{.Agda}, by cases on `t`{.Agda}.
+- `mapFo`{.Agda} sends a formula `φ : Formula K n`{.Agda} to `mapFo f φ : Formula K' n`{.Agda}, by recursion on `φ`{.Agda}.
 <!--zh-->
-有一种特殊的常元域值得单独注意：空类型 `⊥*`。常元域为 `⊥*` 的公式根本不含常元，本章末尾将研究这类公式如何映入任意 `K` 上的公式。在此之前，一切讨论都针对常元域之间的任意函数。
+## 映射词项与公式
+
+在词项上无可选择：常元 `con k`{.Agda} 变为 `con (f k)`{.Agda}，变元 `var i`{.Agda} 仍是同一语境 `n`{.Agda} 中的 `var i`{.Agda}。映射公式，就是映射其中的词项，公式的构造子保持不变，只在映射后的部分上重建。
+
+**构造** (`mapTm`{.Agda} `mapFo`{.Agda}) 给定函数 `f : K → K'`{.Agda}，定义它在语境 `n`{.Agda} 中对词项与公式的作用。
+
+- `mapTm`{.Agda} 对 `t`{.Agda} 分情形，把词项 `t : Term K n`{.Agda} 送到 `mapTm f t : Term K' n`{.Agda}。
+- `mapFo`{.Agda} 对 `φ`{.Agda} 递归，把公式 `φ : Formula K n`{.Agda} 送到 `mapFo f φ : Formula K' n`{.Agda}。
 <!--ja-->
-特別な定数域が一つ、後で独自に扱うことになる。空型 `⊥*` である。定数域が `⊥*` である論理式には定数がまったく現れず、本章の末尾では、そのような論理式が任意の `K` 上の論理式へどう写るかを扱う。それまでの議論は、定数域の間の任意の関数に対して行われる。
-<!--/-->
+## 項と論理式の写像
 
-<!--en-->
-## Syntax level
+項の上では選ぶ余地がない。定数 `con k`{.Agda} は `con (f k)`{.Agda} になり、変数 `var i`{.Agda} は同じ文脈 `n`{.Agda} の `var i`{.Agda} のままである。論理式を写すにはそこに現れる項を写せばよく、論理式の構成子は変わらずに、写された部分の上で組み直される。
 
-The syntax is functorial in its constant domain: a map `K → K'` pushes through a term or formula, relabelling constants while preserving de Bruijn variables and logical structure. This section defines that action; the composition law is proved in the next section.
-<!--zh-->
-## 语法层面
+**構成** (`mapTm`{.Agda} `mapFo`{.Agda}) 関数 `f : K → K'`{.Agda} に対し、文脈 `n`{.Agda} の項と論理式への作用を定める。
 
-语法对其常元域是函子式的：映射 `K → K'` 逐点穿过词项或公式，对常元改名，同时保持 de Bruijn 变元与逻辑结构不变。本节定义这个作用；复合法则在下一节证明。
-<!--ja-->
-## 構文への作用
-
-構文は定数域に関して関手的である。写像 `K → K'` は項や論理式を通り抜けて定数だけを改名し、de Bruijn 変数と論理構造は保存する。本節ではこの作用を定義し、合成に関する法則は次節で証明する。
-<!--/-->
-
-<!--en-->
-On terms the action leaves no room for choice. `mapTm` takes the relabelling function `f : K → K'` and a term of free-variable [arity]{.term-ref #arity} `n`, and returns a term of the same [arity]{.term-ref #arity} `n`: the constant `con k` becomes `con (f k)` and the variable `var i` is returned unchanged. This is a relabelling of constant symbols only; it is not substitution and has no effect on variables.
-<!--zh-->
-在词项上，这个作用没有别的选择。`mapTm` 取改名函数 `f : K → K'` 和自由变元的[元数]{.term-ref #arity}为 `n` 的词项，返回的词项仍有同样的[元数]{.term-ref #arity} `n`：常元 `con k` 变为 `con (f k)`，变元 `var i` 原样返回。这只是对常元符号的改名，不是代入，对变元也没有任何作用。
-<!--ja-->
-項に対する作用には選びようがない。`mapTm` は改名関数 `f : K → K'` と自由変数の[アリティ]{.term-ref #arity} `n` の項を受け取り、同じ[アリティ]{.term-ref #arity} `n` の項を返す。定数 `con k` は `con (f k)` になり、変数 `var i` はそのまま返る。これは定数記号の改名だけであり、代入ではなく、変数にはいかなる作用も持たない。
+- `mapTm`{.Agda} は項 `t : Term K n`{.Agda} を、`t`{.Agda} についての場合分けで `mapTm f t : Term K' n`{.Agda} へ送る。
+- `mapFo`{.Agda} は論理式 `φ : Formula K n`{.Agda} を、`φ`{.Agda} についての再帰で `mapFo f φ : Formula K' n`{.Agda} へ送る。
 <!--/-->
 
 ```agda
 mapTm : ∀ {ℓ ℓ'} {K : Type ℓ} {K' : Type ℓ'} {n}
       → (K → K') → Term K n → Term K' n
+```
+
+<!--en-->
+The term map is not a [substitution]{.term-ref #substitution}: a substitution replaces variables by terms and leaves constants unchanged, while `mapTm f`{.Agda} replaces constants by constants and leaves variables unchanged. The formula map has the corresponding type, from formulas over `K`{.Agda} to formulas over `K'`{.Agda} in the same context.
+<!--zh-->
+词项映射不是[代入]{.term-ref #substitution}：代入把变元换成词项，常元保持不变；`mapTm f`{.Agda} 则把常元换成常元，变元保持不变。公式映射的类型与之相应，把 `K`{.Agda} 上的公式送到同一语境中 `K'`{.Agda} 上的公式。
+<!--ja-->
+項の写像は[代入]{.term-ref #substitution}ではない。代入は変数を項に置き換え、定数を変えない。`mapTm f`{.Agda} は定数を定数に置き換え、変数を変えない。論理式の写像の型もこれに対応し、`K`{.Agda} の上の論理式を同じ文脈の `K'`{.Agda} の上の論理式へ送る。
+<!--/-->
+
+```agda
 mapTm f (con k) = con (f k)
 mapTm f (var i) = var i
 
 mapFo : ∀ {ℓ ℓ'} {K : Type ℓ} {K' : Type ℓ'} {n}
+      → (K → K') → Formula K n → Formula K' n
 ```
 
 <!--en-->
-An atomic formula shows how the action extends to formulas. The image of `t ∈̇ u` under `mapFo` is `mapTm f t ∈̇ mapTm f u`: the same relation applied to the two mapped terms, over the same [arity]{.term-ref #arity} `n`. So the running example `var 0 ∈̇ con k` maps to `var 0 ∈̇ con (f k)`, in which only the constant has moved.
+An atomic formula keeps its relation and maps its two terms.
 <!--zh-->
-原子公式显示了这一作用如何扩展到公式。`t ∈̇ u` 在 `mapFo` 下的像是 `mapTm f t ∈̇ mapTm f u`：同一关系施加于映射后的两个词项，[元数]{.term-ref #arity}仍是 `n`。于是我们的例子 `var 0 ∈̇ con k` 映为 `var 0 ∈̇ con (f k)`，其中只有常元移动了。
+原子公式保留其关系，映射其中的两个词项。
 <!--ja-->
-原子論理式が、この作用の論理式への拡張のされ方を示す。`t ∈̇ u` の `mapFo` による像は `mapTm f t ∈̇ mapTm f u` である。同じ関係が、写像後の二つの項に、同じ[アリティ]{.term-ref #arity} `n` の上で施される。したがって先の例 `var 0 ∈̇ con k` は `var 0 ∈̇ con (f k)` に写り、動くのは定数だけである。
+原子論理式は関係を保ち、二つの項を写す。
 <!--/-->
 
 ```agda
-      → (K → K') → Formula K n → Formula K' n
 mapFo f (t ∈̇ u)  = mapTm f t ∈̇ mapTm f u
 mapFo f (t ≐ u)  = mapTm f t ≐ mapTm f u
-mapFo f (φ ∧̇ ψ)  = mapFo f φ ∧̇ mapFo f ψ
-mapFo f (φ ∨̇ ψ)  = mapFo f φ ∨̇ mapFo f ψ
 ```
 
 <!--en-->
-A quantified formula shows that logical structure is untouched. Under `mapFo`, a quantifier prefix is kept and its body, of [arity]{.term-ref #arity} `suc n`, is mapped recursively and returned with the same [arity]{.term-ref #arity}; each connective is rebuilt on the mapped subformulas. The operation neither adds nor removes a binder, and no constructor ever changes shape; falsity `⊥̇`, which carries no constant, maps to itself.
+A connective is rebuilt on the mapped subformulas. Falsity `⊥̇`{.Agda} contains no constant and stays `⊥̇`{.Agda}.
 <!--zh-->
-量化公式表明逻辑结构不受影响。在 `mapFo` 下，量词前缀保持不变，其[元数]{.term-ref #arity}为 `suc n` 的主体被递归映射，[元数]{.term-ref #arity}仍是 `suc n`；每个联结词在映射后的子公式上重建。该操作既不增加也不删除约束子，任何构造子的形状都不会改变；不含常元的假 `⊥̇` 映到自身。
+联结词在映射后的子公式上重建。假 `⊥̇`{.Agda} 不含常元，仍是 `⊥̇`{.Agda}。
 <!--ja-->
-量化された論理式は、論理構造が損なわれないことを示す。`mapFo` の下で、量化子の前置きはそのまま保たれ、[アリティ]{.term-ref #arity} `suc n` の本体は再帰的に写像されて同じ[アリティ]{.term-ref #arity}で返る。各論理結合子は写像後の部分式の上で再構成される。この操作は束縛子を増やしも減らしもせず、どの構成子も形を変えない。定数を含まない偽 `⊥̇` はそのまま写る。
+結合子は写された部分式の上で組み直される。偽 `⊥̇`{.Agda} は定数を含まないので、`⊥̇`{.Agda} のままである。
 <!--/-->
 
 ```agda
+mapFo f (φ ∧̇ ψ)  = mapFo f φ ∧̇ mapFo f ψ
+mapFo f (φ ∨̇ ψ)  = mapFo f φ ∨̇ mapFo f ψ
 mapFo f (φ ⇒̇ ψ)  = mapFo f φ ⇒̇ mapFo f ψ
 mapFo f ⊥̇        = ⊥̇
+```
+
+<!--en-->
+A quantifier stays in place, and its body is mapped in the extended context `suc n`{.Agda}. A bounded quantifier also carries the term `t`{.Agda} that bounds it, and `mapTm f`{.Agda} maps that term.
+<!--zh-->
+量词本身不变，量词体在扩展后的语境 `suc n`{.Agda} 中映射。有界量词还带有作为界的词项 `t`{.Agda}，由 `mapTm f`{.Agda} 映射。
+<!--ja-->
+量化子はそのまま残り、本体は拡張された文脈 `suc n`{.Agda} で写される。有界量化子はさらに範囲を限る項 `t`{.Agda} をもち、それは `mapTm f`{.Agda} で写される。
+<!--/-->
+
+```agda
 mapFo f (∃̇ φ)    = ∃̇ mapFo f φ
 mapFo f (∀̇ φ)    = ∀̇ mapFo f φ
 mapFo f (∀̇∈ t φ) = ∀̇∈ (mapTm f t) (mapFo f φ)
-```
-
-<!--en-->
-The bounded quantifiers `∀̇∈` and `∃̇∈` are the case where both operations meet, since they combine a term with a formula: the bounding term `t` is relabelled by `mapTm` and the body by `mapFo`. With this, `mapFo` transforms syntax only; it never interprets a formula or touches an environment.
-<!--zh-->
-有界量词 `∀̇∈` 与 `∃̇∈` 是两种操作相遇的情形，因为它们同时结合词项与公式：作为界的词项 `t` 用 `mapTm` 改名，主体用 `mapFo` 映射。至此，`mapFo` 只变换语法，从不解释公式，也不触及环境。
-<!--ja-->
-有界量化子 `∀̇∈` と `∃̇∈` は、項と論理式を併せ持つため、両方の操作が一度に現れる場合である。束縛する項 `t` は `mapTm` で改名され、本体は `mapFo` で写像される。これにより `mapFo` は構文だけを変換し、論理式を解釈したり環境に触れたりすることは決してない。
-<!--/-->
-
-```agda
 mapFo f (∃̇∈ t φ) = ∃̇∈ (mapTm f t) (mapFo f φ)
 ```
 
 <!--en-->
-Two such maps in a row are one map: mapping by `f` and then by `g` agrees, as a path, with mapping once by `λ k → g (f k)`. This functoriality of the constant-domain action is what later chapters use to collapse an intermediate constant domain, and it belongs to the syntax level rather than to any one application.
-<!--zh-->
-连着两次这样的映射就是一次映射：先按 `f` 再按 `g` 映射，与按 `λ k → g (f k)` 一次映射，作为路径相等。常元域作用的这条函子性正是后续各章用来消去中间常元域的依据，它属于语法层面，而不专属于任何一个应用。
-<!--ja-->
-二つの写像を続けて施すことは一つの写像と同じである。`f` で写してから `g` で写すことは、`λ k → g (f k)` による一度の写像とパスとして一致する。定数域への作用のこの関手性は、後の章が中間の定数域を消去するのに使うものであり、構文の水準に属する法則である。
-<!--/-->
+Thus the formula `var i ∈̇ con k`{.Agda} of the opening becomes `var i ∈̇ con (f k)`{.Agda}. Every clause returns a formula in the same context `n`{.Agda}: no quantifier is added or removed, and no variable position moves. The mapped formula is still only written; nothing here assigns it a meaning.
 
-<!--en-->
-The composition law is a commuting square. If a term is mapped first along `f : K → K'` and then along `g : K' → K''`, the result should agree with mapping it once along the composite `λ k → g (f k)`. `mapTm-comp` states exactly this, as a path in `Term K'' n`. On a constant, both sides compute to `con (g (f k))`, so the agreement already holds as definitional equality and `refl` proves the case; on a variable no constant occurs, so the two sides are again the same term.
+## Composition
+
+What happens when the constants are mapped twice? Mapping along `f : K → K'`{.Agda} and then along `g : K' → K''`{.Agda} turns each `con k`{.Agda} into `con (g (f k))`{.Agda}. Mapping once along the composite `λ k → g (f k)`{.Agda} gives each constant the same image, so the two results should be the same formula. We prove this first for terms and then for formulas.
+
+**Lemma** (`mapTm-comp`{.Agda}) For functions `f : K → K'`{.Agda} and `g : K' → K''`{.Agda} and a term `t : Term K n`{.Agda}, mapping `t`{.Agda} along `f`{.Agda} and then along `g`{.Agda} gives the term obtained by mapping it once along `λ k → g (f k)`{.Agda}. Both sides compute to `con (g (f k))`{.Agda} for a constant and to `var i`{.Agda} for a variable, so each case is `refl`{.Agda}.
 <!--zh-->
-复合法则是一个交换方阵。若一个词项先沿 `f : K → K'` 映射，再沿 `g : K' → K''` 映射，结果应当与沿复合函数 `λ k → g (f k)` 一次映射相一致。`mapTm-comp` 正是把这一点陈述为 `Term K'' n` 中的路径。在常元上，两边都计算为 `con (g (f k))`，一致已是定义等式，故该情形由 `refl` 证明；在变元上不出现常元，两边又是同一个词项。
+于是开头的公式 `var i ∈̇ con k`{.Agda} 变为 `var i ∈̇ con (f k)`{.Agda}。每个子句返回的公式都在同一语境 `n`{.Agda} 中：既不增减量词，也不移动变元位置。映射后的公式仍然只是写法，这里还没有赋予它任何含义。
+
+## 复合
+
+常元映射两次会怎样？先沿 `f : K → K'`{.Agda} 再沿 `g : K' → K''`{.Agda} 映射，每个 `con k`{.Agda} 都变为 `con (g (f k))`{.Agda}。沿复合函数 `λ k → g (f k)`{.Agda} 一次映射，每个常元得到同样的像，所以两个结果应当是同一个公式。我们先对词项、再对公式证明这一点。
+
+**引理** (`mapTm-comp`{.Agda}) 给定函数 `f : K → K'`{.Agda}、`g : K' → K''`{.Agda} 与词项 `t : Term K n`{.Agda}，先沿 `f`{.Agda} 再沿 `g`{.Agda} 映射 `t`{.Agda}，等于沿 `λ k → g (f k)`{.Agda} 一次映射 `t`{.Agda}。对常元，两边都计算为 `con (g (f k))`{.Agda}；对变元，两边都计算为 `var i`{.Agda}。所以每种情形都是 `refl`{.Agda}。
 <!--ja-->
-合成法則は可換な正方形として述べられる。項をまず `f : K → K'` で写し、次に `g : K' → K''` で写すなら、その結果は合成 `λ k → g (f k)` による一度の写像と一致するはずである。`mapTm-comp` はまさにこれを `Term K'' n` のパスとして述べる。定数の場合、両辺はともに `con (g (f k))` まで計算され、一致はすでに定義的等式として成り立つので、この場合は `refl` で証明できる。変数の場合は定数が現れないため、両辺は再び同じ項である。
+こうして冒頭の論理式 `var i ∈̇ con k`{.Agda} は `var i ∈̇ con (f k)`{.Agda} になる。どの節も同じ文脈 `n`{.Agda} の論理式を返す。量化子を増やしも減らしもせず、変数位置も動かさない。写された論理式はまだ書かれた形にすぎず、ここではそれに意味を与えていない。
+
+## 合成
+
+定数を二度写すとどうなるだろうか。`f : K → K'`{.Agda} に沿って写し、次に `g : K' → K''`{.Agda} に沿って写すと、各 `con k`{.Agda} は `con (g (f k))`{.Agda} になる。合成 `λ k → g (f k)`{.Agda} に沿って一度写しても各定数の像は同じなので、二つの結果は同じ論理式になるはずである。これをまず項について、次に論理式について証明する。
+
+**補題** (`mapTm-comp`{.Agda}) 関数 `f : K → K'`{.Agda}、`g : K' → K''`{.Agda} と項 `t : Term K n`{.Agda} に対し、`t`{.Agda} を `f`{.Agda} に沿って写してから `g`{.Agda} に沿って写した項は、`λ k → g (f k)`{.Agda} に沿って一度写した項に等しい。両辺は定数では `con (g (f k))`{.Agda} に、変数では `var i`{.Agda} に計算されるので、どの場合も `refl`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -144,27 +164,82 @@ mapTm-comp f g (var i) = refl
 ```
 
 <!--en-->
-For formulas the same square is stated by `mapFo-comp`: the two routes around the square, `mapFo g (mapFo f φ)` and `mapFo (λ k → g (f k)) φ`, are paths of the same type `Formula K'' n`. Since the square is already proved for terms, the atomic cases need no new argument on terms: congruence `cong₂` lifts the two term paths into a path between the rebuilt atoms.
+**Lemma** (`mapFo-comp`{.Agda}) For the same `f`{.Agda} and `g`{.Agda} and a formula `φ : Formula K n`{.Agda}, mapping `φ`{.Agda} along `f`{.Agda} and then along `g`{.Agda} gives the formula obtained by mapping it once along `λ k → g (f k)`{.Agda}. The equality is a path in `Formula K'' n`{.Agda}.
 <!--zh-->
-对公式，同一个方阵由 `mapFo-comp` 陈述：沿方阵两条路线的结果 `mapFo g (mapFo f φ)` 与 `mapFo (λ k → g (f k)) φ`，是同一类型 `Formula K'' n` 中的路径。由于方阵在词项上已证，原子情形无需对词项另作论证：同余 `cong₂` 把两条词项路径提升为重建的原子之间的路径。
+**引理** (`mapFo-comp`{.Agda}) 给定同样的 `f`{.Agda}、`g`{.Agda} 与公式 `φ : Formula K n`{.Agda}，先沿 `f`{.Agda} 再沿 `g`{.Agda} 映射 `φ`{.Agda}，等于沿 `λ k → g (f k)`{.Agda} 一次映射 `φ`{.Agda}。这个相等是 `Formula K'' n`{.Agda} 中的路径。
 <!--ja-->
-論理式に対しては、同じ正方形が `mapFo-comp` によって述べられる。正方形の二つの経路、すなわち `mapFo g (mapFo f φ)` と `mapFo (λ k → g (f k)) φ` は、同じ型 `Formula K'' n` のパスである。正方形は項に対してすでに証明されているので、原子論理式の場合に項について新たな議論は要らない。合同 `cong₂` が二つの項のパスを、再構成された原子の間のパスへ持ち上げる。
+**補題** (`mapFo-comp`{.Agda}) 同じ `f`{.Agda}、`g`{.Agda} と論理式 `φ : Formula K n`{.Agda} に対し、`φ`{.Agda} を `f`{.Agda} に沿って写してから `g`{.Agda} に沿って写した論理式は、`λ k → g (f k)`{.Agda} に沿って一度写した論理式に等しい。この等しさは `Formula K'' n`{.Agda} のパスである。
 <!--/-->
 
 ```agda
 mapFo-comp : ∀ {ℓ ℓ' ℓ''} {K : Type ℓ} {K' : Type ℓ'} {K'' : Type ℓ''} {n}
              (f : K → K') (g : K' → K'') (φ : Formula K n)
            → mapFo g (mapFo f φ) ≡ mapFo (λ k → g (f k)) φ
+```
+
+<!--en-->
+In the figure, the three types are the formulas over `K`{.Agda}, `K'`{.Agda} and `K''`{.Agda} in the same context `n`{.Agda}. The upper map is `mapFo f`{.Agda}, the right map is `mapFo g`{.Agda}, and the diagonal map is `mapFo (λ k → g (f k))`{.Agda}, written $\mathsf{mapFo}\,(g \circ f)$. The lemma says that the two routes from the upper left type to the lower right type agree on every formula.
+<!--zh-->
+图中的三个类型是同一语境 `n`{.Agda} 中、常元域分别为 `K`{.Agda}、`K'`{.Agda}、`K''`{.Agda} 的公式。上方映射是 `mapFo f`{.Agda}，右侧映射是 `mapFo g`{.Agda}，对角映射是 `mapFo (λ k → g (f k))`{.Agda}，记作 $\mathsf{mapFo}\,(g \circ f)$。引理说的是，从左上角的类型到右下角的类型的两条路线在每个公式上一致。
+<!--ja-->
+図中の三つの型は、同じ文脈 `n`{.Agda} における、定数域がそれぞれ `K`{.Agda}、`K'`{.Agda}、`K''`{.Agda} の論理式の型である。上の写像は `mapFo f`{.Agda}、右の写像は `mapFo g`{.Agda}、対角線の写像は `mapFo (λ k → g (f k))`{.Agda} で、$\mathsf{mapFo}\,(g \circ f)$ と書く。補題は、左上の型から右下の型への二つの経路が、どの論理式でも一致することを述べる。
+<!--/-->
+
+<figure class="book-diagram type-comparison" id="fig-map-composition" aria-describedby="fig-map-composition-caption">
+<div class="diagram-framed type-comparison-panel">
+
+$$f : K \to K', \qquad g : K' \to K''$$
+
+<div class="factorization-stage">
+<svg viewBox="0 0 500 230" aria-hidden="true" focusable="false">
+<path class="diagram-map-line" d="M140 50 H295"/>
+<path class="diagram-map-tip" d="M286 45 L295 50 L286 55"/>
+<path class="diagram-map-line" d="M375 76 V160"/>
+<path class="diagram-map-tip" d="M370 151 L375 160 L380 151"/>
+<path class="diagram-map-line" d="M100 74 L300 177"/>
+<path class="diagram-map-tip" d="M288 179 L300 177 L293 167"/>
+</svg>
+<span class="factorization-label" style="left:14%;top:21.7%">$\mathsf{Formula}\;K\;n$</span>
+<span class="factorization-label" style="left:75%;top:21.7%">$\mathsf{Formula}\;K'\;n$</span>
+<span class="factorization-label" style="left:75%;top:82.6%">$\mathsf{Formula}\;K''\;n$</span>
+<span class="factorization-label" style="left:43%;top:10%">$\mathsf{mapFo}\;f$</span>
+<span class="factorization-label" style="left:28%;top:66%">$\mathsf{mapFo}\,(g \circ f)$</span>
+<span class="factorization-label" style="left:87%;top:52%">$\mathsf{mapFo}\;g$</span>
+</div>
+
+$$\mathsf{mapFo}\;g\;(\mathsf{mapFo}\;f\;\varphi) = \mathsf{mapFo}\,(g \circ f)\;\varphi$$
+
+</div>
+<figcaption id="fig-map-composition-caption">
+<!--en-->
+Mapping the constants of a formula along `f`{.Agda} and then along `g`{.Agda} gives the same formula as mapping them once along the composite
+<!--zh-->
+先沿 `f`{.Agda} 再沿 `g`{.Agda} 映射公式的常元，与沿复合函数一次映射，得到同一个公式
+<!--ja-->
+論理式の定数を `f`{.Agda} で写してから `g`{.Agda} で写しても、合成で一度に写しても、同じ論理式が得られる
+<!--/-->
+</figcaption>
+</figure>
+
+<!--en-->
+**Proof** By induction on `φ`{.Agda}. In an atomic formula both sides apply the same constructor to two terms, and `mapTm-comp`{.Agda} gives a path between the corresponding terms. `cong₂`{.Agda} combines the two paths into a path between the atomic formulas.
+<!--zh-->
+**证明** 对 `φ`{.Agda} 归纳。在原子公式中，两边对两个词项施加同一个构造子，`mapTm-comp`{.Agda} 给出对应词项之间的路径，`cong₂`{.Agda} 把这两条路径合成原子公式之间的路径。
+<!--ja-->
+**証明** `φ`{.Agda} についての帰納法による。原子論理式では、両辺は同じ構成子を二つの項に適用したものであり、`mapTm-comp`{.Agda} が対応する項の間のパスを与える。`cong₂`{.Agda} がこの二つのパスを原子論理式の間のパスにまとめる。
+<!--/-->
+
+```agda
 mapFo-comp f g (t ∈̇ u)  = cong₂ _∈̇_ (mapTm-comp f g t) (mapTm-comp f g u)
 mapFo-comp f g (t ≐ u)  = cong₂ _≐_ (mapTm-comp f g t) (mapTm-comp f g u)
 ```
 
 <!--en-->
-Structural recursion propagates the square through the connectives: each subformula carries its own instance, and congruence rebuilds the connective on the two subformula paths. Falsity `⊥̇` contains neither constants nor subformulas, so both routes compute to the same formula and the case is `refl`.
+For a connective, the induction hypothesis gives a path for each subformula, and `cong₂`{.Agda} rebuilds the connective on both. Falsity contains no constant, so both sides are `⊥̇`{.Agda} and the case is `refl`{.Agda}.
 <!--zh-->
-结构递归使方阵穿过联结词：每个子公式各携带方阵的一个实例，同余在两条子公式路径上重建联结词。假 `⊥̇` 既不含常元也不含子公式，两条路线都计算为同一公式，该情形就是 `refl`。
+对联结词，归纳假设给出每个子公式的路径，`cong₂`{.Agda} 在两者之上重建联结词。假不含常元，两边都是 `⊥̇`{.Agda}，该情形就是 `refl`{.Agda}。
 <!--ja-->
-構造的な再帰によって正方形は論理結合子を通り抜ける。各部分式が正方形の自らのインスタンスを持ち、合同が二つの部分式のパスの上で結合子を再構成する。偽 `⊥̇` は定数も部分式も含まないため、両経路は同じ論理式まで計算され、この場合は `refl` である。
+結合子では、帰納法の仮定が各部分式のパスを与え、`cong₂`{.Agda} がその上で結合子を組み直す。偽は定数を含まないので両辺とも `⊥̇`{.Agda} であり、この場合は `refl`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -172,37 +247,41 @@ mapFo-comp f g (φ ∧̇ ψ)  = cong₂ _∧̇_ (mapFo-comp f g φ) (mapFo-comp 
 mapFo-comp f g (φ ∨̇ ψ)  = cong₂ _∨̇_ (mapFo-comp f g φ) (mapFo-comp f g ψ)
 mapFo-comp f g (φ ⇒̇ ψ)  = cong₂ _⇒̇_ (mapFo-comp f g φ) (mapFo-comp f g ψ)
 mapFo-comp f g ⊥̇        = refl
-mapFo-comp f g (∃̇ φ)    = cong ∃̇_ (mapFo-comp f g φ)
 ```
 
 <!--en-->
-The quantifier cases close the induction: a prefix quantifier applies to one subformula, while the bounded forms `∀̇∈` and `∃̇∈` pair a term with a body and use both the term path and the body path. Since every constructor of `Formula` is covered, the composition square commutes for every formula. This functoriality is a purely syntactic fact, available wherever later chapters need to collapse an intermediate constant domain.
+For a quantifier, `cong`{.Agda} carries the path for the body under the quantifier. A bounded quantifier also has a term, and `cong₂`{.Agda} combines the term path from `mapTm-comp`{.Agda} with the path for the body. Thus the two routes in the triangle agree on every formula.
 <!--zh-->
-量词情形结束归纳：前缀量词只作用于一个子公式，而有界形式 `∀̇∈` 与 `∃̇∈` 把词项与主体配对，同时用到词项路径与主体路径。由于 `Formula` 的每个构造子都已覆盖，复合法则方阵对每个公式成立。这条函子性是纯语法的事实，后续各章凡需消去中间常元域，皆可取用。
+对量词，`cong`{.Agda} 把量词体的路径带到量词之下。有界量词还有一个词项，`cong₂`{.Agda} 把 `mapTm-comp`{.Agda} 给出的词项路径与量词体的路径合在一起。因此三角形中的两条路线在每个公式上一致。
 <!--ja-->
-量化子の場合で帰納が閉じる。前置量化子は一つの部分式に作用し、有界形式 `∀̇∈` と `∃̇∈` は項と本体を対にするので、項のパスと本体のパスの両方が使われる。`Formula` のすべての構成子が扱われたため、合成の正方形はすべての論理式で可換になる。この関手性は純粋に構文的な事実であり、後の章が中間の定数域を消去する必要が生じたときはいつでも利用できる。
+量化子では、`cong`{.Agda} が本体のパスを量化子の下へ運ぶ。有界量化子には項もあり、`cong₂`{.Agda} が `mapTm-comp`{.Agda} による項のパスと本体のパスを組み合わせる。したがって三角形の二つの経路は、どの論理式でも一致する。
 <!--/-->
 
 ```agda
+mapFo-comp f g (∃̇ φ)    = cong ∃̇_ (mapFo-comp f g φ)
 mapFo-comp f g (∀̇ φ)    = cong ∀̇_ (mapFo-comp f g φ)
 mapFo-comp f g (∀̇∈ t φ) = cong₂ ∀̇∈ (mapTm-comp f g t) (mapFo-comp f g φ)
 mapFo-comp f g (∃̇∈ t φ) = cong₂ ∃̇∈ (mapTm-comp f g t) (mapFo-comp f g φ)
 ```
 
 <!--en-->
-The most frequently used instance of the map enters a constant domain from **no** constants. The syntax chapter introduced the **parameter-free formulas**, whose constant domain is the empty type; like sentences they have no separate name, and the type `Formula (⊥* {ℓ}) n` expresses the full definition: a formula of this type contains no constant nodes at all, but may still use any of its `n` available free-variable slots. Relabelling into a type `K` requires a function `⊥* → K`, and the empty type is exactly the type for which such a function exists uniquely, with no case to define: there is no constant to send anywhere. This is what the eliminator `⊥*-rec` provides, and relabelling along it maps parameter-free formulas into formulas over any domain.
-<!--zh-->
-这个映射最常用的实例从**没有**常元的域进入常元域。语法章介绍过**无参公式**，其常元域是空类型；类型 `Formula (⊥* {ℓ}) n` 已把定义说尽：这种类型的公式根本不含常元节点，但仍可使用其 `n` 个自由变元槽位中的任意一些。要改名进入类型 `K`，需要一个函数 `⊥* → K`，而空型正是这种函数唯一存在、且无需定义任何分支的类型：没有任何常元需要送往别处。这正是消去子 `⊥*-rec` 所提供的；沿它改名，就把无参公式映入任意常元域上的公式。
-<!--ja-->
-この写像のよく使われる例は、定数を**一切持たない**定数域から任意の定数域への移行である。**無パラメータ論理式**の定数域は空型であり、型 `Formula (⊥* {ℓ}) n` がその条件を表す。この型の論理式には定数の節がまったく現れないが、`n` 個の自由変数のスロットはどれでも使える。型 `K` への改名には関数 `⊥* → K` が必要であるが、空型はまさにそのような関数が唯一つ、定義すべき場合分けもなく存在する型である。どこにも送るべき定数がないからである。これを提供するのが除去子 `⊥*-rec` であり、これに沿って定数を改名すると、無パラメータ論理式を任意の定数域上の論理式へ写せる。
-<!--/-->
+## Parameter-free formulas
 
-<!--en-->
-`embed` is exactly `mapFo ⊥*-rec`: the unique function `⊥* → K` from the empty constant alphabet is used as the relabelling, so every constant position, of which there are none, is sent somewhere. What changes is the constant domain alone: the free-variable context of length `n` and the binders are untouched, so `embed` neither closes the formula nor supplies an environment for its variables.
+A parameter-free formula has the empty constant domain `⊥*`{.Agda}: it may use its variable positions but contains no constant. To read it among the formulas over a constant domain `K`{.Agda}, we map it along a function `⊥* → K`{.Agda}. Such a function needs no case at all, since `⊥*`{.Agda} has no elements, and the eliminator `⊥*-rec`{.Agda} supplies it.
+
+**Definition** (`embed`{.Agda}) For a parameter-free formula `φ : Formula (⊥* {ℓ}) n`{.Agda}, define `embed φ : Formula K n`{.Agda} by mapping `φ`{.Agda} along `⊥*-rec`{.Agda}.
 <!--zh-->
-`embed` 正是 `mapFo ⊥*-rec`：从空常元字母表出发的函数 `⊥* → K` 是唯一的，直接取它作改名，于是所有常元位置 (其实一个也没有) 都被送往某处。改变的只是常元域：长度为 `n` 的自由变元上下文与约束子都不变，因此 `embed` 既不封闭公式，也不为其中的变元提供环境。
+## 无参公式
+
+无参公式的常元域是空类型 `⊥*`{.Agda}：它可以使用变元位置，但不含常元。要把它放到常元域 `K`{.Agda} 上的公式之中，就沿一个函数 `⊥* → K`{.Agda} 映射它。由于 `⊥*`{.Agda} 没有元素，这样的函数无需任何分支，消去子 `⊥*-rec`{.Agda} 就提供了它。
+
+**定义** (`embed`{.Agda}) 给定无参公式 `φ : Formula (⊥* {ℓ}) n`{.Agda}，沿 `⊥*-rec`{.Agda} 映射 `φ`{.Agda}，定义 `embed φ : Formula K n`{.Agda}。
 <!--ja-->
-`embed` はまさに `mapFo ⊥*-rec` である。空の定数アルファベットからの関数 `⊥* → K` は唯一なので、それをそのまま改名に用いる。するとすべての定数の位置 (実際には一つもない) がどこかに送られる。変わるのは定数域だけである。長さ `n` の自由変数の文脈と束縛子はそのままなので、`embed` は論理式を閉じたり変数への環境を与えたりするものではない。
+## パラメータを持たない論理式
+
+パラメータを持たない論理式の定数域は空型 `⊥*`{.Agda} である。変数位置は使えるが、定数は含まない。これを定数域 `K`{.Agda} の上の論理式の中で読むには、関数 `⊥* → K`{.Agda} に沿って写せばよい。`⊥*`{.Agda} には元がないので、そのような関数には場合分けが一つも要らず、除去子 `⊥*-rec`{.Agda} がそれを与える。
+
+**定義** (`embed`{.Agda}) パラメータを持たない論理式 `φ : Formula (⊥* {ℓ}) n`{.Agda} に対し、`φ`{.Agda} を `⊥*-rec`{.Agda} に沿って写して `embed φ : Formula K n`{.Agda} を定める。
 <!--/-->
 
 ```agda
@@ -211,15 +290,21 @@ embed = mapFo ⊥*-rec
 ```
 
 <!--en-->
+The image still contains no constant, and its context is still `n`{.Agda}. So `embed`{.Agda} neither closes the formula nor assigns values to its variables; it changes only the constant domain in the type of the formula.
+
 ## Recap
 
-`mapTm` and `mapFo` express the syntax-level action of a map of constant domains: constants are relabelled, variables, binders and [arities]{.term-ref #arity} are untouched. `mapFo-comp` proves this action is functorial under composition, and `embed` is the parameter-free instance, the basis for later constant relabelling and parameter abstraction.
+A function between constant domains maps a term or formula by replacing each constant `con k`{.Agda} with `con (f k)`{.Agda}; variables, connectives, quantifiers and the context stay as they were. Mapping along two functions in turn is mapping once along their composite. A parameter-free formula maps into every constant domain along the eliminator of the empty type, and the result still contains no constant. These operations change only how a formula is written: whether a mapped formula says what the original says has not yet been asked. The next chapter keeps the constants fixed and moves the variables.
 <!--zh-->
+像仍然不含常元，语境仍是 `n`{.Agda}。所以 `embed`{.Agda} 既不封闭公式，也不给变元赋值；它只改变公式类型中的常元域。
+
 ## 小结
 
-`mapTm` 与 `mapFo` 表达常元域映射在语法层面的作用：常元被改名，变元、约束子与[元数]{.term-ref #arity}均不变。`mapFo-comp` 证明该作用对复合是函子性的；`embed` 是无参实例，是后续常元改名与参数抽象的基础。
+常元域之间的函数映射词项或公式时，把每个常元 `con k`{.Agda} 换成 `con (f k)`{.Agda}，变元、联结词、量词与语境都保持原样。先后沿两个函数映射，等于沿它们的复合一次映射。无参公式沿空类型的消去子映入任意常元域，结果仍不含常元。这些操作只改变公式的写法；映射后的公式与原公式是否说的是同一件事，还没有讨论。下一章保持常元不动，转而移动变元。
 <!--ja-->
+像もやはり定数を含まず、文脈も `n`{.Agda} のままである。したがって `embed`{.Agda} は論理式を閉じることも、変数に値を割り当てることもしない。変えるのは論理式の型に現れる定数域だけである。
+
 ## まとめ
 
-`mapTm` と `mapFo` は、定数域の写像が構文の水準で行う作用を表す。定数は改名され、変数・束縛子・[アリティ]{.term-ref #arity}はそのままである。`mapFo-comp` はこの作用が合成に関して関手的であることを証明し、`embed` は無パラメータの場合の例で、後の定数の改名とパラメータ抽象化の基礎になる。
+定数域の間の関数は、各定数 `con k`{.Agda} を `con (f k)`{.Agda} に置き換えることで項と論理式を写す。変数、結合子、量化子、文脈はそのまま残る。二つの関数に沿って順に写すことは、その合成に沿って一度写すことに等しい。パラメータを持たない論理式は空型の除去子に沿って任意の定数域へ写り、その結果も定数を含まない。これらの操作が変えるのは論理式の書き方だけであり、写された論理式が元の論理式と同じことを述べるかどうかは、まだ問うていない。次章では定数を固定し、変数を動かす。
 <!--/-->

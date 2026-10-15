@@ -26,59 +26,33 @@ import FOL.Semantics
 
 <!--en-->
 
-A first-order formula carries constant symbols from some domain `K`, but the symbols themselves are inert: only the interpretation function decides what they denote. This chapter studies what happens when a function `f : K → K'` renames every constant symbol, an action written `mapFo f`. Two questions are answered. First, does the meaning survive the renaming, in the precise sense that satisfaction under `ι` after renaming coincides with satisfaction under the composite interpretation `ι ∘ f` before renaming? Second, does the syntactic classification of a formula in the Lévy hierarchy survive, so that the Δ₀ witness, and more generally the Σₙ/Πₙ witness, can be transported along `f`? Both answers are yes, and both proofs are structural, mirroring the constructors of the syntax.
+Mapping the constants of a formula along a function `f : K → K'`{.Agda} relabels it: `mapFo f`{.Agda} turns each constant `con k`{.Agda} into `con (f k)`{.Agda}. Variables, connectives and quantifiers stay in place. This changes how the formula is written. Does it change what the formula says? Let `ι : K' → S`{.Agda} interpret the new constants. The relabelled formula is read under `ι`{.Agda}. The original formula can be read under the composite `λ k → ι (f k)`{.Agda}, which gives each old constant the value of its new name. Do the two readings give the same truth value? Relabelling also leaves every quantifier where it was. Does a formula then keep its class in the Lévy hierarchy?
+
+Both answers are yes. We first show that term evaluation and satisfaction commute with relabelling, and derive the case of parameter-free formulas. We then carry the witnesses of the Lévy hierarchy along `f`{.Agda}. Both proofs follow the constructors of the syntax.
 <!--zh-->
 
-一阶公式携带着来自某个常元域 `K` 的常元符号，但符号本身是惰性的：决定它们所指的只有解释函数。本章研究当一个函数 `f : K → K'` 改写每个常元符号时会发生什么，这一作用记作 `mapFo f`。这里回答两个问题。其一，含义是否在改名后幸存，精确地说：改名后在 `ι` 下的满足，是否等同于改名前在复合解释 `ι ∘ f` 下的满足？其二，公式在 Lévy 层谱中的语法分类是否幸存，即 Δ₀ 见证以及更一般的 Σₙ/Πₙ 见证能否沿 `f` 搬运？两个答案都是肯定的，而且两个证明都是结构性的，与语法的构造子一一对应。
+沿函数 `f : K → K'`{.Agda} 映射公式中的常元，就是为公式改名：`mapFo f`{.Agda} 把每个常元 `con k`{.Agda} 变为 `con (f k)`{.Agda}，变元、联结词与量词都留在原处。这改变了公式的写法。公式所说的内容是否也随之改变？用 `ι : K' → S`{.Agda} 解释新的常元，改名后的公式就在 `ι`{.Agda} 下读；原公式则可以在复合解释 `λ k → ι (f k)`{.Agda} 下读，它给每个旧常元以其新名字的值。两种读法给出同一个真值吗？此外，常元改名让每个量词留在原处。那么公式在 Lévy 层谱中的分类是否保持不变？
+
+两个答案都是肯定的。我们先证明词项求值与满足关系都与常元改名可交换，并由此得到无参公式的情形，再沿 `f`{.Agda} 搬运 Lévy 层谱的见证。两个证明都沿语法的构造子进行。
 <!--ja-->
 
-一階の論理式はある定数域 `K` からの定数記号を運ぶが、記号そのものは不活性である。記号が何を指すかを決めるのは解釈関数だけである。この章では、関数 `f : K → K'` がすべての定数記号を改名するとき何が起こるかを調べる。この作用は `mapFo f` と書かれる。ここで答える問いは二つである。第一に、改名後の `ι` の下での充足が、改名前の合成解釈 `ι ∘ f` の下での充足と一致するという精密な意味で、意味は改名を生き延びるのか。第二に、Lévy 階層における論理式の構文的分類は生き延びるのか、すなわち Δ₀ の証人、より一般に Σₙ/Πₙ の証人は `f` に沿って運べるのか。答えはいずれも「はい」であり、両方の証明は構文の構成子に対応する構成的なものである。
+論理式の定数を関数 `f : K → K'`{.Agda} に沿って写すことは、論理式を改名することである。`mapFo f`{.Agda} は各定数 `con k`{.Agda} を `con (f k)`{.Agda} に変え、変数・結合子・量化子はその場に残す。これは論理式の書き方を変える。では、論理式が述べる内容も変わるだろうか。新しい定数を `ι : K' → S`{.Agda} で解釈する。改名した論理式は `ι`{.Agda} のもとで読まれる。元の論理式は合成した解釈 `λ k → ι (f k)`{.Agda} のもとで読める。この解釈は、古い定数にその新しい名前の値を与える。二つの読み方は同じ真理値を与えるだろうか。また、改名はすべての量化子を元の位置に残す。それなら論理式の Lévy 階層での分類も保たれるだろうか。
+
+答えはどちらも肯定的である。まず、項の評価と充足関係が改名と可換であることを示し、無パラメータ論理式の場合を導く。次に Lévy 階層の証拠を `f`{.Agda} に沿って運ぶ。どちらの証明も構文の構成子に沿って進む。
 <!--/-->
 
 <!--en-->
-Take a formula over a constant domain `K` and rename its constants along a function `f : K → K'`. What the formula says then depends on which interpretation reads it: the target interpretation `ι : K' → S`, applied to the renamed formula, or the composite `ι ∘ f`, applied to the original. The semantic half of this chapter asks whether these two readings always agree, and the syntactic half asks whether a formula's classification in the Lévy hierarchy survives the renaming. Both are proved by structural induction, mirroring the constructors of the syntax.
+## Satisfaction under relabelling
+
+Fix a [structure]{.term-ref #structure} `𝒮`{.Agda} whose relations take values in a type `Ω`{.Agda}, and a truth-value object `𝒯`{.Agda} over its carrier `S`{.Agda}. The book has two truth-value objects over a carrier. [stableTruth](FOL.ZFStructure.html#stableTruth){.Agda} gives the [stable reading]{.term-ref #stable-reading}, in which the book states set theory; [sheafTruth](FOL.ZFStructure.html#sheafTruth){.Agda} gives the strong form of the same propositions that constructions provide. The results below are proved for an arbitrary `𝒯`{.Agda}, so they hold for both.
 <!--zh-->
-取一个定义在常元域 `K` 上的公式，沿函数 `f : K → K'` 改名它的常元。这个公式说什么，取决于哪个解释来读它：是目标解释 `ι : K' → S` 作用于改名后的公式，还是复合解释 `ι ∘ f` 作用于原公式。本章的语义一半问这两种读法是否总是一致，语法一半问公式在 Lévy 层谱中的分类是否在改名下幸存。两个答案都由结构归纳给出，与语法的构造子一一对应。
+## 常元改名下的满足关系
+
+固定一个关系取值于类型 `Ω`{.Agda} 的[结构]{.term-ref #structure} `𝒮`{.Agda}，以及其载体 `S`{.Agda} 上的真值对象 `𝒯`{.Agda}。本书在载体上用到两个真值对象：[stableTruth](FOL.ZFStructure.html#stableTruth){.Agda} 给出[稳定读法]{.term-ref #stable-reading}，本书用它陈述集合论；[sheafTruth](FOL.ZFStructure.html#sheafTruth){.Agda} 给出构造所提供的、同一些命题的强形式。下面的结果对任意 `𝒯`{.Agda} 证明，所以对两者都成立。
 <!--ja-->
-定数域 `K` 上の論理式を取り、その定数を関数 `f : K → K'` に沿って改名してみる。論理式が何を述べるかは、どの解釈がそれを読むかで決まる。目標の解釈 `ι : K' → S` を改名後の論理式に適用するか、合成 `ι ∘ f` を元の論理式に適用するかである。本章の意味論的な半分は、この二つの読み方が常に一致するかを問い、構文論的な半分は、Lévy 階層における論理式の分類が改名を生き延びるかを問う。いずれも構文の構成子に対応する構造帰納法で示される。
-<!--/-->
+## 定数の改名の下での充足関係
 
-<!--en-->
-The action under study is written `mapTm f` on terms and `mapFo f` on formulas: a function `f : K → K'` relabels each constant `con k` to `con (f k)` and leaves every variable untouched. Because it acts on constants only, every connective and every quantifier, bounded or unbounded, keeps its exact position, which is the reason the Lévy classification should survive. The classification itself is given by inductive witnesses: an inhabitant of `Δ₀ φ` is explicit data certifying that every quantifier in `φ` is bounded, one constructor per permitted shape, and `Σₙ k φ` and `Πₙ k φ` record the alternating unbounded blocks.
-<!--zh-->
-被研究的作用在词项上记作 `mapTm f`，在公式上记作 `mapFo f`：函数 `f : K → K'` 把每个常元 `con k` 改名为 `con (f k)`，并让每个变元原样不动。由于它只作用于常元，每个联结词与每个量词 (无论有界与否) 都保持原位，这正是 Lévy 分类应当幸存的原因。分类本身以归纳见证给出：`Δ₀ φ` 的一个元素是显式数据，证明 `φ` 中每个量词都有界，每个获准的形状对应一个构造子；`Σₙ k φ` 与 `Πₙ k φ` 则记录交替的无界块。
-<!--ja-->
-問題の作用は、項には `mapTm f`、論理式には `mapFo f` と書かれる。関数 `f : K → K'` は各定数 `con k` を `con (f k)` へ改名し、変数はそのまま残す。定数にだけ作用するため、すべての結合子とすべての量化子 (有界かどうかにかかわらず) は元の位置を保ち、これが Lévy 分類が生き延びるはずだと期待できる理由である。分類そのものは帰納的な証人で与えられる。`Δ₀ φ` の元は `φ` のすべての量化子が有界であることを証明する明示的なデータであり、許容される形ごとに一つの構成子を持ち、`Σₙ k φ` と `Πₙ k φ` は交互に現れる非有界の列を記録する。
-<!--/-->
-
-<!--en-->
-On the semantic side, a structure `𝒮` with carrier `S`, together with a truth-value object for its truth values, reads a formula over `K` through an interpretation `ι : K → S`, yielding a satisfaction relation `_⊨_` and term evaluation `⟦_⟧`. The two readings to be compared therefore share the same syntax but differ in interpretation, and the proofs below keep them apart by carrying both side by side.
-<!--zh-->
-在语义一侧，带载体 `S` 的结构 `𝒮` 连同其真值所用的真值对象，经解释 `ι : K → S` 来读 `K` 上的公式，得到满足关系 `_⊨_` 与词项求值 `⟦_⟧`。因此待比较的两种读法共享同一语法，差别只在解释；下面的证明让二者并排出现，以保持区分。
-<!--ja-->
-意味論の側では、台 `S` を持つ構造 `𝒮` が、その真理値のための真理値対象とともに、解釈 `ι : K → S` を通して `K` 上の論理式を読み、充足関係 `_⊨_` と項の評価 `⟦_⟧` を与える。したがって比較すべき二つの読み方は同じ構文を共有し、解釈だけが異なる。以下の証明では、両者を並行して扱いながら区別を保つ。
-<!--/-->
-
-<!--en-->
-## Meaning level
-
-Renaming constants is a purely syntactic operation, so one must check that it does not disturb meaning. The precise statement is a commutation: for any map of constant domains `f : K → K'` and any interpretation `ι : K' → S` of the target domain, evaluating a relabelled formula under `ι` gives the same proposition as evaluating the original formula under the composite interpretation `ι ∘ f`. The proof runs by structural induction, with the base case supplied by term evaluation and the congruence of the logical operations doing the rest.
-<!--zh-->
-## 含义层面
-
-常元改名是纯语法操作，因此必须检查它不扰动含义。精确的陈述是一条交换律：对任意常元域映射 `f : K → K'` 与目标域的任意解释 `ι : K' → S`，改名后的公式在 `ι` 下的求值，与原公式在复合解释 `ι ∘ f` 下的求值给出相同的命题。证明按结构归纳进行：基底情形由词项求值提供，其余由逻辑运算的同余性完成。
-<!--ja-->
-## 意味の水準
-
-定数の改名は純粋に構文的な操作なので、意味を乱さないことを確認しなければならない。正確な主張は可換性である。任意の定数域の写像 `f : K → K'` と対象域の任意の解釈 `ι : K' → S` に対し、改名後の論理式を `ι` の下で評価した命題は、元の論理式を合成解釈 `ι ∘ f` の下で評価した命題と一致する。証明は構造帰納法で進み、基底の場合は項の評価が担い、残りは論理演算の合同性が担う。
-<!--/-->
-
-<!--en-->
-Fix a ZF structure `𝒮` with domain `S` whose truth values lie in a type `Ω`{.Agda} and are read through a truth-value object `𝒯`{.Agda} over `S`, a relabelling `f : K → K'`, and an interpretation `ι : K' → S` of the target domain. The book uses two truth-value objects: `stableTruth` gives the [stable reading]{.term-ref #stable-reading}, the logic in which the book states set theory, and `sheafTruth` gives the strong form that constructions provide; everything below holds for both. The composite `ι ∘ f` is an equally good interpretation of the source domain, so we have two readings of the same formulas: the renamed formula under `ι`, and the original under `ι ∘ f`. The commutation problem is whether these readings give equal propositions.
-<!--zh-->
-固定一个论域为 `S`、真值取自类型 `Ω`{.Agda} 并经 `S` 上的真值对象 `𝒯`{.Agda} 来读的 ZF 结构 `𝒮`、一个改名 `f : K → K'`，以及目标域的解释 `ι : K' → S`。本书用到两个真值对象：`stableTruth` 给出[稳定读法]{.term-ref #stable-reading}，即本书陈述集合论所用的逻辑；`sheafTruth` 给出构造所提供的强形式。下文对两者都成立。复合 `ι ∘ f` 同样是源域的一个合格解释，于是同一批公式有了两种读法：改名后的公式在 `ι` 下，原公式在 `ι ∘ f` 下。交换问题就是问这两种读法是否给出相等的命题。
-<!--ja-->
-台 `S` をもち、真理値が型 `Ω`{.Agda} にあって `S` の上の真理値対象 `𝒯`{.Agda} を通して読まれる ZF 構造 `𝒮`、改名 `f : K → K'`、そして対象域の解釈 `ι : K' → S` を固定する。本書は真理値対象を二つ使う。`stableTruth` は本書が集合論を述べる論理である[安定な読み方]{.term-ref #stable-reading}を与え、`sheafTruth` は構成が与える強い形を与える。以下は両方について成り立つ。合成 `ι ∘ f` は源の域の正当な解釈でもあるので、同じ論理式に二つの読み方が得られる。改名後の論理式を `ι` の下で読むか、元の論理式を `ι ∘ f` の下で読むかである。可換の問題とは、この二つの読み方が等しい命題を与えるかを問うことである。
+関係が型 `Ω`{.Agda} に値をとる[構造]{.term-ref #structure} `𝒮`{.Agda} と、その台 `S`{.Agda} の上の真理値対象 `𝒯`{.Agda} を固定する。本書は台の上の真理値対象を二つ使う。[stableTruth](FOL.ZFStructure.html#stableTruth){.Agda} は本書が集合論を述べる[安定な読み方]{.term-ref #stable-reading}を与え、[sheafTruth](FOL.ZFStructure.html#sheafTruth){.Agda} は構成が与える、同じ命題の強い形を与える。以下の結果は任意の `𝒯`{.Agda} について証明するので、どちらについても成り立つ。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -90,6 +64,14 @@ module _ {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+We open the structure, so that `S`{.Agda}, `∈ˢ`{.Agda} and `≈ˢ`{.Agda} can be used directly. As in the semantics chapter, `T`{.Agda} stands for the operations of `𝒯`{.Agda}. The submodule `At`{.Agda} of the semantics gives term evaluation and satisfaction for a constant domain and a constant interpretation.
+<!--zh-->
+我们打开这个结构，以便直接使用 `S`{.Agda}、`∈ˢ`{.Agda} 与 `≈ˢ`{.Agda}，并像语义一章那样把 `𝒯`{.Agda} 的运算记作 `T`{.Agda}。语义一章的子模块 `At`{.Agda} 对给定的常元域与常元解释给出词项求值与满足关系。
+<!--ja-->
+構造を開いて `S`{.Agda}、`∈ˢ`{.Agda}、`≈ˢ`{.Agda} を直接使えるようにし、意味論の章と同じく `𝒯`{.Agda} の演算を `T`{.Agda} と書く。意味論の章の部分モジュール `At`{.Agda} は、定数域と定数解釈に対して項の評価と充足関係を与える。
+<!--/-->
+
 ```agda
   open ZFStructure 𝒮
   private module T = TruthValues 𝒯
@@ -97,11 +79,11 @@ module _ {ℓ ℓΩ ℓT} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ Ω)
 ```
 
 <!--en-->
-The fields of `𝒯` are used qualified through the private name `T`, as in `T._∧_` and `T.∃[_]`. The module `At`{.Agda} of the semantics turns a constant domain and an interpretation of it into a satisfaction relation. The inner module below fixes the relabelling `f` and the target interpretation `ι`, and opens `At`{.Agda} twice. With the domain `K'` and the interpretation `ι` it gives the reading of renamed formulas, written `_⊨_`{.Agda}. With the domain `K` and the composite interpretation `λ k → ι (f k)` it gives the reading of the original formulas, written `_⊨∘_`{.Agda}.
+The first inner module fixes a relabelling `f : K → K'`{.Agda} and an interpretation `ι : K' → S`{.Agda} of the new constants.
 <!--zh-->
-`𝒯` 的字段经私有名字 `T` 限定地使用，如 `T._∧_` 与 `T.∃[_]`。语义章的模块 `At`{.Agda} 把常元域及其解释变成满足关系。下面的内层模块固定改名 `f` 与目标解释 `ι`，并打开 `At`{.Agda} 两次：用常元域 `K'` 与解释 `ι` 得到改名后公式的读法，记作 `_⊨_`{.Agda}；用常元域 `K` 与复合解释 `λ k → ι (f k)` 得到原公式的读法，记作 `_⊨∘_`{.Agda}。
+第一个内层模块固定一个常元改名 `f : K → K'`{.Agda}，以及新常元的解释 `ι : K' → S`{.Agda}。
 <!--ja-->
-`𝒯` のフィールドは非公開の名前 `T` を通して修飾して使い、`T._∧_` や `T.∃[_]` のように書く。意味論の章のモジュール `At`{.Agda} は、定数域とその解釈から充足関係を作る。次の内側のモジュールは改名 `f` と対象の解釈 `ι` を固定し、`At`{.Agda} を二度開く。定数域 `K'` と解釈 `ι` からは改名後の論理式の読み方が得られ、`_⊨_`{.Agda} と書く。定数域 `K` と合成解釈 `λ k → ι (f k)` からは元の論理式の読み方が得られ、`_⊨∘_`{.Agda} と書く。
+一つ目の内側のモジュールは、改名 `f : K → K'`{.Agda} と、新しい定数の解釈 `ι : K' → S`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -113,11 +95,17 @@ The fields of `𝒯` are used qualified through the private name `T`, as in `T._
 <div class="submodule-fold-content">
 
 <!--en-->
-The atomic case already shows why the two readings must agree. Consider the formula `t ∈̇ u`: the first reading evaluates it as `⟦ mapTm f t ⟧ γ ∈ˢ ⟦ mapTm f u ⟧ γ`, the second as `⟦ t ⟧∘ γ ∈ˢ ⟦ u ⟧∘ γ`. The term lemma `⟦⟧-map` gives `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ` for every term, and both of its cases hold by `refl`: a relabelled constant `con (f k)` evaluates to `ι (f k)`, which is exactly what the composite reading computes, and a variable ignores constants altogether.
+Opening `At`{.Agda} at `K'`{.Agda} and `ι`{.Agda} gives the reading of relabelled formulas: satisfaction `_⊨_`{.Agda} and term evaluation `⟦_⟧`{.Agda}. Opening it at `K`{.Agda} and the composite `λ k → ι (f k)`{.Agda} gives the reading of the original formulas. Both openings supply the same names, so we rename the second pair to `_⊨∘_`{.Agda} and `⟦_⟧∘`{.Agda}; the circle recalls the composite.
+
+**Lemma** (`⟦⟧-map`{.Agda}) For a term `t : Term K n`{.Agda} and an environment `γ : Vec S n`{.Agda}, the relabelled term has under `ι`{.Agda} the value that `t`{.Agda} has under the composite: `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda}. Both cases hold by `refl`{.Agda}. The constant `con k`{.Agda} becomes `con (f k)`{.Agda}, whose value under `ι`{.Agda} is `ι (f k)`{.Agda}, the value of `con k`{.Agda} under the composite. A variable is unchanged, and both readings look it up in `γ`{.Agda}.
 <!--zh-->
-原子情形已经显示了两种读法为何必须一致。考虑公式 `t ∈̇ u`：第一种读法把它求值为 `⟦ mapTm f t ⟧ γ ∈ˢ ⟦ mapTm f u ⟧ γ`，第二种读法求值为 `⟦ t ⟧∘ γ ∈ˢ ⟦ u ⟧∘ γ`。词项引理 `⟦⟧-map` 对每个词项给出 `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`，其两种情形都由 `refl` 成立：改名后的常元 `con (f k)` 求值为 `ι (f k)`，这正是复合读法所计算的；而变元完全不涉及常元。
+在 `K'`{.Agda} 与 `ι`{.Agda} 处打开 `At`{.Agda}，得到改名后公式的读法：满足关系 `_⊨_`{.Agda} 与词项求值 `⟦_⟧`{.Agda}。在 `K`{.Agda} 与复合解释 `λ k → ι (f k)`{.Agda} 处打开它，得到原公式的读法。两次打开给出同样的名字，所以把第二对改名为 `_⊨∘_`{.Agda} 与 `⟦_⟧∘`{.Agda}，圆圈提示复合。
+
+**引理** (`⟦⟧-map`{.Agda}) 给定词项 `t : Term K n`{.Agda} 与环境 `γ : Vec S n`{.Agda}，改名后的词项在 `ι`{.Agda} 下的值，等于 `t`{.Agda} 在复合解释下的值：`⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda}。两种情形都由 `refl`{.Agda} 成立。常元 `con k`{.Agda} 变为 `con (f k)`{.Agda}，它在 `ι`{.Agda} 下的值是 `ι (f k)`{.Agda}，正是 `con k`{.Agda} 在复合解释下的值。变元保持不变，两种读法都在 `γ`{.Agda} 中查找它的值。
 <!--ja-->
-原子論理式の場合が、二つの読み方がなぜ一致しなければならないかをすでに示している。論理式 `t ∈̇ u` を考えると、第一の読み方はこれを `⟦ mapTm f t ⟧ γ ∈ˢ ⟦ mapTm f u ⟧ γ` と評価し、第二の読み方は `⟦ t ⟧∘ γ ∈ˢ ⟦ u ⟧∘ γ` と評価する。項の補題 `⟦⟧-map` はすべての項に対して `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ` を与え、その二つの場合はどちらも `refl` で成立する。改名された定数 `con (f k)` の評価値は `ι (f k)` であり、これは合成の読み方が計算するものそのものだからである。変数は定数にまったく関与しない。
+`At`{.Agda} を `K'`{.Agda} と `ι`{.Agda} で開くと、改名した論理式の読み方、すなわち充足関係 `_⊨_`{.Agda} と項の評価 `⟦_⟧`{.Agda} が得られる。`K`{.Agda} と合成した解釈 `λ k → ι (f k)`{.Agda} で開くと、元の論理式の読み方が得られる。二度開くと同じ名前が二組できるので、二組目を `_⊨∘_`{.Agda} と `⟦_⟧∘`{.Agda} に改名する。丸印は合成を表す。
+
+**補題** (`⟦⟧-map`{.Agda}) 項 `t : Term K n`{.Agda} と環境 `γ : Vec S n`{.Agda} に対し、改名した項の `ι`{.Agda} のもとでの値は、`t`{.Agda} の合成した解釈のもとでの値に等しい。すなわち `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda} である。二つの場合はどちらも `refl`{.Agda} で成り立つ。定数 `con k`{.Agda} は `con (f k)`{.Agda} になり、その `ι`{.Agda} のもとでの値 `ι (f k)`{.Agda} は、合成した解釈のもとでの `con k`{.Agda} の値である。変数は変わらず、どちらの読み方もその値を `γ`{.Agda} から取り出す。
 <!--/-->
 
 ```agda
@@ -130,11 +118,55 @@ The atomic case already shows why the two readings must agree. Consider the form
 ```
 
 <!--en-->
-The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as paths in `Ω`{.Agda}: `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`. For the atomic case `t ∈̇ u`, the two term paths from `⟦⟧-map` are fed into the membership relation by `cong₂ _∈ˢ_`, producing the path between the two readings of the statement. Equality atoms work identically through `≈ˢ`.
+For a fixed environment `γ`{.Agda}, each reading sends a formula to a truth value in `Ω`{.Agda}. In the figure, the top map is relabelling, `mapFo f`{.Agda} from `Formula K n`{.Agda} to `Formula K' n`{.Agda}. The right map reads a relabelled formula under `ι`{.Agda}, and the diagonal reads an original formula under the composite. The theorem below says that the two routes from the upper left corner to `Ω`{.Agda} agree.
 <!--zh-->
-满足引理 `⊨-map` 把这一一致从词项提升到公式，得到 `Ω`{.Agda} 中的路径：`(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`。对原子情形 `t ∈̇ u`，来自 `⟦⟧-map` 的两条词项路径经 `cong₂ _∈ˢ_` 送入成员关系，产生该命题两种读法之间的路径。等号原子经 `≈ˢ` 完全同样地处理。
+固定环境 `γ`{.Agda} 后，每种读法都把公式送到 `Ω`{.Agda} 中的真值。图中的上方映射是常元改名 `mapFo f`{.Agda}，从 `Formula K n`{.Agda} 到 `Formula K' n`{.Agda}。右侧映射在 `ι`{.Agda} 下读改名后的公式，对角映射在复合解释下读原公式。下面的定理说，从左上角到 `Ω`{.Agda} 的两条路线一致。
 <!--ja-->
-充足の補題 `⊨-map` はこの一致を項から論理式へ持ち上げ、`Ω`{.Agda} の中の経路 `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)` を与える。原子論理式 `t ∈̇ u` の場合は、`⟦⟧-map` からの二つの項の経路を `cong₂ _∈ˢ_` によって所属関係に入れ、この主張の二つの読み方の間の経路を作る。等号の原子も `≈ˢ` を通じてまったく同様に扱われる。
+環境 `γ`{.Agda} を固定すると、どちらの読み方も論理式を `Ω`{.Agda} の真理値へ送る。図中の上の写像は改名 `mapFo f`{.Agda} であり、`Formula K n`{.Agda} から `Formula K' n`{.Agda} へ向かう。右の写像は改名した論理式を `ι`{.Agda} のもとで読み、対角の写像は元の論理式を合成した解釈のもとで読む。次の定理は、左上の隅から `Ω`{.Agda} への二つの経路が一致することを述べる。
+<!--/-->
+
+<figure class="book-diagram type-comparison" id="fig-relabelling-satisfaction" aria-describedby="fig-relabelling-satisfaction-caption">
+<div class="diagram-framed type-comparison-panel">
+
+$$f : K \to K', \qquad \iota : K' \to S$$
+
+<div class="factorization-stage">
+<svg viewBox="0 0 500 230" aria-hidden="true" focusable="false">
+<path class="diagram-map-line" d="M160 50 H280"/>
+<path class="diagram-map-tip" d="M271 45 L280 50 L271 55"/>
+<path class="diagram-map-line" d="M385 76 V160"/>
+<path class="diagram-map-tip" d="M380 151 L385 160 L390 151"/>
+<path class="diagram-map-line" d="M100 74 L360 180"/>
+<path class="diagram-map-tip" d="M348 180 L360 180 L352 171"/>
+</svg>
+<span class="factorization-label" style="left:14%;top:21.7%">$\mathsf{Formula}\;K\;n$</span>
+<span class="factorization-label" style="left:77%;top:21.7%">$\mathsf{Formula}\;K'\;n$</span>
+<span class="factorization-label" style="left:77%;top:82.6%">$\Omega$</span>
+<span class="factorization-label" style="left:44%;top:12%">$\mathsf{mapFo}\;f$</span>
+<span class="factorization-label" style="left:38%;top:66%">$\gamma \models_{\circ} -$</span>
+<span class="factorization-label" style="left:88%;top:52%">$\gamma \models -$</span>
+</div>
+
+$$\gamma \models \mathsf{mapFo}\;f\;\varphi \;\equiv\; \gamma \models_{\circ} \varphi$$
+
+</div>
+<figcaption id="fig-relabelling-satisfaction-caption">
+<!--en-->
+Relabelling and then reading under `ι`{.Agda} gives the same truth value as reading under the composite
+<!--zh-->
+先改名再在 `ι`{.Agda} 下读，与在复合解释下读，得到同一个真值
+<!--ja-->
+改名してから `ι`{.Agda} のもとで読んでも、合成した解釈のもとで読んでも、同じ真理値が得られる
+<!--/-->
+</figcaption>
+</figure>
+
+<!--en-->
+**Theorem** (`⊨-map`{.Agda}) For a formula `φ : Formula K n`{.Agda} and an environment `γ : Vec S n`{.Agda}, the relabelled formula has under `ι`{.Agda} the truth value that `φ`{.Agda} has under the composite: `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`{.Agda}. The equality is a path between truth values in `Ω`{.Agda}.
+<!--zh-->
+**定理** (`⊨-map`{.Agda}) 给定公式 `φ : Formula K n`{.Agda} 与环境 `γ : Vec S n`{.Agda}，改名后的公式在 `ι`{.Agda} 下的真值，等于 `φ`{.Agda} 在复合解释下的真值：`(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`{.Agda}。这里的相等是 `Ω`{.Agda} 中真值之间的路径。
+<!--ja-->
+**定理** (`⊨-map`{.Agda}) 論理式 `φ : Formula K n`{.Agda} と環境 `γ : Vec S n`{.Agda} に対し、改名した論理式の `ι`{.Agda} のもとでの真理値は、`φ`{.Agda} の合成した解釈のもとでの真理値に等しい。すなわち `(γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)`{.Agda} である。この等しさは `Ω`{.Agda} における真理値の間のパスである。
 <!--/-->
 
 ```agda
@@ -142,16 +174,27 @@ The satisfaction lemma `⊨-map` lifts this agreement from terms to formulas, as
 
     ⊨-map : ∀ {n} (φ : Formula K n) (γ : Vec S n)
           → (γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)
+```
+
+<!--en-->
+**Proof** By induction on `φ`{.Agda}, for an arbitrary `γ`{.Agda}. For an atomic formula `t ∈̇ u`{.Agda}, both sides apply `∈ˢ`{.Agda} to the values of `t`{.Agda} and `u`{.Agda}. The left side takes these values after relabelling, under `ι`{.Agda}; the right side takes them under the composite. So the goal becomes the equality of these values. The lemma `⟦⟧-map`{.Agda} gives it for each term, and `cong₂ _∈ˢ_`{.Agda} joins the two paths. An equation `t ≐ u`{.Agda} is the same with `≈ˢ`{.Agda}.
+<!--zh-->
+**证明** 对 `φ`{.Agda} 归纳，`γ`{.Agda} 任意。对于原子公式 `t ∈̇ u`{.Agda}，两边都把 `∈ˢ`{.Agda} 应用于 `t`{.Agda} 与 `u`{.Agda} 的值：左边是改名后在 `ι`{.Agda} 下的值，右边是复合解释下的值。所以目标化为这些值的相等。引理 `⟦⟧-map`{.Agda} 对每个词项给出这一相等，`cong₂ _∈ˢ_`{.Agda} 再把两条路径合起来。等式 `t ≐ u`{.Agda} 的情形相同，只是换成 `≈ˢ`{.Agda}。
+<!--ja-->
+**証明** 任意の `γ`{.Agda} について、`φ`{.Agda} についての帰納法で示す。原子論理式 `t ∈̇ u`{.Agda} では、両辺とも `t`{.Agda} と `u`{.Agda} の値に `∈ˢ`{.Agda} を適用する。左辺の値は改名した後に `ι`{.Agda} のもとで読んだもの、右辺の値は合成した解釈のもとで読んだものである。したがってゴールはそれらの値の等しさとなる。補題 `⟦⟧-map`{.Agda} が各項についてそれを与え、`cong₂ _∈ˢ_`{.Agda} が二つのパスを合わせる。等式 `t ≐ u`{.Agda} も `≈ˢ`{.Agda} で同様である。
+<!--/-->
+
+```agda
     ⊨-map (t ∈̇ u)  γ = cong₂ _∈ˢ_ (⟦⟧-map t γ) (⟦⟧-map u γ)
     ⊨-map (t ≐ u)  γ = cong₂ _≈ˢ_ (⟦⟧-map t γ) (⟦⟧-map u γ)
 ```
 
 <!--en-->
-The propositional connectives are handled by congruence as well, because the truth-value object interprets them by its own connectives on `Ω`{.Agda}: a path between the two readings of `φ` and one between the readings of `ψ` combine into a path for `φ ∧̇ ψ` through `T._∧_`, and similarly for disjunction through `T._∨_` and implication through `T._⇒_`. Falsity `⊥̇` contains no constants at all, so its two readings are the same value and the path is `refl`.
+For a connective, both sides combine the readings of the two parts with the same operation of `T`{.Agda}, so the induction hypotheses give the goal by `cong₂`{.Agda}. Falsity contains no constant and is `T.⊥`{.Agda} on both sides, so `refl`{.Agda} proves it.
 <!--zh-->
-命题联结词同样由同余处理，因为真值对象用它自己在 `Ω`{.Agda} 上的联结词来解释它们：`φ` 的两种读法之间的一条路径与 `ψ` 的两条读法之间的一条路径，经 `T._∧_` 合成 `φ ∧̇ ψ` 的一条路径；析取经 `T._∨_`、蕴涵经 `T._⇒_` 同理。假 `⊥̇` 完全不含常元，其两种读法是同一个值，路径即 `refl`。
+对于联结词，两边都用 `T`{.Agda} 的同一个运算组合两部分的读法，所以两部分的归纳假设经 `cong₂`{.Agda} 给出目标。假不含常元，在两边都是 `T.⊥`{.Agda}，由 `refl`{.Agda} 证明。
 <!--ja-->
-命題結合子も同様に合同で処理される。真理値対象がこれらを `Ω`{.Agda} の上の自分の結合子で解釈するからである。`φ` の二つの読み方の間の経路と `ψ` のそれとが、`T._∧_` を通して `φ ∧̇ ψ` の経路に合成され、選言は `T._∨_`、含意は `T._⇒_` を通して同様に扱われる。偽 `⊥̇` は定数をまったく含まないので、二つの読み方は同じ値となり、経路は `refl` である。
+結合子では、両辺とも二つの部分の読みを `T`{.Agda} の同じ演算で組み合わせるので、部分についての帰納法の仮定から `cong₂`{.Agda} によってゴールが得られる。偽は定数を含まず、両辺とも `T.⊥`{.Agda} なので、`refl`{.Agda} で証明できる。
 <!--/-->
 
 ```agda
@@ -162,11 +205,11 @@ The propositional connectives are handled by congruence as well, because the tru
 ```
 
 <!--en-->
-Quantifiers add one element `x` at the front of the environment. For an unbounded quantifier, the induction hypothesis gives a path for every `x : S`; function extensionality combines these pointwise paths, and `cong` transports the corresponding quantifier of the truth-value object, `T.∃[_]` or `T.∀[_]`.
+For `∃̇ φ`{.Agda}, both sides apply `T.∃[_]`{.Agda} to a function of `x : S`{.Agda}. By function extensionality, the goal becomes the equality of the two bodies at each `x`{.Agda}, which is the induction hypothesis in the extended environment `x ∷ γ`{.Agda}. Then `cong T.∃[_]`{.Agda} carries the path between the functions to their quantifications. The universal quantifier is the same with `T.∀[_]`{.Agda}.
 <!--zh-->
-量词会把一个元素 `x` 加到环境的最前端。对无界量词，归纳假设对每个 `x : S` 给出一条路径；函数外延性把这些逐点路径合成一条函数路径，`cong` 再将真值对象的相应量词 `T.∃[_]` 或 `T.∀[_]` 沿它搬运。
+对于 `∃̇ φ`{.Agda}，两边都把 `T.∃[_]`{.Agda} 作用于 `x : S`{.Agda} 的函数。由函数外延性，目标化为两个公式体在每个 `x`{.Agda} 处的相等，这正是扩展环境 `x ∷ γ`{.Agda} 处的归纳假设。`cong T.∃[_]`{.Agda} 再把函数之间的路径带到它们的量化之间。全称量词的情形相同，只是换成 `T.∀[_]`{.Agda}。
 <!--ja-->
-量化子は、環境の先頭に一つの要素 `x` を加える。非有界量化子では、帰納法の仮定がすべての `x : S` に対して経路を与える。関数外延性がそれらの各点での経路を関数の経路にまとめ、`cong` がそれに沿って真理値対象の対応する量化子 `T.∃[_]` または `T.∀[_]` を移す。
+`∃̇ φ`{.Agda} では、両辺とも `x : S`{.Agda} の関数に `T.∃[_]`{.Agda} を適用する。関数外延性により、ゴールは各 `x`{.Agda} での二つの本体の等しさとなり、これは拡張した環境 `x ∷ γ`{.Agda} での帰納法の仮定である。`cong T.∃[_]`{.Agda} が関数の間のパスをそれらの量化の間へ運ぶ。全称量化子も `T.∀[_]`{.Agda} で同様である。
 <!--/-->
 
 ```agda
@@ -175,11 +218,11 @@ Quantifiers add one element `x` at the front of the environment. For an unbounde
 ```
 
 <!--en-->
-A bounded quantifier has one further component: `⟦⟧-map` identifies the interpretation of its bounding term, while the induction hypothesis identifies the body. Congruence for implication or conjunction then combines the bound with the body before the outer quantifier is transported.
+For `∀̇∈ t φ`{.Agda}, the body at each `x`{.Agda} is an implication whose hypothesis is the guard: `x`{.Agda} belongs to the value of the bound `t`{.Agda}. The two values of the bound agree by `⟦⟧-map`{.Agda}, and `cong (x ∈ˢ_)`{.Agda} turns this into a path between the guards. The induction hypothesis gives the conclusions, and `cong₂ T._⇒_`{.Agda} joins the two parts. The bounded existential is the same with `T._∧_`{.Agda}. Thus, for every formula, relabelling along `f`{.Agda} and reading under `ι`{.Agda} is reading under the composite.
 <!--zh-->
-有界量词还多一个成分：`⟦⟧-map` 识别界定词项的两种解释，归纳假设识别量词作用域的两种解释。对蕴含或合取使用同余后，再搬运最外层的量化。
+对于 `∀̇∈ t φ`{.Agda}，每个 `x`{.Agda} 处的公式体是以守卫为前提的蕴涵，守卫说 `x`{.Agda} 属于界限 `t`{.Agda} 的值。由 `⟦⟧-map`{.Agda}，界限的两个值相等，`cong (x ∈ˢ_)`{.Agda} 把它变为两个守卫之间的路径。归纳假设给出结论部分，`cong₂ T._⇒_`{.Agda} 再合并两部分。有界存在量词的情形相同，只是换成 `T._∧_`{.Agda}。因此，对每条公式，沿 `f`{.Agda} 改名再在 `ι`{.Agda} 下读，就是在复合解释下读。
 <!--ja-->
-有界量化子には、さらに一つの成分がある。`⟦⟧-map` が限定項の二つの解釈を同一視し、帰納法の仮定が量化子の本体の二つの解釈を同一視する。含意または連言の合同性で両者を組み合わせた後、外側の量化を移す。
+`∀̇∈ t φ`{.Agda} では、各 `x`{.Agda} での本体はガードを仮定とする含意であり、ガードは `x`{.Agda} が限界 `t`{.Agda} の値に属することを述べる。`⟦⟧-map`{.Agda} により限界の二つの値は等しく、`cong (x ∈ˢ_)`{.Agda} がそれを二つのガードの間のパスに変える。帰納法の仮定が結論の部分を与え、`cong₂ T._⇒_`{.Agda} が二つの部分を合わせる。有界な存在量化子も `T._∧_`{.Agda} で同様である。したがって、すべての論理式について、`f`{.Agda} に沿って改名してから `ι`{.Agda} のもとで読むことは、合成した解釈のもとで読むことにほかならない。
 <!--/-->
 
 ```agda
@@ -192,19 +235,11 @@ A bounded quantifier has one further component: `⟦⟧-map` identifies the inte
 </details>
 
 <!--en-->
-The commutation lemma already contains the parameter-free case, and the corollary below merely reads it off. A parameter-free formula is one whose constant domain is the empty type `⊥*`; there are no constant symbols to interpret, so it can be embedded into formulas over any domain `K` by `embed`, and the two readings of its meaning must agree whatever `K` and `ι` are.
+A parameter-free formula has the empty constant domain `⊥*`{.Agda}, and `embed`{.Agda}, which is `mapFo ⊥*-rec`{.Agda}, carries it into the formulas over any constant domain. The second inner module fixes a constant domain `K`{.Agda} and an interpretation `ι : K → S`{.Agda}; `ℓe`{.Agda} is the level of the empty type.
 <!--zh-->
-交换引理本身已经包含无参情形，下面的推论只是把它读出来。无参公式是常元域为空类型 `⊥*` 的公式：没有需要解释的常元符号，因此经 `embed` 可以嵌入为任意域 `K` 上的公式，而其含义的两种读法无论 `K` 与 `ι` 如何都必须一致。
+无参公式的常元域是空类型 `⊥*`{.Agda}，`embed`{.Agda} 即 `mapFo ⊥*-rec`{.Agda}，它把无参公式带到任意常元域上的公式。第二个内层模块固定常元域 `K`{.Agda} 与解释 `ι : K → S`{.Agda}；`ℓe`{.Agda} 是空类型的等级。
 <!--ja-->
-可換の補題はすでに無パラメータの場合を含んでおり、下の系はそれを読み出すだけである。無パラメータ論理式とは定数域が空型 `⊥*` である論理式のことである。解釈すべき定数記号がないため、`embed` によって任意の域 `K` 上の論理式へ埋め込め、その意味の二つの読み方は `K` と `ι` が何であれ一致しなければならない。
-<!--/-->
-
-<!--en-->
-The inner module fixes an arbitrary target domain `K` and interpretation `ι : K → S`, then opens the satisfaction relation twice: once normally for formulas over `K`, and once under the name `_⊨∅_` for formulas over the empty constant domain, where the interpretation is the function `λ b → ι (⊥*-rec b)`. That function is legitimate because `⊥*-rec` is the eliminator of the empty type: an element of `⊥*` would let one produce an element of any type, including `S`, so the interpretation never actually needs a value.
-<!--zh-->
-内层模块固定任意目标域 `K` 与解释 `ι : K → S`，然后打开两次满足关系：一次通常地用于 `K` 上的公式，一次以名字 `_⊨∅_` 用于空常元域上的公式，其解释为函数 `λ b → ι (⊥*-rec b)`。这个函数是合法的，因为 `⊥*-rec` 是空类型的消去子：`⊥*` 的一个元素本可产生任何类型 (包括 `S`) 的元素，所以该解释实际上永远不需要具体的值。
-<!--ja-->
-内側のモジュールは任意の対象域 `K` と解釈 `ι : K → S` を固定し、充足関係を二度開く。一度は通常どおり `K` 上の論理式に対して、もう一度は名前 `_⊨∅_` で空の定数域上の論理式に対してである。空の定数域上の論理式に対する解釈は関数 `λ b → ι (⊥*-rec b)` である。これが正当なのは、`⊥*-rec` が空型の除去子だからである。`⊥*` の元があれば任意の型 (`S` を含む) の元を作れるので、この解釈が実際に値を必要とすることは決してない。
+無パラメータ論理式の定数域は空型 `⊥*`{.Agda} であり、`mapFo ⊥*-rec`{.Agda} にほかならない `embed`{.Agda} が、それを任意の定数域上の論理式へ移す。二つ目の内側のモジュールは、定数域 `K`{.Agda} と解釈 `ι : K → S`{.Agda} を固定する。`ℓe`{.Agda} は空型のレベルである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -215,6 +250,20 @@ The inner module fixes an arbitrary target domain `K` and interpretation `ι : K
 </summary>
 <div class="submodule-fold-content">
 
+<!--en-->
+Opening `At`{.Agda} at `K`{.Agda} and `ι`{.Agda} gives the reading of formulas over `K`{.Agda}. A parameter-free formula has no constant to interpret, but `At`{.Agda} still asks for an interpretation of `⊥*`{.Agda}. We give it the composite `λ b → ι (⊥*-rec b)`{.Agda} and write the resulting satisfaction as `_⊨∅_`{.Agda}.
+
+**Corollary** (`embed-⊨`{.Agda}) For a parameter-free formula `φ : Formula ⊥* n`{.Agda} and an environment `γ : Vec S n`{.Agda}, embedding does not change the truth value: `(γ ⊨ embed φ) ≡ (γ ⊨∅ φ)`{.Agda}.
+<!--zh-->
+在 `K`{.Agda} 与 `ι`{.Agda} 处打开 `At`{.Agda}，得到 `K`{.Agda} 上公式的读法。无参公式没有需要解释的常元，但 `At`{.Agda} 仍要求 `⊥*`{.Agda} 的一个解释。我们给它复合 `λ b → ι (⊥*-rec b)`{.Agda}，并把所得的满足关系记作 `_⊨∅_`{.Agda}。
+
+**推论** (`embed-⊨`{.Agda}) 给定无参公式 `φ : Formula ⊥* n`{.Agda} 与环境 `γ : Vec S n`{.Agda}，嵌入不改变真值：`(γ ⊨ embed φ) ≡ (γ ⊨∅ φ)`{.Agda}。
+<!--ja-->
+`At`{.Agda} を `K`{.Agda} と `ι`{.Agda} で開くと、`K`{.Agda} 上の論理式の読み方が得られる。無パラメータ論理式には解釈すべき定数がないが、`At`{.Agda} は `⊥*`{.Agda} の解釈を要求する。そこに合成 `λ b → ι (⊥*-rec b)`{.Agda} を与え、得られる充足関係を `_⊨∅_`{.Agda} と書く。
+
+**系** (`embed-⊨`{.Agda}) 無パラメータ論理式 `φ : Formula ⊥* n`{.Agda} と環境 `γ : Vec S n`{.Agda} に対し、埋め込みは真理値を変えない。すなわち `(γ ⊨ embed φ) ≡ (γ ⊨∅ φ)`{.Agda} である。
+<!--/-->
+
 ```agda
     open At K ι using ( _⊨_ )
     open At (⊥* {ℓe}) (λ b → ι (⊥*-rec b)) using () renaming ( _⊨_ to _⊨∅_ )
@@ -224,11 +273,11 @@ The inner module fixes an arbitrary target domain `K` and interpretation `ι : K
 ```
 
 <!--en-->
-The corollary `embed-⊨` is then a direct instance of `⊨-map`, with `f` taken to be the empty eliminator `⊥*-rec` viewed as a function `⊥* → K`: for every parameter-free formula `φ` and environment `γ`, satisfaction of `embed φ` under `ι` is a path to satisfaction of `φ` in the `∅`-marked reading. In words, embedding a parameter-free formula into a richer constant domain cannot change what it says.
+**Proof** By definition, `embed`{.Agda} is `mapFo ⊥*-rec`{.Agda}, and the interpretation of `_⊨∅_`{.Agda} is the composite of `⊥*-rec`{.Agda} and `ι`{.Agda}. So the corollary is `⊨-map`{.Agda} with `⊥*-rec`{.Agda} as `f`{.Agda}.
 <!--zh-->
-于是推论 `embed-⊨` 就是 `⊨-map` 的直接实例，其中 `f` 取为视为函数 `⊥* → K` 的空消去子 `⊥*-rec`：对每个无参公式 `φ` 与环境 `γ`，`embed φ` 在 `ι` 下的满足与 `φ` 在带 `∅` 标记读法下的满足之间有一条路径。换言之，把无参公式嵌入更丰富的常元域不会改变它所说的话。
+**证明** 按定义，`embed`{.Agda} 就是 `mapFo ⊥*-rec`{.Agda}，而 `_⊨∅_`{.Agda} 的解释是 `⊥*-rec`{.Agda} 与 `ι`{.Agda} 的复合。所以这个推论就是取 `⊥*-rec`{.Agda} 为 `f`{.Agda} 时的 `⊨-map`{.Agda}。
 <!--ja-->
-系 `embed-⊨` は、`f` を関数 `⊥* → K` と見なした空の除去子 `⊥*-rec` として `⊨-map` の直接の実例である。すべての無パラメータ論理式 `φ` と環境 `γ` に対し、`embed φ` を `ι` の下で充足することと、`∅` 標識の読み方で `φ` を充足することとの間に経路がある。つまり、無パラメータ論理式をより豊かな定数域へ埋め込んでも、その述べる内容は変わらない。
+**証明** 定義により `embed`{.Agda} は `mapFo ⊥*-rec`{.Agda} であり、`_⊨∅_`{.Agda} の解釈は `⊥*-rec`{.Agda} と `ι`{.Agda} の合成である。したがってこの系は、`f`{.Agda} を `⊥*-rec`{.Agda} とした `⊨-map`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -241,25 +290,23 @@ The corollary `embed-⊨` is then a direct instance of `⊨-map`, with `f` taken
 </details>
 
 <!--en-->
-## Levy witness level
+## Witnesses under relabelling
 
-Meaning is only half of the story. The Lévy hierarchy classifies formulas by quantifier structure, and this classification is represented by inductive witnesses: `Δ₀ φ` is explicit data certifying that every quantifier in `φ` is bounded, and `Σₙ k φ` / `Πₙ k φ` record the alternating unbounded blocks. Since relabelling replaces constant symbols but leaves every connective and quantifier, bounded or not, exactly where it was, the witnesses should survive, and `mapΔ₀` shows this at the Δ₀ level before the mutual induction extends it upward.
+Relabelling replaces constants and leaves every connective and quantifier, bounded or not, in its place. A witness for a class of the Lévy hierarchy never inspects a term: its constructors follow the connectives and quantifiers of the formula, and the terms are implicit arguments. A witness for `φ`{.Agda} should therefore give a witness of the same class for `mapFo f φ`{.Agda}. Witnesses are data, so we construct the new witness by recursion on the given one.
+
+**Construction** (`mapΔ₀`{.Agda}) For `f : K → K'`{.Agda} and a Δ₀ witness for `φ`{.Agda}, construct a Δ₀ witness for `mapFo f φ`{.Agda}, by recursion on the witness. An atomic formula has its witness outright, and `mapFo f`{.Agda} sends it to an atomic formula of the same kind, which has the same witness.
 <!--zh-->
-## Lévy 见证层面
+## 常元改名下的见证
 
-含义只是故事的一半。Lévy 层谱按量词结构给公式分类，这一分类用归纳见证表示：`Δ₀ φ` 是显式数据，证明 `φ` 中每个量词都有界；`Σₙ k φ` 与 `Πₙ k φ` 记录交替的无界块。由于常元改名只替换常元符号，而让每个联结词与量词 (无论有界与否) 原位不动，见证理应幸存。`mapΔ₀` 先在 Δ₀ 级别展示这一点，随后互归纳把它向上扩展。
+常元改名替换常元，而让每个联结词与量词 (无论有界与否) 留在原处。Lévy 层谱各类的见证从不检查词项：它的构造子跟随公式的联结词与量词，词项都是隐式参数。因此，`φ`{.Agda} 的见证应当给出 `mapFo f φ`{.Agda} 同一类的见证。见证是数据，所以我们对给定的见证递归，构造新的见证。
+
+**构造** (`mapΔ₀`{.Agda}) 给定 `f : K → K'`{.Agda} 与 `φ`{.Agda} 的 Δ₀ 见证，对见证递归，构造 `mapFo f φ`{.Agda} 的 Δ₀ 见证。原子公式直接有见证，而 `mapFo f`{.Agda} 把它送到同类的原子公式，后者有同一个见证。
 <!--ja-->
-## Lévy 証人の水準
+## 定数の改名の下での証拠
 
-意味は物語の半分にすぎない。Lévy 階層は量化子の構造によって論理式を分類し、その分類は帰納的な証人で表される。`Δ₀ φ` は `φ` のすべての量化子が有界であることを証明する明示的なデータであり、`Σₙ k φ` と `Πₙ k φ` は交互に現れる非有界の列を記録する。定数の改名は定数記号を置き換えるだけで、結合子と量化子 (有界かどうかにかかわらず) をすべて元の位置に保つため、証人は生き延びるはずである。`mapΔ₀` はまず Δ₀ の水準でこれを示し、その後の相互帰納法が上方へ拡張する。
-<!--/-->
+定数の改名は定数を置き換え、結合子と量化子を有界かどうかにかかわらずすべて元の位置に残す。Lévy 階層のクラスの証拠は項を調べない。その構成子は論理式の結合子と量化子に従い、項は暗黙の引数である。したがって `φ`{.Agda} の証拠から、`mapFo f φ`{.Agda} の同じクラスの証拠が得られるはずである。証拠はデータなので、与えられた証拠についての再帰で新しい証拠を構成する。
 
-<!--en-->
-Relabelling replaces each constant symbol but leaves every quantifier, bounded or not, exactly where it was, so a formula's quantifier shape is invariant under `mapFo f`. A Lévy witness records exactly that shape, so it should transport along any `f`. The type of `mapΔ₀` states this at the base level: from a Δ₀ witness for `φ` it produces a Δ₀ witness for `mapFo f φ`. The atomic cases are immediate: a witness `δ-∈` for `t ∈̇ u` carries no arguments, because an atomic formula has no quantifiers to bound, and `mapFo f` sends the formula to another atomic formula of the same shape, so `δ-∈` again certifies it; the same holds for `≐`.
-<!--zh-->
-常元改名只替换常元符号，而让每个量词 (无论有界与否) 原位不动，因此公式的量词形状在 `mapFo f` 下不变。Lévy 见证记录的正是这一形状，所以它应当能沿任意 `f` 搬运。`mapΔ₀` 的类型在基底层面陈述了这一点：从 `φ` 的一个 Δ₀ 见证产生 `mapFo f φ` 的一个 Δ₀ 见证。原子情形是直接的：`t ∈̇ u` 的见证 `δ-∈` 不带参数，因为原子公式没有需要约束的量词，而 `mapFo f` 把该公式变为同一形状的另一个原子公式，所以 `δ-∈` 再次证明它；`≐` 同理。
-<!--ja-->
-定数の改名は定数記号を置き換えるだけで、すべての量化子 (有界かどうかにかかわらず) を元の位置に保つため、論理式の量化子の形は `mapFo f` の下で不変である。Lévy の証人が記録するのはまさにその形なので、任意の `f` に沿って輸送できるはずである。`mapΔ₀` の型は基底の水準でこれを述べる。`φ` に対する Δ₀ の証人から `mapFo f φ` に対する Δ₀ の証人を作るのである。原子論理式の場合は直ちに得られる。`t ∈̇ u` の証人 `δ-∈` は引数を取らない。原子論理式には束縛すべき量化子がないからである。`mapFo f` はこの論理式を同じ形の別の原子論理式へ送るため、再び `δ-∈` がそれを証明する。`≐` も同様である。
+**構成** (`mapΔ₀`{.Agda}) `f : K → K'`{.Agda} と `φ`{.Agda} の Δ₀ の証拠に対し、証拠についての再帰で `mapFo f φ`{.Agda} の Δ₀ の証拠を構成する。原子論理式はそのまま証拠をもち、`mapFo f`{.Agda} はそれを同じ種類の原子論理式へ送るので、同じ証拠がそのまま使える。
 <!--/-->
 
 ```agda
@@ -267,39 +314,63 @@ mapΔ₀ : ∀ {ℓc ℓd} {K : Type ℓc} {K' : Type ℓd} (f : K → K')
         {n} {φ : Formula K n} → Δ₀ φ → Δ₀ (mapFo f φ)
 mapΔ₀ f δ-∈ = δ-∈
 mapΔ₀ f δ-≐ = δ-≐
-mapΔ₀ f (δ-∧ c d) = δ-∧ (mapΔ₀ f c) (mapΔ₀ f d)
 ```
 
 <!--en-->
-The remaining constructors of `Δ₀` are the connectives, falsity, and the bounded quantifiers. Each packages witnesses for its subformulas, and each recursive call transports a structurally smaller witness, with the constructor rebuilding the package over the renamed formula. Crucially, `Δ₀` has no constructor for the unbounded quantifiers `∃̇` and `∀̇`, only for the bounded `∀̇∈` and `∃̇∈`, and those two cases recurse exactly like the connectives. Since `mapFo f` never turns a bounded quantifier into an unbounded one, every witness input has a case, which is what makes the definition total.
+Relabelling rebuilds a connective on the relabelled parts, so the constructor of the connective, applied to the two transported witnesses, gives a witness for the result. Falsity is its own image.
 <!--zh-->
-`Δ₀` 的其余构造子是联结词、假与有界量词。每一个都打包其子公式的见证，每次递归调用搬运一个结构上更小的见证，再由该构造子在改名后的公式上重建打包。关键在于，`Δ₀` 对无界量词 `∃̇` 与 `∀̇` 没有构造子，只有对有界的 `∀̇∈` 与 `∃̇∈` 的构造子，而这两个情形的递归与联结词完全一样。由于 `mapFo f` 从不把有界量词变成无界量词，每个见证输入都有对应的情形，这正是定义成为全函数的原因。
+常元改名在改名后的两部分上重建联结词，所以把该联结词的构造子作用于搬运后的两个见证，就得到结果的见证。假是它自身的像。
 <!--ja-->
-`Δ₀` の残りの構成子は、結合子、偽、そして有界量化子である。それぞれが部分論理式の証人を束ねており、各再帰呼び出しは構造的に小さい証人を輸送し、その構成子が改名後の論理式の上で束を組み立て直す。決定的なのは、`Δ₀` には非有界な量化子 `∃̇` と `∀̇` の構成子がなく、有界な `∀̇∈` と `∃̇∈` の構成子だけがあることで、この二つの場合の再帰は結合子とまったく同じである。`mapFo f` が有界量化子を非有界量化子に変えることはないので、証人の入力には必ず場合が対応し、これが定義を全域的にする理由である。
+改名は、改名した二つの部分の上に結合子を組み立て直す。したがって結合子の構成子を、運んだ二つの証拠に適用すれば、結果の証拠が得られる。偽はそれ自身に写る。
 <!--/-->
 
 ```agda
+mapΔ₀ f (δ-∧ c d) = δ-∧ (mapΔ₀ f c) (mapΔ₀ f d)
 mapΔ₀ f (δ-∨ c d) = δ-∨ (mapΔ₀ f c) (mapΔ₀ f d)
 mapΔ₀ f (δ-⇒ c d) = δ-⇒ (mapΔ₀ f c) (mapΔ₀ f d)
 mapΔ₀ f δ-⊥ = δ-⊥
+```
+
+<!--en-->
+A bounded quantifier stays in place: relabelling changes its bound by `mapTm f`{.Agda} and its body by `mapFo f`{.Agda}. The constructors `δ-∀∈`{.Agda} and `δ-∃∈`{.Agda} take only a witness for the body, so only that witness is transported. There is no clause for `∃̇`{.Agda} or `∀̇`{.Agda}, since no Δ₀ witness has an unbounded quantifier at the top.
+<!--zh-->
+有界量词留在原处：常元改名用 `mapTm f`{.Agda} 改变其界限，用 `mapFo f`{.Agda} 改变其公式体。构造子 `δ-∀∈`{.Agda} 与 `δ-∃∈`{.Agda} 只接受公式体的见证，所以只需搬运这个见证。`∃̇`{.Agda} 与 `∀̇`{.Agda} 没有对应的子句，因为没有哪个 Δ₀ 见证以无界量词开头。
+<!--ja-->
+有界量化子は元の位置にとどまり、改名はその限界を `mapTm f`{.Agda} で、本体を `mapFo f`{.Agda} で変える。構成子 `δ-∀∈`{.Agda} と `δ-∃∈`{.Agda} は本体の証拠だけを受け取るので、運ぶのはその証拠だけである。`∃̇`{.Agda} と `∀̇`{.Agda} の節はない。非有界量化子から始まる Δ₀ の証拠は存在しないからである。
+<!--/-->
+
+```agda
 mapΔ₀ f (δ-∀∈ c) = δ-∀∈ (mapΔ₀ f c)
 mapΔ₀ f (δ-∃∈ c) = δ-∃∈ (mapΔ₀ f c)
 ```
 
 <!--en-->
-The Δ₀ level is the base of an inductively defined hierarchy: a Σₙ witness is either a Δ₀ witness, or a Π witness one level down, or a witness for an unbounded existential block, and dually for Πₙ. Because Σₙ and Πₙ are defined in terms of each other, the relabelling lemma for both must be proved at once, in a `mutual` block.
-<!--zh-->
-Δ₀ 级别是一个归纳定义的 Lévy 层谱的基底：Σₙ 见证要么是 Δ₀ 见证，要么是低一级的 Π 见证，要么是一段无界存在量词的见证；Πₙ 对偶。由于 Σₙ 与 Πₙ 相互定义，二者的改名引理必须在同一个 `mutual` 块中同时证明。
-<!--ja-->
-Δ₀ の水準は、帰納的に定義された Lévy 階層の基底である。Σₙ の証人は、Δ₀ の証人か、一段下の Π の証人か、非有界な存在量化の列の証人のいずれかであり、Πₙ はその双対である。Σₙ と Πₙ は互いに定義し合うため、両者に対する改名の補題は `mutual` ブロックで一度に証明しなければならない。
-<!--/-->
+Above Δ₀, the families `Σₙ`{.Agda} and `Πₙ`{.Agda} record alternating blocks of unbounded quantifiers, at most `k`{.Agda} of them at level `k`{.Agda}. Relabelling keeps these quantifiers as well. The transport for `Σₙ`{.Agda} meets a `Πₙ`{.Agda} witness at the constructor `σ-Π`{.Agda}, and the transport for `Πₙ`{.Agda} meets a `Σₙ`{.Agda} witness at `π-Σ`{.Agda}. So the two are defined together in one `mutual`{.Agda} block, as the families themselves are.
 
-<!--en-->
-Above Δ₀, a Σₙ witness is either a Δ₀ witness, a Π witness one level down, or a witness for a block of unbounded existentials, and dually for Πₙ. The two forms are defined in terms of each other, so their transport lemmas are proved at once in a `mutual` block, with the same shape as `mapΔ₀`: from a Σₙ (respectively Πₙ) witness for `φ`, produce one for `mapFo f φ` at the same level `k`. A witness `σ-Δ₀ d` wraps a Δ₀ witness, and `mapΔ₀ f d` transports it at the leaves. A witness `σ-Π p` records a turn of the alternation, and is handled by calling the Π lemma, which is exactly why the two proofs must be mutually recursive.
+**Construction** (`mapΣₙ`{.Agda} `mapΠₙ`{.Agda}) For `f : K → K'`{.Agda} and a level `k`{.Agda}, construct witnesses for `mapFo f φ`{.Agda} at the same level, by recursion on the given witness.
+
+- `mapΣₙ`{.Agda} sends an element of `Σₙ k φ`{.Agda} to an element of `Σₙ k (mapFo f φ)`{.Agda}.
+- `mapΠₙ`{.Agda} sends an element of `Πₙ k φ`{.Agda} to an element of `Πₙ k (mapFo f φ)`{.Agda}.
+
+A witness `σ-Δ₀ d`{.Agda} wraps a Δ₀ witness `d`{.Agda}, which `mapΔ₀`{.Agda} transports. A witness `σ-Π p`{.Agda} wraps a `Πₙ`{.Agda} witness one level down, which `mapΠₙ`{.Agda} transports.
 <!--zh-->
-在 Δ₀ 之上，Σₙ 见证要么是 Δ₀ 见证，要么是低一级的 Π 见证，要么是一段无界存在量词的见证；Πₙ 对偶。两种形式相互定义，因此二者的搬运引理在同一个 `mutual` 块中同时证明，其形状与 `mapΔ₀` 相同：从 `φ` 的一个 Σₙ (相应地 Πₙ) 见证，产生同一级别 `k` 上 `mapFo f φ` 的一个见证。见证 `σ-Δ₀ d` 包装一个 Δ₀ 见证，由 `mapΔ₀ f d` 在叶端搬运；见证 `σ-Π p` 记录级别交替中的一次转向，由调用 Π 引理来处理，这正是两个证明必须互递归的原因。
+在 Δ₀ 之上，族 `Σₙ`{.Agda} 与 `Πₙ`{.Agda} 记录交替的无界量词段，在级别 `k`{.Agda} 上至多 `k`{.Agda} 段。常元改名同样保留这些量词。`Σₙ`{.Agda} 的搬运在构造子 `σ-Π`{.Agda} 处遇到 `Πₙ`{.Agda} 见证，`Πₙ`{.Agda} 的搬运在 `π-Σ`{.Agda} 处遇到 `Σₙ`{.Agda} 见证。所以两者像这两个族本身一样，放在同一个 `mutual`{.Agda} 块中一起定义。
+
+**构造** (`mapΣₙ`{.Agda} `mapΠₙ`{.Agda}) 给定 `f : K → K'`{.Agda} 与级别 `k`{.Agda}，对给定的见证递归，构造 `mapFo f φ`{.Agda} 在同一级别的见证。
+
+- `mapΣₙ`{.Agda} 把 `Σₙ k φ`{.Agda} 的元素送到 `Σₙ k (mapFo f φ)`{.Agda} 的元素。
+- `mapΠₙ`{.Agda} 把 `Πₙ k φ`{.Agda} 的元素送到 `Πₙ k (mapFo f φ)`{.Agda} 的元素。
+
+见证 `σ-Δ₀ d`{.Agda} 包装一个 Δ₀ 见证 `d`{.Agda}，由 `mapΔ₀`{.Agda} 搬运。见证 `σ-Π p`{.Agda} 包装低一级的 `Πₙ`{.Agda} 见证，由 `mapΠₙ`{.Agda} 搬运。
 <!--ja-->
-Δ₀ の上では、Σₙ の証人は Δ₀ の証人か、一段下の Π の証人か、非有界な存在量化の列の証人のいずれかであり、Πₙ はその双対である。二つの形式は互いに定義し合うため、輸送の補題は `mutual` ブロックで一度に証明される。その形は `mapΔ₀` と同じで、`φ` の Σₙ (それぞれ Πₙ) の証人から、同じ水準 `k` の `mapFo f φ` の証人を作る。証人 `σ-Δ₀ d` は Δ₀ の証人を包み、`mapΔ₀ f d` が葉でそれを輸送する。証人 `σ-Π p` は交互の一段回を記録するもので、Π の補題を呼び出して処理する。両方の証明が相互再帰でなければならないのはまさにこのためである。
+Δ₀ の上では、族 `Σₙ`{.Agda} と `Πₙ`{.Agda} が、交替する非有界量化子の列を、レベル `k`{.Agda} では `k`{.Agda} 個まで記録する。改名はこれらの量化子も保つ。`Σₙ`{.Agda} の輸送は構成子 `σ-Π`{.Agda} で `Πₙ`{.Agda} の証拠に出会い、`Πₙ`{.Agda} の輸送は `π-Σ`{.Agda} で `Σₙ`{.Agda} の証拠に出会う。そのため二つは、族そのものと同じく一つの `mutual`{.Agda} ブロックでまとめて定義する。
+
+**構成** (`mapΣₙ`{.Agda} `mapΠₙ`{.Agda}) `f : K → K'`{.Agda} とレベル `k`{.Agda} に対し、与えられた証拠についての再帰で、同じレベルの `mapFo f φ`{.Agda} の証拠を構成する。
+
+- `mapΣₙ`{.Agda} は `Σₙ k φ`{.Agda} の元を `Σₙ k (mapFo f φ)`{.Agda} の元へ送る。
+- `mapΠₙ`{.Agda} は `Πₙ k φ`{.Agda} の元を `Πₙ k (mapFo f φ)`{.Agda} の元へ送る。
+
+証拠 `σ-Δ₀ d`{.Agda} は Δ₀ の証拠 `d`{.Agda} を包み、`mapΔ₀`{.Agda} がそれを運ぶ。証拠 `σ-Π p`{.Agda} は一段下の `Πₙ`{.Agda} の証拠を包み、`mapΠₙ`{.Agda} がそれを運ぶ。
 <!--/-->
 
 ```agda
@@ -311,11 +382,11 @@ mutual
 ```
 
 <!--en-->
-The remaining Σ case `σ-∃ s` handles a block of unbounded existentials: the block stays a block under `mapFo f`, so the sub-witness `s` is transported by a recursive call to `mapΣₙ` itself. The Π side is the exact dual, with `π-Δ₀` delegating to `mapΔ₀` and `π-Σ` calling `mapΣₙ` for the alternation.
+A witness `σ-∃ s`{.Agda} puts an unbounded existential in front of a body with the `Σₙ`{.Agda} witness `s`{.Agda}. Relabelling keeps the quantifier, so `mapΣₙ`{.Agda} transports `s`{.Agda} and `σ-∃`{.Agda} adds the quantifier again. The transport for `Πₙ`{.Agda} has the same form.
 <!--zh-->
-Σ 的其余情形 `σ-∃ s` 处理一段无界存在量词：该块在 `mapFo f` 下仍是块，因此子见证 `s` 由对 `mapΣₙ` 自身的递归调用搬运。Π 一侧是完全的对偶，`π-Δ₀` 委托给 `mapΔ₀`，`π-Σ` 为级别交替调用 `mapΣₙ`。
+见证 `σ-∃ s`{.Agda} 在一个带 `Σₙ`{.Agda} 见证 `s`{.Agda} 的公式体前加一个无界存在量词。常元改名保留这个量词，所以 `mapΣₙ`{.Agda} 搬运 `s`{.Agda}，`σ-∃`{.Agda} 再加回量词。`Πₙ`{.Agda} 的搬运具有同样的形式。
 <!--ja-->
-Σ の残りの場合 `σ-∃ s` は非有界な存在量化の列を扱う。`mapFo f` の下でも列は列のままだから、下位の証人 `s` は `mapΣₙ` 自身への再帰呼び出しで輸送される。Π の側は正確な双対で、`π-Δ₀` は `mapΔ₀` に委ね、`π-Σ` は交互の回に対して `mapΣₙ` を呼ぶ。
+証拠 `σ-∃ s`{.Agda} は、`Σₙ`{.Agda} の証拠 `s`{.Agda} をもつ本体の前に、非有界な存在量化子を一つ置く。改名はこの量化子を保つので、`mapΣₙ`{.Agda} が `s`{.Agda} を運び、`σ-∃`{.Agda} が量化子を再び加える。`Πₙ`{.Agda} の輸送も同じ形をもつ。
 <!--/-->
 
 ```agda
@@ -323,32 +394,32 @@ The remaining Σ case `σ-∃ s` handles a block of unbounded existentials: the 
 
   mapΠₙ : ∀ {ℓc ℓd} {K : Type ℓc} {K' : Type ℓd} (f : K → K')
           {k n} {φ : Formula K n} → Πₙ k φ → Πₙ k (mapFo f φ)
-  mapΠₙ f (π-Δ₀ d) = π-Δ₀ (mapΔ₀ f d)
-  mapΠₙ f (π-Σ s)  = π-Σ (mapΣₙ f s)
 ```
 
 <!--en-->
-The final case `π-∀ p` mirrors `σ-Π`, transporting the alternation within the Π side. Termination is not an additional argument here but a structural fact: each recursive call is applied to a structurally smaller component of the witness, with `mapΔ₀` at the leaves of both recursions. The result is a single transport principle for the whole finite Lévy hierarchy: a formula's grade, as recorded by its inductive witness, is invariant under relabelling of constants.
+Its clauses are dual: `π-Δ₀`{.Agda} uses `mapΔ₀`{.Agda}, `π-Σ`{.Agda} uses `mapΣₙ`{.Agda}, and `π-∀`{.Agda} transports the witness for the body. Each recursive call receives a part of the given witness, so the mutual recursion is structural. Thus a witness for any class of the Lévy hierarchy carries over to the relabelled formula.
 <!--zh-->
-最后的情形 `π-∀ p` 与 `σ-Π` 成镜像，在 Π 一侧搬运级别交替。终止性在这里不是额外的论证而是结构性事实：每次递归调用都作用于见证的结构上更小的分支，而 `mapΔ₀` 位于两个递归的叶端。其结果是对整个有限 Lévy 层谱的单一搬运原理：由归纳见证记录的公式级别在常元改名下不变。
+它的子句是对偶的：`π-Δ₀`{.Agda} 用 `mapΔ₀`{.Agda}，`π-Σ`{.Agda} 用 `mapΣₙ`{.Agda}，`π-∀`{.Agda} 搬运公式体的见证。每次递归调用都作用于给定见证的一部分，所以这个互递归是结构递归。因此，Lévy 层谱中任何一类的见证都能带到改名后的公式上。
 <!--ja-->
-最後の場合 `π-∀ p` は `σ-Π` と鏡像をなし、Π の側で交互の回を輸送する。停止性はここでは追加の議論ではなく構造的事実である。各再帰呼び出しは証人の構造的に小さい成分に適用され、`mapΔ₀` が両方の再帰の葉にある。得られるのは、有限の Lévy 階層全体に対する一つの輸送原理である。帰納的な証人によって記録された論理式の等級は、定数の改名の下で不変である。
+その節は双対である。`π-Δ₀`{.Agda} は `mapΔ₀`{.Agda} を、`π-Σ`{.Agda} は `mapΣₙ`{.Agda} を使い、`π-∀`{.Agda} は本体の証拠を運ぶ。各再帰呼び出しは与えられた証拠の一部に適用されるので、この相互再帰は構造的である。したがって、Lévy 階層のどのクラスの証拠も、改名した論理式へ運ぶことができる。
 <!--/-->
 
 ```agda
+  mapΠₙ f (π-Δ₀ d) = π-Δ₀ (mapΔ₀ f d)
+  mapΠₙ f (π-Σ s)  = π-Σ (mapΣₙ f s)
   mapΠₙ f (π-∀ p)  = π-∀ (mapΠₙ f p)
 ```
 
 <!--en-->
 ## Recap
 
-This chapter established two invariance properties of the relabelling action `mapFo f`. Semantically, `⊨-map` says that renaming constants commutes with satisfaction, in the precise sense that evaluating under `ι` after renaming equals evaluating under `ι ∘ f` before; the parameter-free embedding `embed-⊨` follows as the special case where the source domain is empty. Syntactically, `mapΔ₀`, `mapΣₙ` and `mapΠₙ` say that the Lévy witnesses, which certify a formula's quantifier structure, can be transported along any relabelling. Together these mean that a formula can be moved between constant domains while both its meaning and its complexity witness move with it, which is what later chapters rely on when shifting between the empty domain and the domains of the [constructible hierarchy]{.term-ref #constructible-hierarchy}.
+Relabelling a formula along `f : K → K'`{.Agda} changes neither its meaning nor its class in the Lévy hierarchy. `⟦⟧-map`{.Agda} and `⊨-map`{.Agda} show, for any truth-value object, that term evaluation and satisfaction under `ι`{.Agda} after relabelling equal those under the composite `λ k → ι (f k)`{.Agda} before it. `embed-⊨`{.Agda} is the case of a parameter-free formula embedded into a constant domain. `mapΔ₀`{.Agda}, `mapΣₙ`{.Agda} and `mapΠₙ`{.Agda} carry Δ₀, Σₙ and Πₙ witnesses along `f`{.Agda}. Thus both questions of the opening have a positive answer, by induction on formulas and on witnesses. The next chapter keeps the constants and changes the quantifiers: it bounds every unbounded quantifier by a constant.
 <!--zh-->
 ## 小结
 
-本章确立了常元改名作用 `mapFo f` 的两条不变性。语义上，`⊨-map` 断言常元改名与满足关系可交换，精确地说：改名后在 `ι` 下求值等于改名前在 `ι ∘ f` 下求值；无参嵌入 `embed-⊨` 作为源域为空的特例随之而来。语法上，`mapΔ₀`、`mapΣₙ` 与 `mapΠₙ` 断言证明公式量词结构的 Lévy 见证可沿任意改名搬运。合起来，公式可以在常元域之间移动，其含义与复杂度见证一同移动；这正是后面章节在空域与[可构造层级]{.term-ref #constructible-hierarchy}的各域之间转换时所依赖的事实。
+沿 `f : K → K'`{.Agda} 为公式改名，既不改变它的含义，也不改变它在 Lévy 层谱中的分类。`⟦⟧-map`{.Agda} 与 `⊨-map`{.Agda} 表明：对任意真值对象，改名后在 `ι`{.Agda} 下的词项求值与满足关系，等于改名前在复合解释 `λ k → ι (f k)`{.Agda} 下的词项求值与满足关系；`embed-⊨`{.Agda} 是把无参公式嵌入常元域的情形。`mapΔ₀`{.Agda}、`mapΣₙ`{.Agda} 与 `mapΠₙ`{.Agda} 沿 `f`{.Agda} 搬运 Δ₀、Σₙ 与 Πₙ 见证。因此开头的两个问题的答案都是肯定的，证明分别是对公式的归纳与对见证的归纳。下一章保留常元而改变量词：它用一个常元为每个无界量词加上界限。
 <!--ja-->
 ## まとめ
 
-この章では、定数の改名の作用 `mapFo f` に関する二つの不変性を確立した。意味論的には、`⊨-map` が定数の改名と充足関係の可換性を主張する。正確には、改名後の `ι` の下での評価は、改名前の `ι ∘ f` の下での評価と等しいということである。無パラメータの埋め込み `embed-⊨` は、源の定数域が空である特別な場合として従う。構文的には、`mapΔ₀`、`mapΣₙ`、`mapΠₙ` が、論理式の量化子構造を証明する Lévy の証人が任意の改名に沿って輸送できることを主張する。合わせて、論理式はその意味と複雑さの証人を伴ったまま定数域の間を移動でき、これは後の章が空の定数域と[構成可能階層]{.term-ref #constructible-hierarchy}の諸域との間を移るときに依拠する事実である。
+論理式を `f : K → K'`{.Agda} に沿って改名しても、その意味も Lévy 階層での分類も変わらない。`⟦⟧-map`{.Agda} と `⊨-map`{.Agda} は、任意の真理値対象について、改名した後に `ι`{.Agda} のもとで行う項の評価と充足関係が、改名する前に合成した解釈 `λ k → ι (f k)`{.Agda} のもとで行うものに等しいことを示す。`embed-⊨`{.Agda} は、無パラメータ論理式を定数域へ埋め込む場合である。`mapΔ₀`{.Agda}、`mapΣₙ`{.Agda}、`mapΠₙ`{.Agda} は、Δ₀、Σₙ、Πₙ の証拠を `f`{.Agda} に沿って運ぶ。したがって冒頭の二つの問いの答えはどちらも肯定的であり、証明はそれぞれ論理式についての帰納法と証拠についての帰納法である。次章では定数を保ったまま量化子を変え、各非有界量化子を定数で有界にする。
 <!--/-->

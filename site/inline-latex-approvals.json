@@ -56,12 +56,5 @@
       "reason": "Explicitly approved paragraph M021 (ja): ordinary equality and judgmental equality notation compared with Agda."
     }
   ],
-  "temporary": [
-    {
-      "chapter": "FOL/Manipulation/ParameterAbstraction.lagda.md",
-      "reviewer": "Project owner, explicit instruction on 2026-09-25",
-      "reason": "Explicitly defer inline LaTeX while this chapter is not human-reviewed; content edits and bulk replacements are allowed. Marking it human-reviewed ends this temporary allowance.",
-      "until": "human_reviewed"
-    }
-  ]
+  "temporary": []
 }
