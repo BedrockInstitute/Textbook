@@ -19,21 +19,39 @@ open import FOL.Syntax using
 
 <!--en-->
 
-A first-order formula can quantify in two ways: boundedly, as in "for all $x$ in $t$", or unboundedly, over the whole universe. The [Lévy hierarchy]{.term-intro #levy-hierarchy} measures a formula's syntactic complexity by its unbounded quantifiers: **Δ₀** formulas use only bounded quantifiers, Σ₁ formulas prefix a block of unbounded existentials to a Δ₀ core, and Π₁ formulas prefix a block of unbounded universals. Membership in these classes matters because later chapters prove Δ₀-absoluteness and run definability arguments over the constructible universe by structural induction on quantifier shape. Rather than inspect formulas over and over, this chapter turns the classification itself into data: a **witness** is an inductive datum indexed by a formula, available for any constant domain `K`, so a formula can carry proof of its own complexity class alongside its syntax. The chapter builds the Δ₀ witness, a Boolean checker that recognizes bounded formulas, and the extension to every finite level Σₙ/Πₙ.
+The previous chapter gave every quantifier its meaning. An unbounded quantifier lets its variable range over the whole carrier. A bounded quantifier adds a guard: the new value must be a member of the value of its bound. Set theory classifies formulas by their unbounded quantifiers in the [Lévy hierarchy]{.term-intro #levy-hierarchy}. A formula whose quantifiers are all bounded is a **Δ₀** formula. A **Σ₁** formula puts a block of unbounded existential quantifiers in front of a Δ₀ formula, and a **Π₁** formula a block of unbounded universal quantifiers. The classes **Σₙ** and **Πₙ** let such blocks alternate up to a given number of times.
+
+This chapter records membership in these classes as data. For each class, an inductive family over formulas has one constructor for each permitted shape, and its element at a formula is a witness that the formula belongs to the class. We define the Δ₀ witnesses, compute boundedness by a Boolean test that produces a Δ₀ witness, then define the Σ₁ and Π₁ witnesses, and finally the witnesses for every level of the hierarchy. The classification depends only on how a formula is written; it says nothing yet about truth.
 <!--zh-->
 
-一阶公式有两种量化方式：有界的，如「对所有 $x$ 属于 $t$」；以及在整个宇宙上取量的无界量化。[Lévy 层谱]{.term-intro #levy-hierarchy}按无界量词衡量公式的语法复杂度：**Δ₀** 公式只用有界量词，Σ₁ 公式在 Δ₀ 核心之前加一段无界存在量词，Π₁ 公式则加一段无界全称量词。这些类的归属之所以重要，是因为后面的章节要证明 Δ₀ 绝对性，并在可构造宇宙上按量词形状做结构归纳的可定义性论证。与其反复去检查公式，本章干脆把分类本身做成数据：**见证**是以公式为下标的归纳数据，对任意常元域 `K` 都可用，于是一个公式可以在语法之外同时携带其复杂度类的证明。本章构造 Δ₀ 见证、一个识别有界公式的布尔检查器，以及推广到每个有限级别 Σₙ/Πₙ 的分类。
+上一章为每个量词赋予了含义。无界量词让变元遍历整个载体；有界量词则加上一个守卫，要求新的取值属于其界限的值。集合论按无界量词给公式分类，这就是 [Lévy 层谱]{.term-intro #levy-hierarchy}。所有量词都有界的公式称为 **Δ₀** 公式。**Σ₁** 公式在 Δ₀ 公式前面加一段无界存在量词，**Π₁** 公式则加一段无界全称量词。**Σₙ** 与 **Πₙ** 类允许这样的量词段交替出现，交替次数不超过给定的数。
+
+本章把公式对这些类的归属记录为数据。对每个类，我们定义公式上的一个归纳族，它对每种获准的形状各有一个构造子；它在某条公式处的元素，就是这条公式属于该类的见证。我们先定义 Δ₀ 见证，再用一个布尔检验计算有界性，并由检验结果得到 Δ₀ 见证，然后定义 Σ₁ 与 Π₁ 见证，最后定义 Lévy 层谱每个级别的见证。这种分类只取决于公式怎样写成，还不涉及真假。
 <!--ja-->
 
-一階論理式には二つの量化の仕方がある。「$t$ に属するすべての $x$ について」という有界な量化と、宇宙全体にわたる非有界な量化である。[Lévy 階層]{.term-intro #levy-hierarchy}は、論理式の構文的な複雑さを非有界量化子で測る。**Δ₀** 論理式は有界量化子しか使わず、Σ₁ 論理式は Δ₀ の核の前に非有界な存在量化子の列を、Π₁ 論理式は非有界な全称量化子の列を前置する。これらのクラスへの所属が重要なのは、後の章で Δ₀ 絶対性を証明し、構成可能宇宙上で量化子の形に関する構造的帰納による定義可能性の議論を進めるからである。論理式をそのたびに調べる代わりに、本章では分類そのものをデータにする。**証拠**とは論理式で添字付けられた帰納的なデータであり、任意の定数域 `K` に対して使えるので、論理式は自分の構文とともに複雑さのクラスの証明を帯同できる。本章は Δ₀ の証拠、有界論理式を認識するブール判定器、そしてすべての有限レベル Σₙ/Πₙ への拡張を構成する。
+前章では、各量化子に意味を与えた。非有界量化子は変数を台全体にわたって動かす。有界量化子はガードを加え、新しい値がその限界の値に属することを求める。集合論は、論理式を非有界量化子によって [Lévy 階層]{.term-intro #levy-hierarchy}に分類する。量化子がすべて有界である論理式を **Δ₀** 論理式と呼ぶ。**Σ₁** 論理式は Δ₀ 論理式の前に非有界な存在量化子の列を置き、**Π₁** 論理式は非有界な全称量化子の列を置く。**Σₙ** と **Πₙ** のクラスでは、そのような列が与えられた回数まで交替してよい。
+
+本章では、これらのクラスへの所属をデータとして記録する。各クラスについて、許される形ごとに一つの構成子をもつ、論理式の上の帰納的な族を定める。ある論理式でのその元が、その論理式がクラスに属することの証拠である。まず Δ₀ の証拠を定め、次に有界性をブール値の判定で計算して Δ₀ の証拠を得る。続いて Σ₁ と Π₁ の証拠を定め、最後に Lévy 階層の各レベルの証拠を定める。この分類は論理式の書き方だけで決まり、真偽についてはまだ何も述べない。
 <!--/-->
 
 <!--en-->
-The chapter relies on one bridge between computation and proof. The type `Bool` has the two values `true` and `false`, and `_and_` conjoins two Boolean results. The operation `Bool→Type` sends a Boolean to a type: `true` goes to a one-point type and `false` to the empty type. Hence an element of `Bool→Type b` exists exactly when `b` is `true`. This is what lets a computed answer later serve as a proof obligation: a program can first decide a Boolean question about syntax, and the assertion that the answer came out `true` is itself a type one can inhabit.
+The Boolean test of the second section uses two operations of the Cubical library: the conjunction `_and_`{.Agda} of Booleans and the function `Bool→Type`{.Agda}, which turns a Boolean into a type. The conjunction is defined by recursion on its first argument:
+
+$$\mathsf{true}\mathbin{\mathsf{and}}b=b\qquad\mathsf{false}\mathbin{\mathsf{and}}b=\mathsf{false}$$
+
+The function `Bool→Type`{.Agda} sends `true`{.Agda} to the unit type at level `ℓ-zero`{.Agda}, whose only element is `tt`{.Agda}, and `false`{.Agda} to the empty type `⊥₀`{.Agda}. Thus `Bool→Type b`{.Agda} has an element exactly when `b`{.Agda} is `true`{.Agda}, and a Boolean computed by a program can be required as a hypothesis.
 <!--zh-->
-本章依赖一条从计算到证明的桥梁。类型 `Bool` 有 `true` 与 `false` 两个值，`_and_` 合取两个布尔结果。运算 `Bool→Type` 把布尔值送到一个类型：`true` 对应单点类型，`false` 对应空类型。于是 `Bool→Type b` 有元素当且仅当 `b` 为 `true`。这正是让计算结果日后能兼作证明义务的机制：程序可以先对语法作出布尔判定，而「答案为 `true`」这个断言本身就是一个可以有元素的类型。
+第二节的布尔检验要用到 Cubical 库的两个运算：布尔值的合取 `_and_`{.Agda}，以及把布尔值变成类型的函数 `Bool→Type`{.Agda}。合取对第一个参数递归定义：
+
+$$\mathsf{true}\mathbin{\mathsf{and}}b=b\qquad\mathsf{false}\mathbin{\mathsf{and}}b=\mathsf{false}$$
+
+函数 `Bool→Type`{.Agda} 把 `true`{.Agda} 送到等级 `ℓ-zero`{.Agda} 上的单元类型，其唯一元素是 `tt`{.Agda}；把 `false`{.Agda} 送到空类型 `⊥₀`{.Agda}。因此，`Bool→Type b`{.Agda} 有元素当且仅当 `b`{.Agda} 是 `true`{.Agda}；程序算出的布尔值便可以作为前提提出要求。
 <!--ja-->
-本章は計算から証明への一本の橋に依拠する。型 `Bool` は `true` と `false` の二つの値を持ち、`_and_` は二つのブール値の結果を連言する。演算 `Bool→Type` はブール値を型へ送る。`true` は一点型に、`false` は空な型に対応する。したがって `Bool→Type b` に元が存在するのは `b` が `true` のときちょうどである。この仕組みにより、計算の結果が後で証明義務を兼ねられる。プログラムはまず構文についてのブール的な問いを判定し、「答えが `true` になった」という主張はそれ自体が元を持てる型になるのである。
+第二節のブール値の判定は、Cubical ライブラリの二つの演算を使う。ブール値の連言 `_and_`{.Agda} と、ブール値を型に変える関数 `Bool→Type`{.Agda} である。連言は第一引数についての再帰で定義される。
+
+$$\mathsf{true}\mathbin{\mathsf{and}}b=b\qquad\mathsf{false}\mathbin{\mathsf{and}}b=\mathsf{false}$$
+
+関数 `Bool→Type`{.Agda} は `true`{.Agda} をレベル `ℓ-zero`{.Agda} の単元型へ送り、その唯一の元は `tt`{.Agda} である。`false`{.Agda} は空型 `⊥₀`{.Agda} へ送る。したがって `Bool→Type b`{.Agda} に元があるのは、`b`{.Agda} が `true`{.Agda} であるときに限る。こうして、プログラムが計算したブール値を仮定として要求できる。
 <!--/-->
 
 ```agda
@@ -41,33 +59,23 @@ open import Cubical.Data.Bool using ( _and_; Bool→Type )
 ```
 
 <!--en-->
-The formulas being classified come from the object language of `FOL.Syntax`: terms, the atomic relations `_∈̇_` and `_≐_`, the connectives, and two distinct pairs of quantifier forms. The bounded quantifiers `∀̇∈` and `∃̇∈` name their bound as a term of the language, while `∀̇_` and `∃̇_` quantify without one. Keeping the two kinds syntactically separate is what makes the whole classification possible: every family defined below is indexed by a `Formula K n`, so the Lévy hierarchy here is a predicate on syntax itself, never on semantic values.
-<!--zh-->
-被分类的公式来自 `FOL.Syntax` 的对象语言：词项、原子关系 `_∈̇_` 与 `_≐_`、联结词，以及两对不同的量词形式。有界量词 `∀̇∈` 与 `∃̇∈` 把界限写成语言中的词项，而 `∀̇_` 与 `∃̇_` 则不带界限地量化。两种量词在语法上分离，正是整个分类得以进行的前提：下面定义的每个族都以 `Formula K n` 为下标，所以这里的Lévy 层谱是语法本身的谓词，而不是语义值的谓词。
-<!--ja-->
-分類の対象となる論理式は、`FOL.Syntax` の対象言語に由来する。項、原子関係 `_∈̇_` と `_≐_`、結合子、そして二組の異なる量化子の形式である。有界量化子 `∀̇∈` と `∃̇∈` は界限を言語内の項として名指しするが、`∀̇_` と `∃̇_` は界限なしに量化する。二種の量化子が構文上区別されていることこそ、この分類全体を可能にする前提である。以下で定義される各族はいずれも `Formula K n` で添字付けられるため、ここでのLévy 階層は意味論的な値ではなく構文そのもの上の述語である。
-<!--/-->
-
-<!--en-->
 ## The Δ₀ witness
 
-`Δ₀` is an inductive family indexed by formulas: an inhabitant of `Δ₀ φ` is a witness, as explicit data, that every quantifier occurring in `φ` is bounded. The definition admits one constructor for each permitted formula shape and none for `∃̇` or `∀̇`; this absence is the classification. The family is parameterized by the constant domain `K` at some universe level `ℓc` but otherwise only by syntax, so the same witness type is available over any domain.
+When is every quantifier of a formula bounded? The answer can be read off the construction of the formula. An atomic formula and falsity contain no quantifier. A conjunction, disjunction or implication has only bounded quantifiers when both of its parts do. A bounded quantifier keeps the property, whatever its bound, because a bound is a term and contains no quantifier. An unbounded quantifier destroys it.
+
+**Definition** (`Δ₀`{.Agda}) For a constant domain `K : Type ℓc`{.Agda}, define the inductive family `Δ₀`{.Agda} over the formulas `Formula K n`{.Agda} of every [arity]{.term-ref #arity} `n`{.Agda}, with values in `Type ℓc`{.Agda}. An element of `Δ₀ φ`{.Agda} is a Δ₀ witness for `φ`{.Agda}. An atomic formula has a witness outright, and a conjunction or disjunction has one when both of its parts have one.
 <!--zh-->
 ## Δ₀ 见证
 
-`Δ₀` 是以公式为下标的归纳族：`Δ₀ φ` 的一个元素就是一份显式数据的见证，证明 `φ` 中出现的每个量词都有界。定义对每个获准的公式形状给一个构造子，而不给 `∃̇` 与 `∀̇` 任何构造子；**缺席即分类**。该族除在某个宇宙等级 `ℓc` 上以常元域 `K` 为参数外，只由语法决定，所以同一见证类型对任意常元域都可用。
+一条公式的量词何时全都有界？答案可以从公式的构造中读出。原子公式与假不含量词。合取、析取或蕴涵只含有界量词，当且仅当它的两部分都是如此。有界量词保持这一性质，无论界限是什么，因为界限是词项，不含量词。无界量词则破坏这一性质。
+
+**定义** (`Δ₀`{.Agda}) 给定常元域 `K : Type ℓc`{.Agda}，在各[元数]{.term-ref #arity} `n`{.Agda} 的公式 `Formula K n`{.Agda} 上定义归纳族 `Δ₀`{.Agda}，其值位于 `Type ℓc`{.Agda}。`Δ₀ φ`{.Agda} 的元素称为 `φ`{.Agda} 的 Δ₀ 见证。原子公式直接有见证；合取或析取在两部分都有见证时才有见证。
 <!--ja-->
 ## Δ₀ の証拠
 
-`Δ₀` は論理式で添字付けられた帰納的族である。`Δ₀ φ` の元は、`φ` に現れる量化子がすべて有界であることの、明示的なデータとしての証拠である。定義は許容される論理式の形ごとに一つの構成子を持ち、非有界な `∃̇` と `∀̇` には構成子を与えない。この不在こそが分類である。この族は、ある宇宙レベル `ℓc` の定数域 `K` をパラメータとするほかは構文だけで決まるため、同じ証拠の型が任意の定数域で使える。
-<!--/-->
+論理式の量化子がすべて有界になるのはいつだろうか。その答えは論理式の構成から読み取れる。原子論理式と偽は量化子を含まない。連言、選言、含意が有界な量化子だけを含むのは、二つの部分がともにそうであるときである。有界量化子は、限界が何であってもこの性質を保つ。限界は項であり、量化子を含まないからである。非有界量化子はこの性質を壊す。
 
-<!--en-->
-The guiding invariant of the Δ₀ family is: bounded quantifiers preserve boundedness, and unbounded quantifiers break it. The declaration realizes this as an inductive family `Δ₀` indexed by formulas of every [arity]{.term-ref #arity} `n`, living at the same universe level as `K`, so a witness is small data. An atomic formula such as `t ∈̇ u` is accepted outright: it contains no quantifier at all, so `δ-∈` (and its equality companion `δ-≐`) takes no argument. The class is then closed under the binary connectives, with `δ-∧` and `δ-∨` each demanding a witness for both components of the compound.
-<!--zh-->
-Δ₀ 族的指引性不变量是：有界量词保持有界性，无界量词破坏它。声明把它实现为以每个[元数]{.term-ref #arity} `n` 的公式为下标的归纳族 `Δ₀`，与 `K` 同处一个宇宙等级，故见证是小数据。像 `t ∈̇ u` 这样的原子公式被直接接受：它根本不含量词，所以 `δ-∈` (以及等式的同伴 `δ-≐`) 不带参数。该类随后对二元联结词封闭，`δ-∧` 与 `δ-∨` 各自要求复合公式两个成分都有见证。
-<!--ja-->
-Δ₀ の族を導く不変量は次のとおりである。有界量化子は有界性を保ち、非有界量化子はこれを壊す。宣言はこれを、任意の[アリティ]{.term-ref #arity} `n` の論理式で添字付けられた帰納的族 `Δ₀` として実現する。`K` と同じ宇宙レベルに住むので、証拠は小さなデータである。`t ∈̇ u` のような原子論理式はそのまま受け入れられる。量化子をまったく含まないため、`δ-∈` (および等式版の `δ-≐`) は引数を取らない。次にこのクラスは二項結合子の下で閉じ、`δ-∧` と `δ-∨` はそれぞれ複合論理式の両成分に対する証拠を要求する。
+**定義** (`Δ₀`{.Agda}) 定数域 `K : Type ℓc`{.Agda} に対し、各[アリティ]{.term-ref #arity} `n`{.Agda} の論理式 `Formula K n`{.Agda} の上の帰納的な族 `Δ₀`{.Agda} を、`Type ℓc`{.Agda} に値をとるものとして定める。`Δ₀ φ`{.Agda} の元を `φ`{.Agda} の Δ₀ の証拠と呼ぶ。原子論理式にはそのまま証拠があり、連言と選言は二つの部分に証拠があるときに証拠をもつ。
 <!--/-->
 
 ```agda
@@ -79,11 +87,11 @@ data Δ₀ {ℓc} {K : Type ℓc} : ∀ {n} → Formula K n → Type ℓc where
 ```
 
 <!--en-->
-Implication `δ-⇒` and falsity `δ-⊥`, which carries no quantifier, complete the quantifier-free shapes. The decisive rows are the bounded quantifiers: `δ-∀∈` and `δ-∃∈` take a witness for a body `φ` of [arity]{.term-ref #arity} `suc n` and return one for `∀̇∈ t φ` or `∃̇∈ t φ`, where the bound is the term `t`. Boundedness thus travels through a bounded quantifier unchanged. Equally decisive is what the list omits: no constructor mentions the unbounded `∃̇` or `∀̇`. A formula with an unbounded quantifier, such as `∃̇ (x₀ ∈̇ x₁)`, falls under no constructor, so no inhabitant of `Δ₀` at that index can ever be assembled. This refusal is the classification, not a theorem about it.
+Implication is treated like conjunction, and falsity has a witness outright. A bounded quantifier over a term `t`{.Agda} has a witness when its body, a formula in `Formula K (suc n)`{.Agda}, has one.
 <!--zh-->
-蕴涵 `δ-⇒` 与不带量词的伪式 `δ-⊥` 补齐了无量词的形状。决定性的行是有界量词：`δ-∀∈` 与 `δ-∃∈` 取[元数]{.term-ref #arity} `suc n` 的体 `φ` 的见证，返回 `∀̇∈ t φ` 或 `∃̇∈ t φ` 的见证，其界限是词项 `t`。于是有界性原封不动地穿过有界量词。同样决定性的是清单所省略者：没有任何构造子提到无界的 `∃̇` 或 `∀̇`。像 `∃̇ (x₀ ∈̇ x₁)` 这样含无界量词的公式不落入任何构造子，所以在该下标处根本拼不出 `Δ₀` 的元素。这种拒绝本身就是分类，而不是关于分类的定理。
+蕴涵与合取的处理方式相同，假直接有见证。以词项 `t`{.Agda} 为界的有界量词，在其公式体 (`Formula K (suc n)`{.Agda} 中的公式) 有见证时才有见证。
 <!--ja-->
-含意 `δ-⇒` と、量化子を持たない偽 `δ-⊥` が、量化子を含まない形を完成させる。決定的な行は有界量化子である。`δ-∀∈` と `δ-∃∈` は[アリティ]{.term-ref #arity} `suc n` の本体 `φ` に対する証拠を受け取り、`∀̇∈ t φ` あるいは `∃̇∈ t φ` の証拠を返す。界限は項 `t` である。こうして有界性は有界量化子をそのまま通過する。同じくらい決定的なのは、この一覧に欠けているものである。非有界な `∃̇` や `∀̇` に触れる構成子は一つもない。`∃̇ (x₀ ∈̇ x₁)` のように非有界量化子を含む論理式はどの構成子にも当てはまらず、その添字での `Δ₀` の元は決して組み立てられない。この拒否こそが分類であり、分類についての定理ではない。
+含意は連言と同じように扱い、偽にはそのまま証拠がある。項 `t`{.Agda} を限界とする有界量化子は、その本体、すなわち `Formula K (suc n)`{.Agda} の論理式に証拠があるときに証拠をもつ。
 <!--/-->
 
 ```agda
@@ -94,33 +102,37 @@ Implication `δ-⇒` and falsity `δ-⊥`, which carries no quantifier, complete
 ```
 
 <!--en-->
-Negation and truth need no special treatment because they are not primitive: in this syntax `¬̇ φ` is defined as `φ ⇒̇ ⊥̇` and `⊤̇` as `⊥̇ ⇒̇ ⊥̇`. Since implication and falsity already carry witnesses, boundedness of the defined formulas follows by the `δ-⇒` constructor.
+No constructor produces a witness for `∃̇ φ`{.Agda} or `∀̇ φ`{.Agda}. Every other constructor for a compound formula asks for witnesses of its parts, so a formula with an unbounded quantifier anywhere inside has no Δ₀ witness. Negation [¬̇_](FOL.Syntax.html#¬̇_){.Agda} and truth [⊤̇](FOL.Syntax.html#⊤̇){.Agda} need no constructors of their own, because the object language defines them as implications into `⊥̇`{.Agda}; their witnesses are built with `δ-⇒`{.Agda} and `δ-⊥`{.Agda}.
+
+The family `Δ₀`{.Agda} has the type of a [FormulaClass](FOL.Hyperdoctrine.html#FormulaClass){.Agda}: a family of types over formulas of every [arity]{.term-ref #arity}, whose elements are the reasons that a formula belongs to the class.
 <!--zh-->
-否定与真无需特殊处理，因为它们不是原始的：在这套语法中，`¬̇ φ` 定义为 `φ ⇒̇ ⊥̇`，`⊤̇` 定义为 `⊥̇ ⇒̇ ⊥̇`。既然蕴涵与伪式已有见证，被定义公式的有界性便由 `δ-⇒` 构造子推出。
+没有构造子能为 `∃̇ φ`{.Agda} 或 `∀̇ φ`{.Agda} 给出见证。复合公式的其余构造子都要求其各部分的见证，所以只要公式内部某处有无界量词，它就没有 Δ₀ 见证。否定 [¬̇_](FOL.Syntax.html#¬̇_){.Agda} 与真 [⊤̇](FOL.Syntax.html#⊤̇){.Agda} 不需要自己的构造子，因为对象语言把它们定义为到 `⊥̇`{.Agda} 的蕴涵；它们的见证由 `δ-⇒`{.Agda} 与 `δ-⊥`{.Agda} 构成。
+
+族 `Δ₀`{.Agda} 具有 [FormulaClass](FOL.Hyperdoctrine.html#FormulaClass){.Agda} 的类型：它是各[元数]{.term-ref #arity}的公式上的类型族，其元素是公式属于该类的理由。
 <!--ja-->
-否定と真理に特別な扱いは要らない。それらは原始的ではないからである。この構文では `¬̇ φ` は `φ ⇒̇ ⊥̇` として、`⊤̇` は `⊥̇ ⇒̇ ⊥̇` として定義されている。含意と偽がすでに証拠を持つため、定義された論理式の有界性は `δ-⇒` 構成子から従う。
+`∃̇ φ`{.Agda} や `∀̇ φ`{.Agda} の証拠を作る構成子はない。複合論理式に対するほかの構成子はどれも部分の証拠を要求するので、内部のどこかに非有界量化子をもつ論理式には Δ₀ の証拠がない。否定 [¬̇_](FOL.Syntax.html#¬̇_){.Agda} と真 [⊤̇](FOL.Syntax.html#⊤̇){.Agda} には独自の構成子が要らない。対象言語はそれらを `⊥̇`{.Agda} への含意として定義しているので、その証拠は `δ-⇒`{.Agda} と `δ-⊥`{.Agda} で作れる。
+
+族 `Δ₀`{.Agda} は [FormulaClass](FOL.Hyperdoctrine.html#FormulaClass){.Agda} の型をもつ。すなわち各[アリティ]{.term-ref #arity}の論理式の上の型の族であり、その元は論理式がそのクラスに属する理由である。
 <!--/-->
 
 <!--en-->
 ## Checking concrete formulas
 
-Reading a formula against the constructor list by hand is unnecessary: the function `bounded` traverses the syntax and returns `true` exactly when no unbounded quantifier is met, and `checkΔ₀` converts the assertion that this Boolean came out `true` into an actual `Δ₀` witness. The proved direction is one-way: Boolean success yields a witness. The definition is not claimed to be a decision procedure in the opposite direction, and no completeness result is proved here.
+A witness follows the construction of its formula step by step, so a program can build it. For a formula written out from its constructors, we first compute a Boolean answer and then turn the answer `true`{.Agda} into a witness.
+
+**Definition** (`bounded`{.Agda}) For a formula `φ`{.Agda}, define the Boolean `bounded φ`{.Agda}, which is `true`{.Agda} when no unbounded quantifier occurs in `φ`{.Agda}. An atomic formula gives `true`{.Agda}, and a conjunction or disjunction gives the conjunction `_and_`{.Agda} of the answers for its parts.
 <!--zh-->
 ## 检查具体公式
 
-逐条对照构造子清单去读一个公式并无必要：函数 `bounded` 遍历语法，恰在未遇到无界量词时返回 `true`；`checkΔ₀` 再把「这个布尔值为 `true`」这一断言转成真正的 `Δ₀` 见证。已证明的方向是单向的：布尔成功给出见证。这里并未声称该定义是反方向的判定过程，也没有证明任何完备性结果。
+见证逐步跟随公式的构造，所以可以由程序来构造它。对于由构造子写出的公式，我们先计算一个布尔答案，再把答案 `true`{.Agda} 转换为见证。
+
+**定义** (`bounded`{.Agda}) 给定公式 `φ`{.Agda}，定义布尔值 `bounded φ`{.Agda}，当 `φ`{.Agda} 中不出现无界量词时它为 `true`{.Agda}。原子公式给出 `true`{.Agda}；合取或析取给出其两部分答案的合取 `_and_`{.Agda}。
 <!--ja-->
 ## 具体的な論理式を判定する
 
-論理式を一つずつ構成子のリストと突き合わせて読む必要はない。関数 `bounded` は構文を走査し、非有界な量化子に出会わないときにちょうど `true` を返し、`checkΔ₀` はこのブール値が `true` になったという主張を実際の `Δ₀` の証拠へ変換する。証明された方向は一方向である。ブール値の成功が証拠を与える。この定義が逆方向の判定手続きであるとは主張せず、完全性の結果もここでは証明しない。
-<!--/-->
+証拠は論理式の構成を一段ずつたどるので、プログラムで作ることができる。構成子で書き下された論理式について、まずブール値の答えを計算し、次に答え `true`{.Agda} を証拠に変える。
 
-<!--en-->
-Building Δ₀ witnesses by hand is unnecessary once the invariant can be checked mechanically. The function `bounded` walks through a formula and reports a `Bool`: atomic formulas and falsity report `true` outright, while each binary connective conjoins the results of its two subformulas with `_and_`. At this stage the check simply mirrors the shapes that Δ₀ accepts, one recursion per formula constructor.
-<!--zh-->
-一旦不变量可以机械地检查，手工构造 Δ₀ 见证就不必要了。函数 `bounded` 遍历公式并报告一个 `Bool`：原子公式与伪式直接报告 `true`，每个二元联结词则用 `_and_` 合取两个子公式的结果。此阶段的检查只是逐个公式构造子地镜像 Δ₀ 所接受的形状。
-<!--ja-->
-不変量が機械的に検査できるなら、Δ₀ の証拠を手で組み立てる必要はない。関数 `bounded` は論理式をたどって `Bool` を報告する。原子論理式と偽はそのまま `true` を返し、各二項結合子は `_and_` で二つの部分論理式の結果を連言する。この段階の検査は、Δ₀ が受け入れる形を論理式の構成子ごとに一つの再帰で写しているにすぎない。
+**定義** (`bounded`{.Agda}) 論理式 `φ`{.Agda} に対し、ブール値 `bounded φ`{.Agda} を定める。これは `φ`{.Agda} に非有界量化子が現れないとき `true`{.Agda} になる。原子論理式は `true`{.Agda} を与え、連言と選言は二つの部分の答えの連言 `_and_`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -132,11 +144,11 @@ bounded (φ ∨̇ ψ) = bounded φ and bounded ψ
 ```
 
 <!--en-->
-Here the invariant does real work. Both unbounded quantifiers return `false`, so a single unbounded occurrence anywhere in a formula spoils the whole check, whatever its subformulas look like. The bounded quantifiers behave oppositely: the recursion just continues into the body, because the bound `t` is a term of the syntax and cannot conceal a quantifier. The rule `bounded (∀̇∈ t φ) = bounded φ` is the computational counterpart of the Δ₀ constructor that let boundedness pass through.
+Implication is treated in the same way, and falsity gives `true`{.Agda}. Both unbounded quantifiers give `false`{.Agda}, whatever their body. A bounded quantifier gives the answer for its body, since its bound is a term and contains no quantifier.
 <!--zh-->
-不变量在这里真正发挥作用。两个无界量词都返回 `false`，所以公式中任何一处出现无界量词，无论子公式如何，整个检查即告失败。有界量词则相反：递归直接进入体公式，因为界限 `t` 是语法中的词项，藏不住量词。规则 `bounded (∀̇∈ t φ) = bounded φ` 正是那条允许有界性穿过的 Δ₀ 构造子的计算对应物。
+蕴涵的处理方式相同，假给出 `true`{.Agda}。两种无界量词都给出 `false`{.Agda}，无论公式体是什么。有界量词给出其公式体的答案，因为它的界限是词项，不含量词。
 <!--ja-->
-ここで不変量が本領を発揮する。二つの非有界量化子はどちらも `false` を返すため、論理式のどこかに非有界量化子が一度現れれば、部分論理式がどうであれ検査全体が失敗する。有界量化子は逆で、再帰はそのまま本体へ進む。界限 `t` は構文の項であり、量化子を隠せないからである。規則 `bounded (∀̇∈ t φ) = bounded φ` は、有界性を通過させた Δ₀ の構成子の計算上の対応物である。
+含意も同じように扱い、偽は `true`{.Agda} を与える。二つの非有界量化子は、本体が何であっても `false`{.Agda} を与える。有界量化子は本体の答えを与える。限界は項であり、量化子を含まないからである。
 <!--/-->
 
 ```agda
@@ -148,11 +160,17 @@ bounded (∀̇∈ t φ) = bounded φ
 ```
 
 <!--en-->
-A Boolean `true` at a conjunction means two things at once, and the private helper `and-out` takes it apart. Given `a b : Bool` and an inhabitant of `Bool→Type (a and b)`, it returns a pair of inhabitants, one for `Bool→Type a` and one for `Bool→Type b`. When `a` is `false`, the input would have to inhabit `Bool→Type false`, an empty type, so the case is discharged by the absurd pattern `()`. When `a` is `true`, the unit element `_` proves the first conjunct and the given `h` already is the second.
+The bounded existential is treated like the bounded universal.
+
+**Lemma** (`and-out`{.Agda}) A true conjunction of Booleans splits into its two parts: an element of `Bool→Type (a and b)`{.Agda} gives elements of `Bool→Type a`{.Agda} and `Bool→Type b`{.Agda}. Split on `a`{.Agda}. If `a`{.Agda} is `false`{.Agda}, then `a and b`{.Agda} computes to `false`{.Agda}, and the input would lie in the empty type. Agda records such a case with the absurd pattern `()`{.Agda}, and the clause needs no right-hand side. If `a`{.Agda} is `true`{.Agda}, then `a and b`{.Agda} computes to `b`{.Agda}: the first component is `tt`{.Agda}, and the input itself is the second. The function is private to this chapter.
 <!--zh-->
-合取处的布尔值 `true` 意味着两件事，私有辅助函数 `and-out` 把它拆开。给定 `a b : Bool` 与 `Bool→Type (a and b)` 的一个元素，它返回一对元素，分别属于 `Bool→Type a` 与 `Bool→Type b`。当 `a` 为 `false` 时，输入将不得不落入空类型 `Bool→Type false`，所以该情形由荒谬模式 `()` 直接打发。当 `a` 为 `true` 时，单位元 `_` 证明第一个合取支，而给定的 `h` 本身就是第二个。
+有界存在量词与有界全称量词的处理方式相同。
+
+**引理** (`and-out`{.Agda}) 为真的布尔合取可以拆成两部分：`Bool→Type (a and b)`{.Agda} 的元素给出 `Bool→Type a`{.Agda} 与 `Bool→Type b`{.Agda} 的元素。对 `a`{.Agda} 分情形。若 `a`{.Agda} 为 `false`{.Agda}，则 `a and b`{.Agda} 计算为 `false`{.Agda}，输入将落在空类型中。Agda 用荒谬模式 (absurd pattern) `()`{.Agda} 记下这种情形，这一子句无须写出等号右边。若 `a`{.Agda} 为 `true`{.Agda}，则 `a and b`{.Agda} 计算为 `b`{.Agda}：第一个分量是 `tt`{.Agda}，第二个分量就是输入本身。这个函数是本章私有的。
 <!--ja-->
-連言におけるブール値 `true` は一度に二つのことを意味するので、プライベートな補助関数 `and-out` がそれを分解する。`a b : Bool` と `Bool→Type (a and b)` の元が与えられると、`Bool→Type a` と `Bool→Type b` それぞれの元の組を返す。`a` が `false` のとき、入力は空な型 `Bool→Type false` に属さねばならず、この場合は荒謬パターン `()` で片付く。`a` が `true` のときは、単位元 `_` が第一の連言肢を証明し、与えられた `h` がそのまま第二の連言肢になる。
+有界な存在量化子は、有界な全称量化子と同じように扱う。
+
+**補題** (`and-out`{.Agda}) 真であるブール値の連言は二つの部分に分かれる。`Bool→Type (a and b)`{.Agda} の元から、`Bool→Type a`{.Agda} と `Bool→Type b`{.Agda} の元が得られる。`a`{.Agda} について場合分けする。`a`{.Agda} が `false`{.Agda} なら `a and b`{.Agda} は `false`{.Agda} と計算され、入力は空型に属することになる。Agda はこのような場合を absurd パターン `()`{.Agda} で表し、その節には右辺が要らない。`a`{.Agda} が `true`{.Agda} なら `a and b`{.Agda} は `b`{.Agda} と計算される。第一成分は `tt`{.Agda} であり、入力そのものが第二成分である。この関数は本章の中で非公開である。
 <!--/-->
 
 ```agda
@@ -165,15 +183,26 @@ private
 ```
 
 <!--en-->
-The function `checkΔ₀` is where the Boolean decision becomes evidence. It takes a formula `φ` and an inhabitant of `Bool→Type (bounded φ)`, which can exist only if the traversal computed `true`, and produces an actual `Δ₀ φ` witness. The atomic cases return the corresponding constructors directly, with the hypothesis `h` unused. For a conjunction, `bounded (φ ∧̇ ψ)` computes to `bounded φ and bounded ψ`, so `and-out` splits `h` into the two per-conjunct proofs `p .fst` and `p .snd`, and the recursive calls supply the sub-witnesses that `δ-∧` reassembles.
+**Lemma** (`checkΔ₀`{.Agda}) For every formula `φ`{.Agda}, an element of `Bool→Type (bounded φ)`{.Agda} yields a Δ₀ witness for `φ`{.Agda}.
 <!--zh-->
-函数 `checkΔ₀` 正是布尔判定变成证据之处。它取公式 `φ` 与 `Bool→Type (bounded φ)` 的一个元素，后者只有在遍历算出 `true` 时才可能存在，并产出真正的 `Δ₀ φ` 见证。原子情形直接返回相应构造子，前提 `h` 用不上。合取情形中，`bounded (φ ∧̇ ψ)` 计算为 `bounded φ and bounded ψ`，于是 `and-out` 把 `h` 拆成两个逐支证明 `p .fst` 与 `p .snd`，递归调用给出子见证，再由 `δ-∧` 重组。
+**引理** (`checkΔ₀`{.Agda}) 对每条公式 `φ`{.Agda}，`Bool→Type (bounded φ)`{.Agda} 的元素给出 `φ`{.Agda} 的 Δ₀ 见证。
 <!--ja-->
-ブール的な判定が証拠に変わるのが関数 `checkΔ₀` である。この関数は論理式 `φ` と `Bool→Type (bounded φ)` の元を受け取る。`Bool→Type (bounded φ)` の元が存在するのは走査が `true` と計算したときに限られ、関数は実際の `Δ₀ φ` の証拠を返す。原子論理式の場合は対応する構成子を直接返し、仮定 `h` は使われない。連言の場合、`bounded (φ ∧̇ ψ)` は `bounded φ and bounded ψ` と計算されるので、`and-out` が `h` を連言肢ごとの二つの証明 `p .fst` と `p .snd` に分解し、再帰呼び出しが下位の証拠を供給して `δ-∧` が組み立て直す。
+**補題** (`checkΔ₀`{.Agda}) すべての論理式 `φ`{.Agda} について、`Bool→Type (bounded φ)`{.Agda} の元から `φ`{.Agda} の Δ₀ の証拠が得られる。
 <!--/-->
 
 ```agda
 checkΔ₀ : ∀ {ℓc} {K : Type ℓc} {n} (φ : Formula K n) → Bool→Type (bounded φ) → Δ₀ φ
+```
+
+<!--en-->
+**Proof** By recursion on `φ`{.Agda}, with `h`{.Agda} the given element. An atomic formula has its witness outright, and `h`{.Agda} is not needed. For `φ ∧̇ ψ`{.Agda}, the type of `h`{.Agda} computes to `Bool→Type (bounded φ and bounded ψ)`{.Agda}. The lemma `and-out`{.Agda} splits `h`{.Agda} into a pair `p`{.Agda}, whose components serve the recursive calls for `φ`{.Agda} and `ψ`{.Agda}, and `δ-∧`{.Agda} combines the two witnesses.
+<!--zh-->
+**证明** 对 `φ`{.Agda} 递归，记给定的元素为 `h`{.Agda}。原子公式直接有见证，用不到 `h`{.Agda}。对于 `φ ∧̇ ψ`{.Agda}，`h`{.Agda} 的类型计算为 `Bool→Type (bounded φ and bounded ψ)`{.Agda}。引理 `and-out`{.Agda} 把 `h`{.Agda} 拆成序对 `p`{.Agda}，它的两个分量分别用于对 `φ`{.Agda} 与 `ψ`{.Agda} 的递归调用，再由 `δ-∧`{.Agda} 组合两个见证。
+<!--ja-->
+**証明** 与えられた元を `h`{.Agda} とし、`φ`{.Agda} についての再帰で構成する。原子論理式にはそのまま証拠があり、`h`{.Agda} は使わない。`φ ∧̇ ψ`{.Agda} では、`h`{.Agda} の型は `Bool→Type (bounded φ and bounded ψ)`{.Agda} と計算される。補題 `and-out`{.Agda} が `h`{.Agda} を対 `p`{.Agda} に分け、その二つの成分が `φ`{.Agda} と `ψ`{.Agda} についての再帰呼び出しに使われる。`δ-∧`{.Agda} が二つの証拠を組み合わせる。
+<!--/-->
+
+```agda
 checkΔ₀ (t ∈̇ u) h = δ-∈
 checkΔ₀ (t ≐ u) h = δ-≐
 checkΔ₀ (φ ∧̇ ψ) h = δ-∧ (checkΔ₀ φ (p .fst)) (checkΔ₀ ψ (p .snd))
@@ -181,11 +210,11 @@ checkΔ₀ (φ ∧̇ ψ) h = δ-∧ (checkΔ₀ φ (p .fst)) (checkΔ₀ ψ (p .
 ```
 
 <!--en-->
-Disjunction and implication repeat the same move: each splits `h` with `and-out`, runs the two recursive calls, and recombines with `δ-∨` or `δ-⇒`. Falsity needs only `δ-⊥`. With these clauses, every quantifier-free shape that Δ₀ accepts has a route from the Boolean result to a witness.
+Disjunction and implication repeat this step with `δ-∨`{.Agda} and `δ-⇒`{.Agda}, and falsity has the witness `δ-⊥`{.Agda}.
 <!--zh-->
-析取与蕴涵重复同一动作：各自用 `and-out` 拆开 `h`，运行两次递归调用，再以 `δ-∨` 或 `δ-⇒` 重组。伪式只需 `δ-⊥`。有了这些子句，Δ₀ 接受的每个无量词形状都有了从布尔结果到见证的路径。
+析取与蕴涵重复这一步，分别用 `δ-∨`{.Agda} 与 `δ-⇒`{.Agda}；假的见证是 `δ-⊥`{.Agda}。
 <!--ja-->
-選言と含意は同じ動きを繰り返す。それぞれ `and-out` で `h` を分解し、二つの再帰呼び出しを実行して、`δ-∨` か `δ-⇒` で組み立て直す。偽は `δ-⊥` だけで足りる。これらの節により、Δ₀ が受け入れる量子化を含まないすべての形について、ブール値の結果から証拠への道が用意された。
+選言と含意は、それぞれ `δ-∨`{.Agda} と `δ-⇒`{.Agda} で同じ手順を繰り返す。偽の証拠は `δ-⊥`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -197,11 +226,11 @@ checkΔ₀ ⊥̇ h = δ-⊥
 ```
 
 <!--en-->
-The remaining clauses close the argument. For the unbounded quantifiers, `bounded (∃̇ φ)` and `bounded (∀̇ φ)` both compute to `false`, so the hypothesis `h` would have to inhabit `Bool→Type false`, an empty type; the absurd pattern `()` accepts the case precisely because no such inhabitant exists. For the bounded quantifiers, `bounded (∀̇∈ t φ)` computes to `bounded φ`, so `h` passes unchanged to the body and the recursive result is wrapped with `δ-∀∈` or `δ-∃∈`. In total the clauses establish `bounded φ ≡ true → Δ₀ φ` for every formula: computational success yields evidence. The terms `t` and `u` never influence the outcome, and the converse direction is not claimed anywhere here.
+For an unbounded quantifier, the type of `h`{.Agda} computes to `Bool→Type false`{.Agda}, which is empty, so the absurd pattern closes the case. For a bounded quantifier with body `φ`{.Agda}, the type of `h`{.Agda} computes to `Bool→Type (bounded φ)`{.Agda}, so `h`{.Agda} passes unchanged to the recursive call, and `δ-∀∈`{.Agda} or `δ-∃∈`{.Agda} adds the quantifier.
 <!--zh-->
-余下的子句收束论证。对无界量词，`bounded (∃̇ φ)` 与 `bounded (∀̇ φ)` 都计算为 `false`，于是前提 `h` 将不得不落入空类型 `Bool→Type false`；荒谬模式 `()` 之所以能接受该情形，正因为这样的元素不存在。对有界量词，`bounded (∀̇∈ t φ)` 计算为 `bounded φ`，于是 `h` 原样传给体公式，递归结果用 `δ-∀∈` 或 `δ-∃∈` 包住。合起来，这些子句对每个公式确立 `bounded φ ≡ true → Δ₀ φ`：计算上的成功给出证据。词项 `t` 与 `u` 从不影响结果，而相反方向在这里任何地方都未被声称。
+对于无界量词，`h`{.Agda} 的类型计算为空类型 `Bool→Type false`{.Agda}，所以由荒谬模式结束这一情形。对于公式体为 `φ`{.Agda} 的有界量词，`h`{.Agda} 的类型计算为 `Bool→Type (bounded φ)`{.Agda}，所以 `h`{.Agda} 原样传给递归调用，再由 `δ-∀∈`{.Agda} 或 `δ-∃∈`{.Agda} 加上量词。
 <!--ja-->
-残りの節が議論を閉じる。非有界量化子については、`bounded (∃̇ φ)` と `bounded (∀̇ φ)` はどちらも `false` と計算されるため、仮定 `h` は空な型 `Bool→Type false` に属さねばならない。そのような元は存在しないからこそ、荒謬パターン `()` がこの場合を受け止められる。有界量化子については、`bounded (∀̇∈ t φ)` は `bounded φ` と計算されるので、`h` はそのまま本体に渡され、再帰の結果を `δ-∀∈` か `δ-∃∈` で包む。全体として、これらの節はすべての論理式に対して `bounded φ ≡ true → Δ₀ φ` を確立する。計算上の成功が証拠を与えるのである。項 `t` と `u` は結果に影響せず、逆向きの主張はここではどこにも行われない。
+非有界量化子では、`h`{.Agda} の型は空型 `Bool→Type false`{.Agda} と計算されるので、absurd パターンでこの場合を閉じる。本体が `φ`{.Agda} の有界量化子では、`h`{.Agda} の型は `Bool→Type (bounded φ)`{.Agda} と計算されるので、`h`{.Agda} をそのまま再帰呼び出しに渡し、`δ-∀∈`{.Agda} か `δ-∃∈`{.Agda} で量化子を加える。
 <!--/-->
 
 ```agda
@@ -212,25 +241,31 @@ checkΔ₀ (∃̇∈ t φ) h = δ-∃∈ (checkΔ₀ φ h)
 ```
 
 <!--en-->
-## Σ₁ and Π₁
-
-Once formulas can be unboundedly quantified, the natural next question is how many unbounded quantifiers, and of which kind, a formula may contain. Σ₁ and Π₁ answer for exactly one block: a Σ₁ witness is either a Δ₀ witness, or one more unbounded existential applied to a Σ₁ witness for the body. So Σ₁-witnesses form a type nested over itself, recording any finite run of existentials over a Δ₀ core, and Π₁ is the same construction with the polarity flipped. Neither class allows the two quantifier kinds to alternate, and each binder consumes a body of [arity]{.term-ref #arity} `suc n` while producing a formula of [arity]{.term-ref #arity} `n`. The two families here stand alone; the next section reorganizes the same idea into a uniform hierarchy indexed by a level.
+Thus a computed `true`{.Agda} yields a witness. For a formula written out from its constructors, with any terms, `bounded φ`{.Agda} computes to `true`{.Agda} when its quantifiers are bounded, `Bool→Type true`{.Agda} is the unit type, and `checkΔ₀ φ tt`{.Agda} is a Δ₀ witness for `φ`{.Agda} with no constructor written by hand.
 <!--zh-->
-## Σ₁ 与 Π₁
-
-公式既然可以无界量化，下一个自然的问题是：公式可以含多少个无界量词、是哪种。Σ₁ 与 Π₁ 恰好对一段量词作出回答：Σ₁ 见证要么是 Δ₀ 见证，要么是对某个 Σ₁ 见证 (其体公式) 再多施加一个无界存在量词。因此 Σ₁ 见证构成一个套在自己之上的类型，记录 Δ₀ 核心之上任意有限段存在量词；Π₁ 则是同一构造、极性翻转。两类都不允许两种量词交替，且每个约束子消耗[元数]{.term-ref #arity} `suc n` 的体、产出[元数]{.term-ref #arity} `n` 的公式。这里的两族是独立定义的；下一节把同一想法重组成按级别下标的统一的 Lévy 层谱。
+因此，算出的 `true`{.Agda} 给出见证。对于由构造子写出的公式 (其中的词项任意)，只要量词都有界，`bounded φ`{.Agda} 就计算为 `true`{.Agda}，`Bool→Type true`{.Agda} 是单元类型，于是 `checkΔ₀ φ tt`{.Agda} 就是 `φ`{.Agda} 的 Δ₀ 见证，无须手写任何构造子。
 <!--ja-->
-## Σ₁ と Π₁
-
-論理式が非有界に量化できるなら、次の自然な問いは、いくつの、どの種の非有界量化子を含んでよいかである。Σ₁ と Π₁ はちょうど一つの列について答える。Σ₁ の証拠は、Δ₀ の証拠であるか、本体に対する Σ₁ の証拠に非有界な存在量化子をもう一つ施したものである。つまり Σ₁ の証拠は自分自身の上に重なる型をなし、Δ₀ の核の上の任意に有限な存在量化子の列を記録する。Π₁ は同じ構成で極性を逆にしたものである。どちらのクラスも二種の量化子の交替を許さず、各束縛子は[アリティ]{.term-ref #arity} `suc n` の本体を消費して[アリティ]{.term-ref #arity} `n` の論理式を生む。ここでの二つの族は独立に定義されており、次の節が同じ考えをレベルで添字付けられた一様な Lévy 階層へ組み替える。
+したがって、計算された `true`{.Agda} から証拠が得られる。構成子で書き下された論理式では、項が何であっても、量化子がすべて有界なら `bounded φ`{.Agda} は `true`{.Agda} と計算され、`Bool→Type true`{.Agda} は単元型である。そのため `checkΔ₀ φ tt`{.Agda} が `φ`{.Agda} の Δ₀ の証拠となり、構成子を手で書く必要はない。
 <!--/-->
 
 <!--en-->
-The nesting is visible in the two constructors of `Σ₁`. The base `σ-Δ₀` embeds any Δ₀ witness unchanged, so every bounded formula counts as Σ₁ with no extra quantifiers. The step `σ-∃` prepends one unbounded existential: from a Σ₁ witness for a body of [arity]{.term-ref #arity} `suc n` it builds one for `∃̇ φ`. Applying `σ-∃` repeatedly builds a finite block of existentials, and the block must end in a `σ-Δ₀` core; there is no way to introduce a universal quantifier along the way.
+## Σ₁ and Π₁
+
+A formula that is not Δ₀ has unbounded quantifiers. The simplest such formulas say that some objects exist with a bounded property: they put a block of unbounded existential quantifiers in front of a Δ₀ formula. These are the Σ₁ formulas. Dually, the Π₁ formulas put a block of unbounded universal quantifiers in front of a Δ₀ formula.
+
+**Definition** (`Σ₁`{.Agda}) Define the inductive family `Σ₁`{.Agda} over formulas, with values in `Type ℓc`{.Agda} as for `Δ₀`{.Agda}. The constructor `σ-Δ₀`{.Agda} turns a Δ₀ witness into a Σ₁ witness, and `σ-∃`{.Agda} turns a Σ₁ witness for a body of [arity]{.term-ref #arity} `suc n`{.Agda} into one for `∃̇ φ`{.Agda}.
 <!--zh-->
-这种嵌套在 `Σ₁` 的两个构造子中清晰可见。基座 `σ-Δ₀` 原样嵌入任何 Δ₀ 见证，于是每个有界公式都算 Σ₁，不带额外量词。台阶 `σ-∃` 前置一个无界存在量词：从[元数]{.term-ref #arity} `suc n` 的体的 Σ₁ 见证构造出 `∃̇ φ` 的见证。反复使用 `σ-∃` 便得到有限段存在量词，而这一段必须终于 `σ-Δ₀` 核心；途中没有办法引入全称量词。
+## Σ₁ 与 Π₁
+
+不属于 Δ₀ 的公式含有无界量词。这类公式中最简单的，说的是存在一些具有某种有界性质的对象：它们在 Δ₀ 公式前面加一段无界存在量词。这就是 Σ₁ 公式。对偶地，Π₁ 公式在 Δ₀ 公式前面加一段无界全称量词。
+
+**定义** (`Σ₁`{.Agda}) 在公式上定义归纳族 `Σ₁`{.Agda}，其值与 `Δ₀`{.Agda} 一样位于 `Type ℓc`{.Agda}。构造子 `σ-Δ₀`{.Agda} 把 Δ₀ 见证变为 Σ₁ 见证；`σ-∃`{.Agda} 把[元数]{.term-ref #arity}为 `suc n`{.Agda} 的公式体的 Σ₁ 见证变为 `∃̇ φ`{.Agda} 的 Σ₁ 见证。
 <!--ja-->
-この重なりは `Σ₁` の二つの構成子にはっきり現れる。基底 `σ-Δ₀` は任意の Δ₀ の証拠をそのまま埋め込むので、すべての有界論理式は追加の量化子なしで Σ₁ に数えられる。ステップ `σ-∃` は非有界な存在量化子を一つ前置きし、[アリティ]{.term-ref #arity} `suc n` の本体に対する Σ₁ の証拠から `∃̇ φ` の証拠を作る。`σ-∃` を繰り返せば有限個の存在量化子の列ができ、その列は `σ-Δ₀` の核で終わらねばならず、途中で全称量化子を入れる道はない。
+## Σ₁ と Π₁
+
+Δ₀ でない論理式は非有界量化子を含む。そのうち最も単純なものは、ある有界な性質をもつ対象が存在することを述べる。すなわち Δ₀ 論理式の前に非有界な存在量化子の列を置く。これが Σ₁ 論理式である。双対的に、Π₁ 論理式は Δ₀ 論理式の前に非有界な全称量化子の列を置く。
+
+**定義** (`Σ₁`{.Agda}) 論理式の上の帰納的な族 `Σ₁`{.Agda} を、`Δ₀`{.Agda} と同じく `Type ℓc`{.Agda} に値をとるものとして定める。構成子 `σ-Δ₀`{.Agda} は Δ₀ の証拠を Σ₁ の証拠に変え、`σ-∃`{.Agda} は[アリティ]{.term-ref #arity} `suc n`{.Agda} の本体に対する Σ₁ の証拠を `∃̇ φ`{.Agda} に対する Σ₁ の証拠に変える。
 <!--/-->
 
 ```agda
@@ -240,11 +275,17 @@ data Σ₁ {ℓc} {K : Type ℓc} : ∀ {n} → Formula K n → Type ℓc where
 ```
 
 <!--en-->
-`Π₁` is the mirror image: `π-Δ₀` shares the same Δ₀ base, and `π-∀` prepends one unbounded universal, again from a body of [arity]{.term-ref #arity} `suc n`. The two families are built by the same nesting pattern with the quantifier polarity reversed, and this difference in polarity is exactly what later absoluteness arguments will read off the witnesses.
+Every Σ₁ witness is therefore a finite run of `σ-∃`{.Agda} ending in `σ-Δ₀`{.Agda}: a block of unbounded existentials in front of a Δ₀ formula. No constructor admits a universal quantifier in the block or a connective above it. For instance, `∃̇ φ ∧̇ ∃̇ ψ`{.Agda} has no Σ₁ witness: a conjunction can only receive one through `σ-Δ₀`{.Agda}, and a Δ₀ witness excludes `∃̇`{.Agda}.
+
+**Definition** (`Π₁`{.Agda}) Dually, `π-Δ₀`{.Agda} turns a Δ₀ witness into a Π₁ witness, and `π-∀`{.Agda} adds one unbounded universal quantifier in front of a Π₁ formula.
 <!--zh-->
-`Π₁` 是其镜像：`π-Δ₀` 共享同一个 Δ₀ 基座，`π-∀` 前置一个无界全称量词，同样取自[元数]{.term-ref #arity} `suc n` 的体。两族由同一嵌套模式构成，只是量词极性相反，而这一极性之差正是后面绝对性论证要从见证中读出的东西。
+因此，每个 Σ₁ 见证都是有限次 `σ-∃`{.Agda} 后接一个 `σ-Δ₀`{.Agda}：Δ₀ 公式前面的一段无界存在量词。没有构造子允许这段量词中出现全称量词，也没有构造子允许在它上方出现联结词。例如，`∃̇ φ ∧̇ ∃̇ ψ`{.Agda} 没有 Σ₁ 见证：合取只能经由 `σ-Δ₀`{.Agda} 得到见证，而 Δ₀ 见证排除了 `∃̇`{.Agda}。
+
+**定义** (`Π₁`{.Agda}) 对偶地，`π-Δ₀`{.Agda} 把 Δ₀ 见证变为 Π₁ 见证，`π-∀`{.Agda} 则在 Π₁ 公式前面加一个无界全称量词。
 <!--ja-->
-`Π₁` はその鏡像である。`π-Δ₀` は同じ Δ₀ の基底を共有し、`π-∀` は非有界な全称量化子を一つ前置きする。ここでも本体の[アリティ]{.term-ref #arity}は `suc n` である。二つの族は量化子の極性を逆にした同じ重ね方で作られており、この極性の違いこそ、後に絶対性の議論が証拠から読み取るものである。
+したがって、Σ₁ の証拠はどれも `σ-∃`{.Agda} の有限回の繰り返しが `σ-Δ₀`{.Agda} で終わるものであり、Δ₀ 論理式の前に置かれた非有界な存在量化子の列を表す。この列に全称量化子を入れる構成子も、列の外側に結合子を置く構成子もない。たとえば `∃̇ φ ∧̇ ∃̇ ψ`{.Agda} には Σ₁ の証拠がない。連言が証拠を得る道は `σ-Δ₀`{.Agda} だけであり、Δ₀ の証拠は `∃̇`{.Agda} を許さないからである。
+
+**定義** (`Π₁`{.Agda}) 双対的に、`π-Δ₀`{.Agda} は Δ₀ の証拠を Π₁ の証拠に変え、`π-∀`{.Agda} は Π₁ 論理式の前に非有界な全称量化子を一つ加える。
 <!--/-->
 
 ```agda
@@ -256,23 +297,21 @@ data Π₁ {ℓc} {K : Type ℓc} : ∀ {n} → Formula K n → Type ℓc where
 <!--en-->
 ## The general hierarchy
 
-One fixed block of unbounded quantifiers is only the first rung. The general Lévy hierarchy grades formulas by how often the polarity of their unbounded quantifiers alternates, and this chapter encodes the grading with two mutually defined inductive families, `Σₙ` and `Πₙ`, each carrying a natural number level `k`. The index `k` is a bound supplied by the witness itself: a witness at level `k` may use up to `k` alternations, but need not use exactly `k`, because Δ₀ formulas embed at every level. The implicit `n` remains the formula's [arity]{.term-ref #arity}, a separate bookkeeping that must not be confused with `k`. Each family closes under its own unbounded quantifier at a fixed level, while `σ-Π` and `π-Σ` are the two alternation steps that raise the index by crossing between the families.
+Alternating blocks give the higher levels. In the usual presentation, a Σₖ₊₁ formula puts a block of unbounded existentials in front of a Πₖ formula, a Πₖ₊₁ formula puts a block of unbounded universals in front of a Σₖ formula, and Σ₀ and Π₀ are the Δ₀ formulas. Here the classes of all levels form two families, `Σₙ`{.Agda} and `Πₙ`{.Agda}, whose first explicit argument is the level `k : ℕ`{.Agda}; the implicit `n`{.Agda} remains the [arity]{.term-ref #arity} of the formula. An alternation passes from one family to the other, so each family refers to the other. Agda accepts such definitions when they are placed together in one `mutual`{.Agda} block.
+
+**Definition** (`Σₙ`{.Agda}) An element of `Σₙ k φ`{.Agda} is built in three ways. The constructor `σ-Δ₀`{.Agda} places a Δ₀ witness at any level. The constructor `σ-Π`{.Agda} turns an element of `Πₙ k φ`{.Agda} into one of `Σₙ (suc k) φ`{.Agda}, so an alternation raises the level by one. The constructor `σ-∃`{.Agda} adds an unbounded existential at a level of the form `suc k`{.Agda}.
 <!--zh-->
 ## 一般的 Lévy 层谱
 
-一段固定的无界量词只是第一级。一般 Lévy 层谱按无界量词极性交替的次数为公式分级，本章用两个互定义的归纳族 `Σₙ` 与 `Πₙ` 来编码这种分级，各带自然数级别 `k`。下标 `k` 是由见证自身提供的一个界：级别 `k` 的见证至多可用 `k` 次交替，但不必恰好用 `k` 次，因为 Δ₀ 公式在每个级别都有嵌入。隐含的 `n` 仍是公式的[元数]{.term-ref #arity}，是另一回事，不可与 `k` 混淆。每个族在固定级别上对自己那种无界量词封闭，而 `σ-Π` 与 `π-Σ` 则是跨越两族、抬升下标的两个交替步骤。
+交替出现的量词段给出更高的级别。在通常的表述中，Σₖ₊₁ 公式在 Πₖ 公式前面加一段无界存在量词，Πₖ₊₁ 公式在 Σₖ 公式前面加一段无界全称量词，而 Σ₀ 与 Π₀ 就是 Δ₀ 公式。这里把所有级别的类合成两个族 `Σₙ`{.Agda} 与 `Πₙ`{.Agda}，它们的第一个显式参数是级别 `k : ℕ`{.Agda}；隐式的 `n`{.Agda} 仍是公式的[元数]{.term-ref #arity}。一次交替就是从一个族转到另一个族，所以两个族互相引用。Agda 接受这种定义，只要把它们放在同一个 `mutual`{.Agda} 块中。
+
+**定义** (`Σₙ`{.Agda}) `Σₙ k φ`{.Agda} 的元素有三种构造方式。构造子 `σ-Δ₀`{.Agda} 把 Δ₀ 见证放到任意级别。构造子 `σ-Π`{.Agda} 把 `Πₙ k φ`{.Agda} 的元素变为 `Σₙ (suc k) φ`{.Agda} 的元素，所以一次交替使级别加一。构造子 `σ-∃`{.Agda} 在形如 `suc k`{.Agda} 的级别上加一个无界存在量词。
 <!--ja-->
 ## 一般の Lévy 階層
 
-非有界量化子の固定された一つの列は、最初の段にすぎない。一般のLévy 階層は、非有界量化子の極性が何回交替するかで論理式を分级し、本章はこの分级を相互に定義された二つの帰納的族 `Σₙ` と `Πₙ` で符号化する。それぞれ自然数のレベル `k` を帯ぶ。添字 `k` は証拠そのものが供給する上界である。レベル `k` の証拠は最大 `k` 回の交替を使えるが、ちょうど `k` 回使う必要はない。Δ₀ 論理式がすべてのレベルで埋め込まれるからである。暗黙の `n` は依然として論理式の[アリティ]{.term-ref #arity}であり、`k` と混同してはならない別の管理項目である。各族は固定レベルで自分の極性の非有界量化子の下で閉じ、`σ-Π` と `π-Σ` が族をまたいで添字を上げる二つの交互ステップである。
-<!--/-->
+交替する量化子の列が、より高いレベルを与える。通常の定式化では、Σₖ₊₁ 論理式は Πₖ 論理式の前に非有界な存在量化子の列を置き、Πₖ₊₁ 論理式は Σₖ 論理式の前に非有界な全称量化子の列を置く。Σ₀ と Π₀ は Δ₀ 論理式である。ここでは全レベルのクラスを二つの族 `Σₙ`{.Agda} と `Πₙ`{.Agda} にまとめ、その最初の明示的な引数をレベル `k : ℕ`{.Agda} とする。暗黙の `n`{.Agda} は、これまでどおり論理式の[アリティ]{.term-ref #arity}である。交替は一方の族から他方の族へ移ることなので、二つの族は互いを参照する。Agda では、このような定義を一つの `mutual`{.Agda} ブロックにまとめて置けばよい。
 
-<!--en-->
-The two families must refer to each other, since an alternation is precisely a change of family, so they are declared in one `mutual` block. `Σₙ` carries the level index `k` before the formula index. The base `σ-Δ₀` lets a Δ₀ formula sit at any level `k`, which is why the level records an upper bound rather than an exact count. The alternation step `σ-Π` promotes a `Πₙ k` witness to `Σₙ (suc k)`, paying one increment of level for crossing polarity. Finally `σ-∃` extends a witness at level `suc k` by one more existential at that same level, the body's [arity]{.term-ref #arity} `suc n` shrinking back to `n`.
-<!--zh-->
-两族必须互相引用，因为交替恰恰就是换族，所以它们在一个 `mutual` 块中声明。`Σₙ` 在公式下标之前带上级别下标 `k`。基座 `σ-Δ₀` 允许 Δ₀ 公式处于任何级别 `k`，这正是级别记录上界而非确切次数的原因。交替台阶 `σ-Π` 把 `Πₙ k` 的见证提升为 `Σₙ (suc k)`，为跨越极性付出一个级别。最后，`σ-∃` 在同一级别 `suc k` 上用多一个存在量词扩展见证，体的[元数]{.term-ref #arity} `suc n` 缩回到 `n`。
-<!--ja-->
-交替とはまさに族の乗り換えであるから、二つの族は互いを参照せねばならず、一つの `mutual` ブロックで宣言される。`Σₙ` は論理式の添字の前にレベルの添字 `k` を帯ぶ。基底 `σ-Δ₀` は Δ₀ 論理式をどのレベル `k` にも置けるので、レベルが正確な回数ではなく上界を記録する理由がここにある。交互ステップ `σ-Π` は `Πₙ k` の証拠を `Σₙ (suc k)` へ引き上げ、極性を越える代償としてレベルを一段支払う。最後に `σ-∃` はレベル `suc k` の証拠に同じレベルで存在量化子をもう一つ施して延ばし、本体の[アリティ]{.term-ref #arity} `suc n` は `n` に縮む。
+**定義** (`Σₙ`{.Agda}) `Σₙ k φ`{.Agda} の元は三通りに作られる。構成子 `σ-Δ₀`{.Agda} は Δ₀ の証拠を任意のレベルに置く。構成子 `σ-Π`{.Agda} は `Πₙ k φ`{.Agda} の元を `Σₙ (suc k) φ`{.Agda} の元に変えるので、交替一回ごとにレベルが一つ上がる。構成子 `σ-∃`{.Agda} は、`suc k`{.Agda} の形のレベルで非有界な存在量化子を一つ加える。
 <!--/-->
 
 ```agda
@@ -284,11 +323,11 @@ mutual
 ```
 
 <!--en-->
-`Πₙ` is declared in the same mutual block with the dual shape: `π-Δ₀` embeds Δ₀ at every level, `π-Σ` lifts a `Σₙ k` witness to `Πₙ (suc k)`, and `π-∀` closes level `suc k` under unbounded universals. Together the two families record finite quantifier blocks whose cores alternate as often as the level permits. The separately defined Σ₁/Π₁ families of the previous section correspond in shape to `Σₙ 1` and `Πₙ 1`, that is `suc zero`: at level zero only the Δ₀ constructor is available, while the quantifier constructors require `suc k`.
+**Definition** (`Πₙ`{.Agda}) Dually, `π-Δ₀`{.Agda} places a Δ₀ witness at any level, `π-Σ`{.Agda} turns an element of `Σₙ k φ`{.Agda} into one of `Πₙ (suc k) φ`{.Agda}, and `π-∀`{.Agda} adds an unbounded universal at a level of the form `suc k`{.Agda}.
 <!--zh-->
-`Πₙ` 在同一互定义块中以对偶形状声明：`π-Δ₀` 在每个级别嵌入 Δ₀，`π-Σ` 把 `Σₙ k` 的见证提升为 `Πₙ (suc k)`，`π-∀` 使级别 `suc k` 对无界全称量词封闭。两族合起来记录了核心按级别所允许的次数交替的有限量词段。上一节独立定义的 Σ₁/Π₁ 两族在形状上对应 `Σₙ 1` 与 `Πₙ 1`，即 `suc zero`：零级别只有 Δ₀ 构造子可用，而量词构造子都要求 `suc k`。
+**定义** (`Πₙ`{.Agda}) 对偶地，`π-Δ₀`{.Agda} 把 Δ₀ 见证放到任意级别，`π-Σ`{.Agda} 把 `Σₙ k φ`{.Agda} 的元素变为 `Πₙ (suc k) φ`{.Agda} 的元素，`π-∀`{.Agda} 在形如 `suc k`{.Agda} 的级别上加一个无界全称量词。
 <!--ja-->
-`Πₙ` は同じ相互定義ブロックで双対の形で宣言される。`π-Δ₀` はすべてのレベルで Δ₀ を埋め込み、`π-Σ` は `Σₙ k` の証拠を `Πₙ (suc k)` へ引き上げ、`π-∀` はレベル `suc k` を非有界な全称量化子の下で閉じる。二つの族を合わせると、核がレベルの許す回数だけ交替する有限個の量化子の列が記録される。前節で独立に定義された Σ₁/Π₁ の族は、形の上で `Σₙ 1` と `Πₙ 1`、すなわち `suc zero` に対応する。レベル 0 では Δ₀ の構成子しか使えず、量化子の構成子はいずれも `suc k` を要求するからである。
+**定義** (`Πₙ`{.Agda}) 双対的に、`π-Δ₀`{.Agda} は Δ₀ の証拠を任意のレベルに置き、`π-Σ`{.Agda} は `Σₙ k φ`{.Agda} の元を `Πₙ (suc k) φ`{.Agda} の元に変え、`π-∀`{.Agda} は `suc k`{.Agda} の形のレベルで非有界な全称量化子を一つ加える。
 <!--/-->
 
 ```agda
@@ -299,15 +338,23 @@ mutual
 ```
 
 <!--en-->
+The level is an upper bound, not an exact count: `σ-Δ₀`{.Agda} and `π-Δ₀`{.Agda} work at every level, and `σ-Π`{.Agda} and `π-Σ`{.Agda} may raise the level without adding a quantifier. An element of `Σₙ k φ`{.Agda} therefore records at most `k`{.Agda} alternating blocks of unbounded quantifiers in front of a Δ₀ formula, and when all `k`{.Agda} blocks occur, the outermost one is existential; for `Πₙ k φ`{.Agda} it is universal. At level `0`{.Agda} only `σ-Δ₀`{.Agda} and `π-Δ₀`{.Agda} apply, since the other constructors produce levels of the form `suc k`{.Agda}. At level `1`{.Agda}, `σ-Π`{.Agda} can only embed an element of `Πₙ 0 φ`{.Agda}, which comes from a Δ₀ witness, so the formulas with an element of `Σₙ 1 φ`{.Agda} are those with a Σ₁ witness; likewise for `Πₙ 1`{.Agda} and `Π₁`{.Agda}.
+<!--zh-->
+级别是上界，而不是确切的次数：`σ-Δ₀`{.Agda} 与 `π-Δ₀`{.Agda} 在每个级别都可用，`σ-Π`{.Agda} 与 `π-Σ`{.Agda} 可以只抬高级别而不添加量词。因此，`Σₙ k φ`{.Agda} 的元素记录的是 Δ₀ 公式前面至多 `k`{.Agda} 段交替的无界量词；当 `k`{.Agda} 段全部出现时，最外层的一段是存在量词；对 `Πₙ k φ`{.Agda} 而言则是全称量词。在级别 `0`{.Agda}，只有 `σ-Δ₀`{.Agda} 与 `π-Δ₀`{.Agda} 适用，因为其余构造子给出的级别都形如 `suc k`{.Agda}。在级别 `1`{.Agda}，`σ-Π`{.Agda} 只能嵌入 `Πₙ 0 φ`{.Agda} 的元素，而它来自 Δ₀ 见证；所以有 `Σₙ 1 φ`{.Agda} 的元素的公式，正是有 Σ₁ 见证的公式。`Πₙ 1`{.Agda} 与 `Π₁`{.Agda} 同理。
+<!--ja-->
+レベルは正確な回数ではなく上界である。`σ-Δ₀`{.Agda} と `π-Δ₀`{.Agda} はどのレベルでも使え、`σ-Π`{.Agda} と `π-Σ`{.Agda} は量化子を加えずにレベルだけを上げられる。したがって `Σₙ k φ`{.Agda} の元は、Δ₀ 論理式の前に置かれた、交替する非有界量化子の列を多くとも `k`{.Agda} 個記録する。`k`{.Agda} 個の列がすべて現れるとき、最も外側の列は存在量化子であり、`Πₙ k φ`{.Agda} では全称量化子である。レベル `0`{.Agda} では `σ-Δ₀`{.Agda} と `π-Δ₀`{.Agda} しか使えない。ほかの構成子が与えるレベルはどれも `suc k`{.Agda} の形だからである。レベル `1`{.Agda} では、`σ-Π`{.Agda} が埋め込めるのは `Πₙ 0 φ`{.Agda} の元だけであり、それは Δ₀ の証拠から来る。そのため `Σₙ 1 φ`{.Agda} の元をもつ論理式は、Σ₁ の証拠をもつ論理式にほかならない。`Πₙ 1`{.Agda} と `Π₁`{.Agda} も同様である。
+<!--/-->
+
+<!--en-->
 ## Recap
 
-The Lévy hierarchy is now represented by inductive witnesses. A Δ₀ witness excludes unbounded quantifiers by construction; Σ₁ and Π₁ add a finite block of one polarity; and the mutually defined Σₙ and Πₙ families bound further alternation independently of formula [arity]{.term-ref #arity}. Because each witness exposes the permitted outer shape, later induction arguments can treat bounded, existential, and universal cases separately.
+The Lévy hierarchy is represented by inductive witnesses over formulas. A Δ₀ witness exists only for a formula whose quantifiers are all bounded, because no constructor admits an unbounded quantifier. For a formula written out from its constructors, a Boolean test computes boundedness, and a computed `true`{.Agda} becomes a Δ₀ witness. Σ₁ and Π₁ witnesses add one block of unbounded quantifiers of a single kind in front of a Δ₀ formula. The mutually defined families `Σₙ`{.Agda} and `Πₙ`{.Agda} admit alternating blocks up to their level, which is separate from the [arity]{.term-ref #arity} of the formula. Each witness records the written shape of a formula, not its truth. The next chapter shows that a Δ₀ formula has the same truth value in a transitive substructure as in the whole structure.
 <!--zh-->
 ## 小结
 
-Lévy 层谱现在由归纳见证表示。Δ₀ 见证从构造上排除无界量词；Σ₁ 与 Π₁ 各加入一段有限的单一极性量词；互定义的 Σₙ 与 Πₙ 族则把更高的交替级别同公式[元数]{.term-ref #arity}分开控制。每个见证都显露获准的外层形状，因此后续归纳论证可以分别处理有界、存在与全称情形。
+Lévy 层谱由公式上的归纳见证表示。只有量词全都有界的公式才有 Δ₀ 见证，因为没有构造子容纳无界量词。对于由构造子写出的公式，布尔检验计算有界性，算出的 `true`{.Agda} 再变为 Δ₀ 见证。Σ₁ 与 Π₁ 见证在 Δ₀ 公式前面加一段同一种类的无界量词。互定义的族 `Σₙ`{.Agda} 与 `Πₙ`{.Agda} 容纳交替的量词段，段数不超过其级别；级别与公式的[元数]{.term-ref #arity}是两回事。每个见证记录的是公式的写法，而不是它的真假。下一章证明，Δ₀ 公式在传递子结构中的真值与在整个结构中的真值相同。
 <!--ja-->
 ## まとめ
 
-Lévy 階層は帰納的な証拠として表された。Δ₀ の証拠は構成上、非有界量化子を排除し、Σ₁ と Π₁ は一方の極性からなる有限列を加え、相互定義された Σₙ と Πₙ の族は、さらに高い交替レベルを論理式の[アリティ]{.term-ref #arity}とは別に制限する。各証拠は許される外側の形を明らかにするので、後の帰納法では有界、存在、全称の場合を分けて扱える。
+Lévy 階層は、論理式の上の帰納的な証拠で表される。Δ₀ の証拠があるのは量化子がすべて有界な論理式だけである。非有界量化子を受け入れる構成子がないからである。構成子で書き下された論理式については、ブール値の判定が有界性を計算し、計算された `true`{.Agda} が Δ₀ の証拠になる。Σ₁ と Π₁ の証拠は、Δ₀ 論理式の前に一種類の非有界量化子の列を一つ加える。相互に定義された族 `Σₙ`{.Agda} と `Πₙ`{.Agda} は、レベルまでの回数だけ交替する列を受け入れ、このレベルは論理式の[アリティ]{.term-ref #arity}とは別のものである。各証拠が記録するのは論理式の書き方であり、真偽ではない。次章では、Δ₀ 論理式が推移的な部分構造でも構造全体でも同じ真理値をもつことを示す。
 <!--/-->

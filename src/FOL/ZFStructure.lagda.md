@@ -23,19 +23,19 @@ open import FOL.Hyperdoctrine
 
 <!--en-->
 
-The preceding chapter told us which claims about sets can be written, but not what would make one true. Before asking whether a written claim holds, we must decide what objects its expressions can refer to and how to test the two basic claims: that two objects are equal or that one belongs to the other. A **[structure]{.term-ref #structure}** supplies those choices.
+The chapter on syntax told us which claims about sets can be written, and the preceding chapter what a notion of truth must provide to interpret them. Neither says what the claims are about. Before asking whether a written claim holds, we must decide what objects its expressions can refer to and how to test the two basic claims: that two objects are equal or that one belongs to the other. A **[structure]{.term-ref #structure}** supplies those choices.
 
-This chapter specifies the data of a structure, then constructs its restriction to the objects satisfying a chosen property, and finally compares two structures along a map between their carriers. No set-theoretic axiom is assumed here.
+This chapter specifies the data of a structure and reads its relations in a truth-value object, which yields a hyperdoctrine and, for some truth-value objects, the unique witnesses of existentials as data. It then restricts a structure to the objects satisfying a chosen property, and finally compares two structures along a map between their carriers. No set-theoretic axiom is assumed here.
 <!--zh-->
 
-上一章规定了关于集合的陈述可以怎样写，却还没有说明它们何时成立。要讨论一条陈述是否成立，首先要选定它所谈论的对象，再为「两个对象相等」和「一个对象属于另一个」给出解释。这些数据合在一起，就构成一个**[结构]{.term-ref #structure}**。
+语法一章规定了关于集合的陈述可以怎样写，上一章又规定了解释这些陈述的真值概念需要提供什么，但两者都还没有说明陈述谈论的是什么。要讨论一条陈述是否成立，首先要选定它所谈论的对象，再为「两个对象相等」和「一个对象属于另一个」给出解释。这些数据合在一起，就构成一个**[结构]{.term-ref #structure}**。
 
-本章先定义结构，再把对象的范围限制为满足某种性质的那些对象，构造相应的[限制结构]{.term-ref #structure}，最后沿载体之间的映射比较两个结构。整个过程不假设任何集合论公理。
+本章先定义结构，再用真值对象读出它的关系，由此得到一个语境谓词预层；在某些真值对象中，存在量化的唯一见证还能作为数据取出。接着把对象的范围限制为满足某种性质的那些对象，构造相应的[限制结构]{.term-ref #structure}，最后沿载体之间的映射比较两个结构。整个过程不假设任何集合论公理。
 <!--ja-->
 
-前章では集合についてどのような主張を書けるかを定めたが、その主張がいつ成り立つかはまだ決めていない。書かれた主張の意味を定めるには、そこで指す対象の範囲と、二つの基本的な関係、すなわち対象どうしの等しさと所属をどう判定するかを選ぶ必要がある。その選択を与えるのが**[構造]{.term-ref #structure}**である。
+構文の章では集合についてどのような主張を書けるかを定め、前章ではそれを解釈する真理の概念が何を備えるべきかを定めた。しかし、主張が何について述べるのかはまだ決めていない。書かれた主張の意味を定めるには、そこで指す対象の範囲と、二つの基本的な関係、すなわち対象どうしの等しさと所属をどう判定するかを選ぶ必要がある。その選択を与えるのが**[構造]{.term-ref #structure}**である。
 
-本章ではまず構造に必要なデータを定め、続いて、ある性質を満たす対象だけに[制限した構造]{.term-ref #structure}を作り、最後に台の間の写像に沿って二つの構造を比べる。ここでは集合論の公理を仮定しない。
+本章ではまず構造に必要なデータを定め、その関係を真理値対象で読んでハイパードクトリンを得る。真理値対象によっては、存在量化の一意な証人をデータとして取り出すこともできる。続いて、ある性質を満たす対象だけに[制限した構造]{.term-ref #structure}を作り、最後に台の間の写像に沿って二つの構造を比べる。ここでは集合論の公理を仮定しない。
 <!--/-->
 
 <!--en-->
@@ -75,11 +75,11 @@ record ZFStructure (ℓ : Level) {ℓΩ : Level} (Ω : Type ℓΩ)
 ```
 
 <!--en-->
-The remaining fields give a truth value for each [ordered pair]{.term-ref #ordered-pair} of carrier elements. The value `x ∈ˢ y`{.Agda} belongs to `Ω`; a formula built by [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} in the previous chapter is still a piece of syntax. The `record`{.Agda} does not yet say how [terms]{.term-ref #object-term} denote elements, nor whether either relation obeys a set-theoretic axiom.
+The remaining fields give a truth value for any two carrier elements, taken in order. The value `x ∈ˢ y`{.Agda} belongs to `Ω`{.Agda}; a formula built by [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} in the chapter on syntax is still a piece of syntax. The `record`{.Agda} does not yet say how [terms]{.term-ref #object-term} denote elements, nor whether either relation obeys a set-theoretic axiom.
 <!--zh-->
-余下两个字段各自接收两个载体元素，并返回一个真值。因此，`x ∈ˢ y`{.Agda} 是 `Ω` 中的一个值，而上一章用 [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} 构成的公式只是一段语法。这个 `record`{.Agda} 只提供载体和关系，不规定[词项]{.term-ref #object-term}怎样指代载体元素，也不要求两种关系满足集合论公理。
+余下两个字段各自接收两个载体元素，并返回一个真值。因此，`x ∈ˢ y`{.Agda} 是 `Ω`{.Agda} 中的一个值，而语法一章用 [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} 构成的公式只是一段语法。这个 `record`{.Agda} 只提供载体和关系，不规定[词项]{.term-ref #object-term}怎样指代载体元素，也不要求两种关系满足集合论公理。
 <!--ja-->
-残る二つのフィールドは、台の元の組ごとに真理値を与える。`x ∈ˢ y`{.Agda} の値は `Ω` に属するが、前章で [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} から作る論理式はまだ構文にすぎない。このレコードは、[項]{.term-ref #object-term}が台の元をどう指すかも、二つの関係が集合論の公理を満たすかどうかも定めない。
+残る二つのフィールドは、台の元の組ごとに真理値を与える。`x ∈ˢ y`{.Agda} の値は `Ω`{.Agda} に属するが、構文の章で [_∈̇_](FOL.Syntax.html#Formula._∈̇_){.Agda} から作る論理式はまだ構文にすぎない。このレコードは、[項]{.term-ref #object-term}が台の元をどう指すかも、二つの関係が集合論の公理を満たすかどうかも定めない。
 <!--/-->
 
 ```agda
@@ -99,27 +99,33 @@ The name `ZFStructure`{.Agda} identifies the language whose symbols are to be in
 <!--en-->
 ## Truth values and interpretation
 
-The relations of a structure take values in `Ω`{.Agda}. When `Ω`{.Agda} carries the operations of a [truth-value object]{.term-ref #truth-value-object}, the structure determines a [hyperdoctrine]{.term-ref #hyperdoctrine} whose predicates are functions from environments to `Ω`{.Agda}. This section constructs it; its operations are computed pointwise, exactly as in Tarski's definition of truth.
+A structure gives a truth value to each atomic claim about two of its elements. To interpret every formula, these values must also be combined by connectives and quantified over the carrier, and a [truth-value object]{.term-ref #truth-value-object} provides exactly this. With one, a structure determines a [hyperdoctrine]{.term-ref #hyperdoctrine}: a predicate in a context assigns a truth value to each assignment of carrier elements to its variables, and every operation is computed at each assignment separately, as in Tarski's definition of truth. We first give the two truth-value objects in which this book reads its structures, then fix one to name the proofs of membership and define transitive classes, and finally construct the semantic hyperdoctrine of a structure.
 
-This book reads its structures in two such objects over the same carriers: the null propositions `Ω♯⁺ ℓ`{.Agda}, with disjunction and existence as sheaf existentials, and the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as double negations. Both are given for every carrier in `Type (ℓ-suc ℓ)`{.Agda}, and in both the connectives do not depend on the carrier; only the quantifiers range over it. They are not two logics: the second is the stable reading, the logic in which the book states set theory, and the first gives the strong form of its propositions, which constructions provide and which implies the stable one.
+### Two truth-value objects
 
-**Construction** (`sheafTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the null propositions `Ω♯⁺ ℓ`{.Agda} form a truth-value object. The underlying type is `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯⁺≡`{.Agda}. The connectives and quantifiers come from `Connectives`{.Agda}. Disjunction and existence are sheaf existentials, introduced by `∣_∣♯`{.Agda} and eliminated into a null proposition with `rec♯`{.Agda}. The remaining laws are those of the type formers: truth is proved by `tt*`{.Agda}, conjunction is a pair, and implication and universal quantification are functions.
+This book reads its structures in two truth-value objects: the null propositions `Ω♯⁺ ℓ`{.Agda}, with disjunction and existence as sheaf existentials, and the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as double negations. In both, the quantifiers range over types at the level `ℓ-suc ℓ`{.Agda} of the propositions, so both are given for every carrier in `Type (ℓ-suc ℓ)`{.Agda}. The connectives do not depend on the carrier; only the quantifiers do. The two objects are not two logics. The second is the stable reading, the logic in which the book states set theory. The first gives the strong form of its propositions, which constructions provide and which implies the stable one.
+
+**Construction** (`sheafTruth`{.Agda}) For a carrier `S : Type (ℓ-suc ℓ)`{.Agda}, define the truth-value object `sheafTruth S`{.Agda} whose truth values are the null propositions `Ω♯⁺ ℓ`{.Agda}. They form a set by `isSetHProp♯`{.Agda}. The underlying type of a truth value is `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯⁺≡`{.Agda}. The connectives are those of `Connectives`{.Agda}, so disjunction is `_∨̃_`{.Agda}, the sheaf existential of a sum.
 <!--zh-->
 ## 真值与解释
 
-结构的关系取值于 `Ω`{.Agda}。当 `Ω`{.Agda} 带有[真值对象]{.term-ref #truth-value-object}的运算时，结构就确定一个[语境谓词预层]{.term-ref #hyperdoctrine}，其谓词是从环境到 `Ω`{.Agda} 的函数。本节构造它；它的运算逐点计算，与 Tarski 的真值定义完全一致。
+结构为关于其中两个元素的每条原子陈述给出一个真值。要解释所有公式，还要用联结词组合这些真值，并在载体上作量化，而[真值对象]{.term-ref #truth-value-object}提供的正是这些运算。有了真值对象，结构就确定一个[语境谓词预层]{.term-ref #hyperdoctrine}：语境中的谓词给变元的每一种载体元素取值方式指派一个真值，每个运算都在每一种取值方式上分别计算，与 Tarski 的真值定义相同。我们先给出本书读结构所用的两个真值对象，再固定其中一个，为成员关系的证明命名并定义传递类，最后构造结构的语义语境谓词预层。
 
-本书在同样的载体上用两个这样的真值对象读结构：零化命题 `Ω♯⁺ ℓ`{.Agda}，其析取与存在量化是层化存在量化；稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，其析取与存在量化是双重否定。两者都对 `Type (ℓ-suc ℓ)`{.Agda} 中的每个载体给出，并且联结词都不依赖载体，只有量化在载体上取值。它们不是两种逻辑：第二个是稳定读法，即本书陈述集合论所用的逻辑；第一个给出其命题的强形式，强形式由构造提供，并推出稳定的形式。
+### 两个真值对象
 
-**构造** (`sheafTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，零化命题 `Ω♯⁺ ℓ`{.Agda} 构成真值对象。底层类型是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯⁺≡`{.Agda} 相等。联结词与量化取自 `Connectives`{.Agda}。析取与存在量化是层化存在量化，由 `∣_∣♯`{.Agda} 引入，用 `rec♯`{.Agda} 消去到零化命题中。其余规律就是类型构造的规律：真由 `tt*`{.Agda} 证明，合取是序对，蕴涵与全称量化是函数。
+本书用两个真值对象读结构：零化命题 `Ω♯⁺ ℓ`{.Agda}，其析取与存在是层化存在量化；稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，其析取与存在是双重否定。两者的量化都在命题所在的等级 `ℓ-suc ℓ`{.Agda} 的类型上取值，所以两者都对 `Type (ℓ-suc ℓ)`{.Agda} 中的每个载体给出。联结词不依赖载体，只有量化依赖载体。这两个真值对象并不是两种逻辑。第二个是稳定读法，即本书陈述集合论所用的逻辑。第一个给出其命题的强形式，强形式由构造提供，并推出稳定的形式。
+
+**构造** (`sheafTruth`{.Agda}) 给定载体 `S : Type (ℓ-suc ℓ)`{.Agda}，定义真值对象 `sheafTruth S`{.Agda}，其真值是零化命题 `Ω♯⁺ ℓ`{.Agda}。这些真值由 `isSetHProp♯`{.Agda} 构成集合。真值的底层类型是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯⁺≡`{.Agda} 相等。联结词取自 `Connectives`{.Agda}，所以析取是 `_∨̃_`{.Agda}，即和类型的层化存在量化。
 <!--ja-->
 ## 真理値と解釈
 
-構造の関係は `Ω`{.Agda} に値をとる。`Ω`{.Agda} が[真理値対象]{.term-ref #truth-value-object}の演算を備えるとき、構造は、環境から `Ω`{.Agda} への関数を述語とする[ハイパードクトリン]{.term-ref #hyperdoctrine}を定める。本節ではそれを構成する。その演算は各点で計算され、Tarski の真理の定義とまったく同じである。
+構造は、その二つの元についての原子的な主張のそれぞれに真理値を与える。すべての論理式を解釈するには、これらの真理値を結合子で組み合わせ、台の上で量化しなければならない。それを与えるのが[真理値対象]{.term-ref #truth-value-object}である。真理値対象があれば、構造は[ハイパードクトリン]{.term-ref #hyperdoctrine}を定める。文脈の述語は、変数への台の元の割り当てのそれぞれに真理値を与え、各演算は割り当てごとに別々に計算される。これは Tarski の真理の定義と同じである。まず本書が構造を読む二つの真理値対象を与え、次にその一つを固定して所属の証明に名前を付け、推移的クラスを定義し、最後に構造の意味論的なハイパードクトリンを構成する。
 
-本書は同じ台の上の二つの真理値対象で構造を読む。一つは零化命題 `Ω♯⁺ ℓ`{.Agda} で、選言と存在量化は層化存在量化である。もう一つは安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で、選言と存在量化は二重否定である。どちらも `Type (ℓ-suc ℓ)`{.Agda} のすべての台に対して与えられ、どちらでも結合子は台によらず、量化だけが台の上を動く。これらは二つの論理ではない。二つ目は安定な読み方、すなわち本書が集合論を述べる論理であり、一つ目はその命題の強い形を与える。強い形は構成が与えるものであり、安定な形を導く。
+### 二つの真理値対象
 
-**構成** (`sheafTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、零化命題 `Ω♯⁺ ℓ`{.Agda} は真理値対象をなす。基礎型は `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯⁺≡`{.Agda} によって等しい。結合子と量化は `Connectives`{.Agda} による。選言と存在量化は層化存在量化であり、`∣_∣♯`{.Agda} で導入され、`rec♯`{.Agda} で零化命題へ除去される。残りの法則は型の構成の法則である。真は `tt*`{.Agda} で証明され、連言は対であり、含意と全称量化は関数である。
+本書は二つの真理値対象で構造を読む。一つは零化命題 `Ω♯⁺ ℓ`{.Agda} で、選言と存在は層化存在量化である。もう一つは安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で、選言と存在は二重否定である。どちらでも量化は命題のレベル `ℓ-suc ℓ`{.Agda} の型の上を動くので、どちらも `Type (ℓ-suc ℓ)`{.Agda} のすべての台に対して与えられる。結合子は台によらず、量化だけが台による。この二つの真理値対象は二つの論理ではない。二つ目は安定な読み方、すなわち本書が集合論を述べる論理である。一つ目はその命題の強い形を与える。強い形は構成が与えるものであり、安定な形を導く。
+
+**構成** (`sheafTruth`{.Agda}) 台 `S : Type (ℓ-suc ℓ)`{.Agda} に対し、零化命題 `Ω♯⁺ ℓ`{.Agda} を真理値とする真理値対象 `sheafTruth S`{.Agda} を定める。これらの真理値は `isSetHProp♯`{.Agda} によって集合をなす。真理値の基礎型は `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯⁺≡`{.Agda} によって等しい。結合子は `Connectives`{.Agda} のものなので、選言は直和型の層化存在量化 `_∨̃_`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -142,11 +148,11 @@ Truth is proved by `tt*`{.Agda} and falsity eliminates by `⊥*-rec`{.Agda}. Con
 ```
 
 <!--en-->
-Disjunction is a sheaf existential. Its injections apply `∣_∣♯`{.Agda} to `inl`{.Agda} and `inr`{.Agda}, and its elimination applies `rec♯`{.Agda} with the nullness proof of the target.
+Disjunction is a sheaf existential. Its injections apply `∣_∣♯`{.Agda} to `inl`{.Agda} and `inr`{.Agda}. To eliminate it into a truth value `c`{.Agda}, split the sum by cases with `⊎-rec f g`{.Agda} and apply `rec♯`{.Agda}, which needs the nullness `c .snd`{.Agda} of the target.
 <!--zh-->
-析取是层化存在量化。它的两个注入把 `∣_∣♯`{.Agda} 作用于 `inl`{.Agda} 与 `inr`{.Agda}，它的消去则用目标的零化性证明应用 `rec♯`{.Agda}。
+析取是层化存在量化。它的两个注入把 `∣_∣♯`{.Agda} 作用于 `inl`{.Agda} 与 `inr`{.Agda}。要把析取消去到真值 `c`{.Agda} 中，先用 `⊎-rec f g`{.Agda} 对和类型分情形，再应用 `rec♯`{.Agda}；后者需要目标的零化性 `c .snd`{.Agda}。
 <!--ja-->
-選言は層化存在量化である。二つの導入は `∣_∣♯`{.Agda} を `inl`{.Agda} と `inr`{.Agda} に適用し、除去は行き先の零化性の証明とともに `rec♯`{.Agda} を適用する。
+選言は層化存在量化である。二つの導入は `∣_∣♯`{.Agda} を `inl`{.Agda} と `inr`{.Agda} に適用する。選言を真理値 `c`{.Agda} へ除去するには、`⊎-rec f g`{.Agda} で直和型を場合分けし、`rec♯`{.Agda} を適用する。`rec♯`{.Agda} には行き先の零化性 `c .snd`{.Agda} が要る。
 <!--/-->
 
 ```agda
@@ -155,11 +161,11 @@ Disjunction is a sheaf existential. Its injections apply `∣_∣♯`{.Agda} to 
 ```
 
 <!--en-->
-Implication needs only functions. The existential and universal quantifiers over the carrier `S`{.Agda} are the sheaf existential `∃̃[ x ∶ S ] P`{.Agda} and the universal quantifier `∀[ x ∶ S ] P`{.Agda} of `Connectives`{.Agda}.
+Implication is the function type, so it is introduced and eliminated by the identity. For a family `f`{.Agda} over the carrier `S`{.Agda}, the existential and universal quantifiers are the sheaf existential `∃̃[ x ∶ S ] f x`{.Agda} and the dependent function type `∀[ x ∶ S ] f x`{.Agda} of `Connectives`{.Agda}.
 <!--zh-->
-蕴涵只需要函数。载体 `S`{.Agda} 上的存在量词与全称量词，是 `Connectives`{.Agda} 中的层化存在量化 `∃̃[ x ∶ S ] P`{.Agda} 与全称量词 `∀[ x ∶ S ] P`{.Agda}。
+蕴涵就是函数类型，所以它的引入与消去都是恒等函数。对载体 `S`{.Agda} 上的族 `f`{.Agda}，存在量化与全称量化是 `Connectives`{.Agda} 中的层化存在量化 `∃̃[ x ∶ S ] f x`{.Agda} 与依值函数类型 `∀[ x ∶ S ] f x`{.Agda}。
 <!--ja-->
-含意には関数だけが要る。台 `S`{.Agda} 上の存在量化と全称量化は、`Connectives`{.Agda} の層化存在量化 `∃̃[ x ∶ S ] P`{.Agda} と全称量化 `∀[ x ∶ S ] P`{.Agda} である。
+含意は関数型なので、導入も除去も恒等関数である。台 `S`{.Agda} 上の族 `f`{.Agda} に対し、存在量化と全称量化は `Connectives`{.Agda} の層化存在量化 `∃̃[ x ∶ S ] f x`{.Agda} と依存関数型 `∀[ x ∶ S ] f x`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -168,11 +174,11 @@ Implication needs only functions. The existential and universal quantifiers over
 ```
 
 <!--en-->
-The existential is introduced by `∣_∣♯`{.Agda} applied to a witness and its property, and eliminated by `rec♯`{.Agda}. The universal quantifier is a function. The last line opens `Connectives {ℓ}`{.Agda} for the notation used above.
+The existential is introduced by `∣_∣♯`{.Agda} applied to a witness and its property, and eliminated by `rec♯`{.Agda}, like disjunction. The universal quantifier is introduced and eliminated by the identity. The connectives and quantifiers used above come from `Connectives {ℓ}`{.Agda}, whose tests are the irrefutable propositions at level `ℓ`{.Agda}.
 <!--zh-->
-存在量词由 `∣_∣♯`{.Agda} 作用于见证及其性质而引入，由 `rec♯`{.Agda} 消去。全称量词是函数。最后一行为上面用到的记号打开 `Connectives {ℓ}`{.Agda}。
+存在量化由 `∣_∣♯`{.Agda} 作用于见证及其性质而引入，与析取一样由 `rec♯`{.Agda} 消去。全称量化的引入与消去都是恒等函数。上面用到的联结词与量化取自 `Connectives {ℓ}`{.Agda}，其中作为检验的不可反驳命题位于等级 `ℓ`{.Agda}。
 <!--ja-->
-存在量化は、証人とその性質に `∣_∣♯`{.Agda} を適用して導入され、`rec♯`{.Agda} で除去される。全称量化は関数である。最終行は、上で使った記法のために `Connectives {ℓ}`{.Agda} を開く。
+存在量化は、証人とその性質に `∣_∣♯`{.Agda} を適用して導入され、選言と同じく `rec♯`{.Agda} で除去される。全称量化の導入と除去は恒等関数である。上で使った結合子と量化は、検査とする反論不能な命題をレベル `ℓ`{.Agda} にとった `Connectives {ℓ}`{.Agda} による。
 <!--/-->
 
 ```agda
@@ -183,17 +189,17 @@ The existential is introduced by `∣_∣♯`{.Agda} applied to a witness and it
 ```
 
 <!--en-->
-The second object gives the [stable reading]{.term-ref #stable-reading} of the chapter on internal classical logic. Its truth values are tested at their own level `ℓ-suc ℓ`{.Agda}, so each of them is stable: a double negation of a truth value already proves it (`null→stable`{.Agda}). This is all its eliminations need.
+The second object takes the truth values of the [stable reading]{.term-ref #stable-reading}. They are tested at their own level `ℓ-suc ℓ`{.Agda}, so each of them is stable: a double negation of a truth value already proves it (`null→stable`{.Agda}). The eliminations of this object use nothing else.
 
-**Construction** (`stableTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} form a truth-value object. The underlying type is again `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯≡`{.Agda}. Each connective is a type former reflected into the truth values. Truth, falsity, conjunction and implication need no reflection: they are `⊤`{.Agda}, `⊥`{.Agda}, `_∧_`{.Agda} and `_⇒_`{.Agda} of `Connectives`{.Agda} at level `ℓ-suc ℓ`{.Agda}. Disjunction is `_∨̄_`{.Agda} of the chapter on internal classical logic, the reflection of the sum of the two underlying types.
+**Construction** (`stableTruth`{.Agda}) For a carrier `S : Type (ℓ-suc ℓ)`{.Agda}, define the truth-value object `stableTruth S`{.Agda} whose truth values are the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}. The underlying type is again `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯≡`{.Agda}. Each connective applies a type former and reflects the result into the truth values. For truth, falsity, conjunction and implication the type former already gives a truth value, so they are `⊤`{.Agda}, `⊥`{.Agda}, `_∧_`{.Agda} and `_⇒_`{.Agda} of `Connectives`{.Agda} with both levels at `ℓ-suc ℓ`{.Agda}. A sum of truth values is in general not even a proposition, so disjunction is `_∨̄_`{.Agda}, the reflection of the sum of the two underlying types.
 <!--zh-->
-第二个真值对象给出内部经典逻辑一章的[稳定读法]{.term-ref #stable-reading}。它的真值在自身等级 `ℓ-suc ℓ`{.Agda} 上接受检验，所以每个真值都是稳定的：一个真值的双重否定已经证明它 (`null→stable`{.Agda})。它的消去规则只需要这一点。
+第二个真值对象采用[稳定读法]{.term-ref #stable-reading}的真值。这些真值在自身等级 `ℓ-suc ℓ`{.Agda} 上接受检验，所以每个真值都是稳定的：一个真值的双重否定已经证明它 (`null→stable`{.Agda})。这个真值对象的消去规则只用到这一点。
 
-**构造** (`stableTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 构成真值对象。底层类型仍是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯≡`{.Agda} 相等。每个联结词都是反射到真值中的类型构造。真、假、合取与蕴涵不需要反射：它们就是等级 `ℓ-suc ℓ`{.Agda} 上 `Connectives`{.Agda} 的 `⊤`{.Agda}、`⊥`{.Agda}、`_∧_`{.Agda} 与 `_⇒_`{.Agda}。析取是内部经典逻辑一章的 `_∨̄_`{.Agda}，即两个底层类型之和类型的反射。
+**构造** (`stableTruth`{.Agda}) 给定载体 `S : Type (ℓ-suc ℓ)`{.Agda}，定义真值对象 `stableTruth S`{.Agda}，其真值是稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}。底层类型仍是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯≡`{.Agda} 相等。每个联结词先应用一个类型构造，再把结果反射到真值中。对真、假、合取与蕴涵，类型构造本身已经给出真值，所以它们就是两个等级都为 `ℓ-suc ℓ`{.Agda} 的 `Connectives`{.Agda} 中的 `⊤`{.Agda}、`⊥`{.Agda}、`_∧_`{.Agda} 与 `_⇒_`{.Agda}。真值的和类型一般连命题都不是，所以析取是 `_∨̄_`{.Agda}，即两个底层类型之和类型的反射。
 <!--ja-->
-二つ目の真理値対象は、内部古典論理の章の[安定な読み方]{.term-ref #stable-reading}を与える。その真理値は自分のレベル `ℓ-suc ℓ`{.Agda} で検査されるので、どれも安定である。真理値の二重否定がすでにその真理値を証明する (`null→stable`{.Agda})。除去則に必要なのはこれだけである。
+二つ目の真理値対象は、[安定な読み方]{.term-ref #stable-reading}の真理値をとる。それらは自分のレベル `ℓ-suc ℓ`{.Agda} で検査されるので、どれも安定である。真理値の二重否定がすでにその真理値を証明する (`null→stable`{.Agda})。この真理値対象の除去則が使うのはこれだけである。
 
-**構成** (`stableTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} は真理値対象をなす。基礎型はやはり `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯≡`{.Agda} によって等しい。各結合子は、真理値へ反射した型の構成である。真、偽、連言、含意には反射が要らない。それらはレベル `ℓ-suc ℓ`{.Agda} の `Connectives`{.Agda} の `⊤`{.Agda}、`⊥`{.Agda}、`_∧_`{.Agda}、`_⇒_`{.Agda} である。選言は内部古典論理の章の `_∨̄_`{.Agda}、すなわち二つの基礎型の直和型の反射である。
+**構成** (`stableTruth`{.Agda}) 台 `S : Type (ℓ-suc ℓ)`{.Agda} に対し、安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} を真理値とする真理値対象 `stableTruth S`{.Agda} を定める。基礎型はやはり `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯≡`{.Agda} によって等しい。各結合子は型の構成を適用し、その結果を真理値へ反射する。真、偽、連言、含意では型の構成がすでに真理値を与えるので、それらは二つのレベルをともに `ℓ-suc ℓ`{.Agda} とした `Connectives`{.Agda} の `⊤`{.Agda}、`⊥`{.Agda}、`_∧_`{.Agda}、`_⇒_`{.Agda} である。真理値の直和型は一般に命題ですらないので、選言は `_∨̄_`{.Agda}、すなわち二つの基礎型の直和型の反射である。
 <!--/-->
 
 ```agda
@@ -217,11 +223,11 @@ Truth, falsity and conjunction obey the laws of the type formers, as before.
 ```
 
 <!--en-->
-A proof of the disjunction refutes every refutation of the sum. An injection refutes every refutation of `inl a`{.Agda} or of `inr b`{.Agda}. To eliminate a disjunction into a truth value `c`{.Agda}, it suffices by `null→stable`{.Agda} to refute a refutation `nc`{.Agda} of `c`{.Agda}: composed with `f`{.Agda} and `g`{.Agda}, it refutes both disjuncts, and the disjunction refutes that.
+A proof of the disjunction refutes every refutation of the sum. The left injection refutes a refutation `k`{.Agda} of the sum by applying it to `inl a`{.Agda}, and the right injection by applying it to `inr b`{.Agda}. To eliminate a disjunction `nn`{.Agda} into a truth value `c`{.Agda}, it suffices by `null→stable`{.Agda} to derive a contradiction from a refutation `nc`{.Agda} of `c`{.Agda}. Composed with `f`{.Agda} and `g`{.Agda}, the refutation `nc`{.Agda} refutes both summands and hence the sum, and `nn`{.Agda} refutes that refutation.
 <!--zh-->
-析取的证明反驳和类型的每个反驳。注入反驳对 `inl a`{.Agda} 或 `inr b`{.Agda} 的每个反驳。要把析取消去到真值 `c`{.Agda} 中，由 `null→stable`{.Agda}，只需反驳 `c`{.Agda} 的一个反驳 `nc`{.Agda}：把它与 `f`{.Agda}、`g`{.Agda} 复合，就反驳了两个析取项，而析取又反驳这一点。
+析取的证明反驳和类型的每个反驳。左注入把和类型的反驳 `k`{.Agda} 作用于 `inl a`{.Agda}，从而反驳它；右注入则作用于 `inr b`{.Agda}。要把析取 `nn`{.Agda} 消去到真值 `c`{.Agda} 中，由 `null→stable`{.Agda}，只需从 `c`{.Agda} 的一个反驳 `nc`{.Agda} 推出矛盾。把 `nc`{.Agda} 与 `f`{.Agda}、`g`{.Agda} 复合，就反驳了和类型的两个分支，从而反驳了和类型，而 `nn`{.Agda} 又反驳这个反驳。
 <!--ja-->
-選言の証明は、直和型のあらゆる反駁を反駁する。導入は `inl a`{.Agda} または `inr b`{.Agda} のあらゆる反駁を反駁する。選言を真理値 `c`{.Agda} へ除去するには、`null→stable`{.Agda} により、`c`{.Agda} の反駁 `nc`{.Agda} を反駁すれば足りる。それを `f`{.Agda} と `g`{.Agda} に合成すれば両方の選言肢が反駁され、選言がそれを反駁する。
+選言の証明は、直和型のあらゆる反駁を反駁する。左の導入は直和型の反駁 `k`{.Agda} を `inl a`{.Agda} に適用して反駁し、右の導入は `inr b`{.Agda} に適用する。選言 `nn`{.Agda} を真理値 `c`{.Agda} へ除去するには、`null→stable`{.Agda} により、`c`{.Agda} の反駁 `nc`{.Agda} から矛盾を導けば足りる。`nc`{.Agda} を `f`{.Agda} と `g`{.Agda} に合成すれば直和型の両方の場合が反駁され、したがって直和型が反駁される。`nn`{.Agda} はその反駁を反駁する。
 <!--/-->
 
 ```agda
@@ -230,11 +236,11 @@ A proof of the disjunction refutes every refutation of the sum. An injection ref
 ```
 
 <!--en-->
-Implication is a function, as in the strong form. Over the carrier `S`{.Agda}, existence is `∃̄[ x ∶ S ] f x`{.Agda}, the reflection of the Σ type of witnesses, and the universal quantifier is the dependent function type `∀[ x ∶ S ] f x`{.Agda} of `Connectives`{.Agda}, which needs no reflection.
+Implication is the function type, as in the strong form. For a family `f`{.Agda} over the carrier `S`{.Agda}, existence is `∃̄[ x ∶ S ] f x`{.Agda}, the reflection of the Σ type of witnesses. The universal quantifier is the dependent function type `∀[ x ∶ S ] f x`{.Agda} of `Connectives`{.Agda}, which is already a truth value.
 <!--zh-->
-蕴涵和强形式中一样是函数。在载体 `S`{.Agda} 上，存在是 `∃̄[ x ∶ S ] f x`{.Agda}，即见证的 Σ 类型的反射，全称量词则是 `Connectives`{.Agda} 中的依值函数类型 `∀[ x ∶ S ] f x`{.Agda}，它不需要反射。
+蕴涵和强形式中一样是函数类型。对载体 `S`{.Agda} 上的族 `f`{.Agda}，存在是 `∃̄[ x ∶ S ] f x`{.Agda}，即见证的 Σ 类型的反射。全称量化是 `Connectives`{.Agda} 中的依值函数类型 `∀[ x ∶ S ] f x`{.Agda}，它本身已经是真值。
 <!--ja-->
-含意は強い形と同じく関数である。台 `S`{.Agda} の上では、存在は `∃̄[ x ∶ S ] f x`{.Agda}、すなわち証人の Σ 型の反射であり、全称量化は `Connectives`{.Agda} の依存関数型 `∀[ x ∶ S ] f x`{.Agda} であって、反射は要らない。
+含意は強い形と同じく関数型である。台 `S`{.Agda} 上の族 `f`{.Agda} に対し、存在は `∃̄[ x ∶ S ] f x`{.Agda}、すなわち証人の Σ 型の反射である。全称量化は `Connectives`{.Agda} の依存関数型 `∀[ x ∶ S ] f x`{.Agda} であり、それ自体がすでに真理値である。
 <!--/-->
 
 ```agda
@@ -243,11 +249,11 @@ Implication is a function, as in the strong form. Over the carrier `S`{.Agda}, e
 ```
 
 <!--en-->
-The existential is introduced by refuting every refutation of a witness, and eliminated exactly like disjunction; the universal quantifier is a function. By the chapter on internal classical logic, this truth-value object is classical with no assumption.
+The existential is introduced by applying a refutation `k`{.Agda} of the Σ type to the pair of a witness and its property, and eliminated exactly like disjunction. The universal quantifier is introduced and eliminated by the identity. This truth-value object is classical with no assumption: excluded middle holds in it by the theorem [classical](Base.InternalClassical.html#classical){.Agda}.
 <!--zh-->
-存在量词通过反驳对见证的每个反驳而引入，消去则与析取完全相同；全称量词是函数。由内部经典逻辑一章，这个真值对象无需任何假设就是经典的。
+存在量化的引入把 Σ 类型的反驳 `k`{.Agda} 作用于见证及其性质组成的序对，消去则与析取完全相同。全称量化的引入与消去都是恒等函数。这个真值对象无需任何假设就是经典的：由定理 [classical](Base.InternalClassical.html#classical){.Agda}，排中律在其中成立。
 <!--ja-->
-存在量化は、証人のあらゆる反駁を反駁することで導入され、選言とまったく同じに除去される。全称量化は関数である。内部古典論理の章により、この真理値対象は仮定なしに古典的である。
+存在量化は、Σ 型の反駁 `k`{.Agda} を証人とその性質の対に適用することで導入され、選言とまったく同じに除去される。全称量化の導入と除去は恒等関数である。この真理値対象は仮定なしに古典的である。定理 [classical](Base.InternalClassical.html#classical){.Agda} により、その中で排中律が成り立つ。
 <!--/-->
 
 ```agda
@@ -258,10 +264,16 @@ The existential is introduced by refuting every refutation of a witness, and eli
 ```
 
 <!--en-->
+### Membership proofs and transitive classes
+
 A truth value in `Ω`{.Agda} is not itself a type of proofs. To use a proof that `x`{.Agda} belongs to `y`{.Agda} as an argument, we pass from `x ∈ˢ y`{.Agda} to its underlying type, which the truth-value object supplies. The module below fixes a structure and a truth-value object for its relations, and gives that type the notation `x ∈ᵗ y`{.Agda}.
 <!--zh-->
+### 成员关系证明与传递类
+
 `Ω`{.Agda} 中的真值本身不是证明的类型。若要把「`x`{.Agda} 属于 `y`{.Agda}」的证明作为函数实参，就需要从 `x ∈ˢ y`{.Agda} 取出由真值对象给出的底层类型。下面的模块固定一个结构以及其关系所用的真值对象，并将这个类型简记为 `x ∈ᵗ y`{.Agda}。
 <!--ja-->
+### 所属の証明と推移的クラス
+
 `Ω`{.Agda} の真理値は、それ自体では証明の型ではない。`x`{.Agda} が `y`{.Agda} に属することの証明を関数の引数として使うには、`x ∈ˢ y`{.Agda} から、真理値対象が与える基礎型を取り出す。次のモジュールは、構造とその関係のための真理値対象を固定し、この型を `x ∈ᵗ y`{.Agda} と書けるようにする。
 <!--/-->
 
@@ -288,28 +300,28 @@ The structure's fields are re-exported, and the truth-value object is used under
 ```
 
 <!--en-->
-Suppose a class `M`{.Agda} selects some elements of the carrier. If `x`{.Agda} is selected and `y`{.Agda} belongs to `x`{.Agda} according to the structure, must `y`{.Agda} also be selected? A **transitive class** is one for which the answer is yes. This is closure under *members*, not under subsets. Transitivity is a condition on a class, not a field of the structure, and it uses the underlying membership proof type, so it is stated here, where the truth-value object is fixed.
+Suppose a class `M`{.Agda} selects some elements of the carrier. If `x`{.Agda} is selected and `y`{.Agda} belongs to `x`{.Agda} according to the structure, must `y`{.Agda} also be selected? A **transitive class** is one for which the answer is yes. This is closure under *members*, not under subsets. Transitivity is a condition on a class, not a field of the structure, and it is stated with the membership proofs `y ∈ᵗ x`{.Agda}, which exist only once a truth-value object is fixed.
 <!--zh-->
-设类 `M`{.Agda} 选出了载体中的一部分对象。若 `x`{.Agda} 已被选中，`y`{.Agda} 又按结构中的成员关系属于 `x`{.Agda}，那么 `y`{.Agda} 是否也被选中？如果答案总是肯定的，就称 `M`{.Agda} 为**传递类**。这里要求的是对*元素*闭合，而不是对子集闭合。传递性是对类的要求，不是结构的字段；它使用成员关系的[底层]{.gloss}证明类型，因此在这里陈述，此处真值对象已经固定。
+设类 `M`{.Agda} 选出了载体中的一部分对象。若 `x`{.Agda} 已被选中，`y`{.Agda} 又按结构中的成员关系属于 `x`{.Agda}，那么 `y`{.Agda} 是否也被选中？如果答案总是肯定的，就称 `M`{.Agda} 为**传递类**。这里要求的是对*元素*闭合，而不是对子集闭合。传递性是对类的要求，不是结构的字段；它用成员关系证明 `y ∈ᵗ x`{.Agda} 来陈述，而这些证明只有在固定真值对象之后才存在。
 <!--ja-->
-クラス `M`{.Agda} が台の元をいくつか選ぶとする。選ばれた `x`{.Agda} に、構造の所属関係によって `y`{.Agda} が属するなら、`y`{.Agda} も選ばれるだろうか。常にそうなるクラスを**推移的クラス**という。これは*要素*についての閉性であり、部分集合についての閉性ではない。推移性はクラスに課す条件であって構造のフィールドではなく、所属の基礎となる証明の型を使うので、真理値対象を固定したここで述べる。
+クラス `M`{.Agda} が台の元をいくつか選ぶとする。選ばれた `x`{.Agda} に、構造の所属関係によって `y`{.Agda} が属するなら、`y`{.Agda} も選ばれるだろうか。常にそうなるクラスを**推移的クラス**という。これは*要素*についての閉性であり、部分集合についての閉性ではない。推移性はクラスに課す条件であって構造のフィールドではない。それは所属の証明 `y ∈ᵗ x`{.Agda} を使って述べられ、この証明は真理値対象を固定して初めて得られる。
 <!--/-->
 
 <!--en-->
 **Construction** (`_∈ᵗ_`{.Agda} `Transitive`{.Agda})
 
-- `_∈ᵗ_`{.Agda} is the underlying type of a membership truth value.
-- `Transitive`{.Agda} says that a class contains every member of each of its elements.
+- `_∈ᵗ_`{.Agda} For carrier elements `x`{.Agda} and `y`{.Agda}, `x ∈ᵗ y`{.Agda} is the underlying type of the truth value `x ∈ˢ y`{.Agda}.
+- `Transitive`{.Agda} For a class `M`{.Agda}, `Transitive M`{.Agda} gives a proof of `y ∈ᶜ M`{.Agda} from proofs of `y ∈ᵗ x`{.Agda} and `x ∈ᶜ M`{.Agda}, for any carrier elements `x`{.Agda} and `y`{.Agda}, which are implicit arguments.
 <!--zh-->
 **构造** (`_∈ᵗ_`{.Agda} `Transitive`{.Agda})
 
-- `_∈ᵗ_`{.Agda} 是成员关系真值的底层类型。
-- `Transitive`{.Agda} 说一个类包含其每个元素的所有成员。
+- `_∈ᵗ_`{.Agda} 对载体元素 `x`{.Agda}、`y`{.Agda}，`x ∈ᵗ y`{.Agda} 是真值 `x ∈ˢ y`{.Agda} 的底层类型。
+- `Transitive`{.Agda} 对类 `M`{.Agda}，`Transitive M`{.Agda} 对任意载体元素 `x`{.Agda}、`y`{.Agda}，由 `y ∈ᵗ x`{.Agda} 与 `x ∈ᶜ M`{.Agda} 的证明给出 `y ∈ᶜ M`{.Agda} 的证明；`x`{.Agda}、`y`{.Agda} 是隐式参数。
 <!--ja-->
 **構成** (`_∈ᵗ_`{.Agda} `Transitive`{.Agda})
 
-- `_∈ᵗ_`{.Agda} は所属の真理値の基礎型である。
-- `Transitive`{.Agda} は、クラスがその各元のすべての要素を含むことを述べる。
+- `_∈ᵗ_`{.Agda} 台の元 `x`{.Agda}、`y`{.Agda} に対し、`x ∈ᵗ y`{.Agda} は真理値 `x ∈ˢ y`{.Agda} の基礎型である。
+- `Transitive`{.Agda} クラス `M`{.Agda} に対し、`Transitive M`{.Agda} は、任意の台の元 `x`{.Agda}、`y`{.Agda} について、`y ∈ᵗ x`{.Agda} と `x ∈ᶜ M`{.Agda} の証明から `y ∈ᶜ M`{.Agda} の証明を与える。`x`{.Agda}、`y`{.Agda} は暗黙の引数である。
 <!--/-->
 
 ```agda
@@ -324,7 +336,7 @@ Suppose a class `M`{.Agda} selects some elements of the carrier. If `x`{.Agda} i
 </details>
 
 <!--en-->
-The similar membership signs play different roles. In particular, a [class]{.term-ref #class} is a predicate `M : S → hProp ℓ`{.Agda}, with values in host propositions rather than in `Ω`{.Agda}, so `x ∈ᶜ M`{.Agda} asks whether an element satisfies that predicate; it does not compare two carrier elements.
+The similar membership signs play different roles. In particular, a [class]{.term-ref #class} is a predicate `M : S → hProp ℓ`{.Agda}, whose values are propositions in `hProp ℓ`{.Agda}, not truth values in `Ω`{.Agda}, so `x ∈ᶜ M`{.Agda} asks whether an element satisfies that predicate; it does not compare two carrier elements.
 
 | notation | what it relates | what it gives |
 | --- | --- | --- |
@@ -334,7 +346,7 @@ The similar membership signs play different roles. In particular, a [class]{.ter
 | `x ∈ᶜ M`{.Agda} | an element and a class | the underlying proof type of `M x`{.Agda} |
 : Four membership notations and their distinct roles
 <!--zh-->
-这几个成员关系记号写法相近，含义却不同。还要注意，[类]{.term-ref #class}由谓词 `M : S → hProp ℓ`{.Agda} 给出，取值于宿主的命题，而不是 `Ω`{.Agda}。因此，`x ∈ᶜ M`{.Agda} 表示元素 `x`{.Agda} 满足谓词 `M`{.Agda}，说的不是两个载体元素之间的关系。
+这几个成员关系记号写法相近，含义却不同。还要注意，[类]{.term-ref #class}由谓词 `M : S → hProp ℓ`{.Agda} 给出，取值于 `hProp ℓ`{.Agda} 中的命题，而不是 `Ω`{.Agda} 中的真值。因此，`x ∈ᶜ M`{.Agda} 表示元素 `x`{.Agda} 满足谓词 `M`{.Agda}，说的不是两个载体元素之间的关系。
 
 | 记号 | 两侧的对象 | 得到的结果 |
 | --- | --- | --- |
@@ -344,7 +356,7 @@ The similar membership signs play different roles. In particular, a [class]{.ter
 | `x ∈ᶜ M`{.Agda} | 一个元素与一个类 | `M x`{.Agda} 的[底层]{.gloss}证明类型 |
 : 四种成员关系记号各自的用途
 <!--ja-->
-よく似た所属の記法にも、それぞれ異なる役割がある。特に[クラス]{.term-ref #class}は述語 `M : S → hProp ℓ`{.Agda} であり、`Ω`{.Agda} ではなくホストの命題に値をとる。したがって `x ∈ᶜ M`{.Agda} は元がその述語を満たすかを問い、台の二つの元を比較するものではない。
+よく似た所属の記法にも、それぞれ異なる役割がある。特に[クラス]{.term-ref #class}は述語 `M : S → hProp ℓ`{.Agda} であり、`Ω`{.Agda} の真理値ではなく `hProp ℓ`{.Agda} の命題に値をとる。したがって `x ∈ᶜ M`{.Agda} は元がその述語を満たすかを問い、台の二つの元を比較するものではない。
 
 | 記法 | 関係するもの | 得られるもの |
 | --- | --- | --- |
@@ -356,11 +368,17 @@ The similar membership signs play different roles. In particular, a [class]{.ter
 <!--/-->
 
 <!--en-->
-The semantic hyperdoctrine of a structure needs, besides the structure and a truth-value object, an interpretation `ι`{.Agda} of the constants. The module below fixes the three.
+### The semantic hyperdoctrine
+
+Terms over a constant domain `K`{.Agda} may be constants, so evaluating them in a structure needs a carrier element for each constant, given by a function `ι : K → S`{.Agda}. The semantic hyperdoctrine of a structure therefore depends on the structure, a truth-value object over its carrier and the interpretation `ι`{.Agda} of the constants. The module below fixes the three.
 <!--zh-->
-结构的语义语境谓词预层，除了结构与真值对象之外，还需要常元的解释 `ι`{.Agda}。下面的模块固定这三者。
+### 语义语境谓词预层
+
+常元域 `K`{.Agda} 上的词项可以是常元，所以在结构中对它们求值，需要为每个常元指定一个载体元素，这由函数 `ι : K → S`{.Agda} 给出。因此，结构的语义语境谓词预层取决于三者：结构、其载体上的真值对象，以及常元的解释 `ι`{.Agda}。下面的模块固定这三者。
 <!--ja-->
-構造の意味論的なハイパードクトリンには、構造と真理値対象に加えて、定数の解釈 `ι`{.Agda} が必要である。次のモジュールはこの三つを固定する。
+### 意味論的なハイパードクトリン
+
+定数域 `K`{.Agda} の上の項は定数でありうるので、構造の中でそれを評価するには、各定数に台の元を割り当てる関数 `ι : K → S`{.Agda} が要る。したがって構造の意味論的なハイパードクトリンは、構造、その台の上の真理値対象、定数の解釈 `ι`{.Agda} の三つで決まる。次のモジュールはこの三つを固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -389,18 +407,18 @@ The structure is opened, and the truth-value object is used under the name `T`{.
 <!--en-->
 **Construction** (`Env`{.Agda} `cons`{.Agda})
 
-- `Env`{.Agda} The type `Env n`{.Agda} assigns an element of the carrier to each of `n`{.Agda} variables.
-- `cons`{.Agda} extends an environment by a value for the new variable `zero`{.Agda}.
+- `Env`{.Agda} For a context `n`{.Agda}, an [environment]{.term-ref #variable-environment} `ρ : Env n`{.Agda} assigns an element of the carrier to each of the `n`{.Agda} variables.
+- `cons`{.Agda} For an element `x`{.Agda} and an environment `ρ`{.Agda}, the environment `cons x ρ`{.Agda} gives the new variable `zero`{.Agda} the value `x`{.Agda} and each variable `suc i`{.Agda} the value `ρ i`{.Agda}.
 <!--zh-->
 **构造** (`Env`{.Agda} `cons`{.Agda})
 
-- `Env`{.Agda} 类型 `Env n`{.Agda} 给 `n`{.Agda} 个变元中的每一个指派载体的一个元素。
-- `cons`{.Agda} 用新变元 `zero`{.Agda} 的值扩展环境。
+- `Env`{.Agda} 给定语境 `n`{.Agda}，[环境]{.term-ref #variable-environment} `ρ : Env n`{.Agda} 给 `n`{.Agda} 个变元中的每一个指派载体的一个元素。
+- `cons`{.Agda} 给定元素 `x`{.Agda} 与环境 `ρ`{.Agda}，扩展后的环境 `cons x ρ`{.Agda} 让新变元 `zero`{.Agda} 取值 `x`{.Agda}，让每个变元 `suc i`{.Agda} 取值 `ρ i`{.Agda}。
 <!--ja-->
 **構成** (`Env`{.Agda} `cons`{.Agda})
 
-- `Env`{.Agda} 型 `Env n`{.Agda} は、`n`{.Agda} 個の変数のそれぞれに台の元を割り当てる。
-- `cons`{.Agda} は、新しい変数 `zero`{.Agda} の値で環境を拡張する。
+- `Env`{.Agda} 文脈 `n`{.Agda} に対し、[環境]{.term-ref #variable-environment} `ρ : Env n`{.Agda} は `n`{.Agda} 個の変数のそれぞれに台の元を割り当てる。
+- `cons`{.Agda} 元 `x`{.Agda} と環境 `ρ`{.Agda} に対し、拡張した環境 `cons x ρ`{.Agda} は新しい変数 `zero`{.Agda} に値 `x`{.Agda} を、各変数 `suc i`{.Agda} に値 `ρ i`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -414,18 +432,18 @@ The structure is opened, and the truth-value object is used under the name `T`{.
 <!--en-->
 **Construction** (`⟦_⟧ₜ`{.Agda} `env`{.Agda})
 
-- `⟦_⟧ₜ`{.Agda} evaluates a term in an environment: a constant by `ι`{.Agda}, a variable by lookup.
-- `env`{.Agda} The environment `env σ ρ`{.Agda} is the one obtained by evaluating the terms of a substitution `σ`{.Agda} in `ρ`{.Agda}.
+- `⟦_⟧ₜ`{.Agda} For a term `t`{.Agda} and an environment `ρ`{.Agda}, `⟦ t ⟧ₜ ρ`{.Agda} is the value of `t`{.Agda}: a constant `con c`{.Agda} has the value `ι c`{.Agda}, and a variable `var i`{.Agda} the value `ρ i`{.Agda}.
+- `env`{.Agda} For a substitution `σ`{.Agda} from `n`{.Agda} to `m`{.Agda} variables and an environment `ρ`{.Agda} of `m`{.Agda} variables, `env σ ρ`{.Agda} gives each of the `n`{.Agda} variables `i`{.Agda} the value of the term `σ i`{.Agda} in `ρ`{.Agda}.
 <!--zh-->
 **构造** (`⟦_⟧ₜ`{.Agda} `env`{.Agda})
 
-- `⟦_⟧ₜ`{.Agda} 在环境中对项求值：常元由 `ι`{.Agda} 求值，变元通过查找求值。
-- `env`{.Agda} 环境 `env σ ρ`{.Agda} 是把代入 `σ`{.Agda} 的各项在 `ρ`{.Agda} 中求值所得的环境。
+- `⟦_⟧ₜ`{.Agda} 给定词项 `t`{.Agda} 与环境 `ρ`{.Agda}，`⟦ t ⟧ₜ ρ`{.Agda} 是 `t`{.Agda} 的值：常元 `con c`{.Agda} 取值 `ι c`{.Agda}，变元 `var i`{.Agda} 取值 `ρ i`{.Agda}。
+- `env`{.Agda} 给定从 `n`{.Agda} 个变元到 `m`{.Agda} 个变元的代入 `σ`{.Agda} 与 `m`{.Agda} 个变元的环境 `ρ`{.Agda}，`env σ ρ`{.Agda} 让 `n`{.Agda} 个变元中的每个 `i`{.Agda} 取词项 `σ i`{.Agda} 在 `ρ`{.Agda} 中的值。
 <!--ja-->
 **構成** (`⟦_⟧ₜ`{.Agda} `env`{.Agda})
 
-- `⟦_⟧ₜ`{.Agda} は環境の中で項を評価する。定数は `ι`{.Agda} で、変数は参照で評価する。
-- `env`{.Agda} 環境 `env σ ρ`{.Agda} は、代入 `σ`{.Agda} の項を `ρ`{.Agda} で評価して得られる環境である。
+- `⟦_⟧ₜ`{.Agda} 項 `t`{.Agda} と環境 `ρ`{.Agda} に対し、`⟦ t ⟧ₜ ρ`{.Agda} は `t`{.Agda} の値である。定数 `con c`{.Agda} の値は `ι c`{.Agda}、変数 `var i`{.Agda} の値は `ρ i`{.Agda} である。
+- `env`{.Agda} `n`{.Agda} 個の変数から `m`{.Agda} 個の変数への代入 `σ`{.Agda} と、`m`{.Agda} 個の変数の環境 `ρ`{.Agda} に対し、`env σ ρ`{.Agda} は `n`{.Agda} 個の変数のそれぞれ `i`{.Agda} に、項 `σ i`{.Agda} の `ρ`{.Agda} での値を与える。
 <!--/-->
 
 ```agda
@@ -437,11 +455,11 @@ The structure is opened, and the truth-value object is used under the name `T`{.
 ```
 
 <!--en-->
-Four computations relate evaluation to substitution; each holds by definition at constants and variables. First, evaluating a substituted term is evaluating the term in the environment of the substitution.
+The laws of reindexing and of the quantifiers below rest on four equations between evaluation and substitution. First, evaluating a substituted term is evaluating the original term in the environment of the substitution. For a constant and for a variable, both sides compute to the same element.
 <!--zh-->
-四个计算把求值与代入联系起来；每一个在常元与变元处都按定义成立。第一，对代入后的项求值，就是在代入所给的环境中对原项求值。
+下文中重新索引与量化的规律依赖于求值与代入之间的四个等式。第一，求代入后的词项的值，就是在代入所给的环境中求原词项的值。对常元和变元，两边都计算为同一个元素。
 <!--ja-->
-四つの計算が評価と代入を結びつける。どれも定数と変数で定義どおりに成り立つ。第一に、代入した項を評価することは、代入の環境で元の項を評価することである。
+以下の再添字付けと量化の法則は、評価と代入の間の四つの等式に基づく。第一に、代入した項を評価することは、代入の環境で元の項を評価することである。定数でも変数でも、両辺は同じ元に計算される。
 <!--/-->
 
 ```agda
@@ -453,11 +471,11 @@ Four computations relate evaluation to substitution; each holds by definition at
 ```
 
 <!--en-->
-Second, a weakened term ignores the value of the new variable.
+Second, a weakened term ignores the value of the new variable, again by computation in both cases.
 <!--zh-->
-第二，弱化后的项不理会新变元的值。
+第二，弱化后的词项不理会新变元的值；两种情形同样按计算成立。
 <!--ja-->
-第二に、弱化した項は新しい変数の値を無視する。
+第二に、弱化した項は新しい変数の値を無視する。これもどちらの場合も計算で成り立つ。
 <!--/-->
 
 ```agda
@@ -467,11 +485,11 @@ Second, a weakened term ignores the value of the new variable.
 ```
 
 <!--en-->
-Third, the environment of a lifted substitution is the [extended environment]{.term-ref #variable-environment} of the original one. Fourth, an environment is recovered from its first value and its weakened rest.
+Third, the environment of a lifted substitution `⇑ σ`{.Agda} is the environment of the original one extended by `x`{.Agda}: at `zero`{.Agda} both sides are `x`{.Agda}, and at `suc i`{.Agda} this is the second equation. Fourth, an environment is recovered from its first value and its weakened rest, by computation at each variable.
 <!--zh-->
-第三，提升后代入的环境，就是原代入环境的扩展。第四，环境可由它的第一个值与弱化后的其余部分复原。
+第三，提升后的代入 `⇑ σ`{.Agda} 的环境，就是原代入的环境再用 `x`{.Agda} 扩展所得的环境：在 `zero`{.Agda} 处两边都是 `x`{.Agda}，在 `suc i`{.Agda} 处这就是第二个等式。第四，环境可由它的第一个值与弱化后的其余部分复原，在每个变元处都按计算成立。
 <!--ja-->
-第三に、持ち上げた代入の環境は、元の代入の環境を拡張したものである。第四に、環境はその最初の値と弱化した残りから復元される。
+第三に、持ち上げた代入 `⇑ σ`{.Agda} の環境は、元の代入の環境を `x`{.Agda} で拡張したものである。`zero`{.Agda} では両辺とも `x`{.Agda} であり、`suc i`{.Agda} では第二の等式になる。第四に、環境はその最初の値と弱化した残りから復元される。これは各変数で計算によって成り立つ。
 <!--/-->
 
 ```agda
@@ -483,11 +501,17 @@ Third, the environment of a lifted substitution is the [extended environment]{.t
 ```
 
 <!--en-->
-**Definition** (`Predicate`{.Agda}) A predicate in context `n`{.Agda} assigns a truth value to each environment.
+Collecting the truth values of a formula over all environments gives a function on environments.
+
+**Definition** (`Predicate`{.Agda}) For a context `n`{.Agda}, a predicate in `Predicate n`{.Agda} assigns a truth value in `Ω`{.Agda} to each environment of `n`{.Agda} variables.
 <!--zh-->
-**定义** (`Predicate`{.Agda}) 语境 `n`{.Agda} 中的谓词给每个环境指派一个真值。
+把一个公式在所有环境中的真值汇集起来，就得到环境上的一个函数。
+
+**定义** (`Predicate`{.Agda}) 给定语境 `n`{.Agda}，`Predicate n`{.Agda} 中的谓词给 `n`{.Agda} 个变元的每个环境指派 `Ω`{.Agda} 中的一个真值。
 <!--ja-->
-**定義** (`Predicate`{.Agda}) 文脈 `n`{.Agda} の述語は、各環境に真理値を割り当てる。
+論理式の真理値をすべての環境にわたって集めると、環境の上の関数が得られる。
+
+**定義** (`Predicate`{.Agda}) 文脈 `n`{.Agda} に対し、`Predicate n`{.Agda} の述語は、`n`{.Agda} 個の変数の各環境に `Ω`{.Agda} の真理値を割り当てる。
 <!--/-->
 
 ```agda
@@ -496,11 +520,11 @@ Third, the environment of a lifted substitution is the [extended environment]{.t
 ```
 
 <!--en-->
-**Construction** (`hyperdoctrine`{.Agda}) The semantic hyperdoctrine of the structure. Its predicates form a set because `Ω`{.Agda} is one; entailment is pointwise implication of underlying propositions, and antisymmetry is extensionality of truth values.
+**Construction** (`hyperdoctrine`{.Agda}) For the fixed structure, truth-value object and interpretation of the constants, define the semantic hyperdoctrine `hyperdoctrine`{.Agda} whose predicates in context `n`{.Agda} are those of `Predicate n`{.Agda}. Each of its operations applies the corresponding operation of `T`{.Agda} in each environment, and each of its laws follows from the corresponding law of `T`{.Agda}.
 <!--zh-->
-**构造** (`hyperdoctrine`{.Agda}) 结构的语义语境谓词预层。由于 `Ω`{.Agda} 是集合，谓词构成集合；蕴含关系是[底层]{.gloss}命题的逐点蕴涵，反对称性就是真值的外延性。
+**构造** (`hyperdoctrine`{.Agda}) 对固定的结构、真值对象与常元的解释，定义语义语境谓词预层 `hyperdoctrine`{.Agda}，其语境 `n`{.Agda} 中的谓词就是 `Predicate n`{.Agda} 中的谓词。它的每个运算都在每个环境中应用 `T`{.Agda} 的相应运算，每条规律都由 `T`{.Agda} 的相应规律得到。
 <!--ja-->
-**構成** (`hyperdoctrine`{.Agda}) 構造の意味論的なハイパードクトリン。`Ω`{.Agda} が集合なので述語は集合をなす。含意関係は基礎命題の各点での含意であり、反対称律は真理値の外延性である。
+**構成** (`hyperdoctrine`{.Agda}) 固定した構造、真理値対象、定数の解釈に対し、文脈 `n`{.Agda} の述語を `Predicate n`{.Agda} の述語とする意味論的なハイパードクトリン `hyperdoctrine`{.Agda} を定める。その各演算は各環境で `T`{.Agda} の対応する演算を適用し、各法則は `T`{.Agda} の対応する法則から従う。
 <!--/-->
 
 ```agda
@@ -512,11 +536,11 @@ Third, the environment of a lifted substitution is the [extended environment]{.t
 ```
 
 <!--en-->
-The predicates form a set, entailment is pointwise implication of underlying propositions, and the order laws hold pointwise.
+The predicates form a set by `isSetΠ`{.Agda}, because `Ω`{.Agda} is a set. A predicate `p`{.Agda} entails `q`{.Agda} when, in every environment `ρ`{.Agda}, a proof of `p ρ`{.Agda} gives a proof of `q ρ`{.Agda}. This is a proposition because each underlying type is one, and reflexivity and transitivity are the identity and composition.
 <!--zh-->
-谓词构成集合，蕴含关系是[底层]{.gloss}命题的逐点蕴涵，序的规律逐点成立。
+由于 `Ω`{.Agda} 是集合，谓词由 `isSetΠ`{.Agda} 构成集合。谓词 `p`{.Agda} 蕴含 `q`{.Agda}，是说在每个环境 `ρ`{.Agda} 中，`p ρ`{.Agda} 的证明都给出 `q ρ`{.Agda} 的证明。由于每个[底层]{.gloss}类型都是命题，这是一个命题；自反性与传递性就是恒等函数与复合。
 <!--ja-->
-述語は集合をなし、含意関係は基礎命題の各点での含意であり、順序の法則は各点で成り立つ。
+`Ω`{.Agda} が集合なので、述語は `isSetΠ`{.Agda} によって集合をなす。述語 `p`{.Agda} が `q`{.Agda} を帰結するとは、どの環境 `ρ`{.Agda} でも `p ρ`{.Agda} の証明から `q ρ`{.Agda} の証明が得られることである。各基礎型が命題なのでこれは命題であり、反射律と推移律は恒等関数と合成である。
 <!--/-->
 
 ```agda
@@ -528,11 +552,11 @@ The predicates form a set, entailment is pointwise implication of underlying pro
 ```
 
 <!--en-->
-The connectives are those of `T`{.Agda}, applied in each environment.
+Two predicates that entail each other are equal: in each environment the two truth values are equal by the extensionality `T.Ω-ext`{.Agda}. The connectives are those of `T`{.Agda}, applied in each environment.
 <!--zh-->
-联结词就是 `T`{.Agda} 的联结词，在每个环境中作用。
+相互蕴含的两个谓词相等：在每个环境中，两个真值由外延性 `T.Ω-ext`{.Agda} 相等。联结词就是 `T`{.Agda} 的联结词，在每个环境中作用。
 <!--ja-->
-結合子は、各環境で適用した `T`{.Agda} の結合子である。
+互いに帰結し合う二つの述語は等しい。各環境で二つの真理値が外延性 `T.Ω-ext`{.Agda} によって等しいからである。結合子は、各環境で適用した `T`{.Agda} の結合子である。
 <!--/-->
 
 ```agda
@@ -544,11 +568,11 @@ The connectives are those of `T`{.Agda}, applied in each environment.
 ```
 
 <!--en-->
-Their rules follow from the introduction and elimination laws of `T`{.Agda} in each environment.
+Implication is likewise applied in each environment. The rules come from the laws of `T`{.Agda} in each environment: truth from `T.⊤-in`{.Agda}, falsity from `T.⊥-out`{.Agda}, and conjunction from `T.∧-in`{.Agda} and its projections.
 <!--zh-->
-它们的规则由 `T`{.Agda} 在每个环境中的引入与消去规律得到。
+蕴涵也同样逐个环境作用。各条规则来自 `T`{.Agda} 在每个环境中的规律：真来自 `T.⊤-in`{.Agda}，假来自 `T.⊥-out`{.Agda}，合取来自 `T.∧-in`{.Agda} 及其投影。
 <!--ja-->
-それらの規則は、各環境での `T`{.Agda} の導入則と除去則から従う。
+含意も同じく各環境で適用する。規則は各環境での `T`{.Agda} の法則から得られる。真は `T.⊤-in`{.Agda} から、偽は `T.⊥-out`{.Agda} から、連言は `T.∧-in`{.Agda} とその射影から得られる。
 <!--/-->
 
 ```agda
@@ -560,11 +584,11 @@ Their rules follow from the introduction and elimination laws of `T`{.Agda} in e
 ```
 
 <!--en-->
-The remaining rules of conjunction, disjunction and implication are likewise those of `T`{.Agda}.
+The rules of disjunction are likewise those of `T`{.Agda}. Implication introduction turns an entailment from `c ∧ a`{.Agda} into one from `c`{.Agda}: in each environment, pair a proof of `c`{.Agda} with the hypothesis `a`{.Agda} by `T.∧-in`{.Agda} and apply the given entailment.
 <!--zh-->
-合取、析取与蕴涵的其余规则同样是 `T`{.Agda} 的规则。
+析取的规则同样是 `T`{.Agda} 的规则。蕴涵引入把从 `c ∧ a`{.Agda} 出发的蕴含变成从 `c`{.Agda} 出发的蕴含：在每个环境中，用 `T.∧-in`{.Agda} 把 `c`{.Agda} 的证明与假设 `a`{.Agda} 配成序对，再应用给定的蕴含。
 <!--ja-->
-連言、選言、含意の残りの規則も同様に `T`{.Agda} の規則である。
+選言の規則も同様に `T`{.Agda} の規則である。含意の導入は、`c ∧ a`{.Agda} からの帰結を `c`{.Agda} からの帰結に変える。各環境で `c`{.Agda} の証明と仮定 `a`{.Agda} を `T.∧-in`{.Agda} で対にし、与えられた帰結を適用すればよい。
 <!--/-->
 
 ```agda
@@ -576,11 +600,11 @@ The remaining rules of conjunction, disjunction and implication are likewise tho
 ```
 
 <!--en-->
-Reindexing along `σ`{.Agda} precomposes a predicate with `env σ`{.Agda}. Its laws hold by computation, except composition, which uses `ev-sub`{.Agda}.
+Implication elimination applies the first component of a proof of `(a ⇒ b) ∧ a`{.Agda} to the second. Reindexing along `σ`{.Agda} precomposes a predicate with `env σ`{.Agda}. Its laws hold by computation, except composition, which uses `ev-sub`{.Agda} at each variable.
 <!--zh-->
-沿 `σ`{.Agda} 的重新索引就是把谓词与 `env σ`{.Agda} 预复合。它的规律按计算成立，只有复合律要用到 `ev-sub`{.Agda}。
+蕴涵消去把 `(a ⇒ b) ∧ a`{.Agda} 的证明的第一分量作用于第二分量。沿 `σ`{.Agda} 的重新索引就是把谓词与 `env σ`{.Agda} 预复合。它的规律按计算成立，只有复合律要在每个变元处用到 `ev-sub`{.Agda}。
 <!--ja-->
-`σ`{.Agda} に沿った再添字付けは、述語に `env σ`{.Agda} を前合成することである。その法則は計算で成り立つが、合成則だけは `ev-sub`{.Agda} を使う。
+含意の除去は、`(a ⇒ b) ∧ a`{.Agda} の証明の第一成分を第二成分に適用する。`σ`{.Agda} に沿った再添字付けは、述語に `env σ`{.Agda} を前合成することである。その法則は計算で成り立つが、合成則だけは各変数で `ev-sub`{.Agda} を使う。
 <!--/-->
 
 ```agda
@@ -608,11 +632,11 @@ Reindexing commutes with each connective by computation, since both sides apply 
 ```
 
 <!--en-->
-The quantifiers range over the value of the new variable through `cons`{.Agda}. Their unit and counit use `env-wk`{.Agda}, and Beck–Chevalley uses `env-⇑`{.Agda}.
+The quantifiers apply those of `T`{.Agda} to the family that gives the new variable `zero`{.Agda} each value `x`{.Agda}, through `cons x ρ`{.Agda}. The existential is eliminated without transport, because a weakened environment extended by `x`{.Agda} computes back to `ρ`{.Agda}. The introduction `∃-unit`{.Agda} uses the witness `ρ zero`{.Agda}, and `∀-counit`{.Agda} eliminates the universal there. Both transport along `env-wk`{.Agda}, which rebuilds `ρ`{.Agda} from `ρ zero`{.Agda} and its weakened rest.
 <!--zh-->
-量化通过 `cons`{.Agda} 遍历新变元的值。它们的单位与余单位用到 `env-wk`{.Agda}，Beck–Chevalley 条件用到 `env-⇑`{.Agda}。
+量化把 `T`{.Agda} 的量化作用于这样一个族：它通过 `cons x ρ`{.Agda} 让新变元 `zero`{.Agda} 取每个值 `x`{.Agda}。存在量化的消去不需要传输，因为弱化后的环境再用 `x`{.Agda} 扩展，会按计算回到 `ρ`{.Agda}。引入 `∃-unit`{.Agda} 以 `ρ zero`{.Agda} 为见证，`∀-counit`{.Agda} 在同一处消去全称量化。两者都沿 `env-wk`{.Agda} 传输，它由 `ρ zero`{.Agda} 与弱化后的其余部分重建 `ρ`{.Agda}。
 <!--ja-->
-量化は `cons`{.Agda} を通じて新しい変数の値を動く。その単位と余単位は `env-wk`{.Agda} を、Beck–Chevalley 条件は `env-⇑`{.Agda} を使う。
+量化は、`cons x ρ`{.Agda} によって新しい変数 `zero`{.Agda} に各値 `x`{.Agda} を与える族に `T`{.Agda} の量化を適用する。弱化した環境を `x`{.Agda} で拡張すると計算によって `ρ`{.Agda} に戻るので、存在量化の除去には輸送が要らない。導入 `∃-unit`{.Agda} は証人 `ρ zero`{.Agda} を使い、`∀-counit`{.Agda} は同じ点で全称量化を除去する。どちらも、`ρ zero`{.Agda} と弱化した残りから `ρ`{.Agda} を復元する `env-wk`{.Agda} に沿って輸送する。
 <!--/-->
 
 ```agda
@@ -638,11 +662,11 @@ The universal is introduced pointwise, and both Beck–Chevalley equations follo
 ```
 
 <!--en-->
-The atoms read the structure's relations at the two variables.
+The atoms are the two relations of the structure, applied to the values of the variables `zero`{.Agda} and `suc zero`{.Agda} of a context of two variables.
 <!--zh-->
-原子在两个变元处读取结构的关系。
+原子就是结构的两种关系，作用于两个变元的语境中变元 `zero`{.Agda} 与 `suc zero`{.Agda} 的值。
 <!--ja-->
-原子は、二つの変数で構造の関係を読む。
+原子は構造の二つの関係であり、二つの変数からなる文脈の変数 `zero`{.Agda} と `suc zero`{.Agda} の値に適用される。
 <!--/-->
 
 ```agda
@@ -670,19 +694,19 @@ The atoms read the structure's relations at the two variables.
 <!--en-->
 ## Unique witnesses
 
-A truth value of an existential is a statement that a witness exists, not the witness itself. When at most one element can satisfy the condition, the type of solutions is a proposition, and in some truth-value objects the truth value then yields its solution as data. The axiom of replacement in a later chapter uses exactly this passage.
+A truth value of an existential states that a witness exists; it does not supply the witness. When at most one element can satisfy the condition, the solutions form a proposition, and some truth-value objects then give the solution as data. In the stable reading over a type at level `ℓ-suc ℓ`{.Agda}, this is the extraction principle of the chapter on internal classical logic, and that chapter proves it for every sheaf one level up. The definition below states it for any truth-value object.
 
 **Definition** (`Extracts`{.Agda}) A truth-value object `𝒯`{.Agda} over `S`{.Agda} extracts unique witnesses when, for every family `f : S → Ω`{.Agda} that holds of at most one element and whose existential holds, a solution of `f`{.Agda} is given as data.
 <!--zh-->
 ## 唯一的见证
 
-存在量化的真值说的是见证存在，而不是见证本身。当至多一个元素满足条件时，解的类型是命题；在某些真值对象中，这时真值就以数据的形式给出它的解。后面一章的替换公理恰好用到这一步。
+存在量化的真值陈述见证存在，却不给出见证本身。当至多一个元素满足条件时，所有的解构成一个命题；在某些真值对象中，这时真值就以数据的形式给出这个解。对等级 `ℓ-suc ℓ`{.Agda} 上的类型，在稳定读法中这就是内部经典逻辑一章的提取原理，该章证明了每个高一级的层都满足它。下面的定义对任意真值对象陈述这一性质。
 
 **定义** (`Extracts`{.Agda}) 载体 `S`{.Agda} 上的真值对象 `𝒯`{.Agda} 能提取唯一的见证，是说：对每个至多在一个元素处成立、且其存在量化成立的族 `f : S → Ω`{.Agda}，`f`{.Agda} 的一个解作为数据给出。
 <!--ja-->
 ## 一意な証人
 
-存在量化の真理値は、証人が存在するという主張であって、証人そのものではない。条件を満たす元が高々一つしかないとき、解の型は命題であり、真理値対象によっては真理値がその解をデータとして与える。後の章の置換公理は、まさにこの移行を使う。
+存在量化の真理値は、証人が存在すると述べるだけで、証人そのものは与えない。条件を満たす元が高々一つしかないとき、解の全体は命題をなし、真理値対象によっては真理値がその解をデータとして与える。レベル `ℓ-suc ℓ`{.Agda} の型の上の安定な読み方では、これは内部古典論理の章の抽出原理であり、その章は一つ上のレベルの層がどれもそれを満たすことを示した。以下の定義は、これを任意の真理値対象について述べる。
 
 **定義** (`Extracts`{.Agda}) 台 `S`{.Agda} の上の真理値対象 `𝒯`{.Agda} が一意な証人を取り出せるとは、高々一つの元でしか成り立たず、その存在量化が成り立つ族 `f : S → Ω`{.Agda} のそれぞれについて、`f`{.Agda} の解がデータとして与えられることである。
 <!--/-->
@@ -695,17 +719,17 @@ Extracts {S = S} {Ω} 𝒯 = (f : S → Ω) → ((y z : S) → T.⟨ f y ⟩ →
 ```
 
 <!--en-->
-**Lemma** (`sheafExtracts`{.Agda}) The strong form over a carrier that is a [sheaf]{.term-ref #sheaf} for the irrefutable propositions at level `ℓ`{.Agda} extracts unique witnesses.
+**Lemma** (`sheafExtracts`{.Agda}) For a carrier `S : Type (ℓ-suc ℓ)`{.Agda} that is a [sheaf]{.term-ref #sheaf} for the irrefutable propositions at level `ℓ`{.Agda}, the strong form `sheafTruth S`{.Agda} extracts unique witnesses.
 
-**Proof** The existential of the strong form is the sheaf existential of the underlying propositions of `f`{.Agda}, and these are null. The [definite description]{.term-ref #definite-description} `extract`{.Agda} of the chapter on double-negation sheaves takes such an existential of a unique element of a sheaf to the element.
+**Proof** Let a family `f`{.Agda} with uniqueness `unique`{.Agda} and a proof of its existential be given. In the strong form this existential is the sheaf existential of the Σ type of solutions. Each truth value `f y`{.Agda} is a proposition `f y .fst`{.Agda} together with its nullness `f y .snd`{.Agda}. The [definite description]{.term-ref #definite-description} `extract`{.Agda} of the chapter on double-negation sheaves takes exactly these data over a sheaf and turns the sheaf existential into a solution.
 <!--zh-->
-**引理** (`sheafExtracts`{.Agda}) 若载体相对于等级 `ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}，则其上的强形式能提取唯一的见证。
+**引理** (`sheafExtracts`{.Agda}) 给定载体 `S : Type (ℓ-suc ℓ)`{.Agda}，若它相对于等级 `ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}，则强形式 `sheafTruth S`{.Agda} 能提取唯一的见证。
 
-**证明** 强形式的存在量化是 `f`{.Agda} 的底层命题的层化存在量化，而这些命题是零化的。双重否定层一章的[限定摹状词]{.term-ref #definite-description} `extract`{.Agda} 把[层]{.term-ref #sheaf}中唯一元素的这种存在量化变为该元素。
+**证明** 设族 `f`{.Agda}、它的唯一性 `unique`{.Agda} 以及其存在量化的证明已给出。在强形式中，这个存在量化是解的 Σ 类型的层化存在量化。每个真值 `f y`{.Agda} 由命题 `f y .fst`{.Agda} 及其零化性 `f y .snd`{.Agda} 组成。双重否定层一章的[限定摹状词]{.term-ref #definite-description} `extract`{.Agda} 恰好在[层]{.term-ref #sheaf}上接受这些数据，并把层化存在量化变为一个解。
 <!--ja-->
-**補題** (`sheafExtracts`{.Agda}) 台がレベル `ℓ`{.Agda} の反論不能な命題に関して[層]{.term-ref #sheaf}であれば、その上の強い形は一意な証人を取り出せる。
+**補題** (`sheafExtracts`{.Agda}) 台 `S : Type (ℓ-suc ℓ)`{.Agda} がレベル `ℓ`{.Agda} の反論不能な命題に関して[層]{.term-ref #sheaf}であれば、強い形 `sheafTruth S`{.Agda} は一意な証人を取り出せる。
 
-**証明** 強い形の存在量化は `f`{.Agda} の基礎命題の層化存在量化であり、それらの命題は零化命題である。二重否定層の章の[確定記述]{.term-ref #definite-description} `extract`{.Agda} は、層の一意な元についてのそのような存在量化をその元に変える。
+**証明** 族 `f`{.Agda}、その一意性 `unique`{.Agda}、その存在量化の証明が与えられたとする。強い形では、この存在量化は解の Σ 型の層化存在量化である。各真理値 `f y`{.Agda} は命題 `f y .fst`{.Agda} とその零化性 `f y .snd`{.Agda} からなる。二重否定層の章の[確定記述]{.term-ref #definite-description} `extract`{.Agda} は、層の上でまさにこれらのデータを受け取り、層化存在量化を解に変える。
 <!--/-->
 
 ```agda
@@ -823,25 +847,25 @@ The converse needs no special lemma: applying `fst`{.Agda} to a path `a ≡ b`{.
 <!--en-->
 ## Pulling back along a map
 
-The restricted structure reads the relations of `𝒮`{.Agda} at first projections. The same reading works along any map between carriers. Let `𝒮₁`{.Agda} and `𝒮₂`{.Agda} be structures that interpret the same constants, and let `g`{.Agda} send the carrier of `𝒮₁`{.Agda} to the carrier of `𝒮₂`{.Agda}. Composing an environment of `𝒮₁`{.Agda} with `g`{.Agda} gives an environment of `𝒮₂`{.Agda}, so every predicate of `𝒮₂`{.Agda} can be read in `𝒮₁`{.Agda}. When does this reading respect the logic? Both structures compute the connectives pointwise, so only the atoms and the constants need checking: `g`{.Agda} must preserve the truth values of membership and equality, and send each constant of `𝒮₁`{.Agda} to the corresponding constant of `𝒮₂`{.Agda}. The quantifiers are a different matter, because a variable of `𝒮₂`{.Agda} may take a value outside the image of `g`{.Agda}.
+The restricted structure reads the relations of `𝒮`{.Agda} at first projections. The same reading works along any map between carriers. Let `𝒮₁`{.Agda} and `𝒮₂`{.Agda} be structures that interpret the same constants, and let `g`{.Agda} send the carrier of `𝒮₁`{.Agda} to the carrier of `𝒮₂`{.Agda}. Composing an environment of `𝒮₁`{.Agda} with `g`{.Agda} gives an environment of `𝒮₂`{.Agda}, so every predicate of `𝒮₂`{.Agda} can be read in `𝒮₁`{.Agda}. When does this reading respect the logic? Both structures compute the connectives pointwise, so only the atoms and the constants need checking: `g`{.Agda} must preserve the truth values of membership and equality, and send each constant of `𝒮₁`{.Agda} to the corresponding constant of `𝒮₂`{.Agda}. The quantifiers are a different matter, because a variable of `𝒮₂`{.Agda} may take a value outside the image of `g`{.Agda}. In the terms of the preceding chapter, such a reading is a `Morphism`{.Agda} of hyperdoctrines, which commutes with the connectives and the atoms but not necessarily with the quantifiers.
 
-Each structure is read with its own truth-value object, and both objects take values in the same set `Ω`{.Agda}. Pointwise computation then compares a connective of one object with the same connective of the other, so the two objects must agree on which truth values hold.
+Each structure is read with its own truth-value object, and both objects take values in the same set `Ω`{.Agda}. Pointwise computation then compares a connective of one object with the same connective of the other, so the two objects must agree on which truth values hold. We first define this agreement and check it for the two truth-value objects of this book, then construct the reading along `g`{.Agda} as a morphism between the semantic hyperdoctrines.
 
 **Definition** (`Agree`{.Agda}) Two truth-value objects with the same set `Ω`{.Agda} of truth values agree when every truth value holds in the one exactly when it holds in the other.
 <!--zh-->
 ## 沿映射拉回
 
-限制结构在第一投影上读取 `𝒮`{.Agda} 的关系。同样的读法适用于载体之间的任何映射。设结构 `𝒮₁`{.Agda} 与 `𝒮₂`{.Agda} 解释同一组常元，映射 `g`{.Agda} 把 `𝒮₁`{.Agda} 的载体送到 `𝒮₂`{.Agda} 的载体。把 `𝒮₁`{.Agda} 的环境与 `g`{.Agda} 复合，就得到 `𝒮₂`{.Agda} 的环境，因此 `𝒮₂`{.Agda} 的每个谓词都可以在 `𝒮₁`{.Agda} 中读出。这种读法何时尊重逻辑？两个结构都逐点计算联结词，所以只需检查原子与常元：`g`{.Agda} 必须保持成员关系与相等的真值，并把 `𝒮₁`{.Agda} 的每个常元送到 `𝒮₂`{.Agda} 中相应的常元。量词则不同，因为 `𝒮₂`{.Agda} 的变元可以取 `g`{.Agda} 的像之外的值。
+限制结构在第一投影上读取 `𝒮`{.Agda} 的关系。同样的读法适用于载体之间的任何映射。设结构 `𝒮₁`{.Agda} 与 `𝒮₂`{.Agda} 解释同一组常元，映射 `g`{.Agda} 把 `𝒮₁`{.Agda} 的载体送到 `𝒮₂`{.Agda} 的载体。把 `𝒮₁`{.Agda} 的环境与 `g`{.Agda} 复合，就得到 `𝒮₂`{.Agda} 的环境，因此 `𝒮₂`{.Agda} 的每个谓词都可以在 `𝒮₁`{.Agda} 中读出。这种读法何时尊重逻辑？两个结构都逐点计算联结词，所以只需检查原子与常元：`g`{.Agda} 必须保持成员关系与相等的真值，并把 `𝒮₁`{.Agda} 的每个常元送到 `𝒮₂`{.Agda} 中相应的常元。量词则不同，因为 `𝒮₂`{.Agda} 的变元可以取 `g`{.Agda} 的像之外的值。用上一章的话说，这种读法是语境谓词预层之间的态射 `Morphism`{.Agda}，它与联结词和原子交换，却不一定与量化交换。
 
-每个结构用自己的真值对象来读，而两个真值对象取值于同一个集合 `Ω`{.Agda}。逐点计算于是要把一个对象的联结词与另一个对象的同一联结词相比较，所以两个对象必须在哪些真值成立这一点上相符。
+每个结构用自己的真值对象来读，而两个真值对象取值于同一个集合 `Ω`{.Agda}。逐点计算于是要把一个对象的联结词与另一个对象的同一联结词相比较，所以两个对象必须在哪些真值成立这一点上相符。我们先定义这种相符，并对本书的两个真值对象验证它，再把沿 `g`{.Agda} 的读法构造为语义语境谓词预层之间的态射。
 
 **定义** (`Agree`{.Agda}) 真值集合同为 `Ω`{.Agda} 的两个真值对象相符，是说每个真值在一个对象中成立当且仅当它在另一个对象中成立。
 <!--ja-->
 ## 写像に沿った引き戻し
 
-制限された構造は、第一射影の上で `𝒮`{.Agda} の関係を読む。同じ読み方は、台の間の任意の写像に沿って行える。構造 `𝒮₁`{.Agda} と `𝒮₂`{.Agda} が同じ定数を解釈し、写像 `g`{.Agda} が `𝒮₁`{.Agda} の台を `𝒮₂`{.Agda} の台へ送るとする。`𝒮₁`{.Agda} の環境に `g`{.Agda} を合成すれば `𝒮₂`{.Agda} の環境が得られるので、`𝒮₂`{.Agda} のどの述語も `𝒮₁`{.Agda} の中で読める。この読み方はいつ論理を尊重するか。どちらの構造も結合子を各点で計算するので、確かめるべきは原子と定数だけである。`g`{.Agda} は所属と等号の真理値を保ち、`𝒮₁`{.Agda} の各定数を `𝒮₂`{.Agda} の対応する定数へ送らなければならない。量化子は事情が異なる。`𝒮₂`{.Agda} の変数は `g`{.Agda} の像の外の値もとりうるからである。
+制限された構造は、第一射影の上で `𝒮`{.Agda} の関係を読む。同じ読み方は、台の間の任意の写像に沿って行える。構造 `𝒮₁`{.Agda} と `𝒮₂`{.Agda} が同じ定数を解釈し、写像 `g`{.Agda} が `𝒮₁`{.Agda} の台を `𝒮₂`{.Agda} の台へ送るとする。`𝒮₁`{.Agda} の環境に `g`{.Agda} を合成すれば `𝒮₂`{.Agda} の環境が得られるので、`𝒮₂`{.Agda} のどの述語も `𝒮₁`{.Agda} の中で読める。この読み方はいつ論理を尊重するか。どちらの構造も結合子を各点で計算するので、確かめるべきは原子と定数だけである。`g`{.Agda} は所属と等号の真理値を保ち、`𝒮₁`{.Agda} の各定数を `𝒮₂`{.Agda} の対応する定数へ送らなければならない。量化子は事情が異なる。`𝒮₂`{.Agda} の変数は `g`{.Agda} の像の外の値もとりうるからである。前章の言葉でいえば、この読み方はハイパードクトリンの射 `Morphism`{.Agda} であり、結合子と原子とは可換だが、量化子と可換とは限らない。
 
-各構造はそれぞれの真理値対象で読まれ、二つの対象は同じ集合 `Ω`{.Agda} に値をとる。各点ごとの計算では一方の対象の結合子を他方の同じ結合子と比べることになるので、二つの対象はどの真理値が成り立つかについて一致していなければならない。
+各構造はそれぞれの真理値対象で読まれ、二つの対象は同じ集合 `Ω`{.Agda} に値をとる。各点ごとの計算では一方の対象の結合子を他方の同じ結合子と比べることになるので、二つの対象はどの真理値が成り立つかについて一致していなければならない。まずこの一致を定義して本書の二つの真理値対象について確かめ、次に `g`{.Agda} に沿った読み方を意味論的なハイパードクトリンの間の射として構成する。
 
 **定義** (`Agree`{.Agda}) 真理値の集合が同じ `Ω`{.Agda} である二つの真理値対象が一致するとは、どの真理値も、一方で成り立つときちょうど他方でも成り立つことである。
 <!--/-->
@@ -855,10 +879,16 @@ Agree {Ω = Ω} 𝒯₁ 𝒯₂ = (a : Ω) → (T₁.⟨ a ⟩ → T₂.⟨ a �
 ```
 
 <!--en-->
+The truth-value objects of this book come as families, one over each carrier in `Type (ℓ-suc ℓ)`{.Agda}, and the two structures of a pullback usually have different carriers. A family can serve every such pair when any two of its members agree.
+
 **Definition** (`Uniform`{.Agda}) A family of truth-value objects, one over each carrier in a universe, is uniform when any two of its members agree.
 <!--zh-->
+本书的真值对象以族的形式出现，`Type (ℓ-suc ℓ)`{.Agda} 中的每个载体上各有一个，而拉回所涉及的两个结构通常有不同的载体。只要族中任意两个成员都相符，这个族就能用于每一对这样的结构。
+
 **定义** (`Uniform`{.Agda}) 一族真值对象 (对宇宙中的每个载体各有一个) 是一致的，是说它的任意两个成员都相符。
 <!--ja-->
+本書の真理値対象は、`Type (ℓ-suc ℓ)`{.Agda} の各台の上に一つずつある族として現れ、引き戻しに関わる二つの構造はふつう台が異なる。族の任意の二つの成員が一致すれば、その族はそのような組のどれにも使える。
+
 **定義** (`Uniform`{.Agda}) 宇宙の各台の上に一つずつある真理値対象の族が一様であるとは、その任意の二つの成員が一致することである。
 <!--/-->
 
@@ -889,15 +919,15 @@ sheafUniform X Y a = (λ p → p) , (λ p → p)
 <!--en-->
 **Lemma** (`stableUniform`{.Agda}) The stable reading is uniform.
 
-**Proof** The argument is the same: a truth value of `stableTruth`{.Agda} holds when its underlying type `⟨_⟩♯`{.Agda} is inhabited, over every carrier. Only the existential depends on the carrier, and agreement compares truth values, not quantifiers.
+**Proof** The argument is the same: over every carrier, a truth value of `stableTruth`{.Agda} holds when its underlying type `⟨_⟩♯`{.Agda} is inhabited. Only the quantifiers depend on the carrier, and agreement compares truth values, not quantifiers.
 <!--zh-->
 **引理** (`stableUniform`{.Agda}) 稳定读法是一致的。
 
-**证明** 论证相同：在每个载体上，`stableTruth`{.Agda} 的真值成立就是它的底层类型 `⟨_⟩♯`{.Agda} 有居民。只有存在量词依赖于载体，而相符比较的是真值，不是量词。
+**证明** 论证相同：在每个载体上，`stableTruth`{.Agda} 的真值成立就是它的底层类型 `⟨_⟩♯`{.Agda} 有居民。只有量化依赖于载体，而相符比较的是真值，不是量化。
 <!--ja-->
 **補題** (`stableUniform`{.Agda}) 安定な読み方は一様である。
 
-**証明** 議論は同じである。どの台の上でも、`stableTruth`{.Agda} の真理値が成り立つとはその基礎型 `⟨_⟩♯`{.Agda} に元があることである。台に依存するのは存在量化子だけであり、一致が比べるのは真理値であって量化子ではない。
+**証明** 議論は同じである。どの台の上でも、`stableTruth`{.Agda} の真理値が成り立つとはその基礎型 `⟨_⟩♯`{.Agda} に元があることである。台に依存するのは量化だけであり、一致が比べるのは真理値であって量化ではない。
 <!--/-->
 
 ```agda
@@ -937,17 +967,11 @@ The relations of the two structures are opened with the indices `₁` and `₂`.
 ```
 
 <!--en-->
-The semantic hyperdoctrines of the two structures are `Sem₁`{.Agda} and `Sem₂`{.Agda}, with the truth-value objects `𝒯₁`{.Agda} and `𝒯₂`{.Agda}. They are public, so that a module applying `Pullback`{.Agda} can work in exactly these hyperdoctrines.
-
-Performance note: two semantic hyperdoctrines that were built separately are compared field by field. In a consumer, one such comparison cost 68 to 84 ms with identically written arguments, and it did not finish within 180 s when a truth-value object was written as a name that only unfolds to the same type. A consumer that takes the hyperdoctrines from its application of `Pullback`{.Agda} avoids the comparison.
+The semantic hyperdoctrines of the two structures are `Sem₁`{.Agda} and `Sem₂`{.Agda}, with the truth-value objects `𝒯₁`{.Agda} and `𝒯₂`{.Agda}. They are public, so that a module applying `Pullback`{.Agda} works in exactly these hyperdoctrines. A semantic hyperdoctrine built again with `Semantic`{.Agda} is a separate record, and Agda identifies it with these only by comparing the two field by field, which is slow.
 <!--zh-->
-两个结构的语义语境谓词预层是 `Sem₁`{.Agda} 与 `Sem₂`{.Agda}，真值对象分别为 `𝒯₁`{.Agda} 与 `𝒯₂`{.Agda}。它们是公开的，这样应用 `Pullback`{.Agda} 的模块就可以恰好在这两个语境谓词预层中工作。
-
-性能说明：分别构造的两个语义语境谓词预层要逐个字段比较。在使用它们的模块中，参数写法完全相同时，一次比较耗时 68 至 84 毫秒；若真值对象写成只在展开后才是同一类型的名字，比较在 180 秒内没有完成。从自己对 `Pullback`{.Agda} 的应用中取得语境谓词预层的模块可以避免这一比较。
+两个结构的语义语境谓词预层是 `Sem₁`{.Agda} 与 `Sem₂`{.Agda}，真值对象分别为 `𝒯₁`{.Agda} 与 `𝒯₂`{.Agda}。它们是公开的，这样应用 `Pullback`{.Agda} 的模块就恰好在这两个语境谓词预层中工作。用 `Semantic`{.Agda} 重新构造的语义语境谓词预层是另一个记录，Agda 只有逐个字段比较两者，才能把它与这里的语境谓词预层等同起来，而这种比较很慢。
 <!--ja-->
-二つの構造の意味論的なハイパードクトリンは `Sem₁`{.Agda} と `Sem₂`{.Agda} であり、真理値対象はそれぞれ `𝒯₁`{.Agda} と `𝒯₂`{.Agda} である。これらは公開されているので、`Pullback`{.Agda} を適用するモジュールはまさにこれらのハイパードクトリンの中で作業できる。
-
-性能についての注記：別々に作った二つの意味論的なハイパードクトリンは、フィールドごとに比較される。これらを使うモジュールでは、引数を同じに書いても一回の比較に 68 から 84 ミリ秒かかり、真理値対象を展開して初めて同じ型になる名前で書いたときには 180 秒以内に終わらなかった。自分の `Pullback`{.Agda} の適用からハイパードクトリンを取り出すモジュールは、この比較を避けられる。
+二つの構造の意味論的なハイパードクトリンは `Sem₁`{.Agda} と `Sem₂`{.Agda} であり、真理値対象はそれぞれ `𝒯₁`{.Agda} と `𝒯₂`{.Agda} である。これらは公開されているので、`Pullback`{.Agda} を適用するモジュールはまさにこれらのハイパードクトリンの中で作業する。`Semantic`{.Agda} で作り直した意味論的なハイパードクトリンは別のレコードであり、Agda はそれをここでのものとフィールドごとに比較して初めて同一視する。この比較は遅い。
 <!--/-->
 
 ```agda
@@ -956,11 +980,11 @@ Performance note: two semantic hyperdoctrines that were built separately are com
 ```
 
 <!--en-->
-Agreement determines the connectives. In a truth-value object, two truth values with the same underlying proposition are equal (`Ω-ext`{.Agda}), and the laws of each connective fix its underlying proposition. So each connective of `𝒯₂`{.Agda} equals the same connective of `𝒯₁`{.Agda}: a proof is carried across by `agree`{.Agda}, taken apart by the laws of one object, and put together by the laws of the other. The two directions of agreement are named `up`{.Agda}, from `𝒯₂`{.Agda} to `𝒯₁`{.Agda}, and `down`{.Agda}.
+Agreement determines the connectives. In a truth-value object, two truth values with the same underlying proposition are equal (`Ω-ext`{.Agda}), and the laws of each connective fix its underlying proposition. So each connective of `𝒯₂`{.Agda} equals the same connective of `𝒯₁`{.Agda}: a proof is carried across by `agree`{.Agda}, taken apart by the laws of one object, and put together by the laws of the other. The operations of the two objects are written with the prefixes `T₁`{.Agda} and `T₂`{.Agda}.
 <!--zh-->
-相符决定了联结词。在真值对象中，底层命题相同的两个真值相等 (`Ω-ext`{.Agda})，而每个联结词的规律确定了它的底层命题。所以 `𝒯₂`{.Agda} 的每个联结词都等于 `𝒯₁`{.Agda} 的同一联结词：证明经 `agree`{.Agda} 搬过去，按一个对象的规律拆开，再按另一个对象的规律拼起来。相符的两个方向分别命名为 `up`{.Agda} (从 `𝒯₂`{.Agda} 到 `𝒯₁`{.Agda}) 与 `down`{.Agda}。
+相符决定了联结词。在真值对象中，底层命题相同的两个真值相等 (`Ω-ext`{.Agda})，而每个联结词的规律确定了它的底层命题。所以 `𝒯₂`{.Agda} 的每个联结词都等于 `𝒯₁`{.Agda} 的同一联结词：证明经 `agree`{.Agda} 搬过去，按一个对象的规律拆开，再按另一个对象的规律拼起来。两个对象的运算分别带前缀 `T₁`{.Agda} 与 `T₂`{.Agda}。
 <!--ja-->
-一致性は結合子を決める。真理値対象では、基礎命題が同じ二つの真理値は等しく (`Ω-ext`{.Agda})、各結合子の法則はその基礎命題を定める。したがって `𝒯₂`{.Agda} の各結合子は `𝒯₁`{.Agda} の同じ結合子に等しい。証明を `agree`{.Agda} で移し、一方の対象の法則で分解し、他方の対象の法則で組み立てればよい。一致性の二つの向きを `up`{.Agda} (`𝒯₂`{.Agda} から `𝒯₁`{.Agda} へ) と `down`{.Agda} と名づける。
+一致性は結合子を決める。真理値対象では、基礎命題が同じ二つの真理値は等しく (`Ω-ext`{.Agda})、各結合子の法則はその基礎命題を定める。したがって `𝒯₂`{.Agda} の各結合子は `𝒯₁`{.Agda} の同じ結合子に等しい。証明を `agree`{.Agda} で移し、一方の対象の法則で分解し、他方の対象の法則で組み立てればよい。二つの対象の演算には、それぞれ接頭辞 `T₁`{.Agda} と `T₂`{.Agda} を付けて書く。
 <!--/-->
 
 ```agda
@@ -969,11 +993,11 @@ Agreement determines the connectives. In a truth-value object, two truth values 
 ```
 
 <!--en-->
-The direction `up`{.Agda} reads the second component of `agree`{.Agda}, and `down`{.Agda} the first.
+Name the two directions of agreement: `up`{.Agda}, from `𝒯₂`{.Agda} to `𝒯₁`{.Agda}, is the second component of `agree`{.Agda}, and `down`{.Agda}, from `𝒯₁`{.Agda} to `𝒯₂`{.Agda}, is the first.
 <!--zh-->
-方向 `up`{.Agda} 取 `agree`{.Agda} 的第二分量，`down`{.Agda} 取第一分量。
+为相符的两个方向命名：从 `𝒯₂`{.Agda} 到 `𝒯₁`{.Agda} 的 `up`{.Agda} 是 `agree`{.Agda} 的第二分量，从 `𝒯₁`{.Agda} 到 `𝒯₂`{.Agda} 的 `down`{.Agda} 是第一分量。
 <!--ja-->
-向き `up`{.Agda} は `agree`{.Agda} の第二成分を、`down`{.Agda} は第一成分を読む。
+一致性の二つの向きに名前を付ける。`𝒯₂`{.Agda} から `𝒯₁`{.Agda} への `up`{.Agda} は `agree`{.Agda} の第二成分であり、`𝒯₁`{.Agda} から `𝒯₂`{.Agda} への `down`{.Agda} は第一成分である。
 <!--/-->
 
 ```agda
@@ -985,11 +1009,11 @@ The direction `up`{.Agda} reads the second component of `agree`{.Agda}, and `dow
 ```
 
 <!--en-->
-Truth holds in both objects, and falsity in neither.
+Truth holds in both objects and falsity in neither, so by extensionality in `T₁`{.Agda} each is the same truth value on both sides.
 <!--zh-->
-真在两个对象中都成立，假在两个对象中都不成立。
+真在两个对象中都成立，假在两个对象中都不成立，所以由 `T₁`{.Agda} 中的外延性，两侧的真与假分别是同一个真值。
 <!--ja-->
-真はどちらの対象でも成り立ち、偽はどちらでも成り立たない。
+真はどちらの対象でも成り立ち、偽はどちらでも成り立たない。したがって `T₁`{.Agda} での外延性により、真も偽も両側で同じ真理値である。
 <!--/-->
 
 ```agda
@@ -1015,11 +1039,11 @@ A conjunction is taken apart into its two halves and put together again in the o
 ```
 
 <!--en-->
-A disjunction is eliminated, in its own object, into the disjunction of the other object, which is a truth value there by agreement.
+A disjunction of `T₂`{.Agda} is eliminated in `T₂`{.Agda} itself, with the disjunction of `T₁`{.Agda} as its target. Both objects share the truth values `Ω`{.Agda}, so this target is available, and agreement carries each disjunct across and the result back.
 <!--zh-->
-析取在它自己的对象中被消去到另一个对象的析取之中；由相符，后者在这个对象中也是真值。
+`T₂`{.Agda} 的析取在 `T₂`{.Agda} 自身中消去，目标是 `T₁`{.Agda} 的析取。两个对象共用真值集合 `Ω`{.Agda}，所以这个目标可用；相符把每个析取支搬过去，再把结果搬回来。
 <!--ja-->
-選言は自分の対象の中で、他方の対象の選言へ除去される。一致性により、後者はこの対象でも真理値である。
+`T₂`{.Agda} の選言は `T₂`{.Agda} 自身の中で、`T₁`{.Agda} の選言を行き先として除去される。二つの対象は真理値 `Ω`{.Agda} を共有するので、この行き先をとることができる。一致性が各選言肢を移し、結果を戻す。
 <!--/-->
 
 ```agda
@@ -1079,7 +1103,7 @@ Now fix the map `g`{.Agda} and the three conditions on it: `g-con`{.Agda} says t
 <!--en-->
 Evaluating a term commutes with `g`{.Agda}. A variable is looked up on both sides, and for a constant the equation is `g-con`{.Agda} read backwards.
 <!--zh-->
-项的求值与 `g`{.Agda} 交换。变元在两侧都是查找；对常元，等式就是反过来读的 `g-con`{.Agda}。
+词项的求值与 `g`{.Agda} 交换。变元在两侧都是查找；对常元，等式就是反过来读的 `g-con`{.Agda}。
 <!--ja-->
 項を評価する操作は `g`{.Agda} と可換である。変数はどちらの側でも参照であり、定数については等式は逆向きに読んだ `g-con`{.Agda} である。
 <!--/-->
@@ -1092,11 +1116,11 @@ Evaluating a term commutes with `g`{.Agda}. A variable is looked up on both side
 ```
 
 <!--en-->
-**Construction** (`morphism`{.Agda}) The pullback along `g`{.Agda} is a morphism from the semantic hyperdoctrine of `𝒮₂`{.Agda} to that of `𝒮₁`{.Agda}. It reads a predicate of `𝒮₂`{.Agda} at the image of the environment under `g`{.Agda}.
+**Construction** (`morphism`{.Agda}) For `g`{.Agda} with these three conditions, define the pullback along `g`{.Agda}, a morphism from the semantic hyperdoctrine of `𝒮₂`{.Agda} to that of `𝒮₁`{.Agda}. Its action reads a predicate `p`{.Agda} of `𝒮₂`{.Agda} in an environment `ρ`{.Agda} of `𝒮₁`{.Agda} as `p`{.Agda} at the environment `λ i → g (ρ i)`{.Agda}.
 <!--zh-->
-**构造** (`morphism`{.Agda}) 沿 `g`{.Agda} 的拉回是从 `𝒮₂`{.Agda} 的语义语境谓词预层到 `𝒮₁`{.Agda} 的语义语境谓词预层的态射。它在环境经 `g`{.Agda} 所得的像处读取 `𝒮₂`{.Agda} 的谓词。
+**构造** (`morphism`{.Agda}) 给定满足这三个条件的 `g`{.Agda}，定义沿 `g`{.Agda} 的拉回，即从 `𝒮₂`{.Agda} 的语义语境谓词预层到 `𝒮₁`{.Agda} 的语义语境谓词预层的态射。它的作用在 `𝒮₁`{.Agda} 的环境 `ρ`{.Agda} 中把 `𝒮₂`{.Agda} 的谓词 `p`{.Agda} 读作 `p`{.Agda} 在环境 `λ i → g (ρ i)`{.Agda} 处的值。
 <!--ja-->
-**構成** (`morphism`{.Agda}) `g`{.Agda} に沿った引き戻しは、`𝒮₂`{.Agda} の意味論的なハイパードクトリンから `𝒮₁`{.Agda} のそれへの射である。`𝒮₂`{.Agda} の述語を、環境の `g`{.Agda} による像で読む。
+**構成** (`morphism`{.Agda}) この三つの条件を満たす `g`{.Agda} に対し、`g`{.Agda} に沿った引き戻し、すなわち `𝒮₂`{.Agda} の意味論的なハイパードクトリンから `𝒮₁`{.Agda} のそれへの射を定める。その作用は、`𝒮₁`{.Agda} の環境 `ρ`{.Agda} において、`𝒮₂`{.Agda} の述語 `p`{.Agda} を環境 `λ i → g (ρ i)`{.Agda} での `p`{.Agda} の値として読む。
 <!--/-->
 
 ```agda
@@ -1120,11 +1144,11 @@ Reindexing evaluates the terms of a substitution, so commutation with reindexing
 ```
 
 <!--en-->
-The binary connectives are computed pointwise, so they commute at each environment by the agreement of the connectives.
+The binary connectives are computed pointwise, so they commute at each environment by `∧-agree`{.Agda}, `∨-agree`{.Agda} and `⇒-agree`{.Agda}.
 <!--zh-->
-二元联结词逐点计算，所以在每个环境处因联结词彼此相等而交换。
+二元联结词逐点计算，所以在每个环境处由 `∧-agree`{.Agda}、`∨-agree`{.Agda} 与 `⇒-agree`{.Agda} 交换。
 <!--ja-->
-二項結合子は各点ごとに計算されるので、各環境で結合子の一致によって可換である。
+二項結合子は各点ごとに計算されるので、各環境で `∧-agree`{.Agda}、`∨-agree`{.Agda}、`⇒-agree`{.Agda} によって可換である。
 <!--/-->
 
 ```agda
@@ -1153,23 +1177,23 @@ The atoms read the two relations at the first two variables, so here the conditi
 </details>
 
 <!--en-->
-Restriction is the instance of this construction along `fst`{.Agda}: the relations of `𝒮 ↾ M`{.Agda} are by definition those of `𝒮`{.Agda} at first projections, so both conditions on the relations hold by `refl`{.Agda}. The construction says nothing about the quantifiers: a variable of `𝒮`{.Agda} may take a value outside `M`{.Agda}, so the quantifiers of a restricted structure need separate attention.
+Restriction is the instance of this construction along `fst`{.Agda}: the relations of `𝒮 ↾ M`{.Agda} are by definition those of `𝒮`{.Agda} at first projections, so both conditions on the relations hold by `refl`{.Agda}. The construction asks nothing of the quantifiers, and the morphism need not commute with them: a variable of `𝒮`{.Agda} may take a value outside `M`{.Agda}. For a formula with quantifiers, the preservation theorem [preserve](FOL.Hyperdoctrine.html#Morphism.preserve){.Agda} of the preceding chapter applies only once the obligations at its quantifiers are met.
 <!--zh-->
-限制是这一构造沿 `fst`{.Agda} 的实例：`𝒮 ↾ M`{.Agda} 的关系按定义就是 `𝒮`{.Agda} 在第一投影上的关系，所以两个关系条件都由 `refl`{.Agda} 成立。这一构造不涉及量词：`𝒮`{.Agda} 的变元可以取 `M`{.Agda} 之外的值，所以限制结构的量词需要另行处理。
+限制是这一构造沿 `fst`{.Agda} 的实例：`𝒮 ↾ M`{.Agda} 的关系按定义就是 `𝒮`{.Agda} 在第一投影上的关系，所以两个关系条件都由 `refl`{.Agda} 成立。这一构造对量化没有任何要求，所得的态射也不一定与量化交换：`𝒮`{.Agda} 的变元可以取 `M`{.Agda} 之外的值。对含量词的公式，上一章的保持定理 [preserve](FOL.Hyperdoctrine.html#Morphism.preserve){.Agda} 只有在其量词处的义务得到满足后才适用。
 <!--ja-->
-制限は、この構成の `fst`{.Agda} に沿った例である。`𝒮 ↾ M`{.Agda} の関係は定義により第一射影の上での `𝒮`{.Agda} の関係なので、関係についての二つの条件はどちらも `refl`{.Agda} で成り立つ。この構成は量化子については何も述べない。`𝒮`{.Agda} の変数は `M`{.Agda} の外の値もとりうるので、制限された構造の量化子には別の扱いが要る。
+制限は、この構成の `fst`{.Agda} に沿った例である。`𝒮 ↾ M`{.Agda} の関係は定義により第一射影の上での `𝒮`{.Agda} の関係なので、関係についての二つの条件はどちらも `refl`{.Agda} で成り立つ。この構成は量化には何も要求せず、得られる射も量化と可換とは限らない。`𝒮`{.Agda} の変数は `M`{.Agda} の外の値もとりうるからである。量化子を含む論理式については、前章の保存定理 [preserve](FOL.Hyperdoctrine.html#Morphism.preserve){.Agda} は、その量化子での義務が満たされて初めて適用できる。
 <!--/-->
 
 <!--en-->
 ## Recap
 
-A structure supplies a carrier and interpretations of equality and membership. Its truth values are read by a truth-value object; the book has two, `sheafTruth`{.Agda} in the null propositions, which gives the strong form, and `stableTruth`{.Agda} in the stable propositions one level up, which gives the stable reading in which set theory is stated. Where unique witnesses are extracted (`Extracts`{.Agda}), as in the strong form over a sheaf (`sheafExtracts`{.Agda}), a unique existence yields its witness as data. For any truth-value type, we can restrict the carrier by a proposition-valued predicate while inheriting both relations; membership proofs do not distinguish dependent pairs whose first components are equal. Given a truth-value object, transitivity is a separate condition: members of selected objects must also be selected. A map between carriers that preserves the constants and both relations pulls predicates back and gives a morphism between the semantic hyperdoctrines (`morphism`{.Agda}), when the truth-value objects of the two carriers agree on which truth values hold (`Agree`{.Agda}, `Uniform`{.Agda}). The next chapter uses a chosen structure to interpret [terms]{.term-ref #object-term} and [formulas]{.term-ref #object-formula}.
+A structure supplies a carrier and interpretations of equality and membership, with values in a chosen type of truth values and with no laws. A truth-value object combines these values by connectives and quantifiers. The book reads its structures in two of them: the stable propositions, which give the stable reading in which set theory is stated, and the null propositions, which give the strong form of the same propositions. Once a truth-value object is fixed, membership has proof types, and a transitive class contains every member of each of its elements. With an interpretation of the constants, the structure then determines a semantic hyperdoctrine whose operations are computed in each environment. In the strong form over a sheaf, the unique witness of an existential is given as data. Restricting the carrier by a proposition-valued predicate keeps both relations, and dependent pairs with equal first components are equal. A map between carriers that preserves the constants and both relations pulls predicates back. When the two truth-value objects agree on which truth values hold, as the two families of the book do over all carriers, this pullback is a morphism between the semantic hyperdoctrines. Such a morphism need not commute with the quantifiers. Through the semantic hyperdoctrine every formula already has a truth value in each environment. The next chapter defines this truth value directly, by recursion on [formulas]{.term-ref #object-formula}, and shows that the two agree.
 <!--zh-->
 ## 小结
 
-结构给出了所讨论的对象，以及相等和成员关系的解释。它的真值由真值对象来读；本书有两个真值对象：零化命题中的 `sheafTruth`{.Agda}，它给出强形式；以及高一级的稳定命题中的 `stableTruth`{.Agda}，它给出陈述集合论所用的稳定读法。在能提取唯一见证的地方 (`Extracts`{.Agda})，例如[层]{.term-ref #sheaf}上的强形式 (`sheafExtracts`{.Agda})，唯一存在给出作为数据的见证。无论结构选用什么真值，都可以用命题值谓词限制载体，并继承原来的两种关系；附带的成员关系证明不会区分第一分量相等的依值对。给定真值对象后，传递性是另一项独立条件，要求被选中对象的元素也留在选定范围内。保持常元与两种关系的载体映射可以拉回谓词；当两个载体上的真值对象在哪些真值成立上相符时 (`Agree`{.Agda}、`Uniform`{.Agda})，它给出语义语境谓词预层之间的态射 (`morphism`{.Agda})。下一章将在选定的结构中解释[词项]{.term-ref #object-term}与[公式]{.term-ref #object-formula}。
+结构给出载体以及相等和成员关系的解释，其值取在选定的真值类型中，并且不附加任何定律。真值对象用联结词和量化组合这些真值。本书用两个真值对象读结构：稳定命题，它给出陈述集合论所用的稳定读法；以及零化命题，它给出同一些命题的强形式。固定真值对象之后，成员关系就有了证明类型，而传递类包含其每个元素的所有元素。再给出常元的解释，结构就确定一个语义语境谓词预层，它的运算在每个环境中逐个计算。在[层]{.term-ref #sheaf}上的强形式中，存在量化的唯一见证作为数据给出。用命题值谓词限制载体时，两种关系都保留下来，而第一分量相等的依值对相等。保持常元与两种关系的载体映射可以拉回谓词。当两个真值对象在哪些真值成立上相符时 (本书的两族真值对象在所有载体上都如此)，这个拉回就是语义语境谓词预层之间的态射。这样的态射不一定与量化交换。借助语义语境谓词预层，每个公式在每个环境中都已经有了真值。下一章将对[公式]{.term-ref #object-formula}递归地直接定义这个真值，并证明两者一致。
 <!--ja-->
 ## まとめ
 
-構造は、考察する対象の台と、等号・所属の解釈を与える。その真理値は真理値対象で読まれる。本書の真理値対象は二つあり、強い形を与える零化命題での `sheafTruth`{.Agda} と、集合論を述べる安定な読み方を与える、一つ上のレベルの安定な命題での `stableTruth`{.Agda} である。一意な証人を取り出せるところでは (`Extracts`{.Agda})、たとえば層の上の強い形では (`sheafExtracts`{.Agda})、一意存在がその証人をデータとして与える。真理値の型によらず、二つの関係を受け継ぎながら、命題値の述語で台を制限できる。添えられた所属の証拠は、第一成分が等しい依存対を区別しない。真理値対象を固定すれば、推移性はこれとは独立の条件であり、選ばれた対象に属する要素も選ばれた範囲に残ることを要求する。定数と二つの関係を保つ台の間の写像は述語を引き戻し、二つの台の上の真理値対象がどの真理値が成り立つかについて一致するとき (`Agree`{.Agda}、`Uniform`{.Agda})、意味論的なハイパードクトリンの間の射を与える (`morphism`{.Agda})。次章では、選んだ構造の中で[項]{.term-ref #object-term}と[論理式]{.term-ref #object-formula}に意味を与える。
+構造は、台と、等号・所属の解釈を与える。その値は選んだ真理値の型にとられ、どの法則も課されない。真理値対象は、これらの真理値を結合子と量化で組み合わせる。本書は二つの真理値対象で構造を読む。一つは安定な命題で、集合論を述べる安定な読み方を与える。もう一つは零化命題で、同じ命題の強い形を与える。真理値対象を固定すれば所属は証明の型をもち、推移的クラスはその各元のすべての要素を含む。さらに定数の解釈を与えれば、構造は意味論的なハイパードクトリンを定め、その演算は各環境で計算される。層の上の強い形では、存在量化の一意な証人がデータとして与えられる。命題値の述語で台を制限しても二つの関係は保たれ、第一成分が等しい依存対は等しい。定数と二つの関係を保つ台の間の写像は述語を引き戻す。二つの真理値対象がどの真理値が成り立つかについて一致するとき (本書の二つの族はすべての台の上でそうである)、この引き戻しは意味論的なハイパードクトリンの間の射である。そのような射は量化と可換とは限らない。意味論的なハイパードクトリンを通じて、どの論理式もすでに各環境で真理値をもつ。次章では、この真理値を[論理式]{.term-ref #object-formula}についての再帰で直接定め、二つが一致することを示す。
 <!--/-->

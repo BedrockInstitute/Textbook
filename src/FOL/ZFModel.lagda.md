@@ -17,11 +17,11 @@ open import FOL.ZFStructure using ( ZFStructure; Extracts; module TruthView )
 ```
 
 <!--en-->
-The module signature says what kind of thing will be studied. `𝒮` is a `ZFStructure` with carrier in `Type (ℓ-suc ℓ)` whose equality `≈ˢ` and membership `∈ˢ` take values in a set `Ω` of truth values. The second parameter `𝒯` says how these truth values are read: it gives a [truth-value object]{.term-ref #truth-value-object} over every carrier in `Type (ℓ-suc ℓ)`, all with values in `Ω`. The axioms quantify over the carrier `S`, so they use the object `𝒯 S`; the axiom of infinity also quantifies over the natural numbers and uses the object over them. The book has two such families, `sheafTruth` in the null propositions `Ω♯⁺ ℓ`, which gives the strong form that constructions provide, and `stableTruth` in the stable propositions `Ω♯ (ℓ-suc ℓ)`, which gives the [stable reading]{.term-ref #stable-reading}, the logic in which the book states set theory; the axioms below are stated once for both. The parameter `{ℓ}` is a universe level, and it stays fixed throughout: the carrier `S` lives in `Type (ℓ-suc ℓ)`, the truth values in `Type (ℓ-suc (ℓ-suc ℓ))`, and statements quantifying over all classes on `S`, such as the axioms themselves, land in `Type (ℓ-suc (ℓ-suc ℓ))` as well.
+The chapter fixes a [structure]{.term-ref #structure} `𝒮`{.Agda} whose carrier lies in `Type (ℓ-suc ℓ)`{.Agda} and whose equality and membership take values in a set `Ω`{.Agda} of truth values. A second parameter `𝒯`{.Agda} says how these truth values are read: for every type `X : Type (ℓ-suc ℓ)`{.Agda}, it gives a [truth-value object]{.term-ref #truth-value-object} `𝒯 X`{.Agda} over `X`{.Agda} with values in `Ω`{.Agda}. The axioms quantify over the carrier and use the object over it; the axiom of infinity also quantifies over the natural numbers and uses the object over them. The book has two such families. [stableTruth](FOL.ZFStructure.html#stableTruth){.Agda} gives the [stable reading]{.term-ref #stable-reading}, in which the book states set theory, and [sheafTruth](FOL.ZFStructure.html#sheafTruth){.Agda} gives the strong form of the same propositions that constructions provide. Each axiom below is stated once, for any such family.
 <!--zh-->
-模块签名说明了要研究的对象类型。`𝒮` 是一个 `ZFStructure`，其载体在 `Type (ℓ-suc ℓ)`，等词 `≈ˢ` 与元素 `∈ˢ` 取值于真值集合 `Ω`。第二个参数 `𝒯` 说明怎样读这些真值：它对 `Type (ℓ-suc ℓ)` 中的每个载体给出一个取值于 `Ω` 的[真值对象]{.term-ref #truth-value-object}。公理量化载体 `S`，所以用到对象 `𝒯 S`；无穷公理还量化自然数，用到自然数上的对象。本书有两个这样的族：零化命题 `Ω♯⁺ ℓ` 中的 `sheafTruth`，它给出构造所提供的强形式；以及稳定命题 `Ω♯ (ℓ-suc ℓ)` 中的 `stableTruth`，它给出[稳定读法]{.term-ref #stable-reading}，即本书陈述集合论所用的逻辑。下面的公理对两者只陈述一次。参数 `{ℓ}` 是宇宙等级，全程固定：载体 `S` 住在 `Type (ℓ-suc ℓ)`，真值住在 `Type (ℓ-suc (ℓ-suc ℓ))`，而量化 `S` 上全部类的陈述，即公理本身，也落在 `Type (ℓ-suc (ℓ-suc ℓ))`。
+本章固定一个[结构]{.term-ref #structure} `𝒮`{.Agda}，其载体在 `Type (ℓ-suc ℓ)`{.Agda} 中，相等与成员关系取值于真值集合 `Ω`{.Agda}。第二个参数 `𝒯`{.Agda} 规定怎样读这些真值：给定任意类型 `X : Type (ℓ-suc ℓ)`{.Agda}，它给出 `X`{.Agda} 上取值于 `Ω`{.Agda} 的[真值对象]{.term-ref #truth-value-object} `𝒯 X`{.Agda}。公理量化载体，用的是载体上的对象；无穷公理还量化自然数，用的是自然数上的对象。本书有两个这样的族：[stableTruth](FOL.ZFStructure.html#stableTruth){.Agda} 给出[稳定读法]{.term-ref #stable-reading}，本书用它陈述集合论；[sheafTruth](FOL.ZFStructure.html#sheafTruth){.Agda} 给出构造所提供的、同一些命题的强形式。下面每条公理都只陈述一次，对任何这样的族都适用。
 <!--ja-->
-モジュールのシグネチャは、調べる対象の種類を示す。`𝒮` は台が `Type (ℓ-suc ℓ)` にあり、等号 `≈ˢ` と所属 `∈ˢ` が真理値の集合 `Ω` に値をとる `ZFStructure` である。第二のパラメータ `𝒯` は、これらの真理値の読み方を定める。`Type (ℓ-suc ℓ)` のすべての台の上に、`Ω` に値をとる[真理値対象]{.term-ref #truth-value-object}を一つずつ与えるのである。公理は台 `S` を量化するので対象 `𝒯 S` を使い、無限公理は自然数も量化するので自然数の上の対象も使う。本書にはそのような族が二つある。構成が与える強い形を与える、零化命題 `Ω♯⁺ ℓ` での `sheafTruth` と、[安定な読み方]{.term-ref #stable-reading}、すなわち本書が集合論を述べる論理を与える、安定な命題 `Ω♯ (ℓ-suc ℓ)` での `stableTruth` であり、以下の公理は両方に対して一度だけ述べられる。パラメータ `{ℓ}` は宇宙レベルであり、全体を通して固定される。台 `S` は `Type (ℓ-suc ℓ)` に、真理値は `Type (ℓ-suc (ℓ-suc ℓ))` に住み、`S` 上のすべてのクラスを量化する命題、つまり公理そのものも `Type (ℓ-suc (ℓ-suc ℓ))` に置かれる。
+本章は、台が `Type (ℓ-suc ℓ)`{.Agda} にあり、等号と所属が真理値の集合 `Ω`{.Agda} に値をとる[構造]{.term-ref #structure} `𝒮`{.Agda} を固定する。第二のパラメータ `𝒯`{.Agda} は、これらの真理値の読み方を定める。任意の型 `X : Type (ℓ-suc ℓ)`{.Agda} に対し、`X`{.Agda} の上で `Ω`{.Agda} に値をとる[真理値対象]{.term-ref #truth-value-object} `𝒯 X`{.Agda} を与えるのである。公理は台を量化するので台の上の対象を使い、無限公理は自然数も量化するので自然数の上の対象も使う。本書にはそのような族が二つある。[stableTruth](FOL.ZFStructure.html#stableTruth){.Agda} は本書が集合論を述べる[安定な読み方]{.term-ref #stable-reading}を与え、[sheafTruth](FOL.ZFStructure.html#sheafTruth){.Agda} は構成が与える、同じ命題の強い形を与える。以下の公理は、どの族に対しても一度だけ述べる。
 <!--/-->
 
 ```agda
@@ -39,49 +39,27 @@ open import FOL.Semantics 𝒮 (𝒯 (ZFStructure.S 𝒮)) using ( module At )
 
 <!--en-->
 
-A bare structure becomes a [model]{.term-ref #model} of set theory by supplying witnesses for the ZF axioms. This chapter develops that road in stages: it says what it means for a set to realize a class, proves [realizers]{.term-intro #realizer} unique from an explicit extensionality argument, introduces a description operator that reads a set back off its unique existence, states each axiom once as a named type, and collects the named axioms into a record. It then extends a ZF [model]{.term-ref #model} to ZFC with the axiom of choice, and closes by splitting the record into ledger records that reuse the same named axioms.
+A structure assigns truth values to equality and membership, and satisfaction reads every formula in it. Nothing yet makes a structure behave like a universe of sets: its membership need not admit an empty set, pairs or unions. Which structures are [models]{.term-ref #model} of set theory? The axioms of ZF answer this question, and this chapter states them.
 
-Nothing in a bare structure yet deserves the name set theory. Its membership relation need not admit an empty set, need not pair two elements, and need not gather the subsets of anything. What a universe of sets must provide is exactly what the **axioms of ZF** say, and this chapter states them. A **[model]{.term-ref #model} of ZF** is a structure whose fields supply the axioms, so "`𝒮` satisfies ZF" means precisely that such a witness exists at `𝒮`.
-
-The setting is fixed once here: equality and membership in `𝒮` take values in `Ω` and are read through `𝒯`, and the module runs entirely at one universe level `ℓ` with its axioms living in `Type (ℓ-suc (ℓ-suc ℓ))`.
+We first say when a set collects exactly the elements of a class, and show that such a set is unique under extensionality. We then read that set off as data, state each axiom as a named type, and collect the axioms of ZF, and then those of ZFC, into record types. Finally we group the axioms of ZF by the assumptions that their proofs may need.
 <!--zh-->
 
-一个裸结构通过为 ZF 公理提供见证而成为集合论[模型]{.term-ref #model}。本章分几步走完这条路：先说明集合何时实现一个类，再由显式的外延性论证证明[实现者]{.term-intro #realizer}的唯一性，引入一个从唯一存在读出集合的摹状词算子，然后把每条公理各自陈述一次，写成具名类型，再把这些具名公理汇成一个 record。随后加入选择公理，把 ZF [模型]{.term-ref #model}扩展为 ZFC [模型]{.term-ref #model}；最后把这个 record 拆成记录账目的几个 record，它们沿用同样的具名公理。
+结构为相等与成员关系指定真值，满足关系则在结构中解释每条公式。但到目前为止，还没有什么使结构像一个集合宇宙：它的成员关系未必容纳空集，也未必有配对或并集。什么样的结构才是集合论的[模型]{.term-ref #model}？ZF 公理回答这个问题，本章就来陈述它们。
 
-裸结构中还没有任何东西配得上「集合论」之名。它的成员关系未必容纳空集，未必能配对两个元素，也未必能聚出子集。一个集合宇宙必须提供什么，正是 **ZF 公理**所陈述的内容，本章把它们一一写出。**ZF [模型]{.term-ref #model}**是其字段供给这些公理的结构，因此「`𝒮` 满足 ZF」恰是说：这样的见证在 `𝒮` 处存在。
-
-设定在此一次确定：`𝒮` 的等词与成员关系取值于 `Ω`，并经 `𝒯` 来读；整个模块在同一个宇宙等级 `ℓ` 上运行，而它的公理住在 `Type (ℓ-suc (ℓ-suc ℓ))` 中。
+我们先说明一个集合何时恰好收集一个类的元素，并证明在外延公理之下这样的集合唯一；再把这个集合作为数据读出，把每条公理陈述为一个具名类型，并把 ZF 的公理、随后把 ZFC 的公理汇集成记录类型；最后按证明各条公理时可能需要的假设，把 ZF 的公理分组。
 <!--ja-->
 
-公理を持たない構造は、ZF の各公理の証人を与えることで集合論の[モデル]{.term-ref #model}になる。本章ではこの道を段階を追って進める。まず集合がいつクラスを実現するかを定め、明示的な外延性の議論から[実現者]{.term-intro #realizer}の一意性を証明し、一意存在から集合を読み出す確定記述の演算子を導入し、各公理を名前つきの型として一度だけ述べ、それらを record にまとめる。続いて選択公理を加えて ZF [モデル]{.term-ref #model}を ZFC [モデル]{.term-ref #model}へ拡張し、最後にこの record を帳簿の record に分割する。分割した record も同じ名前つきの公理を使う。
+構造は等号と所属に真理値を割り当て、充足関係はその中ですべての論理式を読む。しかし構造を集合の宇宙のようにふるまわせるものは、まだ何もない。その所属関係が空集合を許すとも、対や和集合をもつとも限らない。どのような構造が集合論の[モデル]{.term-ref #model}なのだろうか。ZF の公理がこの問いに答える。本章はそれを述べる。
 
-裸の構造には、集合論の名に値するものはまだ何もない。その所属関係が空集合を許すとは限らず、二つの要素を対にできるとも、何かの部分集合を集められるとも限らない。集合の宇宙が何を提供しなければならないかは、まさに **ZF 公理**の述べる通りであり、本章はそれを書き下ろす。**ZF [モデル]{.term-ref #model}**とは、そのフィールドが公理を供給する構造であり、「`𝒮` が ZF を満たす」とは、そのような証人が `𝒮` で存在することを意味するにすぎない。
-
-設定はここで一度だけ確定する。`𝒮` の等号と所属は `Ω` に値を取り、`𝒯` を通して読まれる。モジュール全体が同じ宇宙レベル `ℓ` で動作し、公理は `Type (ℓ-suc (ℓ-suc ℓ))` に住む。
+まず、集合がいつクラスの元をちょうど集めるかを定め、外延性のもとでそのような集合が一意であることを示す。次にその集合をデータとして読み出し、各公理を名前つきの型として述べ、ZF の公理、続いて ZFC の公理をレコード型にまとめる。最後に、各公理の証明に必要となりうる仮定に従って、ZF の公理を分ける。
 <!--/-->
 
 <!--en-->
-The axioms assert facts directly in `Ω`{.Agda}. Their constant interpretation is the canonical one from the semantics chapter: the constant domain is the carrier itself and the interpretation is `id`{.Agda}, so a constant appearing in a formula simply *is* the set it names.
+Throughout the chapter we use the carrier `S`{.Agda}, the relations `≈ˢ`{.Agda} and `∈ˢ`{.Agda}, and the Type-valued membership `x ∈ᵗ y`{.Agda} of `𝒮`{.Agda} directly. The truth-value object over the carrier is used under the name `T`{.Agda}, and the one over the natural numbers, lifted to the level of the carrier, under the name `N`{.Agda}. Formulas take their constants from the carrier itself, and the constant interpretation is the identity `id`{.Agda}: a constant in a formula denotes the set it names.
 <!--zh-->
-这些公理直接在 `Ω`{.Agda} 中断言事实。常元解释取语义章的典范情形：常元域就是载体自身，解释就是 `id`{.Agda}，于是公式里出现的常元就**是**它指名的那个集合。
+本章直接使用 `𝒮`{.Agda} 的载体 `S`{.Agda}、关系 `≈ˢ`{.Agda} 与 `∈ˢ`{.Agda}，以及 Type 值的成员关系 `x ∈ᵗ y`{.Agda}。载体上的真值对象以名字 `T`{.Agda} 使用；自然数上的真值对象先提升到载体的等级，再以名字 `N`{.Agda} 使用。公式的常元取自载体本身，常元解释是恒等函数 `id`{.Agda}：公式中的常元就指它所命名的集合。
 <!--ja-->
-これらの公理は事実を `Ω`{.Agda} で直接主張する。定数の解釈には意味論の章の正準なものを採る。定数域は台そのものであり、解釈は `id`{.Agda} なので、論理式に現れる定数は、まさにその名が指す集合**そのもの**である。
-<!--/-->
-
-<!--en-->
-The working vocabulary for the axioms is assembled here. The syntax chapter supplies `Formula`{.Agda}, the membership symbol `∈̇`{.Agda}, and the constructors `var`{.Agda} and `con`{.Agda}; separation and replacement will take formulas as genuine inputs. The semantics chapter contributes the module `At`, which fixes a constant interpretation and exposes satisfaction for formulas at it. From the host library come `Σ≡Prop`{.Agda}, used to reduce a path of dependent pairs whose second components are propositions, and the empty type `⊥₀`. The chapter on structures supplies, besides `TruthView`{.Agda}, the property `Extracts`{.Agda} of a truth-value object that yields unique witnesses as data, which the axiom of replacement will use. The chapter on sheafified accessibility supplies the module `Sheafified`{.Agda}, whose well-foundedness `WellFounded♯` is what foundation will record.
-<!--zh-->
-这里汇集公理所需的工作词汇。语法章提供 `Formula`{.Agda}、元素符号 `∈̇`{.Agda} 与构造子 `var`{.Agda}、`con`{.Agda}；分离与替换将把公式作为真正的输入。语义章贡献模块 `At`，它固定一个常元解释，并给出该解释下公式的满足关系。宿主库则提供 `Σ≡Prop`{.Agda} (用于化归第二分量为命题的依值对的路径) 与空类型 `⊥₀`。结构一章除 `TruthView`{.Agda} 之外，还提供真值对象的性质 `Extracts`{.Agda}，即能把唯一的见证作为数据给出，替换公理将用到它。层化可及性一章提供模块 `Sheafified`{.Agda}，基础公理将要记录的就是其中的良基性 `WellFounded♯`。
-<!--ja-->
-ここで公理に必要な作業用の語彙をそろえる。構文の章は `Formula`{.Agda}、所属記号 `∈̇`{.Agda}、構成子 `var`{.Agda} と `con`{.Agda} を供給し、分出と置換は論理式を本物の入力として受け取ることになる。意味論の章はモジュール `At` を提供する。これは定数解釈を一つに固定し、その解釈での論理式の充足を公開する。ホストのライブラリからは、第二成分が命題である依存対のパスを帰着させる `Σ≡Prop`{.Agda} と、空の型 `⊥₀` が来る。構造の章は `TruthView`{.Agda} のほかに、一意な証人をデータとして与えるという真理値対象の性質 `Extracts`{.Agda} を供給し、置換公理がこれを使う。層化された到達可能性の章はモジュール `Sheafified`{.Agda} を供給し、基礎の公理が記録するのはその整礎性 `WellFounded♯` である。
-<!--/-->
-
-<!--en-->
-Three openings put the structure, connective and satisfaction names into scope. Opening `TruthView 𝒮 (𝒯 (ZFStructure.S 𝒮))` brings the structure's carrier `S`, its h-set certificate, and the two truth-valued relations `≈ˢ` and `∈ˢ`, together with the Type-valued reading `∈ᵗ`{.Agda} of membership; its second argument is the truth-value object over the carrier. The fields of that object are used qualified, through the private name `T`, as in `T.⟨ a ⟩`, `a T.∧ b` and `T.∃[ f ]`, and those of the object over the natural numbers, lifted to `Type (ℓ-suc ℓ)`, through the name `N`. Finally, opening `At S id`{.Agda} instantiates the satisfaction relation `_⊨_`{.Agda} at the canonical constant interpretation, where a constant denotes itself, so a free variable slot in a formula is read as membership of a specific set.
-<!--zh-->
-三个 open 把结构、联结词与满足关系的名字带入作用域。打开 `TruthView 𝒮 (𝒯 (ZFStructure.S 𝒮))` 得到结构的载体 `S`、其 h-集合性证据，以及两个真值关系 `≈ˢ` 与 `∈ˢ`，连同元素的 Type 值读法 `∈ᵗ`{.Agda}；其第二个参数是载体上的真值对象。该对象的字段经私有名字 `T` 限定地使用，如 `T.⟨ a ⟩`、`a T.∧ b` 与 `T.∃[ f ]`；提升到 `Type (ℓ-suc ℓ)` 的自然数上的对象的字段则经名字 `N` 使用。最后，打开 `At S id`{.Agda} 在典范常元解释下实例化满足关系 `_⊨_`{.Agda}，其中常元指自身，于是公式中的自由变元槽就被读作对某个具体集合的成员关系。
-<!--ja-->
-三つの open が構造、結合子、充足関係の名前をスコープに入れる。`TruthView 𝒮 (𝒯 (ZFStructure.S 𝒮))` を開くと、構造の台 `S`、その h-集合性の証拠、真理値を返す二つの関係 `≈ˢ` と `∈ˢ`、さらに所属の Type 値の読み `∈ᵗ`{.Agda} が得られる。第二引数は台の上の真理値対象である。その対象のフィールドは非公開の名前 `T` を通して修飾して使い、`T.⟨ a ⟩`、`a T.∧ b`、`T.∃[ f ]` のように書く。`Type (ℓ-suc ℓ)` へ持ち上げた自然数の上の対象のフィールドは、名前 `N` を通して使う。最後に `At S id`{.Agda} を開くと、充足関係 `_⊨_`{.Agda} が正準な定数解釈で具体化される。そこでは定数が自分自身を指すので、論理式の自由変数の枠は、特定の集合への所属として読まれる。
+本章では `𝒮`{.Agda} の台 `S`{.Agda}、関係 `≈ˢ`{.Agda} と `∈ˢ`{.Agda}、Type 値の所属 `x ∈ᵗ y`{.Agda} をそのまま使う。台の上の真理値対象は名前 `T`{.Agda} で使い、自然数の上の真理値対象は台のレベルへ持ち上げてから名前 `N`{.Agda} で使う。論理式の定数は台そのものからとり、定数解釈は恒等関数 `id`{.Agda} である。論理式の中の定数は、それが名指す集合を指す。
 <!--/-->
 
 ```agda
@@ -95,23 +73,33 @@ open At S id using ( _⊨_ )
 <!--en-->
 ## Realizing a class as a set
 
-Nearly every axiom to come has the same shape: *there is a set whose members are exactly the so-and-so*. Pin down the "so-and-so" first. A **class** is a predicate on the carrier valued in the truth values, `S → Ω`: something whose membership can be stated, with no promise that any set collects it. (Classes have already appeared in disguise: the restriction `𝒮 ↾ M` of the structure chapter cuts along a proposition-valued predicate `M` of the same kind.) This section defines when a set realizes a class, observes that realization is itself a proposition, and packages the two together.
+Most axioms of ZF assert a set whose members are exactly the objects with some property: the empty set, the pair of two sets, the union of a set, and so on. Here a property of carrier elements is a predicate `Q : S → Ω`{.Agda} with values in the truth values of the structure; we call it a [class]{.term-ref #class} of the structure. When does a set `b`{.Agda} collect exactly the elements of `Q`{.Agda}? Its members must be those `x`{.Agda} at which `Q x`{.Agda} holds, so we compare the truth values `x ∈ˢ b`{.Agda} and `Q x`{.Agda} at every `x`{.Agda}.
+
+**Construction** (`IsSetOf`{.Agda} `isPropIsSetOf`{.Agda} `SetOf`{.Agda})
+
+- `IsSetOf`{.Agda} For a class `Q`{.Agda} and a set `b`{.Agda}, `IsSetOf Q b`{.Agda} says that `x ∈ˢ b`{.Agda} and `Q x`{.Agda} are equal elements of `Ω`{.Agda} for every `x : S`{.Agda}. We then say that `b`{.Agda} realizes `Q`{.Agda}, and call `b`{.Agda} a [realizer]{.term-intro #realizer} of `Q`{.Agda}. The type compares truth values by paths in `Ω`{.Agda}, so it lies at the level of `Ω`{.Agda}.
+- `isPropIsSetOf`{.Agda} shows that realizing a class is a proposition. Since `Ω`{.Agda} is an h-set by `T.isSetΩ`{.Agda}, each path type `(x ∈ˢ b) ≡ Q x`{.Agda} is a proposition, and `isPropΠ`{.Agda} extends this to the dependent function type.
+- `SetOf`{.Agda} The type `SetOf Q`{.Agda} collects the realizers of `Q`{.Agda}.
 <!--zh-->
 ## 把类实现为集合
 
-接下来的公理几乎全是同一个形状：**存在一个集合，其元素恰好是如此这般者**。先把「如此这般」说清楚。**类**是载体上取值于真值的谓词 `S → Ω`：可以对它谈论成员关系，却不保证有集合恰好收齐它的全部元素。(类在前面已经出现过：结构章的限制 `𝒮 ↾ M` 正是沿同类的命题值谓词 `M` 进行的。) 本节定义集合何时实现一个类，指出实现本身是命题，并把两者打包在一起。
+ZF 的大多数公理都断言某个集合存在，其元素恰好是具有某种性质的对象：空集、两个集合的配对、一个集合的并，等等。这里，载体元素的性质是一个取值于结构真值的谓词 `Q : S → Ω`{.Agda}，我们称之为结构上的[类]{.term-ref #class}。集合 `b`{.Agda} 何时恰好收集 `Q`{.Agda} 的元素？它的元素必须正是使 `Q x`{.Agda} 成立的那些 `x`{.Agda}，所以要在每个 `x`{.Agda} 处比较真值 `x ∈ˢ b`{.Agda} 与 `Q x`{.Agda}。
+
+**构造** (`IsSetOf`{.Agda} `isPropIsSetOf`{.Agda} `SetOf`{.Agda})
+
+- `IsSetOf`{.Agda} 给定类 `Q`{.Agda} 与集合 `b`{.Agda}，`IsSetOf Q b`{.Agda} 是说：对每个 `x : S`{.Agda}，`x ∈ˢ b`{.Agda} 与 `Q x`{.Agda} 是 `Ω`{.Agda} 中相等的元素。这时称 `b`{.Agda} 实现 `Q`{.Agda}，并称 `b`{.Agda} 为 `Q`{.Agda} 的[实现者]{.term-intro #realizer}。这个类型用 `Ω`{.Agda} 中的路径比较真值，所以它与 `Ω`{.Agda} 处于同一等级。
+- `isPropIsSetOf`{.Agda} 说明「实现一个类」是命题。由 `T.isSetΩ`{.Agda}，`Ω`{.Agda} 是 h-集合，所以每个路径类型 `(x ∈ˢ b) ≡ Q x`{.Agda} 都是命题；`isPropΠ`{.Agda} 再把这一点推广到整个依值函数类型。
+- `SetOf`{.Agda} 类型 `SetOf Q`{.Agda} 由 `Q`{.Agda} 的实现者组成。
 <!--ja-->
 ## クラスを集合として実現する
 
-これから出てくる公理はほとんどすべて同じ形をしている。**ある集合が存在して、その要素がちょうどかくかくしかじかである**。まず「かくかくしかじか」をはっきりさせよう。**クラス**とは台の上の真理値に値をとる述語 `S → Ω` のことである。所属を語ることはできるが、それを集める集合があるとは限らない。(クラスはすでに別の姿で現れている。構造の章の制限 `𝒮 ↾ M` は、まさに同種の命題値の述語 `M` に沿って切り取る操作であった。) 本節では、集合がいつクラスを実現するかを定義し、実現そのものが命題であることを見て、両者を一つにまとめる。
-<!--/-->
+ZF の公理の多くは、要素がちょうどある性質をもつ対象であるような集合の存在を主張する。空集合、二つの集合の対、集合の和集合などである。ここでは台の元の性質は、構造の真理値に値をとる述語 `Q : S → Ω`{.Agda} であり、これを構造の[クラス]{.term-ref #class}と呼ぶ。集合 `b`{.Agda} がちょうど `Q`{.Agda} の元を集めるのはいつだろうか。その要素は `Q x`{.Agda} が成り立つ `x`{.Agda} でなければならないので、各 `x`{.Agda} で真理値 `x ∈ˢ b`{.Agda} と `Q x`{.Agda} を比べる。
 
-<!--en-->
-The definition of realization is deliberately pointwise. `IsSetOf Q b` holds when for *every* element `x` of the carrier, the truth value `x ∈ˢ b` is equal, as an element of `Ω`, to the class value `Q x`. There is no formula, no syntax, and no reduction here: the comparison is direct equality of truth values. This type lives in `Type (ℓ-suc (ℓ-suc ℓ))` because it quantifies over all of `S`, matching where the axioms themselves will live.
-<!--zh-->
-实现的定义刻意采取逐点形式。`IsSetOf Q b` 说：对载体的**每个**元素 `x`，真值 `x ∈ˢ b` 作为 `Ω` 的元素等于类的值 `Q x`。这里没有公式、没有语法、也没有化归：比较就是真值之间的直接相等。该类型住在 `Type (ℓ-suc (ℓ-suc ℓ))`，因为它量化了整个 `S`，与公理本身所在的位置一致。
-<!--ja-->
-実現の定義は意図的に各点ごとの形をしている。`IsSetOf Q b` は、台の**すべての**要素 `x` について、真理値 `x ∈ˢ b` が `Ω` の要素としてクラスの値 `Q x` に等しいときに成る。ここに公式も構文も簡約もなく、比較は真理値の直接的な等式である。この型は `S` 全体を量化するため `Type (ℓ-suc (ℓ-suc ℓ))` に住み、公理そのものの住処と一致する。
+**構成** (`IsSetOf`{.Agda} `isPropIsSetOf`{.Agda} `SetOf`{.Agda})
+
+- `IsSetOf`{.Agda} クラス `Q`{.Agda} と集合 `b`{.Agda} に対し、`IsSetOf Q b`{.Agda} は、すべての `x : S`{.Agda} について `x ∈ˢ b`{.Agda} と `Q x`{.Agda} が `Ω`{.Agda} の等しい元であることを述べる。このとき `b`{.Agda} は `Q`{.Agda} を実現するといい、`b`{.Agda} を `Q`{.Agda} の[実現者]{.term-intro #realizer}と呼ぶ。この型は真理値を `Ω`{.Agda} のパスで比べるので、`Ω`{.Agda} と同じレベルにある。
+- `isPropIsSetOf`{.Agda} は、クラスを実現することが命題であることを示す。`T.isSetΩ`{.Agda} により `Ω`{.Agda} は h-集合なので、各パス型 `(x ∈ˢ b) ≡ Q x`{.Agda} は命題であり、`isPropΠ`{.Agda} がこれを依存関数型全体に広げる。
+- `SetOf`{.Agda} 型 `SetOf Q`{.Agda} は `Q`{.Agda} の実現者を集める。
 <!--/-->
 
 ```agda
@@ -125,11 +113,11 @@ SetOf : (S → Ω) → Type (ℓ-suc (ℓ-suc ℓ))
 ```
 
 <!--en-->
-That realization is propositional, not a heavier piece of data, is checked now. The function type `(x : S) → (x ∈ˢ b) ≡ Q x` is a proposition precisely because each value of the family is: `T.isSetΩ` says that `Ω` is an h-set, so the path type between any two of its elements is a proposition; `isPropΠ`{.Agda} lifts the pointwise fact to the whole function type. Hence `SetOf Q`{.Agda}, a dependent pair of a candidate set `b` and evidence `IsSetOf Q b`, still has propositional second components, a fact used repeatedly later.
+A realizer is a dependent pair: a set together with a proof that it realizes `Q`{.Agda}. By `isPropIsSetOf`{.Agda}, two realizers with the same set are equal.
 <!--zh-->
-实现是命题而不是更重的数据，这一点现在检验。函数类型 `(x : S) → (x ∈ˢ b) ≡ Q x` 是命题，恰因这族类型的每个取值都是命题：`T.isSetΩ` 说明 `Ω` 是 h-集合，因此其中任意两个元素之间的路径类型都是命题；`isPropΠ`{.Agda} 把逐点事实提升到整个函数类型。于是 `SetOf Q`{.Agda}，即候选集合 `b` 与证据 `IsSetOf Q b` 组成的依值对，其第二分量仍是命题，这一事实后面会反复使用。
+实现者是一个依值对：一个集合，连同它实现 `Q`{.Agda} 的证明。由 `isPropIsSetOf`{.Agda}，集合相同的两个实现者相等。
 <!--ja-->
-実現がより重いデータではなく命題であることを、ここで確かめる。関数型 `(x : S) → (x ∈ˢ b) ≡ Q x` が命題なのは、この型族の各値が命題だからである。`T.isSetΩ` は `Ω` が h-集合であることを述べるので、その任意の二要素の間のパス型は命題になる。`isPropΠ`{.Agda} がこの各点の事実を関数型全体へ持ち上げる。したがって `SetOf Q`{.Agda}、つまり候補の集合 `b` と証拠 `IsSetOf Q b` の依存対は、第二成分が命題である対のままである。この事実は後で繰り返し使われる。
+実現者は依存対、すなわち集合と、それが `Q`{.Agda} を実現することの証明との組である。`isPropIsSetOf`{.Agda} により、集合が同じ二つの実現者は等しい。
 <!--/-->
 
 ```agda
@@ -137,11 +125,17 @@ SetOf Q = Σ[ b ∶ S ] IsSetOf Q b
 ```
 
 <!--en-->
-How many realizers can one class have? The answer depends on **extensionality**, the first axiom of ZF: sets with the same members are equal. Its statement `Extensionality`{.Agda} turns pointwise agreement of membership truth values, `(x ∈ˢ a) ≡ (x ∈ˢ b)` for every `x`, into a path `a ≡ b`. It is named here, ahead of the other axioms, because the uniqueness of realizers needs it now; the record of axioms will take it as its first field.
+How many realizers can a class have? Two realizers of one class have the same members, so the answer depends on the first axiom of ZF, **extensionality**: sets with the same members are equal.
+
+**Definition** (`Extensionality`{.Agda}) Extensionality says that sets `a`{.Agda} and `b`{.Agda} are equal, `a ≡ b`{.Agda}, as soon as `x ∈ˢ a`{.Agda} and `x ∈ˢ b`{.Agda} are equal truth values for every `x`{.Agda}. Its conclusion is a path of the carrier, not the structure's equality `a ≈ˢ b`{.Agda}: sets with the same members are the same element of the carrier.
 <!--zh-->
-一个类能有几个实现者？答案取决于**外延公理**，即 ZF 的第一条公理：元素相同的集合相等。它的陈述 `Extensionality`{.Agda} 把元素真值的逐点一致，即对每个 `x` 都有 `(x ∈ˢ a) ≡ (x ∈ˢ b)`，变成路径 `a ≡ b`。它先于其他公理在这里命名，因为实现者的唯一性现在就需要它；公理的 record 将把它作为第一个字段。
+一个类能有几个实现者？同一个类的两个实现者有相同的元素，所以答案取决于 ZF 的第一条公理，即**外延公理**：元素相同的集合相等。
+
+**定义** (`Extensionality`{.Agda}) 外延公理是说：若对每个 `x`{.Agda}，`x ∈ˢ a`{.Agda} 与 `x ∈ˢ b`{.Agda} 都是相等的真值，则集合 `a`{.Agda} 与 `b`{.Agda} 相等，即 `a ≡ b`{.Agda}。它的结论是载体中的路径，而不是结构中的相等 `a ≈ˢ b`{.Agda}：元素相同的集合是载体中的同一个元素。
 <!--ja-->
-一つのクラスに実現者はいくつあり得るであろうか。答えは**外延性公理**、すなわち ZF の最初の公理に依存する。同じ要素をもつ集合は等しい、という公理である。その言明 `Extensionality`{.Agda} は、所属の真理値が各点で一致すること、つまりすべての `x` について `(x ∈ˢ a) ≡ (x ∈ˢ b)` であることを、パス `a ≡ b` に変える。実現者の一意性がいますぐそれを必要とするので、他の公理に先立ってここで名前を与える。公理の record は、これを最初のフィールドとして受け取る。
+一つのクラスに実現者はいくつあるだろうか。同じクラスの二つの実現者は同じ要素をもつので、答えは ZF の最初の公理である**外延性公理**、すなわち同じ要素をもつ集合は等しいという公理に依存する。
+
+**定義** (`Extensionality`{.Agda}) 外延性公理は、すべての `x`{.Agda} について `x ∈ˢ a`{.Agda} と `x ∈ˢ b`{.Agda} が等しい真理値であれば、集合 `a`{.Agda} と `b`{.Agda} が等しい、つまり `a ≡ b`{.Agda} であると述べる。結論は台のパスであって、構造の等号 `a ≈ˢ b`{.Agda} ではない。同じ要素をもつ集合は、台の同じ元である。
 <!--/-->
 
 ```agda
@@ -150,19 +144,17 @@ Extensionality = {a b : S} → ((x : S) → (x ∈ˢ a) ≡ (x ∈ˢ b)) → a �
 ```
 
 <!--en-->
-Under extensionality a class has at most one realizer, in the strong, structural sense: any single realizer makes the whole type of realizers contractible. The lemma takes extensionality as an explicit input, because the record that will provide it has not been defined yet.
-<!--zh-->
-在外延公理之下，一个类至多有一个实现者，而且是结构意义上的强「至多一」：任何一个实现者都使实现者的整个类型可缩。这条引理把外延性作为显式输入，因为提供外延性的 record 此时还没有定义。
-<!--ja-->
-外延性の下では、クラスの実現者は高々一つであり、しかも強い構造的な意味でそうである。どれか一つの実現者が、実現者全体の型を可縮にする。この補題が外延性を明示的な入力として受け取るのは、それを提供する record がまだ定義されていないからである。
-<!--/-->
+**Lemma** (`setOf-unique`{.Agda}) Assuming extensionality, a class that has a realizer has exactly one: given a realizer of `Q`{.Agda}, the type `SetOf Q`{.Agda} is contractible with that realizer as centre. Extensionality enters as a hypothesis, so the lemma applies to any structure that satisfies extensionality, whatever its other axioms.
 
-<!--en-->
-Given a realizer `(b , sp)`{.Agda} of the class `Q`, the contraction sends any other realizer `(b' , sp')`{.Agda} to a path into it. The path in the first component is extensionality applied to `λ x → sp x ∙ sym (sp' x)`: at each `x`, the two specifications give paths `x ∈ˢ b ≡ Q x` and `x ∈ˢ b' ≡ Q x`, and composing the first with the reverse of the second yields `x ∈ˢ b ≡ x ∈ˢ b'`, exactly what extensionality turns into `b ≡ b'`. The second component is disposed of by `Σ≡Prop`{.Agda}, which is legitimate because `isPropIsSetOf` says the specifications of any two realizers are equal. Note the argument shape: the class `Q` and one realizer are explicit inputs, so the conclusion is literally that the type `SetOf Q`{.Agda} is contractible with the given realizer as center.
+**Proof** Let a realizer `(b , sp)`{.Agda} be given; it is the centre. It remains to give, for every realizer `(b' , sp')`{.Agda}, a path from `(b , sp)`{.Agda} to `(b' , sp')`{.Agda}. At each `x`{.Agda}, `sp x`{.Agda} and `sp' x`{.Agda} are paths from `x ∈ˢ b`{.Agda} and from `x ∈ˢ b'`{.Agda} to `Q x`{.Agda}. Composing the first with the inverse of the second gives a path from `x ∈ˢ b`{.Agda} to `x ∈ˢ b'`{.Agda}, and extensionality turns these paths into `b ≡ b'`{.Agda}. The second components are proofs of a proposition by `isPropIsSetOf`{.Agda}, so `Σ≡Prop`{.Agda} extends this path to the pairs. Thus every realizer equals the given one.
 <!--zh-->
-给定类 `Q` 的一个实现者 `(b , sp)`{.Agda}，收缩把任何其他实现者 `(b' , sp')`{.Agda} 映到通向它的路径。第一分量的路径是把外延性用于 `λ x → sp x ∙ sym (sp' x)`：在每个 `x` 处，两条规格分别给出 `x ∈ˢ b ≡ Q x` 与 `x ∈ˢ b' ≡ Q x`，把第一条与第二条的反向复合，得到 `x ∈ˢ b ≡ x ∈ˢ b'`，外延性正是把它变成 `b ≡ b'`。第二分量由 `Σ≡Prop`{.Agda} 处理；这是合法的，因为 `isPropIsSetOf` 说明任何两个实现者的规格相等。注意论证的形状：类 `Q` 与一个实现者是显式输入，所以结论字面上就是类型 `SetOf Q`{.Agda} 以该实现者为中心可缩。
+**引理** (`setOf-unique`{.Agda}) 在外延公理之下，有实现者的类恰有一个实现者：给定 `Q`{.Agda} 的一个实现者，类型 `SetOf Q`{.Agda} 以它为中心可缩。外延公理作为前提进入，所以只要结构满足外延公理，无论其他公理如何，这条引理都适用。
+
+**证明** 给定实现者 `(b , sp)`{.Agda}，以它为中心。接下来要对每个实现者 `(b' , sp')`{.Agda} 给出从 `(b , sp)`{.Agda} 到 `(b' , sp')`{.Agda} 的路径。在每个 `x`{.Agda} 处，`sp x`{.Agda} 与 `sp' x`{.Agda} 分别是从 `x ∈ˢ b`{.Agda} 和从 `x ∈ˢ b'`{.Agda} 到 `Q x`{.Agda} 的路径。把第一条路径与第二条路径的逆复合，就得到从 `x ∈ˢ b`{.Agda} 到 `x ∈ˢ b'`{.Agda} 的路径；外延公理把这些路径变成 `b ≡ b'`{.Agda}。由 `isPropIsSetOf`{.Agda}，第二分量是同一个命题的证明，所以 `Σ≡Prop`{.Agda} 把这条路径扩展到两个依值对之间。因此每个实现者都等于给定的实现者。
 <!--ja-->
-クラス `Q` の実現者 `(b , sp)`{.Agda} が与えられると、収縮は他の任意の実現者 `(b' , sp')`{.Agda} をそれへのパスに写す。第一成分のパスは、外延性を `λ x → sp x ∙ sym (sp' x)` に適用したものである。各 `x` で二つの仕様はそれぞれ `x ∈ˢ b ≡ Q x` と `x ∈ˢ b' ≡ Q x` を与え、第一のパスと第二の逆向きを合成すれば `x ∈ˢ b ≡ x ∈ˢ b'` が得られ、外延性はまさにこれを `b ≡ b'` に変える。第二成分は `Σ≡Prop`{.Agda} で片付ける。`isPropIsSetOf` が任意の二つの実現者の仕様の相等を示すので、これが正当である。引数の形に注意してほしい。クラス `Q` と一つの実現者が明示的な入力であり、結論は文字通り、型 `SetOf Q`{.Agda} がその実現者を中心として可縮であることである。
+**補題** (`setOf-unique`{.Agda}) 外延性のもとでは、実現者をもつクラスの実現者はちょうど一つである。`Q`{.Agda} の実現者が一つ与えられると、型 `SetOf Q`{.Agda} はそれを中心として可縮になる。外延性は仮定として入るので、この補題は、他の公理がどうであれ、外延性を満たすどの構造にも適用できる。
+
+**証明** 実現者 `(b , sp)`{.Agda} が与えられたとし、これを中心とする。残るのは、各実現者 `(b' , sp')`{.Agda} に対し、`(b , sp)`{.Agda} から `(b' , sp')`{.Agda} へのパスを与えることである。各 `x`{.Agda} で、`sp x`{.Agda} と `sp' x`{.Agda} はそれぞれ `x ∈ˢ b`{.Agda} と `x ∈ˢ b'`{.Agda} から `Q x`{.Agda} へのパスである。第一のパスに第二のパスの逆を合成すると `x ∈ˢ b`{.Agda} から `x ∈ˢ b'`{.Agda} へのパスが得られ、外延性がこれらのパスを `b ≡ b'`{.Agda} に変える。`isPropIsSetOf`{.Agda} により第二成分は同じ命題の証明なので、`Σ≡Prop`{.Agda} がこのパスを対の間のパスに延ばす。したがって、どの実現者も与えられた実現者に等しい。
 <!--/-->
 
 ```agda
@@ -174,39 +166,41 @@ setOf-unique ext Q (b , sp) = (b , sp) , λ { (b' , sp') →
 <!--en-->
 ## The description operator
 
-`isContr`{.Agda} is the host's **unique existence**: it packages a center together with the data contracting every element to that center. So `isContr (SetOf Q)` reads: *there is exactly one set of the `Q`s*, with the center supplying a canonical witness outright. Every existence axiom below takes this form, and the payoff is immediate: given unique existence, "the set such that" is a projection. No separate classical description axiom is needed, because the center of a contraction is already data.
+Each existence axiom below states that a class has a realizer in the form `isContr (SetOf Q)`{.Agda}, which the book reads as unique existence: the centre is a realizer given as data, and every realizer equals it. By `setOf-unique`{.Agda}, in a structure with extensionality this asks for no more than one realizer. Why not state the existence of a realizer as a truth value, with the existential `T.∃[ f ]`{.Agda}? A truth value of existence does not in general supply a witness, and the set would then not be available as data.
+
+Reading the set off a unique existence is its definite description: *the* set of the `Q`{.Agda}. Here it is a projection, since the centre of a contraction is already data.
+
+**Construction** (`℩`{.Agda} `℩-spec`{.Agda})
+
+- `℩`{.Agda} takes `c : isContr (SetOf Q)`{.Agda} to the set of its centre, the first component `c .fst .fst`{.Agda}. We read `℩`{.Agda} as *the*.
+- `℩-spec`{.Agda} gives, for such `c`{.Agda}, the proof that `℩ c`{.Agda} realizes `Q`{.Agda}, the second component `c .fst .snd`{.Agda} of the centre.
 <!--zh-->
 ## 摹状词算子
 
-`isContr`{.Agda} 是宿主的**唯一存在**：它打包一个中心，连同把每个元素收缩到该中心的数据。因此 `isContr (SetOf Q)` 读作：**恰有一个由 `Q` 者组成的集合**，而中心直接给出一个典范见证。后面的存在性公理都采用这一形式，其好处立即可见：有了唯一存在，「那个满足条件的集合」就是一次投影。不需要另加经典的描述公理，因为收缩的中心本身就是数据。
+下面每条存在性公理都以 `isContr (SetOf Q)`{.Agda} 的形式陈述一个类有实现者。本书把它读作唯一存在：中心是作为数据给出的实现者，而每个实现者都等于它。由 `setOf-unique`{.Agda}，在满足外延公理的结构中，这只要求有一个实现者。为什么不用存在量化 `T.∃[ f ]`{.Agda}，把实现者的存在陈述为一个真值？因为存在性的真值一般不提供见证，那样集合就无法作为数据得到。
+
+从唯一存在中读出集合，就是这个集合的限定摹状词：「那个由 `Q`{.Agda} 者组成的集合」。这里它只是一次投影，因为收缩的中心本身就是数据。
+
+**构造** (`℩`{.Agda} `℩-spec`{.Agda})
+
+- `℩`{.Agda} 把 `c : isContr (SetOf Q)`{.Agda} 映到其中心中的集合，即第一分量 `c .fst .fst`{.Agda}。我们把 `℩`{.Agda} 读作「那个」。
+- `℩-spec`{.Agda} 对这样的 `c`{.Agda} 给出 `℩ c`{.Agda} 实现 `Q`{.Agda} 的证明，即中心的第二分量 `c .fst .snd`{.Agda}。
 <!--ja-->
 ## 確定記述の演算子
 
-`isContr`{.Agda} はホストの**一意存在**である。中心と、すべての要素をその中心へ収縮させるデータを組にしたものである。したがって `isContr (SetOf Q)` は「`Q` なるものからなる集合がちょうど一つ存在する」と読め、中心がそのまま正準な証人を供給する。以降の存在公理はすべてこの形を取り、その見返りはすぐに現れる。一意存在があれば、「条件を満たすあの集合」は射影になる。収縮の中心がすでにデータであるため、別の古典的な記述公理は要らない。
-<!--/-->
+以下の存在の公理は、クラスが実現者をもつことを `isContr (SetOf Q)`{.Agda} の形で述べる。本書はこれを一意存在と読む。中心はデータとして与えられた実現者であり、どの実現者もそれに等しい。`setOf-unique`{.Agda} により、外延性を満たす構造では、これは実現者が一つあること以上を求めない。実現者の存在を、存在量化 `T.∃[ f ]`{.Agda} による真理値として述べないのはなぜか。存在の真理値は一般に証人を与えないので、集合がデータとして得られなくなるからである。
 
-<!--en-->
-The operator `℩` takes a contraction proof of `SetOf Q` and returns its center's first component, an element of `S`: with `isContr A`{.Agda} packaged as a center together with a contraction, `c .fst`{.Agda} is the center, and one more projection reaches the set itself. This is where a classical treatment would invoke a description axiom; here the passage from unique existence to a witness is pure data extraction, and it is why every axiom below is stated with `isContr`{.Agda} rather than as a truncated existence.
-<!--zh-->
-算子 `℩` 接受 `SetOf Q` 的收缩证明，返回其中心的第一个分量，即 `S` 的一个元素：`isContr A`{.Agda} 打包为一个中心连同收缩，`c .fst`{.Agda} 是中心，再投影一次就到达集合本身。经典处理在这里会调用描述公理；此处从唯一存在到见证的过渡是纯粹的数据提取，这也是下面每条公理都以 `isContr`{.Agda} 而非截断存在陈述的原因。
-<!--ja-->
-演算子 `℩` は `SetOf Q` の収縮の証拠を受け取り、その中心の第一成分、つまり `S` の要素を返す。`isContr A`{.Agda} は中心と収縮を組にしたものなので、`c .fst`{.Agda} が中心であり、もう一度射影すれば集合そのものに届く。古典的な扱いならここで記述公理を持ち出すところであるが、ここでは一意存在から証人への移行が純粋なデータの取り出しである。以下の公理が截断された存在ではなく `isContr`{.Agda} で述べられているのは、まさにこのためである。
+一意存在から集合を読み出すことは、その集合の確定記述、すなわち「`Q`{.Agda} なるものの集合」である。ここでは収縮の中心がすでにデータなので、それは射影にすぎない。
+
+**構成** (`℩`{.Agda} `℩-spec`{.Agda})
+
+- `℩`{.Agda} は `c : isContr (SetOf Q)`{.Agda} をその中心の集合、すなわち第一成分 `c .fst .fst`{.Agda} に写す。`℩`{.Agda} は「その」と読む。
+- `℩-spec`{.Agda} は、そのような `c`{.Agda} について、`℩ c`{.Agda} が `Q`{.Agda} を実現することの証明であり、中心の第二成分 `c .fst .snd`{.Agda} である。
 <!--/-->
 
 ```agda
 ℩ : {Q : S → Ω} → isContr (SetOf Q) → S
 ℩ c = c .fst .fst
-```
-
-<!--en-->
-The extracted set would be useless without a way to read back what its members are, and that reading is again a projection: `℩-spec c`{.Agda} is the specification carried by the center, that is, the second component of the first component of the contraction. Together the two say: the unique set of the `Q`s exists, and `℩` hands you that set together with the certificate `x ∈ˢ (℩ c) ≡ Q x`{.Agda}. Every derived operation in the next sections consists of applying `℩` to an axiom field and quoting `℩-spec`{.Agda} as its specification.
-<!--zh-->
-若无法读回该集合的元素是什么，提取出的集合便毫无用处；而这个读法同样是投影：`℩-spec c`{.Agda} 就是中心所携带的规格，即收缩的第一分量的第二分量。两者合起来说：由 `Q` 者组成的唯一集合存在，而 `℩` 把这个集合连同证书 `x ∈ˢ (℩ c) ≡ Q x`{.Agda} 一并交给你。后文每个派生运算都由「把 `℩` 用于某个公理字段」与「引用 `℩-spec`{.Agda} 作为规格」组成。
-<!--ja-->
-取り出した集合の要素が何であるかを読み戻す手段がなければ、その集合は役に立たない。この読み戻しもまた射影である。`℩-spec c`{.Agda} は中心が担う仕様、すなわち収縮の第一成分の第二成分である。両者を合わせると、`Q` なるものからなる一意な集合が存在し、`℩` はその集合を証書 `x ∈ˢ (℩ c) ≡ Q x`{.Agda} とともに手渡す、となる。以降の派生演算はいずれも、公理のフィールドに `℩` を適用し、`℩-spec`{.Agda} を仕様として引用するだけで構成される。
-<!--/-->
-
-```agda
 ℩-spec : {Q : S → Ω} (c : isContr (SetOf Q)) → IsSetOf Q (℩ c)
 ℩-spec c = c .fst .snd
 ```
@@ -214,23 +208,21 @@ The extracted set would be useless without a way to read back what its members a
 <!--en-->
 ## Subsets
 
-One derived relation completes the vocabulary: `a ⊆ˢ b` when every member of `a` is a member of `b`. This is extensionality's defining comparison, read as a truth value rather than as a hypothesis of a theorem. Unlike the axioms, which will return sets, it lives in `Ω`, and it is stated with the universal quantifier of the truth values rather than a host function type. The power-set axiom is phrased with it.
+The power-set axiom will collect the subsets of a set, so it needs the subset relation as a class, with values in `Ω`{.Agda}. The function type `(x : S) → x ∈ᵗ a → x ∈ᵗ b`{.Agda} expresses inclusion as a type rather than a truth value, so it cannot serve in a class.
+
+**Definition** (`_⊆ˢ_`{.Agda}) For sets `a`{.Agda} and `b`{.Agda}, the truth value `a ⊆ˢ b`{.Agda} is the universal quantification, over every `x`{.Agda} of the carrier, of the implication `(x ∈ˢ a) T.⇒ (x ∈ˢ b)`{.Agda}. It has the precedence of membership.
 <!--zh-->
 ## 子集
 
-还需要一个派生关系来补全词汇：`a ⊆ˢ b` 谓 `a` 的每个元素都是 `b` 的元素。这正是外延公理所比较的关系，只不过作为真值而非定理前提来读。与将要返回集合的公理不同，它住在 `Ω` 中，并且用真值的全称量词而非宿主函数类型来陈述。幂集公理将用它表述。
+幂集公理要收集一个集合的子集，所以它需要把子集关系作为取值于 `Ω`{.Agda} 的类。函数类型 `(x : S) → x ∈ᵗ a → x ∈ᵗ b`{.Agda} 把包含关系表达为类型而不是真值，所以不能用在类中。
+
+**定义** (`_⊆ˢ_`{.Agda}) 给定集合 `a`{.Agda} 与 `b`{.Agda}，真值 `a ⊆ˢ b`{.Agda} 是蕴涵 `(x ∈ˢ a) T.⇒ (x ∈ˢ b)`{.Agda} 对载体中每个 `x`{.Agda} 的全称量化。它的优先级与成员关系相同。
 <!--ja-->
 ## 部分集合
 
-語彙を完成させるために、派生関係がもう一つ必要である。`a ⊆ˢ b` は、`a` の各要素が `b` にも属することを表す。これは外延性が比較する関係を、定理の仮定ではなく真理値として読んだものである。集合を返すこれからの公理と違って `Ω` に住み、ホストの関数型ではなく真理値の全称量化子で述べられる。冪集合の公理は、これを用いて述べられる。
-<!--/-->
+冪集合の公理は集合の部分集合を集めるので、部分集合の関係を `Ω`{.Agda} に値をとるクラスとして必要とする。関数型 `(x : S) → x ∈ᵗ a → x ∈ᵗ b`{.Agda} は包含を真理値ではなく型として表すので、クラスの中では使えない。
 
-<!--en-->
-The definition uses the universal quantifier `T.∀[ f ]` of the truth values, to conjoin the implications `(x ∈ˢ a) T.⇒ (x ∈ˢ b)` over all `x` in the carrier. Staying inside `Ω` matters: the result is a truth value of the structure, comparable and combinable with the other connectives, whereas a metalevel function type would not be. The Type-valued underlying implication is available too, since each truth value has an underlying type `T.⟨_⟩`, but the definition keeps everything truth-valued.
-<!--zh-->
-定义使用真值的全称量词 `T.∀[ f ]`，把对所有载体元素 `x` 的蕴涵 `(x ∈ˢ a) T.⇒ (x ∈ˢ b)` 合取起来。留在 `Ω` 内很重要：结果是一个真值，可以与其他联结词比较与组合，而元层的函数类型做不到这一点。Type 值的蕴涵也可用，因为每个真值都有底层类型 `T.⟨_⟩`，但定义把一切都保持为真值。
-<!--ja-->
-定義は真理値の全称量化子 `T.∀[ f ]` を用いて、台のすべての `x` にわたる含意 `(x ∈ˢ a) T.⇒ (x ∈ˢ b)` を連言する。`Ω` の中に留まることが重要である。結果は構造の真理値であり、他の結合子と比較・結合できる。メタレベルの関数型にはそれができない。Type 値の含意も使える。どの真理値にも基礎型 `T.⟨_⟩` があるからである。しかし定義はすべてを真理値のまま保つ。
+**定義** (`_⊆ˢ_`{.Agda}) 集合 `a`{.Agda} と `b`{.Agda} に対し、真理値 `a ⊆ˢ b`{.Agda} を、台のすべての `x`{.Agda} にわたる含意 `(x ∈ˢ a) T.⇒ (x ∈ˢ b)`{.Agda} の全称量化と定める。優先順位は所属と同じである。
 <!--/-->
 
 ```agda
@@ -240,33 +232,35 @@ a ⊆ˢ b = T.∀[ (λ x → (x ∈ˢ a) T.⇒ (x ∈ˢ b)) ]
 ```
 
 <!--en-->
-The notation `a ⊆ˢ b` will be used inside the power-set axiom and in later arguments. Its precedence is fixed here so formulas containing membership, equality, and subset have an unambiguous reading.
-<!--zh-->
-记号 `a ⊆ˢ b` 将用于幂集公理及后续论证。这里固定它的优先级，使同时含元素、等词与子集的式子有明确读法。
-<!--ja-->
-記号 `a ⊆ˢ b` は冪集合の公理と後の議論で用いる。所属、等号、部分集合を同時に含む式が一意に読めるよう、ここで優先順位を定める。
-<!--/-->
-
-<!--en-->
 ## The axioms
 
-Here is the heart of the chapter. Each axiom of ZF is stated once, as a named type, and the records of this chapter list these names as the types of their fields. The axioms group into three kinds. First, the existence axioms: empty set, pairing, union, separation, replacement, power set and infinity, each in the unique-existence form just prepared, so each yields its set through `℩`. Second, the two formula schemas: separation and replacement take a `Formula S 1`{.Agda} or `Formula S 2`{.Agda} and interpret it with the satisfaction relation of the semantics chapter, so the language built in the first-order logic chapters does real work here. The restriction is explicit: these axioms range over encoded first-order formulas, rather than arbitrary host predicates `S → Ω`. Thus every instance used here comes with object-language syntax and is interpreted by the satisfaction relation. Third, extensionality, already named above, and foundation; neither is of the unique-existence form.
+We state foundation first, then the axioms that assert a set by unique existence: the empty set, pairing, union, separation, replacement and the power set. Infinity follows in its own section. Separation and replacement take a formula of the object language and read it through satisfaction. As in first-order ZF, they are schemas with one instance for each formula, not axioms about arbitrary classes `S → Ω`{.Agda}.
+
+The axiom of foundation excludes infinite descending chains of membership and allows induction along membership. Can it be stated, like the other axioms, with formulas and truth values of the structure? By the compactness theorem of classical model theory, no first-order sentence holds in exactly the well-founded structures. Suppose one did. Add a new constant for each natural number `n`{.Agda}, and require the constant for `suc n`{.Agda} to be a member of the constant for `n`{.Agda}. Every finite part of the resulting theory holds in a well-founded structure with a long enough finite chain, so by compactness some structure satisfies the whole theory. That structure satisfies the sentence but has an infinite descending chain.
+
+Foundation is therefore stated about the Type-valued membership `x ∈ᵗ y`{.Agda}, as well-foundedness in the sense of sheafified accessibility: every element is accessible, where accessibility also glues along irrefutable propositions at level `ℓ`{.Agda}. A relation that is well-founded in the ordinary sense is well-founded in this sense too. This well-foundedness supports induction along membership into null propositions and recursion into families of sheaves, and it excludes infinite descending chains: no sequence `f : ℕ → S`{.Agda} has `f (suc n) ∈ᵗ f n`{.Agda} for every `n`{.Agda}. The targets of this induction and recursion are null propositions and sheaves, not arbitrary types.
+
+**Definition** (`Foundation`{.Agda}) Foundation is the sheafified well-foundedness `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`{.Agda} of the Type-valued membership.
 <!--zh-->
 ## 公理
 
-这里是本章的核心。ZF 的每条公理都只陈述一次，写成一个具名类型；本章的各个 record 都把这些名字用作字段的类型。公理分三类。第一类是存在性公理：空集、配对、并、分离、替换、幂集与无穷，全部采取刚准备好的唯一存在形式，因此各自经 `℩` 得到相应的集合。第二类是两条公式模式：分离与替换各收一条 `Formula S 1`{.Agda} 或 `Formula S 2`{.Agda}，并用语义章的满足关系解释它，于是一阶逻辑诸章造出的语言在此真正派上用场。这里的限制是明确的：这些公理量化编码后的一阶公式，而非任意宿主谓词 `S → Ω`。因此每个实例都带有对象语言语法，并由满足关系解释。第三类是上面已经命名的外延性，以及基础公理；两者都不是唯一存在形式。
+我们先陈述基础公理，再陈述以唯一存在断言集合的公理：空集、配对、并、分离、替换与幂集。无穷公理放在单独的一节。分离与替换接受对象语言的公式，并经满足关系来读它。与一阶 ZF 一样，它们是公理模式，每条公式给出一个实例，而不是关于任意类 `S → Ω`{.Agda} 的公理。
+
+基础公理排除成员关系的无穷下降链，并允许沿成员关系作归纳。它能像其他公理那样，用结构的公式与真值来陈述吗？由经典模型论的紧致性定理，没有一阶句子恰好在良基结构中成立。假设有这样的句子。为每个自然数 `n`{.Agda} 添加一个新常元，并要求 `suc n`{.Agda} 的常元属于 `n`{.Agda} 的常元。所得理论的每个有限部分都在某个带有足够长有限链的良基结构中成立，所以由紧致性，有某个结构满足整个理论。这个结构满足那个句子，却带有无穷下降链。
+
+因此，基础公理针对 Type 值的成员关系 `x ∈ᵗ y`{.Agda} 来陈述，取层化可及性意义下的良基性：每个元素都是可及的，而这里的可及性还沿等级 `ℓ`{.Agda} 上的不可反驳命题粘合。通常意义下良基的关系在这个意义下也良基。这种良基性支持沿成员关系向零化命题的归纳与向[层]{.term-ref #sheaf}族的递归，并排除无穷下降链：没有序列 `f : ℕ → S`{.Agda} 能对每个 `n`{.Agda} 都满足 `f (suc n) ∈ᵗ f n`{.Agda}。这种归纳与递归的目标是零化命题与[层]{.term-ref #sheaf}，而不是任意类型。
+
+**定义** (`Foundation`{.Agda}) 基础公理是 Type 值成员关系的层化良基性 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`{.Agda}。
 <!--ja-->
 ## 公理
 
-ここが本章の中心である。ZF の各公理は名前つきの型として一度だけ述べられ、本章の record はどれも、これらの名前をフィールドの型として使う。公理は三種に分けられる。第一は存在の公理、すなわち空集合、対、和集合、分出、置換、冪集合、無限で、いずれも直前に用意した一意存在の形を取り、それぞれ `℩` を通して集合を得る。第二は二つの論理式のスキーマである。分出と置換は `Formula S 1`{.Agda} または `Formula S 2`{.Agda} を受け取り、意味論の章の充足関係で解釈するので、一階論理の諸章で作られた言語がここで実際の仕事をする。ここでの制限は明示的である。これらの公理が量化するのは符号化された一階論理式であり、任意のホスト述語 `S → Ω` ではない。したがって各実例は対象言語の構文を伴い、充足関係によって解釈される。第三は、上ですでに名前を与えた外延性と、基礎の公理である。どちらも一意存在の形ではない。
-<!--/-->
+まず基礎の公理を述べ、次に一意存在によって集合を主張する公理、すなわち空集合、対、和集合、分出、置換、冪集合を述べる。無限公理は独立した節で扱う。分出と置換は対象言語の論理式を受け取り、それを充足関係で読む。一階の ZF と同じく、これらは論理式ごとに一つの実例をもつ公理図式であり、任意のクラス `S → Ω`{.Agda} についての公理ではない。
 
-<!--en-->
-Foundation is the well-foundedness of the Type-valued membership relation, in the sheafified sense of the preceding chapter on accessibility. The type `Sheafified.WellFounded♯ _∈ᵗ_ ℓ` says that every element is accessible, where accessibility is also closed under gluing along irrefutable propositions at level `ℓ`. This supports induction along membership into null propositions and recursion into sheaves, and it excludes infinite descending chains. A later section explains why this axiom alone is stated at the meta level while the others live inside the structure.
-<!--zh-->
-基础公理是 Type 值成员关系的良基性，取前面可及性一章的层化意义。类型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ` 说每个元素都是可及的，而可及性还对沿等级 `ℓ` 上不可反驳命题的粘合封闭。这支持沿成员关系向零化命题的归纳与向[层]{.term-ref #sheaf}的递归，并排除无穷下降链。后面一节解释为何唯独这条公理陈述在元层面，而其余公理住在结构内部。
-<!--ja-->
-基礎の公理は、先立つ到達可能性の章の層化された意味での、Type 値の所属関係の整礎性である。型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ` は、どの要素も到達可能であり、その到達可能性がレベル `ℓ` の反論不能な命題に沿った貼り合わせにも閉じていることを述べる。これは所属に沿った零化命題への帰納と層への再帰を可能にし、無限降下列を排除する。なぜこの公理だけがメタレベルで述べられ、他が構造の内部に住むのかは、後の節で説明する。
+基礎の公理は、所属の無限降下列を排除し、所属に沿った帰納法を可能にする。これを他の公理のように、構造の論理式と真理値で述べることはできるだろうか。古典的なモデル理論のコンパクト性定理により、ちょうど整礎な構造で成り立つ一階の文は存在しない。そのような文があったとする。各自然数 `n`{.Agda} に新しい定数を加え、`suc n`{.Agda} の定数が `n`{.Agda} の定数の要素であることを要請する。こうして得た理論のどの有限部分も、十分に長い有限の列をもつ整礎な構造で成り立つので、コンパクト性により理論全体を満たす構造が存在する。その構造はこの文を満たすが、無限降下列をもつ。
+
+そこで基礎の公理は、Type 値の所属 `x ∈ᵗ y`{.Agda} について、層化された到達可能性の意味での整礎性として述べる。どの元も到達可能であり、ここでの到達可能性はレベル `ℓ`{.Agda} の反論不能な命題に沿っても貼り合わされる。通常の意味で整礎な関係は、この意味でも整礎である。この整礎性は所属に沿った零化命題への帰納と層の族への再帰を支え、無限降下列を排除する。すべての `n`{.Agda} について `f (suc n) ∈ᵗ f n`{.Agda} となる列 `f : ℕ → S`{.Agda} は存在しない。この帰納と再帰の行き先は零化命題と層であり、任意の型ではない。
+
+**定義** (`Foundation`{.Agda}) 基礎の公理は、Type 値の所属の層化された整礎性 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -275,11 +269,26 @@ Foundation = Sheafified.WellFounded♯ _∈ᵗ_ ℓ
 ```
 
 <!--en-->
-The remaining axioms each assert `isContr (SetOf Q)` for a class `Q`, and reading each class back into words recovers the textbook statements. Nothing realizes `⊥`, so the empty set is the unique set realizing the constantly-false class. The pair of `a` and `b` realizes the class of sets structurally equal to `a` or to `b`, joined by the disjunction `T.∨`{.Agda} of the truth values.
+The empty set and the pair are the simplest sets asserted by unique existence. The pair compares elements with the structure's equality `≈ˢ`{.Agda}, because its class must take values in `Ω`{.Agda}.
+
+**Construction** (`EmptySet`{.Agda} `Pairing`{.Agda})
+
+- `EmptySet`{.Agda} says that the class with constant value `T.⊥`{.Agda}, which holds of no element, has exactly one realizer, the empty set.
+- `Pairing`{.Agda} says that for sets `a`{.Agda} and `b`{.Agda}, the class of elements equal to `a`{.Agda} or to `b`{.Agda}, `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}, has exactly one realizer, the pair of `a`{.Agda} and `b`{.Agda}.
 <!--zh-->
-其余公理各自对某个类 `Q` 断言 `isContr (SetOf Q)`；把每个类读回自然语言，教科书的陈述一一重现。没有谁实现 `⊥`，所以空集就是实现恒假类的唯一集合。`a` 与 `b` 的配对实现「与 `a` 结构相等或与 `b` 结构相等」的类，用真值的析取 `T.∨`{.Agda} 连接。
+空集与配对是由唯一存在断言的最简单的集合。配对用结构中的相等 `≈ˢ`{.Agda} 比较元素，因为它的类必须取值于 `Ω`{.Agda}。
+
+**构造** (`EmptySet`{.Agda} `Pairing`{.Agda})
+
+- `EmptySet`{.Agda} 是说：取常值 `T.⊥`{.Agda} 的类不在任何元素处成立，它恰有一个实现者，即空集。
+- `Pairing`{.Agda} 是说：给定集合 `a`{.Agda} 与 `b`{.Agda}，由等于 `a`{.Agda} 或等于 `b`{.Agda} 的元素组成的类 `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda} 恰有一个实现者，即 `a`{.Agda} 与 `b`{.Agda} 的配对。
 <!--ja-->
-残りの公理はそれぞれ、あるクラス `Q` に対して `isContr (SetOf Q)` を主張する。それぞれのクラスを自然言語に読み戻すと、教科書の言明がそのまま現れる。`⊥` を実現するものはないので、空集合とは恒偽のクラスを実現する一意な集合である。`a` と `b` の対は、「`a` と構造的に等しいか `b` と構造的に等しい」というクラスを実現し、真理値の選言 `T.∨`{.Agda} で結ばれる。
+空集合と対は、一意存在によって主張される最も簡単な集合である。対は、クラスが `Ω`{.Agda} に値をとらなければならないので、構造の等号 `≈ˢ`{.Agda} で元を比べる。
+
+**構成** (`EmptySet`{.Agda} `Pairing`{.Agda})
+
+- `EmptySet`{.Agda} は、どの元でも成り立たない定数値 `T.⊥`{.Agda} のクラスが、ちょうど一つの実現者、すなわち空集合をもつことを述べる。
+- `Pairing`{.Agda} は、集合 `a`{.Agda} と `b`{.Agda} に対し、`a`{.Agda} または `b`{.Agda} に等しい元のクラス `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda} が、ちょうど一つの実現者、すなわち `a`{.Agda} と `b`{.Agda} の対をもつことを述べる。
 <!--/-->
 
 ```agda
@@ -291,11 +300,26 @@ Pairing = (a b : S) → isContr (SetOf (λ x → (x ≈ˢ a) T.∨ (x ≈ˢ b)))
 ```
 
 <!--en-->
-The union of `a` realizes the class of sets `x` that are members of some member `y` of `a`, conjoined by `T.∧`{.Agda} and existentially gathered by `T.∃[ f ]`{.Agda}. Separation, the first formula-consuming axiom, keeps exactly those members `x` of `a` satisfying `φ`: the class is the conjunction of membership in `a` with the satisfaction of `φ` at the one-element environment `x ∷ []`, whose single entry fills the only free-variable slot of a `Formula S 1`.
+Union gathers the members of the members of a set. Separation is the first axiom that takes a formula: it keeps the members of a set at which the formula holds.
+
+**Construction** (`Union`{.Agda} `Separation`{.Agda})
+
+- `Union`{.Agda} says that for a set `a`{.Agda}, the class of elements `x`{.Agda} that belong to some member `y`{.Agda} of `a`{.Agda}, `T.∃[ (λ y → (y ∈ˢ a) T.∧ (x ∈ˢ y)) ]`{.Agda}, has exactly one realizer, the union of `a`{.Agda}.
+- `Separation`{.Agda} says that for a set `a`{.Agda} and a formula `φ : Formula S 1`{.Agda} with one free variable, the class `(x ∈ˢ a) T.∧ (x ∷ [] ⊨ φ)`{.Agda} has exactly one realizer. The environment `x ∷ []`{.Agda} gives the free variable of `φ`{.Agda} the value `x`{.Agda}.
 <!--zh-->
-`a` 的并实现那些 `x`：存在 `a` 的元素 `y` 使 `x` 属于 `y`，用 `T.∧`{.Agda} 合取、`T.∃[ f ]`{.Agda} 存在聚合。分离是第一条消费公式的公理，恰好留下 `a` 中满足 `φ` 的元素 `x`：该类是「属于 `a`」与「`φ` 在单元素环境 `x ∷ []` 下满足」的合取，这个环境的唯一一项填入 `Formula S 1` 唯一的自由变元槽。
+并收集一个集合的元素的元素。分离是第一条接受公式的公理：它保留一个集合中使公式成立的那些元素。
+
+**构造** (`Union`{.Agda} `Separation`{.Agda})
+
+- `Union`{.Agda} 是说：给定集合 `a`{.Agda}，由属于 `a`{.Agda} 的某个元素 `y`{.Agda} 的那些 `x`{.Agda} 组成的类 `T.∃[ (λ y → (y ∈ˢ a) T.∧ (x ∈ˢ y)) ]`{.Agda} 恰有一个实现者，即 `a`{.Agda} 的并。
+- `Separation`{.Agda} 是说：给定集合 `a`{.Agda} 与有一个自由变元的公式 `φ : Formula S 1`{.Agda}，类 `(x ∈ˢ a) T.∧ (x ∷ [] ⊨ φ)`{.Agda} 恰有一个实现者。环境 `x ∷ []`{.Agda} 把 `x`{.Agda} 指派给 `φ`{.Agda} 的自由变元。
 <!--ja-->
-`a` の和集合は、「`a` のある要素 `y` に属する」という形の `x` のクラスを実現し、`T.∧`{.Agda} で連言し、`T.∃[ f ]`{.Agda} で存在的に集める。分出は最初の論理式を受け取る公理で、`a` の要素のうち `φ` を満たすものをちょうど残す。クラスは「`a` への所属」と「論理式 `φ` が一要素の環境 `x ∷ []` で充足されること」の連言であり、この環境の唯一の項が `Formula S 1` の唯一の自由変数の枠を埋める。
+和集合は、集合の要素の要素を集める。分出は論理式を受け取る最初の公理であり、集合の要素のうち論理式が成り立つものを残す。
+
+**構成** (`Union`{.Agda} `Separation`{.Agda})
+
+- `Union`{.Agda} は、集合 `a`{.Agda} に対し、`a`{.Agda} のある要素 `y`{.Agda} に属する元 `x`{.Agda} のクラス `T.∃[ (λ y → (y ∈ˢ a) T.∧ (x ∈ˢ y)) ]`{.Agda} が、ちょうど一つの実現者、すなわち `a`{.Agda} の和集合をもつことを述べる。
+- `Separation`{.Agda} は、集合 `a`{.Agda} と自由変数を一つもつ論理式 `φ : Formula S 1`{.Agda} に対し、クラス `(x ∈ˢ a) T.∧ (x ∷ [] ⊨ φ)`{.Agda} がちょうど一つの実現者をもつことを述べる。環境 `x ∷ []`{.Agda} は `φ`{.Agda} の自由変数に値 `x`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -307,11 +331,17 @@ Separation = (a : S) (φ : Formula S 1) → isContr (SetOf (λ x → (x ∈ˢ a)
 ```
 
 <!--en-->
-Separation also has a restricted form. The record of ZF does not use it, but the ledger records at the end of the chapter do. Besides the set and the formula, `SeparationΔ₀`{.Agda} takes a proof that the formula belongs to the class `Δ₀`{.Agda}, so every quantifier of the condition is bounded. Its conclusion is that of full separation.
+Separation also has a restricted form, for formulas whose quantifiers are all bounded. The record of ZF uses full separation; the records at the end of the chapter use the restricted form.
+
+**Definition** (`SeparationΔ₀`{.Agda}) Separation by `Δ₀`{.Agda} formulas has the conclusion of separation, but only for formulas `φ`{.Agda} with a witness `Δ₀ φ`{.Agda}.
 <!--zh-->
-分离还有一种受限形式。ZF 的 record 不用它，本章末尾的账目 record 则要用。除了集合与公式，`SeparationΔ₀`{.Agda} 还要一个证明，说明该公式属于 `Δ₀`{.Agda} 类，所以条件中的每个量词都是有界的。它的结论与完整的分离相同。
+分离还有一种受限形式，只针对量词全都有界的公式。ZF 的记录类型使用完整的分离；本章末尾的记录类型使用受限形式。
+
+**定义** (`SeparationΔ₀`{.Agda}) 按 `Δ₀`{.Agda} 公式的分离与分离有相同的结论，但只针对带有见证 `Δ₀ φ`{.Agda} 的公式 `φ`{.Agda}。
 <!--ja-->
-分出には制限された形もある。ZF の record はそれを使わないが、本章の最後の帳簿の record が使う。`SeparationΔ₀`{.Agda} は集合と論理式に加えて、その論理式が `Δ₀`{.Agda} に属する証明を受け取るので、条件の量化子はすべて有界である。結論は完全な分出と同じである。
+分出には、量化子がすべて有界な論理式に限った制限形もある。ZF のレコード型は完全な分出を使い、本章の最後のレコード型は制限形を使う。
+
+**定義** (`SeparationΔ₀`{.Agda}) `Δ₀`{.Agda} の論理式による分出は、分出と同じ結論をもつが、証拠 `Δ₀ φ`{.Agda} をもつ論理式 `φ`{.Agda} だけを対象とする。
 <!--/-->
 
 ```agda
@@ -321,17 +351,17 @@ SeparationΔ₀ = (a : S) (φ : Formula S 1) → Δ₀ φ
 ```
 
 <!--en-->
-Replacement is the longest axiom and carries a hypothesis of its own: the formula must be functional on the given set. Functionality is a unique existence, and in the truth values it is stated as existence together with uniqueness.
+Replacement has a hypothesis of its own: the formula must be functional on the given set, assigning exactly one value to each member. This hypothesis is a truth value, so we first express *there is exactly one* among truth values.
 
-**Definition** (`∃!ˢ`{.Agda}) A family `f : S → Ω`{.Agda} holds of exactly one element, `∃!ˢ f`{.Agda}, read "there is exactly one", when its existential holds and any two elements of which it holds are equal in the structure, `y ≈ˢ z`{.Agda}.
+**Definition** (`∃!ˢ`{.Agda}) For a family `f : S → Ω`{.Agda}, the truth value `∃!ˢ f`{.Agda}, read *there is exactly one element at which `f`{.Agda} holds*, is the conjunction of the existential `T.∃[ f ]`{.Agda} with the statement that any two elements `y`{.Agda} and `z`{.Agda} at which `f`{.Agda} holds satisfy `y ≈ˢ z`{.Agda}. Unlike `isContr`{.Agda}, it is a truth value and supplies no witness, and its uniqueness uses the structure's equality.
 <!--zh-->
-替换是最长的公理，并自带一个前提：公式在给定的集合上必须是函数性的。函数性是一种唯一存在，在真值中它被陈述为存在连同唯一。
+替换自带一个前提：公式在给定集合上必须是函数性的，为每个元素指派恰好一个值。这个前提是一个真值，所以先在真值中表达「恰有一个」。
 
-**定义** (`∃!ˢ`{.Agda}) 族 `f : S → Ω`{.Agda} 恰在一个元素处成立，记作 `∃!ˢ f`{.Agda}，读作「恰有一个」，是说它的存在量化成立，并且它在其处成立的任意两个元素在结构中相等，即 `y ≈ˢ z`{.Agda}。
+**定义** (`∃!ˢ`{.Agda}) 给定族 `f : S → Ω`{.Agda}，真值 `∃!ˢ f`{.Agda} 读作「恰有一个元素使 `f`{.Agda} 成立」，定义为存在量化 `T.∃[ f ]`{.Agda} 与下述陈述的合取：任意两个使 `f`{.Agda} 成立的元素 `y`{.Agda} 与 `z`{.Agda} 都满足 `y ≈ˢ z`{.Agda}。与 `isContr`{.Agda} 不同，它是真值，不提供见证，而且它的唯一性用的是结构中的相等。
 <!--ja-->
-置換は最も長い公理で、それ自身の仮定を一つ持つ。論理式が与えられた集合の上で関数的でなければならない、という仮定である。関数性は一意存在の一種であり、真理値の中では存在と一意性の組として述べられる。
+置換にはそれ自身の仮定がある。論理式が与えられた集合の上で関数的であり、各要素にちょうど一つの値を割り当てることである。この仮定は真理値なので、まず真理値の中で「ちょうど一つ存在する」を表す。
 
-**定義** (`∃!ˢ`{.Agda}) 族 `f : S → Ω`{.Agda} がちょうど一つの元で成り立つこと `∃!ˢ f`{.Agda} は「ちょうど一つ存在する」と読み、その存在量化が成り立ち、それが成り立つ任意の二つの元が構造の中で等しい、つまり `y ≈ˢ z`{.Agda} であることをいう。
+**定義** (`∃!ˢ`{.Agda}) 族 `f : S → Ω`{.Agda} に対し、真理値 `∃!ˢ f`{.Agda} を「`f`{.Agda} が成り立つ元がちょうど一つ存在する」と読み、存在量化 `T.∃[ f ]`{.Agda} と、`f`{.Agda} が成り立つ任意の二つの元 `y`{.Agda} と `z`{.Agda} が `y ≈ˢ z`{.Agda} を満たすという主張との連言と定める。`isContr`{.Agda} と違って、これは真理値であり証人を与えず、その一意性は構造の等号を使う。
 <!--/-->
 
 ```agda
@@ -340,11 +370,11 @@ Replacement is the longest axiom and carries a hypothesis of its own: the formul
 ```
 
 <!--en-->
-The axiom takes a `Formula S 2`, whose two free-variable slots are read in the order given by the environment `y ∷ x ∷ []`: first the output value, then the input. The hypothesis is one truth value, which says that `φ` is *functional on `a`*: for every member `x` of `a` there is exactly one `y` satisfying `φ`. Under that hypothesis the axiom asserts unique existence of the image, the set of `y` that stand in the relation `φ` to some member of `a`, and the image is given as data, like every other set of this chapter. Note what it does not assert: without the functionality hypothesis the axiom makes no claim at all, mirroring the classical restriction of replacement to functional formulas.
+**Definition** (`Replacement`{.Agda}) For a set `a`{.Agda} and a formula `φ : Formula S 2`{.Agda}, read `φ`{.Agda} in the environment `y ∷ x ∷ []`{.Agda}: its first variable is the value `y`{.Agda}, its second the input `x`{.Agda}. Replacement says that if `φ`{.Agda} is functional on `a`{.Agda}, that is, if the truth value stating that each member `x`{.Agda} of `a`{.Agda} has exactly one value holds, then the class of elements `y`{.Agda} related by `φ`{.Agda} to some member of `a`{.Agda} has exactly one realizer, the image of `a`{.Agda} under `φ`{.Agda}. The hypothesis is a single truth value, while the image is given as data, like every set of this chapter.
 <!--zh-->
-这条公理取 `Formula S 2`，其两个自由变元槽按环境 `y ∷ x ∷ []` 的次序读：先是输出值，再是输入。前提是一个真值，它说 `φ` 在 `a` 上是**函数性**的：对 `a` 的每个元素 `x`，恰有一个 `y` 满足 `φ`。在该前提之下，公理断言像集的唯一存在，即与 `a` 的某个元素处于关系 `φ` 的那些 `y` 组成的集合；与本章的其他集合一样，像集作为数据给出。注意它不断言什么：没有函数性前提时，公理不作任何断言，这与经典处理中替换公理限于函数性公式的限制一致。
+**定义** (`Replacement`{.Agda}) 给定集合 `a`{.Agda} 与公式 `φ : Formula S 2`{.Agda}，在环境 `y ∷ x ∷ []`{.Agda} 中读 `φ`{.Agda}：它的第一个变元是值 `y`{.Agda}，第二个变元是输入 `x`{.Agda}。替换公理是说：若 `φ`{.Agda} 在 `a`{.Agda} 上是函数性的，即「`a`{.Agda} 的每个元素 `x`{.Agda} 恰有一个值」这个真值成立，则由与 `a`{.Agda} 的某个元素有关系 `φ`{.Agda} 的元素 `y`{.Agda} 组成的类恰有一个实现者，即 `a`{.Agda} 在 `φ`{.Agda} 下的像。前提是单个真值，而像与本章的其他集合一样作为数据给出。
 <!--ja-->
-この公理は `Formula S 2` を受け取り、その二つの自由変数の枠は環境 `y ∷ x ∷ []` の順で読まれる。まず出力の値、次に入力である。仮定は一つの真理値であり、`φ` が `a` の上で**関数的**であること、つまり `a` の各要素 `x` に対して `φ` を満たす `y` がちょうど一つあることを述べる。この仮定の下で、公理は像の一意存在、すなわち `a` のある要素と関係 `φ` に立つ `y` 全体の集合を主張し、本章の他の集合と同じく、像はデータとして与えられる。何を主張しないかにも注意してほしい。関数性の仮定がなければ、この公理は何も主張しない。これは、古典的な扱いで置換公理が関数的な論理式に限られることと対応している。
+**定義** (`Replacement`{.Agda}) 集合 `a`{.Agda} と論理式 `φ : Formula S 2`{.Agda} に対し、`φ`{.Agda} を環境 `y ∷ x ∷ []`{.Agda} で読む。第一の変数は値 `y`{.Agda}、第二の変数は入力 `x`{.Agda} である。置換公理は、`φ`{.Agda} が `a`{.Agda} の上で関数的であるなら、すなわち `a`{.Agda} の各要素 `x`{.Agda} がちょうど一つの値をもつという真理値が成り立つなら、`a`{.Agda} のある要素と関係 `φ`{.Agda} にある元 `y`{.Agda} のクラスが、ちょうど一つの実現者、すなわち `φ`{.Agda} による `a`{.Agda} の像をもつことを述べる。仮定は一つの真理値であり、像は本章の他の集合と同じくデータとして与えられる。
 <!--/-->
 
 ```agda
@@ -355,17 +385,17 @@ Replacement = (a : S) (φ : Formula S 2)
 ```
 
 <!--en-->
-A proof of replacement in a concrete [model]{.term-ref #model} usually starts from the functional relation as data: for each member `x` of `a`, a contractible type of values. Where unique witnesses can be extracted, the hypothesis of the axiom yields such data, so a proof in this data form proves the axiom.
+How is replacement proved in a concrete [model]{.term-ref #model}? A construction of the image usually needs, for each member `x`{.Agda} of `a`{.Agda}, its value as data: a contractible type of values `Σ[ y ∶ S ] T.⟨ y ∷ x ∷ [] ⊨ φ ⟩`{.Agda}. The hypothesis of the axiom gives only a truth value. Where unique witnesses can be extracted from truth values, that truth value yields the data, and a proof of replacement in the data form proves the axiom.
 
-**Lemma** (`replacement-from-data`{.Agda}) Suppose that the truth-value object over the carrier extracts unique witnesses (`Extracts`{.Agda}) and that equality in the truth values gives paths. Then replacement with the values given as data implies the axiom of replacement.
+**Lemma** (`replacement-from-data`{.Agda}) Suppose that the truth-value object `𝒯 S`{.Agda} extracts unique witnesses, `Extracts (𝒯 S)`{.Agda}, and that the structure's equality gives paths, `T.⟨ x ≈ˢ y ⟩ → x ≡ y`{.Agda}. Then replacement with the values given as data implies `Replacement`{.Agda}.
 <!--zh-->
-在具体[模型]{.term-ref #model}中证明替换，通常从作为数据的函数关系出发：对 `a` 的每个元素 `x`，给出由其值组成的可缩类型。在能提取唯一见证的地方，公理的前提就给出这样的数据，所以以这种数据形式给出的证明就证明了公理。
+在具体[模型]{.term-ref #model}中怎样证明替换？构造像时，通常需要把 `a`{.Agda} 的每个元素 `x`{.Agda} 的值作为数据，即一个由值组成的可缩类型 `Σ[ y ∶ S ] T.⟨ y ∷ x ∷ [] ⊨ φ ⟩`{.Agda}。公理的前提只给出一个真值。在能从真值中提取唯一见证的地方，这个真值就给出所需的数据，于是以数据形式给出的替换证明就证明了公理。
 
-**引理** (`replacement-from-data`{.Agda}) 设载体上的真值对象能提取唯一的见证 (`Extracts`{.Agda})，且真值中的相等给出路径。那么值作为数据给出的替换蕴涵替换公理。
+**引理** (`replacement-from-data`{.Agda}) 设真值对象 `𝒯 S`{.Agda} 能提取唯一的见证，即 `Extracts (𝒯 S)`{.Agda}，且结构中的相等给出路径，即 `T.⟨ x ≈ˢ y ⟩ → x ≡ y`{.Agda}。那么值作为数据给出的替换蕴涵 `Replacement`{.Agda}。
 <!--ja-->
-具体的な[モデル]{.term-ref #model}で置換を証明するときは、たいてい関数的な関係をデータとして出発する。`a` の各要素 `x` に対して、値の可縮な型を与えるのである。一意な証人を取り出せるところでは、公理の仮定がそのようなデータを与えるので、このデータの形での証明が公理を証明する。
+具体的な[モデル]{.term-ref #model}で置換はどう証明するのか。像を構成するには、ふつう `a`{.Agda} の各要素 `x`{.Agda} の値がデータとして必要になる。値の可縮な型 `Σ[ y ∶ S ] T.⟨ y ∷ x ∷ [] ⊨ φ ⟩`{.Agda} である。公理の仮定は真理値しか与えない。真理値から一意な証人を取り出せるところでは、その真理値がデータを与えるので、データの形での置換の証明が公理を証明する。
 
-**補題** (`replacement-from-data`{.Agda}) 台の上の真理値対象が一意な証人を取り出せ (`Extracts`{.Agda})、真理値での相等がパスを与えるとする。このとき、値をデータとして与える置換は置換公理を導く。
+**補題** (`replacement-from-data`{.Agda}) 真理値対象 `𝒯 S`{.Agda} が一意な証人を取り出せ (`Extracts (𝒯 S)`{.Agda})、構造の等号がパスを与える (`T.⟨ x ≈ˢ y ⟩ → x ≡ y`{.Agda}) とする。このとき、値をデータとして与える置換は `Replacement`{.Agda} を導く。
 <!--/-->
 
 ```agda
@@ -377,11 +407,11 @@ replacement-from-data : Extracts (𝒯 S) → ({x y : S} → T.⟨ x ≈ˢ y ⟩
 ```
 
 <!--en-->
-**Proof** Fix `a`{.Agda}, `φ`{.Agda} and the hypothesis `h`{.Agda}, and apply the data form `rep`{.Agda} to them. It remains to give, at each member `x`{.Agda} of `a`{.Agda}, a contractible type of values. Its centre is a value `w`{.Agda}, and every other value `v`{.Agda} equals `w`{.Agda} by `same`{.Agda}; the proofs that they are values are equal because they prove one truth value.
+**Proof** Let `a`{.Agda}, `φ`{.Agda} and the hypothesis `h`{.Agda} be given, and apply the data form `rep`{.Agda} to them. It remains to show, for each member `x`{.Agda} of `a`{.Agda} with membership proof `m`{.Agda}, that the type of values of `x`{.Agda} is contractible; this is `unique`{.Agda}. Its centre is a value `w`{.Agda}, and by a map `same`{.Agda} every value `v`{.Agda} has the same first component as `w`{.Agda}; both are constructed below. The second components agree because they prove the same truth value.
 <!--zh-->
-**证明** 固定 `a`{.Agda}、`φ`{.Agda} 与前提 `h`{.Agda}，把数据形式 `rep`{.Agda} 用于它们。剩下的是在 `a`{.Agda} 的每个元素 `x`{.Agda} 处给出由值组成的可缩类型。它的中心是一个值 `w`{.Agda}，其他每个值 `v`{.Agda} 由 `same`{.Agda} 等于 `w`{.Agda}；说明它们是值的证明相等，因为它们证明的是同一个真值。
+**证明** 给定 `a`{.Agda}、`φ`{.Agda} 与前提 `h`{.Agda}，把数据形式 `rep`{.Agda} 用于它们。接下来要对 `a`{.Agda} 的每个元素 `x`{.Agda} 及其成员关系证明 `m`{.Agda}，证明 `x`{.Agda} 的值组成的类型可缩；这就是 `unique`{.Agda}。它的中心是一个值 `w`{.Agda}；由映射 `same`{.Agda}，每个值 `v`{.Agda} 的第一分量都等于 `w`{.Agda} 的第一分量。`w`{.Agda} 与 `same`{.Agda} 都在下面构造。第二分量相等，因为它们证明的是同一个真值。
 <!--ja-->
-**証明** `a`{.Agda}、`φ`{.Agda}、仮定 `h`{.Agda} を固定し、データの形 `rep`{.Agda} をそれらに適用する。残るのは、`a`{.Agda} の各要素 `x`{.Agda} で値の可縮な型を与えることである。その中心は値 `w`{.Agda} であり、他のどの値 `v`{.Agda} も `same`{.Agda} によって `w`{.Agda} に等しい。それらが値であることの証明は、同じ真理値を証明するので等しい。
+**証明** `a`{.Agda}、`φ`{.Agda}、仮定 `h`{.Agda} が与えられたとし、データの形 `rep`{.Agda} をそれらに適用する。残るのは、`a`{.Agda} の各要素 `x`{.Agda} とその所属の証明 `m`{.Agda} に対し、`x`{.Agda} の値の型が可縮であることを示すことであり、これが `unique`{.Agda} である。その中心は値 `w`{.Agda} であり、写像 `same`{.Agda} により、どの値 `v`{.Agda} も第一成分が `w`{.Agda} の第一成分に等しい。`w`{.Agda} と `same`{.Agda} は以下で構成する。第二成分は同じ真理値の証明なので等しい。
 <!--/-->
 
 ```agda
@@ -393,11 +423,11 @@ replacement-from-data e r rep a φ h = rep a φ unique
 ```
 
 <!--en-->
-At the member `x`{.Agda}, the hypothesis gives `u`{.Agda}, the unique existence of the values of `x`{.Agda}. Its second half, carried to paths by `r`{.Agda}, says that two values are equal in the carrier. With this uniqueness, `e`{.Agda} extracts a value `w`{.Agda} from its first half.
+At the member `x`{.Agda}, the hypothesis `h`{.Agda} gives `u`{.Agda}, a proof that `x`{.Agda} has exactly one value. Its second half says that two values are equal in the structure, and `r`{.Agda} turns this equality into a path; this gives `same`{.Agda}.
 <!--zh-->
-在元素 `x`{.Agda} 处，前提给出 `u`{.Agda}，即 `x`{.Agda} 的值的唯一存在。它的后一半经 `r`{.Agda} 变为路径，说明两个值在载体中相等。有了这个唯一性，`e`{.Agda} 就从它的前一半提取出一个值 `w`{.Agda}。
+在元素 `x`{.Agda} 处，前提 `h`{.Agda} 给出 `u`{.Agda}，即「`x`{.Agda} 恰有一个值」的证明。它的后一半说两个值在结构中相等，`r`{.Agda} 把这个相等变成路径，由此得到 `same`{.Agda}。
 <!--ja-->
-要素 `x`{.Agda} で、仮定は `u`{.Agda}、すなわち `x`{.Agda} の値の一意存在を与える。その後半を `r`{.Agda} でパスに移すと、二つの値が台の中で等しいことがわかる。この一意性とともに、`e`{.Agda} がその前半から値 `w`{.Agda} を取り出す。
+要素 `x`{.Agda} で、仮定 `h`{.Agda} は `u`{.Agda}、すなわち `x`{.Agda} の値がちょうど一つであることの証明を与える。その後半は二つの値が構造の中で等しいことを述べ、`r`{.Agda} がこの等しさをパスに変える。これで `same`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -408,11 +438,11 @@ At the member `x`{.Agda}, the hypothesis gives `u`{.Agda}, the unique existence 
 ```
 
 <!--en-->
-The extracted value is the centre.
+The first half of `u`{.Agda} says that a value exists. Together with the uniqueness `same`{.Agda}, `e`{.Agda} extracts a value `w`{.Agda} as data, and this value is the centre. Thus the type of values of each member is contractible, and the data form gives the axiom.
 <!--zh-->
-提取出的值就是中心。
+`u`{.Agda} 的前一半说值存在。结合唯一性 `same`{.Agda}，`e`{.Agda} 把一个值 `w`{.Agda} 作为数据提取出来，它就是中心。因此每个元素的值组成的类型都可缩，数据形式给出公理。
 <!--ja-->
-取り出した値が中心である。
+`u`{.Agda} の前半は値が存在することを述べる。一意性 `same`{.Agda} とあわせて、`e`{.Agda} が値 `w`{.Agda} をデータとして取り出し、これが中心である。したがって各要素の値の型は可縮であり、データの形から公理が得られる。
 <!--/-->
 
 ```agda
@@ -421,11 +451,11 @@ The extracted value is the centre.
 ```
 
 <!--en-->
-The power set of `a` realizes the class of subsets of `a`, using the derived relation `⊆ˢ` of the previous section.
+**Definition** (`PowerSet`{.Agda}) The power-set axiom says that for a set `a`{.Agda}, the class of its subsets, `x ⊆ˢ a`{.Agda}, has exactly one realizer, the power set of `a`{.Agda}.
 <!--zh-->
-`a` 的幂集实现由 `a` 的子集组成的类，用的是上一节的派生关系 `⊆ˢ`。
+**定义** (`PowerSet`{.Agda}) 幂集公理是说：给定集合 `a`{.Agda}，由它的子集组成的类 `x ⊆ˢ a`{.Agda} 恰有一个实现者，即 `a`{.Agda} 的幂集。
 <!--ja-->
-`a` の冪集合は `a` の部分集合のクラスを実現し、前節の派生関係 `⊆ˢ` を用いる。
+**定義** (`PowerSet`{.Agda}) 冪集合の公理は、集合 `a`{.Agda} に対し、その部分集合のクラス `x ⊆ˢ a`{.Agda} が、ちょうど一つの実現者、すなわち `a`{.Agda} の冪集合をもつことを述べる。
 <!--/-->
 
 ```agda
@@ -436,23 +466,27 @@ PowerSet = (a : S) → isContr (SetOf (λ x → x ⊆ˢ a))
 <!--en-->
 ## Infinity
 
-One axiom remains, the one that forces a genuinely infinite set into existence. The **[numerals]{.term-intro #numeral}** are the von Neumann naturals: `∅`, `∅ ⁺`, `(∅ ⁺) ⁺`, and so on. The axiom is stated about a chain `numeral : ℕ → S` given as data. The record will take the chain as a field, pinned down by two propositional equations phrased in raw membership and equality: the zeroth numeral has no members, and the members of a successor numeral are exactly the previous numeral and its members. By extensionality the two equations yield precisely `numeral zero ≡ ∅` and `numeral (suc n) ≡ numeral n ⁺`, so this is exactly as strong as defining the chain outright. What is gained is latitude: the equations never mention the empty set that the record derives, so a concrete [model]{.term-ref #model} may present the chain in whatever form is most convenient to compute with on its carrier and discharge them without ever unfolding the description operator.
+The axioms so far build sets from given ones. The axiom of infinity asserts a set of all natural numbers. In set theory the natural numbers are the von Neumann naturals: zero is the empty set, and the successor of a number has as members that number and its members. The sets of a structure that play these roles are called [numerals]{.term-intro #numeral}.
+
+The numerals could be defined from the empty set, pairing and union of a [model]{.term-ref #model}, but then every fact about them would require unfolding `℩`{.Agda}. Instead, the axiom takes a sequence `numeral : ℕ → S`{.Agda} as data, fixed by two conditions stated with membership and equality alone, so that each structure can supply its numerals in the form that suits its carrier. By induction on `n`{.Agda} and extensionality, two sequences satisfying both conditions agree. The three types below take the sequence as an argument named `numeral`{.Agda}, like the field of the same name below.
+
+**Definition** (`NumeralZero`{.Agda}) The zeroth numeral has no members: a proof that some `z`{.Agda} belongs to it yields an element of the empty type `⊥₀`{.Agda}.
 <!--zh-->
 ## 无穷
 
-只剩无穷公理，它要求一个真正无穷的集合存在。**[数码]{.term-intro #numeral}**是冯·诺伊曼自然数：`∅`、`∅ ⁺`、`(∅ ⁺) ⁺`，如此继续。这条公理针对作为数据给出的数码链 `numeral : ℕ → S` 陈述。record 将把数码链作为字段，并用两条以裸元素与裸等词表述的命题方程确定它：第零个数码没有元素，后继数码的元素恰是前一个数码及其元素。由外延公理，这两条方程分别给出 `numeral zero ≡ ∅` 与 `numeral (suc n) ≡ numeral n ⁺`，所以其强度与直接定义数码链相同。方程不提及 record 派生出的空集，因此具体[模型]{.term-ref #model}可以采用最便于载体计算的数码链定义，并在证明方程时避免展开摹状词算子。
+到目前为止的公理都由给定的集合构造集合。无穷公理断言所有自然数组成的集合存在。在集合论中，自然数是冯·诺伊曼自然数：零是空集，一个数的后继以这个数及其元素为元素。结构中扮演这些角色的集合称为[数码]{.term-intro #numeral}。
+
+数码可以由[模型]{.term-ref #model}的空集、配对与并来定义，但那样一来，关于它们的每个事实都要展开 `℩`{.Agda} 才能证明。因此，公理把序列 `numeral : ℕ → S`{.Agda} 作为数据，并用两条只涉及成员关系与相等的条件确定它；这样，每个结构都可以用最适合其载体的形式提供数码。对 `n`{.Agda} 归纳并利用外延公理，可知满足这两个条件的两个序列相等。下面三个类型都以这个序列为参数，并像下文的同名字段那样把它命名为 `numeral`{.Agda}。
+
+**定义** (`NumeralZero`{.Agda}) 第零个数码没有元素：任何 `z`{.Agda} 属于它的证明都给出空类型 `⊥₀`{.Agda} 的元素。
 <!--ja-->
 ## 無限
 
-残る公理は一つ、真に無限な集合の存在を強制するものである。**[数項]{.term-intro #numeral}**とはフォン・ノイマンの自然数、すなわち `∅`、`∅ ⁺`、`(∅ ⁺) ⁺`、… のことである。この公理は、データとして与えられた列 `numeral : ℕ → S` について述べられる。record はこの列をフィールドとして受け取り、生の所属と等号で述べた二つの命題的等式で固定する。第零の数項は要素をひとつももたず、後者の数項の要素はちょうど直前の数項とその要素である。外延性により、この二つの等式からそれぞれ `numeral zero ≡ ∅` と `numeral (suc n) ≡ numeral n ⁺` が正確に得られるので、列を直接定義するのとちょうど同じ強さである。得られるのは自由度である。等式は record が導く空集合をまったく言及しないため、具体的な[モデル]{.term-ref #model}は台の上で計算に最も都合のよい形で列を提示し、確定記述の演算子を一切展開せずに等式を満たせる。
-<!--/-->
+ここまでの公理は、与えられた集合から集合を作る。無限公理は、すべての自然数からなる集合の存在を主張する。集合論では自然数はフォン・ノイマンの自然数である。零は空集合であり、ある数の次の数は、その数とその要素を要素とする。構造の中でこれらの役割を果たす集合を[数項]{.term-intro #numeral}と呼ぶ。
 
-<!--en-->
-The three types of this section take the chain as their argument, named `numeral` as the field will be, so each reads exactly as it will inside the record. Indexing by the host's natural numbers is explicit data. The zero case `NumeralZero`{.Agda} is a negative condition: any inhabitant `z` of the Type-valued membership `z ∈ˢ numeral zero` yields a contradiction, witnessed in the empty host type `⊥₀`. Note the reading: `∈ˢ` returns a truth value in `Ω`, `T.⟨_⟩` takes its underlying type, and from an inhabitant of that type the condition derives absurdity. This says the zeroth numeral has no members, without mentioning the derived empty set.
-<!--zh-->
-本节的三个类型都以数码链为参数，并像字段那样把它命名为 `numeral`，所以每个类型读起来都与它在 record 中的样子完全一样。用宿主自然数作索引是显式数据。零的情形 `NumeralZero`{.Agda} 是否定条件：`z ∈ˢ numeral zero` 这个 Type 值成员关系的任何居民都导出矛盾，见证落在空宿主类型 `⊥₀` 中。注意读法：`∈ˢ` 返回 `Ω` 中的真值，`T.⟨_⟩` 取其底层类型，从该类型的居民出发，条件导出荒谬。这说明第零个数码没有元素，却完全未提及派生的空集。
-<!--ja-->
-この節の三つの型は列を引数にとり、フィールドと同じく `numeral` と名づけるので、どれも record の中に置かれたときとまったく同じに読める。ホストの自然数による添字付けは明示的なデータである。零の場合 `NumeralZero`{.Agda} は否定の条件である。Type 値の所属 `z ∈ˢ numeral zero` の任意の inhabitant は矛盾を導き、その証拠は空のホスト型 `⊥₀` に落ちる。読み方に注意してほしい。`∈ˢ` は `Ω` の真理値を返し、`T.⟨_⟩` がその基礎型を取り、その型の inhabitant から条件は荒謬を導く。これは第零の数項が要素をもたないことを述べるものであり、派生した空集合には一言も触れない。
+数項は[モデル]{.term-ref #model}の空集合、対、和集合から定義することもできるが、そうすると数項についての事実を示すたびに `℩`{.Agda} を展開しなければならない。そこで公理は列 `numeral : ℕ → S`{.Agda} をデータとして受け取り、所属と等号だけで述べた二つの条件でそれを定める。こうすれば、各構造は台に合った形で数項を与えられる。`n`{.Agda} についての帰納法と外延性により、二つの条件を満たす二つの列は一致する。以下の三つの型はこの列を引数にとり、後に出てくる同名のフィールドと同じく `numeral`{.Agda} と名づける。
+
+**定義** (`NumeralZero`{.Agda}) 第零の数項は要素をもたない。ある `z`{.Agda} がそれに属することの証明からは、空の型 `⊥₀`{.Agda} の元が得られる。
 <!--/-->
 
 ```agda
@@ -461,11 +495,11 @@ NumeralZero numeral = (z : S) → T.⟨ z ∈ˢ numeral zero ⟩ → ⊥₀
 ```
 
 <!--en-->
-The successor case `NumeralSuc`{.Agda} is a pair of implications between underlying types of truth values. The first says a member `z` of `numeral (suc n)` is a member of `numeral n` or structurally equal to it, the disjunction being `T.∨`{.Agda} of the truth values; the second says every such member of the previous numeral, or thing equal to it, is a member of the successor. Together the two directions say the members of a successor numeral are exactly the previous numeral together with its members, which is exactly the von Neumann step, stated only with `∈ˢ` and `≈ˢ`.
+**Definition** (`NumeralSuc`{.Agda}) For every `n`{.Agda}, the members of `numeral (suc n)`{.Agda} are exactly the members of `numeral n`{.Agda} and the elements equal to `numeral n`{.Agda} in the structure. The two directions are maps between underlying types: membership in `numeral (suc n)`{.Agda} gives the disjunction `(z ∈ˢ numeral n) T.∨ (z ≈ˢ numeral n)`{.Agda}, and conversely.
 <!--zh-->
-后继情形 `NumeralSuc`{.Agda} 是一对蕴涵，两端都是真值的底层类型。第一条说 `numeral (suc n)` 的元素 `z` 属于 `numeral n` 或与之结构相等，析取使用真值的 `T.∨`{.Agda}；第二条说前一个数码的每个这样的元素、以及与之相等者，都属于后继。两个方向合起来说：后继数码的元素恰是前一个数码连同其元素，这正是冯·诺伊曼步骤，仅用 `∈ˢ` 与 `≈ˢ` 陈述。
+**定义** (`NumeralSuc`{.Agda}) 对每个 `n`{.Agda}，`numeral (suc n)`{.Agda} 的元素恰是 `numeral n`{.Agda} 的元素，以及在结构中等于 `numeral n`{.Agda} 的元素。两个方向都是底层类型之间的映射：属于 `numeral (suc n)`{.Agda} 给出析取 `(z ∈ˢ numeral n) T.∨ (z ≈ˢ numeral n)`{.Agda}，反之亦然。
 <!--ja-->
-後者の場合 `NumeralSuc`{.Agda} は二つの含意の組で、どちらも真理値の基礎型の間の含意である。第一は、`numeral (suc n)` の要素 `z` が `numeral n` の要素であるか、それと構造的に等しいことを述べ、選言には真理値の `T.∨`{.Agda} を用いる。第二は、直前の数項のそのような要素、およびそれと等しいものが、後者の要素であることを述べる。両方向を合わせると、後者の数項の要素はちょうど直前の数項とその要素であり、これがまさにフォン・ノイマンの一歩で、`∈ˢ` と `≈ˢ` だけで述べられている。
+**定義** (`NumeralSuc`{.Agda}) すべての `n`{.Agda} について、`numeral (suc n)`{.Agda} の要素はちょうど、`numeral n`{.Agda} の要素と、構造の中で `numeral n`{.Agda} に等しい元である。二つの向きはどちらも基礎型の間の写像である。`numeral (suc n)`{.Agda} への所属から選言 `(z ∈ˢ numeral n) T.∨ (z ≈ˢ numeral n)`{.Agda} が得られ、逆も成り立つ。
 <!--/-->
 
 ```agda
@@ -476,11 +510,11 @@ NumeralSuc numeral = (n : ℕ) (z : S)
 ```
 
 <!--en-->
-The **axiom of infinity** `Infinity`{.Agda} says that the class of objects *equal to some numeral* is a set. The class is an existential over the natural numbers, not over the carrier, so it uses the truth-value object of `𝒯` over the natural numbers: `N.∃[ f ]` takes the existential of the family of truth values `x ≈ˢ numeral (lower n)`. The family `𝒯` gives objects over carriers in `Type (ℓ-suc ℓ)`, but `ℕ` lives at `Type ℓ-zero`; `Lift {ℓ-zero} {ℓ-suc ℓ} ℕ` raises it to the level of the carrier, and `lower` recovers the plain index to feed to `numeral`. This is a level adjustment, not a mathematical change: the lifted type carries exactly the same elements. Since the class is exactly the class of numerals, the set that the axiom provides is characterized in both directions: every numeral belongs to it, and every member is equal to a numeral.
+**Definition** (`Infinity`{.Agda}) The axiom of infinity says that the class of elements equal to some numeral, `N.∃[ (λ n → x ≈ˢ numeral (lower n)) ]`{.Agda}, has exactly one realizer, whose members are exactly the elements equal in the structure to some numeral. The existential ranges over the natural numbers, so it uses the truth-value object `N`{.Agda}. The family `𝒯`{.Agda} gives objects over types in `Type (ℓ-suc ℓ)`{.Agda}, so `N`{.Agda} is the object over `Lift ℕ`{.Agda}, and `lower n`{.Agda} recovers the natural number.
 <!--zh-->
-**无穷公理** `Infinity`{.Agda} 说：由**与某个数码相等**的对象组成的类是集合。这个类是对自然数而非对载体的存在量化，所以用到 `𝒯` 在自然数上的真值对象：`N.∃[ f ]` 取真值族 `x ≈ˢ numeral (lower n)` 的存在量化。族 `𝒯` 给出的是 `Type (ℓ-suc ℓ)` 中载体上的对象，而 `ℕ` 住在 `Type ℓ-zero`；`Lift {ℓ-zero} {ℓ-suc ℓ} ℕ` 把它提升到载体的等级，`lower` 取回普通索引交给 `numeral`。这是等级的调整，不是数学内容的改变：被提升的类型恰有同样的元素。由于这个类恰是数码组成的类，公理提供的集合得到双向刻画：每个数码都属于它，而它的每个元素都与某个数码相等。
+**定义** (`Infinity`{.Agda}) 无穷公理是说：由等于某个数码的元素组成的类 `N.∃[ (λ n → x ≈ˢ numeral (lower n)) ]`{.Agda} 恰有一个实现者，其元素恰是在结构中等于某个数码的元素。这里的存在量化遍历自然数，所以用的是真值对象 `N`{.Agda}。族 `𝒯`{.Agda} 给出的是 `Type (ℓ-suc ℓ)`{.Agda} 中类型上的对象，所以 `N`{.Agda} 是 `Lift ℕ`{.Agda} 上的对象，`lower n`{.Agda} 再取回自然数。
 <!--ja-->
-**無限公理** `Infinity`{.Agda} は、**ある数項と等しい**対象からなるクラスが集合であると述べる。このクラスは台ではなく自然数の上の存在量化なので、`𝒯` の自然数の上の真理値対象を使う。`N.∃[ f ]` は真理値の族 `x ≈ˢ numeral (lower n)` の存在量化を取る。族 `𝒯` が与えるのは `Type (ℓ-suc ℓ)` の台の上の対象であるが、`ℕ` は `Type ℓ-zero` に住む。そこで `Lift {ℓ-zero} {ℓ-suc ℓ} ℕ` が台のレベルへ持ち上げ、`lower` が普通の添字を取り戻して `numeral` に渡す。これは宇宙レベルの調整であって数学的な変更ではない。lift された型はまったく同じ要素を持つ。このクラスはちょうど数項のクラスなので、公理が与える集合は双方向に特徴づけられる。すべての数項がそこに属し、そのすべての要素はある数項と等しい。
+**定義** (`Infinity`{.Agda}) 無限公理は、ある数項に等しい元のクラス `N.∃[ (λ n → x ≈ˢ numeral (lower n)) ]`{.Agda} が、ちょうど一つの実現者をもつことを述べる。その要素はちょうど、構造の中である数項に等しい元である。存在量化は自然数にわたるので、真理値対象 `N`{.Agda} を使う。族 `𝒯`{.Agda} が与えるのは `Type (ℓ-suc ℓ)`{.Agda} の型の上の対象なので、`N`{.Agda} は `Lift ℕ`{.Agda} の上の対象であり、`lower n`{.Agda} が自然数を取り戻す。
 <!--/-->
 
 ```agda
@@ -489,17 +523,23 @@ Infinity numeral = isContr (SetOf (λ x → N.∃[ (λ n → x ≈ˢ numeral (lo
 ```
 
 <!--en-->
-## The axioms, as a record
+## [Models]{.term-intro #model} of ZF
 
-A [model]{.term-intro #model} of ZF is a record whose fields supply the named axioms. It lives in `Type (ℓ-suc (ℓ-suc ℓ))` because the axioms quantify over all of `S`. The record states nothing new: each field has the type of the axiom it supplies, so the record reads as the list of the axioms just stated. The list opens with extensionality, foundation and the empty set.
+A structure, read through a family of truth-value objects, together with a proof of every axiom of ZF is called a model of ZF.
+
+**Definition** (`isZFModel`{.Agda}) The record type `isZFModel`{.Agda} has one field for each axiom of ZF, and the type of each field is the named axiom it supplies. The fields begin with extensionality, foundation and the empty set.
 <!--zh-->
-## 公理，作为 record
+## ZF 的[模型]{.term-intro #model}
 
-ZF [模型]{.term-intro #model}是一个 record，其字段提供这些具名公理。由于公理量化了整个 `S`，它住在 `Type (ℓ-suc (ℓ-suc ℓ))`。这个 record 不陈述任何新内容：每个字段的类型就是它所提供的公理，所以 record 读起来就是刚才陈述的公理清单。清单以外延性、基础公理与空集开头。
+结构经一族真值对象来读，再配上 ZF 每条公理的证明，就称为 ZF 的模型。
+
+**定义** (`isZFModel`{.Agda}) 记录类型 `isZFModel`{.Agda} 为 ZF 的每条公理设一个字段，字段的类型就是它所提供的具名公理。最前面的字段是外延公理、基础公理与空集。
 <!--ja-->
-## record としての ZF 公理
+## ZF の[モデル]{.term-intro #model}
 
-ZF の[モデル]{.term-intro #model}とは、名前つきの公理をフィールドが与える record である。公理は `S` 全体を量化するので、この record は `Type (ℓ-suc (ℓ-suc ℓ))` に住む。この record は新しいことを何も述べない。各フィールドの型はそれが与える公理そのものであり、record はいま述べた公理のリストとして読める。リストは外延性、基礎の公理、空集合から始まる。
+一族の真理値対象を通して読む構造に、ZF のすべての公理の証明を合わせたものを、ZF のモデルと呼ぶ。
+
+**定義** (`isZFModel`{.Agda}) レコード型 `isZFModel`{.Agda} は ZF の公理ごとにフィールドを一つもち、各フィールドの型はそれが与える名前つきの公理である。最初のフィールドは外延性公理、基礎の公理、空集合である。
 <!--/-->
 
 ```agda
@@ -511,11 +551,11 @@ record isZFModel : Type (ℓ-suc (ℓ-suc ℓ)) where
 ```
 
 <!--en-->
-The axioms that build sets from given ones follow: pairing, union, the two formula schemas of separation and replacement, and the power set.
+Pairing, union, the two schemas and the power set follow.
 <!--zh-->
-接着是由给定集合构造集合的公理：配对、并、分离与替换这两条公式模式，以及幂集。
+接着是配对、并、两条公理模式与幂集。
 <!--ja-->
-続いて、与えられた集合から集合を作る公理が並ぶ。対、和集合、分出と置換という二つの論理式のスキーマ、そして冪集合である。
+続いて、対、和集合、二つの公理図式、冪集合が並ぶ。
 <!--/-->
 
 ```agda
@@ -527,11 +567,11 @@ The axioms that build sets from given ones follow: pairing, union, the two formu
 ```
 
 <!--en-->
-Infinity closes the list. The chain of numerals is a field of its own, and the types of the last three fields take it as their argument. A field of a record may depend on earlier fields, so the two equations and the axiom of infinity speak about the chain that this very model supplies.
+Infinity closes the record. The sequence of numerals is a field of its own, and since a later field may depend on earlier ones, the two conditions and the axiom of infinity concern the numerals of this model.
 <!--zh-->
-无穷公理结束这份清单。数码链本身是一个字段，最后三个字段的类型都以它为参数。record 的字段可以依赖较早的字段，所以两条方程与无穷公理谈论的正是这个模型自己提供的数码链。
+无穷公理结束这个记录类型。数码序列本身是一个字段；由于后面的字段可以依赖前面的字段，两个条件与无穷公理谈论的正是这个模型的数码。
 <!--ja-->
-無限公理がリストを締めくくる。数項の列はそれ自身一つのフィールドであり、最後の三つのフィールドの型はそれを引数にとる。record のフィールドは前のフィールドに依存できるので、二つの等式と無限公理は、このモデル自身が与える列について語る。
+無限公理がレコードを締めくくる。数項の列はそれ自身一つのフィールドであり、後のフィールドは前のフィールドに依存できるので、二つの条件と無限公理はこのモデルの数項について述べる。
 <!--/-->
 
 ```agda
@@ -542,37 +582,35 @@ Infinity closes the list. The chain of numerals is a field of its own, and the t
 ```
 
 <!--en-->
-## Why foundation lives at the meta level
+## Operations of a model
 
-Every other axiom speaks either the object language or plain membership; foundation alone reaches for a notion of well-foundedness of the host, the type `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`. The classical reason is that **no first-order sentence expresses external well-foundedness**: by the **compactness theorem** of classical model theory, any sentence true in exactly the well-founded structures would also hold in a structure carrying an infinite descending ∈-chain, since every finite fragment of the extended theory (a fresh constant chain $a_{n+1} \in a_n$) holds in some structure. The book tells this argument but does not depend on it, and compactness is not developed here. The practical reason, visible in the type `WellFounded♯` itself, is what this interface buys. Its accessibility type `Acc♯` is ordinary accessibility that is also closed under gluing along irrefutable propositions at level `ℓ`, and ordinary accessibility maps into it (`fromAcc`). Well-foundedness as explicit data then supports induction along membership into null propositions, recursion into families of sheaves, and `no-descent`, which says that no function `f : ℕ → S` has `f (suc n) ∈ᵗ f n` for every `n`, so the host sees no infinite descending chain. What is surrendered is twofold: induction and recursion are restricted to null propositions and sheaves rather than arbitrary targets, and the condition is still not visible to first-order formulas; this chapter makes no claim about how much that matters beyond what is proved below.
+Inside the record, `℩`{.Agda} turns each existence axiom into an operation, and `℩-spec`{.Agda} gives its specification. We define the empty set, pairs, unions and binary union, separation, power sets, the set of numerals and, from separation, binary intersection.
 
-## The derived operations
+**Construction** (`∅`{.Agda} `pair`{.Agda} `pair-spec`{.Agda})
 
-Now `℩` turns each unique existence into an operation, and `℩-spec`{.Agda} turns it into its specification; every specification below is literally one projection. The union of a pair gives binary union, and binary union gives the **successor** `a ⁺ = a ∪ {a}` (the pair of `a` with itself is the [singleton]{.term-ref #singleton}): this is von Neumann's step from one set to the next, the step that the equations of the numeral chain describe.
+- `∅`{.Agda} is `℩ hasEmpty`{.Agda}.
+- `pair`{.Agda} takes `a`{.Agda} and `b`{.Agda} to `℩ (hasPair a b)`{.Agda}.
+- `pair-spec`{.Agda} says that `pair a b`{.Agda} realizes the class `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}.
 <!--zh-->
-## 基础公理为何置于元层面
+## 模型的运算
 
-其余公理说的要么是对象语言，要么是单纯的成员关系；唯独基础公理要借助宿主的良基概念，即类型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ`。经典理由是：**没有任何一阶句子能表达外部良基性**。由经典模型论的**紧致性定理**，一个恰好在良基结构中成立的句子，也会在带有无穷下降 ∈-链的结构中成立，因为扩充理论 (新常元链 $a_{n+1} \in a_n$) 的每个有限片段都在某个结构中成立。本书讲述这个论证但不依赖它，紧致性也不在本书展开。实践理由直接写在类型 `WellFounded♯` 里。它所用的可及性 `Acc♯` 是通常的可及性，外加对沿等级 `ℓ` 上不可反驳命题的粘合封闭，而通常的可及性可以映入其中 (`fromAcc`)。良基性作为显式数据，支持沿成员关系向零化命题的归纳、向[层]{.term-ref #sheaf}族的递归，以及 `no-descent`：不存在对每个 `n` 都满足 `f (suc n) ∈ᵗ f n` 的函数 `f : ℕ → S`，即宿主看不到无穷下降链。付出的代价有两处：归纳与递归只能以零化命题和[层]{.term-ref #sheaf}为目标，而不能以任意类型为目标；这个条件仍不被一阶公式看见。除了下文证明的内容之外，本章不对这损失有多大作任何断言。
+在记录类型内部，`℩`{.Agda} 把每条存在性公理变成一个运算，`℩-spec`{.Agda} 给出它的规格。我们依次定义空集、配对、并与二元并、分离、幂集、数码的集合，最后由分离定义二元交。
 
-## 派生运算
+**构造** (`∅`{.Agda} `pair`{.Agda} `pair-spec`{.Agda})
 
-现在用 `℩` 把每个唯一存在实现为运算，并用 `℩-spec`{.Agda} 给出规格；下面每条规格都是一次投影。配对之并给出二元并，二元并又给出**后继** `a ⁺ = a ∪ {a}` (`a` 与自身的配对即[单元素集]{.term-ref #singleton})：这是从一个集合到下一个集合的冯·诺伊曼后继步骤，也是数码链的方程所描述的那一步。
+- `∅`{.Agda} 是 `℩ hasEmpty`{.Agda}。
+- `pair`{.Agda} 把 `a`{.Agda} 与 `b`{.Agda} 映到 `℩ (hasPair a b)`{.Agda}。
+- `pair-spec`{.Agda} 说 `pair a b`{.Agda} 实现类 `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda}。
 <!--ja-->
-## 基礎の公理をメタレベルに置く理由
+## モデルの演算
 
-他の公理はいずれも対象言語か単純な所属で語るが、基礎の公理だけはホストの整礎性の概念、すなわち型 `Sheafified.WellFounded♯ _∈ᵗ_ ℓ` に頼る。古典的な理由は、**外部の整礎性を表現する一階の文は存在しない**ことである。古典的モデル理論の**コンパクト性定理**により、ちょうど整礎な構造で成り立つ文は、無限降下の ∈-列をもつ構造でも成り立つ。拡張された理論 (新しい定数の列 $a_{n+1} \in a_n$) の各有限断片はそれぞれある構造で成り立つからである。本書はこの議論を語るが、これに依存せず、コンパクト性も展開しない。実用的な理由は型 `WellFounded♯` そのものに見える。そこで使う到達可能性 `Acc♯` は、通常の到達可能性に、レベル `ℓ` の反論不能な命題に沿った貼り合わせへの閉性を加えたものであり、通常の到達可能性はそこへ写せる (`fromAcc`)。整礎性を明示的なデータとして持てば、所属に沿った零化命題への帰納、層の族への再帰、そして `no-descent` が使える。`no-descent` は、すべての `n` について `f (suc n) ∈ᵗ f n` となる関数 `f : ℕ → S` が存在しないことを述べ、ホストからは無限降下列が見えない。代償は二つある。帰納と再帰の行き先が任意の型ではなく零化命題と層に限られること、そしてこの条件が一階の論理式からは見えないままであることである。その損失がどの程度重要かについて、本章は以下で証明する範囲を超えて何も主張しない。
+レコードの中では、`℩`{.Agda} が存在の公理をそれぞれ演算に変え、`℩-spec`{.Agda} がその仕様を与える。空集合、対、和集合と二項の和集合、分出、冪集合、数項の集合を定め、最後に分出から二項の共通部分を定める。
 
-## 公理から得られる演算
+**構成** (`∅`{.Agda} `pair`{.Agda} `pair-spec`{.Agda})
 
-いまや `℩` がそれぞれの一意存在を演算に変え、`℩-spec`{.Agda} がそれを仕様に変える。以下の仕様はすべて文字通り一つの射影である。対の和集合が二項の和集合を与え、二項の和集合から**後者** `a ⁺ = a ∪ {a}` が得られる (`a` と自分自身の対が[一元集合]{.term-ref #singleton}である)。これは一つの集合から次の集合へ進むフォン・ノイマンの一歩であり、数項の列の等式が記述する一歩である。
-<!--/-->
-
-<!--en-->
-Inside the record, each field becomes an operation by applying `℩` to it. The empty set is `℩ hasEmpty`, and the pairing operation `pair a b` applies `℩` to the pairing certificate at the specific `a` and `b`. Each such application is justified because the fields provide `isContr (SetOf _)`, which is precisely the input type of `℩`. The specification `pair-spec` is not a new proof at all: it quotes `℩-spec` at the same field, and its statement is exactly the realization assertion, that `x ∈ˢ pair a b` equals the disjunction `(x ≈ˢ a) T.∨ (x ≈ˢ b)` for every `x`.
-<!--zh-->
-在 record 内部，每个字段通过应用 `℩` 变成运算。空集就是 `℩ hasEmpty`，配对运算 `pair a b` 把 `℩` 用于特定 `a`、`b` 处的配对证书。每个应用都是合法的，因为字段提供 `isContr (SetOf _)`，恰是 `℩` 的输入类型。规格 `pair-spec` 完全不是新证明：它在同一字段上引用 `℩-spec`，其陈述恰是实现断言，即对每个 `x`，`x ∈ˢ pair a b` 等于析取 `(x ≈ˢ a) T.∨ (x ≈ˢ b)`。
-<!--ja-->
-record の中では、各フィールドに `℩` を適用することで演算が得られる。空集合は `℩ hasEmpty` であり、対の演算 `pair a b` は、具体的な `a` と `b` における対の証拠に `℩` を適用する。どの適用も正当である。フィールドが `isContr (SetOf _)` を提供し、それがちょうど `℩` の入力型だからである。仕様 `pair-spec` はまったく新しい証明ではなく、同じフィールドで `℩-spec` を引用したものである。その主張は実現の主張そのまま、すなわちすべての `x` について `x ∈ˢ pair a b` が選言 `(x ≈ˢ a) T.∨ (x ≈ˢ b)` に等しいことである。
+- `∅`{.Agda} は `℩ hasEmpty`{.Agda} である。
+- `pair`{.Agda} は `a`{.Agda} と `b`{.Agda} を `℩ (hasPair a b)`{.Agda} に写す。
+- `pair-spec`{.Agda} は、`pair a b`{.Agda} がクラス `(x ≈ˢ a) T.∨ (x ≈ˢ b)`{.Agda} を実現することを述べる。
 <!--/-->
 
 ```agda
@@ -586,11 +624,26 @@ record の中では、各フィールドに `℩` を適用することで演算
 ```
 
 <!--en-->
-The union operation `⋃ a` extracts the union certificate of `a`, and binary union is defined from it: `a ∪ b` is the union of the pair `pair a b`, which is exactly the set whose members are the members of `a` together with the members of `b`. No separate axiom is spent on binary union; it is a composite of pairing and union. Note the definition's direction: `∪` is built from `⋃` applied to a pair, not the reverse.
+The specification of the pair is `℩-spec`{.Agda} at the same field. Binary union needs no axiom of its own: it is the union of a pair.
+
+**Construction** (`⋃`{.Agda} `_∪_`{.Agda})
+
+- `⋃`{.Agda} takes `a`{.Agda} to `℩ (hasUnion a)`{.Agda}.
+- `_∪_`{.Agda} takes `a`{.Agda} and `b`{.Agda} to `⋃ (pair a b)`{.Agda}.
 <!--zh-->
-并运算 `⋃ a` 提取 `a` 的并证书，而二元并由它定义：`a ∪ b` 是配对 `pair a b` 的并，恰是「元素为 `a` 的元素与 `b` 的元素之全体」的集合。二元并不另外花费公理，它是配对与并的复合。注意定义的方向：`∪` 是由 `⋃` 作用于配对而构造，而不是相反。
+配对的规格就是同一字段处的 `℩-spec`{.Agda}。二元并不需要单独的公理：它是一个配对的并。
+
+**构造** (`⋃`{.Agda} `_∪_`{.Agda})
+
+- `⋃`{.Agda} 把 `a`{.Agda} 映到 `℩ (hasUnion a)`{.Agda}。
+- `_∪_`{.Agda} 把 `a`{.Agda} 与 `b`{.Agda} 映到 `⋃ (pair a b)`{.Agda}。
 <!--ja-->
-和集合の演算 `⋃ a` は `a` の和の証拠を取り出し、二項の和集合はそれから定義される。`a ∪ b` は対 `pair a b` の和集合であり、その要素は `a` の要素と `b` の要素の全体にほかならない。二項の和集合に別の公理は使わず、対と和の合成として得られる。定義の向きに注意してほしい。`∪` は対に `⋃` を適用して作られるのであり、その逆ではない。
+対の仕様は、同じフィールドでの `℩-spec`{.Agda} である。二項の和集合に専用の公理は要らない。それは対の和集合である。
+
+**構成** (`⋃`{.Agda} `_∪_`{.Agda})
+
+- `⋃`{.Agda} は `a`{.Agda} を `℩ (hasUnion a)`{.Agda} に写す。
+- `_∪_`{.Agda} は `a`{.Agda} と `b`{.Agda} を `⋃ (pair a b)`{.Agda} に写す。
 <!--/-->
 
 ```agda
@@ -604,11 +657,20 @@ The union operation `⋃ a` extracts the union certificate of `a`, and binary un
 ```
 
 <!--en-->
-Separation becomes an operation in the formula itself: `separate a φ` applies `℩` to the separation certificate at `a` and the formula `φ`, so the resulting set depends on a piece of object-language syntax. Its specification again quotes `℩-spec` verbatim, giving `x ∈ˢ separate a φ ≡ (x ∈ˢ a) T.∧ ((x ∷ []) ⊨ φ)` for every `x`: membership combines belonging to `a` with satisfying `φ`.
+**Construction** (`separate`{.Agda} `separate-spec`{.Agda})
+
+- `separate`{.Agda} takes `a`{.Agda} and a formula `φ`{.Agda} of the object language to `℩ (hasSeparation a φ)`{.Agda}.
+- `separate-spec`{.Agda} says that `x ∈ˢ separate a φ`{.Agda} equals `(x ∈ˢ a) T.∧ (x ∷ [] ⊨ φ)`{.Agda} for every `x`{.Agda}.
 <!--zh-->
-分离成为以公式为参数的运算：`separate a φ` 把 `℩` 用于 `a` 与公式 `φ` 处的分离证书，因此所得集合依赖一段对象语言语法。其规格同样逐字引用 `℩-spec`，给出对每个 `x` 的 `x ∈ˢ separate a φ ≡ (x ∈ˢ a) T.∧ ((x ∷ []) ⊨ φ)`：成员关系由「属于 `a`」与「满足 `φ`」合成。
+**构造** (`separate`{.Agda} `separate-spec`{.Agda})
+
+- `separate`{.Agda} 把 `a`{.Agda} 与对象语言的公式 `φ`{.Agda} 映到 `℩ (hasSeparation a φ)`{.Agda}。
+- `separate-spec`{.Agda} 说：对每个 `x`{.Agda}，`x ∈ˢ separate a φ`{.Agda} 等于 `(x ∈ˢ a) T.∧ (x ∷ [] ⊨ φ)`{.Agda}。
 <!--ja-->
-分出は、論理式そのものを引数とする演算になる。`separate a φ` は `a` と論理式 `φ` における分出の証拠に `℩` を適用するので、得られる集合は対象言語の構文の一部に依存する。その仕様もやはり `℩-spec` をそのまま引用し、すべての `x` について `x ∈ˢ separate a φ ≡ (x ∈ˢ a) T.∧ ((x ∷ []) ⊨ φ)` を与える。所属とは、`a` への属することと `φ` の充足の連言である。
+**構成** (`separate`{.Agda} `separate-spec`{.Agda})
+
+- `separate`{.Agda} は `a`{.Agda} と対象言語の論理式 `φ`{.Agda} を `℩ (hasSeparation a φ)`{.Agda} に写す。
+- `separate-spec`{.Agda} は、すべての `x`{.Agda} について `x ∈ˢ separate a φ`{.Agda} が `(x ∈ˢ a) T.∧ (x ∷ [] ⊨ φ)`{.Agda} に等しいことを述べる。
 <!--/-->
 
 ```agda
@@ -620,11 +682,11 @@ Separation becomes an operation in the formula itself: `separate a φ` applies `
 ```
 
 <!--en-->
-The power set operation `𝒫 a` extracts the power set certificate of `a`. Read off through the class it realizes, its members are exactly the subsets of `a`, in the sense of the relation `⊆ˢ` between sets.
+**Construction** (`𝒫`{.Agda}) The power set `𝒫 a`{.Agda} is `℩ (hasPower a)`{.Agda}; by `℩-spec`{.Agda}, membership in it is the truth value `x ⊆ˢ a`{.Agda}.
 <!--zh-->
-幂集运算 `𝒫 a` 提取 `a` 的幂集证书。经由它实现的类读出，其元素恰是 `a` 的子集，这里的子集按集合之间的关系 `⊆ˢ` 理解。
+**构造** (`𝒫`{.Agda}) 幂集 `𝒫 a`{.Agda} 是 `℩ (hasPower a)`{.Agda}；由 `℩-spec`{.Agda}，属于它的成员关系就是真值 `x ⊆ˢ a`{.Agda}。
 <!--ja-->
-冪集合の演算 `𝒫 a` は `a` の冪集合の証拠を取り出す。それが実現するクラスを通して読めば、その要素はちょうど `a` の部分集合であり、部分集合は集合の間の関係 `⊆ˢ` の意味で理解する。
+**構成** (`𝒫`{.Agda}) 冪集合 `𝒫 a`{.Agda} は `℩ (hasPower a)`{.Agda} である。`℩-spec`{.Agda} により、それへの所属は真理値 `x ⊆ˢ a`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -633,11 +695,11 @@ The power set operation `𝒫 a` extracts the power set certificate of `a`. Read
 ```
 
 <!--en-->
-The axiom of infinity yields its set in the same way. As with every other unique existence, `ω` is the centre extracted by `℩` from `hasInfinity`. Because the class realized is exactly the class of elements equal to some numeral, the specification `℩-spec` says every member of `ω` is equal to some numeral; that is what makes this formulation usable as the set of naturals, not merely a set into which the numerals embed.
+**Construction** (`ω`{.Agda}) The set of numerals `ω`{.Agda} is `℩ hasInfinity`{.Agda}; by `℩-spec`{.Agda}, membership in it is the truth value that an element equals some numeral.
 <!--zh-->
-无穷公理以同样的方式给出它的集合。与其他唯一存在一样，`ω` 是 `℩` 从 `hasInfinity` 取出的中心。由于被实现的类恰是与某个数码相等的元素组成的类，规格 `℩-spec` 说 `ω` 的每个元素都与某个数码相等；正是这一点使这种表述可以直接当作自然数集来用，而不只是数码能嵌入其中的一个集合。
+**构造** (`ω`{.Agda}) 数码的集合 `ω`{.Agda} 是 `℩ hasInfinity`{.Agda}；由 `℩-spec`{.Agda}，属于它的成员关系就是「该元素等于某个数码」这一真值。
 <!--ja-->
-無限公理も同じやり方で集合を与える。他の一意存在と同様に、`ω` は `℩` が `hasInfinity` から取り出す中心である。実現されるクラスがちょうどある数項に等しい要素のクラスであるため、仕様 `℩-spec` は `ω` のすべての要素がある数項と等しいことを述べる。この定式化を自然数の集合として直接使えるのはこのためであり、数項が埋め込まれる単なる集合ではない。
+**構成** (`ω`{.Agda}) 数項の集合 `ω`{.Agda} は `℩ hasInfinity`{.Agda} である。`℩-spec`{.Agda} により、それへの所属は、元がある数項に等しいという真理値である。
 <!--/-->
 
 ```agda
@@ -646,25 +708,26 @@ The axiom of infinity yields its set in the same way. As with every other unique
 ```
 
 <!--en-->
-## Intersection derived from separation
+Binary intersection has no axiom of its own. Can separation produce it? The atomic formula `var zero ∈̇ con b`{.Agda} says that its free variable belongs to the constant `b`{.Agda}, so separating `a`{.Agda} by it keeps the members of `a`{.Agda} that belong to `b`{.Agda}.
 
-Binary intersection is deliberately **not** a field. The two-symbol formula `var zero ∈̇ con b`{.Agda} says "the variable is a member of `b`"; pass it to `separate`{.Agda} at `a` and the axioms return `a ∩ b`. Its specification is exactly the separation specification, verbatim, because satisfaction of that formula computes to `x ∈ˢ b` by the defining clauses of `⊨`. This is a worked example of the general pattern: whenever a host predicate can be named by a formula, separation turns it into a set.
+**Construction** (`_∩_`{.Agda} `∩-spec`{.Agda})
+
+- `_∩_`{.Agda} takes `a`{.Agda} and `b`{.Agda} to the separation of `a`{.Agda} by the formula `var zero ∈̇ con b`{.Agda}.
+- `∩-spec`{.Agda} says that `x ∈ˢ (a ∩ b)`{.Agda} equals `(x ∈ˢ a) T.∧ (x ∈ˢ b)`{.Agda}. It is `separate-spec`{.Agda} at this formula: the constant `b`{.Agda} denotes itself, so satisfaction of the formula at `x ∷ []`{.Agda} computes to `x ∈ˢ b`{.Agda}.
 <!--zh-->
-## 由分离导出的交
+二元交没有单独的公理。分离能给出它吗？原子公式 `var zero ∈̇ con b`{.Agda} 说它的自由变元属于常元 `b`{.Agda}，所以按它分离 `a`{.Agda}，就保留 `a`{.Agda} 中属于 `b`{.Agda} 的元素。
 
-二元交刻意**不设**为字段。两个符号的公式 `var zero ∈̇ con b`{.Agda} 表示「该变元是 `b` 的元素」；把它传给 `separate`{.Agda} 并作用于 `a`，分离公理就给出 `a ∩ b`。它的规格与分离的规格完全相同，因为按 `⊨` 的定义子句，该公式的满足直接计算为 `x ∈ˢ b`。这是一般模式的一次具体运用：凡能被公式指名的宿主谓词，分离都能把它变成集合。
+**构造** (`_∩_`{.Agda} `∩-spec`{.Agda})
+
+- `_∩_`{.Agda} 把 `a`{.Agda} 与 `b`{.Agda} 映到按公式 `var zero ∈̇ con b`{.Agda} 对 `a`{.Agda} 的分离。
+- `∩-spec`{.Agda} 说 `x ∈ˢ (a ∩ b)`{.Agda} 等于 `(x ∈ˢ a) T.∧ (x ∈ˢ b)`{.Agda}。它就是 `separate-spec`{.Agda} 在这条公式处的实例：常元 `b`{.Agda} 指它自身，所以这条公式在 `x ∷ []`{.Agda} 处的满足关系计算为 `x ∈ˢ b`{.Agda}。
 <!--ja-->
-## 分出から導かれる共通部分
+二項の共通部分には専用の公理がない。分出でそれを作れるだろうか。原子論理式 `var zero ∈̇ con b`{.Agda} は、その自由変数が定数 `b`{.Agda} に属することを述べる。したがってこれで `a`{.Agda} を分出すれば、`a`{.Agda} の要素のうち `b`{.Agda} に属するものが残る。
 
-二項の共通部分は意図的にフィールドに**しない**。二つの記号からなる論理式 `var zero ∈̇ con b`{.Agda} は「その変数が `b` の要素である」と述べる。これを `a` における `separate`{.Agda} に渡せば、公理が `a ∩ b` を返す。その仕様は分出の仕様そのままであり、`⊨` の定義節によってこの論理式の充足が `x ∈ˢ b` として計算されるからである。これは一般のパターンの実例である。論理式で名指せるホストの述語は、分出によって集合にできる。
-<!--/-->
+**構成** (`_∩_`{.Agda} `∩-spec`{.Agda})
 
-<!--en-->
-The definition is one line of applied syntax: `a ∩ b` separates `a` along the formula whose only content is the atomic membership statement `var zero ∈̇ con b`. Because the constant `b` denotes itself under the interpretation `id`{.Agda}, satisfying that formula at the environment `x ∷ []` reduces, by the defining clauses of satisfaction, to the truth value `x ∈ˢ b`. The specification theorem is then the separation specification at this particular formula, unchanged: membership in the intersection is the conjunction `x ∈ˢ a ∧ x ∈ˢ b`. No new axiom and no new existence proof are spent; a two-symbol formula already names a host predicate that separation can realize.
-<!--zh-->
-定义是应用语法的一行：`a ∩ b` 沿着那条内容仅为原子元素断言 `var zero ∈̇ con b` 的公式分离 `a`。由于常元 `b` 在解释 `id`{.Agda} 下指自身，在环境 `x ∷ []` 下满足该公式，按满足关系的定义子句化归为真值 `x ∈ˢ b`。于是规格定理就是分离规格在该特定公式上的原样引用：交中的成员关系是合取 `x ∈ˢ a ∧ x ∈ˢ b`。不需要新公理，也不需要新的存在性证明；一条双符号公式已经指名了分离能够实现的一个宿主谓词。
-<!--ja-->
-定義は構文を適用した一行である。`a ∩ b` は、内容が原子式の所属主張 `var zero ∈̇ con b` だけである論理式に沿って `a` を分出する。定数 `b` は解釈 `id`{.Agda} の下で自分自身を指すので、環境 `x ∷ []` でこの論理式を充足することは、充足関係の定義節によって真理値 `x ∈ˢ b` へと計算される。したがって仕様定理は、この特定の論理式での分出の仕様をそのまま引用したものであり、共通部分への所属は連言 `x ∈ˢ a ∧ x ∈ˢ b` である。新しい公理も存在の新しい証明も要らない。二つの記号からなる論理式が、分出が実現できるホストの述語をすでに名指しているのである。
+- `_∩_`{.Agda} は `a`{.Agda} と `b`{.Agda} を、論理式 `var zero ∈̇ con b`{.Agda} による `a`{.Agda} の分出に写す。
+- `∩-spec`{.Agda} は、`x ∈ˢ (a ∩ b)`{.Agda} が `(x ∈ˢ a) T.∧ (x ∈ˢ b)`{.Agda} に等しいことを述べる。これはこの論理式での `separate-spec`{.Agda} である。定数 `b`{.Agda} は自分自身を指すので、`x ∷ []`{.Agda} でのこの論理式の充足は `x ∈ˢ b`{.Agda} へと計算される。
 <!--/-->
 
 ```agda
@@ -676,37 +739,23 @@ The definition is one line of applied syntax: `a ∩ b` separates `a` along the 
 ```
 
 <!--en-->
-## First theorems
+## Models of ZFC
 
-Extensionality upgrades the whole existence machinery once and for all: by `setOf-unique`, whenever a class has a realizer, that realizer is the unique realizer, and the realizer's type is contractible with it as center. Every derived set of this chapter therefore comes with its uniqueness.
+The axiom of choice is not an axiom of ZF. As a field of `isZFModel`{.Agda}, it would have to be supplied by every model of ZF, so a model of ZFC is a separate record that extends a model of ZF. We take choice in the form of choice sets: if the members of a set `a`{.Agda} are nonempty and pairwise disjoint, some set meets each member of `a`{.Agda} in exactly one element.
 
-## ZFC: choice as an extension
-
-The **axiom of choice** is taken in choice-set form: given a set `a` whose members are nonempty and pairwise disjoint, some set meets each member of `a` in exactly one point. This form is stated with membership and the derived intersection alone; its equivalence with the other formulations is model-internal mathematics, deferred until needed. The existential `T.∃[ f ]`{.Agda} of the truth values appears around nonemptiness, the evidence of a shared point, and the existence of a choice set. Thus the axiom asserts existence without selecting witnesses globally. Keeping it as a separate extension rather than a field of the base record preserves the distinction between what ZF proves and what choice adds.
+**Definition** (`isZFCModel`{.Agda}) A model of ZFC consists of a model `zf`{.Agda} of ZF and the axiom of choice `hasChoice`{.Agda}. The line `open isZFModel zf public`{.Agda} re-exports the fields and operations of `zf`{.Agda} from the record, so the axioms and operations of ZF apply to a model of ZFC directly, and `hasChoice`{.Agda} can use the intersection of `zf`{.Agda}.
 <!--zh-->
-## 最初的定理
+## ZFC 的模型
 
-外延公理把整套存在机制一次性升级：由 `setOf-unique`，凡是有实现者的类，该实现者就是唯一实现者，且实现者类型以它为中心可缩。因此本章的每个派生集合都带有唯一性。
+选择公理不是 ZF 的公理。若把它设为 `isZFModel`{.Agda} 的字段，ZF 的每个模型都必须提供它，所以 ZFC 的模型是扩展 ZF 模型的另一个记录类型。我们采用选择集形式的选择公理：若集合 `a`{.Agda} 的元素都非空且两两不交，则存在一个集合，它与 `a`{.Agda} 的每个元素恰交于一个元素。
 
-## ZFC：作为扩展的选择公理
-
-这里采用选择集形式的**选择公理**：给定集合 `a`，若其元素非空且两两不交，则存在一个集合，与 `a` 的每个元素恰交于一点。该形式只用成员关系和派生的交即可陈述；它与其他形式的等价性属于模型内部的数学，留待需要时证明。真值的存在量化 `T.∃[ f ]`{.Agda} 分别包住非空性、公共点证据与选择集的存在。因此公理断言存在，却不在全局选定见证。把它保持为独立的扩展而非基础 record 的字段，正好保留了 ZF 所证与选择公理所增之间的区别。
+**定义** (`isZFCModel`{.Agda}) ZFC 的模型由 ZF 的模型 `zf`{.Agda} 与选择公理 `hasChoice`{.Agda} 组成。`open isZFModel zf public`{.Agda} 这一行从该记录类型中再导出 `zf`{.Agda} 的字段与运算，所以 ZF 的公理与运算可以直接用于 ZFC 的模型，`hasChoice`{.Agda} 也可以使用 `zf`{.Agda} 的交。
 <!--ja-->
-## 最初の定理
+## ZFC のモデル
 
-外延性は存在の機構全体を一度に引き上げる。`setOf-unique` により、実現者をもつクラスではその実現者が一意の実現者であり、実現者の型はそれを中心として可縮である。したがって本章の派生集合は、どれも一意性を伴う。
+選択公理は ZF の公理ではない。`isZFModel`{.Agda} のフィールドにすると、ZF のどのモデルもそれを与えなければならなくなるので、ZFC のモデルは ZF のモデルを拡張する別のレコード型とする。選択公理は選択集合の形でとる。集合 `a`{.Agda} の要素がすべて空でなく互いに素なら、`a`{.Agda} の各要素とちょうど一つの元で交わる集合が存在する。
 
-## ZFC：選択公理による拡張
-
-**選択公理**は選択集合の形で採る。集合 `a` の要素が空でなく互いに素であるとき、`a` の各要素とちょうど一点で交わる集合が存在する、というものである。この形は所属と派生した共通部分だけで述べられる。他の定式化との同値性はモデル内部の数学であり、必要になるまで先送りする。真理値の存在量化 `T.∃[ f ]`{.Agda} は、空でないこと、共有点の証拠、選択集合の存在をそれぞれ包む。したがって公理は存在を主張するが、証人を大域的に選ばない。これを基礎の record のフィールドにせず独立した拡張として保つことで、ZF が証明することと選択公理が追加することの区別が保たれる。
-<!--/-->
-
-<!--en-->
-The ZFC record extends rather than repeats: its first field is an entire ZF model, and the line `open ... public` re-exports all its fields, so anything provable for a ZF model applies verbatim to a ZFC model. Only after this opening does the record declare its own new field, keeping the added axiom cleanly separated from the base theory.
-<!--zh-->
-ZFC record 采取扩展而非重复：它的第一个字段是一整个 ZF 模型，随后 `open ... public` 一行把其全部字段再导出，于是对 ZF 模型证明的一切都逐字适用于 ZFC 模型。record 只在这之后才声明自己的新字段，使新增公理与基础理论干净地分开。
-<!--ja-->
-ZFC の record は繰り返すのではなく拡張する。最初のフィールドは ZF モデル全体であり、続く `open ... public` の行がそのすべてのフィールドを再エクスポートする。したがって ZF モデルに対して証明されたことは、一字違わず ZFC モデルにも当てはまる。record が自らの新しいフィールドを宣言するのはこの開きの後だけであり、追加された公理は基礎理論からきれいに分離される。
+**定義** (`isZFCModel`{.Agda}) ZFC のモデルは、ZF のモデル `zf`{.Agda} と選択公理 `hasChoice`{.Agda} からなる。`open isZFModel zf public`{.Agda} の行が `zf`{.Agda} のフィールドと演算をこのレコードから再エクスポートするので、ZF の公理と演算を ZFC のモデルにそのまま使え、`hasChoice`{.Agda} も `zf`{.Agda} の共通部分を使える。
 <!--/-->
 
 ```agda
@@ -718,11 +767,11 @@ record isZFCModel : Type (ℓ-suc (ℓ-suc ℓ)) where
 ```
 
 <!--en-->
-The two hypotheses of `hasChoice` say that `a` is a family of nonempty, pairwise disjoint sets, each in the reading of the truth values. Nonemptiness uses their existential: for each member `x` of `a` the truth value `T.∃[ (λ y → y ∈ˢ x) ]` holds, and no witness is chosen. Pairwise disjointness uses it too: if `x` and `y` are two members of `a` such that the truth value `T.∃[ (λ z → (z ∈ˢ x) T.∧ (z ∈ˢ y)) ]` of a shared point holds, then `x ≡ y`. Note the shape of the disjointness premise: its conclusion is a path in the host, fed by the truth value of a shared point.
+The two hypotheses of `hasChoice`{.Agda} are stated with truth values. Each member `x`{.Agda} of `a`{.Agda} is nonempty, `T.∃[ (λ y → y ∈ˢ x) ]`{.Agda}, without a chosen element. Two members that share an element are equal; this conclusion is a path `x ≡ y`{.Agda} of the carrier, not the structure's equality.
 <!--zh-->
-`hasChoice` 的两条前提说 `a` 是由非空、两两不交的集合组成的族，各自按真值的读法理解。非空性用真值的存在量化：对 `a` 的每个元素 `x`，真值 `T.∃[ (λ y → y ∈ˢ x) ]` 成立，没有被选定的见证。两两不交同样如此：若 `a` 的两个元素 `x` 与 `y` 有公共点，即真值 `T.∃[ (λ z → (z ∈ˢ x) T.∧ (z ∈ˢ y)) ]` 成立，则 `x ≡ y`。注意不交前提的形状：其结论是宿主中的路径，由公共点的真值供料。
+`hasChoice`{.Agda} 的两条前提用真值陈述。`a`{.Agda} 的每个元素 `x`{.Agda} 非空，即 `T.∃[ (λ y → y ∈ˢ x) ]`{.Agda}，但没有选定的元素。有公共元素的两个元素相等；这个结论是载体中的路径 `x ≡ y`{.Agda}，而不是结构中的相等。
 <!--ja-->
-`hasChoice` の二つの仮定は、`a` が空でなく互いに素な集合の族であることを、真理値の読み方で述べる。空でないことは真理値の存在量化で述べられる。`a` の各要素 `x` について真理値 `T.∃[ (λ y → y ∈ˢ x) ]` が成り立ち、選ばれた証人はない。互いに素なことも同様である。`a` の二つの要素 `x` と `y` が共有点をもつ、つまり真理値 `T.∃[ (λ z → (z ∈ˢ x) T.∧ (z ∈ˢ y)) ]` が成り立つなら、`x ≡ y` である。素であるという前提の形に注意してほしい。その結論はホストのパスであり、共有点の真理値がそれに材料を供している。
+`hasChoice`{.Agda} の二つの仮定は真理値で述べる。`a`{.Agda} の各要素 `x`{.Agda} は空でない、すなわち `T.∃[ (λ y → y ∈ˢ x) ]`{.Agda} であるが、要素が選ばれているわけではない。共通の元をもつ二つの要素は等しい。この結論は台のパス `x ≡ y`{.Agda} であり、構造の等号ではない。
 <!--/-->
 
 ```agda
@@ -734,11 +783,11 @@ The two hypotheses of `hasChoice` say that `a` is a family of nonempty, pairwise
 ```
 
 <!--en-->
-The conclusion likewise uses the existential of the truth values: there exists a choice set `c` such that for every member `x` of `a`, the intersection `c ∩ x` has exactly one element, `∃!ˢ (λ z → z ∈ˢ (c ∩ x))`. The whole conclusion is one truth value, so the axiom supplies no distinguished choice set.
+The conclusion is again a truth value: some set `c`{.Agda} meets each member `x`{.Agda} of `a`{.Agda} in exactly one element, `∃!ˢ (λ z → z ∈ˢ (c ∩ x))`{.Agda}. Unlike the other axioms, choice asserts its set only as a truth value, not as data.
 <!--zh-->
-结论同样用真值的存在量化：存在一个选择集 `c`，使得对 `a` 的每个元素 `x`，交 `c ∩ x` 恰有一个元素，即 `∃!ˢ (λ z → z ∈ˢ (c ∩ x))`。整个结论是一个真值，因此公理不指定某个选择集。
+结论同样是真值：存在集合 `c`{.Agda}，与 `a`{.Agda} 的每个元素 `x`{.Agda} 恰交于一个元素，即 `∃!ˢ (λ z → z ∈ˢ (c ∩ x))`{.Agda}。与其他公理不同，选择公理只以真值断言它的集合存在，而不把集合作为数据给出。
 <!--ja-->
-結論も真理値の存在量化で述べられる。選択集合 `c` が存在し、`a` の各要素 `x` に対して共通部分 `c ∩ x` がちょうど一つの要素をもつ、つまり `∃!ˢ (λ z → z ∈ˢ (c ∩ x))` である。結論全体が一つの真理値なので、公理は特定の選択集合を指定しない。
+結論もまた真理値である。ある集合 `c`{.Agda} が `a`{.Agda} の各要素 `x`{.Agda} とちょうど一つの元で交わる、すなわち `∃!ˢ (λ z → z ∈ˢ (c ∩ x))`{.Agda} である。他の公理と違い、選択公理はその集合を真理値として主張するだけで、データとしては与えない。
 <!--/-->
 
 ```agda
@@ -746,23 +795,23 @@ The conclusion likewise uses the existential of the truth values: there exists a
 ```
 
 <!--en-->
-## The assumption-free core and its lift
+## Weak models and their lifts
 
-Not every axiom costs the same. A structure built without any assumption may already satisfy extensionality, foundation, the empty set, pairing and infinity, together with separation for the formulas whose quantifiers are bounded, while union, power set, separation for arbitrary formulas and replacement need more. Replacement belongs to the second group because its hypothesis is a truth value: turning a unique existence in the truth values into values given as data is a principle about the carrier, not a construction. To record which axiom consumes what, the axioms are split into two records. Because every axiom is a named type, the split restates nothing: each record lists the named axioms that it holds. Separation appears in the first record in a restricted form: by a formula of the class `Δ₀`{.Agda}, whose quantifiers are bounded.
+Some axioms of ZF can hold in a structure built with no assumption, while others may need an additional principle. Extensionality, foundation, the empty set, pairing, separation by `Δ₀`{.Agda} formulas and infinity can be of the first kind; union, the power set, separation by every formula and replacement may be of the second. Replacement belongs to the second kind because its hypothesis is a truth value: turning a unique existence among truth values into a value given as data is the extraction of unique witnesses, a property of the truth values rather than a construction. To record which axioms need what, we split the axioms of ZF into two records. Since every axiom is a named type, each record lists the named axioms it holds, and the split restates nothing.
 
-**Definition** (`isZF₀Model`{.Agda}) A weak model of ZF provides extensionality, foundation, the empty set, pairing, separation by `Δ₀`{.Agda} formulas, and infinity. Each field that it shares with `isZFModel`{.Agda} has the same name and the same named axiom as its type.
+**Definition** (`isZF₀Model`{.Agda}) A **weak model** of ZF provides extensionality, foundation, the empty set, pairing, separation by `Δ₀`{.Agda} formulas and infinity. The fields it shares with `isZFModel`{.Agda} have the same names and the same named axioms as types.
 <!--zh-->
-## 无假设的核心及其提升
+## 弱模型及其提升
 
-并非每条公理的代价都相同。一个不借助任何假设构造的结构，可能已经满足外延、基础、空集、配对与无穷，以及对量词有界的公式的分离；而并、幂集、对任意公式的分离与替换则需要更多。替换属于后一组，因为它的前提是一个真值：把真值中的唯一存在变成作为数据给出的值，是关于载体的一条原理，而不是一个构造。为了记录每条公理消耗了什么，公理被分成两个 record。由于每条公理都是具名类型，拆分时无需重述任何陈述：每个 record 只列出它所持有的具名公理。分离在第一个 record 中以受限形式出现：按 `Δ₀`{.Agda} 类公式分离，这类公式的量词都是有界的。
+ZF 的一些公理可以在不借助任何假设构造的结构中成立，另一些则可能需要额外的原理。外延公理、基础公理、空集、配对、按 `Δ₀`{.Agda} 公式的分离与无穷公理可以属于前一类；并、幂集、按任意公式的分离与替换则可能属于后一类。替换属于后一类，是因为它的前提是一个真值：把真值中的唯一存在变成作为数据给出的值，就是提取唯一的见证，这是真值的一种性质，而不是一个构造。为了记录哪些公理需要什么，我们把 ZF 的公理拆成两个记录类型。由于每条公理都是具名类型，每个记录类型只需列出它所持有的具名公理，拆分不必重述任何陈述。
 
-**定义** (`isZF₀Model`{.Agda}) ZF 的弱模型提供外延、基础、空集、配对、按 `Δ₀`{.Agda} 公式的分离，以及无穷。凡是与 `isZFModel`{.Agda} 共有的字段，都有相同的名字，并以相同的具名公理为类型。
+**定义** (`isZF₀Model`{.Agda}) ZF 的**弱模型**提供外延公理、基础公理、空集、配对、按 `Δ₀`{.Agda} 公式的分离与无穷公理。它与 `isZFModel`{.Agda} 共有的字段名字相同，类型也是相同的具名公理。
 <!--ja-->
-## 仮定のない核とその持ち上げ
+## 弱いモデルとその持ち上げ
 
-すべての公理が同じ代価をもつわけではない。仮定なしに構成した構造が、外延性、基礎、空集合、対、無限、さらに量化子が有界な論理式による分出をすでに満たし、和集合、冪集合、任意の論理式による分出、置換だけがそれ以上を必要とすることがある。置換が後者に入るのは、その仮定が真理値だからである。真理値の中の一意存在を、データとして与えられた値に変えることは、台についての原理であって構成ではない。どの公理が何を消費するかを記録するため、公理を二つの record に分ける。どの公理も名前つきの型なので、分けても言明を書き直す必要はない。各 record は自分がもつ名前つきの公理を並べるだけである。分出は一つ目の record に制限された形で現れる。量化子が有界である `Δ₀`{.Agda} の論理式による分出である。
+ZF の公理には、仮定なしに構成した構造で成り立ちうるものと、追加の原理を必要としうるものがある。外延性公理、基礎の公理、空集合、対、`Δ₀`{.Agda} の論理式による分出、無限公理は前の種類でありうる。和集合、冪集合、任意の論理式による分出、置換は後の種類でありうる。置換が後の種類に入るのは、その仮定が真理値だからである。真理値の中の一意存在をデータとして与えられた値に変えることは一意な証人の取り出しであり、構成ではなく真理値の性質である。どの公理が何を必要とするかを記録するため、ZF の公理を二つのレコード型に分ける。どの公理も名前つきの型なので、各レコード型は自分のもつ名前つきの公理を並べるだけであり、分けても言明を書き直す必要はない。
 
-**定義** (`isZF₀Model`{.Agda}) ZF の弱いモデルは、外延性、基礎、空集合、対、`Δ₀`{.Agda} の論理式による分出、無限を与える。`isZFModel`{.Agda} と共通のフィールドは、同じ名前をもち、同じ名前つきの公理を型とする。
+**定義** (`isZF₀Model`{.Agda}) ZF の**弱いモデル**は、外延性公理、基礎の公理、空集合、対、`Δ₀`{.Agda} の論理式による分出、無限公理を与える。`isZFModel`{.Agda} と共通のフィールドは、同じ名前と、型として同じ名前つきの公理をもつ。
 <!--/-->
 
 ```agda
@@ -774,11 +823,11 @@ record isZF₀Model : Type (ℓ-suc (ℓ-suc ℓ)) where
 ```
 
 <!--en-->
-Pairing keeps its unique-existence form, and separation is the restricted axiom `SeparationΔ₀`{.Agda}.
+Pairing keeps its form, and separation is the restricted axiom `SeparationΔ₀`{.Agda}.
 <!--zh-->
-配对保持唯一存在的形式，分离则是受限的公理 `SeparationΔ₀`{.Agda}。
+配对保持原来的形式，分离则是受限的公理 `SeparationΔ₀`{.Agda}。
 <!--ja-->
-対は一意存在の形のままであり、分出は制限された公理 `SeparationΔ₀`{.Agda} である。
+対はそのままの形であり、分出は制限された公理 `SeparationΔ₀`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -787,11 +836,11 @@ Pairing keeps its unique-existence form, and separation is the restricted axiom 
 ```
 
 <!--en-->
-The remaining fields describe infinity as in `isZFModel`{.Agda}: the chain `numeral`{.Agda} is a field, and the two equations and the axiom of infinity take it as their argument.
+The numerals and infinity are the same four fields as in `isZFModel`{.Agda}.
 <!--zh-->
-其余字段与 `isZFModel`{.Agda} 中一样描述无穷：数码链 `numeral`{.Agda} 是一个字段，两条方程与无穷公理都以它为参数。
+数码与无穷公理就是 `isZFModel`{.Agda} 中的那四个字段。
 <!--ja-->
-残りのフィールドは `isZFModel`{.Agda} と同じように無限を記述する。数項の列 `numeral`{.Agda} は一つのフィールドであり、二つの等式と無限公理はそれを引数にとる。
+数項と無限公理は `isZFModel`{.Agda} と同じ四つのフィールドである。
 <!--/-->
 
 ```agda
@@ -802,11 +851,11 @@ The remaining fields describe infinity as in `isZFModel`{.Agda}: the chain `nume
 ```
 
 <!--en-->
-**Definition** (`ZFLift`{.Agda}) A lift of a weak model supplies the four remaining axioms: union, separation for every formula, replacement, and power set. These axioms do not refer to the weak model, so the record takes no parameter; the weak model and its lift meet only in `assemble`{.Agda} below.
+**Definition** (`ZFLift`{.Agda}) A **lift** of a weak model supplies the four remaining axioms: union, separation by every formula, replacement and the power set. These axioms do not mention the weak model, so the record takes no parameter; the weak model and its lift meet only in `assemble`{.Agda} below.
 <!--zh-->
-**定义** (`ZFLift`{.Agda}) 弱模型的提升提供其余四条公理：并、对任意公式的分离、替换，以及幂集。这些公理不涉及弱模型，所以这个 record 不带参数；弱模型与它的提升只在下面的 `assemble`{.Agda} 中相遇。
+**定义** (`ZFLift`{.Agda}) 弱模型的**提升**提供其余四条公理：并、按任意公式的分离、替换与幂集。这些公理不涉及弱模型，所以这个记录类型不带参数；弱模型与它的提升只在下面的 `assemble`{.Agda} 中相遇。
 <!--ja-->
-**定義** (`ZFLift`{.Agda}) 弱いモデルの持ち上げは、残る四つの公理、すなわち和集合、任意の論理式による分出、置換、冪集合を与える。これらの公理は弱いモデルに言及しないので、この record はパラメータをとらない。弱いモデルとその持ち上げは、以下の `assemble`{.Agda} で初めて出会う。
+**定義** (`ZFLift`{.Agda}) 弱いモデルの**持ち上げ**は、残る四つの公理、すなわち和集合、任意の論理式による分出、置換、冪集合を与える。これらの公理は弱いモデルに言及しないので、このレコード型はパラメータをとらない。弱いモデルとその持ち上げは、以下の `assemble`{.Agda} で初めて出会う。
 <!--/-->
 
 ```agda
@@ -817,11 +866,11 @@ record ZFLift : Type (ℓ-suc (ℓ-suc ℓ)) where
 ```
 
 <!--en-->
-Replacement is the full axiom `Replacement`{.Agda}, with its hypothesis in the truth values, and power set closes the list.
+Replacement is the full axiom, with its hypothesis as a truth value, and the power set closes the record.
 <!--zh-->
-替换是完整的公理 `Replacement`{.Agda}，其前提在真值中陈述；幂集结束这个列表。
+替换是完整的公理，其前提是真值；幂集结束这个记录类型。
 <!--ja-->
-置換は仮定を真理値で述べる完全な公理 `Replacement`{.Agda} であり、冪集合が一覧を締めくくる。
+置換は仮定を真理値とする完全な公理であり、冪集合がレコードを締めくくる。
 <!--/-->
 
 ```agda
@@ -830,11 +879,11 @@ Replacement is the full axiom `Replacement`{.Agda}, with its hypothesis in the t
 ```
 
 <!--en-->
-**Construction** (`assemble`{.Agda}) A weak model and a lift of it form a model of ZF. The record is built from two modules: the fields of the weak model, without the restricted form of separation, and the fields of the lift. Each field of `isZFModel`{.Agda} is taken from the definition of the same name, and since all three records use the same named axioms, that definition already has the type the field asks for. The restricted form of separation is not needed, since the lift provides separation in full.
+**Construction** (`assemble`{.Agda}) A weak model and a lift form a model of ZF. A record expression can take its fields from modules: here from the fields of the weak model except `hasSeparationΔ₀`{.Agda}, and from those of the lift. Each field of `isZFModel`{.Agda} is found under its own name, and since the three records use the same named axioms, it already has the required type.
 <!--zh-->
-**构造** (`assemble`{.Agda}) 弱模型与它的提升合成 ZF 的模型。这个 record 由两个模块构造：去掉受限分离之后的弱模型字段，以及提升的字段。`isZFModel`{.Agda} 的每个字段都取自同名的定义；由于三个 record 用的是同样的具名公理，这个定义的类型已经就是该字段所要求的类型。受限形式的分离用不上，因为提升提供了完整的分离。
+**构造** (`assemble`{.Agda}) 弱模型与提升合成 ZF 的模型。记录表达式可以从模块中取字段：这里取弱模型中除 `hasSeparationΔ₀`{.Agda} 以外的字段，以及提升的字段。`isZFModel`{.Agda} 的每个字段都按名字找到；由于三个记录类型使用相同的具名公理，找到的定义已经具有所需的类型。
 <!--ja-->
-**構成** (`assemble`{.Agda}) 弱いモデルとその持ち上げから ZF のモデルが組み上がる。この record は二つのモジュールから作られる。制限された形の分出を除いた弱いモデルのフィールドと、持ち上げのフィールドである。`isZFModel`{.Agda} の各フィールドは同じ名前の定義から取られ、三つの record が同じ名前つきの公理を使うので、その定義の型はすでにフィールドが求める型になっている。持ち上げが分出を完全な形で与えるので、制限された形の分出は使わない。
+**構成** (`assemble`{.Agda}) 弱いモデルと持ち上げから ZF のモデルが得られる。レコード式はフィールドをモジュールからとることができる。ここでは `hasSeparationΔ₀`{.Agda} を除いた弱いモデルのフィールドと、持ち上げのフィールドからとる。`isZFModel`{.Agda} の各フィールドは同じ名前で見つかり、三つのレコード型が同じ名前つきの公理を使うので、その型はすでに求められる型になっている。
 <!--/-->
 
 ```agda
@@ -843,31 +892,31 @@ assemble zf₀ lf = record { isZF₀Model zf₀ hiding ( hasSeparationΔ₀ ) ; 
 ```
 
 <!--en-->
-The record `isZFModel`{.Agda} does not mention the split. A model theorem proved as `assemble`{.Agda} of a weak model and a lift carries its own account of the assumptions it uses: whatever the weak model needs is needed by every field it supplies, and whatever the lift needs is spent only on union, full separation, replacement and power set.
+The record `isZFModel`{.Agda} does not mention the split. A model theorem stated as `assemble`{.Agda} of a weak model and a lift shows which axioms use which assumptions: an assumption that only the lift uses serves only union, separation by every formula, replacement and the power set.
 <!--zh-->
-record `isZFModel`{.Agda} 并不提及这次拆分。以 `assemble`{.Agda} 合成弱模型与提升而证明的模型定理，自带它所用假设的账目：弱模型所需要的，就是它提供的每个字段所需要的；提升所需要的，只花在并、完整的分离、替换与幂集上。
+记录类型 `isZFModel`{.Agda} 并不提及这次拆分。把模型定理陈述为弱模型与提升经 `assemble`{.Agda} 的合成，就表明了哪些公理用到哪些假设：只被提升用到的假设，只用于并、按任意公式的分离、替换与幂集。
 <!--ja-->
-record `isZFModel`{.Agda} はこの分割に言及しない。弱いモデルと持ち上げの `assemble`{.Agda} として証明したモデルの定理は、自分が使う仮定の帳簿を携えている。弱いモデルが必要とするものは、それが与える各フィールドが必要とするものであり、持ち上げが必要とするものは、和集合、完全な分出、置換、冪集合だけに使われる。
+レコード型 `isZFModel`{.Agda} はこの分割に言及しない。モデルの定理を弱いモデルと持ち上げの `assemble`{.Agda} として述べれば、どの公理がどの仮定を使うかがわかる。持ち上げだけが使う仮定は、和集合、任意の論理式による分出、置換、冪集合にしか使われない。
 <!--/-->
 
 <!--en-->
-## The basic axioms and their lift
+## Basic models and their lifts
 
-A model built inside the hierarchy, such as the constructible universe, has a different account. Its construction may itself consume part of the assumption, so no field is free; and its separation is limited to the formulas of the object language, so separation by an arbitrary small condition is not available. What can still be recorded is which axioms need nothing beyond the construction. The basic axioms are extensionality, foundation, the empty set, pairing, union, separation by `Δ₀`{.Agda} formulas and infinity; separation for every formula, replacement and power set form the lift.
+A model may also be obtained by a construction that already uses part of an assumption. Then every axiom depends on that part, so the split separates instead the axioms that need nothing beyond the construction. Extensionality, foundation, the empty set, pairing, union, separation by `Δ₀`{.Agda} formulas and infinity form the basic axioms; separation by every formula, replacement and the power set form the lift. Unlike the first split, union is among the basic axioms.
 
-**Definition** (`isBasicModel`{.Agda}) A basic model provides the basic axioms. Its fields have the names and the named axioms of the corresponding fields of `isZFModel`{.Agda}, except that separation is the restricted axiom `SeparationΔ₀`{.Agda}.
+**Definition** (`isBasicModel`{.Agda}) A **basic model** provides the basic axioms. Its fields have the names and the named axioms of the corresponding fields of `isZFModel`{.Agda}, except that separation is the restricted axiom `SeparationΔ₀`{.Agda}.
 <!--zh-->
-## 基本公理及其提升
+## 基本模型及其提升
 
-在[层级]{.term-ref #hierarchy}内部构造的模型，例如可构造宇宙，有另一种账目。它的构造本身可能就消耗了假设的一部分，所以没有哪个字段是免费的；它的分离又只限于对象语言的公式，所以无法按任意的小条件分离。仍然可以记录的是：哪些公理在构造之外不再需要任何东西。基本公理是外延、基础、空集、配对、并、按 `Δ₀`{.Agda} 公式的分离与无穷；对任意公式的分离、替换与幂集构成提升。
+模型也可能由一个本身已经用到部分假设的构造得到。这时每条公理都依赖这部分假设，所以拆分改为区分哪些公理在构造之外不再需要任何东西。外延公理、基础公理、空集、配对、并、按 `Δ₀`{.Agda} 公式的分离与无穷公理构成基本公理；按任意公式的分离、替换与幂集构成提升。与第一种拆分不同，并属于基本公理。
 
-**定义** (`isBasicModel`{.Agda}) 基本模型提供各条基本公理。它的字段沿用 `isZFModel`{.Agda} 中对应字段的名字与具名公理，只是分离换成受限的公理 `SeparationΔ₀`{.Agda}。
+**定义** (`isBasicModel`{.Agda}) **基本模型**提供各条基本公理。它的字段沿用 `isZFModel`{.Agda} 中对应字段的名字与具名公理，只是分离换成受限的公理 `SeparationΔ₀`{.Agda}。
 <!--ja-->
-## 基本公理とその持ち上げ
+## 基本モデルとその持ち上げ
 
-構成可能宇宙のように[階層]{.term-ref #hierarchy}の内部で構成したモデルは、別の帳簿をもつ。その構成自体が仮定の一部を消費することがあるので、無償のフィールドはない。また分出は対象言語の論理式に限られるので、任意の小さな条件による分出は使えない。それでも記録できるのは、どの公理が構成以上のものを何も必要としないかである。基本公理は、外延性、基礎、空集合、対、和集合、`Δ₀`{.Agda} の論理式による分出、無限である。任意の論理式による分出、置換、冪集合が持ち上げをなす。
+モデルは、それ自体がすでに仮定の一部を使う構成から得られることもある。そのときはどの公理もその部分に依存するので、分割はかわりに、構成以上のものを何も必要としない公理を区別する。外延性公理、基礎の公理、空集合、対、和集合、`Δ₀`{.Agda} の論理式による分出、無限公理が基本公理をなし、任意の論理式による分出、置換、冪集合が持ち上げをなす。最初の分割と違い、和集合は基本公理に入る。
 
-**定義** (`isBasicModel`{.Agda}) 基本モデルは基本公理を与える。そのフィールドは `isZFModel`{.Agda} の対応するフィールドの名前と名前つきの公理をそのまま使う。ただし分出は制限された公理 `SeparationΔ₀`{.Agda} である。
+**定義** (`isBasicModel`{.Agda}) **基本モデル**は基本公理を与える。そのフィールドは `isZFModel`{.Agda} の対応するフィールドの名前と名前つきの公理をそのまま使う。ただし分出は制限された公理 `SeparationΔ₀`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -879,7 +928,7 @@ record isBasicModel : Type (ℓ-suc (ℓ-suc ℓ)) where
 ```
 
 <!--en-->
-Pairing and union build sets from given ones, and `Δ₀`{.Agda}-separation cuts a set by a formula whose quantifiers are bounded.
+Pairing and union build sets from given ones, and `Δ₀`{.Agda} separation cuts a set by a formula whose quantifiers are bounded.
 <!--zh-->
 配对与并由给定的集合构造集合，`Δ₀`{.Agda} 分离则按量词有界的公式切分一个集合。
 <!--ja-->
@@ -893,11 +942,11 @@ Pairing and union build sets from given ones, and `Δ₀`{.Agda}-separation cuts
 ```
 
 <!--en-->
-The numerals and infinity are the same four fields as in `isZFModel`{.Agda}.
+The numerals and infinity are again the four fields of `isZFModel`{.Agda}.
 <!--zh-->
-数码与无穷就是 `isZFModel`{.Agda} 中的那四个字段。
+数码与无穷公理仍是 `isZFModel`{.Agda} 中的那四个字段。
 <!--ja-->
-数項と無限は `isZFModel`{.Agda} と同じ四つのフィールドである。
+数項と無限公理は、ここでも `isZFModel`{.Agda} と同じ四つのフィールドである。
 <!--/-->
 
 ```agda
@@ -908,9 +957,9 @@ The numerals and infinity are the same four fields as in `isZFModel`{.Agda}.
 ```
 
 <!--en-->
-**Definition** (`BasicLift`{.Agda}) A lift of a basic model supplies separation for every formula, replacement and power set. Like `ZFLift`{.Agda}, it takes no parameter.
+**Definition** (`BasicLift`{.Agda}) A lift of a basic model supplies separation by every formula, replacement and the power set. Like `ZFLift`{.Agda}, it takes no parameter.
 <!--zh-->
-**定义** (`BasicLift`{.Agda}) 基本模型的提升提供对任意公式的分离、替换与幂集。与 `ZFLift`{.Agda} 一样，它不带参数。
+**定义** (`BasicLift`{.Agda}) 基本模型的提升提供按任意公式的分离、替换与幂集。与 `ZFLift`{.Agda} 一样，它不带参数。
 <!--ja-->
 **定義** (`BasicLift`{.Agda}) 基本モデルの持ち上げは、任意の論理式による分出、置換、冪集合を与える。`ZFLift`{.Agda} と同じく、パラメータをとらない。
 <!--/-->
@@ -924,11 +973,11 @@ record BasicLift : Type (ℓ-suc (ℓ-suc ℓ)) where
 ```
 
 <!--en-->
-**Construction** (`assembleBasic`{.Agda}) A basic model and its lift give a model of ZF, in the same way: the fields of the basic model without `Δ₀`{.Agda}-separation, together with the fields of the lift.
+**Construction** (`assembleBasic`{.Agda}) A basic model and its lift form a model of ZF in the same way: from the fields of the basic model except `hasSeparationΔ₀`{.Agda}, and from those of the lift.
 <!--zh-->
-**构造** (`assembleBasic`{.Agda}) 基本模型与它的提升以同样的方式给出 ZF 的模型：去掉 `Δ₀`{.Agda} 分离之后的基本模型字段，加上提升的字段。
+**构造** (`assembleBasic`{.Agda}) 基本模型与它的提升以同样的方式合成 ZF 的模型：取基本模型中除 `hasSeparationΔ₀`{.Agda} 以外的字段，以及提升的字段。
 <!--ja-->
-**構成** (`assembleBasic`{.Agda}) 基本モデルとその持ち上げは、同じやり方で ZF のモデルを与える。`Δ₀`{.Agda} 分出を除いた基本モデルのフィールドと、持ち上げのフィールドである。
+**構成** (`assembleBasic`{.Agda}) 基本モデルとその持ち上げも、同じやり方で ZF のモデルになる。`hasSeparationΔ₀`{.Agda} を除いた基本モデルのフィールドと、持ち上げのフィールドからとる。
 <!--/-->
 
 ```agda
@@ -939,13 +988,19 @@ assembleBasic zb lf = record { isBasicModel zb hiding ( hasSeparationΔ₀ ) ; B
 <!--en-->
 ## Recap
 
-Each axiom of ZF is stated once, as a named type, for a structure and a family `𝒯`{.Agda} of truth-value objects, and every record of this chapter lists these names. The axioms use only the operations of the truth-value objects, so they mean the same thing in the strong form and in the stable reading. A model of ZF is a record with three kinds of fields: extensionality, which makes realizers unique; unique-existence fields for empty set, pair, union, separation, replacement and power set, with separation and replacement restricted to the book's own formulas, and with the functionality hypothesis of replacement stated as one truth value of unique existence (`∃!ˢ`{.Agda}) while its image is data; and foundation, stated at the meta level as the sheafified well-foundedness `WellFounded♯` of membership, so that induction into null propositions and recursion into sheaves along membership are available and no infinite descending chain exists. `℩` turns fields into operations whose specifications are projections; binary union and successor are composites, and intersection was obtained from separation plus a two-symbol formula whose satisfaction computes directly. Infinity enters as the numeral chain, a field `ℕ → S` fixed by raw membership equations, and this formulation makes `ω` a set all of whose members are numerals. Where unique witnesses can be extracted, `replacement-from-data`{.Agda} turns a proof of replacement with the images as data into the axiom. `isZFCModel`{.Agda} adds choice on top, with nonemptiness, shared-point evidence and the conclusion stated with the existential of the truth values, and with `∃!ˢ`{.Agda} for each chosen intersection. Finally, the ledger records reuse the same named axioms: `isZF₀Model`{.Agda} collects the fields that a structure may satisfy without assumptions and `ZFLift`{.Agda} the four that remain, `isBasicModel`{.Agda} and `BasicLift`{.Agda} split the axioms for a model built inside the hierarchy, and `assemble`{.Agda} and `assembleBasic`{.Agda} join each pair into `isZFModel`{.Agda}.
+A model of ZF is a structure, read through a family of truth-value objects, together with a proof of each axiom. Each axiom is stated once as a named type; since it uses only the operations of the truth-value objects, one statement serves the stable reading and the strong form alike. Most axioms say that a class has exactly one realizer. Extensionality makes realizers unique, and the description operator reads the realizer off as a set, so each such axiom becomes an operation of a model whose specification is a projection. Separation and replacement range over formulas of the object language; replacement assumes functionality as a truth value and gives its image as data. Foundation is the sheafified well-foundedness of membership, and infinity fixes a sequence of numerals by conditions on membership. Choice extends a model of ZF to a model of ZFC and asserts its choice sets only as a truth value. Weak models and basic models, with their lifts, split the same named axioms by the assumptions they need, and each split assembles into a model of ZF.
+
+No structure has yet been shown to be a model of ZF.
 <!--zh-->
 ## 小结
 
-ZF 的每条公理都针对一个结构与一族真值对象 `𝒯`{.Agda} 只陈述一次，写成一个具名类型，本章的每个 record 都列出这些名字。公理只用到真值对象的运算，所以在强形式与稳定读法中含义相同。ZF 模型是一个含三类字段的 record：外延性，它使实现者唯一；空集、配对、并、分离、替换、幂集的唯一存在字段，其中分离与替换限于本书自己的公式，替换的函数性前提陈述为一个唯一存在的真值 (`∃!ˢ`{.Agda})，而像集是数据；以及基础公理，作为成员关系的层化良基性 `WellFounded♯` 陈述在元层面，从而沿成员关系向零化命题的归纳与向[层]{.term-ref #sheaf}的递归可用，且不存在无穷下降链。`℩` 把字段转为运算，其规格都是投影；二元并与后继是复合，交则由分离加一条满足关系直接计算的双符号公式得到。无穷以数码链进入，即由裸元素方程确定的字段 `ℕ → S`；这种表述使 `ω` 成为元素全为数码的集合。在能提取唯一见证的地方，`replacement-from-data`{.Agda} 把以像为数据的替换证明变为公理。`isZFCModel`{.Agda} 在此之上添加选择公理，其中非空性、公共点证据与结论都用真值的存在量化陈述，每个所选交集则用 `∃!ˢ`{.Agda}。最后，账目 record 沿用同样的具名公理：`isZF₀Model`{.Agda} 收集结构可以不借假设而满足的字段，`ZFLift`{.Agda} 收集其余四个；`isBasicModel`{.Agda} 与 `BasicLift`{.Agda} 为在[层级]{.term-ref #hierarchy}内部构造的模型拆分公理；`assemble`{.Agda} 与 `assembleBasic`{.Agda} 把每一对合成 `isZFModel`{.Agda}。
+ZF 的模型是一个经一族真值对象来读的结构，连同每条公理的证明。每条公理都作为具名类型只陈述一次；由于它只用到真值对象的运算，同一个陈述既适用于稳定读法，也适用于强形式。大多数公理说某个类恰有一个实现者。外延公理使实现者唯一，摹状词算子把实现者作为集合读出，于是每条这样的公理都成为模型的一个运算，其规格是一次投影。分离与替换遍历对象语言的公式；替换把函数性前提作为真值，而把像作为数据给出。基础公理是成员关系的层化良基性，无穷公理用成员关系上的条件确定数码序列。选择公理把 ZF 的模型扩展为 ZFC 的模型，并且只以真值断言选择集存在。弱模型与基本模型连同它们的提升，按所需的假设拆分同样的具名公理，每种拆分都能合成 ZF 的模型。
+
+目前还没有证明任何结构是 ZF 的模型。
 <!--ja-->
 ## まとめ
 
-ZF の各公理は、構造と真理値対象の族 `𝒯`{.Agda} について名前つきの型として一度だけ述べられ、本章の record はどれもこれらの名前を並べる。公理は真理値対象の演算しか使わないので、強い形でも安定な読み方でも同じことを意味する。ZF モデルは三種のフィールドをもつ record である。実現者を一意にする外延性。空集合、対、和集合、分出、置換、冪集合の一意存在のフィールドで、分出と置換は本書自身の論理式に限り、置換の関数性の仮定は一意存在の一つの真理値 (`∃!ˢ`{.Agda}) として述べ、像はデータである。そして基礎の公理は、所属の層化された整礎性 `WellFounded♯` としてメタレベルで述べられ、所属に沿った零化命題への帰納と層への再帰が使え、無限降下列は存在しない。`℩` はフィールドを演算に変え、その仕様は射影である。二項の和集合と後者は合成であり、共通部分は分出と、充足が直接計算される二つの記号の論理式から得られた。無限は数項の列、すなわち生の所属の等式で固定されるフィールド `ℕ → S` として入り、この定式化は `ω` を要素がすべて数項である集合にする。一意な証人を取り出せるところでは、`replacement-from-data`{.Agda} が像をデータとする置換の証明を公理に変える。`isZFCModel`{.Agda} はその上に選択公理を加える。空でないこと、共有点の証拠、結論は真理値の存在量化で述べられ、選んだ各共通部分には `∃!ˢ`{.Agda} を使う。最後に、帳簿の record は同じ名前つきの公理を使う。`isZF₀Model`{.Agda} は構造が仮定なしに満たしうるフィールドを集め、`ZFLift`{.Agda} は残る四つを集める。`isBasicModel`{.Agda} と `BasicLift`{.Agda} は[階層]{.term-ref #hierarchy}の内部で構成したモデルのために公理を分け、`assemble`{.Agda} と `assembleBasic`{.Agda} がそれぞれの組を `isZFModel`{.Agda} に組み上げる。
+ZF のモデルとは、一族の真理値対象を通して読む構造と、各公理の証明との組である。各公理は名前つきの型として一度だけ述べられ、真理値対象の演算しか使わないので、同じ言明が安定な読み方にも強い形にも使える。公理の多くは、あるクラスがちょうど一つの実現者をもつことを述べる。外延性が実現者を一意にし、確定記述の演算子が実現者を集合として読み出すので、そのような公理はどれも、仕様が射影であるモデルの演算になる。分出と置換は対象言語の論理式にわたり、置換は関数性を真理値として仮定し、像をデータとして与える。基礎の公理は所属の層化された整礎性であり、無限公理は所属についての条件で数項の列を定める。選択公理は ZF のモデルを ZFC のモデルに拡張し、選択集合の存在を真理値として主張するだけである。弱いモデルと基本モデルはその持ち上げとともに、同じ名前つきの公理を必要な仮定に従って分け、どちらの分割も ZF のモデルに組み上がる。
+
+どの構造についても、ZF のモデルであることはまだ示されていない。
 <!--/-->
