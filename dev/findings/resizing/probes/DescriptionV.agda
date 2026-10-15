@@ -12,7 +12,7 @@
 open import Base.Prelude
 module DescriptionV {ℓ : Level} where
 
-open import Base.DoubleNegationSheaf using ( isNull; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬ )
+open import Base.DoubleNegationSheaf using ( isIrrefutable; isNull; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬ )
 open import Base.InternalClassical using ( hasSize; byCasesˢ )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing )
 open import V.Hierarchy {ℓ} using ( V♯; sett; foundationV )
@@ -38,7 +38,7 @@ module Under (d : Description) where
   -- (V3) replacement for a presented set, in the stable reading
   module Replacement (X : Type ℓ) (ix : X → V♯) (φ : V♯ → V♯ → Ω⁺)
     (unique : (x : X) → Unique (φ (ix x)))
-    (exists : (x : X) → ⟨ ¬ ¬ (∃[ y ∶ V♯ ] φ (ix x) y .fst) ⟩) where
+    (exists : (x : X) → isIrrefutable (Σ[ y ∶ V♯ ] ⟨ φ (ix x) y ⟩♯)) where
 
     value : X → V♯
     value x = ex (φ (ix x)) (unique x) (exists x) .fst
@@ -56,16 +56,16 @@ module Under (d : Description) where
     image-spec y = Ω⁺≡ to from
       where
       to : ⟨ ∈⁺ y image ⟩♯ → ⟨ Img y ⟩♯
-      to m k = ∥∥♯→¬¬ m (rec₁ isProp⊥ λ { (x , p) →
-        k ∣ ix x , ∣ x , refl ∣♯ , subst (λ v → ⟨ φ (ix x) v ⟩♯) p (value-spec x) ∣₁ })
+      to m k = ∥∥♯→¬¬ m (λ { (x , p) →
+        k (ix x , ∣ x , refl ∣♯ , subst (λ v → ⟨ φ (ix x) v ⟩♯) p (value-spec x)) })
       from : ⟨ Img y ⟩♯ → ⟨ ∈⁺ y image ⟩♯
-      from q = stable (∈⁺ y image) λ k → q (rec₁ isProp⊥ λ { (x' , m , f) →
-        ∥∥♯→¬¬ m (rec₁ isProp⊥ λ { (x , p) →
+      from q = stable (∈⁺ y image) λ k → q (λ { (x' , m , f) →
+        ∥∥♯→¬¬ m (λ { (x , p) →
           k ∣ x , unique x (value x) y (value-spec x) (subst (λ v → ⟨ φ v y ⟩♯) (sym p) f) ∣♯ }) })
 
 -- (V4) a stable question is decided into any null goal, from sr alone
 module Decide (sr : StableResizing ℓ) where
-  decide : ∀ {ℓ'} (Q : Ω⁺) (Z : hProp ℓ') → isNull ℓ Z → (⟨ Q ⟩♯ → ⟨ Z ⟩) → (⟨ ¬ Q .fst ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
+  decide : ∀ {ℓ'} (Q : Ω⁺) (Z : hProp ℓ') → isNull ℓ Z → (⟨ Q ⟩♯ → ⟨ Z ⟩) → ((⟨ Q ⟩♯ → ⊥₀) → ⟨ Z ⟩) → ⟨ Z ⟩
   decide Q Z nZ = byCasesˢ (Q .fst) (sr (Q .fst) (Q .snd)) Z nZ
 
 -- (V5) the ¬¬-constructible class and its small copy, from sr and Ω♯r

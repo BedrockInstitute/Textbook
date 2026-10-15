@@ -17,6 +17,19 @@
 open import Base.Prelude
 module SheafifiedBooleans where
 
+-- The logic on hProp that Base.Prelude exported before wave L1 (2026-10-15),
+-- imported here so that this probe keeps its original statements.
+open import Cubical.HITs.PropositionalTruncation
+  using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁; map to map₁ )
+open import Cubical.Functions.Logic
+  using ( ∥_∥ₚ; ⊤; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
+  renaming ( _⇒_ to infixr 10 _⇒_; ¬_ to infix 13 ¬_; _⊓_ to infixr 12 _∧_; _⊔_ to infixr 12 _∨_ )
+open import Cubical.Foundations.HLevels using ( isSetHProp; inhProp→isContr; Π-contractDom )
+
+⊥ : ∀ {ℓ} → hProp ℓ
+⊥ = ⊥* , isProp⊥*
+
+
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isSheaf; glueSheaf; glueSheaf-β; sepSheaf; isSetHProp♯; isSheafHProp♯
         ; null⊤; null⊥; decProp; irrefutableDec; Ω♯; ⟨_⟩♯; Ω♯≡ )
@@ -29,10 +42,10 @@ open import Cubical.Foundations.Path using ( isProp→SquareP )
 
 data Bool♯ (ℓ : Level) : Type (ℓ-suc ℓ) where
   true♯ false♯ : Bool♯ ℓ
-  glue   : (P : hProp ℓ) → isIrrefutable P → (⟨ P ⟩ → Bool♯ ℓ) → Bool♯ ℓ
+  glue   : (P : hProp ℓ) → isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ → Bool♯ ℓ) → Bool♯ ℓ
 
-  glue-β : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Bool♯ ℓ) (p : ⟨ P ⟩) → glue P d h ≡ h p
-  sep    : (P : hProp ℓ) → isIrrefutable P → (x y : Bool♯ ℓ) → (⟨ P ⟩ → x ≡ y) → x ≡ y
+  glue-β : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → Bool♯ ℓ) (p : ⟨ P ⟩) → glue P d h ≡ h p
+  sep    : (P : hProp ℓ) → isIrrefutable ⟨ P ⟩ → (x y : Bool♯ ℓ) → (⟨ P ⟩ → x ≡ y) → x ≡ y
   trunc  : isSet (Bool♯ ℓ)
 
 ------------------------------------------------------------------------
@@ -49,13 +62,13 @@ module _ {ℓ ℓy} {Y : Type ℓy} (setY : isSet Y) (sY : isSheaf ℓ Y) (t f :
   Bool♯-rec (sep P d x y k i) = sepSheaf sY P d (Bool♯-rec x) (Bool♯-rec y) (λ p j → Bool♯-rec (k p j)) i
   Bool♯-rec (trunc x y p q i j) = setY (Bool♯-rec x) (Bool♯-rec y) (cong Bool♯-rec p) (cong Bool♯-rec q) i j
 
-  Bool♯-rec-glue : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Bool♯ ℓ) (p : ⟨ P ⟩)
+  Bool♯-rec-glue : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → Bool♯ ℓ) (p : ⟨ P ⟩)
                  → Bool♯-rec (glue P d h) ≡ Bool♯-rec (h p)
   Bool♯-rec-glue P d h p = glueSheaf-β sY P d (λ p → Bool♯-rec (h p)) p
 
 Bool♯-elimProp : ∀ {ℓ ℓz} {Z : Bool♯ ℓ → Type ℓz} → ((s : Bool♯ ℓ) → isProp (Z s))
                → Z true♯ → Z false♯
-               → ((P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Bool♯ ℓ)
+               → ((P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → Bool♯ ℓ)
                   → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h))
                → (s : Bool♯ ℓ) → Z s
 
@@ -141,7 +154,7 @@ Bool♯≃Ω♯ {ℓ} = isoToEquiv (iso toΩ♯ fromΩ♯ to-from from-to)
       k (inl t) = ⊥*-rec t
       k (inr n) = glue-β P d (pick (toΩ♯ false♯)) (inr n)
 
-    glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → Bool♯ ℓ)
+    glueCase : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → Bool♯ ℓ)
              → ((p : ⟨ P ⟩) → fromΩ♯ (toΩ♯ (h p)) ≡ h p)
              → fromΩ♯ (toΩ♯ (glue P d h)) ≡ glue P d h
     glueCase P d h ih = sep P d _ _ λ p →

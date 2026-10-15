@@ -1408,7 +1408,7 @@ module UnionOf (a : S) where
 
 ```agda
   Q : S → Ω♯⁺ ℓ
-  Q x = ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)
+  Q x = ∃̃[ y ∶ S ] (y ∈ˢ a) ∧ (x ∈ˢ y)
 ```
 
 <!--en-->

@@ -79,21 +79,21 @@ Two descriptions of the same sets run side by side. A statement about sets is a 
 <!--en-->
 ## The constructible universe as a structure
 
-An element of the constructible universe is an element of `S`{.Agda}: a set of `V♯`{.Agda} paired with a proof that it is constructible. The structure `𝒮̃ʟ`{.Agda} interprets membership on `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x ∈ˢ y`{.Agda}. Truth values are combined by `_∧̃_`{.Agda}. A formula whose constants lie in `S`{.Agda} is evaluated inside the constructible universe by satisfaction, written `γ ⊨̃ φ`{.Agda} for an environment `γ`{.Agda}; this is the shared satisfaction relation of `L.Constructible`{.Agda}, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its underlying type.
+An element of the constructible universe is an element of `S`{.Agda}: a set of `V♯`{.Agda} paired with a proof that it is constructible. The structure `𝒮̃ʟ`{.Agda} interprets membership on `S`{.Agda}, and `x ∈ᵗ y`{.Agda} is the underlying type of the truth value of `x ∈ˢ y`{.Agda}. Truth values are combined by `_∧_`{.Agda}. A formula whose constants lie in `S`{.Agda} is evaluated inside the constructible universe by satisfaction, written `γ ⊨̃ φ`{.Agda} for an environment `γ`{.Agda}; this is the shared satisfaction relation of `L.Constructible`{.Agda}, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its underlying type.
 <!--zh-->
 ## 作为结构的可构造宇宙
 
-可构造宇宙的元素是 `S`{.Agda} 的元素：`V♯`{.Agda} 的一个集合，配上它可构造的证明。结构 `𝒮̃ʟ`{.Agda} 在 `S`{.Agda} 上解释成员关系，`x ∈ᵗ y`{.Agda} 是 `x ∈ˢ y`{.Agda} 的真值的底层类型。真值的合取是 `_∧̃_`{.Agda}。常元取自 `S`{.Agda} 的公式，在可构造宇宙内部由满足关系求值，对环境 `γ`{.Agda} 记作 `γ ⊨̃ φ`{.Agda}；它就是来自 `L.Constructible`{.Agda} 的共用满足关系，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的底层类型。
+可构造宇宙的元素是 `S`{.Agda} 的元素：`V♯`{.Agda} 的一个集合，配上它可构造的证明。结构 `𝒮̃ʟ`{.Agda} 在 `S`{.Agda} 上解释成员关系，`x ∈ᵗ y`{.Agda} 是 `x ∈ˢ y`{.Agda} 的真值的底层类型。真值的合取是 `_∧_`{.Agda}。常元取自 `S`{.Agda} 的公式，在可构造宇宙内部由满足关系求值，对环境 `γ`{.Agda} 记作 `γ ⊨̃ φ`{.Agda}；它就是来自 `L.Constructible`{.Agda} 的共用满足关系，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的底层类型。
 <!--ja-->
 ## 構造としての構成可能宇宙
 
-構成可能宇宙の要素は `S`{.Agda} の要素、すなわち `V♯`{.Agda} の集合とそれが構成可能であることの証明の対である。構造 `𝒮̃ʟ`{.Agda} が `S`{.Agda} の上の所属を解釈し、`x ∈ᵗ y`{.Agda} は `x ∈ˢ y`{.Agda} の真理値の基礎型である。真理値の連言は `_∧̃_`{.Agda} である。定数が `S`{.Agda} から取られる論理式は、構成可能宇宙の内部で充足関係によって評価され、環境 `γ`{.Agda} に対して `γ ⊨̃ φ`{.Agda} と書く。これは `L.Constructible`{.Agda} から来る共有の充足関係であり、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} がその基礎型である。
+構成可能宇宙の要素は `S`{.Agda} の要素、すなわち `V♯`{.Agda} の集合とそれが構成可能であることの証明の対である。構造 `𝒮̃ʟ`{.Agda} が `S`{.Agda} の上の所属を解釈し、`x ∈ᵗ y`{.Agda} は `x ∈ˢ y`{.Agda} の真理値の基礎型である。真理値の連言は `_∧_`{.Agda} である。定数が `S`{.Agda} から取られる論理式は、構成可能宇宙の内部で充足関係によって評価され、環境 `γ`{.Agda} に対して `γ ⊨̃ φ`{.Agda} と書く。これは `L.Constructible`{.Agda} から来る共有の充足関係であり、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} がその基礎型である。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ} using ( _∧̃_ )
+open Connectives {ℓ} using ( _∧_ )
 ```
 
 <!--en-->
@@ -208,7 +208,7 @@ opaque
 
 ```agda
   seqL-spec : (A x : S) → (x ∈ˢ seqL A)
-            ≡ ((x ∈ˢ amb A) ∧̃ ((x ∷ []) ⊨̃ seqFo A))
+            ≡ ((x ∈ˢ amb A) ∧ ((x ∷ []) ⊨̃ seqFo A))
   seqL-spec A = hasSeparationL (amb A) (seqFo A) .fst .snd
 ```
 

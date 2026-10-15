@@ -20,7 +20,7 @@ open import Base.Prelude
 module ExcludedMiddleOneLevelUp where
 
 open import Base.DoubleNegationSheaf
-  using ( isNull; null⊥; null⇒; null¬
+  using ( isNull; null⊥; null→; null¬
         ; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯; null∥∥♯; decProp
         ; Ω♯⁺; ⟨_⟩♯; module Connectives )
 open import Base.InternalClassical
@@ -31,13 +31,13 @@ open import Base.Resizing using ( NullResizing; StableResizing; lowerNull )
 -- (1) internal excluded middle one level up
 
 LEM♯⁺ WLEM♯⁺ : (ℓ : Level) → Type (ℓ-suc (ℓ-suc ℓ))
-LEM♯⁺ ℓ = (Q : Ω♯⁺ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯
+LEM♯⁺ ℓ = (Q : Ω♯⁺ ℓ) → ⟨ Q ∨̃ ¬ Q ⟩♯
   where open Connectives {ℓ} {ℓ-suc ℓ}
-WLEM♯⁺ ℓ = (Q : Ω♯⁺ ℓ) → ⟨ ¬̃ Q ∨̃ ¬̃ ¬̃ Q ⟩♯
+WLEM♯⁺ ℓ = (Q : Ω♯⁺ ℓ) → ⟨ ¬ Q ∨̃ ¬ ¬ Q ⟩♯
   where open Connectives {ℓ} {ℓ-suc ℓ}
 
 ------------------------------------------------------------------------
--- (2) excluded middle under null resizing: the decision Q ∨̃ ¬̃ Q is null and
+-- (2) excluded middle under null resizing: the decision Q ∨̃ ¬ Q is null and
 -- irrefutable but too large to be a test; its copy given by nr serves as the test
 
 module Classical {ℓ : Level} (nr : NullResizing ℓ) where
@@ -50,10 +50,10 @@ module Classical {ℓ : Level} (nr : NullResizing ℓ) where
     where
 
     D : Ω♯⁺ ℓ
-    D = Q ∨̃ ¬̃ Q
+    D = Q ∨̃ ¬ Q
 
   byCases : ∀ {ℓ'} (Q : hProp (ℓ-suc ℓ)) (Z : hProp ℓ') → isNull ℓ Z
-          → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
+          → (⟨ Q ⟩ → ⟨ Z ⟩) → ((⟨ Q ⟩ → ⊥₀) → ⟨ Z ⟩) → ⟨ Z ⟩
   byCases Q Z nZ f g = rec♯ Z nZ (⊎-rec (rec♯ Z nZ f) (λ n → g λ q → ⊥*-rec (n ∣ q ∣♯)))
     (excluded-middle (∥ ⟨ Q ⟩ ∥♯ₚ[ ℓ ] , null∥∥♯ ⟨ Q ⟩))
 
@@ -71,22 +71,22 @@ LEM♯⁺↔NullResizing = LEM♯⁺→NullResizing , Classical.excluded-middle
 -- (4) weak excluded middle is stable resizing
 
 StableResizing→WLEM♯⁺ : ∀ {ℓ} → StableResizing ℓ → WLEM♯⁺ ℓ
-StableResizing→WLEM♯⁺ {ℓ} sr Q = byCasesˢ (N .fst) (sr (N .fst) nN) ((¬̃ Q ∨̃ N) .fst) ((¬̃ Q ∨̃ N) .snd)
+StableResizing→WLEM♯⁺ {ℓ} sr Q = byCasesˢ (N .fst) (sr (N .fst) nN) ((¬ Q ∨̃ N) .fst) ((¬ Q ∨̃ N) .snd)
   (λ nnq → ∣ inr nnq ∣♯) (λ n → ∣ inl (λ q → ⊥₀-rec (n λ nq → nq q)) ∣♯)
   where
 
   open Connectives {ℓ} {ℓ-suc ℓ}
   N : Ω♯⁺ ℓ
-  N = ¬̃ ¬̃ Q
+  N = ¬ ¬ Q
   nN : isNull (ℓ-suc ℓ) (N .fst)
-  nN = null⇒ (ℓ-suc ℓ) ((¬̃ Q) .fst) ⊥ (null⊥ (ℓ-suc ℓ))
+  nN = null→ (ℓ-suc ℓ) ⟨ (¬ Q) .fst ⟩ (⊥ .fst) (null⊥ (ℓ-suc ℓ))
 
 WLEM♯⁺→StableResizing : ∀ {ℓ} → WLEM♯⁺ ℓ → StableResizing ℓ
 WLEM♯⁺→StableResizing {ℓ} w A nA = decided-small A (lowerNull A nA) (map♯ decide (w (A , lowerNull A nA)))
   where
 
   open Connectives {ℓ} {ℓ-suc ℓ}
-  decide : ⟨ ¬̃ (A , lowerNull A nA) ⟩♯ ⊎ ⟨ ¬̃ ¬̃ (A , lowerNull A nA) ⟩♯ → ⟨ A ⟩ ⊎ ⟨ ¬ A ⟩
+  decide : ⟨ ¬ (A , lowerNull A nA) ⟩♯ ⊎ ⟨ ¬ ¬ (A , lowerNull A nA) ⟩♯ → ⟨ A ⟩ ⊎ (⟨ A ⟩ → ⊥₀)
   decide (inl na)  = inr λ a → ⊥*-rec (na a)
   decide (inr nna) = inl (nA A (λ na → ⊥*-rec (nna λ a → ⊥₀-rec (na a))) λ a → a)
 
@@ -117,4 +117,4 @@ WLEM↔WLEM×WLEM♯⁺ {ℓ} = fwd , bwd
   bwd : WLEM ℓ × WLEM♯⁺ ℓ → WLEM (ℓ-suc ℓ)
   bwd (wem , w) P = ⊎-rec (λ nc → inr λ np → nc (equivFun (c .snd) np))
     (λ nnc → inl λ p → nnc λ x → invEq (c .snd) x p) (wem (c .fst))
-    where c = WLEM♯⁺→StableResizing w (¬ P) (null¬ (ℓ-suc ℓ) P)
+    where c = WLEM♯⁺→StableResizing w ((⟨ P ⟩ → ⊥₀) , isProp→ isProp⊥) (null¬ (ℓ-suc ℓ) ⟨ P ⟩)

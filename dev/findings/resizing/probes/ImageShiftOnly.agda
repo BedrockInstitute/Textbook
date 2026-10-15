@@ -18,7 +18,7 @@ open import Base.Prelude
 module ImageShiftOnly {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
-  using ( isNull; ⟨_⟩♯; Ω♯⁺; Ω♯⁺≡; ∥∥♯→¬¬; nullΠ; null∧; null¬; extract; module Connectives )
+  using ( isNull; ⟨_⟩♯; Ω♯⁺; Ω♯⁺≡; ∥∥♯→¬¬; nullΠ; null×; null¬; extract; module Connectives )
 open import Base.Resizing using ( Ω♯Resizing )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ; nullPath; isSheafV♯; ∈-induction; extensionalV )
@@ -50,13 +50,13 @@ module LeastInternal (Ord : V♯ → Ω⁺)
 
   -- if no least member existed, membership induction would empty the class
   none : (φ : V♯ → Ω⁺) → ((Σ[ x ∶ V♯ ] ⟨ IsLeast φ x ⟩♯) → ⊥₀) → (x : V♯) → ⟨ φ x ⟩♯ → ⊥₀
-  none φ k = ∈-induction (λ x → ¬ (φ x .fst)) (λ x → null¬ ℓ (φ x .fst))
+  none φ k = ∈-induction (λ x → (⟨ φ x ⟩♯ → ⊥₀) , isProp→ isProp⊥) (λ x → null¬ ℓ ⟨ φ x ⟩♯)
     λ x ih p → k (x , p , λ y q l → ih y l q)
 
   -- the internal principle: ∃⁺ x. φ x  →  ∃⁺ x. IsLeast φ x
   leastOrd⁺ : (φ : V♯ → Ω⁺) → ((x : V♯) → ⟨ φ x ⟩♯ → ⟨ Ord x ⟩♯)
             → ⟨ ∃⁺ φ ⟩♯ → ⟨ ∃⁺ (IsLeast φ) ⟩♯
-  leastOrd⁺ φ ord nn k = nn (rec₁ isProp⊥ λ v → none φ (λ l → k ∣ l ∣₁) (v .fst) (v .snd))
+  leastOrd⁺ φ ord nn k = nn (λ v → none φ (λ l → k (l)) (v .fst) (v .snd))
 
 -- the instance for the book's ordinals: trichotomy from V.Ordinal.Linear, read in ¬¬
 module LeastL (Ω♯r : Ω♯Resizing ℓ) where
@@ -64,7 +64,7 @@ module LeastL (Ω♯r : Ω♯Resizing ℓ) where
   open import V.Ordinal.Linear {ℓ} Ω♯r using ( Tri; ord-tri )
 
   tri : (x y : V♯) → ⟨ Ord x ⟩♯ → ⟨ Ord y ⟩♯ → (((x ∈ᵗ y) ⊎ ((x ≡ y) ⊎ (y ∈ᵗ x))) → ⊥₀) → ⊥₀
-  tri x y ox oy k = ∥∥♯→¬¬ (ord-tri x ox y oy) (rec₁ isProp⊥ k)
+  tri x y ox oy k = ∥∥♯→¬¬ (ord-tri x ox y oy) k
 
   open LeastInternal Ord tri public
 
@@ -94,7 +94,7 @@ module Orthodox where
   open Connectives {ℓ} {ℓ-suc ℓ}
 
   ∃!̃ : (V♯ → Ω♯⁺ ℓ) → Ω♯⁺ ℓ
-  ∃!̃ φ = ∃̃[ y ∶ V♯ ] (φ y ∧̃ (∀̃[ y' ∶ V♯ ] (φ y' ⇒̃ PathΩ y' y)))
+  ∃!̃ φ = ∃̃[ y ∶ V♯ ] (φ y ∧ (∀[ y' ∶ V♯ ] (φ y' ⇒ PathΩ y' y)))
 
   -- the internal ∃! hypothesis of Replacement gives the isContr hypothesis of the record
   orthodox→data : (φ : V♯ → Ω♯⁺ ℓ) → ⟨ ∃!̃ φ ⟩♯ → isContr (Σ[ y ∶ V♯ ] ⟨ φ y ⟩♯)
@@ -102,9 +102,9 @@ module Orthodox where
     Σ≡Prop (λ y → ⟨ φ y .fst ⟩isProp) (w .snd .snd y p ∙ sym (w .snd .snd y' p')) }
     where
     ψ : V♯ → hProp (ℓ-suc ℓ)
-    ψ y = (φ y ∧̃ (∀̃[ y' ∶ V♯ ] (φ y' ⇒̃ PathΩ y' y))) .fst
+    ψ y = (φ y ∧ (∀[ y' ∶ V♯ ] (φ y' ⇒ PathΩ y' y))) .fst
     nψ : (y : V♯) → isNull ℓ (ψ y)
-    nψ y = (φ y ∧̃ (∀̃[ y' ∶ V♯ ] (φ y' ⇒̃ PathΩ y' y))) .snd
+    nψ y = (φ y ∧ (∀[ y' ∶ V♯ ] (φ y' ⇒ PathΩ y' y))) .snd
     uψ : (y y' : V♯) → ⟨ ψ y ⟩ → ⟨ ψ y' ⟩ → y ≡ y'
     uψ y y' (p , _) (_ , u') = u' y p
     w : Σ[ y ∶ V♯ ] ⟨ ψ y ⟩
@@ -115,7 +115,7 @@ module Orthodox where
   SetOf Q = Σ[ b ∶ V♯ ] ((x : V♯) → (x ∈ b) ≡ Q x)
 
   orthodox→setOf : (Q : V♯ → Ω♯⁺ ℓ)
-    → ⟨ ∃̃[ b ∶ V♯ ] ∀̃[ x ∶ V♯ ] (((x ∈ b) ⇒̃ Q x) ∧̃ (Q x ⇒̃ (x ∈ b))) ⟩♯
+    → ⟨ ∃̃[ b ∶ V♯ ] ∀[ x ∶ V♯ ] (((x ∈ b) ⇒ Q x) ∧ (Q x ⇒ (x ∈ b))) ⟩♯
     → isContr (SetOf Q)
   orthodox→setOf Q t = inhProp→isContr (w .fst , λ x → Ω♯⁺≡ (w .snd x .fst) (w .snd x .snd))
     λ { (b , s) (b' , s') → Σ≡Prop (λ b → isPropΠ λ x → isSetΩ♯⁺ _ _)
@@ -125,9 +125,9 @@ module Orthodox where
     isSetΩ♯⁺ : isSet (Ω♯⁺ ℓ)
     isSetΩ♯⁺ = isSetHProp♯ ℓ (ℓ-suc ℓ)
     ψ : V♯ → hProp (ℓ-suc ℓ)
-    ψ b = (∀̃[ x ∶ V♯ ] (((x ∈ b) ⇒̃ Q x) ∧̃ (Q x ⇒̃ (x ∈ b)))) .fst
+    ψ b = (∀[ x ∶ V♯ ] (((x ∈ b) ⇒ Q x) ∧ (Q x ⇒ (x ∈ b)))) .fst
     nψ : (b : V♯) → isNull ℓ (ψ b)
-    nψ b = (∀̃[ x ∶ V♯ ] (((x ∈ b) ⇒̃ Q x) ∧̃ (Q x ⇒̃ (x ∈ b)))) .snd
+    nψ b = (∀[ x ∶ V♯ ] (((x ∈ b) ⇒ Q x) ∧ (Q x ⇒ (x ∈ b)))) .snd
     uψ : (b b' : V♯) → ⟨ ψ b ⟩ → ⟨ ψ b' ⟩ → b ≡ b'
     uψ b b' s s' = extensionalV λ x → Ω♯⁺≡ (λ m → s' x .snd (s x .fst m)) (λ m → s x .snd (s' x .fst m))
     w : Σ[ b ∶ V♯ ] ⟨ ψ b ⟩

@@ -912,7 +912,7 @@ The type `smallNull Q`{.Agda} is the nullness of `Q`{.Agda} with the irrefutable
 
 ```agda
   smallNull : hProp ℓ → Type ℓ
-  smallNull Q = (x : X) → isIrrefutable (equivFun e x) → (⟨ equivFun e x ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩
+  smallNull Q = (x : X) → isIrrefutable ⟨ equivFun e x ⟩ → (⟨ equivFun e x ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩
 ```
 
 <!--en-->
@@ -927,7 +927,7 @@ Both forms of nullness are propositions, so maps in the two directions give the 
   null≃ : (Q : hProp ℓ) → isNull ℓ Q ≃ smallNull Q
   null≃ Q = propBiimpl→Equiv (isPropIsNull ℓ Q) (isPropΠ2 λ _ _ → isProp→ ⟨ Q ⟩isProp)
     (λ n x → n (equivFun e x))
-    (λ m P d f → m (invEq e P) (subst isIrrefutable (sym (secEq e P)) d)
+    (λ m P d f → m (invEq e P) (subst (λ R → isIrrefutable ⟨ R ⟩) (sym (secEq e P)) d)
                    (λ q → f (subst ⟨_⟩ (secEq e P) q)))
 ```
 
@@ -1144,16 +1144,16 @@ NullResizing→SheafLift {ℓ} nr X setX sX st = extraction→sheaf X setX st ex
 ```
 
 <!--en-->
-Let a unique predicate `φ`{.Agda}, with uniqueness `u`{.Agda}, and an irrefutable existence `nn`{.Agda} be given. The proposition `W`{.Agda} of its solutions is null for level `ℓ`{.Agda}, as shown below, and null resizing gives it a small copy; `null→stableˢ`{.Agda} then removes the double negation from the truncated existence.
+Let a unique predicate `φ`{.Agda}, with uniqueness `u`{.Agda}, and an irrefutable existence `nn`{.Agda} be given. The proposition `W`{.Agda} of its solutions is null for level `ℓ`{.Agda}, as shown below, and null resizing gives it a small copy; `null→stableˢ`{.Agda} then removes the double negation from `nn`{.Agda}, a proof of `isIrrefutable ⟨ W ⟩`{.Agda}.
 <!--zh-->
-给定唯一谓词 `φ`{.Agda} 及其唯一性 `u`{.Agda}，以及不可反驳的存在 `nn`{.Agda}。由下文，其解构成的命题 `W`{.Agda} 相对于等级 `ℓ`{.Agda} 是零化命题，零化命题降级为它提供小副本；于是 `null→stableˢ`{.Agda} 去掉截断存在上的双重否定。
+给定唯一谓词 `φ`{.Agda} 及其唯一性 `u`{.Agda}，以及不可反驳的存在 `nn`{.Agda}。由下文，其解构成的命题 `W`{.Agda} 相对于等级 `ℓ`{.Agda} 是零化命题，零化命题降级为它提供小副本；于是 `null→stableˢ`{.Agda} 去掉 `nn`{.Agda} 上的双重否定，`nn`{.Agda} 是 `isIrrefutable ⟨ W ⟩`{.Agda} 的证明。
 <!--ja-->
-一意性 `u`{.Agda} をもつ述語 `φ`{.Agda} と、反論不能な存在 `nn`{.Agda} が与えられたとする。その解の命題 `W`{.Agda} は、下で示すようにレベル `ℓ`{.Agda} に関して零化命題であり、零化命題リサイズがそれに小さな複製を与える。そこで `null→stableˢ`{.Agda} が切り詰めた存在から二重否定を外す。
+一意性 `u`{.Agda} をもつ述語 `φ`{.Agda} と、反論不能な存在 `nn`{.Agda} が与えられたとする。その解の命題 `W`{.Agda} は、下で示すようにレベル `ℓ`{.Agda} に関して零化命題であり、零化命題リサイズがそれに小さな複製を与える。そこで `null→stableˢ`{.Agda} が、`isIrrefutable ⟨ W ⟩`{.Agda} の証明 `nn`{.Agda} から二重否定を外す。
 <!--/-->
 
 ```agda
   extract : Extraction X
-  extract φ u nn = null→stableˢ W (nr W nW) nW λ k → nn (rec₁ isProp⊥ k)
+  extract φ u nn = null→stableˢ W (nr W nW) nW nn
     where
 ```
 
@@ -1207,7 +1207,7 @@ The decision is `D`{.Agda}. Its nullness `nD`{.Agda} at its own level comes from
 
 ```agda
   D : hProp (ℓ-suc ℓ)
-  D = ∥ ⟨ A ⟩ ⊎ ⟨ ¬ A ⟩ ∥♯ₚ[ ℓ ]
+  D = ∥ ⟨ A ⟩ ⊎ (⟨ A ⟩ → ⊥₀) ∥♯ₚ[ ℓ ]
   nD : isNull (ℓ-suc ℓ) D
   nD = isSheaf→null D (sl ⟨ D ⟩ (isProp→isSet squash♯) (null→isSheaf D (null∥∥♯ _)) λ x y _ → squash♯ x y)
 ```
@@ -1305,7 +1305,7 @@ The lemma has two instances in the book. In this chapter the sheaf is the small 
 
 ```agda
 isSheafΩ♯→StableResizing : ∀ {ℓ} → isSheaf (ℓ-suc ℓ) (Ω♯ ℓ) → StableResizing ℓ
-isSheafΩ♯→StableResizing {ℓ} s = Separated (Ω♯ ℓ) s (⊤ , null⊤ ℓ) (⊥ , null⊥ ℓ) (λ T → T .fst) tt* ⊥*-rec
+isSheafΩ♯→StableResizing {ℓ} s = Separated (Ω♯ ℓ) s ((⊤* , isProp⊤*) , null⊤ ℓ) ((⊥* , isProp⊥*) , null⊥ ℓ) (λ T → T .fst) tt* ⊥*-rec
 ```
 
 <!--en-->

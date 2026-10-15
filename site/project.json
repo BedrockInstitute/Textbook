@@ -177,7 +177,6 @@
         "isProp⊥*"
       ],
       "Cubical.Data.Unit": [
-        "Unit",
         "Unit*",
         "isPropUnit*",
         "tt",
@@ -192,17 +191,7 @@
         "Σ≡Prop"
       ],
       "Cubical.Functions.Logic": [
-        "_⇒_",
-        "_⊓_",
-        "_⊔_",
-        "¬_",
-        "⇔toPath",
-        "∀[]-syntax",
-        "∀[∶]-syntax",
-        "∃[]-syntax",
-        "∃[∶]-syntax",
-        "∥_∥ₚ",
-        "⊤"
+        "⇔toPath"
       ],
       "Cubical.Data.Sum": [
         "_⊎_",
@@ -253,16 +242,15 @@
       ],
       "Cubical.Foundations.HLevels": [
         "hProp",
-        "inhProp→isContr",
         "isOfHLevelLift",
         "isOfHLevelRespectEquiv",
         "isProp×",
         "isPropΠ",
+        "isPropΠ2",
         "isPropΣ",
         "isProp→",
-        "isSetHProp",
-        "isSetΣSndProp",
-        "Π-contractDom"
+        "isSetΣ",
+        "isSetΣSndProp"
       ],
       "Cubical.Foundations.Equiv": [
         "_≃_",
@@ -281,9 +269,6 @@
         "_≃_",
         "equivFun"
       ],
-      "Cubical.Foundations.Equiv.Properties": [
-        "congEquiv"
-      ],
       "Cubical.Foundations.Isomorphism": [
         "Iso",
         "iso",
@@ -295,20 +280,6 @@
         "_∷_",
         "lookup",
         "map"
-      ],
-      "Cubical.HITs.PropositionalTruncation": [
-        "map",
-        "rec",
-        "squash₁",
-        "∣_∣₁",
-        "∥_∥₁"
-      ],
-      "Cubical.Relation.Nullary": [
-        "Dec",
-        "isPropDec",
-        "mapDec",
-        "no",
-        "yes"
       ]
     },
     "prelude_module": "Base.Prelude",

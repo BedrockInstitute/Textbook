@@ -14,7 +14,7 @@
 open import Base.Prelude
 module Scott {ℓ : Level} where
 
-open import Base.DoubleNegationSheaf using ( Ω♯; ⟨_⟩♯; isNull; nullΠ; null¬ )
+open import Base.DoubleNegationSheaf using ( isIrrefutable; Ω♯; ⟨_⟩♯; isNull; nullΠ; null¬ )
 open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
@@ -63,11 +63,11 @@ module Trick (ex : Extraction V♯) (sr : StableResizing ℓ)
     noMin x k ρ z r e = ∈-induction Z nullZ step ρ z (r , e)
       where
       B : V♯ → N → hProp (ℓ-suc ℓ)
-      B ρ z = R x z .fst ∧ ((rank (z .fst) ≡ ρ) , isSetV♯ _ _)
+      B ρ z = (⟨ R x z ⟩♯ × (rank (z .fst) ≡ ρ)) , isProp× (isPropΩ⁺ (R x z)) (isSetV♯ _ _)
       Z : V♯ → hProp (ℓ-suc ℓ)
-      Z ρ = ∀[ z ∶ N ] ¬ B ρ z
+      Z ρ = ((z : N) → ⟨ B ρ z ⟩ → ⊥₀) , isPropΠ λ _ → isProp→ isProp⊥
       nullZ : (ρ : V♯) → isNull ℓ (Z ρ)
-      nullZ ρ = nullΠ ℓ (λ z → ¬ B ρ z) λ z → null¬ ℓ (B ρ z)
+      nullZ ρ = nullΠ ℓ (λ z → (⟨ B ρ z ⟩ → ⊥₀) , isProp→ isProp⊥) λ z → null¬ ℓ ⟨ B ρ z ⟩
       step : (ρ : V♯) → ((ρ' : V♯) → ρ' ∈ᵗ ρ → ⟨ Z ρ' ⟩) → ⟨ Z ρ ⟩
       step ρ ih z (r , e) = k (z , r , λ z' r' l →
         ih (rank (z' .fst)) (subst (rank (z' .fst) ∈ᵗ_) e l) z' (r' , refl))
@@ -101,8 +101,8 @@ module Trick (ex : Extraction V♯) (sr : StableResizing ℓ)
                  (inb v (sameRank x (v , m .fst) z (m .snd (m .fst) .fst) (m .snd (m .fst) .snd) rz mz))
                  (equivFun (sz v .snd) m))
 
-    exists : (x : N) → ⟨ ¬ ¬ (∃[ s ∶ V♯ ] ψ x s .fst) ⟩
-    exists x k = minimal x λ w → k ∣ build x w ∣₁
+    exists : (x : N) → isIrrefutable (Σ[ s ∶ V♯ ] ⟨ ψ x s ⟩♯)
+    exists x k = minimal x λ w → k (build x w)
 
     -- (S1) the Scott set, extracted by the description axiom
     scott : N → V♯
@@ -143,7 +143,7 @@ module Trick (ex : Extraction V♯) (sr : StableResizing ℓ)
     Q' = Σ[ s ∶ V♯ ] ⟨ IsScott s ⟩♯
 
     cls : N → Q'
-    cls x = scott x , λ k → k ∣ x , refl ∣₁
+    cls x = scott x , λ k → k (x , refl)
 
     isSetQ' : isSet Q'
     isSetQ' = isSetΣ isSetV♯ λ s → isProp→isSet (isPropΩ⁺ (IsScott s))
@@ -158,7 +158,7 @@ module Trick (ex : Extraction V♯) (sr : StableResizing ℓ)
     effective' x y e = effective x y (cong fst e)
 
     representative : (u : Q') → ((Σ[ x ∶ N ] (cls x ≡ u)) → ⊥₀) → ⊥₀
-    representative (s , h) k = h (rec₁ isProp⊥ λ w →
+    representative (s , h) k = h (λ w →
       k (w .fst , Σ≡Prop (λ s → isPropΩ⁺ (IsScott s)) (w .snd)))
 
     -- E for the extension, from the one axiom (A1), with no NameStable

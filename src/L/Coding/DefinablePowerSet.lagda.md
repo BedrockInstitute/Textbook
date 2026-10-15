@@ -65,11 +65,11 @@ open import L.Coding.UniformSatisfaction {ℓ} ds Ω♯r using ( keyBridge; fr; 
 ```
 
 <!--en-->
-Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. The connectives on truth values, among them the conjunction `_∧̃_`{.Agda}, come from the module `Connectives`{.Agda}.
+Elements of the constructible universe are sets together with a proof of constructibility, and `S`{.Agda} is their type. Membership in the cumulative hierarchy is `x ∈ᵗ y`{.Agda}, and satisfaction in the constructible universe is `γ ⊨̃ φ`{.Agda}, the shared satisfaction relation imported from `L.Constructible`{.Agda}. The connectives on truth values, among them the conjunction `_∧_`{.Agda}, come from the module `Connectives`{.Agda}.
 <!--zh-->
-可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。真值上的联结词，包括合取 `_∧̃_`{.Agda}，来自模块 `Connectives`{.Agda}。
+可构造宇宙的元素是带有可构造性证明的集合，`S`{.Agda} 是它们的类型。累积层级中的成员关系记作 `x ∈ᵗ y`{.Agda}，可构造宇宙中的满足关系记作 `γ ⊨̃ φ`{.Agda}，即从 `L.Constructible`{.Agda} 导入的共用满足关系。真值上的联结词，包括合取 `_∧_`{.Agda}，来自模块 `Connectives`{.Agda}。
 <!--ja-->
-構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。真理値の結合子は、連言 `_∧̃_`{.Agda} を含めて、モジュール `Connectives`{.Agda} から来る。
+構成可能宇宙の要素は、構成可能性の証明を伴う集合であり、`S`{.Agda} はその型である。累積階層での帰属関係は `x ∈ᵗ y`{.Agda}、構成可能宇宙での充足関係は `γ ⊨̃ φ`{.Agda} と書く。この充足関係は `L.Constructible`{.Agda} から取り込む共有のものである。真理値の結合子は、連言 `_∧_`{.Agda} を含めて、モジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
@@ -1012,7 +1012,7 @@ module _ (A : S) where
 ```agda
     defined-membership : (ψ : Formula ⟪ A .fst ⟫ 1) (y : V♯)
                        → (y ∈ DA.defSet ψ)
-                       ≡ ((y ∈ A .fst) ∧̃ (envOne y ∈ (Sat A (toS ψ)) .fst))
+                       ≡ ((y ∈ A .fst) ∧ (envOne y ∈ (Sat A (toS ψ)) .fst))
 ```
 
 <!--en-->
@@ -1173,10 +1173,10 @@ The equation `agrees`{.Agda} compares the membership of an element `y`{.Agda} in
 
 ```agda
     agrees : (y : S) → (y .fst ∈ z .fst)
-           ≡ ((y .fst ∈ (lookup w γ) .fst) ∧̃ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst))
+           ≡ ((y .fst ∈ (lookup w γ) .fst) ∧ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst))
     agrees y = cong (λ X → y .fst ∈ X) (sym qz)
       ∙ defined-membership ψ (y .fst)
-      ∙ cong (λ X → (y .fst ∈ X) ∧̃ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst)) (sym qw)
+      ∙ cong (λ X → (y .fst ∈ X) ∧ (envOne (y .fst) ∈ (Sat A (toS ψ)) .fst)) (sym qw)
 ```
 
 <!--en-->

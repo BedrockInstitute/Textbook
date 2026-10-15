@@ -64,11 +64,11 @@ The chapter first defines comparison data, then states the order laws together, 
 
 
 <!--en-->
-The search must also live with incomplete information. The hypothesis says only that the set of witnesses is merely inhabited, an inhabitant of the sheaf existential `∥_∥♯[_]`{.Agda}, and at each descent step the question whether some strictly smaller witness remains is again a mere existence statement, again a sheaf existential. Neither hands over a chosen witness, and neither needs to: a sheaf existential may be eliminated because the goal, itself a sheaf existential of a least element, is a null proposition. A classical decision enters precisely to turn each such existence question into a two-way decision, a proof or a refutation, valid inside the logic of null propositions.
+The search must also live with incomplete information. The hypothesis says only that the set of witnesses is merely inhabited, an inhabitant of the sheaf existential `∥_∥♯[_]`{.Agda}, and at each descent step the question whether some strictly smaller witness remains is again an existence statement that names no witness, again a sheaf existential. Neither hands over a chosen witness, and neither needs to: a sheaf existential may be eliminated because the goal, itself a sheaf existential of a least element, is a null proposition. A classical decision enters precisely to turn each such existence question into a two-way decision, a proof or a refutation, valid inside the logic of null propositions.
 <!--zh-->
 搜索还必须与不完整的信息共处。假设只说见证的集合「仅仅非空」，即层化存在量化 `∥_∥♯[_]`{.Agda} 的一个居民；而每一步下降所问的「是否仍有严格更小的见证」同样是单纯存在陈述，也是层化存在量化。这两处都不交出被选定的见证，也不需要交出：层化存在量化之所以能消去，是因为目标，即最小见证的层化存在量化，本身是零化命题。经典判定恰好用来把每个这样的存在问题变成证明或反驳的两路判定，这种判定在零化命题的逻辑之内有效。
 <!--ja-->
-探索はさらに、不完全な情報のもとで行われなければならない。仮定が言うのは、証人の集合が「単に非空」であること、つまり層化存在量化 `∥_∥♯[_]`{.Agda} の住人が存在することだけである。また各降下段階で問われる「真に小さい証人がまだ残っているか」も、やはり単なる存在文であり、これも層化存在量化である。どちらも選ばれた証人を手渡すわけではなく、手渡す必要もない。層化存在量化の除去が許されるのは、目標である最小の証人の層化存在量化がそれ自体零化命題だからである。古典的な判定が入るのはまさに、そのような存在の問いを証明か反証かへの二路判定に変える箇所であり、この判定は零化命題の論理の内部で有効である。
+探索はさらに、不完全な情報のもとで行われなければならない。仮定が言うのは、証人の集合が「単に非空」であること、つまり層化存在量化 `∥_∥♯[_]`{.Agda} の住人が存在することだけである。また各降下段階で問われる「真に小さい証人がまだ残っているか」も、やはり証人を名指さない存在の主張であり、これも層化存在量化である。どちらも選ばれた証人を手渡すわけではなく、手渡す必要もない。層化存在量化の除去が許されるのは、目標である最小の証人の層化存在量化がそれ自体零化命題だからである。古典的な判定が入るのはまさに、そのような存在の問いを証明か反証かへの二路判定に変える箇所であり、この判定は零化命題の論理の内部で有効である。
 <!--/-->
 
 ```agda
@@ -299,7 +299,7 @@ The elimination of the hypothesis is legitimate because the target is itself a s
 <!--/-->
 
 ```agda
-  leastExistsBy : (P : A → Ω♯⁺ ℓ) → ((a : A) → ∥ ⟨ Smaller P a ⟩ ⊎ ⟨ ¬ Smaller P a ⟩ ∥♯[ ℓ ])
+  leastExistsBy : (P : A → Ω♯⁺ ℓ) → ((a : A) → ∥ ⟨ Smaller P a ⟩ ⊎ (⟨ Smaller P a ⟩ → ⊥₀) ∥♯[ ℓ ])
                 → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → ∥ Σ[ a ∶ A ] IsLeast P a ∥♯[ ℓ ]
   leastExistsBy P dec = rec♯ Goal (null∥∥♯ _) start
     where
@@ -328,7 +328,7 @@ The statement carried along the descent is `Z a`{.Agda}: if `a`{.Agda} satisfies
 
 ```agda
     Z : A → hProp (ℓ-max ℓc (ℓ-suc ℓ))
-    Z a = P a .fst ⇒ Goal
+    Z a = (⟨ P a ⟩♯ → ⟨ Goal ⟩) , isProp→ ⟨ Goal ⟩isProp
 ```
 
 <!--en-->
@@ -381,7 +381,7 @@ In the negative case, `stop`{.Agda} observes that no element below `a`{.Agda} sa
 <!--/-->
 
 ```agda
-      stop : ⟨ ¬ Smaller P a ⟩ → ⟨ Goal ⟩
+      stop : (⟨ Smaller P a ⟩ → ⊥₀) → ⟨ Goal ⟩
       stop nsm = ∣ a , pa , (λ b pb b<a → nsm ∣ b , ∣ b<a ∣♯ , pb ∣♯) ∣♯
 ```
 
@@ -407,7 +407,7 @@ Finally `start`{.Agda} feeds a starting witness to `Sheafified.induction`{.Agda}
 <!--/-->
 
 ```agda
-  leastExists : ((Q : hProp (ℓ-max ℓc (ℓ-suc ℓ))) → ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]) → (P : A → Ω♯⁺ ℓ)
+  leastExists : ((Q : hProp (ℓ-max ℓc (ℓ-suc ℓ))) → ∥ ⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀) ∥♯[ ℓ ]) → (P : A → Ω♯⁺ ℓ)
               → ∥ Σ[ a ∶ A ] ⟨ P a ⟩♯ ∥♯[ ℓ ] → ∥ Σ[ a ∶ A ] IsLeast P a ∥♯[ ℓ ]
   leastExists em P = leastExistsBy P (λ a → em (Smaller P a))
 ```

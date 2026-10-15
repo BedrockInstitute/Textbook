@@ -91,15 +91,15 @@ open import L.GCH.CondensationTransfer {ℓ} ds Ω♯r using ( module Condense )
 <!--en-->
 ## The hierarchy and its constructible part
 
-Every set below is an element of the cumulative hierarchy `V♯`{.Agda}, and membership in the hierarchy is a null proposition. Opening the structure `𝒮̃ᵥ`{.Agda} brings its carrier `S`{.Agda} into scope. The underlying type `x ∈ᵗ y`{.Agda} of the truth value of membership is the form in which membership appears in hypotheses and conclusions, and the module `Connectives`{.Agda} supplies the logical operations on null propositions, among them the conjunction `_∧̃_`{.Agda}.
+Every set below is an element of the cumulative hierarchy `V♯`{.Agda}, and membership in the hierarchy is a null proposition. Opening the structure `𝒮̃ᵥ`{.Agda} brings its carrier `S`{.Agda} into scope. The underlying type `x ∈ᵗ y`{.Agda} of the truth value of membership is the form in which membership appears in hypotheses and conclusions, and the module `Connectives`{.Agda} supplies the logical operations on null propositions, among them the conjunction `_∧_`{.Agda}.
 <!--zh-->
 ## 层级及其可构造部分
 
-下面的每个集合都是累积层级 `V♯`{.Agda} 的元素，而层级中的成员关系是零化命题。打开结构 `𝒮̃ᵥ`{.Agda} 就得到它的载体 `S`{.Agda}。成员关系真值的底层类型 `x ∈ᵗ y`{.Agda} 是成员关系在假设与结论中出现的形式，模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧̃_`{.Agda}。
+下面的每个集合都是累积层级 `V♯`{.Agda} 的元素，而层级中的成员关系是零化命题。打开结构 `𝒮̃ᵥ`{.Agda} 就得到它的载体 `S`{.Agda}。成员关系真值的底层类型 `x ∈ᵗ y`{.Agda} 是成员关系在假设与结论中出现的形式，模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧_`{.Agda}。
 <!--ja-->
 ## 階層とその構成可能な部分
 
-以下のすべての集合は累積階層 `V♯`{.Agda} の要素であり、階層での所属は零化命題である。構造 `𝒮̃ᵥ`{.Agda} を開くと、その台 `S`{.Agda} が使えるようになる。所属の真理値の基礎型 `x ∈ᵗ y`{.Agda} は、所属が仮定と結論に現れる形であり、モジュール `Connectives`{.Agda} は零化命題の論理演算を与え、その中に連言 `_∧̃_`{.Agda} がある。
+以下のすべての集合は累積階層 `V♯`{.Agda} の要素であり、階層での所属は零化命題である。構造 `𝒮̃ᵥ`{.Agda} を開くと、その台 `S`{.Agda} が使えるようになる。所属の真理値の基礎型 `x ∈ᵗ y`{.Agda} は、所属が仮定と結論に現れる形であり、モジュール `Connectives`{.Agda} は零化命題の論理演算を与え、その中に連言 `_∧_`{.Agda} がある。
 <!--/-->
 
 ```agda
@@ -351,7 +351,7 @@ The formula describing the collapse needs the relation of membership inside `M`{
 ```agda
   private module Membership = Relation Mʟ Mʟ
             ((var i1 ∈̇ con Mʟ) ∧̇ ((var i0 ∈̇ con Mʟ) ∧̇ (var i1 ∈̇ var i0)))
-            (λ y x → (y .fst ∈ M) ∧̃ ((x .fst ∈ M) ∧̃ (y .fst ∈ x .fst)))
+            (λ y x → (y .fst ∈ M) ∧ ((x .fst ∈ M) ∧ (y .fst ∈ x .fst)))
             (λ y x z h → h) (λ y x z h → h)
 ```
 
@@ -779,7 +779,7 @@ The tables built below are indexed by a slice of `M`{.Agda}: the elements of `M`
 <!--/-->
 
 ```agda
-      cut-mem : (y : CS.S) → (y CS.∈ˢ cut) ≡ ((y CS.∈ˢ Mʟ) ∧̃ ((y ∷ []) ⊨̃ cutFo))
+      cut-mem : (y : CS.S) → (y CS.∈ˢ cut) ≡ ((y CS.∈ˢ Mʟ) ∧ ((y ∷ []) ⊨̃ cutFo))
       cut-mem = hasSeparationL Mʟ cutFo .fst .snd
 ```
 
@@ -5121,7 +5121,7 @@ The second disjunct gives the equation with `∅`{.Agda}. In the third, the exis
 <!--/-->
 
 ```agda
-      Φ-mem : (Z w : CS.S) → (w CS.∈ˢ Φ Z) ≡ ((w CS.∈ˢ Bnd Z) ∧̃ ((w ∷ []) ⊨̃ sepFo Z))
+      Φ-mem : (Z w : CS.S) → (w CS.∈ˢ Φ Z) ≡ ((w CS.∈ˢ Bnd Z) ∧ ((w ∷ []) ⊨̃ sepFo Z))
       Φ-mem Z = hasSeparationL (Bnd Z) (sepFo Z) .fst .snd
 ```
 

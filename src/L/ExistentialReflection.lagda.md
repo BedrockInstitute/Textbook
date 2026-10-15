@@ -189,7 +189,7 @@ For the bounded existential the body is a conjunction: membership in the bound, 
 <!--/-->
 
 ```agda
-stable⊨ (∃̇∈ t φ) γ nn = stable∃L ds (λ x → (x .fst ∈ (⟦ t ⟧̃ γ) .fst) ∧̃ ((x ∷ γ) ⊨̃ φ))
+stable⊨ (∃̇∈ t φ) γ nn = stable∃L ds (λ x → (x .fst ∈ (⟦ t ⟧̃ γ) .fst) ∧ ((x ∷ γ) ⊨̃ φ))
   (λ x nb → stable∈ (x .fst) ((⟦ t ⟧̃ γ) .fst) (λ k → nb λ h → k (h .fst))
           , stable⊨ φ (x ∷ γ) (λ k → nb λ h → k (h .snd)))
   nn
@@ -375,7 +375,7 @@ The existence of a witness inside the stage `σ`{.Agda} also requires the underl
 
 ```agda
 Wit : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → Ω♯⁺ ℓ
-Wit ψ ρ σ = ∃̃[ q ∶ S ] ((q .fst ∈ Lset σ) ∧̃ Sat ψ ρ q)
+Wit ψ ρ σ = ∃̃[ q ∶ S ] ((q .fst ∈ Lset σ) ∧ Sat ψ ρ q)
 ```
 
 <!--en-->
@@ -403,7 +403,7 @@ witnessed ψ ρ = rec♯ ∥ Σ[ α ∶ V♯ ] (IsOrd α × ⟨ Wit ψ ρ α ⟩
 
 ```agda
 AnswersWitness : {k : ℕ} (ψ : Formula S (suc k)) (ρ : Vec S k) → V♯ → Ω♯⁺ ℓ
-AnswersWitness ψ ρ σ = SatEx ψ ρ ⇒̃ Wit ψ ρ σ
+AnswersWitness ψ ρ σ = SatEx ψ ρ ⇒ Wit ψ ρ σ
 ```
 
 <!--en-->
@@ -459,7 +459,7 @@ Answering is stable at every `σ`{.Agda}: the conclusion of its implication is t
 
 ```agda
     stableAnswers : (σ : V♯) → ((⟨ AnswersWitness ψ ρ σ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ AnswersWitness ψ ρ σ ⟩♯
-    stableAnswers σ nn s = stable∃L ds (λ q → (q .fst ∈ Lset σ) ∧̃ Sat ψ ρ q)
+    stableAnswers σ nn s = stable∃L ds (λ q → (q .fst ∈ Lset σ) ∧ Sat ψ ρ q)
       (λ q nq → stable∈ (q .fst) (Lset σ) (λ k → nq λ h → k (h .fst))
               , stable⊨ ψ (q ∷ ρ) (λ k → nq λ h → k (h .snd)))
       (λ k → nn λ f → k (f s))

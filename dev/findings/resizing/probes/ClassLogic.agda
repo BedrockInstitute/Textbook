@@ -21,6 +21,7 @@ open import LSheafified {ℓ} using ( pull; pull-η )
 
 open import Cubical.Foundations.Equiv using ( secEq; retEq; propBiimpl→Equiv )
 import Cubical.HITs.PropositionalTruncation as PT
+open PT using ( ∥_∥₁; ∣_∣₁ )
 
 ------------------------------------------------------------------------
 -- (K1) classes of V⁺ are classes of V♯
@@ -75,10 +76,10 @@ module WithSR (sr : StableResizing ℓ) where
   ∀ᶜ-elim {F} h C = subst (λ C → ⟨ F C ⟩♯) (to-from C) (h (fromCls C))
 
   ∃ᶜ-intro : {F : Cls → Ω⁺} (C : Cls) → ⟨ F C ⟩♯ → ⟨ ∃ᶜ F ⟩♯
-  ∃ᶜ-intro {F} C f k = k ∣ fromCls C , subst (λ C → ⟨ F C ⟩♯) (sym (to-from C)) f ∣₁
+  ∃ᶜ-intro {F} C f k = k (fromCls C , subst (λ C → ⟨ F C ⟩♯) (sym (to-from C)) f)
 
   ∃ᶜ-elim : {F : Cls → Ω⁺} {A : Ω⁺} → ((C : Cls) → ⟨ F C ⟩♯ → ⟨ A ⟩♯) → ⟨ ∃ᶜ F ⟩♯ → ⟨ A ⟩♯
-  ∃ᶜ-elim {A = A} g nn = stable A λ na → nn (rec₁ isProp⊥ λ { (c , f) → na (g (toCls c) f) })
+  ∃ᶜ-elim {A = A} g nn = stable A λ na → nn (λ { (c , f) → na (g (toCls c) f) })
 
   -- impredicative comprehension: a condition quantifying over all classes defines a class
   kmClass : (V⁺ → Cls → Ω⁺) → Cls
@@ -108,8 +109,8 @@ sr⁺→sheaf sr⁺ P d = isoToEquiv (iso (λ Q _ → Q) (λ h → Glue.Q⁺ h) 
   module Glue (h : ⟨ P ⟩ → Ω⁺) where
     -- all the values at once: a stable proposition of level ℓ+2, resized to ℓ+1
     A : hProp (ℓ-suc (ℓ-suc ℓ))
-    A = ∀[ p ∶ ⟨ P ⟩ ] h p .fst
-    stA : ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+    A = ((p : ⟨ P ⟩) → ⟨ h p ⟩♯) , isPropΠ λ p → isPropΩ⁺ (h p)
+    stA : isIrrefutable ⟨ A ⟩ → ⟨ A ⟩
     stA nn p = stable (h p) λ nhp → nn λ f → nhp (f p)
     sz : hasSize (ℓ-suc ℓ) A
     sz = sr⁺ A (stable→null (ℓ-suc (ℓ-suc ℓ)) A stA)
@@ -127,12 +128,12 @@ sr⁺→sheaf sr⁺ P d = isoToEquiv (iso (λ Q _ → Q) (λ h → Glue.Q⁺ h) 
 sheaf→sr⁺ : Ω⁺-sheaf → StableResizing (ℓ-suc ℓ)
 sheaf→sr⁺ sh A nA = Q .fst , propBiimpl→Equiv (A .snd) (isPropΩ⁺ Q) toQ fromQ
   where
-  stA : ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+  stA : isIrrefutable ⟨ A ⟩ → ⟨ A ⟩
   stA nn = nA A nn λ a → a
   -- the decision of A is irrefutable; glue ⊤ and ⊥ along it
   P : hProp (ℓ-suc (ℓ-suc ℓ))
   P = ∥ ⟨ A ⟩ ⊎ (⟨ A ⟩ → ⊥₀) ∥₁ , PT.squash₁
-  d : isIrrefutable P
+  d : isIrrefutable ⟨ P ⟩
   d k = k ∣ inr (λ a → k ∣ inl a ∣₁) ∣₁
   f : ⟨ A ⟩ ⊎ (⟨ A ⟩ → ⊥₀) → Ω⁺
   f (inl _) = ⊤⁺

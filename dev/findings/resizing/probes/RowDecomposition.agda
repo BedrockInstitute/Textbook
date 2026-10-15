@@ -37,6 +37,19 @@
 open import Base.Prelude
 module RowDecomposition {ℓ : Level} where
 
+-- The logic on hProp that Base.Prelude exported before wave L1 (2026-10-15),
+-- imported here so that this probe keeps its original statements.
+open import Cubical.HITs.PropositionalTruncation
+  using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁; map to map₁ )
+open import Cubical.Functions.Logic
+  using ( ∥_∥ₚ; ⊤; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
+  renaming ( _⇒_ to infixr 10 _⇒_; ¬_ to infix 13 ¬_; _⊓_ to infixr 12 _∧_; _⊔_ to infixr 12 _∨_ )
+open import Cubical.Foundations.HLevels using ( isSetHProp; inhProp→isContr; Π-contractDom )
+
+⊥ : ∀ {ℓ} → hProp ℓ
+⊥ = ⊥* , isProp⊥*
+
+
 open import Base.DoubleNegationSheaf using ( isIrrefutable )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing )
 open import OuterPart using ( Ω♭Resizing; Ω♭ )
@@ -59,13 +72,13 @@ open import Cubical.Data.Bool using ( isSetBool; false≢true )
 
 -- irrefutable propositions are true; equivalently Ω♭ ℓ is trivial
 DNE : (ℓ' : Level) → Type (ℓ-suc ℓ')
-DNE ℓ' = (P : hProp ℓ') → isIrrefutable P → ⟨ P ⟩
+DNE ℓ' = (P : hProp ℓ') → isIrrefutable ⟨ P ⟩ → ⟨ P ⟩
 
 -- P ∨ ¬P, as a proposition because the two sides are disjoint
 decided : hProp ℓ → hProp ℓ
 decided P = (⟨ P ⟩ ⊎ ⟨ ¬ P ⟩) , isProp⊎ (snd P) (snd (¬ P)) λ p np → np p
 
-irrefutableDecided : (P : hProp ℓ) → isIrrefutable (decided P)
+irrefutableDecided : (P : hProp ℓ) → isIrrefutable ⟨ decided P ⟩
 irrefutableDecided P k = k (inr λ p → k (inl p))
 
 DNE→LEM : DNE ℓ → LEM ℓ

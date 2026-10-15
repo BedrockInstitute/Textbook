@@ -412,7 +412,7 @@ We now write the description that selects the environment graphs. The numeral `k
 
 ```agda
     envSet-mem : (n : ℕ) (x : S)
-               → (x ∈ˢ envSet n) ≡ ((x ∈ˢ amb n) ∧̃ ((x ∷ []) ⊨̃ envFo n))
+               → (x ∈ˢ envSet n) ≡ ((x ∈ˢ amb n) ∧ ((x ∷ []) ⊨̃ envFo n))
     envSet-mem n = hasSeparationL (amb n) (envFo n) .fst .snd
 ```
 

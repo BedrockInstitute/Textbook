@@ -65,21 +65,21 @@ open import L.GCH.OrderType {ℓ} ds Ω♯r using ( module Code )
 <!--en-->
 ## The model and its power set
 
-Formulas are read in the structure `𝒮̃ʟ`{.Agda} of the constructible universe. Its carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and its membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between the underlying sets is the type `_∈ᵗ_`{.Agda}, and the conjunction of truth values is `_∧̃_`{.Agda}.
+Formulas are read in the structure `𝒮̃ʟ`{.Agda} of the constructible universe. Its carrier `S`{.Agda} consists of the sets of `V♯`{.Agda} paired with a proof that they are constructible, and its membership `_∈ˢ_`{.Agda} takes null propositions as truth values. Membership between the underlying sets is the type `_∈ᵗ_`{.Agda}, and the conjunction of truth values is `_∧_`{.Agda}.
 <!--zh-->
 ## 模型与它的幂集
 
-公式在可构造宇宙的结构 `𝒮̃ʟ`{.Agda} 中解释。它的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，它的成员关系 `_∈ˢ_`{.Agda} 以零化命题为真值。底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}，真值的合取是 `_∧̃_`{.Agda}。
+公式在可构造宇宙的结构 `𝒮̃ʟ`{.Agda} 中解释。它的载体 `S`{.Agda} 由 `V♯`{.Agda} 的集合连同「它们可构造」的证明组成，它的成员关系 `_∈ˢ_`{.Agda} 以零化命题为真值。底层集合之间的成员关系是类型 `_∈ᵗ_`{.Agda}，真值的合取是 `_∧_`{.Agda}。
 <!--ja-->
 ## モデルとその冪集合
 
-論理式は構成可能宇宙の構造 `𝒮̃ʟ`{.Agda} で解釈される。その台 `S`{.Agda} は `V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなり、その帰属 `_∈ˢ_`{.Agda} は零化命題を真理値とする。基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} であり、真理値の連言は `_∧̃_`{.Agda} である。
+論理式は構成可能宇宙の構造 `𝒮̃ʟ`{.Agda} で解釈される。その台 `S`{.Agda} は `V♯`{.Agda} の集合とそれが構成可能であるという証明の組からなり、その帰属 `_∈ˢ_`{.Agda} は零化命題を真理値とする。基礎となる集合の間の帰属は型 `_∈ᵗ_`{.Agda} であり、真理値の連言は `_∧_`{.Agda} である。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮̃ʟ using ( S; _∈ˢ_ )
 open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ} using ( _∧̃_ )
+open Connectives {ℓ} using ( _∧_ )
 ```
 
 <!--en-->
@@ -348,7 +348,7 @@ To form the diagonal set by separation, the condition `Diagonal`{.Agda} has to b
 <!--/-->
 
 ```agda
-    D₀-spec : (ξ : S) → (ξ ∈ˢ D₀) ≡ ((ξ ∈ˢ κ) ∧̃ ((ξ ∷ []) ⊨̃ φD))
+    D₀-spec : (ξ : S) → (ξ ∈ˢ D₀) ≡ ((ξ ∈ˢ κ) ∧ ((ξ ∷ []) ⊨̃ φD))
     D₀-spec = ((hasSeparationL κ φD) .fst) .snd
 ```
 
@@ -789,8 +789,8 @@ It then binds the two images by existential quantifiers and says that `G`{.Agda}
 ```agda
   Rsub : (a b : S) → Holds R a b
        → (a .fst ∈ᵗ P .fst) × (b .fst ∈ᵗ P .fst)
-  Rsub a b h = rec♯ (((a .fst ∈ P .fst) ∧̃ (b .fst ∈ P .fst)) .fst)
-    (((a .fst ∈ P .fst) ∧̃ (b .fst ∈ P .fst)) .snd)
+  Rsub a b h = rec♯ (((a .fst ∈ P .fst) ∧ (b .fst ∈ P .fst)) .fst)
+    (((a .fst ∈ P .fst) ∧ (b .fst ∈ P .fst)) .snd)
     (λ { (_ , _ , ma , mb , _) → ma , mb })
 ```
 

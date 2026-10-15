@@ -25,7 +25,7 @@ module TreeL {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
   using ( isNull; Ω♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; map♯
-        ; nullΠ; null∧; null⇒; null¬; module Connectives )
+        ; nullΠ; null×; null→; null¬; module Connectives )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
@@ -39,26 +39,23 @@ open import Cubical.Foundations.Equiv using ( fiber; propBiimpl→Equiv )
 
 -- the small-truth-value helpers that V.Hierarchy keeps private
 nn : Type ℓ → Ω♯ ℓ
-nn A = ¬ NA , null¬ ℓ NA
-  where
-  NA : hProp ℓ
-  NA = (A → ⊥₀) , isPropΠ λ _ → isProp⊥
+nn A = (isIrrefutable A , (isProp→ isProp⊥)) , null¬ ℓ (A → ⊥₀)
 
 _∧₀_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
-A ∧₀ B = (A .fst ∧ B .fst) , null∧ ℓ (A .fst) (B .fst) (A .snd) (B .snd)
+A ∧₀ B = ((⟨ A ⟩♯ × ⟨ B ⟩♯) , isProp× ⟨ A .fst ⟩isProp ⟨ B .fst ⟩isProp) , null× ℓ (A .fst) (B .fst) (A .snd) (B .snd)
 
 ∀₀ : {X : Type ℓ} → (X → Ω♯ ℓ) → Ω♯ ℓ
-∀₀ {X} F = (∀[ x ∶ X ] F x .fst) , nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
+∀₀ {X} F = (((x : X) → ⟨ F x ⟩♯) , isPropΠ λ x → ⟨ F x .fst ⟩isProp) , nullΠ ℓ (λ x → F x .fst) (λ x → F x .snd)
 
 ⊥♭ : Ω♯ ℓ
-⊥♭ = ⊥ , null⊥ ℓ
+⊥♭ = (⊥* , isProp⊥*) , null⊥ ℓ
 
 stable₀ : (A : Ω♯ ℓ) → ((⟨ A ⟩♯ → ⊥₀) → ⊥₀) → ⟨ A ⟩♯
 stable₀ A nna = A .snd (A .fst) nna (λ a → a)
 
 -- for an ℓ-type the sheaf existential is its double negation
-∥∥♯≃¬¬ : (X : Type ℓ) → ∥ X ∥♯[ ℓ ] ≃ isIrrefutable ∥ X ∥ₚ
-∥∥♯≃¬¬ X = propBiimpl→Equiv squash♯ (isPropΠ λ _ → isProp⊥) ∥∥♯→¬¬ ¬¬→∥∥♯₀
+∥∥♯≃¬¬ : (X : Type ℓ) → ∥ X ∥♯[ ℓ ] ≃ (isIrrefutable X)
+∥∥♯≃¬¬ X = propBiimpl→Equiv squash♯ ((isProp→ isProp⊥)) ∥∥♯→¬¬ ¬¬→∥∥♯₀
 open import Cubical.Induction.WellFounded using ( WellFounded; module WFI )
 open import Cubical.Data.Vec using ( map )
 
@@ -92,7 +89,7 @@ _∨₀_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
 A ∨₀ B = nn (⟨ A ⟩♯ ⊎ ⟨ B ⟩♯)
 
 _⇒₀_ : Ω♯ ℓ → Ω♯ ℓ → Ω♯ ℓ
-A ⇒₀ B = (A .fst ⇒ B .fst) , null⇒ ℓ (A .fst) (B .fst) (B .snd)
+A ⇒₀ B = ((⟨ A ⟩♯ → ⟨ B ⟩♯) , isProp→ ⟨ B .fst ⟩isProp) , null→ ℓ ⟨ A ⟩♯ (B .fst) (B .snd)
 
 ∃₀ : {X : Type ℓ} → (X → Ω♯ ℓ) → Ω♯ ℓ
 ∃₀ {X} F = nn (Σ[ x ∶ X ] ⟨ F x ⟩♯)
@@ -197,10 +194,10 @@ module Abs (t : V₀) (tr : (m : idx t) (z : V♯) → z ∈ᵗ Sat.el t m → �
     (λ h → invEq (abs dφ γ) (h .fst) , invEq (abs dψ γ) (h .snd))
   abs (δ-∨ {φ = φ} {ψ} dφ dψ) γ = bi (γ ⊨₀ (φ ∨̇ ψ)) (map el γ ⊨ mapFo el (φ ∨̇ ψ))
     (λ nn → map♯ (⊎-rec (λ a → inl (equivFun (abs dφ γ) a)) (λ b → inr (equivFun (abs dψ γ) b)))
-                 (¬¬→∥∥♯₀ λ k → nn λ w → k ∣ w ∣₁))
+                 (¬¬→∥∥♯₀ nn))
     (λ h k → equivFun (∥∥♯≃¬¬ _)
                (map♯ (⊎-rec (λ a → inl (invEq (abs dφ γ) a)) (λ b → inr (invEq (abs dψ γ) b))) h)
-               (rec₁ isProp⊥ k))
+               k)
   abs (δ-⇒ {φ = φ} {ψ} dφ dψ) γ = bi (γ ⊨₀ (φ ⇒̇ ψ)) (map el γ ⊨ mapFo el (φ ⇒̇ ψ))
     (λ h a → equivFun (abs dψ γ) (h (invEq (abs dφ γ) a)))
     (λ h a → invEq (abs dψ γ) (h (equivFun (abs dφ γ) a)))
@@ -230,7 +227,7 @@ module Abs (t : V₀) (tr : (m : idx t) (z : V♯) → z ∈ᵗ Sat.el t m → �
     wit (m , p , q) = ∣ el m
                      , subst (el m ∈ᵗ_) (sym v≡) (invEq (∈-small (el m) v' .snd) p)
                      , equivFun (abs dφ (m ∷ γ)) q ∣♯
-    fwd nn = rec♯ (G .fst) (G .snd) wit (¬¬→∥∥♯₀ λ k → nn λ w → k ∣ w ∣₁)
+    fwd nn = rec♯ (G .fst) (G .snd) wit (¬¬→∥∥♯₀ nn)
     step : (z : V♯) → z ∈ᵗ v → ⟨ (z ∷ map el γ) ⊨ mapFo el φ ⟩♯ → (W → ⊥₀) → ⊥₀
     step z zv zφ k = rec♯ (⊥₀ , isProp⊥) (λ P d f → d f)
       (λ f → k (f .fst

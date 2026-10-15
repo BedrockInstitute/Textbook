@@ -40,7 +40,7 @@ module Build (Y : Type (ℓ-suc ℓ)) (E : Y → Y → Ω⁺)
   X = Σ[ c ∶ (Y → Ω⁺) ] ⟨ IsClass c ⟩♯
 
   η : Y → X
-  η x = E x , λ k → k ∣ x , (λ y → (λ r → r) , (λ r → r)) ∣₁
+  η x = E x , λ k → k (x , (λ y → (λ r → r) , (λ r → r)))
 
   isSetX : isSet X
   isSetX = isSetΣ (isSetΠ λ _ → isSetΩ⁺) λ c → isProp→isSet (isPropΩ⁺ (IsClass c))
@@ -76,7 +76,7 @@ module Build (Y : Type (ℓ-suc ℓ)) (E : Y → Y → Ω⁺)
     λ r z → (λ rxz → transitive y x z (symmetric x y r) rxz) , (λ ryz → transitive x y z r ryz)
 
   cover : (u : X) → ((Σ[ x ∶ Y ] (η x ≡ u)) → ⊥₀) → ⊥₀
-  cover (c , h) k = h (rec₁ isProp⊥ λ w → k (w .fst , ≈X→≡ λ y → (w .snd y .snd) , (w .snd y .fst)))
+  cover (c , h) k = h (λ w → k (w .fst , ≈X→≡ λ y → (w .snd y .snd) , (w .snd y .fst)))
 
   -- (C4) quantifiers over X reduce to quantifiers over Y
   ∀X ∃X : (X → Ω⁺) → Ω⁺
@@ -87,7 +87,7 @@ module Build (Y : Type (ℓ-suc ℓ)) (E : Y → Y → Ω⁺)
   ∀X-elim {F} h u = stable (F u) λ k → cover u λ v → k (subst (λ u → ⟨ F u ⟩♯) (v .snd) (h (v .fst)))
 
   ∃X-intro : {F : X → Ω⁺} (u : X) → ⟨ F u ⟩♯ → ⟨ ∃X F ⟩♯
-  ∃X-intro {F} u f k = cover u λ v → k ∣ v .fst , subst (λ u → ⟨ F u ⟩♯) (sym (v .snd)) f ∣₁
+  ∃X-intro {F} u f k = cover u λ v → k (v .fst , subst (λ u → ⟨ F u ⟩♯) (sym (v .snd)) f)
 
   -- (C3) extraction by comprehension, with no assumption
   extraction : (φ : X → Ω⁺) → ((u v : X) → ⟨ φ u ⟩♯ → ⟨ φ v ⟩♯ → u ≡ v)
@@ -104,7 +104,7 @@ module Build (Y : Type (ℓ-suc ℓ)) (E : Y → Y → Ω⁺)
                 , (λ r x px → transitive x (v .fst) y
                     (effective x (v .fst) (unique (η x) (w .fst) px (w .snd) ∙ sym (v .snd))) r)
     sing : ⟨ IsClass c₀ ⟩♯
-    sing k = nn λ w → cover (w .fst) λ v → k ∣ v .fst , agree w v ∣₁
+    sing k = nn λ w → cover (w .fst) λ v → k (v .fst , agree w v)
     u₀ : X
     u₀ = c₀ , sing
     fix : (w : Σ[ u ∶ X ] ⟨ φ u ⟩♯) (v : Σ[ x ∶ Y ] (η x ≡ w .fst)) → u₀ ≡ w .fst
@@ -119,13 +119,13 @@ module Build (Y : Type (ℓ-suc ℓ)) (E : Y → Y → Ω⁺)
     ; ⊤ = ⊤⁺ ; ⊥ = ⊥⁺ ; _∧_ = _∧⁺_ ; _∨_ = _∨⁺_ ; _⇒_ = _⇒⁺_
     ; ⊤-in = tt* ; ⊥-out = ⊥*-rec
     ; ∧-in = _,_ ; ∧-fst = fst ; ∧-snd = snd
-    ; ∨-inl = λ a k → k ∣ inl a ∣₁ ; ∨-inr = λ b k → k ∣ inr b ∣₁
+    ; ∨-inl = λ a k → k (inl a) ; ∨-inr = λ b k → k (inr b)
     ; ∨-elim = λ {a} {b} {c} f g nn → stable c λ nc →
-        nn (rec₁ isProp⊥ (⊎-rec (λ x → nc (f x)) (λ y → nc (g y))))
+        nn ((⊎-rec (λ x → nc (f x)) (λ y → nc (g y))))
     ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
     ; ∃[_] = ∃X ; ∀[_] = ∀X
     ; ∃-intro = λ {f} x → ∃X-intro {f} x
-    ; ∃-elim = λ {f} {c} g nn → stable c λ nc → nn (rec₁ isProp⊥ λ u → nc (g (η (u .fst)) (u .snd)))
+    ; ∃-elim = λ {f} {c} g nn → stable c λ nc → nn (λ u → nc (g (η (u .fst)) (u .snd)))
     ; ∀-intro = λ f x → f (η x) ; ∀-elim = λ {f} h → ∀X-elim {f} h }
 
   -- (C5) membership pulled back along η

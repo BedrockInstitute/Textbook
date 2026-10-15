@@ -908,19 +908,19 @@ If the first name is below the second, the pair of least names is a witness for 
 ```
 
 <!--en-->
-**Proof** The hypothesis `R a a`{.Agda} is a sheaf existential, and `absurd♯`{.Agda} refutes it once every witness is refuted: two least names of `a`{.Agda} with the first below the second. By `uniq`{.Agda}, used at the null falsity `⊥̃`{.Agda} of `Connectives`{.Agda}, they are equal, and then the first would be below itself, against the irreflexivity of the order of names.
+**Proof** The hypothesis `R a a`{.Agda} is a sheaf existential, and `absurd♯`{.Agda} refutes it once every witness is refuted: two least names of `a`{.Agda} with the first below the second. By `uniq`{.Agda}, used at the null falsity `⊥`{.Agda} of `Connectives`{.Agda}, they are equal, and then the first would be below itself, against the irreflexivity of the order of names.
 <!--zh-->
-**证明** 假设 `R a a`{.Agda} 是层化存在量化，只要反驳每个见证，`absurd♯`{.Agda} 就反驳了它；见证是 `a`{.Agda} 的两个最小名字，且第一个在第二个之下。把 `uniq`{.Agda} 用于 `Connectives`{.Agda} 的零化的假 `⊥̃`{.Agda}，可知二者相等，这时第一个就在自身之下，与名字的序的非自反性矛盾。
+**证明** 假设 `R a a`{.Agda} 是层化存在量化，只要反驳每个见证，`absurd♯`{.Agda} 就反驳了它；见证是 `a`{.Agda} 的两个最小名字，且第一个在第二个之下。把 `uniq`{.Agda} 用于 `Connectives`{.Agda} 的零化的假 `⊥`{.Agda}，可知二者相等，这时第一个就在自身之下，与名字的序的非自反性矛盾。
 <!--ja-->
-**証明** 仮定 `R a a`{.Agda} は層化存在量化であり、すべての証人を反駁すれば `absurd♯`{.Agda} がそれを反駁する。証人は `a`{.Agda} の二つの最小の名前で、第一が第二の下にあるものである。`Connectives`{.Agda} の零化的な偽 `⊥̃`{.Agda} で `uniq`{.Agda} を使うとそれらは等しく、すると第一の名前が自分自身の下にあることになり、名前の順序の非反射性に反する。
+**証明** 仮定 `R a a`{.Agda} は層化存在量化であり、すべての証人を反駁すれば `absurd♯`{.Agda} がそれを反駁する。証人は `a`{.Agda} の二つの最小の名前で、第一が第二の下にあるものである。`Connectives`{.Agda} の零化的な偽 `⊥`{.Agda} で `uniq`{.Agda} を使うとそれらは等しく、すると第一の名前が自分自身の下にあることになり、名前の順序の非反射性に反する。
 <!--/-->
 
 ```agda
     irr a h = absurd♯
-      (λ t → uniq ⊥̃ (a .fst) (t .fst) (t .snd .fst) (t .snd .snd .fst) (t .snd .snd .snd .fst)
+      (λ t → uniq ⊥ (a .fst) (t .fst) (t .snd .fst) (t .snd .snd .fst) (t .snd .snd .snd .fst)
                (λ e → lift (NM.≺ₙ-irr (t .fst) (subst (t .fst NM.≺ₙ_) (sym e) (t .snd .snd .snd .snd)))) .lower)
       h
-      where open Connectives {ℓ} {ℓ-suc ℓ} using ( ⊥̃ )
+      where open Connectives {ℓ} {ℓ-suc ℓ} using ( ⊥ )
 ```
 
 <!--en-->

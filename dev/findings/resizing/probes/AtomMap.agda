@@ -14,6 +14,20 @@
 open import Base.Prelude
 module AtomMap {ℓ : Level} where
 
+-- The logic on hProp that Base.Prelude exported before wave L1 (2026-10-15),
+-- imported here so that this probe keeps its original statements.
+open import Cubical.HITs.PropositionalTruncation
+  using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁; map to map₁ )
+open import Cubical.Functions.Logic
+  using ( ∥_∥ₚ; ⊤; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
+  renaming ( _⇒_ to infixr 10 _⇒_; ¬_ to infix 13 ¬_; _⊓_ to infixr 12 _∧_; _⊔_ to infixr 12 _∨_ )
+open import Cubical.Foundations.HLevels using ( isSetHProp; inhProp→isContr; Π-contractDom )
+open import Cubical.Foundations.Equiv.Properties using ( congEquiv )
+
+⊥ : ∀ {ℓ} → hProp ℓ
+⊥ = ⊥* , isProp⊥*
+
+
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isPropIsNull; Ω♯; ⟨_⟩♯; Ω♯≡; ∥∥♯→¬¬; null⊤; null¬; isSetHProp♯ )
 open import Base.InternalClassical using ( hasSize )
@@ -35,15 +49,15 @@ liftΩ♭ : Ω♭ ℓ → Ω♭ (ℓ-suc ℓ)
 liftΩ♭ (Q , d) = (Lift {ℓ} {ℓ-suc ℓ} ⟨ Q ⟩ , isOfHLevelLift 1 ⟨ Q ⟩isProp) , λ k → d λ q → k (lift q)
 
 IrrefutableResizing : Type (ℓ-suc (ℓ-suc ℓ))
-IrrefutableResizing = (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → hasSize ℓ P
+IrrefutableResizing = (P : hProp (ℓ-suc ℓ)) → isIrrefutable ⟨ P ⟩ → hasSize ℓ P
 
 Ω♭Invariance : Type (ℓ-suc (ℓ-suc ℓ))
 Ω♭Invariance = isEquiv (liftΩ♭)
 
 private
-  isPropIrr : (Q : hProp (ℓ-suc ℓ)) → isProp (isIrrefutable Q)
+  isPropIrr : (Q : hProp (ℓ-suc ℓ)) → isProp (isIrrefutable ⟨ Q ⟩)
   isPropIrr Q = isPropΠ λ _ → isProp⊥
-  isPropIrr₀ : (Q : hProp ℓ) → isProp (isIrrefutable Q)
+  isPropIrr₀ : (Q : hProp ℓ) → isProp (isIrrefutable ⟨ Q ⟩)
   isPropIrr₀ Q = isPropΠ λ _ → isProp⊥
 
 IrrefutableResizing→Ω♭Invariance : IrrefutableResizing → Ω♭Invariance
@@ -70,7 +84,7 @@ IrrefutableResizing→Ω♭Invariance ir = isoToEquiv (iso liftΩ♭ down up-dow
 
 -- covered propositions are irrefutable, so the ♭ invariance cell implies CoveredResizing
 IrrefutableResizing→CoveredResizing : IrrefutableResizing → CoveredResizing ℓ
-IrrefutableResizing→CoveredResizing ir P t = ir P λ k → ∥∥♯→¬¬ t (rec₁ isProp⊥ k)
+IrrefutableResizing→CoveredResizing ir P t = ir P λ k → ∥∥♯→¬¬ t k
 
 ------------------------------------------------------------------------
 -- (M2) propositional resizing is the two invariance cells together
@@ -89,7 +103,7 @@ StableResizing×IrrefutableResizing→PropResizing sr ir A =
   (inner .fst ∧ outer .fst) , compEquiv (split A) (Σ-cong-equiv (inner .snd) (λ _ → outer .snd))
   where
   inner : hasSize ℓ (¬ ¬ A)
-  inner = sr (¬ ¬ A) (null¬ (ℓ-suc ℓ) (¬ A))
+  inner = sr (¬ ¬ A) (null¬ (ℓ-suc ℓ) ⟨ ¬ A ⟩)
   outer : hasSize ℓ ((¬ ¬ A) ⇒ A)
   outer = ir ((¬ ¬ A) ⇒ A) (irrefutableOuter A)
 
@@ -156,18 +170,18 @@ module _ (X : Type ℓ) (e : X ≃ hProp ℓ) where
   private
     -- nullness quantifies over hProp ℓ; with a small copy of hProp ℓ it is small
     smallNull : (Q : hProp ℓ) → isNull ℓ Q
-               ≃ ((x : X) → isIrrefutable (equivFun e x) → (⟨ equivFun e x ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩)
+               ≃ ((x : X) → isIrrefutable ⟨ equivFun e x ⟩ → (⟨ equivFun e x ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩)
     smallNull Q = equivΠ (invEquiv e) λ P →
-      subst (λ P' → (isIrrefutable P → (⟨ P ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩) ≃ (isIrrefutable P' → (⟨ P' ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩))
+      subst (λ P' → (isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩) ≃ (isIrrefutable ⟨ P' ⟩ → (⟨ P' ⟩ → ⟨ Q ⟩) → ⟨ Q ⟩))
             (sym (secEq e P)) (idEquiv _)
 
   ΩResizing→Ω♯Resizing : Ω♯Resizing ℓ
   ΩResizing→Ω♯Resizing =
-    (Σ[ x ∶ X ] ((x' : X) → isIrrefutable (equivFun e x') → (⟨ equivFun e x' ⟩ → ⟨ equivFun e x ⟩) → ⟨ equivFun e x ⟩))
+    (Σ[ x ∶ X ] ((x' : X) → isIrrefutable ⟨ equivFun e x' ⟩ → (⟨ equivFun e x' ⟩ → ⟨ equivFun e x ⟩) → ⟨ equivFun e x ⟩))
     , compEquiv (Σ-cong-equiv-snd λ x → invEquiv (smallNull (equivFun e x))) (Σ-cong-equiv-fst e)
 
   ΩResizing→Ω♭Resizing : Ω♭Resizing ℓ
-  ΩResizing→Ω♭Resizing = (Σ[ x ∶ X ] isIrrefutable (equivFun e x)) , Σ-cong-equiv-fst e
+  ΩResizing→Ω♭Resizing = (Σ[ x ∶ X ] isIrrefutable ⟨ equivFun e x ⟩) , Σ-cong-equiv-fst e
 
 Ω♯Resizing×Ω♭Resizing→ΩResizing : Ω♯Resizing ℓ → Ω♭Resizing ℓ → ΩResizing
 Ω♯Resizing×Ω♭Resizing→ΩResizing (Y , eY) (Z , eZ) =

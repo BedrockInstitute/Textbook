@@ -29,11 +29,11 @@ module V.Model {ℓ : Level} where
 ```agda
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; glueSheaf; glueSheaf-β; ∥_∥♯[_]; ∣_∣♯; ∥∥♯→¬¬
-        ; irrefutable♯; rec♯; map♯; null¬; absurd♯; Ω♯; Ω♯≡; module Connectives; decProp
+        ; irrefutable♯; rec♯; map♯; absurd♯; Ω♯; Ω♯≡; module Connectives; decProp
         ; irrefutableDec )
 open import Base.Resizing using ( StableResizing; Ω♯Resizing; isEssSmall; lowerNull; liftΩ♯ )
 open import Base.InternalClassical
-  using ( hasSize; isPropHasSize; nullHasSize; sizeBy; ∧̃-small; ∨̃-small; ⇒̃-small; ¬¬→∥∥♯₀; _∨̄_; null→stableˢ )
+  using ( hasSize; isPropHasSize; nullHasSize; sizeBy; ∧-small; ∨̃-small; ⇒-small; ¬¬→∥∥♯₀; ¬¬♯; _∨̄_; null→stableˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; stableTruth; module TruthView )
@@ -276,7 +276,7 @@ emptyZ = realize _ ∅ (λ x m → ⊥₀-rec (absurd♯ (λ u → ⊥*-rec (u .
 pairZ : Pairing
 pairZ a b = realize _ ⁅ a , b ⁆
   (λ x m → ∥∥♯→¬¬ (map♯ which m))
-  (λ x nn → stable∈ x ⁅ a , b ⁆ λ k → nn (rec₁ isProp⊥ λ s → k ∣ back s ∣♯))
+  (λ x nn → stable∈ x ⁅ a , b ⁆ λ k → nn (λ s → k ∣ back s ∣♯))
 ```
 
 <!--en-->
@@ -370,7 +370,7 @@ The index `lift zero`{.Agda} is the numeral `# n`{.Agda} itself, which gives the
 
 ```agda
 numeral-suc← : (n : ℕ) (z : S) → ⟨ z ∈ˢ # n ∨̄ z ≈ˢ # n ⟩♯ → ⟨ z ∈ˢ # (suc n) ⟩♯
-numeral-suc← n z nn = ∈← (stable∈ z (# (suc n)) λ k → nn (rec₁ isProp⊥ λ s → k (back s)))
+numeral-suc← n z nn = ∈← (stable∈ z (# (suc n)) λ k → nn (λ s → k (back s)))
   where
   back : ⟨ z ∈ˢ # n ⟩♯ ⊎ ⟨ z ≈ˢ # n ⟩♯ → z ∈ᵗ # (suc n)
 ```
@@ -400,7 +400,7 @@ A member of `# n`{.Agda} has its index shifted by one, which `map♯`{.Agda} app
 infinityZ : Infinity #_
 infinityZ = realize _ ω
   (λ x m → ∥∥♯→¬¬ (map♯ (λ u → lift (lower (u .fst)) , ≈← (sym (u .snd))) m))
-  (λ x nn → stable∈ x ω λ k → nn (rec₁ isProp⊥ λ u →
+  (λ x nn → stable∈ x ω λ k → nn (λ u →
      k ∣ lift (lower (u .fst)) , sym (≈→ (u .snd)) ∣♯))
 ```
 
@@ -519,23 +519,23 @@ The module `Bounded`{.Agda} handles a set `v`{.Agda} that is given as `sett X ix
 <!--/-->
 
 ```agda
-    all-small : hasSize ℓ ((∀̃[ z ∶ S ] (z ∈ v) ⇒̃ B z) .fst)
+    all-small : hasSize ℓ ((∀[ z ∶ S ] (z ∈ v) ⇒ B z) .fst)
 ```
 
 <!--en-->
-**Proof** The small copy is the quantification `∀[ x ∶ X ] Q (ix x) .fst`{.Agda} over the index type. From the bounded statement, instantiate at the member `ix x`{.Agda} given by `mem`{.Agda}, and convert with the equivalence of `Q`{.Agda}. Conversely, given the quantification over the indices and a member `z`{.Agda} of `v`{.Agda}, `out`{.Agda} supplies an index of `z`{.Agda}. The goal `B z`{.Agda} is null, so `rec♯`{.Agda} eliminates this sheaf existential, and the index is transported to `z`{.Agda}.
+**Proof** The small copy is the dependent function type `(x : X) → ⟨ Q (ix x) .fst ⟩`{.Agda} over the index type. From the bounded statement, instantiate at the member `ix x`{.Agda} given by `mem`{.Agda}, and convert with the equivalence of `Q`{.Agda}. Conversely, given the quantification over the indices and a member `z`{.Agda} of `v`{.Agda}, `out`{.Agda} supplies an index of `z`{.Agda}. The goal `B z`{.Agda} is null, so `rec♯`{.Agda} eliminates this sheaf existential, and the index is transported to `z`{.Agda}.
 <!--zh-->
-**证明** 小副本是对索引类型的量化 `∀[ x ∶ X ] Q (ix x) .fst`{.Agda}。由有界陈述出发，在 `mem`{.Agda} 给出的成员 `ix x`{.Agda} 处实例化，并用 `Q`{.Agda} 的等价转换。反过来，给定对索引的量化和 `v`{.Agda} 的成员 `z`{.Agda}，`out`{.Agda} 提供 `z`{.Agda} 的一个索引。目标 `B z`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 消去这个层化存在量化，再把索引传输到 `z`{.Agda}。
+**证明** 小副本是索引类型上的依值函数类型 `(x : X) → ⟨ Q (ix x) .fst ⟩`{.Agda}。由有界陈述出发，在 `mem`{.Agda} 给出的成员 `ix x`{.Agda} 处实例化，并用 `Q`{.Agda} 的等价转换。反过来，给定对索引的量化和 `v`{.Agda} 的成员 `z`{.Agda}，`out`{.Agda} 提供 `z`{.Agda} 的一个索引。目标 `B z`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 消去这个层化存在量化，再把索引传输到 `z`{.Agda}。
 <!--ja-->
-**証明** 小さな複製は、添字型についての量化 `∀[ x ∶ X ] Q (ix x) .fst`{.Agda} である。有界な主張から出発して、`mem`{.Agda} が与える成員 `ix x`{.Agda} で具体化し、`Q`{.Agda} の同値で変換する。逆に、添字についての量化と `v`{.Agda} の成員 `z`{.Agda} が与えられると、`out`{.Agda} が `z`{.Agda} の添字を供給する。目標 `B z`{.Agda} は零化命題なので、`rec♯`{.Agda} がこの層化存在量化を除去し、添字を `z`{.Agda} へ輸送する。
+**証明** 小さな複製は、添字型の上の依存関数型 `(x : X) → ⟨ Q (ix x) .fst ⟩`{.Agda} である。有界な主張から出発して、`mem`{.Agda} が与える成員 `ix x`{.Agda} で具体化し、`Q`{.Agda} の同値で変換する。逆に、添字についての量化と `v`{.Agda} の成員 `z`{.Agda} が与えられると、`out`{.Agda} が `z`{.Agda} の添字を供給する。目標 `B z`{.Agda} は零化命題なので、`rec♯`{.Agda} がこの層化存在量化を除去し、添字を `z`{.Agda} へ輸送する。
 <!--/-->
 
 ```agda
-    all-small = sizeBy (∀̃[ z ∶ S ] (z ∈ v) ⇒̃ B z) (∀[ x ∶ X ] Q (ix x) .fst)
+    all-small = sizeBy (∀[ z ∶ S ] (z ∈ v) ⇒ B z)
+      (((x : X) → ⟨ Q (ix x) .fst ⟩) , isPropΠ λ x → ⟨ Q (ix x) .fst ⟩isProp)
       (λ H x → equivFun (Q (ix x) .snd) (H (ix x) (mem x)))
       (λ K z m → rec♯ (B z .fst) (B z .snd)
-          (λ u → subst (λ z → ⟨ B z ⟩♯) (u .snd) (invEq (Q (ix (u .fst)) .snd) (K (u .fst))))
-          (out z m))
+          (λ u → subst (λ z → ⟨ B z ⟩♯) (u .snd) (invEq (Q (ix (u .fst)) .snd) (K (u .fst)))) (out z m))
 ```
 
 <!--en-->
@@ -547,22 +547,22 @@ The module `Bounded`{.Agda} handles a set `v`{.Agda} that is given as `sett X ix
 <!--/-->
 
 ```agda
-    some-small : hasSize ℓ ((∃̃[ z ∶ S ] (z ∈ v) ∧̃ B z) .fst)
+    some-small : hasSize ℓ ((∃̃[ z ∶ S ] (z ∈ v) ∧ B z) .fst)
 ```
 
 <!--en-->
-**Proof** The small copy is the double negation `¬ ¬ W`{.Agda} of the mere existence `W`{.Agda} of an index at which the small copy of `B`{.Agda} holds. In one direction, a witness `z`{.Agda} in `v`{.Agda} is merely an index by `out`{.Agda}. If `W`{.Agda} were refuted, that index would give a contradiction, which `absurd♯`{.Agda} derives under the sheaf existential.
+**Proof** The small copy is the reflection `¬¬♯ W`{.Agda}, the double negation of the type `W`{.Agda} of indices at which the small copy of `B`{.Agda} holds. In one direction, `out`{.Agda} gives a witness `z`{.Agda} in `v`{.Agda} an index, in the sense of the sheaf existential. If `W`{.Agda} were refuted, that index would give a contradiction, which `absurd♯`{.Agda} derives under the sheaf existential.
 <!--zh-->
-**证明** 小副本是 `W`{.Agda} 的双重否定 `¬ ¬ W`{.Agda}，其中 `W`{.Agda} 是「存在某个索引使 `B`{.Agda} 的小副本成立」这一仅仅存在。一个方向上，`v`{.Agda} 中的见证 `z`{.Agda} 由 `out`{.Agda} 仅仅是某个索引。若 `W`{.Agda} 被反驳，这个索引就给出矛盾，`absurd♯`{.Agda} 在层化存在量化之下推出这一点。
+**证明** 小副本是反射 `¬¬♯ W`{.Agda}，即类型 `W`{.Agda} 的双重否定，其中 `W`{.Agda} 由使 `B`{.Agda} 的小副本成立的索引组成。一个方向上，`out`{.Agda} 在层化存在量化的意义下为 `v`{.Agda} 中的见证 `z`{.Agda} 给出一个索引。若 `W`{.Agda} 被反驳，这个索引就给出矛盾，`absurd♯`{.Agda} 在层化存在量化之下推出这一点。
 <!--ja-->
-**証明** 小さな複製は、`W`{.Agda} の二重否定 `¬ ¬ W`{.Agda} である。ここで `W`{.Agda} は「`B`{.Agda} の小さな複製が成り立つ添字が存在する」という単なる存在である。一方の向きでは、`v`{.Agda} の中の証人 `z`{.Agda} は `out`{.Agda} により単にある添字である。`W`{.Agda} が反駁されるとすれば、その添字が矛盾を与え、`absurd♯`{.Agda} が層化存在量化の下でそれを導く。
+**証明** 小さな複製は反射 `¬¬♯ W`{.Agda}、すなわち型 `W`{.Agda} の二重否定である。ここで `W`{.Agda} は、`B`{.Agda} の小さな複製が成り立つ添字の型である。一方の向きでは、`out`{.Agda} が `v`{.Agda} の中の証人 `z`{.Agda} に、層化存在量化の意味で添字を与える。`W`{.Agda} が反駁されるとすれば、その添字が矛盾を与え、`absurd♯`{.Agda} が層化存在量化の下でそれを導く。
 <!--/-->
 
 ```agda
-    some-small = sizeBy (∃̃[ z ∶ S ] (z ∈ v) ∧̃ B z) (¬ ¬ W)
-      (rec♯ (¬ ¬ W) (null¬ ℓ (¬ W)) λ u k →
-         absurd♯ (λ w → k ∣ w .fst , equivFun (Q (ix (w .fst)) .snd)
-                           (subst (λ z → ⟨ B z ⟩♯) (sym (w .snd)) (u .snd .snd)) ∣₁)
+    some-small = sizeBy (∃̃[ z ∶ S ] (z ∈ v) ∧ B z) (¬¬♯ W .fst)
+      (rec♯ (¬¬♯ W .fst) (¬¬♯ W .snd) λ u k →
+         absurd♯ (λ w → k (w .fst , equivFun (Q (ix (w .fst)) .snd)
+                           (subst (λ z → ⟨ B z ⟩♯) (sym (w .snd)) (u .snd .snd))))
            (out (u .fst) (u .snd .fst)))
 ```
 
@@ -580,17 +580,17 @@ In the other direction, `¬¬→∥∥♯₀`{.Agda} turns the double negation i
 ```
 
 <!--en-->
-The proposition `W`{.Agda} is the mere existence of an index satisfying the small copy of the condition. It lives at level `ℓ`{.Agda}.
+The type `W`{.Agda} collects the indices satisfying the small copy of the condition. It lives at level `ℓ`{.Agda}.
 <!--zh-->
-命题 `W`{.Agda} 是「存在满足条件的小副本的索引」这一仅仅存在，它位于等级 `ℓ`{.Agda}。
+类型 `W`{.Agda} 收集满足条件的小副本的索引，它位于等级 `ℓ`{.Agda}。
 <!--ja-->
-命題 `W`{.Agda} は、条件の小さな複製を満たす添字が存在するという単なる存在であり、レベル `ℓ`{.Agda} にある。
+型 `W`{.Agda} は、条件の小さな複製を満たす添字を集めたものであり、レベル `ℓ`{.Agda} にある。
 <!--/-->
 
 ```agda
       where
-      W : hProp ℓ
-      W = ∃[ x ∶ X ] Q (ix x) .fst
+      W : Type ℓ
+      W = Σ[ x ∶ X ] ⟨ Q (ix x) .fst ⟩
 ```
 
 </div>
@@ -611,18 +611,18 @@ The proposition `W`{.Agda} is the mere existence of an index satisfying the smal
 ```
 
 <!--en-->
-The connectives preserve small copies, by `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda}, applied to the small copies of the two parts that the induction hypotheses give. The false formula has the false proposition `⊥`{.Agda} as its small copy, by `sizeBy`{.Agda}, and both directions are `⊥*-rec`{.Agda}.
+The connectives preserve small copies, by `∧-small`{.Agda}, `∨̃-small`{.Agda} and `⇒-small`{.Agda}, applied to the small copies of the two parts that the induction hypotheses give. The false formula has the empty type `⊥*`{.Agda} as its small copy, by `sizeBy`{.Agda}, and both directions are `⊥*-rec`{.Agda}.
 <!--zh-->
-联结词由 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda} 保持小副本，它们作用于归纳假设给出的两部分的小副本。假公式以假命题 `⊥`{.Agda} 为小副本，这由 `sizeBy`{.Agda} 得到，两个方向都是 `⊥*-rec`{.Agda}。
+联结词由 `∧-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒-small`{.Agda} 保持小副本，它们作用于归纳假设给出的两部分的小副本。假公式以空类型 `⊥*`{.Agda} 为小副本，这由 `sizeBy`{.Agda} 得到，两个方向都是 `⊥*-rec`{.Agda}。
 <!--ja-->
-結合子は `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} により小さな複製を保つ。これらは帰納法の仮定が与える二つの部分の小さな複製に適用する。偽の論理式は `sizeBy`{.Agda} により偽の命題 `⊥`{.Agda} を小さな複製とし、どちらの向きも `⊥*-rec`{.Agda} である。
+結合子は `∧-small`{.Agda}、`∨̃-small`{.Agda}、`⇒-small`{.Agda} により小さな複製を保つ。これらは帰納法の仮定が与える二つの部分の小さな複製に適用する。偽の論理式は `sizeBy`{.Agda} により空型 `⊥*`{.Agda} を小さな複製とし、どちらの向きも `⊥*-rec`{.Agda} である。
 <!--/-->
 
 ```agda
-  Δ₀-small (δ-∧ {φ = φ} {ψ} dφ dψ) γ = ∧̃-small (γ ⊨̃ φ) (γ ⊨̃ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
+  Δ₀-small (δ-∧ {φ = φ} {ψ} dφ dψ) γ = ∧-small (γ ⊨̃ φ) (γ ⊨̃ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
   Δ₀-small (δ-∨ {φ = φ} {ψ} dφ dψ) γ = ∨̃-small (γ ⊨̃ φ) (γ ⊨̃ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
-  Δ₀-small (δ-⇒ {φ = φ} {ψ} dφ dψ) γ = ⇒̃-small (γ ⊨̃ φ) (γ ⊨̃ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
-  Δ₀-small δ-⊥ γ = sizeBy ⊥̃ ⊥ (λ b → ⊥*-rec b) (λ b → ⊥*-rec b)
+  Δ₀-small (δ-⇒ {φ = φ} {ψ} dφ dψ) γ = ⇒-small (γ ⊨̃ φ) (γ ⊨̃ ψ) (Δ₀-small dφ γ) (Δ₀-small dψ γ)
+  Δ₀-small δ-⊥ γ = sizeBy ⊥ (⊥* , isProp⊥*) (λ b → ⊥*-rec b) (λ b → ⊥*-rec b)
 ```
 
 <!--en-->
@@ -768,7 +768,7 @@ Disjunction and the bounded existential quantifier are sheaf existentials in the
   agreeΔ₀ (δ-∨ {φ = φ} {ψ} dφ dψ) γ =
       (λ s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ a → inl (agreeΔ₀ dφ γ .fst a)) (λ b → inr (agreeΔ₀ dψ γ .fst b))) s))
     , (λ nn → null→stableˢ ((γ ⊨̃ φ ∨̇ ψ) .fst) (Δ₀-small (δ-∨ dφ dψ) γ) ((γ ⊨̃ φ ∨̇ ψ) .snd) λ k →
-        nn (rec₁ isProp⊥ λ s → k ∣ ⊎-rec (λ a → inl (agreeΔ₀ dφ γ .snd a)) (λ b → inr (agreeΔ₀ dψ γ .snd b)) s ∣♯))
+        nn (λ s → k ∣ ⊎-rec (λ a → inl (agreeΔ₀ dφ γ .snd a)) (λ b → inr (agreeΔ₀ dψ γ .snd b)) s ∣♯))
 ```
 
 <!--en-->
@@ -783,7 +783,7 @@ The bounded existential quantifier is treated in the same way, with the membersh
   agreeΔ₀ (δ-∃∈ {t = t} {φ} dφ) γ =
       (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , ∈← (subst (x ∈ᵗ_) (sameValue t γ) m) , agreeΔ₀ dφ (x ∷ γ) .fst h) s))
     , (λ nn → null→stableˢ ((γ ⊨̃ ∃̇∈ t φ) .fst) (Δ₀-small (δ-∃∈ {t = t} dφ) γ) ((γ ⊨̃ ∃̇∈ t φ) .snd) λ k →
-        nn (rec₁ isProp⊥ λ (x , m , h) →
+        nn (λ (x , m , h) →
           k ∣ x , subst (x ∈ᵗ_) (sym (sameValue t γ)) (∈→ m) , agreeΔ₀ dφ (x ∷ γ) .snd h ∣♯))
 ```
 
@@ -963,7 +963,7 @@ The chapter on set constructions provides the union `⋃_`{.Agda} and the power 
   unionZ : Union
   unionZ a = realize _ (⋃ a)
     (λ x m → ∥∥♯→¬¬ (map♯ (λ u → u .fst , ∈← (u .snd .fst) , ∈← (u .snd .snd)) (⋃→ m)))
-    (λ x nn → stable∈ x (⋃ a) λ k → nn (rec₁ isProp⊥ λ u →
+    (λ x nn → stable∈ x (⋃ a) λ k → nn (λ u →
        k (⋃← ∣ u .fst , ∈→ (u .snd .fst) , ∈→ (u .snd .snd) ∣♯)))
 ```
 
@@ -1205,7 +1205,7 @@ The image is the set `sett X F`{.Agda}, indexed by the same type as `a`{.Agda}.
 
 ```agda
       inn : (y : S) → ⟨ Img a y ⟩♯ → y ∈ᵗ image
-      inn y nn = stable∈ y image λ k → nn (rec₁ isProp⊥ λ w → absurd♯
+      inn y nn = stable∈ y image λ k → nn (λ w → absurd♯
 ```
 
 <!--en-->
@@ -1244,7 +1244,7 @@ The index comes from the stable membership of the witness in `a`{.Agda}.
 <!--/-->
 
 ```agda
-    glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
+    glueCase : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯)
              → ((p : ⟨ P ⟩) → ⟨ Goal (h p) ⟩) → ⟨ Goal (glue P d h) ⟩
 ```
 

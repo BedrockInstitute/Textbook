@@ -94,11 +94,11 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Satisfaction in the constructible universe is the generic semantics instantiated at the transitive class of constructible sets. Its judgment, written `_⊨̃_`{.Agda}, is the shared one, imported from `L.Constructible`{.Agda}. The connectives on truth values, such as `_∧̃_`{.Agda}, come from `Connectives`{.Agda}.
+Satisfaction in the constructible universe is the generic semantics instantiated at the transitive class of constructible sets. Its judgment, written `_⊨̃_`{.Agda}, is the shared one, imported from `L.Constructible`{.Agda}. The connectives on truth values, such as `_∧_`{.Agda}, come from `Connectives`{.Agda}.
 <!--zh-->
-可构造宇宙中的满足关系，是在可构造集合的传递类上实例化的泛型语义。它的判断写作 `_⊨̃_`{.Agda}，是共用的那个，从 `L.Constructible`{.Agda} 导入。真值上的联结词，例如 `_∧̃_`{.Agda}，取自 `Connectives`{.Agda}。
+可构造宇宙中的满足关系，是在可构造集合的传递类上实例化的泛型语义。它的判断写作 `_⊨̃_`{.Agda}，是共用的那个，从 `L.Constructible`{.Agda} 导入。真值上的联结词，例如 `_∧_`{.Agda}，取自 `Connectives`{.Agda}。
 <!--ja-->
-構成可能宇宙での充足関係は、構成可能集合の推移的クラスで具体化した汎用の意味論である。その判断は `_⊨̃_`{.Agda} と書き、共有のものを `L.Constructible`{.Agda} から取り込む。真理値の上の結合子、たとえば `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
+構成可能宇宙での充足関係は、構成可能集合の推移的クラスで具体化した汎用の意味論である。その判断は `_⊨̃_`{.Agda} と書き、共有のものを `L.Constructible`{.Agda} から取り込む。真理値の上の結合子、たとえば `_∧_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
@@ -1868,17 +1868,17 @@ The propositional constructors need no decoding of environments. Falsity comes f
 ```
 
 <!--en-->
-**Proof** By `extension-path`{.Agda} it suffices to compare truth values for each `z`{.Agda}. The condition of a conjunction says that `z`{.Agda} belongs to `SatW a`{.Agda} and to `SatW b`{.Agda}, and the target says that it belongs to the sets at the positions `y₁`{.Agda} and `y₂`{.Agda}. The equations `qa`{.Agda} and `qb`{.Agda} identify these sets, and the path applies them under `_∧̃_`{.Agda}.
+**Proof** By `extension-path`{.Agda} it suffices to compare truth values for each `z`{.Agda}. The condition of a conjunction says that `z`{.Agda} belongs to `SatW a`{.Agda} and to `SatW b`{.Agda}, and the target says that it belongs to the sets at the positions `y₁`{.Agda} and `y₂`{.Agda}. The equations `qa`{.Agda} and `qb`{.Agda} identify these sets, and the path applies them under `_∧_`{.Agda}.
 <!--zh-->
-**证明** 由 `extension-path`{.Agda}，只需对每个 `z`{.Agda} 比较真值。合取的条件说 `z`{.Agda} 属于 `SatW a`{.Agda} 且属于 `SatW b`{.Agda}，目标则说它属于位置 `y₁`{.Agda} 与 `y₂`{.Agda} 处的集合。等式 `qa`{.Agda} 与 `qb`{.Agda} 把这些集合等同起来，路径把它们作用在 `_∧̃_`{.Agda} 之下。
+**证明** 由 `extension-path`{.Agda}，只需对每个 `z`{.Agda} 比较真值。合取的条件说 `z`{.Agda} 属于 `SatW a`{.Agda} 且属于 `SatW b`{.Agda}，目标则说它属于位置 `y₁`{.Agda} 与 `y₂`{.Agda} 处的集合。等式 `qa`{.Agda} 与 `qb`{.Agda} 把这些集合等同起来，路径把它们作用在 `_∧_`{.Agda} 之下。
 <!--ja-->
-**証明** `extension-path`{.Agda} により、各 `z`{.Agda} について真理値を比べれば足りる。連言の条件は `z`{.Agda} が `SatW a`{.Agda} と `SatW b`{.Agda} に属することを述べ、目標は位置 `y₁`{.Agda} と `y₂`{.Agda} の集合に属することを述べる。等式 `qa`{.Agda} と `qb`{.Agda} がこれらの集合を同一視し、パスはそれらを `_∧̃_`{.Agda} の下に適用する。
+**証明** `extension-path`{.Agda} により、各 `z`{.Agda} について真理値を比べれば足りる。連言の条件は `z`{.Agda} が `SatW a`{.Agda} と `SatW b`{.Agda} に属することを述べ、目標は位置 `y₁`{.Agda} と `y₂`{.Agda} の集合に属することを述べる。等式 `qa`{.Agda} と `qb`{.Agda} がこれらの集合を同一視し、パスはそれらを `_∧_`{.Agda} の下に適用する。
 <!--/-->
 
 ```agda
   andBridge a b env y₁ y₂ qa qb = extension-path (a ∧̇ b)
     (λ z → (z ∷ env) ⊨̃ (var i0 ∈̇ var (suc y₁)) ∧̇ (var i0 ∈̇ var (suc y₂)))
-    (λ z i → (z .fst ∈ sym qa i) ∧̃ (z .fst ∈ sym qb i))
+    (λ z i → (z .fst ∈ sym qa i) ∧ (z .fst ∈ sym qb i))
 ```
 
 <!--en-->
@@ -1926,17 +1926,17 @@ The propositional constructors need no decoding of environments. Falsity comes f
 ```
 
 <!--en-->
-**Proof** The path is the same, taken under the implication `_⇒̃_`{.Agda} of truth values.
+**Proof** The path is the same, taken under the implication `_⇒_`{.Agda} of truth values.
 <!--zh-->
-**证明** 路径相同，只是取在真值的蕴涵 `_⇒̃_`{.Agda} 之下。
+**证明** 路径相同，只是取在真值的蕴涵 `_⇒_`{.Agda} 之下。
 <!--ja-->
-**証明** パスは同じで、真理値の含意 `_⇒̃_`{.Agda} の下で取る。
+**証明** パスは同じで、真理値の含意 `_⇒_`{.Agda} の下で取る。
 <!--/-->
 
 ```agda
   impBridge a b env y₁ y₂ qa qb = extension-path (a ⇒̇ b)
     (λ z → (z ∷ env) ⊨̃ (var i0 ∈̇ var (suc y₁)) ⇒̇ (var i0 ∈̇ var (suc y₂)))
-    (λ z i → (z .fst ∈ sym qa i) ⇒̃ (z .fst ∈ sym qb i))
+    (λ z i → (z .fst ∈ sym qa i) ⇒ (z .fst ∈ sym qb i))
 ```
 
 <!--en-->

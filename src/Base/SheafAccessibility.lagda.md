@@ -98,7 +98,7 @@ Because `glue`{.Agda} quantifies over `hProp ℓ₀`{.Agda}, the type lives one 
 ```agda
   data Acc♯ : A → Type (ℓ-max (ℓ-max ℓa ℓr) (ℓ-suc ℓ₀)) where
     acc    : {x : A} → ((y : A) → y < x → Acc♯ y) → Acc♯ x
-    glue   : {x : A} (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → Acc♯ x) → Acc♯ x
+    glue   : {x : A} (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ → Acc♯ x) → Acc♯ x
 ```
 
 <!--en-->
@@ -128,9 +128,9 @@ With `glue`{.Agda}, the first two of them give `Acc♯ x`{.Agda} the gluing oper
 <!--/-->
 
 ```agda
-    glue-β : {x : A} (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Acc♯ x) (p : ⟨ P ⟩)
+    glue-β : {x : A} (P : hProp ℓ₀) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → Acc♯ x) (p : ⟨ P ⟩)
            → glue P d h ≡ h p
-    sep    : {x : A} (P : hProp ℓ₀) → isIrrefutable P → (a b : Acc♯ x) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+    sep    : {x : A} (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (a b : Acc♯ x) → (⟨ P ⟩ → a ≡ b) → a ≡ b
     trunc  : {x : A} → isSet (Acc♯ x)
 ```
 
@@ -225,7 +225,7 @@ Induction is recursion into propositions, with the target depending on the evide
 ```agda
   module ElimProp {Z : {x : A} → Acc♯ x → Type ℓz} (pZ : {x : A} (a : Acc♯ x) → isProp (Z a))
     (acc* : {x : A} (f : (y : A) → y < x → Acc♯ y) → ((y : A) (r : y < x) → Z (f y r)) → Z (acc f))
-    (glue* : {x : A} (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Acc♯ x)
+    (glue* : {x : A} (P : hProp ℓ₀) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → Acc♯ x)
            → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h)) where
 ```
 </summary>
@@ -403,7 +403,7 @@ In the second case the first piece of evidence is `glue P d h`{.Agda}, and `ih`{
 <!--/-->
 
 ```agda
-    glueCase : {x : A} (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → Acc♯ x)
+    glueCase : {x : A} (P : hProp ℓ₀) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → Acc♯ x)
              → ((p : ⟨ P ⟩) (b : Acc♯ x) → h p ≡ b) → (b : Acc♯ x) → glue P d h ≡ b
     glueCase P d h ih b = sep P d (glue P d h) b λ p → glue-β P d h p ∙ ih p b
 ```

@@ -19,7 +19,7 @@ open import Base.Prelude
 module LiftFactorization where
 
 open import Base.DoubleNegationSheaf
-  using ( isNull; isPropIsNull; isSetHProp♯; stable→null; Ω♯⁺; Ω♯; ⟨_⟩♯; Ω♯≡; Ω♯⁺≡; ∣_∣♯
+  using ( isIrrefutable; isNull; isPropIsNull; isSetHProp♯; stable→null; Ω♯⁺; Ω♯; ⟨_⟩♯; Ω♯≡; Ω♯⁺≡; ∣_∣♯
         ; module Connectives )
 open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing; lowerNull )
@@ -88,16 +88,16 @@ NullResizing→isEquivΩ⁺♯→Ω♯⁺ {ℓ} nr = isoToEquiv (iso Ω⁺♯→
 
 isEquivΩ⁺♯→Ω♯⁺→NullResizing : ∀ {ℓ} → isEquiv (Ω⁺♯→Ω♯⁺ {ℓ}) → NullResizing ℓ
 isEquivΩ⁺♯→Ω♯⁺→NullResizing {ℓ} h =
-  LEM♯⁺→NullResizing λ Q → stable (Q ∨̃ ¬̃ Q) λ k → k ∣ inr (λ q → ⊥₀-rec (k ∣ inl q ∣♯)) ∣♯
+  LEM♯⁺→NullResizing λ Q → stable (Q ∨̃ ¬ Q) λ k → k ∣ inr (λ q → ⊥₀-rec (k ∣ inl q ∣♯)) ∣♯
   where
   open Connectives {ℓ} {ℓ-suc ℓ}
 
   e : Ω♯ (ℓ-suc ℓ) ≃ Ω♯⁺ ℓ
   e = Ω⁺♯→Ω♯⁺ , h
 
-  stable : (A : Ω♯⁺ ℓ) → ⟨ ¬ ¬ A .fst ⟩ → ⟨ A ⟩♯
+  stable : (A : Ω♯⁺ ℓ) → isIrrefutable ⟨ A ⟩♯ → ⟨ A ⟩♯
   stable A nna = subst ⟨_⟩♯ (secEq e A) (invEq e A .snd (invEq e A .fst) nnb λ b → b)
-    where nnb : ⟨ ¬ ¬ invEq e A .fst ⟩
+    where nnb : isIrrefutable ⟨ invEq e A ⟩♯
           nnb nb = nna λ a → nb (subst ⟨_⟩♯ (sym (secEq e A)) a)
 
 isEquivΩ⁺♯→Ω♯⁺↔NullResizing : ∀ {ℓ} → (isEquiv (Ω⁺♯→Ω♯⁺ {ℓ}) → NullResizing ℓ)

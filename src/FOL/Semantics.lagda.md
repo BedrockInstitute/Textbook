@@ -39,15 +39,15 @@ open import FOL.Syntax using
 <!--en-->
 We now have both a language for writing claims and a structure in which to read them. This chapter connects the two: first we specify which objects the names and numbered positions refer to, then interpret each formula as a truth value about those objects. Giving a claim this meaning is different from deciding whether it holds, and the interpretation uses no excluded middle. We then check that it agrees with the interpretation in the semantic hyperdoctrine of the previous chapter.
 
-Open the fixed structure to use its carrier `S`{.Agda} and relations `≈ˢ`{.Agda} and `∈ˢ`{.Agda} directly. The truth-value object is used under the name `T`{.Agda}, because its operations share their names with the Prelude's. No set-theoretic axioms are assumed.
+Open the fixed structure to use its carrier `S`{.Agda} and relations `≈ˢ`{.Agda} and `∈ˢ`{.Agda} directly. The truth-value object is used under the name `T`{.Agda}, because its operations carry the plain names of the logical connectives. No set-theoretic axioms are assumed.
 <!--zh-->
 我们已经有了写出陈述的语言，也有了解释这些陈述所需的结构。本章把二者接起来：先指定名字和带编号的位置各自指向什么对象，再把每条公式解释成关于这些对象的真值。赋予陈述含义，与判定它是否成立，是不同的两步，这里的解释也不用排中律。随后我们验证，这一解释与上一章的语义语境谓词预层所给的解释一致。
 
-打开已固定的结构，便可直接使用载体 `S`{.Agda}，以及关系 `≈ˢ`{.Agda} 和 `∈ˢ`{.Agda}。真值对象以名字 `T`{.Agda} 使用，因为它的运算与基础词汇中的运算同名。这里不假设任何集合论公理。
+打开已固定的结构，便可直接使用载体 `S`{.Agda}，以及关系 `≈ˢ`{.Agda} 和 `∈ˢ`{.Agda}。真值对象以名字 `T`{.Agda} 使用，因为它的运算使用逻辑联结词的普通名字。这里不假设任何集合论公理。
 <!--ja-->
 主張を書くための言語と、それを解釈するための構造がそろった。本章では両者を結び付ける。まず名前や番号付きの位置がどの対象を指すかを定め、次に各論理式を、それらの対象についての真理値として解釈する。主張に意味を与えることと、その主張が成り立つかを判定することは別であり、この解釈に排中律は使わない。その後、この解釈が前章の意味論的なハイパードクトリンによる解釈と一致することを確かめる。
 
-固定した構造を開き、台 `S`{.Agda} と関係 `≈ˢ`{.Agda}、`∈ˢ`{.Agda} を直接使えるようにする。真理値対象は名前 `T`{.Agda} のもとで使う。その演算は基礎語彙の演算と同じ名前だからである。集合論の公理は仮定しない。
+固定した構造を開き、台 `S`{.Agda} と関係 `≈ˢ`{.Agda}、`∈ˢ`{.Agda} を直接使えるようにする。真理値対象は名前 `T`{.Agda} のもとで使う。その演算は論理結合子の印のない名前をもつからである。集合論の公理は仮定しない。
 <!--/-->
 
 ```agda

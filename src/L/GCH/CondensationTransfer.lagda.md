@@ -53,25 +53,25 @@ open import L.GCH.AdequateStages {ℓ} ds Ω♯r using ( Superadequate; Adequate
 
 Condensation says that collapsing an elementary substructure of a stage produces a stage. The chapter on Skolem hulls builds, for a set `X`{.Agda} inside a stage `Lset lam`{.Agda}, an elementary Skolem hull `M`{.Agda}, collapses it by the Mostowski collapse `π`{.Agda} onto a transitive set [πX](V.Collapse.html#Collapse.πX){.Agda}, and proves that [πX](V.Collapse.html#Collapse.πX){.Agda} is a stage `Lset β`{.Agda} as soon as two hypotheses hold. The first, `stageIn`{.Agda}, says that the stage of every ordinal in [πX](V.Collapse.html#Collapse.πX){.Agda} is itself in [πX](V.Collapse.html#Collapse.πX){.Agda}. The second, `cover`{.Agda}, says that the collapse sends each element of the hull into a stage whose index is an ordinal of [πX](V.Collapse.html#Collapse.πX){.Agda}. This chapter proves both. Elementarity alone is not enough. It transports formulas between the hull and the stage, but `Lset`{.Agda} is an operation and not a formula, so elementarity cannot say that the collapse commutes with it. The bounded description `stageFo`{.Agda} of the preceding chapter closes the gap: bounded formulas are absolute for the transitive sets involved and are carried by the collapse isomorphism, while soundness reads the stage back out of the formula.
 
-In this chapter `S`{.Agda} is the carrier of the structure of the cumulative hierarchy, so its elements are sets of `V♯`{.Agda} without a certificate of constructibility. Constructibility enters as a separate hypothesis wherever the soundness theorem asks for it. The connective `_∧̃_`{.Agda} is the conjunction of null propositions.
+In this chapter `S`{.Agda} is the carrier of the structure of the cumulative hierarchy, so its elements are sets of `V♯`{.Agda} without a certificate of constructibility. Constructibility enters as a separate hypothesis wherever the soundness theorem asks for it. The connective `_∧_`{.Agda} is the conjunction of null propositions.
 <!--zh-->
 ## 从塌缩到各层
 
 凝聚说，塌缩某个[层]{.term-ref #stage}的初等子结构，得到的仍是一个[层]{.term-ref #stage}。Skolem 壳那一章对 `Lset lam`{.Agda} 中的集合 `X`{.Agda} 构造了初等的 Skolem 壳 `M`{.Agda}，用 Mostowski 塌缩 `π`{.Agda} 把它塌缩到传递集 [πX](V.Collapse.html#Collapse.πX){.Agda} 上，并证明只要两个假设成立，[πX](V.Collapse.html#Collapse.πX){.Agda} 就是某个[层]{.term-ref #stage} `Lset β`{.Agda}。第一个假设 `stageIn`{.Agda} 说，[πX](V.Collapse.html#Collapse.πX){.Agda} 中每个序数的[层]{.term-ref #stage}本身也在 [πX](V.Collapse.html#Collapse.πX){.Agda} 中。第二个假设 `cover`{.Agda} 说，塌缩把壳的每个元素送进某个[层]{.term-ref #stage}，其索引是 [πX](V.Collapse.html#Collapse.πX){.Agda} 的序数。本章证明这两个假设。只有初等性是不够的。它在壳与[层]{.term-ref #stage}之间搬运的是公式，而 `Lset`{.Agda} 是运算，不是公式，所以初等性无法说塌缩与它可交换。上一章的有界描述 `stageFo`{.Agda} 填补了这一缺口：有界公式对相关的传递集是绝对的，并且被塌缩同构所搬运，而可靠性则从公式中把[层]{.term-ref #stage}读回来。
 
-本章中的 `S`{.Agda} 是累积层级的结构的载体，所以它的元素是 `V♯`{.Agda} 中不带可构造性证书的集合。每当可靠性定理要求可构造性时，它都作为单独的假设出现。联结词 `_∧̃_`{.Agda} 是零化命题的合取。
+本章中的 `S`{.Agda} 是累积层级的结构的载体，所以它的元素是 `V♯`{.Agda} 中不带可构造性证书的集合。每当可靠性定理要求可构造性时，它都作为单独的假设出现。联结词 `_∧_`{.Agda} 是零化命题的合取。
 <!--ja-->
 ## 崩壊から段階へ
 
 凝縮とは、段階の初等部分構造を崩壊させると段階が得られる、という主張である。Skolem 包の章は、段階 `Lset lam`{.Agda} の中の集合 `X`{.Agda} に対して初等的な Skolem 包 `M`{.Agda} を作り、Mostowski 崩壊 `π`{.Agda} によって推移的集合 [πX](V.Collapse.html#Collapse.πX){.Agda} へ崩壊させ、二つの仮定が成り立てば [πX](V.Collapse.html#Collapse.πX){.Agda} が段階 `Lset β`{.Agda} であることを証明した。第一の仮定 `stageIn`{.Agda} は、[πX](V.Collapse.html#Collapse.πX){.Agda} の各順序数の段階がそれ自身 [πX](V.Collapse.html#Collapse.πX){.Agda} に属することを述べる。第二の仮定 `cover`{.Agda} は、崩壊が包の各要素を、添字が [πX](V.Collapse.html#Collapse.πX){.Agda} の順序数であるような段階へ送ることを述べる。本章はこの二つを証明する。初等性だけでは足りない。初等性が包と段階の間で移すのは論理式であり、`Lset`{.Agda} は論理式ではなく演算なので、崩壊がそれと可換であることは初等性からは言えない。前の章の有界な記述 `stageFo`{.Agda} がこの隙間を埋める。有界論理式は関係する推移的集合に対して絶対的であり、崩壊の同型で運ばれ、健全性が論理式から段階を読み戻す。
 
-本章での `S`{.Agda} は累積階層の構造の台であり、その要素は構成可能性の証明書を伴わない `V♯`{.Agda} の集合である。構成可能性は、健全性の定理がそれを求めるところで、別の仮定として現れる。結合子 `_∧̃_`{.Agda} は零化命題の連言である。
+本章での `S`{.Agda} は累積階層の構造の台であり、その要素は構成可能性の証明書を伴わない `V♯`{.Agda} の集合である。構成可能性は、健全性の定理がそれを求めるところで、別の仮定として現れる。結合子 `_∧_`{.Agda} は零化命題の連言である。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮̃ᵥ using ( S )
 open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ} using ( _∧̃_ )
+open Connectives {ℓ} using ( _∧_ )
 ```
 
 <!--en-->
@@ -728,17 +728,17 @@ We now come to the point that elementarity alone cannot reach. **Lemma** (`commu
 ```
 
 <!--en-->
-**Proof** By `witness`{.Agda}, there merely is a set `z`{.Agda} of the hull such that the description holds of `Lset d`{.Agda}, `d`{.Agda} and `z`{.Agda}, with `Lset d`{.Agda} in the hull. The goal is a conjunction of a membership and an equation between sets of `V♯`{.Agda}. The membership is a null proposition, and the path between sets is null (`nullPath`{.Agda}), so the conjunction is null (`_∧̃_`{.Agda}) and `rec♯`{.Agda} eliminates the sheaf existential into it.
+**Proof** By `witness`{.Agda}, there merely is a set `z`{.Agda} of the hull such that the description holds of `Lset d`{.Agda}, `d`{.Agda} and `z`{.Agda}, with `Lset d`{.Agda} in the hull. The goal is a conjunction of a membership and an equation between sets of `V♯`{.Agda}. The membership is a null proposition, and the path between sets is null (`nullPath`{.Agda}), so the conjunction is null (`_∧_`{.Agda}) and `rec♯`{.Agda} eliminates the sheaf existential into it.
 <!--zh-->
-**证明** 由 `witness`{.Agda}，仅仅存在壳的一个集合 `z`{.Agda}，使描述对 `Lset d`{.Agda}、`d`{.Agda} 与 `z`{.Agda} 成立，且 `Lset d`{.Agda} 在壳中。目标是一个成员关系与一个 `V♯`{.Agda} 中集合之间的等式的合取。成员关系是零化命题，集合之间的路径是零化的 (`nullPath`{.Agda})，所以合取是零化的 (`_∧̃_`{.Agda})，`rec♯`{.Agda} 把层化存在量化消去到其中。
+**证明** 由 `witness`{.Agda}，仅仅存在壳的一个集合 `z`{.Agda}，使描述对 `Lset d`{.Agda}、`d`{.Agda} 与 `z`{.Agda} 成立，且 `Lset d`{.Agda} 在壳中。目标是一个成员关系与一个 `V♯`{.Agda} 中集合之间的等式的合取。成员关系是零化命题，集合之间的路径是零化的 (`nullPath`{.Agda})，所以合取是零化的 (`_∧_`{.Agda})，`rec♯`{.Agda} 把层化存在量化消去到其中。
 <!--ja-->
-**証明** `witness`{.Agda} により、包の集合 `z`{.Agda} で、記述が `Lset d`{.Agda}、`d`{.Agda}、`z`{.Agda} について成り立ち、`Lset d`{.Agda} が包に属するものが単に存在する。ゴールは、帰属と `V♯`{.Agda} の集合の間の等式の連言である。帰属は零化命題であり、集合の間のパスは零化的 (`nullPath`{.Agda}) なので、連言は零化命題 (`_∧̃_`{.Agda}) であり、`rec♯`{.Agda} が層化存在量化をその中へ除去する。
+**証明** `witness`{.Agda} により、包の集合 `z`{.Agda} で、記述が `Lset d`{.Agda}、`d`{.Agda}、`z`{.Agda} について成り立ち、`Lset d`{.Agda} が包に属するものが単に存在する。ゴールは、帰属と `V♯`{.Agda} の集合の間の等式の連言である。帰属は零化命題であり、集合の間のパスは零化的 (`nullPath`{.Agda}) なので、連言は零化命題 (`_∧_`{.Agda}) であり、`rec♯`{.Agda} が層化存在量化をその中へ除去する。
 <!--/-->
 
 ```agda
   commute d od d∈M =
-    rec♯ (((Lset d ∈ M) ∧̃ (Path♯ (π (Lset d)) (Lset (π d)) , nullPath (π (Lset d)) (Lset (π d)))) .fst)
-         (((Lset d ∈ M) ∧̃ (Path♯ (π (Lset d)) (Lset (π d)) , nullPath (π (Lset d)) (Lset (π d)))) .snd)
+    rec♯ (((Lset d ∈ M) ∧ (Path♯ (π (Lset d)) (Lset (π d)) , nullPath (π (Lset d)) (Lset (π d)))) .fst)
+         (((Lset d ∈ M) ∧ (Path♯ (π (Lset d)) (Lset (π d)) , nullPath (π (Lset d)) (Lset (π d)))) .snd)
            go (witness d od d∈M)
 ```
 

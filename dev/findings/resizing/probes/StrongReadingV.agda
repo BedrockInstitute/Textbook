@@ -137,7 +137,7 @@ nullSetOf Q P d f = v , spec
 module _ (φ : Formula S 2) where
   private
     Img : S → S → Ω♯⁺ ℓ
-    Img a y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨ φ)
+    Img a y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨ φ)
     Fun : S → Type (ℓ-suc ℓ)
     Fun a = (x : S) → x ∈ᵗ a → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨ φ ⟩♯)
     Goal : S → hProp (ℓ-suc (ℓ-suc ℓ))
@@ -163,7 +163,7 @@ module _ (φ : Formula S 2) where
                    (fc (ix (u .fst)) ∣ u .fst , refl ∣♯ .snd
                      (y , subst (λ v → ⟨ (y ∷ v ∷ []) ⊨ φ ⟩♯) (sym (u .snd)) (w .snd .snd))) ∣♯)
           (w .snd .fst)
-    glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯)
+    glueCase : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯)
              → ((p : ⟨ P ⟩) → ⟨ Goal (h p) ⟩) → ⟨ Goal (glue P d h) ⟩
     glueCase P d h ih fc = setOf-unique extensionalV (Img (glue P d h))
       (nullSetOf (Img (glue P d h)) P d λ p →
@@ -230,17 +230,17 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
              → ((⟨ ∃̃[ y ∶ V♯ ] A y ⟩♯ → ⊥₀) → ⊥₀) → ⟨ ∃̃[ y ∶ V♯ ] A y ⟩♯
     stable∃V A stab nn = map♯ (λ (z , _ , a) → z , a)
       (null→stableˢ X (∃∈-small (Vstage α) (λ z → A z .fst) small) (null∥∥♯ _)
-        λ k → least .snd .snd .fst (rec₁ isProp⊥ λ (y , r , a) → k ∣ y , rankBelow y α r , a ∣♯))
+        λ k → least .snd .snd .fst (λ (y , r , a) → k ∣ y , rankBelow y α r , a ∣♯))
       where
       -- ¬¬ some witness has its rank in σ
-      Some : V♯ → hProp (ℓ-suc ℓ)
-      Some σ = ∥ Σ[ y ∶ V♯ ] ((rank y ∈ᵗ σ) × ⟨ A y ⟩♯) ∥ₚ
+      Some : V♯ → Type (ℓ-suc ℓ)
+      Some σ = Σ[ y ∶ V♯ ] ((rank y ∈ᵗ σ) × ⟨ A y ⟩♯)
       Here : V♯ → Ω♯⁺ ℓ
-      Here σ = ¬ ¬ Some σ , null¬ ℓ (¬ Some σ)
+      Here σ = (isIrrefutable (Some σ) , (isProp→ isProp⊥)) , null¬ ℓ (Some σ → ⊥₀)
       -- ¬¬ some ordinal is such a σ: the successor of the rank of a witness
       someStage : (Σ[ σ ∶ V♯ ] (IsOrd σ × ⟨ Here σ ⟩♯) → ⊥₀) → ⊥₀
       someStage k = nn λ t → absurd♯
-        (λ (y , a) → k (sucV (rank y) , suc-ord (rank-ord y) , λ j → j ∣ y , self∈sucV (rank y) , a ∣₁)) t
+        (λ (y , a) → k (sucV (rank y) , suc-ord (rank-ord y) , λ j → j (y , self∈sucV (rank y) , a))) t
       -- the least such ordinal, as data (the description principle)
       least : LeastOrd Here
       least = describeLeastOrd Here ds (λ σ nnn k → nnn λ h → h k) someStage
@@ -271,7 +271,7 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
     stable⊨ (∀̇∈ t φ) γ nn x m = stable⊨ φ (x ∷ γ) λ k → nn λ h → k (h x m)
     stable⊨ (φ ∨̇ ψ) γ nn = stable∨ (γ ⊨ φ) (γ ⊨ ψ) (stable⊨ φ γ) (stable⊨ ψ γ) nn
     stable⊨ (∃̇ φ) γ nn = stable∃V (λ x → (x ∷ γ) ⊨ φ) (λ x → stable⊨ φ (x ∷ γ)) nn
-    stable⊨ (∃̇∈ t φ) γ nn = stable∃V (λ x → (x ∈ˢ ⟦ t ⟧ γ) ∧̃ ((x ∷ γ) ⊨ φ))
+    stable⊨ (∃̇∈ t φ) γ nn = stable∃V (λ x → (x ∈ˢ ⟦ t ⟧ γ) ∧ ((x ∷ γ) ⊨ φ))
       (λ x nb → stable∈ x (⟦ t ⟧ γ) (λ k → nb λ h → k (h .fst))
               , stable⊨ φ (x ∷ γ) (λ k → nb λ h → k (h .snd)))
       nn
@@ -303,15 +303,15 @@ module WithΩ♯r (Ω♯r : Ω♯Resizing ℓ) where
       , (λ h x m → agree φ (x ∷ γ) .snd (h x (∈← (subst (x ∈ᵗ_) (sameValue t γ) m))))
     agree (φ ∨̇ ψ) γ =
         (λ s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ a → inl (agree φ γ .fst a)) (λ b → inr (agree ψ γ .fst b))) s))
-      , (λ nn → stable⊨ (φ ∨̇ ψ) γ λ k → nn (rec₁ isProp⊥ λ s →
+      , (λ nn → stable⊨ (φ ∨̇ ψ) γ λ k → nn (λ s →
           k ∣ ⊎-rec (λ a → inl (agree φ γ .snd a)) (λ b → inr (agree ψ γ .snd b)) s ∣♯))
     agree (∃̇ φ) γ =
         (λ s → ∥∥♯→¬¬ (map♯ (λ (x , h) → x , agree φ (x ∷ γ) .fst h) s))
-      , (λ nn → stable⊨ (∃̇ φ) γ λ k → nn (rec₁ isProp⊥ λ (x , h) → k ∣ x , agree φ (x ∷ γ) .snd h ∣♯))
+      , (λ nn → stable⊨ (∃̇ φ) γ λ k → nn (λ (x , h) → k ∣ x , agree φ (x ∷ γ) .snd h ∣♯))
     agree (∃̇∈ t φ) γ =
         (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , ∈← (subst (x ∈ᵗ_) (sameValue t γ) m)
                                               , agree φ (x ∷ γ) .fst h) s))
-      , (λ nn → stable⊨ (∃̇∈ t φ) γ λ k → nn (rec₁ isProp⊥ λ (x , m , h) →
+      , (λ nn → stable⊨ (∃̇∈ t φ) γ λ k → nn (λ (x , m , h) →
           k ∣ x , subst (x ∈ᵗ_) (sym (sameValue t γ)) (∈→ m) , agree φ (x ∷ γ) .snd h ∣♯))
 
     --------------------------------------------------------------------

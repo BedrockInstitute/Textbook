@@ -270,18 +270,18 @@ The module `LeastCardInjL`{.Agda} of the chapter on cardinals, applied to `θ`{.
 ```
 
 <!--en-->
-**Definition** (`Good`{.Agda}) An index `b`{.Agda} is a candidate when the set `up b`{.Agda} that it presents is an internal cardinal and `κ`{.Agda} belongs to it. Ordinality need not be recorded: every presented set belongs to the ordinal `sucV (θ .fst)`{.Agda}, so it is an ordinal. The candidate predicate is a truth value in `Ω♯⁺ ℓ`{.Agda}, the conjunction `_∧̃_`{.Agda} of `Connectives`{.Agda} of two null propositions: internal cardinality, null by `nullIsCardinalL`{.Agda}, and membership.
+**Definition** (`Good`{.Agda}) An index `b`{.Agda} is a candidate when the set `up b`{.Agda} that it presents is an internal cardinal and `κ`{.Agda} belongs to it. Ordinality need not be recorded: every presented set belongs to the ordinal `sucV (θ .fst)`{.Agda}, so it is an ordinal. The candidate predicate is a truth value in `Ω♯⁺ ℓ`{.Agda}, the conjunction `_∧_`{.Agda} of `Connectives`{.Agda} of two null propositions: internal cardinality, null by `nullIsCardinalL`{.Agda}, and membership.
 <!--zh-->
-**定义** (`Good`{.Agda}) 索引 `b`{.Agda} 是候选，当它所呈现的集合 `up b`{.Agda} 是内部基数且 `κ`{.Agda} 属于它。不必记录序数性：每个被呈现的集合都属于序数 `sucV (θ .fst)`{.Agda}，所以是序数。候选谓词是 `Ω♯⁺ ℓ`{.Agda} 中的真值，即 `Connectives`{.Agda} 中两个零化命题的合取 `_∧̃_`{.Agda}：一个是内部基数性，由 `nullIsCardinalL`{.Agda} 知其为零化命题；另一个是成员关系。
+**定义** (`Good`{.Agda}) 索引 `b`{.Agda} 是候选，当它所呈现的集合 `up b`{.Agda} 是内部基数且 `κ`{.Agda} 属于它。不必记录序数性：每个被呈现的集合都属于序数 `sucV (θ .fst)`{.Agda}，所以是序数。候选谓词是 `Ω♯⁺ ℓ`{.Agda} 中的真值，即 `Connectives`{.Agda} 中两个零化命题的合取 `_∧_`{.Agda}：一个是内部基数性，由 `nullIsCardinalL`{.Agda} 知其为零化命题；另一个是成员关系。
 <!--ja-->
-**定義** (`Good`{.Agda}) 添字 `b`{.Agda} が候補であるとは、それが提示する集合 `up b`{.Agda} が内部の基数であり、`κ`{.Agda} がそれに属することである。順序数性を記録する必要はない。提示された集合はどれも順序数 `sucV (θ .fst)`{.Agda} に属するので、順序数だからである。候補の述語は `Ω♯⁺ ℓ`{.Agda} の真理値であり、`Connectives`{.Agda} の連言 `_∧̃_`{.Agda} による二つの零化命題の連言である。一つは `nullIsCardinalL`{.Agda} により零化命題である内部の基数性であり、もう一つは帰属である。
+**定義** (`Good`{.Agda}) 添字 `b`{.Agda} が候補であるとは、それが提示する集合 `up b`{.Agda} が内部の基数であり、`κ`{.Agda} がそれに属することである。順序数性を記録する必要はない。提示された集合はどれも順序数 `sucV (θ .fst)`{.Agda} に属するので、順序数だからである。候補の述語は `Ω♯⁺ ℓ`{.Agda} の真理値であり、`Connectives`{.Agda} の連言 `_∧_`{.Agda} による二つの零化命題の連言である。一つは `nullIsCardinalL`{.Agda} により零化命題である内部の基数性であり、もう一つは帰属である。
 <!--/-->
 
 ```agda
   Good : A → Ω♯⁺ ℓ
   Good b = ((IsCardinalL (up b) , isPropIsCardinalL (up b)) , nullIsCardinalL (up b))
-         ∧̃ (κ .fst ∈ (up b) .fst)
-    where open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧̃_ )
+         ∧ (κ .fst ∈ (up b) .fst)
+    where open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧_ )
 ```
 
 <!--en-->

@@ -30,7 +30,7 @@ module L.GCH.CardinalSquareLaw {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯; module Connectives
+  using ( isNull; null×; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; squash♯; rec♯; map♯; module Connectives
         ; absurd♯; extract )
 open import Base.InternalClassical using ( byCasesˢ )
 open import Base.SheafAccessibility using ( module Sheafified )
@@ -98,17 +98,17 @@ Let `κ`{.Agda} be an infinite cardinal of `L`. We want a coded injection of the
 <!--/-->
 
 <!--en-->
-The carrier `S`{.Agda} of the constructible structure consists of the sets of the hierarchy `V♯`{.Agda} together with a proof of constructibility, and it is an h-set (`isSetS`{.Agda}). Membership of the hierarchy is a null proposition, and `x ∈ᵗ y`{.Agda} is its underlying type. We apply it to the underlying sets `x .fst`{.Agda} and `y .fst`{.Agda} of elements of `S`{.Agda}. Conjunction of null propositions is `_∧̃_`{.Agda}.
+The carrier `S`{.Agda} of the constructible structure consists of the sets of the hierarchy `V♯`{.Agda} together with a proof of constructibility, and it is an h-set (`isSetS`{.Agda}). Membership of the hierarchy is a null proposition, and `x ∈ᵗ y`{.Agda} is its underlying type. We apply it to the underlying sets `x .fst`{.Agda} and `y .fst`{.Agda} of elements of `S`{.Agda}. Conjunction of null propositions is `_∧_`{.Agda}.
 <!--zh-->
-可构造结构的载体 `S`{.Agda} 由层级 `V♯`{.Agda} 的集合连同可构造性的证明组成，它是 h-集合 (`isSetS`{.Agda})。层级的成员关系是零化命题，`x ∈ᵗ y`{.Agda} 是它的底层类型。我们把它用于 `S`{.Agda} 的元素的底层集合 `x .fst`{.Agda} 与 `y .fst`{.Agda}。零化命题的合取是 `_∧̃_`{.Agda}。
+可构造结构的载体 `S`{.Agda} 由层级 `V♯`{.Agda} 的集合连同可构造性的证明组成，它是 h-集合 (`isSetS`{.Agda})。层级的成员关系是零化命题，`x ∈ᵗ y`{.Agda} 是它的底层类型。我们把它用于 `S`{.Agda} 的元素的底层集合 `x .fst`{.Agda} 与 `y .fst`{.Agda}。零化命题的合取是 `_∧_`{.Agda}。
 <!--ja-->
-構成可能構造の台 `S`{.Agda} は、階層 `V♯`{.Agda} の集合に構成可能性の証明を添えたものからなり、h-集合である (`isSetS`{.Agda})。階層の帰属関係は零化命題であり、`x ∈ᵗ y`{.Agda} はその基礎型である。これを `S`{.Agda} の要素の基礎となる集合 `x .fst`{.Agda} と `y .fst`{.Agda} に適用する。零化命題の連言は `_∧̃_`{.Agda} である。
+構成可能構造の台 `S`{.Agda} は、階層 `V♯`{.Agda} の集合に構成可能性の証明を添えたものからなり、h-集合である (`isSetS`{.Agda})。階層の帰属関係は零化命題であり、`x ∈ᵗ y`{.Agda} はその基礎型である。これを `S`{.Agda} の要素の基礎となる集合 `x .fst`{.Agda} と `y .fst`{.Agda} に適用する。零化命題の連言は `_∧_`{.Agda} である。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮̃ʟ using ( S; isSetS )
 open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ} using ( _∧̃_ )
+open Connectives {ℓ} using ( _∧_ )
 ```
 
 <!--en-->
@@ -172,7 +172,7 @@ opaque
 ```agda
 private module Product (K : S) = Relation K K
           ((var (suc zero) ∈̇ con K) ∧̇ (var zero ∈̇ con K))
-          (λ x y → (x .fst ∈ K .fst) ∧̃ (y .fst ∈ K .fst))
+          (λ x y → (x .fst ∈ K .fst) ∧ (y .fst ∈ K .fst))
           (λ x y e h → h) (λ x y e h → h)
 ```
 
@@ -285,21 +285,21 @@ For the first coordinate, the proposition `A a`{.Agda} says that `a`{.Agda} belo
 
 ```agda
     A : S → hProp (ℓ-suc ℓ)
-    A a = (a .fst ∈ K .fst) .fst
-        ∧ ∥ Σ[ b ∶ S ] ((b .fst ∈ᵗ K .fst) × (e ≡ pr (a .fst) (b .fst))) ∥♯ₚ[ ℓ ]
+    A a = (⟨ a .fst ∈ K .fst ⟩♯ × ∥ Σ[ b ∶ S ] ((b .fst ∈ᵗ K .fst) × (e ≡ pr (a .fst) (b .fst))) ∥♯[ ℓ ])
+        , isProp× ⟨ (a .fst ∈ K .fst) .fst ⟩isProp squash♯
 ```
 
 <!--en-->
-Extraction asks that the values of the condition be null propositions. A conjunction of null propositions is null (`null∧`{.Agda}), membership is null, and so is a sheaf existential (`null∥∥♯`{.Agda}).
+Extraction asks that the values of the condition be null propositions. A product of null propositions is null (`null×`{.Agda}), membership is null, and so is a sheaf existential (`null∥∥♯`{.Agda}).
 <!--zh-->
-提取要求条件的取值是零化命题。零化命题的合取仍是零化命题 (`null∧`{.Agda})，成员关系是零化命题，层化存在量化也是 (`null∥∥♯`{.Agda})。
+提取要求条件的取值是零化命题。零化命题的积仍是零化命题 (`null×`{.Agda})，成员关系是零化命题，层化存在量化也是 (`null∥∥♯`{.Agda})。
 <!--ja-->
-取り出しは、条件の値が零化命題であることを要求する。零化命題の連言は零化命題であり (`null∧`{.Agda})、帰属は零化命題であり、層化存在量化もそうである (`null∥∥♯`{.Agda})。
+取り出しは、条件の値が零化命題であることを要求する。零化命題の積は零化命題であり (`null×`{.Agda})、帰属は零化命題であり、層化存在量化もそうである (`null∥∥♯`{.Agda})。
 <!--/-->
 
 ```agda
     nA : (a : S) → isNull ℓ (A a)
-    nA a = null∧ ℓ ((a .fst ∈ K .fst) .fst)
+    nA a = null× ℓ ((a .fst ∈ K .fst) .fst)
       ∥ Σ[ b ∶ S ] ((b .fst ∈ᵗ K .fst) × (e ≡ pr (a .fst) (b .fst))) ∥♯ₚ[ ℓ ]
       ((a .fst ∈ K .fst) .snd) (null∥∥♯ _)
 ```
@@ -370,7 +370,7 @@ The second coordinate is treated in the same way, with `a₀`{.Agda} fixed. The 
 
 ```agda
     B : S → hProp (ℓ-suc ℓ)
-    B b = (b .fst ∈ K .fst) .fst ∧ ((e ≡ pr (a₀ .fst) (b .fst)) , trunc _ _)
+    B b = (⟨ b .fst ∈ K .fst ⟩♯ × (e ≡ pr (a₀ .fst) (b .fst))) , isProp× ⟨ (b .fst ∈ K .fst) .fst ⟩isProp (trunc _ _)
 ```
 
 <!--en-->
@@ -383,7 +383,7 @@ It is null, because its two conjuncts are: membership, and an equation in `V♯`
 
 ```agda
     nB : (b : S) → isNull ℓ (B b)
-    nB b = null∧ ℓ ((b .fst ∈ K .fst) .fst) ((e ≡ pr (a₀ .fst) (b .fst)) , trunc _ _)
+    nB b = null× ℓ ((b .fst ∈ K .fst) .fst) ((e ≡ pr (a₀ .fst) (b .fst)) , trunc _ _)
       ((b .fst ∈ K .fst) .snd) (nullPath _ _)
 ```
 
@@ -918,7 +918,7 @@ The maximum data are lifted back by `maxFill`{.Agda}, and the order datum closes
 ```agda
 private module Godel (P : S) = Relation P P
           ((var (suc zero) ∈̇ con P) ∧̇ ((var zero ∈̇ con P) ∧̇ ltAt (suc zero) zero))
-          (λ p q → (p .fst ∈ P .fst) ∧̃ ((q .fst ∈ P .fst) ∧̃ LtP (p .fst) (q .fst)))
+          (λ p q → (p .fst ∈ P .fst) ∧ ((q .fst ∈ P .fst) ∧ LtP (p .fst) (q .fst)))
           (λ p q e h → h .fst , h .snd .fst , lt-out (suc zero) zero (q ∷ p ∷ e ∷ []) (h .snd .snd))
           (λ p q e h → h .fst , h .snd .fst , lt-in (suc zero) zero (q ∷ p ∷ e ∷ []) (h .snd .snd))
 ```
@@ -3516,10 +3516,10 @@ The family `Φ r`{.Agda} is their conjunction. Both conjuncts are null, the firs
 
 ```agda
     Φ : OT.Dom → hProp (ℓ-suc ℓ)
-    Φ r = Below r ∧ Hits r
+    Φ r = (⟨ Below r ⟩ × ⟨ Hits r ⟩) , isProp× ⟨ Below r ⟩isProp ⟨ Hits r ⟩isProp
 
     nΦ : (r : OT.Dom) → isNull ℓ (Φ r)
-    nΦ r = null∧ ℓ (Below r) (Hits r) (OT.null≺ r p) (nullPath (C.col r) b)
+    nΦ r = null× ℓ (Below r) (Hits r) (OT.null≺ r p) (nullPath (C.col r) b)
 ```
 
 <!--en-->

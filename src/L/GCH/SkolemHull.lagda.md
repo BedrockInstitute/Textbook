@@ -29,7 +29,7 @@ module L.GCH.SkolemHull {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
+  using ( isIrrefutable; isNull; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSheaf; sepSheaf; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; bind♯; module Connectives; absurd♯; isSheafΣnull; extract )
 open import Base.InternalClassical using ( hasSize; null→stableˢ; byCasesˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; sheafUniform; module TruthView; _↾_ )
@@ -683,7 +683,7 @@ The module `Along`{.Agda} fixes a map `g`{.Agda} and the three hypotheses, and p
 
 ```agda
     private
-      stableB : {n : ℕ} (φ : Formula SB n) (γ : Vec SB n) → ⟨ ¬ ¬ ((γ ⊨ᴮ φ) .fst) ⟩ → ⟨ γ ⊨ᴮ φ ⟩♯
+      stableB : {n : ℕ} (φ : Formula SB n) (γ : Vec SB n) → isIrrefutable ⟨ γ ⊨ᴮ φ ⟩♯ → ⟨ γ ⊨ᴮ φ ⟩♯
       stableB φ γ = null→stableˢ ((γ ⊨ᴮ φ) .fst) (DefOf.sat-small B id φ γ) ((γ ⊨ᴮ φ) .snd)
 ```
 
@@ -778,9 +778,9 @@ Conjunction, disjunction and implication are functions of the truth values of th
 <!--/-->
 
 ```agda
-      go (φ ∧̇ ψ) δ = cong₂ _∧̃_ (go φ δ) (go ψ δ)
+      go (φ ∧̇ ψ) δ = cong₂ _∧_ (go φ δ) (go ψ δ)
       go (φ ∨̇ ψ) δ = cong₂ _∨̃_ (go φ δ) (go ψ δ)
-      go (φ ⇒̇ ψ) δ = cong₂ _⇒̃_ (go φ δ) (go ψ δ)
+      go (φ ⇒̇ ψ) δ = cong₂ _⇒_ (go φ δ) (go ψ δ)
       go ⊥̇ δ = refl
 ```
 

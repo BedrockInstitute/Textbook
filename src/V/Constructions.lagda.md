@@ -630,17 +630,17 @@ The helper `small-φ`{.Agda} gives, for a member `m`{.Agda} of the presentation 
 ```
 
 <!--en-->
-The target `Goal`{.Agda} is the conjunction `(z ∈ v) ∧̃ (φ z , nφ z)`{.Agda} of the two null propositions, taken from `Connectives`{.Agda}; its first component is the conjunction of membership and the condition, and its second component is the nullness that `sett-out`{.Agda} needs.
+The target `Goal`{.Agda} is the conjunction `(z ∈ v) ∧ (φ z , nφ z)`{.Agda} of the two null propositions, taken from `Connectives`{.Agda}; its first component is the conjunction of membership and the condition, and its second component is the nullness that `sett-out`{.Agda} needs.
 <!--zh-->
-目标 `Goal`{.Agda} 是取自 `Connectives`{.Agda} 的两个零化命题的合取 `(z ∈ v) ∧̃ (φ z , nφ z)`{.Agda}；它的第一分量是成员关系与条件的合取，第二分量是 `sett-out`{.Agda} 所需的零化性。
+目标 `Goal`{.Agda} 是取自 `Connectives`{.Agda} 的两个零化命题的合取 `(z ∈ v) ∧ (φ z , nφ z)`{.Agda}；它的第一分量是成员关系与条件的合取，第二分量是 `sett-out`{.Agda} 所需的零化性。
 <!--ja-->
-目標 `Goal`{.Agda} は、`Connectives`{.Agda} の二つの零化命題の連言 `(z ∈ v) ∧̃ (φ z , nφ z)`{.Agda} である。その第一成分は帰属と条件の連言であり、第二成分は `sett-out`{.Agda} が必要とする零化性である。
+目標 `Goal`{.Agda} は、`Connectives`{.Agda} の二つの零化命題の連言 `(z ∈ v) ∧ (φ z , nφ z)`{.Agda} である。その第一成分は帰属と条件の連言であり、第二成分は `sett-out`{.Agda} が必要とする零化性である。
 <!--/-->
 
 ```agda
-    open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧̃_ )
+    open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧_ )
     Goal : Ω♯⁺ ℓ
-    Goal = (z ∈ v) ∧̃ (φ z , nφ z)
+    Goal = (z ∈ v) ∧ (φ z , nφ z)
 ```
 
 <!--en-->

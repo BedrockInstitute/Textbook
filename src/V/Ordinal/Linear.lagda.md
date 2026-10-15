@@ -29,7 +29,7 @@ module V.Ordinal.Linear {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; isIrrefutable; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
+  using ( isIrrefutable; isNull; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯ )
 open import Base.InternalClassical using ( hasSize; byCasesˢ; null→stableˢ; ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; extensionality; ∈-induction; ∈-small; isProp∈ᵗ )
@@ -101,7 +101,7 @@ A ⊆ᵇ B = (x : S) → x ∈ᵗ A → x ∈ᵗ B
 
 ```agda
 ⊆ᵇ-small : (A B : S) → hasSize ℓ (⊆ᵇ-prop A B)
-⊆ᵇ-small A B = (∀[ m ∶ ⟪ A ⟫ ] ∈-small (⟪ A ⟫↪ m) B .fst)
+⊆ᵇ-small A B = (((m : ⟪ A ⟫) → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩) , isPropΠ λ m → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩isProp)
 ```
 
 <!--en-->
@@ -193,7 +193,7 @@ Irrefutability is the argument of the proof: from `¬x`{.Agda} every element of 
 <!--/-->
 
 ```agda
-  irrefutable : isIrrefutable ∥ X ∥ₚ
+  irrefutable : isIrrefutable X
   irrefutable ¬x = ¬sub λ x x∈A →
 ```
 
@@ -207,9 +207,9 @@ Membership of an element `x`{.Agda} of `A`{.Agda} in `B`{.Agda} is a null propos
 
 ```agda
     null→stableˢ ((x ∈ˢ B) .fst) (∈-small x B) ((x ∈ˢ B) .snd) λ ¬x∈B →
-      ¬x ∣ ∈-asFiber x∈A .fst
+      ¬x (∈-asFiber x∈A .fst
          , (λ s → ¬x∈B (subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
-                          (invEq (∈-small (⟪ A ⟫↪ (∈-asFiber x∈A .fst)) B .snd) s))) ∣₁
+                          (invEq (∈-small (⟪ A ⟫↪ (∈-asFiber x∈A .fst)) B .snd) s))))
 ```
 
 <!--en-->

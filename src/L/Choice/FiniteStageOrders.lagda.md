@@ -523,7 +523,7 @@ marks-lookup (suc n) f d (suc i) = marks-lookup n (λ i → f (suc i)) d i
 <!--en-->
 ## Deciding finitely many propositions
 
-A mask is made of bits, but the logic delivers decisions only inside the sheaf existential: for a proposition `Q`{.Agda} with a small copy `sQ`{.Agda}, `excluded-middleˢ Q sQ`{.Agda} is an element of `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]`{.Agda}. This section turns finitely many such decisions into one decision of a whole vector, still inside a single sheaf existential. The type `Dec′ X`{.Agda} is the plain sum of a proof and a refutation, with no truncation, so a decision in hand is data, and the sheaf existential asserts only that the data exists.
+A mask is made of bits, but the logic delivers decisions only inside the sheaf existential: for a proposition `Q`{.Agda} with a small copy `sQ`{.Agda}, `excluded-middleˢ Q sQ`{.Agda} is an element of `∥ ⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀) ∥♯[ ℓ ]`{.Agda}. This section turns finitely many such decisions into one decision of a whole vector, still inside a single sheaf existential. The type `Dec′ X`{.Agda} is the plain sum of a proof and a refutation, with no truncation, so a decision in hand is data, and the sheaf existential asserts only that the data exists.
 
 **Construction** (`Dec′`{.Agda} `toBool`{.Agda})
 
@@ -532,7 +532,7 @@ A mask is made of bits, but the logic delivers decisions only inside the sheaf e
 <!--zh-->
 ## 判定有限多个命题
 
-掩码由比特组成，但逻辑只在层化存在量化之内给出判定：对带有小副本 `sQ`{.Agda} 的命题 `Q`{.Agda}，`excluded-middleˢ Q sQ`{.Agda} 是 `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]`{.Agda} 的一个元素。本节把有限多个这样的判定变成对整个向量的一个判定，并且仍然落在同一个层化存在量化之内。类型 `Dec′ X`{.Agda} 是证明与反驳的朴素和，不含截断，所以拿在手里的判定是数据，而层化存在量化只断言这份数据存在。
+掩码由比特组成，但逻辑只在层化存在量化之内给出判定：对带有小副本 `sQ`{.Agda} 的命题 `Q`{.Agda}，`excluded-middleˢ Q sQ`{.Agda} 是 `∥ ⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀) ∥♯[ ℓ ]`{.Agda} 的一个元素。本节把有限多个这样的判定变成对整个向量的一个判定，并且仍然落在同一个层化存在量化之内。类型 `Dec′ X`{.Agda} 是证明与反驳的朴素和，不含截断，所以拿在手里的判定是数据，而层化存在量化只断言这份数据存在。
 
 **构造** (`Dec′`{.Agda} `toBool`{.Agda})
 
@@ -541,7 +541,7 @@ A mask is made of bits, but the logic delivers decisions only inside the sheaf e
 <!--ja-->
 ## 有限個の命題の判定
 
-マスクはビットからなるが、論理が判定を与えるのは層化存在量化の内部だけである。小さな複製 `sQ`{.Agda} をもつ命題 `Q`{.Agda} について、`excluded-middleˢ Q sQ`{.Agda} は `∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]`{.Agda} の元である。この節は、そのような判定を有限個まとめて、ベクトル全体についての一つの判定にする。それも一つの層化存在量化の内部にとどまる。型 `Dec′ X`{.Agda} は証明と反駁の素朴な直和で、切り詰めを含まない。したがって手元の判定はデータであり、層化存在量化はそのデータが存在することだけを主張する。
+マスクはビットからなるが、論理が判定を与えるのは層化存在量化の内部だけである。小さな複製 `sQ`{.Agda} をもつ命題 `Q`{.Agda} について、`excluded-middleˢ Q sQ`{.Agda} は `∥ ⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀) ∥♯[ ℓ ]`{.Agda} の元である。この節は、そのような判定を有限個まとめて、ベクトル全体についての一つの判定にする。それも一つの層化存在量化の内部にとどまる。型 `Dec′ X`{.Agda} は証明と反駁の素朴な直和で、切り詰めを含まない。したがって手元の判定はデータであり、層化存在量化はそのデータが存在することだけを主張する。
 
 **構成** (`Dec′`{.Agda} `toBool`{.Agda})
 
@@ -2169,7 +2169,7 @@ finiteStage n = Lset (# n)
 
 ```agda
 before : ℕ → S → S → hProp (ℓ-suc ℓ)
-before 0       x y = ⊥
+before 0       x y = ⊥* , isProp⊥*
 before (suc n) = precedes (before n) (finiteStage n)
 ```
 

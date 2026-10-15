@@ -6,21 +6,22 @@ open import Base.Prelude
 module StableLogic {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
-  using ( Ω♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯; stable→null; nullΠ; null∧; null⇒; null⊤; null⊥; null¬ )
+  using ( isIrrefutable; Ω♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯; stable→null; nullΠ; null×; null→; null⊤; null⊥; null¬ )
 open import FOL.Hyperdoctrine using ( TruthValues )
 open import FOL.ZFStructure using ( ZFStructure )
 open import Cubical.Foundations.HLevels using ( isSetΠ )
 import Cubical.HITs.SetQuotients as SQ
 open import Cubical.Relation.Binary.Base using ( module BinaryRelation )
+open import Cubical.HITs.PropositionalTruncation using ( ∥_∥₁ ) renaming ( rec to rec₁ )
 
 Ω⁺ : Type (ℓ-suc (ℓ-suc ℓ))
 Ω⁺ = Ω♯ (ℓ-suc ℓ)
 
 -- a proposition null at its own level is stable: test nullness on itself
-stable : (Q : Ω⁺) → ⟨ ¬ ¬ Q .fst ⟩ → ⟨ Q ⟩♯
+stable : (Q : Ω⁺) → isIrrefutable ⟨ Q ⟩♯ → ⟨ Q ⟩♯
 stable Q nn = Q .snd (Q .fst) nn (λ q → q)
 
-mk : (Q : hProp (ℓ-suc ℓ)) → (⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩) → Ω⁺
+mk : (Q : hProp (ℓ-suc ℓ)) → (isIrrefutable ⟨ Q ⟩ → ⟨ Q ⟩) → Ω⁺
 mk Q st = Q , stable→null (ℓ-suc ℓ) Q st
 
 Ω⁺≡ : {A B : Ω⁺} → (⟨ A ⟩♯ → ⟨ B ⟩♯) → (⟨ B ⟩♯ → ⟨ A ⟩♯) → A ≡ B
@@ -33,25 +34,26 @@ isPropΩ⁺ : (A : Ω⁺) → isProp ⟨ A ⟩♯
 isPropΩ⁺ A = A .fst .snd
 
 ⊤⁺ ⊥⁺ : Ω⁺
-⊤⁺ = ⊤ , null⊤ (ℓ-suc ℓ)
-⊥⁺ = ⊥ , null⊥ (ℓ-suc ℓ)
+⊤⁺ = (⊤* , isProp⊤*) , null⊤ (ℓ-suc ℓ)
+⊥⁺ = (⊥* , isProp⊥*) , null⊥ (ℓ-suc ℓ)
 
 infixr 12 _∧⁺_ _∨⁺_
 infixr 10 _⇒⁺_
 infix  13 ¬⁺_
 
 _∧⁺_ _⇒⁺_ _∨⁺_ : Ω⁺ → Ω⁺ → Ω⁺
-A ∧⁺ B = (A .fst ∧ B .fst) , null∧ (ℓ-suc ℓ) (A .fst) (B .fst) (A .snd) (B .snd)
-A ⇒⁺ B = (A .fst ⇒ B .fst) , null⇒ (ℓ-suc ℓ) (A .fst) (B .fst) (B .snd)
-A ∨⁺ B = (¬ ¬ (A .fst ∨ B .fst)) , null¬ (ℓ-suc ℓ) (¬ (A .fst ∨ B .fst))
+A ∧⁺ B = ((⟨ A ⟩♯ × ⟨ B ⟩♯) , isProp× (isPropΩ⁺ A) (isPropΩ⁺ B))
+        , null× (ℓ-suc ℓ) (A .fst) (B .fst) (A .snd) (B .snd)
+A ⇒⁺ B = ((⟨ A ⟩♯ → ⟨ B ⟩♯) , isProp→ (isPropΩ⁺ B)) , null→ (ℓ-suc ℓ) ⟨ A ⟩♯ (B .fst) (B .snd)
+A ∨⁺ B = (isIrrefutable (⟨ A ⟩♯ ⊎ ⟨ B ⟩♯) , isProp→ isProp⊥) , null¬ (ℓ-suc ℓ) ((⟨ A ⟩♯ ⊎ ⟨ B ⟩♯ → ⊥₀))
 
 -- the negation of any proposition of level ℓ+1 is stable
 ¬⁺_ : hProp (ℓ-suc ℓ) → Ω⁺
-¬⁺ P = (¬ P) , null¬ (ℓ-suc ℓ) P
+¬⁺ P = ((⟨ P ⟩ → ⊥₀) , isProp→ isProp⊥) , null¬ (ℓ-suc ℓ) ⟨ P ⟩
 
 ∀⁺ ∃⁺ : {X : Type (ℓ-suc ℓ)} → (X → Ω⁺) → Ω⁺
-∀⁺ {X} F = (∀[ x ∶ X ] F x .fst) , nullΠ (ℓ-suc ℓ) (λ x → F x .fst) (λ x → F x .snd)
-∃⁺ {X} F = (¬ ¬ (∃[ x ∶ X ] F x .fst)) , null¬ (ℓ-suc ℓ) (¬ (∃[ x ∶ X ] F x .fst))
+∀⁺ {X} F = (((x : X) → ⟨ F x ⟩♯) , isPropΠ λ x → isPropΩ⁺ (F x)) , nullΠ (ℓ-suc ℓ) (λ x → F x .fst) (λ x → F x .snd)
+∃⁺ {X} F = (isIrrefutable (Σ[ x ∶ X ] ⟨ F x ⟩♯) , isProp→ isProp⊥) , null¬ (ℓ-suc ℓ) ((Σ[ x ∶ X ] ⟨ F x ⟩♯ → ⊥₀))
 
 -- stable identity of a set, packaged as a truth value
 Stable≡ : Type (ℓ-suc ℓ) → Type (ℓ-suc ℓ)
@@ -71,18 +73,18 @@ stableTruth X = record
   ; ⊤ = ⊤⁺ ; ⊥ = ⊥⁺ ; _∧_ = _∧⁺_ ; _∨_ = _∨⁺_ ; _⇒_ = _⇒⁺_
   ; ⊤-in = tt* ; ⊥-out = ⊥*-rec
   ; ∧-in = _,_ ; ∧-fst = fst ; ∧-snd = snd
-  ; ∨-inl = λ a k → k ∣ inl a ∣₁ ; ∨-inr = λ b k → k ∣ inr b ∣₁
+  ; ∨-inl = λ a k → k (inl a) ; ∨-inr = λ b k → k (inr b)
   ; ∨-elim = λ {a} {b} {c} f g nn → stable c λ nc →
-      nn (rec₁ isProp⊥ (⊎-rec (λ x → nc (f x)) (λ y → nc (g y))))
+      nn (⊎-rec (λ x → nc (f x)) (λ y → nc (g y)))
   ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
   ; ∃[_] = ∃⁺ ; ∀[_] = ∀⁺
-  ; ∃-intro = λ x fx k → k ∣ x , fx ∣₁
-  ; ∃-elim = λ {f} {c} g nn → stable c λ nc → nn (rec₁ isProp⊥ λ u → nc (g (u .fst) (u .snd)))
+  ; ∃-intro = λ x fx k → k (x , fx)
+  ; ∃-elim = λ {f} {c} g nn → stable c λ nc → nn λ u → nc (g (u .fst) (u .snd))
   ; ∀-intro = λ f → f ; ∀-elim = λ f → f }
 
 -- internal excluded middle for every truth value, with no assumption
 classical : (X : Type (ℓ-suc ℓ)) → TruthValues.isClassical (stableTruth X)
-classical X a k = k ∣ inr (λ x → ⊥₀-rec (k ∣ inl x ∣₁)) ∣₁
+classical X a k = k (inr (λ x → ⊥₀-rec (k (inl x))))
 
 ------------------------------------------------------------------------
 -- The carrier of a generic extension in the stable reading: a set quotient of names by

@@ -29,7 +29,7 @@ module L.GCH.StageInjection {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; null∧; ⟨_⟩♯; rec♯; bind♯; extract )
+open import Base.DoubleNegationSheaf using ( isNull; null×; ⟨_⟩♯; rec♯; bind♯; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
@@ -246,7 +246,7 @@ Now we invert the collapse. For `v`{.Agda} in the stage, the theorem `πX-member
   Pre v = Σ[ x ∶ V♯ ] ((x ∈ᵗ HS.M) × (HSC.π x ≡ v .fst))
 
   PreP : S → V♯ → hProp (ℓ-suc ℓ)
-  PreP v x = ((x ∈ HS.M) .fst) ∧ ((HSC.π x ≡ v .fst) , trunc (HSC.π x) (v .fst))
+  PreP v x = (⟨ x ∈ HS.M ⟩♯ × (HSC.π x ≡ v .fst)) , isProp× ⟨ (x ∈ HS.M) .fst ⟩isProp (trunc (HSC.π x) (v .fst))
 ```
 
 <!--en-->
@@ -268,7 +268,7 @@ Now we invert the collapse. For `v`{.Agda} in the stage, the theorem `πX-member
 
 ```agda
   nullPre : (v : S) (x : V♯) → isNull ℓ (PreP v x)
-  nullPre v x = null∧ ℓ ((x ∈ HS.M) .fst) ((HSC.π x ≡ v .fst) , trunc (HSC.π x) (v .fst))
+  nullPre v x = null× ℓ ((x ∈ HS.M) .fst) ((HSC.π x ≡ v .fst) , trunc (HSC.π x) (v .fst))
     ((x ∈ HS.M) .snd) (nullPath (HSC.π x) (v .fst))
 
   uniqPre : (v : S) (x x' : V♯) → ⟨ PreP v x ⟩ → ⟨ PreP v x' ⟩ → x ≡ x'

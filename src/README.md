@@ -73,15 +73,10 @@ so far. Layers are the marking system of STYLE-agda §4 (① host, ③ structure
 | `⟨_⟩` | the underlying type of | ① | `Base.Prelude` (re-export) | `\<` `\>` |
 | `⊥*` | lifted empty type | ① | `Base.Prelude` (re-export) | `\bot` `*` |
 | `∈ᶜ` | class membership | ① | `Base.Prelude` (re-export) | `\in` `\^c` |
-| `∧` | and (meet) | ① | `Base.Prelude` (re-export) | `\and` |
-| `∨` | or (join) | ① | `Base.Prelude` (re-export) | `\or` |
-| `⇒` | implies | ① | `Base.Prelude` (re-export) | `\=>` |
-| `¬` | not | ① | `Base.Prelude` (re-export) | `\neg` |
-| `⊤` | true | ① | `Base.Prelude` (re-export) | `\top` |
-| `⊥` | false | ① | `Base.Prelude` (re-export) | `\bot` |
-| `∀[ x ] P x` | universal quantification (`∀[]-syntax`) | ① | `Base.Prelude` (re-export) | `\all` |
-| `∃[ x ] P x` | existential quantification (`∃[]-syntax`) | ① | `Base.Prelude` (re-export) | `\ex` |
-| `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃ ∀̃ ∃̃` | sheaf connectives; the tilde marks the strong form | ♯ | `Base.DoubleNegationSheaf` | base symbol + `\^~` |
+| `⊥₀` | empty type | ① | `Base.Prelude` (re-export) | `\bot` `\_0` |
+| `∧ ⇒ ¬ ⊤ ⊥` | and, implies, not, true, false (sheaf connectives) | ♯ | `Base.DoubleNegationSheaf` | `\and` `\=>` `\neg` `\top` `\bot` |
+| `∀[ x ∶ X ] P x` | for all (sheaf connective) | ♯ | `Base.DoubleNegationSheaf` | `\all` |
+| `∨̃ ∃̃` | or, there exists, sheafified; the tilde marks the strong form | ♯ | `Base.DoubleNegationSheaf` | base symbol + `\^~` |
 | `∨̄ ∃̄` | or, there exists, as double negations; the bar marks the weak form | ♯ | `Base.InternalClassical` | base symbol + `U+0304` (no Agda input sequence) |
 | `∈̇` | object membership | ④ | `FOL.Syntax` | `\in` `\^.` |
 | `≐` | object equality | ④ | `FOL.Syntax` | `\.=` |

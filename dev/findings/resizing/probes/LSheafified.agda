@@ -163,11 +163,11 @@ module Constructible (Ω♯r : Ω♯Resizing ℓ) where
   isL⁺ u = ∃⁺ λ α → Ord α ∧⁺ (u ∈ᵥ η (Lset α))
 
   isL→isL⁺ : (a : V♯) → ⟨ isL a ⟩ → ⟨ isL⁺ (η a) ⟩♯
-  isL→isL⁺ a t k = ∥∥♯→¬¬ t (rec₁ isProp⊥ λ { (α , oα , m) →
-    k ∣ α , oα , subst ⟨_⟩♯ (sym (η-mem a (Lset α))) (ᵗ→mem a (Lset α) m) ∣₁ })
+  isL→isL⁺ a t k = ∥∥♯→¬¬ t (λ { (α , oα , m) →
+    k (α , oα , subst ⟨_⟩♯ (sym (η-mem a (Lset α))) (ᵗ→mem a (Lset α) m)) })
 
   isL⁺→¬¬isL : (a : V♯) → ⟨ isL⁺ (η a) ⟩♯ → ((⟨ isL a ⟩ → ⊥₀) → ⊥₀)
-  isL⁺→¬¬isL a h k = h (rec₁ isProp⊥ λ { (α , oα , m) →
+  isL⁺→¬¬isL a h k = h (λ { (α , oα , m) →
     k (Lset→isL α oα a (mem→ᵗ a (Lset α) (subst ⟨_⟩♯ (η-mem a (Lset α)) m))) })
 
   -- the image of a transitive set is transitive in V⁺
@@ -178,8 +178,8 @@ module Constructible (Ω♯r : Ω♯Resizing ℓ) where
           (subst ⟨_⟩♯ (sym (η-mem b A)) (ᵗ→mem b A (tA b∈a a∈A)))) } }
 
   isL⁺-trans : (u v : V⁺) → ⟨ v ∈ᵥ u ⟩♯ → ⟨ isL⁺ u ⟩♯ → ⟨ isL⁺ v ⟩♯
-  isL⁺-trans u v m h k = h (rec₁ isProp⊥ λ { (α , oα , n) →
-    k ∣ α , oα , trans-η (Lset α) (Lset-trans α) u v m n ∣₁ })
+  isL⁺-trans u v m h k = h (λ { (α , oα , n) →
+    k (α , oα , trans-η (Lset α) (Lset-trans α) u v m n) })
 
   open Subclass isL⁺ public renaming ( A to L⁺; isSetA to isSetL⁺; stableA to stableL⁺; E-A to E-L⁺ )
 
@@ -194,7 +194,7 @@ module Constructible (Ω♯r : Ω♯Resizing ℓ) where
        → ((⟨ u ∈ᵥ v ⟩♯ ⊎ ((u ≡ v) ⊎ ⟨ v ∈ᵥ u ⟩♯)) → ⊥₀) → ⊥₀
   tri⁺ u v ou ov k = η-cover u λ { (a , e) → η-cover v λ { (b , e') →
     ∥∥♯→¬¬ (ord-tri a (ou a (≡→≈ᵥ {η a} {u} e)) b (ov b (≡→≈ᵥ {η b} {v} e')))
-      (rec₁ isProp⊥ λ t → k (move a b e e' t)) } }
+      (λ t → k (move a b e e' t)) } }
     where
     move : (a b : V♯) → η a ≡ u → η b ≡ v → Tri a b → ⟨ u ∈ᵥ v ⟩♯ ⊎ ((u ≡ v) ⊎ ⟨ v ∈ᵥ u ⟩♯)
     move a b e e' (inl m) = inl (subst (λ u → ⟨ u ∈ᵥ v ⟩♯) e (subst (λ v → ⟨ η a ∈ᵥ v ⟩♯) e'

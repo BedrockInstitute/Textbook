@@ -333,7 +333,7 @@ The empty set is specified by falsity in both forms. Pairing is specified by a d
     ; hasEmpty        = transferSetOf _ _ AB.hasEmptyL (λ x b → ⊥*-rec b) (λ x b k → ⊥*-rec b)
     ; hasPair         = λ a b → transferSetOf _ _ (AB.hasPairL a b)
         (λ x s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ p → inl (≈← p)) (λ p → inr (≈← p))) s))
-        (λ x q k → q (rec₁ isProp⊥ λ s → k ∣ ⊎-rec (λ p → inl (≈→ p)) (λ p → inr (≈→ p)) s ∣♯))
+        (λ x q k → q (λ s → k ∣ ⊎-rec (λ p → inl (≈→ p)) (λ p → inr (≈→ p)) s ∣♯))
 ```
 
 <!--en-->
@@ -347,7 +347,7 @@ Union is specified by an existential over the members of the given set, transfer
 ```agda
     ; hasUnion        = λ a → transferSetOf _ _ (AB.hasUnionL a)
         (λ x s → ∥∥♯→¬¬ (map♯ (λ (y , m , n) → y , ∈← m , ∈← n) s))
-        (λ x q k → q (rec₁ isProp⊥ λ (y , m , n) → k ∣ y , ∈→ m , ∈→ n ∣♯))
+        (λ x q k → q (λ (y , m , n) → k ∣ y , ∈→ m , ∈→ n ∣♯))
 ```
 
 <!--en-->
@@ -389,7 +389,7 @@ The successor equation turns its sheaf disjunction into a double negation; back,
     ; numeral-suc     = λ n z →
         (λ m → ∥∥♯→¬¬ (map♯ (⊎-rec (λ p → inl (∈← p)) (λ p → inr (≈← p)))
                               (AN.numeralL-suc n z .fst (∈→ m))))
-      , (λ q → ∈← (stable∈ (z .fst) (AN.numeralL (suc n) .fst) λ k → q (rec₁ isProp⊥ λ s →
+      , (λ q → ∈← (stable∈ (z .fst) (AN.numeralL (suc n) .fst) λ k → q (λ s →
           k (AN.numeralL-suc n z .snd ∣ ⊎-rec (λ p → inl (∈→ p)) (λ p → inr (≈→ p)) s ∣♯))))
 ```
 
@@ -404,7 +404,7 @@ Infinity, which says that the numerals form a set, is specified by an existentia
 ```agda
     ; hasInfinity     = transferSetOf _ _ AI.hasInfinityL
         (λ x s → ∥∥♯→¬¬ (map♯ (λ (n , p) → n , ≈← p) s))
-        (λ x q k → q (rec₁ isProp⊥ λ (n , p) → k ∣ n , ≈→ p ∣♯)) }
+        (λ x q k → q (λ (n , p) → k ∣ n , ≈→ p ∣♯)) }
 ```
 
 </div>
@@ -544,7 +544,7 @@ Disjunction and the existential quantifiers are sheaf existentials in the strong
 ```agda
   agree (φ ∨̇ ψ) γ =
       (λ s → ∥∥♯→¬¬ (map♯ (⊎-rec (λ a → inl (agree φ γ .fst a)) (λ b → inr (agree ψ γ .fst b))) s))
-    , (λ nn → ER.stable⊨ (φ ∨̇ ψ) γ λ k → nn (rec₁ isProp⊥ λ s →
+    , (λ nn → ER.stable⊨ (φ ∨̇ ψ) γ λ k → nn (λ s →
         k ∣ ⊎-rec (λ a → inl (agree φ γ .snd a)) (λ b → inr (agree ψ γ .snd b)) s ∣♯))
 ```
 
@@ -559,7 +559,7 @@ The unbounded existential is the main case: its sheaf form quantifies over all c
 ```agda
   agree (∃̇ φ) γ =
       (λ s → ∥∥♯→¬¬ (map♯ (λ (x , h) → x , agree φ (x ∷ γ) .fst h) s))
-    , (λ nn → ER.stable⊨ (∃̇ φ) γ λ k → nn (rec₁ isProp⊥ λ (x , h) → k ∣ x , agree φ (x ∷ γ) .snd h ∣♯))
+    , (λ nn → ER.stable⊨ (∃̇ φ) γ λ k → nn (λ (x , h) → k ∣ x , agree φ (x ∷ γ) .snd h ∣♯))
 ```
 
 <!--en-->
@@ -574,7 +574,7 @@ The bounded existential is the same, with the membership in its bound converted 
   agree (∃̇∈ t φ) γ =
       (λ s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sameValue Ω♯r t γ) (∈← m)
                                               , agree φ (x ∷ γ) .fst h) s))
-    , (λ nn → ER.stable⊨ (∃̇∈ t φ) γ λ k → nn (rec₁ isProp⊥ λ (x , m , h) →
+    , (λ nn → ER.stable⊨ (∃̇∈ t φ) γ λ k → nn (λ (x , m , h) →
         k ∣ x , ∈→ (subst (λ v → ⟨ x ∈ˢ v ⟩♯) (sym (sameValue Ω♯r t γ)) m) , agree φ (x ∷ γ) .snd h ∣♯))
 ```
 
@@ -591,7 +591,7 @@ Replacement in the model states its hypothesis in the truth values, and `replace
     extractsL : Extracts (stableTruth S)
     extractsL f unique nn = extract C.isSheafL (λ y → f y .fst) (λ y → lowerNull (f y .fst) (f y .snd)) unique
       (stable∃L ds (λ y → f y .fst , lowerNull (f y .fst) (f y .snd)) (λ y → null→stable (f y))
-        λ k → nn (rec₁ isProp⊥ λ t → k ∣ t ∣♯))
+        λ k → nn (λ t → k ∣ t ∣♯))
 ```
 
 <!--en-->
@@ -619,7 +619,7 @@ The image is the replacement of the axiom chapter at the hypothesis `fc₀`{.Agd
 ```agda
     imageL a φ fc = transferSetOf Ω♯r _ _ (AF.hasReplacementL a φ fc₀)
       (λ y s → ∥∥♯→¬¬ (map♯ (λ (x , m , h) → x , ∈← m , agree φ (y ∷ x ∷ []) .fst h) s))
-      (λ y q k → q (rec₁ isProp⊥ λ (x , m , h) → k ∣ x , ∈→ m , agree φ (y ∷ x ∷ []) .snd h ∣♯))
+      (λ y q k → q (λ (x , m , h) → k ∣ x , ∈→ m , agree φ (y ∷ x ∷ []) .snd h ∣♯))
       where
 ```
 

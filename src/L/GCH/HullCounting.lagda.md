@@ -113,21 +113,21 @@ The two assumptions enter as follows. Ω♯-resizing `Ω♯r`{.Agda} is passed o
 <!--en-->
 ## Notation
 
-The carrier `S`{.Agda} of the constructible structure consists of the constructible sets of the hierarchy, each paired with its proof of constructibility; `x .fst`{.Agda} is the underlying set of `x : S`{.Agda}. Membership between underlying sets is a null proposition, and `x ∈ᵗ y`{.Agda} is its type of proofs. For elements of `S` the same relation is the truth value `x ∈ˢ y`{.Agda}, and `_∧̃_`{.Agda} conjoins two such truth values. The satisfaction `γ ⊨̃ φ`{.Agda} evaluates the formula `φ`{.Agda} in the environment `γ`{.Agda} inside the constructible structure, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its type of proofs. The least ordinals `LeastOrd`{.Agda} and `leastOrd`{.Agda} come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
+The carrier `S`{.Agda} of the constructible structure consists of the constructible sets of the hierarchy, each paired with its proof of constructibility; `x .fst`{.Agda} is the underlying set of `x : S`{.Agda}. Membership between underlying sets is a null proposition, and `x ∈ᵗ y`{.Agda} is its type of proofs. For elements of `S` the same relation is the truth value `x ∈ˢ y`{.Agda}, and `_∧_`{.Agda} conjoins two such truth values. The satisfaction `γ ⊨̃ φ`{.Agda} evaluates the formula `φ`{.Agda} in the environment `γ`{.Agda} inside the constructible structure, and `⟨ γ ⊨̃ φ ⟩♯`{.Agda} is its type of proofs. The least ordinals `LeastOrd`{.Agda} and `leastOrd`{.Agda} come from the module `V.Description.LeastOrdinal`{.Agda} of the chapter on the description principle, applied at `Ω♯r`{.Agda}.
 <!--zh-->
 ## 记号
 
-可构造结构的载体 `S`{.Agda} 由层级中的可构造集合组成，每个集合都配有它可构造的证明；`x .fst`{.Agda} 是 `x : S`{.Agda} 的底层集合。底层集合之间的成员关系是零化命题，`x ∈ᵗ y`{.Agda} 是它的证明类型。对 `S` 的元素，同一关系是真值 `x ∈ˢ y`{.Agda}，`_∧̃_`{.Agda} 把两个这样的真值合取。满足关系 `γ ⊨̃ φ`{.Agda} 在可构造结构内部，于环境 `γ`{.Agda} 中对公式 `φ`{.Agda} 求值，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的证明类型。最小序数 `LeastOrd`{.Agda} 与 `leastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
+可构造结构的载体 `S`{.Agda} 由层级中的可构造集合组成，每个集合都配有它可构造的证明；`x .fst`{.Agda} 是 `x : S`{.Agda} 的底层集合。底层集合之间的成员关系是零化命题，`x ∈ᵗ y`{.Agda} 是它的证明类型。对 `S` 的元素，同一关系是真值 `x ∈ˢ y`{.Agda}，`_∧_`{.Agda} 把两个这样的真值合取。满足关系 `γ ⊨̃ φ`{.Agda} 在可构造结构内部，于环境 `γ`{.Agda} 中对公式 `φ`{.Agda} 求值，`⟨ γ ⊨̃ φ ⟩♯`{.Agda} 是它的证明类型。最小序数 `LeastOrd`{.Agda} 与 `leastOrd`{.Agda} 来自描述原理一章的模块 `V.Description.LeastOrdinal`{.Agda}，在 `Ω♯r`{.Agda} 处应用。
 <!--ja-->
 ## 記法
 
-構成可能構造の台 `S`{.Agda} は、階層の構成可能集合からなり、各集合は構成可能であることの証明を伴う。`x .fst`{.Agda} は `x : S`{.Agda} の基礎となる集合である。基礎となる集合の間の帰属は零化命題であり、`x ∈ᵗ y`{.Agda} はその証明の型である。`S` の要素については、同じ関係が真理値 `x ∈ˢ y`{.Agda} であり、`_∧̃_`{.Agda} は二つの真理値の連言をとる。充足 `γ ⊨̃ φ`{.Agda} は、論理式 `φ`{.Agda} を環境 `γ`{.Agda} で構成可能構造の内部において評価し、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} はその証明の型である。最小の順序数 `LeastOrd`{.Agda} と `leastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
+構成可能構造の台 `S`{.Agda} は、階層の構成可能集合からなり、各集合は構成可能であることの証明を伴う。`x .fst`{.Agda} は `x : S`{.Agda} の基礎となる集合である。基礎となる集合の間の帰属は零化命題であり、`x ∈ᵗ y`{.Agda} はその証明の型である。`S` の要素については、同じ関係が真理値 `x ∈ˢ y`{.Agda} であり、`_∧_`{.Agda} は二つの真理値の連言をとる。充足 `γ ⊨̃ φ`{.Agda} は、論理式 `φ`{.Agda} を環境 `γ`{.Agda} で構成可能構造の内部において評価し、`⟨ γ ⊨̃ φ ⟩♯`{.Agda} はその証明の型である。最小の順序数 `LeastOrd`{.Agda} と `leastOrd`{.Agda} は、記述原理の章のモジュール `V.Description.LeastOrdinal`{.Agda} を `Ω♯r`{.Agda} で適用して得る。
 <!--/-->
 
 ```agda
 open ZFStructure 𝒮̃ʟ public using ( S; isSetS; _∈ˢ_ )
 open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
-open Connectives {ℓ} using ( _∧̃_ )
+open Connectives {ℓ} using ( _∧_ )
 open V.Description.LeastOrdinal {ℓ} Ω♯r using ( LeastOrd; leastOrd )
 ```
 
@@ -1887,7 +1887,7 @@ Fix a set `Z`{.Agda} and a code `E`{.Agda} of an injection of `Z`{.Agda} into `�
 
 ```agda
       D₂-spec : (z : S) → (z ∈ˢ D₂)
-              ≡ ((z ∈ˢ ΦZ) ∧̃ ((z ∷ []) ⊨̃ ¬̇ (var i0 ∈̇ con Z)))
+              ≡ ((z ∈ˢ ΦZ) ∧ ((z ∷ []) ⊨̃ ¬̇ (var i0 ∈̇ con Z)))
       D₂-spec z = hasSeparationL ΦZ (¬̇ (var i0 ∈̇ con Z)) .fst .snd z
 ```
 
@@ -1954,7 +1954,7 @@ For `D₂-out`{.Agda}, the specification gives a pair of the membership in `ΦZ`
 
 ```agda
       D∅-spec : (z : S) → (z ∈ˢ D∅)
-              ≡ ((z ∈ˢ D₂) ∧̃ ((z ∷ []) ⊨̃ var i0 ≐ con ∅ʟ))
+              ≡ ((z ∈ˢ D₂) ∧ ((z ∷ []) ⊨̃ var i0 ≐ con ∅ʟ))
       D∅-spec z = hasSeparationL D₂ (var i0 ≐ con ∅ʟ) .fst .snd z
 ```
 
@@ -2018,7 +2018,7 @@ Both readings are the specification, used by transport in the two directions.
 
 ```agda
       Dw-spec : (z : S) → (z ∈ˢ Dw)
-              ≡ ((z ∈ˢ D₂) ∧̃ ((z ∷ []) ⊨̃ ¬̇ (var i0 ≐ con ∅ʟ)))
+              ≡ ((z ∈ˢ D₂) ∧ ((z ∷ []) ⊨̃ ¬̇ (var i0 ≐ con ∅ʟ)))
       Dw-spec z = hasSeparationL D₂ (¬̇ (var i0 ≐ con ∅ʟ)) .fst .snd z
 ```
 
@@ -2346,16 +2346,16 @@ The statement of `at₁`{.Agda} has the second quantifier under a truncation, an
 ```
 
 <!--en-->
-**Construction** (`WitnessGraph`{.Agda}) The graph of codes is carved by `Relation`{.Agda} from the product of the bound `PB`{.Agda} for codes and the set `Dw`{.Agda}. The formula is the conjunction of membership of the code in `PB`{.Agda} and `se₃`{.Agda}, and the relation is `(p ∈ˢ PB) ∧̃ GW p z`{.Agda}. Inside `Relation`{.Agda} the carving is a separation, so the description principle is spent here again, through `hasSeparationL`{.Agda}. The first hypothesis, `read`{.Agda}, turns the satisfaction of the formula into the relation by `se₃-out`{.Agda}.
+**Construction** (`WitnessGraph`{.Agda}) The graph of codes is carved by `Relation`{.Agda} from the product of the bound `PB`{.Agda} for codes and the set `Dw`{.Agda}. The formula is the conjunction of membership of the code in `PB`{.Agda} and `se₃`{.Agda}, and the relation is `(p ∈ˢ PB) ∧ GW p z`{.Agda}. Inside `Relation`{.Agda} the carving is a separation, so the description principle is spent here again, through `hasSeparationL`{.Agda}. The first hypothesis, `read`{.Agda}, turns the satisfaction of the formula into the relation by `se₃-out`{.Agda}.
 <!--zh-->
-**构造** (`WitnessGraph`{.Agda}) 码的图由 `Relation`{.Agda} 从码的界 `PB`{.Agda} 与集合 `Dw`{.Agda} 的乘积中截出。公式是「码属于 `PB`{.Agda}」与 `se₃`{.Agda} 的合取，关系是 `(p ∈ˢ PB) ∧̃ GW p z`{.Agda}。在 `Relation`{.Agda} 之内，这个截取是一次分离，所以描述原理在这里又通过 `hasSeparationL`{.Agda} 被用到。第一个假设 `read`{.Agda} 借助 `se₃-out`{.Agda}，把公式的满足关系变成这个关系。
+**构造** (`WitnessGraph`{.Agda}) 码的图由 `Relation`{.Agda} 从码的界 `PB`{.Agda} 与集合 `Dw`{.Agda} 的乘积中截出。公式是「码属于 `PB`{.Agda}」与 `se₃`{.Agda} 的合取，关系是 `(p ∈ˢ PB) ∧ GW p z`{.Agda}。在 `Relation`{.Agda} 之内，这个截取是一次分离，所以描述原理在这里又通过 `hasSeparationL`{.Agda} 被用到。第一个假设 `read`{.Agda} 借助 `se₃-out`{.Agda}，把公式的满足关系变成这个关系。
 <!--ja-->
-**構成** (`WitnessGraph`{.Agda}) 符号のグラフは、符号の上界 `PB`{.Agda} と集合 `Dw`{.Agda} の積から `Relation`{.Agda} によって切り出される。論理式は、符号が `PB`{.Agda} に属することと `se₃`{.Agda} の連言であり、関係は `(p ∈ˢ PB) ∧̃ GW p z`{.Agda} である。`Relation`{.Agda} の内部で、この切り出しは分出なので、記述原理はここでも `hasSeparationL`{.Agda} を通じて使われる。第一の仮定 `read`{.Agda} は、`se₃-out`{.Agda} によって論理式の充足を関係に変える。
+**構成** (`WitnessGraph`{.Agda}) 符号のグラフは、符号の上界 `PB`{.Agda} と集合 `Dw`{.Agda} の積から `Relation`{.Agda} によって切り出される。論理式は、符号が `PB`{.Agda} に属することと `se₃`{.Agda} の連言であり、関係は `(p ∈ˢ PB) ∧ GW p z`{.Agda} である。`Relation`{.Agda} の内部で、この切り出しは分出なので、記述原理はここでも `hasSeparationL`{.Agda} を通じて使われる。第一の仮定 `read`{.Agda} は、`se₃-out`{.Agda} によって論理式の充足を関係に変える。
 <!--/-->
 
 ```agda
     private module WitnessGraph = Relation PB Dw ((var i1 ∈̇ con PB) ∧̇ se₃)
-              (λ p z → (p ∈ˢ PB) ∧̃ GW p z)
+              (λ p z → (p ∈ˢ PB) ∧ GW p z)
               (λ p z q h → h .fst , se₃-out z p q (h .snd))
 ```
 
@@ -2842,7 +2842,7 @@ By `counted`{.Agda}, each step has a code of an injection into `κ`{.Agda}, but 
 
 ```agda
   stableHoldsAt : (n : ℕ) (σ : V♯) → ((⟨ HoldsAt n σ ⟩♯ → ⊥₀) → ⊥₀) → ⟨ HoldsAt n σ ⟩♯
-  stableHoldsAt n σ = stable∃L ds (λ F → (F .fst ∈ Lset σ) ∧̃ InjCodeΩ F (hullStep n) κ) λ F nn →
+  stableHoldsAt n σ = stable∃L ds (λ F → (F .fst ∈ Lset σ) ∧ InjCodeΩ F (hullStep n) κ) λ F nn →
       stable∈ (F .fst) (Lset σ) (λ k → nn λ h → k (h .fst)) , stableInjCode F (hullStep n) κ (λ k → nn λ h → k (h .snd))
     where open V.Description using ( stable∈ )
 ```
@@ -3099,17 +3099,17 @@ The reading `Iter-out`{.Agda} is the converse, in the sense of a sheaf existenti
 ```
 
 <!--en-->
-**Definition** (`TabP`{.Agda}) The same condition as a truth value of `Ω♯⁺ ℓ`{.Agda}: the conjunction `_∧̃_`{.Agda} of membership in `Lset γ`{.Agda} with the null sheaf existential.
+**Definition** (`TabP`{.Agda}) The same condition as a truth value of `Ω♯⁺ ℓ`{.Agda}: the conjunction `_∧_`{.Agda} of membership in `Lset γ`{.Agda} with the null sheaf existential.
 <!--zh-->
-**定义** (`TabP`{.Agda}) 同一条件，作为 `Ω♯⁺ ℓ`{.Agda} 的真值：属于 `Lset γ`{.Agda} 与零化的层化存在量化的合取 `_∧̃_`{.Agda}。
+**定义** (`TabP`{.Agda}) 同一条件，作为 `Ω♯⁺ ℓ`{.Agda} 的真值：属于 `Lset γ`{.Agda} 与零化的层化存在量化的合取 `_∧_`{.Agda}。
 <!--ja-->
-**定義** (`TabP`{.Agda}) 同じ条件を `Ω♯⁺ ℓ`{.Agda} の真理値として表したもの。`Lset γ`{.Agda} への帰属と零化的な層化存在量化の連言 `_∧̃_`{.Agda} である。
+**定義** (`TabP`{.Agda}) 同じ条件を `Ω♯⁺ ℓ`{.Agda} の真理値として表したもの。`Lset γ`{.Agda} への帰属と零化的な層化存在量化の連言 `_∧_`{.Agda} である。
 <!--/-->
 
 ```agda
   TabP : (F n : S) → Ω♯⁺ ℓ
   TabP F n = (F .fst ∈ Lset γ)
-           ∧̃ (∥ Σ[ Zn ∶ S ] (Holds Iter n Zn × InjCode F Zn κ) ∥♯ₚ[ ℓ ] , null∥∥♯ _)
+           ∧ (∥ Σ[ Zn ∶ S ] (Holds Iter n Zn × InjCode F Zn κ) ∥♯ₚ[ ℓ ] , null∥∥♯ _)
 ```
 
 <!--en-->

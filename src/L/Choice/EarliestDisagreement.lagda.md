@@ -392,7 +392,7 @@ At a successor, `hasSeparationL`{.Agda} separates from the container `pairsAt (s
   relAt-mem : (n : ℕ) (z : S)
             → (z ∈ˢ relAt (suc n))
             ≡ ( (z ∈ˢ pairsAt (suc n) .fst)
-              ∧̃ ((z ∷ []) ⊨̃ RelCond (relAt n) (stageS n) (stageS (suc n))) )
+              ∧ ((z ∷ []) ⊨̃ RelCond (relAt n) (stageS n) (stageS (suc n))) )
 ```
 
 <!--en-->
@@ -3469,7 +3469,7 @@ The replacement lemma `hasReplacementL`{.Agda} applied to `fc`{.Agda} gives the 
 <!--/-->
 
 ```agda
-    r : isContr (SetOf (λ y → ∃̃[ c ∶ S ] (c ∈ˢ ωʟ) ∧̃ ((y ∷ c ∷ []) ⊨̃ φ)))
+    r : isContr (SetOf (λ y → ∃̃[ c ∶ S ] (c ∈ˢ ωʟ) ∧ ((y ∷ c ∷ []) ⊨̃ φ)))
     r = hasReplacementL ωʟ φ fc
 ```
 

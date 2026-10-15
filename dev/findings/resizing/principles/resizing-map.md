@@ -80,7 +80,7 @@ Joins, the composite principles of the literature as conjunctions of cells:
 | Ω-resizing | `hProp ℓ` | `Ω♯r`, `Ω♭r`; also `Ω♭r` alone | [C, M5 both directions; `Ω♭Resizing↔ΩResizing` in RowDecomposition] |
 | Ω⁺♯-resizing | `Ω♯ (ℓ-suc ℓ)` | `sr`, `Ω♯r` | [C, M4: `Ω⁺♯Resizing→StableResizing`, `Ω⁺♯Resizing→Ω♯Resizing`, `StableResizing×Ω♯Resizing→Ω⁺♯Resizing`] |
 | Ω⁺-resizing | `hProp (ℓ-suc ℓ)` | all four, of which `sr` is redundant given `IrrefutableResizing` | [E: `hProp≃ΣΩ♭` one level up, M4 for the base and `IrrefutableResizing` with `Ω♭r` for the fibres; C for the redundancy of `sr`, F3a] |
-| Ω♯⁺-resizing | `Ω♯⁺ ℓ`, the sheaf truth values one level up | `nr`, `Ω♯r` | [C, [SharpPlusResizing.agda](../probes/SharpPlusResizing.agda): `Ω♯⁺Resizing→NullResizing` by the code of `⊤̃`, `Ω♯⁺Resizing→Ω♯Resizing` through `↑⁺`, `NullResizing×Ω♯Resizing→Ω♯⁺Resizing`]; the book states this join in prose only |
+| Ω♯⁺-resizing | `Ω♯⁺ ℓ`, the sheaf truth values one level up | `nr`, `Ω♯r` | [C, [SharpPlusResizing.agda](../probes/SharpPlusResizing.agda): `Ω♯⁺Resizing→NullResizing` by the code of `⊤`, `Ω♯⁺Resizing→Ω♯Resizing` through `↑⁺`, `NullResizing×Ω♯Resizing→Ω♯⁺Resizing`]; the book states this join in prose only |
 
 Correspondence with de Jong and Escardó, *On small types in univalent
 foundations*, LMCS 19(2), 2023 [L]: their propositional resizing is the first
@@ -103,7 +103,7 @@ The lift `↑⁺ : Ω♯ ℓ → Ω♯⁺ ℓ` factors as `Ω⁺♯→Ω♯⁺ �
 
 The second step alone forces the first (`second-forces-first`) [C]: if every
 level-`ℓ` null proposition one level up is stable at its own level, the
-irrefutable decision `Q ∨̃ ¬̃ Q` holds, which is `LEM♯⁺`, which is `nr`
+irrefutable decision `Q ∨̃ ¬ Q` holds, which is `LEM♯⁺`, which is `nr`
 (`isEquivΩ⁺♯→Ω♯⁺→NullResizing` in [LiftFactorization.agda](../probes/LiftFactorization.agda)). This is
 the precise form of "there is no complement X with `sr` and X equivalent to
 `nr`": the complement that `split` suggests, resizing of the outer parts of

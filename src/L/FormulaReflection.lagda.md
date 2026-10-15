@@ -920,7 +920,7 @@ For a conjunction, the two components of the requirements and of the certificate
 
 ```agda
   reflectFo (χ ∧̇ ψ)  an bd γ bγ =
-    cong₂ _∧̃_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)
+    cong₂ _∧_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)
               (reflectFo ψ (λ N → an N .snd) (bd .snd) γ bγ)
 ```
 
@@ -948,7 +948,7 @@ So is an implication.
 
 ```agda
   reflectFo (χ ⇒̇ ψ)  an bd γ bγ =
-    cong₂ _⇒̃_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)
+    cong₂ _⇒_ (reflectFo χ (λ N → an N .fst) (bd .fst) γ bγ)
               (reflectFo ψ (λ N → an N .snd) (bd .snd) γ bγ)
 ```
 

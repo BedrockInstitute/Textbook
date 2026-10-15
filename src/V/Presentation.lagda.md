@@ -32,7 +32,7 @@ open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isSheaf; sepSheaf; isSheafΠ; isSheafΣnull; isSheaf→null
         ; isSheafHProp♯; ⟨_⟩♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; ∣_∣♯; rec♯; absurd♯; extract )
 open import Base.Resizing using ( isPropIsEssSmall; module Encoding )
-open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
+open import Base.InternalClassical using ( hasSize; ∥∥♯-small; ¬¬→∥∥♯₀ )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
   using ( V♯; sett; glue; glue-β; sep; trunc; _∈_; 𝒮̃ᵥ; elimProp; Path♯; nullPath
@@ -184,7 +184,7 @@ A set `glue P d h`{.Agda} is glued from a family `h`{.Agda} of sets over an irre
 <details open class="submodule-fold">
 <summary class="submodule-fold-heading">
 ```agda
-module _ (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯) where
+module _ (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) where
 ```
 </summary>
 <div class="submodule-fold-content">
@@ -443,65 +443,65 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Construction** (`Hit`{.Agda}) The fibre lives one level too high. We compare it with a proposition at level `ℓ`{.Agda}: that `c`{.Agda} is the code of one of the elements named by an index, which is an ordinary truncated existence over `X`{.Agda}.
+**Construction** (`Hit`{.Agda}) The fibre lives one level too high. We compare it with a type at level `ℓ`{.Agda}: the indices whose element has the code `c`{.Agda}. It need not be a proposition, since several indices may name the same element, but its double negation is one, and that is what the comparison uses.
 <!--zh-->
-**构造** (`Hit`{.Agda}) 纤维位于高一个等级。我们把它与等级 `ℓ`{.Agda} 上的一个命题比较：`c`{.Agda} 是某个由指标命名的元素的编码，这是 `X`{.Agda} 上的普通截断存在量化。
+**构造** (`Hit`{.Agda}) 纤维位于高一个等级。我们把它与等级 `ℓ`{.Agda} 上的一个类型比较：其元素是所命名元素的编码为 `c`{.Agda} 的指标。它未必是命题，因为几个指标可能命名同一个元素，但它的双重否定是命题，比较用的正是这个双重否定。
 <!--ja-->
-**構成** (`Hit`{.Agda}) ファイバーは一つ高いレベルにある。これをレベル `ℓ`{.Agda} の命題と比べる。それは、`c`{.Agda} が添字によって名指される要素のどれかの符号であるという、`X`{.Agda} 上の通常の切り詰められた存在である。
+**構成** (`Hit`{.Agda}) ファイバーは一つ高いレベルにある。これをレベル `ℓ`{.Agda} の型と比べる。その元は、名指す要素の符号が `c`{.Agda} であるような添字である。いくつかの添字が同じ要素を名指しうるので命題とは限らないが、その二重否定は命題であり、比較に使うのはこの二重否定である。
 <!--/-->
 
 ```agda
-    Hit : (X → Ω) → hProp ℓ
-    Hit c = ∥ Σ[ a ∶ X ] (χ (ix a , ∣ a , refl ∣♯) ≡ c) ∥ₚ
+    Hit : (X → Ω) → Type ℓ
+    Hit c = Σ[ a ∶ X ] (χ (ix a , ∣ a , refl ∣♯) ≡ c)
 ```
 
 <!--en-->
-**Lemma** (`Fib→`{.Agda}) If `c`{.Agda} is the code of a member `w`{.Agda}, then `Hit c`{.Agda} is irrefutable. Let `k`{.Agda} refute `Hit c`{.Agda}. The membership of `w`{.Agda} is a sheaf existential of an index, and `absurd♯`{.Agda} refutes it by showing that every index `u`{.Agda} yields a hit: its element equals `w .fst`{.Agda}, so its code is `c`{.Agda}.
+**Lemma** (`Fib→`{.Agda}) If `c`{.Agda} is the code of a member `w`{.Agda}, then `Hit c`{.Agda} cannot be refuted. Let `k`{.Agda} refute `Hit c`{.Agda}. The membership of `w`{.Agda} is a sheaf existential of an index, and `absurd♯`{.Agda} refutes it by showing that every index `u`{.Agda} yields a hit: its element equals `w .fst`{.Agda}, so its code is `c`{.Agda}.
 <!--zh-->
-**引理** (`Fib→`{.Agda}) 若 `c`{.Agda} 是元素 `w`{.Agda} 的编码，则 `Hit c`{.Agda} 是不可反驳的。设 `k`{.Agda} 驳斥 `Hit c`{.Agda}。`w`{.Agda} 的成员关系是一个指标的层化存在量化，而 `absurd♯`{.Agda} 通过说明每个指标 `u`{.Agda} 都给出一次命中来驳斥它：该指标的元素等于 `w .fst`{.Agda}，所以其编码是 `c`{.Agda}。
+**引理** (`Fib→`{.Agda}) 若 `c`{.Agda} 是元素 `w`{.Agda} 的编码，则 `Hit c`{.Agda} 无法被反驳。设 `k`{.Agda} 驳斥 `Hit c`{.Agda}。`w`{.Agda} 的成员关系是一个指标的层化存在量化，而 `absurd♯`{.Agda} 通过说明每个指标 `u`{.Agda} 都给出一次命中来驳斥它：该指标的元素等于 `w .fst`{.Agda}，所以其编码是 `c`{.Agda}。
 <!--ja-->
-**補題** (`Fib→`{.Agda}) `c`{.Agda} が要素 `w`{.Agda} の符号なら、`Hit c`{.Agda} は反論不能である。`k`{.Agda} が `Hit c`{.Agda} を反証するとする。`w`{.Agda} の帰属は添字の層化存在量化であり、`absurd♯`{.Agda} は、どの添字 `u`{.Agda} も命中を与えることを示してそれを反証する。その添字の要素は `w .fst`{.Agda} に等しく、したがってその符号は `c`{.Agda} である。
+**補題** (`Fib→`{.Agda}) `c`{.Agda} が要素 `w`{.Agda} の符号なら、`Hit c`{.Agda} は反駁できない。`k`{.Agda} が `Hit c`{.Agda} を反証するとする。`w`{.Agda} の帰属は添字の層化存在量化であり、`absurd♯`{.Agda} は、どの添字 `u`{.Agda} も命中を与えることを示してそれを反証する。その添字の要素は `w .fst`{.Agda} に等しく、したがってその符号は `c`{.Agda} である。
 <!--/-->
 
 ```agda
     Fib→ : (c : X → Ω) → ⟨ Fibₚ c ⟩ → isIrrefutable (Hit c)
     Fib→ c (w , q) k = absurd♯
-      (λ u → k ∣ u .fst , cong (λ z a → code (ix a ~ z)) (u .snd) ∙ q ∣₁) (w .snd)
+      (λ u → k (u .fst , cong (λ z a → code (ix a ~ z)) (u .snd) ∙ q)) (w .snd)
 ```
 
 <!--en-->
-**Lemma** (`Fib←`{.Agda}) Conversely, if `Hit c`{.Agda} is irrefutable then the fibre is inhabited. The fibre is null by `nullFib`{.Agda}, so irrefutability lets us assume `Hit c`{.Agda}. An index with the right code then gives the member it names, and `rec₁`{.Agda} eliminates the truncation into the proposition.
+**Lemma** (`Fib←`{.Agda}) Conversely, if `Hit c`{.Agda} cannot be refuted then the fibre is inhabited. The type `Hit c`{.Agda} lies at level `ℓ`{.Agda}, the level of the tests, so `¬¬→∥∥♯₀`{.Agda} turns the hypothesis into a sheaf existential. The fibre is null by `nullFib`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential into it: an index with the right code gives the member it names.
 <!--zh-->
-**引理** (`Fib←`{.Agda}) 反过来，若 `Hit c`{.Agda} 是不可反驳的，则纤维有居留元。由 `nullFib`{.Agda} 纤维是零化的，所以不可反驳性允许我们假设 `Hit c`{.Agda}。编码恰为 `c`{.Agda} 的指标于是给出它所命名的元素，而 `rec₁`{.Agda} 把截断消去到这个命题中。
+**引理** (`Fib←`{.Agda}) 反过来，若 `Hit c`{.Agda} 无法被反驳，则纤维有居留元。类型 `Hit c`{.Agda} 位于检验所在的等级 `ℓ`{.Agda}，所以 `¬¬→∥∥♯₀`{.Agda} 把假设变成层化存在量化。由 `nullFib`{.Agda} 纤维是零化的，所以 `rec♯`{.Agda} 把层化存在量化消去到纤维中：编码恰为 `c`{.Agda} 的指标给出它所命名的元素。
 <!--ja-->
-**補題** (`Fib←`{.Agda}) 逆に、`Hit c`{.Agda} が反論不能ならファイバーは住人をもつ。ファイバーは `nullFib`{.Agda} により零化的なので、反論不能性によって `Hit c`{.Agda} を仮定してよい。このとき適切な符号をもつ添字が、それが名指す要素を与え、`rec₁`{.Agda} が切り詰めをその命題へ除去する。
+**補題** (`Fib←`{.Agda}) 逆に、`Hit c`{.Agda} が反駁できないならファイバーは住人をもつ。型 `Hit c`{.Agda} は検査のレベル `ℓ`{.Agda} にあるので、`¬¬→∥∥♯₀`{.Agda} が仮定を層化存在量化に変える。ファイバーは `nullFib`{.Agda} により零化的なので、`rec♯`{.Agda} が層化存在量化をファイバーへ除去する。適切な符号をもつ添字が、それが名指す要素を与える。
 <!--/-->
 
 ```agda
     Fib← : (c : X → Ω) → isIrrefutable (Hit c) → ⟨ Fibₚ c ⟩
-    Fib← c nn = nullFib c (Hit c) nn
-      (rec₁ (Fibₚ c .snd) λ u → (ix (u .fst) , ∣ u .fst , refl ∣♯) , u .snd)
+    Fib← c nn = rec♯ (Fibₚ c) (nullFib c)
+      (λ u → (ix (u .fst) , ∣ u .fst , refl ∣♯) , u .snd) (¬¬→∥∥♯₀ nn)
 ```
 
 <!--en-->
-**Lemma** (`Fib≃`{.Agda}) The fibre and the irrefutability of `Hit c`{.Agda} are both propositions and imply each other, so they are equivalent.
+**Lemma** (`Fib≃`{.Agda}) The fibre and the double negation of `Hit c`{.Agda} are both propositions and imply each other, so they are equivalent.
 <!--zh-->
-**引理** (`Fib≃`{.Agda}) 纤维与 `Hit c`{.Agda} 的不可反驳性都是命题，且互相蕴涵，所以它们等价。
+**引理** (`Fib≃`{.Agda}) 纤维与 `Hit c`{.Agda} 的双重否定都是命题，且互相蕴涵，所以它们等价。
 <!--ja-->
-**補題** (`Fib≃`{.Agda}) ファイバーと `Hit c`{.Agda} の反論不能性はどちらも命題であり、互いに含意するので同値である。
+**補題** (`Fib≃`{.Agda}) ファイバーと `Hit c`{.Agda} の二重否定はどちらも命題であり、互いに含意するので同値である。
 <!--/-->
 
 ```agda
     Fib≃ : (c : X → Ω) → ⟨ Fibₚ c ⟩ ≃ isIrrefutable (Hit c)
-    Fib≃ c = propBiimpl→Equiv (Fibₚ c .snd) (isPropΠ λ _ → isProp⊥) (Fib→ c) (Fib← c)
+    Fib≃ c = propBiimpl→Equiv (Fibₚ c .snd) (isProp→ isProp⊥) (Fib→ c) (Fib← c)
 ```
 
 <!--en-->
-**Theorem** (`settSmall`{.Agda}) The type of members of a presented set is essentially small. A member is determined by its code, and the codes that occur are those `c`{.Agda} with `Hit c`{.Agda} irrefutable. This type of pairs lives at level `ℓ`{.Agda}, since `X → Ω`{.Agda} and the irrefutability of a proposition at level `ℓ`{.Agda} do. The equivalence composes `Fib≃`{.Agda} on each fibre with `totalEquiv χ`{.Agda}, which identifies the total space of the fibres of `χ`{.Agda} with its domain.
+**Theorem** (`settSmall`{.Agda}) The type of members of a presented set is essentially small. A member is determined by its code, and the codes that occur are those `c`{.Agda} for which `Hit c`{.Agda} cannot be refuted. This type of pairs lives at level `ℓ`{.Agda}, since `X → Ω`{.Agda} and the double negation of a type at level `ℓ`{.Agda} do. The equivalence composes `Fib≃`{.Agda} on each fibre with `totalEquiv χ`{.Agda}, which identifies the total space of the fibres of `χ`{.Agda} with its domain.
 <!--zh-->
-**定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 不可反驳的那些 `c`{.Agda}。这个序对的类型位于等级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及等级 `ℓ`{.Agda} 上命题的不可反驳性都在该等级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
+**定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 无法被反驳的那些 `c`{.Agda}。这个序对的类型位于等级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及等级 `ℓ`{.Agda} 上类型的双重否定都在该等级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
 <!--ja-->
-**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が反論不能であるような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の命題の反論不能性がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、`totalEquiv χ`{.Agda} は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
+**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が反駁できないような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の型の二重否定がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、`totalEquiv χ`{.Agda} は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
 <!--/-->
 
 ```agda

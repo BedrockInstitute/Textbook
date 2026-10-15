@@ -244,7 +244,7 @@ Inside a private block we write `C`{.Agda} for the underlying set of `D`{.Agda},
       same γ k use = binSameClosed-in zero k (D ∷ γ)
         (λ c ar a b c∈ sh →
           viaKey k c (ar .fst) (pr (a .fst) (b .fst)) c∈ sh
-            ((pr (ar .fst) (a .fst) ∈ C) ∧̃ (pr (ar .fst) (b .fst) ∈ C))
+            ((pr (ar .fst) (a .fst) ∈ C) ∧ (pr (ar .fst) (b .fst) ∈ C))
             (use (ar .fst) (a .fst) (b .fst)))
 ```
 

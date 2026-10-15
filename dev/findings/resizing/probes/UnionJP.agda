@@ -57,7 +57,7 @@ Presentation v = Σ[ X ∶ Type ℓ ] Σ[ ix ∶ (X → V♯) ] (sett X ix ≡ v
 
 -- the class of the book's Union field (FOL.ZFModel.isZFModel.hasUnion)
 UnionClass : V♯ → V♯ → Ω♯⁺ ℓ
-UnionClass a x = ∃̃[ y ∶ S ] (y ∈ˢ a) ∧̃ (x ∈ˢ y)
+UnionClass a x = ∃̃[ y ∶ S ] (y ∈ˢ a) ∧ (x ∈ˢ y)
 
 HasUnion : V♯ → Type (ℓ-suc (ℓ-suc ℓ))
 HasUnion a = isContr (SetOf (UnionClass a))
@@ -86,7 +86,7 @@ AC♯ X = (A : X → Type (ℓ-suc ℓ)) → ((x : X) → ∥ A x ∥♯[ ℓ ])
 
 -- DNS: the double-negation shift over a small index type
 DNS : Type ℓ → Type (ℓ-suc ℓ)
-DNS X = (B : X → hProp ℓ) → ((x : X) → isIrrefutable (B x)) → isIrrefutable (∀[ x ∶ X ] B x)
+DNS X = (B : X → hProp ℓ) → ((x : X) → isIrrefutable ⟨ B x ⟩) → isIrrefutable ((x : X) → ⟨ B x ⟩)
 
 ------------------------------------------------------------------------
 -- Realizers: a sheaf-mere realizer is a realizer
@@ -285,7 +285,7 @@ AC♯-prop P A h = irrefutable♯ (decProp P) (irrefutableDec P) (⊎-rec yes no
   where
   yes : ⟨ P ⟩ → ∥ ((p : ⟨ P ⟩) → A p) ∥♯[ ℓ ]
   yes p = map♯ (λ a q → subst A (P .snd p q) a) (h p)
-  no : ⟨ ¬ P ⟩ → ∥ ((p : ⟨ P ⟩) → A p) ∥♯[ ℓ ]
+  no : (⟨ P ⟩ → ⊥₀) → ∥ ((p : ⟨ P ⟩) → A p) ∥♯[ ℓ ]
   no np = ∣ (λ p → ⊥₀-rec (np p)) ∣♯
 
 AC♯-⊤ : AC♯ (⊤* {ℓ})
@@ -309,10 +309,10 @@ JP-prop P f = AC♯-prop P (λ p → Presentation (f p)) (λ p → presented (f 
 
 -- but sheaf choice over X already contains the double-negation shift over X
 AC♯→DNS : (X : Type ℓ) → AC♯ X → DNS X
-AC♯→DNS X ac B d k = ∥∥♯→¬¬ all (rec₁ isProp⊥ k)
+AC♯→DNS X ac B d k = ∥∥♯→¬¬ all k
   where
   each : (x : X) → ∥ Lift {j = ℓ-suc ℓ} ⟨ B x ⟩ ∥♯[ ℓ ]
-  each x = map♯ lift (¬¬→∥∥♯₀ λ n → d x λ b → n ∣ b ∣₁)
+  each x = map♯ lift (¬¬→∥∥♯₀ (d x))
   all : ∥ ((x : X) → ⟨ B x ⟩) ∥♯[ ℓ ]
   all = map♯ (λ g x → lower (g x)) (ac (λ x → Lift {j = ℓ-suc ℓ} ⟨ B x ⟩) each)
 

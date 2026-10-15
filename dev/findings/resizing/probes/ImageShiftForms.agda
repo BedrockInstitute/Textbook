@@ -59,7 +59,7 @@ module ValueRel (a₀ : V♯) (u : (x : V♯) → x ∈ᵗ a₀ → V⁺) where
 
   exists : (x : V♯) → x ∈ᵗ a₀ → ⟨ ∃⁺ (R x) ⟩♯
   exists x m k = η-cover (u x m) λ { (y , e) →
-    k ∣ y , (λ m' → ≡→≈ᵥ {η y} {u x m'} (e ∙ cong (u x) (∈ᵗ-prop x a₀ m m'))) ∣₁ }
+    k (y , (λ m' → ≡→≈ᵥ {η y} {u x m'} (e ∙ cong (u x) (∈ᵗ-prop x a₀ m m')))) }
 
 ------------------------------------------------------------------------
 -- (I1) ImageShift is the internal Replacement schema on V♯ in the stable reading
@@ -72,16 +72,16 @@ Replacement⁺ = (a : V♯) (R : V♯ → V♯ → Ω⁺)
 
 imageShift→replacement⁺ : ImageShift → Replacement⁺
 imageShift→replacement⁺ sh a R unique exists k =
-  sh a cls λ { (b , coll) → k ∣ b , (λ y → fw b y (coll y)) ∣₁ }
+  sh a cls λ { (b , coll) → k (b , (λ y → fw b y (coll y))) }
   where
   -- the class described by R x: the sets equal to every value
   c : (x : V♯) → V♯ → Ω⁺
   c x z = ∀⁺ λ y → R x y ⇒⁺ eqᵥ z y
 
   isc : (x : V♯) → x ∈ᵗ a → ⟨ IsClass (c x) ⟩♯
-  isc x m k' = exists x m (rec₁ isProp⊥ λ { (y₀ , r) → k' ∣ y₀ , (λ y →
+  isc x m k' = exists x m (λ { (y₀ , r) → k' (y₀ , (λ y →
       (λ f → eq-sym y y₀ (f y₀ r))
-    , (λ e y' r' → subst (λ v → ⟨ eqᵥ y v ⟩♯) (unique x m y₀ y' r r') (eq-sym y₀ y e))) ∣₁ })
+    , (λ e y' r' → subst (λ v → ⟨ eqᵥ y v ⟩♯) (unique x m y₀ y' r r') (eq-sym y₀ y e)))) })
 
   cls : (x : V♯) → x ∈ᵗ a → V⁺
   cls x m = c x , isc x m
@@ -90,7 +90,7 @@ imageShift→replacement⁺ sh a R unique exists k =
 
   -- a representative of the described class is a value, and conversely
   rep→R : (x : V♯) (m : x ∈ᵗ a) (y : V♯) → ⟨ η y ≈ᵥ cls x m ⟩♯ → ⟨ R x y ⟩♯
-  rep→R x m y e = stable (R x y) λ nr → exists x m (rec₁ isProp⊥ λ { (y' , r) →
+  rep→R x m y e = stable (R x y) λ nr → exists x m (λ { (y' , r) →
     nr (subst (λ v → ⟨ R x v ⟩♯) (sym (eq→≡ (e y .fst (eq-refl y) y' r))) r) })
 
   R→rep : (x : V♯) (m : x ∈ᵗ a) (y : V♯) → ⟨ R x y ⟩♯ → ⟨ η y ≈ᵥ cls x m ⟩♯
@@ -102,23 +102,23 @@ imageShift→replacement⁺ sh a R unique exists k =
   fw b y coll = (λ mb → to (subst ⟨_⟩♯ coll mb)) , (λ q → subst ⟨_⟩♯ (sym coll) (from q))
     where
     to : ⟨ Img y ⟩♯ → ⟨ ∃⁺ (λ x → memᵥ x a ∧⁺ R x y) ⟩♯
-    to nn k' = nn (rec₁ isProp⊥ λ { (x , m , e) → k' ∣ x , ᵗ→mem x a m , rep→R x m y e ∣₁ })
+    to nn k' = nn (λ { (x , m , e) → k' (x , ᵗ→mem x a m , rep→R x m y e) })
     from : ⟨ ∃⁺ (λ x → memᵥ x a ∧⁺ R x y) ⟩♯ → ⟨ Img y ⟩♯
-    from nn k' = nn (rec₁ isProp⊥ λ { (x , mm , r) →
-      k' ∣ x , mem→ᵗ x a mm , R→rep x (mem→ᵗ x a mm) y r ∣₁ })
+    from nn k' = nn (λ { (x , mm , r) →
+      k' (x , mem→ᵗ x a mm , R→rep x (mem→ᵗ x a mm) y r) })
 
 replacement⁺→imageShift : Replacement⁺ → ImageShift
-replacement⁺→imageShift rep a₀ u k = rep a₀ R unique exists (rec₁ isProp⊥ λ { (b , sp) →
+replacement⁺→imageShift rep a₀ u k = rep a₀ R unique exists (λ { (b , sp) →
   k (b , λ y → Ω⁺≡ (to b y (sp y .fst)) (from b y (sp y .snd))) })
   where
   open Family a₀ u using ( Img; Collects )
   open ValueRel a₀ u
   to : (b y : V♯) → (⟨ memᵥ y b ⟩♯ → ⟨ ∃⁺ (λ x → memᵥ x a₀ ∧⁺ R x y) ⟩♯) → ⟨ memᵥ y b ⟩♯ → ⟨ Img y ⟩♯
-  to b y f mb k' = f mb (rec₁ isProp⊥ λ { (x , mm , r) →
-    k' ∣ x , mem→ᵗ x a₀ mm , r (mem→ᵗ x a₀ mm) ∣₁ })
+  to b y f mb k' = f mb (λ { (x , mm , r) →
+    k' (x , mem→ᵗ x a₀ mm , r (mem→ᵗ x a₀ mm)) })
   from : (b y : V♯) → (⟨ ∃⁺ (λ x → memᵥ x a₀ ∧⁺ R x y) ⟩♯ → ⟨ memᵥ y b ⟩♯) → ⟨ Img y ⟩♯ → ⟨ memᵥ y b ⟩♯
-  from b y g nn = g λ k' → nn (rec₁ isProp⊥ λ { (x , m , e) →
-    k' ∣ x , ᵗ→mem x a₀ m , (λ m' → subst (λ m → ⟨ η y ≈ᵥ u x m ⟩♯) (∈ᵗ-prop x a₀ m m') e) ∣₁ })
+  from b y g nn = g λ k' → nn (λ { (x , m , e) →
+    k' (x , ᵗ→mem x a₀ m , (λ m' → subst (λ m → ⟨ η y ≈ᵥ u x m ⟩♯) (∈ᵗ-prop x a₀ m m') e)) })
 
 -- the first-order instance: R is the stable-reading satisfaction of a formula with two
 -- free variables, exactly as in FOL.ZFModel.Replacement, but with the internal hypothesis
@@ -173,13 +173,13 @@ dataReplacement⁺ a R fun = inhProp→isContr (go a R fun) (isPropSetOf⁺ (Q a
       spec y = Ω⁺≡ to from
         where
         to : y ∈ᵗ image → ⟨ ∃⁺ (λ x → ∈⁺ x (sett X ix) ∧⁺ R x y) ⟩♯
-        to m k = ∥∥♯→¬¬ m (rec₁ isProp⊥ λ { (i , p) →
-          k ∣ ix i , ∣ i , refl ∣♯ , subst (λ v → ⟨ R (ix i) v ⟩♯) p (value-R i) ∣₁ })
+        to m k = ∥∥♯→¬¬ m (λ { (i , p) →
+          k (ix i , ∣ i , refl ∣♯ , subst (λ v → ⟨ R (ix i) v ⟩♯) p (value-R i)) })
         from : ⟨ ∃⁺ (λ x → ∈⁺ x (sett X ix) ∧⁺ R x y) ⟩♯ → y ∈ᵗ image
-        from q = stable (∈⁺ y image) λ k → q (rec₁ isProp⊥ λ { (x , m , r) →
-          ∥∥♯→¬¬ m (rec₁ isProp⊥ λ { (i , p) →
+        from q = stable (∈⁺ y image) λ k → q (λ { (x , m , r) →
+          ∥∥♯→¬¬ m (λ { (i , p) →
             k ∣ i , cong fst (fun (ix i) ∣ i , refl ∣♯ .snd (y , subst (λ v → ⟨ R v y ⟩♯) (sym p) r)) ∣♯ }) })
-    gl : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h)
+    gl : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h)
     gl P d h ih R fun = nullSetOf⁺ _ P d λ p →
       subst (λ a → SetOf⁺ (λ y → ∃⁺ λ x → ∈⁺ x a ∧⁺ R x y)) (sym (glue-β P d h p))
         (ih p R λ x m → fun x (subst (x ∈ᵗ_) (sym (glue-β P d h p)) m))
@@ -197,7 +197,7 @@ private
   isPropZ′ : (a₀ : V♯) → isProp (Z′ a₀)
   isPropZ′ a₀ = isPropΠ2 λ _ _ → isProp⊥
 
-  glueCase′ : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z′ (h p)) → Z′ (glue P d h)
+  glueCase′ : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z′ (h p)) → Z′ (glue P d h)
   glueCase′ P d h ih u k = d λ p → subst Z′ (sym (glue-β P d h p)) (ih p) u k
 
 repShift→imageShift : RepShift → ImageShift
@@ -221,7 +221,7 @@ dns♯→repShift dns X v k = dns X P nP irr λ r → k λ i → r i .fst , ≈�
   nP : (i : X) → isNull ℓ (P i)
   nP i = isSheaf→null (P i) (isSheafΣnull isSheafV♯ (λ y → (η y ≈ᵥ v i) .fst)
     λ y → lowerNull ((η y ≈ᵥ v i) .fst) ((η y ≈ᵥ v i) .snd))
-  irr : (i : X) → ⟨ ¬ ¬ P i ⟩
+  irr : (i : X) → isIrrefutable ⟨ P i ⟩
   irr i k' = η-cover (v i) λ { (y , e) → k' (y , ≡→≈ᵥ {η y} {v i} e) }
 
 ------------------------------------------------------------------------
@@ -239,7 +239,7 @@ module Bounded (sr : StableResizing ℓ) (a₀ : V♯) (u : (x : V♯) → x ∈
     b-spec = predSeparation⁺ sr B Img .fst .snd
 
   inB : (y : V♯) → ⟨ Img y ⟩♯ → ⟨ memᵥ y B ⟩♯
-  inB y q = stable (memᵥ y B) λ k → q (rec₁ isProp⊥ λ { (x , m , e) →
+  inB y q = stable (memᵥ y B) λ k → q (λ { (x , m , e) →
     k (subst ⟨_⟩♯ (η-mem y B) (subst (λ v → ⟨ v ∈ᵥ η B ⟩♯) (sym (≈ᵥ→≡ {η y} {u x m} e)) (bd x m))) })
 
   collects : Collects b
@@ -257,13 +257,13 @@ Collection⁺ = (a : V♯) (R : V♯ → V♯ → Ω⁺)
   → ⟨ ∃⁺ (λ B → ∀⁺ λ x → memᵥ x a ⇒⁺ ∃⁺ λ y → memᵥ y B ∧⁺ R x y) ⟩♯
 
 collection→imageShift : StableResizing ℓ → Collection⁺ → ImageShift
-collection→imageShift sr col a₀ u k = col a₀ R exists (rec₁ isProp⊥ λ { (B , bdd) →
+collection→imageShift sr col a₀ u k = col a₀ R exists (λ { (B , bdd) →
   k (boundedShift sr a₀ u (B , bd B bdd)) })
   where
   open ValueRel a₀ u
   bd : (B : V♯) → ((x : V♯) → ⟨ memᵥ x a₀ ⟩♯ → ⟨ ∃⁺ (λ y → memᵥ y B ∧⁺ R x y) ⟩♯)
      → (x : V♯) (m : x ∈ᵗ a₀) → ⟨ u x m ∈ᵥ η B ⟩♯
-  bd B bdd x m = stable (u x m ∈ᵥ η B) λ k' → bdd x (ᵗ→mem x a₀ m) (rec₁ isProp⊥ λ { (y , mB , r) →
+  bd B bdd x m = stable (u x m ∈ᵥ η B) λ k' → bdd x (ᵗ→mem x a₀ m) (λ { (y , mB , r) →
     k' (subst (λ v → ⟨ v ∈ᵥ η B ⟩♯) (≈ᵥ→≡ {η y} {u x m} (r m)) (subst ⟨_⟩♯ (sym (η-mem y B)) mB)) })
 
 ------------------------------------------------------------------------

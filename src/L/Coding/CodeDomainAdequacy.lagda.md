@@ -88,18 +88,18 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Four pieces of vocabulary are needed. The module `E`{.Agda} is the expression language of nested pairs: a key is written once as an expression of slots and pairs, and the expression turns into a membership formula. The conversions `toℕ<n`{.Agda}, `fromℕ'`{.Agda} and `toFromId'`{.Agda} pass between a natural number below `n`{.Agda} and an index of `Fin n`{.Agda}. The carrier `S`{.Agda} holds the constructible sets, over which every formula below is read, and `_∧̃_`{.Agda} is the conjunction of null propositions.
+Four pieces of vocabulary are needed. The module `E`{.Agda} is the expression language of nested pairs: a key is written once as an expression of slots and pairs, and the expression turns into a membership formula. The conversions `toℕ<n`{.Agda}, `fromℕ'`{.Agda} and `toFromId'`{.Agda} pass between a natural number below `n`{.Agda} and an index of `Fin n`{.Agda}. The carrier `S`{.Agda} holds the constructible sets, over which every formula below is read, and `_∧_`{.Agda} is the conjunction of null propositions.
 <!--zh-->
-这里需要四件词汇。模块 `E`{.Agda} 是嵌套有序对的表达式语言：一个键只写一次，写成由槽位和有序对构成的表达式，再把这个表达式变成成员关系公式。转换函数 `toℕ<n`{.Agda}、`fromℕ'`{.Agda} 与 `toFromId'`{.Agda} 在小于 `n`{.Agda} 的自然数与 `Fin n`{.Agda} 的下标之间往返。载体 `S`{.Agda} 含有可构造集合，下面的每条公式都在它上面读出；`_∧̃_`{.Agda} 是零化命题的合取。
+这里需要四件词汇。模块 `E`{.Agda} 是嵌套有序对的表达式语言：一个键只写一次，写成由槽位和有序对构成的表达式，再把这个表达式变成成员关系公式。转换函数 `toℕ<n`{.Agda}、`fromℕ'`{.Agda} 与 `toFromId'`{.Agda} 在小于 `n`{.Agda} 的自然数与 `Fin n`{.Agda} 的下标之间往返。载体 `S`{.Agda} 含有可构造集合，下面的每条公式都在它上面读出；`_∧_`{.Agda} 是零化命题的合取。
 <!--ja-->
-ここでは四つの語彙が要る。モジュール `E`{.Agda} は入れ子の順序対の式の言語である。鍵はスロットと順序対からなる式として一度だけ書かれ、その式が所属の論理式になる。変換 `toℕ<n`{.Agda}、`fromℕ'`{.Agda}、`toFromId'`{.Agda} は、`n`{.Agda} より小さい自然数と `Fin n`{.Agda} の添字の間を行き来する。台 `S`{.Agda} は構成可能集合を含み、以下の論理式はすべてその上で読まれる。`_∧̃_`{.Agda} は零化命題の連言である。
+ここでは四つの語彙が要る。モジュール `E`{.Agda} は入れ子の順序対の式の言語である。鍵はスロットと順序対からなる式として一度だけ書かれ、その式が所属の論理式になる。変換 `toℕ<n`{.Agda}、`fromℕ'`{.Agda}、`toFromId'`{.Agda} は、`n`{.Agda} より小さい自然数と `Fin n`{.Agda} の添字の間を行き来する。台 `S`{.Agda} は構成可能集合を含み、以下の論理式はすべてその上で読まれる。`_∧_`{.Agda} は零化命題の連言である。
 <!--/-->
 
 ```agda
 module E = CodingExpressions.PairExpression
 open import Cubical.Data.FinData.Properties using ( toℕ<n; fromℕ'; toFromId' )
 open ZFStructure 𝒮̃ʟ using ( S )
-open Connectives {ℓ} using ( _∧̃_ )
+open Connectives {ℓ} using ( _∧_ )
 ```
 
 <!--en-->
@@ -2264,7 +2264,7 @@ The payload equation lets `keyAt`{.Agda} move the condition to the numbered deco
     binAt : (k : ℕ) → PayN k ≡ BinP → (c ar a b : S) → c .fst ∈ᵗ Cv
           → c .fst ≡ pr (ar .fst) (pr (# k) (pr (a .fst) (b .fst)))
           → (pr (ar .fst) (a .fst) ∈ᵗ Cv) × (pr (ar .fst) (b .fst) ∈ᵗ Cv)
-    binAt k eq c ar a b c∈ e = recΩ ((pr (ar .fst) (a .fst) ∈ Cv) ∧̃ (pr (ar .fst) (b .fst) ∈ Cv))
+    binAt k eq c ar a b c∈ e = recΩ ((pr (ar .fst) (a .fst) ∈ Cv) ∧ (pr (ar .fst) (b .fst) ∈ Cv))
       (λ { (a' , b' , (er , (ha , hb))) →
 ```
 

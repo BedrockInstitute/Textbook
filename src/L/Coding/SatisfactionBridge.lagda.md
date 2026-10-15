@@ -60,19 +60,19 @@ open import L.Coding.Satisfaction {ℓ} ds Ω♯r
 
 For a constructible set `B`{.Agda}, the set `Sat B φ`{.Agda} collects the coded environments that satisfy `φ`{.Agda}, but its membership condition `cond B φ`{.Agda} is itself a formula about codes. It is assembled from `tmIs`{.Agda}, `consAtL`{.Agda} and the sets `Sat B`{.Agda} of the subformulas, and it never mentions the structure that `φ`{.Agda} is supposed to describe. On the semantic side that structure is the set of members of `B`{.Agda}, with membership and equality inherited from the hierarchy, and an assignment satisfies `φ`{.Agda} in the ordinary way. The bridge shows that the two descriptions agree.
 
-Both descriptions are truth values, that is, null propositions, so agreement is an equation between truth values, and by `Ω♯⁺≡`{.Agda} it suffices to prove an implication in each direction. The elements of the carrier `S`{.Agda} of the constructible universe `𝒮̃ʟ`{.Agda} are sets together with a proof of constructibility. We write `x ∈ˢ y`{.Agda} for their membership as a truth value and `x ∈ᵗ y`{.Agda} for membership in the hierarchy. The connectives on truth values, `_∧̃_`{.Agda}, `_∨̃_`{.Agda} and `_⇒̃_`{.Agda}, come from `Connectives`{.Agda}.
+Both descriptions are truth values, that is, null propositions, so agreement is an equation between truth values, and by `Ω♯⁺≡`{.Agda} it suffices to prove an implication in each direction. The elements of the carrier `S`{.Agda} of the constructible universe `𝒮̃ʟ`{.Agda} are sets together with a proof of constructibility. We write `x ∈ˢ y`{.Agda} for their membership as a truth value and `x ∈ᵗ y`{.Agda} for membership in the hierarchy. The connectives on truth values, `_∧_`{.Agda}, `_∨̃_`{.Agda} and `_⇒_`{.Agda}, come from `Connectives`{.Agda}.
 <!--zh-->
 ## 同一条真值条件的两种描述
 
 对可构造集合 `B`{.Agda}，集合 `Sat B φ`{.Agda} 收集满足 `φ`{.Agda} 的被编码环境，但它的成员关系条件 `cond B φ`{.Agda} 本身是一条关于码的公式。这条公式由 `tmIs`{.Agda}、`consAtL`{.Agda} 以及各子公式的集合 `Sat B`{.Agda} 拼成，从不提及 `φ`{.Agda} 本应描述的那个结构。语义一侧的结构是 `B`{.Agda} 的成员所成之集，成员关系与相等继承自累积层级，赋值按通常方式满足 `φ`{.Agda}。本章的桥梁证明这两种描述一致。
 
-两种描述都是真值，即零化命题，所以一致就是真值之间的等式，由 `Ω♯⁺≡`{.Agda} 只需在两个方向上各证一个蕴涵。可构造宇宙 `𝒮̃ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是带有可构造性证明的集合。我们用 `x ∈ˢ y`{.Agda} 表示它们作为真值的成员关系，用 `x ∈ᵗ y`{.Agda} 表示累积层级中的成员关系。真值上的联结词 `_∧̃_`{.Agda}、`_∨̃_`{.Agda} 与 `_⇒̃_`{.Agda} 取自 `Connectives`{.Agda}。
+两种描述都是真值，即零化命题，所以一致就是真值之间的等式，由 `Ω♯⁺≡`{.Agda} 只需在两个方向上各证一个蕴涵。可构造宇宙 `𝒮̃ʟ`{.Agda} 的载体 `S`{.Agda} 的元素是带有可构造性证明的集合。我们用 `x ∈ˢ y`{.Agda} 表示它们作为真值的成员关系，用 `x ∈ᵗ y`{.Agda} 表示累积层级中的成员关系。真值上的联结词 `_∧_`{.Agda}、`_∨̃_`{.Agda} 与 `_⇒_`{.Agda} 取自 `Connectives`{.Agda}。
 <!--ja-->
 ## 一つの真理条件の二つの記述
 
 構成可能集合 `B`{.Agda} に対し、集合 `Sat B φ`{.Agda} は `φ`{.Agda} を充足する符号化された環境を集めるが、その帰属条件 `cond B φ`{.Agda} はそれ自体が符号についての論理式である。それは `tmIs`{.Agda}、`consAtL`{.Agda} と各部分式の集合 `Sat B`{.Agda} から組み立てられ、`φ`{.Agda} が記述するはずの構造には一切触れない。意味の側の構造は `B`{.Agda} の要素からなる集合であり、帰属関係と等号は階層から引き継がれ、割当てが通常の仕方で `φ`{.Agda} を充足する。この橋は二つの記述が一致することを示す。
 
-どちらの記述も真理値、すなわち零化命題なので、一致とは真理値の間の等式であり、`Ω♯⁺≡`{.Agda} によって各向きの含意を示せば足りる。構成可能宇宙 `𝒮̃ʟ`{.Agda} の台 `S`{.Agda} の要素は、構成可能性の証明を伴う集合である。それらの真理値としての帰属関係を `x ∈ˢ y`{.Agda} と書き、階層での帰属関係を `x ∈ᵗ y`{.Agda} と書く。真理値の上の結合子 `_∧̃_`{.Agda}、`_∨̃_`{.Agda}、`_⇒̃_`{.Agda} は `Connectives`{.Agda} による。
+どちらの記述も真理値、すなわち零化命題なので、一致とは真理値の間の等式であり、`Ω♯⁺≡`{.Agda} によって各向きの含意を示せば足りる。構成可能宇宙 `𝒮̃ʟ`{.Agda} の台 `S`{.Agda} の要素は、構成可能性の証明を伴う集合である。それらの真理値としての帰属関係を `x ∈ˢ y`{.Agda} と書き、階層での帰属関係を `x ∈ᵗ y`{.Agda} と書く。真理値の上の結合子 `_∧_`{.Agda}、`_∨̃_`{.Agda}、`_⇒_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
@@ -506,18 +506,18 @@ The proof follows the syntax: two atomic constructors, falsity, three connective
 ```
 
 <!--en-->
-**Lemma** (`step∧`{.Agda}) If `a`{.Agda} and `b`{.Agda} are adequate, so is `a ∧̇ b`{.Agda}. By `Sat-cond`{.Agda}, the recursive condition is the conjunction of the two membership conditions in `Sat B a`{.Agda} and `Sat B b`{.Agda}. The induction hypotheses, at the same `δ`{.Agda} and `z`{.Agda}, turn each into inner satisfaction, and `cong₂ _∧̃_`{.Agda} combines the two equations. No witness is handled, because the recursive clause and the inner semantics use the same connective on truth values.
+**Lemma** (`step∧`{.Agda}) If `a`{.Agda} and `b`{.Agda} are adequate, so is `a ∧̇ b`{.Agda}. By `Sat-cond`{.Agda}, the recursive condition is the conjunction of the two membership conditions in `Sat B a`{.Agda} and `Sat B b`{.Agda}. The induction hypotheses, at the same `δ`{.Agda} and `z`{.Agda}, turn each into inner satisfaction, and `cong₂ _∧_`{.Agda} combines the two equations. No witness is handled, because the recursive clause and the inner semantics use the same connective on truth values.
 <!--zh-->
-**引理** (`step∧`{.Agda}) 若 `a`{.Agda} 与 `b`{.Agda} 充分，则 `a ∧̇ b`{.Agda} 充分。由 `Sat-cond`{.Agda}，递归条件是「属于 `Sat B a`{.Agda}」与「属于 `Sat B b`{.Agda}」两个成员关系条件的合取。归纳假设在同一个 `δ`{.Agda} 与 `z`{.Agda} 之下，把每个条件变成内部满足关系，`cong₂ _∧̃_`{.Agda} 再把两个等式合起来。这里没有处理任何见证，因为递归子句与内部语义对真值使用的是同一个联结词。
+**引理** (`step∧`{.Agda}) 若 `a`{.Agda} 与 `b`{.Agda} 充分，则 `a ∧̇ b`{.Agda} 充分。由 `Sat-cond`{.Agda}，递归条件是「属于 `Sat B a`{.Agda}」与「属于 `Sat B b`{.Agda}」两个成员关系条件的合取。归纳假设在同一个 `δ`{.Agda} 与 `z`{.Agda} 之下，把每个条件变成内部满足关系，`cong₂ _∧_`{.Agda} 再把两个等式合起来。这里没有处理任何见证，因为递归子句与内部语义对真值使用的是同一个联结词。
 <!--ja-->
-**補題** (`step∧`{.Agda}) `a`{.Agda} と `b`{.Agda} が妥当なら、`a ∧̇ b`{.Agda} も妥当である。`Sat-cond`{.Agda} により、再帰条件は `Sat B a`{.Agda} と `Sat B b`{.Agda} への二つの帰属条件の連言である。同じ `δ`{.Agda} と `z`{.Agda} での帰納法の仮定が各条件を内部の充足に変え、`cong₂ _∧̃_`{.Agda} が二つの等式を合わせる。再帰の節と内部の意味論が真理値に同じ結合子を用いるので、証人は扱わない。
+**補題** (`step∧`{.Agda}) `a`{.Agda} と `b`{.Agda} が妥当なら、`a ∧̇ b`{.Agda} も妥当である。`Sat-cond`{.Agda} により、再帰条件は `Sat B a`{.Agda} と `Sat B b`{.Agda} への二つの帰属条件の連言である。同じ `δ`{.Agda} と `z`{.Agda} での帰納法の仮定が各条件を内部の充足に変え、`cong₂ _∧_`{.Agda} が二つの等式を合わせる。再帰の節と内部の意味論が真理値に同じ結合子を用いるので、証人は扱わない。
 <!--/-->
 
 ```agda
   step∧ : ∀ {n} (a b : Formula DB.SM n)
         → Adequate a → Adequate b → Adequate (a ∧̇ b)
   step∧ a b ia ib δ z q = Sat-cond (mapFo intoL (a ∧̇ b)) δ z q
-    ∙ cong₂ _∧̃_ (ia δ z q) (ib δ z q)
+    ∙ cong₂ _∧_ (ia δ z q) (ib δ z q)
 ```
 
 <!--en-->
@@ -536,18 +536,18 @@ The proof follows the syntax: two atomic constructors, falsity, three connective
 ```
 
 <!--en-->
-**Lemma** (`step⇒`{.Agda}) Implication completes the propositional cases. The recursive clause uses the implication of truth values, so `cong₂ _⇒̃_`{.Agda} applied to the two induction paths proves it. Falsity and the three binary connectives therefore need no semantic conversion, since their recursive conditions already have the logical form of the inner semantics.
+**Lemma** (`step⇒`{.Agda}) Implication completes the propositional cases. The recursive clause uses the implication of truth values, so `cong₂ _⇒_`{.Agda} applied to the two induction paths proves it. Falsity and the three binary connectives therefore need no semantic conversion, since their recursive conditions already have the logical form of the inner semantics.
 <!--zh-->
-**引理** (`step⇒`{.Agda}) 蕴含完成命题联结词的情形。递归子句使用真值的蕴含，所以对两条归纳路径使用 `cong₂ _⇒̃_`{.Agda} 即证。因此假与三个二元联结词不需要任何语义上的转换，它们的递归条件本来就具有内部语义的逻辑形状。
+**引理** (`step⇒`{.Agda}) 蕴含完成命题联结词的情形。递归子句使用真值的蕴含，所以对两条归纳路径使用 `cong₂ _⇒_`{.Agda} 即证。因此假与三个二元联结词不需要任何语义上的转换，它们的递归条件本来就具有内部语义的逻辑形状。
 <!--ja-->
-**補題** (`step⇒`{.Agda}) 含意で命題結合子の場合が完結する。再帰の節は真理値の含意を用いるので、二つの帰納法のパスに `cong₂ _⇒̃_`{.Agda} を適用すれば証明できる。したがって偽と三つの二項結合子には意味上の変換が要らない。それらの再帰条件は初めから内部の意味論の論理的な形をもっているからである。
+**補題** (`step⇒`{.Agda}) 含意で命題結合子の場合が完結する。再帰の節は真理値の含意を用いるので、二つの帰納法のパスに `cong₂ _⇒_`{.Agda} を適用すれば証明できる。したがって偽と三つの二項結合子には意味上の変換が要らない。それらの再帰条件は初めから内部の意味論の論理的な形をもっているからである。
 <!--/-->
 
 ```agda
   step⇒ : ∀ {n} (a b : Formula DB.SM n)
         → Adequate a → Adequate b → Adequate (a ⇒̇ b)
   step⇒ a b ia ib δ z q = Sat-cond (mapFo intoL (a ⇒̇ b)) δ z q
-    ∙ cong₂ _⇒̃_ (ia δ z q) (ib δ z q)
+    ∙ cong₂ _⇒_ (ia δ z q) (ib δ z q)
 ```
 
 <!--en-->

@@ -15,6 +15,7 @@ module ExtractionTransfer {ℓ : Level} where
 open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; isIrrefutable )
 open import StableLogic {ℓ}
 open import Cubical.Relation.Binary.Base using ( module BinaryRelation )
+open import Cubical.HITs.PropositionalTruncation using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁ )
 open import Cubical.Induction.WellFounded using ( WellFounded; module WFI )
 
 ------------------------------------------------------------------------
@@ -24,23 +25,23 @@ Unique : {X : Type (ℓ-suc ℓ)} → (X → Ω⁺) → Type (ℓ-suc ℓ)
 Unique {X} φ = (y y' : X) → ⟨ φ y ⟩♯ → ⟨ φ y' ⟩♯ → y ≡ y'
 
 Extraction : Type (ℓ-suc ℓ) → Type (ℓ-suc (ℓ-suc ℓ))
-Extraction X = (φ : X → Ω⁺) → Unique φ → ⟨ ¬ ¬ (∃[ y ∶ X ] φ y .fst) ⟩ → Σ[ y ∶ X ] ⟨ φ y ⟩♯
+Extraction X = (φ : X → Ω⁺) → Unique φ → isIrrefutable (Σ[ y ∶ X ] ⟨ φ y ⟩♯) → Σ[ y ∶ X ] ⟨ φ y ⟩♯
 
 ------------------------------------------------------------------------
 -- (A0) E is the sheaf condition at the carrier's own level
 
 Sheaf⁺ : Type (ℓ-suc ℓ) → Type (ℓ-suc (ℓ-suc ℓ))
-Sheaf⁺ X = (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → (h : ⟨ P ⟩ → X)
+Sheaf⁺ X = (P : hProp (ℓ-suc ℓ)) → isIrrefutable ⟨ P ⟩ → (h : ⟨ P ⟩ → X)
          → Σ[ x ∶ X ] ((p : ⟨ P ⟩) → x ≡ h p)
 
 sheaf→extraction : (X : Type (ℓ-suc ℓ)) → Sheaf⁺ X → Extraction X
 sheaf→extraction X sh φ u nn = y₀ , stable (φ y₀) λ k →
-    nn (rec₁ isProp⊥ λ w → k (subst (λ y → ⟨ φ y ⟩♯) (sym (β w)) (w .snd)))
+    nn λ w → k (subst (λ y → ⟨ φ y ⟩♯) (sym (β w)) (w .snd))
   where
   W : hProp (ℓ-suc ℓ)
   W = (Σ[ y ∶ X ] ⟨ φ y ⟩♯) , λ { (y , p) (y' , p') → Σ≡Prop (λ y → isPropΩ⁺ (φ y)) (u y y' p p') }
   g : Σ[ x ∶ X ] ((w : ⟨ W ⟩) → x ≡ w .fst)
-  g = sh W (λ k → nn (rec₁ isProp⊥ k)) fst
+  g = sh W nn fst
   y₀ : X
   y₀ = g .fst
   β : (w : ⟨ W ⟩) → y₀ ≡ w .fst
@@ -54,8 +55,8 @@ extraction→sheaf X setX st ex P d h = w .fst , λ p → sym (w .snd p)
   φ y = ∀⁺ λ p → h p ≈⁺ y
   unique : Unique φ
   unique y y' f f' = st y y' λ k → d λ p → k (sym (f p) ∙ f' p)
-  exists : ⟨ ¬ ¬ (∃[ y ∶ X ] φ y .fst) ⟩
-  exists k = d λ p → k ∣ h p , (λ p' → cong h (P .snd p' p)) ∣₁
+  exists : isIrrefutable (Σ[ y ∶ X ] ⟨ φ y ⟩♯)
+  exists k = d λ p → k (h p , (λ p' → cong h (P .snd p' p)))
   w : Σ[ y ∶ X ] ⟨ φ y ⟩♯
   w = ex φ unique exists
 
@@ -74,9 +75,9 @@ module Names (S : Type (ℓ-suc ℓ)) (Name : S → Ω⁺) where
     χ s = Name s ∧⁺ ∀⁺ λ (h : ⟨ Name s ⟩♯) → φ (s , h)
     unique : Unique χ
     unique s s' (h , f) (h' , f') = cong fst (u (s , h) (s' , h') (f h) (f' h'))
-    exists : ⟨ ¬ ¬ (∃[ s ∶ S ] χ s .fst) ⟩
-    exists k = nn (rec₁ isProp⊥ λ { ((s , h) , p) →
-      k ∣ s , h , (λ h' → subst (λ h → ⟨ φ (s , h) ⟩♯) (isPropΩ⁺ (Name s) h h') p) ∣₁ })
+    exists : isIrrefutable (Σ[ s ∶ S ] ⟨ χ s ⟩♯)
+    exists k = nn λ { ((s , h) , p) →
+      k (s , h , (λ h' → subst (λ h → ⟨ φ (s , h) ⟩♯) (isPropΩ⁺ (Name s) h h') p)) }
     w : Σ[ s ∶ S ] ⟨ χ s ⟩♯
     w = ex χ unique exists
 
@@ -95,8 +96,8 @@ module Extension (N : Type (ℓ-suc ℓ)) (isSetN : isSet N) (R : N → N → Ω
 
   nameStable→extraction : NameStable → Extraction Q
   nameStable→extraction ns φ u nn = rec₁ propW (λ w → cls (w .fst) , w .snd)
-    (ns φ u λ k → nn (rec₁ isProp⊥ λ v → representative (v .fst) λ w →
-      k ∣ w .fst , subst (λ q → ⟨ φ q ⟩♯) (sym (w .snd)) (v .snd) ∣₁))
+    (ns φ u λ k → nn λ v → representative (v .fst) λ w →
+      k ∣ w .fst , subst (λ q → ⟨ φ q ⟩♯) (sym (w .snd)) (v .snd) ∣₁)
     where
     propW : isProp (Σ[ q ∶ Q ] ⟨ φ q ⟩♯)
     propW (q , p) (q' , p') = Σ≡Prop (λ q → isPropΩ⁺ (φ q)) (u q q' p p')
@@ -106,7 +107,7 @@ module Extension (N : Type (ℓ-suc ℓ)) (isSetN : isSet N) (R : N → N → Ω
     (λ w → ∣ w .fst , subst (λ q → ⟨ φ q ⟩♯) (sym (w .snd)) (v .snd) ∣₁) (surjective (v .fst))
     where
     v : Σ[ q ∶ Q ] ⟨ φ q ⟩♯
-    v = ex φ u λ k → nn λ t → rec₁ isProp⊥ (λ w → k ∣ cls (w .fst) , w .snd ∣₁) t
+    v = ex φ u λ k → nn λ t → rec₁ isProp⊥ (λ w → k (cls (w .fst) , w .snd)) t
 
   -- (A3) a well-order of the names makes the least name of a class canonical: E_N → E_Q
   module WellOrdered (_<_ : N → N → hProp (ℓ-suc ℓ)) (wf : WellFounded (λ x y → ⟨ x < y ⟩))
@@ -122,8 +123,8 @@ module Extension (N : Type (ℓ-suc ℓ)) (isSetN : isSet N) (R : N → N → Ω
       -- if no least name existed, well-founded induction would show that no name is in the class
       none : ((Σ[ x ∶ N ] ⟨ least x ⟩♯) → ⊥₀) → (x : N) → ⟨ φ (cls x) ⟩♯ → ⊥₀
       none k = WFI.induction wf {P = λ x → ⟨ φ (cls x) ⟩♯ → ⊥₀} λ x ih p → k (x , p , λ y q l → ih y l q)
-      exists : ⟨ ¬ ¬ (∃[ x ∶ N ] least x .fst) ⟩
-      exists k = nn (rec₁ isProp⊥ λ v → representative (v .fst) λ w →
-        none (λ l → k ∣ l ∣₁) (w .fst) (subst (λ q → ⟨ φ q ⟩♯) (sym (w .snd)) (v .snd)))
+      exists : isIrrefutable (Σ[ x ∶ N ] ⟨ least x ⟩♯)
+      exists k = nn λ v → representative (v .fst) λ w →
+        none k (w .fst) (subst (λ q → ⟨ φ q ⟩♯) (sym (w .snd)) (v .snd))
       w : Σ[ x ∶ N ] ⟨ least x ⟩♯
       w = ex least unique exists

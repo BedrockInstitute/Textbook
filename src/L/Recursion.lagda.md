@@ -30,7 +30,7 @@ module L.Recursion {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯Resizing 
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; sepSheaf; module Connectives; extract )
+  using ( isNull; null×; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; ∣_∣♯; sepSheaf; module Connectives; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.ZFModel
@@ -45,15 +45,15 @@ open import L.Axioms.Full {ℓ} ds Ω♯r using ( hasReplacementL )
 <!--en-->
 ## The constructible structure
 
-A recursion lives inside `L`, so its formulas, its domain and its values are all read in the structure `𝒮̃ʟ`{.Agda}. Opening it names the carrier `S`{.Agda} of constructible sets and the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions; `⟨_⟩♯`{.Agda} takes the underlying type of such a truth value. Membership in the ambient hierarchy `V♯`{.Agda}, which orders stages, is written `_∈ᵗ_`{.Agda}. The module `Connectives`{.Agda} supplies the logical operations on null propositions, among them the conjunction `_∧̃_`{.Agda} and the sheaf existential `∃̃[ x ∶ S ] P`{.Agda}.
+A recursion lives inside `L`, so its formulas, its domain and its values are all read in the structure `𝒮̃ʟ`{.Agda}. Opening it names the carrier `S`{.Agda} of constructible sets and the membership `_∈ˢ_`{.Agda}, whose truth values are null propositions; `⟨_⟩♯`{.Agda} takes the underlying type of such a truth value. Membership in the ambient hierarchy `V♯`{.Agda}, which orders stages, is written `_∈ᵗ_`{.Agda}. The module `Connectives`{.Agda} supplies the logical operations on null propositions, among them the conjunction `_∧_`{.Agda} and the sheaf existential `∃̃[ x ∶ S ] P`{.Agda}.
 <!--zh-->
 ## 可构造结构
 
-递归在 `L` 之内，所以它的公式、定义域与取值都在结构 `𝒮̃ʟ`{.Agda} 中解读。打开该结构就得到可构造集合的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题；`⟨_⟩♯`{.Agda} 取这样的真值的底层类型。外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的成员关系用来比较[层]{.term-ref #stage}，写作 `_∈ᵗ_`{.Agda}。模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧̃_`{.Agda} 和层化存在量化 `∃̃[ x ∶ S ] P`{.Agda}。
+递归在 `L` 之内，所以它的公式、定义域与取值都在结构 `𝒮̃ʟ`{.Agda} 中解读。打开该结构就得到可构造集合的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda}，其真值是零化命题；`⟨_⟩♯`{.Agda} 取这样的真值的底层类型。外围[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的成员关系用来比较[层]{.term-ref #stage}，写作 `_∈ᵗ_`{.Agda}。模块 `Connectives`{.Agda} 提供零化命题上的逻辑运算，其中有合取 `_∧_`{.Agda} 和层化存在量化 `∃̃[ x ∶ S ] P`{.Agda}。
 <!--ja-->
 ## 構成可能構造
 
-再帰は `L` の内部にあるので、その論理式、定義域、値はすべて構造 `𝒮̃ʟ`{.Agda} で読む。この構造を開くと、構成可能集合の台 `S`{.Agda} と、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} が得られる。`⟨_⟩♯`{.Agda} はそのような真理値の基礎型をとる。段階を比べる周囲の階層 `V♯`{.Agda} の帰属関係は `_∈ᵗ_`{.Agda} と書く。モジュール `Connectives`{.Agda} は零化命題の上の論理演算を与え、その中に連言 `_∧̃_`{.Agda} と層化存在量化 `∃̃[ x ∶ S ] P`{.Agda} がある。
+再帰は `L` の内部にあるので、その論理式、定義域、値はすべて構造 `𝒮̃ʟ`{.Agda} で読む。この構造を開くと、構成可能集合の台 `S`{.Agda} と、真理値が零化命題である帰属関係 `_∈ˢ_`{.Agda} が得られる。`⟨_⟩♯`{.Agda} はそのような真理値の基礎型をとる。段階を比べる周囲の階層 `V♯`{.Agda} の帰属関係は `_∈ᵗ_`{.Agda} と書く。モジュール `Connectives`{.Agda} は零化命題の上の論理演算を与え、その中に連言 `_∧_`{.Agda} と層化存在量化 `∃̃[ x ∶ S ] P`{.Agda} がある。
 <!--/-->
 
 ```agda
@@ -226,17 +226,17 @@ Opening the record `Recursion`{.Agda} publicly makes its fields `dom`{.Agda}, `g
 ```
 
 <!--en-->
-The class `Image`{.Agda} is private, since users need only the set that realizes it. A set `y`{.Agda} satisfies it when there is an `x`{.Agda} that is a member of the domain and for which the graph holds at the environment `y ∷ x ∷ []`{.Agda}. The two conditions are joined by `_∧̃_`{.Agda} and quantified by `∃̃[ x ∶ S ] P`{.Agda}, so the result is again a null proposition.
+The class `Image`{.Agda} is private, since users need only the set that realizes it. A set `y`{.Agda} satisfies it when there is an `x`{.Agda} that is a member of the domain and for which the graph holds at the environment `y ∷ x ∷ []`{.Agda}. The two conditions are joined by `_∧_`{.Agda} and quantified by `∃̃[ x ∶ S ] P`{.Agda}, so the result is again a null proposition.
 <!--zh-->
-类 `Image`{.Agda} 是私有的，因为使用者只需要实现它的集合。集合 `y`{.Agda} 满足它，当且仅当存在 `x`{.Agda}，它是定义域的成员，并且图在环境 `y ∷ x ∷ []`{.Agda} 处成立。这两个条件由 `_∧̃_`{.Agda} 连接，由 `∃̃[ x ∶ S ] P`{.Agda} 量化，所以结果仍是零化命题。
+类 `Image`{.Agda} 是私有的，因为使用者只需要实现它的集合。集合 `y`{.Agda} 满足它，当且仅当存在 `x`{.Agda}，它是定义域的成员，并且图在环境 `y ∷ x ∷ []`{.Agda} 处成立。这两个条件由 `_∧_`{.Agda} 连接，由 `∃̃[ x ∶ S ] P`{.Agda} 量化，所以结果仍是零化命题。
 <!--ja-->
-クラス `Image`{.Agda} は非公開である。利用者に必要なのはそれを実現する集合だけだからである。集合 `y`{.Agda} がこれを満たすのは、定義域の成員である `x`{.Agda} が存在し、グラフが環境 `y ∷ x ∷ []`{.Agda} で成り立つときである。二つの条件は `_∧̃_`{.Agda} で結ばれ、`∃̃[ x ∶ S ] P`{.Agda} で量化されるので、結果はやはり零化命題である。
+クラス `Image`{.Agda} は非公開である。利用者に必要なのはそれを実現する集合だけだからである。集合 `y`{.Agda} がこれを満たすのは、定義域の成員である `x`{.Agda} が存在し、グラフが環境 `y ∷ x ∷ []`{.Agda} で成り立つときである。二つの条件は `_∧_`{.Agda} で結ばれ、`∃̃[ x ∶ S ] P`{.Agda} で量化されるので、結果はやはり零化命題である。
 <!--/-->
 
 ```agda
   private
     Image : S → Ω♯⁺ ℓ
-    Image y = ∃̃[ x ∶ S ] (x ∈ˢ dom) ∧̃ ((y ∷ x ∷ []) ⊨̃ graph)
+    Image y = ∃̃[ x ∶ S ] (x ∈ˢ dom) ∧ ((y ∷ x ∷ []) ⊨̃ graph)
 ```
 
 <!--en-->
@@ -411,20 +411,20 @@ The family to which `extract`{.Agda} applies is the conjunction `φ y`{.Agda} of
 
 ```agda
   φ : S → hProp (ℓ-suc ℓ)
-  φ y = Sat y ∧ Uniq y
+  φ y = (⟨ Sat y ⟩ × ⟨ Uniq y ⟩) , isProp× ⟨ Sat y ⟩isProp ⟨ Uniq y ⟩isProp
 ```
 
 <!--en-->
-Extraction needs every `φ y`{.Agda} to be a null proposition. The first conjunct is null, being a truth value of `L`, so `null∧`{.Agda} reduces the claim to the second. Let `P`{.Agda} be irrefutable and let `f`{.Agda} supply the uniqueness clause under the assumption `P`{.Agda}. For values `y'`{.Agda} and `s`{.Agda}, the equation `y' ≡ y`{.Agda} holds under `P`{.Agda}, and `sepSheaf`{.Agda} for the sheaf `L` concludes that it holds outright.
+Extraction needs every `φ y`{.Agda} to be a null proposition. The first conjunct is null, being a truth value of `L`, so `null×`{.Agda} reduces the claim to the second. Let `P`{.Agda} be irrefutable and let `f`{.Agda} supply the uniqueness clause under the assumption `P`{.Agda}. For values `y'`{.Agda} and `s`{.Agda}, the equation `y' ≡ y`{.Agda} holds under `P`{.Agda}, and `sepSheaf`{.Agda} for the sheaf `L` concludes that it holds outright.
 <!--zh-->
-取出要求每个 `φ y`{.Agda} 都是零化命题。第一个合取项是 `L` 的真值，因而是零化命题，所以 `null∧`{.Agda} 把目标化为第二项。设 `P`{.Agda} 不可反驳，并设 `f`{.Agda} 在假设 `P`{.Agda} 下给出唯一性条款。对 `y'`{.Agda} 和 `s`{.Agda}，等式 `y' ≡ y`{.Agda} 在 `P`{.Agda} 之下成立，而对[层]{.term-ref #sheaf} `L` 用 `sepSheaf`{.Agda}，便得它无条件成立。
+取出要求每个 `φ y`{.Agda} 都是零化命题。第一个合取项是 `L` 的真值，因而是零化命题，所以 `null×`{.Agda} 把目标化为第二项。设 `P`{.Agda} 不可反驳，并设 `f`{.Agda} 在假设 `P`{.Agda} 下给出唯一性条款。对 `y'`{.Agda} 和 `s`{.Agda}，等式 `y' ≡ y`{.Agda} 在 `P`{.Agda} 之下成立，而对[层]{.term-ref #sheaf} `L` 用 `sepSheaf`{.Agda}，便得它无条件成立。
 <!--ja-->
-取り出しには、各 `φ y`{.Agda} が零化命題であることが必要である。第一の連言項は `L` の真理値なので零化命題であり、`null∧`{.Agda} が主張を第二項に帰着させる。`P`{.Agda} を反論不能とし、`f`{.Agda} が仮定 `P`{.Agda} の下で一意性の条項を与えるとする。`y'`{.Agda} と `s`{.Agda} について、等式 `y' ≡ y`{.Agda} は `P`{.Agda} の下で成り立ち、層 `L` についての `sepSheaf`{.Agda} がそれが無条件に成り立つと結論する。
+取り出しには、各 `φ y`{.Agda} が零化命題であることが必要である。第一の連言項は `L` の真理値なので零化命題であり、`null×`{.Agda} が主張を第二項に帰着させる。`P`{.Agda} を反論不能とし、`f`{.Agda} が仮定 `P`{.Agda} の下で一意性の条項を与えるとする。`y'`{.Agda} と `s`{.Agda} について、等式 `y' ≡ y`{.Agda} は `P`{.Agda} の下で成り立ち、層 `L` についての `sepSheaf`{.Agda} がそれが無条件に成り立つと結論する。
 <!--/-->
 
 ```agda
   nφ : (y : S) → isNull ℓ (φ y)
-  nφ y = null∧ ℓ (Sat y) (Uniq y) (((y ∷ x ∷ []) ⊨̃ graph) .snd)
+  nφ y = null× ℓ (Sat y) (Uniq y) (((y ∷ x ∷ []) ⊨̃ graph) .snd)
     λ P d f y' s → sepSheaf isSheafL P d y' y λ p → f p y' s
 ```
 

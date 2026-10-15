@@ -205,7 +205,7 @@ private
 
 ```agda
     sep-mem : (a : S) (φ : Formula S 1) (x : S)
-            → (x ∈ˢ sep a φ) ≡ ((x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ))
+            → (x ∈ˢ sep a φ) ≡ ((x ∈ˢ a) ∧ ((x ∷ []) ⊨̃ φ))
     sep-mem a φ = hasSeparationL a φ .fst .snd
 ```
 
@@ -266,7 +266,7 @@ module _ (B : S) where
 
 ```agda
   Sat-mem : ∀ {n} (φ : Formula S n) (x : S)
-          → (x ∈ˢ Sat φ) ≡ ((x ∈ˢ envSet B n) ∧̃ ((x ∷ []) ⊨̃ cond φ))
+          → (x ∈ˢ Sat φ) ≡ ((x ∈ˢ envSet B n) ∧ ((x ∷ []) ⊨̃ cond φ))
   Sat-mem {n} φ = sep-mem (envSet B n) (cond φ)
 ```
 

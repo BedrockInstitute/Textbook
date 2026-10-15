@@ -101,32 +101,32 @@ The name `ZFStructure`{.Agda} identifies the language whose symbols are to be in
 
 The relations of a structure take values in `Ω`{.Agda}. When `Ω`{.Agda} carries the operations of a [truth-value object]{.term-ref #truth-value-object}, the structure determines a [hyperdoctrine]{.term-ref #hyperdoctrine} whose predicates are functions from environments to `Ω`{.Agda}. This section constructs it; its operations are computed pointwise, exactly as in Tarski's definition of truth.
 
-Host propositions with the Prelude's connectives form one such object; in it, disjunction and existence are propositional truncations. This book reads its structures in two other objects over the same carriers: the null propositions `Ω♯⁺ ℓ`{.Agda}, with disjunction and existence as sheaf existentials, and the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as double negations. Both are given for every carrier in `Type (ℓ-suc ℓ)`{.Agda}, and in both the connectives do not depend on the carrier; only the quantifiers range over it. They are not two logics: the second is the stable reading, the logic in which the book states set theory, and the first gives the strong form of its propositions, which constructions provide and which implies the stable one.
+This book reads its structures in two such objects over the same carriers: the null propositions `Ω♯⁺ ℓ`{.Agda}, with disjunction and existence as sheaf existentials, and the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda}, with disjunction and existence as double negations. Both are given for every carrier in `Type (ℓ-suc ℓ)`{.Agda}, and in both the connectives do not depend on the carrier; only the quantifiers range over it. They are not two logics: the second is the stable reading, the logic in which the book states set theory, and the first gives the strong form of its propositions, which constructions provide and which implies the stable one.
 
-**Construction** (`sheafTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the null propositions `Ω♯⁺ ℓ`{.Agda} form a truth-value object. The underlying type is `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯⁺≡`{.Agda}. The connectives and quantifiers come from `Connectives`{.Agda}. Disjunction and existence are sheaf existentials, introduced by `∣_∣♯`{.Agda} and eliminated into a null proposition with `rec♯`{.Agda}. The remaining laws are those of host propositions: truth is proved by `tt*`{.Agda}, conjunction is a pair, and implication and universal quantification are functions.
+**Construction** (`sheafTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the null propositions `Ω♯⁺ ℓ`{.Agda} form a truth-value object. The underlying type is `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯⁺≡`{.Agda}. The connectives and quantifiers come from `Connectives`{.Agda}. Disjunction and existence are sheaf existentials, introduced by `∣_∣♯`{.Agda} and eliminated into a null proposition with `rec♯`{.Agda}. The remaining laws are those of the type formers: truth is proved by `tt*`{.Agda}, conjunction is a pair, and implication and universal quantification are functions.
 <!--zh-->
 ## 真值与解释
 
 结构的关系取值于 `Ω`{.Agda}。当 `Ω`{.Agda} 带有[真值对象]{.term-ref #truth-value-object}的运算时，结构就确定一个[语境谓词预层]{.term-ref #hyperdoctrine}，其谓词是从环境到 `Ω`{.Agda} 的函数。本节构造它；它的运算逐点计算，与 Tarski 的真值定义完全一致。
 
-宿主的命题连同基础词汇中的联结词也构成一个真值对象，其中析取与存在量化都是命题截断。本书则在同样的载体上用另外两个真值对象读结构：零化命题 `Ω♯⁺ ℓ`{.Agda}，其析取与存在量化是层化存在量化；稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，其析取与存在量化是双重否定。两者都对 `Type (ℓ-suc ℓ)`{.Agda} 中的每个载体给出，并且联结词都不依赖载体，只有量化在载体上取值。它们不是两种逻辑：第二个是稳定读法，即本书陈述集合论所用的逻辑；第一个给出其命题的强形式，强形式由构造提供，并推出稳定的形式。
+本书在同样的载体上用两个这样的真值对象读结构：零化命题 `Ω♯⁺ ℓ`{.Agda}，其析取与存在量化是层化存在量化；稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda}，其析取与存在量化是双重否定。两者都对 `Type (ℓ-suc ℓ)`{.Agda} 中的每个载体给出，并且联结词都不依赖载体，只有量化在载体上取值。它们不是两种逻辑：第二个是稳定读法，即本书陈述集合论所用的逻辑；第一个给出其命题的强形式，强形式由构造提供，并推出稳定的形式。
 
-**构造** (`sheafTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，零化命题 `Ω♯⁺ ℓ`{.Agda} 构成真值对象。底层类型是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯⁺≡`{.Agda} 相等。联结词与量化取自 `Connectives`{.Agda}。析取与存在量化是层化存在量化，由 `∣_∣♯`{.Agda} 引入，用 `rec♯`{.Agda} 消去到零化命题中。其余规律与宿主的命题相同：真由 `tt*`{.Agda} 证明，合取是序对，蕴涵与全称量化是函数。
+**构造** (`sheafTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，零化命题 `Ω♯⁺ ℓ`{.Agda} 构成真值对象。底层类型是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯⁺≡`{.Agda} 相等。联结词与量化取自 `Connectives`{.Agda}。析取与存在量化是层化存在量化，由 `∣_∣♯`{.Agda} 引入，用 `rec♯`{.Agda} 消去到零化命题中。其余规律就是类型构造的规律：真由 `tt*`{.Agda} 证明，合取是序对，蕴涵与全称量化是函数。
 <!--ja-->
 ## 真理値と解釈
 
 構造の関係は `Ω`{.Agda} に値をとる。`Ω`{.Agda} が[真理値対象]{.term-ref #truth-value-object}の演算を備えるとき、構造は、環境から `Ω`{.Agda} への関数を述語とする[ハイパードクトリン]{.term-ref #hyperdoctrine}を定める。本節ではそれを構成する。その演算は各点で計算され、Tarski の真理の定義とまったく同じである。
 
-ホストの命題も、基礎語彙の結合子とともに真理値対象をなす。そこでは選言と存在量化は命題的切り詰めである。本書は同じ台の上の別の二つの真理値対象で構造を読む。一つは零化命題 `Ω♯⁺ ℓ`{.Agda} で、選言と存在量化は層化存在量化である。もう一つは安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で、選言と存在量化は二重否定である。どちらも `Type (ℓ-suc ℓ)`{.Agda} のすべての台に対して与えられ、どちらでも結合子は台によらず、量化だけが台の上を動く。これらは二つの論理ではない。二つ目は安定な読み方、すなわち本書が集合論を述べる論理であり、一つ目はその命題の強い形を与える。強い形は構成が与えるものであり、安定な形を導く。
+本書は同じ台の上の二つの真理値対象で構造を読む。一つは零化命題 `Ω♯⁺ ℓ`{.Agda} で、選言と存在量化は層化存在量化である。もう一つは安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} で、選言と存在量化は二重否定である。どちらも `Type (ℓ-suc ℓ)`{.Agda} のすべての台に対して与えられ、どちらでも結合子は台によらず、量化だけが台の上を動く。これらは二つの論理ではない。二つ目は安定な読み方、すなわち本書が集合論を述べる論理であり、一つ目はその命題の強い形を与える。強い形は構成が与えるものであり、安定な形を導く。
 
-**構成** (`sheafTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、零化命題 `Ω♯⁺ ℓ`{.Agda} は真理値対象をなす。基礎型は `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯⁺≡`{.Agda} によって等しい。結合子と量化は `Connectives`{.Agda} による。選言と存在量化は層化存在量化であり、`∣_∣♯`{.Agda} で導入され、`rec♯`{.Agda} で零化命題へ除去される。残りの法則はホストの命題の場合と同じである。真は `tt*`{.Agda} で証明され、連言は対であり、含意と全称量化は関数である。
+**構成** (`sheafTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、零化命題 `Ω♯⁺ ℓ`{.Agda} は真理値対象をなす。基礎型は `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯⁺≡`{.Agda} によって等しい。結合子と量化は `Connectives`{.Agda} による。選言と存在量化は層化存在量化であり、`∣_∣♯`{.Agda} で導入され、`rec♯`{.Agda} で零化命題へ除去される。残りの法則は型の構成の法則である。真は `tt*`{.Agda} で証明され、連言は対であり、含意と全称量化は関数である。
 <!--/-->
 
 ```agda
 sheafTruth : ∀ {ℓ} (S : Type (ℓ-suc ℓ)) → TruthValues S (Ω♯⁺ ℓ) (ℓ-suc ℓ)
 sheafTruth {ℓ} S = record
   { isSetΩ = isSetHProp♯ ℓ (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → ⟨ a .fst ⟩isProp
-  ; Ω-ext = Ω♯⁺≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _∨_ = _∨̃_ ; _⇒_ = _⇒̃_
+  ; Ω-ext = Ω♯⁺≡ ; ⊤ = ⊤ ; ⊥ = ⊥ ; _∧_ = _∧_ ; _∨_ = _∨̃_ ; _⇒_ = _⇒_
 ```
 
 <!--en-->
@@ -155,16 +155,16 @@ Disjunction is a sheaf existential. Its injections apply `∣_∣♯`{.Agda} to 
 ```
 
 <!--en-->
-Implication needs only functions. The existential and universal quantifiers over the carrier `S`{.Agda} are the sheaf existential `∃̃[ x ∶ S ] P`{.Agda} and the universal quantifier `∀̃[ x ∶ S ] P`{.Agda} of `Connectives`{.Agda}.
+Implication needs only functions. The existential and universal quantifiers over the carrier `S`{.Agda} are the sheaf existential `∃̃[ x ∶ S ] P`{.Agda} and the universal quantifier `∀[ x ∶ S ] P`{.Agda} of `Connectives`{.Agda}.
 <!--zh-->
-蕴涵只需要函数。载体 `S`{.Agda} 上的存在量词与全称量词，是 `Connectives`{.Agda} 中的层化存在量化 `∃̃[ x ∶ S ] P`{.Agda} 与全称量词 `∀̃[ x ∶ S ] P`{.Agda}。
+蕴涵只需要函数。载体 `S`{.Agda} 上的存在量词与全称量词，是 `Connectives`{.Agda} 中的层化存在量化 `∃̃[ x ∶ S ] P`{.Agda} 与全称量词 `∀[ x ∶ S ] P`{.Agda}。
 <!--ja-->
-含意には関数だけが要る。台 `S`{.Agda} 上の存在量化と全称量化は、`Connectives`{.Agda} の層化存在量化 `∃̃[ x ∶ S ] P`{.Agda} と全称量化 `∀̃[ x ∶ S ] P`{.Agda} である。
+含意には関数だけが要る。台 `S`{.Agda} 上の存在量化と全称量化は、`Connectives`{.Agda} の層化存在量化 `∃̃[ x ∶ S ] P`{.Agda} と全称量化 `∀[ x ∶ S ] P`{.Agda} である。
 <!--/-->
 
 ```agda
   ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
-  ; ∃[_] = λ f → ∃̃[ x ∶ S ] f x ; ∀[_] = λ f → ∀̃[ x ∶ S ] f x
+  ; ∃[_] = λ f → ∃̃[ x ∶ S ] f x ; ∀[_] = λ f → ∀[ x ∶ S ] f x
 ```
 
 <!--en-->
@@ -185,31 +185,31 @@ The existential is introduced by `∣_∣♯`{.Agda} applied to a witness and it
 <!--en-->
 The second object gives the [stable reading]{.term-ref #stable-reading} of the chapter on internal classical logic. Its truth values are tested at their own level `ℓ-suc ℓ`{.Agda}, so each of them is stable: a double negation of a truth value already proves it (`null→stable`{.Agda}). This is all its eliminations need.
 
-**Construction** (`stableTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} form a truth-value object. The underlying type is again `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯≡`{.Agda}. Each connective is a type former reflected into the truth values. Truth, falsity, conjunction and implication need no reflection: they are `⊤̃`{.Agda}, `⊥̃`{.Agda}, `_∧̃_`{.Agda} and `_⇒̃_`{.Agda} of `Connectives`{.Agda} at level `ℓ-suc ℓ`{.Agda}. Disjunction is `_∨̄_`{.Agda} of the chapter on internal classical logic, the reflection of the sum of the two underlying types.
+**Construction** (`stableTruth`{.Agda}) Over a carrier in `Type (ℓ-suc ℓ)`{.Agda}, the stable propositions `Ω♯ (ℓ-suc ℓ)`{.Agda} form a truth-value object. The underlying type is again `⟨_⟩♯`{.Agda}, and truth values with equivalent underlying types are equal by `Ω♯≡`{.Agda}. Each connective is a type former reflected into the truth values. Truth, falsity, conjunction and implication need no reflection: they are `⊤`{.Agda}, `⊥`{.Agda}, `_∧_`{.Agda} and `_⇒_`{.Agda} of `Connectives`{.Agda} at level `ℓ-suc ℓ`{.Agda}. Disjunction is `_∨̄_`{.Agda} of the chapter on internal classical logic, the reflection of the sum of the two underlying types.
 <!--zh-->
 第二个真值对象给出内部经典逻辑一章的[稳定读法]{.term-ref #stable-reading}。它的真值在自身等级 `ℓ-suc ℓ`{.Agda} 上接受检验，所以每个真值都是稳定的：一个真值的双重否定已经证明它 (`null→stable`{.Agda})。它的消去规则只需要这一点。
 
-**构造** (`stableTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 构成真值对象。底层类型仍是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯≡`{.Agda} 相等。每个联结词都是反射到真值中的类型构造。真、假、合取与蕴涵不需要反射：它们就是等级 `ℓ-suc ℓ`{.Agda} 上 `Connectives`{.Agda} 的 `⊤̃`{.Agda}、`⊥̃`{.Agda}、`_∧̃_`{.Agda} 与 `_⇒̃_`{.Agda}。析取是内部经典逻辑一章的 `_∨̄_`{.Agda}，即两个底层类型之和类型的反射。
+**构造** (`stableTruth`{.Agda}) 对 `Type (ℓ-suc ℓ)`{.Agda} 中的载体，稳定命题 `Ω♯ (ℓ-suc ℓ)`{.Agda} 构成真值对象。底层类型仍是 `⟨_⟩♯`{.Agda}，底层类型等价的真值由 `Ω♯≡`{.Agda} 相等。每个联结词都是反射到真值中的类型构造。真、假、合取与蕴涵不需要反射：它们就是等级 `ℓ-suc ℓ`{.Agda} 上 `Connectives`{.Agda} 的 `⊤`{.Agda}、`⊥`{.Agda}、`_∧_`{.Agda} 与 `_⇒_`{.Agda}。析取是内部经典逻辑一章的 `_∨̄_`{.Agda}，即两个底层类型之和类型的反射。
 <!--ja-->
 二つ目の真理値対象は、内部古典論理の章の[安定な読み方]{.term-ref #stable-reading}を与える。その真理値は自分のレベル `ℓ-suc ℓ`{.Agda} で検査されるので、どれも安定である。真理値の二重否定がすでにその真理値を証明する (`null→stable`{.Agda})。除去則に必要なのはこれだけである。
 
-**構成** (`stableTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} は真理値対象をなす。基礎型はやはり `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯≡`{.Agda} によって等しい。各結合子は、真理値へ反射した型の構成である。真、偽、連言、含意には反射が要らない。それらはレベル `ℓ-suc ℓ`{.Agda} の `Connectives`{.Agda} の `⊤̃`{.Agda}、`⊥̃`{.Agda}、`_∧̃_`{.Agda}、`_⇒̃_`{.Agda} である。選言は内部古典論理の章の `_∨̄_`{.Agda}、すなわち二つの基礎型の直和型の反射である。
+**構成** (`stableTruth`{.Agda}) `Type (ℓ-suc ℓ)`{.Agda} の台の上で、安定な命題 `Ω♯ (ℓ-suc ℓ)`{.Agda} は真理値対象をなす。基礎型はやはり `⟨_⟩♯`{.Agda} であり、基礎型が同値な真理値は `Ω♯≡`{.Agda} によって等しい。各結合子は、真理値へ反射した型の構成である。真、偽、連言、含意には反射が要らない。それらはレベル `ℓ-suc ℓ`{.Agda} の `Connectives`{.Agda} の `⊤`{.Agda}、`⊥`{.Agda}、`_∧_`{.Agda}、`_⇒_`{.Agda} である。選言は内部古典論理の章の `_∨̄_`{.Agda}、すなわち二つの基礎型の直和型の反射である。
 <!--/-->
 
 ```agda
 stableTruth : ∀ {ℓ} (S : Type (ℓ-suc ℓ)) → TruthValues S (Ω♯ (ℓ-suc ℓ)) (ℓ-suc ℓ)
 stableTruth {ℓ} S = record
   { isSetΩ = isSetHProp♯ (ℓ-suc ℓ) (ℓ-suc ℓ) ; ⟨_⟩ = ⟨_⟩♯ ; ⟨_⟩isProp = λ a → ⟨ a .fst ⟩isProp
-  ; Ω-ext = Ω♯≡ ; ⊤ = ⊤̃ ; ⊥ = ⊥̃ ; _∧_ = _∧̃_ ; _⇒_ = _⇒̃_
+  ; Ω-ext = Ω♯≡ ; ⊤ = ⊤ ; ⊥ = ⊥ ; _∧_ = _∧_ ; _⇒_ = _⇒_
   ; _∨_ = _∨̄_
 ```
 
 <!--en-->
-Truth, falsity and conjunction obey the laws of host propositions, as before.
+Truth, falsity and conjunction obey the laws of the type formers, as before.
 <!--zh-->
-真、假与合取和前面一样服从宿主命题的规律。
+真、假与合取和前面一样服从类型构造的规律。
 <!--ja-->
-真、偽、連言は、前と同じくホストの命題の法則に従う。
+真、偽、連言は、前と同じく型の構成の法則に従う。
 <!--/-->
 
 ```agda
@@ -217,30 +217,29 @@ Truth, falsity and conjunction obey the laws of host propositions, as before.
 ```
 
 <!--en-->
-A proof of the disjunction refutes every refutation of the truncated sum. An injection refutes every refutation of `inl a`{.Agda} or of `inr b`{.Agda}. To eliminate a disjunction into a truth value `c`{.Agda}, it suffices by `null→stable`{.Agda} to refute a refutation `nc`{.Agda} of `c`{.Agda}: composed with `f`{.Agda} and `g`{.Agda}, it refutes both disjuncts, and the disjunction refutes that.
+A proof of the disjunction refutes every refutation of the sum. An injection refutes every refutation of `inl a`{.Agda} or of `inr b`{.Agda}. To eliminate a disjunction into a truth value `c`{.Agda}, it suffices by `null→stable`{.Agda} to refute a refutation `nc`{.Agda} of `c`{.Agda}: composed with `f`{.Agda} and `g`{.Agda}, it refutes both disjuncts, and the disjunction refutes that.
 <!--zh-->
-析取的证明反驳截断的和类型的每个反驳。注入反驳对 `inl a`{.Agda} 或 `inr b`{.Agda} 的每个反驳。要把析取消去到真值 `c`{.Agda} 中，由 `null→stable`{.Agda}，只需反驳 `c`{.Agda} 的一个反驳 `nc`{.Agda}：把它与 `f`{.Agda}、`g`{.Agda} 复合，就反驳了两个析取项，而析取又反驳这一点。
+析取的证明反驳和类型的每个反驳。注入反驳对 `inl a`{.Agda} 或 `inr b`{.Agda} 的每个反驳。要把析取消去到真值 `c`{.Agda} 中，由 `null→stable`{.Agda}，只需反驳 `c`{.Agda} 的一个反驳 `nc`{.Agda}：把它与 `f`{.Agda}、`g`{.Agda} 复合，就反驳了两个析取项，而析取又反驳这一点。
 <!--ja-->
-選言の証明は、切り詰めた直和型のあらゆる反駁を反駁する。導入は `inl a`{.Agda} または `inr b`{.Agda} のあらゆる反駁を反駁する。選言を真理値 `c`{.Agda} へ除去するには、`null→stable`{.Agda} により、`c`{.Agda} の反駁 `nc`{.Agda} を反駁すれば足りる。それを `f`{.Agda} と `g`{.Agda} に合成すれば両方の選言肢が反駁され、選言がそれを反駁する。
+選言の証明は、直和型のあらゆる反駁を反駁する。導入は `inl a`{.Agda} または `inr b`{.Agda} のあらゆる反駁を反駁する。選言を真理値 `c`{.Agda} へ除去するには、`null→stable`{.Agda} により、`c`{.Agda} の反駁 `nc`{.Agda} を反駁すれば足りる。それを `f`{.Agda} と `g`{.Agda} に合成すれば両方の選言肢が反駁され、選言がそれを反駁する。
 <!--/-->
 
 ```agda
-  ; ∨-inl = λ a k → k ∣ inl a ∣₁ ; ∨-inr = λ b k → k ∣ inr b ∣₁
-  ; ∨-elim = λ {c = c} f g nn → null→stable c λ nc →
-      nn (rec₁ isProp⊥ (⊎-rec (λ x → nc (f x)) (λ y → nc (g y))))
+  ; ∨-inl = λ a k → k (inl a) ; ∨-inr = λ b k → k (inr b)
+  ; ∨-elim = λ {c = c} f g nn → null→stable c λ nc → nn (⊎-rec (λ x → nc (f x)) (λ y → nc (g y)))
 ```
 
 <!--en-->
-Implication is a function, as in the strong form. Over the carrier `S`{.Agda}, existence is `∃̄[ x ∶ S ] f x`{.Agda}, the reflection of the Σ type of witnesses, and the universal quantifier is the dependent function type `∀̃[ x ∶ S ] f x`{.Agda} of `Connectives`{.Agda}, which needs no reflection.
+Implication is a function, as in the strong form. Over the carrier `S`{.Agda}, existence is `∃̄[ x ∶ S ] f x`{.Agda}, the reflection of the Σ type of witnesses, and the universal quantifier is the dependent function type `∀[ x ∶ S ] f x`{.Agda} of `Connectives`{.Agda}, which needs no reflection.
 <!--zh-->
-蕴涵和强形式中一样是函数。在载体 `S`{.Agda} 上，存在是 `∃̄[ x ∶ S ] f x`{.Agda}，即见证的 Σ 类型的反射，全称量词则是 `Connectives`{.Agda} 中的依值函数类型 `∀̃[ x ∶ S ] f x`{.Agda}，它不需要反射。
+蕴涵和强形式中一样是函数。在载体 `S`{.Agda} 上，存在是 `∃̄[ x ∶ S ] f x`{.Agda}，即见证的 Σ 类型的反射，全称量词则是 `Connectives`{.Agda} 中的依值函数类型 `∀[ x ∶ S ] f x`{.Agda}，它不需要反射。
 <!--ja-->
-含意は強い形と同じく関数である。台 `S`{.Agda} の上では、存在は `∃̄[ x ∶ S ] f x`{.Agda}、すなわち証人の Σ 型の反射であり、全称量化は `Connectives`{.Agda} の依存関数型 `∀̃[ x ∶ S ] f x`{.Agda} であって、反射は要らない。
+含意は強い形と同じく関数である。台 `S`{.Agda} の上では、存在は `∃̄[ x ∶ S ] f x`{.Agda}、すなわち証人の Σ 型の反射であり、全称量化は `Connectives`{.Agda} の依存関数型 `∀[ x ∶ S ] f x`{.Agda} であって、反射は要らない。
 <!--/-->
 
 ```agda
   ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
-  ; ∃[_] = λ f → ∃̄[ x ∶ S ] f x ; ∀[_] = λ f → ∀̃[ x ∶ S ] f x
+  ; ∃[_] = λ f → ∃̄[ x ∶ S ] f x ; ∀[_] = λ f → ∀[ x ∶ S ] f x
 ```
 
 <!--en-->
@@ -252,10 +251,10 @@ The existential is introduced by refuting every refutation of a witness, and eli
 <!--/-->
 
 ```agda
-  ; ∃-intro = λ x fx k → k ∣ x , fx ∣₁
-  ; ∃-elim = λ {c = c} f nn → null→stable c λ nc → nn (rec₁ isProp⊥ λ p → nc (f (p .fst) (p .snd)))
+  ; ∃-intro = λ x fx k → k (x , fx)
+  ; ∃-elim = λ {c = c} f nn → null→stable c λ nc → nn λ p → nc (f (p .fst) (p .snd))
   ; ∀-intro = λ f → f ; ∀-elim = λ f → f }
-  where open Connectives {ℓ-suc ℓ} {ℓ-suc ℓ} using ( ⊤̃; ⊥̃; _∧̃_; _⇒̃_; ∀̃[∶]-syntax )
+  where open Connectives {ℓ-suc ℓ} {ℓ-suc ℓ} using ( ⊤; ⊥; _∧_; _⇒_; ∀[∶]-syntax )
 ```
 
 <!--en-->
@@ -375,11 +374,11 @@ module Semantic {ℓ ℓΩ ℓT ℓK} {Ω : Type ℓΩ} (𝒮 : ZFStructure ℓ 
 <div class="submodule-fold-content">
 
 <!--en-->
-The structure is opened, and the truth-value object is used under the name `T`{.Agda}, because its operations share their names with the Prelude's.
+The structure is opened, and the truth-value object is used under the name `T`{.Agda}, because its operations carry the plain names of the logical connectives.
 <!--zh-->
-结构被打开，真值对象以名字 `T`{.Agda} 使用，因为它的运算与基础词汇中的运算同名。
+结构被打开，真值对象以名字 `T`{.Agda} 使用，因为它的运算使用逻辑联结词的普通名字。
 <!--ja-->
-構造を開き、真理値対象は名前 `T`{.Agda} のもとで使う。その演算は基礎語彙の演算と同じ名前だからである。
+構造を開き、真理値対象は名前 `T`{.Agda} のもとで使う。その演算は論理結合子の印のない名前をもつからである。
 <!--/-->
 
 ```agda

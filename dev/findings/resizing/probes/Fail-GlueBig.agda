@@ -14,4 +14,4 @@ open import Base.DoubleNegationSheaf using ( isIrrefutable )
 
 data V' : Type (ℓ-suc ℓ) where
   sett : (X : Type ℓ) → (X → V') → V'
-  glue : (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → (⟨ P ⟩ → V') → V'
+  glue : (P : hProp (ℓ-suc ℓ)) → isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ → V') → V'

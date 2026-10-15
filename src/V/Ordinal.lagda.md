@@ -211,18 +211,18 @@ IsOrdₚ A = IsOrd A , isPropIsOrd A
 ```
 
 <!--en-->
-**Lemma** (`nullIsOrd`{.Agda}) Being an ordinal is a null proposition. Transitivity is null by `nullIsTransV`{.Agda}, and the connectives of `Connectives`{.Agda} assemble the ordinal predicate from it: the conjunction `_∧̃_`{.Agda} of transitivity with the statement that every member is transitive, a universal quantification `∀̃[∶]-syntax`{.Agda} of implications `_⇒̃_`{.Agda}. Its underlying proposition is `IsOrdₚ A`{.Agda}, and its second component is the nullness.
+**Lemma** (`nullIsOrd`{.Agda}) Being an ordinal is a null proposition. Transitivity is null by `nullIsTransV`{.Agda}, and the connectives of `Connectives`{.Agda} assemble the ordinal predicate from it: the conjunction `_∧_`{.Agda} of transitivity with the statement that every member is transitive, a universal quantification `∀[∶]-syntax`{.Agda} of implications `_⇒_`{.Agda}. Its underlying proposition is `IsOrdₚ A`{.Agda}, and its second component is the nullness.
 <!--zh-->
-**引理** (`nullIsOrd`{.Agda}) 是序数是零化命题。传递性由 `nullIsTransV`{.Agda} 是零化命题，`Connectives`{.Agda} 的联结词由它组装出序数谓词：传递性与「每个成员都传递」的合取 `_∧̃_`{.Agda}，后者是蕴涵 `_⇒̃_`{.Agda} 的全称量化 `∀̃[∶]-syntax`{.Agda}。它的底层命题就是 `IsOrdₚ A`{.Agda}，它的第二分量就是零化性。
+**引理** (`nullIsOrd`{.Agda}) 是序数是零化命题。传递性由 `nullIsTransV`{.Agda} 是零化命题，`Connectives`{.Agda} 的联结词由它组装出序数谓词：传递性与「每个成员都传递」的合取 `_∧_`{.Agda}，后者是蕴涵 `_⇒_`{.Agda} 的全称量化 `∀[∶]-syntax`{.Agda}。它的底层命题就是 `IsOrdₚ A`{.Agda}，它的第二分量就是零化性。
 <!--ja-->
-**補題** (`nullIsOrd`{.Agda}) 順序数であることは零化命題である。推移性は `nullIsTransV`{.Agda} により零化命題であり、`Connectives`{.Agda} の結合子がそこから順序数の述語を組み立てる。すなわち、推移性と「どの成員も推移的である」という主張の連言 `_∧̃_`{.Agda} であり、後者は含意 `_⇒̃_`{.Agda} の全称量化 `∀̃[∶]-syntax`{.Agda} である。その基礎の命題が `IsOrdₚ A`{.Agda} であり、第二成分が零化性である。
+**補題** (`nullIsOrd`{.Agda}) 順序数であることは零化命題である。推移性は `nullIsTransV`{.Agda} により零化命題であり、`Connectives`{.Agda} の結合子がそこから順序数の述語を組み立てる。すなわち、推移性と「どの成員も推移的である」という主張の連言 `_∧_`{.Agda} であり、後者は含意 `_⇒_`{.Agda} の全称量化 `∀[∶]-syntax`{.Agda} である。その基礎の命題が `IsOrdₚ A`{.Agda} であり、第二成分が零化性である。
 <!--/-->
 
 ```agda
 nullIsOrd : (A : S) → isNull ℓ (IsOrdₚ A)
 nullIsOrd A = ((isTransVₚ A , nullIsTransV A)
-  ∧̃ (∀̃[ x ∶ S ] ((x ∈ˢ A) ⇒̃ (isTransVₚ x , nullIsTransV x)))) .snd
-  where open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧̃_; _⇒̃_; ∀̃[∶]-syntax )
+  ∧ (∀[ x ∶ S ] ((x ∈ˢ A) ⇒ (isTransVₚ x , nullIsTransV x)))) .snd
+  where open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧_; _⇒_; ∀[∶]-syntax )
 ```
 
 <!--en-->

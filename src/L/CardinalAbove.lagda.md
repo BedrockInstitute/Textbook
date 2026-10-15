@@ -40,7 +40,7 @@ open import Base.DoubleNegationSheaf
         ; absurd♯; ∥_∥♯[_]; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; rec♯; map♯
         ; isIrrefutable; glueSheaf; glueSheaf-β )
 open import Base.Resizing using ( module Encoding )
-open import Base.InternalClassical using ( hasSize; ∥∥♯-small )
+open import Base.InternalClassical using ( hasSize; ∥∥♯-small; ¬¬♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ}
@@ -650,7 +650,7 @@ The description principle does this in two steps. Well-foundedness is not known 
 
 ```agda
 opaque
-  small : (P : hProp (ℓ-suc ℓ)) → (⟨ ¬ ¬ P ⟩ → ⟨ P ⟩) → hProp ℓ
+  small : (P : hProp (ℓ-suc ℓ)) → (isIrrefutable ⟨ P ⟩ → ⟨ P ⟩) → hProp ℓ
   small P sP = stable-small ds P sP .fst
 ```
 
@@ -663,7 +663,7 @@ opaque
 <!--/-->
 
 ```agda
-  smallEquiv : (X : hProp (ℓ-suc ℓ)) (sX : ⟨ ¬ ¬ X ⟩ → ⟨ X ⟩) → ⟨ X ⟩ ≃ ⟨ small X sX ⟩
+  smallEquiv : (X : hProp (ℓ-suc ℓ)) (sX : isIrrefutable ⟨ X ⟩ → ⟨ X ⟩) → ⟨ X ⟩ ≃ ⟨ small X sX ⟩
   smallEquiv X sX = stable-small ds X sX .snd
 ```
 
@@ -685,10 +685,10 @@ opaque
 <!--/-->
 
 ```agda
-  toSmall : (X : hProp (ℓ-suc ℓ)) (sX : ⟨ ¬ ¬ X ⟩ → ⟨ X ⟩) → ⟨ X ⟩ → ⟨ small X sX ⟩
+  toSmall : (X : hProp (ℓ-suc ℓ)) (sX : isIrrefutable ⟨ X ⟩ → ⟨ X ⟩) → ⟨ X ⟩ → ⟨ small X sX ⟩
   toSmall X sX = equivFun (smallEquiv X sX)
 
-  fromSmall : (X : hProp (ℓ-suc ℓ)) (sX : ⟨ ¬ ¬ X ⟩ → ⟨ X ⟩) → ⟨ small X sX ⟩ → ⟨ X ⟩
+  fromSmall : (X : hProp (ℓ-suc ℓ)) (sX : isIrrefutable ⟨ X ⟩ → ⟨ X ⟩) → ⟨ small X sX ⟩ → ⟨ X ⟩
   fromSmall X sX = invEq (smallEquiv X sX)
 ```
 
@@ -776,16 +776,16 @@ That the pair is a proposition has two sources. Transitivity is an implicit depe
 ```
 
 <!--en-->
-**Definition** (`WFR`{.Agda}) A well-founded relation is a relation together with an element of the small copy of `¬ ¬ Good R`{.Agda}. A double negation is stable, since a fourfold negation implies a double one, so the copy exists. Because it lives at level `ℓ`{.Agda}, the type `WFR`{.Agda} lives at level `ℓ`{.Agda} too, and this is the smallness that the bounding step needs.
+**Definition** (`WFR`{.Agda}) A well-founded relation is a relation together with an element of the small copy of `isIrrefutable ⟨ Good R ⟩`{.Agda}. A double negation is stable, since a fourfold negation implies a double one, so the copy exists. Because it lives at level `ℓ`{.Agda}, the type `WFR`{.Agda} lives at level `ℓ`{.Agda} too, and this is the smallness that the bounding step needs.
 <!--zh-->
-**定义** (`WFR`{.Agda}) 良基关系是一个关系，连同 `¬ ¬ Good R`{.Agda} 的小副本中的一个元素。双重否定是稳定的，因为四重否定蕴涵双重否定，所以这个副本存在。因为它位于等级 `ℓ`{.Agda}，类型 `WFR`{.Agda} 也位于等级 `ℓ`{.Agda}，这正是取上界的步骤所需要的小性。
+**定义** (`WFR`{.Agda}) 良基关系是一个关系，连同 `isIrrefutable ⟨ Good R ⟩`{.Agda} 的小副本中的一个元素。双重否定是稳定的，因为四重否定蕴涵双重否定，所以这个副本存在。因为它位于等级 `ℓ`{.Agda}，类型 `WFR`{.Agda} 也位于等级 `ℓ`{.Agda}，这正是取上界的步骤所需要的小性。
 <!--ja-->
-**定義** (`WFR`{.Agda}) 整礎な関係とは、関係と、`¬ ¬ Good R`{.Agda} の小さな複製の要素との対である。二重否定は安定である。四重の否定は二重の否定を導くからである。したがってこの複製は存在する。それがレベル `ℓ`{.Agda} にあるので、型 `WFR`{.Agda} もレベル `ℓ`{.Agda} にあり、これが上界をとる段階の必要とする小ささである。
+**定義** (`WFR`{.Agda}) 整礎な関係とは、関係と、`isIrrefutable ⟨ Good R ⟩`{.Agda} の小さな複製の要素との対である。二重否定は安定である。四重の否定は二重の否定を導くからである。したがってこの複製は存在する。それがレベル `ℓ`{.Agda} にあるので、型 `WFR`{.Agda} もレベル `ℓ`{.Agda} にあり、これが上界をとる段階の必要とする小ささである。
 <!--/-->
 
 ```agda
   WFR : Type ℓ
-  WFR = Σ[ R ∶ Rel ] ⟨ small (¬ ¬ Good R) (λ f k → f λ g → g k) ⟩
+  WFR = Σ[ R ∶ Rel ] ⟨ small (¬¬♯ ⟨ Good R ⟩ .fst) (λ f k → f λ g → g k) ⟩
 ```
 
 <!--en-->
@@ -942,17 +942,17 @@ Given `p`{.Agda} and the equation `col p ≡ x`{.Agda}, the elimination rule `co
 </details>
 
 <!--en-->
-An element `w`{.Agda} of `WFR`{.Agda} carries only the small copy of `¬ ¬ Good R`{.Agda}, so the collapse cannot be applied to it directly. Read back by `fromSmall`{.Agda}, the copy says that `Good R`{.Agda} is irrefutable, which is the hypothesis `irr`{.Agda} below. Under every proof of `Good R`{.Agda} the collapse has an image, and the hierarchy is a sheaf for the irrefutable propositions of its own level `ℓ-suc ℓ`{.Agda}, which is what the description principle `ds`{.Agda} says. So these images glue to one set.
+An element `w`{.Agda} of `WFR`{.Agda} carries only the small copy of `isIrrefutable ⟨ Good R ⟩`{.Agda}, so the collapse cannot be applied to it directly. Read back by `fromSmall`{.Agda}, the copy says that `Good R`{.Agda} is irrefutable, which is the hypothesis `irr`{.Agda} below. Under every proof of `Good R`{.Agda} the collapse has an image, and the hierarchy is a sheaf for the irrefutable propositions of its own level `ℓ-suc ℓ`{.Agda}, which is what the description principle `ds`{.Agda} says. So these images glue to one set.
 <!--zh-->
-`WFR`{.Agda} 的元素 `w`{.Agda} 只带有 `¬ ¬ Good R`{.Agda} 的小副本，所以塌缩不能直接作用于它。经 `fromSmall`{.Agda} 读回之后，副本说 `Good R`{.Agda} 不可反驳，这就是下面的前提 `irr`{.Agda}。在 `Good R`{.Agda} 的每个证明之下塌缩都有一个像，而累积层级相对于其自身等级 `ℓ-suc ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}，这正是描述原理 `ds`{.Agda} 所说的。于是这些像粘合成一个集合。
+`WFR`{.Agda} 的元素 `w`{.Agda} 只带有 `isIrrefutable ⟨ Good R ⟩`{.Agda} 的小副本，所以塌缩不能直接作用于它。经 `fromSmall`{.Agda} 读回之后，副本说 `Good R`{.Agda} 不可反驳，这就是下面的前提 `irr`{.Agda}。在 `Good R`{.Agda} 的每个证明之下塌缩都有一个像，而累积层级相对于其自身等级 `ℓ-suc ℓ`{.Agda} 上的不可反驳命题是[层]{.term-ref #sheaf}，这正是描述原理 `ds`{.Agda} 所说的。于是这些像粘合成一个集合。
 <!--ja-->
-`WFR`{.Agda} の要素 `w`{.Agda} がもつのは `¬ ¬ Good R`{.Agda} の小さな複製だけなので、崩壊を直接適用することはできない。`fromSmall`{.Agda} で読み戻すと、複製は `Good R`{.Agda} が反論不能であることを述べる。これが以下の仮定 `irr`{.Agda} である。`Good R`{.Agda} の各証明のもとで崩壊は像をもち、累積階層は自分のレベル `ℓ-suc ℓ`{.Agda} の反論不能な命題に関して層である。これが記述原理 `ds`{.Agda} の述べることである。そこでこれらの像は一つの集合に貼り合わされる。
+`WFR`{.Agda} の要素 `w`{.Agda} がもつのは `isIrrefutable ⟨ Good R ⟩`{.Agda} の小さな複製だけなので、崩壊を直接適用することはできない。`fromSmall`{.Agda} で読み戻すと、複製は `Good R`{.Agda} が反論不能であることを述べる。これが以下の仮定 `irr`{.Agda} である。`Good R`{.Agda} の各証明のもとで崩壊は像をもち、累積階層は自分のレベル `ℓ-suc ℓ`{.Agda} の反論不能な命題に関して層である。これが記述原理 `ds`{.Agda} の述べることである。そこでこれらの像は一つの集合に貼り合わされる。
 <!--/-->
 
 ```agda
   private
-    irr : (w : WFR) → isIrrefutable (Good (w .fst))
-    irr w = fromSmall (¬ ¬ Good (w .fst)) (λ f k → f λ g → g k) (w .snd)
+    irr : (w : WFR) → isIrrefutable ⟨ Good (w .fst) ⟩
+    irr w = fromSmall (¬¬♯ ⟨ Good (w .fst) ⟩ .fst) (λ f k → f λ g → g k) (w .snd)
 ```
 
 <!--en-->
@@ -1510,7 +1510,7 @@ The fibre element `p r rr`{.Agda} over `r`{.Agda} comes from `R→Pre`{.Agda}.
     good = R-trans , R-wf
 
     w : WFR
-    w = R , toSmall (¬ ¬ Good R) (λ f k → f λ g → g k) (λ k → k good)
+    w = R , toSmall (¬¬♯ ⟨ Good R ⟩ .fst) (λ f k → f λ g → g k) (λ k → k good)
 ```
 
 <!--en-->

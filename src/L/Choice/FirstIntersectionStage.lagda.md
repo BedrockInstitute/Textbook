@@ -28,7 +28,7 @@ module L.Choice.FirstIntersectionStage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ
 ```
 
 ```agda
-open import Base.DoubleNegationSheaf using ( isNull; null∧; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯; extract )
+open import Base.DoubleNegationSheaf using ( isNull; null×; Ω♯⁺; ⟨_⟩♯; ∥_∥♯[_]; rec♯; map♯; extract )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; sep; trunc; 𝒮̃ᵥ; isSheafV♯; ∈-irrefl )
 open import V.Constructions {ℓ} Ω♯r using ( sucV; ∈sucV→; self∈sucV; ω )
@@ -172,16 +172,16 @@ IsPredOfₚ σ δ = IsPredOf σ δ , isProp× (isPropIsOrd δ) (trunc (sucV δ) 
 ```
 
 <!--en-->
-**Lemma** (`nullIsPredOf`{.Agda}) Being a predecessor is a null proposition. The ordinality of `δ`{.Agda} is null by `nullIsOrd`{.Agda}, the equation is null by `sep`{.Agda} as before, and `null∧`{.Agda} combines the two.
+**Lemma** (`nullIsPredOf`{.Agda}) Being a predecessor is a null proposition. The ordinality of `δ`{.Agda} is null by `nullIsOrd`{.Agda}, the equation is null by `sep`{.Agda} as before, and `null×`{.Agda} combines the two.
 <!--zh-->
-**引理** (`nullIsPredOf`{.Agda}) 前驱性是零化命题。`δ`{.Agda} 是序数这一条件由 `nullIsOrd`{.Agda} 是零化命题，等式如前由 `sep`{.Agda} 是零化命题，`null∧`{.Agda} 把二者合并。
+**引理** (`nullIsPredOf`{.Agda}) 前驱性是零化命题。`δ`{.Agda} 是序数这一条件由 `nullIsOrd`{.Agda} 是零化命题，等式如前由 `sep`{.Agda} 是零化命题，`null×`{.Agda} 把二者合并。
 <!--ja-->
-**補題** (`nullIsPredOf`{.Agda}) 前者であることは零化命題である。`δ`{.Agda} が順序数であることは `nullIsOrd`{.Agda} により、等式は先と同様に `sep`{.Agda} により零化命題であり、`null∧`{.Agda} が二つを合わせる。
+**補題** (`nullIsPredOf`{.Agda}) 前者であることは零化命題である。`δ`{.Agda} が順序数であることは `nullIsOrd`{.Agda} により、等式は先と同様に `sep`{.Agda} により零化命題であり、`null×`{.Agda} が二つを合わせる。
 <!--/-->
 
 ```agda
 nullIsPredOf : (σ δ : S) → isNull ℓ (IsPredOfₚ σ δ)
-nullIsPredOf σ δ = null∧ ℓ (IsOrdₚ δ) ((sucV δ ≡ σ) , trunc (sucV δ) σ) (nullIsOrd δ)
+nullIsPredOf σ δ = null× ℓ (IsOrdₚ δ) ((sucV δ ≡ σ) , trunc (sucV δ) σ) (nullIsOrd δ)
   (λ P d f → sep P d (sucV δ) σ f)
 ```
 

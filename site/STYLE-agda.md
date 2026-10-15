@@ -125,18 +125,16 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   if it is **statement-ambient**, needed to read definitions and theorem statements
   throughout the book (universes, paths, homotopy levels, `hProp` with `⟨_⟩`, pairs, the
   indexing data `ℕ`/`Vec`/`Fin`, `⊥*`), and its statement-level role is not already
-  played by one of the book's own abstractions. The direct logical operations on
-  `hProp` are statement-ambient. Propositional truncation is likewise public vocabulary:
-  `∥_∥₁`, `∣_∣₁` and `squash₁` retain their library names, while its recurring eliminator
-  and functorial action are exposed as `rec₁` and `map₁`.
+  played by one of the book's own abstractions. Logical operations on `hProp`,
+  negation and propositional truncation are not Prelude vocabulary (owner,
+  2026-10-15): the sheaf connectives play their statement-level role.
   The curated statement-and-proof vocabulary now also includes the ordinary
   product and coproduct constructors, `Bool` with `true` and `false`, the standard
   `Nat`/`Fin`/`Vec` operations,
   and the recurring path and proposition combinators admitted by the prelude.
-  It also includes `mapDec` for converting decisions and `isOfHLevelLift` for
-  preserving homotopy levels under `Lift`; consumers obtain both from the prelude.
+  It also includes `isOfHLevelLift` for preserving homotopy levels under `Lift`.
   Type equivalence is introduced in `Base.Prelude`, including its fibre diagram:
-  `_≃_`, `Iso`, `iso`, `isoToEquiv`, `equivFun`, `invEq`, `congEquiv`, and
+  `_≃_`, `Iso`, `iso`, `isoToEquiv`, `equivFun`, `invEq`, and
   `isOfHLevelRespectEquiv` are public vocabulary. Do not import these names again,
   including through their lower-level re-export modules or renamed aliases.
   `isSetClass` is the Prelude's public name for
@@ -152,24 +150,22 @@ Third-party license headers must remain intact; Outcrop owns its separate checks
   `Cubical.Data.Bool`,
   `Cubical.Data.Nat`, `Cubical.Data.FinData`, `Cubical.Foundations.Prelude`,
   `Cubical.Foundations.HLevels`, `Cubical.Foundations.Equiv`,
-  `Cubical.Foundations.Equiv.Properties`, `Cubical.Foundations.Isomorphism`,
-  `Cubical.Data.Vec`,
-  `Cubical.HITs.PropositionalTruncation`, and `Cubical.Relation.Nullary`, chapters obtain every
+  `Cubical.Foundations.Isomorphism` and `Cubical.Data.Vec`, chapters obtain every
   name already curated by `Base.Prelude` from the prelude. A chapter may still
   import a different, proof-local name from one of these modules with an explicit
   `using` or `renaming` list. Whole-module qualified imports and aliases are
   forbidden because they silently reintroduce the public vocabulary.
 - **Falsity notation** (owner ruling, 2026-09-20): `⊥` is reserved for the false
-  `hProp`; `⊥₀` denotes the zero-level empty type, while `⊥* {ℓ}` denotes its
+  proposition of the sheaf connectives; `⊥₀` denotes the zero-level empty type, while `⊥* {ℓ}` denotes its
   lift to level `ℓ`. Use `⊥₀-rec` and `⊥*-rec`, respectively, to
   eliminate the empty type. Do not use the qualified zero-level names `Empty.⊥`,
   `Empty.rec`, or `Empty.rec*`; the level-polymorphic public vocabulary avoids both
-  qualification and collision with propositional `⊥`. `Base.Prelude` is the only
+  qualification and collision with the sheaf `⊥`. `Base.Prelude` is the only
   module permitted to `open import` `Cubical.Data.Empty` or one of its submodules;
   every other module obtains the public empty-type vocabulary from the prelude.
-- **Truth notation** (owner ruling, 2026-09-21): `⊤₀` and `tt` denote the zero-level
-  unit type and its constructor; `⊤* {ℓ}` and `tt*` denote their level-polymorphic
-  counterparts. Every module obtains these names from `Base.Prelude`; only the
+- **Truth notation** (owner ruling, 2026-09-21): `⊤* {ℓ}` and `tt*` denote the
+  level-polymorphic unit type and its constructor, and `tt` the constructor of the
+  zero-level unit type; `⊤` is the true proposition of the sheaf connectives. Every module obtains these names from `Base.Prelude`; only the
   prelude may open `Cubical.Data.Unit`.
 - `open import` always carries a `using`/`renaming` list (audit-friendly), and every
   imported name must actually be used: imports are **necessary** (the linter checks
@@ -292,19 +288,21 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
 
 | Layer | Marking | Examples |
 |---|---|---|
-| ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ ×`, `isSet`, library `_∈_`, `∧ ∨ ⇒ ¬ ⊤ ⊥` and `∀[ x ] …` / `∃[ x ] …` on `hProp` |
+| ① host/meta (Agda, cubical) | none (library names) | `≡` (path), `Σ × ⊎ →`, `⊤* ⊥₀ ⊥*`, `isSet`, library `_∈_`; no connectives on `hProp` |
 | ③ structure fields | `ˢ` superscript | `_∈ˢ_ _≈ˢ_` |
 | ④ object syntax | dot mark | `_∈̇_ _≐_ ∧̇ ∨̇ ⇒̇ ¬̇ ⊤̇ ⊥̇ ∃̇ ∀̇ ∀̇∈ ∃̇∈` |
-| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; tilde above logical symbols; bar above the weak (¬¬-closure) form where it differs | `∧̃ ∨̃ ⇒̃ ¬̃ ⊤̃ ⊥̃`, `∀̃[ x ∶ A ] …` / `∃̃[ x ∶ A ] …` on `hProp♯ ℓ₀ ℓ` (`Ω♯⁺ ℓ` and `Ω♯ ℓ` are instances), `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; weak `∨̄`, `∃̄[ x ∶ A ] …` on `Ω♯ ℓ`; relations `≈̃ ⊆̃` when needed |
+| ♯ sheaf layer (null propositions, sheaves) | `♯` after names; plain logical symbols; tilde (strong) and bar (weak) only where the two forms differ | `∧ ⇒ ¬ ⊤ ⊥`, `∀[ x ∶ A ] …`, strong `∨̃`, `∃̃[ x ∶ A ] …` on `hProp♯ ℓ₀ ℓ` (`Ω♯⁺ ℓ` and `Ω♯ ℓ` are instances), `⟨_⟩♯`, `∥_∥♯[_]`, `hProp♯`; weak `∨̄`, `∃̄[ x ∶ A ] …` on `Ω♯ ℓ`; relations `≈̃ ⊆̃` when needed |
 | interfaces (`TruthValues`, `Hyperdoctrine`) | none; used qualified | fields `⊤ ⊥ ∧ ∨ ⇒ ¬ ≤ ⟨_⟩`, quantifiers `∀[ φ ]` / `∃[ φ ]`, atoms `∈ ≈`, written `a H.∧ b`, `T.⟨ a ⟩`, `H.∃[ φ ]` |
 
-- `Base.Prelude` re-exports the direct `hProp` operations
-  `∧ ∨ ⇒ ¬ ⊤ ⊥` and the `∀[]-syntax` / `∃[]-syntax` forms
-  `∀[ x ] …` / `∃[ x ] …`, so each logic symbol has one meaning throughout the book.
-- `Base.Prelude` defines `Σ[]-syntax` and `Σ[∶]-syntax`: write
-  `Σ[ x ] B x` when the type of `x` is inferable, otherwise
-  `Σ[ x ∶ A ] B x`. Both are actual Agda syntax for the ordinary dependent
-  pair, not visual substitutions. Do not use the library's `Σ[ x ∈ A ] B x`
+- `Base.Prelude` teaches type formers only (owner, 2026-10-15): it exports no
+  connective on `hProp`, no negation and no propositional truncation. The book's
+  one propositional logic is `module Connectives` of `Base.DoubleNegationSheaf`
+  with the stable reading of `Base.InternalClassical`, so each logic symbol has one
+  meaning throughout the book. Double negation of a type is `isIrrefutable X`, a
+  single negation is written `X → ⊥₀`, and the propositional truncation is
+  imported locally at its one use (`¬¬→∥∥♯₀`).
+- `Base.Prelude` defines `Σ[∶]-syntax`: write `Σ[ x ∶ A ] B x`. It is actual
+  Agda syntax for the ordinary dependent pair, not a visual substitution. Do not use the library's `Σ[ x ∈ A ] B x`
   spelling: its `∈` conflicts visually with set membership in this book.
 - For `P : hProp ℓ`, write `⟨ P ⟩isProp` for the propositionhood certificate.
   The representation-level projection `P .snd` is forbidden for this purpose;
@@ -317,21 +315,22 @@ Four semantic layers, one marking each, plus the unmarked abstract interfaces:
   differ between the two: disjunction `∨̃`/`∨̄`, existence `∃̃`/`∃̄`, satisfaction
   `⊨̃`/`⊨̄`, semantic brackets `⟦_⟧̃`/`⟦_⟧̄` and the model structures
   `𝒮̃ᵥ`/`𝒮̄ᵥ`, `𝒮̃ʟ`/`𝒮̄ʟ`. The strong side is marked too, for symmetry.
-  Connectives that are the same function in both forms (`∧̃ ⇒̃ ¬̃ ∀̃ ⊤̃ ⊥̃`) keep
-  their single tilde name. Marks go on symbols only: truth-value types
+  Connectives that are the same function in both forms (`∧ ⇒ ¬ ∀ ⊤ ⊥`) carry no
+  mark (owner, 2026-10-15), and neither do names derived from them
+  (`∧-small`, `⇒-small`). Marks go on symbols only: truth-value types
   (`Ω♯⁺ ℓ`, `Ω♯ (ℓ-suc ℓ)`) and alphanumeric names (`sheafTruth`,
   `stableTruth`, `stableAbs₀`, `StableAbsL`) carry none, and a member of the
   weak form that would clash gets a plain descriptive name (`stable∈-small`).
   The two forms are top-level names, not members of a `Stable` module used
   with a prefix or a chapter-local alias. Generic satisfaction (`FOL.Semantics`)
   and local instances named by a suffix (`⊨v`, `⊨ᵐ`, `⊨ᴮ`) stay unmarked.
-- Sheaf-layer logical symbols carry exactly one combining tilde (U+0303) above
-  the symbol, never a trailing `♯` (`∧̃`, not `∧♯`): the superscript suits names
-  (`Ω♯`, `rec♯`, `Acc♯`) but crowds a symbol. `≈̃` is accepted as is.
+- A mark on a sheaf-layer symbol goes above it as one combining character, never
+  as a trailing `♯` (`∨̃`, not `∨♯`): the superscript suits names (`Ω♯`, `rec♯`,
+  `Acc♯`) but crowds a symbol. `≈̃` is accepted as is.
 - Interface records declare unmarked fields and are used qualified (a private
   module alias such as `module T = TruthValues 𝒯`). A record field cannot share
-  a name already in scope, so the defining module hides the Prelude's
-  connectives (`FOL.Hyperdoctrine`). The bare name `∀` is an Agda keyword;
+  a name already in scope, so the defining module must not have the
+  sheaf connectives of `Connectives` in scope (`FOL.Hyperdoctrine`). The bare name `∀` is an Agda keyword;
   interface quantifiers use the closed forms `∀[ φ ]` and `∃[ φ ]`.
 - Superscript = layer marker (`ˢ ᶜ ᵗ`, and `♯` for the sheaf layer); subscript = variant or index (`∈ₛ`, `Δ₀`,
   `𝒮̃ᵥ`). Prefer precomposed characters (`≐`, not `=` plus combining dot).

@@ -18,6 +18,19 @@
 open import Base.Prelude
 module SheafLift {ℓ : Level} where
 
+-- The logic on hProp that Base.Prelude exported before wave L1 (2026-10-15),
+-- imported here so that this probe keeps its original statements.
+open import Cubical.HITs.PropositionalTruncation
+  using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁; map to map₁ )
+open import Cubical.Functions.Logic
+  using ( ∥_∥ₚ; ⊤; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
+  renaming ( _⇒_ to infixr 10 _⇒_; ¬_ to infix 13 ¬_; _⊓_ to infixr 12 _∧_; _⊔_ to infixr 12 _∨_ )
+open import Cubical.Foundations.HLevels using ( isSetHProp; inhProp→isContr; Π-contractDom )
+
+⊥ : ∀ {ℓ} → hProp ℓ
+⊥ = ⊥* , isProp⊥*
+
+
 open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; isSheaf; isSheafFrom; glueSheaf; glueSheaf-β; sepSheaf
         ; isSheafHProp♯; isSetHProp♯; isPropIsNull; Ω♯; ⟨_⟩♯; Ω♯≡; stable→null; null⊤; null⊥
@@ -48,7 +61,7 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 decide : ∀ {ℓa} (A : hProp ℓa) → hProp ℓa
 decide A = (⟨ A ⟩ ⊎ ⟨ ¬ A ⟩) , isProp⊎ ⟨ A ⟩isProp ⟨ ¬ A ⟩isProp λ a na → na a
 
-irrefutableDecide : ∀ {ℓa} (A : hProp ℓa) → isIrrefutable (decide A)
+irrefutableDecide : ∀ {ℓa} (A : hProp ℓa) → isIrrefutable ⟨ decide A ⟩
 irrefutableDecide A k = k (inr λ a → k (inl a))
 
 -- a proposition null at its own level is stable
@@ -103,11 +116,11 @@ description→sr' d = Separated.sr V♯ (isSheaf→sheaf⁺ V♯ d) one ∅ (λ 
 isSheafEquiv : ∀ {ℓx ℓy ℓ₀} {X : Type ℓx} {Y : Type ℓy} → X ≃ Y → isSheaf ℓ₀ Y → isSheaf ℓ₀ X
 isSheafEquiv {ℓ₀ = ℓ₀} {X} {Y} e sY = isSheafFrom g β sp
   where
-  g : (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → X) → X
+  g : (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ → X) → X
   g P d h = invEq e (glueSheaf sY P d (λ p → equivFun e (h p)))
-  β : (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
+  β : (P : hProp ℓ₀) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
   β P d h p = cong (invEq e) (glueSheaf-β sY P d (λ p → equivFun e (h p)) p) ∙ retEq e (h p)
-  sp : (P : hProp ℓ₀) → isIrrefutable P → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+  sp : (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
   sp P d a b k = sym (retEq e a)
     ∙ cong (invEq e) (sepSheaf sY P d (equivFun e a) (equivFun e b) λ p → cong (equivFun e) (k p))
     ∙ retEq e b
@@ -195,13 +208,13 @@ lowerSheaf {ℓx} {ℓ₀} {X} s = isSheafFrom g β sp
   where
   ↑ : hProp ℓ₀ → hProp (ℓ-suc ℓ₀)
   ↑ P = Lift {ℓ₀} {ℓ-suc ℓ₀} ⟨ P ⟩ , isOfHLevelLift 1 ⟨ P ⟩isProp
-  ↑d : (P : hProp ℓ₀) → isIrrefutable P → isIrrefutable (↑ P)
+  ↑d : (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → isIrrefutable ⟨ ↑ P ⟩
   ↑d P d k = d λ p → k (lift p)
-  g : (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → X) → X
+  g : (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ → X) → X
   g P d h = glueSheaf s (↑ P) (↑d P d) (λ q → h (lower q))
-  β : (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
+  β : (P : hProp ℓ₀) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
   β P d h p = glueSheaf-β s (↑ P) (↑d P d) (λ q → h (lower q)) (lift p)
-  sp : (P : hProp ℓ₀) → isIrrefutable P → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+  sp : (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
   sp P d a b k = sepSheaf s (↑ P) (↑d P d) a b λ q → k (lower q)
 
 -- double negation elimination at level ℓ, and its equivalence with LEM ℓ
@@ -236,7 +249,7 @@ sheafHProp⟺lem×sr = (λ s → sheafHProp→lem s , sheafHProp→sr s) , λ (l
 -- (b) Ω♭ ℓ: a sheaf at its own level makes every irrefutable proposition true, hence LEM;
 -- under LEM, Ω♭ ℓ is contractible, so it is a sheaf at every level
 
-isPropIsIrrefutable : ∀ {ℓa} (Q : hProp ℓa) → isProp (isIrrefutable Q)
+isPropIsIrrefutable : ∀ {ℓa} (Q : hProp ℓa) → isProp (isIrrefutable ⟨ Q ⟩)
 isPropIsIrrefutable Q = isPropΠ λ _ → isProp⊥
 
 ⊤♭ : Ω♭ ℓ

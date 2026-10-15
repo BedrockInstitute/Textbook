@@ -43,7 +43,7 @@ module Family (a₀ : V♯) (u : (x : V♯) → x ∈ᵗ a₀ → V⁺) where
 
   -- the class of representatives of the values
   Img : V♯ → Ω⁺
-  Img y = ¬⁺ (¬ (∃[ x ∶ V♯ ] W x y))
+  Img y = ¬⁺ ((Σ[ x ∶ V♯ ] ⟨ W x y ⟩ → ⊥₀) , isProp→ isProp⊥)
 
   Collects : V♯ → Type (ℓ-suc (ℓ-suc ℓ))
   Collects b = (y : V♯) → memᵥ y b ≡ Img y
@@ -116,11 +116,11 @@ imageShift→replacement sh a R fun = inhProp→isContr (stableSetOf Q exists) (
     spec b coll = ptwise (_∈ᵥ η b) Q λ y → η-mem y b ∙ coll y ∙ Ω⁺≡ (to y) (from y)
       where
       to : (y : V♯) → ⟨ Img y ⟩♯ → ⟨ Q (η y) ⟩♯
-      to y nn k = nn (rec₁ isProp⊥ λ { (x , m , r) → k ∣ x , mem' x m ,
-        subst (λ v → ⟨ R (η x) v ⟩♯) (sym (≈ᵥ→≡ {η y} {fam x m} r)) (fam-R x m) ∣₁ })
+      to y nn k = nn (λ { (x , m , r) → k (x , mem' x m ,
+        subst (λ v → ⟨ R (η x) v ⟩♯) (sym (≈ᵥ→≡ {η y} {fam x m} r)) (fam-R x m)) })
       from : (y : V♯) → ⟨ Q (η y) ⟩♯ → ⟨ Img y ⟩♯
-      from y nn k = nn (rec₁ isProp⊥ λ { (x , m' , r) → k ∣ x , memBack x m' ,
-        ≡→≈ᵥ {η y} {fam x (memBack x m')} (sym (fam-unique x (memBack x m') (η y) r)) ∣₁ })
+      from y nn k = nn (λ { (x , m' , r) → k (x , memBack x m' ,
+        ≡→≈ᵥ {η y} {fam x (memBack x m')} (sym (fam-unique x (memBack x m') (η y) r))) })
 
   -- the only non-constructive step: the representatives of the values must be collected;
   -- without ImageShift one has ¬¬∃ a representative for each member, but no V♯ set
@@ -165,12 +165,12 @@ replacement→imageShift rep a₀ u k = η-cover s λ { (b , e) → k (b , coll 
   coll b e y = sym (η-mem y b) ∙ cong (η y ∈ᵥ_) e ∙ sp (η y) ∙ Ω⁺≡ (to y) (from y)
     where
     to : (y : V♯) → ⟨ Q (η y) ⟩♯ → ⟨ Img y ⟩♯
-    to y nn k = nn (rec₁ isProp⊥ λ { (x₀ , m' , r) →
-      k ∣ x₀ , mem→ᵗ x₀ a₀ (memOf x₀ m') , r x₀ (≡→≈ᵥ {η x₀} {η x₀} refl) (memOf x₀ m') ∣₁ })
+    to y nn k = nn (λ { (x₀ , m' , r) →
+      k (x₀ , mem→ᵗ x₀ a₀ (memOf x₀ m') , r x₀ (≡→≈ᵥ {η x₀} {η x₀} refl) (memOf x₀ m')) })
     from : (y : V♯) → ⟨ Img y ⟩♯ → ⟨ Q (η y) ⟩♯
-    from y nn k = nn (rec₁ isProp⊥ λ { (x , m , r) →
-      k ∣ x , subst ⟨_⟩♯ (sym (η-mem x a₀)) (ᵗ→mem x a₀ m) , (λ x₀ e' m' →
-        ≡→≈ᵥ (≈ᵥ→≡ {η y} {u x m} r ∙ u-eq (η-≡ x x₀ (≈ᵥ→≡ {η x} {η x₀} e')) m _)) ∣₁ })
+    from y nn k = nn (λ { (x , m , r) →
+      k (x , subst ⟨_⟩♯ (sym (η-mem x a₀)) (ᵗ→mem x a₀ m) , (λ x₀ e' m' →
+        ≡→≈ᵥ (≈ᵥ→≡ {η y} {u x m} r ∙ u-eq (η-≡ x x₀ (≈ᵥ→≡ {η x} {η x₀} e')) m _))) })
 
 ------------------------------------------------------------------------
 -- (R2) sufficient principles
@@ -187,11 +187,11 @@ module Collect (X : Type ℓ) (ix : X → V♯) (u : (x : V♯) → x ∈ᵗ set
   collects y = Ω⁺≡ to from
     where
     to : ⟨ memᵥ y b ⟩♯ → ⟨ Img y ⟩♯
-    to m k = ∥∥♯→¬¬ (mem→ᵗ y b m) (rec₁ isProp⊥ λ { (i , p) →
-      k ∣ ix i , ∣ i , refl ∣♯ , ≡→≈ᵥ (cong η (sym p) ∙ r i .snd) ∣₁ })
+    to m k = ∥∥♯→¬¬ (mem→ᵗ y b m) (λ { (i , p) →
+      k (ix i , ∣ i , refl ∣♯ , ≡→≈ᵥ (cong η (sym p) ∙ r i .snd)) })
     from : ⟨ Img y ⟩♯ → ⟨ memᵥ y b ⟩♯
-    from nn = stable (memᵥ y b) λ k → nn (rec₁ isProp⊥ λ { (x , m , e) →
-      ∥∥♯→¬¬ m (rec₁ isProp⊥ λ { (i , p) → k (ᵗ→mem y b ∣ i ,
+    from nn = stable (memᵥ y b) λ k → nn (λ { (x , m , e) →
+      ∥∥♯→¬¬ m (λ { (i , p) → k (ᵗ→mem y b ∣ i ,
         η-≡ (r i .fst) y (r i .snd ∙ u-eq p ∣ i , refl ∣♯ m ∙ sym (≈ᵥ→≡ {η y} {u x m} e)) ∣♯) }) })
 
 private
@@ -202,7 +202,7 @@ private
   isPropZ a₀ = isPropΠ λ _ → isPropΠ λ _ → isProp⊥
 
   -- a gluing is, under its irrefutable proposition, one of the glued sets
-  glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h)
+  glueCase : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h)
   glueCase P d h ih u k = d λ p → subst Z (sym (glue-β P d h p)) (ih p) u k
 
 -- the description axiom (η surjective as data) gives ImageShift, hence NullResizing does
@@ -219,7 +219,7 @@ nr→imageShift nr = description→imageShift (nr→description nr)
 
 -- the double negation shift over small index types, for propositions one level up
 DNS : Type (ℓ-suc (ℓ-suc ℓ))
-DNS = (X : Type ℓ) (P : X → hProp (ℓ-suc ℓ)) → ((i : X) → ⟨ ¬ ¬ P i ⟩) → ⟨ ¬ ¬ (∀[ i ∶ X ] P i) ⟩
+DNS = (X : Type ℓ) (P : X → hProp (ℓ-suc ℓ)) → ((i : X) → isIrrefutable ⟨ P i ⟩) → isIrrefutable ((i : X) → ⟨ P i ⟩)
 
 dns→imageShift : DNS → ImageShift
 dns→imageShift dns = elimProp {Z = Z} isPropZ st glueCase
@@ -232,7 +232,7 @@ dns→imageShift dns = elimProp {Z = Z} isPropZ st glueCase
     P i = (Σ[ y ∶ V♯ ] ⟨ η y ≈ᵥ u (ix i) ∣ i , refl ∣♯ ⟩♯)
         , λ { (y , e) (y' , e') → Σ≡Prop (λ y → isPropΩ⁺ (η y ≈ᵥ u (ix i) ∣ i , refl ∣♯))
             (η-≡ y y' (≈ᵥ→≡ {η y} {u (ix i) _} e ∙ sym (≈ᵥ→≡ {η y'} {u (ix i) _} e'))) }
-    irr : (i : X) → ⟨ ¬ ¬ P i ⟩
+    irr : (i : X) → isIrrefutable ⟨ P i ⟩
     irr i k = η-cover (u (ix i) ∣ i , refl ∣♯) λ { (y , e) → k (y , ≡→≈ᵥ {η y} {u (ix i) _} e) }
     r' : ((i : X) → ⟨ P i ⟩) → (i : X) → Σ[ y ∶ V♯ ] (η y ≡ u (ix i) ∣ i , refl ∣♯)
     r' r i = r i .fst , ≈ᵥ→≡ {η (r i .fst)} {u (ix i) _} (r i .snd)

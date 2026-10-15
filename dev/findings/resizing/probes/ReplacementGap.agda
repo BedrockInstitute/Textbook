@@ -12,7 +12,7 @@ open import Base.Prelude
 module ReplacementGap {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
-  using ( isNull; ⟨_⟩♯; isSheafΣnull; isSheaf→null; ∥_∥♯[_]; ∣_∣♯; rec♯ )
+  using ( isIrrefutable; isNull; ⟨_⟩♯; isSheafΣnull; isSheaf→null; ∥_∥♯[_]; ∣_∣♯; rec♯ )
 open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing; StableResizing; lowerNull )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
@@ -35,7 +35,7 @@ private
 
 DNS♯ : Type (ℓ-suc (ℓ-suc ℓ))
 DNS♯ = (X : Type ℓ) (P : X → hProp (ℓ-suc ℓ)) → ((x : X) → isNull ℓ (P x))
-     → ((x : X) → ⟨ ¬ ¬ P x ⟩) → ⟨ ¬ ¬ (∀[ x ∶ X ] P x) ⟩
+     → ((x : X) → isIrrefutable ⟨ P x ⟩) → isIrrefutable ((x : X) → ⟨ P x ⟩)
 
 nr→dns : NullResizing ℓ → DNS♯
 nr→dns nr X P nP h k = k λ x → null→stableˢ (P x) (nr (P x) (nP x)) (nP x) (h x)
@@ -99,7 +99,7 @@ collection dns a F k = η-cover a λ { (a₀ , e) →
     nP : (x : X) → isNull ℓ (P x)
     nP x = isSheaf→null (P x) (isSheafΣnull isSheafV♯ (λ y₀ → (η y₀ ≈ᵥ y x) .fst)
       λ y₀ → lowerNull ((η y₀ ≈ᵥ y x) .fst) ((η y₀ ≈ᵥ y x) .snd))
-    h : (x : X) → ⟨ ¬ ¬ P x ⟩
+    h : (x : X) → isIrrefutable ⟨ P x ⟩
     h x k' = η-cover (y x) λ w → k' (w .fst , ≡→≈ᵥ {η (w .fst)} {y x} (w .snd))
     bound : (g : (x : X) → ⟨ P x ⟩) → Bounded a F (η (sett X (λ x → g x .fst)))
     bound g u m = stable (F u m ∈ᵥ η (sett X (λ x → g x .fst))) λ k' →
@@ -134,7 +134,7 @@ module Image (sr : StableResizing ℓ) (a : V⁺) (F : (u : V⁺) → ⟨ u ∈�
   spec b₀ bd x = sep-spec b₀ x ∙ Ω⁺≡ (λ h → h .snd) (λ q → inb q , q)
     where
     inb : ⟨ Img (η x) ⟩♯ → ⟨ memᵥ x b₀ ⟩♯
-    inb q = stable (memᵥ x b₀) λ k → q (rec₁ isProp⊥ λ { (x' , w) → w (rec₁ isProp⊥ λ { (m , r) →
+    inb q = stable (memᵥ x b₀) λ k → q (λ { (x' , w) → w (λ { (m , r) →
       k (subst ⟨_⟩♯ (η-mem x b₀)
           (subst (λ v → ⟨ v ∈ᵥ η b₀ ⟩♯) (sym (≈ᵥ→≡ {η x} {F (η x') m} r)) (bd (η x') m))) }) })
 

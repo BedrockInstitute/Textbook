@@ -171,7 +171,7 @@ module Tower (W : S) where
 
 ```agda
     tower-mem : (x : S)
-              → (x ∈ˢ tower) ≡ ((x ∈ˢ dom .fst) ∧̃ ((x ∷ []) ⊨̃ towerFo))
+              → (x ∈ˢ tower) ≡ ((x ∈ˢ dom .fst) ∧ ((x ∷ []) ⊨̃ towerFo))
     tower-mem = hasSeparationL (dom .fst) towerFo .fst .snd
 ```
 

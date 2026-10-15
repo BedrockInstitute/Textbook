@@ -132,7 +132,7 @@ strict α oα a b h = h
 ```agda
 Related : V♯ → V♯ → Ω♯⁺ ℓ
 Related α z = ∃̃[ oα ∶ IsOrd α ] (∃̃[ a ∶ Mem (Lset α) ] (∃̃[ b ∶ Mem (Lset α) ]
-  (PathΩ z (pr (a .fst) (b .fst)) ∧̃ Ordering α oα a b)))
+  (PathΩ z (pr (a .fst) (b .fst)) ∧ Ordering α oα a b)))
 ```
 
 <!--en-->
@@ -145,8 +145,8 @@ Related α z = ∃̃[ oα ∶ IsOrd α ] (∃̃[ a ∶ Mem (Lset α) ] (∃̃[ b
 
 ```agda
 Realizes : V♯ → S → Ω♯⁺ ℓ
-Realizes α r = ∀̃[ z ∶ S ] (((z .fst ∈ r .fst) ⇒̃ Related α (z .fst))
-                          ∧̃ (Related α (z .fst) ⇒̃ (z .fst ∈ r .fst)))
+Realizes α r = ∀[ z ∶ S ] (((z .fst ∈ r .fst) ⇒ Related α (z .fst))
+                          ∧ (Related α (z .fst) ⇒ (z .fst ∈ r .fst)))
 ```
 
 <!--en-->
@@ -875,7 +875,7 @@ The separation takes the container for `A`{.Agda} and the constant form `Cond₀
 
 ```agda
     sep : isContr (SetOf (λ x → (x ∈ˢ bound (A .fst) oA .fst)
-                              ∧̃ ((x ∷ []) ⊨̃ Cond₀ A H)))
+                              ∧ ((x ∷ []) ⊨̃ Cond₀ A H)))
     sep = hasSeparationL (bound (A .fst) oA .fst) (Cond₀ A H)
 ```
 

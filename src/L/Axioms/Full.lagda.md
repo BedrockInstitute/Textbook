@@ -175,7 +175,7 @@ Bounded separation, `separateΔ₀`{.Agda}, handles formulas whose quantifiers a
 
 ```agda
 hasSeparationL : (a : S) (φ : Formula S 1)
-               → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ)))
+               → isContr (SetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨̃ φ)))
 ```
 
 <!--en-->
@@ -269,8 +269,8 @@ The two classes both have the form "belongs to `a`{.Agda} and satisfies a formul
 <!--/-->
 
 ```agda
-  Q≡ : (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ))
-     ≡ (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ relativize c φ))
+  Q≡ : (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨̃ φ))
+     ≡ (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨̃ relativize c φ))
   Q≡ = funExt (λ x → Ω♯⁺≡
     (λ h → h .fst , subst ⟨_⟩♯ (bridge x (h .fst)) (h .snd))
     (λ h → h .fst , subst ⟨_⟩♯ (sym (bridge x (h .fst))) (h .snd)))
@@ -318,7 +318,7 @@ module Images (a : S) (φ : Formula S 2)
 opaque
   hasReplacementL : (a : S) (φ : Formula S 2)
                   → ((x : S) → ⟨ x ∈ˢ a ⟩♯ → isContr (Σ[ y ∶ S ] ⟨ (y ∷ x ∷ []) ⊨̃ φ ⟩♯))
-                  → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨̃ φ)))
+                  → isContr (SetOf (λ y → ∃̃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨̃ φ)))
 ```
 
 <!--en-->
@@ -358,7 +358,7 @@ The class `Image`{.Agda} assigns to `y`{.Agda} the truth value that some `x`{.Ag
 
 ```agda
     Image : S → Ω♯⁺ ℓ
-    Image y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((y ∷ x ∷ []) ⊨̃ φ)
+    Image y = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧ ((y ∷ x ∷ []) ⊨̃ φ)
 ```
 
 <!--en-->
@@ -384,7 +384,7 @@ The bounded image restricts the same description to the stage: `y`{.Agda} belong
 
 ```agda
     BoundedImage : S → Ω♯⁺ ℓ
-    BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨̃ imageFo)
+    BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧ ((y ∷ []) ⊨̃ imageFo)
 ```
 
 <!--en-->

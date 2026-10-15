@@ -790,7 +790,7 @@ The conclusion is that, in the stable reading, a set `c`{.Agda} exists that meet
 
 ```agda
 hasChoiceL : (zf : isZFModel) → ChoiceStatement zf
-hasChoiceL zf a inh disj k = k ∣ T.transversalSet , once ∣₁
+hasChoiceL zf a inh disj k = k (T.transversalSet , once)
   where
 ```
 
@@ -805,7 +805,7 @@ Nonemptiness in the form that `Trans`{.Agda} needs: membership is stable, so `st
 ```agda
   inh₀ : (x : S) → ⟨ x ∈ˢ a ⟩♯ → ∥ Σ[ y ∶ S ] ⟨ y ∈ˢ x ⟩♯ ∥♯[ ℓ ]
   inh₀ x m = stable∃L ds (λ y → y ∈ˢ x) (λ y → stable∈ (y .fst) (x .fst))
-    λ j → inh x (∈← m) (rec₁ isProp⊥ λ (y , h) → j ∣ y , ∈→ h ∣♯)
+    λ j → inh x (∈← m) (λ (y , h) → j ∣ y , ∈→ h ∣♯)
 ```
 
 <!--en-->
@@ -818,7 +818,7 @@ Disjointness in that form: a sheaf existential of a common element implies its d
 
 ```agda
   disj₀ : (x y : S) → ⟨ x ∈ˢ a ⟩♯ → ⟨ y ∈ˢ a ⟩♯ → ∥ Σ[ z ∶ S ] (⟨ z ∈ˢ x ⟩♯ × ⟨ z ∈ˢ y ⟩♯) ∥♯[ ℓ ] → x ≡ y
-  disj₀ x y m m' t = disj x y (∈← m) (∈← m') λ j → absurd♯ (λ (z , p , q) → j ∣ z , ∈← p , ∈← q ∣₁) t
+  disj₀ x y m m' t = disj x y (∈← m) (∈← m') λ j → absurd♯ (λ (z , p , q) → j (z , ∈← p , ∈← q)) t
 ```
 
 <!--en-->
@@ -844,7 +844,7 @@ Each member meets the transversal exactly once, in the stable reading: the centr
 
 ```agda
   once : (x : S) → ⟨ x LS.∈ˢ a ⟩♯ → ⟨ ModelL.∃!ˢ (λ z → z LS.∈ˢ (T.transversalSet ∩ x)) ⟩♯
-  once x m = (λ j → j ∣ c .fst .fst , ∈← (c .fst .snd) ∣₁)
+  once x m = (λ j → j (c .fst .fst , ∈← (c .fst .snd)))
            , λ z w h → ≈← (cong (λ p → p .fst .fst) (sym (c .snd (z , ∈→ (h .fst))) ∙ c .snd (w , ∈→ (h .snd))))
     where c = T.transversal x (∈→ m)
 ```

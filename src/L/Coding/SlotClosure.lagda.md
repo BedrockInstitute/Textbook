@@ -48,15 +48,15 @@ open import L.Coding.SatisfactionTable {ℓ} ds Ω♯r
 <!--en-->
 ## The closure demand on the slot
 
-The slot of a formula `φ`{.Agda} lists the key of `φ`{.Agda} and the keys of all its subformulas. The formula `closedAt`{.Agda} says of a set of keys that it contains, for each key of a compound formula, the keys of the immediate subformulas that the constructor demands. The slot is expected to satisfy it, since it contains the keys of all subformulas. We prove this, so that the slot can serve as the domain of a recursion over keys. The statement `slotClosed`{.Agda} is a satisfaction in the constructible universe, in an environment whose entries are the base set `B`{.Agda}, the table, the slot and an ambient environment `γ`{.Agda}. As in the preceding chapters, `S`{.Agda} is the carrier of that universe, `x ∈ᵗ y`{.Agda} is membership in the hierarchy, and `_⊨̃_`{.Agda} is satisfaction in the constructible universe. The connectives `_∧̃_`{.Agda} on truth values come from `Connectives`{.Agda}.
+The slot of a formula `φ`{.Agda} lists the key of `φ`{.Agda} and the keys of all its subformulas. The formula `closedAt`{.Agda} says of a set of keys that it contains, for each key of a compound formula, the keys of the immediate subformulas that the constructor demands. The slot is expected to satisfy it, since it contains the keys of all subformulas. We prove this, so that the slot can serve as the domain of a recursion over keys. The statement `slotClosed`{.Agda} is a satisfaction in the constructible universe, in an environment whose entries are the base set `B`{.Agda}, the table, the slot and an ambient environment `γ`{.Agda}. As in the preceding chapters, `S`{.Agda} is the carrier of that universe, `x ∈ᵗ y`{.Agda} is membership in the hierarchy, and `_⊨̃_`{.Agda} is satisfaction in the constructible universe. The connectives `_∧_`{.Agda} on truth values come from `Connectives`{.Agda}.
 <!--zh-->
 ## 槽位上的封闭性要求
 
-公式 `φ`{.Agda} 的槽位列出 `φ`{.Agda} 的键以及它所有子公式的键。公式 `closedAt`{.Agda} 对一个键集断言：对复合公式的每个键，其构造子所要求的直接子公式的键也在其中。槽位应当满足它，因为它含有所有子公式的键。我们证明这一点，使槽位可以充当键上递归的定义域。命题 `slotClosed`{.Agda} 是可构造宇宙中的满足关系，所在环境的各项依次是基集 `B`{.Agda}、表、槽位和一个外围环境 `γ`{.Agda}。与前面各章一样，`S`{.Agda} 是该宇宙的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系，`_⊨̃_`{.Agda} 是可构造宇宙中的满足关系。真值上的联结词 `_∧̃_`{.Agda} 取自 `Connectives`{.Agda}。
+公式 `φ`{.Agda} 的槽位列出 `φ`{.Agda} 的键以及它所有子公式的键。公式 `closedAt`{.Agda} 对一个键集断言：对复合公式的每个键，其构造子所要求的直接子公式的键也在其中。槽位应当满足它，因为它含有所有子公式的键。我们证明这一点，使槽位可以充当键上递归的定义域。命题 `slotClosed`{.Agda} 是可构造宇宙中的满足关系，所在环境的各项依次是基集 `B`{.Agda}、表、槽位和一个外围环境 `γ`{.Agda}。与前面各章一样，`S`{.Agda} 是该宇宙的载体，`x ∈ᵗ y`{.Agda} 是累积层级中的成员关系，`_⊨̃_`{.Agda} 是可构造宇宙中的满足关系。真值上的联结词 `_∧_`{.Agda} 取自 `Connectives`{.Agda}。
 <!--ja-->
 ## スロットへの閉性の要求
 
-論理式 `φ`{.Agda} のスロットは、`φ`{.Agda} の鍵とそのすべての部分式の鍵を並べる。論理式 `closedAt`{.Agda} は鍵の集合について、複合論理式の各鍵に対し、その構成子が要求する直接の部分式の鍵が含まれることを述べる。スロットはすべての部分式の鍵を含むので、これを満たすはずである。これを証明し、スロットを鍵の上の再帰の定義域として使えるようにする。命題 `slotClosed`{.Agda} は構成可能宇宙での充足であり、環境の項は順に基底集合 `B`{.Agda}、表、スロット、周囲の環境 `γ`{.Agda} である。これまでの章と同様に、`S`{.Agda} はその宇宙の台、`x ∈ᵗ y`{.Agda} は階層での帰属関係、`_⊨̃_`{.Agda} は構成可能宇宙での充足関係である。真理値の上の結合子 `_∧̃_`{.Agda} は `Connectives`{.Agda} による。
+論理式 `φ`{.Agda} のスロットは、`φ`{.Agda} の鍵とそのすべての部分式の鍵を並べる。論理式 `closedAt`{.Agda} は鍵の集合について、複合論理式の各鍵に対し、その構成子が要求する直接の部分式の鍵が含まれることを述べる。スロットはすべての部分式の鍵を含むので、これを満たすはずである。これを証明し、スロットを鍵の上の再帰の定義域として使えるようにする。命題 `slotClosed`{.Agda} は構成可能宇宙での充足であり、環境の項は順に基底集合 `B`{.Agda}、表、スロット、周囲の環境 `γ`{.Agda} である。これまでの章と同様に、`S`{.Agda} はその宇宙の台、`x ∈ᵗ y`{.Agda} は階層での帰属関係、`_⊨̃_`{.Agda} は構成可能宇宙での充足関係である。真理値の上の結合子 `_∧_`{.Agda} は `Connectives`{.Agda} による。
 <!--/-->
 
 ```agda
@@ -264,7 +264,7 @@ The last two hypotheses include the slots of the two immediate subformulas in th
 ```agda
     binSame k' op get payOp inL inR = binSameClosed-in Ci k' δ
       (λ c ar a b c∈ sh → recΩ
-        ((pr (ar .fst) (a .fst) ∈ (Sl φ) .fst) ∧̃ (pr (ar .fst) (b .fst) ∈ (Sl φ) .fst))
+        ((pr (ar .fst) (a .fst) ∈ (Sl φ) .fst) ∧ (pr (ar .fst) (b .fst) ∈ (Sl φ) .fst))
         (λ { (m , ψ , (q , incl)) →
 ```
 

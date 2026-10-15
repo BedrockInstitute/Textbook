@@ -164,7 +164,7 @@ module UnderDescription (d : Description) where
     where
     w : Σ[ a ∶ V♯ ] ⟨ η a ≈ᵥ u ⟩♯
     w = ex (λ a → η a ≈ᵥ u) (λ a a' p p' → eq→≡ {a} {a'} (η-inj a a' (≈ᵥ→≡ {η a} {u} p ∙ sym (≈ᵥ→≡ {η a'} {u} p'))))
-          λ k → η-cover u λ v → k ∣ v .fst , ≡→≈ᵥ {η (v .fst)} {u} (v .snd) ∣₁
+          λ k → η-cover u λ v → k (v .fst , ≡→≈ᵥ {η (v .fst)} {u} (v .snd))
 
   η-equiv : isEquiv η
   η-equiv = isoToEquiv (iso η (λ u → η-surj u .fst) (λ u → η-surj u .snd)

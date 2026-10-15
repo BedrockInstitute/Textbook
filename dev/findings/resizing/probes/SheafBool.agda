@@ -10,6 +10,19 @@
 open import Base.Prelude
 module SheafBool {ℓ : Level} where
 
+-- The logic on hProp that Base.Prelude exported before wave L1 (2026-10-15),
+-- imported here so that this probe keeps its original statements.
+open import Cubical.HITs.PropositionalTruncation
+  using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁; map to map₁ )
+open import Cubical.Functions.Logic
+  using ( ∥_∥ₚ; ⊤; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
+  renaming ( _⇒_ to infixr 10 _⇒_; ¬_ to infix 13 ¬_; _⊓_ to infixr 12 _∧_; _⊔_ to infixr 12 _∨_ )
+open import Cubical.Foundations.HLevels using ( isSetHProp; inhProp→isContr; Π-contractDom )
+
+⊥ : ∀ {ℓ} → hProp ℓ
+⊥ = ⊥* , isProp⊥*
+
+
 open import Base.DoubleNegationSheaf
   using ( isNull; isSheaf; glueSheaf; glueSheaf-β; glueHProp♯; glueHProp♯-β; sepHProp♯
         ; Ω♯; decProp; irrefutableDec )

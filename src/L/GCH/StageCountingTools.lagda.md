@@ -42,7 +42,7 @@ module L.GCH.StageCountingTools {ℓ : Level} (ds : Description ℓ) (Ω♯r : �
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( ⟨_⟩♯; isNull; null∧; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
+  using ( ⟨_⟩♯; isNull; null×; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯; module Connectives; recΩ; absurd♯ )
 open import Base.SheafAccessibility using ( module Sheafified )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
@@ -107,15 +107,15 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-Two further notations serve the formulas below. The conjunction `_∧̃_`{.Agda} joins two truth values into one, and it is a null proposition when both are.
+Two further notations serve the formulas below. The conjunction `_∧_`{.Agda} joins two truth values into one, and it is a null proposition when both are.
 <!--zh-->
-下文的公式还要用到两个记号。合取 `_∧̃_`{.Agda} 把两个真值合成一个；当两者都是零化命题时，它也是零化命题。
+下文的公式还要用到两个记号。合取 `_∧_`{.Agda} 把两个真值合成一个；当两者都是零化命题时，它也是零化命题。
 <!--ja-->
-以下の論理式には、さらに二つの記法を使う。連言 `_∧̃_`{.Agda} は二つの真理値を一つにまとめ、両者が零化命題ならそれも零化命題である。
+以下の論理式には、さらに二つの記法を使う。連言 `_∧_`{.Agda} は二つの真理値を一つにまとめ、両者が零化命題ならそれも零化命題である。
 <!--/-->
 
 ```agda
-open Connectives {ℓ} using ( _∧̃_ )
+open Connectives {ℓ} using ( _∧_ )
 ```
 
 <!--en-->
@@ -2093,7 +2093,7 @@ Rsub : (y x : S) → Holds Rω y x
 
 ```agda
 Rsub y x h = related-elim ω (pr (y .fst) (x .fst))
-  ((y .fst ∈ Lset ω) ∧̃ (x .fst ∈ Lset ω))
+  ((y .fst ∈ Lset ω) ∧ (x .fst ∈ Lset ω))
 ```
 
 <!--en-->
@@ -2648,7 +2648,7 @@ In the second summand, the birth stages are equal, and the witness of the local 
 
 ```agda
   nullSeg : (p : OT.Dom) (b : V♯) (r : OT.Dom) → isNull ℓ (SegP p b r)
-  nullSeg p b r = null∧ ℓ ((r OT.≺ p) , OT.isProp≺ r p) ((C.col r ≡ b) , trunc (C.col r) b)
+  nullSeg p b r = null× ℓ ((r OT.≺ p) , OT.isProp≺ r p) ((C.col r ≡ b) , trunc (C.col r) b)
     (OT.null≺ r p) (nullPath (C.col r) b)
 ```
 

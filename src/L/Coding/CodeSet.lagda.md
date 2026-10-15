@@ -481,7 +481,7 @@ Transitivity of `L`{.Agda} (`isL-trans`{.Agda}) turns a member of the constructi
 
 ```agda
     sepAny : isContr
-      (SetOf (λ x → (x ∈ˢ smallAny .fst) ∧̃ ((x ∷ []) ⊨̃ isCodeAny A)))
+      (SetOf (λ x → (x ∈ˢ smallAny .fst) ∧ ((x ∷ []) ⊨̃ isCodeAny A)))
     sepAny = hasSeparationL (smallAny .fst) (isCodeAny A)
 ```
 

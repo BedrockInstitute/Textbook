@@ -12,37 +12,35 @@ module FOL.Hyperdoctrine where
 <!--/-->
 
 ```agda
-open import Base.Prelude
-  hiding ( ⟨_⟩; ⟨_⟩isProp; ⊤; ⊥; _∧_; _∨_; _⇒_; ¬_
-         ; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
+open import Base.Prelude hiding ( ⟨_⟩; ⟨_⟩isProp )
 open import FOL.Syntax
   using ( Term; con; var; Formula; _∈̇_; _≐_; _∧̇_; _∨̇_; _⇒̇_; ⊥̇; ∃̇_; ∀̇_; ∀̇∈; ∃̇∈ )
 ```
 
 <!--en-->
-The preceding chapter fixed which formulas can be written; it did not say what makes one true. The book needs more than one notion of truth: the propositions of the host, and the propositions of the logic built on [sheaves]{.term-ref #sheaf}. Rather than fix one, this chapter states what any notion of truth must provide for first-order formulas to be interpreted, and proves once, for all such notions, the facts about interpretation that the later chapters use. We introduce substitutions of terms for variables, define [truth-value objects]{.term-ref #truth-value-object} and [hyperdoctrines]{.term-intro #hyperdoctrine}, interpret formulas and prove the [substitution lemma]{.term-ref #substitution}, and show that a map between hyperdoctrines preserves the interpretation of a formula as soon as it commutes with the quantifiers in it. The chapter answers three questions:
+The preceding chapter fixed which formulas can be written; it did not say what makes one true. The book needs more than one notion of truth, all built on the logic of [sheaves]{.term-ref #sheaf}: a strong one, and a weaker one whose propositions admit double-negation elimination. Rather than fix one, this chapter states what any notion of truth must provide for first-order formulas to be interpreted, and proves once, for all such notions, the facts about interpretation that the later chapters use. We introduce substitutions of terms for variables, define [truth-value objects]{.term-ref #truth-value-object} and [hyperdoctrines]{.term-intro #hyperdoctrine}, interpret formulas and prove the [substitution lemma]{.term-ref #substitution}, and show that a map between hyperdoctrines preserves the interpretation of a formula as soon as it commutes with the quantifiers in it. The chapter answers three questions:
 
 - What structure on truth values is needed to interpret connectives and quantifiers?
 - How does substituting terms into a formula affect its interpretation?
 - When does a translation between two notions of truth preserve the meaning of formulas?
 
-The Prelude's names for the logical operations are hidden in this chapter, because the two interfaces below declare operations with the same names; outside them those operations are used with a module name in front.
+The Prelude's `⟨_⟩`{.Agda} and `⟨_⟩isProp`{.Agda} are hidden in this chapter, because the truth-value interface below declares fields with the same names; outside the interfaces their operations are used with a module name in front.
 <!--zh-->
-上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念：宿主的命题，以及建立在[层]{.term-ref #sheaf}之上的逻辑中的命题。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明[代入引理]{.term-ref #substitution}，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
+上一章规定了哪些公式可以写出，却没有说明什么使公式为真。本书需要不止一种真的概念，它们都建立在[层]{.term-ref #sheaf}的逻辑之上：一种较强，另一种较弱，其命题可以消去双重否定。本章不固定其中某一种，而是陈述任何真的概念为解释一阶公式所必须提供的东西，并对所有这样的概念一次性证明后续章节要用到的解释性质。我们引入项对变元的代入，定义[真值对象]{.term-ref #truth-value-object}与[语境谓词预层]{.term-intro #hyperdoctrine}，解释公式并证明[代入引理]{.term-ref #substitution}，再证明语境谓词预层之间的映射只要与公式中的量化交换，就保持该公式的解释。本章回答三个问题：
 
 - 解释联结词与量化需要真值上的什么结构？
 - 把项代入公式会怎样影响它的解释？
 - 两种真的概念之间的翻译何时保持公式的含义？
 
-本章隐藏了基础词汇中逻辑运算的名字，因为下面两个接口声明了同名的运算；在接口之外使用这些运算时，前面要加上模块名。
+本章隐藏了基础词汇中的 `⟨_⟩`{.Agda} 与 `⟨_⟩isProp`{.Agda}，因为下面的真值接口声明了同名的字段；在接口之外使用接口的运算时，前面要加上模块名。
 <!--ja-->
-前章は書ける論理式を定めたが、何が論理式を真にするかは述べなかった。本書は真の概念を一つ以上必要とする。ホストの命題と、[層]{.term-ref #sheaf}の上に築いた論理の命題である。本章はどれか一つに固定せず、一階論理式を解釈するためにどの真の概念も備えるべきものを述べ、後の章で使う解釈の性質を、そのようなすべての概念について一度に証明する。項の変数への代入を導入し、[真理値対象]{.term-ref #truth-value-object}と[ハイパードクトリン]{.term-intro #hyperdoctrine}を定義し、論理式を解釈して[代入補題]{.term-ref #substitution}を証明し、ハイパードクトリンの間の写像が、論理式に現れる量化と可換でありさえすればその論理式の解釈を保つことを示す。本章は三つの問いに答える。
+前章は書ける論理式を定めたが、何が論理式を真にするかは述べなかった。本書は真の概念を一つ以上必要とし、それらはすべて[層]{.term-ref #sheaf}の論理の上に築かれる。強いものと、命題が二重否定を除去できる、より弱いものである。本章はどれか一つに固定せず、一階論理式を解釈するためにどの真の概念も備えるべきものを述べ、後の章で使う解釈の性質を、そのようなすべての概念について一度に証明する。項の変数への代入を導入し、[真理値対象]{.term-ref #truth-value-object}と[ハイパードクトリン]{.term-intro #hyperdoctrine}を定義し、論理式を解釈して[代入補題]{.term-ref #substitution}を証明し、ハイパードクトリンの間の写像が、論理式に現れる量化と可換でありさえすればその論理式の解釈を保つことを示す。本章は三つの問いに答える。
 
 - 結合子と量化を解釈するには、真理値にどんな構造が必要か。
 - 論理式に項を代入すると、その解釈はどう変わるか。
 - 二つの真の概念の間の翻訳は、いつ論理式の意味を保つか。
 
-下の二つのインターフェースが同じ名前の演算を宣言するので、本章では基礎語彙の論理演算の名前を隠す。インターフェースの外でそれらの演算を使うときは、前にモジュール名を付ける。
+下の真理値インターフェースが同じ名前のフィールドを宣言するので、本章では基礎語彙の `⟨_⟩`{.Agda} と `⟨_⟩isProp`{.Agda} を隠す。インターフェースの外でその演算を使うときは、前にモジュール名を付ける。
 <!--/-->
 
 ```agda
@@ -295,11 +293,11 @@ record TruthValues {ℓ ℓΩ} (S : Type ℓ) (Ω : Type ℓΩ) (ℓT : Level)
 ```
 
 <!--en-->
-The operations take the precedences of the Prelude's connectives.
+The operations take the precedences of logic, as the connectives of the object language do: negation binds most tightly, then conjunction and disjunction, then implication.
 <!--zh-->
-这些运算采用基础词汇中联结词的优先级。
+这些运算采用逻辑中的优先级，与对象语言的联结词相同：否定结合得最紧，其次是合取与析取，再次是蕴涵。
 <!--ja-->
-これらの演算は、基礎語彙の結合子の優先順位をとる。
+これらの演算は、対象言語の結合子と同じく論理の優先順位をとる。否定が最も強く結合し、次に連言と選言、その次が含意である。
 <!--/-->
 
 ```agda
@@ -412,7 +410,7 @@ The quantifiers take a family of truth values over the carrier. The existential 
 ```
 
 <!--en-->
-The host propositions form a truth-value object over any carrier, and so do the propositions of the [sheaf logic]{.term-ref #sheaf}; when propositions are resized, the latter form a classical one.
+The propositions of the [sheaf logic]{.term-ref #sheaf} form a truth-value object over any carrier, in both the strong and the weaker form; when propositions are resized, they form a classical one.
 
 ## Hyperdoctrines
 
@@ -420,7 +418,7 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 **Definition** (`Hyperdoctrine`{.Agda}) A first-order hyperdoctrine for the constants `K`{.Agda} consists of the following data.
 <!--zh-->
-宿主命题在任意载体上构成真值对象，[层]{.term-ref #sheaf}逻辑中的命题亦然；当命题可以降级时，后者构成一个经典的真值对象。
+[层]{.term-ref #sheaf}逻辑中的命题在任意载体上构成真值对象，较强与较弱的两种形式皆然；当命题可以降级时，它们构成一个经典的真值对象。
 
 ## 语境谓词预层
 
@@ -428,7 +426,7 @@ A truth-value object interprets a formula in one environment at a time. Collecti
 
 **定义** (`Hyperdoctrine`{.Agda}) 常元为 `K`{.Agda} 的一阶语境谓词预层由以下资料构成。
 <!--ja-->
-ホストの命題は任意の台の上で真理値対象をなし、[層]{.term-ref #sheaf}の論理の命題も同様である。命題がリサイズできるとき、[層]{.term-ref #sheaf}の論理の命題は古典的な真理値対象をなす。
+[層]{.term-ref #sheaf}の論理の命題は、強い形でもより弱い形でも、任意の台の上で真理値対象をなす。命題がリサイズできるとき、[層]{.term-ref #sheaf}の論理の命題は古典的な真理値対象をなす。
 
 ## ハイパードクトリン
 

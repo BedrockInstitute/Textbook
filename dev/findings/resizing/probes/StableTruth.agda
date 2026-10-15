@@ -15,7 +15,7 @@ module StableTruth {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; Ω♯; ⟨_⟩♯; hProp♯≡; isSetHProp♯; stable→null
-        ; nullΠ; null∧; null⇒; null⊤; null⊥; null¬
+        ; nullΠ; null×; null→; null⊤; null⊥; null¬
         ; ∥_∥♯[_]; ∣_∣♯; rec♯; ∥∥♯→¬¬; absurd♯; isSheafΣnull; isSheaf→null )
 open import Base.InternalClassical using ( hasSize; null→stableˢ )
 open import Base.Resizing using ( StableResizing; NullResizing; Ω♯Resizing; lowerNull )
@@ -24,7 +24,7 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 import FOL.Semantics
 open import V.Hierarchy {ℓ}
-  using ( V♯; sett; _∈_; 𝒮̃ᵥ; Path♯; nullPath; locallySmall; ∈-small
+  using ( V♯; sett; trunc; _∈_; 𝒮̃ᵥ; Path♯; nullPath; locallySmall; ∈-small
         ; separate₀; separate₀→; separate₀←; extensionality; isSheafV♯ )
 import V.Constructions
 
@@ -39,10 +39,10 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 Ω⁺ = Ω♯ (ℓ-suc ℓ)
 
 -- a proposition null at its own level is stable: test nullness on itself
-stable : (Q : Ω⁺) → ⟨ ¬ ¬ Q .fst ⟩ → ⟨ Q ⟩♯
+stable : (Q : Ω⁺) → isIrrefutable ⟨ Q ⟩♯ → ⟨ Q ⟩♯
 stable Q nn = Q .snd (Q .fst) nn (λ q → q)
 
-mk : (Q : hProp (ℓ-suc ℓ)) → (⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩) → Ω⁺
+mk : (Q : hProp (ℓ-suc ℓ)) → (isIrrefutable ⟨ Q ⟩ → ⟨ Q ⟩) → Ω⁺
 mk Q st = Q , stable→null (ℓ-suc ℓ) Q st
 
 -- (1) the book's small copies make equality and membership stable at ℓ+1
@@ -56,20 +56,21 @@ mk Q st = Q , stable→null (ℓ-suc ℓ) Q st
 𝒮⁺ = record { S = V♯ ; isSetS = ZFStructure.isSetS 𝒮̃ᵥ ; _≈ˢ_ = ≈⁺ ; _∈ˢ_ = ∈⁺ }
 
 ⊤⁺ ⊥⁺ : Ω⁺
-⊤⁺ = ⊤ , null⊤ (ℓ-suc ℓ)
-⊥⁺ = ⊥ , null⊥ (ℓ-suc ℓ)
+⊤⁺ = (⊤* , isProp⊤*) , null⊤ (ℓ-suc ℓ)
+⊥⁺ = (⊥* , isProp⊥*) , null⊥ (ℓ-suc ℓ)
 
 infixr 12 _∧⁺_ _∨⁺_
 infixr 10 _⇒⁺_
 
 _∧⁺_ _⇒⁺_ _∨⁺_ : Ω⁺ → Ω⁺ → Ω⁺
-A ∧⁺ B = (A .fst ∧ B .fst) , null∧ (ℓ-suc ℓ) (A .fst) (B .fst) (A .snd) (B .snd)
-A ⇒⁺ B = (A .fst ⇒ B .fst) , null⇒ (ℓ-suc ℓ) (A .fst) (B .fst) (B .snd)
-A ∨⁺ B = (¬ ¬ (A .fst ∨ B .fst)) , null¬ (ℓ-suc ℓ) (¬ (A .fst ∨ B .fst))
+A ∧⁺ B = ((⟨ A ⟩♯ × ⟨ B ⟩♯) , isProp× ⟨ A .fst ⟩isProp ⟨ B .fst ⟩isProp)
+        , null× (ℓ-suc ℓ) (A .fst) (B .fst) (A .snd) (B .snd)
+A ⇒⁺ B = ((⟨ A ⟩♯ → ⟨ B ⟩♯) , isProp→ ⟨ B .fst ⟩isProp) , null→ (ℓ-suc ℓ) ⟨ A ⟩♯ (B .fst) (B .snd)
+A ∨⁺ B = (isIrrefutable (⟨ A ⟩♯ ⊎ ⟨ B ⟩♯) , isProp→ isProp⊥) , null¬ (ℓ-suc ℓ) ((⟨ A ⟩♯ ⊎ ⟨ B ⟩♯ → ⊥₀))
 
 ∀⁺ ∃⁺ : (V♯ → Ω⁺) → Ω⁺
-∀⁺ F = (∀[ x ∶ V♯ ] F x .fst) , nullΠ (ℓ-suc ℓ) (λ x → F x .fst) (λ x → F x .snd)
-∃⁺ F = (¬ ¬ (∃[ x ∶ V♯ ] F x .fst)) , null¬ (ℓ-suc ℓ) (¬ (∃[ x ∶ V♯ ] F x .fst))
+∀⁺ F = (((x : V♯) → ⟨ F x ⟩♯) , isPropΠ λ x → ⟨ F x .fst ⟩isProp) , nullΠ (ℓ-suc ℓ) (λ x → F x .fst) (λ x → F x .snd)
+∃⁺ F = (isIrrefutable (Σ[ x ∶ V♯ ] ⟨ F x ⟩♯) , isProp→ isProp⊥) , null¬ (ℓ-suc ℓ) ((Σ[ x ∶ V♯ ] ⟨ F x ⟩♯ → ⊥₀))
 
 stableTruth : TruthValues V♯ Ω⁺ (ℓ-suc ℓ)
 stableTruth = record
@@ -79,18 +80,18 @@ stableTruth = record
   ; ⊤ = ⊤⁺ ; ⊥ = ⊥⁺ ; _∧_ = _∧⁺_ ; _∨_ = _∨⁺_ ; _⇒_ = _⇒⁺_
   ; ⊤-in = tt* ; ⊥-out = ⊥*-rec
   ; ∧-in = _,_ ; ∧-fst = fst ; ∧-snd = snd
-  ; ∨-inl = λ a k → k ∣ inl a ∣₁ ; ∨-inr = λ b k → k ∣ inr b ∣₁
+  ; ∨-inl = λ a k → k (inl a) ; ∨-inr = λ b k → k (inr b)
   ; ∨-elim = λ {a} {b} {c} f g nn → stable c λ nc →
-      nn (rec₁ isProp⊥ (⊎-rec (λ x → nc (f x)) (λ y → nc (g y))))
+      nn ((⊎-rec (λ x → nc (f x)) (λ y → nc (g y))))
   ; ⇒-intro = λ f → f ; ⇒-elim = λ f → f
   ; ∃[_] = ∃⁺ ; ∀[_] = ∀⁺
-  ; ∃-intro = λ x fx k → k ∣ x , fx ∣₁
-  ; ∃-elim = λ {f} {c} g nn → stable c λ nc → nn (rec₁ isProp⊥ λ u → nc (g (u .fst) (u .snd)))
+  ; ∃-intro = λ x fx k → k (x , fx)
+  ; ∃-elim = λ {f} {c} g nn → stable c λ nc → nn (λ u → nc (g (u .fst) (u .snd)))
   ; ∀-intro = λ f → f ; ∀-elim = λ f → f }
 
 -- (2) internal excluded middle for every truth value, with no assumption
 classical : TruthValues.isClassical stableTruth
-classical a k = k ∣ inr (λ x → ⊥₀-rec (k ∣ inl x ∣₁)) ∣₁
+classical a k = k (inr (λ x → ⊥₀-rec (k (inl x))))
 
 open FOL.Semantics 𝒮⁺ stableTruth using ( module At )
 open At V♯ id using ( _⊨_ )
@@ -154,7 +155,7 @@ module Lift⁺ (Ω♯r : Ω♯Resizing ℓ) where
   union⁺ : Union⁺
   union⁺ a = realize⁺ _ (⋃ a)
     (λ x m → ∥∥♯→¬¬ (⋃→ m))
-    (λ x nn → stable (∈⁺ x (⋃ a)) λ nm → nn (rec₁ isProp⊥ λ u → nm (⋃← ∣ u ∣♯)))
+    (λ x nn → stable (∈⁺ x (⋃ a)) λ nm → nn (λ u → nm (⋃← ∣ u ∣♯)))
 
   power⁺ : PowerSet⁺
   power⁺ a = realize⁺ _ (𝒫V a) (λ x → power→) (λ x → power←)
@@ -176,8 +177,8 @@ empty⁺ = realize⁺ _ ∅ (λ x m → ⊥₀-rec (absurd♯ (λ u → ⊥*-rec
 
 pairing⁺ : Pairing⁺
 pairing⁺ a b = realize⁺ _ ⁅ a , b ⁆
-  (λ x m k → absurd♯ (λ u → k ∣ which u ∣₁) m)
-  (λ x nn → stable (∈⁺ x ⁅ a , b ⁆) λ nm → nn (rec₁ isProp⊥ λ s → nm ∣ back s ∣♯))
+  (λ x m k → absurd♯ (λ u → k (which u)) m)
+  (λ x nn → stable (∈⁺ x ⁅ a , b ⁆) λ nm → nn (λ s → nm ∣ back s ∣♯))
   where
   which : {x : V♯} → fiber (⊎-rec (λ _ → a) (λ _ → b)) x → (x ≡ a) ⊎ (x ≡ b)
   which (inl _ , p) = inl (sym p)
@@ -215,10 +216,10 @@ predSeparation→sr ps A nA = ∈-small ∅ s .fst
 
 Extraction : Type (ℓ-suc (ℓ-suc ℓ))
 Extraction = (φ : V♯ → Ω⁺) → ((y y' : V♯) → ⟨ φ y ⟩♯ → ⟨ φ y' ⟩♯ → y ≡ y')
-           → ⟨ ¬ ¬ (∃[ y ∶ V♯ ] φ y .fst) ⟩ → Σ[ y ∶ V♯ ] ⟨ φ y ⟩♯
+           → isIrrefutable (Σ[ y ∶ V♯ ] ⟨ φ y ⟩♯) → Σ[ y ∶ V♯ ] ⟨ φ y ⟩♯
 
 nr→extraction : NullResizing ℓ → Extraction
-nr→extraction nr φ u nn = null→stableˢ W (nr W nW) nW λ k → nn (rec₁ isProp⊥ k)
+nr→extraction nr φ u nn = null→stableˢ W (nr W nW) nW nn
   where
   W : hProp (ℓ-suc ℓ)
   W = (Σ[ y ∶ V♯ ] ⟨ φ y ⟩♯) , λ { (y , p) (y' , p') → Σ≡Prop (λ y → ⟨ φ y .fst ⟩isProp) (u y y' p p') }
@@ -232,24 +233,25 @@ extraction→sr ex A nA = ∈-small ∅ y₀ .fst
       (λ a → equivFun (∈-small ∅ y₀ .snd) (subst (∅ ∈ᵗ_) (sym (p₀ .fst .fst a)) ∅∈one))
       (λ q → nA A (λ na → ∅∉∅ (subst (∅ ∈ᵗ_) (p₀ .fst .snd na) (invEq (∈-small ∅ y₀ .snd) q))) (λ a → a))
   where
-  dec : ⟨ ¬ ¬ (A ∨ ¬ A) ⟩
-  dec k = k ∣ inr (λ a → k ∣ inl a ∣₁) ∣₁
+  dec : isIrrefutable (⟨ A ⟩ ⊎ (⟨ A ⟩ → ⊥₀))
+  dec k = k (inr (λ a → k (inl a)))
   -- the selector: {∅} under A, ∅ under ¬A, and nothing else
   φ : V♯ → Ω⁺
-  φ y = mk (((A ⇒ Path♯ y one) ∧ ((¬ A) ⇒ Path♯ y ∅)) ∧ (¬ ¬ (Path♯ y one ∨ Path♯ y ∅)))
+  φ y = mk ((((⟨ A ⟩ → y ≡ one) × ((⟨ A ⟩ → ⊥₀) → y ≡ ∅)) × isIrrefutable ((y ≡ one) ⊎ (y ≡ ∅)))
+           , isProp× (isProp× (isProp→ (trunc _ _)) (isProp→ (trunc _ _))) (isProp→ isProp⊥))
     λ nn → ( (λ a → stable (≈⁺ y one) λ np → nn λ w → np (w .fst .fst a))
            , (λ na → stable (≈⁺ y ∅) λ np → nn λ w → np (w .fst .snd na)) )
          , λ k → nn λ w → w .snd k
   ∅≢one : ∅ ≡ one → ⊥₀
   ∅≢one e = ∅∉∅ (subst (∅ ∈ᵗ_) (sym e) ∅∈one)
   unique : (y y' : V♯) → ⟨ φ y ⟩♯ → ⟨ φ y' ⟩♯ → y ≡ y'
-  unique y y' p p' = stable (≈⁺ y y') λ ne → dec (rec₁ isProp⊥ (⊎-rec
+  unique y y' p p' = stable (≈⁺ y y') λ ne → dec ((⊎-rec
     (λ a → ne (p .fst .fst a ∙ sym (p' .fst .fst a)))
     (λ na → ne (p .fst .snd na ∙ sym (p' .fst .snd na)))))
-  exists : ⟨ ¬ ¬ (∃[ y ∶ V♯ ] φ y .fst) ⟩
-  exists k = dec (rec₁ isProp⊥ (⊎-rec
-    (λ a → k ∣ one , ((λ _ → refl) , (λ na → ⊥₀-rec (na a))) , (λ k' → k' ∣ inl refl ∣₁) ∣₁)
-    (λ na → k ∣ ∅ , ((λ a → ⊥₀-rec (na a)) , (λ _ → refl)) , (λ k' → k' ∣ inr refl ∣₁) ∣₁)))
+  exists : isIrrefutable (Σ[ y ∶ V♯ ] ⟨ φ y ⟩♯)
+  exists k = dec ((⊎-rec
+    (λ a → k (one , ((λ _ → refl) , (λ na → ⊥₀-rec (na a))) , (λ k' → k' (inl refl))))
+    (λ na → k (∅ , ((λ a → ⊥₀-rec (na a)) , (λ _ → refl)) , (λ k' → k' (inr refl))))))
   w₀ : Σ[ y ∶ V♯ ] ⟨ φ y ⟩♯
   w₀ = ex φ unique exists
   y₀ : V♯

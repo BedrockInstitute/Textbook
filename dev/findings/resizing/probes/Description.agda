@@ -96,7 +96,7 @@ module LeastV (ex : Extraction V♯) (Ord : V♯ → Ω⁺)
   IsLeast φ x = φ x ∧⁺ ∀⁺ λ y → φ y ⇒⁺ ¬⁺ ((y ∈ x) .fst)
 
   least : (φ : V♯ → Ω⁺) → ((x : V♯) → ⟨ φ x ⟩♯ → ⟨ Ord x ⟩♯)
-        → ⟨ ¬ ¬ (∃[ x ∶ V♯ ] φ x .fst) ⟩ → Σ[ x ∶ V♯ ] ⟨ IsLeast φ x ⟩♯
+        → isIrrefutable (Σ[ x ∶ V♯ ] ⟨ φ x ⟩♯) → Σ[ x ∶ V♯ ] ⟨ IsLeast φ x ⟩♯
   least φ ord nn = ex (IsLeast φ) unique exists
     where
     unique : Unique (IsLeast φ)
@@ -104,7 +104,7 @@ module LeastV (ex : Extraction V♯) (Ord : V♯ → Ω⁺)
       tri x x' (ord x p) (ord x' p') (⊎-rec (m' x p) (⊎-rec k (m x' p')))
     -- if no least member existed, induction along membership would empty the predicate
     none : ((Σ[ x ∶ V♯ ] ⟨ IsLeast φ x ⟩♯) → ⊥₀) → (x : V♯) → ⟨ φ x ⟩♯ → ⊥₀
-    none k = ∈-induction (λ x → ¬ (φ x .fst)) (λ x → null¬ ℓ (φ x .fst))
+    none k = ∈-induction (λ x → (⟨ φ x ⟩♯ → ⊥₀) , isProp→ isProp⊥) (λ x → null¬ ℓ ⟨ φ x ⟩♯)
       λ x ih p → k (x , p , λ y q l → ih y l q)
-    exists : ⟨ ¬ ¬ (∃[ x ∶ V♯ ] IsLeast φ x .fst) ⟩
-    exists k = nn (rec₁ isProp⊥ λ v → none (λ l → k ∣ l ∣₁) (v .fst) (v .snd))
+    exists : isIrrefutable (Σ[ x ∶ V♯ ] ⟨ IsLeast φ x ⟩♯)
+    exists k = nn λ v → none k (v .fst) (v .snd)

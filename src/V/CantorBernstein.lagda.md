@@ -29,8 +29,9 @@ module V.CantorBernstein {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( isNull; isSheaf; glueSheaf; glueSheaf-β; sepSheaf; ∥_∥♯[_]; ∣_∣♯; squash♯; rec♯; bind♯
+  using ( isIrrefutable; isNull; isSheaf; glueSheaf; glueSheaf-β; sepSheaf; ∥_∥♯[_]; ∣_∣♯; rec♯; map♯; bind♯
         ; caseSheaf; caseSheaf-yes; caseSheaf-no; irrefutable♯; decProp; irrefutableDec )
+open import Base.InternalClassical using ( ¬¬♯; ¬¬→∥∥♯₀ )
 open import V.Hierarchy {ℓ} using ( V♯ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; isSet⟪⟫; isSheaf⟪⟫ )
 ```
@@ -138,20 +139,20 @@ module Bernstein {A B : Type ℓ} (setA : isSet A) (sA : isSheaf ℓ A) (sB : is
 
 ```agda
   C₀ : A → hProp ℓ
-  C₀ x = ¬ imG x
+  C₀ x = (⟨ imG x ⟩ → ⊥₀) , isProp→ isProp⊥
 ```
 
 <!--en-->
-**Definition** (`C₊`{.Agda}) One step of the chain. Given a family `C`{.Agda}, the element `x`{.Agda} is in `C₊ C`{.Agda} when there are `y`{.Agda} in `B`{.Agda} and `z`{.Agda} in `A`{.Agda} with `g y ≡ x`{.Agda}, `f z ≡ y`{.Agda} and `z`{.Agda} in `C`{.Agda}. The existential is a propositional truncation, so reaching an element means that such a `z`{.Agda} merely exists.
+**Definition** (`C₊`{.Agda}) One step of the chain. Given a family `C`{.Agda}, the element `x`{.Agda} is in `C₊ C`{.Agda} when there are `y`{.Agda} in `B`{.Agda} and `z`{.Agda} in `A`{.Agda} with `g y ≡ x`{.Agda}, `f z ≡ y`{.Agda} and `z`{.Agda} in `C`{.Agda}. The existential is the reflection `¬¬♯`{.Agda} of the Σ type, its double negation, so reaching an element means that the existence of such a `z`{.Agda} cannot be refuted.
 <!--zh-->
-**定义** (`C₊`{.Agda}) 链的一步。给定族 `C`{.Agda}，当存在 `B`{.Agda} 中的 `y`{.Agda} 与 `A`{.Agda} 中的 `z`{.Agda}，使 `g y ≡ x`{.Agda}、`f z ≡ y`{.Agda} 且 `z`{.Agda} 属于 `C`{.Agda} 时，元素 `x`{.Agda} 属于 `C₊ C`{.Agda}。这个存在量化是命题截断，所以到达一个元素，意思是这样的 `z`{.Agda} 仅仅存在。
+**定义** (`C₊`{.Agda}) 链的一步。给定族 `C`{.Agda}，当存在 `B`{.Agda} 中的 `y`{.Agda} 与 `A`{.Agda} 中的 `z`{.Agda}，使 `g y ≡ x`{.Agda}、`f z ≡ y`{.Agda} 且 `z`{.Agda} 属于 `C`{.Agda} 时，元素 `x`{.Agda} 属于 `C₊ C`{.Agda}。这个存在量化是 Σ 类型的反射 `¬¬♯`{.Agda}，即它的双重否定，所以到达一个元素，意思是这样的 `z`{.Agda} 的存在无法被反驳。
 <!--ja-->
-**定義** (`C₊`{.Agda}) 鎖の一歩。族 `C`{.Agda} が与えられたとき、`B`{.Agda} の `y`{.Agda} と `A`{.Agda} の `z`{.Agda} があって `g y ≡ x`{.Agda}、`f z ≡ y`{.Agda} であり `z`{.Agda} が `C`{.Agda} に属するなら、要素 `x`{.Agda} は `C₊ C`{.Agda} に属する。存在量化は命題的切り詰めなので、要素に到達するとは、そのような `z`{.Agda} が単に存在することである。
+**定義** (`C₊`{.Agda}) 鎖の一歩。族 `C`{.Agda} が与えられたとき、`B`{.Agda} の `y`{.Agda} と `A`{.Agda} の `z`{.Agda} があって `g y ≡ x`{.Agda}、`f z ≡ y`{.Agda} であり `z`{.Agda} が `C`{.Agda} に属するなら、要素 `x`{.Agda} は `C₊ C`{.Agda} に属する。存在量化は Σ 型の反射 `¬¬♯`{.Agda}、すなわちその二重否定なので、要素に到達するとは、そのような `z`{.Agda} の存在が反駁できないことである。
 <!--/-->
 
 ```agda
   C₊ : (A → hProp ℓ) → A → hProp ℓ
-  C₊ C x = ∥ Σ[ y ∶ B ] Σ[ z ∶ A ] ((g y ≡ x) × ((f z ≡ y) × ⟨ C z ⟩)) ∥ₚ
+  C₊ C x = ¬¬♯ (Σ[ y ∶ B ] Σ[ z ∶ A ] ((g y ≡ x) × ((f z ≡ y) × ⟨ C z ⟩))) .fst
 ```
 
 <!--en-->
@@ -169,29 +170,29 @@ module Bernstein {A B : Type ℓ} (setA : isSet A) (sA : isSheaf ℓ A) (sB : is
 ```
 
 <!--en-->
-**Definition** (`C`{.Agda}) The class `C`{.Agda} collects all lengths: `x`{.Agda} is in `C`{.Agda} when it is in some `Cₙ n`{.Agda}, again as a propositional truncation. This collapses the infinitely many levels into one proposition.
+**Definition** (`C`{.Agda}) The class `C`{.Agda} collects all lengths: `x`{.Agda} is in `C`{.Agda} when it is in some `Cₙ n`{.Agda}, again as a double negation. This collapses the infinitely many levels into one proposition.
 <!--zh-->
-**定义** (`C`{.Agda}) 类 `C`{.Agda} 汇集所有长度：当 `x`{.Agda} 属于某个 `Cₙ n`{.Agda} 时，它属于 `C`{.Agda}，同样是命题截断。这把无穷多层压缩成一个命题。
+**定义** (`C`{.Agda}) 类 `C`{.Agda} 汇集所有长度：当 `x`{.Agda} 属于某个 `Cₙ n`{.Agda} 时，它属于 `C`{.Agda}，同样是双重否定。这把无穷多层压缩成一个命题。
 <!--ja-->
-**定義** (`C`{.Agda}) 類 `C`{.Agda} はすべての長さを集める。`x`{.Agda} がある `Cₙ n`{.Agda} に属するとき `C`{.Agda} に属し、これも命題的切り詰めである。これにより無限に多くの段階が一つの命題にまとまる。
+**定義** (`C`{.Agda}) 類 `C`{.Agda} はすべての長さを集める。`x`{.Agda} がある `Cₙ n`{.Agda} に属するとき `C`{.Agda} に属し、これも二重否定である。これにより無限に多くの段階が一つの命題にまとまる。
 <!--/-->
 
 ```agda
   C : A → hProp ℓ
-  C x = ∥ Σ[ n ∶ ℕ ] ⟨ Cₙ n x ⟩ ∥ₚ
+  C x = ¬¬♯ (Σ[ n ∶ ℕ ] ⟨ Cₙ n x ⟩) .fst
 ```
 
 <!--en-->
-**Lemma** (`c-in`{.Agda}) Membership in `Cₙ n`{.Agda} for any fixed `n`{.Agda} gives membership in `C`{.Agda}. The pair of `n`{.Agda} and the proof is a witness of the truncated existential. Every later argument that produces a chain of some length passes through this map.
+**Lemma** (`c-in`{.Agda}) Membership in `Cₙ n`{.Agda} for any fixed `n`{.Agda} gives membership in `C`{.Agda}. The pair of `n`{.Agda} and the proof refutes every refutation of the existential. Every later argument that produces a chain of some length passes through this map.
 <!--zh-->
-**引理** (`c-in`{.Agda}) 对任意固定的 `n`{.Agda}，属于 `Cₙ n`{.Agda} 蕴含属于 `C`{.Agda}。`n`{.Agda} 与该证明构成的序对是被截断的存在量化的见证。之后每个产生某一长度的链的论证，都经过这个映射。
+**引理** (`c-in`{.Agda}) 对任意固定的 `n`{.Agda}，属于 `Cₙ n`{.Agda} 蕴含属于 `C`{.Agda}。`n`{.Agda} 与该证明构成的序对反驳了这个存在量化的每个反驳。之后每个产生某一长度的链的论证，都经过这个映射。
 <!--ja-->
-**補題** (`c-in`{.Agda}) 固定された任意の `n`{.Agda} について、`Cₙ n`{.Agda} への帰属は `C`{.Agda} への帰属を与える。`n`{.Agda} と証明の対が、切り詰められた存在量化の証人である。ある長さの鎖を作るこの後の議論はすべて、この写像を通る。
+**補題** (`c-in`{.Agda}) 固定された任意の `n`{.Agda} について、`Cₙ n`{.Agda} への帰属は `C`{.Agda} への帰属を与える。`n`{.Agda} と証明の対が、この存在量化のどの反駁も反駁する。ある長さの鎖を作るこの後の議論はすべて、この写像を通る。
 <!--/-->
 
 ```agda
   c-in : {x : A} {n : ℕ} → ⟨ Cₙ n x ⟩ → ⟨ C x ⟩
-  c-in {x} {n} h = ∣ n , h ∣₁
+  c-in {x} {n} h k = k (n , h)
 ```
 
 <!--en-->
@@ -207,55 +208,55 @@ module Bernstein {A B : Type ℓ} (setA : isSet A) (sA : isSheaf ℓ A) (sB : is
 ```
 
 <!--en-->
-**Proof** The hypothesis is a truncated existential, and the conclusion is a proposition, so the truncation is eliminated by `rec₁`{.Agda}.
+**Proof** The hypothesis and the conclusion are double negations. To refute a refutation `k`{.Agda} of the conclusion, we may therefore use the hypothesis on a chain of `x`{.Agda} with its length, and refute `k`{.Agda} with the longer chain that `go`{.Agda} builds from it.
 <!--zh-->
-**证明** 假设是被截断的存在量化，而结论是命题，所以用 `rec₁`{.Agda} 消去截断。
+**证明** 假设与结论都是双重否定。所以要反驳结论的一个反驳 `k`{.Agda}，可以借助假设，取一条带长度的 `x`{.Agda} 的链，再用 `go`{.Agda} 由它构造的更长的链反驳 `k`{.Agda}。
 <!--ja-->
-**証明** 仮定は切り詰められた存在量化であり、結論は命題なので、切り詰めは `rec₁`{.Agda} で除去される。
+**証明** 仮定も結論も二重否定である。したがって結論の反駁 `k`{.Agda} を反駁するには、仮定を用いて長さ付きの `x`{.Agda} の鎖をとり、`go`{.Agda} がそこから作るより長い鎖で `k`{.Agda} を反駁すればよい。
 <!--/-->
 
 ```agda
-  gf-closed {x} = rec₁ ((C (g (f x))) .snd) go
+  gf-closed {x} c k = c λ t → go t k
     where
 ```
 
 <!--en-->
-Given a chain of length `n`{.Agda} ending at `x`{.Agda}, extend it by one step: `x`{.Agda} serves as `z`{.Agda} and `f x`{.Agda} as `y`{.Agda}. The required equations `g (f x) ≡ g (f x)`{.Agda} and `f x ≡ f x`{.Agda} hold by `refl`{.Agda}, and the old chain is the tail. The result is a chain of length `suc n`{.Agda} ending at `g (f x)`{.Agda}.
+Given a chain of length `n`{.Agda} ending at `x`{.Agda}, extend it by one step: `x`{.Agda} serves as `z`{.Agda} and `f x`{.Agda} as `y`{.Agda}. The required equations `g (f x) ≡ g (f x)`{.Agda} and `f x ≡ f x`{.Agda} hold by `refl`{.Agda}, and the old chain is the tail. The result is a chain of length `suc n`{.Agda} ending at `g (f x)`{.Agda}; its new step is a double negation, proved by refuting every refutation with this explicit triple.
 <!--zh-->
-给定以 `x`{.Agda} 结尾、长度为 `n`{.Agda} 的链，把它延长一步：`x`{.Agda} 充当 `z`{.Agda}，`f x`{.Agda} 充当 `y`{.Agda}。所需的等式 `g (f x) ≡ g (f x)`{.Agda} 与 `f x ≡ f x`{.Agda} 都由 `refl`{.Agda} 成立，旧的链是尾部。结果是以 `g (f x)`{.Agda} 结尾、长度为 `suc n`{.Agda} 的链。
+给定以 `x`{.Agda} 结尾、长度为 `n`{.Agda} 的链，把它延长一步：`x`{.Agda} 充当 `z`{.Agda}，`f x`{.Agda} 充当 `y`{.Agda}。所需的等式 `g (f x) ≡ g (f x)`{.Agda} 与 `f x ≡ f x`{.Agda} 都由 `refl`{.Agda} 成立，旧的链是尾部。结果是以 `g (f x)`{.Agda} 结尾、长度为 `suc n`{.Agda} 的链；新的一步是双重否定，它用这个显式的三元组反驳每个反驳。
 <!--ja-->
-`x`{.Agda} で終わる長さ `n`{.Agda} の鎖が与えられたとき、それを一歩延ばす。`x`{.Agda} が `z`{.Agda} の役を、`f x`{.Agda} が `y`{.Agda} の役を果たす。必要な等式 `g (f x) ≡ g (f x)`{.Agda} と `f x ≡ f x`{.Agda} はどちらも `refl`{.Agda} で成り立ち、古い鎖が尾部になる。結果は `g (f x)`{.Agda} で終わる長さ `suc n`{.Agda} の鎖である。
+`x`{.Agda} で終わる長さ `n`{.Agda} の鎖が与えられたとき、それを一歩延ばす。`x`{.Agda} が `z`{.Agda} の役を、`f x`{.Agda} が `y`{.Agda} の役を果たす。必要な等式 `g (f x) ≡ g (f x)`{.Agda} と `f x ≡ f x`{.Agda} はどちらも `refl`{.Agda} で成り立ち、古い鎖が尾部になる。結果は `g (f x)`{.Agda} で終わる長さ `suc n`{.Agda} の鎖である。新しい一歩は二重否定であり、この明示的な三つ組がどの反駁も反駁する。
 <!--/-->
 
 ```agda
     go : Σ[ n ∶ ℕ ] ⟨ Cₙ n x ⟩ → ⟨ C (g (f x)) ⟩
-    go (n , cx) = c-in {x = g (f x)} {n = suc n} ∣ f x , x , (refl , (refl , cx)) ∣₁
+    go (n , cx) = c-in {x = g (f x)} {n = suc n} λ k → k (f x , x , (refl , (refl , cx)))
 ```
 
 <!--en-->
-**Lemma** (`C-view`{.Agda}) Closure under `λ a → g (f a)`{.Agda} says that membership in `C`{.Agda} propagates forward. To route elements through the map built below, we also need a look one step backward: an element of `C`{.Agda} is either outside the image of `g`{.Agda}, or of the form `g (f z)`{.Agda} with `z`{.Agda} in `C`{.Agda}. The target is itself a truncation, so eliminating into it is unproblematic although the case analysis on the length is genuine data.
+**Lemma** (`C-view`{.Agda}) Closure under `λ a → g (f a)`{.Agda} says that membership in `C`{.Agda} propagates forward. To route elements through the map built below, we also need a look one step backward: an element of `C`{.Agda} is either outside the image of `g`{.Agda}, or of the form `g (f z)`{.Agda} with `z`{.Agda} in `C`{.Agda}. The target is itself a double negation, so a chain and its length may be used while refuting a refutation of the target, although the case analysis on the length is genuine data.
 <!--zh-->
-**引理** (`C-view`{.Agda}) 对 `λ a → g (f a)`{.Agda} 封闭，说明属于 `C`{.Agda} 向前传播。为了让元素经过下面构造的映射，我们还需要向后看一步：`C`{.Agda} 的元素要么在 `g`{.Agda} 的像之外，要么形如 `g (f z)`{.Agda}，其中 `z`{.Agda} 属于 `C`{.Agda}。目标本身是截断，所以消去到其中没有问题，尽管对长度的分情形是真正的数据。
+**引理** (`C-view`{.Agda}) 对 `λ a → g (f a)`{.Agda} 封闭，说明属于 `C`{.Agda} 向前传播。为了让元素经过下面构造的映射，我们还需要向后看一步：`C`{.Agda} 的元素要么在 `g`{.Agda} 的像之外，要么形如 `g (f z)`{.Agda}，其中 `z`{.Agda} 属于 `C`{.Agda}。目标本身是双重否定，所以在反驳目标的反驳时可以使用一条链及其长度，尽管对长度的分情形是真正的数据。
 <!--ja-->
-**補題** (`C-view`{.Agda}) `λ a → g (f a)`{.Agda} について閉じていることは、`C`{.Agda} への帰属が前向きに伝わることを述べる。後で作る写像に要素を通すには、一歩後ろも見る必要がある。`C`{.Agda} の要素は、`g`{.Agda} の像の外にあるか、`z`{.Agda} が `C`{.Agda} に属する `g (f z)`{.Agda} の形をしているかのどちらかである。目標自身が切り詰めなので、そこへの除去に問題はなく、長さについての場合分けが真のデータであってもよい。
+**補題** (`C-view`{.Agda}) `λ a → g (f a)`{.Agda} について閉じていることは、`C`{.Agda} への帰属が前向きに伝わることを述べる。後で作る写像に要素を通すには、一歩後ろも見る必要がある。`C`{.Agda} の要素は、`g`{.Agda} の像の外にあるか、`z`{.Agda} が `C`{.Agda} に属する `g (f z)`{.Agda} の形をしているかのどちらかである。目標自身が二重否定なので、目標の反駁を反駁する間は鎖とその長さを使ってよく、長さについての場合分けが真のデータであってもよい。
 <!--/-->
 
 ```agda
-  C-view : {x : A} → ⟨ C x ⟩ → ∥ (⟨ C₀ x ⟩ ⊎ (Σ[ z ∶ A ] ((g (f z) ≡ x) × ⟨ C z ⟩))) ∥₁
+  C-view : {x : A} → ⟨ C x ⟩ → isIrrefutable (⟨ C₀ x ⟩ ⊎ (Σ[ z ∶ A ] ((g (f z) ≡ x) × ⟨ C z ⟩)))
 ```
 
 <!--en-->
-**Proof** The target is a truncation, so `rec₁`{.Agda} eliminates the truncated length. The helper `go`{.Agda} splits on the recorded length.
+**Proof** The hypothesis and the target are double negations, so a refutation `k`{.Agda} of the target is refuted under an assumed chain with its length. The helper `go`{.Agda} splits on the recorded length.
 <!--zh-->
-**证明** 目标是截断，所以 `rec₁`{.Agda} 消去被截断的长度。辅助函数 `go`{.Agda} 对记录的长度分情形。
+**证明** 假设与目标都是双重否定，所以在假定一条带长度的链之下反驳目标的反驳 `k`{.Agda}。辅助函数 `go`{.Agda} 对记录的长度分情形。
 <!--ja-->
-**証明** 目標は切り詰めなので、`rec₁`{.Agda} が切り詰められた長さを除去する。補助関数 `go`{.Agda} は、記録された長さで場合分けする。
+**証明** 仮定も目標も二重否定なので、長さ付きの鎖を仮定したうえで目標の反駁 `k`{.Agda} を反駁する。補助関数 `go`{.Agda} は、記録された長さで場合分けする。
 <!--/-->
 
 ```agda
-  C-view {x} = rec₁ squash₁ go
+  C-view {x} c k = c λ t → go t k
     where
-    go : Σ[ n ∶ ℕ ] ⟨ Cₙ n x ⟩ → ∥ (⟨ C₀ x ⟩ ⊎ (Σ[ z ∶ A ] ((g (f z) ≡ x) × ⟨ C z ⟩))) ∥₁
+    go : Σ[ n ∶ ℕ ] ⟨ Cₙ n x ⟩ → isIrrefutable (⟨ C₀ x ⟩ ⊎ (Σ[ z ∶ A ] ((g (f z) ≡ x) × ⟨ C z ⟩)))
 ```
 
 <!--en-->
@@ -267,20 +268,20 @@ At length zero, the chain asserts that `x`{.Agda} is outside the image of `g`{.A
 <!--/-->
 
 ```agda
-    go (zero , c0) = ∣ inl c0 ∣₁
+    go (zero , c0) k = k (inl c0)
 ```
 
 <!--en-->
-At length `suc n`{.Agda}, the stored witness is a triple with `g y ≡ x`{.Agda}, `f z ≡ y`{.Agda} and a chain of length `n`{.Agda} for `z`{.Agda}. Composing the two paths through `g`{.Agda} gives `g (f z) ≡ x`{.Agda}, and `c-in`{.Agda} includes the shorter chain. The right alternative is the pair of `z`{.Agda}, that path and that proof, inside the truncation.
+At length `suc n`{.Agda}, the stored witness is a triple with `g y ≡ x`{.Agda}, `f z ≡ y`{.Agda} and a chain of length `n`{.Agda} for `z`{.Agda}. Composing the two paths through `g`{.Agda} gives `g (f z) ≡ x`{.Agda}, and `c-in`{.Agda} includes the shorter chain. The right alternative is the pair of `z`{.Agda}, that path and that proof, which refutes `k`{.Agda} under every stored triple.
 <!--zh-->
-长度为 `suc n`{.Agda} 时，所存的见证是一个三元组，含有 `g y ≡ x`{.Agda}、`f z ≡ y`{.Agda} 以及 `z`{.Agda} 的长度为 `n`{.Agda} 的链。经 `g`{.Agda} 复合两条路径，得到 `g (f z) ≡ x`{.Agda}，而 `c-in`{.Agda} 把较短的链并入 `C`{.Agda}。右边的选项就是 `z`{.Agda}、这条路径和这个证明构成的序对，放在截断之内。
+长度为 `suc n`{.Agda} 时，所存的见证是一个三元组，含有 `g y ≡ x`{.Agda}、`f z ≡ y`{.Agda} 以及 `z`{.Agda} 的长度为 `n`{.Agda} 的链。经 `g`{.Agda} 复合两条路径，得到 `g (f z) ≡ x`{.Agda}，而 `c-in`{.Agda} 把较短的链并入 `C`{.Agda}。右边的选项就是 `z`{.Agda}、这条路径和这个证明构成的序对，它在每个所存的三元组之下反驳 `k`{.Agda}。
 <!--ja-->
-長さが `suc n`{.Agda} のとき、保存された証人は、`g y ≡ x`{.Agda}、`f z ≡ y`{.Agda}、そして `z`{.Agda} の長さ `n`{.Agda} の鎖からなる三つ組である。二つのパスを `g`{.Agda} を通して合成すると `g (f z) ≡ x`{.Agda} になり、`c-in`{.Agda} がより短い鎖を取り込む。右の選択肢は、`z`{.Agda}、そのパス、その証明の対であり、切り詰めの中に置かれる。
+長さが `suc n`{.Agda} のとき、保存された証人は、`g y ≡ x`{.Agda}、`f z ≡ y`{.Agda}、そして `z`{.Agda} の長さ `n`{.Agda} の鎖からなる三つ組である。二つのパスを `g`{.Agda} を通して合成すると `g (f z) ≡ x`{.Agda} になり、`c-in`{.Agda} がより短い鎖を取り込む。右の選択肢は、`z`{.Agda}、そのパス、その証明の対であり、保存されたどの三つ組のもとでも `k`{.Agda} を反駁する。
 <!--/-->
 
 ```agda
-    go (suc n , cs) = map₁ inr (map₁ (λ { (y , z , gy , fz , cz) →
-        z , ((cong g fz ∙ gy) , c-in {x = z} {n = n} cz) }) cs)
+    go (suc n , cs) k = cs λ { (y , z , gy , fz , cz) →
+        k (inr (z , ((cong g fz ∙ gy) , c-in {x = z} {n = n} cz))) }
 ```
 
 <!--en-->
@@ -292,7 +293,7 @@ At length `suc n`{.Agda}, the stored witness is a triple with `g y ≡ x`{.Agda}
 <!--/-->
 
 ```agda
-  notC→imG : {x : A} → ⟨ ¬ C x ⟩ → ⟨ imG x ⟩
+  notC→imG : {x : A} → (⟨ C x ⟩ → ⊥₀) → ⟨ imG x ⟩
   notC→imG {x} nC = nullImG x (imG x) (λ nI → nC (c-in {n = zero} nI)) (λ i → i)
 ```
 
@@ -314,10 +315,10 @@ At length `suc n`{.Agda}, the stored witness is a triple with `g y ≡ x`{.Agda}
 <!--/-->
 
 ```agda
-  ginv : {x : A} → ⟨ ¬ C x ⟩ → B
+  ginv : {x : A} → (⟨ C x ⟩ → ⊥₀) → B
   ginv nC = notC→imG nC .fst
 
-  ginv-spec : {x : A} (nC : ⟨ ¬ C x ⟩) → g (ginv nC) ≡ x
+  ginv-spec : {x : A} (nC : ⟨ C x ⟩ → ⊥₀) → g (ginv nC) ≡ x
   ginv-spec nC = notC→imG nC .snd
 ```
 
@@ -330,7 +331,7 @@ At length `suc n`{.Agda}, the stored witness is a triple with `g y ≡ x`{.Agda}
 <!--/-->
 
 ```agda
-  h : (x : A) → ⟨ C x ⟩ ⊎ ⟨ ¬ C x ⟩ → B
+  h : (x : A) → ⟨ C x ⟩ ⊎ (⟨ C x ⟩ → ⊥₀) → B
   h x (inl _) = f x
   h x (inr nC) = ginv nC
 ```
@@ -344,7 +345,7 @@ At length `suc n`{.Agda}, the stored witness is a triple with `g y ≡ x`{.Agda}
 <!--/-->
 
 ```agda
-  h-inj : (x x' : A) (dx : ⟨ C x ⟩ ⊎ ⟨ ¬ C x ⟩) (dx' : ⟨ C x' ⟩ ⊎ ⟨ ¬ C x' ⟩)
+  h-inj : (x x' : A) (dx : ⟨ C x ⟩ ⊎ (⟨ C x ⟩ → ⊥₀)) (dx' : ⟨ C x' ⟩ ⊎ (⟨ C x' ⟩ → ⊥₀))
         → h x dx ≡ h x' dx' → x ≡ x'
 ```
 
@@ -399,16 +400,16 @@ When both are outside `C`{.Agda}, `h`{.Agda} is `ginv`{.Agda} on both sides and 
 ```
 
 <!--en-->
-**Lemma** (`h-surj`{.Agda}) Surjectivity relative to a decision is stated for each `y`{.Agda} in `B`{.Agda}, with the decision taken on the element `g y`{.Agda} of `A`{.Agda}. The conclusion is a truncated existential of an element and a decision with `h x dx ≡ y`{.Agda}.
+**Lemma** (`h-surj`{.Agda}) Surjectivity relative to a decision is stated for each `y`{.Agda} in `B`{.Agda}, with the decision taken on the element `g y`{.Agda} of `A`{.Agda}. The conclusion is the double negation of the existence of an element and a decision with `h x dx ≡ y`{.Agda}.
 <!--zh-->
-**引理** (`h-surj`{.Agda}) 相对于判定的满射性对 `B`{.Agda} 中每个 `y`{.Agda} 陈述，判定取在 `A`{.Agda} 的元素 `g y`{.Agda} 上。结论是一个元素与一个判定的被截断的存在量化，满足 `h x dx ≡ y`{.Agda}。
+**引理** (`h-surj`{.Agda}) 相对于判定的满射性对 `B`{.Agda} 中每个 `y`{.Agda} 陈述，判定取在 `A`{.Agda} 的元素 `g y`{.Agda} 上。结论是「存在一个元素与一个判定，满足 `h x dx ≡ y`{.Agda}」的双重否定。
 <!--ja-->
-**補題** (`h-surj`{.Agda}) 判定に相対的な全射性は、`B`{.Agda} の各 `y`{.Agda} について、`A`{.Agda} の要素 `g y`{.Agda} に対する判定をとって述べられる。結論は、`h x dx ≡ y`{.Agda} をみたす要素と判定の、切り詰められた存在量化である。
+**補題** (`h-surj`{.Agda}) 判定に相対的な全射性は、`B`{.Agda} の各 `y`{.Agda} について、`A`{.Agda} の要素 `g y`{.Agda} に対する判定をとって述べられる。結論は、`h x dx ≡ y`{.Agda} をみたす要素と判定が存在することの二重否定である。
 <!--/-->
 
 ```agda
-  h-surj : (y : B) (d : ⟨ C (g y) ⟩ ⊎ ⟨ ¬ C (g y) ⟩)
-         → ∥ Σ[ x ∶ A ] Σ[ dx ∶ ⟨ C x ⟩ ⊎ ⟨ ¬ C x ⟩ ] (h x dx ≡ y) ∥₁
+  h-surj : (y : B) (d : ⟨ C (g y) ⟩ ⊎ (⟨ C (g y) ⟩ → ⊥₀))
+         → isIrrefutable (Σ[ x ∶ A ] Σ[ dx ∶ ⟨ C x ⟩ ⊎ (⟨ C x ⟩ → ⊥₀) ] (h x dx ≡ y))
 ```
 
 <!--en-->
@@ -420,7 +421,7 @@ When both are outside `C`{.Agda}, `h`{.Agda} is `ginv`{.Agda} on both sides and 
 <!--/-->
 
 ```agda
-  h-surj y (inr nCgy) = ∣ g y , inr nCgy , gi (ginv nCgy) y (ginv-spec nCgy) ∣₁
+  h-surj y (inr nCgy) k = k (g y , inr nCgy , gi (ginv nCgy) y (ginv-spec nCgy))
 ```
 
 <!--en-->
@@ -432,9 +433,8 @@ If `g y`{.Agda} is in `C`{.Agda}, then `C-view`{.Agda} decomposes this membershi
 <!--/-->
 
 ```agda
-  h-surj y (inl cgy) = rec₁ squash₁
-    (λ { (inl c0) → ⊥₀-rec (c0 (y , refl)) ; (inr (z , gfy , cz)) → ∣ z , inl cz , gi (f z) y gfy ∣₁ })
-    (C-view {x = g y} cgy)
+  h-surj y (inl cgy) k = C-view {x = g y} cgy
+    (λ { (inl c0) → c0 (y , refl) ; (inr (z , gfy , cz)) → k (z , inl cz , gi (f z) y gfy) })
 ```
 
 <!--en-->
@@ -459,7 +459,7 @@ If `g y`{.Agda} is in `C`{.Agda}, then `C-view`{.Agda} decomposes this membershi
 <!--/-->
 
 ```agda
-  ĥ≡h : (x : A) (dx : ⟨ C x ⟩ ⊎ ⟨ ¬ C x ⟩) → ĥ x ≡ h x dx
+  ĥ≡h : (x : A) (dx : ⟨ C x ⟩ ⊎ (⟨ C x ⟩ → ⊥₀)) → ĥ x ≡ h x dx
   ĥ≡h x (inl c) = caseSheaf-yes (C x) sB (λ _ → f x) ginv c
   ĥ≡h x (inr n) = caseSheaf-no (C x) sB (λ _ → f x) ginv n
 ```
@@ -542,16 +542,16 @@ The equation to be proved lives in `A`{.Agda}, a set and a sheaf. Its propositio
 ```
 
 <!--en-->
-**Proof** The decision of `C (g y)`{.Agda} is again available in the sheaf existential, and `bind♯`{.Agda} extracts it. Then `h-surj`{.Agda} gives a truncated triple, and the sheaf existential is a proposition by `squash♯`{.Agda}, so the truncation can be eliminated into it. The equation `ĥ≡h`{.Agda} replaces the value of `h`{.Agda} by that of `ĥ`{.Agda}.
+**Proof** The decision of `C (g y)`{.Agda} is again available in the sheaf existential, and `bind♯`{.Agda} extracts it. Then `h-surj`{.Agda} gives the double negation of a triple, a type at level `ℓ`{.Agda}, so `¬¬→∥∥♯₀`{.Agda} turns it into a sheaf existential. The equation `ĥ≡h`{.Agda} replaces the value of `h`{.Agda} by that of `ĥ`{.Agda}, applied to the witness by `map♯`{.Agda}.
 <!--zh-->
-**证明** `C (g y)`{.Agda} 的判定在层化存在量化中同样可得，`bind♯`{.Agda} 把它取出。然后 `h-surj`{.Agda} 给出一个被截断的三元组，而层化存在量化由 `squash♯`{.Agda} 是命题，所以可以把截断消去到其中。等式 `ĥ≡h`{.Agda} 把 `h`{.Agda} 的值换成 `ĥ`{.Agda} 的值。
+**证明** `C (g y)`{.Agda} 的判定在层化存在量化中同样可得，`bind♯`{.Agda} 把它取出。然后 `h-surj`{.Agda} 给出一个三元组的双重否定，其类型位于等级 `ℓ`{.Agda}，所以 `¬¬→∥∥♯₀`{.Agda} 把它变成层化存在量化。等式 `ĥ≡h`{.Agda} 把 `h`{.Agda} 的值换成 `ĥ`{.Agda} 的值，并由 `map♯`{.Agda} 作用于见证。
 <!--ja-->
-**証明** `C (g y)`{.Agda} の判定は、ここでも層化存在量化の中で得られ、`bind♯`{.Agda} がそれを取り出す。そのうえで `h-surj`{.Agda} が切り詰められた三つ組を与え、層化存在量化は `squash♯`{.Agda} により命題なので、切り詰めをその中へ除去できる。等式 `ĥ≡h`{.Agda} が `h`{.Agda} の値を `ĥ`{.Agda} の値に取り替える。
+**証明** `C (g y)`{.Agda} の判定は、ここでも層化存在量化の中で得られ、`bind♯`{.Agda} がそれを取り出す。そのうえで `h-surj`{.Agda} が三つ組の二重否定を与える。その型はレベル `ℓ`{.Agda} にあるので、`¬¬→∥∥♯₀`{.Agda} がそれを層化存在量化に変える。等式 `ĥ≡h`{.Agda} が `h`{.Agda} の値を `ĥ`{.Agda} の値に取り替え、`map♯`{.Agda} がそれを証人に適用する。
 <!--/-->
 
 ```agda
   ĥ-surj y = bind♯ (irrefutable♯ (decProp (C (g y))) (irrefutableDec (C (g y))) ∣_∣♯) λ d →
-    rec₁ squash♯ (λ t → ∣ t .fst , ĥ≡h (t .fst) (t .snd .fst) ∙ t .snd .snd ∣♯) (h-surj y d)
+    map♯ (λ t → t .fst , ĥ≡h (t .fst) (t .snd .fst) ∙ t .snd .snd) (¬¬→∥∥♯₀ (h-surj y d))
 ```
 
 </div>
@@ -616,19 +616,19 @@ cantor-bernstein a b f fi g gi = M.ĥ , (M.ĥ-inj , M.ĥ-surj)
 
 The theorem above fixes the member types of `V♯`{.Agda}. A more reusable form keeps the setting abstract: a carrier `C`{.Agda} of codes, an assignment `P`{.Agda} of a small type to each code, and a relation `R a b`{.Agda} saying that `a`{.Agda} codes an injection from `P a`{.Agda} to `P b`{.Agda}. What ties the abstraction to the construction is the readback `read`{.Agda}: from an inhabitant of `R a b`{.Agda} it extracts an actual function together with its injectivity proof.
 
-The parameters spell out the strength required. The carrier `C`{.Agda} lives at its own level `ℓ₁`{.Agda} and the relation `R`{.Agda} at `ℓ₂`{.Agda}, so codes and their relations need not be small. What must be small is each `P a`{.Agda}, which lives at the level `ℓ`{.Agda} and is assumed to be a set and a sheaf there. Nothing about `R`{.Agda} is assumed beyond the readback, so the extracted injection is honest data, not a truncated existence.
+The parameters spell out the strength required. The carrier `C`{.Agda} lives at its own level `ℓ₁`{.Agda} and the relation `R`{.Agda} at `ℓ₂`{.Agda}, so codes and their relations need not be small. What must be small is each `P a`{.Agda}, which lives at the level `ℓ`{.Agda} and is assumed to be a set and a sheaf there. Nothing about `R`{.Agda} is assumed beyond the readback, so the extracted injection is data, not a statement of existence.
 <!--zh-->
 ## 互相的单射
 
 上面的定理固定了 `V♯`{.Agda} 的成员类型。更便于重用的形式让情形保持抽象：一个编码的载体 `C`{.Agda}，一个给每个编码指派小类型的 `P`{.Agda}，以及一个关系 `R a b`{.Agda}，它说 `a`{.Agda} 编码一个从 `P a`{.Agda} 到 `P b`{.Agda} 的单射。把抽象与构造联系起来的是读回 `read`{.Agda}：从 `R a b`{.Agda} 的一个居留者取出一个实际的函数及其单射性证明。
 
-参数明确了所需的强度。载体 `C`{.Agda} 住在自己的等级 `ℓ₁`{.Agda}，关系 `R`{.Agda} 住在 `ℓ₂`{.Agda}，所以编码和它们的关系不必是小的。必须是小的是每个 `P a`{.Agda}，它住在等级 `ℓ`{.Agda}，并假设在那里是集合也是[层]{.term-ref #sheaf}。除读回之外，对 `R`{.Agda} 不作任何假设，所以取出的单射是真正的数据，而不是被截断的存在。
+参数明确了所需的强度。载体 `C`{.Agda} 住在自己的等级 `ℓ₁`{.Agda}，关系 `R`{.Agda} 住在 `ℓ₂`{.Agda}，所以编码和它们的关系不必是小的。必须是小的是每个 `P a`{.Agda}，它住在等级 `ℓ`{.Agda}，并假设在那里是集合也是[层]{.term-ref #sheaf}。除读回之外，对 `R`{.Agda} 不作任何假设，所以取出的单射是真正的数据，而不是存在陈述。
 <!--ja-->
 ## 相互の単射
 
 上の定理は `V♯`{.Agda} の要素の型を固定している。より再利用しやすい形は、設定を抽象的に保つ。符号の台 `C`{.Agda}、各符号に小さな型を割り当てる `P`{.Agda}、そして `a`{.Agda} が `P a`{.Agda} から `P b`{.Agda} への単射を符号化することを述べる関係 `R a b`{.Agda} である。抽象を構成に結びつけるのは読み戻し `read`{.Agda} であり、`R a b`{.Agda} の住人から実際の関数とその単射性の証明を取り出す。
 
-引数は必要な強さをはっきり示す。台 `C`{.Agda} は自分のレベル `ℓ₁`{.Agda} に、関係 `R`{.Agda} は `ℓ₂`{.Agda} に住むので、符号とその関係は小さくなくてよい。小さくなければならないのは各 `P a`{.Agda} で、それはレベル `ℓ`{.Agda} に住み、そこで集合であり層であると仮定される。読み戻し以外に `R`{.Agda} について何も仮定しないので、取り出される単射は本物のデータであり、切り詰められた存在ではない。
+引数は必要な強さをはっきり示す。台 `C`{.Agda} は自分のレベル `ℓ₁`{.Agda} に、関係 `R`{.Agda} は `ℓ₂`{.Agda} に住むので、符号とその関係は小さくなくてよい。小さくなければならないのは各 `P a`{.Agda} で、それはレベル `ℓ`{.Agda} に住み、そこで集合であり層であると仮定される。読み戻し以外に `R`{.Agda} について何も仮定しないので、取り出される単射は本物のデータであり、存在の主張ではない。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -644,11 +644,11 @@ module MutualInj {ℓ₁ ℓ₂ : Level} (C : Type ℓ₁) (P : C → Type ℓ)
 <div class="submodule-fold-content">
 
 <!--en-->
-**Theorem** (`mutual→bijection`{.Agda}) The first entry point takes the two coded injections as explicit arguments. From a forward code in `R a b`{.Agda} and a backward code in `R b a`{.Agda}, it returns the bijection between `P a`{.Agda} and `P b`{.Agda} as a triple, in the shape of the preceding theorem. The statement quantifies over inhabitants of the relation, not over their truncation, so the codes are available as data throughout.
+**Theorem** (`mutual→bijection`{.Agda}) The theorem takes the two coded injections as explicit arguments. From a forward code in `R a b`{.Agda} and a backward code in `R b a`{.Agda}, it returns the bijection between `P a`{.Agda} and `P b`{.Agda} as a triple, in the shape of the preceding theorem. The statement quantifies over inhabitants of the relation, so the codes are available as data throughout.
 <!--zh-->
-**定理** (`mutual→bijection`{.Agda}) 第一个入口把两个编码单射作为显式参数。由 `R a b`{.Agda} 中的一个正向编码和 `R b a`{.Agda} 中的一个反向编码，它以上一个定理的形状，返回 `P a`{.Agda} 与 `P b`{.Agda} 之间的双射三元组。这个陈述是对关系的居留者量化，而不是对它们的截断量化，所以编码始终可作为数据使用。
+**定理** (`mutual→bijection`{.Agda}) 这个定理把两个编码单射作为显式参数。由 `R a b`{.Agda} 中的一个正向编码和 `R b a`{.Agda} 中的一个反向编码，它以上一个定理的形状，返回 `P a`{.Agda} 与 `P b`{.Agda} 之间的双射三元组。这个陈述是对关系的居留者量化，所以编码始终可作为数据使用。
 <!--ja-->
-**定理** (`mutual→bijection`{.Agda}) 第一の入口は、二つの符号化された単射を明示的な引数としてとる。`R a b`{.Agda} の順方向の符号と `R b a`{.Agda} の逆方向の符号から、直前の定理と同じ形で、`P a`{.Agda} と `P b`{.Agda} の間の全単射を三つ組として返す。主張は関係の住人に対して量化されており、その切り詰めに対してではないので、符号は終始データとして使える。
+**定理** (`mutual→bijection`{.Agda}) この定理は、二つの符号化された単射を明示的な引数としてとる。`R a b`{.Agda} の順方向の符号と `R b a`{.Agda} の逆方向の符号から、直前の定理と同じ形で、`P a`{.Agda} と `P b`{.Agda} の間の全単射を三つ組として返す。主張は関係の住人に対して量化されているので、符号は終始データとして使える。
 <!--/-->
 
 ```agda
@@ -674,48 +674,19 @@ module MutualInj {ℓ₁ ℓ₂ : Level} (C : Type ℓ₁) (P : C → Type ℓ)
       (read b a bwd .fst) (read b a bwd .snd)
 ```
 
-<!--en-->
-**Theorem** (`∃bijection`{.Agda}) The second entry point weakens the input to mere existence: instead of codes, it receives truncated statements that such codes exist. The conclusion is weakened accordingly. The bijection statement itself is truncated, and surjectivity was already a sheaf existential inside it. So the final type asserts that a bijection merely exists, not that any particular one can be named. The weakening is irreversible, since a truncated input can be eliminated only into a proposition.
-<!--zh-->
-**定理** (`∃bijection`{.Agda}) 第二个入口把输入减弱为仅仅存在：它接收的不是编码，而是「这样的编码存在」的被截断陈述。结论也相应减弱。双射陈述本身被截断，而满射性在其内部原本就是层化存在量化。所以最终类型断言的是双射仅仅存在，而不是能指出某个具体的双射。这种减弱是不可逆的，因为被截断的输入只能消去到命题中。
-<!--ja-->
-**定理** (`∃bijection`{.Agda}) 第二の入口は入力を単なる存在に弱める。符号ではなく、そのような符号が存在するという切り詰められた主張を受け取る。結論もそれに応じて弱まる。全単射の主張自体が切り詰められ、全射性はその内部ですでに層化存在量化だった。したがって最終的な型が主張するのは全単射が単に存在することであり、特定のものを名指せることではない。この弱化は不可逆である。切り詰められた入力は命題へしか除去できないからである。
-<!--/-->
-
-```agda
-  ∃bijection : (a b : C) → ∥ R a b ∥₁ → ∥ R b a ∥₁
-    → ∥ Σ[ h ∶ (P a → P b) ]
-        (((x y : P a) → h x ≡ h y → x ≡ y)
-      × ((y : P b) → ∥ Σ[ x ∶ P a ] (h x ≡ y) ∥♯[ ℓ ])) ∥₁
-```
-
-<!--en-->
-**Proof** The proof nests two eliminations of truncations. Eliminating the forward statement yields a code, and eliminating the backward statement yields another. The target of the inner elimination is the truncation of the whole bijection statement, which is a proposition, so producing the explicit triple with `mutual→bijection`{.Agda} and injecting it into the truncation is legitimate. The order of the two eliminations does not matter, since both targets are propositions.
-<!--zh-->
-**证明** 证明嵌套了两次截断的消去。消去正向陈述得到一个编码，消去反向陈述得到另一个。内层消去的目标是整个双射陈述的截断，它是命题，所以用 `mutual→bijection`{.Agda} 产生显式的三元组并把它注入截断是合法的。两次消去的先后无关紧要，因为两个目标都是命题。
-<!--ja-->
-**証明** 証明は切り詰めの除去を二重に入れ子にする。順方向の主張を除去すると符号が一つ得られ、逆方向の主張を除去するともう一つ得られる。内側の除去の目標は全単射の主張全体の切り詰めであり、それは命題なので、`mutual→bijection`{.Agda} で明示的な三つ組を作ってそれを切り詰めへ入れることは正当である。二つの除去の順序は問題にならない。どちらの目標も命題だからである。
-<!--/-->
-
-```agda
-  ∃bijection a b fwd bwd = rec₁ squash₁
-    (λ w → rec₁ squash₁ (λ w' → ∣ mutual→bijection a b w w' ∣₁) bwd)
-    fwd
-```
-
 </div>
 </details>
 
 <!--en-->
 ## Recap
 
-The chapter proves the Cantor–Schröder–Bernstein theorem for sheaves. Under injections in both directions, the module `Bernstein`{.Agda} sorts the elements of `A`{.Agda} by the class `C`{.Agda}, built from the chains `Cₙ`{.Agda} that start outside the image `imG`{.Agda}, and shows that the class is closed under `λ a → g (f a)`{.Agda} (`gf-closed`{.Agda}) and viewed one step back (`C-view`{.Agda}). The two classical uses of excluded middle are replaced by tools of the logic of sheaves: the stability of the null proposition `imG`{.Agda} gives preimages outside `C`{.Agda} (`notC→imG`{.Agda}, `ginv`{.Agda}), and the gluing of a case distinction in a sheaf (`caseSheaf`{.Agda}) turns the decision-relative map `h`{.Agda} into the single map `ĥ`{.Agda}, which is injective (`ĥ-inj`{.Agda}) and surjective in the sense of the sheaf existential (`ĥ-surj`{.Agda}). The theorem `cantor-bernstein`{.Agda} instantiates this at the presentations of two sets of `V♯`{.Agda}, and `MutualInj`{.Agda} packages it for any family of presented types, with mutual coded injections as data (`mutual→bijection`{.Agda}) or merely (`∃bijection`{.Agda}).
+The chapter proves the Cantor–Schröder–Bernstein theorem for sheaves. Under injections in both directions, the module `Bernstein`{.Agda} sorts the elements of `A`{.Agda} by the class `C`{.Agda}, built from the chains `Cₙ`{.Agda} that start outside the image `imG`{.Agda}, and shows that the class is closed under `λ a → g (f a)`{.Agda} (`gf-closed`{.Agda}) and viewed one step back (`C-view`{.Agda}). The two classical uses of excluded middle are replaced by tools of the logic of sheaves: the stability of the null proposition `imG`{.Agda} gives preimages outside `C`{.Agda} (`notC→imG`{.Agda}, `ginv`{.Agda}), and the gluing of a case distinction in a sheaf (`caseSheaf`{.Agda}) turns the decision-relative map `h`{.Agda} into the single map `ĥ`{.Agda}, which is injective (`ĥ-inj`{.Agda}) and surjective in the sense of the sheaf existential (`ĥ-surj`{.Agda}). The theorem `cantor-bernstein`{.Agda} instantiates this at the presentations of two sets of `V♯`{.Agda}, and `MutualInj`{.Agda} packages it for any family of presented types, with mutual coded injections as data (`mutual→bijection`{.Agda}).
 <!--zh-->
 ## 小结
 
-本章对[层]{.term-ref #sheaf}证明 Cantor–Schröder–Bernstein 定理。在两个方向都有单射的条件下，模块 `Bernstein`{.Agda} 按类 `C`{.Agda} 对 `A`{.Agda} 的元素分类，这个类由从像 `imG`{.Agda} 之外开始的链 `Cₙ`{.Agda} 构成，并证明它对 `λ a → g (f a)`{.Agda} 封闭 (`gf-closed`{.Agda})，且可向后看一步 (`C-view`{.Agda})。排中律的两处经典用法被[层]{.term-ref #sheaf}的逻辑的工具所取代：零化命题 `imG`{.Agda} 的稳定性给出 `C`{.Agda} 之外的原像 (`notC→imG`{.Agda}、`ginv`{.Agda})，[层]{.term-ref #sheaf}中分情形的粘合 (`caseSheaf`{.Agda}) 把相对于判定的映射 `h`{.Agda} 变成单个映射 `ĥ`{.Agda}，它是单射 (`ĥ-inj`{.Agda})，并在层化存在量化的意义下是满射 (`ĥ-surj`{.Agda})。定理 `cantor-bernstein`{.Agda} 把这一切实例化到 `V♯`{.Agda} 中两个集合的呈现上，而 `MutualInj`{.Agda} 把它打包，适用于任何由呈现给出的类型族，互相的编码单射可以作为数据 (`mutual→bijection`{.Agda})，也可以只是存在 (`∃bijection`{.Agda})。
+本章对[层]{.term-ref #sheaf}证明 Cantor–Schröder–Bernstein 定理。在两个方向都有单射的条件下，模块 `Bernstein`{.Agda} 按类 `C`{.Agda} 对 `A`{.Agda} 的元素分类，这个类由从像 `imG`{.Agda} 之外开始的链 `Cₙ`{.Agda} 构成，并证明它对 `λ a → g (f a)`{.Agda} 封闭 (`gf-closed`{.Agda})，且可向后看一步 (`C-view`{.Agda})。排中律的两处经典用法被[层]{.term-ref #sheaf}的逻辑的工具所取代：零化命题 `imG`{.Agda} 的稳定性给出 `C`{.Agda} 之外的原像 (`notC→imG`{.Agda}、`ginv`{.Agda})，[层]{.term-ref #sheaf}中分情形的粘合 (`caseSheaf`{.Agda}) 把相对于判定的映射 `h`{.Agda} 变成单个映射 `ĥ`{.Agda}，它是单射 (`ĥ-inj`{.Agda})，并在层化存在量化的意义下是满射 (`ĥ-surj`{.Agda})。定理 `cantor-bernstein`{.Agda} 把这一切实例化到 `V♯`{.Agda} 中两个集合的呈现上，而 `MutualInj`{.Agda} 把它打包，适用于任何由呈现给出的类型族，互相的编码单射作为数据给出 (`mutual→bijection`{.Agda})。
 <!--ja-->
 ## まとめ
 
-本章は層に対して Cantor–Schröder–Bernstein の定理を証明する。両方向に単射があるとき、モジュール `Bernstein`{.Agda} は像 `imG`{.Agda} の外から始まる鎖 `Cₙ`{.Agda} から作られる類 `C`{.Agda} によって `A`{.Agda} の要素を分け、この類が `λ a → g (f a)`{.Agda} について閉じていること (`gf-closed`{.Agda}) と、一歩後ろを見られること (`C-view`{.Agda}) を示す。排中律の二つの古典的な使い方は、層の論理の道具に置き換えられる。零化命題 `imG`{.Agda} の安定性が `C`{.Agda} の外の原像を与え (`notC→imG`{.Agda}、`ginv`{.Agda})、層の中での場合分けの貼り合わせ (`caseSheaf`{.Agda}) が判定に相対的な写像 `h`{.Agda} を単一の写像 `ĥ`{.Agda} に変える。それは単射であり (`ĥ-inj`{.Agda})、層化存在量化の意味で全射である (`ĥ-surj`{.Agda})。定理 `cantor-bernstein`{.Agda} はこれを `V♯`{.Agda} の二つの集合の提示で具体化し、`MutualInj`{.Agda} は提示で与えられる任意の型の族に対してまとめ、相互の符号化された単射をデータとして (`mutual→bijection`{.Agda})、あるいは単なる存在として (`∃bijection`{.Agda}) 扱う。
+本章は層に対して Cantor–Schröder–Bernstein の定理を証明する。両方向に単射があるとき、モジュール `Bernstein`{.Agda} は像 `imG`{.Agda} の外から始まる鎖 `Cₙ`{.Agda} から作られる類 `C`{.Agda} によって `A`{.Agda} の要素を分け、この類が `λ a → g (f a)`{.Agda} について閉じていること (`gf-closed`{.Agda}) と、一歩後ろを見られること (`C-view`{.Agda}) を示す。排中律の二つの古典的な使い方は、層の論理の道具に置き換えられる。零化命題 `imG`{.Agda} の安定性が `C`{.Agda} の外の原像を与え (`notC→imG`{.Agda}、`ginv`{.Agda})、層の中での場合分けの貼り合わせ (`caseSheaf`{.Agda}) が判定に相対的な写像 `h`{.Agda} を単一の写像 `ĥ`{.Agda} に変える。それは単射であり (`ĥ-inj`{.Agda})、層化存在量化の意味で全射である (`ĥ-surj`{.Agda})。定理 `cantor-bernstein`{.Agda} はこれを `V♯`{.Agda} の二つの集合の提示で具体化し、`MutualInj`{.Agda} は提示で与えられる任意の型の族に対してまとめ、相互の符号化された単射をデータとして扱う (`mutual→bijection`{.Agda})。
 <!--/-->

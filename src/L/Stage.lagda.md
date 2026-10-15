@@ -29,7 +29,7 @@ module L.Stage {ℓ : Level} (Ω♯r : Ω♯Resizing ℓ) where
 
 ```agda
 open import Base.DoubleNegationSheaf
-  using ( null¬; Ω♯⁺; ⟨_⟩♯; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; absurd♯; map♯; module Connectives )
+  using ( isIrrefutable; null¬; Ω♯⁺; ⟨_⟩♯; ∥_∥♯ₚ[_]; null∥∥♯; ∣_∣♯; absurd♯; map♯; module Connectives )
 open import Base.InternalClassical using ( hasSize; null→stableˢ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-small )
@@ -212,7 +212,7 @@ The sheaf existential `∃̃[∶]-syntax`{.Agda} is opened for the statement bel
 
 ```agda
   stable∃L A stab nn = map♯ (λ (z , _ , p , a) → (z , p) , a) (null→stableˢ X (∃∈-small (Lset α) B small) (null∥∥♯ _)
-    λ k → least .snd .snd .fst (rec₁ isProp⊥ λ (y , m , a) → k ∣ y .fst , m , y .snd , a ∣♯))
+    λ k → least .snd .snd .fst (λ (y , m , a) → k ∣ y .fst , m , y .snd , a ∣♯))
     where
 ```
 
@@ -225,10 +225,10 @@ The property `Here σ`{.Agda} is the double negation of `Some σ`{.Agda}: it say
 <!--/-->
 
 ```agda
-    Some : S → hProp (ℓ-suc ℓ)
-    Some σ = ∥ Σ[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] ((y .fst ∈ᵗ Lset σ) × ⟨ A y ⟩♯) ∥ₚ
+    Some : S → Type (ℓ-suc ℓ)
+    Some σ = Σ[ y ∶ Σ[ x ∶ S ] ⟨ isL x ⟩ ] ((y .fst ∈ᵗ Lset σ) × ⟨ A y ⟩♯)
     Here : S → Ω♯⁺ ℓ
-    Here σ = ¬ ¬ Some σ , null¬ ℓ (¬ Some σ)
+    Here σ = (isIrrefutable (Some σ) , isProp→ isProp⊥) , null¬ ℓ (Some σ → ⊥₀)
 ```
 
 <!--en-->
@@ -241,7 +241,7 @@ Some ordinal satisfies `Here`{.Agda} up to double negation. A witness `y`{.Agda}
 
 ```agda
     someStage : (Σ[ σ ∶ S ] (IsOrd σ × ⟨ Here σ ⟩♯) → ⊥₀) → ⊥₀
-    someStage k = nn λ t → absurd♯ (λ (y , a) → absurd♯ (λ (σ , o , m) → k (σ , o , λ j → j ∣ y , m , a ∣₁)) (y .snd)) t
+    someStage k = nn λ t → absurd♯ (λ (y , a) → absurd♯ (λ (σ , o , m) → k (σ , o , λ j → j (y , m , a))) (y .snd)) t
 ```
 
 <!--en-->

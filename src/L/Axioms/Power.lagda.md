@@ -333,7 +333,7 @@ Both classes are functions into the null propositions, so function extensionalit
 <!--/-->
 
 ```agda
-  Q≡ : (λ x → (x ∈ˢ LsetS (Bound.β a) (Bound.oβ a)) ∧̃ ((x ∷ []) ⊨̃ subFo a))
+  Q≡ : (λ x → (x ∈ˢ LsetS (Bound.β a) (Bound.oβ a)) ∧ ((x ∷ []) ⊨̃ subFo a))
      ≡ (λ x → x ⊆ˢ a)
   Q≡ = funExt (λ x → Ω♯⁺≡ (λ h → h .snd) (λ x⊆a → Bound.below a x x⊆a , x⊆a))
 ```

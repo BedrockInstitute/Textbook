@@ -52,15 +52,15 @@ open import L.Coding.Expressions {ℓ} Ω♯r using ( sh2 )
 <!--en-->
 ## Sets of the constructible universe
 
-Everything in this chapter takes place inside the constructible universe. Its structure `𝒮̃ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose conjunction `_∧̃_`{.Agda}, implication `_⇒̃_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
+Everything in this chapter takes place inside the constructible universe. Its structure `𝒮̃ʟ`{.Agda} has as elements the sets of the hierarchy together with a proof that they are constructible, so an element `z`{.Agda} of the carrier `S`{.Agda} has an underlying set `z .fst`{.Agda} in `V♯`{.Agda}, and membership is read through it. We write `x ∈ᵗ y`{.Agda} for the type of proofs of membership, and we reason in the logic of null propositions `Ω♯⁺ ℓ`{.Agda}, whose conjunction `_∧_`{.Agda}, implication `_⇒_`{.Agda} and quantifiers come from the module `Connectives`{.Agda}.
 <!--zh-->
 ## 可构造宇宙的集合
 
-本章的一切都发生在可构造宇宙之内。它的结构 `𝒮̃ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧̃_`{.Agda}、蕴涵 `_⇒̃_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
+本章的一切都发生在可构造宇宙之内。它的结构 `𝒮̃ʟ`{.Agda} 的元素是[层级]{.term-ref #hierarchy}中的集合连同「其可构造」的证明，所以载体 `S`{.Agda} 的元素 `z`{.Agda} 有[底层]{.gloss}集合 `z .fst`{.Agda} (属于 `V♯`{.Agda})，成员关系经由它来读取。我们用 `x ∈ᵗ y`{.Agda} 表示成员关系证明的类型，并在零化命题 `Ω♯⁺ ℓ`{.Agda} 的逻辑中推理，其合取 `_∧_`{.Agda}、蕴涵 `_⇒_`{.Agda} 与量词来自模块 `Connectives`{.Agda}。
 <!--ja-->
 ## 構成可能宇宙の集合
 
-本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮̃ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧̃_`{.Agda}、含意 `_⇒̃_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
+本章のすべては構成可能宇宙の内部で起こる。その構造 `𝒮̃ʟ`{.Agda} の要素は、階層の集合に構成可能であることの証明を添えたものである。したがって台 `S`{.Agda} の要素 `z`{.Agda} には `V♯`{.Agda} の中の基礎の集合 `z .fst`{.Agda} があり、所属はそれを通して読まれる。所属の証明の型を `x ∈ᵗ y`{.Agda} と書き、零化命題 `Ω♯⁺ ℓ`{.Agda} の論理の中で推論する。その連言 `_∧_`{.Agda}、含意 `_⇒_`{.Agda}、量化子はモジュール `Connectives`{.Agda} から来る。
 <!--/-->
 
 ```agda
@@ -176,7 +176,7 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 ```agda
   Recorded : V♯ → V♯ → Ω♯⁺ ℓ
   Recorded B z = ∃̃[ c ∶ S ] ((c .fst ∈ B)
-    ∧̃ (∃̃[ r ∶ S ] (PathΩ z (pr (c .fst) (r .fst)) ∧̃ Entry (c .fst) r)))
+    ∧ (∃̃[ r ∶ S ] (PathΩ z (pr (c .fst) (r .fst)) ∧ Entry (c .fst) r)))
 ```
 
 <!--en-->
@@ -189,8 +189,8 @@ A table over `B`{.Agda} should consist of exactly the pairs `pr c r`{.Agda} with
 
 ```agda
   TableSpec : V♯ → S → Ω♯⁺ ℓ
-  TableSpec B h = ∀̃[ z ∶ S ] (((z .fst ∈ h .fst) ⇒̃ Recorded B (z .fst))
-                            ∧̃ (Recorded B (z .fst) ⇒̃ (z .fst ∈ h .fst)))
+  TableSpec B h = ∀[ z ∶ S ] (((z .fst ∈ h .fst) ⇒ Recorded B (z .fst))
+                            ∧ (Recorded B (z .fst) ⇒ (z .fst ∈ h .fst)))
 ```
 
 <!--en-->
@@ -324,7 +324,7 @@ Let `h`{.Agda} be a table over `B`{.Agda}, with its specification `sp`{.Agda}. T
 ```agda
       inner : (c r d t : S) → d .fst ∈ᵗ B
             → pr (c .fst) (r .fst) ≡ pr (d .fst) (t .fst) → ⟨ Entry (d .fst) t ⟩♯
-            → ⟨ (c .fst ∈ B) ∧̃ Entry (c .fst) r ⟩♯
+            → ⟨ (c .fst ∈ B) ∧ Entry (c .fst) r ⟩♯
 ```
 
 <!--en-->
@@ -365,7 +365,7 @@ The equation of second components holds in the carrier, not only between the und
 
 ```agda
     table-read : (c r : S) → pr (c .fst) (r .fst) ∈ᵗ h .fst
-               → ⟨ (c .fst ∈ B) ∧̃ Entry (c .fst) r ⟩♯
+               → ⟨ (c .fst ∈ B) ∧ Entry (c .fst) r ⟩♯
 ```
 
 <!--en-->
@@ -378,7 +378,7 @@ The equation of second components holds in the carrier, not only between the und
 
 ```agda
     table-read c r p = recorded-elim B (pr (c .fst) (r .fst))
-      ((c .fst ∈ B) ∧̃ Entry (c .fst) r) (inner c r) (toRecorded c r p)
+      ((c .fst ∈ B) ∧ Entry (c .fst) r) (inner c r) (toRecorded c r p)
 ```
 
 <!--en-->
@@ -1228,7 +1228,7 @@ Replacement, `hasReplacementL`{.Agda}, gives the unique constructible set whose 
 <!--/-->
 
 ```agda
-        rep : isContr (SetOf (λ z → ∃̃[ c ∶ S ] (c ∈ˢ A) ∧̃ ((z ∷ c ∷ []) ⊨̃ φ)))
+        rep : isContr (SetOf (λ z → ∃̃[ c ∶ S ] (c ∈ˢ A) ∧ ((z ∷ c ∷ []) ⊨̃ φ)))
         rep = hasReplacementL A φ fc
 ```
 

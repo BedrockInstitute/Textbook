@@ -123,7 +123,7 @@ Replacement forms the set of the values that a formula assigns to the members of
 
 ```agda
 ReplImage : (a : S) (φ : Formula S 2) → S → Ω♯⁺ ℓ
-ReplImage a φ z = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧̃ ((x ∷ z ∷ []) ⊨̃ φ)
+ReplImage a φ z = ∃̃[ x ∶ S ] (x ∈ˢ a) ∧ ((x ∷ z ∷ []) ⊨̃ φ)
 ```
 
 <!--en-->
@@ -756,7 +756,7 @@ By `imageIn`{.Agda}, the presented member belongs to the carved subset.
 ```agda
   separateAt : (a : S) (fa∈σ : a .fst ∈ᵗ Lset σ)
                (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
-             → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ)))
+             → isContr (SetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨̃ φ)))
 ```
 
 <!--en-->
@@ -982,7 +982,7 @@ We now combine the pieces. Given a source set and a bounded formula, we choose a
 
 ```agda
 separateΔ₀ : (a : S) (φ : Formula S 1) → Δ₀ φ
-           → isContr (SetOf (λ x → (x ∈ˢ a) ∧̃ ((x ∷ []) ⊨̃ φ)))
+           → isContr (SetOf (λ x → (x ∈ˢ a) ∧ ((x ∷ []) ⊨̃ φ)))
 ```
 
 <!--en-->
@@ -1155,7 +1155,7 @@ The bounded image restricts the same description to the stage: `y`{.Agda} belong
 
 ```agda
   BoundedImage : S → Ω♯⁺ ℓ
-  BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧̃ ((y ∷ []) ⊨̃ imageFo)
+  BoundedImage y = (y ∈ˢ LsetS βimg βimg-ord) ∧ ((y ∷ []) ⊨̃ imageFo)
 ```
 
 <!--en-->

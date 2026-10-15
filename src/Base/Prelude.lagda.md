@@ -190,15 +190,15 @@ open import Cubical.Foundations.Prelude public
 <!--en-->
 ## Basic types
 
-The next four constructions organize the data used throughout the book. They let us describe outputs that vary with their inputs, package related data together, distinguish alternatives, and give names to the components of a larger package. Each construction will receive its precise name and form below.
+The constructions of this section organize the data used throughout the book. They let us describe outputs that vary with their inputs, package related data together, distinguish alternatives, record trivial evidence and impossibility, and give names to the components of a larger package. Each construction will receive its precise name and form below.
 <!--zh-->
 ## 基本类型
 
-下面四种构造组织了全书反复使用的数据。借助它们，我们可以描述随输入而变化的输出、把相互依赖的数据装在一起、区分不同选择，或为较大数据包的各个分量命名。下文会依次给出每种构造的确切名称和形式。
+本节的构造组织了全书反复使用的数据。借助它们，我们可以描述随输入而变化的输出、把相互依赖的数据装在一起、区分不同选择、记录平凡的证据与不可能性，或为较大数据包的各个分量命名。下文会依次给出每种构造的确切名称和形式。
 <!--ja-->
 ## 基本的な型
 
-以下の四つの構成は、本書を通して用いるデータを組織する。これらを使うと、入力に応じて変わる出力を記述し、関連するデータをまとめ、選択肢を区別し、あるいは大きなデータのまとまりの各成分に名前を付けられる。それぞれの正確な名前と形は、以下で順に導入する。
+本節の構成は、本書を通して用いるデータを組織する。これらを使うと、入力に応じて変わる出力を記述し、関連するデータをまとめ、選択肢を区別し、自明な証拠と不可能性を記録し、あるいは大きなデータのまとまりの各成分に名前を付けられる。それぞれの正確な名前と形は、以下で順に導入する。
 <!--/-->
 
 <!--en-->
@@ -265,7 +265,7 @@ Given a type `A`{.Agda} and a type `B x`{.Agda} for each `x : A`{.Agda}, we form
 
 An element of a Σ type is called a **[dependent pair]{.term-intro #dependent-pair}**. It is built in two steps: choose `a : A`{.Agda}, then choose an element `b`{.Agda} of `B a`{.Agda}; the resulting pair is written `(a , b)`{.Agda}. We call `a`{.Agda} the **[first component]{.term-intro #first-component}** and `b`{.Agda} the **[second component]{.term-intro #second-component}**. Because the type of the second component depends on `a`{.Agda}, only after fixing the first component do we know the type in which the second must lie.
 
-The second component may itself be a proof of a property of the first. This book calls a proof carried together with an object so that later reasoning may use the property a **[certificate]{.term-intro #certificate}**. A certificate remains an ordinary Agda proof; the name emphasizes its role in the dependent pair.
+The second component may itself be a proof of a property of the first. This book calls a proof carried together with an object so that later reasoning may use the property a **[certificate]{.term-intro #certificate}**. A certificate remains an ordinary Agda proof; the name emphasizes its role in the dependent pair. Read this way, a dependent pair shows that some element of `A`{.Agda} has the property, and its first component is a [witness]{.term-intro #witness} of that statement: it names an element that has the property.
 
 When `B`{.Agda} does not depend on `x`{.Agda}, every second component lies in the same type, and the dependent pair specialises to an ordinary product:
 
@@ -284,7 +284,7 @@ An ordinary product places two independent elements together; a Σ type places a
 
 Σ 类型的元素称为**[依值对]{.term-intro #dependent-pair}**。它先给出一个 `a : A`{.Agda}，再给出一个属于 `B a`{.Agda} 的元素 `b`{.Agda}，所得的对写作 `(a , b)`{.Agda}。我们把 `a`{.Agda} 称为**[第一分量]{.term-intro #first-component}**，把 `b`{.Agda} 称为**[第二分量]{.term-intro #second-component}**。由于第二分量的类型取决于 `a`{.Agda}，只有确定第一分量以后，才能确定第二分量应当属于哪个类型。
 
-第二分量也可以是关于第一分量的性质证明。本书把这种随对象一同携带、使后续论证能够使用相应性质的证明称为**[证书]{.term-intro #certificate}**。证书仍然是普通的 Agda 证明；这个名称强调的是它在依值对中所起的作用。
+第二分量也可以是关于第一分量的性质证明。本书把这种随对象一同携带、使后续论证能够使用相应性质的证明称为**[证书]{.term-intro #certificate}**。证书仍然是普通的 Agda 证明；这个名称强调的是它在依值对中所起的作用。这样理解时，依值对说明 `A`{.Agda} 中有某个元素具有该性质，其第一分量就是这一陈述的[见证]{.term-intro #witness}：它指出一个具有该性质的元素。
 
 当 `B`{.Agda} 不依赖 `x`{.Agda} 时，所有第二分量都属于同一个类型，依值对便特化为普通的积：
 
@@ -303,7 +303,7 @@ An ordinary product places two independent elements together; a Σ type places a
 
 Σ 型の元を**[依存対]{.term-intro #dependent-pair}**と呼ぶ。まず `a : A`{.Agda} を選び、次に `B a`{.Agda} の元 `b`{.Agda} を選ぶ。得られた対を `(a , b)`{.Agda} と書く。`a`{.Agda} を**[第一成分]{.term-intro #first-component}**、`b`{.Agda} を**[第二成分]{.term-intro #second-component}**と呼ぶ。第二成分の型は `a`{.Agda} に依存するため、第一成分を定めて初めて、第二成分がどの型に属すべきかが決まる。
 
-第二成分を、第一成分の性質を示す証明にすることもできる。本書では、後の議論でその性質を使えるよう対象とともに携える証明を**[証明書]{.term-intro #certificate}**と呼ぶ。証明書は通常の Agda の証明であり、この名前は依存対の中で果たす役割を強調している。
+第二成分を、第一成分の性質を示す証明にすることもできる。本書では、後の議論でその性質を使えるよう対象とともに携える証明を**[証明書]{.term-intro #certificate}**と呼ぶ。証明書は通常の Agda の証明であり、この名前は依存対の中で果たす役割を強調している。このように読むと、依存対は `A`{.Agda} のある元がその性質をもつことを示し、その第一成分はこの主張の[証人]{.term-intro #witness}である。証人は、その性質をもつ元を一つ名指す。
 
 `B`{.Agda} が `x`{.Agda} に依存しない場合、すべての第二成分は同じ型に属し、依存対は通常の積に特化する。
 
@@ -319,68 +319,50 @@ open import Cubical.Data.Sigma public
 ```
 
 <!--en-->
-The code blocks below define two binding forms for Σ types. In `Σ[ x ∶ A ] B x`{.Agda}, the first component's type is explicit; in `Σ[ x ] B x`{.Agda}, Agda infers it. Both construct the same dependent-pair type. The first block is the [precedence]{.term-intro #syntax-precedence} declaration, which fixes how tightly the two forms bind.
+The code blocks below define the binding form `Σ[ x ∶ A ] B x`{.Agda} for Σ types, which names the type of the first component. The first block is the [precedence]{.term-intro #syntax-precedence} declaration, which fixes how tightly the form binds.
 
 <!--zh-->
-下面的代码块定义了 Σ 类型的两种绑定写法。`Σ[ x ∶ A ] B x`{.Agda} 明确给出第一分量的类型，`Σ[ x ] B x`{.Agda} 则让 Agda 推断；两者构造同一个依值对类型。第一个代码块是[优先级]{.term-intro #syntax-precedence}声明，它规定这两种写法的结合强度。
+下面的代码块定义 Σ 类型的绑定写法 `Σ[ x ∶ A ] B x`{.Agda}，它写出第一分量的类型。第一个代码块是[优先级]{.term-intro #syntax-precedence}声明，它规定这种写法的结合强度。
 
 <!--ja-->
-次のコードブロックで Σ 型の二つの束縛表記を定義する。`Σ[ x ∶ A ] B x`{.Agda} は第一成分の型を明示し、`Σ[ x ] B x`{.Agda} はその推論を Agda に任せる。両者は同じ依存対型を作る。最初のブロックは[優先順位]{.term-intro #syntax-precedence}の宣言であり、二つの表記の結合の強さを定める。
+次のコードブロックで Σ 型の束縛表記 `Σ[ x ∶ A ] B x`{.Agda} を定義する。この表記は第一成分の型を明示する。最初のブロックは[優先順位]{.term-intro #syntax-precedence}の宣言であり、この表記の結合の強さを定める。
 
 <!--/-->
 
 ```agda
-infix 2 Σ[]-syntax Σ[∶]-syntax
+infix 2 Σ[∶]-syntax
 ```
 
 <!--en-->
-Each form takes a type family `B`{.Agda} over `A`{.Agda}. The function `Σ[]-syntax`{.Agda} leaves `A`{.Agda} implicit and returns the Σ type `Σ A B`{.Agda}.
+The function `Σ[∶]-syntax`{.Agda} takes a type family `B`{.Agda} over `A`{.Agda} and returns the Σ type `Σ A B`{.Agda}. The type `A`{.Agda} is an implicit argument, which the notation below names.
 
 <!--zh-->
-每种写法都取 `A`{.Agda} 上的一个类型族 `B`{.Agda}。函数 `Σ[]-syntax`{.Agda} 把 `A`{.Agda} 留作隐式参数，返回 Σ 类型 `Σ A B`{.Agda}。
+函数 `Σ[∶]-syntax`{.Agda} 取 `A`{.Agda} 上的一个类型族 `B`{.Agda}，返回 Σ 类型 `Σ A B`{.Agda}。类型 `A`{.Agda} 是隐式参数，由下面的记号写明。
 
 <!--ja-->
-どちらの表記も `A`{.Agda} 上の型の族 `B`{.Agda} を取る。関数 `Σ[]-syntax`{.Agda} は `A`{.Agda} を暗黙の引数とし、Σ 型 `Σ A B`{.Agda} を返す。
-
-<!--/-->
-
-```agda
-Σ[]-syntax : ∀ {ℓ ℓ'} {A : Type ℓ}
-  → (B : A → Type ℓ') → Type (ℓ-max ℓ ℓ')
-Σ[]-syntax {A = A} B = Σ A B
-```
-
-<!--en-->
-The function `Σ[∶]-syntax`{.Agda} has the same type and is defined as the first one. Its role is to carry the notation that names the type of the first component.
-
-<!--zh-->
-函数 `Σ[∶]-syntax`{.Agda} 有同样的类型，并定义为前者。它的作用是承载那个写出第一分量类型的记号。
-
-<!--ja-->
-関数 `Σ[∶]-syntax`{.Agda} は同じ型をもち、`Σ[]-syntax`{.Agda} として定義される。その役割は、第一成分の型を明示する表記を担うことである。
+関数 `Σ[∶]-syntax`{.Agda} は `A`{.Agda} 上の型の族 `B`{.Agda} を取り、Σ 型 `Σ A B`{.Agda} を返す。型 `A`{.Agda} は暗黙の引数であり、次の記法がそれを明示する。
 
 <!--/-->
 
 ```agda
 Σ[∶]-syntax : ∀ {ℓ ℓ'} {A : Type ℓ}
   → (B : A → Type ℓ') → Type (ℓ-max ℓ ℓ')
-Σ[∶]-syntax = Σ[]-syntax
+Σ[∶]-syntax {A = A} B = Σ A B
 ```
 
 <!--en-->
-The two `syntax` declarations then introduce the notations. The explicit form binds `x`{.Agda} at the type `A`{.Agda}, and the short form leaves that type to Agda.
+The `syntax` declaration then introduces the notation, which binds `x`{.Agda} at the type `A`{.Agda}.
 
 <!--zh-->
-随后两条 `syntax` 声明引入这两种记号。显式写法在类型 `A`{.Agda} 上绑定 `x`{.Agda}，简写则把这个类型留给 Agda。
+随后的 `syntax` 声明引入这个记号，它在类型 `A`{.Agda} 上绑定 `x`{.Agda}。
 
 <!--ja-->
-続く二つの `syntax` 宣言が、この二つの表記を導入する。明示的な形は `x`{.Agda} を型 `A`{.Agda} で束縛し、短い形はその型を Agda に任せる。
+続く `syntax` 宣言がこの表記を導入する。表記は `x`{.Agda} を型 `A`{.Agda} で束縛する。
 
 <!--/-->
 
 ```agda
 syntax Σ[∶]-syntax {A = A} (λ x → B) = Σ[ x ∶ A ] B
-syntax Σ[]-syntax (λ x → B) = Σ[ x ] B
 ```
 
 <figure class="book-diagram type-comparison" id="fig-pi-sigma" aria-describedby="fig-pi-sigma-caption">
@@ -478,6 +460,68 @@ g(b), & x=\operatorname{inr}\,b
 open import Cubical.Data.Sum public
   using ( _⊎_; inl; inr )
   renaming ( rec to ⊎-rec )
+```
+
+<!--en-->
+### The unit type
+<!--zh-->
+### 单元类型
+<!--ja-->
+### 単元型
+<!--/-->
+
+<!--en-->
+A product records one element of each of its factors. The product of no factors at all is the unit type: it has exactly one element, which carries no information beyond its presence, so the unit type represents trivial evidence. The Cubical library provides it at level `ℓ-zero`{.Agda}, with its unique element written `tt`{.Agda}, and at an arbitrary universe level `ℓ`{.Agda} as `⊤* {ℓ}`{.Agda}, with its unique element written `tt*`{.Agda}. A function into `⊤*`{.Agda} has nothing to compute: it returns `tt*`{.Agda} whatever its input.
+<!--zh-->
+积为它的每个因子各记录一个元素。没有任何因子的积就是单元类型：它恰有一个元素，这个元素除了自身的存在之外不携带任何信息，所以单元类型表示平凡的证据。Cubical 库在等级 `ℓ-zero`{.Agda} 上提供它，其唯一元素记作 `tt`{.Agda}；在任意宇宙等级 `ℓ`{.Agda} 上则记作 `⊤* {ℓ}`{.Agda}，其唯一元素记作 `tt*`{.Agda}。到 `⊤*`{.Agda} 的函数无须计算什么：无论输入是什么，它都返回 `tt*`{.Agda}。
+<!--ja-->
+積はその各因子の元を一つずつ記録する。因子が一つもない積が単元型である。単元型の元はちょうど一つで、その元は存在すること以上の情報をもたないので、単元型は自明な証拠を表す。Cubical ライブラリはこれをレベル `ℓ-zero`{.Agda} で与え、その唯一の元を `tt`{.Agda} と書く。任意の宇宙レベル `ℓ`{.Agda} では `⊤* {ℓ}`{.Agda} と書き、その唯一の元を `tt*`{.Agda} と書く。`⊤*`{.Agda} への関数は何も計算しなくてよい。入力が何であっても `tt*`{.Agda} を返す。
+<!--/-->
+
+```agda
+open import Cubical.Data.Unit public
+  using ( tt; tt* )
+  renaming ( Unit* to ⊤* )
+```
+
+<!--en-->
+### The [empty type]{.term-intro #empty-type}
+<!--zh-->
+### [空类型]{.term-intro #empty-type}
+<!--ja-->
+### [空型]{.term-intro #empty-type}
+<!--/-->
+
+<!--en-->
+A sum type has one constructor for each of its summands. The sum of no summands is the empty type: it has no constructors and therefore no elements, so it represents impossibility. Its zero-level form in `Type ℓ-zero`{.Agda} is written `⊥₀`{.Agda}, and `⊥* {ℓ}`{.Agda} is its lift to an arbitrary universe level `ℓ`{.Agda}. If a branch of an argument nevertheless yields `x : ⊥*`{.Agda}, that branch's assumptions cannot hold, and `x`{.Agda} may be eliminated into any type:
+
+<div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
+
+<div class="single-line-code"><code>`⊥*-rec : ⊥* → A`{.Agda}</code></div>
+
+The eliminators `⊥₀-rec`{.Agda} and `⊥*-rec`{.Agda} do not compute an element of `A`{.Agda} from actual data. They say that there is no constructor case to handle, where `⊎-rec`{.Agda} handles one case for each constructor of a sum.
+<!--zh-->
+和类型的每个加项各对应一个构造子。没有任何加项的和就是空类型：它没有构造子，因而没有元素，所以表示不可能性。它位于 `Type ℓ-zero`{.Agda} 的零等级形式记作 `⊥₀`{.Agda}，提升到任意宇宙等级 `ℓ`{.Agda} 后记作 `⊥* {ℓ}`{.Agda}。如果某个论证分支中仍然得到 `x : ⊥*`{.Agda}，该分支的前提便不可能成立，因而可以把 `x`{.Agda} 消去到任意类型：
+
+<div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
+
+<div class="single-line-code"><code>`⊥*-rec : ⊥* → A`{.Agda}</code></div>
+
+消去子 `⊥₀-rec`{.Agda} 与 `⊥*-rec`{.Agda} 并非从实际数据中计算出 `A`{.Agda} 的元素，而是说根本没有需要处理的构造分支；`⊎-rec`{.Agda} 则为和类型的每个构造子各处理一个分支。
+<!--ja-->
+直和型は各成分に一つずつ構成子をもつ。成分が一つもない直和が空型である。空型には構成子がなく、したがって元もないので、不可能性を表す。`Type ℓ-zero`{.Agda} にあるレベル 0 の形を `⊥₀`{.Agda}、任意の宇宙レベル `ℓ`{.Agda} へ持ち上げた形を `⊥* {ℓ}`{.Agda} と書く。それでも論証のある分岐で `x : ⊥*`{.Agda} が得られたなら、その分岐の仮定は成立しえず、`x`{.Agda} を任意の型へ消去できる。
+
+<div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
+
+<div class="single-line-code"><code>`⊥*-rec : ⊥* → A`{.Agda}</code></div>
+
+除去子 `⊥₀-rec`{.Agda} と `⊥*-rec`{.Agda} は、実際のデータから `A`{.Agda} の要素を計算するものではない。処理すべき構成子の場合が一つもないことを述べている。`⊎-rec`{.Agda} のほうは、直和の構成子ごとに一つの場合を扱う。
+<!--/-->
+
+```agda
+open import Cubical.Data.Empty public
+  using ( ⊥* )
+  renaming ( ⊥ to ⊥₀; rec to ⊥₀-rec; rec* to ⊥*-rec )
 ```
 
 <!--en-->
@@ -1447,30 +1491,6 @@ open import Cubical.Foundations.Equiv public using ( equivFun; invEq )
 ```
 
 <!--en-->
-An equivalence also preserves the paths between its elements. Write `f = equivFun e`{.Agda}. For `x y : A`{.Agda}, `congEquiv e`{.Agda} gives the equivalence
-
-<div class="single-line-code"><code>`(x ≡ y) ≃ (f x ≡ f y)`{.Agda}</code></div>
-
-Its forward map is `cong f`{.Agda}: it applies the function to a path. Its inverse, `invEq (congEquiv e)`{.Agda}, recovers a path between the original elements from a path between their images. Thus an equivalence lets us both send paths forward and recover them; `cong`{.Agda} for an arbitrary function only supplies the forward operation.
-<!--zh-->
-类型等价也保留元素之间的路径。记 `f = equivFun e`{.Agda}。对于 `x y : A`{.Agda}，`congEquiv e`{.Agda} 给出类型等价
-
-<div class="single-line-code"><code>`(x ≡ y) ≃ (f x ≡ f y)`{.Agda}</code></div>
-
-它的正向映射是 `cong f`{.Agda}，即把函数作用于路径；逆向映射 `invEq (congEquiv e)`{.Agda} 则从像之间的路径恢复原来元素之间的路径。因此，类型等价既能把路径送过去，也能将其恢复；一般函数的 `cong`{.Agda} 只提供正向操作。
-<!--ja-->
-型同値は要素間のパスも保つ。`f = equivFun e`{.Agda} と書くと、`x y : A`{.Agda} に対して `congEquiv e`{.Agda} は次の型同値を与える。
-
-<div class="single-line-code"><code>`(x ≡ y) ≃ (f x ≡ f y)`{.Agda}</code></div>
-
-その順写像は `cong f`{.Agda}、すなわち関数をパスに作用させる操作である。逆写像 `invEq (congEquiv e)`{.Agda} は像の間のパスから元の要素間のパスを復元する。したがって型同値ではパスを送ることも復元することもできるが、一般の関数に対する `cong`{.Agda} は順方向の操作だけを与える。
-<!--/-->
-
-```agda
-open import Cubical.Foundations.Equiv.Properties public using ( congEquiv )
-```
-
-<!--en-->
 Finally, equivalence preserves homotopy levels, just as `Lift`{.Agda} does. If `h : isProp A`{.Agda}, then `isOfHLevelRespectEquiv 1 e h`{.Agda} proves `isProp B`{.Agda}; if `h : isSet A`{.Agda}, then `isOfHLevelRespectEquiv 2 e h`{.Agda} proves `isSet B`{.Agda}. The index `0`{.Agda} likewise transfers contractibility. Here the certificate follows the equivalence from `A`{.Agda} to `B`{.Agda}, even when their universes differ.
 <!--zh-->
 最后，类型等价与 `Lift`{.Agda} 一样保留同伦等级。若 `h : isProp A`{.Agda}，则 `isOfHLevelRespectEquiv 1 e h`{.Agda} 证明 `isProp B`{.Agda}；若 `h : isSet A`{.Agda}，则 `isOfHLevelRespectEquiv 2 e h`{.Agda} 证明 `isSet B`{.Agda}。参数 `0`{.Agda} 同样用于传递可缩性。这里，证书沿等价从 `A`{.Agda} 传到 `B`{.Agda}，即使两者的宇宙不同也成立。
@@ -1483,25 +1503,25 @@ open import Cubical.Foundations.HLevels public using ( isOfHLevelRespectEquiv )
 ```
 
 <!--en-->
-We can therefore construct a convenient presentation with `Iso`{.Agda}, convert it with `isoToEquiv`{.Agda}, and use the resulting equivalence to move elements, paths and homotopy-level certificates.
+We can therefore construct a convenient presentation with `Iso`{.Agda}, convert it with `isoToEquiv`{.Agda}, and use the resulting equivalence to move elements and homotopy-level certificates.
 <!--zh-->
-因此，我们可以用 `Iso`{.Agda} 构造便于操作的呈现，经 `isoToEquiv`{.Agda} 转换，再用所得等价搬移元素、路径和同伦等级证书。
+因此，我们可以用 `Iso`{.Agda} 构造便于操作的呈现，经 `isoToEquiv`{.Agda} 转换，再用所得等价搬移元素与同伦等级证书。
 <!--ja-->
-したがって `Iso`{.Agda} で扱いやすい提示を構成し、`isoToEquiv`{.Agda} で変換すれば、得られた同値を使って要素、パス、ホモトピーレベルの証明を移せる。
+したがって `Iso`{.Agda} で扱いやすい提示を構成し、`isoToEquiv`{.Agda} で変換すれば、得られた同値を使って要素とホモトピーレベルの証明を移せる。
 <!--/-->
 
 <!--en-->
 ## Propositions
 
-The next constructions isolate types that express statements rather than arbitrary data. We first characterize propositionhood, then form the universe of propositions, control existential information by truncation, assemble propositions with logical operations, and finally use proposition-valued predicates to describe classes.
+The next constructions isolate types that express statements rather than arbitrary data. We first characterize propositionhood and its closure properties, then form the universe of propositions together with its equality, and finally use proposition-valued predicates to describe classes.
 <!--zh-->
 ## 命题
 
-下面的构造把表达陈述的类型从一般数据类型中区分出来。我们先刻画命题性，再构成命题宇宙，用截断控制存在性信息，用逻辑运算组合命题，最后以命题值谓词描述类。
+下面的构造把表达陈述的类型从一般数据类型中区分出来。我们先刻画命题性及其封闭性质，再构成命题宇宙并说明其中的相等，最后以命题值谓词描述类。
 <!--ja-->
 ## 命題
 
-以下の構成では、主張を表す型を一般のデータ型から取り分ける。まず命題性を特徴づけ、次に命題の宇宙を作り、切り詰めによって存在情報を制御し、論理演算で命題を組み立て、最後に命題値の述語でクラスを記述する。
+以下の構成では、主張を表す型を一般のデータ型から取り分ける。まず命題性とその閉性を特徴づけ、次に命題の宇宙とその中の等しさを扱い、最後に命題値の述語でクラスを記述する。
 <!--/-->
 
 <!--en-->
@@ -1550,6 +1570,20 @@ open import Cubical.Foundations.HLevels public
 ```
 
 <!--en-->
+The basic types supply the first propositions. The unit type is a proposition because its only element is `tt*`{.Agda}; its certificate is `isProp⊤*`{.Agda}. The empty type is a proposition for the opposite reason: there are no two elements whose equality would have to be proved, and the certificates are `isProp⊥`{.Agda} for `⊥₀`{.Agda} and `isProp⊥*`{.Agda} for `⊥*`{.Agda}. A function type `A → ⊥₀`{.Agda} into the empty type is a proposition whatever `A`{.Agda} is: its target is a proposition, and `isProp→`{.Agda} asks nothing of the source.
+<!--zh-->
+基本类型提供了最初的命题。单元类型是命题，因为它唯一的元素是 `tt*`{.Agda}；其证书是 `isProp⊤*`{.Agda}。空类型是命题的理由恰好相反：其中不存在两个需要证明为相等的元素；`isProp⊥`{.Agda} 与 `isProp⊥*`{.Agda} 分别是 `⊥₀`{.Agda} 与 `⊥*`{.Agda} 的证书。无论 `A`{.Agda} 是什么，到空类型的函数类型 `A → ⊥₀`{.Agda} 都是命题：它的值域是命题，而 `isProp→`{.Agda} 对定义域没有任何要求。
+<!--ja-->
+基本的な型が最初の命題を与える。単元型は、その唯一の元が `tt*`{.Agda} なので命題であり、その証明書は `isProp⊤*`{.Agda} である。空型が命題である理由は逆で、等しさを証明すべき二つの元が存在しないからである。`⊥₀`{.Agda} の証明書は `isProp⊥`{.Agda}、`⊥*`{.Agda} の証明書は `isProp⊥*`{.Agda} である。空型への関数型 `A → ⊥₀`{.Agda} は `A`{.Agda} が何であっても命題である。終域が命題であり、`isProp→`{.Agda} は定義域に何も要求しないからである。
+<!--/-->
+
+```agda
+open import Cubical.Data.Unit public using () renaming ( isPropUnit* to isProp⊤* )
+open import Cubical.Data.Empty public using ( isProp⊥* )
+open import Cubical.Data.Empty.Properties public using ( isProp⊥ )
+```
+
+<!--en-->
 Propositionhood also controls equality between proof-carrying dependent pairs. If every possible second component is a proposition, `Σ≡Prop`{.Agda} says that two such pairs are equal as soon as their first components are equal. Their certificates contain no further distinguishable choice, so equality of the underlying objects determines equality of the complete packages.
 <!--zh-->
 命题性也控制着携带证明的依值对如何相等。若每个可能的第二分量都是命题，`Σ≡Prop`{.Agda} 表明：两个依值对的第一分量相等，就足以推出它们整体相等。证书不携带可进一步区分的选择，所以[底层]{.gloss}对象相等便能确定整个资料包相等。
@@ -1571,19 +1605,6 @@ h-集合も同じように依存対について閉じている。`A`{.Agda} と�
 
 ```agda
 open import Cubical.Foundations.HLevels public using ( isSetΣ )
-```
-
-<!--en-->
-A proposition with a known proof has exactly one element up to paths, so it is contractible; `inhProp→isContr`{.Agda} builds the contractibility proof from the proof and the propositionhood certificate. A dependent function whose argument type is contractible carries no more information than its value at the centre: `Π-contractDom`{.Agda} sends a contractibility proof `c`{.Agda} to the equivalence between `(x : A) → B x`{.Agda} and `B (c .fst)`{.Agda} that evaluates at the centre. Together they show that a function out of a proposition with a known proof `p`{.Agda} is determined by its value at `p`{.Agda}.
-<!--zh-->
-已知证明的命题在路径意义下恰有一个元素，因而是可缩的；`inhProp→isContr`{.Agda} 由这个证明和命题性证书构造可缩性证明。参数类型可缩的依值函数所含的信息不多于它在中心处的值：`Π-contractDom`{.Agda} 把可缩性证明 `c`{.Agda} 送到 `(x : A) → B x`{.Agda} 与 `B (c .fst)`{.Agda} 之间、在中心处取值的等价。二者合起来表明，从已知证明 `p`{.Agda} 的命题出发的函数由它在 `p`{.Agda} 处的值决定。
-<!--ja-->
-証明がわかっている命題は、パスの意味でちょうど一つの要素をもつので可縮である。`inhProp→isContr`{.Agda} は、その証明と命題性の証明書から可縮性の証明を作る。引数の型が可縮な依存関数は、中心での値以上の情報をもたない。`Π-contractDom`{.Agda} は可縮性の証明 `c`{.Agda} を、`(x : A) → B x`{.Agda} と `B (c .fst)`{.Agda} の間の、中心で評価する同値へ送る。両者を合わせると、証明 `p`{.Agda} がわかっている命題からの関数は、`p`{.Agda} での値によって決まる。
-<!--/-->
-
-```agda
-open import Cubical.Foundations.HLevels public
-  using ( inhProp→isContr; Π-contractDom )
 ```
 
 <!--en-->
@@ -1617,17 +1638,9 @@ Thus `P : hProp ℓ`{.Agda} represents a proposition, but does not say that the 
 したがって、`P : hProp ℓ`{.Agda} は命題を表すが、その命題がすでに証明されているとは主張しない。`P`{.Agda} が持つ証明書は、第一成分が命題であることだけを示し、第一成分に元が存在するとは主張しない。
 <!--/-->
 
-<!--en-->
-The proposition universe is itself an h-set. `isSetHProp`{.Agda} allows propositions to differ, while ensuring that equality proofs between propositions contain no distinguishable higher structure.
-<!--zh-->
-命题宇宙本身是 h-集合。`isSetHProp`{.Agda} 允许不同命题彼此有别，同时保证命题之间的相等证明不再含有可区分的更高结构。
-<!--ja-->
-命題の宇宙自身は h-集合である。`isSetHProp`{.Agda} は異なる命題を区別できるままにしつつ、命題間の等しさの証明には区別できる高次の構造が残らないことを保証する。
-<!--/-->
-
 ```agda
 open import Cubical.Foundations.HLevels public
-  using ( hProp; isSetHProp )
+  using ( hProp )
 ```
 
 <!--en-->
@@ -1714,411 +1727,16 @@ The certificate $h_Q$ assigns a path to any two proofs; the curve shows its valu
 </figure>
 
 <!--en-->
-### [Propositional truncation]{.term-intro #propositional-truncation}
+Two propositions that imply each other carry the same logical information. Mutual implication between propositions is called [logical equivalence]{.term-intro #logical-equivalence}: a function from `⟨ P ⟩`{.Agda} to `⟨ Q ⟩`{.Agda} together with one from `⟨ Q ⟩`{.Agda} to `⟨ P ⟩`{.Agda}. Propositional extensionality turns it into equality inside the universe of propositions: `⇔toPath`{.Agda} turns the two functions into a path `P ≡ Q`{.Agda}. Nothing more is needed. Since `P`{.Agda} and `Q`{.Agda} are propositions, their proofs carry no distinguishable data, so the two functions already express everything that their equality requires. For general types, maps in both directions do not yet give a type equivalence, which also asks that the round trips return their inputs.
 <!--zh-->
-### [命题截断]{.term-intro #propositional-truncation}
+互相蕴涵的两个命题携带相同的逻辑信息。命题之间的双向蕴涵称为[逻辑等价]{.term-intro #logical-equivalence}：一个从 `⟨ P ⟩`{.Agda} 到 `⟨ Q ⟩`{.Agda} 的函数，加上一个从 `⟨ Q ⟩`{.Agda} 到 `⟨ P ⟩`{.Agda} 的函数。命题外延性把它变成命题宇宙内部的相等：`⇔toPath`{.Agda} 把这两个函数变成路径 `P ≡ Q`{.Agda}。这里不需要更多的资料。因为 `P`{.Agda} 与 `Q`{.Agda} 都是命题，各自的证明不携带可区分的资料，所以这两个函数已经表达了二者相等所需的全部信息。对一般的类型，两个方向的映射还不足以给出类型等价，后者还要求往返回到出发点。
 <!--ja-->
-### [命題的切り詰め]{.term-intro #propositional-truncation}
-<!--/-->
-
-<!--en-->
-A type may contain more information than a proposition should retain. The [propositional truncation]{.term-ref #propositional-truncation} `∥ A ∥₁`{.Agda} records that `A`{.Agda} has an element while deliberately forgetting which element it is. It is a [higher inductive type]{.term-intro #higher-inductive-type}, abbreviated HIT: its generators include not only points but also paths between points. The point constructor `∣_∣₁`{.Agda} sends each `a : A`{.Agda} to `∣ a ∣₁ : ∥ A ∥₁`{.Agda}; the path constructor `squash₁`{.Agda} identifies every two elements of the truncation. Its defining rules are
-
-$$\frac{a:A}{|a|_1:\|A\|_1}\qquad\frac{x,y:\|A\|_1}{\mathsf{squash}_1(x,y):x=y}$$
-
-Consequently `∥ A ∥₁`{.Agda} is always a proposition, even when `A`{.Agda} carries distinguishable data.
-
-By the **[mere existence]{.term-intro #mere-existence}** of an element of `A`{.Agda}, we mean an element of `∥ A ∥₁`{.Agda}, without specifying an element of `A`{.Agda}. Likewise, saying that an `x : A`{.Agda} satisfying `P x`{.Agda} merely exists means that `∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} has an element. When `P x`{.Agda} is a proposition, this truncated type underlies the logical existential quantification `∃[ x ∶ A ] P x`{.Agda} introduced below.
-<!--zh-->
-一个类型所携带的信息可能多于命题应当保留的信息。[命题截断]{.term-ref #propositional-truncation} `∥ A ∥₁`{.Agda} 记录 `A`{.Agda} 具有元素，却有意忘去具体是哪一个元素。它是一种[高阶归纳类型]{.term-intro #higher-inductive-type}，简称 HIT：生成它的不仅有点，还有点之间的路径。点构造子 `∣_∣₁`{.Agda} 把每个 `a : A`{.Agda} 送到 `∣ a ∣₁ : ∥ A ∥₁`{.Agda}；路径构造子 `squash₁`{.Agda} 把截断中的任意两个元素认同起来。其定义规则为
-
-$$\frac{a:A}{|a|_1:\|A\|_1}\qquad\frac{x,y:\|A\|_1}{\mathsf{squash}_1(x,y):x=y}$$
-
-因此，即使 `A`{.Agda} 携带可区分的资料，`∥ A ∥₁`{.Agda} 仍然总是命题。
-
-本书说 `A`{.Agda} 的元素**[仅仅存在]{.term-intro #mere-existence}**，意指 `∥ A ∥₁`{.Agda} 有元素，而没有指定 `A`{.Agda} 中的某个元素。同样，说满足 `P x`{.Agda} 的 `x : A`{.Agda} 仅仅存在，意指 `∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} 有元素。当 `P x`{.Agda} 是命题时，这个截断类型就是后文引入的逻辑存在量化 `∃[ x ∶ A ] P x`{.Agda} 的底层类型。
-<!--ja-->
-型は、命題が保持すべき情報より多くの情報をもつことがある。[命題的切り詰め]{.term-ref #propositional-truncation} `∥ A ∥₁`{.Agda} は、`A`{.Agda} に要素があることを記録しつつ、それがどの要素かを意図的に忘れる。これは[高階帰納型]{.term-intro #higher-inductive-type}、略して HIT である。その生成子には点だけでなく、点の間のパスも含まれる。点構成子 `∣_∣₁`{.Agda} は各 `a : A`{.Agda} を `∣ a ∣₁ : ∥ A ∥₁`{.Agda} へ送り、パス構成子 `squash₁`{.Agda} は切り詰めの任意の二要素を同一視する。その定義規則は次のとおりである。
-
-$$\frac{a:A}{|a|_1:\|A\|_1}\qquad\frac{x,y:\|A\|_1}{\mathsf{squash}_1(x,y):x=y}$$
-
-したがって `A`{.Agda} が区別可能なデータをもっていても、`∥ A ∥₁`{.Agda} は常に命題である。
-
-本書で `A`{.Agda} の要素の**[単なる存在]{.term-intro #mere-existence}**と言うときは、`A`{.Agda} の特定の要素ではなく、`∥ A ∥₁`{.Agda} の要素が与えられることを意味する。同様に、`P x`{.Agda} を満たす `x : A`{.Agda} が単に存在するとは、`∥ Σ[ x ∶ A ] P x ∥₁`{.Agda} に要素があることを意味する。`P x`{.Agda} が命題であるとき、この切り詰められた型が、後で導入する論理的な存在量化 `∃[ x ∶ A ] P x`{.Agda} の基礎となる型である。
-<!--/-->
-
-<figure class="book-diagram type-comparison path-figure" id="fig-truncation-witnesses" aria-describedby="fig-truncation-witnesses-caption">
-<div class="diagram-framed">
-<div class="path-stage diagram-compact-stage" style="aspect-ratio:420/340">
-<svg viewBox="0 0 420 340" aria-hidden="true" focusable="false">
-<rect class="diagram-space-shape" x="15" y="10" width="390" height="100"/>
-<rect class="diagram-space-shape" x="15" y="205" width="390" height="125"/>
-<path class="diagram-map-line" d="M95 83 L95 249"/>
-<path class="diagram-map-tip" d="M91 242 L95 249 L99 242"/>
-<path class="diagram-map-line" d="M325 83 L325 249"/>
-<path class="diagram-map-tip" d="M321 242 L325 249 L329 242"/>
-<path class="diagram-path" d="M95 253 Q210 350 325 253"/>
-<circle class="diagram-point" cx="95" cy="79" r="4"/>
-<circle class="diagram-point" cx="325" cy="79" r="4"/>
-<circle class="diagram-point" cx="95" cy="253" r="4"/>
-<circle class="diagram-point" cx="325" cy="253" r="4"/>
-</svg>
-<span class="path-label" style="left:50%;top:10.2941%">$A$</span>
-<span class="path-label" style="left:22.619%;top:16.4706%">$a$</span>
-<span class="path-label" style="left:77.381%;top:16.4706%">$b$</span>
-<span class="path-label" style="left:50%;top:45.2941%">$\lvert{-}\rvert_1$</span>
-<span class="path-label" style="left:50%;top:66.7647%">$\|A\|_1$</span>
-<span class="path-label" style="left:13.0952%;top:74.4118%">$\lvert a\rvert_1$</span>
-<span class="path-label" style="left:86.9048%;top:74.4118%">$\lvert b\rvert_1$</span>
-<span class="path-label" style="left:50%;top:91.7647%">$\operatorname{squash}_1\,\lvert a\rvert_1\,\lvert b\rvert_1$</span>
-</div>
-</div>
-<figcaption id="fig-truncation-witnesses-caption">
-<!--en-->
-Given `a b : A`{.Agda}, their images in the truncation are joined by the displayed path. The two images need not be judgmentally equal; `squash₁`{.Agda} supplies their equality proof
-<!--zh-->
-给定 `a b : A`{.Agda}，它们在截断中的像由图示路径相连。这两个像未必判断相等；`squash₁`{.Agda} 给出它们之间的相等证明
-<!--ja-->
-`a b : A`{.Agda} が与えられると、切り詰めでの像は図のパスで結ばれる。二つの像が判断的に等しいとは限らず、`squash₁`{.Agda} がその等しさの証明を与える
-<!--/-->
-</figcaption>
-</figure>
-
-<!--en-->
-There are two standard ways to use a truncated value. The recursor `rec₁`{.Agda} may expose a representative only while constructing a target already known to be a proposition; this restriction prevents a hidden choice from escaping as ordinary data.
-
-<div class="single-line-code"><code>`rec₁ : isProp P → (A → P) → ∥ A ∥₁ → P`{.Agda}</code></div>
-<!--zh-->
-使用截断值有两种标准方式。递归子 `rec₁`{.Agda} 只有在目标已经证明为命题时，才允许局部取出一个代表；这项限制防止隐藏的选择逸出为普通资料。
-
-<div class="single-line-code"><code>`rec₁ : isProp P → (A → P) → ∥ A ∥₁ → P`{.Agda}</code></div>
-<!--ja-->
-切り詰められた値の使い方には、二つの標準的な方法がある。再帰子 `rec₁`{.Agda} が代表を局所的に取り出せるのは、行き先が命題であるとすでに証明されている場合だけである。この制限により、隠された選択が通常のデータとして外へ出ることを防ぐ。
-
-<div class="single-line-code"><code>`rec₁ : isProp P → (A → P) → ∥ A ∥₁ → P`{.Agda}</code></div>
-<!--/-->
-
-<figure class="book-diagram type-comparison" id="fig-truncation-rec" aria-describedby="fig-truncation-rec-caption">
-<div class="diagram-framed type-comparison-panel">
-
-$$h : \operatorname{isProp}(P), \qquad f : A \to P$$
-
-<div class="factorization-stage">
-<svg viewBox="0 0 500 230" aria-hidden="true" focusable="false">
-<path class="diagram-map-line" d="M88 50 H315"/>
-<path class="diagram-map-tip" d="M306 45 L315 50 L306 55"/>
-<path class="diagram-map-line" d="M358 76 V160"/>
-<path class="diagram-map-tip" d="M353 151 L358 160 L363 151"/>
-<path class="diagram-map-line" d="M72 74 L315 177"/>
-<path class="diagram-map-tip" d="M303 179 L315 177 L308 167"/>
-</svg>
-<span class="factorization-label factorization-source">$A$</span>
-<span class="factorization-label factorization-truncated">$\|A\|_1$</span>
-<span class="factorization-label factorization-target">$P$</span>
-<span class="factorization-label factorization-top-map">$|{-}|_1$</span>
-<span class="factorization-label factorization-long-map">$f$</span>
-<span class="factorization-label factorization-right-map">$\operatorname{rec}_1\,h\,f$</span>
-</div>
-
-$$\operatorname{rec}_1\,h\,f\,(|a|_1) = f(a) \qquad (a : A)$$
-
-</div>
-<figcaption id="fig-truncation-rec-caption">
-<!--en-->
-`rec₁`{.Agda} factors `f : A → P`{.Agda} through the truncation, provided that `P`{.Agda} is a proposition. Both routes give `f a`{.Agda} on a representative `a`{.Agda}
-<!--zh-->
-当 `P`{.Agda} 是命题时，`rec₁`{.Agda} 使 `f : A → P`{.Agda} 经由截断分解。对代表 `a`{.Agda}，两条路线都得到 `f a`{.Agda}
-<!--ja-->
-`P`{.Agda} が命題ならば、`rec₁`{.Agda} によって `f : A → P`{.Agda} は切り詰めを経由して分解される。代表 `a`{.Agda} に対し、どちらの経路も `f a`{.Agda} を与える
-<!--/-->
-</figcaption>
-</figure>
-
-<!--en-->
-The map `map₁`{.Agda} applies a function `A → B`{.Agda} under the truncation and returns another truncated value.
-
-<div class="single-line-code"><code>`map₁ : (A → B) → ∥ A ∥₁ → ∥ B ∥₁`{.Agda}</code></div>
-<!--zh-->
-映射 `map₁`{.Agda} 在截断内部应用函数 `A → B`{.Agda}，再返回一个截断值。
-
-<div class="single-line-code"><code>`map₁ : (A → B) → ∥ A ∥₁ → ∥ B ∥₁`{.Agda}</code></div>
-<!--ja-->
-写像 `map₁`{.Agda} は切り詰めの内側で関数 `A → B`{.Agda} を適用し、再び切り詰められた値を返す。
-
-<div class="single-line-code"><code>`map₁ : (A → B) → ∥ A ∥₁ → ∥ B ∥₁`{.Agda}</code></div>
-<!--/-->
-
-```agda
-import Cubical.HITs.PropositionalTruncation as PT
-open PT public
-  using ( ∥_∥₁; ∣_∣₁; squash₁ )
-  renaming ( rec to rec₁; map to map₁ )
-```
-
-<!--en-->
-A truncated type used as a proposition is packaged with its certificate: `∥ A ∥ₚ`{.Agda} is the element of `hProp`{.Agda} whose underlying type is `∥ A ∥₁`{.Agda}.
-<!--zh-->
-作为命题使用的截断类型要与它的证书打包在一起：`∥ A ∥ₚ`{.Agda} 是 `hProp`{.Agda} 中底层类型为 `∥ A ∥₁`{.Agda} 的元素。
-<!--ja-->
-命題として使う切り詰められた型は、その証明書とまとめておく。`∥ A ∥ₚ`{.Agda} は、基礎型が `∥ A ∥₁`{.Agda} である `hProp`{.Agda} の要素である。
-<!--/-->
-
-```agda
-open import Cubical.Functions.Logic public using ( ∥_∥ₚ )
-```
-
-<!--en-->
-### Logical operations
-<!--zh-->
-### 逻辑运算
-<!--ja-->
-### 論理演算
-<!--/-->
-
-<!--en-->
-The proposition universe is closed under the usual logical operations. The following subsections construct these operations from the type formers already introduced and explain when propositional truncation is required.
-<!--zh-->
-命题宇宙对通常的逻辑运算封闭。下面从已经引入的类型构造出发逐项说明这些运算，并解释其中哪些需要命题截断。
-<!--ja-->
-命題の宇宙は通常の論理演算について閉じている。以下では、すでに導入した型の構成法から各演算を組み立て、どの場合に命題的切り詰めが必要かを説明する。
-<!--/-->
-
-<!--en-->
-#### Truth
-<!--zh-->
-#### 真
-<!--ja-->
-#### 真
-<!--/-->
-
-<!--en-->
-The unit type represents trivial evidence. Its zero-level form in `Type ℓ-zero`{.Agda} is written `⊤₀`{.Agda}, and `⊤* {ℓ}`{.Agda} is its lift to an arbitrary universe level `ℓ`{.Agda}. Their unique elements are written `tt`{.Agda} and `tt*`{.Agda}. Since any two elements of a unit type are equal, `isProp⊤*`{.Agda} certifies that `⊤*`{.Agda} is a proposition.
-<!--zh-->
-单元类型表示平凡的证据。它位于 `Type ℓ-zero`{.Agda} 的零等级形式记作 `⊤₀`{.Agda}，提升到任意宇宙等级 `ℓ`{.Agda} 后记作 `⊤* {ℓ}`{.Agda}；二者的唯一元素分别记作 `tt`{.Agda} 与 `tt*`{.Agda}。单元类型中的任意两个元素都相等，因此 `isProp⊤*`{.Agda} 证明 `⊤*`{.Agda} 是命题。
-<!--ja-->
-単元型は自明な証拠を表す。`Type ℓ-zero`{.Agda} にあるレベル 0 の形を `⊤₀`{.Agda}、任意の宇宙レベル `ℓ`{.Agda} へ持ち上げた形を `⊤* {ℓ}`{.Agda} と書き、それぞれの唯一の要素を `tt`{.Agda} と `tt*`{.Agda} と書く。単元型の任意の二要素は等しいため、`isProp⊤*`{.Agda} は `⊤*`{.Agda} が命題であることを証明する。
-<!--/-->
-
-```agda
-open import Cubical.Data.Unit public
-  using ( tt; tt* )
-  renaming ( Unit to ⊤₀; Unit* to ⊤*; isPropUnit* to isProp⊤* )
-```
-
-<!--en-->
-The true proposition `⊤`{.Agda} and the unit type express the same trivial truth at two different levels of structure. The unit type is the underlying type of `⊤`{.Agda}; pairing `⊤*`{.Agda} with its propositionhood certificate `isProp⊤*`{.Agda} packages it as a proposition at any required universe level. Thus truth lies in the proposition universe because its underlying unit type is inhabited and all its elements are equal.
-<!--zh-->
-真命题 `⊤`{.Agda} 与单元类型表达的是同一种平凡成立性，只是所处的结构层面不同。单元类型是 `⊤`{.Agda} 的底层类型；把 `⊤*`{.Agda} 与它的命题性证书 `isProp⊤*`{.Agda} 配成一对，便得到所需宇宙等级上的真命题。因此，真属于命题宇宙，因为它的[底层]{.gloss}单元类型具有元素，且所有元素都相等。
-<!--ja-->
-真の命題 `⊤`{.Agda} と単元型は、同じ自明な真理を異なる構造のレベルで表す。単元型は `⊤`{.Agda} の基礎型である。`⊤*`{.Agda} とその命題性の証明 `isProp⊤*`{.Agda} を対にすれば、必要な宇宙レベルの真の命題としてまとめられる。したがって真は命題の宇宙に属する。基礎となる単元型には要素があり、そのすべての要素が等しいからである。
-<!--/-->
-
-```agda
-open import Cubical.Functions.Logic public using ( ⊤ )
-```
-
-<!--en-->
-#### Falsity
-<!--zh-->
-#### 假
-<!--ja-->
-#### 偽
-<!--/-->
-
-<!--en-->
-The [empty type]{.term-intro #empty-type} represents impossibility. Its zero-level form in `Type ℓ-zero`{.Agda} is written `⊥₀`{.Agda}, and `⊥* {ℓ}`{.Agda} is its lift to an arbitrary universe level `ℓ`{.Agda}. Neither has elements or constructors. If a branch of an argument nevertheless yields `x : ⊥*`{.Agda}, that branch's assumptions cannot hold, and `x`{.Agda} may be eliminated into any type:
-
-<div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
-
-<div class="single-line-code"><code>`⊥*-rec : ⊥* → A`{.Agda}</code></div>
-
-The eliminators `⊥₀-rec`{.Agda} and `⊥*-rec`{.Agda} do not compute an element of `A`{.Agda} from actual data. They say that there is no constructor case to handle. The certificates `isProp⊥`{.Agda} for `⊥₀`{.Agda} and `isProp⊥*`{.Agda} for `⊥*`{.Agda} are immediate for the same reason: there are no two elements whose equality would have to be proved.
-<!--zh-->
-[空类型]{.term-intro #empty-type}表示不可能性。它位于 `Type ℓ-zero`{.Agda} 的零等级形式记作 `⊥₀`{.Agda}，提升到任意宇宙等级 `ℓ`{.Agda} 后记作 `⊥* {ℓ}`{.Agda}。二者都没有元素，也没有构造子。如果某个论证分支中仍然得到 `x : ⊥*`{.Agda}，该分支的前提便不可能成立，因而可以把 `x`{.Agda} 消去到任意类型：
-
-<div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
-
-<div class="single-line-code"><code>`⊥*-rec : ⊥* → A`{.Agda}</code></div>
-
-消去子 `⊥₀-rec`{.Agda} 与 `⊥*-rec`{.Agda} 并非从实际数据中计算出 `A`{.Agda} 的元素，而是说根本没有需要处理的构造分支。`isProp⊥`{.Agda} 证明 `⊥₀`{.Agda} 是命题，`isProp⊥*`{.Agda} 则证明 `⊥*`{.Agda} 是命题；理由相同：其中不存在两个需要证明为相等的元素。
-<!--ja-->
-[空型]{.term-intro #empty-type}は不可能性を表す。`Type ℓ-zero`{.Agda} にあるレベル 0 の形を `⊥₀`{.Agda}、任意の宇宙レベル `ℓ`{.Agda} へ持ち上げた形を `⊥* {ℓ}`{.Agda} と書く。どちらにも要素も構成子もない。それでも論証のある分岐で `x : ⊥*`{.Agda} が得られたなら、その分岐の仮定は成立しえず、`x`{.Agda} を任意の型へ消去できる。
-
-<div class="single-line-code"><code>`⊥₀-rec : ⊥₀ → A`{.Agda}</code></div>
-
-<div class="single-line-code"><code>`⊥*-rec : ⊥* → A`{.Agda}</code></div>
-
-除去子 `⊥₀-rec`{.Agda} と `⊥*-rec`{.Agda} は、実際のデータから `A`{.Agda} の要素を計算するものではない。処理すべき構成子の場合が一つもないことを述べている。`isProp⊥`{.Agda} は `⊥₀`{.Agda} の、`isProp⊥*`{.Agda} は `⊥*`{.Agda} の命題性を示す。理由は同じで、等しさを証明すべき二要素が存在しない。
-<!--/-->
-
-```agda
-open import Cubical.Data.Empty public
-  using ( ⊥*; isProp⊥* )
-  renaming ( ⊥ to ⊥₀; rec to ⊥₀-rec; rec* to ⊥*-rec )
-
-open import Cubical.Data.Empty.Properties public using ( isProp⊥ )
-```
-
-<!--en-->
-The false proposition `⊥`{.Agda} and the empty type express the same impossibility at two different levels of structure. The empty type is the underlying type of `⊥`{.Agda}; pairing `⊥*`{.Agda} with its propositionhood certificate `isProp⊥*`{.Agda} packages it as a proposition at any required universe level. Thus falsity lies in the proposition universe because its underlying empty type has no elements, so all its elements are vacuously equal.
-<!--zh-->
-假命题 `⊥`{.Agda} 与空类型表达的是同一种不可能性，只是所处的结构层面不同。空类型是 `⊥`{.Agda} 的底层类型；把 `⊥*`{.Agda} 与它的命题性证书 `isProp⊥*`{.Agda} 配成一对，便得到所需宇宙等级上的假命题。因此，假属于命题宇宙，因为它的[底层]{.gloss}空类型没有元素，所以其中所有元素空虚地相等。
-<!--ja-->
-偽の命題 `⊥`{.Agda} と空型は、同じ不可能性を異なる構造のレベルで表す。空型は `⊥`{.Agda} の基礎型である。`⊥*`{.Agda} とその命題性の証明 `isProp⊥*`{.Agda} を対にすれば、必要な宇宙レベルの偽の命題としてまとめられる。したがって偽は命題の宇宙に属する。基礎となる空型には要素がないため、そのすべての要素が空虚に等しいからである。
-<!--/-->
-
-```agda
-⊥ : ∀ {ℓ} → hProp ℓ
-⊥ = ⊥* , isProp⊥*
-```
-
-<!--en-->
-#### Universal quantification
-<!--zh-->
-#### 全称量化
-<!--ja-->
-#### 全称量化
-<!--/-->
-
-<!--en-->
-For a family of propositions `P : A → hProp ℓ'`{.Agda}, universal quantification is the Π type introduced above: a proof is a dependent function that supplies a proof of `P x`{.Agda} for every `x : A`{.Agda}. The form `∀[ x ] P x`{.Agda} lets Agda infer the type of `x`{.Agda}, while `∀[ x ∶ A ] P x`{.Agda} displays it explicitly. No propositional truncation is needed. Each `P x`{.Agda} is a proposition, so any two dependent functions agree pointwise and are equal by function extensionality; this is the closure property `isPropΠ`{.Agda}.
-<!--zh-->
-对命题族 `P : A → hProp ℓ'`{.Agda}，全称量化就是前文介绍的 Π 类型：它的证明是一个依值函数，为每个 `x : A`{.Agda} 给出 `P x`{.Agda} 的证明。写作 `∀[ x ] P x`{.Agda} 时由 Agda 推断 `x`{.Agda} 的类型；写作 `∀[ x ∶ A ] P x`{.Agda} 时则把这个类型明确列出。这里不需要命题截断。每个 `P x`{.Agda} 都是命题，所以任意两个依值函数逐点相等，再由函数外延性可知它们相等；这正是 `isPropΠ`{.Agda} 所表达的封闭性。
-<!--ja-->
-命題族 `P : A → hProp ℓ'`{.Agda} に対する全称量化は、先に導入した Π 型である。その証明は、各 `x : A`{.Agda} に `P x`{.Agda} の証明を与える依存関数である。`∀[ x ] P x`{.Agda} と書けば `x`{.Agda} の型を Agda が推論し、`∀[ x ∶ A ] P x`{.Agda} と書けばその型を明示できる。ここでは命題的切り詰めは不要である。各 `P x`{.Agda} が命題なので、任意の二つの依存関数は各点で等しく、関数外延性によって関数そのものも等しくなる。これが `isPropΠ`{.Agda} の表す閉性である。
-<!--/-->
-
-```agda
-open import Cubical.Functions.Logic public using ( ∀[]-syntax; ∀[∶]-syntax )
-```
-
-<!--en-->
-#### Implication
-<!--zh-->
-#### 蕴涵
-<!--ja-->
-#### 含意
-<!--/-->
-
-<!--en-->
-`P ⇒ Q`{.Agda} is implication. Its evidence is a function taking each proof of `P`{.Agda} to a proof of `Q`{.Agda}, so implication is the non-dependent special case of the universal quantification just introduced. No propositional truncation is needed: because `Q`{.Agda} is a proposition, any two such functions agree at every input, and function extensionality makes the functions equal. Thus the function type itself is already a proposition, regardless of how many proofs `P`{.Agda} has.
-<!--zh-->
-`P ⇒ Q`{.Agda} 表示蕴涵。它的证据是一个函数，把 `P`{.Agda} 的每个证明变成 `Q`{.Agda} 的证明，因此蕴涵就是刚刚介绍的全称量化不带依赖时的特例。这里不需要命题截断：由于 `Q`{.Agda} 是命题，任意两个这样的函数在每个输入上都给出相等的结果，再由函数外延性可知两个函数相等。因此，无论 `P`{.Agda} 有多少证明，这个函数类型本身已经是命题。
-<!--ja-->
-`P ⇒ Q`{.Agda} は含意を表す。その証拠は `P`{.Agda} の各証明を `Q`{.Agda} の証明へ送る関数なので、いま導入した全称量化の、依存しない特別な場合である。ここでは命題的切り詰めは不要である。`Q`{.Agda} が命題であるため、任意の二つの関数は各入力で等しい結果を与え、関数外延性によって関数そのものも等しくなる。したがって `P`{.Agda} に証明がいくつあっても、この関数型はすでに命題である。
-<!--/-->
-
-```agda
-open import Cubical.Functions.Logic public using () renaming ( _⇒_ to infixr 10 _⇒_ )
-```
-
-<!--en-->
-#### Negation
-<!--zh-->
-#### 否定
-<!--ja-->
-#### 否定
-<!--/-->
-
-<!--en-->
-Negation is the special implication `¬ P`{.Agda} from `P`{.Agda} to the empty type underlying falsity: it says that any proof of `P`{.Agda} would yield an impossibility. Unlike general binary implication, negation remains at the universe level of `P`{.Agda}. Its closure under propositionhood can be read directly from two earlier certificates. First, `isProp⊥`{.Agda} says that the zero-level empty target type is a proposition. Then `isProp→`{.Agda} says that a function type is a proposition whenever its target type is, without requiring its source type to be a proposition. Applying it to `isProp⊥`{.Agda} therefore proves that the type underlying `¬ P`{.Agda} is a proposition. No propositional truncation is needed.
-<!--zh-->
-否定是从 `P`{.Agda} 到假命题[底层]{.gloss}空类型的特殊蕴涵，记作 `¬ P`{.Agda}：它断言 `P`{.Agda} 的任何证明都会导出不可能性。与一般的二元蕴涵不同，否定仍位于 `P`{.Agda} 所在的宇宙等级。它为何对命题封闭，可以直接由前文的两项证书看出。首先，`isProp⊥`{.Agda} 说明零等级空类型是命题；随后，`isProp→`{.Agda} 说明只要值域是命题，函数类型就是命题，而无须要求定义域也是命题。把 `isProp→`{.Agda} 用于 `isProp⊥`{.Agda}，便证明了 `¬ P`{.Agda} 的底层类型具有命题性。这里不需要命题截断。
-<!--ja-->
-否定 `¬ P`{.Agda} は、`P`{.Agda} から偽命題の基礎にある空型への特別な含意であり、`P`{.Agda} のどの証明からも不可能性が導かれることを述べる。一般の二項含意とは異なり、否定は `P`{.Agda} と同じ宇宙レベルにある。否定が命題について閉じることは、先に導入した二つの証明書から直接分かる。まず `isProp⊥`{.Agda} は、レベル 0 の空な終域が命題であることを示す。次に `isProp→`{.Agda} は、終域が命題なら、定義域の命題性を仮定せずとも関数型が命題になることを示す。したがって `isProp→`{.Agda} を `isProp⊥`{.Agda} に適用すれば、`¬ P`{.Agda} の基礎型が命題であることが証明される。命題的切り詰めは必要ない。
-<!--/-->
-
-```agda
-open import Cubical.Functions.Logic public using () renaming ( ¬_ to infix 13 ¬_ )
-```
-
-<!--en-->
-#### Propositional extensionality
-<!--zh-->
-#### 命题外延性
-<!--ja-->
-#### 命題外延性
-<!--/-->
-
-<!--en-->
-Mutual implication between propositions is called [logical equivalence]{.term-intro #logical-equivalence}. Propositional extensionality turns it into equality inside the proposition universe. Mutual implication packages two instances of the implication introduced above: one function from `P`{.Agda} to `Q`{.Agda} and one from `Q`{.Agda} to `P`{.Agda}. This package uses a product, the non-dependent case of a Σ type. `⇔toPath`{.Agda} turns the two functions into a path `P ≡ Q`{.Agda}. No propositional truncation is involved: since `P`{.Agda} and `Q`{.Agda} are propositions, their individual proofs carry no distinguishable data, so the two implications already express everything needed for their equality. The resulting path type is itself a proposition because `hProp`{.Agda} is a set.
-<!--zh-->
-命题之间的双向蕴涵称为[逻辑等价]{.term-intro #logical-equivalence}。命题外延性把它变成命题宇宙内部的相等。双向蕴涵把上文引入的蕴涵打包两次：一个函数从 `P`{.Agda} 到 `Q`{.Agda}，另一个函数从 `Q`{.Agda} 到 `P`{.Agda}。这个包是一个积，也就是 Σ 类型不带依赖时的特例。`⇔toPath`{.Agda} 把这两个函数变成路径 `P ≡ Q`{.Agda}。这里不需要命题截断：因为 `P`{.Agda} 与 `Q`{.Agda} 都是命题，各自的证明不携带可区分的资料，所以两向蕴涵已经表达了建立二者相等所需的全部信息。又因为 `hProp`{.Agda} 是集合，所得的路径类型本身也是命题。
-<!--ja-->
-命題間の双方向の含意を[論理的同値]{.term-intro #logical-equivalence}と呼ぶ。命題外延性は、それを命題の宇宙における等しさへ変える。双方向の含意は、先に導入した含意を二つまとめたものである。一方の関数は `P`{.Agda} から `Q`{.Agda} へ、もう一方は `Q`{.Agda} から `P`{.Agda} へ進む。この組は積、すなわち Σ 型の依存しない特別な場合である。`⇔toPath`{.Agda} はこの二つの関数からパス `P ≡ Q`{.Agda} を作る。ここでも命題的切り詰めは不要である。`P`{.Agda} と `Q`{.Agda} は命題なので、その証明に区別できるデータはなく、二方向の含意が両者の等しさに必要な情報をすべて表すからである。さらに `hProp`{.Agda} は集合なので、得られるパス型も命題である。
+互いに他を含意する二つの命題は、同じ論理的な情報をもつ。命題間の双方向の含意を[論理的同値]{.term-intro #logical-equivalence}と呼ぶ。すなわち `⟨ P ⟩`{.Agda} から `⟨ Q ⟩`{.Agda} への関数と、`⟨ Q ⟩`{.Agda} から `⟨ P ⟩`{.Agda} への関数の組である。命題外延性は、それを命題の宇宙における等しさへ変える。`⇔toPath`{.Agda} はこの二つの関数からパス `P ≡ Q`{.Agda} を作る。これ以上のものは要らない。`P`{.Agda} と `Q`{.Agda} は命題なので、その証明に区別できるデータはなく、二つの関数が両者の等しさに必要な情報をすべて表すからである。一般の型では、両方向の写像だけではまだ型同値にならない。型同値は往復がもとに戻ることも要求する。
 <!--/-->
 
 ```agda
 open import Cubical.Functions.Logic public using ( ⇔toPath )
 ```
-
-<!--en-->
-#### Existential quantification
-<!--zh-->
-#### 存在量化
-<!--ja-->
-#### 存在量化
-<!--/-->
-
-<!--en-->
-Existential quantification begins with the Σ type introduced above. Its dependent pairs contain both a [witness]{.term-intro #witness} `x : A`{.Agda} and a proof of `P x`{.Agda}. Even though every `P x`{.Agda} is a proposition, the witnesses in `A`{.Agda} may be distinguishable, so this Σ type need not be a proposition. The notation therefore applies propositional truncation: `∃[ x ] P x`{.Agda} lets Agda infer the type of the witness, while `∃[ x ∶ A ] P x`{.Agda} states it explicitly, and both forget which witness was chosen while retaining that some witness exists. Existential quantification therefore needs truncation because its untruncated evidence contains an arbitrary element of `A`{.Agda}, whereas the preceding universal quantification and implication do not.
-<!--zh-->
-存在量化从前文介绍的 Σ 类型出发，其依值对同时包含[见证]{.term-intro #witness} `x : A`{.Agda} 与 `P x`{.Agda} 的证明。即使每个 `P x`{.Agda} 都是命题，`A`{.Agda} 中的见证仍可能彼此不同，所以这个 Σ 类型未必是命题。因此，这套记法还要加上命题截断：`∃[ x ] P x`{.Agda} 让 Agda 推断见证的类型，`∃[ x ∶ A ] P x`{.Agda} 则明确写出这个类型；二者都忘掉具体选中了哪个见证，只保留某个见证存在。因此，存在量化需要截断，因为未经截断的证据含有 `A`{.Agda} 中的任意元素；前面的全称量化与蕴涵则没有这种额外资料。
-<!--ja-->
-存在量化は、先に導入した Σ 型から始まる。その依存対は、[証人]{.term-intro #witness} `x : A`{.Agda} と `P x`{.Agda} の証明をともに含む。各 `P x`{.Agda} が命題でも、`A`{.Agda} の証人どうしは区別できるかもしれないため、この Σ 型は命題とは限らない。そこで、この記法はさらに命題的切り詰めを施す。`∃[ x ] P x`{.Agda} は証人の型を Agda に推論させ、`∃[ x ∶ A ] P x`{.Agda} はその型を明示するが、どちらも選ばれた証人を忘れ、何らかの証人が存在することだけを残す。したがって、切り詰める前の証拠が `A`{.Agda} の任意の要素を含むため、存在量化には切り詰めが必要である。先に見た全称量化と含意には、このような余分なデータはない。
-<!--/-->
-
-```agda
-open import Cubical.Functions.Logic public using ( ∃[]-syntax; ∃[∶]-syntax )
-```
-
-<!--en-->
-#### Conjunction
-<!--zh-->
-#### 合取
-<!--ja-->
-#### 連言
-<!--/-->
-
-<!--en-->
-The corresponding non-dependent case of the Σ construction is conjunction. For propositions `P`{.Agda} and `Q`{.Agda}, a proof of `P ∧ Q`{.Agda} is a pair containing one proof of `P`{.Agda} and one proof of `Q`{.Agda}. Unlike the general existential quantification above, no propositional truncation is needed. Since each component is already a proposition, any two first components are equal and any two second components are equal, so the two pairs are equal; this is exactly the closure property `isProp×`{.Agda}. The conjunction therefore remains a proposition while retaining both of its proofs, and its universe level is the maximum of the two input levels.
-<!--zh-->
-Σ 构造相应的不带依赖的特例是合取。对命题 `P`{.Agda} 与 `Q`{.Agda}，`P ∧ Q`{.Agda} 的证明就是一对资料，分别包含 `P`{.Agda} 与 `Q`{.Agda} 的证明。与上面的存在量化不同，这里不需要命题截断。因为两个分量本来都是命题，任意两个第一分量彼此相等，任意两个第二分量也彼此相等，所以两对资料必定相等；这正是 `isProp×`{.Agda} 所表达的封闭性。因此，合取可以保留两边的证明而仍为命题，其宇宙等级取两个输入等级的最大值。
-<!--ja-->
-Σ 構成に対応する依存しない特別な場合が連言である。命題 `P`{.Agda} と `Q`{.Agda} に対して、`P ∧ Q`{.Agda} の証明は、`P`{.Agda} の証明と `Q`{.Agda} の証明を一つずつ収めた対である。上の一般的な存在量化とは異なり、ここでは命題的切り詰めは不要である。各成分がすでに命題なので、二つの第一成分は等しく、二つの第二成分も等しくなり、したがって二つの対も等しくなる。これが `isProp×`{.Agda} の表す閉性である。連言は両方の証明を保持したまま命題であり、その宇宙レベルは二つの入力レベルの最大値になる。
-<!--/-->
-
-```agda
-open import Cubical.Functions.Logic public using () renaming ( _⊓_ to infixr 12 _∧_ )
-```
-
-<!--en-->
-#### Disjunction
-<!--zh-->
-#### 析取
-<!--ja-->
-#### 選言
-<!--/-->
-
-<!--en-->
-The other binary operation is disjunction, `P ∨ Q`{.Agda}. Before truncation, its evidence has the sum type introduced above: `inl p`{.Agda} records a proof `p`{.Agda} of `P`{.Agda}, while `inr q`{.Agda} records a proof `q`{.Agda} of `Q`{.Agda}. Even when `P`{.Agda} and `Q`{.Agda} are propositions, this sum need not be a proposition. If both sides hold, its left and right constructors still record distinguishable choices. Disjunction therefore applies propositional truncation to the sum. It forgets the chosen constructor and the proof carried by it, retaining only that at least one side holds. The truncation is what makes disjunction proposition-valued.
-<!--zh-->
-另一个二元运算是析取 `P ∨ Q`{.Agda}。在截断之前，它的证据就是前文介绍的和类型：`inl p`{.Agda} 记录 `P`{.Agda} 的证明 `p`{.Agda}，`inr q`{.Agda} 记录 `Q`{.Agda} 的证明 `q`{.Agda}。即使 `P`{.Agda} 与 `Q`{.Agda} 都是命题，这个和类型也未必是命题；当两边都成立时，左右两个构造子仍然记录着可区分的选择。因此，析取要对这个和类型作命题截断，忘掉所选构造子及其中携带的证明，只保留「至少一边成立」。正是这一步截断使析取仍然取值于命题。
-<!--ja-->
-もう一つの二項演算が選言 `P ∨ Q`{.Agda} である。切り詰める前の証拠は、先に導入した直和型である。`inl p`{.Agda} は `P`{.Agda} の証明 `p`{.Agda} を、`inr q`{.Agda} は `Q`{.Agda} の証明 `q`{.Agda} を記録する。`P`{.Agda} と `Q`{.Agda} がともに命題でも、この直和型は命題とは限らない。両方が成り立つとき、左右の構成子はなお区別できる選択を記録するからである。そこで選言はこの直和型を命題的に切り詰め、選ばれた構成子とその証明を忘れ、少なくとも一方が成り立つことだけを残す。この切り詰めによって、選言は命題値になる。
-<!--/-->
-
-```agda
-open import Cubical.Functions.Logic public using () renaming ( _⊔_ to infixr 12 _∨_ )
-```
-
-<!--en-->
-The cubical library calls conjunction and disjunction [_⊓_](Cubical.Functions.Logic.html#_⊓_){.Agda} and [_⊔_](Cubical.Functions.Logic.html#_⊔_){.Agda}; the Prelude renames them to the usual logical signs, and its import directives also fix the precedences of the four connectives. Negation binds most tightly, then conjunction and disjunction, then implication, and the binary connectives group to the right. Thus `¬ P ∧ Q ⇒ R`{.Agda} reads as `((¬ P) ∧ Q) ⇒ R`{.Agda}.
-<!--zh-->
-cubical 库把合取与析取称为 [_⊓_](Cubical.Functions.Logic.html#_⊓_){.Agda} 与 [_⊔_](Cubical.Functions.Logic.html#_⊔_){.Agda}；基础词汇把它们改名为通常的逻辑符号，并在同一批导入指令中规定四个联结词的优先级。否定结合得最紧，其次是合取与析取，再次是蕴涵；二元联结词向右结合。因此 `¬ P ∧ Q ⇒ R`{.Agda} 读作 `((¬ P) ∧ Q) ⇒ R`{.Agda}。
-<!--ja-->
-cubical ライブラリは連言と選言を [_⊓_](Cubical.Functions.Logic.html#_⊓_){.Agda} と [_⊔_](Cubical.Functions.Logic.html#_⊔_){.Agda} と呼ぶ。基礎語彙はそれらを通常の論理記号に改名し、同じインポート指示で四つの結合子の優先順位も定める。否定が最も強く結合し、次に連言と選言、その次が含意であり、二項結合子は右に結合する。したがって `¬ P ∧ Q ⇒ R`{.Agda} は `((¬ P) ∧ Q) ⇒ R`{.Agda} と読む。
-<!--/-->
 
 <!--en-->
 ### [Classes]{.term-intro #class} and membership
@@ -2229,7 +1847,7 @@ The inductive type `Bool`{.Agda} has exactly two constructors, `true`{.Agda} and
 
 $$\frac{}{\mathsf{true}:\operatorname{Bool}}\qquad\frac{}{\mathsf{false}:\operatorname{Bool}}$$
 
-Consequently, defining a function out of `Bool`{.Agda} amounts to giving one result for `true`{.Agda} and one for `false`{.Agda}. Booleans are useful when a computation must return one of two distinguishable labels, as in a finite test or a mask. They should not be confused with the propositions truth and falsity introduced above: `true`{.Agda} and `false`{.Agda} are two values of the ordinary data type `Bool`{.Agda}, rather than proofs of propositions.
+Consequently, defining a function out of `Bool`{.Agda} amounts to giving one result for `true`{.Agda} and one for `false`{.Agda}. Booleans are useful when a computation must return one of two distinguishable labels, as in a finite test or a mask. They should not be confused with the unit and empty types introduced above: `true`{.Agda} and `false`{.Agda} are two values of one ordinary data type `Bool`{.Agda}, not a type with an element and a type without one.
 <!--zh-->
 ### 布尔类型
 
@@ -2237,7 +1855,7 @@ Consequently, defining a function out of `Bool`{.Agda} amounts to giving one res
 
 $$\frac{}{\mathsf{true}:\operatorname{Bool}}\qquad\frac{}{\mathsf{false}:\operatorname{Bool}}$$
 
-因此，要定义一个以 `Bool`{.Agda} 为输入的函数，只需分别给出输入为 `true`{.Agda} 和 `false`{.Agda} 时的结果。当计算需要返回两个可区分的标记之一时，例如有限测试或掩码，布尔值便很有用。它们不应与上文引入的真命题和假命题混淆：`true`{.Agda} 与 `false`{.Agda} 是普通数据类型 `Bool`{.Agda} 的两个值，而不是命题的证明。
+因此，要定义一个以 `Bool`{.Agda} 为输入的函数，只需分别给出输入为 `true`{.Agda} 和 `false`{.Agda} 时的结果。当计算需要返回两个可区分的标记之一时，例如有限测试或掩码，布尔值便很有用。它们不应与上文引入的单元类型和空类型混淆：`true`{.Agda} 与 `false`{.Agda} 是同一个普通数据类型 `Bool`{.Agda} 的两个值，而不是一个有元素的类型与一个没有元素的类型。
 <!--ja-->
 ### ブール型
 
@@ -2245,7 +1863,7 @@ $$\frac{}{\mathsf{true}:\operatorname{Bool}}\qquad\frac{}{\mathsf{false}:\operat
 
 $$\frac{}{\mathsf{true}:\operatorname{Bool}}\qquad\frac{}{\mathsf{false}:\operatorname{Bool}}$$
 
-したがって `Bool`{.Agda} からの関数を定めるには、`true`{.Agda} の場合と `false`{.Agda} の場合の結果を一つずつ与えればよい。ブール値は、有限な判定やマスクのように、計算が区別できる二つのラベルの一方を返すときに役立つ。上で導入した真と偽の命題とは区別しなければならない。`true`{.Agda} と `false`{.Agda} は通常のデータ型 `Bool`{.Agda} の二つの値であり、命題の証明ではない。
+したがって `Bool`{.Agda} からの関数を定めるには、`true`{.Agda} の場合と `false`{.Agda} の場合の結果を一つずつ与えればよい。ブール値は、有限な判定やマスクのように、計算が区別できる二つのラベルの一方を返すときに役立つ。上で導入した単元型と空型とは区別しなければならない。`true`{.Agda} と `false`{.Agda} は一つの通常のデータ型 `Bool`{.Agda} の二つの値であり、元をもつ型と元をもたない型ではない。
 <!--/-->
 
 ```agda
@@ -2563,19 +2181,18 @@ This chapter introduced the host-level vocabulary used throughout the book:
 
 - `Type`{.Agda} and `Level`{.Agda} describe type universes and their levels;
 - Π types represent dependent functions, Σ types represent dependent pairs, and sum types distinguish values constructed from either of two input types;
+- the unit type `⊤*`{.Agda} records trivial evidence and the empty type `⊥*`{.Agda} records impossibility;
 - record types flatten nested Σ types through named fields and constructors;
 - `Lift`{.Agda} moves types between universe levels;
 - path types represent equality; `transport`{.Agda}, `subst`{.Agda} and its two-argument generalization `subst2`{.Agda} move data along paths;
-- homotopy levels describe the equality structure retained by a type, while propositionhood is preserved by Π types, Σ types and products; `Σ≡Prop`{.Agda} reduces equality of proof-carrying dependent pairs to equality of their first components;
-- type equivalence `A ≃ B`{.Agda} means that every fibre of a map is contractible; `Iso`{.Agda} constructs it from explicit maps and round-trip laws, and the equivalence carries elements, paths and homotopy levels between types;
-- `hProp`{.Agda} is the universe of propositions, `isSetHProp`{.Agda} describes its equality structure, and `⟨_⟩`{.Agda} extracts the statement of a proposition;
-- propositional truncation `∥ A ∥₁`{.Agda} retains whether `A`{.Agda} is inhabited while forgetting its particular witness; `rec₁`{.Agda} eliminates it into propositions and `map₁`{.Agda} maps it to another truncation;
-- truth and falsity, conjunction and disjunction, implication and negation, and universal and existential quantification provide the logical operations on the proposition universe; propositional extensionality turns implications in both directions into equality of propositions;
+- homotopy levels describe the equality structure retained by a type; propositionhood is preserved by Π types, Σ types and products and holds for the unit type, the empty type and every function type into the empty type; `Σ≡Prop`{.Agda} reduces equality of proof-carrying dependent pairs to equality of their first components;
+- type equivalence `A ≃ B`{.Agda} means that every fibre of a map is contractible; `Iso`{.Agda} constructs it from explicit maps and round-trip laws, and the equivalence carries elements and homotopy levels between types;
+- `hProp`{.Agda} is the universe of propositions, `⟨_⟩`{.Agda} extracts the statement of a proposition, and propositional extensionality turns logical equivalence into equality of propositions;
 - a class is a predicate valued in the universe of propositions, and `_∈ᶜ_`{.Agda} expresses class membership;
 - `Bool`{.Agda} is the two-element data type whose constructors `true`{.Agda} and `false`{.Agda} provide distinguishable computational labels;
 - `ℕ`{.Agda} supplies natural numbers and addition, `Fin n`{.Agda} supplies indices below `n`{.Agda}, and `Vec A n`{.Agda} supplies length-indexed sequences with bounded lookup and length-preserving map;
 
-Together these notions form the basic formal language adopted in this book.
+Together these notions form the basic formal language adopted in this book. The next chapter builds the propositional logic of the book from these type formers.
 <!--zh-->
 ## 小结
 
@@ -2583,19 +2200,18 @@ Together these notions form the basic formal language adopted in this book.
 
 - `Type`{.Agda} 与 `Level`{.Agda} 描述类型宇宙及其等级；
 - Π 类型表示依值函数，Σ 类型表示依值对，和类型区分由两个输入类型中哪一侧构造出的元素；
+- 单元类型 `⊤*`{.Agda} 记录平凡的证据，空类型 `⊥*`{.Agda} 记录不可能性；
 - 记录类型以具名字段和构造子展平多重嵌套的 Σ 类型；
 - `Lift`{.Agda} 在宇宙等级之间搬移类型；
 - 路径类型表示相等；`transport`{.Agda}、`subst`{.Agda} 及其双参数推广 `subst2`{.Agda} 沿路径搬移数据；
-- 同伦等级描述类型保留的相等结构；命题性对 Π 类型、Σ 类型和积封闭，`Σ≡Prop`{.Agda} 把携带证明的依值对相等归结为第一分量相等；
-- 类型等价 `A ≃ B`{.Agda} 表示一个映射的每束纤维可缩；`Iso`{.Agda} 通过显式映射与往返律构造它，所得等价在类型之间传递元素、路径与同伦等级；
-- `hProp`{.Agda} 是命题宇宙，`isSetHProp`{.Agda} 描述其相等结构，`⟨_⟩`{.Agda} 取出命题的表述；
-- 命题截断 `∥ A ∥₁`{.Agda} 保留 `A`{.Agda} 是否有元素，却忘去具体见证；`rec₁`{.Agda} 把它消去到命题，`map₁`{.Agda} 则把它映射到另一个截断；
-- 真与假、合取与析取、蕴涵与否定、全称量化与存在量化，构成命题宇宙上的逻辑运算；命题外延性把两个方向的蕴涵变成命题相等；
+- 同伦等级描述类型保留的相等结构；命题性对 Π 类型、Σ 类型和积封闭，单元类型、空类型与每个到空类型的函数类型都是命题，`Σ≡Prop`{.Agda} 把携带证明的依值对相等归结为第一分量相等；
+- 类型等价 `A ≃ B`{.Agda} 表示一个映射的每束纤维可缩；`Iso`{.Agda} 通过显式映射与往返律构造它，所得等价在类型之间传递元素与同伦等级；
+- `hProp`{.Agda} 是命题宇宙，`⟨_⟩`{.Agda} 取出命题的表述，命题外延性把逻辑等价变成命题相等；
 - 类是取值于命题宇宙的谓词，`_∈ᶜ_`{.Agda} 表示类的成员关系；
 - `Bool`{.Agda} 是二元素数据类型，其构造子 `true`{.Agda} 与 `false`{.Agda} 提供两个可区分的计算标记；
 - `ℕ`{.Agda} 提供自然数及其加法，`Fin n`{.Agda} 提供小于 `n`{.Agda} 的索引，`Vec A n`{.Agda} 提供带长度索引、不会越界查找且映射后长度不变的序列；
 
-这些概念共同组成了本书所采用的基本形式语言。
+这些概念共同组成了本书所采用的基本形式语言。下一章用这些类型构造搭建本书的命题逻辑。
 <!--ja-->
 ## まとめ
 
@@ -2603,17 +2219,16 @@ Together these notions form the basic formal language adopted in this book.
 
 - `Type`{.Agda} と `Level`{.Agda} は型宇宙とそのレベルを記述する。
 - Π 型は依存関数を、Σ 型は依存対を表し、直和型は二つの入力型のどちら側から構成された元かを区別する。
+- 単元型 `⊤*`{.Agda} は自明な証拠を、空型 `⊥*`{.Agda} は不可能性を記録する。
 - レコード型は、名前付きフィールドと構成子によって、入れ子になった Σ 型を平坦に表す。
 - `Lift`{.Agda} は型を宇宙レベル間で移す。
 - パス型は等しさを表し、`transport`{.Agda}、`subst`{.Agda}、その二引数への一般化 `subst2`{.Agda} はパスに沿ってデータを移す。
-- ホモトピーレベルは型に残る等しさの構造を記述する。命題性は Π 型、Σ 型、積について閉じ、`Σ≡Prop`{.Agda} は証明を携える依存対の等しさを第一成分の等しさへ帰着させる。
-- 型同値 `A ≃ B`{.Agda} は写像の各ファイバーが可縮であることを表す。`Iso`{.Agda} は明示的な写像と往復則から同値を構成し、得られた同値が型の間で要素、パス、ホモトピーレベルを移す。
-- `hProp`{.Agda} は命題の宇宙であり、`isSetHProp`{.Agda} はその等しさの構造を記述し、`⟨_⟩`{.Agda} は命題の記述を取り出す。
-- 命題的切り詰め `∥ A ∥₁`{.Agda} は `A`{.Agda} に要素があるかを保ちつつ、具体的な証人を忘れる。`rec₁`{.Agda} はそれを命題へ除去し、`map₁`{.Agda} は別の切り詰めへ写す。
-- 真と偽、連言と選言、含意と否定、全称量化と存在量化が、命題の宇宙における論理演算を与える。命題外延性は二方向の含意を命題の等しさへ変える。
+- ホモトピーレベルは型に残る等しさの構造を記述する。命題性は Π 型、Σ 型、積について閉じ、単元型、空型、空型へのすべての関数型は命題であり、`Σ≡Prop`{.Agda} は証明を携える依存対の等しさを第一成分の等しさへ帰着させる。
+- 型同値 `A ≃ B`{.Agda} は写像の各ファイバーが可縮であることを表す。`Iso`{.Agda} は明示的な写像と往復則から同値を構成し、得られた同値が型の間で要素とホモトピーレベルを移す。
+- `hProp`{.Agda} は命題の宇宙であり、`⟨_⟩`{.Agda} は命題の記述を取り出し、命題外延性は論理的同値を命題の等しさへ変える。
 - クラスは命題の宇宙に値をとる述語であり、`_∈ᶜ_`{.Agda} はクラスへの所属を表す。
 - `Bool`{.Agda} は二要素のデータ型であり、構成子 `true`{.Agda} と `false`{.Agda} が区別できる計算上のラベルを与える。
 - `ℕ`{.Agda} は自然数と加法を、`Fin n`{.Agda} は `n`{.Agda} 未満の添字を、`Vec A n`{.Agda} は範囲外参照を許さず写像で長さを保つ長さ付き列を与える。
 
-これらの概念が、本書で採用する基本的な形式言語を構成する。
+これらの概念が、本書で採用する基本的な形式言語を構成する。次章では、これらの型の構成から本書の命題論理を組み立てる。
 <!--/-->

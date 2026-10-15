@@ -31,9 +31,22 @@
 open import Base.Prelude
 module DataImageShift {ℓ : Level} where
 
+-- The logic on hProp that Base.Prelude exported before wave L1 (2026-10-15),
+-- imported here so that this probe keeps its original statements.
+open import Cubical.HITs.PropositionalTruncation
+  using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁; map to map₁ )
+open import Cubical.Functions.Logic
+  using ( ∥_∥ₚ; ⊤; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
+  renaming ( _⇒_ to infixr 10 _⇒_; ¬_ to infix 13 ¬_; _⊓_ to infixr 12 _∧_; _⊔_ to infixr 12 _∨_ )
+open import Cubical.Foundations.HLevels using ( isSetHProp; inhProp→isContr; Π-contractDom )
+
+⊥ : ∀ {ℓ} → hProp ℓ
+⊥ = ⊥* , isProp⊥*
+
+
 open import Base.DoubleNegationSheaf
   using ( isNull; isIrrefutable; isSheaf; ⟨_⟩♯; ∥∥♯→¬¬; ∣_∣♯; isSheafΣnull; isSheaf→null
-        ; null¬; nullΠ; null∧; null⇒; null⊤ )
+        ; null¬; nullΠ; null×; null→; null⊤ )
 open import Base.InternalClassical using ( hasSize )
 open import Base.Resizing using ( StableResizing; NullResizing; lowerNull )
 open import FOL.ZFStructure using ( sheafTruth; module TruthView )
@@ -66,7 +79,7 @@ module Decision (A : hProp (ℓ-suc ℓ)) where
     isPropD (inr na) (inl a) = ⊥₀-rec (na a)
     isPropD (inr na) (inr na') = cong inr (⟨ ¬ A ⟩isProp na na')
 
-  irrD : isIrrefutable D
+  irrD : isIrrefutable ⟨ D ⟩
   irrD k = k (inr λ a → k (inl a))
 
   isInl : ⟨ A ⟩ ⊎ ⟨ ¬ A ⟩ → hProp ℓ
@@ -105,7 +118,7 @@ irrefutableResizing→description′ ir P d = isoToEquiv (iso (λ y _ → y) bac
   c = ir P d
   Q = c .fst
   e = c .snd
-  dQ : isIrrefutable Q
+  dQ : isIrrefutable ⟨ Q ⟩
   dQ k = d λ p → k (equivFun e p)
   back : (⟨ P ⟩ → V♯) → V♯
   back h = glue Q dQ (λ q → h (invEq e q))
@@ -148,7 +161,7 @@ private
   isPropZ : (a₀ : V♯) → isProp (Z a₀)
   isPropZ a₀ = isPropΠ (isPropColl a₀)
 
-  glueCase : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h)
+  glueCase : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z (h p)) → Z (glue P d h)
   glueCase P d h ih u = nullColl (glue P d h) u P d λ p → subst Z (sym (glue-β P d h p)) (ih p) u
 
 description→dataImageShift : Description → DataImageShift
@@ -172,8 +185,8 @@ module Selector (A : Ω⁺) where
 
   isc : ⟨ IsClass c ⟩♯
   isc k = dec (rec₁ isProp⊥ (⊎-rec
-    (λ a → k ∣ one , (λ z → (λ f → f .fst a) , (λ e → (λ _ → e) , (λ na → ⊥₀-rec (na a)))) ∣₁)
-    (λ na → k ∣ ∅ , (λ z → (λ f → f .snd na) , (λ e → (λ a → ⊥₀-rec (na a)) , (λ _ → e))) ∣₁)))
+    (λ a → k (one , (λ z → (λ f → f .fst a) , (λ e → (λ _ → e) , (λ na → ⊥₀-rec (na a))))))
+    (λ na → k (∅ , (λ z → (λ f → f .snd na) , (λ e → (λ a → ⊥₀-rec (na a)) , (λ _ → e)))))))
 
   v : V⁺
   v = c , isc
@@ -199,9 +212,9 @@ dataImageShift→sr ds A nA = ∈-small one b .fst
   b = ds one u .fst
   coll = ds one u .snd
   inImg : ⟨ A ⟩ → ⟨ Img one ⟩♯
-  inImg a k = k ∣ ∅ , ∅∈one , A→rep a ∣₁
+  inImg a k = k (∅ , ∅∈one , A→rep a)
   fromImg : ⟨ Img one ⟩♯ → ⟨ A ⟩
-  fromImg q = stable (A , nA) λ na → q (rec₁ isProp⊥ λ { (x , m , r) → na (rep→A one r (eq-refl one)) })
+  fromImg q = stable (A , nA) λ na → q (λ { (x , m , r) → na (rep→A one r (eq-refl one)) })
 
 ------------------------------------------------------------------------
 -- (F3c) bounded extraction from StableResizing alone
@@ -219,14 +232,14 @@ module BoundedE (sr : StableResizing ℓ) (P : V♯ → Ω⁺)
 
   nullSol : (b : V♯) → isNull ℓ (Sol b)
   nullSol b = isSheaf→null (Sol b) (isSheafΣnull isSheafV♯ (λ y → (y ∈ b) .fst ∧ P y .fst)
-    λ y → null∧ ℓ ((y ∈ b) .fst) (P y .fst) ((y ∈ b) .snd) (lowerNull (P y .fst) (P y .snd)))
+    λ y → null× ℓ ((y ∈ b) .fst) (P y .fst) ((y ∈ b) .snd) (lowerNull (P y .fst) (P y .snd)))
 
   private
     Zb : V♯ → hProp (ℓ-suc ℓ)
     Zb b = (¬ ¬ Sol b) ⇒ Sol b
 
     nullZb : (b : V♯) → isNull ℓ (Zb b)
-    nullZb b = null⇒ ℓ (¬ ¬ Sol b) (Sol b) (nullSol b)
+    nullZb b = null→ ℓ ⟨ ¬ ¬ Sol b ⟩ (Sol b) (nullSol b)
 
     -- a presented set: small copies of P on the index type, then gluing along the
     -- small irrefutable truncation of the solutions
@@ -239,8 +252,8 @@ module BoundedE (sr : StableResizing ℓ) (P : V♯ → Ω⁺)
       Q₀ i = sz i .fst
       T : hProp ℓ
       T = ∥ Σ[ i ∶ X ] ⟨ Q₀ i ⟩ ∥ₚ
-      irrT : isIrrefutable T
-      irrT k = nn λ { (y , m , p) → ∥∥♯→¬¬ m (rec₁ isProp⊥ λ { (i , e) →
+      irrT : isIrrefutable ⟨ T ⟩
+      irrT k = nn λ { (y , m , p) → ∥∥♯→¬¬ m (λ { (i , e) →
         k ∣ i , equivFun (sz i .snd) (subst (λ y → ⟨ P y ⟩♯) (sym e) p) ∣₁ }) }
       f : (Σ[ i ∶ X ] ⟨ Q₀ i ⟩) → V♯
       f (i , _) = ix i
@@ -282,7 +295,7 @@ dataImageShift→description ds = sheaf⁺→description sh
     c : V♯ → Ω⁺
     c z = ∀⁺ λ (p : ⟨ P ⟩) → eqᵥ (h p) z
     isc : ⟨ IsClass c ⟩♯
-    isc k = d λ p → k ∣ h p , (λ z → (λ f → f p) , (λ e p' → subst (λ q → ⟨ eqᵥ (h q) z ⟩♯) (⟨ P ⟩isProp p p') e)) ∣₁
+    isc k = d λ p → k (h p , (λ z → (λ f → f p) , (λ e p' → subst (λ q → ⟨ eqᵥ (h q) z ⟩♯) (⟨ P ⟩isProp p p') e)))
     u : (x : V♯) → x ∈ᵗ one → V⁺
     u _ _ = c , isc
     open Family one u using ( Img )
@@ -290,7 +303,7 @@ dataImageShift→description ds = sheaf⁺→description sh
     coll = ds one u .snd
     -- every member of b is, under p, the set h p
     mem→h : (y : V♯) → y ∈ᵗ b → (p : ⟨ P ⟩) → y ≡ h p
-    mem→h y m p = stableV♯ y (h p) λ k → subst ⟨_⟩♯ (coll y) (ᵗ→mem y b m) (rec₁ isProp⊥ λ { (x , _ , r) →
+    mem→h y m p = stableV♯ y (h p) λ k → subst ⟨_⟩♯ (coll y) (ᵗ→mem y b m) (λ { (x , _ , r) →
       k (sym (eq→≡ {h p} {y} (r y .fst (eq-refl y) p))) })
     unique : (y y' : V♯) → ⟨ memᵥ y b ⟩♯ → ⟨ memᵥ y' b ⟩♯ → y ≡ y'
     unique y y' m m' = stableV♯ y y' λ k → d λ p →
@@ -300,7 +313,7 @@ dataImageShift→description ds = sheaf⁺→description sh
       where
       m : (p : ⟨ P ⟩) → h p ∈ᵗ b
       m p = mem→ᵗ (h p) b (subst ⟨_⟩♯ (sym (coll (h p))) λ k' →
-        k' ∣ ∅ , ∅∈one , (λ z → (λ e p' → subst (λ q → ⟨ eqᵥ (h q) z ⟩♯) (⟨ P ⟩isProp p p') e) , (λ f → f p)) ∣₁)
+        k' (∅ , ∅∈one , (λ z → (λ e p' → subst (λ q → ⟨ eqᵥ (h q) z ⟩♯) (⟨ P ⟩isProp p p') e) , (λ f → f p))))
     w = boundedExtraction sr (λ y → memᵥ y b) unique b exists
     x : V♯
     x = w .fst
@@ -331,7 +344,7 @@ imageShift→repShiftᵐ sr sh a₀ u k = sh a₀ u λ { (b , coll) → k λ x m
     unique y y' r r' = η-≡ y y' (≈ᵥ→≡ {η y} {u x m} r ∙ sym (≈ᵥ→≡ {η y'} {u x m} r'))
     exists : ((Σ[ y ∶ V♯ ] ((y ∈ᵗ b) × ⟨ R y ⟩♯)) → ⊥₀) → ⊥₀
     exists k' = η-cover (u x m) λ { (y , e) →
-      k' (y , mem→ᵗ y b (subst ⟨_⟩♯ (sym (coll y)) λ k'' → k'' ∣ x , m , ≡→≈ᵥ {η y} {u x m} e ∣₁)
+      k' (y , mem→ᵗ y b (subst ⟨_⟩♯ (sym (coll y)) λ k'' → k'' (x , m , ≡→≈ᵥ {η y} {u x m} e))
             , ≡→≈ᵥ {η y} {u x m} e) }
     w = boundedExtraction sr R unique b exists
 
@@ -342,7 +355,7 @@ private
   isPropZ′ : (a₀ : V♯) → isProp (Z′ a₀)
   isPropZ′ a₀ = isPropΠ2 λ _ _ → isProp⊥
 
-  glueCase′ : (P : hProp ℓ) (d : isIrrefutable P) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z′ (h p)) → Z′ (glue P d h)
+  glueCase′ : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) → ((p : ⟨ P ⟩) → Z′ (h p)) → Z′ (glue P d h)
   glueCase′ P d h ih u k = d λ p → subst Z′ (sym (glue-β P d h p)) (ih p) u k
 
 repShiftᵐ→imageShift : RepShiftᵐ → ImageShift
@@ -356,7 +369,7 @@ repShiftᵐ→imageShift rs = elimProp {Z = Z′} isPropZ′ st glueCase′
 -- (F3e) the one-member family gives nothing
 
 -- the ¬¬-form of every Description instance holds with no assumption
-description-irrefutable : (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → (h : ⟨ P ⟩ → V♯)
+description-irrefutable : (P : hProp (ℓ-suc ℓ)) → isIrrefutable ⟨ P ⟩ → (h : ⟨ P ⟩ → V♯)
   → ((Σ[ x ∶ V♯ ] ((p : ⟨ P ⟩) → x ≡ h p)) → ⊥₀) → ⊥₀
 description-irrefutable P d h k = d λ p → k (h p , λ p' → cong h (⟨ P ⟩isProp p p'))
 
@@ -369,13 +382,13 @@ imageShiftOne u k = η-cover (u ∅ ∅∈one) λ { (y , e) → k (b y , coll y 
   b y = sett (⊤* {ℓ}) (λ _ → y)
   -- every member of {∅} is ∅ in the ¬¬ sense, so every value is the value at ∅
   atZero : (x : V♯) (m : x ∈ᵗ one) → ((u x m ≡ u ∅ ∅∈one) → ⊥₀) → ⊥₀
-  atZero x m k' = ∥∥♯→¬¬ m (rec₁ isProp⊥ λ { (_ , p) → k' (u-eq (sym p) m ∅∈one) })
+  atZero x m k' = ∥∥♯→¬¬ m (λ { (_ , p) → k' (u-eq (sym p) m ∅∈one) })
   coll : (y : V♯) → η y ≡ u ∅ ∅∈one → Family.Collects one u (b y)
   coll y e z = Ω⁺≡ to from
     where
     to : ⟨ memᵥ z (b y) ⟩♯ → ⟨ Img z ⟩♯
-    to m k' = ∥∥♯→¬¬ (mem→ᵗ z (b y) m) (rec₁ isProp⊥ λ { (_ , p) →
-      k' ∣ ∅ , ∅∈one , ≡→≈ᵥ {η z} {u ∅ ∅∈one} (cong η (sym p) ∙ e) ∣₁ })
+    to m k' = ∥∥♯→¬¬ (mem→ᵗ z (b y) m) (λ { (_ , p) →
+      k' (∅ , ∅∈one , ≡→≈ᵥ {η z} {u ∅ ∅∈one} (cong η (sym p) ∙ e)) })
     from : ⟨ Img z ⟩♯ → ⟨ memᵥ z (b y) ⟩♯
-    from q = stable (memᵥ z (b y)) λ k' → q (rec₁ isProp⊥ λ { (x , m , r) → atZero x m λ ux →
+    from q = stable (memᵥ z (b y)) λ k' → q (λ { (x , m , r) → atZero x m λ ux →
       k' (ᵗ→mem z (b y) ∣ tt* , η-≡ y z (e ∙ sym ux ∙ sym (≈ᵥ→≡ {η z} {u x m} r)) ∣♯) })

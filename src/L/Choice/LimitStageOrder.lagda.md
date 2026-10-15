@@ -1699,16 +1699,16 @@ Both definitions are opaque.
 ```
 
 <!--en-->
-The separation theorem returns the set together with the law of its elements. The law says that an element `z` belongs to `codeOrder`{.Agda} if and only if it belongs to the container and satisfies `Cond₀`{.Agda}. The statement is an equation between truth values, with the conjunction `∧̃`{.Agda} on the right.
+The separation theorem returns the set together with the law of its elements. The law says that an element `z` belongs to `codeOrder`{.Agda} if and only if it belongs to the container and satisfies `Cond₀`{.Agda}. The statement is an equation between truth values, with the conjunction `∧`{.Agda} on the right.
 <!--zh-->
-分离定理在返回集合的同时返回其元素的定律。定律说，元素 `z` 属于 `codeOrder`{.Agda}，当且仅当它属于容器并且满足 `Cond₀`{.Agda}。这条陈述是真值之间的等式，右边是合取 `∧̃`{.Agda}。
+分离定理在返回集合的同时返回其元素的定律。定律说，元素 `z` 属于 `codeOrder`{.Agda}，当且仅当它属于容器并且满足 `Cond₀`{.Agda}。这条陈述是真值之间的等式，右边是合取 `∧`{.Agda}。
 <!--ja-->
-分出定理は集合とともにその要素の法則を返す。法則は、要素 `z` が `codeOrder`{.Agda} に属することが、`z` が容器に属し `Cond₀`{.Agda} を満たすことと同値だと述べる。この主張は真理値の間の等式であり、右辺は論理積 `∧̃`{.Agda} である。
+分出定理は集合とともにその要素の法則を返す。法則は、要素 `z` が `codeOrder`{.Agda} に属することが、`z` が容器に属し `Cond₀`{.Agda} を満たすことと同値だと述べる。この主張は真理値の間の等式であり、右辺は論理積 `∧`{.Agda} である。
 <!--/-->
 
 ```agda
     codeOrder-mem : (z : S) → (z ∈ˢ codeOrder)
-                  ≡ ((z ∈ˢ pairsBound .fst) ∧̃ ((z ∷ []) ⊨̃ Cond₀))
+                  ≡ ((z ∈ˢ pairsBound .fst) ∧ ((z ∷ []) ⊨̃ Cond₀))
     codeOrder-mem = hasSeparationL (pairsBound .fst) Cond₀ .fst .snd
 ```
 

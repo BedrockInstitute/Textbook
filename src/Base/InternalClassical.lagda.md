@@ -40,34 +40,71 @@ The preceding chapter located classical reasoning among the null propositions an
 <!--en-->
 ## Irrefutable existence at a single level
 
-The preceding chapter showed, at every level, that a sheaf existential makes the truncated existential irrefutable. The converse needs a test at the right level. The sheaf existential `∥ X ∥♯[ ℓ₀ ]`{.Agda} glues only along irrefutable propositions at level `ℓ₀`{.Agda}. When `X`{.Agda} lies at that same level, the truncation `∥ X ∥ₚ`{.Agda} is itself such a proposition, and it can serve as its own test.
+The preceding chapter showed, at every level, that a sheaf existential makes its type irrefutable (`∥∥♯→¬¬`{.Agda}). The converse needs a test at the right level. The sheaf existential `∥ X ∥♯[ ℓ₀ ]`{.Agda} glues only along irrefutable propositions at level `ℓ₀`{.Agda}, and it has to glue along one whose proofs carry a witness: a proof of `isIrrefutable X`{.Agda} contains no element of `X`{.Agda}, so the double negation cannot serve as the test itself. What is needed is a proposition at the level of `X`{.Agda} that keeps a witness while forgetting which one it is.
 
-**Lemma** (`¬¬→∥∥♯₀`{.Agda}) For a type `X`{.Agda} at level `ℓ`{.Agda}, an irrefutable truncated existential gives the sheaf existential at level `ℓ`{.Agda}. Glue along the irrefutable proposition `∥ X ∥ₚ`{.Agda} itself: under a proof of it, `rec₁`{.Agda} turns the truncated witness into a sheaf existential, since the target is a proposition.
+This is the [propositional truncation]{.term-intro #propositional-truncation} `∥ X ∥₁`{.Agda}. Like the sheaf existential, it is a higher inductive type, but it has only two of the three constructors: the point constructor `∣_∣₁`{.Agda} sends each `x : X`{.Agda} to `∣ x ∣₁ : ∥ X ∥₁`{.Agda}, and the path constructor `squash₁`{.Agda} identifies every two elements. Its defining rules are
+
+$$\frac{x:X}{|x|_1:\|X\|_1}\qquad\frac{a,b:\|X\|_1}{\mathsf{squash}_1\,a\,b:a\equiv b}$$
+
+Consequently `∥ X ∥₁`{.Agda} is always a proposition, even when `X`{.Agda} carries distinguishable data. Having no gluing constructor, which would quantify over the tests, it stays at the level of `X`{.Agda}; for the same reason it need not be null, and here it serves only as a test. By the **[mere existence]{.term-intro #mere-existence}** of an element of `X`{.Agda}, we mean an element of `∥ X ∥₁`{.Agda}, without specifying an element of `X`{.Agda}. The recursor `rec₁`{.Agda} may expose a representative only while constructing a target already known to be a proposition; this restriction prevents a hidden choice from escaping as ordinary data.
+
+<div class="single-line-code"><code>`rec₁ : isProp P → (X → P) → ∥ X ∥₁ → P`{.Agda}</code></div>
+
+It is the eliminator `rec♯`{.Agda} of the preceding chapter with the requirement on the target weakened from nullness to propositionhood, since there is no gluing constructor to interpret.
 <!--zh-->
 ## 同一等级上的不可反驳存在
 
-上一章证明了，在任何等级上，层化存在量化都使截断的存在成为不可反驳命题。反方向需要一个处在恰当等级上的检验。层化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} 只能沿等级 `ℓ₀`{.Agda} 上的不可反驳命题粘合。当 `X`{.Agda} 恰好位于这个等级时，截断 `∥ X ∥ₚ`{.Agda} 本身就是这样的命题，它可以充当自己的检验。
+上一章证明了，在任何等级上，层化存在量化都使它的类型不可反驳 (`∥∥♯→¬¬`{.Agda})。反方向需要一个处在恰当等级上的检验。层化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} 只能沿等级 `ℓ₀`{.Agda} 上的不可反驳命题粘合，而且必须沿一个其证明携带见证的命题粘合：`isIrrefutable X`{.Agda} 的证明并不含有 `X`{.Agda} 的元素，所以双重否定本身不能充当这个检验。需要的是 `X`{.Agda} 所在等级上的一个命题，它保留见证，却忘去见证是哪一个。
 
-**引理** (`¬¬→∥∥♯₀`{.Agda}) 对等级 `ℓ`{.Agda} 上的类型 `X`{.Agda}，不可反驳的截断存在给出等级 `ℓ`{.Agda} 上的层化存在量化。沿不可反驳命题 `∥ X ∥ₚ`{.Agda} 本身粘合：在它的证明之下，由于目标是命题，`rec₁`{.Agda} 把截断的见证变成层化存在量化。
+这就是[命题截断]{.term-intro #propositional-truncation} `∥ X ∥₁`{.Agda}。它和层化存在量化一样是高阶归纳类型，但只有三个构造子中的两个：点构造子 `∣_∣₁`{.Agda} 把每个 `x : X`{.Agda} 送到 `∣ x ∣₁ : ∥ X ∥₁`{.Agda}，路径构造子 `squash₁`{.Agda} 把任意两个元素认同起来。其定义规则为
+
+$$\frac{x:X}{|x|_1:\|X\|_1}\qquad\frac{a,b:\|X\|_1}{\mathsf{squash}_1\,a\,b:a\equiv b}$$
+
+因此，即使 `X`{.Agda} 携带可区分的资料，`∥ X ∥₁`{.Agda} 仍然总是命题。它没有量化检验的粘合构造子，所以停留在 `X`{.Agda} 所在的等级；也正因如此，它未必是零化命题，在这里只充当检验。本书说 `X`{.Agda} 的元素**[仅仅存在]{.term-intro #mere-existence}**，意指 `∥ X ∥₁`{.Agda} 有元素，而没有指定 `X`{.Agda} 中的某个元素。递归子 `rec₁`{.Agda} 只有在目标已经证明为命题时，才允许局部取出一个代表；这项限制防止隐藏的选择逸出为普通资料。
+
+<div class="single-line-code"><code>`rec₁ : isProp P → (X → P) → ∥ X ∥₁ → P`{.Agda}</code></div>
+
+它就是上一章的消去子 `rec♯`{.Agda}，只是对目标的要求从「是零化命题」减弱为「是命题」，因为这里没有需要解释的粘合构造子。
 <!--ja-->
 ## 同じレベルでの反論不能な存在
 
-前章では、どのレベルでも、層化存在量化が切り詰めた存在を反論不能にすることを示した。逆向きには、適切なレベルにある検査が要る。層化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} は、レベル `ℓ₀`{.Agda} の反論不能な命題に沿ってしか貼り合わせられない。`X`{.Agda} がちょうどそのレベルにあるとき、切り詰め `∥ X ∥ₚ`{.Agda} 自身がそのような命題であり、自分自身の検査になれる。
+前章では、どのレベルでも、層化存在量化がその型を反論不能にすることを示した (`∥∥♯→¬¬`{.Agda})。逆向きには、適切なレベルにある検査が要る。層化存在量化 `∥ X ∥♯[ ℓ₀ ]`{.Agda} は、レベル `ℓ₀`{.Agda} の反論不能な命題に沿ってしか貼り合わせられず、しかもその証明が証人を運ぶ命題に沿って貼り合わせなければならない。`isIrrefutable X`{.Agda} の証明は `X`{.Agda} の元を含まないので、二重否定そのものはこの検査になれない。必要なのは、`X`{.Agda} のレベルにある命題で、証人を保ちつつ、それがどれであるかを忘れるものである。
 
-**補題** (`¬¬→∥∥♯₀`{.Agda}) レベル `ℓ`{.Agda} の型 `X`{.Agda} について、反論不能な切り詰めた存在は、レベル `ℓ`{.Agda} の層化存在量化を与える。反論不能な命題 `∥ X ∥ₚ`{.Agda} そのものに沿って貼り合わせればよい。その証明のもとでは、終域が命題なので、`rec₁`{.Agda} が切り詰めた証人を層化存在量化に変える。
+これが[命題的切り詰め]{.term-intro #propositional-truncation} `∥ X ∥₁`{.Agda} である。層化存在量化と同じく高階帰納型であるが、三つの構成子のうち二つしかもたない。点構成子 `∣_∣₁`{.Agda} は各 `x : X`{.Agda} を `∣ x ∣₁ : ∥ X ∥₁`{.Agda} へ送り、パス構成子 `squash₁`{.Agda} は任意の二要素を同一視する。その定義規則は次のとおりである。
+
+$$\frac{x:X}{|x|_1:\|X\|_1}\qquad\frac{a,b:\|X\|_1}{\mathsf{squash}_1\,a\,b:a\equiv b}$$
+
+したがって `X`{.Agda} が区別可能なデータをもっていても、`∥ X ∥₁`{.Agda} は常に命題である。検査を量化する貼り合わせの構成子をもたないので、`X`{.Agda} のレベルにとどまる。同じ理由で零化命題とは限らず、ここでは検査としてだけ用いる。本書で `X`{.Agda} の要素の**[単なる存在]{.term-intro #mere-existence}**と言うときは、`X`{.Agda} の特定の要素ではなく、`∥ X ∥₁`{.Agda} の要素が与えられることを意味する。再帰子 `rec₁`{.Agda} が代表を局所的に取り出せるのは、行き先が命題であるとすでに証明されている場合だけである。この制限により、隠された選択が通常のデータとして外へ出ることを防ぐ。
+
+<div class="single-line-code"><code>`rec₁ : isProp P → (X → P) → ∥ X ∥₁ → P`{.Agda}</code></div>
+
+これは前章の除去子 `rec♯`{.Agda} で、終域への要請を零化命題であることから命題であることへ弱めたものである。解釈すべき貼り合わせの構成子がないからである。
 <!--/-->
 
 ```agda
-¬¬→∥∥♯₀ : ∀ {ℓ} {X : Type ℓ} → isIrrefutable ∥ X ∥ₚ → ∥ X ∥♯[ ℓ ]
-¬¬→∥∥♯₀ {X = X} nnx = irrefutable♯ ∥ X ∥ₚ nnx (rec₁ squash♯ ∣_∣♯)
+open import Cubical.HITs.PropositionalTruncation
+  using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁ )
 ```
 
 <!--en-->
-Together with the preceding chapter's direction, the sheaf existential at the level of `X`{.Agda} is exactly the double negation of `∥ X ∥ₚ`{.Agda}: at a single level, holding in the sheaf sense and being irrefutable are the same.
+**Lemma** (`¬¬→∥∥♯₀`{.Agda}) For a type `X`{.Agda} at level `ℓ`{.Agda}, an irrefutable `X`{.Agda} gives the sheaf existential at level `ℓ`{.Agda}. Glue along the truncation `∥ X ∥₁`{.Agda}, a proposition at level `ℓ`{.Agda}. It is irrefutable: a refutation of it, composed with `∣_∣₁`{.Agda}, refutes `X`{.Agda}, which the hypothesis excludes. Under a proof of it, `rec₁`{.Agda} turns the truncated witness into a sheaf existential, since the target is a proposition.
 <!--zh-->
-结合上一章的那个方向，在 `X`{.Agda} 所在等级上的层化存在量化恰好就是 `∥ X ∥ₚ`{.Agda} 的双重否定：在同一个等级上，层化地成立与不可反驳是一回事。
+**引理** (`¬¬→∥∥♯₀`{.Agda}) 对等级 `ℓ`{.Agda} 上的类型 `X`{.Agda}，不可反驳的 `X`{.Agda} 给出等级 `ℓ`{.Agda} 上的层化存在量化。沿截断 `∥ X ∥₁`{.Agda} 粘合，它是等级 `ℓ`{.Agda} 上的命题。它是不可反驳的：它的反驳与 `∣_∣₁`{.Agda} 复合后反驳了 `X`{.Agda}，而假设排除了这一点。在它的证明之下，由于目标是命题，`rec₁`{.Agda} 把截断的见证变成层化存在量化。
 <!--ja-->
-前章の向きと合わせると、`X`{.Agda} のレベルでの層化存在量化は、ちょうど `∥ X ∥ₚ`{.Agda} の二重否定である。同じレベルでは、層の意味で成り立つことと反論不能であることは同じである。
+**補題** (`¬¬→∥∥♯₀`{.Agda}) レベル `ℓ`{.Agda} の型 `X`{.Agda} について、反論不能な `X`{.Agda} はレベル `ℓ`{.Agda} の層化存在量化を与える。レベル `ℓ`{.Agda} の命題である切り詰め `∥ X ∥₁`{.Agda} に沿って貼り合わせればよい。これは反論不能である。その反駁を `∣_∣₁`{.Agda} と合成すると `X`{.Agda} の反駁になり、仮定がそれを排除するからである。その証明のもとでは、終域が命題なので、`rec₁`{.Agda} が切り詰めた証人を層化存在量化に変える。
+<!--/-->
+
+```agda
+¬¬→∥∥♯₀ : ∀ {ℓ} {X : Type ℓ} → isIrrefutable X → ∥ X ∥♯[ ℓ ]
+¬¬→∥∥♯₀ {X = X} nnx = irrefutable♯ (∥ X ∥₁ , squash₁) (λ k → nnx λ x → k ∣ x ∣₁) (rec₁ squash♯ ∣_∣♯)
+```
+
+<!--en-->
+Together with the preceding chapter's direction, the sheaf existential at the level of `X`{.Agda} is exactly the double negation `isIrrefutable X`{.Agda}: at a single level, holding in the sheaf sense and being irrefutable are the same. This is the one place where the book needs the propositional truncation; everywhere else, existence is a sheaf existential or a double negation.
+<!--zh-->
+结合上一章的那个方向，在 `X`{.Agda} 所在等级上的层化存在量化恰好就是双重否定 `isIrrefutable X`{.Agda}：在同一个等级上，层化地成立与不可反驳是一回事。本书只在这里需要命题截断；其余各处的存在，要么是层化存在量化，要么是双重否定。
+<!--ja-->
+前章の向きと合わせると、`X`{.Agda} のレベルでの層化存在量化は、ちょうど二重否定 `isIrrefutable X`{.Agda} である。同じレベルでは、層の意味で成り立つことと反論不能であることは同じである。本書が命題的切り詰めを必要とするのはここだけである。ほかの場所の存在は、層化存在量化か二重否定のどちらかである。
 <!--/-->
 
 <!--en-->
@@ -75,33 +112,33 @@ Together with the preceding chapter's direction, the sheaf existential at the le
 
 A proposition `P`{.Agda} and its negation are mutually exclusive, and their sum `decProp P`{.Agda} is irrefutable (`irrefutableDec`{.Agda}). By the lemma above, an irrefutable proposition holds in the sheaf existential as soon as it is tested at its own level. Inside the logic of null propositions, this is excluded middle.
 
-**Definition** (`LEM♯`{.Agda}) [Internal excluded middle]{.term-intro #internal-excluded-middle} at level `ℓ`{.Agda} says that every small truth value `Q : Ω♯ ℓ`{.Agda} satisfies `Q ∨̃ ¬̃ Q`{.Agda}. The connectives are those of `Connectives`{.Agda} with both levels at `ℓ`{.Agda}; the disjunction is a sheaf existential and lies one level up.
+**Definition** (`LEM♯`{.Agda}) [Internal excluded middle]{.term-intro #internal-excluded-middle} at level `ℓ`{.Agda} says that every small truth value `Q : Ω♯ ℓ`{.Agda} satisfies `Q ∨̃ ¬ Q`{.Agda}. The connectives are those of `Connectives`{.Agda} with both levels at `ℓ`{.Agda}; the disjunction is a sheaf existential and lies one level up.
 <!--zh-->
 ## 层内的排中律
 
 命题 `P`{.Agda} 与它的否定互相排斥，它们的和 `decProp P`{.Agda} 是不可反驳的 (`irrefutableDec`{.Agda})。由上面的引理，不可反驳的命题只要在自身的等级上接受检验，就在层化存在量化中成立。在零化命题的逻辑内部，这就是排中律。
 
-**定义** (`LEM♯`{.Agda}) 等级 `ℓ`{.Agda} 上的[内部排中律]{.term-intro #internal-excluded-middle}是说：每个小真值 `Q : Ω♯ ℓ`{.Agda} 都满足 `Q ∨̃ ¬̃ Q`{.Agda}。这里的联结词取自两个等级都为 `ℓ`{.Agda} 的 `Connectives`{.Agda}；析取是层化存在量化，位于高一级。
+**定义** (`LEM♯`{.Agda}) 等级 `ℓ`{.Agda} 上的[内部排中律]{.term-intro #internal-excluded-middle}是说：每个小真值 `Q : Ω♯ ℓ`{.Agda} 都满足 `Q ∨̃ ¬ Q`{.Agda}。这里的联结词取自两个等级都为 `ℓ`{.Agda} 的 `Connectives`{.Agda}；析取是层化存在量化，位于高一级。
 <!--ja-->
 ## 層の内側の排中律
 
 命題 `P`{.Agda} とその否定は互いに排反であり、それらの直和 `decProp P`{.Agda} は反論不能である (`irrefutableDec`{.Agda})。上の補題により、反論不能な命題は、自分自身のレベルで検査されれば層化存在量化の中で成り立つ。零化命題の論理の内部では、これが排中律である。
 
-**定義** (`LEM♯`{.Agda}) レベル `ℓ`{.Agda} の[内部排中律]{.term-intro #internal-excluded-middle}とは、すべての小さな真理値 `Q : Ω♯ ℓ`{.Agda} が `Q ∨̃ ¬̃ Q`{.Agda} を満たすことである。結合子は、二つのレベルをともに `ℓ`{.Agda} とした `Connectives`{.Agda} のものである。選言は層化存在量化であり、一つ上のレベルにある。
+**定義** (`LEM♯`{.Agda}) レベル `ℓ`{.Agda} の[内部排中律]{.term-intro #internal-excluded-middle}とは、すべての小さな真理値 `Q : Ω♯ ℓ`{.Agda} が `Q ∨̃ ¬ Q`{.Agda} を満たすことである。結合子は、二つのレベルをともに `ℓ`{.Agda} とした `Connectives`{.Agda} のものである。選言は層化存在量化であり、一つ上のレベルにある。
 <!--/-->
 
 ```agda
 LEM♯ : (ℓ : Level) → Type (ℓ-suc ℓ)
-LEM♯ ℓ = (Q : Ω♯ ℓ) → ⟨ Q ∨̃ ¬̃ Q ⟩♯
+LEM♯ ℓ = (Q : Ω♯ ℓ) → ⟨ Q ∨̃ ¬ Q ⟩♯
   where open Connectives {ℓ} {ℓ}
 ```
 
 <!--en-->
-**Theorem** (`excluded-middle₀`{.Agda}) Internal excluded middle holds at every level, with no assumption. Glue along the irrefutable decision `decProp`{.Agda} of the underlying proposition: under a decision, the disjunction has a witness. In the right branch, a refutation of `Q`{.Agda} into the empty type becomes the refutation that `¬̃ Q`{.Agda} asks for, whose target is falsity.
+**Theorem** (`excluded-middle₀`{.Agda}) Internal excluded middle holds at every level, with no assumption. Glue along the irrefutable decision `decProp`{.Agda} of the underlying proposition: under a decision, the disjunction has a witness. In the right branch, a refutation of `Q`{.Agda} into the empty type becomes the refutation that `¬ Q`{.Agda} asks for, whose target is falsity.
 <!--zh-->
-**定理** (`excluded-middle₀`{.Agda}) 内部排中律在每个等级上都无需任何假设地成立。沿底层命题的不可反驳的判定 `decProp`{.Agda} 粘合：在一个判定之下，析取有见证。在右分支中，`Q`{.Agda} 到空类型的反驳变成 `¬̃ Q`{.Agda} 所要求的、以假为目标的反驳。
+**定理** (`excluded-middle₀`{.Agda}) 内部排中律在每个等级上都无需任何假设地成立。沿底层命题的不可反驳的判定 `decProp`{.Agda} 粘合：在一个判定之下，析取有见证。在右分支中，`Q`{.Agda} 到空类型的反驳变成 `¬ Q`{.Agda} 所要求的、以假为目标的反驳。
 <!--ja-->
-**定理** (`excluded-middle₀`{.Agda}) 内部排中律は、どのレベルでも仮定なしに成り立つ。基礎となる命題の反論不能な判定 `decProp`{.Agda} に沿って貼り合わせればよい。判定のもとでは、選言は証人をもつ。右の分岐では、空型への `Q`{.Agda} の反駁を、`¬̃ Q`{.Agda} が求める偽への反駁に変える。
+**定理** (`excluded-middle₀`{.Agda}) 内部排中律は、どのレベルでも仮定なしに成り立つ。基礎となる命題の反論不能な判定 `decProp`{.Agda} に沿って貼り合わせればよい。判定のもとでは、選言は証人をもつ。右の分岐では、空型への `Q`{.Agda} の反駁を、`¬ Q`{.Agda} が求める偽への反駁に変える。
 <!--/-->
 
 ```agda
@@ -126,7 +163,7 @@ The decision is used through elimination: a null goal can be proved by cases. He
 
 ```agda
 byCases₀ : ∀ {ℓ ℓ'} (Q : hProp ℓ) (Z : hProp ℓ') → isNull ℓ Z
-         → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
+         → (⟨ Q ⟩ → ⟨ Z ⟩) → ((⟨ Q ⟩ → ⊥₀) → ⟨ Z ⟩) → ⟨ Z ⟩
 byCases₀ Q Z nZ f g = nZ (decProp Q) (irrefutableDec Q) (⊎-rec f g)
 ```
 
@@ -135,31 +172,31 @@ External and internal excluded middle supply different things.
 
 | Principle | Statement | Supplies |
 | --- | --- | --- |
-| excluded middle, not assumed | `⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda} for every `P`{.Agda} | a decision that can be inspected |
-| internal excluded middle | `Q ∨̃ ¬̃ Q`{.Agda} for every `Q : Ω♯ ℓ`{.Agda} | proof by cases of any null goal |
+| excluded middle, not assumed | `⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)`{.Agda} for every `P`{.Agda} | a decision that can be inspected |
+| internal excluded middle | `Q ∨̃ ¬ Q`{.Agda} for every `Q : Ω♯ ℓ`{.Agda} | proof by cases of any null goal |
 : Internal excluded middle proves null goals by cases but never hands out a decision
 
-Internal excluded middle does not yield the external decision `⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda}. That decision is a proposition, and it is irrefutable, but it is not null in general; if it were, `byCases₀`{.Agda} would prove it and decide `P`{.Agda} from outside.
+Internal excluded middle does not yield the external decision `⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)`{.Agda}. That decision is a proposition, and it is irrefutable, but it is not null in general; if it were, `byCases₀`{.Agda} would prove it and decide `P`{.Agda} from outside.
 <!--zh-->
 外部排中律与内部排中律提供的东西不同。
 
 | 原理 | 陈述 | 提供 |
 | --- | --- | --- |
-| 排中律，不假设 | 对每个 `P`{.Agda}，`⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda} | 可以检视的判定 |
-| 内部排中律 | 对每个 `Q : Ω♯ ℓ`{.Agda}，`Q ∨̃ ¬̃ Q`{.Agda} | 对任何零化目标分情形证明 |
+| 排中律，不假设 | 对每个 `P`{.Agda}，`⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)`{.Agda} | 可以检视的判定 |
+| 内部排中律 | 对每个 `Q : Ω♯ ℓ`{.Agda}，`Q ∨̃ ¬ Q`{.Agda} | 对任何零化目标分情形证明 |
 : 内部排中律可以分情形证明零化目标，但从不交出判定
 
-内部排中律并不给出外部判定 `⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda}。这个判定是命题，也是不可反驳的，但一般不是零化命题；若它是零化命题，`byCases₀`{.Agda} 就会证明它，从而从外部判定 `P`{.Agda}。
+内部排中律并不给出外部判定 `⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)`{.Agda}。这个判定是命题，也是不可反驳的，但一般不是零化命题；若它是零化命题，`byCases₀`{.Agda} 就会证明它，从而从外部判定 `P`{.Agda}。
 <!--ja-->
 外部の排中律と内部排中律は、それぞれ異なるものを与える。
 
 | 原理 | 主張 | 与えるもの |
 | --- | --- | --- |
-| 排中律、仮定しない | 各 `P`{.Agda} について `⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda} | 検査できる判定 |
-| 内部排中律 | 各 `Q : Ω♯ ℓ`{.Agda} について `Q ∨̃ ¬̃ Q`{.Agda} | 零化命題であるゴールの場合分けによる証明 |
+| 排中律、仮定しない | 各 `P`{.Agda} について `⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)`{.Agda} | 検査できる判定 |
+| 内部排中律 | 各 `Q : Ω♯ ℓ`{.Agda} について `Q ∨̃ ¬ Q`{.Agda} | 零化命題であるゴールの場合分けによる証明 |
 : 内部排中律は零化命題のゴールを場合分けで証明するが、判定を手渡すことはない
 
-内部排中律は外部の判定 `⟨ P ⟩ ⊎ ⟨ ¬ P ⟩`{.Agda} を与えない。この判定は命題であり反論不能でもあるが、一般には零化命題ではない。もし零化命題なら、`byCases₀`{.Agda} がそれを証明し、外部から `P`{.Agda} を判定してしまう。
+内部排中律は外部の判定 `⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)`{.Agda} を与えない。この判定は命題であり反論不能でもあるが、一般には零化命題ではない。もし零化命題なら、`byCases₀`{.Agda} がそれを証明し、外部から `P`{.Agda} を判定してしまう。
 <!--/-->
 
 <!--en-->
@@ -184,7 +221,7 @@ Internal excluded middle needs no assumption, but it never hands out a decision.
 
 ```agda
 LEM : (ℓ : Level) → Type (ℓ-suc ℓ)
-LEM ℓ = (P : hProp ℓ) → ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩
+LEM ℓ = (P : hProp ℓ) → ⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)
 ```
 
 <!--en-->
@@ -197,8 +234,8 @@ LEM ℓ = (P : hProp ℓ) → ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩
 
 ```agda
 bit : ∀ {ℓ ℓ'} → Lift {ℓ-zero} {ℓ'} Bool → hProp ℓ
-bit (lift true)  = ⊤
-bit (lift false) = ⊥
+bit (lift true)  = ⊤* , isProp⊤*
+bit (lift false) = ⊥* , isProp⊥*
 ```
 
 <!--en-->
@@ -241,7 +278,7 @@ A proof gives `true`{.Agda} and a refutation gives `false`{.Agda}.
 <!--/-->
 
 ```agda
-  dec : (P : hProp ℓ) → ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ → Lift {ℓ-zero} {ℓ'} Bool
+  dec : (P : hProp ℓ) → ⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀) → Lift {ℓ-zero} {ℓ'} Bool
   dec P (inl _) = lift true
   dec P (inr _) = lift false
   enc : hProp ℓ → Lift {ℓ-zero} {ℓ'} Bool
@@ -260,7 +297,7 @@ Decoding the code of `P`{.Agda} returns `P`{.Agda}. The helper `lemma`{.Agda} in
   sec : (P : hProp ℓ) → bit (enc P) ≡ P
   sec P = lemma (em P)
     where
-    lemma : (s : ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩) → bit (dec P s) ≡ P
+    lemma : (s : ⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)) → bit (dec P s) ≡ P
     lemma (inl p)  = ⇔toPath (λ _ → p) (λ _ → tt*)
 ```
 
@@ -286,9 +323,9 @@ Encoding a decoded Boolean returns it. At `lift true`{.Agda} the decision of tru
 
 ```agda
   ret : (b : Lift {ℓ-zero} {ℓ'} Bool) → enc (bit b) ≡ b
-  ret (lift true) = lemma (em ⊤)
+  ret (lift true) = lemma (em (⊤* , isProp⊤*))
     where
-    lemma : (s : ⟨ ⊤ {ℓ} ⟩ ⊎ ⟨ ¬ (⊤ {ℓ}) ⟩) → dec ⊤ s ≡ lift true
+    lemma : (s : ⊤* {ℓ} ⊎ (⊤* {ℓ} → ⊥₀)) → dec (⊤* , isProp⊤*) s ≡ lift true
     lemma (inl _) = refl
 ```
 
@@ -313,9 +350,9 @@ At `lift false`{.Agda} the cases are exchanged: a proof of falsity is absurd by 
 <!--/-->
 
 ```agda
-  ret (lift false) = lemma (em ⊥)
+  ret (lift false) = lemma (em (⊥* , isProp⊥*))
     where
-    lemma : (s : ⟨ ⊥ {ℓ} ⟩ ⊎ ⟨ ¬ (⊥ {ℓ}) ⟩) → dec ⊥ s ≡ lift false
+    lemma : (s : ⊥* {ℓ} ⊎ (⊥* {ℓ} → ⊥₀)) → dec (⊥* , isProp⊥*) s ≡ lift false
     lemma (inl t) = ⊥*-rec t
     lemma (inr _) = refl
 ```
@@ -343,7 +380,7 @@ The helper `lemma`{.Agda} decides `P`{.Agda} from a Boolean `b`{.Agda} and a pat
 <!--/-->
 
 ```agda
-  lemma : (b : Lift {ℓ-zero} {ℓ'} Bool) → bit b ≡ P → ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩
+  lemma : (b : Lift {ℓ-zero} {ℓ'} Bool) → bit b ≡ P → ⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀)
   lemma (lift true)  q = inl (subst ⟨_⟩ q tt*)
   lemma (lift false) q = inr λ p → ⊥*-rec (subst ⟨_⟩ (sym q) p)
 ```
@@ -371,20 +408,20 @@ LEM↔isEquivBit = LEM→isEquivBit , isEquivBit→LEM
 
 ```agda
 WLEM : (ℓ : Level) → Type (ℓ-suc ℓ)
-WLEM ℓ = (P : hProp ℓ) → ⟨ ¬ P ⟩ ⊎ ⟨ ¬ ¬ P ⟩
+WLEM ℓ = (P : hProp ℓ) → (⟨ P ⟩ → ⊥₀) ⊎ isIrrefutable ⟨ P ⟩
 ```
 
 <!--en-->
-**Theorem** (`LEM→WLEM`{.Agda}) Excluded middle implies its weak form: the decision of `¬ P`{.Agda} is a decision between `¬ P`{.Agda} and `¬ ¬ P`{.Agda}.
+**Theorem** (`LEM→WLEM`{.Agda}) Excluded middle implies its weak form: the decision of `⟨ P ⟩ → ⊥₀`{.Agda} is a decision between `⟨ P ⟩ → ⊥₀`{.Agda} and `isIrrefutable ⟨ P ⟩`{.Agda}.
 <!--zh-->
-**定理** (`LEM→WLEM`{.Agda}) 排中律蕴涵它的弱形式：对 `¬ P`{.Agda} 的判定，就是在 `¬ P`{.Agda} 与 `¬ ¬ P`{.Agda} 之间的判定。
+**定理** (`LEM→WLEM`{.Agda}) 排中律蕴涵它的弱形式：对 `⟨ P ⟩ → ⊥₀`{.Agda} 的判定，就是在 `⟨ P ⟩ → ⊥₀`{.Agda} 与 `isIrrefutable ⟨ P ⟩`{.Agda} 之间的判定。
 <!--ja-->
-**定理** (`LEM→WLEM`{.Agda}) 排中律はその弱い形を含意する。`¬ P`{.Agda} の判定は、`¬ P`{.Agda} と `¬ ¬ P`{.Agda} のどちらかの判定にほかならない。
+**定理** (`LEM→WLEM`{.Agda}) 排中律はその弱い形を含意する。`⟨ P ⟩ → ⊥₀`{.Agda} の判定は、`⟨ P ⟩ → ⊥₀`{.Agda} と `isIrrefutable ⟨ P ⟩`{.Agda} のどちらかの判定にほかならない。
 <!--/-->
 
 ```agda
 LEM→WLEM : ∀ {ℓ} → LEM ℓ → WLEM ℓ
-LEM→WLEM em P = em (¬ P)
+LEM→WLEM em P = em ((⟨ P ⟩ → ⊥₀) , isProp→ isProp⊥)
 ```
 
 <!--en-->
@@ -403,29 +440,29 @@ Weak excluded middle is excluded middle for the stable propositions, and the sma
 
 ```agda
 bit♯ : ∀ {ℓ ℓ'} → Lift {ℓ-zero} {ℓ'} Bool → Ω♯ ℓ
-bit♯ {ℓ} (lift true)  = ⊤ , null⊤ ℓ
-bit♯ {ℓ} (lift false) = ⊥ , null⊥ ℓ
+bit♯ {ℓ} (lift true)  = (⊤* , isProp⊤*) , null⊤ ℓ
+bit♯ {ℓ} (lift false) = (⊥* , isProp⊥*) , null⊥ ℓ
 ```
 
 <!--en-->
 **Construction** (`WLEM→isEquivBit♯`{.Agda} `isEquivBit♯→WLEM`{.Agda}) Weak excluded middle at level `ℓ`{.Agda} holds exactly when `bit♯`{.Agda} is an equivalence onto `Ω♯ ℓ`{.Agda}.
 
 - `WLEM→isEquivBit♯`{.Agda} encodes a small truth value by its weak decision: a decided small truth value is truth or falsity.
-- `isEquivBit♯→WLEM`{.Agda} decides a proposition `P`{.Agda} by the Boolean assigned to the small truth value `¬ ¬ P`{.Agda}.
+- `isEquivBit♯→WLEM`{.Agda} decides a proposition `P`{.Agda} by the Boolean assigned to the small truth value `isIrrefutable ⟨ P ⟩`{.Agda}.
 
 The function `dec`{.Agda} reads a weak decision as a Boolean: refuted gives `false`{.Agda} and irrefutable gives `true`{.Agda}. The encoding `enc`{.Agda} applies it to the decision `wem (Q .fst)`{.Agda}.
 <!--zh-->
 **构造** (`WLEM→isEquivBit♯`{.Agda} `isEquivBit♯→WLEM`{.Agda}) 等级 `ℓ`{.Agda} 上的弱排中律成立，恰好当 `bit♯`{.Agda} 是到 `Ω♯ ℓ`{.Agda} 的等价。
 
 - `WLEM→isEquivBit♯`{.Agda} 用弱判定为小真值编码：被判定的小真值不是真就是假。
-- `isEquivBit♯→WLEM`{.Agda} 用赋予小真值 `¬ ¬ P`{.Agda} 的布尔值来判定命题 `P`{.Agda}。
+- `isEquivBit♯→WLEM`{.Agda} 用赋予小真值 `isIrrefutable ⟨ P ⟩`{.Agda} 的布尔值来判定命题 `P`{.Agda}。
 
 函数 `dec`{.Agda} 把弱判定读作布尔值：被反驳给出 `false`{.Agda}，不可反驳给出 `true`{.Agda}。编码 `enc`{.Agda} 把它作用于判定 `wem (Q .fst)`{.Agda}。
 <!--ja-->
 **構成** (`WLEM→isEquivBit♯`{.Agda} `isEquivBit♯→WLEM`{.Agda}) レベル `ℓ`{.Agda} の弱排中律が成り立つのは、`bit♯`{.Agda} が `Ω♯ ℓ`{.Agda} への同値であるときであり、そのときに限る。
 
 - `WLEM→isEquivBit♯`{.Agda} は、小さな真理値を弱い判定によって符号化する。判定された小さな真理値は真か偽である。
-- `isEquivBit♯→WLEM`{.Agda} は、小さな真理値 `¬ ¬ P`{.Agda} に割り当てられたブール値によって命題 `P`{.Agda} を判定する。
+- `isEquivBit♯→WLEM`{.Agda} は、小さな真理値 `isIrrefutable ⟨ P ⟩`{.Agda} に割り当てられたブール値によって命題 `P`{.Agda} を判定する。
 
 関数 `dec`{.Agda} は弱い判定をブール値として読む。反駁されていれば `false`{.Agda}、反論不能であれば `true`{.Agda} を与える。符号化 `enc`{.Agda} はそれを判定 `wem (Q .fst)`{.Agda} に適用する。
 <!--/-->
@@ -434,7 +471,7 @@ The function `dec`{.Agda} reads a weak decision as a Boolean: refuted gives `fal
 WLEM→isEquivBit♯ : ∀ {ℓ ℓ'} → WLEM ℓ → isEquiv (bit♯ {ℓ} {ℓ'})
 WLEM→isEquivBit♯ {ℓ} {ℓ'} wem = isoToEquiv (iso bit♯ enc sec ret) .snd
   where
-  dec : (Q : hProp ℓ) → ⟨ ¬ Q ⟩ ⊎ ⟨ ¬ ¬ Q ⟩ → Lift {ℓ-zero} {ℓ'} Bool
+  dec : (Q : hProp ℓ) → (⟨ Q ⟩ → ⊥₀) ⊎ isIrrefutable ⟨ Q ⟩ → Lift {ℓ-zero} {ℓ'} Bool
   dec Q (inl _) = lift false
 ```
 
@@ -467,15 +504,15 @@ For the first round trip, `lemma`{.Agda} inspects the decision of `T`{.Agda}.
 ```
 
 <!--en-->
-If `T`{.Agda} is refuted by `nq`{.Agda}, both `bit♯ (lift false)`{.Agda} and `T`{.Agda} are false. If `¬ ¬ T`{.Agda} holds, the nullness of `T`{.Agda} applied to `T`{.Agda} itself gives `T`{.Agda}, so both it and `bit♯ (lift true)`{.Agda} hold.
+If `T`{.Agda} is refuted by `nq`{.Agda}, both `bit♯ (lift false)`{.Agda} and `T`{.Agda} are false. If `isIrrefutable ⟨ T ⟩♯`{.Agda} holds, the nullness of `T`{.Agda} applied to `T`{.Agda} itself gives `T`{.Agda}, so both it and `bit♯ (lift true)`{.Agda} hold.
 <!--zh-->
-若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则 `bit♯ (lift false)`{.Agda} 与 `T`{.Agda} 都是假的。若 `¬ ¬ T`{.Agda} 成立，则把 `T`{.Agda} 的零化性作用于 `T`{.Agda} 本身便得到 `T`{.Agda}，于是它与 `bit♯ (lift true)`{.Agda} 都成立。
+若 `T`{.Agda} 被 `nq`{.Agda} 反驳，则 `bit♯ (lift false)`{.Agda} 与 `T`{.Agda} 都是假的。若 `isIrrefutable ⟨ T ⟩♯`{.Agda} 成立，则把 `T`{.Agda} 的零化性作用于 `T`{.Agda} 本身便得到 `T`{.Agda}，于是它与 `bit♯ (lift true)`{.Agda} 都成立。
 <!--ja-->
-`T`{.Agda} が `nq`{.Agda} によって反駁されるなら、`bit♯ (lift false)`{.Agda} と `T`{.Agda} はどちらも偽である。`¬ ¬ T`{.Agda} が成り立つなら、`T`{.Agda} の零化性を `T`{.Agda} 自身に適用して `T`{.Agda} が得られ、それと `bit♯ (lift true)`{.Agda} はどちらも成り立つ。
+`T`{.Agda} が `nq`{.Agda} によって反駁されるなら、`bit♯ (lift false)`{.Agda} と `T`{.Agda} はどちらも偽である。`isIrrefutable ⟨ T ⟩♯`{.Agda} が成り立つなら、`T`{.Agda} の零化性を `T`{.Agda} 自身に適用して `T`{.Agda} が得られ、それと `bit♯ (lift true)`{.Agda} はどちらも成り立つ。
 <!--/-->
 
 ```agda
-    lemma : (s : ⟨ ¬ T .fst ⟩ ⊎ ⟨ ¬ ¬ T .fst ⟩) → bit♯ (dec (T .fst) s) ≡ T
+    lemma : (s : (⟨ T ⟩♯ → ⊥₀) ⊎ isIrrefutable ⟨ T ⟩♯) → bit♯ (dec (T .fst) s) ≡ T
     lemma (inl nq)  = Ω♯≡ ⊥*-rec (λ q → ⊥₀-rec (nq q))
     lemma (inr nnq) = Ω♯≡ (λ _ → T .snd (T .fst) nnq (λ q → q)) (λ _ → tt*)
 ```
@@ -490,9 +527,9 @@ For the second round trip, `ret`{.Agda} treats `lift true`{.Agda} and `lift fals
 
 ```agda
   ret : (b : Lift {ℓ-zero} {ℓ'} Bool) → enc (bit♯ b) ≡ b
-  ret (lift true) = lemma (wem ⊤)
+  ret (lift true) = lemma (wem (⊤* , isProp⊤*))
     where
-    lemma : (s : ⟨ ¬ (⊤ {ℓ}) ⟩ ⊎ ⟨ ¬ ¬ (⊤ {ℓ}) ⟩) → dec ⊤ s ≡ lift true
+    lemma : (s : (⊤* {ℓ} → ⊥₀) ⊎ isIrrefutable (⊤* {ℓ})) → dec (⊤* , isProp⊤*) s ≡ lift true
     lemma (inl n) = ⊥₀-rec (n tt*)
 ```
 
@@ -517,19 +554,19 @@ At `lift false`{.Agda} the cases are exchanged. The refuted case returns `false`
 <!--/-->
 
 ```agda
-  ret (lift false) = lemma (wem ⊥)
+  ret (lift false) = lemma (wem (⊥* , isProp⊥*))
     where
-    lemma : (s : ⟨ ¬ (⊥ {ℓ}) ⟩ ⊎ ⟨ ¬ ¬ (⊥ {ℓ}) ⟩) → dec ⊥ s ≡ lift false
+    lemma : (s : (⊥* {ℓ} → ⊥₀) ⊎ isIrrefutable (⊥* {ℓ})) → dec (⊥* , isProp⊥*) s ≡ lift false
     lemma (inl _)  = refl
     lemma (inr nn) = ⊥₀-rec (nn ⊥*-rec)
 ```
 
 <!--en-->
-Conversely, if `bit♯`{.Agda} is an equivalence, decide `P`{.Agda} through the small truth value `N`{.Agda} given by `¬ ¬ P`{.Agda}, which is null by `null¬`{.Agda}. If its Boolean is `true`{.Agda}, then `N`{.Agda} equals truth and `P`{.Agda} is irrefutable. If it is `false`{.Agda}, then `N`{.Agda} equals falsity; a proof of `P`{.Agda} would prove `N`{.Agda}, so `P`{.Agda} is refuted.
+Conversely, if `bit♯`{.Agda} is an equivalence, decide `P`{.Agda} through the small truth value `N`{.Agda} given by `isIrrefutable ⟨ P ⟩`{.Agda}, which is null by `null¬`{.Agda}. If its Boolean is `true`{.Agda}, then `N`{.Agda} equals truth and `P`{.Agda} is irrefutable. If it is `false`{.Agda}, then `N`{.Agda} equals falsity; a proof of `P`{.Agda} would prove `N`{.Agda}, so `P`{.Agda} is refuted.
 <!--zh-->
-反过来，若 `bit♯`{.Agda} 是等价，就借由 `¬ ¬ P`{.Agda} 给出的小真值 `N`{.Agda} 来判定 `P`{.Agda}；由 `null¬`{.Agda} 知它是零化的。若它的布尔值是 `true`{.Agda}，则 `N`{.Agda} 等于真，`P`{.Agda} 不可反驳。若是 `false`{.Agda}，则 `N`{.Agda} 等于假；`P`{.Agda} 的证明会证明 `N`{.Agda}，所以 `P`{.Agda} 被反驳。
+反过来，若 `bit♯`{.Agda} 是等价，就借由 `isIrrefutable ⟨ P ⟩`{.Agda} 给出的小真值 `N`{.Agda} 来判定 `P`{.Agda}；由 `null¬`{.Agda} 知它是零化的。若它的布尔值是 `true`{.Agda}，则 `N`{.Agda} 等于真，`P`{.Agda} 不可反驳。若是 `false`{.Agda}，则 `N`{.Agda} 等于假；`P`{.Agda} 的证明会证明 `N`{.Agda}，所以 `P`{.Agda} 被反驳。
 <!--ja-->
-逆に、`bit♯`{.Agda} が同値なら、`¬ ¬ P`{.Agda} の与える小さな真理値 `N`{.Agda} を通して `P`{.Agda} を判定する。`null¬`{.Agda} によってこれは零化命題である。そのブール値が `true`{.Agda} なら `N`{.Agda} は真に等しく、`P`{.Agda} は反論不能である。`false`{.Agda} なら `N`{.Agda} は偽に等しい。`P`{.Agda} の証明は `N`{.Agda} を証明してしまうので、`P`{.Agda} は反駁される。
+逆に、`bit♯`{.Agda} が同値なら、`isIrrefutable ⟨ P ⟩`{.Agda} の与える小さな真理値 `N`{.Agda} を通して `P`{.Agda} を判定する。`null¬`{.Agda} によってこれは零化命題である。そのブール値が `true`{.Agda} なら `N`{.Agda} は真に等しく、`P`{.Agda} は反論不能である。`false`{.Agda} なら `N`{.Agda} は偽に等しい。`P`{.Agda} の証明は `N`{.Agda} を証明してしまうので、`P`{.Agda} は反駁される。
 <!--/-->
 
 ```agda
@@ -537,7 +574,7 @@ isEquivBit♯→WLEM : ∀ {ℓ ℓ'} → isEquiv (bit♯ {ℓ} {ℓ'}) → WLEM
 isEquivBit♯→WLEM {ℓ} {ℓ'} h P = lemma (invEq (bit♯ , h) N) (secEq (bit♯ , h) N)
   where
   N : Ω♯ ℓ
-  N = ¬ ¬ P , null¬ ℓ (¬ P)
+  N = (isIrrefutable ⟨ P ⟩ , isProp→ isProp⊥) , null¬ ℓ (⟨ P ⟩ → ⊥₀)
 ```
 
 <!--en-->
@@ -549,7 +586,7 @@ The helper `lemma`{.Agda} transports along the path given by `secEq`{.Agda}: for
 <!--/-->
 
 ```agda
-  lemma : (b : Lift {ℓ-zero} {ℓ'} Bool) → bit♯ b ≡ N → ⟨ ¬ P ⟩ ⊎ ⟨ ¬ ¬ P ⟩
+  lemma : (b : Lift {ℓ-zero} {ℓ'} Bool) → bit♯ b ≡ N → (⟨ P ⟩ → ⊥₀) ⊎ isIrrefutable ⟨ P ⟩
   lemma (lift true)  q = inr (subst ⟨_⟩♯ q tt*)
   lemma (lift false) q = inl λ p → ⊥*-rec (subst ⟨_⟩♯ (sym q) λ np → np p)
 ```
@@ -690,40 +727,40 @@ The level of a proposition is a matter of its type, not of its content. A propos
 **Construction** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) For a proposition `Q`{.Agda} at any level with a small copy at level `ℓ`{.Agda}:
 
 - `byCasesˢ`{.Agda} proves a null goal by cases on `Q`{.Agda}, applying `byCases₀`{.Agda} to the copy and transporting each branch along the equivalence;
-- `null→stableˢ`{.Agda} removes a double negation from `Q`{.Agda} when `Q`{.Agda} is null: the copy is irrefutable under `¬ ¬ Q`{.Agda}, and the nullness of `Q`{.Agda} glues along it.
+- `null→stableˢ`{.Agda} removes a double negation from `Q`{.Agda} when `Q`{.Agda} is null: the copy is irrefutable under `isIrrefutable ⟨ Q ⟩`{.Agda}, and the nullness of `Q`{.Agda} glues along it.
 <!--zh-->
 命题的等级取决于它的类型，而不是它的内容。一个更高等级的命题若已经有小副本，就可以借这个副本来判定，于是本章的推理无需任何假设也适用于它。集合论中的有界陈述就属于这一类：它们只量化某个给定集合的元素，因此有小副本，尽管它们的类型位于高一个等级。
 
 **构造** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) 对任意等级上、在等级 `ℓ`{.Agda} 有小副本的命题 `Q`{.Agda}：
 
 - `byCasesˢ`{.Agda} 对 `Q`{.Agda} 分情形证明零化的目标：把 `byCases₀`{.Agda} 用于副本，再沿等价搬运每个分支；
-- `null→stableˢ`{.Agda} 在 `Q`{.Agda} 是零化命题时去掉 `Q`{.Agda} 上的双重否定：在 `¬ ¬ Q`{.Agda} 之下副本是不可反驳的，`Q`{.Agda} 的零化性沿它粘合。
+- `null→stableˢ`{.Agda} 在 `Q`{.Agda} 是零化命题时去掉 `Q`{.Agda} 上的双重否定：在 `isIrrefutable ⟨ Q ⟩`{.Agda} 之下副本是不可反驳的，`Q`{.Agda} 的零化性沿它粘合。
 <!--ja-->
 命題のレベルは、その内容ではなく型によって決まる。より高いレベルの命題でも、すでに小さな複製をもつならば、その複製を通して判定できる。したがって本章の推論が、仮定なしにそれについても使える。集合論の有界な主張はこの種のものである。そのような主張は与えられた集合の要素だけを量化するので、型は一つ上のレベルにあっても小さな複製をもつ。
 
 **構成** (`byCasesˢ`{.Agda} `null→stableˢ`{.Agda}) 任意のレベルの命題 `Q`{.Agda} で、レベル `ℓ`{.Agda} に小さな複製をもつものについて：
 
 - `byCasesˢ`{.Agda} は零化命題であるゴールを `Q`{.Agda} についての場合分けで証明する。複製に `byCases₀`{.Agda} を適用し、各分岐を同値に沿って運ぶ。
-- `null→stableˢ`{.Agda} は、`Q`{.Agda} が零化命題であるとき、`Q`{.Agda} から二重否定を外す。`¬ ¬ Q`{.Agda} のもとで複製は反論不能であり、`Q`{.Agda} の零化性がそれに沿って貼り合わせる。
+- `null→stableˢ`{.Agda} は、`Q`{.Agda} が零化命題であるとき、`Q`{.Agda} から二重否定を外す。`isIrrefutable ⟨ Q ⟩`{.Agda} のもとで複製は反論不能であり、`Q`{.Agda} の零化性がそれに沿って貼り合わせる。
 <!--/-->
 
 ```agda
 byCasesˢ : ∀ {ℓ ℓq ℓ'} (Q : hProp ℓq) → hasSize ℓ Q → (Z : hProp ℓ') → isNull ℓ Z
-         → (⟨ Q ⟩ → ⟨ Z ⟩) → (⟨ ¬ Q ⟩ → ⟨ Z ⟩) → ⟨ Z ⟩
+         → (⟨ Q ⟩ → ⟨ Z ⟩) → ((⟨ Q ⟩ → ⊥₀) → ⟨ Z ⟩) → ⟨ Z ⟩
 byCasesˢ Q (R , e) Z nZ f g =
   byCases₀ R Z nZ (λ r → f (invEq e r)) (λ nr → g (λ q → nr (equivFun e q)))
 ```
 
 <!--en-->
-In `null→stableˢ`{.Agda}, a refutation of the copy, composed with the equivalence, refutes `Q`{.Agda}, which `¬ ¬ Q`{.Agda} excludes; the nullness of `Q`{.Agda} then applies along the inverse of the equivalence.
+In `null→stableˢ`{.Agda}, a refutation of the copy, composed with the equivalence, refutes `Q`{.Agda}, which `isIrrefutable ⟨ Q ⟩`{.Agda} excludes; the nullness of `Q`{.Agda} then applies along the inverse of the equivalence.
 <!--zh-->
-在 `null→stableˢ`{.Agda} 中，副本的反驳与等价复合后反驳了 `Q`{.Agda}，而这被 `¬ ¬ Q`{.Agda} 排除；随后 `Q`{.Agda} 的零化性沿等价的逆起作用。
+在 `null→stableˢ`{.Agda} 中，副本的反驳与等价复合后反驳了 `Q`{.Agda}，而这被 `isIrrefutable ⟨ Q ⟩`{.Agda} 排除；随后 `Q`{.Agda} 的零化性沿等价的逆起作用。
 <!--ja-->
-`null→stableˢ`{.Agda} では、複製の反駁を同値と合成すると `Q`{.Agda} の反駁になり、これは `¬ ¬ Q`{.Agda} によって排除される。そのうえで `Q`{.Agda} の零化性が同値の逆に沿って働く。
+`null→stableˢ`{.Agda} では、複製の反駁を同値と合成すると `Q`{.Agda} の反駁になり、これは `isIrrefutable ⟨ Q ⟩`{.Agda} によって排除される。そのうえで `Q`{.Agda} の零化性が同値の逆に沿って働く。
 <!--/-->
 
 ```agda
-null→stableˢ : ∀ {ℓ ℓq} (Q : hProp ℓq) → hasSize ℓ Q → isNull ℓ Q → ⟨ ¬ ¬ Q ⟩ → ⟨ Q ⟩
+null→stableˢ : ∀ {ℓ ℓq} (Q : hProp ℓq) → hasSize ℓ Q → isNull ℓ Q → isIrrefutable ⟨ Q ⟩ → ⟨ Q ⟩
 null→stableˢ Q (R , e) nQ nn = nQ R (λ nr → nn (λ q → nr (equivFun e q))) (invEq e)
 ```
 
@@ -731,23 +768,23 @@ null→stableˢ Q (R , e) nQ nn = nQ R (λ nr → nn (λ q → nr (equivFun e q)
 **Construction** (`excluded-middleˢ`{.Agda} `∥∥♯-small`{.Agda}) Small copies also give decisions and new small copies.
 
 - `excluded-middleˢ`{.Agda} decides a proposition with a small copy in the sheaf existential at level `ℓ`{.Agda}. The sheaf existential is null, so `byCasesˢ`{.Agda} proves it, with a witness in each branch.
-- `∥∥♯-small`{.Agda} gives the sheaf existential of a type `X`{.Agda} a small copy, once `X`{.Agda} has maps to and from a type `X'`{.Agda} at level `ℓ`{.Agda}. The copy is the double negation of `∥ X' ∥ₚ`{.Agda}. Since a negation is null, `rec♯`{.Agda} proves it from the sheaf existential; conversely, `¬¬→∥∥♯₀`{.Agda} at level `ℓ`{.Agda} returns a sheaf existential of `X'`{.Agda}, which `map♯`{.Agda} carries back to `X`{.Agda}.
+- `∥∥♯-small`{.Agda} gives the sheaf existential of a type `X`{.Agda} a small copy, once `X`{.Agda} has maps to and from a type `X'`{.Agda} at level `ℓ`{.Agda}. The copy is the double negation `isIrrefutable X'`{.Agda}. Since a negation is null, `rec♯`{.Agda} proves it from the sheaf existential; conversely, `¬¬→∥∥♯₀`{.Agda} at level `ℓ`{.Agda} returns a sheaf existential of `X'`{.Agda}, which `map♯`{.Agda} carries back to `X`{.Agda}.
 <!--zh-->
 **构造** (`excluded-middleˢ`{.Agda} `∥∥♯-small`{.Agda}) 小副本还能给出判定与新的小副本。
 
 - `excluded-middleˢ`{.Agda} 在等级 `ℓ`{.Agda} 的层化存在量化中判定一个有小副本的命题。层化存在量化是零化命题，所以 `byCasesˢ`{.Agda} 证明它，每个分支各给一个见证。
-- `∥∥♯-small`{.Agda} 在类型 `X`{.Agda} 与等级 `ℓ`{.Agda} 上的类型 `X'`{.Agda} 之间有来回映射时，为 `X`{.Agda} 的层化存在量化提供小副本。副本是 `∥ X' ∥ₚ`{.Agda} 的双重否定。否定是零化命题，所以 `rec♯`{.Agda} 由层化存在量化证明它；反过来，等级 `ℓ`{.Agda} 上的 `¬¬→∥∥♯₀`{.Agda} 给回 `X'`{.Agda} 的层化存在量化，`map♯`{.Agda} 再把它带回 `X`{.Agda}。
+- `∥∥♯-small`{.Agda} 在类型 `X`{.Agda} 与等级 `ℓ`{.Agda} 上的类型 `X'`{.Agda} 之间有来回映射时，为 `X`{.Agda} 的层化存在量化提供小副本。副本是双重否定 `isIrrefutable X'`{.Agda}。否定是零化命题，所以 `rec♯`{.Agda} 由层化存在量化证明它；反过来，等级 `ℓ`{.Agda} 上的 `¬¬→∥∥♯₀`{.Agda} 给回 `X'`{.Agda} 的层化存在量化，`map♯`{.Agda} 再把它带回 `X`{.Agda}。
 <!--ja-->
 **構成** (`excluded-middleˢ`{.Agda} `∥∥♯-small`{.Agda}) 小さな複製からは、判定と新しい小さな複製も得られる。
 
 - `excluded-middleˢ`{.Agda} は、小さな複製をもつ命題をレベル `ℓ`{.Agda} の層化存在量化の中で判定する。層化存在量化は零化命題なので、`byCasesˢ`{.Agda} がそれを証明し、各分岐が証人を与える。
-- `∥∥♯-small`{.Agda} は、型 `X`{.Agda} がレベル `ℓ`{.Agda} の型 `X'`{.Agda} との間に行き来する写像をもつとき、`X`{.Agda} の層化存在量化に小さな複製を与える。複製は `∥ X' ∥ₚ`{.Agda} の二重否定である。否定は零化命題なので、`rec♯`{.Agda} が層化存在量化からそれを証明する。逆に、レベル `ℓ`{.Agda} での `¬¬→∥∥♯₀`{.Agda} が `X'`{.Agda} の層化存在量化を返し、`map♯`{.Agda} がそれを `X`{.Agda} へ運ぶ。
+- `∥∥♯-small`{.Agda} は、型 `X`{.Agda} がレベル `ℓ`{.Agda} の型 `X'`{.Agda} との間に行き来する写像をもつとき、`X`{.Agda} の層化存在量化に小さな複製を与える。複製は二重否定 `isIrrefutable X'`{.Agda} である。否定は零化命題なので、`rec♯`{.Agda} が層化存在量化からそれを証明する。逆に、レベル `ℓ`{.Agda} での `¬¬→∥∥♯₀`{.Agda} が `X'`{.Agda} の層化存在量化を返し、`map♯`{.Agda} がそれを `X`{.Agda} へ運ぶ。
 <!--/-->
 
 ```agda
-excluded-middleˢ : ∀ {ℓ ℓq} (Q : hProp ℓq) → hasSize ℓ Q → ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯[ ℓ ]
+excluded-middleˢ : ∀ {ℓ ℓq} (Q : hProp ℓq) → hasSize ℓ Q → ∥ ⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀) ∥♯[ ℓ ]
 excluded-middleˢ {ℓ} Q sQ =
-  byCasesˢ Q sQ ∥ ⟨ Q ⟩ ⊎ ⟨ ¬ Q ⟩ ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ q → ∣ inl q ∣♯) (λ nq → ∣ inr nq ∣♯)
+  byCasesˢ Q sQ ∥ ⟨ Q ⟩ ⊎ (⟨ Q ⟩ → ⊥₀) ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ q → ∣ inl q ∣♯) (λ nq → ∣ inr nq ∣♯)
 ```
 
 <!--en-->
@@ -760,8 +797,8 @@ The copy in `∥∥♯-small`{.Agda} and the sheaf existential are both proposit
 
 ```agda
 ∥∥♯-small : ∀ {ℓ ℓx} {X : Type ℓx} (X' : Type ℓ) → (X → X') → (X' → X) → hasSize ℓ ∥ X ∥♯ₚ[ ℓ ]
-∥∥♯-small {ℓ} X' f g = ¬ ¬ ∥ X' ∥ₚ , propBiimpl→Equiv squash♯ ⟨ ¬ ¬ ∥ X' ∥ₚ ⟩isProp
-  (rec♯ (¬ ¬ ∥ X' ∥ₚ) (null¬ ℓ (¬ ∥ X' ∥ₚ)) λ x k → k ∣ f x ∣₁) (λ nn → map♯ g (¬¬→∥∥♯₀ nn))
+∥∥♯-small {ℓ} X' f g = (isIrrefutable X' , isProp→ isProp⊥) , propBiimpl→Equiv squash♯ (isProp→ isProp⊥)
+  (rec♯ (isIrrefutable X' , isProp→ isProp⊥) (null¬ ℓ (X' → ⊥₀)) λ x k → k (f x)) (λ nn → map♯ g (¬¬→∥∥♯₀ nn))
 ```
 
 <!--en-->
@@ -780,7 +817,7 @@ Having a small copy is itself a proposition (`isPropHasSize`{.Agda}). For a null
 
 ```agda
 nullHasSize : ∀ {ℓ ℓa} (A : hProp ℓa) → isNull ℓ A → isNull ℓ (hasSize ℓ A , isPropHasSize ℓ A)
-nullHasSize A nA P d f = (∀[ p ∶ ⟨ P ⟩ ] f p .fst)
+nullHasSize A nA P d f = (((p : ⟨ P ⟩) → ⟨ f p .fst ⟩) , isPropΠ λ p → ⟨ f p .fst ⟩isProp)
   , propBiimpl→Equiv ⟨ A ⟩isProp (isPropΠ λ p → ⟨ f p .fst ⟩isProp)
       (λ a p → equivFun (f p .snd) a) (λ k → nA P d λ p → invEq (f p .snd) (k p))
 ```
@@ -794,7 +831,7 @@ nullHasSize A nA P d f = (∀[ p ∶ ⟨ P ⟩ ] f p .fst)
 <!--/-->
 
 ```agda
-decided-small : ∀ {ℓ ℓx} (X : hProp ℓx) → isNull ℓ X → ∥ ⟨ X ⟩ ⊎ ⟨ ¬ X ⟩ ∥♯[ ℓ ] → hasSize ℓ X
+decided-small : ∀ {ℓ ℓx} (X : hProp ℓx) → isNull ℓ X → ∥ ⟨ X ⟩ ⊎ (⟨ X ⟩ → ⊥₀) ∥♯[ ℓ ] → hasSize ℓ X
 decided-small {ℓ} X nX = rec♯ (hasSize ℓ X , isPropHasSize ℓ X) (nullHasSize X nX) (⊎-rec yes no)
   where
 ```
@@ -809,9 +846,9 @@ If `X`{.Agda} holds, truth is its copy; if `X`{.Agda} is refuted, falsity is. In
 
 ```agda
   yes : ⟨ X ⟩ → hasSize ℓ X
-  yes x = ⊤ , propBiimpl→Equiv ⟨ X ⟩isProp ⟨ ⊤ {ℓ} ⟩isProp (λ _ → tt*) (λ _ → x)
-  no : ⟨ ¬ X ⟩ → hasSize ℓ X
-  no nx = ⊥ , propBiimpl→Equiv ⟨ X ⟩isProp ⟨ ⊥ {ℓ} ⟩isProp (λ x → ⊥₀-rec (nx x)) ⊥*-rec
+  yes x = (⊤* , isProp⊤*) , propBiimpl→Equiv ⟨ X ⟩isProp isProp⊤* (λ _ → tt*) (λ _ → x)
+  no : (⟨ X ⟩ → ⊥₀) → hasSize ℓ X
+  no nx = (⊥* , isProp⊥*) , propBiimpl→Equiv ⟨ X ⟩isProp isProp⊥* (λ x → ⊥₀-rec (nx x)) ⊥*-rec
 ```
 
 <!--en-->
@@ -831,7 +868,7 @@ module _ {ℓ : Level} where
 <div class="submodule-fold-content">
 
 ```agda
-  open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧̃_; _∨̃_; _⇒̃_ )
+  open Connectives {ℓ} {ℓ-suc ℓ} using ( _∧_; _∨̃_; _⇒_ )
 ```
 
 <!--en-->
@@ -855,16 +892,16 @@ module _ {ℓ : Level} where
 ```
 
 <!--en-->
-**Lemma** (`∧̃-small`{.Agda}) A conjunction of truth values with small copies has the conjunction of the copies as its copy. The maps act on each component through the given equivalences.
+**Lemma** (`∧-small`{.Agda}) A conjunction of truth values with small copies has the product of the copies as its copy. The maps act on each component through the given equivalences.
 <!--zh-->
-**引理** (`∧̃-small`{.Agda}) 有小副本的真值之合取，以副本的合取为副本。映射经由给定的等价逐分量作用。
+**引理** (`∧-small`{.Agda}) 有小副本的真值之合取，以副本的积为副本。映射经由给定的等价逐分量作用。
 <!--ja-->
-**補題** (`∧̃-small`{.Agda}) 小さな複製をもつ真理値の連言は、複製の連言を複製にもつ。写像は与えられた同値を通して各成分に働く。
+**補題** (`∧-small`{.Agda}) 小さな複製をもつ真理値の連言は、複製の積を複製にもつ。写像は与えられた同値を通して各成分に働く。
 <!--/-->
 
 ```agda
-    ∧̃-small : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∧̃ Q) .fst)
-    ∧̃-small P Q sP sQ = sizeBy (P ∧̃ Q) (sP .fst ∧ sQ .fst)
+    ∧-small : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ∧ Q) .fst)
+    ∧-small P Q sP sQ = sizeBy (P ∧ Q) ((⟨ sP .fst ⟩ × ⟨ sQ .fst ⟩) , isProp× ⟨ sP .fst ⟩isProp ⟨ sQ .fst ⟩isProp)
       (λ h → equivFun (sP .snd) (h .fst) , equivFun (sQ .snd) (h .snd))
       (λ q → invEq (sP .snd) (q .fst) , invEq (sQ .snd) (q .snd))
 ```
@@ -885,16 +922,16 @@ module _ {ℓ : Level} where
 ```
 
 <!--en-->
-**Lemma** (`⇒̃-small`{.Agda}) An implication between truth values with small copies has the implication between the copies as its copy. A function is translated by composing with the equivalence on one side and its inverse on the other.
+**Lemma** (`⇒-small`{.Agda}) An implication between truth values with small copies has the function type between the copies as its copy. A function is translated by composing with the equivalence on one side and its inverse on the other.
 <!--zh-->
-**引理** (`⇒̃-small`{.Agda}) 有小副本的真值之间的蕴涵，以副本之间的蕴涵为副本。函数的翻译是在一侧复合等价、在另一侧复合它的逆。
+**引理** (`⇒-small`{.Agda}) 有小副本的真值之间的蕴涵，以副本之间的函数类型为副本。函数的翻译是在一侧复合等价、在另一侧复合它的逆。
 <!--ja-->
-**補題** (`⇒̃-small`{.Agda}) 小さな複製をもつ真理値の間の含意は、複製の間の含意を複製にもつ。関数は、一方の側で同値を、もう一方の側でその逆を合成して翻訳する。
+**補題** (`⇒-small`{.Agda}) 小さな複製をもつ真理値の間の含意は、複製の間の関数型を複製にもつ。関数は、一方の側で同値を、もう一方の側でその逆を合成して翻訳する。
 <!--/-->
 
 ```agda
-    ⇒̃-small : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ⇒̃ Q) .fst)
-    ⇒̃-small P Q sP sQ = sizeBy (P ⇒̃ Q) (sP .fst ⇒ sQ .fst)
+    ⇒-small : (P Q : Ω♯⁺ ℓ) → hasSize ℓ (P .fst) → hasSize ℓ (Q .fst) → hasSize ℓ ((P ⇒ Q) .fst)
+    ⇒-small P Q sP sQ = sizeBy (P ⇒ Q) ((⟨ sP .fst ⟩ → ⟨ sQ .fst ⟩) , isProp→ ⟨ sQ .fst ⟩isProp)
       (λ h q → equivFun (sQ .snd) (h (invEq (sP .snd) q)))
       (λ k a → invEq (sQ .snd) (k (equivFun (sP .snd) a)))
 ```
@@ -919,51 +956,51 @@ Everything above holds for propositions tested at their own level, and for propo
 <!--en-->
 This gap lies between two levels: the truth values `Ω♯⁺ ℓ`{.Agda} sit at level `ℓ-suc ℓ`{.Agda}, and their tests at level `ℓ`{.Agda}. Nothing forces the tests to stay below. The propositions at level `ℓ-suc ℓ`{.Agda} that are null for the irrefutable propositions at their own level are the small truth values of the next level, `Ω♯ (ℓ-suc ℓ)`{.Agda}, and everything this chapter proved at a single level applies to them. The truth values of set theory are taken here. It remains to choose their connectives, and one principle chooses all of them. Each connective applies a type former, the product, the function type, the dependent function type, negation, the sum type or the Σ type, and then reflects the resulting type back into the truth values. At a single level this reflection is double negation, and on a type that is already a truth value it changes nothing. Products, function types and dependent function types of truth values are again truth values, so conjunction, implication, negation and universal quantification are the type formers themselves, exactly as in `Connectives`{.Agda}. A sum or a Σ type of truth values is in general not even a proposition, so disjunction and existence are the double negations of a sum and of a Σ type. Reading logic in `Ω♯ (ℓ-suc ℓ)`{.Agda} with these connectives is the book's [stable reading]{.term-intro #stable-reading}: from now on every statement about sets is understood in it. Its disjunction and existence are those of the negative translation of Gödel and Gentzen. The sheaf existentials of `Connectives`{.Agda} would give equivalent disjunction and existence, but they quantify over the tests and therefore lie one level higher, at level `ℓ-suc (ℓ-suc ℓ)`{.Agda}.
 
-**Lemma** (`null→stable`{.Agda}) A proposition that is null for the irrefutable propositions at its own level is stable. Write the truth value as a proposition `A`{.Agda} with its nullness `nA`{.Agda}. Under a proof of `¬ ¬ A`{.Agda}, the proposition `A`{.Agda} is itself an irrefutable test at the right level, and `nA`{.Agda} glues the identity map from `A`{.Agda} to `A`{.Agda} to a proof of `A`{.Agda}.
+**Lemma** (`null→stable`{.Agda}) A proposition that is null for the irrefutable propositions at its own level is stable. Write the truth value as a proposition `A`{.Agda} with its nullness `nA`{.Agda}. Under a proof of `isIrrefutable ⟨ A ⟩`{.Agda}, the proposition `A`{.Agda} is itself an irrefutable test at the right level, and `nA`{.Agda} glues the identity map from `A`{.Agda} to `A`{.Agda} to a proof of `A`{.Agda}.
 <!--zh-->
 这个缺口位于两个等级之间：真值 `Ω♯⁺ ℓ`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}，检验它们的命题却位于等级 `ℓ`{.Agda}。没有什么迫使检验停留在低一级。等级 `ℓ-suc ℓ`{.Agda} 上相对于自身等级的不可反驳命题为零化的命题，就是下一个等级的小真值 `Ω♯ (ℓ-suc ℓ)`{.Agda}，本章在同一等级上证明的一切都适用于它们。集合论的真值就取在这里。剩下的是为它们选定联结词，而一条原理就选定了全部联结词。每个联结词先作用一个类型构造，即积、函数类型、依值函数类型、否定、和类型或 Σ 类型，再把所得的类型反射回真值之中。在同一个等级上，这个反射就是双重否定；对本身已是真值的类型，它什么也不改变。真值的积、函数类型与依值函数类型仍是真值，所以合取、蕴涵、否定与全称量化就是类型构造本身，与 `Connectives`{.Agda} 中完全相同。真值的和类型或 Σ 类型一般连命题都不是，所以析取与存在是和类型与 Σ 类型的双重否定。用这些联结词在 `Ω♯ (ℓ-suc ℓ)`{.Agda} 中读逻辑，就是本书的[稳定读法]{.term-intro #stable-reading}：此后关于集合的每个陈述，都按它来理解。它的析取与存在正是 Gödel 与 Gentzen 的否定翻译所用的形式。`Connectives`{.Agda} 中的层化存在量化也会给出等价的析取与存在，但它们量化检验，因而高出一级，位于等级 `ℓ-suc (ℓ-suc ℓ)`{.Agda}。
 
-**引理** (`null→stable`{.Agda}) 相对于自身等级的不可反驳命题为零化的命题是稳定命题。把真值写成命题 `A`{.Agda} 及其零化性 `nA`{.Agda}。在 `¬ ¬ A`{.Agda} 的证明之下，命题 `A`{.Agda} 本身就是恰当等级上的不可反驳检验，`nA`{.Agda} 把从 `A`{.Agda} 到 `A`{.Agda} 的恒等映射粘合成 `A`{.Agda} 的证明。
+**引理** (`null→stable`{.Agda}) 相对于自身等级的不可反驳命题为零化的命题是稳定命题。把真值写成命题 `A`{.Agda} 及其零化性 `nA`{.Agda}。在 `isIrrefutable ⟨ A ⟩`{.Agda} 的证明之下，命题 `A`{.Agda} 本身就是恰当等级上的不可反驳检验，`nA`{.Agda} 把从 `A`{.Agda} 到 `A`{.Agda} 的恒等映射粘合成 `A`{.Agda} 的证明。
 <!--ja-->
 この隔たりは二つのレベルの間にある。真理値 `Ω♯⁺ ℓ`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} にあり、その検査はレベル `ℓ`{.Agda} にある。検査を下にとどめておく必要はない。レベル `ℓ-suc ℓ`{.Agda} の命題で、自分のレベルの反論不能な命題に関して零化命題であるものは、次のレベルの小さな真理値 `Ω♯ (ℓ-suc ℓ)`{.Agda} であり、本章が同じレベルで示したことはすべてそれに当てはまる。集合論の真理値はここにとる。残るのはその結合子を選ぶことであり、一つの原理がそのすべてを選ぶ。各結合子は、積、関数型、依存関数型、否定、直和型、Σ 型のいずれかの型の構成を施し、得られた型を真理値の中へ反射し戻す。同じレベルではこの反射は二重否定であり、すでに真理値である型に対しては何も変えない。真理値の積、関数型、依存関数型はふたたび真理値なので、連言、含意、否定、全称量化は型の構成そのものであり、`Connectives`{.Agda} のものとまったく同じである。真理値の直和型や Σ 型は一般に命題ですらないので、選言と存在は直和型と Σ 型の二重否定である。これらの結合子を用いて `Ω♯ (ℓ-suc ℓ)`{.Agda} で論理を読むことを、本書の[安定な読み方]{.term-intro #stable-reading}と呼ぶ。以後、集合についての主張はすべてこれに従って理解する。その選言と存在は、Gödel と Gentzen の否定翻訳のものである。`Connectives`{.Agda} の層化存在量化も同値な選言と存在を与えるが、それらは検査を量化するので一つ上のレベル `ℓ-suc (ℓ-suc ℓ)`{.Agda} にある。
 
-**補題** (`null→stable`{.Agda}) 自分のレベルの反論不能な命題に関して零化命題である命題は安定である。真理値を命題 `A`{.Agda} とその零化性 `nA`{.Agda} の対として書く。`¬ ¬ A`{.Agda} の証明のもとでは、命題 `A`{.Agda} 自身が適切なレベルの反論不能な検査であり、`nA`{.Agda} が `A`{.Agda} から `A`{.Agda} への恒等写像を貼り合わせて `A`{.Agda} の証明にする。
+**補題** (`null→stable`{.Agda}) 自分のレベルの反論不能な命題に関して零化命題である命題は安定である。真理値を命題 `A`{.Agda} とその零化性 `nA`{.Agda} の対として書く。`isIrrefutable ⟨ A ⟩`{.Agda} の証明のもとでは、命題 `A`{.Agda} 自身が適切なレベルの反論不能な検査であり、`nA`{.Agda} が `A`{.Agda} から `A`{.Agda} への恒等写像を貼り合わせて `A`{.Agda} の証明にする。
 <!--/-->
 
 ```agda
-null→stable : ∀ {ℓ} (Q : Ω♯ ℓ) → ⟨ ¬ ¬ Q .fst ⟩ → ⟨ Q ⟩♯
+null→stable : ∀ {ℓ} (Q : Ω♯ ℓ) → isIrrefutable ⟨ Q ⟩♯ → ⟨ Q ⟩♯
 null→stable (A , nA) nn = nA A nn (λ a → a)
 ```
 
 <!--en-->
 Conversely every stable proposition is null (`stable→null`{.Agda}), so `Ω♯ (ℓ-suc ℓ)`{.Agda} consists exactly of the stable propositions at level `ℓ-suc ℓ`{.Agda}. The reflection needs no particular level: it sends a type at any level `ℓ`{.Agda} to a small truth value of the same level.
 
-**Construction** (`¬¬♯`{.Agda}) The reflection `¬¬♯ X`{.Agda} of a type `X`{.Agda} at level `ℓ`{.Agda} into `Ω♯ ℓ`{.Agda} is the double negation of its truncation `∥ X ∥ₚ`{.Agda}. A negation is null at every level (`null¬`{.Agda}), so this is a truth value. Its proofs are the proofs of `isIrrefutable ∥ X ∥ₚ`{.Agda}, the hypothesis of `¬¬→∥∥♯₀`{.Agda}. The truncation loses no refutation: since the empty type is a proposition, every refutation of `X`{.Agda} factors through `∥ X ∥ₚ`{.Agda}.
+**Construction** (`¬¬♯`{.Agda}) The reflection `¬¬♯ X`{.Agda} of a type `X`{.Agda} at level `ℓ`{.Agda} into `Ω♯ ℓ`{.Agda} is its double negation `isIrrefutable X`{.Agda}. A negation is a proposition whatever the negated type, and it is null at every level (`null¬`{.Agda}), so this is a truth value, and no truncation is needed: the double negation already forgets the choice that a sum or a Σ type records. Its proofs are the hypotheses of `¬¬→∥∥♯₀`{.Agda}.
 <!--zh-->
 反过来，每个稳定命题都是零化命题 (`stable→null`{.Agda})，所以 `Ω♯ (ℓ-suc ℓ)`{.Agda} 恰好由等级 `ℓ-suc ℓ`{.Agda} 上的稳定命题组成。反射不需要特定的等级：它把任意等级 `ℓ`{.Agda} 上的类型送到同一等级的小真值。
 
-**构造** (`¬¬♯`{.Agda}) 等级 `ℓ`{.Agda} 上的类型 `X`{.Agda} 到 `Ω♯ ℓ`{.Agda} 中的反射 `¬¬♯ X`{.Agda}，是其截断 `∥ X ∥ₚ`{.Agda} 的双重否定。否定在每个等级上都是零化命题 (`null¬`{.Agda})，所以它是真值。它的证明就是 `isIrrefutable ∥ X ∥ₚ`{.Agda} 的证明，也就是 `¬¬→∥∥♯₀`{.Agda} 的假设。截断不丢失任何反驳：由于空类型是命题，`X`{.Agda} 的每个反驳都可以经由 `∥ X ∥ₚ`{.Agda} 分解。
+**构造** (`¬¬♯`{.Agda}) 等级 `ℓ`{.Agda} 上的类型 `X`{.Agda} 到 `Ω♯ ℓ`{.Agda} 中的反射 `¬¬♯ X`{.Agda}，就是它的双重否定 `isIrrefutable X`{.Agda}。无论被否定的类型是什么，否定都是命题，而且在每个等级上都是零化命题 (`null¬`{.Agda})，所以它是真值，并且不需要截断：双重否定已经忘掉了和类型或 Σ 类型所记录的选择。它的证明正是 `¬¬→∥∥♯₀`{.Agda} 的假设。
 <!--ja-->
 逆に、すべての安定な命題は零化命題である (`stable→null`{.Agda})。したがって `Ω♯ (ℓ-suc ℓ)`{.Agda} はちょうどレベル `ℓ-suc ℓ`{.Agda} の安定な命題からなる。反射は特定のレベルを必要としない。任意のレベル `ℓ`{.Agda} の型を、同じレベルの小さな真理値に送る。
 
-**構成** (`¬¬♯`{.Agda}) レベル `ℓ`{.Agda} の型 `X`{.Agda} の `Ω♯ ℓ`{.Agda} への反射 `¬¬♯ X`{.Agda} は、その切り詰め `∥ X ∥ₚ`{.Agda} の二重否定である。否定はどのレベルでも零化命題である (`null¬`{.Agda}) ので、これは真理値である。その証明は `isIrrefutable ∥ X ∥ₚ`{.Agda} の証明、すなわち `¬¬→∥∥♯₀`{.Agda} の仮定である。切り詰めはどの反駁も失わない。空型は命題なので、`X`{.Agda} のすべての反駁は `∥ X ∥ₚ`{.Agda} を経由して分解できる。
+**構成** (`¬¬♯`{.Agda}) レベル `ℓ`{.Agda} の型 `X`{.Agda} の `Ω♯ ℓ`{.Agda} への反射 `¬¬♯ X`{.Agda} は、その二重否定 `isIrrefutable X`{.Agda} である。否定される型が何であっても否定は命題であり、どのレベルでも零化命題である (`null¬`{.Agda}) ので、これは真理値であり、切り詰めは要らない。二重否定は、直和型や Σ 型が記録する選択をすでに忘れている。その証明は、まさに `¬¬→∥∥♯₀`{.Agda} の仮定である。
 <!--/-->
 
 ```agda
 ¬¬♯ : ∀ {ℓ} → Type ℓ → Ω♯ ℓ
-¬¬♯ {ℓ} X = ¬ ¬ ∥ X ∥ₚ , null¬ ℓ (¬ ∥ X ∥ₚ)
+¬¬♯ {ℓ} X = (isIrrefutable X , isProp→ isProp⊥) , null¬ ℓ (X → ⊥₀)
 ```
 
 <!--en-->
-The reflection gives the two connectives in which the stable reading differs from `Connectives`{.Agda}: disjunction and existence. The book marks these notions, and only these, on the symbol. A tilde marks the strong form, the sheafified one that `Connectives`{.Agda} provides with `_∨̃_`{.Agda} and `∃̃[]-syntax`{.Agda}; a bar marks the weak form, the double negation `¬¬♯`{.Agda}. Conjunction, implication, negation and universal quantification are the same functions in both forms, so they keep the single names `_∧̃_`{.Agda}, `_⇒̃_`{.Agda}, `¬̃_`{.Agda} and `∀̃[]-syntax`{.Agda} of `Connectives`{.Agda}. The notions that later chapters build from disjunction and existence carry the same marks.
+The reflection gives the two connectives in which the stable reading differs from `Connectives`{.Agda}: disjunction and existence. The book marks these notions, and only these, on the symbol. A tilde marks the strong form, the sheafified one that `Connectives`{.Agda} provides with `_∨̃_`{.Agda} and `∃̃[]-syntax`{.Agda}; a bar marks the weak form, the double negation `¬¬♯`{.Agda}. Conjunction, implication, negation and universal quantification are the same functions in both forms, so they keep the single names `_∧_`{.Agda}, `_⇒_`{.Agda}, `¬_`{.Agda} and `∀[]-syntax`{.Agda} of `Connectives`{.Agda}. The notions that later chapters build from disjunction and existence carry the same marks.
 
 **Construction** (`_∨̄_`{.Agda}) Disjunction in the stable reading is the reflection of the sum of the two underlying types. It and the existence below take the precedences of their strong counterparts.
 <!--zh-->
-反射给出稳定读法与 `Connectives`{.Agda} 不同的两个联结词：析取与存在。本书只在这两个概念的符号上加标记。波浪号表示强形式，即 `Connectives`{.Agda} 用 `_∨̃_`{.Agda} 与 `∃̃[]-syntax`{.Agda} 提供的层化形式；横线表示弱形式，即双重否定 `¬¬♯`{.Agda}。合取、蕴涵、否定与全称量化在两种形式中是同一个函数，所以保留 `Connectives`{.Agda} 中唯一的名字 `_∧̃_`{.Agda}、`_⇒̃_`{.Agda}、`¬̃_`{.Agda} 与 `∀̃[]-syntax`{.Agda}。后面各章由析取与存在构成的概念也沿用同样的标记。
+反射给出稳定读法与 `Connectives`{.Agda} 不同的两个联结词：析取与存在。本书只在这两个概念的符号上加标记。波浪号表示强形式，即 `Connectives`{.Agda} 用 `_∨̃_`{.Agda} 与 `∃̃[]-syntax`{.Agda} 提供的层化形式；横线表示弱形式，即双重否定 `¬¬♯`{.Agda}。合取、蕴涵、否定与全称量化在两种形式中是同一个函数，所以保留 `Connectives`{.Agda} 中唯一的名字 `_∧_`{.Agda}、`_⇒_`{.Agda}、`¬_`{.Agda} 与 `∀[]-syntax`{.Agda}。后面各章由析取与存在构成的概念也沿用同样的标记。
 
 **构造** (`_∨̄_`{.Agda}) 稳定读法中的析取是两个底层类型之和的反射。它与下面的存在取与强形式中对应者相同的优先级。
 <!--ja-->
-反射は、安定な読み方が `Connectives`{.Agda} と異なる二つの結合子、すなわち選言と存在を与える。本書はこれらの概念にだけ、記号の上の印をつける。波線は強い形、すなわち `Connectives`{.Agda} が `_∨̃_`{.Agda} と `∃̃[]-syntax`{.Agda} で与える層化された形を表し、横線は弱い形、すなわち二重否定 `¬¬♯`{.Agda} を表す。連言、含意、否定、全称量化は二つの形で同じ関数なので、`Connectives`{.Agda} の一つの名前 `_∧̃_`{.Agda}、`_⇒̃_`{.Agda}、`¬̃_`{.Agda}、`∀̃[]-syntax`{.Agda} をそのまま使う。後の章が選言と存在から作る概念も、同じ印を受け継ぐ。
+反射は、安定な読み方が `Connectives`{.Agda} と異なる二つの結合子、すなわち選言と存在を与える。本書はこれらの概念にだけ、記号の上の印をつける。波線は強い形、すなわち `Connectives`{.Agda} が `_∨̃_`{.Agda} と `∃̃[]-syntax`{.Agda} で与える層化された形を表し、横線は弱い形、すなわち二重否定 `¬¬♯`{.Agda} を表す。連言、含意、否定、全称量化は二つの形で同じ関数なので、`Connectives`{.Agda} の一つの名前 `_∧_`{.Agda}、`_⇒_`{.Agda}、`¬_`{.Agda}、`∀[]-syntax`{.Agda} をそのまま使う。後の章が選言と存在から作る概念も、同じ印を受け継ぐ。
 
 **構成** (`_∨̄_`{.Agda}) 安定な読み方の選言は、二つの基礎型の直和型の反射である。これと次の存在は、強い形で対応するものと同じ優先順位をとる。
 <!--/-->
@@ -1003,16 +1040,16 @@ syntax ∃̄[∶]-syntax {X = X} (λ x → P) = ∃̄[ x ∶ X ] P
 ```
 
 <!--en-->
-**Lemma** (`¬¬♯-stable`{.Agda}) On a small truth value the reflection changes nothing: reflecting the underlying type of `Q`{.Agda} gives `Q`{.Agda} back. A proof `q`{.Agda} of `Q`{.Agda} refutes every refutation of the truncation, through `∣ q ∣₁`{.Agda}. Conversely `Q`{.Agda} is stable (`null→stable`{.Agda}), and a refutation of `Q`{.Agda}, extended to the truncation by `rec₁`{.Agda}, is excluded by the double negation.
+**Lemma** (`¬¬♯-stable`{.Agda}) On a small truth value the reflection changes nothing: reflecting the underlying type of `Q`{.Agda} gives `Q`{.Agda} back. A proof `q`{.Agda} of `Q`{.Agda} refutes every refutation `nq`{.Agda} by `nq q`{.Agda}. Conversely `Q`{.Agda} is stable (`null→stable`{.Agda}), which is the other direction.
 <!--zh-->
-**引理** (`¬¬♯-stable`{.Agda}) 在小真值上，反射什么也不改变：反射 `Q`{.Agda} 的底层类型，得到的仍是 `Q`{.Agda}。`Q`{.Agda} 的证明 `q`{.Agda} 经由 `∣ q ∣₁`{.Agda} 反驳截断的每个反驳。反过来，`Q`{.Agda} 是稳定的 (`null→stable`{.Agda})，而 `Q`{.Agda} 的反驳经 `rec₁`{.Agda} 延拓到截断上之后，被双重否定排除。
+**引理** (`¬¬♯-stable`{.Agda}) 在小真值上，反射什么也不改变：反射 `Q`{.Agda} 的底层类型，得到的仍是 `Q`{.Agda}。`Q`{.Agda} 的证明 `q`{.Agda} 以 `nq q`{.Agda} 反驳每个反驳 `nq`{.Agda}。反过来，`Q`{.Agda} 是稳定的 (`null→stable`{.Agda})，这正是另一个方向。
 <!--ja-->
-**補題** (`¬¬♯-stable`{.Agda}) 小さな真理値の上では、反射は何も変えない。`Q`{.Agda} の基礎型を反射すると `Q`{.Agda} に戻る。`Q`{.Agda} の証明 `q`{.Agda} は、`∣ q ∣₁`{.Agda} を通して切り詰めのどの反駁も反駁する。逆に `Q`{.Agda} は安定であり (`null→stable`{.Agda})、`Q`{.Agda} の反駁を `rec₁`{.Agda} で切り詰めへ延ばしたものは、二重否定によって排除される。
+**補題** (`¬¬♯-stable`{.Agda}) 小さな真理値の上では、反射は何も変えない。`Q`{.Agda} の基礎型を反射すると `Q`{.Agda} に戻る。`Q`{.Agda} の証明 `q`{.Agda} は、どの反駁 `nq`{.Agda} も `nq q`{.Agda} によって反駁する。逆に `Q`{.Agda} は安定であり (`null→stable`{.Agda})、これがもう一方の向きである。
 <!--/-->
 
 ```agda
 ¬¬♯-stable : ∀ {ℓ} (Q : Ω♯ ℓ) → ¬¬♯ ⟨ Q ⟩♯ ≡ Q
-¬¬♯-stable Q = Ω♯≡ (λ nn → null→stable Q λ nq → nn (rec₁ isProp⊥ nq)) (λ q nq → nq ∣ q ∣₁)
+¬¬♯-stable Q = Ω♯≡ (null→stable Q) (λ q nq → nq q)
 ```
 
 <!--en-->
@@ -1051,28 +1088,28 @@ module _ {ℓ : Level} where
 <div class="submodule-fold-content">
 
 <!--en-->
-Negation in the stable reading is `¬̃_`{.Agda} of `Connectives`{.Agda} with both levels at `ℓ-suc ℓ`{.Agda}: implication into falsity, which needs no reflection.
+Negation in the stable reading is `¬_`{.Agda} of `Connectives`{.Agda} with both levels at `ℓ-suc ℓ`{.Agda}: implication into falsity, which needs no reflection.
 <!--zh-->
-稳定读法中的否定是两个等级都为 `ℓ-suc ℓ`{.Agda} 的 `Connectives`{.Agda} 中的 `¬̃_`{.Agda}：到假的蕴涵，它不需要反射。
+稳定读法中的否定是两个等级都为 `ℓ-suc ℓ`{.Agda} 的 `Connectives`{.Agda} 中的 `¬_`{.Agda}：到假的蕴涵，它不需要反射。
 <!--ja-->
-安定な読み方の否定は、二つのレベルをともに `ℓ-suc ℓ`{.Agda} とした `Connectives`{.Agda} の `¬̃_`{.Agda} である。偽への含意であり、反射は要らない。
+安定な読み方の否定は、二つのレベルをともに `ℓ-suc ℓ`{.Agda} とした `Connectives`{.Agda} の `¬_`{.Agda} である。偽への含意であり、反射は要らない。
 <!--/-->
 
 ```agda
-  open Connectives {ℓ-suc ℓ} {ℓ-suc ℓ} using ( ¬̃_ )
+  open Connectives {ℓ-suc ℓ} {ℓ-suc ℓ} using ( ¬_ )
 ```
 
 <!--en-->
-**Theorem** (`classical`{.Agda}) In the stable reading, every truth value `Q`{.Agda} satisfies excluded middle with no assumption: the weak disjunction `Q ∨̄ ¬̃ Q`{.Agda}, the reflection of the sum of `Q`{.Agda} and its negation `¬̃ Q`{.Agda}, holds. This is internal excluded middle at level `ℓ-suc ℓ`{.Agda}: `excluded-middle₀`{.Agda} gives the sheaf disjunction at that level, and `¬¬♯≃∥∥♯`{.Agda} turns it into the reflected one.
+**Theorem** (`classical`{.Agda}) In the stable reading, every truth value `Q`{.Agda} satisfies excluded middle with no assumption: the weak disjunction `Q ∨̄ ¬ Q`{.Agda}, the reflection of the sum of `Q`{.Agda} and its negation `¬ Q`{.Agda}, holds. This is internal excluded middle at level `ℓ-suc ℓ`{.Agda}: `excluded-middle₀`{.Agda} gives the sheaf disjunction at that level, and `¬¬♯≃∥∥♯`{.Agda} turns it into the reflected one.
 <!--zh-->
-**定理** (`classical`{.Agda}) 在稳定读法中，每个真值 `Q`{.Agda} 都无需任何假设地满足排中律：弱析取 `Q ∨̄ ¬̃ Q`{.Agda}，即 `Q`{.Agda} 与其否定 `¬̃ Q`{.Agda} 的和类型的反射，成立。这就是等级 `ℓ-suc ℓ`{.Agda} 上的内部排中律：`excluded-middle₀`{.Agda} 给出该等级上层化的析取，`¬¬♯≃∥∥♯`{.Agda} 再把它变成反射的形式。
+**定理** (`classical`{.Agda}) 在稳定读法中，每个真值 `Q`{.Agda} 都无需任何假设地满足排中律：弱析取 `Q ∨̄ ¬ Q`{.Agda}，即 `Q`{.Agda} 与其否定 `¬ Q`{.Agda} 的和类型的反射，成立。这就是等级 `ℓ-suc ℓ`{.Agda} 上的内部排中律：`excluded-middle₀`{.Agda} 给出该等级上层化的析取，`¬¬♯≃∥∥♯`{.Agda} 再把它变成反射的形式。
 <!--ja-->
-**定理** (`classical`{.Agda}) 安定な読み方では、すべての真理値 `Q`{.Agda} が仮定なしに排中律を満たす。すなわち `Q`{.Agda} とその否定 `¬̃ Q`{.Agda} の直和型の反射である弱い選言 `Q ∨̄ ¬̃ Q`{.Agda} が成り立つ。これはレベル `ℓ-suc ℓ`{.Agda} での内部排中律である。`excluded-middle₀`{.Agda} がそのレベルの層化された選言を与え、`¬¬♯≃∥∥♯`{.Agda} がそれを反射の形に変える。
+**定理** (`classical`{.Agda}) 安定な読み方では、すべての真理値 `Q`{.Agda} が仮定なしに排中律を満たす。すなわち `Q`{.Agda} とその否定 `¬ Q`{.Agda} の直和型の反射である弱い選言 `Q ∨̄ ¬ Q`{.Agda} が成り立つ。これはレベル `ℓ-suc ℓ`{.Agda} での内部排中律である。`excluded-middle₀`{.Agda} がそのレベルの層化された選言を与え、`¬¬♯≃∥∥♯`{.Agda} がそれを反射の形に変える。
 <!--/-->
 
 ```agda
-  classical : (Q : Ω♯ (ℓ-suc ℓ)) → ⟨ Q ∨̄ ¬̃ Q ⟩♯
-  classical Q = invEq (¬¬♯≃∥∥♯ (⟨ Q ⟩♯ ⊎ ⟨ ¬̃ Q ⟩♯)) (excluded-middle₀ Q)
+  classical : (Q : Ω♯ (ℓ-suc ℓ)) → ⟨ Q ∨̄ ¬ Q ⟩♯
+  classical Q = invEq (¬¬♯≃∥∥♯ (⟨ Q ⟩♯ ⊎ ⟨ ¬ Q ⟩♯)) (excluded-middle₀ Q)
 ```
 
 </div>
@@ -1220,23 +1257,23 @@ A type at level `ℓ-suc ℓ`{.Agda} is a [sheaf one level up]{.term-intro #shea
 
 ```agda
   sheaf→extraction X s φ u nn = y , null→stable (φ y) λ k →
-      nn (rec₁ isProp⊥ λ w → k (subst (λ z → ⟨ φ z ⟩♯) (sym (β w)) (w .snd)))
+      nn λ w → k (subst (λ z → ⟨ φ z ⟩♯) (sym (β w)) (w .snd))
     where
 ```
 
 <!--en-->
-The proposition `W`{.Agda} is irrefutable: a refutation of it refutes the truncated existence, which `nn`{.Agda} excludes.
+The proposition `W`{.Agda} is irrefutable: its underlying type is the Σ type of solutions, and the irrefutability of that type is exactly the hypothesis `nn`{.Agda}.
 <!--zh-->
-命题 `W`{.Agda} 是不可反驳的：它的反驳就反驳了截断的存在，而 `nn`{.Agda} 排除了这一点。
+命题 `W`{.Agda} 是不可反驳的：它的底层类型就是解的 Σ 类型，而这个类型的不可反驳性正是假设 `nn`{.Agda}。
 <!--ja-->
-命題 `W`{.Agda} は反論不能である。その反駁は切り詰めた存在を反駁し、それは `nn`{.Agda} によって排除される。
+命題 `W`{.Agda} は反論不能である。その基礎型は解の Σ 型であり、その型の反論不能性がまさに仮定 `nn`{.Agda} である。
 <!--/-->
 
 ```agda
     W : hProp (ℓ-suc ℓ)
     W = solutions φ u
-    d : isIrrefutable W
-    d k = nn (rec₁ isProp⊥ k)
+    d : isIrrefutable ⟨ W ⟩
+    d = nn
 ```
 
 <!--en-->
@@ -1293,17 +1330,17 @@ The paths of `X`{.Agda} are propositions, since `X`{.Agda} is a set, and they ar
 ```
 
 <!--en-->
-The predicate `φ P h`{.Agda} says that an element equals `h p`{.Agda} for every proof `p`{.Agda} of `P`{.Agda}. Universal quantification in the stable reading is the dependent function type itself, written `∀̃[ p ∶ ⟨ P ⟩ ] pathTruth (h p) y`{.Agda} with `Connectives`{.Agda} at level `ℓ-suc ℓ`{.Agda}.
+The predicate `φ P h`{.Agda} says that an element equals `h p`{.Agda} for every proof `p`{.Agda} of `P`{.Agda}. Universal quantification in the stable reading is the dependent function type itself, written `∀[ p ∶ ⟨ P ⟩ ] pathTruth (h p) y`{.Agda} with `Connectives`{.Agda} at level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-谓词 `φ P h`{.Agda} 说：一个元素对 `P`{.Agda} 的每个证明 `p`{.Agda} 都等于 `h p`{.Agda}。稳定读法中的全称量化就是依值函数类型本身，用等级 `ℓ-suc ℓ`{.Agda} 上的 `Connectives`{.Agda} 写作 `∀̃[ p ∶ ⟨ P ⟩ ] pathTruth (h p) y`{.Agda}。
+谓词 `φ P h`{.Agda} 说：一个元素对 `P`{.Agda} 的每个证明 `p`{.Agda} 都等于 `h p`{.Agda}。稳定读法中的全称量化就是依值函数类型本身，用等级 `ℓ-suc ℓ`{.Agda} 上的 `Connectives`{.Agda} 写作 `∀[ p ∶ ⟨ P ⟩ ] pathTruth (h p) y`{.Agda}。
 <!--ja-->
-述語 `φ P h`{.Agda} は、元が `P`{.Agda} のすべての証明 `p`{.Agda} について `h p`{.Agda} に等しいことを述べる。安定な読み方の全称量化は依存関数型そのものであり、レベル `ℓ-suc ℓ`{.Agda} の `Connectives`{.Agda} を用いて `∀̃[ p ∶ ⟨ P ⟩ ] pathTruth (h p) y`{.Agda} と書く。
+述語 `φ P h`{.Agda} は、元が `P`{.Agda} のすべての証明 `p`{.Agda} について `h p`{.Agda} に等しいことを述べる。安定な読み方の全称量化は依存関数型そのものであり、レベル `ℓ-suc ℓ`{.Agda} の `Connectives`{.Agda} を用いて `∀[ p ∶ ⟨ P ⟩ ] pathTruth (h p) y`{.Agda} と書く。
 <!--/-->
 
 ```agda
-    open Connectives {ℓ-suc ℓ} {ℓ-suc ℓ} using ( ∀̃[∶]-syntax )
+    open Connectives {ℓ-suc ℓ} {ℓ-suc ℓ} using ( ∀[∶]-syntax )
     φ : (P : hProp (ℓ-suc ℓ)) → (⟨ P ⟩ → X) → X → Ω♯ (ℓ-suc ℓ)
-    φ P h y = ∀̃[ p ∶ ⟨ P ⟩ ] pathTruth (h p) y
+    φ P h y = ∀[ p ∶ ⟨ P ⟩ ] pathTruth (h p) y
 ```
 
 <!--en-->
@@ -1315,7 +1352,7 @@ The predicate is unique. Two solutions `y`{.Agda} and `y'`{.Agda} are equal unde
 <!--/-->
 
 ```agda
-    unique : (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → (h : ⟨ P ⟩ → X) → Unique (φ P h)
+    unique : (P : hProp (ℓ-suc ℓ)) → isIrrefutable ⟨ P ⟩ → (h : ⟨ P ⟩ → X) → Unique (φ P h)
     unique P d h y y' f f' = st y y' λ k → d λ p → k (sym (f p) ∙ f' p)
 ```
 
@@ -1328,9 +1365,9 @@ A solution exists in the stable reading. Under a proof `p`{.Agda}, the member `h
 <!--/-->
 
 ```agda
-    exists : (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → (h : ⟨ P ⟩ → X)
+    exists : (P : hProp (ℓ-suc ℓ)) → isIrrefutable ⟨ P ⟩ → (h : ⟨ P ⟩ → X)
            → ⟨ ∃̄[ y ∶ X ] φ P h y ⟩♯
-    exists P d h k = d λ p → k ∣ h p , (λ p' → cong h (⟨ P ⟩isProp p' p)) ∣₁
+    exists P d h k = d λ p → k (h p , (λ p' → cong h (⟨ P ⟩isProp p' p)))
 ```
 
 <!--en-->
@@ -1342,7 +1379,7 @@ The extraction principle now gives the solution `w P d h`{.Agda} as data.
 <!--/-->
 
 ```agda
-    w : (P : hProp (ℓ-suc ℓ)) (d : isIrrefutable P) (h : ⟨ P ⟩ → X) → Σ[ y ∶ X ] ⟨ φ P h y ⟩♯
+    w : (P : hProp (ℓ-suc ℓ)) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → X) → Σ[ y ∶ X ] ⟨ φ P h y ⟩♯
     w P d h = ex (φ P h) (unique P d h) (exists P d h)
 ```
 
@@ -1355,9 +1392,9 @@ The gluing `g`{.Agda} is its first component, and the law `β`{.Agda} is its sec
 <!--/-->
 
 ```agda
-    g : (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → (⟨ P ⟩ → X) → X
+    g : (P : hProp (ℓ-suc ℓ)) → isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ → X) → X
     g P d h = w P d h .fst
-    β : (P : hProp (ℓ-suc ℓ)) (d : isIrrefutable P) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
+    β : (P : hProp (ℓ-suc ℓ)) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
     β P d h p = sym (w P d h .snd p)
 ```
 
@@ -1370,7 +1407,7 @@ Separation is stable identity again: two elements equal under an irrefutable hyp
 <!--/-->
 
 ```agda
-    sp : (P : hProp (ℓ-suc ℓ)) → isIrrefutable P → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+    sp : (P : hProp (ℓ-suc ℓ)) → isIrrefutable ⟨ P ⟩ → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
     sp P d a b k = st a b λ k' → d λ p → k' (k p)
 ```
 
@@ -1422,7 +1459,7 @@ isSheafEquiv : ∀ {ℓx ℓy ℓ₀} {X : Type ℓx} {Y : Type ℓy} → X ≃ 
 ```agda
 isSheafEquiv {ℓ₀ = ℓ₀} {X} {Y} e sY = isSheafFrom g β sp
   where
-  g : (P : hProp ℓ₀) → isIrrefutable P → (⟨ P ⟩ → X) → X
+  g : (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (⟨ P ⟩ → X) → X
   g P d h = invEq e (glueSheaf sY P d (λ p → equivFun e (h p)))
 ```
 
@@ -1435,7 +1472,7 @@ Its law follows from the gluing law of `Y`{.Agda}, followed by the round-trip la
 <!--/-->
 
 ```agda
-  β : (P : hProp ℓ₀) (d : isIrrefutable P) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
+  β : (P : hProp ℓ₀) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → X) (p : ⟨ P ⟩) → g P d h ≡ h p
   β P d h p = cong (invEq e) (glueSheaf-β sY P d (λ p → equivFun e (h p)) p) ∙ retEq e (h p)
 ```
 
@@ -1448,7 +1485,7 @@ For separation, carry the paths into `Y`{.Agda}, separate there, and carry the r
 <!--/-->
 
 ```agda
-  sp : (P : hProp ℓ₀) → isIrrefutable P → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
+  sp : (P : hProp ℓ₀) → isIrrefutable ⟨ P ⟩ → (a b : X) → (⟨ P ⟩ → a ≡ b) → a ≡ b
   sp P d a b k = sym (retEq e a)
     ∙ cong (invEq e) (sepSheaf sY P d (equivFun e a) (equivFun e b) λ p → cong (equivFun e) (k p))
     ∙ retEq e b
@@ -1457,21 +1494,21 @@ For separation, carry the paths into `Y`{.Agda}, separate there, and carry the r
 <!--en-->
 ## Recap
 
-Whether reasoning is free depends on the level of its tests. Tested at the same level, an irrefutable truncated existential holds in the sheaf existential (`¬¬→∥∥♯₀`{.Agda}), internal excluded middle holds (`LEM♯`{.Agda}, `excluded-middle₀`{.Agda}), and a null goal can be proved by cases on any proposition (`byCases₀`{.Agda}), although no external decision results. With a small copy (`hasSize`{.Agda}, `isPropHasSize`{.Agda}), a proposition one level up is decided and reasoned about in the same way (`byCasesˢ`{.Agda}, `null→stableˢ`{.Agda}, `excluded-middleˢ`{.Agda}). Small copies combine along the connectives and arise from decisions (`∥∥♯-small`{.Agda}, `sizeBy`{.Agda}, `∧̃-small`{.Agda}, `∨̃-small`{.Agda}, `⇒̃-small`{.Agda}, `nullHasSize`{.Agda}, `decided-small`{.Agda}). Tested at their own level, the truth values one level up are exactly the stable propositions (`null→stable`{.Agda}). Each connective of the stable reading is the reflection of a type former, which at a single level is double negation (`¬¬♯`{.Agda}, `_∨̄_`{.Agda}, `∃̄[]-syntax`{.Agda}); the reflection changes nothing on a truth value (`¬¬♯-stable`{.Agda}) and agrees with the sheaf existential (`¬¬♯≃∥∥♯`{.Agda}), and excluded middle holds in the stable reading with no assumption (`classical`{.Agda}). The stable reading is the logic in which the book states set theory; the null propositions tested one level down are the strong form of its propositions, which constructions provide and which implies the weak form for free. Two things are not free. External excluded middle and its weak form (`LEM`{.Agda}, `WLEM`{.Agda}) say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`bit`{.Agda}, `LEM↔isEquivBit`{.Agda}, `bit♯`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}); the first implies the second (`LEM→WLEM`{.Agda}) and makes every proposition null (`LEM→isNull`{.Agda}), and both pass down one level (`lowerLEM`{.Agda}, `lowerWLEM`{.Agda}). For a set with stable identity (`Stable≡`{.Agda}), extraction one level up (`Unique`{.Agda}, `solutions`{.Agda}, `Extraction`{.Agda}) is the sheaf condition one level up (`sheaf→extraction`{.Agda}, `extraction→sheaf`{.Agda}, `isSheaf↔Extraction`{.Agda}), which equivalences preserve (`isSheafEquiv`{.Agda}). Thus reasoning tested at its own level or through a small copy needs no assumption, and only external excluded middle and extraction one level up are not free.
+Whether reasoning is free depends on the level of its tests. Tested at the same level, an irrefutable type has a sheaf existential, obtained through the propositional truncation (`¬¬→∥∥♯₀`{.Agda}), internal excluded middle holds (`LEM♯`{.Agda}, `excluded-middle₀`{.Agda}), and a null goal can be proved by cases on any proposition (`byCases₀`{.Agda}), although no external decision results. With a small copy (`hasSize`{.Agda}, `isPropHasSize`{.Agda}), a proposition one level up is decided and reasoned about in the same way (`byCasesˢ`{.Agda}, `null→stableˢ`{.Agda}, `excluded-middleˢ`{.Agda}). Small copies combine along the connectives and arise from decisions (`∥∥♯-small`{.Agda}, `sizeBy`{.Agda}, `∧-small`{.Agda}, `∨̃-small`{.Agda}, `⇒-small`{.Agda}, `nullHasSize`{.Agda}, `decided-small`{.Agda}). Tested at their own level, the truth values one level up are exactly the stable propositions (`null→stable`{.Agda}). Each connective of the stable reading is the reflection of a type former, which at a single level is double negation (`¬¬♯`{.Agda}, `_∨̄_`{.Agda}, `∃̄[]-syntax`{.Agda}); the reflection changes nothing on a truth value (`¬¬♯-stable`{.Agda}) and agrees with the sheaf existential (`¬¬♯≃∥∥♯`{.Agda}), and excluded middle holds in the stable reading with no assumption (`classical`{.Agda}). The stable reading is the logic in which the book states set theory; the null propositions tested one level down are the strong form of its propositions, which constructions provide and which implies the weak form for free. Two things are not free. External excluded middle and its weak form (`LEM`{.Agda}, `WLEM`{.Agda}) say that `hProp ℓ`{.Agda} and `Ω♯ ℓ`{.Agda} are the Booleans (`bit`{.Agda}, `LEM↔isEquivBit`{.Agda}, `bit♯`{.Agda}, `WLEM↔isEquivBit♯`{.Agda}); the first implies the second (`LEM→WLEM`{.Agda}) and makes every proposition null (`LEM→isNull`{.Agda}), and both pass down one level (`lowerLEM`{.Agda}, `lowerWLEM`{.Agda}). For a set with stable identity (`Stable≡`{.Agda}), extraction one level up (`Unique`{.Agda}, `solutions`{.Agda}, `Extraction`{.Agda}) is the sheaf condition one level up (`sheaf→extraction`{.Agda}, `extraction→sheaf`{.Agda}, `isSheaf↔Extraction`{.Agda}), which equivalences preserve (`isSheafEquiv`{.Agda}). Thus reasoning tested at its own level or through a small copy needs no assumption, and only external excluded middle and extraction one level up are not free.
 
-In the figure, the columns are the three places of the tests: the level of the small truth values $\Omega_\sharp\,\ell$, the level of a small copy of a proposition $Q$, and one level up, among the truth values $\Omega_\sharp\,(\ell+1)$ tested there; $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The first row is logic and the second extraction, and every box with a solid frame in these rows is free. The dashed box is extraction one level up, which holds exactly for the sheaves one level up. The last row holds the external principles, which are not assumed; its arrow is `LEM→WLEM`{.Agda}. The name $\|{\cdot}\|_\sharp$-small is `∥∥♯-small`{.Agda}, and the line below it lists `∧̃-small`{.Agda}, `∨̃-small`{.Agda} and `⇒̃-small`{.Agda}. The second line of the box `classical`{.Agda} shows the weak disjunction and existence of the stable reading, `_∨̄_`{.Agda} and `∃̄[]-syntax`{.Agda}.
+In the figure, the columns are the three places of the tests: the level of the small truth values $\Omega_\sharp\,\ell$, the level of a small copy of a proposition $Q$, and one level up, among the truth values $\Omega_\sharp\,(\ell+1)$ tested there; $\ell+1$ stands for `ℓ-suc ℓ`{.Agda}. The first row is logic and the second extraction, and every box with a solid frame in these rows is free. The dashed box is extraction one level up, which holds exactly for the sheaves one level up. The last row holds the external principles, which are not assumed; its arrow is `LEM→WLEM`{.Agda}. The name $\|{\cdot}\|_\sharp$-small is `∥∥♯-small`{.Agda}, and the line below it lists `∧-small`{.Agda}, `∨̃-small`{.Agda} and `⇒-small`{.Agda}. The second line of the box `classical`{.Agda} shows the weak disjunction and existence of the stable reading, `_∨̄_`{.Agda} and `∃̄[]-syntax`{.Agda}.
 <!--zh-->
 ## 小结
 
-推理是否免费，取决于检验所在的等级。在同一等级上检验时，不可反驳的截断存在在层化存在量化中成立 (`¬¬→∥∥♯₀`{.Agda})，内部排中律成立 (`LEM♯`{.Agda}、`excluded-middle₀`{.Agda})，零化的目标可以对任意命题分情形来证明 (`byCases₀`{.Agda})，尽管这不产生外部判定。有了小副本 (`hasSize`{.Agda}、`isPropHasSize`{.Agda})，高一级的命题也能以同样的方式判定和推理 (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小副本沿联结词组合，也由判定产生 (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda}、`nullHasSize`{.Agda}、`decided-small`{.Agda})。在自身等级上检验时，高一级的真值恰好是稳定命题 (`null→stable`{.Agda})。稳定读法的每个联结词都是某个类型构造的反射，在同一等级上这个反射就是双重否定 (`¬¬♯`{.Agda}、`_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda})；它在真值上什么也不改变 (`¬¬♯-stable`{.Agda})，并与层化存在量化一致 (`¬¬♯≃∥∥♯`{.Agda})，排中律在稳定读法中无需任何假设地成立 (`classical`{.Agda})。本书用稳定读法陈述集合论；低一级检验的零化命题是它的命题的强形式，由构造给出，并免费推出弱形式。有两件事不免费。外部排中律及其弱形式 (`LEM`{.Agda}、`WLEM`{.Agda}) 分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})；前者蕴涵后者 (`LEM→WLEM`{.Agda})，并使每个命题都成为零化命题 (`LEM→isNull`{.Agda})，两者都可以下传一个等级 (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。对有稳定相等的集合 (`Stable≡`{.Agda})，高一级的提取 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) 就是高一级的[层]{.term-ref #sheaf}条件 (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})，这个条件在等价下保持 (`isSheafEquiv`{.Agda})。因此，在自身等级上或借助小副本检验的推理不需要任何假设，不免费的只有外部排中律与高一级的提取。
+推理是否免费，取决于检验所在的等级。在同一等级上检验时，不可反驳的类型借助命题截断给出层化存在量化 (`¬¬→∥∥♯₀`{.Agda})，内部排中律成立 (`LEM♯`{.Agda}、`excluded-middle₀`{.Agda})，零化的目标可以对任意命题分情形来证明 (`byCases₀`{.Agda})，尽管这不产生外部判定。有了小副本 (`hasSize`{.Agda}、`isPropHasSize`{.Agda})，高一级的命题也能以同样的方式判定和推理 (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小副本沿联结词组合，也由判定产生 (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧-small`{.Agda}、`∨̃-small`{.Agda}、`⇒-small`{.Agda}、`nullHasSize`{.Agda}、`decided-small`{.Agda})。在自身等级上检验时，高一级的真值恰好是稳定命题 (`null→stable`{.Agda})。稳定读法的每个联结词都是某个类型构造的反射，在同一等级上这个反射就是双重否定 (`¬¬♯`{.Agda}、`_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda})；它在真值上什么也不改变 (`¬¬♯-stable`{.Agda})，并与层化存在量化一致 (`¬¬♯≃∥∥♯`{.Agda})，排中律在稳定读法中无需任何假设地成立 (`classical`{.Agda})。本书用稳定读法陈述集合论；低一级检验的零化命题是它的命题的强形式，由构造给出，并免费推出弱形式。有两件事不免费。外部排中律及其弱形式 (`LEM`{.Agda}、`WLEM`{.Agda}) 分别说 `hProp ℓ`{.Agda} 与 `Ω♯ ℓ`{.Agda} 就是布尔值 (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})；前者蕴涵后者 (`LEM→WLEM`{.Agda})，并使每个命题都成为零化命题 (`LEM→isNull`{.Agda})，两者都可以下传一个等级 (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。对有稳定相等的集合 (`Stable≡`{.Agda})，高一级的提取 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) 就是高一级的[层]{.term-ref #sheaf}条件 (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})，这个条件在等价下保持 (`isSheafEquiv`{.Agda})。因此，在自身等级上或借助小副本检验的推理不需要任何假设，不免费的只有外部排中律与高一级的提取。
 
-图中的三列是检验所在的三种位置：小真值 $\Omega_\sharp\,\ell$ 所在的等级，命题 $Q$ 的小副本所在的等级，以及高一级、在那里接受检验的真值 $\Omega_\sharp\,(\ell+1)$；$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。第一行是逻辑，第二行是提取，这两行中的实线框都是免费的。虚线框是高一级的提取，它恰好对高一级的层成立。最后一行是外部原理，它们不被假设；其中的箭头是 `LEM→WLEM`{.Agda}。名称 $\|{\cdot}\|_\sharp$-small 指 `∥∥♯-small`{.Agda}，它下面一行列出 `∧̃-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒̃-small`{.Agda}。框 `classical`{.Agda} 的第二行是稳定读法的弱析取与弱存在 `_∨̄_`{.Agda} 与 `∃̄[]-syntax`{.Agda}。
+图中的三列是检验所在的三种位置：小真值 $\Omega_\sharp\,\ell$ 所在的等级，命题 $Q$ 的小副本所在的等级，以及高一级、在那里接受检验的真值 $\Omega_\sharp\,(\ell+1)$；$\ell+1$ 代表 `ℓ-suc ℓ`{.Agda}。第一行是逻辑，第二行是提取，这两行中的实线框都是免费的。虚线框是高一级的提取，它恰好对高一级的层成立。最后一行是外部原理，它们不被假设；其中的箭头是 `LEM→WLEM`{.Agda}。名称 $\|{\cdot}\|_\sharp$-small 指 `∥∥♯-small`{.Agda}，它下面一行列出 `∧-small`{.Agda}、`∨̃-small`{.Agda} 与 `⇒-small`{.Agda}。框 `classical`{.Agda} 的第二行是稳定读法的弱析取与弱存在 `_∨̄_`{.Agda} 与 `∃̄[]-syntax`{.Agda}。
 <!--ja-->
 ## まとめ
 
-推論が無償であるかどうかは、検査のレベルで決まる。同じレベルで検査するとき、反論不能な切り詰めた存在は層化存在量化の中で成り立ち (`¬¬→∥∥♯₀`{.Agda})、内部排中律が成り立ち (`LEM♯`{.Agda}、`excluded-middle₀`{.Agda})、零化命題であるゴールは任意の命題についての場合分けで証明できる (`byCases₀`{.Agda})。ただし外部の判定は得られない。小さな複製があれば (`hasSize`{.Agda}、`isPropHasSize`{.Agda})、一つ上のレベルの命題も同じように判定し推論できる (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小さな複製は結合子に沿って組み合わせられ、判定からも得られる (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda}、`nullHasSize`{.Agda}、`decided-small`{.Agda})。自分のレベルで検査すると、一つ上のレベルの真理値はちょうど安定な命題である (`null→stable`{.Agda})。安定な読み方の各結合子は型の構成の反射であり、同じレベルではその反射は二重否定である (`¬¬♯`{.Agda}、`_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda})。反射は真理値の上では何も変えず (`¬¬♯-stable`{.Agda})、層化存在量化と一致し (`¬¬♯≃∥∥♯`{.Agda})、安定な読み方では排中律が仮定なしに成り立つ (`classical`{.Agda})。本書は集合論を安定な読み方で述べる。一つ下で検査される零化命題はその命題の強い形であり、構成が与え、弱い形を無償で含意する。無償でないことが二つある。外部の排中律とその弱い形 (`LEM`{.Agda}、`WLEM`{.Agda}) は、それぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べる (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})。前者は後者を含意し (`LEM→WLEM`{.Agda})、すべての命題を零化命題にし (`LEM→isNull`{.Agda})、どちらも一つ下のレベルへ下ろせる (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。安定な相等をもつ集合 (`Stable≡`{.Agda}) については、一つ上のレベルでの抽出 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) は一つ上のレベルでの層条件であり (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})、この条件は同値によって保たれる (`isSheafEquiv`{.Agda})。したがって、自分のレベルで、あるいは小さな複製を通して検査される推論は仮定を要せず、無償でないのは外部の排中律と一つ上のレベルでの抽出だけである。
+推論が無償であるかどうかは、検査のレベルで決まる。同じレベルで検査するとき、反論不能な型は命題的切り詰めを通して層化存在量化を与え (`¬¬→∥∥♯₀`{.Agda})、内部排中律が成り立ち (`LEM♯`{.Agda}、`excluded-middle₀`{.Agda})、零化命題であるゴールは任意の命題についての場合分けで証明できる (`byCases₀`{.Agda})。ただし外部の判定は得られない。小さな複製があれば (`hasSize`{.Agda}、`isPropHasSize`{.Agda})、一つ上のレベルの命題も同じように判定し推論できる (`byCasesˢ`{.Agda}、`null→stableˢ`{.Agda}、`excluded-middleˢ`{.Agda})。小さな複製は結合子に沿って組み合わせられ、判定からも得られる (`∥∥♯-small`{.Agda}、`sizeBy`{.Agda}、`∧-small`{.Agda}、`∨̃-small`{.Agda}、`⇒-small`{.Agda}、`nullHasSize`{.Agda}、`decided-small`{.Agda})。自分のレベルで検査すると、一つ上のレベルの真理値はちょうど安定な命題である (`null→stable`{.Agda})。安定な読み方の各結合子は型の構成の反射であり、同じレベルではその反射は二重否定である (`¬¬♯`{.Agda}、`_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda})。反射は真理値の上では何も変えず (`¬¬♯-stable`{.Agda})、層化存在量化と一致し (`¬¬♯≃∥∥♯`{.Agda})、安定な読み方では排中律が仮定なしに成り立つ (`classical`{.Agda})。本書は集合論を安定な読み方で述べる。一つ下で検査される零化命題はその命題の強い形であり、構成が与え、弱い形を無償で含意する。無償でないことが二つある。外部の排中律とその弱い形 (`LEM`{.Agda}、`WLEM`{.Agda}) は、それぞれ `hProp ℓ`{.Agda} と `Ω♯ ℓ`{.Agda} がブール値であることを述べる (`bit`{.Agda}、`LEM↔isEquivBit`{.Agda}、`bit♯`{.Agda}、`WLEM↔isEquivBit♯`{.Agda})。前者は後者を含意し (`LEM→WLEM`{.Agda})、すべての命題を零化命題にし (`LEM→isNull`{.Agda})、どちらも一つ下のレベルへ下ろせる (`lowerLEM`{.Agda}、`lowerWLEM`{.Agda})。安定な相等をもつ集合 (`Stable≡`{.Agda}) については、一つ上のレベルでの抽出 (`Unique`{.Agda}、`solutions`{.Agda}、`Extraction`{.Agda}) は一つ上のレベルでの層条件であり (`sheaf→extraction`{.Agda}、`extraction→sheaf`{.Agda}、`isSheaf↔Extraction`{.Agda})、この条件は同値によって保たれる (`isSheafEquiv`{.Agda})。したがって、自分のレベルで、あるいは小さな複製を通して検査される推論は仮定を要せず、無償でないのは外部の排中律と一つ上のレベルでの抽出だけである。
 
-図中の三つの列は、検査が置かれる三つの場所である。小さな真理値 $\Omega_\sharp\,\ell$ のレベル、命題 $Q$ の小さな複製のレベル、そして一つ上でそのレベルで検査される真理値 $\Omega_\sharp\,(\ell+1)$ である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。第一の行は論理、第二の行は抽出であり、これらの行の実線の枠はどれも無償である。破線の枠は一つ上のレベルでの抽出であり、これはちょうど一つ上のレベルの層について成り立つ。最後の行は外部の原理であり、仮定しない。その矢印は `LEM→WLEM`{.Agda} である。名前 $\|{\cdot}\|_\sharp$-small は `∥∥♯-small`{.Agda} であり、その下の行には `∧̃-small`{.Agda}、`∨̃-small`{.Agda}、`⇒̃-small`{.Agda} が並ぶ。枠 `classical`{.Agda} の第二の行は、安定な読み方の弱い選言と弱い存在 `_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda} である。
+図中の三つの列は、検査が置かれる三つの場所である。小さな真理値 $\Omega_\sharp\,\ell$ のレベル、命題 $Q$ の小さな複製のレベル、そして一つ上でそのレベルで検査される真理値 $\Omega_\sharp\,(\ell+1)$ である。$\ell+1$ は `ℓ-suc ℓ`{.Agda} を表す。第一の行は論理、第二の行は抽出であり、これらの行の実線の枠はどれも無償である。破線の枠は一つ上のレベルでの抽出であり、これはちょうど一つ上のレベルの層について成り立つ。最後の行は外部の原理であり、仮定しない。その矢印は `LEM→WLEM`{.Agda} である。名前 $\|{\cdot}\|_\sharp$-small は `∥∥♯-small`{.Agda} であり、その下の行には `∧-small`{.Agda}、`∨̃-small`{.Agda}、`⇒-small`{.Agda} が並ぶ。枠 `classical`{.Agda} の第二の行は、安定な読み方の弱い選言と弱い存在 `_∨̄_`{.Agda}、`∃̄[]-syntax`{.Agda} である。
 <!--/-->
 
 <figure class="book-diagram" id="fig-internal-classical-summary" aria-describedby="fig-internal-classical-summary-caption">
@@ -1564,11 +1601,11 @@ In the figure, the columns are the three places of the tests: the level of the s
 <span class="factorization-label" style="left:59.2105%;top:43%">$\operatorname{decided-small}$</span>
 <span class="factorization-label" style="left:59.2105%;top:47.6%">$\scriptstyle \operatorname{nullHasSize},\ \ \|{\cdot}\|_\sharp\operatorname{-small}$</span>
 <!--en-->
-<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒</small>$\scriptstyle\operatorname{-small}$</span>
 <!--zh-->
-<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒</small>$\scriptstyle\operatorname{-small}$</span>
 <!--ja-->
-<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<span class="factorization-label" style="left:59.2105%;top:51.6%"><small>∧</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒</small>$\scriptstyle\operatorname{-small}$</span>
 <!--/-->
 <span class="factorization-label" style="left:86.8421%;top:43%">$\operatorname{Extraction}\,X$</span>
 <span class="factorization-label" style="left:86.8421%;top:47.6%">$\scriptstyle \Leftrightarrow\ \operatorname{isSheaf}\,(\ell+1)\,X$</span>
@@ -1638,11 +1675,11 @@ In the figure, the columns are the three places of the tests: the level of the s
 <span class="factorization-label" style="left:50%;top:40.8642%">$\operatorname{decided-small}$</span>
 <span class="factorization-label" style="left:50%;top:43.1481%">$\scriptstyle \operatorname{nullHasSize},\ \|{\cdot}\|_\sharp\operatorname{-small}$</span>
 <!--en-->
-<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒</small>$\scriptstyle\operatorname{-small}$</span>
 <!--zh-->
-<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒</small>$\scriptstyle\operatorname{-small}$</span>
 <!--ja-->
-<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧̃</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒̃</small>$\scriptstyle\operatorname{-small}$</span>
+<span class="factorization-label" style="left:50%;top:45.1235%"><small>∧</small>$\scriptstyle\operatorname{-small},$ <small>∨̃</small>$\scriptstyle\operatorname{-small},$ <small>⇒</small>$\scriptstyle\operatorname{-small}$</span>
 <!--/-->
 <!--en-->
 <span class="factorization-label" style="left:50%;top:49.8765%">one level up, tested there</span>

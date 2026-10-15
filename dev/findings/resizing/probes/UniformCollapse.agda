@@ -11,7 +11,7 @@ open import Base.Prelude
 module UniformCollapse {ℓ : Level} where
 
 open import Base.DoubleNegationSheaf
-  using ( isNull; isSheaf; null→isSheaf; isSheaf→null; isSheafΣnull; ∣_∣♯; ⟨_⟩♯; module Connectives )
+  using ( isIrrefutable; isNull; isSheaf; null→isSheaf; isSheaf→null; isSheafΣnull; ∣_∣♯; ⟨_⟩♯; module Connectives )
 open import Base.InternalClassical using ( null→stableˢ )
 open import Base.Resizing using ( NullResizing; lowerNull )
 open import ExcludedMiddleOneLevelUp using ( LEM♯⁺; LEM♯⁺→NullResizing )
@@ -24,7 +24,7 @@ open import Cubical.Foundations.Equiv using ( invEq; secEq )
 -- The three uniform principles
 
 NullDenseTrue : Type (ℓ-suc (ℓ-suc ℓ))
-NullDenseTrue = (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → ⟨ ¬ ¬ A ⟩ → ⟨ A ⟩
+NullDenseTrue = (A : hProp (ℓ-suc ℓ)) → isNull ℓ A → isIrrefutable ⟨ A ⟩ → ⟨ A ⟩
 
 UniformLift : Type (ℓ-suc (ℓ-suc ℓ))
 UniformLift = (X : Type (ℓ-suc ℓ)) → isSet X → isSheaf ℓ X → Stable≡ X → isSheaf (ℓ-suc ℓ) X
@@ -38,12 +38,12 @@ UniformE = (X : Type (ℓ-suc ℓ)) → isSet X → isSheaf ℓ X → Stable≡ 
 nr→ndt : NullResizing ℓ → NullDenseTrue
 nr→ndt nr A nA = null→stableˢ A (nr A nA) nA
 
--- the decision Q ∨̃ ¬̃ Q is null for ℓ and irrefutable, so dense truth makes it true
+-- the decision Q ∨̃ ¬ Q is null for ℓ and irrefutable, so dense truth makes it true
 ndt→lem : NullDenseTrue → LEM♯⁺ ℓ
 ndt→lem ndt Q = ndt (D .fst) (D .snd) λ k → k ∣ inr (λ q → ⊥₀-rec (k ∣ inl q ∣♯)) ∣♯
   where
   open Connectives {ℓ} {ℓ-suc ℓ}
-  D = Q ∨̃ ¬̃ Q
+  D = Q ∨̃ ¬ Q
 
 ndt→nr : NullDenseTrue → NullResizing ℓ
 ndt→nr ndt = LEM♯⁺→NullResizing (ndt→lem ndt)
@@ -52,7 +52,7 @@ ndt→nr ndt = LEM♯⁺→NullResizing (ndt→lem ndt)
 -- NullResizing gives E on every ℓ-sheaf carrier (no stable identity needed)
 
 nr→extraction : NullResizing ℓ → (X : Type (ℓ-suc ℓ)) → isSheaf ℓ X → Extraction X
-nr→extraction nr X sX φ u nn = null→stableˢ W (nr W nW) nW λ k → nn (rec₁ isProp⊥ k)
+nr→extraction nr X sX φ u nn = null→stableˢ W (nr W nW) nW nn
   where
   W : hProp (ℓ-suc ℓ)
   W = (Σ[ y ∶ X ] ⟨ φ y ⟩♯) , λ { (y , p) (y' , p') → Σ≡Prop (λ y → isPropΩ⁺ (φ y)) (u y y' p p') }
@@ -77,7 +77,7 @@ module Carrier (A : hProp (ℓ-suc ℓ)) (nA : isNull ℓ A) where
 
 uniformE→ndt : UniformE → NullDenseTrue
 uniformE→ndt ue A nA nn = ue X setX sheafX stableX (λ _ → ⊤⁺) (λ y y' _ _ → A .snd y y')
-  (λ k → nn λ a → k ∣ a , tt* ∣₁) .fst
+  (λ k → nn λ a → k (a , tt*)) .fst
   where open Carrier A nA
 
 uniformE→nr : UniformE → NullResizing ℓ

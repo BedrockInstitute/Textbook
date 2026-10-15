@@ -18,6 +18,19 @@
 open import Base.Prelude
 module OuterPart where
 
+-- The logic on hProp that Base.Prelude exported before wave L1 (2026-10-15),
+-- imported here so that this probe keeps its original statements.
+open import Cubical.HITs.PropositionalTruncation
+  using ( ∥_∥₁; ∣_∣₁; squash₁ ) renaming ( rec to rec₁; map to map₁ )
+open import Cubical.Functions.Logic
+  using ( ∥_∥ₚ; ⊤; ∀[]-syntax; ∀[∶]-syntax; ∃[]-syntax; ∃[∶]-syntax )
+  renaming ( _⇒_ to infixr 10 _⇒_; ¬_ to infix 13 ¬_; _⊓_ to infixr 12 _∧_; _⊔_ to infixr 12 _∨_ )
+open import Cubical.Foundations.HLevels using ( isSetHProp; inhProp→isContr; Π-contractDom )
+
+⊥ : ∀ {ℓ} → hProp ℓ
+⊥ = ⊥* , isProp⊥*
+
+
 open import Base.DoubleNegationSheaf
   using ( isIrrefutable; isNull; isSetHProp♯; ∥_∥♯[_]; map♯; rec♯; null¬; Ω♯; ⟨_⟩♯; Ω♯≡ )
 open import Base.InternalClassical using ( hasSize; decided-small; LEM; LEM→isNull )
@@ -33,19 +46,19 @@ split : ∀ {ℓ} (A : hProp ℓ) → ⟨ A ⟩ ≃ (⟨ ¬ ¬ A ⟩ × ⟨ (¬ 
 split A = propBiimpl→Equiv ⟨ A ⟩isProp (isProp× ⟨ ¬ ¬ A ⟩isProp ⟨ (¬ ¬ A) ⇒ A ⟩isProp)
   (λ a → (λ na → na a) , (λ _ → a)) (λ u → u .snd (u .fst))
 
-irrefutableOuter : ∀ {ℓ} (A : hProp ℓ) → isIrrefutable ((¬ ¬ A) ⇒ A)
+irrefutableOuter : ∀ {ℓ} (A : hProp ℓ) → isIrrefutable ⟨ (¬ ¬ A) ⇒ A ⟩
 irrefutableOuter A k = k λ nna → ⊥₀-rec (nna λ a → k λ _ → a)
 
 ------------------------------------------------------------------------
 -- (2) the outer parts and the decomposition of hProp ℓ
 
 Ω♭ : (ℓ : Level) → Type (ℓ-suc ℓ)
-Ω♭ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable Q
+Ω♭ ℓ = Σ[ Q ∶ hProp ℓ ] isIrrefutable ⟨ Q ⟩
 
 private module Decomposition {ℓ : Level} where
 
   innerPart : hProp ℓ → Ω♯ ℓ
-  innerPart Q = (¬ ¬ Q) , null¬ ℓ (¬ Q)
+  innerPart Q = (¬ ¬ Q) , null¬ ℓ ⟨ ¬ Q ⟩
 
   Fibre : Ω♯ ℓ → Type (ℓ-suc ℓ)
   Fibre R = Σ[ Q ∶ hProp ℓ ] (innerPart Q ≡ R)

@@ -12,5 +12,5 @@ open import Base.Prelude
 module Fail-IEM {ℓ : Level} where
 open import Base.DoubleNegationSheaf using ( ∥_∥♯[_]; ∣_∣♯; irrefutable♯; decProp; irrefutableDec )
 
-iem? : (P : hProp (ℓ-suc ℓ)) → ∥ ⟨ P ⟩ ⊎ ⟨ ¬ P ⟩ ∥♯[ ℓ ]
+iem? : (P : hProp (ℓ-suc ℓ)) → ∥ ⟨ P ⟩ ⊎ (⟨ P ⟩ → ⊥₀) ∥♯[ ℓ ]
 iem? P = irrefutable♯ (decProp P) (irrefutableDec P) ∣_∣♯
