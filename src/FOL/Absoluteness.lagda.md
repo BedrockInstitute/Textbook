@@ -353,7 +353,7 @@ Where does transitivity enter? Consider a bounded quantifier over a term `t`{.Ag
 <span class="path-label" style="left:22.619%;top:83.0303%">$b$</span>
 <span class="path-label" style="left:53.5714%;top:83.0303%">$x$</span>
 <span class="path-label" style="left:84.5238%;top:83.0303%">$y$</span>
-<span class="path-label" style="left:38.0952%;top:89.697%">$x \in^{\mathrm s} b$</span>
+<span class="path-label" style="left:38.0952%;top:75.7576%">$x \in^{\mathrm s} b$</span>
 </div>
 </div>
 <figcaption id="fig-absoluteness-bound-caption">
