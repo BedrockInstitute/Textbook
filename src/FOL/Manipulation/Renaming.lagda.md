@@ -244,7 +244,7 @@ In the figure, the upper box holds the two variable positions of `φ`{.Agda}, an
 <circle class="diagram-point" cx="190" cy="226" r="4"/>
 <circle class="diagram-point" cx="290" cy="226" r="4"/>
 </svg>
-<span class="path-label" style="left:50%;top:10.31%">$\mathsf{Fin}\;2$</span>
+<span class="path-label" style="left:50%;top:10.31%">$\operatorname{Fin}(2)$</span>
 <span class="path-label" style="left:21.43%;top:16.25%">$0$</span>
 <span class="path-label" style="left:69.05%;top:16.25%">$1$</span>
 <span class="path-label" style="left:25.71%;top:23.13%">$x$</span>
@@ -257,7 +257,7 @@ In the figure, the upper box holds the two variable positions of `φ`{.Agda}, an
 <span class="path-label" style="left:21.43%;top:78.75%">$0$</span>
 <span class="path-label" style="left:45.24%;top:78.75%">$1$</span>
 <span class="path-label" style="left:69.05%;top:78.75%">$2$</span>
-<span class="path-label" style="left:50%;top:89.06%">$\mathsf{Fin}\;(n+3)$</span>
+<span class="path-label" style="left:50%;top:89.06%">$\operatorname{Fin}(n+3)$</span>
 </div>
 
 $$\mathsf{lookup}\;(\mathsf{skip}\;i)\;(x ∷ y ∷ z ∷ \gamma) = \mathsf{lookup}\;i\;(x ∷ z ∷ [])$$
