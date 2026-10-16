@@ -73,7 +73,7 @@ One step of the recursion takes a set `x`{.Agda} and the values already assigned
 
 **Definition** (`rankStep`{.Agda}) For a set `x`{.Agda} and a function `rec`{.Agda} that assigns a set to each element of `x`{.Agda}, define `rankStep x rec`{.Agda} as the union over `⟪ x ⟫`{.Agda} of the successors of the values of `rec`{.Agda}.
 <!--zh-->
-递归的一步取一个集合 `x`{.Agda} 以及已经指派给其各元素的值，再取这些值的后继之并。并 `⋃ᶠ`{.Agda} 以等级 `ℓ`{.Agda} 上的类型为指标，而 `x`{.Agda} 的元素汇集成的类型 `Σ[ y ∶ S ] (y ∈ᵗ x)`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}。典范呈现 `⟪ x ⟫`{.Agda} 在等级 `ℓ`{.Agda} 上为同样的元素给出指标：每个指标 `m`{.Agda} 命名元素 `⟪ x ⟫↪ m`{.Agda}，而 `member x m`{.Agda} 证明它属于 `x`{.Agda}。Ω♯ 降级正是在这个呈现处发挥作用。
+递归的一步取一个集合 `x`{.Agda} 以及已经指派给其各元素的值，再取这些值的后继之并。并 `⋃ᶠ`{.Agda} 以等级 `ℓ`{.Agda} 上的类型为索引，而 `x`{.Agda} 的元素汇集成的类型 `Σ[ y ∶ S ] (y ∈ᵗ x)`{.Agda} 位于等级 `ℓ-suc ℓ`{.Agda}。典范呈现 `⟪ x ⟫`{.Agda} 在等级 `ℓ`{.Agda} 上为同样的元素给出索引：每个索引 `m`{.Agda} 命名元素 `⟪ x ⟫↪ m`{.Agda}，而 `member x m`{.Agda} 证明它属于 `x`{.Agda}。Ω♯ 降级正是在这个呈现处发挥作用。
 
 **定义** (`rankStep`{.Agda}) 给定集合 `x`{.Agda} 和为 `x`{.Agda} 的每个元素指派一个集合的函数 `rec`{.Agda}，定义 `rankStep x rec`{.Agda} 为 `rec`{.Agda} 各值的后继在 `⟪ x ⟫`{.Agda} 上的并。
 <!--ja-->
@@ -147,7 +147,7 @@ rank-mono : (x y : S) → x ∈ᵗ y → rank x ∈ᵗ rank y
 <!--en-->
 **Proof** Let `x∈y : x ∈ᵗ y`{.Agda} be given. By `∈-asFiber`{.Agda} it yields an index `m`{.Agda} of `⟪ y ⟫`{.Agda} and a path `p`{.Agda} from the element `⟪ y ⟫↪ m`{.Agda} to `x`{.Agda}. Rewriting `rank y`{.Agda} by `rank-compute`{.Agda}, the goal becomes membership of `rank x`{.Agda} in a union over `⟪ y ⟫`{.Agda}. By `⋃ᶠ←`{.Agda} it suffices to give an index whose successor contains `rank x`{.Agda}, packaged by `∣_∣♯`{.Agda} as a sheaf existential. We take `m`{.Agda}: `rank x`{.Agda} belongs to its own successor by `self∈sucV`{.Agda}, and transport along `p`{.Agda} turns `sucV (rank x)`{.Agda} into the successor at `m`{.Agda}.
 <!--zh-->
-**证明** 给定 `x∈y : x ∈ᵗ y`{.Agda}。由 `∈-asFiber`{.Agda}，它给出 `⟪ y ⟫`{.Agda} 的一个指标 `m`{.Agda}，以及从元素 `⟪ y ⟫↪ m`{.Agda} 到 `x`{.Agda} 的路径 `p`{.Agda}。用 `rank-compute`{.Agda} 改写 `rank y`{.Agda}，目标化为 `rank x`{.Agda} 属于 `⟪ y ⟫`{.Agda} 上的一个并。由 `⋃ᶠ←`{.Agda}，只需给出一个指标，使其后继含有 `rank x`{.Agda}，再由 `∣_∣♯`{.Agda} 包装为层化存在量化。我们取 `m`{.Agda}：由 `self∈sucV`{.Agda}，`rank x`{.Agda} 属于它自己的后继，而沿 `p`{.Agda} 传输把 `sucV (rank x)`{.Agda} 变为 `m`{.Agda} 处的后继。
+**证明** 给定 `x∈y : x ∈ᵗ y`{.Agda}。由 `∈-asFiber`{.Agda}，它给出 `⟪ y ⟫`{.Agda} 的一个索引 `m`{.Agda}，以及从元素 `⟪ y ⟫↪ m`{.Agda} 到 `x`{.Agda} 的路径 `p`{.Agda}。用 `rank-compute`{.Agda} 改写 `rank y`{.Agda}，目标化为 `rank x`{.Agda} 属于 `⟪ y ⟫`{.Agda} 上的一个并。由 `⋃ᶠ←`{.Agda}，只需给出一个索引，使其后继含有 `rank x`{.Agda}，再由 `∣_∣♯`{.Agda} 包装为层化存在量化。我们取 `m`{.Agda}：由 `self∈sucV`{.Agda}，`rank x`{.Agda} 属于它自己的后继，而沿 `p`{.Agda} 传输把 `sucV (rank x)`{.Agda} 变为 `m`{.Agda} 处的后继。
 <!--ja-->
 **証明** `x∈y : x ∈ᵗ y`{.Agda} が与えられたとする。`∈-asFiber`{.Agda} により、これから `⟪ y ⟫`{.Agda} の添字 `m`{.Agda} と、要素 `⟪ y ⟫↪ m`{.Agda} から `x`{.Agda} へのパス `p`{.Agda} が得られる。`rank y`{.Agda} を `rank-compute`{.Agda} で書き換えると、ゴールは `rank x`{.Agda} が `⟪ y ⟫`{.Agda} 上の和集合に属することになる。`⋃ᶠ←`{.Agda} により、そこでの後者が `rank x`{.Agda} を含むような添字を、`∣_∣♯`{.Agda} で層化存在量化として包んで与えれば足りる。`m`{.Agda} をとる。`self∈sucV`{.Agda} により `rank x`{.Agda} は自分自身の後者に属し、`p`{.Agda} に沿った輸送が `sucV (rank x)`{.Agda} を `m`{.Agda} での後者に変える。
 <!--/-->
@@ -161,7 +161,7 @@ rank-mono x y x∈y = subst (rank x ∈ᵗ_) (sym (rank-compute y))
 <!--en-->
 The index `m`{.Agda} and the path `p`{.Agda} are the two components of `∈-asFiber x∈y`{.Agda}.
 <!--zh-->
-指标 `m`{.Agda} 与路径 `p`{.Agda} 是 `∈-asFiber x∈y`{.Agda} 的两个分量。
+索引 `m`{.Agda} 与路径 `p`{.Agda} 是 `∈-asFiber x∈y`{.Agda} 的两个分量。
 <!--ja-->
 添字 `m`{.Agda} とパス `p`{.Agda} は `∈-asFiber x∈y`{.Agda} の二つの成分である。
 <!--/-->
@@ -254,7 +254,7 @@ rank-upper : (A β : S) → IsOrd β
 <!--en-->
 **Proof** Let `x`{.Agda} with `hx : x ∈ᵗ rank A`{.Agda} be given. Rewriting by `rank-compute`{.Agda} and applying `⋃ᶠ→`{.Agda} gives a sheaf existential of an index `m`{.Agda} of `⟪ A ⟫`{.Agda} with `x`{.Agda} in the successor of the rank of the element `⟪ A ⟫↪ m`{.Agda}. The goal `x ∈ᵗ β`{.Agda} is the underlying type of the null proposition `x ∈ˢ β`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential into it. It remains to treat one given index, which the function `inSuc`{.Agda} does.
 <!--zh-->
-**证明** 给定 `x`{.Agda} 及 `hx : x ∈ᵗ rank A`{.Agda}。用 `rank-compute`{.Agda} 改写并应用 `⋃ᶠ→`{.Agda}，得到 `⟪ A ⟫`{.Agda} 的某个指标 `m`{.Agda} 的层化存在量化，对该指标，`x`{.Agda} 属于元素 `⟪ A ⟫↪ m`{.Agda} 之秩的后继。目标 `x ∈ᵗ β`{.Agda} 是零化命题 `x ∈ˢ β`{.Agda} 的底层类型，所以 `rec♯`{.Agda} 把层化存在量化消去到其中。接下来只需处理一个给定的指标，这就是函数 `inSuc`{.Agda}。
+**证明** 给定 `x`{.Agda} 及 `hx : x ∈ᵗ rank A`{.Agda}。用 `rank-compute`{.Agda} 改写并应用 `⋃ᶠ→`{.Agda}，得到 `⟪ A ⟫`{.Agda} 的某个索引 `m`{.Agda} 的层化存在量化，对该索引，`x`{.Agda} 属于元素 `⟪ A ⟫↪ m`{.Agda} 之秩的后继。目标 `x ∈ᵗ β`{.Agda} 是零化命题 `x ∈ˢ β`{.Agda} 的底层类型，所以 `rec♯`{.Agda} 把层化存在量化消去到其中。接下来只需处理一个给定的索引，这就是函数 `inSuc`{.Agda}。
 <!--ja-->
 **証明** `x`{.Agda} と `hx : x ∈ᵗ rank A`{.Agda} が与えられたとする。`rank-compute`{.Agda} で書き換えて `⋃ᶠ→`{.Agda} を適用すると、`x`{.Agda} が要素 `⟪ A ⟫↪ m`{.Agda} の階数の後者に属するような、`⟪ A ⟫`{.Agda} の添字 `m`{.Agda} の層化存在量化が得られる。ゴール `x ∈ᵗ β`{.Agda} は零化命題 `x ∈ˢ β`{.Agda} の基礎型なので、`rec♯`{.Agda} が層化存在量化をそこへ除去する。残るのは与えられた一つの添字の扱いであり、それが関数 `inSuc`{.Agda} である。
 <!--/-->
@@ -268,7 +268,7 @@ rank-upper A β oβ bound x hx = rec♯ ((x ∈ˢ β) .fst) ((x ∈ˢ β) .snd) 
 <!--en-->
 For each index `m`{.Agda}, the element `⟪ A ⟫↪ m`{.Agda} belongs to `A`{.Agda} by `member A m`{.Agda}, so the hypothesis `bound`{.Agda} gives `below m`{.Agda}: the rank of that element belongs to `β`{.Agda}.
 <!--zh-->
-对每个指标 `m`{.Agda}，由 `member A m`{.Agda}，元素 `⟪ A ⟫↪ m`{.Agda} 属于 `A`{.Agda}，所以假设 `bound`{.Agda} 给出 `below m`{.Agda}：该元素的秩属于 `β`{.Agda}。
+对每个索引 `m`{.Agda}，由 `member A m`{.Agda}，元素 `⟪ A ⟫↪ m`{.Agda} 属于 `A`{.Agda}，所以假设 `bound`{.Agda} 给出 `below m`{.Agda}：该元素的秩属于 `β`{.Agda}。
 <!--ja-->
 各添字 `m`{.Agda} について、要素 `⟪ A ⟫↪ m`{.Agda} は `member A m`{.Agda} により `A`{.Agda} に属するので、仮定 `bound`{.Agda} が `below m`{.Agda} を与える。すなわち、その要素の階数は `β`{.Agda} に属する。
 <!--/-->
@@ -281,7 +281,7 @@ For each index `m`{.Agda}, the element `⟪ A ⟫↪ m`{.Agda} belongs to `A`{.A
 <!--en-->
 Let an index `m`{.Agda} and a membership `hm`{.Agda} of `x`{.Agda} in the successor `sucV (rank (⟪ A ⟫↪ m))`{.Agda} be given. By `∈sucV→`{.Agda}, this membership gives a sheaf existential of two cases, and the goal is still null, so `rec♯`{.Agda} applies again. If `x`{.Agda} belongs to the rank of `⟪ A ⟫↪ m`{.Agda}, the transitivity `oβ .fst`{.Agda} of `β`{.Agda}, applied to this membership and to `below m`{.Agda}, gives `x ∈ᵗ β`{.Agda}. If `x`{.Agda} equals that rank, transporting `below m`{.Agda} along the equation gives `x ∈ᵗ β`{.Agda}. Thus `x ∈ᵗ β`{.Agda} in both cases.
 <!--zh-->
-给定指标 `m`{.Agda}，以及 `x`{.Agda} 属于后继 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} 的证明 `hm`{.Agda}。由 `∈sucV→`{.Agda}，这个成员关系给出两种情形的层化存在量化；目标仍是零化命题，所以再次应用 `rec♯`{.Agda}。若 `x`{.Agda} 属于 `⟪ A ⟫↪ m`{.Agda} 的秩，则把 `β`{.Agda} 的传递性 `oβ .fst`{.Agda} 用于这个成员关系与 `below m`{.Agda}，得到 `x ∈ᵗ β`{.Agda}。若 `x`{.Agda} 等于那个秩，则沿这个等式传输 `below m`{.Agda}，得到 `x ∈ᵗ β`{.Agda}。因此两种情形下都有 `x ∈ᵗ β`{.Agda}。
+给定索引 `m`{.Agda}，以及 `x`{.Agda} 属于后继 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} 的证明 `hm`{.Agda}。由 `∈sucV→`{.Agda}，这个成员关系给出两种情形的层化存在量化；目标仍是零化命题，所以再次应用 `rec♯`{.Agda}。若 `x`{.Agda} 属于 `⟪ A ⟫↪ m`{.Agda} 的秩，则把 `β`{.Agda} 的传递性 `oβ .fst`{.Agda} 用于这个成员关系与 `below m`{.Agda}，得到 `x ∈ᵗ β`{.Agda}。若 `x`{.Agda} 等于那个秩，则沿这个等式传输 `below m`{.Agda}，得到 `x ∈ᵗ β`{.Agda}。因此两种情形下都有 `x ∈ᵗ β`{.Agda}。
 <!--ja-->
 添字 `m`{.Agda} と、`x`{.Agda} が後者 `sucV (rank (⟪ A ⟫↪ m))`{.Agda} に属することの証明 `hm`{.Agda} が与えられたとする。`∈sucV→`{.Agda} により、この帰属から二つの場合の層化存在量化が得られる。ゴールは依然として零化命題なので、`rec♯`{.Agda} をもう一度適用する。`x`{.Agda} が `⟪ A ⟫↪ m`{.Agda} の階数に属するなら、`β`{.Agda} の推移性 `oβ .fst`{.Agda} をこの帰属と `below m`{.Agda} に適用して `x ∈ᵗ β`{.Agda} を得る。`x`{.Agda} がその階数に等しいなら、等式に沿って `below m`{.Agda} を輸送して `x ∈ᵗ β`{.Agda} を得る。したがってどちらの場合も `x ∈ᵗ β`{.Agda} である。
 <!--/-->

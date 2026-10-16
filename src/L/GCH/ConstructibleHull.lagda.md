@@ -49,9 +49,9 @@ open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ; isSheafV♯; ∈-induction; extensionalV; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ∈∈ₛ )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
-open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair← )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; ⁅_,_⁆; sucV; #_; ω; pair←; #∈ω )
 open import V.Collapse {ℓ} Ω♯r using ( module Collapse )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord )
 open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮̃ʟ; isL; nullIsL; isL-trans; Lset; Lset-out; Lset→isL; Lset-trans; 𝒟ₒ; 𝒟ₒ∋⊆; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( isL-ord )
@@ -241,7 +241,7 @@ The collapse of `M`{.Agda} comes from the chapter that defines it. We use its in
 <!--zh-->
 `M`{.Agda} 的塌缩来自定义塌缩的那一章。我们用到它的索引类型 `Fiber`{.Agda}、函数 `π`{.Agda} 及其递归等式 `π-compute`{.Agda}、像 `πX`{.Agda}、对像的元素的描述 `πX-member`{.Agda}，以及 `π∈-fwd`{.Agda}：只要 `y`{.Agda} 属于 `x`{.Agda} 且属于 `M`{.Agda}，`π y`{.Agda} 就属于 `π x`{.Agda}。
 <!--ja-->
-`M`{.Agda} の崩壊は、それを定義した章から来る。その添字の型 `Fiber`{.Agda}、関数 `π`{.Agda} とその再帰の等式 `π-compute`{.Agda}、像 `πX`{.Agda}、像の要素の記述 `πX-member`{.Agda}、そして `π∈-fwd`{.Agda} を使う。`π∈-fwd`{.Agda} は、`y`{.Agda} が `x`{.Agda} と `M`{.Agda} に属するなら `π y`{.Agda} が `π x`{.Agda} に属することを述べる。
+`M`{.Agda} の崩壊は、それを定義した章から来る。その添字型 `Fiber`{.Agda}、関数 `π`{.Agda} とその再帰の等式 `π-compute`{.Agda}、像 `πX`{.Agda}、像の要素の記述 `πX-member`{.Agda}、そして `π∈-fwd`{.Agda} を使う。`π∈-fwd`{.Agda} は、`y`{.Agda} が `x`{.Agda} と `M`{.Agda} に属するなら `π y`{.Agda} が `π x`{.Agda} に属することを述べる。
 <!--/-->
 
 ```agda
@@ -285,7 +285,7 @@ By the recursion equation `π-compute`{.Agda}, the set `π x`{.Agda} is presente
 <!--ja-->
 ### 崩壊値の要素
 
-再帰の等式 `π-compute`{.Agda} により、集合 `π x`{.Agda} は添字の型 `Fiber x`{.Agda} で提示されるので、`π x`{.Agda} の要素は、`x`{.Agda} の要素のうち `M`{.Agda} に属するものの崩壊である。**補題** (`π-mem-out`{.Agda}) `w`{.Agda} が `π x`{.Agda} に属するなら、層化存在量化の意味で、`x`{.Agda} のある要素 `y`{.Agda} が `M`{.Agda} に属し、その崩壊は `π y ≡ w`{.Agda} をみたす。
+再帰の等式 `π-compute`{.Agda} により、集合 `π x`{.Agda} は添字型 `Fiber x`{.Agda} で提示されるので、`π x`{.Agda} の要素は、`x`{.Agda} の要素のうち `M`{.Agda} に属するものの崩壊である。**補題** (`π-mem-out`{.Agda}) `w`{.Agda} が `π x`{.Agda} に属するなら、層化存在量化の意味で、`x`{.Agda} のある要素 `y`{.Agda} が `M`{.Agda} に属し、その崩壊は `π y ≡ w`{.Agda} をみたす。
 <!--/-->
 
 ```agda

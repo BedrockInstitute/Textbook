@@ -153,14 +153,14 @@ The members of `D`{.Agda} are presented by a type of indices at level `ℓ`{.Agd
 - `Dom`{.Agda} is the canonical presentation of `D`{.Agda}, the small type of its indices.
 - `↪`{.Agda} sends an index to the member of the hierarchy that it names.
 <!--zh-->
-`D`{.Agda} 的成员由等级 `ℓ`{.Agda} 的指标类型呈现，每个指标命名层级的一个成员。
+`D`{.Agda} 的成员由等级 `ℓ`{.Agda} 的索引类型呈现，每个索引命名层级的一个成员。
 
 **构造** (`Dom`{.Agda} `↪`{.Agda})
 
-- `Dom`{.Agda} 是 `D`{.Agda} 的典范呈现，即它的指标所成的小类型。
-- `↪`{.Agda} 把指标送到它所命名的层级成员。
+- `Dom`{.Agda} 是 `D`{.Agda} 的典范呈现，即它的索引所成的小类型。
+- `↪`{.Agda} 把索引送到它所命名的层级成员。
 <!--ja-->
-`D`{.Agda} の要素は、レベル `ℓ`{.Agda} の添字の型によって提示され、各添字は階層の要素を名指す。
+`D`{.Agda} の要素は、レベル `ℓ`{.Agda} の添字型によって提示され、各添字は階層の要素を名指す。
 
 **構成** (`Dom`{.Agda} `↪`{.Agda})
 
@@ -179,7 +179,7 @@ The members of `D`{.Agda} are presented by a type of indices at level `ℓ`{.Agd
 <!--en-->
 **Construction** (`up`{.Agda}) An index also names a constructible set. The named member belongs to `D`{.Agda}, the set `D`{.Agda} is constructible, and `L` is transitive (`isL-trans`{.Agda}), so `up m`{.Agda} pairs the named member with a proof that it is constructible.
 <!--zh-->
-**构造** (`up`{.Agda}) 指标也命名一个可构造集合。被命名的成员属于 `D`{.Agda}，`D`{.Agda} 是可构造的，且 `L` 是传递的 (`isL-trans`{.Agda})，所以 `up m`{.Agda} 把被命名的成员与它可构造的证明配成一对。
+**构造** (`up`{.Agda}) 索引也命名一个可构造集合。被命名的成员属于 `D`{.Agda}，`D`{.Agda} 是可构造的，且 `L` 是传递的 (`isL-trans`{.Agda})，所以 `up m`{.Agda} 把被命名的成员与它可构造的证明配成一对。
 <!--ja-->
 **構成** (`up`{.Agda}) 添字は構成可能集合も名指す。名指された要素は `D`{.Agda} に属し、`D`{.Agda} は構成可能で、`L` は推移的である (`isL-trans`{.Agda})。したがって `up m`{.Agda} は、名指された要素と、それが構成可能であることの証明を対にしたものである。
 <!--/-->
@@ -205,7 +205,7 @@ The members of `D`{.Agda} are presented by a type of indices at level `ℓ`{.Agd
 <!--en-->
 **Lemma** (`Dom≡`{.Agda}) The embedding is injective: indices whose named members are equal are equal, by `↪-inj`{.Agda}. No member of `D`{.Agda} is named twice. This will later identify the index recovered from `up b`{.Agda} with `b`{.Agda} itself, so that the graph of the collapse contains the expected pair.
 <!--zh-->
-**引理** (`Dom≡`{.Agda}) 嵌入是单射：所命名的成员相等的指标相等，这由 `↪-inj`{.Agda} 给出。`D`{.Agda} 的任何成员都不会被命名两次。这稍后会把由 `up b`{.Agda} 恢复的指标与 `b`{.Agda} 本身等同，使塌缩的图含有预期的有序对。
+**引理** (`Dom≡`{.Agda}) 嵌入是单射：所命名的成员相等的索引相等，这由 `↪-inj`{.Agda} 给出。`D`{.Agda} 的任何成员都不会被命名两次。这稍后会把由 `up b`{.Agda} 恢复的索引与 `b`{.Agda} 本身等同，使塌缩的图含有预期的有序对。
 <!--ja-->
 **補題** (`Dom≡`{.Agda}) 埋め込みは単射である。名指す要素が等しい添字は等しく、これは `↪-inj`{.Agda} による。`D`{.Agda} のどの要素も二度名指されることはない。これは後で、`up b`{.Agda} から復元した添字を `b`{.Agda} 自身と同一視するのに使われ、崩壊のグラフが期待される順序対を含むようにする。
 <!--/-->
@@ -223,12 +223,12 @@ Conversely, a member of `D`{.Agda} recovers an index.
 - `toDom`{.Agda} sends a member `x`{.Agda} of `D`{.Agda}, with a proof `mx`{.Agda} of `Mem x`{.Agda}, to the index found in the fibre of the presentation over `x`{.Agda}, by `∈-asFiber`{.Agda}.
 - `toDom-val`{.Agda} says that this index names exactly the underlying set of `x`{.Agda}.
 <!--zh-->
-反过来，`D`{.Agda} 的成员可以恢复出一个指标。
+反过来，`D`{.Agda} 的成员可以恢复出一个索引。
 
 **构造** (`toDom`{.Agda} `toDom-val`{.Agda})
 
-- `toDom`{.Agda} 把 `D`{.Agda} 的成员 `x`{.Agda}，连同 `Mem x`{.Agda} 的证明 `mx`{.Agda}，送到呈现在 `x`{.Agda} 上的纤维中找到的指标，由 `∈-asFiber`{.Agda} 给出。
-- `toDom-val`{.Agda} 说这个指标所命名的恰是 `x`{.Agda} 的底层集合。
+- `toDom`{.Agda} 把 `D`{.Agda} 的成员 `x`{.Agda}，连同 `Mem x`{.Agda} 的证明 `mx`{.Agda}，送到呈现在 `x`{.Agda} 上的纤维中找到的索引，由 `∈-asFiber`{.Agda} 给出。
+- `toDom-val`{.Agda} 说这个索引所命名的恰是 `x`{.Agda} 的底层集合。
 <!--ja-->
 逆に、`D`{.Agda} の要素から添字が復元される。
 
@@ -249,7 +249,7 @@ Conversely, a member of `D`{.Agda} recovers an index.
 <!--en-->
 **Definition** (`_≺_`{.Agda}) The relation `R`{.Agda} induces a relation on indices: `a ≺ b`{.Agda} means that the ordered pair of the named members `↪ a`{.Agda} and `↪ b`{.Agda} belongs to `R`{.Agda}. The membership used is the small membership `_∈ₛ_`{.Agda}, a copy of membership at level `ℓ`{.Agda}, so that `_≺_`{.Agda} is a relation on a small type with values in `Type ℓ`{.Agda}, as the Mostowski collapse requires. The definition is `opaque`{.Agda}, and the lemmas below are the only way to use it.
 <!--zh-->
-**定义** (`_≺_`{.Agda}) 关系 `R`{.Agda} 在指标上诱导一个关系：`a ≺ b`{.Agda} 的意思是，所命名成员 `↪ a`{.Agda} 与 `↪ b`{.Agda} 的有序对属于 `R`{.Agda}。这里用的是小成员关系 `_∈ₛ_`{.Agda}，即等级 `ℓ`{.Agda} 上的成员关系副本，于是 `_≺_`{.Agda} 是小类型上取值于 `Type ℓ`{.Agda} 的关系，这正是 Mostowski 塌缩所要求的。该定义是 `opaque`{.Agda} 的，下面的引理是使用它的唯一途径。
+**定义** (`_≺_`{.Agda}) 关系 `R`{.Agda} 在索引上诱导一个关系：`a ≺ b`{.Agda} 的意思是，所命名成员 `↪ a`{.Agda} 与 `↪ b`{.Agda} 的有序对属于 `R`{.Agda}。这里用的是小成员关系 `_∈ₛ_`{.Agda}，即等级 `ℓ`{.Agda} 上的成员关系副本，于是 `_≺_`{.Agda} 是小类型上取值于 `Type ℓ`{.Agda} 的关系，这正是 Mostowski 塌缩所要求的。该定义是 `opaque`{.Agda} 的，下面的引理是使用它的唯一途径。
 <!--ja-->
 **定義** (`_≺_`{.Agda}) 関係 `R`{.Agda} は添字の上の関係を誘導する。`a ≺ b`{.Agda} は、名指された要素 `↪ a`{.Agda} と `↪ b`{.Agda} の順序対が `R`{.Agda} に属することを意味する。使う帰属は小さな帰属 `_∈ₛ_`{.Agda}、すなわちレベル `ℓ`{.Agda} での帰属の複製であり、こうして `_≺_`{.Agda} は、Mostowski 崩壊が求めるとおり、小さな型の上の `Type ℓ` に値をとる関係になる。定義は `opaque`{.Agda} であり、以下の補題がそれを使う唯一の手段である。
 <!--/-->
@@ -263,7 +263,7 @@ Conversely, a member of `D`{.Agda} recovers an index.
 <!--en-->
 **Fact** (`isProp≺`{.Agda}) For fixed indices `a`{.Agda} and `b`{.Agda}, `a ≺ b`{.Agda} is a proposition, being a small membership. It records only whether the edge exists.
 <!--zh-->
-**事实** (`isProp≺`{.Agda}) 对固定的指标 `a`{.Agda} 与 `b`{.Agda}，`a ≺ b`{.Agda} 是命题，因为它是小成员关系。它只记录这条边是否存在。
+**事实** (`isProp≺`{.Agda}) 对固定的索引 `a`{.Agda} 与 `b`{.Agda}，`a ≺ b`{.Agda} 是命题，因为它是小成员关系。它只记录这条边是否存在。
 <!--ja-->
 **事実** (`isProp≺`{.Agda}) 固定された添字 `a`{.Agda} と `b`{.Agda} について、`a ≺ b`{.Agda} は小さな帰属なので命題である。それは辺が存在するかどうかだけを記録する。
 <!--/-->
@@ -315,7 +315,7 @@ Conversely, a member of `D`{.Agda} recovers an index.
 <!--en-->
 **Construction** (`W`{.Agda}) The module `W`{.Agda} collects the [sheafified accessibility]{.term-ref #sheafified-accessibility} of `_≺_`{.Agda} at level `ℓ`{.Agda}. Its well-foundedness `WellFounded♯`{.Agda} is the hypothesis of the collapse, and its principle `induction`{.Agda} proves statements about all indices, provided they are null propositions.
 <!--zh-->
-**构造** (`W`{.Agda}) 模块 `W`{.Agda} 汇集 `_≺_`{.Agda} 在等级 `ℓ`{.Agda} 上的[层化可及性]{.term-ref #sheafified-accessibility}。它的良基性 `WellFounded♯`{.Agda} 是塌缩的假设，它的原理 `induction`{.Agda} 则证明关于全体指标的陈述，只要这些陈述是零化命题。
+**构造** (`W`{.Agda}) 模块 `W`{.Agda} 汇集 `_≺_`{.Agda} 在等级 `ℓ`{.Agda} 上的[层化可及性]{.term-ref #sheafified-accessibility}。它的良基性 `WellFounded♯`{.Agda} 是塌缩的假设，它的原理 `induction`{.Agda} 则证明关于全体索引的陈述，只要这些陈述是零化命题。
 <!--ja-->
 **構成** (`W`{.Agda}) モジュール `W`{.Agda} は、レベル `ℓ`{.Agda} での `_≺_`{.Agda} の[層化された到達可能性]{.term-ref #sheafified-accessibility}をまとめる。その整礎性 `WellFounded♯`{.Agda} が崩壊の仮定であり、原理 `induction`{.Agda} は、零化命題である限りで、すべての添字についての主張を証明する。
 <!--/-->
@@ -344,7 +344,7 @@ The collapse needs two hypotheses on the small relation: well-foundedness in the
 <!--en-->
 The Mostowski collapse of `Dom`{.Agda} along `_≺_`{.Agda} sends each index `p`{.Agda} to the set of the collapse values of its predecessors. Its laws are public: `col-eq`{.Agda} is this equation, `col-in`{.Agda} gives `col r ∈ᵗ col p`{.Agda} for `r ≺ p`{.Agda}, and `col-out`{.Agda} gives conversely, as a sheaf existential, a predecessor for every member of `col p`{.Agda}. The theorem `col-ord`{.Agda} says that every collapse value is an ordinal.
 <!--zh-->
-`Dom`{.Agda} 沿 `_≺_`{.Agda} 的 Mostowski 塌缩，把每个指标 `p`{.Agda} 送到其各前驱的塌缩值所构成的集合。它的定律是公开的：`col-eq`{.Agda} 就是这个等式，`col-in`{.Agda} 对 `r ≺ p`{.Agda} 给出 `col r ∈ᵗ col p`{.Agda}，反过来 `col-out`{.Agda} 对 `col p`{.Agda} 的每个成员给出层化存在量化意义下的一个前驱。定理 `col-ord`{.Agda} 说每个塌缩值都是序数。
+`Dom`{.Agda} 沿 `_≺_`{.Agda} 的 Mostowski 塌缩，把每个索引 `p`{.Agda} 送到其各前驱的塌缩值所构成的集合。它的定律是公开的：`col-eq`{.Agda} 就是这个等式，`col-in`{.Agda} 对 `r ≺ p`{.Agda} 给出 `col r ∈ᵗ col p`{.Agda}，反过来 `col-out`{.Agda} 对 `col p`{.Agda} 的每个成员给出层化存在量化意义下的一个前驱。定理 `col-ord`{.Agda} 说每个塌缩值都是序数。
 <!--ja-->
 `Dom`{.Agda} の `_≺_`{.Agda} に沿った Mostowski 崩壊は、各添字 `p`{.Agda} を、その前者たちの崩壊値の集合へ送る。その法則は公開される。`col-eq`{.Agda} がこの等式であり、`col-in`{.Agda} は `r ≺ p`{.Agda} に対して `col r ∈ᵗ col p`{.Agda} を与え、逆に `col-out`{.Agda} は `col p`{.Agda} の各要素に対して、層化存在量化の意味で前者を与える。定理 `col-ord`{.Agda} は、すべての崩壊値が順序数であることを述べる。
 <!--/-->
@@ -880,7 +880,7 @@ We now show that `colFo`{.Agda} defines the collapse. Correct tables are unique 
 <!--zh-->
 ## `L` 内部的塌缩
 
-现在证明 `colFo`{.Agda} 定义了塌缩。正确表在它记录取值之处是唯一的，并且每个指标都有一张正确表。先沿关系归纳证明唯一性，再从给定指标的各前驱装配一张表来证明存在性。模块 `Internal`{.Agda} 固定 `D`{.Agda}、`R`{.Agda} 与 `Rsub`{.Agda}，打开 `Collapse`{.Agda}，并加入 `R`{.Agda} 的公式 `colFo`{.Agda}，以及它的解所成有序对的公式。
+现在证明 `colFo`{.Agda} 定义了塌缩。正确表在它记录取值之处是唯一的，并且每个索引都有一张正确表。先沿关系归纳证明唯一性，再从给定索引的各前驱装配一张表来证明存在性。模块 `Internal`{.Agda} 固定 `D`{.Agda}、`R`{.Agda} 与 `Rsub`{.Agda}，打开 `Collapse`{.Agda}，并加入 `R`{.Agda} 的公式 `colFo`{.Agda}，以及它的解所成有序对的公式。
 <!--ja-->
 ## `L` の内部の崩壊
 
@@ -914,7 +914,7 @@ We open `Collapse`{.Agda} publicly, name the formula `colFo`{.Agda} with its two
 <!--en-->
 **Lemma** (`up-toDom`{.Agda}) The constructible set named by the index recovered from a member `q`{.Agda} is `q`{.Agda} itself. The underlying sets agree by `toDom-val`{.Agda}, and constructibility is a proposition, so `Σ≡Prop`{.Agda} identifies the elements.
 <!--zh-->
-**引理** (`up-toDom`{.Agda}) 由成员 `q`{.Agda} 恢复的指标所命名的可构造集合就是 `q`{.Agda} 本身。底层集合由 `toDom-val`{.Agda} 一致，而可构造性是命题，所以 `Σ≡Prop`{.Agda} 把两个元素等同起来。
+**引理** (`up-toDom`{.Agda}) 由成员 `q`{.Agda} 恢复的索引所命名的可构造集合就是 `q`{.Agda} 本身。底层集合由 `toDom-val`{.Agda} 一致，而可构造性是命题，所以 `Σ≡Prop`{.Agda} 把两个元素等同起来。
 <!--ja-->
 **補題** (`up-toDom`{.Agda}) 要素 `q`{.Agda} から復元された添字が名指す構成可能集合は `q`{.Agda} 自身である。基礎となる集合は `toDom-val`{.Agda} により一致し、構成可能性は命題なので、`Σ≡Prop`{.Agda} が二つの要素を同一視する。
 <!--/-->
@@ -970,7 +970,7 @@ We open `Col`{.Agda} publicly. It provides the collapse `col`{.Agda} with its la
 <!--en-->
 **Lemma** (`≺-irrefl`{.Agda}) No index precedes itself. The statement `a ≺ a → ⊥₀`{.Agda} is a negation, hence null, so induction along the relation applies. If `a ≺ a`{.Agda}, the induction hypothesis at the predecessor `a`{.Agda}, applied to the given proof, refutes it.
 <!--zh-->
-**引理** (`≺-irrefl`{.Agda}) 没有指标先于它自身。陈述 `a ≺ a → ⊥₀`{.Agda} 是否定，因而是零化的，所以沿关系的归纳适用。若 `a ≺ a`{.Agda}，则归纳假设在前驱 `a`{.Agda} 处作用于所给的证明，就推出矛盾。
+**引理** (`≺-irrefl`{.Agda}) 没有索引先于它自身。陈述 `a ≺ a → ⊥₀`{.Agda} 是否定，因而是零化的，所以沿关系的归纳适用。若 `a ≺ a`{.Agda}，则归纳假设在前驱 `a`{.Agda} 处作用于所给的证明，就推出矛盾。
 <!--ja-->
 **補題** (`≺-irrefl`{.Agda}) どの添字も自分自身に先行しない。主張 `a ≺ a → ⊥₀`{.Agda} は否定なので零化命題であり、関係に沿った帰納が使える。`a ≺ a`{.Agda} なら、前者 `a`{.Agda} での帰納の仮定を、与えられた証明に適用して矛盾が出る。
 <!--/-->
@@ -986,7 +986,7 @@ We open `Col`{.Agda} publicly. It provides the collapse `col`{.Agda} with its la
 <!--en-->
 **Lemma** (`correct-val`{.Agda}) Let `F`{.Agda} be a correct table. If `F`{.Agda} holds of `up a`{.Agda} and `v`{.Agda}, then the underlying set of `v`{.Agda} is the collapse `col a`{.Agda}. A correct table thus agrees with the collapse at every index for which it records a value. The proof is by induction along `_≺_`{.Agda}, and the helper `Val`{.Agda} below states the claim for one index.
 <!--zh-->
-**引理** (`correct-val`{.Agda}) 设 `F`{.Agda} 是正确表。若 `F`{.Agda} 对 `up a`{.Agda} 与 `v`{.Agda} 成立，则 `v`{.Agda} 的底层集合就是塌缩 `col a`{.Agda}。于是正确表在它记录取值的每个指标上都与塌缩一致。证明沿 `_≺_`{.Agda} 归纳，下面的辅助定义 `Val`{.Agda} 对一个指标陈述这个断言。
+**引理** (`correct-val`{.Agda}) 设 `F`{.Agda} 是正确表。若 `F`{.Agda} 对 `up a`{.Agda} 与 `v`{.Agda} 成立，则 `v`{.Agda} 的底层集合就是塌缩 `col a`{.Agda}。于是正确表在它记录取值的每个索引上都与塌缩一致。证明沿 `_≺_`{.Agda} 归纳，下面的辅助定义 `Val`{.Agda} 对一个索引陈述这个断言。
 <!--ja-->
 **補題** (`correct-val`{.Agda}) `F`{.Agda} を正しい表とする。`F`{.Agda} が `up a`{.Agda} と `v`{.Agda} について成り立つなら、`v`{.Agda} の基礎となる集合は崩壊 `col a`{.Agda} である。こうして正しい表は、値を記録するすべての添字で崩壊と一致する。証明は `_≺_`{.Agda} に沿った帰納であり、以下の補助定義 `Val`{.Agda} が一つの添字についての主張を述べる。
 <!--/-->
@@ -1075,7 +1075,7 @@ The completeness at `up a`{.Agda} and the value condition are read off the corre
 <!--en-->
 Opening the source gives a predecessor `y`{.Agda} of `up a`{.Agda} at which `F`{.Agda} records `w`{.Agda}. The conclusion is that `w`{.Agda}, which equals `col b`{.Agda} for the index `b`{.Agda} of `y`{.Agda}, belongs to `col a`{.Agda}: it is `col-in`{.Agda} transported along `e`{.Agda}. The definitions of `b`{.Agda}, `b≺a`{.Agda} and `e`{.Agda} follow.
 <!--zh-->
-打开这个源，得到 `up a`{.Agda} 的一个前驱 `y`{.Agda}，`F`{.Agda} 在 `y`{.Agda} 处记录 `w`{.Agda}。结论是：`w`{.Agda} 等于 `y`{.Agda} 的指标 `b`{.Agda} 的塌缩 `col b`{.Agda}，因而属于 `col a`{.Agda}，这是沿 `e`{.Agda} 传输的 `col-in`{.Agda}。`b`{.Agda}、`b≺a`{.Agda} 与 `e`{.Agda} 的定义随后给出。
+打开这个源，得到 `up a`{.Agda} 的一个前驱 `y`{.Agda}，`F`{.Agda} 在 `y`{.Agda} 处记录 `w`{.Agda}。结论是：`w`{.Agda} 等于 `y`{.Agda} 的索引 `b`{.Agda} 的塌缩 `col b`{.Agda}，因而属于 `col a`{.Agda}，这是沿 `e`{.Agda} 传输的 `col-in`{.Agda}。`b`{.Agda}、`b≺a`{.Agda} 与 `e`{.Agda} 的定义随后给出。
 <!--ja-->
 源を開くと、`up a`{.Agda} の前者 `y`{.Agda} で、`F`{.Agda} が `w`{.Agda} を記録していることが分かる。結論は、`y`{.Agda} の添字 `b`{.Agda} について `w`{.Agda} が `col b`{.Agda} に等しく、したがって `col a`{.Agda} に属するということである。これは `e`{.Agda} に沿って輸送された `col-in`{.Agda} である。`b`{.Agda}、`b≺a`{.Agda}、`e`{.Agda} の定義が続く。
 <!--/-->
@@ -1089,7 +1089,7 @@ Opening the source gives a predecessor `y`{.Agda} of `up a`{.Agda} at which `F`{
 <!--en-->
 The endpoint condition `Rsub`{.Agda} puts `y`{.Agda} in `D`{.Agda}, with a proof `my`{.Agda}, so `y`{.Agda} names an index `b`{.Agda}.
 <!--zh-->
-端点条件 `Rsub`{.Agda} 把 `y`{.Agda} 放进 `D`{.Agda}，得到证明 `my`{.Agda}，于是 `y`{.Agda} 命名一个指标 `b`{.Agda}。
+端点条件 `Rsub`{.Agda} 把 `y`{.Agda} 放进 `D`{.Agda}，得到证明 `my`{.Agda}，于是 `y`{.Agda} 命名一个索引 `b`{.Agda}。
 <!--ja-->
 端点の条件 `Rsub`{.Agda} は `y`{.Agda} を `D`{.Agda} に置き、証明 `my`{.Agda} を与える。こうして `y`{.Agda} は添字 `b`{.Agda} を名指す。
 <!--/-->
@@ -1105,7 +1105,7 @@ The endpoint condition `Rsub`{.Agda} puts `y`{.Agda} in `D`{.Agda}, with a proof
 <!--en-->
 Since `R`{.Agda} holds of `y`{.Agda} and `up a`{.Agda}, the index satisfies `b ≺ a`{.Agda}. The induction hypothesis at `b`{.Agda} then identifies the value `w`{.Agda} recorded at `y`{.Agda} with `col b`{.Agda}.
 <!--zh-->
-因为 `R`{.Agda} 对 `y`{.Agda} 与 `up a`{.Agda} 成立，所以该指标满足 `b ≺ a`{.Agda}。于是 `b`{.Agda} 处的归纳假设把 `y`{.Agda} 处记录的取值 `w`{.Agda} 与 `col b`{.Agda} 等同起来。
+因为 `R`{.Agda} 对 `y`{.Agda} 与 `up a`{.Agda} 成立，所以该索引满足 `b ≺ a`{.Agda}。于是 `b`{.Agda} 处的归纳假设把 `y`{.Agda} 处记录的取值 `w`{.Agda} 与 `col b`{.Agda} 等同起来。
 <!--ja-->
 `R`{.Agda} が `y`{.Agda} と `up a`{.Agda} について成り立つので、この添字は `b ≺ a`{.Agda} を満たす。すると `b`{.Agda} での帰納の仮定が、`y`{.Agda} で記録された値 `w`{.Agda} を `col b`{.Agda} と同一視する。
 <!--/-->
@@ -1166,7 +1166,7 @@ The induction hypothesis at `r`{.Agda} identifies `u`{.Agda} with `col r`{.Agda}
 <!--en-->
 **Lemma** (`colFo-val`{.Agda}) If `v`{.Agda} satisfies `colFo`{.Agda} at a member `q`{.Agda} of `D`{.Agda}, then the underlying set of `v`{.Agda} is the collapse of the index recovered from `q`{.Agda}. This is the uniqueness half: the formula defines the collapse.
 <!--zh-->
-**引理** (`colFo-val`{.Agda}) 若 `v`{.Agda} 在 `D`{.Agda} 的成员 `q`{.Agda} 处满足 `colFo`{.Agda}，则 `v`{.Agda} 的底层集合是由 `q`{.Agda} 恢复的指标的塌缩。这是唯一性的一半：公式定义了塌缩。
+**引理** (`colFo-val`{.Agda}) 若 `v`{.Agda} 在 `D`{.Agda} 的成员 `q`{.Agda} 处满足 `colFo`{.Agda}，则 `v`{.Agda} 的底层集合是由 `q`{.Agda} 恢复的索引的塌缩。这是唯一性的一半：公式定义了塌缩。
 <!--ja-->
 **補題** (`colFo-val`{.Agda}) `v`{.Agda} が `D`{.Agda} の要素 `q`{.Agda} で `colFo`{.Agda} を充足するなら、`v`{.Agda} の基礎となる集合は `q`{.Agda} から復元された添字の崩壊である。これは一意性の半分であり、論理式が崩壊を定義している。
 <!--/-->
@@ -1179,7 +1179,7 @@ The induction hypothesis at `r`{.Agda} identifies `u`{.Agda} with `col r`{.Agda}
 <!--en-->
 **Proof** The goal is an equality in the hierarchy, a null proposition by `nullPath`{.Agda}, so `recPath`{.Agda} opens the sheaf existential given by `colFo-out`{.Agda}: a correct table `F`{.Agda} that holds of `q`{.Agda} and `v`{.Agda}. Then `correct-val`{.Agda} applies at the recovered index, after the input is rewritten along `toDom-val`{.Agda}.
 <!--zh-->
-**证明** 目标是层级中的相等，由 `nullPath`{.Agda} 它是零化命题，所以 `recPath`{.Agda} 打开 `colFo-out`{.Agda} 给出的层化存在量化：一张对 `q`{.Agda} 与 `v`{.Agda} 成立的正确表 `F`{.Agda}。随后在沿 `toDom-val`{.Agda} 改写输入之后，`correct-val`{.Agda} 作用于恢复出的指标。
+**证明** 目标是层级中的相等，由 `nullPath`{.Agda} 它是零化命题，所以 `recPath`{.Agda} 打开 `colFo-out`{.Agda} 给出的层化存在量化：一张对 `q`{.Agda} 与 `v`{.Agda} 成立的正确表 `F`{.Agda}。随后在沿 `toDom-val`{.Agda} 改写输入之后，`correct-val`{.Agda} 作用于恢复出的索引。
 <!--ja-->
 **証明** ゴールは階層での等式であり、`nullPath`{.Agda} によって零化命題なので、`recPath`{.Agda} が `colFo-out`{.Agda} の与える層化存在量化、すなわち `q`{.Agda} と `v`{.Agda} について成り立つ正しい表 `F`{.Agda} を開く。入力を `toDom-val`{.Agda} に沿って書き換えたあと、`correct-val`{.Agda} が復元された添字に適用される。
 <!--/-->
@@ -1194,7 +1194,7 @@ The induction hypothesis at `r`{.Agda} identifies `u`{.Agda} with `col r`{.Agda}
 <!--en-->
 It remains to show that a correct table exists for each index. The module `Approx`{.Agda} treats one index `a`{.Agda}, assuming that `colFo`{.Agda} already holds at every predecessor of `a`{.Agda}, which is the induction hypothesis `IH`{.Agda}. Its table `Fa`{.Agda} contains the pair of each predecessor with its collapse value, together with the pair of `a`{.Agda} itself. Replacement builds it from a formula that uses `colFo`{.Agda} for the earlier values.
 <!--zh-->
-还需证明每个指标都有一张正确表。模块 `Approx`{.Agda} 处理一个指标 `a`{.Agda}，假设 `colFo`{.Agda} 在 `a`{.Agda} 的每个前驱处已经成立，这就是归纳假设 `IH`{.Agda}。它的表 `Fa`{.Agda} 含有每个前驱与其塌缩值的有序对，以及 `a`{.Agda} 自身的有序对。替换从一条公式构造这张表，公式对先前的取值使用 `colFo`{.Agda}。
+还需证明每个索引都有一张正确表。模块 `Approx`{.Agda} 处理一个索引 `a`{.Agda}，假设 `colFo`{.Agda} 在 `a`{.Agda} 的每个前驱处已经成立，这就是归纳假设 `IH`{.Agda}。它的表 `Fa`{.Agda} 含有每个前驱与其塌缩值的有序对，以及 `a`{.Agda} 自身的有序对。替换从一条公式构造这张表，公式对先前的取值使用 `colFo`{.Agda}。
 <!--ja-->
 残るのは、各添字に正しい表が存在することを示すことである。モジュール `Approx`{.Agda} は一つの添字 `a`{.Agda} を扱い、`a`{.Agda} のすべての前者で `colFo`{.Agda} がすでに成り立つと仮定する。これが帰納の仮定 `IH`{.Agda} である。その表 `Fa`{.Agda} は、各前者とその崩壊値の対と、`a`{.Agda} 自身の対を含む。置換は、以前の値に `colFo`{.Agda} を使う論理式からこの表を作る。
 <!--/-->
@@ -1324,9 +1324,9 @@ Two helper lemmas are kept private. The first moves a predecessor from `R`{.Agda
 
 **Lemma** (`b≺a-of`{.Agda}) If `R`{.Agda} holds of `q`{.Agda} and `up a`{.Agda}, then the index recovered from `q`{.Agda} satisfies `toDom q mq ≺ a`{.Agda}, by `≺-in`{.Agda} after rewriting along `toDom-val`{.Agda}.
 <!--zh-->
-有两个辅助引理保持私有。第一个把前驱从 `R`{.Agda} 搬到指标上的小关系。
+有两个辅助引理保持私有。第一个把前驱从 `R`{.Agda} 搬到索引上的小关系。
 
-**引理** (`b≺a-of`{.Agda}) 若 `R`{.Agda} 对 `q`{.Agda} 与 `up a`{.Agda} 成立，则由 `q`{.Agda} 恢复的指标满足 `toDom q mq ≺ a`{.Agda}，这是沿 `toDom-val`{.Agda} 改写之后的 `≺-in`{.Agda}。
+**引理** (`b≺a-of`{.Agda}) 若 `R`{.Agda} 对 `q`{.Agda} 与 `up a`{.Agda} 成立，则由 `q`{.Agda} 恢复的索引满足 `toDom q mq ≺ a`{.Agda}，这是沿 `toDom-val`{.Agda} 改写之后的 `≺-in`{.Agda}。
 <!--ja-->
 二つの補助補題は私的にしておく。最初のものは、前者を `R`{.Agda} から添字の上の小さな関係へ移す。
 
@@ -1343,7 +1343,7 @@ Two helper lemmas are kept private. The first moves a predecessor from `R`{.Agda
 <!--en-->
 **Lemma** (`IHq`{.Agda}) The induction hypothesis is stated at indices, but the formula is evaluated at inputs. For an input `q`{.Agda} of `D`{.Agda} whose index is below `a`{.Agda}, `colFo`{.Agda} holds of `colʟ (toDom q mq)`{.Agda} and `q`{.Agda} itself, by `colFo-at`{.Agda} and `up-toDom`{.Agda}.
 <!--zh-->
-**引理** (`IHq`{.Agda}) 归纳假设是在指标上陈述的，而公式是在输入处求值的。对 `D`{.Agda} 的输入 `q`{.Agda}，若其指标在 `a`{.Agda} 之下，则 `colFo`{.Agda} 对 `colʟ (toDom q mq)`{.Agda} 与 `q`{.Agda} 本身成立，这由 `colFo-at`{.Agda} 与 `up-toDom`{.Agda} 给出。
+**引理** (`IHq`{.Agda}) 归纳假设是在索引上陈述的，而公式是在输入处求值的。对 `D`{.Agda} 的输入 `q`{.Agda}，若其索引在 `a`{.Agda} 之下，则 `colFo`{.Agda} 对 `colʟ (toDom q mq)`{.Agda} 与 `q`{.Agda} 本身成立，这由 `colFo-at`{.Agda} 与 `up-toDom`{.Agda} 给出。
 <!--ja-->
 **補題** (`IHq`{.Agda}) 帰納の仮定は添字について述べられているが、論理式は入力で評価される。`D`{.Agda} の入力 `q`{.Agda} で、その添字が `a`{.Agda} より下にあるなら、`colFo`{.Agda} は `colʟ (toDom q mq)`{.Agda} と `q`{.Agda} 自身について成り立つ。これは `colFo-at`{.Agda} と `up-toDom`{.Agda} による。
 <!--/-->
@@ -1372,7 +1372,7 @@ Two helper lemmas are kept private. The first moves a predecessor from `R`{.Agda
 <!--en-->
 In the first case the entry is the pair of `q`{.Agda} with the earlier collapse value. We name the index `b`{.Agda} recovered from `q`{.Agda} and the constructible pair `zb`{.Agda} of `q`{.Agda} with `colʟ b`{.Agda}.
 <!--zh-->
-在第一种情形中，条目是 `q`{.Agda} 与先前塌缩值的有序对。我们命名由 `q`{.Agda} 恢复的指标 `b`{.Agda}，以及 `q`{.Agda} 与 `colʟ b`{.Agda} 的可构造有序对 `zb`{.Agda}。
+在第一种情形中，条目是 `q`{.Agda} 与先前塌缩值的有序对。我们命名由 `q`{.Agda} 恢复的索引 `b`{.Agda}，以及 `q`{.Agda} 与 `colʟ b`{.Agda} 的可构造有序对 `zb`{.Agda}。
 <!--ja-->
 最初の場合、項目は `q`{.Agda} と以前の崩壊値の対である。`q`{.Agda} から復元された添字 `b`{.Agda} と、`q`{.Agda} と `colʟ b`{.Agda} の構成可能な対 `zb`{.Agda} に名前をつける。
 <!--/-->
@@ -1497,7 +1497,7 @@ By `fc`{.Agda}, the domain `D`{.Agda} with the graph `ψ`{.Agda} is a `Recursion
 <!--en-->
 **Construction** (`Fa`{.Agda}) The table of the index `a`{.Agda} is the replacement table, a constructible set.
 <!--zh-->
-**构造** (`Fa`{.Agda}) 指标 `a`{.Agda} 的表就是替换所得的表，一个可构造集合。
+**构造** (`Fa`{.Agda}) 索引 `a`{.Agda} 的表就是替换所得的表，一个可构造集合。
 <!--ja-->
 **構成** (`Fa`{.Agda}) 添字 `a`{.Agda} の表は置換による表であり、構成可能集合である。
 <!--/-->
@@ -1510,7 +1510,7 @@ By `fc`{.Agda}, the domain `D`{.Agda} with the graph `ψ`{.Agda} is a `Recursion
 <!--en-->
 **Definition** (`AtOrBelow`{.Agda}) An index `b`{.Agda} lies at or below `a`{.Agda} when `b ≺ a`{.Agda} or `b ≡ a`{.Agda}; in the rest of this module, an index below `a`{.Agda} means such an index. These are the indices that have an entry in `Fa`{.Agda}.
 <!--zh-->
-**定义** (`AtOrBelow`{.Agda}) 当 `b ≺ a`{.Agda} 或 `b ≡ a`{.Agda} 时，指标 `b`{.Agda} 在 `a`{.Agda} 处或 `a`{.Agda} 之下；在这个模块的其余部分，说指标在 `a`{.Agda} 之下就是指这种指标。这些就是在 `Fa`{.Agda} 中有条目的指标。
+**定义** (`AtOrBelow`{.Agda}) 当 `b ≺ a`{.Agda} 或 `b ≡ a`{.Agda} 时，索引 `b`{.Agda} 在 `a`{.Agda} 处或 `a`{.Agda} 之下；在这个模块的其余部分，说索引在 `a`{.Agda} 之下就是指这种索引。这些就是在 `Fa`{.Agda} 中有条目的索引。
 <!--ja-->
 **定義** (`AtOrBelow`{.Agda}) 添字 `b`{.Agda} は、`b ≺ a`{.Agda} または `b ≡ a`{.Agda} のとき、`a`{.Agda} の位置かその下にある。このモジュールの以下の部分で、`a`{.Agda} の下にある添字というときは、このような添字を指す。これらが `Fa`{.Agda} に項目をもつ添字である。
 <!--/-->
@@ -1523,7 +1523,7 @@ By `fc`{.Agda}, the domain `D`{.Agda} with the graph `ψ`{.Agda} is a `Recursion
 <!--en-->
 **Lemma** (`Fa-in`{.Agda}) For every index `b`{.Agda} below `a`{.Agda}, the table `Fa`{.Agda} holds of `up b`{.Agda} and `colʟ b`{.Agda}. By `table-in`{.Agda}, it suffices that the entry `prʟ (up b) (colʟ b)`{.Agda} satisfies `ψ`{.Agda} at `up b`{.Agda}. That is `ψ-in`{.Agda} applied to the evidence `bodyOf k`{.Agda}, defined by cases on `k`{.Agda}, and `prʟ-fst`{.Agda} moves between the entry and the ordered pair of the underlying sets.
 <!--zh-->
-**引理** (`Fa-in`{.Agda}) 对每个在 `a`{.Agda} 之下的指标 `b`{.Agda}，表 `Fa`{.Agda} 对 `up b`{.Agda} 与 `colʟ b`{.Agda} 成立。由 `table-in`{.Agda}，只需条目 `prʟ (up b) (colʟ b)`{.Agda} 在 `up b`{.Agda} 处满足 `ψ`{.Agda}。这就是 `ψ-in`{.Agda} 作用于依 `k`{.Agda} 分情形定义的证据 `bodyOf k`{.Agda}，`prʟ-fst`{.Agda} 则在条目与底层集合的有序对之间转换。
+**引理** (`Fa-in`{.Agda}) 对每个在 `a`{.Agda} 之下的索引 `b`{.Agda}，表 `Fa`{.Agda} 对 `up b`{.Agda} 与 `colʟ b`{.Agda} 成立。由 `table-in`{.Agda}，只需条目 `prʟ (up b) (colʟ b)`{.Agda} 在 `up b`{.Agda} 处满足 `ψ`{.Agda}。这就是 `ψ-in`{.Agda} 作用于依 `k`{.Agda} 分情形定义的证据 `bodyOf k`{.Agda}，`prʟ-fst`{.Agda} 则在条目与底层集合的有序对之间转换。
 <!--ja-->
 **補題** (`Fa-in`{.Agda}) `a`{.Agda} の下にある各添字 `b`{.Agda} について、表 `Fa`{.Agda} は `up b`{.Agda} と `colʟ b`{.Agda} について成り立つ。`table-in`{.Agda} により、項目 `prʟ (up b) (colʟ b)`{.Agda} が `up b`{.Agda} で `ψ`{.Agda} を充足することを示せば十分である。それは `k`{.Agda} についての場合分けで定義される証拠 `bodyOf k`{.Agda} に `ψ-in`{.Agda} を適用したものであり、`prʟ-fst`{.Agda} が項目と基礎となる集合の順序対の間を行き来させる。
 <!--/-->
@@ -1565,7 +1565,7 @@ If `b ≡ a`{.Agda}, then `up b`{.Agda} is not a predecessor of `up a`{.Agda}: a
 <!--en-->
 **Lemma** (`Fa-out`{.Agda}) Every member `y`{.Agda} of `Fa`{.Agda} is the ordered pair of `↪ b`{.Agda} and `col b`{.Agda} for some index `b`{.Agda} below `a`{.Agda}, as a sheaf existential. The goal is null, so `rec♯`{.Agda} opens `table-out`{.Agda}: the entry `y`{.Agda} satisfies `ψ`{.Agda} at some input `q`{.Agda} of `D`{.Agda}.
 <!--zh-->
-**引理** (`Fa-out`{.Agda}) `Fa`{.Agda} 的每个成员 `y`{.Agda}，对某个在 `a`{.Agda} 之下的指标 `b`{.Agda}，是 `↪ b`{.Agda} 与 `col b`{.Agda} 的有序对，这是层化存在量化。目标是零化的，所以 `rec♯`{.Agda} 打开 `table-out`{.Agda}：条目 `y`{.Agda} 在 `D`{.Agda} 的某个输入 `q`{.Agda} 处满足 `ψ`{.Agda}。
+**引理** (`Fa-out`{.Agda}) `Fa`{.Agda} 的每个成员 `y`{.Agda}，对某个在 `a`{.Agda} 之下的索引 `b`{.Agda}，是 `↪ b`{.Agda} 与 `col b`{.Agda} 的有序对，这是层化存在量化。目标是零化的，所以 `rec♯`{.Agda} 打开 `table-out`{.Agda}：条目 `y`{.Agda} 在 `D`{.Agda} 的某个输入 `q`{.Agda} 处满足 `ψ`{.Agda}。
 <!--ja-->
 **補題** (`Fa-out`{.Agda}) `Fa`{.Agda} の各要素 `y`{.Agda} は、層化存在量化の意味で、`a`{.Agda} の下にあるある添字 `b`{.Agda} について `↪ b`{.Agda} と `col b`{.Agda} の順序対である。ゴールは零化命題なので、`rec♯`{.Agda} が `table-out`{.Agda} を開く。項目 `y`{.Agda} は `D`{.Agda} のある入力 `q`{.Agda} で `ψ`{.Agda} を充足する。
 <!--/-->
@@ -1607,7 +1607,7 @@ We open `ψ-out`{.Agda} on `hψ`{.Agda}. The goal is again a sheaf existential, 
 <!--en-->
 In the first case, `q`{.Agda} is a predecessor and `y`{.Agda} is the pair of `q`{.Agda} with some `v`{.Agda} that satisfies `colFo`{.Agda}. By `colFo-val`{.Agda}, `v`{.Agda} is the collapse of the index `toDom q mq`{.Agda}, which is below `a`{.Agda} since it is a predecessor, so this index is the one we want.
 <!--zh-->
-第一种情形中，`q`{.Agda} 是前驱，`y`{.Agda} 是 `q`{.Agda} 与某个满足 `colFo`{.Agda} 的 `v`{.Agda} 的有序对。由 `colFo-val`{.Agda}，`v`{.Agda} 是指标 `toDom q mq`{.Agda} 的塌缩，而该指标是前驱，所以在 `a`{.Agda} 之下，这就是我们要找的指标。
+第一种情形中，`q`{.Agda} 是前驱，`y`{.Agda} 是 `q`{.Agda} 与某个满足 `colFo`{.Agda} 的 `v`{.Agda} 的有序对。由 `colFo-val`{.Agda}，`v`{.Agda} 是索引 `toDom q mq`{.Agda} 的塌缩，而该索引是前驱，所以在 `a`{.Agda} 之下，这就是我们要找的索引。
 <!--ja-->
 最初の場合、`q`{.Agda} は前者であり、`y`{.Agda} は `q`{.Agda} と、`colFo`{.Agda} を充足するある `v`{.Agda} の対である。`colFo-val`{.Agda} により `v`{.Agda} は添字 `toDom q mq`{.Agda} の崩壊であり、その添字は前者なので `a`{.Agda} の下にある。これが求める添字である。
 <!--/-->
@@ -1623,7 +1623,7 @@ In the first case, `q`{.Agda} is a predecessor and `y`{.Agda} is the pair of `q`
 <!--en-->
 In the second case, `y`{.Agda} is `ea`{.Agda}, the pair of `a`{.Agda} itself, and the index is `a`{.Agda}. The scrutinee is `ψ-out`{.Agda} applied to `hψ`{.Agda}.
 <!--zh-->
-第二种情形中，`y`{.Agda} 是 `ea`{.Agda}，即 `a`{.Agda} 自身的有序对，指标就是 `a`{.Agda}。被分情形的对象是 `ψ-out`{.Agda} 作用于 `hψ`{.Agda}。
+第二种情形中，`y`{.Agda} 是 `ea`{.Agda}，即 `a`{.Agda} 自身的有序对，索引就是 `a`{.Agda}。被分情形的对象是 `ψ-out`{.Agda} 作用于 `hψ`{.Agda}。
 <!--ja-->
 二番目の場合、`y`{.Agda} は `ea`{.Agda}、すなわち `a`{.Agda} 自身の対であり、添字は `a`{.Agda} である。場合分けされる対象は、`hψ`{.Agda} に `ψ-out`{.Agda} を適用したものである。
 <!--/-->
@@ -1636,7 +1636,7 @@ In the second case, `y`{.Agda} is `ea`{.Agda}, the pair of `a`{.Agda} itself, an
 <!--en-->
 **Lemma** (`Fa-pair`{.Agda}) If `Fa`{.Agda} holds of `x`{.Agda} and `v`{.Agda}, then merely some index `b`{.Agda} below `a`{.Agda} satisfies `↪ b ≡ x .fst`{.Agda} and `col b ≡ v .fst`{.Agda}. This reads the two coordinates of an entry. The membership of the pair `prʟ x v`{.Agda} is turned by `Fa-out`{.Agda} into an index, and `map♯`{.Agda} keeps the sheaf existential.
 <!--zh-->
-**引理** (`Fa-pair`{.Agda}) 若 `Fa`{.Agda} 对 `x`{.Agda} 与 `v`{.Agda} 成立，则仅仅存在某个在 `a`{.Agda} 之下的指标 `b`{.Agda}，满足 `↪ b ≡ x .fst`{.Agda} 与 `col b ≡ v .fst`{.Agda}。这是读出条目的两个坐标。有序对 `prʟ x v`{.Agda} 的成员关系由 `Fa-out`{.Agda} 变成一个指标，`map♯`{.Agda} 保持层化存在量化。
+**引理** (`Fa-pair`{.Agda}) 若 `Fa`{.Agda} 对 `x`{.Agda} 与 `v`{.Agda} 成立，则仅仅存在某个在 `a`{.Agda} 之下的索引 `b`{.Agda}，满足 `↪ b ≡ x .fst`{.Agda} 与 `col b ≡ v .fst`{.Agda}。这是读出条目的两个坐标。有序对 `prʟ x v`{.Agda} 的成员关系由 `Fa-out`{.Agda} 变成一个索引，`map♯`{.Agda} 保持层化存在量化。
 <!--ja-->
 **補題** (`Fa-pair`{.Agda}) `Fa`{.Agda} が `x`{.Agda} と `v`{.Agda} について成り立つなら、`a`{.Agda} の下にあるある添字 `b`{.Agda} が単に存在して、`↪ b ≡ x .fst`{.Agda} と `col b ≡ v .fst`{.Agda} をみたす。これは項目の二つの座標を読む。対 `prʟ x v`{.Agda} の帰属は `Fa-out`{.Agda} によって添字に変わり、`map♯`{.Agda} が層化存在量化を保つ。
 <!--/-->
@@ -1694,7 +1694,7 @@ The injectivity `pr-inj`{.Agda} of the ordered pair, applied after `prʟ-fst`{.A
 <!--en-->
 **Lemma** (`Fa-correct`{.Agda}) The table `Fa`{.Agda} is correct. Let `Fa`{.Agda} hold of `x`{.Agda} and `v`{.Agda}. By `Fa-pair`{.Agda} there merely is a reading `Read`{.Agda}: an index `b`{.Agda} below `a`{.Agda} with `↪ b ≡ x .fst`{.Agda} and `col b ≡ v .fst`{.Agda}. Completeness and the value condition are null statements, so each can be proved after opening the existential `found`{.Agda}. The function `build`{.Agda} proves both for a given reading.
 <!--zh-->
-**引理** (`Fa-correct`{.Agda}) 表 `Fa`{.Agda} 是正确的。设 `Fa`{.Agda} 对 `x`{.Agda} 与 `v`{.Agda} 成立。由 `Fa-pair`{.Agda}，仅仅存在一个读法 `Read`{.Agda}：某个在 `a`{.Agda} 之下的指标 `b`{.Agda}，满足 `↪ b ≡ x .fst`{.Agda} 与 `col b ≡ v .fst`{.Agda}。完整性和取值条件都是零化的陈述，所以各自都可以在打开存在量化 `found`{.Agda} 之后证明。函数 `build`{.Agda} 对给定的读法同时证明两者。
+**引理** (`Fa-correct`{.Agda}) 表 `Fa`{.Agda} 是正确的。设 `Fa`{.Agda} 对 `x`{.Agda} 与 `v`{.Agda} 成立。由 `Fa-pair`{.Agda}，仅仅存在一个读法 `Read`{.Agda}：某个在 `a`{.Agda} 之下的索引 `b`{.Agda}，满足 `↪ b ≡ x .fst`{.Agda} 与 `col b ≡ v .fst`{.Agda}。完整性和取值条件都是零化的陈述，所以各自都可以在打开存在量化 `found`{.Agda} 之后证明。函数 `build`{.Agda} 对给定的读法同时证明两者。
 <!--ja-->
 **補題** (`Fa-correct`{.Agda}) 表 `Fa`{.Agda} は正しい。`Fa`{.Agda} が `x`{.Agda} と `v`{.Agda} について成り立つとする。`Fa-pair`{.Agda} により、読み `Read`{.Agda}、すなわち `a`{.Agda} の下にあり、`↪ b ≡ x .fst`{.Agda} と `col b ≡ v .fst`{.Agda} をみたす添字 `b`{.Agda} が単に存在する。完全性と値の条件は零化命題の主張なので、それぞれ存在量化 `found`{.Agda} を開いたあとで証明できる。関数 `build`{.Agda} は、与えられた読みについて両方を証明する。
 <!--/-->
@@ -1737,7 +1737,7 @@ For a given reading `(b , k , ex , ev)`{.Agda}, the function `build`{.Agda} prod
 <!--en-->
 A predecessor `y`{.Agda} of `x`{.Agda} gives an index below `b`{.Agda}. The endpoint condition `Rsub`{.Agda} puts `y`{.Agda} in `D`{.Agda}, so `y`{.Agda} names an index `c`{.Agda}, and since `x`{.Agda} is named by `b`{.Agda}, the relation `R`{.Agda} gives `c ≺ b`{.Agda}.
 <!--zh-->
-`x`{.Agda} 的前驱 `y`{.Agda} 给出 `b`{.Agda} 之下的指标。端点条件 `Rsub`{.Agda} 把 `y`{.Agda} 放进 `D`{.Agda}，所以 `y`{.Agda} 命名一个指标 `c`{.Agda}，又因为 `x`{.Agda} 由 `b`{.Agda} 命名，关系 `R`{.Agda} 给出 `c ≺ b`{.Agda}。
+`x`{.Agda} 的前驱 `y`{.Agda} 给出 `b`{.Agda} 之下的索引。端点条件 `Rsub`{.Agda} 把 `y`{.Agda} 放进 `D`{.Agda}，所以 `y`{.Agda} 命名一个索引 `c`{.Agda}，又因为 `x`{.Agda} 由 `b`{.Agda} 命名，关系 `R`{.Agda} 给出 `c ≺ b`{.Agda}。
 <!--ja-->
 `x`{.Agda} の前者 `y`{.Agda} は `b`{.Agda} より下の添字を与える。端点の条件 `Rsub`{.Agda} が `y`{.Agda} を `D`{.Agda} に置くので、`y`{.Agda} は添字 `c`{.Agda} を名指し、`x`{.Agda} が `b`{.Agda} に名指されているので、関係 `R`{.Agda} が `c ≺ b`{.Agda} を与える。
 <!--/-->
@@ -1752,7 +1752,7 @@ A predecessor `y`{.Agda} of `x`{.Agda} gives an index below `b`{.Agda}. The endp
 <!--en-->
 The membership `my`{.Agda} and the index `c`{.Agda} are named here.
 <!--zh-->
-这里命名成员关系 `my`{.Agda} 与指标 `c`{.Agda}。
+这里命名成员关系 `my`{.Agda} 与索引 `c`{.Agda}。
 <!--ja-->
 ここで帰属 `my`{.Agda} と添字 `c`{.Agda} に名前をつける。
 <!--/-->
@@ -1782,7 +1782,7 @@ The membership `my`{.Agda} and the index `c`{.Agda} are named here.
 <!--en-->
 The index `c`{.Agda}, the relation `cb`{.Agda} and the equation `ec`{.Agda} are the three components of `pred y hy`{.Agda}.
 <!--zh-->
-指标 `c`{.Agda}、关系 `cb`{.Agda} 与等式 `ec`{.Agda} 是 `pred y hy`{.Agda} 的三个分量。
+索引 `c`{.Agda}、关系 `cb`{.Agda} 与等式 `ec`{.Agda} 是 `pred y hy`{.Agda} 的三个分量。
 <!--ja-->
 添字 `c`{.Agda}、関係 `cb`{.Agda}、等式 `ec`{.Agda} は、`pred y hy`{.Agda} の三つの成分である。
 <!--/-->
@@ -1840,7 +1840,7 @@ The source is `up r`{.Agda}. It is a predecessor of `x`{.Agda} by `≺-out`{.Agd
 <!--en-->
 The reading gives an index `c`{.Agda} with `↪ c`{.Agda} equal to `y`{.Agda} and `col c`{.Agda} equal to `w`{.Agda}, which is what `read`{.Agda} below uses.
 <!--zh-->
-这个读法给出指标 `c`{.Agda}，其中 `↪ c`{.Agda} 等于 `y`{.Agda}，`col c`{.Agda} 等于 `w`{.Agda}，下面的 `read`{.Agda} 使用的就是它。
+这个读法给出索引 `c`{.Agda}，其中 `↪ c`{.Agda} 等于 `y`{.Agda}，`col c`{.Agda} 等于 `w`{.Agda}，下面的 `read`{.Agda} 使用的就是它。
 <!--ja-->
 この読みは、`↪ c`{.Agda} が `y`{.Agda} に等しく、`col c`{.Agda} が `w`{.Agda} に等しい添字 `c`{.Agda} を与える。以下の `read`{.Agda} が使うのはこれである。
 <!--/-->
@@ -1855,7 +1855,7 @@ The reading gives an index `c`{.Agda} with `↪ c`{.Agda} equal to `y`{.Agda} an
 <!--en-->
 Since `y`{.Agda} precedes `x`{.Agda} in `R`{.Agda}, the index `c`{.Agda} precedes `b`{.Agda}. Then `col-in`{.Agda} puts `col c`{.Agda}, which is `w`{.Agda}, among the members of `col b`{.Agda}, which is `v`{.Agda}.
 <!--zh-->
-因为在 `R`{.Agda} 中 `y`{.Agda} 先于 `x`{.Agda}，所以指标 `c`{.Agda} 先于 `b`{.Agda}。于是 `col-in`{.Agda} 把 `col c`{.Agda}，即 `w`{.Agda}，放进 `col b`{.Agda}，即 `v`{.Agda}，的成员之中。
+因为在 `R`{.Agda} 中 `y`{.Agda} 先于 `x`{.Agda}，所以索引 `c`{.Agda} 先于 `b`{.Agda}。于是 `col-in`{.Agda} 把 `col c`{.Agda}，即 `w`{.Agda}，放进 `col b`{.Agda}，即 `v`{.Agda}，的成员之中。
 <!--ja-->
 `R`{.Agda} で `y`{.Agda} が `x`{.Agda} に先行するので、添字 `c`{.Agda} は `b`{.Agda} に先行する。すると `col-in`{.Agda} が、`col c`{.Agda}、すなわち `w`{.Agda} を、`col b`{.Agda}、すなわち `v`{.Agda} の要素に入れる。
 <!--/-->
@@ -1926,7 +1926,7 @@ The backward inclusion also comes from the second component of `build`{.Agda}. I
 <!--en-->
 **Lemma** (`approx`{.Agda}) For every index `a`{.Agda}, the formula `colFo`{.Agda} holds of `colʟ a`{.Agda} and `up a`{.Agda}. The proof is by induction along `_≺_`{.Agda}: satisfaction in `L` is a null proposition, and the induction step is `approx-step`{.Agda}.
 <!--zh-->
-**引理** (`approx`{.Agda}) 对每个指标 `a`{.Agda}，公式 `colFo`{.Agda} 对 `colʟ a`{.Agda} 与 `up a`{.Agda} 成立。证明沿 `_≺_`{.Agda} 归纳：`L` 中的满足关系是零化命题，归纳步就是 `approx-step`{.Agda}。
+**引理** (`approx`{.Agda}) 对每个索引 `a`{.Agda}，公式 `colFo`{.Agda} 对 `colʟ a`{.Agda} 与 `up a`{.Agda} 成立。证明沿 `_≺_`{.Agda} 归纳：`L` 中的满足关系是零化命题，归纳步就是 `approx-step`{.Agda}。
 <!--ja-->
 **補題** (`approx`{.Agda}) 各添字 `a`{.Agda} について、論理式 `colFo`{.Agda} は `colʟ a`{.Agda} と `up a`{.Agda} について成り立つ。証明は `_≺_`{.Agda} に沿った帰納である。`L` での充足は零化命題であり、帰納段階は `approx-step`{.Agda} である。
 <!--/-->
@@ -2002,7 +2002,7 @@ The functionality field gives, at each member `q`{.Agda} of `D`{.Agda}, the cent
 <!--en-->
 **Definition** (`otL`{.Agda}) The order type is the table of values of `otR`{.Agda}, a constructible set whose members are exactly the collapse values `col b`{.Agda} for `b`{.Agda} in `Dom`{.Agda}. Several indices may have the same collapse value, since no extensionality of the relation is assumed. Only the range is described here.
 <!--zh-->
-**定义** (`otL`{.Agda}) 序型是 `otR`{.Agda} 的取值表，一个可构造集合，其成员恰是 `Dom`{.Agda} 中各 `b`{.Agda} 的塌缩值 `col b`{.Agda}。由于没有假设关系的外延性，几个指标可以有相同的塌缩值。这里只描述值域。
+**定义** (`otL`{.Agda}) 序型是 `otR`{.Agda} 的取值表，一个可构造集合，其成员恰是 `Dom`{.Agda} 中各 `b`{.Agda} 的塌缩值 `col b`{.Agda}。由于没有假设关系的外延性，几个索引可以有相同的塌缩值。这里只描述值域。
 <!--ja-->
 **定義** (`otL`{.Agda}) 順序型は `otR`{.Agda} の値の表であり、その要素がちょうど `Dom`{.Agda} の各 `b`{.Agda} の崩壊値 `col b`{.Agda} である構成可能集合である。関係の外延性は仮定しないので、複数の添字が同じ崩壊値をもってよい。ここで記述するのは値域だけである。
 <!--/-->
@@ -2028,7 +2028,7 @@ The functionality field gives, at each member `q`{.Agda} of `D`{.Agda}, the cent
 <!--en-->
 **Lemma** (`otL-out`{.Agda}) Conversely, every member `y`{.Agda} of `otL`{.Agda} is a collapse value, as a sheaf existential: some `b`{.Agda} has `col b ≡ y`{.Agda}. The index is not chosen. The proof opens `table-out`{.Agda} under `map♯`{.Agda}, and `colFo-val`{.Agda} identifies the solution with the collapse value.
 <!--zh-->
-**引理** (`otL-out`{.Agda}) 反过来，`otL`{.Agda} 的每个成员 `y`{.Agda} 都是塌缩值，这是层化存在量化：某个 `b`{.Agda} 满足 `col b ≡ y`{.Agda}。指标并未被选定。证明在 `map♯`{.Agda} 之下打开 `table-out`{.Agda}，由 `colFo-val`{.Agda} 把解与塌缩值等同。
+**引理** (`otL-out`{.Agda}) 反过来，`otL`{.Agda} 的每个成员 `y`{.Agda} 都是塌缩值，这是层化存在量化：某个 `b`{.Agda} 满足 `col b ≡ y`{.Agda}。索引并未被选定。证明在 `map♯`{.Agda} 之下打开 `table-out`{.Agda}，由 `colFo-val`{.Agda} 把解与塌缩值等同。
 <!--ja-->
 **補題** (`otL-out`{.Agda}) 逆に、`otL`{.Agda} の各要素 `y`{.Agda} は、層化存在量化の意味で崩壊値である。すなわち、ある `b`{.Agda} が `col b ≡ y`{.Agda} をみたす。添字は選ばれない。証明は `map♯`{.Agda} の下で `table-out`{.Agda} を開き、`colFo-val`{.Agda} が解を崩壊値と同一視する。
 <!--/-->
@@ -2068,7 +2068,7 @@ The same recursion has a graph, the set of the ordered pairs of an input with it
 <!--en-->
 **Definition** (`colTable`{.Agda}) The graph of the collapse is the set `F`{.Agda} of the recursion `otR`{.Agda}. Its canonical entry at an index `b`{.Agda} is the ordered pair of `↪ b`{.Agda} and `col b`{.Agda}. The stored input is the member `↪ b`{.Agda} of the hierarchy, while `b`{.Agda} itself remains an index of the small presentation.
 <!--zh-->
-**定义** (`colTable`{.Agda}) 塌缩的图是递归 `otR`{.Agda} 的集合 `F`{.Agda}。它在指标 `b`{.Agda} 处的典范条目是 `↪ b`{.Agda} 与 `col b`{.Agda} 的有序对。所存的输入是层级的成员 `↪ b`{.Agda}，而 `b`{.Agda} 本身仍是小呈现的指标。
+**定义** (`colTable`{.Agda}) 塌缩的图是递归 `otR`{.Agda} 的集合 `F`{.Agda}。它在索引 `b`{.Agda} 处的典范条目是 `↪ b`{.Agda} 与 `col b`{.Agda} 的有序对。所存的输入是层级的成员 `↪ b`{.Agda}，而 `b`{.Agda} 本身仍是小呈现的索引。
 <!--ja-->
 **定義** (`colTable`{.Agda}) 崩壊のグラフは再帰 `otR`{.Agda} の集合 `F`{.Agda} である。添字 `b`{.Agda} での正準な項目は `↪ b`{.Agda} と `col b`{.Agda} の順序対である。保存される入力は階層の要素 `↪ b`{.Agda} であり、`b`{.Agda} 自身は小さな提示の添字のままである。
 <!--/-->
@@ -2081,7 +2081,7 @@ The same recursion has a graph, the set of the ordered pairs of an input with it
 <!--en-->
 **Lemma** (`colTable-in`{.Agda}) The canonical entry belongs to `colTable`{.Agda}. The law `F-in`{.Agda} gives the entry at `up b`{.Agda}, whose value is the collapse at the index recovered from `up b`{.Agda}. That index equals `b`{.Agda} by `Dom≡`{.Agda} and `toDom-val`{.Agda}, so we transport along `col`{.Agda} of this equality.
 <!--zh-->
-**引理** (`colTable-in`{.Agda}) 典范条目属于 `colTable`{.Agda}。定律 `F-in`{.Agda} 给出 `up b`{.Agda} 处的条目，其取值是由 `up b`{.Agda} 恢复的指标的塌缩。由 `Dom≡`{.Agda} 与 `toDom-val`{.Agda}，该指标等于 `b`{.Agda}，所以沿这个等式的 `col`{.Agda} 传输。
+**引理** (`colTable-in`{.Agda}) 典范条目属于 `colTable`{.Agda}。定律 `F-in`{.Agda} 给出 `up b`{.Agda} 处的条目，其取值是由 `up b`{.Agda} 恢复的索引的塌缩。由 `Dom≡`{.Agda} 与 `toDom-val`{.Agda}，该索引等于 `b`{.Agda}，所以沿这个等式的 `col`{.Agda} 传输。
 <!--ja-->
 **補題** (`colTable-in`{.Agda}) 正準な項目は `colTable`{.Agda} に属する。法則 `F-in`{.Agda} が `up b`{.Agda} での項目を与え、その値は `up b`{.Agda} から復元された添字の崩壊である。その添字は `Dom≡`{.Agda} と `toDom-val`{.Agda} により `b`{.Agda} に等しいので、この等式の `col`{.Agda} による像に沿って輸送する。
 <!--/-->
@@ -2095,7 +2095,7 @@ The same recursion has a graph, the set of the ordered pairs of an input with it
 <!--en-->
 **Definition** (`Fib`{.Agda}) The type `Fib x v`{.Agda} says that `x`{.Agda} belongs to `D`{.Agda}, with a proof `mx`{.Agda}, and that the underlying set of `v`{.Agda} is the collapse at the index that `x`{.Agda} presents. It is the information that membership of a pair in the graph carries.
 <!--zh-->
-**定义** (`Fib`{.Agda}) 类型 `Fib x v`{.Agda} 说 `x`{.Agda} 属于 `D`{.Agda}，并带有证明 `mx`{.Agda}，且 `v`{.Agda} 的底层集合是 `x`{.Agda} 所呈现的指标处的塌缩。它是图中有序对的成员关系所携带的信息。
+**定义** (`Fib`{.Agda}) 类型 `Fib x v`{.Agda} 说 `x`{.Agda} 属于 `D`{.Agda}，并带有证明 `mx`{.Agda}，且 `v`{.Agda} 的底层集合是 `x`{.Agda} 所呈现的索引处的塌缩。它是图中有序对的成员关系所携带的信息。
 <!--ja-->
 **定義** (`Fib`{.Agda}) 型 `Fib x v`{.Agda} は、`x`{.Agda} が `D`{.Agda} に属し、その証明 `mx`{.Agda} があること、そして `v`{.Agda} の基礎となる集合が `x`{.Agda} の提示する添字での崩壊であることを述べる。これは、グラフへの対の帰属が運ぶ情報である。
 <!--/-->
@@ -2236,7 +2236,7 @@ We open the previous construction publicly.
 <!--en-->
 **Lemma** (`ran`{.Agda}) The values of the graph lie in the order type. If `colTable`{.Agda} holds of `x`{.Agda} and `y`{.Agda}, then `colTable-pair`{.Agda} gives a proof that `x`{.Agda} belongs to `D`{.Agda} and an equation identifying the underlying set of `y`{.Agda} with the collapse of the index of `x`{.Agda}. By `otL-in`{.Agda}, that collapse value belongs to `otL`{.Agda}.
 <!--zh-->
-**引理** (`ran`{.Agda}) 图的取值落在序型中。若 `colTable`{.Agda} 对 `x`{.Agda} 与 `y`{.Agda} 成立，则 `colTable-pair`{.Agda} 给出 `x`{.Agda} 属于 `D`{.Agda} 的证明，以及把 `y`{.Agda} 的底层集合与 `x`{.Agda} 的指标的塌缩等同的等式。由 `otL-in`{.Agda}，该塌缩值属于 `otL`{.Agda}。
+**引理** (`ran`{.Agda}) 图的取值落在序型中。若 `colTable`{.Agda} 对 `x`{.Agda} 与 `y`{.Agda} 成立，则 `colTable-pair`{.Agda} 给出 `x`{.Agda} 属于 `D`{.Agda} 的证明，以及把 `y`{.Agda} 的底层集合与 `x`{.Agda} 的索引的塌缩等同的等式。由 `otL-in`{.Agda}，该塌缩值属于 `otL`{.Agda}。
 <!--ja-->
 **補題** (`ran`{.Agda}) グラフの値は順序型に入る。`colTable`{.Agda} が `x`{.Agda} と `y`{.Agda} について成り立つなら、`colTable-pair`{.Agda} が、`x`{.Agda} が `D`{.Agda} に属することの証明と、`y`{.Agda} の基礎となる集合を `x`{.Agda} の添字の崩壊と同一視する等式を与える。`otL-in`{.Agda} により、その崩壊値は `otL`{.Agda} に属する。
 <!--/-->
@@ -2250,7 +2250,7 @@ We open the previous construction publicly.
 <!--en-->
 The second stage adds trichotomy. The hypothesis `tri`{.Agda} of the submodule `Inj`{.Agda} says that for any two indices, merely `a ≺ b`{.Agda}, `a ≡ b`{.Agda} or `b ≺ a`{.Agda}. The statement is a sheaf existential, so it can be used to prove null goals, without choosing a case.
 <!--zh-->
-第二阶段加入三分律。子模块 `Inj`{.Agda} 的假设 `tri`{.Agda} 说：对任意两个指标，仅仅有 `a ≺ b`{.Agda}、`a ≡ b`{.Agda} 或 `b ≺ a`{.Agda} 之一。这个陈述是层化存在量化，所以它可以用来证明零化的目标，而不选定某一种情形。
+第二阶段加入三分律。子模块 `Inj`{.Agda} 的假设 `tri`{.Agda} 说：对任意两个索引，仅仅有 `a ≺ b`{.Agda}、`a ≡ b`{.Agda} 或 `b ≺ a`{.Agda} 之一。这个陈述是层化存在量化，所以它可以用来证明零化的目标，而不选定某一种情形。
 <!--ja-->
 第二の段階で三分律を加える。部分モジュール `Inj`{.Agda} の仮定 `tri`{.Agda} は、任意の二つの添字について、`a ≺ b`{.Agda}、`a ≡ b`{.Agda}、`b ≺ a`{.Agda} のいずれかが単に成り立つと述べる。この主張は層化存在量化なので、場合を選ぶことなく、零化命題であるゴールを証明するのに使える。
 <!--/-->
@@ -2262,7 +2262,7 @@ The second stage adds trichotomy. The hypothesis `tri`{.Agda} of the submodule `
 <!--en-->
 **Lemma** (`col-inj`{.Agda}) The collapse is injective: `col a ≡ col b`{.Agda} implies `a ≡ b`{.Agda}. The goal `↪ a ≡ ↪ b`{.Agda} is an equality in the hierarchy, a null proposition by `nullPath`{.Agda}, so `rec♯`{.Agda} opens `tri a b`{.Agda}, and `Dom≡`{.Agda} returns from the embedded members to the indices. The helper `go`{.Agda} treats the three cases.
 <!--zh-->
-**引理** (`col-inj`{.Agda}) 塌缩是单射：`col a ≡ col b`{.Agda} 蕴涵 `a ≡ b`{.Agda}。目标 `↪ a ≡ ↪ b`{.Agda} 是层级中的相等，由 `nullPath`{.Agda} 它是零化命题，所以 `rec♯`{.Agda} 打开 `tri a b`{.Agda}，再由 `Dom≡`{.Agda} 从嵌入的成员回到指标。辅助函数 `go`{.Agda} 处理三种情形。
+**引理** (`col-inj`{.Agda}) 塌缩是单射：`col a ≡ col b`{.Agda} 蕴涵 `a ≡ b`{.Agda}。目标 `↪ a ≡ ↪ b`{.Agda} 是层级中的相等，由 `nullPath`{.Agda} 它是零化命题，所以 `rec♯`{.Agda} 打开 `tri a b`{.Agda}，再由 `Dom≡`{.Agda} 从嵌入的成员回到索引。辅助函数 `go`{.Agda} 处理三种情形。
 <!--ja-->
 **補題** (`col-inj`{.Agda}) 崩壊は単射である。`col a ≡ col b`{.Agda} なら `a ≡ b`{.Agda} となる。ゴール `↪ a ≡ ↪ b`{.Agda} は階層での等式であり、`nullPath`{.Agda} によって零化命題なので、`rec♯`{.Agda} が `tri a b`{.Agda} を開き、`Dom≡`{.Agda} が埋め込まれた要素から添字へ戻る。補助関数 `go`{.Agda} が三つの場合を扱う。
 <!--/-->
@@ -2330,7 +2330,7 @@ If `b ≺ a`{.Agda}, the first case is mirrored: `col a`{.Agda} would be a membe
 <!--en-->
 The two collapse values are equal, so `col-inj`{.Agda} identifies the indices `toDom x m`{.Agda} and `toDom x' m'`{.Agda}. Following `toDom-val`{.Agda} at both ends, the three equations compose to the equality of the underlying sets of `x`{.Agda} and `x'`{.Agda}.
 <!--zh-->
-两个塌缩值相等，所以 `col-inj`{.Agda} 把指标 `toDom x m`{.Agda} 与 `toDom x' m'`{.Agda} 等同。在两端用 `toDom-val`{.Agda}，三个等式复合为 `x`{.Agda} 与 `x'`{.Agda} 的底层集合的相等。
+两个塌缩值相等，所以 `col-inj`{.Agda} 把索引 `toDom x m`{.Agda} 与 `toDom x' m'`{.Agda} 等同。在两端用 `toDom-val`{.Agda}，三个等式复合为 `x`{.Agda} 与 `x'`{.Agda} 的底层集合的相等。
 <!--ja-->
 二つの崩壊値は等しいので、`col-inj`{.Agda} が添字 `toDom x m`{.Agda} と `toDom x' m'`{.Agda} を同一視する。両端で `toDom-val`{.Agda} を用いると、三つの等式が合成されて、`x`{.Agda} と `x'`{.Agda} の基礎となる集合の等式になる。
 <!--/-->
@@ -2357,7 +2357,7 @@ The two collapse values are equal, so `col-inj`{.Agda} identifies the indices `t
 <!--en-->
 The graph `colTable`{.Agda} runs from the domain to the order type. The converse construction runs from a set `X`{.Agda} of collapse values back to a set `Y`{.Agda} that contains members of the domain. It needs data at each use: for every `x`{.Agda} in `X`{.Agda} a preimage `pre`{.Agda}, an index `b`{.Agda} with `col b ≡ x .fst`{.Agda}, and a bound `bound`{.Agda} saying that the represented member `↪ b`{.Agda} lies in `Y`{.Agda}. These obligations do not follow from `otL-out`{.Agda} alone, which keeps a sheaf existential.
 <!--zh-->
-图 `colTable`{.Agda} 从定义域通向序型。逆向的构造则从塌缩值的集合 `X`{.Agda} 回到含有定义域成员的集合 `Y`{.Agda}。每次使用都需要数据：对 `X`{.Agda} 中的每个 `x`{.Agda}，一个原像 `pre`{.Agda}，即满足 `col b ≡ x .fst`{.Agda} 的指标 `b`{.Agda}；以及一个界 `bound`{.Agda}，说所表示的成员 `↪ b`{.Agda} 落在 `Y`{.Agda} 中。这些义务不能单从 `otL-out`{.Agda} 推出，后者保留的是层化存在量化。
+图 `colTable`{.Agda} 从定义域通向序型。逆向的构造则从塌缩值的集合 `X`{.Agda} 回到含有定义域成员的集合 `Y`{.Agda}。每次使用都需要数据：对 `X`{.Agda} 中的每个 `x`{.Agda}，一个原像 `pre`{.Agda}，即满足 `col b ≡ x .fst`{.Agda} 的索引 `b`{.Agda}；以及一个界 `bound`{.Agda}，说所表示的成员 `↪ b`{.Agda} 落在 `Y`{.Agda} 中。这些义务不能单从 `otL-out`{.Agda} 推出，后者保留的是层化存在量化。
 <!--ja-->
 グラフ `colTable`{.Agda} は定義域から順序型へ向かう。逆向きの構成は、崩壊値の集合 `X`{.Agda} から、定義域の要素を含む集合 `Y`{.Agda} へ戻る。使うたびにデータが要る。`X`{.Agda} の各 `x`{.Agda} について、`col b ≡ x .fst`{.Agda} をみたす添字 `b`{.Agda} である原像 `pre`{.Agda} と、表される要素 `↪ b`{.Agda} が `Y`{.Agda} にあるという上界 `bound`{.Agda} である。これらの義務は、層化存在量化を保つだけの `otL-out`{.Agda} からは従わず。
 <!--/-->
@@ -2424,7 +2424,7 @@ The graph `colTable`{.Agda} runs from the domain to the order type. The converse
 <!--en-->
 **Lemma** (`only`{.Agda}) The converse formula has only the chosen value: if `y`{.Agda} satisfies it at `x`{.Agda}, then `y`{.Agda} equals `fn x mx`{.Agda}. By `colTable-pair`{.Agda}, the satisfaction gives a membership `my`{.Agda} of `y`{.Agda} in `D`{.Agda} and an equation saying that the index of `y`{.Agda} collapses to `x`{.Agda}. The index chosen by `pre`{.Agda} also collapses to `x`{.Agda}, so `col-inj`{.Agda} identifies the two indices, and `up-toDom`{.Agda} returns to `y`{.Agda}.
 <!--zh-->
-**引理** (`only`{.Agda}) 逆向公式只有被选定的取值：若 `y`{.Agda} 在 `x`{.Agda} 处满足它，则 `y`{.Agda} 等于 `fn x mx`{.Agda}。由 `colTable-pair`{.Agda}，这个满足关系给出 `y`{.Agda} 属于 `D`{.Agda} 的证明 `my`{.Agda}，以及说 `y`{.Agda} 的指标塌缩到 `x`{.Agda} 的等式。`pre`{.Agda} 选出的指标也塌缩到 `x`{.Agda}，所以 `col-inj`{.Agda} 把两个指标等同，`up-toDom`{.Agda} 再回到 `y`{.Agda}。
+**引理** (`only`{.Agda}) 逆向公式只有被选定的取值：若 `y`{.Agda} 在 `x`{.Agda} 处满足它，则 `y`{.Agda} 等于 `fn x mx`{.Agda}。由 `colTable-pair`{.Agda}，这个满足关系给出 `y`{.Agda} 属于 `D`{.Agda} 的证明 `my`{.Agda}，以及说 `y`{.Agda} 的索引塌缩到 `x`{.Agda} 的等式。`pre`{.Agda} 选出的索引也塌缩到 `x`{.Agda}，所以 `col-inj`{.Agda} 把两个索引等同，`up-toDom`{.Agda} 再回到 `y`{.Agda}。
 <!--ja-->
 **補題** (`only`{.Agda}) 逆向きの論理式には選ばれた値しかない。`y`{.Agda} が `x`{.Agda} でそれを充足するなら、`y`{.Agda} は `fn x mx`{.Agda} に等しい。`colTable-pair`{.Agda} により、充足は `y`{.Agda} が `D`{.Agda} に属することの証明 `my`{.Agda} と、`y`{.Agda} の添字が `x`{.Agda} に崩壊するという等式を与える。`pre`{.Agda} が選ぶ添字も `x`{.Agda} に崩壊するので、`col-inj`{.Agda} が二つの添字を同一視し、`up-toDom`{.Agda} が `y`{.Agda} へ戻る。
 <!--/-->
@@ -2438,7 +2438,7 @@ The graph `colTable`{.Agda} runs from the domain to the order type. The converse
 <!--en-->
 The first projection of `f`{.Agda} is the membership proof `my`{.Agda}. It is the evidence needed to form the recovered index and to apply the round-trip lemma, and it is not the index itself.
 <!--zh-->
-`f`{.Agda} 的第一投影是成员关系证明 `my`{.Agda}。它是形成恢复出的指标并应用往返引理所需的证据，而不是指标本身。
+`f`{.Agda} 的第一投影是成员关系证明 `my`{.Agda}。它是形成恢复出的索引并应用往返引理所需的证据，而不是索引本身。
 <!--ja-->
 `f`{.Agda} の第一射影は帰属の証明 `my`{.Agda} である。それは復元された添字を作り、往復の補題を適用するのに必要な証拠であり、添字そのものではない。
 <!--/-->

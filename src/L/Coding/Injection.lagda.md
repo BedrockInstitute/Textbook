@@ -428,13 +428,13 @@ The parameters name three constructible sets: the graph `F`{.Agda}, the domain `
 <!--zh-->
 ## 限制到小的呈现
 
-函数 `toFun`{.Agda} 作用在定义域的项上，这些项是模型的元素与成员关系证明的序对，处于等级 `ℓ-suc ℓ`{.Agda}。计数论证需要的是等级 `ℓ`{.Agda} 的类型之间的映射。所以最后一步把两个端点都换成典范呈现：定义域换成 `D`{.Agda} 的指标类型 `⟪ D .fst ⟫`{.Agda}，值域换成调用者给出的集合 `C`{.Agda} 的指标类型 `⟪ C .fst ⟫`{.Agda}。这些呈现是集合的小类型，Ω♯ 降级正是通过被导入各章的参数 `Ω♯r`{.Agda} 在此起作用。
+函数 `toFun`{.Agda} 作用在定义域的项上，这些项是模型的元素与成员关系证明的序对，处于等级 `ℓ-suc ℓ`{.Agda}。计数论证需要的是等级 `ℓ`{.Agda} 的类型之间的映射。所以最后一步把两个端点都换成典范呈现：定义域换成 `D`{.Agda} 的索引类型 `⟪ D .fst ⟫`{.Agda}，值域换成调用者给出的集合 `C`{.Agda} 的索引类型 `⟪ C .fst ⟫`{.Agda}。这些呈现是集合的小类型，Ω♯ 降级正是通过被导入各章的参数 `Ω♯r`{.Agda} 在此起作用。
 
 参数命名了三个可构造集合：图 `F`{.Agda}、定义域 `D`{.Agda} 和值域 `C`{.Agda}。假设 `sv`{.Agda}、`dm`{.Agda}、`ij`{.Agda} 就是 `Extract`{.Agda} 与 `toFun-inj`{.Agda} 所用的满足关系陈述。最后的假设 `ran`{.Agda} 是新的：只要 `x`{.Agda} 与 `y`{.Agda} 的对属于该图，`y`{.Agda} 的[底层]{.gloss}集合就属于 `C`{.Agda}。这是在调用者一侧陈述的值域限制，所以本模块从不假设图是按某个特定值域构造的。
 <!--ja-->
 ## 小さな提示への制限
 
-関数 `toFun`{.Agda} は定義域の項目に作用する。項目はモデルの要素と帰属の証明の対であり、レベル `ℓ-suc ℓ`{.Agda} にある。数え上げの議論が必要とするのは、レベル `ℓ`{.Agda} の型の間の写像である。そこで最後の段階は、両端を正準な提示に置き換える。定義域は `D`{.Agda} の添字の型 `⟪ D .fst ⟫`{.Agda} になり、値域は呼び出す側が与える集合 `C`{.Agda} の添字の型 `⟪ C .fst ⟫`{.Agda} になる。これらの提示は集合の小さな型であり、Ω♯ リサイズはインポートされる各章の引数 `Ω♯r`{.Agda} を通してここで働く。
+関数 `toFun`{.Agda} は定義域の項目に作用する。項目はモデルの要素と帰属の証明の対であり、レベル `ℓ-suc ℓ`{.Agda} にある。数え上げの議論が必要とするのは、レベル `ℓ`{.Agda} の型の間の写像である。そこで最後の段階は、両端を正準な提示に置き換える。定義域は `D`{.Agda} の添字型 `⟪ D .fst ⟫`{.Agda} になり、値域は呼び出す側が与える集合 `C`{.Agda} の添字型 `⟪ C .fst ⟫`{.Agda} になる。これらの提示は集合の小さな型であり、Ω♯ リサイズはインポートされる各章の引数 `Ω♯r`{.Agda} を通してここで働く。
 
 引数は三つの構成可能集合に名前を与える。グラフ `F`{.Agda}、定義域 `D`{.Agda}、値域 `C`{.Agda} である。仮定 `sv`{.Agda}、`dm`{.Agda}、`ij`{.Agda} は、`Extract`{.Agda} と `toFun-inj`{.Agda} が使った充足の主張である。最後の仮定 `ran`{.Agda} は新しい。`x`{.Agda} と `y`{.Agda} の対がグラフに属するなら、`y`{.Agda} の基礎となる集合は `C`{.Agda} に属する。これは呼び出す側で述べる値域の制限であり、グラフが特定の値域で作られたことをこのモジュールは仮定しない。
 <!--/-->
@@ -466,7 +466,7 @@ Under the single-valuedness and exact-domain hypotheses, `Extract`{.Agda} suppli
 <!--en-->
 **Construction** (`toS`{.Agda}) An index `m`{.Agda} of the presentation of `D`{.Agda} names the set `⟪ D .fst ⟫↪ m`{.Agda} of the hierarchy. To make it an element of `S`{.Agda}, we need its certificate of constructibility. It comes from `isL-trans`{.Agda}, applied to the explicit membership `member (D .fst) m`{.Agda} and the certificate of `D`{.Agda} itself, because a member of a constructible set is constructible.
 <!--zh-->
-**构造** (`toS`{.Agda}) `D`{.Agda} 的呈现的指标 `m`{.Agda} 命名[层级]{.term-ref #hierarchy}的集合 `⟪ D .fst ⟫↪ m`{.Agda}。要使它成为 `S`{.Agda} 的元素，还需要它可构造的证书。证书来自 `isL-trans`{.Agda}，作用于明确的成员关系 `member (D .fst) m`{.Agda} 和 `D`{.Agda} 自身的证书，因为可构造集合的成员仍是可构造的。
+**构造** (`toS`{.Agda}) `D`{.Agda} 的呈现的索引 `m`{.Agda} 命名[层级]{.term-ref #hierarchy}的集合 `⟪ D .fst ⟫↪ m`{.Agda}。要使它成为 `S`{.Agda} 的元素，还需要它可构造的证书。证书来自 `isL-trans`{.Agda}，作用于明确的成员关系 `member (D .fst) m`{.Agda} 和 `D`{.Agda} 自身的证书，因为可构造集合的成员仍是可构造的。
 <!--ja-->
 **構成** (`toS`{.Agda}) `D`{.Agda} の提示の添字 `m`{.Agda} は、階層の集合 `⟪ D .fst ⟫↪ m`{.Agda} を名指す。これを `S`{.Agda} の要素にするには、構成可能性の証明書が必要である。それは、明示的な帰属 `member (D .fst) m`{.Agda} と `D`{.Agda} 自身の証明書に `isL-trans`{.Agda} を適用して得られる。構成可能集合の要素は構成可能だからである。
 <!--/-->
@@ -480,7 +480,7 @@ Under the single-valuedness and exact-domain hypotheses, `Extract`{.Agda} suppli
 <!--en-->
 **Construction** (`at`{.Agda}) Each index is also a domain entry in the sense of `Extract`{.Agda}: the element `toS m`{.Agda} of the model together with the membership proof `member (D .fst) m`{.Agda}.
 <!--zh-->
-**构造** (`at`{.Agda}) 每个指标同时也是 `Extract`{.Agda} 意义下定义域的一项：模型的元素 `toS m`{.Agda} 连同成员关系证明 `member (D .fst) m`{.Agda}。
+**构造** (`at`{.Agda}) 每个索引同时也是 `Extract`{.Agda} 意义下定义域的一项：模型的元素 `toS m`{.Agda} 连同成员关系证明 `member (D .fst) m`{.Agda}。
 <!--ja-->
 **構成** (`at`{.Agda}) 各添字は、`Extract`{.Agda} の意味での定義域の項目でもある。モデルの要素 `toS m`{.Agda} と帰属の証明 `member (D .fst) m`{.Agda} の対である。
 <!--/-->
@@ -493,7 +493,7 @@ Under the single-valuedness and exact-domain hypotheses, `Extract`{.Agda} suppli
 <!--en-->
 **Lemma** (`fib`{.Agda}) The graph assigns to `at m`{.Agda} the value `E.toFun (at m)`{.Agda}, and `ran`{.Agda} certifies that this value belongs to `C`{.Agda}. The lemma `∈-asFiber`{.Agda} turns that membership into an actual index `k`{.Agda} of the presentation of `C`{.Agda}, with an equation saying that `k`{.Agda} names the value. No truncated index is involved.
 <!--zh-->
-**引理** (`fib`{.Agda}) 图赋予 `at m`{.Agda} 的取值是 `E.toFun (at m)`{.Agda}，而 `ran`{.Agda} 保证这个取值属于 `C`{.Agda}。引理 `∈-asFiber`{.Agda} 把这个成员关系变成 `C`{.Agda} 的呈现的一个实际指标 `k`{.Agda}，并附带一个等式，说 `k`{.Agda} 命名的正是该取值。这里不涉及被截断的指标。
+**引理** (`fib`{.Agda}) 图赋予 `at m`{.Agda} 的取值是 `E.toFun (at m)`{.Agda}，而 `ran`{.Agda} 保证这个取值属于 `C`{.Agda}。引理 `∈-asFiber`{.Agda} 把这个成员关系变成 `C`{.Agda} 的呈现的一个实际索引 `k`{.Agda}，并附带一个等式，说 `k`{.Agda} 命名的正是该取值。这里不涉及被截断的索引。
 <!--ja-->
 **補題** (`fib`{.Agda}) グラフが `at m`{.Agda} に割り当てる値は `E.toFun (at m)`{.Agda} であり、`ran`{.Agda} がこの値が `C`{.Agda} に属することを保証する。補題 `∈-asFiber`{.Agda} は、この帰属を `C`{.Agda} の提示の実際の添字 `k`{.Agda} に変え、`k`{.Agda} がその値を名指すという等式を添える。切り詰められた添字は現れない。
 <!--/-->
@@ -506,9 +506,9 @@ Under the single-valuedness and exact-domain hypotheses, `Extract`{.Agda} suppli
 <!--en-->
 **Definition** (`small`{.Agda}) Discarding the equation leaves a map from the index type of `D`{.Agda} to the index type of `C`{.Agda}. Each index of the domain is sent to the index that names its image under the graph. This is a map between types at level `ℓ`{.Agda}, the shape a counting argument needs.
 <!--zh-->
-**定义** (`small`{.Agda}) 丢掉等式后，剩下 `D`{.Agda} 的指标类型到 `C`{.Agda} 的指标类型的映射。定义域的每个指标被送到命名它在图下的像的那个指标。这是等级 `ℓ`{.Agda} 的类型之间的映射，正是计数论证需要的形状。
+**定义** (`small`{.Agda}) 丢掉等式后，剩下 `D`{.Agda} 的索引类型到 `C`{.Agda} 的索引类型的映射。定义域的每个索引被送到命名它在图下的像的那个索引。这是等级 `ℓ`{.Agda} 的类型之间的映射，正是计数论证需要的形状。
 <!--ja-->
-**定義** (`small`{.Agda}) 等式を捨てると、`D`{.Agda} の添字の型から `C`{.Agda} の添字の型への写像が残る。定義域の各添字は、グラフによるその像を名指す添字へ送られる。これはレベル `ℓ`{.Agda} の型の間の写像であり、数え上げの議論が必要とする形である。
+**定義** (`small`{.Agda}) 等式を捨てると、`D`{.Agda} の添字型から `C`{.Agda} の添字型への写像が残る。定義域の各添字は、グラフによるその像を名指す添字へ送られる。これはレベル `ℓ`{.Agda} の型の間の写像であり、数え上げの議論が必要とする形である。
 <!--/-->
 
 ```agda

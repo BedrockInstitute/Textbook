@@ -370,7 +370,7 @@ The empty set is presented by the empty type, and `one`{.Agda} by the one-point 
 <!--en-->
 The predicate holds at `one`{.Agda}. The empty set belongs to `one`{.Agda} at its only index `tt*`{.Agda}, with the path `refl`{.Agda}. The map `∈←`{.Agda} turns this membership into a stable membership, and the equivalence of the copy carries it to the small predicate.
 <!--zh-->
-谓词在 `one`{.Agda} 处成立。空集在 `one`{.Agda} 的唯一指标 `tt*`{.Agda} 处属于 `one`{.Agda}，所用路径是 `refl`{.Agda}。映射 `∈←`{.Agda} 把这个成员关系变为稳定的成员关系，副本的等价再把它带到小谓词。
+谓词在 `one`{.Agda} 处成立。空集在 `one`{.Agda} 的唯一索引 `tt*`{.Agda} 处属于 `one`{.Agda}，所用路径是 `refl`{.Agda}。映射 `∈←`{.Agda} 把这个成员关系变为稳定的成员关系，副本的等价再把它带到小谓词。
 <!--ja-->
 述語は `one`{.Agda} で成り立つ。空集合は `one`{.Agda} の唯一の添字 `tt*`{.Agda} で、パス `refl`{.Agda} によって `one`{.Agda} に属する。写像 `∈←`{.Agda} がこの帰属を安定な帰属に変え、複製の同値がそれを小さな述語へ運ぶ。
 <!--/-->
@@ -383,7 +383,7 @@ The predicate holds at `one`{.Agda}. The empty set belongs to `one`{.Agda} at it
 <!--en-->
 The predicate is refuted at `∅`{.Agda}. Going back along the equivalence and through `∈→`{.Agda}, a proof of the copy gives a membership in the empty set. That membership is a sheaf existential of an index in the empty type. Each such index is refuted by `⊥*-rec`{.Agda}, and `absurd♯`{.Agda} carries the refutation through the sheaf existential. Thus the predicate separates the two points.
 <!--zh-->
-谓词在 `∅`{.Agda} 处被反驳。沿等价返回并经过 `∈→`{.Agda}，副本的证明给出空集中的成员关系，它是空类型中某个指标的层化存在量化。每个这样的指标都被 `⊥*-rec`{.Agda} 反驳，`absurd♯`{.Agda} 再把反驳穿过层化存在量化。因此谓词把两个点分开。
+谓词在 `∅`{.Agda} 处被反驳。沿等价返回并经过 `∈→`{.Agda}，副本的证明给出空集中的成员关系，它是空类型中某个索引的层化存在量化。每个这样的索引都被 `⊥*-rec`{.Agda} 反驳，`absurd♯`{.Agda} 再把反驳穿过层化存在量化。因此谓词把两个点分开。
 <!--ja-->
 述語は `∅`{.Agda} で反駁される。同値を逆にたどり `∈→`{.Agda} を通すと、複製の証明から空集合への帰属が得られる。これは空型の添字の層化存在量化である。そのような添字はどれも `⊥*-rec`{.Agda} によって反駁され、`absurd♯`{.Agda} がその反駁を層化存在量化の中へ運ぶ。したがって述語は二点を分ける。
 <!--/-->
@@ -529,11 +529,11 @@ The module below fixes a property `P`{.Agda} of sets whose values are null propo
 ```
 
 <!--en-->
-**Definition** (`Least`{.Agda}) For a set `α`{.Agda}, the proposition `Least α`{.Agda} says that `α`{.Agda} is an ordinal, satisfies `P`{.Agda} and is least; such an `α`{.Agda} is a least witness. It is a proposition, being a product of propositions.
+**Definition** (`Least`{.Agda}) For a set `α`{.Agda}, the proposition `Least α`{.Agda} says that `α`{.Agda} is an ordinal, satisfies `P`{.Agda} and is least; such an `α`{.Agda} is a [least witness]{.term-intro #least-witness}. It is a proposition, being a product of propositions.
 <!--zh-->
-**定义** (`Least`{.Agda}) 给定集合 `α`{.Agda}，命题 `Least α`{.Agda} 说：`α`{.Agda} 是序数、满足 `P`{.Agda}，并且是最小的；这样的 `α`{.Agda} 是最小见证。它是若干命题的积，因而是命题。
+**定义** (`Least`{.Agda}) 给定集合 `α`{.Agda}，命题 `Least α`{.Agda} 说：`α`{.Agda} 是序数、满足 `P`{.Agda}，并且是最小的；这样的 `α`{.Agda} 是[最小见证]{.term-intro #least-witness}。它是若干命题的积，因而是命题。
 <!--ja-->
-**定義** (`Least`{.Agda}) 集合 `α`{.Agda} に対し、命題 `Least α`{.Agda} は、`α`{.Agda} が順序数であり、`P`{.Agda} を満たし、かつ最小であることを述べる。そのような `α`{.Agda} が最小の証人である。これは命題の積なので命題である。
+**定義** (`Least`{.Agda}) 集合 `α`{.Agda} に対し、命題 `Least α`{.Agda} は、`α`{.Agda} が順序数であり、`P`{.Agda} を満たし、かつ最小であることを述べる。そのような `α`{.Agda} が[最小の証人]{.term-intro #least-witness}である。これは命題の積なので命題である。
 <!--/-->
 
 ```agda
@@ -732,6 +732,14 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
 ```
 
 <!--en-->
+`-- perf:` `leastOrd`{.Agda} and `describeLeastOrd`{.Agda} are sealed where they are defined; their consumers use only the result type `LeastOrd`{.Agda}. Unsealed, the cold single-process typecheck of the book takes the same time, but its peak memory rises from at most 1.39 GiB to 1.58–1.64 GiB (seven sealed and three unsealed runs).
+<!--zh-->
+`-- perf:` `leastOrd`{.Agda} 与 `describeLeastOrd`{.Agda} 在定义处封装；使用者只用到结果类型 `LeastOrd`{.Agda}。去掉封装后，全书单进程冷类型检查的时间不变，但峰值内存由至多 1.39 GiB 升至 1.58–1.64 GiB (封装时测七次，去掉封装时测三次)。
+<!--ja-->
+`-- perf:` `leastOrd`{.Agda} と `describeLeastOrd`{.Agda} は定義の場所で封じてある。利用者は結果の型 `LeastOrd`{.Agda} だけを使う。封じないと、本全体の単一プロセスでの冷えた型検査は時間が変わらないが、ピークメモリが最大で 1.39 GiB であったものが 1.58–1.64 GiB に上がる (封じた場合に七回、封じない場合に三回測定)。
+<!--/-->
+
+<!--en-->
 **Theorem** (`leastOrd`{.Agda}) Given small copies of the values of `P`{.Agda} and a sheaf existential of an ordinal satisfying `P`{.Agda}, there is a least ordinal for `P`{.Agda}, as data.
 <!--zh-->
 **定理** (`leastOrd`{.Agda}) 给定 `P`{.Agda} 的值的小副本，以及满足 `P`{.Agda} 的序数的层化存在量化，则有 `P`{.Agda} 的最小序数，并且是作为数据给出的。
@@ -756,6 +764,14 @@ The proposition `Smaller`{.Agda} is the sheaf existential of an element of `α`{
       leastOrd sP t = extract isSheafV♯ Least nullLeast least-unique
         (rec♯ ∥ LeastOrd ∥♯ₚ[ ℓ ] (null∥∥♯ _) (λ u → leastOrdBelow sP (u .fst) (u .snd .fst) (u .snd .snd)) t)
 ```
+
+<!--en-->
+`-- perf:` `describeLeastOrd`{.Agda} is sealed for the same reason as `leastOrd`{.Agda}.
+<!--zh-->
+`-- perf:` `describeLeastOrd`{.Agda} 的封装理由与 `leastOrd`{.Agda} 相同。
+<!--ja-->
+`-- perf:` `describeLeastOrd`{.Agda} を封じる理由は `leastOrd`{.Agda} と同じである。
+<!--/-->
 
 <!--en-->
 **Theorem** (`describeLeastOrd`{.Agda}) Under the description principle, if the values of `P`{.Agda} are stable and it is irrefutable that some ordinal satisfies `P`{.Agda}, then there is a least ordinal for `P`{.Agda}, as data. The hypothesis is a double negation rather than a sheaf existential, so the search `leastOrdBelow`{.Agda} yields a least witness only up to double negation. The description principle turns it into data by a definite description one level up.

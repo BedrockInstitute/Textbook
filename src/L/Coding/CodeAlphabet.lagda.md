@@ -89,7 +89,7 @@ module Alphabet (W : S) where
 <!--en-->
 **Construction** (`ι`{.Agda}) The embedding `⟪ W .fst ⟫↪`{.Agda} sends a name to the set it denotes. The two roles stay apart: a name `q : Ab`{.Agda} is only an index, and `ι q : V♯`{.Agda} is the member of `W .fst`{.Agda} that it indexes.
 <!--zh-->
-**构造** (`ι`{.Agda}) 嵌入 `⟪ W .fst ⟫↪`{.Agda} 把名字送到它所指的集合。两种角色保持分开：名字 `q : Ab`{.Agda} 只是指标，`ι q : V♯`{.Agda} 才是它所编号的 `W .fst`{.Agda} 的元素。
+**构造** (`ι`{.Agda}) 嵌入 `⟪ W .fst ⟫↪`{.Agda} 把名字送到它所指的集合。两种角色保持分开：名字 `q : Ab`{.Agda} 只是索引，`ι q : V♯`{.Agda} 才是它所编号的 `W .fst`{.Agda} 的元素。
 <!--ja-->
 **構成** (`ι`{.Agda}) 埋め込み `⟪ W .fst ⟫↪`{.Agda} は名前をそれが指す集合に送る。二つの役割は区別される。名前 `q : Ab`{.Agda} は添字にすぎず、`ι q : V♯`{.Agda} がそれが添字づける `W .fst`{.Agda} の要素である。
 <!--/-->

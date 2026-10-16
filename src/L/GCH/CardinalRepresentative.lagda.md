@@ -25,9 +25,9 @@ The search must decide, at each index, whether some smaller index is good. That 
 <!--zh-->
 本章对可构造宇宙的每个序数，在层化存在量化的意义下证明存在基数代表：它是包含于该序数的内部基数，并与该序数之间有两个方向的内部编码单射 (`cardOf`{.Agda})。这个代表取为该序数能够单射到的最小序数。本章以宇宙等级 `ℓ`{.Agda}、描述原理 `ds`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后两者是本书在 Cubical Agda 之外假设的仅有的两条原理。
 
-序数不一定是基数，因为它可能单射到更小的序数中。它所能单射到的序数构成一个非空的集合，因为它能单射到自身；这个集合的最小成员 `μ`{.Agda} 是基数：若 `μ`{.Agda} 单射到它的某个成员 `δ`{.Agda} 中，复合会使 `δ`{.Agda} 成为该集合中更小的成员。问题是如何找到这个最小成员。我们在该序数的后继的指标所成的小类型上搜索，指标按成员关系定序，并对每个指标询问：该序数是否单射到这个指标所命名的序数中。然后证明最小的这样的指标命名一个基数，它包含于该序数，并且两个方向都有单射，最后装配出代表。
+序数不一定是基数，因为它可能单射到更小的序数中。它所能单射到的序数构成一个非空的集合，因为它能单射到自身；这个集合的最小成员 `μ`{.Agda} 是基数：若 `μ`{.Agda} 单射到它的某个成员 `δ`{.Agda} 中，复合会使 `δ`{.Agda} 成为该集合中更小的成员。问题是如何找到这个最小成员。我们在该序数的后继的索引所成的小类型上搜索，索引按成员关系定序，并对每个索引询问：该序数是否单射到这个索引所命名的序数中。然后证明最小的这样的索引命名一个基数，它包含于该序数，并且两个方向都有单射，最后装配出代表。
 
-搜索必须在每个指标处判定是否存在更小的好指标。这是关于编码单射的陈述，而编码单射对全体可构造集合量化，所以它位于 `ℓ`{.Agda} 之上一个等级，单一等级上的工具不能直接判定它。在描述原理之下这个陈述是稳定的 (`stableInjL`{.Agda})，所以描述原理所蕴涵的稳定命题降级为它提供小副本，再由对有小副本的命题免费的排中律判定它。这是直接用到描述原理 `ds`{.Agda} 的唯一之处。所导入的关于单射复合的结果，来自一个本身以这两条原理为参数的章节。
+搜索必须在每个索引处判定是否存在更小的好索引。这是关于编码单射的陈述，而编码单射对全体可构造集合量化，所以它位于 `ℓ`{.Agda} 之上一个等级，单一等级上的工具不能直接判定它。在描述原理之下这个陈述是稳定的 (`stableInjL`{.Agda})，所以描述原理所蕴涵的稳定命题降级为它提供小副本，再由对有小副本的命题免费的排中律判定它。这是直接用到描述原理 `ds`{.Agda} 的唯一之处。所导入的关于单射复合的结果，来自一个本身以这两条原理为参数的章节。
 <!--ja-->
 本章は、構成可能宇宙の各順序数について、層化存在量化の意味で基数代表が存在することを示す。それはその順序数に含まれる内部基数であり、順序数との間に両方向の内部の符号化された単射がある (`cardOf`{.Agda})。この代表は、その順序数が単射する最小の順序数として得られる。本章は宇宙レベル `ℓ`{.Agda}、記述原理 `ds`{.Agda}、Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後の二つは、本書が Cubical Agda に加えて仮定するただ二つの原理である。
 
@@ -84,7 +84,7 @@ Fix an ordinal `α`{.Agda}. The module `Search`{.Agda} takes `α`{.Agda} and the
 <!--zh-->
 ## 搜索最小序数
 
-固定一个序数 `α`{.Agda}。模块 `Search`{.Agda} 取 `α`{.Agda} 和证明其底层集合是序数的 `oα`{.Agda}。它的搜索空间是 `α`{.Agda} 的后继的指标所成的小类型，这些指标命名 `α`{.Agda} 的每个成员以及 `α`{.Agda} 自身。当 `α`{.Agda} 单射到某个指标所命名的序数中时，这个指标是好的。搜索相对于成员关系所定的序，找出一个最小的好指标。
+固定一个序数 `α`{.Agda}。模块 `Search`{.Agda} 取 `α`{.Agda} 和证明其底层集合是序数的 `oα`{.Agda}。它的搜索空间是 `α`{.Agda} 的后继的索引所成的小类型，这些索引命名 `α`{.Agda} 的每个成员以及 `α`{.Agda} 自身。当 `α`{.Agda} 单射到某个索引所命名的序数中时，这个索引是好的。搜索相对于成员关系所定的序，找出一个最小的好索引。
 <!--ja-->
 ## 最小の順序数を探す
 
@@ -102,7 +102,7 @@ module Search (α : S) (oα : IsOrd (α .fst)) where
 <!--en-->
 The search space and its order come from the chapter on cardinals. The module `LeastCardInjL`{.Agda} provides the proof `hSucα`{.Agda} that the successor of `α`{.Agda} is constructible, the index `self`{.Agda} that names `α`{.Agda} with the equation `self-eq`{.Agda}, the strict well-order `w`{.Agda} on indices and its description `w-lt`{.Agda} by membership.
 <!--zh-->
-搜索空间及其上的序来自关于基数的那一章。模块 `LeastCardInjL`{.Agda} 提供 `α`{.Agda} 的后继可构造的证明 `hSucα`{.Agda}，命名 `α`{.Agda} 的指标 `self`{.Agda} 及等式 `self-eq`{.Agda}，指标上的严格良序 `w`{.Agda}，以及它由成员关系给出的描述 `w-lt`{.Agda}。
+搜索空间及其上的序来自关于基数的那一章。模块 `LeastCardInjL`{.Agda} 提供 `α`{.Agda} 的后继可构造的证明 `hSucα`{.Agda}，命名 `α`{.Agda} 的索引 `self`{.Agda} 及等式 `self-eq`{.Agda}，索引上的严格良序 `w`{.Agda}，以及它由成员关系给出的描述 `w-lt`{.Agda}。
 <!--ja-->
 探索空間とその順序は、基数についての章から来る。モジュール `LeastCardInjL`{.Agda} は、`α`{.Agda} の後者が構成可能であることの証明 `hSucα`{.Agda}、`α`{.Agda} を名指す添字 `self`{.Agda} と等式 `self-eq`{.Agda}、添字の上の狭義整列順序 `w`{.Agda}、およびその帰属による記述 `w-lt`{.Agda} を与える。
 <!--/-->
@@ -153,7 +153,7 @@ The search space and its order come from the chapter on cardinals. The module `L
 <!--en-->
 **Construction** (`upL`{.Agda}) An index `b`{.Agda} names a member of `T`{.Agda}. Since `T`{.Agda} is constructible and `L` is transitive (`isL-trans`{.Agda}), that member is constructible, and `upL b`{.Agda} is the corresponding element of `S`{.Agda}.
 <!--zh-->
-**构造** (`upL`{.Agda}) 指标 `b`{.Agda} 命名 `T`{.Agda} 的一个成员。因为 `T`{.Agda} 可构造，且 `L` 是传递的 (`isL-trans`{.Agda})，这个成员也是可构造的，`upL b`{.Agda} 就是 `S`{.Agda} 中相应的元素。
+**构造** (`upL`{.Agda}) 索引 `b`{.Agda} 命名 `T`{.Agda} 的一个成员。因为 `T`{.Agda} 可构造，且 `L` 是传递的 (`isL-trans`{.Agda})，这个成员也是可构造的，`upL b`{.Agda} 就是 `S`{.Agda} 中相应的元素。
 <!--ja-->
 **構成** (`upL`{.Agda}) 添字 `b`{.Agda} は `T`{.Agda} の要素を名指す。`T`{.Agda} は構成可能で、`L` は推移的である (`isL-trans`{.Agda})。したがってその要素も構成可能であり、`upL b`{.Agda} は `S`{.Agda} の対応する要素である。
 <!--/-->
@@ -166,7 +166,7 @@ The search space and its order come from the chapter on cardinals. The module `L
 <!--en-->
 **Definition** (`Good`{.Agda}) The index `b`{.Agda} is good when `InjL α (upL b)`{.Agda} holds: some coded injection leads from `α`{.Agda} into the ordinal that `b`{.Agda} names. The statement is a sheaf existential, so it is a proposition and a null proposition. Packaged with these two facts, `squash♯`{.Agda} and `null∥∥♯`{.Agda}, it is a truth value of `Ω♯⁺ ℓ`{.Agda}, which is what the least-element search takes as a predicate.
 <!--zh-->
-**定义** (`Good`{.Agda}) 当 `InjL α (upL b)`{.Agda} 成立时，指标 `b`{.Agda} 是好的：存在一个编码单射，从 `α`{.Agda} 通向 `b`{.Agda} 所命名的序数。这个陈述是层化存在量化，所以它是命题，也是零化命题。连同这两个事实 `squash♯`{.Agda} 与 `null∥∥♯`{.Agda} 一起打包，它就是 `Ω♯⁺ ℓ`{.Agda} 的一个真值，这正是极小元搜索作为谓词所取的东西。
+**定义** (`Good`{.Agda}) 当 `InjL α (upL b)`{.Agda} 成立时，索引 `b`{.Agda} 是好的：存在一个编码单射，从 `α`{.Agda} 通向 `b`{.Agda} 所命名的序数。这个陈述是层化存在量化，所以它是命题，也是零化命题。连同这两个事实 `squash♯`{.Agda} 与 `null∥∥♯`{.Agda} 一起打包，它就是 `Ω♯⁺ ℓ`{.Agda} 的一个真值，这正是极小元搜索作为谓词所取的东西。
 <!--ja-->
 **定義** (`Good`{.Agda}) 添字 `b`{.Agda} が良いとは、`InjL α (upL b)`{.Agda} が成り立つこと、すなわち `α`{.Agda} から `b`{.Agda} の名指す順序数への符号化された単射がある、ということである。この主張は層化存在量化なので、命題であり零化命題でもある。この二つの事実 `squash♯`{.Agda} と `null∥∥♯`{.Agda} とあわせてまとめると、それは `Ω♯⁺ ℓ`{.Agda} の真理値になり、これが最小要素の探索が述語としてとるものである。
 <!--/-->
@@ -179,7 +179,7 @@ The search space and its order come from the chapter on cardinals. The module `L
 <!--en-->
 **Lemma** (`selfGood`{.Agda}) The index `self`{.Agda} is good: `α`{.Agda} injects into itself. The inclusion of `α`{.Agda} in itself is coded by `inclusion-coded`{.Agda}, and we transport along the equation `selfS`{.Agda} between the element named by `self`{.Agda} and `α`{.Agda}. The equation holds because their underlying sets agree by `self-eq`{.Agda} and constructibility is a proposition.
 <!--zh-->
-**引理** (`selfGood`{.Agda}) 指标 `self`{.Agda} 是好的：`α`{.Agda} 单射到自身。`α`{.Agda} 到自身的包含由 `inclusion-coded`{.Agda} 编码，再沿 `self`{.Agda} 所命名的元素与 `α`{.Agda} 之间的等式 `selfS`{.Agda} 传输。该等式成立，是因为它们的底层集合由 `self-eq`{.Agda} 一致，而可构造性是命题。
+**引理** (`selfGood`{.Agda}) 索引 `self`{.Agda} 是好的：`α`{.Agda} 单射到自身。`α`{.Agda} 到自身的包含由 `inclusion-coded`{.Agda} 编码，再沿 `self`{.Agda} 所命名的元素与 `α`{.Agda} 之间的等式 `selfS`{.Agda} 传输。该等式成立，是因为它们的底层集合由 `self-eq`{.Agda} 一致，而可构造性是命题。
 <!--ja-->
 **補題** (`selfGood`{.Agda}) 添字 `self`{.Agda} は良い。`α`{.Agda} は自分自身へ単射する。`α`{.Agda} の自分自身への包含を `inclusion-coded`{.Agda} で符号化し、`self`{.Agda} が名指す要素と `α`{.Agda} の間の等式 `selfS`{.Agda} に沿って輸送する。この等式が成り立つのは、基礎となる集合が `self-eq`{.Agda} により一致し、構成可能性が命題だからである。
 <!--/-->
@@ -195,7 +195,7 @@ The search space and its order come from the chapter on cardinals. The module `L
 <!--en-->
 **Lemma** (`nonempty`{.Agda}) Some index is good, in the sheaf existential. The witness is `self`{.Agda}, with the proof `selfGood`{.Agda}.
 <!--zh-->
-**引理** (`nonempty`{.Agda}) 在层化存在量化的意义下，某个指标是好的。见证是 `self`{.Agda}，证明是 `selfGood`{.Agda}。
+**引理** (`nonempty`{.Agda}) 在层化存在量化的意义下，某个索引是好的。见证是 `self`{.Agda}，证明是 `selfGood`{.Agda}。
 <!--ja-->
 **補題** (`nonempty`{.Agda}) 層化存在量化の意味で、ある添字は良い。証人は `self`{.Agda}、証明は `selfGood`{.Agda} である。
 <!--/-->
@@ -221,7 +221,7 @@ The search space and its order come from the chapter on cardinals. The module `L
 <!--en-->
 **Lemma** (`least`{.Agda}) A good index that is least for the order `w`{.Agda} exists, in the sheaf existential. Least means that it is good and no good index is below it. The theorem `leastExistsˢ`{.Agda} gives this from three inputs: a small presentation of the search space, small copies of the predicate, and the nonempty collection of good indices. The search space `⟪ T ⟫`{.Agda} is itself small, presented by `idEquiv`{.Agda}.
 <!--zh-->
-**引理** (`least`{.Agda}) 在层化存在量化的意义下，存在一个对序 `w`{.Agda} 最小的好指标。最小的意思是它是好的，并且没有好指标在它之下。定理 `leastExistsˢ`{.Agda} 由三项输入给出这一结论：搜索空间的小呈现、谓词的小副本，以及好指标的非空集合。搜索空间 `⟪ T ⟫`{.Agda} 本身就是小的，由 `idEquiv`{.Agda} 呈现。
+**引理** (`least`{.Agda}) 在层化存在量化的意义下，存在一个对序 `w`{.Agda} 最小的好索引。最小的意思是它是好的，并且没有好索引在它之下。定理 `leastExistsˢ`{.Agda} 由三项输入给出这一结论：搜索空间的小呈现、谓词的小副本，以及好索引的非空集合。搜索空间 `⟪ T ⟫`{.Agda} 本身就是小的，由 `idEquiv`{.Agda} 呈现。
 <!--ja-->
 **補題** (`least`{.Agda}) 層化存在量化の意味で、順序 `w`{.Agda} に関して最小の良い添字が存在する。最小とは、良く、かつそれより下に良い添字がないことである。定理 `leastExistsˢ`{.Agda} は三つの入力からこれを与える。探索空間の小さな提示、述語の小さな複製、良い添字の空でない集まりである。探索空間 `⟪ T ⟫`{.Agda} はそれ自身小さく、`idEquiv`{.Agda} で提示される。
 <!--/-->
@@ -236,7 +236,7 @@ The search space and its order come from the chapter on cardinals. The module `L
 <!--en-->
 The remaining inputs are the small copies `goodCopy`{.Agda} and the proof `nonempty`{.Agda}. With the copies, the question asked at each index, whether a smaller index is good, has a small copy, and the search decides it by the free excluded middle for such propositions.
 <!--zh-->
-其余的输入是小副本 `goodCopy`{.Agda} 与证明 `nonempty`{.Agda}。有了这些副本，搜索在每个指标处所问的「是否有更小的好指标」就有小副本，于是搜索用对这类命题免费的排中律判定它。
+其余的输入是小副本 `goodCopy`{.Agda} 与证明 `nonempty`{.Agda}。有了这些副本，搜索在每个索引处所问的「是否有更小的好索引」就有小副本，于是搜索用对这类命题免费的排中律判定它。
 <!--ja-->
 残りの入力は小さな複製 `goodCopy`{.Agda} と証明 `nonempty`{.Agda} である。複製があれば、各添字で問われる「より小さい良い添字があるか」という問いは小さな複製をもち、探索はそのような命題についての無償の排中律でそれを判定する。
 <!--/-->
@@ -248,7 +248,7 @@ The remaining inputs are the small copies `goodCopy`{.Agda} and the proof `nonem
 <!--en-->
 Now fix an index `m`{.Agda} and a proof `lm`{.Agda} that it is least among the good indices. The submodule `At`{.Agda} derives the properties of the ordinal `μ`{.Agda} that `m`{.Agda} names. It shows that `μ`{.Agda} is an ordinal, that `α`{.Agda} injects into `μ`{.Agda}, that `μ`{.Agda} is a cardinal, and that `μ`{.Agda} is contained in `α`{.Agda} with an injection back.
 <!--zh-->
-现在固定一个指标 `m`{.Agda} 和它在好指标中最小的证明 `lm`{.Agda}。子模块 `At`{.Agda} 推出 `m`{.Agda} 所命名的序数 `μ`{.Agda} 的各条性质：`μ`{.Agda} 是序数，`α`{.Agda} 单射到 `μ`{.Agda} 中，`μ`{.Agda} 是基数，并且 `μ`{.Agda} 包含于 `α`{.Agda}，还有一个单射回去。
+现在固定一个索引 `m`{.Agda} 和它在好索引中最小的证明 `lm`{.Agda}。子模块 `At`{.Agda} 推出 `m`{.Agda} 所命名的序数 `μ`{.Agda} 的各条性质：`μ`{.Agda} 是序数，`α`{.Agda} 单射到 `μ`{.Agda} 中，`μ`{.Agda} 是基数，并且 `μ`{.Agda} 包含于 `α`{.Agda}，还有一个单射回去。
 <!--ja-->
 ここで、添字 `m`{.Agda} と、それが良い添字の中で最小であることの証明 `lm`{.Agda} を固定する。部分モジュール `At`{.Agda} は、`m`{.Agda} が名指す順序数 `μ`{.Agda} の性質を導く。`μ`{.Agda} が順序数であること、`α`{.Agda} が `μ`{.Agda} へ単射すること、`μ`{.Agda} が基数であること、そして `μ`{.Agda} が `α`{.Agda} に含まれ、逆向きの単射もあることを示す。
 <!--/-->
@@ -316,7 +316,7 @@ Now fix an index `m`{.Agda} and a proof `lm`{.Agda} that it is least among the g
 <!--en-->
 **Lemma** (`cardμ`{.Agda}) The ordinal `μ`{.Agda} is a cardinal. Let `δ`{.Agda} be a member of `μ`{.Agda} and suppose `μ`{.Agda} injects into `δ`{.Agda}. We shall show that the index of `δ`{.Agda} is good and below `m`{.Agda}, which the leastness of `m`{.Agda}, the second component of `lm`{.Agda}, forbids. First, `δ`{.Agda} is a member of `T`{.Agda}, because `T`{.Agda} is an ordinal and so transitive.
 <!--zh-->
-**引理** (`cardμ`{.Agda}) 序数 `μ`{.Agda} 是基数。设 `δ`{.Agda} 是 `μ`{.Agda} 的成员，并设 `μ`{.Agda} 单射到 `δ`{.Agda} 中。我们要证明 `δ`{.Agda} 的指标是好的，并且在 `m`{.Agda} 之下，而这是 `m`{.Agda} 的最小性，即 `lm`{.Agda} 的第二分量，所禁止的。首先，`δ`{.Agda} 是 `T`{.Agda} 的成员，因为 `T`{.Agda} 是序数，从而是传递的。
+**引理** (`cardμ`{.Agda}) 序数 `μ`{.Agda} 是基数。设 `δ`{.Agda} 是 `μ`{.Agda} 的成员，并设 `μ`{.Agda} 单射到 `δ`{.Agda} 中。我们要证明 `δ`{.Agda} 的索引是好的，并且在 `m`{.Agda} 之下，而这是 `m`{.Agda} 的最小性，即 `lm`{.Agda} 的第二分量，所禁止的。首先，`δ`{.Agda} 是 `T`{.Agda} 的成员，因为 `T`{.Agda} 是序数，从而是传递的。
 <!--ja-->
 **補題** (`cardμ`{.Agda}) 順序数 `μ`{.Agda} は基数である。`δ`{.Agda} を `μ`{.Agda} の要素とし、`μ`{.Agda} が `δ`{.Agda} へ単射すると仮定する。`δ`{.Agda} の添字が良く、かつ `m`{.Agda} より下にあることを示す。これは `m`{.Agda} の最小性、すなわち `lm`{.Agda} の第二成分が禁じることである。まず、`T`{.Agda} は順序数で推移的なので、`δ`{.Agda} は `T`{.Agda} の要素である。
 <!--/-->
@@ -332,7 +332,7 @@ Now fix an index `m`{.Agda} and a proof `lm`{.Agda} that it is least among the g
 <!--en-->
 Since `δ`{.Agda} is a member of `T`{.Agda}, it has an index `b`{.Agda}, found in the fibre of the presentation by `∈-asFiber`{.Agda}, with the equation `bδ`{.Agda} between the member that `b`{.Agda} names and `δ`{.Agda}.
 <!--zh-->
-因为 `δ`{.Agda} 是 `T`{.Agda} 的成员，它有一个指标 `b`{.Agda}，由 `∈-asFiber`{.Agda} 在呈现的纤维中找到，并带有等式 `bδ`{.Agda}，说明 `b`{.Agda} 所命名的成员就是 `δ`{.Agda}。
+因为 `δ`{.Agda} 是 `T`{.Agda} 的成员，它有一个索引 `b`{.Agda}，由 `∈-asFiber`{.Agda} 在呈现的纤维中找到，并带有等式 `bδ`{.Agda}，说明 `b`{.Agda} 所命名的成员就是 `δ`{.Agda}。
 <!--ja-->
 `δ`{.Agda} は `T`{.Agda} の要素なので、提示のファイバーに `∈-asFiber`{.Agda} で見つかる添字 `b`{.Agda} をもち、`b`{.Agda} が名指す要素が `δ`{.Agda} であることを述べる等式 `bδ`{.Agda} が付く。
 <!--/-->
@@ -347,7 +347,7 @@ Since `δ`{.Agda} is a member of `T`{.Agda}, it has an index `b`{.Agda}, found i
 <!--en-->
 The index `b`{.Agda} is good. The element `upL b`{.Agda} equals `δ`{.Agda}, because their underlying sets agree and constructibility is a proposition. The composite of `α↪μ`{.Agda} and `μ↪δ`{.Agda} is a coded injection of `α`{.Agda} into `δ`{.Agda}, by `injl-trans`{.Agda}, and we transport it along that equation.
 <!--zh-->
-指标 `b`{.Agda} 是好的。元素 `upL b`{.Agda} 等于 `δ`{.Agda}，因为它们的底层集合一致，而可构造性是命题。`α↪μ`{.Agda} 与 `μ↪δ`{.Agda} 的复合，由 `injl-trans`{.Agda}，是 `α`{.Agda} 到 `δ`{.Agda} 的编码单射，我们再沿这个等式传输它。
+索引 `b`{.Agda} 是好的。元素 `upL b`{.Agda} 等于 `δ`{.Agda}，因为它们的底层集合一致，而可构造性是命题。`α↪μ`{.Agda} 与 `μ↪δ`{.Agda} 的复合，由 `injl-trans`{.Agda}，是 `α`{.Agda} 到 `δ`{.Agda} 的编码单射，我们再沿这个等式传输它。
 <!--ja-->
 添字 `b`{.Agda} は良い。`upL b`{.Agda} は `δ`{.Agda} に等しい。基礎となる集合が一致し、構成可能性が命題だからである。`α↪μ`{.Agda} と `μ↪δ`{.Agda} の合成は、`injl-trans`{.Agda} により `α`{.Agda} から `δ`{.Agda} への符号化された単射であり、それをこの等式に沿って輸送する。
 <!--/-->
@@ -362,7 +362,7 @@ The index `b`{.Agda} is good. The element `upL b`{.Agda} equals `δ`{.Agda}, bec
 <!--en-->
 The index `b`{.Agda} is below `m`{.Agda}. By `w-lt`{.Agda}, being below `m`{.Agda} in the order `w`{.Agda} is the same type as membership of the named sets, and `δ`{.Agda} is a member of `μ`{.Agda}. Hence `lm`{.Agda} refutes the situation, and `μ`{.Agda} admits no injection into any of its members.
 <!--zh-->
-指标 `b`{.Agda} 在 `m`{.Agda} 之下。由 `w-lt`{.Agda}，在序 `w`{.Agda} 中位于 `m`{.Agda} 之下与所命名集合的成员关系是同一个类型，而 `δ`{.Agda} 是 `μ`{.Agda} 的成员。于是 `lm`{.Agda} 否定了这种情形，`μ`{.Agda} 不单射到它的任何成员中。
+索引 `b`{.Agda} 在 `m`{.Agda} 之下。由 `w-lt`{.Agda}，在序 `w`{.Agda} 中位于 `m`{.Agda} 之下与所命名集合的成员关系是同一个类型，而 `δ`{.Agda} 是 `μ`{.Agda} 的成员。于是 `lm`{.Agda} 否定了这种情形，`μ`{.Agda} 不单射到它的任何成员中。
 <!--ja-->
 添字 `b`{.Agda} は `m`{.Agda} より下にある。`w-lt`{.Agda} により、順序 `w`{.Agda} で `m`{.Agda} より下にあることは、名指された集合の帰属と同じ型であり、`δ`{.Agda} は `μ`{.Agda} の要素である。したがって `lm`{.Agda} がこの状況を反駁し、`μ`{.Agda} はその要素のどれにも単射しない。
 <!--/-->
@@ -401,7 +401,7 @@ If `μ`{.Agda} and `α`{.Agda} are equal, the membership of `z`{.Agda} transport
 <!--en-->
 The third possibility, `α`{.Agda} belonging to `μ`{.Agda}, cannot occur. The index `self`{.Agda} of `α`{.Agda} is good by `selfGood`{.Agda}, and it is below `m`{.Agda}, because `w-lt`{.Agda} turns the membership of `α`{.Agda} in `μ`{.Agda} into the comparison of indices. This contradicts the leastness of `m`{.Agda}, and `⊥₀-rec`{.Agda} concludes anything.
 <!--zh-->
-第三种可能，即 `α`{.Agda} 属于 `μ`{.Agda}，不会发生。`α`{.Agda} 的指标 `self`{.Agda} 由 `selfGood`{.Agda} 是好的，而且它在 `m`{.Agda} 之下，因为 `w-lt`{.Agda} 把 `α`{.Agda} 属于 `μ`{.Agda} 变成指标的比较。这与 `m`{.Agda} 的最小性矛盾，`⊥₀-rec`{.Agda} 由此得出任何结论。
+第三种可能，即 `α`{.Agda} 属于 `μ`{.Agda}，不会发生。`α`{.Agda} 的索引 `self`{.Agda} 由 `selfGood`{.Agda} 是好的，而且它在 `m`{.Agda} 之下，因为 `w-lt`{.Agda} 把 `α`{.Agda} 属于 `μ`{.Agda} 变成索引的比较。这与 `m`{.Agda} 的最小性矛盾，`⊥₀-rec`{.Agda} 由此得出任何结论。
 <!--ja-->
 三番目の可能性、つまり `α`{.Agda} が `μ`{.Agda} に属する場合は起こらない。`α`{.Agda} の添字 `self`{.Agda} は `selfGood`{.Agda} により良く、`w-lt`{.Agda} が `α`{.Agda} の `μ`{.Agda} への帰属を添字の比較に変えるので、`m`{.Agda} より下にある。これは `m`{.Agda} の最小性に矛盾し、`⊥₀-rec`{.Agda} は任意の結論を導く。
 <!--/-->
@@ -475,7 +475,7 @@ The last two conjuncts are the coded injections in both directions: `InjL α μ`
 <!--en-->
 **Proof** The least good index exists only as a sheaf existential. The goal is again a sheaf existential, so `bind♯`{.Agda} opens `least`{.Agda} and gives a least index `ml`{.Agda} with its proof. We open the submodule `At`{.Agda} at it, which supplies `μ`{.Agda} and its properties.
 <!--zh-->
-**证明** 最小的好指标只是作为层化存在量化存在的。目标同样是层化存在量化，所以 `bind♯`{.Agda} 打开 `least`{.Agda}，给出最小指标 `ml`{.Agda} 及其证明。我们在它处打开子模块 `At`{.Agda}，它提供 `μ`{.Agda} 和它的各条性质。
+**证明** 最小的好索引只是作为层化存在量化存在的。目标同样是层化存在量化，所以 `bind♯`{.Agda} 打开 `least`{.Agda}，给出最小索引 `ml`{.Agda} 及其证明。我们在它处打开子模块 `At`{.Agda}，它提供 `μ`{.Agda} 和它的各条性质。
 <!--ja-->
 **証明** 最小の良い添字は、層化存在量化としてだけ存在する。ゴールもまた層化存在量化なので、`bind♯`{.Agda} が `least`{.Agda} を開き、最小の添字 `ml`{.Agda} とその証明を与える。そこで部分モジュール `At`{.Agda} を開くと、`μ`{.Agda} とその性質が得られる。
 <!--/-->
@@ -489,7 +489,7 @@ cardOf α oα =
 <!--en-->
 The comparison of `μ`{.Agda} with `α`{.Agda} is also only a sheaf existential, by `ord-tri`{.Agda}, so `bind♯`{.Agda} opens it again and gives a case `t`{.Agda} of `Tri`{.Agda}. With it, `μ⊆α t`{.Agda} and `μ↪α t`{.Agda} are defined, and the five properties are assembled. Thus the representative of every ordinal exists, with no choice of least index made outside the sheaf existential.
 <!--zh-->
-`μ`{.Agda} 与 `α`{.Agda} 的比较同样只是层化存在量化，由 `ord-tri`{.Agda}，所以 `bind♯`{.Agda} 再次打开它，给出 `Tri`{.Agda} 的一个情形 `t`{.Agda}。有了它，就定义了 `μ⊆α t`{.Agda} 与 `μ↪α t`{.Agda}，五条性质随之装配完成。于是每个序数的代表都存在，而没有在层化存在量化之外选取最小指标。
+`μ`{.Agda} 与 `α`{.Agda} 的比较同样只是层化存在量化，由 `ord-tri`{.Agda}，所以 `bind♯`{.Agda} 再次打开它，给出 `Tri`{.Agda} 的一个情形 `t`{.Agda}。有了它，就定义了 `μ⊆α t`{.Agda} 与 `μ↪α t`{.Agda}，五条性质随之装配完成。于是每个序数的代表都存在，而没有在层化存在量化之外选取最小索引。
 <!--ja-->
 `μ`{.Agda} と `α`{.Agda} の比較もまた、`ord-tri`{.Agda} により層化存在量化にすぎないので、`bind♯`{.Agda} がそれをもう一度開き、`Tri`{.Agda} の一つの場合 `t`{.Agda} を与える。それによって `μ⊆α t`{.Agda} と `μ↪α t`{.Agda} が定義され、五つの性質が組み立てられる。こうして、層化存在量化の外で最小の添字を選ぶことなく、各順序数の代表が存在する。
 <!--/-->
@@ -507,7 +507,7 @@ The chapter showed that every ordinal of `L` has a cardinal representative. The 
 <!--zh-->
 ## 小结
 
-本章证明了 `L` 的每个序数都有基数代表。模块 `Search`{.Agda} 取序数的后继的指标所成的小类型，用 `Good`{.Agda} 定义何时指标是好的，并在 `nonempty`{.Agda} 中证明某个指标是好的。定理 `least`{.Agda} 找到最小的好指标，它经由小副本 `goodCopy`{.Agda} 判定它的问题，这些副本由描述原理之下的稳定命题降级提供；这是对 `ds`{.Agda} 的唯一一次直接使用。子模块 `At`{.Agda} 证明了最小指标所命名的序数是序数 (`oμ`{.Agda})，原序数单射到它之中 (`α↪μ`{.Agda})，它是基数 (`cardμ`{.Agda})，并且它包含于原序数，还有单射回去 (`μ⊆α`{.Agda}、`μ↪α`{.Agda})。最后 `cardOf`{.Agda} 在层化存在量化之下装配这些事实。因此每个序数总有基数代表，它取为该序数能够单射到的最小序数。
+本章证明了 `L` 的每个序数都有基数代表。模块 `Search`{.Agda} 取序数的后继的索引所成的小类型，用 `Good`{.Agda} 定义何时索引是好的，并在 `nonempty`{.Agda} 中证明某个索引是好的。定理 `least`{.Agda} 找到最小的好索引，它经由小副本 `goodCopy`{.Agda} 判定它的问题，这些副本由描述原理之下的稳定命题降级提供；这是对 `ds`{.Agda} 的唯一一次直接使用。子模块 `At`{.Agda} 证明了最小索引所命名的序数是序数 (`oμ`{.Agda})，原序数单射到它之中 (`α↪μ`{.Agda})，它是基数 (`cardμ`{.Agda})，并且它包含于原序数，还有单射回去 (`μ⊆α`{.Agda}、`μ↪α`{.Agda})。最后 `cardOf`{.Agda} 在层化存在量化之下装配这些事实。因此每个序数总有基数代表，它取为该序数能够单射到的最小序数。
 <!--ja-->
 ## まとめ
 

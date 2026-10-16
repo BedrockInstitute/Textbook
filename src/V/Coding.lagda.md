@@ -107,38 +107,25 @@ If `n`{.Agda} is a successor, `<-split`{.Agda} splits the hypothesis `m < suc n`
 ```
 
 <!--en-->
-**Lemma** (`#-inj`{.Agda}) For natural numbers `m`{.Agda} and `n`{.Agda}, a path `# m ≡ # n`{.Agda} gives `m ≡ n`{.Agda}.
+**Lemma** (`#-inj`{.Agda}) For natural numbers `m`{.Agda} and `n`{.Agda}, a path `# m ≡ # n`{.Agda} gives `m ≡ n`{.Agda}. The numbers are implicit arguments, the form in which `FOL.Coding`{.Agda} takes the injectivity of its map from the natural numbers.
 
 **Proof** Compare `m`{.Agda} and `n`{.Agda} by trichotomy. If `m ≡ n`{.Agda}, that is the goal. If `m < n`{.Agda}, `#mono`{.Agda} gives `# m ∈ᵗ # n`{.Agda}, and transport along the hypothesis `#m≡#n`{.Agda} gives `# n ∈ᵗ # n`{.Agda}. This is refuted by `∈-irrefl`{.Agda}, and `⊥₀-rec`{.Agda} closes the goal. The case `n < m`{.Agda} is symmetric, with the reversed hypothesis. Thus equal [numerals]{.term-ref #numeral} have equal numbers.
 <!--zh-->
-**引理** (`#-inj`{.Agda}) 给定自然数 `m`{.Agda} 与 `n`{.Agda}，路径 `# m ≡ # n`{.Agda} 给出 `m ≡ n`{.Agda}。
+**引理** (`#-inj`{.Agda}) 给定自然数 `m`{.Agda} 与 `n`{.Agda}，路径 `# m ≡ # n`{.Agda} 给出 `m ≡ n`{.Agda}。两个数是隐式参数；`FOL.Coding`{.Agda} 正是以这种形式接收其自然数映射的单射性。
 
 **证明** 用三分律比较 `m`{.Agda} 与 `n`{.Agda}。若 `m ≡ n`{.Agda}，这就是目标。若 `m < n`{.Agda}，`#mono`{.Agda} 给出 `# m ∈ᵗ # n`{.Agda}，沿假设 `#m≡#n`{.Agda} 传输得到 `# n ∈ᵗ # n`{.Agda}。它被 `∈-irrefl`{.Agda} 反驳，`⊥₀-rec`{.Agda} 了结目标。情形 `n < m`{.Agda} 对称，只需把假设反转。因此相等的[数码]{.term-ref #numeral}有相等的数。
 <!--ja-->
-**補題** (`#-inj`{.Agda}) 自然数 `m`{.Agda} と `n`{.Agda} に対し、パス `# m ≡ # n`{.Agda} から `m ≡ n`{.Agda} が得られる。
+**補題** (`#-inj`{.Agda}) 自然数 `m`{.Agda} と `n`{.Agda} に対し、パス `# m ≡ # n`{.Agda} から `m ≡ n`{.Agda} が得られる。二つの数は暗黙引数である。`FOL.Coding`{.Agda} は自然数からの写像の単射性をこの形で受け取る。
 
 **証明** `m`{.Agda} と `n`{.Agda} を三分律で比べる。`m ≡ n`{.Agda} なら、それがゴールである。`m < n`{.Agda} なら、`#mono`{.Agda} が `# m ∈ᵗ # n`{.Agda} を与え、仮定 `#m≡#n`{.Agda} に沿って輸送すると `# n ∈ᵗ # n`{.Agda} となる。これは `∈-irrefl`{.Agda} によって反駁され、`⊥₀-rec`{.Agda} がゴールを閉じる。`n < m`{.Agda} の場合は、仮定を反転すれば対称である。したがって等しい[数項]{.term-ref #numeral}の数は等しい。
 <!--/-->
 
 ```agda
-#-inj : (m n : ℕ) → # m ≡ # n → m ≡ n
-#-inj m n #m≡#n with m ≟ n
+#-inj : {m n : ℕ} → # m ≡ # n → m ≡ n
+#-inj {m} {n} #m≡#n with m ≟ n
 ... | eq m≡n = m≡n
 ... | lt m<n = ⊥₀-rec (∈-irrefl (# n) (subst (_∈ᵗ # n) #m≡#n (#mono m n m<n)))
 ... | gt n<m = ⊥₀-rec (∈-irrefl (# m) (subst (_∈ᵗ # m) (sym #m≡#n) (#mono n m n<m)))
-```
-
-<!--en-->
-**Lemma** (`#-inj′`{.Agda}) The same statement with `m`{.Agda} and `n`{.Agda} implicit, the form in which `FOL.Coding`{.Agda} takes the injectivity of its map from the natural numbers.
-<!--zh-->
-**引理** (`#-inj′`{.Agda}) 同一陈述，只是 `m`{.Agda} 与 `n`{.Agda} 为隐式参数；`FOL.Coding`{.Agda} 正是以这种形式接收其自然数映射的单射性。
-<!--ja-->
-**補題** (`#-inj′`{.Agda}) `m`{.Agda} と `n`{.Agda} を暗黙引数にした同じ主張である。`FOL.Coding`{.Agda} は自然数からの写像の単射性をこの形で受け取る。
-<!--/-->
-
-```agda
-#-inj′ : ∀ {m n} → # m ≡ # n → m ≡ n
-#-inj′ {m} {n} = #-inj m n
 ```
 
 <!--en-->
@@ -278,16 +265,16 @@ The singleton `⁅ a ⁆s`{.Agda} is the first entry of `pr a b`{.Agda} (`inl∈
 ```
 
 <!--en-->
-The second entries are harder, because they are read off unordered pairs. We first treat the degenerate case in the helper `d≡b-from-K`{.Agda}: if `a ≡ b`{.Agda}, then `d ≡ b`{.Agda}. Here we use the second member of `pr c d`{.Agda}. The unordered pair `⁅ c , d ⁆`{.Agda} belongs to `pr c d`{.Agda}, hence to `pr a b`{.Agda} along the reversed `p`{.Agda}, so it equals `⁅ a ⁆s`{.Agda} or `⁅ a , b ⁆`{.Agda}. If it equals `⁅ a ⁆s`{.Agda}, `singl≡pair`{.Agda} gives `d ≡ a`{.Agda}, and `a ≡ b`{.Agda} finishes.
+The second entries are harder, because they are read off unordered pairs. We first treat the degenerate case: the helper `degenerate`{.Agda} shows that if `a ≡ b`{.Agda}, then `d ≡ b`{.Agda}. Here we use the second member of `pr c d`{.Agda}. The unordered pair `⁅ c , d ⁆`{.Agda} belongs to `pr c d`{.Agda}, hence to `pr a b`{.Agda} along the reversed `p`{.Agda}, so it equals `⁅ a ⁆s`{.Agda} or `⁅ a , b ⁆`{.Agda}. If it equals `⁅ a ⁆s`{.Agda}, `singl≡pair`{.Agda} gives `d ≡ a`{.Agda}, and `a ≡ b`{.Agda} finishes.
 <!--zh-->
-第二项更难，因为它们要从无序对读出。我们先在辅助定义 `d≡b-from-K`{.Agda} 中处理退化情形：若 `a ≡ b`{.Agda}，则 `d ≡ b`{.Agda}。这里用到 `pr c d`{.Agda} 的第二个元素。无序对 `⁅ c , d ⁆`{.Agda} 属于 `pr c d`{.Agda}，沿反转的 `p`{.Agda} 属于 `pr a b`{.Agda}，所以它等于 `⁅ a ⁆s`{.Agda} 或 `⁅ a , b ⁆`{.Agda}。若它等于 `⁅ a ⁆s`{.Agda}，`singl≡pair`{.Agda} 给出 `d ≡ a`{.Agda}，再接上 `a ≡ b`{.Agda} 即得。
+第二项更难，因为它们要从无序对读出。我们先处理退化情形：辅助定义 `degenerate`{.Agda} 证明，若 `a ≡ b`{.Agda}，则 `d ≡ b`{.Agda}。这里用到 `pr c d`{.Agda} 的第二个元素。无序对 `⁅ c , d ⁆`{.Agda} 属于 `pr c d`{.Agda}，沿反转的 `p`{.Agda} 属于 `pr a b`{.Agda}，所以它等于 `⁅ a ⁆s`{.Agda} 或 `⁅ a , b ⁆`{.Agda}。若它等于 `⁅ a ⁆s`{.Agda}，`singl≡pair`{.Agda} 给出 `d ≡ a`{.Agda}，再接上 `a ≡ b`{.Agda} 即得。
 <!--ja-->
-第二項は非順序対から読み取るので、より難しい。まず補助定義 `d≡b-from-K`{.Agda} で退化した場合を扱う。`a ≡ b`{.Agda} ならば `d ≡ b`{.Agda} である。ここでは `pr c d`{.Agda} の第二の要素を使う。非順序対 `⁅ c , d ⁆`{.Agda} は `pr c d`{.Agda} に属し、反転した `p`{.Agda} に沿って `pr a b`{.Agda} に属するので、`⁅ a ⁆s`{.Agda} または `⁅ a , b ⁆`{.Agda} に等しい。`⁅ a ⁆s`{.Agda} に等しければ、`singl≡pair`{.Agda} が `d ≡ a`{.Agda} を与え、`a ≡ b`{.Agda} をつなげば結論が出る。
+第二項は非順序対から読み取るので、より難しい。まず退化した場合を扱う。補助定義 `degenerate`{.Agda} は、`a ≡ b`{.Agda} ならば `d ≡ b`{.Agda} であることを示す。ここでは `pr c d`{.Agda} の第二の要素を使う。非順序対 `⁅ c , d ⁆`{.Agda} は `pr c d`{.Agda} に属し、反転した `p`{.Agda} に沿って `pr a b`{.Agda} に属するので、`⁅ a ⁆s`{.Agda} または `⁅ a , b ⁆`{.Agda} に等しい。`⁅ a ⁆s`{.Agda} に等しければ、`singl≡pair`{.Agda} が `d ≡ a`{.Agda} を与え、`a ≡ b`{.Agda} をつなげば結論が出る。
 <!--/-->
 
 ```agda
-  d≡b-from-K : a ≡ b → d ≡ b
-  d≡b-from-K a≡b = rec♯ (Path♯ d b) (nullPath d b)
+  degenerate : a ≡ b → d ≡ b
+  degenerate a≡b = rec♯ (Path♯ d b) (nullPath d b)
     (⊎-rec
       (λ e → singl≡pair (sym e) .snd ∙ a≡b)
 ```
@@ -330,7 +317,7 @@ For `b ≡ d`{.Agda}, the unordered pair `⁅ a , b ⁆`{.Agda} belongs to `pr a
   b≡d : b ≡ d
   b≡d = rec♯ (Path♯ b d) (nullPath b d)
     (⊎-rec
-      (λ e → sym (d≡b-from-K (a≡c ∙ sym (singl≡pair (sym e) .snd))))
+      (λ e → sym (degenerate (a≡c ∙ sym (singl≡pair (sym e) .snd))))
 ```
 
 <!--en-->
@@ -343,7 +330,7 @@ If it equals `⁅ c , d ⁆`{.Agda}, then `b`{.Agda} belongs to `⁅ c , d ⁆`{
 
 ```agda
       (λ e → rec♯ (Path♯ b d) (nullPath b d)
-        (⊎-rec (λ b≡c → sym (d≡b-from-K (a≡c ∙ sym b≡c))) (λ b≡d → b≡d))
+        (⊎-rec (λ b≡c → sym (degenerate (a≡c ∙ sym b≡c))) (λ b≡d → b≡d))
         (pair→ (subst (b ∈ᵗ_) e (inr∈⁅,⁆ {a = a} refl)))))
 ```
 
@@ -364,35 +351,35 @@ The split itself is `pair→`{.Agda} applied to the membership of `⁅ a , b ⁆
 
 The generic construction takes a structure, a pairing with its injectivity, and a map from the natural numbers with its injectivity. Of the structure it uses only the carrier, so the structure `𝒮̃ᵥ`{.Agda} with carrier `V♯`{.Agda} serves.
 
-**Construction** (`VCode`{.Agda}) The coding of the cumulative hierarchy is the instance of `FOL.Coding`{.Agda} at `𝒮̃ᵥ`{.Agda}, `pr`{.Agda} with `pr-inj`{.Agda}, and `#_`{.Agda} with `#-inj′`{.Agda}. It codes the terms and formulas whose constant names are elements of `V♯`{.Agda} as elements of `V♯`{.Agda}, and distinct formulas over the same context receive distinct codes.
+**Construction** (`VCode`{.Agda}) The coding of the cumulative hierarchy is the instance of `FOL.Coding`{.Agda} at `𝒮̃ᵥ`{.Agda}, `pr`{.Agda} with `pr-inj`{.Agda}, and `#_`{.Agda} with `#-inj`{.Agda}. It codes the terms and formulas whose constant names are elements of `V♯`{.Agda} as elements of `V♯`{.Agda}, and distinct formulas over the same context receive distinct codes.
 <!--zh-->
 ## 编码
 
 通用构造接收一个结构、一个配对及其单射性，以及一个从自然数出发的映射及其单射性。它只用到结构的载体，所以载体为 `V♯`{.Agda} 的结构 `𝒮̃ᵥ`{.Agda} 即可。
 
-**构造** (`VCode`{.Agda}) 累积层级的编码，是 `FOL.Coding`{.Agda} 在 `𝒮̃ᵥ`{.Agda}、`pr`{.Agda} 及 `pr-inj`{.Agda}、`#_`{.Agda} 及 `#-inj′`{.Agda} 上的实例。它把常元名为 `V♯`{.Agda} 中元素的词项与公式编码为 `V♯`{.Agda} 的元素，同一语境下不同的公式得到不同的码。
+**构造** (`VCode`{.Agda}) 累积层级的编码，是 `FOL.Coding`{.Agda} 在 `𝒮̃ᵥ`{.Agda}、`pr`{.Agda} 及 `pr-inj`{.Agda}、`#_`{.Agda} 及 `#-inj`{.Agda} 上的实例。它把常元名为 `V♯`{.Agda} 中元素的词项与公式编码为 `V♯`{.Agda} 的元素，同一语境下不同的公式得到不同的码。
 <!--ja-->
 ## 符号化
 
 一般的な構成は、構造、対の操作とその単射性、自然数からの写像とその単射性を受け取る。構造については台しか使わないので、台が `V♯`{.Agda} である構造 `𝒮̃ᵥ`{.Agda} で足りる。
 
-**構成** (`VCode`{.Agda}) 累積階層の符号化は、`𝒮̃ᵥ`{.Agda}、`pr`{.Agda} と `pr-inj`{.Agda}、`#_`{.Agda} と `#-inj′`{.Agda} における `FOL.Coding`{.Agda} の実例である。これは定数名が `V♯`{.Agda} の元である項と論理式を `V♯`{.Agda} の元として符号化し、同じ文脈の異なる論理式には異なる符号を与える。
+**構成** (`VCode`{.Agda}) 累積階層の符号化は、`𝒮̃ᵥ`{.Agda}、`pr`{.Agda} と `pr-inj`{.Agda}、`#_`{.Agda} と `#-inj`{.Agda} における `FOL.Coding`{.Agda} の実例である。これは定数名が `V♯`{.Agda} の元である項と論理式を `V♯`{.Agda} の元として符号化し、同じ文脈の異なる論理式には異なる符号を与える。
 <!--/-->
 
 ```agda
-module VCode = FOL.Coding {ℓ} 𝒮̃ᵥ pr pr-inj #_ #-inj′
+module VCode = FOL.Coding {ℓ} 𝒮̃ᵥ pr pr-inj #_ #-inj
 ```
 
 <!--en-->
 ## Recap
 
-The [numerals]{.term-ref #numeral} are injective (`#-inj`{.Agda}, and `#-inj′`{.Agda} with implicit arguments): a smaller [numeral]{.term-ref #numeral} belongs to a larger one (`#mono`{.Agda}), and no set belongs to itself. The Kuratowski pair `pr`{.Agda} is injective (`pr-inj`{.Agda}), by what membership and equality say about singletons and unordered pairs (`singl-inj`{.Agda}, `singl≡pair`{.Agda}) and a separate treatment of the degenerate case `a ≡ b`{.Agda}. Its proof splits the disjunctions of `pair→`{.Agda} with `rec♯`{.Agda}, which is possible because every goal is a path in `V♯`{.Agda}. Thus the cumulative hierarchy supplies the two injective operations that the generic coding needs. With them, `VCode`{.Agda} codes terms and formulas as elements of `V♯`{.Agda}, and distinct formulas receive distinct codes. The next chapter turns to the ordinals of the hierarchy.
+The [numerals]{.term-ref #numeral} are injective (`#-inj`{.Agda}): a smaller [numeral]{.term-ref #numeral} belongs to a larger one (`#mono`{.Agda}), and no set belongs to itself. The Kuratowski pair `pr`{.Agda} is injective (`pr-inj`{.Agda}), by what membership and equality say about singletons and unordered pairs (`singl-inj`{.Agda}, `singl≡pair`{.Agda}) and a separate treatment of the degenerate case `a ≡ b`{.Agda}. Its proof splits the disjunctions of `pair→`{.Agda} with `rec♯`{.Agda}, which is possible because every goal is a path in `V♯`{.Agda}. Thus the cumulative hierarchy supplies the two injective operations that the generic coding needs. With them, `VCode`{.Agda} codes terms and formulas as elements of `V♯`{.Agda}, and distinct formulas receive distinct codes. The next chapter turns to the ordinals of the hierarchy.
 <!--zh-->
 ## 小结
 
-[数码]{.term-ref #numeral}是单射 (`#-inj`{.Agda}，以及参数隐式的 `#-inj′`{.Agda})：较小的[数码]{.term-ref #numeral}属于较大的[数码]{.term-ref #numeral} (`#mono`{.Agda})，而没有集合属于它自身。Kuratowski 有序对 `pr`{.Agda} 是单射 (`pr-inj`{.Agda})，这来自成员关系与相等关于单元素集和无序对的结论 (`singl-inj`{.Agda}、`singl≡pair`{.Agda})，以及对退化情形 `a ≡ b`{.Agda} 的单独处理。它的证明用 `rec♯`{.Agda} 分解 `pair→`{.Agda} 给出的析取；之所以可行，是因为每个目标都是 `V♯`{.Agda} 中的路径。因此累积层级提供了通用编码所需的两个单射操作。借助它们，`VCode`{.Agda} 把词项与公式编码为 `V♯`{.Agda} 的元素，不同的公式得到不同的码。下一章转向累积层级的序数。
+[数码]{.term-ref #numeral}是单射 (`#-inj`{.Agda})：较小的[数码]{.term-ref #numeral}属于较大的[数码]{.term-ref #numeral} (`#mono`{.Agda})，而没有集合属于它自身。Kuratowski 有序对 `pr`{.Agda} 是单射 (`pr-inj`{.Agda})，这来自成员关系与相等关于单元素集和无序对的结论 (`singl-inj`{.Agda}、`singl≡pair`{.Agda})，以及对退化情形 `a ≡ b`{.Agda} 的单独处理。它的证明用 `rec♯`{.Agda} 分解 `pair→`{.Agda} 给出的析取；之所以可行，是因为每个目标都是 `V♯`{.Agda} 中的路径。因此累积层级提供了通用编码所需的两个单射操作。借助它们，`VCode`{.Agda} 把词项与公式编码为 `V♯`{.Agda} 的元素，不同的公式得到不同的码。下一章转向累积层级的序数。
 <!--ja-->
 ## まとめ
 
-[数項]{.term-ref #numeral}は単射である (`#-inj`{.Agda}、および引数を暗黙にした `#-inj′`{.Agda})。小さい[数項]{.term-ref #numeral}は大きい[数項]{.term-ref #numeral}に属し (`#mono`{.Agda})、どの集合も自分自身には属さないからである。Kuratowski の順序対 `pr`{.Agda} は単射であり (`pr-inj`{.Agda})、それは帰属と等しさが一元集合と非順序対について述べること (`singl-inj`{.Agda}、`singl≡pair`{.Agda}) と、退化した場合 `a ≡ b`{.Agda} の別扱いによる。その証明は `pair→`{.Agda} が与える選言を `rec♯`{.Agda} で分解する。これができるのは、どのゴールも `V♯`{.Agda} のパスだからである。したがって累積階層は、一般的な符号化が必要とする二つの単射な操作を与える。それらにより `VCode`{.Agda} は項と論理式を `V♯`{.Agda} の元として符号化し、異なる論理式に異なる符号を与える。次章では累積階層の順序数を扱う。
+[数項]{.term-ref #numeral}は単射である (`#-inj`{.Agda})。小さい[数項]{.term-ref #numeral}は大きい[数項]{.term-ref #numeral}に属し (`#mono`{.Agda})、どの集合も自分自身には属さないからである。Kuratowski の順序対 `pr`{.Agda} は単射であり (`pr-inj`{.Agda})、それは帰属と等しさが一元集合と非順序対について述べること (`singl-inj`{.Agda}、`singl≡pair`{.Agda}) と、退化した場合 `a ≡ b`{.Agda} の別扱いによる。その証明は `pair→`{.Agda} が与える選言を `rec♯`{.Agda} で分解する。これができるのは、どのゴールも `V♯`{.Agda} のパスだからである。したがって累積階層は、一般的な符号化が必要とする二つの単射な操作を与える。それらにより `VCode`{.Agda} は項と論理式を `V♯`{.Agda} の元として符号化し、異なる論理式に異なる符号を与える。次章では累積階層の順序数を扱う。
 <!--/-->

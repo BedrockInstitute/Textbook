@@ -48,10 +48,11 @@ open import V.Hierarchy {ℓ}
   using ( V♯; _∈_; sett; 𝒮̃ᵥ; isSheafV♯; extensionality; ∈-small )
 open import V.Model {ℓ} using ( Δ₀-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫≃; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ω♯r using ( ∅; ⁅_⁆s; singl←; sucV; ω; separateˢ; separateˢ→; separateˢ← )
+open import V.Constructions {ℓ} Ω♯r
+  using ( ∅; ⁅_⁆s; singl←; sucV; ω; separateˢ; separateˢ→; separateˢ←; #∈ω )
 open import V.Collapse {ℓ} Ω♯r using ( module Collapse; isExt; isTrans )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅∈𝒟ₒ; Lset-suc )
-open import V.Ordinal {ℓ} Ω♯r using ( isTransV; IsOrd; mem-ord; ω-ord; #∈ω; ∅-ord )
+open import V.Ordinal {ℓ} Ω♯r using ( isTransV; IsOrd; mem-ord; ω-ord; ∅-ord )
 open import V.Rank {ℓ} Ω♯r using ( rank-fix )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Constructible {ℓ} Ω♯r
@@ -495,7 +496,7 @@ The evaluation of a single code follows the two constructors.
 <!--zh-->
 **定义** (`Hull`{.Agda}) 壳是 `V♯`{.Agda} 用码的取值族所呈现的集合：索引类型是 `Code`{.Agda}，索引 `c`{.Agda} 命名集合 `toSet (val c)`{.Agda}。不同的码可以有相同的值，呈现允许这一点。一个元素属于壳，当且仅当它在层化存在量化的意义下是某个码的值。
 <!--ja-->
-**定義** (`Hull`{.Agda}) 包は、`V♯`{.Agda} が符号の値の族で提示する集合である。添字の型は `Code`{.Agda} で、添字 `c`{.Agda} は集合 `toSet (val c)`{.Agda} を指す。異なる符号が同じ値をもってもよく、提示はそれを許す。要素が包に属するのは、層化存在量化の意味でそれがある符号の値であるとき、かつそのときに限る。
+**定義** (`Hull`{.Agda}) 包は、`V♯`{.Agda} が符号の値の族で提示する集合である。添字型は `Code`{.Agda} で、添字 `c`{.Agda} は集合 `toSet (val c)`{.Agda} を指す。異なる符号が同じ値をもってもよく、提示はそれを許す。要素が包に属するのは、層化存在量化の意味でそれがある符号の値であるとき、かつそのときに限る。
 <!--/-->
 
 ```agda

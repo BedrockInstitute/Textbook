@@ -21,7 +21,7 @@ The chapters on first-order logic say what a [structure]{.term-ref #structure} i
 - Is membership well-founded, so that statements about sets can be proved by induction and functions on sets defined by recursion?
 - A set lies one universe level above the types that index its members. Do its equality and membership nevertheless have small copies at the level of those types?
 
-We define `V♯`{.Agda} as a higher inductive type with its membership and its structure `𝒮̃ᵥ`{.Agda}, and eliminate out of it into propositions. We then prove extensionality and the well-foundedness of membership, and construct small copies of equality and membership. Finally we show that every set comes from a family and can be cut down by a small condition. The chapter uses no assumption. It is parameterized by the universe level `ℓ`{.Agda} of the index types; the sets themselves lie one level up.
+We define `V♯`{.Agda} as a higher inductive type with its membership and its structure `𝒮̃ᵥ`{.Agda}, and eliminate out of it into propositions. We then prove extensionality and the well-foundedness of membership, and construct small copies of equality and membership. Finally we show that every set comes from a family and can be cut down by a small condition. The chapter uses no assumption. It is parameterized by a universe level `ℓ`{.Agda}: the types that index the members of a set lie at this level, and the sets themselves one level up.
 <!--zh-->
 一阶逻辑的各章说明了什么是[结构]{.term-ref #structure}，以及公式在结构中怎样解读，但还没有给出元素表现得像集合的结构。集合论把集合看作由已有的集合构成，这称为迭代的集合观：给定以某个类型为索引的一族集合，把它们收集成一个集合。本章把这一描述变成集合的类型 `V♯`{.Agda}，即[累积层级]{.term-intro #cumulative-hierarchy}，简称[层级]{.term-intro #hierarchy}，并给出成员关系 `_∈_`{.Agda}。以下三个问题引导这一构造：
 
@@ -29,7 +29,7 @@ We define `V♯`{.Agda} as a higher inductive type with its membership and its s
 - 成员关系是否良基，从而可以对集合归纳地证明陈述、递归地定义函数？
 - 集合比索引其元素的类型高一个宇宙等级。它的相等与成员关系是否仍在这些类型的等级上有小副本？
 
-我们先把 `V♯`{.Agda} 定义为高阶归纳类型，给出它的成员关系与结构 `𝒮̃ᵥ`{.Agda}，并从它消去到命题；再证明外延性与成员关系的良基性，构造相等与成员关系的小副本；最后证明每个集合都来自某一族，并且可以按小条件缩小。本章不使用任何假设。本章以索引类型的宇宙等级 `ℓ`{.Agda} 为参数，集合本身位于高一级的等级。
+我们先把 `V♯`{.Agda} 定义为高阶归纳类型，给出它的成员关系与结构 `𝒮̃ᵥ`{.Agda}，并从它消去到命题；再证明外延性与成员关系的良基性，构造相等与成员关系的小副本；最后证明每个集合都来自某一族，并且可以按小条件缩小。本章不使用任何假设。本章以宇宙等级 `ℓ`{.Agda} 为参数：索引集合元素的类型位于这一等级，集合本身位于高一级的等级。
 <!--ja-->
 一階論理の各章は、[構造]{.term-ref #structure}とは何か、論理式を構造の中でどう読むかを述べたが、要素が集合のようにふるまう構造はまだ与えていない。集合論は、集合をすでにある集合から作られるものとみなす。ある型で添字づけられた集合の族が与えられたとき、それらを一つの集合に集めるのである。この見方を反復的な集合観と呼ぶ。本章はこの描像を、集合の型 `V♯`{.Agda} とその帰属関係 `_∈_`{.Agda} にする。`V♯`{.Agda} を[累積階層]{.term-intro #cumulative-hierarchy}、略して[階層]{.term-intro #hierarchy}と呼ぶ。次の三つの問いが構成を導く。
 
@@ -37,7 +37,7 @@ We define `V♯`{.Agda} as a higher inductive type with its membership and its s
 - 帰属関係は整礎であり、集合についての主張を帰納法で証明し、集合上の関数を再帰で定義できるだろうか。
 - 集合は、その要素を添字づける型より一つ上の宇宙レベルにある。それでも等しさと帰属関係は、それらの型のレベルに小さな複製をもつだろうか。
 
-まず `V♯`{.Agda} を高階帰納型として定義し、その帰属関係と構造 `𝒮̃ᵥ`{.Agda} を与え、命題への除去を導く。次に外延性と帰属関係の整礎性を証明し、等しさと帰属関係の小さな複製を構成する。最後に、すべての集合がある族から来ること、そして小さな条件で切り詰められることを示す。本章は仮定を用いない。本章は添字の型の宇宙レベル `ℓ`{.Agda} を引数にとり、集合そのものは一つ上のレベルにある。
+まず `V♯`{.Agda} を高階帰納型として定義し、その帰属関係と構造 `𝒮̃ᵥ`{.Agda} を与え、命題への除去を導く。次に外延性と帰属関係の整礎性を証明し、等しさと帰属関係の小さな複製を構成する。最後に、すべての集合がある族から来ること、そして小さな条件で切り詰められることを示す。本章は仮定を用いない。本章は宇宙レベル `ℓ`{.Agda} を引数にとる。集合の要素を添字づける型はこのレベルにあり、集合そのものは一つ上のレベルにある。
 <!--/-->
 
 ```agda
@@ -47,7 +47,7 @@ module V.Hierarchy {ℓ : Level} where
 ```agda
 open import Base.InternalClassical using ( hasSize; isPropHasSize; ¬¬♯; ¬¬→∥∥♯₀ )
 open import Base.DoubleNegationSheaf
-  using ( isIrrefutable; isNull; isSheaf; null×; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetHProp♯
+  using ( isIrrefutable; isNull; isSheaf; isSheafFrom; null×; Ω♯⁺; ⟨_⟩♯; Ω♯⁺≡; isSetHProp♯
         ; glueHProp♯; glueHProp♯-β; sepHProp♯; Ω♯; Ω♯≡
         ; ∥_∥♯[_]; ∣_∣♯; ∥_∥♯ₚ[_]; squash♯; irrefutable♯; null∥∥♯; rec♯; recΩ; bind♯; map♯; absurd♯
         ; module Connectives )
@@ -58,28 +58,25 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 <!--en-->
 ## Sets as a higher inductive type
 
-A type `X : Type ℓ`{.Agda} together with a family `ix : X → V♯`{.Agda} of sets describes one set, the set of the values of `ix`{.Agda}. Such a description is called a [presentation]{.term-intro #presentation} of that set. Different presentations can describe the same set, for instance when two index types list the same values in different orders or with repetitions. The type of sets must identify them. In type theory this calls for a [higher inductive type]{.term-ref #higher-inductive-type}: one constructor forms the set of a presentation, and a path constructor identifies two presentations with the same values.
+A type `X : Type ℓ`{.Agda} together with a family `ix : X → V♯`{.Agda} of sets describes one set, the set of the values of `ix`{.Agda}. Such a description is called a [presentation]{.term-intro #presentation} of that set, and `X`{.Agda} its [index type]{.term-intro #index-type}. Different presentations can describe the same set, for instance when two index types list the same values in different orders or with repetitions. The type of sets must identify them. In type theory this calls for a [higher inductive type]{.term-ref #higher-inductive-type}: one constructor forms the set of a presentation, and a path constructor identifies two presentations with the same values.
 
-Whether a set is a value of a family is a question about a [fibre]{.term-ref #fiber}: for `ix : X → V♯`{.Agda} and a set `A`{.Agda}, the fibre `fiber ix A`{.Agda} is the type of indices `a`{.Agda} with `ix a ≡ A`{.Agda}. Two further library tools build type equivalences: `propBiimpl→Equiv`{.Agda} from implications in both directions between two propositions, and `equivΠCod`{.Agda} pointwise on the codomain of a dependent function type. As for [sheafified accessibility]{.term-ref #sheafified-accessibility}, the eliminators use that a family of propositions has a dependent path over every path (`isProp→PathP`{.Agda}) and a dependent square over every square (`isProp→SquareP`{.Agda}). Finally, `isPropΠ3`{.Agda} closes propositions under dependent functions of three arguments.
+Whether a set is a value of a family is a question about a [fibre]{.term-ref #fiber}: for `ix : X → V♯`{.Agda} and a set `A`{.Agda}, the fibre `fiber ix A`{.Agda} is the type of indices `a`{.Agda} with `ix a ≡ A`{.Agda}.
 <!--zh-->
 ## 作为高阶归纳类型的集合
 
-类型 `X : Type ℓ`{.Agda} 连同一族集合 `ix : X → V♯`{.Agda} 描述一个集合，即 `ix`{.Agda} 的取值所成的集合。这样的描述称为该集合的一个[呈现]{.term-intro #presentation}。不同的呈现可以描述同一个集合，例如两个索引类型以不同的次序或带重复地列出相同的取值；集合的类型必须把它们等同起来。在类型论中，这需要一个[高阶归纳类型]{.term-ref #higher-inductive-type}：一个构造子由呈现形成集合，一个路径构造子把取值相同的两个呈现等同起来。
+类型 `X : Type ℓ`{.Agda} 连同一族集合 `ix : X → V♯`{.Agda} 描述一个集合，即 `ix`{.Agda} 的取值所成的集合。这样的描述称为该集合的一个[呈现]{.term-intro #presentation}，`X`{.Agda} 称为它的[索引类型]{.term-intro #index-type}。不同的呈现可以描述同一个集合，例如两个索引类型以不同的次序或带重复地列出相同的取值；集合的类型必须把它们等同起来。在类型论中，这需要一个[高阶归纳类型]{.term-ref #higher-inductive-type}：一个构造子由呈现形成集合，一个路径构造子把取值相同的两个呈现等同起来。
 
-一个集合是否为某族的取值，是关于[纤维]{.term-ref #fiber}的问题：对 `ix : X → V♯`{.Agda} 与集合 `A`{.Agda}，纤维 `fiber ix A`{.Agda} 是满足 `ix a ≡ A`{.Agda} 的指标 `a`{.Agda} 的类型。另有两个库工具构造类型等价：`propBiimpl→Equiv`{.Agda} 由两个命题之间双向的蕴涵给出等价，`equivΠCod`{.Agda} 在依值函数类型的值域上逐点给出等价。与[层化可及性]{.term-ref #sheafified-accessibility}一样，下面的消去子用到：命题族在每条路径之上都有依值路径 (`isProp→PathP`{.Agda})，在每个方块之上都有依值方块 (`isProp→SquareP`{.Agda})。最后，`isPropΠ3`{.Agda} 说明三个参数、取值于命题的依值函数仍是命题。
+一个集合是否为某族的取值，是关于[纤维]{.term-ref #fiber}的问题：对 `ix : X → V♯`{.Agda} 与集合 `A`{.Agda}，纤维 `fiber ix A`{.Agda} 是满足 `ix a ≡ A`{.Agda} 的索引 `a`{.Agda} 的类型。
 <!--ja-->
 ## 高階帰納型としての集合
 
-型 `X : Type ℓ`{.Agda} と集合の族 `ix : X → V♯`{.Agda} の組は、一つの集合、すなわち `ix`{.Agda} の値からなる集合を記述する。このような記述をその集合の[提示]{.term-intro #presentation}と呼ぶ。異なる提示が同じ集合を記述することがある。たとえば二つの添字の型が、同じ値を異なる順序で、あるいは重複を含めて並べる場合である。集合の型はそれらを同一視しなければならない。型理論では、これには[高階帰納型]{.term-ref #higher-inductive-type}が必要である。一つの構成子が提示から集合を作り、パスの構成子が同じ値をもつ二つの提示を同一視する。
+型 `X : Type ℓ`{.Agda} と集合の族 `ix : X → V♯`{.Agda} の組は、一つの集合、すなわち `ix`{.Agda} の値からなる集合を記述する。このような記述をその集合の[提示]{.term-intro #presentation}と呼び、`X`{.Agda} をその[添字型]{.term-intro #index-type}と呼ぶ。異なる提示が同じ集合を記述することがある。たとえば二つの添字型が、同じ値を異なる順序で、あるいは重複を含めて並べる場合である。集合の型はそれらを同一視しなければならない。型理論では、これには[高階帰納型]{.term-ref #higher-inductive-type}が必要である。一つの構成子が提示から集合を作り、パスの構成子が同じ値をもつ二つの提示を同一視する。
 
-集合がある族の値であるかどうかは、[ファイバー]{.term-ref #fiber}についての問いである。`ix : X → V♯`{.Agda} と集合 `A`{.Agda} に対し、ファイバー `fiber ix A`{.Agda} は `ix a ≡ A`{.Agda} を満たす添字 `a`{.Agda} の型である。さらに二つのライブラリの道具が型同値を作る。`propBiimpl→Equiv`{.Agda} は二つの命題の間の両向きの含意から同値を与え、`equivΠCod`{.Agda} は依存関数型の値域で各点ごとに同値を与える。[層化された到達可能性]{.term-ref #sheafified-accessibility}と同じく、以下の除去子は、命題の族がどのパスの上にも依存パスをもち (`isProp→PathP`{.Agda})、どの正方形の上にも依存した正方形をもつ (`isProp→SquareP`{.Agda}) ことを使う。最後に、`isPropΠ3`{.Agda} は、命題に値をとる三引数の依存関数が再び命題であることを述べる。
+集合がある族の値であるかどうかは、[ファイバー]{.term-ref #fiber}についての問いである。`ix : X → V♯`{.Agda} と集合 `A`{.Agda} に対し、ファイバー `fiber ix A`{.Agda} は `ix a ≡ A`{.Agda} を満たす添字 `a`{.Agda} の型である。
 <!--/-->
 
 ```agda
-open import Cubical.Foundations.Equiv using ( fiber; propBiimpl→Equiv; equivΠCod )
-open import Cubical.Foundations.Prelude using ( isProp→PathP )
-open import Cubical.Foundations.Path using ( isProp→SquareP )
-open import Cubical.Foundations.HLevels using ( isPropΠ3 )
+open import Cubical.Foundations.Equiv using ( fiber )
 ```
 
 <!--en-->
@@ -87,7 +84,7 @@ open import Cubical.Foundations.HLevels using ( isPropΠ3 )
 <!--zh-->
 **定义** (`V♯`{.Agda}) 以六个构造子定义集合的高阶归纳类型 `V♯ : Type (ℓ-suc ℓ)`{.Agda}。点构造子 `sett`{.Agda} 由呈现 `ix : X → V♯`{.Agda} (其中 `X : Type ℓ`{.Agda}) 形成集合。它对 `Type ℓ`{.Agda} 量化，而 `Type ℓ`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的类型，所以 `V♯`{.Agda} 比它的索引类型高一级。
 <!--ja-->
-**定義** (`V♯`{.Agda}) 集合の高階帰納型 `V♯ : Type (ℓ-suc ℓ)`{.Agda} を六つの構成子で定める。点の構成子 `sett`{.Agda} は、`X : Type ℓ`{.Agda} による提示 `ix : X → V♯`{.Agda} から集合を作る。この構成子はレベル `ℓ-suc ℓ`{.Agda} の型 `Type ℓ`{.Agda} について量化するので、`V♯`{.Agda} は添字の型より一つ上のレベルにある。
+**定義** (`V♯`{.Agda}) 集合の高階帰納型 `V♯ : Type (ℓ-suc ℓ)`{.Agda} を六つの構成子で定める。点の構成子 `sett`{.Agda} は、`X : Type ℓ`{.Agda} による提示 `ix : X → V♯`{.Agda} から集合を作る。この構成子はレベル `ℓ-suc ℓ`{.Agda} の型 `Type ℓ`{.Agda} について量化するので、`V♯`{.Agda} は添字型より一つ上のレベルにある。
 <!--/-->
 
 ```agda
@@ -139,9 +136,9 @@ The path constructor `sep`{.Agda} is separation: two sets that are equal under e
 <!--en-->
 In the figure, the left box is an index type `X`{.Agda} with three indices and the right box an index type `Y`{.Agda} with four; the middle box is `V♯`{.Agda}. The arrows are the families `ix`{.Agda} and `iy`{.Agda}, and the points they reach in the middle box are the members. Every value of `ix`{.Agda} is a value of `iy`{.Agda} and conversely, although `iy`{.Agda} reaches one member twice. So `seteq`{.Agda} identifies the sets of the two presentations, as the formula at the bottom states.
 <!--zh-->
-图中的左框是有三个指标的索引类型 `X`{.Agda}，右框是有四个指标的索引类型 `Y`{.Agda}，中框是 `V♯`{.Agda}。箭头是两族 `ix`{.Agda} 与 `iy`{.Agda}，它们在中框里到达的点就是元素。`ix`{.Agda} 的每个取值都是 `iy`{.Agda} 的取值，反之亦然，尽管 `iy`{.Agda} 两次到达同一个元素。因此 `seteq`{.Agda} 把两个呈现的集合等同起来，即底部的公式。
+图中的左框是有三个索引的索引类型 `X`{.Agda}，右框是有四个索引的索引类型 `Y`{.Agda}，中框是 `V♯`{.Agda}。箭头是两族 `ix`{.Agda} 与 `iy`{.Agda}，它们在中框里到达的点就是元素。`ix`{.Agda} 的每个取值都是 `iy`{.Agda} 的取值，反之亦然，尽管 `iy`{.Agda} 两次到达同一个元素。因此 `seteq`{.Agda} 把两个呈现的集合等同起来，即底部的公式。
 <!--ja-->
-図中の左の枠は三つの添字をもつ添字の型 `X`{.Agda}、右の枠は四つの添字をもつ添字の型 `Y`{.Agda}、中央の枠は `V♯`{.Agda} である。矢印は族 `ix`{.Agda} と `iy`{.Agda} であり、それらが中央の枠で行き着く点が要素である。`iy`{.Agda} は一つの要素に二度行き着くが、`ix`{.Agda} のどの値も `iy`{.Agda} の値であり、逆も成り立つ。したがって `seteq`{.Agda} は二つの提示の集合を同一視する。それが下の式である。
+図中の左の枠は三つの添字をもつ添字型 `X`{.Agda}、右の枠は四つの添字をもつ添字型 `Y`{.Agda}、中央の枠は `V♯`{.Agda} である。矢印は族 `ix`{.Agda} と `iy`{.Agda} であり、それらが中央の枠で行き着く点が要素である。`iy`{.Agda} は一つの要素に二度行き着くが、`ix`{.Agda} のどの値も `iy`{.Agda} の値であり、逆も成り立つ。したがって `seteq`{.Agda} は二つの提示の集合を同一視する。それが下の式である。
 <!--/-->
 
 <figure class="book-diagram path-figure" id="fig-presentations" aria-describedby="fig-presentations-caption">
@@ -185,7 +182,7 @@ The two presentations reach the same members; `seteq`{.Agda} identifies their se
 <!--zh-->
 两个呈现到达相同的元素；无论索引类型如何，`seteq`{.Agda} 都把它们的集合等同起来
 <!--ja-->
-二つの提示は同じ要素に行き着く。添字の型によらず、`seteq`{.Agda} はそれらの集合を同一視する
+二つの提示は同じ要素に行き着く。添字型によらず、`seteq`{.Agda} はそれらの集合を同一視する
 <!--/-->
 </figcaption>
 </figure>
@@ -193,16 +190,27 @@ The two presentations reach the same members; `seteq`{.Agda} identifies their se
 <!--en-->
 In homotopy type theory, the cumulative hierarchy is a higher inductive type with only the counterparts of `sett`{.Agda}, `seteq`{.Agda} and `trunc`{.Agda}, and the hypotheses of its path constructor use the propositional truncation. This book assumes no excluded middle, and its truth values are the null propositions. A propositional truncation is a proposition, but in general not a null one, so a membership defined from it would not be a truth value. The sheaf existential is null by construction, and the membership defined from it below is a null proposition.
 
-The constructors `glue`{.Agda}, `glue-β`{.Agda} and `sep`{.Agda} give `V♯`{.Agda} the gluing operation of a sheaf with its two laws, and so make `V♯`{.Agda} a sheaf (`isSheafV♯`{.Agda} below). By [caseSheaf](Base.DoubleNegationSheaf.html#caseSheaf){.Agda}, a set can then be defined by cases on an undecided proposition. The separation constructor also makes equality of sets a null proposition (`nullPath`{.Agda} below).
+The constructors `glue`{.Agda}, `glue-β`{.Agda} and `sep`{.Agda} give `V♯`{.Agda} the gluing operation of a sheaf with its two laws, and so make `V♯`{.Agda} a sheaf. By [caseSheaf](Base.DoubleNegationSheaf.html#caseSheaf){.Agda}, a set can then be defined by cases on an undecided proposition. The separation constructor also makes equality of sets a null proposition (`nullPath`{.Agda} below).
+
+**Lemma** (`isSheafV♯`{.Agda}) `V♯`{.Agda} is a sheaf. The lemma `isSheafFrom`{.Agda} turns a gluing operation with its two laws (the gluing law and separation) into the sheaf condition. For `V♯`{.Agda}, these are the constructors `glue`{.Agda}, `glue-β`{.Agda} and `sep`{.Agda}.
 <!--zh-->
 在同伦类型论中，累积层级是只含 `sett`{.Agda}、`seteq`{.Agda} 与 `trunc`{.Agda} 的对应物的高阶归纳类型，其路径构造子的假设使用命题截断。本书不假设排中律，它的真值是零化命题。命题截断是命题，但一般不是零化命题，所以由它定义的成员关系不会是真值。层化存在量化按其构造就是零化的，下面由它定义的成员关系是零化命题。
 
-构造子 `glue`{.Agda}、`glue-β`{.Agda} 与 `sep`{.Agda} 给 `V♯`{.Agda} 配上[层]{.term-ref #sheaf}的粘合运算及其两条定律，从而使 `V♯`{.Agda} 成为[层]{.term-ref #sheaf} (见下面的 `isSheafV♯`{.Agda})。于是由 [caseSheaf](Base.DoubleNegationSheaf.html#caseSheaf){.Agda}，可以对一个未判定的命题分情形定义集合。分离构造子还使集合之间的相等成为零化命题 (见下面的 `nullPath`{.Agda})。
+构造子 `glue`{.Agda}、`glue-β`{.Agda} 与 `sep`{.Agda} 给 `V♯`{.Agda} 配上[层]{.term-ref #sheaf}的粘合运算及其两条定律，从而使 `V♯`{.Agda} 成为[层]{.term-ref #sheaf}。于是由 [caseSheaf](Base.DoubleNegationSheaf.html#caseSheaf){.Agda}，可以对一个未判定的命题分情形定义集合。分离构造子还使集合之间的相等成为零化命题 (见下面的 `nullPath`{.Agda})。
+
+**引理** (`isSheafV♯`{.Agda}) `V♯`{.Agda} 是[层]{.term-ref #sheaf}。引理 `isSheafFrom`{.Agda} 把一个粘合运算连同它的两条定律 (粘合定律与分离) 变成[层]{.term-ref #sheaf}条件。对 `V♯`{.Agda}，它们就是构造子 `glue`{.Agda}、`glue-β`{.Agda} 与 `sep`{.Agda}。
 <!--ja-->
 ホモトピー型理論では、累積階層は `sett`{.Agda}、`seteq`{.Agda}、`trunc`{.Agda} に対応する構成子だけをもつ高階帰納型であり、そのパスの構成子の仮定には命題的切り詰めが使われる。本書は排中律を仮定せず、その真理値は零化命題である。命題的切り詰めは命題であるが、一般には零化命題ではないので、それから定めた帰属関係は真理値にならない。層化存在量化は構成により零化的であり、以下でそれから定める帰属関係は零化命題である。
 
-構成子 `glue`{.Agda}、`glue-β`{.Agda}、`sep`{.Agda} は、層の貼り合わせの操作とその二つの法則を `V♯`{.Agda} に与え、こうして `V♯`{.Agda} を層にする (下の `isSheafV♯`{.Agda})。すると [caseSheaf](Base.DoubleNegationSheaf.html#caseSheaf){.Agda} により、決定されていない命題について場合分けして集合を定義できる。分離の構成子は、集合の間の等しさも零化命題にする (下の `nullPath`{.Agda})。
+構成子 `glue`{.Agda}、`glue-β`{.Agda}、`sep`{.Agda} は、層の貼り合わせの操作とその二つの法則を `V♯`{.Agda} に与え、こうして `V♯`{.Agda} を層にする。すると [caseSheaf](Base.DoubleNegationSheaf.html#caseSheaf){.Agda} により、決定されていない命題について場合分けして集合を定義できる。分離の構成子は、集合の間の等しさも零化命題にする (下の `nullPath`{.Agda})。
+
+**補題** (`isSheafV♯`{.Agda}) `V♯`{.Agda} は層である。補題 `isSheafFrom`{.Agda} は、貼り合わせの操作とその二つの法則 (貼り合わせの法則と分離) から層の条件を導く。`V♯`{.Agda} では、それらは構成子 `glue`{.Agda}、`glue-β`{.Agda}、`sep`{.Agda} である。
 <!--/-->
+
+```agda
+isSheafV♯ : isSheaf ℓ V♯
+isSheafV♯ = isSheafFrom glue glue-β sep
+```
 
 <!--en-->
 ## Membership
@@ -215,7 +223,7 @@ Membership `A ∈ x`{.Agda} is defined by recursion on the set `x`{.Agda}, with 
 
 成员关系 `A ∈ x`{.Agda} 对集合 `x`{.Agda} 递归地定义，取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，所以 `V♯`{.Agda} 的每个构造子都需要一个子句。对呈现集合 `sett X ix`{.Agda}，集合 `A`{.Agda} 属于它，是指 `A`{.Agda} 在层化存在量化的意义下是 `ix`{.Agda} 的取值。对 `seteq`{.Agda}，两个呈现中的成员关系必须相等；由 `Ω♯⁺≡`{.Agda}，只需二者互相蕴涵。其余四个构造子分别送到零化命题的粘合运算、粘合定律、分离，以及零化命题构成 h-集合这一事实。
 
-**引理** (`transfer`{.Agda}) 给定呈现 `ix : X → V♯`{.Agda} 与 `iy : Y → V♯`{.Agda}，若每个 `ix a`{.Agda} 在层化存在量化的意义下是 `iy`{.Agda} 的取值，则 `ix`{.Agda} 的每个取值 `A`{.Agda} 在同样的意义下也是 `iy`{.Agda} 的取值。见证 `u`{.Agda} 给出 `ix (u .fst) ≡ A`{.Agda}，`u .fst`{.Agda} 处的覆盖给出见证 `v`{.Agda}，使 `iy (v .fst) ≡ ix (u .fst)`{.Agda}。复合路径 `v .snd ∙ u .snd`{.Agda} 说明 `v .fst`{.Agda} 就是所需的指标，`bind♯`{.Agda} 让这两步穿过层化存在量化。
+**引理** (`transfer`{.Agda}) 给定呈现 `ix : X → V♯`{.Agda} 与 `iy : Y → V♯`{.Agda}，若每个 `ix a`{.Agda} 在层化存在量化的意义下是 `iy`{.Agda} 的取值，则 `ix`{.Agda} 的每个取值 `A`{.Agda} 在同样的意义下也是 `iy`{.Agda} 的取值。见证 `u`{.Agda} 给出 `ix (u .fst) ≡ A`{.Agda}，`u .fst`{.Agda} 处的覆盖给出见证 `v`{.Agda}，使 `iy (v .fst) ≡ ix (u .fst)`{.Agda}。复合路径 `v .snd ∙ u .snd`{.Agda} 说明 `v .fst`{.Agda} 就是所需的索引，`bind♯`{.Agda} 让这两步穿过层化存在量化。
 <!--ja-->
 ## 帰属関係
 
@@ -373,18 +381,18 @@ recPath u v f t = recΩ (PathΩ u v) f t
 ```
 
 <!--en-->
-The carrier is an h-set by `trunc`{.Agda}. The equality relation sends `x`{.Agda} and `y`{.Agda} to the path type with its nullness, written out as in `PathΩ`{.Agda}, and the membership relation is `_∈_`{.Agda}.
+The carrier is an h-set by `trunc`{.Agda}. The equality relation is `PathΩ`{.Agda}, and the membership relation is `_∈_`{.Agda}.
 <!--zh-->
-载体由 `trunc`{.Agda} 是 h-集合。相等关系把 `x`{.Agda} 与 `y`{.Agda} 送到带有零化性的路径类型，即展开写出的 `PathΩ`{.Agda}；成员关系是 `_∈_`{.Agda}。
+载体由 `trunc`{.Agda} 是 h-集合。相等关系是 `PathΩ`{.Agda}，成员关系是 `_∈_`{.Agda}。
 <!--ja-->
-台は `trunc`{.Agda} により h-集合である。等号関係は `x`{.Agda} と `y`{.Agda} を零化性つきのパス型へ送る。これは `PathΩ`{.Agda} を展開して書いたものである。帰属関係は `_∈_`{.Agda} である。
+台は `trunc`{.Agda} により h-集合である。等号関係は `PathΩ`{.Agda}、帰属関係は `_∈_`{.Agda} である。
 <!--/-->
 
 ```agda
 𝒮̃ᵥ = record
   { S      = V♯
   ; isSetS = trunc
-  ; _≈ˢ_   = λ x y → ((x ≡ y) , trunc x y) , λ P d f → sep P d x y f
+  ; _≈ˢ_   = PathΩ
   ; _∈ˢ_   = _∈_ }
 ```
 
@@ -401,22 +409,61 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
+To treat the members of a set as data, we collect them into one type.
+
+**Definition** (`Mem`{.Agda}) For a set `v`{.Agda}, the type `Mem v`{.Agda} consists of the pairs of a set `z`{.Agda} and a proof of `z ∈ᵗ v`{.Agda}. It lies in `Type (ℓ-suc ℓ)`{.Agda}, like `V♯`{.Agda} itself, whereas a presented set `sett X ix`{.Agda} indexes its members by the type `X`{.Agda} at level `ℓ`{.Agda}.
+<!--zh-->
+要把集合的元素当作数据处理，就把它们收集到一个类型中。
+
+**定义** (`Mem`{.Agda}) 给定集合 `v`{.Agda}，类型 `Mem v`{.Agda} 由集合 `z`{.Agda} 与 `z ∈ᵗ v`{.Agda} 的证明所成的对构成。它与 `V♯`{.Agda} 一样位于 `Type (ℓ-suc ℓ)`{.Agda}，而呈现集合 `sett X ix`{.Agda} 用等级 `ℓ`{.Agda} 上的类型 `X`{.Agda} 索引它的元素。
+<!--ja-->
+集合の要素をデータとして扱うために、それらを一つの型にまとめる。
+
+**定義** (`Mem`{.Agda}) 集合 `v`{.Agda} に対し、型 `Mem v`{.Agda} は、集合 `z`{.Agda} と `z ∈ᵗ v`{.Agda} の証明との対からなる。これは `V♯`{.Agda} と同じく `Type (ℓ-suc ℓ)`{.Agda} にある。一方、提示された集合 `sett X ix`{.Agda} は、レベル `ℓ`{.Agda} の型 `X`{.Agda} でその要素を添字づける。
+<!--/-->
+
+```agda
+Mem : V♯ → Type (ℓ-suc ℓ)
+Mem v = Σ[ z ∶ V♯ ] z ∈ᵗ v
+```
+
+<!--en-->
+**Fact** (`isProp∈ᵗ`{.Agda}) For sets `z`{.Agda} and `v`{.Agda}, `z ∈ᵗ v`{.Agda} is a proposition. It is the underlying type of the null proposition `z ∈ v`{.Agda}, and its certificate is the second component of `(z ∈ v) .fst`{.Agda}.
+<!--zh-->
+**事实** (`isProp∈ᵗ`{.Agda}) 给定集合 `z`{.Agda} 与 `v`{.Agda}，`z ∈ᵗ v`{.Agda} 是命题。它是零化命题 `z ∈ v`{.Agda} 的底层类型，它的证书是 `(z ∈ v) .fst`{.Agda} 的第二分量。
+<!--ja-->
+**事実** (`isProp∈ᵗ`{.Agda}) 集合 `z`{.Agda} と `v`{.Agda} に対し、`z ∈ᵗ v`{.Agda} は命題である。これは零化命題 `z ∈ v`{.Agda} の基礎型であり、その証明書は `(z ∈ v) .fst`{.Agda} の第二成分である。
+<!--/-->
+
+```agda
+isProp∈ᵗ : (z v : V♯) → isProp (z ∈ᵗ v)
+isProp∈ᵗ z v = (z ∈ v) .fst .snd
+```
+
+<!--en-->
 ## Eliminating out of the hierarchy
 
-To prove a statement about every set, we need an [eliminator]{.term-ref #eliminator} with a case for each constructor. The proofs of this chapter eliminate only into families of propositions, as for sheafified accessibility. There the path constructors need no separate case, and only the two point constructors remain.
-
-**Theorem** (`elimProp`{.Agda}) For a family `Z`{.Agda} of propositions over `V♯`{.Agda}, `Z s`{.Agda} holds for every set `s`{.Agda} as soon as two steps are given. The step `st`{.Agda} proves `Z (sett X ix)`{.Agda} from `Z (ix x)`{.Agda} for every index `x`{.Agda}, and the step `gl`{.Agda} proves `Z (glue P d h)`{.Agda} from `Z (h p)`{.Agda} for every proof `p`{.Agda}.
+To prove a statement about every set, we need an [eliminator]{.term-ref #eliminator} with a case for each constructor. The proofs of this chapter eliminate only into families of propositions, as for [sheafified accessibility]{.term-ref #sheafified-accessibility}. There the path constructors need no separate case, and only the two point constructors remain. Over a path constructor, the goal is a dependent path or a dependent square in a family of propositions, and such a family has a dependent path over every path (`isProp→PathP`{.Agda}) and a dependent square over every square (`isProp→SquareP`{.Agda}).
 <!--zh-->
 ## 从[层级]{.term-ref #hierarchy}出发的消去
 
-要对每个集合证明一个陈述，需要一个对每个构造子都有一种情形的[消去子]{.term-ref #eliminator}。本章的证明只消去到命题族之中，与层化可及性的情形一样。这时路径构造子不需要单独的情形，只剩两个点构造子。
-
-**定理** (`elimProp`{.Agda}) 给定 `V♯`{.Agda} 上的命题族 `Z`{.Agda}，只要给出两步，`Z s`{.Agda} 就对每个集合 `s`{.Agda} 成立。步 `st`{.Agda} 由对每个指标 `x`{.Agda} 的 `Z (ix x)`{.Agda} 证明 `Z (sett X ix)`{.Agda}；步 `gl`{.Agda} 由对每个证明 `p`{.Agda} 的 `Z (h p)`{.Agda} 证明 `Z (glue P d h)`{.Agda}。
+要对每个集合证明一个陈述，需要一个对每个构造子都有一种情形的[消去子]{.term-ref #eliminator}。本章的证明只消去到命题族之中，与[层化可及性]{.term-ref #sheafified-accessibility}的情形一样。这时路径构造子不需要单独的情形，只剩两个点构造子。在路径构造子之上，目标是命题族中的依值路径或依值方块，而命题族在每条路径之上都有依值路径 (`isProp→PathP`{.Agda})，在每个方块之上都有依值方块 (`isProp→SquareP`{.Agda})。
 <!--ja-->
 ## 階層からの除去
 
-すべての集合についての主張を証明するには、各構成子に場合をもつ[除去子]{.term-ref #eliminator}が必要である。本章の証明は、層化された到達可能性の場合と同じく、命題の族へだけ除去する。このときパスの構成子には別個の場合が要らず、二つの点の構成子だけが残る。
+すべての集合についての主張を証明するには、各構成子に場合をもつ[除去子]{.term-ref #eliminator}が必要である。本章の証明は、[層化された到達可能性]{.term-ref #sheafified-accessibility}の場合と同じく、命題の族へだけ除去する。このときパスの構成子には別個の場合が要らず、二つの点の構成子だけが残る。パスの構成子の上では、ゴールは命題の族の中の依存パスまたは依存した正方形であり、命題の族はどのパスの上にも依存パスをもち (`isProp→PathP`{.Agda})、どの正方形の上にも依存した正方形をもつ (`isProp→SquareP`{.Agda})。
+<!--/-->
 
+```agda
+open import Cubical.Foundations.Prelude using ( isProp→PathP )
+open import Cubical.Foundations.Path using ( isProp→SquareP )
+```
+
+<!--en-->
+**Theorem** (`elimProp`{.Agda}) For a family `Z`{.Agda} of propositions over `V♯`{.Agda}, `Z s`{.Agda} holds for every set `s`{.Agda} as soon as two steps are given. The step `st`{.Agda} proves `Z (sett X ix)`{.Agda} from `Z (ix x)`{.Agda} for every index `x`{.Agda}, and the step `gl`{.Agda} proves `Z (glue P d h)`{.Agda} from `Z (h p)`{.Agda} for every proof `p`{.Agda}.
+<!--zh-->
+**定理** (`elimProp`{.Agda}) 给定 `V♯`{.Agda} 上的命题族 `Z`{.Agda}，只要给出两步，`Z s`{.Agda} 就对每个集合 `s`{.Agda} 成立。步 `st`{.Agda} 由对每个索引 `x`{.Agda} 的 `Z (ix x)`{.Agda} 证明 `Z (sett X ix)`{.Agda}；步 `gl`{.Agda} 由对每个证明 `p`{.Agda} 的 `Z (h p)`{.Agda} 证明 `Z (glue P d h)`{.Agda}。
+<!--ja-->
 **定理** (`elimProp`{.Agda}) `V♯`{.Agda} 上の命題の族 `Z`{.Agda} は、二つの段が与えられれば、すべての集合 `s`{.Agda} について `Z s`{.Agda} が成り立つ。段 `st`{.Agda} は、各添字 `x`{.Agda} での `Z (ix x)`{.Agda} から `Z (sett X ix)`{.Agda} を証明し、段 `gl`{.Agda} は、各証明 `p`{.Agda} での `Z (h p)`{.Agda} から `Z (glue P d h)`{.Agda} を証明する。
 <!--/-->
 
@@ -543,27 +590,6 @@ Let `P`{.Agda}, `d`{.Agda}, `h`{.Agda} and the claims `r p`{.Agda} for the parts
   glueCase : (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯)
            → ((p : ⟨ P ⟩) → ⟨ Z (h p) ⟩) → ⟨ Z (glue P d h) ⟩
   glueCase P d h r = n (glue P d h) P d λ p → subst (λ s → ⟨ Z s ⟩) (sym (glue-β P d h p)) (r p)
-```
-
-<!--en-->
-The glued case was free because a null proposition is a sheaf. The hierarchy is a sheaf too.
-
-**Lemma** (`isSheafV♯`{.Agda}) `V♯`{.Agda} is a sheaf. For an irrefutable `P`{.Agda}, the constant map from `V♯`{.Agda} to the functions out of `⟨ P ⟩`{.Agda} has the inverse `glue P d`{.Agda}. One round-trip law is `glue-β`{.Agda}, read pointwise; the other is `sep`{.Agda}, since `glue P d (λ _ → x)`{.Agda} equals `x`{.Agda} under every proof of `P`{.Agda}.
-<!--zh-->
-粘合的情形之所以免费，是因为零化命题是[层]{.term-ref #sheaf}。[层级]{.term-ref #hierarchy}本身也是[层]{.term-ref #sheaf}。
-
-**引理** (`isSheafV♯`{.Agda}) `V♯`{.Agda} 是[层]{.term-ref #sheaf}。对不可反驳的 `P`{.Agda}，从 `V♯`{.Agda} 到 `⟨ P ⟩`{.Agda} 上函数的常值映射有逆 `glue P d`{.Agda}。一条往返律是逐点读取的 `glue-β`{.Agda}；另一条是 `sep`{.Agda}，因为在 `P`{.Agda} 的每个证明之下 `glue P d (λ _ → x)`{.Agda} 都等于 `x`{.Agda}。
-<!--ja-->
-貼り合わせの場合が無償だったのは、零化命題が層だからである。階層もまた層である。
-
-**補題** (`isSheafV♯`{.Agda}) `V♯`{.Agda} は層である。反論不能な `P`{.Agda} に対し、`V♯`{.Agda} から `⟨ P ⟩`{.Agda} 上の関数への定値写像は逆 `glue P d`{.Agda} をもつ。一方の往復則は各点で読んだ `glue-β`{.Agda} である。他方は `sep`{.Agda} である。`P`{.Agda} のどの証明のもとでも `glue P d (λ _ → x)`{.Agda} は `x`{.Agda} に等しいからである。
-<!--/-->
-
-```agda
-isSheafV♯ : isSheaf ℓ V♯
-isSheafV♯ P d = isoToEquiv (iso (λ x _ → x) (glue P d)
-  (λ h → funExt λ p → glue-β P d h p)
-  (λ x → sep P d (glue P d (λ _ → x)) x (glue-β P d (λ _ → x)))) .snd
 ```
 
 <!--en-->
@@ -710,7 +736,7 @@ foundationV = elimProp (λ x → W.isPropAcc♯) settCase glueCase
 <!--en-->
 Let `sett X ix`{.Agda} be given, with the accessibility `ih a`{.Agda} of every `ix a`{.Agda}. By `W.acc`{.Agda}, it suffices to show that every member `y`{.Agda} is accessible. A membership `m`{.Agda} is a sheaf existential of an index `a`{.Agda} with `ix a ≡ y`{.Agda}, and the accessibility of `y`{.Agda} is null (`W.nullAcc♯`{.Agda}), so `rec♯`{.Agda} lets us assume an actual index. Then `ih`{.Agda} at that index, transported along the path, gives the accessibility of `y`{.Agda}.
 <!--zh-->
-给定 `sett X ix`{.Agda}，以及每个 `ix a`{.Agda} 的可及性 `ih a`{.Agda}。由 `W.acc`{.Agda}，只需证明每个元素 `y`{.Agda} 都可及。成员关系的证明 `m`{.Agda} 是满足 `ix a ≡ y`{.Agda} 的指标 `a`{.Agda} 的层化存在量化，而 `y`{.Agda} 的可及性是零化的 (`W.nullAcc♯`{.Agda})，所以 `rec♯`{.Agda} 允许我们假设有一个实际的指标。于是该指标处的 `ih`{.Agda} 沿路径搬运后，给出 `y`{.Agda} 的可及性。
+给定 `sett X ix`{.Agda}，以及每个 `ix a`{.Agda} 的可及性 `ih a`{.Agda}。由 `W.acc`{.Agda}，只需证明每个元素 `y`{.Agda} 都可及。成员关系的证明 `m`{.Agda} 是满足 `ix a ≡ y`{.Agda} 的索引 `a`{.Agda} 的层化存在量化，而 `y`{.Agda} 的可及性是零化的 (`W.nullAcc♯`{.Agda})，所以 `rec♯`{.Agda} 允许我们假设有一个实际的索引。于是该索引处的 `ih`{.Agda} 沿路径搬运后，给出 `y`{.Agda} 的可及性。
 <!--ja-->
 `sett X ix`{.Agda} と、各 `ix a`{.Agda} の到達可能性 `ih a`{.Agda} が与えられたとする。`W.acc`{.Agda} により、すべての要素 `y`{.Agda} が到達可能であることを示せばよい。帰属の証明 `m`{.Agda} は `ix a ≡ y`{.Agda} を満たす添字 `a`{.Agda} の層化存在量化であり、`y`{.Agda} の到達可能性は零化的である (`W.nullAcc♯`{.Agda}) ので、`rec♯`{.Agda} により実際の添字を仮定できる。その添字での `ih`{.Agda} をパスに沿って輸送すれば、`y`{.Agda} の到達可能性が得られる。
 <!--/-->
@@ -827,44 +853,6 @@ The recursion `W.Rec`{.Agda} of sheafified accessibility is applied to this fami
 ```
 
 <!--en-->
-## The type of members
-
-To treat the members of a set as data, we collect them into one type.
-
-**Definition** (`Mem`{.Agda}) For a set `v`{.Agda}, the type `Mem v`{.Agda} consists of the pairs of a set `z`{.Agda} and a proof of `z ∈ᵗ v`{.Agda}. It lies in `Type (ℓ-suc ℓ)`{.Agda}, like `V♯`{.Agda} itself, whereas a presented set `sett X ix`{.Agda} indexes its members by the type `X`{.Agda} at level `ℓ`{.Agda}.
-<!--zh-->
-## 元素的类型
-
-要把集合的元素当作数据处理，就把它们收集到一个类型中。
-
-**定义** (`Mem`{.Agda}) 给定集合 `v`{.Agda}，类型 `Mem v`{.Agda} 由集合 `z`{.Agda} 与 `z ∈ᵗ v`{.Agda} 的证明所成的对构成。它与 `V♯`{.Agda} 一样位于 `Type (ℓ-suc ℓ)`{.Agda}，而呈现集合 `sett X ix`{.Agda} 用等级 `ℓ`{.Agda} 上的类型 `X`{.Agda} 索引它的元素。
-<!--ja-->
-## 要素の型
-
-集合の要素をデータとして扱うために、それらを一つの型にまとめる。
-
-**定義** (`Mem`{.Agda}) 集合 `v`{.Agda} に対し、型 `Mem v`{.Agda} は、集合 `z`{.Agda} と `z ∈ᵗ v`{.Agda} の証明との対からなる。これは `V♯`{.Agda} と同じく `Type (ℓ-suc ℓ)`{.Agda} にある。一方、提示された集合 `sett X ix`{.Agda} は、レベル `ℓ`{.Agda} の型 `X`{.Agda} でその要素を添字づける。
-<!--/-->
-
-```agda
-Mem : V♯ → Type (ℓ-suc ℓ)
-Mem v = Σ[ z ∶ V♯ ] z ∈ᵗ v
-```
-
-<!--en-->
-**Fact** (`isProp∈ᵗ`{.Agda}) For sets `z`{.Agda} and `v`{.Agda}, `z ∈ᵗ v`{.Agda} is a proposition. It is the underlying type of the null proposition `z ∈ v`{.Agda}, and its certificate is the second component of `(z ∈ v) .fst`{.Agda}.
-<!--zh-->
-**事实** (`isProp∈ᵗ`{.Agda}) 给定集合 `z`{.Agda} 与 `v`{.Agda}，`z ∈ᵗ v`{.Agda} 是命题。它是零化命题 `z ∈ v`{.Agda} 的底层类型，它的证书是 `(z ∈ v) .fst`{.Agda} 的第二分量。
-<!--ja-->
-**事実** (`isProp∈ᵗ`{.Agda}) 集合 `z`{.Agda} と `v`{.Agda} に対し、`z ∈ᵗ v`{.Agda} は命題である。これは零化命題 `z ∈ v`{.Agda} の基礎型であり、その証明書は `(z ∈ v) .fst`{.Agda} の第二成分である。
-<!--/-->
-
-```agda
-isProp∈ᵗ : (z v : V♯) → isProp (z ∈ᵗ v)
-isProp∈ᵗ z v = (z ∈ v) .fst .snd
-```
-
-<!--en-->
 ## Equality is small
 
 Equality of sets and membership are propositions at level `ℓ-suc ℓ`{.Agda}, one level above the index types. Do they have small copies at level `ℓ`{.Agda}? For equality, we compare two sets through their presentations. For presented sets, the comparison asks that every index of one set have a counterpart in the other whose value is comparable with its own value, and conversely. Such a comparison is called a [bisimulation]{.term-intro #bisimulation}.
@@ -875,7 +863,7 @@ We first collect the operations on small truth values, then define the bisimulat
 <!--zh-->
 ## 相等是小的
 
-集合之间的相等与成员关系都是等级 `ℓ-suc ℓ`{.Agda} 上的命题，比索引类型高一级。它们在等级 `ℓ`{.Agda} 上有小副本吗？对相等，我们通过呈现来比较两个集合。对呈现集合，这种比较要求一个集合的每个指标在另一个集合中都有对应者，其取值与原指标的取值可以比较，反之亦然。这样的比较称为[互模拟]{.term-intro #bisimulation}。
+集合之间的相等与成员关系都是等级 `ℓ-suc ℓ`{.Agda} 上的命题，比索引类型高一级。它们在等级 `ℓ`{.Agda} 上有小副本吗？对相等，我们通过呈现来比较两个集合。对呈现集合，这种比较要求一个集合的每个索引在另一个集合中都有对应者，其取值与原索引的取值可以比较，反之亦然。这样的比较称为[互模拟]{.term-intro #bisimulation}。
 
 表达「存在对应者」最直接的方式是层化存在量化，但它位于等级 `ℓ-suc ℓ`{.Agda}，因为它的粘合构造子对 `hProp ℓ`{.Agda} 量化。存在的双重否定 `¬¬♯`{.Agda} 则留在等级 `ℓ`{.Agda}，并且仍是零化命题。因此互模拟取值于小真值 `Ω♯ ℓ`{.Agda}，即对同一等级的不可反驳命题零化的、等级 `ℓ`{.Agda} 上的命题。索引类型也位于这一等级，所以 `¬¬→∥∥♯₀`{.Agda} 能把双重否定变回 `seteq`{.Agda} 所要求的层化存在量化。
 
@@ -883,9 +871,9 @@ We first collect the operations on small truth values, then define the bisimulat
 <!--ja-->
 ## 等しさは小さい
 
-集合の間の等しさと帰属は、添字の型より一つ上のレベル `ℓ-suc ℓ`{.Agda} の命題である。それらはレベル `ℓ`{.Agda} に小さな複製をもつだろうか。等しさについては、二つの集合をその提示を通して比べる。提示された集合では、この比較は、一方の集合の各添字が他方に対応者をもち、その値がもとの添字の値と比較できること、そして逆も成り立つことを求める。このような比較を[双模倣]{.term-intro #bisimulation}と呼ぶ。
+集合の間の等しさと帰属は、添字型より一つ上のレベル `ℓ-suc ℓ`{.Agda} の命題である。それらはレベル `ℓ`{.Agda} に小さな複製をもつだろうか。等しさについては、二つの集合をその提示を通して比べる。提示された集合では、この比較は、一方の集合の各添字が他方に対応者をもち、その値がもとの添字の値と比較できること、そして逆も成り立つことを求める。このような比較を[双模倣]{.term-intro #bisimulation}と呼ぶ。
 
-対応者が存在することを表す素直な方法は層化存在量化であるが、それはレベル `ℓ-suc ℓ`{.Agda} にある。その貼り合わせの構成子が `hProp ℓ`{.Agda} について量化するからである。存在の二重否定 `¬¬♯`{.Agda} はレベル `ℓ`{.Agda} にとどまり、やはり零化命題である。したがって双模倣は小さな真理値 `Ω♯ ℓ`{.Agda}、すなわち同じレベルの反論不能な命題について零化的な、レベル `ℓ`{.Agda} の命題に値をとる。添字の型もこのレベルにあるので、`¬¬→∥∥♯₀`{.Agda} は二重否定を `seteq`{.Agda} の求める層化存在量化へ戻せる。
+対応者が存在することを表す素直な方法は層化存在量化であるが、それはレベル `ℓ-suc ℓ`{.Agda} にある。その貼り合わせの構成子が `hProp ℓ`{.Agda} について量化するからである。存在の二重否定 `¬¬♯`{.Agda} はレベル `ℓ`{.Agda} にとどまり、やはり零化命題である。したがって双模倣は小さな真理値 `Ω♯ ℓ`{.Agda}、すなわち同じレベルの反論不能な命題について零化的な、レベル `ℓ`{.Agda} の命題に値をとる。添字型もこのレベルにあるので、`¬¬→∥∥♯₀`{.Agda} は二重否定を `seteq`{.Agda} の求める層化存在量化へ戻せる。
 
 まず小さな真理値の上の演算を集め、次に提示された集合から任意の集合への双模倣を定め、続いて任意の二つの集合の双模倣を定め、最後にそれが等しさと同値であることを証明する。
 <!--/-->
@@ -959,11 +947,11 @@ The bisimulation `x ~ y`{.Agda} recurses on both sets. For a presented first set
 <!--zh-->
 ### 从呈现集合出发的互模拟
 
-互模拟 `x ~ y`{.Agda} 对两个集合都递归。对呈现的第一个集合 `sett X ix`{.Agda}，对第一个集合的递归已经为各指标 `a`{.Agda} 定义了关系 `ix a ~_`{.Agda}，剩下的是对第二个集合递归。模块 `Inner`{.Agda} 对索引类型 `X`{.Agda} 以及任意一族从 `V♯`{.Agda} 到小真值的关系 `r`{.Agda} 做这件事；这一族将是 `λ a → ix a ~_`{.Agda}。
+互模拟 `x ~ y`{.Agda} 对两个集合都递归。对呈现的第一个集合 `sett X ix`{.Agda}，对第一个集合的递归已经为各索引 `a`{.Agda} 定义了关系 `ix a ~_`{.Agda}，剩下的是对第二个集合递归。模块 `Inner`{.Agda} 对索引类型 `X`{.Agda} 以及任意一族从 `V♯`{.Agda} 到小真值的关系 `r`{.Agda} 做这件事；这一族将是 `λ a → ix a ~_`{.Agda}。
 <!--ja-->
 ### 提示された集合からの双模倣
 
-双模倣 `x ~ y`{.Agda} は両方の集合について再帰する。第一の集合が提示された集合 `sett X ix`{.Agda} のとき、第一の集合についての再帰が各添字 `a`{.Agda} の関係 `ix a ~_`{.Agda} をすでに定めており、残るのは第二の集合についての再帰である。モジュール `Inner`{.Agda} は、添字の型 `X`{.Agda} と、`V♯`{.Agda} から小さな真理値への関係の任意の族 `r`{.Agda} についてこれを行う。この族は後に `λ a → ix a ~_`{.Agda} となる。
+双模倣 `x ~ y`{.Agda} は両方の集合について再帰する。第一の集合が提示された集合 `sett X ix`{.Agda} のとき、第一の集合についての再帰が各添字 `a`{.Agda} の関係 `ix a ~_`{.Agda} をすでに定めており、残るのは第二の集合についての再帰である。モジュール `Inner`{.Agda} は、添字型 `X`{.Agda} と、`V♯`{.Agda} から小さな真理値への関係の任意の族 `r`{.Agda} についてこれを行う。この族は後に `λ a → ix a ~_`{.Agda} となる。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -977,7 +965,7 @@ private module Inner (X : Type ℓ) (r : X → V♯ → Ω♯ ℓ) where
 <!--en-->
 **Construction** (`Rel`{.Agda}) For a presentation `iy`{.Agda} indexed by `Y`{.Agda}, `Rel Y iy`{.Agda} is the conjunction of two clauses. The first says that every index `x`{.Agda} of `X`{.Agda} has, up to double negation, a counterpart `y`{.Agda} with `r x (iy y)`{.Agda}. The second says that every index `y`{.Agda} of `Y`{.Agda} has such a counterpart `x`{.Agda}.
 <!--zh-->
-**构造** (`Rel`{.Agda}) 给定由 `Y`{.Agda} 索引的呈现 `iy`{.Agda}，`Rel Y iy`{.Agda} 是两个子句的合取。第一个子句说 `X`{.Agda} 的每个指标 `x`{.Agda} 在双重否定的意义下都有对应者 `y`{.Agda}，使 `r x (iy y)`{.Agda}；第二个子句说 `Y`{.Agda} 的每个指标 `y`{.Agda} 都有这样的对应者 `x`{.Agda}。
+**构造** (`Rel`{.Agda}) 给定由 `Y`{.Agda} 索引的呈现 `iy`{.Agda}，`Rel Y iy`{.Agda} 是两个子句的合取。第一个子句说 `X`{.Agda} 的每个索引 `x`{.Agda} 在双重否定的意义下都有对应者 `y`{.Agda}，使 `r x (iy y)`{.Agda}；第二个子句说 `Y`{.Agda} 的每个索引 `y`{.Agda} 都有这样的对应者 `x`{.Agda}。
 <!--ja-->
 **構成** (`Rel`{.Agda}) `Y`{.Agda} で添字づけられた提示 `iy`{.Agda} に対し、`Rel Y iy`{.Agda} は二つの節の連言である。第一の節は、`X`{.Agda} の各添字 `x`{.Agda} が、二重否定の意味で、`r x (iy y)`{.Agda} を満たす対応者 `y`{.Agda} をもつことを述べる。第二の節は、`Y`{.Agda} の各添字 `y`{.Agda} がそのような対応者 `x`{.Agda} をもつことを述べる。
 <!--/-->
@@ -1025,7 +1013,7 @@ Different presentations of the same set must give the same truth value, as in th
 <!--en-->
 For the first clause, let an index `x`{.Agda} and a refutation `k`{.Agda} of its counterparts in `Y'`{.Agda} be given; the goal is a contradiction. By the clause `a x`{.Agda}, it suffices to refute every counterpart `u`{.Agda} of `x`{.Agda} in `Y`{.Agda}. The covering `f`{.Agda} gives, in the sense of the sheaf existential, an index `y'`{.Agda} with `iy' y' ≡ iy (u .fst)`{.Agda}. Transported along this path, `u`{.Agda} makes `y'`{.Agda} a counterpart in `Y'`{.Agda}, which `k`{.Agda} refutes. Thus `absurd♯`{.Agda} refutes the covering, and with it `u`{.Agda}.
 <!--zh-->
-对第一个子句，给定指标 `x`{.Agda} 以及对它在 `Y'`{.Agda} 中的对应者的反驳 `k`{.Agda}；目标是矛盾。由子句 `a x`{.Agda}，只需反驳 `x`{.Agda} 在 `Y`{.Agda} 中的每个对应者 `u`{.Agda}。覆盖 `f`{.Agda} 在层化存在量化的意义下给出指标 `y'`{.Agda}，使 `iy' y' ≡ iy (u .fst)`{.Agda}。沿这条路径搬运后，`u`{.Agda} 使 `y'`{.Agda} 成为 `Y'`{.Agda} 中的对应者，而 `k`{.Agda} 反驳了它。因此 `absurd♯`{.Agda} 反驳了这个覆盖，从而反驳了 `u`{.Agda}。
+对第一个子句，给定索引 `x`{.Agda} 以及对它在 `Y'`{.Agda} 中的对应者的反驳 `k`{.Agda}；目标是矛盾。由子句 `a x`{.Agda}，只需反驳 `x`{.Agda} 在 `Y`{.Agda} 中的每个对应者 `u`{.Agda}。覆盖 `f`{.Agda} 在层化存在量化的意义下给出索引 `y'`{.Agda}，使 `iy' y' ≡ iy (u .fst)`{.Agda}。沿这条路径搬运后，`u`{.Agda} 使 `y'`{.Agda} 成为 `Y'`{.Agda} 中的对应者，而 `k`{.Agda} 反驳了它。因此 `absurd♯`{.Agda} 反驳了这个覆盖，从而反驳了 `u`{.Agda}。
 <!--ja-->
 第一の節について、添字 `x`{.Agda} と、`Y'`{.Agda} におけるその対応者の反証 `k`{.Agda} が与えられたとする。ゴールは矛盾である。節 `a x`{.Agda} により、`Y`{.Agda} における `x`{.Agda} の対応者 `u`{.Agda} をすべて反証すればよい。被覆 `f`{.Agda} は、層化存在量化の意味で、`iy' y' ≡ iy (u .fst)`{.Agda} を満たす添字 `y'`{.Agda} を与える。このパスに沿って輸送すると、`u`{.Agda} により `y'`{.Agda} は `Y'`{.Agda} における対応者となり、`k`{.Agda} がそれを反証する。したがって `absurd♯`{.Agda} が被覆を反証し、それとともに `u`{.Agda} を反証する。
 <!--/-->
@@ -1039,7 +1027,7 @@ For the first clause, let an index `x`{.Agda} and a refutation `k`{.Agda} of its
 <!--en-->
 For the second clause, let an index `y'`{.Agda} of `Y'`{.Agda} and a refutation `k`{.Agda} of its counterparts be given. The covering `g`{.Agda} gives, in the sense of the sheaf existential, an index `y`{.Agda} of `Y`{.Agda} with the same value, so it suffices to refute every such `y`{.Agda}. The clause `b y`{.Agda} does so: every counterpart of `y`{.Agda} is, after transport, a counterpart of `y'`{.Agda}, which `k`{.Agda} refutes.
 <!--zh-->
-对第二个子句，给定 `Y'`{.Agda} 的指标 `y'`{.Agda} 以及对它的对应者的反驳 `k`{.Agda}。覆盖 `g`{.Agda} 在层化存在量化的意义下给出 `Y`{.Agda} 中取值相同的指标 `y`{.Agda}，所以只需反驳每个这样的 `y`{.Agda}。子句 `b y`{.Agda} 做到这一点：`y`{.Agda} 的每个对应者经搬运后都是 `y'`{.Agda} 的对应者，而 `k`{.Agda} 反驳了它。
+对第二个子句，给定 `Y'`{.Agda} 的索引 `y'`{.Agda} 以及对它的对应者的反驳 `k`{.Agda}。覆盖 `g`{.Agda} 在层化存在量化的意义下给出 `Y`{.Agda} 中取值相同的索引 `y`{.Agda}，所以只需反驳每个这样的 `y`{.Agda}。子句 `b y`{.Agda} 做到这一点：`y`{.Agda} 的每个对应者经搬运后都是 `y'`{.Agda} 的对应者，而 `k`{.Agda} 反驳了它。
 <!--ja-->
 第二の節について、`Y'`{.Agda} の添字 `y'`{.Agda} と、その対応者の反証 `k`{.Agda} が与えられたとする。被覆 `g`{.Agda} は、層化存在量化の意味で、同じ値をもつ `Y`{.Agda} の添字 `y`{.Agda} を与えるので、そのような `y`{.Agda} をすべて反証すればよい。それを行うのが節 `b y`{.Agda} である。`y`{.Agda} の対応者はどれも、輸送すれば `y'`{.Agda} の対応者になり、`k`{.Agda} がそれを反証する。
 <!--/-->
@@ -1101,7 +1089,7 @@ The first set may also change its presentation, and the family `r`{.Agda} change
 <!--zh-->
 第一个集合也可以改变它的呈现，这时族 `r`{.Agda} 随之改变。索引类型 `X`{.Agda} 与 `X'`{.Agda} 上的两族 `r`{.Agda} 与 `r'`{.Agda}，若在层化存在量化的意义下相互覆盖，即每个 `r x`{.Agda} 都等于某个 `r' x'`{.Agda}，反之亦然，则它们给出同一个关系。模块 `InnerExt`{.Agda} 固定这两族以及覆盖假设 `H`{.Agda} 与 `H'`{.Agda}。
 <!--ja-->
-第一の集合もその提示を変えうるので、そのとき族 `r`{.Agda} も変わる。添字の型 `X`{.Agda} と `X'`{.Agda} の上の二つの族 `r`{.Agda} と `r'`{.Agda} は、層化存在量化の意味で互いに被覆しあうなら、すなわち各 `r x`{.Agda} がある `r' x'`{.Agda} に等しく、逆も成り立つなら、同じ関係を与える。モジュール `InnerExt`{.Agda} は、二つの族と被覆の仮定 `H`{.Agda} と `H'`{.Agda} を固定する。
+第一の集合もその提示を変えうるので、そのとき族 `r`{.Agda} も変わる。添字型 `X`{.Agda} と `X'`{.Agda} の上の二つの族 `r`{.Agda} と `r'`{.Agda} は、層化存在量化の意味で互いに被覆しあうなら、すなわち各 `r x`{.Agda} がある `r' x'`{.Agda} に等しく、逆も成り立つなら、同じ関係を与える。モジュール `InnerExt`{.Agda} は、二つの族と被覆の仮定 `H`{.Agda} と `H'`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -1129,7 +1117,7 @@ private module InnerExt (X : Type ℓ) (r : X → V♯ → Ω♯ ℓ) (X' : Type
 <!--en-->
 Let an index `x'`{.Agda} of `X'`{.Agda} and a refutation `k`{.Agda} of its counterparts be given. In the sense of the sheaf existential, the covering `H' x'`{.Agda} gives an index `x`{.Agda} with `r x ≡ r' x'`{.Agda}. Every counterpart that `a x`{.Agda} provides for `x`{.Agda} is, transported along this path, a counterpart of `x'`{.Agda}, which `k`{.Agda} refutes. So `a x`{.Agda} yields a contradiction for each such `x`{.Agda}, and `absurd♯`{.Agda} refutes the covering.
 <!--zh-->
-给定 `X'`{.Agda} 的指标 `x'`{.Agda} 以及对它的对应者的反驳 `k`{.Agda}。覆盖 `H' x'`{.Agda} 在层化存在量化的意义下给出指标 `x`{.Agda}，使 `r x ≡ r' x'`{.Agda}。`a x`{.Agda} 为 `x`{.Agda} 提供的每个对应者，沿这条路径搬运后都是 `x'`{.Agda} 的对应者，而 `k`{.Agda} 反驳了它。于是对每个这样的 `x`{.Agda}，`a x`{.Agda} 都导出矛盾，`absurd♯`{.Agda} 反驳了这个覆盖。
+给定 `X'`{.Agda} 的索引 `x'`{.Agda} 以及对它的对应者的反驳 `k`{.Agda}。覆盖 `H' x'`{.Agda} 在层化存在量化的意义下给出索引 `x`{.Agda}，使 `r x ≡ r' x'`{.Agda}。`a x`{.Agda} 为 `x`{.Agda} 提供的每个对应者，沿这条路径搬运后都是 `x'`{.Agda} 的对应者，而 `k`{.Agda} 反驳了它。于是对每个这样的 `x`{.Agda}，`a x`{.Agda} 都导出矛盾，`absurd♯`{.Agda} 反驳了这个覆盖。
 <!--ja-->
 `X'`{.Agda} の添字 `x'`{.Agda} と、その対応者の反証 `k`{.Agda} が与えられたとする。被覆 `H' x'`{.Agda} は、層化存在量化の意味で、`r x ≡ r' x'`{.Agda} を満たす添字 `x`{.Agda} を与える。`a x`{.Agda} が `x`{.Agda} に与える対応者はどれも、このパスに沿って輸送すれば `x'`{.Agda} の対応者であり、`k`{.Agda} がそれを反証する。したがってそのような各 `x`{.Agda} について `a x`{.Agda} から矛盾が導かれ、`absurd♯`{.Agda} が被覆を反証する。
 <!--/-->
@@ -1145,7 +1133,7 @@ Let an index `x'`{.Agda} of `X'`{.Agda} and a refutation `k`{.Agda} of its count
 <!--en-->
 Let an index `y`{.Agda} of `Y`{.Agda} and a refutation `k`{.Agda} of its counterparts in `X'`{.Agda} be given. The clause `b y`{.Agda} reduces the goal to refuting every counterpart `u`{.Agda} of `y`{.Agda} in `X`{.Agda}. The covering `H (u .fst)`{.Agda} gives an index `x'`{.Agda} with `r' x' ≡ r (u .fst)`{.Agda}, which after transport is a counterpart of `y`{.Agda} in `X'`{.Agda}. Then `k`{.Agda} refutes it, and `absurd♯`{.Agda} refutes the covering.
 <!--zh-->
-给定 `Y`{.Agda} 的指标 `y`{.Agda} 以及对它在 `X'`{.Agda} 中的对应者的反驳 `k`{.Agda}。子句 `b y`{.Agda} 把目标化为反驳 `y`{.Agda} 在 `X`{.Agda} 中的每个对应者 `u`{.Agda}。覆盖 `H (u .fst)`{.Agda} 给出指标 `x'`{.Agda}，使 `r' x' ≡ r (u .fst)`{.Agda}，经搬运后它是 `y`{.Agda} 在 `X'`{.Agda} 中的对应者。于是 `k`{.Agda} 反驳了它，`absurd♯`{.Agda} 反驳了这个覆盖。
+给定 `Y`{.Agda} 的索引 `y`{.Agda} 以及对它在 `X'`{.Agda} 中的对应者的反驳 `k`{.Agda}。子句 `b y`{.Agda} 把目标化为反驳 `y`{.Agda} 在 `X`{.Agda} 中的每个对应者 `u`{.Agda}。覆盖 `H (u .fst)`{.Agda} 给出索引 `x'`{.Agda}，使 `r' x' ≡ r (u .fst)`{.Agda}，经搬运后它是 `y`{.Agda} 在 `X'`{.Agda} 中的对应者。于是 `k`{.Agda} 反驳了它，`absurd♯`{.Agda} 反驳了这个覆盖。
 <!--ja-->
 `Y`{.Agda} の添字 `y`{.Agda} と、`X'`{.Agda} におけるその対応者の反証 `k`{.Agda} が与えられたとする。節 `b y`{.Agda} により、ゴールは `X`{.Agda} における `y`{.Agda} の対応者 `u`{.Agda} をすべて反証することになる。被覆 `H (u .fst)`{.Agda} は `r' x' ≡ r (u .fst)`{.Agda} を満たす添字 `x'`{.Agda} を与え、輸送すればそれは `X'`{.Agda} における `y`{.Agda} の対応者である。すると `k`{.Agda} がそれを反証し、`absurd♯`{.Agda} が被覆を反証する。
 <!--/-->
@@ -1239,61 +1227,34 @@ seteq X X' ix ix' f g i ~ y =
 ```
 
 <!--en-->
-The hypothesis `H`{.Agda} converts the covering `f x`{.Agda}, stated through a fibre of `ix'`{.Agda}, into a covering of relations: a path `p : ix' x' ≡ ix x`{.Agda} gives the path of relations `λ j z → p j ~ z`{.Agda}.
+Both hypotheses come from one conversion `relCover`{.Agda}. For a family `iu`{.Agda} and a set `v`{.Agda}, it turns a covering stated through a fibre of `iu`{.Agda} over `v`{.Agda} into a covering of relations: a path `p : iu u ≡ v`{.Agda} gives the path of relations `λ j z → p j ~ z`{.Agda}. It recurses on the three constructors of the sheaf existential: it maps a witness along its path and carries `squash♯`{.Agda} and `irrefutable♯`{.Agda} through unchanged.
 <!--zh-->
-假设 `H`{.Agda} 把用 `ix'`{.Agda} 的纤维陈述的覆盖 `f x`{.Agda} 转换成关系的覆盖：路径 `p : ix' x' ≡ ix x`{.Agda} 给出关系的路径 `λ j z → p j ~ z`{.Agda}。
+两个假设都来自同一个转换 `relCover`{.Agda}。对一族 `iu`{.Agda} 与集合 `v`{.Agda}，它把用 `iu`{.Agda} 在 `v`{.Agda} 上的纤维陈述的覆盖转换成关系的覆盖：路径 `p : iu u ≡ v`{.Agda} 给出关系的路径 `λ j z → p j ~ z`{.Agda}。它对层化存在量化的三个构造子递归：沿路径映射见证，并原样带过 `squash♯`{.Agda} 与 `irrefutable♯`{.Agda}。
 <!--ja-->
-仮定 `H`{.Agda} は、`ix'`{.Agda} のファイバーで述べられた被覆 `f x`{.Agda} を関係の被覆に変える。パス `p : ix' x' ≡ ix x`{.Agda} は関係のパス `λ j z → p j ~ z`{.Agda} を与える。
+二つの仮定は一つの変換 `relCover`{.Agda} から得られる。族 `iu`{.Agda} と集合 `v`{.Agda} に対し、これは `v`{.Agda} 上の `iu`{.Agda} のファイバーで述べられた被覆を関係の被覆に変える。パス `p : iu u ≡ v`{.Agda} は関係のパス `λ j z → p j ~ z`{.Agda} を与える。この変換は層化存在量化の三つの構成子について再帰する。証人をそのパスに沿って写し、`squash♯`{.Agda} と `irrefutable♯`{.Agda} はそのまま引き継ぐ。
+<!--/-->
+
+```agda
+  relCover : {U : Type ℓ} (iu : U → V♯) (v : V♯)
+           → ∥ fiber iu v ∥♯[ ℓ ] → ∥ Σ[ u ∶ U ] ((iu u ~_) ≡ (v ~_)) ∥♯[ ℓ ]
+  relCover iu v ∣ u , p ∣♯ = ∣ u , (λ j z → p j ~ z) ∣♯
+  relCover iu v (squash♯ s t j) = squash♯ (relCover iu v s) (relCover iu v t) j
+  relCover iu v (irrefutable♯ P d h) = irrefutable♯ P d (λ p → relCover iu v (h p))
+```
+
+<!--en-->
+The hypothesis `H`{.Agda} applies `relCover`{.Agda} to the covering `f x`{.Agda} of `ix x`{.Agda} by `ix'`{.Agda}, and `H'`{.Agda} to the covering `g x'`{.Agda} in the other direction.
+<!--zh-->
+假设 `H`{.Agda} 把 `relCover`{.Agda} 作用于 `ix'`{.Agda} 对 `ix x`{.Agda} 的覆盖 `f x`{.Agda}，`H'`{.Agda} 则作用于另一方向的覆盖 `g x'`{.Agda}。
+<!--ja-->
+仮定 `H`{.Agda} は、`ix'`{.Agda} による `ix x`{.Agda} の被覆 `f x`{.Agda} に `relCover`{.Agda} を適用し、`H'`{.Agda} は逆向きの被覆 `g x'`{.Agda} に適用する。
 <!--/-->
 
 ```agda
   H : (x : X) → ∥ Σ[ x' ∶ X' ] ((ix' x' ~_) ≡ (ix x ~_)) ∥♯[ ℓ ]
-  H x = localRec (f x)
-    where
-```
-
-<!--en-->
-The conversion `localRec`{.Agda} recurses on the three constructors of the sheaf existential: it maps a witness along its path and carries `squash♯`{.Agda} and `irrefutable♯`{.Agda} through unchanged.
-<!--zh-->
-转换 `localRec`{.Agda} 对层化存在量化的三个构造子递归：它沿路径映射见证，并原样带过 `squash♯`{.Agda} 与 `irrefutable♯`{.Agda}。
-<!--ja-->
-変換 `localRec`{.Agda} は層化存在量化の三つの構成子について再帰する。証人をそのパスに沿って写し、`squash♯`{.Agda} と `irrefutable♯`{.Agda} はそのまま引き継ぐ。
-<!--/-->
-
-```agda
-    localRec : ∥ fiber ix' (ix x) ∥♯[ ℓ ] → ∥ Σ[ x' ∶ X' ] ((ix' x' ~_) ≡ (ix x ~_)) ∥♯[ ℓ ]
-    localRec ∣ x' , p ∣♯ = ∣ x' , (λ j z → p j ~ z) ∣♯
-    localRec (squash♯ s t j) = squash♯ (localRec s) (localRec t) j
-    localRec (irrefutable♯ P d h) = irrefutable♯ P d (λ p → localRec (h p))
-```
-
-<!--en-->
-The hypothesis `H'`{.Agda} converts the covering `g x'`{.Agda} in the other direction.
-<!--zh-->
-假设 `H'`{.Agda} 转换另一方向的覆盖 `g x'`{.Agda}。
-<!--ja-->
-仮定 `H'`{.Agda} は逆向きの被覆 `g x'`{.Agda} を変換する。
-<!--/-->
-
-```agda
+  H x = relCover ix' (ix x) (f x)
   H' : (x' : X') → ∥ Σ[ x ∶ X ] ((ix x ~_) ≡ (ix' x' ~_)) ∥♯[ ℓ ]
-  H' x' = localRec (g x')
-    where
-```
-
-<!--en-->
-Its conversion `localRec`{.Agda} is the same recursion.
-<!--zh-->
-它的转换 `localRec`{.Agda} 是同样的递归。
-<!--ja-->
-その変換 `localRec`{.Agda} は同じ再帰である。
-<!--/-->
-
-```agda
-    localRec : ∥ fiber ix (ix' x') ∥♯[ ℓ ] → ∥ Σ[ x ∶ X ] ((ix x ~_) ≡ (ix' x' ~_)) ∥♯[ ℓ ]
-    localRec ∣ x , p ∣♯ = ∣ x , (λ j z → p j ~ z) ∣♯
-    localRec (squash♯ s t j) = squash♯ (localRec s) (localRec t) j
-    localRec (irrefutable♯ P d h) = irrefutable♯ P d (λ p → localRec (h p))
+  H' x' = relCover ix (ix' x') (g x')
 ```
 
 <!--en-->
@@ -1327,18 +1288,30 @@ trunc x x' p q i j ~ y = isSetHProp♯ ℓ ℓ (x ~ y) (x' ~ y) (λ k → p k ~ 
 
 It remains to show that bisimilar sets are equal and conversely. Equal sets are bisimilar once every set is bisimilar to itself, and for a glued set this needs the bisimulation to a glued set. The converse turns double negations back into sheaf existentials.
 
-**Lemma** (`~glue`{.Agda}) For a set `x`{.Agda} and a glued set `glue P d h`{.Agda}, the bisimulation `x ~ glue P d h`{.Agda} is the gluing of the bisimulations `x ~ h p`{.Agda}.
+The next lemma is proved by elimination into a statement quantified over three arguments, the data `P`{.Agda}, `d`{.Agda} and `h`{.Agda} of a glued set. Such a statement is a proposition by `isPropΠ3`{.Agda}, which closes propositions under dependent functions of three arguments.
 <!--zh-->
 ### 互模拟就是相等
 
 剩下要证明互模拟的集合相等，反之亦然。只要每个集合都与自身互模拟，相等的集合就互模拟；对粘合集合，这需要到粘合集合的互模拟。反方向则把双重否定变回层化存在量化。
 
-**引理** (`~glue`{.Agda}) 给定集合 `x`{.Agda} 与粘合集合 `glue P d h`{.Agda}，互模拟 `x ~ glue P d h`{.Agda} 是各互模拟 `x ~ h p`{.Agda} 的粘合。
+下一个引理通过消去到一个对三个参数量化的陈述来证明，这三个参数是粘合集合的数据 `P`{.Agda}、`d`{.Agda} 与 `h`{.Agda}。由 `isPropΠ3`{.Agda}，这样的陈述是命题：三个参数、取值于命题的依值函数仍是命题。
 <!--ja-->
 ### 双模倣は等しさである
 
 残るのは、双模倣な集合が等しいこととその逆を示すことである。すべての集合が自分自身と双模倣であれば、等しい集合は双模倣である。貼り合わせた集合についてこれを示すには、貼り合わせた集合への双模倣が必要になる。逆向きでは、二重否定を層化存在量化へ戻す。
 
+次の補題は、三つの引数、すなわち貼り合わせた集合のデータ `P`{.Agda}、`d`{.Agda}、`h`{.Agda} について量化した主張への除去で証明する。そのような主張は `isPropΠ3`{.Agda} により命題である。`isPropΠ3`{.Agda} は、命題に値をとる三引数の依存関数が再び命題であることを述べる。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.HLevels using ( isPropΠ3 )
+```
+
+<!--en-->
+**Lemma** (`~glue`{.Agda}) For a set `x`{.Agda} and a glued set `glue P d h`{.Agda}, the bisimulation `x ~ glue P d h`{.Agda} is the gluing of the bisimulations `x ~ h p`{.Agda}.
+<!--zh-->
+**引理** (`~glue`{.Agda}) 给定集合 `x`{.Agda} 与粘合集合 `glue P d h`{.Agda}，互模拟 `x ~ glue P d h`{.Agda} 是各互模拟 `x ~ h p`{.Agda} 的粘合。
+<!--ja-->
 **補題** (`~glue`{.Agda}) 集合 `x`{.Agda} と貼り合わせた集合 `glue P d h`{.Agda} に対し、双模倣 `x ~ glue P d h`{.Agda} は双模倣 `x ~ h p`{.Agda} の貼り合わせである。
 <!--/-->
 
@@ -1379,7 +1352,7 @@ private
 <!--en-->
 **Proof** By `elimProp`{.Agda}. For a presented set `sett X ix`{.Agda}, each index `x`{.Agda} is its own counterpart, with `ix x ~ ix x`{.Agda} given by the induction hypothesis `ih x`{.Agda}; this refutes every refutation `k`{.Agda} in both clauses. For a glued set, the goal unfolds to a proof of `h p ~ glue P d h`{.Agda} for every proof `p`{.Agda}. By `~glue`{.Agda}, this is the gluing of `h p ~ h p'`{.Agda} over the proofs `p'`{.Agda}. Since `P`{.Agda} is a proposition, `p`{.Agda} equals `p'`{.Agda}, and the induction hypothesis `ih p`{.Agda} is transported along the image of this path under `h`{.Agda}.
 <!--zh-->
-**证明** 用 `elimProp`{.Agda}。对呈现集合 `sett X ix`{.Agda}，每个指标 `x`{.Agda} 是它自己的对应者，`ix x ~ ix x`{.Agda} 由归纳假设 `ih x`{.Agda} 给出；这在两个子句中都反驳了每个反驳 `k`{.Agda}。对粘合集合，目标展开为对每个证明 `p`{.Agda} 给出 `h p ~ glue P d h`{.Agda} 的证明。由 `~glue`{.Agda}，这是 `h p ~ h p'`{.Agda} 在各证明 `p'`{.Agda} 上的粘合。由于 `P`{.Agda} 是命题，`p`{.Agda} 等于 `p'`{.Agda}，于是把归纳假设 `ih p`{.Agda} 沿这条路径在 `h`{.Agda} 下的像搬运即可。
+**证明** 用 `elimProp`{.Agda}。对呈现集合 `sett X ix`{.Agda}，每个索引 `x`{.Agda} 是它自己的对应者，`ix x ~ ix x`{.Agda} 由归纳假设 `ih x`{.Agda} 给出；这在两个子句中都反驳了每个反驳 `k`{.Agda}。对粘合集合，目标展开为对每个证明 `p`{.Agda} 给出 `h p ~ glue P d h`{.Agda} 的证明。由 `~glue`{.Agda}，这是 `h p ~ h p'`{.Agda} 在各证明 `p'`{.Agda} 上的粘合。由于 `P`{.Agda} 是命题，`p`{.Agda} 等于 `p'`{.Agda}，于是把归纳假设 `ih p`{.Agda} 沿这条路径在 `h`{.Agda} 下的像搬运即可。
 <!--ja-->
 **証明** `elimProp`{.Agda} による。提示された集合 `sett X ix`{.Agda} では、各添字 `x`{.Agda} が自分自身の対応者であり、`ix x ~ ix x`{.Agda} は帰納法の仮定 `ih x`{.Agda} が与える。これが両方の節で反証 `k`{.Agda} をすべて反証する。貼り合わせた集合では、ゴールは各証明 `p`{.Agda} について `h p ~ glue P d h`{.Agda} の証明を与えることに展開される。`~glue`{.Agda} により、これは証明 `p'`{.Agda} にわたる `h p ~ h p'`{.Agda} の貼り合わせである。`P`{.Agda} は命題なので `p`{.Agda} は `p'`{.Agda} に等しく、帰納法の仮定 `ih p`{.Agda} をこのパスの `h`{.Agda} による像に沿って輸送すればよい。
 <!--/-->
@@ -1478,7 +1451,7 @@ If `y`{.Agda} is also presented, as `sett Y iy`{.Agda}, the bisimulation is a pa
 <!--en-->
 The covering `fw x`{.Agda} of `ix x`{.Agda} by `iy`{.Agda} is a sheaf existential. The clause `a x`{.Agda} is the double negation of the existence of an index of `Y`{.Agda} bisimilar to `x`{.Agda}. That existence is a Σ type at level `ℓ`{.Agda}, the level of the tests, so `¬¬→∥∥♯₀`{.Agda} turns the double negation into a sheaf existential. For each witness `u`{.Agda}, the induction hypothesis turns the bisimilarity into a path between `ix x`{.Agda} and `iy (u .fst)`{.Agda}, and `map♯`{.Agda} applies this to the witness.
 <!--zh-->
-`iy`{.Agda} 对 `ix x`{.Agda} 的覆盖 `fw x`{.Agda} 是层化存在量化。子句 `a x`{.Agda} 是「`Y`{.Agda} 中存在与 `x`{.Agda} 互模拟的指标」的双重否定。这个存在是等级 `ℓ`{.Agda} 上的 Σ 类型，而 `ℓ`{.Agda} 正是检验所在的等级，所以 `¬¬→∥∥♯₀`{.Agda} 把双重否定变成层化存在量化。对每个见证 `u`{.Agda}，归纳假设把互模拟变成 `ix x`{.Agda} 与 `iy (u .fst)`{.Agda} 之间的路径，`map♯`{.Agda} 把它作用于见证。
+`iy`{.Agda} 对 `ix x`{.Agda} 的覆盖 `fw x`{.Agda} 是层化存在量化。子句 `a x`{.Agda} 是「`Y`{.Agda} 中存在与 `x`{.Agda} 互模拟的索引」的双重否定。这个存在是等级 `ℓ`{.Agda} 上的 Σ 类型，而 `ℓ`{.Agda} 正是检验所在的等级，所以 `¬¬→∥∥♯₀`{.Agda} 把双重否定变成层化存在量化。对每个见证 `u`{.Agda}，归纳假设把互模拟变成 `ix x`{.Agda} 与 `iy (u .fst)`{.Agda} 之间的路径，`map♯`{.Agda} 把它作用于见证。
 <!--ja-->
 `iy`{.Agda} による `ix x`{.Agda} の被覆 `fw x`{.Agda} は層化存在量化である。節 `a x`{.Agda} は、`x`{.Agda} と双模倣な `Y`{.Agda} の添字の存在の二重否定である。この存在はレベル `ℓ`{.Agda} の Σ 型であり、`ℓ`{.Agda} は検査のレベルなので、`¬¬→∥∥♯₀`{.Agda} が二重否定を層化存在量化に変える。各証人 `u`{.Agda} について、帰納法の仮定が双模倣を `ix x`{.Agda} と `iy (u .fst)`{.Agda} の間のパスに変え、`map♯`{.Agda} がそれを証人に適用する。
 <!--/-->
@@ -1517,6 +1490,18 @@ If `y`{.Agda} is `glue P d h`{.Agda}, the bisimulation gives `sett X ix ~ h p`{.
 ```
 
 <!--en-->
+Two propositions that imply each other are equivalent types: the library tool `propBiimpl→Equiv`{.Agda} builds the equivalence from the two implications.
+<!--zh-->
+互相蕴涵的两个命题是等价的类型：库工具 `propBiimpl→Equiv`{.Agda} 由这两个蕴涵构造出等价。
+<!--ja-->
+互いに含意しあう二つの命題は同値な型である。ライブラリの道具 `propBiimpl→Equiv`{.Agda} が、二つの含意からその同値を作る。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv )
+```
+
+<!--en-->
 **Theorem** (`≡≃~`{.Agda}) For sets `x`{.Agda} and `y`{.Agda}, the path type `x ≡ y`{.Agda} is equivalent to the underlying type of `x ~ y`{.Agda}. Both are propositions, and `≡→~`{.Agda} and `~→≡`{.Agda} are the two implications that `propBiimpl→Equiv`{.Agda} combines.
 <!--zh-->
 **定理** (`≡≃~`{.Agda}) 给定集合 `x`{.Agda} 与 `y`{.Agda}，路径类型 `x ≡ y`{.Agda} 等价于 `x ~ y`{.Agda} 的底层类型。两边都是命题，`≡→~`{.Agda} 与 `~→≡`{.Agda} 是由 `propBiimpl→Equiv`{.Agda} 合在一起的两个蕴涵。
@@ -1530,11 +1515,11 @@ If `y`{.Agda} is `glue P d h`{.Agda}, the bisimulation gives `sett X ix ~ h p`{.
 ```
 
 <!--en-->
-**Corollary** (`locallySmall`{.Agda}) Equality of sets has a small copy: for sets `x`{.Agda} and `y`{.Agda}, the bisimulation `x ~ y`{.Agda} is a proposition at level `ℓ`{.Agda} equivalent to `Path♯ x y`{.Agda}. A type whose path types all have small copies is called **locally small**, so the hierarchy is locally small.
+**Corollary** (`locallySmall`{.Agda}) Equality of sets has a small copy: for sets `x`{.Agda} and `y`{.Agda}, the bisimulation `x ~ y`{.Agda} is a proposition at level `ℓ`{.Agda} equivalent to `Path♯ x y`{.Agda}. A type whose path types all have small copies is called [locally small]{.term-intro #locally-small}, so the hierarchy is locally small.
 <!--zh-->
-**推论** (`locallySmall`{.Agda}) 集合之间的相等有小副本：给定集合 `x`{.Agda} 与 `y`{.Agda}，互模拟 `x ~ y`{.Agda} 是等级 `ℓ`{.Agda} 上与 `Path♯ x y`{.Agda} 等价的命题。所有路径类型都有小副本的类型称为**局部小的**，所以[层级]{.term-ref #hierarchy}是局部小的。
+**推论** (`locallySmall`{.Agda}) 集合之间的相等有小副本：给定集合 `x`{.Agda} 与 `y`{.Agda}，互模拟 `x ~ y`{.Agda} 是等级 `ℓ`{.Agda} 上与 `Path♯ x y`{.Agda} 等价的命题。所有路径类型都有小副本的类型称为[局部小的]{.term-intro #locally-small}，所以[层级]{.term-ref #hierarchy}是局部小的。
 <!--ja-->
-**系** (`locallySmall`{.Agda}) 集合の間の等しさは小さな複製をもつ。集合 `x`{.Agda} と `y`{.Agda} に対し、双模倣 `x ~ y`{.Agda} は `Path♯ x y`{.Agda} と同値なレベル `ℓ`{.Agda} の命題である。すべてのパス型が小さな複製をもつ型を**局所的に小さい**と呼ぶ。したがって階層は局所的に小さい。
+**系** (`locallySmall`{.Agda}) 集合の間の等しさは小さな複製をもつ。集合 `x`{.Agda} と `y`{.Agda} に対し、双模倣 `x ~ y`{.Agda} は `Path♯ x y`{.Agda} と同値なレベル `ℓ`{.Agda} の命題である。すべてのパス型が小さな複製をもつ型を[局所的に小さい]{.term-intro #locally-small}と呼ぶ。したがって階層は局所的に小さい。
 <!--/-->
 
 ```agda
@@ -1551,9 +1536,9 @@ Membership in a presented set `sett X ix`{.Agda} is the sheaf existential of an 
 <!--zh-->
 ## 小成员关系
 
-属于呈现集合 `sett X ix`{.Agda}，是「存在一个指标，其取值是给定的集合」的层化存在量化，这是等级 `ℓ-suc ℓ`{.Agda} 上的命题。把其中的路径换成互模拟、把层化存在量化换成双重否定，就得到一个小真值。我们证明二者一致，粘合集合的情形则由 `elimProp`{.Agda} 得到。
+属于呈现集合 `sett X ix`{.Agda}，是「存在一个索引，其取值是给定的集合」的层化存在量化，这是等级 `ℓ-suc ℓ`{.Agda} 上的命题。把其中的路径换成互模拟、把层化存在量化换成双重否定，就得到一个小真值。我们证明二者一致，粘合集合的情形则由 `elimProp`{.Agda} 得到。
 
-**引理** (`∈sett≃`{.Agda}) 给定集合 `z`{.Agda} 与呈现集合 `sett X ix`{.Agda}，类型 `z ∈ᵗ sett X ix`{.Agda} 等价于「存在指标 `x`{.Agda} 使 `ix x ~ z`{.Agda}」的双重否定。两边都是命题，所以只需给出每个方向的蕴涵 (`propBiimpl→Equiv`{.Agda})。
+**引理** (`∈sett≃`{.Agda}) 给定集合 `z`{.Agda} 与呈现集合 `sett X ix`{.Agda}，类型 `z ∈ᵗ sett X ix`{.Agda} 等价于「存在索引 `x`{.Agda} 使 `ix x ~ z`{.Agda}」的双重否定。两边都是命题，所以只需给出每个方向的蕴涵 (`propBiimpl→Equiv`{.Agda})。
 <!--ja-->
 ## 小さな帰属
 
@@ -1573,7 +1558,7 @@ private
 <!--en-->
 For the forward implication, let a membership `m`{.Agda} and a refutation `k`{.Agda} of the existence be given. Each witness of `m`{.Agda} is an index with a path to `z`{.Agda}, which `≡→~`{.Agda} turns into a bisimilar index, refuted by `k`{.Agda}. Thus `absurd♯`{.Agda} refutes `m`{.Agda}.
 <!--zh-->
-对正向的蕴涵，给定成员关系的证明 `m`{.Agda} 与对该存在的反驳 `k`{.Agda}。`m`{.Agda} 的每个见证都是带有通往 `z`{.Agda} 的路径的指标，`≡→~`{.Agda} 把它变成互模拟的指标，而 `k`{.Agda} 反驳了它。因此 `absurd♯`{.Agda} 反驳了 `m`{.Agda}。
+对正向的蕴涵，给定成员关系的证明 `m`{.Agda} 与对该存在的反驳 `k`{.Agda}。`m`{.Agda} 的每个见证都是带有通往 `z`{.Agda} 的路径的索引，`≡→~`{.Agda} 把它变成互模拟的索引，而 `k`{.Agda} 反驳了它。因此 `absurd♯`{.Agda} 反驳了 `m`{.Agda}。
 <!--ja-->
 順向きの含意では、帰属の証明 `m`{.Agda} と、その存在の反証 `k`{.Agda} が与えられたとする。`m`{.Agda} の各証人は `z`{.Agda} へのパスをもつ添字であり、`≡→~`{.Agda} がそれを双模倣な添字に変え、`k`{.Agda} がそれを反証する。したがって `absurd♯`{.Agda} が `m`{.Agda} を反証する。
 <!--/-->
@@ -1586,14 +1571,26 @@ For the forward implication, let a membership `m`{.Agda} and a refutation `k`{.A
 <!--en-->
 For the converse, the index type `X`{.Agda} lies at the level of the tests, so `¬¬→∥∥♯₀`{.Agda} turns the double negation into a sheaf existential. Each bisimilar index `u`{.Agda} gives a path to `z`{.Agda} by `~→≡`{.Agda}, and `map♯`{.Agda} applies this to the witness.
 <!--zh-->
-反方向上，索引类型 `X`{.Agda} 位于检验所在的等级，所以 `¬¬→∥∥♯₀`{.Agda} 把双重否定变成层化存在量化。每个互模拟的指标 `u`{.Agda} 由 `~→≡`{.Agda} 给出通往 `z`{.Agda} 的路径，`map♯`{.Agda} 把它作用于见证。
+反方向上，索引类型 `X`{.Agda} 位于检验所在的等级，所以 `¬¬→∥∥♯₀`{.Agda} 把双重否定变成层化存在量化。每个互模拟的索引 `u`{.Agda} 由 `~→≡`{.Agda} 给出通往 `z`{.Agda} 的路径，`map♯`{.Agda} 把它作用于见证。
 <!--ja-->
-逆向きでは、添字の型 `X`{.Agda} が検査のレベルにあるので、`¬¬→∥∥♯₀`{.Agda} が二重否定を層化存在量化に変える。双模倣な添字 `u`{.Agda} はそれぞれ `~→≡`{.Agda} により `z`{.Agda} へのパスを与え、`map♯`{.Agda} がそれを証人に適用する。
+逆向きでは、添字型 `X`{.Agda} が検査のレベルにあるので、`¬¬→∥∥♯₀`{.Agda} が二重否定を層化存在量化に変える。双模倣な添字 `u`{.Agda} はそれぞれ `~→≡`{.Agda} により `z`{.Agda} へのパスを与え、`map♯`{.Agda} がそれを証人に適用する。
 <!--/-->
 
 ```agda
     from : ⟨ ¬¬♯ (Σ[ x ∶ X ] ⟨ ix x ~ z ⟩♯) ⟩♯ → z ∈ᵗ sett X ix
     from nnu = map♯ (λ u → u .fst , ~→≡ _ _ (u .snd)) (¬¬→∥∥♯₀ nnu)
+```
+
+<!--en-->
+Membership in a glued set is a dependent function type over the proofs of an irrefutable proposition, so its small copy needs equivalences of dependent function types. The library tool `equivΠCod`{.Agda} builds one from equivalences of the values, pointwise on the codomain.
+<!--zh-->
+属于粘合集合是不可反驳命题的证明上的依值函数类型，所以它的小副本需要依值函数类型之间的等价。库工具 `equivΠCod`{.Agda} 由取值之间的等价，在值域上逐点构造这样的等价。
+<!--ja-->
+貼り合わせた集合への帰属は、反論不能な命題の証明の上の依存関数型である。そのためその小さな複製には、依存関数型の間の同値が要る。ライブラリの道具 `equivΠCod`{.Agda} は、値の間の同値から、値域で各点ごとにそのような同値を作る。
+<!--/-->
+
+```agda
+open import Cubical.Foundations.Equiv using ( equivΠCod )
 ```
 
 <!--en-->
@@ -1658,7 +1655,7 @@ A set built by `glue`{.Agda} is not of the form `sett X ix`{.Agda}. Every set ne
 <!--ja-->
 ## 提示と条件による分出
 
-`glue`{.Agda} で作った集合は `sett X ix`{.Agda} の形をしていない。それでもすべての集合は、層化存在量化の意味で、ある提示された集合に等しい。また提示された集合は、添字の型を制限することで、小さな条件を満たす要素だけに切り詰められる。
+`glue`{.Agda} で作った集合は `sett X ix`{.Agda} の形をしていない。それでもすべての集合は、層化存在量化の意味で、ある提示された集合に等しい。また提示された集合は、添字型を制限することで、小さな条件を満たす要素だけに切り詰められる。
 
 **定義** (`isPresented`{.Agda}) 集合 `v`{.Agda} に対し、`isPresented v`{.Agda} は、層化存在量化の意味で、ある型 `X : Type ℓ`{.Agda} と族 `ix`{.Agda} について `v`{.Agda} が `sett X ix`{.Agda} に等しい、という命題である。
 <!--/-->
@@ -1687,7 +1684,7 @@ presented = elimProp (λ v → isPresented v .snd)
 <!--en-->
 Separation here is the operation of set theory that keeps the members satisfying a condition, not the constructor `sep`{.Agda}. Fix a condition `φ`{.Agda} on sets valued in the small truth values. Because each `φ (ix x)`{.Agda} is small, the indices `x`{.Agda} of a presentation `ix`{.Agda} that satisfy it form a type at level `ℓ`{.Agda}, which indexes a set. The module below defines this separation `separate₀`{.Agda} by recursion and proves that its members are exactly the members of the original set that satisfy `φ`{.Agda}.
 <!--zh-->
-这里的分离是集合论中保留满足某个条件的元素的运算，而不是构造子 `sep`{.Agda}。固定一个取值于小真值的集合上的条件 `φ`{.Agda}。因为每个 `φ (ix x)`{.Agda} 都是小的，呈现 `ix`{.Agda} 中满足它的指标 `x`{.Agda} 构成等级 `ℓ`{.Agda} 上的类型，可以索引一个集合。下面的模块递归地定义这一分离 `separate₀`{.Agda}，并证明它的元素恰是原集合中满足 `φ`{.Agda} 的元素。
+这里的分离是集合论中保留满足某个条件的元素的运算，而不是构造子 `sep`{.Agda}。固定一个取值于小真值的集合上的条件 `φ`{.Agda}。因为每个 `φ (ix x)`{.Agda} 都是小的，呈现 `ix`{.Agda} 中满足它的索引 `x`{.Agda} 构成等级 `ℓ`{.Agda} 上的类型，可以索引一个集合。下面的模块递归地定义这一分离 `separate₀`{.Agda}，并证明它的元素恰是原集合中满足 `φ`{.Agda} 的元素。
 <!--ja-->
 ここでの分出は、条件を満たす要素を残す集合論の操作であり、構成子 `sep`{.Agda} のことではない。小さな真理値に値をとる集合上の条件 `φ`{.Agda} を固定する。各 `φ (ix x)`{.Agda} は小さいので、提示 `ix`{.Agda} の添字 `x`{.Agda} のうちそれを満たすものはレベル `ℓ`{.Agda} の型をなし、集合を添字づける。次のモジュールは、この分出 `separate₀`{.Agda} を再帰で定め、その要素がちょうど元の集合の要素のうち `φ`{.Agda} を満たすものであることを証明する。
 <!--/-->
@@ -1703,7 +1700,7 @@ module _ (φ : V♯ → Ω♯ ℓ) where
 <!--en-->
 **Construction** (`Sub`{.Agda}) For a presentation `ix : X → V♯`{.Agda}, `Sub X ix`{.Agda} is the type of indices `x`{.Agda} together with a proof of `φ (ix x)`{.Agda}. It lies at level `ℓ`{.Agda} because the truth value `φ (ix x)`{.Agda} is small.
 <!--zh-->
-**构造** (`Sub`{.Agda}) 给定呈现 `ix : X → V♯`{.Agda}，`Sub X ix`{.Agda} 是指标 `x`{.Agda} 连同 `φ (ix x)`{.Agda} 的证明所成的类型。它位于等级 `ℓ`{.Agda}，因为真值 `φ (ix x)`{.Agda} 是小的。
+**构造** (`Sub`{.Agda}) 给定呈现 `ix : X → V♯`{.Agda}，`Sub X ix`{.Agda} 是索引 `x`{.Agda} 连同 `φ (ix x)`{.Agda} 的证明所成的类型。它位于等级 `ℓ`{.Agda}，因为真值 `φ (ix x)`{.Agda} 是小的。
 <!--ja-->
 **構成** (`Sub`{.Agda}) 提示 `ix : X → V♯`{.Agda} に対し、`Sub X ix`{.Agda} は添字 `x`{.Agda} と `φ (ix x)`{.Agda} の証明との組の型である。真理値 `φ (ix x)`{.Agda} が小さいので、これはレベル `ℓ`{.Agda} にある。
 <!--/-->
@@ -1717,7 +1714,7 @@ module _ (φ : V♯ → Ω♯ ℓ) where
 <!--en-->
 **Lemma** (`transfer₀`{.Agda}) Coverings pass to the subtypes. If every `ix x`{.Agda} is a value of `iy`{.Agda} in the sense of the sheaf existential, the same holds for the presentations restricted to `Sub X ix`{.Agda} and `Sub Y iy`{.Agda}. For `u : Sub X ix`{.Agda}, the covering gives an index `y`{.Agda} with `iy y ≡ ix (u .fst)`{.Agda}, and transporting the proof of `φ`{.Agda} back along this path puts `y`{.Agda} into `Sub Y iy`{.Agda}.
 <!--zh-->
-**引理** (`transfer₀`{.Agda}) 覆盖传到子类型上：若每个 `ix x`{.Agda} 在层化存在量化的意义下是 `iy`{.Agda} 的取值，则限制到 `Sub X ix`{.Agda} 与 `Sub Y iy`{.Agda} 的呈现也是如此。对 `u : Sub X ix`{.Agda}，覆盖给出指标 `y`{.Agda}，使 `iy y ≡ ix (u .fst)`{.Agda}；把 `φ`{.Agda} 的证明沿这条路径反向搬运，就使 `y`{.Agda} 属于 `Sub Y iy`{.Agda}。
+**引理** (`transfer₀`{.Agda}) 覆盖传到子类型上：若每个 `ix x`{.Agda} 在层化存在量化的意义下是 `iy`{.Agda} 的取值，则限制到 `Sub X ix`{.Agda} 与 `Sub Y iy`{.Agda} 的呈现也是如此。对 `u : Sub X ix`{.Agda}，覆盖给出索引 `y`{.Agda}，使 `iy y ≡ ix (u .fst)`{.Agda}；把 `φ`{.Agda} 的证明沿这条路径反向搬运，就使 `y`{.Agda} 属于 `Sub Y iy`{.Agda}。
 <!--ja-->
 **補題** (`transfer₀`{.Agda}) 被覆は部分型へ移る。各 `ix x`{.Agda} が層化存在量化の意味で `iy`{.Agda} の値なら、`Sub X ix`{.Agda} と `Sub Y iy`{.Agda} に制限した提示についても同じことが成り立つ。`u : Sub X ix`{.Agda} に対し、被覆は `iy y ≡ ix (u .fst)`{.Agda} を満たす添字 `y`{.Agda} を与え、`φ`{.Agda} の証明をこのパスに沿って逆向きに輸送すれば、`y`{.Agda} は `Sub Y iy`{.Agda} に入る。
 <!--/-->
@@ -1842,7 +1839,7 @@ Membership, the bisimulation and separation are the recursions out of `V♯`{.Ag
 <!--en-->
 For a presented set, membership of `z`{.Agda} in the restricted presentation is a sheaf existential. Its witnesses are indices `x`{.Agda} with `φ (ix x)`{.Agda}, each with a path from `ix x`{.Agda} to `z`{.Agda}. The goal is a product of two null propositions, null by `null×`{.Agda}, so `rec♯`{.Agda} lets us use an actual such index. It witnesses membership in `sett X ix`{.Agda}, and transporting `φ (ix x)`{.Agda} along the path gives `φ z`{.Agda}.
 <!--zh-->
-对呈现集合，`z`{.Agda} 属于限制后的呈现，在层化存在量化的意义下，是指存在满足 `φ (ix x)`{.Agda} 的指标 `x`{.Agda} 以及从 `ix x`{.Agda} 到 `z`{.Agda} 的路径。目标是两个零化命题的积，由 `null×`{.Agda} 是零化的，所以 `rec♯`{.Agda} 允许我们使用一个实际的这样的指标。它见证 `z`{.Agda} 属于 `sett X ix`{.Agda}，而把 `φ (ix x)`{.Agda} 沿路径搬运就得到 `φ z`{.Agda}。
+对呈现集合，`z`{.Agda} 属于限制后的呈现，在层化存在量化的意义下，是指存在满足 `φ (ix x)`{.Agda} 的索引 `x`{.Agda} 以及从 `ix x`{.Agda} 到 `z`{.Agda} 的路径。目标是两个零化命题的积，由 `null×`{.Agda} 是零化的，所以 `rec♯`{.Agda} 允许我们使用一个实际的这样的索引。它见证 `z`{.Agda} 属于 `sett X ix`{.Agda}，而把 `φ (ix x)`{.Agda} 沿路径搬运就得到 `φ z`{.Agda}。
 <!--ja-->
 提示された集合では、制限した提示への `z`{.Agda} の帰属は、層化存在量化の意味で、`φ (ix x)`{.Agda} を満たす添字 `x`{.Agda} と `ix x`{.Agda} から `z`{.Agda} へのパスである。ゴールは二つの零化命題の積であり、`null×`{.Agda} により零化的なので、`rec♯`{.Agda} によりそのような実際の添字を使える。それが `sett X ix`{.Agda} への帰属の証人となり、`φ (ix x)`{.Agda} をパスに沿って輸送すれば `φ z`{.Agda} が得られる。
 <!--/-->
@@ -1886,7 +1883,7 @@ For a glued set, membership in `separate₀ (glue P d h)`{.Agda} gives membershi
 <!--en-->
 For a presented set, membership of `z`{.Agda} is a sheaf existential of an index `x`{.Agda} with a path from `ix x`{.Agda} to `z`{.Agda}. Given `φ z`{.Agda}, transporting it back along the path puts `x`{.Agda} into `Sub X ix`{.Agda}, and `map♯`{.Agda} does this to every witness.
 <!--zh-->
-对呈现集合，`z`{.Agda} 的成员关系是带有从 `ix x`{.Agda} 到 `z`{.Agda} 的路径的指标 `x`{.Agda} 的层化存在量化。给定 `φ z`{.Agda}，把它沿路径反向搬运就使 `x`{.Agda} 属于 `Sub X ix`{.Agda}，`map♯`{.Agda} 对每个见证都这样做。
+对呈现集合，`z`{.Agda} 的成员关系是带有从 `ix x`{.Agda} 到 `z`{.Agda} 的路径的索引 `x`{.Agda} 的层化存在量化。给定 `φ z`{.Agda}，把它沿路径反向搬运就使 `x`{.Agda} 属于 `Sub X ix`{.Agda}，`map♯`{.Agda} 对每个见证都这样做。
 <!--ja-->
 提示された集合では、`z`{.Agda} の帰属は、`ix x`{.Agda} から `z`{.Agda} へのパスをもつ添字 `x`{.Agda} の層化存在量化である。`φ z`{.Agda} が与えられれば、それをパスに沿って逆向きに輸送すると `x`{.Agda} は `Sub X ix`{.Agda} に入り、`map♯`{.Agda} がこれを各証人に施す。
 <!--/-->
@@ -1917,19 +1914,19 @@ For a glued set, membership in `glue P d h`{.Agda} and in its separation are uni
 <!--en-->
 ## Recap
 
-The cumulative hierarchy `V♯`{.Agda} is the higher inductive type of presented sets. Its constructor `seteq`{.Agda} identifies presentations with the same values, in the sense of the sheaf existential. The constructors `glue`{.Agda}, `glue-β`{.Agda} and `sep`{.Agda} glue along irrefutable propositions, and `trunc`{.Agda} makes it an h-set. Its membership `_∈_`{.Agda} and its equality (`nullPath`{.Agda}) are null propositions, which form the structure `𝒮̃ᵥ`{.Agda}. Elimination into propositions (`elimProp`{.Agda}) and into null propositions (`elimNull`{.Agda}) needs only the point constructors, and `V♯`{.Agda} is a sheaf (`isSheafV♯`{.Agda}). Sets with the same members are equal (`extensionality`{.Agda}, `extensionalV`{.Agda}). Membership is well-founded in the sheafified sense (`foundationV`{.Agda}), which gives recursion (`∈-rec`{.Agda}, `∈-rec-eq`{.Agda}) and induction (`∈-induction`{.Agda}) along membership, and no set is a member of itself (`∈-irrefl`{.Agda}). The members of a set form the type `Mem`{.Agda}. The bisimulation `_~_`{.Agda}, valued in the small truth values, is equivalent to equality (`≡≃~`{.Agda}). So the hierarchy is locally small (`locallySmall`{.Agda}), and membership has a small copy too (`∈-small`{.Agda}, `∈-smallNull`{.Agda}). Every set is presented (`presented`{.Agda}), and separation by a small condition (`separate₀`{.Agda}) has exactly the expected members (`separate₀→`{.Agda}, `separate₀←`{.Agda}).
+The cumulative hierarchy `V♯`{.Agda} is the higher inductive type of presented sets. Its constructor `seteq`{.Agda} identifies presentations with the same values, in the sense of the sheaf existential. The constructors `glue`{.Agda}, `glue-β`{.Agda} and `sep`{.Agda} glue along irrefutable propositions and make `V♯`{.Agda} a sheaf (`isSheafV♯`{.Agda}), and `trunc`{.Agda} makes it an h-set. Its membership `_∈_`{.Agda} and its equality (`nullPath`{.Agda}) are null propositions, which form the structure `𝒮̃ᵥ`{.Agda}, and the members of a set form the type `Mem`{.Agda}. Elimination into propositions (`elimProp`{.Agda}) and into null propositions (`elimNull`{.Agda}) needs only the point constructors. Sets with the same members are equal (`extensionality`{.Agda}, `extensionalV`{.Agda}). Membership is well-founded in the sheafified sense (`foundationV`{.Agda}), which gives recursion (`∈-rec`{.Agda}, `∈-rec-eq`{.Agda}) and induction (`∈-induction`{.Agda}) along membership, and no set is a member of itself (`∈-irrefl`{.Agda}). The bisimulation `_~_`{.Agda}, valued in the small truth values, is equivalent to equality (`≡≃~`{.Agda}). So the hierarchy is locally small (`locallySmall`{.Agda}), and membership has a small copy too (`∈-small`{.Agda}, `∈-smallNull`{.Agda}). Every set is presented (`presented`{.Agda}), and separation by a small condition (`separate₀`{.Agda}) has exactly the expected members (`separate₀→`{.Agda}, `separate₀←`{.Agda}).
 
 Thus the iterative conception yields a sheaf of sets, with no assumption. Its equality and membership are null propositions with small copies, and its membership is well-founded. The next chapter turns to the type `Mem v`{.Agda} of the members of a set, which lies one level up, and asks for a copy of it at level `ℓ`{.Agda}.
 <!--zh-->
 ## 小结
 
-累积层级 `V♯`{.Agda} 是呈现集合的高阶归纳类型：`seteq`{.Agda} 在层化存在量化的意义下把取值相同的呈现等同起来，`glue`{.Agda}、`glue-β`{.Agda} 与 `sep`{.Agda} 沿不可反驳命题粘合，`trunc`{.Agda} 使它成为 h-集合。它的成员关系 `_∈_`{.Agda} 与相等 (`nullPath`{.Agda}) 都是零化命题，二者构成结构 `𝒮̃ᵥ`{.Agda}。到命题的消去 (`elimProp`{.Agda}) 与到零化命题的消去 (`elimNull`{.Agda}) 只需要点构造子的情形，而 `V♯`{.Agda} 是[层]{.term-ref #sheaf} (`isSheafV♯`{.Agda})。有相同元素的集合相等 (`extensionality`{.Agda}、`extensionalV`{.Agda})。成员关系在层化的意义下是良基的 (`foundationV`{.Agda})，由此得到沿成员关系的递归 (`∈-rec`{.Agda}、`∈-rec-eq`{.Agda}) 与归纳 (`∈-induction`{.Agda})，并且没有集合属于它自身 (`∈-irrefl`{.Agda})。集合的元素构成类型 `Mem`{.Agda}。取值于小真值的互模拟 `_~_`{.Agda} 等价于相等 (`≡≃~`{.Agda})，所以[层级]{.term-ref #hierarchy}是局部小的 (`locallySmall`{.Agda})，成员关系也有小副本 (`∈-small`{.Agda}、`∈-smallNull`{.Agda})。每个集合都是呈现的 (`presented`{.Agda})，按小条件的分离 (`separate₀`{.Agda}) 恰有预期的元素 (`separate₀→`{.Agda}、`separate₀←`{.Agda})。
+累积层级 `V♯`{.Agda} 是呈现集合的高阶归纳类型：`seteq`{.Agda} 在层化存在量化的意义下把取值相同的呈现等同起来，`glue`{.Agda}、`glue-β`{.Agda} 与 `sep`{.Agda} 沿不可反驳命题粘合，并使 `V♯`{.Agda} 成为[层]{.term-ref #sheaf} (`isSheafV♯`{.Agda})，`trunc`{.Agda} 使它成为 h-集合。它的成员关系 `_∈_`{.Agda} 与相等 (`nullPath`{.Agda}) 都是零化命题，二者构成结构 `𝒮̃ᵥ`{.Agda}；集合的元素构成类型 `Mem`{.Agda}。到命题的消去 (`elimProp`{.Agda}) 与到零化命题的消去 (`elimNull`{.Agda}) 只需要点构造子的情形。有相同元素的集合相等 (`extensionality`{.Agda}、`extensionalV`{.Agda})。成员关系在层化的意义下是良基的 (`foundationV`{.Agda})，由此得到沿成员关系的递归 (`∈-rec`{.Agda}、`∈-rec-eq`{.Agda}) 与归纳 (`∈-induction`{.Agda})，并且没有集合属于它自身 (`∈-irrefl`{.Agda})。取值于小真值的互模拟 `_~_`{.Agda} 等价于相等 (`≡≃~`{.Agda})，所以[层级]{.term-ref #hierarchy}是局部小的 (`locallySmall`{.Agda})，成员关系也有小副本 (`∈-small`{.Agda}、`∈-smallNull`{.Agda})。每个集合都是呈现的 (`presented`{.Agda})，按小条件的分离 (`separate₀`{.Agda}) 恰有预期的元素 (`separate₀→`{.Agda}、`separate₀←`{.Agda})。
 
 因此，迭代的集合观无需任何假设就给出一个集合的[层]{.term-ref #sheaf}：其中相等与成员关系都是带有小副本的零化命题，成员关系是良基的。下一章转向集合的元素类型 `Mem v`{.Agda}，它位于高一级的等级，下一章要问它在等级 `ℓ`{.Agda} 上是否有副本。
 <!--ja-->
 ## まとめ
 
-累積階層 `V♯`{.Agda} は提示された集合の高階帰納型である。`seteq`{.Agda} は層化存在量化の意味で同じ値をもつ提示を同一視し、`glue`{.Agda}、`glue-β`{.Agda}、`sep`{.Agda} は反論不能な命題に沿って貼り合わせ、`trunc`{.Agda} はそれを h-集合にする。その帰属 `_∈_`{.Agda} と等しさ (`nullPath`{.Agda}) は零化命題であり、構造 `𝒮̃ᵥ`{.Agda} をなす。命題への除去 (`elimProp`{.Agda}) と零化命題への除去 (`elimNull`{.Agda}) には点の構成子の場合だけが要り、`V♯`{.Agda} は層である (`isSheafV♯`{.Agda})。同じ要素をもつ集合は等しい (`extensionality`{.Agda}、`extensionalV`{.Agda})。帰属は層化された意味で整礎であり (`foundationV`{.Agda})、帰属に沿った再帰 (`∈-rec`{.Agda}、`∈-rec-eq`{.Agda}) と帰納法 (`∈-induction`{.Agda}) を与え、どの集合も自分自身の要素ではない (`∈-irrefl`{.Agda})。集合の要素は型 `Mem`{.Agda} をなす。小さな真理値に値をとる双模倣 `_~_`{.Agda} は等しさと同値であり (`≡≃~`{.Agda})、したがって階層は局所的に小さく (`locallySmall`{.Agda})、帰属も小さな複製をもつ (`∈-small`{.Agda}、`∈-smallNull`{.Agda})。すべての集合は提示されており (`presented`{.Agda})、小さな条件による分出 (`separate₀`{.Agda}) はちょうど期待される要素をもつ (`separate₀→`{.Agda}、`separate₀←`{.Agda})。
+累積階層 `V♯`{.Agda} は提示された集合の高階帰納型である。`seteq`{.Agda} は層化存在量化の意味で同じ値をもつ提示を同一視し、`glue`{.Agda}、`glue-β`{.Agda}、`sep`{.Agda} は反論不能な命題に沿って貼り合わせ、`V♯`{.Agda} を層にする (`isSheafV♯`{.Agda})。`trunc`{.Agda} はそれを h-集合にする。その帰属 `_∈_`{.Agda} と等しさ (`nullPath`{.Agda}) は零化命題であり、構造 `𝒮̃ᵥ`{.Agda} をなす。集合の要素は型 `Mem`{.Agda} をなす。命題への除去 (`elimProp`{.Agda}) と零化命題への除去 (`elimNull`{.Agda}) には点の構成子の場合だけが要る。同じ要素をもつ集合は等しい (`extensionality`{.Agda}、`extensionalV`{.Agda})。帰属は層化された意味で整礎であり (`foundationV`{.Agda})、帰属に沿った再帰 (`∈-rec`{.Agda}、`∈-rec-eq`{.Agda}) と帰納法 (`∈-induction`{.Agda}) を与え、どの集合も自分自身の要素ではない (`∈-irrefl`{.Agda})。小さな真理値に値をとる双模倣 `_~_`{.Agda} は等しさと同値であり (`≡≃~`{.Agda})、したがって階層は局所的に小さく (`locallySmall`{.Agda})、帰属も小さな複製をもつ (`∈-small`{.Agda}、`∈-smallNull`{.Agda})。すべての集合は提示されており (`presented`{.Agda})、小さな条件による分出 (`separate₀`{.Agda}) はちょうど期待される要素をもつ (`separate₀→`{.Agda}、`separate₀←`{.Agda})。
 
 こうして反復的な集合観は、仮定なしに集合の層を与える。その等しさと帰属は小さな複製をもつ零化命題であり、帰属は整礎である。次章は、一つ上のレベルにある集合の要素の型 `Mem v`{.Agda} を取り上げ、そのレベル `ℓ`{.Agda} での複製を問う。
 <!--/-->

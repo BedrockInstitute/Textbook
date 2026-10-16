@@ -148,7 +148,7 @@ The type `Mem`{.Agda} pairs a constructible set `x`{.Agda} with the proof that i
 <!--zh-->
 类型 `Mem`{.Agda} 把可构造集合 `x`{.Agda} 与它属于 `a`{.Agda} 的证明配成一对。它的等级是 `ℓ-suc ℓ`{.Agda}，所以不是小的下标类型。
 <!--ja-->
-型 `Mem`{.Agda} は、構成可能集合 `x`{.Agda} と、それが `a`{.Agda} に属することの証明の対である。そのレベルは `ℓ-suc ℓ`{.Agda} なので、小さな添字の型ではない。
+型 `Mem`{.Agda} は、構成可能集合 `x`{.Agda} と、それが `a`{.Agda} に属することの証明の対である。そのレベルは `ℓ-suc ℓ`{.Agda} なので、小さな添字型ではない。
 <!--/-->
 
 ```agda

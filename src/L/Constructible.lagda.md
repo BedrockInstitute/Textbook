@@ -236,7 +236,7 @@ To say which sets belong to a stage, we first read membership in the opaque oper
 <!--ja-->
 ## 段階への帰属関係
 
-どの集合が段階に属するかを述べるために、まず opaque な作用素への帰属関係を読む。`𝒟ₒ A`{.Agda} の成員とは、ある論理式が定義する集合であり、定義によりこの主張は論理式についての層化存在量化である。`𝒟ₒ`{.Agda} を展開するブロックでは二つの向きは恒等写像である。`𝒟 A`{.Agda} が [sett](V.Hierarchy.html#V♯.sett){.Agda} によって添字の型 `Formula ⟪ A ⟫ 1`{.Agda} と写像 `DefOf.defSet A`{.Agda} から作られた集合であり、この形の集合への帰属関係が添字写像のファイバー上の層化存在量化だからである。
+どの集合が段階に属するかを述べるために、まず opaque な作用素への帰属関係を読む。`𝒟ₒ A`{.Agda} の成員とは、ある論理式が定義する集合であり、定義によりこの主張は論理式についての層化存在量化である。`𝒟ₒ`{.Agda} を展開するブロックでは二つの向きは恒等写像である。`𝒟 A`{.Agda} が [sett](V.Hierarchy.html#V♯.sett){.Agda} によって添字型 `Formula ⟪ A ⟫ 1`{.Agda} と写像 `DefOf.defSet A`{.Agda} から作られた集合であり、この形の集合への帰属関係が添字写像のファイバー上の層化存在量化だからである。
 
 **補題** (`𝒟ₒ-intro`{.Agda}) `x`{.Agda} が単にある論理式の定義する集合であるなら、`x`{.Agda} は `𝒟ₒ A`{.Agda} に属する。
 <!--/-->

@@ -116,11 +116,11 @@ A search for a least ordinal with a given property has to run over a set that ca
 <!--zh-->
 ## 序数的有界搜索空间
 
-搜索具有给定性质的最小序数，必须在一个可以用等级 `ℓ`{.Agda} 的类型作指标的集合上进行。对序数 `α`{.Agda}，集合 `sucV (α .fst)`{.Agda}，即其[底层]{.gloss}集合的集合论后继，含有 `α`{.Agda} 的每个成员，也含有 `α`{.Agda} 自身。因此它的典范呈现 `⟪ sucV (α .fst) ⟫`{.Agda} 是一个小的指标类型，命名了每个更小的序数以及 `α`{.Agda}。下面的模块固定一个可构造集合 `α`{.Agda}，其[底层]{.gloss}集合是序数，并构造这个搜索空间及其上的序。
+搜索具有给定性质的最小序数，必须在一个可以用等级 `ℓ`{.Agda} 的类型作索引的集合上进行。对序数 `α`{.Agda}，集合 `sucV (α .fst)`{.Agda}，即其[底层]{.gloss}集合的集合论后继，含有 `α`{.Agda} 的每个成员，也含有 `α`{.Agda} 自身。因此它的典范呈现 `⟪ sucV (α .fst) ⟫`{.Agda} 是一个小的索引类型，命名了每个更小的序数以及 `α`{.Agda}。下面的模块固定一个可构造集合 `α`{.Agda}，其[底层]{.gloss}集合是序数，并构造这个搜索空间及其上的序。
 <!--ja-->
 ## 順序数の有界な探索空間
 
-与えられた性質をもつ最小の順序数を探すには、レベル `ℓ`{.Agda} の型で添字づけられる集合の上で探索しなければならない。順序数 `α`{.Agda} について、集合 `sucV (α .fst)`{.Agda}、すなわち基礎となる集合の集合論的な後者は、`α`{.Agda} のすべての要素と `α`{.Agda} 自身を含む。したがってその正準な提示 `⟪ sucV (α .fst) ⟫`{.Agda} は、より小さいすべての順序数と `α`{.Agda} を名指す小さな添字の型である。次のモジュールは、基礎となる集合が順序数である構成可能集合 `α`{.Agda} を固定し、この探索空間とその順序を構成する。
+与えられた性質をもつ最小の順序数を探すには、レベル `ℓ`{.Agda} の型で添字づけられる集合の上で探索しなければならない。順序数 `α`{.Agda} について、集合 `sucV (α .fst)`{.Agda}、すなわち基礎となる集合の集合論的な後者は、`α`{.Agda} のすべての要素と `α`{.Agda} 自身を含む。したがってその正準な提示 `⟪ sucV (α .fst) ⟫`{.Agda} は、より小さいすべての順序数と `α`{.Agda} を名指す小さな添字型である。次のモジュールは、基礎となる集合が順序数である構成可能集合 `α`{.Agda} を固定し、この探索空間とその順序を構成する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -148,7 +148,7 @@ module LeastCardInjL (α : S) (oα : IsOrd (α .fst)) where
 <!--en-->
 **Construction** (`up`{.Agda}) Every index `m`{.Agda} of the presentation names a member of `sucV (α .fst)`{.Agda}. Since that set is constructible and `L` is transitive, the named member is constructible too. The map `up`{.Agda} keeps the set named by `m`{.Agda} and adds this certificate, which gives an element of `S`{.Agda}. It is defined only on this presentation and does not make arbitrary sets constructible.
 <!--zh-->
-**构造** (`up`{.Agda}) 呈现的每个指标 `m`{.Agda} 命名 `sucV (α .fst)`{.Agda} 的一个成员。该集合可构造，且 `L` 是传递的，所以被命名的成员也是可构造的。映射 `up`{.Agda} 保留 `m`{.Agda} 所命名的集合，并添上这份证书，得到 `S`{.Agda} 的元素。它只在这个呈现上定义，并不使任意集合成为可构造的。
+**构造** (`up`{.Agda}) 呈现的每个索引 `m`{.Agda} 命名 `sucV (α .fst)`{.Agda} 的一个成员。该集合可构造，且 `L` 是传递的，所以被命名的成员也是可构造的。映射 `up`{.Agda} 保留 `m`{.Agda} 所命名的集合，并添上这份证书，得到 `S`{.Agda} 的元素。它只在这个呈现上定义，并不使任意集合成为可构造的。
 <!--ja-->
 **構成** (`up`{.Agda}) 提示の各添字 `m`{.Agda} は `sucV (α .fst)`{.Agda} の要素を名指す。この集合は構成可能であり、`L` は推移的なので、名指された要素も構成可能である。写像 `up`{.Agda} は `m`{.Agda} が名指す集合を保ち、この証明書を加えて `S`{.Agda} の要素を作る。この提示の上でだけ定義され、任意の集合を構成可能にするわけではない。
 <!--/-->
@@ -161,7 +161,7 @@ module LeastCardInjL (α : S) (oα : IsOrd (α .fst)) where
 <!--en-->
 **Construction** (`w`{.Agda}) Ordinal membership orders the indices. Applying `ordSWO`{.Agda} to the ordinal `sucV (α .fst)`{.Agda} gives a strict well-order `w`{.Agda} on `⟪ sucV (α .fst) ⟫`{.Agda}. Its comparison follows membership between the named sets, its trichotomy is a sheaf existential, and its well-foundedness is sheafified accessibility. The value is declared `opaque`{.Agda}, so later proofs see the order only through its laws and the lemma below, not through the way it was built.
 <!--zh-->
-**构造** (`w`{.Agda}) 序数的成员关系给指标定序。把 `ordSWO`{.Agda} 应用于序数 `sucV (α .fst)`{.Agda}，得到 `⟪ sucV (α .fst) ⟫`{.Agda} 上的严格良序 `w`{.Agda}。它的比较沿所命名集合之间的成员关系，三分律是层化存在量化，良基性是层化可及性。这个值声明为 `opaque`{.Agda}，所以之后的证明只通过它的定律和下面的引理来看这个序，而不通过它的构造方式。
+**构造** (`w`{.Agda}) 序数的成员关系给索引定序。把 `ordSWO`{.Agda} 应用于序数 `sucV (α .fst)`{.Agda}，得到 `⟪ sucV (α .fst) ⟫`{.Agda} 上的严格良序 `w`{.Agda}。它的比较沿所命名集合之间的成员关系，三分律是层化存在量化，良基性是层化可及性。这个值声明为 `opaque`{.Agda}，所以之后的证明只通过它的定律和下面的引理来看这个序，而不通过它的构造方式。
 <!--ja-->
 **構成** (`w`{.Agda}) 順序数の帰属が添字を整列する。順序数 `sucV (α .fst)`{.Agda} に `ordSWO`{.Agda} を適用すると、`⟪ sucV (α .fst) ⟫`{.Agda} の上の狭義整列順序 `w`{.Agda} が得られる。その比較は名指された集合の間の帰属に従い、三分律は層化存在量化であり、整礎性は層化された到達可能性である。この値は `opaque`{.Agda} と宣言されるので、以後の証明はこの順序を、作られ方ではなくその法則と次の補題を通してだけ見る。
 <!--/-->
@@ -175,7 +175,7 @@ module LeastCardInjL (α : S) (oα : IsOrd (α .fst)) where
 <!--en-->
 **Lemma** (`w-lt`{.Agda}) For indices `m`{.Agda} and `n`{.Agda}, the type saying that `m`{.Agda} precedes `n`{.Agda} in `w`{.Agda} equals the type saying that the set named by `m`{.Agda} belongs to the set named by `n`{.Agda}. This is an equality of types, not of sets. It lets a proof move evidence in either direction between a comparison of indices and ordinal membership, without unfolding the construction of the order.
 <!--zh-->
-**引理** (`w-lt`{.Agda}) 对指标 `m`{.Agda} 与 `n`{.Agda}，「在 `w`{.Agda} 中 `m`{.Agda} 先于 `n`{.Agda}」这个类型，等于「`m`{.Agda} 所命名的集合属于 `n`{.Agda} 所命名的集合」这个类型。这是类型之间的等式，而不是集合之间的等式。它使证明可以在指标的比较与序数的成员关系之间朝任一方向移动证据，而无需展开序的构造。
+**引理** (`w-lt`{.Agda}) 对索引 `m`{.Agda} 与 `n`{.Agda}，「在 `w`{.Agda} 中 `m`{.Agda} 先于 `n`{.Agda}」这个类型，等于「`m`{.Agda} 所命名的集合属于 `n`{.Agda} 所命名的集合」这个类型。这是类型之间的等式，而不是集合之间的等式。它使证明可以在索引的比较与序数的成员关系之间朝任一方向移动证据，而无需展开序的构造。
 <!--ja-->
 **補題** (`w-lt`{.Agda}) 添字 `m`{.Agda} と `n`{.Agda} について、`w`{.Agda} で `m`{.Agda} が `n`{.Agda} に先行するという型は、`m`{.Agda} が名指す集合が `n`{.Agda} が名指す集合に属するという型に等しい。これは型の等式であり、集合の等式ではない。これにより証明は、順序の構成を展開することなく、添字の比較と順序数の帰属の間で、どちらの向きにも証拠を移せる。
 <!--/-->
@@ -207,11 +207,11 @@ The search space has a distinguished index naming `α`{.Agda}. The lemma `self�
 - `self`{.Agda} is the index. It is an index, not the ordinal.
 - `self-eq`{.Agda} says that the image of `self`{.Agda} under the presentation embedding is `α .fst`{.Agda}. The equation is between underlying sets. No equality of elements of `S`{.Agda} is claimed, since that would also have to identify their certificates of constructibility.
 <!--zh-->
-搜索空间有一个命名 `α`{.Agda} 的特殊指标。引理 `self∈sucV`{.Agda} 给出 `α .fst`{.Agda} 属于它的后继，`∈-asFiber`{.Agda} 把这个成员关系变成一个实际的指标，并附带一个等式描述它所命名的东西。
+搜索空间有一个命名 `α`{.Agda} 的特殊索引。引理 `self∈sucV`{.Agda} 给出 `α .fst`{.Agda} 属于它的后继，`∈-asFiber`{.Agda} 把这个成员关系变成一个实际的索引，并附带一个等式描述它所命名的东西。
 
 **构造** (`self`{.Agda} `self-eq`{.Agda})
 
-- `self`{.Agda} 是这个指标。它是指标，而不是序数。
+- `self`{.Agda} 是这个索引。它是索引，而不是序数。
 - `self-eq`{.Agda} 说 `self`{.Agda} 在呈现嵌入下的像是 `α .fst`{.Agda}。该等式是[底层]{.gloss}集合之间的等式。这里没有断言 `S`{.Agda} 的元素相等，因为那还要求等同它们可构造性的证书。
 <!--ja-->
 探索空間には、`α`{.Agda} を名指す特別な添字がある。補題 `self∈sucV`{.Agda} は `α .fst`{.Agda} がその後者に属することを与え、`∈-asFiber`{.Agda} はその帰属を、それが名指すものを述べる等式とともに、実際の添字に変える。
@@ -349,7 +349,7 @@ The chapter compares sets in two ways. The type `X ↪ Y`{.Agda} compares small 
 <!--zh-->
 ## 小结
 
-本章用两种方式比较集合。类型 `X ↪ Y`{.Agda} 用具体的单射函数比较小类型。在 `L` 内部，可构造图的编码 `InjCode`{.Agda} 携带三个满足关系判断 `svAt`{.Agda}、`domAt`{.Agda}、`injAt`{.Agda} 以及一个值域的界，而 `InjL`{.Agda} 只保留这种编码的层化存在量化。基数 `IsCardinalL`{.Agda} 是不能编码单射到自己任何成员中的集合，`SuccCardL`{.Agda} 用包含挑出给定集合之上最小的基数。模块 `LeastCardInjL`{.Agda} 提供序数的有界搜索空间，即 `α`{.Agda} 的后继的典范呈现，连同元素 `up`{.Agda}、序 `w`{.Agda} 及其描述 `w-lt`{.Agda} 和指标 `self`{.Agda}。因此基数的概念，以及搜索它的空间，都已在 `L` 内部就位。
+本章用两种方式比较集合。类型 `X ↪ Y`{.Agda} 用具体的单射函数比较小类型。在 `L` 内部，可构造图的编码 `InjCode`{.Agda} 携带三个满足关系判断 `svAt`{.Agda}、`domAt`{.Agda}、`injAt`{.Agda} 以及一个值域的界，而 `InjL`{.Agda} 只保留这种编码的层化存在量化。基数 `IsCardinalL`{.Agda} 是不能编码单射到自己任何成员中的集合，`SuccCardL`{.Agda} 用包含挑出给定集合之上最小的基数。模块 `LeastCardInjL`{.Agda} 提供序数的有界搜索空间，即 `α`{.Agda} 的后继的典范呈现，连同元素 `up`{.Agda}、序 `w`{.Agda} 及其描述 `w-lt`{.Agda} 和索引 `self`{.Agda}。因此基数的概念，以及搜索它的空间，都已在 `L` 内部就位。
 <!--ja-->
 ## まとめ
 

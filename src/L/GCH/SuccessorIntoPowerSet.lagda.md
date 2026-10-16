@@ -815,7 +815,7 @@ The module `Code`{.Agda} of the order-type construction collapses a relation set
 <!--zh-->
 ## 塌缩拉回的序
 
-序型构造的模块 `Code`{.Agda} 塌缩一个定义在某集合上的、可构造宇宙中的关系集合。这里集合是 `P`{.Agda}，关系集合是 `R`{.Agda}，`Rsub`{.Agda} 保证 `R`{.Agda} 定义在 `P`{.Agda} 上。该模块用它的小定义域 `Dom`{.Agda} 来呈现 `P`{.Agda}，嵌入 `up`{.Agda} 把它送入 `S`{.Agda}。它在 `Dom`{.Agda} 上定义序 `a ≺ b`{.Agda}，当 `R`{.Agda} 把 `up a`{.Agda} 与 `up b`{.Agda} 相联时它成立。由良基而传递的序，它构造 Mostowski 塌缩 `col`{.Agda}，即每个指标 `b`{.Agda} 对应的序数 `col b`{.Agda}，以及全体塌缩值的集合 `otL`{.Agda}。当序满足三分律时，塌缩的图是 `P`{.Agda} 到 `otL`{.Agda} 的编码单射。我们要证明拉回的序具有这三条性质。
+序型构造的模块 `Code`{.Agda} 塌缩一个定义在某集合上的、可构造宇宙中的关系集合。这里集合是 `P`{.Agda}，关系集合是 `R`{.Agda}，`Rsub`{.Agda} 保证 `R`{.Agda} 定义在 `P`{.Agda} 上。该模块用它的小定义域 `Dom`{.Agda} 来呈现 `P`{.Agda}，嵌入 `up`{.Agda} 把它送入 `S`{.Agda}。它在 `Dom`{.Agda} 上定义序 `a ≺ b`{.Agda}，当 `R`{.Agda} 把 `up a`{.Agda} 与 `up b`{.Agda} 相联时它成立。由良基而传递的序，它构造 Mostowski 塌缩 `col`{.Agda}，即每个索引 `b`{.Agda} 对应的序数 `col b`{.Agda}，以及全体塌缩值的集合 `otL`{.Agda}。当序满足三分律时，塌缩的图是 `P`{.Agda} 到 `otL`{.Agda} 的编码单射。我们要证明拉回的序具有这三条性质。
 
 **构造** (`OT`{.Agda}) 我们在 `P`{.Agda}、`R`{.Agda} 与 `Rsub`{.Agda} 处打开序型构造。
 <!--ja-->
@@ -855,7 +855,7 @@ The module `Code`{.Agda} of the order-type construction collapses a relation set
 <!--zh-->
 **构造** (`v`{.Agda} `v-holds`{.Agda})
 
-- `v`{.Agda} 把 `Dom`{.Agda} 的指标 `b`{.Agda} 送到 `G`{.Agda} 在元素 `up b`{.Agda} 处的取值。
+- `v`{.Agda} 把 `Dom`{.Agda} 的索引 `b`{.Agda} 送到 `G`{.Agda} 在元素 `up b`{.Agda} 处的取值。
 - `v-holds`{.Agda} 记录 `G`{.Agda} 把 `up b`{.Agda} 送到 `v b`{.Agda}。
 <!--ja-->
 **構成** (`v`{.Agda} `v-holds`{.Agda})
@@ -974,7 +974,7 @@ Transferring the order from `δ`{.Agda} to `Dom`{.Agda} gives the three properti
 
 把序从 `δ`{.Agda} 转移到 `Dom`{.Agda}，得到塌缩所需的三条性质。良基性来自累积层级的基础公理，传递性来自 `δ`{.Agda} 的传递性，三分律来自序数的三分律。
 
-**引理** (`wf`{.Agda}) 序 `≺`{.Agda} 在层化的意义下是良基的：每个指标都是可及的。我们使用 `≺`{.Agda} 的层化可及性模块 `WD`{.Agda}。一个指标是可及的，当且仅当它的所有前驱都是可及的；可及性可以沿不可反驳命题粘合。
+**引理** (`wf`{.Agda}) 序 `≺`{.Agda} 在层化的意义下是良基的：每个索引都是可及的。我们使用 `≺`{.Agda} 的层化可及性模块 `WD`{.Agda}。一个索引是可及的，当且仅当它的所有前驱都是可及的；可及性可以沿不可反驳命题粘合。
 <!--ja-->
 ## 崩壊は順序数である
 
@@ -1013,7 +1013,7 @@ Transferring the order from `δ`{.Agda} to `Dom`{.Agda} gives the three properti
 <!--en-->
 The predicate `Z u`{.Agda} says that every index whose value is `u`{.Agda} is accessible. It is a proposition, since accessibility is one.
 <!--zh-->
-谓词 `Z u`{.Agda} 说，取值为 `u`{.Agda} 的每个指标都是可及的。它是命题，因为可及性是命题。
+谓词 `Z u`{.Agda} 说，取值为 `u`{.Agda} 的每个索引都是可及的。它是命题，因为可及性是命题。
 <!--ja-->
 述語 `Z u`{.Agda} は、値が `u`{.Agda} であるすべての添字が到達可能であることを述べる。到達可能性が命題なので、これは命題である。
 <!--/-->
@@ -1040,7 +1040,7 @@ It is also null, because accessibility is null (`WD.nullAcc♯`{.Agda}), as the 
 <!--en-->
 For the induction step, let the hypothesis hold at every element `w`{.Agda} of `u`{.Agda}, and let `b'`{.Agda} be an index with value `u`{.Agda}. The index `b'`{.Agda} is accessible once every predecessor `a`{.Agda} with `a ≺ b'`{.Agda} is. For such an `a`{.Agda}, the lemma `≺-fwd`{.Agda} gives `v a`{.Agda} belonging to `u`{.Agda}, and the hypothesis at `v a`{.Agda} applies to `a`{.Agda}.
 <!--zh-->
-对于归纳步骤，设假设在 `u`{.Agda} 的每个元素 `w`{.Agda} 处成立，并设 `b'`{.Agda} 是取值为 `u`{.Agda} 的指标。只要每个满足 `a ≺ b'`{.Agda} 的前驱 `a`{.Agda} 都可及，`b'`{.Agda} 就可及。对这样的 `a`{.Agda}，引理 `≺-fwd`{.Agda} 给出 `v a`{.Agda} 属于 `u`{.Agda}，于是 `v a`{.Agda} 处的假设适用于 `a`{.Agda}。
+对于归纳步骤，设假设在 `u`{.Agda} 的每个元素 `w`{.Agda} 处成立，并设 `b'`{.Agda} 是取值为 `u`{.Agda} 的索引。只要每个满足 `a ≺ b'`{.Agda} 的前驱 `a`{.Agda} 都可及，`b'`{.Agda} 就可及。对这样的 `a`{.Agda}，引理 `≺-fwd`{.Agda} 给出 `v a`{.Agda} 属于 `u`{.Agda}，于是 `v a`{.Agda} 处的假设适用于 `a`{.Agda}。
 <!--ja-->
 帰納段階では、仮定が `u`{.Agda} の各要素 `w`{.Agda} で成り立つとし、`b'`{.Agda} を値が `u`{.Agda} である添字とする。`a ≺ b'`{.Agda} を満たす前者 `a`{.Agda} がすべて到達可能なら、`b'`{.Agda} は到達可能である。そのような `a`{.Agda} について、補題 `≺-fwd`{.Agda} が `v a`{.Agda} が `u`{.Agda} に属することを与え、`v a`{.Agda} での仮定が `a`{.Agda} に適用できる。
 <!--/-->
@@ -1080,7 +1080,7 @@ For the induction step, let the hypothesis hold at every element `w`{.Agda} of `
 <!--en-->
 **Lemma** (`tri`{.Agda}) Any two indices are comparable, as a sheaf existential: `a ≺ b`{.Agda}, or `a ≡ b`{.Agda}, or `b ≺ a`{.Agda}.
 <!--zh-->
-**引理** (`tri`{.Agda}) 任意两个指标都可比较，这以层化存在量化陈述：`a ≺ b`{.Agda}、`a ≡ b`{.Agda} 或 `b ≺ a`{.Agda}。
+**引理** (`tri`{.Agda}) 任意两个索引都可比较，这以层化存在量化陈述：`a ≺ b`{.Agda}、`a ≡ b`{.Agda} 或 `b ≺ a`{.Agda}。
 <!--ja-->
 **補題** (`tri`{.Agda}) 任意の二つの添字は、層化存在量化の形で比較できる。`a ≺ b`{.Agda}、`a ≡ b`{.Agda}、`b ≺ a`{.Agda} のいずれかである。
 <!--/-->
@@ -1092,7 +1092,7 @@ For the induction step, let the hypothesis hold at every element `w`{.Agda} of `
 <!--en-->
 **Proof** The values `v a`{.Agda} and `v b`{.Agda} are ordinals (`ord-v`{.Agda}), so the trichotomy of ordinals (`ord-tri`{.Agda}) compares them, again as a sheaf existential. The function `go`{.Agda} converts the outcome into the comparison of the indices, and `map♯`{.Agda} applies it under the sheaf existential.
 <!--zh-->
-**证明** 取值 `v a`{.Agda} 与 `v b`{.Agda} 是序数 (`ord-v`{.Agda})，所以序数的三分律 (`ord-tri`{.Agda}) 比较它们，结论同样是层化存在量化。函数 `go`{.Agda} 把结果转成指标的比较，`map♯`{.Agda} 在层化存在量化之下应用它。
+**证明** 取值 `v a`{.Agda} 与 `v b`{.Agda} 是序数 (`ord-v`{.Agda})，所以序数的三分律 (`ord-tri`{.Agda}) 比较它们，结论同样是层化存在量化。函数 `go`{.Agda} 把结果转成索引的比较，`map♯`{.Agda} 在层化存在量化之下应用它。
 <!--ja-->
 **証明** 値 `v a`{.Agda} と `v b`{.Agda} は順序数 (`ord-v`{.Agda}) なので、順序数の三分律 (`ord-tri`{.Agda}) がそれらを、やはり層化存在量化の形で比較する。関数 `go`{.Agda} がその結果を添字の比較に変換し、`map♯`{.Agda} が層化存在量化の下でそれを適用する。
 <!--/-->
@@ -1107,7 +1107,7 @@ For the induction step, let the hypothesis hold at every element `w`{.Agda} of `
 <!--en-->
 If `v a`{.Agda} belongs to `v b`{.Agda}, then `≺-bwd`{.Agda} gives `a ≺ b`{.Agda}. If `v a`{.Agda} equals `v b`{.Agda}, then the injectivity `injG`{.Agda} of `G`{.Agda} identifies the elements `up a`{.Agda} and `up b`{.Agda}, and `Dom≡`{.Agda} identifies the indices.
 <!--zh-->
-若 `v a`{.Agda} 属于 `v b`{.Agda}，则 `≺-bwd`{.Agda} 给出 `a ≺ b`{.Agda}。若 `v a`{.Agda} 等于 `v b`{.Agda}，则 `G`{.Agda} 的单射性 `injG`{.Agda} 认同元素 `up a`{.Agda} 与 `up b`{.Agda}，而 `Dom≡`{.Agda} 认同这两个指标。
+若 `v a`{.Agda} 属于 `v b`{.Agda}，则 `≺-bwd`{.Agda} 给出 `a ≺ b`{.Agda}。若 `v a`{.Agda} 等于 `v b`{.Agda}，则 `G`{.Agda} 的单射性 `injG`{.Agda} 认同元素 `up a`{.Agda} 与 `up b`{.Agda}，而 `Dom≡`{.Agda} 认同这两个索引。
 <!--ja-->
 `v a`{.Agda} が `v b`{.Agda} に属するなら、`≺-bwd`{.Agda} が `a ≺ b`{.Agda} を与える。`v a`{.Agda} が `v b`{.Agda} に等しいなら、`G`{.Agda} の単射性 `injG`{.Agda} が要素 `up a`{.Agda} と `up b`{.Agda} を同一視し、`Dom≡`{.Agda} が添字を同一視する。
 <!--/-->
@@ -1148,7 +1148,7 @@ With well-foundedness and transitivity, the module `OT.Conjuncts`{.Agda} of the 
 <!--en-->
 Trichotomy `tri`{.Agda} adds injectivity of the collapse (`col-inj`{.Agda}), because two indices with the same collapse value cannot be comparable by `≺`{.Agda}. It then assembles the code `code`{.Agda}, which says that `colTable`{.Agda} codes an injection of `P`{.Agda} into `otL`{.Agda}, and provides the module `I.Inverse`{.Agda}, used below to turn the collapse around.
 <!--zh-->
-三分律 `tri`{.Agda} 添上塌缩的单射性 (`col-inj`{.Agda})，因为塌缩值相同的两个指标不可能由 `≺`{.Agda} 比较。随后它装配出编码 `code`{.Agda}，说明 `colTable`{.Agda} 编码了 `P`{.Agda} 到 `otL`{.Agda} 的单射，并提供模块 `I.Inverse`{.Agda}，下面用它把塌缩倒转。
+三分律 `tri`{.Agda} 添上塌缩的单射性 (`col-inj`{.Agda})，因为塌缩值相同的两个索引不可能由 `≺`{.Agda} 比较。随后它装配出编码 `code`{.Agda}，说明 `colTable`{.Agda} 编码了 `P`{.Agda} 到 `otL`{.Agda} 的单射，并提供模块 `I.Inverse`{.Agda}，下面用它把塌缩倒转。
 <!--ja-->
 三分律 `tri`{.Agda} は崩壊の単射性 (`col-inj`{.Agda}) を加える。崩壊の値が等しい二つの添字は `≺`{.Agda} で比較できないからである。続いて符号 `code`{.Agda} を組み立て、`colTable`{.Agda} が `P`{.Agda} から `otL`{.Agda} への単射を符号化することを述べ、崩壊を逆向きにするために後で使うモジュール `I.Inverse`{.Agda} を与える。
 <!--/-->
@@ -1259,9 +1259,9 @@ The collapse injects the power set into `otL`{.Agda}. To go back we need, for ev
 <!--zh-->
 ## 把塌缩倒转
 
-塌缩把幂集单射到 `otL`{.Agda} 中。要回去，对 `otL`{.Agda} 的每个元素，我们需要它由之塌缩而来的指标。属于 `otL`{.Agda} 只以层化存在量化的形式给出这样的指标，但这个指标是唯一的，因为塌缩是单射，于是可以使用唯一见证的提取。
+塌缩把幂集单射到 `otL`{.Agda} 中。要回去，对 `otL`{.Agda} 的每个元素，我们需要它由之塌缩而来的索引。属于 `otL`{.Agda} 只以层化存在量化的形式给出这样的索引，但这个索引是唯一的，因为塌缩是单射，于是可以使用唯一见证的提取。
 
-**引理** (`fib`{.Agda}) `otL`{.Agda} 的每个元素 `w`{.Agda} 都有一个实际的指标 `b`{.Agda} 使 `col b ≡ w`{.Agda}。提取 `extract⟪⟫`{.Agda} 把层化存在量化 `otL-out`{.Agda} 带到指标，所用的是下面关于指标的条件族 `Φ`{.Agda}。
+**引理** (`fib`{.Agda}) `otL`{.Agda} 的每个元素 `w`{.Agda} 都有一个实际的索引 `b`{.Agda} 使 `col b ≡ w`{.Agda}。提取 `extract⟪⟫`{.Agda} 把层化存在量化 `otL-out`{.Agda} 带到索引，所用的是下面关于索引的条件族 `Φ`{.Agda}。
 <!--ja-->
 ## 崩壊を逆向きにする
 
@@ -1313,7 +1313,7 @@ It is null: by the separation constructor `sep`{.Agda} of `V♯`{.Agda}, an equa
 <!--en-->
 At most one index satisfies it: two indices with the same collapse value are equal by the injectivity `col-inj`{.Agda}.
 <!--zh-->
-至多一个指标满足它：塌缩值相同的两个指标由单射性 `col-inj`{.Agda} 相等。
+至多一个索引满足它：塌缩值相同的两个索引由单射性 `col-inj`{.Agda} 相等。
 <!--ja-->
 これを満たす添字は高々一つである。崩壊の値が等しい二つの添字は、単射性 `col-inj`{.Agda} により等しい。
 <!--/-->

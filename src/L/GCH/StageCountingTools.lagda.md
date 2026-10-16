@@ -50,7 +50,7 @@ open import FOL.Syntax
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; nullPath; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ∈sucV-inl; self∈sucV )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj; #mono )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∈#-elim; mem-ord; ω-ord )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Constructible {ℓ} Ω♯r
@@ -131,9 +131,9 @@ The second notation is satisfaction inside `L`: for constructible sets `γ`{.Agd
 
 Environments are indexed by the inductive family `Fin n`{.Agda}, whose elements have an underlying number `toℕ`{.Agda}; this number determines the element, which is the content of `inj-toℕ`{.Agda}. The finite combinatorics of stages, on the other hand, uses the other usual representation of a finite index set: a number together with a proof that it lies below the bound. Both representations occur below.
 <!--zh-->
-## 有限指标与层化存在量化的消去
+## 有限索引与层化存在量化的消去
 
-环境以归纳族 `Fin n`{.Agda} 为指标，其元素有底层的数 `toℕ`{.Agda}；这个数决定该元素，这就是 `inj-toℕ`{.Agda} 的内容。另一方面，层的有限组合学使用有限指标集的另一种常见表示：一个数连同它小于界的证明。下文两种表示都会出现。
+环境以归纳族 `Fin n`{.Agda} 为索引，其元素有底层的数 `toℕ`{.Agda}；这个数决定该元素，这就是 `inj-toℕ`{.Agda} 的内容。另一方面，层的有限组合学使用有限索引集的另一种常见表示：一个数连同它小于界的证明。下文两种表示都会出现。
 <!--ja-->
 ## 有限の添字と層化存在量化の除去
 
@@ -149,7 +149,7 @@ open import Cubical.Data.Nat.Order using ( _<_ )
 <!--en-->
 The conversion from a bound proof to an index is `fromℕ'`{.Agda}, the number of an index is below its bound by `toℕ<n`{.Agda}, and `toFromId'`{.Agda} says that the two conversions are inverse in the one direction needed. The last line opens the finite part of the square law: the embedding `fromFin`{.Agda} of the bounded numbers into the numeral `# n`{.Agda} and its injectivity, the pigeonhole principle `no-inj-Fin`{.Agda}, and the choice principle `finChoice`{.Agda} for finitely many sheaf existentials.
 <!--zh-->
-从界的证明得到指标的转换是 `fromℕ'`{.Agda}；指标的数小于它的界，这是 `toℕ<n`{.Agda}；`toFromId'`{.Agda} 说这两个转换在所需的一个方向上互逆。最后一行打开平方律的有限部分：把有界的数嵌入数码 `# n`{.Agda} 的 `fromFin`{.Agda} 及其单射性、鸽笼原理 `no-inj-Fin`{.Agda}，以及对有限个层化存在量化的选取原理 `finChoice`{.Agda}。
+从界的证明得到索引的转换是 `fromℕ'`{.Agda}；索引的数小于它的界，这是 `toℕ<n`{.Agda}；`toFromId'`{.Agda} 说这两个转换在所需的一个方向上互逆。最后一行打开平方律的有限部分：把有界的数嵌入数码 `# n`{.Agda} 的 `fromFin`{.Agda} 及其单射性、鸽笼原理 `no-inj-Fin`{.Agda}，以及对有限个层化存在量化的选取原理 `finChoice`{.Agda}。
 <!--ja-->
 上界の証明から添字への変換が `fromℕ'`{.Agda} であり、添字の数が上界より小さいことが `toℕ<n`{.Agda} である。`toFromId'`{.Agda} は、この二つの変換が必要な一方向で互いに逆であることを述べる。最後の行は平方律の有限の部分を開く。有界な数を数項 `# n`{.Agda} へ埋め込む `fromFin`{.Agda} とその単射性、鳩の巣原理 `no-inj-Fin`{.Agda}、有限個の層化存在量化に対する選択原理 `finChoice`{.Agda} である。
 <!--/-->
@@ -202,17 +202,17 @@ env-len : (E : S) {n n' : ℕ} (h : Fin n → V♯) (h' : Fin n' → V♯)
 ```
 
 <!--en-->
-**Proof** Put the numeral `nn n`{.Agda} and the set `E`{.Agda} into an environment. Since `E`{.Agda} is the graph of `h`{.Agda}, whose domain is the numeral of its length, `domAt-fill`{.Agda} shows that `nn n`{.Agda} is the domain of `E`{.Agda}. Reading the same formula with `E`{.Agda} as the graph of `h'`{.Agda}, `domAt-numeral`{.Agda} identifies the domain with the numeral `# n'`{.Agda}. The two numerals are equal, and the injectivity `#-inj′`{.Agda} of numerals gives `n ≡ n'`{.Agda}.
+**Proof** Put the numeral `nn n`{.Agda} and the set `E`{.Agda} into an environment. Since `E`{.Agda} is the graph of `h`{.Agda}, whose domain is the numeral of its length, `domAt-fill`{.Agda} shows that `nn n`{.Agda} is the domain of `E`{.Agda}. Reading the same formula with `E`{.Agda} as the graph of `h'`{.Agda}, `domAt-numeral`{.Agda} identifies the domain with the numeral `# n'`{.Agda}. The two numerals are equal, and the injectivity `#-inj`{.Agda} of numerals gives `n ≡ n'`{.Agda}.
 <!--zh-->
-**证明** 把数码 `nn n`{.Agda} 与集合 `E`{.Agda} 放进一个环境。由于 `E`{.Agda} 是 `h`{.Agda} 的图，而 `h`{.Agda} 的定义域是其长度的数码，所以 `domAt-fill`{.Agda} 表明 `nn n`{.Agda} 是 `E`{.Agda} 的定义域。把同一公式中的 `E`{.Agda} 读作 `h'`{.Agda} 的图，`domAt-numeral`{.Agda} 把该定义域等同于数码 `# n'`{.Agda}。两个数码相等，再由数码的单射性 `#-inj′`{.Agda} 得 `n ≡ n'`{.Agda}。
+**证明** 把数码 `nn n`{.Agda} 与集合 `E`{.Agda} 放进一个环境。由于 `E`{.Agda} 是 `h`{.Agda} 的图，而 `h`{.Agda} 的定义域是其长度的数码，所以 `domAt-fill`{.Agda} 表明 `nn n`{.Agda} 是 `E`{.Agda} 的定义域。把同一公式中的 `E`{.Agda} 读作 `h'`{.Agda} 的图，`domAt-numeral`{.Agda} 把该定义域等同于数码 `# n'`{.Agda}。两个数码相等，再由数码的单射性 `#-inj`{.Agda} 得 `n ≡ n'`{.Agda}。
 <!--ja-->
-**証明** 数項 `nn n`{.Agda} と集合 `E`{.Agda} を環境に置く。`E`{.Agda} は `h`{.Agda} のグラフであり、`h`{.Agda} の定義域はその長さの数項なので、`domAt-fill`{.Agda} により `nn n`{.Agda} が `E`{.Agda} の定義域であることが従う。同じ論理式で `E`{.Agda} を `h'`{.Agda} のグラフとして読むと、`domAt-numeral`{.Agda} がその定義域を数項 `# n'`{.Agda} と同一視する。二つの数項は等しく、数項の単射性 `#-inj′`{.Agda} から `n ≡ n'`{.Agda} が得られる。
+**証明** 数項 `nn n`{.Agda} と集合 `E`{.Agda} を環境に置く。`E`{.Agda} は `h`{.Agda} のグラフであり、`h`{.Agda} の定義域はその長さの数項なので、`domAt-fill`{.Agda} により `nn n`{.Agda} が `E`{.Agda} の定義域であることが従う。同じ論理式で `E`{.Agda} を `h'`{.Agda} のグラフとして読むと、`domAt-numeral`{.Agda} がその定義域を数項 `# n'`{.Agda} と同一視する。二つの数項は等しく、数項の単射性 `#-inj`{.Agda} から `n ≡ n'`{.Agda} が得られる。
 <!--/-->
 
 ```agda
 env-len E {n} {n'} h h' cg cg' q q' =
-  #-inj′ (domAt-numeral (suc zero) zero (nn n ∷ E ∷ []) n' h' cg' q'
-            (domAt-fill (suc zero) zero (nn n ∷ E ∷ []) n h cg q refl))
+  #-inj (domAt-numeral (suc zero) zero (nn n ∷ E ∷ []) n' h' cg' q'
+           (domAt-fill (suc zero) zero (nn n ∷ E ∷ []) n h cg q refl))
 ```
 
 <!--en-->
@@ -277,7 +277,7 @@ module SeqMap (A B E : S)
 <!--en-->
 The extraction machinery of the coding chapter reads the graph `E`{.Agda} as a function between the small types that present `A`{.Agda} and `B`{.Agda}. From it we use the function `small`{.Agda}, its injectivity `small-inj`{.Agda}, the two auxiliary data `at`{.Agda} and `fib`{.Agda}, and the submodule `E`{.Agda} that extracts values from the graph. The function `at`{.Agda} sends an index of `A`{.Agda} to a domain entry of the graph, and `fib`{.Agda} gives, for the value, an index of `B`{.Agda} that names it.
 <!--zh-->
-编码一章中的提取机制把图 `E`{.Agda} 读作呈现 `A`{.Agda} 与 `B`{.Agda} 的小类型之间的函数。我们用到它的函数 `small`{.Agda}、单射性 `small-inj`{.Agda}、两个辅助数据 `at`{.Agda} 与 `fib`{.Agda}，以及从图中提取取值的子模块 `E`{.Agda}。函数 `at`{.Agda} 把 `A`{.Agda} 的指标送到图的定义域条目，而 `fib`{.Agda} 为取值给出命名它的 `B`{.Agda} 的指标。
+编码一章中的提取机制把图 `E`{.Agda} 读作呈现 `A`{.Agda} 与 `B`{.Agda} 的小类型之间的函数。我们用到它的函数 `small`{.Agda}、单射性 `small-inj`{.Agda}、两个辅助数据 `at`{.Agda} 与 `fib`{.Agda}，以及从图中提取取值的子模块 `E`{.Agda}。函数 `at`{.Agda} 把 `A`{.Agda} 的索引送到图的定义域条目，而 `fib`{.Agda} 为取值给出命名它的 `B`{.Agda} 的索引。
 <!--ja-->
 符号化の章の抽出の仕組みは、グラフ `E`{.Agda} を、`A`{.Agda} と `B`{.Agda} を提示する小さな型の間の関数として読む。その関数 `small`{.Agda}、単射性 `small-inj`{.Agda}、二つの補助データ `at`{.Agda} と `fib`{.Agda}、およびグラフから値を取り出す部分モジュール `E`{.Agda} を使う。関数 `at`{.Agda} は `A`{.Agda} の添字をグラフの定義域の項目へ送り、`fib`{.Agda} は値に対して、それを名指す `B`{.Agda} の添字を与える。
 <!--/-->
@@ -289,7 +289,7 @@ The extraction machinery of the coding chapter reads the graph `E`{.Agda} as a f
 <!--en-->
 **Definition** (`f`{.Agda}) The entrywise function `f`{.Agda} sends an index of the presentation of `A`{.Agda} to an index of the presentation of `B`{.Agda}; it is the extracted function `small`{.Agda}. The definition is sealed together with its two laws, so that later arguments use `f`{.Agda} only through its graph and its injectivity.
 <!--zh-->
-**定义** (`f`{.Agda}) 逐项函数 `f`{.Agda} 把 `A`{.Agda} 的呈现的指标送到 `B`{.Agda} 的呈现的指标；它就是提取出的函数 `small`{.Agda}。该定义与它的两条定律一起封装，使后文只通过图和单射性来使用 `f`{.Agda}。
+**定义** (`f`{.Agda}) 逐项函数 `f`{.Agda} 把 `A`{.Agda} 的呈现的索引送到 `B`{.Agda} 的呈现的索引；它就是提取出的函数 `small`{.Agda}。该定义与它的两条定律一起封装，使后文只通过图和单射性来使用 `f`{.Agda}。
 <!--ja-->
 **定義** (`f`{.Agda}) 成分ごとの関数 `f`{.Agda} は、`A`{.Agda} の提示の添字を `B`{.Agda} の提示の添字へ送る。これは抽出された関数 `small`{.Agda} である。定義は二つの法則とともに封じられ、後の議論は `f`{.Agda} をそのグラフと単射性を通してだけ使う。
 <!--/-->
@@ -303,7 +303,7 @@ The extraction machinery of the coding chapter reads the graph `E`{.Agda} as a f
 <!--en-->
 **Lemma** (`f-graph`{.Agda}) The graph `E`{.Agda} contains the ordered pair of every index `m`{.Agda} of `A`{.Agda}, read as a set, with the set named by `f m`{.Agda}. The extraction gives the edge to the extracted value, and `fib`{.Agda} identifies that value with the set named by `f m`{.Agda}.
 <!--zh-->
-**引理** (`f-graph`{.Agda}) 图 `E`{.Agda} 含有 `A`{.Agda} 的每个指标 `m`{.Agda} (读作集合) 与 `f m`{.Agda} 所命名的集合的有序对。提取给出通向所提取的取值的边，而 `fib`{.Agda} 把该取值等同于 `f m`{.Agda} 所命名的集合。
+**引理** (`f-graph`{.Agda}) 图 `E`{.Agda} 含有 `A`{.Agda} 的每个索引 `m`{.Agda} (读作集合) 与 `f m`{.Agda} 所命名的集合的有序对。提取给出通向所提取的取值的边，而 `fib`{.Agda} 把该取值等同于 `f m`{.Agda} 所命名的集合。
 <!--ja-->
 **補題** (`f-graph`{.Agda}) グラフ `E`{.Agda} は、`A`{.Agda} の各添字 `m`{.Agda} を集合として読んだものと、`f m`{.Agda} が名指す集合との順序対を含む。抽出が、取り出した値への辺を与え、`fib`{.Agda} がその値を `f m`{.Agda} が名指す集合と同一視する。
 <!--/-->
@@ -347,8 +347,8 @@ The extraction machinery of the coding chapter reads the graph `E`{.Agda} as a f
 <!--zh-->
 **构造** (`vA`{.Agda} `vB`{.Agda})
 
-- `vA`{.Agda} 把长度为 `n`{.Agda} 的 `A`{.Agda} 的指标序列 `g`{.Agda} 送到由指标 `g i`{.Agda} 所命名的[层级]{.term-ref #hierarchy}的集合所成的环境。
-- `vB`{.Agda} 对 `B`{.Agda} 的指标序列 `h`{.Agda} 做同样的事。
+- `vA`{.Agda} 把长度为 `n`{.Agda} 的 `A`{.Agda} 的索引序列 `g`{.Agda} 送到由索引 `g i`{.Agda} 所命名的[层级]{.term-ref #hierarchy}的集合所成的环境。
+- `vB`{.Agda} 对 `B`{.Agda} 的索引序列 `h`{.Agda} 做同样的事。
 <!--ja-->
 **構成** (`vA`{.Agda} `vB`{.Agda})
 
@@ -367,7 +367,7 @@ The extraction machinery of the coding chapter reads the graph `E`{.Agda} as a f
 <!--en-->
 **Definition** (`fg`{.Agda}) Applying `f`{.Agda} to every entry of a sequence of indices `g`{.Agda} gives a sequence `fg g`{.Agda} of indices of `B`{.Agda} of the same length. Its environment `vB (fg g)`{.Agda} is the entrywise image of `vA g`{.Agda}.
 <!--zh-->
-**定义** (`fg`{.Agda}) 对指标序列 `g`{.Agda} 的每一项施加 `f`{.Agda}，得到长度相同的 `B`{.Agda} 的指标序列 `fg g`{.Agda}。它的环境 `vB (fg g)`{.Agda} 就是 `vA g`{.Agda} 的逐项的像。
+**定义** (`fg`{.Agda}) 对索引序列 `g`{.Agda} 的每一项施加 `f`{.Agda}，得到长度相同的 `B`{.Agda} 的索引序列 `fg g`{.Agda}。它的环境 `vB (fg g)`{.Agda} 就是 `vA g`{.Agda} 的逐项的像。
 <!--ja-->
 **定義** (`fg`{.Agda}) 添字の列 `g`{.Agda} の各成分に `f`{.Agda} を適用すると、同じ長さの `B`{.Agda} の添字の列 `fg g`{.Agda} が得られる。その環境 `vB (fg g)`{.Agda} は `vA g`{.Agda} の成分ごとの像である。
 <!--/-->
@@ -891,7 +891,7 @@ First, the unknown domain `n`{.Agda} is the numeral `# N`{.Agda}. This is `domAt
 <!--en-->
 Second, the environment condition `he`{.Agda} and the length `N`{.Agda} recover an environment `gR`{.Agda} of indices of `B`{.Agda}, by the module `Recover`{.Agda} of the environment sets. The recovery eliminates truncated data, so `gR`{.Agda} is sealed together with its characteristic equation.
 <!--zh-->
-其次，环境条件 `he`{.Agda} 与长度 `N`{.Agda} 通过环境集一章的模块 `Recover`{.Agda}，恢复出 `B`{.Agda} 的指标环境 `gR`{.Agda}。恢复过程要消去被截断的数据，所以 `gR`{.Agda} 与它的特征等式一起封装。
+其次，环境条件 `he`{.Agda} 与长度 `N`{.Agda} 通过环境集一章的模块 `Recover`{.Agda}，恢复出 `B`{.Agda} 的索引环境 `gR`{.Agda}。恢复过程要消去被截断的数据，所以 `gR`{.Agda} 与它的特征等式一起封装。
 <!--ja-->
 次に、環境の条件 `he`{.Agda} と長さ `N`{.Agda} から、環境集合の章のモジュール `Recover`{.Agda} によって、`B`{.Agda} の添字の環境 `gR`{.Agda} を復元する。復元は切り詰められたデータを除去するので、`gR`{.Agda} はその特徴づけの等式とともに封じる。
 <!--/-->
@@ -918,7 +918,7 @@ The recovery also proves that `y`{.Agda} is the graph of `gR`{.Agda}. This repla
 <!--en-->
 Third, the recovered environment agrees with `fg g`{.Agda} at each position `j`{.Agda}. The numeral of `j`{.Agda} belongs to `n`{.Agda}, so the bounded clause `hS`{.Agda} gives `Ent`{.Agda} at that position, and `recPath`{.Agda} opens it into the lemma `read`{.Agda}. The injectivity `↪-inj`{.Agda} of the presentation of `B`{.Agda} then turns the equality of the named sets into the equality of the indices.
 <!--zh-->
-第三，恢复出的环境在每个位置 `j`{.Agda} 与 `fg g`{.Agda} 一致。`j`{.Agda} 的数码属于 `n`{.Agda}，所以有界条款 `hS`{.Agda} 在该位置给出 `Ent`{.Agda}，`recPath`{.Agda} 把它打开到引理 `read`{.Agda}。再由 `B`{.Agda} 的呈现的单射性 `↪-inj`{.Agda}，把所命名集合的相等变成指标的相等。
+第三，恢复出的环境在每个位置 `j`{.Agda} 与 `fg g`{.Agda} 一致。`j`{.Agda} 的数码属于 `n`{.Agda}，所以有界条款 `hS`{.Agda} 在该位置给出 `Ent`{.Agda}，`recPath`{.Agda} 把它打开到引理 `read`{.Agda}。再由 `B`{.Agda} 的呈现的单射性 `↪-inj`{.Agda}，把所命名集合的相等变成索引的相等。
 <!--ja-->
 三つ目に、復元した環境は各位置 `j`{.Agda} で `fg g`{.Agda} と一致する。`j`{.Agda} の数項は `n`{.Agda} に属すので、有界の条項 `hS`{.Agda} がその位置で `Ent`{.Agda} を与え、`recPath`{.Agda} がそれを補題 `read`{.Agda} へ開く。そして `B`{.Agda} の提示の単射性 `↪-inj`{.Agda} が、名指された集合の等式を添字の等式に変える。
 <!--/-->
@@ -1016,7 +1016,7 @@ The set `v`{.Agda} is also the entry `vB (fg g) j`{.Agda} of the candidate. The 
 <!--en-->
 Finally, the pointwise equation `pt`{.Agda} gives the equality of the two index functions by function extensionality. Applying the graph construction `envS B`{.Agda} along it and composing with the equation that `y`{.Agda} is the graph of `gR`{.Agda} gives `y`{.Agda} equal to `y₀`{.Agda}.
 <!--zh-->
-最后，逐点等式 `pt`{.Agda} 经函数外延性给出两个指标函数的相等。沿它应用图的构造 `envS B`{.Agda}，再与「`y`{.Agda} 是 `gR`{.Agda} 的图」的等式复合，得到 `y`{.Agda} 等于 `y₀`{.Agda}。
+最后，逐点等式 `pt`{.Agda} 经函数外延性给出两个索引函数的相等。沿它应用图的构造 `envS B`{.Agda}，再与「`y`{.Agda} 是 `gR`{.Agda} 的图」的等式复合，得到 `y`{.Agda} 等于 `y₀`{.Agda}。
 <!--ja-->
 最後に、各点の等式 `pt`{.Agda} から、関数外延性により二つの添字関数の等式が得られる。それに沿ってグラフの構成 `envS B`{.Agda} を適用し、`y`{.Agda} が `gR`{.Agda} のグラフであるという等式と合成すると、`y`{.Agda} が `y₀`{.Agda} に等しいことが従う。
 <!--/-->
@@ -1045,7 +1045,7 @@ With the module `AtSeq`{.Agda} in place, we define the lifting on all members of
 <!--en-->
 **Definition** (`Rep`{.Agda}) A representation of `s`{.Agda} is a length `n`{.Agda}, an environment `g`{.Agda} of indices of `A`{.Agda} of that length, and the equation identifying `s`{.Agda} with the graph of `g`{.Agda}. It is kept under a sheaf existential, so no particular representation is chosen. This is the hypothesis that the module `AtSeq`{.Agda} takes.
 <!--zh-->
-**定义** (`Rep`{.Agda}) `s`{.Agda} 的表示是：一个长度 `n`{.Agda}、一个该长度的 `A`{.Agda} 的指标环境 `g`{.Agda}，以及把 `s`{.Agda} 等同于 `g`{.Agda} 的图的等式。它保存在层化存在量化之下，所以不选定任何特定的表示。这是模块 `AtSeq`{.Agda} 所取的假设。
+**定义** (`Rep`{.Agda}) `s`{.Agda} 的表示是：一个长度 `n`{.Agda}、一个该长度的 `A`{.Agda} 的索引环境 `g`{.Agda}，以及把 `s`{.Agda} 等同于 `g`{.Agda} 的图的等式。它保存在层化存在量化之下，所以不选定任何特定的表示。这是模块 `AtSeq`{.Agda} 所取的假设。
 <!--ja-->
 **定義** (`Rep`{.Agda}) `s`{.Agda} の表現とは、長さ `n`{.Agda}、その長さの `A`{.Agda} の添字の環境 `g`{.Agda}、および `s`{.Agda} を `g`{.Agda} のグラフと同一視する等式である。これは層化存在量化の下に保たれるので、特定の表現は選ばれない。これがモジュール `AtSeq`{.Agda} の取る仮定である。
 <!--/-->
@@ -1245,7 +1245,7 @@ It remains to show that distinct sequences have distinct images. We compare cano
 <!--zh-->
 接下来要证明不同的序列有不同的像。我们先比较典范呈现：若两个序列 `g`{.Agda} 与 `g'`{.Agda} 的像作为集合相等，则这两个序列作为集合相等。
 
-**引理** (`same`{.Agda}) 设 `g`{.Agda} 与 `g'`{.Agda} 是 `A`{.Agda} 的指标环境，长度分别为 `n`{.Agda} 与 `n'`{.Agda}。若 `fg g`{.Agda} 与 `fg g'`{.Agda} 的图相等，则 `g`{.Agda} 与 `g'`{.Agda} 的图也相等。
+**引理** (`same`{.Agda}) 设 `g`{.Agda} 与 `g'`{.Agda} 是 `A`{.Agda} 的索引环境，长度分别为 `n`{.Agda} 与 `n'`{.Agda}。若 `fg g`{.Agda} 与 `fg g'`{.Agda} 的图相等，则 `g`{.Agda} 与 `g'`{.Agda} 的图也相等。
 <!--ja-->
 残るのは、異なる列が異なる像をもつことの証明である。まず標準的な提示を比べる。二つの列 `g`{.Agda} と `g'`{.Agda} の像が集合として等しいなら、その二つの列も集合として等しい。
 
@@ -1291,7 +1291,7 @@ The family `P k`{.Agda} states the claim for environments `h`{.Agda} of length `
 <!--en-->
 At the common length the argument is pointwise. By `env-pt`{.Agda}, equal graphs have equal entries at every position `j`{.Agda}; the injectivity `↪-inj`{.Agda} of the presentation of `B`{.Agda} turns this into the equality of the indices `f (g j)`{.Agda} and `f (h j)`{.Agda}, and `f-inj`{.Agda} recovers `g j ≡ h j`{.Agda}. Function extensionality then identifies the two environments, hence their graphs.
 <!--zh-->
-在公共长度上，论证是逐点的。由 `env-pt`{.Agda}，图相等的环境在每个位置 `j`{.Agda} 取值相同；`B`{.Agda} 的呈现的单射性 `↪-inj`{.Agda} 把它变成指标 `f (g j)`{.Agda} 与 `f (h j)`{.Agda} 的相等，再由 `f-inj`{.Agda} 恢复 `g j ≡ h j`{.Agda}。函数外延性随后等同这两个环境，从而等同它们的图。
+在公共长度上，论证是逐点的。由 `env-pt`{.Agda}，图相等的环境在每个位置 `j`{.Agda} 取值相同；`B`{.Agda} 的呈现的单射性 `↪-inj`{.Agda} 把它变成索引 `f (g j)`{.Agda} 与 `f (h j)`{.Agda} 的相等，再由 `f-inj`{.Agda} 恢复 `g j ≡ h j`{.Agda}。函数外延性随后等同这两个环境，从而等同它们的图。
 <!--ja-->
 共通の長さでは、議論は各点ごとになる。`env-pt`{.Agda} により、グラフの等しい環境は各位置 `j`{.Agda} で同じ値をもつ。`B`{.Agda} の提示の単射性 `↪-inj`{.Agda} がこれを添字 `f (g j)`{.Agda} と `f (h j)`{.Agda} の等式に変え、`f-inj`{.Agda} が `g j ≡ h j`{.Agda} を復元する。関数外延性により二つの環境が同一視され、したがってそのグラフも同一視される。
 <!--/-->
@@ -1813,7 +1813,7 @@ The tally has a length `size`{.Agda}, a listing `item`{.Agda} of a set for each 
 <!--en-->
 **Definition** (`hOf`{.Agda}) For a function `f`{.Agda} from the presentation of `ω`{.Agda} to the presentation of the stage, `hOf f`{.Agda} is its restriction to the bounded numbers below `N`{.Agda}. A bounded number `i`{.Agda} becomes an index of the numeral `# N`{.Agda} by `fromFin`{.Agda}, then an index of `ω`{.Agda} by `numeral-into-ω`{.Agda}, and `f`{.Agda} is applied.
 <!--zh-->
-**定义** (`hOf`{.Agda}) 对从 `ω`{.Agda} 的呈现到该层的呈现的函数 `f`{.Agda}，`hOf f`{.Agda} 是它在小于 `N`{.Agda} 的有界数上的限制。有界数 `i`{.Agda} 先由 `fromFin`{.Agda} 成为数码 `# N`{.Agda} 的指标，再由 `numeral-into-ω`{.Agda} 成为 `ω`{.Agda} 的指标，然后施加 `f`{.Agda}。
+**定义** (`hOf`{.Agda}) 对从 `ω`{.Agda} 的呈现到该层的呈现的函数 `f`{.Agda}，`hOf f`{.Agda} 是它在小于 `N`{.Agda} 的有界数上的限制。有界数 `i`{.Agda} 先由 `fromFin`{.Agda} 成为数码 `# N`{.Agda} 的索引，再由 `numeral-into-ω`{.Agda} 成为 `ω`{.Agda} 的索引，然后施加 `f`{.Agda}。
 <!--ja-->
 **定義** (`hOf`{.Agda}) `ω`{.Agda} の提示から段階の提示への関数 `f`{.Agda} に対して、`hOf f`{.Agda} は `N`{.Agda} より小さい有界な数への制限である。有界な数 `i`{.Agda} は `fromFin`{.Agda} で数項 `# N`{.Agda} の添字になり、`numeral-into-ω`{.Agda} で `ω`{.Agda} の添字になり、そこに `f`{.Agda} を適用する。
 <!--/-->
@@ -2140,7 +2140,7 @@ The pair belongs to `Rω`{.Agda} by hypothesis, once the plain ordered pair of t
 <!--en-->
 The order-type construction is instantiated at `Lω`{.Agda}, `Rω`{.Agda} and the endpoint condition `Rsub`{.Agda}. We use its small type of indices `Dom`{.Agda}, the relation `≺`{.Agda} on indices, which holds when the pair of the named members belongs to `Rω`{.Agda}, the translations `≺-in`{.Agda} and `≺-out`{.Agda} between `≺`{.Agda} and membership in `Rω`{.Agda}, its propositionality `isProp≺`{.Agda} and nullness `null≺`{.Agda}, and the module `Conjuncts`{.Agda} that carries out the collapse.
 <!--zh-->
-序型的构造在 `Lω`{.Agda}、`Rω`{.Agda} 与端点条件 `Rsub`{.Agda} 处实例化。我们用到它的小指标类型 `Dom`{.Agda}；指标上的关系 `≺`{.Agda}，当所命名元素的有序对属于 `Rω`{.Agda} 时成立；`≺`{.Agda} 与属于 `Rω`{.Agda} 之间的转换 `≺-in`{.Agda} 与 `≺-out`{.Agda}；它的命题性 `isProp≺`{.Agda} 与零化性 `null≺`{.Agda}；以及执行塌缩的模块 `Conjuncts`{.Agda}。
+序型的构造在 `Lω`{.Agda}、`Rω`{.Agda} 与端点条件 `Rsub`{.Agda} 处实例化。我们用到它的小索引类型 `Dom`{.Agda}；索引上的关系 `≺`{.Agda}，当所命名元素的有序对属于 `Rω`{.Agda} 时成立；`≺`{.Agda} 与属于 `Rω`{.Agda} 之间的转换 `≺-in`{.Agda} 与 `≺-out`{.Agda}；它的命题性 `isProp≺`{.Agda} 与零化性 `null≺`{.Agda}；以及执行塌缩的模块 `Conjuncts`{.Agda}。
 <!--ja-->
 順序型の構成を `Lω`{.Agda}、`Rω`{.Agda}、端点の条件 `Rsub`{.Agda} で具体化する。使うのは、添字の小さな型 `Dom`{.Agda}、名指された要素の順序対が `Rω`{.Agda} に属するときに成り立つ添字上の関係 `≺`{.Agda}、`≺`{.Agda} と `Rω`{.Agda} への帰属の間の変換 `≺-in`{.Agda} と `≺-out`{.Agda}、その命題性 `isProp≺`{.Agda} と零化性 `null≺`{.Agda}、そして崩壊を実行するモジュール `Conjuncts`{.Agda} である。
 <!--/-->
@@ -2152,7 +2152,7 @@ module OT = Code Lω Rω Rsub using ( module Conjuncts; Dom; _≺_; isProp≺; �
 <!--en-->
 **Definition** (`Wω`{.Agda}) The canonical well-order of the stage, a relation of the metatheory on the members of `Lset ω`{.Agda}, is carried to the small type of indices of `Lset ω`{.Agda}. The result is a strict well-order `SWO♯`{.Agda}, a relation with trichotomy, transitivity and well-foundedness stated for sheaves.
 <!--zh-->
-**定义** (`Wω`{.Agda}) 该层的典范良序是元理论中关于 `Lset ω`{.Agda} 的元素的关系，把它搬到 `Lset ω`{.Agda} 的小指标类型上。结果是严格良序 `SWO♯`{.Agda}，这是一个关系，其三分律、传递性与良基性都针对[层]{.term-ref #sheaf}陈述。
+**定义** (`Wω`{.Agda}) 该层的典范良序是元理论中关于 `Lset ω`{.Agda} 的元素的关系，把它搬到 `Lset ω`{.Agda} 的小索引类型上。结果是严格良序 `SWO♯`{.Agda}，这是一个关系，其三分律、传递性与良基性都针对[层]{.term-ref #sheaf}陈述。
 <!--ja-->
 **定義** (`Wω`{.Agda}) 段階の標準的な整列順序は、`Lset ω`{.Agda} の要素の上のメタ理論の関係であり、それを `Lset ω`{.Agda} の添字の小さな型へ運ぶ。結果は狭義整列順序 `SWO♯`{.Agda} であり、三分律、推移性、整礎性が層について述べられた関係である。
 <!--/-->
@@ -2165,7 +2165,7 @@ Wω = carry (Lset ω) (orderAt ω ω-ord)
 <!--en-->
 We write `a <ω b`{.Agda} for the comparison of this well-order on indices.
 <!--zh-->
-我们用 `a <ω b`{.Agda} 记这个良序对指标的比较。
+我们用 `a <ω b`{.Agda} 记这个良序对索引的比较。
 <!--ja-->
 この整列順序による添字の比較を `a <ω b`{.Agda} と書く。
 <!--/-->
@@ -2219,7 +2219,7 @@ private module WD = Sheafified OT._≺_ ℓ
 <!--zh-->
 `-- perf:` `wfω`{.Agda} 沿 `≺→<`{.Agda} 传递良基的序，它与 `transω`{.Agda}、`triω`{.Agda} 一起封装，方式与基数平方律中塌缩的良基性证明相同。
 
-**定理** (`wfω`{.Agda}) 关系 `≺`{.Agda} 在层化的意义下是良基的。我们沿良基的宿主序 `<ω`{.Agda} 归纳，证明每个指标 `n`{.Agda} 都有关于 `≺`{.Agda} 的可及性证据。
+**定理** (`wfω`{.Agda}) 关系 `≺`{.Agda} 在层化的意义下是良基的。我们沿良基的宿主序 `<ω`{.Agda} 归纳，证明每个索引 `n`{.Agda} 都有关于 `≺`{.Agda} 的可及性证据。
 <!--ja-->
 `-- perf:` `wfω`{.Agda} は整礎な順序を `≺→<`{.Agda} に沿って移すものであり、`transω`{.Agda}、`triω`{.Agda} とともに封じてある。基数の平方律における崩壊の整礎性の証明と同じ扱いである。
 
@@ -2300,7 +2300,7 @@ The induction step builds `WD.Acc♯ n`{.Agda} by the constructor `WD.acc`{.Agda
 <!--en-->
 **Lemma** (`triω`{.Agda}) Any two indices `a`{.Agda} and `b`{.Agda} are, merely, either related by `≺`{.Agda} in one direction, equal, or related in the other direction. The trichotomy of the host order is a sheaf existential of the three cases, so `map♯`{.Agda} converts it.
 <!--zh-->
-**引理** (`triω`{.Agda}) 任意两个指标 `a`{.Agda} 与 `b`{.Agda} 仅仅是下列之一：`≺`{.Agda} 在一个方向上关联、相等，或在另一个方向上关联。宿主序的三分律是三种情形的层化存在量化，所以 `map♯`{.Agda} 可以转换它。
+**引理** (`triω`{.Agda}) 任意两个索引 `a`{.Agda} 与 `b`{.Agda} 仅仅是下列之一：`≺`{.Agda} 在一个方向上关联、相等，或在另一个方向上关联。宿主序的三分律是三种情形的层化存在量化，所以 `map♯`{.Agda} 可以转换它。
 <!--ja-->
 **補題** (`triω`{.Agda}) 任意の二つの添字 `a`{.Agda} と `b`{.Agda} は、`≺`{.Agda} で一方向に関係づけられるか、等しいか、他方向に関係づけられるかの、いずれかが単に成り立つ。ホストの順序の三分律は三つの場合の層化存在量化なので、`map♯`{.Agda} がそれを変換する。
 <!--/-->
@@ -2341,7 +2341,7 @@ The three cases are the less-than, the equality and the greater-than outcomes of
 <!--en-->
 Well-foundedness and transitivity are the hypotheses of the collapse. The module `C`{.Agda} opens the collapse `col`{.Agda} of the indices onto ordinals and its basic laws: `col-ord`{.Agda} says that every value is an ordinal, and `col-out`{.Agda} says that every member of `col p`{.Agda} comes, as a sheaf existential, from a predecessor of `p`{.Agda}. It also opens the table `colTable`{.Agda} of the collapse, the set `otL`{.Agda} of its values, and the outward reading `otL-out`{.Agda} of membership in `otL`{.Agda}. Trichotomy adds injectivity: the module `I`{.Agda} gives the collapse injectivity `col-inj`{.Agda} and the coded injection `code`{.Agda} of the table.
 <!--zh-->
-良基性与传递性是塌缩的假设。模块 `C`{.Agda} 打开指标到序数的塌缩 `col`{.Agda} 及其基本定律：`col-ord`{.Agda} 说每个取值都是序数，`col-out`{.Agda} 说 `col p`{.Agda} 的每个元素都在层化存在量化的意义下来自 `p`{.Agda} 的某个前驱。它还打开塌缩的表 `colTable`{.Agda}、其取值之集 `otL`{.Agda}，以及属于 `otL`{.Agda} 的外向读法 `otL-out`{.Agda}。三分律带来单射性：模块 `I`{.Agda} 给出塌缩的单射性 `col-inj`{.Agda} 与该表的编码单射 `code`{.Agda}。
+良基性与传递性是塌缩的假设。模块 `C`{.Agda} 打开索引到序数的塌缩 `col`{.Agda} 及其基本定律：`col-ord`{.Agda} 说每个取值都是序数，`col-out`{.Agda} 说 `col p`{.Agda} 的每个元素都在层化存在量化的意义下来自 `p`{.Agda} 的某个前驱。它还打开塌缩的表 `colTable`{.Agda}、其取值之集 `otL`{.Agda}，以及属于 `otL`{.Agda} 的外向读法 `otL-out`{.Agda}。三分律带来单射性：模块 `I`{.Agda} 给出塌缩的单射性 `col-inj`{.Agda} 与该表的编码单射 `code`{.Agda}。
 <!--ja-->
 整礎性と推移性が崩壊の仮定である。モジュール `C`{.Agda} は、添字から順序数への崩壊 `col`{.Agda} とその基本法則を開く。`col-ord`{.Agda} はすべての値が順序数であることを述べ、`col-out`{.Agda} は `col p`{.Agda} のどの要素も、層化存在量化の意味で、`p`{.Agda} の前者に由来することを述べる。さらに崩壊の表 `colTable`{.Agda}、その値の集合 `otL`{.Agda}、`otL`{.Agda} への帰属の外向きの読み `otL-out`{.Agda} も開く。三分律が単射性を加える。モジュール `I`{.Agda} は崩壊の単射性 `col-inj`{.Agda} と、表の符号化された単射 `code`{.Agda} を与える。
 <!--/-->
@@ -2360,7 +2360,7 @@ The order of `Lset ω`{.Agda} is the order of the family of local orders over th
 <!--zh-->
 ## 前驱段是有限的
 
-为什么每个塌缩值都在 `ω`{.Agda} 中？`Lset ω`{.Agda} 的点 `p`{.Agda} 诞生于 `ω`{.Agda} 之下的某一层。它在层序中的前驱诞生得不晚于它，并且都属于以 `p`{.Agda} 的诞生层的后继为指标的层。这是一个有限层，而 `p`{.Agda} 的塌缩值由这些前驱的塌缩值组成。若该值含有整个 `ω`{.Agda}，则 `ω`{.Agda} 的每个元素都是唯一一个前驱的值，给前驱命名就会把 `ω`{.Agda} 单射到这个有限层。本节为这个界做准备，下一节完成论证。
+为什么每个塌缩值都在 `ω`{.Agda} 中？`Lset ω`{.Agda} 的点 `p`{.Agda} 诞生于 `ω`{.Agda} 之下的某一层。它在层序中的前驱诞生得不晚于它，并且都属于以 `p`{.Agda} 的诞生层的后继为索引的层。这是一个有限层，而 `p`{.Agda} 的塌缩值由这些前驱的塌缩值组成。若该值含有整个 `ω`{.Agda}，则 `ω`{.Agda} 的每个元素都是唯一一个前驱的值，给前驱命名就会把 `ω`{.Agda} 单射到这个有限层。本节为这个界做准备，下一节完成论证。
 
 `Lset ω`{.Agda} 的序是 `ω`{.Agda} 之下各层上局部序之族的序。我们给所需要的族的各部分命名：两个元素的比较 `Before`{.Agda}，它按诞生层和局部序作字典式比较；它的真值 `famRel`{.Agda}；以及打包为 `ω`{.Agda} 的元素的元素诞生层 `bornAt`{.Agda}。
 <!--ja-->
@@ -2444,7 +2444,7 @@ The two unfoldings are composed.
 <!--en-->
 **Lemma** (`self-at`{.Agda}) A member of `Lset ω`{.Agda} belongs to the stage indexed by the successor of its own birth stage. This is `birth-mem`{.Agda}, applied to the constructibility of the member that its membership in `Lset ω`{.Agda} supplies.
 <!--zh-->
-**引理** (`self-at`{.Agda}) `Lset ω`{.Agda} 的元素属于以它自己诞生层的后继为指标的层。这是 `birth-mem`{.Agda}，作用于该元素属于 `Lset ω`{.Agda} 所给出的可构造性。
+**引理** (`self-at`{.Agda}) `Lset ω`{.Agda} 的元素属于以它自己诞生层的后继为索引的层。这是 `birth-mem`{.Agda}，作用于该元素属于 `Lset ω`{.Agda} 所给出的可构造性。
 <!--ja-->
 **補題** (`self-at`{.Agda}) `Lset ω`{.Agda} の要素は、自分自身の誕生段階の後者で添字づけられた段階に属す。これは `birth-mem`{.Agda} を、`Lset ω`{.Agda} への帰属が与える要素の構成可能性に適用したものである。
 <!--/-->
@@ -2457,7 +2457,7 @@ The two unfoldings are composed.
 <!--en-->
 **Lemma** (`step-bound`{.Agda}) If a member `a`{.Agda} precedes a member `b`{.Agda} in the family order, then `a`{.Agda} belongs to the stage indexed by the successor of the birth stage of `b`{.Agda}. The family relation is a sheaf existential of `Before`{.Agda}, and the goal is a membership truth value, so `recΩ`{.Agda} opens it into the lexicographic comparison.
 <!--zh-->
-**引理** (`step-bound`{.Agda}) 若元素 `a`{.Agda} 在族的序中先于元素 `b`{.Agda}，则 `a`{.Agda} 属于以 `b`{.Agda} 的诞生层的后继为指标的层。族的关系是 `Before`{.Agda} 的层化存在量化，而目标是成员关系的真值，所以 `recΩ`{.Agda} 把它打开为字典式的比较。
+**引理** (`step-bound`{.Agda}) 若元素 `a`{.Agda} 在族的序中先于元素 `b`{.Agda}，则 `a`{.Agda} 属于以 `b`{.Agda} 的诞生层的后继为索引的层。族的关系是 `Before`{.Agda} 的层化存在量化，而目标是成员关系的真值，所以 `recΩ`{.Agda} 把它打开为字典式的比较。
 <!--ja-->
 **補題** (`step-bound`{.Agda}) 要素 `a`{.Agda} が族の順序で要素 `b`{.Agda} に先行するなら、`a`{.Agda} は `b`{.Agda} の誕生段階の後者で添字づけられた段階に属す。族の関係は `Before`{.Agda} の層化存在量化であり、ゴールは帰属の真理値なので、`recΩ`{.Agda} がそれを辞書式の比較へ開く。
 <!--/-->
@@ -2509,7 +2509,7 @@ In the first summand, the birth stage of `a`{.Agda} belongs to the birth stage o
 <!--en-->
 The helper `raise`{.Agda} moves the known membership of `a`{.Agda} in the stage of its own successor birth stage up to the stage indexed by the successor of the birth stage of `b`{.Agda}.
 <!--zh-->
-辅助函数 `raise`{.Agda} 把已知的「`a`{.Agda} 属于其自身诞生层后继所对应的层」上移到以 `b`{.Agda} 的诞生层的后继为指标的层。
+辅助函数 `raise`{.Agda} 把已知的「`a`{.Agda} 属于其自身诞生层后继所对应的层」上移到以 `b`{.Agda} 的诞生层的后继为索引的层。
 <!--ja-->
 補助関数 `raise`{.Agda} は、`a`{.Agda} が自分自身の誕生段階の後者の段階に属すという既知の事実を、`b`{.Agda} の誕生段階の後者で添字づけられた段階へ引き上げる。
 <!--/-->
@@ -2562,7 +2562,7 @@ In the second summand, the birth stages are equal, and the witness of the local 
 <!--en-->
 **Definition** (`atIx`{.Agda}) An index of the presentation of `Lset ω`{.Agda} is a member of `Lset ω`{.Agda}: the named set together with the proof of membership.
 <!--zh-->
-**定义** (`atIx`{.Agda}) `Lset ω`{.Agda} 的呈现的指标是 `Lset ω`{.Agda} 的元素：所命名的集合连同属于的证明。
+**定义** (`atIx`{.Agda}) `Lset ω`{.Agda} 的呈现的索引是 `Lset ω`{.Agda} 的元素：所命名的集合连同属于的证明。
 <!--ja-->
 **定義** (`atIx`{.Agda}) `Lset ω`{.Agda} の提示の添字は `Lset ω`{.Agda} の要素である。名指された集合と、帰属の証明の組である。
 <!--/-->
@@ -2575,7 +2575,7 @@ In the second summand, the birth stages are equal, and the witness of the local 
 <!--en-->
 **Definition** (`gOf`{.Agda}) The guard of an index `p`{.Agda} is the successor of the birth stage of the member that `p`{.Agda} names. The stage `Lset (gOf p)`{.Agda} will contain every predecessor of `p`{.Agda}.
 <!--zh-->
-**定义** (`gOf`{.Agda}) 指标 `p`{.Agda} 的守卫是 `p`{.Agda} 所命名的元素的诞生层的后继。层 `Lset (gOf p)`{.Agda} 将含有 `p`{.Agda} 的每个前驱。
+**定义** (`gOf`{.Agda}) 索引 `p`{.Agda} 的守卫是 `p`{.Agda} 所命名的元素的诞生层的后继。层 `Lset (gOf p)`{.Agda} 将含有 `p`{.Agda} 的每个前驱。
 <!--ja-->
 **定義** (`gOf`{.Agda}) 添字 `p`{.Agda} の番人とは、`p`{.Agda} が名指す要素の誕生段階の後者である。段階 `Lset (gOf p)`{.Agda} が `p`{.Agda} のすべての前者を含むことになる。
 <!--/-->
@@ -2627,7 +2627,7 @@ In the second summand, the birth stages are equal, and the witness of the local 
 <!--en-->
 **Definition** (`SegP`{.Agda}) For an index `p`{.Agda} and a set `b`{.Agda}, a predecessor segment of `p`{.Agda} at `b`{.Agda} is a predecessor `r ≺ p`{.Agda} whose collapse value is `b`{.Agda}. It is a proposition, a pair of the proposition `r ≺ p`{.Agda} and an equation in the hierarchy.
 <!--zh-->
-**定义** (`SegP`{.Agda}) 对指标 `p`{.Agda} 与集合 `b`{.Agda}，`p`{.Agda} 在 `b`{.Agda} 处的前驱段，是一个塌缩值为 `b`{.Agda} 的前驱 `r ≺ p`{.Agda}。它是命题，是命题 `r ≺ p`{.Agda} 与[层级]{.term-ref #hierarchy}中的一个等式所成的对。
+**定义** (`SegP`{.Agda}) 对索引 `p`{.Agda} 与集合 `b`{.Agda}，`p`{.Agda} 在 `b`{.Agda} 处的前驱段，是一个塌缩值为 `b`{.Agda} 的前驱 `r ≺ p`{.Agda}。它是命题，是命题 `r ≺ p`{.Agda} 与[层级]{.term-ref #hierarchy}中的一个等式所成的对。
 <!--ja-->
 **定義** (`SegP`{.Agda}) 添字 `p`{.Agda} と集合 `b`{.Agda} に対して、`b`{.Agda} における `p`{.Agda} の前者の切片とは、崩壊値が `b`{.Agda} である前者 `r ≺ p`{.Agda} のことである。これは命題であり、命題 `r ≺ p`{.Agda} と階層の等式の組である。
 <!--/-->
@@ -2655,7 +2655,7 @@ In the second summand, the birth stages are equal, and the witness of the local 
 <!--en-->
 **Lemma** (`uniqSeg`{.Agda}) Two predecessor segments at the same set are equal, because the collapse is injective: equal collapse values give equal indices by `col-inj`{.Agda}.
 <!--zh-->
-**引理** (`uniqSeg`{.Agda}) 同一集合处的两个前驱段相等，因为塌缩是单射：塌缩值相等，则由 `col-inj`{.Agda} 指标相等。
+**引理** (`uniqSeg`{.Agda}) 同一集合处的两个前驱段相等，因为塌缩是单射：塌缩值相等，则由 `col-inj`{.Agda} 索引相等。
 <!--ja-->
 **補題** (`uniqSeg`{.Agda}) 同じ集合における二つの前者の切片は等しい。崩壊が単射だからである。崩壊値が等しければ、`col-inj`{.Agda} により添字が等しい。
 <!--/-->
@@ -2746,7 +2746,7 @@ For an element `x`{.Agda} of the presentation of `ω`{.Agda}, the set it names b
 <!--en-->
 The bound `seg-bound`{.Agda} places the set named by this predecessor, not its collapse value, in `Lset (gOf p)`{.Agda}. Its fibre in the presentation of that stage, given by `∈-asFiber`{.Agda}, is an index `fb x`{.Agda} that names it.
 <!--zh-->
-界 `seg-bound`{.Agda} 把这个前驱所命名的集合 (而不是它的塌缩值) 放入 `Lset (gOf p)`{.Agda}。它在该层的呈现中的纤维，由 `∈-asFiber`{.Agda} 给出，是命名它的指标 `fb x`{.Agda}。
+界 `seg-bound`{.Agda} 把这个前驱所命名的集合 (而不是它的塌缩值) 放入 `Lset (gOf p)`{.Agda}。它在该层的呈现中的纤维，由 `∈-asFiber`{.Agda} 给出，是命名它的索引 `fb x`{.Agda}。
 <!--ja-->
 上界 `seg-bound`{.Agda} は、この前者が名指す集合を (その崩壊値ではなく) `Lset (gOf p)`{.Agda} に置く。その段階の提示でのファイバーが、`∈-asFiber`{.Agda} により与えられ、それを名指す添字 `fb x`{.Agda} である。
 <!--/-->
@@ -2760,7 +2760,7 @@ The bound `seg-bound`{.Agda} places the set named by this predecessor, not its c
 <!--en-->
 **Definition** (`f`{.Agda}) The function `f`{.Agda} sends `x`{.Agda} to the index `fb x`{.Agda} in the presentation of `Lset (gOf p)`{.Agda}.
 <!--zh-->
-**定义** (`f`{.Agda}) 函数 `f`{.Agda} 把 `x`{.Agda} 送到 `Lset (gOf p)`{.Agda} 的呈现中的指标 `fb x`{.Agda}。
+**定义** (`f`{.Agda}) 函数 `f`{.Agda} 把 `x`{.Agda} 送到 `Lset (gOf p)`{.Agda} 的呈现中的索引 `fb x`{.Agda}。
 <!--ja-->
 **定義** (`f`{.Agda}) 関数 `f`{.Agda} は `x`{.Agda} を、`Lset (gOf p)`{.Agda} の提示での添字 `fb x`{.Agda} に送る。
 <!--/-->
@@ -2788,7 +2788,7 @@ The bound `seg-bound`{.Agda} places the set named by this predecessor, not its c
 <!--en-->
 The equality `rr`{.Agda} of the predecessors comes from the equality of the two indices of the finite stage. Both name the sets named by the predecessors, so the injectivity `↪-inj`{.Agda} of the presentation of `Lset ω`{.Agda} applies.
 <!--zh-->
-前驱的相等 `rr`{.Agda} 来自有限层的两个指标的相等。两个指标命名的都是前驱所命名的集合，所以 `Lset ω`{.Agda} 的呈现的单射性 `↪-inj`{.Agda} 适用。
+前驱的相等 `rr`{.Agda} 来自有限层的两个索引的相等。两个索引命名的都是前驱所命名的集合，所以 `Lset ω`{.Agda} 的呈现的单射性 `↪-inj`{.Agda} 适用。
 <!--ja-->
 前者の等式 `rr`{.Agda} は、有限段階の二つの添字の等式から得られる。どちらの添字も前者が名指す集合を名指すので、`Lset ω`{.Agda} の提示の単射性 `↪-inj`{.Agda} が適用できる。
 <!--/-->
@@ -2832,7 +2832,7 @@ The order type `otL`{.Agda} is therefore contained in `ω`{.Agda}. A member `z`{
 
 **Lemma** (`otL⊆ω`{.Agda}) Every member of `otL`{.Agda} belongs to `ω`{.Agda}.
 <!--zh-->
-因此序型 `otL`{.Agda} 包含于 `ω`{.Agda}。由外向读法 `otL-out`{.Agda}，`otL`{.Agda} 的元素 `z`{.Agda} 仅仅是某个指标 `b`{.Agda} 的塌缩值，而断言 `z ∈ ω`{.Agda} 是真值，所以可以打开层化存在量化。
+因此序型 `otL`{.Agda} 包含于 `ω`{.Agda}。由外向读法 `otL-out`{.Agda}，`otL`{.Agda} 的元素 `z`{.Agda} 仅仅是某个索引 `b`{.Agda} 的塌缩值，而断言 `z ∈ ω`{.Agda} 是真值，所以可以打开层化存在量化。
 
 **引理** (`otL⊆ω`{.Agda}) `otL`{.Agda} 的每个元素都属于 `ω`{.Agda}。
 <!--ja-->
@@ -2848,7 +2848,7 @@ otL⊆ω : (z : V♯) → z ∈ᵗ C.otL .fst → z ∈ᵗ ω
 <!--en-->
 **Proof** The function `recΩ`{.Agda} opens the reading of `z`{.Agda} into an index `b`{.Agda} and an equation `e`{.Agda} from `z`{.Agda} to `col b`{.Agda}. Transport along `e`{.Agda} moves the membership `col-fin b`{.Agda} to `z`{.Agda}. This proves the inclusion `otL⊆ω`{.Agda} and nothing more.
 <!--zh-->
-**证明** 函数 `recΩ`{.Agda} 把 `z`{.Agda} 的读法打开为指标 `b`{.Agda} 与从 `z`{.Agda} 到 `col b`{.Agda} 的等式 `e`{.Agda}。沿 `e`{.Agda} 搬运，把成员关系 `col-fin b`{.Agda} 移到 `z`{.Agda}。这证明包含 `otL⊆ω`{.Agda}，仅此而已。
+**证明** 函数 `recΩ`{.Agda} 把 `z`{.Agda} 的读法打开为索引 `b`{.Agda} 与从 `z`{.Agda} 到 `col b`{.Agda} 的等式 `e`{.Agda}。沿 `e`{.Agda} 搬运，把成员关系 `col-fin b`{.Agda} 移到 `z`{.Agda}。这证明包含 `otL⊆ω`{.Agda}，仅此而已。
 <!--ja-->
 **証明** 関数 `recΩ`{.Agda} は `z`{.Agda} の読みを、添字 `b`{.Agda} と `z`{.Agda} から `col b`{.Agda} への等式 `e`{.Agda} に開く。`e`{.Agda} に沿って運ぶと、帰属 `col-fin b`{.Agda} が `z`{.Agda} へ移る。これが示すのは包含 `otL⊆ω`{.Agda} だけである。
 <!--/-->

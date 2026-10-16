@@ -38,7 +38,7 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 import FOL.Coding
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair-singleton )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; module VCode )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_; ⟦_⟧̃ )
 open import L.Absoluteness {ℓ} Ω♯r using ( relabelFo; transferFo )
 open import L.Coding.PairFormulas {ℓ} Ω♯r
@@ -858,17 +858,17 @@ The equation `q`{.Agda} of ambient pairs is obtained by projecting the hypothesi
 ```
 
 <!--en-->
-**Lemma** (`numeralL-inj`{.Agda}) Internal numerals are injective. The proof projects with `numeralL-fst`{.Agda} and recovers the equality of the indices from the injectivity `#-inj′`{.Agda} of the ambient numerals.
+**Lemma** (`numeralL-inj`{.Agda}) Internal numerals are injective. The proof projects with `numeralL-fst`{.Agda} and recovers the equality of the indices from the injectivity `#-inj`{.Agda} of the ambient numerals.
 <!--zh-->
-**引理** (`numeralL-inj`{.Agda}) 内部数码是单射的。证明用 `numeralL-fst`{.Agda} 作投影，再由外围数码的单射性 `#-inj′`{.Agda} 还原出序号的相等。
+**引理** (`numeralL-inj`{.Agda}) 内部数码是单射的。证明用 `numeralL-fst`{.Agda} 作投影，再由外围数码的单射性 `#-inj`{.Agda} 还原出序号的相等。
 <!--ja-->
-**補題** (`numeralL-inj`{.Agda}) 内部の数項は単射である。証明は `numeralL-fst`{.Agda} で射影し、外側の数項の単射性 `#-inj′`{.Agda} から添字の等しさを復元する。
+**補題** (`numeralL-inj`{.Agda}) 内部の数項は単射である。証明は `numeralL-fst`{.Agda} で射影し、外側の数項の単射性 `#-inj`{.Agda} から添字の等しさを復元する。
 <!--/-->
 
 ```agda
 numeralL-inj : {j k : ℕ} → numeralL j ≡ numeralL k → j ≡ k
 numeralL-inj {j} {k} e =
-  #-inj′ (sym (numeralL-fst j) ∙ cong (λ p → p .fst) e ∙ numeralL-fst k)
+  #-inj (sym (numeralL-fst j) ∙ cong (λ p → p .fst) e ∙ numeralL-fst k)
 ```
 
 <!--en-->

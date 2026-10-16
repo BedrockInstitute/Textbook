@@ -101,9 +101,9 @@ The module `W`{.Agda} collects the accessibility notions for `_≺_`{.Agda} at l
 <!--en-->
 **Definition** (`colStep`{.Agda}) The recursion step is the image of the predecessors. Given `p`{.Agda} and a recursive call `rec`{.Agda} that already gives a set for each `r ≺ p`{.Agda}, the step forms `sett`{.Agda} of the index type of pairs `(r , r ≺ p)`{.Agda}, with the family that sends such a pair to `rec r`{.Agda}. The index type is small, since `A`{.Agda} and the relation lie in `Type ℓ`{.Agda}, and this is exactly what the constructor `sett`{.Agda} of the hierarchy needs. Abstractly, the step is the set of the values `rec r`{.Agda} for `r ≺ p`{.Agda}.
 <!--zh-->
-**定义** (`colStep`{.Agda}) 递归步是前驱的像。给定 `p`{.Agda} 和一个已经对每个 `r ≺ p`{.Agda} 给出集合的递归调用 `rec`{.Agda}，这一步对由序对 `(r , r ≺ p)`{.Agda} 构成的指标类型取 `sett`{.Agda}，其族把这样的序对送到 `rec r`{.Agda}。指标类型是小的，因为 `A`{.Agda} 与关系都在 `Type ℓ`{.Agda} 中，这正是层级的构造子 `sett`{.Agda} 所需要的。抽象地说，这一步就是 `r ≺ p`{.Agda} 时各个值 `rec r`{.Agda} 所构成的集合。
+**定义** (`colStep`{.Agda}) 递归步是前驱的像。给定 `p`{.Agda} 和一个已经对每个 `r ≺ p`{.Agda} 给出集合的递归调用 `rec`{.Agda}，这一步对由序对 `(r , r ≺ p)`{.Agda} 构成的索引类型取 `sett`{.Agda}，其族把这样的序对送到 `rec r`{.Agda}。索引类型是小的，因为 `A`{.Agda} 与关系都在 `Type ℓ`{.Agda} 中，这正是层级的构造子 `sett`{.Agda} 所需要的。抽象地说，这一步就是 `r ≺ p`{.Agda} 时各个值 `rec r`{.Agda} 所构成的集合。
 <!--ja-->
-**定義** (`colStep`{.Agda}) 再帰の段階は、前者たちの像である。`p`{.Agda} と、各 `r ≺ p`{.Agda} についてすでに集合を与える再帰呼び出し `rec`{.Agda} が与えられたとき、この段階は対 `(r , r ≺ p)`{.Agda} の添字の型に `sett`{.Agda} を適用し、族としてそのような対を `rec r`{.Agda} へ送るものを使う。添字の型は小さい。`A`{.Agda} と関係が `Type ℓ`{.Agda} にあるからであり、これはまさに階層の構成子 `sett`{.Agda} が必要とするものである。抽象的には、この段階は `r ≺ p`{.Agda} をみたす `r`{.Agda} についての値 `rec r`{.Agda} の集合である。
+**定義** (`colStep`{.Agda}) 再帰の段階は、前者たちの像である。`p`{.Agda} と、各 `r ≺ p`{.Agda} についてすでに集合を与える再帰呼び出し `rec`{.Agda} が与えられたとき、この段階は対 `(r , r ≺ p)`{.Agda} の添字型に `sett`{.Agda} を適用し、族としてそのような対を `rec r`{.Agda} へ送るものを使う。添字型は小さい。`A`{.Agda} と関係が `Type ℓ`{.Agda} にあるからであり、これはまさに階層の構成子 `sett`{.Agda} が必要とするものである。抽象的には、この段階は `r ≺ p`{.Agda} をみたす `r`{.Agda} についての値 `rec r`{.Agda} の集合である。
 <!--/-->
 
 ```agda
@@ -177,7 +177,7 @@ That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} u
 <!--en-->
 **Lemma** (`col-in`{.Agda}) If `r ≺ p`{.Agda}, then `col r`{.Agda} is a member of `col p`{.Agda}. Membership in a set built by `sett`{.Agda} is a sheaf existential of an index that hits the element.
 <!--zh-->
-**引理** (`col-in`{.Agda}) 若 `r ≺ p`{.Agda}，则 `col r`{.Agda} 是 `col p`{.Agda} 的成员。属于 `sett`{.Agda} 所构成的集合，就是某个指标命中该元素的层化存在量化。
+**引理** (`col-in`{.Agda}) 若 `r ≺ p`{.Agda}，则 `col r`{.Agda} 是 `col p`{.Agda} 的成员。属于 `sett`{.Agda} 所构成的集合，就是某个索引命中该元素的层化存在量化。
 <!--ja-->
 **補題** (`col-in`{.Agda}) `r ≺ p`{.Agda} なら、`col r`{.Agda} は `col p`{.Agda} の要素である。`sett`{.Agda} で作られた集合への帰属は、ある添字がその要素に当たるという層化存在量化である。
 <!--/-->
@@ -189,7 +189,7 @@ That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} u
 <!--en-->
 **Proof** The witness is the index `(r , rp)`{.Agda} together with the path `refl`{.Agda}, which records that `col r`{.Agda} is hit at this index. This is a member of the explicit image, and transporting along `col-eq p`{.Agda}, in the reversed form since the equation was proved in the other direction, moves it into the type `col r ∈ᵗ col p`{.Agda}.
 <!--zh-->
-**证明** 见证是指标 `(r , rp)`{.Agda} 连同路径 `refl`{.Agda}，后者记录 `col r`{.Agda} 在这个指标处被命中。这是显式的像的一个成员，沿 `col-eq p`{.Agda} 传输 (用反过来的形式，因为这个等式是在另一个方向上证明的)，就把它移入类型 `col r ∈ᵗ col p`{.Agda}。
+**证明** 见证是索引 `(r , rp)`{.Agda} 连同路径 `refl`{.Agda}，后者记录 `col r`{.Agda} 在这个索引处被命中。这是显式的像的一个成员，沿 `col-eq p`{.Agda} 传输 (用反过来的形式，因为这个等式是在另一个方向上证明的)，就把它移入类型 `col r ∈ᵗ col p`{.Agda}。
 <!--ja-->
 **証明** 証人は添字 `(r , rp)`{.Agda} とパス `refl`{.Agda} であり、このパスは `col r`{.Agda} がこの添字で当たることを記録する。これは明示的な像の要素であり、`col-eq p`{.Agda} に沿って輸送すると、等式は逆向きに証明されているので逆の形で用いて、型 `col r ∈ᵗ col p`{.Agda} に移される。
 <!--/-->
@@ -201,7 +201,7 @@ That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} u
 <!--en-->
 **Lemma** (`col-out`{.Agda}) Conversely, an arbitrary member `b`{.Agda} of `col p`{.Agda} reflects to a predecessor `r ≺ p`{.Agda} with `col r ≡ b`{.Agda}, in the sense of the sheaf existential. The input is explicit and the output is a sheaf existential, because membership in the image does not select an index.
 <!--zh-->
-**引理** (`col-out`{.Agda}) 反过来，`col p`{.Agda} 的任意成员 `b`{.Agda} 反射出一个前驱 `r ≺ p`{.Agda}，满足 `col r ≡ b`{.Agda}，这是层化存在量化意义下的。输入是显式的，输出是层化存在量化，因为属于这个像并不挑选指标。
+**引理** (`col-out`{.Agda}) 反过来，`col p`{.Agda} 的任意成员 `b`{.Agda} 反射出一个前驱 `r ≺ p`{.Agda}，满足 `col r ≡ b`{.Agda}，这是层化存在量化意义下的。输入是显式的，输出是层化存在量化，因为属于这个像并不挑选索引。
 <!--ja-->
 **補題** (`col-out`{.Agda}) 逆に、`col p`{.Agda} の任意の要素 `b`{.Agda} は、`col r ≡ b`{.Agda} をみたす前者 `r ≺ p`{.Agda} へ、層化存在量化の意味で反射される。入力は明示的で、出力は層化存在量化である。像への帰属は添字を選ばないからである。
 <!--/-->
@@ -214,7 +214,7 @@ That evidence differs from the evidence `wf (z .fst)`{.Agda} that `col`{.Agda} u
 <!--en-->
 **Proof** Transport the membership along `col-eq p`{.Agda} to a membership in the explicit image, which is a sheaf existential of an index. Then `map♯`{.Agda} relabels the index data as a predecessor with the required equation. Nothing here selects a particular `r`{.Agda}.
 <!--zh-->
-**证明** 沿 `col-eq p`{.Agda} 把成员关系传输为属于显式的像，这是指标的层化存在量化。然后 `map♯`{.Agda} 把指标数据重新标记为一个前驱以及所需的等式。这里没有挑选任何具体的 `r`{.Agda}。
+**证明** 沿 `col-eq p`{.Agda} 把成员关系传输为属于显式的像，这是索引的层化存在量化。然后 `map♯`{.Agda} 把索引数据重新标记为一个前驱以及所需的等式。这里没有挑选任何具体的 `r`{.Agda}。
 <!--ja-->
 **証明** 帰属を `col-eq p`{.Agda} に沿って明示的な像への帰属に輸送すると、それは添字の層化存在量化である。そこで `map♯`{.Agda} が添字のデータを、前者 `r ≺ p`{.Agda} と必要な等式の組として付け替える。特定の `r`{.Agda} を選ぶことはどこにもない。
 <!--/-->

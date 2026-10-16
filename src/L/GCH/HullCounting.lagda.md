@@ -36,9 +36,9 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax
   using ( Formula; var; con; _∈̇_; _≐_; _∧̇_; _∨̇_; ¬̇_; ∃̇_ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; nullPath; ∈-small; locallySmall; recPath )
-open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; #_ )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; #_; #∈ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; #∈ω; boundingOrd )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; boundingOrd )
 open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans; isSheafL; nullPathL; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( Lset-cumul; ord∈Lset-suc )
@@ -262,7 +262,7 @@ module Union2 (D₁ D₂ : S) where
 <!--en-->
 **Lemma** (`out`{.Agda}) A member of the union belongs to `D₁`{.Agda} or to `D₂`{.Agda}, but only as a sheaf existential: membership in a union records that some index names the element, not which index. The disjunction is therefore truncated, `∥ ... ∥♯[ ℓ ]`{.Agda}, and it can be opened only to prove a null proposition.
 <!--zh-->
-**引理** (`out`{.Agda}) 并的元素属于 `D₁`{.Agda} 或属于 `D₂`{.Agda}，但只是在层化存在量化的意义下：并中的成员关系记录的是某个指标指名了这个元素，而不是哪个指标。因此这个析取被截断，成为 `∥ ... ∥♯[ ℓ ]`{.Agda}，只能被打开去证明零化命题。
+**引理** (`out`{.Agda}) 并的元素属于 `D₁`{.Agda} 或属于 `D₂`{.Agda}，但只是在层化存在量化的意义下：并中的成员关系记录的是某个索引指名了这个元素，而不是哪个索引。因此这个析取被截断，成为 `∥ ... ∥♯[ ℓ ]`{.Agda}，只能被打开去证明零化命题。
 <!--ja-->
 **補題** (`out`{.Agda}) 和集合の要素は `D₁`{.Agda} に属するか `D₂`{.Agda} に属するかのどちらかであるが、それは層化存在量化の意味にすぎない。和集合への帰属は、ある添字が要素を名指すことを記録するが、どの添字かは記録しない。したがってこの論理和は切り詰められて `∥ ... ∥♯[ ℓ ]`{.Agda} となり、零化命題を証明するときにしか開けない。
 <!--/-->
@@ -725,7 +725,7 @@ The right-hand lemma replaces `leftStep`{.Agda} by `rightStep`{.Agda}.
 <!--en-->
 **Definition** (`Sat`{.Agda}) The truth value `Sat z y`{.Agda} says that `y ∷ z ∷ []`{.Agda} satisfies `fo`{.Agda}. The extraction below is applied to this family of null propositions, indexed by `y`{.Agda}.
 <!--zh-->
-**定义** (`Sat`{.Agda}) 真值 `Sat z y`{.Agda} 说 `y ∷ z ∷ []`{.Agda} 满足 `fo`{.Agda}。下面的提取作用于这个以 `y`{.Agda} 为指标的零化命题族。
+**定义** (`Sat`{.Agda}) 真值 `Sat z y`{.Agda} 说 `y ∷ z ∷ []`{.Agda} 满足 `fo`{.Agda}。下面的提取作用于这个以 `y`{.Agda} 为索引的零化命题族。
 <!--ja-->
 **定義** (`Sat`{.Agda}) 真理値 `Sat z y`{.Agda} は、`y ∷ z ∷ []`{.Agda} が `fo`{.Agda} を満たすことを述べる。以下の取り出しは、`y`{.Agda} で添字づけられたこの零化命題の族に適用される。
 <!--/-->
@@ -1108,7 +1108,7 @@ Here `p`{.Agda} plays the same role for the tag 1.
 ```agda
     injLR : (y y' z z' : S) → y .fst ≡ y' .fst → LeftW y z → RightW y' z' → z .fst ≡ z' .fst
     injLR y y' z z' q (v , hg , e) (v' , hg' , e') =
-      ⊥₀-rec (znots (#-inj 0 1 (pr-inj (sym e ∙ q ∙ e') .fst)))
+      ⊥₀-rec (znots (#-inj {0} {1} (pr-inj (sym e ∙ q ∙ e') .fst)))
 ```
 
 <!--en-->
@@ -1122,7 +1122,7 @@ The mixed case with the right witness first uses `snotz`{.Agda} in place of `zno
 ```agda
     injRL : (y y' z z' : S) → y .fst ≡ y' .fst → RightW y z → LeftW y' z' → z .fst ≡ z' .fst
     injRL y y' z z' q (v , hg , e) (v' , hg' , e') =
-      ⊥₀-rec (snotz (#-inj 1 0 (pr-inj (sym e ∙ q ∙ e') .fst)))
+      ⊥₀-rec (snotz (#-inj {1} {0} (pr-inj (sym e ∙ q ∙ e') .fst)))
 ```
 
 <!--en-->
@@ -2914,7 +2914,7 @@ Given a code `F`{.Agda}, the stage index of the constructible set `F`{.Agda} is 
 - `oγ`{.Agda} says that `γ`{.Agda} is an ordinal.
 - `bnd-in`{.Agda} says that `ls n`{.Agda} belongs to `γ`{.Agda} for every `n`{.Agda}.
 <!--zh-->
-**构造** (`γ`{.Agda} `oγ`{.Agda} `bnd-in`{.Agda}) 各个最小层 `ls n`{.Agda} 构成以提升到等级 `ℓ`{.Agda} 的自然数为指标的族。小的序数族有上界序数 (`boundingOrd`{.Agda})，由此得到这三个构造。
+**构造** (`γ`{.Agda} `oγ`{.Agda} `bnd-in`{.Agda}) 各个最小层 `ls n`{.Agda} 构成以提升到等级 `ℓ`{.Agda} 的自然数为索引的族。小的序数族有上界序数 (`boundingOrd`{.Agda})，由此得到这三个构造。
 
 - `γ`{.Agda} 是位于每个 `ls n`{.Agda} 之上的序数。
 - `oγ`{.Agda} 说 `γ`{.Agda} 是序数。
@@ -3421,7 +3421,7 @@ The lemma `injcode-resp`{.Agda} transports a code along equalities of its graph 
 
 ```agda
       at (k' , q) = injcode-resp F F Zn (hullStep k) κ refl
-        (ee .snd ∙ cong (λ j → (hullStep j) .fst) (sym (#-inj k k' (ee .fst)))) code
+        (ee .snd ∙ cong (λ j → (hullStep j) .fst) (sym (#-inj {k} {k'} (ee .fst)))) code
 ```
 
 <!--en-->

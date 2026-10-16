@@ -36,10 +36,10 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
 open import FOL.Manipulation.ConstantOccurrences using ( lookup-map )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
-open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
+open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→; #∈ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
-open import V.Ordinal {ℓ} Ω♯r using ( #∈ω; ω-ord )
+open import V.Ordinal {ℓ} Ω♯r using ( ω-ord )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; LsetS )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.Model {ℓ} Ω♯r using ( envOverAt; envOverAt-transport; domAt )
@@ -103,7 +103,7 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 <!--en-->
 Two tools from the Cubical library serve the vector arguments. `FinVec→Vec`{.Agda} tabulates a family `g : Fin k → X`{.Agda} as a vector of length `k`{.Agda}, and `FinVec→Vec→FinVec`{.Agda} says that reading the tabulation entry by entry returns the family. `constSubstCommSlice`{.Agda} says that a function into a fixed type, applied after transporting its argument along a path in the index, agrees with the same function applied to the original argument. It is used where the type of a formula depends on the carrier.
 <!--zh-->
-Cubical 库的两件工具服务于向量方面的论证。`FinVec→Vec`{.Agda} 把族 `g : Fin k → X`{.Agda} 列表化为长度为 `k`{.Agda} 的向量，`FinVec→Vec→FinVec`{.Agda} 说明逐项读回这个列表便得到原来的族。`constSubstCommSlice`{.Agda} 说明：取值于固定类型的函数，作用在沿指标上的路径传输过的自变量上，与作用在原自变量上的结果一致。公式的类型依赖于载体时，就要用到它。
+Cubical 库的两件工具服务于向量方面的论证。`FinVec→Vec`{.Agda} 把族 `g : Fin k → X`{.Agda} 列表化为长度为 `k`{.Agda} 的向量，`FinVec→Vec→FinVec`{.Agda} 说明逐项读回这个列表便得到原来的族。`constSubstCommSlice`{.Agda} 说明：取值于固定类型的函数，作用在沿索引上的路径传输过的自变量上，与作用在原自变量上的结果一致。公式的类型依赖于载体时，就要用到它。
 <!--ja-->
 Cubical ライブラリの二つの道具がベクトルの議論に使われる。`FinVec→Vec`{.Agda} は族 `g : Fin k → X`{.Agda} を長さ `k`{.Agda} のベクトルとして表にまとめ、`FinVec→Vec→FinVec`{.Agda} は、その表を成分ごとに読み戻すと元の族が得られることを述べる。`constSubstCommSlice`{.Agda} は、固定された型への関数を、添字上のパスに沿って輸送した引数に適用した結果が、元の引数に適用した結果と一致することを述べる。論理式の型が台に依存する場面で使う。
 <!--/-->
@@ -331,7 +331,7 @@ For the reverse direction, let `h`{.Agda} prove that the set at the position `e`
 <!--en-->
 The module `Recover`{.Agda} constructs from these data a family `R.g`{.Agda} indexed by `Fin k`{.Agda}, together with a proof that the set at `e`{.Agda} is its graph. The family is data and not merely a sheaf existential. Each position has an entry, by the domain condition, and the entry is unique, by single-valuedness. Since `S`{.Agda} is a sheaf, the extraction theorem returns the entry itself, with no choice involved.
 <!--zh-->
-模块 `Recover`{.Agda} 由这些数据构造出一个以 `Fin k`{.Agda} 为指标的族 `R.g`{.Agda}，并证明 `e`{.Agda} 处的集合就是它的图。这个族是数据，而不只是层化存在量化：由定义域条件，每个位置都有条目；由单值性，条目唯一。由于 `S`{.Agda} 是[层]{.term-ref #sheaf}，抽取定理返回的就是条目本身，其间不涉及任何选取。
+模块 `Recover`{.Agda} 由这些数据构造出一个以 `Fin k`{.Agda} 为索引的族 `R.g`{.Agda}，并证明 `e`{.Agda} 处的集合就是它的图。这个族是数据，而不只是层化存在量化：由定义域条件，每个位置都有条目；由单值性，条目唯一。由于 `S`{.Agda} 是[层]{.term-ref #sheaf}，抽取定理返回的就是条目本身，其间不涉及任何选取。
 <!--ja-->
 モジュール `Recover`{.Agda} は、これらのデータから `Fin k`{.Agda} で添字づけられた族 `R.g`{.Agda} と、`e`{.Agda} の集合がそのグラフであることの証明を構成する。この族は層化存在量化にとどまらず、データである。定義域の条件により各位置に項目があり、一価性によりその項目は一意である。`S`{.Agda} は層なので、取り出し定理が項目そのものを返し、選択は一切用いない。
 <!--/-->

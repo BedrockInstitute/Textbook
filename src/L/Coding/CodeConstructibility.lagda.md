@@ -245,7 +245,7 @@ An environment `g : Fin n → V♯`{.Agda} is coded by its graph `env g`{.Agda},
 
 環境 `g : Fin n → V♯`{.Agda} は、そのグラフ `env g`{.Agda} で符号化される。グラフは、各位置 `i`{.Agda} に対する対 `pr (# (toℕ i)) (g i)`{.Agda} の集合である。グラフは対の有限集合であり、そのすべての対が構成可能階層の一つの段階に属すれば、構成可能である。
 
-**事実** (`envIsFinSet`{.Agda}) `g`{.Agda} のグラフは、その対からなる有限集合 `finSet n`{.Agda} である。両辺とも、添字の型 `Fin n`{.Agda} を階層の宇宙へ持ち上げたものが提示する集合なので、等式は `refl`{.Agda} で成り立つ。
+**事実** (`envIsFinSet`{.Agda}) `g`{.Agda} のグラフは、その対からなる有限集合 `finSet n`{.Agda} である。両辺とも、添字型 `Fin n`{.Agda} を階層の宇宙へ持ち上げたものが提示する集合なので、等式は `refl`{.Agda} で成り立つ。
 <!--/-->
 
 ```agda

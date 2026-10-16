@@ -751,7 +751,7 @@ The helper `cons`{.Agda} extends a function on the tail positions by the value `
 <!--en-->
 **Lemma** (`decisions`{.Agda}) For a family `Q`{.Agda} of propositions at level `ℓ-suc ℓ`{.Agda} indexed by `Fin n`{.Agda}, each with a small copy `sQ i`{.Agda}, there is, in the sheaf existential, an explicit decision `Dec′ ⟨ Q i ⟩`{.Agda} at every position. This is `finChoice`{.Agda} applied to the free excluded middle `excluded-middleˢ`{.Agda} at each position. It is the point where classical reasoning enters the construction of masks, and every consumer must have a null goal.
 <!--zh-->
-**引理** (`decisions`{.Agda}) 对以 `Fin n`{.Agda} 为指标、等级为 `ℓ-suc ℓ`{.Agda} 且各自带有小副本 `sQ i`{.Agda} 的命题族 `Q`{.Agda}，在层化存在量化之中，每个位置上都有一个显式判定 `Dec′ ⟨ Q i ⟩`{.Agda}。这是把 `finChoice`{.Agda} 用于每个位置上免费的排中律 `excluded-middleˢ`{.Agda}。经典推理正是在这里进入掩码的构造，因此每个使用者的目标都必须是零化命题。
+**引理** (`decisions`{.Agda}) 对以 `Fin n`{.Agda} 为索引、等级为 `ℓ-suc ℓ`{.Agda} 且各自带有小副本 `sQ i`{.Agda} 的命题族 `Q`{.Agda}，在层化存在量化之中，每个位置上都有一个显式判定 `Dec′ ⟨ Q i ⟩`{.Agda}。这是把 `finChoice`{.Agda} 用于每个位置上免费的排中律 `excluded-middleˢ`{.Agda}。经典推理正是在这里进入掩码的构造，因此每个使用者的目标都必须是零化命题。
 <!--ja-->
 **補題** (`decisions`{.Agda}) `Fin n`{.Agda} で添字づけられた、レベル `ℓ-suc ℓ`{.Agda} の命題の族 `Q`{.Agda} で、各命題が小さな複製 `sQ i`{.Agda} をもつものに対し、層化存在量化の中で、すべての位置に明示的な判定 `Dec′ ⟨ Q i ⟩`{.Agda} が存在する。これは各位置の無償の排中律 `excluded-middleˢ`{.Agda} に `finChoice`{.Agda} を適用したものである。古典的推論がマスクの構成に入るのはここであり、利用する側のゴールは必ず零化命題でなければならない。
 <!--/-->
@@ -2149,7 +2149,7 @@ Tri-map f g h (gt c) = gt (h c)
 <!--en-->
 **Definition** (`finiteStage`{.Agda}) The finite stage with index `n`{.Agda} is the stage of the numeral `# n`{.Agda}.
 <!--zh-->
-**定义** (`finiteStage`{.Agda}) 指标为 `n`{.Agda} 的有限层，就是数码 `# n`{.Agda} 的[层]{.term-ref #stage}。
+**定义** (`finiteStage`{.Agda}) 索引为 `n`{.Agda} 的有限层，就是数码 `# n`{.Agda} 的[层]{.term-ref #stage}。
 <!--ja-->
 **定義** (`finiteStage`{.Agda}) 添字 `n`{.Agda} の有限段階とは、数項 `# n`{.Agda} の段階のことである。
 <!--/-->
@@ -2597,7 +2597,7 @@ inSome x h = bind♯ (Lset-out ω x h) atStage
 <!--en-->
 Let `δ`{.Agda} equal the numeral `# k`{.Agda}. Then `x`{.Agda} is a definable subset of `Lset (# k)`{.Agda}, and `Lset-suc`{.Agda} identifies `Lset (# (suc k))`{.Agda} with the definable subsets of `Lset (# k)`{.Agda}. So `x`{.Agda} belongs to the finite stage with index `suc k`{.Agda}: the index of the stage of appearance is one more than the numeral found inside `ω`{.Agda}.
 <!--zh-->
-设 `δ`{.Agda} 等于数码 `# k`{.Agda}。那么 `x`{.Agda} 是 `Lset (# k)`{.Agda} 的可定义子集，而 `Lset-suc`{.Agda} 把 `Lset (# (suc k))`{.Agda} 等同于 `Lset (# k)`{.Agda} 的可定义子集的集合。于是 `x`{.Agda} 属于指标为 `suc k`{.Agda} 的有限层：出现所在[层]{.term-ref #stage}的指标，比在 `ω`{.Agda} 之内找到的数码大一。
+设 `δ`{.Agda} 等于数码 `# k`{.Agda}。那么 `x`{.Agda} 是 `Lset (# k)`{.Agda} 的可定义子集，而 `Lset-suc`{.Agda} 把 `Lset (# (suc k))`{.Agda} 等同于 `Lset (# k)`{.Agda} 的可定义子集的集合。于是 `x`{.Agda} 属于索引为 `suc k`{.Agda} 的有限层：出现所在[层]{.term-ref #stage}的索引，比在 `ω`{.Agda} 之内找到的数码大一。
 <!--ja-->
 `δ`{.Agda} が数項 `# k`{.Agda} に等しいとする。すると `x`{.Agda} は `Lset (# k)`{.Agda} の定義可能部分集合であり、`Lset-suc`{.Agda} が `Lset (# (suc k))`{.Agda} を `Lset (# k)`{.Agda} の定義可能部分集合の集合と同一視する。したがって `x`{.Agda} は添字 `suc k`{.Agda} の有限段階に属する。現れる[段階の添字]{.term-ref #stage-index}は、`ω`{.Agda} の中で見つかった数項より一つ大きい。
 <!--/-->

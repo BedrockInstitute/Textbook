@@ -38,7 +38,7 @@ open import FOL.Syntax using
 open import V.Hierarchy {ℓ} using ( V♯; trunc; sep; _∈_; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj; #mono )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env )
 open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
@@ -2049,15 +2049,15 @@ Tags eight and nine are sheaf existentials. The empty type of the numbers above 
 <!--en-->
 **Lemma** (`keyAt`{.Agda}) A statement `Key ar p`{.Agda} records the tag and the payload only inside a sheaf existential, and the decomposition `p ≡ pr (# n) r`{.Agda} at hand may be a different one. Pair injectivity and numeral injectivity align them, and the condition for the tag `n`{.Agda} holds at the payload `r`{.Agda}.
 
-**Proof** The goal `PayΩ n ar r`{.Agda} is a truth value, so `recΩ`{.Agda} eliminates the sheaf existential in the key. For the tag `k`{.Agda} and payload `r'`{.Agda} that it supplies, `pr-inj`{.Agda} splits the equation of the two decompositions into an equation of the tags and one of the payloads. The tag equation becomes an equation of numbers by `#-inj′`{.Agda}, and transporting the supplied condition along both equations gives the condition at `n`{.Agda} and `r`{.Agda}.
+**Proof** The goal `PayΩ n ar r`{.Agda} is a truth value, so `recΩ`{.Agda} eliminates the sheaf existential in the key. For the tag `k`{.Agda} and payload `r'`{.Agda} that it supplies, `pr-inj`{.Agda} splits the equation of the two decompositions into an equation of the tags and one of the payloads. The tag equation becomes an equation of numbers by `#-inj`{.Agda}, and transporting the supplied condition along both equations gives the condition at `n`{.Agda} and `r`{.Agda}.
 <!--zh-->
 **引理** (`keyAt`{.Agda}) 断言 `Key ar p`{.Agda} 只在层化存在量化之内记录标签与载荷，而手头的分解 `p ≡ pr (# n) r`{.Agda} 可能是另一个。有序对的单射性与数码的单射性把它们对齐，于是标签 `n`{.Agda} 的条件在载荷 `r`{.Agda} 处成立。
 
-**证明** 目标 `PayΩ n ar r`{.Agda} 是真值，所以用 `recΩ`{.Agda} 消去键中的层化存在量化。对它提供的标签 `k`{.Agda} 与载荷 `r'`{.Agda}，`pr-inj`{.Agda} 把两种分解的等式拆成标签的等式和载荷的等式。标签的等式由 `#-inj′`{.Agda} 变成数的等式，把所给的条件沿这两个等式传输，就得到 `n`{.Agda} 与 `r`{.Agda} 处的条件。
+**证明** 目标 `PayΩ n ar r`{.Agda} 是真值，所以用 `recΩ`{.Agda} 消去键中的层化存在量化。对它提供的标签 `k`{.Agda} 与载荷 `r'`{.Agda}，`pr-inj`{.Agda} 把两种分解的等式拆成标签的等式和载荷的等式。标签的等式由 `#-inj`{.Agda} 变成数的等式，把所给的条件沿这两个等式传输，就得到 `n`{.Agda} 与 `r`{.Agda} 处的条件。
 <!--ja-->
 **補題** (`keyAt`{.Agda}) 主張 `Key ar p`{.Agda} はタグとペイロードを層化存在量化の中にだけ記録し、手元の分解 `p ≡ pr (# n) r`{.Agda} は別の分解かもしれない。順序対の単射性と数項の単射性がそれらを揃え、タグ `n`{.Agda} の条件がペイロード `r`{.Agda} で成り立つ。
 
-**証明** 目標 `PayΩ n ar r`{.Agda} は真理値なので、`recΩ`{.Agda} が鍵の層化存在量化を除去する。与えられるタグ `k`{.Agda} とペイロード `r'`{.Agda} について、`pr-inj`{.Agda} が二つの分解の等式をタグの等式とペイロードの等式に分ける。タグの等式は `#-inj′`{.Agda} で数の等式になり、与えられた条件を両方の等式に沿って輸送すると、`n`{.Agda} と `r`{.Agda} での条件が得られる。
+**証明** 目標 `PayΩ n ar r`{.Agda} は真理値なので、`recΩ`{.Agda} が鍵の層化存在量化を除去する。与えられるタグ `k`{.Agda} とペイロード `r'`{.Agda} について、`pr-inj`{.Agda} が二つの分解の等式をタグの等式とペイロードの等式に分ける。タグの等式は `#-inj`{.Agda} で数の等式になり、与えられた条件を両方の等式に沿って輸送すると、`n`{.Agda} と `r`{.Agda} での条件が得られる。
 <!--/-->
 
 ```agda
@@ -2065,7 +2065,7 @@ Tags eight and nine are sheaf existentials. The empty type of the numbers above 
   keyAt ar p key n r e = recΩ (PayΩ n ar r)
     (λ { (k , r' , (e' , pay)) →
       let q = pr-inj (sym e ∙ e')
-      in subst2 (λ j x → PayN j ar x) (sym (#-inj′ (q .fst))) (sym (q .snd)) pay })
+      in subst2 (λ j x → PayN j ar x) (sym (#-inj (q .fst))) (sym (q .snd)) pay })
 ```
 
 <!--en-->
@@ -3140,15 +3140,15 @@ The bounded quantifiers pair the legal code of the bounding term with the key of
 ```
 
 <!--en-->
-The pair injectivity gives an equation of the arities, which `#-inj′`{.Agda} turns into an equation of numbers, and an equation of the payloads. The formula `ψ₁`{.Agda} is transported to the arity `n`{.Agda} along the first, and `cd-subst`{.Agda} says that its code is unchanged. The second then identifies the payload with that code.
+The pair injectivity gives an equation of the arities, which `#-inj`{.Agda} turns into an equation of numbers, and an equation of the payloads. The formula `ψ₁`{.Agda} is transported to the arity `n`{.Agda} along the first, and `cd-subst`{.Agda} says that its code is unchanged. The second then identifies the payload with that code.
 <!--zh-->
-有序对的单射性给出元数的等式和载荷的等式，前者由 `#-inj′`{.Agda} 变成数的等式。公式 `ψ₁`{.Agda} 沿第一个等式传输到元数 `n`{.Agda}，`cd-subst`{.Agda} 说它的码不变。第二个等式再把载荷等同于这个码。
+有序对的单射性给出元数的等式和载荷的等式，前者由 `#-inj`{.Agda} 变成数的等式。公式 `ψ₁`{.Agda} 沿第一个等式传输到元数 `n`{.Agda}，`cd-subst`{.Agda} 说它的码不变。第二个等式再把载荷等同于这个码。
 <!--ja-->
-順序対の単射性が、アリティの等式とペイロードの等式を与える。アリティの等式は `#-inj′`{.Agda} で数の等式になる。論理式 `ψ₁`{.Agda} をアリティの等式に沿ってアリティ `n`{.Agda} へ輸送し、`cd-subst`{.Agda} がその符号が変わらないことを述べる。ペイロードの等式がペイロードをその符号と同一視する。
+順序対の単射性が、アリティの等式とペイロードの等式を与える。アリティの等式は `#-inj`{.Agda} で数の等式になる。論理式 `ψ₁`{.Agda} をアリティの等式に沿ってアリティ `n`{.Agda} へ輸送し、`cd-subst`{.Agda} がその符号が変わらないことを述べる。ペイロードの等式がペイロードをその符号と同一視する。
 <!--/-->
 
 ```agda
-            nq = #-inj′ (q .fst)
+            nq = #-inj (q .fst)
         in subst (Formula Ab) nq ψ₁ , (sym (q .snd) ∙ sym (cd-subst nq ψ₁)) })
       (AllCodes-out W c (subst (λ u → c .fst ∈ᵗ u) qC c∈))
 ```

@@ -454,9 +454,9 @@ So far we have started from a formula and obtained its truth value. Conversely, 
 <!--zh-->
 ## 由公式呈现的谓词
 
-到这里，我们都是从公式出发，求出它的真值。反过来，也可以先给定谓词，再寻找表达它的公式。设类型 `A`{.Agda} 为所讨论的各个情形提供指标，它不必是载体。给定 `predicate : A → Ω`{.Agda}，一份呈现固定同一条公式，并为每个 `a : A`{.Agda} 提供一个环境。
+到这里，我们都是从公式出发，求出它的真值。反过来，也可以先给定谓词，再寻找表达它的公式。设类型 `A`{.Agda} 为所讨论的各个情形提供索引，它不必是载体。给定 `predicate : A → Ω`{.Agda}，一份呈现固定同一条公式，并为每个 `a : A`{.Agda} 提供一个环境。
 
-**定义** (`FormulaPredicate`{.Agda}) 给定类型 `A`{.Agda}、常元解释 `ι : K → S`{.Agda} 与谓词 `predicate : A → Ω`{.Agda}，`predicate`{.Agda} 的一份公式呈现由以下数据组成：一个元数、该元数的一条公式、每个指标对应的环境，以及在每个指标处公式的真值都等于给定真值的证明。它的构造子是 `presented`{.Agda}。
+**定义** (`FormulaPredicate`{.Agda}) 给定类型 `A`{.Agda}、常元解释 `ι : K → S`{.Agda} 与谓词 `predicate : A → Ω`{.Agda}，`predicate`{.Agda} 的一份公式呈现由以下数据组成：一个元数、该元数的一条公式、每个索引对应的环境，以及在每个索引处公式的真值都等于给定真值的证明。它的构造子是 `presented`{.Agda}。
 <!--ja-->
 ## 論理式によって提示される述語
 

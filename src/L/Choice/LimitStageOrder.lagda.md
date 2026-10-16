@@ -36,9 +36,9 @@ open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _∧̇_; _∨̇_; ¬̇_; _⇒̇_; ∃̇_; ∀̇_; ∀̇∈ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
-open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; numeral-ord; #∈ω; ∈#-elim; #∈#-elim; ω-ord )
+open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→; #∈ω )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; numeral-ord; ∈#-elim; #∈#-elim; ω-ord )
 open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset→isL; _⊨̃_ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS )
@@ -66,7 +66,7 @@ Formulas are interpreted over the carrier `S`{.Agda} of the constructible univer
 <!--zh-->
 ## 待描述的序
 
-`Limit`{.Agda} 是 `Lset ω`{.Agda} 的全部元素的类型。它的两个元素 `u` 与 `v` 由 `limitOrder`{.Agda} 的严格关系 `u ≺ˡ v`{.Agda} 联系起来，当它们的首现层 `ku` 与 `kv` (即各自首次出现的有限层的指标) 满足 `ku < kv`{.Agda}，或者两个首现层相等且 `before ku`{.Agda} 把 `u` 排在 `v` 之前时。要在可构造宇宙内部使用这条序，需要该宇宙中的一个集合 `R`，使得 `u` 与 `v` 的有序对属于 `R`，当且仅当 `u ≺ˡ v`{.Agda}。有两个要素可以产生它。第一，集合论语言的一条公式，在可构造宇宙中解释，表达这个关系。第二，分离从一个包含极限层元素所有有序对的集合中，截出满足该公式的那些有序对。公式中比较同一有限层两个元素的部分是参数。本节固定读公式时所处的环境。
+`Limit`{.Agda} 是 `Lset ω`{.Agda} 的全部元素的类型。它的两个元素 `u` 与 `v` 由 `limitOrder`{.Agda} 的严格关系 `u ≺ˡ v`{.Agda} 联系起来，当它们的首现层 `ku` 与 `kv` (即各自首次出现的有限层的索引) 满足 `ku < kv`{.Agda}，或者两个首现层相等且 `before ku`{.Agda} 把 `u` 排在 `v` 之前时。要在可构造宇宙内部使用这条序，需要该宇宙中的一个集合 `R`，使得 `u` 与 `v` 的有序对属于 `R`，当且仅当 `u ≺ˡ v`{.Agda}。有两个要素可以产生它。第一，集合论语言的一条公式，在可构造宇宙中解释，表达这个关系。第二，分离从一个包含极限层元素所有有序对的集合中，截出满足该公式的那些有序对。公式中比较同一有限层两个元素的部分是参数。本节固定读公式时所处的环境。
 
 公式在可构造宇宙的载体 `S`{.Agda} 上解释，它的元素是[层级]{.term-ref #hierarchy}中的集合，并附带它们可构造的证明。对两个元素，`x ∈ˢ y`{.Agda} 是「`x` 属于 `y`」这一真值。对[层级]{.term-ref #hierarchy}中的集合，`x ∈ᵗ y`{.Agda} 是它们的成员关系所对应的底层类型。打开的模块 `Connectives`{.Agda} 提供零化命题的联结词，下面的分离性质用到其中的合取。
 <!--ja-->
@@ -1454,16 +1454,16 @@ As before, the outward lemma `FirstStageAt-out`{.Agda} gives `c ≡ # ku`{.Agda}
 ```
 
 <!--en-->
-The two numerals are therefore equal, and `#-inj′`{.Agda} gives the equation of first-appearance stages `e`. The law `BeforeAt-out`{.Agda} at the numeral `ku` also needs the entries at `x` and `y` to belong to `finiteStage ku`{.Agda}. For `x` this is `firstStageBound`{.Agda} for `u`, moved to the entry along `qx`.
+The two numerals are therefore equal, and `#-inj`{.Agda} gives the equation of first-appearance stages `e`. The law `BeforeAt-out`{.Agda} at the numeral `ku` also needs the entries at `x` and `y` to belong to `finiteStage ku`{.Agda}. For `x` this is `firstStageBound`{.Agda} for `u`, moved to the entry along `qx`.
 <!--zh-->
-于是这两个数码相等，`#-inj′`{.Agda} 给出首现层的等式 `e`。数码 `ku` 处的定律 `BeforeAt-out`{.Agda} 还需要 `x` 与 `y` 处的项属于 `finiteStage ku`{.Agda}。对 `x`，这就是 `u` 的 `firstStageBound`{.Agda}，沿 `qx` 移到该项上。
+于是这两个数码相等，`#-inj`{.Agda} 给出首现层的等式 `e`。数码 `ku` 处的定律 `BeforeAt-out`{.Agda} 还需要 `x` 与 `y` 处的项属于 `finiteStage ku`{.Agda}。对 `x`，这就是 `u` 的 `firstStageBound`{.Agda}，沿 `qx` 移到该项上。
 <!--ja-->
-したがって二つの数項は等しく、`#-inj′`{.Agda} が水準の等式 `e` を与える。数項 `ku` での法則 `BeforeAt-out`{.Agda} には、`x` と `y` の項目が `finiteStage ku`{.Agda} に属することも必要である。`x` については、これは `u` の `firstStageBound`{.Agda} を `qx` に沿って項目へ移したものである。
+したがって二つの数項は等しく、`#-inj`{.Agda} が水準の等式 `e` を与える。数項 `ku` での法則 `BeforeAt-out`{.Agda} には、`x` と `y` の項目が `finiteStage ku`{.Agda} に属することも必要である。`x` については、これは `u` の `firstStageBound`{.Agda} を `qx` に沿って項目へ移したものである。
 <!--/-->
 
 ```agda
         e : kv ≡ ku
-        e = sym (#-inj′ (sym qc ∙ qc'))
+        e = sym (#-inj (sym qc ∙ qc'))
         xIn : (lookup x γ) .fst ∈ᵗ finiteStage ku
         xIn = subst (λ t → t ∈ᵗ finiteStage ku) (sym qx) (firstStageBound u ku lu)
 ```
@@ -2025,7 +2025,7 @@ The module `Adequacy.Keys`{.Agda} is parameterized by two sets of the constructi
 <!--zh-->
 模块 `Adequacy.Keys`{.Agda} 以可构造宇宙的两个集合为参数，每个集合带两条形如 `Rrep`{.Agda} 与 `Rfill`{.Agda} 的定律：一个表示 `Limit`{.Agda} 上的序 `≺ˡ`{.Agda}，另一个表示可构造集合 `A` 的索引类型 `⟪ A ⟫`{.Agda} 上的序 `w`。集合 `codeOrder`{.Agda} 以及引理 `codeOrder-rep`{.Agda} 与 `codeOrder-fill`{.Agda} 提供第一个。模块 `CodeKeys`{.Agda} 固定 `A`、它可构造的证明 `pA`，以及它的索引类型上的良序 `w`。
 <!--ja-->
-モジュール `Adequacy.Keys`{.Agda} は、構成可能宇宙の二つの集合を引数にとり、それぞれに `Rrep`{.Agda} と `Rfill`{.Agda} の形の二つの法則が付く。一方は `Limit`{.Agda} 上の順序 `≺ˡ`{.Agda} を表し、他方は構成可能集合 `A` の添字の型 `⟪ A ⟫`{.Agda} 上の順序 `w` を表す。集合 `codeOrder`{.Agda} と補題 `codeOrder-rep`{.Agda}、`codeOrder-fill`{.Agda} が第一のものを与える。モジュール `CodeKeys`{.Agda} は、`A`、それが構成可能であるという証明 `pA`、およびその添字の型上の整列順序 `w` を固定する。
+モジュール `Adequacy.Keys`{.Agda} は、構成可能宇宙の二つの集合を引数にとり、それぞれに `Rrep`{.Agda} と `Rfill`{.Agda} の形の二つの法則が付く。一方は `Limit`{.Agda} 上の順序 `≺ˡ`{.Agda} を表し、他方は構成可能集合 `A` の添字型 `⟪ A ⟫`{.Agda} 上の順序 `w` を表す。集合 `codeOrder`{.Agda} と補題 `codeOrder-rep`{.Agda}、`codeOrder-fill`{.Agda} が第一のものを与える。モジュール `CodeKeys`{.Agda} は、`A`、それが構成可能であるという証明 `pA`、およびその添字型上の整列順序 `w` を固定する。
 <!--/-->
 
 <details open class="submodule-fold">

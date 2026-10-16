@@ -34,25 +34,26 @@ open import Base.InternalClassical using ( hasSize; byCasesˢ; null→stableˢ; 
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; extensionality; ∈-induction; ∈-small; isProp∈ᵗ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
+open import V.Constructions {ℓ} Ω♯r using ( _⊆ᵗ_ )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord )
 ```
 
 <!--en-->
 ## Inclusion and its failure
 
-This section defines inclusion, gives it a small copy, and recovers equality from mutual inclusion. It then turns a refuted inclusion of `A`{.Agda} in `B`{.Agda} into an element of `A`{.Agda} outside `B`{.Agda}, given as a sheaf existential.
+This section gives inclusion a small copy. It then turns a refuted inclusion of `A`{.Agda} in `B`{.Agda} into an element of `A`{.Agda} outside `B`{.Agda}, given as a sheaf existential.
 
 We work in the hierarchy with its structure `𝒮̃ᵥ`{.Agda} and write `x ∈ᵗ y`{.Agda} for the underlying type of a membership. Membership and inclusion are propositions at level `ℓ-suc ℓ`{.Agda}, one level above the irrefutable propositions that test nullness. Both have small copies: membership with no assumption (`∈-small`{.Agda}), and inclusion through the small type `⟪ A ⟫`{.Agda} that presents the members of `A`{.Agda}. With a small copy, `byCasesˢ`{.Agda} splits a null goal on such a proposition, and `null→stableˢ`{.Agda} removes a double negation from it when it is null. The equivalence between a proposition and its copy is built from two implications by `propBiimpl→Equiv`{.Agda}.
 <!--zh-->
 ## 包含及其不成立
 
-本节先定义包含关系，再给出它的小副本，并由相互包含得到相等；最后，若 `A`{.Agda} 包含于 `B`{.Agda} 被反驳，就以层化存在量化的形式得到 `A`{.Agda} 中在 `B`{.Agda} 之外的元素。
+本节先给出包含关系的小副本；然后，若 `A`{.Agda} 包含于 `B`{.Agda} 被反驳，就以层化存在量化的形式得到 `A`{.Agda} 中在 `B`{.Agda} 之外的元素。
 
 我们在累积层级及其结构 `𝒮̃ᵥ`{.Agda} 中工作，并用 `x ∈ᵗ y`{.Agda} 表示成员关系的底层类型。成员关系与包含关系都是等级 `ℓ-suc ℓ`{.Agda} 上的命题，比检验零化性的不可反驳命题高一级。二者都有小副本：成员关系的小副本无需任何假设 (`∈-small`{.Agda})，包含关系的小副本来自呈现 `A`{.Agda} 的元素的小类型 `⟪ A ⟫`{.Agda}。有了小副本，`byCasesˢ`{.Agda} 就能对这样的命题拆分零化的目标；当它本身是零化命题时，`null→stableˢ`{.Agda} 能去掉它的双重否定。命题与其副本之间的等价由 `propBiimpl→Equiv`{.Agda} 从两个蕴涵构造。
 <!--ja-->
 ## 包含とその不成立
 
-この節では包含を定義し、その小さな複製を与え、相互の包含から等しさを導く。最後に、`A`{.Agda} の `B`{.Agda} への包含が反駁されるとき、`A`{.Agda} の要素で `B`{.Agda} の外にあるものを層化存在量化として得る。
+この節では包含に小さな複製を与える。次に、`A`{.Agda} の `B`{.Agda} への包含が反駁されるとき、`A`{.Agda} の要素で `B`{.Agda} の外にあるものを層化存在量化として得る。
 
 累積階層とその構造 `𝒮̃ᵥ`{.Agda} の中で議論し、帰属の基礎型を `x ∈ᵗ y`{.Agda} と書く。帰属と包含はレベル `ℓ-suc ℓ`{.Agda} の命題であり、零化性を検査する反論不能な命題より一つ上のレベルにある。どちらも小さな複製をもつ。帰属は仮定なしに (`∈-small`{.Agda})、包含は `A`{.Agda} の要素を提示する小さな型 `⟪ A ⟫`{.Agda} を通して複製をもつ。小さな複製があれば、`byCasesˢ`{.Agda} はそのような命題について零化命題であるゴールを場合分けでき、それ自身が零化命題なら `null→stableˢ`{.Agda} がその二重否定を外す。命題とその複製の間の同値は、`propBiimpl→Equiv`{.Agda} が二つの含意から作る。
 <!--/-->
@@ -64,41 +65,35 @@ open import Cubical.Foundations.Equiv using ( propBiimpl→Equiv )
 ```
 
 <!--en-->
-**Construction** (`_⊆ᵇ_`{.Agda} `⊆ᵇ-prop`{.Agda}) For sets `A`{.Agda} and `B`{.Agda}:
+The inclusion `A ⊆ᵗ B`{.Agda} is the one defined in the chapter on set constructions: every element of `A`{.Agda} is an element of `B`{.Agda}.
 
-- `_⊆ᵇ_`{.Agda} The inclusion `A ⊆ᵇ B`{.Agda} says that every element of `A`{.Agda} is an element of `B`{.Agda}.
-- `⊆ᵇ-prop`{.Agda} packages the inclusion as a proposition at level `ℓ-suc ℓ`{.Agda}; each membership `x ∈ᵗ B`{.Agda} is a proposition by `isProp∈ᵗ`{.Agda}.
+**Construction** (`⊆ᵗ-prop`{.Agda}) For sets `A`{.Agda} and `B`{.Agda}, `⊆ᵗ-prop A B`{.Agda} packages the inclusion `A ⊆ᵗ B`{.Agda} as a proposition at level `ℓ-suc ℓ`{.Agda}; each membership `x ∈ᵗ B`{.Agda} is a proposition by `isProp∈ᵗ`{.Agda}.
 <!--zh-->
-**构造** (`_⊆ᵇ_`{.Agda} `⊆ᵇ-prop`{.Agda}) 给定集合 `A`{.Agda} 与 `B`{.Agda}：
+这里的包含关系 `A ⊆ᵗ B`{.Agda} 沿用集合构造一章的定义：`A`{.Agda} 的每个元素都是 `B`{.Agda} 的元素。
 
-- `_⊆ᵇ_`{.Agda} 包含关系 `A ⊆ᵇ B`{.Agda} 说 `A`{.Agda} 的每个元素都是 `B`{.Agda} 的元素。
-- `⊆ᵇ-prop`{.Agda} 把包含关系打包成等级 `ℓ-suc ℓ`{.Agda} 上的命题；每个成员关系 `x ∈ᵗ B`{.Agda} 由 `isProp∈ᵗ`{.Agda} 是命题。
+**构造** (`⊆ᵗ-prop`{.Agda}) 给定集合 `A`{.Agda} 与 `B`{.Agda}，`⊆ᵗ-prop A B`{.Agda} 把包含关系 `A ⊆ᵗ B`{.Agda} 打包成等级 `ℓ-suc ℓ`{.Agda} 上的命题；每个成员关系 `x ∈ᵗ B`{.Agda} 由 `isProp∈ᵗ`{.Agda} 是命题。
 <!--ja-->
-**構成** (`_⊆ᵇ_`{.Agda} `⊆ᵇ-prop`{.Agda}) 集合 `A`{.Agda} と `B`{.Agda} に対し、
+包含 `A ⊆ᵗ B`{.Agda} は集合の構成の章で定義したものであり、`A`{.Agda} のすべての要素が `B`{.Agda} の要素であることを述べる。
 
-- `_⊆ᵇ_`{.Agda} 包含 `A ⊆ᵇ B`{.Agda} は、`A`{.Agda} のすべての要素が `B`{.Agda} の要素であることを述べる。
-- `⊆ᵇ-prop`{.Agda} は包含をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめる。各帰属 `x ∈ᵗ B`{.Agda} は `isProp∈ᵗ`{.Agda} により命題である。
+**構成** (`⊆ᵗ-prop`{.Agda}) 集合 `A`{.Agda} と `B`{.Agda} に対し、`⊆ᵗ-prop A B`{.Agda} は包含 `A ⊆ᵗ B`{.Agda} をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめる。各帰属 `x ∈ᵗ B`{.Agda} は `isProp∈ᵗ`{.Agda} により命題である。
 <!--/-->
 
 ```agda
-_⊆ᵇ_ : S → S → Type (ℓ-suc ℓ)
-A ⊆ᵇ B = (x : S) → x ∈ᵗ A → x ∈ᵗ B
-
-⊆ᵇ-prop : (A B : S) → hProp (ℓ-suc ℓ)
-⊆ᵇ-prop A B = (A ⊆ᵇ B) , isPropΠ (λ x → isPropΠ (λ _ → isProp∈ᵗ x B))
+⊆ᵗ-prop : (A B : S) → hProp (ℓ-suc ℓ)
+⊆ᵗ-prop A B = (A ⊆ᵗ B) , isPropΠ (λ x → isPropΠ (λ _ → isProp∈ᵗ x B))
 ```
 
 <!--en-->
-**Lemma** (`⊆ᵇ-small`{.Agda}) For sets `A`{.Agda} and `B`{.Agda}, the inclusion `⊆ᵇ-prop A B`{.Agda} has a small copy at level `ℓ`{.Agda}: the proposition that, for every index `m : ⟪ A ⟫`{.Agda}, the small copy of the membership of `⟪ A ⟫↪ m`{.Agda} in `B`{.Agda} holds. It is a proposition by `isPropΠ`{.Agda}.
+**Lemma** (`⊆ᵗ-small`{.Agda}) For sets `A`{.Agda} and `B`{.Agda}, the inclusion `⊆ᵗ-prop A B`{.Agda} has a small copy at level `ℓ`{.Agda}: the proposition that, for every index `m : ⟪ A ⟫`{.Agda}, the small copy of the membership of `⟪ A ⟫↪ m`{.Agda} in `B`{.Agda} holds. It is a proposition by `isPropΠ`{.Agda}.
 <!--zh-->
-**引理** (`⊆ᵇ-small`{.Agda}) 给定集合 `A`{.Agda} 与 `B`{.Agda}，包含关系 `⊆ᵇ-prop A B`{.Agda} 有等级 `ℓ`{.Agda} 上的小副本，即命题「对每个索引 `m : ⟪ A ⟫`{.Agda}，`⟪ A ⟫↪ m`{.Agda} 属于 `B`{.Agda} 的小副本成立」。它由 `isPropΠ`{.Agda} 是命题。
+**引理** (`⊆ᵗ-small`{.Agda}) 给定集合 `A`{.Agda} 与 `B`{.Agda}，包含关系 `⊆ᵗ-prop A B`{.Agda} 有等级 `ℓ`{.Agda} 上的小副本，即命题「对每个索引 `m : ⟪ A ⟫`{.Agda}，`⟪ A ⟫↪ m`{.Agda} 属于 `B`{.Agda} 的小副本成立」。它由 `isPropΠ`{.Agda} 是命题。
 <!--ja-->
-**補題** (`⊆ᵇ-small`{.Agda}) 集合 `A`{.Agda} と `B`{.Agda} に対し、包含 `⊆ᵇ-prop A B`{.Agda} はレベル `ℓ`{.Agda} の小さな複製をもつ。それは「各添字 `m : ⟪ A ⟫`{.Agda} について、`⟪ A ⟫↪ m`{.Agda} の `B`{.Agda} への帰属の小さな複製が成り立つ」という命題であり、`isPropΠ`{.Agda} により命題である。
+**補題** (`⊆ᵗ-small`{.Agda}) 集合 `A`{.Agda} と `B`{.Agda} に対し、包含 `⊆ᵗ-prop A B`{.Agda} はレベル `ℓ`{.Agda} の小さな複製をもつ。それは「各添字 `m : ⟪ A ⟫`{.Agda} について、`⟪ A ⟫↪ m`{.Agda} の `B`{.Agda} への帰属の小さな複製が成り立つ」という命題であり、`isPropΠ`{.Agda} により命題である。
 <!--/-->
 
 ```agda
-⊆ᵇ-small : (A B : S) → hasSize ℓ (⊆ᵇ-prop A B)
-⊆ᵇ-small A B = (((m : ⟪ A ⟫) → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩) , isPropΠ λ m → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩isProp)
+⊆ᵗ-small : (A B : S) → hasSize ℓ (⊆ᵗ-prop A B)
+⊆ᵗ-small A B = (((m : ⟪ A ⟫) → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩) , isPropΠ λ m → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩isProp)
 ```
 
 <!--en-->
@@ -110,35 +105,22 @@ A ⊆ᵇ B = (x : S) → x ∈ᵗ A → x ∈ᵗ B
 <!--/-->
 
 ```agda
-  , propBiimpl→Equiv ⟨ ⊆ᵇ-prop A B ⟩isProp (isPropΠ λ m → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩isProp)
+  , propBiimpl→Equiv ⟨ ⊆ᵗ-prop A B ⟩isProp (isPropΠ λ m → ⟨ ∈-small (⟪ A ⟫↪ m) B .fst ⟩isProp)
       (λ h m → equivFun (∈-small (⟪ A ⟫↪ m) B .snd) (h (⟪ A ⟫↪ m) (member A m)))
       (λ k x x∈A → subst (_∈ᵗ B) (∈-asFiber x∈A .snd)
          (invEq (∈-small (⟪ A ⟫↪ (∈-asFiber x∈A .fst)) B .snd) (k (∈-asFiber x∈A .fst))))
 ```
 
 <!--en-->
-**Lemma** (`ext-⊆ᵇ`{.Agda}) Mutual inclusion gives equality: from `A ⊆ᵇ B`{.Agda} and `B ⊆ᵇ A`{.Agda} follows `A ≡ B`{.Agda}. This is `extensionality`{.Agda} with the two inclusions as its hypotheses.
+**Lemma** (`¬⊆ᵗ→witness`{.Agda}) For sets `A`{.Agda} and `B`{.Agda}, if `A ⊆ᵗ B`{.Agda} is refuted, then an element of `A`{.Agda} outside `B`{.Agda} exists in the sense of the sheaf existential.
 <!--zh-->
-**引理** (`ext-⊆ᵇ`{.Agda}) 相互包含给出相等：由 `A ⊆ᵇ B`{.Agda} 与 `B ⊆ᵇ A`{.Agda} 得到 `A ≡ B`{.Agda}。这就是以两个包含关系为假设的 `extensionality`{.Agda}。
+**引理** (`¬⊆ᵗ→witness`{.Agda}) 给定集合 `A`{.Agda} 与 `B`{.Agda}，若 `A ⊆ᵗ B`{.Agda} 被反驳，则在层化存在量化的意义下，存在 `A`{.Agda} 的一个在 `B`{.Agda} 之外的元素。
 <!--ja-->
-**補題** (`ext-⊆ᵇ`{.Agda}) 相互の包含は等しさを与える。`A ⊆ᵇ B`{.Agda} と `B ⊆ᵇ A`{.Agda} から `A ≡ B`{.Agda} が従う。これは、二つの包含を仮定とする `extensionality`{.Agda} である。
+**補題** (`¬⊆ᵗ→witness`{.Agda}) 集合 `A`{.Agda} と `B`{.Agda} に対し、`A ⊆ᵗ B`{.Agda} が反駁されるなら、層化存在量化の意味で、`A`{.Agda} の要素で `B`{.Agda} の外にあるものが存在する。
 <!--/-->
 
 ```agda
-ext-⊆ᵇ : {A B : S} → A ⊆ᵇ B → B ⊆ᵇ A → A ≡ B
-ext-⊆ᵇ {A} {B} = extensionality A B
-```
-
-<!--en-->
-**Lemma** (`¬⊆ᵇ→witness`{.Agda}) For sets `A`{.Agda} and `B`{.Agda}, if `A ⊆ᵇ B`{.Agda} is refuted, then an element of `A`{.Agda} outside `B`{.Agda} exists in the sense of the sheaf existential.
-<!--zh-->
-**引理** (`¬⊆ᵇ→witness`{.Agda}) 给定集合 `A`{.Agda} 与 `B`{.Agda}，若 `A ⊆ᵇ B`{.Agda} 被反驳，则在层化存在量化的意义下，存在 `A`{.Agda} 的一个在 `B`{.Agda} 之外的元素。
-<!--ja-->
-**補題** (`¬⊆ᵇ→witness`{.Agda}) 集合 `A`{.Agda} と `B`{.Agda} に対し、`A ⊆ᵇ B`{.Agda} が反駁されるなら、層化存在量化の意味で、`A`{.Agda} の要素で `B`{.Agda} の外にあるものが存在する。
-<!--/-->
-
-```agda
-¬⊆ᵇ→witness : (A B : S) → (A ⊆ᵇ B → ⊥₀)
+¬⊆ᵗ→witness : (A B : S) → (A ⊆ᵗ B → ⊥₀)
             → ∥ Σ[ a ∶ S ] ((a ∈ᵗ A) × (a ∈ᵗ B → ⊥₀)) ∥♯[ ℓ ]
 ```
 
@@ -151,7 +133,7 @@ ext-⊆ᵇ {A} {B} = extensionality A B
 <!--/-->
 
 ```agda
-¬⊆ᵇ→witness A B ¬sub = map♯ out (¬¬→∥∥♯₀ irrefutable)
+¬⊆ᵗ→witness A B ¬sub = map♯ out (¬¬→∥∥♯₀ irrefutable)
   where
 ```
 
@@ -182,11 +164,11 @@ A name in `X`{.Agda} gives a witness. Its member `⟪ A ⟫↪ m`{.Agda} lies in
 ```
 
 <!--en-->
-For irrefutability, suppose that `¬x`{.Agda} refutes `X`{.Agda}, so that no name lies in `X`{.Agda}. We contradict `¬sub`{.Agda} by proving `A ⊆ᵇ B`{.Agda}; let `x`{.Agda} with `x∈A`{.Agda} be given.
+For irrefutability, suppose that `¬x`{.Agda} refutes `X`{.Agda}, so that no name lies in `X`{.Agda}. We contradict `¬sub`{.Agda} by proving `A ⊆ᵗ B`{.Agda}; let `x`{.Agda} with `x∈A`{.Agda} be given.
 <!--zh-->
-为证明不可反驳性，设 `¬x`{.Agda} 反驳 `X`{.Agda}，即没有名字属于 `X`{.Agda}。我们通过证明 `A ⊆ᵇ B`{.Agda} 与 `¬sub`{.Agda} 导出矛盾；为此设给定 `x`{.Agda} 与 `x∈A`{.Agda}。
+为证明不可反驳性，设 `¬x`{.Agda} 反驳 `X`{.Agda}，即没有名字属于 `X`{.Agda}。我们通过证明 `A ⊆ᵗ B`{.Agda} 与 `¬sub`{.Agda} 导出矛盾；为此设给定 `x`{.Agda} 与 `x∈A`{.Agda}。
 <!--ja-->
-反論不能性を示すため、`¬x`{.Agda} が `X`{.Agda} を反駁する、すなわちどの名前も `X`{.Agda} に属さないとする。`A ⊆ᵇ B`{.Agda} を示して `¬sub`{.Agda} と矛盾させる。そのために `x`{.Agda} と `x∈A`{.Agda} が与えられたとする。
+反論不能性を示すため、`¬x`{.Agda} が `X`{.Agda} を反駁する、すなわちどの名前も `X`{.Agda} に属さないとする。`A ⊆ᵗ B`{.Agda} を示して `¬sub`{.Agda} と矛盾させる。そのために `x`{.Agda} と `x∈A`{.Agda} が与えられたとする。
 <!--/-->
 
 ```agda
@@ -343,29 +325,29 @@ In the inner step, let `B`{.Agda} be given with the induction hypothesis `IHB`{.
 ```
 
 <!--en-->
-The goal `Tri♯ A B`{.Agda} is null, and `⊆ᵇ-prop A B`{.Agda} has the small copy `⊆ᵇ-small A B`{.Agda}, so `byCasesˢ`{.Agda} splits on whether `A`{.Agda} is included in `B`{.Agda}. In the first branch it splits again, on `B ⊆ᵇ A`{.Agda}. Each of the three branches produces one alternative of `Tri A B`{.Agda}:
+The goal `Tri♯ A B`{.Agda} is null, and `⊆ᵗ-prop A B`{.Agda} has the small copy `⊆ᵗ-small A B`{.Agda}, so `byCasesˢ`{.Agda} splits on whether `A`{.Agda} is included in `B`{.Agda}. In the first branch it splits again, on `B ⊆ᵗ A`{.Agda}. Each of the three branches produces one alternative of `Tri A B`{.Agda}:
 
-| `A ⊆ᵇ B`{.Agda} | `B ⊆ᵇ A`{.Agda} | alternative | obtained by |
+| `A ⊆ᵗ B`{.Agda} | `B ⊆ᵗ A`{.Agda} | alternative | obtained by |
 | --- | --- | --- | --- |
-| holds | holds | `A ≡ B`{.Agda} | `ext-⊆ᵇ`{.Agda} |
+| holds | holds | `A ≡ B`{.Agda} | `extensionality`{.Agda} |
 | holds | refuted | `A ∈ᵗ B`{.Agda} | `fromB`{.Agda} |
 | refuted | not split | `B ∈ᵗ A`{.Agda} | `fromA`{.Agda} |
 : Each branch of the two inclusion splits produces one alternative of trichotomy
 <!--zh-->
-目标 `Tri♯ A B`{.Agda} 是零化命题，且 `⊆ᵇ-prop A B`{.Agda} 有小副本 `⊆ᵇ-small A B`{.Agda}，所以 `byCasesˢ`{.Agda} 对 `A`{.Agda} 是否包含于 `B`{.Agda} 分情形。在第一个分支中，它再对 `B ⊆ᵇ A`{.Agda} 分情形。三个分支各给出 `Tri A B`{.Agda} 的一种情形：
+目标 `Tri♯ A B`{.Agda} 是零化命题，且 `⊆ᵗ-prop A B`{.Agda} 有小副本 `⊆ᵗ-small A B`{.Agda}，所以 `byCasesˢ`{.Agda} 对 `A`{.Agda} 是否包含于 `B`{.Agda} 分情形。在第一个分支中，它再对 `B ⊆ᵗ A`{.Agda} 分情形。三个分支各给出 `Tri A B`{.Agda} 的一种情形：
 
-| `A ⊆ᵇ B`{.Agda} | `B ⊆ᵇ A`{.Agda} | 情形 | 得自 |
+| `A ⊆ᵗ B`{.Agda} | `B ⊆ᵗ A`{.Agda} | 情形 | 得自 |
 | --- | --- | --- | --- |
-| 成立 | 成立 | `A ≡ B`{.Agda} | `ext-⊆ᵇ`{.Agda} |
+| 成立 | 成立 | `A ≡ B`{.Agda} | `extensionality`{.Agda} |
 | 成立 | 被反驳 | `A ∈ᵗ B`{.Agda} | `fromB`{.Agda} |
 | 被反驳 | 不再拆分 | `B ∈ᵗ A`{.Agda} | `fromA`{.Agda} |
 : 对包含关系的两次拆分中，每个分支各给出三分律的一种情形
 <!--ja-->
-ゴール `Tri♯ A B`{.Agda} は零化命題であり、`⊆ᵇ-prop A B`{.Agda} は小さな複製 `⊆ᵇ-small A B`{.Agda} をもつので、`byCasesˢ`{.Agda} で `A`{.Agda} が `B`{.Agda} に含まれるかどうかによって場合分けする。第一の場合では、さらに `B ⊆ᵇ A`{.Agda} で場合分けする。三つの場合はそれぞれ `Tri A B`{.Agda} の一つの場合を与える。
+ゴール `Tri♯ A B`{.Agda} は零化命題であり、`⊆ᵗ-prop A B`{.Agda} は小さな複製 `⊆ᵗ-small A B`{.Agda} をもつので、`byCasesˢ`{.Agda} で `A`{.Agda} が `B`{.Agda} に含まれるかどうかによって場合分けする。第一の場合では、さらに `B ⊆ᵗ A`{.Agda} で場合分けする。三つの場合はそれぞれ `Tri A B`{.Agda} の一つの場合を与える。
 
-| `A ⊆ᵇ B`{.Agda} | `B ⊆ᵇ A`{.Agda} | 場合 | 根拠 |
+| `A ⊆ᵗ B`{.Agda} | `B ⊆ᵗ A`{.Agda} | 場合 | 根拠 |
 | --- | --- | --- | --- |
-| 成り立つ | 成り立つ | `A ≡ B`{.Agda} | `ext-⊆ᵇ`{.Agda} |
+| 成り立つ | 成り立つ | `A ≡ B`{.Agda} | `extensionality`{.Agda} |
 | 成り立つ | 反駁される | `A ∈ᵗ B`{.Agda} | `fromB`{.Agda} |
 | 反駁される | 分けない | `B ∈ᵗ A`{.Agda} | `fromA`{.Agda} |
 : 包含についての二度の場合分けでは、どの場合も三分律の一つの場合を与える
@@ -373,46 +355,46 @@ The goal `Tri♯ A B`{.Agda} is null, and `⊆ᵇ-prop A B`{.Agda} has the small
 
 ```agda
     stepB B IHB ordB =
-      byCasesˢ (⊆ᵇ-prop A B) (⊆ᵇ-small A B) (Tri♯ A B) (null∥∥♯ _)
+      byCasesˢ (⊆ᵗ-prop A B) (⊆ᵗ-small A B) (Tri♯ A B) (null∥∥♯ _)
 ```
 
 <!--en-->
-Suppose `A ⊆ᵇ B`{.Agda} and split on `B ⊆ᵇ A`{.Agda}. If both inclusions hold, `ext-⊆ᵇ`{.Agda} gives `A ≡ B`{.Agda}.
+Suppose `A ⊆ᵗ B`{.Agda} and split on `B ⊆ᵗ A`{.Agda}. If both inclusions hold, `extensionality`{.Agda} gives `A ≡ B`{.Agda}.
 <!--zh-->
-设 `A ⊆ᵇ B`{.Agda}，再对 `B ⊆ᵇ A`{.Agda} 分情形。若两个包含都成立，`ext-⊆ᵇ`{.Agda} 给出 `A ≡ B`{.Agda}。
+设 `A ⊆ᵗ B`{.Agda}，再对 `B ⊆ᵗ A`{.Agda} 分情形。若两个包含都成立，`extensionality`{.Agda} 给出 `A ≡ B`{.Agda}。
 <!--ja-->
-`A ⊆ᵇ B`{.Agda} とし、`B ⊆ᵇ A`{.Agda} で場合分けする。両方の包含が成り立つなら、`ext-⊆ᵇ`{.Agda} が `A ≡ B`{.Agda} を与える。
+`A ⊆ᵗ B`{.Agda} とし、`B ⊆ᵗ A`{.Agda} で場合分けする。両方の包含が成り立つなら、`extensionality`{.Agda} が `A ≡ B`{.Agda} を与える。
 <!--/-->
 
 ```agda
-        (λ A⊆B → byCasesˢ (⊆ᵇ-prop B A) (⊆ᵇ-small B A) (Tri♯ A B) (null∥∥♯ _)
-          (λ B⊆A → ∣ inr (inl (ext-⊆ᵇ A⊆B B⊆A)) ∣♯)
+        (λ A⊆B → byCasesˢ (⊆ᵗ-prop B A) (⊆ᵗ-small B A) (Tri♯ A B) (null∥∥♯ _)
+          (λ B⊆A → ∣ inr (inl (extensionality A B A⊆B B⊆A)) ∣♯)
 ```
 
 <!--en-->
-If `B ⊆ᵇ A`{.Agda} is refuted, `¬⊆ᵇ→witness`{.Agda} gives an element of `B`{.Agda} outside `A`{.Agda}, as a sheaf existential. The goal `A ∈ᵗ B`{.Agda} is null, so `rec♯`{.Agda} passes the element to `fromB`{.Agda}.
+If `B ⊆ᵗ A`{.Agda} is refuted, `¬⊆ᵗ→witness`{.Agda} gives an element of `B`{.Agda} outside `A`{.Agda}, as a sheaf existential. The goal `A ∈ᵗ B`{.Agda} is null, so `rec♯`{.Agda} passes the element to `fromB`{.Agda}.
 <!--zh-->
-若 `B ⊆ᵇ A`{.Agda} 被反驳，`¬⊆ᵇ→witness`{.Agda} 以层化存在量化的形式给出 `B`{.Agda} 中在 `A`{.Agda} 之外的元素。目标 `A ∈ᵗ B`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 把这个元素交给 `fromB`{.Agda}。
+若 `B ⊆ᵗ A`{.Agda} 被反驳，`¬⊆ᵗ→witness`{.Agda} 以层化存在量化的形式给出 `B`{.Agda} 中在 `A`{.Agda} 之外的元素。目标 `A ∈ᵗ B`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 把这个元素交给 `fromB`{.Agda}。
 <!--ja-->
-`B ⊆ᵇ A`{.Agda} が反駁されるなら、`¬⊆ᵇ→witness`{.Agda} が `B`{.Agda} の要素で `A`{.Agda} の外にあるものを層化存在量化として与える。ゴール `A ∈ᵗ B`{.Agda} は零化命題なので、`rec♯`{.Agda} がその要素を `fromB`{.Agda} に渡す。
+`B ⊆ᵗ A`{.Agda} が反駁されるなら、`¬⊆ᵗ→witness`{.Agda} が `B`{.Agda} の要素で `A`{.Agda} の外にあるものを層化存在量化として与える。ゴール `A ∈ᵗ B`{.Agda} は零化命題なので、`rec♯`{.Agda} がその要素を `fromB`{.Agda} に渡す。
 <!--/-->
 
 ```agda
           (λ ¬B⊆A → ∣ inl (rec♯ ((A ∈ˢ B) .fst) ((A ∈ˢ B) .snd) fromB
-                                (¬⊆ᵇ→witness B A ¬B⊆A)) ∣♯))
+                                (¬⊆ᵗ→witness B A ¬B⊆A)) ∣♯))
 ```
 
 <!--en-->
-If `A ⊆ᵇ B`{.Agda} is refuted, the same lemma gives an element of `A`{.Agda} outside `B`{.Agda}, and `fromA`{.Agda} turns it into `B ∈ᵗ A`{.Agda}. In every branch, `∣_∣♯`{.Agda} injects the alternative into the sheaf existential.
+If `A ⊆ᵗ B`{.Agda} is refuted, the same lemma gives an element of `A`{.Agda} outside `B`{.Agda}, and `fromA`{.Agda} turns it into `B ∈ᵗ A`{.Agda}. In every branch, `∣_∣♯`{.Agda} injects the alternative into the sheaf existential.
 <!--zh-->
-若 `A ⊆ᵇ B`{.Agda} 被反驳，同一引理给出 `A`{.Agda} 中在 `B`{.Agda} 之外的元素，`fromA`{.Agda} 把它变成 `B ∈ᵗ A`{.Agda}。在每个分支中，`∣_∣♯`{.Agda} 都把所得的情形放入层化存在量化。
+若 `A ⊆ᵗ B`{.Agda} 被反驳，同一引理给出 `A`{.Agda} 中在 `B`{.Agda} 之外的元素，`fromA`{.Agda} 把它变成 `B ∈ᵗ A`{.Agda}。在每个分支中，`∣_∣♯`{.Agda} 都把所得的情形放入层化存在量化。
 <!--ja-->
-`A ⊆ᵇ B`{.Agda} が反駁されるなら、同じ補題が `A`{.Agda} の要素で `B`{.Agda} の外にあるものを与え、`fromA`{.Agda} がそれを `B ∈ᵗ A`{.Agda} に変える。どの場合も、`∣_∣♯`{.Agda} が得られた場合を層化存在量化に入れる。
+`A ⊆ᵗ B`{.Agda} が反駁されるなら、同じ補題が `A`{.Agda} の要素で `B`{.Agda} の外にあるものを与え、`fromA`{.Agda} がそれを `B ∈ᵗ A`{.Agda} に変える。どの場合も、`∣_∣♯`{.Agda} が得られた場合を層化存在量化に入れる。
 <!--/-->
 
 ```agda
         (λ ¬A⊆B → ∣ inr (inr (rec♯ ((B ∈ˢ A) .fst) ((B ∈ˢ A) .snd) fromA
-                                   (¬⊆ᵇ→witness A B ¬A⊆B))) ∣♯)
+                                   (¬⊆ᵗ→witness A B ¬A⊆B))) ∣♯)
       where
 ```
 
@@ -479,13 +461,13 @@ The alternative `a ∈ᵗ B`{.Agda} contradicts `¬a∈B`{.Agda}. If `a ≡ B`{.
 <!--en-->
 ## Recap
 
-Of any two ordinals, one belongs to the other or the two are equal, in the strong form of a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership into null propositions. Its classical steps are the case splits of `byCasesˢ`{.Agda} on inclusions and the witness of a failed inclusion (`¬⊆ᵇ→witness`{.Agda}), obtained with `null→stableˢ`{.Agda} and `¬¬→∥∥♯₀`{.Agda}. All of them act through small copies of membership and inclusion (`∈-small`{.Agda}, `⊆ᵇ-small`{.Agda}). Thus trichotomy of ordinals holds without excluded middle; Ω♯-resizing enters through the presentations that give inclusion its small copy. The next chapter uses this comparison to show that a least ordinal with a given property is unique.
+Of any two ordinals, one belongs to the other or the two are equal, in the strong form of a sheaf existential (`ord-tri`{.Agda}). The proof is a double induction along membership into null propositions. Its classical steps are the case splits of `byCasesˢ`{.Agda} on inclusions and the witness of a failed inclusion (`¬⊆ᵗ→witness`{.Agda}), obtained with `null→stableˢ`{.Agda} and `¬¬→∥∥♯₀`{.Agda}. All of them act through small copies of membership and inclusion (`∈-small`{.Agda}, `⊆ᵗ-small`{.Agda}). Thus trichotomy of ordinals holds without excluded middle; Ω♯-resizing enters through the presentations that give inclusion its small copy. The next chapter uses this comparison to show that a least ordinal with a given property is unique.
 <!--zh-->
 ## 小结
 
-任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化的强形式成立 (`ord-tri`{.Agda})。证明是沿成员关系、以零化命题为目标的双重归纳。其中经典的步骤是 `byCasesˢ`{.Agda} 对包含关系的分情形，以及包含不成立时的见证 (`¬⊆ᵇ→witness`{.Agda})，后者借助 `null→stableˢ`{.Agda} 与 `¬¬→∥∥♯₀`{.Agda} 得到。它们都经由成员关系与包含关系的小副本起作用 (`∈-small`{.Agda}、`⊆ᵇ-small`{.Agda})。因此，序数的三分律无需排中律即成立；Ω♯ 降级经由呈现进入论证，呈现给出了包含关系的小副本。下一章用这一比较证明：具有给定性质的最小序数是唯一的。
+任意两个序数中，一个属于另一个，或者二者相等，这以层化存在量化的强形式成立 (`ord-tri`{.Agda})。证明是沿成员关系、以零化命题为目标的双重归纳。其中经典的步骤是 `byCasesˢ`{.Agda} 对包含关系的分情形，以及包含不成立时的见证 (`¬⊆ᵗ→witness`{.Agda})，后者借助 `null→stableˢ`{.Agda} 与 `¬¬→∥∥♯₀`{.Agda} 得到。它们都经由成员关系与包含关系的小副本起作用 (`∈-small`{.Agda}、`⊆ᵗ-small`{.Agda})。因此，序数的三分律无需排中律即成立；Ω♯ 降级经由呈现进入论证，呈现给出了包含关系的小副本。下一章用这一比较证明：具有给定性质的最小序数是唯一的。
 <!--ja-->
 ## まとめ
 
-任意の二つの順序数について、一方が他方に属するか二つが等しいことが、層化存在量化という強い形で成り立つ (`ord-tri`{.Agda})。証明は、零化命題を目標とする帰属関係に沿った二重帰納である。古典的なステップは、包含についての `byCasesˢ`{.Agda} による場合分けと、包含が成り立たないときの証人 (`¬⊆ᵇ→witness`{.Agda}) であり、この証人は `null→stableˢ`{.Agda} と `¬¬→∥∥♯₀`{.Agda} によって得られる。いずれも帰属と包含の小さな複製を通して働く (`∈-small`{.Agda}、`⊆ᵇ-small`{.Agda})。したがって、順序数の三分律は排中律なしに成り立つ。Ω♯ リサイズは、包含に小さな複製を与える提示を通して論証に入る。次章では、この比較を用いて、与えられた性質をもつ最小の順序数が一意であることを示す。
+任意の二つの順序数について、一方が他方に属するか二つが等しいことが、層化存在量化という強い形で成り立つ (`ord-tri`{.Agda})。証明は、零化命題を目標とする帰属関係に沿った二重帰納である。古典的なステップは、包含についての `byCasesˢ`{.Agda} による場合分けと、包含が成り立たないときの証人 (`¬⊆ᵗ→witness`{.Agda}) であり、この証人は `null→stableˢ`{.Agda} と `¬¬→∥∥♯₀`{.Agda} によって得られる。いずれも帰属と包含の小さな複製を通して働く (`∈-small`{.Agda}、`⊆ᵗ-small`{.Agda})。したがって、順序数の三分律は排中律なしに成り立つ。Ω♯ リサイズは、包含に小さな複製を与える提示を通して論証に入る。次章では、この比較を用いて、与えられた性質をもつ最小の順序数が一意であることを示す。
 <!--/-->

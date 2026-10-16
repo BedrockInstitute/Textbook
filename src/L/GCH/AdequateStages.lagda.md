@@ -325,7 +325,7 @@ To take bounds over all members of an ordinal `α`{.Agda}, we use its small pres
 
 充分性约束新索引的每一个成员，单独一次取界步骤无法得到它。一步处理序数 `α`{.Agda} 的成员所产生的义务，但它造出的新序数 `β`{.Agda} 的成员又有自己的义务。因此构造沿自然数重复这一步，再取并集，使并集的每个成员都由链中某个更晚的项处理。
 
-为了对序数 `α`{.Agda} 的全体成员取界，我们使用它的小呈现 `⟪ α ⟫`{.Agda}。映射 `ι α`{.Agda} 把每个指标送到它所命名的集合，`ι∈`{.Agda} 说所命名的集合是 `α`{.Agda} 的成员。
+为了对序数 `α`{.Agda} 的全体成员取界，我们使用它的小呈现 `⟪ α ⟫`{.Agda}。映射 `ι α`{.Agda} 把每个索引送到它所命名的集合，`ι∈`{.Agda} 说所命名的集合是 `α`{.Agda} 的成员。
 <!--ja-->
 ## 十分な段階を構成する
 
@@ -380,7 +380,7 @@ module Bound1 (α : V♯) (oα : IsOrd α) where
 <!--en-->
 Every index `m`{.Agda} of the presentation names a member `ι α m`{.Agda} of `α`{.Agda}, and this member is an ordinal, because the members of an ordinal are ordinals (`mem-ord`{.Agda}).
 <!--zh-->
-呈现的每个指标 `m`{.Agda} 命名 `α`{.Agda} 的一个成员 `ι α m`{.Agda}，这个成员是序数，因为序数的成员是序数 (`mem-ord`{.Agda})。
+呈现的每个索引 `m`{.Agda} 命名 `α`{.Agda} 的一个成员 `ι α m`{.Agda}，这个成员是序数，因为序数的成员是序数 (`mem-ord`{.Agda})。
 <!--ja-->
 提示の各添字 `m`{.Agda} は `α`{.Agda} の要素 `ι α m`{.Agda} を指し、この要素は順序数である。順序数の要素は順序数だからである (`mem-ord`{.Agda})。
 <!--/-->
@@ -607,7 +607,7 @@ Below `b8`{.Agda}, the bounds `b3`{.Agda} and `b4`{.Agda} of the satisfaction ta
 <!--en-->
 **Lemma** (`suc∈β`{.Agda}) If `x`{.Agda} belongs to `α`{.Agda}, then `sucV x`{.Agda} belongs to `β`{.Agda}. **Proof** The presentation names `x`{.Agda}: there is an index `m`{.Agda} with `ι α m`{.Agda} equal to `x`{.Agda}. The fifth bound contains `sucV (ι α m)`{.Agda}, and it belongs to `β`{.Agda}. Substituting along the equation gives the claim. This proves the closure only for members of `α`{.Agda}, as a single step should.
 <!--zh-->
-**引理** (`suc∈β`{.Agda}) 若 `x`{.Agda} 属于 `α`{.Agda}，则 `sucV x`{.Agda} 属于 `β`{.Agda}。**证明** 呈现命名了 `x`{.Agda}：存在指标 `m`{.Agda}，使 `ι α m`{.Agda} 等于 `x`{.Agda}。第五个界含有 `sucV (ι α m)`{.Agda}，而它属于 `β`{.Agda}。沿等式代入就得到结论。这只对 `α`{.Agda} 的成员证明了封闭性，一次取界步骤本来也只应如此。
+**引理** (`suc∈β`{.Agda}) 若 `x`{.Agda} 属于 `α`{.Agda}，则 `sucV x`{.Agda} 属于 `β`{.Agda}。**证明** 呈现命名了 `x`{.Agda}：存在索引 `m`{.Agda}，使 `ι α m`{.Agda} 等于 `x`{.Agda}。第五个界含有 `sucV (ι α m)`{.Agda}，而它属于 `β`{.Agda}。沿等式代入就得到结论。这只对 `α`{.Agda} 的成员证明了封闭性，一次取界步骤本来也只应如此。
 <!--ja-->
 **補題** (`suc∈β`{.Agda}) `x`{.Agda} が `α`{.Agda} に属するなら、`sucV x`{.Agda} は `β`{.Agda} に属する。**証明** 提示が `x`{.Agda} を指す。すなわち `ι α m`{.Agda} が `x`{.Agda} に等しい添字 `m`{.Agda} がある。五つ目の上界は `sucV (ι α m)`{.Agda} を含み、それは `β`{.Agda} に属する。等式に沿って代入すれば主張が得られる。これは `α`{.Agda} の要素についてだけ閉性を示すもので、一回の段階としてはそれでよい。
 <!--/-->
@@ -621,7 +621,7 @@ Below `b8`{.Agda}, the bounds `b3`{.Agda} and `b4`{.Agda} of the satisfaction ta
 <!--en-->
 The index is found by `∈-asFiber`{.Agda}. The result is an actual dependent pair of an index with an equation, not a sheaf existential, because the presentation is an embedding into the hierarchy.
 <!--zh-->
-指标由 `∈-asFiber`{.Agda} 找到。结果是由指标与等式构成的真正的依值对，而不是层化存在量化，因为呈现是到层级的嵌入。
+索引由 `∈-asFiber`{.Agda} 找到。结果是由索引与等式构成的真正的依值对，而不是层化存在量化，因为呈现是到层级的嵌入。
 <!--ja-->
 添字は `∈-asFiber`{.Agda} で見つかる。結果は層化存在量化ではなく、添字と等式の実際の依存対である。提示が階層への埋め込みだからである。
 <!--/-->
@@ -635,7 +635,7 @@ The index is found by `∈-asFiber`{.Agda}. The result is an actual dependent pa
 <!--en-->
 We now place the witness sets themselves in the stage `Lset β`{.Agda}. Fix one of the four constructions `f`{.Agda} and a family bound `b`{.Agda} of its stage indices that belongs to `β`{.Agda}. **Lemma** (`land`{.Agda}) For each index `m`{.Agda}, the value of `f`{.Agda} at the member named by `m`{.Agda} belongs to `Lset β`{.Agda}.
 <!--zh-->
-现在把见证集合本身放进[层]{.term-ref #stage} `Lset β`{.Agda}。固定四个构造之一 `f`{.Agda}，以及它的层索引族的一个属于 `β`{.Agda} 的界 `b`{.Agda}。**引理** (`land`{.Agda}) 对每个指标 `m`{.Agda}，`f`{.Agda} 在 `m`{.Agda} 所命名的成员处的值属于 `Lset β`{.Agda}。
+现在把见证集合本身放进[层]{.term-ref #stage} `Lset β`{.Agda}。固定四个构造之一 `f`{.Agda}，以及它的层索引族的一个属于 `β`{.Agda} 的界 `b`{.Agda}。**引理** (`land`{.Agda}) 对每个索引 `m`{.Agda}，`f`{.Agda} 在 `m`{.Agda} 所命名的成员处的值属于 `Lset β`{.Agda}。
 <!--ja-->
 次に、証人集合そのものを段階 `Lset β`{.Agda} に置く。四つの構成の一つ `f`{.Agda} と、その段階の添字の族の、`β`{.Agda} に属する上界 `b`{.Agda} を固定する。**補題** (`land`{.Agda}) 各添字 `m`{.Agda} について、`m`{.Agda} が指す要素での `f`{.Agda} の値は `Lset β`{.Agda} に属する。
 <!--/-->
@@ -709,7 +709,7 @@ The tower is placed with the bound `b4`{.Agda}. All four components of the witne
 <!--en-->
 **Lemma** (`wit`{.Agda}) Every member `c`{.Agda} of `α`{.Agda} satisfies the witness condition for `Lset β`{.Agda}. **Proof** A membership proof `c ∈ᵗ α`{.Agda} yields an index `m`{.Agda} with `ι α m`{.Agda} equal to `c`{.Agda}, again by `∈-asFiber`{.Agda}. Transporting `witAt m`{.Agda} along that equation gives the witnesses of the named member `c`{.Agda}. No sheaf existential is eliminated and no choice is made.
 <!--zh-->
-**引理** (`wit`{.Agda}) `α`{.Agda} 的每个成员 `c`{.Agda} 都满足对 `Lset β`{.Agda} 的见证条件。**证明** 成员关系的证明 `c ∈ᵗ α`{.Agda} 同样由 `∈-asFiber`{.Agda} 给出指标 `m`{.Agda}，使 `ι α m`{.Agda} 等于 `c`{.Agda}。沿该等式传输 `witAt m`{.Agda}，就得到所命名成员 `c`{.Agda} 的见证。这里没有消去任何层化存在量化，也没有作选取。
+**引理** (`wit`{.Agda}) `α`{.Agda} 的每个成员 `c`{.Agda} 都满足对 `Lset β`{.Agda} 的见证条件。**证明** 成员关系的证明 `c ∈ᵗ α`{.Agda} 同样由 `∈-asFiber`{.Agda} 给出索引 `m`{.Agda}，使 `ι α m`{.Agda} 等于 `c`{.Agda}。沿该等式传输 `witAt m`{.Agda}，就得到所命名成员 `c`{.Agda} 的见证。这里没有消去任何层化存在量化，也没有作选取。
 <!--ja-->
 **補題** (`wit`{.Agda}) `α`{.Agda} の各要素 `c`{.Agda} は `Lset β`{.Agda} についての証人の条件を満たす。**証明** 帰属の証明 `c ∈ᵗ α`{.Agda} から、やはり `∈-asFiber`{.Agda} により、`ι α m`{.Agda} が `c`{.Agda} に等しい添字 `m`{.Agda} が得られる。その等式に沿って `witAt m`{.Agda} を輸送すれば、指された要素 `c`{.Agda} の証人が得られる。層化存在量化は除去されず、選択も行われない。
 <!--/-->
@@ -736,7 +736,7 @@ A chain of ordinals indexed by the natural numbers has a union, which is again a
 <!--ja-->
 ### 鎖の和集合を取る
 
-自然数で添字づけられた順序数の鎖には和集合があり、それは再び順序数である。和集合の構成は鎖が増加することを仮定せず、以下の二つの使い方では、各項がその後者に属することを別に証明する。累積階層の和集合は小さな添字の型を必要とするので、族は持ち上げた自然数で添字づけられる。これは宇宙の位置を変えるだけである。
+自然数で添字づけられた順序数の鎖には和集合があり、それは再び順序数である。和集合の構成は鎖が増加することを仮定せず、以下の二つの使い方では、各項がその後者に属することを別に証明する。累積階層の和集合は小さな添字型を必要とするので、族は持ち上げた自然数で添字づけられる。これは宇宙の位置を変えるだけである。
 <!--/-->
 
 <details open class="submodule-fold">

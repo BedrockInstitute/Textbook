@@ -37,7 +37,7 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ↪-inj; member )
 open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; ω; sucV )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′; module VCode )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; Lset; _⊨̃_ )
 open import V.Ordinal {ℓ} Ω♯r using ( ∈#-elim; #∈#-elim )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( ∅ʟ; extensionalL )
@@ -275,7 +275,7 @@ The equation `q`{.Agda} has two components, by injectivity of the pair. The firs
 
 ```agda
     e : n ≡ k
-    e = sym (#-inj′ (pr-inj q .fst))
+    e = sym (#-inj (pr-inj q .fst))
     ψ' : Fo∅ k
     ψ' = subst Fo∅ e ψ
 ```
@@ -3311,16 +3311,16 @@ In the third case the codes are equal as before, and `lex-read`{.Agda} turns the
 ```
 
 <!--en-->
-The equation `ek`{.Agda} of the arities follows from the equation of the numerals by injectivity, `#-inj′`{.Agda}.
+The equation `ek`{.Agda} of the arities follows from the equation of the numerals by injectivity, `#-inj`{.Agda}.
 <!--zh-->
-元数的等式 `ek`{.Agda} 由数码的等式经单射性 `#-inj′`{.Agda} 得出。
+元数的等式 `ek`{.Agda} 由数码的等式经单射性 `#-inj`{.Agda} 得出。
 <!--ja-->
-アリティの等式 `ek`{.Agda} は、数項の等式から単射性 `#-inj′`{.Agda} により従う。
+アリティの等式 `ek`{.Agda} は、数項の等式から単射性 `#-inj`{.Agda} により従う。
 <!--/-->
 
 ```agda
           ek : arity t₂ ≡ arity t₁
-          ek = #-inj′ (sym qa₂ ∙ q' ∙ qa₁)
+          ek = #-inj (sym qa₂ ∙ q' ∙ qa₁)
 ```
 
 <!--en-->

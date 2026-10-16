@@ -35,9 +35,9 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_; ∀̇∈; ∃̇∈ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
-open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_ )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; #mono )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω; ∈#-elim )
+open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; #∈ω )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj; #mono )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∈#-elim )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.Axioms.Basic {ℓ} Ω♯r using ( extensionalL )
@@ -131,7 +131,7 @@ The von Neumann numeral `# k`{.Agda} is an element of `V♯`{.Agda}, and `nn k`{
 <!--zh-->
 ## 收集一个集合上的全部有限序列
 
-**定义** (`SeqIx`{.Agda}) 可构造集合 `A`{.Agda} 上的序列，是长度 `n`{.Agda} 连同环境 `Ix A n`{.Agda}，即从位置 `Fin n`{.Agda} 到 `A`{.Agda} 的指标的函数。类型 `Ix A n`{.Agda} 位于 `Type ℓ`{.Agda}，所以收集各种长度序列的类型 `SeqIx A`{.Agda} 是小类型。这是元理论所看到的序列；在 `L`{.Agda} 中编码序列的集合是环境的图，随后定义。
+**定义** (`SeqIx`{.Agda}) 可构造集合 `A`{.Agda} 上的序列，是长度 `n`{.Agda} 连同环境 `Ix A n`{.Agda}，即从位置 `Fin n`{.Agda} 到 `A`{.Agda} 的索引的函数。类型 `Ix A n`{.Agda} 位于 `Type ℓ`{.Agda}，所以收集各种长度序列的类型 `SeqIx A`{.Agda} 是小类型。这是元理论所看到的序列；在 `L`{.Agda} 中编码序列的集合是环境的图，随后定义。
 <!--ja-->
 ## 集合上のすべての有限列を集める
 
@@ -414,7 +414,7 @@ A numeral is an element of `M`{.Agda}. Since `α`{.Agda} is not a member of `ω`
 <!--en-->
 An index of the presentation of `α`{.Agda} is also an element of `M`{.Agda}. Its set `⟪ α .fst ⟫↪ m`{.Agda} is constructible because it is a member of the constructible set `α`{.Agda}, by `isL-trans`{.Agda}, and its membership in `α`{.Agda} is `member`{.Agda}.
 <!--zh-->
-`α`{.Agda} 的呈现指标同样是 `M`{.Agda} 的元素。它所指的集合 `⟪ α .fst ⟫↪ m`{.Agda} 可构造，因为它是可构造集合 `α`{.Agda} 的元素 (由 `isL-trans`{.Agda})；它属于 `α`{.Agda} 由 `member`{.Agda} 给出。
+`α`{.Agda} 的呈现索引同样是 `M`{.Agda} 的元素。它所指的集合 `⟪ α .fst ⟫↪ m`{.Agda} 可构造，因为它是可构造集合 `α`{.Agda} 的元素 (由 `isL-trans`{.Agda})；它属于 `α`{.Agda} 由 `member`{.Agda} 给出。
 <!--ja-->
 `α`{.Agda} の提示の添字も `M`{.Agda} の要素である。それが指す集合 `⟪ α .fst ⟫↪ m`{.Agda} は構成可能集合 `α`{.Agda} の要素なので構成可能であり (`isL-trans`{.Agda})、`α`{.Agda} への所属は `member`{.Agda} が与える。
 <!--/-->
@@ -696,16 +696,16 @@ At a successor stage, `app-inj`{.Agda} supplies the two equalities `q`{.Agda}. I
   code-inj : (n : ℕ) (g : Fin n → ⟪ α .fst ⟫) (n' : ℕ) (g' : Fin n' → ⟪ α .fst ⟫)
            → ((code n g) .fst) .fst ≡ ((code n' g') .fst) .fst
            → (envS α g) .fst ≡ (envS α g') .fst
-  code-inj n g n' g' e = subst P (#-inj′ (q .fst)) same g' (q .snd)
+  code-inj n g n' g' e = subst P (#-inj (q .fst)) same g' (q .snd)
     where
 ```
 
 <!--en-->
-The pair `q`{.Agda} splits the equation of codes into the equation of the numerals and the equation of the final states. The family `P m`{.Agda} states what remains to prove for a sequence of length `m`{.Agda}. Injectivity of numerals, `#-inj′`{.Agda}, transports the second sequence and its equation from length `n'`{.Agda} to length `n`{.Agda}.
+The pair `q`{.Agda} splits the equation of codes into the equation of the numerals and the equation of the final states. The family `P m`{.Agda} states what remains to prove for a sequence of length `m`{.Agda}. Injectivity of numerals, `#-inj`{.Agda}, transports the second sequence and its equation from length `n'`{.Agda} to length `n`{.Agda}.
 <!--zh-->
-对 `q`{.Agda} 把码的等式拆成数码的等式与终点状态的等式。族 `P m`{.Agda} 陈述长度为 `m`{.Agda} 的序列尚待证明的结论；数码的单射性 `#-inj′`{.Agda} 把第二条序列及其等式从长度 `n'`{.Agda} 传输到长度 `n`{.Agda}。
+对 `q`{.Agda} 把码的等式拆成数码的等式与终点状态的等式。族 `P m`{.Agda} 陈述长度为 `m`{.Agda} 的序列尚待证明的结论；数码的单射性 `#-inj`{.Agda} 把第二条序列及其等式从长度 `n'`{.Agda} 传输到长度 `n`{.Agda}。
 <!--ja-->
-対 `q`{.Agda} は、符号の等式を数項の等式と終点の状態の等式に分ける。族 `P m`{.Agda} は、長さ `m`{.Agda} の列について残る主張を述べる。数項の単射性 `#-inj′`{.Agda} が、第二の列とその等式を長さ `n'`{.Agda} から長さ `n`{.Agda} へ輸送する。
+対 `q`{.Agda} は、符号の等式を数項の等式と終点の状態の等式に分ける。族 `P m`{.Agda} は、長さ `m`{.Agda} の列について残る主張を述べる。数項の単射性 `#-inj`{.Agda} が、第二の列とその等式を長さ `n'`{.Agda} から長さ `n`{.Agda} へ輸送する。
 <!--/-->
 
 ```agda
@@ -719,7 +719,7 @@ The pair `q`{.Agda} splits the equation of codes into the equation of the numera
 <!--en-->
 Once the lengths agree, equality of the environment graphs follows from function extensionality: it suffices to compare, for every position `i`{.Agda}, the indices `g i`{.Agda} and `h i`{.Agda} of the two sequences. The injectivity `↪-inj`{.Agda} of the presentation embedding reduces this to equality of the underlying sets.
 <!--zh-->
-长度一致后，环境图的相等由函数外延性推出：只需对每个位置 `i`{.Agda} 比较两条序列的指标 `g i`{.Agda} 与 `h i`{.Agda}。呈现嵌入的单射性 `↪-inj`{.Agda} 把这化为底层集合的相等。
+长度一致后，环境图的相等由函数外延性推出：只需对每个位置 `i`{.Agda} 比较两条序列的索引 `g i`{.Agda} 与 `h i`{.Agda}。呈现嵌入的单射性 `↪-inj`{.Agda} 把这化为底层集合的相等。
 <!--ja-->
 長さが一致すれば、環境グラフの等しさは関数外延性から従う。各位置 `i`{.Agda} について、二つの列の添字 `g i`{.Agda} と `h i`{.Agda} を比べれば足りる。提示の埋め込みの単射性 `↪-inj`{.Agda} により、これは基礎となる集合の等しさに帰着する。
 <!--/-->
@@ -1362,7 +1362,7 @@ The graph `envS α g`{.Agda} is an environment over `α`{.Agda} with domain `nn 
 <!--en-->
 To use the lookup specification `lookup-spec`{.Agda}, the environment must be viewed as a family of sets of `V♯`{.Agda}. The map `gV`{.Agda} sends each position to the set named by the index `g i`{.Agda}. Because `g i`{.Agda} is an index of a member of `α`{.Agda}, this is exactly the value recorded at the position.
 <!--zh-->
-为使用查表规格 `lookup-spec`{.Agda}，要把环境看成 `V♯`{.Agda} 中的一族集合。映射 `gV`{.Agda} 把每个位置送到指标 `g i`{.Agda} 所指名的集合；由于 `g i`{.Agda} 是 `α`{.Agda} 的某个元素的指标，这正是该位置处记录的取值。
+为使用查表规格 `lookup-spec`{.Agda}，要把环境看成 `V♯`{.Agda} 中的一族集合。映射 `gV`{.Agda} 把每个位置送到索引 `g i`{.Agda} 所指名的集合；由于 `g i`{.Agda} 是 `α`{.Agda} 的某个元素的索引，这正是该位置处记录的取值。
 <!--ja-->
 参照の仕様 `lookup-spec`{.Agda} を使うには、環境を `V♯`{.Agda} の集合族として見る。写像 `gV`{.Agda} は各位置を添字 `g i`{.Agda} が名指す集合へ送る。`g i`{.Agda} は `α`{.Agda} の要素の添字なので、これはその位置に記録される値そのものである。
 <!--/-->
@@ -1450,7 +1450,7 @@ Here `i`{.Agda} is the position `fromℕ' N k p`{.Agda}, which exists because of
 <!--en-->
 The fold has `suc N`{.Agda} states, from the initial one to the state after all `N`{.Agda} entries. Each state comes with a proof that it belongs to `α`{.Agda}, and `∈-asFiber`{.Agda} turns that membership into an index of the presentation, giving an environment `h`{.Agda} of length `suc N`{.Agda}.
 <!--zh-->
-折叠共有 `suc N`{.Agda} 个状态，从初始状态一直到处理完全部 `N`{.Agda} 个条目后的状态。每个状态都带有属于 `α`{.Agda} 的证明，`∈-asFiber`{.Agda} 把这份成员关系化为呈现的指标，从而得到长度为 `suc N`{.Agda} 的环境 `h`{.Agda}。
+折叠共有 `suc N`{.Agda} 个状态，从初始状态一直到处理完全部 `N`{.Agda} 个条目后的状态。每个状态都带有属于 `α`{.Agda} 的证明，`∈-asFiber`{.Agda} 把这份成员关系化为呈现的索引，从而得到长度为 `suc N`{.Agda} 的环境 `h`{.Agda}。
 <!--ja-->
 畳み込みには、初期状態から `N`{.Agda} 個すべての項を処理した後の状態まで、`suc N`{.Agda} 個の状態がある。各状態には `α`{.Agda} への所属の証明があり、`∈-asFiber`{.Agda} がその所属を提示の添字に変えて、長さ `suc N`{.Agda} の環境 `h`{.Agda} を作る。
 <!--/-->
@@ -1463,7 +1463,7 @@ The fold has `suc N`{.Agda} states, from the initial one to the state after all 
 <!--en-->
 The family `hV`{.Agda} forgets the indices and returns to the sets of `V♯`{.Agda} that they name. The fibre equation of `∈-asFiber`{.Agda}, used below, shows that these sets are the fold states from which `h`{.Agda} was built.
 <!--zh-->
-族 `hV`{.Agda} 忘去指标，回到它们所指名的 `V♯`{.Agda} 中的集合。下文使用 `∈-asFiber`{.Agda} 的纤维等式，说明这些集合恰是构造 `h`{.Agda} 时所取的折叠状态。
+族 `hV`{.Agda} 忘去索引，回到它们所指名的 `V♯`{.Agda} 中的集合。下文使用 `∈-asFiber`{.Agda} 的纤维等式，说明这些集合恰是构造 `h`{.Agda} 时所取的折叠状态。
 <!--ja-->
 族 `hV`{.Agda} は添字を忘れて、それらが名指す `V♯`{.Agda} の集合へ戻る。後で使う `∈-asFiber`{.Agda} のファイバー等式により、これらが `h`{.Agda} のもとになった畳み込み状態そのものであることが分かる。
 <!--/-->

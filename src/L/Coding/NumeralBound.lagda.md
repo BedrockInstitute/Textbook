@@ -65,9 +65,9 @@ The module below fixes the family `T`{.Agda} and the two properties. The first, 
 <!--zh-->
 ## 单调[层]{.term-ref #stage}族的界
 
-设 `lam`{.Agda} 是包含 `∅`{.Agda} 且对后继封闭的序数。对于满足两条性质的[层]{.term-ref #stage}族 `T`{.Agda}，每个有穷冯·诺伊曼数码 `# k`{.Agda} 都属于 `T lam`{.Agda}。证明分两半。对 `k`{.Agda} 归纳，只用两条封闭性，把 `# k`{.Agda} 放入 `lam`{.Agda}。要从指标走到[层]{.term-ref #stage}：数码是序数，所以它属于以自身后继为指标的[层]{.term-ref #stage}；又因为 `# k`{.Agda} 的后继属于 `lam`{.Agda}，`T`{.Agda} 的单调性便把这一成员关系提升到 `T lam`{.Agda}。
+设 `lam`{.Agda} 是包含 `∅`{.Agda} 且对后继封闭的序数。对于满足两条性质的[层]{.term-ref #stage}族 `T`{.Agda}，每个有穷冯·诺伊曼数码 `# k`{.Agda} 都属于 `T lam`{.Agda}。证明分两半。对 `k`{.Agda} 归纳，只用两条封闭性，把 `# k`{.Agda} 放入 `lam`{.Agda}。要从索引走到[层]{.term-ref #stage}：数码是序数，所以它属于以自身后继为索引的[层]{.term-ref #stage}；又因为 `# k`{.Agda} 的后继属于 `lam`{.Agda}，`T`{.Agda} 的单调性便把这一成员关系提升到 `T lam`{.Agda}。
 
-下面的模块固定[层]{.term-ref #stage}族 `T`{.Agda} 和这两条性质。第一条 `T-mono`{.Agda} 说：若 `β ∈ᵗ α`{.Agda}，则 `T β`{.Agda} 的每个成员都是 `T α`{.Agda} 的成员。第二条 `T-ord`{.Agda} 说：序数 `δ`{.Agda} 属于 `T (sucV δ)`{.Agda}。其余参数刻画指标：集合 `lam`{.Agda}、它对 `sucV`{.Agda} 的封闭性 `succλ`{.Agda}，以及成员关系 `∅∈λ`{.Agda}。下面的两个引理只用到关于 `lam`{.Agda} 的这两个事实，所以模块不要求 `lam`{.Agda} 是序数的证书。
+下面的模块固定[层]{.term-ref #stage}族 `T`{.Agda} 和这两条性质。第一条 `T-mono`{.Agda} 说：若 `β ∈ᵗ α`{.Agda}，则 `T β`{.Agda} 的每个成员都是 `T α`{.Agda} 的成员。第二条 `T-ord`{.Agda} 说：序数 `δ`{.Agda} 属于 `T (sucV δ)`{.Agda}。其余参数刻画索引：集合 `lam`{.Agda}、它对 `sucV`{.Agda} 的封闭性 `succλ`{.Agda}，以及成员关系 `∅∈λ`{.Agda}。下面的两个引理只用到关于 `lam`{.Agda} 的这两个事实，所以模块不要求 `lam`{.Agda} 是序数的证书。
 <!--ja-->
 ## 単調な段階の族に対する上界
 
@@ -130,7 +130,7 @@ module BoundOver
 <!--en-->
 **Proof** Let `k`{.Agda} be given. The numeral `# k`{.Agda} is an ordinal by `numeral-ord k`{.Agda}, so `T-ord`{.Agda} places it in `T (sucV (# k))`{.Agda}. The index `sucV (# k)`{.Agda} is `# (suc k)`{.Agda}, which belongs to `lam`{.Agda} by `#∈λ (suc k)`{.Agda}. This is the premise of `T-mono`{.Agda} for `β`{.Agda} equal to `sucV (# k)`{.Agda} and `α`{.Agda} equal to `lam`{.Agda}, and `T-mono`{.Agda} moves `# k`{.Agda} from `T (sucV (# k))`{.Agda} to `T lam`{.Agda}.
 <!--zh-->
-**证明** 给定 `k`{.Agda}。由 `numeral-ord k`{.Agda}，数码 `# k`{.Agda} 是序数，所以 `T-ord`{.Agda} 把它放进 `T (sucV (# k))`{.Agda}。指标 `sucV (# k)`{.Agda} 就是 `# (suc k)`{.Agda}，由 `#∈λ (suc k)`{.Agda} 它属于 `lam`{.Agda}。这正是 `T-mono`{.Agda} 在 `β`{.Agda} 取 `sucV (# k)`{.Agda}、`α`{.Agda} 取 `lam`{.Agda} 时的前提，于是 `T-mono`{.Agda} 把 `# k`{.Agda} 从 `T (sucV (# k))`{.Agda} 移到 `T lam`{.Agda}。
+**证明** 给定 `k`{.Agda}。由 `numeral-ord k`{.Agda}，数码 `# k`{.Agda} 是序数，所以 `T-ord`{.Agda} 把它放进 `T (sucV (# k))`{.Agda}。索引 `sucV (# k)`{.Agda} 就是 `# (suc k)`{.Agda}，由 `#∈λ (suc k)`{.Agda} 它属于 `lam`{.Agda}。这正是 `T-mono`{.Agda} 在 `β`{.Agda} 取 `sucV (# k)`{.Agda}、`α`{.Agda} 取 `lam`{.Agda} 时的前提，于是 `T-mono`{.Agda} 把 `# k`{.Agda} 从 `T (sucV (# k))`{.Agda} 移到 `T lam`{.Agda}。
 <!--ja-->
 **証明** `k`{.Agda} が与えられたとする。`numeral-ord k`{.Agda} により数項 `# k`{.Agda} は順序数なので、`T-ord`{.Agda} がそれを `T (sucV (# k))`{.Agda} に入れる。添字 `sucV (# k)`{.Agda} は `# (suc k)`{.Agda} であり、`#∈λ (suc k)`{.Agda} により `lam`{.Agda} に属する。これは `β`{.Agda} を `sucV (# k)`{.Agda}、`α`{.Agda} を `lam`{.Agda} としたときの `T-mono`{.Agda} の前提であり、`T-mono`{.Agda} が `# k`{.Agda} を `T (sucV (# k))`{.Agda} から `T lam`{.Agda} へ移す。
 <!--/-->
@@ -150,7 +150,7 @@ The constructible stages `Lset`{.Agda} are monotone along membership of indices 
 <!--zh-->
 ## 可构造层级中的数码
 
-可构造[层]{.term-ref #stage} `Lset`{.Agda} 沿指标的成员关系单调 (`Lset-mono`{.Agda})，并且每个序数都属于以其后继为指标的[层]{.term-ref #stage} (`ord∈Lset-suc`{.Agda})。这恰是对 `T`{.Agda} 所要求的两条性质，所以一般的界适用于可构造层级。下面的模块对指标取与 `BoundOver`{.Agda} 相同的假设，并把[层]{.term-ref #stage}族实例化为 `Lset`{.Agda}。随后它对模型自身提供的数码 `numeralL k`{.Agda} 陈述结论。
+可构造[层]{.term-ref #stage} `Lset`{.Agda} 沿索引的成员关系单调 (`Lset-mono`{.Agda})，并且每个序数都属于以其后继为索引的[层]{.term-ref #stage} (`ord∈Lset-suc`{.Agda})。这恰是对 `T`{.Agda} 所要求的两条性质，所以一般的界适用于可构造层级。下面的模块对索引取与 `BoundOver`{.Agda} 相同的假设，并把[层]{.term-ref #stage}族实例化为 `Lset`{.Agda}。随后它对模型自身提供的数码 `numeralL k`{.Agda} 陈述结论。
 <!--ja-->
 ## 構成可能階層における数項
 
@@ -170,7 +170,7 @@ module Bound (lam : S)
 <!--en-->
 Opening `BoundOver`{.Agda} at `Lset`{.Agda}, `Lset-mono`{.Agda} and `ord∈Lset-suc`{.Agda}, with the index data passed through unchanged, makes `#∈λ`{.Agda} and `#∈Tλ`{.Agda} available for the stage `Lset lam`{.Agda}. The opening is public, so the bound is exported with the module.
 <!--zh-->
-在 `Lset`{.Agda}、`Lset-mono`{.Agda} 和 `ord∈Lset-suc`{.Agda} 处打开 `BoundOver`{.Agda}，并把指标数据原样传入，就得到 `#∈λ`{.Agda} 与 `#∈Tλ`{.Agda} 在[层]{.term-ref #stage} `Lset lam`{.Agda} 上的版本。这个打开是公开的，所以界随模块一并导出。
+在 `Lset`{.Agda}、`Lset-mono`{.Agda} 和 `ord∈Lset-suc`{.Agda} 处打开 `BoundOver`{.Agda}，并把索引数据原样传入，就得到 `#∈λ`{.Agda} 与 `#∈Tλ`{.Agda} 在[层]{.term-ref #stage} `Lset lam`{.Agda} 上的版本。这个打开是公开的，所以界随模块一并导出。
 <!--ja-->
 `BoundOver`{.Agda} を `Lset`{.Agda}、`Lset-mono`{.Agda}、`ord∈Lset-suc`{.Agda} で開き、添字のデータをそのまま渡すと、`#∈λ`{.Agda} と `#∈Tλ`{.Agda} が段階 `Lset lam`{.Agda} について使えるようになる。この開き方は公開なので、上界はモジュールとともに公開される。
 <!--/-->

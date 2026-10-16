@@ -34,26 +34,26 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; ∈-irrefl; isProp∈ᵗ )
 open import V.Constructions {ℓ} Ω♯r
   using ( ∅; ∅-empty; ⋃ᶠ; ⋃ᶠ→; ⋃ᶠ←; sucV; ∈sucV→; ∈sucV-inl; self∈sucV
-        ; #_; ω; ω→; #-in-ω )
+        ; #_; ω; ω→; #∈ω )
 open import V.Coding {ℓ} Ω♯r using ( #mono )
 ```
 
 <!--en-->
 ## Transitive sets
 
-This section defines transitivity for sets of the hierarchy, shows that it is a null proposition, and proves it for the empty set and for unions of small families of transitive sets.
+This section defines transitivity for sets of the hierarchy, shows that it is a null proposition, and proves it for unions of small families of transitive sets.
 
 Opening the structure `𝒮̃ᵥ`{.Agda} brings into scope its carrier `S`{.Agda}, which is `V♯`{.Agda} itself, and its membership relation `_∈ˢ_`{.Agda}, whose values are null propositions. From `TruthView`{.Agda} we take `_∈ᵗ_`{.Agda}, the underlying type of a membership, and the class predicate `Transitive`{.Agda}: a class is transitive when it contains every member of each of its elements.
 <!--zh-->
 ## 传递集
 
-本节先为累积层级中的集合定义传递性，再证明它是零化命题，最后对空集以及传递集的小族之并证明它成立。
+本节先为累积层级中的集合定义传递性，再证明它是零化命题，最后对传递集的小族之并证明它成立。
 
 打开结构 `𝒮̃ᵥ`{.Agda}，它的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda} 进入作用域；载体就是 `V♯`{.Agda} 本身，成员关系的取值是零化命题。从 `TruthView`{.Agda} 取来 `_∈ᵗ_`{.Agda}，即成员关系的底层类型，以及类谓词 `Transitive`{.Agda}：若一个类包含它的每个元素的所有元素，就称这个类是传递的。
 <!--ja-->
 ## 推移的集合
 
-この節では、累積階層の集合について推移性を定義し、それが零化命題であることを示し、空集合と、推移的集合の小さな族の和集合について推移性を証明する。
+この節では、累積階層の集合について推移性を定義し、それが零化命題であることを示し、推移的集合の小さな族の和集合について推移性を証明する。
 
 構造 `𝒮̃ᵥ`{.Agda} を開くと、その台 `S`{.Agda} と帰属関係 `_∈ˢ_`{.Agda} がスコープに入る。台は `V♯`{.Agda} そのものであり、帰属関係の値は零化命題である。`TruthView`{.Agda} からは、帰属の基礎型 `_∈ᵗ_`{.Agda} と、クラスの述語 `Transitive`{.Agda} を取る。クラスが推移的であるとは、その各元のすべての要素を含むことである。
 <!--/-->
@@ -64,15 +64,15 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 ```
 
 <!--en-->
-If `y`{.Agda} belongs to `x`{.Agda} and `x`{.Agda} belongs to `A`{.Agda}, must `y`{.Agda} belong to `A`{.Agda}? A set for which the answer is always yes is called a **transitive set**.
+If `y`{.Agda} belongs to `x`{.Agda} and `x`{.Agda} belongs to `A`{.Agda}, must `y`{.Agda} belong to `A`{.Agda}? A set for which the answer is always yes is called a [transitive set]{.term-intro #transitive-set}.
 
 **Definition** (`isTransV`{.Agda}) For a set `A`{.Agda}, `isTransV A`{.Agda} says that `A`{.Agda} is transitive. It applies `Transitive`{.Agda} to the class `λ x → (x ∈ˢ A) .fst`{.Agda}, which sends each set `x`{.Agda} to the proposition that `x`{.Agda} belongs to `A`{.Agda}. It lies at level `ℓ-suc ℓ`{.Agda}, because it quantifies over all sets.
 <!--zh-->
-若 `y`{.Agda} 属于 `x`{.Agda}，`x`{.Agda} 属于 `A`{.Agda}，那么 `y`{.Agda} 是否也属于 `A`{.Agda}？如果答案总是肯定的，就称 `A`{.Agda} 为**传递集**。
+若 `y`{.Agda} 属于 `x`{.Agda}，`x`{.Agda} 属于 `A`{.Agda}，那么 `y`{.Agda} 是否也属于 `A`{.Agda}？如果答案总是肯定的，就称 `A`{.Agda} 为[传递集]{.term-intro #transitive-set}。
 
 **定义** (`isTransV`{.Agda}) 给定集合 `A`{.Agda}，`isTransV A`{.Agda} 表示 `A`{.Agda} 是传递的。它把 `Transitive`{.Agda} 用于类 `λ x → (x ∈ˢ A) .fst`{.Agda}，这个类把每个集合 `x`{.Agda} 送到命题「`x`{.Agda} 属于 `A`{.Agda}」。它对所有集合量化，所以位于等级 `ℓ-suc ℓ`{.Agda}。
 <!--ja-->
-`y`{.Agda} が `x`{.Agda} に属し、`x`{.Agda} が `A`{.Agda} に属するとき、`y`{.Agda} は `A`{.Agda} に属さなければならないだろうか。答えが常に肯定的であるような集合を**推移的集合**と呼ぶ。
+`y`{.Agda} が `x`{.Agda} に属し、`x`{.Agda} が `A`{.Agda} に属するとき、`y`{.Agda} は `A`{.Agda} に属さなければならないだろうか。答えが常に肯定的であるような集合を[推移的集合]{.term-intro #transitive-set}と呼ぶ。
 
 **定義** (`isTransV`{.Agda}) 集合 `A`{.Agda} に対し、`isTransV A`{.Agda} は `A`{.Agda} が推移的であることを述べる。これは `Transitive`{.Agda} をクラス `λ x → (x ∈ˢ A) .fst`{.Agda} に適用したものであり、このクラスは各集合 `x`{.Agda} を命題「`x`{.Agda} が `A`{.Agda} に属する」に送る。すべての集合について量化するので、レベル `ℓ-suc ℓ`{.Agda} にある。
 <!--/-->
@@ -128,19 +128,6 @@ nullIsTransV A P d f {x} {y} y∈x x∈A = (y ∈ˢ A) .snd P d λ p → f p y�
 ```
 
 <!--en-->
-**Lemma** (`∅-trans`{.Agda}) The empty set is transitive. A membership `x ∈ᵗ ∅`{.Agda} is refuted by `∅-empty`{.Agda}, and `⊥₀-rec`{.Agda} turns the refutation into the goal.
-<!--zh-->
-**引理** (`∅-trans`{.Agda}) 空集是传递的。成员关系 `x ∈ᵗ ∅`{.Agda} 被 `∅-empty`{.Agda} 反驳，`⊥₀-rec`{.Agda} 再由这个反驳得到目标。
-<!--ja-->
-**補題** (`∅-trans`{.Agda}) 空集合は推移的である。帰属 `x ∈ᵗ ∅`{.Agda} は `∅-empty`{.Agda} によって反駁され、`⊥₀-rec`{.Agda} がその反駁からゴールを導く。
-<!--/-->
-
-```agda
-∅-trans : isTransV ∅
-∅-trans {x} y∈x x∈∅ = ⊥₀-rec (∅-empty x x∈∅)
-```
-
-<!--en-->
 We call a family `f : X → S`{.Agda} small when its index type `X`{.Agda} lies at level `ℓ`{.Agda}; its union `⋃ᶠ X f`{.Agda} is then a set of the hierarchy.
 
 **Lemma** (`setUnion-trans`{.Agda}) For a small family `f`{.Agda} of transitive sets, indexed by `X`{.Agda}, the union `⋃ᶠ X f`{.Agda} is transitive.
@@ -179,7 +166,7 @@ setUnion-trans X f hf {u} {v} v∈u u∈⋃ =
 
 With the axiom of foundation, the classical definition is equivalent to a condition that uses membership only through transitivity: the set is transitive, and so is each of its members. In the hierarchy, membership is extensional by [extensionality](V.Hierarchy.html#extensionality){.Agda} and well-founded by [foundationV](V.Hierarchy.html#foundationV){.Agda}, so we take this shorter condition as the definition. It does not ask that membership compare any two ordinals.
 
-A transitive set whose members are all transitive is called an **ordinal**.
+A transitive set whose members are all transitive is called an [ordinal]{.term-intro #ordinal}.
 
 **Definition** (`IsOrd`{.Agda}) For a set `A`{.Agda}, `IsOrd A`{.Agda} pairs the transitivity of `A`{.Agda} with a function that gives, for every set `x`{.Agda} with `x ∈ᵗ A`{.Agda}, the transitivity of `x`{.Agda}.
 <!--zh-->
@@ -187,7 +174,7 @@ A transitive set whose members are all transitive is called an **ordinal**.
 
 在基础公理之下，序数的经典定义等价于一个只通过传递性使用成员关系的条件：集合本身传递，它的每个元素也传递。在累积层级中，成员关系由 [extensionality](V.Hierarchy.html#extensionality){.Agda} 是外延的，由 [foundationV](V.Hierarchy.html#foundationV){.Agda} 是良基的，所以我们取这个较短的条件作为定义。它并不要求成员关系能比较任意两个序数。
 
-若一个传递集的元素都是传递集，就称它为**序数**。
+若一个传递集的元素都是传递集，就称它为[序数]{.term-intro #ordinal}。
 
 **定义** (`IsOrd`{.Agda}) 给定集合 `A`{.Agda}，`IsOrd A`{.Agda} 把 `A`{.Agda} 的传递性与一个函数配成一对；这个函数对每个满足 `x ∈ᵗ A`{.Agda} 的集合 `x`{.Agda} 给出 `x`{.Agda} 的传递性。
 <!--ja-->
@@ -195,7 +182,7 @@ A transitive set whose members are all transitive is called an **ordinal**.
 
 基礎の公理のもとでは、順序数の古典的な定義は、帰属関係を推移性を通してだけ使う条件と同値になる。すなわち、集合自身が推移的であり、その各要素も推移的であるという条件である。累積階層では、帰属関係は [extensionality](V.Hierarchy.html#extensionality){.Agda} により外延的であり、[foundationV](V.Hierarchy.html#foundationV){.Agda} により整礎的であるから、この短い条件を定義として採る。この条件は、帰属関係が任意の二つの順序数を比較することまでは求めない。
 
-要素がすべて推移的であるような推移的集合を**順序数**と呼ぶ。
+要素がすべて推移的であるような推移的集合を[順序数]{.term-intro #ordinal}と呼ぶ。
 
 **定義** (`IsOrd`{.Agda}) 集合 `A`{.Agda} に対し、`IsOrd A`{.Agda} は、`A`{.Agda} の推移性と、`x ∈ᵗ A`{.Agda} を満たす各集合 `x`{.Agda} に `x`{.Agda} の推移性を与える関数との対である。
 <!--/-->
@@ -252,36 +239,24 @@ nullIsOrd A = ((isTransVₚ A , nullIsTransV A)
 
 Which constructions of the hierarchy produce ordinals? This section treats the empty set and the successor `sucV`{.Agda}, which adds a set to its own members; the next section treats unions.
 
-The last section of the chapter compares [numerals]{.term-ref #numeral} through the order of their indices. For it we import the strict order `_<_`{.Agda} of the natural numbers, the step `≤-suc`{.Agda}, which turns `m < n`{.Agda} into `m < suc n`{.Agda}, and the trichotomy `_≟_`{.Agda}, whose result type `Trichotomy`{.Agda} has the three constructors `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}.
+**Lemma** (`∅-ord`{.Agda}) The empty set is an ordinal. Both conditions hold vacuously. Each assumes a membership `x∈∅`{.Agda} of some set `x`{.Agda} in `∅`{.Agda}, which `∅-empty`{.Agda} refutes, and `⊥₀-rec`{.Agda} turns the refutation into the goal.
 <!--zh-->
 ## 零与后继
 
 累积层级的哪些构造产生序数？本节处理空集与后继 `sucV`{.Agda}，后者把一个集合加入它自己的元素之中；下一节处理并。
 
-本章最后一节借助序号的次序来比较[数码]{.term-ref #numeral}。为此我们导入自然数的严格序 `_<_`{.Agda}、把 `m < n`{.Agda} 变为 `m < suc n`{.Agda} 的一步 `≤-suc`{.Agda}，以及三分律 `_≟_`{.Agda}；它的结果类型 `Trichotomy`{.Agda} 有三个构造子 `lt`{.Agda}、`eq`{.Agda} 与 `gt`{.Agda}。
+**引理** (`∅-ord`{.Agda}) 空集是序数。两个条件都平凡地成立：每个条件都假设某个集合 `x`{.Agda} 属于 `∅`{.Agda} 的成员关系证明 `x∈∅`{.Agda}，它被 `∅-empty`{.Agda} 反驳，`⊥₀-rec`{.Agda} 再由这个反驳得到目标。
 <!--ja-->
 ## 零と後者
 
 累積階層のどの構成が順序数を生むだろうか。この節では空集合と、集合を自身の要素に加える後者 `sucV`{.Agda} を扱い、和集合は次の節で扱う。
 
-本章の最後の節では、[数項]{.term-ref #numeral}を添字の順序によって比べる。そのために、自然数の狭義の順序 `_<_`{.Agda}、`m < n`{.Agda} を `m < suc n`{.Agda} に変える一歩 `≤-suc`{.Agda}、そして三分律 `_≟_`{.Agda} を導入する。三分律の結果の型 `Trichotomy`{.Agda} は三つの構成子 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} をもつ。
-<!--/-->
-
-```agda
-open import Cubical.Data.Nat.Order using ( _<_; ≤-suc; _≟_; lt; eq; gt; Trichotomy )
-```
-
-<!--en-->
-**Lemma** (`∅-ord`{.Agda}) The empty set is an ordinal. It is transitive by `∅-trans`{.Agda}, and its members need no proof of transitivity, because `∅-empty`{.Agda} refutes every membership `x ∈ᵗ ∅`{.Agda}.
-<!--zh-->
-**引理** (`∅-ord`{.Agda}) 空集是序数。它由 `∅-trans`{.Agda} 是传递的；它的元素无需传递性证明，因为 `∅-empty`{.Agda} 反驳每个成员关系 `x ∈ᵗ ∅`{.Agda}。
-<!--ja-->
-**補題** (`∅-ord`{.Agda}) 空集合は順序数である。`∅-trans`{.Agda} により推移的であり、`∅-empty`{.Agda} がどの帰属 `x ∈ᵗ ∅`{.Agda} も反駁するので、要素の推移性を証明する必要はない。
+**補題** (`∅-ord`{.Agda}) 空集合は順序数である。二つの条件はどちらも空虚に成り立つ。どちらの条件も、ある集合 `x`{.Agda} の `∅`{.Agda} への帰属 `x∈∅`{.Agda} を仮定する。`∅-empty`{.Agda} がそれを反駁し、`⊥₀-rec`{.Agda} がその反駁からゴールを導く。
 <!--/-->
 
 ```agda
 ∅-ord : IsOrd ∅
-∅-ord = ∅-trans , (λ x x∈∅ → ⊥₀-rec (∅-empty x x∈∅))
+∅-ord = (λ {x} _ x∈∅ → ⊥₀-rec (∅-empty x x∈∅)) , (λ x x∈∅ → ⊥₀-rec (∅-empty x x∈∅))
 ```
 
 <!--en-->
@@ -598,19 +573,6 @@ numeral-ord (suc n) = suc-ord (numeral-ord n)
 ```
 
 <!--en-->
-**Lemma** (`#∈ω`{.Agda}) For every natural number `k`{.Agda}, the [numeral]{.term-ref #numeral} `# k`{.Agda} belongs to `ω`{.Agda}. The proof is `#-in-ω`{.Agda}.
-<!--zh-->
-**引理** (`#∈ω`{.Agda}) 给定自然数 `k`{.Agda}，[数码]{.term-ref #numeral} `# k`{.Agda} 属于 `ω`{.Agda}。证明就是 `#-in-ω`{.Agda}。
-<!--ja-->
-**補題** (`#∈ω`{.Agda}) 自然数 `k`{.Agda} に対し、[数項]{.term-ref #numeral} `# k`{.Agda} は `ω`{.Agda} に属する。証明は `#-in-ω`{.Agda} である。
-<!--/-->
-
-```agda
-#∈ω : (k : ℕ) → (# k) ∈ᵗ ω
-#∈ω = #-in-ω
-```
-
-<!--en-->
 **Lemma** (`numeral-mem`{.Agda}) For every natural number `k`{.Agda}, every member `y`{.Agda} of `# k`{.Agda} belongs to `ω`{.Agda}.
 <!--zh-->
 **引理** (`numeral-mem`{.Agda}) 给定自然数 `k`{.Agda}，`# k`{.Agda} 的每个元素 `y`{.Agda} 都属于 `ω`{.Agda}。
@@ -635,11 +597,11 @@ numeral-mem 0       y y∈ = ⊥₀-rec (∅-empty y y∈)
 ```
 
 <!--en-->
-A member `y`{.Agda} of `# (suc k)`{.Agda} belongs to `# k`{.Agda} or equals `# k`{.Agda}, by `∈sucV→`{.Agda} in the sense of the sheaf existential. The goal `y ∈ᵗ ω`{.Agda} is null, so `rec♯`{.Agda} lets us split the two cases with `⊎-rec`{.Agda}. In the first case the induction hypothesis applies. In the second, `#∈ω k`{.Agda}, transported along the path, gives the goal.
+A member `y`{.Agda} of `# (suc k)`{.Agda} belongs to `# k`{.Agda} or equals `# k`{.Agda}, by `∈sucV→`{.Agda} in the sense of the sheaf existential. The goal `y ∈ᵗ ω`{.Agda} is null, so `rec♯`{.Agda} lets us split the two cases with `⊎-rec`{.Agda}. In the first case the induction hypothesis applies. In the second, the membership `#∈ω k`{.Agda} of `# k`{.Agda} in `ω`{.Agda}, proved with the construction of `ω`{.Agda}, transported along the path, gives the goal.
 <!--zh-->
-由 `∈sucV→`{.Agda}，在层化存在量化的意义下，`# (suc k)`{.Agda} 的元素 `y`{.Agda} 属于 `# k`{.Agda} 或等于 `# k`{.Agda}。目标 `y ∈ᵗ ω`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 允许我们用 `⊎-rec`{.Agda} 分两种情形。第一种情形用归纳假设。第二种情形，把 `#∈ω k`{.Agda} 沿路径传输，就得到目标。
+由 `∈sucV→`{.Agda}，在层化存在量化的意义下，`# (suc k)`{.Agda} 的元素 `y`{.Agda} 属于 `# k`{.Agda} 或等于 `# k`{.Agda}。目标 `y ∈ᵗ ω`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 允许我们用 `⊎-rec`{.Agda} 分两种情形。第一种情形用归纳假设。第二种情形，把构造 `ω`{.Agda} 时证明的成员关系 `#∈ω k`{.Agda} (`# k`{.Agda} 属于 `ω`{.Agda}) 沿路径传输，就得到目标。
 <!--ja-->
-`∈sucV→`{.Agda} により、層化存在量化の意味で、`# (suc k)`{.Agda} の要素 `y`{.Agda} は `# k`{.Agda} に属するか `# k`{.Agda} に等しい。ゴール `y ∈ᵗ ω`{.Agda} は零化命題なので、`rec♯`{.Agda} により `⊎-rec`{.Agda} で二つの場合に分けられる。第一の場合は帰納法の仮定を使う。第二の場合は、`#∈ω k`{.Agda} をパスに沿って輸送するとゴールが得られる。
+`∈sucV→`{.Agda} により、層化存在量化の意味で、`# (suc k)`{.Agda} の要素 `y`{.Agda} は `# k`{.Agda} に属するか `# k`{.Agda} に等しい。ゴール `y ∈ᵗ ω`{.Agda} は零化命題なので、`rec♯`{.Agda} により `⊎-rec`{.Agda} で二つの場合に分けられる。第一の場合は帰納法の仮定を使う。第二の場合は、`ω`{.Agda} の構成とともに示した帰属 `#∈ω k`{.Agda} (`# k`{.Agda} は `ω`{.Agda} に属する) をパスに沿って輸送するとゴールが得られる。
 <!--/-->
 
 ```agda
@@ -709,18 +671,30 @@ Let `y∈x`{.Agda} and `x∈ω`{.Agda} be given. By `ω→`{.Agda}, `x`{.Agda} i
 
 By `#mono`{.Agda}, a smaller [numeral]{.term-ref #numeral} belongs to a larger one. Does the converse hold: if `# a`{.Agda} belongs to `# b`{.Agda}, must `a`{.Agda} be less than `b`{.Agda}? We first describe the members of a [numeral]{.term-ref #numeral}, then answer the question.
 
-**Lemma** (`∈#-elim`{.Agda}) For a natural number `n`{.Agda}, a member `z`{.Agda} of `# n`{.Agda} is, in the sense of the sheaf existential, a [numeral]{.term-ref #numeral} `# m`{.Agda} with `m < n`{.Agda}.
+Both steps compare [numerals]{.term-ref #numeral} through the order of their indices. For this we import the strict order `_<_`{.Agda} of the natural numbers, the step `≤-suc`{.Agda}, which turns `m < n`{.Agda} into `m < suc n`{.Agda}, and the trichotomy `_≟_`{.Agda}, whose result type `Trichotomy`{.Agda} has the three constructors `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}.
 <!--zh-->
 ## [数码]{.term-ref #numeral}之间的成员关系
 
 由 `#mono`{.Agda}，较小的[数码]{.term-ref #numeral}属于较大的[数码]{.term-ref #numeral}。反过来是否成立：若 `# a`{.Agda} 属于 `# b`{.Agda}，`a`{.Agda} 是否一定小于 `b`{.Agda}？我们先刻画[数码]{.term-ref #numeral}的元素，再回答这个问题。
 
-**引理** (`∈#-elim`{.Agda}) 给定自然数 `n`{.Agda}，在层化存在量化的意义下，`# n`{.Agda} 的元素 `z`{.Agda} 是满足 `m < n`{.Agda} 的[数码]{.term-ref #numeral} `# m`{.Agda}。
+这两步都借助序号的次序来比较[数码]{.term-ref #numeral}。为此我们导入自然数的严格序 `_<_`{.Agda}、把 `m < n`{.Agda} 变为 `m < suc n`{.Agda} 的一步 `≤-suc`{.Agda}，以及三分律 `_≟_`{.Agda}；它的结果类型 `Trichotomy`{.Agda} 有三个构造子 `lt`{.Agda}、`eq`{.Agda} 与 `gt`{.Agda}。
 <!--ja-->
 ## [数項]{.term-ref #numeral}の間の帰属関係
 
 `#mono`{.Agda} により、小さい[数項]{.term-ref #numeral}は大きい[数項]{.term-ref #numeral}に属する。逆は成り立つだろうか。すなわち、`# a`{.Agda} が `# b`{.Agda} に属するなら、`a`{.Agda} は `b`{.Agda} より小さいだろうか。まず[数項]{.term-ref #numeral}の要素を記述し、それからこの問いに答える。
 
+どちらの段階でも、[数項]{.term-ref #numeral}を添字の順序によって比べる。そのために、自然数の狭義の順序 `_<_`{.Agda}、`m < n`{.Agda} を `m < suc n`{.Agda} に変える一歩 `≤-suc`{.Agda}、そして三分律 `_≟_`{.Agda} を導入する。三分律の結果の型 `Trichotomy`{.Agda} は三つの構成子 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} をもつ。
+<!--/-->
+
+```agda
+open import Cubical.Data.Nat.Order using ( _<_; ≤-suc; _≟_; lt; eq; gt; Trichotomy )
+```
+
+<!--en-->
+**Lemma** (`∈#-elim`{.Agda}) For a natural number `n`{.Agda}, a member `z`{.Agda} of `# n`{.Agda} is, in the sense of the sheaf existential, a [numeral]{.term-ref #numeral} `# m`{.Agda} with `m < n`{.Agda}.
+<!--zh-->
+**引理** (`∈#-elim`{.Agda}) 给定自然数 `n`{.Agda}，在层化存在量化的意义下，`# n`{.Agda} 的元素 `z`{.Agda} 是满足 `m < n`{.Agda} 的[数码]{.term-ref #numeral} `# m`{.Agda}。
+<!--ja-->
 **補題** (`∈#-elim`{.Agda}) 自然数 `n`{.Agda} に対し、層化存在量化の意味で、`# n`{.Agda} の要素 `z`{.Agda} は `m < n`{.Agda} を満たす[数項]{.term-ref #numeral} `# m`{.Agda} である。
 <!--/-->
 

@@ -5,7 +5,7 @@
 <!--en-->
 # Injecting an infinite constructible stage into its index
 <!--zh-->
-# 把无穷可构造层单射到其指标
+# 把无穷可构造层单射到其索引
 <!--ja-->
 # 無限構成可能段階をその添字へ単射する
 <!--/-->
@@ -34,9 +34,9 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; con; _∈̇_; _∧̇_ )
 open import FOL.Manipulation.Renaming using ( renameFo; module Sat )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; isSheafV♯; nullPath )
-open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; self∈sucV )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; ω; sucV; self∈sucV; #∈ω )
 open import V.Collapse {ℓ} Ω♯r using ( isExt )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω; suc-ord )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; suc-ord )
 open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈; ordL )

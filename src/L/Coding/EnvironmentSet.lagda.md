@@ -36,7 +36,7 @@ open import FOL.Syntax using ( Formula; var; con; _≐_; _∧̇_; ∃̇_ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality; PathΩ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
-open import V.Coding {ℓ} Ω♯r using ( pr; #-inj′; #mono; pr-inj )
+open import V.Coding {ℓ} Ω♯r using ( pr; #-inj; #mono; pr-inj )
 open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; boundingOrd; ∈#-elim )
 open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; Lset; Lset-mono; _⊨̃_ )
@@ -57,7 +57,7 @@ To quantify over environments inside the constructible universe, as separation d
 <!--zh-->
 ## 作为小族的环境
 
-要像分离公理那样在可构造宇宙内部对环境量化，给定可构造集合 `B`{.Agda} 之上某个长度的全体环境之集，本身必须是这个宇宙的一个元素。所用的路线只需已有的公理。长度为 `n`{.Agda} 的、取值于 `B`{.Agda} 的环境，由 `n`{.Agda} 个位置上各取 `B`{.Agda} 的一个呈现指标所决定，所以这些环境由一个小类型索引。每个环境的图都是可构造集合，因此所有的图都落在同一[层]{.term-ref #stage}之下；用环境图的描述去分离这一[层]{.term-ref #stage}，留下的恰是这些环境。
+要像分离公理那样在可构造宇宙内部对环境量化，给定可构造集合 `B`{.Agda} 之上某个长度的全体环境之集，本身必须是这个宇宙的一个元素。所用的路线只需已有的公理。长度为 `n`{.Agda} 的、取值于 `B`{.Agda} 的环境，由 `n`{.Agda} 个位置上各取 `B`{.Agda} 的一个呈现索引所决定，所以这些环境由一个小类型索引。每个环境的图都是可构造集合，因此所有的图都落在同一[层]{.term-ref #stage}之下；用环境图的描述去分离这一[层]{.term-ref #stage}，留下的恰是这些环境。
 <!--ja-->
 ## 小さい族としての環境
 
@@ -186,11 +186,11 @@ Fix a constructible set `B`{.Agda}. Its elements are presented by an index type:
 <!--zh-->
 ## 作为模型元素的单个环境
 
-固定可构造集合 `B`{.Agda}。它的元素由一个指标类型呈现：`⟪ B .fst ⟫`{.Agda} 的每个指标 `m`{.Agda} 命名元素 `⟪ B .fst ⟫↪ m`{.Agda}，而 `B`{.Agda} 的每个元素都这样产生。下面的一切都围绕 `B`{.Agda}。
+固定可构造集合 `B`{.Agda}。它的元素由一个索引类型呈现：`⟪ B .fst ⟫`{.Agda} 的每个索引 `m`{.Agda} 命名元素 `⟪ B .fst ⟫↪ m`{.Agda}，而 `B`{.Agda} 的每个元素都这样产生。下面的一切都围绕 `B`{.Agda}。
 <!--ja-->
 ## モデルの要素としての一つの環境
 
-構成可能集合 `B`{.Agda} を固定する。その要素は添字の型で提示される。`⟪ B .fst ⟫`{.Agda} の各添字 `m`{.Agda} が要素 `⟪ B .fst ⟫↪ m`{.Agda} を名指し、`B`{.Agda} のどの要素もこのようにして得られる。以下はすべて `B`{.Agda} についてである。
+構成可能集合 `B`{.Agda} を固定する。その要素は添字型で提示される。`⟪ B .fst ⟫`{.Agda} の各添字 `m`{.Agda} が要素 `⟪ B .fst ⟫↪ m`{.Agda} を名指し、`B`{.Agda} のどの要素もこのようにして得られる。以下はすべて `B`{.Agda} についてである。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -204,7 +204,7 @@ module _ (B : S) where
 <!--en-->
 **Construction** (`ix`{.Agda}) The element of `S`{.Agda} named by an index `m`{.Agda}. It is constructible because it is an element of the constructible set `B`{.Agda}, and constructible sets are transitive.
 <!--zh-->
-**构造** (`ix`{.Agda}) 指标 `m`{.Agda} 所命名的 `S`{.Agda} 的元素。它可构造，因为它是可构造集合 `B`{.Agda} 的元素，而可构造集合是传递的。
+**构造** (`ix`{.Agda}) 索引 `m`{.Agda} 所命名的 `S`{.Agda} 的元素。它可构造，因为它是可构造集合 `B`{.Agda} 的元素，而可构造集合是传递的。
 <!--ja-->
 **構成** (`ix`{.Agda}) 添字 `m`{.Agda} が名指す `S`{.Agda} の要素。それは構成可能集合 `B`{.Agda} の要素であり、構成可能集合は推移的なので、構成可能である。
 <!--/-->
@@ -219,7 +219,7 @@ module _ (B : S) where
 <!--en-->
 **Definition** (`Ix`{.Agda}) An environment of length `n`{.Agda} over `B`{.Agda} is a function from the positions `Fin n`{.Agda} to the indices of `B`{.Agda}. This type lives in `Type ℓ`{.Agda}, so it is small.
 <!--zh-->
-**定义** (`Ix`{.Agda}) 取值于 `B`{.Agda}、长度为 `n`{.Agda} 的环境，是从位置 `Fin n`{.Agda} 到 `B`{.Agda} 的指标的函数。这个类型位于 `Type ℓ`{.Agda}，所以是小类型。
+**定义** (`Ix`{.Agda}) 取值于 `B`{.Agda}、长度为 `n`{.Agda} 的环境，是从位置 `Fin n`{.Agda} 到 `B`{.Agda} 的索引的函数。这个类型位于 `Type ℓ`{.Agda}，所以是小类型。
 <!--ja-->
 **定義** (`Ix`{.Agda}) `B`{.Agda} 上の長さ `n`{.Agda} の環境は、位置 `Fin n`{.Agda} から `B`{.Agda} の添字への関数である。この型は `Type ℓ`{.Agda} にあるので小さい。
 <!--/-->
@@ -469,7 +469,7 @@ Let `g`{.Agda} be an environment of length `n`{.Agda} over `B`{.Agda}. By `envSe
 <!--en-->
 **Construction** (`val∈`{.Agda}) The value `ix (g i)`{.Agda} at each position lies in `B`{.Agda}, because it is named by an index of `B`{.Agda}.
 <!--zh-->
-**构造** (`val∈`{.Agda}) 每个位置处的取值 `ix (g i)`{.Agda} 都在 `B`{.Agda} 中，因为它由 `B`{.Agda} 的一个指标命名。
+**构造** (`val∈`{.Agda}) 每个位置处的取值 `ix (g i)`{.Agda} 都在 `B`{.Agda} 中，因为它由 `B`{.Agda} 的一个索引命名。
 <!--ja-->
 **構成** (`val∈`{.Agda}) 各位置での値 `ix (g i)`{.Agda} は、`B`{.Agda} の添字で名指されるので、`B`{.Agda} に属する。
 <!--/-->
@@ -541,17 +541,17 @@ Single-valuedness: suppose the pairs `(x , y)`{.Agda} and `(x , y')`{.Agda} both
 ```
 
 <!--en-->
-The path from `y`{.Agda} to `y'`{.Agda} has three steps. First, `y`{.Agda} is the value at `i`{.Agda}, by the second component of `pr-inj`{.Agda}. Next, the first components are the numerals of `i`{.Agda} and `j`{.Agda}, which are both `x`{.Agda}, so `i`{.Agda} equals `j`{.Agda} by `#-inj′`{.Agda} and `inj-toℕ`{.Agda}, and the values at `i`{.Agda} and `j`{.Agda} agree. Last, the value at `j`{.Agda} is `y'`{.Agda}.
+The path from `y`{.Agda} to `y'`{.Agda} has three steps. First, `y`{.Agda} is the value at `i`{.Agda}, by the second component of `pr-inj`{.Agda}. Next, the first components are the numerals of `i`{.Agda} and `j`{.Agda}, which are both `x`{.Agda}, so `i`{.Agda} equals `j`{.Agda} by `#-inj`{.Agda} and `inj-toℕ`{.Agda}, and the values at `i`{.Agda} and `j`{.Agda} agree. Last, the value at `j`{.Agda} is `y'`{.Agda}.
 <!--zh-->
-从 `y`{.Agda} 到 `y'`{.Agda} 的路径分三步。首先，由 `pr-inj`{.Agda} 的第二分量，`y`{.Agda} 是位置 `i`{.Agda} 处的值。其次，两个第一分量是 `i`{.Agda} 与 `j`{.Agda} 的数码，它们都等于 `x`{.Agda}，所以由 `#-inj′`{.Agda} 与 `inj-toℕ`{.Agda} 得 `i`{.Agda} 等于 `j`{.Agda}，两处的值一致。最后，位置 `j`{.Agda} 处的值是 `y'`{.Agda}。
+从 `y`{.Agda} 到 `y'`{.Agda} 的路径分三步。首先，由 `pr-inj`{.Agda} 的第二分量，`y`{.Agda} 是位置 `i`{.Agda} 处的值。其次，两个第一分量是 `i`{.Agda} 与 `j`{.Agda} 的数码，它们都等于 `x`{.Agda}，所以由 `#-inj`{.Agda} 与 `inj-toℕ`{.Agda} 得 `i`{.Agda} 等于 `j`{.Agda}，两处的值一致。最后，位置 `j`{.Agda} 处的值是 `y'`{.Agda}。
 <!--ja-->
-`y`{.Agda} から `y'`{.Agda} へのパスは三段からなる。まず `pr-inj`{.Agda} の第二成分により、`y`{.Agda} は位置 `i`{.Agda} の値である。次に、第一成分は `i`{.Agda} と `j`{.Agda} の数項でどちらも `x`{.Agda} に等しいから、`#-inj′`{.Agda} と `inj-toℕ`{.Agda} により `i`{.Agda} は `j`{.Agda} に等しく、二つの位置の値は一致する。最後に、位置 `j`{.Agda} の値は `y'`{.Agda} である。
+`y`{.Agda} から `y'`{.Agda} へのパスは三段からなる。まず `pr-inj`{.Agda} の第二成分により、`y`{.Agda} は位置 `i`{.Agda} の値である。次に、第一成分は `i`{.Agda} と `j`{.Agda} の数項でどちらも `x`{.Agda} に等しいから、`#-inj`{.Agda} と `inj-toℕ`{.Agda} により `i`{.Agda} は `j`{.Agda} に等しく、二つの位置の値は一致する。最後に、位置 `j`{.Agda} の値は `y'`{.Agda} である。
 <!--/-->
 
 ```agda
             (λ tj → sym (pr-inj (ti .snd) .snd)
                ∙ cong (λ k → (ix (g k)) .fst)
-                   (inj-toℕ (#-inj′ (pr-inj (ti .snd) .fst ∙ sym (pr-inj (tj .snd) .fst))))
+                   (inj-toℕ (#-inj (pr-inj (ti .snd) .fst ∙ sym (pr-inj (tj .snd) .fst))))
                ∙ pr-inj (tj .snd) .snd)
 ```
 
@@ -862,7 +862,7 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 <!--en-->
 **Lemma** (`fib`{.Agda}) The value of the entry at `i`{.Agda} is named by an index of `B`{.Agda}. It belongs to `B`{.Agda} by the values conjunct `valuesInAt-out`{.Agda} and the equation `qb`{.Agda}, and `∈-asFiber`{.Agda} presents an element of `B`{.Agda} as the image of an index.
 <!--zh-->
-**引理** (`fib`{.Agda}) 位置 `i`{.Agda} 处条目的取值由 `B`{.Agda} 的一个指标命名。由取值合取项 `valuesInAt-out`{.Agda} 和等式 `qb`{.Agda}，它属于 `B`{.Agda}；而 `∈-asFiber`{.Agda} 把 `B`{.Agda} 的一个元素呈现为某个指标的像。
+**引理** (`fib`{.Agda}) 位置 `i`{.Agda} 处条目的取值由 `B`{.Agda} 的一个索引命名。由取值合取项 `valuesInAt-out`{.Agda} 和等式 `qb`{.Agda}，它属于 `B`{.Agda}；而 `∈-asFiber`{.Agda} 把 `B`{.Agda} 的一个元素呈现为某个索引的像。
 <!--ja-->
 **補題** (`fib`{.Agda}) 位置 `i`{.Agda} の項目の値は、`B`{.Agda} の添字で名指される。値の連言肢 `valuesInAt-out`{.Agda} と等式 `qb`{.Agda} により、それは `B`{.Agda} に属し、`∈-asFiber`{.Agda} が `B`{.Agda} の要素を添字の像として提示する。
 <!--/-->
@@ -878,7 +878,7 @@ Conversely, let `e`{.Agda} be a set that satisfies the four conjuncts of `envOve
 <!--en-->
 **Definition** (`g`{.Agda}) The recovered environment assigns to each position the index named by `fib`{.Agda}.
 <!--zh-->
-**定义** (`g`{.Agda}) 恢复出的环境，对每个位置指派由 `fib`{.Agda} 给出的指标。
+**定义** (`g`{.Agda}) 恢复出的环境，对每个位置指派由 `fib`{.Agda} 给出的索引。
 <!--ja-->
 **定義** (`g`{.Agda}) 復元した環境は、各位置に `fib`{.Agda} が与える添字を割り当てる。
 <!--/-->

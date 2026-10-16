@@ -38,9 +38,9 @@ open import FOL.Manipulation.ConstantMapping using ( embed )
 open import FOL.Manipulation.Relabelling using ( embed-⊨; mapΔ₀ )
 import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; trunc; sep; ∈-induction; extensionality )
-open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; sucV; ω )
+open import V.Constructions {ℓ} Ω♯r using ( ∅; ∅-empty; #_; sucV; ω; #∈ω )
 open import V.Coding {ℓ} Ω♯r using ( pr )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord )
 open import L.Constructible {ℓ} Ω♯r using
   ( 𝒮̃ʟ; isL; Lset; Lset-in; Lset-out; Lset-mono; 𝒟ₒ; _⊨̃_; abs₀ )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( LsetS; Lset-suc )

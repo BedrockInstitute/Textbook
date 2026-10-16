@@ -36,8 +36,8 @@ open import FOL.Syntax
 open import FOL.Manipulation.Renaming using ( renameFo; skip; module Sat )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; recPath )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
-open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→ )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω; ∈#-elim; boundingOrd )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; self∈sucV; pair←; ⋃←; ⋃→; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ∈#-elim; boundingOrd )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL-trans; Lset; Lset-mono; L≡; _⊨̃_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( finSet; finSet-in; finSet-out; module FinOf )
@@ -832,7 +832,7 @@ Every entry belongs to the stage `Lset entryBound`{.Agda}: it belongs to the sta
     zeroC : Zero (Fn n)
     zeroC v h = recPath (v .fst) (a .fst)
 
-      (λ { (k , (_ , (ex , ev))) → ev ∙ cong (λ j → (it j) .fst) (sym (#-inj 0 k ex)) })
+      (λ { (k , (_ , (ex , ev))) → ev ∙ cong (λ j → (it j) .fst) (sym (#-inj {0} {k} ex)) })
       (Fn-pair n (nn 0) v h)
 ```
 
@@ -896,7 +896,7 @@ The number `k'`{.Agda} is `suc k`{.Agda}. The equations `x' = # k'`{.Agda}, `s`{
           where
 
           k'≡ : k' ≡ suc k
-          k'≡ = #-inj k' (suc k) (sym ex' ∙ s ∙ cong sucV ex)
+          k'≡ = #-inj {k'} {suc k} (sym ex' ∙ s ∙ cong sucV ex)
 ```
 
 <!--en-->

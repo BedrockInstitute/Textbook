@@ -37,7 +37,7 @@ import FOL.Semantics
 open import V.Hierarchy {ℓ} using ( V♯; sett; _∈_; 𝒮̃ᵥ; extensionality; Path♯; nullPath )
 open import V.Constructions {ℓ} Ω♯r
   using ( ⁅_,_⁆; ⁅_⁆s; ∅; ∅-empty; sucV; ∈sucV→; ∈sucV-inl; self∈sucV; #_ )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import L.Coding.PairFormulas {ℓ} Ω♯r
   using ( prAt; prAt-adequate; prChar-fwd; prChar-bwd
         ; ∈pair-introL; ∈pair-introR )
@@ -92,7 +92,7 @@ open Sem.At V♯ id using ( _⊨_; ⟦_⟧ )
 <!--zh-->
 **定义** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} 的图，是以有序对 `pr (# (toℕ i)) (g i)`{.Agda} 为成员的集合，每个 `i : Fin n`{.Agda} 对应一个。它由 `sett`{.Agda} 以下标类型 `Fin n`{.Agda} 构造，下标类型已提升到[层级]{.term-ref #hierarchy}所在的宇宙等级。
 <!--ja-->
-**定義** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} のグラフは、各 `i : Fin n`{.Agda} に対する対 `pr (# (toℕ i)) (g i)`{.Agda} を成員とする集合である。これは添字の型 `Fin n`{.Agda} から `sett`{.Agda} で作られ、添字の型は階層の宇宙レベルに持ち上げられている。
+**定義** (`env`{.Agda}) `g : Fin n → V♯`{.Agda} のグラフは、各 `i : Fin n`{.Agda} に対する対 `pr (# (toℕ i)) (g i)`{.Agda} を成員とする集合である。これは添字型 `Fin n`{.Agda} から `sett`{.Agda} で作られ、添字型は階層の宇宙レベルに持ち上げられている。
 <!--/-->
 
 ```agda
@@ -137,15 +137,15 @@ lookup-spec {n} g i v = Ω♯⁺≡ fwd bwd
 ```
 
 <!--en-->
-The injectivity `pr-inj`{.Agda} of the pair splits the equation of pairs into an equation of [numerals]{.term-ref #numeral} and an equation of values. The [numerals]{.term-ref #numeral} give equal positions by `#-inj′`{.Agda} and `inj-toℕ`{.Agda}, so the value `g (lower lj)`{.Agda} is `g i`{.Agda}, and it equals `v`{.Agda} by the second equation.
+The injectivity `pr-inj`{.Agda} of the pair splits the equation of pairs into an equation of [numerals]{.term-ref #numeral} and an equation of values. The [numerals]{.term-ref #numeral} give equal positions by `#-inj`{.Agda} and `inj-toℕ`{.Agda}, so the value `g (lower lj)`{.Agda} is `g i`{.Agda}, and it equals `v`{.Agda} by the second equation.
 <!--zh-->
-有序对的单射性 `pr-inj`{.Agda} 把有序对的等式拆成[数码]{.term-ref #numeral}的等式和取值的等式。[数码]{.term-ref #numeral}的等式经 `#-inj′`{.Agda} 与 `inj-toℕ`{.Agda} 给出位置相等，所以取值 `g (lower lj)`{.Agda} 就是 `g i`{.Agda}，并由第二个等式等于 `v`{.Agda}。
+有序对的单射性 `pr-inj`{.Agda} 把有序对的等式拆成[数码]{.term-ref #numeral}的等式和取值的等式。[数码]{.term-ref #numeral}的等式经 `#-inj`{.Agda} 与 `inj-toℕ`{.Agda} 给出位置相等，所以取值 `g (lower lj)`{.Agda} 就是 `g i`{.Agda}，并由第二个等式等于 `v`{.Agda}。
 <!--ja-->
-対の単射性 `pr-inj`{.Agda} は、対の等式を[数項]{.term-ref #numeral}の等式と値の等式に分ける。[数項]{.term-ref #numeral}の等式から `#-inj′`{.Agda} と `inj-toℕ`{.Agda} により位置が等しいことが分かり、したがって値 `g (lower lj)`{.Agda} は `g i`{.Agda} であり、第二の等式により `v`{.Agda} に等しい。
+対の単射性 `pr-inj`{.Agda} は、対の等式を[数項]{.term-ref #numeral}の等式と値の等式に分ける。[数項]{.term-ref #numeral}の等式から `#-inj`{.Agda} と `inj-toℕ`{.Agda} により位置が等しいことが分かり、したがって値 `g (lower lj)`{.Agda} は `g i`{.Agda} であり、第二の等式により `v`{.Agda} に等しい。
 <!--/-->
 
 ```agda
-  step lj e = sym (ps .snd) ∙ cong g (inj-toℕ (#-inj′ (ps .fst)))
+  step lj e = sym (ps .snd) ∙ cong g (inj-toℕ (#-inj (ps .fst)))
     where
     ps : (# (toℕ (lower lj)) ≡ # (toℕ i)) × (g (lower lj) ≡ v)
     ps = pr-inj e

@@ -35,7 +35,7 @@ open import FOL.Syntax
   using ( Formula )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ )
 open import V.Constructions {ℓ} Ω♯r using ( #_ )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ; prʟ-fst )
@@ -433,16 +433,16 @@ The existential is `ent-slot`{.Agda} applied to the membership `h`{.Agda} of the
 ```
 
 <!--en-->
-**Proof** The equation of keys, converted by `prʟ-fst`{.Agda} into an equation of pairs `q`{.Agda}, is split by `pr-inj`{.Agda}. Its first component identifies the numerals of the arities, which gives `n ≡ m`{.Agda} by `numeralL-fst`{.Agda} and `#-inj′`{.Agda}, and its second component is the equation of codes. The lemma `cross`{.Agda} finishes.
+**Proof** The equation of keys, converted by `prʟ-fst`{.Agda} into an equation of pairs `q`{.Agda}, is split by `pr-inj`{.Agda}. Its first component identifies the numerals of the arities, which gives `n ≡ m`{.Agda} by `numeralL-fst`{.Agda} and `#-inj`{.Agda}, and its second component is the equation of codes. The lemma `cross`{.Agda} finishes.
 <!--zh-->
-**证明** 键的等式经 `prʟ-fst`{.Agda} 换成对的等式 `q`{.Agda}，再由 `pr-inj`{.Agda} 拆开。它的第一分量等同两个元数的数码，由 `numeralL-fst`{.Agda} 与 `#-inj′`{.Agda} 得到 `n ≡ m`{.Agda}；第二分量是码的等式。最后由引理 `cross`{.Agda} 即得。
+**证明** 键的等式经 `prʟ-fst`{.Agda} 换成对的等式 `q`{.Agda}，再由 `pr-inj`{.Agda} 拆开。它的第一分量等同两个元数的数码，由 `numeralL-fst`{.Agda} 与 `#-inj`{.Agda} 得到 `n ≡ m`{.Agda}；第二分量是码的等式。最后由引理 `cross`{.Agda} 即得。
 <!--ja-->
-**証明** 鍵の等式は `prʟ-fst`{.Agda} によって対の等式 `q`{.Agda} に変えられ、`pr-inj`{.Agda} で分解される。その第一成分はアリティの数項を同一視し、`numeralL-fst`{.Agda} と `#-inj′`{.Agda} により `n ≡ m`{.Agda} を与え、第二成分は符号の等式である。補題 `cross`{.Agda} で終わる。
+**証明** 鍵の等式は `prʟ-fst`{.Agda} によって対の等式 `q`{.Agda} に変えられ、`pr-inj`{.Agda} で分解される。その第一成分はアリティの数項を同一視し、`numeralL-fst`{.Agda} と `#-inj`{.Agda} により `n ≡ m`{.Agda} を与え、第二成分は符号の等式である。補題 `cross`{.Agda} で終わる。
 <!--/-->
 
 ```agda
   key-determines {n} {m} ψ χ e = cross ψ χ
-    (#-inj′ (sym (numeralL-fst n) ∙ pr-inj q .fst ∙ numeralL-fst m))
+    (#-inj (sym (numeralL-fst n) ∙ pr-inj q .fst ∙ numeralL-fst m))
     (pr-inj q .snd)
     where
 ```
@@ -583,14 +583,14 @@ Splitting the code of `ψ`{.Agda} as a tag and a payload by `LCode.shape ψ`{.Ag
 ```
 
 <!--en-->
-The first component of `inner`{.Agda} identifies the numeral of the tag of `ψ`{.Agda} with `# k`{.Agda}, and `#-inj′`{.Agda} turns it into the equation `tag≡`{.Agda} of the tags.
+The first component of `inner`{.Agda} identifies the numeral of the tag of `ψ`{.Agda} with `# k`{.Agda}, and `#-inj`{.Agda} turns it into the equation `tag≡`{.Agda} of the tags.
 <!--zh-->
-`inner`{.Agda} 的第一分量把 `ψ`{.Agda} 的标签的数码等同于 `# k`{.Agda}，`#-inj′`{.Agda} 再把它变成标签的等式 `tag≡`{.Agda}。
+`inner`{.Agda} 的第一分量把 `ψ`{.Agda} 的标签的数码等同于 `# k`{.Agda}，`#-inj`{.Agda} 再把它变成标签的等式 `tag≡`{.Agda}。
 <!--ja-->
-`inner`{.Agda} の第一成分が `ψ`{.Agda} のタグの数項を `# k`{.Agda} と同一視し、`#-inj′`{.Agda} がそれをタグの等式 `tag≡`{.Agda} に変える。
+`inner`{.Agda} の第一成分が `ψ`{.Agda} のタグの数項を `# k`{.Agda} と同一視し、`#-inj`{.Agda} がそれをタグの等式 `tag≡`{.Agda} に変える。
 <!--/-->
 
 ```agda
   tag≡ : LCode.tagOf ψ ≡ k
-  tag≡ = #-inj′ (sym (numeralL-fst (LCode.tagOf ψ)) ∙ pr-inj inner .fst)
+  tag≡ = #-inj (sym (numeralL-fst (LCode.tagOf ψ)) ∙ pr-inj inner .fst)
 ```

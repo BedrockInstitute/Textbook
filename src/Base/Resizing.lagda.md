@@ -86,19 +86,19 @@ The preceding chapter answered the first question with `bit`{.Agda} and `bit♯`
 
 A small copy (`hasSize`{.Agda}) measures the size of one proposition. The universes of propositions studied below are types one level above their members, and we ask whether such a type, as a whole, has a copy at the level of its members.
 
-**Definition** (`isEssSmall`{.Agda}) For a type `A : Type (ℓ-suc ℓ)`{.Agda}, the type `isEssSmall A`{.Agda} pairs a type `X : Type ℓ`{.Agda} with an equivalence `X ≃ A`{.Agda}. When it has an element, `A`{.Agda} is called **essentially small**.
+**Definition** (`isEssSmall`{.Agda}) For a type `A : Type (ℓ-suc ℓ)`{.Agda}, the type `isEssSmall A`{.Agda} pairs a type `X : Type ℓ`{.Agda} with an equivalence `X ≃ A`{.Agda}. When it has an element, `A`{.Agda} is called [essentially small]{.term-intro #essentially-small}.
 <!--zh-->
 ## 本质上小的类型
 
 小副本 (`hasSize`{.Agda}) 度量单个命题的尺寸。下面研究的命题宇宙都是比其成员高一级的类型；我们要问，这样的类型作为整体，能否在其成员的等级上有副本。
 
-**定义** (`isEssSmall`{.Agda}) 给定类型 `A : Type (ℓ-suc ℓ)`{.Agda}，类型 `isEssSmall A`{.Agda} 由类型 `X : Type ℓ`{.Agda} 与等价 `X ≃ A`{.Agda} 配对而成。它有元素时，称 `A`{.Agda} 是**本质上小的**。
+**定义** (`isEssSmall`{.Agda}) 给定类型 `A : Type (ℓ-suc ℓ)`{.Agda}，类型 `isEssSmall A`{.Agda} 由类型 `X : Type ℓ`{.Agda} 与等价 `X ≃ A`{.Agda} 配对而成。它有元素时，称 `A`{.Agda} 是[本质上小的]{.term-intro #essentially-small}。
 <!--ja-->
 ## 本質的に小さな型
 
 小さな複製 (`hasSize`{.Agda}) は一つの命題の大きさを測る。以下で調べる命題の宇宙は、どれもその成員より一つ上のレベルの型である。そのような型が全体として、成員のレベルに複製をもつかどうかを問う。
 
-**定義** (`isEssSmall`{.Agda}) 型 `A : Type (ℓ-suc ℓ)`{.Agda} に対し、型 `isEssSmall A`{.Agda} は型 `X : Type ℓ`{.Agda} と同値 `X ≃ A`{.Agda} の対からなる。これが元をもつとき、`A`{.Agda} を**本質的に小さな**型と呼ぶ。
+**定義** (`isEssSmall`{.Agda}) 型 `A : Type (ℓ-suc ℓ)`{.Agda} に対し、型 `isEssSmall A`{.Agda} は型 `X : Type ℓ`{.Agda} と同値 `X ≃ A`{.Agda} の対からなる。これが元をもつとき、`A`{.Agda} を[本質的に小さな]{.term-intro #essentially-small}型と呼ぶ。
 <!--/-->
 
 ```agda

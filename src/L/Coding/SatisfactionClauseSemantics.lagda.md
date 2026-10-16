@@ -36,7 +36,7 @@ open import FOL.Syntax using
   ( Formula; Term; var; con; _∈̇_; _∧̇_; _∨̇_; _⇒̇_; ⊤̇; ⊥̇; ∃̇_; ∀̇_; ∃̇∈; ∀̇∈ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; PathΩ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′ )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Coding.Environment {ℓ} Ω♯r using ( env; lookup-spec )
 open import L.Coding.EnvironmentSet {ℓ} ds Ω♯r using ( envSet )
@@ -2362,7 +2362,7 @@ The bounded quantifier and the atoms read terms through their codes, so we first
 ```agda
     term-out (con d) ρ z v qz = recΩ (PathΩ (v .fst) ((value (con d) ρ) .fst))
       (λ { (inl e) → sym (pr-inj e .snd)
-         ; (inr (i , e , _)) → ⊥₀-rec (znots (#-inj′ {0} {1} (pr-inj e .fst))) })
+         ; (inr (i , e , _)) → ⊥₀-rec (znots (#-inj {0} {1} (pr-inj e .fst))) })
 ```
 
 <!--en-->
@@ -2375,7 +2375,7 @@ For a variable `i`{.Agda}, the code is the pair of the tag 1 and the numeral of 
 
 ```agda
     term-out (var i) ρ z v qz = recΩ (PathΩ (v .fst) ((value (var i) ρ) .fst))
-      (λ { (inl e) → ⊥₀-rec (snotz (#-inj′ {1} {0} (pr-inj e .fst)))
+      (λ { (inl e) → ⊥₀-rec (snotz (#-inj {1} {0} (pr-inj e .fst)))
          ; (inr (j , e , hp)) → subst ⟨_⟩♯ (lookup-spec (Semantic.values W ρ) i (v .fst))
              (subst2 (λ a E → pr a (v .fst) ∈ᵗ E) (sym (pr-inj e .snd)) qz hp) })
 ```

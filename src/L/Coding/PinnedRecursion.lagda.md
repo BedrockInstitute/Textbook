@@ -38,7 +38,7 @@ open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp )
 open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫ )
 open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; module VCode )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; _⊨̃_ )
 open import L.Axioms.Numerals {ℓ} Ω♯r using ( numeralL; numeralL-fst )
 open import L.Coding.Model {ℓ} Ω♯r using ( module LCode; prʟ-fst; codeBridge )
@@ -247,11 +247,11 @@ Tag 9 is the bounded existential quantifier `∃̇∈ t a`{.Agda}, with the same
 ```
 
 <!--en-->
-**Lemma** (`at`{.Agda}) Equal pairs of tag and payload have the same matches: a match at tag `j`{.Agda} and payload `r`{.Agda} is a match at tag `k`{.Agda} and payload `r'`{.Agda} whenever `pr (# j) r ≡ pr (# k) r'`{.Agda}. Injectivity of the pair `pr`{.Agda} splits this equality into an equality of numerals and an equality of payloads, injectivity of numerals `#-inj′`{.Agda} turns the first into an equality of tags, and `subst2`{.Agda} transports the match along both. The lemma is private to the module.
+**Lemma** (`at`{.Agda}) Equal pairs of tag and payload have the same matches: a match at tag `j`{.Agda} and payload `r`{.Agda} is a match at tag `k`{.Agda} and payload `r'`{.Agda} whenever `pr (# j) r ≡ pr (# k) r'`{.Agda}. Injectivity of the pair `pr`{.Agda} splits this equality into an equality of numerals and an equality of payloads, injectivity of numerals `#-inj`{.Agda} turns the first into an equality of tags, and `subst2`{.Agda} transports the match along both. The lemma is private to the module.
 <!--zh-->
-**引理** (`at`{.Agda}) 标签与载荷的有序对相等，则匹配相同：只要 `pr (# j) r ≡ pr (# k) r'`{.Agda}，标签 `j`{.Agda}、载荷 `r`{.Agda} 处的匹配就是标签 `k`{.Agda}、载荷 `r'`{.Agda} 处的匹配。有序对 `pr`{.Agda} 的单射性把这个等式拆成数码的等式与载荷的等式，数码的单射性 `#-inj′`{.Agda} 把前者变成标签的等式，`subst2`{.Agda} 再沿两者传输匹配。该引理在模块内是私有的。
+**引理** (`at`{.Agda}) 标签与载荷的有序对相等，则匹配相同：只要 `pr (# j) r ≡ pr (# k) r'`{.Agda}，标签 `j`{.Agda}、载荷 `r`{.Agda} 处的匹配就是标签 `k`{.Agda}、载荷 `r'`{.Agda} 处的匹配。有序对 `pr`{.Agda} 的单射性把这个等式拆成数码的等式与载荷的等式，数码的单射性 `#-inj`{.Agda} 把前者变成标签的等式，`subst2`{.Agda} 再沿两者传输匹配。该引理在模块内是私有的。
 <!--ja-->
-**補題** (`at`{.Agda}) タグとペイロードの順序対が等しければ一致も同じである。`pr (# j) r ≡ pr (# k) r'`{.Agda} であれば、タグ `j`{.Agda}、ペイロード `r`{.Agda} での一致は、タグ `k`{.Agda}、ペイロード `r'`{.Agda} での一致である。順序対 `pr`{.Agda} の単射性がこの等式を数項の等式とペイロードの等式に分け、数項の単射性 `#-inj′`{.Agda} が数項の等式をタグの等式に変え、`subst2`{.Agda} が両方に沿って一致を輸送する。この補題はモジュール内で非公開である。
+**補題** (`at`{.Agda}) タグとペイロードの順序対が等しければ一致も同じである。`pr (# j) r ≡ pr (# k) r'`{.Agda} であれば、タグ `j`{.Agda}、ペイロード `r`{.Agda} での一致は、タグ `k`{.Agda}、ペイロード `r'`{.Agda} での一致である。順序対 `pr`{.Agda} の単射性がこの等式を数項の等式とペイロードの等式に分け、数項の単射性 `#-inj`{.Agda} が数項の等式をタグの等式に変え、`subst2`{.Agda} が両方に沿って一致を輸送する。この補題はモジュール内で非公開である。
 <!--/-->
 
 
@@ -260,7 +260,7 @@ Tag 9 is the bounded existential quantifier `∃̇∈ t a`{.Agda}, with the same
     at : ∀ {n} (ψ : Formula Ab n) (j k : ℕ) (r : V♯)
        → MatchN j ψ r → (r' : V♯) → pr (# j) r ≡ pr (# k) r' → MatchN k ψ r'
     at ψ j k r mj r' e =
-      subst2 (λ i x → MatchN i ψ x) (#-inj′ (pr-inj e .fst)) (pr-inj e .snd) mj
+      subst2 (λ i x → MatchN i ψ x) (#-inj (pr-inj e .fst)) (pr-inj e .snd) mj
 ```
 
 <!--en-->
@@ -325,11 +325,11 @@ The bounded existential quantifier has canonical tag 9, with the term and the bo
 ```
 
 <!--en-->
-**Proof** Membership in `AllCodes W`{.Agda} gives, by `AllCodes-out`{.Agda}, an arity `n₁`{.Agda}, a formula `ψ₁`{.Agda} of that arity and an equality `e₁`{.Agda} of `c`{.Agda} with the key of `ψ₁`{.Agda}. Comparing `e₁`{.Agda} with the hypothesis `e`{.Agda} and using `pr-inj`{.Agda} gives equal numerals, hence `n₁ ≡ n`{.Agda} by `#-inj′`{.Agda}, and equal payloads, `cd ψ₁ ≡ z`{.Agda}. The formula `ψ₁`{.Agda} is then transported to arity `n`{.Agda}, and `cd-subst`{.Agda} says that this transport does not change its code.
+**Proof** Membership in `AllCodes W`{.Agda} gives, by `AllCodes-out`{.Agda}, an arity `n₁`{.Agda}, a formula `ψ₁`{.Agda} of that arity and an equality `e₁`{.Agda} of `c`{.Agda} with the key of `ψ₁`{.Agda}. Comparing `e₁`{.Agda} with the hypothesis `e`{.Agda} and using `pr-inj`{.Agda} gives equal numerals, hence `n₁ ≡ n`{.Agda} by `#-inj`{.Agda}, and equal payloads, `cd ψ₁ ≡ z`{.Agda}. The formula `ψ₁`{.Agda} is then transported to arity `n`{.Agda}, and `cd-subst`{.Agda} says that this transport does not change its code.
 <!--zh-->
-**证明** 由 `AllCodes-out`{.Agda}，`AllCodes W`{.Agda} 中的成员关系给出元数 `n₁`{.Agda}、该元数的公式 `ψ₁`{.Agda}，以及 `c`{.Agda} 与 `ψ₁`{.Agda} 的键之间的等式 `e₁`{.Agda}。把 `e₁`{.Agda} 与假设 `e`{.Agda} 比较，并用 `pr-inj`{.Agda}，得到数码相等，因而由 `#-inj′`{.Agda} 得 `n₁ ≡ n`{.Agda}；又得到载荷相等，即 `cd ψ₁ ≡ z`{.Agda}。随后把 `ψ₁`{.Agda} 传输到元数 `n`{.Agda}，而 `cd-subst`{.Agda} 说这一传输不改变它的码。
+**证明** 由 `AllCodes-out`{.Agda}，`AllCodes W`{.Agda} 中的成员关系给出元数 `n₁`{.Agda}、该元数的公式 `ψ₁`{.Agda}，以及 `c`{.Agda} 与 `ψ₁`{.Agda} 的键之间的等式 `e₁`{.Agda}。把 `e₁`{.Agda} 与假设 `e`{.Agda} 比较，并用 `pr-inj`{.Agda}，得到数码相等，因而由 `#-inj`{.Agda} 得 `n₁ ≡ n`{.Agda}；又得到载荷相等，即 `cd ψ₁ ≡ z`{.Agda}。随后把 `ψ₁`{.Agda} 传输到元数 `n`{.Agda}，而 `cd-subst`{.Agda} 说这一传输不改变它的码。
 <!--ja-->
-**証明** `AllCodes-out`{.Agda} により、`AllCodes W`{.Agda} への所属からアリティ `n₁`{.Agda}、そのアリティの論理式 `ψ₁`{.Agda}、そして `c`{.Agda} と `ψ₁`{.Agda} の鍵の等式 `e₁`{.Agda} が得られる。`e₁`{.Agda} を仮定 `e`{.Agda} と比べて `pr-inj`{.Agda} を用いると、数項が等しいので `#-inj′`{.Agda} により `n₁ ≡ n`{.Agda} が、ペイロードが等しいので `cd ψ₁ ≡ z`{.Agda} が得られる。続いて `ψ₁`{.Agda} をアリティ `n`{.Agda} へ輸送し、`cd-subst`{.Agda} がこの輸送で符号が変わらないことを述べる。
+**証明** `AllCodes-out`{.Agda} により、`AllCodes W`{.Agda} への所属からアリティ `n₁`{.Agda}、そのアリティの論理式 `ψ₁`{.Agda}、そして `c`{.Agda} と `ψ₁`{.Agda} の鍵の等式 `e₁`{.Agda} が得られる。`e₁`{.Agda} を仮定 `e`{.Agda} と比べて `pr-inj`{.Agda} を用いると、数項が等しいので `#-inj`{.Agda} により `n₁ ≡ n`{.Agda} が、ペイロードが等しいので `cd ψ₁ ≡ z`{.Agda} が得られる。続いて `ψ₁`{.Agda} をアリティ `n`{.Agda} へ輸送し、`cd-subst`{.Agda} がこの輸送で符号が変わらないことを述べる。
 <!--/-->
 
 
@@ -337,7 +337,7 @@ The bounded existential quantifier has canonical tag 9, with the term and the bo
   decodeAll c c∈ n z e = map♯
     (λ { (n₁ , ψ₁ , e₁) →
       let pq = pr-inj (sym e₁ ∙ e)
-          nq = #-inj′ (pq .fst)
+          nq = #-inj (pq .fst)
       in subst (Formula Ab) nq ψ₁ , (sym (pq .snd) ∙ sym (cd-subst nq ψ₁)) })
 ```
 
@@ -2136,16 +2136,16 @@ The module `SlotHolds`{.Agda} places the table and the slot of a formula `ψ0`{.
 ```
 
 <!--en-->
-The numerals give `n₁ ≡ n`{.Agda} by `#-inj′`{.Agda}, the formula is transported to arity `n`{.Agda}, and `cd-subst`{.Agda} shows that its code is still `z`{.Agda}. The sheaf existential is `slotAb ψ0`{.Agda} applied to `c`{.Agda}, which belongs to the slot of `ψ0`{.Agda} by `qC`{.Agda}.
+The numerals give `n₁ ≡ n`{.Agda} by `#-inj`{.Agda}, the formula is transported to arity `n`{.Agda}, and `cd-subst`{.Agda} shows that its code is still `z`{.Agda}. The sheaf existential is `slotAb ψ0`{.Agda} applied to `c`{.Agda}, which belongs to the slot of `ψ0`{.Agda} by `qC`{.Agda}.
 <!--zh-->
-数码给出 `n₁ ≡ n`{.Agda} (由 `#-inj′`{.Agda})，公式被传输到元数 `n`{.Agda}，而 `cd-subst`{.Agda} 说明它的码仍是 `z`{.Agda}。层化存在量化是 `slotAb ψ0`{.Agda} 作用于 `c`{.Agda}，而 `c`{.Agda} 由 `qC`{.Agda} 属于 `ψ0`{.Agda} 的槽位。
+数码给出 `n₁ ≡ n`{.Agda} (由 `#-inj`{.Agda})，公式被传输到元数 `n`{.Agda}，而 `cd-subst`{.Agda} 说明它的码仍是 `z`{.Agda}。层化存在量化是 `slotAb ψ0`{.Agda} 作用于 `c`{.Agda}，而 `c`{.Agda} 由 `qC`{.Agda} 属于 `ψ0`{.Agda} 的槽位。
 <!--ja-->
-数項から `#-inj′`{.Agda} により `n₁ ≡ n`{.Agda} が得られ、論理式はアリティ `n`{.Agda} へ輸送され、`cd-subst`{.Agda} がその符号が依然として `z`{.Agda} であることを示す。層化存在量化は、`slotAb ψ0`{.Agda} を `c`{.Agda} に適用したものであり、`c`{.Agda} は `qC`{.Agda} により `ψ0`{.Agda} のスロットに属する。
+数項から `#-inj`{.Agda} により `n₁ ≡ n`{.Agda} が得られ、論理式はアリティ `n`{.Agda} へ輸送され、`cd-subst`{.Agda} がその符号が依然として `z`{.Agda} であることを示す。層化存在量化は、`slotAb ψ0`{.Agda} を `c`{.Agda} に適用したものであり、`c`{.Agda} は `qC`{.Agda} により `ψ0`{.Agda} のスロットに属する。
 <!--/-->
 
 
 ```agda
-              nq = #-inj′ (pq .fst)
+              nq = #-inj (pq .fst)
           in subst (Formula Ab) nq ψ₁ , (sym (pq .snd) ∙ sym (cd-subst nq ψ₁)) })
         (slotAb ψ0 (c .fst) (subst (λ u → c .fst ∈ᵗ u) qC c∈))
 ```

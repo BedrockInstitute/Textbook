@@ -330,7 +330,7 @@ introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["universe levels", "universe-level"]
 recap_en = "The size index `ℓ`{.Agda} of a type universe `Type ℓ`{.Agda}; it is distinct from a homotopy level and from a [stage]{.term-ref #stage} of the constructible hierarchy."
-recap_zh = "类型宇宙 `Type ℓ`{.Agda} 的大小指标 `ℓ`{.Agda}；它不同于同伦等级，也不同于可构造层级中的一[层]{.term-ref #stage}。"
+recap_zh = "类型宇宙 `Type ℓ`{.Agda} 的大小索引 `ℓ`{.Agda}；它不同于同伦等级，也不同于可构造层级中的一[层]{.term-ref #stage}。"
 recap_ja = "型宇宙 `Type ℓ`{.Agda} の大きさを表す添字 `ℓ`{.Agda}。ホモトピーレベルや構成可能階層の一つの[段階]{.term-ref #stage}とは異なる。"
 notes = "The size index of Type; owner ruling 2026-09-11. Keep distinct from homotopy level and from a layer L_α of the constructible hierarchy. Owner ruling 2026-10-08: zh 宇宙层级 is renamed 宇宙等级 so that 层 keeps one meaning (sheaf) and 层级 is reserved for hierarchies (累积层级, 可构造层级, Lévy 层谱); 宇宙层级 is an avoid item, and a bare 层级 meaning a universe level (层级 ℓ, 位于层级, 同一层级) becomes 等级. Bare 层级 is not avoided because hierarchies keep it. 同伦等级 is unchanged and open for the owner. English and Japanese are unchanged."
 
@@ -1691,14 +1691,30 @@ category = "Set theory"
 en = "transitive set"
 zh = "传递集"
 ja = "推移的集合"
-notes = "matches the transitive class entry; isTransV"
+id = "transitive-set"
+audience = "reader"
+introduced_in = "V.Ordinal"
+matching = "explicit"
+forms_en = ["transitive sets"]
+recap_en = "A set every member of whose members is again a member of it, `isTransV A`{.Agda}: membership never leads out of the set."
+recap_zh = "元素的元素仍是自身元素的集合，即 `isTransV A`{.Agda}：沿成员关系不会走出这个集合。"
+recap_ja = "要素の要素がまたその要素である集合、すなわち `isTransV A`{.Agda}。帰属関係をたどってもその集合の外に出ない。"
+notes = "explicit: used in chapters that do not import V.Ordinal (V.Collapse, L.Definability). matches the transitive class entry; isTransV"
 
 [[term]]
 category = "Set theory"
 en = "ordinal"
 zh = "序数"
 ja = "順序数"
-notes = "IsOrd: a transitive set whose members are all transitive (von Neumann)"
+id = "ordinal"
+audience = "reader"
+introduced_in = "V.Ordinal"
+matching = "explicit"
+forms_en = ["ordinals"]
+recap_en = "A transitive set whose members are all transitive sets, `IsOrd A`{.Agda}, in von Neumann's sense."
+recap_zh = "元素都是传递集的传递集，即 von Neumann 意义下的 `IsOrd A`{.Agda}。"
+recap_ja = "要素がすべて推移的集合であるような推移的集合。von Neumann の意味での `IsOrd A`{.Agda} である。"
+notes = "explicit: zh 序数 also occurs inside 次序数据, and chapters before V.Ordinal in the import DAG use the word. IsOrd: a transitive set whose members are all transitive (von Neumann)"
 
 [[term]]
 category = "Set theory"
@@ -3017,8 +3033,16 @@ category = "Logic"
 en = "least witness"
 zh = "最小见证"
 ja = "最小の証人"
+id = "least-witness"
+audience = "reader"
+introduced_in = "V.Description"
+matching = "explicit"
+forms_en = ["least witnesses"]
+recap_en = "An element that satisfies a predicate and lies below every other element satisfying it in a fixed order; for ordinals the order is membership."
+recap_zh = "满足某个谓词、并在给定的序中位于其他每个满足者之下的元素；对序数而言，这个序就是成员关系。"
+recap_ja = "述語を満たし、与えられた順序で、それを満たす他のどの元よりも下にある元。順序数については、その順序は帰属関係である。"
 avoid = ["zh:极小见证"]
-notes = "Composed: the least element satisfying a predicate, for a well-order (L.WellOrder.Base, L.Choice.FiniteStageOrders). zh 极小 is minimal; F1 rewrote 极小见证 / 极小元 where English says least (D12, 2026-10-11)."
+notes = "explicit: L.WellOrder.Base uses it for any strict well-order without importing V.Description. Composed: the least element satisfying a predicate, for a well-order (L.WellOrder.Base, L.Choice.FiniteStageOrders). zh 极小 is minimal; F1 rewrote 极小见证 / 极小元 where English says least (D12, 2026-10-11)."
 
 [[term]]
 category = "Set theory"
@@ -3084,3 +3108,78 @@ recap_en = "A measure assigned to the elements of a well-founded relation that s
 recap_zh = "为良基关系中的元素指定、沿该关系严格递增的度量；对成员关系而言，它就是集合 `x`{.Agda} 的序数 `rank x`{.Agda}，即其各元素之秩的后继的并。文献中的 L-秩不是[层]{.term-ref #stage}，而是本书的[诞生层]{.term-ref #birth-stage}。"
 recap_ja = "整礎関係の元に割り当てられ、関係に沿って真に増加する尺度。帰属関係については、集合 `x`{.Agda} の順序数 `rank x`{.Agda}、すなわち各要素の階数の後者の和集合である。文献の L-階数は段階ではなく、本書の[誕生段階]{.term-ref #birth-stage}にあたる。"
 notes = "Von Neumann rank (V.Rank), an ordinal assigned to a set. ja 階数 per F10 (2026-10-11), as in ja Wikipedia フォン・ノイマン宇宙 (整礎集合の階数 (rank)) and 構成可能集合 (L-階数 (L-rank)); zh 秩 (zh Wikipedia 叠 (数学), 集合的秩), zh Wikipedia 冯·诺伊曼全集 also writes 階. The L-rank ρ(x) of the literature (Kunen VI 1.7 via Paulson, arXiv:2104.12674: the least α with x ∈ L_{α+1}) is the birth stage birth x p of this book, not the set Lset α; a stage is never called a rank. Explicit matching, because L.Choice.FiniteStageOrders also uses rank for the position count of a table entry. Automatic since 2026-10-11: the table-entry count of L.Choice.FiniteStageOrders, formerly also called rank, is now height (高度 / 高さ); the Japanese 段階数 (number of steps) in L.GCH.FiniteSequenceCoding is excluded."
+
+[[term]]
+category = "Set theory"
+en = "index type"
+zh = "索引类型"
+ja = "添字型"
+id = "index-type"
+audience = "reader"
+introduced_in = "V.Hierarchy"
+matching = "auto"
+forms_en = ["index types"]
+recap_en = "The type `X : Type ℓ`{.Agda} of a presentation `sett X ix`{.Agda}: its elements are the indices, which `ix`{.Agda} sends to the members of the set."
+recap_zh = "呈现 `sett X ix`{.Agda} 中的类型 `X : Type ℓ`{.Agda}；它的元素是索引，`ix`{.Agda} 把它们送到集合的元素。"
+recap_ja = "提示 `sett X ix`{.Agda} の型 `X : Type ℓ`{.Agda}。その元が添字であり、`ix`{.Agda} がそれらを集合の要素へ送る。"
+avoid = ["ja:添字の型"]
+notes = "Owner-accepted proposal 2026-10-16: zh 索引类型 (indices 索引), replacing the drifting 指标 outside the reviewed Base.Prelude; ja 添字型, replacing 添字の型."
+
+[[term]]
+category = "Set theory"
+en = "locally small"
+zh = "局部小的"
+ja = "局所的に小さい"
+id = "locally-small"
+audience = "reader"
+introduced_in = "V.Hierarchy"
+matching = "auto"
+forms_zh = ["局部小"]
+recap_en = "Said of a type whose path types all have small copies; the hierarchy `V♯`{.Agda} is locally small (`locallySmall`{.Agda})."
+recap_zh = "所有路径类型都有小副本的类型；累积层级 `V♯`{.Agda} 是局部小的 (`locallySmall`{.Agda})。"
+recap_ja = "すべてのパス型が小さな複製をもつ型。累積階層 `V♯`{.Agda} は局所的に小さい (`locallySmall`{.Agda})。"
+notes = "As in de Jong–Escardó, On small types in univalent foundations (LMCS 2023)."
+
+[[term]]
+category = "Type theory"
+en = "essentially small"
+zh = "本质上小的"
+ja = "本質的に小さい"
+id = "essentially-small"
+audience = "reader"
+introduced_in = "Base.Resizing"
+matching = "explicit"
+forms_zh = ["本质上小"]
+forms_ja = ["本質的に小さな"]
+recap_en = "Said of a type at level `ℓ-suc ℓ`{.Agda} that is equivalent to a type at level `ℓ`{.Agda}, `isEssSmall A`{.Agda}."
+recap_zh = "等级 `ℓ-suc ℓ`{.Agda} 上与某个等级 `ℓ`{.Agda} 的类型等价的类型，即 `isEssSmall A`{.Agda}。"
+recap_ja = "レベル `ℓ-suc ℓ`{.Agda} の型で、レベル `ℓ`{.Agda} のある型と同値なもの。`isEssSmall A`{.Agda} である。"
+notes = "explicit: the section heading names it before the definition. As in de Jong–Escardó, On small types in univalent foundations (LMCS 2023)."
+
+[[term]]
+category = "Set theory"
+en = "characteristic function"
+zh = "特征函数"
+ja = "特性関数"
+id = "characteristic-function"
+audience = "reader"
+introduced_in = "V.Presentation"
+matching = "auto"
+forms_en = ["characteristic functions"]
+recap_en = "For a member `w`{.Agda} of a presented set, the function `χ w`{.Agda} that sends each index to the code of the truth value saying that the element it names is bisimilar to `w`{.Agda}."
+recap_zh = "对呈现集合的元素 `w`{.Agda}，函数 `χ w`{.Agda} 把每个索引送到真值的编码，这个真值说的是该索引所命名的元素与 `w`{.Agda} 互模拟。"
+recap_ja = "提示された集合の要素 `w`{.Agda} に対し、各添字を、それが名指す元が `w`{.Agda} と双模倣的であるという真理値の符号へ送る関数 `χ w`{.Agda}。"
+
+[[term]]
+category = "Type theory"
+en = "stable identity"
+zh = "稳定的相等"
+ja = "安定な相等"
+id = "stable-identity"
+audience = "reader"
+introduced_in = "Base.InternalClassical"
+matching = "explicit"
+recap_en = "A type has stable identity, `Stable≡ X`{.Agda}, when each of its path types satisfies double-negation elimination: two elements that are not unequal are equal."
+recap_zh = "一个类型有稳定的相等 (`Stable≡ X`{.Agda})，是指它的每个路径类型都满足双重否定消除：不是不相等的两个元素相等。"
+recap_ja = "型が安定な相等をもつ (`Stable≡ X`{.Agda}) とは、そのどのパス型も二重否定除去を満たすことである。等しくないことはない二つの元は等しい。"
+notes = "explicit: zh 稳定的相等 / ja 安定な相等 also occur for the stable equality relation of the stable reading (V.Description), a different notion."

@@ -127,7 +127,7 @@ module Collapse (X : S) where
 <!--zh-->
 **定义** (`Fiber`{.Agda}) `x`{.Agda} 中属于 `X`{.Agda} 的那些元素需要一个索引类型。`x`{.Agda} 的典范呈现 `⟪ x ⟫`{.Agda} 是由 Ω♯ 降级提供的小类型，而 `⟪ x ⟫↪`{.Agda} 为每个索引命名[层级]{.term-ref #hierarchy}的一个元素。类型 `Fiber x`{.Agda} 收集这样的索引 `m`{.Agda}：它所命名的元素 `⟪ x ⟫↪ m`{.Agda} 按成员关系的小形式 `_∈ₛ_`{.Agda} 属于 `X`{.Agda}。该形式是等级 `ℓ`{.Agda} 的命题，所以 `Fiber x`{.Agda} 位于 `Type ℓ`{.Agda}，由它呈现的集合是 `V♯`{.Agda} 中合法的集合。
 <!--ja-->
-**定義** (`Fiber`{.Agda}) `x`{.Agda} の要素のうち `X`{.Agda} に属するものには、添字の型が要る。`x`{.Agda} の正準な提示 `⟪ x ⟫`{.Agda} は Ω♯ リサイズが与える小さな型であり、`⟪ x ⟫↪`{.Agda} が各添字に[階層]{.term-ref #hierarchy}の要素を名指す。型 `Fiber x`{.Agda} は、名指される要素 `⟪ x ⟫↪ m`{.Agda} が帰属の小さな形 `_∈ₛ_`{.Agda} で `X`{.Agda} に属するような添字 `m`{.Agda} を集める。この形はレベル `ℓ`{.Agda} の命題なので、`Fiber x`{.Agda} は `Type ℓ`{.Agda} にあり、それが提示する集合は `V♯`{.Agda} の正当な集合である。
+**定義** (`Fiber`{.Agda}) `x`{.Agda} の要素のうち `X`{.Agda} に属するものには、添字型が要る。`x`{.Agda} の正準な提示 `⟪ x ⟫`{.Agda} は Ω♯ リサイズが与える小さな型であり、`⟪ x ⟫↪`{.Agda} が各添字に[階層]{.term-ref #hierarchy}の要素を名指す。型 `Fiber x`{.Agda} は、名指される要素 `⟪ x ⟫↪ m`{.Agda} が帰属の小さな形 `_∈ₛ_`{.Agda} で `X`{.Agda} に属するような添字 `m`{.Agda} を集める。この形はレベル `ℓ`{.Agda} の命題なので、`Fiber x`{.Agda} は `Type ℓ`{.Agda} にあり、それが提示する集合は `V♯`{.Agda} の正当な集合である。
 <!--/-->
 
 ```agda
@@ -221,7 +221,7 @@ The function `mk`{.Agda} repackages the index pair. The witness is the named mem
 <!--zh-->
 **定义** (`πX`{.Agda}) 塌缩在载体上的值域由 `X`{.Agda} 自己的索引类型呈现。集合 `πX`{.Agda} 对每个索引 `m`{.Agda} 有一个值 `π (⟪ X ⟫↪ m)`{.Agda}，所以它的元素就是 `X`{.Agda} 的元素的塌缩。
 <!--ja-->
-**定義** (`πX`{.Agda}) 台の上での崩壊の値域は、`X`{.Agda} 自身の添字の型で提示される。集合 `πX`{.Agda} は各添字 `m`{.Agda} に対して値 `π (⟪ X ⟫↪ m)`{.Agda} をもつので、その要素は `X`{.Agda} の要素の崩壊である。
+**定義** (`πX`{.Agda}) 台の上での崩壊の値域は、`X`{.Agda} 自身の添字型で提示される。集合 `πX`{.Agda} は各添字 `m`{.Agda} に対して値 `π (⟪ X ⟫↪ m)`{.Agda} をもつので、その要素は `X`{.Agda} の要素の崩壊である。
 <!--/-->
 
 ```agda

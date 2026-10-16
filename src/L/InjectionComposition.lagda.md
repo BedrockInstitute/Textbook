@@ -35,9 +35,9 @@ open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula; var; _≐_; _∧̇_; ∃̇_ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sep; trunc; 𝒮̃ᵥ )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj )
-open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ω )
+open import V.Constructions {ℓ} Ω♯r using ( sucV; #_; ω; #∈ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ω-ord; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; ω-ord )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_ )
 import L.Ordinal.SquareLaw {ℓ} Ω♯r as SQ
 open import L.Recursion {ℓ} ds Ω♯r using ( smallDom )
@@ -196,7 +196,7 @@ The first fact about `ω`{.Agda} is that it is closed under successor.
 <!--en-->
 **Construction** (`numeral-into-ω`{.Agda}) The numerals embed into the presentation of `ω`{.Agda}. An index `i`{.Agda} of the presentation of the numeral `# m`{.Agda} names an element of that numeral. The numeral belongs to `ω`{.Agda}, and `ω`{.Agda} is transitive, so the named element belongs to `ω`{.Agda} as well. Its fibre in the presentation of `ω`{.Agda}, given by `∈-asFiber`{.Agda}, returns the index of `⟪ ω ⟫`{.Agda} that presents it.
 <!--zh-->
-**构造** (`numeral-into-ω`{.Agda}) 数码嵌入 `ω`{.Agda} 的呈现。数码 `# m`{.Agda} 的呈现的指标 `i`{.Agda} 命名该数码的一个元素。这个数码属于 `ω`{.Agda}，而 `ω`{.Agda} 是传递的，所以被命名的元素也属于 `ω`{.Agda}。由 `∈-asFiber`{.Agda} 给出的它在 `ω`{.Agda} 的呈现中的纤维，返回呈现它的 `⟪ ω ⟫`{.Agda} 的指标。
+**构造** (`numeral-into-ω`{.Agda}) 数码嵌入 `ω`{.Agda} 的呈现。数码 `# m`{.Agda} 的呈现的索引 `i`{.Agda} 命名该数码的一个元素。这个数码属于 `ω`{.Agda}，而 `ω`{.Agda} 是传递的，所以被命名的元素也属于 `ω`{.Agda}。由 `∈-asFiber`{.Agda} 给出的它在 `ω`{.Agda} 的呈现中的纤维，返回呈现它的 `⟪ ω ⟫`{.Agda} 的索引。
 <!--ja-->
 **構成** (`numeral-into-ω`{.Agda}) 数項は `ω`{.Agda} の提示に埋め込まれる。数項 `# m`{.Agda} の提示の添字 `i`{.Agda} は、その数項の要素を名指す。数項は `ω`{.Agda} に属し、`ω`{.Agda} は推移的なので、名指された要素も `ω`{.Agda} に属する。`∈-asFiber`{.Agda} が与える `ω`{.Agda} の提示におけるそのファイバーは、それを提示する `⟪ ω ⟫`{.Agda} の添字を返す。
 <!--/-->
@@ -209,7 +209,7 @@ numeral-into-ω m i = ∈-asFiber (ω-ord .fst (member (# m) i) (#∈ω m)) .fst
 <!--en-->
 **Lemma** (`numeral-into-ω-inj`{.Agda}) The embedding is injective. Suppose two indices `i₁`{.Agda} and `i₂`{.Agda} of the same numeral have equal images in the presentation of `ω`{.Agda}.
 <!--zh-->
-**引理** (`numeral-into-ω-inj`{.Agda}) 这个嵌入是单射。设同一数码的两个指标 `i₁`{.Agda} 与 `i₂`{.Agda} 在 `ω`{.Agda} 的呈现中的像相等。
+**引理** (`numeral-into-ω-inj`{.Agda}) 这个嵌入是单射。设同一数码的两个索引 `i₁`{.Agda} 与 `i₂`{.Agda} 在 `ω`{.Agda} 的呈现中的像相等。
 <!--ja-->
 **補題** (`numeral-into-ω-inj`{.Agda}) この埋め込みは単射である。同じ数項の二つの添字 `i₁`{.Agda} と `i₂`{.Agda} の `ω`{.Agda} の提示における像が等しいとする。
 <!--/-->
@@ -222,7 +222,7 @@ numeral-into-ω-inj : (m : ℕ) (i₁ i₂ : ⟪ # m ⟫)
 <!--en-->
 **Proof** The two fibre equations convert the equality of images into an equality of the presented elements inside the numeral. Since the presentation of the numeral is injective, by `↪-inj`{.Agda}, the indices coincide. The only injectivity used on the `ω`{.Agda} side is that of the numeral's own presentation.
 <!--zh-->
-**证明** 两条纤维等式把像的相等转化为数码内部所呈现元素的相等。数码自己的呈现是单射的，由 `↪-inj`{.Agda}，两个指标重合。在 `ω`{.Agda} 一侧用到的唯一单射性，是数码自己的呈现的单射性。
+**证明** 两条纤维等式把像的相等转化为数码内部所呈现元素的相等。数码自己的呈现是单射的，由 `↪-inj`{.Agda}，两个索引重合。在 `ω`{.Agda} 一侧用到的唯一单射性，是数码自己的呈现的单射性。
 <!--ja-->
 **証明** 二つのファイバーの等式が、像の等しさを数項の内部で提示される要素の等しさに変える。数項自身の提示は単射なので、`↪-inj`{.Agda} により添字は一致する。`ω`{.Agda} の側で使う単射性は、数項自身の提示のそれだけである。
 <!--/-->
@@ -355,11 +355,11 @@ A relation between two sets of `L` is a set of coded ordered pairs. The bound en
 <!--zh-->
 ## 作为有界有序对图的关系
 
-`L` 的两个集合之间的关系，是编码有序对的集合。在任何公式出现之前，界先枚举了它的候选有序对：指标类型是定义域的呈现的一个指标与余域的呈现的一个指标之积。下面的模块固定定义域 `D`{.Agda} 与余域 `C`{.Agda}。
+`L` 的两个集合之间的关系，是编码有序对的集合。在任何公式出现之前，界先枚举了它的候选有序对：索引类型是定义域的呈现的一个索引与余域的呈现的一个索引之积。下面的模块固定定义域 `D`{.Agda} 与余域 `C`{.Agda}。
 <!--ja-->
 ## 有界な対のグラフとしての関係
 
-`L` の二つの集合の間の関係は、符号化された順序対の集合である。上界は、論理式が現れる前に候補の対を数え上げる。添字の型は、定義域の提示の添字一つと余域の提示の添字一つの積である。次のモジュールは、定義域 `D`{.Agda} と余域 `C`{.Agda} を固定する。
+`L` の二つの集合の間の関係は、符号化された順序対の集合である。上界は、論理式が現れる前に候補の対を数え上げる。添字型は、定義域の提示の添字一つと余域の提示の添字一つの積である。次のモジュールは、定義域 `D`{.Agda} と余域 `C`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -373,9 +373,9 @@ module PairBound (D C : S) where
 <!--en-->
 **Definition** (`Ix`{.Agda}) The index type of the candidate pairs is the product of the two presentations. It is a type at level `ℓ`{.Agda}, as `smallDom`{.Agda} requires.
 <!--zh-->
-**定义** (`Ix`{.Agda}) 候选有序对的指标类型是两个呈现之积。它是等级 `ℓ`{.Agda} 的类型，正如 `smallDom`{.Agda} 所要求的。
+**定义** (`Ix`{.Agda}) 候选有序对的索引类型是两个呈现之积。它是等级 `ℓ`{.Agda} 的类型，正如 `smallDom`{.Agda} 所要求的。
 <!--ja-->
-**定義** (`Ix`{.Agda}) 候補の対の添字の型は、二つの提示の積である。それはレベル `ℓ`{.Agda} の型であり、`smallDom`{.Agda} が要求するとおりである。
+**定義** (`Ix`{.Agda}) 候補の対の添字型は、二つの提示の積である。それはレベル `ℓ`{.Agda} の型であり、`smallDom`{.Agda} が要求するとおりである。
 <!--/-->
 
 ```agda
@@ -386,7 +386,7 @@ module PairBound (D C : S) where
 <!--en-->
 **Construction** (`toD`{.Agda}) Each index of the presentation of `D`{.Agda} is realized as an element of the carrier: the presented set, which is constructible because it is a member of the constructible set `D`{.Agda}. The certificate is `isL-trans`{.Agda}, applied to the explicit membership.
 <!--zh-->
-**构造** (`toD`{.Agda}) `D`{.Agda} 的呈现的每个指标都被实现为载体的元素：所呈现的集合，它是可构造的，因为它是可构造集合 `D`{.Agda} 的成员。证书由 `isL-trans`{.Agda} 作用于明确的成员关系给出。
+**构造** (`toD`{.Agda}) `D`{.Agda} 的呈现的每个索引都被实现为载体的元素：所呈现的集合，它是可构造的，因为它是可构造集合 `D`{.Agda} 的成员。证书由 `isL-trans`{.Agda} 作用于明确的成员关系给出。
 <!--ja-->
 **構成** (`toD`{.Agda}) `D`{.Agda} の提示の各添字は、台の要素として実現される。それは提示される集合であり、構成可能集合 `D`{.Agda} の要素なので構成可能である。証明書は、明示的な帰属に `isL-trans`{.Agda} を適用して得られる。
 <!--/-->
@@ -400,7 +400,7 @@ module PairBound (D C : S) where
 <!--en-->
 **Construction** (`toC`{.Agda}) The same realization applies to the presentation of `C`{.Agda}. This gives one element of the carrier for each index, on each side.
 <!--zh-->
-**构造** (`toC`{.Agda}) 对 `C`{.Agda} 的呈现作同样的实现。这样，每一侧的每个指标都对应载体的一个元素。
+**构造** (`toC`{.Agda}) 对 `C`{.Agda} 的呈现作同样的实现。这样，每一侧的每个索引都对应载体的一个元素。
 <!--ja-->
 **構成** (`toC`{.Agda}) `C`{.Agda} の提示にも同じ実現を行う。これで、各側の各添字に台の要素が一つずつ対応する。
 <!--/-->
@@ -413,7 +413,7 @@ module PairBound (D C : S) where
 <!--en-->
 **Construction** (`pw`{.Agda}) The family sends each pair of indices to the coded ordered pair of the two realized elements, by the pairing `prʟ`{.Agda} of the model.
 <!--zh-->
-**构造** (`pw`{.Agda}) 这个族把每对指标送到两个被实现元素的编码有序对，用的是模型的配对 `prʟ`{.Agda}。
+**构造** (`pw`{.Agda}) 这个族把每对索引送到两个被实现元素的编码有序对，用的是模型的配对 `prʟ`{.Agda}。
 <!--ja-->
 **構成** (`pw`{.Agda}) この族は、各添字の対を、二つの実現された要素の符号化された順序対へ、モデルの対 `prʟ`{.Agda} によって送る。
 <!--/-->
@@ -451,7 +451,7 @@ The bound is read off the device and from here on used only through membership. 
 <!--en-->
 **Lemma** (`below`{.Agda}) For arbitrary elements `x`{.Agda} of `D`{.Agda} and `z`{.Agda} of `C`{.Agda}, not necessarily given by indices, the coded pair of `x`{.Agda} and `z`{.Agda} still lies in the bound. This is the form in which every later construction touches the bound.
 <!--zh-->
-**引理** (`below`{.Agda}) 对 `D`{.Agda} 的任意元素 `x`{.Agda} 和 `C`{.Agda} 的任意元素 `z`{.Agda}，它们不必由指标给出，`x`{.Agda} 与 `z`{.Agda} 的编码有序对仍属于界。之后的每个构造都以这种形式接触界。
+**引理** (`below`{.Agda}) 对 `D`{.Agda} 的任意元素 `x`{.Agda} 和 `C`{.Agda} 的任意元素 `z`{.Agda}，它们不必由索引给出，`x`{.Agda} 与 `z`{.Agda} 的编码有序对仍属于界。之后的每个构造都以这种形式接触界。
 <!--ja-->
 **補題** (`below`{.Agda}) `D`{.Agda} の任意の要素 `x`{.Agda} と `C`{.Agda} の任意の要素 `z`{.Agda} について、それらが添字で与えられていなくても、`x`{.Agda} と `z`{.Agda} の符号化された順序対は上界に属する。後の構成はすべてこの形で上界に触れる。
 <!--/-->
@@ -463,7 +463,7 @@ The bound is read off the device and from here on used only through membership. 
 <!--en-->
 **Proof** The index of the bound's family is built from the fibres of the two elements, and the coded pair of the realized elements equals the coded pair of `x`{.Agda} and `z`{.Agda}, so membership transports along that equation. We take the fibres first.
 <!--zh-->
-**证明** 界的族的指标由两个元素的纤维构成，两个被实现元素的编码有序对等于 `x`{.Agda} 与 `z`{.Agda} 的编码有序对，所以成员关系沿这个等式传输。我们先取纤维。
+**证明** 界的族的索引由两个元素的纤维构成，两个被实现元素的编码有序对等于 `x`{.Agda} 与 `z`{.Agda} 的编码有序对，所以成员关系沿这个等式传输。我们先取纤维。
 <!--ja-->
 **証明** 上界の族の添字は二つの要素のファイバーから作られ、実現された二つの要素の符号化された順序対は `x`{.Agda} と `z`{.Agda} の符号化された順序対に等しいので、帰属はその等式に沿って輸送される。まずファイバーをとる。
 <!--/-->
@@ -476,7 +476,7 @@ The bound is read off the device and from here on used only through membership. 
 <!--en-->
 Since `D`{.Agda} is presented, the element `x`{.Agda} has a fibre: an index whose presented set is identified with `x`{.Agda}.
 <!--zh-->
-由于 `D`{.Agda} 有呈现，元素 `x`{.Agda} 有一条纤维：一个所呈现的集合与 `x`{.Agda} 相等的指标。
+由于 `D`{.Agda} 有呈现，元素 `x`{.Agda} 有一条纤维：一个所呈现的集合与 `x`{.Agda} 相等的索引。
 <!--ja-->
 `D`{.Agda} は提示をもつので、要素 `x`{.Agda} にはファイバー、すなわち提示される集合が `x`{.Agda} と同一視される添字がある。
 <!--/-->
@@ -502,7 +502,7 @@ The element `z`{.Agda} has a fibre in the presentation of `C`{.Agda} in the same
 <!--en-->
 The two indices form one index of the product.
 <!--zh-->
-这两个指标构成积中的一个指标。
+这两个索引构成积中的一个索引。
 <!--ja-->
 二つの添字は、積の一つの添字をなす。
 <!--/-->
@@ -515,7 +515,7 @@ The two indices form one index of the product.
 <!--en-->
 The family's value at this index is the coded pair of the realized elements. By the computation of the pairing and the two fibre equations, it equals the coded pair of `x`{.Agda} and `z`{.Agda}. Transporting membership along this equation finishes the proof.
 <!--zh-->
-族在这个指标处的值是两个被实现元素的编码有序对。由配对的计算和两条纤维等式，它等于 `x`{.Agda} 与 `z`{.Agda} 的编码有序对。沿这个等式传输成员关系，证明即告完成。
+族在这个索引处的值是两个被实现元素的编码有序对。由配对的计算和两条纤维等式，它等于 `x`{.Agda} 与 `z`{.Agda} 的编码有序对。沿这个等式传输成员关系，证明即告完成。
 <!--ja-->
 この添字での族の値は、実現された二つの要素の符号化された順序対である。対の計算と二つのファイバーの等式により、それは `x`{.Agda} と `z`{.Agda} の符号化された順序対に等しい。この等式に沿って帰属を輸送すれば証明が終わる。
 <!--/-->

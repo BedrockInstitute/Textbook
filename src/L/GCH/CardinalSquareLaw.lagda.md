@@ -40,10 +40,10 @@ open import FOL.Syntax
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; trunc; 𝒮̃ᵥ; foundationV; ∈-irrefl; nullPath; ∈-small )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber; ↪-inj; extract⟪⟫ )
 open import V.Constructions {ℓ} Ω♯r
-  using ( ∅; ∅-empty; ω; sucV; ∈sucV→; ∈sucV-inl; self∈sucV )
+  using ( ∅; ∅-empty; ω; sucV; ∈sucV→; ∈sucV-inl; self∈sucV; #∈ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj )
 open import L.Choice.FirstIntersectionStage {ℓ} Ω♯r using ( ord-suc-inj )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; ω-ord; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; mem-ord; suc-ord; ω-ord )
 open import V.Ordinal.Linear {ℓ} Ω♯r using ( ord-tri )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; isSheafL; nullPathL; L≡; _⊨̃_ )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ordL )
@@ -81,7 +81,7 @@ Let `κ`{.Agda} be an infinite cardinal of `L`. We want a coded injection of the
 设 `κ`{.Agda} 是 `L` 的一个无穷基数。我们要把 `κ`{.Agda} 的元素的有序对所成之集，经编码单射注入 `κ`{.Agda} 自身。经典论证按 Gödel 序排列这些有序对：这条序先比较较大的坐标，再按字典序比较，并且证明这条良序的每个真初始段都小于 `κ`{.Agda}。于是这些有序对的序型至多是 `κ`{.Agda}，塌缩把有序对注入这个序型。这里论证在 `L` 内部进行，分五步。
 
 1. 有序对之集与 Gödel 序借助对象语言的公式，写成 `L` 的集合。
-2. 把内部的序与 `κ`{.Agda} 的指标上的外部 Gödel 序比较；后者已知是良基、传递且满足三分律的。Mostowski 塌缩随后把有序对注入它们的序型。
+2. 把内部的序与 `κ`{.Agda} 的索引上的外部 Gödel 序比较；后者已知是良基、传递且满足三分律的。Mostowski 塌缩随后把有序对注入它们的序型。
 3. 证明两个计数工具：编码单射可读作呈现之间的单射，无穷序数不能注入有限序数。集合之间的编码单射诱导它们的乘积之间的编码单射，而无穷序数的后继可以注入该序数自身。
 4. 对基数沿成员关系归纳，证明每个塌缩值都属于 `κ`{.Agda}。若一个有序对的最大坐标是有限的，塌缩值就是有限的；否则它注入某个更小的无穷序数的平方，归纳假设把这个平方化归为该序数本身，而 `κ`{.Agda} 不能注入自己的成员。
 5. 于是序型包含在 `κ`{.Agda} 中，把这个包含与塌缩复合，就得到平方律。
@@ -139,7 +139,7 @@ The square law concerns the set of ordered pairs of members of `κ`{.Agda}. This
 <!--zh-->
 ## 有序对之集
 
-平方律讨论的是 `κ`{.Agda} 的元素的有序对所成之集。本节在 `L` 中构造这个集合，并证明后面每一步都要用到的两个事实：`κ`{.Agda} 的两个元素的编码有序对属于它，而它的每个元素都是这样的有序对。第二个事实比较微妙：分离只在层化存在量化的意义下说存在某个有序对，而我们要证明，坐标仍然可以由 `κ`{.Agda} 的呈现的实际指标指出。
+平方律讨论的是 `κ`{.Agda} 的元素的有序对所成之集。本节在 `L` 中构造这个集合，并证明后面每一步都要用到的两个事实：`κ`{.Agda} 的两个元素的编码有序对属于它，而它的每个元素都是这样的有序对。第二个事实比较微妙：分离只在层化存在量化的意义下说存在某个有序对，而我们要证明，坐标仍然可以由 `κ`{.Agda} 的呈现的实际索引指出。
 <!--ja-->
 ## 順序対の集合
 
@@ -416,7 +416,7 @@ The remaining sheaf existential, the second component of the first extraction, s
 <!--en-->
 **Lemma** (`prodL-fst`{.Agda}) Every member `e`{.Agda} of the product is the coded pair of the elements named by two indices of the presentation of `K`{.Agda}. The coordinates are indices, so they come with the injectivity of the naming, and no truncation is left.
 <!--zh-->
-**引理** (`prodL-fst`{.Agda}) 乘积的每个元素 `e`{.Agda} 都是 `K`{.Agda} 的呈现的两个指标所命名的元素的编码有序对。坐标是指标，因此带着命名的单射性，不再有任何截断。
+**引理** (`prodL-fst`{.Agda}) 乘积的每个元素 `e`{.Agda} 都是 `K`{.Agda} 的呈现的两个索引所命名的元素的编码有序对。坐标是索引，因此带着命名的单射性，不再有任何截断。
 <!--ja-->
 **補題** (`prodL-fst`{.Agda}) 積の各要素 `e`{.Agda} は、`K`{.Agda} の提示の二つの添字が指す要素の符号化された順序対である。座標は添字なので、命名の単射性を伴い、切り詰めはもう残らない。
 <!--/-->
@@ -431,7 +431,7 @@ opaque
 <!--en-->
 **Proof** The decomposition `decomp`{.Agda} gives two coordinates in `S`{.Agda} that are members of `K`{.Agda}. A member of `K`{.Agda} is named by an index, `∈-asFiber`{.Agda}, so each coordinate is replaced by its index, and the equation for `e`{.Agda} is transported along the two naming equations.
 <!--zh-->
-**证明** 分解 `decomp`{.Agda} 给出 `S`{.Agda} 中两个属于 `K`{.Agda} 的坐标。`K`{.Agda} 的元素由一个指标命名，即 `∈-asFiber`{.Agda}，所以每个坐标都换成它的指标，关于 `e`{.Agda} 的等式沿两条命名等式传输。
+**证明** 分解 `decomp`{.Agda} 给出 `S`{.Agda} 中两个属于 `K`{.Agda} 的坐标。`K`{.Agda} 的元素由一个索引命名，即 `∈-asFiber`{.Agda}，所以每个坐标都换成它的索引，关于 `e`{.Agda} 的等式沿两条命名等式传输。
 <!--ja-->
 **証明** 分解 `decomp`{.Agda} は `K`{.Agda} に属する `S`{.Agda} の二つの座標を与える。`K`{.Agda} の要素は添字で指される (`∈-asFiber`{.Agda})。そこで各座標をその添字に置き換え、`e`{.Agda} についての等式を二つの命名の等式に沿って輸送する。
 <!--/-->
@@ -971,7 +971,7 @@ The set `godel P`{.Agda} is defined for any set `P`{.Agda}. For the square law, 
 <!--zh-->
 ## 从内部的序到外部的序
 
-集合 `godel P`{.Agda} 对任意集合 `P`{.Agda} 都有定义。对平方律来说，`P`{.Agda} 是序数 `κ`{.Agda} 与自身的乘积，而这些有序对带有第二条在 `L` 之外定义的序：来自前面关于序数指标的一章的、`κ`{.Agda} 的指标有序对上的 Gödel 序，已知它是良基、传递且满足三分律的。模块 `Order`{.Agda} 固定 `κ`{.Agda}，在指标有序对的编码上比较这两条序。这个比较并不对称。外部的序直接蕴涵内部的序 (`≺→lt`{.Agda})，而内部的序只在层化存在量化之下给出外部的序 (`lt→≺`{.Agda})，因为 `Lt`{.Agda} 的见证只是被断言存在。
+集合 `godel P`{.Agda} 对任意集合 `P`{.Agda} 都有定义。对平方律来说，`P`{.Agda} 是序数 `κ`{.Agda} 与自身的乘积，而这些有序对带有第二条在 `L` 之外定义的序：来自前面关于序数索引的一章的、`κ`{.Agda} 的索引有序对上的 Gödel 序，已知它是良基、传递且满足三分律的。模块 `Order`{.Agda} 固定 `κ`{.Agda}，在索引有序对的编码上比较这两条序。这个比较并不对称。外部的序直接蕴涵内部的序 (`≺→lt`{.Agda})，而内部的序只在层化存在量化之下给出外部的序 (`lt→≺`{.Agda})，因为 `Lt`{.Agda} 的见证只是被断言存在。
 <!--ja-->
 ## 内部の順序から外部の順序へ
 
@@ -989,9 +989,9 @@ module Order (κ : S) (oκ : IsOrd (κ .fst)) where
 <!--en-->
 The set `K`{.Agda} is the underlying set of `κ`{.Agda}. An index `m`{.Agda} of its presentation names a member `↑ m`{.Agda}, and the index type is the carrier on which the external order lives.
 <!--zh-->
-集合 `K`{.Agda} 是 `κ`{.Agda} 的底层集合。它的呈现的一个指标 `m`{.Agda} 命名一个成员 `↑ m`{.Agda}，外部的序所在的载体就是这个指标类型。
+集合 `K`{.Agda} 是 `κ`{.Agda} 的底层集合。它的呈现的一个索引 `m`{.Agda} 命名一个成员 `↑ m`{.Agda}，外部的序所在的载体就是这个索引类型。
 <!--ja-->
-集合 `K`{.Agda} は `κ`{.Agda} の基礎となる集合である。その提示の添字 `m`{.Agda} は要素 `↑ m`{.Agda} を指し、外部の順序が載っている台はこの添字の型である。
+集合 `K`{.Agda} は `κ`{.Agda} の基礎となる集合である。その提示の添字 `m`{.Agda} は要素 `↑ m`{.Agda} を指し、外部の順序が載っている台はこの添字型である。
 <!--/-->
 
 ```agda
@@ -1005,7 +1005,7 @@ The set `K`{.Agda} is the underlying set of `κ`{.Agda}. An index `m`{.Agda} of 
 <!--en-->
 A member of a constructible set is constructible, so the set named by an index is an element of `S`{.Agda}, which `upK`{.Agda} records.
 <!--zh-->
-可构造集合的成员是可构造的，所以指标所命名的集合是 `S`{.Agda} 的元素，这由 `upK`{.Agda} 记录。
+可构造集合的成员是可构造的，所以索引所命名的集合是 `S`{.Agda} 的元素，这由 `upK`{.Agda} 记录。
 <!--ja-->
 構成可能集合の要素は構成可能なので、添字が指す集合は `S`{.Agda} の要素であり、それを `upK`{.Agda} が記録する。
 <!--/-->
@@ -1018,9 +1018,9 @@ A member of a constructible set is constructible, so the set named by an index i
 <!--en-->
 A pair of indices is a pair of elements of the index type. The module `O`{.Agda} instantiates the development of the external order at the ordinal `κ`{.Agda}.
 <!--zh-->
-指标有序对就是指标类型的元素的序对。模块 `O`{.Agda} 在序数 `κ`{.Agda} 处实例化外部的序的发展。
+索引有序对就是索引类型的元素的序对。模块 `O`{.Agda} 在序数 `κ`{.Agda} 处实例化外部的序的发展。
 <!--ja-->
-添字の順序対は、添字の型の要素の対である。モジュール `O`{.Agda} は、外部の順序の展開を順序数 `κ`{.Agda} で具体化する。
+添字の順序対は、添字型の要素の対である。モジュール `O`{.Agda} は、外部の順序の展開を順序数 `κ`{.Agda} で具体化する。
 <!--/-->
 
 ```agda
@@ -1033,7 +1033,7 @@ A pair of indices is a pair of elements of the index type. The module `O`{.Agda}
 <!--en-->
 Three notions of that development are used here. An index is below another when the set it names is a member of the other (`_≺₁_`{.Agda}). Pairs are ordered by the Gödel order `_≺ₚ_`{.Agda}, which is the external counterpart of `Lt`{.Agda}. Both take values at level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-这里用到该发展的三个概念。若一个指标所命名的集合是另一个指标所命名的集合的成员，就称前者低于后者 (`_≺₁_`{.Agda})。有序对按 Gödel 序 `_≺ₚ_`{.Agda} 排列，它是 `Lt`{.Agda} 的外部对应物。两者的取值都在层级 `ℓ-suc ℓ`{.Agda}。
+这里用到该发展的三个概念。若一个索引所命名的集合是另一个索引所命名的集合的成员，就称前者低于后者 (`_≺₁_`{.Agda})。有序对按 Gödel 序 `_≺ₚ_`{.Agda} 排列，它是 `Lt`{.Agda} 的外部对应物。两者的取值都在层级 `ℓ-suc ℓ`{.Agda}。
 <!--ja-->
 その展開から三つの概念を使う。添字 `m`{.Agda} が指す集合が添字 `n`{.Agda} が指す集合の要素であるとき、`m`{.Agda} は `n`{.Agda} より下にある (`_≺₁_`{.Agda})。順序対は Gödel 順序 `_≺ₚ_`{.Agda} で並べられ、これは `Lt`{.Agda} の外部での対応物である。どちらもレベル `ℓ-suc ℓ`{.Agda} に値をとる。
 <!--/-->
@@ -1049,7 +1049,7 @@ Three notions of that development are used here. An index is below another when 
 <!--en-->
 The larger of two indices is `maxOrd`{.Agda}. It is again taken from the external development, and it is the maximum only because the indices name ordinals.
 <!--zh-->
-两个指标中较大者是 `maxOrd`{.Agda}。它同样取自外部的发展，它之所以是最大值，只是因为这些指标命名的是序数。
+两个索引中较大者是 `maxOrd`{.Agda}。它同样取自外部的发展，它之所以是最大值，只是因为这些索引命名的是序数。
 <!--ja-->
 二つの添字の大きい方は `maxOrd`{.Agda} である。これも外部の展開から取られ、添字が順序数を指すからこそ最大値になる。
 <!--/-->
@@ -1075,7 +1075,7 @@ The named elements are ordinals, being members of the ordinal `κ`{.Agda}. This 
 <!--en-->
 **Lemma** (`max-out`{.Agda}) Let the elements `a`{.Agda} and `b`{.Agda} of `S`{.Agda} name the indices `a'`{.Agda} and `b'`{.Agda}. If `m`{.Agda} satisfies `MaxIs m a b`{.Agda}, then `m`{.Agda} names the index `maxOrd a' b'`{.Agda}.
 <!--zh-->
-**引理** (`max-out`{.Agda}) 设 `S`{.Agda} 的元素 `a`{.Agda} 与 `b`{.Agda} 分别命名指标 `a'`{.Agda} 与 `b'`{.Agda}。若 `m`{.Agda} 满足 `MaxIs m a b`{.Agda}，则 `m`{.Agda} 命名指标 `maxOrd a' b'`{.Agda}。
+**引理** (`max-out`{.Agda}) 设 `S`{.Agda} 的元素 `a`{.Agda} 与 `b`{.Agda} 分别命名索引 `a'`{.Agda} 与 `b'`{.Agda}。若 `m`{.Agda} 满足 `MaxIs m a b`{.Agda}，则 `m`{.Agda} 命名索引 `maxOrd a' b'`{.Agda}。
 <!--ja-->
 **補題** (`max-out`{.Agda}) `S`{.Agda} の要素 `a`{.Agda} と `b`{.Agda} がそれぞれ添字 `a'`{.Agda} と `b'`{.Agda} を指すとする。`m`{.Agda} が `MaxIs m a b`{.Agda} を満たすなら、`m`{.Agda} は添字 `maxOrd a' b'`{.Agda} を指す。
 <!--/-->
@@ -1127,7 +1127,7 @@ In the second case the membership of `a`{.Agda} in `b`{.Agda} is refuted and `m`
 <!--en-->
 **Lemma** (`max-in`{.Agda}) Conversely, the elements named by two indices and by their maximum satisfy `MaxIs`{.Agda}.
 <!--zh-->
-**引理** (`max-in`{.Agda}) 反过来，由两个指标及其最大值所命名的元素满足 `MaxIs`{.Agda}。
+**引理** (`max-in`{.Agda}) 反过来，由两个索引及其最大值所命名的元素满足 `MaxIs`{.Agda}。
 <!--ja-->
 **補題** (`max-in`{.Agda}) 逆に、二つの添字とその最大値が指す要素は `MaxIs`{.Agda} を満たす。
 <!--/-->
@@ -1154,7 +1154,7 @@ In the second case the membership of `a`{.Agda} in `b`{.Agda} is refuted and `m`
 <!--en-->
 **Definition** (`code`{.Agda}) The code of a pair of indices is the coded pair of the two sets they name. The comparison below relates the order `Lt`{.Agda} on codes to the order `_≺ₚ_`{.Agda} on pairs of indices.
 <!--zh-->
-**定义** (`code`{.Agda}) 指标有序对的编码，是它们所命名的两个集合的编码有序对。下面的比较把编码上的序 `Lt`{.Agda} 与指标有序对上的序 `_≺ₚ_`{.Agda} 联系起来。
+**定义** (`code`{.Agda}) 索引有序对的编码，是它们所命名的两个集合的编码有序对。下面的比较把编码上的序 `Lt`{.Agda} 与索引有序对上的序 `_≺ₚ_`{.Agda} 联系起来。
 <!--ja-->
 **定義** (`code`{.Agda}) 添字の順序対の符号は、それらが指す二つの集合の符号化された順序対である。以下の比較は、符号の上の順序 `Lt`{.Agda} と添字の順序対の上の順序 `_≺ₚ_`{.Agda} を結びつける。
 <!--/-->
@@ -1167,7 +1167,7 @@ In the second case the membership of `a`{.Agda} in `b`{.Agda} is refuted and `m`
 <!--en-->
 **Lemma** (`lt→≺`{.Agda}) If `Lt`{.Agda} holds between the codes of two pairs of indices, then the pairs are related by `_≺ₚ_`{.Agda}, in the sense of a sheaf existential.
 <!--zh-->
-**引理** (`lt→≺`{.Agda}) 若两个指标有序对的编码之间满足 `Lt`{.Agda}，则这两个有序对满足 `_≺ₚ_`{.Agda}，处于层化存在量化之下。
+**引理** (`lt→≺`{.Agda}) 若两个索引有序对的编码之间满足 `Lt`{.Agda}，则这两个有序对满足 `_≺ₚ_`{.Agda}，处于层化存在量化之下。
 <!--ja-->
 **補題** (`lt→≺`{.Agda}) 二つの添字の順序対の符号の間に `Lt`{.Agda} が成り立つなら、その二つの順序対は `_≺ₚ_`{.Agda} で関係づけられる。ただし、それは層化存在量化の下でのことである。
 <!--/-->
@@ -1207,7 +1207,7 @@ The order datum `OrdIs`{.Agda} is a sheaf existential as well, and the goal is s
 <!--en-->
 The coding equations determine the witnesses. Since `p`{.Agda} is the code of `(a' , b')`{.Agda} and also the coded pair of `a`{.Agda} and `b`{.Agda}, the injectivity of the coded pair (`pr-inj`{.Agda}) shows that `a`{.Agda} and `b`{.Agda} name the indices `a'`{.Agda} and `b'`{.Agda}.
 <!--zh-->
-编码等式决定了各个见证。因为 `p`{.Agda} 既是 `(a' , b')`{.Agda} 的编码，又是 `a`{.Agda} 与 `b`{.Agda} 的编码有序对，编码有序对的单射性 (`pr-inj`{.Agda}) 说明 `a`{.Agda} 与 `b`{.Agda} 命名指标 `a'`{.Agda} 与 `b'`{.Agda}。
+编码等式决定了各个见证。因为 `p`{.Agda} 既是 `(a' , b')`{.Agda} 的编码，又是 `a`{.Agda} 与 `b`{.Agda} 的编码有序对，编码有序对的单射性 (`pr-inj`{.Agda}) 说明 `a`{.Agda} 与 `b`{.Agda} 命名索引 `a'`{.Agda} 与 `b'`{.Agda}。
 <!--ja-->
 符号化の等式が証人を定める。`p`{.Agda} は `(a' , b')`{.Agda} の符号であり、同時に `a`{.Agda} と `b`{.Agda} の符号化された順序対でもあるので、符号化された順序対の単射性 (`pr-inj`{.Agda}) により、`a`{.Agda} と `b`{.Agda} は添字 `a'`{.Agda} と `b'`{.Agda} を指す。
 <!--/-->
@@ -1237,7 +1237,7 @@ The same argument for `q`{.Agda} shows that `c`{.Agda} and `d`{.Agda} name `c'`{
 <!--en-->
 The maxima follow from `max-out`{.Agda}: `m`{.Agda} names the larger of `a'`{.Agda} and `b'`{.Agda}, and `n`{.Agda} names the larger of `c'`{.Agda} and `d'`{.Agda}. Now every ingredient of the internal comparison is expressed through indices.
 <!--zh-->
-最大值由 `max-out`{.Agda} 得出：`m`{.Agda} 命名 `a'`{.Agda} 与 `b'`{.Agda} 中较大者，`n`{.Agda} 命名 `c'`{.Agda} 与 `d'`{.Agda} 中较大者。至此内部比较的每个成分都已通过指标表达。
+最大值由 `max-out`{.Agda} 得出：`m`{.Agda} 命名 `a'`{.Agda} 与 `b'`{.Agda} 中较大者，`n`{.Agda} 命名 `c'`{.Agda} 与 `d'`{.Agda} 中较大者。至此内部比较的每个成分都已通过索引表达。
 <!--ja-->
 最大値は `max-out`{.Agda} から従う。`m`{.Agda} は `a'`{.Agda} と `b'`{.Agda} の大きい方を指し、`n`{.Agda} は `c'`{.Agda} と `d'`{.Agda} の大きい方を指す。これで内部の比較のすべての成分が添字で表された。
 <!--/-->
@@ -1252,7 +1252,7 @@ The maxima follow from `max-out`{.Agda}: `m`{.Agda} names the larger of `a'`{.Ag
 <!--en-->
 The function `inner`{.Agda} translates the lexicographic alternative. A membership between named sets is a comparison of the indices, by transport along the namings.
 <!--zh-->
-函数 `inner`{.Agda} 翻译字典序的选择。被命名的集合之间的成员关系，沿命名传输后就是指标的比较。
+函数 `inner`{.Agda} 翻译字典序的选择。被命名的集合之间的成员关系，沿命名传输后就是索引的比较。
 <!--ja-->
 関数 `inner`{.Agda} は辞書式の選択肢を翻訳する。指される集合の間の帰属は、命名に沿って輸送すれば添字の比較である。
 <!--/-->
@@ -1265,7 +1265,7 @@ The function `inner`{.Agda} translates the lexicographic alternative. A membersh
 <!--en-->
 An equation of the named sets is an equation of the indices, because the naming of members of `K`{.Agda} is injective (`↪-inj`{.Agda}).
 <!--zh-->
-被命名的集合的等式就是指标的等式，因为 `K`{.Agda} 的成员的命名是单射 (`↪-inj`{.Agda})。
+被命名的集合的等式就是索引的等式，因为 `K`{.Agda} 的成员的命名是单射 (`↪-inj`{.Agda})。
 <!--ja-->
 指される集合の等式は添字の等式である。`K`{.Agda} の要素の命名が単射だからである (`↪-inj`{.Agda})。
 <!--/-->
@@ -1280,7 +1280,7 @@ An equation of the named sets is an equation of the indices, because the naming 
 <!--en-->
 The function `outer`{.Agda} does the same for the first stage of the comparison. If the maxima are related by membership, transport along `em`{.Agda} and `en`{.Agda} gives the first alternative of `_≺ₚ_`{.Agda}. If the maxima are equal, the equation of the named maxima becomes an equation of indices, and `inner`{.Agda} translates the sheaf existential of the lexicographic alternative under `map♯`{.Agda}.
 <!--zh-->
-函数 `outer`{.Agda} 对比较的第一阶段作同样的事。若两个最大值由成员关系联系，沿 `em`{.Agda} 与 `en`{.Agda} 传输就得到 `_≺ₚ_`{.Agda} 的第一种选择。若两个最大值相等，被命名的最大值的等式变成指标的等式，`inner`{.Agda} 则在 `map♯`{.Agda} 之下翻译字典序选择中的层化存在量化。
+函数 `outer`{.Agda} 对比较的第一阶段作同样的事。若两个最大值由成员关系联系，沿 `em`{.Agda} 与 `en`{.Agda} 传输就得到 `_≺ₚ_`{.Agda} 的第一种选择。若两个最大值相等，被命名的最大值的等式变成索引的等式，`inner`{.Agda} 则在 `map♯`{.Agda} 之下翻译字典序选择中的层化存在量化。
 <!--ja-->
 関数 `outer`{.Agda} は比較の第一段階について同じことを行う。最大値が帰属で結ばれていれば、`em`{.Agda} と `en`{.Agda} に沿った輸送が `_≺ₚ_`{.Agda} の第一の選択肢を与える。最大値が等しければ、指される最大値の等式が添字の等式になり、`inner`{.Agda} が辞書式の選択肢の中の層化存在量化を `map♯`{.Agda} の下で翻訳する。
 <!--/-->
@@ -1294,7 +1294,7 @@ The function `outer`{.Agda} does the same for the first stage of the comparison.
 <!--en-->
 **Lemma** (`≺→lt`{.Agda}) Conversely, if two pairs of indices are related by `_≺ₚ_`{.Agda}, then `Lt`{.Agda} holds between their codes. No truncation is lost in this direction: the external order determines the witnesses.
 <!--zh-->
-**引理** (`≺→lt`{.Agda}) 反过来，若两个指标有序对满足 `_≺ₚ_`{.Agda}，则它们的编码之间满足 `Lt`{.Agda}。这个方向不损失截断信息：外部的序决定了见证。
+**引理** (`≺→lt`{.Agda}) 反过来，若两个索引有序对满足 `_≺ₚ_`{.Agda}，则它们的编码之间满足 `Lt`{.Agda}。这个方向不损失截断信息：外部的序决定了见证。
 <!--ja-->
 **補題** (`≺→lt`{.Agda}) 逆に、二つの添字の順序対が `_≺ₚ_`{.Agda} で関係づけられるなら、それらの符号の間に `Lt`{.Agda} が成り立つ。この向きでは情報が失われない。外部の順序が証人を定める。
 <!--/-->
@@ -1337,7 +1337,7 @@ The datum `ord`{.Agda} is read off the three alternatives of `_≺ₚ_`{.Agda}. 
 <!--en-->
 The last two facts compare pairs with the successor of a larger coordinate. They rest on a small lemma about indices. Let `x O.≤₁ y`{.Agda} mean that `y`{.Agda} is not below `x`{.Agda}. If `x O.≤₁ y`{.Agda} and `y`{.Agda} is below `z`{.Agda}, then `x`{.Agda} is below `z`{.Agda}. By trichotomy of indices, `x`{.Agda} is below `y`{.Agda}, equal to `y`{.Agda}, or above `y`{.Agda}. The first case composes the two comparisons, the second transports the second comparison, and the third contradicts the hypothesis. The goal is a null membership, so the sheaf existential of the trichotomy can be opened.
 <!--zh-->
-最后两个事实把有序对与较大坐标的后继相比较，它们依赖一个关于指标的小引理。以 `x O.≤₁ y`{.Agda} 表示 `y`{.Agda} 不低于 `x`{.Agda}。若 `x O.≤₁ y`{.Agda} 且 `y`{.Agda} 低于 `z`{.Agda}，则 `x`{.Agda} 低于 `z`{.Agda}。由指标的三分律，`x`{.Agda} 低于 `y`{.Agda}、等于 `y`{.Agda}，或高于 `y`{.Agda}。第一种情形复合两个比较，第二种情形传输第二个比较，第三种情形与假设矛盾。目标是零化的成员关系，所以可以拆开三分律中的层化存在量化。
+最后两个事实把有序对与较大坐标的后继相比较，它们依赖一个关于索引的小引理。以 `x O.≤₁ y`{.Agda} 表示 `y`{.Agda} 不低于 `x`{.Agda}。若 `x O.≤₁ y`{.Agda} 且 `y`{.Agda} 低于 `z`{.Agda}，则 `x`{.Agda} 低于 `z`{.Agda}。由索引的三分律，`x`{.Agda} 低于 `y`{.Agda}、等于 `y`{.Agda}，或高于 `y`{.Agda}。第一种情形复合两个比较，第二种情形传输第二个比较，第三种情形与假设矛盾。目标是零化的成员关系，所以可以拆开三分律中的层化存在量化。
 <!--ja-->
 最後の二つの事実は、順序対を大きい方の座標の後者と比べる。それらは添字についての小さな補題に基づく。`x O.≤₁ y`{.Agda} で「`y`{.Agda} が `x`{.Agda} より下にない」ことを表す。`x O.≤₁ y`{.Agda} かつ `y`{.Agda} が `z`{.Agda} より下にあるなら、`x`{.Agda} は `z`{.Agda} より下にある。添字の三分律により、`x`{.Agda} は `y`{.Agda} より下にあるか、`y`{.Agda} に等しいか、`y`{.Agda} より上にある。第一の場合は二つの比較を合成し、第二の場合は第二の比較を輸送し、第三の場合は仮定に反する。目標は零化命題である帰属なので、三分律の層化存在量化を開ける。
 <!--/-->
@@ -1482,7 +1482,7 @@ The order `godel P`{.Agda} of the product is now an order of `L` that agrees wit
 <!--zh-->
 ## 塌缩 Gödel 序
 
-乘积的序 `godel P`{.Agda} 现在是 `L` 的一条序，并与一条良基、传递且满足三分律的外部序一致。本节对它作塌缩。前面一章的序型构造接受一个集合和它上面的关系 (以有序对之集给出)，产生指标的 Mostowski 塌缩、作为 `L` 的集合的序型，并且在三分律已知时，产生原集合到序型的编码单射。模块 `Coll`{.Agda} 通过沿一个映射传递来提供它的各个假设，这个映射把乘积的一个指标读作 `κ`{.Agda} 的指标有序对。
+乘积的序 `godel P`{.Agda} 现在是 `L` 的一条序，并与一条良基、传递且满足三分律的外部序一致。本节对它作塌缩。前面一章的序型构造接受一个集合和它上面的关系 (以有序对之集给出)，产生索引的 Mostowski 塌缩、作为 `L` 的集合的序型，并且在三分律已知时，产生原集合到序型的编码单射。模块 `Coll`{.Agda} 通过沿一个映射传递来提供它的各个假设，这个映射把乘积的一个索引读作 `κ`{.Agda} 的索引有序对。
 <!--ja-->
 ## Gödel 順序の崩壊
 
@@ -1539,9 +1539,9 @@ We open `Order`{.Agda} at the ordinal. The set `P`{.Agda} is the product of `κ`
 <!--en-->
 The module `OT`{.Agda} instantiates the order-type construction at `P`{.Agda} and `R`{.Agda}. The type `Dom`{.Agda} is the type of indices of the presentation of `P`{.Agda}, `↪`{.Agda} names the set an index presents, and `up`{.Agda} regards it as an element of `S`{.Agda}. The relation `_≺_`{.Agda} on indices holds when the coded pair of the two named sets belongs to `R`{.Agda}, with `≺-in`{.Agda} and `≺-out`{.Agda} translating between this and `Holds`{.Agda}. Its values are null propositions (`null≺`{.Agda}). The submodule `Conjuncts`{.Agda} is applied later, once the hypotheses are available.
 <!--zh-->
-模块 `OT`{.Agda} 在 `P`{.Agda} 与 `R`{.Agda} 处实例化序型构造。类型 `Dom`{.Agda} 是 `P`{.Agda} 的呈现的指标类型，`↪`{.Agda} 给出指标所呈现的集合，`up`{.Agda} 把它视为 `S`{.Agda} 的元素。指标上的关系 `_≺_`{.Agda} 在两个被命名集合的编码有序对属于 `R`{.Agda} 时成立，`≺-in`{.Agda} 与 `≺-out`{.Agda} 在这个关系与 `Holds`{.Agda} 之间转换。它的取值是零化命题 (`null≺`{.Agda})。子模块 `Conjuncts`{.Agda} 留待假设齐备之后应用。
+模块 `OT`{.Agda} 在 `P`{.Agda} 与 `R`{.Agda} 处实例化序型构造。类型 `Dom`{.Agda} 是 `P`{.Agda} 的呈现的索引类型，`↪`{.Agda} 给出索引所呈现的集合，`up`{.Agda} 把它视为 `S`{.Agda} 的元素。索引上的关系 `_≺_`{.Agda} 在两个被命名集合的编码有序对属于 `R`{.Agda} 时成立，`≺-in`{.Agda} 与 `≺-out`{.Agda} 在这个关系与 `Holds`{.Agda} 之间转换。它的取值是零化命题 (`null≺`{.Agda})。子模块 `Conjuncts`{.Agda} 留待假设齐备之后应用。
 <!--ja-->
-モジュール `OT`{.Agda} は順序型の構成を `P`{.Agda} と `R`{.Agda} で具体化する。型 `Dom`{.Agda} は `P`{.Agda} の提示の添字の型であり、`↪`{.Agda} は添字が提示する集合を与え、`up`{.Agda} はそれを `S`{.Agda} の要素とみなす。添字の上の関係 `_≺_`{.Agda} は、指される二つの集合の符号化された順序対が `R`{.Agda} に属するときに成り立ち、`≺-in`{.Agda} と `≺-out`{.Agda} がこれと `Holds`{.Agda} の間を翻訳する。その値は零化命題である (`null≺`{.Agda})。部分モジュール `Conjuncts`{.Agda} は、仮定がそろってから適用する。
+モジュール `OT`{.Agda} は順序型の構成を `P`{.Agda} と `R`{.Agda} で具体化する。型 `Dom`{.Agda} は `P`{.Agda} の提示の添字型であり、`↪`{.Agda} は添字が提示する集合を与え、`up`{.Agda} はそれを `S`{.Agda} の要素とみなす。添字の上の関係 `_≺_`{.Agda} は、指される二つの集合の符号化された順序対が `R`{.Agda} に属するときに成り立ち、`≺-in`{.Agda} と `≺-out`{.Agda} がこれと `Holds`{.Agda} の間を翻訳する。その値は零化命題である (`null≺`{.Agda})。部分モジュール `Conjuncts`{.Agda} は、仮定がそろってから適用する。
 <!--/-->
 
 ```agda
@@ -1552,7 +1552,7 @@ The module `OT`{.Agda} instantiates the order-type construction at `P`{.Agda} an
 <!--en-->
 **Construction** (`φ`{.Agda}) An index of the product presents a member of the product, which by `prodL-fst`{.Agda} is the coded pair of the sets named by two indices of `κ`{.Agda}. The map `φ`{.Agda} returns these two indices, as a pair of indices.
 <!--zh-->
-**构造** (`φ`{.Agda}) 乘积的一个指标呈现乘积的一个成员，由 `prodL-fst`{.Agda}，它是 `κ`{.Agda} 的两个指标所命名的集合的编码有序对。映射 `φ`{.Agda} 把这两个指标作为指标有序对返回。
+**构造** (`φ`{.Agda}) 乘积的一个索引呈现乘积的一个成员，由 `prodL-fst`{.Agda}，它是 `κ`{.Agda} 的两个索引所命名的集合的编码有序对。映射 `φ`{.Agda} 把这两个索引作为索引有序对返回。
 <!--ja-->
 **構成** (`φ`{.Agda}) 積の添字は積の要素を提示し、`prodL-fst`{.Agda} により、それは `κ`{.Agda} の二つの添字が指す集合の符号化された順序対である。写像 `φ`{.Agda} はこの二つの添字を、添字の順序対として返す。
 <!--/-->
@@ -1566,7 +1566,7 @@ The module `OT`{.Agda} instantiates the order-type construction at `P`{.Agda} an
 <!--en-->
 **Lemma** (`φ-eq`{.Agda}) The set presented by an index is the code of its pair of indices. This equation links the internal and the external order, since `Lt`{.Agda} is stated on codes.
 <!--zh-->
-**引理** (`φ-eq`{.Agda}) 一个指标所呈现的集合，就是它的指标有序对的编码。这条等式把内部的序与外部的序联系起来，因为 `Lt`{.Agda} 是对编码陈述的。
+**引理** (`φ-eq`{.Agda}) 一个索引所呈现的集合，就是它的索引有序对的编码。这条等式把内部的序与外部的序联系起来，因为 `Lt`{.Agda} 是对编码陈述的。
 <!--ja-->
 **補題** (`φ-eq`{.Agda}) 添字が提示する集合は、その添字の順序対の符号である。`Lt`{.Agda} は符号について述べられるので、この等式が内部の順序と外部の順序を結びつける。
 <!--/-->
@@ -1579,7 +1579,7 @@ The module `OT`{.Agda} instantiates the order-type construction at `P`{.Agda} an
 <!--en-->
 **Lemma** (`φ-inj`{.Agda}) The map `φ`{.Agda} is injective. If two indices have the same pair of indices, they present the same set by `φ-eq`{.Agda}, and the presentation distinguishes indices by the sets they present (`Dom≡`{.Agda}).
 <!--zh-->
-**引理** (`φ-inj`{.Agda}) 映射 `φ`{.Agda} 是单射。若两个指标有相同的指标有序对，由 `φ-eq`{.Agda} 它们呈现相同的集合，而呈现按所呈现的集合区分指标 (`Dom≡`{.Agda})。
+**引理** (`φ-inj`{.Agda}) 映射 `φ`{.Agda} 是单射。若两个索引有相同的索引有序对，由 `φ-eq`{.Agda} 它们呈现相同的集合，而呈现按所呈现的集合区分索引 (`Dom≡`{.Agda})。
 <!--ja-->
 **補題** (`φ-inj`{.Agda}) 写像 `φ`{.Agda} は単射である。二つの添字が同じ添字の順序対をもつなら、`φ-eq`{.Agda} によりそれらは同じ集合を提示し、提示は提示する集合によって添字を区別する (`Dom≡`{.Agda})。
 <!--/-->
@@ -1606,7 +1606,7 @@ The module `OT`{.Agda} instantiates the order-type construction at `P`{.Agda} an
 <!--en-->
 **Lemma** (`≺-bwd`{.Agda}) Conversely, if `φ m`{.Agda} is below `φ n`{.Agda}, then `m ≺ n`{.Agda}. The comparison `≺→lt`{.Agda} gives `Lt`{.Agda} between the codes, `godel-in`{.Agda} puts the coded pair into `R`{.Agda}, and `≺-in`{.Agda} reads this as the relation on indices.
 <!--zh-->
-**引理** (`≺-bwd`{.Agda}) 反过来，若 `φ m`{.Agda} 低于 `φ n`{.Agda}，则 `m ≺ n`{.Agda}。比较 `≺→lt`{.Agda} 给出编码之间的 `Lt`{.Agda}，`godel-in`{.Agda} 把编码有序对放入 `R`{.Agda}，`≺-in`{.Agda} 再把它读作指标上的关系。
+**引理** (`≺-bwd`{.Agda}) 反过来，若 `φ m`{.Agda} 低于 `φ n`{.Agda}，则 `m ≺ n`{.Agda}。比较 `≺→lt`{.Agda} 给出编码之间的 `Lt`{.Agda}，`godel-in`{.Agda} 把编码有序对放入 `R`{.Agda}，`≺-in`{.Agda} 再把它读作索引上的关系。
 <!--ja-->
 **補題** (`≺-bwd`{.Agda}) 逆に、`φ m`{.Agda} が `φ n`{.Agda} より下にあるなら、`m ≺ n`{.Agda} である。`≺→lt`{.Agda} が符号の間の `Lt`{.Agda} を与え、`godel-in`{.Agda} が符号化された順序対を `R`{.Agda} に入れ、`≺-in`{.Agda} がこれを添字の上の関係として読む。
 <!--/-->
@@ -1648,7 +1648,7 @@ The relation `_≺_`{.Agda} is now related to the external order in both directi
 <!--en-->
 **Lemma** (`wf`{.Agda}) The relation `_≺_`{.Agda} is well-founded in the sense of sheafified accessibility. We pull back the well-foundedness of the external Gödel order `SQ.wf≺`{.Agda} along `φ`{.Agda}: we induct on a pair `t`{.Agda} of indices, proving that every index `n`{.Agda} with `φ n ≡ t`{.Agda} is accessible. The lemma is `opaque`{.Agda}.
 <!--zh-->
-**引理** (`wf`{.Agda}) 关系 `_≺_`{.Agda} 在层化可及性的意义下是良基的。我们沿 `φ`{.Agda} 拉回外部 Gödel 序的良基性 `SQ.wf≺`{.Agda}：对指标有序对 `t`{.Agda} 归纳，证明满足 `φ n ≡ t`{.Agda} 的每个指标 `n`{.Agda} 都是可及的。该引理是 `opaque`{.Agda} 的。
+**引理** (`wf`{.Agda}) 关系 `_≺_`{.Agda} 在层化可及性的意义下是良基的。我们沿 `φ`{.Agda} 拉回外部 Gödel 序的良基性 `SQ.wf≺`{.Agda}：对索引有序对 `t`{.Agda} 归纳，证明满足 `φ n ≡ t`{.Agda} 的每个索引 `n`{.Agda} 都是可及的。该引理是 `opaque`{.Agda} 的。
 <!--ja-->
 **補題** (`wf`{.Agda}) 関係 `_≺_`{.Agda} は、層化された到達可能性の意味で整礎である。外部の Gödel 順序の整礎性 `SQ.wf≺`{.Agda} を `φ`{.Agda} に沿って引き戻す。添字の順序対 `t`{.Agda} についての帰納法で、`φ n ≡ t`{.Agda} をみたすすべての添字 `n`{.Agda} が到達可能であることを示す。この補題は `opaque`{.Agda} である。
 <!--/-->
@@ -1662,7 +1662,7 @@ The relation `_≺_`{.Agda} is now related to the external order in both directi
 <!--en-->
 **Proof** The statement `Z t`{.Agda} says that every index `n`{.Agda} with `φ n ≡ t`{.Agda} is accessible. It is a proposition, since accessibility evidence is.
 <!--zh-->
-**证明** 陈述 `Z t`{.Agda} 说，满足 `φ n ≡ t`{.Agda} 的每个指标 `n`{.Agda} 都是可及的。它是命题，因为可及性证据是命题。
+**证明** 陈述 `Z t`{.Agda} 说，满足 `φ n ≡ t`{.Agda} 的每个索引 `n`{.Agda} 都是可及的。它是命题，因为可及性证据是命题。
 <!--ja-->
 **証明** 主張 `Z t`{.Agda} は、`φ n ≡ t`{.Agda} をみたすすべての添字 `n`{.Agda} が到達可能であることを述べる。到達可能性の証拠が命題なので、これは命題である。
 <!--/-->
@@ -1689,7 +1689,7 @@ The statement is also null (`nZ`{.Agda}), because accessibility is null (`WD.nul
 <!--en-->
 In the induction step, let `n`{.Agda} be an index with `φ n ≡ t`{.Agda}. Every index `n'`{.Agda} below `n`{.Agda} has `φ n'`{.Agda} below `t`{.Agda}, but `≺-fwd`{.Agda} gives this only under a sheaf existential. That suffices, because the goal, accessibility of `n'`{.Agda}, is null. The induction hypothesis at `φ n'`{.Agda} then applies.
 <!--zh-->
-在归纳步骤中，设 `n`{.Agda} 是满足 `φ n ≡ t`{.Agda} 的指标。`n`{.Agda} 之下的每个指标 `n'`{.Agda} 都使 `φ n'`{.Agda} 低于 `t`{.Agda}，但 `≺-fwd`{.Agda} 只在层化存在量化之下给出这一点。这就够了，因为目标，即 `n'`{.Agda} 的可及性，是零化命题。随后可以应用 `φ n'`{.Agda} 处的归纳假设。
+在归纳步骤中，设 `n`{.Agda} 是满足 `φ n ≡ t`{.Agda} 的索引。`n`{.Agda} 之下的每个索引 `n'`{.Agda} 都使 `φ n'`{.Agda} 低于 `t`{.Agda}，但 `≺-fwd`{.Agda} 只在层化存在量化之下给出这一点。这就够了，因为目标，即 `n'`{.Agda} 的可及性，是零化命题。随后可以应用 `φ n'`{.Agda} 处的归纳假设。
 <!--ja-->
 帰納段階では、`φ n ≡ t`{.Agda} をみたす添字 `n`{.Agda} をとる。`n`{.Agda} より下のどの添字 `n'`{.Agda} についても `φ n'`{.Agda} は `t`{.Agda} より下にあるが、`≺-fwd`{.Agda} がこれを与えるのは層化存在量化の下でだけである。目標である `n'`{.Agda} の到達可能性は零化命題なので、それで足りる。そのうえで `φ n'`{.Agda} での帰納法の仮定が使える。
 <!--/-->
@@ -1731,7 +1731,7 @@ In the induction step, let `n`{.Agda} be an index with `φ n ≡ t`{.Agda}. Ever
 <!--en-->
 **Lemma** (`tri`{.Agda}) Any two indices are comparable, under a sheaf existential. The external order compares the two pairs of indices (`SQ.tri≺`{.Agda}), and `map♯`{.Agda} translates the outcome under the sheaf existential.
 <!--zh-->
-**引理** (`tri`{.Agda}) 任意两个指标都可比较，处于层化存在量化之下。外部的序比较这两个指标有序对 (`SQ.tri≺`{.Agda})，`map♯`{.Agda} 在层化存在量化之下翻译比较的结果。
+**引理** (`tri`{.Agda}) 任意两个索引都可比较，处于层化存在量化之下。外部的序比较这两个索引有序对 (`SQ.tri≺`{.Agda})，`map♯`{.Agda} 在层化存在量化之下翻译比较的结果。
 <!--ja-->
 **補題** (`tri`{.Agda}) 任意の二つの添字は、層化存在量化の下で比較可能である。外部の順序が二つの添字の順序対を比べ (`SQ.tri≺`{.Agda})、`map♯`{.Agda} が結果を層化存在量化の下で翻訳する。
 <!--/-->
@@ -1745,7 +1745,7 @@ In the induction step, let `n`{.Agda} be an index with `φ n ≡ t`{.Agda}. Ever
 <!--en-->
 **Proof** The function `go`{.Agda} translates the three outcomes. A strict comparison transfers back by `≺-bwd`{.Agda}, and an equation of pairs of indices is an equation of indices by `φ-inj`{.Agda}.
 <!--zh-->
-**证明** 函数 `go`{.Agda} 翻译三种结果。严格的比较由 `≺-bwd`{.Agda} 传回，指标有序对的等式由 `φ-inj`{.Agda} 成为指标的等式。
+**证明** 函数 `go`{.Agda} 翻译三种结果。严格的比较由 `≺-bwd`{.Agda} 传回，索引有序对的等式由 `φ-inj`{.Agda} 成为索引的等式。
 <!--ja-->
 **証明** 関数 `go`{.Agda} が三つの結果を翻訳する。真の比較は `≺-bwd`{.Agda} で戻され、添字の順序対の等式は `φ-inj`{.Agda} によって添字の等式になる。
 <!--/-->
@@ -1766,8 +1766,8 @@ In the induction step, let `n`{.Agda} be an index with `φ n ≡ t`{.Agda}. Ever
 <!--zh-->
 **构造** (`C`{.Agda} `I`{.Agda})
 
-- `C`{.Agda} 良基性与传递性给出指标的 Mostowski 塌缩。函数 `col`{.Agda} 把一个指标送到其各前驱的塌缩值所构成的集合，每个塌缩值都是序数 (`col-ord`{.Agda})，而 `col-out`{.Agda} 对塌缩值的每个成员，在层化存在量化之下返回一个前驱。该模块还给出序型 `otL`{.Agda}，即全部塌缩值之集，以及塌缩的图 `colTable`{.Agda}。
-- `I`{.Agda} 三分律使塌缩成为单射 (`col-inj`{.Agda})，并使图成为编码单射 `code`{.Agda}。子模块 `Inverse`{.Agda} 在一个指标之下的各段上反转这个单射，后面会用到。
+- `C`{.Agda} 良基性与传递性给出索引的 Mostowski 塌缩。函数 `col`{.Agda} 把一个索引送到其各前驱的塌缩值所构成的集合，每个塌缩值都是序数 (`col-ord`{.Agda})，而 `col-out`{.Agda} 对塌缩值的每个成员，在层化存在量化之下返回一个前驱。该模块还给出序型 `otL`{.Agda}，即全部塌缩值之集，以及塌缩的图 `colTable`{.Agda}。
+- `I`{.Agda} 三分律使塌缩成为单射 (`col-inj`{.Agda})，并使图成为编码单射 `code`{.Agda}。子模块 `Inverse`{.Agda} 在一个索引之下的各段上反转这个单射，后面会用到。
 <!--ja-->
 **構成** (`C`{.Agda} `I`{.Agda})
 
@@ -1828,7 +1828,7 @@ incl a b sub = ι , ι-inj
 <!--en-->
 **Proof** An index `m`{.Agda} of `a`{.Agda} names a member of `a`{.Agda}, hence of `b`{.Agda}, and a member of `b`{.Agda} is named by an index (`∈-asFiber`{.Agda}). This index is `ι m`{.Agda}.
 <!--zh-->
-**证明** `a`{.Agda} 的指标 `m`{.Agda} 命名 `a`{.Agda} 的一个成员，从而命名 `b`{.Agda} 的一个成员，而 `b`{.Agda} 的成员由某个指标命名 (`∈-asFiber`{.Agda})。这个指标就是 `ι m`{.Agda}。
+**证明** `a`{.Agda} 的索引 `m`{.Agda} 命名 `a`{.Agda} 的一个成员，从而命名 `b`{.Agda} 的一个成员，而 `b`{.Agda} 的成员由某个索引命名 (`∈-asFiber`{.Agda})。这个索引就是 `ι m`{.Agda}。
 <!--ja-->
 **証明** `a`{.Agda} の添字 `m`{.Agda} は `a`{.Agda} の要素を指し、したがって `b`{.Agda} の要素を指し、`b`{.Agda} の要素は添字で指される (`∈-asFiber`{.Agda})。この添字が `ι m`{.Agda} である。
 <!--/-->
@@ -3161,7 +3161,7 @@ The square law is proved by induction along membership on the cardinal. The stat
 <!--en-->
 **Lemma** (`fiber-inj`{.Agda}) Two members of a set `g`{.Agda} that are named by equal indices are equal. This is the naming equation of the presentation of `g`{.Agda}, composed with the congruence of the equal indices.
 <!--zh-->
-**引理** (`fiber-inj`{.Agda}) 集合 `g`{.Agda} 的两个成员若由相等的指标命名，则它们相等。这是 `g`{.Agda} 的呈现的命名等式，与相等指标的同余复合的结果。
+**引理** (`fiber-inj`{.Agda}) 集合 `g`{.Agda} 的两个成员若由相等的索引命名，则它们相等。这是 `g`{.Agda} 的呈现的命名等式，与相等索引的同余复合的结果。
 <!--ja-->
 **補題** (`fiber-inj`{.Agda}) 集合 `g`{.Agda} の二つの要素が等しい添字で指されるなら、それらは等しい。これは `g`{.Agda} の提示の命名の等式を、等しい添字の合同性と合成したものである。
 <!--/-->
@@ -3208,7 +3208,7 @@ module Step (a : V♯) (ih : (a' : V♯) → a' ∈ᵗ a → Goal a')
 <!--en-->
 The set `κ`{.Agda} is `a`{.Agda} together with its constructibility, so that internal constructions can be applied to it. Both modules of the earlier sections are opened at `κ`{.Agda}, which brings in the order on pairs of indices and the collapse of the product.
 <!--zh-->
-集合 `κ`{.Agda} 是 `a`{.Agda} 连同它的可构造性，这样就可以对它作内部构造。前面各节的两个模块都在 `κ`{.Agda} 处打开，由此引入指标有序对上的序和乘积的塌缩。
+集合 `κ`{.Agda} 是 `a`{.Agda} 连同它的可构造性，这样就可以对它作内部构造。前面各节的两个模块都在 `κ`{.Agda} 处打开，由此引入索引有序对上的序和乘积的塌缩。
 <!--ja-->
 集合 `κ`{.Agda} は `a`{.Agda} にその構成可能性を添えたものであり、内部の構成を適用できる。前の節の二つのモジュールを `κ`{.Agda} で開き、添字の順序対の上の順序と積の崩壊を取り込む。
 <!--/-->
@@ -3466,7 +3466,7 @@ The representative `μ`{.Agda} is not finite. If it were, the injection of `γ`{
 <!--en-->
 The collapse of the product has to be controlled segment by segment. For an index `p`{.Agda} of the product, the segment below it is the set of the indices `r`{.Agda} with `r ≺ p`{.Agda}. The collapse value `C.col p`{.Agda} consists of the collapse values of these indices. The datum `Seg p b`{.Agda} records, for a set `b`{.Agda}, a predecessor `r`{.Agda} of `p`{.Agda} whose collapse value is `b`{.Agda}.
 <!--zh-->
-乘积的塌缩必须逐段控制。对乘积的指标 `p`{.Agda}，它之下的段是满足 `r ≺ p`{.Agda} 的指标 `r`{.Agda} 之集。塌缩值 `C.col p`{.Agda} 由这些指标的塌缩值构成。数据 `Seg p b`{.Agda} 对集合 `b`{.Agda} 记录 `p`{.Agda} 的一个前驱 `r`{.Agda}，它的塌缩值是 `b`{.Agda}。
+乘积的塌缩必须逐段控制。对乘积的索引 `p`{.Agda}，它之下的段是满足 `r ≺ p`{.Agda} 的索引 `r`{.Agda} 之集。塌缩值 `C.col p`{.Agda} 由这些索引的塌缩值构成。数据 `Seg p b`{.Agda} 对集合 `b`{.Agda} 记录 `p`{.Agda} 的一个前驱 `r`{.Agda}，它的塌缩值是 `b`{.Agda}。
 <!--ja-->
 積の崩壊は切片ごとに制御しなければならない。積の添字 `p`{.Agda} について、その下の切片は `r ≺ p`{.Agda} をみたす添字 `r`{.Agda} の集合である。崩壊値 `C.col p`{.Agda} は、これらの添字の崩壊値からなる。データ `Seg p b`{.Agda} は、集合 `b`{.Agda} について、崩壊値が `b`{.Agda} である `p`{.Agda} の前者 `r`{.Agda} を記録する。
 <!--/-->
@@ -3479,7 +3479,7 @@ The collapse of the product has to be controlled segment by segment. For an inde
 <!--en-->
 **Lemma** (`seg`{.Agda}) Every member `b`{.Agda} of the collapse value `C.col p`{.Agda} has such a predecessor as an actual element. The reflection `C.col-out`{.Agda} gives a predecessor only under a sheaf existential. The predecessor is unique, because the collapse is injective on indices, so `extract⟪⟫`{.Agda} returns it. The extraction needs a family of null propositions.
 <!--zh-->
-**引理** (`seg`{.Agda}) 塌缩值 `C.col p`{.Agda} 的每个成员 `b`{.Agda} 都有这样的前驱，并且是一个实际的元素。反射 `C.col-out`{.Agda} 只在层化存在量化之下给出前驱。前驱是唯一的，因为塌缩在指标上是单射，所以 `extract⟪⟫`{.Agda} 把它返回。提取需要一个取值于零化命题的族。
+**引理** (`seg`{.Agda}) 塌缩值 `C.col p`{.Agda} 的每个成员 `b`{.Agda} 都有这样的前驱，并且是一个实际的元素。反射 `C.col-out`{.Agda} 只在层化存在量化之下给出前驱。前驱是唯一的，因为塌缩在索引上是单射，所以 `extract⟪⟫`{.Agda} 把它返回。提取需要一个取值于零化命题的族。
 <!--ja-->
 **補題** (`seg`{.Agda}) 崩壊値 `C.col p`{.Agda} のどの要素 `b`{.Agda} にも、そのような前者が実際の要素として存在する。反射 `C.col-out`{.Agda} が前者を与えるのは層化存在量化の下でだけである。前者は一意である。崩壊は添字の上で単射だからであり、そこで `extract⟪⟫`{.Agda} がそれを返す。取り出しには零化命題の族が要る。
 <!--/-->
@@ -3525,7 +3525,7 @@ The family `Φ r`{.Agda} is their conjunction. Both conjuncts are null, the firs
 <!--en-->
 Uniqueness is the injectivity of the collapse (`I.col-inj`{.Agda}): two indices with the same collapse value are equal.
 <!--zh-->
-唯一性是塌缩的单射性 (`I.col-inj`{.Agda})：塌缩值相同的两个指标相等。
+唯一性是塌缩的单射性 (`I.col-inj`{.Agda})：塌缩值相同的两个索引相等。
 <!--ja-->
 一意性は崩壊の単射性 (`I.col-inj`{.Agda}) である。崩壊値が同じ二つの添字は等しい。
 <!--/-->
@@ -3596,7 +3596,7 @@ Let `mx p`{.Agda} be the larger of the two coordinates of the pair presented by 
 <!--en-->
 **Construction** (`h`{.Agda}) For a predecessor `r`{.Agda} of `p`{.Agda}, the two bounds select two indices in the presentation of `gfin p`{.Agda}, and `h p r`{.Agda} is the pair of these indices. It codes `r`{.Agda} inside the square of `gfin p`{.Agda}. The construction is `opaque`{.Agda}.
 <!--zh-->
-**构造** (`h`{.Agda}) 对 `p`{.Agda} 的前驱 `r`{.Agda}，两个界在 `gfin p`{.Agda} 的呈现中选出两个指标，`h p r`{.Agda} 就是这两个指标的有序对。它把 `r`{.Agda} 编码在 `gfin p`{.Agda} 的平方之中。该构造是 `opaque`{.Agda} 的。
+**构造** (`h`{.Agda}) 对 `p`{.Agda} 的前驱 `r`{.Agda}，两个界在 `gfin p`{.Agda} 的呈现中选出两个索引，`h p r`{.Agda} 就是这两个索引的有序对。它把 `r`{.Agda} 编码在 `gfin p`{.Agda} 的平方之中。该构造是 `opaque`{.Agda} 的。
 <!--ja-->
 **構成** (`h`{.Agda}) `p`{.Agda} の前者 `r`{.Agda} について、二つの界が `gfin p`{.Agda} の提示の二つの添字を選び、`h p r`{.Agda} はこの二つの添字の順序対である。これは `r`{.Agda} を `gfin p`{.Agda} の平方の中に符号化する。この構成は `opaque`{.Agda} である。
 <!--/-->
@@ -3610,7 +3610,7 @@ Let `mx p`{.Agda} be the larger of the two coordinates of the pair presented by 
 <!--en-->
 **Lemma** (`h-fst`{.Agda}) If two codes `h p r`{.Agda} and `h p r'`{.Agda} agree, so do their first indices.
 <!--zh-->
-**引理** (`h-fst`{.Agda}) 若两个编码 `h p r`{.Agda} 与 `h p r'`{.Agda} 相等，则它们的第一个指标相等。
+**引理** (`h-fst`{.Agda}) 若两个编码 `h p r`{.Agda} 与 `h p r'`{.Agda} 相等，则它们的第一个索引相等。
 <!--ja-->
 **補題** (`h-fst`{.Agda}) 二つの符号 `h p r`{.Agda} と `h p r'`{.Agda} が等しければ、それらの第一の添字も等しい。
 <!--/-->
@@ -3625,7 +3625,7 @@ Let `mx p`{.Agda} be the larger of the two coordinates of the pair presented by 
 <!--en-->
 **Lemma** (`h-snd`{.Agda}) Likewise for the second indices. Equality of fibre pairs controls both components separately.
 <!--zh-->
-**引理** (`h-snd`{.Agda}) 第二个指标同理。纤维有序对的相等分别控制两个分量。
+**引理** (`h-snd`{.Agda}) 第二个索引同理。纤维有序对的相等分别控制两个分量。
 <!--ja-->
 **補題** (`h-snd`{.Agda}) 第二の添字についても同様である。ファイバーの対の等しさは、二つの成分を別々に制御する。
 <!--/-->
@@ -3640,7 +3640,7 @@ Let `mx p`{.Agda} be the larger of the two coordinates of the pair presented by 
 <!--en-->
 **Lemma** (`step-e1`{.Agda}) Equal codes give equal first coordinates of `φ r`{.Agda} and `φ r'`{.Agda}. Equal indices in the presentation of `gfin p`{.Agda} name equal sets (`fiber-inj`{.Agda}), and the naming of `K`{.Agda} is injective (`↪-inj`{.Agda}).
 <!--zh-->
-**引理** (`step-e1`{.Agda}) 相等的编码给出 `φ r`{.Agda} 与 `φ r'`{.Agda} 相等的第一个坐标。`gfin p`{.Agda} 的呈现中相等的指标命名相等的集合 (`fiber-inj`{.Agda})，而 `K`{.Agda} 的命名是单射 (`↪-inj`{.Agda})。
+**引理** (`step-e1`{.Agda}) 相等的编码给出 `φ r`{.Agda} 与 `φ r'`{.Agda} 相等的第一个坐标。`gfin p`{.Agda} 的呈现中相等的索引命名相等的集合 (`fiber-inj`{.Agda})，而 `K`{.Agda} 的命名是单射 (`↪-inj`{.Agda})。
 <!--ja-->
 **補題** (`step-e1`{.Agda}) 符号が等しければ、`φ r`{.Agda} と `φ r'`{.Agda} の第一座標も等しい。`gfin p`{.Agda} の提示の等しい添字は等しい集合を指し (`fiber-inj`{.Agda})、`K`{.Agda} の命名は単射である (`↪-inj`{.Agda})。
 <!--/-->
@@ -3726,7 +3726,7 @@ By the limit property of `ω`{.Agda}, the set `g`{.Agda} belongs to `ω`{.Agda},
 <!--en-->
 The collapse value cannot contain `ω`{.Agda}. Assume it does. Then every index of `ω`{.Agda} names a member of the collapse value, and `seg`{.Agda} gives the unique predecessor `s x`{.Agda} of `p`{.Agda} whose collapse value is that member. We build an injection of `ω`{.Agda} into the square of the finite ordinal `g`{.Agda}, against `finite-excl-ω`{.Agda}.
 <!--zh-->
-塌缩值不可能包含 `ω`{.Agda}。假设它包含。则 `ω`{.Agda} 的每个指标命名塌缩值的一个成员，`seg`{.Agda} 给出 `p`{.Agda} 的唯一前驱 `s x`{.Agda}，其塌缩值就是该成员。我们构造 `ω`{.Agda} 到有限序数 `g`{.Agda} 的平方的单射，与 `finite-excl-ω`{.Agda} 矛盾。
+塌缩值不可能包含 `ω`{.Agda}。假设它包含。则 `ω`{.Agda} 的每个索引命名塌缩值的一个成员，`seg`{.Agda} 给出 `p`{.Agda} 的唯一前驱 `s x`{.Agda}，其塌缩值就是该成员。我们构造 `ω`{.Agda} 到有限序数 `g`{.Agda} 的平方的单射，与 `finite-excl-ω`{.Agda} 矛盾。
 <!--ja-->
 崩壊値が `ω`{.Agda} を含むことはない。含むと仮定する。すると `ω`{.Agda} の各添字は崩壊値の要素を指し、`seg`{.Agda} は、崩壊値がその要素である `p`{.Agda} の一意な前者 `s x`{.Agda} を与える。`ω`{.Agda} から有限順序数 `g`{.Agda} の平方への単射を作り、`finite-excl-ω`{.Agda} に反することを示す。
 <!--/-->
@@ -3740,7 +3740,7 @@ The collapse value cannot contain `ω`{.Agda}. Assume it does. Then every index 
 <!--en-->
 The predecessor of `p`{.Agda} attached to an index `x`{.Agda} of `ω`{.Agda} is `s x`{.Agda}.
 <!--zh-->
-与 `ω`{.Agda} 的指标 `x`{.Agda} 相连的 `p`{.Agda} 的前驱是 `s x`{.Agda}。
+与 `ω`{.Agda} 的索引 `x`{.Agda} 相连的 `p`{.Agda} 的前驱是 `s x`{.Agda}。
 <!--ja-->
 `ω`{.Agda} の添字 `x`{.Agda} に対応する `p`{.Agda} の前者が `s x`{.Agda} である。
 <!--/-->
@@ -3797,7 +3797,7 @@ Trichotomy now finishes the proof. If the collapse value is in `ω`{.Agda}, that
 <!--en-->
 For an infinite maximal coordinate, the segment below `p`{.Agda} is controlled by an inverse of the collapse. The submodule `Inv`{.Agda} fixes an index `p`{.Agda}, a set `g`{.Agda}, and bounds saying that all the coordinates of the predecessors of `p`{.Agda} lie in `g`{.Agda}. It yields an injection of the collapse value of `p`{.Agda} into the product of `g`{.Agda}: each member of the collapse value returns to its unique predecessor, and the predecessor to its pair of coordinates.
 <!--zh-->
-当最大坐标是无穷的，`p`{.Agda} 之下的段由塌缩的逆来控制。子模块 `Inv`{.Agda} 固定一个指标 `p`{.Agda}、一个集合 `g`{.Agda}，以及说明 `p`{.Agda} 的前驱的所有坐标都在 `g`{.Agda} 中的界。它给出 `p`{.Agda} 的塌缩值到 `g`{.Agda} 的乘积的单射：塌缩值的每个成员回到它唯一的前驱，前驱再回到它的坐标有序对。
+当最大坐标是无穷的，`p`{.Agda} 之下的段由塌缩的逆来控制。子模块 `Inv`{.Agda} 固定一个索引 `p`{.Agda}、一个集合 `g`{.Agda}，以及说明 `p`{.Agda} 的前驱的所有坐标都在 `g`{.Agda} 中的界。它给出 `p`{.Agda} 的塌缩值到 `g`{.Agda} 的乘积的单射：塌缩值的每个成员回到它唯一的前驱，前驱再回到它的坐标有序对。
 <!--ja-->
 最大の座標が無限の場合、`p`{.Agda} の下にある切片は崩壊の逆写像で制御される。部分モジュール `Inv`{.Agda} は、添字 `p`{.Agda}、集合 `g`{.Agda}、そして `p`{.Agda} の前者たちの座標がすべて `g`{.Agda} に属するという界を固定する。それは、`p`{.Agda} の崩壊値から `g`{.Agda} の積への単射を与える。崩壊値の各要素はその一意な前者へ戻り、前者はその座標の順序対へ戻る。
 <!--/-->
@@ -4053,7 +4053,7 @@ In the trichotomy of the collapse value and `a`{.Agda}, the case of equality and
 <!--en-->
 **Proof** A member `z`{.Agda} of the order type is, under a sheaf existential, the collapse value of some index `b`{.Agda}. The goal is a membership, so the sheaf existential can be opened, and `colIn`{.Agda} places that collapse value in `a`{.Agda}.
 <!--zh-->
-**证明** 序型的成员 `z`{.Agda} 在层化存在量化之下是某个指标 `b`{.Agda} 的塌缩值。目标是成员关系，所以可以拆开层化存在量化，而 `colIn`{.Agda} 把该塌缩值放入 `a`{.Agda}。
+**证明** 序型的成员 `z`{.Agda} 在层化存在量化之下是某个索引 `b`{.Agda} 的塌缩值。目标是成员关系，所以可以拆开层化存在量化，而 `colIn`{.Agda} 把该塌缩值放入 `a`{.Agda}。
 <!--ja-->
 **証明** 順序型の要素 `z`{.Agda} は、層化存在量化の下で、ある添字 `b`{.Agda} の崩壊値である。目標は帰属なので層化存在量化を開け、`colIn`{.Agda} がその崩壊値を `a`{.Agda} に入れる。
 <!--/-->
@@ -4146,7 +4146,7 @@ The chapter proves the square law for the infinite cardinals of `L`. The product
 <!--zh-->
 ## 小结
 
-本章证明了 `L` 中无穷基数的平方律。基数与自身的乘积是 `L` 的集合 (`prodL`{.Agda})，它的成员可以读回为指标有序对 (`prodL-fst`{.Agda})。Gödel 序写成公式 (`ltAt`{.Agda})，并分离为集合 `godel`{.Agda}，模块 `Order`{.Agda} 把它与外部的 Gödel 序等同。模块 `Coll`{.Agda} 传递良基性、传递性与三分律，并把乘积塌缩到它的序型，同时给出编码单射 (`injL-ot`{.Agda})。计数工具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、单射的乘积 (`prod-inj`{.Agda}) 与移位 (`Shift`{.Agda}) 供给模块 `Step`{.Agda}，在其中每个塌缩值都被界在基数之下，于是序型包含在基数之中。描述原理用于构造这些集合所用的、对任意公式的分离与替换。下一章关于最小见证，把逐点的见证存在性转化为可定义映射。
+本章证明了 `L` 中无穷基数的平方律。基数与自身的乘积是 `L` 的集合 (`prodL`{.Agda})，它的成员可以读回为索引有序对 (`prodL-fst`{.Agda})。Gödel 序写成公式 (`ltAt`{.Agda})，并分离为集合 `godel`{.Agda}，模块 `Order`{.Agda} 把它与外部的 Gödel 序等同。模块 `Coll`{.Agda} 传递良基性、传递性与三分律，并把乘积塌缩到它的序型，同时给出编码单射 (`injL-ot`{.Agda})。计数工具 (`no-fin`{.Agda}、`coded→ambient`{.Agda})、单射的乘积 (`prod-inj`{.Agda}) 与移位 (`Shift`{.Agda}) 供给模块 `Step`{.Agda}，在其中每个塌缩值都被界在基数之下，于是序型包含在基数之中。描述原理用于构造这些集合所用的、对任意公式的分离与替换。下一章关于最小见证，把逐点的见证存在性转化为可定义映射。
 <!--ja-->
 ## まとめ
 

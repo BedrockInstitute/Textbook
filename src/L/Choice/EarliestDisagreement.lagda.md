@@ -36,10 +36,10 @@ open import FOL.Syntax using
   ( Formula; var; con; _∈̇_; _≐_; _∧̇_; ¬̇_; ∃̇_; ∀̇∈; ∃̇∈ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; recPath )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ∈-asFiber; member )
-open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→ )
-open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj′ )
+open import V.Constructions {ℓ} Ω♯r using ( ∅-empty; #_; ω; ω→; #∈ω )
+open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #mono; #-inj )
 open import V.Ordinal {ℓ} Ω♯r
-  using ( IsOrd; numeral-ord; #∈ω; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
+  using ( IsOrd; numeral-ord; ∈#-elim; #∈#-elim; mem-ord; boundingOrd )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; Lset; Lset→isL; Lset-mono; _⊨̃_ )
 open import L.Stage {ℓ} Ω♯r using ( stage; stage-ord; stage-mem )
 open import L.Axioms.Basic {ℓ} Ω♯r
@@ -2939,18 +2939,18 @@ approxVals k m hm u hu = recPath (u .fst) ((relAt m) .fst) named
 ```
 
 <!--en-->
-Injectivity of pairing splits the equation of the two pairs into equations of the coordinates, and injectivity of numerals (`#-inj′`{.Agda}) identifies `m`{.Agda} with `j`{.Agda}. So `u`{.Agda} equals `relAt j`{.Agda}, which is `relAt m`{.Agda}.
+Injectivity of pairing splits the equation of the two pairs into equations of the coordinates, and injectivity of numerals (`#-inj`{.Agda}) identifies `m`{.Agda} with `j`{.Agda}. So `u`{.Agda} equals `relAt j`{.Agda}, which is `relAt m`{.Agda}.
 <!--zh-->
-有序对的单射性把两个有序对的等式拆成坐标的等式，数码的单射性 (`#-inj′`{.Agda}) 把 `m`{.Agda} 与 `j`{.Agda} 等同起来。于是 `u`{.Agda} 等于 `relAt j`{.Agda}，即 `relAt m`{.Agda}。
+有序对的单射性把两个有序对的等式拆成坐标的等式，数码的单射性 (`#-inj`{.Agda}) 把 `m`{.Agda} 与 `j`{.Agda} 等同起来。于是 `u`{.Agda} 等于 `relAt j`{.Agda}，即 `relAt m`{.Agda}。
 <!--ja-->
-順序対の単射性が二つの順序対の等式を座標の等式に分け、数項の単射性 (`#-inj′`{.Agda}) が `m`{.Agda} と `j`{.Agda} を同定する。したがって `u`{.Agda} は `relAt j`{.Agda}、すなわち `relAt m`{.Agda} に等しい。
+順序対の単射性が二つの順序対の等式を座標の等式に分け、数項の単射性 (`#-inj`{.Agda}) が `m`{.Agda} と `j`{.Agda} を同定する。したがって `u`{.Agda} は `relAt j`{.Agda}、すなわち `relAt m`{.Agda} に等しい。
 <!--/-->
 
 ```agda
   named : Σ[ j ∶ ℕ ] ((j < k) × (pr (# m) (u .fst) ≡ pr (# j) ((relAt j) .fst)))
         → u .fst ≡ (relAt m) .fst
   named (j , (hj , q)) = pr-inj q .snd
-    ∙ cong (λ i → (relAt i) .fst) (sym (#-inj′ (pr-inj q .fst)))
+    ∙ cong (λ i → (relAt i) .fst) (sym (#-inj (pr-inj q .fst)))
 ```
 
 <!--en-->

@@ -59,11 +59,11 @@ open import FOL.Manipulation.ConstantOccurrences using ( countFo; constantsFo )
 open import FOL.Manipulation.ParameterAbstraction using ( absFo; ⊨-abs₁ )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; sett; sep; trunc; 𝒮̃ᵥ; locallySmall )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; ↪-inj )
-open import V.Constructions {ℓ} Ω♯r using ( self∈sucV; #_; ω )
+open import V.Constructions {ℓ} Ω♯r using ( self∈sucV; #_; ω; #∈ω )
 open import V.Coding {ℓ} Ω♯r using ( pr; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( Lset; Lset-mono; 𝒟ₒ; 𝒟ₒ-inv )
 open import L.Definability {ℓ} Ω♯r using ( module DefOf )
-open import V.Ordinal {ℓ} Ω♯r using ( numeral-ord; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( numeral-ord )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset-suc )
 open import L.Axioms.Basic {ℓ} Ω♯r using ( pr∈Lset-suc )
 open import L.Choice.FiniteStageOrders {ℓ} Ω♯r using ( Limit; inSome; limitOrder; Tri-map; leastExistsˢ )
@@ -474,7 +474,7 @@ Everything from here on is relative to a stage `A`{.Agda} and a strict well-orde
 <!--ja-->
 ## 名前とその指すもの
 
-ここから先は、すべて一つの段階 `A`{.Agda} と、その正準な提示 `⟪ A ⟫`{.Agda} (要素の小さな添字の型) 上の狭義整列順序 `w`{.Agda} に相対的である。名前の第三の鍵はパラメータを比較するので、名前の上の順序にはパラメータの上の順序 `w`{.Agda} が必要であり、両者ともモジュール `Naming`{.Agda} の引数である。名前は、数 `k`{.Agda}、変数位置を `suc k`{.Agda} 個もつ無パラメータの論理式、`⟪ A ⟫`{.Agda} のパラメータ `k`{.Agda} 個のベクトルからなる。添字ゼロの変数は部分集合を切り出すための変数であり、他の変数がパラメータを受け取る。
+ここから先は、すべて一つの段階 `A`{.Agda} と、その正準な提示 `⟪ A ⟫`{.Agda} (要素の小さな添字型) 上の狭義整列順序 `w`{.Agda} に相対的である。名前の第三の鍵はパラメータを比較するので、名前の上の順序にはパラメータの上の順序 `w`{.Agda} が必要であり、両者ともモジュール `Naming`{.Agda} の引数である。名前は、数 `k`{.Agda}、変数位置を `suc k`{.Agda} 個もつ無パラメータの論理式、`⟪ A ⟫`{.Agda} のパラメータ `k`{.Agda} 個のベクトルからなる。添字ゼロの変数は部分集合を切り出すための変数であり、他の変数がパラメータを受け取る。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -588,7 +588,7 @@ Satisfaction of formulas in the restricted structure, with truth values in the n
 <!--zh-->
 **构造** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上取值于 `hProp ℓ`{.Agda} 的谓词确定 `A`{.Agda} 的一个子集：它是由「索引 `m`{.Agda} 与谓词在 `m`{.Agda} 处的证明」所成的对呈现的集合，每个对送到元素 `⟪ A ⟫↪ m`{.Agda}。索引类型位于 `Type ℓ`{.Agda}，这是 `sett`{.Agda} 所要求的；所以谓词必须取值于小命题，而不能取值于零化命题 `Ω♯⁺ ℓ`{.Agda}，后者的底层类型高一等级。
 <!--ja-->
-**構成** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上の `hProp ℓ`{.Agda} に値をとる述語は、`A`{.Agda} の部分集合を定める。それは、添字 `m`{.Agda} と `m`{.Agda} での述語の証明の対によって提示される集合であり、各対は要素 `⟪ A ⟫↪ m`{.Agda} に送られる。添字の型は `sett`{.Agda} が要求するとおり `Type ℓ`{.Agda} にある。述語が小さな命題に値をとらなければならず、零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとれないのはこのためである。零化命題の基礎型は一つ上のレベルにある。
+**構成** (`subsetOf`{.Agda}) `⟪ A ⟫`{.Agda} 上の `hProp ℓ`{.Agda} に値をとる述語は、`A`{.Agda} の部分集合を定める。それは、添字 `m`{.Agda} と `m`{.Agda} での述語の証明の対によって提示される集合であり、各対は要素 `⟪ A ⟫↪ m`{.Agda} に送られる。添字型は `sett`{.Agda} が要求するとおり `Type ℓ`{.Agda} にある。述語が小さな命題に値をとらなければならず、零化命題 `Ω♯⁺ ℓ`{.Agda} に値をとれないのはこのためである。零化命題の基礎型は一つ上のレベルにある。
 <!--/-->
 
 ```agda

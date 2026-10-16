@@ -26,7 +26,7 @@ open import Base.DoubleNegationSheaf
 
 The irrefutable propositions range over a fixed level `ℓ₀`{.Agda}, and the chapter uses no assumption. The signatures below also mention the levels `ℓa`{.Agda} and `ℓr`{.Agda} of the type and the relation, and the levels `ℓy`{.Agda} and `ℓz`{.Agda} of the targets of recursion and induction. The `variable`{.Agda} declaration lets Agda quantify over them implicitly. Two lemmas of the Cubical library supply the paths that the path constructors require in a family of propositions. Over a path, `isProp→PathP`{.Agda} gives a dependent path between any two endpoints; over a square, `isProp→SquareP`{.Agda} fills the square from any four sides.
 <!--zh-->
-[可及性]{.term-intro #accessibility}是良基性的标准构造性表述：当一个元素之下的每个元素都可及时，它本身就可及；对可及性的归纳不需要极小元。[层]{.term-ref #sheaf}把以[不可反驳命题]{.term-ref #irrefutable-proposition}的证明为指标的元素族粘合成它的一个元素，[零化命题]{.term-ref #null-proposition}则只要能由这样的命题推出就成立。普通的可及性没有这种粘合。本章为可及性的证据加入粘合，得到[层化可及性]{.term-intro #sheafified-accessibility}，并检验它是否仍能完成良基性的工作。我们先定义 `Acc♯`{.Agda} 与 `WellFounded♯`{.Agda}，再构造到[层]{.term-ref #sheaf}族的递归，证明证据构成命题，证明到零化命题的归纳，最后证明不存在无穷下降。我们要问：
+[可及性]{.term-intro #accessibility}是良基性的标准构造性表述：当一个元素之下的每个元素都可及时，它本身就可及；对可及性的归纳不需要极小元。[层]{.term-ref #sheaf}把以[不可反驳命题]{.term-ref #irrefutable-proposition}的证明为索引的元素族粘合成它的一个元素，[零化命题]{.term-ref #null-proposition}则只要能由这样的命题推出就成立。普通的可及性没有这种粘合。本章为可及性的证据加入粘合，得到[层化可及性]{.term-intro #sheafified-accessibility}，并检验它是否仍能完成良基性的工作。我们先定义 `Acc♯`{.Agda} 与 `WellFounded♯`{.Agda}，再构造到[层]{.term-ref #sheaf}族的递归，证明证据构成命题，证明到零化命题的归纳，最后证明不存在无穷下降。我们要问：
 
 - 可及性的证据能否沿不可反驳命题粘合而仍是命题？
 - 它支持哪些递归与归纳原理？
@@ -95,7 +95,7 @@ Because `glue`{.Agda} quantifies over `hProp ℓ₀`{.Agda}, a type one level ab
 **定义** (`Acc♯`{.Agda}) 给定 `x : A`{.Agda}，`x`{.Agda} 的可及性证据的类型 `Acc♯ x`{.Agda} 是一个有五个构造子的[高阶归纳类型]{.term-ref #higher-inductive-type}。其中两个产生证据：
 
 - `acc`{.Agda} 是普通可及性的构造子：`x`{.Agda} 的每个前驱的证据给出 `x`{.Agda} 的证据。
-- `glue`{.Agda} 取一个不可反驳的 `P : hProp ℓ₀`{.Agda}、它的不可反驳性证明，以及一族以 `P`{.Agda} 的证明为指标的 `x`{.Agda} 的证据，返回 `x`{.Agda} 的一个证据。
+- `glue`{.Agda} 取一个不可反驳的 `P : hProp ℓ₀`{.Agda}、它的不可反驳性证明，以及一族以 `P`{.Agda} 的证明为索引的 `x`{.Agda} 的证据，返回 `x`{.Agda} 的一个证据。
 
 由于 `glue`{.Agda} 对 `hProp ℓ₀`{.Agda} 量化，而这个类型比 `ℓ₀`{.Agda} 高一级，`Acc♯ x`{.Agda} 的等级是 `ℓ-suc ℓ₀`{.Agda} 与 `A`{.Agda}、关系的等级中的最大者。
 <!--ja-->
@@ -230,7 +230,7 @@ The target of recursion is therefore a family of sheaves that are h-sets. The mo
 <!--en-->
 **Proof** Define `rec`{.Agda} constructor by constructor. On `acc f`{.Agda}, apply `step`{.Agda} to the values of `rec`{.Agda} at the evidence `f y r`{.Agda} for the predecessors. On `glue P d h`{.Agda}, the values `rec (h p)`{.Agda} form a family over the proofs of `P`{.Agda} in the sheaf `Y x`{.Agda}, and `glueSheaf`{.Agda} glues it.
 <!--zh-->
-**证明** 逐个构造子定义 `rec`{.Agda}。对 `acc f`{.Agda}，把 `step`{.Agda} 作用于 `rec`{.Agda} 在各前驱的证据 `f y r`{.Agda} 上的值。对 `glue P d h`{.Agda}，各个值 `rec (h p)`{.Agda} 构成[层]{.term-ref #sheaf} `Y x`{.Agda} 中以 `P`{.Agda} 的证明为指标的一族，由 `glueSheaf`{.Agda} 把它粘合。
+**证明** 逐个构造子定义 `rec`{.Agda}。对 `acc f`{.Agda}，把 `step`{.Agda} 作用于 `rec`{.Agda} 在各前驱的证据 `f y r`{.Agda} 上的值。对 `glue P d h`{.Agda}，各个值 `rec (h p)`{.Agda} 构成[层]{.term-ref #sheaf} `Y x`{.Agda} 中以 `P`{.Agda} 的证明为索引的一族，由 `glueSheaf`{.Agda} 把它粘合。
 <!--ja-->
 **証明** 構成子ごとに `rec`{.Agda} を定義する。`acc f`{.Agda} では、前者たちの証拠 `f y r`{.Agda} での `rec`{.Agda} の値に `step`{.Agda} を適用する。`glue P d h`{.Agda} では、値 `rec (h p)`{.Agda} が層 `Y x`{.Agda} の中で `P`{.Agda} の証明で添字づけられた族をなし、`glueSheaf`{.Agda} がそれを貼り合わせる。
 <!--/-->
@@ -631,7 +631,7 @@ An infinite descending sequence is a function `f : ℕ → A`{.Agda} with `f (su
 <!--zh-->
 ## 无穷下降不存在
 
-无穷下降序列是一个函数 `f : ℕ → A`{.Agda}，对每个 `n`{.Agda} 都有 `f (suc n) < f n`{.Agda}。要说明良基关系没有这种序列，通常的论证是用归纳证明任何元素都不出现在这样的序列中。对元素 `x`{.Agda}，这个陈述在每个指标 `n`{.Agda} 处给出 `f n ≡ x`{.Agda} 的一个反驳。反驳是零化命题，因为以不可反驳的 `P`{.Agda} 的证明为指标的一族反驳会反驳 `P`{.Agda}，而这是不可能的。取值于零化命题的依值函数也是零化命题，所以上面的归纳原理适用。
+无穷下降序列是一个函数 `f : ℕ → A`{.Agda}，对每个 `n`{.Agda} 都有 `f (suc n) < f n`{.Agda}。要说明良基关系没有这种序列，通常的论证是用归纳证明任何元素都不出现在这样的序列中。对元素 `x`{.Agda}，这个陈述在每个索引 `n`{.Agda} 处给出 `f n ≡ x`{.Agda} 的一个反驳。反驳是零化命题，因为以不可反驳的 `P`{.Agda} 的证明为索引的一族反驳会反驳 `P`{.Agda}，而这是不可能的。取值于零化命题的依值函数也是零化命题，所以上面的归纳原理适用。
 
 **定理** (`no-descent`{.Agda}) 若 `_<_`{.Agda} 在层化意义下良基，则没有序列 `f : ℕ → A`{.Agda} 能对每个 `n`{.Agda} 都满足 `f (suc n) < f n`{.Agda}：这样的序列会给出空类型 `⊥₀`{.Agda} 的元素。
 <!--ja-->
@@ -649,7 +649,7 @@ An infinite descending sequence is a function `f : ℕ → A`{.Agda} with `f (su
 <!--en-->
 **Proof** Let `wf`{.Agda}, a sequence `f`{.Agda} and a proof `desc`{.Agda} of its descent be given. Let `Avoid x`{.Agda} be the proposition that every index `n`{.Agda} gives a refutation of `f n ≡ x`{.Agda}. Induction proves `Avoid x`{.Agda} for every `x`{.Agda}. Applied at `f zero`{.Agda} to the index `zero`{.Agda} and the path `refl`{.Agda}, it gives the element of `⊥₀`{.Agda}.
 <!--zh-->
-**证明** 给定 `wf`{.Agda}、序列 `f`{.Agda} 及其下降性的证明 `desc`{.Agda}。令 `Avoid x`{.Agda} 为这样的命题：每个指标 `n`{.Agda} 都给出 `f n ≡ x`{.Agda} 的一个反驳。归纳对每个 `x`{.Agda} 证明 `Avoid x`{.Agda}。在 `f zero`{.Agda} 处把它作用于指标 `zero`{.Agda} 与路径 `refl`{.Agda}，就得到 `⊥₀`{.Agda} 的元素。
+**证明** 给定 `wf`{.Agda}、序列 `f`{.Agda} 及其下降性的证明 `desc`{.Agda}。令 `Avoid x`{.Agda} 为这样的命题：每个索引 `n`{.Agda} 都给出 `f n ≡ x`{.Agda} 的一个反驳。归纳对每个 `x`{.Agda} 证明 `Avoid x`{.Agda}。在 `f zero`{.Agda} 处把它作用于索引 `zero`{.Agda} 与路径 `refl`{.Agda}，就得到 `⊥₀`{.Agda} 的元素。
 <!--ja-->
 **証明** `wf`{.Agda}、列 `f`{.Agda}、その降下の証明 `desc`{.Agda} が与えられたとする。`Avoid x`{.Agda} を、各添字 `n`{.Agda} が `f n ≡ x`{.Agda} の反駁を与えるという命題とする。帰納法により、すべての `x`{.Agda} について `Avoid x`{.Agda} が示される。それを `f zero`{.Agda} で、添字 `zero`{.Agda} とパス `refl`{.Agda} に適用すれば `⊥₀`{.Agda} の元が得られる。
 <!--/-->
@@ -664,7 +664,7 @@ An infinite descending sequence is a function `f : ℕ → A`{.Agda} with `f (su
 <!--en-->
 The proposition `Avoid x`{.Agda} is null, by the argument above. Let an irrefutable `P`{.Agda} with irrefutability proof `d`{.Agda}, a family `g`{.Agda} of proofs of `Avoid x`{.Agda} over the proofs of `P`{.Agda}, an index `n`{.Agda} and `e : f n ≡ x`{.Agda} be given. The function sending `p`{.Agda} to `g p n e`{.Agda} refutes `P`{.Agda}, and `d`{.Agda} turns that refutation into an element of `⊥₀`{.Agda}.
 <!--zh-->
-由上面的论证，命题 `Avoid x`{.Agda} 是零化命题。给定不可反驳的 `P`{.Agda} 及其不可反驳性证明 `d`{.Agda}、以 `P`{.Agda} 的证明为指标的一族 `Avoid x`{.Agda} 的证明 `g`{.Agda}、指标 `n`{.Agda} 以及 `e : f n ≡ x`{.Agda}。把 `p`{.Agda} 送到 `g p n e`{.Agda} 的函数反驳了 `P`{.Agda}，而 `d`{.Agda} 把这个反驳变成 `⊥₀`{.Agda} 的元素。
+由上面的论证，命题 `Avoid x`{.Agda} 是零化命题。给定不可反驳的 `P`{.Agda} 及其不可反驳性证明 `d`{.Agda}、以 `P`{.Agda} 的证明为索引的一族 `Avoid x`{.Agda} 的证明 `g`{.Agda}、索引 `n`{.Agda} 以及 `e : f n ≡ x`{.Agda}。把 `p`{.Agda} 送到 `g p n e`{.Agda} 的函数反驳了 `P`{.Agda}，而 `d`{.Agda} 把这个反驳变成 `⊥₀`{.Agda} 的元素。
 <!--ja-->
 上の議論により、命題 `Avoid x`{.Agda} は零化命題である。反論不能な `P`{.Agda} とその反論不能性の証明 `d`{.Agda}、`P`{.Agda} の証明で添字づけられた `Avoid x`{.Agda} の証明の族 `g`{.Agda}、添字 `n`{.Agda}、`e : f n ≡ x`{.Agda} が与えられたとする。`p`{.Agda} を `g p n e`{.Agda} へ送る関数は `P`{.Agda} を反駁し、`d`{.Agda} がその反駁を `⊥₀`{.Agda} の元に変える。
 <!--/-->
@@ -677,7 +677,7 @@ The proposition `Avoid x`{.Agda} is null, by the argument above. Let an irrefuta
 <!--en-->
 For the induction step, the hypothesis `ih`{.Agda} says that `Avoid`{.Agda} holds at every predecessor of `x`{.Agda}. Let an index `n`{.Agda} and `e : f n ≡ x`{.Agda} be given. Transporting the descent `desc n : f (suc n) < f n`{.Agda} along `e`{.Agda} shows that `f (suc n)`{.Agda} is a predecessor of `x`{.Agda}. Then `ih`{.Agda} at `f (suc n)`{.Agda}, applied to the index `suc n`{.Agda} and `refl`{.Agda}, gives the element of `⊥₀`{.Agda}.
 <!--zh-->
-对于归纳步骤，假设 `ih`{.Agda} 说 `Avoid`{.Agda} 在 `x`{.Agda} 的每个前驱处成立。给定指标 `n`{.Agda} 与 `e : f n ≡ x`{.Agda}。沿 `e`{.Agda} 传送下降性 `desc n : f (suc n) < f n`{.Agda}，可知 `f (suc n)`{.Agda} 是 `x`{.Agda} 的前驱。于是 `ih`{.Agda} 在 `f (suc n)`{.Agda} 处作用于指标 `suc n`{.Agda} 与 `refl`{.Agda}，给出 `⊥₀`{.Agda} 的元素。
+对于归纳步骤，假设 `ih`{.Agda} 说 `Avoid`{.Agda} 在 `x`{.Agda} 的每个前驱处成立。给定索引 `n`{.Agda} 与 `e : f n ≡ x`{.Agda}。沿 `e`{.Agda} 传送下降性 `desc n : f (suc n) < f n`{.Agda}，可知 `f (suc n)`{.Agda} 是 `x`{.Agda} 的前驱。于是 `ih`{.Agda} 在 `f (suc n)`{.Agda} 处作用于索引 `suc n`{.Agda} 与 `refl`{.Agda}，给出 `⊥₀`{.Agda} 的元素。
 <!--ja-->
 帰納法の段階では、仮定 `ih`{.Agda} は `x`{.Agda} のすべての前者で `Avoid`{.Agda} が成り立つと述べる。添字 `n`{.Agda} と `e : f n ≡ x`{.Agda} が与えられたとする。降下 `desc n : f (suc n) < f n`{.Agda} を `e`{.Agda} に沿って移すと、`f (suc n)`{.Agda} が `x`{.Agda} の前者であることがわかる。そこで `f (suc n)`{.Agda} での `ih`{.Agda} を添字 `suc n`{.Agda} と `refl`{.Agda} に適用すれば、`⊥₀`{.Agda} の元が得られる。
 <!--/-->

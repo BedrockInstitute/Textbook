@@ -32,8 +32,8 @@ module L.GCH.BoundedSubset {ℓ : Level} (ds : Description ℓ) (Ω♯r : Ω♯R
 open import Base.DoubleNegationSheaf using ( Ω♯⁺≡; ∣_∣♯; rec♯ )
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionalV )
-open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ⁅_⁆s )
-open import V.Ordinal {ℓ} Ω♯r using ( IsOrd; #∈ω )
+open import V.Constructions {ℓ} Ω♯r using ( ω; sucV; #_; ⁅_⁆s; #∈ω )
+open import V.Ordinal {ℓ} Ω♯r using ( IsOrd )
 open import L.Constructible {ℓ} Ω♯r
   using ( 𝒮̃ʟ; isL; isL-trans; Lset; Lset-mono; Lset-trans )
 open import L.Ordinal.Stages {ℓ} Ω♯r using ( ord∈Lset→∈ )
