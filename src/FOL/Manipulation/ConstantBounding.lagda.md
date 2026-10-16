@@ -226,25 +226,25 @@ An unbounded quantifier converts the certificate of its body by the induction hy
 
 We now apply a partial map to a certified formula. We first define the application on terms and formulas. We then show that the result agrees with the original in a common constant domain, and finally that it keeps the original's Δ₀ witness.
 
-The data are as follows. A predicate `P`{.Agda} on the source constant domain `K`{.Agda} and a map `down : (c : K) → P c → K'`{.Agda} into the target constant domain `K'`{.Agda} form the partial map. A map defined on all of `K`{.Agda} would not do. If `K'`{.Agda} consists of the pairs of a constant `c`{.Agda} and a proof of `P c`{.Agda}, a constant without such a proof has no image. To compare a formula over `K`{.Agda} with one over `K'`{.Agda}, we also fix a common constant domain `W`{.Agda} with maps `proj : K → W`{.Agda} and `up : K' → W`{.Agda}. The partial map must respect them: `down-correct`{.Agda} gives, for every `c`{.Agda} and `p : P c`{.Agda}, a path `up (down c p) ≡ proj c`{.Agda}.
+The data are as follows. A predicate `P`{.Agda} on the source constant domain `K`{.Agda} and a map `down : (c : K) → P c → K'`{.Agda} into the target constant domain `K'`{.Agda} form the partial map. A map defined on all of `K`{.Agda} would not do. If `K'`{.Agda} consists of the pairs of a constant `c`{.Agda} and a proof of `P c`{.Agda}, a constant without such a proof has no image. To compare a formula over `K`{.Agda} with one over `K'`{.Agda}, we also fix a common constant domain `W`{.Agda} with maps `fromK : K → W`{.Agda} and `fromK' : K' → W`{.Agda}. The partial map must respect them: `down-correct`{.Agda} gives, for every `c`{.Agda} and `p : P c`{.Agda}, a path `fromK' (down c p) ≡ fromK c`{.Agda}.
 
-For example, take `K'`{.Agda} to be `Σ[ c ∶ K ] P c`{.Agda}, `W`{.Agda} to be `K`{.Agda} itself, `proj`{.Agda} to be `id`{.Agda}, and `up`{.Agda} to be the first projection `λ x → x .fst`{.Agda}. The partial map `λ c p → c , p`{.Agda} pairs a constant with its proof, and `down-correct`{.Agda} holds by `refl`{.Agda}, since the first projection of `(c , p)`{.Agda} is `c`{.Agda}. The submodule `Relabel`{.Agda} fixes these data in general.
+For example, take `K'`{.Agda} to be `Σ[ c ∶ K ] P c`{.Agda}, `W`{.Agda} to be `K`{.Agda} itself, `fromK`{.Agda} to be `id`{.Agda}, and `fromK'`{.Agda} to be the first projection `λ x → x .fst`{.Agda}. The partial map `λ c p → c , p`{.Agda} pairs a constant with its proof, and `down-correct`{.Agda} holds by `refl`{.Agda}, since the first projection of `(c , p)`{.Agda} is `c`{.Agda}. The submodule `Relabel`{.Agda} fixes these data in general.
 <!--zh-->
 ## 沿部分映射作常元改名
 
 现在把部分映射作用于带证书的公式。我们先在词项与公式上定义这一作用，再证明结果在公共常元域中与原公式相符，最后证明它保留原公式的 Δ₀ 见证。
 
-所需的数据如下。源常元域 `K`{.Agda} 上的谓词 `P`{.Agda}，与映到目标常元域 `K'`{.Agda} 的映射 `down : (c : K) → P c → K'`{.Agda}，一起构成部分映射。在整个 `K`{.Agda} 上有定义的映射不够用：若 `K'`{.Agda} 由常元 `c`{.Agda} 与 `P c`{.Agda} 的证明组成的对构成，没有这种证明的常元就没有像。为了比较 `K`{.Agda} 上的公式与 `K'`{.Agda} 上的公式，我们还固定一个公共常元域 `W`{.Agda} 以及映射 `proj : K → W`{.Agda} 与 `up : K' → W`{.Agda}。部分映射必须与它们相容：`down-correct`{.Agda} 对每个 `c`{.Agda} 与 `p : P c`{.Agda} 给出路径 `up (down c p) ≡ proj c`{.Agda}。
+所需的数据如下。源常元域 `K`{.Agda} 上的谓词 `P`{.Agda}，与映到目标常元域 `K'`{.Agda} 的映射 `down : (c : K) → P c → K'`{.Agda}，一起构成部分映射。在整个 `K`{.Agda} 上有定义的映射不够用：若 `K'`{.Agda} 由常元 `c`{.Agda} 与 `P c`{.Agda} 的证明组成的对构成，没有这种证明的常元就没有像。为了比较 `K`{.Agda} 上的公式与 `K'`{.Agda} 上的公式，我们还固定一个公共常元域 `W`{.Agda} 以及映射 `fromK : K → W`{.Agda} 与 `fromK' : K' → W`{.Agda}。部分映射必须与它们相容：`down-correct`{.Agda} 对每个 `c`{.Agda} 与 `p : P c`{.Agda} 给出路径 `fromK' (down c p) ≡ fromK c`{.Agda}。
 
-例如，取 `K'`{.Agda} 为 `Σ[ c ∶ K ] P c`{.Agda}，`W`{.Agda} 为 `K`{.Agda} 本身，`proj`{.Agda} 为 `id`{.Agda}，`up`{.Agda} 为第一投影 `λ x → x .fst`{.Agda}。部分映射 `λ c p → c , p`{.Agda} 把常元与其证明配成对；由于 `(c , p)`{.Agda} 的第一投影就是 `c`{.Agda}，`down-correct`{.Agda} 由 `refl`{.Agda} 成立。子模块 `Relabel`{.Agda} 一般地固定这些数据。
+例如，取 `K'`{.Agda} 为 `Σ[ c ∶ K ] P c`{.Agda}，`W`{.Agda} 为 `K`{.Agda} 本身，`fromK`{.Agda} 为 `id`{.Agda}，`fromK'`{.Agda} 为第一投影 `λ x → x .fst`{.Agda}。部分映射 `λ c p → c , p`{.Agda} 把常元与其证明配成对；由于 `(c , p)`{.Agda} 的第一投影就是 `c`{.Agda}，`down-correct`{.Agda} 由 `refl`{.Agda} 成立。子模块 `Relabel`{.Agda} 一般地固定这些数据。
 <!--ja-->
 ## 部分写像に沿った定数の改名
 
 ここで部分写像を証明書付きの論理式に適用する。まず項と論理式に対するこの作用を定義し、次に結果が共通の定数域で元の論理式と一致することを示し、最後に元の論理式の Δ₀ の証拠が保たれることを示す。
 
-必要なデータは次のとおりである。源の定数域 `K`{.Agda} 上の述語 `P`{.Agda} と、目標の定数域 `K'`{.Agda} への写像 `down : (c : K) → P c → K'`{.Agda} が部分写像をなす。`K`{.Agda} 全体で定義された写像では足りない。`K'`{.Agda} が定数 `c`{.Agda} と `P c`{.Agda} の証明の対からなる場合、そのような証明をもたない定数には像がないからである。`K`{.Agda} 上の論理式と `K'`{.Agda} 上の論理式を比べるために、さらに共通の定数域 `W`{.Agda} と写像 `proj : K → W`{.Agda}、`up : K' → W`{.Agda} を固定する。部分写像はこれらと整合しなければならない。`down-correct`{.Agda} は、各 `c`{.Agda} と `p : P c`{.Agda} に対してパス `up (down c p) ≡ proj c`{.Agda} を与える。
+必要なデータは次のとおりである。源の定数域 `K`{.Agda} 上の述語 `P`{.Agda} と、目標の定数域 `K'`{.Agda} への写像 `down : (c : K) → P c → K'`{.Agda} が部分写像をなす。`K`{.Agda} 全体で定義された写像では足りない。`K'`{.Agda} が定数 `c`{.Agda} と `P c`{.Agda} の証明の対からなる場合、そのような証明をもたない定数には像がないからである。`K`{.Agda} 上の論理式と `K'`{.Agda} 上の論理式を比べるために、さらに共通の定数域 `W`{.Agda} と写像 `fromK : K → W`{.Agda}、`fromK' : K' → W`{.Agda} を固定する。部分写像はこれらと整合しなければならない。`down-correct`{.Agda} は、各 `c`{.Agda} と `p : P c`{.Agda} に対してパス `fromK' (down c p) ≡ fromK c`{.Agda} を与える。
 
-たとえば `K'`{.Agda} を `Σ[ c ∶ K ] P c`{.Agda}、`W`{.Agda} を `K`{.Agda} 自身、`proj`{.Agda} を `id`{.Agda}、`up`{.Agda} を第一射影 `λ x → x .fst`{.Agda} とする。部分写像 `λ c p → c , p`{.Agda} は定数とその証明を組にし、`(c , p)`{.Agda} の第一射影は `c`{.Agda} なので、`down-correct`{.Agda} は `refl`{.Agda} で成り立つ。部分モジュール `Relabel`{.Agda} は、これらのデータを一般に固定する。
+たとえば `K'`{.Agda} を `Σ[ c ∶ K ] P c`{.Agda}、`W`{.Agda} を `K`{.Agda} 自身、`fromK`{.Agda} を `id`{.Agda}、`fromK'`{.Agda} を第一射影 `λ x → x .fst`{.Agda} とする。部分写像 `λ c p → c , p`{.Agda} は定数とその証明を組にし、`(c , p)`{.Agda} の第一射影は `c`{.Agda} なので、`down-correct`{.Agda} は `refl`{.Agda} で成り立つ。部分モジュール `Relabel`{.Agda} は、これらのデータを一般に固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -255,39 +255,39 @@ module Relabel
   {K  : Type ℓk}
   {K' : Type ℓk'}
   {W  : Type ℓv}
-  (proj : K → W)
-  (up   : K' → W)
-  (P    : K → Type ℓp)
-  (down : (c : K) → P c → K')
-  (down-correct : (c : K) (p : P c) → up (down c p) ≡ proj c)
+  (fromK  : K → W)
+  (fromK' : K' → W)
+  (P      : K → Type ℓp)
+  (down   : (c : K) → P c → K')
+  (down-correct : (c : K) (p : P c) → fromK' (down c p) ≡ fromK c)
   where
 ```
 </summary>
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`liftTm`{.Agda} `liftFo`{.Agda}) For a term or formula over `K`{.Agda} with a `P`{.Agda}-certificate, define a term or formula over `K'`{.Agda} of the same [arity]{.term-ref #arity}. It replaces each constant by its image under `down`{.Agda}.
+**Construction** (`relabelTm`{.Agda} `relabelFo`{.Agda}) For a term or formula over `K`{.Agda} with a `P`{.Agda}-certificate, define a term or formula over `K'`{.Agda} of the same [arity]{.term-ref #arity}. It replaces each constant by its image under `down`{.Agda}.
 
-- `liftTm`{.Agda} sends `con c`{.Agda} with certificate `p : P c`{.Agda} to `con (down c p)`{.Agda}, and returns a variable unchanged.
-- `liftFo`{.Agda} applies `liftTm`{.Agda} to each term of a formula, with the certificate of that term, and keeps every connective and quantifier.
+- `relabelTm`{.Agda} sends `con c`{.Agda} with certificate `p : P c`{.Agda} to `con (down c p)`{.Agda}, and returns a variable unchanged.
+- `relabelFo`{.Agda} applies `relabelTm`{.Agda} to each term of a formula, with the certificate of that term, and keeps every connective and quantifier.
 <!--zh-->
-**构造** (`liftTm`{.Agda} `liftFo`{.Agda}) 给定 `K`{.Agda} 上带 `P`{.Agda} 证书的词项或公式，定义 `K'`{.Agda} 上[元数]{.term-ref #arity}相同的词项或公式，它把每个常元换成该常元在 `down`{.Agda} 下的像。
+**构造** (`relabelTm`{.Agda} `relabelFo`{.Agda}) 给定 `K`{.Agda} 上带 `P`{.Agda} 证书的词项或公式，定义 `K'`{.Agda} 上[元数]{.term-ref #arity}相同的词项或公式，它把每个常元换成该常元在 `down`{.Agda} 下的像。
 
-- `liftTm`{.Agda} 把带证书 `p : P c`{.Agda} 的 `con c`{.Agda} 送到 `con (down c p)`{.Agda}，变元原样返回。
-- `liftFo`{.Agda} 用每个词项自己的证书对它施加 `liftTm`{.Agda}，并保留每个联结词与量词。
+- `relabelTm`{.Agda} 把带证书 `p : P c`{.Agda} 的 `con c`{.Agda} 送到 `con (down c p)`{.Agda}，变元原样返回。
+- `relabelFo`{.Agda} 用每个词项自己的证书对它施加 `relabelTm`{.Agda}，并保留每个联结词与量词。
 <!--ja-->
-**構成** (`liftTm`{.Agda} `liftFo`{.Agda}) `K`{.Agda} 上の項または論理式とその `P`{.Agda} の証明書に対し、各定数を `down`{.Agda} による像に置き換えた、同じ[アリティ]{.term-ref #arity}の `K'`{.Agda} 上の項または論理式を定める。
+**構成** (`relabelTm`{.Agda} `relabelFo`{.Agda}) `K`{.Agda} 上の項または論理式とその `P`{.Agda} の証明書に対し、各定数を `down`{.Agda} による像に置き換えた、同じ[アリティ]{.term-ref #arity}の `K'`{.Agda} 上の項または論理式を定める。
 
-- `liftTm`{.Agda} は、証明書 `p : P c`{.Agda} をもつ `con c`{.Agda} を `con (down c p)`{.Agda} に送り、変数はそのまま返す。
-- `liftFo`{.Agda} は、論理式の各項にその項の証明書を添えて `liftTm`{.Agda} を適用し、結合子と量化子はすべて保つ。
+- `relabelTm`{.Agda} は、証明書 `p : P c`{.Agda} をもつ `con c`{.Agda} を `con (down c p)`{.Agda} に送り、変数はそのまま返す。
+- `relabelFo`{.Agda} は、論理式の各項にその項の証明書を添えて `relabelTm`{.Agda} を適用し、結合子と量化子はすべて保つ。
 <!--/-->
 
 ```agda
-  liftTm : ∀ {n} (t : Term K n) → BoundedTm P t → Term K' n
-  liftTm (con c) p = con (down c p)
-  liftTm (var i) _ = var i
+  relabelTm : ∀ {n} (t : Term K n) → BoundedTm P t → Term K' n
+  relabelTm (con c) p = con (down c p)
+  relabelTm (var i) _ = var i
 
-  liftFo : ∀ {n} (φ : Formula K n) → BoundedFo P φ → Formula K' n
+  relabelFo : ∀ {n} (φ : Formula K n) → BoundedFo P φ → Formula K' n
 ```
 
 <!--en-->
@@ -299,11 +299,11 @@ An atomic formula is rebuilt from its two relabelled terms, and a connective fro
 <!--/-->
 
 ```agda
-  liftFo (t ∈̇ u)  (ht , hu) = liftTm t ht ∈̇ liftTm u hu
-  liftFo (t ≐ u)  (ht , hu) = liftTm t ht ≐ liftTm u hu
-  liftFo (φ ∧̇ ψ)  (hφ , hψ) = liftFo φ hφ ∧̇ liftFo ψ hψ
-  liftFo (φ ∨̇ ψ)  (hφ , hψ) = liftFo φ hφ ∨̇ liftFo ψ hψ
-  liftFo (φ ⇒̇ ψ)  (hφ , hψ) = liftFo φ hφ ⇒̇ liftFo ψ hψ
+  relabelFo (t ∈̇ u)  (ht , hu) = relabelTm t ht ∈̇ relabelTm u hu
+  relabelFo (t ≐ u)  (ht , hu) = relabelTm t ht ≐ relabelTm u hu
+  relabelFo (φ ∧̇ ψ)  (hφ , hψ) = relabelFo φ hφ ∧̇ relabelFo ψ hψ
+  relabelFo (φ ∨̇ ψ)  (hφ , hψ) = relabelFo φ hφ ∨̇ relabelFo ψ hψ
+  relabelFo (φ ⇒̇ ψ)  (hφ , hψ) = relabelFo φ hφ ⇒̇ relabelFo ψ hψ
 ```
 
 <!--en-->
@@ -315,37 +315,37 @@ Falsity has no constants. A quantifier keeps its position, and a bounded quantif
 <!--/-->
 
 ```agda
-  liftFo ⊥̇        _         = ⊥̇
-  liftFo (∃̇ φ)    hφ        = ∃̇ liftFo φ hφ
-  liftFo (∀̇ φ)    hφ        = ∀̇ liftFo φ hφ
-  liftFo (∀̇∈ t φ) (ht , hφ) = ∀̇∈ (liftTm t ht) (liftFo φ hφ)
-  liftFo (∃̇∈ t φ) (ht , hφ) = ∃̇∈ (liftTm t ht) (liftFo φ hφ)
+  relabelFo ⊥̇        _         = ⊥̇
+  relabelFo (∃̇ φ)    hφ        = ∃̇ relabelFo φ hφ
+  relabelFo (∀̇ φ)    hφ        = ∀̇ relabelFo φ hφ
+  relabelFo (∀̇∈ t φ) (ht , hφ) = ∀̇∈ (relabelTm t ht) (relabelFo φ hφ)
+  relabelFo (∃̇∈ t φ) (ht , hφ) = ∃̇∈ (relabelTm t ht) (relabelFo φ hφ)
 ```
 
 <!--en-->
-In the example `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} with certificate `((p₁ , q) , (tt* , p₂))`{.Agda}, `liftFo`{.Agda} gives `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda}. Variables and the quantifier are untouched. The two occurrences of `c`{.Agda} receive the images of two proofs. Since `P c`{.Agda} need not be a proposition, `down c p₁`{.Agda} and `down c p₂`{.Agda} may differ in `K'`{.Agda}.
+In the example `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} with certificate `((p₁ , q) , (tt* , p₂))`{.Agda}, `relabelFo`{.Agda} gives `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda}. Variables and the quantifier are untouched. The two occurrences of `c`{.Agda} receive the images of two proofs. Since `P c`{.Agda} need not be a proposition, `down c p₁`{.Agda} and `down c p₂`{.Agda} may differ in `K'`{.Agda}.
 
 ### Agreement with the original
 
-Is `liftFo φ h`{.Agda} the same formula as `φ`{.Agda}? The two lie over different constant domains, so no path can compare them directly. We map both into `W`{.Agda} with `mapFo`{.Agda}: the relabelled formula along `up`{.Agda}, and the original along `proj`{.Agda}. At a single constant, `down-correct`{.Agda} already says that the two routes agree. In the example, `down c p₁`{.Agda} and `down c p₂`{.Agda} may differ, but their images `up (down c p₁)`{.Agda} and `up (down c p₂)`{.Agda} both equal `proj c`{.Agda}.
+Is `relabelFo φ h`{.Agda} the same formula as `φ`{.Agda}? The two lie over different constant domains, so no path can compare them directly. We map both into `W`{.Agda} with `mapFo`{.Agda}: the relabelled formula along `fromK'`{.Agda}, and the original along `fromK`{.Agda}. At a single constant, `down-correct`{.Agda} already says that the two routes agree. In the example, `down c p₁`{.Agda} and `down c p₂`{.Agda} may differ, but their images `fromK' (down c p₁)`{.Agda} and `fromK' (down c p₂)`{.Agda} both equal `fromK c`{.Agda}.
 
-In the figure, the top map sends a formula `φ`{.Agda} with certificate `h`{.Agda} to `liftFo φ h`{.Agda}, the right map is `mapFo up`{.Agda}, and the diagonal map is `mapFo proj`{.Agda}. The top map applies only to a formula with a certificate, which is shown above the triangle. The two lemmas below say that the two routes from `φ`{.Agda} to `Formula W n`{.Agda} agree.
+In the figure, the top map sends a formula `φ`{.Agda} with certificate `h`{.Agda} to `relabelFo φ h`{.Agda}, the right map is `mapFo fromK'`{.Agda}, and the diagonal map is `mapFo fromK`{.Agda}. The top map applies only to a formula with a certificate, which is shown above the triangle. The two lemmas below say that the two routes from `φ`{.Agda} to `Formula W n`{.Agda} agree.
 <!--zh-->
-在例子 `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} 中，取证书 `((p₁ , q) , (tt* , p₂))`{.Agda}，`liftFo`{.Agda} 给出 `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda}。变元与量词不变。`c`{.Agda} 的两次出现得到两份证明的像。由于 `P c`{.Agda} 未必是命题，`down c p₁`{.Agda} 与 `down c p₂`{.Agda} 在 `K'`{.Agda} 中可能不同。
+在例子 `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} 中，取证书 `((p₁ , q) , (tt* , p₂))`{.Agda}，`relabelFo`{.Agda} 给出 `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda}。变元与量词不变。`c`{.Agda} 的两次出现得到两份证明的像。由于 `P c`{.Agda} 未必是命题，`down c p₁`{.Agda} 与 `down c p₂`{.Agda} 在 `K'`{.Agda} 中可能不同。
 
 ### 与原公式相符
 
-`liftFo φ h`{.Agda} 与 `φ`{.Agda} 是同一条公式吗？二者位于不同的常元域上，无法直接用路径比较。我们用 `mapFo`{.Agda} 把二者都映入 `W`{.Agda}：改名后的公式沿 `up`{.Agda}，原公式沿 `proj`{.Agda}。在单个常元处，`down-correct`{.Agda} 已经说明两条路线一致。在例子中，`down c p₁`{.Agda} 与 `down c p₂`{.Agda} 可能不同，但它们的像 `up (down c p₁)`{.Agda} 与 `up (down c p₂)`{.Agda} 都等于 `proj c`{.Agda}。
+`relabelFo φ h`{.Agda} 与 `φ`{.Agda} 是同一条公式吗？二者位于不同的常元域上，无法直接用路径比较。我们用 `mapFo`{.Agda} 把二者都映入 `W`{.Agda}：改名后的公式沿 `fromK'`{.Agda}，原公式沿 `fromK`{.Agda}。在单个常元处，`down-correct`{.Agda} 已经说明两条路线一致。在例子中，`down c p₁`{.Agda} 与 `down c p₂`{.Agda} 可能不同，但它们的像 `fromK' (down c p₁)`{.Agda} 与 `fromK' (down c p₂)`{.Agda} 都等于 `fromK c`{.Agda}。
 
-图中的上方映射把带证书 `h`{.Agda} 的公式 `φ`{.Agda} 送到 `liftFo φ h`{.Agda}，右侧映射是 `mapFo up`{.Agda}，斜向映射是 `mapFo proj`{.Agda}。上方映射只适用于带证书的公式，证书写在三角形上方。下面两条引理说的是，从 `φ`{.Agda} 到 `Formula W n`{.Agda} 的两条路线一致。
+图中的上方映射把带证书 `h`{.Agda} 的公式 `φ`{.Agda} 送到 `relabelFo φ h`{.Agda}，右侧映射是 `mapFo fromK'`{.Agda}，斜向映射是 `mapFo fromK`{.Agda}。上方映射只适用于带证书的公式，证书写在三角形上方。下面两条引理说的是，从 `φ`{.Agda} 到 `Formula W n`{.Agda} 的两条路线一致。
 <!--ja-->
-例の `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} に証明書 `((p₁ , q) , (tt* , p₂))`{.Agda} を添えると、`liftFo`{.Agda} は `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda} を与える。変数と量化子は変わらない。`c`{.Agda} の二つの出現は二つの証明の像を受け取る。`P c`{.Agda} は命題とは限らないので、`down c p₁`{.Agda} と `down c p₂`{.Agda} は `K'`{.Agda} で異なりうる。
+例の `(con c ∈̇ con d) ∧̇ ∃̇ (var zero ≐ con c)`{.Agda} に証明書 `((p₁ , q) , (tt* , p₂))`{.Agda} を添えると、`relabelFo`{.Agda} は `(con (down c p₁) ∈̇ con (down d q)) ∧̇ ∃̇ (var zero ≐ con (down c p₂))`{.Agda} を与える。変数と量化子は変わらない。`c`{.Agda} の二つの出現は二つの証明の像を受け取る。`P c`{.Agda} は命題とは限らないので、`down c p₁`{.Agda} と `down c p₂`{.Agda} は `K'`{.Agda} で異なりうる。
 
 ### 元の論理式との一致
 
-`liftFo φ h`{.Agda} は `φ`{.Agda} と同じ論理式だろうか。両者は異なる定数域の上にあるので、パスで直接比べることはできない。そこで `mapFo`{.Agda} によって両方を `W`{.Agda} へ写す。改名した論理式は `up`{.Agda} に沿って、元の論理式は `proj`{.Agda} に沿って写す。一つの定数については、`down-correct`{.Agda} がすでに二つの経路の一致を述べている。例では `down c p₁`{.Agda} と `down c p₂`{.Agda} が異なりうるが、その像 `up (down c p₁)`{.Agda} と `up (down c p₂)`{.Agda} はどちらも `proj c`{.Agda} に等しい。
+`relabelFo φ h`{.Agda} は `φ`{.Agda} と同じ論理式だろうか。両者は異なる定数域の上にあるので、パスで直接比べることはできない。そこで `mapFo`{.Agda} によって両方を `W`{.Agda} へ写す。改名した論理式は `fromK'`{.Agda} に沿って、元の論理式は `fromK`{.Agda} に沿って写す。一つの定数については、`down-correct`{.Agda} がすでに二つの経路の一致を述べている。例では `down c p₁`{.Agda} と `down c p₂`{.Agda} が異なりうるが、その像 `fromK' (down c p₁)`{.Agda} と `fromK' (down c p₂)`{.Agda} はどちらも `fromK c`{.Agda} に等しい。
 
-図中の上の写像は、証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} を `liftFo φ h`{.Agda} へ送り、右の写像は `mapFo up`{.Agda}、斜めの写像は `mapFo proj`{.Agda} である。上の写像は証明書をもつ論理式にだけ適用でき、その証明書は三角形の上に示してある。次の二つの補題は、`φ`{.Agda} から `Formula W n`{.Agda} への二つの経路が一致することを述べる。
+図中の上の写像は、証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} を `relabelFo φ h`{.Agda} へ送り、右の写像は `mapFo fromK'`{.Agda}、斜めの写像は `mapFo fromK`{.Agda} である。上の写像は証明書をもつ論理式にだけ適用でき、その証明書は三角形の上に示してある。次の二つの補題は、`φ`{.Agda} から `Formula W n`{.Agda} への二つの経路が一致することを述べる。
 <!--/-->
 
 <figure class="book-diagram type-comparison" id="fig-partial-relabelling" aria-describedby="fig-partial-relabelling-caption">
@@ -365,12 +365,12 @@ $$h : \mathsf{BoundedFo}\;P\;\varphi$$
 <span class="factorization-label" style="left:12%;top:21.7%">$\mathsf{Formula}\;K\;n$</span>
 <span class="factorization-label" style="left:75%;top:21.7%">$\mathsf{Formula}\;K'\;n$</span>
 <span class="factorization-label" style="left:75%;top:82.6%">$\mathsf{Formula}\;W\;n$</span>
-<span class="factorization-label" style="left:42.5%;top:10%">$\mathsf{liftFo}\;{-}\;h$</span>
-<span class="factorization-label factorization-long-map">$\mathsf{mapFo}\;\mathit{proj}$</span>
-<span class="factorization-label" style="left:89%;top:52%">$\mathsf{mapFo}\;\mathit{up}$</span>
+<span class="factorization-label" style="left:42.5%;top:10%">$\mathsf{relabelFo}\;{-}\;h$</span>
+<span class="factorization-label factorization-long-map">$\mathsf{mapFo}\;\mathit{fromK}$</span>
+<span class="factorization-label" style="left:89%;top:52%">$\mathsf{mapFo}\;\mathit{fromK}'$</span>
 </div>
 
-$$\mathsf{mapFo}\;\mathit{up}\;(\mathsf{liftFo}\;\varphi\;h) \equiv \mathsf{mapFo}\;\mathit{proj}\;\varphi$$
+$$\mathsf{mapFo}\;\mathit{fromK}'\;(\mathsf{relabelFo}\;\varphi\;h) \equiv \mathsf{mapFo}\;\mathit{fromK}\;\varphi$$
 
 </div>
 <figcaption id="fig-partial-relabelling-caption">
@@ -385,53 +385,52 @@ Relabelling a certified formula and then mapping it into `W`{.Agda} gives the or
 </figure>
 
 <!--en-->
-**Lemma** (`liftTm-correct`{.Agda}) For a term `t`{.Agda} with certificate `h`{.Agda}, mapping `liftTm t h`{.Agda} along `up`{.Agda} gives the same term over `W`{.Agda} as mapping `t`{.Agda} along `proj`{.Agda}. The equality is a path in `Term W n`{.Agda}.
+**Lemma** (`relabelTm-correct`{.Agda}) For a term `t`{.Agda} with certificate `h`{.Agda}, mapping `relabelTm t h`{.Agda} along `fromK'`{.Agda} gives the same term over `W`{.Agda} as mapping `t`{.Agda} along `fromK`{.Agda}. The equality is a path in `Term W n`{.Agda}.
 
-**Proof** Split on `t`{.Agda}. For a constant `con c`{.Agda} with certificate `p`{.Agda}, the goal is `con (up (down c p)) ≡ con (proj c)`{.Agda}, and `cong con`{.Agda} applied to `down-correct c p`{.Agda} gives it. For a variable, both sides compute to the same variable, and the path is `refl`{.Agda}.
+**Proof** Split on `t`{.Agda}. For a constant `con c`{.Agda} with certificate `p`{.Agda}, the goal is `con (fromK' (down c p)) ≡ con (fromK c)`{.Agda}, and `cong con`{.Agda} applied to `down-correct c p`{.Agda} gives it. For a variable, both sides compute to the same variable, and the path is `refl`{.Agda}.
 <!--zh-->
-**引理** (`liftTm-correct`{.Agda}) 给定带证书 `h`{.Agda} 的词项 `t`{.Agda}，沿 `up`{.Agda} 映射 `liftTm t h`{.Agda} 与沿 `proj`{.Agda} 映射 `t`{.Agda}，得到 `W`{.Agda} 上的同一个词项。这里的相等是 `Term W n`{.Agda} 中的路径。
+**引理** (`relabelTm-correct`{.Agda}) 给定带证书 `h`{.Agda} 的词项 `t`{.Agda}，沿 `fromK'`{.Agda} 映射 `relabelTm t h`{.Agda} 与沿 `fromK`{.Agda} 映射 `t`{.Agda}，得到 `W`{.Agda} 上的同一个词项。这里的相等是 `Term W n`{.Agda} 中的路径。
 
-**证明** 对 `t`{.Agda} 分情形。对带证书 `p`{.Agda} 的常元 `con c`{.Agda}，目标是 `con (up (down c p)) ≡ con (proj c)`{.Agda}，把 `cong con`{.Agda} 作用于 `down-correct c p`{.Agda} 即得。对变元，两边计算为同一个变元，路径是 `refl`{.Agda}。
+**证明** 对 `t`{.Agda} 分情形。对带证书 `p`{.Agda} 的常元 `con c`{.Agda}，目标是 `con (fromK' (down c p)) ≡ con (fromK c)`{.Agda}，把 `cong con`{.Agda} 作用于 `down-correct c p`{.Agda} 即得。对变元，两边计算为同一个变元，路径是 `refl`{.Agda}。
 <!--ja-->
-**補題** (`liftTm-correct`{.Agda}) 証明書 `h`{.Agda} をもつ項 `t`{.Agda} に対し、`liftTm t h`{.Agda} を `up`{.Agda} に沿って写したものと、`t`{.Agda} を `proj`{.Agda} に沿って写したものは、`W`{.Agda} 上の同じ項である。この等しさは `Term W n`{.Agda} のパスである。
+**補題** (`relabelTm-correct`{.Agda}) 証明書 `h`{.Agda} をもつ項 `t`{.Agda} に対し、`relabelTm t h`{.Agda} を `fromK'`{.Agda} に沿って写したものと、`t`{.Agda} を `fromK`{.Agda} に沿って写したものは、`W`{.Agda} 上の同じ項である。この等しさは `Term W n`{.Agda} のパスである。
 
-**証明** `t`{.Agda} で場合分けする。証明書 `p`{.Agda} をもつ定数 `con c`{.Agda} では、ゴールは `con (up (down c p)) ≡ con (proj c)`{.Agda} であり、`down-correct c p`{.Agda} に `cong con`{.Agda} を適用すれば得られる。変数では両辺が同じ変数に計算されるので、パスは `refl`{.Agda} である。
+**証明** `t`{.Agda} で場合分けする。証明書 `p`{.Agda} をもつ定数 `con c`{.Agda} では、ゴールは `con (fromK' (down c p)) ≡ con (fromK c)`{.Agda} であり、`down-correct c p`{.Agda} に `cong con`{.Agda} を適用すれば得られる。変数では両辺が同じ変数に計算されるので、パスは `refl`{.Agda} である。
 <!--/-->
 
 ```agda
-  liftTm-correct : ∀ {n} (t : Term K n) (h : BoundedTm P t)
-                 → mapTm up (liftTm t h) ≡ mapTm proj t
-  liftTm-correct (con c) p = cong con (down-correct c p)
-  liftTm-correct (var i) _ = refl
-
-  liftFo-correct : ∀ {n} (φ : Formula K n) (h : BoundedFo P φ)
+  relabelTm-correct : ∀ {n} (t : Term K n) (h : BoundedTm P t)
+                    → mapTm fromK' (relabelTm t h) ≡ mapTm fromK t
+  relabelTm-correct (con c) p = cong con (down-correct c p)
+  relabelTm-correct (var i) _ = refl
 ```
 
 <!--en-->
-**Lemma** (`liftFo-correct`{.Agda}) For a formula `φ`{.Agda} with certificate `h`{.Agda}, mapping `liftFo φ h`{.Agda} along `up`{.Agda} gives the same formula over `W`{.Agda} as mapping `φ`{.Agda} along `proj`{.Agda}.
+**Lemma** (`relabelFo-correct`{.Agda}) For a formula `φ`{.Agda} with certificate `h`{.Agda}, mapping `relabelFo φ h`{.Agda} along `fromK'`{.Agda} gives the same formula over `W`{.Agda} as mapping `φ`{.Agda} along `fromK`{.Agda}.
 <!--zh-->
-**引理** (`liftFo-correct`{.Agda}) 给定带证书 `h`{.Agda} 的公式 `φ`{.Agda}，沿 `up`{.Agda} 映射 `liftFo φ h`{.Agda} 与沿 `proj`{.Agda} 映射 `φ`{.Agda}，得到 `W`{.Agda} 上的同一条公式。
+**引理** (`relabelFo-correct`{.Agda}) 给定带证书 `h`{.Agda} 的公式 `φ`{.Agda}，沿 `fromK'`{.Agda} 映射 `relabelFo φ h`{.Agda} 与沿 `fromK`{.Agda} 映射 `φ`{.Agda}，得到 `W`{.Agda} 上的同一条公式。
 <!--ja-->
-**補題** (`liftFo-correct`{.Agda}) 証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} に対し、`liftFo φ h`{.Agda} を `up`{.Agda} に沿って写したものと、`φ`{.Agda} を `proj`{.Agda} に沿って写したものは、`W`{.Agda} 上の同じ論理式である。
+**補題** (`relabelFo-correct`{.Agda}) 証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} に対し、`relabelFo φ h`{.Agda} を `fromK'`{.Agda} に沿って写したものと、`φ`{.Agda} を `fromK`{.Agda} に沿って写したものは、`W`{.Agda} 上の同じ論理式である。
 <!--/-->
 
 ```agda
-                 → mapFo up (liftFo φ h) ≡ mapFo proj φ
+  relabelFo-correct : ∀ {n} (φ : Formula K n) (h : BoundedFo P φ)
+                    → mapFo fromK' (relabelFo φ h) ≡ mapFo fromK φ
 ```
 
 <!--en-->
-**Proof** By induction on `φ`{.Agda}. For an atomic formula `t ∈̇ u`{.Agda}, the goal compares the two mapped atoms, and `cong₂ _∈̇_`{.Agda} combines the paths that `liftTm-correct`{.Agda} gives for `t`{.Agda} and `u`{.Agda}. Equality atoms use `cong₂ _≐_`{.Agda}.
+**Proof** By induction on `φ`{.Agda}. For an atomic formula `t ∈̇ u`{.Agda}, the goal compares the two mapped atoms, and `cong₂ _∈̇_`{.Agda} combines the paths that `relabelTm-correct`{.Agda} gives for `t`{.Agda} and `u`{.Agda}. Equality atoms use `cong₂ _≐_`{.Agda}.
 <!--zh-->
-**证明** 对 `φ`{.Agda} 归纳。对原子公式 `t ∈̇ u`{.Agda}，目标比较映射后的两个原子，`cong₂ _∈̇_`{.Agda} 把 `liftTm-correct`{.Agda} 对 `t`{.Agda} 与 `u`{.Agda} 给出的路径合在一起。相等原子用 `cong₂ _≐_`{.Agda}。
+**证明** 对 `φ`{.Agda} 归纳。对原子公式 `t ∈̇ u`{.Agda}，目标比较映射后的两个原子，`cong₂ _∈̇_`{.Agda} 把 `relabelTm-correct`{.Agda} 对 `t`{.Agda} 与 `u`{.Agda} 给出的路径合在一起。相等原子用 `cong₂ _≐_`{.Agda}。
 <!--ja-->
-**証明** `φ`{.Agda} についての帰納法による。原子論理式 `t ∈̇ u`{.Agda} では、ゴールは写した二つの原子を比べるものであり、`liftTm-correct`{.Agda} が `t`{.Agda} と `u`{.Agda} について与えるパスを `cong₂ _∈̇_`{.Agda} がまとめる。等号の原子では `cong₂ _≐_`{.Agda} を使う。
+**証明** `φ`{.Agda} についての帰納法による。原子論理式 `t ∈̇ u`{.Agda} では、ゴールは写した二つの原子を比べるものであり、`relabelTm-correct`{.Agda} が `t`{.Agda} と `u`{.Agda} について与えるパスを `cong₂ _∈̇_`{.Agda} がまとめる。等号の原子では `cong₂ _≐_`{.Agda} を使う。
 <!--/-->
 
 ```agda
-  liftFo-correct (t ∈̇ u) (ht , hu) =
-    cong₂ _∈̇_ (liftTm-correct t ht) (liftTm-correct u hu)
-  liftFo-correct (t ≐ u) (ht , hu) =
-    cong₂ _≐_ (liftTm-correct t ht) (liftTm-correct u hu)
+  relabelFo-correct (t ∈̇ u) (ht , hu) =
+    cong₂ _∈̇_ (relabelTm-correct t ht) (relabelTm-correct u hu)
+  relabelFo-correct (t ≐ u) (ht , hu) =
+    cong₂ _≐_ (relabelTm-correct t ht) (relabelTm-correct u hu)
 ```
 
 <!--en-->
@@ -443,10 +442,10 @@ A conjunction or disjunction combines the induction hypotheses for its two subfo
 <!--/-->
 
 ```agda
-  liftFo-correct (φ ∧̇ ψ) (hφ , hψ) =
-    cong₂ _∧̇_ (liftFo-correct φ hφ) (liftFo-correct ψ hψ)
-  liftFo-correct (φ ∨̇ ψ) (hφ , hψ) =
-    cong₂ _∨̇_ (liftFo-correct φ hφ) (liftFo-correct ψ hψ)
+  relabelFo-correct (φ ∧̇ ψ) (hφ , hψ) =
+    cong₂ _∧̇_ (relabelFo-correct φ hφ) (relabelFo-correct ψ hψ)
+  relabelFo-correct (φ ∨̇ ψ) (hφ , hψ) =
+    cong₂ _∨̇_ (relabelFo-correct φ hφ) (relabelFo-correct ψ hψ)
 ```
 
 <!--en-->
@@ -458,28 +457,26 @@ Implication is handled in the same way. Falsity contains no constants, both rout
 <!--/-->
 
 ```agda
-  liftFo-correct (φ ⇒̇ ψ) (hφ , hψ) =
-    cong₂ _⇒̇_ (liftFo-correct φ hφ) (liftFo-correct ψ hψ)
-  liftFo-correct ⊥̇ _ = refl
-  liftFo-correct (∃̇ φ) hφ = cong ∃̇_ (liftFo-correct φ hφ)
-  liftFo-correct (∀̇ φ) hφ = cong ∀̇_ (liftFo-correct φ hφ)
+  relabelFo-correct (φ ⇒̇ ψ) (hφ , hψ) =
+    cong₂ _⇒̇_ (relabelFo-correct φ hφ) (relabelFo-correct ψ hψ)
+  relabelFo-correct ⊥̇ _ = refl
+  relabelFo-correct (∃̇ φ) hφ = cong ∃̇_ (relabelFo-correct φ hφ)
+  relabelFo-correct (∀̇ φ) hφ = cong ∀̇_ (relabelFo-correct φ hφ)
 ```
 
 <!--en-->
-A bounded quantifier combines the path for its bound, given by `liftTm-correct`{.Agda}, with the induction hypothesis for its body. Thus the two routes agree for every certified formula.
+A bounded quantifier combines the path for its bound, given by `relabelTm-correct`{.Agda}, with the induction hypothesis for its body. Thus the two routes agree for every certified formula.
 <!--zh-->
-有界量词把 `liftTm-correct`{.Agda} 给出的界限路径与公式体的归纳假设合在一起。因此，对每条带证书的公式，两条路线都一致。
+有界量词把 `relabelTm-correct`{.Agda} 给出的界限路径与公式体的归纳假设合在一起。因此，对每条带证书的公式，两条路线都一致。
 <!--ja-->
-有界量化子は、`liftTm-correct`{.Agda} による限界のパスと、本体についての帰納法の仮定をまとめる。したがって、証明書をもつすべての論理式について二つの経路は一致する。
+有界量化子は、`relabelTm-correct`{.Agda} による限界のパスと、本体についての帰納法の仮定をまとめる。したがって、証明書をもつすべての論理式について二つの経路は一致する。
 <!--/-->
 
 ```agda
-  liftFo-correct (∀̇∈ t φ) (ht , hφ) =
-    cong₂ ∀̇∈ (liftTm-correct t ht) (liftFo-correct φ hφ)
-  liftFo-correct (∃̇∈ t φ) (ht , hφ) =
-    cong₂ ∃̇∈ (liftTm-correct t ht) (liftFo-correct φ hφ)
-
-  Δ₀-liftFo : ∀ {n} {φ : Formula K n} (h : BoundedFo P φ) → Δ₀ φ → Δ₀ (liftFo φ h)
+  relabelFo-correct (∀̇∈ t φ) (ht , hφ) =
+    cong₂ ∀̇∈ (relabelTm-correct t ht) (relabelFo-correct φ hφ)
+  relabelFo-correct (∃̇∈ t φ) (ht , hφ) =
+    cong₂ ∃̇∈ (relabelTm-correct t ht) (relabelFo-correct φ hφ)
 ```
 
 <!--en-->
@@ -487,7 +484,7 @@ A bounded quantifier combines the path for its bound, given by `liftTm-correct`{
 
 Does the relabelled formula keep the original's Δ₀ witness? For a map defined on every constant, [mapΔ₀](FOL.Manipulation.Relabelling.html#mapΔ₀){.Agda} carries a Δ₀ witness along `mapFo f`{.Agda}, because replacing constants moves no quantifier. The same holds here.
 
-**Lemma** (`Δ₀-liftFo`{.Agda}) For a formula `φ`{.Agda} with certificate `h`{.Agda}, a Δ₀ witness for `φ`{.Agda} gives one for `liftFo φ h`{.Agda}.
+**Lemma** (`Δ₀-relabelFo`{.Agda}) For a formula `φ`{.Agda} with certificate `h`{.Agda}, a Δ₀ witness for `φ`{.Agda} gives one for `relabelFo φ h`{.Agda}.
 
 **Proof** By recursion on the Δ₀ witness. The witness fixes the shape of `φ`{.Agda}, and with it the shape of `h`{.Agda}, which is split only to reach the certificates of the parts. An atomic witness has no arguments, and the relabelled formula is again atomic, so `δ-∈`{.Agda} is again a witness; likewise `δ-≐`{.Agda}.
 <!--zh-->
@@ -495,7 +492,7 @@ Does the relabelled formula keep the original's Δ₀ witness? For a map defined
 
 改名后的公式是否保留原公式的 Δ₀ 见证？对在每个常元上都有定义的映射，[mapΔ₀](FOL.Manipulation.Relabelling.html#mapΔ₀){.Agda} 沿 `mapFo f`{.Agda} 搬运 Δ₀ 见证，因为替换常元不移动任何量词。这里也是如此。
 
-**引理** (`Δ₀-liftFo`{.Agda}) 给定带证书 `h`{.Agda} 的公式 `φ`{.Agda}，`φ`{.Agda} 的 Δ₀ 见证给出 `liftFo φ h`{.Agda} 的 Δ₀ 见证。
+**引理** (`Δ₀-relabelFo`{.Agda}) 给定带证书 `h`{.Agda} 的公式 `φ`{.Agda}，`φ`{.Agda} 的 Δ₀ 见证给出 `relabelFo φ h`{.Agda} 的 Δ₀ 见证。
 
 **证明** 对 Δ₀ 见证递归。见证确定了 `φ`{.Agda} 的形状，从而确定了 `h`{.Agda} 的形状；拆开 `h`{.Agda} 只是为了取得各部分的证书。原子见证不带参数，改名后的公式仍是原子公式，所以 `δ-∈`{.Agda} 仍是见证；`δ-≐`{.Agda} 同理。
 <!--ja-->
@@ -503,14 +500,15 @@ Does the relabelled formula keep the original's Δ₀ witness? For a map defined
 
 改名した論理式は、元の論理式の Δ₀ の証拠を保つだろうか。すべての定数で定義された写像については、[mapΔ₀](FOL.Manipulation.Relabelling.html#mapΔ₀){.Agda} が Δ₀ の証拠を `mapFo f`{.Agda} に沿って移す。定数を置き換えても量化子は動かないからである。ここでも同じことが成り立つ。
 
-**補題** (`Δ₀-liftFo`{.Agda}) 証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} に対し、`φ`{.Agda} の Δ₀ の証拠から `liftFo φ h`{.Agda} の Δ₀ の証拠が得られる。
+**補題** (`Δ₀-relabelFo`{.Agda}) 証明書 `h`{.Agda} をもつ論理式 `φ`{.Agda} に対し、`φ`{.Agda} の Δ₀ の証拠から `relabelFo φ h`{.Agda} の Δ₀ の証拠が得られる。
 
 **証明** Δ₀ の証拠についての再帰による。証拠が `φ`{.Agda} の形を定め、それによって `h`{.Agda} の形も定まる。`h`{.Agda} を分解するのは、各部分の証明書を取り出すためだけである。原子の証拠は引数をもたず、改名した論理式もまた原子論理式なので、`δ-∈`{.Agda} がふたたび証拠になる。`δ-≐`{.Agda} も同様である。
 <!--/-->
 
 ```agda
-  Δ₀-liftFo (ht , hu) δ-∈       = δ-∈
-  Δ₀-liftFo (ht , hu) δ-≐       = δ-≐
+  Δ₀-relabelFo : ∀ {n} {φ : Formula K n} (h : BoundedFo P φ) → Δ₀ φ → Δ₀ (relabelFo φ h)
+  Δ₀-relabelFo (ht , hu) δ-∈       = δ-∈
+  Δ₀-relabelFo (ht , hu) δ-≐       = δ-≐
 ```
 
 <!--en-->
@@ -522,10 +520,10 @@ A connective rebuilds its witness from the witnesses for its two relabelled subf
 <!--/-->
 
 ```agda
-  Δ₀-liftFo (hφ , hψ) (δ-∧ c d) = δ-∧ (Δ₀-liftFo hφ c) (Δ₀-liftFo hψ d)
-  Δ₀-liftFo (hφ , hψ) (δ-∨ c d) = δ-∨ (Δ₀-liftFo hφ c) (Δ₀-liftFo hψ d)
-  Δ₀-liftFo (hφ , hψ) (δ-⇒ c d) = δ-⇒ (Δ₀-liftFo hφ c) (Δ₀-liftFo hψ d)
-  Δ₀-liftFo _         δ-⊥       = δ-⊥
+  Δ₀-relabelFo (hφ , hψ) (δ-∧ c d) = δ-∧ (Δ₀-relabelFo hφ c) (Δ₀-relabelFo hψ d)
+  Δ₀-relabelFo (hφ , hψ) (δ-∨ c d) = δ-∨ (Δ₀-relabelFo hφ c) (Δ₀-relabelFo hψ d)
+  Δ₀-relabelFo (hφ , hψ) (δ-⇒ c d) = δ-⇒ (Δ₀-relabelFo hφ c) (Δ₀-relabelFo hψ d)
+  Δ₀-relabelFo _         δ-⊥       = δ-⊥
 ```
 
 <!--en-->
@@ -537,8 +535,8 @@ A bounded quantifier wraps the witness for its relabelled body. The certificate 
 <!--/-->
 
 ```agda
-  Δ₀-liftFo (ht , hφ) (δ-∀∈ c)  = δ-∀∈ (Δ₀-liftFo hφ c)
-  Δ₀-liftFo (ht , hφ) (δ-∃∈ c)  = δ-∃∈ (Δ₀-liftFo hφ c)
+  Δ₀-relabelFo (ht , hφ) (δ-∀∈ c)  = δ-∀∈ (Δ₀-relabelFo hφ c)
+  Δ₀-relabelFo (ht , hφ) (δ-∃∈ c)  = δ-∃∈ (Δ₀-relabelFo hφ c)
 ```
 </div>
 </details>
@@ -546,13 +544,13 @@ A bounded quantifier wraps the witness for its relabelled body. The certificate 
 <!--en-->
 ## Recap
 
-A certificate `BoundedFo P φ`{.Agda} holds one proof of `P`{.Agda} for each occurrence of a constant in `φ`{.Agda}, at the place of the occurrence. No two constants are ever compared. A certificate for `P`{.Agda} also serves for every predicate that `P`{.Agda} implies. Given a partial map `down`{.Agda} that respects the maps into a common constant domain, `liftFo`{.Agda} replaces the constants of a certified formula. Mapped into the common constant domain, the result is the original formula mapped there, and a Δ₀ witness carries over. Thus a partial map of constants acts on every formula whose constants all lie in its domain. The next chapter counts and lists the constant occurrences of a formula.
+A certificate `BoundedFo P φ`{.Agda} holds one proof of `P`{.Agda} for each occurrence of a constant in `φ`{.Agda}, at the place of the occurrence. No two constants are ever compared. A certificate for `P`{.Agda} also serves for every predicate that `P`{.Agda} implies. Given a partial map `down`{.Agda} that respects the maps into a common constant domain, `relabelFo`{.Agda} replaces the constants of a certified formula. Mapped into the common constant domain, the result is the original formula mapped there, and a Δ₀ witness carries over. Thus a partial map of constants acts on every formula whose constants all lie in its domain. The next chapter counts and lists the constant occurrences of a formula.
 <!--zh-->
 ## 小结
 
-证书 `BoundedFo P φ`{.Agda} 为 `φ`{.Agda} 中常元的每次出现保存一份 `P`{.Agda} 的证明，放在该出现所在的位置，因此从不需要比较两个常元。`P`{.Agda} 的证书也是 `P`{.Agda} 所蕴涵的任何谓词的证书。给定与公共常元域的映射相容的部分映射 `down`{.Agda}，`liftFo`{.Agda} 替换带证书公式中的常元。映入公共常元域后，结果就是原公式映入那里的像，Δ₀ 见证也随之保留。因此，部分常元映射可作用于常元都在其定义域内的每条公式。下一章计数并列出公式中常元的各次出现。
+证书 `BoundedFo P φ`{.Agda} 为 `φ`{.Agda} 中常元的每次出现保存一份 `P`{.Agda} 的证明，放在该出现所在的位置，因此从不需要比较两个常元。`P`{.Agda} 的证书也是 `P`{.Agda} 所蕴涵的任何谓词的证书。给定与公共常元域的映射相容的部分映射 `down`{.Agda}，`relabelFo`{.Agda} 替换带证书公式中的常元。映入公共常元域后，结果就是原公式映入那里的像，Δ₀ 见证也随之保留。因此，部分常元映射可作用于常元都在其定义域内的每条公式。下一章计数并列出公式中常元的各次出现。
 <!--ja-->
 ## まとめ
 
-証明書 `BoundedFo P φ`{.Agda} は、`φ`{.Agda} における定数の各出現について `P`{.Agda} の証明を一つずつ、その出現の位置に保持する。そのため二つの定数を比べることはない。`P`{.Agda} の証明書は、`P`{.Agda} から含意される任意の述語の証明書にもなる。共通の定数域への写像と整合する部分写像 `down`{.Agda} が与えられれば、`liftFo`{.Agda} は証明書付きの論理式の定数を置き換える。共通の定数域へ写すと、結果は元の論理式をそこへ写したものに一致し、Δ₀ の証拠も引き継がれる。したがって、定数の部分写像は、定数がすべてその定義域にあるどの論理式にも作用する。次章では、論理式における定数の出現を数え、列挙する。
+証明書 `BoundedFo P φ`{.Agda} は、`φ`{.Agda} における定数の各出現について `P`{.Agda} の証明を一つずつ、その出現の位置に保持する。そのため二つの定数を比べることはない。`P`{.Agda} の証明書は、`P`{.Agda} から含意される任意の述語の証明書にもなる。共通の定数域への写像と整合する部分写像 `down`{.Agda} が与えられれば、`relabelFo`{.Agda} は証明書付きの論理式の定数を置き換える。共通の定数域へ写すと、結果は元の論理式をそこへ写したものに一致し、Δ₀ の証拠も引き継がれる。したがって、定数の部分写像は、定数がすべてその定義域にあるどの論理式にも作用する。次章では、論理式における定数の出現を数え、列挙する。
 <!--/-->

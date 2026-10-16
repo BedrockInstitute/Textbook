@@ -25,23 +25,23 @@ open import FOL.Manipulation.ConstantOccurrences using
 ```
 
 <!--en-->
-A formula can refer to a fixed object in two ways. A constant can name the object, and a constant interpretation gives its value. A free variable can leave a place for the object, and the [environment]{.term-ref #variable-environment} gives its value. In set theory, definability from parameters is commonly stated the second way. A set is *definable from parameters* when a parameter-free formula defines it once fixed objects, the parameters, are assigned to some of its free variables. A formula over a constant domain `K`{.Agda} may instead mention such objects as constants. Can every formula with constants be rewritten as a parameter-free formula, with the constants supplied by the environment, without changing its truth value?
+A formula can refer to a fixed object in two ways. A constant can name the object, and a constant interpretation gives its value. A free variable can leave a place for the object, and the [environment]{.term-ref #variable-environment} gives its value. In set theory, definability from parameters is commonly stated the second way. A set is **[definable from parameters]{.term-intro #definable-from-parameters}** when a parameter-free formula defines it once fixed objects, the parameters, are assigned to some of its free variables. A formula over a constant domain `K`{.Agda} may instead mention such objects as constants. Can every formula with constants be rewritten as a parameter-free formula, with the constants supplied by the environment, without changing its truth value?
 
 This chapter shows that it can. We replace each occurrence of a constant by a new free variable, placed after the original free variables. We first define this replacement, then prove that the new formula, read in the environment extended by the interpreted constants, has the same truth value as the original.
 
 The new variables correspond to occurrences, not to distinct constants. A formula that mentions a constant `a`{.Agda} twice receives two new variables, and both take the value `ι a`{.Agda}. One variable for each distinct constant would require deciding whether two constant names are equal. The constant domain is an arbitrary type, and its equality need not be decidable. The occurrences are those that `countFo`{.Agda} counts and `constantsFo`{.Agda} lists from left to right. A formula `φ`{.Agda} thus receives `countFo φ`{.Agda} new variables, and `constantsFo φ`{.Agda} records the constant that each of them replaces. The values of the new variables form a vector, which the concatenation `_++_`{.Agda} appends to the original environment.
 <!--zh-->
-公式可以用两种方式指称一个固定的对象：一是用常元名指称它，其值来自常元解释；二是为它留一个自由变元，其值由[环境]{.term-ref #variable-environment}提供。在集合论中，带参数的可定义性通常按第二种方式陈述：把一些固定对象，即「参数」，指派给某条无参公式的若干自由变元后，如果这条公式定义出某个集合，就说这个集合「带参数可定义」。而常元域 `K`{.Agda} 上的公式可以把这样的对象写成常元。能否把每条带常元的公式改写为一条无参公式，由环境提供原来的常元，而不改变它的真值？
+公式可以用两种方式指称一个固定的对象：一是用常元名指称它，其值来自常元解释；二是为它留一个自由变元，其值由[环境]{.term-ref #variable-environment}提供。在集合论中，带参数的可定义性通常按第二种方式陈述：把一些固定对象，即「参数」，指派给某条无参公式的若干自由变元后，如果这条公式定义出某个集合，就说这个集合是**[带参数可定义]{.term-intro #definable-from-parameters}**的。而常元域 `K`{.Agda} 上的公式可以把这样的对象写成常元。能否把每条带常元的公式改写为一条无参公式，由环境提供原来的常元，而不改变它的真值？
 
 本章给出肯定的回答。我们把常元的每次出现替换为一个新的自由变元，放在原有自由变元之后。先定义这种替换，再证明：在以经解释的常元扩张后的环境中读新公式，所得真值与原公式的真值相同。
 
 新变元对应的是常元的出现，而不是互不相同的常元。两次提到常元 `a`{.Agda} 的公式会得到两个新变元，它们都取值 `ι a`{.Agda}。若要让每个不同的常元只对应一个变元，就得判断两个常元名是否相等；而常元域是任意类型，其上的相等未必可判定。这里的出现，正是 `countFo`{.Agda} 所数、`constantsFo`{.Agda} 自左向右列出的那些出现。于是公式 `φ`{.Agda} 得到 `countFo φ`{.Agda} 个新变元，`constantsFo φ`{.Agda} 记录每个新变元所替换的常元。新变元的值组成一个向量，由拼接 `_++_`{.Agda} 接在原环境之后。
 <!--ja-->
-論理式が固定された対象を指す方法は二つある。定数名で名指して、その値を定数解釈から得るか、自由変数を残して、その値を[環境]{.term-ref #variable-environment}から得るかである。集合論では、パラメータ付きの定義可能性はふつう後者の方法で述べられる。パラメータを持たない論理式のいくつかの自由変数に、パラメータと呼ばれる固定された対象を割り当てたとき、その論理式がある集合を定義するなら、その集合は「パラメータ付きで定義可能」であるという。一方、定数域 `K`{.Agda} 上の論理式は、そのような対象を定数として書くことができる。定数を含むどの論理式も、真理値を変えずに、定数を環境から与えるパラメータを持たない論理式に書き換えられるだろうか。
+論理式が固定された対象を指す方法は二つある。定数名で名指して、その値を定数解釈から得るか、自由変数を残して、その値を[環境]{.term-ref #variable-environment}から得るかである。集合論では、パラメータ付きの定義可能性はふつう後者の方法で述べられる。パラメータを持たない論理式のいくつかの自由変数に、パラメータと呼ばれる固定された対象を割り当てたとき、その論理式がある集合を定義するなら、その集合は**[パラメータ付きで定義可能]{.term-intro #definable-from-parameters}**であるという。一方、定数域 `K`{.Agda} 上の論理式は、そのような対象を定数として書くことができる。定数を含むどの論理式も、真理値を変えずに、定数を環境から与えるパラメータを持たない論理式に書き換えられるだろうか。
 
 本章はこの問いに肯定的に答える。定数の各出現を新しい自由変数に置き換え、元の自由変数の後ろに置く。まずこの置き換えを定義し、次に、解釈した定数で拡張した環境で新しい論理式を読むと、元の論理式と同じ真理値が得られることを証明する。
 
-新しい変数は、相異なる定数ではなく出現に対応する。定数 `a`{.Agda} に二度言及する論理式は新しい変数を二つ受け取り、どちらも値 `ι a`{.Agda} をとる。相異なる定数ごとに変数を一つにするには、二つの定数名が等しいかを判定しなければならないが、定数域は任意の型であり、その等しさは判定可能とは限らない。ここでの出現は、`countFo`{.Agda} が数え、`constantsFo`{.Agda} が左から右へ並べるものである。したがって論理式 `φ`{.Agda} は新しい変数を `countFo φ`{.Agda} 個受け取り、`constantsFo φ`{.Agda} はそれぞれが置き換える定数を記録する。新しい変数の値はベクトルをなし、連結 `_++_`{.Agda} によって元の環境の後ろにつながれる。
+新しい変数は、相異なる定数ではなく出現に対応する。定数 `a`{.Agda} に二度言及する論理式は新しい変数を二つ受け取り、どちらも値 `ι a`{.Agda} をとる。相異なる定数ごとに変数を一つにするには、二つの定数名が等しいかを判定しなければならないが、定数域は任意の型であり、その等しさは決定可能とは限らない。ここでの出現は、`countFo`{.Agda} が数え、`constantsFo`{.Agda} が左から右へ並べるものである。したがって論理式 `φ`{.Agda} は新しい変数を `countFo φ`{.Agda} 個受け取り、`constantsFo φ`{.Agda} はそれぞれが置き換える定数を記録する。新しい変数の値はベクトルをなし、連結 `_++_`{.Agda} によって元の環境の後ろにつながれる。
 <!--/-->
 
 ```agda
@@ -51,7 +51,7 @@ open import Cubical.Data.Vec using ( _++_ )
 <!--en-->
 ## Replacing constants by variables
 
-Which variable should replace a given occurrence? In the formula we aim at, occurrence `j`{.Agda} of `φ : Formula K n`{.Agda} becomes the variable at position `padLeft n j`{.Agda}, past the `n`{.Agda} original positions. A recursion on `φ`{.Agda} cannot produce this final form directly. In a conjunction `φ ∧̇ ψ`{.Agda}, the occurrences of `ψ`{.Agda} follow those of `φ`{.Agda}, so occurrence `j`{.Agda} of `ψ`{.Agda} must become the variable at position `padLeft n (padLeft (countFo φ) j)`{.Agda}. This position lies in the context `n + (countFo φ + countFo ψ)`{.Agda}, not in the context `n + countFo ψ`{.Agda} that `ψ`{.Agda} alone would give. The recursion therefore also receives the target context `n + k`{.Agda} and the choice of positions. A function `θ`{.Agda} that assigns to each occurrence a variable position of the target context is called a **placement**. We first define the replacement for an arbitrary placement, then take the placement that puts the new variables after the original ones.
+Which variable should replace a given occurrence? In the formula we aim at, occurrence `j`{.Agda} of `φ : Formula K n`{.Agda} becomes the variable at position `padLeft n j`{.Agda}, past the `n`{.Agda} original positions. A recursion on `φ`{.Agda} cannot produce this final form directly. In a conjunction `φ ∧̇ ψ`{.Agda}, the occurrences of `ψ`{.Agda} follow those of `φ`{.Agda}, so occurrence `j`{.Agda} of `ψ`{.Agda} must become the variable at position `padLeft n (padLeft (countFo φ) j)`{.Agda}. This position lies in the context `n + (countFo φ + countFo ψ)`{.Agda}, not in the context `n + countFo ψ`{.Agda} that `ψ`{.Agda} alone would give. The recursion therefore also receives the target context `n + k`{.Agda} and the choice of positions. A function `θ`{.Agda} that assigns to each occurrence a variable position of the target context is called a **[placement]{.term-intro #placement}**. We first define the replacement for an arbitrary placement, then take the placement that puts the new variables after the original ones.
 
 **Construction** (`placeTm`{.Agda} `placeFo`{.Agda}) For a placement `θ`{.Agda} into the context `n + k`{.Agda}, the two traversals replace each occurrence by the variable that `θ`{.Agda} assigns to it. They keep every original variable at its position, and their results are parameter-free.
 
@@ -60,7 +60,7 @@ Which variable should replace a given occurrence? In the formula we aim at, occu
 <!--zh-->
 ## 用变元替换常元
 
-某次出现应当由哪个变元替换？在我们要得到的公式中，`φ : Formula K n`{.Agda} 的出现 `j`{.Agda} 变为位置 `padLeft n j`{.Agda} 上的变元，这个位置越过了 `n`{.Agda} 个原有位置。但对 `φ`{.Agda} 的递归不能直接产生这种最终形式。在合取 `φ ∧̇ ψ`{.Agda} 中，`ψ`{.Agda} 的出现排在 `φ`{.Agda} 的出现之后，所以 `ψ`{.Agda} 的出现 `j`{.Agda} 必须变为位置 `padLeft n (padLeft (countFo φ) j)`{.Agda} 上的变元。这个位置属于语境 `n + (countFo φ + countFo ψ)`{.Agda}，而不属于单看 `ψ`{.Agda} 时得到的语境 `n + countFo ψ`{.Agda}。因此递归还要接受目标语境 `n + k`{.Agda} 与位置的选择。为每次出现指定目标语境中一个变元位置的函数 `θ`{.Agda} 称为**安置**。我们先对任意安置定义替换，再取把新变元放在原变元之后的那个安置。
+某次出现应当由哪个变元替换？在我们要得到的公式中，`φ : Formula K n`{.Agda} 的出现 `j`{.Agda} 变为位置 `padLeft n j`{.Agda} 上的变元，这个位置越过了 `n`{.Agda} 个原有位置。但对 `φ`{.Agda} 的递归不能直接产生这种最终形式。在合取 `φ ∧̇ ψ`{.Agda} 中，`ψ`{.Agda} 的出现排在 `φ`{.Agda} 的出现之后，所以 `ψ`{.Agda} 的出现 `j`{.Agda} 必须变为位置 `padLeft n (padLeft (countFo φ) j)`{.Agda} 上的变元。这个位置属于语境 `n + (countFo φ + countFo ψ)`{.Agda}，而不属于单看 `ψ`{.Agda} 时得到的语境 `n + countFo ψ`{.Agda}。因此递归还要接受目标语境 `n + k`{.Agda} 与位置的选择。为每次出现指定目标语境中一个变元位置的函数 `θ`{.Agda} 称为**[安置]{.term-intro #placement}**。我们先对任意安置定义替换，再取把新变元放在原变元之后的那个安置。
 
 **构造** (`placeTm`{.Agda} `placeFo`{.Agda}) 给定到语境 `n + k`{.Agda} 中的安置 `θ`{.Agda}，下面两个遍历把每次出现替换为 `θ`{.Agda} 指定的变元，并让每个原有变元留在原位。结果都是无参的。
 
@@ -69,7 +69,7 @@ Which variable should replace a given occurrence? In the formula we aim at, occu
 <!--ja-->
 ## 定数を変数に置き換える
 
-ある出現は、どの変数で置き換えるべきだろうか。目指す論理式では、`φ : Formula K n`{.Agda} の出現 `j`{.Agda} は位置 `padLeft n j`{.Agda} の変数になる。この位置は元の `n`{.Agda} 個の位置を越えた先にある。しかし `φ`{.Agda} についての再帰では、この最終形を直接作れない。連言 `φ ∧̇ ψ`{.Agda} では `ψ`{.Agda} の出現が `φ`{.Agda} の出現の後に並ぶので、`ψ`{.Agda} の出現 `j`{.Agda} は位置 `padLeft n (padLeft (countFo φ) j)`{.Agda} の変数にならなければならない。この位置は文脈 `n + (countFo φ + countFo ψ)`{.Agda} に属し、`ψ`{.Agda} だけから得られる文脈 `n + countFo ψ`{.Agda} には属さない。そこで再帰は、目標の文脈 `n + k`{.Agda} と位置の選び方も受け取る。各出現に目標の文脈の変数位置を割り当てる関数 `θ`{.Agda} を**配置**と呼ぶ。まず任意の配置について置き換えを定義し、次に新しい変数を元の変数の後ろに置く配置をとる。
+ある出現は、どの変数で置き換えるべきだろうか。目指す論理式では、`φ : Formula K n`{.Agda} の出現 `j`{.Agda} は位置 `padLeft n j`{.Agda} の変数になる。この位置は元の `n`{.Agda} 個の位置を越えた先にある。しかし `φ`{.Agda} についての再帰では、この最終形を直接作れない。連言 `φ ∧̇ ψ`{.Agda} では `ψ`{.Agda} の出現が `φ`{.Agda} の出現の後に並ぶので、`ψ`{.Agda} の出現 `j`{.Agda} は位置 `padLeft n (padLeft (countFo φ) j)`{.Agda} の変数にならなければならない。この位置は文脈 `n + (countFo φ + countFo ψ)`{.Agda} に属し、`ψ`{.Agda} だけから得られる文脈 `n + countFo ψ`{.Agda} には属さない。そこで再帰は、目標の文脈 `n + k`{.Agda} と位置の選び方も受け取る。各出現に目標の文脈の変数位置を割り当てる関数 `θ`{.Agda} を**[配置]{.term-intro #placement}**と呼ぶ。まず任意の配置について置き換えを定義し、次に新しい変数を元の変数の後ろに置く配置をとる。
 
 **構成** (`placeTm`{.Agda} `placeFo`{.Agda}) 文脈 `n + k`{.Agda} への配置 `θ`{.Agda} に対し、次の二つの走査は各出現を `θ`{.Agda} が割り当てる変数に置き換え、元の変数をそれぞれの位置に残す。結果は無パラメータの項と論理式である。
 
@@ -173,15 +173,15 @@ placeFo (∃̇∈ t φ) θ = ∃̇∈ (placeTm t (λ i → θ (padRight (countFo
 <!--en-->
 The abstraction itself uses the placement that puts the new variables right after the original ones, exactly one for each occurrence.
 
-**Definition** (`absFo`{.Agda}) For a formula `φ : Formula K n`{.Agda}, its **parameter abstraction** `absFo φ`{.Agda} is the parameter-free formula `placeFo φ (padLeft n)`{.Agda} in the context `n + countFo φ`{.Agda}. The placement `padLeft n`{.Agda} sends occurrence `j`{.Agda} past the `n`{.Agda} original positions, so the new variables follow the original ones in the order in which `constantsFo φ`{.Agda} lists their constants.
+**Definition** (`absFo`{.Agda}) For a formula `φ : Formula K n`{.Agda}, its **[parameter abstraction]{.term-intro #parameter-abstraction}** `absFo φ`{.Agda} is the parameter-free formula `placeFo φ (padLeft n)`{.Agda} in the context `n + countFo φ`{.Agda}. The placement `padLeft n`{.Agda} sends occurrence `j`{.Agda} past the `n`{.Agda} original positions, so the new variables follow the original ones in the order in which `constantsFo φ`{.Agda} lists their constants.
 <!--zh-->
 抽象本身所用的安置把新变元紧接着放在原变元之后，每次出现恰占一个位置。
 
-**定义** (`absFo`{.Agda}) 给定公式 `φ : Formula K n`{.Agda}，它的**参数抽象** `absFo φ`{.Agda} 是语境 `n + countFo φ`{.Agda} 中的无参公式 `placeFo φ (padLeft n)`{.Agda}。安置 `padLeft n`{.Agda} 让出现 `j`{.Agda} 越过 `n`{.Agda} 个原有位置，所以新变元排在原变元之后，次序与 `constantsFo φ`{.Agda} 列出其常元的次序相同。
+**定义** (`absFo`{.Agda}) 给定公式 `φ : Formula K n`{.Agda}，它的**[参数抽象]{.term-intro #parameter-abstraction}** `absFo φ`{.Agda} 是语境 `n + countFo φ`{.Agda} 中的无参公式 `placeFo φ (padLeft n)`{.Agda}。安置 `padLeft n`{.Agda} 让出现 `j`{.Agda} 越过 `n`{.Agda} 个原有位置，所以新变元排在原变元之后，次序与 `constantsFo φ`{.Agda} 列出其常元的次序相同。
 <!--ja-->
 抽象化そのものは、新しい変数を元の変数のすぐ後ろに、出現ごとにちょうど一つずつ置く配置を使う。
 
-**定義** (`absFo`{.Agda}) 論理式 `φ : Formula K n`{.Agda} に対し、その**パラメータ抽象** `absFo φ`{.Agda} を、文脈 `n + countFo φ`{.Agda} の無パラメータ論理式 `placeFo φ (padLeft n)`{.Agda} と定める。配置 `padLeft n`{.Agda} は出現 `j`{.Agda} を元の `n`{.Agda} 個の位置の先へ送るので、新しい変数は元の変数の後ろに、`constantsFo φ`{.Agda} が定数を並べる順に並ぶ。
+**定義** (`absFo`{.Agda}) 論理式 `φ : Formula K n`{.Agda} に対し、その**[パラメータ抽象]{.term-intro #parameter-abstraction}** `absFo φ`{.Agda} を、文脈 `n + countFo φ`{.Agda} の無パラメータ論理式 `placeFo φ (padLeft n)`{.Agda} と定める。配置 `padLeft n`{.Agda} は出現 `j`{.Agda} を元の `n`{.Agda} 個の位置の先へ送るので、新しい変数は元の変数の後ろに、`constantsFo φ`{.Agda} が定数を並べる順に並ぶ。
 <!--/-->
 
 ```agda
@@ -283,7 +283,7 @@ The equality for an arbitrary placement `θ`{.Agda} needs a hypothesis that ties
 
 At a node with two parts, the list of occurrences is a concatenation `p ++ q`{.Agda}, and each part needs the hypothesis for its own occurrences. Two private lemmas restrict it.
 
-**Lemma** (`leftHalf`{.Agda}) Let `p : Vec K a`{.Agda} and `q : Vec K b`{.Agda}. Given a placement `θ : Fin (a + b) → Fin (n + k)`{.Agda} on the occurrences `p ++ q`{.Agda} and the hypothesis `h`{.Agda} for `p ++ q`{.Agda}, the hypothesis holds for `p`{.Agda} with `θ`{.Agda} read through `padRight b`{.Agda}. At an occurrence `i`{.Agda} of `p`{.Agda}, apply `h`{.Agda} at `padRight b i`{.Agda}. The law `lookup-padRight`{.Agda} identifies the entry of `p ++ q`{.Agda} found there with `lookup i p`{.Agda}, and `cong ι`{.Agda} turns this into an identification of the images under `ι`{.Agda}.
+**Lemma** (`leftHalf`{.Agda}) Let `p : Vec K a`{.Agda} and `q : Vec K b`{.Agda}. Given a placement `θ : Fin (a + b) → Fin (n + k)`{.Agda} on the occurrences `p ++ q`{.Agda} and the hypothesis `h`{.Agda} for `p ++ q`{.Agda}, the hypothesis holds for `p`{.Agda} with `θ`{.Agda} read through `padRight b`{.Agda}.
 <!--zh-->
 对任意安置 `θ`{.Agda} 的等式需要一条把 `θ`{.Agda} 与环境联系起来的假设。设 `γ : Vec S n`{.Agda} 存放原变元的值，`σ : Vec S k`{.Agda} 存放新位置的值。这条假设说：在每次出现 `j`{.Agda} 处，`γ ++ σ`{.Agda} 的位置 `θ j`{.Agda} 上存放着在 `j`{.Agda} 处记录的常元的解释：
 
@@ -291,7 +291,7 @@ At a node with two parts, the list of occurrences is a concatenation `p ++ q`{.A
 
 在由两部分构成的节点处，出现列表是拼接 `p ++ q`{.Agda}，每一部分都需要关于自身出现的假设。下面两个私有引理负责限制这条假设。
 
-**引理** (`leftHalf`{.Agda}) 给定 `p : Vec K a`{.Agda}、`q : Vec K b`{.Agda}、出现 `p ++ q`{.Agda} 上的安置 `θ : Fin (a + b) → Fin (n + k)`{.Agda} 以及关于 `p ++ q`{.Agda} 的假设 `h`{.Agda}，则对 `p`{.Agda} 和经 `padRight b`{.Agda} 读取的 `θ`{.Agda}，假设成立。在 `p`{.Agda} 的出现 `i`{.Agda} 处，把 `h`{.Agda} 用于 `padRight b i`{.Agda}。定律 `lookup-padRight`{.Agda} 把在那里找到的 `p ++ q`{.Agda} 的分量等同于 `lookup i p`{.Agda}，`cong ι`{.Agda} 再把这一等同移到 `ι`{.Agda} 的像之间。
+**引理** (`leftHalf`{.Agda}) 给定 `p : Vec K a`{.Agda}、`q : Vec K b`{.Agda}、出现 `p ++ q`{.Agda} 上的安置 `θ : Fin (a + b) → Fin (n + k)`{.Agda} 以及关于 `p ++ q`{.Agda} 的假设 `h`{.Agda}，则对 `p`{.Agda} 和经 `padRight b`{.Agda} 读取的 `θ`{.Agda}，假设成立。
 <!--ja-->
 任意の配置 `θ`{.Agda} についての等式には、`θ`{.Agda} を環境に結び付ける仮定が要る。`γ : Vec S n`{.Agda} が元の変数の値を、`σ : Vec S k`{.Agda} が新しい位置の値を保持するとする。仮定は、各出現 `j`{.Agda} で、`γ ++ σ`{.Agda} の位置 `θ j`{.Agda} に `j`{.Agda} で記録された定数の解釈が入っている、というものである。
 
@@ -299,7 +299,7 @@ At a node with two parts, the list of occurrences is a concatenation `p ++ q`{.A
 
 二つの部分からなる節点では、出現のリストは連結 `p ++ q`{.Agda} であり、それぞれの部分は自分の出現についての仮定を必要とする。次の二つの非公開の補題がこの仮定を制限する。
 
-**補題** (`leftHalf`{.Agda}) `p : Vec K a`{.Agda}、`q : Vec K b`{.Agda}、出現 `p ++ q`{.Agda} の上の配置 `θ : Fin (a + b) → Fin (n + k)`{.Agda}、`p ++ q`{.Agda} についての仮定 `h`{.Agda} に対し、`p`{.Agda} と、`padRight b`{.Agda} を通して読んだ `θ`{.Agda} について仮定が成り立つ。`p`{.Agda} の出現 `i`{.Agda} では、`h`{.Agda} を `padRight b i`{.Agda} に適用する。法則 `lookup-padRight`{.Agda} がそこで見つかる `p ++ q`{.Agda} の成分を `lookup i p`{.Agda} と同一視し、`cong ι`{.Agda} がこの同一視を `ι`{.Agda} による像の同一視に移す。
+**補題** (`leftHalf`{.Agda}) `p : Vec K a`{.Agda}、`q : Vec K b`{.Agda}、出現 `p ++ q`{.Agda} の上の配置 `θ : Fin (a + b) → Fin (n + k)`{.Agda}、`p ++ q`{.Agda} についての仮定 `h`{.Agda} に対し、`p`{.Agda} と、`padRight b`{.Agda} を通して読んだ `θ`{.Agda} について仮定が成り立つ。
 <!--/-->
 
 ```agda
@@ -311,6 +311,18 @@ At a node with two parts, the list of occurrences is a concatenation `p ++ q`{.A
 ```
 
 <!--en-->
+**Proof** At an occurrence `i`{.Agda} of `p`{.Agda}, apply `h`{.Agda} at `padRight b i`{.Agda}. The law `lookup-padRight`{.Agda} identifies the entry of `p ++ q`{.Agda} found there with `lookup i p`{.Agda}, and `cong ι`{.Agda} turns this into an identification of the images under `ι`{.Agda}.
+<!--zh-->
+**证明** 在 `p`{.Agda} 的出现 `i`{.Agda} 处，把 `h`{.Agda} 用于 `padRight b i`{.Agda}。定律 `lookup-padRight`{.Agda} 把在那里找到的 `p ++ q`{.Agda} 的分量等同于 `lookup i p`{.Agda}，`cong ι`{.Agda} 再把这一等同移到 `ι`{.Agda} 的像之间。
+<!--ja-->
+**証明** `p`{.Agda} の出現 `i`{.Agda} では、`h`{.Agda} を `padRight b i`{.Agda} に適用する。法則 `lookup-padRight`{.Agda} がそこで見つかる `p ++ q`{.Agda} の成分を `lookup i p`{.Agda} と同一視し、`cong ι`{.Agda} がこの同一視を `ι`{.Agda} による像の同一視に移す。
+<!--/-->
+
+```agda
+      leftHalf θ γ σ p q h i = h (padRight _ i) ∙ cong ι (lookup-padRight p q i)
+```
+
+<!--en-->
 **Lemma** (`rightHalf`{.Agda}) For the same data, the hypothesis holds for `q`{.Agda} with `θ`{.Agda} read through `padLeft a`{.Agda}, which skips the `a`{.Agda} occurrences of `p`{.Agda}.
 <!--zh-->
 **引理** (`rightHalf`{.Agda}) 对同样的数据，假设对 `q`{.Agda} 和经 `padLeft a`{.Agda} 读取的 `θ`{.Agda} 成立；`padLeft a`{.Agda} 跳过 `p`{.Agda} 的 `a`{.Agda} 次出现。
@@ -319,9 +331,7 @@ At a node with two parts, the list of occurrences is a concatenation `p ++ q`{.A
 <!--/-->
 
 ```agda
-      leftHalf θ γ σ p q h i = h (padRight _ i) ∙ cong ι (lookup-padRight p q i)
-
-      rightHalf : ∀ {n k} a {b} (θ : Fin (a + b) → Fin (n + k))
+      rightHalf : ∀ {n k a b} (θ : Fin (a + b) → Fin (n + k))
                   (γ : Vec S n) (σ : Vec S k) (p : Vec K a) (q : Vec K b)
                 → (∀ j → lookup (θ j) (γ ++ σ) ≡ ι (lookup j (p ++ q)))
                 → (∀ j → lookup (θ (padLeft a j)) (γ ++ σ) ≡ ι (lookup j q))
@@ -336,7 +346,7 @@ At a node with two parts, the list of occurrences is a concatenation `p ++ q`{.A
 <!--/-->
 
 ```agda
-      rightHalf a θ γ σ p q h j = h (padLeft a j) ∙ cong ι (lookup-padLeft a p q j)
+      rightHalf {a = a} θ γ σ p q h j = h (padLeft a j) ∙ cong ι (lookup-padLeft a p q j)
 ```
 
 <!--en-->
@@ -395,7 +405,7 @@ At a node with two parts, the list of occurrences is a concatenation `p ++ q`{.A
       (⟦⟧-place t (λ i → θ (padRight (countTm u) i)) γ σ
         (leftHalf θ γ σ (constantsTm t) (constantsTm u) h))
       (⟦⟧-place u (λ j → θ (padLeft (countTm t) j)) γ σ
-        (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsTm u) h))
+        (rightHalf θ γ σ (constantsTm t) (constantsTm u) h))
 ```
 
 <!--en-->
@@ -411,7 +421,7 @@ The equality atom is the same, with `≈ˢ`{.Agda} in place of `∈ˢ`{.Agda}.
       (⟦⟧-place t (λ i → θ (padRight (countTm u) i)) γ σ
         (leftHalf θ γ σ (constantsTm t) (constantsTm u) h))
       (⟦⟧-place u (λ j → θ (padLeft (countTm t) j)) γ σ
-        (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsTm u) h))
+        (rightHalf θ γ σ (constantsTm t) (constantsTm u) h))
 ```
 
 <!--en-->
@@ -427,7 +437,7 @@ For a conjunction `φ ∧̇ ψ`{.Agda}, both sides combine the readings of the t
       (⊨-place φ (λ i → θ (padRight (countFo ψ) i)) γ σ
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
-        (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
+        (rightHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
 ```
 
 <!--en-->
@@ -443,7 +453,7 @@ Disjunction is the same, with `T._∨_`{.Agda}.
       (⊨-place φ (λ i → θ (padRight (countFo ψ) i)) γ σ
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
-        (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
+        (rightHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
 ```
 
 <!--en-->
@@ -459,7 +469,7 @@ Implication is the same, with `T._⇒_`{.Agda}.
       (⊨-place φ (λ i → θ (padRight (countFo ψ) i)) γ σ
         (leftHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
       (⊨-place ψ (λ j → θ (padLeft (countFo φ) j)) γ σ
-        (rightHalf (countFo φ) θ γ σ (constantsFo φ) (constantsFo ψ) h))
+        (rightHalf θ γ σ (constantsFo φ) (constantsFo ψ) h))
 ```
 
 <!--en-->
@@ -491,7 +501,7 @@ For `∀̇∈ t φ`{.Agda}, the body at each `x`{.Agda} is an implication whose 
       (cong (x ∈ˢ_) (⟦⟧-place t (λ i → θ (padRight (countFo φ) i)) γ σ
         (leftHalf θ γ σ (constantsTm t) (constantsFo φ) h)))
       (⊨-place φ (λ j → suc (θ (padLeft (countTm t) j))) (x ∷ γ) σ
-        (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsFo φ) h))))
+        (rightHalf θ γ σ (constantsTm t) (constantsFo φ) h))))
 ```
 
 <!--en-->
@@ -507,7 +517,7 @@ The bounded existential is the same, with `T.∃[_]`{.Agda} and `T._∧_`{.Agda}
       (cong (x ∈ˢ_) (⟦⟧-place t (λ i → θ (padRight (countFo φ) i)) γ σ
         (leftHalf θ γ σ (constantsTm t) (constantsFo φ) h)))
       (⊨-place φ (λ j → suc (θ (padLeft (countTm t) j))) (x ∷ γ) σ
-        (rightHalf (countTm t) θ γ σ (constantsTm t) (constantsFo φ) h))))
+        (rightHalf θ γ σ (constantsTm t) (constantsFo φ) h))))
 ```
 
 <!--en-->

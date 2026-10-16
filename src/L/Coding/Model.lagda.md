@@ -40,7 +40,7 @@ open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; Path♯; nullPath 
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; pair-singleton )
 open import V.Coding {ℓ} Ω♯r using ( pr; pr-inj; #-inj′; module VCode )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_; ⟦_⟧̃ )
-open import L.Absoluteness {ℓ} Ω♯r using ( liftFo; transferFo )
+open import L.Absoluteness {ℓ} Ω♯r using ( relabelFo; transferFo )
 open import L.Coding.PairFormulas {ℓ} Ω♯r
   using ( prAt; Δ₀-prAt; prAt-adequate; ∈pair-introL; ∈pair-introR )
 open import L.Axioms.Numerals {ℓ} Ω♯r
@@ -145,16 +145,16 @@ PairIs a p = Path♯ a p , nullPath a p
 ```
 
 <!--en-->
-**Construction** (`prAtL`{.Agda}) The reader `prAt q u v`{.Agda} of the hierarchy says that the set at `q`{.Agda} is the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. Its relabelling `prAtL q u v`{.Agda} to the model is `liftFo`{.Agda} of it. The formula names no constant, so the certificate that `liftFo`{.Agda} requires is trivial.
+**Construction** (`prAtL`{.Agda}) The reader `prAt q u v`{.Agda} of the hierarchy says that the set at `q`{.Agda} is the Kuratowski pair of the sets at `u`{.Agda} and `v`{.Agda}. Its relabelling `prAtL q u v`{.Agda} to the model is `relabelFo`{.Agda} of it. The formula names no constant, so the certificate that `relabelFo`{.Agda} requires is trivial.
 <!--zh-->
-**构造** (`prAtL`{.Agda}) [层级]{.term-ref #hierarchy}一侧的读式 `prAt q u v`{.Agda} 说 `q`{.Agda} 处的集合是 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。它在模型中的改名 `prAtL q u v`{.Agda} 就是对它施行 `liftFo`{.Agda}。这条公式不含常元，所以 `liftFo`{.Agda} 所要求的证书是平凡的。
+**构造** (`prAtL`{.Agda}) [层级]{.term-ref #hierarchy}一侧的读式 `prAt q u v`{.Agda} 说 `q`{.Agda} 处的集合是 `u`{.Agda} 与 `v`{.Agda} 处集合的 Kuratowski 有序对。它在模型中的改名 `prAtL q u v`{.Agda} 就是对它施行 `relabelFo`{.Agda}。这条公式不含常元，所以 `relabelFo`{.Agda} 所要求的证书是平凡的。
 <!--ja-->
-**構成** (`prAtL`{.Agda}) 階層側の読解式 `prAt q u v`{.Agda} は、`q`{.Agda} の集合が `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対であることを述べる。そのモデルへの改名 `prAtL q u v`{.Agda} は、それに `liftFo`{.Agda} を施したものである。この論理式は定数を含まないので、`liftFo`{.Agda} が要求する証明書は自明である。
+**構成** (`prAtL`{.Agda}) 階層側の読解式 `prAt q u v`{.Agda} は、`q`{.Agda} の集合が `u`{.Agda} と `v`{.Agda} の集合の Kuratowski 順序対であることを述べる。そのモデルへの改名 `prAtL q u v`{.Agda} は、それに `relabelFo`{.Agda} を施したものである。この論理式は定数を含まないので、`relabelFo`{.Agda} が要求する証明書は自明である。
 <!--/-->
 
 ```agda
 prAtL : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
-prAtL q u v = liftFo (prAt q u v) _
+prAtL q u v = relabelFo (prAt q u v) _
 ```
 
 <!--en-->

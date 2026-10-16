@@ -20,11 +20,11 @@ import FOL.Semantics
 ```
 
 <!--en-->
-Mapping constants leaves every variable where it is. Many arguments need the complementary move: a formula written in one context is read in another, with its variables at new positions. Given a map `ρ : Fin n → Fin m`{.Agda} of variable positions, moving the variable at each position `i`{.Agda} of a formula to position `ρ i`{.Agda} is called **renaming**. Does renaming preserve what a formula says? The renamed formula is read in an [environment]{.term-ref #variable-environment} of length `m`{.Agda}, the original in one of length `n`{.Agda}, and the two readings should agree when each variable receives the same value in both.
+Mapping constants leaves every variable where it is. Many arguments need the complementary move: a formula written in one context is read in another, with its variables at new positions. Given a map `ρ : Fin n → Fin m`{.Agda} of variable positions, moving the variable at each position `i`{.Agda} of a formula to position `ρ i`{.Agda} is called **[renaming]{.term-intro #renaming}**. Does renaming preserve what a formula says? The renamed formula is read in an [environment]{.term-ref #variable-environment} of length `m`{.Agda}, the original in one of length `n`{.Agda}, and the two readings should agree when each variable receives the same value in both.
 <!--zh-->
-映射常元时，每个变元都留在原处。许多论证需要与之互补的操作：在一个语境中写成的公式，要放到另一个语境中解读，其中的变元换到新的位置。给定变元位置之间的映射 `ρ : Fin n → Fin m`{.Agda}，把公式中每个位置 `i`{.Agda} 上的变元移到位置 `ρ i`{.Agda}，称为**改名**。改名是否保持公式所说的内容？改名后的公式在长度为 `m`{.Agda} 的[环境]{.term-ref #variable-environment}中解读，原公式在长度为 `n`{.Agda} 的环境中解读；当每个变元在两处取到相同的值时，两种解读应当一致。
+映射常元时，每个变元都留在原处。许多论证需要与之互补的操作：在一个语境中写成的公式，要放到另一个语境中解读，其中的变元换到新的位置。给定变元位置之间的映射 `ρ : Fin n → Fin m`{.Agda}，把公式中每个位置 `i`{.Agda} 上的变元移到位置 `ρ i`{.Agda}，称为**[改名]{.term-intro #renaming}**。改名是否保持公式所说的内容？改名后的公式在长度为 `m`{.Agda} 的[环境]{.term-ref #variable-environment}中解读，原公式在长度为 `n`{.Agda} 的环境中解读；当每个变元在两处取到相同的值时，两种解读应当一致。
 <!--ja-->
-定数を写しても、変数はすべてもとの位置にとどまる。多くの論証では、それと対になる操作が要る。ある文脈で書かれた論理式を別の文脈で読み、その変数を新しい位置へ移すのである。変数位置の間の写像 `ρ : Fin n → Fin m`{.Agda} が与えられたとき、論理式の各位置 `i`{.Agda} の変数を位置 `ρ i`{.Agda} へ移すことを**改名**と呼ぶ。改名は論理式の述べる内容を保つだろうか。改名した論理式は長さ `m`{.Agda} の[環境]{.term-ref #variable-environment}で、元の論理式は長さ `n`{.Agda} の環境で読まれる。各変数が両方で同じ値を受け取るなら、二つの読みは一致するはずである。
+定数を写しても、変数はすべてもとの位置にとどまる。多くの論証では、それと対になる操作が要る。ある文脈で書かれた論理式を別の文脈で読み、その変数を新しい位置へ移すのである。変数位置の間の写像 `ρ : Fin n → Fin m`{.Agda} が与えられたとき、論理式の各位置 `i`{.Agda} の変数を位置 `ρ i`{.Agda} へ移すことを**[改名]{.term-intro #renaming}**と呼ぶ。改名は論理式の述べる内容を保つだろうか。改名した論理式は長さ `m`{.Agda} の[環境]{.term-ref #variable-environment}で、元の論理式は長さ `n`{.Agda} の環境で読まれる。各変数が両方で同じ値を受け取るなら、二つの読みは一致するはずである。
 <!--/-->
 
 <!--en-->

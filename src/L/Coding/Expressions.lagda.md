@@ -37,7 +37,7 @@ open import V.Constructions {ℓ} Ω♯r using ( #_; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL; isL-trans; _⊨̃_; ⟦_⟧̃ )
 open import FOL.Manipulation.ConstantBounding using ( BoundedFo )
-open import L.Absoluteness {ℓ} Ω♯r using ( InL; liftFo; transferFo )
+open import L.Absoluteness {ℓ} Ω♯r using ( InL; relabelFo; transferFo )
 open import L.Coding.Environment {ℓ} Ω♯r
   using ( sucAt; Δ₀-sucAt; sucAt-adequate; consAt; Δ₀-consAt; consAt-adequate
         ; env; cons; shiftPairAt; sgl0At; pair0At; tag0At )
@@ -989,26 +989,26 @@ envSetAt E ar B = extAt E (envOverAt zero (suc ar) (suc B))
 <!--en-->
 ## The successor
 
-An arity is a set, and the clauses must say that one arity is the successor of another. On the side of the hierarchy, `sucAt i j`{.Agda} says that the set at `j`{.Agda} is the successor of the set at `i`{.Agda}. It is a Δ₀ formula and names no constant. We transport it to the model by `liftFo`{.Agda}; the certificate of constructibility for its constants is the trivial one, written `_`{.Agda}.
+An arity is a set, and the clauses must say that one arity is the successor of another. On the side of the hierarchy, `sucAt i j`{.Agda} says that the set at `j`{.Agda} is the successor of the set at `i`{.Agda}. It is a Δ₀ formula and names no constant. We transport it to the model by `relabelFo`{.Agda}; the certificate of constructibility for its constants is the trivial one, written `_`{.Agda}.
 
 **Construction** (`sucAtL`{.Agda}) The formula `sucAtL i j`{.Agda} is the lift of `sucAt i j`{.Agda} to the model.
 <!--zh-->
 ## 后继
 
-元数是集合，子句必须说一个元数是另一个的后继。在[层级]{.term-ref #hierarchy}一侧，`sucAt i j`{.Agda} 说 `j`{.Agda} 处的集合是 `i`{.Agda} 处集合的后继。它是 Δ₀ 公式，不含常元。我们用 `liftFo`{.Agda} 把它搬到模型中；它的常元的可构造性证书是平凡的，写作 `_`{.Agda}。
+元数是集合，子句必须说一个元数是另一个的后继。在[层级]{.term-ref #hierarchy}一侧，`sucAt i j`{.Agda} 说 `j`{.Agda} 处的集合是 `i`{.Agda} 处集合的后继。它是 Δ₀ 公式，不含常元。我们用 `relabelFo`{.Agda} 把它搬到模型中；它的常元的可构造性证书是平凡的，写作 `_`{.Agda}。
 
 **构造** (`sucAtL`{.Agda}) 公式 `sucAtL i j`{.Agda} 是 `sucAt i j`{.Agda} 提升到模型中的结果。
 <!--ja-->
 ## 後者
 
-アリティは集合であり、節は、あるアリティが別のアリティの後者であると述べなければならない。階層の側では、`sucAt i j`{.Agda} は、`j`{.Agda} の集合が `i`{.Agda} の集合の後者であることを述べる。これは Δ₀ の論理式で、定数を含まない。これを `liftFo`{.Agda} でモデルに移す。その定数の構成可能性の証明書は自明なもので、`_`{.Agda} と書かれる。
+アリティは集合であり、節は、あるアリティが別のアリティの後者であると述べなければならない。階層の側では、`sucAt i j`{.Agda} は、`j`{.Agda} の集合が `i`{.Agda} の集合の後者であることを述べる。これは Δ₀ の論理式で、定数を含まない。これを `relabelFo`{.Agda} でモデルに移す。その定数の構成可能性の証明書は自明なもので、`_`{.Agda} と書かれる。
 
 **構成** (`sucAtL`{.Agda}) 論理式 `sucAtL i j`{.Agda} は、`sucAt i j`{.Agda} をモデルに持ち上げたものである。
 <!--/-->
 
 ```agda
 sucAtL : ∀ {n} → Fin n → Fin n → Formula S n
-sucAtL i j = liftFo (sucAt i j) _
+sucAtL i j = relabelFo (sucAt i j) _
 ```
 
 <!--en-->
@@ -1042,19 +1042,19 @@ sucAtL-adequate i j γ =
 <!--en-->
 ## Extending an environment
 
-A quantifier extends the environment by a new head value. On the side of the hierarchy, `consAt e' m e`{.Agda} says that the graph at `e'`{.Agda} is the graph of `cons m g`{.Agda} when the graph at `e`{.Agda} is that of `g`{.Agda}: it has the entry for index zero with the value at `m`{.Agda}, every entry of the old graph reappears with its index shifted, and every entry of the new graph is one of these. Lifting this formula to the model by `liftFo`{.Agda} needs a certificate `BoundedFo InL`{.Agda}, which records for every occurrence of a constant that it is constructible. The formula names no constant, so the certificates are trivial at the leaves, but they must follow the shape of the formula.
+A quantifier extends the environment by a new head value. On the side of the hierarchy, `consAt e' m e`{.Agda} says that the graph at `e'`{.Agda} is the graph of `cons m g`{.Agda} when the graph at `e`{.Agda} is that of `g`{.Agda}: it has the entry for index zero with the value at `m`{.Agda}, every entry of the old graph reappears with its index shifted, and every entry of the new graph is one of these. Lifting this formula to the model by `relabelFo`{.Agda} needs a certificate `BoundedFo InL`{.Agda}, which records for every occurrence of a constant that it is constructible. The formula names no constant, so the certificates are trivial at the leaves, but they must follow the shape of the formula.
 
 **Lemma** (`numL`{.Agda}) The ambient numeral `# k`{.Agda} is constructible. The proof transports the certificate of the internal numeral `numeralL k`{.Agda} along `numeralL-fst`{.Agda}.
 <!--zh-->
 ## 扩张环境
 
-量词用一个新的首位取值来扩张环境。在[层级]{.term-ref #hierarchy}一侧，`consAt e' m e`{.Agda} 说：当 `e`{.Agda} 处的图是 `g`{.Agda} 的图时，`e'`{.Agda} 处的图是 `cons m g`{.Agda} 的图。它含有下标零处取值为 `m`{.Agda} 处元素的条目，旧图的每个条目都带着移位后的下标重新出现，而新图的每个条目都是这两类之一。用 `liftFo`{.Agda} 把这条公式提升到模型中，需要证书 `BoundedFo InL`{.Agda}，它逐次出现地记录每个常元都是可构造的。这条公式不含常元，所以证书在叶子处是平凡的，但它们必须沿着公式的形状。
+量词用一个新的首位取值来扩张环境。在[层级]{.term-ref #hierarchy}一侧，`consAt e' m e`{.Agda} 说：当 `e`{.Agda} 处的图是 `g`{.Agda} 的图时，`e'`{.Agda} 处的图是 `cons m g`{.Agda} 的图。它含有下标零处取值为 `m`{.Agda} 处元素的条目，旧图的每个条目都带着移位后的下标重新出现，而新图的每个条目都是这两类之一。用 `relabelFo`{.Agda} 把这条公式提升到模型中，需要证书 `BoundedFo InL`{.Agda}，它逐次出现地记录每个常元都是可构造的。这条公式不含常元，所以证书在叶子处是平凡的，但它们必须沿着公式的形状。
 
 **引理** (`numL`{.Agda}) 外围数码 `# k`{.Agda} 是可构造的。证明把内部数码 `numeralL k`{.Agda} 的证书沿 `numeralL-fst`{.Agda} 传输。
 <!--ja-->
 ## 環境の拡張
 
-量化子は環境を新しい先頭の値で拡張する。階層の側では、`consAt e' m e`{.Agda} は、`e`{.Agda} のグラフが `g`{.Agda} のグラフであるとき、`e'`{.Agda} のグラフが `cons m g`{.Agda} のグラフであることを述べる。添字零の項目で値が `m`{.Agda} の要素であるものをもち、古いグラフの各項目が添字をずらして再び現れ、新しいグラフの各項目はこのいずれかである。この論理式を `liftFo`{.Agda} でモデルに持ち上げるには証明書 `BoundedFo InL`{.Agda} が要り、これは定数の出現ごとにそれが構成可能であることを記録する。この論理式は定数を含まないので、証明書は葉では自明であるが、論理式の形に従わなければならない。
+量化子は環境を新しい先頭の値で拡張する。階層の側では、`consAt e' m e`{.Agda} は、`e`{.Agda} のグラフが `g`{.Agda} のグラフであるとき、`e'`{.Agda} のグラフが `cons m g`{.Agda} のグラフであることを述べる。添字零の項目で値が `m`{.Agda} の要素であるものをもち、古いグラフの各項目が添字をずらして再び現れ、新しいグラフの各項目はこのいずれかである。この論理式を `relabelFo`{.Agda} でモデルに持ち上げるには証明書 `BoundedFo InL`{.Agda} が要り、これは定数の出現ごとにそれが構成可能であることを記録する。この論理式は定数を含まないので、証明書は葉では自明であるが、論理式の形に従わなければならない。
 
 **補題** (`numL`{.Agda}) 外側の数項 `# k`{.Agda} は構成可能である。証明では、内部の数項 `numeralL k`{.Agda} の証明書を `numeralL-fst`{.Agda} に沿って輸送する。
 <!--/-->
@@ -1211,7 +1211,7 @@ The third conjunct says that every new entry is the entry for index zero or the 
 
 ```agda
 consAtL : ∀ {n} → Fin n → Fin n → Fin n → Formula S n
-consAtL e' m e = liftFo (consAt e' m e) (bddCons e' m e)
+consAtL e' m e = relabelFo (consAt e' m e) (bddCons e' m e)
 ```
 
 <!--en-->

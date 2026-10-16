@@ -402,7 +402,7 @@ A formula to be separated names its constants by elements of the constructible u
 ```agda
   satBridge : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
               (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
-            → ((⟪ Lset σ ⟫↪ m ∷ []) ⊨σ (mapFo DefC.ι (RL.liftFo φ h)))
+            → ((⟪ Lset σ ⟫↪ m ∷ []) ⊨σ (mapFo DefC.ι (RL.relabelFo φ h)))
               ≡ (((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨̃ φ)
 ```
 
@@ -416,20 +416,20 @@ A formula to be separated names its constants by elements of the constructible u
 
 ```agda
   satBridge φ h dφ m xL =
-      ⊨-map 𝒮̃ᵥ (sheafTruth _) DefC.ι (λ p → p .fst) (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ [])
-    ∙ sym (⊨-map 𝒮̃ᵥ (sheafTruth _) ⟪ Lset σ ⟫↪ id (RL.liftFo φ h) (⟪ Lset σ ⟫↪ m ∷ []))
+      ⊨-map 𝒮̃ᵥ (sheafTruth _) DefC.ι (λ p → p .fst) (RL.relabelFo φ h) (⟪ Lset σ ⟫↪ m ∷ [])
+    ∙ sym (⊨-map 𝒮̃ᵥ (sheafTruth _) ⟪ Lset σ ⟫↪ id (RL.relabelFo φ h) (⟪ Lset σ ⟫↪ m ∷ []))
 ```
 
 <!--en-->
-The third replaces the relabelled formula by the formula whose constants are first projections, by `RL.liftFo-correct`{.Agda}. The fourth is `⊨-map`{.Agda} again, now for the original formula, whose constants and environment are read through the first projection. The last is the absoluteness `abs₀`{.Agda} of the bounded formula, which identifies this ambient satisfaction with the satisfaction inside the constructible universe.
+The third replaces the relabelled formula by the formula whose constants are first projections, by `RL.relabelFo-correct`{.Agda}. The fourth is `⊨-map`{.Agda} again, now for the original formula, whose constants and environment are read through the first projection. The last is the absoluteness `abs₀`{.Agda} of the bounded formula, which identifies this ambient satisfaction with the satisfaction inside the constructible universe.
 <!--zh-->
-第三个由 `RL.liftFo-correct`{.Agda}，把改名后的公式换成常元为第一投影的公式。第四个仍是 `⊨-map`{.Agda}，这次针对原公式，它的常元与环境都经第一投影读取。最后一个是有界公式的绝对性 `abs₀`{.Agda}，它把这个外围满足与可构造宇宙内部的满足等同起来。
+第三个由 `RL.relabelFo-correct`{.Agda}，把改名后的公式换成常元为第一投影的公式。第四个仍是 `⊨-map`{.Agda}，这次针对原公式，它的常元与环境都经第一投影读取。最后一个是有界公式的绝对性 `abs₀`{.Agda}，它把这个外围满足与可构造宇宙内部的满足等同起来。
 <!--ja-->
-三つ目は `RL.liftFo-correct`{.Agda} により、改名した論理式を、定数が第一射影である論理式に取り替える。四つ目は再び `⊨-map`{.Agda} であり、今度は元の論理式について、その定数と環境を第一射影を通して読む。最後は有界な論理式の絶対性 `abs₀`{.Agda} で、この周囲の充足を構成可能宇宙の内部の充足と同一視する。
+三つ目は `RL.relabelFo-correct`{.Agda} により、改名した論理式を、定数が第一射影である論理式に取り替える。四つ目は再び `⊨-map`{.Agda} であり、今度は元の論理式について、その定数と環境を第一射影を通して読む。最後は有界な論理式の絶対性 `abs₀`{.Agda} で、この周囲の充足を構成可能宇宙の内部の充足と同一視する。
 <!--/-->
 
 ```agda
-    ∙ cong (λ ψ → (⟪ Lset σ ⟫↪ m ∷ []) ⊨v ψ) (RL.liftFo-correct φ h)
+    ∙ cong (λ ψ → (⟪ Lset σ ⟫↪ m ∷ []) ⊨v ψ) (RL.relabelFo-correct φ h)
     ∙ ⊨-map 𝒮̃ᵥ (sheafTruth _) (λ p → p .fst) id φ (⟪ Lset σ ⟫↪ m ∷ [])
     ∙ sym (abs₀ dφ ((⟪ Lset σ ⟫↪ m , xL) ∷ []))
 ```
@@ -445,21 +445,21 @@ The third replaces the relabelled formula by the formula whose constants are fir
 ```agda
   carveSat : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
              (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
-           → (⟪ Lset σ ⟫↪ m ∈ DefC.defSet (RL.liftFo φ h))
+           → (⟪ Lset σ ⟫↪ m ∈ DefC.defSet (RL.relabelFo φ h))
              ≡ (((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨̃ φ)
 ```
 
 <!--en-->
-**Proof** The relabelled formula is bounded by `RL.Δ₀-liftFo`{.Agda}, so `RefC.abs-defSet`{.Agda} identifies membership in the defined subset with the ambient satisfaction of the formula with its constants mapped into the stage. By `satBridge`{.Agda} this equals the satisfaction of `φ`{.Agda} in the constructible universe.
+**Proof** The relabelled formula is bounded by `RL.Δ₀-relabelFo`{.Agda}, so `RefC.abs-defSet`{.Agda} identifies membership in the defined subset with the ambient satisfaction of the formula with its constants mapped into the stage. By `satBridge`{.Agda} this equals the satisfaction of `φ`{.Agda} in the constructible universe.
 <!--zh-->
-**证明** 由 `RL.Δ₀-liftFo`{.Agda}，改名后的公式是有界的，于是 `RefC.abs-defSet`{.Agda} 把属于所定义的子集与「常元映入[层]{.term-ref #stage}之后的公式的外围满足」等同起来。再由 `satBridge`{.Agda}，它等于 `φ`{.Agda} 在可构造宇宙中的满足。
+**证明** 由 `RL.Δ₀-relabelFo`{.Agda}，改名后的公式是有界的，于是 `RefC.abs-defSet`{.Agda} 把属于所定义的子集与「常元映入[层]{.term-ref #stage}之后的公式的外围满足」等同起来。再由 `satBridge`{.Agda}，它等于 `φ`{.Agda} 在可构造宇宙中的满足。
 <!--ja-->
-**証明** `RL.Δ₀-liftFo`{.Agda} により改名した論理式は有界なので、`RefC.abs-defSet`{.Agda} は、定義された部分集合への所属を、定数を段階へ写した論理式の周囲の充足と同一視する。`satBridge`{.Agda} により、これは構成可能宇宙における `φ`{.Agda} の充足に等しい。
+**証明** `RL.Δ₀-relabelFo`{.Agda} により改名した論理式は有界なので、`RefC.abs-defSet`{.Agda} は、定義された部分集合への所属を、定数を段階へ写した論理式の周囲の充足と同一視する。`satBridge`{.Agda} により、これは構成可能宇宙における `φ`{.Agda} の充足に等しい。
 <!--/-->
 
 ```agda
   carveSat φ h dφ m xL =
-    RefC.abs-defSet (RL.liftFo φ h) (RL.Δ₀-liftFo h dφ) m ∙ satBridge φ h dφ m xL
+    RefC.abs-defSet (RL.relabelFo φ h) (RL.Δ₀-relabelFo h dφ) m ∙ satBridge φ h dφ m xL
 ```
 
 <!--en-->
@@ -515,7 +515,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
 ```agda
     imageOut : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
                (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
-             → ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.liftFo φ h)
+             → ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.relabelFo φ h)
              → ⟨ ((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨̃ φ ⟩♯
     imageOut φ h dφ m xL mem = subst ⟨_⟩♯ (carveSat φ h dφ m xL) mem
 ```
@@ -532,7 +532,7 @@ The subset of the stage defined by a formula `ψ`{.Agda} over the presentation i
     imageIn : (φ : Formula S 1) (h : BoundedFo (ConstBelow σ) φ) (dφ : Δ₀ φ)
               (m : ⟪ Lset σ ⟫) (xL : ⟨ isL (⟪ Lset σ ⟫↪ m) ⟩)
             → ⟨ ((⟪ Lset σ ⟫↪ m , xL) ∷ []) ⊨̃ φ ⟩♯
-            → ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.liftFo φ h)
+            → ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.relabelFo φ h)
     imageIn φ h dφ m xL sat = subst ⟨_⟩♯ (sym (carveSat φ h dφ m xL)) sat
 ```
 
@@ -603,8 +603,8 @@ The underlying set of `replElt`{.Agda} is the carved subset. It is a definable s
 
 ```agda
     replElt : S
-    replElt = carve (RL.liftFo χ hχ)
-            , 𝒟ₒ→isL σ oσ (carve (RL.liftFo χ hχ)) (carve∈𝒟ₒ (RL.liftFo χ hχ))
+    replElt = carve (RL.relabelFo χ hχ)
+            , 𝒟ₒ→isL σ oσ (carve (RL.relabelFo χ hχ)) (carve∈𝒟ₒ (RL.relabelFo χ hχ))
 ```
 
 <!--en-->
@@ -646,7 +646,7 @@ The carved subset is contained in the stage, by `carve⊆`{.Agda}.
 
 ```agda
         fz∈Lσ : z .fst ∈ᵗ Lset σ
-        fz∈Lσ = carve⊆ (RL.liftFo χ hχ) (z .fst) z∈
+        fz∈Lσ = carve⊆ (RL.relabelFo χ hχ) (z .fst) z∈
 ```
 
 <!--en-->
@@ -673,8 +673,8 @@ Transporting the membership of `z`{.Agda} along the inverse of `q`{.Agda} puts t
 <!--/-->
 
 ```agda
-        m∈ : ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.liftFo χ hχ)
-        m∈ = subst (_∈ᵗ carve (RL.liftFo χ hχ)) (sym q) z∈
+        m∈ : ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.relabelFo χ hχ)
+        m∈ = subst (_∈ᵗ carve (RL.relabelFo χ hχ)) (sym q) z∈
 ```
 
 <!--en-->
@@ -687,7 +687,7 @@ For `bwd`{.Agda}, suppose `z`{.Agda} satisfies `χ`{.Agda}. The cover places `z`
 
 ```agda
       bwd : ⟨ (z ∷ []) ⊨̃ χ ⟩♯ → ⟨ z ∈ˢ replElt ⟩♯
-      bwd qz = subst (_∈ᵗ carve (RL.liftFo χ hχ)) q m∈
+      bwd qz = subst (_∈ᵗ carve (RL.relabelFo χ hχ)) q m∈
         where
 ```
 
@@ -741,7 +741,7 @@ By `imageIn`{.Agda}, the presented member belongs to the carved subset.
 <!--/-->
 
 ```agda
-        m∈ : ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.liftFo χ hχ)
+        m∈ : ⟪ Lset σ ⟫↪ m ∈ᵗ carve (RL.relabelFo χ hχ)
         m∈ = imageIn χ hχ dχ m (memberIsL m) satz
 ```
 

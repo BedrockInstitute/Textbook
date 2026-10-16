@@ -97,15 +97,15 @@ The first inner module fixes a relabelling `f : K → K'`{.Agda} and an interpre
 <!--en-->
 Opening `At`{.Agda} at `K'`{.Agda} and `ι`{.Agda} gives the reading of relabelled formulas: satisfaction `_⊨_`{.Agda} and term evaluation `⟦_⟧`{.Agda}. Opening it at `K`{.Agda} and the composite `λ k → ι (f k)`{.Agda} gives the reading of the original formulas. Both openings supply the same names, so we rename the second pair to `_⊨∘_`{.Agda} and `⟦_⟧∘`{.Agda}; the circle recalls the composite.
 
-**Lemma** (`⟦⟧-map`{.Agda}) For a term `t : Term K n`{.Agda} and an environment `γ : Vec S n`{.Agda}, the relabelled term has under `ι`{.Agda} the value that `t`{.Agda} has under the composite: `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda}. Both cases hold by `refl`{.Agda}. The constant `con k`{.Agda} becomes `con (f k)`{.Agda}, whose value under `ι`{.Agda} is `ι (f k)`{.Agda}, the value of `con k`{.Agda} under the composite. A variable is unchanged, and both readings look it up in `γ`{.Agda}.
+**Lemma** (`⟦⟧-map`{.Agda}) For a term `t : Term K n`{.Agda} and an environment `γ : Vec S n`{.Agda}, the relabelled term has under `ι`{.Agda} the value that `t`{.Agda} has under the composite: `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda}.
 <!--zh-->
 在 `K'`{.Agda} 与 `ι`{.Agda} 处打开 `At`{.Agda}，得到改名后公式的读法：满足关系 `_⊨_`{.Agda} 与词项求值 `⟦_⟧`{.Agda}。在 `K`{.Agda} 与复合解释 `λ k → ι (f k)`{.Agda} 处打开它，得到原公式的读法。两次打开给出同样的名字，所以把第二对改名为 `_⊨∘_`{.Agda} 与 `⟦_⟧∘`{.Agda}，圆圈提示复合。
 
-**引理** (`⟦⟧-map`{.Agda}) 给定词项 `t : Term K n`{.Agda} 与环境 `γ : Vec S n`{.Agda}，改名后的词项在 `ι`{.Agda} 下的值，等于 `t`{.Agda} 在复合解释下的值：`⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda}。两种情形都由 `refl`{.Agda} 成立。常元 `con k`{.Agda} 变为 `con (f k)`{.Agda}，它在 `ι`{.Agda} 下的值是 `ι (f k)`{.Agda}，正是 `con k`{.Agda} 在复合解释下的值。变元保持不变，两种读法都在 `γ`{.Agda} 中查找它的值。
+**引理** (`⟦⟧-map`{.Agda}) 给定词项 `t : Term K n`{.Agda} 与环境 `γ : Vec S n`{.Agda}，改名后的词项在 `ι`{.Agda} 下的值，等于 `t`{.Agda} 在复合解释下的值：`⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda}。
 <!--ja-->
 `At`{.Agda} を `K'`{.Agda} と `ι`{.Agda} で開くと、改名した論理式の読み方、すなわち充足関係 `_⊨_`{.Agda} と項の評価 `⟦_⟧`{.Agda} が得られる。`K`{.Agda} と合成した解釈 `λ k → ι (f k)`{.Agda} で開くと、元の論理式の読み方が得られる。二度開くと同じ名前が二組できるので、二組目を `_⊨∘_`{.Agda} と `⟦_⟧∘`{.Agda} に改名する。丸印は合成を表す。
 
-**補題** (`⟦⟧-map`{.Agda}) 項 `t : Term K n`{.Agda} と環境 `γ : Vec S n`{.Agda} に対し、改名した項の `ι`{.Agda} のもとでの値は、`t`{.Agda} の合成した解釈のもとでの値に等しい。すなわち `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda} である。二つの場合はどちらも `refl`{.Agda} で成り立つ。定数 `con k`{.Agda} は `con (f k)`{.Agda} になり、その `ι`{.Agda} のもとでの値 `ι (f k)`{.Agda} は、合成した解釈のもとでの `con k`{.Agda} の値である。変数は変わらず、どちらの読み方もその値を `γ`{.Agda} から取り出す。
+**補題** (`⟦⟧-map`{.Agda}) 項 `t : Term K n`{.Agda} と環境 `γ : Vec S n`{.Agda} に対し、改名した項の `ι`{.Agda} のもとでの値は、`t`{.Agda} の合成した解釈のもとでの値に等しい。すなわち `⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -114,7 +114,19 @@ Opening `At`{.Agda} at `K'`{.Agda} and `ι`{.Agda} gives the reading of relabell
 
     ⟦⟧-map : ∀ {n} (t : Term K n) (γ : Vec S n)
            → ⟦ mapTm f t ⟧ γ ≡ ⟦ t ⟧∘ γ
+```
+
+<!--en-->
+**Proof** Both cases hold by `refl`{.Agda}. The constant `con k`{.Agda} becomes `con (f k)`{.Agda}, whose value under `ι`{.Agda} is `ι (f k)`{.Agda}, the value of `con k`{.Agda} under the composite. A variable is unchanged, and both readings look it up in `γ`{.Agda}.
+<!--zh-->
+**证明** 两种情形都由 `refl`{.Agda} 成立。常元 `con k`{.Agda} 变为 `con (f k)`{.Agda}，它在 `ι`{.Agda} 下的值是 `ι (f k)`{.Agda}，正是 `con k`{.Agda} 在复合解释下的值。变元保持不变，两种读法都在 `γ`{.Agda} 中查找它的值。
+<!--ja-->
+**証明** 二つの場合はどちらも `refl`{.Agda} で成り立つ。定数 `con k`{.Agda} は `con (f k)`{.Agda} になり、その `ι`{.Agda} のもとでの値 `ι (f k)`{.Agda} は、合成した解釈のもとでの `con k`{.Agda} の値である。変数は変わらず、どちらの読み方もその値を `γ`{.Agda} から取り出す。
+<!--/-->
+
+```agda
     ⟦⟧-map (con k) γ = refl
+    ⟦⟧-map (var i) γ = refl
 ```
 
 <!--en-->
@@ -170,8 +182,6 @@ Relabelling and then reading under `ι`{.Agda} gives the same truth value as rea
 <!--/-->
 
 ```agda
-    ⟦⟧-map (var i) γ = refl
-
     ⊨-map : ∀ {n} (φ : Formula K n) (γ : Vec S n)
           → (γ ⊨ mapFo f φ) ≡ (γ ⊨∘ φ)
 ```

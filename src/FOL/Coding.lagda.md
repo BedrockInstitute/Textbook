@@ -107,8 +107,6 @@ mkTag k x = pr (encℕ k) x
 
 mkTag-inj : ∀ {j k x y} → mkTag j x ≡ mkTag k y → (j ≡ k) × (x ≡ y)
 mkTag-inj p = encℕ-inj (pr-inj p .fst) , pr-inj p .snd
-
-clash : ∀ {j k x y} {A : Type (ℓ-suc ℓ)} → (j ≡ k → ⊥₀) → mkTag j x ≡ mkTag k y → A
 ```
 
 <!--en-->
@@ -120,6 +118,7 @@ clash : ∀ {j k x y} {A : Type (ℓ-suc ℓ)} → (j ≡ k → ⊥₀) → mkTa
 <!--/-->
 
 ```agda
+clash : ∀ {j k x y} {A : Type (ℓ-suc ℓ)} → (j ≡ k → ⊥₀) → mkTag j x ≡ mkTag k y → A
 clash ne p = ⊥₀-rec (ne (mkTag-inj p .fst))
 ```
 
@@ -147,8 +146,6 @@ A term of `Term S n`{.Agda} is a constant `con x`{.Agda}, whose name `x`{.Agda} 
 ⌜_⌝ᵗ : ∀ {n} → Term S n → S
 ⌜ con x ⌝ᵗ = mkTag 0 x
 ⌜ var i ⌝ᵗ = mkTag 1 (encℕ (toℕ i))
-
-⌜⌝ᵗ-inj : ∀ {n} (t u : Term S n) → ⌜ t ⌝ᵗ ≡ ⌜ u ⌝ᵗ → t ≡ u
 ```
 
 <!--en-->
@@ -166,6 +163,7 @@ A term of `Term S n`{.Agda} is a constant `con x`{.Agda}, whose name `x`{.Agda} 
 <!--/-->
 
 ```agda
+⌜⌝ᵗ-inj : ∀ {n} (t u : Term S n) → ⌜ t ⌝ᵗ ≡ ⌜ u ⌝ᵗ → t ≡ u
 ⌜⌝ᵗ-inj (con x) (con y) p = cong con (mkTag-inj p .snd)
 ⌜⌝ᵗ-inj (con x) (var j) p = clash znots p
 ⌜⌝ᵗ-inj (var i) (con y) p = clash snotz p
@@ -357,23 +355,33 @@ payOf (∀̇ a)    = ⌜ a ⌝
 ```
 
 <!--en-->
-The bounded quantifiers complete `payOf`{.Agda}. For a formula built by a known constructor, the code computes to a tagged pair. For a formula `φ`{.Agda} that has not been split, `⌜ φ ⌝`{.Agda} does not compute. Can we still see its tag and payload?
-
-**Lemma** (`shape`{.Agda}) Every formula `φ`{.Agda} satisfies `⌜ φ ⌝ ≡ mkTag (tagOf φ) (payOf φ)`{.Agda}.
+The bounded quantifiers complete `payOf`{.Agda}: each pairs the code of its bound with the code of its body.
 <!--zh-->
-有界量词补完 `payOf`{.Agda}。对构造子已知的公式，它的码会算出一个带标签的对。对尚未分情形的公式 `φ`{.Agda}，`⌜ φ ⌝`{.Agda} 不会计算。那么还能看出它的标签与载荷吗？
-
-**引理** (`shape`{.Agda}) 每条公式 `φ`{.Agda} 都满足 `⌜ φ ⌝ ≡ mkTag (tagOf φ) (payOf φ)`{.Agda}。
+有界量词补完 `payOf`{.Agda}：每个都把界限的码与公式体的码配成对。
 <!--ja-->
-有界量化子で `payOf`{.Agda} が完成する。構成子が分かっている論理式に対しては、その符号はタグ付き対に計算される。場合分けしていない論理式 `φ`{.Agda} に対しては、`⌜ φ ⌝`{.Agda} の計算は進まない。それでもタグとペイロードを見て取れるだろうか。
-
-**補題** (`shape`{.Agda}) すべての論理式 `φ`{.Agda} は `⌜ φ ⌝ ≡ mkTag (tagOf φ) (payOf φ)`{.Agda} を満たす。
+有界量化子で `payOf`{.Agda} が完成する。どちらも限界の符号と本体の符号を対にする。
 <!--/-->
 
 ```agda
 payOf (∀̇∈ t a) = pr ⌜ t ⌝ᵗ ⌜ a ⌝
 payOf (∃̇∈ t a) = pr ⌜ t ⌝ᵗ ⌜ a ⌝
+```
 
+<!--en-->
+For a formula built by a known constructor, the code computes to a tagged pair. For a formula `φ`{.Agda} that has not been split, `⌜ φ ⌝`{.Agda} does not compute. Can we still see its tag and payload?
+
+**Lemma** (`shape`{.Agda}) Every formula `φ`{.Agda} satisfies `⌜ φ ⌝ ≡ mkTag (tagOf φ) (payOf φ)`{.Agda}.
+<!--zh-->
+对构造子已知的公式，它的码会算出一个带标签的对。对尚未分情形的公式 `φ`{.Agda}，`⌜ φ ⌝`{.Agda} 不会计算。那么还能看出它的标签与载荷吗？
+
+**引理** (`shape`{.Agda}) 每条公式 `φ`{.Agda} 都满足 `⌜ φ ⌝ ≡ mkTag (tagOf φ) (payOf φ)`{.Agda}。
+<!--ja-->
+構成子が分かっている論理式に対しては、その符号はタグ付き対に計算される。場合分けしていない論理式 `φ`{.Agda} に対しては、`⌜ φ ⌝`{.Agda} の計算は進まない。それでもタグとペイロードを見て取れるだろうか。
+
+**補題** (`shape`{.Agda}) すべての論理式 `φ`{.Agda} は `⌜ φ ⌝ ≡ mkTag (tagOf φ) (payOf φ)`{.Agda} を満たす。
+<!--/-->
+
+```agda
 shape : ∀ {n} (φ : Formula S n) → ⌜ φ ⌝ ≡ mkTag (tagOf φ) (payOf φ)
 ```
 
@@ -406,22 +414,23 @@ shape ⊥̇        = refl
 shape (∃̇ a)    = refl
 shape (∀̇ a)    = refl
 shape (∀̇∈ t a) = refl
+shape (∃̇∈ t a) = refl
 ```
 
 <!--en-->
-The bounded existential is the last case. Thus `shape`{.Agda} exposes the tagged pair inside every code. Composed with `shape`{.Agda}, a path between two codes becomes a path between tagged pairs, which `mkTag-inj`{.Agda} splits without a case split on either formula.
+Thus `shape`{.Agda} exposes the tagged pair inside every code. Composed with `shape`{.Agda}, a path between two codes becomes a path between tagged pairs, which `mkTag-inj`{.Agda} splits without a case split on either formula.
 
 A path between the tag numbers does not by itself present `ψ`{.Agda} with the constructor of `φ`{.Agda}. For that, we describe for each tag the formulas that carry it.
 
 **Definition** (`Match`{.Agda}) For a number `k`{.Agda} and a formula `φ : Formula S n`{.Agda}, the type `Match k φ`{.Agda} consists of parts suited to the constructor with tag number `k`{.Agda}, together with a path from `φ`{.Agda} to that constructor applied to them. For tag number `0`{.Agda} the parts are two terms `t`{.Agda} and `u`{.Agda}, and the path is `φ ≡ (t ∈̇ u)`{.Agda}.
 <!--zh-->
-有界存在量词是最后一种情形。因此 `shape`{.Agda} 揭示了每个码内部的带标签的对。与 `shape`{.Agda} 复合后，两个码之间的路径就成为两个带标签的对之间的路径，`mkTag-inj`{.Agda} 无须对任何一条公式分情形就能把它拆开。
+因此 `shape`{.Agda} 揭示了每个码内部的带标签的对。与 `shape`{.Agda} 复合后，两个码之间的路径就成为两个带标签的对之间的路径，`mkTag-inj`{.Agda} 无须对任何一条公式分情形就能把它拆开。
 
 但标签编号之间的路径本身并不能以 `φ`{.Agda} 的构造子呈现 `ψ`{.Agda}。为此，我们对每个标签描述带有该标签的公式。
 
 **定义** (`Match`{.Agda}) 给定数 `k`{.Agda} 和公式 `φ : Formula S n`{.Agda}，类型 `Match k φ`{.Agda} 由适合标签编号为 `k`{.Agda} 的构造子的各个组成部分，以及从 `φ`{.Agda} 到该构造子作用于这些部分所得结果的一条路径组成。对标签编号 `0`{.Agda}，组成部分是两个词项 `t`{.Agda} 与 `u`{.Agda}，路径是 `φ ≡ (t ∈̇ u)`{.Agda}。
 <!--ja-->
-有界存在量化子が最後の場合である。こうして `shape`{.Agda} は、どの符号の中にもタグ付き対があることを示す。`shape`{.Agda} と合成すると、二つの符号の間のパスは二つのタグ付き対の間のパスになり、`mkTag-inj`{.Agda} はどちらの論理式も場合分けせずにそれを分解できる。
+こうして `shape`{.Agda} は、どの符号の中にもタグ付き対があることを示す。`shape`{.Agda} と合成すると、二つの符号の間のパスは二つのタグ付き対の間のパスになり、`mkTag-inj`{.Agda} はどちらの論理式も場合分けせずにそれを分解できる。
 
 しかしタグの番号の間のパスだけでは、`ψ`{.Agda} を `φ`{.Agda} の構成子で表すことはできない。そのために、各タグについて、そのタグをもつ論理式の形を記述する。
 
@@ -429,8 +438,6 @@ A path between the tag numbers does not by itself present `ψ`{.Agda} with the c
 <!--/-->
 
 ```agda
-shape (∃̇∈ t a) = refl
-
 Match : ∀ {n} → ℕ → Formula S n → Type (ℓ-suc ℓ)
 Match {n} 0  φ = Σ[ t ∶ Term S n ] (Σ[ u ∶ Term S n ] (φ ≡ (t ∈̇ u)))
 ```
@@ -490,11 +497,11 @@ matches (a ∨̇ b)  = a , (b , refl)
 ```
 
 <!--en-->
-Falsity contributes only `refl`{.Agda}, an unbounded quantifier its body with `refl`{.Agda}, and a bounded quantifier its term and body with `refl`{.Agda}.
+Falsity contributes only `refl`{.Agda}, and an unbounded quantifier its body with `refl`{.Agda}.
 <!--zh-->
-「假」只给出 `refl`{.Agda}；无界量词给出公式体与 `refl`{.Agda}；有界量词给出界定词项、公式体与 `refl`{.Agda}。
+「假」只给出 `refl`{.Agda}；无界量词给出公式体与 `refl`{.Agda}。
 <!--ja-->
-偽は `refl`{.Agda} だけを与え、無界量化子は本体と `refl`{.Agda} を、有界量化子は範囲を限る項と本体と `refl`{.Agda} を与える。
+偽は `refl`{.Agda} だけを与え、無界量化子は本体と `refl`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -502,26 +509,36 @@ matches (a ⇒̇ b)  = a , (b , refl)
 matches ⊥̇        = refl
 matches (∃̇ a)    = a , refl
 matches (∀̇ a)    = a , refl
-matches (∀̇∈ t a) = t , (a , refl)
 ```
 
 <!--en-->
-The bounded existential is the last case, and every formula now matches its own tag. If the tags of `φ`{.Agda} and `ψ`{.Agda} were known to be equal, the match of `ψ`{.Agda} at its own tag would become a match at the tag of `φ`{.Agda}. It would then present `ψ`{.Agda} with the constructor of `φ`{.Agda}.
+A bounded quantifier contributes its term and its body with `refl`{.Agda}.
+<!--zh-->
+有界量词给出界定词项、公式体与 `refl`{.Agda}。
+<!--ja-->
+有界量化子は範囲を限る項と本体と `refl`{.Agda} を与える。
+<!--/-->
+
+```agda
+matches (∀̇∈ t a) = t , (a , refl)
+matches (∃̇∈ t a) = t , (a , refl)
+```
+
+<!--en-->
+Every formula now matches its own tag. If the tags of `φ`{.Agda} and `ψ`{.Agda} were known to be equal, the match of `ψ`{.Agda} at its own tag would become a match at the tag of `φ`{.Agda}. It would then present `ψ`{.Agda} with the constructor of `φ`{.Agda}.
 
 **Theorem** (`⌜⌝-inj`{.Agda}) For a context `n`{.Agda}, two formulas `φ`{.Agda} and `ψ`{.Agda} of `Formula S n`{.Agda} with `⌜ φ ⌝ ≡ ⌜ ψ ⌝`{.Agda} are equal.
 <!--zh-->
-有界存在量词是最后一种情形，至此每条公式都与自身的标签匹配。如果已知 `φ`{.Agda} 与 `ψ`{.Agda} 的标签相等，`ψ`{.Agda} 在自身标签上的匹配就能变为在 `φ`{.Agda} 的标签上的匹配，从而以 `φ`{.Agda} 的构造子呈现 `ψ`{.Agda}。
+至此每条公式都与自身的标签匹配。如果已知 `φ`{.Agda} 与 `ψ`{.Agda} 的标签相等，`ψ`{.Agda} 在自身标签上的匹配就能变为在 `φ`{.Agda} 的标签上的匹配，从而以 `φ`{.Agda} 的构造子呈现 `ψ`{.Agda}。
 
 **定理** (`⌜⌝-inj`{.Agda}) 给定语境 `n`{.Agda}，若 `Formula S n`{.Agda} 中的公式 `φ`{.Agda} 与 `ψ`{.Agda} 满足 `⌜ φ ⌝ ≡ ⌜ ψ ⌝`{.Agda}，则二者相等。
 <!--ja-->
-有界存在量化子が最後の場合であり、これですべての論理式が自分のタグに適合する。`φ`{.Agda} と `ψ`{.Agda} のタグが等しいと分かっていれば、`ψ`{.Agda} の自分のタグでの適合は `φ`{.Agda} のタグでの適合に変わる。そうなれば、`ψ`{.Agda} を `φ`{.Agda} の構成子で表せる。
+これですべての論理式が自分のタグに適合する。`φ`{.Agda} と `ψ`{.Agda} のタグが等しいと分かっていれば、`ψ`{.Agda} の自分のタグでの適合は `φ`{.Agda} のタグでの適合に変わる。そうなれば、`ψ`{.Agda} を `φ`{.Agda} の構成子で表せる。
 
 **定理** (`⌜⌝-inj`{.Agda}) 文脈 `n`{.Agda} に対し、`Formula S n`{.Agda} の論理式 `φ`{.Agda} と `ψ`{.Agda} が `⌜ φ ⌝ ≡ ⌜ ψ ⌝`{.Agda} を満たせば、両者は等しい。
 <!--/-->
 
 ```agda
-matches (∃̇∈ t a) = t , (a , refl)
-
 ⌜⌝-inj : ∀ {n} (φ ψ : Formula S n) → ⌜ φ ⌝ ≡ ⌜ ψ ⌝ → φ ≡ ψ
 
 private

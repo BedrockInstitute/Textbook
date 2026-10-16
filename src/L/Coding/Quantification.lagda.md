@@ -37,7 +37,7 @@ open import V.Hierarchy {ℓ} using ( V♯; 𝒮̃ᵥ )
 open import V.Constructions {ℓ} Ω♯r using ( ⁅_,_⁆; ⁅_⁆s; sucV )
 open import V.Coding {ℓ} Ω♯r using ( pr )
 open import L.Constructible {ℓ} Ω♯r using ( 𝒮̃ʟ; isL-trans; _⊨̃_ )
-open import L.Absoluteness {ℓ} Ω♯r using ( Δ₀-liftFo )
+open import L.Absoluteness {ℓ} Ω♯r using ( Δ₀-relabelFo )
 open import L.Coding.PairFormulas {ℓ} Ω♯r using ( Δ₀-prAt; ∈pair-introL; ∈pair-introR )
 open import L.Coding.Model {ℓ} Ω♯r using ( prAtL; prAtL-adequate; container )
 open import L.Coding.Expressions {ℓ} Ω♯r using
@@ -455,26 +455,26 @@ module _ {m : ℕ} (γ : Vec S m) where
 <!--en-->
 ## Boundedness and the successor atom
 
-The quantifiers defined next are meant to be bounded. The pair atom is bounded: `prAtL`{.Agda} is the lift of an atom that is bounded in the hierarchy, and `Δ₀-liftFo`{.Agda} carries that certificate over to the model.
+The quantifiers defined next are meant to be bounded. The pair atom is bounded: `prAtL`{.Agda} is the lift of an atom that is bounded in the hierarchy, and `Δ₀-relabelFo`{.Agda} carries that certificate over to the model.
 
 **Lemma** (`Δ₀-prAtL`{.Agda}) The atom `prAtL q u v`{.Agda} is a `Δ₀`{.Agda} formula.
 <!--zh-->
 ## 有界性与后继原子
 
-接下来定义的量词应当是有界的。有序对原子是有界的：`prAtL`{.Agda} 是[层级]{.term-ref #hierarchy}中一个有界原子的提升，`Δ₀-liftFo`{.Agda} 把那个证书带到模型中。
+接下来定义的量词应当是有界的。有序对原子是有界的：`prAtL`{.Agda} 是[层级]{.term-ref #hierarchy}中一个有界原子的提升，`Δ₀-relabelFo`{.Agda} 把那个证书带到模型中。
 
 **引理** (`Δ₀-prAtL`{.Agda}) 原子 `prAtL q u v`{.Agda} 是 `Δ₀`{.Agda} 公式。
 <!--ja-->
 ## 有界性と後者の原子
 
-次に定義する量化子は有界であるべきものである。順序対の原子は有界である。`prAtL`{.Agda} は階層で有界な原子の持ち上げであり、`Δ₀-liftFo`{.Agda} がその証明書をモデルへ運ぶ。
+次に定義する量化子は有界であるべきものである。順序対の原子は有界である。`prAtL`{.Agda} は階層で有界な原子の持ち上げであり、`Δ₀-relabelFo`{.Agda} がその証明書をモデルへ運ぶ。
 
 **補題** (`Δ₀-prAtL`{.Agda}) 原子 `prAtL q u v`{.Agda} は `Δ₀`{.Agda} 論理式である。
 <!--/-->
 
 ```agda
 Δ₀-prAtL : ∀ {m} (q u v : Fin m) → Δ₀ (prAtL q u v)
-Δ₀-prAtL q u v = Δ₀-liftFo _ (Δ₀-prAt q u v)
+Δ₀-prAtL q u v = Δ₀-relabelFo _ (Δ₀-prAt q u v)
 ```
 
 <!--en-->

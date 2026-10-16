@@ -29,11 +29,11 @@ So far each formula has been written over one constant domain `K`{.Agda} and one
 <!--/-->
 
 <!--en-->
-Let `f : K → K'`{.Agda} be a function between constant domains. A formula such as `var i ∈̇ con k`{.Agda} refers to one object through the variable position `i`{.Agda} and to another through the constant name `k`{.Agda}. What should the corresponding formula over `K'`{.Agda} be? Only the constant should change: `con k`{.Agda} becomes `con (f k)`{.Agda}, while the variable, the membership sign and the shape of the formula stay as they are. We define this action on terms and formulas, prove that mapping along two functions in turn is mapping once along their composite, and use the action to carry parameter-free formulas into every constant domain.
+Let `f : K → K'`{.Agda} be a function between constant domains. A formula such as `var i ∈̇ con k`{.Agda} refers to one object through the variable position `i`{.Agda} and to another through the constant name `k`{.Agda}. What should the corresponding formula over `K'`{.Agda} be? Only the constant should change: `con k`{.Agda} becomes `con (f k)`{.Agda}, while the variable, the membership sign and the shape of the formula stay as they are. Changing the constants of a formula in this way is called **[relabelling]{.term-intro #relabelling}**. We define this action on terms and formulas, prove that mapping along two functions in turn is mapping once along their composite, and use the action to carry parameter-free formulas into every constant domain.
 <!--zh-->
-设 `f : K → K'`{.Agda} 是常元域之间的函数。公式 `var i ∈̇ con k`{.Agda} 通过变元位置 `i`{.Agda} 指代一个对象，通过常元名 `k`{.Agda} 指代另一个对象。`K'`{.Agda} 上与之对应的公式应当是什么？应当只有常元改变：`con k`{.Agda} 变为 `con (f k)`{.Agda}，变元、成员关系记号和公式的形状都保持原样。我们先在词项与公式上定义这个作用，再证明先后沿两个函数映射等于沿它们的复合一次映射，最后用它把无参公式送入任意常元域。
+设 `f : K → K'`{.Agda} 是常元域之间的函数。公式 `var i ∈̇ con k`{.Agda} 通过变元位置 `i`{.Agda} 指代一个对象，通过常元名 `k`{.Agda} 指代另一个对象。`K'`{.Agda} 上与之对应的公式应当是什么？应当只有常元改变：`con k`{.Agda} 变为 `con (f k)`{.Agda}，变元、成员关系记号和公式的形状都保持原样。这样改变公式的常元，称为**[常元改名]{.term-intro #relabelling}**。我们先在词项与公式上定义这个作用，再证明先后沿两个函数映射等于沿它们的复合一次映射，最后用它把无参公式送入任意常元域。
 <!--ja-->
-`f : K → K'`{.Agda} を定数域の間の関数とする。論理式 `var i ∈̇ con k`{.Agda} は、変数位置 `i`{.Agda} を通して一つの対象を、定数名 `k`{.Agda} を通してもう一つの対象を指す。`K'`{.Agda} の上でこれに対応する論理式はどうあるべきだろうか。変わるのは定数だけであるべきである。`con k`{.Agda} は `con (f k)`{.Agda} になり、変数、所属の記号、論理式の形はそのまま残る。まずこの作用を項と論理式の上で定義し、次に二つの関数に沿って順に写すことはその合成に沿って一度写すことに等しいと証明し、最後にこの作用を使ってパラメータを持たない論理式を任意の定数域へ移す。
+`f : K → K'`{.Agda} を定数域の間の関数とする。論理式 `var i ∈̇ con k`{.Agda} は、変数位置 `i`{.Agda} を通して一つの対象を、定数名 `k`{.Agda} を通してもう一つの対象を指す。`K'`{.Agda} の上でこれに対応する論理式はどうあるべきだろうか。変わるのは定数だけであるべきである。`con k`{.Agda} は `con (f k)`{.Agda} になり、変数、所属の記号、論理式の形はそのまま残る。このように論理式の定数を変えることを**[定数の改名]{.term-intro #relabelling}**と呼ぶ。まずこの作用を項と論理式の上で定義し、次に二つの関数に沿って順に写すことはその合成に沿って一度写すことに等しいと証明し、最後にこの作用を使ってパラメータを持たない論理式を任意の定数域へ移す。
 <!--/-->
 
 <!--en-->

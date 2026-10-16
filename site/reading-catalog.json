@@ -11,7 +11,7 @@
       "description": {
         "en": "Shared propositions, first-order syntax, semantics, and model interfaces.",
         "zh": "共用的命题、一阶语法、语义与模型接口。",
-        "ja": "命題，一階論理の構文と意味，集合論の構造を学びます。"
+        "ja": "命題、一階論理の構文と意味、集合論の構造。"
       },
       "chapters": [
         "Base.Prelude",
@@ -37,9 +37,9 @@
         "ja": "論理式の操作"
       },
       "description": {
-        "en": "Mapping, renaming, relabelling, bounds, occurrences, and parameters.",
-        "zh": "公式的映射、改名、重标、有界化、出现与参数抽象。",
-        "ja": "定数の写像，変数の改名，有界化，出現とパラメータの抽象を学びます。"
+        "en": "Mapping constants, variable renaming, constant relabelling, relativization, constant bounding, occurrences, and parameter abstraction.",
+        "zh": "常元映射、变元改名、常元改名、相对化、常元有界性、出现与参数抽象。",
+        "ja": "定数の写像、変数の改名、定数の改名、相対化、定数の有界性、出現とパラメータ抽象。"
       },
       "chapters": [
         "FOL.Manipulation.ConstantMapping",
@@ -61,7 +61,7 @@
       "description": {
         "en": "The sheaf cumulative hierarchy, small presentations, set constructions, concrete codes, ordinals and rank, the description principle, and the model.",
         "zh": "累积层级、小呈现、集合构造、具体编码、序数与秩、描述原理与模型。",
-        "ja": "累積階層，小さな提示，集合の構成，具体的な符号，順序数と階数，記述原理，モデルを学びます。"
+        "ja": "累積階層、小さな提示、集合の構成、具体的な符号、順序数と階数、記述原理、モデル。"
       },
       "chapters": [
         "V.Hierarchy",
@@ -85,7 +85,7 @@
       "description": {
         "en": "Definability, stages, ordinals, reflection, and the axioms before Choice.",
         "zh": "可定义性、层、序数、反射与选择之前的公理。",
-        "ja": "定義可能性，段階，順序数，反映から，選択以外の公理を証明します。"
+        "ja": "定義可能性、段階、順序数、反映から、選択以外の公理を証明する。"
       },
       "chapters": [
         "L.Definability",
@@ -113,7 +113,7 @@
       "description": {
         "en": "Well-orders, finite stages, names, and the external order step.",
         "zh": "良序、有限层、名字与外部序步骤。",
-        "ja": "整列順序，有限段階，名前，段階ごとの順序を学びます。"
+        "ja": "整列順序、有限段階、名前、段階ごとの順序。"
       },
       "chapters": [
         "L.Choice.FirstIntersectionStage",
@@ -133,7 +133,7 @@
       "description": {
         "en": "Readers, code domains, recursion tables, uniform satisfaction, and hierarchy.",
         "zh": "读式、码域、递归表、统一满足关系与层级。",
-        "ja": "符号の読み取り，閉じた定義域，再帰表，一様な充足関係と階層を学びます。"
+        "ja": "符号の読み取り、閉じた定義域、再帰表、一様な充足関係と階層。"
       },
       "chapters": [
         "L.Coding.PairFormulas",
@@ -180,7 +180,7 @@
       "description": {
         "en": "The external order and uniform coding meet to prove Choice and ZFC.",
         "zh": "外部序与统一编码汇合，证明选择公理与 ZFC。",
-        "ja": "外部の順序と一様な符号化を合わせ，選択公理と ZFC を証明します。"
+        "ja": "外部の順序と一様な符号化を合わせ、選択公理と ZFC を証明する。"
       },
       "chapters": [
         "L.Choice.NameComparison",
@@ -204,7 +204,7 @@
       "description": {
         "en": "Presentations, square laws, coded injections, cardinals, and GCH assembly.",
         "zh": "呈现、平方律、编码单射、基数与 GCH 组装。",
-        "ja": "集合の提示，平方律，符号化された単射と基数を学び，GCH の証明を組み立てます。"
+        "ja": "集合の提示、平方律、符号化された単射と基数を扱い、GCH の証明を組み立てる。"
       },
       "chapters": [
         "L.Ordinal.SquareLaw",
@@ -230,7 +230,7 @@
       "description": {
         "en": "Descriptions of satisfaction, definability, adequate stages, and hierarchy.",
         "zh": "满足关系、可定义性、充分层与层级的内部描述。",
-        "ja": "充足関係，定義可能性，十分な段階と階層を内部で記述します。"
+        "ja": "充足関係、定義可能性、十分な段階と階層を内部で記述する。"
       },
       "chapters": [
         "L.Coding.SatisfactionGraphSet",
@@ -252,7 +252,7 @@
       "description": {
         "en": "The hull branch meets order and description branches to prove the bounds.",
         "zh": "壳分支与序及描述分支汇合，证明基数界。",
-        "ja": "包の構成を順序と内部記述に結び付け，基数の上界を証明します。"
+        "ja": "包の構成を順序と内部記述に結び付け、基数の上界を証明する。"
       },
       "chapters": [
         "L.Choice.StageOrders",
@@ -443,9 +443,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Structures",
-        "zh": "结构",
-        "ja": "構造"
+        "en": "Carriers with membership and equality valued in truth values, the two truth-value objects, membership proofs and transitive classes, the semantic hyperdoctrine, unique witnesses, substructures, and pulling back along a map",
+        "zh": "取值于真值的成员关系与相等的载体、两个真值对象、成员关系证明与传递类、语义语境谓词预层、唯一的见证、子结构与沿映射拉回",
+        "ja": "真理値に値をとる所属関係と等号をもつ台、二つの真理値対象、所属の証明と推移的クラス、意味論的なハイパードクトリン、一意な証人、部分構造、写像に沿った引き戻し"
       },
       "human_reviewed": false
     },
@@ -462,9 +462,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Semantics",
-        "zh": "语义",
-        "ja": "意味論"
+        "en": "Environments, term evaluation, satisfaction, agreement with the hyperdoctrine, and predicates presented by formulas",
+        "zh": "环境、词项求值、满足关系、与语境谓词预层的一致性，以及由公式呈现的谓词",
+        "ja": "環境、項の評価、充足関係、ハイパードクトリンとの一致、論理式によって提示される述語"
       },
       "human_reviewed": false
     },
@@ -481,9 +481,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "The Lévy hierarchy",
-        "zh": "Lévy 层谱",
-        "ja": "Lévy 階層"
+        "en": "Δ₀ witnesses, checking concrete formulas, Σ₁ and Π₁, and the general Lévy hierarchy",
+        "zh": "Δ₀ 见证、检查具体公式、Σ₁ 与 Π₁，以及一般的 Lévy 层谱",
+        "ja": "Δ₀ の証拠、具体的な論理式の判定、Σ₁ と Π₁、一般の Lévy 階層"
       },
       "human_reviewed": false
     },
@@ -500,9 +500,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Absoluteness",
-        "zh": "绝对性",
-        "ja": "絶対性"
+        "en": "One formula read in a structure and in a transitive class, restriction as a morphism, bounded and unbounded quantifiers, Δ₀ absoluteness and the one-way laws",
+        "zh": "一条公式在结构与传递类中的两种读法、作为态射的限制、有界与无界量词、Δ₀ 绝对性与单向规律",
+        "ja": "構造と推移的クラスでの一つの論理式の二つの読み方、射としての制限、有界量化子と非有界量化子、Δ₀ の絶対性と一方向の法則"
       },
       "human_reviewed": false
     },
@@ -519,9 +519,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Models of ZF and ZFC",
-        "zh": "ZF 与 ZFC 的模型",
-        "ja": "ZF と ZFC のモデル"
+        "en": "Realizing a class as a set, the description operator, the axioms, models of ZF and ZFC, the operations of a model, and weak and basic models with their lifts",
+        "zh": "把类实现为集合、摹状词算子、公理、ZF 与 ZFC 的模型、模型的运算，以及弱模型、基本模型及其提升",
+        "ja": "クラスの集合としての実現、確定記述の演算子、公理、ZF と ZFC のモデル、モデルの演算、弱いモデルと基本モデルとその持ち上げ"
       },
       "human_reviewed": false
     },
@@ -538,9 +538,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Mapping constants",
-        "zh": "映射常元",
-        "ja": "定数の写像"
+        "en": "Relabelling the constants of terms and formulas along a map, its composition law, and parameter-free formulas over any constant domain",
+        "zh": "沿映射对词项与公式作常元改名、其复合律，以及把无参公式送入任意常元域",
+        "ja": "写像に沿った項と論理式の定数の改名、その合成則、任意の定数域へのパラメータを持たない論理式の移送"
       },
       "human_reviewed": false
     },
@@ -557,9 +557,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Variable renaming",
-        "zh": "变元改名",
-        "ja": "変数の改名"
+        "en": "Renaming variables as a substitution, and satisfaction under renaming",
+        "zh": "作为代入的变元改名，以及改名下的满足关系",
+        "ja": "代入としての変数の改名と、改名の下での充足関係"
       },
       "human_reviewed": false
     },
@@ -576,9 +576,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Constant relabelling",
-        "zh": "常元改名",
-        "ja": "定数の改名"
+        "en": "Satisfaction under constant relabelling for every truth-value object, and the Lévy witnesses of a relabelled formula",
+        "zh": "对任意真值对象，常元改名下的满足关系，以及改名后公式的 Lévy 见证",
+        "ja": "任意の真理値対象についての定数の改名の下での充足関係と、改名した論理式の Lévy の証拠"
       },
       "human_reviewed": false
     },
@@ -595,9 +595,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Relativization",
-        "zh": "相对化",
-        "ja": "相対化"
+        "en": "Bounding the unbounded quantifiers of a formula by a constant, a Δ₀ witness for the result, and the correctness of the rewriting",
+        "zh": "用常元为公式的无界量词加界、结果的 Δ₀ 见证，以及这一改写的正确性",
+        "ja": "定数による論理式の非有界量化子の有界化、結果の Δ₀ の証拠、書き換えの正当性"
       },
       "human_reviewed": false
     },
@@ -614,9 +614,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Constant bounding",
-        "zh": "常元有界性",
-        "ja": "定数の有界性"
+        "en": "Certificates that every constant occurrence satisfies a predicate, their monotonicity, and relabelling along a partial map with agreement and the Δ₀ witness",
+        "zh": "每次常元出现都满足某个谓词的证书、其单调性，以及沿部分映射的常元改名、它与原公式的相符与 Δ₀ 见证",
+        "ja": "定数の各出現が述語を満たすことの証明書、その単調性、部分写像に沿った定数の改名と元の論理式との一致および Δ₀ の証拠"
       },
       "human_reviewed": false
     },
@@ -633,9 +633,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Constants by occurrence",
-        "zh": "逐次出现地处理常元",
-        "ja": "出現ごとに扱う定数"
+        "en": "Counting and listing the constant occurrences of a formula, positions in a concatenation, and formulas with no constant occurrences",
+        "zh": "计数与列出公式中的常元出现、拼接中的位置，以及无常元出现的公式",
+        "ja": "論理式の定数の出現を数えることと並べること、連結の中の位置、定数が出現しない論理式"
       },
       "human_reviewed": false
     },
@@ -652,9 +652,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Parameter abstraction",
-        "zh": "参数抽象",
-        "ja": "パラメータ抽象"
+        "en": "Replacing the constants of a formula by new variables, and the adequacy of the result in every environment",
+        "zh": "用新变元替换公式中的常元，以及结果在每个环境下的充分性",
+        "ja": "論理式の定数の新しい変数による置き換えと、各環境での結果の妥当性"
       },
       "human_reviewed": false
     },
@@ -671,9 +671,9 @@
         "ja": "一階論理"
       },
       "description": {
-        "en": "Syntax as sets",
-        "zh": "作为集合的语法",
-        "ja": "集合としての構文"
+        "en": "Tagged pairs, codes of terms and formulas as sets, and the proof that codes determine formulas",
+        "zh": "带标签的对、词项与公式作为集合的编码，以及码决定公式的证明",
+        "ja": "タグ付き対、集合としての項と論理式の符号化、符号が論理式を定めることの証明"
       },
       "human_reviewed": false
     },

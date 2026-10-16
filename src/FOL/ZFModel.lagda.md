@@ -624,21 +624,33 @@ Inside the record, `℩`{.Agda} turns each existence axiom into an operation, an
 ```
 
 <!--en-->
-The specification of the pair is `℩-spec`{.Agda} at the same field. Binary union needs no axiom of its own: it is the union of a pair.
+The specification of the pair is `℩-spec`{.Agda} at the same field.
+<!--zh-->
+配对的规格就是同一字段处的 `℩-spec`{.Agda}。
+<!--ja-->
+対の仕様は、同じフィールドでの `℩-spec`{.Agda} である。
+<!--/-->
+
+```agda
+  pair-spec a b = ℩-spec (hasPair a b)
+```
+
+<!--en-->
+Binary union needs no axiom of its own: it is the union of a pair.
 
 **Construction** (`⋃`{.Agda} `_∪_`{.Agda})
 
 - `⋃`{.Agda} takes `a`{.Agda} to `℩ (hasUnion a)`{.Agda}.
 - `_∪_`{.Agda} takes `a`{.Agda} and `b`{.Agda} to `⋃ (pair a b)`{.Agda}.
 <!--zh-->
-配对的规格就是同一字段处的 `℩-spec`{.Agda}。二元并不需要单独的公理：它是一个配对的并。
+二元并不需要单独的公理：它是一个配对的并。
 
 **构造** (`⋃`{.Agda} `_∪_`{.Agda})
 
 - `⋃`{.Agda} 把 `a`{.Agda} 映到 `℩ (hasUnion a)`{.Agda}。
 - `_∪_`{.Agda} 把 `a`{.Agda} 与 `b`{.Agda} 映到 `⋃ (pair a b)`{.Agda}。
 <!--ja-->
-対の仕様は、同じフィールドでの `℩-spec`{.Agda} である。二項の和集合に専用の公理は要らない。それは対の和集合である。
+二項の和集合に専用の公理は要らない。それは対の和集合である。
 
 **構成** (`⋃`{.Agda} `_∪_`{.Agda})
 
@@ -647,8 +659,6 @@ The specification of the pair is `℩-spec`{.Agda} at the same field. Binary uni
 <!--/-->
 
 ```agda
-  pair-spec a b = ℩-spec (hasPair a b)
-
   ⋃ : S → S
   ⋃ a = ℩ (hasUnion a)
 

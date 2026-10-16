@@ -144,11 +144,11 @@ bounded (φ ∨̇ ψ) = bounded φ and bounded ψ
 ```
 
 <!--en-->
-Implication is treated in the same way, and falsity gives `true`{.Agda}. Both unbounded quantifiers give `false`{.Agda}, whatever their body. A bounded quantifier gives the answer for its body, since its bound is a term and contains no quantifier.
+Implication is treated in the same way, and falsity gives `true`{.Agda}. Both unbounded quantifiers give `false`{.Agda}, whatever their body.
 <!--zh-->
-蕴涵的处理方式相同，假给出 `true`{.Agda}。两种无界量词都给出 `false`{.Agda}，无论公式体是什么。有界量词给出其公式体的答案，因为它的界限是词项，不含量词。
+蕴涵的处理方式相同，假给出 `true`{.Agda}。两种无界量词都给出 `false`{.Agda}，无论公式体是什么。
 <!--ja-->
-含意も同じように扱い、偽は `true`{.Agda} を与える。二つの非有界量化子は、本体が何であっても `false`{.Agda} を与える。有界量化子は本体の答えを与える。限界は項であり、量化子を含まないからである。
+含意も同じように扱い、偽は `true`{.Agda} を与える。二つの非有界量化子は、本体が何であっても `false`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -156,26 +156,30 @@ bounded (φ ⇒̇ ψ) = bounded φ and bounded ψ
 bounded ⊥̇ = true
 bounded (∃̇ φ) = false
 bounded (∀̇ φ) = false
-bounded (∀̇∈ t φ) = bounded φ
 ```
 
 <!--en-->
-The bounded existential is treated like the bounded universal.
+Both bounded quantifiers give the answer for their body, since a bound is a term and contains no quantifier.
+<!--zh-->
+两种有界量词都给出其公式体的答案，因为界限是词项，不含量词。
+<!--ja-->
+二つの有界量化子はどちらも本体の答えを与える。限界は項であり、量化子を含まないからである。
+<!--/-->
 
+```agda
+bounded (∀̇∈ t φ) = bounded φ
+bounded (∃̇∈ t φ) = bounded φ
+```
+
+<!--en-->
 **Lemma** (`and-out`{.Agda}) A true conjunction of Booleans splits into its two parts: an element of `Bool→Type (a and b)`{.Agda} gives elements of `Bool→Type a`{.Agda} and `Bool→Type b`{.Agda}. Split on `a`{.Agda}. If `a`{.Agda} is `false`{.Agda}, then `a and b`{.Agda} computes to `false`{.Agda}, and the input would lie in the empty type. Agda records such a case with the absurd pattern `()`{.Agda}, and the clause needs no right-hand side. If `a`{.Agda} is `true`{.Agda}, then `a and b`{.Agda} computes to `b`{.Agda}: the first component is `tt`{.Agda}, and the input itself is the second. The function is private to this chapter.
 <!--zh-->
-有界存在量词与有界全称量词的处理方式相同。
-
 **引理** (`and-out`{.Agda}) 为真的布尔合取可以拆成两部分：`Bool→Type (a and b)`{.Agda} 的元素给出 `Bool→Type a`{.Agda} 与 `Bool→Type b`{.Agda} 的元素。对 `a`{.Agda} 分情形。若 `a`{.Agda} 为 `false`{.Agda}，则 `a and b`{.Agda} 计算为 `false`{.Agda}，输入将落在空类型中。Agda 用荒谬模式 (absurd pattern) `()`{.Agda} 记下这种情形，这一子句无须写出等号右边。若 `a`{.Agda} 为 `true`{.Agda}，则 `a and b`{.Agda} 计算为 `b`{.Agda}：第一个分量是 `tt`{.Agda}，第二个分量就是输入本身。这个函数是本章私有的。
 <!--ja-->
-有界な存在量化子は、有界な全称量化子と同じように扱う。
-
 **補題** (`and-out`{.Agda}) 真であるブール値の連言は二つの部分に分かれる。`Bool→Type (a and b)`{.Agda} の元から、`Bool→Type a`{.Agda} と `Bool→Type b`{.Agda} の元が得られる。`a`{.Agda} について場合分けする。`a`{.Agda} が `false`{.Agda} なら `a and b`{.Agda} は `false`{.Agda} と計算され、入力は空型に属することになる。Agda はこのような場合を absurd パターン `()`{.Agda} で表し、その節には右辺が要らない。`a`{.Agda} が `true`{.Agda} なら `a and b`{.Agda} は `b`{.Agda} と計算される。第一成分は `tt`{.Agda} であり、入力そのものが第二成分である。この関数は本章の中で非公開である。
 <!--/-->
 
 ```agda
-bounded (∃̇∈ t φ) = bounded φ
-
 private
   and-out : (a b : Bool) → Bool→Type (a and b) → Bool→Type a × Bool→Type b
   and-out false b ()

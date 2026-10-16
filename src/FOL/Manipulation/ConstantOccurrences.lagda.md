@@ -20,51 +20,20 @@ open import FOL.Manipulation.ConstantMapping using ( mapTm; mapFo )
 
 <!--en-->
 
-Which constants does a formula mention? For `con a ∈̇ con a`{.Agda} the expected answer is the single constant `a`{.Agda}. Giving it means recognizing that the two occurrences carry the same constant, which is a question of equality in the constant domain `K`{.Agda}. That domain is an arbitrary type, and its equality need not be decidable. We therefore record the constants occurrence by occurrence, in the order in which they are written: the formula above has two occurrences, both of `a`{.Agda}. No two constants are ever compared.
+Which constants does a formula mention? For `con a ∈̇ con a`{.Agda} the expected answer is the single constant `a`{.Agda}. Giving it means recognizing that the two occurrences carry the same constant, which is a question of equality in the constant domain `K`{.Agda}. That domain is an arbitrary type, and its equality need not be decidable. We therefore record the constants occurrence by occurrence, in the order in which they are written: the formula above has two **[occurrences]{.term-intro #occurrence}**, both of `a`{.Agda}. No two constants are ever compared.
 
 We first count the occurrences in a term or formula, then list their constants in a vector whose length is that count. The list of a compound formula is the concatenation of the lists of its parts, so we next relate positions in a concatenation to positions in each part. Finally we show that a formula without occurrences is, up to a path, a parameter-free formula relabelled into `K`{.Agda}.
 <!--zh-->
 
-一条公式提到了哪些常元？对 `con a ∈̇ con a`{.Agda}，自然的答案是单个常元 `a`{.Agda}。但要这样回答，就得先认出两次出现带的是同一个常元，这是常元域 `K`{.Agda} 中的相等问题。`K`{.Agda} 是任意类型，它的相等未必可判定。因此，我们按书写的次序逐次记录常元的出现：上面的公式有两次出现，都是 `a`{.Agda}。整个过程从不比较两个常元。
+一条公式提到了哪些常元？对 `con a ∈̇ con a`{.Agda}，自然的答案是单个常元 `a`{.Agda}。但要这样回答，就得先认出两次出现带的是同一个常元，这是常元域 `K`{.Agda} 中的相等问题。`K`{.Agda} 是任意类型，它的相等未必可判定。因此，我们按书写的次序逐次记录常元的出现：上面的公式有两次**[出现]{.term-intro #occurrence}**，都是 `a`{.Agda}。整个过程从不比较两个常元。
 
 我们先计数词项与公式中的出现，再把它们的常元列成长度恰为该计数的向量。复合公式的列表是其各部分列表的拼接，所以接着说明拼接中的位置与各部分中的位置如何对应。最后证明：没有出现的公式，在相差一条路径的意义下，就是一条改名到 `K`{.Agda} 中的无参公式。
 <!--ja-->
 
-論理式はどの定数に言及しているのか。`con a ∈̇ con a`{.Agda} なら、答えは定数 `a`{.Agda} 一つに見える。しかしそう答えるには、二つの出現が同じ定数であると見分けなければならない。これは定数域 `K`{.Agda} における等しさの問題であり、`K`{.Agda} は任意の型なので、その等号が判定可能とは限らない。そこで定数を、書かれた順に出現ごとに記録する。上の論理式には出現が二つあり、どちらも `a`{.Agda} である。二つの定数を比較することは一度もない。
+論理式はどの定数に言及しているのか。`con a ∈̇ con a`{.Agda} なら、答えは定数 `a`{.Agda} 一つに見える。しかしそう答えるには、二つの出現が同じ定数であると見分けなければならない。これは定数域 `K`{.Agda} における等しさの問題であり、`K`{.Agda} は任意の型なので、その等号が決定可能とは限らない。そこで定数を、書かれた順に出現ごとに記録する。上の論理式には**[出現]{.term-intro #occurrence}**が二つあり、どちらも `a`{.Agda} である。二つの定数を比較することは一度もない。
 
 まず項と論理式の出現を数え、次にそれらの定数を、その個数をちょうど長さとするベクトルに並べる。複合論理式のリストは部分のリストの連結なので、続いて連結の中の位置と各部分の中の位置の対応を述べる。最後に、出現を持たない論理式は、パスの違いを除いて、`K`{.Agda} へ改名したパラメータを持たない論理式であることを示す。
 <!--/-->
-
-<!--en-->
-Vectors are concatenated by `_++_`{.Agda}, which adds their lengths:
-
-$$\mathbin{+\!\!+}:A^{m}\to A^{n}\to A^{m+n}$$
-
-$$[]\mathbin{+\!\!+}w=w\qquad(a\mathbin{∷}v)\mathbin{+\!\!+}w=a\mathbin{∷}(v\mathbin{+\!\!+}w)$$
-
-A natural number of the form `suc n`{.Agda} is never `0`{.Agda}: `snotz`{.Agda} turns a path `suc n ≡ 0`{.Agda} into an element of `⊥₀`{.Agda}.
-<!--zh-->
-向量由 `_++_`{.Agda} 拼接，长度相加：
-
-$$\mathbin{+\!\!+}:A^{m}\to A^{n}\to A^{m+n}$$
-
-$$[]\mathbin{+\!\!+}w=w\qquad(a\mathbin{∷}v)\mathbin{+\!\!+}w=a\mathbin{∷}(v\mathbin{+\!\!+}w)$$
-
-形如 `suc n`{.Agda} 的自然数永远不是 `0`{.Agda}：`snotz`{.Agda} 把路径 `suc n ≡ 0`{.Agda} 变成 `⊥₀`{.Agda} 的元素。
-<!--ja-->
-ベクトルは `_++_`{.Agda} で連結され、長さは足し合わされる。
-
-$$\mathbin{+\!\!+}:A^{m}\to A^{n}\to A^{m+n}$$
-
-$$[]\mathbin{+\!\!+}w=w\qquad(a\mathbin{∷}v)\mathbin{+\!\!+}w=a\mathbin{∷}(v\mathbin{+\!\!+}w)$$
-
-`suc n`{.Agda} の形の自然数は決して `0`{.Agda} にならない。`snotz`{.Agda} はパス `suc n ≡ 0`{.Agda} を `⊥₀`{.Agda} の元に変える。
-<!--/-->
-
-```agda
-open import Cubical.Data.Nat using ( snotz )
-open import Cubical.Data.Vec using ( _++_ )
-```
 
 <!--en-->
 ## Counting occurrences
@@ -98,7 +67,7 @@ Every occurrence counts once, wherever it stands: in an atomic formula, in the b
 ```agda
 countTm : ∀ {ℓc} {K : Type ℓc} {n} → Term K n → ℕ
 countTm (con c) = 1
-countTm (var i) = zero
+countTm (var i) = 0
 
 countFo : ∀ {ℓc} {K : Type ℓc} {n} → Formula K n → ℕ
 ```
@@ -128,7 +97,7 @@ A connective adds the counts of its two subformulas, and `⊥̇`{.Agda} has no o
 countFo (φ ∧̇ ψ)  = countFo φ + countFo ψ
 countFo (φ ∨̇ ψ)  = countFo φ + countFo ψ
 countFo (φ ⇒̇ ψ)  = countFo φ + countFo ψ
-countFo ⊥̇        = zero
+countFo ⊥̇        = 0
 ```
 
 <!--en-->
@@ -153,12 +122,11 @@ For the second formula above, the count is `countTm (con a) + countFo (con b ∈
 
 Which constant stands at each occurrence? We answer with a vector of length `countFo φ`{.Agda} whose entries are the constants in the order of their occurrences. Its positions are the elements of `Fin (countFo φ)`{.Agda}, one for each occurrence.
 
-The count is defined first because the type of the list names it. Each clause below has the required length by computation. `_++_`{.Agda} adds lengths, so `constantsTm t ++ constantsTm u`{.Agda} has length `countTm t + countTm u`{.Agda}, which is `countFo (t ∈̇ u)`{.Agda} by definition. This is why `countFo`{.Agda} adds its summands in the order in which the list concatenates them. With the summands swapped, the two lengths would agree only through a proof that addition is commutative, not by computation.
+Vectors are concatenated by `_++_`{.Agda}, which adds their lengths:
 
-**Construction** (`constantsTm`{.Agda} `constantsFo`{.Agda}) For a constant domain `K`{.Agda} and a context length `n`{.Agda}, define the list of constant occurrences in a term and in a formula.
+$$\mathbin{+\!\!+}:A^{m}\to A^{n}\to A^{m+n}$$
 
-- `constantsTm`{.Agda} For a term `t`{.Agda}, `constantsTm t : Vec K (countTm t)`{.Agda} is `c ∷ []`{.Agda} for `con c`{.Agda} and `[]`{.Agda} for a variable.
-- `constantsFo`{.Agda} For a formula `φ`{.Agda}, `constantsFo φ : Vec K (countFo φ)`{.Agda} concatenates the lists of the parts of `φ`{.Agda}, left part first.
+$$[]\mathbin{+\!\!+}w=w\qquad(a\mathbin{∷}v)\mathbin{+\!\!+}w=a\mathbin{∷}(v\mathbin{+\!\!+}w)$$
 <!--zh-->
 对上面第二条公式，计数是 `countTm (con a) + countFo (con b ∈̇ var i)`{.Agda}，它计算为 `1 + (1 + 0)`{.Agda}，即 `2`{.Agda}。
 
@@ -166,12 +134,11 @@ The count is defined first because the type of the list names it. Each clause be
 
 每次出现处是哪个常元？我们用一个长度为 `countFo φ`{.Agda} 的向量回答，其分量是按出现次序排列的常元。它的位置就是 `Fin (countFo φ)`{.Agda} 的元素，每次出现对应一个位置。
 
-计数要先定义，因为列表的类型中写着它。下面每条子句的长度都由计算得出。`_++_`{.Agda} 把长度相加，所以 `constantsTm t ++ constantsTm u`{.Agda} 的长度是 `countTm t + countTm u`{.Agda}，按定义这正是 `countFo (t ∈̇ u)`{.Agda}。正因如此，`countFo`{.Agda} 相加的次序与列表拼接的次序相同。若交换两个加数，两个长度就只能借助加法交换律的证明才相等，不再由计算直接相等。
+向量由 `_++_`{.Agda} 拼接，长度相加：
 
-**构造** (`constantsTm`{.Agda} `constantsFo`{.Agda}) 给定常元域 `K`{.Agda} 和语境长度 `n`{.Agda}，定义词项与公式中常元出现的列表。
+$$\mathbin{+\!\!+}:A^{m}\to A^{n}\to A^{m+n}$$
 
-- `constantsTm`{.Agda} 给定词项 `t`{.Agda}，`constantsTm t : Vec K (countTm t)`{.Agda} 对 `con c`{.Agda} 为 `c ∷ []`{.Agda}，对变元为 `[]`{.Agda}。
-- `constantsFo`{.Agda} 给定公式 `φ`{.Agda}，`constantsFo φ : Vec K (countFo φ)`{.Agda} 把 `φ`{.Agda} 各部分的列表拼接起来，左边的部分在前。
+$$[]\mathbin{+\!\!+}w=w\qquad(a\mathbin{∷}v)\mathbin{+\!\!+}w=a\mathbin{∷}(v\mathbin{+\!\!+}w)$$
 <!--ja-->
 上の二つ目の論理式の個数は `countTm (con a) + countFo (con b ∈̇ var i)`{.Agda} であり、これは `1 + (1 + 0)`{.Agda}、すなわち `2`{.Agda} に計算される。
 
@@ -179,6 +146,32 @@ The count is defined first because the type of the list names it. Each clause be
 
 各出現にある定数はどれか。長さ `countFo φ`{.Agda} のベクトルで答える。その成分は、出現の順に並んだ定数である。位置は `Fin (countFo φ)`{.Agda} の元であり、出現一つにつき一つある。
 
+ベクトルは `_++_`{.Agda} で連結され、長さは足し合わされる。
+
+$$\mathbin{+\!\!+}:A^{m}\to A^{n}\to A^{m+n}$$
+
+$$[]\mathbin{+\!\!+}w=w\qquad(a\mathbin{∷}v)\mathbin{+\!\!+}w=a\mathbin{∷}(v\mathbin{+\!\!+}w)$$
+<!--/-->
+
+```agda
+open import Cubical.Data.Vec using ( _++_ )
+```
+
+<!--en-->
+The count is defined first because the type of the list names it. Each clause below has the required length by computation. `_++_`{.Agda} adds lengths, so `constantsTm t ++ constantsTm u`{.Agda} has length `countTm t + countTm u`{.Agda}, which is `countFo (t ∈̇ u)`{.Agda} by definition. This is why `countFo`{.Agda} adds its summands in the order in which the list concatenates them. With the summands swapped, the two lengths would agree only through a proof that addition is commutative, not by computation.
+
+**Construction** (`constantsTm`{.Agda} `constantsFo`{.Agda}) For a constant domain `K`{.Agda} and a context length `n`{.Agda}, define the list of constant occurrences in a term and in a formula.
+
+- `constantsTm`{.Agda} For a term `t`{.Agda}, `constantsTm t : Vec K (countTm t)`{.Agda} is `c ∷ []`{.Agda} for `con c`{.Agda} and `[]`{.Agda} for a variable.
+- `constantsFo`{.Agda} For a formula `φ`{.Agda}, `constantsFo φ : Vec K (countFo φ)`{.Agda} concatenates the lists of the parts of `φ`{.Agda}, left part first.
+<!--zh-->
+计数要先定义，因为列表的类型中写着它。下面每条子句的长度都由计算得出。`_++_`{.Agda} 把长度相加，所以 `constantsTm t ++ constantsTm u`{.Agda} 的长度是 `countTm t + countTm u`{.Agda}，按定义这正是 `countFo (t ∈̇ u)`{.Agda}。正因如此，`countFo`{.Agda} 相加的次序与列表拼接的次序相同。若交换两个加数，两个长度就只能借助加法交换律的证明才相等，不再由计算直接相等。
+
+**构造** (`constantsTm`{.Agda} `constantsFo`{.Agda}) 给定常元域 `K`{.Agda} 和语境长度 `n`{.Agda}，定义词项与公式中常元出现的列表。
+
+- `constantsTm`{.Agda} 给定词项 `t`{.Agda}，`constantsTm t : Vec K (countTm t)`{.Agda} 对 `con c`{.Agda} 为 `c ∷ []`{.Agda}，对变元为 `[]`{.Agda}。
+- `constantsFo`{.Agda} 给定公式 `φ`{.Agda}，`constantsFo φ : Vec K (countFo φ)`{.Agda} 把 `φ`{.Agda} 各部分的列表拼接起来，左边的部分在前。
+<!--ja-->
 個数を先に定義するのは、リストの型がそれに言及するからである。以下の各節は、計算によって必要な長さを持つ。`_++_`{.Agda} は長さを足すので、`constantsTm t ++ constantsTm u`{.Agda} の長さは `countTm t + countTm u`{.Agda} であり、定義によりこれが `countFo (t ∈̇ u)`{.Agda} である。`countFo`{.Agda} が、リストを連結する順に加数を足すのはこのためである。加数を入れ替えると、二つの長さは加法の交換律の証明を通してしか一致せず、計算では一致しない。
 
 **構成** (`constantsTm`{.Agda} `constantsFo`{.Agda}) 定数域 `K`{.Agda} と文脈の長さ `n`{.Agda} に対し、項と論理式に含まれる定数の出現のリストを定める。
@@ -428,8 +421,6 @@ lookup-padLeft : ∀ {ℓa} {A : Type ℓa} a {b} (p : Vec A a) (q : Vec A b) (j
 ```agda
 lookup-padLeft 0    []      q j = refl
 lookup-padLeft (suc a) (x ∷ p) q j = lookup-padLeft a p q j
-
-lookup-map : ∀ {ℓa ℓb} {A : Type ℓa} {B : Type ℓb} {n}
 ```
 
 <!--en-->
@@ -447,6 +438,7 @@ If a function `f`{.Agda} is applied to every entry, for instance to every consta
 <!--/-->
 
 ```agda
+lookup-map : ∀ {ℓa ℓb} {A : Type ℓa} {B : Type ℓb} {n}
              (f : A → B) (v : Vec A n) (j : Fin n)
            → lookup j (map f v) ≡ f (lookup j v)
 ```
@@ -480,7 +472,7 @@ We fix `K : Type ℓ`{.Agda} in the submodule `ZeroOccurrences`{.Agda}. In it, w
 <!--ja-->
 ## 定数が出現しない論理式
 
-個数が零であることは、論理式について何を述べるのか。論理式には定数が一つも書かれていないので、その中の項はすべて変数である。このような論理式は `Formula K n`{.Agda} 型のままだが、`K`{.Agda} を使っていない。そこで、空の定数域 `⊥*`{.Agda} の上にパラメータを持たない論理式として組み立て直し、結果を `⊥*-rec`{.Agda} に沿って `K`{.Agda} へ改名し戻すと元の論理式が得られることを証明する。この改名 `mapFo ⊥*-rec`{.Agda} は [embed](FOL.Manipulation.ConstantMapping.html#embed){.Agda} である。定数を比較することはないので、`K`{.Agda} 上の判定可能な等号は要らない。
+個数が零であることは、論理式について何を述べるのか。論理式には定数が一つも書かれていないので、その中の項はすべて変数である。このような論理式は `Formula K n`{.Agda} 型のままだが、`K`{.Agda} を使っていない。そこで、空の定数域 `⊥*`{.Agda} の上にパラメータを持たない論理式として組み立て直し、結果を `⊥*-rec`{.Agda} に沿って `K`{.Agda} へ改名し戻すと元の論理式が得られることを証明する。この改名 `mapFo ⊥*-rec`{.Agda} は [embed](FOL.Manipulation.ConstantMapping.html#embed){.Agda} である。定数を比較することはないので、`K`{.Agda} 上の決定可能な等号は要らない。
 
 `K : Type ℓ`{.Agda} は部分モジュール `ZeroOccurrences`{.Agda} で固定する。その中で、まず複合論理式の零の個数を部分の零の個数に分け、次に項と論理式を `⊥*`{.Agda} の上に組み立て直し、最後に改名し戻すと元に戻ることを証明する。
 <!--/-->
@@ -494,41 +486,59 @@ module ZeroOccurrences {ℓ : Level} (K : Type ℓ) where
 <div class="submodule-fold-content">
 
 <!--en-->
-The count of a compound formula is the sum of the counts of its parts, so a zero count has to be split into zero counts of the parts. A sum of natural numbers is zero only when both summands are.
+The count of a compound formula is the sum of the counts of its parts, so a zero count has to be split into zero counts of the parts. A sum of natural numbers is zero only when both summands are. A natural number of the form `suc n`{.Agda} is never `0`{.Agda}: `snotz`{.Agda} turns a path `suc n ≡ 0`{.Agda} into an element of `⊥₀`{.Agda}.
+<!--zh-->
+复合公式的计数是各部分计数之和，所以零计数必须拆成各部分的零计数。自然数之和为零时，两个加数都为零。形如 `suc n`{.Agda} 的自然数永远不是 `0`{.Agda}：`snotz`{.Agda} 把路径 `suc n ≡ 0`{.Agda} 变成 `⊥₀`{.Agda} 的元素。
+<!--ja-->
+複合論理式の個数は部分の個数の和なので、零の個数は部分の零の個数に分けなければならない。自然数の和が零なら、二つの加数はどちらも零である。`suc n`{.Agda} の形の自然数は決して `0`{.Agda} にならない。`snotz`{.Agda} はパス `suc n ≡ 0`{.Agda} を `⊥₀`{.Agda} の元に変える。
+<!--/-->
 
+```agda
+  open import Cubical.Data.Nat using ( snotz )
+```
+
+<!--en-->
 **Construction** (`plus-zero-l`{.Agda} `plus-zero-r`{.Agda}) For natural numbers `a`{.Agda} and `b`{.Agda} and a path `p : a + b ≡ 0`{.Agda}, construct a path to `0`{.Agda} for each summand.
 
 - `plus-zero-l`{.Agda} gives `a ≡ 0`{.Agda}.
 - `plus-zero-r`{.Agda} gives `b ≡ 0`{.Agda}.
 
-Both split on `a`{.Agda}, an implicit argument. If `a`{.Agda} is `0`{.Agda}, then `0 + b`{.Agda} computes to `b`{.Agda}: the first goal `0 ≡ 0`{.Agda} is `refl`{.Agda}, and the second goal `b ≡ 0`{.Agda} is `p`{.Agda} itself. If `a`{.Agda} is `suc a`{.Agda}, then `suc a + b`{.Agda} computes to `suc (a + b)`{.Agda}, so `p`{.Agda} is a path from a number of the form `suc n`{.Agda} to `0`{.Agda}. `snotz p`{.Agda} is then an element of `⊥₀`{.Agda}, from which `⊥₀-rec`{.Agda} gives either goal.
+Both split on `a`{.Agda}, an implicit argument. If `a`{.Agda} is `0`{.Agda}, then `0 + b`{.Agda} computes to `b`{.Agda}: the first goal `0 ≡ 0`{.Agda} is `refl`{.Agda}, and the second goal `b ≡ 0`{.Agda} is `p`{.Agda} itself. If `a`{.Agda} is `suc a`{.Agda}, then `suc a + b`{.Agda} computes to `suc (a + b)`{.Agda}, so `p`{.Agda} is a path from a number of the form `suc n`{.Agda} to `0`{.Agda}. `snotz p`{.Agda} is then an element of `⊥₀`{.Agda}, from which `⊥₀-rec`{.Agda} gives either goal. They are private to this chapter.
 <!--zh-->
-复合公式的计数是各部分计数之和，所以零计数必须拆成各部分的零计数。自然数之和为零时，两个加数都为零。
-
 **构造** (`plus-zero-l`{.Agda} `plus-zero-r`{.Agda}) 给定自然数 `a`{.Agda}、`b`{.Agda} 和路径 `p : a + b ≡ 0`{.Agda}，为每个加数构造到 `0`{.Agda} 的路径。
 
 - `plus-zero-l`{.Agda} 给出 `a ≡ 0`{.Agda}。
 - `plus-zero-r`{.Agda} 给出 `b ≡ 0`{.Agda}。
 
-两者都对隐式参数 `a`{.Agda} 分情形。若 `a`{.Agda} 为 `0`{.Agda}，则 `0 + b`{.Agda} 计算为 `b`{.Agda}：第一个目标 `0 ≡ 0`{.Agda} 由 `refl`{.Agda} 给出，第二个目标 `b ≡ 0`{.Agda} 就是 `p`{.Agda} 本身。若 `a`{.Agda} 为 `suc a`{.Agda}，则 `suc a + b`{.Agda} 计算为 `suc (a + b)`{.Agda}，`p`{.Agda} 便是从形如 `suc n`{.Agda} 的数到 `0`{.Agda} 的路径。于是 `snotz p`{.Agda} 是 `⊥₀`{.Agda} 的元素，`⊥₀-rec`{.Agda} 由它给出任一目标。
+两者都对隐式参数 `a`{.Agda} 分情形。若 `a`{.Agda} 为 `0`{.Agda}，则 `0 + b`{.Agda} 计算为 `b`{.Agda}：第一个目标 `0 ≡ 0`{.Agda} 由 `refl`{.Agda} 给出，第二个目标 `b ≡ 0`{.Agda} 就是 `p`{.Agda} 本身。若 `a`{.Agda} 为 `suc a`{.Agda}，则 `suc a + b`{.Agda} 计算为 `suc (a + b)`{.Agda}，`p`{.Agda} 便是从形如 `suc n`{.Agda} 的数到 `0`{.Agda} 的路径。于是 `snotz p`{.Agda} 是 `⊥₀`{.Agda} 的元素，`⊥₀-rec`{.Agda} 由它给出任一目标。它们是本章私有的。
 <!--ja-->
-複合論理式の個数は部分の個数の和なので、零の個数は部分の零の個数に分けなければならない。自然数の和が零なら、二つの加数はどちらも零である。
-
 **構成** (`plus-zero-l`{.Agda} `plus-zero-r`{.Agda}) 自然数 `a`{.Agda}、`b`{.Agda} とパス `p : a + b ≡ 0`{.Agda} に対し、各加数から `0`{.Agda} へのパスを構成する。
 
 - `plus-zero-l`{.Agda} は `a ≡ 0`{.Agda} を与える。
 - `plus-zero-r`{.Agda} は `b ≡ 0`{.Agda} を与える。
 
-どちらも暗黙の引数 `a`{.Agda} について場合分けする。`a`{.Agda} が `0`{.Agda} なら `0 + b`{.Agda} は `b`{.Agda} に計算される。一つ目のゴール `0 ≡ 0`{.Agda} は `refl`{.Agda} で、二つ目のゴール `b ≡ 0`{.Agda} は `p`{.Agda} そのものである。`a`{.Agda} が `suc a`{.Agda} なら `suc a + b`{.Agda} は `suc (a + b)`{.Agda} に計算されるので、`p`{.Agda} は `suc n`{.Agda} の形の数から `0`{.Agda} へのパスである。このとき `snotz p`{.Agda} は `⊥₀`{.Agda} の元であり、`⊥₀-rec`{.Agda} がそこからどちらのゴールも与える。
+どちらも暗黙の引数 `a`{.Agda} について場合分けする。`a`{.Agda} が `0`{.Agda} なら `0 + b`{.Agda} は `b`{.Agda} に計算される。一つ目のゴール `0 ≡ 0`{.Agda} は `refl`{.Agda} で、二つ目のゴール `b ≡ 0`{.Agda} は `p`{.Agda} そのものである。`a`{.Agda} が `suc a`{.Agda} なら `suc a + b`{.Agda} は `suc (a + b)`{.Agda} に計算されるので、`p`{.Agda} は `suc n`{.Agda} の形の数から `0`{.Agda} へのパスである。このとき `snotz p`{.Agda} は `⊥₀`{.Agda} の元であり、`⊥₀-rec`{.Agda} がそこからどちらのゴールも与える。どちらも本章の中で非公開である。
 <!--/-->
 
 ```agda
-  plus-zero-l : {a b : ℕ} → a + b ≡ 0 → a ≡ 0
-  plus-zero-l {0} {b} p = refl
-  plus-zero-l {suc a} {b} p = ⊥₀-rec (snotz p)
+  private
+    plus-zero-l : {a b : ℕ} → a + b ≡ 0 → a ≡ 0
+    plus-zero-l {0} {b} p = refl
+    plus-zero-l {suc a} {b} p = ⊥₀-rec (snotz p)
+```
 
-  plus-zero-r : {a b : ℕ} → a + b ≡ 0 → b ≡ 0
-  plus-zero-r {0} {b} p = p
+<!--en-->
+`plus-zero-r`{.Agda} splits on `a`{.Agda} in the same way.
+<!--zh-->
+`plus-zero-r`{.Agda} 以同样方式对 `a`{.Agda} 分情形。
+<!--ja-->
+`plus-zero-r`{.Agda} も同じように `a`{.Agda} について場合分けする。
+<!--/-->
+
+```agda
+    plus-zero-r : {a b : ℕ} → a + b ≡ 0 → b ≡ 0
+    plus-zero-r {0} {b} p = p
+    plus-zero-r {suc a} {b} p = ⊥₀-rec (snotz p)
 ```
 
 <!--en-->
@@ -549,8 +559,6 @@ Both split on `a`{.Agda}, an implicit argument. If `a`{.Agda} is `0`{.Agda}, the
 <!--/-->
 
 ```agda
-  plus-zero-r {suc a} {b} p = ⊥₀-rec (snotz p)
-
   eraseTm : {n : ℕ} (t : Term K n) → countTm t ≡ 0 → Term (⊥* {ℓ}) n
   eraseTm (con a) p = ⊥₀-rec {A = Term (⊥* {ℓ}) _} (snotz p)
   eraseTm (var i) _ = var i
@@ -615,8 +623,6 @@ Does the rebuilding lose anything? We relabel the result back into `K`{.Agda} al
               → mapTm ⊥*-rec (eraseTm t p) ≡ t
   eraseTm-inv (con a) p = ⊥₀-rec (snotz p)
   eraseTm-inv (var i) _ = refl
-
-  erase-inv : {n : ℕ} (φ : Formula K n) (p : countFo φ ≡ 0)
 ```
 
 <!--en-->
@@ -634,9 +640,21 @@ Does the rebuilding lose anything? We relabel the result back into `K`{.Agda} al
 <!--/-->
 
 ```agda
+  erase-inv : {n : ℕ} (φ : Formula K n) (p : countFo φ ≡ 0)
             → mapFo ⊥*-rec (erase φ p) ≡ φ
   erase-inv (t ∈̇ u) p =
     cong₂ _∈̇_ (eraseTm-inv t (plus-zero-l p)) (eraseTm-inv u (plus-zero-r p))
+```
+
+<!--en-->
+An equation is handled in the same way.
+<!--zh-->
+等式的情形相同。
+<!--ja-->
+等式の場合も同じである。
+<!--/-->
+
+```agda
   erase-inv (t ≐ u) p =
     cong₂ _≐_ (eraseTm-inv t (plus-zero-l p)) (eraseTm-inv u (plus-zero-r p))
 ```

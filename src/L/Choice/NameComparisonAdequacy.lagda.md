@@ -33,6 +33,7 @@ open import Base.DoubleNegationSheaf using ( ⟨_⟩♯; ∥_∥♯[_]; map♯; 
 open import FOL.ZFStructure using ( ZFStructure; sheafTruth; module TruthView )
 open import FOL.Syntax using ( Formula )
 open import FOL.Manipulation.ConstantMapping using ( mapFo; mapFo-comp; embed )
+open import FOL.Manipulation.ConstantOccurrences using ( lookup-map )
 open import V.Hierarchy {ℓ} using ( V♯; _∈_; 𝒮̃ᵥ; extensionality )
 open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈-asFiber )
 open import V.Constructions {ℓ} Ω♯r using ( #_; ω; ω→ )
@@ -160,39 +161,12 @@ The code, arity and graph of the second name lie at `s6b`{.Agda}, `a6b`{.Agda} a
 ```
 
 <!--en-->
-The parameters of a name are presented in two ways in the arguments below. A vector of members of `A`{.Agda} is mapped entry by entry into model elements, and a family recovered from an environment is tabulated as a vector. In both cases an entry has to be read back, and one lemma removes each of the two layers of presentation.
+The parameters of a name are presented in two ways in the arguments below. A vector of members of `A`{.Agda} is mapped entry by entry into model elements, and a family recovered from an environment is tabulated as a vector. In both cases an entry has to be read back. The law [lookup-map](FOL.Manipulation.ConstantOccurrences.html#lookup-map){.Agda} of the occurrence chapter removes the first layer of presentation, and the lemma below removes the second.
 <!--zh-->
-下文的论证以两种方式呈现名字的参数。`A`{.Agda} 的元素所成的向量被逐项映射为模型元素，而从环境恢复出的族被列表化为向量。两种情形都要把条目读回来，每一重呈现各由一条引理消去。
+下文的论证以两种方式呈现名字的参数。`A`{.Agda} 的元素所成的向量被逐项映射为模型元素，而从环境恢复出的族被列表化为向量。两种情形都要把条目读回来。出现一章的定律 [lookup-map](FOL.Manipulation.ConstantOccurrences.html#lookup-map){.Agda} 消去第一重呈现，下面的引理消去第二重。
 <!--ja-->
-以下の議論では、名前のパラメータが二通りに提示される。`A`{.Agda} の要素のベクトルは成分ごとにモデルの要素へ写され、環境から復元された族はベクトルとして表にまとめられる。どちらの場合も成分を読み戻す必要があり、提示の二つの段をそれぞれ一つの補題が取り除く。
+以下の議論では、名前のパラメータが二通りに提示される。`A`{.Agda} の要素のベクトルは成分ごとにモデルの要素へ写され、環境から復元された族はベクトルとして表にまとめられる。どちらの場合も成分を読み戻す必要がある。出現の章の法則 [lookup-map](FOL.Manipulation.ConstantOccurrences.html#lookup-map){.Agda} が提示の一つ目の段を取り除き、次の補題が二つ目の段を取り除く。
 <!--/-->
-
-<!--en-->
-**Lemma** (`lookup-map`{.Agda}) Looking up the index `i`{.Agda} in `map f v`{.Agda} gives `f`{.Agda} applied to the entry of `v`{.Agda} at `i`{.Agda}.
-<!--zh-->
-**引理** (`lookup-map`{.Agda}) 在 `map f v`{.Agda} 的索引 `i`{.Agda} 处读出的，是把 `f`{.Agda} 施于 `v`{.Agda} 在 `i`{.Agda} 处的条目所得的结果。
-<!--ja-->
-**補題** (`lookup-map`{.Agda}) `map f v`{.Agda} の添字 `i`{.Agda} にある成分は、`v`{.Agda} の `i`{.Agda} 番目の成分に `f`{.Agda} を適用したものである。
-<!--/-->
-
-```agda
-lookup-map : {ℓ' ℓ'' : Level} {X : Type ℓ'} {Y : Type ℓ''} (f : X → Y)
-             {k : ℕ} (v : Vec X k) (i : Fin k)
-           → lookup i (map f v) ≡ f (lookup i v)
-```
-
-<!--en-->
-**Proof** Induction on the vector. At the head the equation holds by `refl`{.Agda}, and at a tail it is the induction hypothesis.
-<!--zh-->
-**证明** 对向量归纳。首项处等式由 `refl`{.Agda} 成立，尾项处就是归纳假设。
-<!--ja-->
-**証明** ベクトルについて帰納法を用いる。先頭の場合は `refl`{.Agda} で成り立ち、後尾の場合は帰納法の仮定そのものである。
-<!--/-->
-
-```agda
-lookup-map f (x ∷ v) zero    = refl
-lookup-map f (x ∷ v) (suc i) = lookup-map f v i
-```
 
 <!--en-->
 **Lemma** (`lookup-tab`{.Agda}) Looking up the index `i`{.Agda} in the tabulation `FinVec→Vec g`{.Agda} returns `g i`{.Agda}. The proof evaluates the path `FinVec→Vec→FinVec g`{.Agda}, an equality between functions, at the index `i`{.Agda}.

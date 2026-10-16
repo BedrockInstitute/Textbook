@@ -94,6 +94,7 @@ so far. Layers are the marking system of STYLE-agda §4 (① host, ③ structure
 | `⟦_⟧̃ ⟦_⟧̄` | the value of, sheaf / stable reading of the models | ① | `L.Constructible`, `V.Model` | `\[[` `\]]` + `\^~` / `U+0304` |
 | `⊨∘ ⊨∅` | satisfies, under the composite / the empty-domain entry | ① | `FOL.Manipulation.Relabelling` | `\models` + `\comp` / `\emptyset` |
 | `⊨ᴬ` | satisfies with quantifiers bounded by `A` | ① | `FOL.Manipulation.Relativization` | `\models` + `\^A` |
+| `⊨₀ ⟦_⟧₀` | satisfies / the value of, over the empty constant domain | ① | `FOL.Manipulation.ParameterAbstraction` | `\models` / `\[[` `\]]`, + `\_0` |
 | `℩` | that (description operator) | ① | `FOL.ZFModel` | `\riota` |
 | `⊆ˢ` | subset (structure layer) | ③ | `ZF` | `\sub=` `\^s` |
 | `∅` | empty set | ① | `ZF` | `\emptyset` |

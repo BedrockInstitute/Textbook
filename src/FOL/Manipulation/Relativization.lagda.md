@@ -24,17 +24,17 @@ import FOL.Semantics
 
 <!--en-->
 
-Set theory often reads a formula inside a set by relativizing it: each quantifier is restricted to the members of that set. The chapter on absoluteness obtained such readings from a restricted structure, without changing the formula. Here we change the formula itself. Suppose that a constant `c`{.Agda} names the set. Can we bound the quantifiers of a formula by `con c`{.Agda} so that the rewritten formula, read in the whole structure, says what the original says inside the set? All its quantifiers would then be bounded, so it should be a Δ₀ formula.
+Set theory often reads a formula inside a set through its **[relativization]{.term-intro #relativization}** to that set: each quantifier is restricted to the members of that set. The chapter on absoluteness obtained such readings from a restricted structure, without changing the formula. Here we change the formula itself. Suppose that a constant `c`{.Agda} names the set. Can we bound the quantifiers of a formula by `con c`{.Agda} so that the rewritten formula, read in the whole structure, says what the original says inside the set? All its quantifiers would then be bounded, so it should be a Δ₀ formula.
 
 We define the rewriting `relativize c`{.Agda} and construct a Δ₀ witness for its result. We then define a reading of a formula with its unbounded quantifiers restricted to the set. Finally we prove that this reading is the satisfaction of the rewritten formula.
 <!--zh-->
 
-集合论常常通过相对化在一个集合内部读公式：把每个量词都限制到该集合的元素上。绝对性一章借助限制结构得到这样的读法，并不改动公式。这里我们改动公式本身。设常元 `c`{.Agda} 指称这个集合。能否用 `con c`{.Agda} 为公式的量词加界，使改写后的公式在整个结构中所说的，正是原公式在该集合内部所说的？那时它的量词全都有界，所以它应当是 Δ₀ 公式。
+集合论常常通过**[相对化]{.term-intro #relativization}**在一个集合内部读公式：把每个量词都限制到该集合的元素上。绝对性一章借助限制结构得到这样的读法，并不改动公式。这里我们改动公式本身。设常元 `c`{.Agda} 指称这个集合。能否用 `con c`{.Agda} 为公式的量词加界，使改写后的公式在整个结构中所说的，正是原公式在该集合内部所说的？那时它的量词全都有界，所以它应当是 Δ₀ 公式。
 
 我们先定义改写 `relativize c`{.Agda}，并为其结果构造 Δ₀ 见证；再定义把无界量词限制到该集合上的读法，并证明这种读法就是改写后公式的满足关系。
 <!--ja-->
 
-集合論では、論理式をある集合の内部で読むとき、しばしばそれを相対化する。すなわち各量化子をその集合の要素に制限する。絶対性の章では、論理式を変えずに、制限された構造からそのような読み方を得た。ここでは論理式そのものを変える。定数 `c`{.Agda} がその集合を指すとする。論理式の量化子を `con c`{.Agda} で有界にして、書き換えた論理式を構造全体で読んだとき、元の論理式がその集合の内部で述べることを述べるようにできるだろうか。そのとき量化子はすべて有界なので、書き換えた論理式は Δ₀ 論理式になるはずである。
+集合論では、論理式をある集合の内部で読むとき、しばしばそれを**[相対化]{.term-intro #relativization}**する。すなわち各量化子をその集合の要素に制限する。絶対性の章では、論理式を変えずに、制限された構造からそのような読み方を得た。ここでは論理式そのものを変える。定数 `c`{.Agda} がその集合を指すとする。論理式の量化子を `con c`{.Agda} で有界にして、書き換えた論理式を構造全体で読んだとき、元の論理式がその集合の内部で述べることを述べるようにできるだろうか。そのとき量化子はすべて有界なので、書き換えた論理式は Δ₀ 論理式になるはずである。
 
 まず書き換え `relativize c`{.Agda} を定義し、その結果の Δ₀ の証拠を構成する。次に、非有界量化子をその集合に制限して論理式を読む読み方を定義し、それが書き換えた論理式の充足関係であることを証明する。
 <!--/-->
@@ -200,7 +200,7 @@ We open the structure, write `T`{.Agda} for the operations of `𝒯`{.Agda}, as 
 ```agda
   open ZFStructure 𝒮
   private module T = TruthValues 𝒯
-  open module Sem = FOL.Semantics 𝒮 𝒯 using ( module At )
+  open FOL.Semantics 𝒮 𝒯 using ( module At )
 ```
 
 <!--en-->

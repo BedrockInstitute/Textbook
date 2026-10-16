@@ -1027,8 +1027,10 @@ pattern is attributed to a July owner ruling or the branch owner series.
   with "Thus…", answering the opening question. A definitional chapter's recap
   restates the concepts in words, says what is not yet assigned and what the next
   chapter must supply. A vocabulary chapter's recap says what each notion
-  supplies. Each has at most one pointer to the next chapter. The recap itself is
-  never skipped (already a rule, STYLE-agda §8.3; Origin is open, O3).
+  supplies. Each has at most one pointer to the next chapter. That pointer names
+  the next chapter in the global catalog order, the chapter of the page's "next
+  chapter" link, also where a route ends (owner decision, 2026-10-16). The recap
+  itself is never skipped (already a rule, STYLE-agda §8.3; Origin is open, O3).
 - **Strength:** both FOL baselines listed Agda names (`09f9a6ab:L213`;
   `ebd81ab1:L272`); both reviewed recaps name none (author). Classical/Choice
   keep the names.
@@ -1205,6 +1207,10 @@ match it without that decision.
   statements (P26). To decide: whether a nameless, jargon-free "later" marking
   deferred meaning or purpose is allowed, and whether the existing pointers are
   pending cleanup.
+- Partly decided (owner, 2026-10-16): a route's first chapter may frame the route
+  with one nameless, jargon-free sentence, as ConstantMapping's "Such operations
+  on formulas are the subject from here on." The existing pointers in Syntax and
+  Prelude remain open.
 
 **O2. zh brackets for chapter titles.**
 - `《》`: `《基础词汇》` in Choice and Syntax. `「」` or none: `「经典逻辑的边界」`

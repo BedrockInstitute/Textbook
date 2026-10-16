@@ -927,6 +927,14 @@ category = "Logic and philosophy"
 en = "occurrence"
 zh = "出现"
 ja = "出現"
+id = "occurrence"
+audience = "reader"
+introduced_in = "FOL.Manipulation.ConstantOccurrences"
+matching = "explicit"
+forms_en = ["occurrences"]
+recap_en = "A place in a term or formula where a constant is written; occurrences are recorded in writing order, so two occurrences of one constant are two entries and no constants are compared."
+recap_zh = "词项或公式中写有常元的一处位置；出现按书写次序记录，同一常元的两次出现是两个条目，从不比较常元。"
+recap_ja = "項や論理式の中で定数が書かれている一つの箇所。出現は書かれた順に記録され、同じ定数の二つの出現は二つの項目になり、定数どうしを比較することはない。"
 notes = "of a constant in a formula, counted positionally: two occurrences of one constant are two entries, which is what spares the development a decidable equality on the alphabet; owner ruling 2026-07-30"
 
 [[term]]
@@ -934,6 +942,13 @@ category = "Logic and philosophy"
 en = "placement"
 zh = "安置"
 ja = "配置"
+id = "placement"
+audience = "reader"
+introduced_in = "FOL.Manipulation.ParameterAbstraction"
+matching = "explicit"
+recap_en = "A function `θ`{.Agda} that assigns to each constant occurrence of a formula a variable position of the target context; replacing each occurrence by the variable at its position turns the formula into a parameter-free one."
+recap_zh = "为公式的每次常元出现指定目标语境中一个变元位置的函数 `θ`{.Agda}；把每次出现换成该位置上的变元，公式就成为无参公式。"
+recap_ja = "論理式の定数の各出現に、目標の文脈の変数位置を割り当てる関数 `θ`{.Agda}。各出現をその位置の変数で置き換えると、論理式はパラメータを持たない論理式になる。"
 notes = "the map sending each constant occurrence to the variable slot that will carry it; owner ruling 2026-07-30, FOL.Manipulation.ParameterAbstraction"
 
 [[term]]
@@ -951,13 +966,20 @@ recap_en = "The classification of formulas by their unbounded quantifiers, in wh
 recap_zh = "按无界量词对公式所作的分类，其中 Δ₀ 公式只用有界量词，Σₙ 与 Πₙ 类计算无界量词交替成段的次数；本书用归纳见证记录公式属于哪一类，而不是对公式作检查。"
 recap_ja = "無界量化子による論理式の分類で、Δ₀ 論理式は有界量化子だけを使い、Σₙ と Πₙ の類は無界量化子の交替するまとまりを数える。本書は類への所属を、論理式の検査ではなく帰納的な証拠で記録する。"
 avoid = ["en:Levy hierarchy", "zh:列维层级", "zh:分级证书", "zh:Levy 层级", "zh:Lévy 层级"]
-notes = "Owner ruling 2026-10-08: zh 层谱 (not 层级, which clashes with 层 = sheaf); a level index inside the hierarchy is 级别 in zh prose. Δ₀/Σₙ/Πₙ, as inductive witnesses (见证; the word certificate/证书 is reserved for adequacy); surname kept in Latin, matching Diaconescu (owner ruling 2026-07-18); witness/见证 is not a standalone name: always write it anchored, the Δ₀ witness / Δ₀ 见证, Levy witnesses / Lévy 见证"
+notes = "Owner ruling 2026-10-08: zh 层谱 (not 层级, which clashes with 层 = sheaf); a level index inside the hierarchy is 级别 in zh prose. Δ₀/Σₙ/Πₙ, as inductive witnesses (见证, not 证书: certificate/证书 is the Prelude term for a proof-carrying second component, as in the bounding certificate BoundedFo); surname kept in Latin, matching Diaconescu (owner ruling 2026-07-18); witness/见证 is not a standalone name: always write it anchored, the Δ₀ witness / Δ₀ 见证, Levy witnesses / Lévy 见证"
 
 [[term]]
 category = "Logic and philosophy"
 en = "relativization"
 zh = "相对化"
 ja = "相対化"
+id = "relativization"
+audience = "reader"
+introduced_in = "FOL.Manipulation.Relativization"
+matching = "auto"
+recap_en = "The rewriting `relativize c`{.Agda} that bounds every unbounded quantifier of a formula by the constant `c`{.Agda}; read in the whole structure, the result says what the original says inside the set that `c`{.Agda} denotes."
+recap_zh = "用常元 `c`{.Agda} 为公式的每个无界量词加界的改写 `relativize c`{.Agda}；在整个结构中解读，结果所说的正是原公式在 `c`{.Agda} 所指集合内部所说的。"
+recap_ja = "論理式の非有界量化子をすべて定数 `c`{.Agda} で有界にする書き換え `relativize c`{.Agda}。構造全体で読むと、結果は、元の論理式が `c`{.Agda} の指す集合の内部で述べることを述べる。"
 
 [[term]]
 category = "Logic and philosophy"
@@ -1474,6 +1496,13 @@ category = "Logic and philosophy"
 en = "renaming"
 zh = "改名"
 ja = "改名"
+id = "renaming"
+audience = "reader"
+introduced_in = "FOL.Manipulation.Renaming"
+matching = "explicit"
+recap_en = "Moving each variable of a term or formula along a map of variable positions `ρ : Fin n → Fin m`{.Agda}, so that `var i`{.Agda} becomes `var (ρ i)`{.Agda}; it is the substitution along `ren ρ`{.Agda} and leaves constants unchanged."
+recap_zh = "沿变元位置之间的映射 `ρ : Fin n → Fin m`{.Agda} 移动词项或公式中的每个变元，`var i`{.Agda} 变为 `var (ρ i)`{.Agda}；它就是沿 `ren ρ`{.Agda} 的代入，常元保持不变。"
+recap_ja = "変数位置の間の写像 `ρ : Fin n → Fin m`{.Agda} に沿って項や論理式の各変数を移し、`var i`{.Agda} を `var (ρ i)`{.Agda} にすること。`ren ρ`{.Agda} に沿った代入であり、定数は変えない。"
 avoid = ["zh:变量变换"]
 notes = "Owner ruling 2026-08-05. Chinese logic renames bound variables with 改名, 换名 or 更名; 变量变换 reads as change of variables, as did the Japanese 変数変換."
 
@@ -1736,8 +1765,52 @@ category = "Logic and philosophy"
 en = "relabelling"
 zh = "常元改名"
 ja = "定数の改名"
+id = "relabelling"
+audience = "reader"
+introduced_in = "FOL.Manipulation.ConstantMapping"
+matching = "auto"
+recap_en = "Changing the constants of a term or formula along a map `f : K → K'`{.Agda} between constant domains, written `mapFo f`{.Agda}; variables and the shape of the formula stay unchanged."
+recap_zh = "沿常元域之间的映射 `f : K → K'`{.Agda} 改变词项或公式中的常元，记作 `mapFo f`{.Agda}；变元与公式的形状保持不变。"
+recap_ja = "定数域の間の写像 `f : K → K'`{.Agda} に沿って項や論理式の定数を変えること。`mapFo f`{.Agda} と書く。変数と論理式の形は変わらない。"
 avoid = ["zh:常量改名", "zh:常量变换"]
 notes = "Relabelling changes constant symbols and transports their interpretation. The compound uses the attested 常元 / 定数 stems; the particular operation name is descriptive. Chinese source: https://logic.fudan.edu.cn/doc/Event/2024/summer/FMOA0727.pdf . Keep distinct from variable renaming."
+
+[[term]]
+category = "Logic and philosophy"
+id = "parameter-abstraction"
+audience = "reader"
+en = "parameter abstraction"
+zh = "参数抽象"
+ja = "パラメータ抽象"
+introduced_in = "FOL.Manipulation.ParameterAbstraction"
+matching = "auto"
+recap_en = "The parameter-free formula `absFo φ`{.Agda} obtained from `φ : Formula K n`{.Agda} by replacing its constant occurrences with new variables after the `n`{.Agda} original ones; with the interpreted constants as values of those variables it has the truth value of `φ`{.Agda}."
+recap_zh = "把 `φ : Formula K n`{.Agda} 的常元出现换成排在 `n`{.Agda} 个原变元之后的新变元而得的无参公式 `absFo φ`{.Agda}；以经解释的常元作为这些新变元的值时，它与 `φ`{.Agda} 真值相同。"
+recap_ja = "`φ : Formula K n`{.Agda} の定数の出現を、元の `n`{.Agda} 個の変数の後に並ぶ新しい変数で置き換えて得られる、パラメータを持たない論理式 `absFo φ`{.Agda}。解釈した定数をそれらの変数の値とすると、`φ`{.Agda} と同じ真理値をもつ。"
+notes = "Owner acceptance 2026-10-16 of the editorial proposal from the prose-craft revision of FOL.Manipulation.ParameterAbstraction."
+
+[[term]]
+category = "Set theory"
+id = "definable-from-parameters"
+audience = "reader"
+en = "definable from parameters"
+zh = "带参数可定义"
+ja = "パラメータ付きで定義可能"
+introduced_in = "FOL.Manipulation.ParameterAbstraction"
+matching = "explicit"
+forms_en = ["definable with parameters"]
+recap_en = "Said of a set defined by a parameter-free formula once fixed objects, the parameters, are assigned to some of its free variables."
+recap_zh = "把一些固定对象，即参数，指派给某条无参公式的若干自由变元后，由这条公式定义出的集合，称为带参数可定义的。"
+recap_ja = "パラメータを持たない論理式のいくつかの自由変数に、パラメータと呼ばれる固定された対象を割り当てたとき、その論理式が定義する集合についていう。"
+notes = "Owner acceptance 2026-10-16 of the renderings used in FOL.Manipulation.ParameterAbstraction and L.Choice.StageOrders."
+
+[[term]]
+category = "Logic and philosophy"
+en = "decidable"
+zh = "可判定"
+ja = "決定可能"
+avoid = ["ja:判定可能"]
+notes = "Owner acceptance 2026-10-16: Japanese uses 決定可能 (決定可能性), the majority form in the book and the standard term in Japanese logic; 判定 stays available as the verb (判定する)."
 
 # ---- Added 2026-08-05 by owner ruling on the terminology dossier ----
 # Dossier with sources, candidates and the explicit guessing list:
@@ -2086,7 +2159,7 @@ auto_exclude_zh = ["元数据"]
 recap_en = "The number `n`{.Agda} of variable positions available to a term or formula in context `n`{.Agda}. It counts positions, not the variables that actually occur."
 recap_zh = "语境 `n`{.Agda} 中的词项或公式可用的变元位置个数 `n`{.Agda}。它计的是位置，而不是实际出现的变元。"
 recap_ja = "文脈 `n`{.Agda} の項や論理式が使える変数位置の個数 `n`{.Agda}。位置を数えるのであり、実際に現れる変数を数えるのではない。"
-notes = "Japanese logical usage: Aoto, definition 10.4, https://www.nue.ie.niigata-u.ac.jp/~aoto/lecture/21Logic.done/lecture10.pdf . Chinese 元数 follows n 元 predicate/function terminology; searches for exact bilingual primary sources did not identify a stronger variant. For Formula K n in this project n counts available variable positions, not necessarily the number of variables occurring in a formula. Chapters that use arity without FOL.Hyperdoctrine in their prerequisites (FOL.LevyHierarchy, FOL.Manipulation.ConstantMapping, FOL.Manipulation.ConstantOccurrences) link it with explicit term-ref markers."
+notes = "Japanese logical usage: Aoto, definition 10.4, https://www.nue.ie.niigata-u.ac.jp/~aoto/lecture/21Logic.done/lecture10.pdf . Chinese 元数 follows n 元 predicate/function terminology; searches for exact bilingual primary sources did not identify a stronger variant. For Formula K n in this project n counts available variable positions, not necessarily the number of variables occurring in a formula. Chapters that use arity without FOL.Hyperdoctrine in their prerequisites (FOL.LevyHierarchy, FOL.Manipulation.ConstantBounding) link it with explicit term-ref markers."
 
 [[term]]
 category = "Logic and philosophy"
