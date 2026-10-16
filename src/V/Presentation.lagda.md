@@ -3,11 +3,11 @@
 ```
 
 <!--en-->
-# Canonical presentations
+# Small presentations of sets
 <!--zh-->
-# 典范表示
+# 集合的小呈现
 <!--ja-->
-# 標準的な表示
+# 集合の小さな提示
 <!--/-->
 
 ```agda
@@ -16,11 +16,23 @@ open import Base.Resizing using ( Ω♯Resizing; isEssSmall )
 ```
 
 <!--en-->
-This chapter shows that every set of `V♯`{.Agda} is small: its type of members is equivalent to a type of universe level `ℓ`{.Agda}. Each set thus has a canonical presentation `⟪_⟫`{.Agda}, embedded in the hierarchy by `⟪_⟫↪`{.Agda}, and a small form `_∈ₛ_`{.Agda} of membership. The characteristic map of a set codes membership through the small truth values of the bisimulation `_~_`{.Agda}, and only these codes need a small type; membership itself is small with no assumption (`∈-small`{.Agda}). The presentations are sheaves, and a member that is the unique one satisfying a condition valued in null propositions can be extracted from a sheaf existential. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
+Every set of the cumulative hierarchy `V♯`{.Agda} is built from an index type at level `ℓ`{.Agda}, yet its members form the type `Mem v`{.Agda}, one level higher. Can the members of every set nevertheless be indexed by a type at level `ℓ`{.Agda}, that is, is `Mem v`{.Agda} essentially small? The index type of a set `sett X ix`{.Agda} is not yet the answer. Several indices may name the same member. And by the definition of membership, a member is the value of an index only in the sense of the sheaf existential.
+
+We first show that the type of members is a sheaf. We then treat the two kinds of sets: a glued set through the members of its parts, and a presented set by coding each member through its characteristic function. An eliminator into propositions combines the two cases into the theorem `small`{.Agda}. Finally we name the resulting small type `⟪ v ⟫`{.Agda}, the canonical presentation of `v`{.Agda}. We prove the laws by which its indices name the members of `v`{.Agda}, and extract a unique index from a sheaf existential.
+
+The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda. The assumption has a single role here: it gives the small truth values codes at level `ℓ`{.Agda}, which the case of presented sets needs. The other principle, the [description principle]{.term-ref #description-principle}, is not needed.
 <!--zh-->
-本章证明 `V♯`{.Agda} 的每个集合都是小的：其元素类型等价于宇宙等级 `ℓ`{.Agda} 的类型。于是每个集合有一个典范的呈现 `⟪_⟫`{.Agda}，并经 `⟪_⟫↪`{.Agda} 嵌入累积层级，同时有成员关系的小版本 `_∈ₛ_`{.Agda}。集合的特征映射经由互模拟 `_~_`{.Agda} 的小真值为成员关系编码，只有这些编码需要一个小类型；成员关系本身无需假设就是小的 (`∈-small`{.Agda})。这些呈现是[层]{.term-ref #sheaf}；若某个取值于零化命题的条件恰有唯一的元素满足，则可由层化存在量化提取出该元素。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
+累积层级 `V♯`{.Agda} 的每个集合都由等级 `ℓ`{.Agda} 上的指标类型构造而成，它的元素却构成高一级的类型 `Mem v`{.Agda}。每个集合的元素能否仍以等级 `ℓ`{.Agda} 上的类型为指标？也就是说，`Mem v`{.Agda} 是否本质上是小的？集合 `sett X ix`{.Agda} 的指标类型还不是答案：几个指标可能命名同一个元素，而按成员关系的定义，元素只在层化存在量化的意义下是某个指标的取值。
+
+我们先证明元素类型是[层]{.term-ref #sheaf}，再分别处理两种集合：粘合集合借助其各部分的元素处理，呈现集合则用特征函数为每个元素编码。取值于命题的消去子把两种情形合成定理 `small`{.Agda}。最后，我们把所得的小类型命名为 `v`{.Agda} 的典范呈现 `⟪ v ⟫`{.Agda}，证明它的指标如何命名 `v`{.Agda} 的元素，并从层化存在量化中提取唯一的指标。
+
+本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一。这一假设在本章只有一个作用：为小真值提供等级 `ℓ`{.Agda} 上的编码，呈现集合的情形需要它。另一条原理[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は `V♯`{.Agda} のすべての集合が小さいこと、すなわち要素の型が宇宙レベル `ℓ`{.Agda} の型と同値であることを示す。これにより各集合は正準な提示 `⟪_⟫`{.Agda} をもち、`⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、帰属関係の小さい版 `_∈ₛ_`{.Agda} も得られる。集合の特性写像は双模倣 `_~_`{.Agda} の小さな真理値を通して帰属関係を符号化し、小さな型を必要とするのはこの符号だけである。帰属関係そのものは仮定なしに小さい (`∈-small`{.Agda})。提示は層であり、零化命題に値をとる条件を満たす要素が一意に定まるとき、層化存在量化からその要素を取り出せる。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
+累積階層 `V♯`{.Agda} のどの集合もレベル `ℓ`{.Agda} の添字の型から作られるが、その要素は一つ上のレベルの型 `Mem v`{.Agda} をなす。それでも、すべての集合の要素をレベル `ℓ`{.Agda} の型で添字づけられるだろうか。すなわち、`Mem v`{.Agda} は本質的に小さいだろうか。集合 `sett X ix`{.Agda} の添字の型は、まだ答えではない。いくつかの添字が同じ要素を名指しうるうえ、帰属の定義により、要素は層化存在量化の意味でしか添字の値でないからである。
+
+まず要素の型が層であることを示し、次に二種類の集合を扱う。貼り合わせた集合はその各部分の要素を通して、提示された集合は各要素を特性関数で符号化して扱う。命題への除去子が二つの場合を定理 `small`{.Agda} にまとめる。最後に、得られた小さな型を `v`{.Agda} の正準な提示 `⟪ v ⟫`{.Agda} と名付ける。その添字が `v`{.Agda} の要素を名指す法則を示し、層化存在量化から一意な添字を取り出す。
+
+本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つである。この仮定の役割は本章では一つだけであり、提示された集合の場合に必要な、小さな真理値のレベル `ℓ`{.Agda} での符号を与える。もう一つの原理である[記述原理]{.term-ref #description-principle}は必要ない。
 <!--/-->
 
 ```agda
@@ -42,15 +54,15 @@ open import V.Hierarchy {ℓ}
 <!--en-->
 ## The type of members
 
-A set `v : V♯`{.Agda} comes with the type `Mem v`{.Agda} of its members, the dependent pairs of an element `z` and a proof that `z` belongs to `v`. The elements of `V♯`{.Agda} live in `Type (ℓ-suc ℓ)`{.Agda}, so `Mem v`{.Agda} does too, while a set built by `sett`{.Agda} is indexed by a type at level `ℓ`{.Agda}. The question is whether the members of every set can nevertheless be indexed at level `ℓ`{.Agda}. Membership is not index-based. By the definition of `_∈_`{.Agda}, a member of `sett X ix`{.Agda} is only a sheaf existential of an index, so a member need not be equal to any particular `ix a`{.Agda}. We first collect what membership gives for free. In the structure `𝒮̃ᵥ`{.Agda} it is a null proposition, and `z ∈ᵗ v`{.Agda} denotes its underlying type.
+A set `v : V♯`{.Agda} has the type `Mem v`{.Agda} of its members, the dependent pairs of an element `z`{.Agda} and a proof that `z`{.Agda} belongs to `v`{.Agda}. This section shows that `Mem v`{.Agda} is a sheaf. The smallness proof below eliminates a sheaf existential into a type built from `Mem v`{.Agda}, and such an elimination needs a null target. In the structure `𝒮̃ᵥ`{.Agda}, membership is a null proposition, and `z ∈ᵗ v`{.Agda} denotes its underlying type.
 <!--zh-->
 ## 元素类型
 
-集合 `v : V♯`{.Agda} 带有它的元素类型 `Mem v`{.Agda}，即由元素 `z` 与 `z` 属于 `v` 的证明构成的依值对。`V♯`{.Agda} 的元素位于 `Type (ℓ-suc ℓ)`{.Agda}，所以 `Mem v`{.Agda} 也是如此；而由 `sett`{.Agda} 构造的集合以等级 `ℓ`{.Agda} 的类型为指标。问题是：每个集合的元素是否仍可在等级 `ℓ`{.Agda} 上编号。成员关系并不基于指标。按 `_∈_`{.Agda} 的定义，`sett X ix`{.Agda} 的元素只是一个指标的层化存在量化，所以元素未必等于某个具体的 `ix a`{.Agda}。我们先收集成员关系免费给出的东西。在结构 `𝒮̃ᵥ`{.Agda} 中，它是零化命题，`z ∈ᵗ v`{.Agda} 记它的底层类型。
+集合 `v : V♯`{.Agda} 带有它的元素类型 `Mem v`{.Agda}，即由元素 `z`{.Agda} 与 `z`{.Agda} 属于 `v`{.Agda} 的证明构成的依值对。本节证明 `Mem v`{.Agda} 是[层]{.term-ref #sheaf}。下面关于小性的证明要把层化存在量化消去到由 `Mem v`{.Agda} 构造的类型中，这样的消去要求目标是零化的。在结构 `𝒮̃ᵥ`{.Agda} 中，成员关系是零化命题，`z ∈ᵗ v`{.Agda} 记它的底层类型。
 <!--ja-->
 ## 要素の型
 
-集合 `v : V♯`{.Agda} には、その要素の型 `Mem v`{.Agda} が伴う。これは、要素 `z` と `z` が `v` に属する証明との依存対である。`V♯`{.Agda} の要素は `Type (ℓ-suc ℓ)`{.Agda} に住むので `Mem v`{.Agda} もそうであるが、`sett`{.Agda} で作られる集合はレベル `ℓ`{.Agda} の型で添字づけられている。問いは、すべての集合の要素が、それでもレベル `ℓ`{.Agda} で添字づけられるかどうかである。帰属関係は添字に基づくものではない。`_∈_`{.Agda} の定義によれば `sett X ix`{.Agda} の要素は添字の層化存在量化にすぎず、要素が特定の `ix a`{.Agda} に等しいとは限らない。そこでまず、帰属関係が無償で与えるものを集める。構造 `𝒮̃ᵥ`{.Agda} では帰属関係は零化命題であり、`z ∈ᵗ v`{.Agda} はその基礎型を表す。
+集合 `v : V♯`{.Agda} には、その要素の型 `Mem v`{.Agda} が伴う。これは、元 `z`{.Agda} と、`z`{.Agda} が `v`{.Agda} に属する証明との依存対である。本節では `Mem v`{.Agda} が層であることを示す。以下の小ささの証明は、層化存在量化を `Mem v`{.Agda} から作った型へ除去するが、そのような除去には零化的な行き先が要る。構造 `𝒮̃ᵥ`{.Agda} では帰属は零化命題であり、`z ∈ᵗ v`{.Agda} はその基礎型を表す。
 <!--/-->
 
 ```agda
@@ -58,11 +70,11 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-The arguments below compare types by equivalence. From the Cubical library we take the fibre of a function, composition and inversion of equivalences, the equivalence induced on the codomain of a dependent function type, the equivalence of two propositions from implications in both directions, and the two round-trip laws of an equivalence. We also use that functions into a set form a set, and `funExt⁻`{.Agda}, which reads a path between functions pointwise.
+Types are compared by equivalence throughout. The Cubical library supplies the fibre `fiber`{.Agda} of a function and the composition `compEquiv`{.Agda} and inversion `invEquiv`{.Agda} of equivalences. It also supplies the equivalence `equivΠCod`{.Agda} induced on the codomain of a dependent function type, and the equivalence `propBiimpl→Equiv`{.Agda} of two propositions that imply each other. The round-trip laws of an equivalence are `secEq`{.Agda} and `retEq`{.Agda}. Finally, `isSetΠ`{.Agda} says that functions into an h-set form an h-set, and `funExt⁻`{.Agda} reads a path between functions pointwise.
 <!--zh-->
-下面的论证通过等价来比较类型。我们从 Cubical 库取用：函数的纤维、等价的复合与求逆、依值函数类型在值域上诱导的等价、由两个方向的蕴涵得到的两个命题之间的等价，以及等价的两条往返律。我们还用到：值在集合中的函数构成集合，以及逐点读取函数之间路径的 `funExt⁻`{.Agda}。
+本章始终用等价比较类型。Cubical 库提供函数的纤维 `fiber`{.Agda}，以及等价的复合 `compEquiv`{.Agda} 与求逆 `invEquiv`{.Agda}。它还提供依值函数类型在值域上诱导的等价 `equivΠCod`{.Agda}，以及互相蕴涵的两个命题之间的等价 `propBiimpl→Equiv`{.Agda}。等价的往返律是 `secEq`{.Agda} 与 `retEq`{.Agda}。最后，`isSetΠ`{.Agda} 说明值在 h-集合中的函数构成 h-集合，`funExt⁻`{.Agda} 则逐点读取函数之间的路径。
 <!--ja-->
-以下の議論は型を同値によって比較する。Cubical ライブラリから、関数のファイバー、同値の合成と逆、依存関数型の値域に誘導される同値、両方向の含意から得られる二つの命題の間の同値、そして同値の二つの往復則を用いる。さらに、集合への関数が集合をなすことと、関数の間の経路を各点で読む `funExt⁻`{.Agda} も用いる。
+本章では型を一貫して同値で比べる。Cubical ライブラリは、関数のファイバー `fiber`{.Agda} と、同値の合成 `compEquiv`{.Agda} および逆 `invEquiv`{.Agda} を与える。さらに、依存関数型の値域に誘導される同値 `equivΠCod`{.Agda} と、互いに含意する二つの命題の間の同値 `propBiimpl→Equiv`{.Agda} も与える。同値の往復則は `secEq`{.Agda} と `retEq`{.Agda} である。最後に、`isSetΠ`{.Agda} は h-集合への関数が h-集合をなすことを述べ、`funExt⁻`{.Agda} は関数の間のパスを各点で読む。
 <!--/-->
 
 ```agda
@@ -73,11 +85,11 @@ open import Cubical.Foundations.HLevels using ( isSetΠ )
 ```
 
 <!--en-->
-Three further facts serve sheaves and sums. If a map becomes an equivalence after composition with an equivalence, it is itself an equivalence, which transfers the sheaf condition along an equivalence. An equivalence of the second components of a Σ type induces an equivalence of the Σ types. The total space of the fibres of a function is equivalent to its domain.
+For sheaves and Σ types the library supplies three more lemmas. A map that becomes an equivalence after composition with an equivalence is itself an equivalence (`isEquiv[equivFunA≃B∘f]→isEquiv[f]`{.Agda}); this is how the sheaf condition travels along an equivalence. An equivalence of second components induces an equivalence of Σ types (`Σ-cong-equiv-snd`{.Agda}). The domain of a function is equivalent to the total space of its fibres (`totalEquiv`{.Agda}).
 <!--zh-->
-另有三条事实服务于[层]{.term-ref #sheaf}与和类型。若一个映射与某个等价复合后成为等价，则它本身是等价，[层]{.term-ref #sheaf}的条件正是借此沿等价传递。Σ 类型第二分量上的等价诱导 Σ 类型之间的等价。函数各纤维的全空间等价于它的定义域。
+对[层]{.term-ref #sheaf}与 Σ 类型，库还提供另外三条引理。与某个等价复合后成为等价的映射本身是等价 (`isEquiv[equivFunA≃B∘f]→isEquiv[f]`{.Agda})；[层]{.term-ref #sheaf}的条件正是借此沿等价传递。第二分量上的等价诱导 Σ 类型之间的等价 (`Σ-cong-equiv-snd`{.Agda})。函数的定义域等价于其各纤维的全空间 (`totalEquiv`{.Agda})。
 <!--ja-->
-さらに三つの事実が層と和に使われる。ある写像が同値との合成の後で同値になるなら、その写像自身も同値であり、これによって層の条件が同値に沿って移される。Σ 型の第二成分の上の同値は、Σ 型の間の同値を誘導する。関数のファイバー全体の全空間は、その定義域と同値である。
+層と Σ 型のために、ライブラリはさらに三つの補題を与える。同値と合成すると同値になる写像は、それ自身が同値である (`isEquiv[equivFunA≃B∘f]→isEquiv[f]`{.Agda})。層の条件はこれによって同値に沿って移る。第二成分の同値は Σ 型の同値を誘導する (`Σ-cong-equiv-snd`{.Agda})。関数の定義域は、そのファイバー全体の全空間と同値である (`totalEquiv`{.Agda})。
 <!--/-->
 
 ```agda
@@ -87,11 +99,11 @@ open import Cubical.Functions.Fibration using ( totalEquiv )
 ```
 
 <!--en-->
-**Lemma** (`isSheaf≃`{.Agda}) A type equivalent to a sheaf is a sheaf. For an irrefutable `P`{.Agda}, the constant map on `X`{.Agda}, followed by the equivalence applied pointwise, is the equivalence followed by the constant map on `Y`{.Agda}. The latter is an equivalence because `Y`{.Agda} is a sheaf, and a map that becomes an equivalence after composition with an equivalence is itself an equivalence.
+**Lemma** (`isSheaf≃`{.Agda}) For types `X`{.Agda} and `Y`{.Agda}, an equivalence `e : X ≃ Y`{.Agda} turns a proof that `Y`{.Agda} is a sheaf into a proof that `X`{.Agda} is one. Let `P`{.Agda} be irrefutable. The constant map of `X`{.Agda} followed by `e`{.Agda} applied pointwise is, by computation, `e`{.Agda} followed by the constant map of `Y`{.Agda}. That composite is an equivalence, because `Y`{.Agda} is a sheaf, so the first library lemma above makes the constant map of `X`{.Agda} an equivalence.
 <!--zh-->
-**引理** (`isSheaf≃`{.Agda}) 等价于[层]{.term-ref #sheaf}的类型是[层]{.term-ref #sheaf}。对不可反驳的 `P`{.Agda}，`X`{.Agda} 上的常值映射再逐点作用等价，等于先作用等价再取 `Y`{.Agda} 上的常值映射。后者是等价，因为 `Y`{.Agda} 是[层]{.term-ref #sheaf}；而与等价复合后成为等价的映射本身就是等价。
+**引理** (`isSheaf≃`{.Agda}) 给定类型 `X`{.Agda} 与 `Y`{.Agda}，等价 `e : X ≃ Y`{.Agda} 把「`Y`{.Agda} 是[层]{.term-ref #sheaf}」的证明变成「`X`{.Agda} 是[层]{.term-ref #sheaf}」的证明。设 `P`{.Agda} 不可反驳。先取 `X`{.Agda} 的常值映射、再逐点作用 `e`{.Agda}，按计算就等于先作用 `e`{.Agda}、再取 `Y`{.Agda} 的常值映射。由于 `Y`{.Agda} 是[层]{.term-ref #sheaf}，后一个复合是等价，于是上面的第一条库引理使 `X`{.Agda} 的常值映射成为等价。
 <!--ja-->
-**補題** (`isSheaf≃`{.Agda}) 層と同値な型は層である。反論不能な `P`{.Agda} に対し、`X`{.Agda} 上の定値写像に同値を各点で作用させたものは、同値を作用させてから `Y`{.Agda} 上の定値写像を取ったものに等しい。この二つ目の合成は `Y`{.Agda} が層なので同値であり、同値との合成が同値になる写像はそれ自身が同値である。
+**補題** (`isSheaf≃`{.Agda}) 型 `X`{.Agda} と `Y`{.Agda} に対し、同値 `e : X ≃ Y`{.Agda} は、`Y`{.Agda} が層であることの証明を `X`{.Agda} が層であることの証明に変える。`P`{.Agda} を反論不能とする。`X`{.Agda} の定値写像の後に `e`{.Agda} を各点で作用させたものは、計算により、`e`{.Agda} の後に `Y`{.Agda} の定値写像をとったものである。`Y`{.Agda} が層なのでこの合成は同値であり、上の最初のライブラリ補題により `X`{.Agda} の定値写像も同値になる。
 <!--/-->
 
 ```agda
@@ -101,11 +113,11 @@ isSheaf≃ e sY P d =
 ```
 
 <!--en-->
-**Lemma** (`isSheafMem`{.Agda}) The type of members of a set is a sheaf. Given an irrefutable `P`{.Agda} and a family of members over `⟨ P ⟩`{.Agda}, we must produce one member that agrees with each of them. The gluing constructor `glue`{.Agda} of `V♯`{.Agda} glues the underlying elements, and the result is again a member of `a`{.Agda}, because membership in `a`{.Agda} is a null proposition and holds as soon as it holds under every proof of the irrefutable hypothesis.
+**Lemma** (`isSheafMem`{.Agda}) For a set `a`{.Agda}, the type `Mem a`{.Agda} of its members is a sheaf.
 <!--zh-->
-**引理** (`isSheafMem`{.Agda}) 集合的元素类型是[层]{.term-ref #sheaf}。给定不可反驳的 `P`{.Agda} 与 `⟨ P ⟩`{.Agda} 上的一族元素，我们必须产生一个与每个元素相合的元素。`V♯`{.Agda} 的粘合构造子 `glue`{.Agda} 粘合[底层]{.gloss}的元素，而结果仍是 `a`{.Agda} 的元素，因为 `a`{.Agda} 的成员关系命题是零化命题，只要在不可反驳的假设的每个证明之下成立就成立。
+**引理** (`isSheafMem`{.Agda}) 给定集合 `a`{.Agda}，它的元素类型 `Mem a`{.Agda} 是[层]{.term-ref #sheaf}。
 <!--ja-->
-**補題** (`isSheafMem`{.Agda}) 集合の要素の型は層である。反論不能な `P`{.Agda} と `⟨ P ⟩`{.Agda} 上の要素の族が与えられたとき、それぞれに一致する一つの要素を作らなければならない。`V♯`{.Agda} の貼り合わせの構成子 `glue`{.Agda} が基礎となる元を貼り合わせ、結果は再び `a`{.Agda} の要素である。`a`{.Agda} への帰属は零化命題であり、反論不能な仮定の各証明のもとで成り立てば成り立つからである。
+**補題** (`isSheafMem`{.Agda}) 集合 `a`{.Agda} に対し、その要素の型 `Mem a`{.Agda} は層である。
 <!--/-->
 
 ```agda
@@ -113,11 +125,11 @@ isSheafMem : (a : V♯) → isSheaf ℓ (Mem a)
 ```
 
 <!--en-->
-**Proof** The constant map is shown to be an equivalence by an isomorphism whose inverse is gluing. The four components are defined in the `where` block.
+**Proof** Let `P`{.Agda} be a proposition, and `d`{.Agda} a proof that it is irrefutable. The goal is that the constant map `λ w _ → w`{.Agda}, from `Mem a`{.Agda} to the families `⟨ P ⟩ → Mem a`{.Agda}, is an equivalence. We give an inverse `glueM`{.Agda}, which glues a family of members into one member, and the two round-trip laws `sec`{.Agda} and `ret`{.Agda}. Then `isoToEquiv`{.Agda} turns this isomorphism into an equivalence.
 <!--zh-->
-**证明** 常值映射是等价，这由一个以粘合为逆的同构给出。四个组成部分在 `where` 块中定义。
+**证明** 设 `P`{.Agda} 为命题，`d`{.Agda} 证明它不可反驳。目标是：从 `Mem a`{.Agda} 到族 `⟨ P ⟩ → Mem a`{.Agda} 的常值映射 `λ w _ → w`{.Agda} 是等价。我们给出把一族元素粘合成一个元素的逆映射 `glueM`{.Agda}，以及两条往返律 `sec`{.Agda} 与 `ret`{.Agda}；`isoToEquiv`{.Agda} 把这个同构变成等价。
 <!--ja-->
-**証明** 定値写像が同値であることは、逆が貼り合わせである同型によって示される。四つの構成要素は `where` ブロックで定義される。
+**証明** `P`{.Agda} を命題とし、`d`{.Agda} をそれが反論不能であることの証明とする。ゴールは、`Mem a`{.Agda} から族 `⟨ P ⟩ → Mem a`{.Agda} への定値写像 `λ w _ → w`{.Agda} が同値であることである。要素の族を一つの要素に貼り合わせる逆写像 `glueM`{.Agda} と、二つの往復則 `sec`{.Agda} と `ret`{.Agda} を与え、`isoToEquiv`{.Agda} がこの同型を同値に変える。
 <!--/-->
 
 ```agda
@@ -126,11 +138,11 @@ isSheafMem a P d = isoToEquiv (iso (λ w _ → w) glueM sec ret) .snd
 ```
 
 <!--en-->
-The glued element is `glue P d (λ p → k p .fst)`{.Agda}. Its proof of membership is the nullness of membership in `a`{.Agda}, applied to the family of proofs that come with the members `k p`{.Agda}, each transported along `glue-β`{.Agda}.
+For a family `k`{.Agda} of members, the glued element is `glue P d (λ p → k p .fst)`{.Agda}. It belongs to `a`{.Agda}. Under each proof `p`{.Agda}, `glue-β`{.Agda} identifies it with `k p .fst`{.Agda}, and the membership `k p .snd`{.Agda} transports back along that path. Membership in `a`{.Agda} is a null proposition, so a membership under every proof of the irrefutable `P`{.Agda} is a membership.
 <!--zh-->
-粘合得到的元素是 `glue P d (λ p → k p .fst)`{.Agda}。它属于 `a`{.Agda} 的成员关系证明，是把 `a`{.Agda} 的成员关系的零化性应用到各个元素 `k p`{.Agda} 所带证明的一族上，每个证明都沿 `glue-β`{.Agda} 传输。
+对一族元素 `k`{.Agda}，粘合得到的元素是 `glue P d (λ p → k p .fst)`{.Agda}。它属于 `a`{.Agda}。在每个证明 `p`{.Agda} 之下，`glue-β`{.Agda} 把它与 `k p .fst`{.Agda} 等同，成员关系证明 `k p .snd`{.Agda} 沿这条路径反向传输。属于 `a`{.Agda} 是零化命题，所以在不可反驳的 `P`{.Agda} 的每个证明之下成立的成员关系就是成员关系。
 <!--ja-->
-貼り合わせた元は `glue P d (λ p → k p .fst)`{.Agda} である。それが `a`{.Agda} に属する証明は、`a`{.Agda} への帰属の零化性を、各要素 `k p`{.Agda} に付随する証明の族に適用したものであり、各証明は `glue-β`{.Agda} に沿って輸送される。
+要素の族 `k`{.Agda} に対し、貼り合わせた元は `glue P d (λ p → k p .fst)`{.Agda} である。これは `a`{.Agda} に属する。各証明 `p`{.Agda} のもとで `glue-β`{.Agda} がそれを `k p .fst`{.Agda} と同一視し、帰属の証明 `k p .snd`{.Agda} はそのパスに沿って逆向きに輸送される。`a`{.Agda} への帰属は零化命題なので、反論不能な `P`{.Agda} の各証明のもとで成り立つ帰属は、そのまま帰属である。
 <!--/-->
 
 ```agda
@@ -141,11 +153,11 @@ The glued element is `glue P d (λ p → k p .fst)`{.Agda}. Its proof of members
 ```
 
 <!--en-->
-Gluing a family and then restricting to a proof `p`{.Agda} returns the member `k p`{.Agda}. Membership is a proposition, so `Σ≡Prop`{.Agda} reduces the equation to the first components, where `glue-β`{.Agda} applies.
+The first round-trip law says that gluing `k`{.Agda} and then forgetting the proof returns `k`{.Agda}. By function extensionality we compare at each `p`{.Agda}. Membership is a proposition, so `Σ≡Prop`{.Agda} reduces the comparison to the first components, where `glue-β`{.Agda} gives the path.
 <!--zh-->
-先粘合一族元素再限制到证明 `p`{.Agda}，得回元素 `k p`{.Agda}。成员关系命题是命题，所以 `Σ≡Prop`{.Agda} 把等式化为第一分量上的等式，而在那里 `glue-β`{.Agda} 适用。
+第一条往返律说：先粘合 `k`{.Agda}、再忘掉证明，得回 `k`{.Agda}。由函数外延性，只需在每个 `p`{.Agda} 处比较。成员关系是命题，所以 `Σ≡Prop`{.Agda} 把比较化为第一分量的比较，而 `glue-β`{.Agda} 给出那里的路径。
 <!--ja-->
-族を貼り合わせてから証明 `p`{.Agda} に制限すると、要素 `k p`{.Agda} に戻る。帰属は命題なので、`Σ≡Prop`{.Agda} が等式を第一成分の等式に帰着させ、そこで `glue-β`{.Agda} が使える。
+第一の往復則は、`k`{.Agda} を貼り合わせてから証明を忘れると `k`{.Agda} に戻ることを述べる。関数外延性により各 `p`{.Agda} で比べればよい。帰属は命題なので、`Σ≡Prop`{.Agda} が比較を第一成分の比較に帰着させ、そこでは `glue-β`{.Agda} がパスを与える。
 <!--/-->
 
 ```agda
@@ -154,11 +166,11 @@ Gluing a family and then restricting to a proof `p`{.Agda} returns the member `k
 ```
 
 <!--en-->
-Conversely, gluing the constant family at a member `w`{.Agda} returns `w`{.Agda}. The first components agree under the irrefutable hypothesis, by `glue-β`{.Agda}, and elements of `V♯`{.Agda} that agree under an irrefutable hypothesis are equal by the separation constructor `sep`{.Agda}.
+The second round-trip law says that gluing the constant family at a member `w`{.Agda} returns `w`{.Agda}. Again `Σ≡Prop`{.Agda} reduces the goal to the first components. These agree under every proof of `P`{.Agda} by `glue-β`{.Agda}, and the separation constructor `sep`{.Agda} turns agreement under an irrefutable hypothesis into a path. Thus the constant map is an equivalence, and `Mem a`{.Agda} is a sheaf.
 <!--zh-->
-反过来，在元素 `w`{.Agda} 处粘合常值族，得回 `w`{.Agda}。两个第一分量在不可反驳的假设之下由 `glue-β`{.Agda} 相合，而在不可反驳的假设之下相合的 `V♯`{.Agda} 的元素由分离构造子 `sep`{.Agda} 相等。
+第二条往返律说：在元素 `w`{.Agda} 处粘合常值族，得回 `w`{.Agda}。同样由 `Σ≡Prop`{.Agda}，目标化为第一分量的相等。由 `glue-β`{.Agda}，它们在 `P`{.Agda} 的每个证明之下相合，而分离构造子 `sep`{.Agda} 把在不可反驳的假设之下的相合变成路径。因此常值映射是等价，`Mem a`{.Agda} 是[层]{.term-ref #sheaf}。
 <!--ja-->
-逆に、要素 `w`{.Agda} での定値の族を貼り合わせると `w`{.Agda} に戻る。第一成分は反論不能な仮定のもとで `glue-β`{.Agda} によって一致し、反論不能な仮定のもとで一致する `V♯`{.Agda} の元は分離の構成子 `sep`{.Agda} によって等しい。
+第二の往復則は、要素 `w`{.Agda} での定値の族を貼り合わせると `w`{.Agda} に戻ることを述べる。ここでも `Σ≡Prop`{.Agda} により、ゴールは第一成分の等しさになる。それらは `glue-β`{.Agda} により `P`{.Agda} の各証明のもとで一致し、分離の構成子 `sep`{.Agda} が反論不能な仮定のもとでの一致をパスに変える。したがって定値写像は同値であり、`Mem a`{.Agda} は層である。
 <!--/-->
 
 ```agda
@@ -170,15 +182,15 @@ Conversely, gluing the constant family at a member `w`{.Agda} returns `w`{.Agda}
 <!--en-->
 ## Members of a glued set
 
-A set `glue P d h`{.Agda} is glued from a family `h`{.Agda} of sets over an irrefutable proposition `P`{.Agda}. By the clause of `_∈_`{.Agda} for `glue`{.Agda}, an element belongs to the glued set exactly when it belongs to `h p`{.Agda} under every proof `p`{.Agda}. A member of the glued set is therefore a family of members, one of each `h p`{.Agda}, glued together. The module below fixes the data `P`{.Agda}, `d`{.Agda} and `h`{.Agda}.
+A glued set `glue P d h`{.Agda} comes from a family `h`{.Agda} of sets over the proofs of an irrefutable proposition `P`{.Agda}. By the clause of `_∈_`{.Agda} for `glue`{.Agda}, an element belongs to the glued set exactly when it belongs to `h p`{.Agda} under every proof `p`{.Agda}. A member of the glued set should therefore be a family that assigns a member of `h p`{.Agda} to each `p`{.Agda}. Its type should then be small once the types of members of the parts are. The module below fixes `P`{.Agda}, `d`{.Agda} and `h`{.Agda}. It uses no assumption.
 <!--zh-->
 ## 粘合集合的元素
 
-集合 `glue P d h`{.Agda} 由不可反驳命题 `P`{.Agda} 上的一族集合 `h`{.Agda} 粘合而成。按 `_∈_`{.Agda} 对 `glue`{.Agda} 的子句，一个元素属于粘合集合，恰当它在每个证明 `p`{.Agda} 之下都属于 `h p`{.Agda}。因此粘合集合的元素就是一族元素，各取自一个 `h p`{.Agda}，并被粘合在一起。下面的模块固定数据 `P`{.Agda}、`d`{.Agda} 与 `h`{.Agda}。
+粘合集合 `glue P d h`{.Agda} 来自不可反驳命题 `P`{.Agda} 的各个证明之上的一族集合 `h`{.Agda}。按 `_∈_`{.Agda} 对 `glue`{.Agda} 的子句，一个元素属于粘合集合，当且仅当它在每个证明 `p`{.Agda} 之下都属于 `h p`{.Agda}。因此粘合集合的元素应当是一族：它为每个 `p`{.Agda} 指定 `h p`{.Agda} 的一个元素；而只要各部分的元素类型是小的，这个类型也应当是小的。下面的模块固定 `P`{.Agda}、`d`{.Agda} 与 `h`{.Agda}，不用任何假设。
 <!--ja-->
 ## 貼り合わせた集合の要素
 
-集合 `glue P d h`{.Agda} は、反論不能な命題 `P`{.Agda} 上の集合の族 `h`{.Agda} を貼り合わせたものである。`_∈_`{.Agda} の `glue`{.Agda} についての節により、要素が貼り合わせた集合に属することは、各証明 `p`{.Agda} のもとでそれが `h p`{.Agda} に属することにほかならない。したがって貼り合わせた集合の要素は、各 `h p`{.Agda} から一つずつ取った要素の族を貼り合わせたものである。次のモジュールはデータ `P`{.Agda}、`d`{.Agda}、`h`{.Agda} を固定する。
+貼り合わせた集合 `glue P d h`{.Agda} は、反論不能な命題 `P`{.Agda} の証明の上の集合の族 `h`{.Agda} から作られる。`_∈_`{.Agda} の `glue`{.Agda} についての節により、元が貼り合わせた集合に属するのは、各証明 `p`{.Agda} のもとでそれが `h p`{.Agda} に属するときであり、そのときに限る。したがって貼り合わせた集合の要素は、各 `p`{.Agda} に `h p`{.Agda} の要素を割り当てる族であるはずであり、各部分の要素の型が小さければその型も小さいはずである。次のモジュールは `P`{.Agda}、`d`{.Agda}、`h`{.Agda} を固定し、仮定を何も用いない。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -190,11 +202,11 @@ module _ (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) 
 <div class="submodule-fold-content">
 
 <!--en-->
-**Construction** (`glueMemIso`{.Agda}) The members of a glued set correspond to the families of members of its parts.
+**Construction** (`glueMemIso`{.Agda}) The members of `glue P d h`{.Agda} correspond to the families that assign a member of `h p`{.Agda} to each proof `p`{.Agda} of `P`{.Agda}.
 <!--zh-->
-**构造** (`glueMemIso`{.Agda}) 粘合集合的元素对应于其各部分的元素族。
+**构造** (`glueMemIso`{.Agda}) `glue P d h`{.Agda} 的元素对应于这样的族：它为 `P`{.Agda} 的每个证明 `p`{.Agda} 指定 `h p`{.Agda} 的一个元素。
 <!--ja-->
-**構成** (`glueMemIso`{.Agda}) 貼り合わせた集合の要素は、その各部分の要素の族に対応する。
+**構成** (`glueMemIso`{.Agda}) `glue P d h`{.Agda} の要素は、`P`{.Agda} の各証明 `p`{.Agda} に `h p`{.Agda} の要素を割り当てる族に対応する。
 <!--/-->
 
 ```agda
@@ -202,11 +214,11 @@ module _ (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) 
 ```
 
 <!--en-->
-**Proof** The isomorphism is assembled from four maps, defined in the `where` block.
+**Proof** The isomorphism repeats the pattern of `isSheafMem`{.Agda}, with the part `h p`{.Agda} in place of the fixed set `a`{.Agda}. It remains to give the two maps `to`{.Agda} and `from`{.Agda} and their round-trip laws.
 <!--zh-->
-**证明** 同构由四个映射装配而成，它们在 `where` 块中定义。
+**证明** 这个同构重复 `isSheafMem`{.Agda} 的模式，只是用部分 `h p`{.Agda} 代替固定的集合 `a`{.Agda}。接下来要给出两个映射 `to`{.Agda}、`from`{.Agda} 及其往返律。
 <!--ja-->
-**証明** 同型は四つの写像から組み立てられ、それらは `where` ブロックで定義される。
+**証明** この同型は `isSheafMem`{.Agda} と同じ形をとり、固定した集合 `a`{.Agda} の代わりに部分 `h p`{.Agda} を使う。残るのは、二つの写像 `to`{.Agda} と `from`{.Agda}、およびその往復則を与えることである。
 <!--/-->
 
 ```agda
@@ -215,11 +227,11 @@ module _ (P : hProp ℓ) (d : isIrrefutable ⟨ P ⟩) (h : ⟨ P ⟩ → V♯) 
 ```
 
 <!--en-->
-A member of the glued set gives, at each `p`{.Agda}, the same element together with the `p`{.Agda}-component of its membership proof.
+A member `w`{.Agda} of the glued set gives, at each proof `p`{.Agda}, the same element `w .fst`{.Agda} with the `p`{.Agda}-component `w .snd p`{.Agda} of its membership proof.
 <!--zh-->
-粘合集合的一个元素在每个 `p`{.Agda} 处给出同一个元素，并配上它的成员关系证明的 `p`{.Agda} 分量。
+粘合集合的元素 `w`{.Agda} 在每个证明 `p`{.Agda} 处给出同一个元素 `w .fst`{.Agda}，并配上其成员关系证明的 `p`{.Agda} 分量 `w .snd p`{.Agda}。
 <!--ja-->
-貼り合わせた集合の要素は、各 `p`{.Agda} で同じ元と、その帰属の証明の `p`{.Agda} 成分の対を与える。
+貼り合わせた集合の要素 `w`{.Agda} は、各証明 `p`{.Agda} で同じ元 `w .fst`{.Agda} と、その帰属の証明の `p`{.Agda} 成分 `w .snd p`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -228,11 +240,11 @@ A member of the glued set gives, at each `p`{.Agda}, the same element together w
 ```
 
 <!--en-->
-In the other direction a family of members is glued, and the glued element belongs to the glued set under each `p`{.Agda}, because `glue-β`{.Agda} identifies it with the element of `t p`{.Agda}, along which the membership proof of `t p`{.Agda} is transported.
+Conversely, a family `t`{.Agda} glues to the element `glue P d (λ p → t p .fst)`{.Agda}. Under each proof `p`{.Agda} this element belongs to `h p`{.Agda}: `glue-β`{.Agda} identifies it with `t p .fst`{.Agda}, and the membership `t p .snd`{.Agda} transports back along that path.
 <!--zh-->
-反方向则粘合一族元素：粘合得到的元素在每个 `p`{.Agda} 下属于粘合集合，因为 `glue-β`{.Agda} 把它与 `t p`{.Agda} 的元素等同，`t p`{.Agda} 的成员关系证明沿此等同传输。
+反过来，族 `t`{.Agda} 粘合成元素 `glue P d (λ p → t p .fst)`{.Agda}。在每个证明 `p`{.Agda} 之下，这个元素属于 `h p`{.Agda}：`glue-β`{.Agda} 把它与 `t p .fst`{.Agda} 等同，成员关系证明 `t p .snd`{.Agda} 沿这条路径反向传输。
 <!--ja-->
-逆向きには要素の族が貼り合わせられる。貼り合わせた元は、各 `p`{.Agda} のもとで貼り合わせた集合に属する。`glue-β`{.Agda} がそれを `t p`{.Agda} の元と同一視し、`t p`{.Agda} の帰属の証明がこの同一視に沿って輸送されるからである。
+逆に、族 `t`{.Agda} は元 `glue P d (λ p → t p .fst)`{.Agda} に貼り合わされる。各証明 `p`{.Agda} のもとでこの元は `h p`{.Agda} に属する。`glue-β`{.Agda} がそれを `t p .fst`{.Agda} と同一視し、帰属の証明 `t p .snd`{.Agda} がそのパスに沿って逆向きに輸送されるからである。
 <!--/-->
 
 ```agda
@@ -242,11 +254,11 @@ In the other direction a family of members is glued, and the glued element belon
 ```
 
 <!--en-->
-Starting from a family, gluing and then restricting returns the family: at each `p`{.Agda} the first components agree by `glue-β`{.Agda}, and membership is a proposition.
+Starting from a family, gluing and then restricting returns the family: at each `p`{.Agda} the first components agree by `glue-β`{.Agda}, and `Σ≡Prop`{.Agda} discards the membership proofs.
 <!--zh-->
-从一族元素出发，先粘合再限制，得回这一族：在每个 `p`{.Agda} 处，第一分量由 `glue-β`{.Agda} 相合，而成员关系命题是命题。
+从一族元素出发，先粘合再限制，得回这一族：在每个 `p`{.Agda} 处，第一分量由 `glue-β`{.Agda} 相合，`Σ≡Prop`{.Agda} 则不必再管成员关系证明。
 <!--ja-->
-要素の族から出発して、貼り合わせてから制限すると、もとの族に戻る。各 `p`{.Agda} で第一成分は `glue-β`{.Agda} によって一致し、帰属は命題である。
+族から出発して、貼り合わせてから制限すると、もとの族に戻る。各 `p`{.Agda} で第一成分は `glue-β`{.Agda} によって一致し、帰属の証明は `Σ≡Prop`{.Agda} によって考えなくてよい。
 <!--/-->
 
 ```agda
@@ -255,11 +267,11 @@ Starting from a family, gluing and then restricting returns the family: at each 
 ```
 
 <!--en-->
-Starting from a member, restricting and then gluing returns the member: the first components agree under the irrefutable hypothesis by `glue-β`{.Agda}, and are equal by `sep`{.Agda}.
+Starting from a member, restricting and then gluing returns the member: the first components agree under every proof of `P`{.Agda} by `glue-β`{.Agda}, so they are equal by `sep`{.Agda}.
 <!--zh-->
-从一个元素出发，先限制再粘合，得回这个元素：第一分量在不可反驳的假设之下由 `glue-β`{.Agda} 相合，因而由 `sep`{.Agda} 相等。
+从一个元素出发，先限制再粘合，得回这个元素：由 `glue-β`{.Agda}，第一分量在 `P`{.Agda} 的每个证明之下相合，因而由 `sep`{.Agda} 相等。
 <!--ja-->
-要素から出発して、制限してから貼り合わせると、その要素に戻る。第一成分は反論不能な仮定のもとで `glue-β`{.Agda} によって一致し、したがって `sep`{.Agda} によって等しい。
+要素から出発して、制限してから貼り合わせると、その要素に戻る。第一成分は `glue-β`{.Agda} により `P`{.Agda} の各証明のもとで一致するので、`sep`{.Agda} によって等しい。
 <!--/-->
 
 ```agda
@@ -269,11 +281,11 @@ Starting from a member, restricting and then gluing returns the member: the firs
 ```
 
 <!--en-->
-**Lemma** (`glueSmall`{.Agda}) If every set of the family has an essentially small type of members, so has the glued set. The small candidate is the product over `⟨ P ⟩`{.Agda}, a type at level `ℓ`{.Agda}, of the small types of the parts. The equivalence composes the equivalences of the factors with the inverse of the isomorphism `glueMemIso`{.Agda}.
+**Lemma** (`glueSmall`{.Agda}) If `Mem (h p)`{.Agda} is essentially small for every proof `p`{.Agda}, then so is `Mem (glue P d h)`{.Agda}. Write `ih p`{.Agda} for the given small type of `Mem (h p)`{.Agda} with its equivalence. The small type for the glued set is the dependent function type `(p : ⟨ P ⟩) → ih p .fst`{.Agda}, at level `ℓ`{.Agda} because `⟨ P ⟩`{.Agda} and every `ih p .fst`{.Agda} are. The equivalences `ih p .snd`{.Agda}, applied on the codomain by `equivΠCod`{.Agda}, carry it to the families of members. The inverse of `glueMemIso`{.Agda} carries these to the members of the glued set.
 <!--zh-->
-**引理** (`glueSmall`{.Agda}) 若这一族中每个集合的元素类型都本质上是小的，则粘合集合的元素类型也是如此。小的候选类型是各部分的小类型沿 `⟨ P ⟩`{.Agda} 取的积，它位于等级 `ℓ`{.Agda}。所需的等价由各因子的等价与同构 `glueMemIso`{.Agda} 的逆复合而成。
+**引理** (`glueSmall`{.Agda}) 若对每个证明 `p`{.Agda}，`Mem (h p)`{.Agda} 都本质上是小的，则 `Mem (glue P d h)`{.Agda} 也是。把给定的 `Mem (h p)`{.Agda} 的小类型连同其等价记作 `ih p`{.Agda}。粘合集合的小类型是依值函数类型 `(p : ⟨ P ⟩) → ih p .fst`{.Agda}；由于 `⟨ P ⟩`{.Agda} 与每个 `ih p .fst`{.Agda} 都在等级 `ℓ`{.Agda}，它也在等级 `ℓ`{.Agda}。等价 `ih p .snd`{.Agda} 经 `equivΠCod`{.Agda} 作用在值域上，把它变到元素族，`glueMemIso`{.Agda} 的逆再把元素族变到粘合集合的元素。
 <!--ja-->
-**補題** (`glueSmall`{.Agda}) 族のどの集合も要素の型が本質的に小さいなら、貼り合わせた集合もそうである。小さな候補は、各部分の小さな型の `⟨ P ⟩`{.Agda} 上の積であり、これはレベル `ℓ`{.Agda} の型である。同値は、各因子の同値と同型 `glueMemIso`{.Agda} の逆を合成して得られる。
+**補題** (`glueSmall`{.Agda}) どの証明 `p`{.Agda} についても `Mem (h p)`{.Agda} が本質的に小さいなら、`Mem (glue P d h)`{.Agda} も本質的に小さい。与えられた `Mem (h p)`{.Agda} の小さな型とその同値を `ih p`{.Agda} と書く。貼り合わせた集合の小さな型は依存関数型 `(p : ⟨ P ⟩) → ih p .fst`{.Agda} であり、`⟨ P ⟩`{.Agda} とどの `ih p .fst`{.Agda} もレベル `ℓ`{.Agda} にあるので、これもレベル `ℓ`{.Agda} にある。同値 `ih p .snd`{.Agda} を `equivΠCod`{.Agda} で値域に作用させると要素の族へ移り、`glueMemIso`{.Agda} の逆がそれを貼り合わせた集合の要素へ移す。
 <!--/-->
 
 ```agda
@@ -288,15 +300,21 @@ Starting from a member, restricting and then gluing returns the member: the firs
 <!--en-->
 ## Members of a presented set
 
-A set `sett X ix`{.Agda} is presented by an index type `X`{.Agda} at level `ℓ`{.Agda} and an indexing map. The idea is to describe a member by what it says about each index: for an index `a`{.Agda}, the truth value of `ix a ~ w`{.Agda} in the bisimulation `_~_`{.Agda}, which is a small truth value, an element of [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} at level `ℓ`{.Agda}. The type of small truth values itself lives one level above `ℓ`{.Agda}, so this coding needs the assumption. [Ω♯-resizing]{.term-ref #omega-not-not-resizing} supplies a type `Ω`{.Agda} at level `ℓ`{.Agda} equivalent to it, with the coding maps `code`{.Agda} and `decode`{.Agda}, and opening `Encoding`{.Agda} at `Ω♯r`{.Agda} brings them into scope.
+A presented set `sett X ix`{.Agda} comes with a type at level `ℓ`{.Agda}, the index type `X`{.Agda}, and each index `a`{.Agda} names the member `ix a`{.Agda}. Why not take `X`{.Agda} itself as the small type of members? It fails in two ways. Several indices may name the same member, so `X`{.Agda} may have too many elements. And by the clause of `_∈_`{.Agda} for `sett`{.Agda}, a member is the value of an index only in the sense of the sheaf existential. So a member need not come with an index.
+
+We therefore describe a member `w`{.Agda} by what it says about each index: at an index `a`{.Agda}, the truth value of the bisimulation `ix a ~ w`{.Agda}. This is a small truth value, an element of [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} at level `ℓ`{.Agda}, but the type of small truth values lives at level `ℓ-suc ℓ`{.Agda}. This is where the chapter uses its assumption. [Ω♯-resizing]{.term-ref #omega-not-not-resizing} supplies a type `Ω`{.Agda} at level `ℓ`{.Agda} equivalent to it, with the maps `code`{.Agda} and `decode`{.Agda}, and opening `Encoding`{.Agda} at `Ω♯r`{.Agda} brings them into scope.
 <!--zh-->
 ## 呈现集合的元素
 
-集合 `sett X ix`{.Agda} 由等级 `ℓ`{.Agda} 的指标类型 `X`{.Agda} 和一个指标映射呈现。思路是用一个元素对每个指标所说的话来描述它：对指标 `a`{.Agda}，取互模拟 `_~_`{.Agda} 中 `ix a ~ w`{.Agda} 的真值，它是小真值，即等级 `ℓ`{.Agda} 上的 [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} 的元素。小真值的类型本身位于 `ℓ`{.Agda} 之上一级，所以这一编码需要那条假设。[Ω♯ 降级]{.term-ref #omega-not-not-resizing}提供等级 `ℓ`{.Agda} 上与之等价的类型 `Ω`{.Agda}，以及编码映射 `code`{.Agda} 与 `decode`{.Agda}；在 `Ω♯r`{.Agda} 处打开 `Encoding`{.Agda} 就把它们引入作用域。
+呈现集合 `sett X ix`{.Agda} 自带一个等级 `ℓ`{.Agda} 上的类型，即指标类型 `X`{.Agda}，每个指标 `a`{.Agda} 命名元素 `ix a`{.Agda}。为什么不直接把 `X`{.Agda} 当作小的元素类型？这有两处行不通。几个指标可能命名同一个元素，所以 `X`{.Agda} 的元素可能太多。而按 `_∈_`{.Agda} 对 `sett`{.Agda} 的子句，元素只在层化存在量化的意义下是某个指标的取值，所以元素未必带有指标。
+
+因此我们用一个元素 `w`{.Agda} 对每个指标所说的话来描述它：在指标 `a`{.Agda} 处，取互模拟 `ix a ~ w`{.Agda} 的真值。这是小真值，即等级 `ℓ`{.Agda} 上的 [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} 的元素，但小真值的类型位于等级 `ℓ-suc ℓ`{.Agda}。本章正是在这里用到它的假设。[Ω♯ 降级]{.term-ref #omega-not-not-resizing}提供等级 `ℓ`{.Agda} 上与之等价的类型 `Ω`{.Agda}，以及映射 `code`{.Agda} 与 `decode`{.Agda}；在 `Ω♯r`{.Agda} 处打开 `Encoding`{.Agda}，就把它们引入作用域。
 <!--ja-->
 ## 提示された集合の要素
 
-集合 `sett X ix`{.Agda} は、レベル `ℓ`{.Agda} の添字の型 `X`{.Agda} と添字づけの写像によって提示される。考え方は、要素を、各添字について何を述べるかで記述することである。添字 `a`{.Agda} に対して、双模倣 `_~_`{.Agda} における `ix a ~ w`{.Agda} の真理値を取る。これは小さな真理値、すなわちレベル `ℓ`{.Agda} の [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} の元である。小さな真理値の型自身は `ℓ`{.Agda} の一つ上のレベルにあるので、この符号化には仮定が必要になる。[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}は、それと同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、符号化の写像 `code`{.Agda} および `decode`{.Agda} を与える。`Ω♯r`{.Agda} で `Encoding`{.Agda} を開けば、それらが使えるようになる。
+提示された集合 `sett X ix`{.Agda} には、レベル `ℓ`{.Agda} の型である添字の型 `X`{.Agda} が伴い、各添字 `a`{.Agda} は要素 `ix a`{.Agda} を名指す。`X`{.Agda} そのものを要素の小さな型にしないのはなぜか。二つの点でうまくいかない。いくつかの添字が同じ要素を名指しうるので、`X`{.Agda} の元は多すぎることがある。また、`_∈_`{.Agda} の `sett`{.Agda} についての節により、要素は層化存在量化の意味でしか添字の値でないので、要素が添字を伴うとは限らない。
+
+そこで要素 `w`{.Agda} を、それが各添字について述べることで記述する。添字 `a`{.Agda} では、双模倣 `ix a ~ w`{.Agda} の真理値をとる。これは小さな真理値、すなわちレベル `ℓ`{.Agda} の [Ω♯](Base.DoubleNegationSheaf.html#Ω♯){.Agda} の元であるが、小さな真理値の型はレベル `ℓ-suc ℓ`{.Agda} にある。本章が仮定を使うのはここである。[Ω♯ リサイズ]{.term-ref #omega-not-not-resizing}は、それと同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、写像 `code`{.Agda} および `decode`{.Agda} を与える。`Ω♯r`{.Agda} で `Encoding`{.Agda} を開けば、それらが使えるようになる。
 <!--/-->
 
 ```agda
@@ -304,11 +322,11 @@ open Encoding Ω♯r
 ```
 
 <!--en-->
-**Lemma** (`isSheafΩ`{.Agda}) The coding type is a sheaf. The null propositions at level `ℓ`{.Agda} form a sheaf (`isSheafHProp♯`{.Agda}), and the equivalence `Ω♯r .snd`{.Agda} between `Ω`{.Agda} and them carries the sheaf condition back by `isSheaf≃`{.Agda}.
+**Lemma** (`isSheafΩ`{.Agda}) The coding type `Ω`{.Agda} is a sheaf, so codes that are equal under an irrefutable hypothesis are equal; `nullFib`{.Agda} below compares codes in this way. The small truth values form a sheaf (`isSheafHProp♯`{.Agda}), and `isSheaf≃`{.Agda} carries the sheaf property back along the equivalence `Ω♯r .snd`{.Agda} between `Ω`{.Agda} and them.
 <!--zh-->
-**引理** (`isSheafΩ`{.Agda}) 编码类型是[层]{.term-ref #sheaf}。等级 `ℓ`{.Agda} 上的零化命题构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，而 `Ω`{.Agda} 与它们之间的等价 `Ω♯r .snd`{.Agda} 经 `isSheaf≃`{.Agda} 把[层]{.term-ref #sheaf}的条件传回 `Ω`{.Agda}。
+**引理** (`isSheafΩ`{.Agda}) 编码类型 `Ω`{.Agda} 是[层]{.term-ref #sheaf}，所以在不可反驳的假设之下相等的编码就相等；下面的 `nullFib`{.Agda} 正是这样比较编码的。小真值构成[层]{.term-ref #sheaf} (`isSheafHProp♯`{.Agda})，而 `isSheaf≃`{.Agda} 沿 `Ω`{.Agda} 与小真值之间的等价 `Ω♯r .snd`{.Agda} 把[层]{.term-ref #sheaf}的性质传回 `Ω`{.Agda}。
 <!--ja-->
-**補題** (`isSheafΩ`{.Agda}) 符号化の型は層である。レベル `ℓ`{.Agda} の零化命題は層をなし (`isSheafHProp♯`{.Agda})、`Ω`{.Agda} とそれらの間の同値 `Ω♯r .snd`{.Agda} が、`isSheaf≃`{.Agda} によって層の条件を `Ω`{.Agda} へ戻す。
+**補題** (`isSheafΩ`{.Agda}) 符号化の型 `Ω`{.Agda} は層である。したがって反論不能な仮定のもとで等しい符号は等しく、下の `nullFib`{.Agda} はこのようにして符号を比べる。小さな真理値は層をなし (`isSheafHProp♯`{.Agda})、`isSheaf≃`{.Agda} が、`Ω`{.Agda} と小さな真理値との同値 `Ω♯r .snd`{.Agda} に沿って層であることを `Ω`{.Agda} へ戻す。
 <!--/-->
 
 ```agda
@@ -318,11 +336,11 @@ private
 ```
 
 <!--en-->
-The module below fixes a presentation: an index type `X`{.Agda} and an indexing map `ix`{.Agda}. Its helpers are private.
+The module below fixes a presentation, an index type `X`{.Agda} at level `ℓ`{.Agda} and a map `ix`{.Agda}. Its helpers are private, and its result is `settSmall`{.Agda}.
 <!--zh-->
-下面的模块固定一个呈现：指标类型 `X`{.Agda} 与指标映射 `ix`{.Agda}。它的辅助定义都是私有的。
+下面的模块固定一个呈现，即等级 `ℓ`{.Agda} 上的指标类型 `X`{.Agda} 与映射 `ix`{.Agda}。它的辅助定义都是私有的，结果是 `settSmall`{.Agda}。
 <!--ja-->
-次のモジュールは提示を一つ固定する。添字の型 `X`{.Agda} と添字づけの写像 `ix`{.Agda} である。その補助定義はすべて私的である。
+次のモジュールは提示を一つ、すなわちレベル `ℓ`{.Agda} の添字の型 `X`{.Agda} と写像 `ix`{.Agda} を固定する。補助定義はすべて私的であり、結果は `settSmall`{.Agda} である。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -334,11 +352,11 @@ module _ (X : Type ℓ) (ix : X → V♯) where
 <div class="submodule-fold-content">
 
 <!--en-->
-We abbreviate the presented set by `v`{.Agda}.
+We abbreviate the presented set `sett X ix`{.Agda} by `v`{.Agda}.
 <!--zh-->
-我们把这个呈现的集合简记为 `v`{.Agda}。
+我们把呈现集合 `sett X ix`{.Agda} 简记为 `v`{.Agda}。
 <!--ja-->
-提示された集合を `v`{.Agda} と略記する。
+提示された集合 `sett X ix`{.Agda} を `v`{.Agda} と略記する。
 <!--/-->
 
 ```agda
@@ -348,11 +366,11 @@ We abbreviate the presented set by `v`{.Agda}.
 ```
 
 <!--en-->
-**Construction** (`χ`{.Agda}) A member `w`{.Agda} of `v`{.Agda} is described by its characteristic function. At an index `a`{.Agda} it records the code of the truth value of `ix a ~ w .fst`{.Agda}, that is, of the statement that the element named by `a`{.Agda} is bisimilar to the member.
+**Construction** (`χ`{.Agda}) For a member `w`{.Agda} of `v`{.Agda}, the function `χ w : X → Ω`{.Agda} sends an index `a`{.Agda} to the code of the truth value `ix a ~ w .fst`{.Agda}. That truth value says that the element named by `a`{.Agda} is bisimilar to the member. We call `χ w`{.Agda} the **characteristic function** of `w`{.Agda}.
 <!--zh-->
-**构造** (`χ`{.Agda}) `v`{.Agda} 的元素 `w`{.Agda} 由它的特征函数描述。在指标 `a`{.Agda} 处，它记录 `ix a ~ w .fst`{.Agda} 的真值的编码，也就是「`a`{.Agda} 所命名的元素与该元素互模拟」这一陈述的编码。
+**构造** (`χ`{.Agda}) 对 `v`{.Agda} 的元素 `w`{.Agda}，函数 `χ w : X → Ω`{.Agda} 把指标 `a`{.Agda} 送到真值 `ix a ~ w .fst`{.Agda} 的编码，这个真值说的是「`a`{.Agda} 所命名的元素与该元素互模拟」。我们称 `χ w`{.Agda} 为 `w`{.Agda} 的**特征函数**。
 <!--ja-->
-**構成** (`χ`{.Agda}) `v`{.Agda} の要素 `w`{.Agda} は、その特性関数によって記述される。添字 `a`{.Agda} では、`ix a ~ w .fst`{.Agda} の真理値の符号、すなわち「`a`{.Agda} が名指す元とその要素が双模倣である」という主張の符号を記録する。
+**構成** (`χ`{.Agda}) `v`{.Agda} の要素 `w`{.Agda} に対し、関数 `χ w : X → Ω`{.Agda} は添字 `a`{.Agda} を真理値 `ix a ~ w .fst`{.Agda} の符号に送る。この真理値は「`a`{.Agda} が名指す元はその要素と双模倣である」と述べる。`χ w`{.Agda} を `w`{.Agda} の**特性関数**と呼ぶ。
 <!--/-->
 
 ```agda
@@ -361,11 +379,17 @@ We abbreviate the presented set by `v`{.Agda}.
 ```
 
 <!--en-->
-**Lemma** (`χ-inj`{.Agda}) The characteristic function determines the member: from `χ w ≡ χ w'`{.Agda} it follows that `w ≡ w'`{.Agda}.
+Does the characteristic function forget anything about the member?
+
+**Lemma** (`χ-inj`{.Agda}) It does not: for members `w`{.Agda} and `w'`{.Agda} of `v`{.Agda}, a path `χ w ≡ χ w'`{.Agda} gives `w ≡ w'`{.Agda}.
 <!--zh-->
-**引理** (`χ-inj`{.Agda}) 特征函数决定元素：由 `χ w ≡ χ w'`{.Agda} 得出 `w ≡ w'`{.Agda}。
+特征函数会不会丢失元素的信息？
+
+**引理** (`χ-inj`{.Agda}) 不会：对 `v`{.Agda} 的元素 `w`{.Agda} 与 `w'`{.Agda}，路径 `χ w ≡ χ w'`{.Agda} 给出 `w ≡ w'`{.Agda}。
 <!--ja-->
-**補題** (`χ-inj`{.Agda}) 特性関数は要素を決定する。`χ w ≡ χ w'`{.Agda} から `w ≡ w'`{.Agda} が従う。
+特性関数は要素について何かを忘れるだろうか。
+
+**補題** (`χ-inj`{.Agda}) 忘れない。`v`{.Agda} の要素 `w`{.Agda} と `w'`{.Agda} に対し、パス `χ w ≡ χ w'`{.Agda} から `w ≡ w'`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -373,11 +397,11 @@ We abbreviate the presented set by `v`{.Agda}.
 ```
 
 <!--en-->
-**Proof** Membership is a proposition, so by `Σ≡Prop`{.Agda} it suffices to equate the underlying elements. That goal is a path in `V♯`{.Agda}, a null proposition by `nullPath`{.Agda}, so `rec♯`{.Agda} lets us use the membership of `w`{.Agda} in the form of an actual index.
+**Proof** Membership is a proposition, so by `Σ≡Prop`{.Agda} the goal becomes the path `w .fst ≡ w' .fst`{.Agda} in `V♯`{.Agda}. This path type is a null proposition by `nullPath`{.Agda}, so `rec♯`{.Agda} may eliminate the membership `w .snd`{.Agda}, a sheaf existential of an index, into it. It remains to treat an actual index, which the helper `same`{.Agda} does.
 <!--zh-->
-**证明** 成员关系命题是命题，所以由 `Σ≡Prop`{.Agda}，只需等同[底层]{.gloss}的元素。这个目标是 `V♯`{.Agda} 中的路径，由 `nullPath`{.Agda} 它是零化命题，所以 `rec♯`{.Agda} 允许我们以一个实际指标的形式使用 `w`{.Agda} 的成员关系。
+**证明** 成员关系是命题，所以由 `Σ≡Prop`{.Agda}，目标化为 `V♯`{.Agda} 中的路径 `w .fst ≡ w' .fst`{.Agda}。由 `nullPath`{.Agda}，这个路径类型是零化命题，而成员关系证明 `w .snd`{.Agda} 是一个指标的层化存在量化，所以 `rec♯`{.Agda} 可以把它消去到这个命题中。接下来只需处理一个实际的指标，这由辅助定义 `same`{.Agda} 完成。
 <!--ja-->
-**証明** 帰属は命題なので、`Σ≡Prop`{.Agda} により基礎となる元を等しくすれば足りる。この目標は `V♯`{.Agda} の経路であり、`nullPath`{.Agda} によって零化命題なので、`rec♯`{.Agda} により `w`{.Agda} の帰属を実際の添字の形で使える。
+**証明** 帰属は命題なので、`Σ≡Prop`{.Agda} によりゴールは `V♯`{.Agda} のパス `w .fst ≡ w' .fst`{.Agda} となる。このパス型は `nullPath`{.Agda} により零化命題なので、`rec♯`{.Agda} で帰属の証明 `w .snd`{.Agda}、すなわち添字の層化存在量化をそこへ除去できる。残るのは実際の添字を扱うことであり、補助定義 `same`{.Agda} がそれを行う。
 <!--/-->
 
 ```agda
@@ -387,11 +411,11 @@ We abbreviate the presented set by `v`{.Agda}.
 ```
 
 <!--en-->
-Let `a`{.Agda} be an index with `p : ix a ≡ w .fst`{.Agda}. Then `ix a`{.Agda} is bisimilar to `w .fst`{.Agda}, hence by `eq`{.Agda} to `w' .fst`{.Agda}, and `~→≡`{.Agda} turns the second bisimilarity into a path `ix a ≡ w' .fst`{.Agda}. Composing with the reverse of `p`{.Agda} gives the path from `w .fst`{.Agda} to `w' .fst`{.Agda}.
+Let `a`{.Agda} be an index with `p : ix a ≡ w .fst`{.Agda}. Then `≡→~ p`{.Agda} shows that `ix a`{.Agda} is bisimilar to `w .fst`{.Agda}. The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal by `eq`{.Agda} below, so `ix a`{.Agda} is bisimilar to `w' .fst`{.Agda} as well, and `~→≡`{.Agda} turns this into a path `ix a ≡ w' .fst`{.Agda}. Composing with the reverse of `p`{.Agda} gives the path from `w .fst`{.Agda} to `w' .fst`{.Agda}.
 <!--zh-->
-设 `a`{.Agda} 为一个指标，带有 `p : ix a ≡ w .fst`{.Agda}。于是 `ix a`{.Agda} 与 `w .fst`{.Agda} 互模拟，由 `eq`{.Agda} 也与 `w' .fst`{.Agda} 互模拟，而 `~→≡`{.Agda} 把后一个互模拟变成路径 `ix a ≡ w' .fst`{.Agda}。再与 `p`{.Agda} 的反向路径复合，就得到从 `w .fst`{.Agda} 到 `w' .fst`{.Agda} 的路径。
+设 `a`{.Agda} 是带有 `p : ix a ≡ w .fst`{.Agda} 的指标。于是 `≡→~ p`{.Agda} 表明 `ix a`{.Agda} 与 `w .fst`{.Agda} 互模拟。由下面的 `eq`{.Agda}，真值 `ix a ~ w .fst`{.Agda} 与 `ix a ~ w' .fst`{.Agda} 相等，所以 `ix a`{.Agda} 也与 `w' .fst`{.Agda} 互模拟，而 `~→≡`{.Agda} 把它变成路径 `ix a ≡ w' .fst`{.Agda}。再与 `p`{.Agda} 的反向路径复合，就得到从 `w .fst`{.Agda} 到 `w' .fst`{.Agda} 的路径。
 <!--ja-->
-`a`{.Agda} を `p : ix a ≡ w .fst`{.Agda} をもつ添字とする。このとき `ix a`{.Agda} は `w .fst`{.Agda} と双模倣であり、`eq`{.Agda} により `w' .fst`{.Agda} とも双模倣である。`~→≡`{.Agda} が `w' .fst`{.Agda} との双模倣を経路 `ix a ≡ w' .fst`{.Agda} に変える。`p`{.Agda} の逆と合成すれば、`w .fst`{.Agda} から `w' .fst`{.Agda} への経路が得られる。
+`a`{.Agda} を `p : ix a ≡ w .fst`{.Agda} をもつ添字とする。このとき `≡→~ p`{.Agda} は `ix a`{.Agda} が `w .fst`{.Agda} と双模倣であることを示す。下の `eq`{.Agda} により真理値 `ix a ~ w .fst`{.Agda} と `ix a ~ w' .fst`{.Agda} は等しいので、`ix a`{.Agda} は `w' .fst`{.Agda} とも双模倣であり、`~→≡`{.Agda} がこれをパス `ix a ≡ w' .fst`{.Agda} に変える。`p`{.Agda} の逆と合成すれば、`w .fst`{.Agda} から `w' .fst`{.Agda} へのパスが得られる。
 <!--/-->
 
 ```agda
@@ -401,11 +425,11 @@ Let `a`{.Agda} be an index with `p : ix a ≡ w .fst`{.Agda}. Then `ix a`{.Agda}
 ```
 
 <!--en-->
-The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal because their codes agree at `a`{.Agda}, by the hypothesis `q`{.Agda} read pointwise with `funExt⁻`{.Agda}, and decoding a code returns the truth value (`decode-code`{.Agda}).
+The two truth values have the same code at `a`{.Agda}: this is the hypothesis `q`{.Agda} read pointwise by `funExt⁻`{.Agda}. Decoding a code returns its truth value (`decode-code`{.Agda}), so the two truth values are equal. Thus members with the same characteristic function are equal.
 <!--zh-->
-真值 `ix a ~ w .fst`{.Agda} 与 `ix a ~ w' .fst`{.Agda} 相等，因为它们的编码在 `a`{.Agda} 处相合：这是用 `funExt⁻`{.Agda} 逐点读取假设 `q`{.Agda} 得到的，而对编码解码得回原来的真值 (`decode-code`{.Agda})。
+这两个真值在 `a`{.Agda} 处有相同的编码：这正是用 `funExt⁻`{.Agda} 逐点读取假设 `q`{.Agda} 的结果。对编码解码得回原来的真值 (`decode-code`{.Agda})，所以两个真值相等。因此特征函数相同的元素相等。
 <!--ja-->
-真理値 `ix a ~ w .fst`{.Agda} と `ix a ~ w' .fst`{.Agda} は等しい。仮定 `q`{.Agda} を `funExt⁻`{.Agda} で各点に読めば二つの符号が `a`{.Agda} で一致し、符号を復号すれば真理値に戻る (`decode-code`{.Agda}) からである。
+二つの真理値は `a`{.Agda} で同じ符号をもつ。これは仮定 `q`{.Agda} を `funExt⁻`{.Agda} で各点に読んだものである。符号を復号するとその真理値に戻る (`decode-code`{.Agda}) ので、二つの真理値は等しい。したがって特性関数が同じ要素は等しい。
 <!--/-->
 
 ```agda
@@ -414,11 +438,17 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Construction** (`Fibₚ`{.Agda}) The fibre of `χ`{.Agda} over a function `c : X → Ω`{.Agda} is a proposition. By `χ-inj`{.Agda}, two points of the fibre have equal members, and `Σ≡Prop`{.Agda} identifies the remaining paths, since `X → Ω`{.Agda} is a set.
+Which functions `X → Ω`{.Agda} are characteristic functions of members? The answer is read off the fibres of `χ`{.Agda}.
+
+**Construction** (`Fibₚ`{.Agda}) For `c : X → Ω`{.Agda}, `Fibₚ c`{.Agda} is the fibre of `χ`{.Agda} over `c`{.Agda}, as a proposition at level `ℓ-suc ℓ`{.Agda}; the subscript ₚ marks this packaging. Two points of the fibre have equal members by `χ-inj`{.Agda}, and their paths to `c`{.Agda} are equal because `X → Ω`{.Agda} is an h-set (`isSetΠ`{.Agda}, `isSetΩ`{.Agda}); `Σ≡Prop`{.Agda} combines the two.
 <!--zh-->
-**构造** (`Fibₚ`{.Agda}) `χ`{.Agda} 在函数 `c : X → Ω`{.Agda} 之上的纤维是命题。由 `χ-inj`{.Agda}，纤维中的两点有相等的元素，而 `Σ≡Prop`{.Agda} 等同其余的路径，因为 `X → Ω`{.Agda} 是集合。
+哪些函数 `X → Ω`{.Agda} 是元素的特征函数？答案可以从 `χ`{.Agda} 的纤维读出。
+
+**构造** (`Fibₚ`{.Agda}) 对 `c : X → Ω`{.Agda}，`Fibₚ c`{.Agda} 是 `χ`{.Agda} 在 `c`{.Agda} 之上的纤维，作为等级 `ℓ-suc ℓ`{.Agda} 上的命题；下标 ₚ 标明这种打包。由 `χ-inj`{.Agda}，纤维中两点的元素相等；由于 `X → Ω`{.Agda} 是 h-集合 (`isSetΠ`{.Agda}、`isSetΩ`{.Agda})，它们到 `c`{.Agda} 的路径也相等；`Σ≡Prop`{.Agda} 把两者合起来。
 <!--ja-->
-**構成** (`Fibₚ`{.Agda}) 関数 `c : X → Ω`{.Agda} 上の `χ`{.Agda} のファイバーは命題である。`χ-inj`{.Agda} により、ファイバーの二点は等しい要素をもち、`X → Ω`{.Agda} が集合なので、残りの経路は `Σ≡Prop`{.Agda} が同一視する。
+どの関数 `X → Ω`{.Agda} が要素の特性関数だろうか。答えは `χ`{.Agda} のファイバーから読み取れる。
+
+**構成** (`Fibₚ`{.Agda}) `c : X → Ω`{.Agda} に対し、`Fibₚ c`{.Agda} は `c`{.Agda} 上の `χ`{.Agda} のファイバーを、レベル `ℓ-suc ℓ`{.Agda} の命題としてまとめたものである。下付き文字 ₚ はこのまとめ方を示す。ファイバーの二点の要素は `χ-inj`{.Agda} により等しく、それらの `c`{.Agda} へのパスは `X → Ω`{.Agda} が h-集合である (`isSetΠ`{.Agda}、`isSetΩ`{.Agda}) ので等しい。`Σ≡Prop`{.Agda} がこの二つを合わせる。
 <!--/-->
 
 ```agda
@@ -428,11 +458,11 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Lemma** (`nullFib`{.Agda}) This proposition is null. The type `Mem v`{.Agda} is a sheaf by `isSheafMem`{.Agda}. The condition `χ w ≡ c`{.Agda} is a null proposition, because `X → Ω`{.Agda} is a sheaf (`isSheafΠ`{.Agda} and `isSheafΩ`{.Agda}) and elements of a sheaf that are equal under an irrefutable hypothesis are equal (`sepSheaf`{.Agda}). So the fibre is a sheaf (`isSheafΣnull`{.Agda}), and a proposition that is a sheaf is null (`isSheaf→null`{.Agda}).
+**Lemma** (`nullFib`{.Agda}) For every `c`{.Agda}, the proposition `Fibₚ c`{.Agda} is null. The fibre is the Σ type, over the sheaf `Mem v`{.Agda} (`isSheafMem`{.Agda}), of the conditions `χ w ≡ c`{.Agda}. Each condition is a null proposition. Indeed `X → Ω`{.Agda} is a sheaf by `isSheafΠ`{.Agda} and `isSheafΩ`{.Agda}, and in a sheaf two elements equal under an irrefutable hypothesis are equal (`sepSheaf`{.Agda}). So the fibre is a sheaf by `isSheafΣnull`{.Agda}, and a proposition that is a sheaf is null (`isSheaf→null`{.Agda}).
 <!--zh-->
-**引理** (`nullFib`{.Agda}) 这个命题是零化的。类型 `Mem v`{.Agda} 由 `isSheafMem`{.Agda} 是[层]{.term-ref #sheaf}。条件 `χ w ≡ c`{.Agda} 是零化命题，因为 `X → Ω`{.Agda} 是[层]{.term-ref #sheaf} (`isSheafΠ`{.Agda} 与 `isSheafΩ`{.Agda})，而[层]{.term-ref #sheaf}的元素若在不可反驳的假设之下相等，则相等 (`sepSheaf`{.Agda})。于是纤维是[层]{.term-ref #sheaf} (`isSheafΣnull`{.Agda})，而作为[层]{.term-ref #sheaf}的命题是零化的 (`isSheaf→null`{.Agda})。
+**引理** (`nullFib`{.Agda}) 对每个 `c`{.Agda}，命题 `Fibₚ c`{.Agda} 是零化的。这个纤维是[层]{.term-ref #sheaf} `Mem v`{.Agda} (`isSheafMem`{.Agda}) 之上条件 `χ w ≡ c`{.Agda} 的 Σ 类型。每个条件都是零化命题：由 `isSheafΠ`{.Agda} 与 `isSheafΩ`{.Agda}，`X → Ω`{.Agda} 是[层]{.term-ref #sheaf}，而在[层]{.term-ref #sheaf}中，在不可反驳的假设之下相等的两个元素就相等 (`sepSheaf`{.Agda})。于是由 `isSheafΣnull`{.Agda}，纤维是[层]{.term-ref #sheaf}，而作为[层]{.term-ref #sheaf}的命题是零化的 (`isSheaf→null`{.Agda})。
 <!--ja-->
-**補題** (`nullFib`{.Agda}) この命題は零化的である。型 `Mem v`{.Agda} は `isSheafMem`{.Agda} により層である。条件 `χ w ≡ c`{.Agda} は零化命題である。`X → Ω`{.Agda} が層 (`isSheafΠ`{.Agda} と `isSheafΩ`{.Agda}) であり、層の元は反論不能な仮定のもとで等しければ等しい (`sepSheaf`{.Agda}) からである。したがってファイバーは層 (`isSheafΣnull`{.Agda}) であり、層である命題は零化的である (`isSheaf→null`{.Agda})。
+**補題** (`nullFib`{.Agda}) どの `c`{.Agda} についても、命題 `Fibₚ c`{.Agda} は零化的である。このファイバーは、層 `Mem v`{.Agda} (`isSheafMem`{.Agda}) の上の条件 `χ w ≡ c`{.Agda} の Σ 型である。各条件は零化命題である。`X → Ω`{.Agda} は `isSheafΠ`{.Agda} と `isSheafΩ`{.Agda} により層であり、層では反論不能な仮定のもとで等しい二つの元は等しい (`sepSheaf`{.Agda}) からである。したがってファイバーは `isSheafΣnull`{.Agda} により層であり、層である命題は零化的である (`isSheaf→null`{.Agda})。
 <!--/-->
 
 ```agda
@@ -443,11 +473,17 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Construction** (`Hit`{.Agda}) The fibre lives one level too high. We compare it with a type at level `ℓ`{.Agda}: the indices whose element has the code `c`{.Agda}. It need not be a proposition, since several indices may name the same element, but its double negation is one, and that is what the comparison uses.
+The fibre lies at level `ℓ-suc ℓ`{.Agda}, as `Mem v`{.Agda} does. We compare it with a type at level `ℓ`{.Agda} built from the indices alone.
+
+**Construction** (`Hit`{.Agda}) For `c : X → Ω`{.Agda}, `Hit c`{.Agda} is the type of indices `a`{.Agda} whose member `(ix a , ∣ a , refl ∣♯)`{.Agda} has the characteristic function `c`{.Agda}; we say that such an index hits `c`{.Agda}. Several indices may name the same member, so `Hit c`{.Agda} need not be a proposition. The comparison uses the proposition `isIrrefutable (Hit c)`{.Agda}, which says that `Hit c`{.Agda} cannot be refuted.
 <!--zh-->
-**构造** (`Hit`{.Agda}) 纤维位于高一个等级。我们把它与等级 `ℓ`{.Agda} 上的一个类型比较：其元素是所命名元素的编码为 `c`{.Agda} 的指标。它未必是命题，因为几个指标可能命名同一个元素，但它的双重否定是命题，比较用的正是这个双重否定。
+纤维与 `Mem v`{.Agda} 一样位于等级 `ℓ-suc ℓ`{.Agda}。我们把它与一个只由指标构成、位于等级 `ℓ`{.Agda} 的类型比较。
+
+**构造** (`Hit`{.Agda}) 对 `c : X → Ω`{.Agda}，`Hit c`{.Agda} 是这样的指标 `a`{.Agda} 所成的类型：它命名的元素 `(ix a , ∣ a , refl ∣♯)`{.Agda} 的特征函数是 `c`{.Agda}；我们说这样的指标命中 `c`{.Agda}。几个指标可能命名同一个元素，所以 `Hit c`{.Agda} 未必是命题。比较用的是命题 `isIrrefutable (Hit c)`{.Agda}，它说 `Hit c`{.Agda} 不可反驳。
 <!--ja-->
-**構成** (`Hit`{.Agda}) ファイバーは一つ高いレベルにある。これをレベル `ℓ`{.Agda} の型と比べる。その元は、名指す要素の符号が `c`{.Agda} であるような添字である。いくつかの添字が同じ要素を名指しうるので命題とは限らないが、その二重否定は命題であり、比較に使うのはこの二重否定である。
+ファイバーは、`Mem v`{.Agda} と同じくレベル `ℓ-suc ℓ`{.Agda} にある。これを、添字だけから作るレベル `ℓ`{.Agda} の型と比べる。
+
+**構成** (`Hit`{.Agda}) `c : X → Ω`{.Agda} に対し、`Hit c`{.Agda} は、名指す要素 `(ix a , ∣ a , refl ∣♯)`{.Agda} の特性関数が `c`{.Agda} であるような添字 `a`{.Agda} の型である。このような添字は `c`{.Agda} に命中するという。いくつかの添字が同じ要素を名指しうるので、`Hit c`{.Agda} は命題とは限らない。比較に使うのは、`Hit c`{.Agda} が反論不能であることを述べる命題 `isIrrefutable (Hit c)`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -456,11 +492,11 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Lemma** (`Fib→`{.Agda}) If `c`{.Agda} is the code of a member `w`{.Agda}, then `Hit c`{.Agda} cannot be refuted. Let `k`{.Agda} refute `Hit c`{.Agda}. The membership of `w`{.Agda} is a sheaf existential of an index, and `absurd♯`{.Agda} refutes it by showing that every index `u`{.Agda} yields a hit: its element equals `w .fst`{.Agda}, so its code is `c`{.Agda}.
+**Lemma** (`Fib→`{.Agda}) If `c`{.Agda} is the characteristic function of a member `w`{.Agda}, then `Hit c`{.Agda} is irrefutable. Let `k`{.Agda} refute `Hit c`{.Agda}; the goal is an element of `⊥₀`{.Agda}. The membership `w .snd`{.Agda} is a sheaf existential of an index `u`{.Agda} with `ix (u .fst) ≡ w .fst`{.Agda}, and `absurd♯`{.Agda} refutes it once every such index is refuted. Each one hits `c`{.Agda}: applying the characteristic function to the path `u .snd`{.Agda} identifies the code of its member with `χ w`{.Agda}, which is `c`{.Agda} by `q`{.Agda}. So `k`{.Agda} refutes it.
 <!--zh-->
-**引理** (`Fib→`{.Agda}) 若 `c`{.Agda} 是元素 `w`{.Agda} 的编码，则 `Hit c`{.Agda} 无法被反驳。设 `k`{.Agda} 驳斥 `Hit c`{.Agda}。`w`{.Agda} 的成员关系是一个指标的层化存在量化，而 `absurd♯`{.Agda} 通过说明每个指标 `u`{.Agda} 都给出一次命中来驳斥它：该指标的元素等于 `w .fst`{.Agda}，所以其编码是 `c`{.Agda}。
+**引理** (`Fib→`{.Agda}) 若 `c`{.Agda} 是元素 `w`{.Agda} 的特征函数，则 `Hit c`{.Agda} 不可反驳。设 `k`{.Agda} 反驳 `Hit c`{.Agda}；目标是 `⊥₀`{.Agda} 的元素。成员关系证明 `w .snd`{.Agda} 是满足 `ix (u .fst) ≡ w .fst`{.Agda} 的指标 `u`{.Agda} 的层化存在量化，只要每个这样的指标都被反驳，`absurd♯`{.Agda} 就反驳它。每个这样的指标都命中 `c`{.Agda}：对路径 `u .snd`{.Agda} 作用特征函数，就把它所命名元素的编码等同于 `χ w`{.Agda}，而由 `q`{.Agda}，这就是 `c`{.Agda}。所以 `k`{.Agda} 反驳了它。
 <!--ja-->
-**補題** (`Fib→`{.Agda}) `c`{.Agda} が要素 `w`{.Agda} の符号なら、`Hit c`{.Agda} は反駁できない。`k`{.Agda} が `Hit c`{.Agda} を反証するとする。`w`{.Agda} の帰属は添字の層化存在量化であり、`absurd♯`{.Agda} は、どの添字 `u`{.Agda} も命中を与えることを示してそれを反証する。その添字の要素は `w .fst`{.Agda} に等しく、したがってその符号は `c`{.Agda} である。
+**補題** (`Fib→`{.Agda}) `c`{.Agda} が要素 `w`{.Agda} の特性関数なら、`Hit c`{.Agda} は反論不能である。`k`{.Agda} が `Hit c`{.Agda} を反証するとする。ゴールは `⊥₀`{.Agda} の元である。帰属の証明 `w .snd`{.Agda} は `ix (u .fst) ≡ w .fst`{.Agda} を満たす添字 `u`{.Agda} の層化存在量化であり、そのような添字がどれも反証されれば `absurd♯`{.Agda} がそれを反証する。そのような添字はどれも `c`{.Agda} に命中する。パス `u .snd`{.Agda} に特性関数を作用させると、その添字が名指す要素の符号は `χ w`{.Agda} と同一視され、これは `q`{.Agda} により `c`{.Agda} である。したがって `k`{.Agda} がそれを反証する。
 <!--/-->
 
 ```agda
@@ -470,11 +506,11 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Lemma** (`Fib←`{.Agda}) Conversely, if `Hit c`{.Agda} cannot be refuted then the fibre is inhabited. The type `Hit c`{.Agda} lies at level `ℓ`{.Agda}, the level of the tests, so `¬¬→∥∥♯₀`{.Agda} turns the hypothesis into a sheaf existential. The fibre is null by `nullFib`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential into it: an index with the right code gives the member it names.
+**Lemma** (`Fib←`{.Agda}) Conversely, if `Hit c`{.Agda} is irrefutable, then the fibre over `c`{.Agda} is inhabited. The type `Hit c`{.Agda} lies at level `ℓ`{.Agda}, the level of the irrefutable propositions that test nullness here, so `¬¬→∥∥♯₀`{.Agda} turns the hypothesis into a sheaf existential. The fibre is null by `nullFib`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential into it, and it remains to treat an actual index `u`{.Agda} that hits `c`{.Agda}. That index names the member `(ix (u .fst) , ∣ u .fst , refl ∣♯)`{.Agda}, whose characteristic function is `c`{.Agda} by `u .snd`{.Agda}.
 <!--zh-->
-**引理** (`Fib←`{.Agda}) 反过来，若 `Hit c`{.Agda} 无法被反驳，则纤维有居留元。类型 `Hit c`{.Agda} 位于检验所在的等级 `ℓ`{.Agda}，所以 `¬¬→∥∥♯₀`{.Agda} 把假设变成层化存在量化。由 `nullFib`{.Agda} 纤维是零化的，所以 `rec♯`{.Agda} 把层化存在量化消去到纤维中：编码恰为 `c`{.Agda} 的指标给出它所命名的元素。
+**引理** (`Fib←`{.Agda}) 反过来，若 `Hit c`{.Agda} 不可反驳，则 `c`{.Agda} 之上的纤维有元素。类型 `Hit c`{.Agda} 位于等级 `ℓ`{.Agda}，即这里检验零化性的不可反驳命题所在的等级，所以 `¬¬→∥∥♯₀`{.Agda} 把假设变成层化存在量化。由 `nullFib`{.Agda} 纤维是零化的，所以 `rec♯`{.Agda} 把层化存在量化消去到纤维中，接下来只需处理一个命中 `c`{.Agda} 的实际指标 `u`{.Agda}。这个指标命名元素 `(ix (u .fst) , ∣ u .fst , refl ∣♯)`{.Agda}，由 `u .snd`{.Agda}，它的特征函数是 `c`{.Agda}。
 <!--ja-->
-**補題** (`Fib←`{.Agda}) 逆に、`Hit c`{.Agda} が反駁できないならファイバーは住人をもつ。型 `Hit c`{.Agda} は検査のレベル `ℓ`{.Agda} にあるので、`¬¬→∥∥♯₀`{.Agda} が仮定を層化存在量化に変える。ファイバーは `nullFib`{.Agda} により零化的なので、`rec♯`{.Agda} が層化存在量化をファイバーへ除去する。適切な符号をもつ添字が、それが名指す要素を与える。
+**補題** (`Fib←`{.Agda}) 逆に、`Hit c`{.Agda} が反論不能なら、`c`{.Agda} 上のファイバーは元をもつ。型 `Hit c`{.Agda} はレベル `ℓ`{.Agda}、すなわちここで零化性を検査する反論不能な命題のレベルにあるので、`¬¬→∥∥♯₀`{.Agda} が仮定を層化存在量化に変える。ファイバーは `nullFib`{.Agda} により零化的なので、`rec♯`{.Agda} が層化存在量化をファイバーへ除去し、残るのは `c`{.Agda} に命中する実際の添字 `u`{.Agda} を扱うことである。その添字は要素 `(ix (u .fst) , ∣ u .fst , refl ∣♯)`{.Agda} を名指し、その特性関数は `u .snd`{.Agda} により `c`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -484,11 +520,11 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Lemma** (`Fib≃`{.Agda}) The fibre and the double negation of `Hit c`{.Agda} are both propositions and imply each other, so they are equivalent.
+**Lemma** (`Fib≃`{.Agda}) For every `c`{.Agda}, the fibre over `c`{.Agda} is equivalent to `isIrrefutable (Hit c)`{.Agda}: both are propositions, and `Fib→`{.Agda} and `Fib←`{.Agda} are the two implications (`propBiimpl→Equiv`{.Agda}).
 <!--zh-->
-**引理** (`Fib≃`{.Agda}) 纤维与 `Hit c`{.Agda} 的双重否定都是命题，且互相蕴涵，所以它们等价。
+**引理** (`Fib≃`{.Agda}) 对每个 `c`{.Agda}，`c`{.Agda} 之上的纤维等价于 `isIrrefutable (Hit c)`{.Agda}：两者都是命题，而 `Fib→`{.Agda} 与 `Fib←`{.Agda} 是两个方向的蕴涵 (`propBiimpl→Equiv`{.Agda})。
 <!--ja-->
-**補題** (`Fib≃`{.Agda}) ファイバーと `Hit c`{.Agda} の二重否定はどちらも命題であり、互いに含意するので同値である。
+**補題** (`Fib≃`{.Agda}) どの `c`{.Agda} についても、`c`{.Agda} 上のファイバーは `isIrrefutable (Hit c)`{.Agda} と同値である。どちらも命題であり、`Fib→`{.Agda} と `Fib←`{.Agda} が二つの含意である (`propBiimpl→Equiv`{.Agda})。
 <!--/-->
 
 ```agda
@@ -497,11 +533,75 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 ```
 
 <!--en-->
-**Theorem** (`settSmall`{.Agda}) The type of members of a presented set is essentially small. A member is determined by its code, and the codes that occur are those `c`{.Agda} for which `Hit c`{.Agda} cannot be refuted. This type of pairs lives at level `ℓ`{.Agda}, since `X → Ω`{.Agda} and the double negation of a type at level `ℓ`{.Agda} do. The equivalence composes `Fib≃`{.Agda} on each fibre with `totalEquiv χ`{.Agda}, which identifies the total space of the fibres of `χ`{.Agda} with its domain.
+In the figure, the three boxes are the index type $X$, the type $\mathsf{Mem}\,v$ of members and the type $X \to \Omega$ of characteristic functions, with their universe levels below. Write $\iota$ for the map that sends an index `a`{.Agda} to the member `(ix a , ∣ a , refl ∣♯)`{.Agda} that it names. The indices $a_1$ and $a_2$ name the same member $w_1$, and the dashed outline groups them as the indices that hit $c_1 = \chi\,w_1$. No member has the characteristic function $c_3$, and no index hits it. The figure draws every member as the value of an index. In general a member is the value of an index only in the sense of the sheaf existential. This is why `Fib≃`{.Agda} uses the irrefutability of `Hit c`{.Agda} and not `Hit c`{.Agda} itself.
 <!--zh-->
-**定理** (`settSmall`{.Agda}) 呈现集合的元素类型本质上是小的。元素由它的编码决定，而出现的编码恰是使 `Hit c`{.Agda} 无法被反驳的那些 `c`{.Agda}。这个序对的类型位于等级 `ℓ`{.Agda}，因为 `X → Ω`{.Agda} 以及等级 `ℓ`{.Agda} 上类型的双重否定都在该等级。所需的等价把各纤维上的 `Fib≃`{.Agda} 与 `totalEquiv χ`{.Agda} 复合，后者把 `χ`{.Agda} 的各纤维的全空间与它的定义域等同。
+图中的三个框依次是指标类型 $X$、元素类型 $\mathsf{Mem}\,v$ 与特征函数的类型 $X \to \Omega$，框下标出它们的宇宙等级。把指标 `a`{.Agda} 送到它所命名的元素 `(ix a , ∣ a , refl ∣♯)`{.Agda} 的映射记作 $\iota$。指标 $a_1$ 与 $a_2$ 命名同一个元素 $w_1$，虚线框把它们圈在一起，它们正是命中 $c_1 = \chi\,w_1$ 的指标。没有元素以 $c_3$ 为特征函数，也没有指标命中它。图中把每个元素都画成某个指标的取值；一般而言，元素只在层化存在量化的意义下是指标的取值，这就是 `Fib≃`{.Agda} 用 `Hit c`{.Agda} 的不可反驳性、而不用 `Hit c`{.Agda} 本身的原因。
 <!--ja-->
-**定理** (`settSmall`{.Agda}) 提示された集合の要素の型は本質的に小さい。要素はその符号で決まり、現れる符号は `Hit c`{.Agda} が反駁できないような `c`{.Agda} である。この対の型はレベル `ℓ`{.Agda} にある。`X → Ω`{.Agda} と、レベル `ℓ`{.Agda} の型の二重否定がそのレベルにあるからである。同値は、各ファイバーでの `Fib≃`{.Agda} と `totalEquiv χ`{.Agda} を合成して得られ、`totalEquiv χ`{.Agda} は `χ`{.Agda} のファイバー全体の全空間をその定義域と同一視する。
+図中の三つの枠は、添字の型 $X$、要素の型 $\mathsf{Mem}\,v$、特性関数の型 $X \to \Omega$ であり、その下に宇宙レベルを記す。添字 `a`{.Agda} をそれが名指す要素 `(ix a , ∣ a , refl ∣♯)`{.Agda} に送る写像を $\iota$ と書く。添字 $a_1$ と $a_2$ は同じ要素 $w_1$ を名指し、破線の枠はそれらを $c_1 = \chi\,w_1$ に命中する添字としてまとめる。特性関数が $c_3$ である要素はなく、$c_3$ に命中する添字もない。図ではどの要素もある添字の値として描いている。一般には要素は層化存在量化の意味でしか添字の値でなく、そのため `Fib≃`{.Agda} は `Hit c`{.Agda} そのものではなく、その反論不能性を用いる。
+<!--/-->
+
+<figure class="book-diagram path-figure" id="fig-presented-members" aria-describedby="fig-presented-members-caption">
+<div class="diagram-framed">
+<div class="path-stage" style="aspect-ratio:480/300">
+<svg viewBox="0 0 480 300" aria-hidden="true" focusable="false">
+<rect class="diagram-space-shape" x="10" y="50" width="120" height="210"/>
+<rect class="diagram-space-shape" x="180" y="50" width="120" height="210"/>
+<rect class="diagram-space-shape" x="350" y="50" width="120" height="210"/>
+<path class="diagram-guide" d="M28 72 H106 V168 H28 Z"/>
+<path class="diagram-map-line" d="M90.9 96 L234.1 119"/>
+<path class="diagram-map-tip" d="M226.5 121.9 L234.1 119 L227.8 114"/>
+<path class="diagram-map-line" d="M90.9 144 L234.1 121"/>
+<path class="diagram-map-tip" d="M227.8 126 L234.1 121 L226.5 118.1"/>
+<path class="diagram-map-line" d="M91 215 L234 215"/>
+<path class="diagram-map-tip" d="M227 219 L234 215 L227 211"/>
+<path class="diagram-map-line" d="M246 120 L389 120"/>
+<path class="diagram-map-tip" d="M382 124 L389 120 L382 116"/>
+<path class="diagram-map-line" d="M246 215 L389 215"/>
+<path class="diagram-map-tip" d="M382 219 L389 215 L382 211"/>
+<circle class="diagram-point" cx="85" cy="95" r="4"/>
+<circle class="diagram-point" cx="85" cy="145" r="4"/>
+<circle class="diagram-point" cx="85" cy="215" r="4"/>
+<circle class="diagram-point" cx="240" cy="120" r="4"/>
+<circle class="diagram-point" cx="240" cy="215" r="4"/>
+<circle class="diagram-point" cx="395" cy="120" r="4"/>
+<circle class="diagram-point" cx="395" cy="215" r="4"/>
+<circle class="diagram-point" cx="395" cy="78" r="4"/>
+</svg>
+<span class="path-label" style="left:14.58%;top:10%">$X$</span>
+<span class="path-label" style="left:50%;top:10%">$\mathsf{Mem}\,v$</span>
+<span class="path-label" style="left:85.42%;top:10%">$X \to \Omega$</span>
+<span class="path-label" style="left:14.58%;top:94%">$\ell$</span>
+<span class="path-label" style="left:50%;top:94%">$\ell+1$</span>
+<span class="path-label" style="left:85.42%;top:94%">$\ell$</span>
+<span class="path-label" style="left:11.67%;top:31.67%">$a_1$</span>
+<span class="path-label" style="left:11.67%;top:48.33%">$a_2$</span>
+<span class="path-label" style="left:11.67%;top:71.67%">$a_3$</span>
+<span class="path-label" style="left:50%;top:48%">$w_1$</span>
+<span class="path-label" style="left:50%;top:79.67%">$w_2$</span>
+<span class="path-label" style="left:88.54%;top:26%">$c_3$</span>
+<span class="path-label" style="left:88.54%;top:40%">$c_1$</span>
+<span class="path-label" style="left:88.54%;top:71.67%">$c_2$</span>
+<span class="path-label" style="left:32.29%;top:28.67%">$\iota$</span>
+<span class="path-label" style="left:66.25%;top:34%">$\chi$</span>
+</div>
+</div>
+<figcaption id="fig-presented-members-caption">
+<!--en-->
+Distinct members have distinct characteristic functions, and a function $c$ is the characteristic function of a member exactly when $\mathsf{Hit}\,c$ cannot be refuted
+<!--zh-->
+不同的元素有不同的特征函数；函数 $c$ 是某个元素的特征函数，当且仅当 $\mathsf{Hit}\,c$ 不可反驳
+<!--ja-->
+異なる要素は異なる特性関数をもち、関数 $c$ がある要素の特性関数であるのは $\mathsf{Hit}\,c$ が反論不能であるときに限る
+<!--/-->
+</figcaption>
+</figure>
+
+<!--en-->
+**Theorem** (`settSmall`{.Agda}) The type of members of `v`{.Agda} is essentially small. The small type is `Σ[ c ∶ (X → Ω) ] isIrrefutable (Hit c)`{.Agda}, the characteristic functions that cannot be refuted to be hit. It lies at level `ℓ`{.Agda} because `X → Ω`{.Agda} and every `isIrrefutable (Hit c)`{.Agda} do. The equivalence first replaces each `isIrrefutable (Hit c)`{.Agda} by the fibre over `c`{.Agda}, using `Fib≃`{.Agda} inside the Σ type (`Σ-cong-equiv-snd`{.Agda}). It then collects the fibres of `χ`{.Agda} into its domain `Mem v`{.Agda} (`totalEquiv χ`{.Agda}).
+<!--zh-->
+**定理** (`settSmall`{.Agda}) `v`{.Agda} 的元素类型本质上是小的。小类型是 `Σ[ c ∶ (X → Ω) ] isIrrefutable (Hit c)`{.Agda}，即被命中这件事不可反驳的那些特征函数。由于 `X → Ω`{.Agda} 与每个 `isIrrefutable (Hit c)`{.Agda} 都在等级 `ℓ`{.Agda}，它也在等级 `ℓ`{.Agda}。所需的等价先借助 `Σ-cong-equiv-snd`{.Agda} 在 Σ 类型内部使用 `Fib≃`{.Agda}，把每个 `isIrrefutable (Hit c)`{.Agda} 换成 `c`{.Agda} 之上的纤维；再把 `χ`{.Agda} 的各纤维汇集成它的定义域 `Mem v`{.Agda} (`totalEquiv χ`{.Agda})。
+<!--ja-->
+**定理** (`settSmall`{.Agda}) `v`{.Agda} の要素の型は本質的に小さい。小さな型は `Σ[ c ∶ (X → Ω) ] isIrrefutable (Hit c)`{.Agda}、すなわち命中されることが反論不能な特性関数である。`X → Ω`{.Agda} とどの `isIrrefutable (Hit c)`{.Agda} もレベル `ℓ`{.Agda} にあるので、これもレベル `ℓ`{.Agda} にある。同値は、まず `Σ-cong-equiv-snd`{.Agda} により Σ 型の内側で `Fib≃`{.Agda} を使い、各 `isIrrefutable (Hit c)`{.Agda} を `c`{.Agda} 上のファイバーに置き換える。次に `χ`{.Agda} のファイバーをその定義域 `Mem v`{.Agda} にまとめる (`totalEquiv χ`{.Agda})。
 <!--/-->
 
 ```agda
@@ -514,25 +614,43 @@ The truth values `ix a ~ w .fst`{.Agda} and `ix a ~ w' .fst`{.Agda} are equal be
 </details>
 
 <!--en-->
-## The canonical presentation
+## Every set has a small type of members
 
-The two cases are now in place: `settSmall`{.Agda} for a set given by `sett`{.Agda}, and `glueSmall`{.Agda} for a glued set. Every set is one of these up to the path constructors, which an eliminator into propositions does not have to treat. Being essentially small is a proposition, so such an eliminator applies.
+The two cases now combine. From a case for presented sets and a case for glued sets, the eliminator `elimProp`{.Agda} of `V♯`{.Agda} proves a family of propositions for every set. The path constructors need no case, because the family is propositional. Being essentially small is a proposition (`isPropIsEssSmall`{.Agda}). The table compares the two cases.
+
+| set | small type of members | induction hypothesis | assumption |
+|---|---|---|---|
+| `sett X ix`{.Agda} | characteristic functions hit irrefutably | not used | `Ω♯r`{.Agda} |
+| `glue P d h`{.Agda} | families of small types of the parts | used | none |
+: The two cases of `small`{.Agda}
 <!--zh-->
-## 典范的呈现
+## 每个集合的元素类型都是小的
 
-两种情形现在都已就位：以 `sett`{.Agda} 给出的集合有 `settSmall`{.Agda}，粘合集合有 `glueSmall`{.Agda}。除路径构造子外，每个集合都属于这两种之一，而取值于命题的消去子不必处理路径构造子。本质上是小的这一性质是命题，所以这样的消去子适用。
+现在把两种情形合起来。`V♯`{.Agda} 的消去子 `elimProp`{.Agda} 由呈现集合的情形与粘合集合的情形，对每个集合证明一族命题；由于这一族取值于命题，路径构造子不需要单独的情形。本质上是小的这一性质是命题 (`isPropIsEssSmall`{.Agda})。下表比较这两种情形。
+
+| 集合 | 小的元素类型 | 归纳假设 | 假设 |
+|---|---|---|---|
+| `sett X ix`{.Agda} | 被命中不可反驳的特征函数 | 不用 | `Ω♯r`{.Agda} |
+| `glue P d h`{.Agda} | 各部分小类型所成的族 | 用到 | 无 |
+: `small`{.Agda} 的两种情形
 <!--ja-->
-## 正準な提示
+## すべての集合の要素の型は小さい
 
-二つの場合がこれで揃った。`sett`{.Agda} で与えられる集合には `settSmall`{.Agda}、貼り合わせた集合には `glueSmall`{.Agda} がある。経路の構成子を除けば、すべての集合はこのどちらかであり、命題への除去子は経路の構成子を扱わなくてよい。本質的に小さいことは命題なので、そのような除去子が使える。
+ここで二つの場合をまとめる。`V♯`{.Agda} の除去子 `elimProp`{.Agda} は、提示された集合の場合と貼り合わせた集合の場合から、命題の族をすべての集合について証明する。族が命題に値をとるので、パスの構成子には場合が要らない。本質的に小さいことは命題である (`isPropIsEssSmall`{.Agda})。表は二つの場合を比べる。
+
+| 集合 | 要素の小さな型 | 帰納法の仮定 | 仮定 |
+|---|---|---|---|
+| `sett X ix`{.Agda} | 命中されることが反論不能な特性関数 | 使わない | `Ω♯r`{.Agda} |
+| `glue P d h`{.Agda} | 各部分の小さな型の族 | 使う | なし |
+: `small`{.Agda} の二つの場合
 <!--/-->
 
 <!--en-->
-**Theorem** (`small`{.Agda}) Every set has an essentially small type of members. The proof uses the eliminator `elimProp`{.Agda} of `V♯`{.Agda} into propositions, whose proposition hypothesis is `isPropIsEssSmall`{.Agda}. The case of `sett X ix`{.Agda} is `settSmall`{.Agda}, and the case of `glue P d h`{.Agda}, with induction hypothesis `ih`{.Agda}, is `glueSmall`{.Agda}.
+**Theorem** (`small`{.Agda}) For every set `v`{.Agda}, the type `Mem v`{.Agda} is essentially small. The case of `sett X ix`{.Agda} is `settSmall X ix`{.Agda}, which ignores the induction hypothesis, and the case of `glue P d h`{.Agda} is `glueSmall`{.Agda} applied to the induction hypothesis `ih`{.Agda}.
 <!--zh-->
-**定理** (`small`{.Agda}) 每个集合的元素类型都本质上是小的。证明用 `V♯`{.Agda} 的取值于命题的消去子 `elimProp`{.Agda}，其命题性假设是 `isPropIsEssSmall`{.Agda}。`sett X ix`{.Agda} 的情形是 `settSmall`{.Agda}；`glue P d h`{.Agda} 的情形带归纳假设 `ih`{.Agda}，是 `glueSmall`{.Agda}。
+**定理** (`small`{.Agda}) 对每个集合 `v`{.Agda}，类型 `Mem v`{.Agda} 本质上是小的。`sett X ix`{.Agda} 的情形是 `settSmall X ix`{.Agda}，它不用归纳假设；`glue P d h`{.Agda} 的情形是把 `glueSmall`{.Agda} 作用于归纳假设 `ih`{.Agda}。
 <!--ja-->
-**定理** (`small`{.Agda}) すべての集合の要素の型は本質的に小さい。証明は `V♯`{.Agda} の命題への除去子 `elimProp`{.Agda} を使い、その命題性の仮定は `isPropIsEssSmall`{.Agda} である。`sett X ix`{.Agda} の場合は `settSmall`{.Agda} であり、`glue P d h`{.Agda} の場合は、帰納法の仮定 `ih`{.Agda} とともに `glueSmall`{.Agda} である。
+**定理** (`small`{.Agda}) すべての集合 `v`{.Agda} について、型 `Mem v`{.Agda} は本質的に小さい。`sett X ix`{.Agda} の場合は帰納法の仮定を使わない `settSmall X ix`{.Agda} であり、`glue P d h`{.Agda} の場合は帰納法の仮定 `ih`{.Agda} に `glueSmall`{.Agda} を適用したものである。
 <!--/-->
 
 ```agda
@@ -542,11 +660,23 @@ small = elimProp (λ v → isPropIsEssSmall (Mem v)) (λ X ix _ → settSmall X 
 ```
 
 <!--en-->
-**Definition** (`_∈ₛ_`{.Agda}) Membership itself is small with no assumption: `∈-small a b`{.Agda} is a small copy of the underlying proposition of `a ∈ b`{.Agda}. We write `a ∈ₛ b`{.Agda} for the small proposition, the first component of `∈-small a b`{.Agda}.
+## The canonical presentation
+
+The theorem gives each set a small type of members, and the preceding chapter gave each membership a small copy (`∈-small`{.Agda}). This section names both small forms and embeds the small type of members into the hierarchy. It then proves the laws by which the indices name the members of a set.
+
+**Definition** (`_∈ₛ_`{.Agda}) For sets `a`{.Agda} and `b`{.Agda}, we write `a ∈ₛ b`{.Agda} for the small copy of the membership proposition given by `∈-small a b`{.Agda}, a proposition at level `ℓ`{.Agda}. The subscript ₛ reads *small*. No assumption is involved.
 <!--zh-->
-**定义** (`_∈ₛ_`{.Agda}) 成员关系本身无需假设就是小的：`∈-small a b`{.Agda} 是 `a ∈ b`{.Agda} 的[底层]{.gloss}命题的一个小副本。我们把这个小命题，即 `∈-small a b`{.Agda} 的第一分量，记作 `a ∈ₛ b`{.Agda}。
+## 典范呈现
+
+上面的定理给每个集合一个小的元素类型，上一章则给每个成员关系一个小副本 (`∈-small`{.Agda})。本节为这两种小形式命名，把小的元素类型嵌入累积层级，并证明它的指标如何命名集合的元素。
+
+**定义** (`_∈ₛ_`{.Agda}) 给定集合 `a`{.Agda} 与 `b`{.Agda}，我们把 `∈-small a b`{.Agda} 给出的成员关系命题的小副本记作 `a ∈ₛ b`{.Agda}，它是等级 `ℓ`{.Agda} 上的命题。下标 ₛ 读作*小*。这里不涉及任何假设。
 <!--ja-->
-**定義** (`_∈ₛ_`{.Agda}) 帰属そのものは仮定なしに小さい。`∈-small a b`{.Agda} は `a ∈ b`{.Agda} の基礎となる命題の小さな複製である。この小さな命題、すなわち `∈-small a b`{.Agda} の第一成分を `a ∈ₛ b`{.Agda} と書く。
+## 正準な提示
+
+上の定理はどの集合にも要素の小さな型を与え、前章はどの帰属にも小さな複製を与えた (`∈-small`{.Agda})。本節では、この二つの小さな形に名前を付け、要素の小さな型を累積階層に埋め込み、その添字が集合の要素を名指す法則を示す。
+
+**定義** (`_∈ₛ_`{.Agda}) 集合 `a`{.Agda} と `b`{.Agda} に対し、`∈-small a b`{.Agda} が与える帰属の命題の小さな複製を `a ∈ₛ b`{.Agda} と書く。これはレベル `ℓ`{.Agda} の命題である。下付き文字 ₛ は*小さい*と読む。仮定は何も関わらない。
 <!--/-->
 
 ```agda
@@ -556,11 +686,11 @@ a ∈ₛ b = ∈-small a b .fst
 ```
 
 <!--en-->
-**Fact** (`∈∈ₛ`{.Agda}) Membership and its small form imply each other. The two implications are the two directions of the equivalence in `∈-small a b`{.Agda}.
+**Fact** (`∈∈ₛ`{.Agda}) Membership and its small copy imply each other: the two maps are the two directions of the equivalence in `∈-small a b`{.Agda}.
 <!--zh-->
-**事实** (`∈∈ₛ`{.Agda}) 成员关系与它的小形式互相蕴涵。这两个蕴涵是 `∈-small a b`{.Agda} 中那个等价的两个方向。
+**事实** (`∈∈ₛ`{.Agda}) 成员关系与它的小副本互相蕴涵：两个映射就是 `∈-small a b`{.Agda} 中那个等价的两个方向。
 <!--ja-->
-**事実** (`∈∈ₛ`{.Agda}) 帰属とその小さな形は互いに含意する。二つの含意は、`∈-small a b`{.Agda} の同値の二つの向きである。
+**事実** (`∈∈ₛ`{.Agda}) 帰属とその小さな複製は互いに含意する。二つの写像は `∈-small a b`{.Agda} の同値の二つの向きである。
 <!--/-->
 
 ```agda
@@ -569,11 +699,11 @@ a ∈ₛ b = ∈-small a b .fst
 ```
 
 <!--en-->
-**Definition** (`⟪_⟫`{.Agda}) The canonical presentation of a set `v`{.Agda} is the small type `⟪ v ⟫`{.Agda} given by `small v`{.Agda}. It is declared `opaque`{.Agda}, so that consumers see only the equivalence below and do not unfold the choice.
+**Definition** (`⟪_⟫`{.Agda}) For a set `v`{.Agda}, the small type `⟪ v ⟫`{.Agda} is the first component of `small v`{.Agda}; we call its elements the indices of `v`{.Agda}. With the map `⟪_⟫↪`{.Agda} below, it is the **canonical presentation** of `v`{.Agda}. The definition is sealed with `opaque`{.Agda}, so outside this block only the equivalence `⟪_⟫≃`{.Agda} below says what `⟪ v ⟫`{.Agda} is.
 <!--zh-->
-**定义** (`⟪_⟫`{.Agda}) 集合 `v`{.Agda} 的典范呈现是由 `small v`{.Agda} 给出的小类型 `⟪ v ⟫`{.Agda}。它声明为 `opaque`{.Agda}，使使用者只见到下面的等价，而不展开那个选择。
+**定义** (`⟪_⟫`{.Agda}) 给定集合 `v`{.Agda}，小类型 `⟪ v ⟫`{.Agda} 是 `small v`{.Agda} 的第一分量；我们把它的元素称为 `v`{.Agda} 的指标。连同下面的映射 `⟪_⟫↪`{.Agda}，它就是 `v`{.Agda} 的**典范呈现**。这个定义用 `opaque`{.Agda} 封住，所以在这一块之外，只有下面的等价 `⟪_⟫≃`{.Agda} 说明 `⟪ v ⟫`{.Agda} 是什么。
 <!--ja-->
-**定義** (`⟪_⟫`{.Agda}) 集合 `v`{.Agda} の正準な提示は、`small v`{.Agda} が与える小さな型 `⟪ v ⟫`{.Agda} である。これは `opaque`{.Agda} と宣言されているので、使用者は次の同値だけを見て、その選択を展開しない。
+**定義** (`⟪_⟫`{.Agda}) 集合 `v`{.Agda} に対し、小さな型 `⟪ v ⟫`{.Agda} は `small v`{.Agda} の第一成分である。その元を `v`{.Agda} の添字と呼ぶ。下の写像 `⟪_⟫↪`{.Agda} と合わせたものが、`v`{.Agda} の**正準な提示**である。この定義は `opaque`{.Agda} で封じられているので、このブロックの外で `⟪ v ⟫`{.Agda} が何であるかを述べるのは、下の同値 `⟪_⟫≃`{.Agda} だけである。
 <!--/-->
 
 ```agda
@@ -583,11 +713,11 @@ opaque
 ```
 
 <!--en-->
-**Construction** (`⟪_⟫≃`{.Agda}) The second component of `small v`{.Agda} is the equivalence between the presentation and the type of members of `v`{.Agda}.
+**Construction** (`⟪_⟫≃`{.Agda}) For a set `v`{.Agda}, `⟪ v ⟫≃`{.Agda} is the equivalence between `⟪ v ⟫`{.Agda} and `Mem v`{.Agda}, the second component of `small v`{.Agda}.
 <!--zh-->
-**构造** (`⟪_⟫≃`{.Agda}) `small v`{.Agda} 的第二分量，是呈现与 `v`{.Agda} 的元素类型之间的等价。
+**构造** (`⟪_⟫≃`{.Agda}) 给定集合 `v`{.Agda}，`⟪ v ⟫≃`{.Agda} 是 `⟪ v ⟫`{.Agda} 与 `Mem v`{.Agda} 之间的等价，即 `small v`{.Agda} 的第二分量。
 <!--ja-->
-**構成** (`⟪_⟫≃`{.Agda}) `small v`{.Agda} の第二成分は、提示と `v`{.Agda} の要素の型との間の同値である。
+**構成** (`⟪_⟫≃`{.Agda}) 集合 `v`{.Agda} に対し、`⟪ v ⟫≃`{.Agda} は `⟪ v ⟫`{.Agda} と `Mem v`{.Agda} の間の同値であり、`small v`{.Agda} の第二成分である。
 <!--/-->
 
 ```agda
@@ -596,11 +726,11 @@ opaque
 ```
 
 <!--en-->
-**Construction** (`⟪_⟫↪`{.Agda}) An index `m`{.Agda} of the presentation names an element of the hierarchy: the first component of the member to which the equivalence sends `m`{.Agda}.
+**Construction** (`⟪_⟫↪`{.Agda}) An index `m : ⟪ v ⟫`{.Agda} names an element of the hierarchy, the first component of the member `equivFun ⟪ v ⟫≃ m`{.Agda}. The hooked arrow reads *embeds*: distinct indices name distinct elements, as `↪-inj`{.Agda} below shows.
 <!--zh-->
-**构造** (`⟪_⟫↪`{.Agda}) 呈现的指标 `m`{.Agda} 命名累积层级的一个元素：即等价把 `m`{.Agda} 送到的那个元素的第一分量。
+**构造** (`⟪_⟫↪`{.Agda}) 指标 `m : ⟪ v ⟫`{.Agda} 命名累积层级的一个元素，即元素 `equivFun ⟪ v ⟫≃ m`{.Agda} 的第一分量。带钩的箭头读作*嵌入*：不同的指标命名不同的元素，下面的 `↪-inj`{.Agda} 证明这一点。
 <!--ja-->
-**構成** (`⟪_⟫↪`{.Agda}) 提示の添字 `m`{.Agda} は累積階層の元を名指す。同値が `m`{.Agda} を送る要素の第一成分である。
+**構成** (`⟪_⟫↪`{.Agda}) 添字 `m : ⟪ v ⟫`{.Agda} は累積階層の元を名指す。それは要素 `equivFun ⟪ v ⟫≃ m`{.Agda} の第一成分である。鉤付きの矢印は*埋め込む*と読む。異なる添字は異なる元を名指し、下の `↪-inj`{.Agda} がこれを示す。
 <!--/-->
 
 ```agda
@@ -609,11 +739,11 @@ opaque
 ```
 
 <!--en-->
-**Lemma** (`member`{.Agda}) Every element named by an index is a member of `v`{.Agda}, by the second component of the member the equivalence returns.
+**Lemma** (`member`{.Agda}) For a set `v`{.Agda} and an index `m`{.Agda}, the element `⟪ v ⟫↪ m`{.Agda} belongs to `v`{.Agda}. The proof is the second component of the same member.
 <!--zh-->
-**引理** (`member`{.Agda}) 每个由指标命名的元素都属于 `v`{.Agda}，这由等价所返回元素的第二分量给出。
+**引理** (`member`{.Agda}) 给定集合 `v`{.Agda} 与指标 `m`{.Agda}，元素 `⟪ v ⟫↪ m`{.Agda} 属于 `v`{.Agda}。证明是同一个元素的第二分量。
 <!--ja-->
-**補題** (`member`{.Agda}) 添字によって名指されるどの元も `v`{.Agda} に属する。これは同値が返す要素の第二成分による。
+**補題** (`member`{.Agda}) 集合 `v`{.Agda} と添字 `m`{.Agda} に対し、元 `⟪ v ⟫↪ m`{.Agda} は `v`{.Agda} に属する。証明は同じ要素の第二成分である。
 <!--/-->
 
 ```agda
@@ -622,11 +752,11 @@ member v m = equivFun ⟪ v ⟫≃ m .snd
 ```
 
 <!--en-->
-**Lemma** (`∈-asFiber`{.Agda}) Conversely, every member is named by an index, and the index is obtained without a truncation: apply the inverse of the equivalence to the pair `(z , r)`{.Agda}, and the section law `secEq`{.Agda} shows that the index names `z`{.Agda}. A membership proof `r`{.Agda}, which was only a sheaf existential of an index, thus yields an actual index.
+**Lemma** (`∈-asFiber`{.Agda}) Conversely, a membership `r : z ∈ᵗ v`{.Agda} gives an index `m`{.Agda} with `⟪ v ⟫↪ m ≡ z`{.Agda}, as data and with no truncation. The index is the inverse of the equivalence applied to the member `(z , r)`{.Agda}, and the round-trip law `secEq`{.Agda} gives the path. A membership in a presented set is only a sheaf existential of an index; through the canonical presentation it yields an actual index.
 <!--zh-->
-**引理** (`∈-asFiber`{.Agda}) 反过来，每个元素都被某个指标命名，而且这个指标无需截断即可得到：把等价的逆作用于序对 `(z , r)`{.Agda}，截面律 `secEq`{.Agda} 说明该指标命名的是 `z`{.Agda}。成员关系证明 `r`{.Agda} 原本只是一个指标的层化存在量化，现在则给出了一个实际的指标。
+**引理** (`∈-asFiber`{.Agda}) 反过来，成员关系证明 `r : z ∈ᵗ v`{.Agda} 给出满足 `⟪ v ⟫↪ m ≡ z`{.Agda} 的指标 `m`{.Agda}，它是数据，无需截断。这个指标是把等价的逆作用于元素 `(z , r)`{.Agda} 的结果，往返律 `secEq`{.Agda} 给出那条路径。呈现集合的成员关系只是一个指标的层化存在量化；经由典范呈现，它给出一个实际的指标。
 <!--ja-->
-**補題** (`∈-asFiber`{.Agda}) 逆に、すべての要素はある添字によって名指され、その添字は切り詰めなしに得られる。同値の逆を対 `(z , r)`{.Agda} に作用させれば、切断の法則 `secEq`{.Agda} がその添字が名指すのが `z`{.Agda} であることを示す。帰属の証明 `r`{.Agda} は添字の層化存在量化にすぎなかったが、これで実際の添字が得られる。
+**補題** (`∈-asFiber`{.Agda}) 逆に、帰属の証明 `r : z ∈ᵗ v`{.Agda} は `⟪ v ⟫↪ m ≡ z`{.Agda} を満たす添字 `m`{.Agda} を、切り詰めなしのデータとして与える。その添字は要素 `(z , r)`{.Agda} に同値の逆を適用したものであり、往復則 `secEq`{.Agda} がパスを与える。提示された集合への帰属は添字の層化存在量化にすぎないが、正準な提示を通せば実際の添字が得られる。
 <!--/-->
 
 ```agda
@@ -635,11 +765,11 @@ member v m = equivFun ⟪ v ⟫≃ m .snd
 ```
 
 <!--en-->
-**Lemma** (`↪-inj`{.Agda}) Different indices name different elements: from `⟪ v ⟫↪ m ≡ ⟪ v ⟫↪ n`{.Agda} it follows that `m ≡ n`{.Agda}. Membership is a proposition, so equal elements give equal members, and the round-trip law `retEq`{.Agda} brings both members back to their indices.
+**Lemma** (`↪-inj`{.Agda}) For indices `m`{.Agda} and `n`{.Agda} of `v`{.Agda}, a path `⟪ v ⟫↪ m ≡ ⟪ v ⟫↪ n`{.Agda} gives `m ≡ n`{.Agda}. Membership is a proposition, so `Σ≡Prop`{.Agda} lifts the path between the elements to a path between the members. The inverse of the equivalence carries it to the indices, and the round-trip law `retEq`{.Agda} identifies the results with `m`{.Agda} and `n`{.Agda}.
 <!--zh-->
-**引理** (`↪-inj`{.Agda}) 不同的指标命名不同的元素：由 `⟪ v ⟫↪ m ≡ ⟪ v ⟫↪ n`{.Agda} 得出 `m ≡ n`{.Agda}。成员关系命题是命题，所以相等的元素给出相等的元素对，而往返律 `retEq`{.Agda} 把两个元素各自带回它们的指标。
+**引理** (`↪-inj`{.Agda}) 对 `v`{.Agda} 的指标 `m`{.Agda} 与 `n`{.Agda}，路径 `⟪ v ⟫↪ m ≡ ⟪ v ⟫↪ n`{.Agda} 给出 `m ≡ n`{.Agda}。成员关系是命题，所以 `Σ≡Prop`{.Agda} 把元素之间的路径提升为 `Mem v`{.Agda} 中的路径。等价的逆把它带到指标，往返律 `retEq`{.Agda} 再把结果等同于 `m`{.Agda} 与 `n`{.Agda}。
 <!--ja-->
-**補題** (`↪-inj`{.Agda}) 異なる添字は異なる元を名指す。`⟪ v ⟫↪ m ≡ ⟪ v ⟫↪ n`{.Agda} から `m ≡ n`{.Agda} が従う。帰属は命題なので、等しい元は等しい要素を与え、往復則 `retEq`{.Agda} が二つの要素をそれぞれの添字へ戻す。
+**補題** (`↪-inj`{.Agda}) `v`{.Agda} の添字 `m`{.Agda} と `n`{.Agda} に対し、パス `⟪ v ⟫↪ m ≡ ⟪ v ⟫↪ n`{.Agda} から `m ≡ n`{.Agda} が得られる。帰属は命題なので、`Σ≡Prop`{.Agda} が元の間のパスを `Mem v`{.Agda} のパスに持ち上げる。同値の逆がそれを添字へ運び、往復則 `retEq`{.Agda} が結果を `m`{.Agda} と `n`{.Agda} に同一視する。
 <!--/-->
 
 ```agda
@@ -650,11 +780,17 @@ member v m = equivFun ⟪ v ⟫≃ m .snd
 ```
 
 <!--en-->
-**Lemma** (`∃∈-small`{.Agda}) A sheaf existential bounded by the members of a set `v`{.Agda} has a small copy as soon as its condition `B`{.Agda} has small copies `sB`{.Agda}. The witnesses can be traded for names: the small type of names `m`{.Agda} of `⟪ v ⟫`{.Agda} at which the small copy of `B`{.Agda} holds has maps to and from the type of witnesses. The map `to`{.Agda} sends a witness `z`{.Agda} to its name given by `∈-asFiber`{.Agda}, transporting the condition along the path, and `from`{.Agda} reads a name back as the member `⟪ v ⟫↪ m`{.Agda}, with `member`{.Agda}. So `∥∥♯-small`{.Agda} gives the copy, with no resizing beyond the presentation itself.
+Which propositions about the members of a set have small copies? A sheaf existential over the members of `v`{.Agda} quantifies over all of `V♯`{.Agda}, a type at level `ℓ-suc ℓ`{.Agda}, although only members of `v`{.Agda} can be witnesses.
+
+**Lemma** (`∃∈-small`{.Agda}) Let `v`{.Agda} be a set and `B`{.Agda} a family of propositions on `V♯`{.Agda} with small copies `sB`{.Agda}. Then the sheaf existential that some member of `v`{.Agda} satisfies `B`{.Agda} has a small copy.
 <!--zh-->
-**引理** (`∃∈-small`{.Agda}) 以集合 `v`{.Agda} 的成员为界的层化存在量化，只要其条件 `B`{.Agda} 有小副本 `sB`{.Agda}，就有小副本。见证可以换成名字：使 `B`{.Agda} 的小副本成立的那些 `⟪ v ⟫`{.Agda} 中的名字 `m`{.Agda} 构成一个小类型，它与见证的类型之间有来回映射。映射 `to`{.Agda} 把见证 `z`{.Agda} 送到 `∈-asFiber`{.Agda} 给出的名字，并沿路径搬运条件；`from`{.Agda} 借 `member`{.Agda} 把名字读回为成员 `⟪ v ⟫↪ m`{.Agda}。于是 `∥∥♯-small`{.Agda} 给出副本，除呈现本身之外不用任何降级。
+关于集合元素的哪些命题有小副本？关于 `v`{.Agda} 的元素的层化存在量化要对整个 `V♯`{.Agda} 量化，这是等级 `ℓ-suc ℓ`{.Agda} 上的类型，尽管只有 `v`{.Agda} 的元素才能充当见证。
+
+**引理** (`∃∈-small`{.Agda}) 给定集合 `v`{.Agda} 以及 `V♯`{.Agda} 上带有小副本 `sB`{.Agda} 的命题族 `B`{.Agda}，「`v`{.Agda} 的某个元素满足 `B`{.Agda}」这一层化存在量化有小副本。
 <!--ja-->
-**補題** (`∃∈-small`{.Agda}) 集合 `v`{.Agda} の成員で有界な層化存在量化は、条件 `B`{.Agda} が小さな複製 `sB`{.Agda} をもてば小さな複製をもつ。証人は名前と交換できる。`B`{.Agda} の小さな複製が成り立つ `⟪ v ⟫`{.Agda} の名前 `m`{.Agda} のなす小さな型は、証人の型との間に往復の写像をもつ。写像 `to`{.Agda} は証人 `z`{.Agda} を `∈-asFiber`{.Agda} が与える名前に送り、条件をパスに沿って運ぶ。`from`{.Agda} は `member`{.Agda} を用いて名前を成員 `⟪ v ⟫↪ m`{.Agda} として読み戻す。したがって `∥∥♯-small`{.Agda} が複製を与え、提示そのもの以外にリサイズは使わない。
+集合の要素についてのどの命題が小さな複製をもつだろうか。`v`{.Agda} の要素についての層化存在量化は、レベル `ℓ-suc ℓ`{.Agda} の型である `V♯`{.Agda} 全体にわたって量化する。しかし証人になれるのは `v`{.Agda} の要素だけである。
+
+**補題** (`∃∈-small`{.Agda}) 集合 `v`{.Agda} と、小さな複製 `sB`{.Agda} をもつ `V♯`{.Agda} 上の命題の族 `B`{.Agda} に対し、`v`{.Agda} のある要素が `B`{.Agda} を満たすという層化存在量化は小さな複製をもつ。
 <!--/-->
 
 ```agda
@@ -663,11 +799,11 @@ member v m = equivFun ⟪ v ⟫≃ m .snd
 ```
 
 <!--en-->
-**Proof** `∥∥♯-small`{.Agda} is applied to the small type of names and the two maps below.
+**Proof** By `∥∥♯-small`{.Agda}, a sheaf existential over a type has a small copy as soon as that type has maps to and from a type at level `ℓ`{.Agda}. We take the indices `m`{.Agda} of `v`{.Agda} at which the small copy of `B`{.Agda} holds, the type `Σ[ m ∶ ⟪ v ⟫ ] ⟨ sB (⟪ v ⟫↪ m) .fst ⟩`{.Agda}. It remains to give the two maps.
 <!--zh-->
-**证明** 把 `∥∥♯-small`{.Agda} 用于名字的小类型与下面的两个映射。
+**证明** 由 `∥∥♯-small`{.Agda}，只要一个类型与某个等级 `ℓ`{.Agda} 上的类型之间有来回映射，它上面的层化存在量化就有小副本。我们取使 `B`{.Agda} 的小副本成立的那些 `v`{.Agda} 的指标 `m`{.Agda}，即类型 `Σ[ m ∶ ⟪ v ⟫ ] ⟨ sB (⟪ v ⟫↪ m) .fst ⟩`{.Agda}。接下来要给出两个映射。
 <!--ja-->
-**証明** 名前の小さな型と以下の二つの写像に `∥∥♯-small`{.Agda} を適用する。
+**証明** `∥∥♯-small`{.Agda} により、ある型の上の層化存在量化は、その型とレベル `ℓ`{.Agda} の型との間に往復の写像があれば小さな複製をもつ。`B`{.Agda} の小さな複製が成り立つ `v`{.Agda} の添字 `m`{.Agda}、すなわち型 `Σ[ m ∶ ⟪ v ⟫ ] ⟨ sB (⟪ v ⟫↪ m) .fst ⟩`{.Agda} をとる。残るのは二つの写像を与えることである。
 <!--/-->
 
 ```agda
@@ -676,11 +812,11 @@ member v m = equivFun ⟪ v ⟫≃ m .snd
 ```
 
 <!--en-->
-The map `to`{.Agda} names a witness by `∈-asFiber`{.Agda} and transports the condition back along the path from the named member.
+The map `to`{.Agda} sends a witness `z`{.Agda} to the index that `∈-asFiber`{.Agda} gives for its membership. It carries the proof of `B z`{.Agda} back along the path from the named element to `z`{.Agda}, and into the small copy.
 <!--zh-->
-映射 `to`{.Agda} 用 `∈-asFiber`{.Agda} 为见证命名，并沿从所命名成员出发的路径反向搬运条件。
+映射 `to`{.Agda} 把见证 `z`{.Agda} 送到 `∈-asFiber`{.Agda} 为其成员关系给出的指标。它沿从所命名元素到 `z`{.Agda} 的路径把 `B z`{.Agda} 的证明反向搬运，再放进小副本。
 <!--ja-->
-写像 `to`{.Agda} は `∈-asFiber`{.Agda} で証人に名前を付け、名指された成員からのパスに沿って条件を逆向きに運ぶ。
+写像 `to`{.Agda} は、証人 `z`{.Agda} を、その帰属から `∈-asFiber`{.Agda} が与える添字へ送る。`B z`{.Agda} の証明は、名指された元から `z`{.Agda} へのパスに沿って逆向きに運ばれ、小さな複製へ移される。
 <!--/-->
 
 ```agda
@@ -690,11 +826,11 @@ The map `to`{.Agda} names a witness by `∈-asFiber`{.Agda} and transports the c
 ```
 
 <!--en-->
-The map `from`{.Agda} reads a name back as the member `⟪ v ⟫↪ m`{.Agda}, which belongs to `v`{.Agda} by `member`{.Agda}.
+The map `from`{.Agda} sends an index `m`{.Agda} to the element `⟪ v ⟫↪ m`{.Agda}, which belongs to `v`{.Agda} by `member`{.Agda}, and reads the small copy back as a proof of `B`{.Agda}. Thus the small copy needs no assumption beyond the Ω♯-resizing that builds `⟪ v ⟫`{.Agda}.
 <!--zh-->
-映射 `from`{.Agda} 把名字读回为成员 `⟪ v ⟫↪ m`{.Agda}，由 `member`{.Agda}，它属于 `v`{.Agda}。
+映射 `from`{.Agda} 把指标 `m`{.Agda} 送到元素 `⟪ v ⟫↪ m`{.Agda}，由 `member`{.Agda}，它属于 `v`{.Agda}；小副本则被读回为 `B`{.Agda} 的证明。因此这个小副本除了构造 `⟪ v ⟫`{.Agda} 所用的 Ω♯ 降级之外，不需要任何假设。
 <!--ja-->
-写像 `from`{.Agda} は名前を成員 `⟪ v ⟫↪ m`{.Agda} として読み戻す。それは `member`{.Agda} により `v`{.Agda} に属する。
+写像 `from`{.Agda} は、添字 `m`{.Agda} を `member`{.Agda} により `v`{.Agda} に属する元 `⟪ v ⟫↪ m`{.Agda} に送り、小さな複製を `B`{.Agda} の証明として読み戻す。したがってこの小さな複製は、`⟪ v ⟫`{.Agda} を作る Ω♯ リサイズのほかに仮定を必要としない。
 <!--/-->
 
 ```agda
@@ -705,23 +841,21 @@ The map `from`{.Agda} reads a name back as the member `⟪ v ⟫↪ m`{.Agda}, w
 <!--en-->
 ## Sheaf structure and extraction
 
-The presentation inherits its structure from the type of members, through the equivalence. A sheaf existential cannot in general be opened to give data, but it can when the target is a sheaf and the witness is unique, and the presentation provides exactly such a target.
+Through the equivalence `⟪ v ⟫≃`{.Agda}, the canonical presentation inherits the structure of `Mem v`{.Agda}: it is a sheaf and an h-set. A sheaf existential cannot in general be opened to give data. It can when the target is a sheaf and the witness is unique, and the canonical presentation is such a target.
+
+**Lemma** (`isSheaf⟪⟫`{.Agda}) For a set `a`{.Agda}, the type `⟪ a ⟫`{.Agda} is a sheaf: `isSheaf≃`{.Agda} carries the sheaf property of `Mem a`{.Agda} (`isSheafMem`{.Agda}) along `⟪ a ⟫≃`{.Agda}.
 <!--zh-->
 ## [层]{.term-ref #sheaf}结构与提取
 
-呈现经由那个等价，从元素类型继承结构。层化存在量化一般不能打开来给出数据，但当目标是[层]{.term-ref #sheaf}且见证唯一时可以，而呈现恰好提供这样的目标。
+经由等价 `⟪ v ⟫≃`{.Agda}，典范呈现继承 `Mem v`{.Agda} 的结构：它是[层]{.term-ref #sheaf}，也是 h-集合。层化存在量化一般不能打开来给出数据，但当目标是[层]{.term-ref #sheaf}且见证唯一时可以，而典范呈现正是这样的目标。
+
+**引理** (`isSheaf⟪⟫`{.Agda}) 给定集合 `a`{.Agda}，类型 `⟪ a ⟫`{.Agda} 是[层]{.term-ref #sheaf}：`isSheaf≃`{.Agda} 沿 `⟪ a ⟫≃`{.Agda} 传递 `Mem a`{.Agda} 的[层]{.term-ref #sheaf}性质 (`isSheafMem`{.Agda})。
 <!--ja-->
 ## 層の構造と取り出し
 
-提示は、同値を通して、要素の型から構造を受け継ぐ。層化存在量化は一般にはデータを与えるために開けないが、目標が層で証人が一意なら開ける。提示はまさにそのような目標を与える。
-<!--/-->
+同値 `⟪ v ⟫≃`{.Agda} を通して、正準な提示は `Mem v`{.Agda} の構造を受け継ぐ。それは層であり、h-集合でもある。層化存在量化は一般にはデータを与えるために開けないが、行き先が層で証人が一意なら開ける。正準な提示はまさにそのような行き先である。
 
-<!--en-->
-**Lemma** (`isSheaf⟪⟫`{.Agda}) The presentation of a set is a sheaf, since it is equivalent to the sheaf of members (`isSheaf≃`{.Agda} and `isSheafMem`{.Agda}).
-<!--zh-->
-**引理** (`isSheaf⟪⟫`{.Agda}) 集合的呈现是[层]{.term-ref #sheaf}，因为它等价于元素所成的[层]{.term-ref #sheaf} (`isSheaf≃`{.Agda} 与 `isSheafMem`{.Agda})。
-<!--ja-->
-**補題** (`isSheaf⟪⟫`{.Agda}) 集合の提示は層である。それは要素のなす層と同値だからである (`isSheaf≃`{.Agda} と `isSheafMem`{.Agda})。
+**補題** (`isSheaf⟪⟫`{.Agda}) 集合 `a`{.Agda} に対し、型 `⟪ a ⟫`{.Agda} は層である。`isSheaf≃`{.Agda} が `Mem a`{.Agda} が層であること (`isSheafMem`{.Agda}) を `⟪ a ⟫≃`{.Agda} に沿って移す。
 <!--/-->
 
 ```agda
@@ -730,11 +864,11 @@ isSheaf⟪⟫ a = isSheaf≃ ⟪ a ⟫≃ (isSheafMem a)
 ```
 
 <!--en-->
-**Lemma** (`isSet⟪⟫`{.Agda}) The presentation is a set. The type of members is a Σ type over the set `V♯`{.Agda} (`trunc`{.Agda}) with propositional fibres, and being a set transfers along the equivalence.
+**Lemma** (`isSet⟪⟫`{.Agda}) For a set `a`{.Agda}, the type `⟪ a ⟫`{.Agda} is an h-set. The type `Mem a`{.Agda} is a Σ type over the h-set `V♯`{.Agda} (`trunc`{.Agda}) whose second components are propositions, so it is an h-set (`isSetΣ`{.Agda}). Then `isOfHLevelRespectEquiv`{.Agda} carries this along the inverse of `⟪ a ⟫≃`{.Agda}.
 <!--zh-->
-**引理** (`isSet⟪⟫`{.Agda}) 呈现是集合。元素类型是集合 `V♯`{.Agda} (`trunc`{.Agda}) 上纤维为命题的 Σ 类型，而集合性沿等价传递。
+**引理** (`isSet⟪⟫`{.Agda}) 给定集合 `a`{.Agda}，类型 `⟪ a ⟫`{.Agda} 是 h-集合。类型 `Mem a`{.Agda} 是 h-集合 `V♯`{.Agda} (`trunc`{.Agda}) 上第二分量为命题的 Σ 类型，因而是 h-集合 (`isSetΣ`{.Agda})；`isOfHLevelRespectEquiv`{.Agda} 再沿 `⟪ a ⟫≃`{.Agda} 的逆传递这一性质。
 <!--ja-->
-**補題** (`isSet⟪⟫`{.Agda}) 提示は集合である。要素の型は、集合 `V♯`{.Agda} (`trunc`{.Agda}) 上のファイバーが命題である Σ 型であり、集合であることは同値に沿って移る。
+**補題** (`isSet⟪⟫`{.Agda}) 集合 `a`{.Agda} に対し、型 `⟪ a ⟫`{.Agda} は h-集合である。型 `Mem a`{.Agda} は h-集合 `V♯`{.Agda} (`trunc`{.Agda}) の上の、第二成分が命題である Σ 型なので h-集合であり (`isSetΣ`{.Agda})、`isOfHLevelRespectEquiv`{.Agda} がこれを `⟪ a ⟫≃`{.Agda} の逆に沿って移す。
 <!--/-->
 
 ```agda
@@ -743,11 +877,11 @@ isSet⟪⟫ a = isOfHLevelRespectEquiv 2 (invEquiv ⟪ a ⟫≃) (isSetΣ trunc 
 ```
 
 <!--en-->
-**Theorem** (`extract⟪⟫`{.Agda}) Let `φ`{.Agda} be a condition on the indices of `v`{.Agda} whose values are null propositions, and which at most one index satisfies. If some index satisfies it in the sense of the sheaf existential, then an actual index does, together with its proof. This is `extract`{.Agda} at the sheaf `⟪ v ⟫`{.Agda}, which `isSheaf⟪⟫`{.Agda} provides. The extraction is declared `opaque`{.Agda}, so consumers never meet the eliminated sheaf existential.
+**Theorem** (`extract⟪⟫`{.Agda}) Let `v`{.Agda} be a set and `φ`{.Agda} a condition on its indices, valued in propositions that are null (`nφ`{.Agda}) and satisfied by at most one index. If some index satisfies `φ`{.Agda} in the sense of the sheaf existential, then we obtain an actual index together with its proof of `φ`{.Agda}. This is the definite description `extract`{.Agda} at the sheaf `⟪ v ⟫`{.Agda}, which `isSheaf⟪⟫`{.Agda} provides. Like `⟪_⟫`{.Agda}, it is sealed with `opaque`{.Agda}, so a consumer sees its type and not its definition.
 <!--zh-->
-**定理** (`extract⟪⟫`{.Agda}) 设 `φ`{.Agda} 是 `v`{.Agda} 的指标上取值于零化命题的条件，且至多一个指标满足它。若在层化存在量化的意义下有某个指标满足它，则有一个实际的指标满足它，并带着相应的证明。这就是在[层]{.term-ref #sheaf} `⟪ v ⟫`{.Agda} 上的 `extract`{.Agda}，它的层性质由 `isSheaf⟪⟫`{.Agda} 提供。提取声明为 `opaque`{.Agda}，所以使用者永远不会遇到被消去的层化存在量化。
+**定理** (`extract⟪⟫`{.Agda}) 设 `v`{.Agda} 为集合，`φ`{.Agda} 为其指标上的条件，取值于零化的命题 (`nφ`{.Agda})，且至多一个指标满足它。若在层化存在量化的意义下有某个指标满足 `φ`{.Agda}，我们就得到一个实际的指标及其满足 `φ`{.Agda} 的证明。这就是在[层]{.term-ref #sheaf} `⟪ v ⟫`{.Agda} 上的限定摹状词 `extract`{.Agda}，而 `isSheaf⟪⟫`{.Agda} 保证 `⟪ v ⟫`{.Agda} 是[层]{.term-ref #sheaf}。与 `⟪_⟫`{.Agda} 一样，它用 `opaque`{.Agda} 封住，所以使用者只看到它的类型，看不到它的定义。
 <!--ja-->
-**定理** (`extract⟪⟫`{.Agda}) `φ`{.Agda} を、値が零化命題であり、高々一つの添字しか満たさない `v`{.Agda} の添字上の条件とする。層化存在量化の意味である添字がそれを満たすなら、実際の添字がその証明とともにそれを満たす。これは層 `⟪ v ⟫`{.Agda} 上の `extract`{.Agda} であり、層であることは `isSheaf⟪⟫`{.Agda} が与える。取り出しは `opaque`{.Agda} と宣言されているので、使用者は除去された層化存在量化に出会わない。
+**定理** (`extract⟪⟫`{.Agda}) `v`{.Agda} を集合とし、`φ`{.Agda} をその添字上の条件とする。`φ`{.Agda} は零化的な命題に値をとり (`nφ`{.Agda})、高々一つの添字しか満たさないとする。層化存在量化の意味である添字が `φ`{.Agda} を満たすなら、実際の添字とそれが `φ`{.Agda} を満たす証明が得られる。これは層 `⟪ v ⟫`{.Agda} における確定記述 `extract`{.Agda} であり、層であることは `isSheaf⟪⟫`{.Agda} が与える。`⟪_⟫`{.Agda} と同じく `opaque`{.Agda} で封じられているので、使う側に見えるのは型だけで、定義は見えない。
 <!--/-->
 
 ```agda
@@ -761,13 +895,13 @@ opaque
 <!--en-->
 ## Recap
 
-Every set has a type of members equivalent to a type at level `ℓ`{.Agda}. A presented set is coded by the characteristic function of its members into the small truth values, which is where `Ω♯r`{.Agda} is used (`settSmall`{.Agda}). A glued set takes the product of the small types of its parts (`glueSmall`{.Agda}), and the eliminator `elimProp`{.Agda} gives the statement for every set (`small`{.Agda}). The canonical presentation `⟪_⟫`{.Agda} embeds into the hierarchy by `⟪_⟫↪`{.Agda}, every member is named by an index (`∈-asFiber`{.Agda}), and the embedding is injective (`↪-inj`{.Agda}). Membership has the small form `_∈ₛ_`{.Agda} with no assumption, and the presentation is a sheaf from which a unique witness can be extracted (`extract⟪⟫`{.Agda}). Thus the members of every set can be indexed at level `ℓ`{.Agda}, using Ω♯-resizing alone.
+The type of members of a set is a sheaf (`isSheafMem`{.Agda}, through `isSheaf≃`{.Agda}). The members of a glued set are the families of members of its parts (`glueMemIso`{.Agda}), so their type is small when those of the parts are (`glueSmall`{.Agda}). A member of a presented set is determined by its characteristic function into the codes `Ω`{.Agda} of the small truth values (`χ`{.Agda}, `χ-inj`{.Agda}). A function is the characteristic function of a member exactly when the indices that hit it cannot be refuted (`Fib≃`{.Agda}), so the type of members is small (`settSmall`{.Agda}). This is the only use of `Ω♯r`{.Agda}. The eliminator into propositions combines the two cases (`small`{.Agda}). Membership has the small copy `_∈ₛ_`{.Agda} (`∈∈ₛ`{.Agda}). In the canonical presentation `⟪_⟫`{.Agda}, every index names a member (`⟪_⟫↪`{.Agda}, `member`{.Agda}), every member has an index (`∈-asFiber`{.Agda}), and distinct indices name distinct members (`↪-inj`{.Agda}). A sheaf existential over the members of a set has a small copy when its condition has small copies (`∃∈-small`{.Agda}). The canonical presentation is a sheaf and an h-set (`isSheaf⟪⟫`{.Agda}, `isSet⟪⟫`{.Agda}), and a unique index can be extracted from a sheaf existential (`extract⟪⟫`{.Agda}). Thus the members of every set are indexed by a type at level `ℓ`{.Agda}, and Ω♯-resizing is the only assumption used. The next chapter builds the standard sets of the hierarchy on these presentations.
 <!--zh-->
 ## 小结
 
-每个集合的元素类型都等价于等级 `ℓ`{.Agda} 上的一个类型。呈现集合由其元素到小真值的特征函数编码，`Ω♯r`{.Agda} 就用在这里 (`settSmall`{.Agda})。粘合集合取各部分小类型的积 (`glueSmall`{.Agda})，消去子 `elimProp`{.Agda} 则对每个集合给出这一陈述 (`small`{.Agda})。典范呈现 `⟪_⟫`{.Agda} 经 `⟪_⟫↪`{.Agda} 嵌入累积层级，每个元素都被某个指标命名 (`∈-asFiber`{.Agda})，且嵌入是单射 (`↪-inj`{.Agda})。成员关系无需假设就有小形式 `_∈ₛ_`{.Agda}，而呈现是一个[层]{.term-ref #sheaf}，可以从中提取唯一的见证 (`extract⟪⟫`{.Agda})。因此每个集合的元素都能在等级 `ℓ`{.Agda} 上编号，只用到 Ω♯ 降级。
+集合的元素类型是[层]{.term-ref #sheaf} (`isSheafMem`{.Agda}，借助 `isSheaf≃`{.Agda})。粘合集合的元素就是其各部分的元素族 (`glueMemIso`{.Agda})，所以只要各部分的元素类型是小的，它的元素类型也是小的 (`glueSmall`{.Agda})。呈现集合的元素由它到小真值的编码 `Ω`{.Agda} 的特征函数决定 (`χ`{.Agda}、`χ-inj`{.Agda})。一个函数是某个元素的特征函数，当且仅当命中它的指标不可反驳 (`Fib≃`{.Agda})，所以元素类型是小的 (`settSmall`{.Agda})；`Ω♯r`{.Agda} 只用在这里。取值于命题的消去子把两种情形合起来 (`small`{.Agda})。成员关系有小副本 `_∈ₛ_`{.Agda} (`∈∈ₛ`{.Agda})。在典范呈现 `⟪_⟫`{.Agda} 中，每个指标都命名一个元素 (`⟪_⟫↪`{.Agda}、`member`{.Agda})，每个元素都有指标 (`∈-asFiber`{.Agda})，不同的指标命名不同的元素 (`↪-inj`{.Agda})。关于集合元素的层化存在量化，只要其条件有小副本，就有小副本 (`∃∈-small`{.Agda})。典范呈现是[层]{.term-ref #sheaf}，也是 h-集合 (`isSheaf⟪⟫`{.Agda}、`isSet⟪⟫`{.Agda})，并且可以从层化存在量化中提取唯一的指标 (`extract⟪⟫`{.Agda})。因此每个集合的元素都能以等级 `ℓ`{.Agda} 上的类型为指标，所用的假设只有 Ω♯ 降级。下一章在这些呈现之上构造累积层级中的标准集合。
 <!--ja-->
 ## まとめ
 
-すべての集合の要素の型は、レベル `ℓ`{.Agda} の型と同値である。提示された集合は、その要素から小さな真理値への特性関数で符号化され、`Ω♯r`{.Agda} が使われるのはここである (`settSmall`{.Agda})。貼り合わせた集合は各部分の小さな型の積を取り (`glueSmall`{.Agda})、除去子 `elimProp`{.Agda} がすべての集合についての主張を与える (`small`{.Agda})。正準な提示 `⟪_⟫`{.Agda} は `⟪_⟫↪`{.Agda} によって累積階層へ埋め込まれ、すべての要素はある添字によって名指され (`∈-asFiber`{.Agda})、埋め込みは単射である (`↪-inj`{.Agda})。帰属は仮定なしに小さな形 `_∈ₛ_`{.Agda} をもち、提示は層であって、そこから一意な証人を取り出せる (`extract⟪⟫`{.Agda})。こうして、すべての集合の要素は、Ω♯ リサイズだけを用いて、レベル `ℓ`{.Agda} で添字づけられる。
+集合の要素の型は層である (`isSheafMem`{.Agda}、`isSheaf≃`{.Agda} を通して)。貼り合わせた集合の要素はその各部分の要素の族であり (`glueMemIso`{.Agda})、各部分の要素の型が小さければその型も小さい (`glueSmall`{.Agda})。提示された集合の要素は、小さな真理値の符号 `Ω`{.Agda} への特性関数で決まる (`χ`{.Agda}、`χ-inj`{.Agda})。関数がある要素の特性関数であるのは、それに命中する添字が反論不能であるときに限るので (`Fib≃`{.Agda})、要素の型は小さい (`settSmall`{.Agda})。`Ω♯r`{.Agda} が使われるのはここだけである。命題への除去子が二つの場合をまとめる (`small`{.Agda})。帰属は小さな複製 `_∈ₛ_`{.Agda} をもつ (`∈∈ₛ`{.Agda})。正準な提示 `⟪_⟫`{.Agda} では、どの添字も要素を名指し (`⟪_⟫↪`{.Agda}、`member`{.Agda})、どの要素も添字をもち (`∈-asFiber`{.Agda})、異なる添字は異なる要素を名指す (`↪-inj`{.Agda})。集合の要素についての層化存在量化は、条件が小さな複製をもてば小さな複製をもつ (`∃∈-small`{.Agda})。正準な提示は層であり h-集合でもあり (`isSheaf⟪⟫`{.Agda}、`isSet⟪⟫`{.Agda})、層化存在量化から一意な添字を取り出せる (`extract⟪⟫`{.Agda})。こうして、すべての集合の要素はレベル `ℓ`{.Agda} の型で添字づけられ、用いる仮定は Ω♯ リサイズだけである。次章では、これらの提示の上に累積階層の標準的な集合を作る。
 <!--/-->

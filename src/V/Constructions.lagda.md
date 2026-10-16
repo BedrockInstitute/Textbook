@@ -17,11 +17,23 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter builds the standard sets of the hierarchy `V♯`{.Agda}: the empty set `∅`{.Agda}, pairs `⁅_,_⁆`{.Agda}, unions `⋃_`{.Agda}, successors `sucV`{.Agda}, the set `ω`{.Agda} of natural numbers, separation `separateˢ`{.Agda} by conditions valued in null propositions that have small copies, and the power set `𝒫V`{.Agda}. For each it proves the characterization of membership, stated with the sheaf existential wherever a disjunction or an existence occurs. Every construction needs at most Ω♯-resizing, through the presentations of sets and the small codes of truth values; separation by a condition at level `ℓ-suc ℓ`{.Agda} takes the small copies of the condition as an argument: many conditions have them for free, and for a stable condition stable resizing supplies them. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
+In the [hierarchy]{.term-ref #hierarchy} `V♯`{.Agda}, the constructor `sett`{.Agda} forms the set of the values of a family `ix`{.Agda} indexed by a type `X`{.Agda} at level `ℓ`{.Agda}, and every set has a canonical presentation, a type at level `ℓ`{.Agda} that indexes its members. Set theory asks for particular sets: the empty set, the pair of two sets, the union of a set, the successor of a set, an infinite set, the subset of a set cut out by a condition, and the power set of a set. Which family gives each of them, and does the resulting set have exactly the expected members?
+
+For each set we choose an index type and an indexing map, then prove the characterization of membership in both directions. Where the characterization contains a disjunction or an existence, it holds in the strong form, as a sheaf existential.
+
+Unions, successors, separation and power sets index the members of a given set by its canonical presentation, which rests on Ω♯-resizing; the [numerals]{.term-ref #numeral} and `ω`{.Agda} inherit the assumption through successors. Power sets also use the small codes of truth values that Ω♯-resizing supplies. The remaining sets need no assumption. Separation by a condition at level `ℓ-suc ℓ`{.Agda} also needs small copies of the condition, and the construction takes them as an argument. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章构造[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中的标准集合：空集 `∅`{.Agda}、配对 `⁅_,_⁆`{.Agda}、并集 `⋃_`{.Agda}、后继 `sucV`{.Agda}、自然数集 `ω`{.Agda}、对取值于零化命题且有小副本的条件作分离的 `separateˢ`{.Agda}，以及幂集 `𝒫V`{.Agda}。对每一个构造，本章证明其成员关系的刻画；凡出现析取或存在之处，都以层化存在量化陈述。每个构造至多需要 Ω♯ 降级，它经由集合的呈现与真值的小编码起作用；对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离把条件的小副本作为参数：许多条件免费就有小副本，而对稳定的条件，稳定命题降级提供它们。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
+在[层级]{.term-ref #hierarchy} `V♯`{.Agda} 中，构造子 `sett`{.Agda} 把以等级 `ℓ`{.Agda} 的类型 `X`{.Agda} 为索引的族 `ix`{.Agda} 的各个值收集成一个集合，而每个集合都有典范呈现，即为其元素编号的一个等级 `ℓ`{.Agda} 上的类型。集合论要求一些特定的集合：空集、两个集合的配对、一个集合的并集、一个集合的后继、一个无穷集合、由条件从一个集合中分离出的子集，以及一个集合的幂集。它们各由哪个族给出？所得的集合是否恰好具有预期的元素？
+
+对每个集合，我们先选定索引类型与索引映射，再从两个方向证明其成员关系的刻画。刻画中出现析取或存在时，它取强形式，即层化存在量化。
+
+并集、后继、分离以及幂集都用给定集合的典范呈现为它的元素编号，而典范呈现依赖 Ω♯ 降级；[数码]{.term-ref #numeral}与 `ω`{.Agda} 经由后继继承这一假设。幂集还要用到 Ω♯ 降级提供的真值的小编码。其余集合不需要任何假设。按等级 `ℓ-suc ℓ`{.Agda} 上的条件作分离，还需要条件的小副本，这一构造把它们作为参数。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は階層 `V♯`{.Agda} の標準的な集合を構成する。空集合 `∅`{.Agda}、対 `⁅_,_⁆`{.Agda}、和集合 `⋃_`{.Agda}、後者 `sucV`{.Agda}、自然数の集合 `ω`{.Agda}、小さな複製をもつ零化命題に値をとる条件による分出 `separateˢ`{.Agda}、冪集合 `𝒫V`{.Agda} である。それぞれについて帰属関係の特徴づけを示し、論理和や存在が現れる箇所は層化存在量化で述べる。どの構成も、集合の提示と真理値の小さな符号を通して、せいぜい Ω♯ リサイズを必要とするだけである。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は条件の小さな複製を引数として受け取る。多くの条件は無償で複製をもち、安定な条件については安定命題リサイズが複製を与える。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
+階層 `V♯`{.Agda} では、構成子 `sett`{.Agda} が、レベル `ℓ`{.Agda} の型 `X`{.Agda} で添字づけられた族 `ix`{.Agda} の値を集めて一つの集合を作る。さらに、どの集合も正準な提示、すなわちその要素を添字づけるレベル `ℓ`{.Agda} の型をもつ。集合論は特定の集合を求める。空集合、二つの集合の対、集合の和集合、集合の後者、無限集合、条件によって集合から分出される部分集合、集合の冪集合である。それぞれはどの族で与えられ、得られた集合はちょうど期待される要素をもつだろうか。
+
+各集合について、添字型と添字写像を選び、帰属関係の特徴づけを両方向に示す。特徴づけに選言や存在が現れるときは、強い形、すなわち層化存在量化で成り立つ。
+
+和集合、後者、分出、冪集合は、与えられた集合の要素をその正準な提示で添字づける。正準な提示は Ω♯ リサイズに基づき、[数項]{.term-ref #numeral}と `ω`{.Agda} は後者の構成を通してこの仮定を受け継ぐ。冪集合はさらに、Ω♯ リサイズが与える真理値の小さな符号も用いる。残りの集合は仮定を必要としない。レベル `ℓ-suc ℓ`{.Agda} の条件による分出には条件の小さな複製も必要であり、この構成はそれを引数として受け取る。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -42,15 +54,15 @@ open import V.Presentation {ℓ} Ω♯r using ( ⟪_⟫; ⟪_⟫↪; member; ∈
 <!--en-->
 ## Sets given by families
 
-The constructor `sett`{.Agda} builds a set from an index type `X`{.Agda} of level `ℓ`{.Agda} and a map `ix`{.Agda} from `X`{.Agda} into the hierarchy, and every set is merely of this form. The constructions of this chapter differ only in the index type they choose, so each of them needs two moves: entering the membership of a family through an index, and leaving it again. The relations of `𝒮̃ᵥ`{.Agda} take values in the null propositions [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} at level `ℓ`{.Agda}. The module `TruthView`{.Agda} supplies the underlying type of such a truth value, and we write `z ∈ᵗ x`{.Agda} for the type of proofs that `z`{.Agda} belongs to `x`{.Agda}.
+Every construction below is a set `sett X ix`{.Agda} for a suitable index type `X`{.Agda} and indexing map `ix`{.Agda}. Its membership is therefore characterized through two lemmas about `sett`{.Agda}: an index that `ix`{.Agda} sends to `z`{.Agda} proves that `z`{.Agda} belongs to the set, and a membership can be used as such an index when the goal is a null proposition. Membership in the structure `𝒮̃ᵥ`{.Agda} takes values in the truth values `Ω♯⁺ ℓ`{.Agda}, the null propositions one level up. As in the preceding chapters, `TruthView`{.Agda} supplies the type `z ∈ᵗ x`{.Agda} of proofs that `z`{.Agda} belongs to `x`{.Agda}.
 <!--zh-->
 ## 由族给出的集合
 
-构造子 `sett`{.Agda} 由等级 `ℓ`{.Agda} 的索引类型 `X`{.Agda} 和从 `X`{.Agda} 到累积层级的映射 `ix`{.Agda} 构造一个集合，而每个集合都仅仅具有这种形式。本章的各个构造只在所选的索引类型上有所不同，所以每个构造都只需要两步：经由一个索引进入族的成员关系，以及再从中走出。`𝒮̃ᵥ`{.Agda} 的关系取值于等级 `ℓ`{.Agda} 上的零化命题 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda}。模块 `TruthView`{.Agda} 给出这种真值的底层类型，我们把「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型记作 `z ∈ᵗ x`{.Agda}。
+下面的每个构造都是由合适的索引类型 `X`{.Agda} 与索引映射 `ix`{.Agda} 给出的集合 `sett X ix`{.Agda}。因此它们的成员关系都借助关于 `sett`{.Agda} 的两个引理来刻画：被 `ix`{.Agda} 送到 `z`{.Agda} 的索引证明 `z`{.Agda} 属于该集合；而当目标是零化命题时，成员关系可以当作这样的索引来使用。结构 `𝒮̃ᵥ`{.Agda} 的成员关系取值于真值 `Ω♯⁺ ℓ`{.Agda}，即高一级的零化命题。与前几章一样，`TruthView`{.Agda} 给出「`z`{.Agda} 属于 `x`{.Agda}」的证明所在的类型 `z ∈ᵗ x`{.Agda}。
 <!--ja-->
 ## 族で与えられる集合
 
-構成子 `sett`{.Agda} は、レベル `ℓ`{.Agda} の添字型 `X`{.Agda} と、`X`{.Agda} から階層への写像 `ix`{.Agda} から集合を作り、どの集合も単にこの形をしている。本章の各構成は選ぶ添字型が異なるだけなので、どの構成にも二つの操作が要る。一つは添字を通して族への帰属関係に入ること、もう一つはそこから出ることである。`𝒮̃ᵥ`{.Agda} の関係はレベル `ℓ`{.Agda} の零化命題 [Ω♯⁺](Base.DoubleNegationSheaf.html#Ω♯⁺){.Agda} に値をとる。モジュール `TruthView`{.Agda} がそのような真理値の基礎型を与え、`z`{.Agda} が `x`{.Agda} に属するという証明の型を `z ∈ᵗ x`{.Agda} と書く。
+以下の構成はどれも、適当な添字型 `X`{.Agda} と添字写像 `ix`{.Agda} による集合 `sett X ix`{.Agda} である。したがってその帰属関係は、`sett`{.Agda} についての二つの補題を通して特徴づけられる。`ix`{.Agda} が `z`{.Agda} に送る添字は `z`{.Agda} がその集合に属することを示し、ゴールが零化命題であれば、帰属をそのような添字として使える。構造 `𝒮̃ᵥ`{.Agda} の帰属関係は真理値 `Ω♯⁺ ℓ`{.Agda}、すなわち一つ上の零化命題に値をとる。これまでの章と同じく、`TruthView`{.Agda} が、`z`{.Agda} が `x`{.Agda} に属するという証明の型 `z ∈ᵗ x`{.Agda} を与える。
 <!--/-->
 
 ```agda
@@ -58,11 +70,11 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_ )
 ```
 
 <!--en-->
-A point of the fibre of `ix`{.Agda} over `z`{.Agda} is an index together with a path from its image to `z`{.Agda}. Membership in `sett X ix`{.Agda} is the sheaf existential over this fibre, so we import `fiber`{.Agda} from the Cubical library.
+By the definition of membership, `z ∈ᵗ sett X ix`{.Agda} is the sheaf existential `∥ fiber ix z ∥♯[ ℓ ]`{.Agda} over the fibre of `ix`{.Agda} over `z`{.Agda}. A point of this fibre is an index together with a path from its image to `z`{.Agda}.
 <!--zh-->
-`ix`{.Agda} 在 `z`{.Agda} 上的纤维中的一点，是一个索引连同从它的像到 `z`{.Agda} 的一条路径。`sett X ix`{.Agda} 的成员关系就是这个纤维上的层化存在量化，所以我们从 Cubical 库引入 `fiber`{.Agda}。
+按成员关系的定义，`z ∈ᵗ sett X ix`{.Agda} 是 `ix`{.Agda} 在 `z`{.Agda} 上的纤维上的层化存在量化 `∥ fiber ix z ∥♯[ ℓ ]`{.Agda}。这个纤维中的一点是一个索引，连同从它的像到 `z`{.Agda} 的一条路径。
 <!--ja-->
-`ix`{.Agda} の `z`{.Agda} 上のファイバーの点とは、添字と、その像から `z`{.Agda} へのパスとの組である。`sett X ix`{.Agda} への帰属関係はこのファイバー上の層化存在量化なので、Cubical ライブラリから `fiber`{.Agda} を取り込む。
+帰属関係の定義により、`z ∈ᵗ sett X ix`{.Agda} は、`z`{.Agda} 上の `ix`{.Agda} のファイバーの層化存在量化 `∥ fiber ix z ∥♯[ ℓ ]`{.Agda} である。このファイバーの点は、添字と、その像から `z`{.Agda} へのパスとの組である。
 <!--/-->
 
 ```agda
@@ -70,11 +82,11 @@ open import Cubical.Foundations.Equiv using ( fiber )
 ```
 
 <!--en-->
-**Lemma** (`sett-in`{.Agda}) If an index `x`{.Agda} is sent to `z`{.Agda} by the path `p`{.Agda}, then `z`{.Agda} belongs to `sett X ix`{.Agda}. The pair `x , p`{.Agda} is a point of the fibre, and `∣_∣♯`{.Agda} makes it a witness of the sheaf existential.
+**Lemma** (`sett-in`{.Agda}) For an index `x`{.Agda} and a path `p : ix x ≡ z`{.Agda}, the set `z`{.Agda} belongs to `sett X ix`{.Agda}: the pair `x , p`{.Agda} is a point of the fibre, and `∣_∣♯`{.Agda} makes it a witness of the sheaf existential.
 <!--zh-->
-**引理** (`sett-in`{.Agda}) 若索引 `x`{.Agda} 经路径 `p`{.Agda} 被送到 `z`{.Agda}，则 `z`{.Agda} 属于 `sett X ix`{.Agda}。序对 `x , p`{.Agda} 是纤维中的一点，`∣_∣♯`{.Agda} 把它变成层化存在量化的见证。
+**引理** (`sett-in`{.Agda}) 给定索引 `x`{.Agda} 与路径 `p : ix x ≡ z`{.Agda}，集合 `z`{.Agda} 属于 `sett X ix`{.Agda}：序对 `x , p`{.Agda} 是纤维中的一点，`∣_∣♯`{.Agda} 把它变成层化存在量化的见证。
 <!--ja-->
-**補題** (`sett-in`{.Agda}) 添字 `x`{.Agda} がパス `p`{.Agda} によって `z`{.Agda} に送られるなら、`z`{.Agda} は `sett X ix`{.Agda} に属する。対 `x , p`{.Agda} はファイバーの点であり、`∣_∣♯`{.Agda} がそれを層化存在量化の証人にする。
+**補題** (`sett-in`{.Agda}) 添字 `x`{.Agda} とパス `p : ix x ≡ z`{.Agda} に対し、集合 `z`{.Agda} は `sett X ix`{.Agda} に属する。対 `x , p`{.Agda} はファイバーの点であり、`∣_∣♯`{.Agda} がそれを層化存在量化の証人にする。
 <!--/-->
 
 ```agda
@@ -83,11 +95,11 @@ sett-in x p = ∣ x , p ∣♯
 ```
 
 <!--en-->
-**Lemma** (`sett-out`{.Agda}) To conclude a null proposition `Q`{.Agda} from a membership in `sett X ix`{.Agda}, it suffices to conclude it from every index that `ix`{.Agda} sends to the member. This is `rec♯`{.Agda} applied to the function that reads an index and its path off a point of the fibre. The target has to be null because a sheaf existential can be eliminated only into null propositions.
+**Lemma** (`sett-out`{.Agda}) Let `Q`{.Agda} be a null proposition. To derive `Q`{.Agda} from `z ∈ᵗ sett X ix`{.Agda}, it suffices to derive it from every index `x`{.Agda} with a path `ix x ≡ z`{.Agda}. The eliminator `rec♯`{.Agda} applies to the function that reads the index and the path off a point of the fibre. The target must be null, because `rec♯`{.Agda} eliminates the sheaf existential only into null propositions, as in the [factorization through the sheaf existential](Base.DoubleNegationSheaf.html#fig-sheaf-rec).
 <!--zh-->
-**引理** (`sett-out`{.Agda}) 要从 `sett X ix`{.Agda} 中的成员关系推出零化命题 `Q`{.Agda}，只需对 `ix`{.Agda} 送到该成员的每个索引推出它。这是 `rec♯`{.Agda} 作用于一个函数，该函数从纤维的一点读出索引与路径。目标必须是零化命题，因为层化存在量化只能消去到零化命题中。
+**引理** (`sett-out`{.Agda}) 设 `Q`{.Agda} 是零化命题。要从 `z ∈ᵗ sett X ix`{.Agda} 推出 `Q`{.Agda}，只需对每个带有路径 `ix x ≡ z`{.Agda} 的索引 `x`{.Agda} 推出它。消去子 `rec♯`{.Agda} 作用于一个函数，该函数从纤维的一点读出索引与路径。目标必须是零化命题，因为 `rec♯`{.Agda} 只把层化存在量化消去到零化命题中，正如[经由层化存在量化的分解](Base.DoubleNegationSheaf.html#fig-sheaf-rec)所示。
 <!--ja-->
-**補題** (`sett-out`{.Agda}) `sett X ix`{.Agda} への帰属関係から零化命題 `Q`{.Agda} を結論するには、`ix`{.Agda} がその成員へ送るすべての添字から `Q`{.Agda} を結論できれば十分である。これはファイバーの点から添字とパスを読み取る関数に `rec♯`{.Agda} を適用したものである。層化存在量化は零化命題へしか除去できないので、目標は零化命題でなければならない。
+**補題** (`sett-out`{.Agda}) `Q`{.Agda} を零化命題とする。`z ∈ᵗ sett X ix`{.Agda} から `Q`{.Agda} を導くには、パス `ix x ≡ z`{.Agda} をもつすべての添字 `x`{.Agda} から `Q`{.Agda} を導けば十分である。除去子 `rec♯`{.Agda} を、ファイバーの点から添字とパスを読み取る関数に適用する。[層化存在量化を通る分解](Base.DoubleNegationSheaf.html#fig-sheaf-rec)のとおり、`rec♯`{.Agda} は層化存在量化を零化命題へしか除去しないので、目標は零化命題でなければならない。
 <!--/-->
 
 ```agda
@@ -99,21 +111,21 @@ sett-out Q n f = rec♯ Q n λ u → f (u .fst) (u .snd)
 <!--en-->
 ## The empty set, [singletons]{.term-intro #singleton} and pairs
 
-The first sets have the smallest index types. For each of them we characterize membership, and by `extensionality`{.Agda} this characterization determines the set.
+The first sets have the smallest index types, with no point, one point and two points. For each we characterize membership; by `extensionality`{.Agda} the characterization determines the set.
 
-**Construction** (`∅`{.Agda}) The empty set is indexed by the lift `⊥* {ℓ}`{.Agda} of the empty type to level `ℓ`{.Agda}, with the empty function as indexing map.
+**Construction** (`∅`{.Agda}) Define the empty set `∅`{.Agda} as the set indexed by `⊥* {ℓ}`{.Agda}, the empty type lifted to level `ℓ`{.Agda}, with the empty function as indexing map.
 <!--zh-->
 ## 空集、[单元素集]{.term-intro #singleton}与配对
 
-最先的几个集合所用的索引类型最小。对其中每一个，我们刻画它的成员关系，并由 `extensionality`{.Agda} 知这一刻画确定该集合。
+最先的几个集合用最小的索引类型，它们分别没有点、有一个点和有两个点。对每个集合，我们刻画它的成员关系；由 `extensionality`{.Agda}，这一刻画确定该集合。
 
-**构造** (`∅`{.Agda}) 空集以空类型提升到等级 `ℓ`{.Agda} 所得的 `⊥* {ℓ}`{.Agda} 为索引，索引映射是空函数。
+**构造** (`∅`{.Agda}) 把空集 `∅`{.Agda} 定义为以 `⊥* {ℓ}`{.Agda} 为索引的集合，这是空类型提升到等级 `ℓ`{.Agda} 所得的类型；索引映射是空函数。
 <!--ja-->
 ## 空集合、[一元集合]{.term-intro #singleton}、対
 
-最初の集合は最も小さな添字型をもつ。それぞれについて帰属関係を特徴づけ、`extensionality`{.Agda} によりこの特徴づけが集合を決定する。
+最初の集合は最も小さな添字型をもつ。点を一つももたない型、一点の型、二点の型である。それぞれについて帰属関係を特徴づける。`extensionality`{.Agda} により、この特徴づけが集合を決定する。
 
-**構成** (`∅`{.Agda}) 空集合は、空型をレベル `ℓ`{.Agda} へ持ち上げた `⊥* {ℓ}`{.Agda} で添字づけられ、添字写像は空関数である。
+**構成** (`∅`{.Agda}) 空集合 `∅`{.Agda} を、空型をレベル `ℓ`{.Agda} へ持ち上げた `⊥* {ℓ}`{.Agda} で添字づけられた集合として定める。添字写像は空関数である。
 <!--/-->
 
 ```agda
@@ -122,11 +134,11 @@ The first sets have the smallest index types. For each of them we characterize m
 ```
 
 <!--en-->
-**Lemma** (`∅-empty`{.Agda}) Nothing belongs to `∅`{.Agda}. A membership in `∅`{.Agda} is a sheaf existential of an index in the empty type `⊥* {ℓ}`{.Agda}, and `absurd♯`{.Agda} refutes it once every index is refuted, which `⊥*-rec`{.Agda} does.
+**Lemma** (`∅-empty`{.Agda}) Nothing belongs to `∅`{.Agda}. A proof of `z ∈ᵗ ∅`{.Agda} is a sheaf existential of a point of a fibre whose index lies in `⊥* {ℓ}`{.Agda}. The function `⊥*-rec`{.Agda} refutes every such point, and `absurd♯`{.Agda} turns these refutations into a refutation of the sheaf existential.
 <!--zh-->
-**引理** (`∅-empty`{.Agda}) 没有任何东西属于 `∅`{.Agda}。属于 `∅`{.Agda} 的成员关系是空类型 `⊥* {ℓ}`{.Agda} 中索引的层化存在量化；只要反驳每个索引，`absurd♯`{.Agda} 就反驳了它，而 `⊥*-rec`{.Agda} 正是这样反驳索引的。
+**引理** (`∅-empty`{.Agda}) 没有任何集合属于 `∅`{.Agda}。`z ∈ᵗ ∅`{.Agda} 的证明是纤维中一点的层化存在量化，而该点的索引位于 `⊥* {ℓ}`{.Agda}。函数 `⊥*-rec`{.Agda} 反驳每个这样的点，`absurd♯`{.Agda} 再把这些反驳变成对层化存在量化的反驳。
 <!--ja-->
-**補題** (`∅-empty`{.Agda}) `∅`{.Agda} には何も属さない。`∅`{.Agda} への帰属は空型 `⊥* {ℓ}`{.Agda} の添字の層化存在量化であり、すべての添字を反駁すれば `absurd♯`{.Agda} がそれを反駁する。添字の反駁は `⊥*-rec`{.Agda} が行う。
+**補題** (`∅-empty`{.Agda}) `∅`{.Agda} にはどの集合も属さない。`z ∈ᵗ ∅`{.Agda} の証明は、添字が `⊥* {ℓ}`{.Agda} にあるファイバーの点の層化存在量化である。関数 `⊥*-rec`{.Agda} がそのような点をすべて反駁し、`absurd♯`{.Agda} がそれらの反駁を層化存在量化の反駁に変える。
 <!--/-->
 
 ```agda
@@ -135,11 +147,11 @@ The first sets have the smallest index types. For each of them we characterize m
 ```
 
 <!--en-->
-**Construction** (`⁅_⁆s`{.Agda}) The singleton `⁅ a ⁆s`{.Agda} has the one-point index type `⊤* {ℓ}`{.Agda}, and its only index is sent to `a`{.Agda}.
+**Construction** (`⁅_⁆s`{.Agda}) For a set `a`{.Agda}, define the singleton `⁅ a ⁆s`{.Agda} as the set indexed by the one-point type `⊤* {ℓ}`{.Agda}, whose only index is sent to `a`{.Agda}.
 <!--zh-->
-**构造** (`⁅_⁆s`{.Agda}) 单元素集 `⁅ a ⁆s`{.Agda} 的索引类型是单点类型 `⊤* {ℓ}`{.Agda}，它唯一的索引被送到 `a`{.Agda}。
+**构造** (`⁅_⁆s`{.Agda}) 给定集合 `a`{.Agda}，把单元素集 `⁅ a ⁆s`{.Agda} 定义为以单点类型 `⊤* {ℓ}`{.Agda} 为索引的集合，其唯一的索引被送到 `a`{.Agda}。
 <!--ja-->
-**構成** (`⁅_⁆s`{.Agda}) 一元集合 `⁅ a ⁆s`{.Agda} の添字型は一点型 `⊤* {ℓ}`{.Agda} であり、その唯一の添字は `a`{.Agda} に送られる。
+**構成** (`⁅_⁆s`{.Agda}) 集合 `a`{.Agda} に対し、一元集合 `⁅ a ⁆s`{.Agda} を、一点型 `⊤* {ℓ}`{.Agda} で添字づけられ、唯一の添字が `a`{.Agda} に送られる集合として定める。
 <!--/-->
 
 ```agda
@@ -148,11 +160,11 @@ The first sets have the smallest index types. For each of them we characterize m
 ```
 
 <!--en-->
-**Lemma** (`singl→`{.Agda}) A member of the singleton equals `a`{.Agda}. The target is the path type `Path♯ z a`{.Agda}, which is null by `nullPath`{.Agda}, because the hierarchy glues paths along irrefutable propositions. The only index is sent to `a`{.Agda}, and reversing the given path yields `z ≡ a`{.Agda}.
+**Lemma** (`singl→`{.Agda}) Every member `z`{.Agda} of `⁅ a ⁆s`{.Agda} equals `a`{.Agda}. The goal `z ≡ a`{.Agda} is the proposition `Path♯ z a`{.Agda}, which is null by `nullPath`{.Agda}, so `sett-out`{.Agda} applies. The only index is sent to `a`{.Agda}, so the path of the fibre has the form `p : a ≡ z`{.Agda}, and `sym p`{.Agda} is the goal.
 <!--zh-->
-**引理** (`singl→`{.Agda}) 单元素集的成员等于 `a`{.Agda}。目标是路径类型 `Path♯ z a`{.Agda}，它由 `nullPath`{.Agda} 是零化命题，因为累积层级沿不可反驳命题粘合路径。唯一的索引被送到 `a`{.Agda}，把给定的路径反转便得到 `z ≡ a`{.Agda}。
+**引理** (`singl→`{.Agda}) `⁅ a ⁆s`{.Agda} 的每个元素 `z`{.Agda} 都等于 `a`{.Agda}。目标 `z ≡ a`{.Agda} 是命题 `Path♯ z a`{.Agda}，由 `nullPath`{.Agda} 它是零化命题，所以 `sett-out`{.Agda} 适用。唯一的索引被送到 `a`{.Agda}，所以纤维中的路径形如 `p : a ≡ z`{.Agda}，而 `sym p`{.Agda} 正是目标。
 <!--ja-->
-**補題** (`singl→`{.Agda}) 一元集合の成員は `a`{.Agda} に等しい。目標はパス型 `Path♯ z a`{.Agda} であり、階層は反論不能な命題に沿ってパスを貼り合わせるので、`nullPath`{.Agda} によりこれは零化命題である。唯一の添字は `a`{.Agda} に送られ、与えられたパスを反転すれば `z ≡ a`{.Agda} が得られる。
+**補題** (`singl→`{.Agda}) `⁅ a ⁆s`{.Agda} のどの要素 `z`{.Agda} も `a`{.Agda} に等しい。ゴール `z ≡ a`{.Agda} は命題 `Path♯ z a`{.Agda} であり、`nullPath`{.Agda} により零化命題なので、`sett-out`{.Agda} が使える。唯一の添字は `a`{.Agda} に送られるので、ファイバーのパスは `p : a ≡ z`{.Agda} の形であり、`sym p`{.Agda} がゴールである。
 <!--/-->
 
 ```agda
@@ -161,11 +173,11 @@ singl→ {a} {z} = sett-out (Path♯ z a) (nullPath z a) λ _ p → sym p
 ```
 
 <!--en-->
-**Lemma** (`singl←`{.Agda}) Conversely, a path from `z`{.Agda} to `a`{.Agda} gives membership. The index `tt*`{.Agda} is sent to `a`{.Agda}, so `sett-in`{.Agda} applies to the reversed path.
+**Lemma** (`singl←`{.Agda}) Conversely, a path `z ≡ a`{.Agda} gives `z ∈ᵗ ⁅ a ⁆s`{.Agda}: the index `tt*`{.Agda} is sent to `a`{.Agda}, so `sett-in`{.Agda} applies to the reversed path.
 <!--zh-->
-**引理** (`singl←`{.Agda}) 反过来，从 `z`{.Agda} 到 `a`{.Agda} 的路径给出成员关系。索引 `tt*`{.Agda} 被送到 `a`{.Agda}，所以 `sett-in`{.Agda} 可作用于反转后的路径。
+**引理** (`singl←`{.Agda}) 反过来，路径 `z ≡ a`{.Agda} 给出 `z ∈ᵗ ⁅ a ⁆s`{.Agda}：索引 `tt*`{.Agda} 被送到 `a`{.Agda}，所以 `sett-in`{.Agda} 可作用于反转后的路径。
 <!--ja-->
-**補題** (`singl←`{.Agda}) 逆に、`z`{.Agda} から `a`{.Agda} へのパスは帰属関係を与える。添字 `tt*`{.Agda} は `a`{.Agda} に送られるので、反転したパスに `sett-in`{.Agda} を適用する。
+**補題** (`singl←`{.Agda}) 逆に、パス `z ≡ a`{.Agda} は `z ∈ᵗ ⁅ a ⁆s`{.Agda} を与える。添字 `tt*`{.Agda} は `a`{.Agda} に送られるので、反転したパスに `sett-in`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda
@@ -174,11 +186,11 @@ singl← p = sett-in tt* (sym p)
 ```
 
 <!--en-->
-**Construction** (`⁅_,_⁆`{.Agda}) The pair `⁅ a , b ⁆`{.Agda} is indexed by two points, the type `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda}, which `⊎-rec`{.Agda} sends to `a`{.Agda} and to `b`{.Agda}. Its members are not decided: a member equals `a`{.Agda} or equals `b`{.Agda} only in the sense of the sheaf existential `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda}, which is the disjunction of the sheaf logic.
+**Construction** (`⁅_,_⁆`{.Agda}) For sets `a`{.Agda} and `b`{.Agda}, define the pair `⁅ a , b ⁆`{.Agda} as the set indexed by the two-point type `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda}; the eliminator `⊎-rec`{.Agda} sends the left point to `a`{.Agda} and the right point to `b`{.Agda}.
 <!--zh-->
-**构造** (`⁅_,_⁆`{.Agda}) 配对 `⁅ a , b ⁆`{.Agda} 以两个点为索引，即类型 `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda}，`⊎-rec`{.Agda} 把它们分别送到 `a`{.Agda} 与 `b`{.Agda}。它的成员并未被判定：成员等于 `a`{.Agda} 或等于 `b`{.Agda}，仅在层化存在量化 `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda} 的意义下成立，这就是[层]{.term-ref #sheaf}上逻辑的析取。
+**构造** (`⁅_,_⁆`{.Agda}) 给定集合 `a`{.Agda} 与 `b`{.Agda}，把配对 `⁅ a , b ⁆`{.Agda} 定义为以两点类型 `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda} 为索引的集合；消去子 `⊎-rec`{.Agda} 把左边的点送到 `a`{.Agda}，把右边的点送到 `b`{.Agda}。
 <!--ja-->
-**構成** (`⁅_,_⁆`{.Agda}) 対 `⁅ a , b ⁆`{.Agda} は二点、すなわち型 `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda} で添字づけられ、`⊎-rec`{.Agda} がそれらを `a`{.Agda} と `b`{.Agda} に送る。その成員はどちらであるか判定されていない。成員が `a`{.Agda} に等しいか `b`{.Agda} に等しいかは、層化存在量化 `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda} の意味でのみ成り立ち、これが層の論理の選言である。
+**構成** (`⁅_,_⁆`{.Agda}) 集合 `a`{.Agda} と `b`{.Agda} に対し、対 `⁅ a , b ⁆`{.Agda} を、二点型 `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda} で添字づけられた集合として定める。除去子 `⊎-rec`{.Agda} が左の点を `a`{.Agda} に、右の点を `b`{.Agda} に送る。
 <!--/-->
 
 ```agda
@@ -187,26 +199,43 @@ singl← p = sett-in tt* (sym p)
 ```
 
 <!--en-->
-**Lemma** (`pair→`{.Agda}) A member of `⁅ a , b ⁆`{.Agda} satisfies the disjunction. The function `which`{.Agda} converts a point of the fibre into one of the two alternatives, and `map♯`{.Agda} applies it under the sheaf existential.
+Which of `a`{.Agda} and `b`{.Agda} does a member `z`{.Agda} of the pair equal? Membership supplies an index only under the sheaf existential, so the answer is a disjunction in the strong form: the sheaf existential `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda} of the sum of the two equalities. It does not decide which of the two holds.
+
+**Lemma** (`pair→`{.Agda}) Every member `z`{.Agda} of `⁅ a , b ⁆`{.Agda} satisfies this disjunction.
 <!--zh-->
-**引理** (`pair→`{.Agda}) `⁅ a , b ⁆`{.Agda} 的成员满足这个析取。函数 `which`{.Agda} 把纤维中的一点转换为两个选项之一，`map♯`{.Agda} 在层化存在量化之下作用它。
+配对的元素 `z`{.Agda} 等于 `a`{.Agda} 与 `b`{.Agda} 中的哪一个？成员关系只在层化存在量化之下提供索引，所以答案是强形式的析取，即两个等式之和的层化存在量化 `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda}。它并不判定两者中哪一个成立。
+
+**引理** (`pair→`{.Agda}) `⁅ a , b ⁆`{.Agda} 的每个元素 `z`{.Agda} 都满足这个析取。
 <!--ja-->
-**補題** (`pair→`{.Agda}) `⁅ a , b ⁆`{.Agda} の成員はこの選言を満たす。関数 `which`{.Agda} はファイバーの点を二つの選択肢の一方に変換し、`map♯`{.Agda} がそれを層化存在量化の下で適用する。
+対の要素 `z`{.Agda} は `a`{.Agda} と `b`{.Agda} のどちらに等しいだろうか。帰属は層化存在量化のもとでしか添字を与えないので、答えは強い形の選言、すなわち二つの等式の直和の層化存在量化 `∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]`{.Agda} である。どちらが成り立つかは、これによって判定されない。
+
+**補題** (`pair→`{.Agda}) `⁅ a , b ⁆`{.Agda} のどの要素 `z`{.Agda} もこの選言を満たす。
 <!--/-->
 
 ```agda
 pair→ : {a b z : V♯} → z ∈ᵗ ⁅ a , b ⁆ → ∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ]
+```
+
+<!--en-->
+**Proof** Apply `map♯`{.Agda} to a function `which`{.Agda} that turns a point of the fibre into one of the two alternatives.
+<!--zh-->
+**证明** 把 `map♯`{.Agda} 作用于函数 `which`{.Agda}，它把纤维中的一点变成两个选项之一。
+<!--ja-->
+**証明** ファイバーの点を二つの選択肢の一方に変える関数 `which`{.Agda} に `map♯`{.Agda} を適用する。
+<!--/-->
+
+```agda
 pair→ {a} {b} {z} = map♯ which
   where
   which : fiber (⊎-rec (λ _ → a) (λ _ → b)) z → (z ≡ a) ⊎ (z ≡ b)
 ```
 
 <!--en-->
-The index `inl _`{.Agda} gives the left alternative and the index `inr _`{.Agda} the right one. In both cases the path of the fibre is reversed.
+Split on the index. The left index `inl _`{.Agda} is sent to `a`{.Agda}, so the reversed path of the fibre is the left alternative `z ≡ a`{.Agda}; the right index `inr _`{.Agda} gives the right alternative in the same way.
 <!--zh-->
-索引 `inl _`{.Agda} 给出左选项，索引 `inr _`{.Agda} 给出右选项。两种情形下都要把纤维的路径反转。
+对索引分情形。左边的索引 `inl _`{.Agda} 被送到 `a`{.Agda}，所以把纤维的路径反转就得到左选项 `z ≡ a`{.Agda}；右边的索引 `inr _`{.Agda} 同样给出右选项。
 <!--ja-->
-添字 `inl _`{.Agda} は左の選択肢を、添字 `inr _`{.Agda} は右の選択肢を与える。どちらの場合もファイバーのパスを反転する。
+添字について場合分けする。左の添字 `inl _`{.Agda} は `a`{.Agda} に送られるので、ファイバーのパスを反転すれば左の選択肢 `z ≡ a`{.Agda} になる。右の添字 `inr _`{.Agda} も同様に右の選択肢を与える。
 <!--/-->
 
 ```agda
@@ -215,15 +244,26 @@ The index `inl _`{.Agda} gives the left alternative and the index `inr _`{.Agda}
 ```
 
 <!--en-->
-**Lemma** (`pair←`{.Agda}) Conversely, the disjunction gives a member. The function `back`{.Agda} converts each alternative into a point of the fibre, and `map♯`{.Agda} applies it under the sheaf existential.
+**Lemma** (`pair←`{.Agda}) Conversely, the disjunction gives membership in `⁅ a , b ⁆`{.Agda}.
 <!--zh-->
-**引理** (`pair←`{.Agda}) 反过来，这个析取给出成员关系。函数 `back`{.Agda} 把每个选项转换为纤维中的一点，`map♯`{.Agda} 在层化存在量化之下作用它。
+**引理** (`pair←`{.Agda}) 反过来，这个析取给出属于 `⁅ a , b ⁆`{.Agda} 的成员关系。
 <!--ja-->
-**補題** (`pair←`{.Agda}) 逆に、この選言は帰属関係を与える。関数 `back`{.Agda} は各選択肢をファイバーの点に変換し、`map♯`{.Agda} がそれを層化存在量化の下で適用する。
+**補題** (`pair←`{.Agda}) 逆に、この選言は `⁅ a , b ⁆`{.Agda} への帰属を与える。
 <!--/-->
 
 ```agda
 pair← : {a b z : V♯} → ∥ (z ≡ a) ⊎ (z ≡ b) ∥♯[ ℓ ] → z ∈ᵗ ⁅ a , b ⁆
+```
+
+<!--en-->
+**Proof** Apply `map♯`{.Agda} to a function `back`{.Agda} that turns each alternative into a point of the fibre.
+<!--zh-->
+**证明** 把 `map♯`{.Agda} 作用于函数 `back`{.Agda}，它把每个选项变成纤维中的一点。
+<!--ja-->
+**証明** 各選択肢をファイバーの点に変える関数 `back`{.Agda} に `map♯`{.Agda} を適用する。
+<!--/-->
+
+```agda
 pair← {a} {b} {z} = map♯ back
   where
   back : (z ≡ a) ⊎ (z ≡ b) → fiber (⊎-rec (λ _ → a) (λ _ → b)) z
@@ -243,15 +283,26 @@ The left alternative uses the index `inl tt*`{.Agda} and the right alternative t
 ```
 
 <!--en-->
-**Lemma** (`pair-singleton`{.Agda}) The pair `⁅ a , a ⁆`{.Agda} equals the singleton `⁅ a ⁆s`{.Agda}. By `extensionality`{.Agda} it suffices to compare members. A member `z`{.Agda} of the pair satisfies `(z ≡ a) ⊎ (z ≡ a)`{.Agda} by `pair→`{.Agda}. The goal `z ∈ ⁅ a ⁆s`{.Agda} is a null proposition, so `recΩ`{.Agda} eliminates the sheaf existential, and both alternatives are handled by `singl←`{.Agda}.
+**Lemma** (`pair-singleton`{.Agda}) For every set `a`{.Agda}, the pair `⁅ a , a ⁆`{.Agda} equals the singleton `⁅ a ⁆s`{.Agda}.
 <!--zh-->
-**引理** (`pair-singleton`{.Agda}) 配对 `⁅ a , a ⁆`{.Agda} 等于单元素集 `⁅ a ⁆s`{.Agda}。由 `extensionality`{.Agda}，只需比较成员。由 `pair→`{.Agda}，配对的成员 `z`{.Agda} 满足 `(z ≡ a) ⊎ (z ≡ a)`{.Agda}。目标 `z ∈ ⁅ a ⁆s`{.Agda} 是零化命题，所以 `recΩ`{.Agda} 可以消去层化存在量化，两个选项都由 `singl←`{.Agda} 处理。
+**引理** (`pair-singleton`{.Agda}) 对每个集合 `a`{.Agda}，配对 `⁅ a , a ⁆`{.Agda} 等于单元素集 `⁅ a ⁆s`{.Agda}。
 <!--ja-->
-**補題** (`pair-singleton`{.Agda}) 対 `⁅ a , a ⁆`{.Agda} は一元集合 `⁅ a ⁆s`{.Agda} に等しい。`extensionality`{.Agda} により成員を比べれば十分である。`pair→`{.Agda} により、対の成員 `z`{.Agda} は `(z ≡ a) ⊎ (z ≡ a)`{.Agda} を満たす。目標 `z ∈ ⁅ a ⁆s`{.Agda} は零化命題なので、`recΩ`{.Agda} が層化存在量化を除去でき、どちらの選択肢も `singl←`{.Agda} で処理される。
+**補題** (`pair-singleton`{.Agda}) どの集合 `a`{.Agda} についても、対 `⁅ a , a ⁆`{.Agda} は一元集合 `⁅ a ⁆s`{.Agda} に等しい。
 <!--/-->
 
 ```agda
 pair-singleton : (a : V♯) → ⁅ a , a ⁆ ≡ ⁅ a ⁆s
+```
+
+<!--en-->
+**Proof** By `extensionality`{.Agda} it suffices to give the two inclusions `sub₁`{.Agda} and `sub₂`{.Agda}. For `sub₁`{.Agda}, let `h`{.Agda} prove that `z`{.Agda} belongs to the pair. By `pair→`{.Agda}, `h`{.Agda} gives the sheaf existential of `(z ≡ a) ⊎ (z ≡ a)`{.Agda}. The goal is the underlying type of the truth value `z ∈ ⁅ a ⁆s`{.Agda} of `Ω♯⁺ ℓ`{.Agda}, so `recΩ`{.Agda} eliminates the sheaf existential, and `singl←`{.Agda} handles both alternatives.
+<!--zh-->
+**证明** 由 `extensionality`{.Agda}，只需给出两个包含 `sub₁`{.Agda} 与 `sub₂`{.Agda}。对 `sub₁`{.Agda}，设 `h`{.Agda} 证明 `z`{.Agda} 属于配对。由 `pair→`{.Agda}，`h`{.Agda} 给出 `(z ≡ a) ⊎ (z ≡ a)`{.Agda} 的层化存在量化。目标是 `Ω♯⁺ ℓ`{.Agda} 中的真值 `z ∈ ⁅ a ⁆s`{.Agda} 的底层类型，所以 `recΩ`{.Agda} 可以消去层化存在量化，而两个选项都由 `singl←`{.Agda} 处理。
+<!--ja-->
+**証明** `extensionality`{.Agda} により、二つの包含 `sub₁`{.Agda} と `sub₂`{.Agda} を与えれば十分である。`sub₁`{.Agda} では、`h`{.Agda} を `z`{.Agda} が対に属する証明とする。`pair→`{.Agda} により、`h`{.Agda} は `(z ≡ a) ⊎ (z ≡ a)`{.Agda} の層化存在量化を与える。ゴールは `Ω♯⁺ ℓ`{.Agda} の真理値 `z ∈ ⁅ a ⁆s`{.Agda} の基礎型なので、`recΩ`{.Agda} が層化存在量化を除去でき、どちらの選択肢も `singl←`{.Agda} が処理する。
+<!--/-->
+
+```agda
 pair-singleton a = extensionality ⁅ a , a ⁆ ⁅ a ⁆s sub₁ sub₂
   where
   sub₁ : (z : V♯) → z ∈ᵗ ⁅ a , a ⁆ → z ∈ᵗ ⁅ a ⁆s
@@ -259,11 +310,11 @@ pair-singleton a = extensionality ⁅ a , a ⁆ ⁅ a ⁆s sub₁ sub₂
 ```
 
 <!--en-->
-For the other inclusion, a member of the singleton equals `a`{.Agda} by `singl→`{.Agda}, and `pair←`{.Agda} applied to the left alternative gives membership in the pair.
+For `sub₂`{.Agda}, a member of the singleton equals `a`{.Agda} by `singl→`{.Agda}, and `pair←`{.Agda} applied to the left alternative puts it in the pair.
 <!--zh-->
-对于另一个包含，由 `singl→`{.Agda}，单元素集的成员等于 `a`{.Agda}，再把 `pair←`{.Agda} 作用于左选项，便得到属于配对的成员关系。
+对 `sub₂`{.Agda}，由 `singl→`{.Agda}，单元素集的元素等于 `a`{.Agda}，再把 `pair←`{.Agda} 作用于左选项，它便属于配对。
 <!--ja-->
-もう一方の包含については、`singl→`{.Agda} により一元集合の成員は `a`{.Agda} に等しく、左の選択肢に `pair←`{.Agda} を適用すれば対への帰属関係が得られる。
+`sub₂`{.Agda} では、`singl→`{.Agda} により一元集合の要素は `a`{.Agda} に等しく、左の選択肢に `pair←`{.Agda} を適用すればそれは対に属する。
 <!--/-->
 
 ```agda
@@ -274,21 +325,21 @@ For the other inclusion, a member of the singleton equals `a`{.Agda} by `singl�
 <!--en-->
 ## Unions
 
-The union of a family `f`{.Agda} gathers the members of its values. A member of `f x`{.Agda} is read through its canonical presentation: `⟪ f x ⟫`{.Agda} is the small type of members of `f x`{.Agda}, and `⟪ f x ⟫↪`{.Agda} embeds it into the hierarchy. The index type of the union is therefore the type of pairs of an index `x`{.Agda} and a member of `f x`{.Agda}. This is the first place where `Ω♯r`{.Agda} is used, since the presentations come from it.
+The union of a family `f`{.Agda} collects the members of its values. To index them we need an index type for the members of each `f x`{.Agda}, and the canonical presentation supplies one: `⟪ f x ⟫`{.Agda} is a type at level `ℓ`{.Agda}, and `⟪ f x ⟫↪`{.Agda} sends each of its indices to a member of `f x`{.Agda}. This is the first use of `Ω♯r`{.Agda} in the chapter, since the presentations rest on it.
 
-**Construction** (`⋃ᶠ`{.Agda}) The union of the family `f`{.Agda} indexed by `X`{.Agda} has the index type `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda}, and sends the pair `x , m`{.Agda} to the member of `f x`{.Agda} that `m`{.Agda} presents.
+**Construction** (`⋃ᶠ`{.Agda}) For a type `X`{.Agda} at level `ℓ`{.Agda} and a family `f : X → V♯`{.Agda}, define the union `⋃ᶠ X f`{.Agda} as the set indexed by the type `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda} of pairs of an index `x`{.Agda} and an index `m`{.Agda} of `⟪ f x ⟫`{.Agda}; the pair `x , m`{.Agda} is sent to the member `⟪ f x ⟫↪ m`{.Agda}.
 <!--zh-->
 ## 并集
 
-族 `f`{.Agda} 的并集收集它各个取值的成员。`f x`{.Agda} 的成员经由它的典范呈现来读取：`⟪ f x ⟫`{.Agda} 是 `f x`{.Agda} 的成员所构成的小类型，`⟪ f x ⟫↪`{.Agda} 把它嵌入累积层级。所以并集的索引类型就是由索引 `x`{.Agda} 与 `f x`{.Agda} 的一个成员构成的序对的类型。这是 `Ω♯r`{.Agda} 第一次被用到，因为呈现来自它。
+族 `f`{.Agda} 的并集收集它各个值的元素。要为这些元素编号，需要为每个 `f x`{.Agda} 的元素准备一个索引类型，典范呈现正好提供它：`⟪ f x ⟫`{.Agda} 是等级 `ℓ`{.Agda} 上的类型，`⟪ f x ⟫↪`{.Agda} 把它的每个索引送到 `f x`{.Agda} 的一个元素。由于呈现依赖 `Ω♯r`{.Agda}，这是本章第一次用到它。
 
-**构造** (`⋃ᶠ`{.Agda}) 以 `X`{.Agda} 为索引的族 `f`{.Agda} 的并集，其索引类型是 `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda}，并把序对 `x , m`{.Agda} 送到 `m`{.Agda} 所呈现的 `f x`{.Agda} 的成员。
+**构造** (`⋃ᶠ`{.Agda}) 给定等级 `ℓ`{.Agda} 的类型 `X`{.Agda} 与族 `f : X → V♯`{.Agda}，把并集 `⋃ᶠ X f`{.Agda} 定义为以类型 `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda} 为索引的集合，这个类型由索引 `x`{.Agda} 与 `⟪ f x ⟫`{.Agda} 的索引 `m`{.Agda} 构成的序对组成；序对 `x , m`{.Agda} 被送到元素 `⟪ f x ⟫↪ m`{.Agda}。
 <!--ja-->
 ## 和集合
 
-族 `f`{.Agda} の和集合は、その各値の成員を集める。`f x`{.Agda} の成員は標準的な提示を通して読む。`⟪ f x ⟫`{.Agda} は `f x`{.Agda} の成員からなる小さな型であり、`⟪ f x ⟫↪`{.Agda} がそれを階層へ埋め込む。したがって和集合の添字型は、添字 `x`{.Agda} と `f x`{.Agda} の成員との対の型である。提示は `Ω♯r`{.Agda} から来るので、ここが `Ω♯r`{.Agda} が最初に使われる場所である。
+族 `f`{.Agda} の和集合は、その各値の要素を集める。それらを添字づけるには各 `f x`{.Agda} の要素の添字型が必要であり、正準な提示がそれを与える。`⟪ f x ⟫`{.Agda} はレベル `ℓ`{.Agda} の型であり、`⟪ f x ⟫↪`{.Agda} はその各添字を `f x`{.Agda} の要素に送る。提示は `Ω♯r`{.Agda} に基づくので、本章で `Ω♯r`{.Agda} を使うのはここが最初である。
 
-**構成** (`⋃ᶠ`{.Agda}) `X`{.Agda} で添字づけられた族 `f`{.Agda} の和集合は、添字型 `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda} をもち、対 `x , m`{.Agda} を `m`{.Agda} が提示する `f x`{.Agda} の成員へ送る。
+**構成** (`⋃ᶠ`{.Agda}) レベル `ℓ`{.Agda} の型 `X`{.Agda} と族 `f : X → V♯`{.Agda} に対し、和集合 `⋃ᶠ X f`{.Agda} を、添字 `x`{.Agda} と `⟪ f x ⟫`{.Agda} の添字 `m`{.Agda} との対の型 `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda} で添字づけられた集合として定める。対 `x , m`{.Agda} は要素 `⟪ f x ⟫↪ m`{.Agda} に送られる。
 <!--/-->
 
 ```agda
@@ -297,11 +348,11 @@ The union of a family `f`{.Agda} gathers the members of its values. A member of 
 ```
 
 <!--en-->
-**Lemma** (`⋃ᶠ→`{.Agda}) A member of the union lies in some `f x`{.Agda}, in the sense of the sheaf existential. Under `map♯`{.Agda}, a point of the fibre is an index `x`{.Agda} and a member `m`{.Agda} of `f x`{.Agda} whose image is `z`{.Agda}. The proof that `z`{.Agda} belongs to `f x`{.Agda} is `member`{.Agda}, transported along that path.
+**Lemma** (`⋃ᶠ→`{.Agda}) Every member `z`{.Agda} of `⋃ᶠ X f`{.Agda} belongs to some `f x`{.Agda}, in the sense of the sheaf existential. Under `map♯`{.Agda}, a point of the fibre consists of an index `x`{.Agda}, an index `m`{.Agda} of `⟪ f x ⟫`{.Agda} and a path from `⟪ f x ⟫↪ m`{.Agda} to `z`{.Agda}. By `member`{.Agda}, `⟪ f x ⟫↪ m`{.Agda} belongs to `f x`{.Agda}, and transporting this proof along the path gives `z ∈ᵗ f x`{.Agda}.
 <!--zh-->
-**引理** (`⋃ᶠ→`{.Agda}) 并集的成员属于某个 `f x`{.Agda}，这是在层化存在量化的意义下说的。在 `map♯`{.Agda} 之下，纤维中的一点是索引 `x`{.Agda} 与 `f x`{.Agda} 的成员 `m`{.Agda}，且 `m`{.Agda} 的像是 `z`{.Agda}。`z`{.Agda} 属于 `f x`{.Agda} 的证明就是 `member`{.Agda}，再沿这条路径传输。
+**引理** (`⋃ᶠ→`{.Agda}) `⋃ᶠ X f`{.Agda} 的每个元素 `z`{.Agda} 在层化存在量化的意义下属于某个 `f x`{.Agda}。在 `map♯`{.Agda} 之下，纤维中的一点由索引 `x`{.Agda}、`⟪ f x ⟫`{.Agda} 的索引 `m`{.Agda} 以及从 `⟪ f x ⟫↪ m`{.Agda} 到 `z`{.Agda} 的路径组成。由 `member`{.Agda}，`⟪ f x ⟫↪ m`{.Agda} 属于 `f x`{.Agda}，把这个证明沿路径传输就得到 `z ∈ᵗ f x`{.Agda}。
 <!--ja-->
-**補題** (`⋃ᶠ→`{.Agda}) 和集合の成員は、層化存在量化の意味である `f x`{.Agda} に属する。`map♯`{.Agda} の下で、ファイバーの点は添字 `x`{.Agda} と `f x`{.Agda} の成員 `m`{.Agda} であり、`m`{.Agda} の像が `z`{.Agda} である。`z`{.Agda} が `f x`{.Agda} に属する証明は `member`{.Agda} をそのパスに沿って輸送したものである。
+**補題** (`⋃ᶠ→`{.Agda}) `⋃ᶠ X f`{.Agda} のどの要素 `z`{.Agda} も、層化存在量化の意味で、ある `f x`{.Agda} に属する。`map♯`{.Agda} のもとで、ファイバーの点は、添字 `x`{.Agda}、`⟪ f x ⟫`{.Agda} の添字 `m`{.Agda}、`⟪ f x ⟫↪ m`{.Agda} から `z`{.Agda} へのパスからなる。`member`{.Agda} により `⟪ f x ⟫↪ m`{.Agda} は `f x`{.Agda} に属し、この証明をパスに沿って輸送すれば `z ∈ᵗ f x`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -311,11 +362,11 @@ The union of a family `f`{.Agda} gathers the members of its values. A member of 
 ```
 
 <!--en-->
-**Lemma** (`⋃ᶠ←`{.Agda}) Conversely, suppose that `z`{.Agda} belongs to `f x`{.Agda} for some `x`{.Agda}. The function `∈-asFiber`{.Agda} converts this membership into a member `m`{.Agda} of the presentation of `f x`{.Agda} and a path from its image to `z`{.Agda}. The pair `x , m`{.Agda} is then the required index.
+**Lemma** (`⋃ᶠ←`{.Agda}) Conversely, if `z`{.Agda} belongs to some `f x`{.Agda}, then `z`{.Agda} belongs to the union. Under `map♯`{.Agda}, let `x`{.Agda} and `r : z ∈ᵗ f x`{.Agda} be given. The lemma `∈-asFiber`{.Agda} turns `r`{.Agda} into an index `m`{.Agda} of `⟪ f x ⟫`{.Agda} with a path from `⟪ f x ⟫↪ m`{.Agda} to `z`{.Agda}, so `x , m`{.Agda} with this path is a point of the fibre.
 <!--zh-->
-**引理** (`⋃ᶠ←`{.Agda}) 反过来，设 `z`{.Agda} 属于某个 `f x`{.Agda}。函数 `∈-asFiber`{.Agda} 把这个成员关系转换成 `f x`{.Agda} 的呈现中的一个成员 `m`{.Agda}，以及从它的像到 `z`{.Agda} 的一条路径。于是序对 `x , m`{.Agda} 就是所需的索引。
+**引理** (`⋃ᶠ←`{.Agda}) 反过来，若 `z`{.Agda} 属于某个 `f x`{.Agda}，则 `z`{.Agda} 属于并集。在 `map♯`{.Agda} 之下，设给定 `x`{.Agda} 与 `r : z ∈ᵗ f x`{.Agda}。引理 `∈-asFiber`{.Agda} 把 `r`{.Agda} 变成 `⟪ f x ⟫`{.Agda} 的索引 `m`{.Agda}，以及从 `⟪ f x ⟫↪ m`{.Agda} 到 `z`{.Agda} 的路径，于是 `x , m`{.Agda} 连同这条路径是纤维中的一点。
 <!--ja-->
-**補題** (`⋃ᶠ←`{.Agda}) 逆に、`z`{.Agda} がある `f x`{.Agda} に属するとする。関数 `∈-asFiber`{.Agda} はこの帰属関係を、`f x`{.Agda} の提示の成員 `m`{.Agda} と、その像から `z`{.Agda} へのパスに変換する。すると対 `x , m`{.Agda} が求める添字である。
+**補題** (`⋃ᶠ←`{.Agda}) 逆に、`z`{.Agda} がある `f x`{.Agda} に属するなら、`z`{.Agda} は和集合に属する。`map♯`{.Agda} のもとで、`x`{.Agda} と `r : z ∈ᵗ f x`{.Agda} が与えられたとする。補題 `∈-asFiber`{.Agda} は `r`{.Agda} を、`⟪ f x ⟫`{.Agda} の添字 `m`{.Agda} と、`⟪ f x ⟫↪ m`{.Agda} から `z`{.Agda} へのパスに変える。したがって `x , m`{.Agda} とこのパスがファイバーの点になる。
 <!--/-->
 
 ```agda
@@ -324,11 +375,11 @@ The union of a family `f`{.Agda} gathers the members of its values. A member of 
 ```
 
 <!--en-->
-**Construction** (`⋃_`{.Agda}) The union of a set `v`{.Agda} is the union of the family of its members, indexed by the presentation `⟪ v ⟫`{.Agda} and embedded by `⟪ v ⟫↪`{.Agda}.
+**Construction** (`⋃_`{.Agda}) For a set `v`{.Agda}, define `⋃ v`{.Agda} as the union of the family of its members: the family `⟪ v ⟫↪`{.Agda}, indexed by `⟪ v ⟫`{.Agda}.
 <!--zh-->
-**构造** (`⋃_`{.Agda}) 集合 `v`{.Agda} 的并集，是由它的成员构成的族的并集，该族以呈现 `⟪ v ⟫`{.Agda} 为索引，并由 `⟪ v ⟫↪`{.Agda} 嵌入。
+**构造** (`⋃_`{.Agda}) 给定集合 `v`{.Agda}，把 `⋃ v`{.Agda} 定义为它的元素所成之族的并集：这个族是以 `⟪ v ⟫`{.Agda} 为索引的 `⟪ v ⟫↪`{.Agda}。
 <!--ja-->
-**構成** (`⋃_`{.Agda}) 集合 `v`{.Agda} の和集合は、その成員からなる族の和集合であり、この族は提示 `⟪ v ⟫`{.Agda} で添字づけられ、`⟪ v ⟫↪`{.Agda} で埋め込まれる。
+**構成** (`⋃_`{.Agda}) 集合 `v`{.Agda} に対し、`⋃ v`{.Agda} をその要素の族の和集合として定める。この族は `⟪ v ⟫`{.Agda} で添字づけられた `⟪ v ⟫↪`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -338,11 +389,11 @@ infix 30 ⋃_
 ```
 
 <!--en-->
-**Lemma** (`⋃→`{.Agda}) A member of `⋃ v`{.Agda} lies in some member of `v`{.Agda}. By `⋃ᶠ→`{.Agda} we obtain an index `m`{.Agda} of the presentation, and the set `⟪ v ⟫↪ m`{.Agda} belongs to `v`{.Agda} by `member`{.Agda}.
+**Lemma** (`⋃→`{.Agda}) Every member `z`{.Agda} of `⋃ v`{.Agda} belongs to some member `y`{.Agda} of `v`{.Agda}, in the sense of the sheaf existential. By `⋃ᶠ→`{.Agda}, `z`{.Agda} belongs to `⟪ v ⟫↪ m`{.Agda} for some index `m`{.Agda}; this set is the required `y`{.Agda}, and it belongs to `v`{.Agda} by `member`{.Agda}.
 <!--zh-->
-**引理** (`⋃→`{.Agda}) `⋃ v`{.Agda} 的成员属于 `v`{.Agda} 的某个成员。由 `⋃ᶠ→`{.Agda} 得到呈现的一个索引 `m`{.Agda}，而集合 `⟪ v ⟫↪ m`{.Agda} 由 `member`{.Agda} 属于 `v`{.Agda}。
+**引理** (`⋃→`{.Agda}) `⋃ v`{.Agda} 的每个元素 `z`{.Agda} 在层化存在量化的意义下属于 `v`{.Agda} 的某个元素 `y`{.Agda}。由 `⋃ᶠ→`{.Agda}，有索引 `m`{.Agda} 使 `z`{.Agda} 属于 `⟪ v ⟫↪ m`{.Agda}；这个集合就是所需的 `y`{.Agda}，由 `member`{.Agda} 它属于 `v`{.Agda}。
 <!--ja-->
-**補題** (`⋃→`{.Agda}) `⋃ v`{.Agda} の成員は `v`{.Agda} のある成員に属する。`⋃ᶠ→`{.Agda} により提示の添字 `m`{.Agda} が得られ、集合 `⟪ v ⟫↪ m`{.Agda} は `member`{.Agda} により `v`{.Agda} に属する。
+**補題** (`⋃→`{.Agda}) `⋃ v`{.Agda} のどの要素 `z`{.Agda} も、層化存在量化の意味で、`v`{.Agda} のある要素 `y`{.Agda} に属する。`⋃ᶠ→`{.Agda} により、ある添字 `m`{.Agda} について `z`{.Agda} は `⟪ v ⟫↪ m`{.Agda} に属する。この集合が求める `y`{.Agda} であり、`member`{.Agda} により `v`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -351,26 +402,37 @@ infix 30 ⋃_
 ```
 
 <!--en-->
-**Lemma** (`⋃←`{.Agda}) Conversely, suppose that `z`{.Agda} belongs to a member `y`{.Agda} of `v`{.Agda}. The function `pick`{.Agda} must turn this pair of memberships into an index of the union, that is, a member of the presentation of `v`{.Agda} whose image carries `z`{.Agda}.
+**Lemma** (`⋃←`{.Agda}) Conversely, if `z`{.Agda} belongs to some member `y`{.Agda} of `v`{.Agda}, then `z`{.Agda} belongs to `⋃ v`{.Agda}.
 <!--zh-->
-**引理** (`⋃←`{.Agda}) 反过来，设 `z`{.Agda} 属于 `v`{.Agda} 的某个成员 `y`{.Agda}。函数 `pick`{.Agda} 必须把这对成员关系变成并集的一个索引，也就是 `v`{.Agda} 的呈现中的一个成员，其像含有 `z`{.Agda}。
+**引理** (`⋃←`{.Agda}) 反过来，若 `z`{.Agda} 属于 `v`{.Agda} 的某个元素 `y`{.Agda}，则 `z`{.Agda} 属于 `⋃ v`{.Agda}。
 <!--ja-->
-**補題** (`⋃←`{.Agda}) 逆に、`z`{.Agda} が `v`{.Agda} のある成員 `y`{.Agda} に属するとする。関数 `pick`{.Agda} は、この二つの帰属関係の対を和集合の添字、すなわち像が `z`{.Agda} を含む `v`{.Agda} の提示の成員に変えなければならない。
+**補題** (`⋃←`{.Agda}) 逆に、`z`{.Agda} が `v`{.Agda} のある要素 `y`{.Agda} に属するなら、`z`{.Agda} は `⋃ v`{.Agda} に属する。
 <!--/-->
 
 ```agda
 ⋃← : {v z : V♯} → ∥ Σ[ y ∶ V♯ ] (y ∈ᵗ v) × (z ∈ᵗ y) ∥♯[ ℓ ] → z ∈ᵗ ⋃ v
+```
+
+<!--en-->
+**Proof** By `⋃ᶠ←`{.Agda} it suffices to find, under the sheaf existential, an index `m`{.Agda} of `⟪ v ⟫`{.Agda} with `z ∈ᵗ ⟪ v ⟫↪ m`{.Agda}. The function `pick`{.Agda} finds it from `y`{.Agda} and the two memberships, and `map♯`{.Agda} applies it under the sheaf existential.
+<!--zh-->
+**证明** 由 `⋃ᶠ←`{.Agda}，只需在层化存在量化之下找到 `⟪ v ⟫`{.Agda} 的索引 `m`{.Agda}，使 `z ∈ᵗ ⟪ v ⟫↪ m`{.Agda}。函数 `pick`{.Agda} 从 `y`{.Agda} 与两个成员关系证明中找出它，`map♯`{.Agda} 在层化存在量化之下作用它。
+<!--ja-->
+**証明** `⋃ᶠ←`{.Agda} により、層化存在量化のもとで `z ∈ᵗ ⟪ v ⟫↪ m`{.Agda} となる `⟪ v ⟫`{.Agda} の添字 `m`{.Agda} を見つければ十分である。関数 `pick`{.Agda} が `y`{.Agda} と二つの帰属の証明からそれを見つけ、`map♯`{.Agda} がそれを層化存在量化のもとで適用する。
+<!--/-->
+
+```agda
 ⋃← {v} {z} t = ⋃ᶠ← (map♯ pick t)
   where
   pick : Σ[ y ∶ V♯ ] (y ∈ᵗ v) × (z ∈ᵗ y) → Σ[ m ∶ ⟪ v ⟫ ] z ∈ᵗ ⟪ v ⟫↪ m
 ```
 
 <!--en-->
-The index is the one that `∈-asFiber`{.Agda} extracts from the membership of `y`{.Agda} in `v`{.Agda}. Its image is `y`{.Agda}, so the membership of `z`{.Agda} in `y`{.Agda} is transported along the reversed path.
+Applied to the proof of `y ∈ᵗ v`{.Agda}, `∈-asFiber`{.Agda} gives the index `m`{.Agda} and a path from `⟪ v ⟫↪ m`{.Agda} to `y`{.Agda}. Transporting the proof of `z ∈ᵗ y`{.Agda} along the reversed path gives `z ∈ᵗ ⟪ v ⟫↪ m`{.Agda}.
 <!--zh-->
-索引取自 `∈-asFiber`{.Agda} 从 `y`{.Agda} 属于 `v`{.Agda} 的成员关系中提取出的那个。它的像是 `y`{.Agda}，所以 `z`{.Agda} 属于 `y`{.Agda} 的成员关系沿反转的路径传输。
+把 `∈-asFiber`{.Agda} 作用于 `y ∈ᵗ v`{.Agda} 的证明，得到索引 `m`{.Agda} 以及从 `⟪ v ⟫↪ m`{.Agda} 到 `y`{.Agda} 的路径。把 `z ∈ᵗ y`{.Agda} 的证明沿反转的路径传输，就得到 `z ∈ᵗ ⟪ v ⟫↪ m`{.Agda}。
 <!--ja-->
-添字は、`y`{.Agda} が `v`{.Agda} に属する帰属関係から `∈-asFiber`{.Agda} が取り出すものである。その像は `y`{.Agda} なので、`z`{.Agda} が `y`{.Agda} に属する帰属関係を反転したパスに沿って輸送する。
+`y ∈ᵗ v`{.Agda} の証明に `∈-asFiber`{.Agda} を適用すると、添字 `m`{.Agda} と、`⟪ v ⟫↪ m`{.Agda} から `y`{.Agda} へのパスが得られる。`z ∈ᵗ y`{.Agda} の証明を反転したパスに沿って輸送すれば、`z ∈ᵗ ⟪ v ⟫↪ m`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -381,21 +443,21 @@ The index is the one that `∈-asFiber`{.Agda} extracts from the membership of `
 <!--en-->
 ## Successors and the natural numbers
 
-The successor of `x`{.Agda} adds `x`{.Agda} itself to its members. Its index type is the sum of the presentation `⟪ x ⟫`{.Agda}, which indexes the old members, and one new point that is sent to `x`{.Agda}.
+The successor of `x`{.Agda} adds `x`{.Agda} itself to the members of `x`{.Agda}. Its index type is the sum of the presentation `⟪ x ⟫`{.Agda}, which indexes the old members, and one new point for `x`{.Agda}.
 
-**Construction** (`sucV`{.Agda}) The successor `sucV x`{.Agda} is indexed by `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda}; the left summand is embedded by `⟪ x ⟫↪`{.Agda} and the right point is sent to `x`{.Agda}.
+**Construction** (`sucV`{.Agda}) For a set `x`{.Agda}, define the successor `sucV x`{.Agda} as the set indexed by `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda}; the left summand is sent into the hierarchy by `⟪ x ⟫↪`{.Agda}, and the new point is sent to `x`{.Agda}.
 <!--zh-->
 ## 后继与自然数
 
-`x`{.Agda} 的后继把 `x`{.Agda} 自身添到它的成员之中。它的索引类型是呈现 `⟪ x ⟫`{.Agda} 与一个新点的和：前者索引原有的成员，后者被送到 `x`{.Agda}。
+`x`{.Agda} 的后继把 `x`{.Agda} 自身添加到 `x`{.Agda} 的元素之中。它的索引类型是呈现 `⟪ x ⟫`{.Agda} 与一个新点之和：呈现为原有的元素编号，新点对应 `x`{.Agda}。
 
-**构造** (`sucV`{.Agda}) 后继 `sucV x`{.Agda} 以 `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda} 为索引：左加项由 `⟪ x ⟫↪`{.Agda} 嵌入，右边的点被送到 `x`{.Agda}。
+**构造** (`sucV`{.Agda}) 给定集合 `x`{.Agda}，把后继 `sucV x`{.Agda} 定义为以 `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda} 为索引的集合：左加项由 `⟪ x ⟫↪`{.Agda} 送入累积层级，新点被送到 `x`{.Agda}。
 <!--ja-->
 ## 後者と自然数
 
-`x`{.Agda} の後者は、`x`{.Agda} 自身をその成員に加える。添字型は提示 `⟪ x ⟫`{.Agda} と新しい一点との直和であり、提示 `⟪ x ⟫`{.Agda} は元からの成員を添字づけ、新しい一点は `x`{.Agda} に送られる。
+`x`{.Agda} の後者は、`x`{.Agda} 自身を `x`{.Agda} の要素に加える。その添字型は、提示 `⟪ x ⟫`{.Agda} と新しい一点との直和である。提示 `⟪ x ⟫`{.Agda} は元からの要素を添字づけ、新しい点は `x`{.Agda} に対応する。
 
-**構成** (`sucV`{.Agda}) 後者 `sucV x`{.Agda} は `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda} で添字づけられる。左の成分は `⟪ x ⟫↪`{.Agda} で埋め込まれ、右の点は `x`{.Agda} に送られる。
+**構成** (`sucV`{.Agda}) 集合 `x`{.Agda} に対し、後者 `sucV x`{.Agda} を `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda} で添字づけられた集合として定める。左の成分は `⟪ x ⟫↪`{.Agda} で階層へ送られ、新しい点は `x`{.Agda} に送られる。
 <!--/-->
 
 ```agda
@@ -404,26 +466,37 @@ sucV x = sett (⟪ x ⟫ ⊎ ⊤* {ℓ}) (⊎-rec ⟪ x ⟫↪ (λ _ → x))
 ```
 
 <!--en-->
-**Lemma** (`∈sucV→`{.Agda}) A member of the successor belongs to `x`{.Agda} or equals `x`{.Agda}, in the sense of the sheaf existential. The function `which`{.Agda} sorts a point of the fibre by its index.
+**Lemma** (`∈sucV→`{.Agda}) Every member `z`{.Agda} of `sucV x`{.Agda} belongs to `x`{.Agda} or equals `x`{.Agda}, in the strong form: the sheaf existential of the sum `(z ∈ᵗ x) ⊎ (z ≡ x)`{.Agda} holds.
 <!--zh-->
-**引理** (`∈sucV→`{.Agda}) 后继的成员属于 `x`{.Agda} 或等于 `x`{.Agda}，这是在层化存在量化的意义下说的。函数 `which`{.Agda} 按索引对纤维中的点分类。
+**引理** (`∈sucV→`{.Agda}) `sucV x`{.Agda} 的每个元素 `z`{.Agda} 属于 `x`{.Agda} 或等于 `x`{.Agda}，这取强形式，即和 `(z ∈ᵗ x) ⊎ (z ≡ x)`{.Agda} 的层化存在量化成立。
 <!--ja-->
-**補題** (`∈sucV→`{.Agda}) 後者の成員は、層化存在量化の意味で、`x`{.Agda} に属するか `x`{.Agda} に等しい。関数 `which`{.Agda} はファイバーの点を添字によって振り分ける。
+**補題** (`∈sucV→`{.Agda}) `sucV x`{.Agda} のどの要素 `z`{.Agda} も、強い形で、`x`{.Agda} に属するか `x`{.Agda} に等しい。すなわち直和 `(z ∈ᵗ x) ⊎ (z ≡ x)`{.Agda} の層化存在量化が成り立つ。
 <!--/-->
 
 ```agda
 ∈sucV→ : {x z : V♯} → z ∈ᵗ sucV x → ∥ (z ∈ᵗ x) ⊎ (z ≡ x) ∥♯[ ℓ ]
+```
+
+<!--en-->
+**Proof** Apply `map♯`{.Agda} to a function `which`{.Agda} that sorts a point of the fibre by its index.
+<!--zh-->
+**证明** 把 `map♯`{.Agda} 作用于函数 `which`{.Agda}，它按索引对纤维中的点分类。
+<!--ja-->
+**証明** ファイバーの点を添字によって振り分ける関数 `which`{.Agda} に `map♯`{.Agda} を適用する。
+<!--/-->
+
+```agda
 ∈sucV→ {x} {z} = map♯ which
   where
   which : fiber (⊎-rec ⟪ x ⟫↪ (λ _ → x)) z → (z ∈ᵗ x) ⊎ (z ≡ x)
 ```
 
 <!--en-->
-An old index `inl m`{.Agda} gives a member of `x`{.Agda}: `member x m`{.Agda} is transported along the path of the fibre. The new index `inr _`{.Agda} gives an equality with `x`{.Agda}, by reversing that path.
+An old index `inl m`{.Agda} gives the left alternative: `member x m`{.Agda} proves that `⟪ x ⟫↪ m`{.Agda} belongs to `x`{.Agda}, and it is transported along the path of the fibre to `z`{.Agda}. The new index `inr _`{.Agda} is sent to `x`{.Agda}, so the reversed path is the right alternative.
 <!--zh-->
-原有的索引 `inl m`{.Agda} 给出 `x`{.Agda} 的一个成员：把 `member x m`{.Agda} 沿纤维的路径传输。新的索引 `inr _`{.Agda} 通过反转那条路径给出与 `x`{.Agda} 的等式。
+原有的索引 `inl m`{.Agda} 给出左选项：`member x m`{.Agda} 证明 `⟪ x ⟫↪ m`{.Agda} 属于 `x`{.Agda}，再沿纤维的路径传输到 `z`{.Agda}。新索引 `inr _`{.Agda} 被送到 `x`{.Agda}，所以反转后的路径就是右选项。
 <!--ja-->
-元からの添字 `inl m`{.Agda} は `x`{.Agda} の成員を与える。`member x m`{.Agda} をファイバーのパスに沿って輸送すればよい。新しい添字 `inr _`{.Agda} は、そのパスを反転して `x`{.Agda} との等式を与える。
+元からの添字 `inl m`{.Agda} は左の選択肢を与える。`member x m`{.Agda} は `⟪ x ⟫↪ m`{.Agda} が `x`{.Agda} に属することを示し、それをファイバーのパスに沿って `z`{.Agda} へ輸送する。新しい添字 `inr _`{.Agda} は `x`{.Agda} に送られるので、反転したパスが右の選択肢である。
 <!--/-->
 
 ```agda
@@ -432,26 +505,37 @@ An old index `inl m`{.Agda} gives a member of `x`{.Agda}: `member x m`{.Agda} is
 ```
 
 <!--en-->
-**Lemma** (`∈sucV←`{.Agda}) Conversely, each alternative gives a member of the successor. The function `back`{.Agda} chooses the index.
+**Lemma** (`∈sucV←`{.Agda}) Conversely, each alternative gives membership in `sucV x`{.Agda}.
 <!--zh-->
-**引理** (`∈sucV←`{.Agda}) 反过来，每个选项都给出后继的一个成员。函数 `back`{.Agda} 选取索引。
+**引理** (`∈sucV←`{.Agda}) 反过来，每个选项都给出属于 `sucV x`{.Agda} 的成员关系。
 <!--ja-->
-**補題** (`∈sucV←`{.Agda}) 逆に、どちらの選択肢も後者の成員を与える。関数 `back`{.Agda} が添字を選ぶ。
+**補題** (`∈sucV←`{.Agda}) 逆に、どちらの選択肢も `sucV x`{.Agda} への帰属を与える。
 <!--/-->
 
 ```agda
 ∈sucV← : {x z : V♯} → ∥ (z ∈ᵗ x) ⊎ (z ≡ x) ∥♯[ ℓ ] → z ∈ᵗ sucV x
+```
+
+<!--en-->
+**Proof** Apply `map♯`{.Agda} to a function `back`{.Agda} that chooses an index for each alternative.
+<!--zh-->
+**证明** 把 `map♯`{.Agda} 作用于函数 `back`{.Agda}，它为每个选项选取索引。
+<!--ja-->
+**証明** 各選択肢に添字を選ぶ関数 `back`{.Agda} に `map♯`{.Agda} を適用する。
+<!--/-->
+
+```agda
 ∈sucV← {x} {z} = map♯ back
   where
   back : (z ∈ᵗ x) ⊎ (z ≡ x) → fiber (⊎-rec ⟪ x ⟫↪ (λ _ → x)) z
 ```
 
 <!--en-->
-A membership `r`{.Agda} in `x`{.Agda} is converted into an old index by `∈-asFiber`{.Agda}. An equality with `x`{.Agda} uses the new index `inr tt*`{.Agda}.
+A proof `r : z ∈ᵗ x`{.Agda} gives an old index with its path, by `∈-asFiber`{.Agda}. An equality `z ≡ x`{.Agda} uses the new index `inr tt*`{.Agda} with the reversed path.
 <!--zh-->
-`x`{.Agda} 中的成员关系 `r`{.Agda} 由 `∈-asFiber`{.Agda} 转换成一个原有的索引。与 `x`{.Agda} 的等式则使用新的索引 `inr tt*`{.Agda}。
+证明 `r : z ∈ᵗ x`{.Agda} 由 `∈-asFiber`{.Agda} 给出一个原有的索引及其路径。等式 `z ≡ x`{.Agda} 则使用新索引 `inr tt*`{.Agda} 与反转后的路径。
 <!--ja-->
-`x`{.Agda} への帰属関係 `r`{.Agda} は `∈-asFiber`{.Agda} によって元からの添字に変換される。`x`{.Agda} との等式は新しい添字 `inr tt*`{.Agda} を使う。
+証明 `r : z ∈ᵗ x`{.Agda} からは、`∈-asFiber`{.Agda} によって元からの添字とそのパスが得られる。等式 `z ≡ x`{.Agda} には新しい添字 `inr tt*`{.Agda} と反転したパスを使う。
 <!--/-->
 
 ```agda
@@ -460,11 +544,11 @@ A membership `r`{.Agda} in `x`{.Agda} is converted into an old index by `∈-asF
 ```
 
 <!--en-->
-**Lemma** (`∈sucV-inl`{.Agda}) The left alternative alone suffices: every member of `x`{.Agda} belongs to `sucV x`{.Agda}.
+**Lemma** (`∈sucV-inl`{.Agda}) Every member of `x`{.Agda} belongs to `sucV x`{.Agda}: this is `∈sucV←`{.Agda} at the left alternative.
 <!--zh-->
-**引理** (`∈sucV-inl`{.Agda}) 只用左选项就够了：`x`{.Agda} 的每个成员都属于 `sucV x`{.Agda}。
+**引理** (`∈sucV-inl`{.Agda}) `x`{.Agda} 的每个元素都属于 `sucV x`{.Agda}：这是 `∈sucV←`{.Agda} 在左选项上的情形。
 <!--ja-->
-**補題** (`∈sucV-inl`{.Agda}) 左の選択肢だけで十分である。`x`{.Agda} の各成員は `sucV x`{.Agda} に属する。
+**補題** (`∈sucV-inl`{.Agda}) `x`{.Agda} のどの要素も `sucV x`{.Agda} に属する。これは左の選択肢での `∈sucV←`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -473,11 +557,11 @@ A membership `r`{.Agda} in `x`{.Agda} is converted into an old index by `∈-asF
 ```
 
 <!--en-->
-**Lemma** (`self∈sucV`{.Agda}) The set `x`{.Agda} belongs to its own successor, by `sett-in`{.Agda} at the new index with the trivial path.
+**Lemma** (`self∈sucV`{.Agda}) Every set `x`{.Agda} belongs to `sucV x`{.Agda}: `sett-in`{.Agda} applies at the new index with the path `refl`{.Agda}.
 <!--zh-->
-**引理** (`self∈sucV`{.Agda}) 集合 `x`{.Agda} 属于它自己的后继：在新的索引处取平凡路径，用 `sett-in`{.Agda} 即得。
+**引理** (`self∈sucV`{.Agda}) 每个集合 `x`{.Agda} 都属于 `sucV x`{.Agda}：在新索引处取路径 `refl`{.Agda}，用 `sett-in`{.Agda} 即得。
 <!--ja-->
-**補題** (`self∈sucV`{.Agda}) 集合 `x`{.Agda} は自身の後者に属する。新しい添字で自明なパスをとり、`sett-in`{.Agda} を適用すればよい。
+**補題** (`self∈sucV`{.Agda}) どの集合 `x`{.Agda} も `sucV x`{.Agda} に属する。新しい添字でパス `refl`{.Agda} をとり、`sett-in`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda
@@ -486,11 +570,11 @@ self∈sucV x = sett-in (inr tt*) refl
 ```
 
 <!--en-->
-**Construction** (`#_`{.Agda}) The [numerals]{.term-ref #numeral} are defined by recursion on the natural numbers: `# 0`{.Agda} is `∅`{.Agda}, and `# (suc n)`{.Agda} is the successor of `# n`{.Agda}.
+**Construction** (`#_`{.Agda}) For a natural number `n`{.Agda}, define the [numeral]{.term-ref #numeral} `# n`{.Agda} by recursion on `n`{.Agda}: `# 0`{.Agda} is `∅`{.Agda}, and `# (suc n)`{.Agda} is `sucV (# n)`{.Agda}.
 <!--zh-->
-**构造** (`#_`{.Agda}) [数码]{.term-ref #numeral}按自然数递归定义：`# 0`{.Agda} 是 `∅`{.Agda}，`# (suc n)`{.Agda} 是 `# n`{.Agda} 的后继。
+**构造** (`#_`{.Agda}) 给定自然数 `n`{.Agda}，按 `n`{.Agda} 的递归定义[数码]{.term-ref #numeral} `# n`{.Agda}：`# 0`{.Agda} 是 `∅`{.Agda}，`# (suc n)`{.Agda} 是 `sucV (# n)`{.Agda}。
 <!--ja-->
-**構成** (`#_`{.Agda}) [数項]{.term-ref #numeral}は自然数についての再帰で定義される。`# 0`{.Agda} は `∅`{.Agda} であり、`# (suc n)`{.Agda} は `# n`{.Agda} の後者である。
+**構成** (`#_`{.Agda}) 自然数 `n`{.Agda} に対し、[数項]{.term-ref #numeral} `# n`{.Agda} を `n`{.Agda} についての再帰で定める。`# 0`{.Agda} は `∅`{.Agda} であり、`# (suc n)`{.Agda} は `sucV (# n)`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -501,11 +585,11 @@ infix 30 #_
 ```
 
 <!--en-->
-**Construction** (`ω`{.Agda}) The set of natural numbers is indexed by the lift of `ℕ`{.Agda} to level `ℓ`{.Agda}, and sends `n`{.Agda} to the [numeral]{.term-ref #numeral} `# n`{.Agda}; `lower`{.Agda} returns from the lift.
+**Construction** (`ω`{.Agda}) Define `ω`{.Agda} as the set indexed by `ℕ`{.Agda} lifted to level `ℓ`{.Agda}, as `sett`{.Agda} requires; each index is sent to the [numeral]{.term-ref #numeral} of the natural number it stores, which `lower`{.Agda} retrieves.
 <!--zh-->
-**构造** (`ω`{.Agda}) 自然数集以 `ℕ`{.Agda} 提升到等级 `ℓ`{.Agda} 所得的类型为索引，并把 `n`{.Agda} 送到[数码]{.term-ref #numeral} `# n`{.Agda}；`lower`{.Agda} 从提升中取回。
+**构造** (`ω`{.Agda}) 按 `sett`{.Agda} 的要求，把 `ω`{.Agda} 定义为以提升到等级 `ℓ`{.Agda} 的 `ℕ`{.Agda} 为索引的集合；每个索引被送到它所保存的自然数的[数码]{.term-ref #numeral}，该自然数由 `lower`{.Agda} 取出。
 <!--ja-->
-**構成** (`ω`{.Agda}) 自然数の集合は `ℕ`{.Agda} をレベル `ℓ`{.Agda} へ持ち上げた型で添字づけられ、`n`{.Agda} を[数項]{.term-ref #numeral} `# n`{.Agda} へ送る。`lower`{.Agda} は持ち上げから戻す。
+**構成** (`ω`{.Agda}) `sett`{.Agda} の要求に従い、`ω`{.Agda} をレベル `ℓ`{.Agda} へ持ち上げた `ℕ`{.Agda} で添字づけられた集合として定める。各添字は、それが保存する自然数の[数項]{.term-ref #numeral}に送られ、その自然数は `lower`{.Agda} が取り出す。
 <!--/-->
 
 ```agda
@@ -514,11 +598,11 @@ infix 30 #_
 ```
 
 <!--en-->
-**Lemma** (`ω→`{.Agda}) A member of `ω`{.Agda} is a [numeral]{.term-ref #numeral}, in the sense of the sheaf existential. The index loses its lift by `lower`{.Agda}, and the path is reversed.
+**Lemma** (`ω→`{.Agda}) Every member `z`{.Agda} of `ω`{.Agda} is a [numeral]{.term-ref #numeral}, in the sense of the sheaf existential. Under `map♯`{.Agda}, a point of the fibre gives the natural number that `lower`{.Agda} retrieves from its index, and the reversed path.
 <!--zh-->
-**引理** (`ω→`{.Agda}) `ω`{.Agda} 的成员是某个[数码]{.term-ref #numeral}，这是在层化存在量化的意义下说的。索引由 `lower`{.Agda} 去掉提升，路径则反转。
+**引理** (`ω→`{.Agda}) `ω`{.Agda} 的每个元素 `z`{.Agda} 在层化存在量化的意义下是某个[数码]{.term-ref #numeral}。在 `map♯`{.Agda} 之下，纤维中的一点给出 `lower`{.Agda} 从其索引中取出的自然数，以及反转后的路径。
 <!--ja-->
-**補題** (`ω→`{.Agda}) `ω`{.Agda} の成員は、層化存在量化の意味で、ある[数項]{.term-ref #numeral}である。添字は `lower`{.Agda} で持ち上げを外し、パスは反転する。
+**補題** (`ω→`{.Agda}) `ω`{.Agda} のどの要素 `z`{.Agda} も、層化存在量化の意味で、ある[数項]{.term-ref #numeral}である。`map♯`{.Agda} のもとで、ファイバーの点は、`lower`{.Agda} がその添字から取り出す自然数と、反転したパスを与える。
 <!--/-->
 
 ```agda
@@ -527,11 +611,11 @@ infix 30 #_
 ```
 
 <!--en-->
-**Lemma** (`ω←`{.Agda}) Conversely, a set that is merely a [numeral]{.term-ref #numeral} belongs to `ω`{.Agda}: the index is lifted by `lift`{.Agda}, and the path is reversed.
+**Lemma** (`ω←`{.Agda}) Conversely, if `z ≡ # n`{.Agda} for some `n`{.Agda}, in the sense of the sheaf existential, then `z`{.Agda} belongs to `ω`{.Agda}: the index is `lift n`{.Agda}, and the path is reversed.
 <!--zh-->
-**引理** (`ω←`{.Agda}) 反过来，仅仅是某个[数码]{.term-ref #numeral}的集合属于 `ω`{.Agda}：索引由 `lift`{.Agda} 提升，路径反转。
+**引理** (`ω←`{.Agda}) 反过来，若在层化存在量化的意义下对某个 `n`{.Agda} 有 `z ≡ # n`{.Agda}，则 `z`{.Agda} 属于 `ω`{.Agda}：索引是 `lift n`{.Agda}，路径则反转。
 <!--ja-->
-**補題** (`ω←`{.Agda}) 逆に、単にある[数項]{.term-ref #numeral}であるような集合は `ω`{.Agda} に属する。添字は `lift`{.Agda} で持ち上げ、パスは反転する。
+**補題** (`ω←`{.Agda}) 逆に、層化存在量化の意味である `n`{.Agda} について `z ≡ # n`{.Agda} なら、`z`{.Agda} は `ω`{.Agda} に属する。添字は `lift n`{.Agda} であり、パスは反転する。
 <!--/-->
 
 ```agda
@@ -540,11 +624,11 @@ infix 30 #_
 ```
 
 <!--en-->
-**Lemma** (`#-in-ω`{.Agda}) Each [numeral]{.term-ref #numeral} belongs to `ω`{.Agda}, by `sett-in`{.Agda} at the index `lift n`{.Agda} with the trivial path.
+**Lemma** (`#-in-ω`{.Agda}) Every [numeral]{.term-ref #numeral} `# n`{.Agda} belongs to `ω`{.Agda}: `sett-in`{.Agda} applies at the index `lift n`{.Agda} with the path `refl`{.Agda}.
 <!--zh-->
-**引理** (`#-in-ω`{.Agda}) 每个[数码]{.term-ref #numeral}都属于 `ω`{.Agda}：在索引 `lift n`{.Agda} 处取平凡路径，用 `sett-in`{.Agda} 即得。
+**引理** (`#-in-ω`{.Agda}) 每个[数码]{.term-ref #numeral} `# n`{.Agda} 都属于 `ω`{.Agda}：在索引 `lift n`{.Agda} 处取路径 `refl`{.Agda}，用 `sett-in`{.Agda} 即得。
 <!--ja-->
-**補題** (`#-in-ω`{.Agda}) 各[数項]{.term-ref #numeral}は `ω`{.Agda} に属する。添字 `lift n`{.Agda} で自明なパスをとり、`sett-in`{.Agda} を適用すればよい。
+**補題** (`#-in-ω`{.Agda}) どの[数項]{.term-ref #numeral} `# n`{.Agda} も `ω`{.Agda} に属する。添字 `lift n`{.Agda} でパス `refl`{.Agda} をとり、`sett-in`{.Agda} を適用すればよい。
 <!--/-->
 
 ```agda
@@ -555,15 +639,21 @@ infix 30 #_
 <!--en-->
 ## Separation
 
-A condition on the members of a set can select a subset only if the selected indices form a small type. The condition `φ`{.Agda} below is a family of null propositions at level `ℓ-suc ℓ`{.Agda}, as is every statement that quantifies over the hierarchy, so it cannot index a family of level `ℓ`{.Agda} directly. The condition must come with small copies, equivalent propositions at level `ℓ`{.Agda}. No principle of the book supplies them for every such condition. Null resizing would, but the book does not assume it. Many conditions have them for free, and for a stable condition stable resizing, which follows from the [description principle]{.term-ref #description-principle}, supplies them; so the construction takes them as an argument. The module fixes the set `v`{.Agda}, the condition `φ`{.Agda}, its nullness `nφ`{.Agda} and its small copies `sφ`{.Agda}.
+Separation selects the members of a set `v`{.Agda} that satisfy a condition `φ`{.Agda}. The selected indices of the presentation `⟪ v ⟫`{.Agda} must form a type at level `ℓ`{.Agda}, as `sett`{.Agda} requires. A condition that quantifies over the hierarchy is a family of propositions at level `ℓ-suc ℓ`{.Agda}, so the indices at which it holds form a type one level too high. The construction therefore takes, besides `φ`{.Agda} and its nullness, small copies of its values at level `ℓ`{.Agda}, and selects the indices at which the small copy holds.
+
+Null resizing would give small copies to all such conditions, since it resizes every proposition at level `ℓ-suc ℓ`{.Agda} that is null for level `ℓ`{.Agda}, but the book does not assume it. Some conditions have small copies with no further assumption: membership by `∈-small`{.Agda}, equality by [locallySmall](V.Hierarchy.html#locallySmall){.Agda}, and, by the preceding chapter, a sheaf existential over the members of a set whose condition has small copies. Stable resizing gives small copies to every condition whose values are stable propositions. The module below fixes the set `v`{.Agda}, the condition `φ`{.Agda}, its nullness `nφ`{.Agda} and its small copies `sφ`{.Agda}.
 <!--zh-->
 ## 分离
 
-对集合成员的条件，只有当被选中的索引构成小类型时，才能选出一个子集。下面的条件 `φ`{.Agda} 是等级 `ℓ-suc ℓ`{.Agda} 上的零化命题族，凡是对累积层级量化的陈述都是如此，所以它不能直接充当等级 `ℓ`{.Agda} 的族的索引。条件必须带有小副本，即等级 `ℓ`{.Agda} 上与之等价的命题。本书的原理中没有哪一条为每个这样的条件提供小副本。零化命题降级可以做到，但本书不假设它。许多条件免费就有小副本，而对稳定的条件，由[描述原理]{.term-ref #description-principle}推出的稳定命题降级提供小副本；所以这个构造把小副本作为参数。该模块固定集合 `v`{.Agda}、条件 `φ`{.Agda}、它的零化性 `nφ`{.Agda} 以及它的小副本 `sφ`{.Agda}。
+分离从集合 `v`{.Agda} 中选出满足条件 `φ`{.Agda} 的元素。按 `sett`{.Agda} 的要求，呈现 `⟪ v ⟫`{.Agda} 中被选中的索引必须构成等级 `ℓ`{.Agda} 上的类型。对累积层级量化的条件是等级 `ℓ-suc ℓ`{.Agda} 上的命题族，所以使它成立的索引构成的类型高了一级。因此这一构造除 `φ`{.Agda} 及其零化性之外，还接受它的值在等级 `ℓ`{.Agda} 上的小副本，并选出使小副本成立的索引。
+
+零化命题降级为等级 `ℓ-suc ℓ`{.Agda} 上每个对等级 `ℓ`{.Agda} 零化的命题提供小副本，因而能为所有这样的条件提供小副本，但本书不假设它。有些条件无需更多假设就有小副本：成员关系的小副本由 `∈-small`{.Agda} 给出，相等的小副本由 [locallySmall](V.Hierarchy.html#locallySmall){.Agda} 给出；由上一章，若条件有小副本，以集合的元素为范围的层化存在量化也有小副本。稳定命题降级为取值于稳定命题的每个条件提供小副本。下面的模块固定集合 `v`{.Agda}、条件 `φ`{.Agda}、它的零化性 `nφ`{.Agda} 以及它的小副本 `sφ`{.Agda}。
 <!--ja-->
 ## 分出
 
-集合の成員に対する条件が部分集合を選べるのは、選ばれた添字が小さな型をなすときに限る。以下の条件 `φ`{.Agda} はレベル `ℓ-suc ℓ`{.Agda} の零化命題の族であり、階層全体にわたって量化する主張はみなそうなので、レベル `ℓ`{.Agda} の族の添字には直接使えない。条件は小さな複製、すなわちレベル `ℓ`{.Agda} の同値な命題を伴わなければならない。そのようなすべての条件に複製を与える原理は本書にはない。零化命題リサイズならば与えるが、本書はそれを仮定しない。多くの条件は無償で複製をもち、安定な条件については、[記述原理]{.term-ref #description-principle}から従う安定命題リサイズが複製を与える。そこでこの構成は複製を引数として受け取る。このモジュールは、集合 `v`{.Agda}、条件 `φ`{.Agda}、その零化性 `nφ`{.Agda}、その小さな複製 `sφ`{.Agda} を固定する。
+分出は、集合 `v`{.Agda} の要素のうち条件 `φ`{.Agda} を満たすものを選ぶ。`sett`{.Agda} の要求により、提示 `⟪ v ⟫`{.Agda} の選ばれた添字はレベル `ℓ`{.Agda} の型をなさなければならない。階層全体にわたって量化する条件はレベル `ℓ-suc ℓ`{.Agda} の命題の族なので、それが成り立つ添字の型は一つ高いレベルにある。そこでこの構成は、`φ`{.Agda} とその零化性に加えて、レベル `ℓ`{.Agda} での値の小さな複製を受け取り、小さな複製が成り立つ添字を選ぶ。
+
+零化命題リサイズは、レベル `ℓ`{.Agda} について零化的なレベル `ℓ-suc ℓ`{.Agda} の命題すべてに小さな複製を与えるので、このような条件すべてに複製を与えるが、本書はそれを仮定しない。追加の仮定なしに小さな複製をもつ条件もある。帰属は `∈-small`{.Agda} により、等号は [locallySmall](V.Hierarchy.html#locallySmall){.Agda} により小さな複製をもつ。前章により、集合の要素にわたる層化存在量化も、その条件が小さな複製をもてば小さな複製をもつ。安定命題リサイズは、安定な命題に値をとるすべての条件に小さな複製を与える。以下のモジュールは、集合 `v`{.Agda}、条件 `φ`{.Agda}、その零化性 `nφ`{.Agda}、その小さな複製 `sφ`{.Agda} を固定する。
 <!--/-->
 
 <details open class="submodule-fold">
@@ -576,11 +666,11 @@ module _ (v : V♯) (φ : V♯ → hProp (ℓ-suc ℓ)) (nφ : (z : V♯) → is
 <div class="submodule-fold-content">
 
 <!--en-->
-The helper `small-φ`{.Agda} gives, for a member `m`{.Agda} of the presentation of `v`{.Agda}, the small copy `sφ`{.Agda} of the condition at the corresponding set `⟪ v ⟫↪ m`{.Agda}.
+For an index `m`{.Agda} of `⟪ v ⟫`{.Agda}, the helper `small-φ m`{.Agda} is the small copy that `sφ`{.Agda} gives at the set `⟪ v ⟫↪ m`{.Agda}, a proposition at level `ℓ`{.Agda}.
 <!--zh-->
-辅助函数 `small-φ`{.Agda} 对 `v`{.Agda} 的呈现中的成员 `m`{.Agda}，给出条件在对应集合 `⟪ v ⟫↪ m`{.Agda} 处的小副本 `sφ`{.Agda}。
+对 `⟪ v ⟫`{.Agda} 的索引 `m`{.Agda}，辅助定义 `small-φ m`{.Agda} 是 `sφ`{.Agda} 在集合 `⟪ v ⟫↪ m`{.Agda} 处给出的小副本，它是等级 `ℓ`{.Agda} 上的命题。
 <!--ja-->
-補助関数 `small-φ`{.Agda} は、`v`{.Agda} の提示の成員 `m`{.Agda} に対して、対応する集合 `⟪ v ⟫↪ m`{.Agda} での条件の小さな複製 `sφ`{.Agda} を与える。
+`⟪ v ⟫`{.Agda} の添字 `m`{.Agda} に対し、補助定義 `small-φ m`{.Agda} は、`sφ`{.Agda} が集合 `⟪ v ⟫↪ m`{.Agda} で与える小さな複製であり、レベル `ℓ`{.Agda} の命題である。
 <!--/-->
 
 ```agda
@@ -590,11 +680,11 @@ The helper `small-φ`{.Agda} gives, for a member `m`{.Agda} of the presentation 
 ```
 
 <!--en-->
-**Construction** (`separateˢ`{.Agda}) The separated set is indexed by those members `m`{.Agda} of the presentation of `v`{.Agda} at which the small copy of `φ`{.Agda} holds, and embeds them by `⟪ v ⟫↪`{.Agda}.
+**Construction** (`separateˢ`{.Agda}) Define the separated set `separateˢ`{.Agda} as the set indexed by the pairs of an index `m`{.Agda} of `⟪ v ⟫`{.Agda} and a proof of `small-φ m`{.Agda}; each pair is sent to `⟪ v ⟫↪ m`{.Agda}.
 <!--zh-->
-**构造** (`separateˢ`{.Agda}) 分离出的集合以 `v`{.Agda} 的呈现中那些使 `φ`{.Agda} 的小副本成立的成员 `m`{.Agda} 为索引，并由 `⟪ v ⟫↪`{.Agda} 嵌入它们。
+**构造** (`separateˢ`{.Agda}) 把分离出的集合 `separateˢ`{.Agda} 定义为以 `⟪ v ⟫`{.Agda} 的索引 `m`{.Agda} 与 `small-φ m`{.Agda} 的证明构成的序对为索引的集合；每个序对被送到 `⟪ v ⟫↪ m`{.Agda}。
 <!--ja-->
-**構成** (`separateˢ`{.Agda}) 分出された集合は、`v`{.Agda} の提示の成員のうち `φ`{.Agda} の小さな複製が成り立つ `m`{.Agda} で添字づけられ、それらを `⟪ v ⟫↪`{.Agda} で埋め込む。
+**構成** (`separateˢ`{.Agda}) 分出された集合 `separateˢ`{.Agda} を、`⟪ v ⟫`{.Agda} の添字 `m`{.Agda} と `small-φ m`{.Agda} の証明との対で添字づけられた集合として定める。各対は `⟪ v ⟫↪ m`{.Agda} に送られる。
 <!--/-->
 
 ```agda
@@ -603,11 +693,11 @@ The helper `small-φ`{.Agda} gives, for a member `m`{.Agda} of the presentation 
 ```
 
 <!--en-->
-**Lemma** (`separateˢ→`{.Agda}) A member `z`{.Agda} of the separated set belongs to `v`{.Agda} and satisfies `φ`{.Agda}.
+**Lemma** (`separateˢ→`{.Agda}) Every member `z`{.Agda} of the separated set belongs to `v`{.Agda} and satisfies `φ`{.Agda}.
 <!--zh-->
-**引理** (`separateˢ→`{.Agda}) 分离出的集合的成员 `z`{.Agda} 属于 `v`{.Agda} 并满足 `φ`{.Agda}。
+**引理** (`separateˢ→`{.Agda}) 分离出的集合的每个元素 `z`{.Agda} 都属于 `v`{.Agda} 并满足 `φ`{.Agda}。
 <!--ja-->
-**補題** (`separateˢ→`{.Agda}) 分出された集合の成員 `z`{.Agda} は `v`{.Agda} に属し、`φ`{.Agda} を満たす。
+**補題** (`separateˢ→`{.Agda}) 分出された集合のどの要素 `z`{.Agda} も `v`{.Agda} に属し、`φ`{.Agda} を満たす。
 <!--/-->
 
 ```agda
@@ -615,11 +705,11 @@ The helper `small-φ`{.Agda} gives, for a member `m`{.Agda} of the presentation 
 ```
 
 <!--en-->
-**Proof** The target is a null proposition `Goal`{.Agda}, defined below, so `sett-out`{.Agda} applies. Given an index `t`{.Agda} and a path `p`{.Agda} from its image to `z`{.Agda}, membership in `v`{.Agda} is `member`{.Agda} transported along `p`{.Agda}. The condition is the small copy at `t`{.Agda}, carried back by the inverse of the equivalence of `sφ`{.Agda} and then transported along `p`{.Agda}.
+**Proof** The goal is the conjunction of two null propositions, packaged below as the truth value `Goal`{.Agda}, so `sett-out`{.Agda} applies. Let an index `t`{.Agda} and a path `p`{.Agda} from its image to `z`{.Agda} be given. The first component is `member v (t .fst)`{.Agda}, transported along `p`{.Agda}. For the second, `t .snd`{.Agda} proves the small copy at `⟪ v ⟫↪ (t .fst)`{.Agda}; the inverse of the equivalence in `sφ`{.Agda} carries it back to `φ`{.Agda} at that set, and transport along `p`{.Agda} gives `φ z`{.Agda}.
 <!--zh-->
-**证明** 目标是下面定义的零化命题 `Goal`{.Agda}，所以可用 `sett-out`{.Agda}。给定索引 `t`{.Agda} 以及从它的像到 `z`{.Agda} 的路径 `p`{.Agda}，属于 `v`{.Agda} 的证明是沿 `p`{.Agda} 传输的 `member`{.Agda}。条件则是 `t`{.Agda} 处的小副本，先经 `sφ`{.Agda} 给出的等价的逆映射带回，再沿 `p`{.Agda} 传输。
+**证明** 目标是两个零化命题的合取，下面把它打包成真值 `Goal`{.Agda}，所以 `sett-out`{.Agda} 适用。设给定索引 `t`{.Agda} 以及从它的像到 `z`{.Agda} 的路径 `p`{.Agda}。第一分量是沿 `p`{.Agda} 传输的 `member v (t .fst)`{.Agda}。对第二分量，`t .snd`{.Agda} 证明了 `⟪ v ⟫↪ (t .fst)`{.Agda} 处的小副本；`sφ`{.Agda} 中等价的逆映射把它带回该集合处的 `φ`{.Agda}，再沿 `p`{.Agda} 传输便得到 `φ z`{.Agda}。
 <!--ja-->
-**証明** 目標は下で定義する零化命題 `Goal`{.Agda} なので、`sett-out`{.Agda} が使える。添字 `t`{.Agda} と、その像から `z`{.Agda} へのパス `p`{.Agda} が与えられたとき、`v`{.Agda} への帰属は `member`{.Agda} を `p`{.Agda} に沿って輸送したものである。条件は `t`{.Agda} での小さな複製を、`sφ`{.Agda} が与える同値の逆写像で戻し、`p`{.Agda} に沿って輸送したものである。
+**証明** ゴールは二つの零化命題の連言であり、以下でそれを真理値 `Goal`{.Agda} にまとめるので、`sett-out`{.Agda} が使える。添字 `t`{.Agda} と、その像から `z`{.Agda} へのパス `p`{.Agda} が与えられたとする。第一成分は `member v (t .fst)`{.Agda} を `p`{.Agda} に沿って輸送したものである。第二成分では、`t .snd`{.Agda} が `⟪ v ⟫↪ (t .fst)`{.Agda} での小さな複製を示す。`sφ`{.Agda} の同値の逆写像がそれをその集合での `φ`{.Agda} に戻し、`p`{.Agda} に沿って輸送すれば `φ z`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -630,11 +720,11 @@ The helper `small-φ`{.Agda} gives, for a member `m`{.Agda} of the presentation 
 ```
 
 <!--en-->
-The target `Goal`{.Agda} is the conjunction `(z ∈ v) ∧ (φ z , nφ z)`{.Agda} of the two null propositions, taken from `Connectives`{.Agda}; its first component is the conjunction of membership and the condition, and its second component is the nullness that `sett-out`{.Agda} needs.
+The truth value `Goal`{.Agda} is the conjunction `(z ∈ v) ∧ (φ z , nφ z)`{.Agda} of `Connectives`{.Agda}, opened at the levels of `Ω♯⁺ ℓ`{.Agda}. Its underlying type is the pair type of a membership and a proof of `φ z`{.Agda}, and its nullness is what `sett-out`{.Agda} needs.
 <!--zh-->
-目标 `Goal`{.Agda} 是取自 `Connectives`{.Agda} 的两个零化命题的合取 `(z ∈ v) ∧ (φ z , nφ z)`{.Agda}；它的第一分量是成员关系与条件的合取，第二分量是 `sett-out`{.Agda} 所需的零化性。
+真值 `Goal`{.Agda} 是 `Connectives`{.Agda} 在 `Ω♯⁺ ℓ`{.Agda} 的等级上打开后的合取 `(z ∈ v) ∧ (φ z , nφ z)`{.Agda}。它的底层类型是成员关系证明与 `φ z`{.Agda} 的证明构成的序对类型，它的零化性正是 `sett-out`{.Agda} 所需要的。
 <!--ja-->
-目標 `Goal`{.Agda} は、`Connectives`{.Agda} の二つの零化命題の連言 `(z ∈ v) ∧ (φ z , nφ z)`{.Agda} である。その第一成分は帰属と条件の連言であり、第二成分は `sett-out`{.Agda} が必要とする零化性である。
+真理値 `Goal`{.Agda} は、`Ω♯⁺ ℓ`{.Agda} のレベルで開いた `Connectives`{.Agda} の連言 `(z ∈ v) ∧ (φ z , nφ z)`{.Agda} である。その基礎型は帰属の証明と `φ z`{.Agda} の証明の対の型であり、その零化性が `sett-out`{.Agda} の必要とするものである。
 <!--/-->
 
 ```agda
@@ -644,15 +734,26 @@ The target `Goal`{.Agda} is the conjunction `(z ∈ v) ∧ (φ z , nφ z)`{.Agda
 ```
 
 <!--en-->
-**Lemma** (`separateˢ←`{.Agda}) Conversely, a member of `v`{.Agda} that satisfies `φ`{.Agda} belongs to the separated set. We first fix its index in the presentation of `v`{.Agda}.
+**Lemma** (`separateˢ←`{.Agda}) Conversely, every member `z`{.Agda} of `v`{.Agda} that satisfies `φ`{.Agda} belongs to the separated set.
 <!--zh-->
-**引理** (`separateˢ←`{.Agda}) 反过来，`v`{.Agda} 的满足 `φ`{.Agda} 的成员属于分离出的集合。我们先在 `v`{.Agda} 的呈现中取定它的索引。
+**引理** (`separateˢ←`{.Agda}) 反过来，`v`{.Agda} 中满足 `φ`{.Agda} 的每个元素 `z`{.Agda} 都属于分离出的集合。
 <!--ja-->
-**補題** (`separateˢ←`{.Agda}) 逆に、`v`{.Agda} の成員で `φ`{.Agda} を満たすものは、分出された集合に属する。まず `v`{.Agda} の提示におけるその添字を定める。
+**補題** (`separateˢ←`{.Agda}) 逆に、`v`{.Agda} の要素 `z`{.Agda} で `φ`{.Agda} を満たすものは、分出された集合に属する。
 <!--/-->
 
 ```agda
   separateˢ← : {z : V♯} → z ∈ᵗ v → ⟨ φ z ⟩ → z ∈ᵗ separateˢ
+```
+
+<!--en-->
+**Proof** Let `r : z ∈ᵗ v`{.Agda} and a proof `q`{.Agda} of `φ z`{.Agda} be given. We give a point of the fibre directly: an index `(m , s)`{.Agda} of the separated set with a path `p`{.Agda} from its image to `z`{.Agda}. The index `m`{.Agda} of `⟪ v ⟫`{.Agda} is the one that `∈-asFiber`{.Agda} extracts from `r`{.Agda}.
+<!--zh-->
+**证明** 设给定 `r : z ∈ᵗ v`{.Agda} 与 `φ z`{.Agda} 的证明 `q`{.Agda}。我们直接给出纤维中的一点：分离出的集合的一个索引 `(m , s)`{.Agda}，连同从它的像到 `z`{.Agda} 的路径 `p`{.Agda}。`⟪ v ⟫`{.Agda} 的索引 `m`{.Agda} 取 `∈-asFiber`{.Agda} 从 `r`{.Agda} 中提取出的那个。
+<!--ja-->
+**証明** `r : z ∈ᵗ v`{.Agda} と `φ z`{.Agda} の証明 `q`{.Agda} が与えられたとする。ファイバーの点を直接与える。分出された集合の添字 `(m , s)`{.Agda} と、その像から `z`{.Agda} へのパス `p`{.Agda} である。`⟪ v ⟫`{.Agda} の添字 `m`{.Agda} は、`∈-asFiber`{.Agda} が `r`{.Agda} から取り出すものである。
+<!--/-->
+
+```agda
   separateˢ← {z} r q = ∣ (m , s) , p ∣♯
     where
     m : ⟪ v ⟫
@@ -660,11 +761,11 @@ The target `Goal`{.Agda} is the conjunction `(z ∈ v) ∧ (φ z , nφ z)`{.Agda
 ```
 
 <!--en-->
-The index `m`{.Agda} has a path `p`{.Agda} from its image to `z`{.Agda}, and transporting the proof of `φ z`{.Agda} backwards along `p`{.Agda} gives the condition `q'`{.Agda} at the image of `m`{.Agda}.
+The same extraction gives the path `p`{.Agda} from `⟪ v ⟫↪ m`{.Agda} to `z`{.Agda}. Transporting `q`{.Agda} backwards along `p`{.Agda} gives the condition `q'`{.Agda} at `⟪ v ⟫↪ m`{.Agda}.
 <!--zh-->
-索引 `m`{.Agda} 有一条从它的像到 `z`{.Agda} 的路径 `p`{.Agda}，把 `φ z`{.Agda} 的证明沿 `p`{.Agda} 反向传输，就得到条件在 `m`{.Agda} 的像处成立的证明 `q'`{.Agda}。
+同一次提取给出从 `⟪ v ⟫↪ m`{.Agda} 到 `z`{.Agda} 的路径 `p`{.Agda}。把 `q`{.Agda} 沿 `p`{.Agda} 反向传输，就得到条件在 `⟪ v ⟫↪ m`{.Agda} 处的证明 `q'`{.Agda}。
 <!--ja-->
-添字 `m`{.Agda} には、その像から `z`{.Agda} へのパス `p`{.Agda} があり、`φ z`{.Agda} の証明を `p`{.Agda} に沿って逆向きに輸送すると、`m`{.Agda} の像での条件 `q'`{.Agda} が得られる。
+同じ取り出しが、`⟪ v ⟫↪ m`{.Agda} から `z`{.Agda} へのパス `p`{.Agda} を与える。`q`{.Agda} を `p`{.Agda} に沿って逆向きに輸送すると、`⟪ v ⟫↪ m`{.Agda} での条件の証明 `q'`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -675,11 +776,11 @@ The index `m`{.Agda} has a path `p`{.Agda} from its image to `z`{.Agda}, and tra
 ```
 
 <!--en-->
-Applying the forward map of the equivalence of `sφ`{.Agda} to `q'`{.Agda} gives the small copy `s`{.Agda}, so the pair `m , s`{.Agda} is an index of `z`{.Agda} in the separated set.
+Finally, the forward map of the equivalence in `sφ`{.Agda} turns `q'`{.Agda} into a proof `s`{.Agda} of the small copy, so `(m , s)`{.Agda} is an index of the separated set, and `p`{.Agda} leads from its image to `z`{.Agda}.
 <!--zh-->
-把 `sφ`{.Agda} 给出的等价的正向映射作用于 `q'`{.Agda}，就得到小副本 `s`{.Agda}，于是序对 `m , s`{.Agda} 就是 `z`{.Agda} 在分离出的集合中的索引。
+最后，`sφ`{.Agda} 中等价的正向映射把 `q'`{.Agda} 变成小副本的证明 `s`{.Agda}，于是 `(m , s)`{.Agda} 是分离出的集合的索引，而 `p`{.Agda} 从它的像通向 `z`{.Agda}。
 <!--ja-->
-`sφ`{.Agda} が与える同値の順方向の写像を `q'`{.Agda} に適用すると小さな複製 `s`{.Agda} が得られ、対 `m , s`{.Agda} が分出された集合における `z`{.Agda} の添字になる。
+最後に、`sφ`{.Agda} の同値の順方向の写像が `q'`{.Agda} を小さな複製の証明 `s`{.Agda} に変える。したがって `(m , s)`{.Agda} は分出された集合の添字であり、`p`{.Agda} はその像から `z`{.Agda} へのパスである。
 <!--/-->
 
 ```agda
@@ -693,15 +794,21 @@ Applying the forward map of the equivalence of `sφ`{.Agda} to `q'`{.Agda} gives
 <!--en-->
 ## The power set
 
-A subset of `v`{.Agda} is determined by which members of `v`{.Agda} it contains, and these members are indexed by the small type `⟪ v ⟫`{.Agda}. A subset is therefore coded by a function from `⟪ v ⟫`{.Agda} to a small type of truth values, and the power set is indexed by all such codes. Ω♯-resizing supplies the small type through the module `Encoding`{.Agda}: a type `Ω`{.Agda} of level `ℓ`{.Agda} equivalent to the small truth values `Ω♯ ℓ`{.Agda}, with the maps `code`{.Agda} and `decode`{.Agda}. By `∈-small`{.Agda}, the statement that one set belongs to another has a small copy, and its nullness is `∈-smallNull`{.Agda}, so `∈₀ z x`{.Agda} is a small truth value.
+A subset of `v`{.Agda} is determined by which members of `v`{.Agda} it contains, and these members are indexed by `⟪ v ⟫`{.Agda}. A subset is therefore coded by a function from `⟪ v ⟫`{.Agda} to truth values, and the power set is indexed by all such codes. For this index type to lie at level `ℓ`{.Agda}, the truth values must form a type at level `ℓ`{.Agda}. The small truth values `Ω♯ ℓ`{.Agda} form a type one level up, and Ω♯-resizing supplies an equivalent type at level `ℓ`{.Agda}: opening `Encoding`{.Agda} at `Ω♯r`{.Agda} gives the type `Ω`{.Agda} with the maps `code`{.Agda} and `decode`{.Agda}.
+
+**Definition** (`∈₀`{.Agda}) For sets `z`{.Agda} and `x`{.Agda}, `∈₀ z x`{.Agda} is the membership of `z`{.Agda} in `x`{.Agda} as a small truth value: its proposition is the small copy given by `∈-small z x`{.Agda}, and its nullness is `∈-smallNull z x`{.Agda}.
 <!--zh-->
 ## 幂集
 
-`v`{.Agda} 的一个子集由它含有 `v`{.Agda} 的哪些成员所确定，而这些成员由小类型 `⟪ v ⟫`{.Agda} 索引。因此子集由一个从 `⟪ v ⟫`{.Agda} 到某个小真值类型的函数编码，幂集则以所有这样的编码为索引。Ω♯ 降级通过模块 `Encoding`{.Agda} 提供这个小类型：等级 `ℓ`{.Agda} 的类型 `Ω`{.Agda}，它等价于小真值 `Ω♯ ℓ`{.Agda}，并带有映射 `code`{.Agda} 与 `decode`{.Agda}。由 `∈-small`{.Agda}，一个集合属于另一个集合的陈述有小副本，其零化性是 `∈-smallNull`{.Agda}，所以 `∈₀ z x`{.Agda} 是一个小真值。
+`v`{.Agda} 的子集由它含有 `v`{.Agda} 的哪些元素确定，而这些元素由 `⟪ v ⟫`{.Agda} 编号。因此子集可以用从 `⟪ v ⟫`{.Agda} 到真值的函数编码，幂集则以所有这样的编码为索引。为使这个索引类型位于等级 `ℓ`{.Agda}，真值必须构成等级 `ℓ`{.Agda} 上的类型。小真值 `Ω♯ ℓ`{.Agda} 构成的类型高了一级，而 Ω♯ 降级提供与之等价的等级 `ℓ`{.Agda} 上的类型：在 `Ω♯r`{.Agda} 处打开 `Encoding`{.Agda}，就得到类型 `Ω`{.Agda} 以及映射 `code`{.Agda} 与 `decode`{.Agda}。
+
+**定义** (`∈₀`{.Agda}) 给定集合 `z`{.Agda} 与 `x`{.Agda}，`∈₀ z x`{.Agda} 是作为小真值的「`z`{.Agda} 属于 `x`{.Agda}」：它的命题是 `∈-small z x`{.Agda} 给出的小副本，它的零化性是 `∈-smallNull z x`{.Agda}。
 <!--ja-->
 ## 冪集合
 
-`v`{.Agda} の部分集合は、`v`{.Agda} のどの成員を含むかで決まり、それらの成員は小さな型 `⟪ v ⟫`{.Agda} で添字づけられる。したがって部分集合は `⟪ v ⟫`{.Agda} から小さな真理値の型への関数で符号化され、冪集合はそのようなすべての符号で添字づけられる。Ω♯ リサイズは、モジュール `Encoding`{.Agda} を通してこの小さな型を与える。小さな真理値 `Ω♯ ℓ`{.Agda} と同値なレベル `ℓ`{.Agda} の型 `Ω`{.Agda} と、写像 `code`{.Agda}、`decode`{.Agda} である。`∈-small`{.Agda} により、ある集合が別の集合に属するという主張は小さな複製をもち、その零化性が `∈-smallNull`{.Agda} なので、`∈₀ z x`{.Agda} は小さな真理値である。
+`v`{.Agda} の部分集合は、`v`{.Agda} のどの要素を含むかで決まり、それらの要素は `⟪ v ⟫`{.Agda} で添字づけられる。したがって部分集合は `⟪ v ⟫`{.Agda} から真理値への関数で符号化され、冪集合はそのようなすべての符号で添字づけられる。この添字型がレベル `ℓ`{.Agda} にあるためには、真理値がレベル `ℓ`{.Agda} の型をなさなければならない。小さな真理値 `Ω♯ ℓ`{.Agda} の型は一つ上のレベルにあり、Ω♯ リサイズがそれと同値なレベル `ℓ`{.Agda} の型を与える。`Ω♯r`{.Agda} で `Encoding`{.Agda} を開けば、型 `Ω`{.Agda} と写像 `code`{.Agda}、`decode`{.Agda} が得られる。
+
+**定義** (`∈₀`{.Agda}) 集合 `z`{.Agda} と `x`{.Agda} に対し、`∈₀ z x`{.Agda} は、`z`{.Agda} が `x`{.Agda} に属することを小さな真理値として表したものである。その命題は `∈-small z x`{.Agda} が与える小さな複製であり、その零化性は `∈-smallNull z x`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -712,11 +819,11 @@ open Encoding Ω♯r
 ```
 
 <!--en-->
-**Construction** (`subsetOf`{.Agda}) The code `c`{.Agda} of a subset assigns a small truth value to each member `m`{.Agda} of the presentation of `v`{.Agda}. The subset consists of those `m`{.Agda} at which `decode (c m)`{.Agda} holds, embedded by `⟪ v ⟫↪`{.Agda}.
+**Construction** (`subsetOf`{.Agda}) For a set `v`{.Agda} and a code `c : ⟪ v ⟫ → Ω`{.Agda}, define `subsetOf v c`{.Agda} as the set indexed by the pairs of an index `m`{.Agda} of `⟪ v ⟫`{.Agda} and a proof that `decode (c m)`{.Agda} holds; each pair is sent to `⟪ v ⟫↪ m`{.Agda}.
 <!--zh-->
-**构造** (`subsetOf`{.Agda}) 子集的编码 `c`{.Agda} 给 `v`{.Agda} 的呈现中的每个成员 `m`{.Agda} 指派一个小真值。这个子集由使 `decode (c m)`{.Agda} 成立的那些 `m`{.Agda} 构成，并由 `⟪ v ⟫↪`{.Agda} 嵌入。
+**构造** (`subsetOf`{.Agda}) 给定集合 `v`{.Agda} 与编码 `c : ⟪ v ⟫ → Ω`{.Agda}，把 `subsetOf v c`{.Agda} 定义为以 `⟪ v ⟫`{.Agda} 的索引 `m`{.Agda} 与 `decode (c m)`{.Agda} 成立的证明构成的序对为索引的集合；每个序对被送到 `⟪ v ⟫↪ m`{.Agda}。
 <!--ja-->
-**構成** (`subsetOf`{.Agda}) 部分集合の符号 `c`{.Agda} は、`v`{.Agda} の提示の各成員 `m`{.Agda} に小さな真理値を割り当てる。部分集合は `decode (c m)`{.Agda} が成り立つ `m`{.Agda} からなり、`⟪ v ⟫↪`{.Agda} で埋め込まれる。
+**構成** (`subsetOf`{.Agda}) 集合 `v`{.Agda} と符号 `c : ⟪ v ⟫ → Ω`{.Agda} に対し、`subsetOf v c`{.Agda} を、`⟪ v ⟫`{.Agda} の添字 `m`{.Agda} と `decode (c m)`{.Agda} が成り立つ証明との対で添字づけられた集合として定める。各対は `⟪ v ⟫↪ m`{.Agda} に送られる。
 <!--/-->
 
 ```agda
@@ -725,11 +832,11 @@ subsetOf v c = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ decode (c m) ⟩♯) (λ t → �
 ```
 
 <!--en-->
-**Construction** (`𝒫V`{.Agda}) The power set is indexed by all codes of subsets and sends the code `c`{.Agda} to `subsetOf v c`{.Agda}. Its index type `⟪ v ⟫ → Ω`{.Agda} lives at level `ℓ`{.Agda}, so the power set is again a set of the hierarchy.
+**Construction** (`𝒫V`{.Agda}) For a set `v`{.Agda}, define the power set `𝒫V v`{.Agda} as the set indexed by all codes `⟪ v ⟫ → Ω`{.Agda}, a type at level `ℓ`{.Agda}; the code `c`{.Agda} is sent to `subsetOf v c`{.Agda}.
 <!--zh-->
-**构造** (`𝒫V`{.Agda}) 幂集以所有子集的编码为索引，并把编码 `c`{.Agda} 送到 `subsetOf v c`{.Agda}。它的索引类型 `⟪ v ⟫ → Ω`{.Agda} 位于等级 `ℓ`{.Agda}，所以幂集仍是累积层级的集合。
+**构造** (`𝒫V`{.Agda}) 给定集合 `v`{.Agda}，把幂集 `𝒫V v`{.Agda} 定义为以全部编码 `⟪ v ⟫ → Ω`{.Agda} 为索引的集合，这个类型位于等级 `ℓ`{.Agda}；编码 `c`{.Agda} 被送到 `subsetOf v c`{.Agda}。
 <!--ja-->
-**構成** (`𝒫V`{.Agda}) 冪集合はすべての部分集合の符号で添字づけられ、符号 `c`{.Agda} を `subsetOf v c`{.Agda} に送る。添字型 `⟪ v ⟫ → Ω`{.Agda} はレベル `ℓ`{.Agda} にあるので、冪集合も階層の集合である。
+**構成** (`𝒫V`{.Agda}) 集合 `v`{.Agda} に対し、冪集合 `𝒫V v`{.Agda} を、すべての符号 `⟪ v ⟫ → Ω`{.Agda} で添字づけられた集合として定める。この型はレベル `ℓ`{.Agda} にある。符号 `c`{.Agda} は `subsetOf v c`{.Agda} に送られる。
 <!--/-->
 
 ```agda
@@ -738,11 +845,17 @@ subsetOf v c = sett (Σ[ m ∶ ⟪ v ⟫ ] ⟨ decode (c m) ⟩♯) (λ t → �
 ```
 
 <!--en-->
-**Definition** (`_⊆ᵗ_`{.Agda}) The inclusion `x ⊆ᵗ y`{.Agda} says that every member of `x`{.Agda} belongs to `y`{.Agda}. It lives at level `ℓ-suc ℓ`{.Agda}, because it quantifies over the hierarchy.
+The members of the power set should be exactly the subsets of `v`{.Agda}. To state this we need inclusion.
+
+**Definition** (`_⊆ᵗ_`{.Agda}) For sets `x`{.Agda} and `y`{.Agda}, `x ⊆ᵗ y`{.Agda} is the type of functions that send every set `z`{.Agda} and proof of `z ∈ᵗ x`{.Agda} to a proof of `z ∈ᵗ y`{.Agda}. It lies at level `ℓ-suc ℓ`{.Agda}, because it quantifies over the hierarchy.
 <!--zh-->
-**定义** (`_⊆ᵗ_`{.Agda}) 包含 `x ⊆ᵗ y`{.Agda} 说的是 `x`{.Agda} 的每个成员都属于 `y`{.Agda}。它位于等级 `ℓ-suc ℓ`{.Agda}，因为它对累积层级量化。
+幂集的元素应当恰好是 `v`{.Agda} 的子集。为陈述这一点，需要包含关系。
+
+**定义** (`_⊆ᵗ_`{.Agda}) 给定集合 `x`{.Agda} 与 `y`{.Agda}，`x ⊆ᵗ y`{.Agda} 是这样的函数的类型：它把每个集合 `z`{.Agda} 与 `z ∈ᵗ x`{.Agda} 的证明送到 `z ∈ᵗ y`{.Agda} 的证明。它对累积层级量化，所以位于等级 `ℓ-suc ℓ`{.Agda}。
 <!--ja-->
-**定義** (`_⊆ᵗ_`{.Agda}) 包含 `x ⊆ᵗ y`{.Agda} は、`x`{.Agda} のすべての成員が `y`{.Agda} に属することを述べる。階層全体にわたって量化するので、レベル `ℓ-suc ℓ`{.Agda} にある。
+冪集合の要素はちょうど `v`{.Agda} の部分集合であるべきである。これを述べるには包含が要る。
+
+**定義** (`_⊆ᵗ_`{.Agda}) 集合 `x`{.Agda} と `y`{.Agda} に対し、`x ⊆ᵗ y`{.Agda} は、各集合 `z`{.Agda} と `z ∈ᵗ x`{.Agda} の証明を `z ∈ᵗ y`{.Agda} の証明に送る関数の型である。階層全体にわたって量化するので、レベル `ℓ-suc ℓ`{.Agda} にある。
 <!--/-->
 
 ```agda
@@ -751,11 +864,11 @@ x ⊆ᵗ y = (z : V♯) → z ∈ᵗ x → z ∈ᵗ y
 ```
 
 <!--en-->
-**Lemma** (`power→`{.Agda}) Every member of the power set of `v`{.Agda} is a subset of `v`{.Agda}.
+**Lemma** (`power→`{.Agda}) Every member `x`{.Agda} of `𝒫V v`{.Agda} is a subset of `v`{.Agda}.
 <!--zh-->
-**引理** (`power→`{.Agda}) `v`{.Agda} 的幂集的每个成员都是 `v`{.Agda} 的子集。
+**引理** (`power→`{.Agda}) `𝒫V v`{.Agda} 的每个元素 `x`{.Agda} 都是 `v`{.Agda} 的子集。
 <!--ja-->
-**補題** (`power→`{.Agda}) `v`{.Agda} の冪集合の各成員は `v`{.Agda} の部分集合である。
+**補題** (`power→`{.Agda}) `𝒫V v`{.Agda} のどの要素 `x`{.Agda} も `v`{.Agda} の部分集合である。
 <!--/-->
 
 ```agda
@@ -763,11 +876,11 @@ power→ : {v x : V♯} → x ∈ᵗ 𝒫V v → x ⊆ᵗ v
 ```
 
 <!--en-->
-**Proof** Eliminate the membership with `sett-out`{.Agda}. Given a code `c`{.Agda}, a path `p`{.Agda} from `subsetOf v c`{.Agda} to `x`{.Agda}, a set `z`{.Agda} and a proof `r`{.Agda} that `z`{.Agda} belongs to `x`{.Agda}, transport `r`{.Agda} along `p`{.Agda} to a membership in `subsetOf v c`{.Agda}. A second `sett-out`{.Agda} reads an index of that membership. Its image is a member of `v`{.Agda} by `member`{.Agda}, and it is transported to `z`{.Agda}. The statement `Sub`{.Agda} that `x`{.Agda} is included in `v`{.Agda} is a null proposition, as the two local definitions below show.
+**Proof** The goal `x ⊆ᵗ v`{.Agda} is the proposition `Sub`{.Agda}, null by `nullSub`{.Agda}; both are defined below. So `sett-out`{.Agda} gives a code `c`{.Agda} and a path `p`{.Agda} from `subsetOf v c`{.Agda} to `x`{.Agda}. Let `z`{.Agda} and `r : z ∈ᵗ x`{.Agda} be given; the goal becomes `z ∈ᵗ v`{.Agda}. Transported backwards along `p`{.Agda}, `r`{.Agda} becomes a membership in `subsetOf v c`{.Agda}. The goal is again null, so a second `sett-out`{.Agda} gives an index `t`{.Agda} and a path `q`{.Agda} from its image to `z`{.Agda}. The image belongs to `v`{.Agda} by `member`{.Agda}, and transport along `q`{.Agda} gives `z ∈ᵗ v`{.Agda}.
 <!--zh-->
-**证明** 用 `sett-out`{.Agda} 消去成员关系。给定编码 `c`{.Agda}、从 `subsetOf v c`{.Agda} 到 `x`{.Agda} 的路径 `p`{.Agda}、集合 `z`{.Agda}，以及 `z`{.Agda} 属于 `x`{.Agda} 的证明 `r`{.Agda}，沿 `p`{.Agda} 把 `r`{.Agda} 传输成属于 `subsetOf v c`{.Agda} 的成员关系。第二次 `sett-out`{.Agda} 读出该成员关系的一个索引，它的像由 `member`{.Agda} 属于 `v`{.Agda}，再传输到 `z`{.Agda}。「`x`{.Agda} 包含于 `v`{.Agda}」这一陈述 `Sub`{.Agda} 是零化命题，下面两个局部定义说明了这一点。
+**证明** 目标 `x ⊆ᵗ v`{.Agda} 是命题 `Sub`{.Agda}，由 `nullSub`{.Agda} 它是零化的，两者都在下面定义。于是 `sett-out`{.Agda} 给出编码 `c`{.Agda} 以及从 `subsetOf v c`{.Agda} 到 `x`{.Agda} 的路径 `p`{.Agda}。设给定 `z`{.Agda} 与 `r : z ∈ᵗ x`{.Agda}，目标化为 `z ∈ᵗ v`{.Agda}。把 `r`{.Agda} 沿 `p`{.Agda} 反向传输，它就成为属于 `subsetOf v c`{.Agda} 的成员关系证明。目标仍是零化的，所以第二次使用 `sett-out`{.Agda} 得到索引 `t`{.Agda} 以及从它的像到 `z`{.Agda} 的路径 `q`{.Agda}。由 `member`{.Agda}，这个像属于 `v`{.Agda}，再沿 `q`{.Agda} 传输便得到 `z ∈ᵗ v`{.Agda}。
 <!--ja-->
-**証明** 帰属関係を `sett-out`{.Agda} で除去する。符号 `c`{.Agda}、`subsetOf v c`{.Agda} から `x`{.Agda} へのパス `p`{.Agda}、集合 `z`{.Agda}、`z`{.Agda} が `x`{.Agda} に属する証明 `r`{.Agda} が与えられたとき、`r`{.Agda} を `p`{.Agda} に沿って `subsetOf v c`{.Agda} への帰属関係へ輸送する。二度目の `sett-out`{.Agda} がその帰属関係の添字を読み取り、その像は `member`{.Agda} により `v`{.Agda} に属し、`z`{.Agda} へ輸送される。`x`{.Agda} が `v`{.Agda} に含まれるという主張 `Sub`{.Agda} が零化命題であることは、以下の二つの局所定義が示す。
+**証明** ゴール `x ⊆ᵗ v`{.Agda} は命題 `Sub`{.Agda} であり、`nullSub`{.Agda} により零化的である。どちらも以下で定義する。したがって `sett-out`{.Agda} により、符号 `c`{.Agda} と、`subsetOf v c`{.Agda} から `x`{.Agda} へのパス `p`{.Agda} が得られる。`z`{.Agda} と `r : z ∈ᵗ x`{.Agda} が与えられたとすると、ゴールは `z ∈ᵗ v`{.Agda} となる。`r`{.Agda} を `p`{.Agda} に沿って逆向きに輸送すると、`subsetOf v c`{.Agda} への帰属の証明になる。ゴールは再び零化的なので、二度目の `sett-out`{.Agda} により添字 `t`{.Agda} と、その像から `z`{.Agda} へのパス `q`{.Agda} が得られる。その像は `member`{.Agda} により `v`{.Agda} に属し、`q`{.Agda} に沿って輸送すれば `z ∈ᵗ v`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -778,11 +891,11 @@ power→ {v} {x} = sett-out Sub nullSub λ c p z r →
 ```
 
 <!--en-->
-The statement `Sub`{.Agda} is a proposition because each membership in `v`{.Agda} is one, by `isProp∈ᵗ`{.Agda}.
+The inclusion is a proposition, because each `z ∈ᵗ v`{.Agda} is one by `isProp∈ᵗ`{.Agda}.
 <!--zh-->
-陈述 `Sub`{.Agda} 是命题，因为属于 `v`{.Agda} 的每个成员关系都是命题 (`isProp∈ᵗ`{.Agda})。
+包含是命题，因为由 `isProp∈ᵗ`{.Agda}，每个 `z ∈ᵗ v`{.Agda} 都是命题。
 <!--ja-->
-主張 `Sub`{.Agda} は命題である。`v`{.Agda} への各帰属関係が命題だからである (`isProp∈ᵗ`{.Agda})。
+包含は命題である。`isProp∈ᵗ`{.Agda} により、各 `z ∈ᵗ v`{.Agda} が命題だからである。
 <!--/-->
 
 ```agda
@@ -791,11 +904,11 @@ The statement `Sub`{.Agda} is a proposition because each membership in `v`{.Agda
 ```
 
 <!--en-->
-It is null: for an irrefutable proposition `P`{.Agda} and inclusions `f p`{.Agda} indexed by `P`{.Agda}, the membership of a fixed `z`{.Agda} in `v`{.Agda} is itself null, and applies to the family `f p z r`{.Agda}.
+It is null. Let an irrefutable `P`{.Agda} and inclusions `f p`{.Agda} for the proofs `p`{.Agda} of `P`{.Agda} be given, and fix `z`{.Agda} with `r : z ∈ᵗ x`{.Agda}. Each `f p z r`{.Agda} proves `z ∈ᵗ v`{.Agda}, and membership in `v`{.Agda} is null, so `z ∈ᵗ v`{.Agda} holds outright.
 <!--zh-->
-它是零化的：对不可反驳命题 `P`{.Agda} 以及由 `P`{.Agda} 索引的包含 `f p`{.Agda}，固定的 `z`{.Agda} 属于 `v`{.Agda} 的成员关系本身是零化命题，可作用于族 `f p z r`{.Agda}。
+它是零化的。设给定不可反驳的 `P`{.Agda}，以及对 `P`{.Agda} 的每个证明 `p`{.Agda} 给出的包含 `f p`{.Agda}，并固定 `z`{.Agda} 与 `r : z ∈ᵗ x`{.Agda}。每个 `f p z r`{.Agda} 都证明 `z ∈ᵗ v`{.Agda}，而属于 `v`{.Agda} 的成员关系是零化的，所以 `z ∈ᵗ v`{.Agda} 直接成立。
 <!--ja-->
-それは零化的である。反論不能な命題 `P`{.Agda} と `P`{.Agda} で添字づけられた包含 `f p`{.Agda} について、固定した `z`{.Agda} の `v`{.Agda} への帰属関係はそれ自体が零化命題であり、族 `f p z r`{.Agda} に適用できる。
+これは零化的である。反論不能な `P`{.Agda} と、`P`{.Agda} の各証明 `p`{.Agda} に対する包含 `f p`{.Agda} が与えられたとし、`z`{.Agda} と `r : z ∈ᵗ x`{.Agda} を固定する。各 `f p z r`{.Agda} は `z ∈ᵗ v`{.Agda} を示し、`v`{.Agda} への帰属は零化的なので、`z ∈ᵗ v`{.Agda} がそのまま成り立つ。
 <!--/-->
 
 ```agda
@@ -804,11 +917,11 @@ It is null: for an irrefutable proposition `P`{.Agda} and inclusions `f p`{.Agda
 ```
 
 <!--en-->
-**Lemma** (`power←`{.Agda}) Conversely, every subset of `v`{.Agda} belongs to the power set of `v`{.Agda}. Let `sub`{.Agda} witness that `x`{.Agda} is included in `v`{.Agda}. We must find a code whose subset is `x`{.Agda}.
+**Lemma** (`power←`{.Agda}) Conversely, every subset `x`{.Agda} of `v`{.Agda} belongs to `𝒫V v`{.Agda}.
 <!--zh-->
-**引理** (`power←`{.Agda}) 反过来，`v`{.Agda} 的每个子集都属于 `v`{.Agda} 的幂集。设 `sub`{.Agda} 见证 `x`{.Agda} 包含于 `v`{.Agda}。我们要找一个编码，使它的子集是 `x`{.Agda}。
+**引理** (`power←`{.Agda}) 反过来，`v`{.Agda} 的每个子集 `x`{.Agda} 都属于 `𝒫V v`{.Agda}。
 <!--ja-->
-**補題** (`power←`{.Agda}) 逆に、`v`{.Agda} の部分集合は `v`{.Agda} の冪集合に属する。`sub`{.Agda} を `x`{.Agda} が `v`{.Agda} に含まれることの証拠とする。部分集合が `x`{.Agda} になるような符号を見つけなければならない。
+**補題** (`power←`{.Agda}) 逆に、`v`{.Agda} のどの部分集合 `x`{.Agda} も `𝒫V v`{.Agda} に属する。
 <!--/-->
 
 ```agda
@@ -816,11 +929,11 @@ power← : {v x : V♯} → x ⊆ᵗ v → x ∈ᵗ 𝒫V v
 ```
 
 <!--en-->
-**Proof** Take the code `c₀`{.Agda} that assigns to a member `m`{.Agda} of the presentation the small truth value of the statement that `⟪ v ⟫↪ m`{.Agda} belongs to `x`{.Agda}. The equation `subsetOf v c₀ ≡ x`{.Agda} follows from `extensionality`{.Agda} and the two inclusions below.
+**Proof** Let `sub : x ⊆ᵗ v`{.Agda} be given. We need a code whose subset is `x`{.Agda}. Take the code `c₀`{.Agda} that assigns to each index `m`{.Agda} the code of `∈₀ (⟪ v ⟫↪ m) x`{.Agda}, the small truth value of the membership of `⟪ v ⟫↪ m`{.Agda} in `x`{.Agda}. Then `subsetOf v c₀ ≡ x`{.Agda} follows by `extensionality`{.Agda} from the two inclusions `to`{.Agda} and `from`{.Agda} below, and `∣_∣♯`{.Agda} makes `c₀`{.Agda} with this path a witness.
 <!--zh-->
-**证明** 取编码 `c₀`{.Agda}，它给呈现的成员 `m`{.Agda} 指派陈述「`⟪ v ⟫↪ m`{.Agda} 属于 `x`{.Agda}」的小真值。等式 `subsetOf v c₀ ≡ x`{.Agda} 由 `extensionality`{.Agda} 和下面两个包含得到。
+**证明** 设给定 `sub : x ⊆ᵗ v`{.Agda}。我们要找一个编码，使它的子集是 `x`{.Agda}。取编码 `c₀`{.Agda}，它给每个索引 `m`{.Agda} 指派 `∈₀ (⟪ v ⟫↪ m) x`{.Agda} 的编码，即「`⟪ v ⟫↪ m`{.Agda} 属于 `x`{.Agda}」这个小真值的编码。于是由 `extensionality`{.Agda} 与下面的两个包含 `to`{.Agda}、`from`{.Agda} 得到 `subsetOf v c₀ ≡ x`{.Agda}，`∣_∣♯`{.Agda} 再把 `c₀`{.Agda} 连同这条路径变成见证。
 <!--ja-->
-**証明** 符号 `c₀`{.Agda} として、提示の成員 `m`{.Agda} に、`⟪ v ⟫↪ m`{.Agda} が `x`{.Agda} に属するという主張の小さな真理値を割り当てるものをとる。等式 `subsetOf v c₀ ≡ x`{.Agda} は `extensionality`{.Agda} と以下の二つの包含から従う。
+**証明** `sub : x ⊆ᵗ v`{.Agda} が与えられたとする。部分集合が `x`{.Agda} になる符号を見つければよい。各添字 `m`{.Agda} に `∈₀ (⟪ v ⟫↪ m) x`{.Agda}、すなわち `⟪ v ⟫↪ m`{.Agda} が `x`{.Agda} に属するという小さな真理値の符号を割り当てる符号 `c₀`{.Agda} をとる。このとき `extensionality`{.Agda} と以下の二つの包含 `to`{.Agda}、`from`{.Agda} から `subsetOf v c₀ ≡ x`{.Agda} が従い、`∣_∣♯`{.Agda} が `c₀`{.Agda} とこのパスを証人にする。
 <!--/-->
 
 ```agda
@@ -831,11 +944,11 @@ power← {v} {x} sub = ∣ c₀ , extensionality (subsetOf v c₀) x to from ∣
 ```
 
 <!--en-->
-Every member of `subsetOf v c₀`{.Agda} belongs to `x`{.Agda}. An index `t`{.Agda} whose image is `z`{.Agda} satisfies `decode (c₀ (t .fst))`{.Agda}. By `decode-code`{.Agda} this is the small truth value of the membership, and the equivalence of `∈-small`{.Agda} turns it into a proof that the image of `t`{.Agda} belongs to `x`{.Agda}, which is transported to `z`{.Agda}.
+For `to`{.Agda}, let `z`{.Agda} be given. The goal `z ∈ᵗ x`{.Agda} is null, so `sett-out`{.Agda} gives an index `t`{.Agda} and a path `q`{.Agda} from its image to `z`{.Agda}. The index carries a proof of `decode (c₀ (t .fst))`{.Agda}, which by `decode-code`{.Agda} is a proof of the small truth value `∈₀ (⟪ v ⟫↪ (t .fst)) x`{.Agda}. The inverse of the equivalence in `∈-small`{.Agda} turns it into a proof that `⟪ v ⟫↪ (t .fst)`{.Agda} belongs to `x`{.Agda}, and transport along `q`{.Agda} gives `z ∈ᵗ x`{.Agda}.
 <!--zh-->
-`subsetOf v c₀`{.Agda} 的每个成员都属于 `x`{.Agda}。像为 `z`{.Agda} 的索引 `t`{.Agda} 满足 `decode (c₀ (t .fst))`{.Agda}。由 `decode-code`{.Agda}，这就是该成员关系的小真值，`∈-small`{.Agda} 的等价把它变成「`t`{.Agda} 的像属于 `x`{.Agda}」的证明，再传输到 `z`{.Agda}。
+对 `to`{.Agda}，设给定 `z`{.Agda}。目标 `z ∈ᵗ x`{.Agda} 是零化的，所以 `sett-out`{.Agda} 给出索引 `t`{.Agda} 以及从它的像到 `z`{.Agda} 的路径 `q`{.Agda}。这个索引带有 `decode (c₀ (t .fst))`{.Agda} 的证明，由 `decode-code`{.Agda}，它就是小真值 `∈₀ (⟪ v ⟫↪ (t .fst)) x`{.Agda} 的证明。`∈-small`{.Agda} 中等价的逆映射把它变成「`⟪ v ⟫↪ (t .fst)`{.Agda} 属于 `x`{.Agda}」的证明，再沿 `q`{.Agda} 传输便得到 `z ∈ᵗ x`{.Agda}。
 <!--ja-->
-`subsetOf v c₀`{.Agda} の各成員は `x`{.Agda} に属する。像が `z`{.Agda} である添字 `t`{.Agda} は `decode (c₀ (t .fst))`{.Agda} を満たす。`decode-code`{.Agda} によりこれはその帰属関係の小さな真理値であり、`∈-small`{.Agda} の同値がそれを「`t`{.Agda} の像が `x`{.Agda} に属する」という証明に変え、それを `z`{.Agda} へ輸送する。
+`to`{.Agda} では、`z`{.Agda} が与えられたとする。ゴール `z ∈ᵗ x`{.Agda} は零化的なので、`sett-out`{.Agda} により添字 `t`{.Agda} と、その像から `z`{.Agda} へのパス `q`{.Agda} が得られる。この添字は `decode (c₀ (t .fst))`{.Agda} の証明を伴い、`decode-code`{.Agda} によりそれは小さな真理値 `∈₀ (⟪ v ⟫↪ (t .fst)) x`{.Agda} の証明である。`∈-small`{.Agda} の同値の逆写像がそれを `⟪ v ⟫↪ (t .fst)`{.Agda} が `x`{.Agda} に属する証明に変え、`q`{.Agda} に沿って輸送すれば `z ∈ᵗ x`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -846,11 +959,11 @@ Every member of `subsetOf v c₀`{.Agda} belongs to `x`{.Agda}. An index `t`{.Ag
 ```
 
 <!--en-->
-For the converse, consider first a member `z`{.Agda} of `x`{.Agda} together with an index `t`{.Agda} of `z`{.Agda} in the presentation of `v`{.Agda}. The same two equivalences, used in the forward direction, show that `t`{.Agda} satisfies the code, and `∣_∣♯`{.Agda} gives the index in the subset.
+For `from`{.Agda}, consider first a member `z`{.Agda} of `x`{.Agda} together with a pair `t`{.Agda} of an index of `⟪ v ⟫`{.Agda} and a path from its image to `z`{.Agda}. The same two equivalences, used forwards, show that the index satisfies the code `c₀`{.Agda}, and `∣_∣♯`{.Agda} makes the index with its path a witness of membership in `subsetOf v c₀`{.Agda}. The function `hit`{.Agda} carries out this step.
 <!--zh-->
-反方向先考虑 `x`{.Agda} 的成员 `z`{.Agda} 连同它在 `v`{.Agda} 的呈现中的索引 `t`{.Agda}。把同样两个等价按正向使用，可知 `t`{.Agda} 满足该编码，`∣_∣♯`{.Agda} 便给出子集中的索引。
+对 `from`{.Agda}，先考虑 `x`{.Agda} 的元素 `z`{.Agda}，连同由 `⟪ v ⟫`{.Agda} 的索引以及从其像到 `z`{.Agda} 的路径构成的序对 `t`{.Agda}。把同样两个等价按正向使用，可知这个索引满足编码 `c₀`{.Agda}，`∣_∣♯`{.Agda} 再把索引连同路径变成属于 `subsetOf v c₀`{.Agda} 的见证。函数 `hit`{.Agda} 完成这一步。
 <!--ja-->
-逆向きでは、まず `x`{.Agda} の成員 `z`{.Agda} と、`v`{.Agda} の提示におけるその添字 `t`{.Agda} を考える。同じ二つの同値を順方向に使うと `t`{.Agda} が符号を満たすことがわかり、`∣_∣♯`{.Agda} が部分集合における添字を与える。
+`from`{.Agda} では、まず `x`{.Agda} の要素 `z`{.Agda} と、`⟪ v ⟫`{.Agda} の添字およびその像から `z`{.Agda} へのパスの対 `t`{.Agda} を考える。同じ二つの同値を順方向に使うと、その添字が符号 `c₀`{.Agda} を満たすことがわかり、`∣_∣♯`{.Agda} が添字とパスを `subsetOf v c₀`{.Agda} への帰属の証人にする。関数 `hit`{.Agda} がこの段階を行う。
 <!--/-->
 
 ```agda
@@ -861,11 +974,11 @@ For the converse, consider first a member `z`{.Agda} of `x`{.Agda} together with
 ```
 
 <!--en-->
-Since `z`{.Agda} belongs to `v`{.Agda} by `sub`{.Agda}, the function `∈-asFiber`{.Agda} supplies such an index, and `hit`{.Agda} finishes the proof.
+By `sub`{.Agda}, `z`{.Agda} belongs to `v`{.Agda}, so `∈-asFiber`{.Agda} supplies such a pair, and `hit`{.Agda} completes `from`{.Agda}. Thus `c₀`{.Agda} codes exactly the subset `x`{.Agda}.
 <!--zh-->
-由于 `sub`{.Agda} 保证 `z`{.Agda} 属于 `v`{.Agda}，函数 `∈-asFiber`{.Agda} 提供这样的索引，`hit`{.Agda} 即完成证明。
+由 `sub`{.Agda}，`z`{.Agda} 属于 `v`{.Agda}，所以 `∈-asFiber`{.Agda} 提供这样的序对，`hit`{.Agda} 便完成 `from`{.Agda}。因此 `c₀`{.Agda} 恰好编码子集 `x`{.Agda}。
 <!--ja-->
-`sub`{.Agda} により `z`{.Agda} は `v`{.Agda} に属するので、関数 `∈-asFiber`{.Agda} がそのような添字を与え、`hit`{.Agda} が証明を完成させる。
+`sub`{.Agda} により `z`{.Agda} は `v`{.Agda} に属するので、`∈-asFiber`{.Agda} がそのような対を与え、`hit`{.Agda} が `from`{.Agda} を完成させる。したがって `c₀`{.Agda} はちょうど部分集合 `x`{.Agda} を符号化する。
 <!--/-->
 
 ```agda
@@ -876,13 +989,58 @@ Since `z`{.Agda} belongs to `v`{.Agda} by `sub`{.Agda}, the function `∈-asFibe
 <!--en-->
 ## Recap
 
-The standard sets of the hierarchy are families `sett X ix`{.Agda} with a chosen index type, and their membership is characterized through `sett-in`{.Agda} and `sett-out`{.Agda}: the empty set (`∅-empty`{.Agda}), singletons and pairs (`singl→`{.Agda}, `pair→`{.Agda}, `pair←`{.Agda}), unions (`⋃→`{.Agda}, `⋃←`{.Agda}), successors (`∈sucV→`{.Agda}, `∈sucV←`{.Agda}), the [numerals]{.term-ref #numeral} and `ω`{.Agda} (`ω→`{.Agda}, `ω←`{.Agda}), separation (`separateˢ→`{.Agda}, `separateˢ←`{.Agda}) and power sets (`power→`{.Agda}, `power←`{.Agda}). Wherever a disjunction or an existence occurs, it is a sheaf existential, which is eliminated only into null propositions. Resizing enters in two places: through the presentations of sets for unions, successors, separation and power sets, and through the small codes of truth values for power sets. Separation by a condition at level `ℓ-suc ℓ`{.Agda} asks for small copies of the condition, which its caller supplies. Thus the sets that the axioms of ZF ask for exist in `V♯`{.Agda}, each with exactly its expected members.
+Each set of this chapter is a family `sett X ix`{.Agda} with a chosen index type, and its membership is characterized through `sett-in`{.Agda} and `sett-out`{.Agda}.
+
+| Set | Index type | Membership |
+| --- | --- | --- |
+| `∅`{.Agda} | `⊥* {ℓ}`{.Agda} | `∅-empty`{.Agda} |
+| `⁅ a ⁆s`{.Agda} | `⊤* {ℓ}`{.Agda} | `singl→`{.Agda}, `singl←`{.Agda} |
+| `⁅ a , b ⁆`{.Agda} | `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda} | `pair→`{.Agda}, `pair←`{.Agda} |
+| `⋃ᶠ X f`{.Agda} | `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda} | `⋃ᶠ→`{.Agda}, `⋃ᶠ←`{.Agda} |
+| `⋃ v`{.Agda} | `Σ[ m ∶ ⟪ v ⟫ ] ⟪ ⟪ v ⟫↪ m ⟫`{.Agda} | `⋃→`{.Agda}, `⋃←`{.Agda} |
+| `sucV x`{.Agda} | `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda} | `∈sucV→`{.Agda}, `∈sucV←`{.Agda} |
+| `ω`{.Agda} | `Lift {ℓ-zero} {ℓ} ℕ`{.Agda} | `ω→`{.Agda}, `ω←`{.Agda} |
+| `separateˢ v φ nφ sφ`{.Agda} | `Σ[ m ∶ ⟪ v ⟫ ] ⟨ sφ (⟪ v ⟫↪ m) .fst ⟩`{.Agda} | `separateˢ→`{.Agda}, `separateˢ←`{.Agda} |
+| `𝒫V v`{.Agda} | `⟪ v ⟫ → Ω`{.Agda} | `power→`{.Agda}, `power←`{.Agda} |
+: The sets of the chapter, their index types and the lemmas that characterize their membership
+
+Wherever a characterization contains a disjunction or an existence, it holds in the strong form, as a sheaf existential, and it is used only for goals that are null propositions. Ω♯-resizing enters through the canonical presentations in unions, successors, separation and power sets, through successors in the [numerals]{.term-ref #numeral} and `ω`{.Agda}, and through the small codes `Ω`{.Agda} in power sets. Separation by a condition at level `ℓ-suc ℓ`{.Agda} also takes small copies of the condition as an argument. Thus `V♯`{.Agda} contains the empty set, pairs, unions, successors, the infinite set `ω`{.Agda}, the subsets that a condition with small copies separates, and power sets, each with exactly the expected members. The next chapter builds the [ordered pair]{.term-ref #ordered-pair} from singletons and pairs, and shows that it and the [numerals]{.term-ref #numeral} are injective.
 <!--zh-->
 ## 小结
 
-累积层级的标准集合都是选定了索引类型的族 `sett X ix`{.Agda}，它们的成员关系经由 `sett-in`{.Agda} 与 `sett-out`{.Agda} 得到刻画：空集 (`∅-empty`{.Agda})、单元素集与配对 (`singl→`{.Agda}、`pair→`{.Agda}、`pair←`{.Agda})、并集 (`⋃→`{.Agda}、`⋃←`{.Agda})、后继 (`∈sucV→`{.Agda}、`∈sucV←`{.Agda})、[数码]{.term-ref #numeral}与 `ω`{.Agda} (`ω→`{.Agda}、`ω←`{.Agda})、分离 (`separateˢ→`{.Agda}、`separateˢ←`{.Agda}) 以及幂集 (`power→`{.Agda}、`power←`{.Agda})。凡出现析取或存在之处，它都是层化存在量化，只能消去到零化命题中。降级在两处进入：并集、后继、分离与幂集通过集合的呈现，幂集通过真值的小编码。对等级 `ℓ-suc ℓ`{.Agda} 上条件的分离要求条件的小副本，由调用者提供。因此 ZF 的公理所要求的集合都存在于 `V♯`{.Agda} 中，每个都恰好具有预期的成员。
+本章的每个集合都是选定了索引类型的族 `sett X ix`{.Agda}，其成员关系经由 `sett-in`{.Agda} 与 `sett-out`{.Agda} 得到刻画。
+
+| 集合 | 索引类型 | 成员关系 |
+| --- | --- | --- |
+| `∅`{.Agda} | `⊥* {ℓ}`{.Agda} | `∅-empty`{.Agda} |
+| `⁅ a ⁆s`{.Agda} | `⊤* {ℓ}`{.Agda} | `singl→`{.Agda}、`singl←`{.Agda} |
+| `⁅ a , b ⁆`{.Agda} | `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda} | `pair→`{.Agda}、`pair←`{.Agda} |
+| `⋃ᶠ X f`{.Agda} | `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda} | `⋃ᶠ→`{.Agda}、`⋃ᶠ←`{.Agda} |
+| `⋃ v`{.Agda} | `Σ[ m ∶ ⟪ v ⟫ ] ⟪ ⟪ v ⟫↪ m ⟫`{.Agda} | `⋃→`{.Agda}、`⋃←`{.Agda} |
+| `sucV x`{.Agda} | `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda} | `∈sucV→`{.Agda}、`∈sucV←`{.Agda} |
+| `ω`{.Agda} | `Lift {ℓ-zero} {ℓ} ℕ`{.Agda} | `ω→`{.Agda}、`ω←`{.Agda} |
+| `separateˢ v φ nφ sφ`{.Agda} | `Σ[ m ∶ ⟪ v ⟫ ] ⟨ sφ (⟪ v ⟫↪ m) .fst ⟩`{.Agda} | `separateˢ→`{.Agda}、`separateˢ←`{.Agda} |
+| `𝒫V v`{.Agda} | `⟪ v ⟫ → Ω`{.Agda} | `power→`{.Agda}、`power←`{.Agda} |
+: 本章的集合、它们的索引类型以及刻画其成员关系的引理
+
+刻画中出现析取或存在之处，都取强形式，即层化存在量化，并且只用于零化命题的目标。Ω♯ 降级经由典范呈现进入并集、后继、分离与幂集，经由后继进入[数码]{.term-ref #numeral}与 `ω`{.Agda}，并经由小编码 `Ω`{.Agda} 进入幂集。按等级 `ℓ-suc ℓ`{.Agda} 上的条件作分离，还把条件的小副本作为参数。因此 `V♯`{.Agda} 含有空集、配对、并集、后继、无穷集合 `ω`{.Agda}、由有小副本的条件分离出的子集以及幂集，每个都恰好具有预期的元素。下一章用单元素集与配对构造[有序对]{.term-ref #ordered-pair}，并证明它与[数码]{.term-ref #numeral}都是单射的。
 <!--ja-->
 ## まとめ
 
-階層の標準的な集合は、添字型を選んだ族 `sett X ix`{.Agda} であり、その帰属関係は `sett-in`{.Agda} と `sett-out`{.Agda} を通して特徴づけられる。空集合 (`∅-empty`{.Agda})、一元集合と対 (`singl→`{.Agda}、`pair→`{.Agda}、`pair←`{.Agda})、和集合 (`⋃→`{.Agda}、`⋃←`{.Agda})、後者 (`∈sucV→`{.Agda}、`∈sucV←`{.Agda})、[数項]{.term-ref #numeral}と `ω`{.Agda} (`ω→`{.Agda}、`ω←`{.Agda})、分出 (`separateˢ→`{.Agda}、`separateˢ←`{.Agda})、冪集合 (`power→`{.Agda}、`power←`{.Agda}) がそれである。選言や存在が現れる箇所はすべて層化存在量化であり、それは零化命題へしか除去できない。リサイズは二か所で入る。和集合、後者、分出、冪集合では集合の提示を通して、冪集合では真理値の小さな符号を通してである。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は条件の小さな複製を求め、それは呼び出す側が与える。したがって ZF の公理が求める集合は `V♯`{.Agda} に存在し、いずれもちょうど期待される成員をもつ。
+本章の各集合は添字型を選んだ族 `sett X ix`{.Agda} であり、その帰属関係は `sett-in`{.Agda} と `sett-out`{.Agda} を通して特徴づけられる。
+
+| 集合 | 添字型 | 帰属関係 |
+| --- | --- | --- |
+| `∅`{.Agda} | `⊥* {ℓ}`{.Agda} | `∅-empty`{.Agda} |
+| `⁅ a ⁆s`{.Agda} | `⊤* {ℓ}`{.Agda} | `singl→`{.Agda}、`singl←`{.Agda} |
+| `⁅ a , b ⁆`{.Agda} | `⊤* {ℓ} ⊎ ⊤* {ℓ}`{.Agda} | `pair→`{.Agda}、`pair←`{.Agda} |
+| `⋃ᶠ X f`{.Agda} | `Σ[ x ∶ X ] ⟪ f x ⟫`{.Agda} | `⋃ᶠ→`{.Agda}、`⋃ᶠ←`{.Agda} |
+| `⋃ v`{.Agda} | `Σ[ m ∶ ⟪ v ⟫ ] ⟪ ⟪ v ⟫↪ m ⟫`{.Agda} | `⋃→`{.Agda}、`⋃←`{.Agda} |
+| `sucV x`{.Agda} | `⟪ x ⟫ ⊎ ⊤* {ℓ}`{.Agda} | `∈sucV→`{.Agda}、`∈sucV←`{.Agda} |
+| `ω`{.Agda} | `Lift {ℓ-zero} {ℓ} ℕ`{.Agda} | `ω→`{.Agda}、`ω←`{.Agda} |
+| `separateˢ v φ nφ sφ`{.Agda} | `Σ[ m ∶ ⟪ v ⟫ ] ⟨ sφ (⟪ v ⟫↪ m) .fst ⟩`{.Agda} | `separateˢ→`{.Agda}、`separateˢ←`{.Agda} |
+| `𝒫V v`{.Agda} | `⟪ v ⟫ → Ω`{.Agda} | `power→`{.Agda}、`power←`{.Agda} |
+: 本章の集合、その添字型、帰属関係を特徴づける補題
+
+特徴づけに選言や存在が現れるところでは、それは強い形、すなわち層化存在量化で成り立ち、零化命題のゴールにだけ使われる。Ω♯ リサイズは、正準な提示を通して和集合、後者、分出、冪集合に入り、後者の構成を通して[数項]{.term-ref #numeral}と `ω`{.Agda} に入り、小さな符号 `Ω`{.Agda} を通して冪集合に入る。レベル `ℓ-suc ℓ`{.Agda} の条件による分出は、条件の小さな複製も引数として受け取る。したがって `V♯`{.Agda} は、空集合、対、和集合、後者、無限集合 `ω`{.Agda}、小さな複製をもつ条件で分出される部分集合、冪集合を含み、いずれもちょうど期待される要素をもつ。次章は一元集合と対から[順序対]{.term-ref #ordered-pair}を作り、それと[数項]{.term-ref #numeral}が単射であることを示す。
 <!--/-->

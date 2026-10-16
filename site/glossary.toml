@@ -896,7 +896,7 @@ ja = "Ω♯ リサイズ"
 introduced_in = "Base.Resizing"
 matching = "auto"
 recap_en = "The principle that the small truth values `Ω♯ ℓ`{.Agda} form an essentially small type, one of the two assumptions of the book. In the cumulative hierarchy it is exactly the statement that every set has a small type of members."
-recap_zh = "断言小真值 `Ω♯ ℓ`{.Agda} 构成本质上小的类型的原理，是本书的两个假设之一。在累积层级中，它恰好就是「每个集合都有小的成员类型」这一陈述。"
+recap_zh = "断言小真值 `Ω♯ ℓ`{.Agda} 构成本质上小的类型的原理，是本书的两个假设之一。在累积层级中，它恰好就是「每个集合都有小的元素类型」这一陈述。"
 recap_ja = "小さな真理値 `Ω♯ ℓ`{.Agda} が本質的に小さな型をなすという原理で、本書の二つの仮定の一つ。累積階層では、すべての集合が小さな成員の型をもつという主張とちょうど一致する。"
 avoid = ["zh:稳定命题宇宙降级", "ja:安定命題宇宙リサイズ"]
 notes = "Owner-approved rename 2026-10-08 (dev/resizing/stage3/RENAME.md): code name Ω♯Resizing ℓ = isEssSmall (Ω♯ ℓ) (formerly isEssSmall (Ω₀ ℓ), en Ω¬¬-resizing); the id is kept. This is de Jong and Escardó's Ω¬¬-resizing: the same-level null propositions Ω♯ ℓ are exactly the stable propositions, so Ω♯-resizing is their Ω¬¬-Resizing. zh and ja use the symbol, Ω♯ 降级 / Ω♯ リサイズ; the earlier 稳定命题宇宙降级 / 安定命題宇宙リサイズ are avoid items. Earlier record: Attested en: Ω¬¬-Resizing, de Jong and Escardó, On Small Types in Univalent Foundations (https://arxiv.org/abs/2111.00482 , Definition 2.4(iii); Proposition 2.7(ii): weak excluded middle implies it). zh and ja composed from the glossary's stable proposition (稳定命题 / 安定な命題, here as a compound) and Ω-resizing (命题宇宙降级 / 命題宇宙リサイズ); no CJK attestation found 2026-10-08. P2 2026-10-10: one of the two atoms the book assumes, taken as the separate parameter Ω♯r : Ω♯Resizing ℓ."

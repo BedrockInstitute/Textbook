@@ -16,11 +16,11 @@ open import Base.Resizing using ( Ω♯Resizing )
 ```
 
 <!--en-->
-This chapter introduces the ordinals of the cumulative hierarchy. A set is transitive (`isTransV`{.Agda}) when it contains every member of its members, and an ordinal (`IsOrd`{.Agda}) is a transitive set whose members are transitive; both are null propositions (`nullIsTransV`{.Agda}, `nullIsOrd`{.Agda}). The chapter then shows that the empty set, successors and unions of small families of ordinals are ordinals (`∅-ord`{.Agda}, `suc-ord`{.Agda}, `setUnion-ord`{.Agda}), and that every small family of ordinals lies below a single ordinal, `boundingOrd`{.Agda}. It also shows that the [numerals]{.term-ref #numeral} and `ω`{.Agda} are ordinals, and reads the order of the natural numbers back from membership between [numerals]{.term-ref #numeral}. Ordinals belong to the hierarchy alone; the [constructible hierarchy]{.term-ref #constructible-hierarchy} later uses them as the indices of its [stages]{.term-ref #stage}. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
+Classically, an ordinal is a transitive set that membership well-orders. Membership in the cumulative hierarchy is already extensional and well-founded, so how much of this definition must still be imposed on a set? This chapter answers: transitivity alone, of the set and of each of its members. We first define transitive sets and ordinals and show that both are null propositions. We then close the ordinals under the empty set, successors and unions of small families, and bound every small family of ordinals by a single ordinal. Finally we show that the [numerals]{.term-ref #numeral} and `ω`{.Agda} are ordinals, and that membership between [numerals]{.term-ref #numeral} reflects the order of their indices. The chapter is parameterized by a universe level `ℓ`{.Agda} and by `Ω♯r`{.Agda}, an instance of Ω♯-resizing, one of the two principles the development assumes beyond Cubical Agda; the other, the [description principle]{.term-ref #description-principle}, is not needed here.
 <!--zh-->
-本章引入累积层级的序数。集合是传递的 (`isTransV`{.Agda})，当且仅当它包含其成员的每个成员；序数 (`IsOrd`{.Agda}) 是其成员也都传递的传递集；二者都是零化命题 (`nullIsTransV`{.Agda}、`nullIsOrd`{.Agda})。接着本章证明空集、序数的后继以及小序数族的并都是序数 (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})，并证明每个小的序数族都落在同一个序数之下，即 `boundingOrd`{.Agda}。本章还证明[数码]{.term-ref #numeral}与 `ω`{.Agda} 都是序数，并从[数码]{.term-ref #numeral}之间的成员关系读回自然数的序。序数只属于累积层级本身；后面的[可构造层级]{.term-ref #constructible-hierarchy}把它们用作各[层]{.term-ref #stage}的索引。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
+在经典集合论中，序数是被成员关系良序化的传递集。累积层级的成员关系本来就是外延的、良基的，那么对一个集合还需要要求多少？本章的回答是：只要求传递性，集合本身传递，它的每个元素也传递。我们先定义传递集与序数，并证明二者都是零化命题；再证明序数对空集、后继以及小族之并封闭，并为每个小的序数族给出同一个序数作为上界；最后证明[数码]{.term-ref #numeral}与 `ω`{.Agda} 都是序数，且[数码]{.term-ref #numeral}之间的成员关系反映其序号的次序。本章以宇宙等级 `ℓ`{.Agda} 和 Ω♯ 降级 `Ω♯r`{.Agda} 为参数；后者是本书在 Cubical Agda 之外假设的两条原理之一，另一条[描述原理]{.term-ref #description-principle}在这里用不到。
 <!--ja-->
-本章は累積階層の順序数を導入する。集合が推移的である (`isTransV`{.Agda}) とは、その成員の成員をすべて含むことであり、順序数 (`IsOrd`{.Agda}) とは、成員も推移的であるような推移的集合である。どちらも零化命題である (`nullIsTransV`{.Agda}、`nullIsOrd`{.Agda})。続いて、空集合、順序数の後者、および小さい順序数の族の和集合が順序数であること (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda}) と、小さい順序数の族がすべて一つの順序数の下にあること `boundingOrd`{.Agda} を示す。[数項]{.term-ref #numeral}と `ω`{.Agda} が順序数であることも示し、[数項]{.term-ref #numeral}の間の帰属関係から自然数の順序を読み戻す。順序数は累積階層だけに属する概念であり、後の[構成可能階層]{.term-ref #constructible-hierarchy}は、順序数でその[段階]{.term-ref #stage}を添字づける。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
+古典的には、順序数とは帰属関係によって整列される推移的集合である。累積階層の帰属関係はもともと外延的かつ整礎的であるから、集合にはこの定義のうちどれだけを課せばよいのだろうか。本章の答えは推移性だけである。集合自身が推移的であり、その各要素も推移的であればよい。まず推移的集合と順序数を定義し、どちらも零化命題であることを示す。次に、順序数が空集合、後者、小さな族の和集合について閉じていることを示し、小さな順序数の族をすべて一つの順序数で上から押さえる。最後に、[数項]{.term-ref #numeral}と `ω`{.Agda} が順序数であり、[数項]{.term-ref #numeral}の間の帰属関係が添字の順序を反映することを示す。本章は宇宙レベル `ℓ`{.Agda} と Ω♯ リサイズ `Ω♯r`{.Agda} を引数にとる。後者は、本書が Cubical Agda に加えて仮定する二つの原理の一つであり、もう一つの[記述原理]{.term-ref #description-principle}はここでは必要ない。
 <!--/-->
 
 ```agda
@@ -41,23 +41,21 @@ open import V.Coding {ℓ} Ω♯r using ( #mono )
 <!--en-->
 ## Transitive sets
 
-Membership in the hierarchy is extensional and well-founded, so the notion of ordinal needs only one more ingredient: transitivity. A transitive set contains the members of its members, and the closure properties of transitivity under the basic constructions of the hierarchy are what the closure properties of ordinals rest on.
+This section defines transitivity for sets of the hierarchy, shows that it is a null proposition, and proves it for the empty set and for unions of small families of transitive sets.
+
+Opening the structure `𝒮̃ᵥ`{.Agda} brings into scope its carrier `S`{.Agda}, which is `V♯`{.Agda} itself, and its membership relation `_∈ˢ_`{.Agda}, whose values are null propositions. From `TruthView`{.Agda} we take `_∈ᵗ_`{.Agda}, the underlying type of a membership, and the class predicate `Transitive`{.Agda}: a class is transitive when it contains every member of each of its elements.
 <!--zh-->
 ## 传递集
 
-累积层级的成员关系是外延的、良基的，所以序数的概念只需再加一个要素：传递性。传递集包含其成员的成员；传递性在累积层级各基本构造下的封闭性，正是序数封闭性的依据。
+本节先为累积层级中的集合定义传递性，再证明它是零化命题，最后对空集以及传递集的小族之并证明它成立。
+
+打开结构 `𝒮̃ᵥ`{.Agda}，它的载体 `S`{.Agda} 与成员关系 `_∈ˢ_`{.Agda} 进入作用域；载体就是 `V♯`{.Agda} 本身，成员关系的取值是零化命题。从 `TruthView`{.Agda} 取来 `_∈ᵗ_`{.Agda}，即成员关系的底层类型，以及类谓词 `Transitive`{.Agda}：若一个类包含它的每个元素的所有元素，就称这个类是传递的。
 <!--ja-->
 ## 推移的集合
 
-累積階層の帰属関係は外延的かつ整礎的なので、順序数の概念に必要なのはあと一つ、推移性だけである。推移的集合はその成員の成員を含む。累積階層の基本的な構成について推移性が保たれることが、順序数の閉性の拠り所である。
-<!--/-->
+この節では、累積階層の集合について推移性を定義し、それが零化命題であることを示し、空集合と、推移的集合の小さな族の和集合について推移性を証明する。
 
-<!--en-->
-Opening the structure `𝒮̃ᵥ`{.Agda} brings the carrier `S`{.Agda} and the relation `_∈ˢ_`{.Agda} into scope. From `TruthView`{.Agda} we take the Type-valued membership `_∈ᵗ_`{.Agda} and the notion `Transitive`{.Agda} of a transitive class, which contains every member of each of its elements.
-<!--zh-->
-打开结构 `𝒮̃ᵥ`{.Agda}，载体 `S`{.Agda} 与关系 `_∈ˢ_`{.Agda} 进入作用域。从 `TruthView`{.Agda} 取来 Type 值的成员关系 `_∈ᵗ_`{.Agda}，以及传递类的概念 `Transitive`{.Agda}：传递类包含其每个元素的所有成员。
-<!--ja-->
-構造 `𝒮̃ᵥ`{.Agda} を開くと、台 `S`{.Agda} と関係 `_∈ˢ_`{.Agda} がスコープに入る。`TruthView`{.Agda} からは Type 値の帰属関係 `_∈ᵗ_`{.Agda} と、推移的クラスの概念 `Transitive`{.Agda} を取る。推移的クラスは、各元のすべての要素を含む。
+構造 `𝒮̃ᵥ`{.Agda} を開くと、その台 `S`{.Agda} と帰属関係 `_∈ˢ_`{.Agda} がスコープに入る。台は `V♯`{.Agda} そのものであり、帰属関係の値は零化命題である。`TruthView`{.Agda} からは、帰属の基礎型 `_∈ᵗ_`{.Agda} と、クラスの述語 `Transitive`{.Agda} を取る。クラスが推移的であるとは、その各元のすべての要素を含むことである。
 <!--/-->
 
 ```agda
@@ -66,11 +64,17 @@ open TruthView 𝒮̃ᵥ (sheafTruth V♯) using ( _∈ᵗ_; Transitive )
 ```
 
 <!--en-->
-**Definition** (`isTransV`{.Agda}) A set `A`{.Agda} is transitive when every member of a member of `A`{.Agda} is a member of `A`{.Agda}. This is `Transitive`{.Agda} at the class of members of `A`{.Agda}. It lives at level `ℓ-suc ℓ`{.Agda}, because it quantifies over the carrier.
+If `y`{.Agda} belongs to `x`{.Agda} and `x`{.Agda} belongs to `A`{.Agda}, must `y`{.Agda} belong to `A`{.Agda}? A set for which the answer is always yes is called a **transitive set**.
+
+**Definition** (`isTransV`{.Agda}) For a set `A`{.Agda}, `isTransV A`{.Agda} says that `A`{.Agda} is transitive. It applies `Transitive`{.Agda} to the class `λ x → (x ∈ˢ A) .fst`{.Agda}, which sends each set `x`{.Agda} to the proposition that `x`{.Agda} belongs to `A`{.Agda}. It lies at level `ℓ-suc ℓ`{.Agda}, because it quantifies over all sets.
 <!--zh-->
-**定义** (`isTransV`{.Agda}) 集合 `A`{.Agda} 是传递的，当且仅当 `A`{.Agda} 的成员的每个成员都是 `A`{.Agda} 的成员。这就是 `Transitive`{.Agda} 在 `A`{.Agda} 的成员所成之类上的实例。它位于等级 `ℓ-suc ℓ`{.Agda}，因为它对载体量化。
+若 `y`{.Agda} 属于 `x`{.Agda}，`x`{.Agda} 属于 `A`{.Agda}，那么 `y`{.Agda} 是否也属于 `A`{.Agda}？如果答案总是肯定的，就称 `A`{.Agda} 为**传递集**。
+
+**定义** (`isTransV`{.Agda}) 给定集合 `A`{.Agda}，`isTransV A`{.Agda} 表示 `A`{.Agda} 是传递的。它把 `Transitive`{.Agda} 用于类 `λ x → (x ∈ˢ A) .fst`{.Agda}，这个类把每个集合 `x`{.Agda} 送到命题「`x`{.Agda} 属于 `A`{.Agda}」。它对所有集合量化，所以位于等级 `ℓ-suc ℓ`{.Agda}。
 <!--ja-->
-**定義** (`isTransV`{.Agda}) 集合 `A`{.Agda} が推移的であるとは、`A`{.Agda} の成員の成員がすべて `A`{.Agda} の成員であることをいう。これは `A`{.Agda} の成員のクラスでの `Transitive`{.Agda} である。台について量化するので、レベル `ℓ-suc ℓ`{.Agda} にある。
+`y`{.Agda} が `x`{.Agda} に属し、`x`{.Agda} が `A`{.Agda} に属するとき、`y`{.Agda} は `A`{.Agda} に属さなければならないだろうか。答えが常に肯定的であるような集合を**推移的集合**と呼ぶ。
+
+**定義** (`isTransV`{.Agda}) 集合 `A`{.Agda} に対し、`isTransV A`{.Agda} は `A`{.Agda} が推移的であることを述べる。これは `Transitive`{.Agda} をクラス `λ x → (x ∈ˢ A) .fst`{.Agda} に適用したものであり、このクラスは各集合 `x`{.Agda} を命題「`x`{.Agda} が `A`{.Agda} に属する」に送る。すべての集合について量化するので、レベル `ℓ-suc ℓ`{.Agda} にある。
 <!--/-->
 
 ```agda
@@ -79,11 +83,11 @@ isTransV A = Transitive (λ x → (x ∈ˢ A) .fst)
 ```
 
 <!--en-->
-**Lemma** (`isPropIsTransV`{.Agda}) Transitivity is a proposition. Two proofs have the same conclusion `y ∈ᵗ A`{.Agda} at every pair of memberships, and a membership is a proposition by `isProp∈ᵗ`{.Agda}.
+**Lemma** (`isPropIsTransV`{.Agda}) For every set `A`{.Agda}, `isTransV A`{.Agda} is a proposition. Given two proofs `p`{.Agda} and `q`{.Agda} and memberships `y∈x`{.Agda} and `x∈A`{.Agda}, both proofs return elements of `y ∈ᵗ A`{.Agda}, which is a proposition by `isProp∈ᵗ`{.Agda}. The path between `p`{.Agda} and `q`{.Agda} is assembled from these pointwise paths.
 <!--zh-->
-**引理** (`isPropIsTransV`{.Agda}) 传递性是命题。两个证明在每对成员关系处的结论都是同一个 `y ∈ᵗ A`{.Agda}，而成员关系由 `isProp∈ᵗ`{.Agda} 是命题。
+**引理** (`isPropIsTransV`{.Agda}) 给定集合 `A`{.Agda}，`isTransV A`{.Agda} 是命题。给定两个证明 `p`{.Agda}、`q`{.Agda} 以及成员关系证明 `y∈x`{.Agda}、`x∈A`{.Agda}，两个证明都返回 `y ∈ᵗ A`{.Agda} 的元素，而由 `isProp∈ᵗ`{.Agda}，`y ∈ᵗ A`{.Agda} 是命题。`p`{.Agda} 与 `q`{.Agda} 之间的路径由这些逐点的路径拼成。
 <!--ja-->
-**補題** (`isPropIsTransV`{.Agda}) 推移性は命題である。二つの証明は、帰属関係の各組で同じ結論 `y ∈ᵗ A`{.Agda} をもち、帰属関係は `isProp∈ᵗ`{.Agda} により命題である。
+**補題** (`isPropIsTransV`{.Agda}) 集合 `A`{.Agda} に対し、`isTransV A`{.Agda} は命題である。二つの証明 `p`{.Agda}、`q`{.Agda} と帰属 `y∈x`{.Agda}、`x∈A`{.Agda} が与えられると、どちらの証明も `y ∈ᵗ A`{.Agda} の元を返し、`y ∈ᵗ A`{.Agda} は `isProp∈ᵗ`{.Agda} により命題である。`p`{.Agda} と `q`{.Agda} の間のパスは、これらの点ごとのパスから組み立てられる。
 <!--/-->
 
 ```agda
@@ -92,11 +96,17 @@ isPropIsTransV A p q i {x} {y} y∈x x∈A = isProp∈ᵗ y A (p y∈x x∈A) (q
 ```
 
 <!--en-->
-**Construction** (`isTransVₚ`{.Agda}) We package transitivity as a proposition of level `ℓ-suc ℓ`{.Agda}, so that nullness can be stated for it.
+Nullness is a property of an element of `hProp`{.Agda}, so transitivity must first be paired with this proof.
+
+**Construction** (`isTransVₚ`{.Agda}) For a set `A`{.Agda}, `isTransVₚ A`{.Agda} packages `isTransV A`{.Agda} with `isPropIsTransV A`{.Agda} as a proposition at level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-**构造** (`isTransVₚ`{.Agda}) 我们把传递性打包成等级 `ℓ-suc ℓ`{.Agda} 的命题，以便陈述它的零化性。
+零化性是 `hProp`{.Agda} 中元素的性质，所以要先把传递性与上面的证明配成一对。
+
+**构造** (`isTransVₚ`{.Agda}) 给定集合 `A`{.Agda}，`isTransVₚ A`{.Agda} 把 `isTransV A`{.Agda} 与 `isPropIsTransV A`{.Agda} 打包成等级 `ℓ-suc ℓ`{.Agda} 上的命题。
 <!--ja-->
-**構成** (`isTransVₚ`{.Agda}) 推移性をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめ、その零化性を述べられるようにする。
+零化性は `hProp`{.Agda} の元についての性質なので、推移性をまずこの証明と組にしなければならない。
+
+**構成** (`isTransVₚ`{.Agda}) 集合 `A`{.Agda} に対し、`isTransVₚ A`{.Agda} は `isTransV A`{.Agda} と `isPropIsTransV A`{.Agda} をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめる。
 <!--/-->
 
 ```agda
@@ -105,11 +115,11 @@ isTransVₚ A = isTransV A , isPropIsTransV A
 ```
 
 <!--en-->
-**Lemma** (`nullIsTransV`{.Agda}) Transitivity is a null proposition. Let an irrefutable proposition `P`{.Agda} and a proof of transitivity for each point of `P`{.Agda} be given. For fixed memberships, the conclusion `y ∈ˢ A`{.Agda} is null, because membership is, and it follows by gluing along `P`{.Agda}.
+**Lemma** (`nullIsTransV`{.Agda}) For every set `A`{.Agda}, transitivity of `A`{.Agda} is null for level `ℓ`{.Agda}. Let an irrefutable `P : hProp ℓ`{.Agda}, its irrefutability `d`{.Agda} and a proof `f p`{.Agda} of transitivity under each `p : ⟨ P ⟩`{.Agda} be given, and fix memberships `y∈x`{.Agda} and `x∈A`{.Agda}. The goal `y ∈ᵗ A`{.Agda} is a membership, and memberships are null: the second component of `y ∈ˢ A`{.Agda}, applied to `P`{.Agda} and `d`{.Agda}, turns the proofs `f p y∈x x∈A`{.Agda} into a proof of the goal.
 <!--zh-->
-**引理** (`nullIsTransV`{.Agda}) 传递性是零化命题。给定不可反驳命题 `P`{.Agda}，以及 `P`{.Agda} 的每个点处的传递性证明。对固定的成员关系，结论 `y ∈ˢ A`{.Agda} 是零化命题，因为成员关系是，所以它沿 `P`{.Agda} 粘合而得。
+**引理** (`nullIsTransV`{.Agda}) 给定集合 `A`{.Agda}，`A`{.Agda} 的传递性相对于等级 `ℓ`{.Agda} 是零化的。设给定不可反驳的 `P : hProp ℓ`{.Agda}、它的不可反驳性 `d`{.Agda}，以及在每个 `p : ⟨ P ⟩`{.Agda} 之下的传递性证明 `f p`{.Agda}，再固定成员关系证明 `y∈x`{.Agda} 与 `x∈A`{.Agda}。目标 `y ∈ᵗ A`{.Agda} 是成员关系，而成员关系是零化的：`y ∈ˢ A`{.Agda} 的第二分量作用于 `P`{.Agda} 与 `d`{.Agda}，把各个证明 `f p y∈x x∈A`{.Agda} 变成目标的证明。
 <!--ja-->
-**補題** (`nullIsTransV`{.Agda}) 推移性は零化命題である。反論不能な命題 `P`{.Agda} と、`P`{.Agda} の各点での推移性の証明が与えられたとする。帰属関係を固定すると結論 `y ∈ˢ A`{.Agda} は零化命題である。帰属関係がそうだからであり、`P`{.Agda} に沿った貼り合わせから従う。
+**補題** (`nullIsTransV`{.Agda}) 集合 `A`{.Agda} に対し、`A`{.Agda} の推移性はレベル `ℓ`{.Agda} について零化的である。反論不能な `P : hProp ℓ`{.Agda}、その反論不能性 `d`{.Agda}、各 `p : ⟨ P ⟩`{.Agda} のもとでの推移性の証明 `f p`{.Agda} が与えられたとし、帰属 `y∈x`{.Agda} と `x∈A`{.Agda} を固定する。ゴール `y ∈ᵗ A`{.Agda} は帰属であり、帰属は零化的である。`y ∈ˢ A`{.Agda} の第二成分を `P`{.Agda} と `d`{.Agda} に適用すると、証明 `f p y∈x x∈A`{.Agda} からゴールの証明が得られる。
 <!--/-->
 
 ```agda
@@ -118,11 +128,11 @@ nullIsTransV A P d f {x} {y} y∈x x∈A = (y ∈ˢ A) .snd P d λ p → f p y�
 ```
 
 <!--en-->
-**Lemma** (`∅-trans`{.Agda}) The empty set is transitive: it has no member `x`{.Agda}, by `∅-empty`{.Agda}.
+**Lemma** (`∅-trans`{.Agda}) The empty set is transitive. A membership `x ∈ᵗ ∅`{.Agda} is refuted by `∅-empty`{.Agda}, and `⊥₀-rec`{.Agda} turns the refutation into the goal.
 <!--zh-->
-**引理** (`∅-trans`{.Agda}) 空集是传递的：由 `∅-empty`{.Agda}，它没有成员 `x`{.Agda}。
+**引理** (`∅-trans`{.Agda}) 空集是传递的。成员关系 `x ∈ᵗ ∅`{.Agda} 被 `∅-empty`{.Agda} 反驳，`⊥₀-rec`{.Agda} 再由这个反驳得到目标。
 <!--ja-->
-**補題** (`∅-trans`{.Agda}) 空集合は推移的である。`∅-empty`{.Agda} により、成員 `x`{.Agda} が存在しない。
+**補題** (`∅-trans`{.Agda}) 空集合は推移的である。帰属 `x ∈ᵗ ∅`{.Agda} は `∅-empty`{.Agda} によって反駁され、`⊥₀-rec`{.Agda} がその反駁からゴールを導く。
 <!--/-->
 
 ```agda
@@ -131,11 +141,17 @@ nullIsTransV A P d f {x} {y} y∈x x∈A = (y ∈ˢ A) .snd P d λ p → f p y�
 ```
 
 <!--en-->
-**Lemma** (`setUnion-trans`{.Agda}) The union of a small family of transitive sets is transitive.
+We call a family `f : X → S`{.Agda} small when its index type `X`{.Agda} lies at level `ℓ`{.Agda}; its union `⋃ᶠ X f`{.Agda} is then a set of the hierarchy.
+
+**Lemma** (`setUnion-trans`{.Agda}) For a small family `f`{.Agda} of transitive sets, indexed by `X`{.Agda}, the union `⋃ᶠ X f`{.Agda} is transitive.
 <!--zh-->
-**引理** (`setUnion-trans`{.Agda}) 传递集的小族之并是传递的。
+若族 `f : X → S`{.Agda} 的索引类型 `X`{.Agda} 位于等级 `ℓ`{.Agda}，就称它为小族；这时它的并 `⋃ᶠ X f`{.Agda} 是累积层级中的集合。
+
+**引理** (`setUnion-trans`{.Agda}) 给定以 `X`{.Agda} 为索引的传递集小族 `f`{.Agda}，并 `⋃ᶠ X f`{.Agda} 是传递的。
 <!--ja-->
-**補題** (`setUnion-trans`{.Agda}) 推移的集合の小さな族の和集合は推移的である。
+族 `f : X → S`{.Agda} は、添字型 `X`{.Agda} がレベル `ℓ`{.Agda} にあるとき小さいという。このとき和集合 `⋃ᶠ X f`{.Agda} は累積階層の集合である。
+
+**補題** (`setUnion-trans`{.Agda}) `X`{.Agda} で添字づけられた推移的集合の小さな族 `f`{.Agda} に対し、和集合 `⋃ᶠ X f`{.Agda} は推移的である。
 <!--/-->
 
 ```agda
@@ -144,11 +160,11 @@ setUnion-trans : (X : Type ℓ) (f : X → S) → ((x : X) → isTransV (f x))
 ```
 
 <!--en-->
-**Proof** Let `v`{.Agda} belong to `u`{.Agda}, and `u`{.Agda} to the union. By `⋃ᶠ→`{.Agda}, `u`{.Agda} merely belongs to some `f x`{.Agda}. The goal that `v`{.Agda} belongs to the union is null, so `rec♯`{.Agda} eliminates the sheaf existential. Transitivity of `f x`{.Agda} puts `v`{.Agda} in `f x`{.Agda}, and `⋃ᶠ←`{.Agda} puts it in the union.
+**Proof** Let `v∈u`{.Agda} and `u∈⋃`{.Agda} be given, so that `v`{.Agda} belongs to `u`{.Agda} and `u`{.Agda} to the union; the goal is that `v`{.Agda} belongs to the union. By `⋃ᶠ→`{.Agda}, `u`{.Agda} belongs to some `f x`{.Agda}, in the sense of the sheaf existential. The goal is a membership, hence null, so `rec♯`{.Agda} lets us use a pair `t`{.Agda} of an index `x`{.Agda} and a membership `u ∈ᵗ f x`{.Agda}. Transitivity of `f x`{.Agda} puts `v`{.Agda} in `f x`{.Agda}, and `⋃ᶠ←`{.Agda} puts it in the union.
 <!--zh-->
-**证明** 设 `v`{.Agda} 属于 `u`{.Agda}，`u`{.Agda} 属于并集。由 `⋃ᶠ→`{.Agda}，`u`{.Agda} 仅仅属于某个 `f x`{.Agda}。目标「`v`{.Agda} 属于并集」是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化。`f x`{.Agda} 的传递性把 `v`{.Agda} 放进 `f x`{.Agda}，`⋃ᶠ←`{.Agda} 再把它放进并集。
+**证明** 设给定 `v∈u`{.Agda} 与 `u∈⋃`{.Agda}，即 `v`{.Agda} 属于 `u`{.Agda}，`u`{.Agda} 属于并集；目标是 `v`{.Agda} 属于并集。由 `⋃ᶠ→`{.Agda}，在层化存在量化的意义下，`u`{.Agda} 属于某个 `f x`{.Agda}。目标是成员关系，因而是零化命题，所以 `rec♯`{.Agda} 允许我们使用由索引 `x`{.Agda} 与成员关系证明 `u ∈ᵗ f x`{.Agda} 组成的对 `t`{.Agda}。`f x`{.Agda} 的传递性把 `v`{.Agda} 放进 `f x`{.Agda}，`⋃ᶠ←`{.Agda} 再把它放进并集。
 <!--ja-->
-**証明** `v`{.Agda} が `u`{.Agda} に、`u`{.Agda} が和集合に属するとする。`⋃ᶠ→`{.Agda} により、`u`{.Agda} は単にある `f x`{.Agda} に属する。目標「`v`{.Agda} が和集合に属する」は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去する。`f x`{.Agda} の推移性が `v`{.Agda} を `f x`{.Agda} に入れ、`⋃ᶠ←`{.Agda} がそれを和集合に入れる。
+**証明** `v∈u`{.Agda} と `u∈⋃`{.Agda} が与えられたとする。すなわち `v`{.Agda} は `u`{.Agda} に、`u`{.Agda} は和集合に属する。ゴールは `v`{.Agda} が和集合に属することである。`⋃ᶠ→`{.Agda} により、層化存在量化の意味で、`u`{.Agda} はある `f x`{.Agda} に属する。ゴールは帰属なので零化命題であり、`rec♯`{.Agda} により、添字 `x`{.Agda} と帰属 `u ∈ᵗ f x`{.Agda} の対 `t`{.Agda} を使える。`f x`{.Agda} の推移性が `v`{.Agda} を `f x`{.Agda} に入れ、`⋃ᶠ←`{.Agda} がそれを和集合に入れる。
 <!--/-->
 
 ```agda
@@ -161,21 +177,27 @@ setUnion-trans X f hf {u} {v} v∈u u∈⋃ =
 <!--en-->
 ## Ordinals
 
-Classically, an ordinal is a transitive set that membership well-orders. Membership in the hierarchy is already extensional and well-founded, so an ordinal is simply a transitive set whose members are transitive.
+With the axiom of foundation, the classical definition is equivalent to a condition that uses membership only through transitivity: the set is transitive, and so is each of its members. In the hierarchy, membership is extensional by [extensionality](V.Hierarchy.html#extensionality){.Agda} and well-founded by [foundationV](V.Hierarchy.html#foundationV){.Agda}, so we take this shorter condition as the definition. It does not ask that membership compare any two ordinals.
 
-**Definition** (`IsOrd`{.Agda}) A set `A`{.Agda} is an ordinal when it is transitive and every member of `A`{.Agda} is transitive.
+A transitive set whose members are all transitive is called an **ordinal**.
+
+**Definition** (`IsOrd`{.Agda}) For a set `A`{.Agda}, `IsOrd A`{.Agda} pairs the transitivity of `A`{.Agda} with a function that gives, for every set `x`{.Agda} with `x ∈ᵗ A`{.Agda}, the transitivity of `x`{.Agda}.
 <!--zh-->
 ## 序数
 
-在经典集合论中，序数是被成员关系良序化的传递集。累积层级的成员关系本来就是外延的、良基的，所以序数就是其成员也传递的传递集。
+在基础公理之下，序数的经典定义等价于一个只通过传递性使用成员关系的条件：集合本身传递，它的每个元素也传递。在累积层级中，成员关系由 [extensionality](V.Hierarchy.html#extensionality){.Agda} 是外延的，由 [foundationV](V.Hierarchy.html#foundationV){.Agda} 是良基的，所以我们取这个较短的条件作为定义。它并不要求成员关系能比较任意两个序数。
 
-**定义** (`IsOrd`{.Agda}) 集合 `A`{.Agda} 是序数，当且仅当它传递，且 `A`{.Agda} 的每个成员都传递。
+若一个传递集的元素都是传递集，就称它为**序数**。
+
+**定义** (`IsOrd`{.Agda}) 给定集合 `A`{.Agda}，`IsOrd A`{.Agda} 把 `A`{.Agda} 的传递性与一个函数配成一对；这个函数对每个满足 `x ∈ᵗ A`{.Agda} 的集合 `x`{.Agda} 给出 `x`{.Agda} 的传递性。
 <!--ja-->
 ## 順序数
 
-古典的には、順序数とは帰属関係によって整列される推移的集合である。階層の帰属関係はもともと外延的かつ整礎的なので、順序数とは、成員も推移的であるような推移的集合にほかならない。
+基礎の公理のもとでは、順序数の古典的な定義は、帰属関係を推移性を通してだけ使う条件と同値になる。すなわち、集合自身が推移的であり、その各要素も推移的であるという条件である。累積階層では、帰属関係は [extensionality](V.Hierarchy.html#extensionality){.Agda} により外延的であり、[foundationV](V.Hierarchy.html#foundationV){.Agda} により整礎的であるから、この短い条件を定義として採る。この条件は、帰属関係が任意の二つの順序数を比較することまでは求めない。
 
-**定義** (`IsOrd`{.Agda}) 集合 `A`{.Agda} が順序数であるとは、推移的で、かつ `A`{.Agda} のすべての成員が推移的であることをいう。
+要素がすべて推移的であるような推移的集合を**順序数**と呼ぶ。
+
+**定義** (`IsOrd`{.Agda}) 集合 `A`{.Agda} に対し、`IsOrd A`{.Agda} は、`A`{.Agda} の推移性と、`x ∈ᵗ A`{.Agda} を満たす各集合 `x`{.Agda} に `x`{.Agda} の推移性を与える関数との対である。
 <!--/-->
 
 ```agda
@@ -184,11 +206,11 @@ IsOrd A = isTransV A × ((x : S) → x ∈ᵗ A → isTransV x)
 ```
 
 <!--en-->
-**Lemma** (`isPropIsOrd`{.Agda}) Being an ordinal is a proposition, because both components are: transitivity by `isPropIsTransV`{.Agda}, and the second by closure under dependent functions.
+**Lemma** (`isPropIsOrd`{.Agda}) For every set `A`{.Agda}, being an ordinal is a proposition. The first component is a proposition by `isPropIsTransV`{.Agda}. The second is a dependent function into propositions, hence a proposition by `isPropΠ`{.Agda}, and `isProp×`{.Agda} combines the two.
 <!--zh-->
-**引理** (`isPropIsOrd`{.Agda}) 是序数是命题，因为两个分量都是命题：传递性由 `isPropIsTransV`{.Agda}，第二个由对依值函数的封闭性。
+**引理** (`isPropIsOrd`{.Agda}) 给定集合 `A`{.Agda}，「`A`{.Agda} 是序数」是命题。第一分量由 `isPropIsTransV`{.Agda} 是命题。第二分量是取值于命题的依值函数，由 `isPropΠ`{.Agda} 是命题；`isProp×`{.Agda} 把两者合在一起。
 <!--ja-->
-**補題** (`isPropIsOrd`{.Agda}) 順序数であることは命題である。二つの成分がともに命題だからであり、推移性は `isPropIsTransV`{.Agda} により、第二成分は依存関数についての閉性による。
+**補題** (`isPropIsOrd`{.Agda}) 集合 `A`{.Agda} に対し、`A`{.Agda} が順序数であることは命題である。第一成分は `isPropIsTransV`{.Agda} により命題である。第二成分は命題に値をとる依存関数なので `isPropΠ`{.Agda} により命題であり、`isProp×`{.Agda} が二つを合わせる。
 <!--/-->
 
 ```agda
@@ -198,11 +220,11 @@ isPropIsOrd A = isProp× (isPropIsTransV A)
 ```
 
 <!--en-->
-**Construction** (`IsOrdₚ`{.Agda}) We package the ordinal predicate as a proposition of level `ℓ-suc ℓ`{.Agda}.
+**Construction** (`IsOrdₚ`{.Agda}) As for transitivity, `IsOrdₚ A`{.Agda} packages `IsOrd A`{.Agda} with `isPropIsOrd A`{.Agda} as a proposition at level `ℓ-suc ℓ`{.Agda}.
 <!--zh-->
-**构造** (`IsOrdₚ`{.Agda}) 我们把序数谓词打包成等级 `ℓ-suc ℓ`{.Agda} 的命题。
+**构造** (`IsOrdₚ`{.Agda}) 与传递性一样，`IsOrdₚ A`{.Agda} 把 `IsOrd A`{.Agda} 与 `isPropIsOrd A`{.Agda} 打包成等级 `ℓ-suc ℓ`{.Agda} 上的命题。
 <!--ja-->
-**構成** (`IsOrdₚ`{.Agda}) 順序数の述語をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめる。
+**構成** (`IsOrdₚ`{.Agda}) 推移性と同じく、`IsOrdₚ A`{.Agda} は `IsOrd A`{.Agda} と `isPropIsOrd A`{.Agda} をレベル `ℓ-suc ℓ`{.Agda} の命題としてまとめる。
 <!--/-->
 
 ```agda
@@ -211,11 +233,11 @@ IsOrdₚ A = IsOrd A , isPropIsOrd A
 ```
 
 <!--en-->
-**Lemma** (`nullIsOrd`{.Agda}) Being an ordinal is a null proposition. Transitivity is null by `nullIsTransV`{.Agda}, and the connectives of `Connectives`{.Agda} assemble the ordinal predicate from it: the conjunction `_∧_`{.Agda} of transitivity with the statement that every member is transitive, a universal quantification `∀[∶]-syntax`{.Agda} of implications `_⇒_`{.Agda}. Its underlying proposition is `IsOrdₚ A`{.Agda}, and its second component is the nullness.
+**Lemma** (`nullIsOrd`{.Agda}) For every set `A`{.Agda}, being an ordinal is null for level `ℓ`{.Agda}. Instead of checking the condition directly, we assemble the ordinal predicate from null propositions with the connectives of `Connectives`{.Agda}, which produce null propositions. Transitivity is null by `nullIsTransV`{.Agda}. The conjunction `_∧_`{.Agda} joins the transitivity of `A`{.Agda} to a universal quantification `∀[∶]-syntax`{.Agda} over sets `x`{.Agda} of the implication `_⇒_`{.Agda} from `x ∈ˢ A`{.Agda} to the transitivity of `x`{.Agda}. The first component of the result is `IsOrdₚ A`{.Agda} itself, so its second component is the nullness we want.
 <!--zh-->
-**引理** (`nullIsOrd`{.Agda}) 是序数是零化命题。传递性由 `nullIsTransV`{.Agda} 是零化命题，`Connectives`{.Agda} 的联结词由它组装出序数谓词：传递性与「每个成员都传递」的合取 `_∧_`{.Agda}，后者是蕴涵 `_⇒_`{.Agda} 的全称量化 `∀[∶]-syntax`{.Agda}。它的底层命题就是 `IsOrdₚ A`{.Agda}，它的第二分量就是零化性。
+**引理** (`nullIsOrd`{.Agda}) 给定集合 `A`{.Agda}，「`A`{.Agda} 是序数」相对于等级 `ℓ`{.Agda} 是零化的。我们不直接验证这个条件，而是用 `Connectives`{.Agda} 的联结词由零化命题组装出序数谓词；这些联结词产生的都是零化命题。传递性由 `nullIsTransV`{.Agda} 是零化的。合取 `_∧_`{.Agda} 把 `A`{.Agda} 的传递性与一个全称量化 `∀[∶]-syntax`{.Agda} 连接起来，后一部分对集合 `x`{.Agda} 量化从 `x ∈ˢ A`{.Agda} 到 `x`{.Agda} 的传递性的蕴涵 `_⇒_`{.Agda}。所得结果的第一分量正是 `IsOrdₚ A`{.Agda}，所以它的第二分量就是所要的零化性。
 <!--ja-->
-**補題** (`nullIsOrd`{.Agda}) 順序数であることは零化命題である。推移性は `nullIsTransV`{.Agda} により零化命題であり、`Connectives`{.Agda} の結合子がそこから順序数の述語を組み立てる。すなわち、推移性と「どの成員も推移的である」という主張の連言 `_∧_`{.Agda} であり、後者は含意 `_⇒_`{.Agda} の全称量化 `∀[∶]-syntax`{.Agda} である。その基礎の命題が `IsOrdₚ A`{.Agda} であり、第二成分が零化性である。
+**補題** (`nullIsOrd`{.Agda}) 集合 `A`{.Agda} に対し、`A`{.Agda} が順序数であることはレベル `ℓ`{.Agda} について零化的である。条件を直接確かめる代わりに、零化命題を生み出す `Connectives`{.Agda} の結合子を用いて、零化命題から順序数の述語を組み立てる。推移性は `nullIsTransV`{.Agda} により零化的である。連言 `_∧_`{.Agda} は、`A`{.Agda} の推移性と全称量化 `∀[∶]-syntax`{.Agda} とを結ぶ。この全称量化は、集合 `x`{.Agda} について、`x ∈ˢ A`{.Agda} から `x`{.Agda} の推移性への含意 `_⇒_`{.Agda} を量化する。結果の第一成分は `IsOrdₚ A`{.Agda} そのものなので、その第二成分が求める零化性である。
 <!--/-->
 
 ```agda
@@ -228,21 +250,21 @@ nullIsOrd A = ((isTransVₚ A , nullIsTransV A)
 <!--en-->
 ## Zero and successors
 
-An ordinal is a transitive set whose members are transitive, that is, a witness of `IsOrd`{.Agda}. The first question is which operations on sets keep this property, and the answer starts with zero and the successor.
+Which constructions of the hierarchy produce ordinals? This section treats the empty set and the successor `sucV`{.Agda}, which adds a set to its own members; the next section treats unions.
 
-Indices of [numerals]{.term-ref #numeral} are compared in the order of the natural numbers. We use the strict order `_<_`{.Agda}, the step `≤-suc`{.Agda}, and the trichotomy `_≟_`{.Agda} with its three outcomes `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}, in the last section.
+The last section of the chapter compares [numerals]{.term-ref #numeral} through the order of their indices. For it we import the strict order `_<_`{.Agda} of the natural numbers, the step `≤-suc`{.Agda}, which turns `m < n`{.Agda} into `m < suc n`{.Agda}, and the trichotomy `_≟_`{.Agda}, whose result type `Trichotomy`{.Agda} has the three constructors `lt`{.Agda}, `eq`{.Agda} and `gt`{.Agda}.
 <!--zh-->
 ## 零与后继
 
-序数是其成员也都传递的传递集，也就是 `IsOrd`{.Agda} 的见证。首先要问，对集合的哪些运算保持这一性质，答案从零和后继开始。
+累积层级的哪些构造产生序数？本节处理空集与后继 `sucV`{.Agda}，后者把一个集合加入它自己的元素之中；下一节处理并。
 
-[数码]{.term-ref #numeral}的序号按自然数的序比较。我们在最后一节中使用严格序 `_<_`{.Agda}、一步 `≤-suc`{.Agda}，以及带有三种结果 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} 的三歧比较 `_≟_`{.Agda}。
+本章最后一节借助序号的次序来比较[数码]{.term-ref #numeral}。为此我们导入自然数的严格序 `_<_`{.Agda}、把 `m < n`{.Agda} 变为 `m < suc n`{.Agda} 的一步 `≤-suc`{.Agda}，以及三分律 `_≟_`{.Agda}；它的结果类型 `Trichotomy`{.Agda} 有三个构造子 `lt`{.Agda}、`eq`{.Agda} 与 `gt`{.Agda}。
 <!--ja-->
 ## 零と後者
 
-順序数とは、推移的集合であってその成員も推移的であるもの、すなわち `IsOrd`{.Agda} の証拠である。最初の問いは、集合のどの操作がこの性質を保つかであり、答えは零と後者から始まる。
+累積階層のどの構成が順序数を生むだろうか。この節では空集合と、集合を自身の要素に加える後者 `sucV`{.Agda} を扱い、和集合は次の節で扱う。
 
-[数項]{.term-ref #numeral}の添字は自然数の順序で比べる。最後の節で、狭義の順序 `_<_`{.Agda}、一歩 `≤-suc`{.Agda}、そして三つの結果 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} をもつ三分律 `_≟_`{.Agda} を使う。
+本章の最後の節では、[数項]{.term-ref #numeral}を添字の順序によって比べる。そのために、自然数の狭義の順序 `_<_`{.Agda}、`m < n`{.Agda} を `m < suc n`{.Agda} に変える一歩 `≤-suc`{.Agda}、そして三分律 `_≟_`{.Agda} を導入する。三分律の結果の型 `Trichotomy`{.Agda} は三つの構成子 `lt`{.Agda}、`eq`{.Agda}、`gt`{.Agda} をもつ。
 <!--/-->
 
 ```agda
@@ -250,11 +272,11 @@ open import Cubical.Data.Nat.Order using ( _<_; ≤-suc; _≟_; lt; eq; gt; Tric
 ```
 
 <!--en-->
-**Lemma** (`∅-ord`{.Agda}) The empty set is an ordinal. It is transitive by `∅-trans`{.Agda}, and it has no member whose transitivity would need a proof, by `∅-empty`{.Agda}.
+**Lemma** (`∅-ord`{.Agda}) The empty set is an ordinal. It is transitive by `∅-trans`{.Agda}, and its members need no proof of transitivity, because `∅-empty`{.Agda} refutes every membership `x ∈ᵗ ∅`{.Agda}.
 <!--zh-->
-**引理** (`∅-ord`{.Agda}) 空集是序数。它由 `∅-trans`{.Agda} 是传递的，又由 `∅-empty`{.Agda} 它没有需要证明传递性的成员。
+**引理** (`∅-ord`{.Agda}) 空集是序数。它由 `∅-trans`{.Agda} 是传递的；它的元素无需传递性证明，因为 `∅-empty`{.Agda} 反驳每个成员关系 `x ∈ᵗ ∅`{.Agda}。
 <!--ja-->
-**補題** (`∅-ord`{.Agda}) 空集合は順序数である。`∅-trans`{.Agda} により推移的であり、`∅-empty`{.Agda} により、推移性の証明を要する成員をもたない。
+**補題** (`∅-ord`{.Agda}) 空集合は順序数である。`∅-trans`{.Agda} により推移的であり、`∅-empty`{.Agda} がどの帰属 `x ∈ᵗ ∅`{.Agda} も反駁するので、要素の推移性を証明する必要はない。
 <!--/-->
 
 ```agda
@@ -263,26 +285,37 @@ open import Cubical.Data.Nat.Order using ( _<_; ≤-suc; _≟_; lt; eq; gt; Tric
 ```
 
 <!--en-->
-**Lemma** (`suc-ord`{.Agda}) The successor of an ordinal is an ordinal. Let `A`{.Agda} be an ordinal, given by its transitivity `Atr`{.Agda} and the transitivity `Amem`{.Agda} of its members. We prove the two components for `sucV A`{.Agda}, starting with transitivity.
+**Lemma** (`suc-ord`{.Agda}) For every ordinal `A`{.Agda}, the successor `sucV A`{.Agda} is an ordinal.
 <!--zh-->
-**引理** (`suc-ord`{.Agda}) 序数的后继是序数。设 `A`{.Agda} 是序数，由它的传递性 `Atr`{.Agda} 与其成员的传递性 `Amem`{.Agda} 给出。我们对 `sucV A`{.Agda} 证明这两个分量，先证传递性。
+**引理** (`suc-ord`{.Agda}) 给定序数 `A`{.Agda}，后继 `sucV A`{.Agda} 是序数。
 <!--ja-->
-**補題** (`suc-ord`{.Agda}) 順序数の後者は順序数である。`A`{.Agda} を、その推移性 `Atr`{.Agda} と成員の推移性 `Amem`{.Agda} で与えられる順序数とする。`sucV A`{.Agda} について二つの成分を示し、まず推移性から始める。
+**補題** (`suc-ord`{.Agda}) 順序数 `A`{.Agda} に対し、その後者 `sucV A`{.Agda} は順序数である。
 <!--/-->
 
 ```agda
 suc-ord : ∀ {A} → IsOrd A → IsOrd (sucV A)
+```
+
+<!--en-->
+**Proof** The ordinal `A`{.Agda} is given by its transitivity `Atr`{.Agda} and the transitivity `Amem`{.Agda} of its members. We prove the two components for `sucV A`{.Agda}: its transitivity `trans-sucV`{.Agda} and the transitivity `mem-sucV`{.Agda} of its members.
+<!--zh-->
+**证明** 序数 `A`{.Agda} 由它的传递性 `Atr`{.Agda} 与其元素的传递性 `Amem`{.Agda} 给出。我们对 `sucV A`{.Agda} 证明两个分量：它的传递性 `trans-sucV`{.Agda}，以及其元素的传递性 `mem-sucV`{.Agda}。
+<!--ja-->
+**証明** 順序数 `A`{.Agda} は、その推移性 `Atr`{.Agda} と要素の推移性 `Amem`{.Agda} で与えられる。`sucV A`{.Agda} について二つの成分、すなわち推移性 `trans-sucV`{.Agda} と要素の推移性 `mem-sucV`{.Agda} を示す。
+<!--/-->
+
+```agda
 suc-ord {A} (Atr , Amem) = trans-sucV , mem-sucV
   where
   trans-sucV : isTransV (sucV A)
 ```
 
 <!--en-->
-Let `y`{.Agda} belong to `x`{.Agda}, and `x`{.Agda} to `sucV A`{.Agda}. By `∈sucV→`{.Agda}, `x`{.Agda} belongs to `A`{.Agda} or equals `A`{.Agda}, as a sheaf existential. The goal that `y`{.Agda} belongs to `sucV A`{.Agda} is null, so `rec♯`{.Agda} eliminates it. If `x`{.Agda} belongs to `A`{.Agda}, then `Atr`{.Agda} puts `y`{.Agda} in `A`{.Agda}. If `x`{.Agda} equals `A`{.Agda}, then `y`{.Agda} is in `A`{.Agda} by transport. In both cases `∈sucV-inl`{.Agda} moves `y`{.Agda} into the successor.
+Let `y∈x`{.Agda} and `x∈suc`{.Agda} be given; the goal is `y ∈ᵗ sucV A`{.Agda}. By `∈sucV→`{.Agda}, `x`{.Agda} belongs to `A`{.Agda} or equals `A`{.Agda}, in the sense of the sheaf existential. The goal is a membership, hence null, so `rec♯`{.Agda} lets us split the two cases with `⊎-rec`{.Agda}. If `x`{.Agda} belongs to `A`{.Agda}, then `Atr`{.Agda} puts `y`{.Agda} in `A`{.Agda}. If `x ≡ A`{.Agda}, then transporting `y∈x`{.Agda} along this path gives `y ∈ᵗ A`{.Agda}. In both cases `∈sucV-inl`{.Agda} moves `y`{.Agda} into the successor.
 <!--zh-->
-设 `y`{.Agda} 属于 `x`{.Agda}，`x`{.Agda} 属于 `sucV A`{.Agda}。由 `∈sucV→`{.Agda}，`x`{.Agda} 属于 `A`{.Agda} 或等于 `A`{.Agda}，这是层化存在量化。目标「`y`{.Agda} 属于 `sucV A`{.Agda}」是零化命题，所以 `rec♯`{.Agda} 可以消去它。若 `x`{.Agda} 属于 `A`{.Agda}，则 `Atr`{.Agda} 把 `y`{.Agda} 放进 `A`{.Agda}。若 `x`{.Agda} 等于 `A`{.Agda}，则经传输 `y`{.Agda} 在 `A`{.Agda} 中。两种情形下，`∈sucV-inl`{.Agda} 都把 `y`{.Agda} 移入后继。
+设给定 `y∈x`{.Agda} 与 `x∈suc`{.Agda}；目标是 `y ∈ᵗ sucV A`{.Agda}。由 `∈sucV→`{.Agda}，在层化存在量化的意义下，`x`{.Agda} 属于 `A`{.Agda} 或等于 `A`{.Agda}。目标是成员关系，因而是零化命题，所以 `rec♯`{.Agda} 允许我们用 `⊎-rec`{.Agda} 分两种情形。若 `x`{.Agda} 属于 `A`{.Agda}，则 `Atr`{.Agda} 把 `y`{.Agda} 放进 `A`{.Agda}。若 `x ≡ A`{.Agda}，则沿这条路径传输 `y∈x`{.Agda}，得到 `y ∈ᵗ A`{.Agda}。两种情形下，`∈sucV-inl`{.Agda} 都把 `y`{.Agda} 移入后继。
 <!--ja-->
-`y`{.Agda} が `x`{.Agda} に属し、`x`{.Agda} が `sucV A`{.Agda} に属するとする。`∈sucV→`{.Agda} により、`x`{.Agda} は `A`{.Agda} に属するか `A`{.Agda} に等しく、これは層化存在量化である。目標「`y`{.Agda} が `sucV A`{.Agda} に属する」は零化命題なので、`rec♯`{.Agda} で除去できる。`x`{.Agda} が `A`{.Agda} に属するなら、`Atr`{.Agda} が `y`{.Agda} を `A`{.Agda} に入れる。`x`{.Agda} が `A`{.Agda} に等しいなら、輸送によって `y`{.Agda} は `A`{.Agda} にある。どちらの場合も `∈sucV-inl`{.Agda} が `y`{.Agda} を後者へ移す。
+`y∈x`{.Agda} と `x∈suc`{.Agda} が与えられたとする。ゴールは `y ∈ᵗ sucV A`{.Agda} である。`∈sucV→`{.Agda} により、層化存在量化の意味で、`x`{.Agda} は `A`{.Agda} に属するか `A`{.Agda} に等しい。ゴールは帰属なので零化命題であり、`rec♯`{.Agda} により `⊎-rec`{.Agda} で二つの場合に分けられる。`x`{.Agda} が `A`{.Agda} に属するなら、`Atr`{.Agda} が `y`{.Agda} を `A`{.Agda} に入れる。`x ≡ A`{.Agda} なら、このパスに沿って `y∈x`{.Agda} を輸送すると `y ∈ᵗ A`{.Agda} が得られる。どちらの場合も `∈sucV-inl`{.Agda} が `y`{.Agda} を後者へ移す。
 <!--/-->
 
 ```agda
@@ -293,11 +326,11 @@ Let `y`{.Agda} belong to `x`{.Agda}, and `x`{.Agda} to `sucV A`{.Agda}. By `∈s
 ```
 
 <!--en-->
-For the members, let `x`{.Agda} belong to `sucV A`{.Agda}. It belongs to `A`{.Agda}, and is transitive by `Amem`{.Agda}, or it equals `A`{.Agda}, and is transitive by `Atr`{.Agda}. The goal `isTransV x`{.Agda} is null by `nullIsTransV`{.Agda}.
+It remains to show that every member `x`{.Agda} of `sucV A`{.Agda} is transitive. The goal `isTransV x`{.Agda} is null by `nullIsTransV`{.Agda}, so `rec♯`{.Agda} again splits the result of `∈sucV→`{.Agda}. If `x`{.Agda} belongs to `A`{.Agda}, then `Amem`{.Agda} makes it transitive. If `x ≡ A`{.Agda}, then the transitivity `Atr`{.Agda} of `A`{.Agda} is transported back along this path.
 <!--zh-->
-关于成员，设 `x`{.Agda} 属于 `sucV A`{.Agda}。它或者属于 `A`{.Agda}，由 `Amem`{.Agda} 是传递的；或者等于 `A`{.Agda}，由 `Atr`{.Agda} 是传递的。目标 `isTransV x`{.Agda} 由 `nullIsTransV`{.Agda} 是零化命题。
+接下来要证明 `sucV A`{.Agda} 的每个元素 `x`{.Agda} 都传递。目标 `isTransV x`{.Agda} 由 `nullIsTransV`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 再次拆分 `∈sucV→`{.Agda} 的结果。若 `x`{.Agda} 属于 `A`{.Agda}，则 `Amem`{.Agda} 说明它传递。若 `x ≡ A`{.Agda}，则把 `A`{.Agda} 的传递性 `Atr`{.Agda} 沿这条路径反向传输。
 <!--ja-->
-成員については、`x`{.Agda} が `sucV A`{.Agda} に属するとする。`x`{.Agda} は `A`{.Agda} に属して `Amem`{.Agda} により推移的であるか、`A`{.Agda} に等しく `Atr`{.Agda} により推移的であるかのどちらかである。目標 `isTransV x`{.Agda} は `nullIsTransV`{.Agda} により零化命題である。
+あとは `sucV A`{.Agda} の各要素 `x`{.Agda} が推移的であることを示せばよい。ゴール `isTransV x`{.Agda} は `nullIsTransV`{.Agda} により零化命題なので、`rec♯`{.Agda} で再び `∈sucV→`{.Agda} の結果を場合分けする。`x`{.Agda} が `A`{.Agda} に属するなら、`Amem`{.Agda} により推移的である。`x ≡ A`{.Agda} なら、`A`{.Agda} の推移性 `Atr`{.Agda} をこのパスに沿って逆向きに輸送する。
 <!--/-->
 
 ```agda
@@ -311,36 +344,47 @@ For the members, let `x`{.Agda} belong to `sucV A`{.Agda}. It belongs to `A`{.Ag
 <!--en-->
 ## Unions and bounds
 
-The union of a family of ordinals is again an ordinal, and adding the successor to each ordinal of the family gives an ordinal that lies above all of them. A family here is indexed by a type of level `ℓ`{.Agda}, so that its union is a set of the hierarchy.
+Unions of small families give the remaining constructions. The union of a small family of ordinals is an ordinal, and replacing each member of the family by its successor gives an ordinal to which every member belongs.
 
-**Lemma** (`setUnion-ord`{.Agda}) The union `⋃ᶠ X f`{.Agda} of a family of ordinals is an ordinal. Its transitivity is `setUnion-trans`{.Agda}, applied to the first components of the ordinals.
+**Lemma** (`setUnion-ord`{.Agda}) For a small family `f`{.Agda} of ordinals, indexed by `X`{.Agda}, the union `⋃ᶠ X f`{.Agda} is an ordinal.
 <!--zh-->
 ## 并与上界
 
-序数族的并仍是序数，而给族中每个序数添上后继，便得到一个位于它们全体之上的序数。这里的族以等级 `ℓ`{.Agda} 的类型为索引，使它的并是累积层级的集合。
+其余的构造来自小族之并。序数小族的并是序数；把族中每个序数换成它的后继，所得之并是一个序数，族中每个序数都属于它。
 
-**引理** (`setUnion-ord`{.Agda}) 序数族的并 `⋃ᶠ X f`{.Agda} 是序数。它的传递性是 `setUnion-trans`{.Agda}，作用于各序数的第一分量。
+**引理** (`setUnion-ord`{.Agda}) 给定以 `X`{.Agda} 为索引的序数小族 `f`{.Agda}，并 `⋃ᶠ X f`{.Agda} 是序数。
 <!--ja-->
 ## 和集合と上界
 
-順序数の族の和集合はまた順序数であり、族の各順序数にその後者を加えると、それらすべての上にある順序数が得られる。ここでの族はレベル `ℓ`{.Agda} の型で添字づけられ、その和集合は階層の集合である。
+残りの構成は小さな族の和集合から得られる。順序数の小さな族の和集合は順序数であり、族の各順序数をその後者に置き換えると、族のどの順序数もそこに属するような順序数が得られる。
 
-**補題** (`setUnion-ord`{.Agda}) 順序数の族の和集合 `⋃ᶠ X f`{.Agda} は順序数である。その推移性は、各順序数の第一成分に `setUnion-trans`{.Agda} を適用したものである。
+**補題** (`setUnion-ord`{.Agda}) `X`{.Agda} で添字づけられた順序数の小さな族 `f`{.Agda} に対し、和集合 `⋃ᶠ X f`{.Agda} は順序数である。
 <!--/-->
 
 ```agda
 setUnion-ord : (X : Type ℓ) (f : X → S) → ((x : X) → IsOrd (f x))
              → IsOrd (⋃ᶠ X f)
+```
+
+<!--en-->
+**Proof** The transitivity of the union is `setUnion-trans`{.Agda}, applied to the first components of the ordinals `f x`{.Agda}. The transitivity of its members is `memTr`{.Agda}.
+<!--zh-->
+**证明** 并的传递性就是把 `setUnion-trans`{.Agda} 用于各序数 `f x`{.Agda} 的第一分量。其元素的传递性由 `memTr`{.Agda} 给出。
+<!--ja-->
+**証明** 和集合の推移性は、各順序数 `f x`{.Agda} の第一成分に `setUnion-trans`{.Agda} を適用したものである。要素の推移性は `memTr`{.Agda} が与える。
+<!--/-->
+
+```agda
 setUnion-ord X f hf = setUnion-trans X f (λ x → hf x .fst) , memTr
   where
 ```
 
 <!--en-->
-For the members, let `z`{.Agda} belong to the union. By `⋃ᶠ→`{.Agda} it merely belongs to some `f x`{.Agda}, and the goal `isTransV z`{.Agda} is null, so `rec♯`{.Agda} eliminates the sheaf existential. A member of the ordinal `f x`{.Agda} is transitive by its second component.
+Let `z∈⋃`{.Agda} say that `z`{.Agda} belongs to the union. The goal `isTransV z`{.Agda} is null by `nullIsTransV`{.Agda}, so after `⋃ᶠ→`{.Agda}, `rec♯`{.Agda} lets us use a pair `t`{.Agda} of an index `x`{.Agda} and a membership `z ∈ᵗ f x`{.Agda}. The second component of the ordinal `f x`{.Agda} then makes `z`{.Agda} transitive.
 <!--zh-->
-关于成员，设 `z`{.Agda} 属于并集。由 `⋃ᶠ→`{.Agda}，它仅仅属于某个 `f x`{.Agda}，而目标 `isTransV z`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化。序数 `f x`{.Agda} 的成员由它的第二分量是传递的。
+设 `z∈⋃`{.Agda} 表示 `z`{.Agda} 属于并集。目标 `isTransV z`{.Agda} 由 `nullIsTransV`{.Agda} 是零化命题，所以在 `⋃ᶠ→`{.Agda} 之后，`rec♯`{.Agda} 允许我们使用由索引 `x`{.Agda} 与成员关系证明 `z ∈ᵗ f x`{.Agda} 组成的对 `t`{.Agda}。序数 `f x`{.Agda} 的第二分量随即说明 `z`{.Agda} 传递。
 <!--ja-->
-成員については、`z`{.Agda} が和集合に属するとする。`⋃ᶠ→`{.Agda} により、`z`{.Agda} は単にある `f x`{.Agda} に属し、目標 `isTransV z`{.Agda} は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去する。順序数 `f x`{.Agda} の成員は、その第二成分により推移的である。
+`z∈⋃`{.Agda} が、`z`{.Agda} が和集合に属することを表すとする。ゴール `isTransV z`{.Agda} は `nullIsTransV`{.Agda} により零化命題なので、`⋃ᶠ→`{.Agda} のあと `rec♯`{.Agda} により、添字 `x`{.Agda} と帰属 `z ∈ᵗ f x`{.Agda} の対 `t`{.Agda} を使える。順序数 `f x`{.Agda} の第二成分により、`z`{.Agda} は推移的である。
 <!--/-->
 
 ```agda
@@ -350,16 +394,33 @@ For the members, let `z`{.Agda} belong to the union. By `⋃ᶠ→`{.Agda} it me
 ```
 
 <!--en-->
-**Theorem** (`boundingOrd`{.Agda}) Every small family of ordinals lies below a single ordinal: there is an ordinal `β`{.Agda} with `f x`{.Agda} in `β`{.Agda} for every index `x`{.Agda}. The ordinal is the union of the successors of the members of the family.
+Is there one ordinal to which every ordinal of a small family belongs, and can it be given as data rather than as a sheaf existential?
+
+**Theorem** (`boundingOrd`{.Agda}) For a small family `f`{.Agda} of ordinals, indexed by `X`{.Agda}, there is an ordinal `β`{.Agda} with `f x ∈ᵗ β`{.Agda} for every `x : X`{.Agda}. The result is a dependent pair, so the bound `β`{.Agda} is constructed.
 <!--zh-->
-**定理** (`boundingOrd`{.Agda}) 每个小的序数族都落在同一个序数之下：存在序数 `β`{.Agda}，使对每个索引 `x`{.Agda} 都有 `f x`{.Agda} 属于 `β`{.Agda}。这个序数是该族各成员的后继之并。
+是否存在一个序数，使小族中的每个序数都属于它？这个序数能否作为数据给出，而不是作为层化存在量化？
+
+**定理** (`boundingOrd`{.Agda}) 给定以 `X`{.Agda} 为索引的序数小族 `f`{.Agda}，存在序数 `β`{.Agda}，使对每个 `x : X`{.Agda} 都有 `f x ∈ᵗ β`{.Agda}。结果是依值对，所以上界 `β`{.Agda} 是构造出来的。
 <!--ja-->
-**定理** (`boundingOrd`{.Agda}) 小さな順序数の族はすべて一つの順序数の下にある。すなわち、各添字 `x`{.Agda} について `f x`{.Agda} が `β`{.Agda} に属するような順序数 `β`{.Agda} が存在する。この順序数は、族の各成員の後者の和集合である。
+小さな族のどの順序数も属するような一つの順序数はあるだろうか。しかもその順序数を、層化存在量化ではなくデータとして与えられるだろうか。
+
+**定理** (`boundingOrd`{.Agda}) `X`{.Agda} で添字づけられた順序数の小さな族 `f`{.Agda} に対し、各 `x : X`{.Agda} について `f x ∈ᵗ β`{.Agda} となる順序数 `β`{.Agda} が存在する。結果は依存対なので、上界 `β`{.Agda} は構成される。
 <!--/-->
 
 ```agda
 boundingOrd : (X : Type ℓ) (f : X → S) → ((x : X) → IsOrd (f x))
             → Σ[ β ∶ S ] (IsOrd β × ((x : X) → f x ∈ᵗ β))
+```
+
+<!--en-->
+**Proof** The bound is the union of the successors of the members of the family. It is the first component `β`{.Agda}, and `ordβ`{.Agda} and `memβ`{.Agda} prove its two properties.
+<!--zh-->
+**证明** 上界取族中各集合的后继之并。它是第一分量 `β`{.Agda}，`ordβ`{.Agda} 与 `memβ`{.Agda} 证明它的两条性质。
+<!--ja-->
+**証明** 上界は、族の各集合の後者の和集合である。それが第一成分 `β`{.Agda} であり、`ordβ`{.Agda} と `memβ`{.Agda} がその二つの性質を示す。
+<!--/-->
+
+```agda
 boundingOrd X f hf = β , (ordβ , memβ)
   where
 ```
@@ -369,7 +430,7 @@ The family `g`{.Agda} replaces each ordinal `f x`{.Agda} by its successor.
 <!--zh-->
 族 `g`{.Agda} 把每个序数 `f x`{.Agda} 换成它的后继。
 <!--ja-->
-族 `g`{.Agda} は各順序数 `f x`{.Agda} をその後者に置き換える。
+族 `g`{.Agda} は、各順序数 `f x`{.Agda} をその後者 `sucV (f x)`{.Agda} に置き換える。
 <!--/-->
 
 ```agda
@@ -378,11 +439,11 @@ The family `g`{.Agda} replaces each ordinal `f x`{.Agda} by its successor.
 ```
 
 <!--en-->
-The bound `β`{.Agda} is the union of this family.
+The bound `β`{.Agda} is the union of `g`{.Agda}.
 <!--zh-->
-上界 `β`{.Agda} 是这个族的并。
+上界 `β`{.Agda} 是 `g`{.Agda} 的并。
 <!--ja-->
-上界 `β`{.Agda} はこの族の和集合である。
+上界 `β`{.Agda} は `g`{.Agda} の和集合である。
 <!--/-->
 
 ```agda
@@ -391,11 +452,11 @@ The bound `β`{.Agda} is the union of this family.
 ```
 
 <!--en-->
-It is an ordinal by `setUnion-ord`{.Agda}, because the successor of an ordinal is one by `suc-ord`{.Agda}.
+It is an ordinal by `setUnion-ord`{.Agda}, because each `g x`{.Agda} is an ordinal by `suc-ord`{.Agda}.
 <!--zh-->
-它由 `setUnion-ord`{.Agda} 是序数，因为序数的后继由 `suc-ord`{.Agda} 是序数。
+由 `setUnion-ord`{.Agda}，它是序数，因为每个 `g x`{.Agda} 由 `suc-ord`{.Agda} 是序数。
 <!--ja-->
-それは `setUnion-ord`{.Agda} により順序数である。順序数の後者は `suc-ord`{.Agda} により順序数だからである。
+各 `g x`{.Agda} が `suc-ord`{.Agda} により順序数なので、`β`{.Agda} は `setUnion-ord`{.Agda} により順序数である。
 <!--/-->
 
 ```agda
@@ -404,11 +465,11 @@ It is an ordinal by `setUnion-ord`{.Agda}, because the successor of an ordinal i
 ```
 
 <!--en-->
-Each `f x`{.Agda} belongs to its own successor by `self∈sucV`{.Agda}, and hence to the union by `⋃ᶠ←`{.Agda}.
+Each `f x`{.Agda} belongs to `g x`{.Agda} by `self∈sucV`{.Agda}, and hence to the union by `⋃ᶠ←`{.Agda}, with the index `x`{.Agda} itself.
 <!--zh-->
-每个 `f x`{.Agda} 由 `self∈sucV`{.Agda} 属于它自己的后继，因而由 `⋃ᶠ←`{.Agda} 属于并集。
+每个 `f x`{.Agda} 由 `self∈sucV`{.Agda} 属于 `g x`{.Agda}，因而以 `x`{.Agda} 本身为索引，由 `⋃ᶠ←`{.Agda} 属于并集。
 <!--ja-->
-各 `f x`{.Agda} は `self∈sucV`{.Agda} により自身の後者に属し、したがって `⋃ᶠ←`{.Agda} により和集合に属する。
+各 `f x`{.Agda} は `self∈sucV`{.Agda} により `g x`{.Agda} に属し、したがって添字 `x`{.Agda} 自身を使って `⋃ᶠ←`{.Agda} により和集合に属する。
 <!--/-->
 
 ```agda
@@ -417,27 +478,38 @@ Each `f x`{.Agda} belongs to its own successor by `self∈sucV`{.Agda}, and henc
 ```
 
 <!--en-->
-**Lemma** (`bound2`{.Agda}) Two ordinals have a common ordinal bound. We apply `boundingOrd`{.Agda} to the family indexed by the lift of `Bool`{.Agda} to level `ℓ`{.Agda}, with value `σ₁`{.Agda} at `true`{.Agda} and `σ₂`{.Agda} at `false`{.Agda}.
+**Lemma** (`bound2`{.Agda}) Two ordinals `σ₁`{.Agda} and `σ₂`{.Agda} have a common bound: an ordinal `β`{.Agda} with `σ₁ ∈ᵗ β`{.Agda} and `σ₂ ∈ᵗ β`{.Agda}.
 <!--zh-->
-**引理** (`bound2`{.Agda}) 两个序数有共同的序数上界。我们把 `boundingOrd`{.Agda} 作用于以 `Bool`{.Agda} 提升到等级 `ℓ`{.Agda} 所得类型为索引的族，它在 `true`{.Agda} 处取值 `σ₁`{.Agda}，在 `false`{.Agda} 处取值 `σ₂`{.Agda}。
+**引理** (`bound2`{.Agda}) 两个序数 `σ₁`{.Agda} 与 `σ₂`{.Agda} 有共同的上界：存在序数 `β`{.Agda}，使 `σ₁ ∈ᵗ β`{.Agda} 且 `σ₂ ∈ᵗ β`{.Agda}。
 <!--ja-->
-**補題** (`bound2`{.Agda}) 二つの順序数は共通の順序数の上界をもつ。`Bool`{.Agda} をレベル `ℓ`{.Agda} へ持ち上げた型で添字づけられ、`true`{.Agda} で `σ₁`{.Agda}、`false`{.Agda} で `σ₂`{.Agda} をとる族に `boundingOrd`{.Agda} を適用する。
+**補題** (`bound2`{.Agda}) 二つの順序数 `σ₁`{.Agda} と `σ₂`{.Agda} は共通の上界をもつ。すなわち `σ₁ ∈ᵗ β`{.Agda} かつ `σ₂ ∈ᵗ β`{.Agda} となる順序数 `β`{.Agda} がある。
 <!--/-->
 
 ```agda
 bound2 : (σ₁ σ₂ : S) → IsOrd σ₁ → IsOrd σ₂
        → Σ[ β ∶ S ] (IsOrd β × (σ₁ ∈ᵗ β) × (σ₂ ∈ᵗ β))
+```
+
+<!--en-->
+**Proof** We apply `boundingOrd`{.Agda} to a family with two members. Its index type is `Bool`{.Agda} lifted to level `ℓ`{.Agda}, so the family is small. The result `r`{.Agda} gives the bound and its ordinality, and its memberships at `lift true`{.Agda} and `lift false`{.Agda} are the two memberships required.
+<!--zh-->
+**证明** 把 `boundingOrd`{.Agda} 用于只含两个集合的族。它的索引类型是提升到等级 `ℓ`{.Agda} 的 `Bool`{.Agda}，所以这个族是小族。结果 `r`{.Agda} 给出上界及其为序数的证明，它在 `lift true`{.Agda} 与 `lift false`{.Agda} 处的成员关系就是所需的两个成员关系。
+<!--ja-->
+**証明** 二つの集合からなる族に `boundingOrd`{.Agda} を適用する。その添字型はレベル `ℓ`{.Agda} に持ち上げた `Bool`{.Agda} なので、族は小さい。結果 `r`{.Agda} が上界とそれが順序数であることを与え、`lift true`{.Agda} と `lift false`{.Agda} での帰属が求める二つの帰属である。
+<!--/-->
+
+```agda
 bound2 σ₁ σ₂ o₁ o₂ =
   r .fst , (r .snd .fst , r .snd .snd (lift true) , r .snd .snd (lift false))
   where
 ```
 
 <!--en-->
-The family `f`{.Agda} takes the two ordinals as its values.
+The family `f`{.Agda} takes the value `σ₁`{.Agda} at `lift true`{.Agda} and `σ₂`{.Agda} at `lift false`{.Agda}.
 <!--zh-->
-族 `f`{.Agda} 以这两个序数为取值。
+族 `f`{.Agda} 在 `lift true`{.Agda} 处取值 `σ₁`{.Agda}，在 `lift false`{.Agda} 处取值 `σ₂`{.Agda}。
 <!--ja-->
-族 `f`{.Agda} は二つの順序数を値としてとる。
+族 `f`{.Agda} は `lift true`{.Agda} で `σ₁`{.Agda} を、`lift false`{.Agda} で `σ₂`{.Agda} をとる。
 <!--/-->
 
 ```agda
@@ -447,9 +519,9 @@ The family `f`{.Agda} takes the two ordinals as its values.
 ```
 
 <!--en-->
-Its values are ordinals, by the hypotheses `o₁`{.Agda} and `o₂`{.Agda}.
+Its values are ordinals by the hypotheses `o₁`{.Agda} and `o₂`{.Agda}.
 <!--zh-->
-它的取值是序数，这由假设 `o₁`{.Agda} 与 `o₂`{.Agda} 保证。
+由假设 `o₁`{.Agda} 与 `o₂`{.Agda}，它的取值都是序数。
 <!--ja-->
 その値は、仮定 `o₁`{.Agda} と `o₂`{.Agda} により順序数である。
 <!--/-->
@@ -461,11 +533,11 @@ Its values are ordinals, by the hypotheses `o₁`{.Agda} and `o₂`{.Agda}.
 ```
 
 <!--en-->
-The result `r`{.Agda} of `boundingOrd`{.Agda} supplies the bound, its ordinality, and the two memberships.
+The result `r`{.Agda} is `boundingOrd`{.Agda} applied to `f`{.Agda} and `fo`{.Agda}.
 <!--zh-->
-`boundingOrd`{.Agda} 的结果 `r`{.Agda} 提供上界、它是序数这一事实，以及两个成员关系。
+结果 `r`{.Agda} 是把 `boundingOrd`{.Agda} 用于 `f`{.Agda} 与 `fo`{.Agda} 所得。
 <!--ja-->
-`boundingOrd`{.Agda} の結果 `r`{.Agda} が、上界、それが順序数であること、二つの帰属関係を供給する。
+結果 `r`{.Agda} は、`boundingOrd`{.Agda} を `f`{.Agda} と `fo`{.Agda} に適用したものである。
 <!--/-->
 
 ```agda
@@ -474,23 +546,23 @@ The result `r`{.Agda} of `boundingOrd`{.Agda} supplies the bound, its ordinality
 ```
 
 <!--en-->
-## Finite ordinals and ω
+## Members of ordinals
 
-The [numerals]{.term-ref #numeral} and the set `ω`{.Agda} of natural numbers are built from the empty set, successors and unions, so they are ordinals. We first record that the members of an ordinal are ordinals.
+The constructions so far build larger ordinals from smaller ones. In the other direction, is a member of an ordinal again an ordinal? Both conditions of `IsOrd`{.Agda} pass to members.
 
-**Lemma** (`mem-ord`{.Agda}) A member `x`{.Agda} of an ordinal `A`{.Agda} is an ordinal. It is transitive by the second component of `A`{.Agda}. A member `y`{.Agda} of `x`{.Agda} belongs to `A`{.Agda} by the transitivity `Atr`{.Agda}, so `y`{.Agda} is transitive as well.
+**Lemma** (`mem-ord`{.Agda}) For an ordinal `A`{.Agda} and a member `x`{.Agda} of `A`{.Agda}, `x`{.Agda} is an ordinal. Its transitivity is `Amem x x∈A`{.Agda}. A member `y`{.Agda} of `x`{.Agda} belongs to `A`{.Agda} by the transitivity `Atr`{.Agda} of `A`{.Agda}, so `Amem`{.Agda} makes `y`{.Agda} transitive as well.
 <!--zh-->
-## 有限序数与 ω
+## 序数的元素
 
-[数码]{.term-ref #numeral}与自然数集 `ω`{.Agda} 由空集、后继与并构造，所以它们是序数。我们先记下：序数的成员是序数。
+上面的构造都由较小的序数得到较大的序数。反过来，序数的元素是否仍是序数？`IsOrd`{.Agda} 的两个条件都传给元素。
 
-**引理** (`mem-ord`{.Agda}) 序数 `A`{.Agda} 的成员 `x`{.Agda} 是序数。它由 `A`{.Agda} 的第二分量是传递的。`x`{.Agda} 的成员 `y`{.Agda} 由传递性 `Atr`{.Agda} 属于 `A`{.Agda}，所以 `y`{.Agda} 也是传递的。
+**引理** (`mem-ord`{.Agda}) 给定序数 `A`{.Agda} 及其元素 `x`{.Agda}，`x`{.Agda} 是序数。它的传递性是 `Amem x x∈A`{.Agda}。`x`{.Agda} 的元素 `y`{.Agda} 由 `A`{.Agda} 的传递性 `Atr`{.Agda} 属于 `A`{.Agda}，所以 `Amem`{.Agda} 也说明 `y`{.Agda} 传递。
 <!--ja-->
-## 有限順序数と ω
+## 順序数の要素
 
-[数項]{.term-ref #numeral}と自然数の集合 `ω`{.Agda} は、空集合、後者、和集合から作られるので、順序数である。まず、順序数の成員が順序数であることを記しておく。
+ここまでの構成は、小さな順序数から大きな順序数を作る。逆向きに、順序数の要素はまた順序数だろうか。`IsOrd`{.Agda} の二つの条件はどちらも要素に受け継がれる。
 
-**補題** (`mem-ord`{.Agda}) 順序数 `A`{.Agda} の成員 `x`{.Agda} は順序数である。`x`{.Agda} は `A`{.Agda} の第二成分により推移的である。`x`{.Agda} の成員 `y`{.Agda} は推移性 `Atr`{.Agda} により `A`{.Agda} に属するので、`y`{.Agda} も推移的である。
+**補題** (`mem-ord`{.Agda}) 順序数 `A`{.Agda} とその要素 `x`{.Agda} に対し、`x`{.Agda} は順序数である。その推移性は `Amem x x∈A`{.Agda} である。`x`{.Agda} の要素 `y`{.Agda} は `A`{.Agda} の推移性 `Atr`{.Agda} により `A`{.Agda} に属するので、`Amem`{.Agda} により `y`{.Agda} も推移的である。
 <!--/-->
 
 ```agda
@@ -500,11 +572,23 @@ mem-ord {A} (Atr , Amem) x x∈A =
 ```
 
 <!--en-->
-**Lemma** (`numeral-ord`{.Agda}) Every [numeral]{.term-ref #numeral} is an ordinal, by induction on the index: `# 0`{.Agda} is `∅`{.Agda}, an ordinal by `∅-ord`{.Agda}, and `# (suc n)`{.Agda} is a successor, an ordinal by `suc-ord`{.Agda}.
+## Finite ordinals and ω
+
+Each [numeral]{.term-ref #numeral} is built from the empty set by successors, so the closure results above make it an ordinal. The set `ω`{.Agda} is indexed by the natural numbers, and by `ω→`{.Agda} its members are [numerals]{.term-ref #numeral} in the sense of the sheaf existential. Its transitivity therefore reduces to a question about [numerals]{.term-ref #numeral}: does every member of a [numeral]{.term-ref #numeral} lie in `ω`{.Agda}?
+
+**Lemma** (`numeral-ord`{.Agda}) For every natural number `n`{.Agda}, the [numeral]{.term-ref #numeral} `# n`{.Agda} is an ordinal. The proof is by induction on `n`{.Agda}: `# 0`{.Agda} is `∅`{.Agda}, an ordinal by `∅-ord`{.Agda}, and `# (suc n)`{.Agda} is the successor of `# n`{.Agda}, an ordinal by `suc-ord`{.Agda}.
 <!--zh-->
-**引理** (`numeral-ord`{.Agda}) 每个[数码]{.term-ref #numeral}都是序数，对序号归纳：`# 0`{.Agda} 是 `∅`{.Agda}，由 `∅-ord`{.Agda} 是序数；`# (suc n)`{.Agda} 是后继，由 `suc-ord`{.Agda} 是序数。
+## 有限序数与 ω
+
+每个[数码]{.term-ref #numeral}都由空集经后继得到，所以上面的封闭性结果说明它是序数。集合 `ω`{.Agda} 以自然数为索引，由 `ω→`{.Agda}，在层化存在量化的意义下，它的元素都是[数码]{.term-ref #numeral}。因此它的传递性归结为关于[数码]{.term-ref #numeral}的问题：[数码]{.term-ref #numeral}的每个元素是否都属于 `ω`{.Agda}？
+
+**引理** (`numeral-ord`{.Agda}) 给定自然数 `n`{.Agda}，[数码]{.term-ref #numeral} `# n`{.Agda} 是序数。证明对 `n`{.Agda} 归纳：`# 0`{.Agda} 是 `∅`{.Agda}，由 `∅-ord`{.Agda} 是序数；`# (suc n)`{.Agda} 是 `# n`{.Agda} 的后继，由 `suc-ord`{.Agda} 是序数。
 <!--ja-->
-**補題** (`numeral-ord`{.Agda}) どの[数項]{.term-ref #numeral}も順序数である。添字についての帰納法による。`# 0`{.Agda} は `∅`{.Agda} で `∅-ord`{.Agda} により順序数であり、`# (suc n)`{.Agda} は後者で `suc-ord`{.Agda} により順序数である。
+## 有限順序数と ω
+
+各[数項]{.term-ref #numeral}は空集合から後者を繰り返して作られるので、上の閉性の結果により順序数である。集合 `ω`{.Agda} は自然数で添字づけられ、`ω→`{.Agda} により、層化存在量化の意味でその要素は[数項]{.term-ref #numeral}である。したがって `ω`{.Agda} の推移性は[数項]{.term-ref #numeral}についての問いに帰着する。[数項]{.term-ref #numeral}のどの要素も `ω`{.Agda} に属するだろうか。
+
+**補題** (`numeral-ord`{.Agda}) 自然数 `n`{.Agda} に対し、[数項]{.term-ref #numeral} `# n`{.Agda} は順序数である。証明は `n`{.Agda} についての帰納法による。`# 0`{.Agda} は `∅`{.Agda} であり `∅-ord`{.Agda} により順序数である。`# (suc n)`{.Agda} は `# n`{.Agda} の後者であり `suc-ord`{.Agda} により順序数である。
 <!--/-->
 
 ```agda
@@ -514,11 +598,11 @@ numeral-ord (suc n) = suc-ord (numeral-ord n)
 ```
 
 <!--en-->
-**Lemma** (`#∈ω`{.Agda}) Each [numeral]{.term-ref #numeral} belongs to `ω`{.Agda}, which is `#-in-ω`{.Agda} under the name used here.
+**Lemma** (`#∈ω`{.Agda}) For every natural number `k`{.Agda}, the [numeral]{.term-ref #numeral} `# k`{.Agda} belongs to `ω`{.Agda}. The proof is `#-in-ω`{.Agda}.
 <!--zh-->
-**引理** (`#∈ω`{.Agda}) 每个[数码]{.term-ref #numeral}都属于 `ω`{.Agda}，这就是 `#-in-ω`{.Agda}，只是在此处换了名字。
+**引理** (`#∈ω`{.Agda}) 给定自然数 `k`{.Agda}，[数码]{.term-ref #numeral} `# k`{.Agda} 属于 `ω`{.Agda}。证明就是 `#-in-ω`{.Agda}。
 <!--ja-->
-**補題** (`#∈ω`{.Agda}) 各[数項]{.term-ref #numeral}は `ω`{.Agda} に属する。これはここで使う名前での `#-in-ω`{.Agda} である。
+**補題** (`#∈ω`{.Agda}) 自然数 `k`{.Agda} に対し、[数項]{.term-ref #numeral} `# k`{.Agda} は `ω`{.Agda} に属する。証明は `#-in-ω`{.Agda} である。
 <!--/-->
 
 ```agda
@@ -527,24 +611,35 @@ numeral-ord (suc n) = suc-ord (numeral-ord n)
 ```
 
 <!--en-->
-**Lemma** (`numeral-mem`{.Agda}) A member of a [numeral]{.term-ref #numeral} belongs to `ω`{.Agda}. The proof is by induction on the [numeral]{.term-ref #numeral}. Nothing belongs to `# 0`{.Agda}.
+**Lemma** (`numeral-mem`{.Agda}) For every natural number `k`{.Agda}, every member `y`{.Agda} of `# k`{.Agda} belongs to `ω`{.Agda}.
 <!--zh-->
-**引理** (`numeral-mem`{.Agda}) [数码]{.term-ref #numeral}的成员属于 `ω`{.Agda}。证明对[数码]{.term-ref #numeral}归纳。没有任何东西属于 `# 0`{.Agda}。
+**引理** (`numeral-mem`{.Agda}) 给定自然数 `k`{.Agda}，`# k`{.Agda} 的每个元素 `y`{.Agda} 都属于 `ω`{.Agda}。
 <!--ja-->
-**補題** (`numeral-mem`{.Agda}) [数項]{.term-ref #numeral}の成員は `ω`{.Agda} に属する。証明は[数項]{.term-ref #numeral}についての帰納法による。`# 0`{.Agda} には何も属さない。
+**補題** (`numeral-mem`{.Agda}) 自然数 `k`{.Agda} に対し、`# k`{.Agda} のどの要素 `y`{.Agda} も `ω`{.Agda} に属する。
 <!--/-->
 
 ```agda
 numeral-mem : (k : ℕ) (y : S) → y ∈ᵗ (# k) → y ∈ᵗ ω
+```
+
+<!--en-->
+**Proof** By induction on `k`{.Agda}. Nothing belongs to `# 0`{.Agda}, which is `∅`{.Agda}, so `∅-empty`{.Agda} refutes the hypothesis.
+<!--zh-->
+**证明** 对 `k`{.Agda} 归纳。`# 0`{.Agda} 就是 `∅`{.Agda}，没有任何集合属于它，所以 `∅-empty`{.Agda} 反驳假设。
+<!--ja-->
+**証明** `k`{.Agda} についての帰納法による。`# 0`{.Agda} は `∅`{.Agda} であり何も属さないので、`∅-empty`{.Agda} が仮定を反駁する。
+<!--/-->
+
+```agda
 numeral-mem 0       y y∈ = ⊥₀-rec (∅-empty y y∈)
 ```
 
 <!--en-->
-A member of `# (suc k)`{.Agda} belongs to `# k`{.Agda} or equals `# k`{.Agda}, by `∈sucV→`{.Agda}. The goal is null, so `rec♯`{.Agda} eliminates the sheaf existential. In the first case the induction hypothesis applies, and in the second case `#∈ω`{.Agda} applies after transport.
+A member `y`{.Agda} of `# (suc k)`{.Agda} belongs to `# k`{.Agda} or equals `# k`{.Agda}, by `∈sucV→`{.Agda} in the sense of the sheaf existential. The goal `y ∈ᵗ ω`{.Agda} is null, so `rec♯`{.Agda} lets us split the two cases with `⊎-rec`{.Agda}. In the first case the induction hypothesis applies. In the second, `#∈ω k`{.Agda}, transported along the path, gives the goal.
 <!--zh-->
-`# (suc k)`{.Agda} 的成员由 `∈sucV→`{.Agda} 属于 `# k`{.Agda} 或等于 `# k`{.Agda}。目标是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化。第一种情形用归纳假设，第二种情形传输后用 `#∈ω`{.Agda}。
+由 `∈sucV→`{.Agda}，在层化存在量化的意义下，`# (suc k)`{.Agda} 的元素 `y`{.Agda} 属于 `# k`{.Agda} 或等于 `# k`{.Agda}。目标 `y ∈ᵗ ω`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 允许我们用 `⊎-rec`{.Agda} 分两种情形。第一种情形用归纳假设。第二种情形，把 `#∈ω k`{.Agda} 沿路径传输，就得到目标。
 <!--ja-->
-`# (suc k)`{.Agda} の成員は、`∈sucV→`{.Agda} により `# k`{.Agda} に属するか `# k`{.Agda} に等しい。目標は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去する。第一の場合は帰納法の仮定を使い、第二の場合は輸送した後で `#∈ω`{.Agda} を使う。
+`∈sucV→`{.Agda} により、層化存在量化の意味で、`# (suc k)`{.Agda} の要素 `y`{.Agda} は `# k`{.Agda} に属するか `# k`{.Agda} に等しい。ゴール `y ∈ᵗ ω`{.Agda} は零化命題なので、`rec♯`{.Agda} により `⊎-rec`{.Agda} で二つの場合に分けられる。第一の場合は帰納法の仮定を使う。第二の場合は、`#∈ω k`{.Agda} をパスに沿って輸送するとゴールが得られる。
 <!--/-->
 
 ```agda
@@ -555,11 +650,11 @@ numeral-mem (suc k) y y∈ = rec♯ ((y ∈ˢ ω) .fst) ((y ∈ˢ ω) .snd)
 ```
 
 <!--en-->
-**Lemma** (`ω-mem-ord`{.Agda}) A member of `ω`{.Agda} is an ordinal. By `ω→`{.Agda} it is merely a [numeral]{.term-ref #numeral}. The goal `IsOrd y`{.Agda} is null by `nullIsOrd`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential, and a [numeral]{.term-ref #numeral} is an ordinal by `numeral-ord`{.Agda}.
+**Lemma** (`ω-mem-ord`{.Agda}) Every member `y`{.Agda} of `ω`{.Agda} is an ordinal. By `ω→`{.Agda}, `y`{.Agda} is a [numeral]{.term-ref #numeral} in the sense of the sheaf existential. The goal `IsOrd y`{.Agda} is null by `nullIsOrd`{.Agda}, so `rec♯`{.Agda} lets us use a pair `t`{.Agda} of a natural number `n`{.Agda} and a path `y ≡ # n`{.Agda}. Then `numeral-ord n`{.Agda}, transported back along that path, proves the goal.
 <!--zh-->
-**引理** (`ω-mem-ord`{.Agda}) `ω`{.Agda} 的成员是序数。由 `ω→`{.Agda}，它仅仅是某个[数码]{.term-ref #numeral}。目标 `IsOrd y`{.Agda} 由 `nullIsOrd`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化，而[数码]{.term-ref #numeral}由 `numeral-ord`{.Agda} 是序数。
+**引理** (`ω-mem-ord`{.Agda}) `ω`{.Agda} 的每个元素 `y`{.Agda} 都是序数。由 `ω→`{.Agda}，在层化存在量化的意义下，`y`{.Agda} 是[数码]{.term-ref #numeral}。目标 `IsOrd y`{.Agda} 由 `nullIsOrd`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 允许我们使用由自然数 `n`{.Agda} 与路径 `y ≡ # n`{.Agda} 组成的对 `t`{.Agda}。把 `numeral-ord n`{.Agda} 沿这条路径反向传输，就证明了目标。
 <!--ja-->
-**補題** (`ω-mem-ord`{.Agda}) `ω`{.Agda} の成員は順序数である。`ω→`{.Agda} により、それは単にある[数項]{.term-ref #numeral}である。目標 `IsOrd y`{.Agda} は `nullIsOrd`{.Agda} により零化命題なので、`rec♯`{.Agda} が層化存在量化を除去し、[数項]{.term-ref #numeral}は `numeral-ord`{.Agda} により順序数である。
+**補題** (`ω-mem-ord`{.Agda}) `ω`{.Agda} のどの要素 `y`{.Agda} も順序数である。`ω→`{.Agda} により、層化存在量化の意味で、`y`{.Agda} は[数項]{.term-ref #numeral}である。ゴール `IsOrd y`{.Agda} は `nullIsOrd`{.Agda} により零化命題なので、`rec♯`{.Agda} により、自然数 `n`{.Agda} とパス `y ≡ # n`{.Agda} の対 `t`{.Agda} を使える。`numeral-ord n`{.Agda} をこのパスに沿って逆向きに輸送すると、ゴールが示される。
 <!--/-->
 
 ```agda
@@ -570,26 +665,37 @@ numeral-mem (suc k) y y∈ = rec♯ ((y ∈ˢ ω) .fst) ((y ∈ˢ ω) .snd)
 ```
 
 <!--en-->
-**Theorem** (`ω-ord`{.Agda}) The set `ω`{.Agda} is an ordinal. Its members are transitive, because they are ordinals by `ω-mem-ord`{.Agda}. For the transitivity of `ω`{.Agda}, let `y`{.Agda} belong to `x`{.Agda} and `x`{.Agda} to `ω`{.Agda}.
+**Theorem** (`ω-ord`{.Agda}) The set `ω`{.Agda} is an ordinal.
 <!--zh-->
-**定理** (`ω-ord`{.Agda}) 集合 `ω`{.Agda} 是序数。它的成员是传递的，因为由 `ω-mem-ord`{.Agda} 它们是序数。关于 `ω`{.Agda} 的传递性，设 `y`{.Agda} 属于 `x`{.Agda}，`x`{.Agda} 属于 `ω`{.Agda}。
+**定理** (`ω-ord`{.Agda}) 集合 `ω`{.Agda} 是序数。
 <!--ja-->
-**定理** (`ω-ord`{.Agda}) 集合 `ω`{.Agda} は順序数である。その成員は `ω-mem-ord`{.Agda} により順序数なので推移的である。`ω`{.Agda} の推移性については、`y`{.Agda} が `x`{.Agda} に属し、`x`{.Agda} が `ω`{.Agda} に属するとする。
+**定理** (`ω-ord`{.Agda}) 集合 `ω`{.Agda} は順序数である。
 <!--/-->
 
 ```agda
 ω-ord : IsOrd ω
+```
+
+<!--en-->
+**Proof** The members of `ω`{.Agda} are transitive, because they are ordinals by `ω-mem-ord`{.Agda}. It remains to prove the transitivity `trans-ω`{.Agda} of `ω`{.Agda}.
+<!--zh-->
+**证明** `ω`{.Agda} 的元素都传递，因为由 `ω-mem-ord`{.Agda} 它们是序数。接下来要证明 `ω`{.Agda} 的传递性 `trans-ω`{.Agda}。
+<!--ja-->
+**証明** `ω`{.Agda} の要素は `ω-mem-ord`{.Agda} により順序数なので推移的である。あとは `ω`{.Agda} の推移性 `trans-ω`{.Agda} を示せばよい。
+<!--/-->
+
+```agda
 ω-ord = trans-ω , (λ x x∈ω → ω-mem-ord x x∈ω .fst)
   where
   trans-ω : isTransV ω
 ```
 
 <!--en-->
-By `ω→`{.Agda}, `x`{.Agda} is merely a [numeral]{.term-ref #numeral} `# k`{.Agda}. The goal is null, so `rec♯`{.Agda} eliminates the sheaf existential, and `y`{.Agda} belongs to `# k`{.Agda} after transport, hence to `ω`{.Agda} by `numeral-mem`{.Agda}.
+Let `y∈x`{.Agda} and `x∈ω`{.Agda} be given. By `ω→`{.Agda}, `x`{.Agda} is a [numeral]{.term-ref #numeral} in the sense of the sheaf existential, and the goal `y ∈ᵗ ω`{.Agda} is null, so `rec♯`{.Agda} gives a natural number `k`{.Agda} with `x ≡ # k`{.Agda}. Transport along this path turns `y∈x`{.Agda} into a membership of `y`{.Agda} in `# k`{.Agda}, and `numeral-mem`{.Agda} puts `y`{.Agda} in `ω`{.Agda}.
 <!--zh-->
-由 `ω→`{.Agda}，`x`{.Agda} 仅仅是某个[数码]{.term-ref #numeral} `# k`{.Agda}。目标是零化命题，所以 `rec♯`{.Agda} 消去层化存在量化，`y`{.Agda} 经传输属于 `# k`{.Agda}，因而由 `numeral-mem`{.Agda} 属于 `ω`{.Agda}。
+设给定 `y∈x`{.Agda} 与 `x∈ω`{.Agda}。由 `ω→`{.Agda}，在层化存在量化的意义下，`x`{.Agda} 是[数码]{.term-ref #numeral}；目标 `y ∈ᵗ ω`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 给出满足 `x ≡ # k`{.Agda} 的自然数 `k`{.Agda}。沿这条路径传输，把 `y∈x`{.Agda} 变成 `y`{.Agda} 属于 `# k`{.Agda} 的证明，`numeral-mem`{.Agda} 再把 `y`{.Agda} 放进 `ω`{.Agda}。
 <!--ja-->
-`ω→`{.Agda} により、`x`{.Agda} は単にある[数項]{.term-ref #numeral} `# k`{.Agda} である。目標は零化命題なので、`rec♯`{.Agda} が層化存在量化を除去し、`y`{.Agda} は輸送によって `# k`{.Agda} に属し、したがって `numeral-mem`{.Agda} により `ω`{.Agda} に属する。
+`y∈x`{.Agda} と `x∈ω`{.Agda} が与えられたとする。`ω→`{.Agda} により、層化存在量化の意味で `x`{.Agda} は[数項]{.term-ref #numeral}であり、ゴール `y ∈ᵗ ω`{.Agda} は零化命題なので、`rec♯`{.Agda} により `x ≡ # k`{.Agda} となる自然数 `k`{.Agda} が得られる。このパスに沿った輸送により `y∈x`{.Agda} は `y`{.Agda} の `# k`{.Agda} への帰属になり、`numeral-mem`{.Agda} が `y`{.Agda} を `ω`{.Agda} に入れる。
 <!--/-->
 
 ```agda
@@ -601,35 +707,46 @@ By `ω→`{.Agda}, `x`{.Agda} is merely a [numeral]{.term-ref #numeral} `# k`{.A
 <!--en-->
 ## Membership between [numerals]{.term-ref #numeral}
 
-Membership between [numerals]{.term-ref #numeral} reflects the order of the indices. Smaller [numerals]{.term-ref #numeral} belong to larger ones by `#mono`{.Agda}, and the converse is read off from the members of a [numeral]{.term-ref #numeral}.
+By `#mono`{.Agda}, a smaller [numeral]{.term-ref #numeral} belongs to a larger one. Does the converse hold: if `# a`{.Agda} belongs to `# b`{.Agda}, must `a`{.Agda} be less than `b`{.Agda}? We first describe the members of a [numeral]{.term-ref #numeral}, then answer the question.
 
-**Lemma** (`∈#-elim`{.Agda}) A member of the [numeral]{.term-ref #numeral} `# n`{.Agda} is merely a [numeral]{.term-ref #numeral} `# m`{.Agda} with `m < n`{.Agda}. The proof is by induction on `n`{.Agda}, and nothing belongs to `# 0`{.Agda}.
+**Lemma** (`∈#-elim`{.Agda}) For a natural number `n`{.Agda}, a member `z`{.Agda} of `# n`{.Agda} is, in the sense of the sheaf existential, a [numeral]{.term-ref #numeral} `# m`{.Agda} with `m < n`{.Agda}.
 <!--zh-->
 ## [数码]{.term-ref #numeral}之间的成员关系
 
-[数码]{.term-ref #numeral}之间的成员关系反映序号的次序。由 `#mono`{.Agda}，较小的[数码]{.term-ref #numeral}属于较大的[数码]{.term-ref #numeral}，反方向则从[数码]{.term-ref #numeral}的成员读出。
+由 `#mono`{.Agda}，较小的[数码]{.term-ref #numeral}属于较大的[数码]{.term-ref #numeral}。反过来是否成立：若 `# a`{.Agda} 属于 `# b`{.Agda}，`a`{.Agda} 是否一定小于 `b`{.Agda}？我们先刻画[数码]{.term-ref #numeral}的元素，再回答这个问题。
 
-**引理** (`∈#-elim`{.Agda}) [数码]{.term-ref #numeral} `# n`{.Agda} 的成员仅仅是某个满足 `m < n`{.Agda} 的[数码]{.term-ref #numeral} `# m`{.Agda}。证明对 `n`{.Agda} 归纳，没有任何东西属于 `# 0`{.Agda}。
+**引理** (`∈#-elim`{.Agda}) 给定自然数 `n`{.Agda}，在层化存在量化的意义下，`# n`{.Agda} 的元素 `z`{.Agda} 是满足 `m < n`{.Agda} 的[数码]{.term-ref #numeral} `# m`{.Agda}。
 <!--ja-->
 ## [数項]{.term-ref #numeral}の間の帰属関係
 
-[数項]{.term-ref #numeral}の間の帰属関係は、添字の順序を反映する。小さい[数項]{.term-ref #numeral}は `#mono`{.Agda} により大きい[数項]{.term-ref #numeral}に属し、逆向きは[数項]{.term-ref #numeral}の成員から読み取る。
+`#mono`{.Agda} により、小さい[数項]{.term-ref #numeral}は大きい[数項]{.term-ref #numeral}に属する。逆は成り立つだろうか。すなわち、`# a`{.Agda} が `# b`{.Agda} に属するなら、`a`{.Agda} は `b`{.Agda} より小さいだろうか。まず[数項]{.term-ref #numeral}の要素を記述し、それからこの問いに答える。
 
-**補題** (`∈#-elim`{.Agda}) [数項]{.term-ref #numeral} `# n`{.Agda} の成員は、単に `m < n`{.Agda} を満たすある[数項]{.term-ref #numeral} `# m`{.Agda} である。証明は `n`{.Agda} についての帰納法による。`# 0`{.Agda} には何も属さない。
+**補題** (`∈#-elim`{.Agda}) 自然数 `n`{.Agda} に対し、層化存在量化の意味で、`# n`{.Agda} の要素 `z`{.Agda} は `m < n`{.Agda} を満たす[数項]{.term-ref #numeral} `# m`{.Agda} である。
 <!--/-->
 
 ```agda
 ∈#-elim : (n : ℕ) (z : S) → z ∈ᵗ (# n)
         → ∥ Σ[ m ∶ ℕ ] ((m < n) × (z ≡ # m)) ∥♯[ ℓ ]
+```
+
+<!--en-->
+**Proof** By induction on `n`{.Agda}. Nothing belongs to `# 0`{.Agda}.
+<!--zh-->
+**证明** 对 `n`{.Agda} 归纳。没有任何集合属于 `# 0`{.Agda}。
+<!--ja-->
+**証明** `n`{.Agda} についての帰納法による。`# 0`{.Agda} には何も属さない。
+<!--/-->
+
+```agda
 ∈#-elim 0       z h = ⊥₀-rec (∅-empty z h)
 ```
 
 <!--en-->
-A member of `# (suc n)`{.Agda} belongs to `# n`{.Agda} or equals `# n`{.Agda}. The goal is a sheaf existential, which is null by `null∥∥♯`{.Agda}, so `rec♯`{.Agda} eliminates the sheaf existential of `∈sucV→`{.Agda}. In the first case the induction hypothesis gives `m < n`{.Agda}, and `≤-suc`{.Agda} gives `m < suc n`{.Agda}. In the second case `m`{.Agda} is `n`{.Agda}, and `n < suc n`{.Agda} holds by the pair `0 , refl`{.Agda}.
+A member `z`{.Agda} of `# (suc n)`{.Agda} belongs to `# n`{.Agda} or equals `# n`{.Agda}, by `∈sucV→`{.Agda}. The goal is a sheaf existential, null by `null∥∥♯`{.Agda}, so `rec♯`{.Agda} lets us split the two cases. In the first, the induction hypothesis gives `m`{.Agda} with `m < n`{.Agda} and `z ≡ # m`{.Agda}, and `map♯`{.Agda} applies `≤-suc`{.Agda} to obtain `m < suc n`{.Agda}. In the second, `m`{.Agda} is `n`{.Agda} itself, and `n < suc n`{.Agda} holds by the pair `0 , refl`{.Agda}.
 <!--zh-->
-`# (suc n)`{.Agda} 的成员属于 `# n`{.Agda} 或等于 `# n`{.Agda}。目标是层化存在量化，由 `null∥∥♯`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 消去 `∈sucV→`{.Agda} 给出的层化存在量化。第一种情形，归纳假设给出 `m < n`{.Agda}，`≤-suc`{.Agda} 给出 `m < suc n`{.Agda}。第二种情形，`m`{.Agda} 就是 `n`{.Agda}，`n < suc n`{.Agda} 由序对 `0 , refl`{.Agda} 成立。
+由 `∈sucV→`{.Agda}，`# (suc n)`{.Agda} 的元素 `z`{.Agda} 属于 `# n`{.Agda} 或等于 `# n`{.Agda}。目标是层化存在量化，由 `null∥∥♯`{.Agda} 是零化命题，所以 `rec♯`{.Agda} 允许我们分两种情形。第一种情形，归纳假设给出满足 `m < n`{.Agda} 与 `z ≡ # m`{.Agda} 的 `m`{.Agda}，`map♯`{.Agda} 再用 `≤-suc`{.Agda} 得到 `m < suc n`{.Agda}。第二种情形，`m`{.Agda} 就是 `n`{.Agda} 本身，`n < suc n`{.Agda} 由对 `0 , refl`{.Agda} 成立。
 <!--ja-->
-`# (suc n)`{.Agda} の成員は `# n`{.Agda} に属するか `# n`{.Agda} に等しい。目標は層化存在量化で、`null∥∥♯`{.Agda} により零化命題なので、`rec♯`{.Agda} が `∈sucV→`{.Agda} の与える層化存在量化を除去する。第一の場合、帰納法の仮定が `m < n`{.Agda} を与え、`≤-suc`{.Agda} が `m < suc n`{.Agda} を与える。第二の場合、`m`{.Agda} は `n`{.Agda} であり、`n < suc n`{.Agda} は対 `0 , refl`{.Agda} で成り立つ。
+`∈sucV→`{.Agda} により、`# (suc n)`{.Agda} の要素 `z`{.Agda} は `# n`{.Agda} に属するか `# n`{.Agda} に等しい。ゴールは層化存在量化で、`null∥∥♯`{.Agda} により零化命題なので、`rec♯`{.Agda} により二つの場合に分けられる。第一の場合、帰納法の仮定が `m < n`{.Agda} と `z ≡ # m`{.Agda} を満たす `m`{.Agda} を与え、`map♯`{.Agda} が `≤-suc`{.Agda} を適用して `m < suc n`{.Agda} を得る。第二の場合、`m`{.Agda} は `n`{.Agda} そのものであり、`n < suc n`{.Agda} は対 `0 , refl`{.Agda} で成り立つ。
 <!--/-->
 
 ```agda
@@ -640,26 +757,37 @@ A member of `# (suc n)`{.Agda} belongs to `# n`{.Agda} or equals `# n`{.Agda}. T
 ```
 
 <!--en-->
-**Lemma** (`#∈#-elim`{.Agda}) If the [numeral]{.term-ref #numeral} `# a`{.Agda} belongs to `# b`{.Agda}, then `a < b`{.Agda}. We compare `a`{.Agda} and `b`{.Agda} by trichotomy.
+**Lemma** (`#∈#-elim`{.Agda}) For natural numbers `a`{.Agda} and `b`{.Agda}, if `# a`{.Agda} belongs to `# b`{.Agda}, then `a < b`{.Agda}. The conclusion is the order itself, not a sheaf existential, because trichotomy decides the order of natural numbers.
 <!--zh-->
-**引理** (`#∈#-elim`{.Agda}) 若[数码]{.term-ref #numeral} `# a`{.Agda} 属于 `# b`{.Agda}，则 `a < b`{.Agda}。我们用三分律比较 `a`{.Agda} 与 `b`{.Agda}。
+**引理** (`#∈#-elim`{.Agda}) 给定自然数 `a`{.Agda} 与 `b`{.Agda}，若 `# a`{.Agda} 属于 `# b`{.Agda}，则 `a < b`{.Agda}。结论是序关系本身，而不是层化存在量化，因为三分律能判定自然数的次序。
 <!--ja-->
-**補題** (`#∈#-elim`{.Agda}) [数項]{.term-ref #numeral} `# a`{.Agda} が `# b`{.Agda} に属するなら `a < b`{.Agda} である。`a`{.Agda} と `b`{.Agda} を三分律で比べる。
+**補題** (`#∈#-elim`{.Agda}) 自然数 `a`{.Agda} と `b`{.Agda} に対し、`# a`{.Agda} が `# b`{.Agda} に属するなら `a < b`{.Agda} である。自然数の順序は三分律によって判定されるので、結論は層化存在量化ではなく順序そのものである。
 <!--/-->
 
 ```agda
 #∈#-elim : (a b : ℕ) → (# a) ∈ᵗ (# b) → a < b
+```
+
+<!--en-->
+**Proof** We compare `a`{.Agda} and `b`{.Agda} by trichotomy and treat its three outcomes in `decide`{.Agda}.
+<!--zh-->
+**证明** 用三分律比较 `a`{.Agda} 与 `b`{.Agda}，并在 `decide`{.Agda} 中处理它的三种结果。
+<!--ja-->
+**証明** `a`{.Agda} と `b`{.Agda} を三分律で比べ、その三つの結果を `decide`{.Agda} で扱う。
+<!--/-->
+
+```agda
 #∈#-elim a b h = decide (a ≟ b)
   where
   decide : Trichotomy a b → a < b
 ```
 
 <!--en-->
-If `a < b`{.Agda}, there is nothing to prove. If `a`{.Agda} equals `b`{.Agda}, the hypothesis puts `# a`{.Agda} in itself, which `∈-irrefl`{.Agda} refutes. If `b < a`{.Agda}, then `# b`{.Agda} belongs to `# a`{.Agda} by `#mono`{.Agda}, and the transitivity of the ordinal `# a`{.Agda} puts `# a`{.Agda} in itself, which `∈-irrefl`{.Agda} again refutes. Thus only `a < b`{.Agda} remains.
+If `a < b`{.Agda}, it is the goal. If `a ≡ b`{.Agda}, the hypothesis `h`{.Agda}, transported along the path, puts `# a`{.Agda} in itself, which `∈-irrefl`{.Agda} refutes. If `b < a`{.Agda}, then `# b`{.Agda} belongs to `# a`{.Agda} by `#mono`{.Agda}, and the transitivity of the ordinal `# a`{.Agda} turns `# a ∈ᵗ # b`{.Agda} and `# b ∈ᵗ # a`{.Agda} into `# a ∈ᵗ # a`{.Agda}, which `∈-irrefl`{.Agda} again refutes. Thus every outcome yields `a < b`{.Agda}.
 <!--zh-->
-若 `a < b`{.Agda}，无需证明。若 `a`{.Agda} 等于 `b`{.Agda}，假设把 `# a`{.Agda} 放进它自身，这被 `∈-irrefl`{.Agda} 反驳。若 `b < a`{.Agda}，则由 `#mono`{.Agda} 有 `# b`{.Agda} 属于 `# a`{.Agda}，序数 `# a`{.Agda} 的传递性把 `# a`{.Agda} 放进它自身，这又被 `∈-irrefl`{.Agda} 反驳。因此只剩 `a < b`{.Agda}。
+若 `a < b`{.Agda}，它就是目标。若 `a ≡ b`{.Agda}，把假设 `h`{.Agda} 沿路径传输，就把 `# a`{.Agda} 放进它自身，这被 `∈-irrefl`{.Agda} 反驳。若 `b < a`{.Agda}，则由 `#mono`{.Agda} 有 `# b`{.Agda} 属于 `# a`{.Agda}，序数 `# a`{.Agda} 的传递性由 `# a ∈ᵗ # b`{.Agda} 与 `# b ∈ᵗ # a`{.Agda} 得到 `# a ∈ᵗ # a`{.Agda}，这又被 `∈-irrefl`{.Agda} 反驳。因此每种结果都给出 `a < b`{.Agda}。
 <!--ja-->
-`a < b`{.Agda} なら示すことはない。`a`{.Agda} が `b`{.Agda} に等しいなら、仮定が `# a`{.Agda} を自身に属させ、`∈-irrefl`{.Agda} がこれを反駁する。`b < a`{.Agda} なら、`#mono`{.Agda} により `# b`{.Agda} は `# a`{.Agda} に属し、順序数 `# a`{.Agda} の推移性が `# a`{.Agda} を自身に属させ、これも `∈-irrefl`{.Agda} が反駁する。したがって `a < b`{.Agda} だけが残る。
+`a < b`{.Agda} ならそれがゴールである。`a ≡ b`{.Agda} なら、仮定 `h`{.Agda} をパスに沿って輸送すると `# a`{.Agda} が自身に属することになり、`∈-irrefl`{.Agda} がこれを反駁する。`b < a`{.Agda} なら、`#mono`{.Agda} により `# b`{.Agda} は `# a`{.Agda} に属し、順序数 `# a`{.Agda} の推移性が `# a ∈ᵗ # b`{.Agda} と `# b ∈ᵗ # a`{.Agda} から `# a ∈ᵗ # a`{.Agda} を導くので、これも `∈-irrefl`{.Agda} が反駁する。したがって、どの結果からも `a < b`{.Agda} が得られる。
 <!--/-->
 
 ```agda
@@ -671,13 +799,13 @@ If `a < b`{.Agda}, there is nothing to prove. If `a`{.Agda} equals `b`{.Agda}, t
 <!--en-->
 ## Recap
 
-A set is transitive (`isTransV`{.Agda}) when it contains the members of its members, and transitivity is a null proposition (`nullIsTransV`{.Agda}) that the empty set (`∅-trans`{.Agda}) and unions of small families of transitive sets (`setUnion-trans`{.Agda}) satisfy. An ordinal is a transitive set of transitive sets (`IsOrd`{.Agda}), again a null proposition (`nullIsOrd`{.Agda}). The empty set (`∅-ord`{.Agda}), successors (`suc-ord`{.Agda}) and unions of small families (`setUnion-ord`{.Agda}) are ordinals, and every small family of ordinals lies below a single ordinal (`boundingOrd`{.Agda}, `bound2`{.Agda}). The members of an ordinal are ordinals (`mem-ord`{.Agda}), so the [numerals]{.term-ref #numeral} (`numeral-ord`{.Agda}) and `ω`{.Agda} (`ω-ord`{.Agda}) are ordinals. Membership between [numerals]{.term-ref #numeral} reflects the order of the indices (`∈#-elim`{.Agda}, `#∈#-elim`{.Agda}). Wherever a proof eliminates a sheaf existential, its target is a null proposition (`isTransVₚ`{.Agda}, `nullIsOrd`{.Agda}). Thus the closure properties on which bounding rests hold for the ordinals of the cumulative hierarchy.
+A set is transitive when it contains the members of its members (`isTransV`{.Agda}), and an ordinal is a transitive set whose members are transitive (`IsOrd`{.Agda}); both are null propositions (`nullIsTransV`{.Agda}, `nullIsOrd`{.Agda}). The empty set, successors and unions of small families of ordinals are ordinals (`∅-ord`{.Agda}, `suc-ord`{.Agda}, `setUnion-ord`{.Agda}), and every small family of ordinals has an ordinal bound given as data (`boundingOrd`{.Agda}, `bound2`{.Agda}). Members of ordinals are ordinals (`mem-ord`{.Agda}). The [numerals]{.term-ref #numeral} and `ω`{.Agda} are ordinals (`numeral-ord`{.Agda}, `ω-ord`{.Agda}), and membership between [numerals]{.term-ref #numeral} reflects the order of their indices (`∈#-elim`{.Agda}, `#∈#-elim`{.Agda}). Thus, because membership in the hierarchy is already extensional and well-founded, transitivity of a set and of its members suffices for the ordinals to have their usual closure properties. The next chapter measures every set by an ordinal, defined by recursion on membership.
 <!--zh-->
 ## 小结
 
-集合是传递的 (`isTransV`{.Agda})，当且仅当它包含其成员的成员；传递性是零化命题 (`nullIsTransV`{.Agda})，空集 (`∅-trans`{.Agda}) 与传递集的小族之并 (`setUnion-trans`{.Agda}) 都满足它。序数是由传递集组成的传递集 (`IsOrd`{.Agda})，同样是零化命题 (`nullIsOrd`{.Agda})。空集 (`∅-ord`{.Agda})、后继 (`suc-ord`{.Agda}) 与小族之并 (`setUnion-ord`{.Agda}) 都是序数，每个小的序数族都落在同一个序数之下 (`boundingOrd`{.Agda}、`bound2`{.Agda})。序数的成员是序数 (`mem-ord`{.Agda})，所以[数码]{.term-ref #numeral} (`numeral-ord`{.Agda}) 与 `ω`{.Agda} (`ω-ord`{.Agda}) 是序数。[数码]{.term-ref #numeral}之间的成员关系反映序号的次序 (`∈#-elim`{.Agda}、`#∈#-elim`{.Agda})。凡证明消去层化存在量化之处，目标都是零化命题 (`isTransVₚ`{.Agda}、`nullIsOrd`{.Agda})。因此，取界所依赖的封闭性质对累积层级的序数成立。
+若集合包含其元素的元素，它就是传递的 (`isTransV`{.Agda})；序数是元素都传递的传递集 (`IsOrd`{.Agda})；二者都是零化命题 (`nullIsTransV`{.Agda}、`nullIsOrd`{.Agda})。空集、后继以及序数小族之并都是序数 (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})，每个序数小族都有作为数据给出的序数上界 (`boundingOrd`{.Agda}、`bound2`{.Agda})。序数的元素是序数 (`mem-ord`{.Agda})。[数码]{.term-ref #numeral}与 `ω`{.Agda} 都是序数 (`numeral-ord`{.Agda}、`ω-ord`{.Agda})，[数码]{.term-ref #numeral}之间的成员关系反映其序号的次序 (`∈#-elim`{.Agda}、`#∈#-elim`{.Agda})。因此，由于累积层级的成员关系本来就是外延的、良基的，只要集合本身及其元素都传递，序数就具有通常的封闭性质。下一章用由成员关系递归定义的序数来度量每个集合。
 <!--ja-->
 ## まとめ
 
-集合が推移的である (`isTransV`{.Agda}) とは、成員の成員を含むことである。推移性は零化命題であり (`nullIsTransV`{.Agda})、空集合 (`∅-trans`{.Agda}) と推移的集合の小さな族の和集合 (`setUnion-trans`{.Agda}) はそれを満たす。順序数は推移的集合からなる推移的集合であり (`IsOrd`{.Agda})、これも零化命題である (`nullIsOrd`{.Agda})。空集合 (`∅-ord`{.Agda})、後者 (`suc-ord`{.Agda})、小さな族の和集合 (`setUnion-ord`{.Agda}) は順序数であり、小さな順序数の族はすべて一つの順序数の下にある (`boundingOrd`{.Agda}、`bound2`{.Agda})。順序数の成員は順序数なので (`mem-ord`{.Agda})、[数項]{.term-ref #numeral} (`numeral-ord`{.Agda}) と `ω`{.Agda} (`ω-ord`{.Agda}) は順序数である。[数項]{.term-ref #numeral}の間の帰属関係は添字の順序を反映する (`∈#-elim`{.Agda}、`#∈#-elim`{.Agda})。証明が層化存在量化を除去する箇所では、目標はいつも零化命題である (`isTransVₚ`{.Agda}、`nullIsOrd`{.Agda})。したがって、上界の構成が依拠する閉性は、累積階層の順序数について成り立つ。
+集合が推移的である (`isTransV`{.Agda}) とは、要素の要素を含むことであり、順序数 (`IsOrd`{.Agda}) とは要素がすべて推移的であるような推移的集合である。どちらも零化命題である (`nullIsTransV`{.Agda}、`nullIsOrd`{.Agda})。空集合、後者、順序数の小さな族の和集合は順序数であり (`∅-ord`{.Agda}、`suc-ord`{.Agda}、`setUnion-ord`{.Agda})、順序数の小さな族はすべて、データとして与えられる順序数の上界をもつ (`boundingOrd`{.Agda}、`bound2`{.Agda})。順序数の要素は順序数である (`mem-ord`{.Agda})。[数項]{.term-ref #numeral}と `ω`{.Agda} は順序数であり (`numeral-ord`{.Agda}、`ω-ord`{.Agda})、[数項]{.term-ref #numeral}の間の帰属関係は添字の順序を反映する (`∈#-elim`{.Agda}、`#∈#-elim`{.Agda})。したがって、累積階層の帰属関係がもともと外延的かつ整礎的であるため、集合自身とその要素が推移的であるだけで、順序数は通常の閉性をもつ。次章では、帰属関係に沿った再帰で定義される順序数によって、すべての集合を測る。
 <!--/-->

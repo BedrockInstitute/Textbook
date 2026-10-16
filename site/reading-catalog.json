@@ -690,9 +690,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "The cumulative hierarchy",
-        "zh": "累积层级",
-        "ja": "累積階層"
+        "en": "Sets as a higher inductive type, membership and equality with null values, extensionality, well-foundedness, small equality by bisimulation, small membership, and separation by a condition",
+        "zh": "作为高阶归纳类型的集合、取零化值的成员关系与相等、外延性、良基性、借互模拟得到的小的相等、小成员关系，以及按条件分离",
+        "ja": "高階帰納型としての集合、零化された値をとる帰属関係と等しさ、外延性、整礎性、双模倣による小さな等しさ、小さな帰属、条件による分出"
       },
       "human_reviewed": false
     },
@@ -709,9 +709,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "Small presentations of sets",
-        "zh": "集合的小呈现",
-        "ja": "集合の小さな提示"
+        "en": "The type of members of a set, members of glued and presented sets, a small type of members for every set, the canonical presentation, and extraction",
+        "zh": "集合的元素类型、粘合集合与呈现集合的元素、每个集合都有小的元素类型、典范呈现与提取",
+        "ja": "集合の要素の型、貼り合わせた集合と提示された集合の要素、すべての集合がもつ小さな要素の型、正準な提示と取り出し"
       },
       "human_reviewed": false
     },
@@ -728,9 +728,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "The empty set, pairs, unions, separation, power sets, successors and ω",
-        "zh": "空集、配对、并、分离、幂集、后继与 ω",
-        "ja": "空集合、対、和集合、分出、冪集合、後者と ω"
+        "en": "Sets given by families: the empty set, singletons, pairs, unions, successors and the natural numbers, separation, and the power set",
+        "zh": "由族给出的集合：空集、单元素集、配对、并集、后继与自然数、分离与幂集",
+        "ja": "族で与えられる集合。空集合、一元集合、対、和集合、後者と自然数、分出、冪集合"
       },
       "human_reviewed": false
     },
@@ -738,7 +738,7 @@
       "id": "V.Coding",
       "title": {
         "en": "Coding inside the cumulative hierarchy",
-        "zh": "累积层级内的符号化",
+        "zh": "累积层级内的编码",
         "ja": "累積階層の内部での符号化"
       },
       "stage": {
@@ -747,9 +747,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "Coding inside the cumulative hierarchy",
-        "zh": "累积层级内的符号化",
-        "ja": "累積階層の内部での符号化"
+        "en": "Injective numerals, Kuratowski pairs and their injectivity, and the coding of syntax in the cumulative hierarchy",
+        "zh": "单射的数码、Kuratowski 有序对及其单射性，以及语法在累积层级中的编码",
+        "ja": "単射な数項、Kuratowski の順序対とその単射性、累積階層での構文の符号化"
       },
       "human_reviewed": false
     },
@@ -766,9 +766,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "Transitive sets and ordinals, their closure under the empty set, successors and unions, finite ordinals and ω",
-        "zh": "传递集与序数，序数对空集、后继与并的封闭性，有限序数与 ω",
-        "ja": "推移的集合と順序数、空集合・後者・和集合についての閉性、有限順序数と ω"
+        "en": "Transitive sets, ordinals, zero and successors, unions and bounds, finite ordinals and ω, and membership between numerals",
+        "zh": "传递集、序数、零与后继、并与上界、有限序数与 ω，以及数码之间的成员关系",
+        "ja": "推移的集合、順序数、零と後者、和集合と上界、有限順序数と ω、数項の間の帰属関係"
       },
       "human_reviewed": false
     },
@@ -785,9 +785,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "Von Neumann rank",
-        "zh": "Von Neumann 秩",
-        "ja": "von Neumann 階数"
+        "en": "The rank of a set by recursion on membership, its growth along membership, ranks as ordinals, ordinals as upper bounds of ranks, and the rank of an ordinal",
+        "zh": "沿成员关系递归定义的集合的秩、秩沿成员关系递增、秩是序数、序数作为秩的上界，以及序数的秩",
+        "ja": "帰属関係に沿った再帰による集合の階数、帰属関係に沿った階数の増大、順序数としての階数、階数の上界としての順序数、順序数の階数"
       },
       "human_reviewed": false
     },
@@ -796,7 +796,7 @@
       "title": {
         "en": "Ordinals are linearly ordered by membership",
         "zh": "序数由成员关系线性排序",
-        "ja": "順序数は所属によって線形に順序付けられる"
+        "ja": "順序数は帰属関係によって線形に順序付けられる"
       },
       "stage": {
         "en": "The ambient hierarchy",
@@ -804,9 +804,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "Ordinals are linearly ordered by membership",
-        "zh": "序数由成员关系线性排序",
-        "ja": "順序数は所属によって線形に順序付けられる"
+        "en": "Inclusion between ordinals and its failure, and trichotomy for ordinals in the strong form",
+        "zh": "序数之间的包含及其不成立，以及强形式下序数的三分律",
+        "ja": "順序数の間の包含とその不成立、強い形での順序数の三分律"
       },
       "human_reviewed": false
     },
@@ -823,9 +823,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "The stable structure of the hierarchy, the description principle and least ordinals",
-        "zh": "累积层级的稳定结构、描述原理与最小序数",
-        "ja": "累積階層の安定な構造、記述原理と最小の順序数"
+        "en": "Stable identity, the stable structure, the description principle, its place between two resizing principles, and least ordinals",
+        "zh": "稳定的相等、稳定结构、描述原理、它在两条降级原理之间的位置，以及最小序数",
+        "ja": "安定な相等、安定な構造、記述原理、二つのリサイズ原理の間でのその位置、最小の順序数"
       },
       "human_reviewed": false
     },
@@ -842,9 +842,9 @@
         "ja": "周囲の累積階層"
       },
       "description": {
-        "en": "The cumulative hierarchy models ZF",
-        "zh": "累积层级是 ZF 的模型",
-        "ja": "累積階層は ZF のモデル"
+        "en": "The cumulative hierarchy as a weak model of ZF, separation and Δ₀ agreement of the two readings, small types of members, and the lift to a model of ZF with the assumption each axiom consumes",
+        "zh": "累积层级作为 ZF 的弱模型、分离与两种读法在 Δ₀ 公式上的一致、小的元素类型，以及提升为 ZF 的模型及每条公理所消耗的假设",
+        "ja": "ZF の弱いモデルとしての累積階層、分出と Δ₀ 論理式での二つの読み方の一致、小さな要素の型、ZF のモデルへの持ち上げと各公理が消費する仮定"
       },
       "human_reviewed": false
     },
