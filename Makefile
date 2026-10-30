@@ -349,7 +349,7 @@ site-backend:
 	$(SITE_CACHE) --backend-only
 
 serve:
-	$(PY) -m http.server $(PORT) --directory $(SITE_OUT)
+	$(PY) -m http.server $(PORT) --bind 127.0.0.1 --directory $(SITE_OUT)
 
 deploy: site
 	npx wrangler pages deploy $(SITE_OUT) --project-name=$(CF_PROJECT)
