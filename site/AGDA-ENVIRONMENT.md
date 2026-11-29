@@ -14,7 +14,9 @@ the mathematics and the choices with which those mechanisms are invoked.
 | Deployment and cache policy | `.github/workflows/ci.yml` |
 
 After initializing the submodule, install Python 3.11+, GHC/Cabal, `make`, `patch`
-and a native C toolchain, then run:
+and a native C toolchain. Agda 2.8.0 needs a GHC below 9.14. When `ghc` on `PATH`
+is newer, select a supported compiler for the build with
+`OUTCROP_AGDA_GHC=/path/to/ghc`. Then run:
 
 ```sh
 make bootstrap

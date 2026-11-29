@@ -47,7 +47,7 @@ jobs:
         with:
           path: |
             _build/outcrop-agda
-          key: outcrop-agda-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/resources/**', 'outcrop/src/outcrop/adapters/agda/build.py', 'outcrop/src/outcrop/adapters/agda/archive.py') }}
+          key: outcrop-agda-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/resources/**', 'outcrop/src/outcrop/adapters/agda/build.py') }}
 
       - name: Cache cubical dependency
         if: steps.scope.outputs.full == 'true'
@@ -178,7 +178,7 @@ jobs:
         with:
           path: |
             _build/outcrop-agda
-          key: outcrop-agda-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/resources/**', 'outcrop/src/outcrop/adapters/agda/build.py', 'outcrop/src/outcrop/adapters/agda/archive.py') }}
+          key: outcrop-agda-${{ runner.os }}-${{ hashFiles('outcrop/src/outcrop/adapters/agda/resources/**', 'outcrop/src/outcrop/adapters/agda/build.py') }}
           fail-on-cache-miss: true
 
       - name: Restore cubical dependency

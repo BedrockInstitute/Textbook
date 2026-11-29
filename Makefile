@@ -118,13 +118,19 @@ endif
 
 outcrop-agda: $(OUTCROP_AGDA)
 
+# The builder's identity covers exactly these inputs. The checksummed archive
+# extractor is not one of them, so its changes reach only the library lock.
 OUTCROP_AGDA_INPUTS := outcrop/src/outcrop/adapters/agda/build.py \
-	outcrop/src/outcrop/adapters/agda/archive.py \
 	$(shell find outcrop/src/outcrop/adapters/agda/resources -type f \
 	\( -name '*.py' -o -name '*.json' -o -name '*.patch' -o -name '*.hs' \))
 
+# Empty selects ghc on PATH. Set a supported host compiler when PATH has a newer
+# release, for example OUTCROP_AGDA_GHC=/opt/homebrew/opt/ghc@9.12/bin/ghc.
+OUTCROP_AGDA_GHC ?=
+
 $(OUTCROP_AGDA): $(OUTCROP_AGDA_INPUTS)
-	$(PY) -m outcrop agda-build --build-dir _build/outcrop-agda
+	$(PY) -m outcrop agda-build --build-dir _build/outcrop-agda \
+		$(if $(OUTCROP_AGDA_GHC),--with-compiler=$(OUTCROP_AGDA_GHC))
 
 # Keep pure-check interfaces in an isolated project root. A pure check therefore
 # cannot make a later HTML traversal skip the elaboration events needed by the
