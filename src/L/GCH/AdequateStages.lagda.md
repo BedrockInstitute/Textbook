@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and excluded middle for propositions at level `ℓ-suc ℓ`. The adequate indices and their corresponding stages constructed below depend on this single classical hypothesis.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设层级 `ℓ-suc ℓ` 上命题的排中律。下文构造的充分指标及其对应的层都依赖这一个经典假设。
+固定宇宙等级 `ℓ`，并假设等级 `ℓ-suc ℓ` 上命题的排中律。下文构造的充分指标及其对应的层都依赖这一个经典假设。
 <!--ja-->
 宇宙レベル `ℓ` と、レベル `ℓ-suc ℓ` の命題に対する排中律を固定する。以下で構成する十分な添字と、それらに対応する段階は、この一つの古典的仮定に依存する。
 <!--/-->
@@ -771,7 +771,7 @@ module Union (ch : ℕ → V ℓ) (och : (n : ℕ) → IsOrd (ch n)) where
 <!--en-->
 The cumulative-hierarchy union expects a small index type at the ambient universe level. Replacing `ℕ` by `Lift ℕ` changes only its universe placement: `F (lift n)` is still the ordinal `ch n`.
 <!--zh-->
-累积层级中的并要求索引小类型位于外围宇宙层级。用 `Lift ℕ` 代替 `ℕ` 只改变其宇宙位置：`F (lift n)` 仍是序数 `ch n`。
+累积层级中的并要求索引小类型位于外围宇宙等级。用 `Lift ℕ` 代替 `ℕ` 只改变其宇宙位置：`F (lift n)` 仍是序数 `ch n`。
 <!--ja-->
 累積階層の合併は、周囲の宇宙レベルにある小さな添字型を要求する。`ℕ` を `Lift ℕ` に替えても変わるのは宇宙での位置だけで、`F (lift n)` は依然として順序数 `ch n` である。
 <!--/-->

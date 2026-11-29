@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fixing `lem : LEM (ℓ-suc ℓ)` at the module boundary makes that dependence uniform. In particular, every construction below inherits the same level-indexed assumption rather than silently appealing to excluded middle at an unrestricted size.
 <!--zh-->
-在模块边界固定 `lem : LEM (ℓ-suc ℓ)`，使这项依赖始终一致。特别地，下文所有构造都继承同一个带层级索引的假设，而不会暗中诉诸任意大小上的排中律。
+在模块边界固定 `lem : LEM (ℓ-suc ℓ)`，使这项依赖始终一致。特别地，下文所有构造都继承同一个带等级索引的假设，而不会暗中诉诸任意大小上的排中律。
 <!--ja-->
 モジュールの境界で `lem : LEM (ℓ-suc ℓ)` を固定することで、この依存は一貫したものになる。したがって以下の構成はすべて、同じレベルつきの仮定を受け継ぎ、任意の大きさでの排中律を暗黙に用いることはない。
 <!--/-->
@@ -61,7 +61,7 @@ At a constructible ordinal index `α`, the preceding construction already gives 
 <!--en-->
 The single classical assumption is excluded middle at the universe level used throughout the construction. It is already needed by the stage orders and supplies the replacement and separation principles used later; the local arguments about truncation, transport, and extensional uniqueness add no second classical hypothesis.
 <!--zh-->
-全章唯一的经典假设，是构造所处宇宙层级上的排中律。先前的层序已经需要它，后文使用的替换与分离也由它供给；关于截断、搬运与外延唯一性的局部论证不再加入第二项经典假设。
+全章唯一的经典假设，是构造所处宇宙等级上的排中律。先前的层序已经需要它，后文使用的替换与分离也由它供给；关于截断、搬运与外延唯一性的局部论证不再加入第二项经典假设。
 <!--ja-->
 この章で用いる古典的仮定は、構成が置かれる宇宙レベルでの排中律だけである。先に得た段階順序がすでにこれを必要とし、後で用いる置換と分出もこれから得られる。切り詰め、輸送、外延的な一意性についての局所的な議論が、別の古典的仮定を加えることはない。
 <!--/-->

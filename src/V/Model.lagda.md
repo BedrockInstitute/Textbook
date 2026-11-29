@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The universe accounting is exact and should be read once. The carrier of the model is the hierarchy `S` at level `ℓ`, itself an inhabitant of `Type (ℓ-suc ℓ)`. The truth values serving as the model's equality and membership live in `hProp (ℓ-suc ℓ)`. The assumption `ΩResizing (ℓ-suc ℓ) ℓ` supplies the two forms of size control used below: resizing at that truth level, and a small carrier into which every proposition in `hProp ℓ` can be encoded and recovered. The choice lemma consumes choice for set-valued families at level `ℓ`; the primary ZF theorem assumes `ΩResizing (ℓ-suc ℓ) ℓ`, its classical corollary assumes `LEM (ℓ-suc ℓ)`, and the ZFC theorem assumes `SetChoice (ℓ-suc ℓ)`. So no single uniform level governs every assumption; each principle is taken exactly where its statement makes sense.
 <!--zh-->
-宇宙层级的账目是精确的，值得读一遍。模型的载体是层级 `ℓ` 上的 `S`，它本身居于 `Type (ℓ-suc ℓ)`。充当模型等词与成员关系的真值住在 `hProp (ℓ-suc ℓ)`。假设 `ΩResizing (ℓ-suc ℓ) ℓ` 供给下文两种尺寸控制：该真值层上的命题换级，以及一个可以编码并恢复 `hProp ℓ` 中每个命题的小载体。选择引理消耗层级 `ℓ` 上的集合值族的选择；ZF 主定理假设 `ΩResizing (ℓ-suc ℓ) ℓ`，其经典推论假设 `LEM (ℓ-suc ℓ)`，ZFC 定理则假设 `SetChoice (ℓ-suc ℓ)`。因此没有哪一层统一层级支配所有假设；每条原理都恰在其陈述有意义之处取用。
+宇宙等级的账目是精确的，值得读一遍。模型的载体是等级 `ℓ` 上的 `S`，它本身居于 `Type (ℓ-suc ℓ)`。充当模型等词与成员关系的真值住在 `hProp (ℓ-suc ℓ)`。假设 `ΩResizing (ℓ-suc ℓ) ℓ` 供给下文两种尺寸控制：该真值等级上的命题换级，以及一个可以编码并恢复 `hProp ℓ` 中每个命题的小载体。选择引理消耗等级 `ℓ` 上的集合值族的选择；ZF 主定理假设 `ΩResizing (ℓ-suc ℓ) ℓ`，其经典推论假设 `LEM (ℓ-suc ℓ)`，ZFC 定理则假设 `SetChoice (ℓ-suc ℓ)`。因此没有哪一个统一等级支配所有假设；每条原理都恰在其陈述有意义之处取用。
 <!--ja-->
 宇宙レベルの計算は正確で、一度読んでおくべきものである。モデルの台はレベル `ℓ` の階層 `S` であり、それ自身 `Type (ℓ-suc ℓ)` の要素である。モデルの等号と所属を担う真理値は `hProp (ℓ-suc ℓ)` に住む。仮定 `ΩResizing (ℓ-suc ℓ) ℓ` は、以下で使う二つの大きさの制御、すなわちこの真理値レベルでの命題リサイズと、`hProp ℓ` の各命題を符号化して復元できる小さな台を与える。選択の補題はレベル `ℓ` の集合値族に対する選択を消費する。ZF の主定理は `ΩResizing (ℓ-suc ℓ) ℓ` を仮定し、その古典的帰結は `LEM (ℓ-suc ℓ)` を、ZFC の定理は `SetChoice (ℓ-suc ℓ)` を仮定する。したがってすべての仮定を支配する単一の一律のレベルはなく、各原理はその主張が意味を持つちょうどその場所で取られる。
 <!--/-->
@@ -44,7 +44,7 @@ open import V.Smallness {ℓ} using ( separateFromSmall )
 This chapter realizes each axiom of ZF inside the cumulative hierarchy at one fixed universe level `ℓ`. For each axiom asserting the existence of a set, the task is to exhibit that set together with a proof that its membership relation is, as a path of truth values, exactly the required description. The assumptions involved are worth separating at the outset. The stock constructions, namely the empty set, pairing, and union, cost nothing beyond the hierarchy's own set former, and the same is true of replacement, which is read directly off the membership rule of that former. Full separation needs propositional resizing, so that each satisfaction proposition gets a representative one universe down. Power set needs Ω-resizing for propositions, `ΩResizing`{.Agda}. `ΩResizing`{.Agda} presents the higher proposition universe by a low-level type and implies resizing, and the assembled ZF theorem `V⊨ZF`{.Agda} assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}. The classical convenience theorem `V⊨ZF-fromLEM`{.Agda} derives that package from `LEM (ℓ-suc ℓ)`{.Agda}. For its ZFC part, the theorem `V⊨ZFC`{.Agda} separately assumes choice for set-valued families at `ℓ-suc ℓ`{.Agda}; by Diaconescu's theorem it implies the excluded middle used to obtain the ZF resizing input, and, lowered one universe, it supplies the choice-set axiom. The chapter builds up to these theorems by converting, one axiom at a time, the constructions the hierarchy already provides into the exact shape the axioms demand.
 <!--zh-->
 
-本章在固定的一个宇宙层级 `ℓ` 上，于累积层级内部逐条实现 ZF 的公理。对于要求集合存在的公理，任务是构造这样的集合，并证明其成员关系作为真值的路径恰是该公理所要求的描述。所涉假设值得先分开陈述。层级中已有的构造，即空集、配对与并，只花层级自身集合构造子的代价；替换同样如此，它直接从该构造子的元素规则读出。全分离需要命题换级，使每个满足命题获得低一层宇宙的代表。幂集需要一个命题的命题宇宙换级，即 `ΩResizing`{.Agda}。`ΩResizing`{.Agda} 用低层类型呈现高层命题宇宙，并蕴含命题换级；装配出的 ZF 定理 `V⊨ZF`{.Agda} 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}。经典便利推论 `V⊨ZF-fromLEM`{.Agda} 则从 `LEM (ℓ-suc ℓ)`{.Agda} 导出该换级包。ZFC 部分另以 `ℓ-suc ℓ`{.Agda} 层的集合值族的选择为假设；由 Diaconescu 定理，它蕴含用于得到 ZF 换级输入的排中律，而降低一层宇宙后又供给选择集公理。本章的工作就是把层级已有的构造逐一转换成公理所要求的精确形状，直至得出这些定理。
+本章在固定的一个宇宙等级 `ℓ` 上，于累积层级内部逐条实现 ZF 的公理。对于要求集合存在的公理，任务是构造这样的集合，并证明其成员关系作为真值的路径恰是该公理所要求的描述。所涉假设值得先分开陈述。层级中已有的构造，即空集、配对与并，只花层级自身集合构造子的代价；替换同样如此，它直接从该构造子的元素规则读出。全分离需要命题换级，使每个满足命题获得低一级宇宙的代表。幂集需要一个命题的命题宇宙换级，即 `ΩResizing`{.Agda}。`ΩResizing`{.Agda} 用低等级类型呈现高等级命题宇宙，并蕴含命题换级；装配出的 ZF 定理 `V⊨ZF`{.Agda} 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda}。经典便利推论 `V⊨ZF-fromLEM`{.Agda} 则从 `LEM (ℓ-suc ℓ)`{.Agda} 导出该换级包。ZFC 部分另以等级 `ℓ-suc ℓ`{.Agda} 的集合值族的选择为假设；由 Diaconescu 定理，它蕴含用于得到 ZF 换级输入的排中律，而降低一级宇宙后又供给选择集公理。本章的工作就是把层级已有的构造逐一转换成公理所要求的精确形状，直至得出这些定理。
 <!--ja-->
 
 本章は、固定した一つの宇宙レベル `ℓ` の上で、累積階層の内側に ZF の各公理を実現する。集合の存在を要求する各公理については、その集合を構成し、所属関係が真理値のパスとして要求された記述にちょうど等しいことを証明する。関係する仮定は初めに区別しておく価値がある。基本的な構成、すなわち空集合、対、和集合は、階層自身の集合構成子の代償しか要らず、置換も同様で、その構成子の所属規則から直接読み取れる。完全な分出には命題リサイズが必要で、各充足命題に一段低い宇宙の代表を与える。冪集合には命題の命題宇宙リサイズ `ΩResizing`{.Agda} が必要である。`ΩResizing`{.Agda} は上位の命題宇宙を低いレベルの型で提示し、命題リサイズを含意する。組み立てられた ZF の定理 `V⊨ZF`{.Agda} はちょうど `ΩResizing (ℓ-suc ℓ) ℓ`{.Agda} を仮定する。古典的な便利のための帰結 `V⊨ZF-fromLEM`{.Agda} は `LEM (ℓ-suc ℓ)`{.Agda} からそのリサイズの束を導く。ZFC の部分では、定理 `V⊨ZFC`{.Agda} がレベル `ℓ-suc ℓ`{.Agda} の集合値族に対する選択を別に仮定する。ディアコネスクの定理により、これは ZF のリサイズ入力を得るための排中律を含意し、一段下げれば選択集合の公理を供給する。本章は、階層がすでに持つ構成を公理の要求する正確な形へ一公理ずつ変換し、これらの定理へ至る。
@@ -63,7 +63,7 @@ Formally, what does it mean for the hierarchy to satisfy an axiom? The first-ord
 <!--en-->
 The hierarchy contributes the structure `𝒮ᵥ`{.Agda}: its equality is the path type of the higher inductive type `V ℓ`{.Agda}, and its membership is the hierarchy's native `∈`. Extensionality and regularity for this structure were proved in the chapter on the hierarchy itself and are quoted here rather than reproved. One further tool is carried over from the smallness chapter: the adapter that builds a set from a predicate each of whose values is small. It becomes full separation as soon as resizing supplies the smallness. Throughout, a bi-implication of propositions is converted into the path between their truth values by the standard rewriting `⇔toPath`{.Agda}; almost every specification below ends with that step.
 <!--zh-->
-层级给出结构 `𝒮ᵥ`{.Agda}：其等词是高阶归纳类型 `V ℓ`{.Agda} 的路径类型，其成员关系是层级原生的 `∈`。该结构满足外延公理与正则公理，这两条已在层级一章证明，此处引用而非重证。另有一个从小性一章带来的工具：从「每个取值都小」的谓词构造集合的适配器；一旦命题换级给出低层代表，它就成为全分离。全文中，命题之间的双向蕴含经标准改写 `⇔toPath`{.Agda} 变成真值之间的路径；下文几乎每条规格都以这一步收尾。
+层级给出结构 `𝒮ᵥ`{.Agda}：其等词是高阶归纳类型 `V ℓ`{.Agda} 的路径类型，其成员关系是层级原生的 `∈`。该结构满足外延公理与正则公理，这两条已在层级一章证明，此处引用而非重证。另有一个从小性一章带来的工具：从「每个取值都小」的谓词构造集合的适配器；一旦命题换级给出低等级代表，它就成为全分离。全文中，命题之间的双向蕴含经标准改写 `⇔toPath`{.Agda} 变成真值之间的路径；下文几乎每条规格都以这一步收尾。
 <!--ja-->
 階層が提供するのは構造 `𝒮ᵥ`{.Agda} である。その等号は高次帰納型 `V ℓ`{.Agda} のパス型であり、所属は階層本来の `∈` である。この構造の外延性と正則性は階層そのものの章で証明済みで、ここでは再証明せずに引用する。さらに小ささの章から一つの道具を持ち越する。各値が小さい述語から集合を作る適合装置で、リサイズが小ささを供給しだい完全な分出になる。全体を通じて、命題の間の双条件は標準の書き換え `⇔toPath`{.Agda} で真理値の間のパスに変えられる。以下の仕様のほとんどすべてがこの一手で終わる。
 <!--/-->
@@ -224,7 +224,7 @@ Backward runs the same exchange in reverse. From a truncated witness of the inde
 <!--en-->
 The goal of this chapter is to realize each axiom of ZF inside the cumulative hierarchy, at one fixed universe level `ℓ`: the structure `𝒮ᵥ`{.Agda} has a carrier `S` with truth-valued equality and membership, and a model record demands, for each axiom, a set whose membership is path-equal to the prescribed description. The assumptions are uneven, and it pays to separate them. The stock constructions, namely the empty set, pair, union, and infinity, and the whole replacement argument need no extra assumption at all. Full separation needs propositional resizing, so that the satisfaction of each formula becomes a small proposition pointwise. Power set needs Ω-resizing derived from `ΩResizing`, whose carrier can encode and recover every proposition in `hProp ℓ`. The packaged theorems record the combined cost: `V⊨ZF` assumes exactly `ΩResizing (ℓ-suc ℓ) ℓ`, its corollary `V⊨ZF-fromLEM` assumes `LEM (ℓ-suc ℓ)`, and `V⊨ZFC` assumes exactly `SetChoice (ℓ-suc ℓ)`. This section stays on the assumption-free side. It develops the basic membership specifications for the union of a set and then for the union of an indexed family `f : X → S`. The set `⋃ (sett X f)` collects the values of the family through an intermediate set, and it is worth reading membership in that union directly as membership in some family member. Unfolding `union-spec` gives a truncated existential over members `v` of the union, and since each such `v` is itself presented by an index of the `sett`, a second truncated layer sits on top. The two lemmas below compose the layers into one, in each direction.
 <!--zh-->
-本章的目标是在累积层级内部实现 ZF 的每条公理，全程固定在同一个宇宙层级 `ℓ` 上：结构 `𝒮ᵥ`{.Agda} 带有取真值的等词与成员关系的载体 `S`，模型 record 对每条公理都要求一个集合，其成员关系按路径等于所规定的描述。各部分所需假设并不均匀，值得分开列出。层级中已有的构造，即空集、配对、并与无穷，以及整个替换论证，完全不需要额外假设。全分离需要命题换级，使每条公式的满足逐点获得索引层级中的等价代表。幂集需要由 `ΩResizing` 导出的命题宇宙换级，其小载体可以编码并恢复 `hProp ℓ` 中的每个命题。打包的定理记录合并后的代价：`V⊨ZF` 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`，其推论 `V⊨ZF-fromLEM` 假设 `LEM (ℓ-suc ℓ)`，`V⊨ZFC` 恰假设 `SetChoice (ℓ-suc ℓ)`。本节停留在无需假设的一侧，先为一个集合的并、再为索引族 `f : X → S` 的并展开基本成员关系规格。集合 `⋃ (sett X f)` 经由一个中间集合收拢族的取值，值得把属于这个并直接读作属于某个族元。展开 `union-spec` 得到对并的元素 `v` 的截断存在式，而每个这样的 `v` 又由 `sett` 的一个索引呈现，于是上面还叠着第二层截断。下面两条引理在两个方向上把各层合而为一。
+本章的目标是在累积层级内部实现 ZF 的每条公理，全程固定在同一个宇宙等级 `ℓ` 上：结构 `𝒮ᵥ`{.Agda} 带有取真值的等词与成员关系的载体 `S`，模型 record 对每条公理都要求一个集合，其成员关系按路径等于所规定的描述。各部分所需假设并不均匀，值得分开列出。层级中已有的构造，即空集、配对、并与无穷，以及整个替换论证，完全不需要额外假设。全分离需要命题换级，使每条公式的满足逐点获得索引等级中的等价代表。幂集需要由 `ΩResizing` 导出的命题宇宙换级，其小载体可以编码并恢复 `hProp ℓ` 中的每个命题。打包的定理记录合并后的代价：`V⊨ZF` 恰假设 `ΩResizing (ℓ-suc ℓ) ℓ`，其推论 `V⊨ZF-fromLEM` 假设 `LEM (ℓ-suc ℓ)`，`V⊨ZFC` 恰假设 `SetChoice (ℓ-suc ℓ)`。本节停留在无需假设的一侧，先为一个集合的并、再为索引族 `f : X → S` 的并展开基本成员关系规格。集合 `⋃ (sett X f)` 经由一个中间集合收拢族的取值，值得把属于这个并直接读作属于某个族元。展开 `union-spec` 得到对并的元素 `v` 的截断存在式，而每个这样的 `v` 又由 `sett` 的一个索引呈现，于是上面还叠着第二层截断。下面两条引理在两个方向上把各层合而为一。
 <!--ja-->
 本章の目標は、一つの固定した宇宙レベル `ℓ` の上で、累積階層の内側に ZF の各公理を実現することである。構造 `𝒮ᵥ`{.Agda} は真理値を返す等号と所属を備えた台 `S` を持ち、モデルの record は各公理について、その所属がパスとして定められた記述に等しい集合を要求する。仮定は部分によって異なるので、分けて述べる価値がある。基本的な構成、すなわち空集合、対、和、無限と、置換の議論全体には、追加の仮定はまったく要らない。完全な分出には命題リサイズが必要で、各論理式の充足が点ごとに小さな命題になる。冪集合には `ΩResizing` から導かれる命題宇宙リサイズが必要で、その小さな台は `hProp ℓ` の各命題を符号化して復元できる。まとめられた定理は合算のコストを記録する。`V⊨ZF` はちょうど `ΩResizing (ℓ-suc ℓ) ℓ` を仮定し、その帰結 `V⊨ZF-fromLEM` は `LEM (ℓ-suc ℓ)` を仮定し、`V⊨ZFC` はちょうど `SetChoice (ℓ-suc ℓ)` を仮定する。この節は仮定の不要な側にとどまり、まず一つの集合の和、次に添字付きの族 `f : X → S` の和について、基本的な所属の仕様を展開する。集合 `⋃ (sett X f)` は中間の集合を通して族の値を集めるが、この和への所属をある族の元への所属として直接読めることは有益である。`union-spec` を展開すると和の元 `v` にわたる切り詰められた存在式が得られ、そのような `v` はそれぞれ `sett` の添字で呈示されるため、その上に第二の切り詰めの層が乗る。以下の二つの補題は、各方向でこの層を一つへまとめる。
 <!--/-->
@@ -656,11 +656,11 @@ The power set is the one construction the library's own header disclaims, and Ω
 <!--zh-->
 ## 其余公理所需的假设
 
-还剩两个字段，全分离与幂集，它们提出的是两个不同的宇宙大小问题。全分离要把任意的满足命题 `(y ∷ []) ⊨ φ` (住在 `Type (ℓ-suc ℓ)`) 变小，而没有 Δ₀ 见证可以徒手完成；所需的命题换级逐点为每个这样的命题给出小代表，从而使小性适配器 `separateFromSmall` 得以应用。幂集提出的是另一类问题：`a` 的候选子集是以 `⟪ a ⟫` 为索引的成员关系命题族，要从它造出集合，每条命题必须编码进一个固定的小类型。`ΩResizing` 恰好给出可从中提取这些编码、解码及所需往返律的低层类型。后面的装配只以命题宇宙换级为参数，经典情形经 `LEM→ΩResizing` 得到它。
+还剩两个字段，全分离与幂集，它们提出的是两个不同的宇宙大小问题。全分离要把任意的满足命题 `(y ∷ []) ⊨ φ` (住在 `Type (ℓ-suc ℓ)`) 变小，而没有 Δ₀ 见证可以徒手完成；所需的命题换级逐点为每个这样的命题给出小代表，从而使小性适配器 `separateFromSmall` 得以应用。幂集提出的是另一类问题：`a` 的候选子集是以 `⟪ a ⟫` 为索引的成员关系命题族，要从它造出集合，每条命题必须编码进一个固定的小类型。`ΩResizing` 恰好给出可从中提取这些编码、解码及所需往返律的低等级类型。后面的装配只以命题宇宙换级为参数，经典情形经 `LEM→ΩResizing` 得到它。
 
 ## 幂集
 
-幂集是库文件头明确声明不提供的那一件构造，而命题宇宙换级正是构造它的材料。`a` 的候选子集由进入低层类型 `Ω` 的特征函数 `⟪ a ⟫ → Ω` 描述；解码每个值 `χ m` 便得到索引 `m` 上的命题，凡该命题成立的索引所呈现的元素由 `sett` 收集成集合。证明建立两个收纳：函数选中的都落在给定子集内，子集的每个元素都被选中；第二个方向使用命题上「先编码再解码」的往返，再由外延性收尾。
+幂集是库文件头明确声明不提供的那一件构造，而命题宇宙换级正是构造它的材料。`a` 的候选子集由进入低等级类型 `Ω` 的特征函数 `⟪ a ⟫ → Ω` 描述；解码每个值 `χ m` 便得到索引 `m` 上的命题，凡该命题成立的索引所呈现的元素由 `sett` 收集成集合。证明建立两个收纳：函数选中的都落在给定子集内，子集的每个元素都被选中；第二个方向使用命题上「先编码再解码」的往返，再由外延性收尾。
 <!--ja-->
 ## 残る公理に必要な仮定
 
@@ -674,7 +674,7 @@ The power set is the one construction the library's own header disclaims, and Ω
 <!--en-->
 The power-set construction now extracts what it needs directly from `ωr`{.Agda}. Write `Ω` for its low-level type and `e` for the [type equivalence]{.term-ref #type-equivalence} from the higher proposition universe to `Ω`. The forward map of `e` encodes higher propositions as elements of `Ω`.
 <!--zh-->
-幂集构造现在直接从 `ωr`{.Agda} 中提取所需数据。记它给出的低层类型为 `Ω`，记从高层命题宇宙到 `Ω` 的[类型等价]{.term-ref #type-equivalence}为 `e`。`e` 的正向映射把高层命题编码为 `Ω` 的元素。
+幂集构造现在直接从 `ωr`{.Agda} 中提取所需数据。记它给出的低等级类型为 `Ω`，记从高等级命题宇宙到 `Ω` 的[类型等价]{.term-ref #type-equivalence}为 `e`。`e` 的正向映射把高等级命题编码为 `Ω` 的元素。
 <!--ja-->
 冪集合の構成は、必要なデータを `ωr`{.Agda} から直接取り出す。それが与える低いレベルの型を `Ω`、上位の命題宇宙から `Ω` への[型同値]{.term-ref #type-equivalence}を `e` と書く。`e` の順写像は上位の命題を `Ω` の要素へ符号化する。
 <!--/-->
@@ -696,7 +696,7 @@ module Power (ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 <!--en-->
 The second component of `ωr` is the equivalence `e`. Its forward map `code` sends each higher proposition to its representative in `Ω`; its inverse will let us recover the proposition's information from that representative.
 <!--zh-->
-`ωr` 的第二分量就是等价 `e`。它的正向映射 `code` 把每个高层命题送到 `Ω` 中的代表；逆向映射则让我们能从代表恢复该命题的信息。
+`ωr` 的第二分量就是等价 `e`。它的正向映射 `code` 把每个高等级命题送到 `Ω` 中的代表；逆向映射则让我们能从代表恢复该命题的信息。
 <!--ja-->
 `ωr` の第二成分が同値 `e` である。その順写像 `code` は上位の各命題を `Ω` の代表へ送り、逆写像によってその代表から命題の情報を復元できる。
 <!--/-->
@@ -712,7 +712,7 @@ The second component of `ωr` is the equivalence `e`. Its forward map `code` sen
 <!--en-->
 A proposition at level `ℓ` is first lifted into the higher proposition universe and then encoded. Truth is encoded in the same way and serves as the reference value.
 <!--zh-->
-先把 `ℓ` 层的命题抬升到高层命题宇宙，再对它编码。真命题也以同样方式编码，并作为参照值。
+先把等级 `ℓ` 的命题抬升到高等级命题宇宙，再对它编码。真命题也以同样方式编码，并作为参照值。
 <!--ja-->
 レベル `ℓ` の命題をまず上位の命題宇宙へ持ち上げ、それから符号化する。真の命題も同じように符号化し、基準値とする。
 <!--/-->
@@ -884,7 +884,7 @@ The path `q` is obtained by applying `identityPrinciple` to the equal-members da
 <!--en-->
 The specification `power-spec` composes two equalities of truth values. The first is the equivalence just proved: membership in `𝒫V a` equals the ambient inclusion `x ⊆ a`, which quantifies over actual members and is not truncated. The second converts the ambient inclusion into the structure's own subset relation `x ⊆ˢ a`, stated through the structure's membership `∈ˢ`: given a function sending each ordinary member of `x` to an ordinary member of `a`, the two directions of `∈∈ₛ` exchange the membership notations pointwise in both directions. The composite is the power-set field's data: a set `𝒫V a` whose membership, as a truth value, is exactly the subset relation the record states. Note where each smallness input entered: separation consumed `resizing` pointwise, while the power set was built from the low-level type extracted from `ΩResizing`.
 <!--zh-->
-规格 `power-spec` 复合两个真值等式。第一个是刚证的主等价：属于 `𝒫V a` 等于环境意义下的包含 `x ⊆ a`，后者量化于实际元素之上，不加截断。第二个把环境包含转换成结构自己的子集关系 `x ⊆ˢ a`，它经由结构的成员关系 `∈ˢ` 陈述：给定把 `x` 的每个普通元素送到 `a` 的普通元素的函数，`∈∈ₛ` 的两个方向逐点互换两种成员关系记号。复合所得正是幂集字段收到的数据：集合 `𝒫V a` 的成员关系作为真值恰是 record 所述的子集关系。也请注意各种大小控制进入之处：分离逐点消耗 `resizing`，而幂集直接使用 `ΩResizing` 给出的低层呈现。
+规格 `power-spec` 复合两个真值等式。第一个是刚证的主等价：属于 `𝒫V a` 等于环境意义下的包含 `x ⊆ a`，后者量化于实际元素之上，不加截断。第二个把环境包含转换成结构自己的子集关系 `x ⊆ˢ a`，它经由结构的成员关系 `∈ˢ` 陈述：给定把 `x` 的每个普通元素送到 `a` 的普通元素的函数，`∈∈ₛ` 的两个方向逐点互换两种成员关系记号。复合所得正是幂集字段收到的数据：集合 `𝒫V a` 的成员关系作为真值恰是 record 所述的子集关系。也请注意各种大小控制进入之处：分离逐点消耗 `resizing`，而幂集直接使用 `ΩResizing` 给出的低等级呈现。
 <!--ja-->
 仕様 `power-spec` は二つの真理値の等式を合成する。一つ目は今示した本質的な同値、すなわち `𝒫V a` への所属と、実際の元の上で量化され切り詰められていない包含 `x ⊆ a` との一致である。二つ目は、その包含を構造自身の部分集合の関係 `x ⊆ˢ a`、つまり構造の所属 `∈ˢ` を通して述べた形へ変換する。`x` の各通常の元を `a` の通常の元へ送る関数が与えられれば、`∈∈ₛ` の両方向が二つの所属の記法を各点で取り替える。その合成こそ、冪集合のフィールドが受け取るデータである。集合 `𝒫V a` の所属が、真理値として、record の述べる部分集合の関係にちょうど等しいということである。それぞれの小ささの入力が入った場所にも注意してほしい。分出は点ごとに `resizing` を消費し、冪集合は `ΩResizing` から取り出した低いレベルの型だけで組み立てられた。
 <!--/-->
@@ -916,7 +916,7 @@ Every field of the model record now has its witness, and this section assembles 
 <!--en-->
 The assembly takes `ΩResizing (ℓ-suc ℓ) ℓ` as its single parameter. The power-set construction uses its low-level type and equivalence directly, while separation uses the propositional resizing derived by `ΩResizing→Resizing`. Full separation is stated directly: given a set `a` and a formula `φ` with one free-variable slot, produce a set `s` such that, for every `y`, the truth value `y ∈ˢ s` is the path equal to the conjunction of `y ∈ˢ a` and the satisfaction of `φ` at the one-point environment `y ∷ []`. This is precisely the shape of the separation specification the model record demands.
 <!--zh-->
-组装以 `ΩResizing (ℓ-suc ℓ) ℓ` 为单一参数。幂集构造直接使用其中的低层类型与类型等价；分离则使用 `ΩResizing→Resizing` 从中导出的命题换级。全分离直接陈述：给定集合 `a` 与带一个自由变元槽的公式 `φ`，给出集合 `s`，使得对每个 `y`，真值 `y ∈ˢ s` 按路径等于「`y ∈ˢ a`」与「`φ` 在单元环境 `y ∷ []` 下满足」的合取。这正是模型 record 所要求分离规格的形状。
+组装以 `ΩResizing (ℓ-suc ℓ) ℓ` 为单一参数。幂集构造直接使用其中的低等级类型与类型等价；分离则使用 `ΩResizing→Resizing` 从中导出的命题换级。全分离直接陈述：给定集合 `a` 与带一个自由变元槽的公式 `φ`，给出集合 `s`，使得对每个 `y`，真值 `y ∈ˢ s` 按路径等于「`y ∈ˢ a`」与「`φ` 在单元环境 `y ∷ []` 下满足」的合取。这正是模型 record 所要求分离规格的形状。
 <!--ja-->
 組み立ては `ΩResizing (ℓ-suc ℓ) ℓ` を単一のパラメータとして受け取る。冪集合の構成はその低いレベルの型と型同値を直接使い、分出は `ΩResizing→Resizing` から導かれる命題リサイズを使う。完全な分出は直接に述べられる。集合 `a` と自由変数の枠を一つ持つ論理式 `φ` が与えられたとき、各 `y` について真理値 `y ∈ˢ s` が「`y ∈ˢ a`」と「一点環境 `y ∷ []` での `φ` の充足」の連言にパスとして等しい集合 `s` を作る。これはモデルの record が要求する分出の仕様の形そのものである。
 <!--/-->
@@ -943,7 +943,7 @@ module VModel (ωr : ΩResizing (ℓ-suc ℓ) ℓ) where
 <!--en-->
 Separation is one application of the adapter from the smallness chapter. `separateFromSmall` takes a predicate `P : S → hProp (ℓ-suc ℓ)` on `a`, a smallness witness for each value, and returns a set `s` with the path specification `y ∈ˢ s ≡ (y ∈ˢ a) ⊓ P y`. Here the predicate is `λ y → (y ∷ []) ⊨ φ`, the satisfaction of `φ` at each one-point environment, and its smallness at each point is `resizing` applied there. No hypothesis on the shape of `φ` is needed: resizing assigns a small representative to every satisfaction proposition, whatever formula produces it. With `separateFull` in hand, `VModel.V⊨ZF` assembles the already proved witnesses into `isZFModel`; the public theorem below supplies the Ω-resizing assumption to this assembly.
 <!--zh-->
-分离是小性一章中适配器的一次应用。`separateFromSmall` 取 `a` 上的谓词 `P : S → hProp (ℓ-suc ℓ)` 与每个取值的 `hasSize` 见证，返回带路径规格 `y ∈ˢ s ≡ (y ∈ˢ a) ⊓ P y` 的集合 `s`。这里的谓词是 `λ y → (y ∷ []) ⊨ φ`，即 `φ` 在每个单元环境下的满足；其在各点的 `hasSize` 见证就是在该点应用的 `resizing`。对 `φ` 的形状无需任何前提：无论公式是什么，降层都为每个满足命题指派一个小代表。有了 `separateFull`，`VModel.V⊨ZF` 便把已证见证组装为 `isZFModel`；下面的公开定理向这项组装提供命题宇宙换级假设。
+分离是小性一章中适配器的一次应用。`separateFromSmall` 取 `a` 上的谓词 `P : S → hProp (ℓ-suc ℓ)` 与每个取值的 `hasSize` 见证，返回带路径规格 `y ∈ˢ s ≡ (y ∈ˢ a) ⊓ P y` 的集合 `s`。这里的谓词是 `λ y → (y ∷ []) ⊨ φ`，即 `φ` 在每个单元环境下的满足；其在各点的 `hasSize` 见证就是在该点应用的 `resizing`。对 `φ` 的形状无需任何前提：无论公式是什么，降级都为每个满足命题指派一个小代表。有了 `separateFull`，`VModel.V⊨ZF` 便把已证见证组装为 `isZFModel`；下面的公开定理向这项组装提供命题宇宙换级假设。
 <!--ja-->
 分出は、小ささの章の適合装置の一度の適用である。`separateFromSmall` は、`a` の上の述語 `P : S → hProp (ℓ-suc ℓ)` と各値への小ささの証明を受け取り、パスの仕様 `y ∈ˢ s ≡ (y ∈ˢ a) ⊓ P y` をもつ集合 `s` を返す。ここでの述語は `λ y → (y ∷ []) ⊨ φ`、つまり各一点環境での `φ` の充足であり、各点での小ささはそこで適用される `resizing` である。`φ` の形状についての前提は一切要らない。どのような論理式から生じたものであれ、リサイズは各充足命題に小さな代表を割り当てる。`separateFull` が揃うと、`VModel.V⊨ZF` はすでに示した証拠を `isZFModel` に組み立てる。以下の公開定理はこの組み立てに命題宇宙リサイズの仮定を渡す。
 <!--/-->
@@ -1017,7 +1017,7 @@ The theorem `V⊨ZF` states that the cumulative hierarchy `V ℓ` satisfies ZF u
 <!--en-->
 The public `V⊨ZF` is the exact Ω-resizing assembly. The definition of `V⊨ZF-fromLEM` is one composition: `LEM→ΩResizing` uses excluded middle to present the higher proposition universe by the low-level type `Lift Bool`, and the resulting package is fed to `V⊨ZF`. The power-set construction uses this presentation directly, while `ΩResizing→Resizing` derives the pointwise representatives needed by separation. Thus the one successor-level classical assumption supplies both size controls, but it remains visibly a corollary rather than the primary boundary.
 <!--zh-->
-公开的 `V⊨ZF` 就是位于精确命题宇宙换级边界上的组装。`V⊨ZF-fromLEM` 的定义是一次复合：`LEM→ΩResizing` 借助排中律，以低层类型 `Lift Bool` 呈现高层命题宇宙，再把所得包交给 `V⊨ZF`。幂集构造直接使用这一呈现，`ΩResizing→Resizing` 则从中导出分离所需的逐点代表。因此，后继层上的一条经典假设同时供给两种大小控制，但它清楚地保持为推论，而非主要边界。
+公开的 `V⊨ZF` 就是位于精确命题宇宙换级边界上的组装。`V⊨ZF-fromLEM` 的定义是一次复合：`LEM→ΩResizing` 借助排中律，以低等级类型 `Lift Bool` 呈现高等级命题宇宙，再把所得包交给 `V⊨ZF`。幂集构造直接使用这一呈现，`ΩResizing→Resizing` 则从中导出分离所需的逐点代表。因此，后继等级上的一条经典假设同时供给两种大小控制，但它清楚地保持为推论，而非主要边界。
 <!--ja-->
 公開される `V⊨ZF` は、正確な命題宇宙リサイズの境界での組み立てそのものである。`V⊨ZF-fromLEM` の定義は一度の合成である。`LEM→ΩResizing` は排中律を用い、上位の命題宇宙を低いレベルの型 `Lift Bool` で提示し、得られた束を `V⊨ZF` に渡す。冪集合の構成はこの提示を直接使い、`ΩResizing→Resizing` は分出に必要な各命題の代表を導く。したがって後続レベルでの一つの古典的仮定が二つの大きさの制御をともに供給するが、それは主要な境界ではなく帰結として明示される。
 <!--/-->
@@ -1037,7 +1037,7 @@ Excluded middle does not yield choice, so the last axiom of ZFC is taken as a se
 <!--zh-->
 ## 另行假设选择公理
 
-排中律推不出选择，因此 ZFC 的最后一条公理被另立为假设，选择集公理由它证明。接口是 `SetChoice`{.Agda}：对 h-集合 `X : Type ℓ` 与取值于 h-集合的族 `B : X → Type ℓ`，若每个取值仅仅居有，则整个 `X` 上存在选择函数，以截断的形式给出。下面的引理假设该接口在层级 `ℓ` 的一个实例，连同固定层级结构 `𝒮ᵥ` 上的一个 `isZFModel`，并从中使用交 `∩` 及其规格。被施加选择的族是一个小呈现：索引类型是 `⟪ a ⟫`，它是一个 h-集合；索引 `m` 上的纤维是 `m` 所呈现的集合 `⟪ ⟪ a ⟫↪ m ⟫`。因此选择选出的是呈现索引，而非集合的元素。由被选索引经一次 `sett` 造出集合 `c`；再由两两不交前提 `disj`，经由模型的交证明 `c` 与 `a` 的每个元素的交是可缩从而唯一的点集。截断在设计上是不对称的：选择集本身仅仅是存在，而每个交都携带显式的 `isContr` 数据。最终定理把一个 `SetChoice (ℓ-suc ℓ)` 实例用两次：`SetChoice→LEM` 把它转为 `LEM (ℓ-suc ℓ)` 供 ZF 部分使用，`lowerSetChoice` 把它降到 `SetChoice ℓ` 供选择引理使用。所以 `V⊨ZFC` 单凭选择而证；排中律由选择经 Diaconescu 定理回收，而非相反。
+排中律推不出选择，因此 ZFC 的最后一条公理被另立为假设，选择集公理由它证明。接口是 `SetChoice`{.Agda}：对 h-集合 `X : Type ℓ` 与取值于 h-集合的族 `B : X → Type ℓ`，若每个取值仅仅居有，则整个 `X` 上存在选择函数，以截断的形式给出。下面的引理假设该接口在等级 `ℓ` 的一个实例，连同固定层级结构 `𝒮ᵥ` 上的一个 `isZFModel`，并从中使用交 `∩` 及其规格。被施加选择的族是一个小呈现：索引类型是 `⟪ a ⟫`，它是一个 h-集合；索引 `m` 上的纤维是 `m` 所呈现的集合 `⟪ ⟪ a ⟫↪ m ⟫`。因此选择选出的是呈现索引，而非集合的元素。由被选索引经一次 `sett` 造出集合 `c`；再由两两不交前提 `disj`，经由模型的交证明 `c` 与 `a` 的每个元素的交是可缩从而唯一的点集。截断在设计上是不对称的：选择集本身仅仅是存在，而每个交都携带显式的 `isContr` 数据。最终定理把一个 `SetChoice (ℓ-suc ℓ)` 实例用两次：`SetChoice→LEM` 把它转为 `LEM (ℓ-suc ℓ)` 供 ZF 部分使用，`lowerSetChoice` 把它降到 `SetChoice ℓ` 供选择引理使用。所以 `V⊨ZFC` 单凭选择而证；排中律由选择经 Diaconescu 定理回收，而非相反。
 <!--ja-->
 ## 選択公理を別に仮定する
 
@@ -1273,7 +1273,7 @@ The lemma of the previous section and the ZF theorem meet here. The construction
 <!--en-->
 The theorem's hypothesis is a single instance, `SetChoice (ℓ-suc ℓ)`: choice for set-valued families at the successor of the model's truth level. The conclusion `isZFCModel` packages a ZF model together with an internal choice-set witness, so the proof supplies both components. The ZF part is named `base`, since the choice-set lemma takes a ZF model as an input.
 <!--zh-->
-定理的前提是单个实例：`SetChoice (ℓ-suc ℓ)`，即模型真值层的后继上的集合值族的选择。结论 `isZFCModel` 把一个 ZF 模型与内部的选择集见证打包在一起，因此证明同时给出两个分量。ZF 部分被命名为 `base`，因为选择集引理要以 ZF 模型为输入。
+定理的前提是单个实例：`SetChoice (ℓ-suc ℓ)`，即模型真值等级的后继上的集合值族的选择。结论 `isZFCModel` 把一个 ZF 模型与内部的选择集见证打包在一起，因此证明同时给出两个分量。ZF 部分被命名为 `base`，因为选择集引理要以 ZF 模型为输入。
 <!--ja-->
 定理の仮定は一つの実例である。すなわち `SetChoice (ℓ-suc ℓ)`、モデルの真理値の水準の後続における集合値族に対する選択である。結論 `isZFCModel` は ZF モデルと内部の選択集合の証明をひとまとめにするので、証明は両方の成分を与える。ZF の部分には `base` と名前が付く。選択集合の補題が入力として ZF モデルを受け取るからである。
 <!--/-->
@@ -1289,7 +1289,7 @@ V⊨ZFC ac = record
 <!--en-->
 The single instance is used for two conclusions. `SetChoice→LEM` converts it into excluded middle at level `ℓ-suc ℓ`, and `LEM→ΩResizing` converts that into the Ω-resizing hypothesis `V⊨ZF` expects; this gives `base`. For the choice-set part, `lowerSetChoice` lowers the same instance to `SetChoice ℓ`, which is what `ChoiceLemma.choice` requires, and the lemma is applied to `base`. Thus one instance of choice at the successor level yields the ZF model through the explicit classical resizing bridge, and its one-level lowering yields the choice-set axiom.
 <!--zh-->
-单个实例被用于两个结论。`SetChoice→LEM` 把它转为层 `ℓ-suc ℓ` 的排中律，`LEM→ΩResizing` 再把它转为 `V⊨ZF` 所期望的命题宇宙换级假设，由此得到 `base`。选择集部分则由 `lowerSetChoice` 把同一实例降到 `SetChoice ℓ`，这正是 `ChoiceLemma.choice` 所需要的，引理随即应用于 `base`。于是，后继层上的一例选择经显式的经典换级桥梁给出 ZF 模型，其低一层的形式给出选择集公理。
+单个实例被用于两个结论。`SetChoice→LEM` 把它转为等级 `ℓ-suc ℓ` 的排中律，`LEM→ΩResizing` 再把它转为 `V⊨ZF` 所期望的命题宇宙换级假设，由此得到 `base`。选择集部分则由 `lowerSetChoice` 把同一实例降到 `SetChoice ℓ`，这正是 `ChoiceLemma.choice` 所需要的，引理随即应用于 `base`。于是，后继等级上的一例选择经显式的经典换级桥梁给出 ZF 模型，其低一级的形式给出选择集公理。
 <!--ja-->
 一つの実例が二つの結論に使われる。`SetChoice→LEM` はそれをレベル `ℓ-suc ℓ` の排中律へ変換し、`LEM→ΩResizing` がさらに `V⊨ZF` の要求する命題宇宙リサイズの仮定へ変換するので、`base` が得られる。選択集合の部分では、`lowerSetChoice` が同じ実例を `SetChoice ℓ` に下げる。これが `ChoiceLemma.choice` の要求するものであり、補題は `base` に適用される。こうして、後続レベルでの一つの選択の実例が明示的な古典的リサイズの橋渡しを通して ZF モデルを与え、一段下げたそれが選択集合の公理を与える。
 <!--/-->

@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and assume `LEM (ℓ-suc ℓ)`. All sets, formulas, and proposition-valued relations below live at the levels determined by this choice.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设 `LEM (ℓ-suc ℓ)`。下文的集合、公式与命题值关系都处在这一选择所确定的层级上。
+固定宇宙等级 `ℓ`，并假设 `LEM (ℓ-suc ℓ)`。下文的集合、公式与命题值关系都处在这一选择所确定的等级上。
 <!--ja-->
 宇宙レベル `ℓ` を固定し、`LEM (ℓ-suc ℓ)` を仮定する。以下の集合、論理式、命題値関係はすべて、この選択で定まるレベルに属する。
 <!--/-->

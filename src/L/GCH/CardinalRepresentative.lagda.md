@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -56,7 +56,7 @@ Counting inside `L` is expressed in terms of cardinals, while a construction oft
 <!--en-->
 Fix excluded middle at level `ℓ-suc ℓ`. It is used by the well-order search and by ordinal trichotomy. All injections in the conclusion remain internal to `L`: their graphs are constructible sets rather than external functions.
 <!--zh-->
-假设在层级 `ℓ-suc ℓ` 上成立排中律。良序搜索与序数三分法都会使用这个假设。结论中的单射全部位于 `L` 内部：它们由可构造的图见证，并非外部函数。
+假设在等级 `ℓ-suc ℓ` 上成立排中律。良序搜索与序数三分法都会使用这个假设。结论中的单射全部位于 `L` 内部：它们由可构造的图见证，并非外部函数。
 <!--ja-->
 レベル `ℓ-suc ℓ` における排中律を仮定する。この仮定は整列順序上の探索と順序数の三分法で使われる。結論の単射はすべて `L` の内部にあり、そのグラフは外部関数ではなく構成可能集合である。
 <!--/-->

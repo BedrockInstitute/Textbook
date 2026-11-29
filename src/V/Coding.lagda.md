@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The chapter is stated at a fixed universe level `ℓ`{.Agda}: the hierarchy's own structure `𝒮ᵥ`{.Agda} is the carrier that the codes will live over, and its membership relation is the one being analyzed. The eventual coding instance uses truth values in `hProp (ℓ-suc ℓ)`, one level up.
 <!--zh-->
-本章在固定的宇宙层级 `ℓ`{.Agda} 上陈述：层级的结构 `𝒮ᵥ`{.Agda} 是码所寄居的载体，其成员关系正是被分析的对象。最终的编码实例使用高一层级 `hProp (ℓ-suc ℓ)` 中的真值。
+本章在固定的宇宙等级 `ℓ`{.Agda} 上陈述：层级的结构 `𝒮ᵥ`{.Agda} 是码所寄居的载体，其成员关系正是被分析的对象。最终的编码实例使用高一级 `hProp (ℓ-suc ℓ)` 中的真值。
 <!--ja-->
 この章は固定された宇宙レベル `ℓ`{.Agda} で述べられる。階層の構造 `𝒮ᵥ`{.Agda} が符号の載る台であり、その所属関係こそ分析の対象である。最終的な符号化インスタンスは、一つ上のレベル `hProp (ℓ-suc ℓ)` の真理値を使う。
 <!--/-->
@@ -407,7 +407,7 @@ Note the level: `VCode`{.Agda} is taken at `ℓ-suc ℓ`{.Agda}, the level at wh
 
 有了两个单射字母表，FOL.Coding 的通用编码构造即可施于层级：单射的配对与单射的数码映射是它的两个参数。得到的 `VCode`{.Agda} 给层级载体上的词项与公式指派本身仍是层级集合的码。它并不把每个集合都变成码；它为被编码的语法提供取值为集合的码。
 
-注意层级：`VCode`{.Agda} 取在 `ℓ-suc ℓ`{.Agda} 上，即`ZFStructureₕ`{.Agda} `𝒮ᵥ`{.Agda} 的关系取值所在的层级。这个宇宙指标是类型论意义上的层级，不是层级的层。
+注意等级：`VCode`{.Agda} 取在 `ℓ-suc ℓ`{.Agda} 上，即`ZFStructureₕ`{.Agda} `𝒮ᵥ`{.Agda} 的关系取值所在的等级。这个宇宙指标是类型论意义上的等级，不是层级的层。
 <!--ja-->
 ## 具体化
 
@@ -419,7 +419,7 @@ Note the level: `VCode`{.Agda} is taken at `ℓ-suc ℓ`{.Agda}, the level at wh
 <!--en-->
 The instantiation passes the level `ℓ-suc ℓ`{.Agda}, the structure `𝒮ᵥ`{.Agda}, and the four pieces established above: `pr`{.Agda} with `pr-inj`, and the numeral map `#_`{.Agda} with `#-inj′`. No classical axiom, resizing, or choice hypothesis enters; the instance rests on the classification specifications and the two injectivity proofs alone.
 <!--zh-->
-实例化传入层级 `ℓ-suc ℓ`{.Agda}、结构 `𝒮ᵥ`{.Agda}，以及上文确立的四份数据：`pr`{.Agda} 与 `pr-inj`，数码映射 `#_`{.Agda} 与 `#-inj′`。没有任何经典公理、resizing 或选择假设进入；该实例只依赖分类规格与两条单射性证明。
+实例化传入等级 `ℓ-suc ℓ`{.Agda}、结构 `𝒮ᵥ`{.Agda}，以及上文确立的四份数据：`pr`{.Agda} 与 `pr-inj`，数码映射 `#_`{.Agda} 与 `#-inj′`。没有任何经典公理、resizing 或选择假设进入；该实例只依赖分类规格与两条单射性证明。
 <!--ja-->
 インスタンス化では、レベル `ℓ-suc ℓ`{.Agda}、構造 `𝒮ᵥ`{.Agda}、そして上で確立した 4 つのデータ、すなわち `pr-inj` を伴う `pr`{.Agda} と、`#-inj′` を伴う数項写像 `#_`{.Agda} を渡す。古典的公理・リサイズ・選択の仮定は一切使われず、このインスタンスは分類仕様と 2 つの単射性証明だけに依存する。
 <!--/-->
@@ -435,7 +435,7 @@ The two injective operations the generic coding needs were already available in 
 <!--zh-->
 ## 小结
 
-通用编码所需的两个单射操作原本就在层级之中。数码单射：`#-inj`{.Agda} 由单调性与成员关系的无自环性、在自然数三歧性之下得出。Kuratowski 对单射：`pr-inj`{.Agda} 经单点集与无序对的分类规格还原两个分量。于是实例 `VCode`{.Agda} 在层级 `ℓ-suc ℓ`{.Agda} 上、且不带任何经典假设地供给了 FOL.Coding 的构造。层级集合上的词项与公式如今拥有本身是 `V`{.Agda} 中集合的码，`Codes`{.Agda} 关系可用于对它们推理。
+通用编码所需的两个单射操作原本就在层级之中。数码单射：`#-inj`{.Agda} 由单调性与成员关系的无自环性、在自然数三歧性之下得出。Kuratowski 对单射：`pr-inj`{.Agda} 经单点集与无序对的分类规格还原两个分量。于是实例 `VCode`{.Agda} 在等级 `ℓ-suc ℓ`{.Agda} 上、且不带任何经典假设地供给了 FOL.Coding 的构造。层级集合上的词项与公式如今拥有本身是 `V`{.Agda} 中集合的码，`Codes`{.Agda} 关系可用于对它们推理。
 <!--ja-->
 ## まとめ
 

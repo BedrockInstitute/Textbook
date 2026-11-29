@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The chapter works inside a fixed universe level ℓ, and everything that follows speaks about sets, membership, and stages of L at that level. We assume excluded middle at level ℓ-suc ℓ. Its sole mathematical use is ordinal trichotomy: for two ordinals, one of membership in either direction or equality is returned. Every later conclusion inherits this classicality through the two comparison lemmas built in the next section.
 <!--zh-->
-本章在一个固定的宇宙层级 ℓ 内工作，以下关于集合、成员关系与 `L`{.Agda} 的层的全部论述都在这一层级上。我们假设层级 ℓ-suc ℓ 上的排中律。它在数学上的唯一用途是序数三歧：对两个序数，返回两个方向的成员关系之一或相等这一情形。后文的所有结论都经下一节建立的两次比较引理继承这种经典性。
+本章在一个固定的宇宙等级 ℓ 内工作，以下关于集合、成员关系与 `L`{.Agda} 的层的全部论述都在这一等级上。我们假设等级 ℓ-suc ℓ 上的排中律。它在数学上的唯一用途是序数三歧：对两个序数，返回两个方向的成员关系之一或相等这一情形。后文的所有结论都经下一节建立的两次比较引理继承这种经典性。
 <!--ja-->
 本章は固定された宇宙レベル ℓ の内部で働き、集合・所属・L の段階に関するすべての議論はこのレベルで行われる。レベル ℓ-suc ℓ における排中律を仮定する。その数学的な用途は順序数の三分法だけである。二つの順序数に対し、いずれかの向きの所属または等号という場合を一つ返す。以降の結論はすべて、次節で組み立てる二つの比較補題を通じてこの古典性を受け継ぐ。
 <!--/-->

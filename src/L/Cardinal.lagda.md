@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The universe level and this instance of excluded middle are therefore displayed as parameters of the whole chapter. Every construction below is relative to the same `lem`; no additional axiom is introduced along the way. The goal here is to prepare the precise notions and bounded order needed for later cardinal arguments, rather than to assert the existence of a cardinal representative or a successor cardinal already.
 <!--zh-->
-因此，宇宙层级和这份排中律实例都明列为整章的参数。下面每项构造都相对于同一个 `lem`，途中不再加入其他公理。本章的目标是为后续基数论证准备精确的概念与有界次序，而不是已经断言基数代表或后继基数的存在。
+因此，宇宙等级和这份排中律实例都明列为整章的参数。下面每项构造都相对于同一个 `lem`，途中不再加入其他公理。本章的目标是为后续基数论证准备精确的概念与有界次序，而不是已经断言基数代表或后继基数的存在。
 <!--ja-->
 そこで、宇宙レベルとこの排中律の実例を章全体のパラメータとして明示する。以下の構成はすべて同じ `lem` に相対しており、途中で別の公理を加えることはない。ここでの目的は、後の基数論に必要な正確な概念と有界な順序を準備することである。基数代表や後続基数の存在を、この時点で主張するわけではない。
 <!--/-->
@@ -56,7 +56,7 @@ Cardinality in `L` requires two related kinds of comparison. The host can compar
 <!--en-->
 The argument is carried out in the host language described in the prelude. Its one classical resource is excluded middle for propositions in `Type (ℓ-suc ℓ)`. This is a level-bounded assumption, not an unrestricted excluded-middle or choice principle. The definitions of injections and graph codes do not themselves select witnesses; classical reasoning becomes relevant to the ordinal well-order and to the least-element arguments that use it later.
 <!--zh-->
-论证在基础词汇章所介绍的宿主语言中进行。它唯一的经典资源，是对 `Type (ℓ-suc ℓ)` 中命题的排中律。这是一条受宇宙层级限制的假设，并非不受限制的排中律或选择原理。单射与图码的定义本身并不选取见证；经典推理在构造序数良序，以及后文利用该良序寻找最小元时才发挥作用。
+论证在基础词汇章所介绍的宿主语言中进行。它唯一的经典资源，是对 `Type (ℓ-suc ℓ)` 中命题的排中律。这是一条受宇宙等级限制的假设，并非不受限制的排中律或选择原理。单射与图码的定义本身并不选取见证；经典推理在构造序数良序，以及后文利用该良序寻找最小元时才发挥作用。
 <!--ja-->
 議論は基礎語彙の章で説明したホスト言語の中で行う。用いる古典的な原理は、`Type (ℓ-suc ℓ)` にある命題に対する排中律だけである。これは宇宙レベルで制限された仮定であり、無制限の排中律や選択原理ではない。単射やグラフの符号の定義自体は証人を選ばない。古典的な推論が働くのは、順序数の整列順序を構成するときと、後でその順序から最小元を得るときである。
 <!--/-->

@@ -74,7 +74,7 @@ that selects witnesses from an arbitrary family of propositionally truncated
 existences. It is also distinct from the choice axiom later interpreted inside
 the set-theoretic model.
 <!--zh-->
-唯一的经典参数是宿主层原理 `LEM`。在指定的宇宙层级上，它对每个命题返回证明或反驳。它不是宿主层选择公理，也不给出从任意一族命题截断存在中选取见证的操作；它还不同于后文在集合论模型内部解释的选择公理。
+唯一的经典参数是宿主层原理 `LEM`。在指定的宇宙等级上，它对每个命题返回证明或反驳。它不是宿主层选择公理，也不给出从任意一族命题截断存在中选取见证的操作；它还不同于后文在集合论模型内部解释的选择公理。
 <!--ja-->
 古典的なパラメータは、ホスト側の原理 `LEM` だけである。指定された宇宙レベルで、各命題について証明か反駁のいずれかを返す。これはホスト側の選択公理ではなく、命題的切り詰めを受けた存在の任意の族から証人を選ぶ操作も与えない。また、後に集合論のモデル内で解釈される選択公理とも異なる。
 <!--/-->

@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and an instance `lem : LEM (ℓ-suc ℓ)`. Every result in the module, including the final soundness and completeness statements, is understood under precisely this hypothesis.
 <!--zh-->
-固定宇宙层级 `ℓ` 及实例 `lem : LEM (ℓ-suc ℓ)`。本模块的每项结果，包括最后的可靠性与完备性定理，都恰在这一假设下成立。
+固定宇宙等级 `ℓ` 及实例 `lem : LEM (ℓ-suc ℓ)`。本模块的每项结果，包括最后的可靠性与完备性定理，都恰在这一假设下成立。
 <!--ja-->
 宇宙レベル `ℓ` と実例 `lem : LEM (ℓ-suc ℓ)` を固定する。このモジュールのすべての結果は、最後の健全性と完全性を含め、ちょうどこの仮定のもとで成り立つ。
 <!--/-->

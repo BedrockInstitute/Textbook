@@ -729,7 +729,7 @@ The outward reading recovers the truncated code witness: some arity and some for
 <!--en-->
 The proof eliminates the arity reading into a pair of a natural number and a code, then maps the witness reading into the code-level truncated existence.
 <!--zh-->
-证明消去元数读取为自然数与码的对，再把见证读法映入码层级的截断存在。
+证明消去元数读取为自然数与码的对，再把见证读法映入码所在等级上的截断存在。
 <!--ja-->
 証明は、アリティの読み出しを、自然数と符号の対の中へ消去し、証人の読み出しを、符号のレベルの切り詰められた存在の中へ写像する。
 <!--/-->

@@ -19,7 +19,7 @@ The carrier of the order and the order relation itself need not sit at the same 
 
 Two mathematical notions then do the work. Well-foundedness is phrased through the accessibility predicate `Acc`{.Agda}: an element is accessible when every strictly smaller element is accessible in turn, and a relation is well founded when every element is accessible. These accessibility certificates are what license the recursive descent of the search. Trichotomy, in turn, is the comparison data that makes least witnesses unique. The natural-number order supplies both notions already, so its instance requires assembly rather than a fresh proof.
 <!--zh-->
-序的载体与序关系本身不必处在同一宇宙层级：关系可以取值于固定层级 `ℓₚ`，而载体住在任意层级。这种区分只关乎一般性，与搜索的数学无关；下文的最小元论证从不比较层级。
+序的载体与序关系本身不必处在同一宇宙等级：关系可以取值于固定等级 `ℓₚ`，而载体住在任意等级。这种区分只关乎一般性，与搜索的数学无关；下文的最小元论证从不比较等级。
 
 随后真正工作的是两个数学概念。良基性通过可及性谓词 `Acc`{.Agda} 表述：一个元素可及，意思是每个严格更小的元素也依次可及；每个元素都可及时，关系是良基的。正是这些可及性证书为搜索的递归下降提供许可。三歧性则是使极小见证唯一的比较数据。自然数上的序已经同时具备这两个概念，因此它的实例只需组装而无需另证。
 <!--ja-->
@@ -49,7 +49,7 @@ The chapter first defines comparison data, then states the order laws together, 
 
 设自然数的一个性质至少对一个数成立。那么它对一个最小的数成立：见证之中必有最小者。对于一般的严格良序，本章采用从已知见证出发的下降论证：若仍有严格更小的元素满足该性质，就移到那里重复；若没有，当前元素即为最小。序的良基性保证这样的下降不可能永远继续，因此过程会停在某个最小见证处。
 
-本章把这个论证推广成对任意严格良序成立的定理，而不只对自然数。两块序数据承担证明。其一，两个元素的比较有三种结果：严格小于、相等、严格大于；把这三种结果表示为显式数据，证明便可按情形推理，这正说明极小见证一旦找到便唯一，因为两个极小见证不可能彼此严格更小。其二，良基性表述为每个元素的可及性证书，正是这些证书逐层下传，使下降得以在类型论中执行。本章的这个证明还使用一个经典成分：每一步都判定是否仍存在更小的见证，这个单纯存在性问题由所问层级上的排中律判定。其余部分，包括结果的唯一性，都是构造性的。
+本章把这个论证推广成对任意严格良序成立的定理，而不只对自然数。两块序数据承担证明。其一，两个元素的比较有三种结果：严格小于、相等、严格大于；把这三种结果表示为显式数据，证明便可按情形推理，这正说明极小见证一旦找到便唯一，因为两个极小见证不可能彼此严格更小。其二，良基性表述为每个元素的可及性证书，正是这些证书逐层下传，使下降得以在类型论中执行。本章的这个证明还使用一个经典成分：每一步都判定是否仍存在更小的见证，这个单纯存在性问题由所问等级上的排中律判定。其余部分，包括结果的唯一性，都是构造性的。
 
 本章先定义比较数据，再把序定律一并陈述，然后证明「是极小元」是命题且极小见证存在，最后把自然数上的严格序组装成实例，使搜索在那里具体可用。
 <!--ja-->
@@ -92,7 +92,7 @@ Comparing two elements of a strict well-order has three possible outcomes, and l
 <!--zh-->
 ## 作为数据的三歧
 
-比较严格良序的两个元素有三种可能结果，后续证明需要按出现的结果分情形推理。因此我们把比较表示为带三个构造子的归纳类型，各构造子携带自己的证据：一个方向严格关系的证明、一个相等，或另一方向的证明。由于三个选项是构造子标签而非嵌套的和类型，证明可以直接检查比较并指出自己所在的情形。三个类型各自可处于自己的宇宙层级，比较类型落在三者的最大层级。
+比较严格良序的两个元素有三种可能结果，后续证明需要按出现的结果分情形推理。因此我们把比较表示为带三个构造子的归纳类型，各构造子携带自己的证据：一个方向严格关系的证明、一个相等，或另一方向的证明。由于三个选项是构造子标签而非嵌套的和类型，证明可以直接检查比较并指出自己所在的情形。三个类型各自可处于自己的宇宙等级，比较类型落在三者的最大等级。
 <!--ja-->
 ## データとしての三分性
 
@@ -122,7 +122,7 @@ A strict well-order is not just a relation: it is a relation together with the l
 <!--zh-->
 ## 束
 
-严格良序不只是一个关系：它是一个关系连同使最小元搜索得以运作的定律。我们把关系、三歧性、非自反性、传递性与良基性收进载体 `A` 上的单一记录 `SWO`{.Agda}。为这个接口命名，使后续构造不依赖任何具体序的构造方式；本章稍后给出的自然数序与其他实例都提供同样的五个字段。载体与关系可处于不同宇宙层级：`A` 住在层级 `ℓc`，关系取值于 `Type ℓₚ`{.Agda}。由于这种关系值的类型本身位于高一层宇宙，记录位于 `ℓ-max ℓc (ℓ-suc ℓₚ)`{.Agda}。
+严格良序不只是一个关系：它是一个关系连同使最小元搜索得以运作的定律。我们把关系、三歧性、非自反性、传递性与良基性收进载体 `A` 上的单一记录 `SWO`{.Agda}。为这个接口命名，使后续构造不依赖任何具体序的构造方式；本章稍后给出的自然数序与其他实例都提供同样的五个字段。载体与关系可处于不同宇宙等级：`A` 住在等级 `ℓc`，关系取值于 `Type ℓₚ`{.Agda}。由于这种关系值的类型本身位于高一级宇宙，记录位于 `ℓ-max ℓc (ℓ-suc ℓₚ)`{.Agda}。
 <!--ja-->
 ## 狭義整列順序の構造
 
@@ -233,7 +233,7 @@ To compare two least elements `m` and `m'`, `decide` inspects `tri∙ m m'`{.Agd
 <!--en-->
 Here is the search itself. It takes excluded middle at the level where the questions are asked, a predicate `P`, and a mere inhabitant of the subset of witnesses, and returns an actual pair of a least witness with its leastness data. The argument descends along the well-order: from any starting witness, ask whether some strictly smaller element still satisfies `P`. If yes, recurse there, which terminates because each recursion moves strictly down and accessibility is handed along. If no, the current element is least by definition. Each step needs a classical decision of a proposition built from the arbitrary predicate, and that is the only place excluded middle enters; the statement and the order laws themselves remain constructive.
 <!--zh-->
-现在给出搜索本身。它取所问层级上的排中律、谓词 `P`，以及见证子集的单纯居民，返回真正的二元组：极小见证连同其最小性数据。论证沿良序下降：从任一初始见证出发，问是否有严格更小的元素仍满足 `P`。若有，就在那里递归；由于每次递归严格向下移动且可及性逐层下传，这会终止。若无，则当前元素按定义即为极小。每一步都需要对由任意谓词构造的命题作经典判定，这正是排中律进入的唯一位置；陈述本身与序定律仍是构造性的。
+现在给出搜索本身。它取所问等级上的排中律、谓词 `P`，以及见证子集的单纯居民，返回真正的二元组：极小见证连同其最小性数据。论证沿良序下降：从任一初始见证出发，问是否有严格更小的元素仍满足 `P`。若有，就在那里递归；由于每次递归严格向下移动且可及性逐层下传，这会终止。若无，则当前元素按定义即为极小。每一步都需要对由任意谓词构造的命题作经典判定，这正是排中律进入的唯一位置；陈述本身与序定律仍是构造性的。
 <!--ja-->
 これが探索そのものである。問いが発せられるレベルでの排中律、述語 `P`、そして証人の部分集合の単なる住人を受け取り、最小性のデータを伴った実際の最小証人の対を返す。議論は整列順序に沿って降下する。任意の出発点の証人から、「より真に小さく `P` を満たす要素があるか」を問い、あればそこで再帰する。再帰のたびに真に下へ移動し、到達可能性が受け渡されるため、これは停止する。なければ、現在の要素が定義により最小である。各段階では任意の述語から構成される命題の古典的判定が必要であり、これが排中律が入る唯一の場所である。主張自体と順序の法則は構成的なままである。
 <!--/-->
@@ -257,7 +257,7 @@ The elimination of the truncation in the hypothesis is legitimate because the ta
 <!--en-->
 The auxiliary `go` receives an element `a`, its accessibility data, and a certificate that `a` satisfies `P`; it returns a least witness. At each step it forms the proposition `Smaller`: whether there merely exists an element strictly below `a` that still satisfies `P`. This is an `hProp`{.Agda} because its underlying type is a propositional truncation, so excluded middle applies to it; the level bookkeeping ensures the decision is taken at exactly the level of the data involved.
 <!--zh-->
-辅助函数 `go` 接收元素 `a`、其可及性数据、以及 `a` 满足 `P` 的证书，返回一个极小见证。每一步它构造命题 `Smaller`：是否「仅仅存在」一个严格位于 `a` 之下且仍满足 `P` 的元素。由于它的底层类型是命题截断，它是一个 `hProp`{.Agda}，排中律因此适用；层级簿记保证判定恰好在所涉数据所在的层级作出。
+辅助函数 `go` 接收元素 `a`、其可及性数据、以及 `a` 满足 `P` 的证书，返回一个极小见证。每一步它构造命题 `Smaller`：是否「仅仅存在」一个严格位于 `a` 之下且仍满足 `P` 的元素。由于它的底层类型是命题截断，它是一个 `hProp`{.Agda}，排中律因此适用；等级簿记保证判定恰好在所涉数据所在的等级作出。
 <!--ja-->
 補助関数 `go` は要素 `a`、その到達可能性のデータ、そして `a` が `P` を満たすことの証明書を受け取り、最小証人を返す。各段階で命題 `Smaller` を構成する。すなわち、真に `a` より小さく `P` を満たす要素が「単に存在する」かどうかである。その基礎型は命題的な切り捨てなのでこれは `hProp`{.Agda} であり、排中律が適用できる。レベルの帳簿づけにより、判定はまさに関係するデータのレベルで行われる。
 <!--/-->
@@ -338,7 +338,7 @@ One genuine step remains. The order on the natural numbers lives at the bottom u
 
 自然数上的通常严格序满足束的全部四条定律，其良基性对上侧自然数作归纳即得。本节组装 `natOrder : SWO {ℓ-zero} ℕ`{.Agda}；一个具体使用处 `L.Choice.FiniteStageOrders`{.Agda} 调用 `leastOfFormula natOrder`{.Agda}，从以自然数编号的有限层中挑出满足某个已表示性质的最早层。关于通常的序，库中已有全部所需材料，因此这个束只需组装而无需另行证明：关系、非自反性、传递性与良基性直接取自库，三歧性则是库的三路判定程序、其答案按本章构造子重新命名。
 
-剩下的一步是真正的调整。自然数上的序处在最底宇宙层级，而束的关系取值于固定层级 `ℓₚ`；因此每次比较都要用 `Lift`{.Agda} 包一层，它只改变类型所在的层级，不改变其居民。
+剩下的一步是真正的调整。自然数上的序处在最底宇宙等级，而束的关系取值于固定等级 `ℓₚ`；因此每次比较都要用 `Lift`{.Agda} 包一层，它只改变类型所在的等级，不改变其居民。
 <!--ja-->
 ## 自然数の整列順序
 
@@ -350,7 +350,7 @@ One genuine step remains. The order on the natural numbers lives at the bottom u
 <!--en-->
 `liftAcc` transports accessibility data from the plain order to its lifted copy. Given `acc r`{.Agda} at `n`, it returns `acc`{.Agda} of a function that, from `m` below `n` in the lifted order, first unwraps the lifted proof with `lower`{.Agda} and recurses at `m`. This is structural recursion on the accessibility argument, the same pattern that drives the least-witness search. Note the two universe arguments of `Lift`{.Agda}: the source stays at zero and only the target is `ℓₚ`.
 <!--zh-->
-`liftAcc` 把可及性数据从原本的序搬运到其抬升副本。给定 `n` 处的 `acc r`{.Agda}，它返回某个函数的 `acc`{.Agda}：该函数从抬升序中位于 `n` 之下的 `m` 出发，先用 `lower`{.Agda} 拆开抬升的证明，再在 `m` 处递归。这是对可及性参数的结构递归，也正是驱动最小见证搜索的模式。注意 `Lift`{.Agda} 的两个宇宙参数：源层级保持为零，只有目标层级是 `ℓₚ`。
+`liftAcc` 把可及性数据从原本的序搬运到其抬升副本。给定 `n` 处的 `acc r`{.Agda}，它返回某个函数的 `acc`{.Agda}：该函数从抬升序中位于 `n` 之下的 `m` 出发，先用 `lower`{.Agda} 拆开抬升的证明，再在 `m` 处递归。这是对可及性参数的结构递归，也正是驱动最小见证搜索的模式。注意 `Lift`{.Agda} 的两个宇宙参数：源等级保持为零，只有目标等级是 `ℓₚ`。
 <!--ja-->
 `liftAcc` は到達可能性のデータを元の順序からその持ち上げられたコピーへ運ぶ。`n` における `acc r`{.Agda} が与えられると、持ち上げられた順序で `n` より下の `m` に対し、まず `lower`{.Agda} で持ち上げられた証明をほどいてから `m` で再帰する関数の `acc`{.Agda} を返す。これは到達可能性の引数に対する構造的再帰であり、最小証人の探索を駆動するのと同じパターンである。`Lift`{.Agda} が二つの宇宙引数をもつことに注意してほしい。ソースはゼロのままで、ターゲットだけが `ℓₚ` である。
 <!--/-->
@@ -367,7 +367,7 @@ natOrder = record
 <!--en-->
 With the lifted accessibility in hand, `natOrder` is filled in field by field. The relation sends `a` and `b` to `Lift (a < b)`{.Agda}; irreflexivity unwraps its hypothesis and applies the library's `¬m<m`{.Agda}; transitivity unwraps both proofs, composes them with the library's `<-trans`{.Agda}, and re-lifts the result; well-foundedness produces `liftAcc n (<-wellfounded n)`{.Agda} at each `n`. No new mathematics about the natural-number order is proved here, only the level adjustment and the renaming into the bundle's field names.
 <!--zh-->
-有了抬升后的可及性，`natOrder` 逐字段填入。关系把 `a` 与 `b` 送到 `Lift (a < b)`{.Agda}；非自反性拆开假设并应用库的 `¬m<m`{.Agda}；传递性拆开两个证明，用库的 `<-trans`{.Agda} 复合，再把结果重新抬升；良基性对每个 `n` 给出 `liftAcc n (<-wellfounded n)`{.Agda}。这里没有为自然数序证明任何新数学，只做了层级调整和向束字段名的改写。
+有了抬升后的可及性，`natOrder` 逐字段填入。关系把 `a` 与 `b` 送到 `Lift (a < b)`{.Agda}；非自反性拆开假设并应用库的 `¬m<m`{.Agda}；传递性拆开两个证明，用库的 `<-trans`{.Agda} 复合，再把结果重新抬升；良基性对每个 `n` 给出 `liftAcc n (<-wellfounded n)`{.Agda}。这里没有为自然数序证明任何新数学，只做了等级调整和向束字段名的改写。
 <!--ja-->
 持ち上げられた到達可能性が手に入れば、`natOrder` はフィールドごとに埋められる。関係は `a` と `b` を `Lift (a < b)`{.Agda} に送り、非反射性は仮定をほどいてライブラリの `¬m<m`{.Agda} を適用し、推移性は二つの証明をほどいてライブラリの `<-trans`{.Agda} で合成してから結果を再度持ち上げ、整礎性は各 `n` に対し `liftAcc n (<-wellfounded n)`{.Agda} を与える。ここで自然数の順序について新しい数学が証明されるわけではなく、行われるのはレベルの調整と束のフィールド名への名前の付け替えだけである。
 <!--/-->
@@ -383,7 +383,7 @@ With the lifted accessibility in hand, `natOrder` is filled in field by field. T
 <!--en-->
 The trichotomy field is `triOf`, defined in the `where` block. The library's decision procedure `a ≟ b`{.Agda} returns a value of the library's own three-way type `NatOrder.Trichotomy a b`{.Agda}, whose constructors `lt`, `eq` and `gt` carry the same three kinds of evidence as the chapter's `Tri`. So `fromNat` maps constructor to constructor: a strictness proof in either direction is lifted, and an equality is passed through unchanged, since equality of natural numbers needs no level adjustment.
 <!--zh-->
-三歧字段是 `where` 块中的 `triOf`。库的判定程序 `a ≟ b`{.Agda} 返回库自己的三路类型 `NatOrder.Trichotomy a b`{.Agda} 的值，其构造子 `lt`、`eq`、`gt` 携带与本章 `Tri` 相同的三种证据。于是 `fromNat` 逐构造子映射：任一方向的严格性证明被抬升，而相等性原样通过，因为自然数的相等无需层级调整。
+三歧字段是 `where` 块中的 `triOf`。库的判定程序 `a ≟ b`{.Agda} 返回库自己的三路类型 `NatOrder.Trichotomy a b`{.Agda} 的值，其构造子 `lt`、`eq`、`gt` 携带与本章 `Tri` 相同的三种证据。于是 `fromNat` 逐构造子映射：任一方向的严格性证明被抬升，而相等性原样通过，因为自然数的相等无需等级调整。
 <!--ja-->
 三分性のフィールドは `where` ブロックの `triOf` である。ライブラリの判定手続き `a ≟ b`{.Agda} は、ライブラリ自身の三路型 `NatOrder.Trichotomy a b`{.Agda} の値を返す。その構成子 `lt`、`eq`、`gt` は本章の `Tri` と同じ三種類の証拠を運ぶ。そこで `fromNat` は構成子ごとに写す。どちらの方向の真に小さいことの証明も持ち上げられ、等式はそのまま通る。自然数の等しさにはレベルの調整が要らないからである。
 <!--/-->
@@ -399,7 +399,7 @@ The trichotomy field is `triOf`, defined in the `where` block. The library's dec
 <!--en-->
 The three clauses of `fromNat` complete the translation. Reading them together shows why renaming suffices: the library's comparison data and the chapter's are the same shape, differing only in where the two strictness types live. With this field filled, `natOrder` is a fully assembled bundle, and everything from the previous sections applies to it: given excluded middle, every inhabited proposition-valued predicate on `ℕ` has a unique least witness.
 <!--zh-->
-`fromNat` 的三个子句完成翻译。合起来读可见为何改名就足够：库的比较数据与本章的形状相同，差别只在两个严格性类型所在的层级。填上这个字段后，`natOrder` 便是完整组装的束，前面各节的结论对它适用：给定排中律，`ℕ` 上每个非空的命题值谓词都有唯一的最小见证。
+`fromNat` 的三个子句完成翻译。合起来读可见为何改名就足够：库的比较数据与本章的形状相同，差别只在两个严格性类型所在的等级。填上这个字段后，`natOrder` 便是完整组装的束，前面各节的结论对它适用：给定排中律，`ℕ` 上每个非空的命题值谓词都有唯一的最小见证。
 <!--ja-->
 `fromNat` の三つの節が翻訳を完成させる。合わせて読めば、名前の付け替えだけで足りる理由が分かる。ライブラリの比較データと本章のものは同じ形をしており、違いは二つの真に小さいことを表す型の住むレベルだけである。このフィールドが埋まれば、`natOrder` は完全に組み立てられた束となり、前節までの結果が適用される。排中律が与えられれば、`ℕ` 上の証人をもつ命題値述語には一意な最小の証人が存在する。
 <!--/-->

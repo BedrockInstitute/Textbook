@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The construction is carried out at an arbitrary universe level and assumes excluded middle only at the displayed successor level. All later relation sets inherit precisely this standing hypothesis.
 <!--zh-->
-构造在任意宇宙层级上进行，只假设所标明后继层级上的排中律。后文所得的关系集恰好继承这一常设假设。
+构造在任意宇宙等级上进行，只假设所标明后继等级上的排中律。后文所得的关系集恰好继承这一常设假设。
 <!--ja-->
 構成は任意の宇宙レベルで行い、表示された後続レベルでの排中律だけを仮定する。後で得られる関係集合が引き継ぐのは、ちょうどこの仮定である。
 <!--/-->

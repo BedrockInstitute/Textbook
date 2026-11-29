@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 A decision at level ℓ is packaged once and reused throughout: `LEM ℓ`{.Agda} takes a proposition `P : hProp ℓ`{.Agda} and returns either a proof of `⟨ P ⟩`{.Agda} or a refutation, a map from `⟨ P ⟩`{.Agda} into the empty type. The module parameter `lem` is therefore an instance at this one level, not a global principle for all levels. Everything constructed in the chapter will be parametric in it, so the hypothesis appears explicitly wherever a classical verdict is consumed.
 <!--zh-->
-层级 ℓ 上的判定在这里被打包一次并全章复用：`LEM ℓ`{.Agda} 取命题 `P : hProp ℓ`{.Agda}，返回 `⟨ P ⟩`{.Agda} 的证明，或一个反驳，即从 `⟨ P ⟩`{.Agda} 映入空类型的映射。因此模块参数 `lem` 只是这一个层级上的实例，而不是对所有层级都成立的全局原理。本章构造的一切都对它保持参数化，所以每当需要经典判定时，这一假设都会显式出现。
+等级 ℓ 上的判定在这里被打包一次并全章复用：`LEM ℓ`{.Agda} 取命题 `P : hProp ℓ`{.Agda}，返回 `⟨ P ⟩`{.Agda} 的证明，或一个反驳，即从 `⟨ P ⟩`{.Agda} 映入空类型的映射。因此模块参数 `lem` 只是这一个等级上的实例，而不是对所有等级都成立的全局原理。本章构造的一切都对它保持参数化，所以每当需要经典判定时，这一假设都会显式出现。
 <!--ja-->
 レベル ℓ での判定はここで一度だけまとめられ、章全体で再利用される。`LEM ℓ`{.Agda} は命題 `P : hProp ℓ`{.Agda} を受け取り、`⟨ P ⟩`{.Agda} の証明か、あるいは `⟨ P ⟩`{.Agda} を空型へ写す反証のどちらかを返す。したがってモジュールパラメータ `lem` はこの一レベルでの実例であって、すべてのレベルに及ぶ大域的な原理ではない。章で構成されるものはすべてこれに対してパラメトリックであり、古典的な判定が使われる箇所では必ずこの仮定が明示的に現れる。
 <!--/-->
@@ -36,7 +36,7 @@ The classical Cantor–Schröder–Bernstein theorem says that injections $f : A
 
 两个集合的小呈现之间若有双向单射，便可得到双射。证明先在排中律下为小类型构造双射，再给出通用形式，把任意可双向读出的编码单射转成这类双射。
 
-经典的 Cantor–Schröder–Bernstein 定理说，单射 $f : A → B$ 与 $g : B → A$ 给出双射 $A → B$。本章中两个类型共享同一个宇宙层级 ℓ，而唯一的额外假设是该层级上的排中律：对住在层级 ℓ 的每个命题，给出证明或反驳。论证本身属于指标类型 $A$ 与 $B$，而不属于累积层级中的集合；正因如此，后面才能把它原样搬到任意小呈现的元素类型上。证明需要用命题截断造出一些命题，然后对它们作判定；下面的设置因此同时固定了经典假设，以及将要施加于其上的命题值词汇。
+经典的 Cantor–Schröder–Bernstein 定理说，单射 $f : A → B$ 与 $g : B → A$ 给出双射 $A → B$。本章中两个类型共享同一个宇宙等级 ℓ，而唯一的额外假设是该等级上的排中律：对住在等级 ℓ 的每个命题，给出证明或反驳。论证本身属于指标类型 $A$ 与 $B$，而不属于累积层级中的集合；正因如此，后面才能把它原样搬到任意小呈现的元素类型上。证明需要用命题截断造出一些命题，然后对它们作判定；下面的设置因此同时固定了经典假设，以及将要施加于其上的命题值词汇。
 <!--ja-->
 
 二つの集合の小さな提示の間に双方向の単射があれば、全単射が得られる。まず排中律の下で小さな型について全単射を構成し、さらに任意の相互に読み出せる符号化された単射からそのような全単射を得る一般的な形にまとめる。
@@ -75,7 +75,7 @@ open import Cubical.HITs.CumulativeHierarchy.Properties
 <!--en-->
 Two injections, one each way, give one bijection. This section proves that for two types $A$ and $B$ at the same universe level, with $A$ an h-set, under excluded middle at that level. The construction classifies each element of $A$ as bad or good: the bad elements are those reachable by a finite alternating preimage chain that starts outside the image of $g$. A bad element is sent forward through $f$, a good element back along a chosen inverse of $g$. Excluded middle enters twice, once to decide the badness proposition `C` and once to extract a chosen preimage from the truncated image statement; the chain itself is the predicate family `Cₙ`, and the only structural fact it needs is that $x ↦ g (f x)$ preserves badness.
 <!--zh-->
-两个方向各一条单射，给出一个双射。本节在层级 ℓ 的排中律下，对同一宇宙层级的两个类型 $A$ 与 $B$(其中 $A$ 是 h-集合) 证明这一点。构造把 $A$ 的每个元素分为坏的或好的：坏元素是那些可由一条从 g 的像之外出发的有限交错原像链到达的元素。坏元素经 $f$ 向前送，好元素沿 g 的选定逆像送回。排中律进入两次：一次判定坏性命题 `C`，一次从命题截断的像陈述中提取选定的原像；链本身是谓词族 `Cₙ`，它唯一需要的结构事实是 $x ↦ g (f x)$ 保持坏性。
+两个方向各一条单射，给出一个双射。本节在等级 `ℓ`{.Agda} 的排中律下，对同一宇宙等级的两个类型 $A$ 与 $B$(其中 $A$ 是 h-集合) 证明这一点。构造把 $A$ 的每个元素分为坏的或好的：坏元素是那些可由一条从 `g`{.Agda} 的像之外出发的有限交错原像链到达的元素。坏元素经 $f$ 向前送，好元素沿 `g`{.Agda} 的选定逆像送回。排中律进入两次：一次判定坏性命题 `C`，一次从命题截断的像陈述中提取选定的原像；链本身是谓词族 `Cₙ`，它唯一需要的结构事实是 $x ↦ g (f x)$ 保持坏性。
 <!--ja-->
 互いに逆向きの二つの単射から、ひとつの全単射が得られる。この節は、同一の宇宙レベルにある二つの型 $A$ と $B$($A$ は h-集合) について、そのレベルの排中律の下でこれを証明する。構成は $A$ の各元を悪いか良いかに分類する。悪い元とは、g の像の外から始まる有限の交互の原像の鎖で到達できる元のことである。悪い元は f で前へ送り、良い元は g の選ばれた逆像に沿って送り戻す。排中律は二度使われる。一度は悪さの命題 `C` を判定するため、もう一度は命題的切り詰めされた像の主張から選ばれた原像を取り出すためである。鎖そのものは述語族 `Cₙ` であり、必要な構造的事実は $x ↦ g (f x)$ が悪さを保つことだけである。
 <!--/-->
@@ -459,7 +459,7 @@ The corollary above hard-wires the member types of V. A more reusable form keeps
 <!--en-->
 The parameters spell out the exact strength required. The carrier C lives at its own level ℓ₁ and the relation R at ℓ₂, so codes and their relations need not be small; what must be small is each P a, at the fixed level ℓ where excluded middle is available. For every a, P a is assumed an h-set, mirroring the h-set hypothesis of the Bernstein module. The relation R itself is left completely arbitrary as a type: nothing about it is assumed beyond the readback, which from an inhabitant of R a b returns a pair whose first component is a function P a → P b and whose second is that function's injectivity proof. In particular, the extracted injection is honest data, not a truncated existence.
 <!--zh-->
-参数恰好列出所需的强度。载体 C 住在自己的层级 ℓ₁，关系 R 在 ℓ₂，因此码及其关系不必是小的；必须小的是每个 P a，它住在排中律可用的固定层级 ℓ。对每个 a，假设 P a 是 h-集合，对应 Bernstein 模块的 h-集合性假设。关系 R 本身作为类型完全任意：除读回外对它不作任何假设，读回从 R a b 的元返回一个序对，第一分量是函数 P a → P b，第二分量是该函数的单射性证明。特别地，提取出的单射是真正的数据，不是命题截断的存在。
+参数恰好列出所需的强度。载体 `C`{.Agda} 住在自己的等级 `ℓ₁`{.Agda}，关系 `R`{.Agda} 在 `ℓ₂`{.Agda}，因此码及其关系不必是小的；必须小的是每个 `P a`{.Agda}，它住在排中律可用的固定等级 `ℓ`{.Agda}。对每个 `a`{.Agda}，假设 `P a`{.Agda} 是 h-集合，对应 Bernstein 模块的 h-集合性假设。关系 `R`{.Agda} 本身作为类型完全任意：除读回外对它不作任何假设，读回从 `R a b`{.Agda} 的元返回一个序对，第一分量是函数 `P a → P b`{.Agda}，第二分量是该函数的单射性证明。特别地，提取出的单射是真正的数据，不是命题截断的存在。
 <!--ja-->
 パラメータは必要な強さを正確に列挙する。台 C はそれ自身のレベル ℓ₁ に、関係 R は ℓ₂ に住むので、符号やその関係は小さくなくて構わない。小さくなければならないのは各 P a で、排中律が使える固定レベル ℓ に住む。各 a について P a は h-集合だと仮定され、Bernstein モジュールの h-集合性の仮定に対応する。関係 R 自身は型としてまったく任意である。読み戻し以外には何も仮定しない。読み戻しは R a b の元から、第 1 成分が関数 P a → P b、第 2 成分がその関数の単射性の証明である対を返す。特に、取り出された単射は正味のデータであり、命題的切り詰めされた存在ではない。
 <!--/-->

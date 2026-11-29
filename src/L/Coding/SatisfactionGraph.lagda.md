@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level and this one classical parameter. The relation to be defined holds of a formula key `x` and a set `y` exactly when some locally qualified candidate satisfaction table over the carrier records `y` at `x`. At this stage it asserts only the existence of such local data; it neither selects a canonical table nor proves that every key has a unique value.
 <!--zh-->
-固定宇宙层级与这一项经典参数。要定义的关系在公式键 `x` 与集合 `y` 处成立，恰好表示某张载体上的局部合格候选满足关系表在 `x` 处记录了 `y`。此处只断言这样的局部数据存在，既不选定典范表，也不证明每个键都有唯一取值。
+固定宇宙等级与这一项经典参数。要定义的关系在公式键 `x` 与集合 `y` 处成立，恰好表示某张载体上的局部合格候选满足关系表在 `x` 处记录了 `y`。此处只断言这样的局部数据存在，既不选定典范表，也不证明每个键都有唯一取值。
 <!--ja-->
 宇宙レベルとこの一つの古典的パラメータを固定する。これから定める関係が論理式キー `x` と集合 `y` について成り立つのは、台上の局所的な条件を満たす候補の充足関係表が `x` で `y` を記録するとき、かつそのときに限る。この段階で主張するのは、そのような局所データの存在だけである。正準な表を選ぶことも、すべてのキーで値が一意であることを証明することもない。
 <!--/-->
@@ -54,7 +54,7 @@ The recursive construction `Sat` assigns a set of satisfying environments to eac
 <!--en-->
 Excluded middle is available at the required universe level because the environment-tower interface used below carries that assumption. The formula assembled in this chapter does not itself decide propositions by cases; its quantifiers and connectives receive their meaning from the established first-order semantics.
 <!--zh-->
-下文使用的环境塔接口携带相应宇宙层级上的排中律假设，所以本章也取得这一假设。不过，本章组装公式时并不按命题作排中分类；公式中的量词与联结词都由已经建立的一阶语义解释。
+下文使用的环境塔接口携带相应宇宙等级上的排中律假设，所以本章也取得这一假设。不过，本章组装公式时并不按命题作排中分类；公式中的量词与联结词都由已经建立的一阶语义解释。
 <!--ja-->
 以下で用いる環境の塔のインターフェースが、必要な宇宙レベルでの排中律を仮定するため、本章もその仮定を受け取る。ただし、ここで組み立てる論理式が命題を排中律で場合分けするわけではない。量化子と結合子の意味は、すでに構成された一階意味論から得られる。
 <!--/-->

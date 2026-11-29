@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM; lowerLEM )
 <!--en-->
 The argument is parameterized by excluded middle one universe level above the sets under discussion. Later, the same assumption will be lowered to decide a small proposition when the Hartogs relation is encoded by Booleans. No choice principle is assumed.
 <!--zh-->
-本论证以高于所讨论集合一个宇宙层级的排中律为参数。稍后会把同一假设降到较低层级，用来判定一个小命题，并将 Hartogs 关系编码为布尔值。这里不假设选择公理。
+本论证以高于所讨论集合一个宇宙等级的排中律为参数。稍后会把同一假设降到较低等级，用来判定一个小命题，并将 Hartogs 关系编码为布尔值。这里不假设选择公理。
 <!--ja-->
 この議論は、対象となる集合より一つ高い宇宙レベルの排中律を引数に取る。後で同じ仮定を低いレベルへ移し、小さな命題を判定して Hartogs の関係をブール値で符号化する。選択公理は仮定しない。
 <!--/-->
@@ -56,7 +56,7 @@ Given an infinite cardinal of `L`, this chapter constructs a strictly larger car
 <!--en-->
 The base library is opened, and excluded middle is received at the raised level and also lowered to the inner level, where a Bool-valued relation will be decided by it.
 <!--zh-->
-打开基础库，并在抬升层级取得排中律，再把它降到内层。后文有一条布尔值关系需要由它判定。
+打开基础库，并在抬升等级取得排中律，再把它降到内层。后文有一条布尔值关系需要由它判定。
 <!--ja-->
 基礎ライブラリを開き、上げられたレベルで排中律を受け取り、さらに内側のレベルへ降ろす。後で、ブール値の関係をこれで判定するためである。
 <!--/-->
@@ -754,7 +754,7 @@ Fix one such relation `w`. Its first component is the Boolean relation `R`; the 
 <!--en-->
 On the collapsed side, the relation is read through a lifted form of the Boolean holds, so that it lives at the level the Mostowski development expects.
 <!--zh-->
-在塌缩一侧，该关系以布尔成立的提升形式读取，从而居于 Mostowski 一章所期望的层级。
+在塌缩一侧，该关系以布尔成立的提升形式读取，从而居于 Mostowski 一章所期望的等级。
 <!--ja-->
 崩壊の側では、関係は、ブールが成立することを持ち上げた形で読まれる。これで、Mostowski の展開が期待するレベルに合うのである。
 <!--/-->
@@ -767,7 +767,7 @@ On the collapsed side, the relation is read through a lifted form of the Boolean
 <!--en-->
 The lifted relation inherits transitivity from the original Bool-valued relation. Lowering the two lifted hypotheses exposes Boolean equalities that can be composed by the transitivity stored in `w`, and lifting the result returns it at the universe level required by the collapse.
 <!--zh-->
-提升后的关系继承原 Bool 值关系的传递性。先降低两条提升后的假设，便得到可由 `w` 中所存传递性复合的布尔等式；再提升结果，即回到塌缩所要求的宇宙层级。
+提升后的关系继承原 Bool 值关系的传递性。先降低两条提升后的假设，便得到可由 `w` 中所存传递性复合的布尔等式；再提升结果，即回到塌缩所要求的宇宙等级。
 <!--ja-->
 持ち上げた関係は、もとの Bool 値関係から推移性を受け継ぐ。二つの仮定をいったん下ろすと、`w` に収められた推移性で合成できるブール等式が得られ、その結果を再び持ち上げれば、崩壊が要求する宇宙レベルに戻る。
 <!--/-->
@@ -780,7 +780,7 @@ The lifted relation inherits transitivity from the original Bool-valued relation
 <!--en-->
 Well-foundedness is preserved by the same change of universe. Starting from the accessibility tree for the Bool-valued relation, `go` recursively replaces every predecessor edge by its lifted counterpart, producing an accessibility tree for `_≺_`.
 <!--zh-->
-同样的宇宙层级变换也保持良基性。`go` 从 Bool 值关系的可及性树出发，递归地把每条前驱边换成其提升版本，从而得到 `_≺_` 的可及性树。
+同样的宇宙等级变换也保持良基性。`go` 从 Bool 值关系的可及性树出发，递归地把每条前驱边换成其提升版本，从而得到 `_≺_` 的可及性树。
 <!--ja-->
 同じ宇宙レベルの変更によって整礎性も保たれる。`go` は Bool 値関係の到達可能性の木から出発し、各前者の辺を持ち上げた辺に再帰的に置き換えて、`_≺_` の到達可能性の木を作る。
 <!--/-->
@@ -950,7 +950,7 @@ The decider converts a classical case split into a Boolean value, encoding the t
 <!--en-->
 The excluded-middle instance is lowered from the successor level to the working level, so that propositions living at the working level can be decided.
 <!--zh-->
-排中律实例从后继层级降到工作层级，使工作层级上的命题可被判定。
+排中律实例从后继等级降到工作等级，使工作等级上的命题可被判定。
 <!--ja-->
 排中律の実例は、後続のレベルから作業のレベルへ降ろされ、作業のレベルに住む命題を判定できるようにする。
 <!--/-->

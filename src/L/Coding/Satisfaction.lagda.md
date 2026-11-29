@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -62,7 +62,7 @@ The recursion being on a meta-language formula shapes every step. Agda can inspe
 <!--en-->
 The construction is carried out under excluded middle at the successor of the model level. Its formulas belong to the language of set theory, with equality, membership, the three binary connectives, falsity, and bounded and unbounded quantifiers.
 <!--zh-->
-构造假设模型层级的后继处成立排中律。所处理的是集合论语言的公式，包含相等、成员关系、三个二元联结词、假，以及有界与无界量词。
+构造假设模型等级的后继处成立排中律。所处理的是集合论语言的公式，包含相等、成员关系、三个二元联结词、假，以及有界与无界量词。
 <!--ja-->
 構成は、モデルのレベルの後続での排中律を仮定する。扱うのは集合論の言語の論理式で、相等、所属、三つの二項結合子、偽、有界および非有界の量化子を含む。
 <!--/-->

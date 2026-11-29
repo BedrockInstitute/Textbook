@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The module takes a single assumption, `lem : LEM (ℓ-suc ℓ)`, a decision procedure for propositions at one level above the working level ℓ. Everything the chapter needs is either constructive or derived from this one parameter, so the later proofs can be read with a precise account of which steps are classical.
 <!--zh-->
-模块只带一个假设 `lem : LEM (ℓ-suc ℓ)`，即比工作层级 ℓ 高一层级的命题的判定。本章所需的一切，要么是构造性的，要么由这一个参数导出，因此后文的证明可以带着「哪些步骤是经典的」这一精确账目来读。
+模块只带一个假设 `lem : LEM (ℓ-suc ℓ)`，即比工作等级 ℓ 高级的命题的判定。本章所需的一切，要么是构造性的，要么由这一个参数导出，因此后文的证明可以带着「哪些步骤是经典的」这一精确账目来读。
 <!--ja-->
 このモジュールが取る仮定は `lem : LEM (ℓ-suc ℓ)` の一つだけである。これは作業レベル ℓ の一つ上のレベルの命題に対する判定である。本章で必要なものは、構成的であるか、この一つのパラメータから導かれるかのどちらかなので、以降の証明は、どの段階が古典的かという正確な勘定をもって読める。
 <!--/-->
@@ -136,7 +136,7 @@ It remains to verify that the members of `ωʟ` are exactly the internal numeral
 <!--en-->
 The class `isNumeralL` disjoins, over the carrier `Lift ℕ`, the family of propositions `x ≈ˢ numeralL (lower n)`. The `Lift` deserves a word: `∃[ x ] P x` requires its carrier to live at the working level, while `ℕ` lives at `ℓ-zero`, and lifting is a pure level adjustment carrying exactly the same elements, with `lower` recovering the plain index. The specification `ω-specL` states the goal as a path between truth values, `(x ∈ˢ ωʟ) ≡ isNumeralL x`, and `⇔toPath` reduces proving that path to proving the two implications.
 <!--zh-->
-类 `isNumeralL` 沿载体 `Lift ℕ` 析取命题族 `x ≈ˢ numeralL (lower n)`。这里的 `Lift` 值得一提：`∃[ x ] P x` 要求载体住在工作层级，而 `ℕ` 住在 `ℓ-zero`；提升是纯粹的对齐层级的调整，恰带同样的元素，`lower` 取回普通下标。规格 `ω-specL` 把目标写成真值之间的一条路径 `(x ∈ˢ ωʟ) ≡ isNumeralL x`，而 `⇔toPath` 把这条路径的证明化归为两个蕴涵的证明。
+类 `isNumeralL` 沿载体 `Lift ℕ` 析取命题族 `x ≈ˢ numeralL (lower n)`。这里的 `Lift` 值得一提：`∃[ x ] P x` 要求载体住在工作等级，而 `ℕ` 住在 `ℓ-zero`；提升是纯粹的对齐等级的调整，恰带同样的元素，`lower` 取回普通下标。规格 `ω-specL` 把目标写成真值之间的一条路径 `(x ∈ˢ ωʟ) ≡ isNumeralL x`，而 `⇔toPath` 把这条路径的证明化归为两个蕴涵的证明。
 <!--ja-->
 クラス `isNumeralL` は、台 `Lift ℕ` の上で、命題の族 `x ≈ˢ numeralL (lower n)` を選言する。`Lift` に一言ふれておく。`∃[ x ] P x` は台が作業レベルに住むことを要求するが、`ℕ` は `ℓ-zero` に住む。lift はまったく同じ要素を持つ純粋なレベル調整であり、`lower` が普通の添字を取り戻す。仕様 `ω-specL` は目標を真理値の間のパス `(x ∈ˢ ωʟ) ≡ isNumeralL x` として述べ、`⇔toPath` はこのパスの証明を二つの含意の証明に帰着させる。
 <!--/-->

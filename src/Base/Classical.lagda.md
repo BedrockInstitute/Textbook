@@ -36,7 +36,7 @@ Besides marking the point at which the development becomes classical, excluded m
 <!--zh-->
 排中律不仅标志着本书进入经典推理之处，还能解决上一章留下的两个命题大小问题：
 
-- 命题换级：给定 `P : hProp ℓ₁`{.Agda}，能否在指定层级 `ℓ₂`{.Agda} 找到一个命题，使其底层类型与 `P`{.Agda} 的底层类型等价？
+- 命题换级：给定 `P : hProp ℓ₁`{.Agda}，能否在指定等级 `ℓ₂`{.Agda} 找到一个命题，使其底层类型与 `P`{.Agda} 的底层类型等价？
 - 命题宇宙换级：能否用 `Type ℓ₂`{.Agda} 中的单一类型呈现整个 `hProp ℓ₁`{.Agda}？
 <!--ja-->
 排中律は、本書が古典的推論へ移る箇所を示すだけでなく、前章に残された命題の小ささに関する二つの問題も解決する。
@@ -54,9 +54,9 @@ Excluded middle supplies a decision for every proposition. Since propositions in
 <!--zh-->
 ## 排中律
 
-排中律为每个命题给出真假的判定。命题分居不同的宇宙，因此这条原理需要逐层陈述。
+排中律为每个命题给出真假的判定。命题分居不同的宇宙，因此这条原理需要逐级陈述。
 
-**定义** (`LEM`{.Agda}) 我们把「`ℓ`{.Agda} 层的排中律」记作 `LEM ℓ`{.Agda}，并将其定义为以下依值函数：对每个 `P : hProp ℓ`{.Agda}，它返回判定 `Dec ⟨ P ⟩`{.Agda}；`yes`{.Agda} 携带 `P`{.Agda} 的证明，`no`{.Agda} 则携带它的反驳。由于这个函数量化整个命题宇宙 `hProp ℓ`{.Agda}，`LEM ℓ`{.Agda} 位于 `Type (ℓ-suc ℓ)`{.Agda}。它的层级指标因而准确标明了这项经典假设可以判定哪些命题。
+**定义** (`LEM`{.Agda}) 我们把「等级 `ℓ`{.Agda} 的排中律」记作 `LEM ℓ`{.Agda}，并将其定义为以下依值函数：对每个 `P : hProp ℓ`{.Agda}，它返回判定 `Dec ⟨ P ⟩`{.Agda}；`yes`{.Agda} 携带 `P`{.Agda} 的证明，`no`{.Agda} 则携带它的反驳。由于这个函数量化整个命题宇宙 `hProp ℓ`{.Agda}，`LEM ℓ`{.Agda} 位于 `Type (ℓ-suc ℓ)`{.Agda}。它的等级指标因而准确标明了这项经典假设可以判定哪些命题。
 <!--ja-->
 ## 排中律
 
@@ -74,7 +74,7 @@ LEM ℓ = (P : hProp ℓ) → Dec ⟨ P ⟩
 <!--en-->
 **Fact** (`isPropLEM`{.Agda}) At every level `ℓ`{.Agda}, excluded middle `LEM ℓ`{.Agda} is itself a proposition.
 <!--zh-->
-**事实** (`isPropLEM`{.Agda}) 对每个层级 `ℓ`{.Agda}，排中律 `LEM ℓ`{.Agda} 本身也是命题。
+**事实** (`isPropLEM`{.Agda}) 对每个等级 `ℓ`{.Agda}，排中律 `LEM ℓ`{.Agda} 本身也是命题。
 <!--ja-->
 **事実** (`isPropLEM`{.Agda}) 各レベル `ℓ`{.Agda} で、排中律 `LEM ℓ`{.Agda} 自体も命題である。
 <!--/-->
@@ -99,7 +99,7 @@ isPropLEM {ℓ} = isPropΠ λ P → isPropDec ⟨ P ⟩isProp
 <!--en-->
 **Lemma** (`lowerLEM`{.Agda}) Excluded middle at a successor level implies excluded middle at the level immediately below. Repeating the lemma descends through further successor levels.
 <!--zh-->
-**引理** (`lowerLEM`{.Agda}) 后继层级上的排中律蕴含紧邻低一层的排中律。反复应用该引理，即可继续逐层下降。
+**引理** (`lowerLEM`{.Agda}) 后继等级上的排中律蕴含紧邻低一级的排中律。反复应用该引理，即可继续逐级下降。
 <!--ja-->
 **補題** (`lowerLEM`{.Agda}) 後続レベルでの排中律から、直下のレベルでの排中律が従う。この補題を繰り返し適用すれば、さらに一段ずつ下降できる。
 <!--/-->
@@ -113,7 +113,7 @@ lowerLEM : ∀ {ℓ} → LEM (ℓ-suc ℓ) → LEM ℓ
 
 The two panels below show how to turn that decision into `Dec ⟨ P ⟩`{.Agda}. The positive branch uses `lower`{.Agda}; the negative branch assumes a proof of `P`{.Agda} and refutes its lifted image. The function `mapDec`{.Agda} assembles these conversions.
 <!--zh-->
-**证明** 给定 `lem : LEM (ℓ-suc ℓ)`{.Agda}，并固定 `P : hProp ℓ`{.Agda}。`lem`{.Agda} 要求输入 `ℓ-suc ℓ`{.Agda} 层的命题，因而不能直接判定 `P`{.Agda}。为此，构造一个高层命题：其底层类型是 `Lift ⟨ P ⟩`{.Agda}，命题性证书是 `isOfHLevelLift 1 ⟨ P ⟩isProp`{.Agda}。把这一对交给 `lem`{.Agda}，便得到 `P`{.Agda} 的抬升副本的判定。
+**证明** 给定 `lem : LEM (ℓ-suc ℓ)`{.Agda}，并固定 `P : hProp ℓ`{.Agda}。`lem`{.Agda} 要求输入等级 `ℓ-suc ℓ`{.Agda} 的命题，因而不能直接判定 `P`{.Agda}。为此，构造一个高等级命题：其底层类型是 `Lift ⟨ P ⟩`{.Agda}，命题性证书是 `isOfHLevelLift 1 ⟨ P ⟩isProp`{.Agda}。把这一对交给 `lem`{.Agda}，便得到 `P`{.Agda} 的抬升副本的判定。
 
 下图的两个分支说明如何把这一判定转回 `Dec ⟨ P ⟩`{.Agda}：肯定分支使用 `lower`{.Agda}，否定分支则假设 `P`{.Agda} 的证明，并反驳其抬升后的像。函数 `mapDec`{.Agda} 把这两种转换合在一起。
 <!--ja-->
@@ -200,7 +200,7 @@ The classifier uses the previously introduced type `Bool`{.Agda}, whose two cons
 <!--zh-->
 ## 由排中律得到命题宇宙换级
 
-一旦源层的每个命题都可以判定，就能用两个布尔标签之一来代表它。对任意层级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，`ΩResizing ℓ₁ ℓ₂`{.Agda} 要求 `Type ℓ₂`{.Agda} 中有一个与整个 `hProp ℓ₁`{.Agda} 类型等价的类型。本章从 `ℓ₁`{.Agda} 层的排中律构造这样的分类器，再应用一般定理 `ΩResizing→Resizing`{.Agda}，把这个对命题宇宙的小表示转化为 `Resizing ℓ₁ ℓ₂`{.Agda}：源层的每个命题在目标层都有一个与之类型等价的代表。
+一旦源等级的每个命题都可以判定，就能用两个布尔标签之一来代表它。对任意等级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，`ΩResizing ℓ₁ ℓ₂`{.Agda} 要求 `Type ℓ₂`{.Agda} 中有一个与整个 `hProp ℓ₁`{.Agda} 类型等价的类型。本章从等级 `ℓ₁`{.Agda} 的排中律构造这样的分类器，再应用一般定理 `ΩResizing→Resizing`{.Agda}，把这个对命题宇宙的小表示转化为 `Resizing ℓ₁ ℓ₂`{.Agda}：源等级的每个命题在目标等级都有一个与之类型等价的代表。
 
 分类器采用前文引入的类型 `Bool`{.Agda}，以它的两个构造子 `true`{.Agda} 与 `false`{.Agda} 作为标签。
 <!--ja-->
@@ -214,7 +214,7 @@ The classifier uses the previously introduced type `Bool`{.Agda}, whose two cons
 <!--en-->
 The labels are codes, not themselves propositions in `hProp ℓ₁`{.Agda}. Since `Bool`{.Agda} lies in `Type ℓ-zero`{.Agda}, the code type is lifted to `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} in the target universe `Type ℓ₂`{.Agda}. Its two labels will represent `⊤`{.Agda} and `⊥`{.Agda}, both available in `hProp ℓ₁`{.Agda} at every level. Constructing an equivalence between this target-level code type and the proposition universe will therefore give the required Ω-resizing.
 <!--zh-->
-这些标签只是编码，并非 `hProp ℓ₁`{.Agda} 中的命题。`Bool`{.Agda} 位于 `Type ℓ-zero`{.Agda}，所以要把编码类型提升为目标宇宙 `Type ℓ₂`{.Agda} 中的 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda}。它的两个标签将分别代表 `hProp ℓ₁`{.Agda} 中的 `⊤`{.Agda} 与 `⊥`{.Agda}，而这两个命题可用于任意层级。只要构造出这个目标层编码类型与命题宇宙之间的等价，就得到了所需的命题宇宙换级。
+这些标签只是编码，并非 `hProp ℓ₁`{.Agda} 中的命题。`Bool`{.Agda} 位于 `Type ℓ-zero`{.Agda}，所以要把编码类型提升为目标宇宙 `Type ℓ₂`{.Agda} 中的 `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda}。它的两个标签将分别代表 `hProp ℓ₁`{.Agda} 中的 `⊤`{.Agda} 与 `⊥`{.Agda}，而这两个命题可用于任意等级。只要构造出这个目标等级编码类型与命题宇宙之间的等价，就得到了所需的命题宇宙换级。
 <!--ja-->
 これらのラベルは符号であり、それ自体が `hProp ℓ₁`{.Agda} の命題なのではない。`Bool`{.Agda} は `Type ℓ-zero`{.Agda} に住むため、符号の型を終域宇宙 `Type ℓ₂`{.Agda} の `Lift {ℓ-zero} {ℓ₂} Bool`{.Agda} へ持ち上げる。その二つのラベルは、任意のレベルで使える `hProp ℓ₁`{.Agda} の `⊤`{.Agda} と `⊥`{.Agda} をそれぞれ表す。この終域レベルの符号の型と命題宇宙との同値を構成すれば、求める命題宇宙リサイズが得られる。
 <!--/-->
@@ -358,7 +358,7 @@ The two round-trip laws show that encoding and decoding become mutually inverse 
 <!--en-->
 The candidate witness is the pair `(Lift Bool , ...)`{.Agda}. Its first component lies in `Type ℓ₂`{.Agda}, and its second will be an equivalence `hProp ℓ₁ ≃ Lift Bool`{.Agda}. No ordering between `ℓ₁`{.Agda} and `ℓ₂`{.Agda} is required. The downward instance used later takes `ℓ₁ = ℓ-suc ℓ`{.Agda} and `ℓ₂ = ℓ`{.Agda}, but equal or higher target levels are allowed as well. Excluded middle has only one remaining role: it supplies the decisions used by the encoder uniformly; all four private results above are constructive.
 <!--zh-->
-候选见证是序对 `(Lift Bool , ...)`{.Agda}：第一分量位于 `Type ℓ₂`{.Agda}，第二分量将是类型等价 `hProp ℓ₁ ≃ Lift Bool`{.Agda}。这里不要求 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda} 具有任何大小关系。后文使用的向下实例取 `ℓ₁ = ℓ-suc ℓ`{.Agda}、`ℓ₂ = ℓ`{.Agda}，但目标层级也可以与源层级相同或更高。排中律只剩下一项作用：为编码器统一提供所需的判定；以上四项私有结果都是构造主义的。
+候选见证是序对 `(Lift Bool , ...)`{.Agda}：第一分量位于 `Type ℓ₂`{.Agda}，第二分量将是类型等价 `hProp ℓ₁ ≃ Lift Bool`{.Agda}。这里不要求 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda} 具有任何大小关系。后文使用的向下实例取 `ℓ₁ = ℓ-suc ℓ`{.Agda}、`ℓ₂ = ℓ`{.Agda}，但目标等级也可以与源等级相同或更高。排中律只剩下一项作用：为编码器统一提供所需的判定；以上四项私有结果都是构造主义的。
 <!--ja-->
 候補となる証拠は対 `(Lift Bool , ...)`{.Agda} である。第一成分は `Type ℓ₂`{.Agda} に住み、第二成分は型同値 `hProp ℓ₁ ≃ Lift Bool`{.Agda} となる。ここでは `ℓ₁`{.Agda} と `ℓ₂`{.Agda} の大小関係を要求しない。後で使う下向きの実例では `ℓ₁ = ℓ-suc ℓ`{.Agda}、`ℓ₂ = ℓ`{.Agda} とするが、終域レベルが始域レベルと同じ場合や高い場合も許される。排中律に残された役割は一つだけであり、符号化器が必要とする判定を一様に供給することである。以上の四つの非公開な結果はいずれも構成的である。
 <!--/-->
@@ -366,7 +366,7 @@ The candidate witness is the pair `(Lift Bool , ...)`{.Agda}. Its first componen
 <!--en-->
 **Theorem** (`LEM→ΩResizing`{.Agda}) For arbitrary levels `ℓ₁`{.Agda} and `ℓ₂`{.Agda}, excluded middle at the source level `ℓ₁`{.Agda} implies Ω-resizing from `ℓ₁`{.Agda} to `ℓ₂`{.Agda}.
 <!--zh-->
-**定理** (`LEM→ΩResizing`{.Agda}) 对任意层级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，源层 `ℓ₁`{.Agda} 的排中律蕴含从 `ℓ₁`{.Agda} 到 `ℓ₂`{.Agda} 的命题宇宙换级。
+**定理** (`LEM→ΩResizing`{.Agda}) 对任意等级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，源等级 `ℓ₁`{.Agda} 的排中律蕴含从 `ℓ₁`{.Agda} 到 `ℓ₂`{.Agda} 的命题宇宙换级。
 <!--ja-->
 **定理** (`LEM→ΩResizing`{.Agda}) 任意のレベル `ℓ₁`{.Agda} と `ℓ₂`{.Agda} に対して、始域レベル `ℓ₁`{.Agda} での排中律は、`ℓ₁`{.Agda} から `ℓ₂`{.Agda} への命題宇宙リサイズを導く。
 <!--/-->
@@ -457,7 +457,7 @@ Encoding and decoding are inverse up to paths. Excluded middle supplies the deci
 <!--en-->
 **Corollary** (`LEM→Resizing`{.Agda}) For arbitrary levels `ℓ₁`{.Agda} and `ℓ₂`{.Agda}, excluded middle at the source level `ℓ₁`{.Agda} implies propositional resizing from `ℓ₁`{.Agda} to `ℓ₂`{.Agda}.
 <!--zh-->
-**推论** (`LEM→Resizing`{.Agda}) 对任意层级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，源层 `ℓ₁`{.Agda} 的排中律蕴含从 `ℓ₁`{.Agda} 到 `ℓ₂`{.Agda} 的命题换级。
+**推论** (`LEM→Resizing`{.Agda}) 对任意等级 `ℓ₁`{.Agda} 与 `ℓ₂`{.Agda}，源等级 `ℓ₁`{.Agda} 的排中律蕴含从 `ℓ₁`{.Agda} 到 `ℓ₂`{.Agda} 的命题换级。
 <!--ja-->
 **系** (`LEM→Resizing`{.Agda}) 任意のレベル `ℓ₁`{.Agda} と `ℓ₂`{.Agda} に対して、始域レベル `ℓ₁`{.Agda} での排中律は、`ℓ₁`{.Agda} から `ℓ₂`{.Agda} への命題リサイズを導く。
 <!--/-->
@@ -483,7 +483,7 @@ This chapter stated excluded middle level by level as `LEM ℓ`{.Agda}, proved t
 <!--zh-->
 ## 小结
 
-本章把排中律逐层写成 `LEM ℓ`{.Agda}，证明它本身是命题，并用 `lowerLEM`{.Agda} 从后继层级的排中律得到紧邻低一层的实例。给定 `LEM ℓ₁`{.Agda}，`LEM→ΩResizing`{.Agda} 对任意目标层级 `ℓ₂`{.Agda} 构造 `ΩResizing ℓ₁ ℓ₂`{.Agda}；再与 `ΩResizing→Resizing`{.Agda} 复合，便得到 `Resizing ℓ₁ ℓ₂`{.Agda}。因此，源层级上的同一个排中律假设解决了本章开头提出的两个大小问题。
+本章把排中律逐级写成 `LEM ℓ`{.Agda}，证明它本身是命题，并用 `lowerLEM`{.Agda} 从后继等级的排中律得到紧邻低一级的实例。给定 `LEM ℓ₁`{.Agda}，`LEM→ΩResizing`{.Agda} 对任意目标等级 `ℓ₂`{.Agda} 构造 `ΩResizing ℓ₁ ℓ₂`{.Agda}；再与 `ΩResizing→Resizing`{.Agda} 复合，便得到 `Resizing ℓ₁ ℓ₂`{.Agda}。因此，源等级上的同一个排中律假设解决了本章开头提出的两个大小问题。
 <!--ja-->
 ## まとめ
 

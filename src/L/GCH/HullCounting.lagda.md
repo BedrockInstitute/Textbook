@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and excluded middle for propositions at level `ℓ-suc ℓ`. The internal sets, coded graphs, and truncated witnesses are all formed relative to this fixed instance.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设层级 `ℓ-suc ℓ` 上命题的排中律。内部集合、编码图与截断见证都相对于这个固定实例构造。
+固定宇宙等级 `ℓ`，并假设等级 `ℓ-suc ℓ` 上命题的排中律。内部集合、编码图与截断见证都相对于这个固定实例构造。
 <!--ja-->
 宇宙レベル `ℓ` と、レベル `ℓ-suc ℓ` の命題に対する排中律を固定する。内部集合、符号化されたグラフ、切り詰められた証人は、すべてこの固定した仮定のもとで構成される。
 <!--/-->

@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The excluded-middle assumption is indexed at `ℓ-suc ℓ`, the level at which the relevant propositions about sets and coded graphs live. Every classical comparison used below is consequently traceable to this one parameter.
 <!--zh-->
-排中律假设取在 `ℓ-suc ℓ`，相关的集合命题与编码图命题正位于这一层级。因此，下文每次经典比较都可追溯到这个参数。
+排中律假设取在 `ℓ-suc ℓ`，相关的集合命题与编码图命题正位于这一等级。因此，下文每次经典比较都可追溯到这个参数。
 <!--ja-->
 排中律の仮定は `ℓ-suc ℓ` のレベルに置かれる。集合と符号化されたグラフに関する必要な命題が、このレベルに属するためである。したがって、以下の古典的な比較はすべて、この一つのパラメータに遡れる。
 <!--/-->

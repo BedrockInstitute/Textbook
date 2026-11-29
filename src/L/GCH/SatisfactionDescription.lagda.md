@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and this single classical hypothesis. Every object used in the description, from constructible sets to encoded formula keys, lives at the corresponding level, so no stronger classical assumption enters the result.
 <!--zh-->
-固定宇宙层级 `ℓ` 与这一条经典假设。描述中使用的每个对象，从可构造集合到编码后的公式键，都处在相应层级，因此结论不引入更强的经典假设。
+固定宇宙等级 `ℓ` 与这一条经典假设。描述中使用的每个对象，从可构造集合到编码后的公式键，都处在相应等级，因此结论不引入更强的经典假设。
 <!--ja-->
 宇宙レベル `ℓ` と、この一つの古典的仮定を固定する。構成可能集合から符号化された論理式の鍵まで、記述に使う対象はすべて対応するレベルにあり、結論にこれより強い古典的仮定は入らない。
 <!--/-->
@@ -67,7 +67,7 @@ The external semantic recursion has already produced the uniform satisfaction ta
 <!--en-->
 The construction remains relative to excluded middle at level `ℓ-suc ℓ`. This hypothesis supports the coding and satisfaction machinery used below; it is carried explicitly rather than turned into an additional property of the candidate table.
 <!--zh-->
-这一构造仍以层级 `ℓ-suc ℓ` 上的排中律为条件。该假设支撑下文使用的编码与满足关系构造，但不会变成候选表的一项额外性质，而是始终显式携带。
+这一构造仍以等级 `ℓ-suc ℓ` 上的排中律为条件。该假设支撑下文使用的编码与满足关系构造，但不会变成候选表的一项额外性质，而是始终显式携带。
 <!--ja-->
 この構成は引き続き、レベル `ℓ-suc ℓ` における排中律を仮定する。この仮定は以下の符号化と充足関係の構成を支えるが、候補の表に新たな性質を付け加えるものではなく、明示的な仮定として保たれる。
 <!--/-->

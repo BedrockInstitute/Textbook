@@ -17,7 +17,7 @@ open import Base.Prelude hiding ( iso )
 <!--en-->
 Three mathematical representations shape the proof. First, membership is proposition-valued: the chapter works in a ZF structure `𝒮ᵥ` whose membership predicates take values in propositions, so a membership statement `⟨ z ∈ˢ x ⟩` names an underlying proposition rather than a bare truth value. Second, a set of the hierarchy is used through its small presentation: an index type together with an indexing function `⟪ x ⟫↪` naming the members of `x`, so that building a new set means presenting it with indices. Third, statements about members are often merely true: the propositional truncation `∥_∥₁` turns a statement of the form `some index witnesses this` into the claim that such a witness merely exists, without choosing one. The levels are worth stating exactly. The carrier type `S` of the hierarchy lives in `Type (ℓ-suc ℓ)`, while every presentation index type such as `⟪ x ⟫` is small, in `Type ℓ`; index types and the carrier therefore do not share a universe level.
 <!--zh-->
-三种数学表示贯穿整个证明。第一，成员关系取命题为值：本章在 ZF 结构 `𝒮ᵥ` 中工作，其成员关系谓词以命题为值，因此成员关系陈述 `⟨ z ∈ˢ x ⟩` 指称一个底层命题，而不是裸的真值。第二，层级中的集合通过其小呈现来使用：一个索引类型连同指名 `x` 之元素的索引函数 `⟪ x ⟫↪`，于是构造新集合就意味着用索引去呈现它。第三，关于元素的陈述常常只是「仅仅为真」：命题截断 `∥_∥₁` 把「某个索引见证此事实」这类陈述变成「这样的见证仅仅存在」，而不选取任何见证。宇宙层级值得精确陈述：层级的载体类型 `S` 落在 `Type (ℓ-suc ℓ)` 中，而每个呈现索引类型 (如 `⟪ x ⟫`) 都是小的，落在 `Type ℓ` 中；因此索引类型与载体并不同处同一个宇宙层级。
+三种数学表示贯穿整个证明。第一，成员关系取命题为值：本章在 ZF 结构 `𝒮ᵥ` 中工作，其成员关系谓词以命题为值，因此成员关系陈述 `⟨ z ∈ˢ x ⟩` 指称一个底层命题，而不是裸的真值。第二，层级中的集合通过其小呈现来使用：一个索引类型连同指名 `x` 之元素的索引函数 `⟪ x ⟫↪`，于是构造新集合就意味着用索引去呈现它。第三，关于元素的陈述常常只是「仅仅为真」：命题截断 `∥_∥₁` 把「某个索引见证此事实」这类陈述变成「这样的见证仅仅存在」，而不选取任何见证。宇宙等级值得精确陈述：层级的载体类型 `S` 落在 `Type (ℓ-suc ℓ)` 中，而每个呈现索引类型 (如 `⟪ x ⟫`) 都是小的，落在 `Type ℓ` 中；因此索引类型与载体并不同处同一个宇宙等级。
 <!--ja-->
 三つの数学的表現が証明を形づくる。第一に、所属は命題値である。この章は ZF 構造 `𝒮ᵥ` の中で行われ、その所属述語は命題を値に取るため、所属の主張 `⟨ z ∈ˢ x ⟩` は裸の真理値ではなく底にある命題を指す。第二に、階層の集合は小さな提示を通じて使われる。インデックス型と、`x` の要素を名指す索引関数 `⟪ x ⟫↪` の組により、新しい集合を作るとはインデックスで提示することを意味する。第三に、要素についての主張はしばしば単に真であるにすぎない。命題切り詰め `∥_∥₁` は「あるインデックスがこれを証拠づける」という主張を、証拠を選ばずに「そのような証拠が単に存在する」という主張へ変える。宇宙レベルは正確に述べておくべきである。階層の台の型 `S` は `Type (ℓ-suc ℓ)` に属し、一方 `⟪ x ⟫` のような各提示のインデックス型は小さく `Type ℓ` に属する。したがってインデックス型と台は同じ宇宙レベルを共有しない。
 <!--/-->
@@ -89,7 +89,7 @@ The collapse takes a set `X : S` as carrier. Two hypotheses on `X` appear in thi
 <!--en-->
 The transitivity predicate is phrased exactly as in the absoluteness chapter: `Transitive (λ x → x ∈ˢ u)` says that if `y` is a member of `x` in the structure and `x` is a member of `u` in the small relation, then `y` is a member of `u`. Since the class here is given by small membership in a fixed set `u`, a transitivity witness for `u` is ordinary closure under members of members, and it lives in `Type (ℓ-suc ℓ)` because it quantifies over structure elements and returns propositions at level `ℓ`.
 <!--zh-->
-传递性谓词的表述与绝对性章完全一致：`Transitive (λ x → x ∈ˢ u)` 说的是，若在结构中 `y` 是 `x` 的元素，且在小关系中 `x` 属于 `u`，则 `y` 属于 `u`。由于这里的类由对固定集合 `u` 的小成员关系给出，`u` 的传递性见证就是通常的对元素之元素的封闭性；它属于 `Type (ℓ-suc ℓ)`，因为它量化结构元素并返回层级 `ℓ` 的命题。
+传递性谓词的表述与绝对性章完全一致：`Transitive (λ x → x ∈ˢ u)` 说的是，若在结构中 `y` 是 `x` 的元素，且在小关系中 `x` 属于 `u`，则 `y` 属于 `u`。由于这里的类由对固定集合 `u` 的小成员关系给出，`u` 的传递性见证就是通常的对元素之元素的封闭性；它属于 `Type (ℓ-suc ℓ)`，因为它量化结构元素并返回等级 `ℓ` 的命题。
 <!--ja-->
 推移性の述語は絶対性の章とまったく同じ形で述べられる。`Transitive (λ x → x ∈ˢ u)` は、構造において `y` が `x` の要素であり、小関係で `x` が `u` に属するなら `y` も `u` に属する、ということである。ここでのクラスは固定された集合 `u` への小所属で与えられるので、`u` の推移性の証拠は通常の「要素の要素についての閉性」である。構造の要素を量化しレベル `ℓ` の命題を返すため、その型は `Type (ℓ-suc ℓ)` になる。
 <!--/-->
@@ -164,7 +164,7 @@ For each set `x`, the map `π`{.Agda} should send `x` to the set of collapse val
 <!--en-->
 The index type `Fiber x` selects the filtered members: an index `m` into the presentation of `x` such that the named element `⟪ x ⟫↪ m` is a small member of `X`. Because the filter uses the small membership, itself a proposition at level `ℓ`, the index type lives in `Type ℓ` and the resulting set is legitimately small. The recursive step then presents a new set: indices are the index pairs, and each index names `rec` applied to the corresponding member `⟪ x ⟫↪ m` of `x`, together with the membership proof `member x m` that the recursion principle requires to justify the recursive call. Note the direction of information flow: `fiber` is not used here; the carrier-membership witness is carried inside the index pair as data.
 <!--zh-->
-索引类型 `Fiber x` 选取被过滤的元素：`x` 的呈现中的一个索引 `m`，使得所指名的元素 `⟪ x ⟫↪ m` 是 `X` 的小元素。由于过滤使用小成员关系 (它本身是层级 `ℓ` 的命题)，索引类型落在 `Type ℓ` 中，所得的集合合法地是小的。递归步随后呈现一个新集合：索引就是这些索引对，每个索引指名 `rec` 作用于 `x` 的相应元素 `⟪ x ⟫↪ m` 的值，并附带递归原理所需的成员关系证明 `member x m` 以保证递归调用合法。注意信息的流向：这里没有用 `fiber`；载体成员关系的见证作为数据随索引对一起携带。
+索引类型 `Fiber x` 选取被过滤的元素：`x` 的呈现中的一个索引 `m`，使得所指名的元素 `⟪ x ⟫↪ m` 是 `X` 的小元素。由于过滤使用小成员关系 (它本身是等级 `ℓ` 的命题)，索引类型落在 `Type ℓ` 中，所得的集合合法地是小的。递归步随后呈现一个新集合：索引就是这些索引对，每个索引指名 `rec` 作用于 `x` 的相应元素 `⟪ x ⟫↪ m` 的值，并附带递归原理所需的成员关系证明 `member x m` 以保证递归调用合法。注意信息的流向：这里没有用 `fiber`；载体成员关系的见证作为数据随索引对一起携带。
 <!--ja-->
 インデックス型 `Fiber x` はフィルタリングされた要素を選ぶ。`x` の提示におけるインデックス `m` で、名指しされた要素 `⟪ x ⟫↪ m` が `X` の小所属を持つものである。フィルタはそれ自身レベル `ℓ` の命題である小所属を使うので、インデックス型は `Type ℓ` に属し、得られる集合は正当に小さくなる。再帰のステップは新しい集合を提示する。インデックスがインデックスの組であり、各インデックスは、`x` の対応する要素 `⟪ x ⟫↪ m` への `rec` の適用を名指す。再帰呼び出しを正当化するため、所属証明 `member x m` も添えられる。情報の流れの向きに注意してほしい。ここでは `fiber` は使われず、台への所属の証拠はデータとしてインデックスの組の中に担われている。
 <!--/-->

@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -67,7 +67,7 @@ open import L.InjectionComposition {ℓ} lem public using ( module Relation )
 For an infinite cardinal `κ` of `L`, the set of ordered pairs of members of `κ` injects into `κ` itself, by an internal coded injection. This chapter builds that injection. The route runs through the Gödel order on pairs: the order is written as a formula of the first-order object language, read off at the ordinal `κ` as the external Gödel order, and collapsed to an order type that the counting lemmas compare with `κ`. The chapter works at a fixed universe level `ℓ`, under excluded middle at the next level, the one classical assumption on which the ordinal comparisons below depend.
 <!--zh-->
 
-对 `L` 中的无穷基数 `κ`，其元素的有序对所成之集可经 `L` 内部的编码单射注入 `κ` 自身。本章构造这个单射。路线经由对上的 Gödel 序：把这条序写成第一阶对象语言的公式，在序数 `κ` 处读作外部的 Gödel 序，再塌缩到序型，由计数引理与 `κ` 比较。本章在固定的宇宙层级 `ℓ` 上工作，使用高一层的排中律，即下文所有序数比较所依赖的唯一经典假设。
+对 `L` 中的无穷基数 `κ`，其元素的有序对所成之集可经 `L` 内部的编码单射注入 `κ` 自身。本章构造这个单射。路线经由对上的 Gödel 序：把这条序写成第一阶对象语言的公式，在序数 `κ` 处读作外部的 Gödel 序，再塌缩到序型，由计数引理与 `κ` 比较。本章在固定的宇宙等级 `ℓ` 上工作，使用高一级的排中律，即下文所有序数比较所依赖的唯一经典假设。
 <!--ja-->
 
 `L` の無限基数 `κ` に対し、その要素の順序対からなる集合は、`L` の内部での符号化された単射によって `κ` 自身へ注入される。本章はこの単射を構成する。道筋は対の上の Gödel 順序を経由する。順序を一階の対象言語の論理式として書き下し、順序数 `κ` のところで外部の Gödel 順序として読み、崩壊によって順序型へ落とし、計数の補題によって `κ` と比較する。本章は固定された宇宙レベル `ℓ` の上で、一つ上のレベルの排中律、すなわち以下の順序数の比較が依存する唯一の古典的仮定のもとで進む。
@@ -76,7 +76,7 @@ For an infinite cardinal `κ` of `L`, the set of ordered pairs of members of `κ
 <!--en-->
 The construction is not constructive throughout, and the reason lies in the mathematics rather than in the formalism. To order the pairs of an ordinal one must decide, for two ordinals `a` and `b`, whether `a` belongs to `b`; and every classical decision of this chapter is an instance of that single question. The module therefore receives excluded middle at level `ℓ-suc ℓ` as explicit data, the level of the membership propositions being decided.
 <!--zh-->
-这一构造并非处处构造性的，其原因在数学而不在形式化。要为序数的有序对排序，就必须对两个序数 `a` 与 `b` 判定 `a` 是否属于 `b`；本章的每个经典判定都是这同一个问题的实例。模块因此以显式数据接收层级 `ℓ-suc ℓ` 上的排中律，那正是被判定成员关系命题所在的层级。
+这一构造并非处处构造性的，其原因在数学而不在形式化。要为序数的有序对排序，就必须对两个序数 `a` 与 `b` 判定 `a` 是否属于 `b`；本章的每个经典判定都是这同一个问题的实例。模块因此以显式数据接收等级 `ℓ-suc ℓ` 上的排中律，那正是被判定成员关系命题所在的等级。
 <!--ja-->
 この構成がすべて構成的なわけではなく、その理由は形式化ではなく数学にある。順序数の対を順序づけるには、二つの順序数 `a` と `b` について `a` が `b` に属するかを判定しなければならない。本章の古典的な判定はどれもこの一つの問いの実例である。そこでモジュールは、レベル `ℓ-suc ℓ` の排中律を明示的なデータとして受け取る。判定される所属の命題の住むレベルである。
 <!--/-->
@@ -603,7 +603,7 @@ The outward direction consumes the six nested truncations in turn: satisfaction 
 <!--en-->
 The two pair equations are transported along the adequacy paths, and the first maximum datum is carried to the ambient level. The six existential witnesses live at the lifted semantic level, so the affirmation case passes unchanged while the refutation case is lowered out of the lifting.
 <!--zh-->
-两条对等式沿充分性路径传输；第一份最大值数据被搬运到外围层级。六个存在见证处于被提升的语义层，因此肯定的情形原样保留，反驳的情形则被从提升中降出。
+两条对等式沿充分性路径传输；第一份最大值数据被搬运到外围等级。六个存在见证处于被提升的语义层，因此肯定的情形原样保留，反驳的情形则被从提升中降出。
 <!--ja-->
 二つの対の等式は妥当性のパスに沿って輸送され、第一の最大値のデータは周囲のレベルへ運ばれる。六つの存在の証人は持ち上げられた意味の水準に住むので、肯定の場合はそのまま残り、反証の場合は持ち上げの外へ降ろされる。
 <!--/-->
@@ -2445,7 +2445,7 @@ The adequacy of the successor clause is recorded once: satisfaction of the succe
 <!--en-->
 Reading the formula outward eliminates the truncated disjunction into the propositional witness type. The successor clause is converted by adequacy, while propositional resizing lowers the refutation in the middle clause from its lifted universe; the top clause already has the required form.
 <!--zh-->
-向外读取公式时，将命题截断下的析取消去到同为命题的见证类型中。后继子句由充分性转换；中间子句中的反驳则通过命题换级从提升后的宇宙降回所需层级；顶端子句已经具有所需形式。
+向外读取公式时，将命题截断下的析取消去到同为命题的见证类型中。后继子句由充分性转换；中间子句中的反驳则通过命题换级从提升后的宇宙降回所需等级；顶端子句已经具有所需形式。
 <!--ja-->
 論理式を外向きに読むと、命題的切り詰めの下の論理和を、やはり命題である証人型へ除去する。後続の節は妥当性によって変換し、中間の節の反証は命題リサイズによって持ち上げられた宇宙から必要なレベルへ戻す。頂点の節はすでに必要な形である。
 <!--/-->

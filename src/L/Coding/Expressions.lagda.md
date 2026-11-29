@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 To keep a first-order description of a compound value in the bounded fragment, fixed pieces are named by constants and each witness is bounded. Everything here takes place at one fixed level `ℓ`: the ambient hierarchy is `V ℓ`, and the model whose elements the bounded quantifiers range over is the constructible one sitting inside it. Since a satisfaction judgment compares truth values, the facts the formulas assert are propositions in `hProp (ℓ-suc ℓ)`.
 <!--zh-->
-要让复合集合取值的一阶描述留在有界片段中，固定部件由常元命名，每个见证都受集合界定。这里的一切都固定在一个层 `ℓ` 上：周遭层级是 `V ℓ`，有界量词所遍历其元素的模型，是栖身于其中的可构造模型。由于满足判断比较的是真值，这些公式所断言的事实便是`hProp (ℓ-suc ℓ)` 中的命题。
+要让复合集合取值的一阶描述留在有界片段中，固定部件由常元命名，每个见证都受集合界定。这里的一切都固定在一个等级 `ℓ` 上：周遭层级是 `V ℓ`，有界量词所遍历其元素的模型，是栖身于其中的可构造模型。由于满足判断比较的是真值，这些公式所断言的事实便是`hProp (ℓ-suc ℓ)` 中的命题。
 <!--ja-->
 複合的な集合の値を一階の有界論理式で記述するには、固定された部分を定数で名指し、各証人を集合で限界づける。ここでのすべては、ひとつの固定されたレベル `ℓ` の上で行われる。周囲の階層は `V ℓ` であり、有界量化子がその要素を渡る模型は、その中に置かれた構成可能模型である。充足の判断は真理値を比較するものなので、これらの論理式が主張する事実は、`hProp (ℓ-suc ℓ)` の命題になる。
 <!--/-->
@@ -97,7 +97,7 @@ The numerals need one compatibility fact. The internal numeral `numeralL k` real
 <!--en-->
 The ambient hierarchy `V ℓ` is an h-set, so the equality of two of its sets is a proposition and can sit inside a truth value; this is what makes the packaged equations below legitimate. The natural numbers enter as sets: `# k` is the von Neumann numeral in the hierarchy and `sucV` its successor operation, a notion distinct from any universe level and from the arity indices the codes carry. Propositional truncation gives mere existence, and eliminating it is legitimate only into a proposition-valued target, a restriction the pair reader's outward proof honors explicitly.
 <!--zh-->
-周遭层级 `V ℓ` 是一个 h-集合，故其中两个集合的相等是命题，可以放进真值之内；这正是下文打包等式得以成立的原因。自然数以集合身份进入：`# k` 是层级中的冯·诺伊曼数码，`sucV` 是其后继运算，它既不同于任何宇宙层级，也不同于码所带的元数指标。命题截断给出单纯存在，其消去只在取值为命题的目标中合法；配对读式的向外证明将显式遵守这一限制。
+周遭层级 `V ℓ` 是一个 h-集合，故其中两个集合的相等是命题，可以放进真值之内；这正是下文打包等式得以成立的原因。自然数以集合身份进入：`# k` 是层级中的冯·诺伊曼数码，`sucV` 是其后继运算，它既不同于任何宇宙等级，也不同于码所带的元数指标。命题截断给出单纯存在，其消去只在取值为命题的目标中合法；配对读式的向外证明将显式遵守这一限制。
 <!--ja-->
 周囲の階層 `V ℓ` は h-集合なので、その二つの集合の等しさは命題であり、真理値の中に置ける。これが後の梱包された等式を正当化するものである。自然数は集合として現れる。`# k` は階層におけるフォン・ノイマンの数項、`sucV` はその後者演算であり、宇宙レベルとも、符号が持つアリティの指標とも別の概念である。命題的切り捨ては単なる存在を与え、その消去が正当なのは命題値の対象に限られる。対の読みの外向きの証明はこの制限を明示的に守る。
 <!--/-->
@@ -111,7 +111,7 @@ open InfinitySet using ( #_; sucV )
 <!--en-->
 The truth values at work are the propositions of `hProp` at level `ℓ-suc ℓ`, each packaged with its own proof of propositionhood, and the connectives and quantifiers act directly on these propositions. The model's carrier `S` consists of the pairs of an ambient set and a constructibility certificate. The absoluteness machinery is set up once for this situation: the structure being relativized is the hierarchy `𝒮ᵥ`, the class selecting the submodel is `isL`, transitivity is what keeps Δ₀ formulas absolute, satisfaction is written `⊨`, term interpretation `⟦_⟧`, and an environment is a vector of model elements.
 <!--zh-->
-这里使用的真值是层 `ℓ-suc ℓ` 的 `hProp` 命题，每个都连同「它是命题」的证明打包，联结词与量词直接作用在这些命题上。模型的载体 `S` 由「周遭集合配可构造性证书」的对组成。绝对性机制针对这一情形一次性设立：被相对化的结构是层级 `𝒮ᵥ`，挑选子模型的类是 `isL`，传递性使 Δ₀ 公式保持绝对；满足记作 `⊨`，词项解释记作 `⟦_⟧`，环境是模型元素的向量。
+这里使用的真值是等级 `ℓ-suc ℓ` 的 `hProp` 命题，每个都连同「它是命题」的证明打包，联结词与量词直接作用在这些命题上。模型的载体 `S` 由「周遭集合配可构造性证书」的对组成。绝对性机制针对这一情形一次性设立：被相对化的结构是层级 `𝒮ᵥ`，挑选子模型的类是 `isL`，传递性使 Δ₀ 公式保持绝对；满足记作 `⊨`，词项解释记作 `⟦_⟧`，环境是模型元素的向量。
 <!--ja-->
 ここで使う真理値はレベル `ℓ-suc ℓ` の `hProp` の命題であり、それぞれ「それが命題である証明」とともに梱包され、結合子と量化子はこれらの命題に直接作用する。模型の台 `S` は、周囲の集合と構成可能性の証明の対からなる。絶対性の仕組みはこの状況に対して一度だけ設けられる。相対化される構造は階層 `𝒮ᵥ`、部分模型を選ぶクラスは `isL`、Δ₀ 論理式を絶対的に保つのが推移性である。充足は `⊨`、項の解釈は `⟦_⟧` と書き、環境は模型の要素からなるベクトルである。
 <!--/-->

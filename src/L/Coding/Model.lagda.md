@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The two worlds sit at one universe level `ℓ`. An assignment for the inner language is a vector of elements of the carrier `S`, each an ambient set with its constructibility certificate; an ambient fact, by contrast, is stated about the underlying sets obtained by projecting every entry with `fst`. Every adequacy statement of this chapter takes the form of an identification between a satisfaction judgment at such a paired assignment and a fact about the projected one, and the projections must be handled once, correctly, before any set theory can happen.
 <!--zh-->
-两个世界处在同一宇宙层级 `ℓ`。内层语言的赋值是由载体 `S` 的元素组成的向量，每个元素是一个周遭集合连同其可构造性证书；而外部事实则是关于用 `fst` 把每项投影后所得的底层集合来陈述的。本章每条充分性陈述的形状，都是把「在该配对赋值处的满足判断」与「关于投影后赋值的事实」等同起来；投影必须先一次性、正确地处理完毕，集合论的论证才能开始。
+两个世界处在同一宇宙等级 `ℓ`。内层语言的赋值是由载体 `S` 的元素组成的向量，每个元素是一个周遭集合连同其可构造性证书；而外部事实则是关于用 `fst` 把每项投影后所得的底层集合来陈述的。本章每条充分性陈述的形状，都是把「在该配对赋值处的满足判断」与「关于投影后赋值的事实」等同起来；投影必须先一次性、正确地处理完毕，集合论的论证才能开始。
 <!--ja-->
 二つの世界は同じ宇宙レベル `ℓ` の上にある。内側の言語の割り当ては、台 `S` の要素からなるベクトルであり、各要素は周囲の集合に構成可能性の証明書を添えたものである。これに対して周囲の事実は、`fst` で各項目を射影して得られる底の集合について述べられる。本章の妥当性の主張はどれも、このような対の形の割り当てでの充足の判断と、射影された割り当てについての事実とを同一視する形を取る。集合論の議論を始める前に、射影を一度、正しく処理しておかねばならない。
 <!--/-->
@@ -111,7 +111,7 @@ Some existence statements in the chapter are deliberately weak. When a graph mem
 <!--en-->
 Truth values are propositions at level `ℓ-suc ℓ`: a formula does not evaluate to a boolean but to an `hProp`, packaging an underlying type with the proof that it is a proposition. The carrier `S` of the inner structure is thereby fixed as well: its elements are exactly the pairs of an ambient set and a constructibility certificate. Throughout what follows, `γ ⊨ φ` means satisfaction in the constructible model, and `⟦ t ⟧ γ` is an element of `S`, a set with its certificate.
 <!--zh-->
-真值是层 `ℓ-suc ℓ` 上的命题：公式不取值为布尔值，而取值为一个 `hProp`，即底层类型连同「它是命题」的证明的包装。由此内层结构的载体 `S` 也随之固定：它的元素恰是环境集合与可构造性证书组成的对。此后，`γ ⊨ φ` 一律指在可构造模型中的满足，而 `⟦ t ⟧ γ` 是 `S` 的元素，即一个集合连同其证书。
+真值是等级 `ℓ-suc ℓ` 上的命题：公式不取值为布尔值，而取值为一个 `hProp`，即底层类型连同「它是命题」的证明的包装。由此内层结构的载体 `S` 也随之固定：它的元素恰是环境集合与可构造性证书组成的对。此后，`γ ⊨ φ` 一律指在可构造模型中的满足，而 `⟦ t ⟧ γ` 是 `S` 的元素，即一个集合连同其证书。
 <!--ja-->
 真理値はレベル `ℓ-suc ℓ` の命題である。論理式はブール値ではなく `hProp` に評価され、それは底にある型と「それが命題である」ことの証明を包んだものである。これにより内側の構造の台 `S` も固定される。その要素は、周囲の集合と構成可能性の証明書の対にほかならない。以後、`γ ⊨ φ` は構成可能モデルにおける充足を意味し、`⟦ t ⟧ γ` は `S` の要素、すなわち証明書を伴う集合である。
 <!--/-->

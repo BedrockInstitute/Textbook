@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The chapter runs under a single classical hypothesis, stated once as a module parameter: an instance of `LEM (ℓ-suc ℓ)`. Recall its shape from the foundations: for each proposition `P : hProp (ℓ-suc ℓ)`, it returns either a proof of `⟨ P ⟩` or a refutation, a map from `⟨ P ⟩` into the empty type. This level matches `⊆ᵇ-prop A B : hProp (ℓ-suc ℓ)` and the membership propositions decided inside the counterexample argument. Keeping the assumption as an explicit module parameter records the classical input at each use of this module.
 <!--zh-->
-全章只在模块参数的形式下使用一条经典假设：`LEM (ℓ-suc ℓ)` 的一个实例。回顾基础层的形状：对每个命题 `P : hProp (ℓ-suc ℓ)`，它返回 `⟨ P ⟩` 的证明，或一个反驳，即从 `⟨ P ⟩` 映入空类型的映射。这个层级恰好匹配 `⊆ᵇ-prop A B : hProp (ℓ-suc ℓ)` 以及反例论证中被判定的成员关系命题。把假设保留为显式模块参数，会在每次使用本模块时记录经典输入。
+全章只在模块参数的形式下使用一条经典假设：`LEM (ℓ-suc ℓ)` 的一个实例。回顾基础层的形状：对每个命题 `P : hProp (ℓ-suc ℓ)`，它返回 `⟨ P ⟩` 的证明，或一个反驳，即从 `⟨ P ⟩` 映入空类型的映射。这个等级恰好匹配 `⊆ᵇ-prop A B : hProp (ℓ-suc ℓ)` 以及反例论证中被判定的成员关系命题。把假设保留为显式模块参数，会在每次使用本模块时记录经典输入。
 <!--ja-->
 本章はただ一つの古典的仮定の下で進む。それはモジュールパラメータとして一度だけ宣言される `LEM (ℓ-suc ℓ)` の実例である。基礎の章で確めた形を思い出してほしい。各命題 `P : hProp (ℓ-suc ℓ)` に対し、`⟨ P ⟩` の証明か、あるいは `⟨ P ⟩` を空型へ写す反証を返す。このレベルは `⊆ᵇ-prop A B : hProp (ℓ-suc ℓ)` と、反例の議論で判定する所属命題に一致する。仮定を明示的なモジュールパラメータとして保つことで、このモジュールを使うたびに古典的入力が記録される。
 <!--/-->
@@ -46,7 +46,7 @@ Two ingredients from the ambient hierarchy make the proof shorter than the textb
 
 任两个序数，或一者属于另一者，或二者相等。本章把这种比较所需的经典步骤单独列出，并说明为何需要显式假设。
 
-迄今关于序数的一切都是闭包：零是序数，后继是，并也是，上界存在。闭包陈述关乎建造；它们从不需要**判定**任何东西。三歧要判定。给定两个彼此之间不假设任何关系的序数，它要回答三种互斥情形中的哪一种成立，本章从显式的排中律参数取得这一判定。所以本章把排中律取作模块参数，采用基础层定下的逐层级打包形式，使用 `ord-tri` 的模块都显式接收这个参数。
+迄今关于序数的一切都是闭包：零是序数，后继是，并也是，上界存在。闭包陈述关乎建造；它们从不需要**判定**任何东西。三歧要判定。给定两个彼此之间不假设任何关系的序数，它要回答三种互斥情形中的哪一种成立，本章从显式的排中律参数取得这一判定。所以本章把排中律取作模块参数，采用基础层定下的逐级打包形式，使用 `ord-tri` 的模块都显式接收这个参数。
 
 来自环境层级的两样材料使证明比教科书版本更短。正则公理给出良基归纳，而且要用两次，两个自变量各一次。外延性意味着互相包含**就是**相等，故相等那一情形无须另行处理。排中律既判定两个方向的包含，也判定把包含失败转成截断反例时所需的成员关系命题。
 <!--ja-->
@@ -103,7 +103,7 @@ The proof pivots on one relation: pointwise inclusion. If it holds both ways, ex
 <!--zh-->
 ## 包含，及其失败的见证
 
-证明围绕一个关系展开：逐点包含。若它双向成立，外延性使两个序数相等；若它在某一方向失败，排中律给出一个截断的反例元素；良基归纳与传递性再把这个反例转成严格比较。本小节固定这个关系及其打包方式。注意层级运算已经说明的事：包含住在 `Type (ℓ-suc ℓ)`，这正是所给排中律实例能判定它的那一层。
+证明围绕一个关系展开：逐点包含。若它双向成立，外延性使两个序数相等；若它在某一方向失败，排中律给出一个截断的反例元素；良基归纳与传递性再把这个反例转成严格比较。本小节固定这个关系及其打包方式。注意等级运算已经说明的事：包含住在 `Type (ℓ-suc ℓ)`，这正是所给排中律实例能判定它的那一级。
 <!--ja-->
 ## 包含と、その失敗を示す証人
 
@@ -113,7 +113,7 @@ The proof pivots on one relation: pointwise inclusion. If it holds both ways, ex
 <!--en-->
 Inclusion of `A` in `B` is not a primitive here but a defined notion: every member `x` of `A`, in the structure sense, must be a member of `B`. Each membership `x ∈ˢ A` is an `hProp` proposition, so the definition quantifies over the carrier `S` and over propositions at level `ℓ`, which places the whole relation in `Type (ℓ-suc ℓ)`. The matching hProp packaging attaches the propositionhood proof: a dependent function into a proposition is again a proposition, applied twice to the two nested function types. This matters because the excluded middle is decided per hProp, and it is exactly this packaged statement that the proof will hand to `lem`.
 <!--zh-->
-`A` 包含于 `B` 在这里不是初始概念而是定义出来的：`A` 的每个元素 `x`，在结构意义下，必须是 `B` 的元素。每个成员关系 `x ∈ˢ A` 是 `hProp` 中的命题，因此定义量化了载体 `S` 与 `ℓ` 层的命题，把整个关系放进 `Type (ℓ-suc ℓ)`。配套的 hProp 打包附上命题性的证明：到命题的依赖函数仍是命题，把这一点对两层嵌套的函数类型各用一次。这很重要，因为排中律是逐 hProp 判定的，而证明交给 `lem` 的正是这个打包后的陈述。
+`A` 包含于 `B` 在这里不是初始概念而是定义出来的：`A` 的每个元素 `x`，在结构意义下，必须是 `B` 的元素。每个成员关系 `x ∈ˢ A` 是 `hProp` 中的命题，因此定义量化了载体 `S` 与等级 `ℓ` 的命题，把整个关系放进 `Type (ℓ-suc ℓ)`。配套的 hProp 打包附上命题性的证明：到命题的依赖函数仍是命题，把这一点对两层嵌套的函数类型各用一次。这很重要，因为排中律是逐 hProp 判定的，而证明交给 `lem` 的正是这个打包后的陈述。
 <!--ja-->
 `A` が `B` に含まれることはここでは原始概念ではなく定義された概念である。`A` の各要素 `x` は、構造の意味で、`B` の要素でなければならない。各所属 `x ∈ˢ A` は `hProp` の命題なので、この定義は台 `S` とレベル `ℓ` の命題を量化し、関係全体を `Type (ℓ-suc ℓ)` に置く。対応する hProp のパッケージングは命題性の証明を添える。命題への依存関数は再び命題であり、これを入れ子になった二つの関数型にそれぞれ適用する。これが重要なのは、排中律が hProp ごとに判定されるからであり、証明が `lem` に渡すのはまさにこのパッケージされた命題である。
 <!--/-->
@@ -151,7 +151,7 @@ Here is the one genuinely classical step. From a *failure* of inclusion the proo
 <!--en-->
 The statement is a conditional: if inclusion `A ⊆ᵇ B` is refutable, then a truncated witness exists, a member `a` of `A` with `a ∉ B`. The conclusion is deliberately an existence claim under `∥ ∥₁` rather than a chosen pair. The first classical move decides the truncated existence statement `Witness` itself. Note the level bookkeeping: the witness statement is an hProp at `ℓ-suc ℓ`, exactly where the module's `lem` applies, so no lifting is needed. In the positive branch the witness is already in hand; the interesting branch is the negative one.
 <!--zh-->
-陈述是条件式的：若包含 `A ⊆ᵇ B` 可被反驳，则存在一个截断的见证，即 `A` 的一个元素 `a` 使 `a ∉ B`。结论刻意写成 `∥ ∥₁` 下的存在陈述，而非选定的对。第一步经典动作是判定截断的存在陈述 `Witness` 本身。注意层级的记账：见证陈述是 `ℓ-suc ℓ` 处的 hProp，恰好是模块的 `lem` 适用的地方，因此无须抬升。正分支中见证已在手；有趣的是负分支。
+陈述是条件式的：若包含 `A ⊆ᵇ B` 可被反驳，则存在一个截断的见证，即 `A` 的一个元素 `a` 使 `a ∉ B`。结论刻意写成 `∥ ∥₁` 下的存在陈述，而非选定的对。第一步经典动作是判定截断的存在陈述 `Witness` 本身。注意等级的记账：见证陈述是 `ℓ-suc ℓ` 处的 hProp，恰好是模块的 `lem` 适用的地方，因此无须抬升。正分支中见证已在手；有趣的是负分支。
 <!--ja-->
 この主張は条件文である。包含 `A ⊆ᵇ B` が反証可能なら、切り詰められた証人、すなわち `a ∉ B` を満たす `A` の要素 `a` が存在する。結論は選ばれた対ではなく、意図的に `∥ ∥₁` の下の存在主張になっている。最初の古典的な動作は、切り詰められた存在文 `Witness` 自体を判定することである。レベルの計算に注意してほしい。証人の文は `ℓ-suc ℓ` の hProp であり、モジュールの `lem` が適用できるちょうどその場所にあるので、持ち上げは不要である。肯定的な分岐では証人はすでに手にあり、興味があるのは否定的な分岐である。
 <!--/-->
@@ -226,7 +226,7 @@ Everything is now in place for the main theorem. The comparison is stated as a t
 <!--en-->
 The statement `Tri A B` packages the three possible answers in one type, built from nested sums. Its two outer cases are membership in the structure sense; the middle case is a path of equality. The type sits at `Type (ℓ-suc ℓ)`, which is the level forced by the membership propositions inside it.
 <!--zh-->
-陈述 `Tri A B` 把三种可能的答案打包进一个类型，由嵌套的和构造。外侧两种情形是结构意义的成员关系；中间情形是相等的路径。类型位于 `Type (ℓ-suc ℓ)`，这是其内部的成员关系命题所要求的层级。
+陈述 `Tri A B` 把三种可能的答案打包进一个类型，由嵌套的和构造。外侧两种情形是结构意义的成员关系；中间情形是相等的路径。类型位于 `Type (ℓ-suc ℓ)`，这是其内部的成员关系命题所要求的等级。
 <!--ja-->
 主張 `Tri A B` は三つの答えを一つの型にまとめ、入れ子になった直和で組み立てる。外側の二つの場合は構造の意味での所属であり、中央の場合は等号のパスである。この型は `Type (ℓ-suc ℓ)` に住み、これは内部の所属命題が要求するレベルである。
 <!--/-->

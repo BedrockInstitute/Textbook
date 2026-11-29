@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The argument is uniform in the universe level and uses only the displayed instance `lem : LEM (ℓ-suc ℓ)` of excluded middle. In particular, the later passage to an internal cardinal representative does not add a hidden assumption that the original ordinal `δ` is a cardinal.
 <!--zh-->
-论证对宇宙层级一致，只使用明示的排中律实例 `lem : LEM (ℓ-suc ℓ)`。特别地，后文转到内部基数代表时，并未暗中增加「原序数 `δ` 是基数」这一假设。
+论证对宇宙等级一致，只使用明示的排中律实例 `lem : LEM (ℓ-suc ℓ)`。特别地，后文转到内部基数代表时，并未暗中增加「原序数 `δ` 是基数」这一假设。
 <!--ja-->
 議論は宇宙レベルについて一様であり、明示された排中律の実例 `lem : LEM (ℓ-suc ℓ)` だけを使う。とくに、後で内部の基数代表へ移ることによって、もとの順序数 `δ` が基数であるという仮定が暗黙に加わることはない。
 <!--/-->

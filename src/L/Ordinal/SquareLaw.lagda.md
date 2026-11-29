@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The chapter works at a fixed universe level ℓ, and it takes one classical assumption as a module parameter: a decision of every proposition at level ℓ-suc ℓ. The comparisons established later need this, because ordinal trichotomy and least-element search each settle a mere-existence question by excluded middle. Keeping the assumption as an explicit parameter records exactly which classical input each construction consumes.
 <!--zh-->
-本章在固定的宇宙层级 ℓ 上工作，并取一个经典假设作为模块参数：层级 ℓ-suc ℓ 上每个命题的判定。后文建立的比较需要它，因为序数三歧与最小元搜索各自要用排中律判定一个单纯存在性问题。把这个假设保留为显式参数，恰好记录了每个构造消耗的是哪一份经典输入。
+本章在固定的宇宙等级 ℓ 上工作，并取一个经典假设作为模块参数：等级 ℓ-suc ℓ 上每个命题的判定。后文建立的比较需要它，因为序数三歧与最小元搜索各自要用排中律判定一个单纯存在性问题。把这个假设保留为显式参数，恰好记录了每个构造消耗的是哪一份经典输入。
 <!--ja-->
 本章は固定された宇宙レベル ℓ で働き、一つの古典的仮定をモジュールパラメータとして取る。それはレベル ℓ-suc ℓ のすべての命題に対する判定である。後に確立される比較にはこれが必要である。順序数の三分法も最小要素の探索も、単なる存在の問いを排中律で決着させるからである。この仮定を明示的なパラメータとして残すことで、各構成がどの古典的入力を消費するかが正確に記録される。
 <!--/-->
@@ -121,7 +121,7 @@ open import Cubical.HITs.CumulativeHierarchy.Constructions
 <!--en-->
 Well-foundedness is carried by the accessibility predicate: Acc R x holds when every R-predecessor of x is again accessible, acc packages this data, and WellFounded R asks for accessibility of every element. Accessibility certificates are handed downward in the descent arguments of this chapter. Finally, the direct operations on `hProp (ℓ-suc ℓ)` are available, making conjunction and the other logical operations on propositions available to the structure machinery used in the ordinal section.
 <!--zh-->
-良基性由可及性谓词承载：当 x 的每个 R-前驱都可及时，Acc R x 成立；acc 打包这一数据；WellFounded R 要求每个元素都可及。本章的下降论证正是逐层向下传递这些可及性证书。最后，层级 `ℓ-suc ℓ` 的 `hProp` 直接运算在此可用，使命题上的合取等逻辑运算可供序数一节使用的结构机制调用。
+良基性由可及性谓词承载：当 `x`{.Agda} 的每个 `R`{.Agda}-前驱都可及时，`Acc R x`{.Agda} 成立；`acc`{.Agda} 打包这一数据；`WellFounded R`{.Agda} 要求每个元素都可及。本章的下降论证正是逐层向下传递这些可及性证书。最后，等级 `ℓ-suc ℓ` 的 `hProp` 直接运算在此可用，使命题上的合取等逻辑运算可供序数一节使用的结构机制调用。
 <!--ja-->
 整礎性は到達可能性の述語によって運ばれる。x のすべての R-先行者が再び到達可能なとき Acc R x が成り立ち、acc がこのデータを包み、WellFounded R はすべての要素の到達可能性を要求する。本章の降下の議論は、この到達可能性の証明書を下へ下へと受け渡してゆく。最後に、レベル `ℓ-suc ℓ` の `hProp` 上の直接の演算を利用し、命題上の連言などの論理演算を、順序数の節で使う構造の仕組みから利用できるようにする。
 <!--/-->
@@ -166,7 +166,7 @@ connex w a b ¬ab ¬ba with SWO.tri∙ w a b
 <!--en-->
 The product is set up generically. The first factor carries a strict well-order u on X, giving access to its relation, its trichotomy and its well-foundedness. The second factor carries any relation _<ᵥ_ on Y that is well founded; no trichotomy or transitivity is demanded of it, since the product will only ever need to descend along it. Both relations are valued at level ℓ-suc ℓ, the level at which the later ordinal comparisons live.
 <!--zh-->
-乘积以一般方式建立。第一因子带 X 上的严格良序 u，从而可使用其关系、三歧性与良基性。第二因子带 Y 上任意良基的关系 _<ᵥ_；不要求它有三歧性或传递性，因为乘积只需沿它下降。两个关系都取值于层级 ℓ-suc ℓ，即后文序数比较所处的层级。
+乘积以一般方式建立。第一因子带 `X`{.Agda} 上的严格良序 `u`{.Agda}，从而可使用其关系、三歧性与良基性。第二因子带 `Y`{.Agda} 上任意良基的关系 `_<ᵥ_`{.Agda}；不要求它有三歧性或传递性，因为乘积只需沿它下降。两个关系都取值于等级 `ℓ-suc ℓ`{.Agda}，即后文序数比较所处的等级。
 <!--ja-->
 積は一般的に設定される。第一因子には X 上の狭義整列順序 u が伴い、その関係・三分法・整礎性が使える。第二因子には Y 上の任意の整礎な関係 _<ᵥ_ が伴う。三分割法や推移性は要求されない。積がこの関係に求めるのは降下だけだからである。両方の関係はレベル ℓ-suc ℓ で値をとる。これは後の順序数の比較が住むレベルである。
 <!--/-->
@@ -699,7 +699,7 @@ wf³ は prodWF の二度目の適用にすぎず、`_≺³_` は追加の作業
 <!--en-->
 The first two cases of `subrel` are direct. When the grades are already strictly ordered, the step `inl h` is itself a top-tier step of `_≺³_`, since both relations share the outer component ≺₁. When the grades tie and the first coordinates are strictly ordered, the target relation requires proof that neither grade direction holds before descending a tier; `¬<₁` on each side, applied to the tie path and its symmetry, supplies exactly those two refutations, after which `inl h` places the strict first-coordinate step on the second tier.
 <!--zh-->
-subrel 的前两种情形是直接的。当级差已经严格有序时，步骤 `inl h` 本身就是 `_≺³_` 的顶层步骤，因为两个关系共用外层分量 ≺₁。当级差相等而第一坐标严格有序时，目标关系要求在降层之前证明级差的两个方向都不成立；对等值路径及其对称各用一次 ¬<₁ 恰好给出这两个反驳，随后 `inl h` 把严格的第一坐标步骤放到第二层。
+subrel 的前两种情形是直接的。当级差已经严格有序时，步骤 `inl h` 本身就是 `_≺³_` 的顶层步骤，因为两个关系共用外层分量 ≺₁。当级差相等而第一坐标严格有序时，目标关系要求在降级之前证明级差的两个方向都不成立；对等值路径及其对称各用一次 ¬<₁ 恰好给出这两个反驳，随后 `inl h` 把严格的第一坐标步骤放到第二层。
 <!--ja-->
 subrel の最初の二つの場合は直接的である。級がすでに真に順序づけられているなら、ステップ `inl h` はそれ自体が `_≺³_` の最上段のステップである。両関係が外側の成分 ≺₁ を共有するからだ。級が一致し第一座標が真に狭い場合、目標の関係は一段降りる前に級のどちらの向きも成り立たないことの証明を要求する。一致の経路とその対称にそれぞれ ¬<₁ を適用すれば、まさにその二つの反駁が得られ、その後に `inl h` が第一座標の狭いステップを第二段に置く。
 <!--/-->
@@ -969,7 +969,7 @@ The final block abstracts away from omega. It is parameterized by a family `E : 
 <!--en-->
 Inside this setup, the inner module `NoInj` fixes a type `A` that receives an injection `into m` from every `E m`, itself injective at each level. Its theorem `no-inj` says that no injection `A → E n × E n` can exist for any `n`: the reduction is immediate, because the displayed proof simply hands the constructed finite function `g` to `no-inj-Fin (n · n)` together with its injectivity. All the work lies in defining `g` and proving `g-inj`.
 <!--zh-->
-在此设定内，内层模块 NoInj 固定一个类型 A，它从每个 `E m` 接收单射 `into m`，且该单射在每个层级上都是单的。其定理 no-inj 说：对任意 n，不存在单射 `A → E n × E n`。归约是直接的，因为所展示的证明只是把构造出的有限函数 g 连同其单射性交给 `no-inj-Fin (n · n)`。全部工作在于定义 g 并证明 g-inj。
+在此设定内，内层模块 `NoInj`{.Agda} 固定一个类型 `A`{.Agda}，它从每个 `E m` 接收单射 `into m`，且该单射在每个等级上都是单的。其定理 `no-inj`{.Agda} 说：对任意 `n`{.Agda}，不存在单射 `A → E n × E n`。归约是直接的，因为所展示的证明只是把构造出的有限函数 `g`{.Agda} 连同其单射性交给 `no-inj-Fin (n · n)`。全部工作在于定义 `g`{.Agda} 并证明 `g-inj`{.Agda}。
 <!--ja-->
 この設定のもとで、内側のモジュール NoInj は型 A を固定する。A はすべての `E m` から単射 `into m` を受け入れ、その単射は各レベルで単射である。その定理 no-inj は、任意の n に対して単射 `A → E n × E n` は存在しないと言う。帰結は直接的で、示された証明は構成した有限関数 g とその単射性を `no-inj-Fin (n · n)` に渡すだけだからである。すべての仕事は g の定義と g-inj の証明にある。
 <!--/-->

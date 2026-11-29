@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -263,7 +263,7 @@ exported here are all any consumer needs. Only the ones that read a separation
 are inside a seal; the directions back and the equations they compose into are
 outside, since none of them needs to know what the set was cut out of.
 <!--zh-->
-接着构造所需超集。`smallDom`{.Agda} 接收 `L` 元素的小族，并返回包含该族所有元素的层。这里的小族以「一个元数及该元数处的一条公式」组成的对为索引。其尺寸满足要求，因为语法是字母表所在层级上的归纳类型，而自然数索引不会提高该尺寸。所得层含有每个键，也含有其他元素；最后用分离去除这些额外元素。
+接着构造所需超集。`smallDom`{.Agda} 接收 `L` 元素的小族，并返回包含该族所有元素的层。这里的小族以「一个元数及该元数处的一条公式」组成的对为索引。其尺寸满足要求，因为语法是字母表所在等级上的归纳类型，而自然数索引不会提高该尺寸。所得层含有每个键，也含有其他元素；最后用分离去除这些额外元素。
 
 这个集合在构造处被封印。若不封印，此后每个提到它的类型都会把分离定义的展开带入转换检查，而这里导出的事实已经足够所有使用方使用。封印内部只保留读取分离结果所需的引理；由这些方向复合得到的等式放在封印外部，因为它们不依赖该集合从哪个超集中分离出来。
 <!--/-->

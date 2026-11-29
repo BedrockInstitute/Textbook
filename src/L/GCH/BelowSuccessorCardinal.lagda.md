@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -54,7 +54,7 @@ A successor cardinal is the first cardinal strictly beyond its base. Suppose `δ
 <!--en-->
 Fix one universe level and an instance of excluded middle at the level of the propositions used by the hierarchy. The classical hypothesis is explicit and precisely leveled. It is used first through ordinal trichotomy and later to decide the formula presenting `Ex`; the remaining ingredients are structural facts about `V`, `L`, ordinals and internal injections.
 <!--zh-->
-固定一个宇宙层级，并假设在层级所用的命题层上成立排中律。这个经典假设是显式的，其层级也有精确规定。证明先通过序数三分法使用它，随后又用它判定呈现 `Ex` 的公式；其余材料都是关于 `V`、`L`、序数和内部单射的结构性事实。
+固定一个宇宙等级，并假设在层级所用的命题等级上成立排中律。这个经典假设是显式的，其等级也有精确规定。证明先通过序数三分法使用它，随后又用它判定呈现 `Ex` 的公式；其余材料都是关于 `V`、`L`、序数和内部单射的结构性事实。
 <!--ja-->
 宇宙レベルを一つ固定し、階層で使われる命題のレベルにおける排中律を仮定する。この古典的仮定は明示され、そのレベルも正確に定められている。証明では、まず順序数の三分法を通して使い、後に `Ex` を表す論理式を判定するためにもう一度使う。残りの材料は `V`、`L`、順序数、内部単射についての構造的事実である。
 <!--/-->

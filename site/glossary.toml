@@ -291,16 +291,17 @@ category = "Type theory"
 id = "universe-level"
 audience = "reader"
 en = "universe level"
-zh = "宇宙层级"
+zh = "宇宙等级"
 ja = "宇宙レベル"
 presence = true
+avoid = ["zh:宇宙层级"]
 introduced_in = "Base.Prelude"
 matching = "auto"
 forms_en = ["universe levels", "universe-level"]
 recap_en = "The size index ℓ of a type universe Type ℓ; it is distinct from a homotopy level and from a layer of the constructible hierarchy."
 recap_zh = "类型宇宙 Type ℓ 的大小指标 ℓ；它不同于同伦层级，也不同于可构造层级中的一层。"
 recap_ja = "型宇宙 Type ℓ の大きさを表す添字 ℓ。ホモトピーレベルや構成可能階層の一つの層とは異なる。"
-notes = "The size index of Type; owner ruling 2026-09-11. Keep distinct from homotopy level and from a layer L_α of the constructible hierarchy."
+notes = "The size index of Type; owner ruling 2026-09-11. Keep distinct from homotopy level and from a layer L_α of the constructible hierarchy. Owner ruling 2026-10-08: zh 宇宙层级 is renamed 宇宙等级 so that 层 keeps one meaning (sheaf) and 层级 is reserved for hierarchies (累积层级, 可构造层级, Lévy 层级); 宇宙层级 is an avoid item, and a bare 层级 meaning a universe level (层级 ℓ, 位于层级, 同一层级) becomes 等级. Bare 层级 is not avoided because hierarchies keep it. 同伦层级 is unchanged and open for the owner. English and Japanese are unchanged."
 
 [[term]]
 category = "Type theory"
@@ -800,7 +801,7 @@ ja = "命題リサイズ"
 introduced_in = "Base.Impredicativity"
 matching = "auto"
 recap_en = "Propositional resizing replaces each proposition by a type-equivalent representative at a chosen universe level."
-recap_zh = "命题换级为每个命题在指定宇宙层级选取一个类型等价的代表。"
+recap_zh = "命题换级为每个命题在指定宇宙等级选取一个类型等价的代表。"
 recap_ja = "命題リサイズは、各命題を指定した宇宙レベルにある型同値な代表で置き換える。"
 avoid = ["zh:命题降级", "zh:命题降层", "zh:命题降成"]
 notes = "Owner ruling 2026-09-16: zh 命题换级 reflects that Resizing permits arbitrary source and target levels; ja retains the established transliteration."
@@ -816,7 +817,7 @@ introduced_in = "Base.Impredicativity"
 matching = "auto"
 forms_en = ["proposition-universe resizing"]
 recap_en = "Ω-resizing presents an entire proposition universe by a type in a chosen universe level."
-recap_zh = "命题宇宙换级用指定宇宙层级中的一个类型呈现整个命题宇宙。"
+recap_zh = "命题宇宙换级用指定宇宙等级中的一个类型呈现整个命题宇宙。"
 recap_ja = "命題宇宙リサイズは、命題宇宙全体を指定した宇宙レベルの型で提示する。"
 avoid = ["zh:命题宇宙降级"]
 notes = "Owner ruling 2026-09-16: this is the reader-facing name of ΩResizing."
@@ -1942,7 +1943,7 @@ category = "Set theory"
 en = "stage"
 zh = "层"
 ja = "段階"
-notes = "An individual step L_α in the construction, distinguished from the whole constructible hierarchy and from its ordinal index α. Chinese 层 approved by the owner on 2026-09-10: Yang Ruizhi calls L_α 每一层结构 in 多宇宙观幻觉, PDF p. 2, https://logic.fudan.edu.cn/doc/_yrz/multi.pdf . Use 第 α 层, 后继层, 极限层; keep universe level as 宇宙层级. 阶段 remains appropriate when describing a phase of the construction rather than naming L_α, so it is not globally banned. Japanese 段階 is unchanged; Japanese literature often writes L_α within the directly attested L-階層. See dev/literature/stage-level-hierarchy.md."
+notes = "An individual step L_α in the construction, distinguished from the whole constructible hierarchy and from its ordinal index α. Chinese 层 approved by the owner on 2026-09-10: Yang Ruizhi calls L_α 每一层结构 in 多宇宙观幻觉, PDF p. 2, https://logic.fudan.edu.cn/doc/_yrz/multi.pdf . Use 第 α 层, 后继层, 极限层; keep universe level as 宇宙等级. 阶段 remains appropriate when describing a phase of the construction rather than naming L_α, so it is not globally banned. Japanese 段階 is unchanged; Japanese literature often writes L_α within the directly attested L-階層. See dev/literature/stage-level-hierarchy.md."
 
 [[term]]
 category = "Set theory"

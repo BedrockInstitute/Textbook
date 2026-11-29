@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -46,7 +46,7 @@ open import L.Choice.Transversal {ℓ} lem using ( hasChoiceL )
 The constructible structure `𝒮ʟ` satisfies every axiom of ZF, and its canonical well-order supplies the axiom of choice. The resulting statements are `L⊨ZF`{.Agda} and `L⊨ZFC`{.Agda}. Both are proved in cubical Agda from one explicitly stated instance of excluded middle at the truth-value level of the model.
 <!--zh-->
 
-可构造结构 `𝒮ʟ` 满足 ZF 的全部公理，而它的典范良序进一步给出选择公理。所得陈述分别记作 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}。两者都在立方 Agda 中证明，只采用一项明确声明的排中律实例，其层级与模型的命题宇宙相同。
+可构造结构 `𝒮ʟ` 满足 ZF 的全部公理，而它的典范良序进一步给出选择公理。所得陈述分别记作 `L⊨ZF`{.Agda} 与 `L⊨ZFC`{.Agda}。两者都在立方 Agda 中证明，只采用一项明确声明的排中律实例，其等级与模型的命题宇宙相同。
 <!--ja-->
 
 構成可能構造 `𝒮ʟ` は ZF のすべての公理を満たし、その標準的な整列順序から選択公理も得られる。得られる主張を `L⊨ZF`{.Agda} と `L⊨ZFC`{.Agda} と記する。いずれも cubical Agda の中で証明され、モデルの命題宇宙と同じレベルにある、明示された一つの排中律だけを用いる。

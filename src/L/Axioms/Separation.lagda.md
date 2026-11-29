@@ -22,7 +22,7 @@ definability, transitivity, and Δ₀ absoluteness constructively; the classical
 dependency appears when arbitrary constants, the source set, or selected image
 values are assigned canonical least stage indices.
 <!--zh-->
-因此固定宇宙层级 `ℓ`，并取宿主层假设 `lem : LEM (ℓ-suc ℓ)`。由此得到的每条定理都在类型中显式保留这一参数。固定层上的论证只以构造方式使用可定义性、传递性与 Δ₀ 绝对性；当任意常元、源集合或选定的像值被指派典范的最早层索引时，经典依赖才实际出现。
+因此固定宇宙等级 `ℓ`，并取宿主层假设 `lem : LEM (ℓ-suc ℓ)`。由此得到的每条定理都在类型中显式保留这一参数。固定层上的论证只以构造方式使用可定义性、传递性与 Δ₀ 绝对性；当任意常元、源集合或选定的像值被指派典范的最早层索引时，经典依赖才实际出现。
 <!--ja-->
 そこで宇宙レベル `ℓ` とホスト側の仮定 `lem : LEM (ℓ-suc ℓ)` を固定する。ここから得られる各定理は、その型にこの仮定を明示的に保つ。固定した段階での議論は、定義可能性、推移性、Δ₀ 絶対性だけを構成的に使う。古典的な依存が実際に現れるのは、任意の定数、始集合、または選ばれた像の値に、正準な最小段階の添字を割り当てるときである。
 <!--/-->
@@ -73,7 +73,7 @@ Two kinds of logic must remain separate from the outset. Formulas and their
 quantifiers belong to the object language interpreted by the model. The
 statement that a truth value is decidable belongs to the host theory. We assume excluded middle at the successor universe level; it enters through the operation that assigns a constructible set its least containing stage. This assumption is neither an axiom asserted inside `L` nor a choice principle.
 <!--zh-->
-从一开始就须区分两层逻辑。公式及其量词属于由模型解释的对象语言；真值可判定这一陈述则属于宿主理论。我们假设后继宇宙层级上的排中律；这项假设经由「为可构造集指派包含它的最早层」这一运算进入证明。它既不是 `L` 内部断言的公理，也不是选择原则。
+从一开始就须区分两层逻辑。公式及其量词属于由模型解释的对象语言；真值可判定这一陈述则属于宿主理论。我们假设后继宇宙等级上的排中律；这项假设经由「为可构造集指派包含它的最早层」这一运算进入证明。它既不是 `L` 内部断言的公理，也不是选择原则。
 <!--ja-->
 初めから二つの論理の層を区別する必要がある。論理式とその量化子は、モデルが解釈する対象言語に属する。真理値が決定可能であるという主張はホスト理論に属する。後続宇宙レベルの排中律を仮定する。この仮定は、構成可能集合を含む最小の層を割り当てる操作を通して証明に入る。これは `L` の内部で主張される公理でも、選択原理でもない。
 <!--/-->
@@ -317,7 +317,7 @@ index type required by `boundingOrd`. The canonical small presentation of the
 underlying set `a .fst` provides a small way to enumerate the source members
 needed for the bound.
 <!--zh-->
-类型 `Mem` 把一个源元素与它属于 `a` 的证据包装在一起。可缩纤维假设要求这份证据作为输入，所以只有一个裸的 `x : S` 并不足够。由于 `S` 已经位于后继宇宙层级，`Mem` 太大，不能直接充当 `boundingOrd` 所需的小索引类型。底层集合 `a .fst` 的典范小呈现提供一种小规模的枚举方式，列出构造上界所需的源元素。
+类型 `Mem` 把一个源元素与它属于 `a` 的证据包装在一起。可缩纤维假设要求这份证据作为输入，所以只有一个裸的 `x : S` 并不足够。由于 `S` 已经位于后继宇宙等级，`Mem` 太大，不能直接充当 `boundingOrd` 所需的小索引类型。底层集合 `a .fst` 的典范小呈现提供一种小规模的枚举方式，列出构造上界所需的源元素。
 <!--ja-->
 型 `Mem` は、始域の要素と、それが `a` に属するという証拠を組にする。可縮なファイバーについての仮定はこの証拠を入力として要求するので、単なる `x : S` だけでは足りない。`S` はすでに後続宇宙レベルにあるため、`Mem` は `boundingOrd` が要求する小さな添字型として直接使うには大きすぎる。基礎にある集合 `a .fst` の正準な小さな提示は、上界の構成に必要な始域の要素を小さな型で列挙する。
 <!--/-->

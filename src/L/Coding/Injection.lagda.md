@@ -428,7 +428,7 @@ Each small index must also be seen as a member of the domain in Extract's sense,
 <!--en-->
 Discarding the path leaves `small`, a function from the index type of `D` to the index type of `C`. Each domain index is sent to the index naming its image under the graph. At this point the two representations meet: `small` is a map between types at the fixed universe level, exactly the shape a counting argument requires, and its behavior is tied to the graph through the retained paths.
 <!--zh-->
-舍去路径便得到 `small`：从 `D` 的索引类型到 `C` 的索引类型的函数。每个定义域索引被送到「在图下的像」所对应的索引。至此两种表示会合：`small` 是固定宇宙层级上类型之间的映射，正是计数论证所需的形状，而它经由保留的路径与图联系在一起。
+舍去路径便得到 `small`：从 `D` 的索引类型到 `C` 的索引类型的函数。每个定义域索引被送到「在图下的像」所对应的索引。至此两种表示会合：`small` 是固定宇宙等级上类型之间的映射，正是计数论证所需的形状，而它经由保留的路径与图联系在一起。
 <!--ja-->
 パスを捨てると `small` が得られる。`D` のインデックス型から `C` のインデックス型への関数で、各定義域のインデックスは、グラフの下での像に対応するインデックスへ送られる。ここで二つの表現が合流する。`small` は固定された宇宙レベルの型の間の写しであり、数え上げの議論が求める形そのものであり、保持されたパスを通してグラフと結び付いている。
 <!--/-->

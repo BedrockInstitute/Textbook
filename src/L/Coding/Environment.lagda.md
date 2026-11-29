@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 Everything in this chapter takes place at one fixed universe level `ℓ`: the sets being manipulated are elements of `V ℓ`, and the formulas of the language quantify over those sets. Keeping the level as an explicit parameter means the whole construction can be instantiated wherever a hierarchy at that level is available.
 <!--zh-->
-本章的一切都在一个固定的宇宙层级 `ℓ` 上进行：所操作的集合是 `V ℓ` 的元素，语言中的公式对这些集合作量化。把层级作为显式参数，意味着整个构造可以在任何拥有该层级的地方被实例化。
+本章的一切都在一个固定的宇宙等级 `ℓ` 上进行：所操作的集合是 `V ℓ` 的元素，语言中的公式对这些集合作量化。把等级作为显式参数，意味着整个构造可以在任何拥有该等级上层级的地方被实例化。
 <!--ja-->
 本章のすべてのことは、固定された一つの宇宙レベル `ℓ` の上で行われる。操作される集合は `V ℓ` の要素であり、言語の論理式はそれらの集合の上で量化する。レベルを明示的なパラメータとして保つことで、この構成全体は、そのレベルの階層が利用できるどこでもインスタンス化できる。
 <!--/-->
@@ -156,7 +156,7 @@ Membership in `env g` is truncated, as all hierarchy membership is; the point of
 <!--en-->
 The gathering is an instance of the set constructor `sett`, which takes an index type and a family of elements. The finite index type `Fin n` lives below level `ℓ`, so it is lifted first; `Lift` adjusts only the universe, and `lower` recovers the index. Each index `li` then contributes one entry, the pair of the numeral for its index with the value of `g` there. The entries themselves are ordinary data; it is only membership in the resulting set that is truncated. The index is turned into a key `# (toℕ i)` rather than used directly, because the formula language must be able to talk about keys, and what formulas talk about are sets, here the numerals.
 <!--zh-->
-这一汇集是集合构造子 `sett` 的实例，它取一个索引类型与一个元素族。有穷索引类型 `Fin n` 层级低于 `ℓ`，故先提升；`Lift` 只调整宇宙，`lower` 取回索引。于是每个索引 `li` 贡献一个条目，即其序号的数码与 `g` 在该处的值配成的对。条目本身是普通数据；被截断的只是最终集合中的成员关系。索引之所以换成键 `# (toℕ i)` 而非直接使用，是因为公式语言必须能够谈论键，而公式所谈论的是集合，在这里就是数码。
+这一汇集是集合构造子 `sett` 的实例，它取一个索引类型与一个元素族。有穷索引类型 `Fin n` 等级低于 `ℓ`，故先提升；`Lift` 只调整宇宙，`lower` 取回索引。于是每个索引 `li` 贡献一个条目，即其序号的数码与 `g` 在该处的值配成的对。条目本身是普通数据；被截断的只是最终集合中的成员关系。索引之所以换成键 `# (toℕ i)` 而非直接使用，是因为公式语言必须能够谈论键，而公式所谈论的是集合，在这里就是数码。
 <!--ja-->
 この集め方は集合の構成子 `sett` のインスタンスであり、索引型と要素の族を受け取る。有限な索引型 `Fin n` はレベル `ℓ` より下に住むので、先に持ち上げる。`Lift` は宇宙を調整するだけであり、`lower` が索引を取り戻す。そして各索引 `li` は一つの項目、すなわちその添字の数項と `g` のそこでの値の対に寄与する。項目そのものは通常のデータであり、切り捨てられるのは結果の集合への所属だけである。索引をそのまま使わず鍵 `# (toℕ i)` に変えるのは、論理式言語が鍵について語えなければならず、論理式が語る対象は集合、ここでは数項だからである。
 <!--/-->

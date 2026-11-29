@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The question of this chapter: for a set `A`, which subsets of `A` can be singled out by a first-order formula interpreted inside `(A, ∈)`? The answer will be collected into a single operator `Def A`{.Agda}, itself a set of the ambient hierarchy. Everything takes place at one fixed universe level ℓ, so that `Def A` is small enough to exist as a set at the same level as `A`.
 <!--zh-->
-本章的问题是：对一个集合 `A`，哪些子集能被一阶公式在 `(A, ∈)` 内部解释时挑选出来？答案将被收集进一个算子 `Def A`{.Agda}，它本身是外围层级中的一个集合。一切都在一个固定的宇宙层级 ℓ 上进行，使 `Def A` 足够小，能与 `A` 在同一层级上作为集合存在。
+本章的问题是：对一个集合 `A`，哪些子集能被一阶公式在 `(A, ∈)` 内部解释时挑选出来？答案将被收集进一个算子 `Def A`{.Agda}，它本身是外围层级中的一个集合。一切都在一个固定的宇宙等级 ℓ 上进行，使 `Def A` 足够小，能与 `A` 在同一等级上作为集合存在。
 <!--ja-->
 この章の問いは次のものである。集合 `A` に対して、一階の論理式を `(A, ∈)` の中で解釈したとき、どの部分集合が取り出せるであろうか。答えは一つの演算子 `Def A`{.Agda} に集められ、それ自体が周囲の階層の集合になる。すべては一つの宇宙レベル ℓ を固定して行われ、これにより `Def A` は `A` と同じレベルの集合として存在できる大きさを保つ。
 <!--/-->
@@ -46,7 +46,7 @@ Two design points carry the chapter. The formulas take `A`'s small member type `
 
 对集合 `A`，算子 `Def A`{.Agda} 恰好收集由 `A` 上限制结构中的一阶公式，并使用 `A` 中有限多个参数所定义的 `A` 的子集。其成员关系定理给出后续可构造性论证所需的公式、环境与满足关系。
 
-本章依赖两个设计点。公式以 `A` 的小元素类型 `⟪ A ⟫` 为常元域，因此类型本身保证参数来自 `A`。满足采用限制结构 `𝒮ᵥ ↾ (∈ A)` 上的**内层**语义，量词的范围只包括 `A` 的元素。这正是教科书中「在 `(A, ∈)` **中**可定义」的含义，也使前几章的本质小性在此适用：任何公式的求值都是小类型，因此 `Def A` 是集合，降层无需额外代价。
+本章依赖两个设计点。公式以 `A` 的小元素类型 `⟪ A ⟫` 为常元域，因此类型本身保证参数来自 `A`。满足采用限制结构 `𝒮ᵥ ↾ (∈ A)` 上的**内层**语义，量词的范围只包括 `A` 的元素。这正是教科书中「在 `(A, ∈)` **中**可定义」的含义，也使前几章的本质小性在此适用：任何公式的求值都是小类型，因此 `Def A` 是集合，降级无需额外代价。
 <!--ja-->
 
 集合 `A` に対して、演算子 `Def A`{.Agda} は、`A` 上の制限構造における一階論理式と `A` の有限個のパラメータで定義される `A` の部分集合をちょうど集める。その所属定理は、後の構成可能性の議論で使う論理式、環境、充足関係を取り出す。
@@ -71,7 +71,7 @@ The formulas come from an inductive object language: `Formula K n` has constants
 <!--en-->
 "Definable *in* `(A, ∈)`" means quantifiers may only range over members of `A`. So satisfaction must be taken in the structure restricted to the class `x ↦ x ∈ˢ A`, not in the ambient hierarchy. The chapter works over the ambient structure `𝒮ᵥ` carried by the level-ℓ hierarchy, with carrier `S` and membership `∈ₛ`; the restriction to `A` and the smallness of the restricted world come from the smallness chapter: given a class, a small type with an equivalence to the restricted carrier, and a constant interpretation, it rebuilds the restricted structure and proves every formula evaluates to a small proposition there. The restriction class here is simply membership in `A`.
 <!--zh-->
-「在 `(A, ∈)` **中**可定义」意味着量词只能在 `A` 的元素上取值。因此满足关系必须取在限制到类 `x ↦ x ∈ˢ A` 的结构上，而不是外围层级上。本章在层级 ℓ 上的外围结构 `𝒮ᵥ` 中工作，其载体为 `S`、成员关系为 `∈ₛ`；向 `A` 的限制以及限制世界的小性来自小性章：给定一个类、一个与限制载体等价的小类型、以及常元解释，它重建限制结构并证明其中每个公式都求值为小命题。本章的限制类就是「属于 `A`」。
+「在 `(A, ∈)` **中**可定义」意味着量词只能在 `A` 的元素上取值。因此满足关系必须取在限制到类 `x ↦ x ∈ˢ A` 的结构上，而不是外围层级上。本章在等级 ℓ 上的外围结构 `𝒮ᵥ` 中工作，其载体为 `S`、成员关系为 `∈ₛ`；向 `A` 的限制以及限制世界的小性来自小性章：给定一个类、一个与限制载体等价的小类型、以及常元解释，它重建限制结构并证明其中每个公式都求值为小命题。本章的限制类就是「属于 `A`」。
 <!--ja-->
 「`(A, ∈)` **の中で**定義可能」とは、量化子が `A` の要素の上だけで動くことを意味する。したがって充足は、クラス `x ↦ x ∈ˢ A` に制限した構造で取られなければならず、周囲の階層で取るのではない。この章はレベル ℓ の階層が担う周囲の構造 `𝒮ᵥ` の上で作業する。台は `S`、所属は `∈ₛ` である。`A` への制限と制限された世界の小ささは小ささの章から来る。クラス、制限された台と同値な小さな型、定数の解釈を与えると、制限された構造を組み立て直し、そこではすべての論理式が小さな命題に評価されることを証明する。ここでの制限のクラスは「`A` への所属」そのものである。
 <!--/-->
@@ -180,7 +180,7 @@ Opening `InnerSmall` at this data rebuilds the world: the structure `𝒮M` rest
 <!--en-->
 With the inner satisfaction `⊨ᵐ` and its smallness in scope, the operator can be defined directly. `smallSat φ m` is the truth value of `φ` at the member `m`, living one universe down; `defSet φ` is the subset `φ` defines out of `A`, a `sett` over the members `φ` selects; and `Def A` is the collection of all of them, indexed by the formulas themselves. A formula is a piece of inductive data in `Type ℓ`, hence a legitimate small index: this is precisely **syntax as index set**.
 <!--zh-->
-内层满足 `⊨ᵐ` 与其小性就位后，算子可直接定义。`smallSat φ m` 是 `φ` 在元素 `m` 处的真值，位于低一层宇宙；`defSet φ` 是 `φ` 从 `A` 中定出的子集，在 `φ` 选中的元素上应用 `sett`；`Def A` 则是这些子集的全体，以公式自身为索引。公式是 `Type ℓ` 中的归纳数据，恰好构成合法的小索引；这里使用的正是**语法当索引集**。
+内层满足 `⊨ᵐ` 与其小性就位后，算子可直接定义。`smallSat φ m` 是 `φ` 在元素 `m` 处的真值，位于低一级宇宙；`defSet φ` 是 `φ` 从 `A` 中定出的子集，在 `φ` 选中的元素上应用 `sett`；`Def A` 则是这些子集的全体，以公式自身为索引。公式是 `Type ℓ` 中的归纳数据，恰好构成合法的小索引；这里使用的正是**语法当索引集**。
 <!--ja-->
 内側の充足 `⊨ᵐ` とその小ささが手に入れば、演算子は直接定義できる。`smallSat φ m` はメンバー `m` における `φ` の真理値で、一つ下の宇宙に住む。`defSet φ` は `φ` が `A` から定義する部分集合で、`φ` が選ぶ要素たちの上の `sett` である。そして `Def A` はそれら全体の集まりで、論理式そのものを添字とする。論理式は `Type ℓ` の帰納的データなので、正当な小さな添字である。これこそ**構文を索引集合として使う**という発想である。
 <!--/-->
@@ -511,7 +511,7 @@ One consequence deserves its own name, because the constructible-stage proofs le
 <!--zh-->
 ### 从外部读可定义性
 
-有一条推论值得单独命名，因为可构造层的证明要反复倚重它。属于 `defSet φ` 是**内层**世界 `(A, ∈)` 中的陈述，而接下来的论证都在外围层级进行。对 Δ₀ 公式，两种读法一致，这就是绝对性定理；其余的只是层级核对，因为绝对性对类的成员关系陈述，而 `defSet` 对小索引类型陈述。重标正是为了消除这道层级差异，整个证明分三步：`defSet` 的规格、公式的重标、然后绝对性。
+有一条推论值得单独命名，因为可构造层的证明要反复倚重它。属于 `defSet φ` 是**内层**世界 `(A, ∈)` 中的陈述，而接下来的论证都在外围层级进行。对 Δ₀ 公式，两种读法一致，这就是绝对性定理；其余的只是等级核对，因为绝对性对类的成员关系陈述，而 `defSet` 对小索引类型陈述。重标正是为了消除这道等级差异，整个证明分三步：`defSet` 的规格、公式的重标、然后绝对性。
 
 这需要 `A` 传递，故本引理归入这个子模块；塔的每层都传递。
 <!--ja-->
@@ -565,7 +565,7 @@ The proof concatenates three paths. First, `defSet-mem` reads membership in the 
 <!--zh-->
 ## 小结
 
-`Def A` 是内层世界 `(A, ∈)` 中由带 `A` 中参数的公式定义出的 `A` 的子集之集：语法充作索引集，内层满足给出含义，本质小性保证所需的宇宙层级。规格 `defSet-mem`{.Agda} 直接陈述「可定义」的含义，而算子只作精化：传递性下 `A ⊆ Def A` (`A⊆Def`{.Agda})，且 `Def A` 的元素都是 `A` 的子集 (`Def∋⊆A`{.Agda})。下一章把这一步迭代成一个宇宙。
+`Def A` 是内层世界 `(A, ∈)` 中由带 `A` 中参数的公式定义出的 `A` 的子集之集：语法充作索引集，内层满足给出含义，本质小性保证所需的宇宙等级。规格 `defSet-mem`{.Agda} 直接陈述「可定义」的含义，而算子只作精化：传递性下 `A ⊆ Def A` (`A⊆Def`{.Agda})，且 `Def A` 的元素都是 `A` 的子集 (`Def∋⊆A`{.Agda})。下一章把这一步迭代成一个宇宙。
 <!--ja-->
 ## まとめ
 

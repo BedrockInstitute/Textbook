@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and excluded middle for propositions at level `ℓ-suc ℓ`. Every formula, reader, and final correctness theorem in the chapter is relative to this one explicit classical hypothesis.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设层级 `ℓ-suc ℓ` 上命题的排中律。本章的每条公式、读引理与最终正确性定理都相对于这一个显式经典假设陈述。
+固定宇宙等级 `ℓ`，并假设等级 `ℓ-suc ℓ` 上命题的排中律。本章的每条公式、读引理与最终正确性定理都相对于这一个显式经典假设陈述。
 <!--ja-->
 宇宙レベル `ℓ` と、レベル `ℓ-suc ℓ` の命題に対する排中律を固定する。本章の論理式、読み補題、そして最終的な正しさの定理は、すべてこの一つの明示的な古典的仮定に相対して述べられる。
 <!--/-->

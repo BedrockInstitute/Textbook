@@ -87,7 +87,7 @@ Counting the stage `Lset δ` of an infinite ordinal `δ` inside `L` rests on two
 <!--en-->
 The chapter works under excluded middle at the fixed universe level. This hypothesis is inherited by the constructions used throughout; its clearest local roles are to search a finite-stage tally for a name and to compare a collapse value with `ω` by ordinal trichotomy.
 <!--zh-->
-本章在固定宇宙层级的排中律下工作。全章调用的构造都继承这一假设；它在本章中最清楚的两项作用，是在有穷层的点名册中搜索一个名称，以及用序数三歧比较塌缩值与 `ω`。
+本章在固定宇宙等级的排中律下工作。全章调用的构造都继承这一假设；它在本章中最清楚的两项作用，是在有穷层的点名册中搜索一个名称，以及用序数三歧比较塌缩值与 `ω`。
 <!--ja-->
 本章では、固定した宇宙レベルにおける排中律を仮定する。この仮定は章全体で用いる構成に受け継がれる。本章内でとくに明瞭な役割は、有限段階の一覧から名前を探索することと、順序数の三分律によって崩壊値を `ω` と比較することである。
 <!--/-->

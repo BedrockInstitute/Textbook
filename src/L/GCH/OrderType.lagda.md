@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and an instance of excluded middle at the level needed by the constructible carrier. All later constructions in this module inherit this one classical parameter; it is not hidden as an axiom.
 <!--zh-->
-固定宇宙层级 `ℓ`，并在可构造载体所需的层级上给定排中律实例。此模块后续的构造都继承这一项经典参数；它没有被隐藏成公理。
+固定宇宙等级 `ℓ`，并在可构造载体所需的等级上给定排中律实例。此模块后续的构造都继承这一项经典参数；它没有被隐藏成公理。
 <!--ja-->
 宇宙レベル `ℓ` と、構成可能な台に必要なレベルでの排中律の実例を固定する。このモジュール以後の構成はすべて、この一つの古典的パラメータを受け継ぐ。排中律が公理として隠されているわけではない。
 <!--/-->

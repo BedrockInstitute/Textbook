@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and an instance `lem : LEM (ℓ-suc ℓ)`. Every construction below is relative to this one hypothesis; no stronger classical principle is added.
 <!--zh-->
-固定宇宙层级 `ℓ` 与实例 `lem : LEM (ℓ-suc ℓ)`。下文所有构造都相对于这一项假设，不再加入更强的经典原理。
+固定宇宙等级 `ℓ` 与实例 `lem : LEM (ℓ-suc ℓ)`。下文所有构造都相对于这一项假设，不再加入更强的经典原理。
 <!--ja-->
 宇宙レベル `ℓ` と実例 `lem : LEM (ℓ-suc ℓ)` を固定する。以下の構成はすべてこの一つの仮定に相対的であり、これより強い古典的原理は加えない。
 <!--/-->
@@ -67,7 +67,7 @@ This chapter builds the environment tower inside `L`. For each natural number `n
 <!--en-->
 The construction is carried out in cubical type theory and uses excluded middle at the stated universe level. This classical hypothesis enters through the constructions of fixed-length environment sets, common bounds, separation, and the internal natural numbers.
 <!--zh-->
-这一构造在立方类型论中进行，并使用所标宇宙层级上的排中律。该经典假设经由定长环境集、公共界、分离以及内部自然数集的构造进入本章。
+这一构造在立方类型论中进行，并使用所标宇宙等级上的排中律。该经典假设经由定长环境集、公共界、分离以及内部自然数集的构造进入本章。
 <!--ja-->
 この構成は立方型理論の中で行われ、明記された宇宙レベルでの排中律を用いる。この古典的仮定は、固定長の環境集合、共通の上界、分出、および内部自然数集合の構成を通して本章に入る。
 <!--/-->

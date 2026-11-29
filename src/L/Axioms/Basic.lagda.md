@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The setting fixes one universe level `ℓ` and works in the cumulative hierarchy `V` at that level. Everything in this chapter is constructive: no excluded middle, no resizing, no choice. The carrier on which the axioms will be proved is the type of sets of `V` together with a constructibility certificate `isL`, and every claim below is established from the ambient hierarchy alone.
 <!--zh-->
-设定固定一个宇宙层级 `ℓ`，并在该层级的累积层级 `V` 中工作。本章一切都是构造性的：不假设排中律、resize 或选择。公理将据以证明的载体，是 `V` 的集合连同可构造性证书 `isL` 组成的类型，而下文每条主张都仅凭周遭集合层级建立。
+设定固定一个宇宙等级 `ℓ`，并在该等级的累积层级 `V` 中工作。本章一切都是构造性的：不假设排中律、resize 或选择。公理将据以证明的载体，是 `V` 的集合连同可构造性证书 `isL` 组成的类型，而下文每条主张都仅凭周遭集合层级建立。
 <!--ja-->
 設定は宇宙レベル `ℓ` を一つ固定し、そのレベルの累積階層 `V` の中で作業する。本章はすべて構成的であり、排中律もサイズ変更も選択公理も仮定しない。公理が証明される台は、`V` の集合と構成可能性の証明書 `isL` の対からなる型であり、以下の主張はすべて周囲の階層だけから立証される。
 <!--/-->
@@ -143,7 +143,7 @@ open hPropView 𝒮ʟ
 <!--en-->
 The semantic side is fixed once. Truth values are the propositions at level `ℓ-suc ℓ`, so a formula's interpretation lands in an ordinary type former, and reading the restricted structure through the proposition-valued semantics gives the structural membership `∈ˢ` and the bracket notation `⟨_⟩` for the type underlying a proposition. A realizing set is then an element of the carrier `S`, a set with its constructibility certificate, together with the equation stating which specification its membership realizes; this is the type `SetOf Q`. The principle `setOf-unique`, which turns one realizing set into contractibility data, is what reduces every remaining axiom field in this chapter to a bare existence problem.
 <!--zh-->
-语义一侧一次性确定。真值取层级 `ℓ-suc ℓ` 上的命题，故公式的解释落在普通的类型构造中；把限制结构经命题值语义读取，便得到结构成员关系 `∈ˢ`，以及取命题底层类型的括号记法 `⟨_⟩`。一个实现集合于是是载体 `S` 的元素，即带可构造性证书的集合，连同说明其成员关系实现哪条规格的等式；这就是类型 `SetOf Q`。原理 `setOf-unique` 把一个实现集合变成收缩性数据，正是它把本章余下每条公理字段化归为纯粹的存在问题。
+语义一侧一次性确定。真值取等级 `ℓ-suc ℓ` 上的命题，故公式的解释落在普通的类型构造中；把限制结构经命题值语义读取，便得到结构成员关系 `∈ˢ`，以及取命题底层类型的括号记法 `⟨_⟩`。一个实现集合于是是载体 `S` 的元素，即带可构造性证书的集合，连同说明其成员关系实现哪条规格的等式；这就是类型 `SetOf Q`。原理 `setOf-unique` 把一个实现集合变成收缩性数据，正是它把本章余下每条公理字段化归为纯粹的存在问题。
 <!--ja-->
 意味論の側は一度だけ確定する。真理値はレベル `ℓ-suc ℓ` の命題なので、論理式の解釈は通常の型構成に落ちる。制限された構造を命題値の意味論を通して読むと、構造的な所属 `∈ˢ` と、命題の基礎型を取る括弧の記法 `⟨_⟩` が得られる。実現する集合とは、台 `S` の要素、すなわち構成可能性の証明書を添えた集合に、その所属がどの仕様を実現するかを言う等式を添えたものである。これが型 `SetOf Q` である。一つの実現集合を可縮性のデータへ変える原理 `setOf-unique` が、本章の残りの各公理フィールドを純粋な存在の問題へ帰着させる。
 <!--/-->
@@ -384,7 +384,7 @@ The whole content is one induction identifying satisfaction of the disjunction w
 <!--en-->
 The image set is defined directly: `finSet n h` is the set presented by the index type `Fin n` lifted into the hierarchy's universe and the indexing map that applies `h` after lowering. Membership is characterized in the truncated form appropriate to the hierarchy: `y` belongs to `finSet n h` precisely when some index `i` merely satisfies `h i ≡ y`. Each direction of `finSet-in` and `finSet-out` is a single map inside the truncation, since membership in a presented set is by construction the truncated existence of an index.
 <!--zh-->
-像集合被直接定义：`finSet n h` 是由提升到层级所在宇宙的索引类型 `Fin n` 与「先降层再作用 `h`」的索引映射所呈现的集合。成员关系按层级截断的形式刻画：`y` 属于 `finSet n h`，恰当仅仅是存在索引 `i` 满足 `h i ≡ y`。`finSet-in` 与 `finSet-out` 的每个方向都是截断内部的一次映射，因为呈现场合中的成员关系按构造就是索引的截断存在。
+像集合被直接定义：`finSet n h` 是由提升到层级所在宇宙的索引类型 `Fin n` 与「先降级再作用 `h`」的索引映射所呈现的集合。成员关系按层级截断的形式刻画：`y` 属于 `finSet n h`，恰当仅仅是存在索引 `i` 满足 `h i ≡ y`。`finSet-in` 与 `finSet-out` 的每个方向都是截断内部的一次映射，因为呈现场合中的成员关系按构造就是索引的截断存在。
 <!--ja-->
 像の集合は直接定義される。`finSet n h` は、階層の宇宙へ持ち上げた添字型 `Fin n` と、`lower` をほどこしてから `h` を適用する添字写像によって表現された集合である。所属は階層に適した切り詰めの形で特徴づけられる。`y` が `finSet n h` に属するのは、ある添字 `i` が `h i ≡ y` を満たすことが単に成り立つとき、そのときに限る。`finSet-in` と `finSet-out` の各方向は切り詰めの内部での一つの写像である。表現された集合への所属は、構成上、添字の切り詰められた存在だからである。
 <!--/-->

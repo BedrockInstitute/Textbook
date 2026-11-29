@@ -65,7 +65,7 @@ Let `K`{.Agda} be the type of names chosen in advance. Its elements are **[const
 <!--en-->
 **Definition** (`Term`{.Agda}) For a universe level `ℓ`{.Agda}, a type `K : Type ℓ`{.Agda}, and a natural number `n : ℕ`{.Agda}, define the inductive type `Term K n : Type ℓ`{.Agda}.
 <!--zh-->
-**定义** (`Term`{.Agda}) 给定宇宙层级 `ℓ`{.Agda}、类型 `K : Type ℓ`{.Agda} 和自然数 `n : ℕ`{.Agda}，定义归纳类型 `Term K n : Type ℓ`{.Agda}。
+**定义** (`Term`{.Agda}) 给定宇宙等级 `ℓ`{.Agda}、类型 `K : Type ℓ`{.Agda} 和自然数 `n : ℕ`{.Agda}，定义归纳类型 `Term K n : Type ℓ`{.Agda}。
 <!--ja-->
 **定義** (`Term`{.Agda}) 宇宙レベル `ℓ`{.Agda}、型 `K : Type ℓ`{.Agda}、自然数 `n : ℕ`{.Agda} に対し、帰納型 `Term K n : Type ℓ`{.Agda} を定める。
 <!--/-->
@@ -135,7 +135,7 @@ The small dot on `∈̇`{.Agda}, `∧̇`{.Agda} and the other logical signs dist
 <!--en-->
 **Definition** (`Formula`{.Agda}) For a universe level `ℓ`{.Agda}, a type `K : Type ℓ`{.Agda}, and a natural number `n : ℕ`{.Agda}, define the inductive type `Formula K n : Type ℓ`{.Agda}.
 <!--zh-->
-**定义** (`Formula`{.Agda}) 给定宇宙层级 `ℓ`{.Agda}、类型 `K : Type ℓ`{.Agda} 和自然数 `n : ℕ`{.Agda}，定义归纳类型 `Formula K n : Type ℓ`{.Agda}。
+**定义** (`Formula`{.Agda}) 给定宇宙等级 `ℓ`{.Agda}、类型 `K : Type ℓ`{.Agda} 和自然数 `n : ℕ`{.Agda}，定义归纳类型 `Formula K n : Type ℓ`{.Agda}。
 <!--ja-->
 **定義** (`Formula`{.Agda}) 宇宙レベル `ℓ`{.Agda}、型 `K : Type ℓ`{.Agda}、自然数 `n : ℕ`{.Agda} に対し、帰納型 `Formula K n : Type ℓ`{.Agda} を定める。
 <!--/-->

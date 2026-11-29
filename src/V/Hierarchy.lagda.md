@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 Fix a universe level `ℓ`{.Agda}. Keeping the level as a parameter lets the constructions be instantiated at each required size without identifying distinct universes.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}。保留这个层级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
+固定宇宙等级 `ℓ`{.Agda}。保留这个等级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定する。このレベルをパラメータとして保つことで、異なる宇宙を同一視せずに、必要な大きさで構成を具体化できる。
 <!--/-->
@@ -39,7 +39,7 @@ On this carrier the chapter then builds the structure `𝒮ᵥ`{.Agda} and prove
 
 集合论语言的每个模型都需要一个由「集合」组成的载体，连同取值于命题的等词与成员关系。本章构造这个载体。它就是累积层级 `V`{.Agda}，一个高阶归纳类型，体现的是集合论最古老的观念：集合不外乎其元素的汇集。这个类型把观念不折不扣地体现了出来。每个集合都由一个以小类型为索引的集合族呈现，每个索引对应一个元素；属于它，无非是拥有该族中一个命中此元素的索引。元素相同的两种呈现给出的是同一个集合，因此外延性不是这个模型有待要求的公理，而是类型构造的方式本身。
 
-本章在这个载体上建立结构 `𝒮ᵥ`{.Agda}，并证明最早的一批集合论性质，从外延性直到沿成员关系的递归原理。层级原生地供给了结构所要求的一切：集合之间的等词就是路径类型，因层级是 h-集合而为命题值；成员关系取层级自身的 `∈`，本就取值于 `hProp`{.Agda}。本章固定一个宇宙层级 `ℓ`，全章所有构造都在该层级上陈述。
+本章在这个载体上建立结构 `𝒮ᵥ`{.Agda}，并证明最早的一批集合论性质，从外延性直到沿成员关系的递归原理。层级原生地供给了结构所要求的一切：集合之间的等词就是路径类型，因层级是 h-集合而为命题值；成员关系取层级自身的 `∈`，本就取值于 `hProp`{.Agda}。本章固定一个宇宙等级 `ℓ`，全章所有构造都在该等级上陈述。
 <!--ja-->
 
 集合論の言語のモデルにはどれも、「集合」からなる台と、命題に値を持つ等号と所属関係が要る。本章はその台を構成する。累積階層 `V`{.Agda} は高階帰納型であり、土台にあるのは集合論最古の考え、すなわち集合とはその要素の集まりにほかならないというものである。この型はこの考えをそのまま形にする。すべての集合は、小さな型をインデックスとする集合の族によって表示され、各インデックスが一つの要素に対応する。ある集合の要素であるとは、その族のどれかのインデックスがその要素に命中することにほかならない。同じ要素を持つ二つの表示は同じ集合を表示する。したがって外延性は、このモデルが要求すべき公理ではなく、型の構成のされ方そのものなのである。
@@ -140,7 +140,7 @@ Before the proofs begin, one feature of the levels deserves comment. The carrier
 
 Suppose two sets `a` and `b` agree at every point: for each `x`, there is a path between the propositions `x ∈ a` and `x ∈ b`. Then any member of `a` transports along that path to a member of `b`, and conversely, so `a` and `b` mutually include each other. The library's `extensionality`{.Agda} turns exactly this mutual inclusion into a path `a ≡ b`, and `subst`{.Agda} carries membership along the pointwise paths to produce it. Extensionality for the hierarchy is thus a consequence of its definition, not an additional assumption.
 <!--zh-->
-在证明开始之前，先看清层级的位置。载体 `V ℓ` 住在 `Type (ℓ-suc ℓ)`，比它的索引类型高一个宇宙，关系的取值也随之住在同层的 `hProp (ℓ-suc ℓ)` 中：层级是由小索引数据造出的大类型。经 `∈∈ₛ`{.Agda} 与大成员关系相连的小成员关系 `∈ₛ` 在下文的证明中会再次出现。
+在证明开始之前，先看清等级的位置。载体 `V ℓ` 住在 `Type (ℓ-suc ℓ)`，比它的索引类型高一个宇宙，关系的取值也随之住在同层的 `hProp (ℓ-suc ℓ)` 中：层级是由小索引数据造出的大类型。经 `∈∈ₛ`{.Agda} 与大成员关系相连的小成员关系 `∈ₛ` 在下文的证明中会再次出现。
 
 ## 外延性与成员关系的良基性
 

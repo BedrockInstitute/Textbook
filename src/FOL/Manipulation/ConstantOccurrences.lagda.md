@@ -315,7 +315,7 @@ The counting and collecting machinery attaches a finite occurrence data to every
 <!--en-->
 The boundary question of the occurrence interface is: what does a count of zero force about the syntax? The section answers it for an arbitrary constant type `K`, given a formula `φ` and a proof that its occurrence count is zero. Since nothing in the answer may depend on which type `K` is, and in particular nothing may use a decidable equality on `K`, the argument is developed once, uniformly for every such `K` at the level `ℓ`.
 <!--zh-->
-出现接口的边界问题是：计数为零对语法强制了什么？本节对任意常元类型 `K` 回答这一问题，输入是一条公式 `φ` 连同其出现计数为零的证明。由于答案不得依赖 `K` 究竟是哪个类型，尤其不得使用 `K` 上的可判定相等，这一论证只发展一次，对层级 `ℓ` 上所有这样的 `K` 一致成立。
+出现接口的边界问题是：计数为零对语法强制了什么？本节对任意常元类型 `K` 回答这一问题，输入是一条公式 `φ` 连同其出现计数为零的证明。由于答案不得依赖 `K` 究竟是哪个类型，尤其不得使用 `K` 上的可判定相等，这一论证只发展一次，对等级 `ℓ` 上所有这样的 `K` 一致成立。
 <!--ja-->
 出現というインターフェースの境界の問いは、数が零であることは構文に対して何を強制するのか、というものである。この節は、任意の定数型 `K` に対してこの問いに答える。入力は論理式 `φ` と、その出現数が零である証明である。答えが `K` がどの型であるかに依存してはならず、とりわけ `K` 上の判定可能な等号を用いてはならないので、議論は一度だけ展開され、レベル `ℓ` のすべてのそのような `K` に対して一様に成り立つ。
 <!--/-->

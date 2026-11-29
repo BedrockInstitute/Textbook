@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -54,7 +54,7 @@ Let `W` be a constructible set, used both as the alphabet from which formula con
 <!--en-->
 Fix such a constructible set `W` and excluded middle at the proposition level required by the coding construction. Ordered pairs are formed in the ambient hierarchy, while the domain, the values and the graph all belong to the constructible carrier `S`.
 <!--zh-->
-固定这样的可构造集合 `W`，并假设在编码构造所需的命题层上成立排中律。有序对在外围层级中构造，而定义域、取值与图本身都属于可构造论域 `S`。
+固定这样的可构造集合 `W`，并假设在编码构造所需的命题等级上成立排中律。有序对在外围层级中构造，而定义域、取值与图本身都属于可构造论域 `S`。
 <!--ja-->
 このような構成可能集合 `W` を固定し、符号化に必要な命題のレベルで排中律を仮定する。順序対は周囲の階層で構成されるが、定義域、値、グラフはいずれも構成可能な論域 `S` に属する。
 <!--/-->

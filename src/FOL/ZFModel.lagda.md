@@ -17,7 +17,7 @@ open import FOL.ZFStructure using ( ZFStructureₕ; module hPropView )
 <!--en-->
 The module signature says what kind of thing will be studied: `𝒮` is a `ZFStructure` whose truth values are propositions, that is, a structure over `hProp ℓ`. Two consequences follow immediately. First, the structure's equality `≈ˢ` and membership `∈ˢ` return propositions with underlying types, so membership claims in this chapter are things one can inhabit with proofs. Second, the parameter `{ℓ}` is a universe level, and it stays fixed throughout: the carrier `S` lives in `Type ℓ`, while statements quantifying over all subsets of `S`, such as the axioms themselves, will land in `Type (ℓ-suc ℓ)`.
 <!--zh-->
-模块签名说明了要研究的对象类型：`𝒮` 是一个 `ZFStructure`，其真值为命题，即 `hProp ℓ` 上的结构。由此立刻得到两点。其一，结构的等词 `≈ˢ` 与元素 `∈ˢ` 返回带有底层类型的命题，因此本章的元素断言都是可以用证明占据的东西。其二，参数 `{ℓ}` 是宇宙层级，全程固定：载体 `S` 住在 `Type ℓ`，而量化 `S` 全部子集的陈述，即公理本身，则落在 `Type (ℓ-suc ℓ)`。
+模块签名说明了要研究的对象类型：`𝒮` 是一个 `ZFStructure`，其真值为命题，即 `hProp ℓ` 上的结构。由此立刻得到两点。其一，结构的等词 `≈ˢ` 与元素 `∈ˢ` 返回带有底层类型的命题，因此本章的元素断言都是可以用证明占据的东西。其二，参数 `{ℓ}` 是宇宙等级，全程固定：载体 `S` 住在 `Type ℓ`，而量化 `S` 全部子集的陈述，即公理本身，则落在 `Type (ℓ-suc ℓ)`。
 <!--ja-->
 モジュールのシグネチャは、調べる対象の種類を示す。`𝒮` は真理値が命題である `ZFStructure`、すなわち `hProp ℓ` の上の構造である。ここから二つのことがすぐに従う。第一に、構造の等号 `≈ˢ` と所属 `∈ˢ` は基礎型をもつ命題を返すので、本章の所属の主張は証拠で満たせるものになる。第二に、パラメータ `{ℓ}` は宇宙レベルであり、全体を通して固定される。台 `S` は `Type ℓ` に住み、`S` のすべての部分集合を量化する命題、つまり公理そのものは `Type (ℓ-suc ℓ)` に置かれる。
 <!--/-->
@@ -45,7 +45,7 @@ The setting is fixed once here: equality and membership in `𝒮` take values in
 
 裸结构中还没有任何东西配得上「集合论」之名。它的成员关系未必容纳空集，未必能配对两个元素，也未必能聚出子集。一个集合宇宙必须提供什么，正是 **ZF 公理**所陈述的内容，本章把它们一一写出。**ZF 模型**是其字段供给这些公理的结构，因此「`𝒮` 满足 ZF」恰是说：这样的见证在 `𝒮` 处存在。
 
-设定在此一次确定：`𝒮` 的等词与成员关系取值于 `hProp ℓ`，所以每条这样的断言都是命题；整个模块在同一个宇宙层级 `ℓ` 上运行，而它的公理住在 `Type (ℓ-suc ℓ)` 中。
+设定在此一次确定：`𝒮` 的等词与成员关系取值于 `hProp ℓ`，所以每条这样的断言都是命题；整个模块在同一个宇宙等级 `ℓ` 上运行，而它的公理住在 `Type (ℓ-suc ℓ)` 中。
 <!--ja-->
 
 公理を持たない構造は、ZF の各公理の証拠を与えることで集合論のモデルになる。本章ではこの道を段階を追って進める。まず集合がいつクラスを実現するかを定め、明示的な外延性の議論から実現者の一意性を証明し、一意存在から集合を読み出す確定記述の演算子を導入し、公理を record にまとめる。最後に選択公理を加えて、ZF モデルを ZFC モデルへ拡張する。
@@ -465,7 +465,7 @@ The successor case is a pair of implications, both inside the truncated-free pro
 <!--en-->
 `isNumeral`{.Agda} determines the class of objects *equal to some numeral*. The quantification runs over `ℕ` lifted to the working level, since the indexing data lives at the bottom universe. The chosen form of the **axiom of infinity** says that this exact class is a set. Consequently `ω` is characterized in both directions: every numeral belongs to it, and every member is equal to a numeral.
 <!--zh-->
-`isNumeral`{.Agda} 所定出的类由**与某个数码相等**的对象组成。量化取提升到工作层级的 `ℕ`，因为索引数据位于最底层宇宙。本章采用的**无穷公理**说这个确切的类是集合。因此 `ω` 得到双向刻画：每个数码都属于它，而它的每个元素都与某个数码相等。
+`isNumeral`{.Agda} 所定出的类由**与某个数码相等**的对象组成。量化取提升到工作等级的 `ℕ`，因为索引数据位于最底层宇宙。本章采用的**无穷公理**说这个确切的类是集合。因此 `ω` 得到双向刻画：每个数码都属于它，而它的每个元素都与某个数码相等。
 <!--ja-->
 `isNumeral`{.Agda} が定めるクラスは、**ある数項と等しい**対象からなる。添字のデータが最下層の宇宙にあるため、量化は作業レベルへ lift された `ℕ` 上を走る。ここで採用する**無限公理**は、この正確なクラスが集合であると述べる。したがって `ω` は双方向に特徴づけられる。すべての数項がそこに属し、そのすべての要素はある数項と等しくなる。
 <!--/-->
@@ -473,7 +473,7 @@ The successor case is a pair of implications, both inside the truncated-free pro
 <!--en-->
 The class `isNumeral` is an existential written directly in `hProp`: `∃[ x ] P x` quantifies over a carrier type and disjoins the family of propositions `x ≈ˢ numeral (lower n)`. The carrier must have type `Type ℓ` for `∃[ x ] P x` to apply, but `ℕ` lives at `Type ℓ-zero`; `Lift {ℓ-zero} {ℓ} ℕ` raises it to the working level, and `lower` recovers the plain index to feed to `numeral`. This is a level adjustment, not a mathematical change: the lifted type carries exactly the same elements. The field `hasInfinity` then asserts, in the now-familiar form, unique existence of a set realizing this class.
 <!--zh-->
-类 `isNumeral` 是直接在 `hProp` 中写出的存在式：`∃[ x ] P x` 在一个载体类型上量化，析取命题族 `x ≈ˢ numeral (lower n)`。载体必须具有类型 `Type ℓ` 才能应用 `∃[ x ] P x`，而 `ℕ` 住在 `Type ℓ-zero`；`Lift {ℓ-zero} {ℓ} ℕ` 把它提升到工作层级，`lower` 取回普通索引交给 `numeral`。这是层级的调整，不是数学内容的改变：被提升的类型恰有同样的元素。字段 `hasInfinity` 随即以熟悉的形式断言：实现该类的集合唯一存在。
+类 `isNumeral` 是直接在 `hProp` 中写出的存在式：`∃[ x ] P x` 在一个载体类型上量化，析取命题族 `x ≈ˢ numeral (lower n)`。载体必须具有类型 `Type ℓ` 才能应用 `∃[ x ] P x`，而 `ℕ` 住在 `Type ℓ-zero`；`Lift {ℓ-zero} {ℓ} ℕ` 把它提升到工作等级，`lower` 取回普通索引交给 `numeral`。这是等级的调整，不是数学内容的改变：被提升的类型恰有同样的元素。字段 `hasInfinity` 随即以熟悉的形式断言：实现该类的集合唯一存在。
 <!--ja-->
 クラス `isNumeral` は `hProp` で直接書かれた存在式である。`∃[ x ] P x` は台の型の上で量化し、命題の族 `x ≈ˢ numeral (lower n)` を選言する。`∃[ x ] P x` を適用するには台の型が `Type ℓ` である必要があるが、`ℕ` は `Type ℓ-zero` に住む。そこで `Lift {ℓ-zero} {ℓ} ℕ` が作業レベルへ持ち上げ、`lower` が普通の添字を取り戻して `numeral` に渡す。これは宇宙レベルの調整であって数学的な変更ではない。lift された型はまったく同じ要素を持つ。フィールド `hasInfinity` は、おなじみの形で、このクラスを実現する集合の一意存在を主張する。
 <!--/-->

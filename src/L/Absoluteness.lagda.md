@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The whole chapter takes place at a single universe level `ℓ`. Both structures that interpret the language have equality and membership valued in `hProp (ℓ-suc ℓ)`, so a satisfaction statement is a proposition, and two such statements can be compared by a path. The ambient world is the cumulative hierarchy `V` at this level; the inner world is `L`, obtained from it by restricting to the constructible sets.
 <!--zh-->
-本章的全部工作都在同一个宇宙层级 `ℓ` 上进行。解释语言的两个结构，其等词与成员关系都取值于 `hProp (ℓ-suc ℓ)`，因此一条满足陈述是一个命题，两条这样的陈述可以由一条路径来比较。外围世界是该层级上的累积层级 `V`；内层世界则是 `L`，即在 `V` 中限制到可构造集所得。
+本章的全部工作都在同一个宇宙等级 `ℓ` 上进行。解释语言的两个结构，其等词与成员关系都取值于 `hProp (ℓ-suc ℓ)`，因此一条满足陈述是一个命题，两条这样的陈述可以由一条路径来比较。外围世界是该等级上的累积层级 `V`；内层世界则是 `L`，即在 `V` 中限制到可构造集所得。
 <!--ja-->
 この章の作業はすべて、単一の宇宙レベル `ℓ` の上で行われる。言語を解釈する二つの構造では、等号と所属がともに `hProp (ℓ-suc ℓ)` に値を取るため、充足の主張は命題であり、二つの主張はパスで比較できる。外側の世界はこのレベルの累積階層 `V` であり、内側の世界は `L`、つまり構成可能な集合への制限として得られるものである。
 <!--/-->
@@ -134,7 +134,7 @@ A reader with no constants at all is admissible for free, which is worth naming,
 <!--en-->
 The bound predicate is the whole choice of this section. A constant `c` of the hierarchy is admissible precisely when the proposition `isL c` holds, that is, when `c` lies in some ordinal stage of the constructible hierarchy; `InL` just unpacks the underlying type of that proposition-valued class. Note where the level lives: `isL c` is a proposition at level `ℓ-suc ℓ`, so `InL` is a predicate valued in types of that level, not a decidable property of sets.
 <!--zh-->
-界谓词就是本节的全部选择。层级的一个常元 `c` 合格，恰指命题 `isL c` 成立，即 `c` 落在可构造层级的某个序数层中；`InL` 只是取出这个命题值类的底层类型。注意层级落在何处：`isL c` 是层 `ℓ-suc ℓ` 上的命题，因此 `InL` 是取值于该层类型的谓词，而不是集合的可判定性质。
+界谓词就是本节的全部选择。层级的一个常元 `c` 合格，恰指命题 `isL c` 成立，即 `c` 落在可构造层级的某个序数层中；`InL` 只是取出这个命题值类的底层类型。注意等级落在何处：`isL c` 是等级 `ℓ-suc ℓ` 上的命题，因此 `InL` 是取值于该等级类型的谓词，而不是集合的可判定性质。
 <!--ja-->
 界の述語こそ、この節の選択のすべてである。階層の定数 `c` が適格であるのは、命題 `isL c` が成り立つとき、すなわち `c` が構成可能階層のある序数の段階に属するときに限る。`InL` はこの命題値のクラスの基礎型を取り出すだけである。レベルがどこにあるかにも注意してほしい。`isL c` はレベル `ℓ-suc ℓ` の命題なので、`InL` はそのレベルの型に値を取る述語であり、集合の決定可能な性質ではない。
 <!--/-->

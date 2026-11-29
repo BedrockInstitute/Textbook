@@ -77,7 +77,7 @@ The answer is a definition that follows the shape of the syntax itself. A term i
 <!--en-->
 Start with terms, where the condition is simplest. Take a predicate `P` on constants and a term such as `c ∈̇ var i` built from a constant `c` and a variable. The certificate `BoundedTm P t` is defined by recursion on `t`: for `con c` it is `P c` itself, the domain proof at that occurrence, while for `var i` it is `⊤*`, the unit type raised to the level of `P c` so that both cases have type `Type ℓp`. A variable asks for nothing; its trivial certificate simply fills the slot.
 <!--zh-->
-从条件最简单的词项入手。取常元上的谓词 `P` 和一个由常元 `c` 与变元构成的词项，如 `c ∈̇ var i`。证书 `BoundedTm P t` 对 `t` 递归定义：对 `con c`，证书就是 `P c` 本身，即该出现处的定义域证明；对 `var i`，证书是 `⊤*`，即提升到 `P c` 所在层级的单元素类型，使两种情形类型均为 `Type ℓp`。变元一无所求；其平凡证书只是把空位填上。
+从条件最简单的词项入手。取常元上的谓词 `P` 和一个由常元 `c` 与变元构成的词项，如 `c ∈̇ var i`。证书 `BoundedTm P t` 对 `t` 递归定义：对 `con c`，证书就是 `P c` 本身，即该出现处的定义域证明；对 `var i`，证书是 `⊤*`，即提升到 `P c` 所在等级的单元素类型，使两种情形类型均为 `Type ℓp`。变元一无所求；其平凡证书只是把空位填上。
 <!--ja-->
 条件が最も単純な項から始めよう。定数上の述語 `P` と、定数 `c` と変数からなる `c ∈̇ var i` のような項を取る。証明書 `BoundedTm P t` は `t` に対する再帰で定義される。`con c` に対しては証明書は `P c` そのものであり、これがその出現での定義域の証明である。`var i` に対しては `⊤*`、すなわち `P c` と同じレベルへ持ち上げた単元型であり、両方の場合が型 `Type ℓp` を持つようにする。変数は何も要求しないので、その自明な証明書が空所を埋めるだけである。
 <!--/-->

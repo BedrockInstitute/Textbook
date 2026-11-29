@@ -23,7 +23,7 @@ corresponding assignment satisfies `φ` in the structure whose domain consists
 of the members of `B`. Constants must also name members of `B`, so that both
 descriptions interpret them in that restricted structure.
 <!--zh-->
-固定一个宇宙层级与这份经典实例。本章要比较同一真值条件的两种描述。在编码一侧，一个环境属于递归定义的集合 `Sat B φ`；在语义一侧，对应的赋值在以 `B` 的元素为论域的结构中满足 `φ`。常元也必须指称 `B` 的元素，这样两种描述才能在同一个限制结构中解释它们。
+固定一个宇宙等级与这份经典实例。本章要比较同一真值条件的两种描述。在编码一侧，一个环境属于递归定义的集合 `Sat B φ`；在语义一侧，对应的赋值在以 `B` 的元素为论域的结构中满足 `φ`。常元也必须指称 `B` 的元素，这样两种描述才能在同一个限制结构中解释它们。
 <!--ja-->
 一つの宇宙レベルと、この古典論理の実例を固定する。本章では、同じ真理条件の二つの記述を比較する。符号化された側では、環境が再帰的に定義された集合 `Sat B φ` に属する。意味論の側では、対応する割当てが、`B` の要素を論域とする構造で `φ` を充足する。二つの記述が同じ制限構造で定数を解釈できるように、定数も `B` の要素を名指すものに限る。
 <!--/-->
@@ -76,7 +76,7 @@ formula induction below does not split on propositions itself; the hypothesis
 enters through the already constructed environment sets and satisfaction sets,
 whose separation operations are parameterized by `lem`.
 <!--zh-->
-唯一显式的假设是层级 `ℓ-suc ℓ` 上的排中律。下文的公式归纳本身不对命题作分类讨论；这条假设经由已经构造好的环境集与满足集进入，而这些集合所用的分离运算以 `lem` 为参数。
+唯一显式的假设是等级 `ℓ-suc ℓ` 上的排中律。下文的公式归纳本身不对命题作分类讨论；这条假设经由已经构造好的环境集与满足集进入，而这些集合所用的分离运算以 `lem` 为参数。
 <!--ja-->
 明示的な仮定は、レベル `ℓ-suc ℓ` における排中律だけである。以下の論理式に関する帰納法そのものは命題について場合分けをしない。この仮定は、すでに構成された環境集合と充足集合を通して入る。それらの分出は `lem` をパラメータとしているからである。
 <!--/-->

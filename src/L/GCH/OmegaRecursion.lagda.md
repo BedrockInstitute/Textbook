@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The module fixes the universe level and names the classical hypothesis: every theorem below records exactly which level instance of excluded middle it consumes.
 <!--zh-->
-模块固定宇宙层级并命名经典假设：下文每条定理都准确记录它消耗哪个层级的排中律实例。
+模块固定宇宙等级并命名经典假设：下文每条定理都准确记录它消耗哪个等级的排中律实例。
 <!--ja-->
 モジュールは宇宙レベルを固定し、古典的な仮定に名前を与える。以下の各定理は、どのレベルの排中律の実例を消費するかを正確に記録する。
 <!--/-->

@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 Fix a universe level `ℓ`{.Agda}. Keeping the level as a parameter lets the constructions be instantiated at each required size without identifying distinct universes.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}。保留这个层级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
+固定宇宙等级 `ℓ`{.Agda}。保留这个等级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定する。このレベルをパラメータとして保つことで、異なる宇宙を同一視せずに、必要な大きさで構成を具体化できる。
 <!--/-->
@@ -95,7 +95,7 @@ Singleton and unordered-pair membership are supplied in two equivalent forms: hi
 <!--en-->
 The semantics takes its truth values in `hProp` at level `ℓ-suc ℓ`. A formula does not evaluate to a bare boolean: its value is a proposition, and satisfaction of a formula under an environment is itself a proposition rather than a decision. Conjunction and disjunction act directly on these `hProp` truth values when reading compound formulas. This propositional setting matters for the goal: it allows satisfaction of a bounded formula to be identified, path-for-path, with an external condition such as equality of a set with its coded pair.
 <!--zh-->
-语义以层级 `ℓ-suc ℓ` 上的 `hProp` 为真值。公式不取值为一个裸的布尔值：其值是一个命题，而一个赋值下公式的满足关系本身就是一个命题，而非一个判定。解读复合公式时，合取与析取直接作用于这些 `hProp` 真值。这一命题化设定对目标至关重要：它使一条有界公式的满足关系能够逐路径地等同于一个外部条件，例如某集合与其编码对相等。
+语义以等级 `ℓ-suc ℓ` 上的 `hProp` 为真值。公式不取值为一个裸的布尔值：其值是一个命题，而一个赋值下公式的满足关系本身就是一个命题，而非一个判定。解读复合公式时，合取与析取直接作用于这些 `hProp` 真值。这一命题化设定对目标至关重要：它使一条有界公式的满足关系能够逐路径地等同于一个外部条件，例如某集合与其编码对相等。
 <!--ja-->
 意味論は、レベル `ℓ-suc ℓ` の `hProp` を真理値として取る。論理式は裸のブール値に評価されるのではなく、その値は命題であり、環境のもとでの論理式の充足それ自体が判定ではなく命題である。複合した論理式を読むとき、連言と選言はこれらの `hProp` 真理値に直接作用する。この命題的な設定が目標にとって重要である。有界論理式の充足を、集合とその符号化された対の等号のような外側の条件と、パスとして同一視できるからである。
 <!--/-->
@@ -288,7 +288,7 @@ The reader `prAt`{.Agda} will say of a set `Q` that it contains a member which i
 <!--en-->
 The first predicate `SglOf U w` states that `w` is the singleton of `U` in purely membership terms: `U` belongs to `w`, and any `z` belonging to `w` equals `U` outright. The second, `PairOf U W w`, states that `w` is the unordered pair: both `U` and `W` belong to `w`, and every member is merely one of the two, a propositionally truncated disjunction. Both live at the level `ℓ-suc ℓ` because quantifying over all sets of `V ℓ` costs one level, the same level at which the semantics takes its truth values.
 <!--zh-->
-第一个谓词 `SglOf U w` 用纯粹的成员关系语言说 `w` 是 `U` 的单点集：`U` 属于 `w`，且任何属于 `w` 的 `z` 都实实在在地等于 `U`。第二个谓词 `PairOf U W w` 说 `w` 是无序对：`U` 与 `W` 都属于 `w`，且每个元素仅仅是二者之一，即一个命题截断的析取。二者都居于层级 `ℓ-suc ℓ`，因为对所有 `V ℓ` 中的集合量化要花掉一个层级，与语义取真值的层级相同。
+第一个谓词 `SglOf U w` 用纯粹的成员关系语言说 `w` 是 `U` 的单点集：`U` 属于 `w`，且任何属于 `w` 的 `z` 都实实在在地等于 `U`。第二个谓词 `PairOf U W w` 说 `w` 是无序对：`U` 与 `W` 都属于 `w`，且每个元素仅仅是二者之一，即一个命题截断的析取。二者都居于等级 `ℓ-suc ℓ`，因为对所有 `V ℓ` 中的集合量化要花掉一个等级，与语义取真值的等级相同。
 <!--ja-->
 最初の述語 `SglOf U w` は、`w` が `U` の単集合であることを所属の言葉だけで述べる。`U` が `w` に属し、`w` に属する任意の `z` は打ち切りなしに `U` と等しい、ということである。二つ目の `PairOf U W w` は、`w` が非順序対であることを述べる。`U` と `W` がともに `w` に属し、すべての要素が命題的に切り詰められた形でこのどちらかである、つまり命題として丸められた選言である。両方がレベル `ℓ-suc ℓ` に住むのは、`V ℓ` のすべての集合を量化するのに一レベル必要で、それが意味論が真理値を取るレベルと同じだからである。
 <!--/-->

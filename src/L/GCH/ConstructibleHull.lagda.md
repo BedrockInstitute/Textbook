@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -95,7 +95,7 @@ The condensation argument needs more than an external hull: the hull itself and 
 <!--en-->
 The chapter runs under classical logic: an excluded-middle instance at the successor of the model's own level. This is the same hypothesis the choice construction carries, and it is the only classical assumption made here.
 <!--zh-->
-本章在经典逻辑下运行：取模型自身层级后继处的排中律实例。这与选择构造所携带的假设相同，也是本章唯一的经典假设。
+本章在经典逻辑下运行：取模型自身等级后继处的排中律实例。这与选择构造所携带的假设相同，也是本章唯一的经典假设。
 <!--ja-->
 本章は古典論理のもとで進む。モデル自身のレベルの後続での排中律の実例を使う。これは選択の構成が帯びるのと同じ仮定であり、ここで仮定される古典的な事実はこれだけである。
 <!--/-->

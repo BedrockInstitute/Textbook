@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 Everything in this chapter takes place at one fixed universe level `ℓ`, fixed once and for all by the module parameter. The ambient object is the cumulative hierarchy `V ℓ`{.Agda} from the chapter `V.Hierarchy`{.Agda}, whose sets are images of `Type ℓ`-indexed families. The one definition that organizes everything is `hasSize`{.Agda}: for `P : hProp (ℓ-suc ℓ)`, an inhabitant of `hasSize ℓ P` is a pair consisting of a lower-universe proposition `Q : hProp ℓ` and an equivalence of underlying types `⟨ P ⟩ ≃ ⟨ Q ⟩`. The chapter's task is to manufacture such pairs. It works with a structure of type `ZFStructureₕ`{.Agda}, which packages a carrier with truth-valued equality and membership relations; the restriction `_↾_`{.Agda} of such a structure to a class is used in the final section.
 <!--zh-->
-本章的一切都在一个固定的宇宙层级 `ℓ` 上进行，它由模块参数一次性确定。环境对象是 `V.Hierarchy`{.Agda} 章引入的累积层级 `V ℓ`{.Agda}，其集合是 `Type ℓ` 索引族的像。统摄全章的定义是 `hasSize`{.Agda}：对 `P : hProp (ℓ-suc ℓ)`，`hasSize ℓ P` 的元素是一个对子，第一分量是低宇宙命题 `Q : hProp ℓ`，第二分量是底层类型间的等价 `⟨ P ⟩ ≃ ⟨ Q ⟩`。本章的任务就是制造这样的对子。工作环境是 `ZFStructureₕ`{.Agda} 型的结构，它把载体与取真值的等词、成员关系打包在一起；把这样的结构限制到一个类上的运算 `_↾_`{.Agda} 将在最后一节用到。
+本章的一切都在一个固定的宇宙等级 `ℓ` 上进行，它由模块参数一次性确定。环境对象是 `V.Hierarchy`{.Agda} 章引入的累积层级 `V ℓ`{.Agda}，其集合是 `Type ℓ` 索引族的像。统摄全章的定义是 `hasSize`{.Agda}：对 `P : hProp (ℓ-suc ℓ)`，`hasSize ℓ P` 的元素是一个对子，第一分量是低宇宙命题 `Q : hProp ℓ`，第二分量是底层类型间的等价 `⟨ P ⟩ ≃ ⟨ Q ⟩`。本章的任务就是制造这样的对子。工作环境是 `ZFStructureₕ`{.Agda} 型的结构，它把载体与取真值的等词、成员关系打包在一起；把这样的结构限制到一个类上的运算 `_↾_`{.Agda} 将在最后一节用到。
 <!--ja-->
 本章のすべては、モジュール引数によって一度だけ固定される宇宙レベル `ℓ` のもとで行われる。対象となるのは `V.Hierarchy`{.Agda} 章の累積階層 `V ℓ`{.Agda} で、その集合は `Type ℓ` で添字付けられた族の像である。全体を貫く定義は `hasSize`{.Agda} である。`P : hProp (ℓ-suc ℓ)` に対し、`hasSize ℓ P` の要素は、低い宇宙の命題 `Q : hProp ℓ` と基礎型の間の同値 `⟨ P ⟩ ≃ ⟨ Q ⟩` からなる対である。本章の課題はこのような対を作ることである。舞台となるのは `ZFStructureₕ`{.Agda} 型の構造、すなわち台と、真理値を返す等号と所属の関係をひとまとめにしたものである。この構造をクラスに制限する演算 `_↾_`{.Agda} は最終節で使う。
 <!--/-->
@@ -44,9 +44,9 @@ Work over the cumulative hierarchy `V ℓ` produces many statements of the form 
 This chapter lowers large truth values to small ones in stages. The atomic membership and equality relations of `V`{.Agda} are small outright, because each set comes with a small index type presenting its members. Smallness then propagates through every connective and through bounded quantifiers, whose range is exactly such an index type. For unbounded quantifiers, this chapter proves preservation when the range itself is essentially small, that is, equivalent to a type at level `ℓ`. The two payoffs are separation for Δ₀ formulas with no propositional resizing, and smallness of every formula's truth value inside a restricted structure whose carrier is essentially small.
 <!--zh-->
 
-在累积层级 `V ℓ` 上工作会不断产生形如 `x ∈ˢ a` 或 `a ≈ˢ b` 的陈述：它们是打包成 `hProp (ℓ-suc ℓ)` 元素的命题，比集合自身所在的层级 `ℓ` 高一个宇宙。这样的上宇宙命题不便使用：期望 `ℓ` 层数据的构造，例如库中的分离集合，无法接受它们。于是，若命题 `P : hProp (ℓ-suc ℓ)` 作为证明的类型等价于某个低宇宙命题 `Q : hProp ℓ`，就称它是**小的**。`hasSize ℓ P` 不是把 `P` 本身化简，而是一份证书：另一个更低的命题说的恰是同一件事。
+在累积层级 `V ℓ` 上工作会不断产生形如 `x ∈ˢ a` 或 `a ≈ˢ b` 的陈述：它们是打包成 `hProp (ℓ-suc ℓ)` 元素的命题，比集合自身所在的等级 `ℓ` 高一个宇宙。这样的上宇宙命题不便使用：期望等级 `ℓ` 上数据的构造，例如库中的分离集合，无法接受它们。于是，若命题 `P : hProp (ℓ-suc ℓ)` 作为证明的类型等价于某个低宇宙命题 `Q : hProp ℓ`，就称它是**小的**。`hasSize ℓ P` 不是把 `P` 本身化简，而是一份证书：另一个更低的命题说的恰是同一件事。
 
-本章分阶段把大真值降到小真值。`V`{.Agda} 的原子成员关系与相等关系直接是小，因为每个集合都配有呈现其元素的小索引类型。这种见证随后经一切联结词传播，也经有界量词传播，因为后者的量化范围恰是这种索引类型。对无界量词，本章证明了量化范围本身本质小，即等价于层级 `ℓ` 的某个类型时，仍能得到这种见证。两项成果是：无需命题换级的 Δ₀ 分离，以及载体本质小的限制结构上全体公式真值的 `hasSize` 见证。
+本章分阶段把大真值降到小真值。`V`{.Agda} 的原子成员关系与相等关系直接是小，因为每个集合都配有呈现其元素的小索引类型。这种见证随后经一切联结词传播，也经有界量词传播，因为后者的量化范围恰是这种索引类型。对无界量词，本章证明了量化范围本身本质小，即等价于等级 `ℓ` 的某个类型时，仍能得到这种见证。两项成果是：无需命题换级的 Δ₀ 分离，以及载体本质小的限制结构上全体公式真值的 `hasSize` 见证。
 <!--ja-->
 
 累積階層 `V ℓ` の上で作業をすると、`x ∈ˢ a` や `a ≈ˢ b` のような主張が次々に現れる。これらは `hProp (ℓ-suc ℓ)` の要素としてまとめられた命題であり、集合そのものの添字レベル `ℓ` より一つ上の宇宙に住む。上の宇宙の命題はそのままでは不便である。レベル `ℓ` のデータを要求する構成、たとえばライブラリの分出集合は、それを受け付けられない。そこで、命題 `P : hProp (ℓ-suc ℓ)` の証明の型がある低い宇宙の命題 `Q : hProp ℓ` と同値であるとき、`P` は**小さい**と呼ぶ。小ささは `P` を単純化するのではなく、別の低い命題がまったく同じことを述べているという証明書である。
@@ -73,7 +73,7 @@ The statements to be lowered live in a formal first-order language. Its relation
 <!--en-->
 A formula's meaning is given by the semantics module, instantiated here at the structure `𝒮ᵥ`{.Agda} from V.Hierarchy: the cumulative hierarchy equipped as a structure whose relations take values in `hProp (ℓ-suc ℓ)`. So the truth values this chapter studies are exactly propositions one universe up, the kind `hasSize` speaks about. The proofs must build equivalences between these propositions and lower-level representatives. Beyond applying the forward and inverse maps, we use `invEquiv` to reverse an equivalence and `equivΠ` to extend equivalences to function types. For propositions, `propBiimpl→Equiv` builds an equivalence from their propositionhood certificates and implications in both directions. Since both sides of the equivalences below are propositions, this last constructor carries most of the weight.
 <!--zh-->
-公式的意义由语义模块给出，这里在 V.Hierarchy 的结构 `𝒮ᵥ`{.Agda} 上实例化：即装备成结构的累积层级，其关系取值于 `hProp (ℓ-suc ℓ)`。因此本章研究的真值恰是高一层的命题，正是 `hasSize` 所谈的那类。证明需要在这些命题与低层代表之间建立类型等价。除了应用正向与逆向映射，还用 `invEquiv` 反转等价，用 `equivΠ` 把等价扩展到函数类型。对于命题，`propBiimpl→Equiv` 则根据两边的命题性证书与双向蕴涵构造等价。由于下面各等价的两端都是命题，最后这个构造子承担了大部分工作。
+公式的意义由语义模块给出，这里在 `V.Hierarchy`{.Agda} 的结构 `𝒮ᵥ`{.Agda} 上实例化：即装备成结构的累积层级，其关系取值于 `hProp (ℓ-suc ℓ)`。因此本章研究的真值恰是高一级的命题，正是 `hasSize` 所谈的那类。证明需要在这些命题与低等级代表之间建立类型等价。除了应用正向与逆向映射，还用 `invEquiv` 反转等价，用 `equivΠ` 把等价扩展到函数类型。对于命题，`propBiimpl→Equiv` 则根据两边的命题性证书与双向蕴涵构造等价。由于下面各等价的两端都是命题，最后这个构造子承担了大部分工作。
 <!--ja-->
 論理式の意味は意味論のモジュールが与え、ここでは V.Hierarchy の構造 `𝒮ᵥ`{.Agda} で具体化する。つまり、構造としての装備を施した累積階層で、その関係は `hProp (ℓ-suc ℓ)` に値をとる。したがって本章が扱う真理値は一段上の宇宙の命題であり、まさに `hasSize` が語る種類のものである。証明では、これらの命題と低いレベルの代表の間に型同値を構成する。順写像と逆写像の適用に加え、`invEquiv` で同値の向きを反転し、`equivΠ` で関数型へ同値を拡張する。命題については、`propBiimpl→Equiv` が両側の命題性の証明と双方向の含意から同値を構成する。以下の同値はどちらの側も命題なので、この構成子がほとんどの仕事を担う。
 <!--/-->
@@ -86,7 +86,7 @@ open import Cubical.Foundations.Equiv
 <!--en-->
 Closing smallness under the connectives needs proposition operations at the lower level `ℓ`, the target universe of every compression. They remain under the qualified name `Logic`{.Agda}, so `⊓`{.Agda} and its siblings visibly act on `hProp ℓ`, while the unqualified operations used below act on `hProp (ℓ-suc ℓ)`. The remaining pieces support specific equivalence constructions: `Σ-cong-equiv` builds an equivalence of pair types from componentwise equivalences, `⊎-equiv` handles coproducts, `_` is the unit element, and the propositional truncation module `PT`{.Agda} provides a map operation that transports merely-exists statements along a function without ever choosing a witness.
 <!--zh-->
-要证联结词保小，需要低层 `ℓ`，即每次化归的目标宇宙，上的命题运算。它们保留限定名 `Logic`{.Agda}，因此 `⊓`{.Agda} 等名字显然作用于 `hProp ℓ`，而下文不加限定的运算作用于 `hProp (ℓ-suc ℓ)`。其余部分服务于具体的等价构造：`Σ-cong-equiv` 由逐分量的等价构造对子类型间的等价；`⊎-equiv` 处理余积；`_` 是单元元素；命题截断模块 `PT`{.Agda} 的 map 运算沿函数搬运「仅仅存在」式陈述，而不选取任何见证。
+要证联结词保小，需要低等级 `ℓ`，即每次化归的目标宇宙，上的命题运算。它们保留限定名 `Logic`{.Agda}，因此 `⊓`{.Agda} 等名字显然作用于 `hProp ℓ`，而下文不加限定的运算作用于 `hProp (ℓ-suc ℓ)`。其余部分服务于具体的等价构造：`Σ-cong-equiv` 由逐分量的等价构造对子类型间的等价；`⊎-equiv` 处理余积；`_` 是单元元素；命题截断模块 `PT`{.Agda} 的 map 运算沿函数搬运「仅仅存在」式陈述，而不选取任何见证。
 <!--ja-->
 結合子による保存を示すには、低いレベル `ℓ`、すなわち圧縮の到達点となる宇宙の命題演算が必要である。これらは限定名 `Logic`{.Agda} のもとに置かれるので、`⊓`{.Agda} などは明らかに `hProp ℓ` 上で働き、以下の無修飾の演算は `hProp (ℓ-suc ℓ)` 上で働く。残りの部品は個々の同値の構成に役立つ。`Σ-cong-equiv` は成分ごとの同値から対の型の間の同値を作り、`⊎-equiv` は直和を扱い、`_` は単一元であり、命題的切り詰めのモジュール `PT`{.Agda} は、証人を選ばずに関数に沿って「存在するだけ」の主張を運ぶ map を与える。
 <!--/-->
@@ -109,7 +109,7 @@ open import Cubical.HITs.CumulativeHierarchy.Constructions
 <!--en-->
 The structure record is instantiated at `𝒮ᵥ`{.Agda}, and from this point the names `S`, `_≈ˢ_` and `_∈ˢ_` refer to its carrier and relations. Concretely `S` is `V ℓ`. A statement about members of the structure is thus a proposition one universe up, which is precisely the kind of statement this chapter spends its effort on proving small.
 <!--zh-->
-结构 record 在 `𝒮ᵥ`{.Agda} 处实例化，此后名字 `S`、`_≈ˢ_` 与 `_∈ˢ_` 就指它的载体与关系。具体地，`S` 是 `V ℓ`。关于结构元素的陈述因此是高一层的命题，而这类陈述能否小，正是本章要用力的地方。
+结构 record 在 `𝒮ᵥ`{.Agda} 处实例化，此后名字 `S`、`_≈ˢ_` 与 `_∈ˢ_` 就指它的载体与关系。具体地，`S` 是 `V ℓ`。关于结构元素的陈述因此是高一级的命题，而这类陈述能否小，正是本章要用力的地方。
 <!--ja-->
 構造レコードは `𝒮ᵥ`{.Agda} で具体化され、以後 `S`、`_≈ˢ_`、`_∈ˢ_` という名前はその台と関係を指す。具体的には `S` は `V ℓ` である。したがって構造の要素についての主張は一段上の宇宙の命題であり、それが小さいと言えるかどうかこそ、本章が力を注ぐ点なのである。
 <!--/-->
@@ -125,11 +125,11 @@ A proposition `P : hProp (ℓ-suc ℓ)` is small, written `hasSize ℓ P`, when 
 
 Why should the atoms be small at all? Because of how a set in `V ℓ` is built: as the image of a family indexed by some `⟪ a ⟫ : Type ℓ`. To say `x` is a member of `a` is to say some index presents a member equal to `x`, and that statement quantifies over a small type. Membership therefore has a small twin `a ∈ₛ b`, and `∈∈ₛ` converts between the two relations in both directions. Equality likewise compresses to bisimilarity `a ∼ b` via the identity principle.
 <!--zh-->
-## 低层等价代表
+## 低等级等价代表
 
-命题 `P : hProp (ℓ-suc ℓ)` 满足 `hasSize ℓ P`，指它配有低宇宙命题 `Q : hProp ℓ` 以及等价 `⟨ P ⟩ ≃ ⟨ Q ⟩`。该定义来自 `Base.Impredicativity`，那里的降层接口对每个命题一次性给出这样的低层代表。本章不作这种假设，而是逐个构造 `hasSize` 见证，从结构的两个原子关系开始，再把这些见证经联结词与量词传递下去。
+命题 `P : hProp (ℓ-suc ℓ)` 满足 `hasSize ℓ P`，指它配有低宇宙命题 `Q : hProp ℓ` 以及等价 `⟨ P ⟩ ≃ ⟨ Q ⟩`。该定义来自 `Base.Impredicativity`，那里的降级接口对每个命题一次性给出这样的低等级代表。本章不作这种假设，而是逐个构造 `hasSize` 见证，从结构的两个原子关系开始，再把这些见证经联结词与量词传递下去。
 
-原子为何会有目标层级中的等价代表？因为 `V ℓ` 中集合的构造方式：它是某个 `⟪ a ⟫ : Type ℓ` 索引的族的像。「`x` 是 `a` 的元素」即是说某个索引呈现的元素等于 `x`，而这个陈述在小类型上量化。成员关系因此有小孪生 `a ∈ₛ b`，`∈∈ₛ` 在两个方向上转换这两种关系。相等同样经恒等原理压缩为双相似 `a ∼ b`。
+原子为何会有目标等级中的等价代表？因为 `V ℓ` 中集合的构造方式：它是某个 `⟪ a ⟫ : Type ℓ` 索引的族的像。「`x` 是 `a` 的元素」即是说某个索引呈现的元素等于 `x`，而这个陈述在小类型上量化。成员关系因此有小孪生 `a ∈ₛ b`，`∈∈ₛ` 在两个方向上转换这两种关系。相等同样经恒等原理压缩为双相似 `a ∼ b`。
 <!--ja-->
 ## 小さい命題
 
@@ -141,7 +141,7 @@ Why should the atoms be small at all? Because of how a set in `V ℓ` is built: 
 <!--en-->
 The first lemma packages the small membership relation as a smallness witness. To show `hasSize ℓ (a ∈ˢ b)` we must exhibit a lower-universe proposition with an equivalence to `⟨ a ∈ˢ b ⟩`; the witness is `a ∈ₛ b`, and since both underlying types are propositions, `propBiimpl→Equiv` builds the equivalence from the two directions of `∈∈ₛ` alone. No content about `a` or `b` is used: whatever the sets are, membership between them is small. Note what the lemma does not say: it does not identify the two relations by a path, and it does not make `∈ˢ` itself land in the lower universe; it supplies a compressed equivalent.
 <!--zh-->
-第一条引理把小的成员关系打包成 `hasSize` 见证。要证 `hasSize ℓ (a ∈ˢ b)`，须给出一个低宇宙命题以及它与 `⟨ a ∈ˢ b ⟩` 的等价；见证取 `a ∈ₛ b`。由于两个底层类型都是命题，`propBiimpl→Equiv` 仅凭 `∈∈ₛ` 的两个方向即可造出等价。这里没有用到关于 `a`、`b` 的任何内容：无论这两个集合是什么，它们之间的成员关系都有目标层级中的等价代表。注意引理没有说的内容：它不以路径等同两个关系，也不让 `∈ˢ` 本身落在低宇宙；它提供的是一个被压缩的等价物。
+第一条引理把小的成员关系打包成 `hasSize` 见证。要证 `hasSize ℓ (a ∈ˢ b)`，须给出一个低宇宙命题以及它与 `⟨ a ∈ˢ b ⟩` 的等价；见证取 `a ∈ₛ b`。由于两个底层类型都是命题，`propBiimpl→Equiv` 仅凭 `∈∈ₛ` 的两个方向即可造出等价。这里没有用到关于 `a`、`b` 的任何内容：无论这两个集合是什么，它们之间的成员关系都有目标等级中的等价代表。注意引理没有说的内容：它不以路径等同两个关系，也不让 `∈ˢ` 本身落在低宇宙；它提供的是一个被压缩的等价物。
 <!--ja-->
 最初の補題は、小さな所属関係を小ささの証人としてまとめる。`hasSize ℓ (a ∈ˢ b)` を示すには、低い宇宙の命題と `⟨ a ∈ˢ b ⟩` との同値を示す必要がある。証人としては `a ∈ₛ b` をとる。両方の基礎型が命題なので、`propBiimpl→Equiv` によって `∈∈ₛ` の二つの方向だけで同値が得られる。`a` や `b` についての情報は一切使っていない。集合が何であれ、それらの間の所属は小さいのである。この補題が主張しないことも重要である。二つの関係をパスで同一視するのでも、`∈ˢ` 自身を低い宇宙に落とすのでもなく、圧縮された同値物を供給するだけである。
 <!--/-->
@@ -176,9 +176,9 @@ Each proof takes two smallness witnesses `(P' , eP)` and `(Q' , eQ)`, where `eP 
 <!--zh-->
 ## 联结词保小
 
-有了原子之后，下一个问题是这种构造能否在逻辑组合下存活。答案是肯定的：四个联结词与两个常量逐一传递 `hasSize` 见证；本节完成后，凡由小原子经联结词构成的真值都有目标层级中的等价代表。这也为日后对 Δ₀ 见证的归纳一次性封闭所有联结词情形铺平了道路。
+有了原子之后，下一个问题是这种构造能否在逻辑组合下存活。答案是肯定的：四个联结词与两个常量逐一传递 `hasSize` 见证；本节完成后，凡由小原子经联结词构成的真值都有目标等级中的等价代表。这也为日后对 Δ₀ 见证的归纳一次性封闭所有联结词情形铺平了道路。
 
-每个证明取两个 `hasSize` 见证 `(P' , eP)` 与 `(Q' , eQ)`，其中 `eP : ⟨ P ⟩ ≃ ⟨ P' ⟩`、`eQ : ⟨ Q ⟩ ≃ ⟨ Q' ⟩`，再返回复合命题的 `hasSize` 见证。低宇宙分量由 `P'`、`Q'` 经层级 `ℓ` 上对应的 `Logic`{.Agda} 运算构成；等价分量则沿 `eP`、`eQ` 传输复合命题的证明。
+每个证明取两个 `hasSize` 见证 `(P' , eP)` 与 `(Q' , eQ)`，其中 `eP : ⟨ P ⟩ ≃ ⟨ P' ⟩`、`eQ : ⟨ Q ⟩ ≃ ⟨ Q' ⟩`，再返回复合命题的 `hasSize` 见证。低宇宙分量由 `P'`、`Q'` 经等级 `ℓ` 上对应的 `Logic`{.Agda} 运算构成；等价分量则沿 `eP`、`eQ` 传输复合命题的证明。
 <!--ja-->
 ## 結合子による保存
 
@@ -207,7 +207,7 @@ small⊔ {P} {Q} (P' , eP) (Q' , eQ) =
 <!--en-->
 Disjunction and implication need one idea each. For disjunction, `⟨ P ⊔ Q ⟩` is the propositional truncation of the coproduct, so the compressed proposition `P' ⊔ Q'` is again a truncation, and `propTrunc≃` lifts the coproduct equivalence `⊎-equiv eP eQ` to the truncations. This is where truncation discipline shows: the map merely relabels which side holds, never inspects which side was chosen, because truncation provides no chosen side. For implication, `⟨ P ⇒ Q ⟩` is the function type `⟨ P ⟩ → ⟨ Q ⟩`; the compressed proposition `P' ⇒ Q'` has the same shape at level `ℓ`, and `equivΠ` transports the equivalence through the function space pointwise.
 <!--zh-->
-析取与蕴涵各需一个想法。对析取，`⟨ P ⊔ Q ⟩` 是余积的命题截断，因此压缩命题 `P' ⊔ Q'` 也是截断，`propTrunc≃` 把余积等价 `⊎-equiv eP eQ` 提升到截断上。截断纪律在此显现：该映射只是改记哪一侧成立，从不检视选定了哪一侧，因为截断根本不提供选定的侧。对蕴涵，`⟨ P ⇒ Q ⟩` 是函数类型 `⟨ P ⟩ → ⟨ Q ⟩`；压缩命题 `P' ⇒ Q'` 在层级 `ℓ` 上形状相同，`equivΠ` 逐点地把等价穿过函数空间。
+析取与蕴涵各需一个想法。对析取，`⟨ P ⊔ Q ⟩` 是余积的命题截断，因此压缩命题 `P' ⊔ Q'` 也是截断，`propTrunc≃` 把余积等价 `⊎-equiv eP eQ` 提升到截断上。截断纪律在此显现：该映射只是改记哪一侧成立，从不检视选定了哪一侧，因为截断根本不提供选定的侧。对蕴涵，`⟨ P ⇒ Q ⟩` 是函数类型 `⟨ P ⟩ → ⟨ Q ⟩`；压缩命题 `P' ⇒ Q'` 在等级 `ℓ` 上形状相同，`equivΠ` 逐点地把等价穿过函数空间。
 <!--ja-->
 選言と含意には、それぞれ一つの考え方が要る。選言では `⟨ P ⊔ Q ⟩` は直和の命題的切り詰めなので、圧縮された命題 `P' ⊔ Q'` も切り詰めであり、`propTrunc≃` が直和の同値 `⊎-equiv eP eQ` を切り詰めへ引き上げる。ここで切り詰めの規律が現れる。この写像はどちら側が成り立つかのラベルを付け替えるだけで、選ばれた側を検査しない。切り詰めは選ばれた側をそもそも提供しないからである。含意では `⟨ P ⇒ Q ⟩` は関数型 `⟨ P ⟩ → ⟨ Q ⟩` であり、圧縮された命題 `P' ⇒ Q'` はレベル `ℓ` で同じ形をもち、`equivΠ` が関数空間を通して同値を各点で運ぶ。
 <!--/-->
@@ -242,7 +242,7 @@ small⊤ : hasSize ℓ (⊤ {ℓ = ℓ-suc ℓ})
 <!--en-->
 The two constants close the section. Truth is small because both sides are inhabited propositions: the compressed proposition is `⊤`, and in each direction the function discards its argument and returns the unit element `_`. Falsity begins slightly differently: the truth value `⊥` was defined as the hProp pair `(⊥* , isProp⊥*)`, so its underlying type is the empty type `⊥*` itself, and the compressed proposition is that same empty type packaged as an hProp. Both functions are then defined by absurdity: an argument of an empty type admits no cases.
 <!--zh-->
-两个常量收尾本节。真有目标层级中的等价代表，因为两端都是有元素的命题：压缩命题取 `⊤`，两个方向的函数都丢弃参数、返回单元元素 `_`。假的起点略有不同：真值 `⊥` 本就定义为 hProp 对 `(⊥* , isProp⊥*)`，故其底层类型恰是空类型 `⊥*`，压缩命题也就是打包成 hProp 的同一个空类型。于是两个函数都用荒谬来定义：空类型的参数没有任何情形可分。
+两个常量收尾本节。真有目标等级中的等价代表，因为两端都是有元素的命题：压缩命题取 `⊤`，两个方向的函数都丢弃参数、返回单元元素 `_`。假的起点略有不同：真值 `⊥` 本就定义为 hProp 对 `(⊥* , isProp⊥*)`，故其底层类型恰是空类型 `⊥*`，压缩命题也就是打包成 hProp 的同一个空类型。于是两个函数都用荒谬来定义：空类型的参数没有任何情形可分。
 <!--ja-->
 最後の二つの定数でこの節を閉じる。真が小さいのは、両側とも要素をもつ命題だからである。圧縮された命題は `⊤` であり、どちらの方向の関数も引数を捨てて単一元 `_` を返す。偽は少し違う始まり方をする。真理値 `⊥` はもともと hProp の対 `(⊥* , isProp⊥*)` として定義されているので、その基礎の型は空な型 `⊥*` そのものであり、圧縮された命題も同じ空な型を hProp にまとめたものである。したがって両方の関数は背理で定義される。空な型の引数には場合分けが存在しないのである。
 <!--/-->
@@ -387,7 +387,7 @@ Backward: again under `map₁`, a truncated pair `(m , q)` of an index and a pro
 <!--en-->
 With this pair of lemmas the bounded quantifier clauses of the semantics are covered, and the induction of the next section can pass through any formula whose quantifiers are all bounded. Worth noting is what was not used: no classical principle, no choice, and no resizing entered either proof. The only substantive facts were the monic presentation of membership and the property that `⟪ a ⟫↪` is an embedding.
 <!--zh-->
-有了这对引理，语义中的有界量词子句已被覆盖，下一节的归纳可以穿过任何量词皆有界的公式。值得注意的是没有用到什么：两条证明都没有使用任何经典原则、选择，也没有使用降层。唯一实质的事实是成员关系的单射呈现，以及 `⟪ a ⟫↪` 是嵌入这一性质。
+有了这对引理，语义中的有界量词子句已被覆盖，下一节的归纳可以穿过任何量词皆有界的公式。值得注意的是没有用到什么：两条证明都没有使用任何经典原则、选择，也没有使用降级。唯一实质的事实是成员关系的单射呈现，以及 `⟪ a ⟫↪` 是嵌入这一性质。
 <!--ja-->
 この一対の補題で、意味論の有界量化子の節はすべて賄われ、次節の帰納は量化子がすべて有界であるどんな論理式も通過できる。使わなかったものに注目してほしい。どちらの証明にも古典的な原理も選択もリサイズも現れない。実質的に使ったのは、所属の単射表示と、`⟪ a ⟫↪` が埋め込みであるという事実だけである。
 <!--/-->
@@ -405,9 +405,9 @@ This section is where smallness pays off. The library's separation construction 
 
 This is also where the pieces assemble into a plan. Whatever first supplies smallness of a predicate, whether the bounded quantifiers of the last section or the essentially small worlds of the last, this lemma converts the small predicate into a set, once and in the same way.
 <!--zh-->
-## 从低层代表到分离
+## 从低等级代表到分离
 
-本节把前面构造的低层代表用于分离。库的分离构造 `SeparationSet`{.Agda} 对集合 `a` 与取值于**低**宇宙的谓词 `ϕ : V ℓ → hProp ℓ`，构造一个集合，其元素恰是 `a` 中满足 `ϕ` 的元素。对上宇宙谓词这种构造不可能：其内部索引类型必须落在层级 `ℓ`。下面的引理是适配器：给定 `S` 上逐点带 `hasSize` 见证的谓词 `P`，它产出结构中的集合 `s`，并附上成员关系规格「`y ∈ˢ s` 当且仅当 `y ∈ˢ a` 且 `P y`」，以模型 record 分离字段风格的路径表述。
+本节把前面构造的低等级代表用于分离。库的分离构造 `SeparationSet`{.Agda} 对集合 `a` 与取值于**低**宇宙的谓词 `ϕ : V ℓ → hProp ℓ`，构造一个集合，其元素恰是 `a` 中满足 `ϕ` 的元素。对上宇宙谓词这种构造不可能：其内部索引类型必须落在等级 `ℓ`。下面的引理是适配器：给定 `S` 上逐点带 `hasSize` 见证的谓词 `P`，它产出结构中的集合 `s`，并附上成员关系规格「`y ∈ˢ s` 当且仅当 `y ∈ˢ a` 且 `P y`」，以模型 record 分离字段风格的路径表述。
 
 这里也是各部件汇成计划之处。无论谓词的 `hasSize` 见证最先来自何处，是上一节的有界量词，还是最后的本质小世界，本引理都把小谓词一次性、以同一方式变成集合。
 <!--ja-->
@@ -598,7 +598,7 @@ The Δ₀ theorem prices every quantifier as if it ranged over all of `V ℓ`. T
 <!--zh-->
 ## 本质小的世界
 
-Δ₀ 定理把每个量词都按「在全 `V ℓ` 上量化」计价。最后这一层低层代表通过改变量化的位置连这个代价也免除了。设上层类型 `A` 配有从小类型 `X : Type ℓ` 出发的等价 `e : X ≃ A`。那么对 `A` 的量化可以逐步替换为对 `X` 的量化：关于 `A` 中元素 `a` 的陈述，在其原像 `equivFun e m` 处读取。有界量词引理是相关但不同的现象：那里量化范围是呈现某个集合的索引类型，成员关系充当过滤器；这里不再留下任何有界性假设。于是 `hasSize` 见证不再由公式的形状给出，而是由说出它的世界的形状承载。注意假设的方向：它断言的是从 `X` 到 `A` 的等价 `e` 存在；`A` 本身仍住在上层宇宙。
+Δ₀ 定理把每个量词都按「在全 `V ℓ` 上量化」计价。最后这一层低等级代表通过改变量化的位置连这个代价也免除了。设高等级类型 `A` 配有从小类型 `X : Type ℓ` 出发的等价 `e : X ≃ A`。那么对 `A` 的量化可以逐步替换为对 `X` 的量化：关于 `A` 中元素 `a` 的陈述，在其原像 `equivFun e m` 处读取。有界量词引理是相关但不同的现象：那里量化范围是呈现某个集合的索引类型，成员关系充当过滤器；这里不再留下任何有界性假设。于是 `hasSize` 见证不再由公式的形状给出，而是由说出它的世界的形状承载。注意假设的方向：它断言的是从 `X` 到 `A` 的等价 `e` 存在；`A` 本身仍住在高等级宇宙。
 <!--ja-->
 ## 本質的に小さな世界
 
@@ -624,7 +624,7 @@ small-∀ {X = X} e sm = (∀[ m ∶ X ] sm (equivFun e m) .fst)
 <!--en-->
 The existential version follows the same plan with truncations in place of function types. The compressed proposition is the truncated Σ over `X` of the small witnesses; the equivalence is obtained from the truncated Σ over `A` of the large witnesses by `Σ-cong-equiv`, which changes the base of the pair from `A` to `X` along `e` and each fiber along the inverse pointwise equivalence, and `propTrunc≃` then lifts the pair equivalence to the truncations. Again `invEquiv` supplies the required orientation. Together the two lemmas say: quantification over any essentially small type preserves smallness, and essentially small means, in the next block, equivalent to a type at level `ℓ`.
 <!--zh-->
-存在版本沿用同一方案，只是以截断替换函数类型。压缩命题是对 `X` 的 `hasSize` 见证的截断 Σ；等价从对 `A` 的大见证的截断 Σ 出发：`Σ-cong-equiv` 沿 `e` 把对子的基底从 `A` 换成 `X`，各纤维沿逆的逐点等价变换，`propTrunc≃` 再把对子等价提升到截断上。`invEquiv` 同样提供所需朝向。两条引理合起来说：对任何本质小类型的量化仍有低层等价代表；而「本质小」在下一块代码中将指等价于层级 `ℓ` 的某个类型。
+存在版本沿用同一方案，只是以截断替换函数类型。压缩命题是对 `X` 的 `hasSize` 见证的截断 Σ；等价从对 `A` 的大见证的截断 Σ 出发：`Σ-cong-equiv` 沿 `e` 把对子的基底从 `A` 换成 `X`，各纤维沿逆的逐点等价变换，`propTrunc≃` 再把对子等价提升到截断上。`invEquiv` 同样提供所需朝向。两条引理合起来说：对任何本质小类型的量化仍有低等级等价代表；而「本质小」在下一块代码中将指等价于等级 `ℓ` 的某个类型。
 <!--ja-->
 存在の方も同じ計画に従うが、関数型の代わりに切り詰めが現れる。圧縮された命題は、`X` の上の小さな証人の切り詰められた Σ である。同値は、`A` の上の大きな証人の切り詰められた Σ から、`Σ-cong-equiv` によって得られる。これは対の基底を `e` に沿って `A` から `X` へ変え、各ファイバーを逆向きの各点の同値に沿って変え、`propTrunc≃` がさらにその対の同値を切り詰めへ引き上げる。ここでも `invEquiv` が必要な向きを与える。二つの補題を合わせると、本質的に小さな型の上での量化は小ささを保存する、ということになる。そして次のコード塊で、本質的に小さいとはレベル `ℓ` の型と同値であることを意味する。
 <!--/-->
@@ -640,7 +640,7 @@ small-∃ {X = X} e sm = (∃[ m ∶ X ] sm (equivFun e m) .fst)
 <!--en-->
 The consequence: over an essentially small restricted structure, **every** formula evaluates small, no Δ₀ witness required. Fix a class `M` on the structure and suppose its restricted carrier is essentially small, in the precise form of an equivalence `e : X ≃ (Σ[ x ∶ S ] (x ∈ᶜ M))` with `X : Type ℓ`. Inside the structure `𝒮ᵥ ↾ M`, the quantifiers range over that restricted carrier, so the two lemmas of the last block apply to every quantifier, bounded or not, and the atoms reduce to `V`'s atomic smallness through the first projection. Boundedness is a syntactic restriction on a formula, whereas essential smallness is a property of the quantifier range. Once that hypothesis is available, the structural induction covers unbounded as well as bounded quantifiers. This smallness of inner satisfaction is what lets a definability step, such as the one the constructible hierarchy takes at each stage, operate with predicates at the lower universe.
 <!--zh-->
-后果是：在本质小的限制结构上，**任何**公式求值都有目标层级中的等价代表，无需 Δ₀ 见证。固定结构上的类 `M`，并设其限制载体本质小，精确形式是等价 `e : X ≃ (Σ[ x ∶ S ] (x ∈ᶜ M))`，其中 `X : Type ℓ`。在结构 `𝒮ᵥ ↾ M` 内，量词在该限制载体上量化，于是上一块代码的两条引理对每个量词都适用，无论有界与否；原子则经第一投影归结为 `V` 的原子命题的 `hasSize` 见证。有界性是公式的句法限制，而本质小是量化范围的性质。有了后一项假设，结构归纳便同时覆盖无界与有界量词。内部满足的这一`hasSize` 见证，正是让可定义性步骤 (例如可构造层级在每层所做的那一步) 能以低宇宙的谓词运作的原因。
+后果是：在本质小的限制结构上，**任何**公式求值都有目标等级中的等价代表，无需 Δ₀ 见证。固定结构上的类 `M`，并设其限制载体本质小，精确形式是等价 `e : X ≃ (Σ[ x ∶ S ] (x ∈ᶜ M))`，其中 `X : Type ℓ`。在结构 `𝒮ᵥ ↾ M` 内，量词在该限制载体上量化，于是上一块代码的两条引理对每个量词都适用，无论有界与否；原子则经第一投影归结为 `V` 的原子命题的 `hasSize` 见证。有界性是公式的句法限制，而本质小是量化范围的性质。有了后一项假设，结构归纳便同时覆盖无界与有界量词。内部满足的这一`hasSize` 见证，正是让可定义性步骤 (例如可构造层级在每层所做的那一步) 能以低宇宙的谓词运作的原因。
 <!--ja-->
 帰結は次のとおりである。本質的に小さな制限された構造の上では、Δ₀ の証人がなくても、**すべての**論理式の評価が小さくなる。構造の上のクラス `M` を固定し、その制限された台が本質的に小さい、すなわち `X : Type ℓ` を用いた同値 `e : X ≃ (Σ[ x ∶ S ] (x ∈ᶜ M))` の形で仮定する。構造 `𝒮ᵥ ↾ M` の中では、量化子はその制限された台の上で量化するので、前のコード塊の二つの補題は、有界かどうかにかかわらず、すべての量化子に適用できる。原子は第一射影を通して `V` の原子的な小ささに帰着する。有界性は論理式に対する構文上の制限であり、本質的な小ささは量化範囲の性質である。後者の仮定があれば、構造帰納法は非有界量化子と有界量化子の両方を扱える。この内部充足の小ささこそ、可定義性の段階、たとえば構成可能階層が各段階で踏む那段階が、低い宇宙の述語で動けるようにするものである。
 <!--/-->
@@ -689,7 +689,7 @@ Two abbreviations fix notation. `SM` names the restricted carrier itself, and `�
 <!--en-->
 The theorem's statement is deliberately parallel to `Δ₀-small`{.Agda}: for every formula `φ`{.Agda} of any arity `n`{.Agda} and every environment `δ : Vec SM n`{.Agda} of restricted elements, the truth value `δ ⊨ᵐ φ`{.Agda} is small. There is no inductive witness in sight, because none is needed: the induction here is on the formula itself, and the essential smallness of the carrier replaces the Δ₀ restriction. The two atom cases evaluate the terms inside the world, obtaining restricted elements, and apply the atomic smallness lemmas to their first projections: the world's membership `(xm .fst) ∈ˢ (ym .fst)`{.Agda} is exactly a proposition of the ambient structure, already known small.
 <!--zh-->
-定理的陈述刻意与 `Δ₀-small`{.Agda} 平行：对任意元数 `n`{.Agda} 的公式 `φ`{.Agda} 与任意限制元素环境 `δ : Vec SM n`{.Agda}，真值 `δ ⊨ᵐ φ`{.Agda} 有目标层级中的等价代表。这里看不到任何归纳见证，因为不需要：此处的归纳直接针对公式，载体本质小这一条件取代了 Δ₀ 限制。两个原子情形在世界内求值词项，得到限制元素，再对其第一投影应用原子的 `hasSize`{.Agda} 引理：世界内的成员关系 `(xm .fst) ∈ˢ (ym .fst)`{.Agda} 恰是环境结构的命题，其 `hasSize`{.Agda} 见证已知。
+定理的陈述刻意与 `Δ₀-small`{.Agda} 平行：对任意元数 `n`{.Agda} 的公式 `φ`{.Agda} 与任意限制元素环境 `δ : Vec SM n`{.Agda}，真值 `δ ⊨ᵐ φ`{.Agda} 有目标等级中的等价代表。这里看不到任何归纳见证，因为不需要：此处的归纳直接针对公式，载体本质小这一条件取代了 Δ₀ 限制。两个原子情形在世界内求值词项，得到限制元素，再对其第一投影应用原子的 `hasSize`{.Agda} 引理：世界内的成员关系 `(xm .fst) ∈ˢ (ym .fst)`{.Agda} 恰是环境结构的命题，其 `hasSize`{.Agda} 见证已知。
 <!--ja-->
 定理の主張は、意図的に `Δ₀-small`{.Agda} と並行している。任意のアリティ `n`{.Agda} の論理式 `φ`{.Agda} と、制限された要素の任意の環境 `δ : Vec SM n`{.Agda} に対して、真理値 `δ ⊨ᵐ φ`{.Agda} は小さい。ここに帰納的な証人は姿を見せない。必要ないからである。ここの帰納法は論理式そのものに対して行われ、台の本質的な小ささが Δ₀ の制限の代わりをする。原子の二つの場合は、世界の中で項を評価して制限された要素を得て、その第一射影に原子的な小ささの補題を適用する。世界の中の所属 `(xm .fst) ∈ˢ (ym .fst)`{.Agda} は、周囲の構造の命題そのものであり、その小ささはすでに知られている。
 <!--/-->
@@ -705,7 +705,7 @@ The theorem's statement is deliberately parallel to `Δ₀-small`{.Agda}: for ev
 <!--en-->
 The three binary connectives and falsity pass through exactly as before: the closure lemmas `small⊓`, `small⊔`, `small⇒` and the constant `small⊥` are level-generic in the propositions they consume, so they apply unchanged to truth values read inside the world. This reuse is the point of having isolated them in the earlier section: nothing about those proofs mentioned `V` specifically, only `hProp (ℓ-suc ℓ)`.
 <!--zh-->
-三个二元联结词与假的处理与之前完全相同：封闭引理 `small⊓`、`small⊔`、`small⇒` 与常量 `small⊥` 对所消费的命题是层级泛型的，因此对在世界内读取的真值原样适用。这正是先前把它们单独隔离的意义：那些证明没有提及 `V` 的任何特殊性，只涉及 `hProp (ℓ-suc ℓ)`。
+三个二元联结词与假的处理与之前完全相同：封闭引理 `small⊓`、`small⊔`、`small⇒` 与常量 `small⊥` 对所消费的命题是等级泛型的，因此对在世界内读取的真值原样适用。这正是先前把它们单独隔离的意义：那些证明没有提及 `V` 的任何特殊性，只涉及 `hProp (ℓ-suc ℓ)`。
 <!--ja-->
 三つの二項結合子と偽は、まったく同じように通る。閉包補題 `small⊓`、`small⊔`、`small⇒` と定数 `small⊥` は、消費する命題に関してレベルに対して汎用的なので、世界の中で読まれた真理値にもそのまま適用できる。これこそ、先の節でそれらを独立に切り出した意味である。あれらの証明は `V` 固有の何かには触れず、`hProp (ℓ-suc ℓ)` にだけ言及していたのである。
 <!--/-->
@@ -772,7 +772,7 @@ Smallness is equivalence to a proposition one universe down (`hasSize`{.Agda}). 
 <!--zh-->
 ## 小结
 
-`hasSize` 要求与低一层命题类型等价 (`hasSize`{.Agda})。`V` 的原子成员关系与相等经库的单射呈现压缩；四个联结词与两个常量经对应的低层运算传递 `hasSize` 见证；有界量词通过在集合的小索引类型上量化而压缩，其间用到嵌入的非截断纤维。适配器 `separateFromSmall`{.Agda} 把任何逐点小的谓词变成带有分离规格的集合。归纳 `Δ₀-small`{.Agda} 直接给出 Lévy 层级的 Δ₀ 档，`separateΔ₀`{.Agda} 把它变成无需命题换级、无需任何经典公理或选择的 Δ₀ 分离。Δ₀ 之外的公式需要更多，模型章以命题换级的名义供给。最后一节引入了第二条路径：在载体本质小，即等价于 `ℓ` 层某类型的世界里，每个公式求值都有目标层级中的等价代表，这正是让可定义性步骤能以低宇宙谓词运作的原因。
+`hasSize` 要求与低一级命题类型等价 (`hasSize`{.Agda})。`V` 的原子成员关系与相等经库的单射呈现压缩；四个联结词与两个常量经对应的低等级运算传递 `hasSize` 见证；有界量词通过在集合的小索引类型上量化而压缩，其间用到嵌入的非截断纤维。适配器 `separateFromSmall`{.Agda} 把任何逐点小的谓词变成带有分离规格的集合。归纳 `Δ₀-small`{.Agda} 直接给出 Lévy 层级的 Δ₀ 档，`separateΔ₀`{.Agda} 把它变成无需命题换级、无需任何经典公理或选择的 Δ₀ 分离。Δ₀ 之外的公式需要更多，模型章以命题换级的名义供给。最后一节引入了第二条路径：在载体本质小，即等价于等级 `ℓ` 的某类型的世界里，每个公式求值都有目标等级中的等价代表，这正是让可定义性步骤能以低宇宙谓词运作的原因。
 <!--ja-->
 ## まとめ
 

@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and a law of excluded middle at the required higher level. This is the classical interface carried by the chapter. The formula constructors below only assemble syntax, but the natural-number object, satisfaction graph, limit-stage code order, and canonical-name theory that they use were constructed under the same hypothesis. The module therefore records these semantic dependencies without performing another choice. `LeastNameAt` expresses minimality; `CanonicalNames.leastName` remains the construction that selects a least name.
 <!--zh-->
-现在固定宇宙层级 `ℓ`，并在所需的更高层级上假设排中律。这是本章沿用的经典逻辑接口。下面的公式构造器只组合语法，但它们使用的自然数对象、满足关系图、极限层码序和典范名字理论都在同一假设下构造。因此，本模块如实记录这些语义依赖，而不再次作选择。`LeastNameAt` 表达最小性；实际选出最小名字的构造仍是 `CanonicalNames.leastName`。
+现在固定宇宙等级 `ℓ`，并在所需的更高等级上假设排中律。这是本章沿用的经典逻辑接口。下面的公式构造器只组合语法，但它们使用的自然数对象、满足关系图、极限层码序和典范名字理论都在同一假设下构造。因此，本模块如实记录这些语义依赖，而不再次作选择。`LeastNameAt` 表达最小性；实际选出最小名字的构造仍是 `CanonicalNames.leastName`。
 <!--ja-->
 宇宙レベル `ℓ` と、必要な一段高いレベルでの排中律を固定する。これは本章が引き継ぐ古典論理のインターフェースである。以下の論理式構成子は構文を組み立てるだけであるが、そこで用いる自然数対象、充足関係グラフ、極限段階の符号順序、正準名の理論は、いずれも同じ仮定のもとで構成されている。したがって、このモジュールはこれらの意味論的依存関係を記録するが、改めて選択を行うことはない。`LeastNameAt` は最小性を表し、最小名を選ぶ構成は引き続き `CanonicalNames.leastName` である。
 <!--/-->
@@ -85,7 +85,7 @@ Names are compared lexicographically: first by the formula code under the limit-
 <!--en-->
 The underlying language supplies universe levels, finite indices, vectors, and proposition-valued statements. Classical reasoning enters through one explicit hypothesis, `LEM (ℓ-suc ℓ)`, whose level is large enough for the satisfaction constructions and well-orders used below. Keeping that hypothesis visible will let us distinguish descriptions that merely state a property from earlier constructions that actually choose a witness.
 <!--zh-->
-底层语言供给宇宙层级、有穷指标、向量与取值为命题的陈述。经典推理只经一个显式假设 `LEM (ℓ-suc ℓ)` 进入；它的层级足以承载下文使用的满足关系构造与良序。保留这个显式假设，有助于区分「只陈述一项性质」与「真正选出一个见证」这两类步骤。
+底层语言供给宇宙等级、有穷指标、向量与取值为命题的陈述。经典推理只经一个显式假设 `LEM (ℓ-suc ℓ)` 进入；它的等级足以承载下文使用的满足关系构造与良序。保留这个显式假设，有助于区分「只陈述一项性质」与「真正选出一个见证」这两类步骤。
 <!--ja-->
 基礎となる言語は、宇宙レベル、有限添字、ベクトル、命題値の主張を与える。古典的推論は、明示された一つの仮定 `LEM (ℓ-suc ℓ)` を通して入る。そのレベルは、以下で使う充足関係の構成と整列順序を扱うのに十分である。この仮定を明示しておくことで、性質を述べるだけの記述と、証人を実際に選ぶ先行の構成とを区別できる。
 <!--/-->

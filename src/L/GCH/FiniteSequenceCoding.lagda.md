@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and excluded middle at level `ℓ-suc ℓ`. Every construction below, from separation to the cardinal square law used at the end, is relative to this one named hypothesis, so the final sequence bound carries exactly the same assumption.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设层级 `ℓ-suc ℓ` 上的排中律。下文从分离到末尾所用平方律的每项构造都相对于这一条具名假设，因此最终的序列界恰好承载同一假设。
+固定宇宙等级 `ℓ`，并假设等级 `ℓ-suc ℓ` 上的排中律。下文从分离到末尾所用平方律的每项构造都相对于这一条具名假设，因此最终的序列界恰好承载同一假设。
 <!--ja-->
 宇宙レベル `ℓ` と、レベル `ℓ-suc ℓ` における排中律を固定する。以下の分出から最後に用いる平方律まで、すべての構成はこの一つの名づけられた仮定に相対的であり、最終的な列の上界もまったく同じ仮定をもつ。
 <!--/-->

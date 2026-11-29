@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 All constructions are carried out at a fixed universe level under the single hypothesis `LEM (ℓ-suc ℓ)`. This same assumption is passed to the construction of the name order and to the least-name search; assembling the stage orders introduces no additional classical premise.
 <!--zh-->
-全部构造都在固定的宇宙层级与单一假设 `LEM (ℓ-suc ℓ)` 下进行。同一假设既传给名字序的构造，也传给最小名字的搜索；把各层的序装配成族时不再加入其他经典前提。
+全部构造都在固定的宇宙等级与单一假设 `LEM (ℓ-suc ℓ)` 下进行。同一假设既传给名字序的构造，也传给最小名字的搜索；把各层的序装配成族时不再加入其他经典前提。
 <!--ja-->
 すべての構成は、固定した宇宙レベルと一つの仮定 `LEM (ℓ-suc ℓ)` のもとで行われる。同じ仮定が名前順序の構成と最小名の探索に渡され、段階順序を族へ組み立てる際には新たな古典的前提を加えない。
 <!--/-->

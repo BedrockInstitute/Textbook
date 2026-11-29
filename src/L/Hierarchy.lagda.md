@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -83,7 +83,7 @@ The chapter runs at one excluded-middle instance, taken at the successor of the
 model's own level; every construction below is stated inside this module and
 carries that hypothesis only where an axiom chapter passed it on.
 <!--zh-->
-本章在模型自身层级的后继处取一份排中律实例并在其下运行；以下每个构造都陈述于本模块之内，只在公理章传递之处携带这一假设。
+本章在模型自身等级的后继处取一份排中律实例并在其下运行；以下每个构造都陈述于本模块之内，只在公理章传递之处携带这一假设。
 <!--ja-->
 本章は、モデル自身のレベルの後続で排中律の実例を一つ取り、そのもとで進む。以下の構成はすべてこのモジュールの内部で述べられ、公理の章が渡す場所でだけこの仮定を帯ぶ。
 <!--/-->
@@ -106,7 +106,7 @@ membership, extensionality of sets, and the ordered pair `pr`{.Agda} with the
 injectivity that recovers its components. The pair lives at the level of the
 hierarchy, which is where the recorded entries of a table live too.
 <!--zh-->
-层级给出全章使用的三件工具：沿成员关系的归纳、集合的外延性，以及有序对 `pr`{.Agda} 连同找回其分量的单射性。这个对住在层级那一层，而表的被记录条目也住在那里。
+层级给出全章使用的三件工具：沿成员关系的归纳、集合的外延性，以及有序对 `pr`{.Agda} 连同找回其分量的单射性。这个对住在层级那一级，而表的被记录条目也住在那里。
 <!--ja-->
 階層は、章を通して使う三つの道具を与える。所属に沿う帰納、集合の外延性、そして順序対 `pr`{.Agda} と、その成分を取り戻す単射性である。この対は階層のレベルにあり、表の記録された項目も同じレベルにある。
 <!--/-->
@@ -120,7 +120,7 @@ constructibility is carried along membership. The tower is indexed by
 ordinals, which are sets of the hierarchy, never by universe levels, which are
 size indices of types.
 <!--zh-->
-可构造一侧给出塔 `Lset`{.Agda}，它把层级的一个序数送到该处的可构造层；可定义幂集 `𝒟ₒ`{.Agda}；两条成员关系读式 `Lset-in`{.Agda} 与 `Lset-out`{.Agda}；序数性 `IsOrd`{.Agda}；以及「可构造性沿成员关系传递」这一事实。塔由序数索引，序数是层级的集合；从不由宇宙层级索引，后者是类型的大小指标。
+可构造一侧给出塔 `Lset`{.Agda}，它把层级的一个序数送到该处的可构造层；可定义幂集 `𝒟ₒ`{.Agda}；两条成员关系读式 `Lset-in`{.Agda} 与 `Lset-out`{.Agda}；序数性 `IsOrd`{.Agda}；以及「可构造性沿成员关系传递」这一事实。塔由序数索引，序数是层级的集合；从不由宇宙等级索引，后者是类型的大小指标。
 <!--ja-->
 構成可能の側からは、塔 `Lset`{.Agda} が来る。これは階層の順序数を、そこでの構成可能段階へ送る。ほかに、定義可能冪集合 `𝒟ₒ`{.Agda}、二つの所属の読み `Lset-in`{.Agda} と `Lset-out`{.Agda}、順序数性 `IsOrd`{.Agda}、そして「構成可能性が所属に沿って伝わる」事実である。塔の添字は順序数、すなわち階層の集合であり、型の大きさの添字である宇宙レベルでは決してない。
 <!--/-->
@@ -305,7 +305,7 @@ a carrier element that carries constructibility besides, and the ordinality of
 here are sets of the hierarchy, indexed by ordinals; the universe levels of the
 host never enter the tabulation.
 <!--zh-->
-这些条件分开保留，因为各应用所需的子集不同。对逼近的归纳只用前两条，且用不了第三条：逼近的诸条目落在它自己的定义域以下，而不落在归纳所处的那个实参以下。内部层级将三条全有，因为它就是按「恰好是那些对的集合」构造的。还要注意 `B` 是什么：它是底层界集，层级中的一个集合。在语义应用中，它经由环境的某个槽位到来，是载体元素的底层部分，而该载体元素另外携带可构造性；`B` 的序数性是一条独立的假设，不由这些条件供给。此处制表的层是层级的集合、由序数索引；宿主的宇宙层级从不进入制表。
+这些条件分开保留，因为各应用所需的子集不同。对逼近的归纳只用前两条，且用不了第三条：逼近的诸条目落在它自己的定义域以下，而不落在归纳所处的那个实参以下。内部层级将三条全有，因为它就是按「恰好是那些对的集合」构造的。还要注意 `B` 是什么：它是底层界集，层级中的一个集合。在语义应用中，它经由环境的某个槽位到来，是载体元素的底层部分，而该载体元素另外携带可构造性；`B` 的序数性是一条独立的假设，不由这些条件供给。此处制表的层是层级的集合、由序数索引；宿主的宇宙等级从不进入制表。
 <!--ja-->
 条件を分けておくのは、応用ごとに必要な部分が異なるからである。近似についての帰納は最初の二つを使い、三つ目は使えない。近似の項目はそれ自身の定義域の下に落ちるのであって、帰納が立っている入力の下ではないからである。内部の階層は三つすべてを満たす。正しい対ちょうどの集合として作られるからである。`B` が何であるかにも注意してほしい。基礎の界集合、すなわち階層の集合である。意味論的な応用では、環境の枠を通して届き、台の要素の基礎の部分として現れる。その台の要素はさらに構成可能性を帯びており、`B` の順序数性はこれらの条件が供給しない独立の仮定である。ここで表にされる段階は階層の集合で、順序数で添字づけられる。ホストの宇宙レベルが表に現れることはない。
 <!--/-->
@@ -1975,7 +1975,7 @@ index the tower.
 
 `approx-val`{.Agda} 通过对实参作一次沿成员关系归纳，证明逼近记录的每个取值都等于元层面的塔在相应实参处的取值；这里不需要任何单值性假设。在同一个实参处记录的两个取值相等，可由它直接读出。`Lset-only`{.Agda} 与 `Lset-defines`{.Agda} 给出图与塔之间的两个方向，而后者用于构造 `hierL`{.Agda}。`hierL`{.Agda} 是某个序数处的内部层级，是 `L` 的一个元素；其元素恰是「低于该序数的序数与塔在该处取值」组成的有序对。其规格是归纳所证明的成员关系等价。
 
-此处制表的层由序数索引，序数是层级的集合；宿主的宇宙层级是类型的大小指标，从不为塔索引。
+此处制表的层由序数索引，序数是层级的集合；宿主的宇宙等级是类型的大小指标，从不为塔索引。
 <!--ja-->
 ## まとめ
 

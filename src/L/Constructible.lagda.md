@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The chapter works at a fixed universe level `ℓ` inside the cumulative hierarchy V. Its carrier `S` consists of sets with extensional, well-founded membership. The associated structure reads equality and membership as proposition-valued relations, so expressions such as `⟨ x ∈ˢ A ⟩` denote ordinary types of membership proofs. This is the ambient setting for the constructions below.
 <!--zh-->
-本章在固定的宇宙层级 `ℓ` 上、累积层级 `V`{.Agda} 内工作。其载体 `S` 由带有外延且良基成员关系的集合组成。相应结构把相等与成员关系读作命题值关系，因此 `⟨ x ∈ˢ A ⟩` 这样的表达式表示通常的成员关系证明类型。下文的构造都在这个环境中进行。
+本章在固定的宇宙等级 `ℓ` 上、累积层级 `V`{.Agda} 内工作。其载体 `S` 由带有外延且良基成员关系的集合组成。相应结构把相等与成员关系读作命题值关系，因此 `⟨ x ∈ˢ A ⟩` 这样的表达式表示通常的成员关系证明类型。下文的构造都在这个环境中进行。
 <!--ja-->
 本章は固定した宇宙レベル `ℓ` で累積階層 V の内部を扱う。その台 `S` は、外延的で整礎的な所属関係をもつ集合からなる。対応する構造では等式と所属を命題値の関係として読み、`⟨ x ∈ˢ A ⟩` のような式は通常の所属証明の型を表す。以下の構成はこの環境で行う。
 <!--/-->
@@ -76,7 +76,7 @@ open import Cubical.HITs.CumulativeHierarchy.Base using ( sett )
 <!--en-->
 The basic constructions are available with membership characterizations: the empty set with `∅-empty`, unordered pairing with `pairing-ax`, and binary and indexed unions with `union-ax`. Propositions at level `ℓ-suc ℓ` supply the truth values directly. Opening `hPropView 𝒮ᵥ`{.Agda} brings the ambient structure's fields into scope, including proposition-valued membership `∈ˢ`, together with its underlying proof type `∈ᵗ`. Every statement of this chapter is phrased in this proposition-valued setting.
 <!--zh-->
-基本构造连同成员关系刻画一并可用：空集配 `∅-empty`，无序配对配 `pairing-ax`，二元并与索引族并配 `union-ax`。层级 `ℓ-suc ℓ` 上的命题直接充当真值。打开 `hPropView 𝒮ᵥ`{.Agda}，便可使用环境结构的字段，并得到成员关系的类型读法：`∈ˢ` 给出成员关系命题，`∈ᵗ` 则取出其底层证明类型。本章的每个陈述都在这个命题值设定中表述。
+基本构造连同成员关系刻画一并可用：空集配 `∅-empty`，无序配对配 `pairing-ax`，二元并与索引族并配 `union-ax`。等级 `ℓ-suc ℓ` 上的命题直接充当真值。打开 `hPropView 𝒮ᵥ`{.Agda}，便可使用环境结构的字段，并得到成员关系的类型读法：`∈ˢ` 给出成员关系命题，`∈ᵗ` 则取出其底层证明类型。本章的每个陈述都在这个命题值设定中表述。
 <!--ja-->
 基本の構成は所属の特徴づけとともに使える。空集合には `∅-empty`、非順序対には `pairing-ax`、二項和と添字族の和には `union-ax` が対応する。レベル `ℓ-suc ℓ` の命題が真理値を直接与える。`hPropView 𝒮ᵥ`{.Agda} を開くと、周囲の構造のフィールドが使えるようになる。`∈ˢ` は所属の命題を与え、`∈ᵗ` はその証明の基礎型を取り出す。本章のすべての主張はこの命題値の設定のなかで述べられる。
 <!--/-->
@@ -126,7 +126,7 @@ Every stage of the hierarchy is transitive: the empty set is transitive, definab
 <!--en-->
 A set `A` is transitive when every member of a member of `A` is again a member of `A`. The definition `isTransV` instantiates the structure-level closure condition `Transitive` at the class of sets equal to `A`, so a proof of `isTransV A` is literally a function taking `y ∈ˢ x` and `x ∈ˢ A` to `y ∈ˢ A`. Note the universe: the statement lives at `ℓ-suc ℓ`, since it quantifies over the carrier. Transitivity is a proposition, and `isPropIsTransV` shows this directly: given two proofs `p` and `q`, the conclusions `y ∈ˢ A` are propositions by construction, so they agree pointwise, and cubical function extensionality assembles the pointwise agreement into a path between `p` and `q`. The last line announces the first closure fact, for the empty set.
 <!--zh-->
-集合 `A` 传递，指 `A` 的元素的元素仍是 `A` 的元素。定义 `isTransV` 把结构层面的闭合条件 `Transitive` 实例化到「等于 `A` 的集合」这个类上，故 `isTransV A` 的证明字面上就是一个函数：从 `y ∈ˢ x` 与 `x ∈ˢ A` 给出 `y ∈ˢ A`。注意宇宙层级：该陈述对载体做了量化，故位于 `ℓ-suc ℓ`。传递性是一个命题，`isPropIsTransV` 直接证明这一点：给定两个证明 `p` 与 `q`，其结论 `y ∈ˢ A` 按构造是命题，故逐点相等，而立方版的函数外延性把逐点一致组装成 `p` 与 `q` 之间的路径。最后一行宣布第一条封闭性事实，关于空集。
+集合 `A` 传递，指 `A` 的元素的元素仍是 `A` 的元素。定义 `isTransV` 把结构层面的闭合条件 `Transitive` 实例化到「等于 `A` 的集合」这个类上，故 `isTransV A` 的证明字面上就是一个函数：从 `y ∈ˢ x` 与 `x ∈ˢ A` 给出 `y ∈ˢ A`。注意宇宙等级：该陈述对载体做了量化，故位于 `ℓ-suc ℓ`。传递性是一个命题，`isPropIsTransV` 直接证明这一点：给定两个证明 `p` 与 `q`，其结论 `y ∈ˢ A` 按构造是命题，故逐点相等，而立方版的函数外延性把逐点一致组装成 `p` 与 `q` 之间的路径。最后一行宣布第一条封闭性事实，关于空集。
 <!--ja-->
 集合 `A` が推移的であるとは、`A` の要素の要素が再び `A` の要素になることである。定義 `isTransV` は構造レベルの閉性条件 `Transitive` を「`A` と等しい集合のクラス」に具体化したものであり、したがって `isTransV A` の証明は文字どおり、`y ∈ˢ x` と `x ∈ˢ A` から `y ∈ˢ A` を与える関数である。宇宙に注意してほしい。この主張は台を量化するので `ℓ-suc ℓ` に存在する。推移性は命題であり、`isPropIsTransV` がこれを直接示する。二つの証明 `p` と `q` が与えられれば、その結論 `y ∈ˢ A` は構成により命題なので各点で一致し、立方の関数外延性がこの各点一致を `p` と `q` の間のパスへ組み立てる。最後の行は、空集合についての最初の閉性事実を宣言している。
 <!--/-->

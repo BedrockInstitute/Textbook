@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and this instance of excluded middle. The mathematical problem is to pass from a host-level rule to a set that `L` can quantify over. The rule itself is not inserted into `L`. Instead, a formula describes its values on a set of `L`, Replacement forms a constructible graph, and an injectivity proof equips that graph with the code used for internal cardinal comparisons.
 <!--zh-->
-固定宇宙层级 `ℓ` 与这一排中律实例。这里的数学问题，是怎样从宿主层的取值规则得到一个可由 `L` 量化的集合。取值规则本身不会被放入 `L`；一条公式在 `L` 的某个集合上描述它的值，替换据此形成可构造的函数图，再由单射性证明为该图配上内部基数比较所需的编码。
+固定宇宙等级 `ℓ` 与这一排中律实例。这里的数学问题，是怎样从宿主层的取值规则得到一个可由 `L` 量化的集合。取值规则本身不会被放入 `L`；一条公式在 `L` 的某个集合上描述它的值，替换据此形成可构造的函数图，再由单射性证明为该图配上内部基数比较所需的编码。
 <!--ja-->
 宇宙レベル `ℓ` と、この排中律のインスタンスを固定する。ここでの数学的な問題は、ホスト側の値を定める規則から、`L` が量化できる集合を得ることである。その規則自体が `L` に入るのではない。論理式が `L` のある集合上でその値を記述し、置換が構成可能な関数グラフを作り、単射性の証明がそのグラフに内部の基数比較で用いる符号を与える。
 <!--/-->
@@ -57,7 +57,7 @@ A rule described outside `L` is not yet an object over which `L` can quantify. T
 <!--en-->
 The sole classical parameter is excluded middle at level `ℓ-suc ℓ`. The elementary steps in this chapter, such as proving uniqueness, transporting membership, and eliminating a propositional truncation into a proposition, are constructive. The parameter matters when the general Replacement theorem collects the graph as an element of `L`; no form of choice is used.
 <!--zh-->
-唯一的经典参数是层级 `ℓ-suc ℓ` 上的排中律。本章中的初等步骤，例如证明唯一性、运输成员关系，以及把命题截断消去到命题中，都是构造性的。这个参数在一般替换定理把函数图收集成 `L` 的元素时起作用；全程不使用任何形式的选择公理。
+唯一的经典参数是等级 `ℓ-suc ℓ` 上的排中律。本章中的初等步骤，例如证明唯一性、运输成员关系，以及把命题截断消去到命题中，都是构造性的。这个参数在一般替换定理把函数图收集成 `L` 的元素时起作用；全程不使用任何形式的选择公理。
 <!--ja-->
 唯一の古典的パラメータは、水準 `ℓ-suc ℓ` における排中律である。本章の初等的な段階、たとえば一意性の証明、所属の輸送、命題的切り詰めを命題へ消去する操作は構成的である。このパラメータが必要になるのは、一般の置換定理によって関数グラフを `L` の要素として集めるときである。選択公理はどの形でも用いない。
 <!--/-->

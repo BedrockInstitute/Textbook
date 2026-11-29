@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The chapter fixes a universe level ℓ and takes excluded middle at level ℓ-suc ℓ as an explicit parameter `lem`. The elementary induction putting numerals inside an ordinal will not use it; the assumption is carried here because one ingredient of the constructible specialization, the theorem that an ordinal appears at the stage indexed by its successor, comes from the classical ordinal-stage development.
 <!--zh-->
-本章固定一个宇宙层级 ℓ，并把层级 ℓ-suc ℓ 上的排中律作为显式参数 `lem`。把数码放进序数的初等归纳并不使用它；这里之所以携带这个假设，是因为可构造特化的一项原料，即序数出现在以其后继为指标的层这一定理，来自经典的序数层章节。
+本章固定一个宇宙等级 ℓ，并把等级 ℓ-suc ℓ 上的排中律作为显式参数 `lem`。把数码放进序数的初等归纳并不使用它；这里之所以携带这个假设，是因为可构造特化的一项原料，即序数出现在以其后继为指标的层这一定理，来自经典的序数层章节。
 <!--ja-->
 本章は宇宙レベル ℓ を固定し、レベル ℓ-suc ℓ の排中律を明示的なパラメータ `lem` として受け取る。数項を順序数の内部へ入れる初等的な帰納法はこれを用いない。この仮定を持ち回るのは、構成可能な場合への特化に必要な素材、すなわち順序数がその後者を添字とする段階に現れるという定理が、古典的な順序数段階の章に由来するからである。
 <!--/-->
@@ -60,7 +60,7 @@ Two presentations of a numeral must be kept apart. The ambient numeral `# k` is 
 <!--en-->
 The ambient numerals live in the cumulative hierarchy itself: `∅` is its empty set, `# k` is the finite von Neumann ordinal with k members, and `sucV` is the successor step a ↦ a ∪ {a}. Note that `# (suc k)` is definitionally `sucV (# k)`, so closing λ under `sucV` automatically covers every numeral after zero. The truth values here are propositions at level ℓ-suc ℓ, packaged directly in `hProp`, so each membership claim is a proposition.
 <!--zh-->
-周遭数码就生活在累积层级自身之中：`∅` 是其中的空集，`# k` 是有 k 个元素的有限冯·诺伊曼序数，`sucV` 是后继步骤 `λ a → a ∪ ⁅ a ⁆`{.Agda}。注意 `# (suc k)` 定义地就是 `sucV (# k)`，因此 λ 对 `sucV` 封闭就自动覆盖零之后的每个数码。这里的真值是层级 ℓ-suc ℓ 上的命题，直接打包在 `hProp` 中，所以每条成员关系断言都是命题。
+周遭数码就生活在累积层级自身之中：`∅` 是其中的空集，`# k` 是有 k 个元素的有限冯·诺伊曼序数，`sucV` 是后继步骤 `λ a → a ∪ ⁅ a ⁆`{.Agda}。注意 `# (suc k)` 定义地就是 `sucV (# k)`，因此 λ 对 `sucV` 封闭就自动覆盖零之后的每个数码。这里的真值是等级 ℓ-suc ℓ 上的命题，直接打包在 `hProp` 中，所以每条成员关系断言都是命题。
 <!--ja-->
 周囲の数項は累積階層そのものの中に住んでいる。`∅` はその空集合、`# k` は要素を k 個持つ有限のフォン・ノイマン順序数、`sucV` は a ↦ a ∪ {a} という後者の操作である。`# (suc k)` は定義上 `sucV (# k)` に等しいので、λ が `sucV` について閉じていれば零以降のすべての数項が自動的に覆われる。ここでの真理値は `hProp` に直接まとめられたレベル ℓ-suc ℓ の命題であり、各所属の主張は命題である。
 <!--/-->

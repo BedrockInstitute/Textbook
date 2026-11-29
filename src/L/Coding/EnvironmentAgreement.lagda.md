@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ`{.Agda} and assume `lem : LEM (ℓ-suc ℓ)`{.Agda}. This hypothesis supplies a decision for each proposition at that level; it remains an explicit parameter of the constructions below.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应层级的每个命题提供判定，并始终作为下文构造的显式参数。
+固定宇宙等级 `ℓ`{.Agda}，并假设 `lem : LEM (ℓ-suc ℓ)`{.Agda}。这个假设为相应等级的每个命题提供判定，并始终作为下文构造的显式参数。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定し、`lem : LEM (ℓ-suc ℓ)`{.Agda} を仮定する。この仮定は該当するレベルの各命題に判定を与え、以下の構成の明示的なパラメータとして保たれる。
 <!--/-->
@@ -74,7 +74,7 @@ The basic vocabulary arrives as a whole, as the Prelude arranged. Excluded middl
 <!--en-->
 The module parameter is an instance of excluded middle at level `ℓ-suc ℓ`, the level at which the satisfaction statements of the two structures live. It is forwarded to the chapter whose constructed set this chapter quotes.
 <!--zh-->
-模块参数是层级 `ℓ-suc ℓ` 上的排中律实例，正是两个结构的满足陈述所在的层级。它被转交给本章所引用的、构造环境集的那一章。
+模块参数是等级 `ℓ-suc ℓ` 上的排中律实例，正是两个结构的满足陈述所在的等级。它被转交给本章所引用的、构造环境集的那一章。
 <!--ja-->
 モジュールパラメータはレベル `ℓ-suc ℓ` の排中律の実例で、二つの構造の充足の主張の住むレベルに一致する。これは、この章が引用する環境の集合を構成した章へそのまま渡される。
 <!--/-->

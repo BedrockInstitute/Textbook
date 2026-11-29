@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 The module fixes the universe level `ℓ` and states the standing form of the classical hypothesis: excluded middle is received at `ℓ-suc ℓ` as an explicit parameter, never assumed globally, so every theorem of the chapter records exactly which level instance it uses.
 <!--zh-->
-模块把宇宙层级固定为 `ℓ`，并按本书的固定形式陈述经典假设：排中律以显式参数在 `ℓ-suc ℓ` 处领取，从不全局假设，因此本章每条定理都准确记录所用的是哪个层级的实例。
+模块把宇宙等级固定为 `ℓ`，并按本书的固定形式陈述经典假设：排中律以显式参数在 `ℓ-suc ℓ` 处领取，从不全局假设，因此本章每条定理都准确记录所用的是哪个等级的实例。
 <!--ja-->
 モジュールは宇宙レベル `ℓ` を固定し、本書の常の形式に従って古典的な仮定を明示的に受け取る。`ℓ-suc ℓ` での排中律が引数として渡され、大域的に仮定されることはなく、本章の各定理はどのレベルの実例を使うかを正確に記録する。
 <!--/-->
@@ -209,7 +209,7 @@ module Cnt = FOL.Manipulation.ConstantOccurrences.ZeroOccurrences CS.S using ( e
 <!--en-->
 With an empty constant domain, `Δ₀-small` shows that the truth value of every bounded formula at every environment is equivalent to a proposition one universe lower; separation requires a separate application of `separateFromSmall`. The term algebra then begins: it is parameterized by a structure, a map of its carrier into the ambient universe, and a well order on that carrier.
 <!--zh-->
-在空常元域上，`Δ₀-small` 证明每个有界公式在每个环境中的真值都等价于低一层宇宙中的命题；要得到分离还需另行应用 `separateFromSmall`。项代数随之开始：它以一个结构、把其载体映入外围宇宙的映射，以及该载体上的良序为参数。
+在空常元域上，`Δ₀-small` 证明每个有界公式在每个环境中的真值都等价于低一级宇宙中的命题；要得到分离还需另行应用 `separateFromSmall`。项代数随之开始：它以一个结构、把其载体映入外围宇宙的映射，以及该载体上的良序为参数。
 <!--ja-->
 空の定数領域では、`Δ₀-small` は各有界論理式の各環境での真理値が一段低い宇宙の命題と同値であることを示す。分出にはさらに `separateFromSmall` を適用する必要がある。そして項代数が始まる。構造、その台を周囲の宇宙へ写す写像、そして台の上の整列順序を引数とするのである。
 <!--/-->

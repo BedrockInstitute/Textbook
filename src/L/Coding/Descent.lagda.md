@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 Fix a universe level `ℓ`{.Agda}. Keeping the level as a parameter lets the constructions be instantiated at each required size without identifying distinct universes.
 <!--zh-->
-固定宇宙层级 `ℓ`{.Agda}。保留这个层级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
+固定宇宙等级 `ℓ`{.Agda}。保留这个等级参数，使构造可以在所需的各个大小处实例化，而不必把不同的宇宙视为同一个。
 <!--ja-->
 宇宙レベル `ℓ`{.Agda} を固定する。このレベルをパラメータとして保つことで、異なる宇宙を同一視せずに、必要な大きさで構成を具体化できる。
 <!--/-->

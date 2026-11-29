@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Work at a fixed universe level ℓ and assume excluded middle at level ℓ-suc ℓ. The assumption will be used in two mathematically distinct ways: `ord-tri` compares ordinal candidates, while the descent decides the hProp asserting that a smaller candidate exists.
 <!--zh-->
-固定宇宙层级 ℓ，并假设层级 ℓ-suc ℓ 上的排中律。这个假设有两种不同的数学用途：`ord-tri` 比较候选序数，而下降过程判定「存在更小候选」这一 hProp。
+固定宇宙等级 ℓ，并假设等级 ℓ-suc ℓ 上的排中律。这个假设有两种不同的数学用途：`ord-tri` 比较候选序数，而下降过程判定「存在更小候选」这一 hProp。
 <!--ja-->
 宇宙レベル ℓ を固定し、レベル ℓ-suc ℓ における排中律を仮定する。この仮定には二つの異なる数学的用途がある。`ord-tri` は候補の順序数を比較し、降下は「より小さい候補が存在する」という hProp を判定する。
 <!--/-->
@@ -217,7 +217,7 @@ The descent is organized as well-founded induction on membership, the principle 
 <!--en-->
 The question to decide is `Smaller`: merely whether there exists a β with β ∈ α, ordinal, and satisfying P, all packaged with conjunctions into a single hProp. Two features matter. First, the existential is truncated: `Smaller` carries no chosen β, only the assertion that one exists. Second, excluded middle at level ℓ-suc ℓ, applied via `lem`, decides this question outright, delivering either an inhabitant of the truncation or a refutation. This is precisely where the classical assumption enters the descent.
 <!--zh-->
-要判定的问题是 `Smaller`：是否仅仅存在某个 β，使 β ∈ α、β 是序数且满足 P；诸条件用合取打包成一个 hProp。有两点要紧。其一，这个存在式是截断的：`Smaller` 不携带选定的 β，只声称存在一个。其二，层级 ℓ-suc ℓ 上的排中律经 `lem` 直接判定这个问题，交付截断的一个元素或一个反驳。这正是经典假设进入下降之所在。
+要判定的问题是 `Smaller`：是否仅仅存在某个 β，使 β ∈ α、β 是序数且满足 `P`{.Agda}；诸条件用合取打包成一个 `hProp`{.Agda}。有两点要紧。其一，这个存在式是截断的：`Smaller` 不携带选定的 β，只声称存在一个。其二，等级 `ℓ-suc ℓ`{.Agda} 上的排中律经 `lem` 直接判定这个问题，交付截断的一个元素或一个反驳。这正是经典假设进入下降之所在。
 <!--ja-->
 判定すべき問いは `Smaller` である。すなわち、β ∈ α であり、順序数であり、P を満たすような β が単に存在するかどうかで、各条件は論理積でひとつの hProp にまとめられる。ここで重要な点が二つある。第一に、この存在文は切り詰められていることである。`Smaller` は選ばれた β を持たず、存在することの主張だけを運ぶ。第二に、レベル ℓ-suc ℓ における排中律が `lem` を通してこの問いを丸ごと判定し、切り詰めの要素か、反駁かのどちらかを届けることである。これこそ古典的な仮定が降下に入り込む場所である。
 <!--/-->
@@ -304,7 +304,7 @@ opaque
 <!--en-->
 The package `theEarliest x p` contains the least index together with its three proofs. The function `stage` projects the index and keeps its recursive construction opaque, so later arguments use its ordinalhood, membership and minimality. It is an ordinal-valued function of a constructible set and its witness; it is neither a universe level nor the rank function.
 <!--zh-->
-包 `theEarliest x p` 含有最小索引及其三项证明。函数 `stage` 投影出该索引，并保持其递归构造不透明，使后续论证使用序数性、层成员关系与极小性。它以可构造集合及其见证为输入并返回序数；它既不是宇宙层级，也不是秩函数。
+包 `theEarliest x p` 含有最小索引及其三项证明。函数 `stage` 投影出该索引，并保持其递归构造不透明，使后续论证使用序数性、层成员关系与极小性。它以可构造集合及其见证为输入并返回序数；它既不是宇宙等级，也不是秩函数。
 <!--ja-->
 パッケージ `theEarliest x p` は、最小の添字と三つの証明を含む。関数 `stage` は添字を射影し、その再帰的構成を不透明に保つので、後の議論は順序数性、段階への所属、最小性を使う。これは構成可能集合とその証人から順序数を返す関数であり、宇宙レベルでも階数関数でもない。
 <!--/-->

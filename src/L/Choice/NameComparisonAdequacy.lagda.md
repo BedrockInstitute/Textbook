@@ -24,7 +24,7 @@ asymmetric shape: concrete names can be inserted into the formulas, while a
 satisfying assignment is read back only as the propositionally truncated
 existence of suitable names.
 <!--zh-->
-因此，模块始终携带后继宇宙层级上的 `lem`。它经命名、有限语法码上的序与一致满足关系传入论证，却不许可从命题截断中任意取出见证。下文证明的充分性有意保持不对称：给定具体名字，可以把它们填入公式；反向读取一个满足赋值时，只得到命题截断下合适名字的存在性。
+因此，模块始终携带后继宇宙等级上的 `lem`。它经命名、有限语法码上的序与一致满足关系传入论证，却不许可从命题截断中任意取出见证。下文证明的充分性有意保持不对称：给定具体名字，可以把它们填入公式；反向读取一个满足赋值时，只得到命题截断下合适名字的存在性。
 <!--ja-->
 したがって、モジュール全体が後続宇宙レベルの `lem` を携える。この仮定は、命名、有限構文コードの順序、統一充足関係を通して議論に入るが、命題的切り詰めから任意の証人を取り出す許可ではない。以下で示す妥当性は意図的に非対称である。具体的な名前から論理式を充足できる一方、充足する割り当てから読み戻せるのは、適切な名前が存在するという命題的に切り詰められた主張だけである。
 <!--/-->
@@ -2202,7 +2202,7 @@ satisfaction of `_≺At_` from that competitor to the shifted current triple.
 The result is `⊥*` at level `ℓ-suc ℓ`, the form of contradiction required
 by the formula semantics.
 <!--zh-->
-加入竞争者的三项资料后，环境是 `e' ∷ a' ∷ s' ∷ γ`；因此三项分别位于零、一、二号槽，原有槽位都经 `sh3` 移位。第一个前提是竞争者的 `NameAt` 满足，并共享指称槽 `sh3 d`；第二个前提是从该竞争者到移位后当前三元组的 `_≺At_`满足。结果为层级 `ℓ-suc ℓ` 上的 `⊥*`，即公式语义所需的矛盾。
+加入竞争者的三项资料后，环境是 `e' ∷ a' ∷ s' ∷ γ`；因此三项分别位于零、一、二号槽，原有槽位都经 `sh3` 移位。第一个前提是竞争者的 `NameAt` 满足，并共享指称槽 `sh3 d`；第二个前提是从该竞争者到移位后当前三元组的 `_≺At_`满足。结果为等级 `ℓ-suc ℓ` 上的 `⊥*`，即公式语义所需的矛盾。
 <!--ja-->
 競合名の三つのデータを加えた環境は `e' ∷ a' ∷ s' ∷ γ` である。したがって各データは零、一、二番のスロットに入り、もとの各スロットは `sh3` で移動する。第一の前提は共有する指示対象 `sh3 d` に対する競合名の `NameAt` の充足である。第二の前提は、その競合名から移動後の現在の三つ組への `_≺At_` の充足である。結果はレベル `ℓ-suc ℓ` の `⊥*` であり、論理式の意味論が要求する矛盾である。
 <!--/-->
@@ -2345,7 +2345,7 @@ comparison premise expected by `hu` in the extended environment. Applying
 level required by `IsMin`. This lift and lowering concern universe placement;
 they do not eliminate a propositional truncation.
 <!--zh-->
-`K.order-in` 的调用还接收 `dt` 中当前名字的三条等式以及关系等式 `qR,qP`，因而在扩张环境中证明 `hu` 所需的那条比较前提。施用 `hu` 得到被抬升的矛盾，`lower` 再把它带回 `IsMin` 所需的宇宙层级。这里的抬升与降位只处理宇宙安放，并不消去命题截断。
+`K.order-in` 的调用还接收 `dt` 中当前名字的三条等式以及关系等式 `qR,qP`，因而在扩张环境中证明 `hu` 所需的那条比较前提。施用 `hu` 得到被抬升的矛盾，`lower` 再把它带回 `IsMin` 所需的宇宙等级。这里的抬升与降位只处理宇宙安放，并不消去命题截断。
 <!--ja-->
 `K.order-in` の呼び出しには、`dt` にある現在の名前の三つの等式と関係の等式`qR,qP` も渡す。これにより、拡張された環境で `hu` が要求する比較の前提が正確に証明される。`hu` を適用すると持ち上げられた矛盾が得られ、`lower` がそれを `IsMin` の要求する宇宙レベルへ戻す。この持ち上げと引き下げは宇宙の配置に関するものであり、命題的切り詰めの除去ではない。
 <!--/-->

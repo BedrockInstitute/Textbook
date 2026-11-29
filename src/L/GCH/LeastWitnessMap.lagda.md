@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and excluded middle for propositions at level `ℓ-suc ℓ`. Every selected witness and every graph constructed below is relative to this single hypothesis and to the fixed stage order introduced later.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设层级 `ℓ-suc ℓ` 上命题的排中律。下文选出的每个见证和构造的每个图，都相对于这一条假设以及稍后固定的层序。
+固定宇宙等级 `ℓ`，并假设等级 `ℓ-suc ℓ` 上命题的排中律。下文选出的每个见证和构造的每个图，都相对于这一条假设以及稍后固定的层序。
 <!--ja-->
 宇宙レベル `ℓ` と、レベル `ℓ-suc ℓ` の命題に対する排中律を固定する。以下で選ぶ各証人と構成する各グラフは、この一つの仮定と、後で固定する段階順序に相対的である。
 <!--/-->

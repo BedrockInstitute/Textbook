@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 We fix this hypothesis at the single universe level required by the proof. Thus every construction below, including the least-candidate argument, depends on the same explicit instance `LEM (ℓ-suc ℓ)`.
 <!--zh-->
-我们把这一假设固定在证明所需的唯一宇宙层级上。因此下文所有构造，包括最小候选者论证，都只依赖同一个显式实例 `LEM (ℓ-suc ℓ)`。
+我们把这一假设固定在证明所需的唯一宇宙等级上。因此下文所有构造，包括最小候选者论证，都只依赖同一个显式实例 `LEM (ℓ-suc ℓ)`。
 <!--ja-->
 この仮定を、証明に必要なただ一つの宇宙レベルで固定する。したがって、最小候補の議論を含む以下の構成は、すべて同じ明示的な実例 `LEM (ℓ-suc ℓ)` だけに依存する。
 <!--/-->

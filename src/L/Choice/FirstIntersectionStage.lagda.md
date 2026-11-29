@@ -67,7 +67,7 @@ The chapter runs under one hypothesis, an excluded-middle instance at the
 successor of the model's level, and every statement below is made inside that
 setting.
 <!--zh-->
-全章在唯一一条假设下运行：模型层级的后继处的一份排中律实例；以下每条陈述都在这一设定之内作出。
+全章在唯一一条假设下运行：模型等级的后继处的一份排中律实例；以下每条陈述都在这一设定之内作出。
 <!--ja-->
 本章は一つの仮定のもとで進む。モデルのレベルの後続での排中律の実例であり、以下の主張はすべてその設定の中でなされる。
 <!--/-->
@@ -91,7 +91,7 @@ host. Ordinality `IsOrd`{.Agda} is itself a proposition; the tower has a layer
 relation, an outward decomposition, and monotonicity; and transitivity moves
 members across layers.
 <!--zh-->
-可构造一侧以塔 `Lset`{.Agda} 作答，塔由序数索引，序数是层级的集合，而非宿主的宇宙层级。序数性 `IsOrd`{.Agda} 本身是命题；塔有层关系、向外的分解与单调性；传递性则在层之间搬运元素。
+可构造一侧以塔 `Lset`{.Agda} 作答，塔由序数索引，序数是层级的集合，而非宿主的宇宙等级。序数性 `IsOrd`{.Agda} 本身是命题；塔有层关系、向外的分解与单调性；传递性则在层之间搬运元素。
 <!--ja-->
 構成可能の側は、塔 `Lset`{.Agda} で答える。塔は順序数で添字づけられ、順序数は階層の集合であり、ホストの宇宙レベルではない。順序数性 `IsOrd`{.Agda} はそれ自体命題であり、塔には層の関係、外向きの分解、単調性があり、推移性が層の間で要素を運ぶ。
 <!--/-->

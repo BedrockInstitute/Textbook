@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 Fix a universe level. The main parameters introduced below are a candidate code domain `C`, a working set `w` that supplies constants, a set `E` intended to hold environment-tower entries, and ten named positions `N` for constructor tags. An intended entry of `E` pairs an arity with its environment set, but the formula defined here does not itself assert that `E` is the canonical tower; later adequacy hypotheses supply that fact.
 <!--zh-->
-固定一个宇宙层级。下文的主要参数是候选码域 `C`、提供常元的工作集 `w`、预期存放环境塔条目的集合 `E`，以及十个构造子标签的具名位置 `N`。预期的 `E` 条目把元数与相应环境集配成一对，但这里定义的公式本身并不断言 `E` 就是典范环境塔；这一事实由后续充分性证明的假设提供。
+固定一个宇宙等级。下文的主要参数是候选码域 `C`、提供常元的工作集 `w`、预期存放环境塔条目的集合 `E`，以及十个构造子标签的具名位置 `N`。预期的 `E` 条目把元数与相应环境集配成一对，但这里定义的公式本身并不断言 `E` 就是典范环境塔；这一事实由后续充分性证明的假设提供。
 <!--ja-->
 宇宙レベルを一つ固定する。以下の主なパラメータは、候補符号領域 `C`、定数を与える作業集合 `w`、環境の塔の項目を収めるものとして用いる集合 `E`、そして十個の構成子タグを指す名前付きの位置 `N` である。意図した `E` の項目はアリティと対応する環境集合の対であるが、ここで定義する論理式だけでは `E` が正準な塔であるとは主張しない。その事実は後の妥当性証明の仮定から与えられる。
 <!--/-->

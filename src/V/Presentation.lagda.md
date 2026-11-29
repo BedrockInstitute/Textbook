@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The primitive notion of set is here already a notion of presentation. The constructor `sett`{.Agda} builds, from a small index type and a family into `V`{.Agda}, the set of values that family takes; membership `y ∈ sett X ix` holds merely when some index `i : X` satisfies `ix i ≡ y`; and the path constructor identifies two presentations with the same members. A presentation is thus built into every set, and the following lemmas make it usable in membership arguments. The universe parameter `ℓ` fixes how large the index types are allowed to be, and everything below is relative to that fixed level.
 <!--zh-->
-这里的原始集合概念本身就是一种呈现概念。构造子 `sett`{.Agda} 从一个小索引类型和指向 `V`{.Agda} 的族，造出该族取值组成的集合；成员关系 `y ∈ sett X ix` 仅当某个索引 `i : X` 满足 `ix i ≡ y` 时成立；路径构造子把元素一致的两个呈现视为同一个集合。呈现由此内建于每个集合，下面的引理使它可以直接用于成员关系论证。宇宙参数 `ℓ` 规定索引类型允许的大小，以下一切都在这个固定的层级上进行。
+这里的原始集合概念本身就是一种呈现概念。构造子 `sett`{.Agda} 从一个小索引类型和指向 `V`{.Agda} 的族，造出该族取值组成的集合；成员关系 `y ∈ sett X ix` 仅当某个索引 `i : X` 满足 `ix i ≡ y` 时成立；路径构造子把元素一致的两个呈现视为同一个集合。呈现由此内建于每个集合，下面的引理使它可以直接用于成员关系论证。宇宙参数 `ℓ` 规定索引类型允许的大小，以下一切都在这个固定的等级上进行。
 <!--ja-->
 ここでの原始的な集合概念は、それ自体がすでに提示の概念である。構成子 `sett`{.Agda} は、小さなインデックス型と `V`{.Agda} への族から、その族の値のなす集合を形作る。所属 `y ∈ sett X ix` は、`ix i ≡ y` となるインデックス `i : X` が切り詰められた形で存在するときに成り立つ。そしてパス構成子は、要素の一致する二つの表示を同一視する。提示はこのようにすべての集合に組み込まれており、以下の補題はそれを所属の議論で直接使えるようにする。宇宙パラメータ `ℓ` がインデックス型に許される大きさを定め、以下はすべてこの固定されたレベルに相対的である。
 <!--/-->
@@ -36,7 +36,7 @@ open import V.Hierarchy {ℓ} using ( 𝒮ᵥ )
 Membership in a set of the cumulative hierarchy is index-based, but only in a weakened sense: the statement `x ∈ a` records that some index merely exists, and it lives one universe above the index types themselves. Doing set theory inside the hierarchy therefore asks for a way to pass between indices and membership proofs, and for a supply of indices that is small, concrete and unique. This chapter records the elementary lemmas that provide both. Every set comes with a canonical small presentation, an index type and an embedding whose image is the set, and the lemmas move back and forth between an index and a proof of membership, record the injectivity of the embedding, and restate canonical membership in the small relation. Later constructions rely on this package: reasoning about the elements of a set becomes reasoning about its indices.
 <!--zh-->
 
-累积层级中集合的成员关系以索引为基础，却只是弱化的形式：陈述 `x ∈ a` 只记录某个索引单纯存在，而且它住在比索引类型本身高一层的宇宙。因此，要在层级内部做集合论，就需要在索引与成员关系证明之间往返的方法，也需要一份小而具体、且唯一的索引供给。本章记录提供这两者的基本引理。每个集合都带有典范的小呈现：一个索引类型和一张嵌入，其像正是该集合；这些引理在索引与成员关系证明之间往返，记录嵌入的单射性，并把典范成员关系改写成小关系的形式。后续构造依赖这套工具：讨论一个集合的元素，由此成为讨论它的索引。
+累积层级中集合的成员关系以索引为基础，却只是弱化的形式：陈述 `x ∈ a` 只记录某个索引单纯存在，而且它住在比索引类型本身高一级的宇宙。因此，要在层级内部做集合论，就需要在索引与成员关系证明之间往返的方法，也需要一份小而具体、且唯一的索引供给。本章记录提供这两者的基本引理。每个集合都带有典范的小呈现：一个索引类型和一张嵌入，其像正是该集合；这些引理在索引与成员关系证明之间往返，记录嵌入的单射性，并把典范成员关系改写成小关系的形式。后续构造依赖这套工具：讨论一个集合的元素，由此成为讨论它的索引。
 <!--ja-->
 
 累積階層の集合への所属はインデックスを基礎とするが、弱められた形にすぎない。主張 `x ∈ a` はあるインデックスが単に存在することを記録するだけで、しかもインデックス型そのものより一つ上の宇宙に住む。したがって階層の中で集合論を行うには、インデックスと所属証明の間を行き来する方法と、小さく、具体的で、一意なインデックスの供給が必要になる。本章はその両方を与える初等的な補題を記録する。すべての集合は正準的な小さな提示、すなわちその像がその集合であるインデックス型と埋め込みを伴い、補題はインデックスと所属証明の間を行き来し、埋め込みの単射性を記録し、正準的な所属を小関係の形で言い直す。後の構成はこの一式に依拠する。集合の要素について論じることは、そのインデックスについて論じることになるのである。
@@ -47,7 +47,7 @@ Membership in a set of the cumulative hierarchy is index-based, but only in a we
 <!--en-->
 The same membership fact appears in two forms, and the lemmas below move between them. In the structure `𝒮ᵥ`{.Agda}, membership is read as the proposition `x ∈ˢ y`; a proof of it is a truncated existence statement, so no index comes with it. Alongside this, the small membership `a ∈ₛ b` is an equivalent proposition at level `ℓ` rather than `ℓ-suc ℓ`: its underlying type asks for an index of `b` together with a proof that the named element agrees with `a` under bisimulation. For each set `a` there is a chosen presentation: a small type `⟪ a ⟫` of indices, an embedding `⟪ a ⟫↪` into the hierarchy whose embedding property is recorded by `isEmb⟪ a ⟫↪`, and a proof `∈ₛ⟪ a ⟫↪ _` of small membership for each of its own indices. The presentation is canonical in a strong sense: a set cannot carry two different presentations of this kind. The lemmas below combine exactly these ingredients.
 <!--zh-->
-同一个成员关系事实有两种形式，下面的引理正是在它们之间往返。在结构 `𝒮ᵥ`{.Agda} 中，成员关系读作命题 `x ∈ˢ y`；它的证明是截断后的存在性陈述，因此不附带任何索引。与之并行，小成员关系 `a ∈ₛ b` 是一个等价的命题，取值于层级 `ℓ` 而非 `ℓ-suc ℓ`：其底层类型要求 `b` 的一个索引，以及所指元素与 `a` 在双模拟意义上一致的证明。对每个集合 `a` 有一份选定的呈现：小索引类型 `⟪ a ⟫`、到层级中的嵌入 `⟪ a ⟫↪` (其嵌入性质由 `isEmb⟪ a ⟫↪` 记录)，以及对其自身每个索引的小成员关系证明 `∈ₛ⟪ a ⟫↪ _`。这份呈现是强意义下的典范：一个集合不可能带有两份这样的不同呈现。下面的引理组合的正是这些成分。
+同一个成员关系事实有两种形式，下面的引理正是在它们之间往返。在结构 `𝒮ᵥ`{.Agda} 中，成员关系读作命题 `x ∈ˢ y`；它的证明是截断后的存在性陈述，因此不附带任何索引。与之并行，小成员关系 `a ∈ₛ b` 是一个等价的命题，取值于等级 `ℓ` 而非 `ℓ-suc ℓ`：其底层类型要求 `b` 的一个索引，以及所指元素与 `a` 在双模拟意义上一致的证明。对每个集合 `a` 有一份选定的呈现：小索引类型 `⟪ a ⟫`、到层级中的嵌入 `⟪ a ⟫↪` (其嵌入性质由 `isEmb⟪ a ⟫↪` 记录)，以及对其自身每个索引的小成员关系证明 `∈ₛ⟪ a ⟫↪ _`。这份呈现是强意义下的典范：一个集合不可能带有两份这样的不同呈现。下面的引理组合的正是这些成分。
 <!--ja-->
 同じ所属の事実には二つの形があり、以下の補題はその間を行き来する。構造 `𝒮ᵥ`{.Agda} では、所属は命題 `x ∈ˢ y` として読まれる。その証明は切り詰められた存在言明であり、インデックスを伴わない。これに対して小所属 `a ∈ₛ b` は同値な命題であり、`ℓ-suc ℓ` ではなくレベル `ℓ` に住む。その基礎型は、`b` のインデックスと、名指された要素が `a` と双シミュレーションの意味で一致することの証明の組を要求する。各集合 `a` には選ばれた提示がある。小さなインデックス型 `⟪ a ⟫`、階層への埋め込み `⟪ a ⟫↪` (その埋め込みの性質は `isEmb⟪ a ⟫↪` が記録する)、そしてそのインデックスそれぞれへの小所属の証明 `∈ₛ⟪ a ⟫↪ _` である。この提示は強い意味で正準的である。ひとつの集合が、この種の異なる提示を二つ持つことはない。以下の補題はまさにこれらの材料を組み合わせる。
 <!--/-->

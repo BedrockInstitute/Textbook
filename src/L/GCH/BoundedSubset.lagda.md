@@ -18,7 +18,7 @@ open import Base.Classical using ( LEM )
 <!--en-->
 Fix a universe level `ℓ` and excluded middle at level `ℓ-suc ℓ`. Every construction below, including the final bounded-subset theorem, depends on this single classical hypothesis and on no choice principle.
 <!--zh-->
-固定宇宙层级 `ℓ`，并假设层级 `ℓ-suc ℓ` 上的排中律。下文全部构造，包括最终的有界子集定理，都只依赖这一项经典假设，而不依赖任何选择原理。
+固定宇宙等级 `ℓ`，并假设等级 `ℓ-suc ℓ` 上的排中律。下文全部构造，包括最终的有界子集定理，都只依赖这一项经典假设，而不依赖任何选择原理。
 <!--ja-->
 宇宙レベル `ℓ` と、レベル `ℓ-suc ℓ` における排中律を固定する。以下のすべての構成は、最後の有界部分集合定理も含め、この一つの古典的仮定だけに依存し、選択原理には依存しない。
 <!--/-->

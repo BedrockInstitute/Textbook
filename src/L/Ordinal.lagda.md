@@ -17,7 +17,7 @@ open import Base.Prelude
 <!--en-->
 The ordinal predicate is defined in the constructible-universe chapter as `IsOrd A = isTransV A × ((x : S) → ⟨ x ∈ˢ A ⟩ → isTransV x)`: a pair of a transitivity proof and a proof that every member of `A` is itself transitive. Both components are propositions, and `isPropIsOrd` certifies this, so `IsOrd` is a genuine truth value rather than structure-bearing data. The module fixes an ambient universe level `ℓ` and works with the carrier `S` of the cumulative hierarchy over it.
 <!--zh-->
-序数谓词在可构造宇宙一章中定义为 `IsOrd A = isTransV A × ((x : S) → ⟨ x ∈ˢ A ⟩ → isTransV x)`：它是传递性证明与「`A` 的每个元素自身传递」之证明的序对。两个分量都是命题，`isPropIsOrd` 证明了这一点，因此 `IsOrd` 是真正的真值，而不是携带结构的数据。本模块固定周遭宇宙层级 `ℓ`，并在其上的累积层级载体 `S` 中工作。
+序数谓词在可构造宇宙一章中定义为 `IsOrd A = isTransV A × ((x : S) → ⟨ x ∈ˢ A ⟩ → isTransV x)`：它是传递性证明与「`A` 的每个元素自身传递」之证明的序对。两个分量都是命题，`isPropIsOrd` 证明了这一点，因此 `IsOrd` 是真正的真值，而不是携带结构的数据。本模块固定周遭宇宙等级 `ℓ`，并在其上的累积层级载体 `S` 中工作。
 <!--ja-->
 順序数述語は構成可能宇宙の章で `IsOrd A = isTransV A × ((x : S) → ⟨ x ∈ˢ A ⟩ → isTransV x)` と定義される。これは推移性の証明と「`A` の各要素がそれ自身推移的である」ことの証明との対である。両成分はともに命題であり、`isPropIsOrd` がそれを保証するので、`IsOrd` は構造を追加するデータではなく、命題値である。このモジュールは周囲の宇宙レベル `ℓ` を固定し、その上の累積階層の台 `S` の中で働く。
 <!--/-->
@@ -99,7 +99,7 @@ open InfinitySet using ( sucV; #_; ω; #-in-ω )
 <!--en-->
 One last convention: the direct `hProp` operations are available throughout, so the notation `⟨ P ⟩` for the underlying type of a proposition `P` and the indexed connectives act directly on propositions. The propositions here, such as `isTransV A` and `IsOrd A`, live one level above `ℓ`, which is exactly the level at which the later axioms will quantify.
 <!--zh-->
-最后一个约定：`hProp` 上的直接运算在全章可用，于是「命题 `P` 的底类型」的记号 `⟨ P ⟩`，而索引联结词直接作用于命题。这里的命题，如 `isTransV A` 与 `IsOrd A`，位于 `ℓ` 之上一层，而这正是稍后公理进行量化的层级。
+最后一个约定：`hProp` 上的直接运算在全章可用，于是「命题 `P` 的底类型」的记号 `⟨ P ⟩`，而索引联结词直接作用于命题。这里的命题，如 `isTransV A` 与 `IsOrd A`，位于 `ℓ` 之上一级，而这正是稍后公理进行量化的等级。
 <!--ja-->
 最後の約束として、`hProp` 上の直接の演算が全章で利用でき、命題 `P` の台の型を表す記法 `⟨ P ⟩`、添字付き連結詞は命題に直接作用する。`isTransV A` や `IsOrd A` のようなここでの命題は `ℓ` の一つ上の階層に住み、それはのちの公理が量化を行う階層とちょうど一致する。
 <!--/-->
@@ -311,7 +311,7 @@ bound2 σ₁ σ₂ o₁ o₂ =
 <!--en-->
 The indexing type needs one word of care. `Bool` lives in `Type ℓ-zero` while `S` lives in `Type ℓ`, but `boundingOrd` requires its index type to sit in `Type ℓ`. `Lift` raises the level without changing the elements: they become `lift true` and `lift false`. The function `f` sends them to σ₁ and σ₂, and `fo` attaches the corresponding ordinality hypothesis at each index.
 <!--zh-->
-索引类型需要一句说明。`Bool` 住在 `Type ℓ-zero`，而 `S` 住在 `Type ℓ`，但 `boundingOrd` 要求索引类型落在 `Type ℓ` 中。`Lift` 只抬升层级而不改变元素：元素变成 `lift true` 与 `lift false`。函数 `f` 把它们送到 σ₁ 与 σ₂，`fo` 则在每个索引处附上相应的序数性假设。
+索引类型需要一句说明。`Bool` 住在 `Type ℓ-zero`，而 `S` 住在 `Type ℓ`，但 `boundingOrd` 要求索引类型落在 `Type ℓ` 中。`Lift` 只抬升等级而不改变元素：元素变成 `lift true` 与 `lift false`。函数 `f` 把它们送到 σ₁ 与 σ₂，`fo` 则在每个索引处附上相应的序数性假设。
 <!--ja-->
 索引の型について一言注意が必要である。`Bool` は `Type ℓ-zero` に住み、`S` は `Type ℓ` に住むが、`boundingOrd` は索引の型が `Type ℓ` に属することを要求する。`Lift` は要素を変えずに階数だけを上げ、要素は `lift true` と `lift false` になる。関数 `f` はこれらを σ₁ と σ₂ へ送り、`fo` は各索引に対応する順序数性の仮定を付ける。
 <!--/-->

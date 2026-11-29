@@ -21,7 +21,7 @@ open import Base.Classical using ( LEM )
 Knowing that each type in a family has an element is different from having one function that chooses an element of every type. Propositional truncation makes the distinction precise: `∥ B x ∥₁`{.Agda} asserts existence at an individual index, while `∥ ((x : X) → B x) ∥₁`{.Agda} asserts the existence of a whole choice function. We formulate this principle for h-set-indexed families of h-sets, show that choice at one universe level higher implies choice at the current level, and prove that choice implies excluded middle.
 <!--zh-->
 
-知道一族类型中的每个类型都有元素，与拥有一个同时为它们选取元素的函数，是不同的两件事。命题截断把区别表达得很准确：`∥ B x ∥₁`{.Agda} 断言某个指标处有元素，`∥ ((x : X) → B x) ∥₁`{.Agda} 则断言整个选择函数存在。本章先陈述以 h-集合为指标、取值也为 h-集合的选择原理，再证明高一宇宙层级的选择原理蕴含当前层级的选择原理，最后证明选择原理蕴含排中律。
+知道一族类型中的每个类型都有元素，与拥有一个同时为它们选取元素的函数，是不同的两件事。命题截断把区别表达得很准确：`∥ B x ∥₁`{.Agda} 断言某个指标处有元素，`∥ ((x : X) → B x) ∥₁`{.Agda} 则断言整个选择函数存在。本章先陈述以 h-集合为指标、取值也为 h-集合的选择原理，再证明高一宇宙等级的选择原理蕴含当前等级的选择原理，最后证明选择原理蕴含排中律。
 <!--ja-->
 
 型の族の各型に要素があることと、すべての型から要素を選ぶ一つの関数をもつことは異なる。命題的切り詰めはこの違いを正確に表す。`∥ B x ∥₁`{.Agda} は個々の添字における存在を述べ、`∥ ((x : X) → B x) ∥₁`{.Agda} は選択関数全体の存在を述べる。本章では、h-集合で添字付けられた h-集合値の族について選択原理を定式化し、一つ上の宇宙レベルでの選択原理が現在のレベルでの選択原理を含意することを示し、選択原理が排中律を含意することを証明する。
@@ -52,7 +52,7 @@ For a family `B : X → Type ℓ`{.Agda}, there are three kinds of data worth di
 | `∥ ((x : X) → B x) ∥₁`{.Agda} | 一个同时处理全部指标的函数的存在 |
 : 三种选择数据：可求值的函数、逐点的仅仅存在，以及整个函数的仅仅存在
 
-**定义** (`SetChoice`{.Agda}) 层级 `ℓ`{.Agda} 上的[集合值族的选择]{.term-intro #set-valued-choice}断言：对每个 h-集合 `X : Type ℓ`{.Agda} 及每个<span class="prose-annotation-target">取值 `B x`{.Agda} 都是 h-集合的族 `B : X → Type ℓ`{.Agda}</span><aside class="prose-annotation-note">这是 HoTT 教材采用的集合值族版本。允许任意取值的版本更强：它还蕴含每个类型都仅仅存在一个来自 h-集合的满射。本书的两处取用都不需要这项额外强度。</aside>，上表的第二行蕴含第三行。
+**定义** (`SetChoice`{.Agda}) 等级 `ℓ`{.Agda} 上的[集合值族的选择]{.term-intro #set-valued-choice}断言：对每个 h-集合 `X : Type ℓ`{.Agda} 及每个<span class="prose-annotation-target">取值 `B x`{.Agda} 都是 h-集合的族 `B : X → Type ℓ`{.Agda}</span><aside class="prose-annotation-note">这是 HoTT 教材采用的集合值族版本。允许任意取值的版本更强：它还蕴含每个类型都仅仅存在一个来自 h-集合的满射。本书的两处取用都不需要这项额外强度。</aside>，上表的第二行蕴含第三行。
 <!--ja-->
 ## 原理
 
@@ -83,7 +83,7 @@ The truncation moves outside the dependent function type; it does not disappear.
 <!--zh-->
 截断移到了依值函数类型之外，但并没有消失。因此，假设 `sc : SetChoice ℓ`{.Agda} 给出的是选择函数的[仅仅存在]{.term-ref #mere-existence}。若要用 `rec₁`{.Agda} 利用这一存在，目标就必须是命题。由于量化了 `Type ℓ`{.Agda}，整条原理位于 `Type (ℓ-suc ℓ)`{.Agda}。
 
-**引理** (`lowerSetChoice`{.Agda}) 高一个宇宙层级的选择蕴含原层级的选择。
+**引理** (`lowerSetChoice`{.Agda}) 高一个宇宙等级的选择蕴含原等级的选择。
 <!--ja-->
 切り詰めは依存関数型の外へ移るが、消えるわけではない。したがって仮定 `sc : SetChoice ℓ`{.Agda} が与えるのは、選択関数の[単なる存在]{.term-ref #mere-existence}である。この存在を `rec₁`{.Agda} で使うには、目標が命題でなければならない。`Type ℓ`{.Agda} 全体を量化するので、原理自体は `Type (ℓ-suc ℓ)`{.Agda} に住む。
 
@@ -97,7 +97,7 @@ lowerSetChoice : ∀ {ℓ} → SetChoice (ℓ-suc ℓ) → SetChoice ℓ
 <!--en-->
 **Proof** Let `sc : SetChoice (ℓ-suc ℓ)`{.Agda} be given. To prove `SetChoice ℓ`{.Agda}, we must show that, for any h-set of indices `X`{.Agda} and h-set-valued family `B`{.Agda}, the premise `inh : (x : X) → ∥ B x ∥₁`{.Agda} yields `∥ ((x : X) → B x) ∥₁`{.Agda}. The name `inh`{.Agda} abbreviates *inhabited*: it supplies mere existence at each index, without selecting an element. Because `sc`{.Agda} works one universe higher, we use `Lift`{.Agda} to present this choice problem at the level it accepts. The figure shows the route up, across, and back down.
 <!--zh-->
-**证明** 给定 `sc : SetChoice (ℓ-suc ℓ)`{.Agda}。为证明 `SetChoice ℓ`{.Agda}，即须证明：对任意给定的 h-集合指标 `X`{.Agda} 和 h-集合值族 `B`{.Agda}，由前提 `inh : (x : X) → ∥ B x ∥₁`{.Agda} 得到 `∥ ((x : X) → B x) ∥₁`{.Agda}。`inh`{.Agda} 取自 *inhabited*，只提供逐点的仅仅存在，而未选定具体元素。由于 `sc`{.Agda} 处理的是高一层级的族，我们用 `Lift`{.Agda} 将这道选择问题移到它能够处理的层级。下图展示从原层上行、应用选择原理、再返回原层的过程。
+**证明** 给定 `sc : SetChoice (ℓ-suc ℓ)`{.Agda}。为证明 `SetChoice ℓ`{.Agda}，即须证明：对任意给定的 h-集合指标 `X`{.Agda} 和 h-集合值族 `B`{.Agda}，由前提 `inh : (x : X) → ∥ B x ∥₁`{.Agda} 得到 `∥ ((x : X) → B x) ∥₁`{.Agda}。`inh`{.Agda} 取自 *inhabited*，只提供逐点的仅仅存在，而未选定具体元素。由于 `sc`{.Agda} 处理的是高一级的族，我们用 `Lift`{.Agda} 将这道选择问题移到它能够处理的等级。下图展示从原等级上行、应用选择原理、再返回原等级的过程。
 <!--ja-->
 **証明** `sc : SetChoice (ℓ-suc ℓ)`{.Agda} が与えられたとする。`SetChoice ℓ`{.Agda} を示すには、任意に与えられた h-集合の添字型 `X`{.Agda} と h-集合値の族 `B`{.Agda} について、前提 `inh : (x : X) → ∥ B x ∥₁`{.Agda} から `∥ ((x : X) → B x) ∥₁`{.Agda} を導けばよい。`inh`{.Agda} は *inhabited* の略であり、各点での単なる存在を与えるだけで、具体的な元は選ばない。`sc`{.Agda} は一つ上の宇宙レベルの族を扱うので、`Lift`{.Agda} でこの選択問題をそのレベルへ移す。下図は、元のレベルから上がり、選択原理を適用し、元のレベルへ戻る流れを示す。
 <!--/-->
@@ -139,7 +139,7 @@ $$\|(x:X)\to B\,x\|_1$$
 <!--en-->
 How higher-level choice yields choice at the original level: lift the input, apply the choice principle, then return the result to the original level
 <!--zh-->
-高层级的选择如何导出原层级的选择：提升输入，应用选择原理，再将结果送回原层级
+高等级的选择如何导出原等级的选择：提升输入，应用选择原理，再将结果送回原等级
 <!--ja-->
 高いレベルの選択から元のレベルの選択を得る流れ。入力を持ち上げ、選択原理を適用し、結果を元のレベルへ戻す
 <!--/-->
@@ -160,18 +160,18 @@ To apply `sc`{.Agda} one level higher, we must also supply h-set proofs for the 
 
 The Agda block brings the figure and table together. The table's right column supplies the central choice step, while the block's nested structure follows the figure's ascent, application of choice, and return to the original level. The complete expression has the type shown as the goal at the bottom of the figure.
 <!--zh-->
-要在高一层应用 `sc`{.Agda}，还须证明 lift 后的指标与族的每个取值都是 h-集合。下表着重展示这些 h-集合性证明如何由原层级已有的性质得到，同时列出其余实参的对应。
+要在高一级应用 `sc`{.Agda}，还须证明 lift 后的指标与族的每个取值都是 h-集合。下表着重展示这些 h-集合性证明如何由原等级已有的性质得到，同时列出其余实参的对应。
 
-| 层级 `ℓ`{.Agda} | 层级 `ℓ-suc ℓ`{.Agda} |
+| 等级 `ℓ`{.Agda} | 等级 `ℓ-suc ℓ`{.Agda} |
 | --- | --- |
 | `X`{.Agda} | `Lift X`{.Agda} |
 | `setX`{.Agda} | `isOfHLevelLift 2 setX`{.Agda} |
 | `B x`{.Agda} | `Lift (B (lower x̂))`{.Agda}，其中 `x̂ : Lift X`{.Agda} |
 | `setB x`{.Agda} | `isOfHLevelLift 2 (setB (lower x̂))`{.Agda} |
 | `inh x`{.Agda} | `map₁ lift (inh (lower x̂))`{.Agda} |
-: 高层级的实参由原层级已有的数据构造
+: 高等级的实参由原等级已有的数据构造
 
-下面的 Agda 代码把图示与表格接在一起：表格右列给出中间选择步骤所需的输入，代码的嵌套结构则对应图中的上行、应用选择、返回原层。整个表达式的类型正是图底部的目标。
+下面的 Agda 代码把图示与表格接在一起：表格右列给出中间选择步骤所需的输入，代码的嵌套结构则对应图中的上行、应用选择、返回原等级。整个表达式的类型正是图底部的目标。
 <!--ja-->
 一つ上のレベルで `sc`{.Agda} を適用するには、持ち上げた添字型と族の各値が h-集合であることも示す必要がある。次の表は、その証明を元のレベルで与えられた性質からどう得るかを中心に、他の引数との対応も示す。
 
@@ -732,7 +732,7 @@ Choice supplies an element of $\|G\|_1$; the right-hand function returns a decis
 
 **Proof** Apply `rec₁ (isPropDec ⟨ P ⟩isProp) decide`{.Agda} to `merePicker sc`{.Agda}. Since `P`{.Agda} was arbitrary, the result is `LEM ℓ`{.Agda}.
 <!--zh-->
-**定理 (Diaconescu)** (`SetChoice→LEM`{.Agda}) 集合值族的选择蕴含同一宇宙层级上的排中律。
+**定理 (Diaconescu)** (`SetChoice→LEM`{.Agda}) 集合值族的选择蕴含同一宇宙等级上的排中律。
 
 **证明** 把 `rec₁ (isPropDec ⟨ P ⟩isProp) decide`{.Agda} 应用于 `merePicker sc`{.Agda}。由于 `P`{.Agda} 任意，得到的正是 `LEM ℓ`{.Agda}。
 <!--ja-->

@@ -22,7 +22,7 @@ defined inside the module `Described`{.Agda} after a formula for the finite-stag
 order and its two semantic directions have been supplied. The next chapter will
 provide that instance and expose `codeOrder`{.Agda} for subsequent use.
 <!--zh-->
-固定宇宙层级 `ℓ` 与刚才说明的排中律实例。此时后文的内部关系仍是条件式构造：只有给出描述有穷层序的公式及其两个语义方向后，它才在模块 `Described`{.Agda}
+固定宇宙等级 `ℓ` 与刚才说明的排中律实例。此时后文的内部关系仍是条件式构造：只有给出描述有穷层序的公式及其两个语义方向后，它才在模块 `Described`{.Agda}
 内部得到定义。下一章会提供这个实例，并把 `codeOrder`{.Agda} 公开给后续构造使用。
 <!--ja-->
 宇宙レベル `ℓ` と、いま説明した排中律の実例を固定する。この時点では、後で作る内部関係はまだ条件つきである。有限段階の順序を表す論理式と、その意味論の二方向を与えた後に、モジュール `Described`{.Agda} の内部で定義される。次章がその実例を与え、後続の構成が使えるように `codeOrder`{.Agda} を公開する。
@@ -78,7 +78,7 @@ it to the separation and bounding results it uses. This hypothesis decides
 propositions when those constructions require it; it does not provide a choice
 function for an arbitrary family.
 <!--zh-->
-本章的全部构造都相对于层级 `ℓ-suc ℓ` 上一个显式的排中律实例。前文已用这条假设取得极限层元素首次出现的最小有穷层，本章还把同一实例传给所用的分离结果与取界结果。它在这些构造需要时判定命题，却不为任意集合族提供选择函数。
+本章的全部构造都相对于等级 `ℓ-suc ℓ` 上一个显式的排中律实例。前文已用这条假设取得极限层元素首次出现的最小有穷层，本章还把同一实例传给所用的分离结果与取界结果。它在这些构造需要时判定命题，却不为任意集合族提供选择函数。
 <!--ja-->
 この章のすべての構成は、レベル `ℓ-suc ℓ` における一つの明示的な排中律の実例に相対している。先の章では、この仮定から極限段階の要素が最初に現れる有限段階を得た。この章では、用いる分出と上界の結果にも同じ実例を渡す。この仮定は必要な箇所で命題を判定するが、任意の族に対する選択関数を与えない。
 <!--/-->
@@ -180,7 +180,7 @@ operations only reconcile universe levels; they do not remove propositional
 truncation.
 <!--zh-->
 极限比较具有后文所需的字典序形状。第一支说第一个元素的层号更小；第二支说双方层号相同，并在共同层号处用 `before`{.Agda} 比较底层集合。自然数的三歧分析第一把键，`subst2`{.Agda} 则在等式识别出编码层号或端点时运输二元关系。与之相伴的
-`Lift`{.Agda} 与 `lower`{.Agda} 只处理宇宙层级，其中 `lower` 对应命题换级；它们都不消除命题截断。
+`Lift`{.Agda} 与 `lower`{.Agda} 只处理宇宙等级，其中 `lower` 对应命题换级；它们都不消除命题截断。
 <!--ja-->
 極限の比較は、後で必要となる辞書式の形をしている。第一の選択肢は、最初の要素のレベルが小さいことを述べる。第二の選択肢は、二つのレベルが一致し、その共通レベルの
 `before`{.Agda} によって基礎集合を比較する。自然数の三分性が第一の鍵を分析し、`subst2`{.Agda} は等式が符号化されたレベルや端点を同定するとき、二項関係を運ぶ。付随する `Lift`{.Agda} と `lower`{.Agda} は宇宙レベルをそろえるだけであり、命題的な切り詰めを取り除く操作ではない。
@@ -501,8 +501,8 @@ wrapped with `lift`{.Agda}. This is only a universe-level adjustment; no
 propositional truncation is involved.
 <!--zh-->
 `levelData a`{.Agda} 的第二个投影给出后续论证所需的最小性。若 `a` 的底层集合已经属于 `Lset (# m)`{.Agda}，且 `m < k`，等式 `qk`{.Agda}
-就把后一条不等式化为 `m < level a`{.Agda}，与该最小性矛盾。`levelData`{.Agda} 所需的比较位于更高一层宇宙，因此这里用
-`lift`{.Agda} 包装它。这只是宇宙层级的调整，不涉及命题截断。
+就把后一条不等式化为 `m < level a`{.Agda}，与该最小性矛盾。`levelData`{.Agda} 所需的比较位于更高一级宇宙，因此这里用
+`lift`{.Agda} 包装它。这只是宇宙等级的调整，不涉及命题截断。
 <!--ja-->
 `levelData a`{.Agda} の第二射影は、以下の議論で必要となる最小性を与える。`a` の基礎集合がすでに `Lset (# m)`{.Agda} に属し、しかも`m < k` なら、等式 `qk`{.Agda} によって後者は
 `m < level a`{.Agda} に移され、この最小性に反する。`levelData`{.Agda} が要求する比較は一つ上の宇宙にあるので、ここでは
@@ -632,7 +632,7 @@ some `m < k`. The truncation may be eliminated because the target is the empty
 type, hence a proposition. The resulting contradiction is lifted only to meet
 the universe level of object-language negation.
 <!--zh-->
-这个有界全称表达全局最小性。给定 `b` 的值中的元素 `u`、一个在 `u` 处满足层级图的候选 `c`，以及一份声称 `x` 的值属于 `c` 的证明，目标是导出矛盾。用 `qb`{.Agda} 把 `u` 的元素身份改写到 `# k`{.Agda} 后，`∈#-elim`{.Agda} 在命题截断之下给出某个 `m < k`，使 `u` 等于 `# m`。由于目标是空类型，因而是命题，可以消去这个命题截断。所得矛盾只为匹配对象语言否定所在的宇宙层级而被抬升。
+这个有界全称表达全局最小性。给定 `b` 的值中的元素 `u`、一个在 `u` 处满足层级图的候选 `c`，以及一份声称 `x` 的值属于 `c` 的证明，目标是导出矛盾。用 `qb`{.Agda} 把 `u` 的元素身份改写到 `# k`{.Agda} 后，`∈#-elim`{.Agda} 在命题截断之下给出某个 `m < k`，使 `u` 等于 `# m`。由于目标是空类型，因而是命题，可以消去这个命题截断。所得矛盾只为匹配对象语言否定所在的宇宙等级而被抬升。
 <!--ja-->
 この有界全称は大域的な最小性を表す。`b` の値の要素 `u`、`u` において階層のグラフを満たす候補 `c`、および `x` の値が `c` に属するという仮定が与えられたとき、矛盾を導かなければならない。`qb`{.Agda} によって `u` の所属を `# k`{.Agda} への所属に書き換えると、`∈#-elim`{.Agda} は命題的切り詰めのもとで、ある `m < k` と `u = # m` を与える。目標は空の型で命題なので、この切り詰めは除去できる。得られた矛盾を持ち上げるのは、対象言語の否定が置かれた宇宙レベルに合わせるためだけである。
 <!--/-->
