@@ -152,7 +152,10 @@ Agda check. Each job checks its own links and
 deploys its own output.
 Neither job depends on the other, so a rendering, link-check, deployment or concurrency
 failure in one host does not prevent the other. GitHub Pages is the mirror; Cloudflare
-Pages at [bedrock.institute](https://bedrock.institute) is the canonical deployment.
+Pages at [textbook.bedrock.institute](https://textbook.bedrock.institute) is the canonical
+deployment. The site previously served the apex `bedrock.institute`; after the cutover the
+apex is not a custom domain of this project, and owner-managed Cloudflare redirect rules
+send its root to the Papers site and every other path to the same path on this host.
 The Cloudflare job pins Wrangler and caches npm's content-addressed download store; the
 repository has no Node dependency tree, so it deliberately does not cache
 `node_modules`.
@@ -183,6 +186,7 @@ has completed; inspect the workflow and each host's result separately.
 The Cloudflare deploy uses organization secrets `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID`. They are owner-configured encrypted secrets inherited from the
 BedrockInstitute organization and are never committed or printed. The owner creates a
-Cloudflare Pages project named `bedrock` and points `bedrock.institute` at it. GitHub
+Cloudflare Pages project named `bedrock` (`CF_PROJECT` in the Makefile; the name is
+internal) and adds `textbook.bedrock.institute` as its custom domain. GitHub
 Pages must use GitHub Actions as its source; `actions/configure-pages` enables it when
 needed.
