@@ -17,7 +17,7 @@ For non-documentation pushes to `main`, or any manual dispatch, it subsequently
 builds and deploys the multilingual site. Its full job graph is:
 
 ```text
-typecheck -> site-backend -> pages
+typecheck -> site-backend -> pages -> pages-deploy
                            -> cloudflare
 ```
 
@@ -71,7 +71,8 @@ The optional compiler producer also comes from Outcrop; it is not a Bedrock-owne
 fork. Its source/build resources participate in cache keys, while the Cubical
 version is explicitly selected by `site/agda-libraries.json`. Do not switch Python
 interpreters after installing Outcrop: that leaves later gates unable to import
-the package. A repository integration test pins this ordering in all four jobs.
+the package. A repository integration test pins this ordering in the four jobs that install Outcrop
+(`pages-deploy` checks out nothing).
 
 The `typecheck` job restores and validates the patched-Agda cache before Haskell setup,
 then refreshes the verified wrapper timestamp so checkout times cannot trigger a false
@@ -142,7 +143,9 @@ Logs distinguish archive restoration from actual compiler, extraction and render
 reuse. Do not infer a fully warm build solely from an Actions cache step succeeding.
 
 The `pages` and `cloudflare` jobs consume that artifact independently and may run in
-parallel. Each has a separate rendered-site cache keyed by source and renderer inputs.
+parallel. `pages` renders, link-checks and uploads the GitHub Pages artifact;
+`pages-deploy` publishes it in a separate job, because `actions/deploy-pages` does not
+find an artifact uploaded earlier in its own job. Each has a separate rendered-site cache keyed by source and renderer inputs.
 On a prose-only change, a restored site updates the affected chapters, the overview,
 and global search, while reusing the compiler-derived code context. A cold cache or
 code/renderer change triggers a complete render, without forcing a compatible

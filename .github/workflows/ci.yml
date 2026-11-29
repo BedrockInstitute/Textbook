@@ -266,15 +266,6 @@ jobs:
   pages:
     needs: site-backend
     runs-on: ubuntu-24.04
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -327,6 +318,22 @@ jobs:
         with:
           path: _build/site
 
+  # Deployment is its own job: deploy-pages lists the run's artifacts and does not see
+  # one uploaded earlier in the same job (observed 2026-11-29: "No artifacts named
+  # github-pages" right after a successful upload).
+  pages-deploy:
+    needs: pages
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Configure Pages
         uses: actions/configure-pages@v6
         with:
