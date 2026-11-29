@@ -77,12 +77,12 @@
   frame.style.width='390px';await delay(180);check('390px no page overflow',doc.documentElement.scrollWidth<=win.innerWidth+1);
   button('[data-depmap-fullscreen]').click();await delay(100);check('390px full-screen graph remains usable',canvas.clientHeight>=180&&doc.querySelector('dialog[open]').scrollWidth<=win.innerWidth+1);button('[data-depmap-fullscreen]').click();
   doc.querySelector('#tab-milestones').click();await delay(80);
-  check('Origin uses site brand for heading and document title',doc.querySelector('h1').textContent==='Bedrock' && doc.title==='Bedrock');
+  check('Origin uses site brand for heading and document title',doc.querySelector('h1').textContent==='Bedrock Textbook' && doc.title==='Bedrock Textbook');
   check('Origin tagline is plain text, not a definition',doc.querySelector('.book-tagline').textContent==='为 𝑉 的形而上学奠基' && !doc.querySelector('.book-tagline a'));
   check('homepage lead replaces guide instructions',!doc.querySelector('[data-home-intro]').hidden && doc.querySelector('[data-guide-intro]').hidden);
   for (const panel of ['reading-explorer','dependency-map','term-glossary']) {
     doc.querySelector('#tab-'+panel).click();
-    check(panel+' uses interactive contents title',doc.querySelector('h1').textContent==='交互式目录' && doc.title==='交互式目录 · Bedrock' && doc.querySelector('[data-home-intro]').hidden);
+    check(panel+' uses interactive contents title',doc.querySelector('h1').textContent==='交互式目录' && doc.title==='交互式目录 · Bedrock Textbook' && doc.querySelector('[data-home-intro]').hidden);
   }
   doc.querySelector('#tab-milestones').click();
   check('Origin has Preface then Milestones', [...doc.querySelectorAll('#milestones h3')].map(e=>e.textContent).join('|')==='前言|里程碑');

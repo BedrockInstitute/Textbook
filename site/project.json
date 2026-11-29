@@ -6,7 +6,7 @@
     {"prefix": "Cubical", "name": "Cubical", "url": "https://github.com/agda/cubical"},
     {"prefix": "Agda", "name": "Agda", "url": "https://agda.readthedocs.io/"}
   ],
-  "name": "Bedrock",
+  "name": "Bedrock Textbook",
   "publisher": "Bedrock Institute",
   "storage_namespace": "bedrock",
   "canonical": "https://textbook.bedrock.institute",
@@ -57,7 +57,7 @@
     "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   },
   "agent": {
-    "guide": "# Bedrock\n\n> {blurb}\n\nBedrock is a machine-checked development, in Cubical Agda, of the set theory behind\ncontemporary questions about the universe of sets. Two results are proved and both are\nre-exported by the chapter `Origin`: `L⊨ZFC` and `L⊨GCH`, the constructible universe\nas a model of ZFC and as a model in which the generalized continuum hypothesis holds.\nBesides their universe parameter, each requires only excluded middle at `LEM (ℓ-suc ℓ)`.\nThe long-term aim is forcing, set-theoretic geology, the definability of ground models\nand the mantle.\n\nThe project is host-language maximalist: every set-theoretic notion is rebuilt in\ntype-theory-native idiom rather than transcribed from the textbook ZF axioms, and the\ndeeply embedded first-order `Formula` is used only where syntax is itself the object of\nstudy. Every file typechecks under Agda 2.8.0 with the cubical 0.9 library and the\n`--safe` flag, so nothing here is postulated.\n\nThis site is the development published as a trilingual mathematics textbook. One chapter\nis one Agda module. The displayed Agda is the formal content; the prose around it is the\nexposition, written in English, Chinese and Japanese from a single master. The reading\norder is a dependency order: a chapter's prerequisites are the modules it imports.\n",
+    "guide": "# Bedrock Textbook\n\n> {blurb}\n\nBedrock is a machine-checked development, in Cubical Agda, of the set theory behind\ncontemporary questions about the universe of sets. Two results are proved and both are\nre-exported by the chapter `Origin`: `L⊨ZFC` and `L⊨GCH`, the constructible universe\nas a model of ZFC and as a model in which the generalized continuum hypothesis holds.\nBesides their universe parameter, each requires only excluded middle at `LEM (ℓ-suc ℓ)`.\nThe long-term aim is forcing, set-theoretic geology, the definability of ground models\nand the mantle.\n\nThe project is host-language maximalist: every set-theoretic notion is rebuilt in\ntype-theory-native idiom rather than transcribed from the textbook ZF axioms, and the\ndeeply embedded first-order `Formula` is used only where syntax is itself the object of\nstudy. Every file typechecks under Agda 2.8.0 with the cubical 0.9 library and the\n`--safe` flag, so nothing here is postulated.\n\nThis site is the development published as a trilingual mathematics textbook. One chapter\nis one Agda module. The displayed Agda is the formal content; the prose around it is the\nexposition, written in English, Chinese and Japanese from a single master. The reading\norder is a dependency order: a chapter's prerequisites are the modules it imports.\n",
     "translations": {
       "en": {
         "docTitle": "Explain a passage of the Bedrock textbook",
