@@ -1,10 +1,15 @@
 <!doctype html><meta charset="utf-8"><title>Directory regression</title>
 <style>body{font:14px system-ui}iframe{width:1100px;height:820px;border:1px solid #aaa;max-width:100%}pre{white-space:pre-wrap}</style>
 <h1 id="test-status">RUNNING directory, gestures, search and Origin</h1>
-<iframe id="frame" src="/zh/index#dependency-map"></iframe><pre id="report"></pre>
+<iframe id="frame"></iframe><pre id="report"></pre>
 <script>
+// Reading statuses depend on stored progress: run from a clean state and put the
+// reader's own progress back afterwards.
+const progressKey = 'bedrock-reading-progress-v1', savedProgress = localStorage.getItem(progressKey);
+localStorage.removeItem(progressKey);
 (async () => {
   const frame = document.querySelector('#frame'), checks = [], delay = ms => new Promise(r => setTimeout(r, ms));
+  frame.src = '/zh/index#dependency-map';
   function check(name, ok) { checks.push({name,ok:!!ok}); document.querySelector('#report').textContent = JSON.stringify(checks,null,2); if(!ok)throw Error(name); }
   async function until(test, timeout=20000) { const start=Date.now(); while(!test()){if(Date.now()-start>timeout)throw Error('Timed out');await delay(80);} }
   await until(()=>frame.contentDocument?.querySelector('[data-depmap-scroll] svg'));
@@ -35,8 +40,8 @@
   check('sidebar statuses use prerequisites and human-review catalog data',
     routeStatus('Base.Prelude')?.querySelector('.route-reading-status.is-available')&&
     routeStatus('Base.Prelude')?.querySelector('.route-review-status.is-reviewed')&&
-    routeStatus('FOL.ZFStructure')?.querySelector('.route-reading-status.is-pending')&&
-    routeStatus('FOL.ZFStructure')?.querySelector('.route-review-status.is-unreviewed'));
+    routeStatus('FOL.Semantics')?.querySelector('.route-reading-status.is-pending')&&
+    routeStatus('FOL.Semantics')?.querySelector('.route-review-status.is-unreviewed'));
   if(win.matchMedia('(hover: hover) and (pointer: fine)').matches){
     check('sidebar status hover help is localized',
       win.getComputedStyle(routeStatus('Base.Prelude').querySelector('.route-review-status'),'::after').content==='"已人工校阅"'&&
@@ -158,5 +163,6 @@
     check(language+' diagram implications do not inherit navigation pink',arrows.length===2 && arrows.every(e=>w.getComputedStyle(e).color!==w.getComputedStyle(d.querySelector('#toc a[aria-current]')).color));
   }
   document.querySelector('#test-status').textContent='PASS '+checks.length+'/'+checks.length;
-})().catch(error=>{document.querySelector('#test-status').textContent='FAIL '+error.message;console.error(error);});
+})().catch(error=>{document.querySelector('#test-status').textContent='FAIL '+error.message;console.error(error);})
+  .finally(()=>{ if(savedProgress===null) localStorage.removeItem(progressKey); else localStorage.setItem(progressKey,savedProgress); });
 </script>
