@@ -1,5 +1,5 @@
-Checking Controls.Negative.MissingFunction (/Users/alsg/Agentic/Bedrock/research/forcing/active/Controls/Negative/MissingFunction.agda).
-/Users/alsg/Agentic/Bedrock/research/forcing/active/Controls/Negative/MissingFunction.agda:310.40-62: error: [UnequalTerms]
+Checking Controls.Negative.MissingFunction (<repository>/research/forcing/active/Controls/Negative/MissingFunction.agda).
+<repository>/research/forcing/active/Controls/Negative/MissingFunction.agda:310.40-62: error: [UnequalTerms]
 S !=< fst (forces p COᴱ.IsFunctionφ (f ∷ []))
 when checking that the expression PB.countable-from-ccc₂ has type
 PB.ValueAntichain →

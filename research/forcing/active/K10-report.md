@@ -101,4 +101,4 @@ these partial modules. It is explicitly not the K10 acceptance gate.
 
 All 211 inherited `.agda` files were compared byte-for-byte with the K9
 checkpoint and remain unchanged. The source baseline is
-`/Users/alsg/Agentic/bedrock-proofs-archive/k9-complete-2026-09-13`.
+`<local:bedrock-proofs-archive>/k9-complete-2026-09-13`.

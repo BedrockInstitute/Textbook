@@ -1,5 +1,5 @@
-Checking K10.CohenBooleanInjKPairFwd (/Users/alsg/Agentic/Bedrock/research/forcing/active/K10/CohenBooleanInjKPairFwd.agda).
-/Users/alsg/Agentic/Bedrock/research/forcing/active/K10/CohenBooleanInjKPairFwd.agda:308.26-45: error: [UnequalTerms]
+Checking K10.CohenBooleanInjKPairFwd (<repository>/research/forcing/active/K10/CohenBooleanInjKPairFwd.agda).
+<repository>/research/forcing/active/K10/CohenBooleanInjKPairFwd.agda:308.26-45: error: [UnequalTerms]
 4 != 2 of type ℕ
 when checking that the expression sgl-unique s x σ hs has type
 ⟨

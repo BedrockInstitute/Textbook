@@ -1,10 +1,10 @@
-Checking Controls.Negative.MissingFunction (/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/Controls/Negative/MissingFunction.agda).
- Checking K7.PossibleValues (/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/K7/PossibleValues.agda).
-  Checking O7.Definability (/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/O7/Definability.agda).
- Checking K7.NoCollapse (/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/K7/NoCollapse.agda).
- Checking K7.ValueFamilies (/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/K7/ValueFamilies.agda).
- Checking K7.InverseSurjection (/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/K7/InverseSurjection.agda).
-/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/Controls/Negative/MissingFunction.agda:310.40-62: error: [UnequalTerms]
+Checking Controls.Negative.MissingFunction (<worktree:forcing-cohen-k0>/research/forcing/active/Controls/Negative/MissingFunction.agda).
+ Checking K7.PossibleValues (<worktree:forcing-cohen-k0>/research/forcing/active/K7/PossibleValues.agda).
+  Checking O7.Definability (<worktree:forcing-cohen-k0>/research/forcing/active/O7/Definability.agda).
+ Checking K7.NoCollapse (<worktree:forcing-cohen-k0>/research/forcing/active/K7/NoCollapse.agda).
+ Checking K7.ValueFamilies (<worktree:forcing-cohen-k0>/research/forcing/active/K7/ValueFamilies.agda).
+ Checking K7.InverseSurjection (<worktree:forcing-cohen-k0>/research/forcing/active/K7/InverseSurjection.agda).
+<worktree:forcing-cohen-k0>/research/forcing/active/Controls/Negative/MissingFunction.agda:310.40-62: error: [UnequalTerms]
 S !=< fst (forces p COᴱ.IsFunctionφ (f ∷ []))
 when checking that the expression PB.countable-from-ccc₂ has type
 PB.ValueAntichain →

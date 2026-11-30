@@ -1,5 +1,5 @@
-Checking Controls.Negative.MissingCheckReading (/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/Controls/Negative/MissingCheckReading.agda).
-/Users/alsg/Agentic/Bedrock/.worktrees/forcing-cohen-k0/research/forcing/active/Controls/Negative/MissingCheckReading.agda:42.17-21: error: [UnequalTerms]
+Checking Controls.Negative.MissingCheckReading (<worktree:forcing-cohen-k0>/research/forcing/active/Controls/Negative/MissingCheckReading.agda).
+<worktree:forcing-cohen-k0>/research/forcing/active/Controls/Negative/MissingCheckReading.agda:42.17-21: error: [UnequalTerms]
 (u ∷ ξ ∷ []) ⊨ chkFo != u ≈ˢ chk ξ of type
 Σ (Type ℓ) (Cubical.Foundations.HLevels.isOfHLevel 1)
 when checking that the expression refl has type

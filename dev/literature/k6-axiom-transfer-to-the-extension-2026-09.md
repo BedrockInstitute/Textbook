@@ -1187,7 +1187,7 @@ value-equal pair, needing two conditions and a `G` omitting one.
 **A cite the hand-off needs and which no track could verify.** Track I cites
 `choiceFromStrong` at `ProfileFromStrong.agda:162-199`. There is no
 `ProfileFromStrong.agda` in the K6 compile root and none under
-`/Users/alsg/Agentic/bedrock-forcing-cohen-k0/src`, and `grep -rl
+`<local:bedrock-forcing-cohen-k0>/src`, and `grep -rl
 choiceFromStrong` over both returns only `K6/Refuted.agda`, `K6/Choice.agda` and
 `dev/literature/k1-ordinary-profile-cardinal-bridges-2026-09.md`. That document
 records the file at 199 lines at exit 0 and transcribes `choiceFromStrong`. **So

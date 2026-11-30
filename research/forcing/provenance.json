@@ -2,7 +2,7 @@
   "captured": "2026-09-20",
   "branch": "forcing",
   "main_base": "4cb54fa4",
-  "worktree_path": "/Users/alsg/Agentic/bedrock-forcing-cohen-k0",
+  "worktree_path": "<local:bedrock-forcing-cohen-k0>",
   "worktree_head": "cbd1510efd048c77a7c3e7af972166f44f7b9338",
   "worktree_status": [
     "M dev/literature/cohen-implementation-roadmap-2026-09.md",
@@ -25,7 +25,7 @@
     "?? dev/literature/k9-internal-cohen-family-2026-09.md",
     "?? dev/literature/terminology-compatible-2026-09.md"
   ],
-  "archive_path": "/Users/alsg/Agentic/bedrock-proofs-archive",
+  "archive_path": "<local:bedrock-proofs-archive>",
   "active_checkpoint": "k10-k11-resume-2026-09-18",
   "excluded": [
     "Agda interfaces",

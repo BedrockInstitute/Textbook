@@ -2,12 +2,12 @@
 
 Status: **complete at the isolated K8 proof-probe gate**.
 
-Work continues in `/Users/alsg/Agentic/bedrock-forcing-cohen-k0`, branch
+Work continues in `<local:bedrock-forcing-cohen-k0>`, branch
 `research/forcing-cohen-k0`. The working proof snapshot is
 `/private/tmp/bedrock-k8-probes.3vlTiP`.
 
 The final durable checkpoint is
-`/Users/alsg/Agentic/bedrock-proofs-archive/k8-complete-2026-09-13`.
+`<local:bedrock-proofs-archive>/k8-complete-2026-09-13`.
 The older incomplete checkpoint at `bedrock-proofs-archive/k8` is retained
 unchanged. The new checkpoint includes the full inherited probe source
 dependencies, K8 sources, assumption ledger, checksums and verification logs.

@@ -4,7 +4,7 @@ K9 is complete at its isolated proof-probe gate, relative to the explicit inheri
 
 ## Checkpoint and results
 
-The checkpoint is `/Users/alsg/Agentic/bedrock-proofs-archive/k9-complete-2026-09-13`. Its `K9-report.md` contains the full construction, assumption and validation record; `K9/logs` contains the serial gate logs. Its library configuration uses the forcing worktree's `src` at commit `cbd1510efd048c77a7c3e7af972166f44f7b9338` on `research/forcing-cohen-k0`. The inherited 192 K0 through K8 Agda files are unchanged from the K8 completion checkpoint.
+The checkpoint is `<local:bedrock-proofs-archive>/k9-complete-2026-09-13`. Its `K9-report.md` contains the full construction, assumption and validation record; `K9/logs` contains the serial gate logs. Its library configuration uses the forcing worktree's `src` at commit `cbd1510efd048c77a7c3e7af972166f44f7b9338` on `research/forcing-cohen-k0`. The inherited 192 K0 through K8 Agda files are unchanged from the K8 completion checkpoint.
 
 The real at index alpha is an actual ground-coded name whose entries are checked naturals weighted by conditions assigning bit one at that coordinate. The shared singleton, pair, ordered-pair and indexed-collection constructors produce one ground-coded graph of the real family. Both the real names and graph have proved ground-set support bounds.
 

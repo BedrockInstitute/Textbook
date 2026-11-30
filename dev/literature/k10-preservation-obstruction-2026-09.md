@@ -9,7 +9,7 @@ serial safe Agda gate, including their aggregate import. The 211 inherited
 Agda files remain byte-for-byte unchanged. No production source was changed.
 
 Persistent checkpoint:
-`/Users/alsg/Agentic/bedrock-proofs-archive/k10-partial-2026-09-13`.
+`<local:bedrock-proofs-archive>/k10-partial-2026-09-13`.
 Its `K10-report.md` gives the detailed scope and remaining obligations;
 `sh verify-k10-partial.sh` reruns the partial gate and records module logs.
 

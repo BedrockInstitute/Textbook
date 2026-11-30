@@ -3,7 +3,7 @@
 The K7 interface repair is checked. Full K10 is not complete.
 
 Persistent checkpoint:
-`/Users/alsg/Agentic/bedrock-proofs-archive/k7-local-repair-2026-09-13`.
+`<local:bedrock-proofs-archive>/k7-local-repair-2026-09-13`.
 Its `REPAIR-report.md` records hypotheses, producer applications, provenance
 and remaining work. Run `sh verify-local-repair.sh` there.
 

@@ -1,5 +1,5 @@
 {
-  "source_worktree": "/Users/alsg/Agentic/Bedrock",
+  "source_worktree": "<repository>",
   "target_branch": "research/forcing",
   "target_base_commit": "d07a34bb968ae78631d5dbf4a7c297af3c981dfe",
   "entries": [

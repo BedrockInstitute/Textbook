@@ -77,7 +77,7 @@ modules also passed their individual checks. Scoped prose/glossary checks
 on the two updated progress/roadmap documents and `git diff --check` passed.
 
 Persistent checkpoint:
-`/Users/alsg/Agentic/bedrock-proofs-archive/k10-progress-2026-09-13`.
+`<local:bedrock-proofs-archive>/k10-progress-2026-09-13`.
 
 Run `sh verify-k10-progress.sh`. The gate checks all 120 positive K7–K10
 modules serially, then requires the inherited missing-function negative

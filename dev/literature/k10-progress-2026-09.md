@@ -4,7 +4,7 @@ K10 remains incomplete. The new continuation builds on the checked
 [K7 local repair](k7-local-preservation-repair-2026-09.md).
 
 Checkpoint:
-`/Users/alsg/Agentic/bedrock-proofs-archive/k10-progress-2026-09-13`.
+`<local:bedrock-proofs-archive>/k10-progress-2026-09-13`.
 See `PROGRESS-report.md` for the exact hypotheses and
 `sh verify-k10-progress.sh` for the serial regression.
 

@@ -5,7 +5,7 @@ K10 remains incomplete. This checkpoint continues the
 all-condition functional-value gap.
 
 Checkpoint:
-`/Users/alsg/Agentic/bedrock-proofs-archive/k10-forcing-values-2026-09-13`.
+`<local:bedrock-proofs-archive>/k10-forcing-values-2026-09-13`.
 See `FORCING-VALUES-report.md` for hypotheses and
 `sh verify-k10-forcing.sh` for the serial regression.
 
