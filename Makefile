@@ -23,6 +23,9 @@
 .DEFAULT_GOAL := help
 
 OUTCROP_AGDA := _build/outcrop-agda/bin/outcrop-agda
+# Written only when the compiler is actually rebuilt. The wrapper itself is touched on
+# every verified reuse, so its mtime says nothing about the compiler's content.
+OUTCROP_AGDA_IDENTITY := _build/outcrop-agda/install/outcrop-agda.json
 AGDA         := $(OUTCROP_AGDA)
 VENV      := .venv
 PYTHON    ?= python3.11
@@ -189,7 +192,7 @@ typecheck-ci: $(OUTCROP_AGDA) $(AGDA_ENV_STAMP) typecheck-stage $(AGDA_BACKEND_I
 # and records expression types for the renderer. It is the cached site-build path.
 $(AGDA_STAMP): $(OUTCROP_AGDA) $(AGDA_ENV_STAMP) $(AGDA_BACKEND_INPUTS) bedrock.agda-lib $(AGDA_SOURCES)
 	@mkdir -p $(HTML_DIR)
-	@if [ ! -s $(AGDA_TRACE) ] || [ $(OUTCROP_AGDA) -nt $(AGDA_TRACE) ] \
+	@if [ ! -s $(AGDA_TRACE) ] || [ $(OUTCROP_AGDA_IDENTITY) -nt $(AGDA_TRACE) ] \
 		|| [ $(AGDA_ENV_STAMP) -nt $(AGDA_TRACE) ] \
 		|| [ bedrock.agda-lib -nt $(AGDA_TRACE) ] \
 		|| [ $(AGDA_DRIVER) -nt $(AGDA_TRACE) ] \
