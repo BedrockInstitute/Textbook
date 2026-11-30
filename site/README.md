@@ -156,7 +156,7 @@ with its supported suffixes denotes a universe-level parameter. Outcrop defaults
 this policy to false. Primitive shortening still needs semantic evidence; the
 convention does not authorize guessed AST nodes or change the original code.
 
-`vector_notation` identifies `Cubical.Data.Vec.Base.Vec` and its
+`notation.code.vectors` identifies `Cubical.Data.Vec.Base.Vec` and its
 `Base.Prelude.Vec` reexport for the shared superscript lens: `Vec A n` is displayed
 as a power with a single-letter base and a single-letter or compact natural
 index. Resolved builtin natural constructors retain their compact notation in

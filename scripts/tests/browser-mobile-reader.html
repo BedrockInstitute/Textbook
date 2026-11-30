@@ -63,12 +63,12 @@ document.querySelector('#run').onclick=async()=>{
   check(!!readerTerm,'body text retains its reader-term affordance');
   readerTerm.dispatchEvent(new w.MouseEvent('mouseenter'));
   tap(w,readerTerm);
-  await until(()=>!d.querySelector('#term-popup').hidden);
+  await until(()=>d.querySelector('#term-popup:not([aria-busy])'));
   check(d.querySelector('#term-popup-name').textContent==='对象语言'&&
     !d.querySelector('.definition-modal'),
     'touch hover followed by click keeps the prose term explanation open');
   tap(w,d.body);
-  check(d.querySelector('#term-popup').hidden,'outside touch closes the term explanation');
+  check(!d.querySelector('#term-popup'),'outside touch closes the term explanation');
   await load('/zh/Base.Choice.html');
   await until(()=>readerReady(frame.contentWindow));
   w=frame.contentWindow;d=w.document;
@@ -178,7 +178,8 @@ document.querySelector('#run').onclick=async()=>{
   check(plane.contains(d.querySelector('.name-hover-popup')),'nested hover stays in the same rotated coordinate surface');
   // Inspect the actual local definition, so its final proof is also a real
   // AST-enabled block near the bottom of the mirrored chapter.
-  tap(w,block.querySelector('a[id="6001"]'));
+  // The defining occurrence of the block's own definition (its anchor links to itself).
+  tap(w,[...block.querySelectorAll('a.Function[id][href]')].find(a=>a.getAttribute('href').endsWith('#'+a.id)));
   await until(()=>plane.querySelector('.name-hover-popup:not([aria-busy]) .type-definition-link'));
   const action=plane.querySelector('.name-hover-popup .type-definition-link');
   const inspectedURL=new URL(action.href);inspectedURL.searchParams.set('reader-test','touch');action.href=inspectedURL;
