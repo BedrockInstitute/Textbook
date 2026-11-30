@@ -26,6 +26,17 @@ help, because every construction inside the type theory is a construction of
 the type theory, and forcing is conservative in consistency strength over its
 ground [E, L].
 
+The same hypothesis excludes each atom on its own, with no set theory in the
+argument: `StableResizing ℓ` and `Ω♯Resizing ℓ` each make `Ω♯ ℓ` closed under
+quantification over its own predicates on `ℕ`, which interprets `Z₂` through
+stable propositions and subsets, and a small universe of propositions that
+contains `⊥` and is closed under `Π` over small families is exactly `Ω♯r`
+[C, SealedUniverse; E for the step to `Z₂`]. So under (H) neither `sr`, `nr`,
+`PropResizing`, `Description` nor `Ω♯r` is provable, and no construction of `T`
+that keeps `⊥` uninhabited (a modality, a sheaf or realizability model, a
+syntactic universe) can seal one of them; see
+[sealed-universes.md](sealed-universes.md).
+
 Unconditionally, the sheaf hierarchy is locally small and its weak model holds
 with no assumption, and the assumption is spent at exactly two places:
 presentations (Ω♯-resizing, the presentation theorem) and excluded middle one
@@ -124,10 +135,16 @@ irrefutable propositions at level `ℓ₀` only; `Ω♯ ℓ` is the same-level c
   is strictly weaker than the two-level `ΩResizing (ℓ-suc ℓ) ℓ` of the earlier
   book is a conjecture [E]: it should fail in a model where the ¬¬-subtopos has
   a small classifier but the ambient universe does not. For `nr` alone the
-  strength argument does not apply (no union, no power set), so its
-  unprovability is a conjecture [E] (de Jong and Escardó mention this "weaker
-  variation" for ¬¬-stable propositions after their Prop. 2.5 without treating
-  it [L]).
+  set-theoretic form of the strength argument does not apply (no union, no
+  power set), but the arithmetic form does: `nr → sr`, and `sr` already closes
+  `Ω♯ ℓ` under second-order quantification over `ℕ`
+  [C, SealedUniverse `StableResizing→SecondOrderClosure`], which interprets
+  `Z₂` (Swan's argument, de Jong and Escardó 2026, Section 2.3 [L]). Under (H)
+  the unprovability of `nr` and of `sr` is therefore the same conditional
+  theorem as for ZF, not a conjecture; recorded 2026-10-13 in
+  [sealed-universes.md](sealed-universes.md). (De Jong and Escardó 2023 mention
+  this "weaker variation" for ¬¬-stable propositions after their Prop. 2.5
+  without treating it [L].)
 
 ## What is provable without resizing [L, C, E]
 
