@@ -122,13 +122,13 @@ In `_build/double-negation-investigation`, both of the following filenames
 were checked with the repository compiler:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda SeparationBoundary.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda SeparationBoundary.agda
 
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda UniqueExtraction.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda UniqueExtraction.agda
 ```
 
 Both exit 0, no warnings, `--safe`, no postulates or holes. Production source

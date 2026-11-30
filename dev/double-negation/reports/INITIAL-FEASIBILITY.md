@@ -164,9 +164,9 @@ They use a local `.agda-lib` depending on pinned cubical 0.9.
 Run from that directory, with the absolute repository compiler path:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda Boundary.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda Boundary.agda
 ```
 
 Exit 0. Under `--safe`, the file proves pointwise double-negated decisions and

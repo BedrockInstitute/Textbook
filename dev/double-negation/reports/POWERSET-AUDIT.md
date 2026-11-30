@@ -96,9 +96,9 @@ remain separate obligations even if Power Set is resolved.
 From `_build/double-negation-investigation`:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda BooleanPower.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda BooleanPower.agda
 ```
 
 Final exit code: 0, no warnings. The file imports the previously checked

@@ -103,9 +103,9 @@ the current cover condition has been asserted.
 From `_build/double-negation-investigation`:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda DensePower.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda DensePower.agda
 ```
 
 Final exit code 0, no warnings. Uses `--safe`, the pinned compiler and Cubical

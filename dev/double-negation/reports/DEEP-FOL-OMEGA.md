@@ -170,9 +170,9 @@ has been obtained in this round.
 All three new files were checked sequentially with the repository compiler:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda -i . -i /Users/alsg/Agentic/Bedrock/src DeepNegativeFOL.agda
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda -i . -i /Users/alsg/Agentic/Bedrock/src DeepFOLOmega.agda
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda -i . -i /Users/alsg/Agentic/Bedrock/src DeepFOLOmegaTrees.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda -i . -i <repository>/src DeepNegativeFOL.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda -i . -i <repository>/src DeepFOLOmega.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda -i . -i <repository>/src DeepFOLOmegaTrees.agda
 ```
 
 All exited 0 with `--cubical --safe --guardedness`. There is one explicit

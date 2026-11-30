@@ -107,8 +107,8 @@ Both new Agda files were checked with the repository compiler from this
 directory, using the local Agda home and `GHCRTS='-A64m -I0 -M8g'`:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda QuantifierTransport.agda
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda TruthChoice.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda QuantifierTransport.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda TruthChoice.agda
 ```
 
 Final exits: 0, no warnings. Both use `--safe`, with no postulates or holes.

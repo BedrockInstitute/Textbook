@@ -125,9 +125,9 @@ replace the user's double-negation interpretation by their different logic.
 Run from `_build/double-negation-investigation`:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda SupportedImage.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda SupportedImage.agda
 ```
 
 Final exit 0, no warnings, `--safe`, no postulates or holes. An intermediate

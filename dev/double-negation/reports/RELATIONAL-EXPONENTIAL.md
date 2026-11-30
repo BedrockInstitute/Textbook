@@ -95,8 +95,8 @@ for this task. This source does not establish that our desired cover exists.
 Checked sequentially from this directory with:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda FunctionPower.agda
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda RelationalExponential.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda FunctionPower.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda RelationalExponential.agda
 ```
 
 Both final exits were 0 with no warnings; both retain `--safe` and contain no

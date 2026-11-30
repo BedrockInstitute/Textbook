@@ -112,7 +112,7 @@ The new file passed the pinned compiler twice, with the second run checking
 the added weakening to modal existence of subcountable presentations:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda SubcountableObstruction.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda SubcountableObstruction.agda
 ```
 
 Both exits were 0, with no warnings. The file uses `--safe`, contains no

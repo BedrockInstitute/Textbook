@@ -102,8 +102,8 @@ and `--cubical --safe --guardedness`. Commands ran sequentially from this
 research directory:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda RelationalLargeFunctions.agda
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home GHCRTS='-A64m -I0 -M8g' /Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda RelationalSmallFunctionAudit.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda RelationalLargeFunctions.agda
+AGDA_DIR=<repository>/_build/agda-home GHCRTS='-A64m -I0 -M8g' <repository>/_build/outcrop-agda/bin/outcrop-agda RelationalSmallFunctionAudit.agda
 ```
 
 The process inventory found no existing Agda process before the first check.

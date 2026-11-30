@@ -108,13 +108,13 @@ above were checked directly in the repository's permitted compiler.
 Run in `_build/double-negation-investigation`, using the repository compiler:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda BooleanCompletion.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda BooleanCompletion.agda
 
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda SheafBoundary.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda SheafBoundary.agda
 ```
 
 Both exit 0, no warnings, under `--safe`, with no postulates, holes or

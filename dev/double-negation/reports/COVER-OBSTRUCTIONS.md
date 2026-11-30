@@ -86,9 +86,9 @@ to fill the coverage gap; they do not eliminate every alternative model.
 From `_build/double-negation-investigation`:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda CoverObstructions.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda CoverObstructions.agda
 ```
 
 Final exit 0, no warnings, with `--safe` and no postulates or holes. The pinned

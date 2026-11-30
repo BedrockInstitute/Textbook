@@ -114,9 +114,9 @@ misreported as a direct impossibility proof for the formula schema.
 From this directory:
 
 ```sh
-AGDA_DIR=/Users/alsg/Agentic/Bedrock/_build/agda-home \
+AGDA_DIR=<repository>/_build/agda-home \
 GHCRTS='-A64m -I0 -M8g' \
-/Users/alsg/Agentic/Bedrock/_build/outcrop-agda/bin/outcrop-agda ModalQuotient.agda
+<repository>/_build/outcrop-agda/bin/outcrop-agda ModalQuotient.agda
 ```
 
 Exit 0, with no warnings in the final run. This imports and checks
