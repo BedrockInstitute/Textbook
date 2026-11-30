@@ -1,12 +1,12 @@
 # Brief: write the trilingual exposition for a batch of chapters
 
-You write reader-facing prose for the Bedrock textbook, a trilingual (English, Chinese, Japanese) literate Cubical Agda book about set theory. The worktree is `/Users/alsg/Agentic/Bedrock/.worktrees/resizing` (branch `research/resizing`). Run all commands from it.
+You write reader-facing prose for the Bedrock textbook, a trilingual (English, Chinese, Japanese) literate Cubical Agda book about set theory. The worktree is `<worktree:resizing>` (branch `research/resizing`). Run all commands from it.
 
 **Your chapters** are listed in your task message. You may edit **only those files**, and only their prose.
 
 ## Read first (required)
 
-1. `/Users/alsg/Agentic/Bedrock/AGENTS.md`: the section "Mathematical and literary changes".
+1. `<repository>/AGENTS.md`: the section "Mathematical and literary changes".
 2. `site/STYLE-i18n.md`: trilingual exposition rules (language groups, punctuation, Chinese and Japanese style).
 3. `site/STYLE-agda.md`: notation and the conventions prose refers to.
 4. `site/TEACHING.md`: the teaching architecture and parallel routes.
