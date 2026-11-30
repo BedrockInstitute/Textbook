@@ -12,11 +12,12 @@ on:
 permissions:
   contents: read
 
-# Runners are pinned to ubuntu-24.04: the pinned GHC 9.4.8 links with gold
-# (-fuse-ld=gold), which the ubuntu-26.04 image no longer ships.
+# Runners are pinned to an explicit image, so that an image change is a reviewed
+# edit rather than a silent switch of ubuntu-latest. GHC and Cabal come from
+# Outcrop's compiler host lock (adapters/agda/resources/manifest.json).
 jobs:
   typecheck:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       full: ${{ steps.scope.outputs.full }}
     steps:
@@ -70,13 +71,22 @@ jobs:
           # deliberately skipped Haskell setup.
           touch _build/outcrop-agda/bin/outcrop-agda
 
+      - name: Read compiler host lock
+        if: steps.scope.outputs.full == 'true' && steps.outcrop_agda.outputs.cache-hit != 'true'
+        id: host_lock
+        run: >-
+          python3 -c 'import json; from outcrop.adapters.agda.build import RESOURCES;
+          m = json.loads((RESOURCES / "manifest.json").read_text());
+          print("ghc=" + m["tested_ghc_version"]); print("cabal=" + m["tested_cabal_version"])'
+          >> "$GITHUB_OUTPUT"
+
       - name: Set up pinned Haskell toolchain
         if: steps.scope.outputs.full == 'true' && steps.outcrop_agda.outputs.cache-hit != 'true'
         id: setup_haskell
         uses: haskell-actions/setup@v2
         with:
-          ghc-version: '9.4.8'
-          cabal-version: '3.12.1.0'
+          ghc-version: ${{ steps.host_lock.outputs.ghc }}
+          cabal-version: ${{ steps.host_lock.outputs.cabal }}
           cabal-update: false
 
       # A toolchain source change invalidates outcrop-agda, but usually leaves
@@ -158,7 +168,7 @@ jobs:
       needs.typecheck.outputs.full == 'true' &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && github.ref == 'refs/heads/main'))
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -265,7 +275,7 @@ jobs:
 
   pages:
     needs: site-backend
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -323,7 +333,7 @@ jobs:
   # github-pages" right after a successful upload).
   pages-deploy:
     needs: pages
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -345,7 +355,7 @@ jobs:
 
   cloudflare:
     needs: site-backend
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     concurrency:
       group: cloudflare
       cancel-in-progress: false
