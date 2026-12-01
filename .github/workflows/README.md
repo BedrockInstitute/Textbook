@@ -189,7 +189,8 @@ has completed; inspect the workflow and each host's result separately.
 The Cloudflare deploy uses organization secrets `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID`. They are owner-configured encrypted secrets inherited from the
 BedrockInstitute organization and are never committed or printed. The owner creates a
-Cloudflare Pages project named `bedrock` (`CF_PROJECT` in the Makefile; the name is
-internal) and adds `textbook.bedrock.institute` as its custom domain. GitHub
+Cloudflare Pages project named `bedrock` (`CF_PROJECT` in the Makefile; the name predates
+the repository's rename to Textbook and is internal) and adds
+`textbook.bedrock.institute` as its custom domain. GitHub
 Pages must use GitHub Actions as its source; `actions/configure-pages` enables it when
 needed.

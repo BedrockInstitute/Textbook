@@ -32,7 +32,7 @@ Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only).
   outcrop/src/outcrop/site/resources/vendor/1lab/ with the upstream LICENSE;
   derived outcrop.css and reader/ modules are likewise AGPL-3.0 and are
   marked as such. Per AGPL-3.0 section 13, the corresponding source of the deployed site
-  is this public repository: https://github.com/BedrockInstitute/Bedrock
+  is this public repository: https://github.com/BedrockInstitute/Textbook
 
   The 1lab itself bundles, in turn, the following (their licenses apply to those parts):
     - KaTeX                            MIT

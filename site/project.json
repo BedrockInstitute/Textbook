@@ -10,8 +10,8 @@
   "publisher": "Bedrock Institute",
   "storage_namespace": "bedrock",
   "canonical": "https://textbook.bedrock.institute",
-  "repository": "https://github.com/BedrockInstitute/Bedrock",
-  "source_tree": "https://github.com/BedrockInstitute/Bedrock/blob/main/src",
+  "repository": "https://github.com/BedrockInstitute/Textbook",
+  "source_tree": "https://github.com/BedrockInstitute/Textbook/blob/main/src",
   "languages": [
     "en",
     "zh",
@@ -126,11 +126,11 @@
   },
   "source_links": [
     {
-      "url": "https://github.com/BedrockInstitute/Bedrock/blob/main/README.md",
+      "url": "https://github.com/BedrockInstitute/Textbook/blob/main/README.md",
       "description": "the project overview, build instructions and repository structure."
     },
     {
-      "url": "https://github.com/BedrockInstitute/Bedrock/blob/main/docs/en/CHARTER.md",
+      "url": "https://github.com/BedrockInstitute/Textbook/blob/main/docs/en/CHARTER.md",
       "description": "the charter, the full methodological statement behind host-language maximalism."
     }
   ],
